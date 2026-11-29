@@ -313,6 +313,8 @@ def main():
         ('database/jlpt_vocab_all.js', 'public/database/jlpt_vocab_all.js'),
         ('database/r2_tts_manifest.js', 'public/database/r2_tts_manifest.js'),
         ('jlpt_practice.html', 'public/jlpt_practice.html'),
+        ('mypage.html', 'public/mypage.html'),
+        ('js/lesson_hub.js', 'public/js/lesson_hub.js'),
     ]
     out_of_sync = []
     for src, dst in mirror_pairs:
@@ -516,6 +518,47 @@ window.addEventListener('load', function() {
 });
 </script>
 """
+        e2e_hook_mypage = r"""
+<script>
+window.__e2eErrors = [];
+window.addEventListener('error', function(e) { window.__e2eErrors.push(String(e.message || e)); });
+window.addEventListener('load', function() {
+  setTimeout(function() {
+    var out = { errors: window.__e2eErrors, details: {} };
+    try {
+      out.details.has4Tabs = !!(document.getElementById('tab-btn-progress') && document.getElementById('tab-btn-vocab') && document.getElementById('tab-btn-review') && document.getElementById('tab-btn-homework'));
+      out.details.hasLessonHub = !!window.LessonHub;
+      if (window.LessonHub) {
+        window.LessonHub.switchReviewSubTab('grammar');
+        out.details.grammarRendered = document.getElementById('sec-review').textContent.indexOf('看護師をしています') >= 0;
+        window.LessonHub.switchReviewSubTab('board');
+        out.details.boardRendered = !!document.querySelector('#sec-review .lh-board-frame img');
+        window.LessonHub.switchReviewSubTab('vocab');
+        // Test duplicate-free hybrid Mylist add (call twice!)
+        window.LessonHub.addSingleVocabToMylist(0);
+        window.LessonHub.addSingleVocabToMylist(0);
+        var prog = JSON.parse(localStorage.getItem('jlpt_progress_0002') || '{}');
+        var matches = (prog.savedVocab || []).filter(function(v) { return v && v.word === '髪がボサボサ'; });
+        out.details.dedupCount = matches.length;
+        var fmap = JSON.parse(localStorage.getItem('haku_mylist_card_map_0002') || '{}');
+        out.details.mappedToClassFolder = Object.values(fmap).indexOf('folder_class_words') >= 0;
+        // Test Homework tab & Teacher Pen-Tablet Whiteboard studio
+        window.switchMypageTab('homework');
+        out.details.homeworkRendered = document.getElementById('sec-homework').textContent.indexOf('復習ミニクイズ') >= 0;
+        window.LessonHub.toggleTeacherPreview();
+        out.details.whiteboardCanvasReady = !!document.getElementById('teacher-wb-canvas');
+      }
+    } catch (ex) {
+      out.errors.push('Mypage E2E exception: ' + String(ex));
+    }
+    var div = document.createElement('div');
+    div.id = '__e2e_result__';
+    div.textContent = JSON.stringify(out);
+    document.body.appendChild(div);
+  }, 650);
+});
+</script>
+"""
         class E2EHandler(http.server.SimpleHTTPRequestHandler):
             def __init__(self, *args, **kwargs):
                 super().__init__(*args, directory=REPO_ROOT, **kwargs)
@@ -532,6 +575,8 @@ window.addEventListener('load', function() {
                             hook = e2e_hook_index
                         elif 'vocab_cards.html' in clean_path:
                             hook = e2e_hook_jlpt_fc
+                        elif clean_path == 'mypage.html':
+                            hook = e2e_hook_mypage
                         else:
                             hook = e2e_hook_portal
                         body = body.replace('</body>', hook + '\n</body>')
@@ -615,6 +660,21 @@ window.addEventListener('load', function() {
                     fail("F3: 実Chromeブラウザ起動・描画テスト (app.html)", f"errs={ap_errs}, details={ap_d}")
                 else:
                     ok("F3: 実Google Chrome E2E (app.html 総合ポータル): JSエラー0件 / Google TTS関数ロード OK")
+
+            # 4. mypage.html live browser E2E (4 categories + tabbed review + pen-tablet whiteboard + hybrid mylist dedup)
+            mp_res, mp_err = run_chrome_e2e('mypage.html')
+            if mp_err:
+                fail("F4: 実Chromeブラウザ起動・描画テスト (mypage.html)", mp_err)
+            else:
+                mp_d = mp_res.get('details', {})
+                mp_errs = mp_res.get('errors', [])
+                if (mp_errs or not mp_d.get('has4Tabs') or not mp_d.get('grammarRendered') or
+                        not mp_d.get('boardRendered') or mp_d.get('dedupCount') != 1 or
+                        not mp_d.get('mappedToClassFolder') or not mp_d.get('homeworkRendered') or
+                        not mp_d.get('whiteboardCanvasReady')):
+                    fail("F4: 実Chromeブラウザ起動・描画テスト (mypage.html)", f"errs={mp_errs}, details={mp_d}")
+                else:
+                    ok("F4: 実Google Chrome E2E (mypage.html): 4カテゴリ / タブ切替式復習(語彙・文法・板書) / 宿題 / ペンタブ黒板 / 『授業で習った言葉』重複ゼロ登録 すべてOK")
         finally:
             httpd.shutdown()
     else:

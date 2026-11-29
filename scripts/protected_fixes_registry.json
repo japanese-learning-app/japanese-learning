@@ -67,6 +67,12 @@
       "category": "Cloudflare R2 公式TTS音声配信 ＆ GitHub容量保護",
       "requirement": "全聴解・模試音声（491件）およびフラッシュカード単語・例文音声（7,900件超：全14生徒単語帳＋初級1〜50課＋現代スラング）を公式Google Cloud TTS(Neural2)で生成してCloudflare R2(pub-95dd142a51f242c2916c8214162da494.r2.dev)から最優先配信し、GitHubリポジトリ内(audio/・public/audio/)への大容量MP3混入を0件に保って1GB容量超過を永久防止する",
       "automated_check": "verify_all_regressions.py:A7 + E3 + Chrome E2E R2 TTS lookup check"
+    },
+    {
+      "id": "FIX-012",
+      "category": "生徒マイページ4カテゴリ・タブ切替式授業復習・ペンタブ板書・宿題日記・ハイブリッドマイリスト連携",
+      "requirement": "mypage.html＋js/lesson_hub.jsで4大カテゴリ（①進捗・弱点 ②マイリスト ③授業の復習[日付インデックス＋単語/文法クリニック/板書の3タブ切替・縦スクロール不要] ④宿題[復習クイズ＆手書き写真WebP圧縮/タイピング日記提出]）と先生用ペンタブ筆圧対応黒板(#teacher-wb-canvas)＆生徒別自動/手動ハイブリッド『授業で習った言葉』重複ゼロ登録を維持する",
+      "automated_check": "verify_all_regressions.py:E3 + F4 Chrome E2E mypage.html & LessonHub check"
     }
   ]
 }
