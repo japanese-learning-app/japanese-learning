@@ -76,8 +76,8 @@
     },
     {
       "id": "FIX-013",
-      "category": "全画面マイリスト件数100%完全一致 ＆ テキスト内★保存・クラウド双方向即時同期（Colin 0020含む全生徒）",
-      "requirement": "フラッシュカード(index.html #mylistCountBadge)・総合ポータルホーム(app.html #header-saved-count / #hero-saved-vocab)・マイページ(mypage.html #tab-vocab-count / #stat-saved-vocab)の3画面すべてで、授業単語DB(CLASS_VOCAB_DATA)・基本語彙(INITIAL_VOCAB_DATA)・JLPT語彙(JLPT_VOCAB)・カスタム単語・テキスト保存語彙を同一基準(単語名正規化重複排除＋removedIds尊重)で集計し、1語のズレも発生させないこと。app.html初期表示200ms後の0件上書きバグ再発防止、テキストiframe内★保存の親画面即時反映＆RESTフォールバック付きクラウド同期、TSVインポート時のカギ括弧内「？」誤分割防止を維持する",
+      "category": "全28生徒・全画面マイリスト件数100%完全一致 ＆ 韓国語生徒カード保護 ＆ テキスト内★保存即時同期",
+      "requirement": "全登録生徒(0001〜0028)において、フラッシュカード(index.html #mylistCountBadge)・総合ポータルホーム(app.html #header-saved-count / #hero-saved-vocab)・マイページ(mypage.html #tab-vocab-count / #stat-saved-vocab)の3画面すべてで、授業単語DB(CLASS_VOCAB_DATA)・基本語彙(INITIAL_VOCAB_DATA)・JLPT語彙(JLPT_VOCAB)・カスタム単語・wordNamesレジストリ・テキスト保存語彙を同一基準で集計し1語のズレも出さないこと。韓国語話者生徒(0003/0017/0019等)でmeaning.jaにハングルが入った有効カードを誤って破損判定しない自動修復、インポート見出しラベル混入防止、カギ括弧内「？」例文誤分割防止、E2Eテスト時の本番Firestore完全遮断を維持する",
       "automated_check": "verify_all_regressions.py:C5 + E3 + F5 Chrome E2E Cross-Page Mylist Parity & Textbook Star Live Sync Test"
     },
     {

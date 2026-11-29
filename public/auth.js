@@ -201,6 +201,9 @@
     }
 
     async ensureCloudAuth(studentId, passcode) {
+      if (typeof window !== 'undefined' && window.location && /[?&](__e2e_test|__colin_parity|__audit_sid)=/.test(window.location.search || '')) {
+        return false;
+      }
       this.initFirebase();
       if (!this.fbAuth) return false;
       const email = `${studentId}@haku.local`;

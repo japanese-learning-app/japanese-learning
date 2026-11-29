@@ -731,7 +731,7 @@ window.addEventListener('load', function() {
             for _attempt in range(2):
                 with tempfile.TemporaryDirectory(prefix='chrome_e2e_') as prof_dir:
                     res = subprocess.run(
-                        [CHROME_BIN, '--headless=new', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check', f'--user-data-dir={prof_dir}', '--virtual-time-budget=3500', '--dump-dom', f'http://127.0.0.1:{port}/{page_rel}?__e2e_test=1'],
+                        [CHROME_BIN, '--headless=new', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check', f'--user-data-dir={prof_dir}', '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1', '--virtual-time-budget=3500', '--dump-dom', f'http://127.0.0.1:{port}/{page_rel}?__e2e_test=1'],
                         capture_output=True, text=True, timeout=25
                     )
                 m = re.search(r'<div id="__e2e_result__">([\s\S]*?)</div>', res.stdout)
@@ -819,7 +819,7 @@ window.addEventListener('load', function() {
                 for _attempt in range(2):
                     with tempfile.TemporaryDirectory(prefix='chrome_parity_') as prof_dir:
                         res = subprocess.run(
-                            [CHROME_BIN, '--headless=new', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check', f'--user-data-dir={prof_dir}', '--virtual-time-budget=3000', '--dump-dom', f'http://127.0.0.1:{port}/{page_rel}?__colin_parity=1'],
+                            [CHROME_BIN, '--headless=new', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check', f'--user-data-dir={prof_dir}', '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1', '--virtual-time-budget=3000', '--dump-dom', f'http://127.0.0.1:{port}/{page_rel}?__colin_parity=1'],
                             capture_output=True, text=True, timeout=25
                         )
                     m = re.search(r'<div id="__e2e_result__">([\s\S]*?)</div>', res.stdout)

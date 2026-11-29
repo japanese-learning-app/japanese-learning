@@ -5607,6 +5607,7 @@
     const w = (c.word || '').trim();
     const r = (c.reading || '').trim();
     const id = c.id || '';
+    if (/^フラッシュカードインポート用|^インポート用[:：]?$|^単語一覧[:：]?$/.test(w)) return true;
     if (typeof ELIIE_NEW_CARD_IDS !== 'undefined' && ELIIE_NEW_CARD_IDS.includes(id)) return false;
     const exJa = (c.example && c.example.ja) ? c.example.ja : '';
     if (w.includes('面模仔') || r.includes('bīn') || exJa.includes('bīn-bôo-á') || exJa.includes('伊的面模仔')) return true;
@@ -5614,8 +5615,10 @@
     if (/[āēīōūáéíóúàèìòùâêîôûǎěǐǒǔ]/.test(w) || /[āēīōūáéíóúàèìòùâêîôûǎěǐǒǔ]/.test(r)) return true;
     // Korean Hangul corruption check: word or reading must NOT be Hangul
     if (/[\uAC00-\uD7AF]/.test(w) || /[\uAC00-\uD7AF]/.test(r)) return true;
-    // If meaning.ja is Korean Hangul, it is corrupted
-    if (c.meaning && typeof c.meaning.ja === 'string' && /[\uAC00-\uD7AF]/.test(c.meaning.ja)) return true;
+    // Auto-heal legacy Korean imports where meaning.ja stored Hangul while word/reading is valid Japanese
+    if (c.meaning && typeof c.meaning.ja === 'string' && /[\uAC00-\uD7AF]/.test(c.meaning.ja)) {
+      c.meaning.ja = w || c.meaning.en || '';
+    }
     return false;
   };
 
@@ -6404,7 +6407,7 @@
   // --- Data Loading & Persistence ---
   function initData() {
     // Master data version check to ensure newly added cards & furigana updates are immediately visible
-    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261130_0216';
+    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261130_0238';
     const savedVersion = localStorage.getItem('haku_vocab_version');
 
     // 🛡️ Active Auto-Heal: Purge/clean any cards in localStorage where meaning was polluted with "vs" distinction
@@ -8793,6 +8796,7 @@
   // Push student's mylist, folders, and mapping to Cloud Firestore
   async function syncStudentToCloud(studentId) {
     if (!studentId) return;
+    if (typeof window !== 'undefined' && window.location && /[?&](__e2e_test|__colin_parity|__audit_sid)=/.test(window.location.search || '')) return;
     const targetStudent = students.find(s => s.id === studentId) || currentStudent;
     const passcode = targetStudent ? targetStudent.passcode : ((typeof MASTER_STUDENT_PASSCODES !== 'undefined' && MASTER_STUDENT_PASSCODES[studentId]) || '0000');
 
@@ -8943,6 +8947,7 @@
 
   // Pull student's mylist, folders, and mapping from Cloud Firestore
   async function syncStudentFromCloud(studentId) {
+    if (typeof window !== 'undefined' && window.location && /[?&](__e2e_test|__colin_parity|__audit_sid)=/.test(window.location.search || '')) return false;
     if (!isFirebaseReady || !fbDb || !studentId) return false;
     return runWithCloudSyncLock(async () => {
       try {
@@ -12797,7 +12802,7 @@
 
           const meaningObj = {
             en: parsedEn || parsedNative || 'Meaning',
-            ja: parsedNative || parsedEn || word,
+            ja: word,
             zh_TW: parsedNative || parsedEn || '意思',
             zh_CN: parsedNative || parsedEn || '意思',
             ko: parsedNative || parsedEn || '뜻',

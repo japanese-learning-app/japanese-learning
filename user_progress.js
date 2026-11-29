@@ -95,19 +95,57 @@
     return false;
   }
 
+  function isE2ESandbox() {
+    return typeof window !== 'undefined' && window.location && /[?&](__e2e_test|__colin_parity|__audit_sid)=/.test(window.location.search || '');
+  }
+
   function isCorruptedCard(c) {
     if (!c) return false;
     const w = (c.word || c.w || '').trim();
     const r = (c.reading || c.r || '').trim();
     const id = c.id || '';
+    if (/^フラッシュカードインポート用|^インポート用[:：]?$|^単語一覧[:：]?$/.test(w)) return true;
     if (Array.isArray(window.CLASS_ELIIE_IDS) && window.CLASS_ELIIE_IDS.includes(id)) return false;
     const exJa = (c.example && c.example.ja) ? c.example.ja : '';
     if (w.includes('面模仔') || r.includes('bīn') || exJa.includes('bīn-bôo-á') || exJa.includes('伊的面模仔')) return true;
     if (exJa.includes('他長著端正清秀的五官') || exJa.includes('かれはたんせいなかおかたち')) return true;
     if (/[āēīōūáéíóúàèìòùâêîôûǎěǐǒǔ]/.test(w) || /[āēīōūáéíóúàèìòùâêîôûǎěǐǒǔ]/.test(r)) return true;
     if (/[\uAC00-\uD7AF]/.test(w) || /[\uAC00-\uD7AF]/.test(r)) return true;
-    if (c.meaning && typeof c.meaning === 'object' && typeof c.meaning.ja === 'string' && /[\uAC00-\uD7AF]/.test(c.meaning.ja)) return true;
+    if (c.meaning && typeof c.meaning === 'object' && typeof c.meaning.ja === 'string' && /[\uAC00-\uD7AF]/.test(c.meaning.ja)) {
+      c.meaning.ja = w || c.meaning.en || '';
+    }
     return false;
+  }
+
+  function resolveKnownWordName(cardId, wordNamesMap) {
+    if (!cardId || typeof cardId !== 'string') return null;
+    if (wordNamesMap && wordNamesMap[cardId] && wordNamesMap[cardId].w) {
+      const wn = wordNamesMap[cardId];
+      if (!/[\uAC00-\uD7AF]/.test(wn.w) && !/^フラッシュカードインポート用|^インポート用[:：]?$/.test(wn.w)) {
+        return { w: wn.w.trim(), r: (wn.r || '').trim() };
+      }
+    }
+    const dblIdx = cardId.indexOf('__');
+    if (dblIdx >= 0) {
+      const suffix = cardId.slice(dblIdx + 2).trim();
+      if (suffix && /[\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FAF]/.test(suffix) && !/[\uAC00-\uD7AF]/.test(suffix)) {
+        return { w: suffix, r: '' };
+      }
+    }
+    if (cardId.startsWith('jlpt_saved_')) {
+      try {
+        const dec = decodeURIComponent(cardId.slice('jlpt_saved_'.length)).trim();
+        if (dec) return { w: dec, r: '' };
+      } catch (e) {}
+    }
+    if (cardId.startsWith('dict_')) {
+      const parts = cardId.split('_');
+      if (parts.length >= 3) {
+        const w = parts.slice(1, parts.length - 1).join('_').trim();
+        if (w) return { w, r: '' };
+      }
+    }
+    return null;
   }
 
   function dedupeCustomCardsArray(cards) {
@@ -575,6 +613,18 @@
         }
       }
 
+      // 3b. wordNames レジストリの同期（IDのみ残ったカードも確実に単語名から復元）
+      if (cloudData.wordNames && typeof cloudData.wordNames === 'object') {
+        try {
+          const wnLocal = JSON.parse(localStorage.getItem('haku_word_names') || '{}');
+          const nextWn = { ...(wnLocal || {}), ...cloudData.wordNames };
+          if (Object.keys(nextWn).length !== Object.keys(wnLocal || {}).length) {
+            localStorage.setItem('haku_word_names', JSON.stringify(nextWn));
+            modified = true;
+          }
+        } catch (e) {}
+      }
+
       // 4. savedVocab の同期
       if (Array.isArray(cloudData.savedVocab)) {
         const existingSaved = (this.data.savedVocab || []).filter(
@@ -628,6 +678,7 @@
     // 🌐 Firebase Cloud Firestore 双方向同期 (SDK + REST フォールバック完備)
     // ==========================================
     async syncFromCloud() {
+      if (isE2ESandbox()) return;
       const studentId = this.getCurrentStudentId();
       if (!studentId || studentId === 'guest') return;
 
@@ -665,6 +716,7 @@
     }
 
     async setupRealtimeListener() {
+      if (isE2ESandbox()) return;
       initFirebase();
       if (!isFirebaseReady || !fbDb) return;
       const studentId = this.getCurrentStudentId();
@@ -701,6 +753,7 @@
     }
 
     async syncToCloud() {
+      if (isE2ESandbox()) return;
       const studentId = this.getCurrentStudentId();
       if (!studentId || studentId === 'guest') return;
 
@@ -876,9 +929,9 @@
         }
       };
 
-      // 優先度順: 生徒専用カスタムカード -> 授業単語DB(CLASS_VOCAB_DATA) -> 全体カスタム -> 基本単語DB -> JLPT語彙 -> スラング -> 辞書
-      registerPoolItems(customCards);
+      // 優先度順 (js/app.js:getCardById() と100%同一): 授業単語DB(CLASS_VOCAB_DATA) -> 生徒専用カスタム -> 全体カスタム -> 基本単語DB -> JLPT語彙 -> スラング -> 辞書
       registerPoolItems(window.CLASS_VOCAB_DATA);
+      registerPoolItems(customCards);
       registerPoolItems(allCustomCards);
       registerPoolItems(archivedCustom);
       registerPoolItems(window.INITIAL_VOCAB_DATA || window.INITIAL_VOCAB);
@@ -961,17 +1014,27 @@
       try { fcIds = JSON.parse(localStorage.getItem(fcKey) || '[]'); } catch (e) { fcIds = []; }
       if (!Array.isArray(fcIds)) fcIds = [];
 
+      let wordNamesMap = {};
+      try { wordNamesMap = JSON.parse(localStorage.getItem('haku_word_names') || '{}') || {}; } catch (e) { wordNamesMap = {}; }
+
       // 1. フラッシュカードの mylist (haku_mylist_{studentId}) を js/app.js:getMylistCards() と同じ順序・条件で解決
       fcIds.forEach(id => {
         if (!id || removedSet.has(id)) return;
-        const found = poolById.get(id) || poolByWord.get(normalizeWordKey(id));
+        let found = poolById.get(id) || poolByWord.get(normalizeWordKey(id));
+        let fallbackName = null;
+        if (!found) {
+          fallbackName = resolveKnownWordName(id, wordNamesMap);
+          if (fallbackName && fallbackName.w) {
+            found = poolByWord.get(normalizeWordKey(fallbackName.w));
+          }
+        }
         if (found) {
           if (isStubCard(found) || isCorruptedCard(found)) return;
-          const word = (found.word || found.w || '').trim();
+          const word = (found.word || found.w || (fallbackName && fallbackName.w) || '').trim();
           const wKey = normalizeWordKey(word);
           if (!wKey || removedSet.has(wKey) || unifiedMap.has(wKey)) return;
 
-          const reading = found.reading || found.r || '';
+          const reading = found.reading || found.r || (fallbackName && fallbackName.r) || '';
           const meaning = this.formatCardMeaning(found, studentLang);
           const { exJa, exNat } = this.formatCardExamples(found, studentLang);
           const svMatch = savedByWord.get(wKey);
@@ -1006,6 +1069,23 @@
             source: sv.source || 'flashcard',
             isFlashcard: true,
             addedAt: sv.addedAt || sv.savedAt || ''
+          });
+        } else if (fallbackName && fallbackName.w) {
+          const word = fallbackName.w;
+          const wKey = normalizeWordKey(word);
+          if (!wKey || removedSet.has(wKey) || unifiedMap.has(wKey)) return;
+          unifiedMap.set(wKey, {
+            id: id,
+            cardId: id,
+            word: word,
+            reading: fallbackName.r || word,
+            meaning: word,
+            level: CLASS_FOLDER_NAME,
+            exampleJa: '',
+            exampleNative: '',
+            source: 'flashcard',
+            isFlashcard: true,
+            addedAt: ''
           });
         }
       });
