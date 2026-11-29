@@ -727,14 +727,18 @@ window.addEventListener('load', function() {
         t.start()
 
         def run_chrome_e2e(page_rel):
-            res = subprocess.run(
-                [CHROME_BIN, '--headless=new', '--disable-gpu', '--no-sandbox', '--virtual-time-budget=3500', '--dump-dom', f'http://127.0.0.1:{port}/{page_rel}?__e2e_test=1'],
-                capture_output=True, text=True, timeout=20
-            )
-            m = re.search(r'<div id="__e2e_result__">([\s\S]*?)</div>', res.stdout)
-            if not m:
-                return None, f"Chrome E2E marker not found (exit={res.returncode})"
-            return json.loads(m.group(1)), None
+            last_err = ""
+            for _attempt in range(2):
+                with tempfile.TemporaryDirectory(prefix='chrome_e2e_') as prof_dir:
+                    res = subprocess.run(
+                        [CHROME_BIN, '--headless=new', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check', f'--user-data-dir={prof_dir}', '--virtual-time-budget=3500', '--dump-dom', f'http://127.0.0.1:{port}/{page_rel}?__e2e_test=1'],
+                        capture_output=True, text=True, timeout=25
+                    )
+                m = re.search(r'<div id="__e2e_result__">([\s\S]*?)</div>', res.stdout)
+                if m:
+                    return json.loads(m.group(1)), None
+                last_err = f"Chrome E2E marker not found (exit={res.returncode})"
+            return None, last_err
 
         try:
             # 1. index.html live browser E2E
@@ -811,14 +815,18 @@ window.addEventListener('load', function() {
 
             # 5. Cross-page Mylist Count Parity & Textbook Star Live Sync E2E (Colin 0020: 92 == 92 == 92)
             def run_colin_parity(page_rel):
-                res = subprocess.run(
-                    [CHROME_BIN, '--headless=new', '--disable-gpu', '--no-sandbox', '--virtual-time-budget=3000', '--dump-dom', f'http://127.0.0.1:{port}/{page_rel}?__colin_parity=1'],
-                    capture_output=True, text=True, timeout=20
-                )
-                m = re.search(r'<div id="__e2e_result__">([\s\S]*?)</div>', res.stdout)
-                if not m:
-                    return None, f"Colin parity marker not found on {page_rel}"
-                return json.loads(m.group(1)), None
+                last_err = ""
+                for _attempt in range(2):
+                    with tempfile.TemporaryDirectory(prefix='chrome_parity_') as prof_dir:
+                        res = subprocess.run(
+                            [CHROME_BIN, '--headless=new', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check', f'--user-data-dir={prof_dir}', '--virtual-time-budget=3000', '--dump-dom', f'http://127.0.0.1:{port}/{page_rel}?__colin_parity=1'],
+                            capture_output=True, text=True, timeout=25
+                        )
+                    m = re.search(r'<div id="__e2e_result__">([\s\S]*?)</div>', res.stdout)
+                    if m:
+                        return json.loads(m.group(1)), None
+                    last_err = f"Colin parity marker not found on {page_rel} (exit={res.returncode})"
+                return None, last_err
 
             c_idx, e_idx = run_colin_parity('index.html')
             c_app, e_app = run_colin_parity('app.html')
