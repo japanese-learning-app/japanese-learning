@@ -801,7 +801,8 @@
       lucide.createIcons();
 
       // ローカル Google TTS 音声ファイルのパス
-      const audioSrc = q.audio_file || `audio/listening/n4_q${qNum}.mp3`;
+      const _rawAudioSrc = q.audio_file || `audio/listening/n4_q${qNum}.mp3`;
+      const audioSrc = /^https?:\/\//.test(_rawAudioSrc) ? _rawAudioSrc : `https://pub-95dd142a51f242c2916c8214162da494.r2.dev/${_rawAudioSrc.replace(/^\/+/, '')}`;
       const audio = new Audio(audioSrc);
       activeListeningAudio = audio;
       activePlayingQNum = qNum;

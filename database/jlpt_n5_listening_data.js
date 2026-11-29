@@ -27,7 +27,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "zh": "正確答案是第4個選項。老師說「桌上只能放鉛筆和橡皮擦」。不能用字典，課本和筆記本要放在包包裡。",
         "ko": "정답은 4번입니다. 선생님이 '책상 위에는 연필과 지우개만 놓으세요'라고 했습니다. 사전은 쓸 수 없고 교과서와 공책은 가방 안에 넣어 둡니다."
       },
-      "audio_file": "audio/listening/n5_q1.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q1.mp3",
       "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>1<ruby>問<rt>もん</rt></ruby>。あしたのテストで、<ruby>机<rt>つくえ</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>に<ruby>出<rt>だ</rt></ruby>してよいものは<ruby>何<rt>なん</rt></ruby>ですか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>みなさん、あしたは<ruby>日本語<rt>にほんご</rt></ruby>のテストです。えんぴつと<ruby>消<rt>け</rt></ruby>しゴムを<ruby>忘<rt>わす</rt></ruby>れないでくださいね。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span><ruby>先生<rt>せんせい</rt></ruby>、<ruby>辞書<rt>じしょ</rt></ruby>を<ruby>使<rt>つか</rt></ruby>ってもいいですか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>いいえ、<ruby>辞書<rt>じしょ</rt></ruby>は<ruby>使<rt>つか</rt></ruby>えません。<ruby>机<rt>つくえ</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>には、えんぴつと<ruby>消<rt>け</rt></ruby>しゴムだけ<ruby>置<rt>お</rt></ruby>いてください。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span><ruby>教科書<rt>きょうかしょ</rt></ruby>とノートは、どうしますか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>それは、カバンの<ruby>中<rt>なか</rt></ruby>に<ruby>入<rt>い</rt></ruby>れておいてください。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>はい、わかりました。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。あしたのテストで、<ruby>机<rt>つくえ</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>に<ruby>出<rt>だ</rt></ruby>してよいものは<ruby>何<rt>なん</rt></ruby>ですか。</p></div>"
     },
     {
@@ -53,7 +53,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "zh": "正確答案是第1個選項。牛肉、洋蔥和蘋果家裡都有。沒有的是紅蘿蔔和馬鈴薯。",
         "ko": "정답은 1번입니다. 소고기와 양파, 사과는 집에 있습니다. 없는 것은 당근과 감자입니다."
       },
-      "audio_file": "audio/listening/n5_q2.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q2.mp3",
       "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>2<ruby>問<rt>もん</rt></ruby>。<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は、スーパーで<ruby>何<rt>なに</rt></ruby>を<ruby>買<rt>か</rt></ruby>いますか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span><ruby>今晩<rt>こんばん</rt></ruby>はカレーを<ruby>作<rt>つく</rt></ruby>るの。<ruby>牛肉<rt>ぎゅうにく</rt></ruby>と<ruby>玉<rt>たま</rt></ruby>ねぎはあるけど、にんじんとじゃがいもがないんだ。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>じゃあ、<ruby>買<rt>か</rt></ruby>ってこようか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>うん、お<ruby>願<rt>ねが</rt></ruby>い。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>りんごも<ruby>買<rt>か</rt></ruby>う？</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>ううん、りんごはまだあるから、いらないよ。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>わかった。にんじんとじゃがいもだね。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は、スーパーで<ruby>何<rt>なに</rt></ruby>を<ruby>買<rt>か</rt></ruby>いますか。</p></div>"
     },
     {
@@ -79,7 +79,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "zh": "正確答案是第2個選項。電影六點半開始。他們約在三十分鐘前碰面，所以是六點。",
         "ko": "정답은 2번입니다. 영화는 6시 반에 시작합니다. 그 30분 전에 만나기로 했으니 6시입니다."
       },
-      "audio_file": "audio/listening/n5_q3.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q3.mp3",
       "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>3<ruby>問<rt>もん</rt></ruby>。<ruby>二人<rt>ふたり</rt></ruby>は、<ruby>何時<rt>なんじ</rt></ruby>に<ruby>駅<rt>えき</rt></ruby>で<ruby>会<rt>あ</rt></ruby>いますか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span><ruby>映画<rt>えいが</rt></ruby>は7<ruby>時<rt>じ</rt></ruby>からだよね。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>ううん、6<ruby>時<rt>じ</rt></ruby><ruby>半<rt>はん</rt></ruby>からだよ。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>そうか。じゃあ、30<ruby>分<rt>ぷん</rt></ruby><ruby>前<rt>まえ</rt></ruby>に<ruby>駅<rt>えき</rt></ruby>で<ruby>会<rt>あ</rt></ruby>おうか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>うん、そうしよう。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>わかった。じゃあ、あとでね。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。<ruby>二人<rt>ふたり</rt></ruby>は、<ruby>何時<rt>なんじ</rt></ruby>に<ruby>駅<rt>えき</rt></ruby>で<ruby>会<rt>あ</rt></ruby>いますか。</p></div>"
     },
     {
@@ -105,7 +105,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "zh": "正確答案是第3個選項。他要更改星期四的預約。星期五要工作去不了，所以請對方改成星期六。",
         "ko": "정답은 3번입니다. 목요일 예약을 바꾸려고 합니다. 금요일은 일 때문에 갈 수 없어서 토요일로 부탁합니다."
       },
-      "audio_file": "audio/listening/n5_q4.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q4.mp3",
       "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>4<ruby>問<rt>もん</rt></ruby>。<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は、<ruby>何<rt>なん</rt></ruby><ruby>曜日<rt>ようび</rt></ruby>に<ruby>歯医者<rt>はいしゃ</rt></ruby>に<ruby>行<rt>い</rt></ruby>きますか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>もしもし。<ruby>木曜日<rt>もくようび</rt></ruby>の<ruby>予約<rt>よやく</rt></ruby>を<ruby>変<rt>か</rt></ruby>えたいんですが。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span><ruby>木曜日<rt>もくようび</rt></ruby>ですね。<ruby>金曜日<rt>きんようび</rt></ruby>はいかがですか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span><ruby>金曜日<rt>きんようび</rt></ruby>は<ruby>仕事<rt>しごと</rt></ruby>があって、<ruby>行<rt>い</rt></ruby>けません。<ruby>土曜日<rt>どようび</rt></ruby>は<ruby>空<rt>あ</rt></ruby>いていますか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span><ruby>土曜日<rt>どようび</rt></ruby>の<ruby>午前<rt>ごぜん</rt></ruby>なら<ruby>空<rt>あ</rt></ruby>いています。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>じゃあ、<ruby>土曜日<rt>どようび</rt></ruby>にお<ruby>願<rt>ねが</rt></ruby>いします。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>はい、わかりました。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は、<ruby>何<rt>なん</rt></ruby><ruby>曜日<rt>ようび</rt></ruby>に<ruby>歯医者<rt>はいしゃ</rt></ruby>に<ruby>行<rt>い</rt></ruby>きますか。</p></div>"
     },
     {
@@ -131,7 +131,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "zh": "正確答案是第4個選項。她要直走，在第二個轉角右轉。之後左邊有銀行，郵局就在它旁邊。",
         "ko": "정답은 4번입니다. 곧장 가서 두 번째 모퉁이에서 오른쪽으로 돕니다. 그러면 왼쪽에 은행이 있고 우체국은 그 옆입니다."
       },
-      "audio_file": "audio/listening/n5_q5.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q5.mp3",
       "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>5<ruby>問<rt>もん</rt></ruby>。<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は、<ruby>郵便<rt>ゆうびん</rt></ruby><ruby>局<rt>きょく</rt></ruby>へどう<ruby>行<rt>い</rt></ruby>きますか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>すみません、<ruby>郵便<rt>ゆうびん</rt></ruby><ruby>局<rt>きょく</rt></ruby>はどこですか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>この<ruby>道<rt>みち</rt></ruby>をまっすぐ<ruby>行<rt>い</rt></ruby>って、<ruby>二つ<rt>ふたつ</rt></ruby><ruby>目<rt>め</rt></ruby>の<ruby>角<rt>かど</rt></ruby>を<ruby>右<rt>みぎ</rt></ruby>に<ruby>曲<rt>ま</rt></ruby>がってください。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span><ruby>二つ<rt>ふたつ</rt></ruby><ruby>目<rt>め</rt></ruby>の<ruby>角<rt>かど</rt></ruby>を<ruby>右<rt>みぎ</rt></ruby>ですね。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>はい。<ruby>曲<rt>ま</rt></ruby>がると、<ruby>左<rt>ひだり</rt></ruby>に<ruby>銀行<rt>ぎんこう</rt></ruby>があります。<ruby>郵便<rt>ゆうびん</rt></ruby><ruby>局<rt>きょく</rt></ruby>は、その<ruby>隣<rt>となり</rt></ruby>です。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>ありがとうございます。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は、<ruby>郵便<rt>ゆうびん</rt></ruby><ruby>局<rt>きょく</rt></ruby>へどう<ruby>行<rt>い</rt></ruby>きますか。</p></div>"
     },
     {
@@ -157,7 +157,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "zh": "正確答案是第3個選項。她在第二站下電車，換搭5號公車。「第二」指的是車站，不是公車號碼。",
         "ko": "정답은 3번입니다. 두 번째 역에서 전철을 내려 5번 버스로 갈아탑니다. '두 번째'는 역의 순서이지 버스 번호가 아닙니다."
       },
-      "audio_file": "audio/listening/n5_q6.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q6.mp3",
       "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>6<ruby>問<rt>もん</rt></ruby>。<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は、<ruby>電車<rt>でんしゃ</rt></ruby>を<ruby>降<rt>お</rt></ruby>りたあと、<ruby>何番<rt>なんばん</rt></ruby>のバスに<ruby>乗<rt>の</rt></ruby>りますか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span><ruby>友達<rt>ともだち</rt></ruby>の<ruby>家<rt>いえ</rt></ruby>まで、どう<ruby>行<rt>い</rt></ruby>けばいいですか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span><ruby>駅<rt>えき</rt></ruby>から<ruby>電車<rt>でんしゃ</rt></ruby>に<ruby>乗<rt>の</rt></ruby>って、<ruby>二つ<rt>ふたつ</rt></ruby><ruby>目<rt>め</rt></ruby>の<ruby>駅<rt>えき</rt></ruby>で<ruby>降<rt>お</rt></ruby>りてください。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span><ruby>二つ<rt>ふたつ</rt></ruby><ruby>目<rt>め</rt></ruby>の<ruby>駅<rt>えき</rt></ruby>ですね。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>はい。そこでバスに<ruby>乗<rt>の</rt></ruby>りかえます。5<ruby>番<rt>ばん</rt></ruby>のバスです。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>5<ruby>番<rt>ばん</rt></ruby>ですね。わかりました。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は、<ruby>電車<rt>でんしゃ</rt></ruby>を<ruby>降<rt>お</rt></ruby>りたあと、<ruby>何番<rt>なんばん</rt></ruby>のバスに<ruby>乗<rt>の</rt></ruby>りますか。</p></div>"
     },
     {
@@ -183,7 +183,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "zh": "正確答案是第1個選項。媽媽說「加入砂糖，好好攪拌」。加熱平底鍋要等之後。",
         "ko": "정답은 1번입니다. 어머니가 '설탕을 넣고 잘 섞어'라고 했습니다. 프라이팬을 데우는 것은 그다음입니다."
       },
-      "audio_file": "audio/listening/n5_q7.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q7.mp3",
       "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>7<ruby>問<rt>もん</rt></ruby>。<ruby>男<rt>おとこ</rt></ruby>の<ruby>子<rt>こ</rt></ruby>は、<ruby>卵<rt>たまご</rt></ruby>をわったあと、<ruby>何<rt>なに</rt></ruby>をしますか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>お<ruby>母<rt>かあ</rt></ruby>さん、<ruby>卵<rt>たまご</rt></ruby>をわったよ。<ruby>次<rt>つぎ</rt></ruby>は<ruby>何<rt>なに</rt></ruby>をするの？</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span><ruby>砂糖<rt>さとう</rt></ruby>を<ruby>入<rt>い</rt></ruby>れて、よくまぜてね。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>フライパンは？</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>フライパンは、そのあとで<ruby>温<rt>あたた</rt></ruby>めるの。まず<ruby>砂糖<rt>さとう</rt></ruby>ね。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>わかった。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。<ruby>男<rt>おとこ</rt></ruby>の<ruby>子<rt>こ</rt></ruby>は、<ruby>卵<rt>たまご</rt></ruby>をわったあと、<ruby>何<rt>なに</rt></ruby>をしますか。</p></div>"
     },
     {
@@ -209,7 +209,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "zh": "正確答案是第2個選項。早上下雨，所以帶傘。中午會變熱，不需要毛衣，但要帶帽子。",
         "ko": "정답은 2번입니다. 아침에 비가 오니 우산을 가져갑니다. 낮에는 더워서 스웨터는 필요 없고 모자는 가져갑니다."
       },
-      "audio_file": "audio/listening/n5_q8.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q8.mp3",
       "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>8<ruby>問<rt>もん</rt></ruby>。<ruby>二人<rt>ふたり</rt></ruby>は、<ruby>遠足<rt>えんそく</rt></ruby>に<ruby>何<rt>なに</rt></ruby>を<ruby>持<rt>も</rt></ruby>っていきますか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>あした、<ruby>朝<rt>あさ</rt></ruby>は<ruby>雨<rt>あめ</rt></ruby>で、<ruby>昼<rt>ひる</rt></ruby>から<ruby>晴<rt>は</rt></ruby>れるって。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>じゃあ、かさは<ruby>持<rt>も</rt></ruby>っていく？</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>うん、<ruby>持<rt>も</rt></ruby>っていこう。<ruby>昼<rt>ひる</rt></ruby>は<ruby>暑<rt>あつ</rt></ruby>くなるから、セーターはいらないね。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span><ruby>帽子<rt>ぼうし</rt></ruby>は？</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span><ruby>帽子<rt>ぼうし</rt></ruby>は<ruby>持<rt>も</rt></ruby>っていったほうがいいよ。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>そうだね。そうしよう。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。<ruby>二人<rt>ふたり</rt></ruby>は、<ruby>遠足<rt>えんそく</rt></ruby>に<ruby>何<rt>なに</rt></ruby>を<ruby>持<rt>も</rt></ruby>っていきますか。</p></div>"
     },
     {
@@ -235,7 +235,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "zh": "正確答案是第4個選項。蛋糕買兩個，布丁從三個改成一個。兩個加一個，總共三個。",
         "ko": "정답은 4번입니다. 케이크는 2개, 푸딩은 3개에서 1개로 바뀌었습니다. 2개와 1개로 모두 3개입니다."
       },
-      "audio_file": "audio/listening/n5_q9.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q9.mp3",
       "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>9<ruby>問<rt>もん</rt></ruby>。<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は、<ruby>全部<rt>ぜんぶ</rt></ruby>でいくつ<ruby>買<rt>か</rt></ruby>いますか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>すみません。ケーキを2つと、プリンを3つください。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>はい。ケーキ2つと、プリン3つですね。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>すみません、やっぱりプリンは1つにします。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>ケーキ2つと、プリン1つですね。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>はい、お<ruby>願<rt>ねが</rt></ruby>いします。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は、<ruby>全部<rt>ぜんぶ</rt></ruby>でいくつ<ruby>買<rt>か</rt></ruby>いますか。</p></div>"
     },
     {
@@ -261,7 +261,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "zh": "正確答案是第1個選項。因為會下雨，集合地點從校門口改到體育館。時間仍是八點半。",
         "ko": "정답은 1번입니다. 비가 와서 집합 장소가 교문 앞에서 체육관으로 바뀌었습니다. 시간은 8시 반 그대로입니다."
       },
-      "audio_file": "audio/listening/n5_q10.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q10.mp3",
       "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>10<ruby>問<rt>もん</rt></ruby>。あした、みんなはどこに<ruby>集<rt>あつ</rt></ruby>まりますか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>みなさん、あしたはバスで<ruby>出<rt>で</rt></ruby>かけます。<ruby>集合<rt>しゅうごう</rt></ruby>は<ruby>学校<rt>がっこう</rt></ruby>の<ruby>門<rt>もん</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>でしたが、<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>るそうなので、<ruby>体育館<rt>たいいくかん</rt></ruby>に<ruby>変<rt>か</rt></ruby>わります。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span><ruby>体育館<rt>たいいくかん</rt></ruby>ですね。<ruby>時間<rt>じかん</rt></ruby>も<ruby>変<rt>か</rt></ruby>わりますか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>いいえ、<ruby>時間<rt>じかん</rt></ruby>は<ruby>同<rt>おな</rt></ruby>じで、8<ruby>時<rt>じ</rt></ruby><ruby>半<rt>はん</rt></ruby>です。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>わかりました。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。あした、みんなはどこに<ruby>集<rt>あつ</rt></ruby>まりますか。</p></div>"
     },
     {
@@ -287,7 +287,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "zh": "正確答案是第2個選項。女生負責洗衣服。男生先打掃，之後再去買東西。垃圾已經倒過了。",
         "ko": "정답은 2번입니다. 여자가 빨래를 합니다. 남자는 먼저 청소를 하고 그다음에 장을 보러 갑니다. 쓰레기는 이미 내놓았습니다."
       },
-      "audio_file": "audio/listening/n5_q11.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q11.mp3",
       "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>11<ruby>問<rt>もん</rt></ruby>。<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は、まず<ruby>何<rt>なに</rt></ruby>をしますか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>きょうは<ruby>私<rt>わたし</rt></ruby>が<ruby>洗濯<rt>せんたく</rt></ruby>をするから、そうじをしてくれる？</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>いいよ。ごみは？</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>ごみは<ruby>朝<rt>あさ</rt></ruby>、<ruby>出<rt>だ</rt></ruby>したよ。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>じゃあ、そうじをして、そのあと<ruby>買<rt>か</rt></ruby>い<ruby>物<rt>もの</rt></ruby>に<ruby>行<rt>い</rt></ruby>ってくるね。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>ありがとう。お<ruby>願<rt>ねが</rt></ruby>い。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は、まず<ruby>何<rt>なに</rt></ruby>をしますか。</p></div>"
     },
     {
@@ -313,7 +313,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "zh": "正確答案是第3個選項。醫生說「早上和晚上飯後吃」。中午不用吃。",
         "ko": "정답은 3번입니다. 의사가 '아침과 저녁에 식사 후에 드세요'라고 했습니다. 점심에는 먹지 않아도 됩니다."
       },
-      "audio_file": "audio/listening/n5_q12.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q12.mp3",
       "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>12<ruby>問<rt>もん</rt></ruby>。<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は、<ruby>薬<rt>くすり</rt></ruby>をいつ<ruby>飲<rt>の</rt></ruby>みますか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span><ruby>熱<rt>ねつ</rt></ruby>はありませんが、のどが<ruby>少<rt>すこ</rt></ruby>し<ruby>赤<rt>あか</rt></ruby>いですね。<ruby>薬<rt>くすり</rt></ruby>を<ruby>出<rt>だ</rt></ruby>します。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>いつ<ruby>飲<rt>の</rt></ruby>みますか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span><ruby>朝<rt>あさ</rt></ruby>と<ruby>晩<rt>ばん</rt></ruby>に、ごはんを<ruby>食<rt>た</rt></ruby>べたあとで<ruby>飲<rt>の</rt></ruby>んでください。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span><ruby>昼<rt>ひる</rt></ruby>は<ruby>飲<rt>の</rt></ruby>まなくてもいいですか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>はい、<ruby>昼<rt>ひる</rt></ruby>は<ruby>飲<rt>の</rt></ruby>まなくていいですよ。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>わかりました。ありがとうございました。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は、<ruby>薬<rt>くすり</rt></ruby>をいつ<ruby>飲<rt>の</rt></ruby>みますか。</p></div>"
     },
     {
@@ -339,7 +339,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "zh": "正確答案是第4個選項。星期六她要上班，所以改在前一天的星期五。她六點下班，所以訂七點。",
         "ko": "정답은 4번입니다. 토요일에는 일이 있어서 전날인 금요일로 합니다. 일이 6시에 끝나므로 시간은 7시입니다."
       },
-      "audio_file": "audio/listening/n5_q13.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q13.mp3",
       "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>13<ruby>問<rt>もん</rt></ruby>。お<ruby>母<rt>かあ</rt></ruby>さんの<ruby>誕生日<rt>たんじょうび</rt></ruby>パーティーは、<ruby>何<rt>なん</rt></ruby><ruby>曜日<rt>ようび</rt></ruby>の<ruby>何時<rt>なんじ</rt></ruby>ですか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>お<ruby>母<rt>かあ</rt></ruby>さんの<ruby>誕生日<rt>たんじょうび</rt></ruby>パーティーは、<ruby>土曜日<rt>どようび</rt></ruby>だよね。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span><ruby>土曜日<rt>どようび</rt></ruby>は<ruby>私<rt>わたし</rt></ruby>が<ruby>仕事<rt>しごと</rt></ruby>なの。<ruby>前<rt>まえ</rt></ruby>の<ruby>日<rt>ひ</rt></ruby>の<ruby>金曜日<rt>きんようび</rt></ruby>の<ruby>夜<rt>よる</rt></ruby>はどう？</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>いいよ。<ruby>何時<rt>なんじ</rt></ruby>にする？</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span><ruby>仕事<rt>しごと</rt></ruby>は6<ruby>時<rt>じ</rt></ruby>までだから、7<ruby>時<rt>じ</rt></ruby>ならだいじょうぶ。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>じゃあ、7<ruby>時<rt>じ</rt></ruby>にレストランを<ruby>予約<rt>よやく</rt></ruby>するね。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。お<ruby>母<rt>かあ</rt></ruby>さんの<ruby>誕生日<rt>たんじょうび</rt></ruby>パーティーは、<ruby>何<rt>なん</rt></ruby><ruby>曜日<rt>ようび</rt></ruby>の<ruby>何時<rt>なんじ</rt></ruby>ですか。</p></div>"
     },
     {
@@ -365,7 +365,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "zh": "正確答案是第1個選項。書在一樓歸還。要在二樓櫃檯歸還的只有CD。",
         "ko": "정답은 1번입니다. 책은 1층에서 반납합니다. 2층 접수처에서 반납하는 것은 CD뿐입니다."
       },
-      "audio_file": "audio/listening/n5_q14.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q14.mp3",
       "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>14<ruby>問<rt>もん</rt></ruby>。<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は、2<ruby>階<rt>かい</rt></ruby>で<ruby>何<rt>なに</rt></ruby>を<ruby>返<rt>かえ</rt></ruby>しますか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>あの、<ruby>借<rt>か</rt></ruby>りたものを<ruby>返<rt>かえ</rt></ruby>したいんですが。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span><ruby>本<rt>ほん</rt></ruby>は1<ruby>階<rt>かい</rt></ruby>で<ruby>返<rt>かえ</rt></ruby>してください。でも、CDは2<ruby>階<rt>かい</rt></ruby>の<ruby>受付<rt>うけつけ</rt></ruby>です。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span><ruby>私<rt>わたし</rt></ruby>は、<ruby>本<rt>ほん</rt></ruby>を3<ruby>冊<rt>さつ</rt></ruby>とCDを1<ruby>枚<rt>まい</rt></ruby><ruby>借<rt>か</rt></ruby>りました。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>じゃあ、<ruby>本<rt>ほん</rt></ruby>はここで<ruby>受<rt>う</rt></ruby>け<ruby>取<rt>と</rt></ruby>ります。CDは2<ruby>階<rt>かい</rt></ruby>に<ruby>持<rt>も</rt></ruby>っていってください。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>わかりました。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は、2<ruby>階<rt>かい</rt></ruby>で<ruby>何<rt>なに</rt></ruby>を<ruby>返<rt>かえ</rt></ruby>しますか。</p></div>"
     },
     {
@@ -391,7 +391,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "zh": "正確答案是第3個選項。男生先說熱的，後來改口說「還是點冰的」。食物是三明治。",
         "ko": "정답은 3번입니다. 남자는 처음에 따뜻한 것을 말했다가 '역시 아이스로 하겠어요'라고 바꿨습니다. 음식은 샌드위치입니다."
       },
-      "audio_file": "audio/listening/n5_q15.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q15.mp3",
       "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>15<ruby>問<rt>もん</rt></ruby>。<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は、<ruby>何<rt>なに</rt></ruby>を<ruby>注文<rt>ちゅうもん</rt></ruby>しましたか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>すみません。サンドイッチとコーヒーをください。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>コーヒーは、ホットとアイスがありますが。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>ホットでお<ruby>願<rt>ねが</rt></ruby>いします。すみません、きょうは<ruby>暑<rt>あつ</rt></ruby>いので、やっぱりアイスにします。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>アイスコーヒーですね。かしこまりました。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は、<ruby>何<rt>なに</rt></ruby>を<ruby>注文<rt>ちゅうもん</rt></ruby>しましたか。</p></div>"
     },
     {
@@ -417,7 +417,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "zh": "正確答案是第2個選項。開始時間從十點改成十一點。結束時間沒變，仍是十二點半。",
         "ko": "정답은 2번입니다. 시작 시간이 10시에서 11시로 바뀌었습니다. 끝나는 시간은 그대로 12시 반입니다."
       },
-      "audio_file": "audio/listening/n5_q16.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q16.mp3",
       "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>16<ruby>問<rt>もん</rt></ruby>。あしたの<ruby>授業<rt>じゅぎょう</rt></ruby>は、<ruby>何時<rt>なんじ</rt></ruby>から<ruby>何時<rt>なんじ</rt></ruby>までですか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span><ruby>先生<rt>せんせい</rt></ruby>、あしたの<ruby>授業<rt>じゅぎょう</rt></ruby>は10<ruby>時<rt>じ</rt></ruby>からですか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>10<ruby>時<rt>じ</rt></ruby>からの<ruby>予定<rt>よてい</rt></ruby>でしたが、11<ruby>時<rt>じ</rt></ruby>からにします。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>11<ruby>時<rt>じ</rt></ruby>からですね。<ruby>終<rt>お</rt></ruby>わる<ruby>時間<rt>じかん</rt></ruby>も<ruby>変<rt>か</rt></ruby>わりますか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span><ruby>終<rt>お</rt></ruby>わるのは、<ruby>前<rt>まえ</rt></ruby>と<ruby>同<rt>おな</rt></ruby>じ12<ruby>時<rt>じ</rt></ruby><ruby>半<rt>はん</rt></ruby>です。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>わかりました。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。あしたの<ruby>授業<rt>じゅぎょう</rt></ruby>は、<ruby>何時<rt>なんじ</rt></ruby>から<ruby>何時<rt>なんじ</rt></ruby>までですか。</p></div>"
     },
     {
@@ -443,7 +443,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "zh": "正確答案是第4個選項。一件800日圓，但買兩件是1,400日圓。她買兩件，所以付1,400日圓。",
         "ko": "정답은 4번입니다. 한 장에 800엔이지만 두 장을 사면 1,400엔이 됩니다. 여자는 두 장을 사므로 1,400엔을 냅니다."
       },
-      "audio_file": "audio/listening/n5_q17.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q17.mp3",
       "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>17<ruby>問<rt>もん</rt></ruby>。<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は、いくら<ruby>払<rt>はら</rt></ruby>いますか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>このTシャツは、いくらですか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>1<ruby>枚<rt>まい</rt></ruby>800<ruby>円<rt>えん</rt></ruby>です。2<ruby>枚<rt>まい</rt></ruby><ruby>買<rt>か</rt></ruby>うと、1,400<ruby>円<rt>えん</rt></ruby>になります。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>そうですか。<ruby>友達<rt>ともだち</rt></ruby>にもあげたいので、2<ruby>枚<rt>まい</rt></ruby>ください。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>ありがとうございます。2<ruby>枚<rt>まい</rt></ruby>で1,400<ruby>円<rt>えん</rt></ruby>です。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は、いくら<ruby>払<rt>はら</rt></ruby>いますか。</p></div>"
     },
     {
@@ -469,7 +469,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "zh": "正確答案是第2個選項。早餐在二樓餐廳，七點到九點供應。十點是退房時間。",
         "ko": "정답은 2번입니다. 아침 식사는 2층 식당에서 7시부터 9시까지입니다. 10시는 체크아웃 시간입니다."
       },
-      "audio_file": "audio/listening/n5_q18.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q18.mp3",
       "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>18<ruby>問<rt>もん</rt></ruby>。<ruby>朝<rt>あさ</rt></ruby>ごはんは、どこで、<ruby>何時<rt>なんじ</rt></ruby>までですか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>すみません。<ruby>朝<rt>あさ</rt></ruby>ごはんは<ruby>何時<rt>なんじ</rt></ruby>からですか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>7<ruby>時<rt>じ</rt></ruby>から9<ruby>時<rt>じ</rt></ruby>までです。2<ruby>階<rt>かい</rt></ruby>の<ruby>食堂<rt>しょくどう</rt></ruby>でどうぞ。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>2<ruby>階<rt>かい</rt></ruby>ですね。チェックアウトは<ruby>何時<rt>なんじ</rt></ruby>ですか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>10<ruby>時<rt>じ</rt></ruby>です。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>ありがとうございます。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。<ruby>朝<rt>あさ</rt></ruby>ごはんは、どこで、<ruby>何時<rt>なんじ</rt></ruby>までですか。</p></div>"
     },
     {
@@ -495,7 +495,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "zh": "正確答案是第1個選項。男士說他很早起床，但公車遲遲不來，所以是因為公車誤點。雨傘只是回家去拿，並沒有去買。",
         "ko": "정답은 1번입니다. 남자는 일찍 일어났지만 버스가 좀처럼 오지 않았다고 말합니다. 버스가 늦었기 때문입니다. 우산은 집에 가지러 돌아갔을 뿐 사러 간 것은 아닙니다."
       },
-      "audio_file": "audio/listening/n5_q19.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q19.mp3",
       "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>19<ruby>問<rt>もん</rt></ruby>。<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は どうして <ruby>遅<rt>おく</rt></ruby>れましたか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>おはようございます。<ruby>山田<rt>やまだ</rt></ruby>さん、<ruby>今日<rt>きょう</rt></ruby>は <ruby>遅<rt>おそ</rt></ruby>かったですね。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>すみません。きょうは <ruby>早<rt>はや</rt></ruby>く <ruby>起<rt>お</rt></ruby>きましたが、バスが なかなか <ruby>来<rt>き</rt></ruby>ませんでした。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span><ruby>雨<rt>あめ</rt></ruby>だから、<ruby>道<rt>みち</rt></ruby>が <ruby>混<rt>こ</rt></ruby>んでいたんですね。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>はい。それに、かさも <ruby>忘<rt>わす</rt></ruby>れて、<ruby>一度<rt>いちど</rt></ruby> <ruby>家<rt>いえ</rt></ruby>に <ruby>戻<rt>もど</rt></ruby>りました。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は どうして <ruby>遅<rt>おく</rt></ruby>れましたか。</p></div>"
     },
     {
@@ -521,7 +521,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "zh": "正確答案是第3個選項。男士說不是在店裡買的，而是妹妹做的。她沒有請媽媽教，而是看著書一個人做的。",
         "ko": "정답은 3번입니다. 가게에서 산 게 아니라 여동생이 만들었다고 합니다. 어머니께 배운 것이 아니라 책을 보고 혼자 만들었습니다."
       },
-      "audio_file": "audio/listening/n5_q20.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q20.mp3",
       "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>20<ruby>問<rt>もん</rt></ruby>。ケーキを <ruby>作<rt>つく</rt></ruby>ったのは だれですか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>わあ、おいしそうな ケーキですね。お<ruby>店<rt>みせ</rt></ruby>で <ruby>買<rt>か</rt></ruby>いましたか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>いいえ、いもうとが <ruby>作<rt>つく</rt></ruby>りました。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>すごいですね。お<ruby>母<rt>かあ</rt></ruby>さんに <ruby>教<rt>おし</rt></ruby>えて もらったんですか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>いいえ、<ruby>本<rt>ほん</rt></ruby>を <ruby>見<rt>み</rt></ruby>て、<ruby>一人<rt>ひとり</rt></ruby>で <ruby>作<rt>つく</rt></ruby>りました。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。ケーキを <ruby>作<rt>つく</rt></ruby>ったのは だれですか。</p></div>"
     },
     {
@@ -547,7 +547,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "zh": "正確答案是第4個選項。要去的人是女士、山田先生、小林小姐和男士，共四人。田中先生因為工作不能去，所以買四張。",
         "ko": "정답은 4번입니다. 가는 사람은 여자, 야마다 씨, 고바야시 씨, 남자 이렇게 4명입니다. 다나카 씨는 일 때문에 못 가므로 4장입니다."
       },
-      "audio_file": "audio/listening/n5_q21.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q21.mp3",
       "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>21<ruby>問<rt>もん</rt></ruby>。<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は <ruby>映画<rt>えいが</rt></ruby>の チケットを <ruby>何枚<rt>なんまい</rt></ruby> <ruby>買<rt>か</rt></ruby>いますか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span><ruby>日曜日<rt>にちようび</rt></ruby>の <ruby>映画<rt>えいが</rt></ruby>、みんなで <ruby>行<rt>い</rt></ruby>きませんか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>いいですね。<ruby>田中<rt>たなか</rt></ruby>さんも <ruby>行<rt>い</rt></ruby>きますか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span><ruby>田中<rt>たなか</rt></ruby>さんは <ruby>仕事<rt>しごと</rt></ruby>で <ruby>行<rt>い</rt></ruby>けません。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>じゃあ、わたしと <ruby>山田<rt>やまだ</rt></ruby>さんと <ruby>小林<rt>こばやし</rt></ruby>さんと、あなたですね。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>はい。それでは、チケットを <ruby>買<rt>か</rt></ruby>っておきます。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は <ruby>映画<rt>えいが</rt></ruby>の チケットを <ruby>何枚<rt>なんまい</rt></ruby> <ruby>買<rt>か</rt></ruby>いますか。</p></div>"
     },
     {
@@ -573,7 +573,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "zh": "正確答案是第2個選項。傍晚學了一小時，晚上學了兩小時，合計三小時。早上沒有念書，而是去跑步。",
         "ko": "정답은 2번입니다. 저녁에 1시간, 밤에 2시간 공부했으니 모두 3시간입니다. 아침에는 공부하지 않고 달렸습니다."
       },
-      "audio_file": "audio/listening/n5_q22.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q22.mp3",
       "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>22<ruby>問<rt>もん</rt></ruby>。<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は きのう、<ruby>全部<rt>ぜんぶ</rt></ruby>で <ruby>何時間<rt>なんじかん</rt></ruby> <ruby>勉強<rt>べんきょう</rt></ruby>しましたか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>きのうは <ruby>日曜日<rt>にちようび</rt></ruby>でしたね。<ruby>勉強<rt>べんきょう</rt></ruby>しましたか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>はい。<ruby>夕方<rt>ゆうがた</rt></ruby>に 1<ruby>時間<rt>じかん</rt></ruby>、よるに 2<ruby>時間<rt>じかん</rt></ruby> しました。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span><ruby>朝<rt>あさ</rt></ruby>は しませんでしたか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span><ruby>朝<rt>あさ</rt></ruby>は <ruby>友達<rt>ともだち</rt></ruby>と <ruby>走<rt>はし</rt></ruby>りました。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>そうですか。たくさん <ruby>勉強<rt>べんきょう</rt></ruby>しましたね。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は きのう、<ruby>全部<rt>ぜんぶ</rt></ruby>で <ruby>何時間<rt>なんじかん</rt></ruby> <ruby>勉強<rt>べんきょう</rt></ruby>しましたか。</p></div>"
     },
     {
@@ -599,7 +599,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "zh": "正確答案是第3個選項。男士說象也喜歡，但最喜歡的是猴子。最喜歡象的是女士。",
         "ko": "정답은 3번입니다. 남자는 코끼리도 좋아하지만 가장 좋아하는 것은 원숭이라고 말합니다. 코끼리를 좋아하는 것은 여자입니다."
       },
-      "audio_file": "audio/listening/n5_q23.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q23.mp3",
       "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>23<ruby>問<rt>もん</rt></ruby>。<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は どの <ruby>動物<rt>どうぶつ</rt></ruby>が いちばん <ruby>好<rt>す</rt></ruby>きですか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span><ruby>動物<rt>どうぶつ</rt></ruby><ruby>園<rt>えん</rt></ruby>で、どの <ruby>動物<rt>どうぶつ</rt></ruby>が <ruby>好<rt>す</rt></ruby>きですか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>ぞうも <ruby>好<rt>す</rt></ruby>きですが、いちばん <ruby>好<rt>す</rt></ruby>きなのは さるです。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>さるですか。わたしは ぞうが <ruby>好<rt>す</rt></ruby>きです。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>ぞうは <ruby>大<rt>おお</rt></ruby>きくて <ruby>優<rt>やさ</rt></ruby>しいですね。でも、さるは <ruby>見<rt>み</rt></ruby>ていて おもしろいです。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は どの <ruby>動物<rt>どうぶつ</rt></ruby>が いちばん <ruby>好<rt>す</rt></ruby>きですか。</p></div>"
     },
     {
@@ -625,7 +625,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "zh": "正確答案是第1個選項。去程是搭朋友的車。電車太擠所以沒搭，公車是回程才搭的。",
         "ko": "정답은 1번입니다. 갈 때는 친구 차로 갔습니다. 전철은 붐벼서 타지 않았고 버스는 돌아올 때 탔습니다."
       },
-      "audio_file": "audio/listening/n5_q24.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q24.mp3",
       "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>24<ruby>問<rt>もん</rt></ruby>。<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は きのう、<ruby>何<rt>なん</rt></ruby>で <ruby>海<rt>うみ</rt></ruby>へ <ruby>行<rt>い</rt></ruby>きましたか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>きのうは <ruby>海<rt>うみ</rt></ruby>へ <ruby>行<rt>い</rt></ruby>ったんですよね。<ruby>電車<rt>でんしゃ</rt></ruby>で <ruby>行<rt>い</rt></ruby>きましたか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>いいえ。<ruby>電車<rt>でんしゃ</rt></ruby>は <ruby>混<rt>こ</rt></ruby>んでいるので、<ruby>友達<rt>ともだち</rt></ruby>の <ruby>車<rt>くるま</rt></ruby>で <ruby>行<rt>い</rt></ruby>きました。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>バスも ありますよね。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>はい。でも、<ruby>帰<rt>かえ</rt></ruby>りは バスに しました。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は きのう、<ruby>何<rt>なん</rt></ruby>で <ruby>海<rt>うみ</rt></ruby>へ <ruby>行<rt>い</rt></ruby>きましたか。</p></div>"
     },
     {
@@ -651,7 +651,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "zh": "正確答案是第4個選項。女士原本想吃咖哩，但最後還是選了烏龍麵。拉麵是昨天吃的。",
         "ko": "정답은 4번입니다. 여자는 카레를 먹으려 했지만 역시 우동으로 했다고 말합니다. 라면은 어제 먹었습니다."
       },
-      "audio_file": "audio/listening/n5_q25.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q25.mp3",
       "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>25<ruby>問<rt>もん</rt></ruby>。<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は <ruby>昼<rt>ひる</rt></ruby>ごはんに <ruby>何<rt>なに</rt></ruby>を <ruby>食<rt>た</rt></ruby>べましたか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span><ruby>昼<rt>ひる</rt></ruby>ごはんは <ruby>何<rt>なに</rt></ruby>を <ruby>食<rt>た</rt></ruby>べましたか。カレーですか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>カレーに しようと <ruby>思<rt>おも</rt></ruby>いましたが、やっぱり うどんに しました。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>ラーメンは <ruby>食<rt>た</rt></ruby>べませんでしたか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>ラーメンは きのう <ruby>食<rt>た</rt></ruby>べました。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は <ruby>昼<rt>ひる</rt></ruby>ごはんに <ruby>何<rt>なに</rt></ruby>を <ruby>食<rt>た</rt></ruby>べましたか。</p></div>"
     },
     {
@@ -677,7 +677,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "zh": "正確答案是第2個選項。男士把包包忘在電車裡了。錢包在口袋裡，所以沒有弄丟。",
         "ko": "정답은 2번입니다. 남자는 전철 안에 가방을 두고 내렸습니다. 지갑은 주머니에 있으므로 잃어버리지 않았습니다."
       },
-      "audio_file": "audio/listening/n5_q26.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q26.mp3",
       "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>26<ruby>問<rt>もん</rt></ruby>。<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は どうしましたか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span><ruby>顔色<rt>かおいろ</rt></ruby>が よくないですね。どうしたんですか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span><ruby>電車<rt>でんしゃ</rt></ruby>の <ruby>中<rt>なか</rt></ruby>に かばんを <ruby>忘<rt>わす</rt></ruby>れました。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span><ruby>大変<rt>たいへん</rt></ruby>ですね。<ruby>財布<rt>さいふ</rt></ruby>も <ruby>入<rt>はい</rt></ruby>っていましたか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>いいえ、<ruby>財布<rt>さいふ</rt></ruby>は ポケットに あります。<ruby>本<rt>ほん</rt></ruby>と ノートが <ruby>入<rt>はい</rt></ruby>っています。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span><ruby>駅<rt>えき</rt></ruby>に <ruby>電話<rt>でんわ</rt></ruby>しましたか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>はい。<ruby>夕方<rt>ゆうがた</rt></ruby>に <ruby>取<rt>と</rt></ruby>りに <ruby>行<rt>い</rt></ruby>きます。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は どうしましたか。</p></div>"
     },
     {
@@ -703,7 +703,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "zh": "正確答案是第1個選項。男士那天不用上班，理由是要幫妹妹搬家。",
         "ko": "정답은 1번입니다. 일은 쉬는 날입니다. 여동생의 이사를 도와야 해서 갈 수 없습니다."
       },
-      "audio_file": "audio/listening/n5_q27.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q27.mp3",
       "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>27<ruby>問<rt>もん</rt></ruby>。<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は どうして <ruby>土曜日<rt>どようび</rt></ruby>の パーティーに <ruby>行<rt>い</rt></ruby>けませんか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span><ruby>土曜日<rt>どようび</rt></ruby>の パーティー、<ruby>来<rt>こ</rt></ruby>られますか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span><ruby>仕事<rt>しごと</rt></ruby>は <ruby>休<rt>やす</rt></ruby>みですが、いもうとの <ruby>引<rt>ひ</rt></ruby>っ<ruby>越<rt>こ</rt></ruby>しを <ruby>手伝<rt>てつだ</rt></ruby>います。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>そうですか。<ruby>残念<rt>ざんねん</rt></ruby>です。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>すみません。また <ruby>誘<rt>さそ</rt></ruby>ってください。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は どうして <ruby>土曜日<rt>どようび</rt></ruby>の パーティーに <ruby>行<rt>い</rt></ruby>けませんか。</p></div>"
     },
     {
@@ -729,7 +729,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "zh": "正確答案是第3個選項。星期一要出差，星期二下午有客人來，所以都不行。最後決定星期三早上。",
         "ko": "정답은 3번입니다. 월요일은 출장, 화요일 오후는 손님이 오므로 안 됩니다. 수요일 아침으로 정했습니다."
       },
-      "audio_file": "audio/listening/n5_q28.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q28.mp3",
       "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>28<ruby>問<rt>もん</rt></ruby>。<ruby>会議<rt>かいぎ</rt></ruby>は いつに なりましたか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>らいしゅうの <ruby>会議<rt>かいぎ</rt></ruby>ですが、<ruby>月曜日<rt>げつようび</rt></ruby>の <ruby>朝<rt>あさ</rt></ruby>は どうですか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span><ruby>月曜日<rt>げつようび</rt></ruby>は <ruby>出張<rt>しゅっちょう</rt></ruby>です。<ruby>火曜日<rt>かようび</rt></ruby>の <ruby>午後<rt>ごご</rt></ruby>は どうですか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span><ruby>火曜日<rt>かようび</rt></ruby>の <ruby>午後<rt>ごご</rt></ruby>は お<ruby>客<rt>きゃく</rt></ruby>さんが <ruby>来<rt>き</rt></ruby>ます。<ruby>水曜日<rt>すいようび</rt></ruby>の <ruby>朝<rt>あさ</rt></ruby>は どうですか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span><ruby>水曜日<rt>すいようび</rt></ruby>の <ruby>朝<rt>あさ</rt></ruby>なら <ruby>大丈夫<rt>だいじょうぶ</rt></ruby>です。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>では、<ruby>水曜日<rt>すいようび</rt></ruby>の <ruby>朝<rt>あさ</rt></ruby>に しましょう。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。<ruby>会議<rt>かいぎ</rt></ruby>は いつに なりましたか。</p></div>"
     },
     {
@@ -755,7 +755,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "zh": "正確答案是第2個選項。花去年送過了，包包太貴，所以今年打算送絲巾。",
         "ko": "정답은 2번입니다. 꽃은 작년에 주었고 가방은 비쌉니다. 올해는 스카프로 하려고 합니다."
       },
-      "audio_file": "audio/listening/n5_q29.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q29.mp3",
       "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>29<ruby>問<rt>もん</rt></ruby>。<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は お<ruby>母<rt>かあ</rt></ruby>さんの <ruby>誕生日<rt>たんじょうび</rt></ruby>に <ruby>何<rt>なに</rt></ruby>を あげますか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>お<ruby>母<rt>かあ</rt></ruby>さんの <ruby>誕生日<rt>たんじょうび</rt></ruby>に、<ruby>何<rt>なに</rt></ruby>を あげますか。<ruby>花<rt>はな</rt></ruby>は どうですか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span><ruby>去年<rt>きょねん</rt></ruby>も <ruby>花<rt>はな</rt></ruby>でした。<ruby>今年<rt>ことし</rt></ruby>は スカーフに しようと <ruby>思<rt>おも</rt></ruby>います。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>かばんも いいですよ。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>かばんは ちょっと <ruby>高<rt>たか</rt></ruby>いです。スカーフは 2,000<ruby>円<rt>えん</rt></ruby>ぐらいです。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は お<ruby>母<rt>かあ</rt></ruby>さんの <ruby>誕生日<rt>たんじょうび</rt></ruby>に <ruby>何<rt>なに</rt></ruby>を あげますか。</p></div>"
     },
     {
@@ -781,7 +781,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "zh": "正確答案是第4個選項。襯衫原價1,500日圓，今天便宜300日圓，所以付1,200日圓。",
         "ko": "정답은 4번입니다. 셔츠는 1,500엔인데 오늘은 300엔 싸집니다. 그래서 1,200엔입니다."
       },
-      "audio_file": "audio/listening/n5_q30.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q30.mp3",
       "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>30<ruby>問<rt>もん</rt></ruby>。<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は シャツに いくら はらいますか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>すみません、この シャツは いくらですか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>1,500<ruby>円<rt>えん</rt></ruby>です。でも、きょうは 300<ruby>円<rt>えん</rt></ruby> <ruby>安<rt>やす</rt></ruby>くなります。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>そうですか。じゃあ、これを ください。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は シャツに いくら はらいますか。</p></div>"
     },
     {
@@ -807,7 +807,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "zh": "正確答案是第2個選項。車站人太多，書店明天休息，最後決定在公園入口見面。",
         "ko": "정답은 2번입니다. 역은 사람이 많고 서점은 내일 쉽니다. 결국 공원 입구에서 만나기로 했습니다."
       },
-      "audio_file": "audio/listening/n5_q31.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q31.mp3",
       "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>31<ruby>問<rt>もん</rt></ruby>。<ruby>二人<rt>ふたり</rt></ruby>は あした、どこで <ruby>会<rt>あ</rt></ruby>いますか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>あした、<ruby>駅<rt>えき</rt></ruby>で <ruby>会<rt>あ</rt></ruby>いましょうか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span><ruby>駅<rt>えき</rt></ruby>は <ruby>人<rt>ひと</rt></ruby>が <ruby>多<rt>おお</rt></ruby>いですから、<ruby>駅<rt>えき</rt></ruby>の <ruby>前<rt>まえ</rt></ruby>の <ruby>本屋<rt>ほんや</rt></ruby>は どうですか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>あしたは <ruby>本屋<rt>ほんや</rt></ruby>が <ruby>休<rt>やす</rt></ruby>みですよ。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>じゃあ、<ruby>公園<rt>こうえん</rt></ruby>の <ruby>入口<rt>いりぐち</rt></ruby>は どうですか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>いいですね。そこに しましょう。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。<ruby>二人<rt>ふたり</rt></ruby>は あした、どこで <ruby>会<rt>あ</rt></ruby>いますか。</p></div>"
     },
     {
@@ -833,7 +833,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "zh": "正確答案是第1個選項。他現在是6點起床，5點半是下個月開始的。",
         "ko": "정답은 1번입니다. 지금은 6시에 일어납니다. 5시 반은 다음 달부터입니다."
       },
-      "audio_file": "audio/listening/n5_q32.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q32.mp3",
       "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>32<ruby>問<rt>もん</rt></ruby>。<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は <ruby>今<rt>いま</rt></ruby>、<ruby>何時<rt>なんじ</rt></ruby>に <ruby>起<rt>お</rt></ruby>きていますか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>まいあさ、<ruby>何時<rt>なんじ</rt></ruby>に <ruby>起<rt>お</rt></ruby>きますか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span><ruby>今<rt>いま</rt></ruby>は 6<ruby>時<rt>じ</rt></ruby>に <ruby>起<rt>お</rt></ruby>きます。でも、<ruby>来月<rt>らいげつ</rt></ruby>から 5<ruby>時<rt>じ</rt></ruby><ruby>半<rt>はん</rt></ruby>に <ruby>起<rt>お</rt></ruby>きます。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span><ruby>早<rt>はや</rt></ruby>いですね。どうしてですか。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span><ruby>朝<rt>あさ</rt></ruby> <ruby>走<rt>はし</rt></ruby>りたいからです。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は <ruby>今<rt>いま</rt></ruby>、<ruby>何時<rt>なんじ</rt></ruby>に <ruby>起<rt>お</rt></ruby>きていますか。</p></div>"
     },
     {
@@ -858,7 +858,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "zh": "正確答案是第1個選項。早上遇到人時的招呼語是「おはようございます」。",
         "ko": "정답은 1번입니다. 아침에 사람을 만났을 때의 인사는 「おはようございます」입니다."
       },
-      "audio_file": "audio/listening/n5_q33.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q33.mp3",
       "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>33<ruby>問<rt>もん</rt></ruby>。<ruby>朝<rt>あさ</rt></ruby>、<ruby>学校<rt>がっこう</rt></ruby>で <ruby>先生<rt>せんせい</rt></ruby>に <ruby>会<rt>あ</rt></ruby>いました。<ruby>何<rt>なん</rt></ruby>と <ruby>言<rt>い</rt></ruby>いますか。</p><p><span class=\"font-bold text-[#1995AD]\">1<ruby>番<rt>ばん</rt></ruby>：</span>おはようございます。</p><p><span class=\"font-bold text-[#1995AD]\">2<ruby>番<rt>ばん</rt></ruby>：</span>こんばんは。</p><p><span class=\"font-bold text-[#1995AD]\">3<ruby>番<rt>ばん</rt></ruby>：</span>おやすみなさい。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。<ruby>朝<rt>あさ</rt></ruby>、<ruby>学校<rt>がっこう</rt></ruby>で <ruby>先生<rt>せんせい</rt></ruby>に <ruby>会<rt>あ</rt></ruby>いました。<ruby>何<rt>なん</rt></ruby>と <ruby>言<rt>い</rt></ruby>いますか。</p></div>"
     },
     {
@@ -883,7 +883,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "zh": "正確答案是第2個選項。初次見面時說「はじめまして。どうぞよろしくおねがいします」。",
         "ko": "정답은 2번입니다. 처음 만나는 사람에게는 「はじめまして。どうぞよろしくおねがいします」라고 말합니다."
       },
-      "audio_file": "audio/listening/n5_q34.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q34.mp3",
       "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>34<ruby>問<rt>もん</rt></ruby>。はじめて <ruby>会<rt>あ</rt></ruby>う <ruby>人<rt>ひと</rt></ruby>に <ruby>会<rt>あ</rt></ruby>いました。<ruby>何<rt>なん</rt></ruby>と <ruby>言<rt>い</rt></ruby>いますか。</p><p><span class=\"font-bold text-[#1995AD]\">1<ruby>番<rt>ばん</rt></ruby>：</span>ありがとうございました。</p><p><span class=\"font-bold text-[#1995AD]\">2<ruby>番<rt>ばん</rt></ruby>：</span>はじめまして。どうぞ よろしく おねがいします。</p><p><span class=\"font-bold text-[#1995AD]\">3<ruby>番<rt>ばん</rt></ruby>：</span>おひさしぶりです。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。はじめて <ruby>会<rt>あ</rt></ruby>う <ruby>人<rt>ひと</rt></ruby>に <ruby>会<rt>あ</rt></ruby>いました。<ruby>何<rt>なん</rt></ruby>と <ruby>言<rt>い</rt></ruby>いますか。</p></div>"
     },
     {
@@ -908,7 +908,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "zh": "正確答案是第3個選項。吃飯前說「いただきます」。「ごちそうさまでした」是吃完之後說的。",
         "ko": "정답은 3번입니다. 먹기 전에는 「いただきます」라고 합니다. 「ごちそうさまでした」는 먹은 뒤에 합니다."
       },
-      "audio_file": "audio/listening/n5_q35.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q35.mp3",
       "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>35<ruby>問<rt>もん</rt></ruby>。ごはんを <ruby>食<rt>た</rt></ruby>べる <ruby>前<rt>まえ</rt></ruby>です。<ruby>何<rt>なん</rt></ruby>と <ruby>言<rt>い</rt></ruby>いますか。</p><p><span class=\"font-bold text-[#1995AD]\">1<ruby>番<rt>ばん</rt></ruby>：</span>ごちそうさまでした。</p><p><span class=\"font-bold text-[#1995AD]\">2<ruby>番<rt>ばん</rt></ruby>：</span>いってきます。</p><p><span class=\"font-bold text-[#1995AD]\">3<ruby>番<rt>ばん</rt></ruby>：</span>いただきます。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。ごはんを <ruby>食<rt>た</rt></ruby>べる <ruby>前<rt>まえ</rt></ruby>です。<ruby>何<rt>なん</rt></ruby>と <ruby>言<rt>い</rt></ruby>いますか。</p></div>"
     },
     {
@@ -933,7 +933,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "zh": "正確答案是第2個選項。出門時說「いってきます」。「ただいま」是回到家時說的。",
         "ko": "정답은 2번입니다. 집을 나설 때는 「いってきます」라고 합니다. 「ただいま」는 집에 돌아왔을 때 합니다."
       },
-      "audio_file": "audio/listening/n5_q36.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q36.mp3",
       "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>36<ruby>問<rt>もん</rt></ruby>。<ruby>朝<rt>あさ</rt></ruby>、うちを <ruby>出<rt>で</rt></ruby>ます。<ruby>家族<rt>かぞく</rt></ruby>に <ruby>何<rt>なん</rt></ruby>と <ruby>言<rt>い</rt></ruby>いますか。</p><p><span class=\"font-bold text-[#1995AD]\">1<ruby>番<rt>ばん</rt></ruby>：</span>ただいま。</p><p><span class=\"font-bold text-[#1995AD]\">2<ruby>番<rt>ばん</rt></ruby>：</span>いってきます。</p><p><span class=\"font-bold text-[#1995AD]\">3<ruby>番<rt>ばん</rt></ruby>：</span>おかえりなさい。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。<ruby>朝<rt>あさ</rt></ruby>、うちを <ruby>出<rt>で</rt></ruby>ます。<ruby>家族<rt>かぞく</rt></ruby>に <ruby>何<rt>なん</rt></ruby>と <ruby>言<rt>い</rt></ruby>いますか。</p></div>"
     },
     {
@@ -958,7 +958,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "zh": "正確答案是第1個選項。收到禮物時要道謝，說「ありがとう」。",
         "ko": "정답은 1번입니다. 선물을 받았을 때는 「ありがとう」라고 감사 인사를 합니다."
       },
-      "audio_file": "audio/listening/n5_q37.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q37.mp3",
       "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>37<ruby>問<rt>もん</rt></ruby>。<ruby>友達<rt>ともだち</rt></ruby>が <ruby>誕生日<rt>たんじょうび</rt></ruby>に プレゼントを くれました。<ruby>何<rt>なん</rt></ruby>と <ruby>言<rt>い</rt></ruby>いますか。</p><p><span class=\"font-bold text-[#1995AD]\">1<ruby>番<rt>ばん</rt></ruby>：</span>ありがとう。うれしい。</p><p><span class=\"font-bold text-[#1995AD]\">2<ruby>番<rt>ばん</rt></ruby>：</span>どういたしまして。</p><p><span class=\"font-bold text-[#1995AD]\">3<ruby>番<rt>ばん</rt></ruby>：</span>ごめんなさい。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。<ruby>友達<rt>ともだち</rt></ruby>が <ruby>誕生日<rt>たんじょうび</rt></ruby>に プレゼントを くれました。<ruby>何<rt>なん</rt></ruby>と <ruby>言<rt>い</rt></ruby>いますか。</p></div>"
     },
     {
@@ -983,7 +983,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "zh": "正確答案是第3個選項。不小心踩到別人的腳時，要道歉說「すみません」。",
         "ko": "정답은 3번입니다. 실수로 남의 발을 밟았을 때는 「すみません」이라고 사과합니다."
       },
-      "audio_file": "audio/listening/n5_q38.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q38.mp3",
       "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>38<ruby>問<rt>もん</rt></ruby>。<ruby>電車<rt>でんしゃ</rt></ruby>の <ruby>中<rt>なか</rt></ruby>で、<ruby>知<rt>し</rt></ruby>らない <ruby>人<rt>ひと</rt></ruby>の <ruby>足<rt>あし</rt></ruby>を ふんで しまいました。<ruby>何<rt>なん</rt></ruby>と <ruby>言<rt>い</rt></ruby>いますか。</p><p><span class=\"font-bold text-[#1995AD]\">1<ruby>番<rt>ばん</rt></ruby>：</span>おめでとうございます。</p><p><span class=\"font-bold text-[#1995AD]\">2<ruby>番<rt>ばん</rt></ruby>：</span>どういたしまして。</p><p><span class=\"font-bold text-[#1995AD]\">3<ruby>番<rt>ばん</rt></ruby>：</span>すみません。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。<ruby>電車<rt>でんしゃ</rt></ruby>の <ruby>中<rt>なか</rt></ruby>で、<ruby>知<rt>し</rt></ruby>らない <ruby>人<rt>ひと</rt></ruby>の <ruby>足<rt>あし</rt></ruby>を ふんで しまいました。<ruby>何<rt>なん</rt></ruby>と <ruby>言<rt>い</rt></ruby>いますか。</p></div>"
     },
     {
@@ -1008,7 +1008,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "zh": "正確答案是第2個選項。向陌生人問路時，先說「すみません」，再問「駅はどこですか」。",
         "ko": "정답은 2번입니다. 모르는 사람에게 길을 물을 때는 「すみません」이라고 말을 걸고 「駅はどこですか」라고 묻습니다."
       },
-      "audio_file": "audio/listening/n5_q39.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q39.mp3",
       "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>39<ruby>問<rt>もん</rt></ruby>。<ruby>駅<rt>えき</rt></ruby>へ <ruby>行<rt>い</rt></ruby>く <ruby>道<rt>みち</rt></ruby>が わかりません。<ruby>知<rt>し</rt></ruby>らない <ruby>人<rt>ひと</rt></ruby>に <ruby>何<rt>なん</rt></ruby>と <ruby>言<rt>い</rt></ruby>いますか。</p><p><span class=\"font-bold text-[#1995AD]\">1<ruby>番<rt>ばん</rt></ruby>：</span>ありがとうございました。</p><p><span class=\"font-bold text-[#1995AD]\">2<ruby>番<rt>ばん</rt></ruby>：</span>すみません、<ruby>駅<rt>えき</rt></ruby>は どこですか。</p><p><span class=\"font-bold text-[#1995AD]\">3<ruby>番<rt>ばん</rt></ruby>：</span>いってらっしゃい。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。<ruby>駅<rt>えき</rt></ruby>へ <ruby>行<rt>い</rt></ruby>く <ruby>道<rt>みち</rt></ruby>が わかりません。<ruby>知<rt>し</rt></ruby>らない <ruby>人<rt>ひと</rt></ruby>に <ruby>何<rt>なん</rt></ruby>と <ruby>言<rt>い</rt></ruby>いますか。</p></div>"
     },
     {
@@ -1033,7 +1033,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "zh": "正確答案是第1個選項。詢問是否可以坐時，說「すわってもいいですか」。",
         "ko": "정답은 1번입니다. 앉아도 되는지 물을 때는 「すわってもいいですか」라고 합니다."
       },
-      "audio_file": "audio/listening/n5_q40.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q40.mp3",
       "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>40<ruby>問<rt>もん</rt></ruby>。<ruby>電車<rt>でんしゃ</rt></ruby>で、となりの <ruby>席<rt>せき</rt></ruby>が あいて います。<ruby>知<rt>し</rt></ruby>らない <ruby>人<rt>ひと</rt></ruby>に <ruby>何<rt>なん</rt></ruby>と <ruby>言<rt>い</rt></ruby>いますか。</p><p><span class=\"font-bold text-[#1995AD]\">1<ruby>番<rt>ばん</rt></ruby>：</span>ここに すわっても いいですか。</p><p><span class=\"font-bold text-[#1995AD]\">2<ruby>番<rt>ばん</rt></ruby>：</span>ここに すわって ください。</p><p><span class=\"font-bold text-[#1995AD]\">3<ruby>番<rt>ばん</rt></ruby>：</span>ここに すわりました。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。<ruby>電車<rt>でんしゃ</rt></ruby>で、となりの <ruby>席<rt>せき</rt></ruby>が あいて います。<ruby>知<rt>し</rt></ruby>らない <ruby>人<rt>ひと</rt></ruby>に <ruby>何<rt>なん</rt></ruby>と <ruby>言<rt>い</rt></ruby>いますか。</p></div>"
     },
     {
@@ -1058,7 +1058,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "zh": "正確答案是第3個選項。希望老師說慢一點時，說「ゆっくりはなしてください」。",
         "ko": "정답은 3번입니다. 선생님께 천천히 말해 달라고 할 때는 「ゆっくりはなしてください」라고 합니다."
       },
-      "audio_file": "audio/listening/n5_q41.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q41.mp3",
       "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>41<ruby>問<rt>もん</rt></ruby>。<ruby>先生<rt>せんせい</rt></ruby>の <ruby>話<rt>はなし</rt></ruby>が <ruby>速<rt>はや</rt></ruby>くて わかりません。<ruby>先生<rt>せんせい</rt></ruby>に <ruby>何<rt>なん</rt></ruby>と <ruby>言<rt>い</rt></ruby>いますか。</p><p><span class=\"font-bold text-[#1995AD]\">1<ruby>番<rt>ばん</rt></ruby>：</span>もう すこし ゆっくり <ruby>話<rt>はな</rt></ruby>しましょうか。</p><p><span class=\"font-bold text-[#1995AD]\">2<ruby>番<rt>ばん</rt></ruby>：</span>もう すこし ゆっくり <ruby>話<rt>はな</rt></ruby>しました。</p><p><span class=\"font-bold text-[#1995AD]\">3<ruby>番<rt>ばん</rt></ruby>：</span>もう すこし ゆっくり <ruby>話<rt>はな</rt></ruby>して ください。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。<ruby>先生<rt>せんせい</rt></ruby>の <ruby>話<rt>はなし</rt></ruby>が <ruby>速<rt>はや</rt></ruby>くて わかりません。<ruby>先生<rt>せんせい</rt></ruby>に <ruby>何<rt>なん</rt></ruby>と <ruby>言<rt>い</rt></ruby>いますか。</p></div>"
     },
     {
@@ -1083,7 +1083,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "zh": "正確答案是第2個選項。主動提出幫忙時，用「〜ましょうか」。",
         "ko": "정답은 2번입니다. 도움을 제안할 때는 「〜ましょうか」를 씁니다."
       },
-      "audio_file": "audio/listening/n5_q42.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q42.mp3",
       "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>42<ruby>問<rt>もん</rt></ruby>。<ruby>友達<rt>ともだち</rt></ruby>が おもい にもつを もって います。<ruby>手伝<rt>てつだ</rt></ruby>いたいです。<ruby>何<rt>なん</rt></ruby>と <ruby>言<rt>い</rt></ruby>いますか。</p><p><span class=\"font-bold text-[#1995AD]\">1<ruby>番<rt>ばん</rt></ruby>：</span>にもつを もって ください。</p><p><span class=\"font-bold text-[#1995AD]\">2<ruby>番<rt>ばん</rt></ruby>：</span>にもつを もちましょうか。</p><p><span class=\"font-bold text-[#1995AD]\">3<ruby>番<rt>ばん</rt></ruby>：</span>にもつを もって いますか。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。<ruby>友達<rt>ともだち</rt></ruby>が おもい にもつを もって います。<ruby>手伝<rt>てつだ</rt></ruby>いたいです。<ruby>何<rt>なん</rt></ruby>と <ruby>言<rt>い</rt></ruby>いますか。</p></div>"
     },
     {
@@ -1108,7 +1108,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "zh": "正確答案是第3個選項。邀請別人時，用「〜ませんか」。",
         "ko": "정답은 3번입니다. 상대를 권유할 때는 「〜ませんか」를 씁니다."
       },
-      "audio_file": "audio/listening/n5_q43.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q43.mp3",
       "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>43<ruby>問<rt>もん</rt></ruby>。<ruby>友達<rt>ともだち</rt></ruby>と いっしょに <ruby>映画<rt>えいが</rt></ruby>を <ruby>見<rt>み</rt></ruby>たいです。<ruby>何<rt>なん</rt></ruby>と <ruby>言<rt>い</rt></ruby>いますか。</p><p><span class=\"font-bold text-[#1995AD]\">1<ruby>番<rt>ばん</rt></ruby>：</span><ruby>映画<rt>えいが</rt></ruby>を <ruby>見<rt>み</rt></ruby>ました。</p><p><span class=\"font-bold text-[#1995AD]\">2<ruby>番<rt>ばん</rt></ruby>：</span><ruby>映画<rt>えいが</rt></ruby>を <ruby>見<rt>み</rt></ruby>て ください。</p><p><span class=\"font-bold text-[#1995AD]\">3<ruby>番<rt>ばん</rt></ruby>：</span>いっしょに <ruby>映画<rt>えいが</rt></ruby>を <ruby>見<rt>み</rt></ruby>ませんか。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。<ruby>友達<rt>ともだち</rt></ruby>と いっしょに <ruby>映画<rt>えいが</rt></ruby>を <ruby>見<rt>み</rt></ruby>たいです。<ruby>何<rt>なん</rt></ruby>と <ruby>言<rt>い</rt></ruby>いますか。</p></div>"
     },
     {
@@ -1133,7 +1133,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "zh": "正確答案是第1個選項。比別人先下班時，說「おさきにしつれいします」。",
         "ko": "정답은 1번입니다. 다른 사람보다 먼저 퇴근할 때는 「おさきにしつれいします」라고 합니다."
       },
-      "audio_file": "audio/listening/n5_q44.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q44.mp3",
       "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>44<ruby>問<rt>もん</rt></ruby>。<ruby>会社<rt>かいしゃ</rt></ruby>で、<ruby>仕事<rt>しごと</rt></ruby>が <ruby>終<rt>お</rt></ruby>わりました。まだ <ruby>仕事<rt>しごと</rt></ruby>を して いる <ruby>人<rt>ひと</rt></ruby>たちに <ruby>何<rt>なん</rt></ruby>と <ruby>言<rt>い</rt></ruby>いますか。</p><p><span class=\"font-bold text-[#1995AD]\">1<ruby>番<rt>ばん</rt></ruby>：</span>おさきに しつれいします。</p><p><span class=\"font-bold text-[#1995AD]\">2<ruby>番<rt>ばん</rt></ruby>：</span>いただきます。</p><p><span class=\"font-bold text-[#1995AD]\">3<ruby>番<rt>ばん</rt></ruby>：</span>はじめまして。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。<ruby>会社<rt>かいしゃ</rt></ruby>で、<ruby>仕事<rt>しごと</rt></ruby>が <ruby>終<rt>お</rt></ruby>わりました。まだ <ruby>仕事<rt>しごと</rt></ruby>を して いる <ruby>人<rt>ひと</rt></ruby>たちに <ruby>何<rt>なん</rt></ruby>と <ruby>言<rt>い</rt></ruby>いますか。</p></div>"
     },
     {
@@ -1158,7 +1158,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "zh": "正確答案是第2個選項。對通過考試的朋友說「おめでとう」。「おだいじに」是對生病的人說的。",
         "ko": "정답은 2번입니다. 시험에 합격한 친구에게는 「おめでとう」라고 합니다. 「おだいじに」는 아픈 사람에게 합니다."
       },
-      "audio_file": "audio/listening/n5_q45.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q45.mp3",
       "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>45<ruby>問<rt>もん</rt></ruby>。<ruby>友達<rt>ともだち</rt></ruby>が <ruby>試験<rt>しけん</rt></ruby>に <ruby>合格<rt>ごうかく</rt></ruby>しました。<ruby>何<rt>なん</rt></ruby>と <ruby>言<rt>い</rt></ruby>いますか。</p><p><span class=\"font-bold text-[#1995AD]\">1<ruby>番<rt>ばん</rt></ruby>：</span>おだいじに。</p><p><span class=\"font-bold text-[#1995AD]\">2<ruby>番<rt>ばん</rt></ruby>：</span>ごうかく、おめでとう。</p><p><span class=\"font-bold text-[#1995AD]\">3<ruby>番<rt>ばん</rt></ruby>：</span>おつかれさま。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。<ruby>友達<rt>ともだち</rt></ruby>が <ruby>試験<rt>しけん</rt></ruby>に <ruby>合格<rt>ごうかく</rt></ruby>しました。<ruby>何<rt>なん</rt></ruby>と <ruby>言<rt>い</rt></ruby>いますか。</p></div>"
     },
     {
@@ -1183,7 +1183,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "zh": "正確答案是第3個選項。讓對方久等時，說「おまたせしました」。",
         "ko": "정답은 3번입니다. 상대를 기다리게 했을 때는 「おまたせしました」라고 합니다."
       },
-      "audio_file": "audio/listening/n5_q46.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q46.mp3",
       "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>46<ruby>問<rt>もん</rt></ruby>。<ruby>友達<rt>ともだち</rt></ruby>と <ruby>公園<rt>こうえん</rt></ruby>で <ruby>会<rt>あ</rt></ruby>う <ruby>約束<rt>やくそく</rt></ruby>を しました。<ruby>十分<rt>じゅっぷん</rt></ruby> おくれて <ruby>着<rt>つ</rt></ruby>きました。<ruby>友達<rt>ともだち</rt></ruby>に <ruby>何<rt>なん</rt></ruby>と <ruby>言<rt>い</rt></ruby>いますか。</p><p><span class=\"font-bold text-[#1995AD]\">1<ruby>番<rt>ばん</rt></ruby>：</span>ごちそうさまでした。</p><p><span class=\"font-bold text-[#1995AD]\">2<ruby>番<rt>ばん</rt></ruby>：</span>いってらっしゃい。</p><p><span class=\"font-bold text-[#1995AD]\">3<ruby>番<rt>ばん</rt></ruby>：</span>おまたせしました。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。<ruby>友達<rt>ともだち</rt></ruby>と <ruby>公園<rt>こうえん</rt></ruby>で <ruby>会<rt>あ</rt></ruby>う <ruby>約束<rt>やくそく</rt></ruby>を しました。<ruby>十分<rt>じゅっぷん</rt></ruby> おくれて <ruby>着<rt>つ</rt></ruby>きました。<ruby>友達<rt>ともだち</rt></ruby>に <ruby>何<rt>なん</rt></ruby>と <ruby>言<rt>い</rt></ruby>いますか。</p></div>"
     },
     {
@@ -1208,7 +1208,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "zh": "正確答案是第1個選項。對方問的是價錢，所以要回答金額「百二十円です」。",
         "ko": "정답은 1번입니다. 가격을 묻고 있으므로 금액으로 대답하는 것이 자연스럽습니다."
       },
-      "audio_file": "audio/listening/n5_q47.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q47.mp3",
       "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>47<ruby>問<rt>もん</rt></ruby>。この ノートは いくらですか。</p><p><span class=\"font-bold text-[#1995AD]\">1<ruby>番<rt>ばん</rt></ruby>：</span><ruby>百二十円<rt>ひゃくにじゅうえん</rt></ruby>です。</p><p><span class=\"font-bold text-[#1995AD]\">2<ruby>番<rt>ばん</rt></ruby>：</span><ruby>三<rt>さん</rt></ruby>さつです。</p><p><span class=\"font-bold text-[#1995AD]\">3<ruby>番<rt>ばん</rt></ruby>：</span>あしたです。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。<ruby>発話<rt>はつわ</rt></ruby>を<ruby>聞<rt>き</rt></ruby>いて、<ruby>最<rt>もっと</rt></ruby>も<ruby>適<rt>てき</rt></ruby>した<ruby>返答<rt>へんとう</rt></ruby>を<ruby>選<rt>えら</rt></ruby>んでください。</p></div>"
     },
     {
@@ -1233,7 +1233,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "zh": "正確答案是第3個選項。「いつ」是問時間，所以回答日期「來週的星期六」。",
         "ko": "정답은 3번입니다. 'いつ'는 때를 묻는 말이므로 날짜로 대답합니다."
       },
-      "audio_file": "audio/listening/n5_q48.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q48.mp3",
       "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>48<ruby>問<rt>もん</rt></ruby>。パーティーは いつですか。</p><p><span class=\"font-bold text-[#1995AD]\">1<ruby>番<rt>ばん</rt></ruby>：</span><ruby>図書館<rt>としょかん</rt></ruby>です。</p><p><span class=\"font-bold text-[#1995AD]\">2<ruby>番<rt>ばん</rt></ruby>：</span><ruby>友達<rt>ともだち</rt></ruby>と <ruby>行<rt>い</rt></ruby>きます。</p><p><span class=\"font-bold text-[#1995AD]\">3<ruby>番<rt>ばん</rt></ruby>：</span><ruby>来週<rt>らいしゅう</rt></ruby>の <ruby>土曜日<rt>どようび</rt></ruby>です。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。<ruby>発話<rt>はつわ</rt></ruby>を<ruby>聞<rt>き</rt></ruby>いて、<ruby>最<rt>もっと</rt></ruby>も<ruby>適<rt>てき</rt></ruby>した<ruby>返答<rt>へんとう</rt></ruby>を<ruby>選<rt>えら</rt></ruby>んでください。</p></div>"
     },
     {
@@ -1258,7 +1258,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "zh": "正確答案是第2個選項。對方問地點，所以回答位置「那個轉角的右邊」。",
         "ko": "정답은 2번입니다. 장소를 묻고 있으므로 위치를 알려 주는 대답이 맞습니다."
       },
-      "audio_file": "audio/listening/n5_q49.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q49.mp3",
       "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>49<ruby>問<rt>もん</rt></ruby>。すみません、トイレは どこですか。</p><p><span class=\"font-bold text-[#1995AD]\">1<ruby>番<rt>ばん</rt></ruby>：</span>はい、あります。</p><p><span class=\"font-bold text-[#1995AD]\">2<ruby>番<rt>ばん</rt></ruby>：</span>あの <ruby>角<rt>かど</rt></ruby>を <ruby>右<rt>みぎ</rt></ruby>です。</p><p><span class=\"font-bold text-[#1995AD]\">3<ruby>番<rt>ばん</rt></ruby>：</span><ruby>二つ<rt>ふたつ</rt></ruby> ください。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。<ruby>発話<rt>はつわ</rt></ruby>を<ruby>聞<rt>き</rt></ruby>いて、<ruby>最<rt>もっと</rt></ruby>も<ruby>適<rt>てき</rt></ruby>した<ruby>返答<rt>へんとう</rt></ruby>を<ruby>選<rt>えら</rt></ruby>んでください。</p></div>"
     },
     {
@@ -1283,7 +1283,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "zh": "正確答案是第2個選項。對方問傘是誰的，所以回答持有人「山田先生/小姐的」。",
         "ko": "정답은 2번입니다. 누구의 우산인지 묻고 있으므로 주인을 말하는 대답이 맞습니다."
       },
-      "audio_file": "audio/listening/n5_q50.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q50.mp3",
       "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>50<ruby>問<rt>もん</rt></ruby>。この かさは だれのですか。</p><p><span class=\"font-bold text-[#1995AD]\">1<ruby>番<rt>ばん</rt></ruby>：</span>あした <ruby>使<rt>つか</rt></ruby>います。</p><p><span class=\"font-bold text-[#1995AD]\">2<ruby>番<rt>ばん</rt></ruby>：</span><ruby>山田<rt>やまだ</rt></ruby>さんのです。</p><p><span class=\"font-bold text-[#1995AD]\">3<ruby>番<rt>ばん</rt></ruby>：</span><ruby>青<rt>あお</rt></ruby>いです。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。<ruby>発話<rt>はつわ</rt></ruby>を<ruby>聞<rt>き</rt></ruby>いて、<ruby>最<rt>もっと</rt></ruby>も<ruby>適<rt>てき</rt></ruby>した<ruby>返答<rt>へんとう</rt></ruby>を<ruby>選<rt>えら</rt></ruby>んでください。</p></div>"
     },
     {
@@ -1308,7 +1308,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "zh": "正確答案是第1個選項。「いいですね」是接受邀約並詢問時間。其他選項時態不對，或不是對邀約的回應。",
         "ko": "정답은 1번입니다. 권유를 받아들이고 시간을 묻는 대답입니다. 나머지는 시제가 맞지 않거나 권유에 대한 대답이 아닙니다."
       },
-      "audio_file": "audio/listening/n5_q51.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q51.mp3",
       "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>51<ruby>問<rt>もん</rt></ruby>。あした、いっしょに <ruby>買<rt>か</rt></ruby>い<ruby>物<rt>もの</rt></ruby>に <ruby>行<rt>い</rt></ruby>きませんか。</p><p><span class=\"font-bold text-[#1995AD]\">1<ruby>番<rt>ばん</rt></ruby>：</span>いいですね。 <ruby>何時<rt>なんじ</rt></ruby>に <ruby>行<rt>い</rt></ruby>きますか。</p><p><span class=\"font-bold text-[#1995AD]\">2<ruby>番<rt>ばん</rt></ruby>：</span>いいえ、<ruby>行<rt>い</rt></ruby>きました。</p><p><span class=\"font-bold text-[#1995AD]\">3<ruby>番<rt>ばん</rt></ruby>：</span><ruby>買<rt>か</rt></ruby>い<ruby>物<rt>もの</rt></ruby>は <ruby>楽<rt>たの</rt></ruby>しかったです。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。<ruby>発話<rt>はつわ</rt></ruby>を<ruby>聞<rt>き</rt></ruby>いて、<ruby>最<rt>もっと</rt></ruby>も<ruby>適<rt>てき</rt></ruby>した<ruby>返答<rt>へんとう</rt></ruby>を<ruby>選<rt>えら</rt></ruby>んでください。</p></div>"
     },
     {
@@ -1333,7 +1333,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "zh": "正確答案是第3個選項。對方請求開窗，所以回答「好的，馬上開」來答應。",
         "ko": "정답은 3번입니다. 부탁을 받았으므로 '네, 바로 열겠습니다'라고 받아들이는 것이 자연스럽습니다."
       },
-      "audio_file": "audio/listening/n5_q52.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q52.mp3",
       "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>52<ruby>問<rt>もん</rt></ruby>。すみません、まどを <ruby>開<rt>あ</rt></ruby>けて くださいませんか。</p><p><span class=\"font-bold text-[#1995AD]\">1<ruby>番<rt>ばん</rt></ruby>：</span>どういたしまして。</p><p><span class=\"font-bold text-[#1995AD]\">2<ruby>番<rt>ばん</rt></ruby>：</span>はい、どうぞ お<ruby>入<rt>はい</rt></ruby>りください。</p><p><span class=\"font-bold text-[#1995AD]\">3<ruby>番<rt>ばん</rt></ruby>：</span>はい、すぐ <ruby>開<rt>あ</rt></ruby>けます。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。<ruby>発話<rt>はつわ</rt></ruby>を<ruby>聞<rt>き</rt></ruby>いて、<ruby>最<rt>もっと</rt></ruby>も<ruby>適<rt>てき</rt></ruby>した<ruby>返答<rt>へんとう</rt></ruby>を<ruby>選<rt>えら</rt></ruby>んでください。</p></div>"
     },
     {
@@ -1358,7 +1358,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "zh": "正確答案是第1個選項。對方請求許可，所以回答「好，請坐」。",
         "ko": "정답은 1번입니다. 허락을 구하고 있으므로 '네, 앉으세요'라고 허락하는 것이 맞습니다."
       },
-      "audio_file": "audio/listening/n5_q53.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q53.mp3",
       "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>53<ruby>問<rt>もん</rt></ruby>。この いすに すわっても いいですか。</p><p><span class=\"font-bold text-[#1995AD]\">1<ruby>番<rt>ばん</rt></ruby>：</span>ええ、どうぞ。</p><p><span class=\"font-bold text-[#1995AD]\">2<ruby>番<rt>ばん</rt></ruby>：</span>ええ、すわりました。</p><p><span class=\"font-bold text-[#1995AD]\">3<ruby>番<rt>ばん</rt></ruby>：</span>どういたしまして。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。<ruby>発話<rt>はつわ</rt></ruby>を<ruby>聞<rt>き</rt></ruby>いて、<ruby>最<rt>もっと</rt></ruby>も<ruby>適<rt>てき</rt></ruby>した<ruby>返答<rt>へんとう</rt></ruby>を<ruby>選<rt>えら</rt></ruby>んでください。</p></div>"
     },
     {
@@ -1383,7 +1383,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "zh": "正確答案是第2個選項。對方主動提出幫忙拿行李，所以道謝並說「麻煩你了」。",
         "ko": "정답은 2번입니다. 도와주겠다는 제안이므로 감사를 말하고 '부탁합니다'라고 받아들입니다."
       },
-      "audio_file": "audio/listening/n5_q54.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q54.mp3",
       "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>54<ruby>問<rt>もん</rt></ruby>。にもつを <ruby>持<rt>も</rt></ruby>ちましょうか。</p><p><span class=\"font-bold text-[#1995AD]\">1<ruby>番<rt>ばん</rt></ruby>：</span>どういたしまして。</p><p><span class=\"font-bold text-[#1995AD]\">2<ruby>番<rt>ばん</rt></ruby>：</span>ありがとうございます。 おねがいします。</p><p><span class=\"font-bold text-[#1995AD]\">3<ruby>番<rt>ばん</rt></ruby>：</span>はい、とても <ruby>重<rt>おも</rt></ruby>いです。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。<ruby>発話<rt>はつわ</rt></ruby>を<ruby>聞<rt>き</rt></ruby>いて、<ruby>最<rt>もっと</rt></ruby>も<ruby>適<rt>てき</rt></ruby>した<ruby>返答<rt>へんとう</rt></ruby>を<ruby>選<rt>えら</rt></ruby>んでください。</p></div>"
     },
     {
@@ -1408,7 +1408,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "zh": "正確答案是第3個選項。對方問感想，所以回答心得「非常有趣」。",
         "ko": "정답은 3번입니다. 감상을 묻고 있으므로 느낌을 말하는 대답이 맞습니다."
       },
-      "audio_file": "audio/listening/n5_q55.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q55.mp3",
       "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>55<ruby>問<rt>もん</rt></ruby>。きのう <ruby>見<rt>み</rt></ruby>た <ruby>映画<rt>えいが</rt></ruby>は どうでしたか。</p><p><span class=\"font-bold text-[#1995AD]\">1<ruby>番<rt>ばん</rt></ruby>：</span><ruby>三時<rt>さんじ</rt></ruby>からでした。</p><p><span class=\"font-bold text-[#1995AD]\">2<ruby>番<rt>ばん</rt></ruby>：</span><ruby>友達<rt>ともだち</rt></ruby>と <ruby>見<rt>み</rt></ruby>ました。</p><p><span class=\"font-bold text-[#1995AD]\">3<ruby>番<rt>ばん</rt></ruby>：</span>とても おもしろかったです。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。<ruby>発話<rt>はつわ</rt></ruby>を<ruby>聞<rt>き</rt></ruby>いて、<ruby>最<rt>もっと</rt></ruby>も<ruby>適<rt>てき</rt></ruby>した<ruby>返答<rt>へんとう</rt></ruby>を<ruby>選<rt>えら</rt></ruby>んでください。</p></div>"
     },
     {
@@ -1433,7 +1433,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "zh": "正確答案是第2個選項。這是閒聊天氣的話，自然的回應是表示同意。",
         "ko": "정답은 2번입니다. 날씨에 대한 가벼운 인사말이므로 맞장구치는 대답이 자연스럽습니다."
       },
-      "audio_file": "audio/listening/n5_q56.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q56.mp3",
       "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>56<ruby>問<rt>もん</rt></ruby>。きょうは いい <ruby>天気<rt>てんき</rt></ruby>ですね。</p><p><span class=\"font-bold text-[#1995AD]\">1<ruby>番<rt>ばん</rt></ruby>：</span>ごめんなさい。</p><p><span class=\"font-bold text-[#1995AD]\">2<ruby>番<rt>ばん</rt></ruby>：</span>ええ、ほんとうに。 <ruby>気持<rt>きも</rt></ruby>ちが いいですね。</p><p><span class=\"font-bold text-[#1995AD]\">3<ruby>番<rt>ばん</rt></ruby>：</span>はい、<ruby>行<rt>い</rt></ruby>って きます。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。<ruby>発話<rt>はつわ</rt></ruby>を<ruby>聞<rt>き</rt></ruby>いて、<ruby>最<rt>もっと</rt></ruby>も<ruby>適<rt>てき</rt></ruby>した<ruby>返答<rt>へんとう</rt></ruby>を<ruby>選<rt>えら</rt></ruby>んでください。</p></div>"
     },
     {
@@ -1458,7 +1458,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "zh": "正確答案是第1個選項。對方道歉，所以回答「沒關係」。「どういたしまして」是回應道謝的話。",
         "ko": "정답은 1번입니다. 사과를 받았으므로 '괜찮아요'라고 답합니다. 'どういたしまして'는 감사에 대한 대답입니다."
       },
-      "audio_file": "audio/listening/n5_q57.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q57.mp3",
       "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>57<ruby>問<rt>もん</rt></ruby>。ごめんなさい、おくれて しまいました。</p><p><span class=\"font-bold text-[#1995AD]\">1<ruby>番<rt>ばん</rt></ruby>：</span>いいえ、だいじょうぶですよ。</p><p><span class=\"font-bold text-[#1995AD]\">2<ruby>番<rt>ばん</rt></ruby>：</span>どういたしまして。</p><p><span class=\"font-bold text-[#1995AD]\">3<ruby>番<rt>ばん</rt></ruby>：</span>いただきます。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。<ruby>発話<rt>はつわ</rt></ruby>を<ruby>聞<rt>き</rt></ruby>いて、<ruby>最<rt>もっと</rt></ruby>も<ruby>適<rt>てき</rt></ruby>した<ruby>返答<rt>へんとう</rt></ruby>を<ruby>選<rt>えら</rt></ruby>んでください。</p></div>"
     },
     {
@@ -1483,7 +1483,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "zh": "正確答案是第3個選項。對方道謝，所以回答「不客氣」。",
         "ko": "정답은 3번입니다. 감사 인사를 받았으므로 '천만에요'라고 답합니다."
       },
-      "audio_file": "audio/listening/n5_q58.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q58.mp3",
       "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>58<ruby>問<rt>もん</rt></ruby>。てつだって くれて、ありがとう。</p><p><span class=\"font-bold text-[#1995AD]\">1<ruby>番<rt>ばん</rt></ruby>：</span>ごめんなさい。</p><p><span class=\"font-bold text-[#1995AD]\">2<ruby>番<rt>ばん</rt></ruby>：</span>いってらっしゃい。</p><p><span class=\"font-bold text-[#1995AD]\">3<ruby>番<rt>ばん</rt></ruby>：</span>どういたしまして。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。<ruby>発話<rt>はつわ</rt></ruby>を<ruby>聞<rt>き</rt></ruby>いて、<ruby>最<rt>もっと</rt></ruby>も<ruby>適<rt>てき</rt></ruby>した<ruby>返答<rt>へんとう</rt></ruby>を<ruby>選<rt>えら</rt></ruby>んでください。</p></div>"
     },
     {
@@ -1508,7 +1508,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "zh": "正確答案是第2個選項。對方加油打氣，所以道謝並回答「我會加油」。",
         "ko": "정답은 2번입니다. 응원을 받았으므로 감사를 말하고 '열심히 할게'라고 답합니다."
       },
-      "audio_file": "audio/listening/n5_q59.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q59.mp3",
       "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>59<ruby>問<rt>もん</rt></ruby>。あしたの しけん、がんばってね。</p><p><span class=\"font-bold text-[#1995AD]\">1<ruby>番<rt>ばん</rt></ruby>：</span>どういたしまして。</p><p><span class=\"font-bold text-[#1995AD]\">2<ruby>番<rt>ばん</rt></ruby>：</span>ありがとう。 がんばります。</p><p><span class=\"font-bold text-[#1995AD]\">3<ruby>番<rt>ばん</rt></ruby>：</span>いいえ、おつかれさまでした。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。<ruby>発話<rt>はつわ</rt></ruby>を<ruby>聞<rt>き</rt></ruby>いて、<ruby>最<rt>もっと</rt></ruby>も<ruby>適<rt>てき</rt></ruby>した<ruby>返答<rt>へんとう</rt></ruby>を<ruby>選<rt>えら</rt></ruby>んでください。</p></div>"
     },
     {
@@ -1533,7 +1533,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "zh": "正確答案是第1個選項。對方擔心你的身體狀況，所以說明不舒服的地方：有點頭痛。",
         "ko": "정답은 1번입니다. 몸 상태를 걱정해 주고 있으므로 아픈 곳을 설명하는 대답이 맞습니다."
       },
-      "audio_file": "audio/listening/n5_q60.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q60.mp3",
       "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>60<ruby>問<rt>もん</rt></ruby>。かおいろが わるいですよ。 だいじょうぶですか。</p><p><span class=\"font-bold text-[#1995AD]\">1<ruby>番<rt>ばん</rt></ruby>：</span>ちょっと <ruby>頭<rt>あたま</rt></ruby>が いたいんです。</p><p><span class=\"font-bold text-[#1995AD]\">2<ruby>番<rt>ばん</rt></ruby>：</span>ええ、とても おいしいです。</p><p><span class=\"font-bold text-[#1995AD]\">3<ruby>番<rt>ばん</rt></ruby>：</span>いいえ、あしたです。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。<ruby>発話<rt>はつわ</rt></ruby>を<ruby>聞<rt>き</rt></ruby>いて、<ruby>最<rt>もっと</rt></ruby>も<ruby>適<rt>てき</rt></ruby>した<ruby>返答<rt>へんとう</rt></ruby>を<ruby>選<rt>えら</rt></ruby>んでください。</p></div>"
     }
   ]

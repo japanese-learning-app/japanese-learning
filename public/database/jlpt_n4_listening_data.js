@@ -44,7 +44,7 @@ window.JLPT_N4_LISTENING_DATA = {
       "prompt": "男の人はこのあと、まず何をしますか。",
       "prompt_ruby": "<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>はこのあと、まず<ruby>何<rt>なに</rt></ruby>をしますか。",
       "speech_audio_text": "だいいちもん。病院で女の看護師と男の人が話しています。男の人はこのあと、まずなにをしますか。\n\n佐藤さん、きょうはお熱がさんじゅうはちどありますね。医師の診察の前に、まずこちらの体温計でもう一度熱を測っていただけますか。\n\nわかりました。それから、保険証はいまだしますか。\n\n保険証とお薬手帳は、熱を測り終わったあとで受付にお出しください。\n\nわかりました。じゃあ、今すぐ測りますね。\n\n質問。男の人はこのあと、まずなにをしますか。",
-      "audio_file": "audio/listening/n4_q1.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n4_q1.mp3",
       "choices": [
         "<ruby>体温計<rt>たいおんけい</rt></ruby>でもう<ruby>一度<rt>いちど</rt></ruby><ruby>熱<rt>ねつ</rt></ruby>を<ruby>測<rt>はか</rt></ruby>る。",
         "<ruby>受付<rt>うけつけ</rt></ruby>に<ruby>保険<rt>ほけん</rt></ruby><ruby>証<rt>しょう</rt></ruby>とお<ruby>薬手帳<rt>くすりてちょう</rt></ruby>を<ruby>出<rt>だ</rt></ruby>す。",
@@ -79,7 +79,7 @@ window.JLPT_N4_LISTENING_DATA = {
       "prompt": "女の社員はこのあと、何を準備しますか。",
       "prompt_ruby": "<ruby>女<rt>おんな</rt></ruby>の<ruby>社員<rt>しゃいん</rt></ruby>はこのあと、<ruby>何<rt>なに</rt></ruby>を<ruby>準備<rt>じゅんび</rt></ruby>しますか。",
       "speech_audio_text": "だいにもん。会社で男の課長と女の社員が話しています。女の社員はこのあと、なにを準備しますか。\n\n高橋さん、ごごの会議の資料、なんぶ印刷した？\n\nじゅうごぶ印刷してホチキスで留めました。\n\nありがとう。そういえば、参加者が急ににめい増えてじゅうななめいになったんだ。追加でにぶコピーしてくれるかい？\n\nわかりました。プロジェクターのリモコンも用意しておきましょうか。\n\nそれは僕がもっていくから大丈夫だよ。資料の追加だけお願いね。\n\nかしこまりました。\n\n質問。女の社員はこのあと、なにを準備しますか。",
-      "audio_file": "audio/listening/n4_q2.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n4_q2.mp3",
       "choices": [
         "プロジェクターのリモコンを<ruby>探<rt>さが</rt></ruby>す。",
         "<ruby>会議<rt>かいぎ</rt></ruby><ruby>資料<rt>しりょう</rt></ruby>を2<ruby>部<rt>ぶ</rt></ruby><ruby>追加<rt>ついか</rt></ruby>でコピーする。",
@@ -114,7 +114,7 @@ window.JLPT_N4_LISTENING_DATA = {
       "prompt": "留学生は明日、何を持ってこなければなりませんか。",
       "prompt_ruby": "<ruby>留学生<rt>りゅうがくせい</rt></ruby>は<ruby>明日<rt>あした</rt></ruby>、<ruby>何<rt>なに</rt></ruby>を<ruby>持<rt>も</rt></ruby>ってこなければなりませんか。",
       "speech_audio_text": "だいさんもん。大学の事務室で男の留学生と女の職員が話しています。留学生はあした、なにをもってこなければなりませんか。\n\nすみません、奨学金の申し込み書類を持ってきました。\n\nはい、拝見しますね。申請書と成績証明書は揃っていますね。ただ、証明写真が貼られていませんよ。\n\nすみません、写真を貼るのを忘れていました！\n\nうらめんに名前を書いたカラー写真をいちまい、あしたまでに持ってきてください。学生証のコピーは事務室で取れますから要りませんよ。\n\nわかりました。あした写真をもってきます。\n\n質問。留学生はあした、なにをもってこなければなりませんか。",
-      "audio_file": "audio/listening/n4_q3.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n4_q3.mp3",
       "choices": [
         "<ruby>成績<rt>せいせき</rt></ruby><ruby>証明<rt>しょうめい</rt></ruby><ruby>書<rt>しょ</rt></ruby>",
         "<ruby>学生<rt>がくせい</rt></ruby><ruby>証<rt>しょう</rt></ruby>のコピー",
@@ -149,7 +149,7 @@ window.JLPT_N4_LISTENING_DATA = {
       "prompt": "二人は明日、何時にどこで会いますか。",
       "prompt_ruby": "<ruby>二人<rt>ふたり</rt></ruby>は<ruby>明日<rt>あした</rt></ruby>、<ruby>何時<rt>なんじ</rt></ruby>にどこで<ruby>会<rt>あ</rt></ruby>いますか。",
       "speech_audio_text": "だいよんもん。男の人と女の人があしたの映画について電話で話しています。ふたりはあした、なんじにどこで会いますか。\n\nもしもし、あしたの映画だけど、じゅうよじに映画館の前で待ち合わせでいい？\n\n映画がじゅうよじはんからだから、少し早めに会ってチケットを発券しない？映画館の前だと混んでいてわかりにくいし。\n\nそうだね。じゃあさんじゅっぷんまえのじゅうよじに駅の改札前はどう？\n\nうん、中央改札の前ならわかりやすいね。じゃあじゅうよじに駅の中央改札で会おう！\n\nわかった、じゃああしたね！\n\n質問。ふたりはあした、なんじにどこで会いますか。",
-      "audio_file": "audio/listening/n4_q4.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n4_q4.mp3",
       "choices": [
         "13<ruby>時<rt>じ</rt></ruby>30<ruby>分<rt>ふん</rt></ruby>に<ruby>映画<rt>えいが</rt></ruby><ruby>館<rt>かん</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>",
         "14<ruby>時<rt>じ</rt></ruby>に<ruby>映画<rt>えいが</rt></ruby><ruby>館<rt>かん</rt></ruby>の<ruby>売店<rt>ばいてん</rt></ruby>",
@@ -184,7 +184,7 @@ window.JLPT_N4_LISTENING_DATA = {
       "prompt": "店員はこのあと、まず何を運んできますか。",
       "prompt_ruby": "<ruby>店員<rt>てんいん</rt></ruby>はこのあと、まず<ruby>何<rt>なに</rt></ruby>を<ruby>運<rt>はこ</rt></ruby>んできますか。",
       "speech_audio_text": "だいごもん。レストランで男の客と女の店員が話しています。店員はこのあと、まずなにを運んできますか。\n\nすみません、パスタとハンバーグセットを注文したいんですが。\n\nかしこまりました。セットにはコーヒーか紅茶がつきますが、食後にお持ちしますか。\n\n外が暑かったので、アイスコーヒーを先にもらえますか。\n\nかしこまりました。おひやとおしぼりもお持ちしますね。\n\nおひやは今持っていますから大丈夫ですよ。アイスコーヒーだけお願いします。\n\n承知いたしました。\n\n質問。店員はこのあと、まずなにを運んできますか。",
-      "audio_file": "audio/listening/n4_q5.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n4_q5.mp3",
       "choices": [
         "パスタとハンバーグ",
         "<ruby>熱<rt>あつ</rt></ruby>い<ruby>紅茶<rt>こうちゃ</rt></ruby>",
@@ -219,7 +219,7 @@ window.JLPT_N4_LISTENING_DATA = {
       "prompt": "旅行客はこのあと、どのホームへ行きますか。",
       "prompt_ruby": "<ruby>旅行<rt>りょこう</rt></ruby><ruby>客<rt>きゃく</rt></ruby>はこのあと、どのホームへ<ruby>行<rt>い</rt></ruby>きますか。",
       "speech_audio_text": "だいろくもん。駅の窓口で男の旅行客と女の駅員が話しています。旅行客はこのあと、どのホームへ行きますか。\n\nすみません、京都駅に行きたいのですが、どの電車に乗ればいいですか。\n\n京都ですね。快速電車ならさんばんホーム、特急電車ならよんばんホームです。\n\n速く着く特急に乗りたいです。\n\n特急ですね。特急券はお持ちですか。\n\nはい、さっき券売機で買いました。\n\nでは、よんばんホームへお進みください。じゅっぷんごに電車がまいります。\n\nありがとうございます！\n\n質問。旅行客はこのあと、どのホームへ行きますか。",
-      "audio_file": "audio/listening/n4_q6.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n4_q6.mp3",
       "choices": [
         "1<ruby>番<rt>ばん</rt></ruby>ホーム",
         "4<ruby>番<rt>ばん</rt></ruby>ホーム",
@@ -254,7 +254,7 @@ window.JLPT_N4_LISTENING_DATA = {
       "prompt": "男の人はこのあと、まず何をしますか。",
       "prompt_ruby": "<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>はこのあと、まず<ruby>何<rt>なに</rt></ruby>をしますか。",
       "speech_audio_text": "だいななもん。アパートで引っ越しの手伝いに来た男の人と女の人が話しています。男の人はこのあと、まずなにをしますか。\n\n手伝いに来たよ！なにから始めようか？\n\nありがとう、助かるわ。本や小物はもうダンボールに詰めたから、台所のお皿を割れないように新聞紙で包んでほしいの。\n\nわかった。ダンボールを車に運ぶのはあとでいい？\n\nええ、荷物が全部まとまってから一気に車へ運びましょう。お皿を包む新聞紙は流しの下にあるから使ってね。\n\nよし、じゃあお皿を包むね。\n\n質問。男の人はこのあと、まずなにをしますか。",
-      "audio_file": "audio/listening/n4_q7.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n4_q7.mp3",
       "choices": [
         "トングとトレーを<ruby>消毒<rt>しょうどく</rt></ruby>して<ruby>入り口<rt>いりぐち</rt></ruby>に<ruby>補充<rt>ほじゅう</rt></ruby>する。",
         "カレーパンの<ruby>生地<rt>きじ</rt></ruby>をこねる。",
@@ -289,7 +289,7 @@ window.JLPT_N4_LISTENING_DATA = {
       "prompt": "アルバイト店員はこのあと、まず何をしますか。",
       "prompt_ruby": "アルバイト<ruby>店員<rt>てんいん</rt></ruby>はこのあと、まず<ruby>何<rt>なに</rt></ruby>をしますか。",
       "speech_audio_text": "だいはちもん。パン屋で男の店長と女のアルバイト店員が話しています。アルバイト店員はこのあと、まずなにをしますか。\n\n鈴木さん、焼き立てのカレーパンが焼き上がったよ。\n\nはい、すぐに店頭の棚に並べますね。\n\nありがとう。ただ、並べる前に、トングとトレーの消毒をして補充してくれるかい？ちょうど今、お客さんがたくさん入ってきて足りなくなりそうなんだ。\n\nわかりました！トングとトレーを消毒して入り口に置いてから、パンを並べますね。\n\n質問。アルバイト店員はこのあと、まずなにをしますか。",
-      "audio_file": "audio/listening/n4_q8.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n4_q8.mp3",
       "choices": [
         "トングとトレーを<ruby>消毒<rt>しょうどく</rt></ruby>して<ruby>入<rt>い</rt></ruby>り<ruby>口<rt>ぐち</rt></ruby>に<ruby>補充<rt>ほじゅう</rt></ruby>する。",
         "カレーパンの<ruby>生地<rt>きじ</rt></ruby>をこねる。",
@@ -324,7 +324,7 @@ window.JLPT_N4_LISTENING_DATA = {
       "prompt": "女の人が先週の休日に海へ行かなかった理由は何ですか。",
       "prompt_ruby": "<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>が<ruby>先週<rt>せんしゅう</rt></ruby>の<ruby>休日<rt>きゅうじつ</rt></ruby>に<ruby>海<rt>うみ</rt></ruby>へ<ruby>行<rt>い</rt></ruby>かなかった<ruby>理由<rt>りゆう</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか。",
       "speech_audio_text": "だいきゅうもん。男の人と女の人が話しています。女の人がせんしゅうの休日に海へ行かなかった理由はなんですか。\n\n林さん、せんしゅうの日曜日は友達と海へ行くって言ってたよね。泳いできた？\n\nううん、実は行けなくなっちゃったの。\n\nえっ、雨が降ったから？\n\nううん、お天気はすごく良くてうみびよりだったんだけど、ぜんじつの夜に妹が急にこうねつを出してしまって。両親が仕事でいなかったから、私がかんびょうしなきゃいけなくて。\n\nそうだったんだ。大変だったね。\n\n質問。女の人がせんしゅうの休日に海へ行かなかった理由はなんですか。",
-      "audio_file": "audio/listening/n4_q9.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n4_q9.mp3",
       "choices": [
         "<ruby>台風<rt>たいふう</rt></ruby>で<ruby>大雨<rt>おおあめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>ったから。",
         "<ruby>妹<rt>いもうと</rt></ruby>が<ruby>高熱<rt>こうねつ</rt></ruby>を<ruby>出<rt>だ</rt></ruby>して<ruby>看病<rt>かんびょう</rt></ruby>しなければならなかったから。",
@@ -359,7 +359,7 @@ window.JLPT_N4_LISTENING_DATA = {
       "prompt": "女の人が新しいパソコンを気に入っている一番の理由は何ですか。",
       "prompt_ruby": "<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>が<ruby>新<rt>あたら</rt></ruby>しいパソコンを<ruby>気<rt>き</rt></ruby>に<ruby>入<rt>い</rt></ruby>っている<ruby>一番<rt>いちばん</rt></ruby>の<ruby>理由<rt>りゆう</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか。",
       "speech_audio_text": "だいじゅうもん。会社で男の人と女の人が話しています。女の人が新しいパソコンを気に入っているいちばんの理由はなんですか。\n\n会社の新しいパソコン、使い心地はどう？／肩こりが全然しなくなったわ。 => 肩が全然こらなくなったわ。画面が大きくて見やすそうだね。\n\nうん、画面も綺麗なんだけど、いちばん嬉しいのは本体がすごく軽くなったことなの！前のパソコンは重くて、出張やざいたくきんむで持ち運ぶのが本当に大変だったの。今のは片手で持てるくらい軽くてかたこりが全然しなくなったわ。\n\n持ち運びが楽なのはいちばんのメリットだね。\n\n質問。女の人が新しいパソコンを気に入っているいちばんの理由はなんですか。",
-      "audio_file": "audio/listening/n4_q10.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n4_q10.mp3",
       "choices": [
         "<ruby>画面<rt>がめん</rt></ruby>のサイズが<ruby>大<rt>おお</rt></ruby>きくなったこと",
         "<ruby>値段<rt>ねだん</rt></ruby>が<ruby>前<rt>まえ</rt></ruby>の<ruby>機種<rt>きしゅ</rt></ruby>より<ruby>安<rt>やす</rt></ruby>かったこと",
@@ -394,7 +394,7 @@ window.JLPT_N4_LISTENING_DATA = {
       "prompt": "二人がこの掃除機を買った一番の決め手は何ですか。",
       "prompt_ruby": "<ruby>二人<rt>ふたり</rt></ruby>がこの<ruby>掃除<rt>そうじ</rt></ruby><ruby>機<rt>き</rt></ruby>を<ruby>買<rt>か</rt></ruby>った<ruby>一番<rt>いちばん</rt></ruby>の<ruby>決<rt>き</rt></ruby>め<ruby>手<rt>て</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか。",
       "speech_audio_text": "だいじゅういちもん。家で夫と妻が新しい掃除機について話しています。ふたりがこの掃除機を買ったいちばんのきめてはなんですか。\n\n新しいコードレス掃除機、早速届いたね。\n\nええ。デザインもシンプルで部屋に馴染むわね。\n\nうん。他の店で見た機種は軽かったけど、音が大きくて夜に使えそうになかったよね。\n\nそうそう！これは音がすごく静かだから、夜遅くに帰ってきてちょっと掃除したい時でも近所を気にせず使えるのがいちばんのきめてだったわね。\n\nきゅういんりょくも十分だし、いい買い物をしたね。\n\n質問。ふたりがこの掃除機を買ったいちばんのきめてはなんですか。",
-      "audio_file": "audio/listening/n4_q11.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n4_q11.mp3",
       "choices": [
         "<ruby>音<rt>おと</rt></ruby>がとても<ruby>静<rt>しず</rt></ruby>かで<ruby>夜<rt>よる</rt></ruby>でも<ruby>気<rt>き</rt></ruby>にせず<ruby>使<rt>つか</rt></ruby>えること",
         "セールで<ruby>半額<rt>はんがく</rt></ruby>になっていたこと",
@@ -429,7 +429,7 @@ window.JLPT_N4_LISTENING_DATA = {
       "prompt": "スープを美味しく仕上げる一番のポイントは何ですか。",
       "prompt_ruby": "スープを<ruby>美味<rt>おい</rt></ruby>しく<ruby>仕上<rt>しあ</rt></ruby>げる<ruby>一番<rt>いちばん</rt></ruby>のポイントは<ruby>何<rt>なん</rt></ruby>ですか。",
       "speech_audio_text": "だいじゅうにもん。料理教室で女の先生が野菜スープの作り方を説明しています。スープを美味しく仕上げるいちばんのポイントはなんですか。\n\nきょうは旬の野菜をたっぷり使ったミネストローネを作ります。玉ねぎや人参、セロリをオリーブオイルで炒めますが、ここがいちばん大切です。つよびで一気に炒めると焦げてしまいますので、よわびでじっくりじゅっぷんかん炒めて野菜の甘みを引き出してください。野菜がしんなりしてからトマトとスープを加えて煮込むと、砂糖を入れなくてもとてもコクのある美味しいスープに仕上がりますよ。\n\n質問。スープを美味しく仕上げるいちばんのポイントはなんですか。",
-      "audio_file": "audio/listening/n4_q12.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n4_q12.mp3",
       "choices": [
         "<ruby>強火<rt>つよび</rt></ruby>で1<ruby>分間<rt>ぷんかん</rt></ruby>で<ruby>野菜<rt>やさい</rt></ruby>を<ruby>炒<rt>いた</rt></ruby>めること",
         "<ruby>砂糖<rt>さとう</rt></ruby>をスプーン3<ruby>杯<rt>ばい</rt></ruby><ruby>入<rt>い</rt></ruby>れること",
@@ -464,7 +464,7 @@ window.JLPT_N4_LISTENING_DATA = {
       "prompt": "レポートの提出締め切りが変更された理由は何ですか。",
       "prompt_ruby": "レポートの<ruby>提出<rt>ていしゅつ</rt></ruby><ruby>締<rt>し</rt></ruby>め<ruby>切<rt>き</rt></ruby>りが<ruby>変更<rt>へんこう</rt></ruby>された<ruby>理由<rt>りゆう</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか。",
       "speech_audio_text": "だいじゅうさんもん。日本語学校で男の留学生と女の先生が話しています。レポートの提出締め切りが変更された理由はなんですか。\n\n先生、こんしゅう金曜日締切の日本文化のレポートですが、締め切りがらいしゅうの月曜日に延びたと聞きました。本当ですか？\n\nええ、本当ですよ。こんしゅうの木曜日と金曜日に学校のパソコン室のシステム改修工事が入ることになって、学生の皆さんが学内でパソコンやプリンターを使えなくなってしまったんです。\n\nそうだったんですね！自宅にプリンターがないので助かりました。\n\n月曜日の授業の最初に提出してくださいね。\n\n質問。レポートの提出締め切りが変更された理由はなんですか。",
-      "audio_file": "audio/listening/n4_q13.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n4_q13.mp3",
       "choices": [
         "パソコン<ruby>室<rt>しつ</rt></ruby>のシステム<ruby>改修<rt>かいしゅう</rt></ruby>で<ruby>学内<rt>がくない</rt></ruby>の<ruby>機器<rt>きき</rt></ruby>が<ruby>使<rt>つか</rt></ruby>えなくなったから",
         "<ruby>先生<rt>せんせい</rt></ruby>が<ruby>急<rt>きゅう</rt></ruby>に<ruby>出張<rt>しゅっちょう</rt></ruby>することになったから",
@@ -499,7 +499,7 @@ window.JLPT_N4_LISTENING_DATA = {
       "prompt": "雑誌の最新号が貸出できない理由は何ですか。",
       "prompt_ruby": "<ruby>雑誌<rt>ざっし</rt></ruby>の<ruby>最新号<rt>さいしんごう</rt></ruby>が<ruby>貸出<rt>かしだし</rt></ruby>できない<ruby>理由<rt>りゆう</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか。",
       "speech_audio_text": "だいじゅうよんもん。図書館で男の人と女の司書が話しています。雑誌のさいしんごうがかしだしできない理由はなんですか。\n\nすみません、この料理雑誌のこんげつ出たさいしんごうを借りたいのですが、じどうかしだしきでエラーになってしまって。\n\n申し訳ございません。当館では、雑誌のさいしんごうはかんないえつらんのみとなっておりまして、かしだしができない規則になっております。\n\nそうなんですか。どうしてさいしんごうは借りられないんですか。\n\nさいしんごうは読みたい方が非常に多いため、多くの方に館内で公平にご覧いただくためなんです。らいげつ号が発売されましたら、このごうもおかしだしできるようになりますよ。\n\nなるほど、わかりました。\n\n質問。雑誌のさいしんごうがかしだしできない理由はなんですか。",
-      "audio_file": "audio/listening/n4_q14.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n4_q14.mp3",
       "choices": [
         "<ruby>雑誌<rt>ざっし</rt></ruby>に<ruby>汚<rt>よご</rt></ruby>れや<ruby>破<rt>やぶ</rt></ruby>れがあるから",
         "<ruby>多<rt>おお</rt></ruby>くの<ruby>利用<rt>りよう</rt></ruby><ruby>者<rt>しゃ</rt></ruby>が<ruby>館内<rt>かんない</rt></ruby>で<ruby>公平<rt>こうへい</rt></ruby>に<ruby>読<rt>よ</rt></ruby>めるようにするため",
@@ -534,7 +534,7 @@ window.JLPT_N4_LISTENING_DATA = {
       "prompt": "トレーナーが運動前のストレッチを勧める一番の目的は何ですか。",
       "prompt_ruby": "トレーナーが<ruby>運動前<rt>うんどうまえ</rt></ruby>のストレッチを<ruby>勧<rt>すす</rt></ruby>める<ruby>一番<rt>いちばん</rt></ruby>の<ruby>目的<rt>もくてき</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか。",
       "speech_audio_text": "だいじゅうごもん。スポーツクラブで女の人と男のトレーナーが話しています。トレーナーが運動前のストレッチを勧めるいちばんの目的はなんですか。\n\n先生、走る前に軽くストレッチをしたほうがいいですか。\n\nはい、絶対にしてください。運動前に筋肉や関節をゆっくり伸ばして温めることで、筋肉の柔軟性が高まり、にくばなれやねんざなどの怪我を予防することができるんです。体をほぐさずにいきなり走ると、体にも負担がかかりますからね。\n\nわかりました。怪我をしないように、まずしっかりストレッチします！\n\n質問。トレーナーが運動前のストレッチを勧めるいちばんの目的はなんですか。",
-      "audio_file": "audio/listening/n4_q15.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n4_q15.mp3",
       "choices": [
         "ウェアの<ruby>着心地<rt>きごこち</rt></ruby>を<ruby>確<rt>たし</rt></ruby>かめるため",
         "<ruby>身長<rt>しんちょう</rt></ruby>を<ruby>伸<rt>の</rt></ruby>ばすため",
@@ -569,7 +569,7 @@ window.JLPT_N4_LISTENING_DATA = {
       "prompt": "レストランで食事が終わりました。お会計をしたいとき、店員に何と言いますか。",
       "prompt_ruby": "レストランで<ruby>食事<rt>しょくじ</rt></ruby>が<ruby>終<rt>お</rt></ruby>わりました。お<ruby>会計<rt>かいけい</rt></ruby>をしたいとき、<ruby>店員<rt>てんいん</rt></ruby>に<ruby>何<rt>なん</rt></ruby>と<ruby>言<rt>い</rt></ruby>いますか。",
       "speech_audio_text": "だいじゅうろくもん。レストランで食事が終わりました。お会計をしたいとき、店員になんと言いますか。\n\nいちばん。すみません、お会計をお願いします。\n\nにばん。ごちそうを食べてください。\n\nさんばん。お釣りを払わせてください。\n\n質問。レストランで食事が終わりました。お会計をしたいとき、店員になんと言いますか。",
-      "audio_file": "audio/listening/n4_q16.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n4_q16.mp3",
       "choices": [
         "すみません、お<ruby>会計<rt>かいけい</rt></ruby>をお<ruby>願<rt>ねが</rt></ruby>いします。",
         "ごちそうを<ruby>食<rt>た</rt></ruby>べてください。",
@@ -602,7 +602,7 @@ window.JLPT_N4_LISTENING_DATA = {
       "prompt": "電車でお年寄りが乗ってきました。席を譲りたいとき、何と言いますか。",
       "prompt_ruby": "<ruby>電車<rt>でんしゃ</rt></ruby>でお<ruby>年寄<rt>としよ</rt></ruby>りが<ruby>乗<rt>の</rt></ruby>ってきました。<ruby>席<rt>せき</rt></ruby>を<ruby>譲<rt>ゆず</rt></ruby>りたいとき、<ruby>何<rt>なん</rt></ruby>と<ruby>言<rt>い</rt></ruby>いますか。",
       "speech_audio_text": "だいじゅうななもん。電車でおとしよりが乗ってきました。席を譲りたいとき、なんと言いますか。\n\nいちばん。ここに座ってもいいですか。\n\nにばん。よかったら、どうぞお座りください。\n\nさんばん。そこに座ってあげますよ。\n\n質問。電車でおとしよりが乗ってきました。席を譲りたいとき、なんと言いますか。",
-      "audio_file": "audio/listening/n4_q17.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n4_q17.mp3",
       "choices": [
         "ここに<ruby>座<rt>すわ</rt></ruby>ってもいいですか。",
         "よかったら、どうぞお<ruby>座<rt>すわ</rt></ruby>りください。",
@@ -635,7 +635,7 @@ window.JLPT_N4_LISTENING_DATA = {
       "prompt": "友達の家を訪ねて、部屋に上がるとき何と言いますか。",
       "prompt_ruby": "<ruby>友達<rt>ともだち</rt></ruby>の<ruby>家<rt>いえ</rt></ruby>を<ruby>訪<rt>たず</rt></ruby>ねて、<ruby>部屋<rt>へや</rt></ruby>に<ruby>上<rt>あ</rt></ruby>がるとき<ruby>何<rt>なん</rt></ruby>と<ruby>言<rt>い</rt></ruby>いますか。",
       "speech_audio_text": "だいじゅうはちもん。友達の家を訪ねて、部屋に上がるときなんと言いますか。\n\nいちばん。おかえりなさい。\n\nにばん。いってきます。\n\nさんばん。お邪魔します。\n\n質問。友達の家を訪ねて、部屋に上がるときなんと言いますか。",
-      "audio_file": "audio/listening/n4_q18.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n4_q18.mp3",
       "choices": [
         "おかえりなさい。",
         "いってきます。",
@@ -668,7 +668,7 @@ window.JLPT_N4_LISTENING_DATA = {
       "prompt": "同僚が忙しそうに資料をコピーしています。手伝いを申し出るとき何と言いますか。",
       "prompt_ruby": "<ruby>同僚<rt>どうりょう</rt></ruby>が<ruby>忙<rt>いそが</rt></ruby>しそうに<ruby>資料<rt>しりょう</rt></ruby>をコピーしています。<ruby>手伝<rt>てつだ</rt></ruby>いを<ruby>申<rt>もう</rt></ruby>し<ruby>出<rt>で</rt></ruby>るとき<ruby>何<rt>なん</rt></ruby>と<ruby>言<rt>い</rt></ruby>いますか。",
       "speech_audio_text": "だいじゅうきゅうもん。同僚が忙しそうに資料をコピーしています。手伝いを申し出るときなんと言いますか。\n\nいちばん。早く手伝ってもらえませんか。\n\nにばん。大変そうですね。なにか手伝いましょうか。\n\nさんばん。ひとりでコピーするべきですよ。\n\n質問。同僚が忙しそうに資料をコピーしています。手伝いを申し出るときなんと言いますか。",
-      "audio_file": "audio/listening/n4_q19.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n4_q19.mp3",
       "choices": [
         "<ruby>早<rt>はや</rt></ruby>く<ruby>手伝<rt>てつだ</rt></ruby>ってもらえませんか。",
         "<ruby>大変<rt>たいへん</rt></ruby>そうですね。<ruby>何<rt>なに</rt></ruby>か<ruby>手伝<rt>てつだ</rt></ruby>いましょうか。",
@@ -701,7 +701,7 @@ window.JLPT_N4_LISTENING_DATA = {
       "prompt": "道で通行人に駅の場所を尋ねたいです。何と言いますか。",
       "prompt_ruby": "<ruby>道<rt>みち</rt></ruby>で<ruby>通行人<rt>つうこうにん</rt></ruby>に<ruby>駅<rt>えき</rt></ruby>の<ruby>場所<rt>ばしょ</rt></ruby>を<ruby>尋<rt>たず</rt></ruby>ねたいです。<ruby>何<rt>なん</rt></ruby>と<ruby>言<rt>い</rt></ruby>いますか。",
       "speech_audio_text": "だいにじゅうもん。道でつうこうにんに駅の場所を尋ねたいです。なんと言いますか。\n\nいちばん。すみません、駅へはどの道を行けばいいですか。\n\nにばん。駅を案内してあげましょうか。\n\nさんばん。駅に行ってもかまいませんか。\n\n質問。道でつうこうにんに駅の場所を尋ねたいです。なんと言いますか。",
-      "audio_file": "audio/listening/n4_q20.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n4_q20.mp3",
       "choices": [
         "すみません、<ruby>駅<rt>えき</rt></ruby>へはどの<ruby>道<rt>みち</rt></ruby>を<ruby>行<rt>い</rt></ruby>けばいいですか。",
         "<ruby>駅<rt>えき</rt></ruby>を<ruby>案内<rt>あんない</rt></ruby>してあげましょうか。",
@@ -734,7 +734,7 @@ window.JLPT_N4_LISTENING_DATA = {
       "prompt": "週末、一緒に京都へ紅葉を見に行きませんか。",
       "prompt_ruby": "<ruby>週末<rt>しゅうまつ</rt></ruby>、<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>京都<rt>きょうと</rt></ruby>へ<ruby>紅葉<rt>もみじ</rt></ruby>を<ruby>見<rt>み</rt></ruby>に<ruby>行<rt>い</rt></ruby>きませんか。",
       "speech_audio_text": "だいにじゅういちもん。\n\n週末、一緒に京都へもみじを見に行きませんか。\n\nいちばん。京都へは行ったことがありません。\n\nにばん。きのうはもみじがきれいでしたね。\n\nさんばん。いいですね！ぜひ行きましょう。\n\n質問。発話を聞いて、最も適した返答を選んでください。",
-      "audio_file": "audio/listening/n4_q21.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n4_q21.mp3",
       "choices": [
         "<ruby>京都<rt>きょうと</rt></ruby>へは<ruby>行<rt>い</rt></ruby>ったことがありません。",
         "<ruby>昨日<rt>きのう</rt></ruby>は<ruby>紅葉<rt>もみじ</rt></ruby>がきれいでしたね。",
@@ -767,7 +767,7 @@ window.JLPT_N4_LISTENING_DATA = {
       "prompt": "すみません、ちょっとそのペンを貸していただけませんか。",
       "prompt_ruby": "すみません、ちょっとそのペンを<ruby>貸<rt>か</rt></ruby>していただけませんか。",
       "speech_audio_text": "だいにじゅうにもん。\n\nすみません、ちょっとそのペンを貸していただけませんか。\n\nいちばん。ええ、どうぞ使ってください。\n\nにばん。はい、今からペンを借りますね。\n\nさんばん。いいえ、ペンは書きませんでした。\n\n質問。発話を聞いて、最も適した返答を選んでください。",
-      "audio_file": "audio/listening/n4_q22.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n4_q22.mp3",
       "choices": [
         "ええ、どうぞ<ruby>使<rt>つか</rt></ruby>ってください。",
         "はい、<ruby>今<rt>いま</rt></ruby>からペンを<ruby>借<rt>か</rt></ruby>りますね。",
@@ -800,7 +800,7 @@ window.JLPT_N4_LISTENING_DATA = {
       "prompt": "今朝はずいぶん寒くなりましたね。",
       "prompt_ruby": "<ruby>今朝<rt>けさ</rt></ruby>はずいぶん<ruby>寒<rt>さむ</rt></ruby>くなりましたね。",
       "speech_audio_text": "だいにじゅうさんもん。\n\nけさはずいぶん寒くなりましたね。\n\nいちばん。はい、とても暑くて大変ですね。\n\nにばん。本当に。厚いコートを着てきて正解でした。\n\nさんばん。ええ、寒いのはらいしゅうからですよ。\n\n質問。発話を聞いて、最も適した返答を選んでください。",
-      "audio_file": "audio/listening/n4_q23.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n4_q23.mp3",
       "choices": [
         "はい、とても<ruby>暑<rt>あつ</rt></ruby>くて<ruby>大変<rt>たいへん</rt></ruby>ですね。",
         "<ruby>本当<rt>ほんとう</rt></ruby>に。<ruby>厚<rt>あつ</rt></ruby>いコートを<ruby>着<rt>き</rt></ruby>てきて<ruby>正解<rt>せいかい</rt></ruby>でした。",
@@ -833,7 +833,7 @@ window.JLPT_N4_LISTENING_DATA = {
       "prompt": "明日の日本語のテスト、頑張ってくださいね！",
       "prompt_ruby": "<ruby>明日<rt>あした</rt></ruby>の<ruby>日本語<rt>にほんご</rt></ruby>のテスト、<ruby>頑張<rt>がんば</rt></ruby>ってくださいね！",
       "speech_audio_text": "だいにじゅうよんもん。\n\nあしたの日本語のテスト、頑張ってくださいね！\n\nいちばん。頑張らなくても大丈夫ですよ。\n\nにばん。テストはきのう終わりましたよ。\n\nさんばん。ありがとうございます、全力で頑張ります！\n\n質問。発話を聞いて、最も適した返答を選んでください。",
-      "audio_file": "audio/listening/n4_q24.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n4_q24.mp3",
       "choices": [
         "<ruby>頑張<rt>がんば</rt></ruby>らなくても<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>ですよ。",
         "テストは<ruby>昨日<rt>きのう</rt></ruby><ruby>終<rt>お</rt></ruby>わりましたよ。",
@@ -866,7 +866,7 @@ window.JLPT_N4_LISTENING_DATA = {
       "prompt": "お茶のおかわりはいかがですか。",
       "prompt_ruby": "お<ruby>茶<rt>ちゃ</rt></ruby>のおかわりはいかがですか。",
       "speech_audio_text": "だいにじゅうごもん。\n\nお茶のおかわりはいかがですか。\n\nいちばん。ありがとうございます。では、もういっぱいいただきます。\n\nにばん。はい、どうぞお茶を飲んでください。\n\nさんばん。いいえ、まだいってきも飲んでいません。\n\n質問。発話を聞いて、最も適した返答を選んでください。",
-      "audio_file": "audio/listening/n4_q25.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n4_q25.mp3",
       "choices": [
         "ありがとうございます。では、もう<ruby>一杯<rt>いっぱい</rt></ruby>いただきます。",
         "はい、どうぞお<ruby>茶<rt>ちゃ</rt></ruby>を<ruby>飲<rt>の</rt></ruby>んでください。",
@@ -899,7 +899,7 @@ window.JLPT_N4_LISTENING_DATA = {
       "prompt": "課長、来月の企画書のチェックをお願いしてもよろしいでしょうか。",
       "prompt_ruby": "<ruby>課長<rt>かちょう</rt></ruby>、<ruby>来月<rt>らいげつ</rt></ruby>の<ruby>企画<rt>きかく</rt></ruby><ruby>書<rt>しょ</rt></ruby>のチェックをお<ruby>願<rt>ねが</rt></ruby>いしてもよろしいでしょうか。",
       "speech_audio_text": "だいにじゅうろくもん。\n\n課長、らいげつの企画書のチェックをお願いしてもよろしいでしょうか。\n\nいちばん。はい、私が課長にお願いしますね。\n\nにばん。うん、机の上に置いておいて。あとで見ておくよ。\n\nさんばん。ええ、企画書はまだ書き始めていません。\n\n質問。発話を聞いて、最も適した返答を選んでください。",
-      "audio_file": "audio/listening/n4_q26.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n4_q26.mp3",
       "choices": [
         "はい、<ruby>私<rt>わたし</rt></ruby>が<ruby>課長<rt>かちょう</rt></ruby>にお<ruby>願<rt>ねが</rt></ruby>いしますね。",
         "うん、<ruby>机<rt>つくえ</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>に<ruby>置<rt>お</rt></ruby>いておいて。<ruby>後<rt>あと</rt></ruby>で<ruby>見<rt>み</rt></ruby>ておくよ。",
@@ -932,7 +932,7 @@ window.JLPT_N4_LISTENING_DATA = {
       "prompt": "外、雨が降ってきましたね。傘は持っていますか。",
       "prompt_ruby": "<ruby>外<rt>そと</rt></ruby>、<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>ってきましたね。<ruby>傘<rt>かさ</rt></ruby>は<ruby>持<rt>も</rt></ruby>っていますか。",
       "speech_audio_text": "だいにじゅうななもん。\n\n外、雨が降ってきましたね。傘は持っていますか。\n\nいちばん。はい、かばんに折りたたみ傘が入っているので大丈夫です。\n\nにばん。ええ、きょうはいちにちじゅういい天気でよかったですね。\n\nさんばん。いいえ、さっき傘を差して帰りました。\n\n質問。発話を聞いて、最も適した返答を選んでください。",
-      "audio_file": "audio/listening/n4_q27.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n4_q27.mp3",
       "choices": [
         "はい、かばんに<ruby>折<rt>お</rt></ruby>りたたみ<ruby>傘<rt>がさ</rt></ruby>が<ruby>入<rt>はい</rt></ruby>っているので<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>です。",
         "ええ、<ruby>今日<rt>きょう</rt></ruby>は<ruby>一日中<rt>いちにちじゅう</rt></ruby>いい<ruby>天気<rt>てんき</rt></ruby>でよかったですね。",
@@ -965,7 +965,7 @@ window.JLPT_N4_LISTENING_DATA = {
       "prompt": "お仕事、遅くまでお疲れ様でした。",
       "prompt_ruby": "お<ruby>仕事<rt>しごと</rt></ruby>、<ruby>遅<rt>おそ</rt></ruby>くまでお<ruby>疲<rt>つか</rt></ruby>れ<ruby>様<rt>さま</rt></ruby>でした。",
       "speech_audio_text": "だいにじゅうはちもん。\n\nお仕事、遅くまでお疲れ様でした。\n\nいちばん。どういたしまして、いつでも聞いてください。\n\nにばん。はい、おはようございます。きょうも頑張りましょう。\n\nさんばん。お疲れ様でした！おさきに失礼します。\n\n質問。発話を聞いて、最も適した返答を選んでください。",
-      "audio_file": "audio/listening/n4_q28.mp3",
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n4_q28.mp3",
       "choices": [
         "どういたしまして、いつでも<ruby>聞<rt>き</rt></ruby>いてください。",
         "はい、おはようございます。<ruby>今日<rt>きょう</rt></ruby>も<ruby>頑張<rt>がんば</rt></ruby>りましょう。",

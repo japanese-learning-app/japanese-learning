@@ -105,6 +105,35 @@ def main():
     else:
         ok("A6: 全主要ページで en-US Web Speech 0件 & macOS不気味ボイス除外(Kyoko/Google優先) & 敬語Google TTS化 OK")
 
+    # A7: Cloudflare R2 Official Neural2 TTS First & GitHub local MP3 bloat zero check
+    r2_base = 'https://pub-95dd142a51f242c2916c8214162da494.r2.dev'
+    r2_issues = []
+    for rel_f in ('js/app.js', 'js/google_tts_engine.js', 'app.html'):
+        tf = read_text(rel_f)
+        if 'getR2OfficialTtsUrl' not in tf or r2_base not in tf:
+            r2_issues.append(f"{rel_f}: R2公式TTS最優先ロジック欠落")
+    manifest_p = os.path.join(REPO_ROOT, 'database/r2_tts_manifest.js')
+    if not os.path.exists(manifest_p):
+        r2_issues.append("database/r2_tts_manifest.js が存在しません")
+    else:
+        mt = read_text('database/r2_tts_manifest.js')
+        m_list = re.search(r'window\.R2_TTS_HASH_LIST\s*=\s*(\[[^\]]*\]);', mt)
+        if not m_list or len(json.loads(m_list.group(1))) < 7900:
+            r2_issues.append("r2_tts_manifest.js の登録音声数が不足しています (< 7900件)")
+    for lvl in ('n1', 'n2', 'n3', 'n4', 'n5'):
+        ld = read_text(f'database/jlpt_{lvl}_listening_data.js')
+        md = read_text(f'database/jlpt_{lvl}_mock_data.js')
+        if f'{r2_base}/audio/listening/' not in ld or f'{r2_base}/audio/mock_{lvl}/' not in md:
+            r2_issues.append(f"JLPT {lvl.upper()} 聴解/模試データのR2 URL未適用")
+    local_mp3s = glob.glob(os.path.join(REPO_ROOT, 'audio', '**', '*.mp3'), recursive=True) + \
+                 glob.glob(os.path.join(REPO_ROOT, 'public', 'audio', '**', '*.mp3'), recursive=True)
+    if local_mp3s:
+        r2_issues.append(f"GitHub容量圧迫の原因となるローカルMP3が残存しています ({len(local_mp3s)}件)")
+    if r2_issues:
+        fail("A7: Cloudflare R2 公式TTS最優先配信 & ローカル重複MP3ゼロ保護", "; ".join(r2_issues[:5]))
+    else:
+        ok("A7: Cloudflare R2 公式Neural2音声最優先配信 (7,929件+聴解模試491件=計8,420件) & GitHub内ローカルMP3 0件 OK")
+
     # -----------------------------------------------------------------
     # [B] フラッシュカード・構文チェック・JLPTタブ・ルビ品質
     # -----------------------------------------------------------------
@@ -277,10 +306,12 @@ def main():
         ('app.html', 'public/app.html'),
         ('js/app.js', 'public/js/app.js'),
         ('js/data.js', 'public/js/data.js'),
+        ('js/google_tts_engine.js', 'public/js/google_tts_engine.js'),
         ('js/kanji_engine.js', 'public/js/kanji_engine.js'),
         ('auth.js', 'public/auth.js'),
         ('database/class_vocab_data.js', 'public/database/class_vocab_data.js'),
         ('database/jlpt_vocab_all.js', 'public/database/jlpt_vocab_all.js'),
+        ('database/r2_tts_manifest.js', 'public/database/r2_tts_manifest.js'),
         ('jlpt_practice.html', 'public/jlpt_practice.html'),
     ]
     out_of_sync = []
@@ -426,6 +457,10 @@ window.addEventListener('load', function() {
       var navMylist = document.getElementById('navMylist');
       if (navMylist) navMylist.click();
       out.details.mylistRendered = !document.getElementById('viewMylist').classList.contains('hidden');
+      out.details.r2ManifestCount = (window.R2_TTS_SET && window.R2_TTS_SET.size) ? window.R2_TTS_SET.size : 0;
+      var frEl = document.getElementById('frontReading');
+      var r2ProbeText = (frEl && frEl.textContent.trim()) ? frEl.textContent.trim().replace(/^[（\(\[【](.*?)[）\)\]】]$/, '$1').split(/[/／・]/)[0].trim() : out.details.frontWord;
+      out.details.r2SampleUrl = (typeof window.getR2OfficialTtsUrl === 'function' && r2ProbeText) ? (window.getR2OfficialTtsUrl(r2ProbeText) || window.getR2OfficialTtsUrl(out.details.frontWord)) : null;
     } catch (ex) {
       out.errors.push('E2E exception: ' + String(ex));
     }
@@ -550,6 +585,8 @@ window.addEventListener('load', function() {
                     e2e_probs.append(f"JLPT単語一覧の描画失敗: {jlpt_c}")
                 if not d.get('mylistRendered'):
                     e2e_probs.append("マイリスト画面の表示失敗")
+                if d.get('r2ManifestCount', 0) < 7900 or not d.get('r2SampleUrl'):
+                    e2e_probs.append(f"R2公式TTSマニフェストまたはURL解決失敗 (count={d.get('r2ManifestCount')}, url={d.get('r2SampleUrl')})")
                 if e2e_probs:
                     fail("F1: 実Chromeブラウザ起動・描画テスト (index.html)", "; ".join(e2e_probs))
                 else:

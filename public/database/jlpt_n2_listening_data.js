@@ -36,7 +36,7 @@ window.JLPT_N2_LISTENING_DATA = {
         "zh": "男職員得知大阪分社臨時有3人改為線上參加後，表示會立刻生成線上會議連結並透過郵件發送給全員，女前輩也指示遙控器電池檢查稍後再做即可。因此選項3正確。",
         "ko": "남자 직원은 오사카 지사에서 급히 3명이 온라인으로 참석하게 되었다는 말을 듣고 '즉시 링크를 발행하여 전원에게 메일로 공유하겠다'고 답했고, 리모컨 건전지 확인은 나중에 해도 된다고 했으므로 정답은 3번입니다."
       },
-      "audio_file": "audio/listening/n2_q1.mp3"
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n2_q1.mp3"
     },
     {
       "id": "lis_q2",
@@ -69,7 +69,7 @@ window.JLPT_N2_LISTENING_DATA = {
         "zh": "男上司要求在產生取消手續費前將飯店住宿日延後一天，新幹線預約則由上司自己處理。女下屬回覆立刻在預約系統辦理飯店變更。因此選項2正確。",
         "ko": "남자 상사가 취소 수수료가 발생하기 전에 호텔 숙박일을 하루 변경해 달라고 부탁하고 신칸센 예약은 자신이 하겠다고 했으므로, 여자 부하 직원이 먼저 할 일은 2번입니다."
       },
-      "audio_file": "audio/listening/n2_q2.mp3"
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n2_q2.mp3"
     },
     {
       "id": "lis_q3",
@@ -102,7 +102,7 @@ window.JLPT_N2_LISTENING_DATA = {
         "zh": "男課長指示保留字型不變，將正面商標縮小至目前的70%左右，女職員也表示會聯絡設計師縮小商標。因此選項4正確。",
         "ko": "남자 과장이 폰트는 그대로 두고 정면 로고 크기를 현재의 70% 정도로 축소하자고 지시했고 여자 직원도 로고 축소를 연락하겠다고 답했으므로 4번이 정답입니다."
       },
-      "audio_file": "audio/listening/n2_q3.mp3"
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n2_q3.mp3"
     },
     {
       "id": "lis_q4",
@@ -135,7 +135,7 @@ window.JLPT_N2_LISTENING_DATA = {
         "zh": "遷出申報已於昨天辦妥，女性提醒今天之內必須先上網預約水電與瓦斯的開通時段，否則搬家當天無法使用，男性也表示馬上預約。因此選項1正確。",
         "ko": "전출 신고는 어제 마쳤고, 여자가 오늘 중으로 전기와 가스 개통 예약枠을 잡아야 이사 당일에 쓸 수 있다고 조언하여 남자가 바로 예약하겠다고 했으므로 1번이 정답입니다."
       },
-      "audio_file": "audio/listening/n2_q4.mp3"
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n2_q4.mp3"
     },
     {
       "id": "lis_q5",
@@ -168,7 +168,7 @@ window.JLPT_N2_LISTENING_DATA = {
         "zh": "女店員說明週日白天雖然有大學研討會的發表準備，但17點開始就已經結束了，因此答應從17點代班到打烊。選項2正確。",
         "ko": "여자 직원은 일요일 낮에는 대학 세미나 발표 준비가 있지만 17시부터는 끝나서 괜찮다며 17시부터 마감까지 근무하기로 수락했으므로 2번이 정답입니다."
       },
-      "audio_file": "audio/listening/n2_q5.mp3"
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n2_q5.mp3"
     },
     {
       "id": "lis_q6",
@@ -201,7 +201,7 @@ window.JLPT_N2_LISTENING_DATA = {
         "zh": "雖然教材清晰度與講師解說也獲得高分，但問卷中最受讚賞的是「參與者之間討論實際業務課題並交流他社實例的小組討論時間」。因此選項4正確。",
         "ko": "교재의 가독성과 강사의 설명도 좋은 평가를 받았지만, 설문에서 가장 극찬받은 점은 타사의 구체적인 사례를 듣고 실제 업무 과제를 논의한 그룹 워크 시간이었으므로 4번이 정답입니다."
       },
-      "audio_file": "audio/listening/n2_q6.mp3"
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n2_q6.mp3"
     },
     {
       "id": "lis_q7",
@@ -234,7 +234,7 @@ window.JLPT_N2_LISTENING_DATA = {
         "zh": "雖然更新季節菜單也受到好評，但回頭客激增的最主要原因是導入了「顧客喜好紀錄卡」，讓全體店員共享常客對咖啡烘焙度與牛奶溫度的喜好並親切問候。因此選項1正確。",
         "ko": "계절 메뉴 개편도 호평이었지만, 단골손님이 급증한 가장 큰 요인은 손님의 원두 로스팅 정도나 우유 온도 취향을 기록해 공유하고 개별적으로 말을 건네는 접객 시스템이었으므로 1번이 정답입니다."
       },
-      "audio_file": "audio/listening/n2_q7.mp3"
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n2_q7.mp3"
     },
     {
       "id": "lis_q8",
@@ -267,7 +267,7 @@ window.JLPT_N2_LISTENING_DATA = {
         "zh": "女性雖然喜歡相機畫質、螢幕鮮豔度與外觀設計，但因為機身重量比前一代重了30公克，單手拿很快就會覺得手痠，因此決定暫不購買。選項3正確。",
         "ko": "여자는 카메라 화질과 화면 선명도, 디자인은 마음에 들었지만 본체 무게가 이전 모델보다 30그램이나 무거워져서 한 손으로 조작하기에 부담스러웠기 때문에 구매를 보류했으므로 3번이 정답입니다."
       },
-      "audio_file": "audio/listening/n2_q8.mp3"
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n2_q8.mp3"
     },
     {
       "id": "lis_q9",
@@ -300,7 +300,7 @@ window.JLPT_N2_LISTENING_DATA = {
         "zh": "男職員表示健檢數值十分良好，並說明去健身房是因為看到同部門同事們早上一起運動流汗後再上班的習慣看起來很開心，想加入他們交流才開始的。因此選項2正確。",
         "ko": "남자 직원은 건강검진 수치는 아주 양호했다고 말하며, 동료들이 아침 헬스에서 땀을 흘리고 함께 출근하는 모임에 들어가 교류를 깊이 하고 싶어서 시작했다고 했으므로 2번이 정답입니다."
       },
-      "audio_file": "audio/listening/n2_q9.mp3"
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n2_q9.mp3"
     },
     {
       "id": "lis_q10",
@@ -333,7 +333,7 @@ window.JLPT_N2_LISTENING_DATA = {
         "zh": "雖然簡報外觀仍有改進空間，但課長與部長都高度評價新進員工親自實地訪談並收集顧客問卷所整理出的第一手數據分析深具說服力。因此選項4正確。",
         "ko": "슬라이드 디자인은 개선의 여지가 있었으나, 직접 발로 뛰며 모은 현장 1차 데이터의 설득력이 뛰어나 임원진 모두 납득했다고 평가했으므로 4번이 정답입니다."
       },
-      "audio_file": "audio/listening/n2_q10.mp3"
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n2_q10.mp3"
     },
     {
       "id": "lis_q11",
@@ -366,7 +366,7 @@ window.JLPT_N2_LISTENING_DATA = {
         "zh": "男職員說明，廢除了「必須讀完一整本書並發表讀後感」的規定，改為「只帶喜歡的1頁或感興趣的句子來輕鬆閒聊10分鐘」的形式後大受好評，參加人數因此暴增。選項1正確。",
         "ko": "책 한 권을 다 읽고 감상문을 발표해야 하는 규칙을 없애고, 마음에 드는 한 페이지나 구절만 가져와 가볍게 10분간 대화하는 형식으로 바꾼 것이 계기가 되었으므로 1번이 정답입니다."
       },
-      "audio_file": "audio/listening/n2_q11.mp3"
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n2_q11.mp3"
     },
     {
       "id": "lis_q12",
@@ -399,7 +399,7 @@ window.JLPT_N2_LISTENING_DATA = {
         "zh": "專家強調，在政府救援抵達前的空白時間裡，守護生命的最大防線是平時的鄰里交往；平時互相打招呼、建立街坊鄰居彼此認識的關係才是最強的防災設備。因此選項3正確。",
         "ko": "전문가는 공적 구조가 도착하기 전까지의 공백을 메우는 것은 평소의 이웃 관계이며, 평소 인사를 나누고 얼굴을 아는 관계를 구축해 두는 것이야말로 최강의 방재 설비라고 강조했으므로 3번이 정답입니다."
       },
-      "audio_file": "audio/listening/n2_q12.mp3"
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n2_q12.mp3"
     },
     {
       "id": "lis_q13",
@@ -432,7 +432,7 @@ window.JLPT_N2_LISTENING_DATA = {
         "zh": "木工職人強調，培育後繼者必須先用語言與科學根據建立「邏輯理解的基礎」，再結合「親手反覆削磨數千次的身體感覺修練」，兩者兼備才能傳承真正的技藝。因此選項4正確。",
         "ko": "장인은 과학적 근거를 말로 설명하여 논리적 이해의 토대를 만든 뒤, 수천 번 깎으며 몸으로 익히는 반복 수련을 병행하는 두 바퀴가 함께 갖추어져야 진정한 기술이 전수된다고 강조했으므로 4번이 정답입니다."
       },
-      "audio_file": "audio/listening/n2_q13.mp3"
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n2_q13.mp3"
     },
     {
       "id": "lis_q14",
@@ -465,7 +465,7 @@ window.JLPT_N2_LISTENING_DATA = {
         "zh": "社長表示將在未來3年內把所有工廠的電力100%轉換為再生能源，雖然短期內設備投資成本較高，但這能提升國際市場競爭力並實現長期企業價值的最大化。因此選項1正確。",
         "ko": "사장은 향후 3년간 전 공장의 전력을 100% 재생 가능 에너지로 전환하여 국제 시장에서의 장기적 경쟁력과 기업 가치를 높이겠다는 방침을 밝혔으므로 1번이 정답입니다."
       },
-      "audio_file": "audio/listening/n2_q14.mp3"
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n2_q14.mp3"
     },
     {
       "id": "lis_q15",
@@ -498,7 +498,7 @@ window.JLPT_N2_LISTENING_DATA = {
         "zh": "評論家分析，這部小說之所以深受年輕讀者共鳴，是因為它用樸實的文字描繪出現代年輕人難以言喻的焦慮與疲憊感，貼近了他們內心深處的孤獨與困境。因此選項3正確。",
         "ko": "평론가는 이 소설이 현대 젊은이들이 말하지 못하는 현실적인 답답함과 고독, 마음속 아픔에 진솔하게 다가갔기 때문에 큰 공감을 얻었다고 분석했으므로 3번이 정답입니다."
       },
-      "audio_file": "audio/listening/n2_q15.mp3"
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n2_q15.mp3"
     },
     {
       "id": "lis_q16",
@@ -531,7 +531,7 @@ window.JLPT_N2_LISTENING_DATA = {
         "zh": "教授指出，確保入睡後前90分鐘深度睡眠的關鍵在於睡前的體溫調節：在睡前90分鐘泡40度左右的溫水澡，讓核心體溫在就寢時自然下降以引導深度睡眠。因此選項4正確。",
         "ko": "교수는 수면의 질을 높이기 위해 취침 90분 전에 40도 정도의 욕조에 몸을 담가 체온 변화의 리듬을 만들어 깊은 잠을 유도하는 것이 가장 중요하다고 설명했으므로 4번이 정답입니다."
       },
-      "audio_file": "audio/listening/n2_q16.mp3"
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n2_q16.mp3"
     },
     {
       "id": "lis_q17",
@@ -562,7 +562,7 @@ window.JLPT_N2_LISTENING_DATA = {
         "zh": "面對「今天下午會議的會議記錄可以拜託你嗎？」的請求，爽快答應的選項1「好的，我很樂意接下」是最自然的回答。",
         "ko": "'오늘 오후 회의록 작성을 부탁해도 될까요?'라는 요청에 흔쾌히 수락하는 1번 '네, 기꺼이 맡겠습니다'가 가장 자연스러운 응답입니다."
       },
-      "audio_file": "audio/listening/n2_q17.mp3"
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n2_q17.mp3"
     },
     {
       "id": "lis_q18",
@@ -593,7 +593,7 @@ window.JLPT_N2_LISTENING_DATA = {
         "zh": "「目を通す」是過目、審閱的意思。使用謙讓語「拝見する」回答「好的，稍後我會仔細拜讀」的選項1最得體。選項2的「お目にかかる」只能用於「見面」。",
         "ko": "'目を通す(훑어보다, 검토하다)'라는 부탁에 대해 겸양어 '拝見する(배견하다)'를 사용하여 나중에 꼼꼼히 살펴보겠다고 답한 1번이 가장 적절합니다."
       },
-      "audio_file": "audio/listening/n2_q18.mp3"
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n2_q18.mp3"
     },
     {
       "id": "lis_q19",
@@ -624,7 +624,7 @@ window.JLPT_N2_LISTENING_DATA = {
         "zh": "面對對方說「您願意接下新專案負責人的職位真是令人安心！」，謙遜且負責任地回答「哪裡，雖然責任重大，但我會全力以赴」的選項1最合適。",
         "ko": "'새 프로젝트 리더를 맡아 주시다니 든든합니다!'라는 기대와 신뢰의 말에 겸손하게 각오를 밝히는 1번이 가장 적절합니다."
       },
-      "audio_file": "audio/listening/n2_q19.mp3"
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n2_q19.mp3"
     },
     {
       "id": "lis_q20",
@@ -655,7 +655,7 @@ window.JLPT_N2_LISTENING_DATA = {
         "zh": "當電話中對方告知「負責人山田目前暫時離開座位」時，請求對方回來後回電的選項2「那麼等他回來後，能請他給我回個電話嗎？」是最標準的商務應對。",
         "ko": "전화 상대방이 담당자가 지금 자리를 비웠다고 말했을 때, 돌아오면 회신 전화를 해 달라고 요청하는 2번이 가장 올바른 비즈니스 전화 응대입니다."
       },
-      "audio_file": "audio/listening/n2_q20.mp3"
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n2_q20.mp3"
     },
     {
       "id": "lis_q21",
@@ -686,7 +686,7 @@ window.JLPT_N2_LISTENING_DATA = {
         "zh": "同意同事說「資料準備得這麼齊全就放心了」，同時鼓勵大家「不要大意，繼續反覆排練到最後吧」的選項1最自然得體。",
         "ko": "자료가 잘 갖추어져 안심이라는 동료의 말에 동의하면서도 방심하지 말고 끝까지 리허설을 거듭하자는 1번이 가장 자연스럽습니다."
       },
-      "audio_file": "audio/listening/n2_q21.mp3"
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n2_q21.mp3"
     },
     {
       "id": "lis_q22",
@@ -717,7 +717,7 @@ window.JLPT_N2_LISTENING_DATA = {
         "zh": "面對因突發身體不適而缺席例會的道歉，首先關心對方身體狀況的選項3「哪裡的話，身體已經還好嗎？請多保重喔」最符合職場禮儀。",
         "ko": "갑작스러운 컨디션 난조로 회의에 결석해 죄송하다는 사과에 대해 상대방의 몸 상태를 먼저 염려해 주는 3번이 가장 자연스럽고 예의 바른 응답입니다."
       },
-      "audio_file": "audio/listening/n2_q22.mp3"
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n2_q22.mp3"
     },
     {
       "id": "lis_q23",
@@ -748,7 +748,7 @@ window.JLPT_N2_LISTENING_DATA = {
         "zh": "聽到對方反映明天前難以完成大量數據分析時，主動提議安排人手支援的選項2「那樣的話，我也安排幾個人去幫忙吧」最為合適。",
         "ko": "대량의 데이터 분석을 내일까지 마무리하기 어렵겠다는 상담에 대해 도와줄 인원을 보내주겠다고 제안하는 2번이 가장 적절합니다."
       },
-      "audio_file": "audio/listening/n2_q23.mp3"
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n2_q23.mp3"
     },
     {
       "id": "lis_q24",
@@ -779,7 +779,7 @@ window.JLPT_N2_LISTENING_DATA = {
         "zh": "針對對方說新開的麵包店總是大排長龍進不去，提供較空時段建議的選項1「平日雨天的上午相對比較空，是不錯的時機喔」最自然。",
         "ko": "새로 생긴 빵집이 언제 가도 줄이 길어 들어갈 수 없다는 말에 비교적 한산한 시간대를 알려 주는 1번이 가장 자연스럽습니다."
       },
-      "audio_file": "audio/listening/n2_q24.mp3"
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n2_q24.mp3"
     },
     {
       "id": "lis_q25",
@@ -810,7 +810,7 @@ window.JLPT_N2_LISTENING_DATA = {
         "zh": "「一口乗る」是參與、加入計畫的慣用句。面對部下積極爭取加入新事業團隊，主管讚許並歡迎的選項3「喔，很有幹勁嘛！務必來助一臂之力」為正確答案。",
         "ko": "'一口乗る(한몫 끼다, 계획에 동참하다)'라는 관용구를 써서 참여를 희망하는 부하 직원에게 의욕을 칭찬하며 환영하는 3번이 정답입니다."
       },
-      "audio_file": "audio/listening/n2_q25.mp3"
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n2_q25.mp3"
     },
     {
       "id": "lis_q26",
@@ -841,7 +841,7 @@ window.JLPT_N2_LISTENING_DATA = {
         "zh": "面對設計競賽惜敗的結果，鼓勵彼此吸取對方的評語並在下次一雪前恥的選項1最為合適。選項2誤以為已獲選。",
         "ko": "디자인 공모전에서 아쉽게 채택을 놓친 상황에 대해 아쉬움을딛고 상대방의 강평을 다음 기회에 살려 만회하자는 1번이 가장 적절합니다."
       },
-      "audio_file": "audio/listening/n2_q26.mp3"
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n2_q26.mp3"
     },
     {
       "id": "lis_q27",
@@ -872,7 +872,7 @@ window.JLPT_N2_LISTENING_DATA = {
         "zh": "被提醒明天公司內部研修的出席回覆截止日早已過期時，立刻致歉並表示馬上提交的選項2「非常抱歉！我現在馬上提交」最為正確。",
         "ko": "내일 사내 연수 참석 여부 마감 기한이 한참 지났다는 지적에 대해 즉시 사과하고 바로 제출하겠다고 답하는 2번이 정답입니다."
       },
-      "audio_file": "audio/listening/n2_q27.mp3"
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n2_q27.mp3"
     },
     {
       "id": "lis_q28",
@@ -905,7 +905,7 @@ window.JLPT_N2_LISTENING_DATA = {
         "zh": "根據年輕員工希望「透過活動身體與平時少有機會交談的他部門同事打成一片」的意見，兩人決定將2號方案（高原度假村團隊建設體驗）定為整體主方案。選項2正確。",
         "ko": "평소 대화하지 않는 타 부서 사람들과 몸을 움직이며 친해질 수 있는 기획을 원하는 젊은 직원들의 의견을 반영해 전체 메인 플랜으로 2번(고원 리조트 팀 빌딩 체험)을 선택했으므로 2번이 정답입니다."
       },
-      "audio_file": "audio/listening/n2_q28.mp3"
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n2_q28.mp3"
     },
     {
       "id": "lis_q29",
@@ -938,7 +938,7 @@ window.JLPT_N2_LISTENING_DATA = {
         "zh": "為了回應資深員工希望在半天自由活動時間安靜漫步寺院與庭園的需求，他們安排將「3號方案（古都歷史文化遺產巡禮）」作為可選的半日自選行程。因此第1個選項正確。",
         "ko": "자유 행동 반나절 동안 희망자에 한해 조용히 사찰이나 정원을 산책하고 싶다는 베테랑 직원들의 의견을 반영하여 3번(고도 역사문화유산 투어)을 반나절 옵셔널 투어로 선택할 수 있게 했으므로 첫 번째 선택지가 정답입니다."
       },
-      "audio_file": "audio/listening/n2_q29.mp3"
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n2_q29.mp3"
     },
     {
       "id": "lis_q30",
@@ -971,7 +971,7 @@ window.JLPT_N2_LISTENING_DATA = {
         "zh": "綜合考量距離車站步行5分鐘以內、足以應付未來擴編的空間大小以及合理的租金，社長決定將「2號物件（步行5分鐘的新耐震翻修大樓）」列為第一候選並申請看房。因此第3個選項正確。",
         "ko": "역에서 도보 5분 이내라는 조건과 향후 인원 충원을 고려한 넓이, 적정한 임대료의 균형을 따져 2호 매물(도보 5분 신내진 리노베이션 빌딩)을 1순위 후보로 결정했으므로 세 번째 선택지가 정답입니다."
       },
-      "audio_file": "audio/listening/n2_q30.mp3"
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n2_q30.mp3"
     },
     {
       "id": "lis_q31",
@@ -1004,7 +1004,7 @@ window.JLPT_N2_LISTENING_DATA = {
         "zh": "社長在對話最後指示：「即使稍微走點路，空間與性價比良好的3號物件請先作為備案保留下來。」因此第2個選項（3號物件）正確。",
         "ko": "대화의 마지막에서 사장이 '다소 걷더라도 넓이와 비용 대비 효과가 좋은 3호 매물을 예비 후보로 잡아 두라'고 지시했으므로 두 번째 선택지(3호 매물)가 정답입니다."
       },
-      "audio_file": "audio/listening/n2_q31.mp3"
+      "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n2_q31.mp3"
     }
   ]
 };

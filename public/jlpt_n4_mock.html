@@ -1082,6 +1082,8 @@
     let currentAudioQId = null;
 
     function playAudio(url, qId) {
+      const _r2ResolvedUrl = /^https?:\/\//.test(url) ? url : `https://pub-95dd142a51f242c2916c8214162da494.r2.dev/${String(url || '').replace(/^\/+/, '')}`;
+      url = _r2ResolvedUrl;
       if (currentAudioEl && currentAudioQId === qId) {
         if (!currentAudioEl.paused) {
           currentAudioEl.pause();

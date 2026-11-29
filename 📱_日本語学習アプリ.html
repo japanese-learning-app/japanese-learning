@@ -70,6 +70,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Klee+One:wght@400;600&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="database/r2_tts_manifest.js"></script>
 <script src="database/jlpt_vocab_all.js"></script>
 <script src="database/expression_multilevel_engine.js"></script>
 <script src="database/keigo_drill_all_data.js"></script>
@@ -4896,7 +4897,35 @@ rt {
 
   let globalGoogleAudioInstance = null;
 
-  // Google Translate TTS 音声再生エンジン
+  const R2_DEFAULT_BASE_URL = 'https://pub-95dd142a51f242c2916c8214162da494.r2.dev';
+  function computeR2TtsHash(str) {
+    try {
+      const norm = String(str || '').replace(/[「」『』"'（）\(\)【】［］\[\]\s]+/g, '').trim();
+      if (!norm) return '';
+      const bytes = new TextEncoder().encode(norm);
+      let h = 0xcbf29ce484222325n;
+      const prime = 0x100000001b3n;
+      const mask = 0xffffffffffffffffn;
+      for (let i = 0; i < bytes.length; i++) {
+        h ^= BigInt(bytes[i]);
+        h = (h * prime) & mask;
+      }
+      return h.toString(16).padStart(16, '0') + '_' + bytes.length.toString(16);
+    } catch (e) {
+      return '';
+    }
+  }
+  function getR2OfficialTtsUrl(text) {
+    if (!window.R2_TTS_SET || !window.R2_TTS_SET.size) return null;
+    const h = computeR2TtsHash(text);
+    if (h && window.R2_TTS_SET.has(h)) {
+      const base = String(window.R2_AUDIO_BASE_URL || R2_DEFAULT_BASE_URL).replace(/\/+$/, '');
+      return `${base}/tts/${h}.mp3`;
+    }
+    return null;
+  }
+
+  // Cloudflare R2 (公式Google Cloud Neural2 MP3) 最優先 音声再生エンジン
   function playAppAudio(textOrElement) {
     const clean = extractCleanTextForSpeech(textOrElement);
     if (!clean) return;
@@ -4912,9 +4941,11 @@ rt {
       window.speechSynthesis.cancel();
     }
 
-    // Google TTS API 呼び出し (最大200文字前後に制限されるため、長文はWeb Speech APIと自動ハイブリッド)
-    // 160文字以内のチャンクに分割して100% Google TTSで連続再生（長文でも機械音声へ落とさない）
-      const _chunks = [];
+    const _directR2 = getR2OfficialTtsUrl(clean);
+    const _chunks = [];
+    if (_directR2) {
+      _chunks.push(clean);
+    } else {
       const _parts = clean.split(/(?<=[。！？!?\n])/);
       let _buf = '';
       for (const _p of _parts) {
@@ -4936,13 +4967,15 @@ rt {
       }
       if (_buf) _chunks.push(_buf);
       if (_chunks.length === 0) _chunks.push(clean.slice(0, 160));
+    }
 
       let _didFallback = false;
       function _playNextChunk() {
         if (_chunks.length === 0) return;
         const _chunk = _chunks.shift();
         try {
-          const _url = `https://translate.google.com/translate_tts?ie=UTF-8&tl=${'ja'}&client=tw-ob&q=${encodeURIComponent(_chunk)}`;
+          const _r2Url = getR2OfficialTtsUrl(_chunk);
+          const _url = _r2Url || `https://translate.google.com/translate_tts?ie=UTF-8&tl=${'ja'}&client=tw-ob&q=${encodeURIComponent(_chunk)}`;
           const _audio = new Audio(_url);
           globalGoogleAudioInstance = _audio;
           _audio.onended = () => { _playNextChunk(); };

@@ -1,14 +1,63 @@
 /**
- * Google TTS Standard Engine for Japanese Learning App
- * 100% Google TTS First architecture across all flashcards, quizzes, dictionaries, and textbooks.
- * Features:
- *  - Automatic ruby (<rt>) and HTML tag sanitization (prevents double readings)
- *  - Long sentence chunking with queue playback (prevents fallback on long examples)
- *  - Natural pause between sentences and dialogue turns
- *  - Robust automatic fallback to Web Speech API when offline or network fails
+ * Official Cloudflare R2 (Google Cloud Neural2 MP3) + Google TTS Standard Engine
+ * Priority order:
+ *  1. Official pre-generated Google Cloud TTS (ja-JP-Neural2) MP3 hosted on Cloudflare R2 (0ms API wait, $0 egress)
+ *  2. Online Google TTS chunked playback (for newly typed/dynamic text not yet published to R2)
+ *  3. Safe Web Speech API fallback (excluding macOS novelty voices) when offline
  */
 (function(global) {
   'use strict';
+
+  const R2_DEFAULT_BASE_URL = 'https://pub-95dd142a51f242c2916c8214162da494.r2.dev';
+
+  // Auto-load R2 TTS manifest on pages that don't explicitly include <script src="database/r2_tts_manifest.js">
+  (function ensureR2ManifestLoaded() {
+    if (global.R2_TTS_SET || typeof document === 'undefined' || !document.head) return;
+    try {
+      let prefix = '';
+      const scripts = document.getElementsByTagName('script');
+      for (let i = 0; i < scripts.length; i++) {
+        const src = scripts[i].getAttribute('src') || '';
+        const idx = src.indexOf('js/google_tts_engine.js');
+        if (idx !== -1) {
+          prefix = src.slice(0, idx);
+          break;
+        }
+      }
+      const s = document.createElement('script');
+      s.src = prefix + 'database/r2_tts_manifest.js';
+      s.async = true;
+      document.head.appendChild(s);
+    } catch (e) {}
+  })();
+
+  function computeR2TtsHash(str) {
+    try {
+      const norm = String(str || '').replace(/[「」『』"'（）\(\)【】［］\[\]\s]+/g, '').trim();
+      if (!norm) return '';
+      const bytes = new TextEncoder().encode(norm);
+      let h = 0xcbf29ce484222325n;
+      const prime = 0x100000001b3n;
+      const mask = 0xffffffffffffffffn;
+      for (let i = 0; i < bytes.length; i++) {
+        h ^= BigInt(bytes[i]);
+        h = (h * prime) & mask;
+      }
+      return h.toString(16).padStart(16, '0') + '_' + bytes.length.toString(16);
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function getR2OfficialTtsUrl(text) {
+    if (!global.R2_TTS_SET || !global.R2_TTS_SET.size) return null;
+    const h = computeR2TtsHash(text);
+    if (h && global.R2_TTS_SET.has(h)) {
+      const base = String(global.R2_AUDIO_BASE_URL || R2_DEFAULT_BASE_URL).replace(/\/+$/, '');
+      return `${base}/tts/${h}.mp3`;
+    }
+    return null;
+  }
 
   let globalAudioInstance = null;
   let audioQueue = [];
@@ -52,6 +101,13 @@
     // 発話ラベル除去
     s = s.replace(/^[ABａｂＡＢ][:：]\s*/g, '');
     s = s.replace(/[。、!?！？]\s*[ABａｂＡＢ][:：]\s*/g, '。');
+    // 括弧内のひらがな読み注釈を除去（全体がひらがなのみの場合は残す）
+    const stripped = s.replace(/[（\(][\u3040-\u309F\u30A0-\u30FF・ー\s、。]+[）\)]/g, '');
+    if (stripped.trim().length > 0) {
+      s = stripped;
+    } else {
+      s = s.replace(/[（\(\)）]/g, '');
+    }
     // 外国語訳の除去（後ろにひらがな・カタカナが含まれていない場合のみ除去し、日本語の2文目を絶対に切らない）
     s = s.replace(/([。！？])\s*([a-zA-Z\u00C0-\u024F\uAC00-\uD7A3][\s\S]*)$/, (m, punc, rest) => /[\u3040-\u30FF]/.test(rest) ? m : punc);
     s = s.replace(/([。！？])\s*([\u4e00-\u9fff]{3,}[\s\S]*)$/, (m, punc, rest) => /[\u3040-\u30FF]/.test(rest) ? m : punc);
@@ -77,29 +133,35 @@
       return;
     }
 
-    // 170文字以下のチャンクに分割
-    const chunks = [];
-    const parts = clean.split(/(?<=[。！？\n])/);
-    let buf = '';
-    for (const p of parts) {
-      const s = p.trim();
-      if (!s) continue;
-      if ((buf + ' ' + s).length <= 170) {
-        buf = buf ? (buf + ' ' + s) : s;
-      } else {
-        if (buf) chunks.push(buf);
-        if (s.length <= 170) {
-          buf = s;
+    // 1. 全文が公式Cloud TTS (R2) に存在する場合はチャンク分割なしでシームレス即再生
+    const directR2Url = getR2OfficialTtsUrl(clean);
+    let chunks = [];
+    if (directR2Url) {
+      chunks = [clean];
+    } else {
+      // 170文字以下のチャンクに分割
+      const parts = clean.split(/(?<=[。！？\n])/);
+      let buf = '';
+      for (const p of parts) {
+        const s = p.trim();
+        if (!s) continue;
+        if ((buf + ' ' + s).length <= 170) {
+          buf = buf ? (buf + ' ' + s) : s;
         } else {
-          for (let i = 0; i < s.length; i += 160) {
-            chunks.push(s.slice(i, i + 160));
+          if (buf) chunks.push(buf);
+          if (s.length <= 170) {
+            buf = s;
+          } else {
+            for (let i = 0; i < s.length; i += 160) {
+              chunks.push(s.slice(i, i + 160));
+            }
+            buf = '';
           }
-          buf = '';
         }
       }
+      if (buf) chunks.push(buf);
+      if (chunks.length === 0) chunks.push(clean.slice(0, 170));
     }
-    if (buf) chunks.push(buf);
-    if (chunks.length === 0) chunks.push(clean.slice(0, 170));
 
     audioQueue = chunks;
     isPlayingQueue = true;
@@ -113,7 +175,8 @@
       }
 
       const chunk = audioQueue.shift();
-      const url = `https://translate.google.com/translate_tts?ie=UTF-8&tl=ja&client=tw-ob&q=${encodeURIComponent(chunk)}`;
+      const r2ChunkUrl = getR2OfficialTtsUrl(chunk);
+      const url = r2ChunkUrl || `https://translate.google.com/translate_tts?ie=UTF-8&tl=ja&client=tw-ob&q=${encodeURIComponent(chunk)}`;
       const audio = new Audio(url);
       globalAudioInstance = audio;
 
@@ -132,13 +195,13 @@
         playNext();
       };
       audio.onerror = (err) => {
-        triggerFallback('Google TTS playback failed, falling back to Web Speech API:', err);
+        triggerFallback('TTS audio playback failed, falling back to Web Speech API:', err);
       };
 
       const p = audio.play();
       if (p !== undefined) {
         p.catch(err => {
-          triggerFallback('Google TTS audio play catch, falling back:', err);
+          triggerFallback('TTS audio play catch, falling back:', err);
         });
       }
     }
@@ -190,6 +253,9 @@
   }
 
   // Export to global scope
+  global.R2_DEFAULT_BASE_URL = R2_DEFAULT_BASE_URL;
+  global.computeR2TtsHash = computeR2TtsHash;
+  global.getR2OfficialTtsUrl = getR2OfficialTtsUrl;
   global.playGoogleTTS = playGoogleTTS;
   global.playGoogleTTSSequence = playGoogleTTSSequence;
   global.speakJapanese = playGoogleTTS;

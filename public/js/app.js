@@ -5670,6 +5670,36 @@
   }
   ensureNoReferrerMeta();
 
+  const R2_DEFAULT_BASE_URL = 'https://pub-95dd142a51f242c2916c8214162da494.r2.dev';
+  function computeR2TtsHash(str) {
+    try {
+      const norm = String(str || '').replace(/[「」『』"'（）\(\)【】［］\[\]\s]+/g, '').trim();
+      if (!norm) return '';
+      const bytes = new TextEncoder().encode(norm);
+      let h = 0xcbf29ce484222325n;
+      const prime = 0x100000001b3n;
+      const mask = 0xffffffffffffffffn;
+      for (let i = 0; i < bytes.length; i++) {
+        h ^= BigInt(bytes[i]);
+        h = (h * prime) & mask;
+      }
+      return h.toString(16).padStart(16, '0') + '_' + bytes.length.toString(16);
+    } catch (e) {
+      return '';
+    }
+  }
+  function getR2OfficialTtsUrl(text) {
+    if (!window.R2_TTS_SET || !window.R2_TTS_SET.size) return null;
+    const h = computeR2TtsHash(text);
+    if (h && window.R2_TTS_SET.has(h)) {
+      const base = String(window.R2_AUDIO_BASE_URL || R2_DEFAULT_BASE_URL).replace(/\/+$/, '');
+      return `${base}/tts/${h}.mp3`;
+    }
+    return null;
+  }
+  window.computeR2TtsHash = computeR2TtsHash;
+  window.getR2OfficialTtsUrl = getR2OfficialTtsUrl;
+
   function playGoogleTTSCore(cleanText, onEnd = null) {
     if (!cleanText) {
       if (onEnd) onEnd();
@@ -5677,29 +5707,35 @@
     }
     ensureNoReferrerMeta();
 
-    // 170文字以内のチャンクに分割（句読点区切り）
+    // 1. 公式Cloud TTS (R2事前生成MP3) に全文がある場合はチャンク分割せず即再生
+    const fullR2Url = getR2OfficialTtsUrl(cleanText);
     const chunks = [];
-    const parts = cleanText.split(/(?<=[。！？\n])/);
-    let buf = '';
-    for (const p of parts) {
-      const s = p.trim();
-      if (!s) continue;
-      if ((buf + ' ' + s).length <= 170) {
-        buf = buf ? (buf + ' ' + s) : s;
-      } else {
-        if (buf) chunks.push(buf);
-        if (s.length <= 170) {
-          buf = s;
+    if (fullR2Url) {
+      chunks.push(cleanText);
+    } else {
+      // 170文字以内のチャンクに分割（句読点区切り）
+      const parts = cleanText.split(/(?<=[。！？\n])/);
+      let buf = '';
+      for (const p of parts) {
+        const s = p.trim();
+        if (!s) continue;
+        if ((buf + ' ' + s).length <= 170) {
+          buf = buf ? (buf + ' ' + s) : s;
         } else {
-          for (let i = 0; i < s.length; i += 160) {
-            chunks.push(s.slice(i, i + 160));
+          if (buf) chunks.push(buf);
+          if (s.length <= 170) {
+            buf = s;
+          } else {
+            for (let i = 0; i < s.length; i += 160) {
+              chunks.push(s.slice(i, i + 160));
+            }
+            buf = '';
           }
-          buf = '';
         }
       }
+      if (buf) chunks.push(buf);
+      if (chunks.length === 0) chunks.push(cleanText.slice(0, 170));
     }
-    if (buf) chunks.push(buf);
-    if (chunks.length === 0) chunks.push(cleanText.slice(0, 170));
 
     googleAudioQueue = chunks;
     isGoogleTtsPlaying = true;
@@ -5715,7 +5751,8 @@
       }
 
       const chunk = googleAudioQueue.shift();
-      const url = `https://translate.google.com/translate_tts?ie=UTF-8&tl=ja&client=tw-ob&q=${encodeURIComponent(chunk)}`;
+      const r2ChunkUrl = getR2OfficialTtsUrl(chunk);
+      const url = r2ChunkUrl || `https://translate.google.com/translate_tts?ie=UTF-8&tl=ja&client=tw-ob&q=${encodeURIComponent(chunk)}`;
       const audio = new Audio(url);
       globalGoogleAudioInstance = audio;
 
@@ -6367,7 +6404,7 @@
   // --- Data Loading & Persistence ---
   function initData() {
     // Master data version check to ensure newly added cards & furigana updates are immediately visible
-    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261128_1422';
+    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261129_2303';
     const savedVersion = localStorage.getItem('haku_vocab_version');
 
     // 🛡️ Active Auto-Heal: Purge/clean any cards in localStorage where meaning was polluted with "vs" distinction

@@ -61,6 +61,12 @@
       "category": "自然なふりがな（多音字・何の読み分け）",
       "requirement": "テキスト・教材・データベース全体で不自然なふりがな（何(なに)ですか→なんですか、何(なに)の→なんの、何(なに)でも→なんでも、ひらがな「なにですか」→「なんですか」、何(なん)より→なにより、何(なに)月(つき)→なんがつ、何(なに)色(しょく)→なにいろ、他(た)の/に→ほかの/に、遅くなる/悪い時(じ)→とき、〜た/ない方(かた)が→ほうが、その後(ご)で/に→あとで/に、二人の間(ま)→あいだ、どんな/あの人(にん)→ひと）を0件に維持する",
       "automated_check": "verify_all_regressions.py:B9"
+    },
+    {
+      "id": "FIX-011",
+      "category": "Cloudflare R2 公式TTS音声配信 ＆ GitHub容量保護",
+      "requirement": "全聴解・模試音声（491件）およびフラッシュカード単語・例文音声（7,900件超：全14生徒単語帳＋初級1〜50課＋現代スラング）を公式Google Cloud TTS(Neural2)で生成してCloudflare R2(pub-95dd142a51f242c2916c8214162da494.r2.dev)から最優先配信し、GitHubリポジトリ内(audio/・public/audio/)への大容量MP3混入を0件に保って1GB容量超過を永久防止する",
+      "automated_check": "verify_all_regressions.py:A7 + E3 + Chrome E2E R2 TTS lookup check"
     }
   ]
 }

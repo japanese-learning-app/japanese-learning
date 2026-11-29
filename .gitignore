@@ -11,3 +11,6 @@ __pycache__/
 .env
 .env.*
 secrets/
+# Audio MP3s are hosted on Cloudflare R2 (never bloat Git with MP3 binaries)
+audio/**/*.mp3
+public/audio/**/*.mp3
