@@ -6407,7 +6407,7 @@
   // --- Data Loading & Persistence ---
   function initData() {
     // Master data version check to ensure newly added cards & furigana updates are immediately visible
-    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261130_0238';
+    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261130_0246';
     const savedVersion = localStorage.getItem('haku_vocab_version');
 
     // 🛡️ Active Auto-Heal: Purge/clean any cards in localStorage where meaning was polluted with "vs" distinction
@@ -8657,6 +8657,74 @@
       return { stringValue: String(val) };
     }
 
+    function fromFsValue(v) {
+      if (!v || typeof v !== 'object') return null;
+      if ('stringValue' in v) return v.stringValue;
+      if ('booleanValue' in v) return Boolean(v.booleanValue);
+      if ('integerValue' in v) return Number(v.integerValue);
+      if ('doubleValue' in v) return Number(v.doubleValue);
+      if ('timestampValue' in v) return v.timestampValue;
+      if ('nullValue' in v) return null;
+      if ('arrayValue' in v) return ((v.arrayValue && v.arrayValue.values) || []).map(fromFsValue);
+      if ('mapValue' in v) {
+        const out = {};
+        const f = (v.mapValue && v.mapValue.fields) || {};
+        for (const [k, fv] of Object.entries(f)) out[k] = fromFsValue(fv);
+        return out;
+      }
+      return null;
+    }
+
+    // ★ 非破壊マージ保証: REST送信前にも必ずクラウド既存データを取得し、既存の mylist / customCards を絶対に上書き消失させない
+    const baseDocUrl = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents/students/${studentId}`;
+    try {
+      const getRes = await fetch(baseDocUrl, { headers: { 'Authorization': `Bearer ${idToken}` } });
+      if (getRes.ok) {
+        const rawDoc = await getRes.json();
+        const cloudData = {};
+        for (const [k, fv] of Object.entries((rawDoc && rawDoc.fields) || {})) {
+          cloudData[k] = fromFsValue(fv);
+        }
+        const explicitRem = Array.isArray(dataToSync.removedIds) ? dataToSync.removedIds : null;
+        const cloudRemoved = new Set(explicitRem !== null ? explicitRem : (Array.isArray(cloudData.removedIds) ? cloudData.removedIds : []));
+
+        if (Array.isArray(dataToSync.mylist)) {
+          const incomingSet = new Set(dataToSync.mylist);
+          const mergedMylist = new Set((Array.isArray(cloudData.mylist) ? cloudData.mylist : []).filter(id => id && !cloudRemoved.has(id)));
+          incomingSet.forEach(id => { if (id && (explicitRem === null || !cloudRemoved.has(id))) mergedMylist.add(id); });
+          dataToSync.mylist = Array.from(mergedMylist);
+        }
+        if (Array.isArray(dataToSync.customCards) || Array.isArray(cloudData.customCards)) {
+          const dedup = [];
+          const seenCIds = new Set();
+          [...(dataToSync.customCards || []), ...(cloudData.customCards || [])].forEach(c => {
+            if (c && c.id && !seenCIds.has(c.id) && !isStubCard(c) && !isCorruptedCard(c) && !cloudRemoved.has(c.id) && !cloudRemoved.has(c.word)) {
+              seenCIds.add(c.id);
+              dedup.push(c);
+            }
+          });
+          dataToSync.customCards = dedup;
+        }
+        if (cloudData.cardFolderMap && typeof dataToSync.cardFolderMap === 'object') {
+          dataToSync.cardFolderMap = { ...cloudData.cardFolderMap, ...dataToSync.cardFolderMap };
+        }
+        if (cloudData.wordNames && typeof dataToSync.wordNames === 'object') {
+          dataToSync.wordNames = { ...cloudData.wordNames, ...dataToSync.wordNames };
+        }
+        if (Array.isArray(cloudData.folders) && Array.isArray(dataToSync.folders)) {
+          const fIds = new Set(dataToSync.folders.map(f => f && f.id));
+          cloudData.folders.forEach(f => {
+            if (f && f.id && !fIds.has(f.id)) {
+              dataToSync.folders.push(f);
+              fIds.add(f.id);
+            }
+          });
+        }
+      }
+    } catch (mergeErr) {
+      console.warn(`REST pre-merge note for ${studentId}:`, mergeErr);
+    }
+
     const fields = {};
     const fieldPaths = [];
     for (const [k, v] of Object.entries(dataToSync)) {
@@ -8665,7 +8733,7 @@
       fieldPaths.push(`updateMask.fieldPaths=${encodeURIComponent(k)}`);
     }
 
-    const docUrl = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents/students/${studentId}?${fieldPaths.join('&')}`;
+    const docUrl = `${baseDocUrl}?${fieldPaths.join('&')}`;
     try {
       const patchRes = await fetch(docUrl, {
         method: 'PATCH',
@@ -12998,28 +13066,44 @@
           localStorage.setItem(key, JSON.stringify(Array.from(setObj)));
 
           // Synchronize to Cloud for this student safely through mutex with await
-          if (isFirebaseReady && fbDb && stId !== 'guest') {
+          if (stId !== 'guest') {
             const mylistCardIds = new Set(setObj);
             let studentCustomCards = [];
             try {
               const storedCustom = JSON.parse(localStorage.getItem('haku_all_custom_cards') || '[]');
-              studentCustomCards = [...vocabList, ...storedCustom].filter(c => mylistCardIds.has(c.id) && isCustomCardId(c.id) && c.section_num === undefined && !isStubCard(c) && !c.isRebuilt);
-            } catch (e) {
-              studentCustomCards = vocabList.filter(c => mylistCardIds.has(c.id) && isCustomCardId(c.id) && c.section_num === undefined && !isStubCard(c) && !c.isRebuilt);
-            }
-            try {
-              const ok = await syncStudentToCloudDirect(stId, {
-                mylist: Array.from(setObj),
-                folders: stFolders,
-                cardFolderMap: stMap,
-                customCards: studentCustomCards,
-                wordNames: buildWordNamesFor(Array.from(setObj)),
-                updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+              const existingStCustom = JSON.parse(localStorage.getItem(`haku_custom_cards_${stId}`) || '[]');
+              const seenImportIds = new Set();
+              [...vocabList, ...storedCustom, ...(Array.isArray(existingStCustom) ? existingStCustom : [])].forEach(c => {
+                if (c && c.id && !seenImportIds.has(c.id) && mylistCardIds.has(c.id) && isCustomCardId(c.id) && c.section_num === undefined && !isStubCard(c) && !isCorruptedCard(c) && !c.isRebuilt) {
+                  seenImportIds.add(c.id);
+                  studentCustomCards.push(c);
+                }
               });
-              if (!ok) syncErrors.push(stId);
-            } catch (syncErr) {
-              console.warn('Sync student error during import:', syncErr);
-              syncErrors.push(stId);
+              localStorage.setItem(`haku_custom_cards_${stId}`, JSON.stringify(studentCustomCards));
+            } catch (e) {
+              const seenFallback = new Set();
+              vocabList.forEach(c => {
+                if (c && c.id && !seenFallback.has(c.id) && mylistCardIds.has(c.id) && isCustomCardId(c.id) && c.section_num === undefined && !isStubCard(c) && !c.isRebuilt) {
+                  seenFallback.add(c.id);
+                  studentCustomCards.push(c);
+                }
+              });
+            }
+            if (isFirebaseReady && fbDb) {
+              try {
+                const ok = await syncStudentToCloudDirect(stId, {
+                  mylist: Array.from(setObj),
+                  folders: stFolders,
+                  cardFolderMap: stMap,
+                  customCards: studentCustomCards,
+                  wordNames: buildWordNamesFor(Array.from(setObj)),
+                  updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+                if (!ok) syncErrors.push(stId);
+              } catch (syncErr) {
+                console.warn('Sync student error during import:', syncErr);
+                syncErrors.push(stId);
+              }
             }
           }
         }

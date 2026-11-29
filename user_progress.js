@@ -752,9 +752,10 @@
       }
     }
 
-    async syncToCloud() {
+    async syncToCloud(explicitStudentId) {
       if (isE2ESandbox()) return;
-      const studentId = this.getCurrentStudentId();
+      const activeId = this.getCurrentStudentId();
+      const studentId = explicitStudentId || activeId;
       if (!studentId || studentId === 'guest') return;
 
       this.ensureStudentBaselineMylist(studentId);
@@ -774,12 +775,19 @@
       let folderMap = {};
       try { folderMap = JSON.parse(localStorage.getItem(`haku_mylist_card_map_${studentId}`) || '{}'); } catch (e) { folderMap = {}; }
 
-      const cleanSavedVocab = (this.data.savedVocab || []).filter(
+      let targetProg = this.data;
+      if (studentId !== activeId) {
+        try {
+          targetProg = JSON.parse(localStorage.getItem(`jlpt_progress_${studentId}`) || '{}') || {};
+        } catch (e) { targetProg = {}; }
+      }
+      const cleanSavedVocab = (targetProg.savedVocab || []).filter(
         v => v && v.word && !removedSet.has(normalizeWordKey(v.word)) && !removedSet.has(v.id)
       );
 
+      // 先生が別生徒向けに代理保存した場合は現在の先生Authセッションを壊さないようREST経路を優先使用
       initFirebase();
-      if (isFirebaseReady && fbDb) {
+      if (isFirebaseReady && fbDb && studentId === activeId) {
         try {
           await this.ensureAuthenticatedForStudent(studentId);
           const docRef = fbDb.collection('students').doc(studentId);

@@ -646,7 +646,10 @@
       if (window.UserProgress && typeof window.UserProgress.init === 'function') {
         window.UserProgress.init();
         if (typeof window.UserProgress.syncToCloud === 'function') {
-          window.UserProgress.syncToCloud();
+          window.UserProgress.syncToCloud(studentId);
+        }
+        if (typeof window.UserProgress.broadcastMylistChange === 'function') {
+          window.UserProgress.broadcastMylistChange(studentId, false);
         }
       }
     } catch (e) {}
