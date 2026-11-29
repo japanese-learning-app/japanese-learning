@@ -108,20 +108,48 @@
       return DEFAULT_STUDENTS;
     }
 
+    getPasscodeForStudent(studentId) {
+      if (!studentId || studentId === 'guest') return '';
+      const lower = String(studentId).toLowerCase();
+      const fromList = this.getStudents().find(s => s && String(s.id).toLowerCase() === lower);
+      if (fromList && fromList.passcode) return fromList.passcode;
+      const fromDefault = DEFAULT_STUDENTS.find(s => String(s.id).toLowerCase() === lower);
+      return fromDefault ? fromDefault.passcode : '';
+    }
+
     refreshCurrentStudent() {
       const studentId = localStorage.getItem(STORAGE_KEY_STUDENT_ID);
       if (!studentId || studentId === 'guest') {
         this.currentStudent = null;
+        this.cloudAuthPromise = Promise.resolve(false);
         return null;
       }
 
       const list = this.getStudents();
       const found = list.find(s => s.id.toLowerCase() === studentId.toLowerCase());
+      const fallbackDefault = DEFAULT_STUDENTS.find(s => s.id.toLowerCase() === studentId.toLowerCase());
       if (found) {
-        this.currentStudent = found;
+        this.currentStudent = {
+          ...found,
+          lang: found.lang || (fallbackDefault && fallbackDefault.lang) || 'en',
+          passcode: found.passcode || (fallbackDefault && fallbackDefault.passcode) || ''
+        };
+      } else if (fallbackDefault) {
+        this.currentStudent = { ...fallbackDefault };
       } else {
         // IDはあるがリストにない場合のフォールバック
         this.currentStudent = { id: studentId, name: `生徒 ${studentId}`, lang: 'en', passcode: '' };
+      }
+
+      // ページ遷移・リロード時もFirestore権限エラー(403)が起きないよう自動でCloud Authセッションを確立
+      if (this.currentStudent && this.currentStudent.id && this.currentStudent.passcode) {
+        const expectedEmail = `${this.currentStudent.id}@haku.local`.toLowerCase();
+        const currentEmail = (this.fbAuth && this.fbAuth.currentUser && this.fbAuth.currentUser.email) ? this.fbAuth.currentUser.email.toLowerCase() : '';
+        if (currentEmail !== expectedEmail) {
+          this.cloudAuthPromise = this.ensureCloudAuth(this.currentStudent.id, this.currentStudent.passcode).catch(() => false);
+        } else {
+          this.cloudAuthPromise = Promise.resolve(true);
+        }
       }
       return this.currentStudent;
     }
@@ -148,6 +176,14 @@
 
     isTeacher() {
       return !!(this.currentStudent && (this.currentStudent.id === 'haku' || this.currentStudent.id === 'admin'));
+    }
+
+    isLessonHubVisibleForCurrentUser() {
+      if (this.isTeacher()) return true;
+      if (this.currentStudent && this.currentStudent.id) {
+        return localStorage.getItem('haku_lesson_hub_visible_' + this.currentStudent.id) === 'true';
+      }
+      return false;
     }
 
     onAuthStateChanged(callback) {
@@ -260,7 +296,17 @@
       const idInput = document.getElementById('uauth-id-input');
       const passInput = document.getElementById('uauth-pass-input');
       const errBox = document.getElementById('uauth-err-box');
+      const curBar = document.getElementById('uauth-current-bar');
+      const curLabel = document.getElementById('uauth-current-label');
       if (errBox) errBox.style.display = 'none';
+      if (curBar && curLabel) {
+        if (this.currentStudent) {
+          curBar.style.display = 'flex';
+          curLabel.textContent = `現在ログイン中: ${this.currentStudent.name} (${this.currentStudent.id})`;
+        } else {
+          curBar.style.display = 'none';
+        }
+      }
       if (idInput) {
         idInput.value = defaultId || (this.currentStudent ? this.currentStudent.id : '');
         setTimeout(() => (idInput.value ? passInput.focus() : idInput.focus()), 80);
@@ -288,6 +334,11 @@
             <div style="display:inline-flex; align-items:center; justify-content:center; width:52px; height:52px; background:#EEF7FB; border-radius:16px; font-size:26px; margin-bottom:10px;">🌸</div>
             <h3 style="margin:0; font-size:1.25rem; font-weight:800; color:#1E293B;">生徒ログイン</h3>
             <p style="margin:6px 0 0; font-size:0.83rem; color:#64748B;">生徒IDとパスコードでログインすると、フラッシュカード・ポータル・JLPTのマイリストが自動で同期されます。</p>
+          </div>
+
+          <div id="uauth-current-bar" style="display:none; align-items:center; justify-content:space-between; gap:8px; background:#F1F5F9; border:1px solid #CBD5E1; border-radius:10px; padding:8px 12px; margin-bottom:14px; font-size:0.8rem;">
+            <span id="uauth-current-label" style="font-weight:700; color:#334155;"></span>
+            <button type="button" onclick="window.AppAuth.logout(); window.AppAuth.closeLoginModal();" style="background:#FFFFFF; border:1px solid #CBD5E1; color:#DC2626; font-weight:800; font-size:0.76rem; padding:4px 10px; border-radius:8px; cursor:pointer;">ログアウト</button>
           </div>
 
           <div id="uauth-err-box" style="display:none; background:#FEF2F2; border:1px solid #FCA5A5; color:#DC2626; border-radius:10px; padding:10px 14px; font-size:0.82rem; font-weight:700; margin-bottom:16px; line-height:1.4;"></div>
@@ -441,6 +492,17 @@
           el.onclick = () => this.openLoginModal();
         }
       });
+
+      // 5. 授業復習・宿題・先生用板書ボタンの表示制御（現在は生徒・未ログインから完全非表示、先生ログイン時のみ表示）
+      const showHub = this.isLessonHubVisibleForCurrentUser();
+      document.querySelectorAll('.teacher-only-lesson-hub').forEach(el => {
+        const strictTeacher = el.classList.contains('teacher-strict-only');
+        const visible = strictTeacher ? isTeacher : showHub;
+        el.style.display = visible ? (el.dataset.teacherDisplay || '') : 'none';
+      });
+      if (window.LessonHub && typeof window.LessonHub.onAuthChanged === 'function') {
+        try { window.LessonHub.onAuthChanged(); } catch (e) {}
+      }
     }
 
     initAutoHeader() {

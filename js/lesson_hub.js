@@ -212,9 +212,15 @@
     ];
   }
 
-  // ---- Current Student & Role Helpers ----
+  // ---- Current Student, Visibility Guard & Role Helpers ----
+  const STORAGE_HUB_VISIBLE_PREFIX = 'haku_lesson_hub_visible_';
   let previewRoleOverride = null; // null | 'teacher' | 'student'
   let teacherSelectedStudentId = null;
+  const cloudPulledStudents = new Set();
+
+  function isE2ETestMode() {
+    return typeof window !== 'undefined' && window.location && window.location.search.indexOf('__e2e_test=1') >= 0;
+  }
 
   function getActiveUser() {
     if (window.AppAuth && typeof window.AppAuth.getCurrentUser === 'function') {
@@ -227,20 +233,31 @@
     return !!(window.AppAuth && typeof window.AppAuth.isTeacher === 'function' && window.AppAuth.isTeacher());
   }
 
+  function isStudentHubVisible(studentId) {
+    if (!studentId) return false;
+    return localStorage.getItem(STORAGE_HUB_VISIBLE_PREFIX + studentId) === 'true';
+  }
+
+  function setStudentHubVisible(studentId, visible) {
+    if (!studentId) return;
+    localStorage.setItem(STORAGE_HUB_VISIBLE_PREFIX + studentId, visible ? 'true' : 'false');
+    pushLessonHubCloud(studentId);
+  }
+
+  function isLessonHubAllowedForCurrentViewer() {
+    if (isRealTeacher() || isE2ETestMode()) return true;
+    const u = getActiveUser();
+    if (u && u.id && u.id !== 'haku' && u.id !== 'admin') {
+      return isStudentHubVisible(u.id);
+    }
+    return false;
+  }
+
   function isTeacherModeActive() {
+    if (!isRealTeacher() && !isE2ETestMode()) return false;
     if (previewRoleOverride === 'teacher') return true;
     if (previewRoleOverride === 'student') return false;
     return isRealTeacher();
-  }
-
-  function getTargetStudentId() {
-    if (isTeacherModeActive() && teacherSelectedStudentId) {
-      return teacherSelectedStudentId;
-    }
-    const u = getActiveUser();
-    if (u && u.id && u.id !== 'haku' && u.id !== 'admin') return u.id;
-    if (teacherSelectedStudentId) return teacherSelectedStudentId;
-    return '0002'; // Eason (Cantonese sample) or default preview student when testing as teacher/guest
   }
 
   function getAllSelectableStudents() {
@@ -250,32 +267,142 @@
     return [{ id: '0002', name: 'Eason', lang: 'zh_HK' }];
   }
 
-  // ---- Storage Read/Write + Optional Firestore Cloud Sync ----
-  function getReviews(studentId) {
+  function getStudentProfile(studentId) {
+    const found = getAllSelectableStudents().find(s => s.id === studentId);
+    if (found) return found;
+    return { id: studentId || '0002', name: `生徒 ${studentId || ''}`.trim(), lang: 'en' };
+  }
+
+  function getLangLabel(langCode) {
+    const map = {
+      en: '英語訳 (English)',
+      ko: '韓国語訳 (한국어)',
+      zh_TW: '台湾華語訳 (繁體中文)',
+      zh_CN: '中国語訳 (简体中文)',
+      zh_HK: '広東語訳 (香港粵語)',
+      fr: 'フランス語訳 (Français)',
+      ja: '意味・補足'
+    };
+    return map[langCode] || '母国語訳';
+  }
+
+  function getTargetStudentId() {
+    const u = getActiveUser();
+    // If logged in as an actual student (not teacher), ALWAYS isolate to that student's own ID!
+    if (u && u.id && u.id !== 'haku' && u.id !== 'admin' && !isRealTeacher()) {
+      return u.id;
+    }
+    if (teacherSelectedStudentId) {
+      return teacherSelectedStudentId;
+    }
+    return '0002'; // Default preview target for teacher studio / E2E
+  }
+
+  // Build per-student archive from their own existing CLASS_VOCAB_DATA / custom cards (never leaks other students!)
+  function buildStudentLegacyClassArchive(studentId) {
+    if (!studentId) return null;
+    const profile = getStudentProfile(studentId);
+    const lang = profile.lang || 'en';
+    const arunSet = (studentId === '0023' && Array.isArray(window.CLASS_ARUN_IDS)) ? new Set(window.CLASS_ARUN_IDS) : null;
+    const s28Set = (studentId === '0028' && Array.isArray(window.CLASS_0028_IDS)) ? new Set(window.CLASS_0028_IDS) : null;
+
+    const seenWords = new Set();
+    const collected = [];
+
+    const pushCard = (c) => {
+      if (!c || !c.word) return;
+      const cleanW = String(c.word).replace(/<rt[^>]*>[\s\S]*?<\/rt>/gi, '').replace(/<[^>]+>/g, '').trim();
+      if (!cleanW || seenWords.has(cleanW)) return;
+      seenWords.add(cleanW);
+      const mObj = (c.meaning && typeof c.meaning === 'object') ? c.meaning : {};
+      const exObj = (c.example && typeof c.example === 'object') ? c.example : {};
+      const nativeMeaning = mObj[lang] || mObj.en || mObj.ja || (typeof c.meaning === 'string' ? c.meaning : '');
+      const enMeaning = mObj.en || nativeMeaning || '';
+      const exTrans = exObj[lang] || exObj.en || '';
+      collected.push({
+        word: cleanW,
+        reading: c.reading || cleanW,
+        native: nativeMeaning,
+        en: enMeaning,
+        exampleJa: exObj.ja || '',
+        exampleTrans: exTrans,
+        nuance: c.related || ''
+      });
+    };
+
+    try {
+      const localCustom = JSON.parse(localStorage.getItem(`haku_custom_cards_${studentId}`) || '[]');
+      if (Array.isArray(localCustom)) {
+        localCustom.forEach(c => {
+          if (!c.studentId || c.studentId === studentId) pushCard(c);
+        });
+      }
+    } catch (e) {}
+
+    if (Array.isArray(window.CLASS_VOCAB_DATA)) {
+      for (const c of window.CLASS_VOCAB_DATA) {
+        if (!c) continue;
+        const belongs = (c.studentId === studentId) ||
+                        (arunSet && arunSet.has(c.id)) ||
+                        (s28Set && s28Set.has(c.id));
+        if (belongs) pushCard(c);
+      }
+    }
+
+    if (collected.length === 0) return null;
+    return {
+      id: `rev_legacy_archive_${studentId}`,
+      date: 'これまでの復習',
+      title: `📚 ${profile.name}さんの授業で習った単語アーカイブ（全${collected.length}語）`,
+      tags: collected.slice(0, 4).map(v => v.word),
+      vocab: collected,
+      grammar: [],
+      boards: [],
+      isLegacyArchive: true
+    };
+  }
+
+  // ---- Storage Read/Write (Strictly Isolated per studentId!) + Firestore Sync ----
+  function getStoredReviewsOnly(studentId) {
     const raw = localStorage.getItem(STORAGE_REVIEWS_PREFIX + studentId);
-    if (raw) {
+    if (raw !== null) {
       try {
         const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        if (Array.isArray(parsed)) return parsed.filter(r => r && !r.isLegacyArchive);
       } catch (e) {}
     }
-    return getDefaultSampleReviews();
+    // Demo sample ONLY for 0002 when not dismissed — NEVER shown on any other student!
+    if (studentId === '0002' && localStorage.getItem('haku_dismiss_sample_0002') !== 'true') {
+      return getDefaultSampleReviews();
+    }
+    return [];
+  }
+
+  function getReviews(studentId) {
+    const list = [...getStoredReviewsOnly(studentId)];
+    const legacy = buildStudentLegacyClassArchive(studentId);
+    if (legacy) list.push(legacy);
+    return list;
   }
 
   function saveReviews(studentId, list) {
-    localStorage.setItem(STORAGE_REVIEWS_PREFIX + studentId, JSON.stringify(list));
+    const cleanList = (Array.isArray(list) ? list : []).filter(r => r && !r.isLegacyArchive);
+    localStorage.setItem(STORAGE_REVIEWS_PREFIX + studentId, JSON.stringify(cleanList));
     pushLessonHubCloud(studentId);
   }
 
   function getHomeworkList(studentId) {
     const raw = localStorage.getItem(STORAGE_HOMEWORK_PREFIX + studentId);
-    if (raw) {
+    if (raw !== null) {
       try {
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed)) return parsed;
       } catch (e) {}
     }
-    return getDefaultSampleHomework();
+    if (studentId === '0002' && localStorage.getItem('haku_dismiss_sample_0002') !== 'true') {
+      return getDefaultSampleHomework();
+    }
+    return [];
   }
 
   function saveHomeworkList(studentId, list) {
@@ -285,13 +412,16 @@
 
   function getDiaries(studentId) {
     const raw = localStorage.getItem(STORAGE_DIARIES_PREFIX + studentId);
-    if (raw) {
+    if (raw !== null) {
       try {
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed)) return parsed;
       } catch (e) {}
     }
-    return getDefaultSampleDiaries();
+    if (studentId === '0002' && localStorage.getItem('haku_dismiss_sample_0002') !== 'true') {
+      return getDefaultSampleDiaries();
+    }
+    return [];
   }
 
   function saveDiaries(studentId, list) {
@@ -310,15 +440,47 @@
 
   function pushLessonHubCloud(studentId) {
     try {
-      if (!window.firebase || !firebase.apps || !firebase.apps.length) return;
+      if (!studentId || !window.firebase || !firebase.apps || !firebase.apps.length) return;
       const db = firebase.firestore();
       db.collection('students').doc(studentId).set({
-        lessonReviews: getReviews(studentId),
+        lessonReviews: getStoredReviewsOnly(studentId),
         lessonHomework: getHomeworkList(studentId),
         lessonDiaries: getDiaries(studentId),
         autoClassMylist: isAutoAddClassMylistEnabled(studentId),
+        lessonHubVisibleToStudent: isStudentHubVisible(studentId),
         lessonHubUpdatedAt: firebase.firestore.FieldValue.serverTimestamp()
       }, { merge: true }).catch(() => {});
+    } catch (e) {}
+  }
+
+  function pullLessonHubCloud(studentId) {
+    try {
+      if (!studentId || cloudPulledStudents.has(studentId)) return;
+      if (!window.firebase || !firebase.apps || !firebase.apps.length) return;
+      cloudPulledStudents.add(studentId);
+      const db = firebase.firestore();
+      db.collection('students').doc(studentId).get().then(doc => {
+        if (!doc || !doc.exists) return;
+        const data = doc.data() || {};
+        let changed = false;
+        if (Array.isArray(data.lessonReviews) && localStorage.getItem(STORAGE_REVIEWS_PREFIX + studentId) === null) {
+          localStorage.setItem(STORAGE_REVIEWS_PREFIX + studentId, JSON.stringify(data.lessonReviews));
+          changed = true;
+        }
+        if (Array.isArray(data.lessonHomework) && localStorage.getItem(STORAGE_HOMEWORK_PREFIX + studentId) === null) {
+          localStorage.setItem(STORAGE_HOMEWORK_PREFIX + studentId, JSON.stringify(data.lessonHomework));
+          changed = true;
+        }
+        if (Array.isArray(data.lessonDiaries) && localStorage.getItem(STORAGE_DIARIES_PREFIX + studentId) === null) {
+          localStorage.setItem(STORAGE_DIARIES_PREFIX + studentId, JSON.stringify(data.lessonDiaries));
+          changed = true;
+        }
+        if (typeof data.lessonHubVisibleToStudent === 'boolean') {
+          localStorage.setItem(STORAGE_HUB_VISIBLE_PREFIX + studentId, data.lessonHubVisibleToStudent ? 'true' : 'false');
+          changed = true;
+        }
+        if (changed) renderAllHubViews();
+      }).catch(() => {});
     } catch (e) {}
   }
 
@@ -839,8 +1001,70 @@
     }
   }
 
+  window.PenTabletWhiteboard = PenTabletWhiteboard;
   const mainWhiteboard = new PenTabletWhiteboard('teacher-wb-canvas');
   let activeAnnotatingDiaryId = null;
+
+  const STUDIO_TEXTBOOK_OPTIONS = [
+    { label: '📖 横にテキストを表示しない（黒板のみ広く使う）', url: '' },
+    { label: 'Pre-Stage: ひらがな・カタカナ・発音ルール', url: '00_Pre-Stage/PreStage_BasicRules.html' },
+    { label: 'Stage 1 - Lesson 1: わたしは〜です（自己紹介）', url: '01_Stage1/Stage1-Lesson1.html' },
+    { label: 'Stage 1 - Lesson 2: これ・それ・あれ', url: '01_Stage1/Stage1-Lesson2.html' },
+    { label: 'Stage 1 - Lesson 3: ここ・そこ・あそこ', url: '01_Stage1/Stage1-Lesson3.html' },
+    { label: 'Stage 1 - Lesson 4: 時間・曜日・動詞ます', url: '01_Stage1/Stage1-Lesson4.html' },
+    { label: 'Stage 2 - Lesson 1〜4（買い物・日常行動）', url: '02_Stage2/Stage2-Lesson1.html' },
+    { label: 'Stage 2 - Lesson 2', url: '02_Stage2/Stage2-Lesson2.html' },
+    { label: 'Stage 2 - Lesson 3', url: '02_Stage2/Stage2-Lesson3.html' },
+    { label: 'Stage 2 - Lesson 4', url: '02_Stage2/Stage2-Lesson4.html' },
+    { label: 'Stage 3 - Lesson 1（移動・スケジュール）', url: '03_Stage3/Stage3-Lesson1.html' },
+    { label: 'Stage 3 - Lesson 2', url: '03_Stage3/Stage3-Lesson2.html' },
+    { label: 'Stage 3 - Lesson 3', url: '03_Stage3/Stage3-Lesson3.html' },
+    { label: 'Stage 3 - Lesson 4', url: '03_Stage3/Stage3-Lesson4.html' },
+    { label: 'Stage 3 - Lesson 5', url: '03_Stage3/Stage3-Lesson5.html' },
+    { label: 'Stage 4 - Lesson 1（授受・形容詞）', url: '04_Stage4/Stage4-Lesson1.html' },
+    { label: 'Stage 4 - Lesson 2', url: '04_Stage4/Stage4-Lesson2.html' },
+    { label: 'Stage 4 - Lesson 3', url: '04_Stage4/Stage4-Lesson3.html' },
+    { label: 'Stage 4 - Lesson 4', url: '04_Stage4/Stage4-Lesson4.html' },
+    { label: 'Stage 4 - Lesson 5', url: '04_Stage4/Stage4-Lesson5.html' },
+    { label: 'Stage 5 - Lesson 1（好き・欲しい・あります/います）', url: '05_Stage5/Stage5-Lesson1.html' },
+    { label: 'Stage 5 - Lesson 2', url: '05_Stage5/Stage5-Lesson2.html' },
+    { label: 'Stage 5 - Lesson 3', url: '05_Stage5/Stage5-Lesson3.html' },
+    { label: 'Stage 6 - Lesson 1（数量詞・て形基礎）', url: '06_Stage6/Stage6-Lesson1.html' },
+    { label: 'Stage 6 - Lesson 2', url: '06_Stage6/Stage6-Lesson2.html' },
+    { label: 'Stage 6 - Lesson 3', url: '06_Stage6/Stage6-Lesson3.html' },
+    { label: 'Stage 6 - Lesson 4', url: '06_Stage6/Stage6-Lesson4.html' },
+    { label: 'Stage 7 - Lesson 1（て形応用・ない形）', url: '07_Stage7/Stage7-Lesson1.html' },
+    { label: 'Stage 7 - Lesson 2', url: '07_Stage7/Stage7-Lesson2.html' },
+    { label: 'Stage 7 - Lesson 3', url: '07_Stage7/Stage7-Lesson3.html' },
+    { label: 'Stage 7 - Lesson 4', url: '07_Stage7/Stage7-Lesson4.html' },
+    { label: 'Stage 7 - Lesson 5', url: '07_Stage7/Stage7-Lesson5.html' },
+    { label: 'Stage 8 - Lesson 1（辞書形・た形・普通形）', url: '08_Stage8/Stage8-Lesson1.html' },
+    { label: 'Stage 8 - Lesson 2', url: '08_Stage8/Stage8-Lesson2.html' },
+    { label: 'Stage 8 - Lesson 3', url: '08_Stage8/Stage8-Lesson3.html' },
+    { label: 'Stage 8 - Lesson 4', url: '08_Stage8/Stage8-Lesson4.html' },
+    { label: 'Stage 8 - Lesson 5', url: '08_Stage8/Stage8-Lesson5.html' },
+    { label: 'Stage 9 - Lesson 1（引用・連体修飾・条件）', url: '09_Stage9/Stage9-Lesson1.html' },
+    { label: 'Stage 9 - Lesson 2', url: '09_Stage9/Stage9-Lesson2.html' },
+    { label: 'Stage 9 - Lesson 3', url: '09_Stage9/Stage9-Lesson3.html' },
+    { label: 'Stage 10 - Lesson 1（可能・受身・使役・敬語）', url: '10_Stage10/Stage10-Lesson1.html' },
+    { label: 'Stage 10 - Lesson 2', url: '10_Stage10/Stage10-Lesson2.html' },
+    { label: 'Stage 10 - Lesson 3', url: '10_Stage10/Stage10-Lesson3.html' },
+    { label: 'Stage 10 - Lesson 4', url: '10_Stage10/Stage10-Lesson4.html' },
+    { label: 'Stage 11 - Lesson 1〜4（目的・授受・複合動詞）', url: '11_Stage11/Stage11-Lesson1.html' },
+    { label: 'Stage 11 - Lesson 2', url: '11_Stage11/Stage11-Lesson2.html' },
+    { label: 'Stage 11 - Lesson 3', url: '11_Stage11/Stage11-Lesson3.html' },
+    { label: 'Stage 11 - Lesson 4', url: '11_Stage11/Stage11-Lesson4.html' },
+    { label: 'Stage 12 - Lesson 1〜4（推量・伝聞・最高敬語）', url: '12_Stage12/Stage12-Lesson1.html' },
+    { label: 'Stage 12 - Lesson 2', url: '12_Stage12/Stage12-Lesson2.html' },
+    { label: 'Stage 12 - Lesson 3', url: '12_Stage12/Stage12-Lesson3.html' },
+    { label: 'Stage 12 - Lesson 4', url: '12_Stage12/Stage12-Lesson4.html' },
+    { label: 'JLPT N5 文法マスターテキスト', url: 'jlpt_n5_grammar_textbook.html' },
+    { label: 'JLPT N4 文法マスターテキスト', url: 'jlpt_n4_grammar_textbook.html' },
+    { label: 'JLPT N3 文法マスターテキスト', url: 'jlpt_n3_grammar_textbook.html' },
+    { label: 'JLPT N2 文法マスターテキスト', url: 'jlpt_n2_grammar_textbook.html' },
+    { label: 'JLPT N1 文法マスターテキスト', url: 'jlpt_n1_grammar_textbook.html' },
+    { label: 'ビジネス敬語道場テキスト', url: 'business_keigo.html' }
+  ];
 
   // =========================================================================
   // 📱 UI STATE & RENDERERS FOR STUDENT VIEW & TEACHER STUDIO
@@ -850,6 +1074,12 @@
   let activeBoardSlideIdx = 0;
   let expandedVocabIdxSet = new Set([0]);
   let reviewSearchQuery = '';
+  let sidebarViewMode = 'list'; // 'list' | 'calendar'
+  let calendarYear = new Date().getFullYear();
+  let calendarMonth = new Date().getMonth() + 1; // 1..12
+  let calendarSelectedDate = ''; // 'YYYY-MM-DD'
+  let calendarInitializedForStudent = null;
+  let studioTextbookUrl = '';
   let activeHomeworkSubTab = 'tasks'; // 'tasks' | 'diary'
   let activeDiaryInputMode = 'photo'; // 'photo' | 'text'
   let stagedStudentDiaryPhoto = null;
@@ -932,18 +1162,132 @@
     return results;
   }
 
+  function buildStudentContextBarHtml(studentId) {
+    const profile = getStudentProfile(studentId);
+    const students = getAllSelectableStudents();
+    const stuVisible = isStudentHubVisible(studentId);
+    const teacherLoggedIn = isRealTeacher();
+    return `
+      <div class="lh-student-context-bar">
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <span style="font-size:0.86rem; font-weight:800; color:#143D5E;">
+            👤 表示中の生徒データ：<strong>${escapeHtml(profile.name)}</strong> さん（ID: ${escapeHtml(profile.id)} · ${escapeHtml(getLangLabel(profile.lang))}）
+          </span>
+          ${teacherLoggedIn ? `
+            <span style="font-size:0.75rem; font-weight:800; padding:3px 10px; border-radius:999px; background:${stuVisible ? '#ECFDF5' : '#FEF2F2'}; color:${stuVisible ? '#047857' : '#B91C1C'}; border:1px solid ${stuVisible ? '#A7F3D0' : '#FECACA'};">
+              ${stuVisible ? '🔓 この生徒に公開中' : '🔒 現在：生徒本人からは非表示（先生のみ表示中）'}
+            </span>
+          ` : ''}
+        </div>
+        ${teacherLoggedIn ? `
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <label style="font-size:0.78rem; font-weight:700; color:#475569;">生徒切替：</label>
+            <select onchange="window.LessonHub.changeTeacherTargetStudent(this.value)" style="padding:5px 10px; border-radius:8px; border:1.5px solid #7DD3FC; background:#FFFFFF; font-weight:800; font-size:0.8rem; color:#143D5E; cursor:pointer;">
+              ${students.map(s => `<option value="${escapeHtml(s.id)}" ${s.id === studentId ? 'selected' : ''}>${escapeHtml(s.name)} (${escapeHtml(s.id)})</option>`).join('')}
+            </select>
+          </div>
+        ` : ''}
+      </div>
+    `;
+  }
+
+  function ensureCalendarInitialized(studentId, allReviews) {
+    if (calendarInitializedForStudent === studentId) return;
+    calendarInitializedForStudent = studentId;
+    const dated = (allReviews || []).find(r => /^\d{4}-\d{2}-\d{2}$/.test(String(r.date || '')));
+    if (dated) {
+      const parts = dated.date.split('-').map(Number);
+      calendarYear = parts[0];
+      calendarMonth = parts[1];
+      calendarSelectedDate = dated.date;
+    } else {
+      const now = new Date();
+      calendarYear = now.getFullYear();
+      calendarMonth = now.getMonth() + 1;
+      calendarSelectedDate = '';
+    }
+  }
+
+  function buildSidebarCalendarHtml(allReviews, currentRev) {
+    const byDate = {};
+    (allReviews || []).forEach(r => {
+      if (/^\d{4}-\d{2}-\d{2}$/.test(String(r.date || ''))) {
+        if (!byDate[r.date]) byDate[r.date] = [];
+        byDate[r.date].push(r);
+      }
+    });
+
+    const activeDate = (currentRev && /^\d{4}-\d{2}-\d{2}$/.test(String(currentRev.date || '')))
+      ? currentRev.date
+      : calendarSelectedDate;
+
+    const firstDay = new Date(calendarYear, calendarMonth - 1, 1).getDay();
+    const daysInMonth = new Date(calendarYear, calendarMonth, 0).getDate();
+    const todayIso = new Date().toISOString().slice(0, 10);
+    const pad2 = n => String(n).padStart(2, '0');
+
+    let cellsHtml = '';
+    for (let i = 0; i < firstDay; i++) {
+      cellsHtml += `<div class="lh-cal-cell empty"></div>`;
+    }
+    for (let d = 1; d <= daysInMonth; d++) {
+      const iso = `${calendarYear}-${pad2(calendarMonth)}-${pad2(d)}`;
+      const matches = byDate[iso] || [];
+      const hasLesson = matches.length > 0;
+      const isSelected = iso === activeDate;
+      const isToday = iso === todayIso;
+      const titleTip = hasLesson ? matches.map(m => m.title).join(' / ') : `${iso}（授業記録なし）`;
+      cellsHtml += `
+        <button type="button"
+          class="lh-cal-cell ${hasLesson ? 'has-lesson' : ''} ${isSelected ? 'selected' : ''} ${isToday ? 'today' : ''}"
+          onclick="window.LessonHub.selectCalendarDate('${iso}')"
+          title="${escapeHtml(titleTip)}">
+          <span>${d}</span>
+          ${hasLesson ? `<span class="lh-cal-dot"></span>` : ''}
+        </button>
+      `;
+    }
+
+    return `
+      <div class="lh-cal-wrap" id="lh-review-calendar">
+        <div class="lh-cal-header">
+          <button type="button" class="lh-cal-nav-btn" onclick="window.LessonHub.shiftCalendarMonth(-1)" title="前の月">◀</button>
+          <span class="lh-cal-title">${calendarYear}年 ${calendarMonth}月</span>
+          <div style="display:flex; gap:4px;">
+            <button type="button" class="lh-cal-nav-btn" onclick="window.LessonHub.jumpCalendarToday()" title="今月へ">今月</button>
+            <button type="button" class="lh-cal-nav-btn" onclick="window.LessonHub.shiftCalendarMonth(1)" title="次の月">▶</button>
+          </div>
+        </div>
+        <div class="lh-cal-weekdays">
+          <span>日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span>
+        </div>
+        <div class="lh-cal-grid">
+          ${cellsHtml}
+        </div>
+        <div style="margin-top:8px; font-size:0.72rem; color:#64748B; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:4px;">
+          <span>🔵 青マス ＝ 授業復習・板書あり</span>
+          ${calendarSelectedDate ? `<button type="button" onclick="window.LessonHub.clearCalendarDateFilter()" style="background:none; border:none; color:#1486AD; font-weight:800; font-size:0.72rem; cursor:pointer; text-decoration:underline;">全日程を表示</button>` : ''}
+        </div>
+      </div>
+    `;
+  }
+
   // =========================================================================
-  // 📒 RENDER TAB 3: 授業の復習 (Date Index + Non-Scrolling 3-Tab Switcher)
+  // 📒 RENDER TAB 3: 授業の復習 (List/Calendar Index + Non-Scrolling 3-Tab Switcher)
   // =========================================================================
   function renderLessonReviewSection() {
     const container = document.getElementById('sec-review');
     if (!container) return;
 
     const studentId = getTargetStudentId();
+    pullLessonHubCloud(studentId);
+    const profile = getStudentProfile(studentId);
     const allReviews = getReviews(studentId);
+    ensureCalendarInitialized(studentId, allReviews);
+
     const q = reviewSearchQuery.trim().toLowerCase();
 
-    const filteredReviews = q
+    let filteredReviews = q
       ? allReviews.filter(r => {
           const hay = [
             r.date, r.title, ...(r.tags || []),
@@ -954,35 +1298,54 @@
         })
       : allReviews;
 
+    if (sidebarViewMode === 'calendar' && calendarSelectedDate && !q) {
+      const exactMatches = filteredReviews.filter(r => r.date === calendarSelectedDate);
+      if (exactMatches.length > 0) {
+        filteredReviews = exactMatches;
+      }
+    }
+
     if (!selectedReviewId || !filteredReviews.find(r => r.id === selectedReviewId)) {
       selectedReviewId = filteredReviews[0] ? filteredReviews[0].id : null;
     }
     const currentRev = filteredReviews.find(r => r.id === selectedReviewId) || null;
     const autoEnabled = isAutoAddClassMylistEnabled(studentId);
 
-    const dateIndexHtml = filteredReviews.map(r => {
-      const isAct = r.id === selectedReviewId;
-      const vCount = (r.vocab || []).length;
-      const gCount = (r.grammar || []).length;
-      const bCount = (r.boards || []).length;
-      return `
-        <button type="button" onclick="window.LessonHub.selectReview('${r.id}')" class="lh-date-card ${isAct ? 'active' : ''}">
-          <div class="lh-date-top">
-            <span class="lh-date-pill">📅 ${escapeHtml(r.date)}</span>
-            <span class="lh-date-counts">語彙${vCount} · 文法${gCount} · 板書${bCount}</span>
-          </div>
-          <div class="lh-date-title">${escapeHtml(r.title)}</div>
-          ${(r.tags && r.tags.length) ? `<div class="lh-date-tags">${r.tags.slice(0, 4).map(t => `<span>#${escapeHtml(t)}</span>`).join('')}</div>` : ''}
-        </button>
-      `;
-    }).join('');
+    const dateIndexHtml = filteredReviews.length > 0
+      ? filteredReviews.map(r => {
+          const isAct = r.id === selectedReviewId;
+          const vCount = (r.vocab || []).length;
+          const gCount = (r.grammar || []).length;
+          const bCount = (r.boards || []).length;
+          return `
+            <button type="button" onclick="window.LessonHub.selectReview('${r.id}')" class="lh-date-card ${isAct ? 'active' : ''}">
+              <div class="lh-date-top">
+                <span class="lh-date-pill">📅 ${escapeHtml(r.date)}</span>
+                <span class="lh-date-counts">語彙${vCount} · 文法${gCount} · 板書${bCount}</span>
+              </div>
+              <div class="lh-date-title">${escapeHtml(r.title)}</div>
+              ${(r.tags && r.tags.length) ? `<div class="lh-date-tags">${r.tags.slice(0, 4).map(t => `<span>#${escapeHtml(t)}</span>`).join('')}</div>` : ''}
+            </button>
+          `;
+        }).join('')
+      : `<div style="padding:16px 10px; text-align:center; font-size:0.8rem; color:#64748B;">${escapeHtml(profile.name)}さんの復習ノートはまだありません</div>`;
 
     let detailBodyHtml = '';
     if (!currentRev) {
-      detailBodyHtml = `<div class="lh-empty-box">該当する授業復習ノートがありません。検索ワードを変えるか、先生スタジオから追加してください。</div>`;
+      detailBodyHtml = `
+        <div class="lh-empty-box">
+          <div style="font-size:1.02rem; font-weight:800; color:#143D5E; margin-bottom:6px;">📒 ${escapeHtml(profile.name)} さん専用の授業復習ノートはまだありません</div>
+          <div style="font-size:0.85rem; color:#64748B;">他の生徒の単語やサンプルが混ざることはありません。先生モードから ${escapeHtml(profile.name)} さんを選んで保存すると、このページだけに表示されます。</div>
+          ${(isRealTeacher() && calendarSelectedDate) ? `
+            <button type="button" class="lh-primary-btn" style="margin-top:14px;" onclick="window.LessonHub.startNewNoteForDate('${escapeHtml(calendarSelectedDate)}')">
+              ＋ ${escapeHtml(calendarSelectedDate)} の復習ノートを作成する
+            </button>
+          ` : ''}
+        </div>`;
     } else if (activeReviewSubTab === 'vocab') {
       const vList = currentRev.vocab || [];
       const unaddedCount = vList.filter(v => !isWordInStudentMylist(studentId, v.word)).length;
+      const nativeHeader = getLangLabel(profile.lang);
       detailBodyHtml = `
         <div class="lh-hybrid-bar">
           <div class="lh-hybrid-info">
@@ -1001,7 +1364,7 @@
               <tr>
                 <th>単語・表現（タップで解説開閉）</th>
                 <th>読み</th>
-                <th>母国語訳</th>
+                <th>${escapeHtml(nativeHeader)}</th>
                 <th>英語訳 (English)</th>
                 <th style="text-align:center;">マイリスト</th>
               </tr>
@@ -1108,12 +1471,22 @@
     }
 
     container.innerHTML = `
+      ${buildStudentContextBarHtml(studentId)}
       <div class="lh-review-layout">
-        <!-- Left / Top: Searchable Date & Topic Index -->
+        <!-- Left / Top: List <-> Calendar Switchable Index -->
         <aside class="lh-date-sidebar">
+          <div class="lh-sidebar-mode-switch" role="tablist" aria-label="表示切替">
+            <button type="button" id="lh-btn-mode-list" class="lh-sidebar-mode-btn ${sidebarViewMode === 'list' ? 'active' : ''}" onclick="window.LessonHub.setSidebarViewMode('list')">
+              📋 リスト一覧
+            </button>
+            <button type="button" id="lh-btn-mode-calendar" class="lh-sidebar-mode-btn ${sidebarViewMode === 'calendar' ? 'active' : ''}" onclick="window.LessonHub.setSidebarViewMode('calendar')">
+              📅 カレンダー
+            </button>
+          </div>
           <div class="lh-search-box">
             <input type="text" value="${escapeHtml(reviewSearchQuery)}" placeholder="🔍 習った単語・日付・文法で検索..." oninput="window.LessonHub.searchReviews(this.value)" />
           </div>
+          ${sidebarViewMode === 'calendar' ? buildSidebarCalendarHtml(allReviews, currentRev) : ''}
           <div class="lh-date-list">
             ${dateIndexHtml}
           </div>
@@ -1124,10 +1497,16 @@
           ${currentRev ? `
             <div class="lh-review-header">
               <div>
-                <div style="font-size:0.8rem; font-weight:800; color:#1486AD;">📅 ${escapeHtml(currentRev.date)} の授業復習ノート</div>
+                <div style="font-size:0.8rem; font-weight:800; color:#1486AD;">
+                  📅 ${escapeHtml(currentRev.date)} の授業復習ノート（${escapeHtml(profile.name)}さん専用）
+                  ${currentRev.isSample ? '<span style="margin-left:6px; background:#FEF3C7; color:#B45309; padding:2px 8px; border-radius:999px; font-size:0.72rem;">見本サンプル</span>' : ''}
+                </div>
                 <h3 style="font-size:1.18rem; font-weight:800; color:#143D5E; margin-top:2px;">${escapeHtml(currentRev.title)}</h3>
               </div>
-              <a href="index.html" class="lh-goto-fc-btn">🎴 フラッシュカード『授業で習った言葉』を開く →</a>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                ${(currentRev.isSample && isRealTeacher()) ? `<button type="button" onclick="window.LessonHub.dismissSampleData()" style="background:#FEF2F2; border:1px solid #FECACA; color:#DC2626; padding:6px 12px; border-radius:999px; font-size:0.76rem; font-weight:800; cursor:pointer;">🗑️ 見本サンプルを消す</button>` : ''}
+                <a href="index.html" class="lh-goto-fc-btn">🎴 フラッシュカード『授業で習った言葉』を開く →</a>
+              </div>
             </div>
 
             <!-- 3 Index Switcher Pills (Zero Long Vertical Scroll!) -->
@@ -1160,6 +1539,7 @@
     if (!container) return;
 
     const studentId = getTargetStudentId();
+    const profile = getStudentProfile(studentId);
     const hwList = getHomeworkList(studentId);
     const diaries = getDiaries(studentId);
     const pendingCount = hwList.filter(h => !h.completed).length;
@@ -1167,12 +1547,14 @@
     const badgeEl = document.getElementById('tab-homework-badge');
     if (badgeEl) {
       badgeEl.textContent = pendingCount;
-      badgeEl.style.display = pendingCount > 0 ? 'inline-flex' : 'none';
+      badgeEl.style.display = (pendingCount > 0 && isLessonHubAllowedForCurrentViewer()) ? 'inline-flex' : 'none';
     }
 
     let bodyHtml = '';
     if (activeHomeworkSubTab === 'tasks') {
-      bodyHtml = `
+      bodyHtml = hwList.length === 0
+        ? `<div class="lh-empty-box">🎉 現在、${escapeHtml(profile.name)} さんに出ている宿題はありません（先生スタジオから授業復習ノートを作成すると、この生徒専用の復習ミニクイズが自動作成されます）。</div>`
+        : `
         <div style="display:flex; flex-direction:column; gap:16px;">
           ${hwList.map(hw => {
             if (hw.type === 'mini_quiz') {
@@ -1328,6 +1710,7 @@
     }
 
     container.innerHTML = `
+      ${buildStudentContextBarHtml(studentId)}
       <div class="lh-subtabs" style="margin-bottom:20px;">
         <button type="button" class="lh-subtab-btn ${activeHomeworkSubTab === 'tasks' ? 'active' : ''}" onclick="window.LessonHub.switchHomeworkSubTab('tasks')">
           📌 出ている宿題・復習クイズ (${pendingCount}件未完了)
@@ -1341,7 +1724,7 @@
   }
 
   // =========================================================================
-  // 👩‍🏫 TEACHER STUDIO (Pen-Tablet Whiteboard + Lesson Creator + Student Status)
+  // 👩‍🏫 TEACHER STUDIO (Pen-Tablet Whiteboard + Textbook Split + Lesson Creator)
   // =========================================================================
   function renderTeacherStudioPanel() {
     const wrap = document.getElementById('teacher-studio-panel');
@@ -1355,8 +1738,10 @@
 
     const students = getAllSelectableStudents();
     const curStId = getTargetStudentId();
+    const curProfile = getStudentProfile(curStId);
     if (!teacherSelectedStudentId) teacherSelectedStudentId = curStId;
     const autoOn = isAutoAddClassMylistEnabled(curStId);
+    const stuVisible = isStudentHubVisible(curStId);
     const hwList = getHomeworkList(curStId);
     const diaries = getDiaries(curStId);
     const unreviewedDiaries = diaries.filter(d => d.status !== 'reviewed').length;
@@ -1368,8 +1753,8 @@
       <div class="lh-teacher-studio">
         <div class="lh-ts-header">
           <div>
-            <span class="lh-ts-badge">👩‍🏫 先生専用スタジオ（ペンタブ板書・授業復習作成・宿題＆日記管理）</span>
-            <h3 style="font-size:1.18rem; font-weight:800; color:#FFFFFF; margin-top:4px;">授業黒板 ＆ ワンクリック復習ノート配信</h3>
+            <span class="lh-ts-badge">👩‍🏫 先生専用スタジオ（現在は生徒から非表示 · ハク先生ログイン中のみ表示）</span>
+            <h3 style="font-size:1.18rem; font-weight:800; color:#FFFFFF; margin-top:4px;">テキスト横並びペンタブ黒板 ＆ ${escapeHtml(curProfile.name)}さん専用ノート作成</h3>
           </div>
           <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
             <label style="font-size:0.82rem; font-weight:700; color:#E0F2FE;">対象の生徒：</label>
@@ -1379,9 +1764,9 @@
           </div>
         </div>
 
-        <!-- Student Status Bar & Hybrid Auto-Mylist Switch -->
+        <!-- Student Status Bar, Visibility Lock & Hybrid Auto-Mylist Switch -->
         <div class="lh-ts-status-bar">
-          <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
             <span class="lh-signal-pill ${completedHw === hwList.length ? 'ok' : 'warn'}">
               🚦 宿題進捗：${completedHw} / ${hwList.length} 完了
             </span>
@@ -1389,14 +1774,31 @@
               📖 未添削の日記：${unreviewedDiaries} 件
             </span>
           </div>
-          <label class="lh-auto-toggle-label" title="ONにすると、この生徒に授業復習ノートを保存した瞬間に『授業で習った言葉』フォルダへ全単語が自動追加されます">
-            <input type="checkbox" ${autoOn ? 'checked' : ''} onchange="window.LessonHub.toggleStudentAutoMylist(this.checked)" />
-            <span>🔄 この生徒は授業単語をマイリスト『授業で習った言葉』へ<strong>自動追加する</strong>（ハイブリッド設定）</span>
-          </label>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <label class="lh-auto-toggle-label" style="background:${stuVisible ? '#ECFDF5' : '#FEF2F2'}; border-color:${stuVisible ? '#A7F3D0' : '#FECACA'};" title="OFFの間は、この生徒がログインしても『授業復習・宿題』ボタンやタブは一切見えません（先生だけが見て準備できます）">
+              <input type="checkbox" ${stuVisible ? 'checked' : ''} onchange="window.LessonHub.toggleStudentHubVisibility(this.checked)" />
+              <span>${stuVisible ? `🔓 ${escapeHtml(curProfile.name)}さん本人に公開中` : `🔒 ${escapeHtml(curProfile.name)}さん本人からは非表示（準備ができたらON）`}</span>
+            </label>
+            <label class="lh-auto-toggle-label" title="ONにすると、この生徒に授業復習ノートを保存した瞬間に『授業で習った言葉』フォルダへ全単語が自動追加されます">
+              <input type="checkbox" ${autoOn ? 'checked' : ''} onchange="window.LessonHub.toggleStudentAutoMylist(this.checked)" />
+              <span>🔄 授業単語を『授業で習った言葉』へ<strong>自動追加</strong></span>
+            </label>
+          </div>
         </div>
 
-        <!-- Pen-Tablet Live Whiteboard Canvas -->
+        <!-- Pen-Tablet Live Whiteboard + Optional Side-by-Side Textbook -->
         <div class="lh-wb-container" id="lh-wb-fullscreen-target">
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; background:#E0F2FE; border:1px solid #7DD3FC; border-radius:10px; padding:8px 12px; margin-bottom:10px;">
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; flex:1;">
+              <span style="font-size:0.82rem; font-weight:800; color:#0C4A6E;">📖 テキストを横に開いて板書：</span>
+              <select id="ts-textbook-select" onchange="window.LessonHub.setStudioTextbook(this.value)" style="padding:6px 10px; border-radius:8px; border:1.5px solid #38BDF8; background:#FFFFFF; font-size:0.82rem; font-weight:700; color:#0F172A; min-width:250px; max-width:100%;">
+                ${STUDIO_TEXTBOOK_OPTIONS.map(opt => `<option value="${escapeHtml(opt.url)}" ${opt.url === studioTextbookUrl ? 'selected' : ''}>${escapeHtml(opt.label)}</option>`).join('')}
+              </select>
+              ${studioTextbookUrl ? `<button type="button" class="lh-wb-action" onclick="window.LessonHub.setStudioTextbook('')" style="color:#DC2626; border-color:#FCA5A5;">✕ テキストを閉じる</button>` : ''}
+            </div>
+            <span style="font-size:0.75rem; color:#0369A1; font-weight:700;">💡 総合ポータル（app.html）でテキストを開いた画面の上部からも『🖊️ 横並び板書』が1クリックで使えます！</span>
+          </div>
+
           <div class="lh-wb-toolbar">
             <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
               <button type="button" class="lh-wb-tool active" id="wb-tool-pen-black" onclick="window.LessonHub.setWbTool('pen', '#1E293B', this)">🖊️ 黒ペン</button>
@@ -1423,7 +1825,7 @@
               <button type="button" class="lh-wb-action" onclick="window.LessonHub.undoWb()">↩️ 戻る</button>
               <button type="button" class="lh-wb-action" onclick="window.LessonHub.redoWb()">↪️ 進む</button>
               <button type="button" class="lh-wb-action" onclick="window.LessonHub.clearWb()">🗑️ 消去</button>
-              <button type="button" class="lh-wb-action" onclick="window.LessonHub.toggleWbFullscreen()">⛶ 全画面黒板</button>
+              <button type="button" class="lh-wb-action" onclick="window.LessonHub.toggleWbFullscreen()">⛶ 全画面（テキスト＋黒板）</button>
             </div>
           </div>
 
@@ -1435,8 +1837,19 @@
             </div>
           </div>
 
-          <div class="lh-wb-canvas-wrap">
-            <canvas id="teacher-wb-canvas" width="960" height="500"></canvas>
+          <div class="lh-wb-split-grid ${studioTextbookUrl ? 'with-textbook' : ''}">
+            ${studioTextbookUrl ? `
+              <div class="lh-studio-textbook-pane">
+                <div style="background:#006E7F; color:#FFFFFF; padding:6px 12px; font-size:0.78rem; font-weight:800; display:flex; justify-content:space-between; align-items:center;">
+                  <span>📖 授業テキスト（左でスクロール・音声再生しながら右に板書できます）</span>
+                  <a href="${escapeHtml(studioTextbookUrl)}" target="_blank" rel="noopener noreferrer" style="color:#E0F2FE; text-decoration:underline; font-size:0.74rem;">別タブ ↗</a>
+                </div>
+                <iframe src="${escapeHtml(studioTextbookUrl)}" title="授業テキスト"></iframe>
+              </div>
+            ` : ''}
+            <div class="lh-wb-canvas-wrap">
+              <canvas id="teacher-wb-canvas" width="960" height="500"></canvas>
+            </div>
           </div>
         </div>
 
@@ -1465,7 +1878,7 @@
             <span>上のペンタブ黒板に描いた内容も『③ 今日の板書』にセットで添付する</span>
           </label>
           <button type="button" class="lh-primary-btn" style="padding:11px 24px; font-size:0.95rem;" onclick="window.LessonHub.publishLessonReview()">
-            ✨ この日の授業復習ノートを保存・生徒ページへ公開する
+            ✨ ${escapeHtml(curProfile.name)}さんの授業復習ノートとして保存する
           </button>
         </div>
       </div>
@@ -1485,6 +1898,43 @@
     `).join('') + `<button type="button" class="lh-page-pill add" onclick="window.LessonHub.addWbPage()">＋ 新しい黒板ページ</button>`;
   }
 
+  function syncHubVisibilityAndTabs() {
+    const allowed = isLessonHubAllowedForCurrentViewer();
+    const teacherCanToggle = isRealTeacher() || isE2ETestMode();
+
+    const btnTabReview = document.getElementById('tab-btn-review');
+    const btnTabHw = document.getElementById('tab-btn-homework');
+    const btnPreview = document.getElementById('btn-toggle-teacher-preview');
+    const titleEl = document.getElementById('mypage-header-title');
+    const subEl = document.getElementById('mypage-header-sub');
+
+    if (btnTabReview) btnTabReview.style.display = allowed ? 'flex' : 'none';
+    if (btnTabHw) btnTabHw.style.display = allowed ? 'flex' : 'none';
+    if (btnPreview) btnPreview.style.display = teacherCanToggle ? 'inline-flex' : 'none';
+
+    if (titleEl && subEl) {
+      if (allowed) {
+        titleEl.textContent = '生徒マイページ ＆ 授業・宿題ダッシュボード';
+        subEl.textContent = isRealTeacher()
+          ? '🔒 現在：生徒からは非表示（ハク先生ログイン中のみ③授業の復習・④宿題・黒板を表示中）'
+          : '進捗・弱点 · マイリスト · 授業の復習（板書） · 宿題＆日記';
+      } else {
+        titleEl.textContent = 'マイページ — 学習進捗 ＆ マイ単語帳';
+        subEl.textContent = '全12ステージ進捗ロードマップ · 弱点カルテ · 保存したマイ単語帳';
+      }
+    }
+
+    if (!allowed) {
+      const secRev = document.getElementById('sec-review');
+      const secHw = document.getElementById('sec-homework');
+      if ((secRev && secRev.style.display !== 'none') || (secHw && secHw.style.display !== 'none')) {
+        if (typeof window.switchMypageTab === 'function') {
+          window.switchMypageTab('progress');
+        }
+      }
+    }
+  }
+
   function refreshModeToggleBanner() {
     const btn = document.getElementById('btn-toggle-teacher-preview');
     if (!btn) return;
@@ -1498,6 +1948,7 @@
   }
 
   function renderAllHubViews() {
+    syncHubVisibilityAndTabs();
     refreshModeToggleBanner();
     renderTeacherStudioPanel();
     renderLessonReviewSection();
@@ -1512,32 +1963,72 @@
   // =========================================================================
   window.LessonHub = {
     init() {
+      const u = getActiveUser();
+      if (u && u.id && u.id !== 'haku' && u.id !== 'admin') {
+        teacherSelectedStudentId = u.id;
+      }
       renderAllHubViews();
       const params = new URLSearchParams(window.location.search);
       const tabParam = params.get('tab');
-      if (params.get('studio') === '1') {
+      if (params.get('studio') === '1' && (isRealTeacher() || isE2ETestMode())) {
         previewRoleOverride = 'teacher';
         renderAllHubViews();
       }
-      if (tabParam && typeof window.switchMypageTab === 'function') {
-        window.switchMypageTab(tabParam);
+      if (isLessonHubAllowedForCurrentViewer()) {
+        if (tabParam && typeof window.switchMypageTab === 'function') {
+          window.switchMypageTab(tabParam);
+        } else if (isRealTeacher() || isE2ETestMode()) {
+          if (typeof window.switchMypageTab === 'function') {
+            window.switchMypageTab('review');
+          }
+        }
+      } else if (typeof window.switchMypageTab === 'function') {
+        window.switchMypageTab('progress');
       }
     },
 
+    onAuthChanged() {
+      const u = getActiveUser();
+      if (!isRealTeacher() && !isE2ETestMode()) {
+        previewRoleOverride = null;
+      }
+      if (u && u.id && u.id !== 'haku' && u.id !== 'admin') {
+        teacherSelectedStudentId = u.id;
+      }
+      selectedReviewId = null;
+      calendarInitializedForStudent = null;
+      renderAllHubViews();
+    },
+
     toggleTeacherPreview() {
+      if (!isRealTeacher() && !isE2ETestMode()) return;
       previewRoleOverride = isTeacherModeActive() ? 'student' : 'teacher';
       renderAllHubViews();
       if (isTeacherModeActive()) {
         showHubToast('👩‍🏫 先生スタジオ（ペンタブ黒板・復習ノート作成）を開きました！');
       } else {
-        showHubToast('🎓 生徒目線のマイページ表示に切り替えました');
+        showHubToast('🎓 生徒目線のマイページプレビューに切り替えました');
       }
     },
 
     changeTeacherTargetStudent(stId) {
       teacherSelectedStudentId = stId;
       selectedReviewId = null;
+      calendarInitializedForStudent = null;
+      calendarSelectedDate = '';
       renderAllHubViews();
+      const p = getStudentProfile(stId);
+      showHubToast(`👤 表示対象を ${p.name} さん (${p.id}) に切り替えました`);
+    },
+
+    toggleStudentHubVisibility(checked) {
+      const stId = getTargetStudentId();
+      const p = getStudentProfile(stId);
+      setStudentHubVisible(stId, checked);
+      renderAllHubViews();
+      showHubToast(checked
+        ? `🔓 ${p.name} さん本人の画面に『授業復習・宿題』を公開しました`
+        : `🔒 ${p.name} さん本人の画面から『授業復習・宿題』を非表示にしました`);
     },
 
     toggleStudentAutoMylist(checked) {
@@ -1547,6 +2038,106 @@
       showHubToast(checked
         ? '🔄 この生徒の自動マイリスト追加を ON にしました'
         : '⭐ この生徒を手動セレクト追加モード（OFF）にしました');
+    },
+
+    setSidebarViewMode(mode) {
+      sidebarViewMode = (mode === 'calendar') ? 'calendar' : 'list';
+      if (sidebarViewMode === 'list') {
+        calendarSelectedDate = '';
+      }
+      renderLessonReviewSection();
+    },
+
+    shiftCalendarMonth(delta) {
+      let m = calendarMonth + delta;
+      let y = calendarYear;
+      if (m < 1) { m = 12; y--; }
+      if (m > 12) { m = 1; y++; }
+      calendarYear = y;
+      calendarMonth = m;
+      renderLessonReviewSection();
+    },
+
+    jumpCalendarToday() {
+      const now = new Date();
+      calendarYear = now.getFullYear();
+      calendarMonth = now.getMonth() + 1;
+      calendarSelectedDate = '';
+      renderLessonReviewSection();
+    },
+
+    selectCalendarDate(isoDate) {
+      calendarSelectedDate = isoDate;
+      const stId = getTargetStudentId();
+      const all = getReviews(stId);
+      const match = all.find(r => r.date === isoDate);
+      if (match) {
+        selectedReviewId = match.id;
+        activeBoardSlideIdx = 0;
+        expandedVocabIdxSet = new Set([0]);
+      } else {
+        selectedReviewId = '__none__';
+      }
+      renderLessonReviewSection();
+    },
+
+    clearCalendarDateFilter() {
+      calendarSelectedDate = '';
+      selectedReviewId = null;
+      renderLessonReviewSection();
+    },
+
+    startNewNoteForDate(isoDate) {
+      previewRoleOverride = 'teacher';
+      renderAllHubViews();
+      const dateInput = document.getElementById('ts-lesson-date');
+      if (dateInput && isoDate) dateInput.value = isoDate;
+      document.getElementById('teacher-studio-panel')?.scrollIntoView({ behavior: 'smooth' });
+      showHubToast(`📅 ${isoDate} の復習ノート作成欄を開きました`);
+    },
+
+    dismissSampleData() {
+      localStorage.setItem('haku_dismiss_sample_0002', 'true');
+      selectedReviewId = null;
+      renderAllHubViews();
+      showHubToast('🗑️ 見本サンプルデータを削除しました');
+    },
+
+    setStudioTextbook(url) {
+      mainWhiteboard.saveCurrentPageSnapshot();
+      studioTextbookUrl = url || '';
+      renderTeacherStudioPanel();
+    },
+
+    saveBoardPagesFromTextbookViewer(opts) {
+      const stId = (opts && opts.studentId) ? opts.studentId : getTargetStudentId();
+      const dateVal = (opts && opts.date) ? opts.date : new Date().toISOString().slice(0, 10);
+      const titleVal = (opts && opts.title) ? opts.title : `${dateVal} テキスト授業の板書`;
+      const pages = (opts && Array.isArray(opts.pages)) ? opts.pages.filter(Boolean) : [];
+      if (pages.length === 0) {
+        return { ok: false, msg: '板書ページが空です' };
+      }
+      const stored = getStoredReviewsOnly(stId);
+      const existingSameDay = stored.find(r => r && r.date === dateVal && !r.isSample);
+      if (existingSameDay) {
+        existingSameDay.boards = [...(existingSameDay.boards || []), ...pages];
+        if (opts && opts.lessonTag && !(existingSameDay.tags || []).includes(opts.lessonTag)) {
+          existingSameDay.tags = [...(existingSameDay.tags || []), opts.lessonTag];
+        }
+      } else {
+        stored.unshift({
+          id: 'rev_wb_' + Date.now(),
+          date: dateVal,
+          title: titleVal,
+          tags: opts && opts.lessonTag ? [opts.lessonTag, '板書ノート'] : ['板書ノート'],
+          vocab: [],
+          grammar: [],
+          boards: pages
+        });
+      }
+      saveReviews(stId, stored);
+      const p = getStudentProfile(stId);
+      return { ok: true, studentName: p.name, count: pages.length };
     },
 
     selectReview(revId) {

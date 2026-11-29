@@ -26,6 +26,10 @@ def main():
     # 1. Check identical sync between root and public directories
     pairs = [
         ('index.html', 'public/index.html'),
+        ('app.html', 'public/app.html'),
+        ('mypage.html', 'public/mypage.html'),
+        ('auth.js', 'public/auth.js'),
+        ('user_progress.js', 'public/user_progress.js'),
         ('js/app.js', 'public/js/app.js'),
         ('database/class_vocab_data.js', 'public/database/class_vocab_data.js'),
         ('database/jlpt_vocab_all.js', 'public/database/jlpt_vocab_all.js'),
@@ -49,10 +53,10 @@ def main():
             if 'name="referrer"' not in ht or 'no-referrer' not in ht:
                 fail(f"{html_rel} is missing `<meta name=\"referrer\" content=\"no-referrer\">` (causes Google TTS 404 on GitHub Pages)!")
 
-    # 1c. Check JavaScript syntax of js/app.js & js/data.js with macOS JavaScriptCore (jsc)
+    # 1c. Check JavaScript syntax of js/app.js, js/data.js, auth.js & user_progress.js with macOS JavaScriptCore (jsc)
     jsc_bin = '/System/Library/Frameworks/JavaScriptCore.framework/Versions/Current/Helpers/jsc'
     if os.path.exists(jsc_bin):
-        for js_rel in ('js/app.js', 'js/data.js'):
+        for js_rel in ('js/app.js', 'js/data.js', 'auth.js', 'user_progress.js'):
             jp = os.path.join(REPO_ROOT, js_rel)
             res = subprocess.run([jsc_bin, '-e', f"try {{ new Function(read('{jp}')); }} catch(e) {{ print('SYNTAX_ERR:' + e + ' line:' + e.line); }}"], capture_output=True, text=True)
             if 'SYNTAX_ERR:' in res.stdout:

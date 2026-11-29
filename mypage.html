@@ -707,7 +707,181 @@
     border: 1.5px solid var(--border-soft);
     border-radius: 10px;
     font-size: 0.84rem;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
+  }
+  /* List <-> Calendar Switcher in Date Sidebar */
+  .lh-sidebar-mode-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    background: #F1F5F9;
+    padding: 4px;
+    border-radius: 11px;
+    margin-bottom: 10px;
+  }
+  .lh-sidebar-mode-btn {
+    border: none;
+    background: transparent;
+    color: #475569;
+    font-size: 0.8rem;
+    font-weight: 800;
+    padding: 7px 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+  .lh-sidebar-mode-btn.active {
+    background: #FFFFFF;
+    color: var(--navy-main);
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+  }
+  .lh-cal-wrap {
+    background: #F8FAFC;
+    border: 1.5px solid var(--border-soft);
+    border-radius: 12px;
+    padding: 10px;
+    margin-bottom: 10px;
+  }
+  .lh-cal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    gap: 4px;
+  }
+  .lh-cal-title {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--navy-dark);
+  }
+  .lh-cal-nav-btn {
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    color: var(--navy-main);
+    border-radius: 8px;
+    padding: 4px 8px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .lh-cal-nav-btn:hover {
+    background: #EEF7FB;
+    border-color: var(--kobe-blue);
+  }
+  .lh-cal-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: #64748B;
+    margin-bottom: 4px;
+  }
+  .lh-cal-weekdays span:first-child { color: #DC2626; }
+  .lh-cal-weekdays span:last-child { color: #0284C7; }
+  .lh-cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+  }
+  .lh-cal-cell {
+    position: relative;
+    min-height: 36px;
+    border-radius: 8px;
+    border: 1.5px solid transparent;
+    background: #FFFFFF;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #334155;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3px 0;
+    transition: all 0.12s;
+  }
+  .lh-cal-cell.empty {
+    background: transparent;
+    cursor: default;
+    pointer-events: none;
+  }
+  .lh-cal-cell:hover {
+    border-color: var(--kobe-blue-border);
+    background: #F0F9FF;
+  }
+  .lh-cal-cell.today {
+    border-color: #94A3B8;
+  }
+  .lh-cal-cell.has-lesson {
+    background: #E0F2FE;
+    color: var(--navy-dark);
+    border-color: #7DD3FC;
+    font-weight: 800;
+  }
+  .lh-cal-cell.selected {
+    background: var(--kobe-blue) !important;
+    color: #FFFFFF !important;
+    border-color: var(--navy-main) !important;
+    box-shadow: 0 2px 8px rgba(20, 134, 173, 0.28);
+  }
+  .lh-cal-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #0284C7;
+    margin-top: 2px;
+  }
+  .lh-cal-cell.selected .lh-cal-dot {
+    background: #FFFFFF;
+  }
+
+  /* Student Context Bar & Split Textbook + Whiteboard inside Studio */
+  .lh-student-context-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: #EEF7FB;
+    border: 1.5px solid #BAE6FD;
+    border-radius: 14px;
+    padding: 10px 16px;
+    margin-bottom: 14px;
+  }
+  .lh-wb-split-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .lh-wb-split-grid.with-textbook {
+    grid-template-columns: minmax(340px, 1fr) minmax(380px, 1.05fr);
+    align-items: stretch;
+  }
+  @media (max-width: 960px) {
+    .lh-wb-split-grid.with-textbook {
+      grid-template-columns: 1fr;
+    }
+  }
+  .lh-studio-textbook-pane {
+    background: #FFFFFF;
+    border: 2px solid #7DD3FC;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 500px;
+  }
+  .lh-studio-textbook-pane iframe {
+    width: 100%;
+    flex: 1;
+    min-height: 460px;
+    border: none;
+    display: block;
   }
   .lh-date-list {
     display: flex;
@@ -1025,12 +1199,12 @@
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
       </div>
       <div class="brand-text">
-        <h1>生徒マイページ ＆ 授業・宿題ダッシュボード</h1>
-        <p>進捗・弱点 · マイリスト · 授業の復習（板書） · 宿題＆日記</p>
+        <h1 id="mypage-header-title">マイページ — 学習進捗 ＆ マイ単語帳</h1>
+        <p id="mypage-header-sub">全12ステージ進捗ロードマップ · 弱点カルテ · 保存したマイ単語帳</p>
       </div>
     </a>
     <div class="header-nav">
-      <button type="button" id="btn-toggle-teacher-preview" class="nav-btn" onclick="window.LessonHub ? window.LessonHub.toggleTeacherPreview() : null" style="background:#EEF7FB; border:1.5px solid #80BFE0; color:#1486AD; font-weight:800; cursor:pointer;">
+      <button type="button" id="btn-toggle-teacher-preview" data-teacher-display="inline-flex" class="nav-btn teacher-only-lesson-hub teacher-strict-only" onclick="window.LessonHub ? window.LessonHub.toggleTeacherPreview() : null" style="display:none; background:#EEF7FB; border:1.5px solid #80BFE0; color:#1486AD; font-weight:800; cursor:pointer;">
         👩‍🏫 先生モード（ペンタブ板書・復習作成）を開く
       </button>
       <button type="button" class="nav-btn unified-student-badge" onclick="window.AppAuth ? window.AppAuth.openUserMenu() : null" style="background:#EEF7FB; border:1.5px solid #80BFE0; color:#1486AD; font-weight:700; cursor:pointer;" title="生徒ログイン・切替">
@@ -1079,24 +1253,24 @@
   <!-- Teacher Studio (Pen-Tablet Whiteboard & Review Creator) -->
   <div id="teacher-studio-panel" style="display:none;"></div>
 
-  <!-- 4 Clean Main Categories -->
+  <!-- 4 Clean Main Categories (3 & 4 are hidden from students by default until enabled; visible to Teacher!) -->
   <div class="mypage-tabs">
-    <button class="mypage-tab-btn" id="tab-btn-progress" onclick="switchMypageTab('progress')">
+    <button class="mypage-tab-btn active" id="tab-btn-progress" onclick="switchMypageTab('progress')">
       📊 ① 進捗・弱点確認
     </button>
     <button class="mypage-tab-btn" id="tab-btn-vocab" onclick="switchMypageTab('vocab')">
       ⭐ ② マイリスト (<span id="tab-vocab-count">0</span>)
     </button>
-    <button class="mypage-tab-btn active" id="tab-btn-review" onclick="switchMypageTab('review')">
+    <button class="mypage-tab-btn teacher-only-lesson-hub" data-teacher-display="flex" id="tab-btn-review" onclick="switchMypageTab('review')" style="display:none;">
       📒 ③ 授業の復習
     </button>
-    <button class="mypage-tab-btn" id="tab-btn-homework" onclick="switchMypageTab('homework')">
-      📝 ④ 宿題 <span id="tab-homework-badge" class="lh-badge-count">2</span>
+    <button class="mypage-tab-btn teacher-only-lesson-hub" data-teacher-display="flex" id="tab-btn-homework" onclick="switchMypageTab('homework')" style="display:none;">
+      📝 ④ 宿題 <span id="tab-homework-badge" class="lh-badge-count" style="display:none;">0</span>
     </button>
   </div>
 
   <!-- Category 1: Progress & Weakness -->
-  <div class="progress-section" id="sec-progress" style="display:none;">
+  <div class="progress-section" id="sec-progress" style="display:block;">
     <div class="stage-control-bar">
       <div class="stage-control-left">
         <span>全12ステージ ＆ 初級総合ロードマップ</span>
@@ -1141,8 +1315,8 @@
     </div>
   </div>
 
-  <!-- Category 3: Lesson Review (Date Index + Non-Scrolling 3-Tab Switcher) -->
-  <div class="review-section" id="sec-review" style="display:block;"></div>
+  <!-- Category 3: Lesson Review (Date Index + Calendar Switcher + Non-Scrolling 3-Tab Switcher) -->
+  <div class="review-section" id="sec-review" style="display:none;"></div>
 
   <!-- Category 4: Homework & Diary -->
   <div class="homework-section" id="sec-homework"></div>
@@ -1158,10 +1332,14 @@
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
-<script src="database/r2_tts_manifest.js?v=20261129_2345"></script>
-<script src="js/google_tts_engine.js?v=20261129_2345"></script>
-<script src="auth.js?v=20261129_2345"></script>
-<script src="user_progress.js?v=20261129_2345"></script>
+<script src="database/r2_tts_manifest.js?v=20261130_0215"></script>
+<script src="js/google_tts_engine.js?v=20261130_0215"></script>
+<script src="database/class_vocab_data.js?v=20261130_0215"></script>
+<script src="database/jlpt_vocab_all.js?v=20261130_0215"></script>
+<script src="database/modern_slang_data.js?v=20261130_0215"></script>
+<script src="js/data.js?v=20261130_0215"></script>
+<script src="auth.js?v=20261130_0215"></script>
+<script src="user_progress.js?v=20261130_0215"></script>
 <script src="database/jlpt_questions_data.js"></script>
 
 <script>
@@ -1513,12 +1691,25 @@
   }
 
   window.addEventListener('DOMContentLoaded', () => {
+    const syncMypageUI = () => {
+      updateProfileUI();
+      const secVocab = document.getElementById('sec-vocab');
+      if (secVocab && secVocab.style.display !== 'none') {
+        const q = document.getElementById('vocab-filter-input')?.value || '';
+        renderSavedVocab(q);
+      }
+    };
     if (window.UserProgress) {
       window.UserProgress.onProgressChanged(() => {
-        updateProfileUI();
+        syncMypageUI();
       });
     }
-    updateProfileUI();
+    if (window.AppAuth && typeof window.AppAuth.onAuthStateChanged === 'function') {
+      window.AppAuth.onAuthStateChanged(() => {
+        syncMypageUI();
+      });
+    }
+    syncMypageUI();
   });
 </script>
 <script src="js/lesson_hub.js?v=20261129_2345"></script>

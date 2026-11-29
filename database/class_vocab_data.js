@@ -63046,6 +63046,1260 @@ window.CLASS_VOCAB_DATA = [
     },
     "related": "「一概に〜ない」は個別事情や例外があるため一括りに断定できないことを表す定型表現。"
   },
+  {
+    "id": "card_midori_furinosuru",
+    "word": "〜のふりをする",
+    "reading": "〜のふりをする",
+    "meaning": {
+      "ja": "〜のふりをする（見せかける）",
+      "zh_TW": "假裝……、裝作……",
+      "zh_CN": "假装……、装作……",
+      "en": "to pretend to be...",
+      "ko": "~인 척하다",
+      "zh_HK": "扮……、假裝……",
+      "fr": "faire semblant de..."
+    },
+    "example": {
+      "ja": "A: <ruby>都合<rt>つごう</rt></ruby>が<ruby>悪<rt>わる</rt></ruby>くなると、<ruby>彼<rt>かれ</rt></ruby>はいつも<ruby>聞<rt>き</rt></ruby>こえないふりをします。<br/>B: それはずるいですね。しっかり<ruby>話<rt>はな</rt></ruby>し<ruby>合<rt>あ</rt></ruby>いましょう。",
+      "zh_TW": "A: 情況一不利，他總是假裝沒聽見。<br/>B: 那樣太狡猾了呢。好好跟他談談吧。",
+      "zh_CN": "A: 情况一不利，他总是假装没听见。<br/>B: 那样太狡猾了呢。好好跟他谈谈吧。",
+      "en": "A: Whenever things become inconvenient, he always pretends not to hear.<br/>B: That's unfair. Let's have a proper talk with him.",
+      "ko": "A: 상황이 불리해지면 그는 항상 안 들리는 척을 해요.<br/>B: 그건 비겁하네요. 제대로 이야기해 봐요.",
+      "zh_HK": "A: 情況一唔對路，佢就成日扮聽唔到。<br/>B: 咁樣好狡猾㗎喎。同佢好好傾下啦。",
+      "fr": "A: Quand la situation se complique, il fait toujours semblant de ne pas entendre.<br/>B: C'est malhonnête. Il faut en discuter sérieusement."
+    },
+    "category": "授業で習った言葉",
+    "isCustom": true,
+    "studentId": "0012"
+  },
+  {
+    "id": "card_midori_nisemono",
+    "word": "偽物",
+    "reading": "にせもの",
+    "meaning": {
+      "ja": "偽物",
+      "zh_TW": "仿冒品、假貨",
+      "zh_CN": "假货、仿冒品",
+      "en": "fake / counterfeit",
+      "ko": "가짜 / 모조품",
+      "zh_HK": "假嘢、冒牌貨",
+      "fr": "faux / contrefaçon"
+    },
+    "example": {
+      "ja": "A: ネットで<ruby>安<rt>やす</rt></ruby>く<ruby>買<rt>か</rt></ruby>ったブランドバッグは<ruby>偽物<rt>にせもの</rt></ruby>でした。<br/>B: ええっ、それはショックですね！<ruby>返品<rt>へんぴん</rt></ruby>できますか。",
+      "zh_TW": "A: 在網路上便宜買的名牌包居然是假貨。<br/>B: 咦！那太受打擊了吧！能退貨嗎？",
+      "zh_CN": "A: 在网上便宜买的名牌包居然是假货。<br/>B: 咦！那太受打击了吧！能退货吗？",
+      "en": "A: The designer bag I bought cheaply online turned out to be a fake.<br/>B: What! That's shocking! Can you return it?",
+      "ko": "A: 인터넷에서 싸게 산 명품 가방이 가짜였어요.<br/>B: 헉, 충격이네요! 반품은 가능한가요?",
+      "zh_HK": "A: 喺網上買嘅平價名牌袋竟然係假嘢。<br/>B: 吓！咁好打擊喎！退唔退到貨呀？",
+      "fr": "A: Le sac de marque acheté pas cher en ligne était une contrefaçon.<br/>B: Mince alors ! Tu peux le retourner ?"
+    },
+    "category": "授業で習った言葉",
+    "isCustom": true,
+    "studentId": "0012"
+  },
+  {
+    "id": "card_midori_honmono",
+    "word": "本物",
+    "reading": "ほんもの",
+    "meaning": {
+      "ja": "本物",
+      "zh_TW": "真品、正品、名副其實的",
+      "zh_CN": "真品、正品",
+      "en": "genuine / real thing",
+      "ko": "진짜 / 정품",
+      "zh_HK": "真嘢、正貨",
+      "fr": "vrai / authentique"
+    },
+    "example": {
+      "ja": "A: このダイヤモンドの<ruby>指輪<rt>ゆびわ</rt></ruby>は<ruby>鑑定書<rt>かんていしょ</rt></ruby>が<ruby>付<rt>つ</rt></ruby>いている<ruby>本物<rt>ほんもの</rt></ruby>です。<br/>B: さすが、とても<ruby>輝<rt>かがや</rt></ruby>きが<ruby>綺麗<rt>きれい</rt></ruby>ですね！",
+      "zh_TW": "A: 這只鑽石戒指附有鑑定書，是真品。<br/>B: 真不愧是真品，光芒非常璀璨美麗呢！",
+      "zh_CN": "A: 这只钻石戒指附有鉴定证书，是真品。<br/>B: 真不愧是真品，光芒非常璀璨美丽呢！",
+      "en": "A: This diamond ring comes with a certificate and is genuine.<br/>B: As expected, the sparkle is truly gorgeous!",
+      "ko": "A: 이 다이아몬드 반지는 감정서가 딸린 진짜예요.<br/>B: 역시 빛이 아주 아름답네요!",
+      "zh_HK": "A: 呢隻鑽石戒指有鑑定證書，係真嘢嚟㗎。<br/>B: 果然好嘢，閃得好靚呀！",
+      "fr": "A: Cette bague en diamant est authentique avec certificat.<br/>B: En effet, son éclat est magnifique !"
+    },
+    "category": "授業で習った言葉",
+    "isCustom": true,
+    "studentId": "0012"
+  },
+  {
+    "id": "card_midori_sagi",
+    "word": "詐欺",
+    "reading": "さぎ",
+    "meaning": {
+      "ja": "詐欺",
+      "zh_TW": "詐欺、詐騙",
+      "zh_CN": "诈骗、欺诈",
+      "en": "fraud / scam",
+      "ko": "사기",
+      "zh_HK": "騙案、詐騙",
+      "fr": "escroquerie / arnaque"
+    },
+    "example": {
+      "ja": "A: <ruby>知<rt>し</rt></ruby>らない<ruby>番号<rt>ばんごう</rt></ruby>からの<ruby>電話<rt>でんわ</rt></ruby>で、<ruby>振<rt>ふ</rt></ruby>り<ruby>込<rt>こ</rt></ruby>め<ruby>詐欺<rt>さぎ</rt></ruby>に<ruby>遭<rt>あ</rt></ruby>いそうになりました。<br/>B: <ruby>危<rt>あぶ</rt></ruby>なかったですね！すぐにお<ruby>金<rt>かね</rt></ruby>を<ruby>払<rt>はら</rt></ruby>わなくてよかったです。",
+      "zh_TW": "A: 接到陌生號碼的電話，差點遇上匯款詐騙。<br/>B: 太危險了！好在沒有立刻匯錢。",
+      "zh_CN": "A: 接到陌生号码的电话，差点碰上汇款诈骗。<br/>B: 太危险了！好在没有立刻转账。",
+      "en": "A: I almost fell for a bank transfer scam from an unknown number.<br/>B: That was close! Good thing you didn't pay right away.",
+      "ko": "A: 모르는 번호로 온 전화 때문에 보이스피싱 사기를 당할 뻔했어요.<br/>B: 위험했네요! 바로 돈을 안 보내서 다행이에요.",
+      "zh_HK": "A: 接到陌生電話，爭啲中咗轉賬騙局。<br/>B: 好彩冇事！好在冇即刻過數啫。",
+      "fr": "A: J'ai failli me faire arnaquer par téléphone d'un numéro inconnu.<br/>B: C'était moins une ! Heureusement que tu n'as pas payé."
+    },
+    "category": "授業で習った言葉",
+    "isCustom": true,
+    "studentId": "0012"
+  },
+  {
+    "id": "card_midori_kuyashii",
+    "word": "悔しい",
+    "reading": "くやしい",
+    "meaning": {
+      "ja": "悔しい（思い通りにいかず残念）",
+      "zh_TW": "不甘心、懊悔",
+      "zh_CN": "不甘心、懊悔",
+      "en": "frustrated / regrettable",
+      "ko": "분하다 / 억울하다 / 아쉽다",
+      "zh_HK": "唔甘心、好懊悔",
+      "fr": "frustrant / dépité"
+    },
+    "example": {
+      "ja": "A: あと<ruby>一歩<rt>いっぽ</rt></ruby>のところで<ruby>試合<rt>しあい</rt></ruby>に<ruby>負<rt>ま</rt></ruby>けてしまい、<ruby>本当<rt>ほんとう</rt></ruby>に<ruby>悔<rt>くや</rt></ruby>しいです。<br/>B: その<ruby>悔<rt>くや</rt></ruby>しさをバネに、<ruby>次<rt>つぎ</rt></ruby>はきっと<ruby>勝<rt>か</rt></ruby>ちましょう！",
+      "zh_TW": "A: 只差一步就輸掉了比賽，真的很不甘心。<br/>B: 把這份不甘心化為動力，下次一定會贏的！",
+      "zh_CN": "A: 只差一步就输掉了比赛，真的很不甘心。<br/>B: 把这份不甘心化为动力，下次一定会赢的！",
+      "en": "A: We lost the match by just a hair, it's so frustrating.<br/>B: Turn that frustration into strength, you'll win next time!",
+      "ko": "A: 한 발자국 차이로 경기에서 져서 정말 분해요.<br/>B: 그 아쉬움을 발판 삼아 다음엔 꼭 이겨요!",
+      "zh_HK": "A: 爭少少輸咗場比賽，真係好唔甘心。<br/>B: 將呢種唔甘心化為動力，下次一定贏！",
+      "fr": "A: Nous avons perdu le match à un cheveu, c'est tellement rageant.<br/>B: Transforme cette déception en force pour la prochaine fois !"
+    },
+    "category": "授業で習った言葉",
+    "isCustom": true,
+    "studentId": "0012"
+  },
+  {
+    "id": "card_midori_kiriganai",
+    "word": "キリがない",
+    "reading": "きりがない",
+    "meaning": {
+      "ja": "キリがない（きりがない・果てがない）",
+      "zh_TW": "沒完沒了、無窮無盡",
+      "zh_CN": "没完没了、无穷无尽",
+      "en": "endless / there is no end to it",
+      "ko": "끝이 없다",
+      "zh_HK": "冇完冇了、冇止境",
+      "fr": "sans fin / interminable"
+    },
+    "example": {
+      "ja": "A: <ruby>欲<rt>よく</rt></ruby>を<ruby>言<rt>い</rt></ruby>い<ruby>出<rt>だ</rt></ruby>したらキリがないので、この<ruby>辺<rt>へん</rt></ruby>で<ruby>妥協<rt>だきょう</rt></ruby>しましょう。<br/>B: そうですね、<ruby>十分<rt>じゅうぶん</rt></ruby><ruby>満足<rt>まんぞく</rt></ruby>できる<ruby>結果<rt>けっか</rt></ruby>ですよ。",
+      "zh_TW": "A: 慾望如果貪求起來是沒完沒了的，就在這裡妥協吧。<br/>B: 說得對，這已經是很令人滿意的結果了。",
+      "zh_CN": "A: 欲望如果贪求起来是没完没了的，就在这里妥协吧。<br/>B: 说得对，这已经是很令人满意的结果了。",
+      "en": "A: There's no end to greed once you start, so let's compromise here.<br/>B: You're right, this result is plenty satisfying.",
+      "ko": "A: 욕심을 부리기 시작하면 끝이 없으니 이쯤에서 타협합시다.<br/>B: 맞아요, 충분히 만족스러운 결과예요.",
+      "zh_HK": "A: 貪心起上嚟真係冇完冇了，不如喺度收手啦。<br/>B: 係呀，呢個結果已經好令人滿意。",
+      "fr": "A: Si on commence à trop en vouloir, ça n'en finira jamais, arrêtons-nous là.<br/>B: C'est vrai, c'est déjà très satisfaisant."
+    },
+    "category": "授業で習った言葉",
+    "isCustom": true,
+    "studentId": "0012"
+  },
+  {
+    "id": "card_midori_haragatatsu",
+    "word": "腹が立つ",
+    "reading": "はらがたつ",
+    "meaning": {
+      "ja": "腹が立つ（怒りを感じる）",
+      "zh_TW": "生氣、發怒",
+      "zh_CN": "生气、发火",
+      "en": "to get angry / to take offense",
+      "ko": "화가 나다",
+      "zh_HK": "好嬲、發火",
+      "fr": "se mettre en colère"
+    },
+    "example": {
+      "ja": "A: <ruby>彼<rt>かれ</rt></ruby>の<ruby>無責任<rt>むせきにん</rt></ruby>な<ruby>態度<rt>たいど</rt></ruby>を<ruby>見<rt>み</rt></ruby>ていると、<ruby>本当<rt>ほんとう</rt></ruby>に<ruby>腹<rt>はら</rt></ruby>が<ruby>立<rt>た</rt></ruby>ちます。<br/>B: <ruby>気持<rt>きも</rt></ruby>ちはわかりますが、まずは<ruby>深呼吸<rt>しんこきゅう</rt></ruby>して<ruby>落<rt>お</rt></ruby>ち<ruby>着<rt>つ</rt></ruby>きましょう。",
+      "zh_TW": "A: 看著他那不負責任的態度，真的很令人火大。<br/>B: 我懂你的心情，但先深呼吸冷靜一下吧。",
+      "zh_CN": "A: 看着他那不负责任的态度，真的很令人火大。<br/>B: 我懂你的心情，但先深呼吸冷静一下吧。",
+      "en": "A: Looking at his irresponsible attitude really makes me angry.<br/>B: I understand how you feel, but let's take a deep breath and calm down.",
+      "ko": "A: 그의 무책임한 태도를 보면 정말 화가 나요.<br/>B: 기분은 알겠지만 일단 심호흡하고 진정해요.",
+      "zh_HK": "A: 望住佢嗰種唔負責任嘅態度，真係好火滾。<br/>B: 明白你感受，但深呼吸冷靜下先啦。",
+      "fr": "A: Son attitude irresponsable me met vraiment en colère.<br/>B: Je comprends, mais respire un grand coup pour te calmer."
+    },
+    "category": "授業で習った言葉",
+    "isCustom": true,
+    "studentId": "0012"
+  },
+  {
+    "id": "card_midori_mukatsuku",
+    "word": "ムカつく",
+    "reading": "むかつく",
+    "meaning": {
+      "ja": "ムカつく（腹が立つ・苛立つ）",
+      "zh_TW": "令人火大、令人作嘔",
+      "zh_CN": "令人火大、令人恼火",
+      "en": "to feel irritated / to get ticked off",
+      "ko": "짜증나다 / 화나다",
+      "zh_HK": "好躁、勁火滾",
+      "fr": "être énervé / agacé"
+    },
+    "example": {
+      "ja": "A: あいつの<ruby>偉<rt>えら</rt></ruby>そうな<ruby>言<rt>い</rt></ruby>い<ruby>方<rt>かた</rt></ruby>、<ruby>本当<rt>ほんとう</rt></ruby>にムカつきます！<br/>B: まあまあ、あまり<ruby>気<rt>き</rt></ruby>にしないほうがいいですよ。",
+      "zh_TW": "A: 那傢伙高高在上的說話口氣，真讓人火大！<br/>B: 好啦好啦，別太往心裡去喔。",
+      "zh_CN": "A: 那家伙自以为是的说话口气，真让人火大！<br/>B: 好啦好啦，别太往心里去哦。",
+      "en": "A: That guy's arrogant tone really ticks me off!<br/>B: Come on, it's best not to let it bother you.",
+      "ko": "A: 저 녀석의 거만한 말투, 정말 짜증나요!<br/>B: 에이, 너무 신경 쓰지 않는 게 좋아요.",
+      "zh_HK": "A: 條友懶巴閉嘅口吻，真係好令人躁！<br/>B: 好啦好啦，唔好放喺心上啦。",
+      "fr": "A: Son ton condescendant me tape vraiment sur les nerfs !<br/>B: Allez, essaie de ne pas y prêter attention."
+    },
+    "category": "授業で習った言葉",
+    "isCustom": true,
+    "studentId": "0012"
+  },
+  {
+    "id": "card_midori_sewawosuru",
+    "word": "世話をする",
+    "reading": "せわをする",
+    "meaning": {
+      "ja": "世話をする（面倒を見る）",
+      "zh_TW": "照顧、照料",
+      "zh_CN": "照顾、照料",
+      "en": "to look after / to take care of",
+      "ko": "돌보다 / 보살피다",
+      "zh_HK": "照顧、打理",
+      "fr": "s'occuper de / prendre soin de"
+    },
+    "example": {
+      "ja": "A: <ruby>毎朝<rt>まいあさ</rt></ruby><ruby>早起<rt>はやお</rt></ruby>きして、<ruby>飼<rt>か</rt></ruby>っている<ruby>犬<rt>いぬ</rt></ruby>の<ruby>世話<rt>せわ</rt></ruby>をしています。<br/>B: <ruby>散歩<rt>さんぽ</rt></ruby>やご<ruby>飯<rt>はん</rt></ruby>をあげるのは<ruby>大変<rt>たいへん</rt></ruby>ですが、とてもかわいいですね！",
+      "zh_TW": "A: 我每天早起照顧家裡養的狗狗。<br/>B: 散步和餵食雖然辛苦，但牠一定很可愛吧！",
+      "zh_CN": "A: 我每天早起照顾家里养的狗狗。<br/>B: 散步和喂食虽然辛苦，但它一定很可爱吧！",
+      "en": "A: I wake up early every morning to take care of my dog.<br/>B: Walking and feeding takes effort, but dogs are so lovely!",
+      "ko": "A: 매일 아침 일찍 일어나서 키우는 강아지를 돌봐요.<br/>B: 산책이랑 밥 주는 게 힘들지만 정말 귀엽겠네요!",
+      "zh_HK": "A: 每日朝早早起照顧隻狗。<br/>B: 帶佢散步餵糧雖然辛苦，但好得意呀！",
+      "fr": "A: Je me lève tôt tous les matins pour m'occuper de mon chien.<br/>B: Les promenades et les repas demandent du travail, mais c'est adorable !"
+    },
+    "category": "授業で習った言葉",
+    "isCustom": true,
+    "studentId": "0012"
+  },
+  {
+    "id": "card_midori_shugyou",
+    "word": "修行",
+    "reading": "しゅぎょう",
+    "meaning": {
+      "ja": "修行（技術や精神を磨く訓練）",
+      "zh_TW": "修行、修煉、學徒訓練",
+      "zh_CN": "修行、学徒训练",
+      "en": "ascetic training / apprentice training",
+      "ko": "수행 / 수련",
+      "zh_HK": "修煉、學徒訓練",
+      "fr": "entraînement rigoureux / apprentissage"
+    },
+    "example": {
+      "ja": "A: <ruby>一流<rt>いちりゅう</rt></ruby>の<ruby>寿司<rt>すし</rt></ruby><ruby>職人<rt>しょくにん</rt></ruby>になるために、<ruby>有名店<rt>ゆうめいてん</rt></ruby>で10<ruby>年間<rt>ねんかん</rt></ruby><ruby>修行<rt>しゅぎょう</rt></ruby>しました。<br/>B: 10<ruby>年<rt>ねん</rt></ruby>もの<ruby>厳<rt>きび</rt></ruby>しい<ruby>修行<rt>しゅぎょう</rt></ruby>を<ruby>乗り越え<rt>のりこえ</rt></ruby>たのは<ruby>素晴<rt>すば</rt></ruby>らしいですね！",
+      "zh_TW": "A: 為了成為一流的壽司師傅，他在名店修行了10年。<br/>B: 能熬過10年嚴格的學徒修行，真的很了不起呢！",
+      "zh_CN": "A: 为了成为一流的寿司师傅，他在名店修行了10年。<br/>B: 能熬过10年严格的学徒修行，真的很了不起呢！",
+      "en": "A: To become a top-tier sushi chef, he trained for 10 years at a famous restaurant.<br/>B: Overcoming 10 years of rigorous training is truly admirable!",
+      "ko": "A: 일류 초밥 장인이 되기 위해 유명 식당에서 10년간 수행했어요.<br/>B: 10년의 혹독한 수련을 견뎌내다니 대단하네요!",
+      "zh_HK": "A: 為咗做一流嘅壽司師傅，喺名店修行咗十年。<br/>B: 捱得過十年咁嚴格嘅學徒訓練，真係好犀利！",
+      "fr": "A: Pour devenir un chef sushi de premier ordre, il s'est formé 10 ans dans un grand restaurant.<br/>B: Traverser 10 ans d'apprentissage rigoureux est admirable !"
+    },
+    "category": "授業で習った言葉",
+    "isCustom": true,
+    "studentId": "0012"
+  },
+  {
+    "id": "card_midori_mukiau",
+    "word": "向き合う",
+    "reading": "むきあう",
+    "meaning": {
+      "ja": "向き合う（正面から対する・真剣に対処する）",
+      "zh_TW": "面對面、正視、認真面對",
+      "zh_CN": "面对、正视、认真对待",
+      "en": "to confront / to face honestly",
+      "ko": "마주하다 / 직면하다",
+      "zh_HK": "正視、認真面對",
+      "fr": "faire face / affronter"
+    },
+    "example": {
+      "ja": "A: つらい<ruby>現実<rt>げんじつ</rt></ruby>から<ruby>逃<rt>に</rt></ruby>げずに、しっかり<ruby>向<rt>む</rt></ruby>き<ruby>合<rt>あ</rt></ruby>う<ruby>勇気<rt>ゆうき</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>です。<br/>B: ええ、<ruby>問題<rt>もんだい</rt></ruby>から<ruby>目<rt>め</rt></ruby>を<ruby>背<rt>そむ</rt></ruby>けずに<ruby>一歩<rt>いっぽ</rt></ruby>ずつ<ruby>進<rt>すす</rt></ruby>みましょう。",
+      "zh_TW": "A: 不要逃避痛苦的現實，需要好好正視它的勇氣。<br/>B: 是啊，不逃避問題，一步一步往前邁進吧。",
+      "zh_CN": "A: 不要逃避痛苦的现实，需要好好正视它的勇气。<br/>B: 是啊，不逃避问题，一步一步往前迈进吧。",
+      "en": "A: We need the courage to honestly face harsh reality without running away.<br/>B: Yes, let's move forward step by step without turning away from problems.",
+      "ko": "A: 힘든 현실에서 도망치지 않고 정면으로 마주하는 용기가 필요해요.<br/>B: 맞아요, 문제에서 눈을 돌리지 말고 한 걸음씩 나아가요.",
+      "zh_HK": "A: 唔好逃避殘酷嘅現實，要有勇氣好好正視。<br/>B: 係呀，唔好逃避，一步一步行向前啦。",
+      "fr": "A: Il faut avoir le courage d'affronter la réalité sans fuir.<br/>B: Oui, avançons pas à pas sans fermer les yeux sur les difficultés."
+    },
+    "category": "授業で習った言葉",
+    "isCustom": true,
+    "studentId": "0012"
+  },
+  {
+    "id": "card_1791710688293_deirhe__祖父",
+    "word": "祖父",
+    "reading": "そふ",
+    "meaning": {
+      "ja": "祖父（おじいちゃん）",
+      "zh_TW": "祖父、爺爺",
+      "zh_CN": "祖父、爷爷",
+      "en": "grandfather",
+      "ko": "할아버지",
+      "zh_HK": "阿爺、爺爺",
+      "fr": "grand-père"
+    },
+    "example": {
+      "ja": "A: <ruby>祖父<rt>そふ</rt></ruby>は<ruby>毎朝<rt>まいあさ</rt></ruby><ruby>散歩<rt>さんぽ</rt></ruby>をして、とても<ruby>元気<rt>げんき</rt></ruby>です。<br/>B: いつまでも<ruby>健康<rt>けんこう</rt></ruby>でいてほしいですね。",
+      "zh_TW": "A: 爺爺每天早晨都去散步，身體非常硬朗。<br/>B: 真希望他能一直健健康康的呢。",
+      "zh_CN": "A: 爷爷每天早晨都去散步，身体非常硬朗。<br/>B: 真希望他能一直健健康康的呢。",
+      "en": "A: My grandfather takes a walk every morning and is very healthy.<br/>B: I hope he stays healthy for a long time.",
+      "ko": "A: 할아버지는 매일 아침 산책을 하셔서 아주 건강하십니다.<br/>B: 언제까지나 건강하게 계시면 좋겠네요.",
+      "zh_HK": "A: 爺爺每日朝早都去散步，身體非常精神。<br/>B: 真係想佢一直健健康康呀。",
+      "fr": "A: Mon grand-père se promène tous les matins et est très énergique.<br/>B: J'espère qu'il restera toujours en bonne santé."
+    },
+    "category": "授業で習った言葉",
+    "isCustom": true,
+    "studentId": "0010"
+  },
+  {
+    "id": "card_1791710688303_fh3t7j__小弟",
+    "word": "弟",
+    "reading": "おとうと",
+    "meaning": {
+      "ja": "弟",
+      "zh_TW": "弟弟",
+      "zh_CN": "弟弟",
+      "en": "younger brother",
+      "ko": "남동생",
+      "zh_HK": "細佬",
+      "fr": "petit frère"
+    },
+    "example": {
+      "ja": "A: <ruby>弟<rt>おとうと</rt></ruby>さんは<ruby>何歳<rt>なんさい</rt></ruby>ですか。<br/>B: <ruby>今年<rt>ことし</rt></ruby><ruby>高校生<rt>こうこうせい</rt></ruby>になりました。",
+      "zh_TW": "A: 弟弟幾歲了呢？<br/>B: 今年升上高中了。",
+      "zh_CN": "A: 弟弟几岁了呢？<br/>B: 今年升上高中了。",
+      "en": "A: How old is your younger brother?<br/>B: He became a high school student this year.",
+      "ko": "A: 남동생은 몇 살이에요?<br/>B: 올해 고등학생이 되었어요.",
+      "zh_HK": "A: 細佬幾多歲呀？<br/>B: 今年升咗高中喇。",
+      "fr": "A: Quel âge a ton petit frère ?<br/>B: Il est entré au lycée cette année."
+    },
+    "category": "授業で習った言葉",
+    "isCustom": true,
+    "studentId": "0010"
+  },
+  {
+    "id": "card_1791710688311_9zfvb5__上課",
+    "word": "授業",
+    "reading": "じゅぎょう",
+    "meaning": {
+      "ja": "授業",
+      "zh_TW": "上課、課堂",
+      "zh_CN": "上课、课堂",
+      "en": "class / lesson",
+      "ko": "수업",
+      "zh_HK": "上堂、課堂",
+      "fr": "cours / leçon"
+    },
+    "example": {
+      "ja": "A: <ruby>今日<rt>きょう</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>は<ruby>何時<rt>なんじ</rt></ruby>からですか。<br/>B: <ruby>午後<rt>ごご</rt></ruby>2<ruby>時<rt>じ</rt></ruby>から<ruby>始<rt>はじ</rt></ruby>まりますよ。",
+      "zh_TW": "A: 今天的課幾點開始？<br/>B: 下午兩點開始喔。",
+      "zh_CN": "A: 今天的课几点开始？<br/>B: 下午两点开始哦。",
+      "en": "A: What time does today's class start?<br/>B: It starts at 2:00 PM.",
+      "ko": "A: 오늘 수업은 몇 시부터예요?<br/>B: 오후 2시부터 시작해요.",
+      "zh_HK": "A: 今日堂課幾點開始呀？<br/>B: 下晝兩點開始呀。",
+      "fr": "A: À quelle heure commence le cours d'aujourd'hui ?<br/>B: Il commence à 14h."
+    },
+    "category": "授業で習った言葉",
+    "isCustom": true,
+    "studentId": "0010"
+  },
+  {
+    "id": "card_1791710688319_zs3yra__查某囝",
+    "word": "娘",
+    "reading": "むすめ",
+    "meaning": {
+      "ja": "娘",
+      "zh_TW": "女兒",
+      "zh_CN": "女儿",
+      "en": "daughter",
+      "ko": "딸",
+      "zh_HK": "女、女兒",
+      "fr": "fille (la sienne)"
+    },
+    "example": {
+      "ja": "A: <ruby>娘<rt>むすめ</rt></ruby>さんはおいくつですか。<br/>B: <ruby>今年<rt>ことし</rt></ruby>7<ruby>歳<rt>さい</rt></ruby>で、とても<ruby>元気<rt>げんき</rt></ruby>です。",
+      "zh_TW": "A: 令媛幾歲了呢？<br/>B: 今年7歲，非常活潑。",
+      "zh_CN": "A: 您女儿几岁了呢？<br/>B: 今年7岁，非常活泼。",
+      "en": "A: How old is your daughter?<br/>B: She is 7 years old this year and very lively.",
+      "ko": "A: 따님은 몇 살인가요?<br/>B: 올해 7살인데 아주 활발해요.",
+      "zh_HK": "A: 你個女幾多歲呀？<br/>B: 今年7歲，好生猛。",
+      "fr": "A: Quel âge a votre fille ?<br/>B: Elle a 7 ans cette année et est très vive."
+    },
+    "category": "授業で習った言葉",
+    "isCustom": true,
+    "studentId": "0010"
+  },
+  {
+    "id": "card_1791710688325_7evzn9__表兄弟",
+    "word": "いとこ",
+    "reading": "いとこ",
+    "meaning": {
+      "ja": "いとこ",
+      "zh_TW": "堂表兄弟姊妹",
+      "zh_CN": "堂表兄弟姐妹",
+      "en": "cousin",
+      "ko": "사촌",
+      "zh_HK": "表兄弟姊妹",
+      "fr": "cousin / cousine"
+    },
+    "example": {
+      "ja": "A: <ruby>週末<rt>しゅうまつ</rt></ruby>はいとこの<ruby>家<rt>いえ</rt></ruby>へ<ruby>遊<rt>あそ</rt></ruby>びに<ruby>行<rt>い</rt></ruby>きました。<br/>B: <ruby>久<rt>ひさ</rt></ruby>しぶりに<ruby>会<rt>あ</rt></ruby>えて<ruby>楽<rt>たの</rt></ruby>しかったですね！",
+      "zh_TW": "A: 週末我去了表親家玩。<br/>B: 久別重逢一定很開心吧！",
+      "zh_CN": "A: 周末我去了堂表亲家玩。<br/>B: 久别重逢一定很开心吧！",
+      "en": "A: I went to play at my cousin's house over the weekend.<br/>B: It must have been fun catching up after so long!",
+      "ko": "A: 주말에 사촌 집에 놀러 갔어요.<br/>B: 오랜만에 만나서 즐거웠겠네요!",
+      "zh_HK": "A: 週末我去咗表親屋企玩。<br/>B: 好耐冇見一定好開心啦！",
+      "fr": "A: Ce week-end, je suis allé chez mon cousin.<br/>B: C'était chouette de se revoir après si longtemps !"
+    },
+    "category": "授業で習った言葉",
+    "isCustom": true,
+    "studentId": "0010"
+  },
+  {
+    "id": "card_1791710688336_q6wafx__毋是",
+    "word": "違います",
+    "reading": "ちがいます",
+    "meaning": {
+      "ja": "違います",
+      "zh_TW": "不是、不對",
+      "zh_CN": "不是、不对",
+      "en": "No, that's wrong / incorrect",
+      "ko": "아닙니다 / 틀립니다",
+      "zh_HK": "唔係、唔啱",
+      "fr": "Ce n'est pas ça / C'est faux"
+    },
+    "example": {
+      "ja": "A: あの<ruby>人<rt>ひと</rt></ruby>は<ruby>田中<rt>たなか</rt></ruby>さんですか。<br/>B: いいえ、<ruby>違<rt>ちが</rt></ruby>います。<ruby>佐藤<rt>さとう</rt></ruby>さんですよ。",
+      "zh_TW": "A: 那個人是田中先生嗎？<br/>B: 不，不是喔。那位是佐藤先生。",
+      "zh_CN": "A: 那个人是田中先生吗？<br/>B: 不，不是哦。那位是佐藤先生。",
+      "en": "A: Is that person Mr. Tanaka?<br/>B: No, that's not right. That is Mr. Sato.",
+      "ko": "A: 저 사람은 다나카 씨인가요?<br/>B: 아니요, 아닙니다. 사토 씨예요.",
+      "zh_HK": "A: 嗰個人係咪田中先生呀？<br/>B: 唔係，嗰個係佐藤先生呀。",
+      "fr": "A: Cette personne est M. Tanaka ?<br/>B: Non, ce n'est pas lui. C'est M. Sato."
+    },
+    "category": "授業で習った言葉",
+    "isCustom": true,
+    "studentId": "0010"
+  },
+  {
+    "id": "card_1791710688346_73s76l__毋是按呢",
+    "word": "そうじゃありません",
+    "reading": "そうじゃありません",
+    "meaning": {
+      "ja": "そうじゃありません",
+      "zh_TW": "不是那樣的",
+      "zh_CN": "不是那样的",
+      "en": "That is not so / Not like that",
+      "ko": "그렇지 않습니다",
+      "zh_HK": "唔係咁㗎",
+      "fr": "Ce n'est pas comme ça"
+    },
+    "example": {
+      "ja": "A: <ruby>怒<rt>おこ</rt></ruby>っているんですか。<br/>B: いいえ、そうじゃありませんよ。<ruby>少<rt>すこ</rt></ruby>し<ruby>疲<rt>つか</rt></ruby>れているだけです。",
+      "zh_TW": "A: 你在生氣嗎？<br/>B: 不，不是那樣的。我只是有點累而已。",
+      "zh_CN": "A: 你在生气吗？<br/>B: 不，不是那样的。我只是有点累而已。",
+      "en": "A: Are you angry?<br/>B: No, it's not like that. I'm just a little tired.",
+      "ko": "A: 화나셨나요?<br/>B: 아니요, 그렇지 않아요. 조금 피곤할 뿐이에요.",
+      "zh_HK": "A: 你係咪嬲緊呀？<br/>B: 唔係，唔係咁㗎。我只係有啲攰啫。",
+      "fr": "A: Tu es en colère ?<br/>B: Non, pas du tout. Je suis juste un peu fatigué."
+    },
+    "category": "授業で習った言葉",
+    "isCustom": true,
+    "studentId": "0010"
+  },
+  {
+    "id": "card_1791710688353_f3bg8v__國小學生",
+    "word": "小学生",
+    "reading": "しょうがくせい",
+    "meaning": {
+      "ja": "小学生",
+      "zh_TW": "國小生、小學生",
+      "zh_CN": "小学生",
+      "en": "elementary school student",
+      "ko": "초등학생",
+      "zh_HK": "小學生",
+      "fr": "élève d'école primaire"
+    },
+    "example": {
+      "ja": "A: お<ruby>子<rt>こ</rt></ruby>さんは<ruby>小学生<rt>しょうがくせい</rt></ruby>ですか。<br/>B: はい、<ruby>今年<rt>ことし</rt></ruby><ruby>小学校<rt>しょうがっこう</rt></ruby>3<ruby>年生<rt>ねんせい</rt></ruby>です。",
+      "zh_TW": "A: 您的孩子是小學生嗎？<br/>B: 是的，今年讀小學三年級。",
+      "zh_CN": "A: 您的孩子是小学生吗？<br/>B: 是的，今年读小学三年级。",
+      "en": "A: Is your child an elementary school student?<br/>B: Yes, in third grade this year.",
+      "ko": "A: 아이는 초등학생인가요?<br/>B: 네, 올해 초등학교 3학년이에요.",
+      "zh_HK": "A: 你小朋友讀小學㗎？<br/>B: 係呀，今年讀小學三年級。",
+      "fr": "A: Votre enfant est à l'école primaire ?<br/>B: Oui, il est en troisième année."
+    },
+    "category": "授業で習った言葉",
+    "isCustom": true,
+    "studentId": "0010"
+  },
+  {
+    "id": "card_1791710688364_qe1b03__國中學生",
+    "word": "中学生",
+    "reading": "ちゅうがくせい",
+    "meaning": {
+      "ja": "中学生",
+      "zh_TW": "國中生",
+      "zh_CN": "初中生",
+      "en": "junior high school student",
+      "ko": "중학생",
+      "zh_HK": "初中生",
+      "fr": "collégien"
+    },
+    "example": {
+      "ja": "A: <ruby>弟<rt>おとうと</rt></ruby>は<ruby>来年<rt>らいねん</rt></ruby>から<ruby>中学生<rt>ちゅうがくせい</rt></ruby>になります。<br/>B: もう<ruby>中学生<rt>ちゅうがくせい</rt></ruby>ですか、<ruby>大<rt>おお</rt></ruby>きくなりましたね！",
+      "zh_TW": "A: 我弟弟明年就要升國中了。<br/>B: 已經是國中生了呀，長得真快！",
+      "zh_CN": "A: 我弟弟明年就要升初中了。<br/>B: 已经是初中生了呀，长得真快！",
+      "en": "A: My brother will become a junior high student next year.<br/>B: Junior high already? He has grown so much!",
+      "ko": "A: 남동생은 내년부터 중학생이 돼요.<br/>B: 벌써 중학생인가요, 많이 컸네요!",
+      "zh_HK": "A: 細佬出年升中學喇。<br/>B: 已經升中喇？大得真係快！",
+      "fr": "A: Mon frère entrera au collège l'année prochaine.<br/>B: Déjà au collège ? Il a tellement grandi !"
+    },
+    "category": "授業で習った言葉",
+    "isCustom": true,
+    "studentId": "0010"
+  },
+  {
+    "id": "card_1791710688376_iy5cb6__高中學生",
+    "word": "高校生",
+    "reading": "こうこうせい",
+    "meaning": {
+      "ja": "高校生",
+      "zh_TW": "高中生",
+      "zh_CN": "高中生",
+      "en": "high school student",
+      "ko": "고등학생",
+      "zh_HK": "高中生",
+      "fr": "lycéen"
+    },
+    "example": {
+      "ja": "A: <ruby>妹<rt>いもうと</rt></ruby>は<ruby>高校生<rt>こうこうせい</rt></ruby>で、<ruby>毎朝<rt>まいあさ</rt></ruby><ruby>電車<rt>でんしゃ</rt></ruby>で<ruby>通学<rt>つうがく</rt></ruby>しています。<br/>B: <ruby>勉強<rt>べんきょう</rt></ruby>も<ruby>部活<rt>ぶかつ</rt></ruby>も<ruby>頑張<rt>がんば</rt></ruby>っているんですね。",
+      "zh_TW": "A: 妹妹是高中生，每天早上搭電車上學。<br/>B: 課業和社團活動都很努力呢。",
+      "zh_CN": "A: 妹妹是高中生，每天早上乘电车上学。<br/>B: 课业和社团活动都很努力呢。",
+      "en": "A: My sister is a high school student and commutes by train every morning.<br/>B: She must be working hard in both studies and clubs.",
+      "ko": "A: 여동생은 고등학생이라 매일 아침 전철로 통학해요.<br/>B: 공부도 동아리 활동도 열심히 하고 있네요.",
+      "zh_HK": "A: 妹頭係高中生，每日朝早搭火車返學。<br/>B: 讀書同課外活動都好努力喎。",
+      "fr": "A: Ma sœur est lycéenne et prend le train tous les matins.<br/>B: Elle travaille dur pour ses études et ses activités."
+    },
+    "category": "授業で習った言葉",
+    "isCustom": true,
+    "studentId": "0010"
+  },
+  {
+    "id": "card_1791710688382_9oq0pi__大學生",
+    "word": "大学生",
+    "reading": "だいがくせい",
+    "meaning": {
+      "ja": "大学生",
+      "zh_TW": "大學生",
+      "zh_CN": "大学生",
+      "en": "college student / university student",
+      "ko": "대학생",
+      "zh_HK": "大學生",
+      "fr": "étudiant universitaire"
+    },
+    "example": {
+      "ja": "A: <ruby>兄<rt>あに</rt></ruby>は<ruby>今<rt>いま</rt></ruby><ruby>大学生<rt>だいがくせい</rt></ruby>で、<ruby>一人暮<rt>ひとりぐ</rt></ruby>らしをしています。<br/>B: <ruby>大学<rt>だいがく</rt></ruby>でどんなことを<ruby>学<rt>まな</rt></ruby>んでいるんですか。",
+      "zh_TW": "A: 哥哥現在是大學生，正在一個人住。<br/>B: 他在大學主修什麼呢？",
+      "zh_CN": "A: 哥哥现在是大学生，一个人在外面住。<br/>B: 他在大学学什么专业呢？",
+      "en": "A: My older brother is currently a college student living alone.<br/>B: What is he studying at university?",
+      "ko": "A: 형은 지금 대학생이고 자취를 하고 있어요.<br/>B: 대학교에서 어떤 것을 공부하고 있나요?",
+      "zh_HK": "A: 呀哥依家係大學生，自己一個人住。<br/>B: 佢喺大學讀緊咩科呀？",
+      "fr": "A: Mon grand frère est étudiant et vit seul.<br/>B: Qu'étudie-t-il à l'université ?"
+    },
+    "category": "授業で習った言葉",
+    "isCustom": true,
+    "studentId": "0010"
+  },
+  {
+    "id": "card_1791710688402_ry1bj3__請問你是佗一位？",
+    "word": "どちら様ですか",
+    "reading": "どちらさまですか",
+    "meaning": {
+      "ja": "どちら様ですか（失礼ですが、お名前を伺ってもよろしいですか）",
+      "zh_TW": "請問您是哪位？",
+      "zh_CN": "请问您是哪位？",
+      "en": "May I ask who is calling/speaking?",
+      "ko": "어느 분이신가요? / 누구십니까?",
+      "zh_HK": "請問邊位呀？",
+      "fr": "Puis-je savoir qui est à l'appareil ?"
+    },
+    "example": {
+      "ja": "A: お<ruby>電話<rt>でんわ</rt></ruby>ありがとうございます、ハク<ruby>日本語<rt>にほんご</rt></ruby><ruby>教室<rt>きょうしつ</rt></ruby>です。<br/>B: <ruby>失礼<rt>しつれい</rt></ruby>ですが、どちら<ruby>様<rt>さま</rt></ruby>でしょうか。",
+      "zh_TW": "A: 謝謝您的來電，這裡是哈克日語教室。<br/>B: 請問您是哪位呢？",
+      "zh_CN": "A: 感谢您的来电，这里是哈克日语教室。<br/>B: 请问您是哪位呢？",
+      "en": "A: Thank you for calling Haku Japanese Class.<br/>B: May I ask who is calling, please?",
+      "ko": "A: 전화 감사합니다, 하쿠 일본어 교실입니다.<br/>B: 실례지만 어느 분이신가요?",
+      "zh_HK": "A: 多謝你打嚟，呢度係哈克日語教室。<br/>B: 請問邊位呀？",
+      "fr": "A: Merci d'avoir appelé le cours de japonais Haku.<br/>B: Puis-je vous demander à qui j'ai l'honneur ?"
+    },
+    "category": "授業で習った言葉",
+    "isCustom": true,
+    "studentId": "0010"
+  },
+  {
+    "id": "card_1791710688408_d265ew__教室",
+    "word": "教室",
+    "reading": "きょうしつ",
+    "meaning": {
+      "ja": "教室",
+      "zh_TW": "教室",
+      "zh_CN": "教室",
+      "en": "classroom",
+      "ko": "교실",
+      "zh_HK": "課室、教室",
+      "fr": "salle de classe"
+    },
+    "example": {
+      "ja": "A: <ruby>次<rt>つぎ</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>はどの<ruby>教室<rt>きょうしつ</rt></ruby>ですか。<br/>B: 3<ruby>階<rt>かい</rt></ruby>の201<ruby>教室<rt>きょうしつ</rt></ruby>ですよ。",
+      "zh_TW": "A: 下一堂課在哪間教室呢？<br/>B: 在3樓的201教室喔。",
+      "zh_CN": "A: 下一节课在哪个教室呢？<br/>B: 在3楼的201教室哦。",
+      "en": "A: Which classroom is the next lesson in?<br/>B: It's in classroom 201 on the 3rd floor.",
+      "ko": "A: 다음 수업은 어느 교실인가요?<br/>B: 3층 201호 교실이에요.",
+      "zh_HK": "A: 下一堂喺邊間課室上呀？<br/>B: 喺3樓嘅201課室呀。",
+      "fr": "A: Dans quelle salle a lieu le prochain cours ?<br/>B: C'est en salle 201 au 3e étage."
+    },
+    "category": "授業で習った言葉",
+    "isCustom": true,
+    "studentId": "0010"
+  },
+  {
+    "id": "card_1791710688415_he8qrr__辭典",
+    "word": "辞書",
+    "reading": "じしょ",
+    "meaning": {
+      "ja": "辞書",
+      "zh_TW": "字典、辭典",
+      "zh_CN": "词典、字典",
+      "en": "dictionary",
+      "ko": "사전",
+      "zh_HK": "字典、辭典",
+      "fr": "dictionnaire"
+    },
+    "example": {
+      "ja": "A: わからない<ruby>言葉<rt>ことば</rt></ruby>があったらどうしますか。<br/>B: スマホの<ruby>辞書<rt>じしょ</rt></ruby>アプリで<ruby>調<rt>しら</rt></ruby>べています。",
+      "zh_TW": "A: 遇到不懂的單字該怎麼辦？<br/>B: 我都用手機上的辭典App查。",
+      "zh_CN": "A: 遇到不懂的词汇该怎么办？<br/>B: 我都用手机上的词典App查。",
+      "en": "A: What do you do when there's a word you don't know?<br/>B: I look it up on a smartphone dictionary app.",
+      "ko": "A: 모르는 단어가 나오면 어떻게 하나요?<br/>B: 스마트폰 사전 앱으로 찾아요.",
+      "zh_HK": "A: 唔識嘅字你會點做呀？<br/>B: 我會用手機字典App查。",
+      "fr": "A: Que fais-tu quand tu ne connais pas un mot ?<br/>B: Je le cherche sur une appli de dictionnaire."
+    },
+    "category": "授業で習った言葉",
+    "isCustom": true,
+    "studentId": "0010"
+  },
+  {
+    "id": "card_1791710688423_uigyv2__拊仔",
+    "word": "消しゴム",
+    "reading": "けしごむ",
+    "meaning": {
+      "ja": "消しゴム",
+      "zh_TW": "橡皮擦",
+      "zh_CN": "橡皮擦",
+      "en": "eraser",
+      "ko": "지우개",
+      "zh_HK": "擦膠",
+      "fr": "gomme"
+    },
+    "example": {
+      "ja": "A: すみません、<ruby>消<rt>け</rt></ruby>しゴムを<ruby>忘<rt>わす</rt></ruby>れてしまいました。<br/>B: <ruby>私<rt>わたし</rt></ruby>のを<ruby>使<rt>つか</rt></ruby>ってもいいですよ。",
+      "zh_TW": "A: 不好意思，我忘了帶橡皮擦。<br/>B: 可以借你用我的喔。",
+      "zh_CN": "A: 不好意思，我忘了带橡皮擦。<br/>B: 可以借你用我的哦。",
+      "en": "A: Excuse me, I forgot my eraser.<br/>B: You can borrow mine!",
+      "ko": "A: 죄송해요, 지우개를 깜빡했어요.<br/>B: 제 것을 쓰셔도 돼요.",
+      "zh_HK": "A: 唔好意思，我唔記得帶擦膠添。<br/>B: 你可以用我嗰嚿㗎。",
+      "fr": "A: Excusez-moi, j'ai oublié ma gomme.<br/>B: Tu peux utiliser la mienne !"
+    },
+    "category": "授業で習った言葉",
+    "isCustom": true,
+    "studentId": "0010"
+  },
+  {
+    "id": "card_1791710688436_hob5io__家己煮",
+    "word": "自炊",
+    "reading": "じすい",
+    "meaning": {
+      "ja": "自炊（自分で料理を作ること）",
+      "zh_TW": "自己煮、自炊",
+      "zh_CN": "自己做饭、自炊",
+      "en": "cooking for oneself",
+      "ko": "자취 요리 / 직접 요리하기",
+      "zh_HK": "自己煮飯",
+      "fr": "cuisiner soi-même"
+    },
+    "example": {
+      "ja": "A: <ruby>普段<rt>ふだん</rt></ruby>は<ruby>自炊<rt>じすい</rt></ruby>をしていますか。<br/>B: はい、<ruby>健康<rt>けんこう</rt></ruby>と<ruby>節約<rt>せつやく</rt></ruby>のために<ruby>家<rt>いえ</rt></ruby>で<ruby>作<rt>つく</rt></ruby>っています。",
+      "zh_TW": "A: 平常你會自己煮飯嗎？<br/>B: 會的，為了健康和省錢都在家自己煮。",
+      "zh_CN": "A: 平常你会自己做饭吗？<br/>B: 会的，为了健康和省钱都在家做饭。",
+      "en": "A: Do you usually cook for yourself?<br/>B: Yes, I cook at home for health and to save money.",
+      "ko": "A: 평소에 직접 요리를 해 드시나요?<br/>B: 네, 건강과 절약을 위해 집에서 만들어 먹어요.",
+      "zh_HK": "A: 平時你會唔會自己煮飯食㗎？<br/>B: 會呀，為咗健康同慳錢多數自己煮。",
+      "fr": "A: Cuisines-tu toi-même d'habitude ?<br/>B: Oui, pour la santé et pour économiser."
+    },
+    "category": "授業で習った言葉",
+    "isCustom": true,
+    "studentId": "0010"
+  },
+  {
+    "id": "card_1791710688454_nx4xci__趁錢",
+    "word": "稼ぐ",
+    "reading": "かせぐ",
+    "meaning": {
+      "ja": "稼ぐ（お金を得る）",
+      "zh_TW": "賺錢",
+      "zh_CN": "赚钱",
+      "en": "to earn (money)",
+      "ko": "벌다 (돈을 벌다)",
+      "zh_HK": "賺錢、搵錢",
+      "fr": "gagner (de l'argent)"
+    },
+    "example": {
+      "ja": "A: アルバイトでお<ruby>金<rt>かね</rt></ruby>を<ruby>稼<rt>かせ</rt></ruby>いで、<ruby>日本<rt>にほん</rt></ruby><ruby>旅行<rt>りょこう</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きたいです。<br/>B: <ruby>素晴<rt>すば</rt></ruby>らしいですね！<ruby>応援<rt>おうえん</rt></ruby>しています。",
+      "zh_TW": "A: 我想靠打工賺錢去日本旅行。<br/>B: 太棒了！我支持你。",
+      "zh_CN": "A: 我想靠兼职打工赚钱去日本旅行。<br/>B: 太棒了！我支持你。",
+      "en": "A: I want to earn money from a part-time job to travel to Japan.<br/>B: That's wonderful! I'm cheering for you.",
+      "ko": "A: 아르바이트로 돈을 벌어서 일본 여행을 가고 싶어요.<br/>B: 멋지네요! 응원할게요.",
+      "zh_HK": "A: 我想做兼職搵錢去日本旅行呀。<br/>B: 好正喎！撐你！",
+      "fr": "A: Je veux gagner de l'argent avec un petit boulot pour voyager au Japon.<br/>B: C'est formidable ! Je t'encourage."
+    },
+    "category": "授業で習った言葉",
+    "isCustom": true,
+    "studentId": "0010"
+  },
+  {
+    "id": "card_1791710688468_79djqd__銀行",
+    "word": "銀行",
+    "reading": "ぎんこう",
+    "meaning": {
+      "ja": "銀行",
+      "zh_TW": "銀行",
+      "zh_CN": "银行",
+      "en": "bank",
+      "ko": "은행",
+      "zh_HK": "銀行",
+      "fr": "banque"
+    },
+    "example": {
+      "ja": "A: これから<ruby>駅前<rt>えきまえ</rt></ruby>の<ruby>銀行<rt>ぎんこう</rt></ruby>へ<ruby>行<rt>い</rt></ruby>ってきます。<br/>B: ついでにお<ruby>金<rt>かね</rt></ruby>をおろしてきてもらえますか。",
+      "zh_TW": "A: 我現在要去站前的銀行一趟。<br/>B: 能順便幫我領點錢嗎？",
+      "zh_CN": "A: 我现在要去站前的银行一趟。<br/>B: 能顺便帮我取点钱吗？",
+      "en": "A: I'm going to the bank in front of the station now.<br/>B: Could you withdraw some cash for me while you're there?",
+      "ko": "A: 지금부터 역 앞 은행에 다녀올게요.<br/>B: 가는 김에 돈 좀 찾아다 줄 수 있어요?",
+      "zh_HK": "A: 我依家去站前嗰間銀行一趟。<br/>B: 可唔可以順便幫我撳啲錢呀？",
+      "fr": "A: Je vais à la banque devant la gare.<br/>B: Peux-tu me retirer un peu d'argent en passant ?"
+    },
+    "category": "授業で習った言葉",
+    "isCustom": true,
+    "studentId": "0010"
+  },
+  {
+    "id": "card_1791710688474_g6755p__事務所",
+    "word": "事務所",
+    "reading": "じむしょ",
+    "meaning": {
+      "ja": "事務所（オフィス）",
+      "zh_TW": "辦公室、事務所",
+      "zh_CN": "办公室、事务所",
+      "en": "office",
+      "ko": "사무소 / 사무실",
+      "zh_HK": "寫字樓、辦公室",
+      "fr": "bureau / cabinet"
+    },
+    "example": {
+      "ja": "A: <ruby>提出<rt>ていしゅつ</rt></ruby><ruby>書類<rt>しょるい</rt></ruby>はどちらへ<ruby>持<rt>も</rt></ruby>って<ruby>行<rt>い</rt></ruby>けばいいですか。<br/>B: 1<ruby>階<rt>かい</rt></ruby>の<ruby>事務所<rt>じむしょ</rt></ruby>へ<ruby>提出<rt>ていしゅつ</rt></ruby>してください。",
+      "zh_TW": "A: 要繳交的文件該送到哪裡呢？<br/>B: 請交到1樓的辦公室。",
+      "zh_CN": "A: 要提交的文件该交到哪里呢？<br/>B: 请交到1楼的办公室。",
+      "en": "A: Where should I take the documents to submit?<br/>B: Please submit them to the office on the 1st floor.",
+      "ko": "A: 제출 서류는 어디로 가져가면 되나요?<br/>B: 1층 사무실에 제출해 주세요.",
+      "zh_HK": "A: 份文件要交去邊度呀？<br/>B: 請交去1樓辦公室。",
+      "fr": "A: Où dois-je apporter les documents à déposer ?<br/>B: Déposez-les au bureau du rez-de-chaussée."
+    },
+    "category": "授業で習った言葉",
+    "isCustom": true,
+    "studentId": "0010"
+  },
+  {
+    "id": "card_1791710688480_rwo43z__桌仔",
+    "word": "机",
+    "reading": "つくえ",
+    "meaning": {
+      "ja": "机",
+      "zh_TW": "桌子、書桌",
+      "zh_CN": "桌子、书桌",
+      "en": "desk",
+      "ko": "책상",
+      "zh_HK": "書枱、枱",
+      "fr": "bureau (meuble)"
+    },
+    "example": {
+      "ja": "A: テキストはどこに<ruby>置<rt>お</rt></ruby>きましたか。<br/>B: <ruby>机<rt>つくえ</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>に<ruby>置<rt>お</rt></ruby>いてありますよ。",
+      "zh_TW": "A: 課本放在哪裡了？<br/>B: 就放在桌上喔。",
+      "zh_CN": "A: 课本放在哪里了？<br/>B: 就放在桌子上哦。",
+      "en": "A: Where did you put the textbook?<br/>B: It's on top of the desk.",
+      "ko": "A: 교재는 어디에 두었나요?<br/>B: 책상 위에 올려져 있어요.",
+      "zh_HK": "A: 本書擺咗喺邊呀？<br/>B: 擺咗喺書枱上面呀。",
+      "fr": "A: Où as-tu mis le manuel ?<br/>B: Il est posé sur le bureau."
+    },
+    "category": "授業で習った言葉",
+    "isCustom": true,
+    "studentId": "0010"
+  },
+  {
+    "id": "card_1791710688494_kh4lzt__會議室",
+    "word": "会議室",
+    "reading": "かいぎしつ",
+    "meaning": {
+      "ja": "会議室",
+      "zh_TW": "會議室",
+      "zh_CN": "会议室",
+      "en": "meeting room / conference room",
+      "ko": "회의실",
+      "zh_HK": "會議室",
+      "fr": "salle de réunion"
+    },
+    "example": {
+      "ja": "A: <ruby>午後<rt>ごご</rt></ruby>のミーティングはどこで<ruby>行<rt>おこな</rt></ruby>いますか。<br/>B: 2<ruby>階<rt>かい</rt></ruby>の<ruby>会議室<rt>かいぎしつ</rt></ruby>Aに<ruby>集<rt>あつ</rt></ruby>まってください。",
+      "zh_TW": "A: 下午的會議在哪裡開呢？<br/>B: 請大家到2樓的A會議室集合。",
+      "zh_CN": "A: 下午的会议在哪里开呢？<br/>B: 请大家到2楼的A会议室集合。",
+      "en": "A: Where will the afternoon meeting be held?<br/>B: Please gather in Conference Room A on the 2nd floor.",
+      "ko": "A: 오후 미팅은 어디서 하나요?<br/>B: 2층 회의실 A로 모여 주세요.",
+      "zh_HK": "A: 下晝個會喺邊度開呀？<br/>B: 請去2樓A會議室集合。",
+      "fr": "A: Où se tiendra la réunion de l'après-midi ?<br/>B: Rendez-vous en salle de réunion A au 2e étage."
+    },
+    "category": "授業で習った言葉",
+    "isCustom": true,
+    "studentId": "0010"
+  },
+  {
+    "id": "card_1791710688516_ik2gk3__有飼",
+    "word": "飼っています",
+    "reading": "かっています",
+    "meaning": {
+      "ja": "飼っています（ペットを飼育している）",
+      "zh_TW": "有養（寵物）",
+      "zh_CN": "养着（宠物）",
+      "en": "keeping / raising (a pet)",
+      "ko": "기르고 있습니다 / 키우고 있습니다",
+      "zh_HK": "養緊（寵物）",
+      "fr": "élever / avoir (un animal de compagnie)"
+    },
+    "example": {
+      "ja": "A: ペットは<ruby>何<rt>なに</rt></ruby>か<ruby>飼<rt>か</rt></ruby>っていますか。<br/>B: はい、かわいい<ruby>猫<rt>ねこ</rt></ruby>を2<ruby>匹<rt>ひき</rt></ruby><ruby>飼<rt>か</rt></ruby>っていますよ。",
+      "zh_TW": "A: 你有養什麼寵物嗎？<br/>B: 有的，我養了兩隻可愛的貓咪喔。",
+      "zh_CN": "A: 你有养什么宠物吗？<br/>B: 有的，我养了两只可爱的猫咪哦。",
+      "en": "A: Do you have any pets?<br/>B: Yes, I have two cute cats.",
+      "ko": "A: 반려동물 키우고 계신가요?<br/>B: 네, 귀여운 고양이 두 마리를 키우고 있어요.",
+      "zh_HK": "A: 你有冇養寵物呀？<br/>B: 有呀，我養咗兩隻好得意嘅貓貓。",
+      "fr": "A: Avez-vous des animaux de compagnie ?<br/>B: Oui, j'ai deux chats adorables."
+    },
+    "category": "授業で習った言葉",
+    "isCustom": true,
+    "studentId": "0010"
+  },
+  {
+    "id": "card_1791710688526_e0wuwh__感情好",
+    "word": "仲が良い",
+    "reading": "なかがいい",
+    "meaning": {
+      "ja": "仲が良い",
+      "zh_TW": "感情好、關係融洽",
+      "zh_CN": "关系好、感情好",
+      "en": "on good terms / close with",
+      "ko": "사이가 좋다",
+      "zh_HK": "好老友、感情好",
+      "fr": "bien s'entendre / être proches"
+    },
+    "example": {
+      "ja": "A: あの2<ruby>人<rt>ふたり</rt></ruby>はいつも<ruby>一緒<rt>いっしょ</rt></ruby>ですね。<br/>B: ええ、<ruby>昔<rt>むかし</rt></ruby>からとても<ruby>仲<rt>なか</rt></ruby>が<ruby>良<rt>よ</rt></ruby>い<ruby>親友<rt>しんゆう</rt></ruby>なんです。",
+      "zh_TW": "A: 那兩個人總是在一起呢。<br/>B: 是啊，他們從小就是感情非常好的摯友。",
+      "zh_CN": "A: 那两个人总是在一起呢。<br/>B: 是啊，他们从小就是感情非常好的挚友。",
+      "en": "A: Those two are always together, aren't they?<br/>B: Yes, they've been very close best friends for a long time.",
+      "ko": "A: 저 두 사람은 언제나 함께 있네요.<br/>B: 네, 예전부터 사이가 아주 좋은 절친이에요.",
+      "zh_HK": "A: 嗰兩條友成日黐埋一齊嘅。<br/>B: 係呀，佢哋由細到大都係好老友嘅知己嚟㗎。",
+      "fr": "A: Ces deux-là sont toujours ensemble, n'est-ce pas ?<br/>B: Oui, ce sont de très bons amis de longue date."
+    },
+    "category": "授業で習った言葉",
+    "isCustom": true,
+    "studentId": "0010"
+  },
+  {
+    "id": "card_1791710688541_0y0x7v__無好",
+    "word": "よくない",
+    "reading": "よくない",
+    "meaning": {
+      "ja": "よくない（良くない）",
+      "zh_TW": "不好、不太好",
+      "zh_CN": "不好、不妥",
+      "en": "not good",
+      "ko": "좋지 않다",
+      "zh_HK": "唔好",
+      "fr": "pas bien / mauvais"
+    },
+    "example": {
+      "ja": "A: <ruby>夜遅<rt>よるおそ</rt></ruby>くまでスマホを<ruby>見<rt>み</rt></ruby>るのはよくないですよ。<br/>B: そうですね、<ruby>今日<rt>きょう</rt></ruby>からは<ruby>早<rt>はや</rt></ruby>く<ruby>寝<rt>ね</rt></ruby>ます。",
+      "zh_TW": "A: 看手機看到深夜對身體不好喔。<br/>B: 說得也是，今天起我會早點睡。",
+      "zh_CN": "A: 玩手机玩到深夜对身体不好哦。<br/>B: 说的也是，今天起我会早点睡。",
+      "en": "A: Looking at your smartphone late into the night is not good for you.<br/>B: You're right, I'll go to sleep early starting tonight.",
+      "ko": "A: 밤늦게까지 스마트폰을 보는 건 좋지 않아요.<br/>B: 맞아요, 오늘부터는 일찍 잘게요.",
+      "zh_HK": "A: 睇手機睇到咁夜對身體唔好㗎。<br/>B: 係呀，今晚開始我早啲瞓喇。",
+      "fr": "A: Regarder son smartphone tard le soir n'est pas bon pour la santé.<br/>B: C'est vrai, je vais me coucher tôt dès ce soir."
+    },
+    "category": "授業で習った言葉",
+    "isCustom": true,
+    "studentId": "0010"
+  },
+  {
+    "id": "card_1791710688558_cwqljh__大人",
+    "word": "大人",
+    "reading": "おとな",
+    "meaning": {
+      "ja": "大人（成人）",
+      "zh_TW": "大人、成人",
+      "zh_CN": "大人、成年人",
+      "en": "adult",
+      "ko": "어른 / 성인",
+      "zh_HK": "大人",
+      "fr": "adulte"
+    },
+    "example": {
+      "ja": "A: <ruby>日本<rt>にほん</rt></ruby>では<ruby>何歳<rt>なんさい</rt></ruby>から<ruby>大人<rt>おとな</rt></ruby>になりますか。<br/>B: <ruby>法律<rt>ほうりつ</rt></ruby><ruby>上<rt>じょう</rt></ruby>は18<ruby>歳<rt>さい</rt></ruby>から<ruby>成人<rt>せいじん</rt></ruby>ですよ。",
+      "zh_TW": "A: 在日本幾歲算成年大人呢？<br/>B: 法律上滿18歲就是成人了喔。",
+      "zh_CN": "A: 在日本几岁算成年大人呢？<br/>B: 法律上满18岁就是成人了哦。",
+      "en": "A: At what age does someone become an adult in Japan?<br/>B: Legally, one becomes an adult at age 18.",
+      "ko": "A: 일본에서는 몇 살부터 어른이 되나요?<br/>B: 법률상으로는 18세부터 성인이에요.",
+      "zh_HK": "A: 喺日本幾多歲先算大人呀？<br/>B: 法律上18歲就係成年人喇。",
+      "fr": "A: À quel âge devient-on adulte au Japon ?<br/>B: Légalement, la majorité est à 18 ans."
+    },
+    "category": "授業で習った言葉",
+    "isCustom": true,
+    "studentId": "0010"
+  },
+  {
+    "id": "card_1791710688572_8rnism__揀食",
+    "word": "偏食",
+    "reading": "へんしょく",
+    "meaning": {
+      "ja": "偏食（好き嫌いが多いこと）",
+      "zh_TW": "挑食、偏食",
+      "zh_CN": "挑食、偏食",
+      "en": "picky eating / unbalanced diet",
+      "ko": "편식",
+      "zh_HK": "揀飲擇食、偏食",
+      "fr": "alimentation déséquilibrée / faire le difficile"
+    },
+    "example": {
+      "ja": "A: <ruby>子<rt>こ</rt></ruby>どもの<ruby>頃<rt>ころ</rt></ruby>は<ruby>野菜<rt>やさい</rt></ruby>が<ruby>嫌<rt>きら</rt></ruby>いで<ruby>偏食<rt>へんしょく</rt></ruby>でした。<br/>B: <ruby>今<rt>いま</rt></ruby>は<ruby>何<rt>なん</rt></ruby>でも<ruby>食<rt>た</rt></ruby>べられるようになりましたか。",
+      "zh_TW": "A: 小時候我很討厭蔬菜，非常挑食。<br/>B: 現在什麼都吃得下了嗎？",
+      "zh_CN": "A: 小时候我很讨厌蔬菜，非常挑食。<br/>B: 现在什么都能吃了吗？",
+      "en": "A: When I was a child, I hated vegetables and was a picky eater.<br/>B: Can you eat everything now?",
+      "ko": "A: 어릴 때는 채소를 싫어해서 편식을 했어요.<br/>B: 지금은 뭐든지 잘 먹게 되었나요?",
+      "zh_HK": "A: 細個嗰陣我好憎食菜，好揀飲擇食。<br/>B: 依家係咪咩都食得喇？",
+      "fr": "A: Enfant, je détestais les légumes et je faisais le difficile.<br/>B: Peux-tu tout manger maintenant ?"
+    },
+    "category": "授業で習った言葉",
+    "isCustom": true,
+    "studentId": "0010"
+  },
+  {
+    "id": "card_1791710688584_skej7u__茄仔",
+    "word": "ナス",
+    "reading": "なす",
+    "meaning": {
+      "ja": "ナス（茄子）",
+      "zh_TW": "茄子",
+      "zh_CN": "茄子",
+      "en": "eggplant / aubergine",
+      "ko": "가지",
+      "zh_HK": "矮瓜、茄子",
+      "fr": "aubergine"
+    },
+    "example": {
+      "ja": "A: <ruby>夏野菜<rt>なつやさい</rt></ruby>の<ruby>中<rt>なか</rt></ruby>ではナスが<ruby>一番<rt>いちばん</rt></ruby><ruby>好<rt>す</rt></ruby>きです。<br/>B: <ruby>焼<rt>や</rt></ruby>きナスや<ruby>天<rt>てん</rt></ruby>ぷらにすると<ruby>美味<rt>おい</rt></ruby>しいですね。",
+      "zh_TW": "A: 夏天蔬菜當中我最喜歡茄子。<br/>B: 做成烤茄子或天婦羅非常美味呢。",
+      "zh_CN": "A: 夏季蔬菜当中我最喜欢茄子。<br/>B: 做成烤茄子或天妇罗非常美味呢。",
+      "en": "A: Among summer vegetables, I like eggplant the best.<br/>B: It's delicious grilled or made into tempura.",
+      "ko": "A: 여름 채소 중에서는 가지를 제일 좋아해요.<br/>B: 가지구이나 튀김으로 먹으면 정말 맛있죠.",
+      "zh_HK": "A: 咁多夏天蔬菜之中我最鍾意食矮瓜。<br/>B: 整燒茄子或者天婦羅都好好食㗎。",
+      "fr": "A: Parmi les légumes d'été, c'est l'aubergine que je préfère.<br/>B: C'est délicieux grillé ou en tempura."
+    },
+    "category": "授業で習った言葉",
+    "isCustom": true,
+    "studentId": "0010"
+  },
+  {
+    "id": "card_1791710688591_goll5a__青椒",
+    "word": "ピーマン",
+    "reading": "ぴーまん",
+    "meaning": {
+      "ja": "ピーマン",
+      "zh_TW": "青椒",
+      "zh_CN": "青椒",
+      "en": "green bell pepper",
+      "ko": "피망",
+      "zh_HK": "青椒",
+      "fr": "poivron vert"
+    },
+    "example": {
+      "ja": "A: <ruby>今晩<rt>こんばん</rt></ruby>はピーマンと<ruby>牛肉<rt>ぎゅうにく</rt></ruby>の<ruby>炒<rt>いた</rt></ruby>め<ruby>物<rt>もの</rt></ruby>を<ruby>作<rt>つく</rt></ruby>ります。<br/>B: ピーマンがシャキシャキして<ruby>美味<rt>おい</rt></ruby>しそうですね！",
+      "zh_TW": "A: 今晚要做青椒炒牛肉。<br/>B: 青椒脆脆的一定很下飯美味！",
+      "zh_CN": "A: 今晚要做青椒炒牛肉。<br/>B: 青椒脆脆的一定很下饭美味！",
+      "en": "A: Tonight I'm making stir-fried beef with bell peppers.<br/>B: The crisp peppers sound delicious!",
+      "ko": "A: 오늘 저녁엔 피망 소고기 볶음을 만들 거예요.<br/>B: 피망이 아삭아삭해서 맛있겠네요!",
+      "zh_HK": "A: 今晚我會炒青椒牛肉。<br/>B: 青椒爽爽脆脆咁一定好好食！",
+      "fr": "A: Ce soir, je prépare du bœuf sauté aux poivrons verts.<br/>B: Les poivrons bien croquants, ça a l'air délicieux !"
+    },
+    "category": "授業で習った言葉",
+    "isCustom": true,
+    "studentId": "0010"
+  },
+  {
+    "id": "card_1791710688597_v9gkjw__紅菜頭",
+    "word": "にんじん",
+    "reading": "にんじん",
+    "meaning": {
+      "ja": "にんじん（人参）",
+      "zh_TW": "紅蘿蔔、胡蘿蔔",
+      "zh_CN": "胡萝卜",
+      "en": "carrot",
+      "ko": "당근",
+      "zh_HK": "紅蘿蔔",
+      "fr": "carotte"
+    },
+    "example": {
+      "ja": "A: カレーにはにんじんをたっぷり<ruby>入<rt>い</rt></ruby>れます。<br/>B: <ruby>甘<rt>あま</rt></ruby>みが<ruby>出<rt>で</rt></ruby>てとても<ruby>美味<rt>おい</rt></ruby>しくなりますね。",
+      "zh_TW": "A: 煮咖哩時我會放很多紅蘿蔔。<br/>B: 會散發自然的甜味，變得非常好吃呢。",
+      "zh_CN": "A: 煮咖喱时我会放很多胡萝卜。<br/>B: 会散发自然的甜味，变得非常好吃呢。",
+      "en": "A: I put lots of carrots in curry.<br/>B: It brings out the sweetness and makes it very delicious.",
+      "ko": "A: 카레에는 당근을 듬뿍 넣어요.<br/>B: 단맛이 우러나서 아주 맛있어지죠.",
+      "zh_HK": "A: 煮咖喱我會落好多紅蘿蔔。<br/>B: 出晒甜味咁好正㗎。",
+      "fr": "A: Je mets beaucoup de carottes dans le curry.<br/>B: Cela apporte de la douceur et c'est délicieux."
+    },
+    "category": "授業で習った言葉",
+    "isCustom": true,
+    "studentId": "0010"
+  },
+  {
+    "id": "card_1791710688604_h9kaib__口感",
+    "word": "食感",
+    "reading": "しょっかん",
+    "meaning": {
+      "ja": "食感（食べたときの口当たりの感じ）",
+      "zh_TW": "口感",
+      "zh_CN": "口感",
+      "en": "food texture / mouthfeel",
+      "ko": "식감",
+      "zh_HK": "口感",
+      "fr": "texture en bouche"
+    },
+    "example": {
+      "ja": "A: このお<ruby>餅<rt>もち</rt></ruby>はモチモチした<ruby>食感<rt>しょっかん</rt></ruby>が<ruby>最高<rt>さいこう</rt></ruby>ですね。<br/>B: ええ、<ruby>食<rt>た</rt></ruby>べごたえがあってとても<ruby>美味<rt>おい</rt></ruby>しいです。",
+      "zh_TW": "A: 這款麻糬Q彈的口感真是絕品。<br/>B: 是啊，很有嚼勁非常好吃。",
+      "zh_CN": "A: 这款麻薯Q弹的口感真是绝品。<br/>B: 是啊，很有嚼劲非常好吃。",
+      "en": "A: This mochi has the best chewy texture.<br/>B: Yes, it's very satisfying and delicious.",
+      "ko": "A: 이 떡은 쫄깃쫄깃한 식감이 최고네요.<br/>B: 네, 씹는 맛이 있어서 아주 맛있어요.",
+      "zh_HK": "A: 呢舊麻糬煙煙韌韌嘅口感真係正。<br/>B: 係呀，好有咬口好好食。",
+      "fr": "A: Ce mochi a une texture moelleuse formidable.<br/>B: Oui, c'est très consistant et savoureux."
+    },
+    "category": "授業で習った言葉",
+    "isCustom": true,
+    "studentId": "0010"
+  },
+  {
+    "id": "card_1791710688612_euyhaw__日式蒸卵",
+    "word": "茶碗蒸し",
+    "reading": "ちゃわんむし",
+    "meaning": {
+      "ja": "茶碗蒸し",
+      "zh_TW": "日式茶碗蒸",
+      "zh_CN": "日式茶碗蒸",
+      "en": "chawanmushi (savory steamed egg custard)",
+      "ko": "차완무시 (일본식 달걀찜)",
+      "zh_HK": "日式茶碗蒸、日式燉蛋",
+      "fr": "chawanmushi (flan aux œufs salé à la japonaise)"
+    },
+    "example": {
+      "ja": "A: <ruby>和食<rt>わしょく</rt></ruby>の<ruby>茶碗蒸<rt>ちゃわんむ</rt></ruby>しを<ruby>食<rt>た</rt></ruby>べたことがありますか。<br/>B: はい、<ruby>出汁<rt>だし</rt></ruby>の<ruby>味<rt>あじ</rt></ruby>がして、なめらかで<ruby>大好<rt>だいす</rt></ruby>きです。",
+      "zh_TW": "A: 你吃過日式料理的茶碗蒸嗎？<br/>B: 吃過，高湯的味道很濃郁，口感滑嫩，我很喜歡。",
+      "zh_CN": "A: 你吃过日料里的茶碗蒸吗？<br/>B: 吃过，高汤味很浓，口感滑嫩，我很喜欢。",
+      "en": "A: Have you ever eaten Japanese chawanmushi?<br/>B: Yes, it has a rich dashi flavor, is so smooth, and I love it.",
+      "ko": "A: 일본 요리인 차완무시를 드셔 본 적이 있나요?<br/>B: 네, 육수 맛이 나고 부드러워서 정말 좋아해요.",
+      "zh_HK": "A: 你食過日本料理嘅茶碗蒸未呀？<br/>B: 食過呀，好香高湯味又滑，我好鍾意。",
+      "fr": "A: As-tu déjà goûté au chawanmushi japonais ?<br/>B: Oui, c'est doux, riche en bouillon dashi et j'adore ça."
+    },
+    "category": "授業で習った言葉",
+    "isCustom": true,
+    "studentId": "0010"
+  },
+  {
+    "id": "card_eliie_kyuushoku",
+    "word": "給食",
+    "reading": "きゅうしょく",
+    "meaning": {
+      "ja": "給食",
+      "zh_TW": "學校營養午餐、學校供餐",
+      "zh_CN": "学校营养午餐、学校配餐",
+      "en": "school lunch, provided meal",
+      "ko": "급식",
+      "zh_HK": "學校午餐、學校供餐",
+      "fr": "repas scolaire, cantine"
+    },
+    "example": {
+      "ja": "<ruby>小学校<rt>しょうがっこう</rt></ruby>の<ruby>頃<rt>ころ</rt></ruby>、<ruby>給食<rt>きゅうしょく</rt></ruby>の<ruby>時間<rt>じかん</rt></ruby>がいちばん<ruby>楽<rt>たの</rt></ruby>しみだった。",
+      "zh_TW": "小學時，營養午餐時間是我最期待的時光。",
+      "zh_CN": "小学时，吃营养午餐的时间是我最期待的时光。",
+      "en": "When I was in elementary school, school lunch time was what I looked forward to the most.",
+      "ko": "초등학교 시절, 급식 시간이 가장 기다려졌다.",
+      "zh_HK": "小學嗰陣，食午餐嘅時間係我最期待嘅時光。",
+      "fr": "À l'école primaire, le moment de la cantine était ce que j'attendais avec le plus d'impatience."
+    },
+    "related": "きゅうしょく（授業の重要表現）",
+    "studentId": "0010",
+    "category": "授業で習った言葉",
+    "isCustom": true
+  },
+  {
+    "id": "card_eliie_kangoshi",
+    "word": "看護師",
+    "reading": "かんごし",
+    "meaning": {
+      "ja": "看護師",
+      "zh_TW": "護理師",
+      "zh_CN": "护士、护理师",
+      "en": "nurse",
+      "ko": "간호사",
+      "zh_HK": "護士",
+      "fr": "infirmier, infirmière"
+    },
+    "example": {
+      "ja": "<ruby>彼女<rt>かのじょ</rt></ruby>は<ruby>大<rt>おお</rt></ruby>きな<ruby>総合病院<rt>そうごうびょういん</rt></ruby>で<ruby>看護師<rt>かんごし</rt></ruby>として<ruby>働<rt>はたら</rt></ruby>いている。",
+      "zh_TW": "她在一家大型綜合醫院擔任護理師。",
+      "zh_CN": "她在一家大型综合医院担任护士。",
+      "en": "She works as a nurse at a large general hospital.",
+      "ko": "그녀는 큰 종합병원에서 간호사로 일하고 있다.",
+      "zh_HK": "佢喺一間大型綜合醫院做護士。",
+      "fr": "Elle travaille comme infirmière dans un grand hôpital général."
+    },
+    "related": "かんごし（授業の重要表現）",
+    "studentId": "0010",
+    "category": "授業で習った言葉",
+    "isCustom": true
+  },
+  {
+    "id": "card_eliie_nuigurumi",
+    "word": "ぬいぐるみ",
+    "reading": "ぬいぐるみ",
+    "meaning": {
+      "ja": "ぬいぐるみ",
+      "zh_TW": "絨毛玩偶、布偶",
+      "zh_CN": "毛绒玩偶、布偶",
+      "en": "stuffed animal, plush toy",
+      "ko": "봉제 인형",
+      "zh_HK": "毛公仔、布公仔",
+      "fr": "peluche, doudou"
+    },
+    "example": {
+      "ja": "<ruby>子供<rt>こども</rt></ruby>の<ruby>誕生日<rt>たんじょうび</rt></ruby>に、<ruby>大<rt>おお</rt></ruby>きなクマのぬいぐるみをプレゼントした。",
+      "zh_TW": "在孩子的生日時，送了一隻大熊絨毛玩偶當禮物。",
+      "zh_CN": "在孩子生日时，送了一只大熊毛绒玩偶当礼物。",
+      "en": "For my child's birthday, I gave them a big teddy bear plush toy as a present.",
+      "ko": "아이 생일에 커다란 곰 인형을 선물했다.",
+      "zh_HK": "喺仔女嘅生日嗰陣，送咗隻大熊毛公仔做禮物。",
+      "fr": "Pour l'anniversaire de mon enfant, j'ai offert une grande peluche d'ours en cadeau."
+    },
+    "related": "ぬいぐるみ（授業の重要表現）",
+    "studentId": "0010",
+    "category": "授業で習った言葉",
+    "isCustom": true
+  },
+  {
+    "id": "card_eliie_ryourinin",
+    "word": "料理人",
+    "reading": "りょうりにん",
+    "meaning": {
+      "ja": "料理人",
+      "zh_TW": "廚師、料理人",
+      "zh_CN": "厨师、料理人",
+      "en": "chef, cook",
+      "ko": "요리사",
+      "zh_HK": "廚師、料理人",
+      "fr": "cuisinier, chef"
+    },
+    "example": {
+      "ja": "<ruby>彼<rt>かれ</rt></ruby>はフランスで<ruby>修行<rt>しゅぎょう</rt></ruby>を<ruby>積<rt>つ</rt></ruby>んだ<ruby>一流<rt>いちりゅう</rt></ruby>の<ruby>料理人<rt>りょうりにん</rt></ruby>だ。",
+      "zh_TW": "他是在法國經歷嚴格磨練的一流廚師。",
+      "zh_CN": "他是在法国经历严格磨炼的一流厨师。",
+      "en": "He is a top-notch chef who trained in France.",
+      "ko": "그는 프랑스에서 수련을 쌓은 일류 요리사이다.",
+      "zh_HK": "佢係喺法國磨練過嘅一流廚師。",
+      "fr": "C'est un cuisinier de premier ordre qui a fait son apprentissage en France."
+    },
+    "related": "りょうりにん（授業の重要表現）",
+    "studentId": "0010",
+    "category": "授業で習った言葉",
+    "isCustom": true
+  },
+  {
+    "id": "card_eliie_anaba",
+    "word": "穴場",
+    "reading": "あなば",
+    "meaning": {
+      "ja": "穴場",
+      "zh_TW": "私房景點、私房好去處、秘境",
+      "zh_CN": "小众好去处、秘境",
+      "en": "hidden gem, little-known good spot",
+      "ko": "숨은 명소",
+      "zh_HK": "私房好去處、秘境",
+      "fr": "bon plan secret, lieu méconnu"
+    },
+    "example": {
+      "ja": "ここは<ruby>観光客<rt>かんこうきゃく</rt></ruby>がほとんど<ruby>来<rt>こ</rt></ruby>ない、<ruby>地元<rt>じもと</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>だけが<ruby>知<rt>し</rt></ruby>る<ruby>穴場<rt>あなば</rt></ruby>のカフェだ。",
+      "zh_TW": "這裡幾乎沒有觀光客來，是只有當地人才知道的私房咖啡廳。",
+      "zh_CN": "这里几乎没有游客来，是只有当地人才知道的宝藏咖啡馆。",
+      "en": "This is a hidden gem cafe where hardly any tourists come and only locals know about it.",
+      "ko": "이곳은 관광객이 거의 오지 않는, 현지인들만 아는 숨은 카페이다.",
+      "zh_HK": "呢度差唔多無遊客嚟，係得當地人先知嘅私房咖啡店。",
+      "fr": "C'est un café secret où viennent très peu de touristes et que seuls les locaux connaissent."
+    },
+    "related": "あなば（授業の重要表現）",
+    "studentId": "0010",
+    "category": "授業で習った言葉",
+    "isCustom": true
+  },
+  {
+    "id": "card_eliie_okashizukuri",
+    "word": "お菓子作り",
+    "reading": "おかしづくり",
+    "meaning": {
+      "ja": "お菓子作り",
+      "zh_TW": "做點心、做甜點、烘焙",
+      "zh_CN": "做点心、做甜品、烘焙",
+      "en": "making sweets, baking",
+      "ko": "과자 만들기, 제과",
+      "zh_HK": "整甜品、整糕點、烘焙",
+      "fr": "pâtisserie, confection de confiseries"
+    },
+    "example": {
+      "ja": "<ruby>彼女<rt>かのじょ</rt></ruby>の<ruby>趣味<rt>しゅみ</rt></ruby>はお<ruby>菓子作<rt>かしづく</rt></ruby>りで、<ruby>週末<rt>しゅうまつ</rt></ruby>によくクッキーを<ruby>焼<rt>や</rt></ruby>いている。",
+      "zh_TW": "她的興趣是做甜點，週末經常烤餅乾。",
+      "zh_CN": "她的爱好是做甜点，周末经常烤饼干。",
+      "en": "Her hobby is baking sweets, and she often bakes cookies on weekends.",
+      "ko": "그녀의 취미는 과자 만들기라 주말마다 쿠키를 굽곤 한다.",
+      "zh_HK": "佢嘅興趣係整甜品，週末成日焗曲奇。",
+      "fr": "Son passe-temps est la pâtisserie, et elle prépare souvent des biscuits le week-end."
+    },
+    "related": "おかしづくり（授業の重要表現）",
+    "studentId": "0010",
+    "category": "授業で習った言葉",
+    "isCustom": true
+  },
 ];
 
 window.CLASS_ARUN_IDS = ["class_word_1603", "class_word_1181", "class_word_0387", "class_word_1604", "class_word_1605", "class_word_1606", "class_word_1607", "class_word_0112", "class_word_1608", "class_word_1609", "class_word_1610", "class_word_1611", "class_word_1612", "class_word_1613", "class_word_1614", "class_word_1615", "class_word_1616", "class_word_1617", "class_word_1598", "class_word_1618", "class_word_1619", "class_word_1281", "class_word_1620", "class_word_1621", "class_word_1622", "class_word_1623", "class_word_1624", "class_word_1432", "class_word_1335", "class_word_1625", "class_word_1626", "class_word_1627", "class_word_1628", "class_word_1629", "class_word_1630", "class_word_1631", "class_word_1632", "class_word_1633", "class_word_1369", "class_word_1634", "class_word_1635", "class_word_1636", "class_word_1637", "class_word_1638", "class_word_0003", "class_word_1639", "class_word_1640", "class_word_1641", "class_word_0336", "class_word_1642", "class_word_0155", "class_word_1643", "class_word_1644", "class_word_1645", "class_word_1646", "class_word_1647", "class_word_1648", "class_word_1649", "class_word_1650", "class_word_1651", "class_word_1652", "class_word_1653", "class_word_1654", "class_word_1131", "class_word_1655", "class_word_0291", "class_word_1252", "class_word_1656", "class_word_1657", "class_word_1459", "class_word_1658", "class_word_1659", "class_word_0476", "class_word_1660", "class_word_1661", "class_word_1329", "class_word_1662", "class_word_1663", "class_word_1664", "class_word_1665", "class_word_0526", "class_word_1585", "class_word_1666", "class_word_1667", "class_word_1668", "class_word_1669", "class_word_1345", "class_word_1066", "class_word_0172", "class_word_1670", "class_word_1671", "class_word_1186", "class_word_1672", "class_word_0417", "class_word_1673", "class_word_1674", "class_word_1675", "class_word_1676", "class_word_1677", "class_word_0474", "class_word_1678", "class_word_1679", "class_word_0912", "class_word_1680", "class_word_1681", "class_word_1682", "class_word_1683", "class_word_1684", "class_word_1685", "class_word_1686", "class_word_1687", "class_word_1688", "class_word_1689", "class_word_1690", "class_word_1691", "class_word_1692", "class_word_0227", "class_word_1693", "class_word_1694", "class_word_1439", "class_word_1695", "class_word_1696", "class_word_1697", "class_word_1698", "class_word_1699", "class_word_1700", "class_word_0401", "class_word_1701", "class_word_0114", "class_word_1702", "class_word_1703", "class_word_0462", "class_word_0403", "class_word_1704", "class_word_1705", "class_word_1706", "class_word_1707", "class_word_1708", "class_word_1709", "class_word_1412", "class_word_1710", "class_word_1711", "class_word_0266", "class_word_1055", "class_word_0555", "class_word_0029", "class_word_1464", "class_word_1712", "class_word_0012", "class_word_1115", "class_word_0376", "class_word_1713", "class_word_1714", "class_word_1715", "class_word_1716", "class_word_1717", "class_word_1718", "class_word_1719", "class_word_1720", "class_word_1721", "class_word_1434", "class_word_0557", "class_word_1722", "class_word_1723", "class_word_1724", "class_word_1725", "class_word_1726", "class_word_1497", "class_word_1498", "class_word_1727", "class_word_1728", "class_word_1729", "class_word_1730", "class_word_1513", "class_word_1731", "class_word_1732", "class_word_1733", "class_word_1734", "class_word_1349", "class_word_0081", "class_word_1735", "class_word_1736", "class_word_1737", "class_word_1241", "class_word_1738", "class_word_0702", "class_word_1739", "class_word_1740", "class_word_1741", "class_word_1742", "class_word_1743", "class_word_1744", "class_word_1745", "class_word_1428", "class_word_1430", "class_word_1746", "class_word_1747", "class_word_1748", "class_word_1749", "class_word_1750", "class_word_1751", "class_word_0247", "class_word_1468", "class_word_1752", "class_word_1753", "class_word_0929", "class_word_0014", "class_word_1754", "class_word_0303", "class_word_1755", "class_word_1756", "class_word_0636", "class_word_1757", "class_word_1758", "class_word_0672", "class_word_1759", "class_word_1760", "class_word_1761", "class_word_1762", "class_word_1763", "class_word_1764", "class_word_1765", "class_word_1766", "class_word_1767", "class_word_1768", "class_word_1769", "class_word_1770", "class_word_1771", "class_word_1772", "class_word_1773", "class_word_1774", "class_word_1337", "class_word_1775", "class_word_1776", "class_word_1777", "class_word_1778", "class_word_1779", "class_word_1780", "class_word_1781", "class_word_1782", "class_word_1783", "class_word_1784", "class_word_1785", "class_word_1786", "class_word_0385", "class_word_1787", "class_word_1788", "class_word_1105", "class_word_1789", "class_word_1790", "class_word_1791", "class_word_0845", "class_word_1792", "class_word_1793", "class_word_1794", "class_word_1795", "class_word_1796", "class_word_1797", "class_word_1798", "class_word_1572", "class_word_1799", "class_word_1800", "class_word_1144", "class_word_1801", "class_word_1802", "class_word_1803", "class_word_1804", "class_word_1805", "class_word_1806", "class_word_1807", "class_word_1489", "class_word_1808", "class_word_1809", "class_word_1810", "class_word_1811", "class_word_1812", "class_word_1813", "class_word_0217", "class_word_1814", "class_word_1815", "class_word_1816", "class_word_1817", "class_word_0055", "class_word_1069", "class_word_1818", "class_word_1819", "class_word_1820", "class_word_1821", "class_word_1209", "class_word_1822", "class_word_1823", "class_word_0170", "class_word_1824", "class_word_1825", "class_word_1826", "class_word_1827", "class_word_1828", "class_word_1829", "class_word_1830", "class_word_1831", "class_word_1832", "class_word_1833", "class_word_1834", "class_word_1835", "class_word_1836", "class_word_1837", "class_word_1838", "class_word_1839", "class_word_1840", "class_word_1841", "class_word_1842", "class_word_1843", "class_word_0116", "class_word_1844", "class_word_1845", "class_word_1846", "class_word_1847", "class_word_1848", "class_word_1849", "class_word_1850", "class_word_1851", "class_word_1852", "class_word_1853", "class_word_1854", "class_word_1855", "class_word_1856", "class_word_0591", "class_word_1857", "class_word_0886", "class_word_1858", "class_word_1859", "class_word_1860", "class_word_1861", "class_word_1862", "class_word_1202", "class_word_0425", "class_word_1863", "class_word_1327", "class_word_1864", "class_word_1865", "class_word_1866", "class_word_1867", "class_word_1868", "class_word_1869", "class_word_1870", "class_word_1871", "class_word_1872", "class_word_0335", "class_word_1873", "class_word_1874", "class_word_0841", "class_word_1875", "class_word_1876", "class_word_1877", "class_word_1878", "class_word_1879", "class_word_1880", "class_word_1881", "class_word_1882", "class_word_1883", "class_word_1884", "class_word_1885", "class_word_1886", "class_word_1887", "class_word_1888", "class_word_1889", "class_word_1426", "class_word_1890", "class_word_1891", "class_word_1892", "class_word_1893", "class_word_1894", "class_word_1895", "class_word_1896", "class_word_1897", "class_word_1898", "class_word_1899", "class_word_1900", "class_word_1901", "class_word_1902", "class_word_1903", "class_word_1904", "class_word_1905", "class_word_1906", "class_word_1907", "class_word_1908", "class_word_1909", "class_word_1910", "class_word_1911", "class_word_1912", "class_word_1913", "class_word_0693", "class_word_1914", "class_word_1915", "class_word_1916", "class_word_0883", "class_word_1917", "class_word_1918", "class_word_1919", "class_word_1920", "class_word_1921", "class_word_1922", "class_word_1923", "class_word_1924", "class_word_1925", "class_word_1926", "class_word_1927", "class_word_1928", "class_word_1180", "class_word_1929", "class_word_1930", "class_word_1931", "class_word_1932", "class_word_1933", "class_word_1934", "class_word_1935", "class_word_1936", "class_word_1937", "class_word_0769", "class_word_1938", "class_word_1939", "class_word_1503", "class_word_1940", "class_word_1941", "class_word_1942", "class_word_1943", "class_word_1944", "class_word_0289", "class_word_1945", "class_word_1946", "class_word_1947", "class_word_1948", "class_word_1949", "class_word_1950", "class_word_1951", "class_word_1952", "class_word_1521", "class_word_1953", "class_word_1954", "class_word_1955", "class_word_1956", "class_word_1957", "class_word_1958", "class_word_1959", "class_word_1960", "class_word_1961", "class_word_1962", "class_word_1963", "class_word_1964", "class_word_1965", "class_word_1966", "class_word_1967", "class_word_1968", "class_word_1969", "class_word_1970", "class_word_1971", "class_word_1972", "class_word_1973", "class_word_1974", "class_word_1975", "class_word_1976", "class_word_1977", "class_word_1978", "class_word_1979", "class_word_1980", "class_word_1981", "class_word_1982", "class_word_0429", "class_word_1983", "class_word_0898", "class_word_1984", "class_word_1985", "class_word_1986", "class_word_1987", "class_word_1988", "class_word_1989", "class_word_0465", "class_word_0459", "class_word_1990", "class_word_1991", "class_word_1992", "class_word_1993", "class_word_1994", "class_word_1995", "class_word_0471", "class_word_1996", "class_word_0242", "class_word_0729", "class_word_1997", "class_word_1998", "class_word_1130", "class_word_0621", "class_word_1999", "class_word_2000", "class_word_2001", "class_word_2002", "class_word_2003", "class_word_2004", "class_word_2005", "class_word_2006", "class_word_2007", "class_word_2008", "class_word_2009", "class_word_2010", "class_word_2011", "class_word_2012", "class_word_2013", "class_word_2014", "class_word_2015", "class_word_2016", "class_word_2017", "class_word_2018", "class_word_2019", "class_word_1482", "class_word_0797", "class_word_2020", "class_word_2021", "class_word_2022", "class_word_2023", "class_word_2024", "class_word_2025", "class_word_2026", "class_word_2027"];
@@ -63055,3 +64309,11 @@ window.CLASS_NANA_IDS = ["class_word_0499", "class_word_0500", "class_word_0501"
 window.CLASS_0027_IDS = ["class_word_0027_0001", "class_word_0027_0002", "class_word_0027_0003", "class_word_0027_0004", "class_word_0027_0005", "class_word_0027_0006", "class_word_0027_0007", "class_word_0027_0008", "class_word_0027_0009", "class_word_0027_0010", "class_word_0027_0011", "class_word_0027_0012", "class_word_0027_0013", "class_word_0027_0014", "class_word_0027_0015", "class_word_0027_0016", "class_word_0027_0017", "class_word_0027_0018", "class_word_0027_0019", "class_word_0027_0020", "class_word_0027_0021", "class_word_0027_0022", "class_word_0027_0023", "class_word_0027_0024", "class_word_0027_0025", "class_word_0027_0026", "class_word_0027_0027", "class_word_0027_0028", "class_word_0027_0029", "class_word_0027_0030", "class_word_0027_0031", "class_word_0027_0032", "class_word_0027_0033", "class_word_0027_0034", "class_word_0027_0035", "class_word_0027_0036", "class_word_0027_0037", "class_word_0027_0038", "class_word_0027_0039", "class_word_0027_0040", "class_word_0027_0041", "class_word_0027_0042", "class_word_0027_0043", "class_word_0027_0044", "class_word_0027_0045", "class_word_0027_0046", "class_word_0027_0047", "class_word_0027_0048", "class_word_0027_0049", "class_word_0027_0050", "class_word_0027_0051", "class_word_0027_0052", "class_word_0027_0053", "class_word_0027_0054", "class_word_0027_0055", "class_word_0027_0056", "class_word_0027_0057", "class_word_0027_0058", "class_word_0027_0059", "class_word_0027_0060", "class_word_0027_0061", "class_word_0027_0062", "class_word_0027_0063", "class_word_0027_0064", "class_word_0027_0065", "class_word_0027_0066", "class_word_0027_0067", "class_word_0027_0068", "class_word_0027_0069", "class_word_0027_0070", "class_word_0027_0071", "class_word_0027_0072", "class_word_0027_0073", "class_word_0027_0074", "class_word_0027_0075", "class_word_0027_0076", "class_word_0027_0077", "class_word_0027_0078", "class_word_0027_0079", "class_word_0027_0080", "class_word_0027_0081", "class_word_0027_0082", "class_word_0027_0083", "class_word_0027_0084", "class_word_0027_0085", "class_word_0027_0086", "class_word_0027_0087", "class_word_0027_0088", "class_word_0027_0089", "class_word_0027_0090", "class_word_0027_0091", "class_word_0027_0092", "class_word_0027_0093", "class_word_0027_0094", "class_word_0027_0095", "class_word_0027_0096", "class_word_0027_0097", "class_word_0027_0098", "class_word_0027_0099", "class_word_0027_0100", "class_word_0027_0101", "class_word_0027_0102", "class_word_0027_0103", "class_word_0027_0104", "class_word_0027_0105", "class_word_0027_0106", "class_word_0027_0107", "class_word_0027_0108", "class_word_0027_0109", "class_word_0027_0110", "class_word_0027_0111", "class_word_0027_0112", "class_word_0027_0113", "class_word_0027_0114", "class_word_0027_0115", "class_word_0027_0116", "class_word_0027_0117", "class_word_0027_0118", "class_word_0027_0119", "class_word_0027_0120", "class_word_0027_0121", "class_word_0027_0122", "class_word_0027_0123", "class_word_0027_0124", "class_word_0027_0125", "class_word_0027_0126", "class_word_0027_0127", "class_word_0027_0128", "class_word_0027_0129", "class_word_0027_0130", "class_word_0027_0131", "class_word_0027_0132", "class_word_0027_0133", "class_word_0027_0134", "class_word_0027_0135", "class_word_0027_0136", "class_word_0027_0137", "class_word_0027_0138", "class_word_0027_0139", "class_word_0027_0140", "class_word_0027_0141", "class_word_0027_0142", "class_word_0027_0143", "class_word_0027_0144", "class_word_0027_0145", "class_word_0027_0146", "class_word_0027_0147", "class_word_0027_0148", "class_word_0027_0149", "class_word_0027_0150", "class_word_0027_0151", "class_word_0027_0152", "class_word_0027_0153", "class_word_0027_0154", "class_word_0027_0155", "class_word_0027_0156", "class_word_0027_0157", "class_word_0027_0158", "class_word_0027_0159", "class_word_0027_0160", "class_word_0027_0161", "class_word_0027_0162", "class_word_0027_0163", "class_word_0027_0164", "class_word_0027_0165", "class_word_0027_0166", "class_word_0027_0167", "class_word_0027_0168", "class_word_0027_0169", "class_word_0027_0170", "class_word_0027_0171", "class_word_0027_0172", "class_word_0027_0173", "class_word_0027_0174", "class_word_0027_0175", "class_word_0027_0176", "class_word_0027_0177", "class_word_0027_0178", "class_word_0027_0179", "class_word_0027_0180", "class_word_0027_0181", "class_word_0027_0182", "class_word_0027_0183", "class_word_0027_0184", "class_word_0027_0185", "class_word_0027_0186", "class_word_0027_0187", "class_word_0027_0188", "class_word_0027_0189", "class_word_0027_0190", "class_word_0027_0191"];
 
 window.CLASS_0028_IDS = ["class_word_0028_0001", "class_word_0028_0002", "class_word_0028_0003", "class_word_0028_0004", "class_word_0028_0005", "class_word_0028_0006", "class_word_0028_0007", "class_word_0028_0008", "class_word_0028_0009", "class_word_0028_0010", "class_word_0028_0011", "class_word_0028_0012", "class_word_0028_0013", "class_word_0028_0014", "class_word_0028_0015", "class_word_0028_0016", "class_word_0028_0017", "class_word_0028_0018", "class_word_0028_0019", "class_word_0028_0020", "class_word_0028_0021", "class_word_0028_0022", "class_word_0028_0023", "class_word_0028_0024", "class_word_0028_0025", "class_word_0028_0026", "class_word_0028_0027", "class_word_0028_0028", "class_word_0028_0029", "class_word_0028_0030", "class_word_0028_0031", "class_word_0028_0032", "class_word_0028_0033", "class_word_0028_0034", "class_word_0028_0035", "class_word_0028_0036", "class_word_0028_0037", "class_word_0028_0038", "class_word_0028_0039", "class_word_0028_0040", "class_word_0028_0041", "class_word_0028_0042", "class_word_0028_0043", "class_word_0028_0044", "class_word_0028_0045", "class_word_0028_0046", "class_word_0028_0047", "class_word_0028_0048", "class_word_0028_0049", "class_word_0028_0050", "class_word_0028_0051", "class_word_0028_0052", "class_word_0028_0053", "class_word_0028_0054", "class_word_0028_0055", "class_word_0028_0056", "class_word_0028_0057", "class_word_0028_0058", "class_word_0028_0059", "class_word_0028_0060", "class_word_0028_0061", "class_word_0028_0062", "class_word_0028_0063", "class_word_0028_0064"];
+
+window.CLASS_MIDORI_EXTRA_IDS = ["card_1791393927923_pd4xbi", "card_midori_yoichi", "card_midori_jiyuu", "card_midori_tanoshimu", "card_midori_oukasuru", "card_midori_kougeki", "card_midori_tsuuchi", "card_midori_shitsurei", "card_midori_shitauchi", "card_midori_kazoekirenai", "card_midori_iyanaomoi", "card_midori_ekiin", "card_midori_taidogawarui", "card_midori_eikyou", "card_midori_tanseina", "card_midori_kaodachi", "card_midori_soudanninoru", "card_midori_furinosuru", "card_midori_nisemono", "card_midori_honmono", "card_midori_sagi", "card_midori_kuyashii", "card_midori_kiriganai", "card_midori_haragatatsu", "card_midori_mukatsuku", "card_midori_sewawosuru", "card_midori_shugyou", "card_midori_mukiau", "card_midori_ajitsuke", "card_midori_mukumu", "card_midori_panpan", "card_midori_jojoni", "card_midori_fuyasu", "card_midori_kobushi", "card_midori_bai", "card_midori_hiwotoosu", "card_midori_atsukau", "card_midori_komugiko", "card_midori_mezurashii", "card_midori_ijou", "card_midori_ika", "card_midori_enki", "card_midori_teiji", "card_midori_idensuru", "card_midori_nenreikakunin", "card_midori_mibunshou", "card_midori_kaoiro", "card_midori_saikon", "card_midori_burikko", "card_midori_tsukiai", "card_midori_toshigahanareteiru"];
+
+window.CLASS_DANIEL_EXTRA_IDS = ["card_daniel_001", "card_daniel_002", "card_daniel_003", "card_daniel_004", "card_daniel_005", "card_daniel_006", "card_daniel_007", "card_daniel_008", "card_daniel_009", "card_daniel_010", "card_daniel_011", "card_daniel_012", "card_daniel_013", "card_daniel_014", "card_daniel_015", "card_daniel_016", "card_daniel_017", "card_daniel_018", "card_daniel_019", "card_daniel_020", "card_daniel_021", "card_daniel_022", "card_daniel_023", "card_daniel_024", "card_daniel_025", "card_daniel_026", "card_daniel_027", "card_daniel_028", "card_daniel_029", "card_daniel_030", "card_daniel_031", "card_daniel_032", "card_daniel_033", "card_daniel_034", "card_daniel_035", "card_daniel_036", "card_daniel_037", "card_daniel_038", "card_daniel_039", "card_daniel_040", "card_daniel_041", "card_daniel_042", "card_daniel_043", "card_daniel_044", "card_daniel_045", "card_daniel_046", "card_daniel_047", "card_daniel_048", "card_daniel_049", "card_daniel_050", "card_daniel_051", "card_daniel_052", "card_daniel_053", "card_daniel_054", "card_daniel_055", "card_daniel_056", "card_daniel_057", "card_daniel_058", "card_daniel_059", "card_daniel_060", "card_daniel_061", "card_daniel_062", "card_daniel_063", "card_daniel_064", "card_daniel_065", "card_daniel_066", "card_daniel_067", "card_daniel_068", "card_daniel_069", "card_daniel_070", "card_daniel_071", "card_daniel_072", "card_daniel_073", "card_daniel_074", "card_daniel_075", "card_daniel_076", "card_daniel_077", "card_daniel_078", "card_daniel_079", "card_daniel_080", "card_daniel_081", "card_daniel_082", "card_daniel_083", "card_daniel_084", "card_daniel_085", "card_daniel_086", "card_daniel_087", "card_daniel_088", "card_daniel_089", "card_daniel_090", "card_daniel_091", "card_daniel_092", "card_daniel_093", "card_daniel_094", "card_daniel_095", "card_daniel_096", "card_daniel_097", "card_daniel_098", "card_daniel_099", "card_daniel_100", "card_daniel_101", "card_daniel_102", "card_daniel_103"];
+
+window.CLASS_ELIIE_IDS = ["card_1791710688293_deirhe__祖父", "card_1791710688303_fh3t7j__小弟", "card_1791710688311_9zfvb5__上課", "card_1791710688319_zs3yra__查某囝", "card_1791710688325_7evzn9__表兄弟", "card_1791710688336_q6wafx__毋是", "card_1791710688346_73s76l__毋是按呢", "card_1791710688353_f3bg8v__國小學生", "card_1791710688364_qe1b03__國中學生", "card_1791710688376_iy5cb6__高中學生", "card_1791710688382_9oq0pi__大學生", "card_1791710688402_ry1bj3__請問你是佗一位？", "card_1791710688408_d265ew__教室", "card_1791710688415_he8qrr__辭典", "card_1791710688423_uigyv2__拊仔", "card_1791710688436_hob5io__家己煮", "card_1791710688454_nx4xci__趁錢", "card_1791710688468_79djqd__銀行", "card_1791710688474_g6755p__事務所", "card_1791710688480_rwo43z__桌仔", "card_1791710688494_kh4lzt__會議室", "card_1791710688516_ik2gk3__有飼", "card_1791710688526_e0wuwh__感情好", "card_1791710688541_0y0x7v__無好", "card_1791710688558_cwqljh__大人", "card_1791710688572_8rnism__揀食", "card_1791710688584_skej7u__茄仔", "card_1791710688591_goll5a__青椒", "card_1791710688597_v9gkjw__紅菜頭", "card_1791710688604_h9kaib__口感", "card_1791710688612_euyhaw__日式蒸卵", "card_eliie_kyuushoku", "card_eliie_kangoshi", "card_eliie_nuigurumi", "card_eliie_ryourinin", "card_eliie_anaba", "card_eliie_okashizukuri"];
+
+window.CLASS_ARUN_EXTRA_IDS = ["card_0023_shitami", "card_0023_suugakusha", "card_0023_houritsu", "card_0023_irairasuru", "card_0023_koukai", "card_0023_hikoukai", "card_0023_okodukai", "card_0023_koukai_regret", "card_0023_kuchipaku", "card_0023_nokawarini", "card_0023_manten", "card_0023_tensai", "card_0023_souko", "card_0023_otoshita", "card_0023_burikko", "card_0023_damasareru", "card_0023_karimenkyo", "card_0023_shuukan", "card_0023_kitanai", "card_0023_chirakatteiru", "card_0023_shitsugyouritsu"];

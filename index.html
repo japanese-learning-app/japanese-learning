@@ -488,7 +488,7 @@
       <i data-lucide="book-open" class="w-3.5 h-3.5 text-teal-600"></i>
       <span id="navJlptLabel">JLPT</span>
     </button>
-    <a href="mypage.html?tab=review" class="flex-1 max-w-[155px] py-1.5 px-2.5 rounded-full border border-sky-300 bg-sky-50 hover:bg-sky-100 text-sky-800 flex items-center justify-center space-x-1 transition shrink-0" style="text-decoration:none;" title="授業の復習・板書・宿題ページを開く">
+    <a href="mypage.html?tab=review" id="navTeacherLessonHub" data-teacher-display="flex" class="teacher-only-lesson-hub flex-1 max-w-[165px] py-1.5 px-2.5 rounded-full border border-sky-300 bg-sky-50 hover:bg-sky-100 text-sky-800 flex items-center justify-center space-x-1 transition shrink-0" style="display:none; text-decoration:none;" title="授業の復習・板書・宿題（現在は先生ログイン中のみ表示・生徒からは非表示）">
       <i data-lucide="notebook-pen" class="w-3.5 h-3.5 text-sky-600"></i>
       <span>授業復習・宿題</span>
     </a>
@@ -1671,16 +1671,16 @@
   <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
 
   <!-- Database & App Scripts -->
-  <script src="auth.js?v=20261129_2350"></script>
-  <script src="user_progress.js?v=20261129_2350"></script>
-  <script src="database/jlpt_vocab_all.js?v=20261129_2350"></script>
-  <script src="database/dictionary_data.js?v=20261129_2350"></script>
-  <script src="database/modern_slang_data.js?v=20261129_2350"></script>
-  <script src="database/dict_examples_map.js?v=20261129_2350"></script>
-  <script src="database/class_vocab_data.js?v=20261129_2350"></script>
-  <script src="database/r2_tts_manifest.js?v=20261129_2350"></script>
-  <script src="js/data.js?v=20261129_2350"></script>
-  <script src="js/app.js?v=20261129_2350"></script>
+  <script src="database/jlpt_vocab_all.js?v=20261130_0214"></script>
+  <script src="database/dictionary_data.js?v=20261130_0214"></script>
+  <script src="database/modern_slang_data.js?v=20261130_0214"></script>
+  <script src="database/dict_examples_map.js?v=20261130_0214"></script>
+  <script src="database/class_vocab_data.js?v=20261130_0214"></script>
+  <script src="database/r2_tts_manifest.js?v=20261130_0214"></script>
+  <script src="js/data.js?v=20261130_0214"></script>
+  <script src="auth.js?v=20261130_0214"></script>
+  <script src="user_progress.js?v=20261130_0214"></script>
+  <script src="js/app.js?v=20261130_0214"></script>
   <script>
     if (window.lucide) {
       lucide.createIcons();

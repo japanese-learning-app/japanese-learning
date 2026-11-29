@@ -2090,6 +2090,10 @@ rt {
     cursor: pointer;
     font-family: inherit;
   }
+  .lesson-viewer-box.split-board-open {
+    width: 99vw !important;
+    max-width: 99vw !important;
+  }
   .lesson-viewer-body {
     flex: 1;
     width: 100%;
@@ -2097,12 +2101,100 @@ rt {
     position: relative;
     background: #FFFFFF;
     overflow: hidden;
+    display: flex;
+    flex-direction: row;
+  }
+  .lesson-viewer-iframe-pane {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
   }
   .lesson-viewer-iframe {
     width: 100%;
     height: 100%;
     border: none;
     display: block;
+  }
+  .lesson-viewer-overlay-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 25;
+    pointer-events: none;
+    touch-action: none;
+  }
+  .lesson-viewer-overlay-canvas.active {
+    pointer-events: auto;
+    cursor: crosshair;
+  }
+  .lesson-viewer-overlay-bar {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    z-index: 30;
+    display: none;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    background: rgba(15, 23, 42, 0.90);
+    color: #FFFFFF;
+    padding: 6px 10px;
+    border-radius: 999px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+  }
+  .lesson-viewer-overlay-bar button {
+    background: rgba(255, 255, 255, 0.15);
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .lesson-viewer-overlay-bar button.active {
+    background: #FFFFFF;
+    color: #0F172A;
+  }
+  .lesson-viewer-wb-dock {
+    width: 45%;
+    min-width: 360px;
+    max-width: 680px;
+    height: 100%;
+    border-left: 3px solid #006E7F;
+    background: #F1F5F9;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  @media (max-width: 900px) {
+    .lesson-viewer-body { flex-direction: column; }
+    .lesson-viewer-wb-dock {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      height: 48%;
+      border-left: none;
+      border-top: 3px solid #006E7F;
+    }
+  }
+  .lv-wb-btn {
+    background: #FFFFFF;
+    border: 1.5px solid #CBD5E1;
+    border-radius: 8px;
+    padding: 4px 8px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: #1E293B;
+    cursor: pointer;
+  }
+  .lv-wb-btn.active {
+    background: #1E5989;
+    color: #FFFFFF;
+    border-color: #1E5989;
   }
 
   /* ---- ビジネス敬語マスター スタイル ---- */
@@ -3414,13 +3506,13 @@ rt {
             <span>導入を検討している先生へ</span>
           </div>
         </li>
-        <li>
+        <li class="teacher-only-lesson-hub" data-teacher-display="list-item" style="display:none;">
           <a href="mypage.html?tab=review" class="sidebar-nav-item">
             <span class="sidebar-icon">📒</span>
             <span>授業の復習・板書・宿題</span>
           </a>
         </li>
-        <li>
+        <li class="teacher-only-lesson-hub teacher-strict-only" data-teacher-display="list-item" style="display:none;">
           <a href="mypage.html?studio=1" class="sidebar-nav-item">
             <span class="sidebar-icon">🎨</span>
             <span>先生用ペンタブ黒板</span>
@@ -3481,7 +3573,7 @@ rt {
           <span>🔑</span>
           <span>ログイン</span>
         </button>
-        <a href="mypage.html?tab=review" class="top-user-chip" style="display:inline-flex; align-items:center; gap:6px; background:#FDF2F8; border:1px solid #FBCFE8; color:#9D174D; font-weight:800; text-decoration:none; cursor:pointer;" title="授業の復習・ペンタブ板書・宿題を開く">
+        <a href="mypage.html?tab=review" id="portal-header-lesson-hub" data-teacher-display="inline-flex" class="top-user-chip teacher-only-lesson-hub" style="display:none; align-items:center; gap:6px; background:#FDF2F8; border:1px solid #FBCFE8; color:#9D174D; font-weight:800; text-decoration:none; cursor:pointer;" title="授業の復習・ペンタブ板書・宿題を開く（現在は先生ログイン中のみ表示・生徒からは非表示）">
           <span>📒</span>
           <span>授業復習・宿題</span>
         </a>
@@ -4260,7 +4352,13 @@ rt {
         <span id="lesson-viewer-stage-badge" class="lesson-viewer-stage-badge">STAGE 5 - LESSON 2</span>
         <span id="lesson-viewer-title" style="font-size:0.95rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#FFFFFF;">テキスト教材</span>
       </div>
-      <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
+      <div style="display:flex; align-items:center; gap:8px; flex-shrink:0; flex-wrap:wrap;">
+        <button type="button" id="lesson-viewer-split-wb-btn" data-teacher-display="inline-flex" class="lesson-viewer-ctrl-btn teacher-only-lesson-hub teacher-strict-only" style="display:none; background:#FEF3C7; color:#92400E; border-color:#FDE68A;" onclick="toggleLessonViewerSplitBoard()" title="左にテキスト、右にペンタブ黒板を並べて板書します（先生ログイン中のみ表示）">
+          🖊️ 横並び板書
+        </button>
+        <button type="button" id="lesson-viewer-overlay-pen-btn" data-teacher-display="inline-flex" class="lesson-viewer-ctrl-btn teacher-only-lesson-hub teacher-strict-only" style="display:none;" onclick="toggleLessonViewerOverlayPen()" title="テキストの上に直接ペンタブで赤ペン・蛍光ペンを書き込みます（先生のみ表示）">
+          ✍️ テキスト直接赤ペン
+        </button>
         <button type="button" id="lesson-viewer-furigana-btn" class="lesson-viewer-ctrl-btn" onclick="toggleLessonViewerFurigana()">
           ふりがな: ON
         </button>
@@ -4287,7 +4385,65 @@ rt {
       </div>
     </div>
     <div class="lesson-viewer-body">
-      <iframe id="lesson-viewer-iframe" class="lesson-viewer-iframe" src="about:blank" title="Lesson Content"></iframe>
+      <div class="lesson-viewer-iframe-pane" id="lesson-viewer-iframe-pane">
+        <iframe id="lesson-viewer-iframe" class="lesson-viewer-iframe" src="about:blank" title="Lesson Content"></iframe>
+        <canvas id="lesson-viewer-overlay-canvas" class="lesson-viewer-overlay-canvas" width="1200" height="900"></canvas>
+        <div id="lesson-viewer-overlay-bar" class="lesson-viewer-overlay-bar">
+          <span style="font-size:0.74rem; font-weight:800; color:#FDE68A;">✍️ 直接書込中：</span>
+          <button type="button" class="active" onclick="setLvOverlayTool('pen', '#E11D48', this)">🔴 赤ペン</button>
+          <button type="button" onclick="setLvOverlayTool('pen', '#0284C7', this)">🔵 青ペン</button>
+          <button type="button" onclick="setLvOverlayTool('highlighter', '#FACC15', this)">🖍️ 蛍光</button>
+          <button type="button" onclick="setLvOverlayTool('eraser', '', this)">🧹 消去</button>
+          <button type="button" onclick="clearLvOverlayCanvas()">🗑️ 全消去</button>
+          <button type="button" style="background:#10B981; border-color:#10B981;" onclick="toggleLessonViewerOverlayPen()">👆 スクロール操作に戻る</button>
+        </div>
+      </div>
+
+      <!-- 先生用：テキスト横並びペンタブ黒板ドック -->
+      <div id="lesson-viewer-wb-dock" class="lesson-viewer-wb-dock">
+        <div style="background:#143D5E; color:#FFFFFF; padding:7px 12px; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+          <span style="font-size:0.8rem; font-weight:800;">🎨 授業板書ボード（筆圧対応・左のテキストを見ながら書けます）</span>
+          <button type="button" onclick="toggleLessonViewerSplitBoard()" style="background:rgba(255,255,255,0.16); border:1px solid rgba(255,255,255,0.35); color:#FFF; border-radius:999px; padding:2px 10px; font-size:0.74rem; font-weight:800; cursor:pointer;">黒板を閉じる ✕</button>
+        </div>
+        <div style="padding:8px 10px; background:#E2E8F0; display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+          <button type="button" class="lv-wb-btn active" onclick="setLvSplitWbTool('pen', '#1E293B', this)">🖊️黒</button>
+          <button type="button" class="lv-wb-btn" onclick="setLvSplitWbTool('pen', '#E11D48', this)">🖊️赤</button>
+          <button type="button" class="lv-wb-btn" onclick="setLvSplitWbTool('pen', '#0284C7', this)">🖊️青</button>
+          <button type="button" class="lv-wb-btn" onclick="setLvSplitWbTool('pen', '#059669', this)">🖊️緑</button>
+          <button type="button" class="lv-wb-btn" onclick="setLvSplitWbTool('highlighter', '#FACC15', this)">🖍️蛍光</button>
+          <button type="button" class="lv-wb-btn" onclick="setLvSplitWbTool('eraser', '#FFFDF9', this)">🧹消去</button>
+          <select onchange="setLvSplitWbSize(this.value)" style="padding:3px 6px; border-radius:7px; border:1px solid #CBD5E1; font-size:0.74rem; font-weight:700;">
+            <option value="2.2">細</option>
+            <option value="3.2" selected>標準</option>
+            <option value="5.5">太</option>
+          </select>
+          <select onchange="setLvSplitWbBg(this.value)" style="padding:3px 6px; border-radius:7px; border:1px solid #CBD5E1; font-size:0.74rem; font-weight:700;">
+            <option value="lined" selected>横罫</option>
+            <option value="plain">白紙</option>
+            <option value="grid">方眼</option>
+            <option value="kanji">漢字マス</option>
+          </select>
+          <button type="button" class="lv-wb-btn" onclick="stampLvSplitWbText()">🔤文字</button>
+          <button type="button" class="lv-wb-btn" onclick="undoLvSplitWb()">↩️</button>
+          <button type="button" class="lv-wb-btn" onclick="redoLvSplitWb()">↪️</button>
+          <button type="button" class="lv-wb-btn" onclick="clearLvSplitWb()">🗑️</button>
+        </div>
+        <div id="lv-wb-page-pills" style="padding:6px 10px; background:#F8FAFC; border-bottom:1px solid #CBD5E1; display:flex; align-items:center; gap:5px; flex-wrap:wrap;"></div>
+        <div style="flex:1; padding:8px; overflow:auto; display:flex; align-items:center; justify-content:center; background:#E2E8F0;">
+          <div style="width:100%; background:#FFFDF9; border:2px solid #94A3B8; border-radius:10px; overflow:hidden; box-shadow:0 4px 12px rgba(0,0,0,0.08);">
+            <canvas id="lesson-viewer-wb-canvas" width="900" height="620" style="width:100%; height:auto; display:block; touch-action:none; cursor:crosshair;"></canvas>
+          </div>
+        </div>
+        <div style="padding:8px 12px; background:#FFFFFF; border-top:1.5px solid #CBD5E1; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+            <span style="font-size:0.76rem; font-weight:800; color:#143D5E;">👤 保存先生徒：</span>
+            <select id="lv-wb-student-select" style="padding:5px 8px; border-radius:8px; border:1.5px solid #80BFE0; font-size:0.78rem; font-weight:800; color:#143D5E;"></select>
+          </div>
+          <button type="button" onclick="saveLessonViewerBoardToStudent()" style="background:#1486AD; color:#FFFFFF; border:none; border-radius:9px; padding:7px 14px; font-size:0.78rem; font-weight:800; cursor:pointer;">
+            💾 この生徒の『今日の板書』へ保存
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -4827,8 +4983,13 @@ rt {
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
-<script src="auth.js?v=20261021_0110"></script>
-<script src="user_progress.js?v=20261021_0110"></script>
+<script src="database/class_vocab_data.js?v=20261130_0215"></script>
+<script src="database/jlpt_vocab_all.js?v=20261130_0215"></script>
+<script src="database/modern_slang_data.js?v=20261130_0215"></script>
+<script src="js/data.js?v=20261130_0215"></script>
+<script src="auth.js?v=20261130_0215"></script>
+<script src="user_progress.js?v=20261130_0215"></script>
+<script src="js/lesson_hub.js?v=20261130_0215"></script>
 
 <script src="database/kanji_practice_sheets_data.js"></script>
 <script src="database/kanji_writing_quiz_data.js"></script>
@@ -7407,12 +7568,22 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     }
 
     if (modal) modal.classList.add('open');
+    if (window.AppAuth && typeof window.AppAuth.updateAllHeaderUI === 'function') {
+      window.AppAuth.updateAllHeaderUI();
+    }
   }
 
   function closeLessonViewer(returnToList) {
     const modal = document.getElementById('modal-lesson-viewer');
     const iframe = document.getElementById('lesson-viewer-iframe');
     if (modal) modal.classList.remove('open');
+
+    // テキスト内で追加・解除されたマイリストを即座にホーム画面とクラウドへ反映
+    if (window.UserProgress && typeof window.UserProgress.onExternalStorageUpdate === 'function') {
+      window.UserProgress.onExternalStorageUpdate(true);
+    }
+    if (typeof refreshProgressStats === 'function') refreshProgressStats();
+    if (typeof updateUnifiedMylistTabCounts === 'function') updateUnifiedMylistTabCounts();
 
     // 再生中音声の停止やメモリ解放
     setTimeout(() => {
@@ -7428,6 +7599,217 @@ Advice: Explanation in ${targetLangName} why it is corrected.
         currModal.classList.add('open');
       }
     }
+  }
+
+  // ---- 先生用：テキスト閲覧画面の横並びペンタブ黒板 ＆ テキスト直接赤ペン書込 ----
+  let _lvSplitWbInstance = null;
+  let _lvOverlayActive = false;
+  let _lvOverlayTool = 'pen';
+  let _lvOverlayColor = '#E11D48';
+  let _lvOverlayAttached = false;
+
+  function populateLvWbStudentSelect() {
+    const sel = document.getElementById('lv-wb-student-select');
+    if (!sel || !window.AppAuth || typeof window.AppAuth.getStudents !== 'function') return;
+    const prev = sel.value;
+    const students = window.AppAuth.getStudents().filter(s => s.id !== 'haku' && s.id !== 'admin');
+    sel.innerHTML = students.map(s => `<option value="${s.id}">${s.name} (${s.id})</option>`).join('');
+    if (prev && students.some(s => s.id === prev)) {
+      sel.value = prev;
+    } else if (students.some(s => s.id === '0002')) {
+      sel.value = '0002';
+    }
+  }
+
+  function renderLvWbPagePills() {
+    const box = document.getElementById('lv-wb-page-pills');
+    if (!box || !_lvSplitWbInstance) return;
+    box.innerHTML = _lvSplitWbInstance.pages.map((_, idx) => `
+      <button type="button" class="lv-wb-btn ${idx === _lvSplitWbInstance.currentPageIdx ? 'active' : ''}" onclick="switchLvSplitWbPage(${idx})">
+        黒板 ${idx + 1}枚目
+      </button>
+    `).join('') + `<button type="button" class="lv-wb-btn" style="color:#1486AD; border-color:#7DD3FC; background:#EEF7FB;" onclick="addLvSplitWbPage()">＋ ページ追加</button>`;
+  }
+
+  function ensureLvSplitWbInitialized() {
+    if (!_lvSplitWbInstance && typeof window.PenTabletWhiteboard === 'function') {
+      _lvSplitWbInstance = new window.PenTabletWhiteboard('lesson-viewer-wb-canvas');
+    }
+    if (_lvSplitWbInstance) {
+      _lvSplitWbInstance.attach();
+      renderLvWbPagePills();
+    }
+    populateLvWbStudentSelect();
+  }
+
+  function toggleLessonViewerSplitBoard() {
+    const box = document.querySelector('#modal-lesson-viewer .lesson-viewer-box');
+    const dock = document.getElementById('lesson-viewer-wb-dock');
+    const btn = document.getElementById('lesson-viewer-split-wb-btn');
+    if (!dock) return;
+    const isOpening = (dock.style.display === 'none' || !dock.style.display);
+    dock.style.display = isOpening ? 'flex' : 'none';
+    if (box) box.classList.toggle('split-board-open', isOpening);
+    if (btn) btn.classList.toggle('active', isOpening);
+    if (isOpening) {
+      setTimeout(() => ensureLvSplitWbInitialized(), 30);
+      if (typeof showToast === 'function') showToast('🖊️ テキストの横にペンタブ黒板を開きました！');
+    }
+  }
+
+  function setLvSplitWbTool(tool, color, btnEl) {
+    ensureLvSplitWbInitialized();
+    if (!_lvSplitWbInstance) return;
+    _lvSplitWbInstance.tool = tool;
+    _lvSplitWbInstance.color = color;
+    document.querySelectorAll('#lesson-viewer-wb-dock .lv-wb-btn').forEach(b => {
+      if (b.textContent.indexOf('黒板') < 0 && b.textContent.indexOf('ページ') < 0) b.classList.remove('active');
+    });
+    if (btnEl) btnEl.classList.add('active');
+  }
+  function setLvSplitWbSize(v) { if (_lvSplitWbInstance) _lvSplitWbInstance.baseSize = parseFloat(v) || 3.2; }
+  function setLvSplitWbBg(bg) {
+    if (!_lvSplitWbInstance) return;
+    _lvSplitWbInstance.saveCurrentPageSnapshot();
+    _lvSplitWbInstance.bgStyle = bg;
+    _lvSplitWbInstance.drawBackgroundAndRestore();
+  }
+  function stampLvSplitWbText() {
+    if (!_lvSplitWbInstance) return;
+    const t = prompt('黒板に貼り付ける日本語・例文を入力してください：');
+    if (t) _lvSplitWbInstance.stampText(t);
+  }
+  function undoLvSplitWb() { if (_lvSplitWbInstance) _lvSplitWbInstance.undo(); }
+  function redoLvSplitWb() { if (_lvSplitWbInstance) _lvSplitWbInstance.redo(); }
+  function clearLvSplitWb() { if (_lvSplitWbInstance) _lvSplitWbInstance.clearCurrentPage(); }
+  function addLvSplitWbPage() {
+    if (!_lvSplitWbInstance) return;
+    _lvSplitWbInstance.addPage();
+    renderLvWbPagePills();
+  }
+  function switchLvSplitWbPage(idx) {
+    if (!_lvSplitWbInstance) return;
+    _lvSplitWbInstance.switchPage(idx);
+    renderLvWbPagePills();
+  }
+
+  function saveLessonViewerBoardToStudent() {
+    if (!_lvSplitWbInstance || !window.LessonHub || typeof window.LessonHub.saveBoardPagesFromTextbookViewer !== 'function') return;
+    const pages = _lvSplitWbInstance.exportAllNonEmptyPages();
+    if (!pages || pages.length === 0) {
+      if (typeof showToast === 'function') showToast('⚠️ 黒板に何か書いてから保存してください');
+      return;
+    }
+    const sel = document.getElementById('lv-wb-student-select');
+    const studentId = sel ? sel.value : '0002';
+    const badge = document.getElementById('lesson-viewer-stage-badge')?.textContent || 'テキスト授業';
+    const title = document.getElementById('lesson-viewer-title')?.textContent || '';
+    const res = window.LessonHub.saveBoardPagesFromTextbookViewer({
+      studentId: studentId,
+      date: new Date().toISOString().slice(0, 10),
+      title: `${badge}：${title}（授業板書）`,
+      lessonTag: badge,
+      pages: pages
+    });
+    if (res && res.ok) {
+      if (typeof showToast === 'function') {
+        showToast(`💾 ${res.studentName} さんの『今日の板書』（${res.count}枚）へ保存しました！`);
+      }
+    }
+  }
+
+  function ensureLvOverlayCanvasAttached() {
+    const cvs = document.getElementById('lesson-viewer-overlay-canvas');
+    if (!cvs || _lvOverlayAttached) return;
+    _lvOverlayAttached = true;
+    const ctx = cvs.getContext('2d');
+    let drawing = false;
+    let last = null;
+
+    const syncSize = () => {
+      const r = cvs.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0 && (Math.abs(cvs.width - r.width) > 4 || Math.abs(cvs.height - r.height) > 4)) {
+        const snap = cvs.toDataURL();
+        cvs.width = Math.round(r.width);
+        cvs.height = Math.round(r.height);
+        const img = new Image();
+        img.onload = () => ctx.drawImage(img, 0, 0, cvs.width, cvs.height);
+        img.src = snap;
+      }
+    };
+
+    const getPt = (e) => {
+      const r = cvs.getBoundingClientRect();
+      const sx = cvs.width / (r.width || 1);
+      const sy = cvs.height / (r.height || 1);
+      const pr = (e.pointerType === 'pen' && e.pressure > 0) ? e.pressure : 0.6;
+      return { x: (e.clientX - r.left) * sx, y: (e.clientY - r.top) * sy, p: pr };
+    };
+
+    cvs.onpointerdown = (e) => {
+      if (!_lvOverlayActive) return;
+      e.preventDefault();
+      syncSize();
+      cvs.setPointerCapture(e.pointerId);
+      drawing = true;
+      last = getPt(e);
+    };
+    cvs.onpointermove = (e) => {
+      if (!drawing || !_lvOverlayActive) return;
+      e.preventDefault();
+      const pt = getPt(e);
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      if (_lvOverlayTool === 'eraser') {
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.lineWidth = 24;
+      } else if (_lvOverlayTool === 'highlighter') {
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.strokeStyle = 'rgba(250, 204, 21, 0.38)';
+        ctx.lineWidth = 18;
+      } else {
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.strokeStyle = _lvOverlayColor;
+        ctx.lineWidth = Math.max(2, 3.5 * (0.5 + pt.p));
+      }
+      ctx.beginPath();
+      ctx.moveTo(last.x, last.y);
+      ctx.lineTo(pt.x, pt.y);
+      ctx.stroke();
+      ctx.restore();
+      last = pt;
+    };
+    const stop = () => { drawing = false; last = null; };
+    cvs.onpointerup = stop;
+    cvs.onpointercancel = stop;
+  }
+
+  function toggleLessonViewerOverlayPen() {
+    const cvs = document.getElementById('lesson-viewer-overlay-canvas');
+    const bar = document.getElementById('lesson-viewer-overlay-bar');
+    const btn = document.getElementById('lesson-viewer-overlay-pen-btn');
+    if (!cvs) return;
+    ensureLvOverlayCanvasAttached();
+    _lvOverlayActive = !_lvOverlayActive;
+    cvs.classList.toggle('active', _lvOverlayActive);
+    if (bar) bar.style.display = _lvOverlayActive ? 'inline-flex' : 'none';
+    if (btn) {
+      btn.classList.toggle('active', _lvOverlayActive);
+      btn.textContent = _lvOverlayActive ? '👆 テキスト操作に戻る' : '✍️ テキスト直接赤ペン';
+    }
+  }
+
+  function setLvOverlayTool(tool, color, btnEl) {
+    _lvOverlayTool = tool;
+    if (color) _lvOverlayColor = color;
+    document.querySelectorAll('#lesson-viewer-overlay-bar button').forEach(b => b.classList.remove('active'));
+    if (btnEl) btnEl.classList.add('active');
+  }
+
+  function clearLvOverlayCanvas() {
+    const cvs = document.getElementById('lesson-viewer-overlay-canvas');
+    if (cvs) cvs.getContext('2d').clearRect(0, 0, cvs.width, cvs.height);
   }
 
   function renderCurriculumModal() {
@@ -15837,16 +16219,19 @@ Advice: Explanation in ${targetLangName} why it is corrected.
   function renderUnifiedMylistModal() {
     if (!window.UserProgress) return;
     cachedUnifiedMylist = window.UserProgress.getUnifiedMylist();
-    updateUnifiedMylistTabCounts();
+    updateUnifiedMylistTabCounts(true);
     filterUnifiedMylist();
   }
 
-  function updateUnifiedMylistTabCounts() {
+  function updateUnifiedMylistTabCounts(skipRefresh) {
+    if (!skipRefresh && window.UserProgress && typeof window.UserProgress.getUnifiedMylist === 'function') {
+      cachedUnifiedMylist = window.UserProgress.getUnifiedMylist();
+    }
     const list = cachedUnifiedMylist || [];
     const countAll = list.length;
     const countFc = list.filter(i => i.source === 'flashcard' || i.isFlashcard).length;
     const countJlpt = list.filter(i => i.source === 'jlpt' || (i.level && i.level.startsWith('N'))).length;
-    const countPhrase = list.filter(i => i.source === 'portal' || i.source === 'phrase' || (!i.isFlashcard && !(i.level && i.level.startsWith('N')))).length;
+    const countPhrase = list.filter(i => i.source === 'portal' || i.source === 'phrase' || i.source === 'textbook' || (!i.isFlashcard && !(i.level && i.level.startsWith('N')))).length;
 
     const elAll = document.getElementById('tab-cnt-all');
     const elFc = document.getElementById('tab-cnt-flashcard');
@@ -15984,9 +16369,28 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     }
   }
 
-  // 初期化時に件数カウントを反映
+  // 初期化時およびログイン切替・テキスト内保存・クラウド同期時に件数カウントをリアルタイム反映
+  function syncPortalMylistCountsLive() {
+    if (typeof refreshProgressStats === 'function') refreshProgressStats();
+    updateUnifiedMylistTabCounts(false);
+    const mylistModal = document.getElementById('modal-mylist');
+    if (mylistModal && mylistModal.classList.contains('open')) {
+      filterUnifiedMylist();
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
-    setTimeout(updateUnifiedMylistTabCounts, 200);
+    syncPortalMylistCountsLive();
+    if (window.UserProgress && typeof window.UserProgress.onProgressChanged === 'function') {
+      window.UserProgress.onProgressChanged(() => {
+        syncPortalMylistCountsLive();
+      });
+    }
+    if (window.AppAuth && typeof window.AppAuth.onAuthStateChanged === 'function') {
+      window.AppAuth.onAuthStateChanged(() => {
+        syncPortalMylistCountsLive();
+      });
+    }
   });
 
   // キーボード操作対応

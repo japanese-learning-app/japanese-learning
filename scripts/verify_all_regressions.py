@@ -309,6 +309,7 @@ def main():
         ('js/google_tts_engine.js', 'public/js/google_tts_engine.js'),
         ('js/kanji_engine.js', 'public/js/kanji_engine.js'),
         ('auth.js', 'public/auth.js'),
+        ('user_progress.js', 'public/user_progress.js'),
         ('database/class_vocab_data.js', 'public/database/class_vocab_data.js'),
         ('database/jlpt_vocab_all.js', 'public/database/jlpt_vocab_all.js'),
         ('database/r2_tts_manifest.js', 'public/database/r2_tts_manifest.js'),
@@ -320,7 +321,9 @@ def main():
     for src, dst in mirror_pairs:
         ps = os.path.join(REPO_ROOT, src)
         pd = os.path.join(REPO_ROOT, dst)
-        if os.path.exists(ps) and os.path.exists(pd):
+        if not os.path.exists(ps) or not os.path.exists(pd):
+            out_of_sync.append(f"欠落: {src} または {dst}")
+        else:
             with open(ps, 'rb') as f1, open(pd, 'rb') as f2:
                 if f1.read() != f2.read():
                     out_of_sync.append(f"{src} != {dst}")
@@ -328,6 +331,29 @@ def main():
         fail("E3: ルートと public/ の完全同期", f"不一致: {out_of_sync}")
     else:
         ok(f"E3: 主要{len(mirror_pairs)}ファイルのルート ↔ public/ 完全一致 OK")
+
+    # C5: Cross-page Mylist unification static safeguards (FIX-013)
+    up_js = read_text('user_progress.js')
+    mp_html = read_text('mypage.html')
+    ap_html_c5 = read_text('app.html')
+    c5_issues = []
+    for tok in ('CLASS_VOCAB_DATA', 'INITIAL_VOCAB_DATA', 'JLPT_VOCAB', 'STUDENT_DOC_RANGES', 'haku_mylist_sync', 'window.parent.UserProgress'):
+        if tok not in up_js:
+            c5_issues.append(f"user_progress.js に {tok} が欠落")
+    for page_name, page_txt in (('app.html', ap_html_c5), ('mypage.html', mp_html)):
+        pos_cv = page_txt.find('database/class_vocab_data.js')
+        pos_dt = page_txt.find('js/data.js')
+        pos_up = page_txt.find('user_progress.js')
+        if pos_cv < 0 or pos_dt < 0 or pos_up < 0 or not (pos_cv < pos_up and pos_dt < pos_up):
+            c5_issues.append(f"{page_name} で class_vocab_data.js / js/data.js が user_progress.js より前に読み込まれていません")
+    if 'setTimeout(updateUnifiedMylistTabCounts, 200)' in ap_html_c5:
+        c5_issues.append("app.html にマイリスト件数を0で上書きする旧200msタイマーが残存")
+    if 'syncPortalMylistCountsLive' not in ap_html_c5:
+        c5_issues.append("app.html にリアルタイムマイリスト同期フック(syncPortalMylistCountsLive)が欠落")
+    if c5_issues:
+        fail("C5: 全画面マイリスト件数統一・テキスト★即時同期アーキテクチャ (FIX-013)", "; ".join(c5_issues))
+    else:
+        ok("C5: 全画面マイリスト件数100%統一エンジン (CLASS_VOCAB_DATA / INITIAL_VOCAB_DATA / リアルタイム同期 / 0件上書き防止) OK")
 
     # -----------------------------------------------------------------
     # [D] JLPT N1〜N5 全ページ存在・ネタバレ防止・絵文字リンク禁止
@@ -509,7 +535,23 @@ window.__e2eErrors = [];
 window.addEventListener('error', function(e) { window.__e2eErrors.push(String(e.message || e)); });
 window.addEventListener('load', function() {
   setTimeout(function() {
-    var out = { errors: window.__e2eErrors, details: { title: document.title, hasGoogleTts: typeof window.playGoogleTTS === 'function' } };
+    var hubChip = document.getElementById('portal-header-lesson-hub');
+    var splitBtn = document.getElementById('lesson-viewer-split-wb-btn');
+    var wbDock = document.getElementById('lesson-viewer-wb-dock');
+    var guestHidden = !!(hubChip && getComputedStyle(hubChip).display === 'none' && splitBtn && getComputedStyle(splitBtn).display === 'none');
+    if (typeof window.toggleLessonViewerSplitBoard === 'function') {
+      window.toggleLessonViewerSplitBoard();
+    }
+    var splitOpened = !!(wbDock && wbDock.style.display === 'flex' && document.getElementById('lesson-viewer-wb-canvas'));
+    var out = {
+      errors: window.__e2eErrors,
+      details: {
+        title: document.title,
+        hasGoogleTts: typeof window.playGoogleTTS === 'function',
+        guestHidden: guestHidden,
+        splitOpened: splitOpened
+      }
+    };
     var div = document.createElement('div');
     div.id = '__e2e_result__';
     div.textContent = JSON.stringify(out);
@@ -534,6 +576,10 @@ window.addEventListener('load', function() {
         window.LessonHub.switchReviewSubTab('board');
         out.details.boardRendered = !!document.querySelector('#sec-review .lh-board-frame img');
         window.LessonHub.switchReviewSubTab('vocab');
+        // Test Calendar View Switcher in Left Sidebar (FIX-014)
+        window.LessonHub.setSidebarViewMode('calendar');
+        out.details.calendarRendered = !!(document.getElementById('lh-review-calendar') && document.querySelector('#lh-review-calendar .lh-cal-cell.has-lesson'));
+        window.LessonHub.setSidebarViewMode('list');
         // Test duplicate-free hybrid Mylist add (call twice!)
         window.LessonHub.addSingleVocabToMylist(0);
         window.LessonHub.addSingleVocabToMylist(0);
@@ -546,7 +592,14 @@ window.addEventListener('load', function() {
         window.switchMypageTab('homework');
         out.details.homeworkRendered = document.getElementById('sec-homework').textContent.indexOf('復習ミニクイズ') >= 0;
         window.LessonHub.toggleTeacherPreview();
-        out.details.whiteboardCanvasReady = !!document.getElementById('teacher-wb-canvas');
+        out.details.whiteboardCanvasReady = !!(document.getElementById('teacher-wb-canvas') && document.getElementById('ts-textbook-select'));
+        // Test strict per-student isolation (FIX-014): switching to Connor (0001) & Midori (0012) NEVER leaks 0002's sample words!
+        window.LessonHub.changeTeacherTargetStudent('0001');
+        var connorTxt = document.getElementById('sec-review').textContent;
+        out.details.connorIsolated = (connorTxt.indexOf('髪がボサボサ') === -1 && connorTxt.indexOf('Connor') >= 0);
+        window.LessonHub.changeTeacherTargetStudent('0012');
+        var midoriTxt = document.getElementById('sec-review').textContent;
+        out.details.midoriOwnWords = (midoriTxt.indexOf('髪がボサボサ') === -1 && midoriTxt.indexOf('ピアノをひく') >= 0);
       }
     } catch (ex) {
       out.errors.push('Mypage E2E exception: ' + String(ex));
@@ -559,12 +612,91 @@ window.addEventListener('load', function() {
 });
 </script>
 """
+        e2e_colin_seed = r"""
+<script>
+localStorage.setItem('haku_current_student_id', '0020');
+var __colinCc = [
+  {id:'c_0020_1', word:'いとこ', reading:'いとこ', meaning:{en:'cousin', zh_HK:'堂兄弟姊妹'}, example:{ja:'いとこと話した。', en:'Talked with cousin.'}},
+  {id:'c_0020_2', word:'会', reading:'あう', meaning:{en:'to meet', zh_HK:'見面'}, example:{ja:'友達と会います。', en:'Meet friend.'}},
+  {id:'c_0020_3', word:'デザイナー', reading:'デザイナー', meaning:{en:'designer', zh_HK:'設計師'}, example:{ja:'鈴木さんはデザイナーです。', en:'Ms. Suzuki is a designer.'}},
+  {id:'c_0020_4', word:'半分', reading:'はんぶん', meaning:{en:'half', zh_HK:'一半'}, example:{ja:'半分ずつ食べた。', en:'Ate half each.'}},
+  {id:'c_0020_5', word:'半々', reading:'はんはん', meaning:{en:'fifty-fifty', zh_HK:'一半一半'}, example:{ja:'気持ちが半々だ。', en:'Fifty-fifty.'}},
+  {id:'c_0020_6', word:'タメ口', reading:'ためぐち', meaning:{en:'casual speech', zh_HK:'平輩口吻'}, example:{ja:'タメ口で話す。', en:'Speak casually.'}},
+  {id:'c_0020_7', word:'息子', reading:'むすこ', meaning:{en:'son', zh_HK:'仔'}, example:{ja:'うちの息子です。', en:'Our son.'}},
+  {id:'c_0020_8', word:'どちらさまですか？', reading:'どちらさまですか？', meaning:{en:'Who is calling?', zh_HK:'請問係邊位？'}, example:{ja:'「はい、どちらさまですか？」と聞いた。', en:'Asked who it is.'}},
+  {id:'c_0020_9', word:'追加する', reading:'ついかする', meaning:{en:'to add', zh_HK:'追加'}, example:{ja:'もう一皿追加した。', en:'Ordered one more.'}}
+];
+localStorage.setItem('haku_custom_cards_0020', JSON.stringify(__colinCc));
+var __colinMl = [];
+for (var __n = 1315; __n <= 1397; __n++) __colinMl.push('class_word_' + String(__n).padStart(4, '0'));
+__colinCc.forEach(function(x){ __colinMl.push(x.id); });
+localStorage.setItem('haku_mylist_0020', JSON.stringify(__colinMl));
+</script>
+"""
+        e2e_colin_probe = r"""
+<script>
+window.__e2eErrors = [];
+window.addEventListener('error', function(e) { window.__e2eErrors.push(String(e.message || e)); });
+window.addEventListener('load', function() {
+  setTimeout(function() {
+    var out = { errors: window.__e2eErrors, details: {} };
+    try {
+      out.details.fcBadge = (document.getElementById('mylistCountBadge') || {}).textContent || null;
+      out.details.homeHeader = (document.getElementById('header-saved-count') || {}).textContent || null;
+      out.details.homeHero = (document.getElementById('hero-saved-vocab') || {}).textContent || null;
+      out.details.mypageTab = (document.getElementById('tab-vocab-count') || {}).textContent || null;
+      out.details.upLen = window.UserProgress ? window.UserProgress.getUnifiedMylist().length : -1;
+      // Also verify LessonHub buttons/tabs are strictly HIDDEN for student Colin (0020) (FIX-014)
+      var idxHub = document.getElementById('navTeacherLessonHub');
+      var mpRevTab = document.getElementById('tab-btn-review');
+      out.details.studentHubHidden = true;
+      if (idxHub && getComputedStyle(idxHub).display !== 'none') out.details.studentHubHidden = false;
+      if (mpRevTab && getComputedStyle(mpRevTab).display !== 'none') out.details.studentHubHidden = false;
+
+      // On app.html, also test textbook ★ star live increment & deduplication & unstar
+      if (document.getElementById('header-saved-count') && window.UserProgress) {
+        window.UserProgress.addSavedVocab({ word: 'エンジニア', reading: 'エンジニア', meaning: 'engineer', level: 'Stage1-Lesson1', source: 'textbook' });
+        out.details.afterStarHeader = document.getElementById('header-saved-count').textContent;
+        out.details.afterStarHero = document.getElementById('hero-saved-vocab').textContent;
+        // Duplicate add must NOT increase count beyond 93
+        window.UserProgress.addSavedVocab({ word: 'エンジニア', reading: 'エンジニア', meaning: 'engineer', level: 'Stage1-Lesson1', source: 'textbook' });
+        out.details.afterDupHeader = document.getElementById('header-saved-count').textContent;
+        // Unstar returns to 92
+        window.UserProgress.removeSavedVocab('エンジニア');
+        out.details.afterUnstarHeader = document.getElementById('header-saved-count').textContent;
+      }
+    } catch (ex) {
+      out.errors.push('Colin parity E2E exception: ' + String(ex));
+    }
+    var div = document.createElement('div');
+    div.id = '__e2e_result__';
+    div.textContent = JSON.stringify(out);
+    document.body.appendChild(div);
+  }, 450);
+});
+</script>
+"""
         class E2EHandler(http.server.SimpleHTTPRequestHandler):
             def __init__(self, *args, **kwargs):
                 super().__init__(*args, directory=REPO_ROOT, **kwargs)
             def log_message(self, fmt, *args):
                 pass
             def do_GET(self):
+                if '?__colin_parity=1' in self.path:
+                    clean_path = self.path.split('?', 1)[0].lstrip('/')
+                    fp = os.path.join(REPO_ROOT, clean_path)
+                    if os.path.exists(fp):
+                        with open(fp, 'r', encoding='utf-8', errors='ignore') as f:
+                            body = f.read()
+                        body = body.replace('<head>', '<head>\n' + e2e_colin_seed, 1)
+                        body = body.replace('</body>', e2e_colin_probe + '\n</body>')
+                        data = body.encode('utf-8')
+                        self.send_response(200)
+                        self.send_header('Content-Type', 'text/html; charset=utf-8')
+                        self.send_header('Content-Length', str(len(data)))
+                        self.end_headers()
+                        self.wfile.write(data)
+                        return
                 if '?__e2e_test=1' in self.path:
                     clean_path = self.path.split('?', 1)[0].lstrip('/')
                     fp = os.path.join(REPO_ROOT, clean_path)
@@ -656,12 +788,12 @@ window.addEventListener('load', function() {
             else:
                 ap_d = ap_res.get('details', {})
                 ap_errs = ap_res.get('errors', [])
-                if ap_errs or not ap_d.get('hasGoogleTts'):
+                if ap_errs or not ap_d.get('hasGoogleTts') or not ap_d.get('guestHidden') or not ap_d.get('splitOpened'):
                     fail("F3: 実Chromeブラウザ起動・描画テスト (app.html)", f"errs={ap_errs}, details={ap_d}")
                 else:
-                    ok("F3: 実Google Chrome E2E (app.html 総合ポータル): JSエラー0件 / Google TTS関数ロード OK")
+                    ok("F3: 実Google Chrome E2E (app.html 総合ポータル): JSエラー0件 / Google TTS / 生徒非表示ガード / テキスト横並び板書起動 OK")
 
-            # 4. mypage.html live browser E2E (4 categories + tabbed review + pen-tablet whiteboard + hybrid mylist dedup)
+            # 4. mypage.html live browser E2E (4 categories + calendar switcher + student isolation + pen-tablet whiteboard + hybrid mylist dedup)
             mp_res, mp_err = run_chrome_e2e('mypage.html')
             if mp_err:
                 fail("F4: 実Chromeブラウザ起動・描画テスト (mypage.html)", mp_err)
@@ -669,12 +801,49 @@ window.addEventListener('load', function() {
                 mp_d = mp_res.get('details', {})
                 mp_errs = mp_res.get('errors', [])
                 if (mp_errs or not mp_d.get('has4Tabs') or not mp_d.get('grammarRendered') or
-                        not mp_d.get('boardRendered') or mp_d.get('dedupCount') != 1 or
-                        not mp_d.get('mappedToClassFolder') or not mp_d.get('homeworkRendered') or
-                        not mp_d.get('whiteboardCanvasReady')):
+                        not mp_d.get('boardRendered') or not mp_d.get('calendarRendered') or
+                        mp_d.get('dedupCount') != 1 or not mp_d.get('mappedToClassFolder') or
+                        not mp_d.get('homeworkRendered') or not mp_d.get('whiteboardCanvasReady') or
+                        not mp_d.get('connorIsolated') or not mp_d.get('midoriOwnWords')):
                     fail("F4: 実Chromeブラウザ起動・描画テスト (mypage.html)", f"errs={mp_errs}, details={mp_d}")
                 else:
-                    ok("F4: 実Google Chrome E2E (mypage.html): 4カテゴリ / タブ切替式復習(語彙・文法・板書) / 宿題 / ペンタブ黒板 / 『授業で習った言葉』重複ゼロ登録 すべてOK")
+                    ok("F4: 実Google Chrome E2E (mypage.html): 生徒別データ完全分離 / カレンダー切替 / タブ切替式復習 / 宿題 / テキスト横並び黒板 / 重複ゼロ登録 すべてOK")
+
+            # 5. Cross-page Mylist Count Parity & Textbook Star Live Sync E2E (Colin 0020: 92 == 92 == 92)
+            def run_colin_parity(page_rel):
+                res = subprocess.run(
+                    [CHROME_BIN, '--headless=new', '--disable-gpu', '--no-sandbox', '--virtual-time-budget=3000', '--dump-dom', f'http://127.0.0.1:{port}/{page_rel}?__colin_parity=1'],
+                    capture_output=True, text=True, timeout=20
+                )
+                m = re.search(r'<div id="__e2e_result__">([\s\S]*?)</div>', res.stdout)
+                if not m:
+                    return None, f"Colin parity marker not found on {page_rel}"
+                return json.loads(m.group(1)), None
+
+            c_idx, e_idx = run_colin_parity('index.html')
+            c_app, e_app = run_colin_parity('app.html')
+            c_mp, e_mp = run_colin_parity('mypage.html')
+            if e_idx or e_app or e_mp:
+                fail("F5: 実Chrome 全画面マイリスト件数一致テスト (Colin 0020)", f"{e_idx or e_app or e_mp}")
+            else:
+                d_idx = c_idx.get('details', {})
+                d_app = c_app.get('details', {})
+                d_mp = c_mp.get('details', {})
+                p_errs = (c_idx.get('errors', []) + c_app.get('errors', []) + c_mp.get('errors', []))
+                if (p_errs or
+                        d_idx.get('fcBadge') != '92' or
+                        d_app.get('homeHeader') != '92' or
+                        d_app.get('homeHero') != '92' or
+                        d_mp.get('mypageTab') != '92' or
+                        not d_idx.get('studentHubHidden') or
+                        not d_mp.get('studentHubHidden') or
+                        d_app.get('afterStarHeader') != '93' or
+                        d_app.get('afterStarHero') != '93' or
+                        d_app.get('afterDupHeader') != '93' or
+                        d_app.get('afterUnstarHeader') != '92'):
+                    fail("F5: 実Chrome 全画面マイリスト件数一致・テキスト★即時同期テスト (FIX-013)", f"errs={p_errs}, idx={d_idx}, app={d_app}, mp={d_mp}")
+                else:
+                    ok("F5: 実Google Chrome E2E (FIX-013): Colin(0020) フラッシュカード(92) === ホーム画面(92) === マイページ(92) 完全一致 ＆ テキスト★即時反映(92→93・重複ゼロ・解除92) OK")
         finally:
             httpd.shutdown()
     else:

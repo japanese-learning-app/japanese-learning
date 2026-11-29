@@ -6404,7 +6404,7 @@
   // --- Data Loading & Persistence ---
   function initData() {
     // Master data version check to ensure newly added cards & furigana updates are immediately visible
-    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261129_2350';
+    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261130_0214';
     const savedVersion = localStorage.getItem('haku_vocab_version');
 
     // 🛡️ Active Auto-Heal: Purge/clean any cards in localStorage where meaning was polluted with "vs" distinction
@@ -8811,10 +8811,19 @@
     const seedIds = new Set((window.INITIAL_VOCAB_DATA || []).map(c => c.id));
     const classIds = new Set((window.CLASS_VOCAB_DATA || []).map(c => c.id));
     const customCardsToSync = [];
+    const seenSyncIds = new Set();
+    const seenSyncWords = new Set();
     mylistSet.forEach(cId => {
       if (!seedIds.has(cId) && !classIds.has(cId) && !cId.startsWith('class_word_')) {
         const resolvedCard = getCardById(cId);
-        if (resolvedCard && !isStubCard(resolvedCard) && !resolvedCard.isRebuilt && !isCorruptedCard(resolvedCard)) customCardsToSync.push(resolvedCard);
+        if (resolvedCard && !isStubCard(resolvedCard) && !resolvedCard.isRebuilt && !isCorruptedCard(resolvedCard)) {
+          const wKey = (resolvedCard.word || '').trim();
+          if (!seenSyncIds.has(resolvedCard.id) && (!wKey || !seenSyncWords.has(wKey))) {
+            seenSyncIds.add(resolvedCard.id);
+            if (wKey) seenSyncWords.add(wKey);
+            customCardsToSync.push(resolvedCard);
+          }
+        }
       }
     });
 
@@ -9513,7 +9522,15 @@
       });
 
       if (customModified) {
-        localStorage.setItem(`haku_custom_cards_${studentPrefix}`, JSON.stringify(studentCustom));
+        const dedupedStudentCustom = [];
+        const seenScIds = new Set();
+        studentCustom.forEach(sc => {
+          if (sc && sc.id && !seenScIds.has(sc.id)) {
+            seenScIds.add(sc.id);
+            dedupedStudentCustom.push(sc);
+          }
+        });
+        localStorage.setItem(`haku_custom_cards_${studentPrefix}`, JSON.stringify(dedupedStudentCustom));
         localStorage.setItem('haku_all_custom_cards', JSON.stringify(allCustom));
         localStorage.setItem('haku_vocab_data', JSON.stringify(vocabList));
       }
@@ -9526,11 +9543,19 @@
 
     updateMylistBadge();
 
+    try {
+      if (window._fcMylistBroadcast) {
+        window._fcisBroadcasting = true;
+        window._fcMylistBroadcast.postMessage({ type: 'mylist_updated', studentId: studentPrefix, ts: Date.now() });
+        window._fcisBroadcasting = false;
+      }
+    } catch (e) {}
+
     // Trigger asynchronous cloud sync to persist on all devices!
     syncStudentToCloud(studentPrefix);
   }
 
-  // Listen for changes from JLPT pages / other tabs / UserProgress cloud sync
+  // Listen for changes from JLPT pages / Portal / Textbooks / other tabs / UserProgress cloud sync
   function refreshUnifiedMylistUI() {
     loadMylistForCurrentStudent();
     updateMylistBadge();
@@ -9540,6 +9565,16 @@
     const jv = document.getElementById('viewJlpt');
     if (jv && !jv.classList.contains('hidden') && typeof renderJlptPage === 'function') renderJlptPage();
   }
+  try {
+    if (typeof BroadcastChannel !== 'undefined') {
+      window._fcMylistBroadcast = new BroadcastChannel('haku_mylist_sync');
+      window._fcMylistBroadcast.onmessage = (ev) => {
+        if (!window._fcisBroadcasting && ev && ev.data && ev.data.type === 'mylist_updated') {
+          refreshUnifiedMylistUI();
+        }
+      };
+    }
+  } catch (e) {}
   window.addEventListener('storage', (e) => {
     if (!e || !e.key) return;
     const studentPrefix = currentStudent ? currentStudent.id : 'guest';
@@ -12795,12 +12830,15 @@
             let cleanExJa = exJa.trim();
             let extractedExTrans = '';
 
-            const matchExWithTrans = cleanExJa.match(/^([\s\S]*?[。！？](?:\s*[（\(][\u3040-\u309F\u30A0-\u30FF・ー\s、。]+[）\)])?)\s*([^（\(]+.*)$/);
-            if (matchExWithTrans) {
-              cleanExJa = matchExWithTrans[1].trim();
-              extractedExTrans = matchExWithTrans[2].trim();
-            } else if (exTrans) {
+            if (exTrans) {
+              // 別カラムに訳文がある場合は日本語例文内の「〜ですか？」等で誤分割しない
               extractedExTrans = exTrans.trim();
+            } else {
+              const matchExWithTrans = cleanExJa.match(/^([\s\S]*?[。！？](?:」|』)?(?:\s*[（\(][\u3040-\u309F\u30A0-\u30FF・ー\s、。]+[）\)])?)\s+([^（\(「』」]+.*)$/);
+              if (matchExWithTrans) {
+                cleanExJa = matchExWithTrans[1].trim();
+                extractedExTrans = matchExWithTrans[2].trim();
+              }
             }
 
             cleanExJa = cleanExJa.replace(/\s*[（\(][\u3040-\u309F\u30A0-\u30FF・ー\s、。]+[）\)]\s*$/, '').trim();
@@ -12808,12 +12846,14 @@
 
             resolvedJa = cleanExJa;
             if (extractedExTrans) {
+              const trailingEnMatch = extractedExTrans.match(/\(([^()]*[a-zA-Z]{2,}[^()]*)\)\s*$/);
+              const extractedEnOnly = trailingEnMatch ? trailingEnMatch[1].trim() : (isEnglish(extractedExTrans) ? extractedExTrans : '');
               resolvedZhTW = extractedExTrans;
               resolvedZhCN = extractedExTrans;
               resolvedZhHK = extractedExTrans;
-              resolvedEn = isEnglish(extractedExTrans) ? extractedExTrans : resolvedJa;
+              resolvedEn = extractedEnOnly || resolvedJa;
               resolvedKo = extractedExTrans;
-              resolvedFr = extractedExTrans;
+              resolvedFr = extractedEnOnly || extractedExTrans;
             } else {
               resolvedEn = resolvedJa;
               resolvedZhTW = resolvedJa;

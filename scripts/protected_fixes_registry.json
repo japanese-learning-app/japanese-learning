@@ -73,6 +73,18 @@
       "category": "生徒マイページ4カテゴリ・タブ切替式授業復習・ペンタブ板書・宿題日記・ハイブリッドマイリスト連携",
       "requirement": "mypage.html＋js/lesson_hub.jsで4大カテゴリ（①進捗・弱点 ②マイリスト ③授業の復習[日付インデックス＋単語/文法クリニック/板書の3タブ切替・縦スクロール不要] ④宿題[復習クイズ＆手書き写真WebP圧縮/タイピング日記提出]）と先生用ペンタブ筆圧対応黒板(#teacher-wb-canvas)＆生徒別自動/手動ハイブリッド『授業で習った言葉』重複ゼロ登録を維持する",
       "automated_check": "verify_all_regressions.py:E3 + F4 Chrome E2E mypage.html & LessonHub check"
+    },
+    {
+      "id": "FIX-013",
+      "category": "全画面マイリスト件数100%完全一致 ＆ テキスト内★保存・クラウド双方向即時同期（Colin 0020含む全生徒）",
+      "requirement": "フラッシュカード(index.html #mylistCountBadge)・総合ポータルホーム(app.html #header-saved-count / #hero-saved-vocab)・マイページ(mypage.html #tab-vocab-count / #stat-saved-vocab)の3画面すべてで、授業単語DB(CLASS_VOCAB_DATA)・基本語彙(INITIAL_VOCAB_DATA)・JLPT語彙(JLPT_VOCAB)・カスタム単語・テキスト保存語彙を同一基準(単語名正規化重複排除＋removedIds尊重)で集計し、1語のズレも発生させないこと。app.html初期表示200ms後の0件上書きバグ再発防止、テキストiframe内★保存の親画面即時反映＆RESTフォールバック付きクラウド同期、TSVインポート時のカギ括弧内「？」誤分割防止を維持する",
+      "automated_check": "verify_all_regressions.py:C5 + E3 + F5 Chrome E2E Cross-Page Mylist Parity & Textbook Star Live Sync Test"
+    },
+    {
+      "id": "FIX-014",
+      "category": "授業復習・宿題の生徒非表示ロック・生徒別完全データ分離・カレンダー切替・テキスト横並び板書＆直接赤ペン",
+      "requirement": "①全画面(index.html/app.html/mypage.html)で『授業復習・宿題』『先生用ペンタブ黒板』『③授業の復習』『④宿題』をデフォルトで生徒・未ログインから完全非表示(先生ログイン時のみ表示、生徒別公開スイッチ付)にする。②生徒ごとに復習・宿題・日記・過去授業単語を完全分離し、他生徒に見本データ(髪がボサボサ等)が一切混入しないようにする。③復習左サイドバーで『📋リスト一覧 ⇄ 📅カレンダー』切替を可能にする。④総合ポータルのテキスト閲覧画面(#modal-lesson-viewer)および先生スタジオでテキストを開きながら横並びペンタブ板書＆直接赤ペン書込＆生徒別板書保存ができること",
+      "automated_check": "verify_all_regressions.py:F3 + F4 + F5 Chrome E2E student invisibility, isolation, calendar & split textbook whiteboard check"
     }
   ]
 }
