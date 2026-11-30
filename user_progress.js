@@ -664,6 +664,11 @@
         }
       }
 
+      // 6. 生徒別の宿題・日記・授業復習ノートの非破壊マージ同期（他生徒混入ゼロ・完了/添削ステータス優先保持）
+      if (this.applyLessonHubCloudFields(studentId, cloudData)) {
+        modified = true;
+      }
+
       this.ensureStudentBaselineMylist(studentId);
 
       if (modified) {
@@ -881,6 +886,244 @@
         });
       } catch (err) {
         console.warn('Cloud sync push REST notice:', err);
+      }
+    }
+
+    // 生徒別の宿題配列をID単位で非破壊マージ（生徒の完了状態・先生の確認済状態を両方保持、実在生徒への見本混入も除外）
+    mergeStudentHomeworkArrays(studentId, localArr, cloudArr) {
+      const isDemo = (String(studentId) === '0022');
+      const filterValid = (arr) => (Array.isArray(arr) ? arr : []).filter(h => {
+        if (!h || !h.id) return false;
+        if (!isDemo && (h.id === 'hw_sample_quiz_1129' || h.id === 'hw_sample_diary_prompt')) return false;
+        return true;
+      });
+      const loc = filterValid(localArr);
+      const cld = filterValid(cloudArr);
+      const map = new Map();
+      const order = [];
+      const upsert = (item, fromCloud) => {
+        const prev = map.get(item.id);
+        if (!prev) {
+          map.set(item.id, { ...item });
+          order.push(item.id);
+        } else {
+          const completed = !!(prev.completed || item.completed);
+          const teacherChecked = !!(prev.teacherChecked || item.teacherChecked);
+          map.set(item.id, {
+            ...(fromCloud ? item : prev),
+            ...(fromCloud ? prev : item),
+            completed,
+            score: (prev.score !== null && prev.score !== undefined) ? prev.score : item.score,
+            completedAt: prev.completedAt || item.completedAt || null,
+            teacherChecked,
+            teacherCheckedAt: prev.teacherCheckedAt || item.teacherCheckedAt || null
+          });
+        }
+      };
+      loc.forEach(h => upsert(h, false));
+      cld.forEach(h => upsert(h, true));
+      return order.map(id => map.get(id));
+    }
+
+    mergeStudentDiaryArrays(studentId, localArr, cloudArr) {
+      const isDemo = (String(studentId) === '0022');
+      const filterValid = (arr) => (Array.isArray(arr) ? arr : []).filter(d => {
+        if (!d || !d.id) return false;
+        if (!isDemo && d.id === 'diary_sample_1') return false;
+        return true;
+      });
+      const loc = filterValid(localArr);
+      const cld = filterValid(cloudArr);
+      const map = new Map();
+      const order = [];
+      const upsert = (item) => {
+        const prev = map.get(item.id);
+        if (!prev) {
+          map.set(item.id, { ...item });
+          order.push(item.id);
+        } else {
+          const reviewed = (prev.status === 'reviewed' || item.status === 'reviewed');
+          const revSrc = prev.status === 'reviewed' ? prev : item;
+          map.set(item.id, {
+            ...prev,
+            ...item,
+            status: reviewed ? 'reviewed' : (prev.status || item.status || 'pending'),
+            teacherCorrectedText: revSrc.teacherCorrectedText || prev.teacherCorrectedText || item.teacherCorrectedText || '',
+            teacherComment: revSrc.teacherComment || prev.teacherComment || item.teacherComment || '',
+            teacherAnnotatedDataUrl: revSrc.teacherAnnotatedDataUrl || prev.teacherAnnotatedDataUrl || item.teacherAnnotatedDataUrl || '',
+            stamp: revSrc.stamp || prev.stamp || item.stamp || ''
+          });
+        }
+      };
+      loc.forEach(upsert);
+      cld.forEach(upsert);
+      return order.map(id => map.get(id));
+    }
+
+    mergeStudentReviewArrays(studentId, localArr, cloudArr) {
+      const isDemo = (String(studentId) === '0022');
+      const filterValid = (arr) => (Array.isArray(arr) ? arr : []).filter(r => {
+        if (!r || !r.id || r.isLegacyArchive) return false;
+        if (!isDemo && (r.id === 'rev_sample_20261129' || r.isSample)) return false;
+        return true;
+      });
+      const loc = filterValid(localArr);
+      const cld = filterValid(cloudArr);
+      const map = new Map();
+      const order = [];
+      const upsert = (item) => {
+        const prev = map.get(item.id);
+        if (!prev) {
+          map.set(item.id, { ...item });
+          order.push(item.id);
+        } else {
+          const boards = (item.boards || []).length >= (prev.boards || []).length ? (item.boards || []) : (prev.boards || []);
+          const vocab = (item.vocab || []).length >= (prev.vocab || []).length ? (item.vocab || []) : (prev.vocab || []);
+          const grammar = (item.grammar || []).length >= (prev.grammar || []).length ? (item.grammar || []) : (prev.grammar || []);
+          map.set(item.id, { ...prev, ...item, boards, vocab, grammar });
+        }
+      };
+      loc.forEach(upsert);
+      cld.forEach(upsert);
+      return order.map(id => map.get(id));
+    }
+
+    applyLessonHubCloudFields(studentId, cloudData) {
+      if (!studentId || studentId === 'guest' || studentId === 'haku' || studentId === 'admin' || !cloudData) return false;
+      const sid = String(studentId);
+      let hubChanged = false;
+
+      if (Array.isArray(cloudData.lessonHomework)) {
+        const hwKey = `haku_student_homework_${sid}`;
+        let localHw = [];
+        try { localHw = JSON.parse(localStorage.getItem(hwKey) || '[]'); } catch (e) { localHw = []; }
+        const mergedHw = this.mergeStudentHomeworkArrays(sid, localHw, cloudData.lessonHomework);
+        const nextJson = JSON.stringify(mergedHw);
+        if (nextJson !== localStorage.getItem(hwKey)) {
+          localStorage.setItem(hwKey, nextJson);
+          hubChanged = true;
+        }
+      }
+
+      if (Array.isArray(cloudData.lessonDiaries)) {
+        const dyKey = `haku_student_diaries_${sid}`;
+        let localDy = [];
+        try { localDy = JSON.parse(localStorage.getItem(dyKey) || '[]'); } catch (e) { localDy = []; }
+        const mergedDy = this.mergeStudentDiaryArrays(sid, localDy, cloudData.lessonDiaries);
+        const nextJson = JSON.stringify(mergedDy);
+        if (nextJson !== localStorage.getItem(dyKey)) {
+          localStorage.setItem(dyKey, nextJson);
+          hubChanged = true;
+        }
+      }
+
+      if (Array.isArray(cloudData.lessonReviews)) {
+        const rvKey = `haku_lesson_reviews_${sid}`;
+        let localRv = [];
+        try { localRv = JSON.parse(localStorage.getItem(rvKey) || '[]'); } catch (e) { localRv = []; }
+        const mergedRv = this.mergeStudentReviewArrays(sid, localRv, cloudData.lessonReviews);
+        const nextJson = JSON.stringify(mergedRv);
+        if (nextJson !== localStorage.getItem(rvKey)) {
+          localStorage.setItem(rvKey, nextJson);
+          hubChanged = true;
+        }
+      }
+
+      if (typeof cloudData.lessonHubVisibleToStudent === 'boolean') {
+        const visKey = `haku_lesson_hub_visible_${sid}`;
+        const valStr = cloudData.lessonHubVisibleToStudent ? 'true' : 'false';
+        if (localStorage.getItem(visKey) !== valStr) {
+          localStorage.setItem(visKey, valStr);
+          hubChanged = true;
+        }
+      }
+
+      if (typeof cloudData.autoClassMylist === 'boolean') {
+        const autoKey = `haku_auto_class_mylist_${sid}`;
+        const autoStr = cloudData.autoClassMylist ? 'true' : 'false';
+        if (localStorage.getItem(autoKey) !== autoStr) {
+          localStorage.setItem(autoKey, autoStr);
+          hubChanged = true;
+        }
+      }
+
+      if (hubChanged && typeof window !== 'undefined' && window.AppAuth && typeof window.AppAuth.updateAllHeaderUI === 'function') {
+        window.AppAuth.updateAllHeaderUI();
+      }
+      return hubChanged;
+    }
+
+    async pullLessonHubForStudent(targetStudentId) {
+      if (isE2ESandbox()) return false;
+      const sid = String(targetStudentId || this.getCurrentStudentId() || '');
+      if (!sid || sid === 'guest' || sid === 'haku' || sid === 'admin') return false;
+      try {
+        const token = await this.getRestIdToken(sid);
+        if (!token) return false;
+        const url = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/students/${encodeURIComponent(sid)}`;
+        const resp = await fetch(url, { headers: { 'Authorization': `Bearer ${token}` } });
+        if (!resp.ok) return false;
+        const cloudData = fromFirestoreDoc(await resp.json());
+        if (!cloudData) return false;
+        return this.applyLessonHubCloudFields(sid, cloudData);
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async syncLessonHubForStudent(targetStudentId) {
+      if (isE2ESandbox()) return false;
+      const sid = String(targetStudentId || this.getCurrentStudentId() || '');
+      if (!sid || sid === 'guest' || sid === 'haku' || sid === 'admin') return false;
+      try {
+        const token = await this.getRestIdToken(sid);
+        if (!token) return false;
+        const baseUrl = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/students/${encodeURIComponent(sid)}`;
+
+        let localHw = [];
+        let localDy = [];
+        let localRv = [];
+        try { localHw = JSON.parse(localStorage.getItem(`haku_student_homework_${sid}`) || '[]'); } catch (e) {}
+        try { localDy = JSON.parse(localStorage.getItem(`haku_student_diaries_${sid}`) || '[]'); } catch (e) {}
+        try { localRv = JSON.parse(localStorage.getItem(`haku_lesson_reviews_${sid}`) || '[]'); } catch (e) {}
+
+        // クラウド上の相手側更新（生徒の完了・先生の添削）を消さないよう送信前に事前マージ
+        try {
+          const getResp = await fetch(baseUrl, { headers: { 'Authorization': `Bearer ${token}` } });
+          if (getResp.ok) {
+            const cd = fromFirestoreDoc(await getResp.json());
+            if (cd) {
+              localHw = this.mergeStudentHomeworkArrays(sid, localHw, cd.lessonHomework);
+              localDy = this.mergeStudentDiaryArrays(sid, localDy, cd.lessonDiaries);
+              localRv = this.mergeStudentReviewArrays(sid, localRv, cd.lessonReviews);
+              localStorage.setItem(`haku_student_homework_${sid}`, JSON.stringify(localHw));
+              localStorage.setItem(`haku_student_diaries_${sid}`, JSON.stringify(localDy));
+              localStorage.setItem(`haku_lesson_reviews_${sid}`, JSON.stringify(localRv));
+            }
+          }
+        } catch (e) {}
+
+        const payloadData = {
+          lessonHomework: localHw,
+          lessonDiaries: localDy,
+          lessonReviews: localRv,
+          lessonHubVisibleToStudent: localStorage.getItem(`haku_lesson_hub_visible_${sid}`) === 'true',
+          autoClassMylist: localStorage.getItem(`haku_auto_class_mylist_${sid}`) === 'true'
+        };
+        const fields = {};
+        Object.keys(payloadData).forEach(k => { fields[k] = toFirestoreValue(payloadData[k]); });
+        const mask = Object.keys(payloadData).map(k => `updateMask.fieldPaths=${encodeURIComponent(k)}`).join('&');
+        const patchResp = await fetch(`${baseUrl}?${mask}`, {
+          method: 'PATCH',
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ fields })
+        });
+        return patchResp.ok;
+      } catch (e) {
+        return false;
       }
     }
 

@@ -695,6 +695,9 @@
         });
         if (changed) {
           localStorage.setItem(key, JSON.stringify(list));
+          if (typeof window !== 'undefined' && window.UserProgress && typeof window.UserProgress.syncLessonHubForStudent === 'function') {
+            window.UserProgress.syncLessonHubForStudent(String(studentId));
+          }
           this.broadcastAuthSync();
           this.updateAllHeaderUI();
         }

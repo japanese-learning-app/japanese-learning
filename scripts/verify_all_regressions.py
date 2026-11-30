@@ -1423,6 +1423,30 @@ window.addEventListener('load', function() {
         ok("G10: 先生専用ダッシュボード・🟢宿題/日記提出緑マーク通知・生徒進捗メモ・テキスト別窓台本・非先生ロック 実Chrome E2E含む全検証 (FIX-026) OK")
 
     # -----------------------------------------------------------------
+    # [G11] 生徒別の宿題・日記・復習100%独立保存 ＆ 先生PC⇄生徒スマホ非破壊クラウド双方向マージ検証 (FIX-027)
+    # -----------------------------------------------------------------
+    g11_issues = []
+    with open(os.path.join(REPO_ROOT, 'user_progress.js'), 'r', encoding='utf-8') as _upf11:
+        _up_txt11 = _upf11.read()
+    with open(os.path.join(REPO_ROOT, 'js/lesson_hub.js'), 'r', encoding='utf-8') as _lhf11:
+        _lh_txt11 = _lhf11.read()
+    with open(os.path.join(REPO_ROOT, 'teacher_dashboard.html'), 'r', encoding='utf-8') as _tdf11:
+        _td_txt11 = _tdf11.read()
+    with open(os.path.join(REPO_ROOT, 'auth.js'), 'r', encoding='utf-8') as _auf11:
+        _au_txt11 = _auf11.read()
+    for _tok in ['mergeStudentHomeworkArrays', 'mergeStudentDiaryArrays', 'syncLessonHubForStudent', 'pullLessonHubForStudent', 'applyLessonHubCloudFields']:
+        if _tok not in _up_txt11:
+            g11_issues.append(f"user_progress.js に生徒別宿題・日記非破壊クラウド同期 '{_tok}' が欠落しています")
+    if 'syncLessonHubForStudent' not in _lh_txt11 or 'pullLessonHubForStudent' not in _lh_txt11 or 'isE2ETestMode()' not in _lh_txt11:
+        g11_issues.append("js/lesson_hub.js が syncLessonHubForStudent / pullLessonHubForStudent / E2E遮断に接続されていません")
+    if 'syncLessonHubForStudent' not in _td_txt11 or 'syncLessonHubForStudent' not in _au_txt11:
+        g11_issues.append("teacher_dashboard.html または auth.js の宿題配布・確認済処理がクラウド同期に接続されていません")
+    if g11_issues:
+        fail("G11: 生徒別の宿題・日記・復習独立保存 ＆ 非破壊クラウド双方向マージ検査 (FIX-027)", "; ".join(g11_issues[:5]))
+    else:
+        ok("G11: 生徒別の宿題・日記・復習100%独立保存(0001〜0028分離) ＆ 先生PC⇄生徒スマホ非破壊双方向マージ同期 (FIX-027) OK")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

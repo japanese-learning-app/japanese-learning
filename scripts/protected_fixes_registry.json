@@ -1,7 +1,7 @@
 {
   "version": "2026-11-30",
-  "min_protected_fixes": 26,
-  "min_regression_checks": 39,
+  "min_protected_fixes": 27,
+  "min_regression_checks": 40,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -160,6 +160,12 @@
       "category": "先生専用ダッシュボード(teacher_dashboard.html)・🟢宿題/日記提出の緑マーク通知・生徒別進捗＆次回メモ・テキスト別窓台本ボタン",
       "requirement": "①先生専用ダッシュボード(teacher_dashboard.html / public/teacher_dashboard.html)を完備し、未ログイン・生徒アクセス時は完全ロック(#teacher-lock-screen)して中身を一切露出しないこと。②auth.jsに全生徒の未確認宿題完了・未添削日記を集計するgetStudentSubmissionSummary/getAllSubmissionsSummaryと確認済化(markStudentHomeworkChecked)・生徒メモ保存(saveTeacherStudentNote)を備え、提出がある場合は先生バー(#gtb-submission-green-badge)・生徒一覧カード([data-green-submission-badge])・管理画面に🟢緑マークで即時通知すること。③index.html管理画面の先生ID行クリック＆上部カードからダッシュボードへ遷移でき、app.htmlテキスト画面右上に先生専用の『📖 台本（別窓）』ボタン(#lesson-viewer-script-btn)を備えること",
       "automated_check": "verify_all_regressions.py:G10 + Chrome E2E teacher_dashboard.html test"
+    },
+    {
+      "id": "FIX-027",
+      "category": "生徒別の宿題・日記・復習ノート100%独立保存 ＆ 先生PC⇄生徒スマホ間の非破壊クラウド双方向マージ同期",
+      "requirement": "①宿題(haku_student_homework_{id})・日記(haku_student_diaries_{id})・授業復習(haku_lesson_reviews_{id})を全生徒(0001〜0028)ごとにローカル＆Firestore(students/{id})の両方で100%独立保存し他生徒への混入を永久ゼロに保つこと。②user_progress.jsのmergeStudentHomeworkArrays/mergeStudentDiaryArrays/syncLessonHubForStudent/pullLessonHubForStudentにより、先生側の新規宿題配布・確認済化(teacherChecked)と生徒側の宿題完了(completed/score)・日記提出を互いの上書き消失なしで双方向マージし、E2Eテスト時は本番Firestoreを完全遮断すること",
+      "automated_check": "verify_all_regressions.py:G11"
     }
   ]
 }

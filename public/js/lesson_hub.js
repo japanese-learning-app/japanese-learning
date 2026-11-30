@@ -470,7 +470,12 @@
 
   function pushLessonHubCloud(studentId) {
     try {
-      if (!studentId || !window.firebase || !firebase.apps || !firebase.apps.length) return;
+      if (!studentId || isE2ETestMode()) return;
+      if (window.UserProgress && typeof window.UserProgress.syncLessonHubForStudent === 'function') {
+        window.UserProgress.syncLessonHubForStudent(studentId);
+        return;
+      }
+      if (!window.firebase || !firebase.apps || !firebase.apps.length) return;
       const db = firebase.firestore();
       db.collection('students').doc(studentId).set({
         lessonReviews: getStoredReviewsOnly(studentId),
@@ -485,7 +490,14 @@
 
   function pullLessonHubCloud(studentId) {
     try {
-      if (!studentId || cloudPulledStudents.has(studentId)) return;
+      if (!studentId || isE2ETestMode()) return;
+      if (window.UserProgress && typeof window.UserProgress.pullLessonHubForStudent === 'function') {
+        window.UserProgress.pullLessonHubForStudent(studentId).then(changed => {
+          if (changed) renderAllHubViews();
+        }).catch(() => {});
+        return;
+      }
+      if (cloudPulledStudents.has(studentId)) return;
       if (!window.firebase || !firebase.apps || !firebase.apps.length) return;
       cloudPulledStudents.add(studentId);
       const db = firebase.firestore();
