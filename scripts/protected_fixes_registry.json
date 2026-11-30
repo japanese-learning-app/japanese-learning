@@ -1,7 +1,7 @@
 {
   "version": "2026-11-30",
-  "min_protected_fixes": 24,
-  "min_regression_checks": 37,
+  "min_protected_fixes": 25,
+  "min_regression_checks": 38,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -148,6 +148,12 @@
       "category": "ライティング練習PDFカタカナの手書き風(Klee One)フォント統一 ＆ 拗音・特殊音2文字（キョ等）の完全発音保証",
       "requirement": "①練習用紙プリント＆A4横PDFスタジオ(js/kana_print_sheet_engine.js)およびかな練習グリッド・テスト解答(app.html)において、カタカナもひらがな・最初のなぞり書きと同一の手書き風教科書体フォント('Klee One')で表示・印刷・PDF出力されること（カタカナのみゴシック体へフォールバックする分岐を完全撤廃しdocument.fonts.ready待機付き）。②かな練習画面の発音ボタン(playCurrentKanaAudio)が2文字の拗音・特殊音（キョ・キャ・ティ・ファ等）で1文字目('キ')だけ再生してしまうバグを永久防止し、必ず選択中の全文字(currentSelectedKana.char)を発音すること",
       "automated_check": "verify_all_regressions.py:G8"
+    },
+    {
+      "id": "FIX-025",
+      "category": "フラッシュカード画面(index.html)の単語専用化（授業復習・宿題/板書セクションの完全撤去）",
+      "requirement": "フラッシュカード専用ページ(index.html / public/index.html)は単語学習専用とし、ナビゲーションバーから『授業復習・宿題』(#navTeacherLessonHub)を完全削除し、auth.jsの先生専用トップバー(#global-teacher-session-bar)からもフラッシュカード画面上では『📒 復習・板書』リンク(mypage.html?tab=review)を表示しないこと（総合ポータル app.html およびマイページ mypage.html の授業復習・宿題・板書機能はそのまま維持すること）",
+      "automated_check": "verify_all_regressions.py:G9"
     }
   ]
 }

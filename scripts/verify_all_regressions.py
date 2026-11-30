@@ -792,6 +792,7 @@ window.addEventListener('load', function() {
         await window.AppAuth.login('haku', 'ppooiillkk');
         var gtb = document.getElementById('global-teacher-session-bar');
         out.details.teacherBarVisible = !!(gtb && getComputedStyle(gtb).display !== 'none');
+        out.details.appHasGtbLessonHub = !!document.getElementById('gtb-lesson-hub-link');
         window.AppAuth.switchTeacherTargetStudent('0012');
         out.details.switchedId = window.AppAuth.getCurrentStudent() ? window.AppAuth.getCurrentStudent().id : '';
         out.details.stillTeacherAfterSwitch = !!(window.AppAuth.hasTeacherSession() && window.AppAuth.isTeacher());
@@ -824,6 +825,7 @@ window.addEventListener('load', function() {
         out.details.fcAdminPreserved = !!(adminBtn && !adminBtn.classList.contains('hidden'));
         var gtbIdx = document.getElementById('global-teacher-session-bar');
         out.details.fcTeacherBarVisible = !!(gtbIdx && getComputedStyle(gtbIdx).display !== 'none');
+        out.details.fcNoLessonHubAnywhere = !document.getElementById('navTeacherLessonHub') && !document.querySelector('a[href*="mypage.html?tab=review"]');
         // Switch student via Global Teacher Bar API directly on index.html -> Korean student 0003
         window.AppAuth.switchTeacherTargetStudent('0003');
         await new Promise(function(r) { setTimeout(r, 80); });
@@ -922,6 +924,8 @@ window.addEventListener('load', function() {
                 last_err = f"Chrome E2E marker not found (exit={res.returncode})"
             return None, last_err
 
+        _g9_e2e_da = None
+        _g9_e2e_di = None
         try:
             # 1. index.html live browser E2E
             idx_res, idx_err = run_chrome_e2e('index.html')
@@ -1057,6 +1061,8 @@ window.addEventListener('load', function() {
             else:
                 da = ts_app.get('details', {})
                 di = ts_idx.get('details', {})
+                _g9_e2e_da = da
+                _g9_e2e_di = di
                 t_errs = ts_app.get('errors', []) + ts_idx.get('errors', [])
                 if (t_errs or
                         not da.get('teacherBarVisible') or
@@ -1282,6 +1288,36 @@ window.addEventListener('load', function() {
         fail("G8: ライティング練習PDFカタカナ手書き風フォント(Klee One)統一 ＆ 拗音・特殊音2文字完全発音検査 (FIX-024)", "; ".join(g8_issues[:5]))
     else:
         ok("G8: ライティング練習PDFカタカナ手書き風(Klee One)フォント統一 ＆ 拗音・特殊音('キョ'等)2文字完全発音 (FIX-024) OK")
+
+    # -----------------------------------------------------------------
+    # [G9] フラッシュカード専用ページ(index.html)から授業復習・宿題/板書セクションを完全撤去し単語特化を維持 (FIX-025)
+    # -----------------------------------------------------------------
+    g9_issues = []
+    for _fc_rel in ['index.html', 'public/index.html']:
+        with open(os.path.join(REPO_ROOT, _fc_rel), 'r', encoding='utf-8') as _fcf:
+            _fc_txt = _fcf.read()
+        for _forbid in ['navTeacherLessonHub', 'mypage.html?tab=review', '授業復習・宿題']:
+            if _forbid in _fc_txt:
+                g9_issues.append(f"{_fc_rel} にフラッシュカード不要な授業復習要素 '{_forbid}' が残存しています")
+    for _auth_rel in ['auth.js', 'public/auth.js']:
+        with open(os.path.join(REPO_ROOT, _auth_rel), 'r', encoding='utf-8') as _auf:
+            _au_txt = _auf.read()
+        if 'isFlashcardPage' not in _au_txt or '(!previewOn && !isFlashcardPage)' not in _au_txt:
+            g9_issues.append(f"{_auth_rel} にフラッシュカード画面での『復習・板書』リンク非表示ガード(isFlashcardPage)が欠落しています")
+    if 'portal-header-lesson-hub' not in _app_txt7:
+        g9_issues.append("app.html の総合ポータル側『授業復習・宿題』(portal-header-lesson-hub) が誤って消えています")
+    with open(os.path.join(REPO_ROOT, 'mypage.html'), 'r', encoding='utf-8') as _mpf9:
+        if 'tab-btn-review' not in _mpf9.read():
+            g9_issues.append("mypage.html の『授業の復習』タブ(tab-btn-review) が誤って消えています")
+    if CHROME_BIN and _g9_e2e_di is not None and _g9_e2e_da is not None:
+        if not _g9_e2e_di.get('fcNoLessonHubAnywhere'):
+            g9_issues.append("実Chrome E2E: 先生ログイン中のindex.htmlに授業復習・板書リンクが残存しています")
+        if not _g9_e2e_da.get('appHasGtbLessonHub'):
+            g9_issues.append("実Chrome E2E: 総合ポータル(app.html)の先生バーから『復習・板書』リンクが欠落しています")
+    if g9_issues:
+        fail("G9: フラッシュカード画面(index.html) 単語専用化（授業復習・宿題/板書セクション完全撤去）検査 (FIX-025)", "; ".join(g9_issues[:5]))
+    else:
+        ok("G9: フラッシュカード画面(index.html) 単語専用化（ナビ＆先生バーから授業復習・宿題/板書を完全撤去・ポータル側は維持） (FIX-025) OK")
 
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)

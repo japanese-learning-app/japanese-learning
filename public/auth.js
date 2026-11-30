@@ -582,6 +582,7 @@
       }
 
       const previewOn = this.isStudentPreviewMode();
+      const isFlashcardPage = !!(document.getElementById('navStudy') && document.getElementById('viewFlashcards'));
       const curSid = (this.currentStudent && this.currentStudent.id) ? this.currentStudent.id : 'haku';
       const students = this.getStudents().filter(st => st && st.id !== 'haku' && st.id !== 'admin');
       const langShort = { en: 'EN', ko: 'KO', zh_TW: 'TW', zh_CN: 'CN', zh_HK: 'HK', fr: 'FR', ja: 'JA' };
@@ -617,8 +618,8 @@
             <button type="button" id="gtb-toggle-preview-btn" onclick="window.AppAuth.toggleStudentViewPreview()" style="background:${previewOn ? '#FEF08A' : 'rgba(255,255,255,0.16)'}; color:${previewOn ? '#78350F' : '#FFFFFF'}; border:1px solid ${previewOn ? '#FDE047' : 'rgba(255,255,255,0.35)'}; border-radius:999px; padding:4px 11px; font-size:11.5px; font-weight:800; cursor:pointer; white-space:nowrap;">
               ${previewOn ? '🌸 1クリックで先生画面に戻る' : '👁️ 生徒目線で見る'}
             </button>
-            ${!previewOn ? `
-              <a href="mypage.html?tab=review" style="background:#FDF2F8; color:#9D174D; border:1px solid #FBCFE8; border-radius:999px; padding:4px 10px; font-size:11.5px; font-weight:800; text-decoration:none; white-space:nowrap;">
+            ${(!previewOn && !isFlashcardPage) ? `
+              <a href="mypage.html?tab=review" id="gtb-lesson-hub-link" style="background:#FDF2F8; color:#9D174D; border:1px solid #FBCFE8; border-radius:999px; padding:4px 10px; font-size:11.5px; font-weight:800; text-decoration:none; white-space:nowrap;">
                 📒 復習・板書
               </a>
             ` : ''}
