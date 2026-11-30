@@ -1,7 +1,7 @@
 {
   "version": "2026-11-30",
-  "min_protected_fixes": 18,
-  "min_regression_checks": 31,
+  "min_protected_fixes": 19,
+  "min_regression_checks": 32,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -112,6 +112,12 @@
       "category": "全HTMLスクリプト二重読込＆JLPT_VOCAB重複宣言SyntaxError永久防止・見本データの0022(テスト用)移行＆実生徒(0002 Eason等)完全クリーン維持",
       "requirement": "①全HTMLファイルで同一外部スクリプト(<script src=...>)の二重読込を0件に保ち、database/jlpt_vocab_all.js を var 宣言にして Identifier 'JLPT_VOCAB' has already been declared エラーを永久防止し、Chrome E2Eの<head>直下エラー捕捉で初期構文エラーも確実に検知すること。②授業復習・宿題・日記の見本サンプルデータは先生のテスト用アカウント(0022)専用とし、Eason(0002)を含む全実在生徒(0001〜0021, 0023〜0028)には一切表示・残存させないこと",
       "automated_check": "verify_all_regressions.py:F4 + G2 (<head> SyntaxError capture + duplicate script scan + 0002 Eason clean & 0022 sample check)"
+    },
+    {
+      "id": "FIX-019",
+      "category": "ペンタブ板書（XPPen Deco 640等）美文字手ブレ補正・ペン先ホバー位置ガイド・手/MacBookトラックパッド/サイドボタン誤反応ブロック",
+      "requirement": "先生用板書スタジオ(#teacher-wb-canvas)・テキスト横並び板書(#lesson-viewer-wb-canvas)・テキスト直接赤ペン(#lesson-viewer-overlay-canvas)すべてにおいて、①2次ベジェ曲線補間(quadraticCurveTo)による美文字手ブレ補正、②板タブ空中移動時にペン先位置と太さが一目で分かるホバーリング(.wb-pen-hover-ring)、③サイドボタン誤押し時の右クリックメニュー抑止(oncontextmenu preventDefault)＆非描画ボタン(e.button !== 0 && e.button !== 5)誤描画ブロック、④手のひらタッチ(touch)およびペン検知中4秒間のMacBookトラックパッド(mouse)割り込み誤反応ガード(shouldIgnorePointer)を維持すること",
+      "automated_check": "verify_all_regressions.py:G3"
     }
   ]
 }

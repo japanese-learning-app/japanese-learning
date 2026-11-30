@@ -1113,6 +1113,22 @@ window.addEventListener('load', function() {
     else:
         ok("G2: 全HTML外部スクリプト二重読込0件・JLPT_VOCAB重複宣言防止・見本データ0022(テスト用)移行＆Eason(0002)完全消去 (FIX-018) OK")
 
+    g3_issues = []
+    with open(os.path.join(REPO_ROOT, 'app.html'), 'r', encoding='utf-8') as _af:
+        _app_txt = _af.read()
+    for req_tok in ['wb-pen-hover-ring', 'shouldIgnorePointer', 'quadraticCurveTo', 'oncontextmenu', 'toggleWbSmoothing', 'toggleWbPalmGuard']:
+        if req_tok not in lh_js:
+            g3_issues.append(f"js/lesson_hub.js にペンタブ板書保護機能 '{req_tok}' が欠落しています")
+    for req_app_tok in ['toggleLvSplitWbSmoothing', 'toggleLvSplitWbPalmGuard', 'quadraticCurveTo', 'oncontextmenu']:
+        if req_app_tok not in _app_txt:
+            g3_issues.append(f"app.html にペンタブ板書保護機能 '{req_app_tok}' が欠落しています")
+    if 'e.button !== 0 && e.button !== 5' not in lh_js or 'e.button !== 0 && e.button !== 5' not in _app_txt:
+        g3_issues.append("サイドボタン右クリック(button===2)の空中誤描画ブロック判定が欠落しています")
+    if g3_issues:
+        fail("G3: ペンタブ板書 美文字手ブレ補正・ホバー位置ガイド・手/トラックパッド/サイドボタン誤反応防止検査 (FIX-019)", "; ".join(g3_issues[:5]))
+    else:
+        ok("G3: ペンタブ板書(XPPen対応) 美文字ベジェ手ブレ補正・ペン先ホバーガイド・手/トラックパッド/右クリック誤反応防止 (FIX-019) OK")
+
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと

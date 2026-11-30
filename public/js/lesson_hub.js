@@ -746,6 +746,8 @@
 
   // =========================================================================
   // 🎨 PEN-TABLET WHITEBOARD ENGINE (PointerEvents + Pressure + Multi-Page)
+  //    + XPPen / 板タブ最適化: 手ブレ補正(Quadratic Bezier)・ペン先ホバーガイド・
+  //      サイドボタン右クリック誤爆防止・手/MacBookトラックパッド割り込みガード
   // =========================================================================
   class PenTabletWhiteboard {
     constructor(canvasId) {
@@ -758,10 +760,78 @@
       this.color = '#1E293B';
       this.baseSize = 3.2;
       this.usePressure = true;
+      this.smoothing = localStorage.getItem('haku_wb_smoothing') !== 'false'; // default ON
+      this.palmGuard = localStorage.getItem('haku_wb_palm_guard') !== 'false'; // default ON
       this.bgStyle = 'lined'; // 'plain' | 'lined' | 'grid' | 'kanji'
       this.isDrawing = false;
+      this.activePointerId = null;
+      this.tempEraser = false;
       this.lastPt = null;
+      this.smoothPt = null;
+      this.lastMidPt = null;
+      this.lastPenActiveAt = 0;
+      this.hoverRing = null;
       this.overlayImage = null; // For diary photo red-pen annotation
+    }
+
+    ensureHoverRing() {
+      if (!this.canvas || !this.canvas.parentElement) return;
+      const parent = this.canvas.parentElement;
+      if (getComputedStyle(parent).position === 'static') {
+        parent.style.position = 'relative';
+      }
+      let ring = parent.querySelector('.wb-pen-hover-ring');
+      if (!ring) {
+        ring = document.createElement('div');
+        ring.className = 'wb-pen-hover-ring';
+        ring.style.cssText = 'position:absolute; pointer-events:none; display:none; border-radius:50%; transform:translate(-50%,-50%); z-index:25; box-sizing:border-box; transition:width 0.06s, height 0.06s;';
+        const dot = document.createElement('div');
+        dot.style.cssText = 'position:absolute; left:50%; top:50%; width:3px; height:3px; border-radius:50%; transform:translate(-50%,-50%); background:currentColor;';
+        ring.appendChild(dot);
+        parent.appendChild(ring);
+      }
+      this.hoverRing = ring;
+    }
+
+    updateHoverRing(e) {
+      if (!this.hoverRing || !this.canvas) return;
+      const parentRect = this.canvas.parentElement.getBoundingClientRect();
+      const canvasRect = this.canvas.getBoundingClientRect();
+      if (e.clientX < canvasRect.left || e.clientX > canvasRect.right || e.clientY < canvasRect.top || e.clientY > canvasRect.bottom) {
+        this.hoverRing.style.display = 'none';
+        return;
+      }
+      const scaleCss = (canvasRect.width || 1) / (this.canvas.width || 1);
+      const effectiveTool = this.tempEraser ? 'eraser' : this.tool;
+      let pxSize = this.baseSize * scaleCss;
+      if (effectiveTool === 'eraser') pxSize = this.baseSize * 6.5 * scaleCss;
+      else if (effectiveTool === 'highlighter') pxSize = this.baseSize * 5.2 * scaleCss;
+      const ringSize = Math.max(12, Math.round(pxSize + 4));
+      const strokeColor = effectiveTool === 'eraser' ? '#64748B' : (effectiveTool === 'highlighter' ? '#CA8A04' : this.color);
+
+      this.hoverRing.style.display = 'block';
+      this.hoverRing.style.left = `${e.clientX - parentRect.left}px`;
+      this.hoverRing.style.top = `${e.clientY - parentRect.top}px`;
+      this.hoverRing.style.width = `${ringSize}px`;
+      this.hoverRing.style.height = `${ringSize}px`;
+      this.hoverRing.style.color = strokeColor;
+      this.hoverRing.style.border = effectiveTool === 'eraser' ? '2px dashed #475569' : `2px solid ${strokeColor}`;
+      this.hoverRing.style.background = effectiveTool === 'eraser' ? 'rgba(255,255,255,0.65)' : 'rgba(255,255,255,0.18)';
+    }
+
+    shouldIgnorePointer(e) {
+      if (e.pointerType === 'pen') {
+        this.lastPenActiveAt = Date.now();
+        return false;
+      }
+      if (!this.palmGuard) return false;
+      // タッチ（指・手のひら）による誤反応をブロック
+      if (e.pointerType === 'touch') return true;
+      // ペンタブ(pen)使用中〜直後4秒間は、手首がMacBookのトラックパッドに触れて出るmouse割り込みをブロック
+      if (e.pointerType === 'mouse' && (Date.now() - this.lastPenActiveAt < 4000)) {
+        return true;
+      }
+      return false;
     }
 
     attach() {
@@ -769,12 +839,15 @@
       if (!this.canvas) return;
       this.ctx = this.canvas.getContext('2d');
       this.canvas.style.touchAction = 'none';
+      // ペンのサイドボタン(右クリック)誤押しでブラウザメニューが出るのを完全防止
+      this.canvas.oncontextmenu = (ev) => { ev.preventDefault(); return false; };
+      this.ensureHoverRing();
       this.drawBackgroundAndRestore();
 
       const getPos = (e) => {
         const rect = this.canvas.getBoundingClientRect();
-        const scaleX = this.canvas.width / rect.width;
-        const scaleY = this.canvas.height / rect.height;
+        const scaleX = this.canvas.width / (rect.width || 1);
+        const scaleY = this.canvas.height / (rect.height || 1);
         let pressure = (e.pointerType === 'pen' && e.pressure > 0) ? e.pressure : 0.55;
         if (!this.usePressure) pressure = 0.55;
         return {
@@ -786,58 +859,123 @@
       };
 
       this.canvas.onpointerdown = (e) => {
-        if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+        if (this.shouldIgnorePointer(e)) return;
+        // ペン先(button===0)とペン消しゴム(button===5)のみ描画許可。サイドボタン右クリック(button===2)やホイール誤押しは無視
+        if (e.button !== undefined && e.button !== 0 && e.button !== 5) {
+          e.preventDefault();
+          return;
+        }
         e.preventDefault();
-        this.canvas.setPointerCapture(e.pointerId);
+        try { this.canvas.setPointerCapture(e.pointerId); } catch (_) {}
         this.pushUndoSnapshot();
         this.isDrawing = true;
+        this.activePointerId = e.pointerId;
+        this.tempEraser = (e.button === 5 || (e.buttons & 32) === 32);
         const pt = getPos(e);
         this.lastPt = pt;
+        this.smoothPt = { ...pt };
+        this.lastMidPt = { ...pt };
         this.drawDot(pt);
-        this.updatePointerStatus(pt);
+        this.updateHoverRing(e);
+        this.updatePointerStatus(pt, true);
       };
 
       this.canvas.onpointermove = (e) => {
+        if (e.pointerType === 'pen') this.lastPenActiveAt = Date.now();
+        if (!this.shouldIgnorePointer(e)) {
+          this.updateHoverRing(e);
+          if (!this.isDrawing && e.pointerType === 'pen') {
+            this.updatePointerStatus({ pointerType: 'pen', pressure: e.pressure || 0 }, false);
+          }
+        }
         if (!this.isDrawing) return;
+        if (this.activePointerId !== null && e.pointerId !== this.activePointerId) return;
+        if (this.shouldIgnorePointer(e)) return;
         e.preventDefault();
         const events = (typeof e.getCoalescedEvents === 'function') ? e.getCoalescedEvents() : [e];
         for (const ev of events) {
-          const pt = getPos(ev);
-          this.drawSegment(this.lastPt, pt);
-          this.lastPt = pt;
+          const raw = getPos(ev);
+          const dx = raw.x - this.smoothPt.x;
+          const dy = raw.y - this.smoothPt.y;
+          if ((dx * dx + dy * dy) < 0.35) continue;
+
+          if (this.smoothing) {
+            const alpha = 0.56;
+            const nextSmooth = {
+              x: this.smoothPt.x + dx * alpha,
+              y: this.smoothPt.y + dy * alpha,
+              pressure: this.smoothPt.pressure * 0.35 + raw.pressure * 0.65,
+              pointerType: raw.pointerType
+            };
+            const mid = {
+              x: (this.smoothPt.x + nextSmooth.x) * 0.5,
+              y: (this.smoothPt.y + nextSmooth.y) * 0.5,
+              pressure: (this.smoothPt.pressure + nextSmooth.pressure) * 0.5
+            };
+            this.drawCurveSegment(this.lastMidPt, this.smoothPt, mid);
+            this.lastMidPt = mid;
+            this.smoothPt = nextSmooth;
+            this.lastPt = raw;
+          } else {
+            this.drawSegment(this.lastPt, raw);
+            this.lastPt = raw;
+            this.smoothPt = raw;
+            this.lastMidPt = raw;
+          }
         }
       };
 
       const finishStroke = (e) => {
         if (!this.isDrawing) return;
+        if (e && this.activePointerId !== null && e.pointerId !== undefined && e.pointerId !== this.activePointerId) return;
+        if (this.smoothing && this.lastMidPt && this.smoothPt) {
+          const tailDx = this.smoothPt.x - this.lastMidPt.x;
+          const tailDy = this.smoothPt.y - this.lastMidPt.y;
+          if ((tailDx * tailDx + tailDy * tailDy) > 0.25) {
+            this.drawSegment(this.lastMidPt, this.smoothPt);
+          }
+        }
         this.isDrawing = false;
+        this.activePointerId = null;
+        this.tempEraser = false;
         this.lastPt = null;
+        this.smoothPt = null;
+        this.lastMidPt = null;
         this.saveCurrentPageSnapshot();
       };
 
       this.canvas.onpointerup = finishStroke;
       this.canvas.onpointercancel = finishStroke;
+      this.canvas.onpointerleave = (e) => {
+        if (this.hoverRing) this.hoverRing.style.display = 'none';
+      };
     }
 
-    updatePointerStatus(pt) {
+    updatePointerStatus(pt, isDown) {
       const badge = document.getElementById('wb-input-status');
       if (!badge) return;
-      const typeLabel = pt.pointerType === 'pen'
-        ? `🖊️ ペンタブ・スタイラス検知（筆圧 ${(pt.pressure * 100).toFixed(0)}%）`
-        : (pt.pointerType === 'touch' ? '👆 タッチ入力中' : '🖱️ マウス入力中');
-      badge.textContent = typeLabel;
+      if (pt.pointerType === 'pen') {
+        badge.textContent = isDown
+          ? `🖊️ ペンタブ描画中（筆圧 ${(pt.pressure * 100).toFixed(0)}% · 手/トラックパッド誤反応ブロック中）`
+          : '🖊️ ペンタブ位置ガイド検知中（そのままペン先を板につけると書けます）';
+      } else if (pt.pointerType === 'touch') {
+        badge.textContent = '👆 タッチ入力中';
+      } else {
+        badge.textContent = '🖱️ マウス/汎用入力中（筆圧を使うにはXPPenドライバをONにしてください）';
+      }
     }
 
     applyStrokeStyle(pressure) {
       const ctx = this.ctx;
+      const effectiveTool = this.tempEraser ? 'eraser' : this.tool;
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
-      if (this.tool === 'eraser') {
+      if (effectiveTool === 'eraser') {
         ctx.globalCompositeOperation = 'source-over';
         ctx.strokeStyle = '#FFFDF9';
         ctx.fillStyle = '#FFFDF9';
         ctx.lineWidth = this.baseSize * 6.5;
-      } else if (this.tool === 'highlighter') {
+      } else if (effectiveTool === 'highlighter') {
         ctx.globalCompositeOperation = 'multiply';
         ctx.strokeStyle = this.color === '#E11D48' ? 'rgba(244, 114, 182, 0.28)' : 'rgba(250, 204, 21, 0.35)';
         ctx.fillStyle = ctx.strokeStyle;
@@ -856,6 +994,16 @@
       this.ctx.beginPath();
       this.ctx.arc(pt.x, pt.y, this.ctx.lineWidth / 2, 0, Math.PI * 2);
       this.ctx.fill();
+      this.ctx.globalCompositeOperation = 'source-over';
+    }
+
+    drawCurveSegment(pStart, pCtrl, pEnd) {
+      if (!pStart || !pCtrl || !pEnd) return;
+      this.applyStrokeStyle((pStart.pressure + pEnd.pressure) * 0.5);
+      this.ctx.beginPath();
+      this.ctx.moveTo(pStart.x, pStart.y);
+      this.ctx.quadraticCurveTo(pCtrl.x, pCtrl.y, pEnd.x, pEnd.y);
+      this.ctx.stroke();
       this.ctx.globalCompositeOperation = 'source-over';
     }
 
@@ -1864,8 +2012,16 @@
 
           <div class="lh-wb-pagebar">
             <div id="wb-page-pills" style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;"></div>
-            <div style="display:flex; align-items:center; gap:10px;">
-              <span id="wb-input-status" style="font-size:0.76rem; color:#1486AD; font-weight:700;">🖊️ ペンタブ・マウス・タッチ対応（筆圧感知ON）</span>
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <label style="display:inline-flex; align-items:center; gap:4px; font-size:0.75rem; font-weight:800; color:#0F172A; background:#FEF9C3; border:1px solid #FDE047; padding:3px 8px; border-radius:999px; cursor:pointer;" title="板タブ特有のガタガタ・手ブレをベジェ曲線でなめらかな文字に補正します">
+                <input type="checkbox" id="wb-opt-smoothing" ${mainWhiteboard.smoothing ? 'checked' : ''} onchange="window.LessonHub.toggleWbSmoothing(this.checked)" />
+                <span>✨ 美文字手ブレ補正</span>
+              </label>
+              <label style="display:inline-flex; align-items:center; gap:4px; font-size:0.75rem; font-weight:800; color:#0F172A; background:#ECFDF5; border:1px solid #6EE7B7; padding:3px 8px; border-radius:999px; cursor:pointer;" title="手のひらタッチや、ペンタブ使用中に手首がMacBookトラックパッドに触れた誤反応・右クリックメニューをブロックします">
+                <input type="checkbox" id="wb-opt-palmguard" ${mainWhiteboard.palmGuard ? 'checked' : ''} onchange="window.LessonHub.toggleWbPalmGuard(this.checked)" />
+                <span>✋ 手・誤反応防止</span>
+              </label>
+              <span id="wb-input-status" style="font-size:0.76rem; color:#1486AD; font-weight:700;">🖊️ ペンタブ・マウス対応（筆圧＆誤反応ガードON）</span>
               ${activeAnnotatingDiaryId ? `<button type="button" class="lh-primary-btn" style="background:#E11D48;" onclick="window.LessonHub.saveAnnotatedDiaryFromWb()">🌸 赤ペン添削した画像を生徒の日記へ返却する</button>` : ''}
             </div>
           </div>
@@ -2268,6 +2424,18 @@
       mainWhiteboard.saveCurrentPageSnapshot();
       mainWhiteboard.bgStyle = style;
       mainWhiteboard.drawBackgroundAndRestore();
+    },
+
+    toggleWbSmoothing(checked) {
+      mainWhiteboard.smoothing = !!checked;
+      localStorage.setItem('haku_wb_smoothing', checked ? 'true' : 'false');
+      showHubToast(checked ? '✨ 美文字手ブレ補正を ON にしました' : '手ブレ補正を OFF にしました');
+    },
+
+    toggleWbPalmGuard(checked) {
+      mainWhiteboard.palmGuard = !!checked;
+      localStorage.setItem('haku_wb_palm_guard', checked ? 'true' : 'false');
+      showHubToast(checked ? '✋ 手・トラックパッド誤反応防止を ON にしました' : 'タッチ入力も許可するモードにしました');
     },
 
     promptStampText() {
