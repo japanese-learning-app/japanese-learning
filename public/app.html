@@ -4437,7 +4437,7 @@ rt {
         <div style="padding:8px 12px; background:#FFFFFF; border-top:1.5px solid #CBD5E1; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
           <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
             <span style="font-size:0.76rem; font-weight:800; color:#143D5E;">👤 保存先生徒：</span>
-            <select id="lv-wb-student-select" style="padding:5px 8px; border-radius:8px; border:1.5px solid #80BFE0; font-size:0.78rem; font-weight:800; color:#143D5E;"></select>
+            <select id="lv-wb-student-select" onchange="if(window.AppAuth && window.AppAuth.hasTeacherSession && window.AppAuth.hasTeacherSession()) window.AppAuth.switchTeacherTargetStudent(this.value)" style="padding:5px 8px; border-radius:8px; border:1.5px solid #80BFE0; font-size:0.78rem; font-weight:800; color:#143D5E;"></select>
           </div>
           <button type="button" onclick="saveLessonViewerBoardToStudent()" style="background:#1486AD; color:#FFFFFF; border:none; border-radius:9px; padding:7px 14px; font-size:0.78rem; font-weight:800; cursor:pointer;">
             💾 この生徒の『今日の板書』へ保存
@@ -4983,13 +4983,13 @@ rt {
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
-<script src="database/class_vocab_data.js?v=20261130_1209"></script>
-<script src="database/jlpt_vocab_all.js?v=20261130_1209"></script>
-<script src="database/modern_slang_data.js?v=20261130_1209"></script>
-<script src="js/data.js?v=20261130_1209"></script>
-<script src="auth.js?v=20261130_1209"></script>
-<script src="user_progress.js?v=20261130_1209"></script>
-<script src="js/lesson_hub.js?v=20261130_1209"></script>
+<script src="database/class_vocab_data.js?v=20261130_1249"></script>
+<script src="database/jlpt_vocab_all.js?v=20261130_1249"></script>
+<script src="database/modern_slang_data.js?v=20261130_1249"></script>
+<script src="js/data.js?v=20261130_1249"></script>
+<script src="auth.js?v=20261130_1249"></script>
+<script src="user_progress.js?v=20261130_1249"></script>
+<script src="js/lesson_hub.js?v=20261130_1249"></script>
 
 <script src="database/kanji_practice_sheets_data.js"></script>
 <script src="database/kanji_writing_quiz_data.js"></script>
@@ -7552,7 +7552,23 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     if (titleEl) titleEl.textContent = cleanTitle;
     if (extEl) extEl.href = fileUrl;
 
+    // 授業中の生徒（またはログイン中の生徒）の母国語に合わせてテキスト翻訳言語を自動セット
+    try {
+      const activeSt = (window.AppAuth && typeof window.AppAuth.getCurrentStudent === 'function') ? window.AppAuth.getCurrentStudent() : null;
+      if (activeSt && activeSt.id !== 'haku' && activeSt.id !== 'admin' && activeSt.lang) {
+        const langMap = { en: 'en', ko: 'ko', zh_CN: 'zhcn', zh_TW: 'zhtw', zh_HK: 'cant', fr: 'fr' };
+        const mapped = langMap[activeSt.lang];
+        const langSel = document.getElementById('lesson-viewer-lang-select');
+        if (mapped && langSel) {
+          localStorage.setItem('jp_textbook_lang', mapped);
+          langSel.value = mapped;
+          lessonViewerLang = mapped;
+        }
+      }
+    } catch (e) {}
+
     syncLessonViewerControlsToIframe();
+    populateLvWbStudentSelect();
     if (iframe) {
       iframe.onload = function() {
         syncLessonViewerControlsToIframe();
@@ -7612,9 +7628,13 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     const sel = document.getElementById('lv-wb-student-select');
     if (!sel || !window.AppAuth || typeof window.AppAuth.getStudents !== 'function') return;
     const prev = sel.value;
+    const activeSt = (typeof window.AppAuth.getCurrentStudent === 'function') ? window.AppAuth.getCurrentStudent() : null;
+    const activeSid = (activeSt && activeSt.id !== 'haku' && activeSt.id !== 'admin') ? activeSt.id : '';
     const students = window.AppAuth.getStudents().filter(s => s.id !== 'haku' && s.id !== 'admin');
     sel.innerHTML = students.map(s => `<option value="${s.id}">${s.name} (${s.id})</option>`).join('');
-    if (prev && students.some(s => s.id === prev)) {
+    if (activeSid && students.some(s => s.id === activeSid)) {
+      sel.value = activeSid;
+    } else if (prev && students.some(s => s.id === prev)) {
       sel.value = prev;
     } else if (students.some(s => s.id === '0002')) {
       sel.value = '0002';

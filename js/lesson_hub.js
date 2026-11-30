@@ -286,11 +286,15 @@
     return map[langCode] || '母国語訳';
   }
 
+  let _isSwitchingHubStudent = false;
+
   function getTargetStudentId() {
     const u = getActiveUser();
-    // If logged in as an actual student (not teacher), ALWAYS isolate to that student's own ID!
-    if (u && u.id && u.id !== 'haku' && u.id !== 'admin' && !isRealTeacher()) {
-      return u.id;
+    // If an actual student (0001..0028) is active in AppAuth (either student logged in OR teacher picked target student in global bar!), use u.id unless manually overridden in E2E
+    if (u && u.id && u.id !== 'haku' && u.id !== 'admin') {
+      if (!isRealTeacher() || !teacherSelectedStudentId || teacherSelectedStudentId === u.id) {
+        return u.id;
+      }
     }
     if (teacherSelectedStudentId) {
       return teacherSelectedStudentId;
@@ -1991,6 +1995,7 @@
     },
 
     onAuthChanged() {
+      if (_isSwitchingHubStudent) return;
       const u = getActiveUser();
       if (!isRealTeacher() && !isE2ETestMode()) {
         previewRoleOverride = null;
@@ -2019,6 +2024,14 @@
       selectedReviewId = null;
       calendarInitializedForStudent = null;
       calendarSelectedDate = '';
+      if (window.AppAuth && typeof window.AppAuth.hasTeacherSession === 'function' && window.AppAuth.hasTeacherSession()) {
+        _isSwitchingHubStudent = true;
+        try {
+          window.AppAuth.switchTeacherTargetStudent(stId);
+        } finally {
+          _isSwitchingHubStudent = false;
+        }
+      }
       renderAllHubViews();
       const p = getStudentProfile(stId);
       showHubToast(`👤 表示対象を ${p.name} さん (${p.id}) に切り替えました`);

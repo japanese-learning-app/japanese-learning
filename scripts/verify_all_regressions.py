@@ -424,6 +424,21 @@ print('C6_RESULT:' + JSON.stringify(bad));
     else:
         ok("C6: 既存生徒の全ステージテキスト解放(ロック0件) & 全16生徒ベースライン語彙解決検査 OK")
 
+    # C7: Persistent Teacher Session + Global Student Switcher + Cross-Page Auth Sync Architecture (FIX-016)
+    with open(os.path.join(REPO_ROOT, 'auth.js'), 'r', encoding='utf-8') as _af:
+        auth_js_txt = _af.read()
+    c7_issues = []
+    for tok in ('haku_teacher_session', 'haku_teacher_student_view_mode', 'hasTeacherSession', 'switchTeacherTargetStudent', 'toggleStudentViewPreview', 'renderGlobalTeacherBar', 'haku_auth_sync', 'pageshow'):
+        if tok not in auth_js_txt:
+            c7_issues.append(f"auth.js に {tok} が欠落")
+    for tok in ('syncFlashcardSessionFromAppAuth', 'haku_teacher_session', 'haku_auth_sync_ts', 'window.AppAuth.openLoginModal'):
+        if tok not in app_js:
+            c7_issues.append(f"js/app.js に {tok} が欠落（フラッシュカード⇄ホーム間のログイン完全同期）")
+    if c7_issues:
+        fail("C7: 先生ログイン常時維持・全画面生徒切替・クロスページ認証同期 (FIX-017)", "; ".join(c7_issues))
+    else:
+        ok("C7: 先生ログイン常時維持(2階建てセッション)・全画面1クリック生徒切替・ホーム⇄FCログイン同期 (FIX-017) OK")
+
     # -----------------------------------------------------------------
     # [D] JLPT N1〜N5 全ページ存在・ネタバレ防止・絵文字リンク禁止
     # -----------------------------------------------------------------
@@ -496,17 +511,27 @@ print('C6_RESULT:' + JSON.stringify(bad));
     # -----------------------------------------------------------------
     # [F] 恒久保護台帳チェック ＆ 実Google Chrome ライブE2E動作テスト
     # -----------------------------------------------------------------
+    reg_data = {}
+    reg_count = 0
     if not os.path.exists(REGISTRY_PATH):
         fail("F0: 恒久保護台帳 (protected_fixes_registry.json)", "台帳ファイルが存在しません")
     else:
         try:
             with open(REGISTRY_PATH, 'r', encoding='utf-8') as rf:
                 reg_data = json.load(rf)
-            reg_count = len(reg_data.get('protected_fixes', []))
-            if reg_count < 15:
-                fail("F0: 恒久保護台帳", f"保護項目数が減少しています ({reg_count}件 < 15件)")
+            fixes_list = reg_data.get('protected_fixes', [])
+            reg_count = len(fixes_list)
+            min_fix_floor = reg_data.get('min_protected_fixes', 16)
+            expected_ids = [f"FIX-{i:03d}" for i in range(1, reg_count + 1)]
+            actual_ids = [item.get('id') for item in fixes_list]
+            if reg_count < 16 or reg_count < min_fix_floor:
+                fail("F0: 恒久保護台帳", f"保護項目数が下限を下回っています ({reg_count}件 < {max(16, min_fix_floor)}件)")
+            elif reg_count != min_fix_floor:
+                fail("F0: 恒久保護台帳の min_protected_fixes 未同期", f"protected_fixes実数({reg_count}件) と min_protected_fixes({min_fix_floor}件) を一致させて下限ロックしてください")
+            elif actual_ids != expected_ids:
+                fail("F0: 恒久保護台帳の連番整合性", f"FIX-IDが連番ではありません: actual={actual_ids[-3:]}, expected={expected_ids[-3:]}")
             else:
-                ok(f"F0: 恒久保護台帳 (protected_fixes_registry.json) {reg_count}件の過去修正要件を正常ロード OK")
+                ok(f"F0: 恒久保護台帳 (protected_fixes_registry.json) {reg_count}件 (FIX-001〜FIX-{reg_count:03d}) 連番＆下限ロック正常 OK")
         except Exception as e:
             fail("F0: 恒久保護台帳パースエラー", str(e))
 
@@ -718,12 +743,14 @@ window.addEventListener('load', function() {
       out.details.homeHero = (document.getElementById('hero-saved-vocab') || {}).textContent || null;
       out.details.mypageTab = (document.getElementById('tab-vocab-count') || {}).textContent || null;
       out.details.upLen = window.UserProgress ? window.UserProgress.getUnifiedMylist().length : -1;
-      // Also verify LessonHub buttons/tabs are strictly HIDDEN for student Colin (0020) (FIX-014)
+      // Also verify LessonHub buttons/tabs AND Global Teacher Bar are strictly HIDDEN for student Colin (0020) (FIX-014 + FIX-016)
       var idxHub = document.getElementById('navTeacherLessonHub');
       var mpRevTab = document.getElementById('tab-btn-review');
+      var gtb = document.getElementById('global-teacher-session-bar');
       out.details.studentHubHidden = true;
       if (idxHub && getComputedStyle(idxHub).display !== 'none') out.details.studentHubHidden = false;
       if (mpRevTab && getComputedStyle(mpRevTab).display !== 'none') out.details.studentHubHidden = false;
+      if (gtb && getComputedStyle(gtb).display !== 'none') out.details.studentHubHidden = false;
 
       // On app.html, also test textbook ★ star live increment & deduplication & unstar
       if (document.getElementById('header-saved-count') && window.UserProgress) {
@@ -748,12 +775,88 @@ window.addEventListener('load', function() {
 });
 </script>
 """
+        e2e_teacher_sync_probe = r"""
+<script>
+window.__e2eErrors = [];
+window.addEventListener('error', function(e) { window.__e2eErrors.push(String(e.message || e)); });
+window.addEventListener('load', function() {
+  setTimeout(async function() {
+    var out = { errors: window.__e2eErrors, details: {} };
+    try {
+      if (document.getElementById('header-saved-count')) {
+        // Running on app.html
+        await window.AppAuth.login('haku', 'ppooiillkk');
+        var gtb = document.getElementById('global-teacher-session-bar');
+        out.details.teacherBarVisible = !!(gtb && getComputedStyle(gtb).display !== 'none');
+        window.AppAuth.switchTeacherTargetStudent('0012');
+        out.details.switchedId = window.AppAuth.getCurrentStudent() ? window.AppAuth.getCurrentStudent().id : '';
+        out.details.stillTeacherAfterSwitch = !!(window.AppAuth.hasTeacherSession() && window.AppAuth.isTeacher());
+        out.details.midoriHomeCount = Number((document.getElementById('header-saved-count') || {}).textContent || '0');
+        if (typeof window.openLessonViewer === 'function') {
+          window.openLessonViewer('01_Stage1/Stage1-Lesson1.html', 'Stage 1');
+          out.details.textbookLangAutoSet = (document.getElementById('lesson-viewer-lang-select') || {}).value || '';
+          out.details.wbTargetAutoSet = (document.getElementById('lv-wb-student-select') || {}).value || '';
+        }
+        // Even logging into a student ID directly must NOT log out teacher session!
+        await window.AppAuth.login('0020', '3377');
+        out.details.stillHasTeacherAfterStudentLogin = !!window.AppAuth.hasTeacherSession();
+        // Student view preview hides teacher-only buttons while keeping teacher bar!
+        window.AppAuth.toggleStudentViewPreview(true);
+        var hubBtn = document.getElementById('portal-header-lesson-hub');
+        out.details.previewHidesTeacherUi = (!window.AppAuth.isTeacher() && hubBtn && getComputedStyle(hubBtn).display === 'none' && gtb && getComputedStyle(gtb).display !== 'none');
+        window.AppAuth.toggleStudentViewPreview(false);
+        out.details.restoredTeacherUi = (window.AppAuth.isTeacher() && hubBtn && getComputedStyle(hubBtn).display !== 'none');
+      } else {
+        // Running on index.html: simulate login/switch performed on app.html in another tab!
+        localStorage.setItem('haku_teacher_session', 'true');
+        localStorage.setItem('haku_teacher_student_view_mode', 'false');
+        localStorage.setItem('haku_current_student_id', '0012');
+        window.dispatchEvent(new StorageEvent('storage', { key: 'haku_current_student_id' }));
+        await new Promise(function(r) { setTimeout(r, 120); });
+        out.details.fcSyncedMidoriName = (document.getElementById('drawerStudentName') || {}).textContent || '';
+        out.details.fcSyncedMidoriLang = (document.getElementById('drawerLangSelect') || {}).value || '';
+        out.details.fcSyncedMidoriCount = Number((document.getElementById('mylistCountBadge') || {}).textContent || '0');
+        var adminBtn = document.getElementById('drawerBtnOpenAdmin');
+        out.details.fcAdminPreserved = !!(adminBtn && !adminBtn.classList.contains('hidden'));
+        var gtbIdx = document.getElementById('global-teacher-session-bar');
+        out.details.fcTeacherBarVisible = !!(gtbIdx && getComputedStyle(gtbIdx).display !== 'none');
+        // Switch student via Global Teacher Bar API directly on index.html -> Korean student 0003
+        window.AppAuth.switchTeacherTargetStudent('0003');
+        await new Promise(function(r) { setTimeout(r, 80); });
+        out.details.fcSwitchedKoreanName = (document.getElementById('drawerStudentName') || {}).textContent || '';
+        out.details.fcSwitchedKoreanLang = (document.getElementById('drawerLangSelect') || {}).value || '';
+      }
+    } catch (ex) {
+      out.errors.push('Teacher sync E2E exception: ' + String(ex));
+    }
+    var div = document.createElement('div');
+    div.id = '__e2e_result__';
+    div.textContent = JSON.stringify(out);
+    document.body.appendChild(div);
+  }, 500);
+});
+</script>
+"""
         class E2EHandler(http.server.SimpleHTTPRequestHandler):
             def __init__(self, *args, **kwargs):
                 super().__init__(*args, directory=REPO_ROOT, **kwargs)
             def log_message(self, fmt, *args):
                 pass
             def do_GET(self):
+                if '?__teacher_sync_e2e=1' in self.path:
+                    clean_path = self.path.split('?', 1)[0].lstrip('/')
+                    fp = os.path.join(REPO_ROOT, clean_path)
+                    if os.path.exists(fp):
+                        with open(fp, 'r', encoding='utf-8', errors='ignore') as f:
+                            body = f.read()
+                        body = body.replace('</body>', e2e_teacher_sync_probe + '\n</body>')
+                        data = body.encode('utf-8')
+                        self.send_response(200)
+                        self.send_header('Content-Type', 'text/html; charset=utf-8')
+                        self.send_header('Content-Length', str(len(data)))
+                        self.end_headers()
+                        self.wfile.write(data)
+                        return
                 if '?__colin_parity=1' in self.path:
                     clean_path = self.path.split('?', 1)[0].lstrip('/')
                     fp = os.path.join(REPO_ROOT, clean_path)
@@ -924,15 +1027,124 @@ window.addEventListener('load', function() {
                     fail("F5: 実Chrome 全画面マイリスト件数一致・テキスト★即時同期テスト (FIX-013)", f"errs={p_errs}, idx={d_idx}, app={d_app}, mp={d_mp}")
                 else:
                     ok("F5: 実Google Chrome E2E (FIX-013): Colin(0020) フラッシュカード(92) === ホーム画面(92) === マイページ(92) 完全一致 ＆ テキスト★即時反映(92→93・重複ゼロ・解除92) OK")
+
+            # 6. Teacher Persistent Session + 1-Click Student Switch + Cross-Page Home <-> Flashcards Auth Sync E2E (FIX-017 -> G1)
+            def run_teacher_sync_e2e(page_rel):
+                last_err = ""
+                for _attempt in range(2):
+                    with tempfile.TemporaryDirectory(prefix='chrome_tsync_') as prof_dir:
+                        res = subprocess.run(
+                            [CHROME_BIN, '--headless=new', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check', f'--user-data-dir={prof_dir}', '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1', '--virtual-time-budget=3500', '--dump-dom', f'http://127.0.0.1:{port}/{page_rel}?__teacher_sync_e2e=1'],
+                            capture_output=True, text=True, timeout=25
+                        )
+                    m = re.search(r'<div id="__e2e_result__">([\s\S]*?)</div>', res.stdout)
+                    if m:
+                        return json.loads(m.group(1)), None
+                    last_err = f"Teacher sync E2E marker not found on {page_rel} (exit={res.returncode})"
+                return None, last_err
+
+            ts_app, ts_app_err = run_teacher_sync_e2e('app.html')
+            ts_idx, ts_idx_err = run_teacher_sync_e2e('index.html')
+            if ts_app_err or ts_idx_err:
+                fail("G1: 実Chrome 先生ログイン常時維持・1クリック生徒切替・ホーム⇄FCログイン同期テスト (FIX-017)", f"{ts_app_err or ts_idx_err}")
+            else:
+                da = ts_app.get('details', {})
+                di = ts_idx.get('details', {})
+                t_errs = ts_app.get('errors', []) + ts_idx.get('errors', [])
+                if (t_errs or
+                        not da.get('teacherBarVisible') or
+                        da.get('switchedId') != '0012' or
+                        not da.get('stillTeacherAfterSwitch') or
+                        da.get('midoriHomeCount', 0) < 330 or
+                        da.get('textbookLangAutoSet') != 'zhtw' or
+                        da.get('wbTargetAutoSet') != '0012' or
+                        not da.get('stillHasTeacherAfterStudentLogin') or
+                        not da.get('previewHidesTeacherUi') or
+                        not da.get('restoredTeacherUi') or
+                        di.get('fcSyncedMidoriName') != 'みどり' or
+                        di.get('fcSyncedMidoriLang') != 'zh_TW' or
+                        di.get('fcSyncedMidoriCount', 0) < 330 or
+                        not di.get('fcAdminPreserved') or
+                        not di.get('fcTeacherBarVisible') or
+                        di.get('fcSwitchedKoreanName') != '두성' or
+                        di.get('fcSwitchedKoreanLang') != 'ko'):
+                    fail("G1: 実Chrome 先生ログイン常時維持・1クリック生徒切替・ホーム⇄FCログイン同期テスト (FIX-017)", f"errs={t_errs}, app={da}, idx={di}")
+                else:
+                    ok("G1: 実Google Chrome E2E (FIX-017): 先生ログイン常時維持 / 全画面1クリック生徒切替(みどり繁體・두성韓国語) / 👁️生徒目線⇄🌸先生復帰 / ホーム⇄FC即時ログイン同期 OK")
         finally:
             httpd.shutdown()
     else:
         warn("F1-F3: Google Chrome未検出", "実ブラウザE2Eテストをスキップ")
 
     # -----------------------------------------------------------------
+    # [G] 修正依頼ごとの新規追加チェック枠（単調増加: G1, G2, G3...）
+    #  🚨 ルール: ユーザーから新しい修正・改善・変更依頼を受けるたびに、
+    #     既存項目へ混ぜて件数を据え置きにせず、必ずこの枠内（F6の直上）に
+    #     独立した ok("G1: ...") / fail("G1: ...", ...) を +1項目以上 追加し、
+    #     scripts/protected_fixes_registry.json に FIX-0XX 追記 ＆
+    #     min_regression_checks / min_protected_fixes を +1 引き上げること！
+    # -----------------------------------------------------------------
+
+    # -----------------------------------------------------------------
+    # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
+    #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
+    # -----------------------------------------------------------------
+    total_executed_checks = len(passed) + len(failures) + 1
+    min_reg_checks = reg_data.get('min_regression_checks', 28) if isinstance(reg_data, dict) else 28
+    min_fix_checks = reg_data.get('min_protected_fixes', 16) if isinstance(reg_data, dict) else 16
+    f6_issues = []
+
+    if total_executed_checks < 28 or total_executed_checks < min_reg_checks:
+        f6_issues.append(f"実行チェック総数({total_executed_checks}項目)が下限({max(28, min_reg_checks)}項目)を下回っています（項目削除禁止）")
+    elif total_executed_checks != min_reg_checks:
+        f6_issues.append(
+            f"実行チェック総数({total_executed_checks}項目) と protected_fixes_registry.json の "
+            f"min_regression_checks({min_reg_checks}項目) が不一致です（新チェック追加時は両方同じ値に更新してください）"
+        )
+
+    # Git HEAD との比較（過去コミットからの項目数・保護件数の引き下げを永久禁止）
+    git_dir = os.path.join(REPO_ROOT, '.git')
+    if os.path.exists(git_dir):
+        head_res = subprocess.run(
+            ['git', '-C', REPO_ROOT, 'show', 'HEAD:scripts/protected_fixes_registry.json'],
+            capture_output=True, text=True
+        )
+        if head_res.returncode == 0:
+            try:
+                head_reg = json.loads(head_res.stdout)
+                head_min_checks = head_reg.get('min_regression_checks', 27)
+                head_min_fixes = head_reg.get('min_protected_fixes', len(head_reg.get('protected_fixes', [])))
+                if min_reg_checks < head_min_checks:
+                    f6_issues.append(f"min_regression_checks が HEAD({head_min_checks}) より減少しています ({min_reg_checks})")
+                if min_fix_checks < head_min_fixes:
+                    f6_issues.append(f"min_protected_fixes が HEAD({head_min_fixes}) より減少しています ({min_fix_checks})")
+            except Exception as ex:
+                f6_issues.append(f"HEAD台帳比較エラー: {ex}")
+
+    growth_script = os.path.join(REPO_ROOT, 'scripts/verify_check_growth_on_commit.py')
+    tracked_hook = os.path.join(REPO_ROOT, 'scripts/pre-commit.hook')
+    live_hook = os.path.join(REPO_ROOT, '.git/hooks/pre-commit')
+    if not os.path.exists(growth_script):
+        f6_issues.append("scripts/verify_check_growth_on_commit.py が存在しません")
+    if not os.path.exists(tracked_hook):
+        f6_issues.append("scripts/pre-commit.hook が存在しません")
+    if os.path.exists(git_dir):
+        if not os.path.exists(live_hook) or not os.access(live_hook, os.X_OK):
+            f6_issues.append(".git/hooks/pre-commit が未設置または実行権限(+x)がありません")
+        elif os.path.exists(tracked_hook):
+            with open(tracked_hook, 'rb') as f_th, open(live_hook, 'rb') as f_lh:
+                if f_th.read() != f_lh.read():
+                    f6_issues.append(".git/hooks/pre-commit と scripts/pre-commit.hook の内容が不一致です")
+
+    if f6_issues:
+        fail("F6: 回帰テスト項目数＆保護台帳の単調増加ラチェット検証 (FIX-016)", "; ".join(f6_issues))
+    else:
+        ok(f"F6: 単調増加ラチェット (FIX-016): 全{total_executed_checks}項目 === 台帳下限({min_reg_checks}項目) / 保護台帳{min_fix_checks}件 / pre-commit自動+1強制ゲート稼働中 OK")
+
+    # -----------------------------------------------------------------
     # Summary
     # -----------------------------------------------------------------
-    print(f"\n✅ 合格項目: {len(passed)} 件")
+    print(f"\n✅ 合格項目: {len(passed)} / {total_executed_checks} 件（保護台帳: {reg_count} 件 — 修正ごとに +1 単調増加ラチェット有効）")
     for p in passed:
         print(f"  ✓ {p}")
     if warnings:

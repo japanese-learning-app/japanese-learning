@@ -6368,9 +6368,12 @@
     const headerStudentBadge = document.getElementById('headerStudentBadge');
     if (headerStudentBadge) {
       if (currentStudent) {
-        const isTeacher = (currentStudent.id === 'haku' || currentStudent.id === 'admin');
-        if (isTeacher) {
-          headerStudentBadge.textContent = 'ハク先生 🌸';
+        const isDirectTeacher = (currentStudent.id === 'haku' || currentStudent.id === 'admin');
+        const isEffectiveTeacher = (window.AppAuth && typeof window.AppAuth.isTeacher === 'function')
+          ? window.AppAuth.isTeacher()
+          : isDirectTeacher;
+        if (isEffectiveTeacher) {
+          headerStudentBadge.textContent = isDirectTeacher ? 'ハク先生 🌸' : `🌸先生 ➔ ${currentStudent.name}`;
         } else {
           headerStudentBadge.textContent = isJa ? `生徒: ${currentStudent.name}` : `Student: ${currentStudent.name}`;
         }
@@ -6407,7 +6410,7 @@
   // --- Data Loading & Persistence ---
   function initData() {
     // Master data version check to ensure newly added cards & furigana updates are immediately visible
-    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261130_1209';
+    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261130_1249';
     const savedVersion = localStorage.getItem('haku_vocab_version');
 
     // 🛡️ Active Auto-Heal: Purge/clean any cards in localStorage where meaning was polluted with "vs" distinction
@@ -7990,15 +7993,36 @@
     window.addEventListener('orientationchange', () => setTimeout(applyLayout, 100));
   }
 
-  async function setStudent(student) {
+  let _isSettingStudentInternal = false;
+  let _isFlashcardBootComplete = false;
+  let _setStudentSeq = 0;
+  let _lastEffectiveTeacherFlag = null;
+
+  async function setStudent(student, opts) {
+    const fromExternalSync = !!(opts && opts.fromExternalSync);
+    const mySeq = ++_setStudentSeq;
+    _isSettingStudentInternal = true;
     currentStudent = student;
-    const isTeacher = !!(student && (student.id === 'haku' || student.id === 'admin'));
+    if (student && (student.id === 'haku' || student.id === 'admin') && !fromExternalSync) {
+      localStorage.setItem('haku_teacher_session', 'true');
+      localStorage.setItem('haku_teacher_student_view_mode', 'false');
+    }
+    const isDirectTeacher = !!(student && (student.id === 'haku' || student.id === 'admin'));
+    const isTeacher = (window.AppAuth && typeof window.AppAuth.isTeacher === 'function')
+      ? window.AppAuth.isTeacher()
+      : isDirectTeacher;
+    _lastEffectiveTeacherFlag = isTeacher;
+
     const drawerBtnOpenAdmin = document.getElementById('drawerBtnOpenAdmin');
     if (drawerBtnOpenAdmin) {
       if (isTeacher) {
         drawerBtnOpenAdmin.classList.remove('hidden');
       } else {
         drawerBtnOpenAdmin.classList.add('hidden');
+        const vAdm = document.getElementById('viewAdmin');
+        if (vAdm && !vAdm.classList.contains('hidden')) {
+          switchView('flashcards');
+        }
       }
     }
 
@@ -8009,12 +8033,24 @@
     const btnLoginLogout = document.getElementById('btnLoginLogout');
 
     if (student) {
-      localStorage.setItem('haku_current_student_id', student.id);
-      if (window.AppAuth && typeof window.AppAuth.refreshCurrentStudent === 'function') {
-        window.AppAuth.refreshCurrentStudent();
-        window.AppAuth.updateAllHeaderUI();
+      try {
+        localStorage.setItem('haku_current_student_id', student.id);
+        if (window.AppAuth && typeof window.AppAuth.refreshCurrentStudent === 'function') {
+          window.AppAuth.refreshCurrentStudent();
+          if (!fromExternalSync && typeof window.AppAuth.broadcastAuthSync === 'function') {
+            window.AppAuth.broadcastAuthSync();
+          }
+          window.AppAuth.updateAllHeaderUI();
+        }
+      } finally {
+        _isSettingStudentInternal = false;
       }
-      document.getElementById('headerStudentBadge').textContent = isTeacher ? 'ハク先生 🌸' : `Student: ${student.name}`;
+      const badgeEl = document.getElementById('headerStudentBadge');
+      if (badgeEl) {
+        badgeEl.textContent = isTeacher
+          ? (isDirectTeacher ? 'ハク先生 🌸' : `🌸先生 ➔ ${student.name}`)
+          : `Student: ${student.name}`;
+      }
       // Update drawer student display
       if (drawerName) drawerName.textContent = student.name;
       if (drawerStatus) drawerStatus.textContent = isTeacher ? 'Teacher Mode 🌸' : 'Logged In';
@@ -8027,7 +8063,7 @@
       const drawerLangSelect = document.getElementById('drawerLangSelect');
       if (drawerLangSelect) drawerLangSelect.value = currentLang;
 
-      if (!isTeacher) {
+      if (!isTeacher && !fromExternalSync) {
         showToast(`Logged in as ${student.name}`);
       }
 
@@ -8039,28 +8075,40 @@
       // Authenticate with Firebase & sync latest cloud data safely through mutex
       try {
         await syncStudentFromCloud(student.id);
+        if (mySeq !== _setStudentSeq) return;
         if (isTeacher) {
           setTimeout(() => recoverLostCustomCards(), 1500);
         }
       } catch (err) {
         console.warn('setStudent cloud sync note:', err);
       }
+      if (mySeq !== _setStudentSeq) return;
       loadMylistForCurrentStudent();
       updateActiveDeck();
     } else {
-      localStorage.removeItem('haku_current_student_id');
-      if (window.AppAuth && typeof window.AppAuth.refreshCurrentStudent === 'function') {
-        window.AppAuth.refreshCurrentStudent();
-        window.AppAuth.updateAllHeaderUI();
+      try {
+        if (!fromExternalSync && window.AppAuth && typeof window.AppAuth.logout === 'function') {
+          window.AppAuth.logout();
+        } else {
+          localStorage.removeItem('haku_current_student_id');
+          if (window.AppAuth && typeof window.AppAuth.refreshCurrentStudent === 'function') {
+            window.AppAuth.refreshCurrentStudent();
+            window.AppAuth.updateAllHeaderUI();
+          }
+        }
+      } finally {
+        _isSettingStudentInternal = false;
       }
-      document.getElementById('headerStudentBadge').textContent = 'Student: Guest';
+      const badgeEl = document.getElementById('headerStudentBadge');
+      if (badgeEl) badgeEl.textContent = 'Student: Guest';
       if (drawerName) drawerName.textContent = 'Guest';
       if (drawerStatus) drawerStatus.textContent = 'Not logged in';
       if (drawerBtnLogin) drawerBtnLogin.textContent = 'Log In';
       if (drawerBtnLogout) drawerBtnLogout.classList.add('hidden');
       if (btnLoginLogout) btnLoginLogout.classList.add('hidden');
       if (drawerBtnOpenAdmin) drawerBtnOpenAdmin.classList.add('hidden');
-      if (currentView === 'admin') {
+      const vAdm2 = document.getElementById('viewAdmin');
+      if (vAdm2 && !vAdm2.classList.contains('hidden')) {
         switchView('flashcards');
       }
       if (fbAuth && fbAuth.currentUser) {
@@ -9648,8 +9696,58 @@
       };
     }
   } catch (e) {}
+  function syncFlashcardSessionFromAppAuth() {
+    if (!_isFlashcardBootComplete || _isSettingStudentInternal) return;
+    const storedSid = localStorage.getItem('haku_current_student_id') || '';
+    const effectiveTeacher = !!(window.AppAuth && typeof window.AppAuth.isTeacher === 'function' && window.AppAuth.isTeacher());
+    const curSid = currentStudent ? currentStudent.id : '';
+
+    if (storedSid === curSid && effectiveTeacher === _lastEffectiveTeacherFlag) return;
+
+    if (!storedSid || storedSid === 'guest') {
+      if (currentStudent !== null || _lastEffectiveTeacherFlag !== false) {
+        setStudent(null, { fromExternalSync: true });
+      }
+      return;
+    }
+
+    let found = students.find(s => s && s.id.toLowerCase() === storedSid.toLowerCase());
+    if (!found && window.AppAuth && typeof window.AppAuth.getStudents === 'function') {
+      found = window.AppAuth.getStudents().find(s => s && s.id.toLowerCase() === storedSid.toLowerCase());
+    }
+    if (!found && (storedSid === 'haku' || storedSid === 'admin')) {
+      found = { id: 'haku', name: 'ハク先生', lang: 'ja', passcode: 'ppooiillkk' };
+    }
+    if (!found) {
+      found = { id: storedSid, name: `生徒 ${storedSid}`, lang: 'en', passcode: '' };
+    }
+    setStudent(found, { fromExternalSync: true });
+  }
+
+  window.syncFlashcardSessionFromAppAuth = syncFlashcardSessionFromAppAuth;
+
+  if (window.AppAuth && typeof window.AppAuth.onAuthStateChanged === 'function') {
+    window.AppAuth.onAuthStateChanged(() => {
+      syncFlashcardSessionFromAppAuth();
+    });
+  }
+  window.addEventListener('pageshow', () => syncFlashcardSessionFromAppAuth());
+  window.addEventListener('focus', () => syncFlashcardSessionFromAppAuth());
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) syncFlashcardSessionFromAppAuth();
+  });
+
   window.addEventListener('storage', (e) => {
     if (!e || !e.key) return;
+    if (
+      e.key === 'haku_current_student_id' ||
+      e.key === 'haku_teacher_session' ||
+      e.key === 'haku_teacher_student_view_mode' ||
+      e.key === 'haku_auth_sync_ts'
+    ) {
+      syncFlashcardSessionFromAppAuth();
+      return;
+    }
     const studentPrefix = currentStudent ? currentStudent.id : 'guest';
     if (
       e.key === `haku_mylist_${studentPrefix}` ||
@@ -13447,7 +13545,11 @@
     if (drawerBtnLogin) {
       drawerBtnLogin.addEventListener('click', () => {
         closeMenuDrawer();
-        document.getElementById('loginModal').classList.remove('hidden');
+        if (window.AppAuth && typeof window.AppAuth.openLoginModal === 'function') {
+          window.AppAuth.openLoginModal();
+        } else {
+          document.getElementById('loginModal').classList.remove('hidden');
+        }
       });
     }
 
@@ -14173,7 +14275,11 @@
 
     // Login modal toggles
     document.getElementById('userBtn').addEventListener('click', () => {
-      document.getElementById('loginModal').classList.remove('hidden');
+      if (window.AppAuth && typeof window.AppAuth.openLoginModal === 'function') {
+        window.AppAuth.openLoginModal();
+      } else {
+        document.getElementById('loginModal').classList.remove('hidden');
+      }
     });
 
     document.getElementById('btnLoginCancel').addEventListener('click', () => {
@@ -14183,6 +14289,25 @@
     document.getElementById('btnLoginSubmit').addEventListener('click', async () => {
       const studentIdInput = document.getElementById('loginStudentId').value.trim();
       const passcodeInput = document.getElementById('loginPasscode').value.trim();
+
+      if (window.AppAuth && typeof window.AppAuth.login === 'function') {
+        try {
+          const logged = await window.AppAuth.login(studentIdInput || 'haku', passcodeInput);
+          await setStudent(logged, { fromExternalSync: true });
+          document.getElementById('loginModal').classList.add('hidden');
+          if (typeof closeMenuDrawer === 'function') closeMenuDrawer();
+          if (logged && (logged.id === 'haku' || logged.id === 'admin')) {
+            switchView('admin');
+            showToast('ハク先生・管理者モードを開きました！🌸');
+          } else if (logged) {
+            showToast(`ログインしました: ${logged.name} さん 🌸`);
+          }
+          return;
+        } catch (err) {
+          showToast(err && err.message ? err.message : 'Invalid Student ID or passcode');
+          return;
+        }
+      }
 
       // Check if user is logging in as Haku-sensei / Admin using the passcode ppooiillkk
       const isTeacherId = (!studentIdInput || studentIdInput.toLowerCase() === 'haku' || studentIdInput === 'ハク' || studentIdInput.toLowerCase() === 'admin' || studentIdInput === '先生');
@@ -16839,6 +16964,8 @@
   // --- App Startup ---
   function startup() {
     initData();
+    _isFlashcardBootComplete = true;
+    syncFlashcardSessionFromAppAuth();
     setupListeners();
     // ★ 例文のテキスト選択ツールバー（辞書で調べる / マイリスト保存）初期化
     if (typeof initExampleSelectionToolbar === 'function') {

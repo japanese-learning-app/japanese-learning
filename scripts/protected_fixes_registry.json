@@ -1,5 +1,8 @@
 {
-  "version": "2026-11-28",
+  "version": "2026-11-30",
+  "min_protected_fixes": 17,
+  "min_regression_checks": 30,
+  "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
     {
@@ -91,6 +94,18 @@
       "category": "既存生徒の全ステージテキスト・全教材100%無制限解放保証（意図しないロック混入防止）",
       "requirement": "既存生徒および未ログイン学習者がPre-Stage・Stage 1〜12・総復習の全テキスト、フラッシュカード、JLPT N5〜N1、敬語、書き取りを制限やロックなしで閲覧・音声再生できる状態を維持すること（user_progress.jsのデフォルト allUnlocked: true、app.htmlのrenderCurriculumModalにおけるopenLessonViewer無制限呼び出し維持）",
       "automated_check": "verify_all_regressions.py:C6"
+    },
+    {
+      "id": "FIX-016",
+      "category": "回帰テスト項目数＆保護台帳の単調増加ラチェット（修正依頼ごとの自動+1積み上げ強制）",
+      "requirement": "アプリの修正・改善コミットを行うたびに、既存チェック項目への相乗りで項目数を据え置きにすることを禁止し、必ず verify_all_regressions.py に新しい独立チェック項目(+1項目以上)と protected_fixes_registry.json の新しい FIX-0XX (+1件以上)を追加して、合格項目数(min_regression_checks: 28→29→30...)と保護台帳件数(min_protected_fixes: 16→17→18...)が毎回必ず増え続けること",
+      "automated_check": "verify_all_regressions.py:F0, F6 + scripts/verify_check_growth_on_commit.py (.git/hooks/pre-commit)"
+    },
+    {
+      "id": "FIX-017",
+      "category": "先生ログイン常時維持（2階建てセッション）・全画面共通『授業中の生徒』1クリック切替・ホーム⇄フラッシュカード完全ログイン同期",
+      "requirement": "①一度先生(haku/admin)でログインしたら明示ログアウトするまで先生権限(haku_teacher_session)を常時維持し、生徒選択や生徒IDログインでも先生がログアウトされないこと。②全画面最上部の先生専用バー(#global-teacher-session-bar)から1クリック(パスコード不要)で授業対象の生徒(0001〜0028)を切り替えると、ホーム・テキスト翻訳言語・マイリスト・フラッシュカード・板書保存先が一斉に切り替わり、『👁️生徒目線で見る ⇄ 🌸先生画面に戻る』も1クリックで行き来できること（一般生徒・ゲストには先生バー非表示）。③ホーム画面(app.html)・フラッシュカード(index.html)・マイページ(mypage.html)のどれでログイン/切替/戻る操作をしてもBroadcastChannel+storage+pageshow+visibilitychangeにより0.1秒で全画面のログイン状態が完全一致すること",
+      "automated_check": "verify_all_regressions.py:C7 + F5 + G1 Chrome E2E Teacher Persistent Session & Cross-Page Auth Sync Test"
     }
   ]
 }

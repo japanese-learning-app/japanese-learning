@@ -1,0 +1,35 @@
+#!/bin/sh
+# Git pre-commit hook: monotonic check growth gate + student data integrity + full regression suite + cache busting
+# Tracked source: scripts/pre-commit.hook (must stay 100% identical to .git/hooks/pre-commit)
+
+echo "📈 [1/4] Checking monotonic regression check growth ratchet..."
+python3 scripts/verify_check_growth_on_commit.py
+if [ $? -ne 0 ]; then
+  echo "❌ Commit rejected! Every app fix/modification must add at least +1 new regression check item."
+  exit 1
+fi
+
+echo "🛡️  [2/4] Checking student vocabulary data integrity before commit..."
+python3 scripts/verify_all_students_integrity.py
+if [ $? -ne 0 ]; then
+  echo "❌ Commit rejected! Student vocabulary integrity check failed."
+  exit 1
+fi
+
+echo "🛡️  [3/4] Running full past-fixes regression test suite..."
+python3 scripts/verify_all_regressions.py
+if [ $? -ne 0 ]; then
+  echo "❌ Commit rejected! Regression check failed — a past fix was broken."
+  exit 1
+fi
+
+STAGED_APP=$(git diff --cached --name-only | grep -E '\.(html|js|css)$' || true)
+if [ -n "$STAGED_APP" ]; then
+  echo "🔄 [4/4] Updating cache busting query strings & data versions..."
+  python3 scripts/update_cache_busting.py
+  git add index.html public/index.html app.html public/app.html *日本語学習*.html mypage.html public/mypage.html js/app.js public/js/app.js 2>/dev/null
+else
+  echo "⏭️  [4/4] No app HTML/JS/CSS staged — skipping cache buster touch."
+fi
+
+exit 0

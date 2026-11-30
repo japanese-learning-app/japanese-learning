@@ -96,7 +96,7 @@
   }
 
   function isE2ESandbox() {
-    return typeof window !== 'undefined' && window.location && /[?&](__e2e_test|__colin_parity|__audit_sid)=/.test(window.location.search || '');
+    return typeof window !== 'undefined' && window.location && /[?&](__e2e_test|__colin_parity|__audit_sid|__teacher_sync_e2e)=/.test(window.location.search || '');
   }
 
   function isCorruptedCard(c) {

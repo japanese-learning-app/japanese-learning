@@ -41,6 +41,9 @@
 
   const STORAGE_KEY_STUDENT_ID = 'haku_current_student_id';
   const STORAGE_KEY_STUDENTS_LIST = 'haku_students';
+  const STORAGE_KEY_TEACHER_SESSION = 'haku_teacher_session';
+  const STORAGE_KEY_TEACHER_STUDENT_VIEW = 'haku_teacher_student_view_mode';
+  const STORAGE_KEY_AUTH_SYNC_TS = 'haku_auth_sync_ts';
 
   // Firebase Config (Flashcardと同一)
   const firebaseConfig = {
@@ -55,24 +58,74 @@
   class UnifiedAuthManager {
     constructor() {
       this.listeners = [];
+      this._authChannel = null;
+      this._lastSnapshotKey = '';
       this.initFirebase();
       this.refreshCurrentStudent();
+      this._lastSnapshotKey = this.computeSessionSnapshotKey();
 
-      // 他タブでのログイン/ログアウト変更をリアルタイム検知
-      window.addEventListener('storage', (e) => {
-        if (e.key === STORAGE_KEY_STUDENT_ID) {
-          this.refreshCurrentStudent();
-          this.notify();
-          this.updateAllHeaderUI();
+      try {
+        if (typeof BroadcastChannel !== 'undefined') {
+          this._authChannel = new BroadcastChannel('haku_auth_sync');
+          this._authChannel.onmessage = () => {
+            this.syncSessionFromStorage();
+          };
         }
-      });
+      } catch (e) {}
+
+      // 他タブ・戻るボタン(bfcache)・タブ切替でのログイン/生徒切替を100%リアルタイム検知
+      if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+        window.addEventListener('storage', (e) => {
+          if (!e || !e.key || e.key === STORAGE_KEY_STUDENT_ID || e.key === STORAGE_KEY_TEACHER_SESSION || e.key === STORAGE_KEY_TEACHER_STUDENT_VIEW || e.key === STORAGE_KEY_AUTH_SYNC_TS) {
+            this.syncSessionFromStorage();
+          }
+        });
+        window.addEventListener('pageshow', () => this.syncSessionFromStorage());
+        window.addEventListener('focus', () => this.syncSessionFromStorage());
+      }
+      if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+        document.addEventListener('visibilitychange', () => {
+          if (!document.hidden) this.syncSessionFromStorage();
+        });
+      }
 
       // DOM構築後に自動UI更新
-      if (document.readyState === 'loading') {
+      if (typeof document !== 'undefined' && document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', () => this.initAutoHeader());
-      } else {
+      } else if (typeof setTimeout === 'function') {
         setTimeout(() => this.initAutoHeader(), 50);
       }
+    }
+
+    computeSessionSnapshotKey() {
+      let sid = '', ts = '', pv = '';
+      try {
+        sid = localStorage.getItem(STORAGE_KEY_STUDENT_ID) || '';
+        ts = localStorage.getItem(STORAGE_KEY_TEACHER_SESSION) || '';
+        pv = localStorage.getItem(STORAGE_KEY_TEACHER_STUDENT_VIEW) || '';
+      } catch (e) {}
+      return `${sid}|${ts}|${pv}`;
+    }
+
+    broadcastAuthSync() {
+      this._lastSnapshotKey = this.computeSessionSnapshotKey();
+      try {
+        localStorage.setItem(STORAGE_KEY_AUTH_SYNC_TS, String(Date.now()));
+      } catch (e) {}
+      try {
+        if (this._authChannel) {
+          this._authChannel.postMessage({ type: 'auth_changed', key: this._lastSnapshotKey, ts: Date.now() });
+        }
+      } catch (e) {}
+    }
+
+    syncSessionFromStorage() {
+      const nextKey = this.computeSessionSnapshotKey();
+      if (nextKey === this._lastSnapshotKey) return;
+      this._lastSnapshotKey = nextKey;
+      this.refreshCurrentStudent();
+      this.notify();
+      this.updateAllHeaderUI();
     }
 
     initFirebase() {
@@ -118,7 +171,15 @@
     }
 
     refreshCurrentStudent() {
-      const studentId = localStorage.getItem(STORAGE_KEY_STUDENT_ID);
+      let studentId = localStorage.getItem(STORAGE_KEY_STUDENT_ID);
+      if (studentId === 'haku' || studentId === 'admin') {
+        try { localStorage.setItem(STORAGE_KEY_TEACHER_SESSION, 'true'); } catch (e) {}
+      }
+      // 先生セッションが有効なのに studentId が空なら 'haku' を補完（意図しないログアウト防止）
+      if ((!studentId || studentId === 'guest') && localStorage.getItem(STORAGE_KEY_TEACHER_SESSION) === 'true') {
+        studentId = 'haku';
+        try { localStorage.setItem(STORAGE_KEY_STUDENT_ID, 'haku'); } catch (e) {}
+      }
       if (!studentId || studentId === 'guest') {
         this.currentStudent = null;
         this.cloudAuthPromise = Promise.resolve(false);
@@ -166,16 +227,74 @@
         name: this.currentStudent.name,
         email: `${this.currentStudent.id}@haku.local`,
         lang: this.currentStudent.lang || 'en',
-        isTeacher: (this.currentStudent.id === 'haku' || this.currentStudent.id === 'admin')
+        isTeacher: this.isTeacher(),
+        hasTeacherSession: this.hasTeacherSession(),
+        isStudentPreviewMode: this.isStudentPreviewMode()
       };
     }
 
     isLoggedIn() {
-      return !!this.currentStudent;
+      return !!(this.currentStudent || this.hasTeacherSession());
     }
 
-    isTeacher() {
+    // 先生として認証済みか（生徒データを開いていても・生徒目線プレビュー中でも常に true を維持！）
+    hasTeacherSession() {
+      try {
+        if (localStorage.getItem(STORAGE_KEY_TEACHER_SESSION) === 'true') return true;
+      } catch (e) {}
       return !!(this.currentStudent && (this.currentStudent.id === 'haku' || this.currentStudent.id === 'admin'));
+    }
+
+    // 先生が「👁️ 生徒目線で見る」をONにしているか
+    isStudentPreviewMode() {
+      if (!this.hasTeacherSession()) return false;
+      try {
+        return localStorage.getItem(STORAGE_KEY_TEACHER_STUDENT_VIEW) === 'true';
+      } catch (e) {
+        return false;
+      }
+    }
+
+    // 先生専用UIを表示すべきか（先生ログイン中 かつ 生徒目線プレビューOFF のとき true）
+    isTeacher() {
+      if (!this.hasTeacherSession()) return false;
+      if (this.isStudentPreviewMode()) return false;
+      return true;
+    }
+
+    // 先生ログインを維持したまま、全画面の授業対象生徒を1クリックで切り替える（パスコード再入力ゼロ！）
+    switchTeacherTargetStudent(targetStudentId) {
+      if (!this.hasTeacherSession()) return null;
+      const nextId = (targetStudentId && targetStudentId !== 'guest') ? String(targetStudentId).trim() : 'haku';
+      localStorage.setItem(STORAGE_KEY_TEACHER_SESSION, 'true');
+      localStorage.setItem(STORAGE_KEY_STUDENT_ID, nextId);
+      this.refreshCurrentStudent();
+      this.broadcastAuthSync();
+      this.notify();
+      this.updateAllHeaderUI();
+      if (typeof showToast === 'function' && this.currentStudent) {
+        const msg = (nextId === 'haku' || nextId === 'admin')
+          ? '🌸 ハク先生（生徒未選択）表示に切り替えました'
+          : `🎓 全画面の授業対象を「${this.currentStudent.name} さん (${nextId})」に切り替えました！`;
+        showToast(msg);
+      }
+      return this.currentStudent;
+    }
+
+    // 先生をログアウトさせずに「👁️ 生徒本人から見える画面」⇄「🌸 先生画面」を1クリック切替
+    toggleStudentViewPreview(forceValue) {
+      if (!this.hasTeacherSession()) return false;
+      const nextVal = (typeof forceValue === 'boolean') ? forceValue : !this.isStudentPreviewMode();
+      localStorage.setItem(STORAGE_KEY_TEACHER_STUDENT_VIEW, nextVal ? 'true' : 'false');
+      this.broadcastAuthSync();
+      this.notify();
+      this.updateAllHeaderUI();
+      if (typeof showToast === 'function') {
+        showToast(nextVal
+          ? '👁️ 生徒目線プレビューに切り替えました（上のバーから1クリックで先生画面に戻れます）'
+          : '🌸 先生モード画面に戻りました！');
+      }
+      return nextVal;
     }
 
     isLessonHubVisibleForCurrentUser() {
@@ -201,7 +320,7 @@
     }
 
     async ensureCloudAuth(studentId, passcode) {
-      if (typeof window !== 'undefined' && window.location && /[?&](__e2e_test|__colin_parity|__audit_sid)=/.test(window.location.search || '')) {
+      if (typeof window !== 'undefined' && window.location && /[?&](__e2e_test|__colin_parity|__audit_sid|__teacher_sync_e2e)=/.test(window.location.search || '')) {
         return false;
       }
       this.initFirebase();
@@ -232,12 +351,15 @@
       if (!inputPass) throw new Error('パスコードを入力してください。');
 
       // 先生・管理者チェック (ppooiillkk または ppooii0099)
-      const isTeacherAttempt = (!inputId || inputId.toLowerCase() === 'haku' || inputId === 'ハク' || inputId === 'ハク先生' || inputId.toLowerCase() === 'admin' || inputId === '管理者');
+      const isTeacherAttempt = (!inputId || inputId.toLowerCase() === 'haku' || inputId === 'ハク' || inputId === 'ハク先生' || inputId === '先生' || inputId.toLowerCase() === 'admin' || inputId === '管理者');
       if (isTeacherAttempt && (inputPass === 'ppooiillkk' || inputPass === 'ppooii0099')) {
         const teacher = { id: 'haku', name: 'ハク先生', lang: 'ja', passcode: inputPass };
+        localStorage.setItem(STORAGE_KEY_TEACHER_SESSION, 'true');
+        localStorage.setItem(STORAGE_KEY_TEACHER_STUDENT_VIEW, 'false');
         localStorage.setItem(STORAGE_KEY_STUDENT_ID, teacher.id);
         this.currentStudent = teacher;
         this.ensureCloudAuth('haku', inputPass).catch(() => {});
+        this.broadcastAuthSync();
         this.notify();
         this.updateAllHeaderUI();
         return teacher;
@@ -248,11 +370,15 @@
       let matched = list.find(s => 
         (s.id.toLowerCase() === inputId.toLowerCase() || s.name.toLowerCase() === inputId.toLowerCase()) &&
         s.passcode === inputPass
+      ) || DEFAULT_STUDENTS.find(s =>
+        (s.id.toLowerCase() === inputId.toLowerCase() || s.name.toLowerCase() === inputId.toLowerCase()) &&
+        s.passcode === inputPass
       );
 
       // パスコードが直接一致しない場合、Cloud Authを試行
       if (!matched) {
-        const candidate = list.find(s => s.id.toLowerCase() === inputId.toLowerCase() || s.name.toLowerCase() === inputId.toLowerCase());
+        const candidate = list.find(s => s.id.toLowerCase() === inputId.toLowerCase() || s.name.toLowerCase() === inputId.toLowerCase()) ||
+                          DEFAULT_STUDENTS.find(s => s.id.toLowerCase() === inputId.toLowerCase() || s.name.toLowerCase() === inputId.toLowerCase());
         const tryId = candidate ? candidate.id : inputId;
         const cloudOk = await this.ensureCloudAuth(tryId, inputPass);
         if (cloudOk) {
@@ -269,9 +395,11 @@
         throw new Error('生徒IDまたはパスコードが正しくありません。');
       }
 
+      // ★重要：もし既にこの端末で先生がログイン済みなら、生徒IDでログインしても先生の権限(haku_teacher_session)は維持してログアウトさせない！
       localStorage.setItem(STORAGE_KEY_STUDENT_ID, matched.id);
       this.currentStudent = matched;
       this.ensureCloudAuth(matched.id, matched.passcode).catch(() => {});
+      this.broadcastAuthSync();
       this.notify();
       this.updateAllHeaderUI();
       return matched;
@@ -279,10 +407,13 @@
 
     logout() {
       localStorage.removeItem(STORAGE_KEY_STUDENT_ID);
+      localStorage.removeItem(STORAGE_KEY_TEACHER_SESSION);
+      localStorage.removeItem(STORAGE_KEY_TEACHER_STUDENT_VIEW);
       this.currentStudent = null;
       if (this.fbAuth && this.fbAuth.currentUser) {
         this.fbAuth.signOut().catch(() => {});
       }
+      this.broadcastAuthSync();
       this.notify();
       this.updateAllHeaderUI();
     }
@@ -416,46 +547,122 @@
       }
     }
 
-    // ユーザープロファイル確認・ログアウトポップアップ
+    // ユーザープロファイル確認・ログアウトモーダル表示
     openUserMenu() {
-      if (!this.currentStudent) {
-        this.openLoginModal();
-        return;
-      }
-      const s = this.currentStudent;
-      const isTeacher = this.isTeacher();
-      const msg = `${isTeacher ? '🌸 ハク先生 / 管理者モード' : `👤 生徒名: ${s.name} (ID: ${s.id})`}\n母国語設定: ${s.lang || 'en'}\n\n別の生徒IDでログインしますか？ログアウトしますか？`;
-      
-      const action = confirm(`${msg}\n\n[OK] = 別の生徒IDに切り替え\n[キャンセル] = 閉じる`);
-      if (action) {
-        this.openLoginModal();
-      }
+      this.openLoginModal();
     }
 
     promptLogout() {
-      if (confirm('ログアウトしますか？')) {
+      if (confirm('完全にログアウトしますか？（先生のログイン維持も解除されます）')) {
         this.logout();
         if (typeof showToast === 'function') showToast('ログアウトしました');
         else alert('ログアウトしました');
       }
     }
 
+    // 先生ログイン維持中のみ全画面最上部に表示される「🎓 授業中の生徒ワンクリック切替 ＆ 👁️ 生徒目線プレビュー」バー
+    renderGlobalTeacherBar() {
+      if (typeof document === 'undefined' || !document.body || typeof document.body.insertBefore !== 'function') return;
+      // テキスト閲覧用 iframe 内では親画面側にバーが出るため二重表示しない
+      try {
+        if (typeof window !== 'undefined' && window.top && window.self !== window.top) return;
+      } catch (e) { return; }
+
+      let bar = document.getElementById('global-teacher-session-bar');
+      if (!this.hasTeacherSession()) {
+        if (bar) bar.style.display = 'none';
+        return;
+      }
+
+      if (!bar) {
+        bar = document.createElement('div');
+        bar.id = 'global-teacher-session-bar';
+        bar.style.cssText = 'width:100%; z-index:99990; padding:6px 14px; font-family:"Inter","Yu Gothic","Noto Sans JP",sans-serif; font-size:12.5px; box-sizing:border-box; border-bottom:1.5px solid rgba(255,255,255,0.2);';
+        document.body.insertBefore(bar, document.body.firstChild);
+      }
+
+      const previewOn = this.isStudentPreviewMode();
+      const curSid = (this.currentStudent && this.currentStudent.id) ? this.currentStudent.id : 'haku';
+      const students = this.getStudents().filter(st => st && st.id !== 'haku' && st.id !== 'admin');
+      const langShort = { en: 'EN', ko: 'KO', zh_TW: 'TW', zh_CN: 'CN', zh_HK: 'HK', fr: 'FR', ja: 'JA' };
+
+      bar.style.display = 'block';
+      bar.style.background = previewOn
+        ? 'linear-gradient(90deg, #92400E 0%, #B45309 100%)'
+        : 'linear-gradient(90deg, #0F2942 0%, #145374 100%)';
+      bar.style.color = '#FFFFFF';
+
+      const optionsHtml = [
+        `<option value="haku" ${(curSid === 'haku' || curSid === 'admin') ? 'selected' : ''}>🌸 ハク先生のみ（生徒未選択）</option>`,
+        ...students.map(st => {
+          const lg = langShort[st.lang] || (st.lang || 'EN').toUpperCase();
+          return `<option value="${st.id}" ${st.id === curSid ? 'selected' : ''}>${st.id}: ${st.name} [${lg}]</option>`;
+        })
+      ].join('');
+
+      bar.innerHTML = `
+        <div style="max-width:1240px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span style="font-weight:800; background:rgba(255,255,255,0.16); padding:3px 9px; border-radius:999px; font-size:11.5px; white-space:nowrap;">
+              ${previewOn ? '👁️ 生徒目線プレビュー中（先生機能を一時隠しています）' : '🌸 ハク先生ログイン維持中'}
+            </span>
+            <label style="display:inline-flex; align-items:center; gap:6px; font-weight:700; white-space:nowrap;">
+              <span>🎓 授業・確認する生徒：</span>
+              <select id="gtb-student-select" onchange="window.AppAuth.switchTeacherTargetStudent(this.value)" style="background:#FFFFFF; color:#0F172A; border:1.5px solid #7DD3FC; border-radius:8px; padding:3px 8px; font-size:12px; font-weight:800; cursor:pointer; outline:none;">
+                ${optionsHtml}
+              </select>
+            </label>
+          </div>
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+            <button type="button" id="gtb-toggle-preview-btn" onclick="window.AppAuth.toggleStudentViewPreview()" style="background:${previewOn ? '#FEF08A' : 'rgba(255,255,255,0.16)'}; color:${previewOn ? '#78350F' : '#FFFFFF'}; border:1px solid ${previewOn ? '#FDE047' : 'rgba(255,255,255,0.35)'}; border-radius:999px; padding:4px 11px; font-size:11.5px; font-weight:800; cursor:pointer; white-space:nowrap;">
+              ${previewOn ? '🌸 1クリックで先生画面に戻る' : '👁️ 生徒目線で見る'}
+            </button>
+            ${!previewOn ? `
+              <a href="mypage.html?tab=review" style="background:#FDF2F8; color:#9D174D; border:1px solid #FBCFE8; border-radius:999px; padding:4px 10px; font-size:11.5px; font-weight:800; text-decoration:none; white-space:nowrap;">
+                📒 復習・板書
+              </a>
+            ` : ''}
+            <button type="button" id="gtb-logout-btn" onclick="window.AppAuth.promptLogout()" style="background:transparent; color:rgba(255,255,255,0.82); border:1px solid rgba(255,255,255,0.28); border-radius:999px; padding:3px 9px; font-size:11px; font-weight:700; cursor:pointer; white-space:nowrap;" title="先生セッションごと完全にログアウトします">
+              ログアウト
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
     // ヘッダーUIを全画面で自動検出＆更新
     updateAllHeaderUI() {
       const s = this.currentStudent;
       const isTeacher = this.isTeacher();
+      const hasTeacher = this.hasTeacherSession();
+      const isTargetStudent = !!(s && s.id !== 'haku' && s.id !== 'admin');
+
+      this.renderGlobalTeacherBar();
 
       // 1. フラッシュカード用バッジ (headerStudentBadge)
       const fcBadge = document.getElementById('headerStudentBadge');
       if (fcBadge) {
-        fcBadge.textContent = s ? (isTeacher ? 'ハク先生 🌸' : `Student: ${s.name}`) : 'Student: Guest';
+        if (s) {
+          if (isTeacher) {
+            fcBadge.textContent = isTargetStudent ? `🌸先生 ➔ ${s.name}` : 'ハク先生 🌸';
+          } else {
+            fcBadge.textContent = `Student: ${s.name}`;
+          }
+        } else {
+          fcBadge.textContent = 'Student: Guest';
+        }
       }
 
       // 2. 総合ポータル用マイページボタン (header-user-name, top-user-chip)
-      const portalUserChip = document.getElementById('top-user-chip');
       const portalUserName = document.getElementById('header-user-name');
       if (portalUserName) {
-        portalUserName.textContent = s ? (isTeacher ? 'ハク先生 🌸' : `${s.name}`) : 'マイページ';
+        if (s) {
+          portalUserName.textContent = isTeacher
+            ? (isTargetStudent ? `🌸 ${s.name}` : 'ハク先生 🌸')
+            : `${s.name}`;
+        } else {
+          portalUserName.textContent = 'マイページ';
+        }
       }
 
       // 3. JLPT練習ページ用バッジ (auth-nav-logged-in / auth-nav-logged-out / auth-user-name)
@@ -468,7 +675,7 @@
         if (s) {
           jlptLoggedIn.style.display = 'flex';
           jlptLoggedOut.style.display = 'none';
-          if (jlptUserName) jlptUserName.textContent = isTeacher ? 'ハク先生 🌸' : `${s.name} さん`;
+          if (jlptUserName) jlptUserName.textContent = isTeacher ? (isTargetStudent ? `🌸 ${s.name} さん` : 'ハク先生 🌸') : `${s.name} さん`;
           if (jlptAvatar) jlptAvatar.textContent = isTeacher ? '🌸' : (s.name || 'ユ').charAt(0);
         } else {
           jlptLoggedIn.style.display = 'none';
@@ -479,12 +686,15 @@
       // 4. 動的マウントバッジ (.unified-student-badge)
       document.querySelectorAll('.unified-student-badge').forEach(el => {
         if (s) {
+          const badgeTitle = isTeacher
+            ? (isTargetStudent ? `ハク先生 ➔ ${s.name}` : 'ハク先生')
+            : s.name;
           el.innerHTML = `
             <span style="font-size:14px;">${isTeacher ? '🌸' : '👤'}</span>
-            <span style="font-weight:700;">${isTeacher ? 'ハク先生' : s.name}</span>
+            <span style="font-weight:700;">${badgeTitle}</span>
             <span style="font-size:10px; background:rgba(0,0,0,0.08); padding:2px 6px; border-radius:6px; margin-left:2px;">ID: ${s.id}</span>
           `;
-          el.title = 'クリックして生徒切替・ログアウト';
+          el.title = hasTeacher ? '上の先生バーから1クリックで生徒切替できます（クリックでログインメニュー）' : 'クリックしてアカウント確認・ログアウト';
           el.onclick = () => this.openUserMenu();
         } else {
           el.innerHTML = `
@@ -496,7 +706,7 @@
         }
       });
 
-      // 5. 授業復習・宿題・先生用板書ボタンの表示制御（現在は生徒・未ログインから完全非表示、先生ログイン時のみ表示）
+      // 5. 授業復習・宿題・先生用板書ボタンの表示制御（生徒・未ログイン・生徒目線プレビュー中は非表示、先生モード中のみ表示）
       const showHub = this.isLessonHubVisibleForCurrentUser();
       document.querySelectorAll('.teacher-only-lesson-hub').forEach(el => {
         const strictTeacher = el.classList.contains('teacher-strict-only');
