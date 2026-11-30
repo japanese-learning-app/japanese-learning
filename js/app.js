@@ -6410,7 +6410,7 @@
   // --- Data Loading & Persistence ---
   function initData() {
     // Master data version check to ensure newly added cards & furigana updates are immediately visible
-    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261130_1852';
+    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261130_1905';
     const savedVersion = localStorage.getItem('haku_vocab_version');
 
     // 🛡️ Active Auto-Heal: Purge/clean any cards in localStorage where meaning was polluted with "vs" distinction
@@ -12493,19 +12493,39 @@
     if (!container) return;
     container.innerHTML = '';
 
+    const subAll = (window.AppAuth && typeof window.AppAuth.getAllSubmissionsSummary === 'function')
+      ? window.AppAuth.getAllSubmissionsSummary()
+      : { totalGreenCount: 0, byStudent: {} };
+
+    const dashGreenBadge = document.getElementById('adminDashboardGreenBadge');
+    if (dashGreenBadge) {
+      if (subAll.totalGreenCount > 0) {
+        dashGreenBadge.textContent = `🟢 ${subAll.totalGreenCount}件提出あり`;
+        dashGreenBadge.classList.remove('hidden');
+      } else {
+        dashGreenBadge.classList.add('hidden');
+      }
+    }
+
     students.forEach(st => {
       // Don't show admin entries in normal student list or mark specially
       const isTeacher = (st.id === 'haku' || st.id === 'admin');
       const isCurrentLoggedIn = currentStudent && currentStudent.id === st.id;
+      const stSub = (!isTeacher && subAll.byStudent) ? subAll.byStudent[st.id] : null;
+      const hasGreenSub = !!(stSub && stSub.hasGreenSubmission);
       const row = document.createElement('div');
       row.className = `flex items-center justify-between p-1.5 sm:p-2 rounded-xl bg-white border transition ${
-        isCurrentLoggedIn ? 'border-coralPink bg-rose-50/30 ring-1 ring-coralPink/30' : 'border-slate-200 hover:border-slate-300'
+        hasGreenSub
+          ? 'border-emerald-400 bg-emerald-50/40 ring-1 ring-emerald-300/50'
+          : (isCurrentLoggedIn ? 'border-coralPink bg-rose-50/30 ring-1 ring-coralPink/30' : 'border-slate-200 hover:border-slate-300')
       } shadow-2xs text-xs gap-1`;
       row.innerHTML = `
-        <div class="btn-select-student flex-1 min-w-0 flex items-center space-x-1 sm:space-x-1.5 cursor-pointer hover:opacity-80 py-0.5" title="クリックしてこの生徒としてログイン">
+        <div class="btn-select-student flex-1 min-w-0 flex items-center space-x-1 sm:space-x-1.5 cursor-pointer hover:opacity-80 py-0.5" title="${isTeacher ? 'クリックして先生ダッシュボードを開く' : 'クリックしてこの生徒としてログイン'}">
+          ${hasGreenSub ? '<span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0" title="未確認の宿題・日記提出あり"></span>' : ''}
           <span class="font-mono text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 shrink-0">${st.id}</span>
           <span class="font-bold text-slate-800 truncate text-xs sm:text-sm font-jp">${st.name}</span>
           <span class="text-[9px] px-1.5 py-0.2 rounded font-semibold bg-lightBlueBg text-deepNavy shrink-0">${st.lang}</span>
+          ${hasGreenSub ? `<span class="text-[9px] px-1.5 py-0.2 rounded-full font-extrabold bg-emerald-500 text-white shrink-0">🟢 提出(${stSub.greenCount})</span>` : ''}
           ${isCurrentLoggedIn ? '<span class="text-[9px] px-1.5 py-0.2 rounded font-bold bg-coralPink text-white shrink-0">利用中</span>' : ''}
         </div>
         <div class="flex items-center space-x-0.5 shrink-0">
@@ -12522,12 +12542,25 @@
             <button class="btn-delete-student p-1 sm:p-1.5 rounded-lg text-slate-300 hover:text-rose-500 hover:bg-rose-50 transition active:scale-95" title="生徒を削除">
               <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
             </button>
-          ` : '<span class="text-[10px] text-slate-400 font-bold px-1">先生</span>'}
+          ` : '<button type="button" class="btn-open-teacher-dash text-[10px] bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-2 py-0.5 rounded-full transition whitespace-nowrap" title="先生ダッシュボードを開く">ダッシュボード ↗</button>'}
         </div>
       `;
       lucide.createIcons({ root: row });
 
-      if (!isTeacher) {
+      if (isTeacher) {
+        const openTeacherDash = () => {
+          window.location.href = 'teacher_dashboard.html';
+        };
+        const selectTeacherBtn = row.querySelector('.btn-select-student');
+        if (selectTeacherBtn) selectTeacherBtn.addEventListener('click', openTeacherDash);
+        const dashBtn = row.querySelector('.btn-open-teacher-dash');
+        if (dashBtn) {
+          dashBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openTeacherDash();
+          });
+        }
+      } else {
         const handleLoginAs = async () => {
           showToast(`生徒「${st.name}」のデータを同期中...`);
           await setStudent(st);
@@ -17015,8 +17048,11 @@
     });
 
     const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get('view')) {
-      switchView(urlParams.get('view'));
+    const reqView = urlParams.get('view');
+    if (reqView) {
+      if (reqView !== 'admin' || (window.AppAuth && typeof window.AppAuth.isTeacher === 'function' && window.AppAuth.isTeacher())) {
+        switchView(reqView);
+      }
     }
     if (urlParams.get('section') !== null) {
       const secNum = Number(urlParams.get('section'));

@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌸 先生ダッシュボード — Japanese Learning App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0F2942;
+      --navy-mid: #145374;
+      --teal: #0F766E;
+      --green: #10B981;
+      --green-dark: #047857;
+      --green-bg: #ECFDF5;
+      --green-border: #6EE7B7;
+      --amber: #D97706;
+      --amber-bg: #FFFBEB;
+      --rose: #E11D48;
+      --bg: #F3F8FB;
+      --card: #FFFFFF;
+      --border: #D9E6EF;
+      --text: #0F172A;
+      --muted: #52657A;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(180deg, #EEF6FB 0%, #F8FBFE 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* Lock screen (shown to students / guests) */
+    .lock-wrap {
+      max-width: 480px;
+      margin: 72px auto;
+      padding: 36px 28px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      text-align: center;
+      box-shadow: 0 16px 40px rgba(15, 41, 66, 0.08);
+    }
+    .lock-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 20px;
+      background: #EFF6FF;
+      color: var(--navy);
+      font-size: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+    .lock-title {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--navy);
+      margin: 0 0 8px;
+    }
+    .lock-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.65;
+      margin: 0 0 22px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.14s, opacity 0.14s;
+    }
+    .btn-primary:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: #FFFFFF;
+      color: var(--navy);
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.14s;
+    }
+    .btn-secondary:hover { border-color: var(--navy-mid); background: #F0F7FC; }
+
+    /* Main Dashboard Shell */
+    .dash-shell {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 20px 16px 72px;
+    }
+    .dash-header {
+      background: linear-gradient(135deg, #0F2942 0%, #145374 60%, #0F766E 100%);
+      color: #FFFFFF;
+      border-radius: 22px;
+      padding: 22px 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 12px 30px rgba(15, 41, 66, 0.16);
+      margin-bottom: 18px;
+    }
+    .dash-header-title {
+      font-size: 1.4rem;
+      font-weight: 900;
+      margin: 0 0 4px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .dash-header-sub {
+      font-size: 0.86rem;
+      color: rgba(255, 255, 255, 0.86);
+      margin: 0;
+    }
+    .dash-header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .hdr-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #FFFFFF;
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .hdr-chip:hover { background: rgba(255, 255, 255, 0.24); }
+    .hdr-chip.accent {
+      background: #FEF08A;
+      color: #78350F;
+      border-color: #FDE047;
+    }
+
+    /* KPI Summary Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 18px;
+      cursor: pointer;
+      transition: transform 0.14s, border-color 0.14s, box-shadow 0.14s;
+      text-align: left;
+    }
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--navy-mid);
+      box-shadow: 0 8px 20px rgba(15, 41, 66, 0.08);
+    }
+    .kpi-card.has-green {
+      background: linear-gradient(135deg, #ECFDF5 0%, #FFFFFF 100%);
+      border-color: var(--green);
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.14);
+    }
+    .kpi-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .kpi-val {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+    .kpi-card.has-green .kpi-val { color: var(--green-dark); }
+    .kpi-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    /* Pulse Green Dot */
+    .green-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--green);
+      display: inline-block;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
+      animation: greenPulse 1.8s infinite;
+    }
+    @keyframes greenPulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+      70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+    .green-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--green-bg);
+      color: var(--green-dark);
+      border: 1.5px solid var(--green-border);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 0.78rem;
+      font-weight: 900;
+    }
+
+    /* Tabs */
+    .tab-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .tab-btn:hover { border-color: var(--navy-mid); color: var(--navy); }
+    .tab-btn.active {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+      box-shadow: 0 6px 16px rgba(15, 41, 66, 0.16);
+    }
+    .tab-pill-green {
+      background: var(--green);
+      color: #FFFFFF;
+      border-radius: 999px;
+      padding: 1px 8px;
+      font-size: 0.74rem;
+      font-weight: 900;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Filter Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+    }
+    .toolbar-left, .toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .search-input {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      font-size: 0.86rem;
+      min-width: 220px;
+      outline: none;
+      background: #F8FBFE;
+    }
+    .search-input:focus { border-color: var(--navy-mid); background: #FFFFFF; }
+    .filter-chip {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .filter-chip.active {
+      background: #E0F2FE;
+      color: #0369A1;
+      border-color: #7DD3FC;
+    }
+    .filter-chip.green-active {
+      background: var(--green-bg);
+      color: var(--green-dark);
+      border-color: var(--green);
+    }
+
+    /* Student Cards Grid */
+    .student-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 860px) {
+      .student-grid { grid-template-columns: 1fr; }
+    }
+    .student-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      transition: box-shadow 0.14s, border-color 0.14s;
+    }
+    .student-card:hover {
+      box-shadow: 0 8px 24px rgba(15, 41, 66, 0.08);
+      border-color: #93C5FD;
+    }
+    .student-card.has-green {
+      border: 2px solid var(--green);
+      border-left: 7px solid var(--green);
+      background: linear-gradient(180deg, #F0FDF9 0%, #FFFFFF 38%);
+    }
+    .student-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .student-identity {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .student-id-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.74rem;
+      font-weight: 800;
+      background: #EFF6FF;
+      color: var(--navy);
+      padding: 3px 8px;
+      border-radius: 8px;
+    }
+    .student-name {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: var(--text);
+    }
+    .lang-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #F1F5F9;
+      color: #334155;
+    }
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .mini-stat {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      color: #334155;
+    }
+    .mini-stat.warn {
+      background: var(--amber-bg);
+      border-color: #FDE68A;
+      color: #92400E;
+    }
+    .mini-stat.done {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      color: var(--green-dark);
+    }
+
+    /* Progress Stage + Next Lesson Memo Box */
+    .memo-box {
+      background: #F8FBFE;
+      border: 1px solid #DBEAFE;
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .memo-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .stage-select {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1.5px solid #BFDBFE;
+      background: #FFFFFF;
+      color: var(--navy);
+      font-size: 0.8rem;
+      font-weight: 800;
+      outline: none;
+    }
+    .memo-input {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1.5px solid #E2E8F0;
+      font-family: inherit;
+      font-size: 0.82rem;
+      color: var(--text);
+      background: #FFFFFF;
+      resize: vertical;
+      min-height: 44px;
+      outline: none;
+    }
+    .memo-input:focus { border-color: var(--navy-mid); }
+    .memo-saved-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .memo-saved-tag.show { opacity: 1; }
+
+    /* Student Actions */
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 4px;
+      border-top: 1px dashed #E2E8F0;
+    }
+    .act-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      color: var(--navy);
+      font-size: 0.77rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.13s;
+    }
+    .act-btn:hover { background: #EFF6FF; border-color: var(--navy-mid); }
+    .act-btn.green {
+      background: var(--green);
+      color: #FFFFFF;
+      border-color: var(--green-dark);
+    }
+    .act-btn.green:hover { background: var(--green-dark); }
+    .act-btn.primary {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+    .act-btn.primary:hover { opacity: 0.9; }
+
+    /* Submission Tray */
+    .tray-card {
+      background: #FFFFFF;
+      border: 2px solid var(--green);
+      border-left: 7px solid var(--green);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .panel-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .panel-title {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: var(--navy);
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Script Library */
+    .stage-acc {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    .stage-acc-head {
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      background: #F8FBFE;
+      font-weight: 900;
+      color: var(--navy);
+    }
+    .stage-acc-body {
+      padding: 12px 18px 16px;
+      display: none;
+      border-top: 1px solid var(--border);
+    }
+    .stage-acc.open .stage-acc-body { display: block; }
+    .lesson-script-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid #E2E8F0;
+      margin-bottom: 8px;
+      background: #FFFFFF;
+    }
+    .lesson-script-row:last-child { margin-bottom: 0; }
+
+    /* Compact Script Popup Mode */
+    body.script-popup-mode {
+      background: #F6FBF9;
+    }
+    .popup-shell {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 14px 16px 40px;
+    }
+    .popup-banner {
+      background: linear-gradient(135deg, #004D47 0%, #128277 100%);
+      color: #FFFFFF;
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 14px;
+    }
+    .script-step-box {
+      background: #FFFFFF;
+      border: 1.5px solid #B7E4DF;
+      border-left: 5px solid #0F766E;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .script-step-box h3 {
+      margin: 0 0 8px;
+      font-size: 0.95rem;
+      color: #004D47;
+    }
+    .script-step-box p, .script-step-box li {
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: #1E293B;
+      margin: 4px 0;
+    }
+
+    /* Tools Grid */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 820px) {
+      .tools-grid { grid-template-columns: 1fr; }
+    }
+    .tool-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 700px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+    .field-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .field-input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-family: inherit;
+      font-size: 0.86rem;
+      background: #F8FBFE;
+      outline: none;
+    }
+    .field-input:focus { border-color: var(--navy-mid); background: #FFFFFF; }
+
+    .toast-bar {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      box-shadow: 0 10px 24px rgba(15, 41, 66, 0.25);
+      z-index: 99999;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="teacher-dashboard-root">
+    <!-- Lock Screen for Non-Teachers -->
+    <div id="teacher-lock-screen" class="lock-wrap" style="display:none;">
+      <div class="lock-icon">🔒</div>
+      <h1 class="lock-title">先生専用ダッシュボード</h1>
+      <p class="lock-desc">
+        この画面は講師専用です（生徒の進捗メモ・宿題提出の緑マーク通知・教え方カンペ台本）。<br>
+        先生IDでログインすると表示されます。
+      </p>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <button type="button" class="btn-primary" onclick="if(window.AppAuth) window.AppAuth.openLoginModal();">
+          🌸 先生IDでログイン
+        </button>
+        <a href="app.html" class="btn-secondary">🏠 ポータルに戻る</a>
+      </div>
+    </div>
+
+    <!-- Main Dashboard (Rendered ONLY when Teacher Session is active) -->
+    <div id="teacher-dashboard-content" class="dash-shell" style="display:none;">
+      <header class="dash-header">
+        <div>
+          <h1 class="dash-header-title">
+            <span>🌸 先生ダッシュボード</span>
+            <span id="header-green-summary-pill" class="green-badge" style="display:none; background:#10B981; color:#FFFFFF; border-color:#A7F3D0;">
+              <span class="green-dot" style="background:#FFFFFF;"></span>
+              <span id="header-green-summary-text">0件の提出あり</span>
+            </span>
+          </h1>
+          <p class="dash-header-sub">生徒の進捗メモ・🟢宿題/日記の提出チェック・画面共有セーフ台本・授業準備を1画面に集約</p>
+        </div>
+        <div class="dash-header-actions">
+          <a href="app.html" class="hdr-chip">🏠 総合ポータル</a>
+          <a href="index.html?view=admin" class="hdr-chip">⚡ 単語一括追加・生徒管理</a>
+          <a href="mypage.html?studio=1" class="hdr-chip accent">🎨 ペンタブ黒板を開く</a>
+        </div>
+      </header>
+
+      <!-- KPI Cards -->
+      <section class="kpi-grid">
+        <button type="button" id="kpi-submissions-card" class="kpi-card" onclick="openSubmissionsFocus()">
+          <div class="kpi-label">
+            <span id="kpi-green-dot" class="green-dot" style="display:none;"></span>
+            <span>🟢 宿題・日記の提出（未確認）</span>
+          </div>
+          <div class="kpi-val" id="kpi-submissions-val">0件</div>
+          <div class="kpi-sub" id="kpi-submissions-sub">提出があると緑のマークでお知らせ</div>
+        </button>
+
+        <button type="button" class="kpi-card" onclick="switchDashTab('students')">
+          <div class="kpi-label"><span>👥 登録生徒 ＆ 次回メモ</span></div>
+          <div class="kpi-val" id="kpi-students-val">0名</div>
+          <div class="kpi-sub" id="kpi-students-sub">クリックで生徒一覧・進捗メモを表示</div>
+        </button>
+
+        <button type="button" class="kpi-card" onclick="switchDashTab('scripts')">
+          <div class="kpi-label"><span>📖 先生用カンペ・台本</span></div>
+          <div class="kpi-val">全13ステージ</div>
+          <div class="kpi-sub">Pre-Stage〜Stage 12（画面共有セーフ別窓）</div>
+        </button>
+
+        <button type="button" class="kpi-card" onclick="window.location.href='mypage.html?tab=review'">
+          <div class="kpi-label"><span>📒 授業復習 ＆ 板書アルバム</span></div>
+          <div class="kpi-val" id="kpi-reviews-val">0件</div>
+          <div class="kpi-sub">生徒別の復習ノート・ペンタブ黒板へ</div>
+        </button>
+      </section>
+
+      <!-- Main Tabs -->
+      <nav class="tab-bar" role="tablist">
+        <button type="button" class="tab-btn active" id="dash-tab-students" onclick="switchDashTab('students')">
+          <span>👥 生徒一覧・進捗メモ</span>
+        </button>
+        <button type="button" class="tab-btn" id="dash-tab-submissions" onclick="switchDashTab('submissions')">
+          <span>🟢 提出チェック ＆ 宿題配布</span>
+          <span id="tab-sub-green-pill" class="tab-pill-green" style="display:none;">0</span>
+        </button>
+        <button type="button" class="tab-btn" id="dash-tab-scripts" onclick="switchDashTab('scripts')">
+          <span>📖 教え方カンペ・台本</span>
+        </button>
+        <button type="button" class="tab-btn" id="dash-tab-tools" onclick="switchDashTab('tools')">
+          <span>⚡ 単語登録・授業ツール</span>
+        </button>
+      </nav>
+
+      <!-- TAB 1: Students Overview + Green Marks + Progress/Memo -->
+      <section id="dash-panel-students" class="tab-panel active">
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <input type="search" id="student-search-input" class="search-input" placeholder="生徒名・ID・言語で検索..." oninput="renderStudentsGrid()">
+            <button type="button" id="filter-all-btn" class="filter-chip active" onclick="setStudentFilter('all')">すべて表示</button>
+            <button type="button" id="filter-green-btn" class="filter-chip" onclick="setStudentFilter('green')">🟢 提出ありのみ (<span id="filter-green-count">0</span>)</button>
+          </div>
+          <div class="toolbar-right">
+            <button type="button" id="toggle-pin-btn" class="filter-chip" onclick="toggleShowPins()">🔒 PIN表示: OFF</button>
+            <a href="index.html?view=admin" class="act-btn primary">+ 生徒を追加・編集</a>
+          </div>
+        </div>
+        <div id="students-grid" class="student-grid"></div>
+      </section>
+
+      <!-- TAB 2: Submissions Green Inbox + Quick Homework Dispatch -->
+      <section id="dash-panel-submissions" class="tab-panel">
+        <div class="panel-card">
+          <h2 class="panel-title">🟢 未確認の宿題・日記提出一覧</h2>
+          <div id="submissions-tray-list"></div>
+        </div>
+
+        <div class="panel-card">
+          <h2 class="panel-title">📮 生徒へクイック宿題・連動単語セットを配布</h2>
+          <div class="form-grid">
+            <div>
+              <label class="field-label" for="quick-hw-student">対象の生徒</label>
+              <select id="quick-hw-student" class="field-input"></select>
+            </div>
+            <div>
+              <label class="field-label" for="quick-hw-type">宿題の種類</label>
+              <select id="quick-hw-type" class="field-input">
+                <option value="diary_task">📖 日記宿題（写真📷またはタイピング提出）</option>
+                <option value="vocab_review">🃏 テキスト連動フラッシュカード復習</option>
+              </select>
+            </div>
+            <div style="grid-column: 1 / -1;">
+              <label class="field-label" for="quick-hw-title">宿題タイトル（生徒画面に表示されます）</label>
+              <input type="text" id="quick-hw-title" class="field-input" placeholder="例：Stage 2 Lesson 1 連動単語復習 ＆「週末にしたこと」を3文で書こう">
+            </div>
+            <div style="grid-column: 1 / -1;">
+              <label class="field-label" for="quick-hw-note">先生からの一言アドバイス・メモ</label>
+              <input type="text" id="quick-hw-note" class="field-input" placeholder="例：手書きノートの写真でもOKです！提出すると先生に緑マークでお知らせが届きます。">
+            </div>
+          </div>
+          <div style="margin-top:12px; display:flex; justify-content:flex-end;">
+            <button type="button" class="btn-primary" onclick="dispatchQuickHomework()">📮 この生徒へ宿題を配布する</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: Teacher Script Library -->
+      <section id="dash-panel-scripts" class="tab-panel">
+        <div class="panel-card" style="background:linear-gradient(135deg, #F0FDFA 0%, #FFFFFF 100%); border-color:#99F6E4;">
+          <h2 class="panel-title" style="color:#0F766E;">📖 先生用カンペ・教え方台本ライブラリ（画面共有セーフ別窓）</h2>
+          <p style="margin:0; font-size:0.86rem; color:#334155; line-height:1.65;">
+            「🔒 別窓で開く」を押すと、画面共有しているウィンドウとは別のコンパクト画面で台本が開きます。<br>
+            各課に <strong>①導入30秒の場面・ジェスチャー ②ひとことコアイメージ ③3ステップ練習 ④よくある間違い切り返し ⑤連動フラッシュカード番号</strong> を整理しています。
+          </p>
+        </div>
+        <div id="scripts-library-container"></div>
+      </section>
+
+      <!-- TAB 4: Tools & Shortcuts -->
+      <section id="dash-panel-tools" class="tab-panel">
+        <div class="tools-grid">
+          <div class="tool-card">
+            <div>
+              <h3 style="margin:0 0 8px; color:var(--navy);">⚡ 単語一括追加（TSV）・生徒PIN管理</h3>
+              <p style="margin:0; font-size:0.84rem; color:var(--muted); line-height:1.6;">
+                AIで作成したTSVをペーストして全員または生徒別マイリストへ一括登録。新規生徒の追加・PIN変更も行えます。
+              </p>
+            </div>
+            <a href="index.html?view=admin" class="btn-primary">⚡ 管理画面を開く</a>
+          </div>
+
+          <div class="tool-card">
+            <div>
+              <h3 style="margin:0 0 8px; color:var(--navy);">🎨 ペンタブ黒板 ＆ 授業復習スタジオ</h3>
+              <p style="margin:0; font-size:0.84rem; color:var(--muted); line-height:1.6;">
+                XPPen / Wacom対応のリアルタイム板書、生徒ごとの授業復習ノート作成、日記への赤ペン直接添削ができます。
+              </p>
+            </div>
+            <a href="mypage.html?studio=1" class="btn-primary">🎨 ペンタブ黒板を開く</a>
+          </div>
+
+          <div class="tool-card">
+            <div>
+              <h3 style="margin:0 0 8px; color:var(--navy);">📘 テキスト教材 ＆ 横並び板書</h3>
+              <p style="margin:0; font-size:0.84rem; color:var(--muted); line-height:1.6;">
+                Stage 1〜12のテキストを開きながら、右上に先生専用の「📖 台本（別窓）」「🖊️ 横並び板書」「✍️ 直接赤ペン」が出ます。
+              </p>
+            </div>
+            <a href="app.html" class="btn-primary">📘 総合ポータルを開く</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Compact Script Popup View (when opened with ?mode=script_popup) -->
+    <div id="script-popup-container" class="popup-shell" style="display:none;"></div>
+  </div>
+
+  <div id="dash-toast" class="toast-bar"></div>
+
+  <script src="auth.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const LANG_LABELS = {
+        en: '英語 (EN)',
+        ko: '韓国語 (KO)',
+        zh_TW: '台湾華語 (TW)',
+        zh_CN: '中国語 (CN)',
+        zh_HK: '広東語 (HK)',
+        fr: 'フランス語 (FR)',
+        ja: '日本語 (JA)'
+      };
+
+      const STAGE_OPTIONS = [
+        '', 'Pre-Stage',
+        'Stage 1 - Lesson 1', 'Stage 1 - Lesson 2', 'Stage 1 - Lesson 3', 'Stage 1 - Lesson 4', 'Stage 1 - 総復習',
+        'Stage 2 - Lesson 1', 'Stage 2 - Lesson 2', 'Stage 2 - Lesson 3', 'Stage 2 - Lesson 4', 'Stage 2 - 総復習',
+        'Stage 3 - Lesson 1', 'Stage 3 - Lesson 2', 'Stage 3 - Lesson 3', 'Stage 3 - Lesson 4', 'Stage 3 - Lesson 5', 'Stage 3 - 総復習',
+        'Stage 4 - Lesson 1', 'Stage 4 - Lesson 2', 'Stage 4 - Lesson 3', 'Stage 4 - Lesson 4', 'Stage 4 - Lesson 5', 'Stage 4 - 総復習',
+        'Stage 5 - Lesson 1', 'Stage 5 - Lesson 2', 'Stage 5 - Lesson 3', 'Stage 5 - 総復習',
+        'Stage 6 - Lesson 1', 'Stage 6 - Lesson 2', 'Stage 6 - Lesson 3', 'Stage 6 - Lesson 4', 'Stage 6 - 総復習',
+        'Stage 7 - Lesson 1', 'Stage 7 - Lesson 2', 'Stage 7 - Lesson 3', 'Stage 7 - Lesson 4', 'Stage 7 - Lesson 5', 'Stage 7 - 総復習',
+        'Stage 8 - Lesson 1', 'Stage 8 - Lesson 2', 'Stage 8 - Lesson 3', 'Stage 8 - Lesson 4', 'Stage 8 - Lesson 5', 'Stage 8 - 総復習',
+        'Stage 9 - Lesson 1', 'Stage 9 - Lesson 2', 'Stage 9 - Lesson 3', 'Stage 9 - 総復習',
+        'Stage 10 - Lesson 1', 'Stage 10 - Lesson 2', 'Stage 10 - Lesson 3', 'Stage 10 - 総復習',
+        'Stage 11 - Lesson 1', 'Stage 11 - Lesson 2', 'Stage 11 - Lesson 3', 'Stage 11 - Lesson 4', 'Stage 11 - 総復習',
+        'Stage 12 - Lesson 1', 'Stage 12 - Lesson 2', 'Stage 12 - Lesson 3', 'Stage 12 - Lesson 4', 'Stage 12 - Lesson 5', 'Stage 12 - 総復習',
+        'フリートーク / JLPT対策'
+      ];
+
+      const CURRICULUM_SCRIPTS = [
+        {
+          stageNum: 0, code: 'Pre-Stage', title: '文字と日本語の基礎ルール',
+          lessons: [
+            { num: 0, name: 'Lesson 0: ひらがな・カタカナと発音ルール', fc: '#00・#01', file: '00_Pre-Stage/PreStage_BasicRules.html', core: '日本語は「1文字＝1拍（手拍子リズム）」。長音は2拍、小さい「っ」は1拍お休み！', intro: '手を叩きながら「お・ば・さ・ん（4拍）」vs「お・ば・あ・さ・ん（5拍）」を聞き比べて笑ってもらう。', trap: '英語のアクセント感覚で長音を短く切ってしまう ➔ 指を2本立てて伸ばすジェスチャーで直す。' }
+          ]
+        },
+        {
+          stageNum: 1, code: 'Stage 1', title: '出会い・身の回り・存在表現',
+          lessons: [
+            { num: 1, name: 'Lesson 1: 〜は〜です（自己紹介・否定・疑問・も）', fc: '#03・#06・#07', file: '01_Stage1/Stage1-Lesson1.html', core: '「は」＝今から話すテーマの看板。「です」＝丁寧なニコニコ語尾。', intro: '自分を指さして「わたし は ハク です」。次に生徒を指さして名前を言ってもらうだけでOK！', trap: '「わたし は の 名前」など助詞を2つ重ねがち ➔ 「わたしの名前 は 〜です」と塊で見せる。' },
+            { num: 2, name: 'Lesson 2: これ／それ／あれ・〜の（指示詞と所有）', fc: '#02・#55', file: '01_Stage1/Stage1-Lesson2.html', core: 'これ＝自分の手元、それ＝相手の手元、あれ＝二人とも届かない遠く！', intro: 'カメラの前でペンを自分側（これ）→画面側（それ）→部屋の奥（あれ）と指さして30秒で体感。', trap: '「これ ペンです」と言ってしまう ➔ 「これ は ペンです」vs「この ペン」を並べて即対比。' },
+            { num: 3, name: 'Lesson 3: ここ／そこ／あそこ（場所・値段）', fc: '#04・#10・#55', file: '01_Stage1/Stage1-Lesson3.html', core: '場所もモノと同じ距離ルール（こ・そ・あ）。「いくらですか」はお店で最強フレーズ！', intro: '自分の部屋＝ここ、生徒の部屋＝そこ、日本＝あそこ、で指さし練習。', trap: '「トイレはどこですか」の語順が英語順になりやすい ➔ 「［場所］は どこですか？」の箱を見せる。' },
+            { num: 4, name: 'Lesson 4: 〜に〜があります／います（存在）', fc: '#05・#09・#56', file: '01_Stage1/Stage1-Lesson4.html', core: '動く生き物（人・犬・猫）＝います！動かないモノ（机・本・木）＝あります！', intro: 'スマホを持ち上げて「あります」、猫や人の絵を見せて「います」と2択スピードクイズ！', trap: '「家族があります」と言いがち ➔ 「家族は動く人だから『います』！」とニッコリ直す。' }
+          ]
+        },
+        {
+          stageNum: 2, code: 'Stage 2', title: '時間・移動・日常行動・買い物',
+          lessons: [
+            { num: 1, name: 'Lesson 1: 時間・毎日の生活（〜ます・〜ました）', fc: '#11・#12・#14', file: '02_Stage2/Stage2-Lesson1.html', core: '過去は「ます ➔ ました」、否定は「ます ➔ ません」のたった2パターンだけ！', intro: '時計を見せて「今7時、起きます」「きのう7時、起きました」とジェスチャーで前後を示す。', trap: '「4時（よじ）・7時（しちじ）・9時（くじ）」の読み間違い ➔ この3つだけ赤丸で集中練習。' },
+            { num: 2, name: 'Lesson 2: どこへ行きますか（移動・乗り物「で」・誰と「と」）', fc: '#15・#16・#17', file: '02_Stage2/Stage2-Lesson2.html', core: '行き先＝「へ」、道具/乗り物＝「で」、パートナー＝「と」の3色マークで覚える！', intro: '「電車 で」「友達 と」「京都 へ」行きます、の3パーツを入れ替えるゲーム。', trap: '「歩いて行きます」に「で」を付けて「歩きで」と言いがち ➔ 徒歩だけは「歩いて」の1語と伝える。' },
+            { num: 3, name: 'Lesson 3: 昼ごはんを食べましょう（を・場所で・誘い）', fc: '#18・#19・#20', file: '02_Stage2/Stage2-Lesson3.html', core: '「〜ませんか」＝相手の予定を聞く優しいお誘い。「〜ましょう」＝よし行こう！のノリ。', intro: 'コーヒーを持つマネをして「カフェで コーヒーを 飲みませんか？」と誘うロールプレイ。', trap: '動作の場所「で」と存在の場所「に」の混同 ➔ アクションがある時は「で！」と一言。' },
+            { num: 4, name: 'Lesson 4: パンを一つください（助数詞・買い物）', fc: '#13・#21', file: '02_Stage2/Stage2-Lesson4.html', core: '迷ったら「ひとつ・ふたつ・みっつ」は万能！カフェでもコンビニでも全部通じる最強カード。', intro: '指で1・2・3と出しながら「コーヒーを ひとつ ください」と店員さんごっこ。', trap: '「ひとつ コーヒー」と英語順になる ➔ 「［モノ］を［数］ください」の順を口慣らし。' }
+          ]
+        },
+        {
+          stageNum: 3, code: 'Stage 3', title: '形容詞・比較・希望表現',
+          lessons: [
+            { num: 1, name: 'Lesson 1: い形容詞・な形容詞の過去形', fc: '#22・#23・#24', file: '03_Stage3/Stage3-Lesson1.html', core: '「い」で終わる＝「かった（暑かった）」。「な」＝名詞と同じ「でした（きれいでした）」。', intro: '昨日の天気を聞いて「暑かったです！」「寒くなかったです！」とリアル体験から入る。', trap: '「きれいかったです」「ゆうめいかったです」 ➔ きれい・有名は「い」で終わるけどな形容詞の要注意トリオ！' },
+            { num: 2, name: 'Lesson 2: 比較と最上級（より・どちら・一番）', fc: '#25・#57', file: '03_Stage3/Stage3-Lesson2.html', core: '2つ比べるときは「どちらが」、3つ以上の王様は「いちばん」！', intro: '「ラーメンと寿司と、どちらが好きですか？」と生徒の好みを聞いて即発話。', trap: '「AよりBは高い」の向きが逆になる ➔ 「〜のほうが」を勝者の名札として先に覚えさせる。' },
+            { num: 3, name: 'Lesson 3: 所要時間・頻度（1週間に〜回）', fc: '#26・#35', file: '03_Stage3/Stage3-Lesson3.html', core: '「［期間］に［回数］」＝スケジュール表にスタンプを押すイメージ！', intro: '「1週間に何回コーヒーを飲みますか？」と質問して答えてもらう。', trap: '「1時間」と「1時」の混同 ➔ 「間（かん）」＝ストップウォッチの長さ、と図で一発解決。' },
+            { num: 4, name: 'Lesson 4: 形容詞のつなぎ方（〜くて・〜で）', fc: '#27・#28・#29', file: '03_Stage3/Stage3-Lesson4.html', core: '「安いです＋おいしいです」を接着剤で合体！い形容詞＝「くて」、な形容詞＝「で」。', intro: '好きなお店や自分の部屋を2つの言葉で褒めてみる。', trap: '「いいです ➔ いいて」と言いがち ➔ 「いい」だけは「よくて」に変身する特別枠！' },
+            { num: 5, name: 'Lesson 5: 希望表現（〜がほしい・〜たいです）', fc: '#25・#27', file: '03_Stage3/Stage3-Lesson5.html', core: 'モノが欲しい＝「〜がほしい」、アクションしたい＝「ますを取って＋たい」！', intro: '「今、何がほしいですか？」「休みにどこへ行きたいですか？」でワクワク導入。', trap: '「友達は車を買いたいです」 ➔ 「〜たい」は自分の心の声だけ！他人には「〜たがっています」と補足。' }
+          ]
+        },
+        {
+          stageNum: 4, code: 'Stage 4', title: 'て形活用・許可・禁止・義務・授受',
+          lessons: [
+            { num: 1, name: 'Lesson 1: 動詞て形と依頼（〜てください）', fc: '#30・#31・#32', file: '04_Stage4/Stage4-Lesson1.html', core: 'て形はリズム歌で体に入れるのが最速！「い・ち・り ➔ って／み・び・に ➔ んで」', intro: '「ここに座ってください」「ゆっくり話してください」と教室で今すぐ使えるお願いから入る。', trap: '「行きます ➔ いいて」になりやすい ➔ 「行きます ➔ 行って」だけスペシャル例外！' },
+            { num: 2, name: 'Lesson 2: 現在進行・結果の状態（〜ています）', fc: '#33・#52', file: '04_Stage4/Stage4-Lesson2.html', core: '「〜ています」は①今やってる最中 ②その状態がずっと続いている（住んでいます・結婚しています）。', intro: '水を飲むマネで「飲んでいます」、次に「日本に住んでいます」で2つの顔を見せる。', trap: '「東京に住みます」と言ってしまう ➔ 「今もずっと住んでる状態だから『住んでいます』！」' },
+            { num: 3, name: 'Lesson 3: 許可（〜てもいい）と禁止（〜てはいけません）', fc: '#08・#36〜#39', file: '04_Stage4/Stage4-Lesson3.html', core: '「〜てもいいですか」＝OKもらうボタン。「〜てはいけません」＝❌レッドカード！', intro: 'カメラを構えるマネで「写真を撮ってもいいですか？」➔ ⭕いいですよ / ❌いけません。', trap: '目上の人に「〜てはいけません」をそのまま使いがち ➔ 丁寧な断り「ちょっと…」も一言添える。' },
+            { num: 4, name: 'Lesson 4: ない形・義務（〜なければなりません）・不要', fc: '#34・#40〜#41', file: '04_Stage4/Stage4-Lesson4.html', core: '「〜なければなりません」＝絶対ミッション！「〜なくてもいいです」＝やらなくてOKで気がラク！', intro: '「明日朝6時に起きなければなりません（つらい顔）」vs「明日は起きなくてもいいです（笑顔）」。', trap: '「〜てはいけません（禁止）」と「〜なくてもいいです（不要）」を混同 ➔ ❌ダメ vs ⭕自由、で対比！' },
+            { num: 5, name: 'Lesson 5: 授受表現（あげます・もらいます・くれます）', fc: '#30〜#41', file: '04_Stage4/Stage4-Lesson5.html', core: '矢印の向きだけ！「私 ➔ 相手」はあげます、「相手 ➔ 私」はくれます（プレゼント感謝の矢印）！', intro: '画面に矢印を2本描いて、プレゼントの箱を渡す向きだけで30秒トレーニング。', trap: '「友達が私にあげました」と言いがち ➔ 自分に向かってくる矢印は100%「くれます」！' }
+          ]
+        },
+        {
+          stageNum: 5, code: 'Stage 5', title: '可能形・趣味・普通形（タメ口基礎）',
+          hasFullScript: '05_Stage5/Stage5_Teacher_Scripts.html',
+          lessons: [
+            { num: 1, name: 'Lesson 1: できること・可能形（〜ことができます／可能動詞）', fc: '#42〜#46', file: '05_Stage5/Stage5-Lesson1.html', fullScriptLesson: 1, core: '「見えます」＝目を開けたら勝手に入る👀、「見られます」＝お金・時間・チケットがあって見れる🎟️！', intro: '「料理ができますか？」「日本語が話せますか？」と生徒の特技を聞いて盛り上がる。', trap: '「日本語を話せます」より「日本語が話せます」。また「来られます（こられます）」の読みに注意。' },
+            { num: 2, name: 'Lesson 2: 趣味は〜ことです・経験・前後（前に／後で）', fc: '#29・#34・#47〜#48', file: '05_Stage5/Stage5-Lesson2.html', fullScriptLesson: 2, core: '「〜前に」は【辞書形】（まだしてない未来）、「〜後で」は【た形】（もう終わった過去）！', intro: '「寝る前に何をしますか？」「仕事が終わった後で何をしますか？」で時間軸を体感。', trap: '「食べた前に」と混ぜてしまう ➔ 「前＝まだ＝辞書形」「後＝終わった＝た形」の1行ルール！' },
+            { num: 3, name: 'Lesson 3: 普通形（タメ口）・意見（〜と思う）・伝聞', fc: '#49〜#51', file: '05_Stage5/Stage5-Lesson3.html', fullScriptLesson: 3, core: '普通形＝「友達モード」！「〜と思います」の前の箱は必ず友達モードに入れるルール。', intro: '「明日は雨が降ると思います」を「降りますと思います❌」と並べて耳で違いを感じてもらう。', trap: '名詞・な形容詞の現在肯定だけ「だ」が付く（雨だと思います／暇だと思います）の抜け漏れ注意。' }
+          ]
+        },
+        {
+          stageNum: 6, code: 'Stage 6', title: '理由「んです」・列挙・時・条件表現',
+          lessons: [
+            { num: 1, name: 'Lesson 1: 頭が痛いんです（理由・説明の「〜んです」）', fc: '#54・#55', file: '06_Stage6/Stage6-Lesson1.html', core: '「〜んです」＝目の前の様子を見て「どうしたの？実はね…」と裏事情を説明するクッション！', intro: 'お腹を押さえるマネ ➔ 生徒「どうしたんですか？」➔ 先生「実は食べすぎたんです」。', trap: '普通の事実報告まで全部「〜んです」を付けて不自然になる ➔ 「なぜ？と聞かれた時」に絞って練習。' },
+            { num: 2, name: 'Lesson 2: 〜たり〜たりします（代表例の列挙）', fc: '#56', file: '06_Stage6/Stage6-Lesson2.html', core: 'やったこと全部じゃなく「たとえばAとかBとか、いろいろ！」とピックアップする表現。', intro: '「週末は映画を見たり、買い物したりしました」と自分のリアル週末を2つ挙げてもらう。', trap: '最後の「します／しました」を忘れて「見たり、食べたりです❌」になりやすい！' },
+            { num: 3, name: 'Lesson 3: 〜とき（辞書形とき vs た形とき）', fc: '#57', file: '06_Stage6/Stage6-Lesson3.html', core: '「行くとき」＝行く前・移動中、「行ったとき」＝着いた後！タイムラインの2点で一発理解。', intro: '飛行機の絵を描いて、乗る前＝日本へ行くとき、着いた後＝日本へ行ったとき、で比較！', trap: '過去の話でも「前」なら辞書形（日本へ行くとき、カメラを買いました）になるのが最大のコツ。' },
+            { num: 4, name: 'Lesson 4: もし〜たら・〜なら（仮定条件）', fc: '#58', file: '06_Stage6/Stage6-Lesson4.html', core: '「〜たら」＝た形＋ら、で作れる最強の万能「if」！迷ったらまず「たら」を使えばOK。', intro: '「もし1億円当たったら、何をしますか？」で笑顔で盛り上がる！', trap: '「安いたら❌」 ➔ い形容詞は過去形「安かった」＋「ら」＝「安かったら」！' }
+          ]
+        },
+        {
+          stageNum: 7, code: 'Stage 7', title: '丁寧な依頼・可能動詞・自他動詞・準備と完了',
+          lessons: [
+            { num: 1, name: 'Lesson 1: 〜ていただけませんか・〜たらいいですか', fc: '#59', file: '07_Stage7/Stage7-Lesson1.html', core: '「〜てください（普通）」➔「〜ていただけませんか（丁寧レベルMAX）」の階段で見せる！', intro: 'ホテルや職場で頼みごとをするロールプレイ。', trap: '友達にまで「ていただけませんか」を使うと距離を感じる ➔ 相手別の使い分けを確認。' },
+            { num: 2, name: 'Lesson 2: 可能動詞への変化ルール', fc: '#59・#60', file: '07_Stage7/Stage7-Lesson2.html', core: 'Ⅰグループは「iの音 ➔ eの音」（nomimasu → nomemasu）と音で覚える！', intro: '3秒テンポ変換ゲーム（書きます→書けます、泳ぎます→泳げます）。', trap: '「見られます」と「見えます」の区別をジェスチャーで再確認。' },
+            { num: 3, name: 'Lesson 3: 〜し、〜し（理由の並列）・〜ながら', fc: '#60', file: '07_Stage7/Stage7-Lesson3.html', core: '「〜し、〜し」＝推しポイントやグチを2つ以上並べる！「〜ながら」＝2つのことを同時再生！', intro: '好きなお店を「安いし、おいしいし、駅に近いし！」と3連発で褒める練習。', trap: '「〜ながら」は後ろの動詞がメイン動作（音楽を聞きながら勉強します＝勉強がメイン）。' },
+            { num: 4, name: 'Lesson 4: 〜てしまいました（後悔・完了）・自他動詞', fc: '#61', file: '07_Stage7/Stage7-Lesson4.html', core: '「〜てしまう」の根っこは1つ＝【最後までいっちゃった・もう戻せない！】（完了＆あちゃー後悔）', intro: 'ケーキを全部食べた笑顔（完了）vs スマホを落とした困り顔（後悔）の2枚対比！', trap: '自動詞「ドアが開きます（勝手に）」vs 他動詞「ドアを開けます（人が手で）」を手ジェスチャーで区別。' },
+            { num: 5, name: 'Lesson 5: 〜ておきます（事前準備）・〜てあります', fc: '#61', file: '07_Stage7/Stage7-Lesson5.html', core: '「〜ておく」＝未来の自分のために先にやっておく！「〜てある」＝誰かがやった結果が今残っている。', intro: '「旅行の前にホテルを予約しておきます」と旅行準備リストを作る。', trap: '「〜ています（自然状態）」vs「〜てあります（誰かの意図あり）」を「窓が開いている／開けてある」で対比。' }
+          ]
+        },
+        {
+          stageNum: 8, code: 'Stage 8', title: '意向・助言・命令・禁止・指示・条件形',
+          lessons: [
+            { num: 1, name: 'Lesson 1: 意向形（〜ようと思っています）', fc: '#62', file: '08_Stage8/Stage8-Lesson1.html', core: '「〜ようと思う」＝今決めた！「〜ようと思っている」＝前からずっと考えてる計画！', intro: '「次の休みに何をしようと思っていますか？」と予定トーク。', trap: '1グループの変換「i ➔ oう（行きます→行こう）」を音リズムで練習。' },
+            { num: 2, name: 'Lesson 2: 〜たほうがいい／〜ないほうがいい（助言）', fc: '#63', file: '08_Stage8/Stage8-Lesson2.html', core: '仲間に向けて「絶対こうした方が得だよ！」と強めに押すアドバイス。', intro: '「風邪をひきました ➔ 早く寝たほうがいいですよ」のお医者さんごっこ。', trap: '目上の人に使うと少し上から目線になる ➔ 上司には「〜たらどうですか／いかがでしょうか」と補足。' },
+            { num: 3, name: 'Lesson 3: 命令形・禁止形・標識の解説', fc: '#64', file: '08_Stage8/Stage8-Lesson3.html', core: '会話で使うより「道路標識・スポーツ応援（がんばれ！）・アニメ」を読むための形！', intro: '「止まれ」「入るな」の標識クイズで楽しく導入。', trap: '日常でうっかり使わないよう「標識・応援・緊急時用」と最初に釘を刺す。' },
+            { num: 4, name: 'Lesson 4: 〜とおりに（指示に従う）・〜あとで', fc: '#63・#64', file: '08_Stage8/Stage8-Lesson4.html', core: '「〜とおりに」＝お手本を100%コピー＆ペーストするイメージ！', intro: '「わたしが言ったとおりに言ってください」とマネっこゲーム。', trap: '名詞の後は「の＋とおりに（説明書のとおりに）」の「の」を忘れやすい。' },
+            { num: 5, name: 'Lesson 5: 条件形（〜ば）・疑問詞＋たらいいですか', fc: '#64', file: '08_Stage8/Stage8-Lesson5.html', core: '「〜ば」＝ルールや一般的な法則（押せば開きます）。相談は「どうしたらいいですか」。', intro: '「このボタンを押せばお湯が出ます」と家電の説明書イメージで導入。', trap: '「〜ば」の後ろに命令や希望は来にくい ➔ 迷ったら「〜たら」が万能と整理。' }
+          ]
+        },
+        {
+          stageNum: 9, code: 'Stage 9', title: '目標・変化・受身表現・名詞化',
+          lessons: [
+            { num: 1, name: 'Lesson 1: 〜ように（目標）・〜ようにしています（習慣）', fc: '#65', file: '09_Stage9/Stage9-Lesson1.html', core: '「〜ようにしています」＝毎日コツコツ頑張っているマイルール！', intro: '「健康のために毎日水を2リットル飲むようにしています」と自分の習慣をシェア。', trap: '「〜ために（意志）」と「〜ように（可能・無意志）」の違いは「忘れないように／聞こえるように」の定番2個で覚える。' },
+            { num: 2, name: 'Lesson 2: 受身動詞（直接受身・被害受身）', fc: '#65・#66', file: '09_Stage9/Stage9-Lesson2.html', core: '日本語の受身は「うわっ、迷惑！😢」の気持ち（雨に降られた・足を踏まれた）が主役！', intro: '満員電車の絵を見せて「足を踏まれました…」「雨に降られました…」と共感導入。', trap: '英語にない「雨に降られた」の感覚 ➔ 「自分のせいじゃないのに被害を受けた！」で納得。' },
+            { num: 3, name: 'Lesson 3: 動詞の名詞化（〜のは・〜のが・〜のを）', fc: '#66', file: '09_Stage9/Stage9-Lesson3.html', core: '動詞の後ろに「の」を付けると、動詞が丸ごと「名詞パック」に変身！', intro: '「料理を作る の が 好きです」「鍵をかける の を 忘れました」と定番ペアで口慣らし。', trap: '「好き・上手・早い」は「のが」、「忘れる・待つ」は「のを」と後ろの動詞セットで覚える。' }
+          ]
+        },
+        {
+          stageNum: 10, code: 'Stage 10', title: '原因理由・埋め込み疑問・試行・敬意授受',
+          lessons: [
+            { num: 1, name: 'Lesson 1: 原因・理由（〜て・〜で・〜ので）', fc: '#67', file: '10_Stage10/Stage10-Lesson1.html', core: '「〜ので」＝「〜から」の丁寧・大人バージョン！お願いや遅刻の理由に大活躍。', intro: '「電車が遅れたので、少し遅れます」とビジネス・日常メッセージ練習。', trap: '名詞・な形容詞の後は「な＋ので（雨なので／暇なので）」の「な」を忘れない！' },
+            { num: 2, name: 'Lesson 2: 〜か／〜かどうか・〜てみます', fc: '#68', file: '10_Stage10/Stage10-Lesson2.html', core: '「〜かどうか」＝Yes/Noの分かれ道。「〜てみる」＝お試しチャレンジ！', intro: '「明日晴れるかどうか分かりません」「納豆を食べてみます！」で実践。', trap: '「〜かどうか」の前に「です・ます」を入れず普通形にする練習を3回。' },
+            { num: 3, name: 'Lesson 3: いただく・くださる・やる（上下関係の授受）', fc: '#69', file: '10_Stage10/Stage10-Lesson3.html', core: 'Stage 4の3兄弟（あげる・もらう・くれる）に「目上の人バージョン」ができただけ！', intro: '社長・先生 ➔ 私＝「くださる」、私 ➔ 社長・先生からもらう＝「いただく」の2本矢印。', trap: '「やる」はペットや植物用。人に使うと乱暴なので「あげる」を使うと明確に伝える。' }
+          ]
+        },
+        {
+          stageNum: 11, code: 'Stage 11', title: '目的・様態・過度・難易・逆接',
+          lessons: [
+            { num: 1, name: 'Lesson 1: 目的（〜ために）・用途（〜のに使う）', fc: '#70', file: '11_Stage11/Stage11-Lesson1.html', core: '「〜ために」＝ゴールに向かって一直線の強い目的！', intro: '「日本へ行くために、日本語を勉強しています」と生徒自身の夢を語ってもらう。', trap: '前後で主語が同じ（私が貯金する・私が家を買う）ときに使う。' },
+            { num: 2, name: 'Lesson 2: 様態・見かけの推量（〜そうです）', fc: '#70・#71', file: '11_Stage11/Stage11-Lesson2.html', core: '自分の目でパッと見た第一印象！「おいしそう！」「雨が降りそう！」', intro: '料理の写真を見せて「おいしそう！」、黒い雲を見せて「雨が降りそう！」と即反応。', trap: '「いい ➔ よさそう」「ない ➔ なさそう」の「さ」が入る2つだけ特別チェック！' },
+            { num: 3, name: 'Lesson 3: 過度（〜すぎる）・難易（〜やすい／にくい）', fc: '#71', file: '11_Stage11/Stage11-Lesson3.html', core: '「〜すぎる」＝メーター振り切りオーバー！「〜やすい」＝スイスイ快適！', intro: '「きのう食べすぎました」「このペンは書きやすいです」と身近なモノで練習。', trap: '「ます」を取ってくっつけるだけなので超簡単！い形容詞は「い」を取る（高すぎる）。' },
+            { num: 4, name: 'Lesson 4: 条件（〜場合は）・不満の逆接（〜のに）', fc: '#71', file: '11_Stage11/Stage11-Lesson4.html', core: '「〜のに」＝「えー！期待と違うじゃん！😢」というガッカリ・不満の感情セット！', intro: '「高いレストランなのに、おいしくなかった！」と感情を込めて言う練習。', trap: '「〜のに」の後ろに「〜ましょう／〜てください」は使えない（代わりに「〜けど」）。' }
+          ]
+        },
+        {
+          stageNum: 12, code: 'Stage 12', title: '伝聞・使役・最高敬語（尊敬語・謙譲語）',
+          lessons: [
+            { num: 1, name: 'Lesson 1: 直後（〜たばかり）・推量（〜はず）', fc: '#72', file: '12_Stage12/Stage12-Lesson1.html', core: '「〜たばかり」＝本人の感覚で「ついさっき！」（1年前でもOK）。「〜はず」＝根拠ありの99%確信！', intro: '「先月日本に来たばかりです」「もうすぐ着くはずです」で感覚を共有。', trap: '「〜たところ（本当に秒単位の直後）」との違いは「3ヶ月前でも『ばかり』はOK！」の一言。' },
+            { num: 2, name: 'Lesson 2: 伝聞（普通形＋そうです）・〜ようだ', fc: '#73', file: '12_Stage12/Stage12-Lesson2.html', core: 'ニュースや人から聞いた噂＝「普通形＋そうです（〜によると）」。Stage 11の「おいしそう」と形で区別！', intro: '「おいしいそうです（聞いた）」vs「おいしそうです（見た）」の1文字差クイズ！', trap: '「い」が残るかどうかで意味が180度変わる鉄板ポイントを図示する。' },
+            { num: 3, name: 'Lesson 3: 使役動詞（〜せる／させる）・許可依頼', fc: '#74', file: '12_Stage12/Stage12-Lesson3.html', core: '「〜させてください」＝「私にやらせてください！」の丁寧なお願い（仕事で超頻出）。', intro: '「少し考えさせてください」「今日は早く帰らせてください」の即戦力フレーズから入る。', trap: '受身（〜られる）と使役（〜させる）が混ざりやすい ➔ まず「〜させてください」の型で定着。' },
+            { num: 4, name: 'Lesson 4: 尊敬語（お〜になります・いらっしゃる等）', fc: '#74', file: '12_Stage12/Stage12-Lesson4.html', core: '尊敬語＝【相手のアクション】をキラキラ上に持ち上げる！主語はいつも「相手（社長・お客様）」。', intro: '自分と相手の位置を手の上下で表し、相手の動きだけ持ち上げるイメージを見せる。', trap: '自分の行動に尊敬語を使ってしまうミス ➔ 「自分の話には絶対使わない！」を合言葉に。' },
+            { num: 5, name: 'Lesson 5: 謙譲語（お〜します・伺います・拝見します）', fc: '#74', file: '12_Stage12/Stage12-Lesson5.html', core: '謙譲語＝【自分のアクション】をペコリと下げて相手を立てる！主語はいつも「私」。', intro: '「私がお持ちします」「メールを拝見しました」のビジネス鉄板3フレーズをロールプレイ。', trap: '尊敬語と謙譲語がごちゃつく ➔ 「主語が【相手＝尊敬】【自分＝謙譲】」の1ルールで整理！' }
+          ]
+        }
+      ];
+
+      let currentFilter = 'all'; // 'all' | 'green'
+      let showPins = false;
+      let activeTab = 'students';
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function showDashToast(msg) {
+        const el = document.getElementById('dash-toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.style.display = 'block';
+        clearTimeout(el._timer);
+        el._timer = setTimeout(() => { el.style.display = 'none'; }, 2400);
+      }
+
+      function isTeacherAuthenticated() {
+        return !!(window.AppAuth && typeof window.AppAuth.hasTeacherSession === 'function' && window.AppAuth.hasTeacherSession());
+      }
+
+      function getMylistCountForStudent(sid) {
+        try {
+          const raw = localStorage.getItem('haku_mylist_' + sid);
+          const removed = new Set(JSON.parse(localStorage.getItem('haku_removed_ids_' + sid) || '[]'));
+          const arr = raw ? JSON.parse(raw) : [];
+          if (!Array.isArray(arr)) return 0;
+          return arr.filter(id => id && !removed.has(id)).length;
+        } catch (e) {
+          return 0;
+        }
+      }
+
+      function isHubVisibleForStudent(sid) {
+        try {
+          return localStorage.getItem('haku_lesson_hub_visible_' + sid) === 'true';
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function getQueryParam(name) {
+        try {
+          return new URLSearchParams(window.location.search).get(name) || '';
+        } catch (e) {
+          return '';
+        }
+      }
+
+      // ---- Compact Script Popup Mode (?mode=script_popup) ----
+      function renderScriptPopupMode() {
+        document.body.classList.add('script-popup-mode');
+        const lockEl = document.getElementById('teacher-lock-screen');
+        const mainEl = document.getElementById('teacher-dashboard-content');
+        const popEl = document.getElementById('script-popup-container');
+
+        if (!isTeacherAuthenticated()) {
+          if (lockEl) lockEl.style.display = 'block';
+          if (mainEl) mainEl.style.display = 'none';
+          if (popEl) popEl.style.display = 'none';
+          return;
+        }
+
+        if (lockEl) lockEl.style.display = 'none';
+        if (mainEl) mainEl.style.display = 'none';
+        if (popEl) popEl.style.display = 'block';
+
+        const stageParam = parseInt(getQueryParam('stage') || '1', 10);
+        const lessonParam = parseInt(getQueryParam('lesson') || '1', 10);
+        const stageObj = CURRICULUM_SCRIPTS.find(s => s.stageNum === stageParam) || CURRICULUM_SCRIPTS[1];
+        const lessonObj = (stageObj.lessons || []).find(l => l.num === lessonParam) || stageObj.lessons[0];
+
+        const curStudent = (window.AppAuth && window.AppAuth.getCurrentStudent) ? window.AppAuth.getCurrentStudent() : null;
+        const activeSid = (curStudent && curStudent.id !== 'haku' && curStudent.id !== 'admin') ? curStudent.id : '';
+        const noteObj = activeSid ? window.AppAuth.getTeacherStudentNote(activeSid) : null;
+
+        popEl.innerHTML = `
+          <div class="popup-banner">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+              <span style="font-size:0.74rem; font-weight:900; background:rgba(255,255,255,0.2); padding:3px 10px; border-radius:999px;">🔒 講師専用カンペ（画面共有しない別窓）</span>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                ${stageObj.hasFullScript ? `<a href="${escapeHtml(stageObj.hasFullScript)}" style="background:#FEF08A; color:#78350F; padding:4px 10px; border-radius:999px; font-size:0.75rem; font-weight:800; text-decoration:none;">📘 詳細フル台本を開く</a>` : ''}
+                <a href="teacher_dashboard.html?tab=scripts" style="background:rgba(255,255,255,0.18); color:#FFFFFF; padding:4px 10px; border-radius:999px; font-size:0.75rem; font-weight:800; text-decoration:none;">全ステージ一覧へ</a>
+              </div>
+            </div>
+            <h1 style="margin:0; font-size:1.15rem; font-weight:900;">${escapeHtml(stageObj.code)} — ${escapeHtml(lessonObj.name)}</h1>
+            <div style="margin-top:6px; font-size:0.8rem; opacity:0.92;">
+              🃏 連動フラッシュカード：<strong>${escapeHtml(lessonObj.fc)}</strong>
+              ${activeSid ? ` ｜ 🎓 授業中の生徒：<strong>${escapeHtml(curStudent.name)} (${escapeHtml(activeSid)})</strong>` : ''}
+            </div>
+          </div>
+
+          <div class="script-step-box">
+            <h3>💡 ① まず先生が1秒で掴む「ひとことコアイメージ」</h3>
+            <p style="font-size:0.96rem; font-weight:800; color:#0F2942;">${escapeHtml(lessonObj.core)}</p>
+          </div>
+
+          <div class="script-step-box">
+            <h3>🎬 ② 最初の30秒（場面・ジェスチャー導入）</h3>
+            <p>${escapeHtml(lessonObj.intro)}</p>
+            <p style="color:#475569; font-size:0.82rem;">※ 文法用語から入らず、まず上のミニ場面を見せて「あ、こういう時に言うんだ！」と直感で掴ませます。</p>
+          </div>
+
+          <div class="script-step-box">
+            <h3>🗣️ ③ 説明のあとの「3ステップ口慣らし」</h3>
+            <ol style="margin:4px 0 0 18px; padding:0;">
+              <li><strong>リピート（まね）</strong>：テキストの重要例文を2〜3個だけ声に出してマネしてもらう。</li>
+              <li><strong>入れ替え（1単語チェンジ）</strong>：名詞や動詞を1つだけ生徒の好きなものに変えて言ってもらう。</li>
+              <li><strong>自分の話（パーソナライズ）</strong>：「〇〇さんはどうですか？」と生徒自身のリアルな話で1文作ってもらう。</li>
+            </ol>
+          </div>
+
+          <div class="script-step-box" style="border-left-color:#D97706; border-color:#FDE68A; background:#FFFDF5;">
+            <h3 style="color:#92400E;">⚠️ ④ 生徒がつまずきやすい罠 ＆ 優しい切り返し</h3>
+            <p>${escapeHtml(lessonObj.trap)}</p>
+          </div>
+
+          ${activeSid ? `
+            <div class="script-step-box" style="border-left-color:#2563EB; border-color:#BFDBFE;">
+              <h3 style="color:#1E3A8A;">📝 ${escapeHtml(curStudent.name)} さんの授業メモ（リアルタイム保存）</h3>
+              <textarea id="popup-student-memo" class="memo-input" placeholder="つまずいた点や次回の宿題メモをすぐ記録できます..." oninput="savePopupStudentMemo('${escapeHtml(activeSid)}', this.value)">${escapeHtml(noteObj ? noteObj.memo : '')}</textarea>
+              <div id="popup-memo-saved" class="memo-saved-tag">✓ 自動保存しました</div>
+            </div>
+          ` : ''}
+        `;
+      }
+
+      window.savePopupStudentMemo = function (sid, val) {
+        if (!window.AppAuth || typeof window.AppAuth.saveTeacherStudentNote !== 'function') return;
+        window.AppAuth.saveTeacherStudentNote(sid, { memo: val });
+        const tag = document.getElementById('popup-memo-saved');
+        if (tag) {
+          tag.classList.add('show');
+          clearTimeout(tag._t);
+          tag._t = setTimeout(() => tag.classList.remove('show'), 1400);
+        }
+      };
+
+      // ---- Main Dashboard Rendering ----
+      function renderAll() {
+        if (getQueryParam('mode') === 'script_popup') {
+          renderScriptPopupMode();
+          return;
+        }
+
+        const lockEl = document.getElementById('teacher-lock-screen');
+        const mainEl = document.getElementById('teacher-dashboard-content');
+        const popEl = document.getElementById('script-popup-container');
+        if (popEl) popEl.style.display = 'none';
+
+        if (!isTeacherAuthenticated()) {
+          if (lockEl) lockEl.style.display = 'block';
+          if (mainEl) mainEl.style.display = 'none';
+          return;
+        }
+
+        if (lockEl) lockEl.style.display = 'none';
+        if (mainEl) mainEl.style.display = 'block';
+
+        const students = window.AppAuth.getStudents().filter(s => s && s.id !== 'haku' && s.id !== 'admin');
+        const subAll = window.AppAuth.getAllSubmissionsSummary();
+        const totalGreen = subAll.totalGreenCount || 0;
+        const greenStudentsCount = (subAll.studentsWithGreen || []).length;
+
+        let totalReviews = 0;
+        students.forEach(st => {
+          const sm = subAll.byStudent[st.id];
+          if (sm) totalReviews += (sm.reviewNotesCount || 0);
+        });
+
+        // Header & KPI updates
+        const hdrPill = document.getElementById('header-green-summary-pill');
+        const hdrText = document.getElementById('header-green-summary-text');
+        if (hdrPill && hdrText) {
+          if (totalGreen > 0) {
+            hdrPill.style.display = 'inline-flex';
+            hdrText.textContent = `${greenStudentsCount}名・${totalGreen}件の提出あり`;
+          } else {
+            hdrPill.style.display = 'none';
+          }
+        }
+
+        const kpiSubCard = document.getElementById('kpi-submissions-card');
+        const kpiGreenDot = document.getElementById('kpi-green-dot');
+        const kpiSubVal = document.getElementById('kpi-submissions-val');
+        const kpiSubSub = document.getElementById('kpi-submissions-sub');
+        if (kpiSubCard) kpiSubCard.classList.toggle('has-green', totalGreen > 0);
+        if (kpiGreenDot) kpiGreenDot.style.display = totalGreen > 0 ? 'inline-block' : 'none';
+        if (kpiSubVal) kpiSubVal.textContent = totalGreen > 0 ? `${totalGreen}件（${greenStudentsCount}名）` : '0件';
+        if (kpiSubSub) {
+          kpiSubSub.textContent = totalGreen > 0
+            ? `宿題 ${subAll.totalUnseenHomework}件 ／ 日記 ${subAll.totalUnreviewedDiaries}件（クリックで確認）`
+            : '提出があると緑のマークでお知らせします';
+        }
+
+        const kpiStudentsVal = document.getElementById('kpi-students-val');
+        if (kpiStudentsVal) kpiStudentsVal.textContent = `${students.length}名`;
+        const kpiReviewsVal = document.getElementById('kpi-reviews-val');
+        if (kpiReviewsVal) kpiReviewsVal.textContent = `${totalReviews}件`;
+
+        const filterGreenCount = document.getElementById('filter-green-count');
+        if (filterGreenCount) filterGreenCount.textContent = String(greenStudentsCount);
+
+        const tabSubPill = document.getElementById('tab-sub-green-pill');
+        if (tabSubPill) {
+          if (totalGreen > 0) {
+            tabSubPill.style.display = 'inline-block';
+            tabSubPill.textContent = String(totalGreen);
+          } else {
+            tabSubPill.style.display = 'none';
+          }
+        }
+
+        renderStudentsGrid();
+        renderSubmissionsTray();
+        populateQuickHwStudents(students);
+        renderScriptsLibrary();
+      }
+
+      window.switchDashTab = function (tabName) {
+        activeTab = tabName;
+        ['students', 'submissions', 'scripts', 'tools'].forEach(t => {
+          const btn = document.getElementById('dash-tab-' + t);
+          const panel = document.getElementById('dash-panel-' + t);
+          if (btn) btn.classList.toggle('active', t === tabName);
+          if (panel) panel.classList.toggle('active', t === tabName);
+        });
+      };
+
+      window.openSubmissionsFocus = function () {
+        const subAll = window.AppAuth.getAllSubmissionsSummary();
+        if (subAll.totalGreenCount > 0) {
+          switchDashTab('submissions');
+        } else {
+          switchDashTab('students');
+          setStudentFilter('green');
+        }
+      };
+
+      window.setStudentFilter = function (mode) {
+        currentFilter = mode;
+        const allBtn = document.getElementById('filter-all-btn');
+        const greenBtn = document.getElementById('filter-green-btn');
+        if (allBtn) allBtn.className = 'filter-chip' + (mode === 'all' ? ' active' : '');
+        if (greenBtn) greenBtn.className = 'filter-chip' + (mode === 'green' ? ' green-active' : '');
+        renderStudentsGrid();
+      };
+
+      window.toggleShowPins = function () {
+        showPins = !showPins;
+        const btn = document.getElementById('toggle-pin-btn');
+        if (btn) btn.textContent = showPins ? '🔓 PIN表示: ON' : '🔒 PIN表示: OFF';
+        renderStudentsGrid();
+      };
+
+      window.renderStudentsGrid = function () {
+        const grid = document.getElementById('students-grid');
+        if (!grid || !window.AppAuth) return;
+
+        const query = (document.getElementById('student-search-input')?.value || '').trim().toLowerCase();
+        const students = window.AppAuth.getStudents().filter(s => s && s.id !== 'haku' && s.id !== 'admin');
+        const subAll = window.AppAuth.getAllSubmissionsSummary();
+
+        // Sort: students with green submissions first, then by ID
+        const list = students
+          .map(st => ({ st, sub: subAll.byStudent[st.id] || window.AppAuth.getStudentSubmissionSummary(st.id) }))
+          .filter(item => {
+            if (currentFilter === 'green' && !item.sub.hasGreenSubmission) return false;
+            if (!query) return true;
+            const hay = `${item.st.id} ${item.st.name} ${item.st.lang}`.toLowerCase();
+            return hay.indexOf(query) >= 0;
+          })
+          .sort((a, b) => {
+            if (a.sub.hasGreenSubmission !== b.sub.hasGreenSubmission) {
+              return a.sub.hasGreenSubmission ? -1 : 1;
+            }
+            return String(a.st.id).localeCompare(String(b.st.id));
+          });
+
+        if (list.length === 0) {
+          grid.innerHTML = `<div class="panel-card" style="grid-column:1/-1; text-align:center; color:var(--muted);">
+            ${currentFilter === 'green'
+              ? '現在、未確認の宿題・日記提出がある生徒はいません（すべて確認済みです✨）'
+              : '一致する生徒が見つかりませんでした。'}
+          </div>`;
+          return;
+        }
+
+        grid.innerHTML = list.map(({ st, sub }) => {
+          const note = window.AppAuth.getTeacherStudentNote(st.id);
+          const mylistCount = getMylistCountForStudent(st.id);
+          const hubVisible = isHubVisibleForStudent(st.id);
+          const langLabel = LANG_LABELS[st.lang] || st.lang || 'EN';
+
+          const greenBadges = [];
+          if (sub.unseenHomework > 0) greenBadges.push(`宿題提出 ${sub.unseenHomework}件`);
+          if (sub.unreviewedDiaries > 0) greenBadges.push(`日記提出 ${sub.unreviewedDiaries}件`);
+
+          const stageOptionsHtml = STAGE_OPTIONS.map(opt => {
+            const label = opt || '📍 現在の進捗ステージを選択...';
+            return `<option value="${escapeHtml(opt)}" ${note.stage === opt ? 'selected' : ''}>${escapeHtml(label)}</option>`;
+          }).join('');
+
+          return `
+            <article class="student-card ${sub.hasGreenSubmission ? 'has-green' : ''}" data-student-id="${escapeHtml(st.id)}">
+              <div class="student-top">
+                <div class="student-identity">
+                  ${sub.hasGreenSubmission ? '<span class="green-dot" title="未確認の宿題・日記提出あり"></span>' : ''}
+                  <span class="student-id-pill">${escapeHtml(st.id)}</span>
+                  <span class="student-name">${escapeHtml(st.name)}</span>
+                  <span class="lang-pill">${escapeHtml(langLabel)}</span>
+                  <span class="lang-pill" style="font-family:monospace; color:#BE123C; background:#FFF1F2;">PIN: ${showPins ? escapeHtml(st.passcode || '') : '••••'}</span>
+                </div>
+                ${sub.hasGreenSubmission ? `
+                  <span class="green-badge" data-green-submission-badge="${escapeHtml(st.id)}">
+                    <span class="green-dot"></span>
+                    <span>${escapeHtml(greenBadges.join('・'))}</span>
+                  </span>
+                ` : ''}
+              </div>
+
+              <div class="stats-row">
+                <span class="mini-stat">⭐ マイリスト ${mylistCount}語</span>
+                <span class="mini-stat">📒 復習ノート ${sub.reviewNotesCount}件</span>
+                ${sub.pendingHomework > 0
+                  ? `<span class="mini-stat warn">⬜ 宿題待ち ${sub.pendingHomework}件</span>`
+                  : (sub.completedHomework > 0
+                    ? `<span class="mini-stat done">✅ 宿題完了 ${sub.completedHomework}件</span>`
+                    : `<span class="mini-stat">宿題なし</span>`)}
+                <span class="mini-stat">${hubVisible ? '🔓 復習タブ公開中' : '🔒 復習タブ非公開'}</span>
+              </div>
+
+              <div class="memo-box">
+                <div class="memo-row">
+                  <select class="stage-select" aria-label="進捗ステージ" onchange="saveStudentNoteField('${escapeHtml(st.id)}', 'stage', this.value)">
+                    ${stageOptionsHtml}
+                  </select>
+                  <span class="memo-saved-tag" id="memo-saved-${escapeHtml(st.id)}">✓ 保存しました</span>
+                </div>
+                <textarea class="memo-input" aria-label="次回授業メモ" placeholder="次回授業メモ（例：て形の復習からスタート／助詞「に・で」が苦手）" oninput="saveStudentNoteField('${escapeHtml(st.id)}', 'memo', this.value)">${escapeHtml(note.memo || '')}</textarea>
+              </div>
+
+              <div class="card-actions">
+                ${sub.hasGreenSubmission ? `
+                  <button type="button" class="act-btn green" onclick="openStudentDestination('${escapeHtml(st.id)}', 'mypage.html?tab=homework')">
+                    🟢 提出を確認・添削する
+                  </button>
+                  ${sub.unseenHomework > 0 ? `
+                    <button type="button" class="act-btn" onclick="markStudentHwDone('${escapeHtml(st.id)}')">
+                      ✅ 宿題を確認済にする
+                    </button>
+                  ` : ''}
+                ` : ''}
+                <button type="button" class="act-btn primary" onclick="openStudentDestination('${escapeHtml(st.id)}', 'app.html')">
+                  🎓 授業開始（ポータル）
+                </button>
+                <button type="button" class="act-btn" onclick="openStudentDestination('${escapeHtml(st.id)}', 'index.html')">
+                  🃏 カード確認
+                </button>
+                <button type="button" class="act-btn" onclick="openStudentDestination('${escapeHtml(st.id)}', 'mypage.html?tab=review')">
+                  📒 復習・板書
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+      };
+
+      const memoSaveTimers = {};
+      window.saveStudentNoteField = function (sid, field, val) {
+        if (!window.AppAuth || typeof window.AppAuth.saveTeacherStudentNote !== 'function') return;
+        const patch = {};
+        patch[field] = val;
+        window.AppAuth.saveTeacherStudentNote(sid, patch);
+        const tag = document.getElementById('memo-saved-' + sid);
+        if (tag) {
+          tag.classList.add('show');
+          clearTimeout(memoSaveTimers[sid]);
+          memoSaveTimers[sid] = setTimeout(() => tag.classList.remove('show'), 1400);
+        }
+      };
+
+      window.openStudentDestination = function (sid, url) {
+        if (window.AppAuth && typeof window.AppAuth.switchTeacherTargetStudent === 'function') {
+          window.AppAuth.switchTeacherTargetStudent(sid);
+        }
+        window.location.href = url;
+      };
+
+      window.markStudentHwDone = function (sid, hwId) {
+        if (!window.AppAuth || typeof window.AppAuth.markStudentHomeworkChecked !== 'function') return;
+        window.AppAuth.markStudentHomeworkChecked(sid, hwId || null);
+        showDashToast('✅ 宿題提出を確認済みにしました！');
+        renderAll();
+      };
+
+      // ---- TAB 2: Submissions Tray ----
+      function renderSubmissionsTray() {
+        const tray = document.getElementById('submissions-tray-list');
+        if (!tray || !window.AppAuth) return;
+        const subAll = window.AppAuth.getAllSubmissionsSummary();
+        const items = [];
+
+        (subAll.studentsWithGreen || []).forEach(({ student }) => {
+          try {
+            const hwList = JSON.parse(localStorage.getItem('haku_student_homework_' + student.id) || '[]');
+            if (Array.isArray(hwList)) {
+              hwList.forEach(hw => {
+                if (hw && hw.completed && !hw.teacherChecked) {
+                  items.push({
+                    kind: 'homework',
+                    student,
+                    id: hw.id,
+                    title: hw.title || '宿題提出',
+                    detail: hw.score ? `スコア: ${hw.score}` : '提出済み',
+                    date: hw.completedAt ? hw.completedAt.slice(0, 10) : (hw.date || '')
+                  });
+                }
+              });
+            }
+          } catch (e) {}
+          try {
+            const diaries = JSON.parse(localStorage.getItem('haku_student_diaries_' + student.id) || '[]');
+            if (Array.isArray(diaries)) {
+              diaries.forEach(d => {
+                if (d && d.status !== 'reviewed') {
+                  const preview = d.studentText
+                    ? d.studentText.slice(0, 70) + (d.studentText.length > 70 ? '…' : '')
+                    : (d.photoDataUrl ? '📷 手書きノートの写真が提出されています' : '日記提出あり');
+                  items.push({
+                    kind: 'diary',
+                    student,
+                    id: d.id,
+                    title: d.mode === 'photo' ? '📷 写真日記の提出（未添削）' : '✍️ タイピング日記の提出（未添削）',
+                    detail: preview,
+                    date: d.date || ''
+                  });
+                }
+              });
+            }
+          } catch (e) {}
+        });
+
+        if (items.length === 0) {
+          tray.innerHTML = `<div style="padding:18px; text-align:center; background:#F8FBFE; border-radius:12px; color:var(--muted); font-weight:700;">
+            ✨ 現在、未確認の宿題・日記提出はありません。生徒が宿題や日記を提出すると、ここに🟢緑マークで自動表示されます！
+          </div>`;
+          return;
+        }
+
+        tray.innerHTML = items.map(it => `
+          <div class="tray-card">
+            <div style="min-width:0; flex:1;">
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:5px;">
+                <span class="green-badge"><span class="green-dot"></span>${it.kind === 'diary' ? '日記提出（未添削）' : '宿題提出（未確認）'}</span>
+                <strong>${escapeHtml(it.student.id)}: ${escapeHtml(it.student.name)}</strong>
+                ${it.date ? `<span style="font-size:0.78rem; color:var(--muted);">📅 ${escapeHtml(it.date)}</span>` : ''}
+              </div>
+              <div style="font-weight:800; color:var(--navy); font-size:0.94rem;">${escapeHtml(it.title)}</div>
+              <div style="font-size:0.84rem; color:var(--muted); margin-top:3px;">${escapeHtml(it.detail)}</div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="act-btn green" onclick="openStudentDestination('${escapeHtml(it.student.id)}', 'mypage.html?tab=homework')">
+                ${it.kind === 'diary' ? '🖊️ 赤ペン添削を開く' : '👀 宿題を確認する'}
+              </button>
+              ${it.kind === 'homework' ? `
+                <button type="button" class="act-btn" onclick="markStudentHwDone('${escapeHtml(it.student.id)}', '${escapeHtml(it.id)}')">
+                  ✅ 確認済にする
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function populateQuickHwStudents(students) {
+        const sel = document.getElementById('quick-hw-student');
+        if (!sel) return;
+        const prev = sel.value;
+        sel.innerHTML = students.map(st => `<option value="${escapeHtml(st.id)}">${escapeHtml(st.id)}: ${escapeHtml(st.name)}</option>`).join('');
+        if (prev && students.some(s => s.id === prev)) {
+          sel.value = prev;
+        } else {
+          const cur = window.AppAuth.getCurrentStudent();
+          if (cur && cur.id !== 'haku' && cur.id !== 'admin') sel.value = cur.id;
+        }
+      }
+
+      window.dispatchQuickHomework = function () {
+        const sid = document.getElementById('quick-hw-student')?.value;
+        const type = document.getElementById('quick-hw-type')?.value || 'diary_task';
+        const title = (document.getElementById('quick-hw-title')?.value || '').trim();
+        const note = (document.getElementById('quick-hw-note')?.value || '').trim();
+        if (!sid) {
+          showDashToast('対象の生徒を選んでください');
+          return;
+        }
+        if (!title) {
+          showDashToast('宿題タイトルを入力してください');
+          return;
+        }
+        try {
+          const key = 'haku_student_homework_' + sid;
+          const list = JSON.parse(localStorage.getItem(key) || '[]');
+          const today = new Date().toISOString().slice(0, 10);
+          list.unshift({
+            id: 'hw_' + Date.now(),
+            date: today,
+            title,
+            type,
+            completed: false,
+            score: null,
+            completedAt: null,
+            teacherChecked: false,
+            note: note || '提出すると先生に緑のマークでお知らせが届きます！'
+          });
+          localStorage.setItem(key, JSON.stringify(list));
+          document.getElementById('quick-hw-title').value = '';
+          document.getElementById('quick-hw-note').value = '';
+          if (window.AppAuth && typeof window.AppAuth.broadcastAuthSync === 'function') {
+            window.AppAuth.broadcastAuthSync();
+          }
+          showDashToast(`📮 生徒 ${sid} へ宿題を配布しました！`);
+          renderAll();
+        } catch (e) {
+          showDashToast('宿題の保存に失敗しました');
+        }
+      };
+
+      // ---- TAB 3: Scripts Library ----
+      function renderScriptsLibrary() {
+        const wrap = document.getElementById('scripts-library-container');
+        if (!wrap) return;
+        const openStageParam = parseInt(getQueryParam('stage') || '1', 10);
+
+        wrap.innerHTML = CURRICULUM_SCRIPTS.map(st => `
+          <div class="stage-acc ${st.stageNum === openStageParam || st.stageNum === 5 ? 'open' : ''}" id="script-acc-${st.stageNum}">
+            <div class="stage-acc-head" onclick="this.parentElement.classList.toggle('open')">
+              <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                <span class="student-id-pill" style="background:#0F2942; color:#FFFFFF;">${escapeHtml(st.code)}</span>
+                <span>${escapeHtml(st.title)}</span>
+                ${st.hasFullScript ? '<span class="green-badge" style="padding:2px 9px; font-size:0.72rem;">詳細フル台本あり</span>' : ''}
+              </div>
+              <span style="font-size:0.82rem; color:var(--muted);">▼ 開閉</span>
+            </div>
+            <div class="stage-acc-body">
+              ${st.lessons.map(ls => `
+                <div class="lesson-script-row">
+                  <div style="min-width:0; flex:1;">
+                    <div style="font-weight:800; color:var(--navy); font-size:0.9rem;">${escapeHtml(ls.name)}</div>
+                    <div style="font-size:0.8rem; color:#0F766E; margin-top:2px;">💡 コア：${escapeHtml(ls.core)}</div>
+                    <div style="font-size:0.76rem; color:var(--muted); margin-top:2px;">🃏 連動フラッシュカード：${escapeHtml(ls.fc)}</div>
+                  </div>
+                  <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <button type="button" class="act-btn primary" onclick="openScriptPopupWindow(${st.stageNum}, ${ls.num})">
+                      🔒 カンペを別窓で開く
+                    </button>
+                    ${st.hasFullScript ? `
+                      <button type="button" class="act-btn green" onclick="window.open('${escapeHtml(st.hasFullScript)}', 'haku_teacher_script_full', 'width=920,height=820,noopener,noreferrer')">
+                        📘 詳細フル台本（別窓）
+                      </button>
+                    ` : ''}
+                    <a href="${escapeHtml(ls.file)}" target="_blank" rel="noopener noreferrer" class="act-btn">
+                      📄 テキスト
+                    </a>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `).join('');
+      }
+
+      window.openScriptPopupWindow = function (stageNum, lessonNum) {
+        const url = `teacher_dashboard.html?mode=script_popup&stage=${encodeURIComponent(stageNum)}&lesson=${encodeURIComponent(lessonNum)}`;
+        window.open(url, 'haku_teacher_script_popup', 'width=760,height=840,noopener,noreferrer');
+      };
+
+      // Init & Live Sync
+      function initDashboard() {
+        const tabParam = getQueryParam('tab');
+        if (tabParam && ['students', 'submissions', 'scripts', 'tools'].includes(tabParam)) {
+          switchDashTab(tabParam);
+        }
+        renderAll();
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        initDashboard();
+        if (window.AppAuth && typeof window.AppAuth.onAuthStateChanged === 'function') {
+          window.AppAuth.onAuthStateChanged(() => renderAll());
+        }
+        window.addEventListener('storage', () => renderAll());
+      });
+    })();
+  </script>
+</body>
+</html>

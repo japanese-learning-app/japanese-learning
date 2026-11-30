@@ -892,6 +892,48 @@ window.addEventListener('load', function() {
                             hook = e2e_hook_jlpt_fc
                         elif clean_path == 'mypage.html':
                             hook = e2e_hook_mypage
+                        elif clean_path == 'teacher_dashboard.html':
+                            hook = """<script>
+window.addEventListener('load', function() {
+  setTimeout(async function() {
+    var out = { ok: true, errors: (window.__e2eEarlyErrors || []).slice(), details: {} };
+    try {
+      var lockGuest = document.getElementById('teacher-lock-screen');
+      var mainGuest = document.getElementById('teacher-dashboard-content');
+      out.details.guestLocked = !!(lockGuest && getComputedStyle(lockGuest).display !== 'none' && mainGuest && getComputedStyle(mainGuest).display === 'none');
+      // Login as teacher
+      await window.AppAuth.login('haku', 'ppooiillkk');
+      await new Promise(function(r) { setTimeout(r, 80); });
+      out.details.teacherUnlocked = !!(mainGuest && getComputedStyle(mainGuest).display !== 'none');
+      // Seed a completed homework + pending diary for student 0001
+      localStorage.setItem('haku_student_homework_0001', JSON.stringify([{ id: 'hw_e2e_1', date: '2026-11-30', title: 'E2E宿題', type: 'quiz', completed: true, score: '3/3', completedAt: '2026-11-30T10:00:00Z', teacherChecked: false }]));
+      localStorage.setItem('haku_student_diaries_0001', JSON.stringify([{ id: 'dy_e2e_1', date: '2026-11-30', mode: 'text', studentText: 'E2E日記提出テスト', status: 'pending' }]));
+      window.AppAuth.updateAllHeaderUI();
+      if (typeof window.renderStudentsGrid === 'function') window.renderStudentsGrid();
+      await new Promise(function(r) { setTimeout(r, 60); });
+      var gtbBadge = document.getElementById('gtb-submission-green-badge');
+      var cardBadge = document.querySelector('[data-green-submission-badge="0001"]');
+      out.details.gtbGreenVisible = !!(gtbBadge && gtbBadge.textContent.indexOf('2件提出') >= 0);
+      out.details.cardGreenVisible = !!(cardBadge && cardBadge.textContent.indexOf('宿題提出 1件') >= 0 && cardBadge.textContent.indexOf('日記提出 1件') >= 0);
+      // Save teacher note and verify persistence
+      window.saveStudentNoteField('0001', 'stage', 'Stage 2 - Lesson 1');
+      window.saveStudentNoteField('0001', 'memo', 'て形復習テスト');
+      var savedNote = window.AppAuth.getTeacherStudentNote('0001');
+      out.details.noteSaved = !!(savedNote && savedNote.stage === 'Stage 2 - Lesson 1' && savedNote.memo === 'て形復習テスト');
+      // Mark homework checked and verify count drops from 2 to 1
+      window.AppAuth.markStudentHomeworkChecked('0001', 'hw_e2e_1');
+      var afterSum = window.AppAuth.getStudentSubmissionSummary('0001');
+      out.details.afterCheckCount = afterSum ? afterSum.greenCount : -1;
+    } catch (e) {
+      out.errors.push(String(e));
+    }
+    var div = document.createElement('div');
+    div.id = '__e2e_result__';
+    div.textContent = JSON.stringify(out);
+    document.body.appendChild(div);
+  }, 300);
+});
+</script>"""
                         else:
                             hook = e2e_hook_portal
                         body = body.replace('<head>', '<head>\n' + e2e_early_head_err_guard, 1)
@@ -926,6 +968,8 @@ window.addEventListener('load', function() {
 
         _g9_e2e_da = None
         _g9_e2e_di = None
+        _g10_e2e_td = None
+        _g10_e2e_err = None
         try:
             # 1. index.html live browser E2E
             idx_res, idx_err = run_chrome_e2e('index.html')
@@ -1084,6 +1128,9 @@ window.addEventListener('load', function() {
                     fail("G1: 実Chrome 先生ログイン常時維持・1クリック生徒切替・ホーム⇄FCログイン同期テスト (FIX-017)", f"errs={t_errs}, app={da}, idx={di}")
                 else:
                     ok("G1: 実Google Chrome E2E (FIX-017): 先生ログイン常時維持 / 全画面1クリック生徒切替(みどり繁體・두성韓国語) / 👁️生徒目線⇄🌸先生復帰 / ホーム⇄FC即時ログイン同期 OK")
+
+            # 6. teacher_dashboard.html live browser E2E (for G10 / FIX-026)
+            _g10_e2e_td, _g10_e2e_err = run_chrome_e2e('teacher_dashboard.html')
         finally:
             httpd.shutdown()
     else:
@@ -1318,6 +1365,62 @@ window.addEventListener('load', function() {
         fail("G9: フラッシュカード画面(index.html) 単語専用化（授業復習・宿題/板書セクション完全撤去）検査 (FIX-025)", "; ".join(g9_issues[:5]))
     else:
         ok("G9: フラッシュカード画面(index.html) 単語専用化（ナビ＆先生バーから授業復習・宿題/板書を完全撤去・ポータル側は維持） (FIX-025) OK")
+
+    # -----------------------------------------------------------------
+    # [G10] 先生専用ダッシュボード・🟢宿題/日記提出緑マーク通知・生徒進捗メモ・テキスト別窓台本ボタン検証 (FIX-026)
+    # -----------------------------------------------------------------
+    g10_issues = []
+    td_root_p = os.path.join(REPO_ROOT, 'teacher_dashboard.html')
+    td_pub_p = os.path.join(REPO_ROOT, 'public/teacher_dashboard.html')
+    if not os.path.exists(td_root_p) or not os.path.exists(td_pub_p):
+        g10_issues.append("teacher_dashboard.html または public/teacher_dashboard.html が存在しません")
+    else:
+        with open(td_root_p, 'r', encoding='utf-8') as _f1, open(td_pub_p, 'r', encoding='utf-8') as _f2:
+            _td_r, _td_p = _f1.read(), _f2.read()
+        if _td_r != _td_p:
+            g10_issues.append("teacher_dashboard.html と public/teacher_dashboard.html が不一致です")
+        if 'name="referrer" content="no-referrer"' not in _td_r:
+            g10_issues.append("teacher_dashboard.html に no-referrer メタタグがありません")
+        for _secret in ['ppooiillkk', 'ppooii0099']:
+            if _secret in _td_r:
+                g10_issues.append(f"teacher_dashboard.html に管理者パスコード({_secret})が露出しています")
+        for _req_td in ['teacher-lock-screen', 'teacher-dashboard-content', 'data-green-submission-badge', 'saveStudentNoteField', 'openScriptPopupWindow']:
+            if _req_td not in _td_r:
+                g10_issues.append(f"teacher_dashboard.html に必須要素 '{_req_td}' が欠落しています")
+    for _auth_rel10 in ['auth.js', 'public/auth.js']:
+        with open(os.path.join(REPO_ROOT, _auth_rel10), 'r', encoding='utf-8') as _af10:
+            _at10 = _af10.read()
+        for _req_a in ['getStudentSubmissionSummary', 'getAllSubmissionsSummary', 'markStudentHomeworkChecked', 'saveTeacherStudentNote', 'gtb-teacher-dashboard-link', 'gtb-submission-green-badge']:
+            if _req_a not in _at10:
+                g10_issues.append(f"{_auth_rel10} に必須機能 '{_req_a}' が欠落しています")
+    for _idx_rel10 in ['index.html', 'public/index.html']:
+        with open(os.path.join(REPO_ROOT, _idx_rel10), 'r', encoding='utf-8') as _if10:
+            if 'btnOpenTeacherDashboard' not in _if10.read():
+                g10_issues.append(f"{_idx_rel10} に先生ダッシュボード直通ボタン(btnOpenTeacherDashboard)がありません")
+    for _app_rel10 in ['app.html', 'public/app.html']:
+        with open(os.path.join(REPO_ROOT, _app_rel10), 'r', encoding='utf-8') as _apf10:
+            _apt10 = _apf10.read()
+        for _req_ap in ['lesson-viewer-script-btn', 'openCurrentLessonScriptWindow']:
+            if _req_ap not in _apt10:
+                g10_issues.append(f"{_app_rel10} に先生専用別窓台本ボタン '{_req_ap}' が欠落しています")
+    if CHROME_BIN:
+        if _g10_e2e_err or not _g10_e2e_td:
+            g10_issues.append(f"実Chrome E2E (teacher_dashboard.html) 失敗: {_g10_e2e_err}")
+        else:
+            _td_d = _g10_e2e_td.get('details', {})
+            _td_errs = _g10_e2e_td.get('errors', [])
+            if (_td_errs or
+                    not _td_d.get('guestLocked') or
+                    not _td_d.get('teacherUnlocked') or
+                    not _td_d.get('gtbGreenVisible') or
+                    not _td_d.get('cardGreenVisible') or
+                    not _td_d.get('noteSaved') or
+                    _td_d.get('afterCheckCount') != 1):
+                g10_issues.append(f"実Chrome E2E 異常: errs={_td_errs}, details={_td_d}")
+    if g10_issues:
+        fail("G10: 先生専用ダッシュボード・🟢宿題/日記提出緑マーク通知・生徒メモ・テキスト別窓台本検査 (FIX-026)", "; ".join(g10_issues[:5]))
+    else:
+        ok("G10: 先生専用ダッシュボード・🟢宿題/日記提出緑マーク通知・生徒進捗メモ・テキスト別窓台本・非先生ロック 実Chrome E2E含む全検証 (FIX-026) OK")
 
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)

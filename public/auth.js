@@ -560,6 +560,184 @@
       }
     }
 
+    // 生徒ごとの宿題・日記の提出状況サマリー（未確認提出がある場合は緑マーク表示用）
+    getStudentSubmissionSummary(studentId) {
+      const empty = {
+        studentId: String(studentId || ''),
+        unseenHomework: 0,
+        completedHomework: 0,
+        pendingHomework: 0,
+        totalHomework: 0,
+        unreviewedDiaries: 0,
+        totalDiaries: 0,
+        reviewNotesCount: 0,
+        hasGreenSubmission: false,
+        greenCount: 0,
+        latestSubmittedAt: ''
+      };
+      if (!studentId || studentId === 'haku' || studentId === 'admin') return empty;
+      try {
+        const sid = String(studentId);
+        let hwList = [];
+        let diaries = [];
+        let reviews = [];
+        try {
+          const rawHw = localStorage.getItem('haku_student_homework_' + sid);
+          if (rawHw) hwList = JSON.parse(rawHw) || [];
+        } catch (e) {}
+        try {
+          const rawDy = localStorage.getItem('haku_student_diaries_' + sid);
+          if (rawDy) diaries = JSON.parse(rawDy) || [];
+        } catch (e) {}
+        try {
+          const rawRv = localStorage.getItem('haku_lesson_reviews_' + sid);
+          if (rawRv) reviews = JSON.parse(rawRv) || [];
+        } catch (e) {}
+
+        let unseenHomework = 0;
+        let completedHomework = 0;
+        let pendingHomework = 0;
+        let latestAt = '';
+
+        if (Array.isArray(hwList)) {
+          hwList.forEach(hw => {
+            if (!hw) return;
+            if (hw.completed) {
+              completedHomework++;
+              if (!hw.teacherChecked) {
+                unseenHomework++;
+                const ts = String(hw.completedAt || hw.date || '');
+                if (ts && ts > latestAt) latestAt = ts;
+              }
+            } else {
+              pendingHomework++;
+            }
+          });
+        }
+
+        let unreviewedDiaries = 0;
+        if (Array.isArray(diaries)) {
+          diaries.forEach(d => {
+            if (!d) return;
+            if (d.status !== 'reviewed') {
+              unreviewedDiaries++;
+              const ts = String(d.submittedAt || d.date || '');
+              if (ts && ts > latestAt) latestAt = ts;
+            }
+          });
+        }
+
+        const greenCount = unseenHomework + unreviewedDiaries;
+        return {
+          studentId: sid,
+          unseenHomework,
+          completedHomework,
+          pendingHomework,
+          totalHomework: Array.isArray(hwList) ? hwList.length : 0,
+          unreviewedDiaries,
+          totalDiaries: Array.isArray(diaries) ? diaries.length : 0,
+          reviewNotesCount: Array.isArray(reviews) ? reviews.length : 0,
+          hasGreenSubmission: greenCount > 0,
+          greenCount,
+          latestSubmittedAt: latestAt
+        };
+      } catch (e) {
+        return empty;
+      }
+    }
+
+    // 全登録生徒の未確認提出（宿題・日記）集計
+    getAllSubmissionsSummary() {
+      const students = this.getStudents().filter(st => st && st.id !== 'haku' && st.id !== 'admin');
+      const byStudent = {};
+      const studentsWithGreen = [];
+      let totalGreenCount = 0;
+      let totalUnseenHomework = 0;
+      let totalUnreviewedDiaries = 0;
+
+      students.forEach(st => {
+        const s = this.getStudentSubmissionSummary(st.id);
+        byStudent[st.id] = s;
+        if (s.hasGreenSubmission) {
+          studentsWithGreen.push({ student: st, summary: s });
+          totalGreenCount += s.greenCount;
+          totalUnseenHomework += s.unseenHomework;
+          totalUnreviewedDiaries += s.unreviewedDiaries;
+        }
+      });
+
+      return {
+        totalGreenCount,
+        totalUnseenHomework,
+        totalUnreviewedDiaries,
+        studentsWithGreen,
+        byStudent
+      };
+    }
+
+    // 先生が提出済み宿題を確認済にする（緑マークを完了状態へ更新）
+    markStudentHomeworkChecked(studentId, hwId) {
+      if (!studentId) return false;
+      try {
+        const key = 'haku_student_homework_' + String(studentId);
+        const list = JSON.parse(localStorage.getItem(key) || '[]');
+        if (!Array.isArray(list)) return false;
+        let changed = false;
+        list.forEach(hw => {
+          if (!hw) return;
+          if (!hwId || hw.id === hwId) {
+            if (hw.completed && !hw.teacherChecked) {
+              hw.teacherChecked = true;
+              hw.teacherCheckedAt = new Date().toISOString();
+              changed = true;
+            }
+          }
+        });
+        if (changed) {
+          localStorage.setItem(key, JSON.stringify(list));
+          this.broadcastAuthSync();
+          this.updateAllHeaderUI();
+        }
+        return changed;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    // 先生用の生徒別進捗＆次回授業メモの取得・保存
+    getTeacherStudentNotes() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem('haku_teacher_student_notes') || '{}');
+        return (parsed && typeof parsed === 'object') ? parsed : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    getTeacherStudentNote(studentId) {
+      const all = this.getTeacherStudentNotes();
+      return all[String(studentId || '')] || { stage: '', memo: '', updatedAt: '' };
+    }
+
+    saveTeacherStudentNote(studentId, patch) {
+      if (!studentId) return null;
+      try {
+        const all = this.getTeacherStudentNotes();
+        const prev = all[String(studentId)] || { stage: '', memo: '', updatedAt: '' };
+        const next = {
+          stage: (patch && typeof patch.stage === 'string') ? patch.stage : prev.stage,
+          memo: (patch && typeof patch.memo === 'string') ? patch.memo : prev.memo,
+          updatedAt: new Date().toISOString()
+        };
+        all[String(studentId)] = next;
+        localStorage.setItem('haku_teacher_student_notes', JSON.stringify(all));
+        this.broadcastAuthSync();
+        return next;
+      } catch (e) {
+        return null;
+      }
+    }
+
     // 先生ログイン維持中のみ全画面最上部に表示される「🎓 授業中の生徒ワンクリック切替 ＆ 👁️ 生徒目線プレビュー」バー
     renderGlobalTeacherBar() {
       if (typeof document === 'undefined' || !document.body || typeof document.body.insertBefore !== 'function') return;
@@ -583,9 +761,12 @@
 
       const previewOn = this.isStudentPreviewMode();
       const isFlashcardPage = !!(document.getElementById('navStudy') && document.getElementById('viewFlashcards'));
+      const isTeacherDashboardPage = !!(document.getElementById('teacher-dashboard-root'));
       const curSid = (this.currentStudent && this.currentStudent.id) ? this.currentStudent.id : 'haku';
       const students = this.getStudents().filter(st => st && st.id !== 'haku' && st.id !== 'admin');
       const langShort = { en: 'EN', ko: 'KO', zh_TW: 'TW', zh_CN: 'CN', zh_HK: 'HK', fr: 'FR', ja: 'JA' };
+      const subSummary = this.getAllSubmissionsSummary();
+      const totalGreen = subSummary.totalGreenCount || 0;
 
       bar.style.display = 'block';
       bar.style.background = previewOn
@@ -597,9 +778,15 @@
         `<option value="haku" ${(curSid === 'haku' || curSid === 'admin') ? 'selected' : ''}>🌸 ハク先生のみ（生徒未選択）</option>`,
         ...students.map(st => {
           const lg = langShort[st.lang] || (st.lang || 'EN').toUpperCase();
-          return `<option value="${st.id}" ${st.id === curSid ? 'selected' : ''}>${st.id}: ${st.name} [${lg}]</option>`;
+          const stSub = subSummary.byStudent[st.id];
+          const greenPrefix = (stSub && stSub.hasGreenSubmission) ? '🟢 ' : '';
+          return `<option value="${st.id}" ${st.id === curSid ? 'selected' : ''}>${greenPrefix}${st.id}: ${st.name} [${lg}]</option>`;
         })
       ].join('');
+
+      const greenPillHtml = (!previewOn && totalGreen > 0)
+        ? `<span id="gtb-submission-green-badge" style="display:inline-flex; align-items:center; gap:4px; background:#10B981; color:#FFFFFF; border-radius:999px; padding:1px 7px; font-size:10.5px; font-weight:900; margin-left:4px; box-shadow:0 0 0 2px rgba(16,185,129,0.28);">🟢 ${totalGreen}件提出</span>`
+        : '';
 
       bar.innerHTML = `
         <div style="max-width:1240px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
@@ -615,6 +802,11 @@
             </label>
           </div>
           <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+            ${!previewOn ? `
+              <a href="teacher_dashboard.html" id="gtb-teacher-dashboard-link" style="display:inline-flex; align-items:center; background:${isTeacherDashboardPage ? '#FEF08A' : '#ECFDF5'}; color:${isTeacherDashboardPage ? '#78350F' : '#065F46'}; border:1.5px solid ${isTeacherDashboardPage ? '#FDE047' : '#6EE7B7'}; border-radius:999px; padding:4px 11px; font-size:11.5px; font-weight:800; text-decoration:none; white-space:nowrap;" title="先生ダッシュボード（生徒一覧・🟢宿題提出・進捗メモ・教え方台本）を開く">
+                🌸 先生ダッシュボード${greenPillHtml}
+              </a>
+            ` : ''}
             <button type="button" id="gtb-toggle-preview-btn" onclick="window.AppAuth.toggleStudentViewPreview()" style="background:${previewOn ? '#FEF08A' : 'rgba(255,255,255,0.16)'}; color:${previewOn ? '#78350F' : '#FFFFFF'}; border:1px solid ${previewOn ? '#FDE047' : 'rgba(255,255,255,0.35)'}; border-radius:999px; padding:4px 11px; font-size:11.5px; font-weight:800; cursor:pointer; white-space:nowrap;">
               ${previewOn ? '🌸 1クリックで先生画面に戻る' : '👁️ 生徒目線で見る'}
             </button>

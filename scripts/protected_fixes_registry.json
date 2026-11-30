@@ -1,7 +1,7 @@
 {
   "version": "2026-11-30",
-  "min_protected_fixes": 25,
-  "min_regression_checks": 38,
+  "min_protected_fixes": 26,
+  "min_regression_checks": 39,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -154,6 +154,12 @@
       "category": "フラッシュカード画面(index.html)の単語専用化（授業復習・宿題/板書セクションの完全撤去）",
       "requirement": "フラッシュカード専用ページ(index.html / public/index.html)は単語学習専用とし、ナビゲーションバーから『授業復習・宿題』(#navTeacherLessonHub)を完全削除し、auth.jsの先生専用トップバー(#global-teacher-session-bar)からもフラッシュカード画面上では『📒 復習・板書』リンク(mypage.html?tab=review)を表示しないこと（総合ポータル app.html およびマイページ mypage.html の授業復習・宿題・板書機能はそのまま維持すること）",
       "automated_check": "verify_all_regressions.py:G9"
+    },
+    {
+      "id": "FIX-026",
+      "category": "先生専用ダッシュボード(teacher_dashboard.html)・🟢宿題/日記提出の緑マーク通知・生徒別進捗＆次回メモ・テキスト別窓台本ボタン",
+      "requirement": "①先生専用ダッシュボード(teacher_dashboard.html / public/teacher_dashboard.html)を完備し、未ログイン・生徒アクセス時は完全ロック(#teacher-lock-screen)して中身を一切露出しないこと。②auth.jsに全生徒の未確認宿題完了・未添削日記を集計するgetStudentSubmissionSummary/getAllSubmissionsSummaryと確認済化(markStudentHomeworkChecked)・生徒メモ保存(saveTeacherStudentNote)を備え、提出がある場合は先生バー(#gtb-submission-green-badge)・生徒一覧カード([data-green-submission-badge])・管理画面に🟢緑マークで即時通知すること。③index.html管理画面の先生ID行クリック＆上部カードからダッシュボードへ遷移でき、app.htmlテキスト画面右上に先生専用の『📖 台本（別窓）』ボタン(#lesson-viewer-script-btn)を備えること",
+      "automated_check": "verify_all_regressions.py:G10 + Chrome E2E teacher_dashboard.html test"
     }
   ]
 }

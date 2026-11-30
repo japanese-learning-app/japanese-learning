@@ -4367,6 +4367,9 @@ rt {
         <span id="lesson-viewer-title" style="font-size:0.95rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#FFFFFF;">テキスト教材</span>
       </div>
       <div style="display:flex; align-items:center; gap:8px; flex-shrink:0; flex-wrap:wrap;">
+        <button type="button" id="lesson-viewer-script-btn" data-teacher-display="inline-flex" class="lesson-viewer-ctrl-btn teacher-only-lesson-hub teacher-strict-only" style="display:none; background:#ECFDF5; color:#065F46; border-color:#6EE7B7;" onclick="openCurrentLessonScriptWindow()" title="この課の先生用カンペ・教え方台本を画面共有しない別ウィンドウで開きます（先生のみ表示）">
+          📖 台本（別窓）
+        </button>
         <button type="button" id="lesson-viewer-split-wb-btn" data-teacher-display="inline-flex" class="lesson-viewer-ctrl-btn teacher-only-lesson-hub teacher-strict-only" style="display:none; background:#FEF3C7; color:#92400E; border-color:#FDE68A;" onclick="toggleLessonViewerSplitBoard()" title="左にテキスト、右にペンタブ黒板を並べて板書します（先生ログイン中のみ表示）">
           🖊️ 横並び板書
         </button>
@@ -5024,13 +5027,13 @@ rt {
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
-<script src="database/class_vocab_data.js?v=20261130_1852"></script>
-<script src="database/jlpt_vocab_all.js?v=20261130_1852"></script>
-<script src="database/modern_slang_data.js?v=20261130_1852"></script>
-<script src="js/data.js?v=20261130_1852"></script>
-<script src="auth.js?v=20261130_1852"></script>
-<script src="user_progress.js?v=20261130_1852"></script>
-<script src="js/lesson_hub.js?v=20261130_1852"></script>
+<script src="database/class_vocab_data.js?v=20261130_1905"></script>
+<script src="database/jlpt_vocab_all.js?v=20261130_1905"></script>
+<script src="database/modern_slang_data.js?v=20261130_1905"></script>
+<script src="js/data.js?v=20261130_1905"></script>
+<script src="auth.js?v=20261130_1905"></script>
+<script src="user_progress.js?v=20261130_1905"></script>
+<script src="js/lesson_hub.js?v=20261130_1905"></script>
 
 <script src="database/kanji_practice_sheets_data.js"></script>
 <script src="database/kanji_writing_quiz_data.js"></script>
@@ -7572,6 +7575,14 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     } catch (e) {}
   }
 
+  let currentLessonViewerStageNum = 1;
+  let currentLessonViewerLessonNum = 1;
+
+  function openCurrentLessonScriptWindow() {
+    const url = `teacher_dashboard.html?mode=script_popup&stage=${encodeURIComponent(currentLessonViewerStageNum)}&lesson=${encodeURIComponent(currentLessonViewerLessonNum)}`;
+    window.open(url, 'haku_teacher_script_popup', 'width=760,height=840,noopener,noreferrer');
+  }
+
   function openLessonViewer(fileUrl, title) {
     const modal = document.getElementById('modal-lesson-viewer');
     const iframe = document.getElementById('lesson-viewer-iframe');
@@ -7584,8 +7595,15 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     const mRev = String(fileUrl || '').match(/Stage(\d+)-総復習/i);
     if (mLesson) {
       badgeText = `STAGE ${mLesson[1]} - LESSON ${mLesson[2]}`;
+      currentLessonViewerStageNum = parseInt(mLesson[1], 10) || 1;
+      currentLessonViewerLessonNum = parseInt(mLesson[2], 10) || 1;
     } else if (mRev) {
       badgeText = `STAGE ${mRev[1]} - 総復習`;
+      currentLessonViewerStageNum = parseInt(mRev[1], 10) || 1;
+      currentLessonViewerLessonNum = 1;
+    } else if (/PreStage/i.test(String(fileUrl || ''))) {
+      currentLessonViewerStageNum = 0;
+      currentLessonViewerLessonNum = 0;
     }
     if (badgeEl) badgeEl.textContent = badgeText;
 
