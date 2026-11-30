@@ -1,16 +1,21 @@
 #!/usr/bin/env python3
 import re
+import glob
 from datetime import datetime
 
 def update_cache_busting():
     timestamp = datetime.now().strftime('%Y%m%d_%H%M')
     version_str = f"v67_permanent_future_word_protection_v71_romaji_loop_{timestamp}"
 
-    # 1. Update index.html & public/index.html
+    # 1. Update index.html, app.html, mypage.html & their public/ mirrors so browser cache never diverges across screens
     html_files = [
         'index.html',
-        'public/index.html'
-    ]
+        'public/index.html',
+        'app.html',
+        'public/app.html',
+        'mypage.html',
+        'public/mypage.html'
+    ] + glob.glob('*日本語学習*.html')
     for hf in html_files:
         try:
             with open(hf, 'r', encoding='utf-8') as f:

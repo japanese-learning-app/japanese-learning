@@ -76,15 +76,21 @@
     },
     {
       "id": "FIX-013",
-      "category": "全28生徒・全画面マイリスト件数100%完全一致 ＆ 韓国語生徒カード保護 ＆ テキスト内★保存即時同期",
-      "requirement": "全登録生徒(0001〜0028)において、フラッシュカード(index.html #mylistCountBadge)・総合ポータルホーム(app.html #header-saved-count / #hero-saved-vocab)・マイページ(mypage.html #tab-vocab-count / #stat-saved-vocab)の3画面すべてで、授業単語DB(CLASS_VOCAB_DATA)・基本語彙(INITIAL_VOCAB_DATA)・JLPT語彙(JLPT_VOCAB)・カスタム単語・wordNamesレジストリ・テキスト保存語彙を同一基準で集計し1語のズレも出さないこと。韓国語話者生徒(0003/0017/0019等)でmeaning.jaにハングルが入った有効カードを誤って破損判定しない自動修復、インポート見出しラベル混入防止、カギ括弧内「？」例文誤分割防止、E2Eテスト時の本番Firestore完全遮断を維持する",
-      "automated_check": "verify_all_regressions.py:C5 + E3 + F5 Chrome E2E Cross-Page Mylist Parity & Textbook Star Live Sync Test"
+      "category": "全28生徒・全画面マイリスト件数100%完全一致 ＆ 韓国語生徒カード保護 ＆ テキスト★即時同期 ＆ 先生代理登録保護",
+      "requirement": "全登録生徒(0001〜0028)において、フラッシュカード(index.html #mylistCountBadge)・総合ポータルホーム(app.html #header-saved-count / #hero-saved-vocab)・マイページ(mypage.html #tab-vocab-count / #stat-saved-vocab)の3画面すべてで、授業単語DB(CLASS_VOCAB_DATA)・基本語彙(INITIAL_VOCAB_DATA)・JLPT語彙(JLPT_VOCAB)・カスタム単語・wordNamesレジストリ・テキスト保存語彙を同一基準で集計し1語のズレも出さないこと。韓国語話者生徒(0003/0017/0019等)でmeaning.jaにハングルが入った有効カードを誤って破損判定しない自動修復、インポート時の2重登録防止(seenImportIds)＆クラウド送信前マージ(REST pre-merge)、LessonHub先生代理登録時の対象studentId直接同期(syncToCloud(studentId))、カギ括弧内「？」例文誤分割防止、E2Eテスト時の本番Firestore完全遮断を維持する",
+      "automated_check": "verify_all_regressions.py:C5 + C6 + E3 + F5 Chrome E2E Cross-Page Mylist Parity & Textbook Star Live Sync Test"
     },
     {
       "id": "FIX-014",
       "category": "授業復習・宿題の生徒非表示ロック・生徒別完全データ分離・カレンダー切替・テキスト横並び板書＆直接赤ペン",
       "requirement": "①全画面(index.html/app.html/mypage.html)で『授業復習・宿題』『先生用ペンタブ黒板』『③授業の復習』『④宿題』をデフォルトで生徒・未ログインから完全非表示(先生ログイン時のみ表示、生徒別公開スイッチ付)にする。②生徒ごとに復習・宿題・日記・過去授業単語を完全分離し、他生徒に見本データ(髪がボサボサ等)が一切混入しないようにする。③復習左サイドバーで『📋リスト一覧 ⇄ 📅カレンダー』切替を可能にする。④総合ポータルのテキスト閲覧画面(#modal-lesson-viewer)および先生スタジオでテキストを開きながら横並びペンタブ板書＆直接赤ペン書込＆生徒別板書保存ができること",
       "automated_check": "verify_all_regressions.py:F3 + F4 + F5 Chrome E2E student invisibility, isolation, calendar & split textbook whiteboard check"
+    },
+    {
+      "id": "FIX-015",
+      "category": "既存生徒の全ステージテキスト・全教材100%無制限解放保証（意図しないロック混入防止）",
+      "requirement": "既存生徒および未ログイン学習者がPre-Stage・Stage 1〜12・総復習の全テキスト、フラッシュカード、JLPT N5〜N1、敬語、書き取りを制限やロックなしで閲覧・音声再生できる状態を維持すること（user_progress.jsのデフォルト allUnlocked: true、app.htmlのrenderCurriculumModalにおけるopenLessonViewer無制限呼び出し維持）",
+      "automated_check": "verify_all_regressions.py:C6"
     }
   ]
 }

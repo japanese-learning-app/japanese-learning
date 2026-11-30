@@ -332,14 +332,22 @@ def main():
     else:
         ok(f"E3: 主要{len(mirror_pairs)}ファイルのルート ↔ public/ 完全一致 OK")
 
-    # C5: Cross-page Mylist unification static safeguards (FIX-013)
+    # C5: Cross-page Mylist unification & future sync safeguards (FIX-013)
     up_js = read_text('user_progress.js')
+    lh_js = read_text('js/lesson_hub.js')
     mp_html = read_text('mypage.html')
     ap_html_c5 = read_text('app.html')
     c5_issues = []
-    for tok in ('CLASS_VOCAB_DATA', 'INITIAL_VOCAB_DATA', 'JLPT_VOCAB', 'STUDENT_DOC_RANGES', 'haku_mylist_sync', 'window.parent.UserProgress'):
+    for tok in ('CLASS_VOCAB_DATA', 'INITIAL_VOCAB_DATA', 'JLPT_VOCAB', 'STUDENT_DOC_RANGES', 'haku_mylist_sync', 'window.parent.UserProgress', 'resolveKnownWordName', 'syncToCloud(explicitStudentId)', 'isE2ESandbox'):
         if tok not in up_js:
             c5_issues.append(f"user_progress.js に {tok} が欠落")
+    for tok in ('seenImportIds', 'REST pre-merge', 'if (exTrans)', 'c.meaning.ja = w'):
+        if tok not in app_js:
+            c5_issues.append(f"js/app.js に {tok} が欠落（重複防止・事前マージ・例文切れ防止・韓国語カード保護）")
+    if "if (c.meaning && typeof c.meaning.ja === 'string' && /[\\uAC00-\\uD7AF]/.test(c.meaning.ja)) return true;" in app_js:
+        c5_issues.append("js/app.js に韓国語話者生徒カードを誤削除する旧ハングル判定が復活しています")
+    if 'window.UserProgress.syncToCloud(studentId)' not in lh_js:
+        c5_issues.append("js/lesson_hub.js で先生代理登録時の対象 studentId 指定クラウド同期が欠落")
     for page_name, page_txt in (('app.html', ap_html_c5), ('mypage.html', mp_html)):
         pos_cv = page_txt.find('database/class_vocab_data.js')
         pos_dt = page_txt.find('js/data.js')
@@ -351,9 +359,70 @@ def main():
     if 'syncPortalMylistCountsLive' not in ap_html_c5:
         c5_issues.append("app.html にリアルタイムマイリスト同期フック(syncPortalMylistCountsLive)が欠落")
     if c5_issues:
-        fail("C5: 全画面マイリスト件数統一・テキスト★即時同期アーキテクチャ (FIX-013)", "; ".join(c5_issues))
+        fail("C5: 全画面マイリスト件数統一・テキスト★即時同期・先生代理同期アーキテクチャ (FIX-013)", "; ".join(c5_issues))
     else:
-        ok("C5: 全画面マイリスト件数100%統一エンジン (CLASS_VOCAB_DATA / INITIAL_VOCAB_DATA / リアルタイム同期 / 0件上書き防止) OK")
+        ok("C5: 全画面マイリスト統一・韓国語生徒保護・REST事前マージ・先生代理同期・例文切れ防止 (FIX-013) OK")
+
+    # C6: Existing students textbook unlock guarantee & All-16-Students UserProgress baseline resolution check (FIX-013 + FIX-015)
+    c6_issues = []
+    if 'allUnlocked: true' not in up_js:
+        c6_issues.append("user_progress.js のデフォルト allUnlocked: true が解除されています")
+    m_curr_fn = re.search(r'function renderCurriculumModal\(\)\s*\{[\s\S]*?^\s{2}\}', ap_html_c5, re.M)
+    if not m_curr_fn or 'openLessonViewer(' not in m_curr_fn.group(0) or 'if (!isUnlocked)' in m_curr_fn.group(0):
+        c6_issues.append("app.html の renderCurriculumModal でテキスト閲覧がロックまたは無効化されています")
+    if os.path.exists(JSC_BIN):
+        c6_probe_js = f"""
+var store = {{}};
+var localStorage = {{
+  getItem: function(k) {{ return Object.prototype.hasOwnProperty.call(store, k) ? store[k] : null; }},
+  setItem: function(k, v) {{ store[k] = String(v); }},
+  removeItem: function(k) {{ delete store[k]; }},
+  clear: function() {{ store = {{}}; }}
+}};
+var window = {{ localStorage: localStorage, addEventListener: function() {{}}, location: {{ protocol: 'https:', href: 'https://example.com/?__e2e_test=1', search: '?__e2e_test=1' }} }};
+var document = {{
+  readyState: 'complete', head: {{ appendChild: function() {{}} }},
+  body: {{ appendChild: function() {{}}, classList: {{ add: function(){{}}, remove: function(){{}}, toggle: function(){{}}, contains: function(){{return false;}} }} }},
+  addEventListener: function() {{}}, getElementById: function() {{ return null; }}, querySelector: function() {{ return null; }}, querySelectorAll: function() {{ return []; }},
+  createElement: function() {{ return {{ style: {{}}, setAttribute: function(){{}}, appendChild: function(){{}}, classList: {{ add: function(){{}}, remove: function(){{}} }} }}; }}
+}};
+window.document = document;
+load({json.dumps(os.path.join(REPO_ROOT, 'database/class_vocab_data.js'))});
+load({json.dumps(os.path.join(REPO_ROOT, 'database/jlpt_vocab_all.js'))});
+load({json.dumps(os.path.join(REPO_ROOT, 'database/modern_slang_data.js'))});
+load({json.dumps(os.path.join(REPO_ROOT, 'js/data.js'))});
+load({json.dumps(os.path.join(REPO_ROOT, 'auth.js'))});
+load({json.dumps(os.path.join(REPO_ROOT, 'user_progress.js'))});
+var minExpected = {{'0010':37,'0011':200,'0012':330,'0013':65,'0014':200,'0015':225,'0016':190,'0017':65,'0018':19,'0019':80,'0020':83,'0021':195,'0022':4,'0023':535,'0027':191,'0028':64}};
+var bad = [];
+for (var sid in minExpected) {{
+  localStorage.setItem('haku_current_student_id', sid);
+  window.AppAuth.refreshCurrentStudent();
+  window.UserProgress.init();
+  var cnt = window.UserProgress.getUnifiedMylist().length;
+  if (cnt < minExpected[sid]) bad.push(sid + ':' + cnt + '<' + minExpected[sid]);
+  if (!window.UserProgress.isAllUnlocked()) bad.push(sid + ':locked');
+}}
+print('C6_RESULT:' + JSON.stringify(bad));
+"""
+        with tempfile.NamedTemporaryFile('w', suffix='.js', delete=False, encoding='utf-8') as tf:
+            tf.write(c6_probe_js)
+            tf_c6 = tf.name
+        try:
+            r_c6 = subprocess.run([JSC_BIN, tf_c6], capture_output=True, text=True)
+            m_c6 = re.search(r'C6_RESULT:(\[.*\])', r_c6.stdout)
+            if not m_c6:
+                c6_issues.append(f"jsc実行失敗: {r_c6.stdout.strip()[:120]}")
+            else:
+                bad_list = json.loads(m_c6.group(1))
+                if bad_list:
+                    c6_issues.append(f"生徒ベースラインまたは解放状態の異常: {bad_list}")
+        finally:
+            os.unlink(tf_c6)
+    if c6_issues:
+        fail("C6: 既存生徒テキスト無制限解放 & 全16生徒マイリスト解決検査 (FIX-013 / FIX-015)", "; ".join(c6_issues))
+    else:
+        ok("C6: 既存生徒の全ステージテキスト解放(ロック0件) & 全16生徒ベースライン語彙解決検査 OK")
 
     # -----------------------------------------------------------------
     # [D] JLPT N1〜N5 全ページ存在・ネタバレ防止・絵文字リンク禁止
@@ -434,8 +503,8 @@ def main():
             with open(REGISTRY_PATH, 'r', encoding='utf-8') as rf:
                 reg_data = json.load(rf)
             reg_count = len(reg_data.get('protected_fixes', []))
-            if reg_count < 9:
-                fail("F0: 恒久保護台帳", f"保護項目数が減少しています ({reg_count}件 < 9件)")
+            if reg_count < 15:
+                fail("F0: 恒久保護台帳", f"保護項目数が減少しています ({reg_count}件 < 15件)")
             else:
                 ok(f"F0: 恒久保護台帳 (protected_fixes_registry.json) {reg_count}件の過去修正要件を正常ロード OK")
         except Exception as e:
@@ -615,21 +684,24 @@ window.addEventListener('load', function() {
         e2e_colin_seed = r"""
 <script>
 localStorage.setItem('haku_current_student_id', '0020');
+// Includes: (1) normal custom cards, (2) legacy Korean meaning.ja Hangul card (c_0020_6) to guard Korean student auto-heal,
+// and (3) a wordNames-only ID (card_1793196808990_lgs1e3__出演する -> c_0020_9) to guard wordNames/__word fallback across all 3 pages!
 var __colinCc = [
   {id:'c_0020_1', word:'いとこ', reading:'いとこ', meaning:{en:'cousin', zh_HK:'堂兄弟姊妹'}, example:{ja:'いとこと話した。', en:'Talked with cousin.'}},
   {id:'c_0020_2', word:'会', reading:'あう', meaning:{en:'to meet', zh_HK:'見面'}, example:{ja:'友達と会います。', en:'Meet friend.'}},
   {id:'c_0020_3', word:'デザイナー', reading:'デザイナー', meaning:{en:'designer', zh_HK:'設計師'}, example:{ja:'鈴木さんはデザイナーです。', en:'Ms. Suzuki is a designer.'}},
   {id:'c_0020_4', word:'半分', reading:'はんぶん', meaning:{en:'half', zh_HK:'一半'}, example:{ja:'半分ずつ食べた。', en:'Ate half each.'}},
   {id:'c_0020_5', word:'半々', reading:'はんはん', meaning:{en:'fifty-fifty', zh_HK:'一半一半'}, example:{ja:'気持ちが半々だ。', en:'Fifty-fifty.'}},
-  {id:'c_0020_6', word:'タメ口', reading:'ためぐち', meaning:{en:'casual speech', zh_HK:'平輩口吻'}, example:{ja:'タメ口で話す。', en:'Speak casually.'}},
+  {id:'c_0020_6', word:'タメ口', reading:'ためぐち', meaning:{en:'casual speech', ja:'반말', ko:'반말', zh_HK:'平輩口吻'}, example:{ja:'タメ口で話す。', en:'Speak casually.'}},
   {id:'c_0020_7', word:'息子', reading:'むすこ', meaning:{en:'son', zh_HK:'仔'}, example:{ja:'うちの息子です。', en:'Our son.'}},
-  {id:'c_0020_8', word:'どちらさまですか？', reading:'どちらさまですか？', meaning:{en:'Who is calling?', zh_HK:'請問係邊位？'}, example:{ja:'「はい、どちらさまですか？」と聞いた。', en:'Asked who it is.'}},
-  {id:'c_0020_9', word:'追加する', reading:'ついかする', meaning:{en:'to add', zh_HK:'追加'}, example:{ja:'もう一皿追加した。', en:'Ordered one more.'}}
+  {id:'c_0020_8', word:'どちらさまですか？', reading:'どちらさまですか？', meaning:{en:'Who is calling?', zh_HK:'請問係邊位？'}, example:{ja:'「はい、どちらさまですか？」と聞いた。', en:'Asked who it is.'}}
 ];
 localStorage.setItem('haku_custom_cards_0020', JSON.stringify(__colinCc));
+localStorage.setItem('haku_word_names', JSON.stringify({'card_1795946895344_1onklk__追加する': {w:'追加する', r:'ついかする'}}));
 var __colinMl = [];
 for (var __n = 1315; __n <= 1397; __n++) __colinMl.push('class_word_' + String(__n).padStart(4, '0'));
 __colinCc.forEach(function(x){ __colinMl.push(x.id); });
+__colinMl.push('card_1795946895344_1onklk__追加する');
 localStorage.setItem('haku_mylist_0020', JSON.stringify(__colinMl));
 </script>
 """
