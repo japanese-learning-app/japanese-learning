@@ -1129,6 +1129,18 @@ window.addEventListener('load', function() {
     else:
         ok("G3: ペンタブ板書(XPPen対応) 美文字ベジェ手ブレ補正・ペン先ホバーガイド・手/トラックパッド/右クリック誤反応防止 (FIX-019) OK")
 
+    g4_issues = []
+    for req_g4 in ['firmContact', 'isLowHoverPen', 'toggleWbFirmContact', 'openPenTabletFaqModal', 'lh-pentablet-faq-modal', '2ステップ書き法']:
+        if req_g4 not in lh_js:
+            g4_issues.append(f"js/lesson_hub.js にしっかり接地モード/講師用FAQ '{req_g4}' が欠落しています")
+    for req_g4_app in ['toggleLvSplitWbFirmContact', 'lv-wb-opt-firmcontact', 'openPenTabletFaqModal']:
+        if req_g4_app not in _app_txt:
+            g4_issues.append(f"app.html にしっかり接地モード/講師用FAQ導線 '{req_g4_app}' が欠落しています")
+    if g4_issues:
+        fail("G4: ペンタブ書き始めズレ防止(しっかり接地) ＆ 講師オンボーディング用FAQガイド内蔵検査 (FIX-020)", "; ".join(g4_issues[:5]))
+    else:
+        ok("G4: ペンタブ書き始めズレ防止(しっかり接地・空中微弱反応カット) ＆ 講師用『❓ペンタブ設定・FAQ』内蔵 (FIX-020) OK")
+
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと

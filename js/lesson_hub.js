@@ -762,8 +762,12 @@
       this.usePressure = true;
       this.smoothing = localStorage.getItem('haku_wb_smoothing') !== 'false'; // default ON
       this.palmGuard = localStorage.getItem('haku_wb_palm_guard') !== 'false'; // default ON
+      this.firmContact = localStorage.getItem('haku_wb_firm_contact') !== 'false'; // default ON (空中・かすり微弱筆圧カット)
+      this.minStartPressure = 0.10;
+      this.minReleasePressure = 0.03;
       this.bgStyle = 'lined'; // 'plain' | 'lined' | 'grid' | 'kanji'
       this.isDrawing = false;
+      this.pendingPenContact = false;
       this.activePointerId = null;
       this.tempEraser = false;
       this.lastPt = null;
@@ -858,6 +862,25 @@
         };
       };
 
+      const isLowHoverPen = (ev) => {
+        if (!this.firmContact || ev.pointerType !== 'pen') return false;
+        const p = typeof ev.pressure === 'number' ? ev.pressure : 0;
+        // マウス互換や固定0.5の環境は除外し、アナログ微弱筆圧(0 < p < 0.10)の空中かすり反応のみ待機させる
+        return (p === 0 || (p > 0 && p !== 0.5 && p < this.minStartPressure));
+      };
+
+      const beginStrokeAt = (ev) => {
+        this.pendingPenContact = false;
+        this.pushUndoSnapshot();
+        this.isDrawing = true;
+        const pt = getPos(ev);
+        this.lastPt = pt;
+        this.smoothPt = { ...pt };
+        this.lastMidPt = { ...pt };
+        this.drawDot(pt);
+        this.updatePointerStatus(pt, true);
+      };
+
       this.canvas.onpointerdown = (e) => {
         if (this.shouldIgnorePointer(e)) return;
         // ペン先(button===0)とペン消しゴム(button===5)のみ描画許可。サイドボタン右クリック(button===2)やホイール誤押しは無視
@@ -867,17 +890,17 @@
         }
         e.preventDefault();
         try { this.canvas.setPointerCapture(e.pointerId); } catch (_) {}
-        this.pushUndoSnapshot();
-        this.isDrawing = true;
         this.activePointerId = e.pointerId;
         this.tempEraser = (e.button === 5 || (e.buttons & 32) === 32);
-        const pt = getPos(e);
-        this.lastPt = pt;
-        this.smoothPt = { ...pt };
-        this.lastMidPt = { ...pt };
-        this.drawDot(pt);
         this.updateHoverRing(e);
-        this.updatePointerStatus(pt, true);
+        if (isLowHoverPen(e)) {
+          // まだペン先が浮いている・かすっている微弱反応の間は線を出さず、しっかり接地した瞬間に書き始める
+          this.pendingPenContact = true;
+          this.isDrawing = false;
+          this.updatePointerStatus({ pointerType: 'pen', pressure: e.pressure || 0 }, false);
+          return;
+        }
+        beginStrokeAt(e);
       };
 
       this.canvas.onpointermove = (e) => {
@@ -888,9 +911,25 @@
             this.updatePointerStatus({ pointerType: 'pen', pressure: e.pressure || 0 }, false);
           }
         }
+        if (this.pendingPenContact && (this.activePointerId === null || e.pointerId === this.activePointerId)) {
+          if (this.shouldIgnorePointer(e)) return;
+          e.preventDefault();
+          const preEvents = (typeof e.getCoalescedEvents === 'function') ? e.getCoalescedEvents() : [e];
+          for (const pev of preEvents) {
+            if (!isLowHoverPen(pev)) {
+              beginStrokeAt(pev);
+              break;
+            }
+          }
+          if (!this.isDrawing) return;
+        }
         if (!this.isDrawing) return;
         if (this.activePointerId !== null && e.pointerId !== this.activePointerId) return;
         if (this.shouldIgnorePointer(e)) return;
+        if (this.firmContact && e.pointerType === 'pen' && typeof e.pressure === 'number' && e.pressure > 0 && e.pressure !== 0.5 && e.pressure < this.minReleasePressure) {
+          finishStroke(e);
+          return;
+        }
         e.preventDefault();
         const events = (typeof e.getCoalescedEvents === 'function') ? e.getCoalescedEvents() : [e];
         for (const ev of events) {
@@ -926,8 +965,13 @@
       };
 
       const finishStroke = (e) => {
-        if (!this.isDrawing) return;
         if (e && this.activePointerId !== null && e.pointerId !== undefined && e.pointerId !== this.activePointerId) return;
+        this.pendingPenContact = false;
+        if (!this.isDrawing) {
+          this.activePointerId = null;
+          this.tempEraser = false;
+          return;
+        }
         if (this.smoothing && this.lastMidPt && this.smoothPt) {
           const tailDx = this.smoothPt.x - this.lastMidPt.x;
           const tailDy = this.smoothPt.y - this.lastMidPt.y;
@@ -2007,12 +2051,17 @@
               <button type="button" class="lh-wb-action" onclick="window.LessonHub.redoWb()">↪️ 進む</button>
               <button type="button" class="lh-wb-action" onclick="window.LessonHub.clearWb()">🗑️ 消去</button>
               <button type="button" class="lh-wb-action" onclick="window.LessonHub.toggleWbFullscreen()">⛶ 全画面（テキスト＋黒板）</button>
+              <button type="button" class="lh-wb-action" style="background:#EFF6FF; color:#1D4ED8; border-color:#93C5FD; font-weight:800;" onclick="window.LessonHub.openPenTabletFaqModal()">❓ ペンタブの使い方・FAQ</button>
             </div>
           </div>
 
           <div class="lh-wb-pagebar">
             <div id="wb-page-pills" style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;"></div>
-            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <label style="display:inline-flex; align-items:center; gap:4px; font-size:0.75rem; font-weight:800; color:#0F172A; background:#E0F2FE; border:1px solid #7DD3FC; padding:3px 8px; border-radius:999px; cursor:pointer;" title="ペン先が浮いている・かすっている微弱な反応で線が出るのをカットし、板にしっかり触れた瞬間から書き始めます">
+                <input type="checkbox" id="wb-opt-firmcontact" ${mainWhiteboard.firmContact ? 'checked' : ''} onchange="window.LessonHub.toggleWbFirmContact(this.checked)" />
+                <span>🎯 しっかり接地(書き始めズレ防止)</span>
+              </label>
               <label style="display:inline-flex; align-items:center; gap:4px; font-size:0.75rem; font-weight:800; color:#0F172A; background:#FEF9C3; border:1px solid #FDE047; padding:3px 8px; border-radius:999px; cursor:pointer;" title="板タブ特有のガタガタ・手ブレをベジェ曲線でなめらかな文字に補正します">
                 <input type="checkbox" id="wb-opt-smoothing" ${mainWhiteboard.smoothing ? 'checked' : ''} onchange="window.LessonHub.toggleWbSmoothing(this.checked)" />
                 <span>✨ 美文字手ブレ補正</span>
@@ -2436,6 +2485,60 @@
       mainWhiteboard.palmGuard = !!checked;
       localStorage.setItem('haku_wb_palm_guard', checked ? 'true' : 'false');
       showHubToast(checked ? '✋ 手・トラックパッド誤反応防止を ON にしました' : 'タッチ入力も許可するモードにしました');
+    },
+
+    toggleWbFirmContact(checked) {
+      mainWhiteboard.firmContact = !!checked;
+      localStorage.setItem('haku_wb_firm_contact', checked ? 'true' : 'false');
+      showHubToast(checked ? '🎯 しっかり接地モード（空中の微弱反応カット）を ON にしました' : '軽い筆圧でもすぐ反応するモードにしました');
+    },
+
+    openPenTabletFaqModal() {
+      let modal = document.getElementById('lh-pentablet-faq-modal');
+      if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'lh-pentablet-faq-modal';
+        modal.style.cssText = 'position:fixed; inset:0; z-index:100050; background:rgba(15,23,42,0.62); display:flex; align-items:center; justify-content:center; padding:16px;';
+        modal.onclick = (e) => { if (e.target === modal) modal.style.display = 'none'; };
+        modal.innerHTML = `
+          <div style="background:#FFFFFF; max-width:740px; width:100%; max-height:88vh; overflow-y:auto; border-radius:16px; box-shadow:0 20px 50px rgba(15,23,42,0.35); border:1px solid #CBD5E1; color:#1E293B;">
+            <div style="background:linear-gradient(135deg,#143D5E,#0284C7); color:#FFFFFF; padding:14px 20px; display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:2;">
+              <div style="font-size:1.02rem; font-weight:800;">🖊️ 講師用ガイド：ペンタブ初期設定 ＆ よくあるトラブル解決FAQ</div>
+              <button type="button" onclick="document.getElementById('lh-pentablet-faq-modal').style.display='none'" style="background:rgba(255,255,255,0.2); border:none; color:#FFF; border-radius:999px; padding:4px 12px; font-weight:800; cursor:pointer;">閉じる ✕</button>
+            </div>
+            <div style="padding:18px 20px; display:flex; flex-direction:column; gap:14px; font-size:0.88rem; line-height:1.65;">
+              <div style="background:#F0F9FF; border:1px solid #BAE6FD; border-radius:12px; padding:12px 14px;">
+                <div style="font-weight:800; color:#0369A1; margin-bottom:4px;">Q1. ペン先を板につけても書けず、「横のサイドボタンを押している間だけ」書けます</div>
+                <div><strong>原因：</strong>専用ドライバが入っていないか、Macのセキュリティ許可がオフになっています。<br>
+                <strong>解決法：</strong>①メーカー公式サイトからドライバ（XPPenなら <code>PenTablet</code>）をインストール ➔ ②Macの <code>システム設定 ＞ プライバシーとセキュリティ</code> の<strong>「アクセシビリティ」と「入力監視」</strong>で <code>XPPen（PenTablet）</code> をONにして、Macを1回再起動してください。</div>
+              </div>
+              <div style="background:#FEFCE8; border:1px solid #FEF08A; border-radius:12px; padding:12px 14px;">
+                <div style="font-weight:800; color:#854D0E; margin-bottom:4px;">Q2. ペン先が板に触れていない（近づけただけ）で反応して、描き始めがズレます</div>
+                <div><strong>① 浮いたまま勝手に線が出てしまう場合：</strong><br>
+                ・黒板上の <strong>「🎯 しっかり接地」</strong> をONにしてください（微弱なかすり反応をカットします）。<br>
+                ・XPPenアプリ（<code>PenTablet</code>）の「ペン」設定で、<strong>筆圧感度を1〜2メモリ『硬め（Hard）』</strong>に寄せます。<br>
+                ・新品時はペン先（芯）が奥に引っかかっていることがあるため、<strong>一度ペン芯を真っ直ぐ抜いて差し直す</strong>とピタッと直ります。<br>
+                <strong>② 線は出ないが、近づけた瞬間にカーソル（丸印）が飛んで書き始めがズレる場合（板タブの基本仕様）：</strong><br>
+                ・板タブは「板の上約1cmに入ると画面上の位置を合わせる（ホバー）」仕組みです。上から勢いよくペンを振り下ろすと着地直前にカーソルが飛びます。<br>
+                ・<strong>コツ（2ステップ書き法）：</strong>まず<strong>板の上5ミリで一瞬ペンを止めて、画面上の色付き丸印を書きたい位置に合わせる ➔ そこから真下にコンとペンを下ろして書く</strong>と1ミリもズレません！またXPPenアプリの「作業エリア」で<strong>『縦横比を保持（比率）』</strong>をONにしてください。</div>
+              </div>
+              <div style="background:#ECFDF5; border:1px solid #A7F3D0; border-radius:12px; padding:12px 14px;">
+                <div style="font-weight:800; color:#065F46; margin-bottom:4px;">Q3. 手のひらや手首に反応して変な線が入る・カーソルが飛びます</div>
+                <div>・黒板上の <strong>「✋ 手・誤反応防止」</strong>（標準ON）により、指タッチやペン使用中のMacBookトラックパッド割り込みは自動ブロックされます。<br>
+                ・板タブはノートPCのトラックパッドの上に重ねず横に置いてください。またXPPenアプリで<strong>ペンの横ボタン2つを「無効（なし）」</strong>にすると握り指の誤反応がゼロになります（液タブの場合はタッチOFF＋付属の黒い2本指グローブ着用）。</div>
+              </div>
+              <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; padding:12px 14px;">
+                <div style="font-weight:800; color:#334155; margin-bottom:4px;">Q4. 板がツルツル滑って字が震える・綺麗な字を書く裏ワザは？</div>
+                <div>・黒板上の <strong>「✨ 美文字手ブレ補正」</strong>（標準ON）が自動で線を滑らかに整えます。<br>
+                ・<strong>プロ講師の裏ワザ：</strong>板タブの描く面に<strong>普通のコピー用紙を1枚置いて端をマスキングテープで留める</strong>と、紙の上からでも磁気は100%反応し、ツルツル滑らず紙と全く同じ摩擦で劇的に綺麗な字が書けます！</div>
+              </div>
+            </div>
+          </div>
+        `;
+        document.body.appendChild(modal);
+      } else {
+        modal.style.display = 'flex';
+      }
     },
 
     promptStampText() {
