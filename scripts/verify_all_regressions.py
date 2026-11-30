@@ -1263,6 +1263,27 @@ window.addEventListener('load', function() {
         ok("G7: テキスト直接マーカー＆横並び黒板『生徒別・課別100%完全分離』(0001→0002切替時の混入ゼロ＆生徒端末非表示保証) (FIX-023) OK")
 
     # -----------------------------------------------------------------
+    # [G8] ライティング練習PDFカタカナ手書き風フォント(Klee One)統一 ＆ 拗音2文字完全発音保証 (FIX-024)
+    # -----------------------------------------------------------------
+    g8_issues = []
+    with open(os.path.join(REPO_ROOT, 'js/kana_print_sheet_engine.js'), 'r', encoding='utf-8') as _kpf:
+        _kp_txt = _kpf.read()
+    if "isHira ? \"'Klee One'" in _kp_txt or "isHira ? 'Klee One'" in _kp_txt:
+        g8_issues.append("js/kana_print_sheet_engine.js にカタカナをゴシック体(inherit)にする条件分岐が残存しています")
+    if 'kana-handwriting-glyph' not in _kp_txt or 'document.fonts.ready' not in _kp_txt:
+        g8_issues.append("js/kana_print_sheet_engine.js に手書き風クラス(kana-handwriting-glyph)またはフォント読込待機が欠落しています")
+    if 'const soundTarget = currentActiveKanaSubChar || currentSelectedKana.char;' in _app_txt7:
+        g8_issues.append("app.html の playCurrentKanaAudio が1文字目(currentActiveKanaSubChar)優先になっており拗音('キョ'→'キ')バグが再発しています")
+    if 'const soundTarget = (currentSelectedKana && currentSelectedKana.char) || currentActiveKanaSubChar;' not in _app_txt7:
+        g8_issues.append("app.html の playCurrentKanaAudio で currentSelectedKana.char 最優先発音ロジックが欠落しています")
+    if "currentKanaType === 'hiragana' ? \"'Klee One', cursive\" : 'inherit'" in _app_txt7 or "isHira ? \"'Klee One', cursive\" : 'inherit'" in _app_txt7:
+        g8_issues.append("app.html のかな練習グリッド/テスト解答にカタカナをゴシック体にする条件分岐が残存しています")
+    if g8_issues:
+        fail("G8: ライティング練習PDFカタカナ手書き風フォント(Klee One)統一 ＆ 拗音・特殊音2文字完全発音検査 (FIX-024)", "; ".join(g8_issues[:5]))
+    else:
+        ok("G8: ライティング練習PDFカタカナ手書き風(Klee One)フォント統一 ＆ 拗音・特殊音('キョ'等)2文字完全発音 (FIX-024) OK")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

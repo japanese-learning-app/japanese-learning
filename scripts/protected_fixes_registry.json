@@ -1,7 +1,7 @@
 {
   "version": "2026-11-30",
-  "min_protected_fixes": 23,
-  "min_regression_checks": 36,
+  "min_protected_fixes": 24,
+  "min_regression_checks": 37,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -142,6 +142,12 @@
       "category": "テキスト直接マーカー＆横並び黒板の『生徒別・課別100%完全分離』保証（0001の書き込みが0002や生徒端末に絶対混入しない保護）",
       "requirement": "①テキスト直接マーカー(#lesson-viewer-overlay-canvas)はテキストHTML本体やクラウドへ一切書き込まず生徒自身の端末には100%非表示であること。②先生PC上でも『生徒ID × レッスン課ファイル(syncLvPerStudentContext / _lvOverlayByStudentLesson / _lvSplitWbByStudent)』ごとに描画とUndo履歴を完全分離し、0001番の授業で書いたマーカーや下書きが0002番など他の生徒へ切り替えた瞬間に即座に消去・分離され、生徒目線モード時は強制非表示になること",
       "automated_check": "verify_all_regressions.py:G7"
+    },
+    {
+      "id": "FIX-024",
+      "category": "ライティング練習PDFカタカナの手書き風(Klee One)フォント統一 ＆ 拗音・特殊音2文字（キョ等）の完全発音保証",
+      "requirement": "①練習用紙プリント＆A4横PDFスタジオ(js/kana_print_sheet_engine.js)およびかな練習グリッド・テスト解答(app.html)において、カタカナもひらがな・最初のなぞり書きと同一の手書き風教科書体フォント('Klee One')で表示・印刷・PDF出力されること（カタカナのみゴシック体へフォールバックする分岐を完全撤廃しdocument.fonts.ready待機付き）。②かな練習画面の発音ボタン(playCurrentKanaAudio)が2文字の拗音・特殊音（キョ・キャ・ティ・ファ等）で1文字目('キ')だけ再生してしまうバグを永久防止し、必ず選択中の全文字(currentSelectedKana.char)を発音すること",
+      "automated_check": "verify_all_regressions.py:G8"
     }
   ]
 }

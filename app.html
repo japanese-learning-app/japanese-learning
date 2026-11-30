@@ -5024,13 +5024,13 @@ rt {
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
-<script src="database/class_vocab_data.js?v=20261130_1825"></script>
-<script src="database/jlpt_vocab_all.js?v=20261130_1825"></script>
-<script src="database/modern_slang_data.js?v=20261130_1825"></script>
-<script src="js/data.js?v=20261130_1825"></script>
-<script src="auth.js?v=20261130_1825"></script>
-<script src="user_progress.js?v=20261130_1825"></script>
-<script src="js/lesson_hub.js?v=20261130_1825"></script>
+<script src="database/class_vocab_data.js?v=20261130_1835"></script>
+<script src="database/jlpt_vocab_all.js?v=20261130_1835"></script>
+<script src="database/modern_slang_data.js?v=20261130_1835"></script>
+<script src="js/data.js?v=20261130_1835"></script>
+<script src="auth.js?v=20261130_1835"></script>
+<script src="user_progress.js?v=20261130_1835"></script>
+<script src="js/lesson_hub.js?v=20261130_1835"></script>
 
 <script src="database/kanji_practice_sheets_data.js"></script>
 <script src="database/kanji_writing_quiz_data.js"></script>
@@ -9666,7 +9666,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     const escapedRomaji = item.r.replace(/'/g, "\\'");
     return `
       <div onclick="selectKanaForTrace('${escapedChar}', '${escapedRomaji}', true)" style="background:${isSelected ? '#EFF6FF' : '#FFFFFF'}; border:1.5px solid ${isSelected ? 'var(--kobe-blue)' : '#E2E8F0'}; border-radius:10px; padding:6px 2px; text-align:center; cursor:pointer; transition:all 0.15s; box-shadow:0 1px 3px rgba(0,0,0,0.02);" title="${item.r}">
-        <div style="font-size:${displayChar.length > 1 ? '1.05rem' : '1.25rem'}; font-weight:800; font-family:${currentKanaType === 'hiragana' ? "'Klee One', cursive" : 'inherit'}; color:${isSelected ? 'var(--kobe-blue)' : '#1E293B'}; line-height:1.2;">${displayChar}</div>
+        <div style="font-size:${displayChar.length > 1 ? '1.05rem' : '1.25rem'}; font-weight:600; font-family:'Klee One', cursive, sans-serif; color:${isSelected ? 'var(--kobe-blue)' : '#1E293B'}; line-height:1.2;">${displayChar}</div>
         <div style="font-size:0.68rem; color:#64748B; margin-top:2px;">${item.r}</div>
       </div>
     `;
@@ -9996,7 +9996,8 @@ Advice: Explanation in ${targetLangName} why it is corrected.
   }
 
   function playCurrentKanaAudio() {
-    const soundTarget = currentActiveKanaSubChar || currentSelectedKana.char;
+    // 2文字の拗音・特殊音（キョ・ティ等）は1文字目ではなく必ず選択中の全文字を発音する
+    const soundTarget = (currentSelectedKana && currentSelectedKana.char) || currentActiveKanaSubChar;
     if (!soundTarget) return;
     if (typeof playGoogleTTS === 'function') {
       playGoogleTTS(soundTarget);
@@ -10441,7 +10442,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
                 <!-- Header with Character & Audio -->
                 <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:12px; border-bottom:1px solid #BBF7D0; padding-bottom:10px;">
                   <div style="display:flex; align-items:center; gap:10px;">
-                    <span style="font-size:1.8rem; font-weight:900; color:#15803D; font-family:${isHira ? "'Klee One', cursive" : 'inherit'}; line-height:1;">${q.char}</span>
+                    <span style="font-size:1.8rem; font-weight:600; color:#15803D; font-family:'Klee One', cursive, sans-serif; line-height:1;">${q.char}</span>
                     <span style="font-size:1.05rem; font-weight:700; color:#166534;">[ ${q.romaji} ]</span>
                     <button onclick="playGoogleTTS('${q.char}')" title="Listen" style="background:white; border:1px solid #86EFAC; border-radius:8px; font-size:0.95rem; cursor:pointer; padding:3px 10px; color:#15803D;">
                       🔊

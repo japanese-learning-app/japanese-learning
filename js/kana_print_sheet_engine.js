@@ -162,6 +162,10 @@
         align-items: center;
         justify-content: center;
       }
+      .kana-handwriting-glyph {
+        font-family: 'Klee One', 'UD Digi Kyokasho N-R', 'YuKyokasho', cursive, sans-serif !important;
+        font-weight: 600;
+      }
       @media print {
         @page {
           size: A4 landscape;
@@ -498,7 +502,7 @@
       } else if (this.currentStyle === "model") {
         const fontSize = char.length > 1 ? "clamp(1.1rem, 2.2vw, 1.8rem)" : "clamp(1.6rem, 3.5vw, 2.7rem)";
         charContent = `
-          <div style="font-size:${fontSize}; font-weight:800; color:#0F172A; font-family:${isHira ? "'Klee One', cursive, sans-serif" : "inherit"}; line-height:1; user-select:none;">
+          <div class="kana-handwriting-glyph" style="font-size:${fontSize}; font-weight:600; color:#0F172A; font-family:'Klee One', 'UD Digi Kyokasho N-R', 'YuKyokasho', cursive, sans-serif; line-height:1; user-select:none;">
             ${char}
           </div>
           ${romaji ? `<div style="position:absolute; bottom:2px; right:4px; font-size:clamp(0.55rem, 0.9vw, 0.65rem); color:#64748B; font-weight:700;">${romaji}</div>` : ""}
@@ -506,7 +510,7 @@
       } else if (this.currentStyle === "trace") {
         const fontSize = char.length > 1 ? "clamp(1.1rem, 2.2vw, 1.8rem)" : "clamp(1.6rem, 3.5vw, 2.7rem)";
         charContent = `
-          <div style="font-size:${fontSize}; font-weight:800; color:#CBD5E1; font-family:${isHira ? "'Klee One', cursive, sans-serif" : "inherit"}; line-height:1; user-select:none;">
+          <div class="kana-handwriting-glyph" style="font-size:${fontSize}; font-weight:600; color:#CBD5E1; font-family:'Klee One', 'UD Digi Kyokasho N-R', 'YuKyokasho', cursive, sans-serif; line-height:1; user-select:none;">
             ${char}
           </div>
           ${romaji ? `<div style="position:absolute; bottom:2px; right:4px; font-size:clamp(0.55rem, 0.9vw, 0.65rem); color:#94A3B8; font-weight:700;">${romaji}</div>` : ""}
@@ -601,6 +605,10 @@
       page-break-before: always;
       break-before: page;
     }
+    .kana-handwriting-glyph {
+      font-family: 'Klee One', 'UD Digi Kyokasho N-R', 'YuKyokasho', cursive, sans-serif !important;
+      font-weight: 600;
+    }
   </style>
 </head>
 <body>
@@ -628,14 +636,19 @@
         doc.write(fullDoc);
         doc.close();
 
-        setTimeout(() => {
+        const triggerPrint = () => {
           try {
             frame.contentWindow.focus();
             frame.contentWindow.print();
           } catch (e) {
             window.print();
           }
-        }, 350);
+        };
+        if (doc.fonts && doc.fonts.ready) {
+          doc.fonts.ready.then(() => setTimeout(triggerPrint, 120)).catch(() => setTimeout(triggerPrint, 350));
+        } else {
+          setTimeout(triggerPrint, 350);
+        }
       } catch (e) {
         window.print();
       }
@@ -661,17 +674,25 @@
           jsPDF: { unit: "mm", format: "a4", orientation: "landscape" }
         };
 
-        if (window.html2pdf) {
-          window.html2pdf().set(opt).from(element).save().then(() => {
-            if (btn) btn.innerHTML = origText;
-          }).catch(err => {
-            console.error(err);
+        const execPdf = () => {
+          if (window.html2pdf) {
+            window.html2pdf().set(opt).from(element).save().then(() => {
+              if (btn) btn.innerHTML = origText;
+            }).catch(err => {
+              console.error(err);
+              if (btn) btn.innerHTML = origText;
+              this.printSheet();
+            });
+          } else {
             if (btn) btn.innerHTML = origText;
             this.printSheet();
-          });
+          }
+        };
+
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(execPdf).catch(execPdf);
         } else {
-          if (btn) btn.innerHTML = origText;
-          this.printSheet();
+          execPdf();
         }
       };
 
@@ -738,6 +759,10 @@
     .page-break {
       page-break-before: always;
       break-before: page;
+    }
+    .kana-handwriting-glyph {
+      font-family: 'Klee One', 'UD Digi Kyokasho N-R', 'YuKyokasho', cursive, sans-serif !important;
+      font-weight: 600;
     }
     @media print {
       body {
