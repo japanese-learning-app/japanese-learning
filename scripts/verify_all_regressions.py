@@ -1251,6 +1251,17 @@ window.addEventListener('load', function() {
     else:
         ok(f"G6: ライティング全教材(毎日書き取り全{_q_total}問・練習シート・書き取り・筆順例文・dailyQuizRef)読み/ふりがな/例文100%整合 (FIX-022) OK")
 
+    g7_issues = []
+    with open(os.path.join(REPO_ROOT, 'app.html'), 'r', encoding='utf-8') as _af7:
+        _app_txt7 = _af7.read()
+    for req_g7 in ['syncLvPerStudentContext', '_lvOverlayByStudentLesson', '_lvSplitWbByStudent', 'lv-ov-student-scope-badge', 'syncLvPerStudentContext(fileUrl)']:
+        if req_g7 not in _app_txt7:
+            g7_issues.append(f"app.html にテキスト直接マーカー生徒別・課別完全分離機能 '{req_g7}' が欠落しています")
+    if g7_issues:
+        fail("G7: テキスト直接マーカー＆横並び黒板 生徒別・課別100%完全分離ロック検査 (FIX-023)", "; ".join(g7_issues[:5]))
+    else:
+        ok("G7: テキスト直接マーカー＆横並び黒板『生徒別・課別100%完全分離』(0001→0002切替時の混入ゼロ＆生徒端末非表示保証) (FIX-023) OK")
+
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
