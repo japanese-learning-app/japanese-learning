@@ -166,7 +166,7 @@
       { word: "大人（おとな）", ja: "映画（えいが）の チケットは 大人（おとな） 千円（せんえん）です。", en: "Movie tickets are 1,000 yen for adults." }
     ],
     "学": [
-      { word: "学校（がっこう）", ja: "毎朝（まいあさ） ８時（はちじ）に 学校（がっこう）へ 行（い）きます。", en: "I go to school at 8 o'clock every morning." },
+      { word: "学校（がっこう）", ja: "毎朝（まいあさ） 八時（はちじ）に 学校（がっこう）へ 行（い）きます。", en: "I go to school at 8 o'clock every morning." },
       { word: "学生（がくせい）", ja: "私（わたし）は 大学（だいがく）の 学生（がくせい）です。", en: "I am a university student." },
       { word: "学ぶ（まなぶ）", ja: "日本（にほん）の 文化（ぶんか）を 学（まな）びたいです。", en: "I want to learn about Japanese culture." }
     ],
@@ -182,7 +182,7 @@
     "生": [
       { word: "先生（せんせい）", ja: "とても 優（やさ）しい 先生（せんせい）です。", en: "He is a very kind teacher." },
       { word: "生活（せいかつ）", ja: "日本（にほん）での 生活（せいかつ）に 慣（な）れました。", en: "I have gotten used to life in Japan." },
-      { word: "生まれる（うまれる）", ja: "私（わたし）は ４月（しがつ）に 生（う）まれました。", en: "I was born in April." }
+      { word: "生まれる（うまれる）", ja: "私（わたし）は 四月（しがつ）に 生（う）まれました。", en: "I was born in April." }
     ],
     "大": [
       { word: "大きい（おおきい）", ja: "公園（こうえん）に 大（おお）きな 木（き）が あります。", en: "There is a big tree in the park." },
@@ -212,11 +212,11 @@
       { word: "何人（なんにん）", ja: "何人（なんにん）で 来（き）ましたか？", en: "How many people did you come with?" }
     ],
     "時": [
-      { word: "時間（じかん）", ja: "映画（えいが）の 始（はじ）まる 時間（じかん）に 間に合（まにあ）いました。", en: "I made it in time for the start of the movie." },
+      { word: "時間（じかん）", ja: "映画（えいが）の 始（はじ）まる 時間（じかん）に 間（ま）に合（あ）いました。", en: "I made it in time for the start of the movie." },
       { word: "時々（ときどき）", ja: "時々（ときどき） カフェで 日本語（にほんご）を 勉強（べんきょう）します。", en: "Sometimes I study Japanese at a cafe." }
     ],
     "間": [
-      { word: "時間（じかん）", ja: "１時間（いちじかん） 散歩（さんぽ）を しました。", en: "I took a walk for one hour." },
+      { word: "時間（じかん）", ja: "一時間（いちじかん） 散歩（さんぽ）を しました。", en: "I took a walk for one hour." },
       { word: "間（あいだ）", ja: "本（ほん）と 本（ほん）の 間（あいだ）に 手紙（てがみ）が 挟（はさ）まっています。", en: "A letter is sandwiched between the books." }
     ],
     "分": [
@@ -510,7 +510,12 @@
                 <span style="font-size:0.75rem; font-weight:700; color:#0284C7;">${examples.length}件</span>
               </div>
               ${examples.map(ex => {
-                const escapedJa = (ex.ja || "").replace(/'/g, "\\x27").replace(/"/g, "&quot;");
+                const plainJa = (ex.ja || "")
+                  .replace(/<rt>.*?<\/rt>/g, "")
+                  .replace(/<[^>]+>/g, "")
+                  .replace(/[（\(][ぁ-んァ-ヶー]+[）\)]/g, "")
+                  .replace(/\s+/g, "");
+                const escapedJa = plainJa.replace(/'/g, "\\x27").replace(/"/g, "&quot;");
                 const rubyJa = formatRubyText(ex.ja);
                 const rubyWord = formatRubyText(ex.word);
                 return `
@@ -922,8 +927,8 @@
       const isLastQInDay = (this.currentIndexInDay === questions.length - 1);
       const isLastDay = (this.currentDay >= days.length);
 
-      // Clean speech text
-      const cleanSent = q.questionSentence.replace(/{|}/g, '').replace(/[\r\n]+/g, ' ');
+      // Clean speech text (prefer fullSentence for natural Japanese pronunciation)
+      const cleanSent = (q.fullSentence || q.questionSentence.replace(/{|}/g, '')).replace(/[\r\n]+/g, ' ');
       const cleanWord = (q.fullWord || q.kanji || '').replace(/[\r\n]+/g, ' ');
 
       container.innerHTML = `

@@ -1154,6 +1154,104 @@ window.addEventListener('load', function() {
         ok("G5: テキスト直接ペン『↩️戻る・↪️進む』＆文字が透ける3色蛍光マーカー・黒板最大化・XPPen枠固定/マウスモードFAQ (FIX-021) OK")
 
     # -----------------------------------------------------------------
+    # [G6] ライティング全教材（毎日書き取りテスト全3,955問・練習シート・書き取り・筆順例文）読み/ふりがな/例文完全監査 (FIX-022)
+    # -----------------------------------------------------------------
+    g6_issues = []
+    def _k2h(s):
+        return ''.join(chr(ord(c) - 0x60) if 0x30A1 <= ord(c) <= 0x30F6 else c for c in s)
+    def _is_kj(c):
+        return ('\u4e00' <= c <= '\u9fff') or c == '々'
+    def _strip_rb(html):
+        return re.sub(r'<[^>]+>', '', re.sub(r'<rt>.*?</rt>', '', html))
+
+    daily_path = os.path.join(REPO_ROOT, 'database/kanji_daily_quiz_dataset.js')
+    with open(daily_path, 'r', encoding='utf-8') as _df:
+        _dtxt = _df.read()
+    _dm = re.search(r'window\.JLPT_DAILY_KANJI_DATA\s*=\s*(\{.*\});', _dtxt, re.DOTALL)
+    if not _dm:
+        g6_issues.append("database/kanji_daily_quiz_dataset.js から JLPT_DAILY_KANJI_DATA をパースできません")
+    else:
+        _ddata = json.loads(_dm.group(1))
+        _q_total = 0
+        for _lvl in ['N5', 'N4', 'N3', 'N2', 'N1']:
+            for _day in _ddata.get(_lvl, {}).get('days', []):
+                for _q in _day.get('questions', []):
+                    _q_total += 1
+                    _qid = _q.get('id', '?')
+                    _qs = _q.get('questionSentence', '')
+                    _fs = _q.get('fullSentence', '')
+                    _rs = _q.get('rubySentence', '')
+                    _tk = _q.get('targetKana', '')
+                    _kj = _q.get('kanji', '')
+                    _ph = f'{{{_tk}}}'
+                    if re.search(r'[^ァ-ヶー]', _tk) or (_tk.endswith('スル') and not _kj.endswith('する')):
+                        g6_issues.append(f"{_qid}: targetKana不正({_tk})")
+                    if _qs.count(_ph) != 1 or _qs.replace(_ph, _kj, 1) != _fs:
+                        g6_issues.append(f"{_qid}: 問題文/全文不一致({_qs})")
+                    if _strip_rb(_rs) != _fs:
+                        g6_issues.append(f"{_qid}: rubySentence本文不一致")
+                    _mst = re.search(r'<strong[^>]*><ruby>([^<]+)<rt>([^<]+)</rt></ruby></strong>', _rs)
+                    if not _mst or _mst.group(1) != _kj or _mst.group(2) != _k2h(_tk):
+                        g6_issues.append(f"{_qid}: ターゲット強強調ルビ不一致")
+                    _rem = re.sub(r'<[^>]+>', '', re.sub(r'<ruby>.*?</ruby>', '', _rs))
+                    if any(_is_kj(ch) for ch in _rem):
+                        g6_issues.append(f"{_qid}: rubySentenceに未ルビ漢字残存({_rem})")
+                    for _rm in re.finditer(r'<ruby>([^<]+)<rt>([^<]+)</rt></ruby>', _rs):
+                        if re.search(r'[^ぁ-んー]', _rm.group(2)):
+                            g6_issues.append(f"{_qid}: 非ひらがなルビ({_rm.group(0)})")
+                    if 'この漢字は' in _fs or len(_fs) <= 4 or '/' in _fs:
+                        g6_issues.append(f"{_qid}: ダミー/極短/スラッシュ文({_fs})")
+                    if _kj in _qs.replace(_ph, '', 1):
+                        g6_issues.append(f"{_qid}: 問題文内ネタバレ漢字({_qs})")
+                    if len(g6_issues) >= 10:
+                        break
+                if len(g6_issues) >= 10:
+                    break
+            if len(g6_issues) >= 10:
+                break
+        if _q_total < 3900:
+            g6_issues.append(f"毎日書き取りテスト問題数不足({_q_total}問)")
+        for bad_sample in ['体に{アク}いよ', '{ア}がるの手伝って', '{アク}色が好き', '{アサ}薬やってるの', '来て{シタ}さい', '明々{シロ}々']:
+            if bad_sample in _dtxt:
+                g6_issues.append(f"過去誤読例文が再発: {bad_sample}")
+
+    with open(os.path.join(REPO_ROOT, 'database/kanji_writing_quiz_data.js'), 'r', encoding='utf-8') as _wf:
+        _wtxt = _wf.read()
+    for bad_w in ['{ミノ}を結ぶ', '{チカズ}かない']:
+        if bad_w in _wtxt:
+            g6_issues.append(f"kanji_writing_quiz_data.js に誤読残存: {bad_w}")
+
+    with open(os.path.join(REPO_ROOT, 'database/kanji_practice_sheets_data.js'), 'r', encoding='utf-8') as _sf:
+        _stxt = _sf.read()
+    if '大工{}に入る' in _stxt or '"元気な{男の子}です。", answer: "おんなのこ"' in _stxt:
+        g6_issues.append("kanji_practice_sheets_data.js に誤字・誤答(大工院/おんなのこ)が残存")
+
+    with open(os.path.join(REPO_ROOT, 'js/kanji_engine.js'), 'r', encoding='utf-8') as _kf:
+        _ktxt = _kf.read()
+    for bad_k in ['８時（はちじ）', '４月（しがつ）', '１時間（いちじかん）', '間に合（まにあ）いました']:
+        if bad_k in _ktxt:
+            g6_issues.append(f"js/kanji_engine.js にルビズレ例文が残存: {bad_k}")
+    if '.replace(/[（\\(][ぁ-んァ-ヶー]+[）\\)]/g, "")' not in _ktxt:
+        g6_issues.append("js/kanji_engine.js の筆順モーダル例文音声・括弧ルビ事前除去が欠落")
+
+    with open(os.path.join(REPO_ROOT, 'database/jlpt_kanji_data.js'), 'r', encoding='utf-8') as _jkf:
+        _jkdata = json.loads(re.search(r'window\.JLPT_KANJI_DATA\s*=\s*(\{.*\});', _jkf.read(), re.DOTALL).group(1))
+    for _lvl, _arr in _jkdata.items():
+        for _kitem in _arr:
+            _ref = _kitem.get('dailyQuizRef')
+            if _ref:
+                _rr = _ref.get('reading', '')
+                _rw = _ref.get('word', '')
+                if ' ' in _rr or '/' in _rr or (_rr == 'する' and _rw not in ('掏る', '擦る', '刷る', '磨る', '擂る')) or (_rr.endswith('する') and not _rw.endswith('する') and _rw not in ('掏る', '擦る', '刷る', '磨る', '擂る')):
+                    g6_issues.append(f"jlpt_kanji_data.js dailyQuizRef読み不正: {_kitem.get('character')}({_rw}:{_rr})")
+                    break
+
+    if g6_issues:
+        fail("G6: ライティング全教材(毎日書き取り3,955問・練習シート・書き取り・筆順例文)読み/ふりがな/例文完全検査 (FIX-022)", "; ".join(g6_issues[:5]))
+    else:
+        ok(f"G6: ライティング全教材(毎日書き取り全{_q_total}問・練習シート・書き取り・筆順例文・dailyQuizRef)読み/ふりがな/例文100%整合 (FIX-022) OK")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

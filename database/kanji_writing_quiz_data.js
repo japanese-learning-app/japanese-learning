@@ -561,12 +561,12 @@ window.KANJI_QUIZ_DATA = [
   {
     "id": "n3-03",
     "level": "N3",
-    "questionSentence": "長年の努力が{ミノ}を結ぶ。",
-    "targetKana": "ミノ",
+    "questionSentence": "長年の努力が{ミ}を結ぶ。",
+    "targetKana": "ミ",
     "kanji": "実",
-    "reading": "みの",
-    "meaning": "bear fruit, ripen",
-    "explanation": "「実る」（訓: みのる、音: ジツ）。うかんむりに貫・貫通の意。",
+    "reading": "み",
+    "meaning": "bear fruit, yield results",
+    "explanation": "「実を結ぶ（みをむすぶ）」（訓: み・みのる、音: ジツ）。努力が成果として現れること。",
     "strokeCount": [
       8
     ]
@@ -615,10 +615,10 @@ window.KANJI_QUIZ_DATA = [
   {
     "id": "n3-07",
     "level": "N3",
-    "questionSentence": "危険な崖には絶対に{チカズ}かない。",
-    "targetKana": "チカズ",
-    "kanji": "近づ",
-    "reading": "ちかず",
+    "questionSentence": "危険な崖には絶対に{チカ}づかない。",
+    "targetKana": "チカ",
+    "kanji": "近",
+    "reading": "ちか",
     "meaning": "approach, come near",
     "explanation": "「近づく」（訓: ちかづく）。「近」＋「づ（く）」。",
     "strokeCount": [

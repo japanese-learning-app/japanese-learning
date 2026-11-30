@@ -11,7 +11,7 @@ window.KANJI_DB = {
     examples: [
       { w: "質問", r: "しつもん" },
       { w: "品質", r: "ひんしつ" },
-      { w: "人質", r: "ひとじち" }
+      { w: "性質", r: "せいしつ" }
     ]
   },
   "問": {
@@ -268,7 +268,7 @@ window.SHEETS_DATA = {
         items: [
           { text: "{病院}へ行きます。", answer: "びょういん" },
           { text: "優しい{お医者さん}です。", answer: "おいしゃさん" },
-          { text: "風邪の{病気}になった。", answer: "びょうき" },
+          { text: "{病気}で学校を休んだ。", answer: "びょうき" },
           { text: "来週{退院}します。", answer: "たいいん" }
         ]
       },
@@ -280,7 +280,7 @@ window.SHEETS_DATA = {
           { text: "{}者に行く。", hint: "い", answer: "医" },
           { text: "若{}の意見。", hint: "もの", answer: "者" },
           { text: "{}気になった。", hint: "びょう", answer: "病" },
-          { text: "大工{}に入る。", hint: "いん", answer: "院" }
+          { text: "大学{}に入る。", hint: "いん", answer: "院" }
         ]
       }
     ]
@@ -308,7 +308,7 @@ window.SHEETS_DATA = {
         items: [
           { text: "{日曜日}に映画を見ます。", answer: "にちようび" },
           { text: "きれいな{お月様}が出ている。", answer: "おつきさま" },
-          { text: "タバコの{火}に注意する。", answer: "ひ" },
+          { text: "料理の{火}を消す。", answer: "ひ" },
           { text: "冷たい{お水}を飲む。", answer: "おみず" }
         ]
       },
@@ -348,7 +348,7 @@ window.SHEETS_DATA = {
         items: [
           { text: "あそこに{男の人}がいる。", answer: "おとこのひと" },
           { text: "あそこに{女の人}がいる。", answer: "おんなのひと" },
-          { text: "元気な{男の子}です。", answer: "おんなのこ" },
+          { text: "元気な{男の子}です。", answer: "おとこのこ" },
           { text: "公園で{子ども}が遊ぶ。", answer: "こども" }
         ]
       },

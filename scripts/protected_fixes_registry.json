@@ -1,7 +1,7 @@
 {
   "version": "2026-11-30",
-  "min_protected_fixes": 21,
-  "min_regression_checks": 34,
+  "min_protected_fixes": 22,
+  "min_regression_checks": 35,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -130,6 +130,12 @@
       "category": "テキスト直接ペン『↩️戻る・↪️進む(Undo/Redo)』＆文字が透ける3色半透明蛍光マーカー ＆ 横並び黒板最大化 ＆ XPPen実画面エリア設定/マウスモードFAQ",
       "requirement": "①テキスト直接書込バー(#lesson-viewer-overlay-bar)に『↩️戻る(undoLvOverlayCanvas)・↪️進む(redoLvOverlayCanvas)』(最大30段階・Cmd+Z対応・全消去からの復元対応)と、重ね塗りしても下の文字が潰れず綺麗に透ける単一パス描画の3色蛍光マーカー(黄#FACC15・桃#F472B6・緑#4ADE80 / renderHighlighterPath / Shift直線対応)を完備すること。②横並び板書に『⛶黒板を最大化(toggleLvSplitWbMaximize)』を備え、講師FAQにXPPen実画面名(『エリアの設定＞画面エリアの設定』での枠指定・『ペンの設定＞マウスモード』での空中ワープ防止)を維持すること",
       "automated_check": "verify_all_regressions.py:G5"
+    },
+    {
+      "id": "FIX-022",
+      "category": "ライティング全教材（毎日書き取りテスト全3,955問・書き取りクイズ・練習シート・筆順例文・JLPT漢字リスト連動）の読み・ふりがな・例文完全精査と永久品質保護",
+      "requirement": "①毎日書き取りテスト(database/kanji_daily_quiz_dataset.js 全3,955問)において、全問のtargetKanaが純粋全角カタカナでスル誤混入・スペース/スラッシュ混入が0件、{targetKana}→kanji復元がfullSentenceと100%一致、rubySentenceがターゲット青太字ルビ一致かつ全漢字100%ひらがなルビ完備(未ルビ漢字0件)、ダミー文・極短文・ネタバレ漢字・代表誤読(体に{アク}いよ/{ア}がるの手伝って/{アク}色が好き/{アサ}薬等)が0件であること。②書き取りクイズ(kanji_writing_quiz_data.js)・練習シート(kanji_practice_sheets_data.js)・筆順モーダル例文(js/kanji_engine.js)・JLPT漢字リストdailyQuizRef(jlpt_kanji_data.js)の誤読・誤字・誤答・音声二重読みをすべて0件に維持すること",
+      "automated_check": "verify_all_regressions.py:G6"
     }
   ]
 }

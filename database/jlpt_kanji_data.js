@@ -178,7 +178,7 @@ window.JLPT_KANJI_DATA = {
         "day": 11,
         "qIndex": 0,
         "word": "十",
-        "reading": "じゅう とお"
+        "reading": "じゅう"
       }
     },
     {
@@ -749,7 +749,7 @@ window.JLPT_KANJI_DATA = {
         "day": 11,
         "qIndex": 3,
         "word": "四",
-        "reading": "し / よん"
+        "reading": "よん"
       }
     },
     {
@@ -937,7 +937,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N5",
         "day": 11,
         "qIndex": 4,
-        "word": "丸い/円い",
+        "word": "円い",
         "reading": "まるい"
       }
     },
@@ -1458,7 +1458,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N5",
         "day": 11,
         "qIndex": 8,
-        "word": "川/河",
+        "word": "川",
         "reading": "かわ"
       }
     },
@@ -2219,8 +2219,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N4",
         "day": 19,
         "qIndex": 0,
-        "word": "同",
-        "reading": "どう"
+        "word": "同意",
+        "reading": "どうい"
       }
     },
     {
@@ -2338,7 +2338,7 @@ window.JLPT_KANJI_DATA = {
         "day": 18,
         "qIndex": 2,
         "word": "出発",
-        "reading": "しゅっぱつする"
+        "reading": "しゅっぱつ"
       }
     },
     {
@@ -2664,8 +2664,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N4",
         "day": 19,
         "qIndex": 9,
-        "word": "問",
-        "reading": "もん"
+        "word": "問題",
+        "reading": "もんだい"
       }
     },
     {
@@ -2742,7 +2742,7 @@ window.JLPT_KANJI_DATA = {
         "day": 20,
         "qIndex": 0,
         "word": "明日",
-        "reading": "あす"
+        "reading": "あした"
       }
     },
     {
@@ -3022,8 +3022,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N4",
         "day": 20,
         "qIndex": 7,
-        "word": "題",
-        "reading": "だい"
+        "word": "問題",
+        "reading": "もんだい"
       }
     },
     {
@@ -3105,8 +3105,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N4",
         "day": 20,
         "qIndex": 9,
-        "word": "作",
-        "reading": "さく"
+        "word": "作る",
+        "reading": "つくる"
       }
     },
     {
@@ -3272,8 +3272,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N4",
         "day": 21,
         "qIndex": 2,
-        "word": "野",
-        "reading": "の"
+        "word": "野花",
+        "reading": "のばな"
       }
     },
     {
@@ -3497,7 +3497,7 @@ window.JLPT_KANJI_DATA = {
         "day": 21,
         "qIndex": 6,
         "word": "退院",
-        "reading": "たいいんする"
+        "reading": "たいいん"
       }
     },
     {
@@ -3666,8 +3666,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N4",
         "day": 22,
         "qIndex": 0,
-        "word": "重",
-        "reading": "え"
+        "word": "重い",
+        "reading": "おもい"
       }
     },
     {
@@ -3750,7 +3750,7 @@ window.JLPT_KANJI_DATA = {
         "day": 13,
         "qIndex": 3,
         "word": "計画",
-        "reading": "けいかくする"
+        "reading": "けいかく"
       }
     },
     {
@@ -3798,7 +3798,7 @@ window.JLPT_KANJI_DATA = {
         "day": 22,
         "qIndex": 1,
         "word": "売り場",
-        "reading": "う"
+        "reading": "うりば"
       }
     },
     {
@@ -3823,7 +3823,7 @@ window.JLPT_KANJI_DATA = {
         "day": 18,
         "qIndex": 8,
         "word": "承知",
-        "reading": "しょうちする"
+        "reading": "しょうち"
       }
     },
     {
@@ -3912,8 +3912,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N4",
         "day": 22,
         "qIndex": 3,
-        "word": "別",
-        "reading": "べつ"
+        "word": "別人",
+        "reading": "べつじん"
       }
     },
     {
@@ -4027,7 +4027,7 @@ window.JLPT_KANJI_DATA = {
         "day": 13,
         "qIndex": 3,
         "word": "計画",
-        "reading": "けいかくする"
+        "reading": "けいかく"
       }
     },
     {
@@ -4051,8 +4051,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N4",
         "day": 22,
         "qIndex": 5,
-        "word": "死",
-        "reading": "し"
+        "word": "必死",
+        "reading": "ひっし"
       }
     },
     {
@@ -4099,7 +4099,7 @@ window.JLPT_KANJI_DATA = {
         "day": 22,
         "qIndex": 7,
         "word": "私",
-        "reading": "わたくし"
+        "reading": "わたし"
       }
     },
     {
@@ -4269,7 +4269,7 @@ window.JLPT_KANJI_DATA = {
         "day": 23,
         "qIndex": 1,
         "word": "背広",
-        "reading": "びろ"
+        "reading": "せびろ"
       }
     },
     {
@@ -4325,7 +4325,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N4",
         "day": 23,
         "qIndex": 3,
-        "word": "真中",
+        "word": "真ん中",
         "reading": "まんなか"
       }
     },
@@ -4503,8 +4503,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N4",
         "day": 23,
         "qIndex": 9,
-        "word": "建て",
-        "reading": "だて"
+        "word": "二階建て",
+        "reading": "にかいだて"
       }
     },
     {
@@ -4801,7 +4801,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N4",
         "day": 24,
         "qIndex": 3,
-        "word": "楽む",
+        "word": "楽しむ",
         "reading": "たのしむ"
       }
     },
@@ -4830,7 +4830,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N4",
         "day": 24,
         "qIndex": 4,
-        "word": "起す",
+        "word": "起こす",
         "reading": "おこす"
       }
     },
@@ -4945,8 +4945,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N4",
         "day": 24,
         "qIndex": 7,
-        "word": "質",
-        "reading": "しつ"
+        "word": "質問",
+        "reading": "しつもん"
       }
     },
     {
@@ -4971,7 +4971,7 @@ window.JLPT_KANJI_DATA = {
         "day": 18,
         "qIndex": 7,
         "word": "招待",
-        "reading": "しょうたいする"
+        "reading": "しょうたい"
       }
     },
     {
@@ -5020,8 +5020,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N4",
         "day": 24,
         "qIndex": 8,
-        "word": "家族",
-        "reading": "かぞく"
+        "word": "大家族",
+        "reading": "だいかぞく"
       }
     },
     {
@@ -5043,8 +5043,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N4",
         "day": 24,
         "qIndex": 9,
-        "word": "銀",
-        "reading": "ぎん"
+        "word": "銀行員",
+        "reading": "ぎんこういん"
       }
     },
     {
@@ -5161,7 +5161,7 @@ window.JLPT_KANJI_DATA = {
         "day": 13,
         "qIndex": 4,
         "word": "経験",
-        "reading": "けいけんする"
+        "reading": "けいけん"
       }
     },
     {
@@ -5353,8 +5353,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N4",
         "day": 25,
         "qIndex": 4,
-        "word": "字",
-        "reading": "じ"
+        "word": "赤字",
+        "reading": "あかじ"
       }
     },
     {
@@ -5378,8 +5378,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N4",
         "day": 25,
         "qIndex": 5,
-        "word": "答",
-        "reading": "こたえ"
+        "word": "答える",
+        "reading": "こたえる"
       }
     },
     {
@@ -5516,8 +5516,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N4",
         "day": 25,
         "qIndex": 7,
-        "word": "古",
-        "reading": "いにしえ"
+        "word": "古い",
+        "reading": "ふるい"
       }
     },
     {
@@ -5541,8 +5541,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N4",
         "day": 25,
         "qIndex": 8,
-        "word": "歌",
-        "reading": "うた"
+        "word": "歌う",
+        "reading": "うたう"
       }
     },
     {
@@ -5630,8 +5630,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N4",
         "day": 26,
         "qIndex": 1,
-        "word": "図",
-        "reading": "ず"
+        "word": "図星",
+        "reading": "ずぼし"
       }
     },
     {
@@ -5705,8 +5705,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N4",
         "day": 26,
         "qIndex": 3,
-        "word": "歩",
-        "reading": "ふ"
+        "word": "徒歩",
+        "reading": "とほ"
       }
     },
     {
@@ -5782,8 +5782,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N4",
         "day": 26,
         "qIndex": 6,
-        "word": "黒",
-        "reading": "くろ"
+        "word": "黒い",
+        "reading": "くろい"
       }
     },
     {
@@ -5806,8 +5806,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N4",
         "day": 26,
         "qIndex": 7,
-        "word": "花見",
-        "reading": "はなみ"
+        "word": "お花",
+        "reading": "おはな"
       }
     },
     {
@@ -6366,8 +6366,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N4",
         "day": 28,
         "qIndex": 4,
-        "word": "飯",
-        "reading": "めし"
+        "word": "晩ご飯",
+        "reading": "ばんごはん"
       }
     },
     {
@@ -6395,7 +6395,7 @@ window.JLPT_KANJI_DATA = {
         "day": 28,
         "qIndex": 5,
         "word": "勉強",
-        "reading": "べんきょうする"
+        "reading": "べんきょう"
       }
     },
     {
@@ -6799,8 +6799,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 31,
         "qIndex": 2,
-        "word": "対",
-        "reading": "たい"
+        "word": "絶対",
+        "reading": "ぜったい"
       }
     },
     {
@@ -7246,8 +7246,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 31,
         "qIndex": 6,
-        "word": "大戦",
-        "reading": "たいせん"
+        "word": "挑戦",
+        "reading": "ちょうせん"
       }
     },
     {
@@ -7334,8 +7334,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 3,
         "qIndex": 4,
-        "word": "現れ",
-        "reading": "あらわれ"
+        "word": "現れる",
+        "reading": "あらわれる"
       }
     },
     {
@@ -7459,8 +7459,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 31,
         "qIndex": 9,
-        "word": "約",
-        "reading": "やく"
+        "word": "約束",
+        "reading": "やくそく"
       }
     },
     {
@@ -7514,8 +7514,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 32,
         "qIndex": 1,
-        "word": "法",
-        "reading": "ほう"
+        "word": "方法",
+        "reading": "ほうほう"
       }
     },
     {
@@ -7540,8 +7540,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 32,
         "qIndex": 2,
-        "word": "性",
-        "reading": "せい"
+        "word": "女性",
+        "reading": "じょせい"
       }
     },
     {
@@ -7790,8 +7790,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 32,
         "qIndex": 6,
-        "word": "都",
-        "reading": "みやこ"
+        "word": "都市",
+        "reading": "とし"
       }
     },
     {
@@ -8090,8 +8090,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 33,
         "qIndex": 1,
-        "word": "初",
-        "reading": "はつ"
+        "word": "初診",
+        "reading": "しょしん"
       }
     },
     {
@@ -8363,8 +8363,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 33,
         "qIndex": 9,
-        "word": "原",
-        "reading": "はら"
+        "word": "原因",
+        "reading": "げんいん"
       }
     },
     {
@@ -8505,8 +8505,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 34,
         "qIndex": 1,
-        "word": "外交",
-        "reading": "がいこう"
+        "word": "交通",
+        "reading": "こうつう"
       }
     },
     {
@@ -8689,8 +8689,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 34,
         "qIndex": 6,
-        "word": "面",
-        "reading": "めん"
+        "word": "面接",
+        "reading": "めんせつ"
       }
     },
     {
@@ -8895,8 +8895,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 35,
         "qIndex": 1,
-        "word": "組",
-        "reading": "くみ"
+        "word": "乗組員",
+        "reading": "のりくみいん"
       }
     },
     {
@@ -8999,8 +8999,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 35,
         "qIndex": 5,
-        "word": "側",
-        "reading": "そば"
+        "word": "左側",
+        "reading": "ひだりがわ"
       }
     },
     {
@@ -9088,8 +9088,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 35,
         "qIndex": 7,
-        "word": "請求",
-        "reading": "せいきゅう"
+        "word": "請求書",
+        "reading": "せいきゅうしょ"
       }
     },
     {
@@ -9164,8 +9164,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 36,
         "qIndex": 0,
-        "word": "昨",
-        "reading": "さく"
+        "word": "昨夜",
+        "reading": "さくや"
       }
     },
     {
@@ -9268,8 +9268,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 36,
         "qIndex": 4,
-        "word": "係",
-        "reading": "かかり"
+        "word": "無関係",
+        "reading": "むかんけい"
       }
     },
     {
@@ -9438,7 +9438,7 @@ window.JLPT_KANJI_DATA = {
         "day": 36,
         "qIndex": 8,
         "word": "打つ",
-        "reading": "ぶつ"
+        "reading": "うつ"
       }
     },
     {
@@ -9471,8 +9471,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 36,
         "qIndex": 9,
-        "word": "直",
-        "reading": "じき"
+        "word": "直す",
+        "reading": "なおす"
       }
     },
     {
@@ -9526,8 +9526,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 37,
         "qIndex": 1,
-        "word": "式",
-        "reading": "しき"
+        "word": "結婚式",
+        "reading": "けっこんしき"
       }
     },
     {
@@ -10006,8 +10006,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 38,
         "qIndex": 0,
-        "word": "局",
-        "reading": "きょく"
+        "word": "結局",
+        "reading": "けっきょく"
       }
     },
     {
@@ -10120,8 +10120,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 38,
         "qIndex": 3,
-        "word": "球",
-        "reading": "きゅう"
+        "word": "地球",
+        "reading": "ちきゅう"
       }
     },
     {
@@ -10144,8 +10144,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 38,
         "qIndex": 4,
-        "word": "職",
-        "reading": "しょく"
+        "word": "辞職",
+        "reading": "じしょく"
       }
     },
     {
@@ -10238,8 +10238,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 38,
         "qIndex": 5,
-        "word": "役",
-        "reading": "やく"
+        "word": "役立つ",
+        "reading": "やくだつ"
       }
     },
     {
@@ -10855,8 +10855,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 39,
         "qIndex": 7,
-        "word": "害",
-        "reading": "がい"
+        "word": "有害",
+        "reading": "ゆうがい"
       }
     },
     {
@@ -10881,8 +10881,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 39,
         "qIndex": 8,
-        "word": "支配",
-        "reading": "しはい"
+        "word": "支配人",
+        "reading": "しはいにん"
       }
     },
     {
@@ -11102,8 +11102,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 40,
         "qIndex": 6,
-        "word": "声",
-        "reading": "こえ"
+        "word": "声援",
+        "reading": "せいえん"
       }
     },
     {
@@ -11215,8 +11215,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 40,
         "qIndex": 9,
-        "word": "例",
-        "reading": "れい"
+        "word": "例文",
+        "reading": "れいぶん"
       }
     },
     {
@@ -11417,8 +11417,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 41,
         "qIndex": 4,
-        "word": "働き",
-        "reading": "はたらき"
+        "word": "働き者",
+        "reading": "はたらきもの"
       }
     },
     {
@@ -11497,7 +11497,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 41,
         "qIndex": 7,
-        "word": "落る",
+        "word": "落ちる",
         "reading": "おちる"
       }
     },
@@ -11708,8 +11708,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 42,
         "qIndex": 1,
-        "word": "差",
-        "reading": "さ"
+        "word": "大差",
+        "reading": "たいさ"
       }
     },
     {
@@ -12042,8 +12042,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 42,
         "qIndex": 8,
-        "word": "段",
-        "reading": "だん"
+        "word": "値段",
+        "reading": "ねだん"
       }
     },
     {
@@ -12129,8 +12129,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 43,
         "qIndex": 0,
-        "word": "申し訳",
-        "reading": "もうしわけ"
+        "word": "申し訳ない",
+        "reading": "もうしわけない"
       }
     },
     {
@@ -12260,8 +12260,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 43,
         "qIndex": 3,
-        "word": "呼吸",
-        "reading": "こきゅう"
+        "word": "深呼吸",
+        "reading": "しんこきゅう"
       }
     },
     {
@@ -12316,7 +12316,7 @@ window.JLPT_KANJI_DATA = {
         "day": 43,
         "qIndex": 5,
         "word": "良い",
-        "reading": "いい"
+        "reading": "よい"
       }
     },
     {
@@ -12507,8 +12507,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 44,
         "qIndex": 0,
-        "word": "観光",
-        "reading": "かんこう"
+        "word": "観光客",
+        "reading": "かんこうきゃく"
       }
     },
     {
@@ -12592,7 +12592,7 @@ window.JLPT_KANJI_DATA = {
         "day": 44,
         "qIndex": 2,
         "word": "積極的",
-        "reading": "せき"
+        "reading": "せっきょくてき"
       }
     },
     {
@@ -12617,7 +12617,7 @@ window.JLPT_KANJI_DATA = {
         "day": 44,
         "qIndex": 3,
         "word": "他",
-        "reading": "た"
+        "reading": "ほか"
       }
     },
     {
@@ -12730,7 +12730,7 @@ window.JLPT_KANJI_DATA = {
         "day": 8,
         "qIndex": 1,
         "word": "否",
-        "reading": "いや"
+        "reading": "いな"
       }
     },
     {
@@ -12901,8 +12901,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 44,
         "qIndex": 9,
-        "word": "飛行",
-        "reading": "ひこう"
+        "word": "紙飛行機",
+        "reading": "かみひこうき"
       }
     },
     {
@@ -12935,8 +12935,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 45,
         "qIndex": 0,
-        "word": "殺す",
-        "reading": "ころす"
+        "word": "殺到",
+        "reading": "さっとう"
       }
     },
     {
@@ -13079,8 +13079,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 45,
         "qIndex": 5,
-        "word": "掃除",
-        "reading": "そうじ"
+        "word": "大掃除",
+        "reading": "おおそうじ"
       }
     },
     {
@@ -13189,8 +13189,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 45,
         "qIndex": 7,
-        "word": "逮捕",
-        "reading": "たいほ"
+        "word": "捕手",
+        "reading": "ほしゅ"
       }
     },
     {
@@ -13330,8 +13330,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 46,
         "qIndex": 0,
-        "word": "園",
-        "reading": "えん"
+        "word": "公園",
+        "reading": "こうえん"
       }
     },
     {
@@ -13555,8 +13555,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 46,
         "qIndex": 5,
-        "word": "未だ",
-        "reading": "まだ"
+        "word": "未だに",
+        "reading": "いまだに"
       }
     },
     {
@@ -13614,8 +13614,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 46,
         "qIndex": 7,
-        "word": "死亡",
-        "reading": "しぼう"
+        "word": "亡くなる",
+        "reading": "なくなる"
       }
     },
     {
@@ -13951,7 +13951,7 @@ window.JLPT_KANJI_DATA = {
         "day": 47,
         "qIndex": 4,
         "word": "背",
-        "reading": "せい"
+        "reading": "せ"
       }
     },
     {
@@ -14259,8 +14259,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 48,
         "qIndex": 2,
-        "word": "便",
-        "reading": "びん"
+        "word": "郵便",
+        "reading": "ゆうびん"
       }
     },
     {
@@ -14482,8 +14482,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 49,
         "qIndex": 0,
-        "word": "喜び",
-        "reading": "よろこび"
+        "word": "大喜び",
+        "reading": "おおよろこび"
       }
     },
     {
@@ -14641,8 +14641,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 49,
         "qIndex": 5,
-        "word": "倒す",
-        "reading": "たおす"
+        "word": "倒れる",
+        "reading": "たおれる"
       }
     },
     {
@@ -14763,8 +14763,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 49,
         "qIndex": 7,
-        "word": "支払",
-        "reading": "しはらい"
+        "word": "支払う",
+        "reading": "しはらう"
       }
     },
     {
@@ -15157,8 +15157,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 50,
         "qIndex": 8,
-        "word": "犯罪",
-        "reading": "はんざい"
+        "word": "防犯",
+        "reading": "ぼうはん"
       }
     },
     {
@@ -15351,8 +15351,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 51,
         "qIndex": 1,
-        "word": "越す",
-        "reading": "こす"
+        "word": "引っ越す",
+        "reading": "ひっこす"
       }
     },
     {
@@ -15491,8 +15491,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 51,
         "qIndex": 3,
-        "word": "束",
-        "reading": "たば"
+        "word": "花束",
+        "reading": "はなたば"
       }
     },
     {
@@ -15520,7 +15520,7 @@ window.JLPT_KANJI_DATA = {
         "day": 51,
         "qIndex": 4,
         "word": "真似",
-        "reading": "ね"
+        "reading": "まね"
       }
     },
     {
@@ -15545,8 +15545,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 51,
         "qIndex": 5,
-        "word": "列",
-        "reading": "れつ"
+        "word": "参列",
+        "reading": "さんれつ"
       }
     },
     {
@@ -15601,8 +15601,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 51,
         "qIndex": 7,
-        "word": "逃走",
-        "reading": "とうそう"
+        "word": "現実逃避",
+        "reading": "げんじつとうひ"
       }
     },
     {
@@ -15655,7 +15655,7 @@ window.JLPT_KANJI_DATA = {
         "day": 51,
         "qIndex": 9,
         "word": "迷子",
-        "reading": "まい"
+        "reading": "まいご"
       }
     },
     {
@@ -15860,8 +15860,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 52,
         "qIndex": 6,
-        "word": "暮れ",
-        "reading": "くれ"
+        "word": "暮れる",
+        "reading": "くれる"
       }
     },
     {
@@ -15885,8 +15885,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 52,
         "qIndex": 7,
-        "word": "酒",
-        "reading": "さけ"
+        "word": "禁酒",
+        "reading": "きんしゅ"
       }
     },
     {
@@ -15939,8 +15939,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 52,
         "qIndex": 8,
-        "word": "素晴らし",
-        "reading": "ば"
+        "word": "素晴らしい",
+        "reading": "すばらしい"
       }
     },
     {
@@ -16093,8 +16093,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 53,
         "qIndex": 1,
-        "word": "強盗",
-        "reading": "ごうとう"
+        "word": "盗塁",
+        "reading": "とうるい"
       }
     },
     {
@@ -16175,8 +16175,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 53,
         "qIndex": 3,
-        "word": "御",
-        "reading": "お"
+        "word": "御免なさい",
+        "reading": "ごめんなさい"
       }
     },
     {
@@ -16424,8 +16424,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 54,
         "qIndex": 1,
-        "word": "礼",
-        "reading": "れい"
+        "word": "失礼",
+        "reading": "しつれい"
       }
     },
     {
@@ -16600,8 +16600,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 54,
         "qIndex": 7,
-        "word": "杯",
-        "reading": "さかずき"
+        "word": "一杯",
+        "reading": "いっぱい"
       }
     },
     {
@@ -16627,8 +16627,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 54,
         "qIndex": 8,
-        "word": "疲れ",
-        "reading": "つかれ"
+        "word": "疲れる",
+        "reading": "つかれる"
       }
     },
     {
@@ -16653,7 +16653,7 @@ window.JLPT_KANJI_DATA = {
         "day": 54,
         "qIndex": 9,
         "word": "皆",
-        "reading": "みんな"
+        "reading": "みな"
       }
     },
     {
@@ -16811,8 +16811,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 55,
         "qIndex": 1,
-        "word": "耳",
-        "reading": "みみ"
+        "word": "初耳",
+        "reading": "はつみみ"
       }
     },
     {
@@ -16889,8 +16889,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 55,
         "qIndex": 4,
-        "word": "晩",
-        "reading": "ばん"
+        "word": "今晩",
+        "reading": "こんばん"
       }
     },
     {
@@ -16912,8 +16912,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 55,
         "qIndex": 5,
-        "word": "寒い",
-        "reading": "さむい"
+        "word": "肌寒い",
+        "reading": "はだざむい"
       }
     },
     {
@@ -17064,8 +17064,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 56,
         "qIndex": 0,
-        "word": "偶",
-        "reading": "たま"
+        "word": "偶に",
+        "reading": "たまに"
       }
     },
     {
@@ -17115,8 +17115,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N3",
         "day": 56,
         "qIndex": 1,
-        "word": "猫",
-        "reading": "ねこ"
+        "word": "猫背",
+        "reading": "ねこぜ"
       }
     },
     {
@@ -17447,8 +17447,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 34,
         "qIndex": 2,
-        "word": "軍",
-        "reading": "いくさ"
+        "word": "軍手",
+        "reading": "ぐんて"
       }
     },
     {
@@ -17653,8 +17653,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N2",
         "day": 45,
         "qIndex": 3,
-        "word": "再三",
-        "reading": "さいさん"
+        "word": "再度",
+        "reading": "さいど"
       }
     },
     {
@@ -18875,8 +18875,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 51,
         "qIndex": 8,
-        "word": "管",
-        "reading": "かん"
+        "word": "管理者",
+        "reading": "かんりしゃ"
       }
     },
     {
@@ -19026,8 +19026,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 149,
         "qIndex": 1,
-        "word": "丸で",
-        "reading": "まるで"
+        "word": "丸",
+        "reading": "まる"
       }
     },
     {
@@ -19124,7 +19124,7 @@ window.JLPT_KANJI_DATA = {
         "day": 65,
         "qIndex": 9,
         "word": "復旧",
-        "reading": "ふくきゅう"
+        "reading": "ふっきゅう"
       }
     },
     {
@@ -19821,8 +19821,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 103,
         "qIndex": 8,
-        "word": "諸",
-        "reading": "しょ"
+        "word": "諸君",
+        "reading": "しょくん"
       }
     },
     {
@@ -20028,8 +20028,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N2",
         "day": 46,
         "qIndex": 2,
-        "word": "逆さ",
-        "reading": "さかさ"
+        "word": "逆さま",
+        "reading": "さかさま"
       }
     },
     {
@@ -20555,8 +20555,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 72,
         "qIndex": 6,
-        "word": "玉",
-        "reading": "ぎょく"
+        "word": "玉石混交",
+        "reading": "ぎょくせきこんこう"
       }
     },
     {
@@ -21001,7 +21001,7 @@ window.JLPT_KANJI_DATA = {
         "day": 32,
         "qIndex": 4,
         "word": "承知",
-        "reading": "しょうちする"
+        "reading": "しょうち"
       }
     },
     {
@@ -21110,7 +21110,7 @@ window.JLPT_KANJI_DATA = {
         "day": 60,
         "qIndex": 1,
         "word": "気軽",
-        "reading": "がる"
+        "reading": "きがる"
       }
     },
     {
@@ -21255,8 +21255,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 105,
         "qIndex": 5,
-        "word": "版",
-        "reading": "はん"
+        "word": "縮刷版",
+        "reading": "しゅくさつばん"
       }
     },
     {
@@ -21450,7 +21450,7 @@ window.JLPT_KANJI_DATA = {
         "day": 151,
         "qIndex": 6,
         "word": "仏",
-        "reading": "ふつ"
+        "reading": "ほとけ"
       }
     },
     {
@@ -21760,8 +21760,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N2",
         "day": 31,
         "qIndex": 4,
-        "word": "著",
-        "reading": "ちゃく"
+        "word": "著名",
+        "reading": "ちょめい"
       }
     },
     {
@@ -22408,7 +22408,7 @@ window.JLPT_KANJI_DATA = {
         "day": 87,
         "qIndex": 4,
         "word": "骨",
-        "reading": "こつ"
+        "reading": "ほね"
       }
     },
     {
@@ -22441,8 +22441,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N2",
         "day": 36,
         "qIndex": 3,
-        "word": "傾",
-        "reading": "けい"
+        "word": "傾く",
+        "reading": "かたむく"
       }
     },
     {
@@ -22471,8 +22471,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 135,
         "qIndex": 3,
-        "word": "届け",
-        "reading": "とどけ"
+        "word": "届ける",
+        "reading": "とどける"
       }
     },
     {
@@ -22505,7 +22505,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N2",
         "day": 83,
         "qIndex": 1,
-        "word": "寝巻",
+        "word": "寝巻き",
         "reading": "ねまき"
       }
     },
@@ -22703,8 +22703,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N2",
         "day": 20,
         "qIndex": 6,
-        "word": "着替え",
-        "reading": "きがえ"
+        "word": "着替える",
+        "reading": "きがえる"
       }
     },
     {
@@ -23149,8 +23149,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N2",
         "day": 100,
         "qIndex": 8,
-        "word": "翌",
-        "reading": "よく"
+        "word": "翌日",
+        "reading": "よくじつ"
       }
     },
     {
@@ -23531,7 +23531,7 @@ window.JLPT_KANJI_DATA = {
         "day": 72,
         "qIndex": 4,
         "word": "足袋",
-        "reading": "び"
+        "reading": "たび"
       }
     },
     {
@@ -23661,7 +23661,7 @@ window.JLPT_KANJI_DATA = {
         "day": 109,
         "qIndex": 8,
         "word": "重宝",
-        "reading": "じゅうほう"
+        "reading": "ちょうほう"
       }
     },
     {
@@ -23683,8 +23683,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 137,
         "qIndex": 0,
-        "word": "封",
-        "reading": "ふう"
+        "word": "封筒",
+        "reading": "ふうとう"
       }
     },
     {
@@ -23831,8 +23831,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 61,
         "qIndex": 8,
-        "word": "兆",
-        "reading": "きざし"
+        "word": "兆候",
+        "reading": "ちょうこう"
       }
     },
     {
@@ -23933,7 +23933,7 @@ window.JLPT_KANJI_DATA = {
         "day": 108,
         "qIndex": 1,
         "word": "尊い",
-        "reading": "たっとい"
+        "reading": "とうとい"
       }
     },
     {
@@ -24017,8 +24017,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 66,
         "qIndex": 0,
-        "word": "殿",
-        "reading": "しんがり"
+        "word": "宮殿",
+        "reading": "きゅうでん"
       }
     },
     {
@@ -24201,8 +24201,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 139,
         "qIndex": 6,
-        "word": "荷",
-        "reading": "に"
+        "word": "荷物",
+        "reading": "にもつ"
       }
     },
     {
@@ -24541,8 +24541,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 125,
         "qIndex": 4,
-        "word": "乳",
-        "reading": "ちち"
+        "word": "牛乳",
+        "reading": "ぎゅうにゅう"
       }
     },
     {
@@ -24646,8 +24646,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N2",
         "day": 42,
         "qIndex": 9,
-        "word": "腰掛け",
-        "reading": "こしかけ"
+        "word": "腰掛ける",
+        "reading": "こしかける"
       }
     },
     {
@@ -25257,8 +25257,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 93,
         "qIndex": 3,
-        "word": "叫び",
-        "reading": "さけび"
+        "word": "叫ぶ",
+        "reading": "さけぶ"
       }
     },
     {
@@ -25365,7 +25365,7 @@ window.JLPT_KANJI_DATA = {
         "day": 48,
         "qIndex": 5,
         "word": "鉄棒",
-        "reading": "かなぼう"
+        "reading": "てつぼう"
       }
     },
     {
@@ -25482,7 +25482,7 @@ window.JLPT_KANJI_DATA = {
         "day": 70,
         "qIndex": 2,
         "word": "木綿",
-        "reading": "きわた"
+        "reading": "もめん"
       }
     },
     {
@@ -25585,7 +25585,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N2",
         "day": 89,
         "qIndex": 2,
-        "word": "瓶詰",
+        "word": "瓶詰め",
         "reading": "びんづめ"
       }
     },
@@ -25947,7 +25947,7 @@ window.JLPT_KANJI_DATA = {
         "day": 85,
         "qIndex": 9,
         "word": "歯磨き",
-        "reading": "みが"
+        "reading": "はみがき"
       }
     },
     {
@@ -25970,8 +25970,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N2",
         "day": 69,
         "qIndex": 5,
-        "word": "蕎麦",
-        "reading": "ば"
+        "word": "麦茶",
+        "reading": "むぎちゃ"
       }
     },
     {
@@ -26446,7 +26446,7 @@ window.JLPT_KANJI_DATA = {
         "day": 90,
         "qIndex": 4,
         "word": "切符",
-        "reading": "ぷ"
+        "reading": "きっぷ"
       }
     },
     {
@@ -26498,7 +26498,7 @@ window.JLPT_KANJI_DATA = {
         "day": 143,
         "qIndex": 4,
         "word": "灰皿",
-        "reading": "はいさら"
+        "reading": "はいざら"
       }
     },
     {
@@ -26797,8 +26797,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 124,
         "qIndex": 0,
-        "word": "第",
-        "reading": "だい"
+        "word": "次第",
+        "reading": "しだい"
       }
     },
     {
@@ -26855,8 +26855,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 134,
         "qIndex": 3,
-        "word": "派",
-        "reading": "は"
+        "word": "立派",
+        "reading": "りっぱ"
       }
     },
     {
@@ -26940,8 +26940,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 60,
         "qIndex": 7,
-        "word": "基",
-        "reading": "もとい"
+        "word": "基本",
+        "reading": "きほん"
       }
     },
     {
@@ -27254,7 +27254,7 @@ window.JLPT_KANJI_DATA = {
         "day": 97,
         "qIndex": 9,
         "word": "施行",
-        "reading": "しぎょう"
+        "reading": "しこう"
       }
     },
     {
@@ -27462,8 +27462,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 51,
         "qIndex": 7,
-        "word": "幹",
-        "reading": "かん"
+        "word": "基幹",
+        "reading": "きかん"
       }
     },
     {
@@ -27731,8 +27731,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 15,
         "qIndex": 8,
-        "word": "訴え",
-        "reading": "うったえ"
+        "word": "訴える",
+        "reading": "うったえる"
       }
     },
     {
@@ -27850,8 +27850,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 54,
         "qIndex": 1,
-        "word": "衆",
-        "reading": "しゅう"
+        "word": "観衆",
+        "reading": "かんしゅう"
       }
     },
     {
@@ -27916,8 +27916,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 148,
         "qIndex": 7,
-        "word": "影",
-        "reading": "かげ"
+        "word": "撮影",
+        "reading": "さつえい"
       }
     },
     {
@@ -27958,8 +27958,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 102,
         "qIndex": 6,
-        "word": "襲撃",
-        "reading": "しゅうげき"
+        "word": "目撃",
+        "reading": "もくげき"
       }
     },
     {
@@ -27980,8 +27980,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 90,
         "qIndex": 5,
-        "word": "佐",
-        "reading": "さ"
+        "word": "補佐",
+        "reading": "ほさ"
       }
     },
     {
@@ -28079,8 +28079,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 113,
         "qIndex": 7,
-        "word": "製",
-        "reading": "せい"
+        "word": "自家製",
+        "reading": "じかせい"
       }
     },
     {
@@ -28103,8 +28103,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 149,
         "qIndex": 4,
-        "word": "票",
-        "reading": "ひょう"
+        "word": "投票",
+        "reading": "とうひょう"
       }
     },
     {
@@ -28341,8 +28341,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 115,
         "qIndex": 9,
-        "word": "攻め",
-        "reading": "せめ"
+        "word": "攻める",
+        "reading": "せめる"
       }
     },
     {
@@ -28468,8 +28468,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 26,
         "qIndex": 6,
-        "word": "及び",
-        "reading": "および"
+        "word": "及ぶ",
+        "reading": "およぶ"
       }
     },
     {
@@ -28587,8 +28587,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 76,
         "qIndex": 6,
-        "word": "系",
-        "reading": "けい"
+        "word": "日系人",
+        "reading": "にっけいじん"
       }
     },
     {
@@ -28754,8 +28754,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N2",
         "day": 92,
         "qIndex": 5,
-        "word": "兵隊",
-        "reading": "へいたい"
+        "word": "音楽隊",
+        "reading": "おんがくたい"
       }
     },
     {
@@ -28845,8 +28845,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 81,
         "qIndex": 9,
-        "word": "故",
-        "reading": "こ"
+        "word": "事故",
+        "reading": "じこ"
       }
     },
     {
@@ -29077,8 +29077,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 145,
         "qIndex": 6,
-        "word": "浜",
-        "reading": "はま"
+        "word": "浜辺",
+        "reading": "はまべ"
       }
     },
     {
@@ -29210,8 +29210,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 128,
         "qIndex": 7,
-        "word": "遣い",
-        "reading": "つかい"
+        "word": "無駄遣い",
+        "reading": "むだづかい"
       }
     },
     {
@@ -29290,8 +29290,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 39,
         "qIndex": 1,
-        "word": "雄",
-        "reading": "おす"
+        "word": "英雄",
+        "reading": "えいゆう"
       }
     },
     {
@@ -29404,8 +29404,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 116,
         "qIndex": 3,
-        "word": "宣教",
-        "reading": "せんきょう"
+        "word": "宣伝",
+        "reading": "せんでん"
       }
     },
     {
@@ -29471,8 +29471,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 33,
         "qIndex": 5,
-        "word": "伊",
-        "reading": "いい"
+        "word": "伊豆",
+        "reading": "いず"
       }
     },
     {
@@ -29567,7 +29567,7 @@ window.JLPT_KANJI_DATA = {
         "day": 92,
         "qIndex": 5,
         "word": "盛る",
-        "reading": "さかる"
+        "reading": "もる"
       }
     },
     {
@@ -29748,8 +29748,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 61,
         "qIndex": 2,
-        "word": "源",
-        "reading": "みなもと"
+        "word": "根源",
+        "reading": "こんげん"
       }
     },
     {
@@ -29888,7 +29888,7 @@ window.JLPT_KANJI_DATA = {
         "day": 33,
         "qIndex": 1,
         "word": "一筋",
-        "reading": "すじ"
+        "reading": "ひとすじ"
       }
     },
     {
@@ -29940,8 +29940,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 116,
         "qIndex": 6,
-        "word": "戦闘",
-        "reading": "せんとう"
+        "word": "健闘",
+        "reading": "けんとう"
       }
     },
     {
@@ -30364,7 +30364,7 @@ window.JLPT_KANJI_DATA = {
         "day": 102,
         "qIndex": 7,
         "word": "執着",
-        "reading": "しゅうじゃく"
+        "reading": "しゅうちゃく"
       }
     },
     {
@@ -30525,8 +30525,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 85,
         "qIndex": 9,
-        "word": "志",
-        "reading": "こころざし"
+        "word": "闘志",
+        "reading": "とうし"
       }
     },
     {
@@ -30582,8 +30582,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 111,
         "qIndex": 7,
-        "word": "陣",
-        "reading": "じん"
+        "word": "報道陣",
+        "reading": "ほうどうじん"
       }
     },
     {
@@ -30712,7 +30712,7 @@ window.JLPT_KANJI_DATA = {
         "day": 135,
         "qIndex": 4,
         "word": "幕",
-        "reading": "とばり"
+        "reading": "まく"
       }
     },
     {
@@ -30799,8 +30799,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 45,
         "qIndex": 4,
-        "word": "傷",
-        "reading": "しょう"
+        "word": "傷む",
+        "reading": "いたむ"
       }
     },
     {
@@ -31067,8 +31067,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 76,
         "qIndex": 5,
-        "word": "刑",
-        "reading": "けい"
+        "word": "刑事",
+        "reading": "けいじ"
       }
     },
     {
@@ -31144,7 +31144,7 @@ window.JLPT_KANJI_DATA = {
         "day": 87,
         "qIndex": 5,
         "word": "繰り返す",
-        "reading": "く"
+        "reading": "くりかえす"
       }
     },
     {
@@ -31819,8 +31819,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 115,
         "qIndex": 8,
-        "word": "節",
-        "reading": "せつ"
+        "word": "節約",
+        "reading": "せつやく"
       }
     },
     {
@@ -32017,7 +32017,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N2",
         "day": 35,
         "qIndex": 8,
-        "word": "却",
+        "word": "却って",
         "reading": "かえって"
       }
     },
@@ -32321,8 +32321,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 162,
         "qIndex": 9,
-        "word": "略奪",
-        "reading": "りゃくだつ"
+        "word": "争奪",
+        "reading": "そうだつ"
       }
     },
     {
@@ -32899,7 +32899,7 @@ window.JLPT_KANJI_DATA = {
         "day": 129,
         "qIndex": 6,
         "word": "銃",
-        "reading": "つつ"
+        "reading": "じゅう"
       }
     },
     {
@@ -33186,7 +33186,7 @@ window.JLPT_KANJI_DATA = {
         "day": 44,
         "qIndex": 1,
         "word": "駆け足",
-        "reading": "か"
+        "reading": "かけあし"
       }
     },
     {
@@ -33320,8 +33320,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 42,
         "qIndex": 2,
-        "word": "仮",
-        "reading": "か"
+        "word": "仮性",
+        "reading": "かせい"
       }
     },
     {
@@ -33522,8 +33522,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 100,
         "qIndex": 4,
-        "word": "芝",
-        "reading": "しば"
+        "word": "芝生",
+        "reading": "しばふ"
       }
     },
     {
@@ -33626,8 +33626,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 4,
         "qIndex": 7,
-        "word": "扱い",
-        "reading": "あつかい"
+        "word": "扱う",
+        "reading": "あつかう"
       }
     },
     {
@@ -33652,7 +33652,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 42,
         "qIndex": 8,
-        "word": "顧",
+        "word": "顧みる",
         "reading": "かえりみる"
       }
     },
@@ -33944,7 +33944,7 @@ window.JLPT_KANJI_DATA = {
         "day": 34,
         "qIndex": 0,
         "word": "甲",
-        "reading": "きのえ"
+        "reading": "こう"
       }
     },
     {
@@ -34143,7 +34143,7 @@ window.JLPT_KANJI_DATA = {
         "day": 45,
         "qIndex": 0,
         "word": "華奢",
-        "reading": "かしゃ"
+        "reading": "きゃしゃ"
       }
     },
     {
@@ -34518,8 +34518,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 103,
         "qIndex": 9,
-        "word": "症",
-        "reading": "しょう"
+        "word": "不眠症",
+        "reading": "ふみんしょう"
       }
     },
     {
@@ -35093,8 +35093,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 41,
         "qIndex": 7,
-        "word": "趣",
-        "reading": "おもむき"
+        "word": "多趣味",
+        "reading": "たしゅみ"
       }
     },
     {
@@ -35192,8 +35192,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 116,
         "qIndex": 0,
-        "word": "仙",
-        "reading": "せん"
+        "word": "仙人",
+        "reading": "せんにん"
       }
     },
     {
@@ -35700,8 +35700,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 58,
         "qIndex": 5,
-        "word": "雅",
-        "reading": "がち"
+        "word": "優雅",
+        "reading": "ゆうが"
       }
     },
     {
@@ -35899,8 +35899,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 46,
         "qIndex": 6,
-        "word": "敵",
-        "reading": "かたき"
+        "word": "不敵",
+        "reading": "ふてき"
       }
     },
     {
@@ -35943,8 +35943,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 36,
         "qIndex": 2,
-        "word": "嫌",
-        "reading": "いや"
+        "word": "嫌い",
+        "reading": "きらい"
       }
     },
     {
@@ -36045,8 +36045,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 79,
         "qIndex": 5,
-        "word": "圏",
-        "reading": "けん"
+        "word": "圏内",
+        "reading": "けんない"
       }
     },
     {
@@ -36097,8 +36097,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 77,
         "qIndex": 9,
-        "word": "罰",
-        "reading": "ばち"
+        "word": "罰する",
+        "reading": "ばっする"
       }
     },
     {
@@ -36125,8 +36125,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 117,
         "qIndex": 6,
-        "word": "全滅",
-        "reading": "ぜんめつ"
+        "word": "絶滅",
+        "reading": "ぜつめつ"
       }
     },
     {
@@ -36235,7 +36235,7 @@ window.JLPT_KANJI_DATA = {
         "day": 15,
         "qIndex": 1,
         "word": "潮",
-        "reading": "うしお"
+        "reading": "しお"
       }
     },
     {
@@ -36257,7 +36257,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 16,
         "qIndex": 7,
-        "word": "梅干",
+        "word": "梅干し",
         "reading": "うめぼし"
       }
     },
@@ -36324,7 +36324,7 @@ window.JLPT_KANJI_DATA = {
         "day": 101,
         "qIndex": 7,
         "word": "僕",
-        "reading": "しもべ"
+        "reading": "ぼく"
       }
     },
     {
@@ -36390,8 +36390,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 86,
         "qIndex": 4,
-        "word": "孤児",
-        "reading": "こじ"
+        "word": "孤立",
+        "reading": "こりつ"
       }
     },
     {
@@ -36822,7 +36822,7 @@ window.JLPT_KANJI_DATA = {
         "day": 157,
         "qIndex": 1,
         "word": "瞬き",
-        "reading": "またたき"
+        "reading": "まばたき"
       }
     },
     {
@@ -36843,8 +36843,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N2",
         "day": 77,
         "qIndex": 0,
-        "word": "鉄砲",
-        "reading": "てっぽう"
+        "word": "無鉄砲",
+        "reading": "むてっぽう"
       }
     },
     {
@@ -37094,7 +37094,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 156,
         "qIndex": 5,
-        "word": "賄",
+        "word": "賄う",
         "reading": "まかなう"
       }
     },
@@ -37121,7 +37121,7 @@ window.JLPT_KANJI_DATA = {
         "day": 64,
         "qIndex": 2,
         "word": "相撲",
-        "reading": "もう"
+        "reading": "すもう"
       }
     },
     {
@@ -37390,7 +37390,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N2",
         "day": 101,
         "qIndex": 6,
-        "word": "慶",
+        "word": "慶び",
         "reading": "よろこび"
       }
     },
@@ -37771,7 +37771,7 @@ window.JLPT_KANJI_DATA = {
         "day": 73,
         "qIndex": 7,
         "word": "潜る",
-        "reading": "くぐる"
+        "reading": "もぐる"
       }
     },
     {
@@ -37928,7 +37928,7 @@ window.JLPT_KANJI_DATA = {
         "day": 144,
         "qIndex": 0,
         "word": "墓地",
-        "reading": "はかち"
+        "reading": "ぼち"
       }
     },
     {
@@ -38006,8 +38006,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 47,
         "qIndex": 0,
-        "word": "偏",
-        "reading": "へん"
+        "word": "偏頭痛",
+        "reading": "へんずつう"
       }
     },
     {
@@ -38073,7 +38073,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 144,
         "qIndex": 2,
-        "word": "諮",
+        "word": "諮る",
         "reading": "はかる"
       }
     },
@@ -38292,8 +38292,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 76,
         "qIndex": 2,
-        "word": "軍艦",
-        "reading": "ぐんかん"
+        "word": "旗艦店",
+        "reading": "きかんてん"
       }
     },
     {
@@ -38564,8 +38564,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 59,
         "qIndex": 4,
-        "word": "丈",
-        "reading": "たけ"
+        "word": "大丈夫",
+        "reading": "だいじょうぶ"
       }
     },
     {
@@ -38648,7 +38648,7 @@ window.JLPT_KANJI_DATA = {
         "day": 91,
         "qIndex": 8,
         "word": "細胞",
-        "reading": "ぼう"
+        "reading": "さいぼう"
       }
     },
     {
@@ -38774,8 +38774,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 35,
         "qIndex": 7,
-        "word": "暇",
-        "reading": "いとま"
+        "word": "休暇",
+        "reading": "きゅうか"
       }
     },
     {
@@ -38934,7 +38934,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N2",
         "day": 97,
         "qIndex": 4,
-        "word": "銘",
+        "word": "銘々",
         "reading": "めいめい"
       }
     },
@@ -39088,7 +39088,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 143,
         "qIndex": 2,
-        "word": "啓",
+        "word": "拝啓",
         "reading": "はいけい"
       }
     },
@@ -39156,8 +39156,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 132,
         "qIndex": 9,
-        "word": "棟",
-        "reading": "とう"
+        "word": "棟梁",
+        "reading": "とうりょう"
       }
     },
     {
@@ -39223,8 +39223,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 75,
         "qIndex": 7,
-        "word": "玄人",
-        "reading": "くろうと"
+        "word": "玄米",
+        "reading": "げんまい"
       }
     },
     {
@@ -39249,8 +39249,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 141,
         "qIndex": 6,
-        "word": "粘り",
-        "reading": "ねばり"
+        "word": "粘る",
+        "reading": "ねばる"
       }
     },
     {
@@ -39948,7 +39948,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 148,
         "qIndex": 5,
-        "word": "浸",
+        "word": "浸す",
         "reading": "ひたす"
       }
     },
@@ -40125,8 +40125,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 63,
         "qIndex": 2,
-        "word": "帳",
-        "reading": "とばり"
+        "word": "電話帳",
+        "reading": "でんわちょう"
       }
     },
     {
@@ -40534,7 +40534,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 137,
         "qIndex": 3,
-        "word": "俵",
+        "word": "土俵",
         "reading": "どひょう"
       }
     },
@@ -40615,8 +40615,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 154,
         "qIndex": 9,
-        "word": "捕鯨",
-        "reading": "ほげい"
+        "word": "鯨",
+        "reading": "くじら"
       }
     },
     {
@@ -40696,7 +40696,7 @@ window.JLPT_KANJI_DATA = {
         "day": 8,
         "qIndex": 5,
         "word": "雷",
-        "reading": "いかずち"
+        "reading": "かみなり"
       }
     },
     {
@@ -40826,8 +40826,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 95,
         "qIndex": 3,
-        "word": "拐",
-        "reading": "さらう"
+        "word": "誘拐",
+        "reading": "ゆうかい"
       }
     },
     {
@@ -40886,8 +40886,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 117,
         "qIndex": 8,
-        "word": "添う",
-        "reading": "そう"
+        "word": "付き添う",
+        "reading": "つきそう"
       }
     },
     {
@@ -40912,7 +40912,7 @@ window.JLPT_KANJI_DATA = {
         "day": 51,
         "qIndex": 6,
         "word": "冠",
-        "reading": "かん"
+        "reading": "かんむり"
       }
     },
     {
@@ -40964,8 +40964,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 59,
         "qIndex": 2,
-        "word": "眼鏡",
-        "reading": "がんきょう"
+        "word": "望遠鏡",
+        "reading": "ぼうえんきょう"
       }
     },
     {
@@ -41033,8 +41033,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 31,
         "qIndex": 4,
-        "word": "亜",
-        "reading": "あか"
+        "word": "亜熱帯",
+        "reading": "あねったい"
       }
     },
     {
@@ -41108,8 +41108,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 47,
         "qIndex": 4,
-        "word": "壇",
-        "reading": "だん"
+        "word": "花壇",
+        "reading": "かだん"
       }
     },
     {
@@ -41256,7 +41256,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N2",
         "day": 35,
         "qIndex": 6,
-        "word": "卸",
+        "word": "卸す",
         "reading": "おろす"
       }
     },
@@ -41307,8 +41307,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N2",
         "day": 101,
         "qIndex": 8,
-        "word": "欄",
-        "reading": "らん"
+        "word": "空欄",
+        "reading": "くうらん"
       }
     },
     {
@@ -41339,7 +41339,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 119,
         "qIndex": 6,
-        "word": "逸",
+        "word": "逸らす",
         "reading": "そらす"
       }
     },
@@ -41456,8 +41456,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 83,
         "qIndex": 7,
-        "word": "尚",
-        "reading": "なお"
+        "word": "高尚",
+        "reading": "こうしょう"
       }
     },
     {
@@ -41949,8 +41949,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N2",
         "day": 100,
         "qIndex": 4,
-        "word": "幼稚",
-        "reading": "ようち"
+        "word": "幼稚園",
+        "reading": "ようちえん"
       }
     },
     {
@@ -42134,7 +42134,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 106,
         "qIndex": 9,
-        "word": "呈",
+        "word": "進呈",
         "reading": "しんてい"
       }
     },
@@ -42165,7 +42165,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 42,
         "qIndex": 1,
-        "word": "疎",
+        "word": "疎か",
         "reading": "おろそか"
       }
     },
@@ -42237,8 +42237,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 134,
         "qIndex": 8,
-        "word": "疾",
-        "reading": "とっくに"
+        "word": "疾走",
+        "reading": "しっそう"
       }
     },
     {
@@ -42746,7 +42746,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 45,
         "qIndex": 8,
-        "word": "霞",
+        "word": "霞む",
         "reading": "かすむ"
       }
     },
@@ -42774,8 +42774,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 63,
         "qIndex": 9,
-        "word": "降伏",
-        "reading": "こうふく"
+        "word": "起伏",
+        "reading": "きふく"
       }
     },
     {
@@ -43376,8 +43376,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 43,
         "qIndex": 1,
-        "word": "佳",
-        "reading": "かく"
+        "word": "佳境",
+        "reading": "かきょう"
       }
     },
     {
@@ -43630,8 +43630,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 153,
         "qIndex": 8,
-        "word": "穂",
-        "reading": "ほ"
+        "word": "接ぎ穂",
+        "reading": "つぎほ"
       }
     },
     {
@@ -43903,7 +43903,7 @@ window.JLPT_KANJI_DATA = {
         "day": 127,
         "qIndex": 8,
         "word": "一寸",
-        "reading": "すん"
+        "reading": "いっすん"
       }
     },
     {
@@ -43946,8 +43946,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 100,
         "qIndex": 1,
-        "word": "尿",
-        "reading": "にょう"
+        "word": "糖尿病",
+        "reading": "とうにょうびょう"
       }
     },
     {
@@ -43999,7 +43999,7 @@ window.JLPT_KANJI_DATA = {
         "day": 129,
         "qIndex": 0,
         "word": "吐く",
-        "reading": "つく"
+        "reading": "はく"
       }
     },
     {
@@ -44082,8 +44082,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 155,
         "qIndex": 4,
-        "word": "捕虜",
-        "reading": "ほりょ"
+        "word": "虜",
+        "reading": "とりこ"
       }
     },
     {
@@ -44293,8 +44293,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 33,
         "qIndex": 0,
-        "word": "粗",
-        "reading": "あら"
+        "word": "粗野",
+        "reading": "そや"
       }
     },
     {
@@ -44371,7 +44371,7 @@ window.JLPT_KANJI_DATA = {
         "day": 99,
         "qIndex": 3,
         "word": "尻尾",
-        "reading": "しっ"
+        "reading": "しっぽ"
       }
     },
     {
@@ -44643,8 +44643,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 139,
         "qIndex": 1,
-        "word": "鉛",
-        "reading": "なまり"
+        "word": "鉛筆",
+        "reading": "えんぴつ"
       }
     },
     {
@@ -44699,7 +44699,7 @@ window.JLPT_KANJI_DATA = {
         "day": 86,
         "qIndex": 2,
         "word": "凝る",
-        "reading": "こごる"
+        "reading": "こる"
       }
     },
     {
@@ -44780,8 +44780,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 51,
         "qIndex": 2,
-        "word": "可哀想",
-        "reading": "あい"
+        "word": "哀愁",
+        "reading": "あいしゅう"
       }
     },
     {
@@ -44920,7 +44920,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 113,
         "qIndex": 3,
-        "word": "澄",
+        "word": "澄ます",
         "reading": "すます"
       }
     },
@@ -44967,8 +44967,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 117,
         "qIndex": 7,
-        "word": "僧",
-        "reading": "そう"
+        "word": "僧侶",
+        "reading": "そうりょ"
       }
     },
     {
@@ -45052,8 +45052,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 75,
         "qIndex": 6,
-        "word": "呉",
-        "reading": "くれぐれも"
+        "word": "呉服",
+        "reading": "ごふく"
       }
     },
     {
@@ -45152,7 +45152,7 @@ window.JLPT_KANJI_DATA = {
         "day": 82,
         "qIndex": 2,
         "word": "溝",
-        "reading": "こう"
+        "reading": "みぞ"
       }
     },
     {
@@ -45388,7 +45388,7 @@ window.JLPT_KANJI_DATA = {
         "day": 88,
         "qIndex": 7,
         "word": "魂",
-        "reading": "こん"
+        "reading": "たましい"
       }
     },
     {
@@ -45482,7 +45482,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 54,
         "qIndex": 4,
-        "word": "腎",
+        "word": "肝腎",
         "reading": "かんじん"
       }
     },
@@ -45541,8 +45541,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 121,
         "qIndex": 7,
-        "word": "掌",
-        "reading": "たなごころ"
+        "word": "掌握",
+        "reading": "しょうあく"
       }
     },
     {
@@ -45693,8 +45693,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 142,
         "qIndex": 8,
-        "word": "刃",
-        "reading": "は"
+        "word": "付け焼刃",
+        "reading": "つけやきば"
       }
     },
     {
@@ -45745,8 +45745,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 56,
         "qIndex": 5,
-        "word": "暦",
-        "reading": "こよみ"
+        "word": "還暦",
+        "reading": "かんれき"
       }
     },
     {
@@ -45795,7 +45795,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 158,
         "qIndex": 9,
-        "word": "盲",
+        "word": "盲点",
         "reading": "もうてん"
       }
     },
@@ -46229,8 +46229,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 34,
         "qIndex": 4,
-        "word": "碑",
-        "reading": "いしぶみ"
+        "word": "記念碑",
+        "reading": "きねんひ"
       }
     },
     {
@@ -46332,8 +46332,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 145,
         "qIndex": 1,
-        "word": "裸足",
-        "reading": "は"
+        "word": "裸眼",
+        "reading": "らがん"
       }
     },
     {
@@ -46405,8 +46405,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 32,
         "qIndex": 4,
-        "word": "旋",
-        "reading": "あっせん"
+        "word": "旋律",
+        "reading": "せんりつ"
       }
     },
     {
@@ -46650,8 +46650,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 147,
         "qIndex": 8,
-        "word": "伐",
-        "reading": "ばつ"
+        "word": "伐採",
+        "reading": "ばっさい"
       }
     },
     {
@@ -47123,8 +47123,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N2",
         "day": 57,
         "qIndex": 3,
-        "word": "汁",
-        "reading": "しる"
+        "word": "味噌汁",
+        "reading": "みそしる"
       }
     },
     {
@@ -47502,7 +47502,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 91,
         "qIndex": 9,
-        "word": "遮",
+        "word": "遮る",
         "reading": "さえぎる"
       }
     },
@@ -47716,7 +47716,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 155,
         "qIndex": 7,
-        "word": "紡",
+        "word": "紡績",
         "reading": "ぼうせき"
       }
     },
@@ -48027,7 +48027,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 74,
         "qIndex": 6,
-        "word": "朽",
+        "word": "朽ちる",
         "reading": "くちる"
       }
     },
@@ -48279,8 +48279,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 136,
         "qIndex": 8,
-        "word": "胴",
-        "reading": "どう"
+        "word": "胴体",
+        "reading": "どうたい"
       }
     },
     {
@@ -48321,7 +48321,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N2",
         "day": 48,
         "qIndex": 1,
-        "word": "挿",
+        "word": "挿す",
         "reading": "さす"
       }
     },
@@ -48516,7 +48516,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 99,
         "qIndex": 7,
-        "word": "淑",
+        "word": "淑やか",
         "reading": "しとやか"
       }
     },
@@ -48576,8 +48576,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 78,
         "qIndex": 9,
-        "word": "傑",
-        "reading": "けつ"
+        "word": "傑作",
+        "reading": "けっさく"
       }
     },
     {
@@ -48673,8 +48673,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 118,
         "qIndex": 8,
-        "word": "其",
-        "reading": "そこ"
+        "word": "其の",
+        "reading": "その"
       }
     },
     {
@@ -48715,7 +48715,7 @@ window.JLPT_KANJI_DATA = {
         "day": 160,
         "qIndex": 5,
         "word": "奴",
-        "reading": "やっこ"
+        "reading": "やつ"
       }
     },
     {
@@ -48742,7 +48742,7 @@ window.JLPT_KANJI_DATA = {
         "day": 122,
         "qIndex": 5,
         "word": "誰",
-        "reading": "たれ"
+        "reading": "だれ"
       }
     },
     {
@@ -48789,7 +48789,7 @@ window.JLPT_KANJI_DATA = {
         "day": 109,
         "qIndex": 1,
         "word": "拳",
-        "reading": "じゃんけん"
+        "reading": "こぶし"
       }
     },
     {
@@ -49059,8 +49059,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 158,
         "qIndex": 8,
-        "word": "雌",
-        "reading": "めす"
+        "word": "雌牛",
+        "reading": "めうし"
       }
     },
     {
@@ -49341,7 +49341,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N2",
         "day": 101,
         "qIndex": 4,
-        "word": "蘇",
+        "word": "蘇る",
         "reading": "よみがえる"
       }
     },
@@ -49561,7 +49561,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 137,
         "qIndex": 7,
-        "word": "乃",
+        "word": "乃至",
         "reading": "ないし"
       }
     },
@@ -49800,8 +49800,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 142,
         "qIndex": 4,
-        "word": "閑",
-        "reading": "のどか"
+        "word": "閑静",
+        "reading": "かんせい"
       }
     },
     {
@@ -50060,8 +50060,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 110,
         "qIndex": 4,
-        "word": "尉",
-        "reading": "じょう"
+        "word": "大尉",
+        "reading": "たいい"
       }
     },
     {
@@ -50161,7 +50161,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 162,
         "qIndex": 8,
-        "word": "酪",
+        "word": "酪農",
         "reading": "らくのう"
       }
     },
@@ -50186,8 +50186,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 73,
         "qIndex": 6,
-        "word": "茎",
-        "reading": "くき"
+        "word": "歯茎",
+        "reading": "はぐき"
       }
     },
     {
@@ -50236,7 +50236,7 @@ window.JLPT_KANJI_DATA = {
         "day": 76,
         "qIndex": 7,
         "word": "頃",
-        "reading": "けい"
+        "reading": "ころ"
       }
     },
     {
@@ -50593,7 +50593,7 @@ window.JLPT_KANJI_DATA = {
         "day": 156,
         "qIndex": 2,
         "word": "藍",
-        "reading": "ぼろ"
+        "reading": "あい"
       }
     },
     {
@@ -50982,7 +50982,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 129,
         "qIndex": 8,
-        "word": "謹",
+        "word": "謹む",
         "reading": "つつしむ"
       }
     },
@@ -51409,7 +51409,7 @@ window.JLPT_KANJI_DATA = {
         "day": 95,
         "qIndex": 7,
         "word": "桟橋",
-        "reading": "さんきょう"
+        "reading": "さんばし"
       }
     },
     {
@@ -51470,8 +51470,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 157,
         "qIndex": 9,
-        "word": "婿",
-        "reading": "むこ"
+        "word": "花婿",
+        "reading": "はなむこ"
       }
     },
     {
@@ -51519,8 +51519,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 34,
         "qIndex": 1,
-        "word": "斐",
-        "reading": "いきがい"
+        "word": "斐伊川",
+        "reading": "ひいかわ"
       }
     },
     {
@@ -51692,8 +51692,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 101,
         "qIndex": 5,
-        "word": "泌",
-        "reading": "しみじみ"
+        "word": "分泌",
+        "reading": "ぶんぴつ"
       }
     },
     {
@@ -51722,8 +51722,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 39,
         "qIndex": 9,
-        "word": "於",
-        "reading": "お"
+        "word": "於いて",
+        "reading": "おいて"
       }
     },
     {
@@ -51792,8 +51792,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 117,
         "qIndex": 3,
-        "word": "膳",
-        "reading": "ぜん"
+        "word": "お膳",
+        "reading": "おぜん"
       }
     },
     {
@@ -51873,7 +51873,7 @@ window.JLPT_KANJI_DATA = {
         "day": 159,
         "qIndex": 1,
         "word": "藻",
-        "reading": "もがく"
+        "reading": "も"
       }
     },
     {
@@ -51988,8 +51988,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N2",
         "day": 38,
         "qIndex": 8,
-        "word": "斬",
-        "reading": "きる"
+        "word": "斬新",
+        "reading": "ざんしん"
       }
     },
     {
@@ -52018,7 +52018,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N2",
         "day": 79,
         "qIndex": 1,
-        "word": "尖",
+        "word": "尖る",
         "reading": "とがる"
       }
     },
@@ -52454,8 +52454,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 153,
         "qIndex": 0,
-        "word": "斑",
-        "reading": "ぶち"
+        "word": "斑点",
+        "reading": "はんてん"
       }
     },
     {
@@ -52719,7 +52719,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 122,
         "qIndex": 1,
-        "word": "賜",
+        "word": "賜る",
         "reading": "たまわる"
       }
     },
@@ -52994,8 +52994,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 18,
         "qIndex": 8,
-        "word": "艶",
-        "reading": "えん"
+        "word": "艶やか",
+        "reading": "つややか"
       }
     },
     {
@@ -53035,8 +53035,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 156,
         "qIndex": 9,
-        "word": "股",
-        "reading": "また"
+        "word": "内股",
+        "reading": "うちまた"
       }
     },
     {
@@ -53132,8 +53132,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 131,
         "qIndex": 3,
-        "word": "梯子",
-        "reading": "ていし"
+        "word": "階梯",
+        "reading": "かいてい"
       }
     },
     {
@@ -53336,8 +53336,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N2",
         "day": 96,
         "qIndex": 0,
-        "word": "稀",
-        "reading": "まれ"
+        "word": "稀少",
+        "reading": "きしょう"
       }
     },
     {
@@ -53414,7 +53414,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 88,
         "qIndex": 2,
-        "word": "篭",
+        "word": "篭る",
         "reading": "こもる"
       }
     },
@@ -53726,8 +53726,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 2,
         "qIndex": 8,
-        "word": "憧れ",
-        "reading": "あこがれ"
+        "word": "憧れる",
+        "reading": "あこがれる"
       }
     },
     {
@@ -53838,7 +53838,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 123,
         "qIndex": 9,
-        "word": "蛋",
+        "word": "蛋白質",
         "reading": "たんぱくしつ"
       }
     },
@@ -53903,8 +53903,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N2",
         "day": 39,
         "qIndex": 3,
-        "word": "酌",
-        "reading": "くむ"
+        "word": "晩酌",
+        "reading": "ばんしゃく"
       }
     },
     {
@@ -54509,7 +54509,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 130,
         "qIndex": 4,
-        "word": "瞑",
+        "word": "瞑る",
         "reading": "つぶる"
       }
     },
@@ -54593,8 +54593,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 34,
         "qIndex": 8,
-        "word": "戴",
-        "reading": "いただきます"
+        "word": "戴く",
+        "reading": "いただく"
       }
     },
     {
@@ -54648,8 +54648,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 113,
         "qIndex": 1,
-        "word": "裾",
-        "reading": "すそ"
+        "word": "山裾",
+        "reading": "やますそ"
       }
     },
     {
@@ -54778,7 +54778,7 @@ window.JLPT_KANJI_DATA = {
         "day": 162,
         "qIndex": 7,
         "word": "葦",
-        "reading": "よし"
+        "reading": "あし"
       }
     },
     {
@@ -54830,7 +54830,7 @@ window.JLPT_KANJI_DATA = {
         "day": 8,
         "qIndex": 7,
         "word": "歪む",
-        "reading": "いがむ"
+        "reading": "ゆがむ"
       }
     },
     {
@@ -54922,7 +54922,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 85,
         "qIndex": 8,
-        "word": "漕",
+        "word": "漕ぐ",
         "reading": "こぐ"
       }
     },
@@ -54967,7 +54967,7 @@ window.JLPT_KANJI_DATA = {
         "day": 84,
         "qIndex": 0,
         "word": "呑気",
-        "reading": "のん"
+        "reading": "のんき"
       }
     },
     {
@@ -55144,7 +55144,7 @@ window.JLPT_KANJI_DATA = {
         "day": 79,
         "qIndex": 1,
         "word": "蹴飛ばす",
-        "reading": "け"
+        "reading": "けとばす"
       }
     },
     {
@@ -55315,7 +55315,7 @@ window.JLPT_KANJI_DATA = {
         "day": 57,
         "qIndex": 0,
         "word": "蓋",
-        "reading": "がい"
+        "reading": "ふた"
       }
     },
     {
@@ -55402,7 +55402,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N2",
         "day": 90,
         "qIndex": 8,
-        "word": "附",
+        "word": "附属",
         "reading": "ふぞく"
       }
     },
@@ -55476,8 +55476,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 155,
         "qIndex": 5,
-        "word": "卯",
-        "reading": "ぼう"
+        "word": "卯年",
+        "reading": "うどし"
       }
     },
     {
@@ -55502,7 +55502,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N2",
         "day": 81,
         "qIndex": 0,
-        "word": "撫",
+        "word": "撫でる",
         "reading": "なでる"
       }
     },
@@ -55553,7 +55553,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N2",
         "day": 72,
         "qIndex": 0,
-        "word": "但",
+        "word": "但し",
         "reading": "ただし"
       }
     },
@@ -55606,7 +55606,7 @@ window.JLPT_KANJI_DATA = {
         "day": 113,
         "qIndex": 5,
         "word": "剃る",
-        "reading": "する"
+        "reading": "そる"
       }
     },
     {
@@ -55633,8 +55633,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 119,
         "qIndex": 8,
-        "word": "揃い",
-        "reading": "そろい"
+        "word": "お揃い",
+        "reading": "おそろい"
       }
     },
     {
@@ -55766,7 +55766,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 100,
         "qIndex": 2,
-        "word": "凌",
+        "word": "凌ぐ",
         "reading": "しのぐ"
       }
     },
@@ -55792,7 +55792,7 @@ window.JLPT_KANJI_DATA = {
         "day": 155,
         "qIndex": 2,
         "word": "頬",
-        "reading": "ほほ"
+        "reading": "ほお"
       }
     },
     {
@@ -55884,8 +55884,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 59,
         "qIndex": 6,
-        "word": "贋物",
-        "reading": "がんぶつ"
+        "word": "贋作",
+        "reading": "がんさく"
       }
     },
     {
@@ -56044,8 +56044,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 111,
         "qIndex": 4,
-        "word": "溜まり",
-        "reading": "たまり"
+        "word": "水溜まり",
+        "reading": "みずたまり"
       }
     },
     {
@@ -56086,8 +56086,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 153,
         "qIndex": 9,
-        "word": "倣",
-        "reading": "ほう"
+        "word": "模倣",
+        "reading": "もほう"
       }
     },
     {
@@ -56131,8 +56131,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 2,
         "qIndex": 5,
-        "word": "諦め",
-        "reading": "あきらめ"
+        "word": "諦める",
+        "reading": "あきらめる"
       }
     },
     {
@@ -56159,7 +56159,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N2",
         "day": 32,
         "qIndex": 3,
-        "word": "煎",
+        "word": "煎る",
         "reading": "いる"
       }
     },
@@ -56308,7 +56308,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 142,
         "qIndex": 5,
-        "word": "罵",
+        "word": "罵る",
         "reading": "ののしる"
       }
     },
@@ -56370,8 +56370,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 131,
         "qIndex": 1,
-        "word": "吊る",
-        "reading": "つる"
+        "word": "吊るす",
+        "reading": "つるす"
       }
     },
     {
@@ -56708,8 +56708,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 122,
         "qIndex": 4,
-        "word": "弛",
-        "reading": "たるみ"
+        "word": "弛む",
+        "reading": "たるむ"
       }
     },
     {
@@ -56822,7 +56822,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 38,
         "qIndex": 8,
-        "word": "云",
+        "word": "云々",
         "reading": "うんぬん"
       }
     },
@@ -56884,7 +56884,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 47,
         "qIndex": 8,
-        "word": "且",
+        "word": "且つ",
         "reading": "かつ"
       }
     },
@@ -57055,8 +57055,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 50,
         "qIndex": 7,
-        "word": "吏",
-        "reading": "かり"
+        "word": "官吏",
+        "reading": "かんり"
       }
     },
     {
@@ -57126,7 +57126,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 97,
         "qIndex": 5,
-        "word": "而",
+        "word": "而も",
         "reading": "しかも"
       }
     },
@@ -57169,8 +57169,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 63,
         "qIndex": 5,
-        "word": "屹",
-        "reading": "きっと"
+        "word": "屹立",
+        "reading": "きつりつ"
       }
     },
     {
@@ -57269,8 +57269,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N2",
         "day": 32,
         "qIndex": 0,
-        "word": "佚",
-        "reading": "いつ"
+        "word": "散佚",
+        "reading": "さんいつ"
       }
     },
     {
@@ -57300,7 +57300,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 48,
         "qIndex": 8,
-        "word": "庇",
+        "word": "庇う",
         "reading": "かばう"
       }
     },
@@ -57326,7 +57326,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N2",
         "day": 39,
         "qIndex": 2,
-        "word": "汲",
+        "word": "汲む",
         "reading": "くむ"
       }
     },
@@ -57354,7 +57354,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 130,
         "qIndex": 1,
-        "word": "抓",
+        "word": "抓る",
         "reading": "つねる"
       }
     },
@@ -57381,8 +57381,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 78,
         "qIndex": 3,
-        "word": "吝",
-        "reading": "けち"
+        "word": "吝嗇",
+        "reading": "りんしょく"
       }
     },
     {
@@ -57534,7 +57534,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 34,
         "qIndex": 5,
-        "word": "弄",
+        "word": "弄る",
         "reading": "いじる"
       }
     },
@@ -57562,7 +57562,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 134,
         "qIndex": 9,
-        "word": "咄",
+        "word": "咄嗟",
         "reading": "とっさ"
       }
     },
@@ -57588,7 +57588,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 61,
         "qIndex": 9,
-        "word": "軋",
+        "word": "軋む",
         "reading": "きしむ"
       }
     },
@@ -57611,7 +57611,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 135,
         "qIndex": 2,
-        "word": "迚",
+        "word": "迚も",
         "reading": "とても"
       }
     },
@@ -57638,8 +57638,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 93,
         "qIndex": 8,
-        "word": "些",
-        "reading": "さじ"
+        "word": "些細",
+        "reading": "ささい"
       }
     },
     {
@@ -57770,7 +57770,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N2",
         "day": 93,
         "qIndex": 4,
-        "word": "庖",
+        "word": "庖丁",
         "reading": "ほうちょう"
       }
     },
@@ -57794,7 +57794,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 158,
         "qIndex": 0,
-        "word": "毟",
+        "word": "毟る",
         "reading": "むしる"
       }
     },
@@ -57821,7 +57821,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 159,
         "qIndex": 3,
-        "word": "凭",
+        "word": "凭れる",
         "reading": "もたれる"
       }
     },
@@ -57982,7 +57982,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 32,
         "qIndex": 8,
-        "word": "炙",
+        "word": "炙る",
         "reading": "あぶる"
       }
     },
@@ -58010,7 +58010,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 121,
         "qIndex": 2,
-        "word": "忽",
+        "word": "忽ち",
         "reading": "たちまち"
       }
     },
@@ -58096,7 +58096,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 86,
         "qIndex": 5,
-        "word": "拗",
+        "word": "拗れる",
         "reading": "こじれる"
       }
     },
@@ -58207,8 +58207,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 74,
         "qIndex": 3,
-        "word": "臥",
-        "reading": "くたびれる"
+        "word": "臥す",
+        "reading": "ふす"
       }
     },
     {
@@ -58260,7 +58260,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 100,
         "qIndex": 0,
-        "word": "屎",
+        "word": "屎尿",
         "reading": "しにょう"
       }
     },
@@ -58348,8 +58348,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 127,
         "qIndex": 4,
-        "word": "恰",
-        "reading": "ちょうど"
+        "word": "恰も",
+        "reading": "あたかも"
       }
     },
     {
@@ -58373,8 +58373,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 140,
         "qIndex": 6,
-        "word": "俄",
-        "reading": "にわか"
+        "word": "俄然",
+        "reading": "がぜん"
       }
     },
     {
@@ -58563,8 +58563,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 159,
         "qIndex": 9,
-        "word": "哉",
-        "reading": "や"
+        "word": "快哉",
+        "reading": "かいさい"
       }
     },
     {
@@ -58638,7 +58638,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N2",
         "day": 65,
         "qIndex": 3,
-        "word": "狡",
+        "word": "狡い",
         "reading": "ずるい"
       }
     },
@@ -58881,8 +58881,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 104,
         "qIndex": 3,
-        "word": "消耗",
-        "reading": "しょうこう"
+        "word": "消耗品",
+        "reading": "しょうもうひん"
       }
     },
     {
@@ -58966,7 +58966,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 151,
         "qIndex": 1,
-        "word": "耽",
+        "word": "耽る",
         "reading": "ふける"
       }
     },
@@ -58996,7 +58996,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 159,
         "qIndex": 8,
-        "word": "脆",
+        "word": "脆い",
         "reading": "もろい"
       }
     },
@@ -59083,8 +59083,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 157,
         "qIndex": 4,
-        "word": "目眩",
-        "reading": "めまい"
+        "word": "眩しい",
+        "reading": "まぶしい"
       }
     },
     {
@@ -59155,7 +59155,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 141,
         "qIndex": 3,
-        "word": "捩",
+        "word": "捩れる",
         "reading": "ねじれる"
       }
     },
@@ -59227,7 +59227,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 144,
         "qIndex": 1,
-        "word": "捗",
+        "word": "捗る",
         "reading": "はかどる"
       }
     },
@@ -59489,7 +59489,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 79,
         "qIndex": 3,
-        "word": "貶",
+        "word": "貶す",
         "reading": "けなす"
       }
     },
@@ -59525,7 +59525,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 87,
         "qIndex": 6,
-        "word": "悉",
+        "word": "悉く",
         "reading": "ことごとく"
       }
     },
@@ -59677,8 +59677,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N2",
         "day": 64,
         "qIndex": 3,
-        "word": "掏",
-        "reading": "すり"
+        "word": "掏る",
+        "reading": "する"
       }
     },
     {
@@ -59702,7 +59702,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 38,
         "qIndex": 1,
-        "word": "唸",
+        "word": "唸る",
         "reading": "うなる"
       }
     },
@@ -59729,7 +59729,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 51,
         "qIndex": 0,
-        "word": "涸",
+        "word": "涸れる",
         "reading": "かれる"
       }
     },
@@ -59773,7 +59773,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 112,
         "qIndex": 8,
-        "word": "掬",
+        "word": "掬う",
         "reading": "すくう"
       }
     },
@@ -59945,7 +59945,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 99,
         "qIndex": 8,
-        "word": "萎",
+        "word": "萎びる",
         "reading": "しなびる"
       }
     },
@@ -60240,7 +60240,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 155,
         "qIndex": 8,
-        "word": "脹",
+        "word": "膨脹",
         "reading": "ぼうちょう"
       }
     },
@@ -60289,7 +60289,7 @@ window.JLPT_KANJI_DATA = {
         "day": 45,
         "qIndex": 1,
         "word": "華奢",
-        "reading": "かしゃ"
+        "reading": "きゃしゃ"
       }
     },
     {
@@ -60356,8 +60356,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 50,
         "qIndex": 3,
-        "word": "揶",
-        "reading": "からかう"
+        "word": "揶揄",
+        "reading": "やゆ"
       }
     },
     {
@@ -60555,8 +60555,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 50,
         "qIndex": 4,
-        "word": "揄",
-        "reading": "からかう"
+        "word": "揶揄",
+        "reading": "やゆ"
       }
     },
     {
@@ -60579,8 +60579,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 70,
         "qIndex": 3,
-        "word": "僅",
-        "reading": "きん"
+        "word": "僅か",
+        "reading": "わずか"
       }
     },
     {
@@ -60613,8 +60613,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 156,
         "qIndex": 7,
-        "word": "捲",
-        "reading": "まくる"
+        "word": "捲る",
+        "reading": "めくる"
       }
     },
     {
@@ -60660,8 +60660,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 141,
         "qIndex": 4,
-        "word": "鼠",
-        "reading": "ねず"
+        "word": "窮鼠",
+        "reading": "きゅうそ"
       }
     },
     {
@@ -60781,8 +60781,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 78,
         "qIndex": 4,
-        "word": "嗇",
-        "reading": "けち"
+        "word": "吝嗇",
+        "reading": "りんしょく"
       }
     },
     {
@@ -60842,8 +60842,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N2",
         "day": 73,
         "qIndex": 8,
-        "word": "碗",
-        "reading": "わん"
+        "word": "茶碗",
+        "reading": "ちゃわん"
       }
     },
     {
@@ -60896,7 +60896,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 99,
         "qIndex": 9,
-        "word": "嫋",
+        "word": "嫋やか",
         "reading": "しなやか"
       }
     },
@@ -60999,8 +60999,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N2",
         "day": 64,
         "qIndex": 4,
-        "word": "摸",
-        "reading": "すり"
+        "word": "摸索",
+        "reading": "もさく"
       }
     },
     {
@@ -61029,7 +61029,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N2",
         "day": 90,
         "qIndex": 6,
-        "word": "塞",
+        "word": "塞がる",
         "reading": "ふさがる"
       }
     },
@@ -61055,8 +61055,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 31,
         "qIndex": 0,
-        "word": "嗚",
-        "reading": "ああ"
+        "word": "嗚咽",
+        "reading": "おえつ"
       }
     },
     {
@@ -61077,7 +61077,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 38,
         "qIndex": 0,
-        "word": "飩",
+        "word": "饂飩",
         "reading": "うどん"
       }
     },
@@ -61143,7 +61143,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 163,
         "qIndex": 8,
-        "word": "碌",
+        "word": "碌な",
         "reading": "ろくな"
       }
     },
@@ -61202,7 +61202,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 135,
         "qIndex": 0,
-        "word": "嗟",
+        "word": "咄嗟",
         "reading": "とっさ"
       }
     },
@@ -61444,7 +61444,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 32,
         "qIndex": 6,
-        "word": "誂",
+        "word": "誂える",
         "reading": "あつらえる"
       }
     },
@@ -61515,7 +61515,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 139,
         "qIndex": 4,
-        "word": "馴",
+        "word": "馴らす",
         "reading": "ならす"
       }
     },
@@ -61626,7 +61626,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 40,
         "qIndex": 5,
-        "word": "傲",
+        "word": "傲る",
         "reading": "おごる"
       }
     },
@@ -61803,7 +61803,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 157,
         "qIndex": 0,
-        "word": "跨",
+        "word": "跨る",
         "reading": "またがる"
       }
     },
@@ -61831,7 +61831,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 145,
         "qIndex": 7,
-        "word": "填",
+        "word": "填まる",
         "reading": "はまる"
       }
     },
@@ -61859,7 +61859,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 32,
         "qIndex": 3,
-        "word": "斡",
+        "word": "斡旋",
         "reading": "あっせん"
       }
     },
@@ -62001,7 +62001,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 140,
         "qIndex": 2,
-        "word": "滲",
+        "word": "滲む",
         "reading": "にじむ"
       }
     },
@@ -62029,7 +62029,7 @@ window.JLPT_KANJI_DATA = {
         "day": 127,
         "qIndex": 9,
         "word": "塵",
-        "reading": "ごみ"
+        "reading": "ちり"
       }
     },
     {
@@ -62126,8 +62126,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 40,
         "qIndex": 9,
-        "word": "煽",
-        "reading": "おだてる"
+        "word": "煽る",
+        "reading": "あおる"
       }
     },
     {
@@ -62188,7 +62188,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 48,
         "qIndex": 0,
-        "word": "嘗",
+        "word": "嘗て",
         "reading": "かつて"
       }
     },
@@ -62213,8 +62213,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 122,
         "qIndex": 7,
-        "word": "歎",
-        "reading": "たん"
+        "word": "感歎",
+        "reading": "かんたん"
       }
     },
     {
@@ -62321,8 +62321,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 36,
         "qIndex": 1,
-        "word": "厭",
-        "reading": "いやいや"
+        "word": "厭う",
+        "reading": "いとう"
       }
     },
     {
@@ -62415,7 +62415,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 155,
         "qIndex": 0,
-        "word": "綻",
+        "word": "綻びる",
         "reading": "ほころびる"
       }
     },
@@ -62439,8 +62439,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 41,
         "qIndex": 5,
-        "word": "褓",
-        "reading": "おむつ"
+        "word": "襁褓",
+        "reading": "きょうほ"
       }
     },
     {
@@ -62517,7 +62517,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 74,
         "qIndex": 8,
-        "word": "諄",
+        "word": "諄い",
         "reading": "くどい"
       }
     },
@@ -62637,8 +62637,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 32,
         "qIndex": 0,
-        "word": "嘲",
-        "reading": "あざわらう"
+        "word": "嘲る",
+        "reading": "あざける"
       }
     },
     {
@@ -62664,7 +62664,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 136,
         "qIndex": 7,
-        "word": "蕩",
+        "word": "蕩ける",
         "reading": "とろける"
       }
     },
@@ -62749,7 +62749,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N2",
         "day": 95,
         "qIndex": 0,
-        "word": "撒",
+        "word": "撒く",
         "reading": "まく"
       }
     },
@@ -62860,7 +62860,7 @@ window.JLPT_KANJI_DATA = {
         "day": 38,
         "qIndex": 5,
         "word": "蝿",
-        "reading": "うるさい"
+        "reading": "はえ"
       }
     },
     {
@@ -62946,7 +62946,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 52,
         "qIndex": 6,
-        "word": "漑",
+        "word": "灌漑",
         "reading": "かんがい"
       }
     },
@@ -63073,8 +63073,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 41,
         "qIndex": 4,
-        "word": "襁",
-        "reading": "おむつ"
+        "word": "襁褓",
+        "reading": "きょうほ"
       }
     },
     {
@@ -63099,8 +63099,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 94,
         "qIndex": 8,
-        "word": "錆び",
-        "reading": "さび"
+        "word": "錆びる",
+        "reading": "さびる"
       }
     },
     {
@@ -63298,7 +63298,7 @@ window.JLPT_KANJI_DATA = {
         "day": 119,
         "qIndex": 3,
         "word": "儘",
-        "reading": "そのまま"
+        "reading": "まま"
       }
     },
     {
@@ -63322,8 +63322,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 156,
         "qIndex": 3,
-        "word": "褸",
-        "reading": "ぼろ"
+        "word": "襤褸",
+        "reading": "らんる"
       }
     },
     {
@@ -63536,8 +63536,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N2",
         "day": 75,
         "qIndex": 6,
-        "word": "繋がり",
-        "reading": "つながり"
+        "word": "繋ぐ",
+        "reading": "つなぐ"
       }
     },
     {
@@ -63659,7 +63659,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 119,
         "qIndex": 4,
-        "word": "聳",
+        "word": "聳える",
         "reading": "そびえる"
       }
     },
@@ -63848,7 +63848,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 87,
         "qIndex": 1,
-        "word": "燵",
+        "word": "炬燵",
         "reading": "こたつ"
       }
     },
@@ -63893,7 +63893,7 @@ window.JLPT_KANJI_DATA = {
         "day": 153,
         "qIndex": 5,
         "word": "臍",
-        "reading": "へそ"
+        "reading": "ほぞ"
       }
     },
     {
@@ -63920,7 +63920,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 74,
         "qIndex": 1,
-        "word": "擽",
+        "word": "擽ったい",
         "reading": "くすぐったい"
       }
     },
@@ -64106,8 +64106,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 122,
         "qIndex": 3,
-        "word": "躊躇う",
-        "reading": "ためらう"
+        "word": "躊躇",
+        "reading": "ちゅうちょ"
       }
     },
     {
@@ -64144,7 +64144,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 37,
         "qIndex": 9,
-        "word": "饂",
+        "word": "饂飩",
         "reading": "うどん"
       }
     },
@@ -64240,7 +64240,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 52,
         "qIndex": 5,
-        "word": "灌",
+        "word": "灌漑",
         "reading": "かんがい"
       }
     },
@@ -64266,8 +64266,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 122,
         "qIndex": 2,
-        "word": "躊躇う",
-        "reading": "ためらう"
+        "word": "躊躇",
+        "reading": "ちゅうちょ"
       }
     },
     {
@@ -64292,7 +64292,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 92,
         "qIndex": 0,
-        "word": "囀",
+        "word": "囀る",
         "reading": "さえずる"
       }
     },
@@ -64320,7 +64320,7 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 159,
         "qIndex": 2,
-        "word": "齎",
+        "word": "齎す",
         "reading": "もたらす"
       }
     },
@@ -64376,8 +64376,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N1",
         "day": 157,
         "qIndex": 2,
-        "word": "纏め",
-        "reading": "まとめ"
+        "word": "纏める",
+        "reading": "まとめる"
       }
     },
     {
@@ -64456,7 +64456,7 @@ window.JLPT_KANJI_DATA = {
         "day": 132,
         "qIndex": 5,
         "word": "鱈",
-        "reading": "でたらめ"
+        "reading": "たら"
       }
     },
     {
@@ -64481,7 +64481,7 @@ window.JLPT_KANJI_DATA = {
         "day": 73,
         "qIndex": 9,
         "word": "籤",
-        "reading": "くじびき"
+        "reading": "くじ"
       }
     },
     {
@@ -64510,7 +64510,7 @@ window.JLPT_KANJI_DATA = {
         "day": 147,
         "qIndex": 0,
         "word": "黴",
-        "reading": "ばいきん"
+        "reading": "かび"
       }
     },
     {
