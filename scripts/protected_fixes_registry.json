@@ -1,7 +1,7 @@
 {
   "version": "2026-11-30",
-  "min_protected_fixes": 27,
-  "min_regression_checks": 40,
+  "min_protected_fixes": 28,
+  "min_regression_checks": 41,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -166,6 +166,12 @@
       "category": "生徒別の宿題・日記・復習ノート100%独立保存 ＆ 先生PC⇄生徒スマホ間の非破壊クラウド双方向マージ同期",
       "requirement": "①宿題(haku_student_homework_{id})・日記(haku_student_diaries_{id})・授業復習(haku_lesson_reviews_{id})を全生徒(0001〜0028)ごとにローカル＆Firestore(students/{id})の両方で100%独立保存し他生徒への混入を永久ゼロに保つこと。②user_progress.jsのmergeStudentHomeworkArrays/mergeStudentDiaryArrays/syncLessonHubForStudent/pullLessonHubForStudentにより、先生側の新規宿題配布・確認済化(teacherChecked)と生徒側の宿題完了(completed/score)・日記提出を互いの上書き消失なしで双方向マージし、E2Eテスト時は本番Firestoreを完全遮断すること",
       "automated_check": "verify_all_regressions.py:G11"
+    },
+    {
+      "id": "FIX-028",
+      "category": "毎日書き取りテスト全3,955問の第2次独立精査（例文の意味・自然さ・実在する諺・英訳一致・レベル適合・教室での適切さ）",
+      "requirement": "第1次修正後に残っていた不自然・意味不明な例文（実在しない諺『小さな親切大きな成果』、文脈不明の短文『好奇心は身を誤る』、熟字訓の不自然な分割『白{ガ}』、古語『貸し間』、暴力・政治・罵倒表現など）を第2次精査で1,110件修正。過去の不良例文が再発せず、構造・ふりがな整合が100%維持されていること",
+      "automated_check": "verify_all_regressions.py:G12"
     }
   ]
 }
