@@ -1,7 +1,7 @@
 {
   "version": "2026-11-30",
-  "min_protected_fixes": 20,
-  "min_regression_checks": 33,
+  "min_protected_fixes": 21,
+  "min_regression_checks": 34,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -124,6 +124,12 @@
       "category": "ペンタブ書き始めズレ防止（しっかり接地モード・空中微弱筆圧カット）＆ 講師増加対応『ペンタブ初期設定・FAQガイド』内蔵",
       "requirement": "板書ボード(PenTabletWhiteboard / app.html横並び板書)において、①ペン先が浮いている・かすっている微弱な筆圧反応(0 < pressure < 0.10)で勝手に線が出るのを待機カットし、しっかり接地した瞬間から描き始める『🎯しっかり接地(firmContact / isLowHoverPen)』モードを維持し、②今後の講師増加に備えて板書ツールバーから1クリックで開ける『❓ペンタブの使い方・FAQ』講師ガイドモーダル(openPenTabletFaqModal: サイドボタン問題・空中反応と2ステップ書き法・手/トラックパッド対策・コピー用紙裏ワザ)を完備すること",
       "automated_check": "verify_all_regressions.py:G4"
+    },
+    {
+      "id": "FIX-021",
+      "category": "テキスト直接ペン『↩️戻る・↪️進む(Undo/Redo)』＆文字が透ける3色半透明蛍光マーカー ＆ 横並び黒板最大化 ＆ XPPen実画面エリア設定/マウスモードFAQ",
+      "requirement": "①テキスト直接書込バー(#lesson-viewer-overlay-bar)に『↩️戻る(undoLvOverlayCanvas)・↪️進む(redoLvOverlayCanvas)』(最大30段階・Cmd+Z対応・全消去からの復元対応)と、重ね塗りしても下の文字が潰れず綺麗に透ける単一パス描画の3色蛍光マーカー(黄#FACC15・桃#F472B6・緑#4ADE80 / renderHighlighterPath / Shift直線対応)を完備すること。②横並び板書に『⛶黒板を最大化(toggleLvSplitWbMaximize)』を備え、講師FAQにXPPen実画面名(『エリアの設定＞画面エリアの設定』での枠指定・『ペンの設定＞マウスモード』での空中ワープ防止)を維持すること",
+      "automated_check": "verify_all_regressions.py:G5"
     }
   ]
 }

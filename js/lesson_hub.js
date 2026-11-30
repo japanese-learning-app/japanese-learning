@@ -773,6 +773,8 @@
       this.lastPt = null;
       this.smoothPt = null;
       this.lastMidPt = null;
+      this.hlPts = [];
+      this.strokeBaseCvs = null;
       this.lastPenActiveAt = 0;
       this.hoverRing = null;
       this.overlayImage = null; // For diary photo red-pen annotation
@@ -877,7 +879,19 @@
         this.lastPt = pt;
         this.smoothPt = { ...pt };
         this.lastMidPt = { ...pt };
-        this.drawDot(pt);
+        const effTool = this.tempEraser ? 'eraser' : this.tool;
+        if (effTool === 'highlighter') {
+          if (!this.strokeBaseCvs) this.strokeBaseCvs = document.createElement('canvas');
+          this.strokeBaseCvs.width = this.canvas.width;
+          this.strokeBaseCvs.height = this.canvas.height;
+          const bctx = this.strokeBaseCvs.getContext('2d');
+          bctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+          bctx.drawImage(this.canvas, 0, 0);
+          this.hlPts = [pt];
+          this.renderHighlighterPath();
+        } else {
+          this.drawDot(pt);
+        }
         this.updatePointerStatus(pt, true);
       };
 
@@ -938,7 +952,22 @@
           const dy = raw.y - this.smoothPt.y;
           if ((dx * dx + dy * dy) < 0.35) continue;
 
-          if (this.smoothing) {
+          const effTool = this.tempEraser ? 'eraser' : this.tool;
+          if (effTool === 'highlighter') {
+            const nextSmooth = {
+              x: this.smoothPt.x + dx * 0.56,
+              y: this.smoothPt.y + dy * 0.56,
+              pressure: raw.pressure
+            };
+            if (e.shiftKey && this.hlPts.length > 0) {
+              this.hlPts = [this.hlPts[0], raw];
+            } else {
+              this.hlPts.push(nextSmooth);
+            }
+            this.renderHighlighterPath();
+            this.smoothPt = nextSmooth;
+            this.lastPt = raw;
+          } else if (this.smoothing) {
             const alpha = 0.56;
             const nextSmooth = {
               x: this.smoothPt.x + dx * alpha,
@@ -972,7 +1001,8 @@
           this.tempEraser = false;
           return;
         }
-        if (this.smoothing && this.lastMidPt && this.smoothPt) {
+        const wasHighlighter = (this.tempEraser ? 'eraser' : this.tool) === 'highlighter';
+        if (!wasHighlighter && this.smoothing && this.lastMidPt && this.smoothPt) {
           const tailDx = this.smoothPt.x - this.lastMidPt.x;
           const tailDy = this.smoothPt.y - this.lastMidPt.y;
           if ((tailDx * tailDx + tailDy * tailDy) > 0.25) {
@@ -985,6 +1015,7 @@
         this.lastPt = null;
         this.smoothPt = null;
         this.lastMidPt = null;
+        this.hlPts = [];
         this.saveCurrentPageSnapshot();
       };
 
@@ -1031,6 +1062,39 @@
         const factor = this.usePressure ? (0.45 + pressure * 1.25) : 1.0;
         ctx.lineWidth = Math.max(1.2, this.baseSize * factor);
       }
+    }
+
+    renderHighlighterPath() {
+      if (!this.canvas || !this.strokeBaseCvs || !this.hlPts.length) return;
+      const ctx = this.ctx;
+      ctx.save();
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+      ctx.drawImage(this.strokeBaseCvs, 0, 0);
+      ctx.globalCompositeOperation = 'multiply';
+      ctx.globalAlpha = 0.38;
+      const markerCol = this.color || '#FACC15';
+      ctx.strokeStyle = markerCol;
+      ctx.fillStyle = markerCol;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      const mw = Math.max(12, this.baseSize * 5.6);
+      ctx.lineWidth = mw;
+      ctx.beginPath();
+      if (this.hlPts.length === 1) {
+        ctx.arc(this.hlPts[0].x, this.hlPts[0].y, mw / 2, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.moveTo(this.hlPts[0].x, this.hlPts[0].y);
+        for (let i = 1; i < this.hlPts.length - 1; i++) {
+          const mx = (this.hlPts[i].x + this.hlPts[i + 1].x) * 0.5;
+          const my = (this.hlPts[i].y + this.hlPts[i + 1].y) * 0.5;
+          ctx.quadraticCurveTo(this.hlPts[i].x, this.hlPts[i].y, mx, my);
+        }
+        ctx.lineTo(this.hlPts[this.hlPts.length - 1].x, this.hlPts[this.hlPts.length - 1].y);
+        ctx.stroke();
+      }
+      ctx.restore();
     }
 
     drawDot(pt) {
@@ -2030,7 +2094,9 @@
               <button type="button" class="lh-wb-tool" id="wb-tool-pen-red" onclick="window.LessonHub.setWbTool('pen', '#E11D48', this)">🖊️ 赤ペン(添削)</button>
               <button type="button" class="lh-wb-tool" id="wb-tool-pen-blue" onclick="window.LessonHub.setWbTool('pen', '#0284C7', this)">🖊️ 青ペン</button>
               <button type="button" class="lh-wb-tool" id="wb-tool-pen-green" onclick="window.LessonHub.setWbTool('pen', '#059669', this)">🖊️ 緑ペン</button>
-              <button type="button" class="lh-wb-tool" onclick="window.LessonHub.setWbTool('highlighter', '#FACC15', this)">🖍️ 蛍光ペン</button>
+              <button type="button" class="lh-wb-tool" onclick="window.LessonHub.setWbTool('highlighter', '#FACC15', this)">🖍️ 黄蛍光</button>
+              <button type="button" class="lh-wb-tool" onclick="window.LessonHub.setWbTool('highlighter', '#F472B6', this)">🩷 桃蛍光</button>
+              <button type="button" class="lh-wb-tool" onclick="window.LessonHub.setWbTool('highlighter', '#4ADE80', this)">🟢 緑蛍光</button>
               <button type="button" class="lh-wb-tool" onclick="window.LessonHub.setWbTool('eraser', '#FFFDF9', this)">🧹 消しゴム</button>
               <select onchange="window.LessonHub.setWbSize(this.value)" style="padding:5px 8px; border-radius:8px; border:1px solid #CBD5E1; font-size:0.8rem; font-weight:700;">
                 <option value="2.2">細字</option>
@@ -2507,6 +2573,16 @@
               <button type="button" onclick="document.getElementById('lh-pentablet-faq-modal').style.display='none'" style="background:rgba(255,255,255,0.2); border:none; color:#FFF; border-radius:999px; padding:4px 12px; font-weight:800; cursor:pointer;">閉じる ✕</button>
             </div>
             <div style="padding:18px 20px; display:flex; flex-direction:column; gap:14px; font-size:0.88rem; line-height:1.65;">
+              <div style="background:#FFF1F2; border:2px solid #FDA4AF; border-radius:12px; padding:12px 14px;">
+                <div style="font-weight:800; color:#BE123C; margin-bottom:4px;">★一番重要！Q0. ペンタブの左上から書こうとすると、「板書の枠内」ではなく「サイト全体の左上」へ勝手に飛んでしまいます！</div>
+                <div><strong>原因：</strong>初期設定では「黒い板全体 ＝ パソコン画面の端から端まで全部」になっているためです。以下の<strong>どちらかの設定（30秒）</strong>で一瞬でストレスゼロになります！<br>
+                <strong>🌟 解決法A（板の左上 ＝ 板書枠の左上にピタッと固定する）：</strong><br>
+                ① <code>XPPen</code> アプリを開く ➔ 左メニュー<strong>「エリアの設定」</strong>をクリック。<br>
+                ② 上段「画面エリア」の中の<strong>「画面エリアの設定」</strong>ボタンを押す。<br>
+                ③ アプリの白い板書枠の<strong>「左上の角」をマウスで1回クリック ➔ 「右下の角」を1回クリック</strong>！これで黒い板全体が板書枠専用になり、サイトの端へ絶対に飛ばなくなります（他の場所を押す時はトラックパッドが使えます）。<br>
+                <strong>🌟 解決法B（空中でペンを動かしてもワープしなくする『マウスモード』）：</strong><br>
+                ・<code>XPPen</code> アプリの左メニュー<strong>「ペンの設定」➔「マウスモード」にチェック</strong>を入れます。マウスと同じ動きになるため、ペンを空中で持ち直してもカーソルがサイトの左上へ絶対に飛ばなくなり、テキストへの赤ペン・蛍光マーカーと横並び板書の両方が一番ラクに使えます！</div>
+              </div>
               <div style="background:#F0F9FF; border:1px solid #BAE6FD; border-radius:12px; padding:12px 14px;">
                 <div style="font-weight:800; color:#0369A1; margin-bottom:4px;">Q1. ペン先を板につけても書けず、「横のサイドボタンを押している間だけ」書けます</div>
                 <div><strong>原因：</strong>専用ドライバが入っていないか、Macのセキュリティ許可がオフになっています。<br>

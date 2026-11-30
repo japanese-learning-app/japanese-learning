@@ -1141,6 +1141,18 @@ window.addEventListener('load', function() {
     else:
         ok("G4: ペンタブ書き始めズレ防止(しっかり接地・空中微弱反応カット) ＆ 講師用『❓ペンタブ設定・FAQ』内蔵 (FIX-020) OK")
 
+    g5_issues = []
+    for req_g5_app in ['undoLvOverlayCanvas', 'redoLvOverlayCanvas', 'lv-ov-undo-btn', 'lv-ov-redo-btn', 'renderHighlighterPath', '#F472B6', '#4ADE80', 'toggleLvSplitWbMaximize']:
+        if req_g5_app not in _app_txt:
+            g5_issues.append(f"app.html のテキスト直接ペン/横並び黒板に '{req_g5_app}' が欠落しています")
+    for req_g5_lh in ['renderHighlighterPath', '画面エリアの設定', 'マウスモード']:
+        if req_g5_lh not in lh_js:
+            g5_issues.append(f"js/lesson_hub.js に蛍光マーカー単一パス描画またはXPPenエリア/マウスモード案内 '{req_g5_lh}' が欠落しています")
+    if g5_issues:
+        fail("G5: テキスト直接ペンUndo/Redo・3色半透明蛍光マーカー・黒板最大化・XPPenエリア設定FAQ検査 (FIX-021)", "; ".join(g5_issues[:5]))
+    else:
+        ok("G5: テキスト直接ペン『↩️戻る・↪️進む』＆文字が透ける3色蛍光マーカー・黒板最大化・XPPen枠固定/マウスモードFAQ (FIX-021) OK")
+
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
