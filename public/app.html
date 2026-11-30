@@ -71,7 +71,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Klee+One:wght@400;600&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="database/r2_tts_manifest.js"></script>
-<script src="database/jlpt_vocab_all.js"></script>
 <script src="database/expression_multilevel_engine.js"></script>
 <script src="database/keigo_drill_all_data.js"></script>
 <style>
@@ -4983,13 +4982,13 @@ rt {
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
-<script src="database/class_vocab_data.js?v=20261130_1249"></script>
-<script src="database/jlpt_vocab_all.js?v=20261130_1249"></script>
-<script src="database/modern_slang_data.js?v=20261130_1249"></script>
-<script src="js/data.js?v=20261130_1249"></script>
-<script src="auth.js?v=20261130_1249"></script>
-<script src="user_progress.js?v=20261130_1249"></script>
-<script src="js/lesson_hub.js?v=20261130_1249"></script>
+<script src="database/class_vocab_data.js?v=20261130_1258"></script>
+<script src="database/jlpt_vocab_all.js?v=20261130_1258"></script>
+<script src="database/modern_slang_data.js?v=20261130_1258"></script>
+<script src="js/data.js?v=20261130_1258"></script>
+<script src="auth.js?v=20261130_1258"></script>
+<script src="user_progress.js?v=20261130_1258"></script>
+<script src="js/lesson_hub.js?v=20261130_1258"></script>
 
 <script src="database/kanji_practice_sheets_data.js"></script>
 <script src="database/kanji_writing_quiz_data.js"></script>
@@ -7636,8 +7635,8 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       sel.value = activeSid;
     } else if (prev && students.some(s => s.id === prev)) {
       sel.value = prev;
-    } else if (students.some(s => s.id === '0002')) {
-      sel.value = '0002';
+    } else if (students.some(s => s.id === '0022')) {
+      sel.value = '0022';
     }
   }
 
@@ -7721,7 +7720,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       return;
     }
     const sel = document.getElementById('lv-wb-student-select');
-    const studentId = sel ? sel.value : '0002';
+    const studentId = sel ? sel.value : '0022';
     const badge = document.getElementById('lesson-viewer-stage-badge')?.textContent || 'テキスト授業';
     const title = document.getElementById('lesson-viewer-title')?.textContent || '';
     const res = window.LessonHub.saveBoardPagesFromTextbookViewer({

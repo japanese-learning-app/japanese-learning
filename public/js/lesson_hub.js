@@ -260,17 +260,43 @@
     return isRealTeacher();
   }
 
+  const TEST_DEMO_STUDENT_ID = '0022';
+
+  function purgeAccidentalSampleFromRealStudents() {
+    // Ensure Eason (0002) and all real students (except test account 0022) never keep sample demo entries in localStorage
+    const realIds = ['0001', '0002', '0003', '0004', '0005', '0006', '0007', '0008', '0009', '0010', '0011', '0012', '0013', '0014', '0015', '0016', '0017', '0018', '0019', '0020', '0021', '0023', '0024', '0025', '0026', '0027', '0028'];
+    for (const sid of realIds) {
+      try {
+        const revRaw = localStorage.getItem(STORAGE_REVIEWS_PREFIX + sid);
+        if (revRaw && revRaw.indexOf('rev_sample_20261129') >= 0) {
+          const filtered = JSON.parse(revRaw).filter(r => r && r.id !== 'rev_sample_20261129' && !r.isSample);
+          localStorage.setItem(STORAGE_REVIEWS_PREFIX + sid, JSON.stringify(filtered));
+        }
+        const hwRaw = localStorage.getItem(STORAGE_HOMEWORK_PREFIX + sid);
+        if (hwRaw && (hwRaw.indexOf('hw_sample_quiz_1129') >= 0 || hwRaw.indexOf('hw_sample_diary_prompt') >= 0)) {
+          const filteredHw = JSON.parse(hwRaw).filter(h => h && h.id !== 'hw_sample_quiz_1129' && h.id !== 'hw_sample_diary_prompt');
+          localStorage.setItem(STORAGE_HOMEWORK_PREFIX + sid, JSON.stringify(filteredHw));
+        }
+        const dyRaw = localStorage.getItem(STORAGE_DIARIES_PREFIX + sid);
+        if (dyRaw && dyRaw.indexOf('diary_sample_1') >= 0) {
+          const filteredDy = JSON.parse(dyRaw).filter(d => d && d.id !== 'diary_sample_1');
+          localStorage.setItem(STORAGE_DIARIES_PREFIX + sid, JSON.stringify(filteredDy));
+        }
+      } catch (e) {}
+    }
+  }
+
   function getAllSelectableStudents() {
     if (window.AppAuth && typeof window.AppAuth.getStudents === 'function') {
       return window.AppAuth.getStudents().filter(s => s.id !== 'haku' && s.id !== 'admin');
     }
-    return [{ id: '0002', name: 'Eason', lang: 'zh_HK' }];
+    return [{ id: TEST_DEMO_STUDENT_ID, name: '生徒22', lang: 'ja' }];
   }
 
   function getStudentProfile(studentId) {
     const found = getAllSelectableStudents().find(s => s.id === studentId);
     if (found) return found;
-    return { id: studentId || '0002', name: `生徒 ${studentId || ''}`.trim(), lang: 'en' };
+    return { id: studentId || TEST_DEMO_STUDENT_ID, name: `生徒 ${studentId || ''}`.trim(), lang: 'en' };
   }
 
   function getLangLabel(langCode) {
@@ -299,7 +325,7 @@
     if (teacherSelectedStudentId) {
       return teacherSelectedStudentId;
     }
-    return '0002'; // Default preview target for teacher studio / E2E
+    return TEST_DEMO_STUDENT_ID; // 0022 (先生のテスト用アカウント)
   }
 
   // Build per-student archive from their own existing CLASS_VOCAB_DATA / custom cards (never leaks other students!)
@@ -375,8 +401,8 @@
         if (Array.isArray(parsed)) return parsed.filter(r => r && !r.isLegacyArchive);
       } catch (e) {}
     }
-    // Demo sample ONLY for 0002 when not dismissed — NEVER shown on any other student!
-    if (studentId === '0002' && localStorage.getItem('haku_dismiss_sample_0002') !== 'true') {
+    // Demo sample ONLY for 0022 (先生のテスト用アカウント) when not dismissed — NEVER shown on Eason (0002) or any real student!
+    if (studentId === TEST_DEMO_STUDENT_ID && localStorage.getItem('haku_dismiss_sample_0022') !== 'true') {
       return getDefaultSampleReviews();
     }
     return [];
@@ -403,7 +429,7 @@
         if (Array.isArray(parsed)) return parsed;
       } catch (e) {}
     }
-    if (studentId === '0002' && localStorage.getItem('haku_dismiss_sample_0002') !== 'true') {
+    if (studentId === TEST_DEMO_STUDENT_ID && localStorage.getItem('haku_dismiss_sample_0022') !== 'true') {
       return getDefaultSampleHomework();
     }
     return [];
@@ -422,7 +448,7 @@
         if (Array.isArray(parsed)) return parsed;
       } catch (e) {}
     }
-    if (studentId === '0002' && localStorage.getItem('haku_dismiss_sample_0002') !== 'true') {
+    if (studentId === TEST_DEMO_STUDENT_ID && localStorage.getItem('haku_dismiss_sample_0022') !== 'true') {
       return getDefaultSampleDiaries();
     }
     return [];
@@ -1970,6 +1996,7 @@
   // =========================================================================
   window.LessonHub = {
     init() {
+      purgeAccidentalSampleFromRealStudents();
       const u = getActiveUser();
       if (u && u.id && u.id !== 'haku' && u.id !== 'admin') {
         teacherSelectedStudentId = u.id;
@@ -2113,7 +2140,7 @@
     },
 
     dismissSampleData() {
-      localStorage.setItem('haku_dismiss_sample_0002', 'true');
+      localStorage.setItem('haku_dismiss_sample_0022', 'true');
       selectedReviewId = null;
       renderAllHubViews();
       showHubToast('🗑️ 見本サンプルデータを削除しました');

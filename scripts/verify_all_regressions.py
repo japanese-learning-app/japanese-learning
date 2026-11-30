@@ -280,7 +280,7 @@ def main():
     elif 'function getJlptVocabDb()' not in app_js:
         fail("B8: js/app.js の getJlptVocabDb() フォールバック", "getJlptVocabDb() が見つかりません")
     else:
-        m_json = re.search(r'const JLPT_VOCAB\s*=\s*(\{[\s\S]*\});', jlpt_vocab_txt)
+        m_json = re.search(r'(?:const|var)\s+JLPT_VOCAB\s*=\s*(\{[\s\S]*\});', jlpt_vocab_txt)
         if not m_json:
             fail("B8: database/jlpt_vocab_all.js JSON構造", "const JLPT_VOCAB = {...}; のパースに失敗")
         else:
@@ -538,7 +538,7 @@ print('C6_RESULT:' + JSON.stringify(bad));
     if os.path.exists(CHROME_BIN):
         e2e_hook_index = r"""
 <script>
-window.__e2eErrors = [];
+window.__e2eErrors = window.__e2eErrors || [];
 window.addEventListener('error', function(e) { window.__e2eErrors.push(String(e.message || e)); });
 window.addEventListener('unhandledrejection', function(e) { window.__e2eErrors.push('Promise: ' + String(e.reason)); });
 window.addEventListener('load', function() {
@@ -596,7 +596,7 @@ window.addEventListener('load', function() {
 """
         e2e_hook_jlpt_fc = r"""
 <script>
-window.__e2eErrors = [];
+window.__e2eErrors = window.__e2eErrors || [];
 window.addEventListener('error', function(e) { window.__e2eErrors.push(String(e.message || e)); });
 window.addEventListener('load', function() {
   setTimeout(function() {
@@ -625,7 +625,7 @@ window.addEventListener('load', function() {
 """
         e2e_hook_portal = r"""
 <script>
-window.__e2eErrors = [];
+window.__e2eErrors = window.__e2eErrors || [];
 window.addEventListener('error', function(e) { window.__e2eErrors.push(String(e.message || e)); });
 window.addEventListener('load', function() {
   setTimeout(function() {
@@ -656,7 +656,7 @@ window.addEventListener('load', function() {
 """
         e2e_hook_mypage = r"""
 <script>
-window.__e2eErrors = [];
+window.__e2eErrors = window.__e2eErrors || [];
 window.addEventListener('error', function(e) { window.__e2eErrors.push(String(e.message || e)); });
 window.addEventListener('load', function() {
   setTimeout(function() {
@@ -674,20 +674,24 @@ window.addEventListener('load', function() {
         window.LessonHub.setSidebarViewMode('calendar');
         out.details.calendarRendered = !!(document.getElementById('lh-review-calendar') && document.querySelector('#lh-review-calendar .lh-cal-cell.has-lesson'));
         window.LessonHub.setSidebarViewMode('list');
-        // Test duplicate-free hybrid Mylist add (call twice!)
+        // Test duplicate-free hybrid Mylist add on test account 0022 (call twice!)
         window.LessonHub.addSingleVocabToMylist(0);
         window.LessonHub.addSingleVocabToMylist(0);
-        var prog = JSON.parse(localStorage.getItem('jlpt_progress_0002') || '{}');
+        var prog = JSON.parse(localStorage.getItem('jlpt_progress_0022') || '{}');
         var matches = (prog.savedVocab || []).filter(function(v) { return v && v.word === '髪がボサボサ'; });
         out.details.dedupCount = matches.length;
-        var fmap = JSON.parse(localStorage.getItem('haku_mylist_card_map_0002') || '{}');
+        var fmap = JSON.parse(localStorage.getItem('haku_mylist_card_map_0022') || '{}');
         out.details.mappedToClassFolder = Object.values(fmap).indexOf('folder_class_words') >= 0;
         // Test Homework tab & Teacher Pen-Tablet Whiteboard studio
         window.switchMypageTab('homework');
         out.details.homeworkRendered = document.getElementById('sec-homework').textContent.indexOf('復習ミニクイズ') >= 0;
         window.LessonHub.toggleTeacherPreview();
         out.details.whiteboardCanvasReady = !!(document.getElementById('teacher-wb-canvas') && document.getElementById('ts-textbook-select'));
-        // Test strict per-student isolation (FIX-014): switching to Connor (0001) & Midori (0012) NEVER leaks 0002's sample words!
+        // Test strict per-student isolation (FIX-014 + FIX-018): Eason (0002), Connor (0001) & Midori (0012) NEVER show 0022's sample words!
+        window.LessonHub.changeTeacherTargetStudent('0002');
+        var easonTxt = document.getElementById('sec-review').textContent;
+        var easonHwTxt = document.getElementById('sec-homework').textContent;
+        out.details.easonIsolated = (easonTxt.indexOf('髪がボサボサ') === -1 && easonTxt.indexOf('割り勘') === -1 && easonHwTxt.indexOf('11/29 授業の3分復習ミニクイズ') === -1 && easonTxt.indexOf('Eason') >= 0);
         window.LessonHub.changeTeacherTargetStudent('0001');
         var connorTxt = document.getElementById('sec-review').textContent;
         out.details.connorIsolated = (connorTxt.indexOf('髪がボサボサ') === -1 && connorTxt.indexOf('Connor') >= 0);
@@ -732,7 +736,7 @@ localStorage.setItem('haku_mylist_0020', JSON.stringify(__colinMl));
 """
         e2e_colin_probe = r"""
 <script>
-window.__e2eErrors = [];
+window.__e2eErrors = window.__e2eErrors || [];
 window.addEventListener('error', function(e) { window.__e2eErrors.push(String(e.message || e)); });
 window.addEventListener('load', function() {
   setTimeout(function() {
@@ -777,7 +781,7 @@ window.addEventListener('load', function() {
 """
         e2e_teacher_sync_probe = r"""
 <script>
-window.__e2eErrors = [];
+window.__e2eErrors = window.__e2eErrors || [];
 window.addEventListener('error', function(e) { window.__e2eErrors.push(String(e.message || e)); });
 window.addEventListener('load', function() {
   setTimeout(async function() {
@@ -837,6 +841,7 @@ window.addEventListener('load', function() {
 });
 </script>
 """
+        e2e_early_head_err_guard = '<script>window.__e2eErrors = window.__e2eErrors || []; window.addEventListener("error", function(e) { window.__e2eErrors.push(String(e.message || e)); });</script>'
         class E2EHandler(http.server.SimpleHTTPRequestHandler):
             def __init__(self, *args, **kwargs):
                 super().__init__(*args, directory=REPO_ROOT, **kwargs)
@@ -849,6 +854,7 @@ window.addEventListener('load', function() {
                     if os.path.exists(fp):
                         with open(fp, 'r', encoding='utf-8', errors='ignore') as f:
                             body = f.read()
+                        body = body.replace('<head>', '<head>\n' + e2e_early_head_err_guard, 1)
                         body = body.replace('</body>', e2e_teacher_sync_probe + '\n</body>')
                         data = body.encode('utf-8')
                         self.send_response(200)
@@ -863,7 +869,7 @@ window.addEventListener('load', function() {
                     if os.path.exists(fp):
                         with open(fp, 'r', encoding='utf-8', errors='ignore') as f:
                             body = f.read()
-                        body = body.replace('<head>', '<head>\n' + e2e_colin_seed, 1)
+                        body = body.replace('<head>', '<head>\n' + e2e_early_head_err_guard + '\n' + e2e_colin_seed, 1)
                         body = body.replace('</body>', e2e_colin_probe + '\n</body>')
                         data = body.encode('utf-8')
                         self.send_response(200)
@@ -886,6 +892,7 @@ window.addEventListener('load', function() {
                             hook = e2e_hook_mypage
                         else:
                             hook = e2e_hook_portal
+                        body = body.replace('<head>', '<head>\n' + e2e_early_head_err_guard, 1)
                         body = body.replace('</body>', hook + '\n</body>')
                         data = body.encode('utf-8')
                         self.send_response(200)
@@ -983,7 +990,7 @@ window.addEventListener('load', function() {
                         not mp_d.get('boardRendered') or not mp_d.get('calendarRendered') or
                         mp_d.get('dedupCount') != 1 or not mp_d.get('mappedToClassFolder') or
                         not mp_d.get('homeworkRendered') or not mp_d.get('whiteboardCanvasReady') or
-                        not mp_d.get('connorIsolated') or not mp_d.get('midoriOwnWords')):
+                        not mp_d.get('easonIsolated') or not mp_d.get('connorIsolated') or not mp_d.get('midoriOwnWords')):
                     fail("F4: 実Chromeブラウザ起動・描画テスト (mypage.html)", f"errs={mp_errs}, details={mp_d}")
                 else:
                     ok("F4: 実Google Chrome E2E (mypage.html): 生徒別データ完全分離 / カレンダー切替 / タブ切替式復習 / 宿題 / テキスト横並び黒板 / 重複ゼロ登録 すべてOK")
@@ -1084,6 +1091,27 @@ window.addEventListener('load', function() {
     #     scripts/protected_fixes_registry.json に FIX-0XX 追記 ＆
     #     min_regression_checks / min_protected_fixes を +1 引き上げること！
     # -----------------------------------------------------------------
+    g2_issues = []
+    for h_rel in html_files:
+        hp = os.path.join(REPO_ROOT, h_rel)
+        with open(hp, 'r', encoding='utf-8', errors='ignore') as _hf:
+            _ht = _hf.read()
+        _srcs = [s.split('?', 1)[0] for s in re.findall(r'<script[^>]+src=[\"\']([^\"\']+)[\"\']', _ht, re.I)]
+        _seen_s = set()
+        for _s in _srcs:
+            if _s in _seen_s:
+                g2_issues.append(f"{h_rel} で外部スクリプト '{_s}' が二重読み込みされています (SyntaxError原因)")
+            _seen_s.add(_s)
+    with open(os.path.join(REPO_ROOT, 'database/jlpt_vocab_all.js'), 'r', encoding='utf-8') as _jf:
+        _jhead = _jf.read(220)
+    if 'const JLPT_VOCAB' in _jhead:
+        g2_issues.append("database/jlpt_vocab_all.js に const JLPT_VOCAB が残存（重複宣言エラー防止のため var JLPT_VOCAB 必須）")
+    if "TEST_DEMO_STUDENT_ID = '0022'" not in lh_js or "studentId === '0002'" in lh_js:
+        g2_issues.append("js/lesson_hub.js で見本サンプル対象が 0022(テスト用) に移行されていないか、0002(Eason) に残存しています")
+    if g2_issues:
+        fail("G2: 外部スクリプト二重読込＆JLPT_VOCAB重複宣言防止 ＆ 見本データ0022専用化検査 (FIX-018)", "; ".join(g2_issues[:5]))
+    else:
+        ok("G2: 全HTML外部スクリプト二重読込0件・JLPT_VOCAB重複宣言防止・見本データ0022(テスト用)移行＆Eason(0002)完全消去 (FIX-018) OK")
 
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)

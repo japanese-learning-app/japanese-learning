@@ -1,7 +1,7 @@
 {
   "version": "2026-11-30",
-  "min_protected_fixes": 17,
-  "min_regression_checks": 30,
+  "min_protected_fixes": 18,
+  "min_regression_checks": 31,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -106,6 +106,12 @@
       "category": "先生ログイン常時維持（2階建てセッション）・全画面共通『授業中の生徒』1クリック切替・ホーム⇄フラッシュカード完全ログイン同期",
       "requirement": "①一度先生(haku/admin)でログインしたら明示ログアウトするまで先生権限(haku_teacher_session)を常時維持し、生徒選択や生徒IDログインでも先生がログアウトされないこと。②全画面最上部の先生専用バー(#global-teacher-session-bar)から1クリック(パスコード不要)で授業対象の生徒(0001〜0028)を切り替えると、ホーム・テキスト翻訳言語・マイリスト・フラッシュカード・板書保存先が一斉に切り替わり、『👁️生徒目線で見る ⇄ 🌸先生画面に戻る』も1クリックで行き来できること（一般生徒・ゲストには先生バー非表示）。③ホーム画面(app.html)・フラッシュカード(index.html)・マイページ(mypage.html)のどれでログイン/切替/戻る操作をしてもBroadcastChannel+storage+pageshow+visibilitychangeにより0.1秒で全画面のログイン状態が完全一致すること",
       "automated_check": "verify_all_regressions.py:C7 + F5 + G1 Chrome E2E Teacher Persistent Session & Cross-Page Auth Sync Test"
+    },
+    {
+      "id": "FIX-018",
+      "category": "全HTMLスクリプト二重読込＆JLPT_VOCAB重複宣言SyntaxError永久防止・見本データの0022(テスト用)移行＆実生徒(0002 Eason等)完全クリーン維持",
+      "requirement": "①全HTMLファイルで同一外部スクリプト(<script src=...>)の二重読込を0件に保ち、database/jlpt_vocab_all.js を var 宣言にして Identifier 'JLPT_VOCAB' has already been declared エラーを永久防止し、Chrome E2Eの<head>直下エラー捕捉で初期構文エラーも確実に検知すること。②授業復習・宿題・日記の見本サンプルデータは先生のテスト用アカウント(0022)専用とし、Eason(0002)を含む全実在生徒(0001〜0021, 0023〜0028)には一切表示・残存させないこと",
+      "automated_check": "verify_all_regressions.py:F4 + G2 (<head> SyntaxError capture + duplicate script scan + 0002 Eason clean & 0022 sample check)"
     }
   ]
 }
