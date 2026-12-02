@@ -1472,6 +1472,68 @@ window.addEventListener('load', function() {
         ok("G12: 毎日書き取りテスト第2次独立精査(意味・自然さ・実在諺・英訳一致・レベル適合)不良例文の再発0件 (FIX-028) OK")
 
     # -----------------------------------------------------------------
+    # [G13] 全フラッシュカード（アプリ本体・授業語彙・JLPT N5〜N1・五十音単語帳・漢字）ふりがな完全精査＆レベル別例文適合検証 (FIX-029)
+    # -----------------------------------------------------------------
+    g13_issues = []
+    _g13_bad_ruby_tokens = [
+        ('js/data.js', [
+            '1<ruby>1月<rt>いちがつ</rt></ruby>', '1<ruby>2月<rt>にがつ</rt></ruby>', '1<ruby>5分<rt>ごふん</rt></ruby>',
+            'お<ruby>腹<rt>はら</rt></ruby>', '<ruby>急<rt>いそ</rt></ruby>に', '<ruby>曇<rt>くも</rt></ruby>り<ruby>空<rt>あ</rt></ruby>',
+            'スキー<ruby>場<rt>ば</rt></ruby>', '<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>お</rt></ruby>り',
+            'あっという<ruby>間<rt>あいだ</rt></ruby>', '<ruby>雪<rt>ゆき</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>れる',
+        ]),
+        ('database/class_vocab_data.js', [
+            '<ruby>百<rt>ひゃく</rt></ruby><ruby>均<rt>ひとし</rt></ruby>', '<ruby>税<rt>ぜい</rt></ruby><ruby>抜<rt>ばつ</rt></ruby>',
+            '<ruby>内<rt>うち</rt></ruby><ruby>見<rt>み</rt></ruby>', '<ruby>犬<rt>いぬ</rt></ruby><ruby>種<rt>しゅ</rt></ruby>',
+            '<ruby>美<rt>お</rt></ruby><ruby>味<rt>あじ</rt></ruby>しい', '<ruby>作<rt>つく</rt></ruby><ruby>成<rt>な</rt></ruby>',
+            '<ruby>雑<rt>ざつ</rt></ruby><ruby>草<rt>くさ</rt></ruby>', 'ご<ruby>飯<rt>めし</rt></ruby>',
+            '<ruby>淹<rt>淹</rt></ruby>', '<ruby>にわか雨<rt>にわかあめ</rt></ruby>が<ruby>降<rt>お</rt></ruby>り',
+        ]),
+        ('database/jlpt_n5_vocab_full_data.js', [
+            '<ruby>大勢<rt>たいせい</rt></ruby>', '<ruby>出口<rt>いでぐち</rt></ruby>', '<ruby>鶏肉<rt>けいにく</rt></ruby>',
+            '<ruby>一昨年<rt>いっさくねん</rt></ruby>', '<ruby>雪<rt>ゆき</rt></ruby>が<ruby>降<rt>お</rt></ruby>り',
+            '"reading": "おじいさん",\n    "ruby": "<ruby>伯父',
+        ]),
+        ('database/jlpt_n3_vocab_full_data.js', [
+            '<ruby>賛成<rt>さんせい</rt></ruby>するか<ruby>否<rt>いや</rt></ruby>か', '<ruby>生<rt>せい</rt></ruby>のウニ',
+            '<ruby>背<rt>せい</rt></ruby>が<ruby>伸<rt>の</rt></ruby>びて', '<ruby>生徒会長<rt>せいとかいちょう</rt></ruby>が<ruby>行<rt>い</rt></ruby>った',
+        ]),
+        ('database/jlpt_n2_vocab_full_data.js', [
+            '<ruby>漏洩<rt>ろうせつ</rt></ruby>', '<ruby>完治<rt>かんじ</rt></ruby>', '<ruby>大文字<rt>だいもんじ</rt></ruby>',
+            '<ruby>高名<rt>こうみょう</rt></ruby>', '<ruby>七五三<rt>ななごさん</rt></ruby>', '<ruby>何<rt>なに</rt></ruby><ruby>世紀<rt>せいき</rt></ruby>',
+        ]),
+        ('database/jlpt_n1_vocab_full_data.js', [
+            '<ruby>保<rt>ほ</rt></ruby><ruby>湿<rt>しめ</rt></ruby>', '<ruby>言<rt>げん</rt></ruby><ruby>葉<rt>は</rt></ruby>',
+            '<ruby>微<rt>び</rt></ruby><ruby>笑<rt>え</rt></ruby>', '<ruby>所<rt>ところ</rt></ruby><ruby>謂<rt>いい</rt></ruby>',
+            '<ruby>何<rt>なに</rt></ruby>であれ', '<ruby>目<rt>め</rt></ruby><ruby>蓋<rt>ふた</rt></ruby>',
+        ]),
+        ('database/kanji_daily_quiz_dataset.js', [
+            '<ruby>未<rt>ひつじ</rt></ruby>', '<ruby>明<rt>あきら</rt></ruby><ruby>日大<rt>にちだい</rt></ruby>',
+            '<ruby>洗濯<rt>せんたく</rt></ruby><ruby>物<rt>ぶつ</rt></ruby>', '<ruby>何<rt>なに</rt></ruby>という',
+            '台風が関{トウ}地方に上陸した', '彼は彼女に愛を告白した', 'お礼には及びません',
+        ]),
+        ('database/jlpt_vocab_all.js', [
+            'さっさと死ね', '電池が切れた', '発言を許していただけるなら', '言うは易く行うは難し', '新人をいじめるな',
+        ]),
+        ('database/dict_examples_map.js', [
+            '粘り強く<ruby>会<rt>あ</rt></ruby>う', 'とても<ruby>青<rt>あお</rt></ruby>く<ruby>感<rt>かん</rt></ruby>じ',
+        ]),
+    ]
+    for _rel13, _toks13 in _g13_bad_ruby_tokens:
+        with open(os.path.join(REPO_ROOT, _rel13), 'r', encoding='utf-8') as _f13:
+            _t13 = _f13.read()
+        for _bt in _toks13:
+            if _bt in _t13:
+                g13_issues.append(f"{_rel13} に修正済みふりがな/不良例文が再発: {_bt}")
+    with open(os.path.join(REPO_ROOT, 'jlpt_vocab.html'), 'r', encoding='utf-8') as _jv13:
+        if 'escRubyHtml' not in _jv13.read():
+            g13_issues.append("jlpt_vocab.html に <ruby> 安全レンダリング関数 escRubyHtml が欠落しています")
+    if g13_issues:
+        fail("G13: 全フラッシュカード(アプリ本体/JLPT/漢字)ふりがな完全精査＆レベル別例文適合検査 (FIX-029)", "; ".join(g13_issues[:5]))
+    else:
+        ok("G13: 全フラッシュカード(アプリ本体/授業語彙/JLPT N5-N1/五十音単語帳/漢字)のふりがな誤り0件・レベル別例文適合・jlpt_vocabルビ対応 (FIX-029) OK")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

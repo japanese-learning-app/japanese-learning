@@ -1,7 +1,7 @@
 {
-  "version": "2026-11-30",
-  "min_protected_fixes": 28,
-  "min_regression_checks": 41,
+  "version": "2026-12-03",
+  "min_protected_fixes": 29,
+  "min_regression_checks": 42,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -172,6 +172,12 @@
       "category": "毎日書き取りテスト全3,955問の第2次独立精査（例文の意味・自然さ・実在する諺・英訳一致・レベル適合・教室での適切さ）",
       "requirement": "第1次修正後に残っていた不自然・意味不明な例文（実在しない諺『小さな親切大きな成果』、文脈不明の短文『好奇心は身を誤る』、熟字訓の不自然な分割『白{ガ}』、古語『貸し間』、暴力・政治・罵倒表現など）を第2次精査で1,110件修正。過去の不良例文が再発せず、構造・ふりがな整合が100%維持されていること",
       "automated_check": "verify_all_regressions.py:G12"
+    },
+    {
+      "id": "FIX-029",
+      "category": "全フラッシュカード（アプリ本体・授業語彙・JLPT N5〜N1・五十音単語帳・漢字）のふりがな全件精査＆レベル別例文全面見直し",
+      "requirement": "①アプリ本体(js/data.js)・授業語彙(class_vocab_data.js)・JLPT N5〜N1(jlpt_n*_vocab_full_data.js)・五十音単語帳(jlpt_vocab_all.js)・毎日漢字(kanji_daily_quiz_dataset.js)・辞書例文(dict_examples_map.js)の全50,731例文をJanome+68,000語辞書で全件精査し、文脈依存の読み誤り(何なに/なん・音訓混同・連濁・促音・数字分割・見出し語ルビズレ計360件+)を完全修正して裸漢字・誤ルビ0件を維持すること。②初級(N5/N4)に難解な語彙・敬語・上級文法が混在していた例文(js/data.js 376件・JLPT N5/N4/N3 360件・漢字プリセット/毎日漢字N5-N4 26件・jlpt_vocab_all未収録/不適切913件+テンプレート除去)をすべてレベル適合の自然な例文＋完全ルビへ刷新し、jlpt_vocab.htmlで安全にルビ表示すること",
+      "automated_check": "verify_all_regressions.py:G13"
     }
   ]
 }

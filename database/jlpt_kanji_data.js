@@ -5353,8 +5353,8 @@ window.JLPT_KANJI_DATA = {
         "level": "N4",
         "day": 25,
         "qIndex": 4,
-        "word": "赤字",
-        "reading": "あかじ"
+        "word": "漢字",
+        "reading": "かんじ"
       }
     },
     {

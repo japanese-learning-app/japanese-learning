@@ -249,13 +249,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "name"
     },
     "example": {
-      "ja": "A: お<ruby>名前<rt>なまえ</rt></ruby>は<ruby>何<rt>なん</rt></ruby>とおっしゃいますか？<br/>B: <ruby>田中<rt>たなか</rt></ruby><ruby>健太<rt>けんた</rt></ruby>と<ruby>申<rt>もう</rt></ruby>します。",
-      "en": "A: May I have your name, please?\nB: My name is Kenta Tanaka.",
-      "zh_TW": "A: 請問您的名字是？<br/>B: 我叫田中健太。",
-      "zh_CN": "A: 请问您的名字是？<br/>B: 我叫田中健太。",
-      "ko": "A: 성함이 어떻게 되시나요?\nB: 다나카 켄타라고 합니다.",
-      "zh_HK": "A: 請問點樣稱呼？<br/>B: 我叫田中健太。",
-      "fr": "A: Comment vous appelez-vous ?\nB: Je m'appelle Kenta Tanaka."
+      "ja": "A: お<ruby>名前<rt>なまえ</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか？ B: <ruby>田中<rt>たなか</rt></ruby>です。",
+      "en": "A: What is your name? B: I'm Tanaka.",
+      "zh_TW": "A: 請問您叫什麼名字？ B: 我姓田中。",
+      "zh_CN": "A: 请问您叫什么名字？ B: 我叫田中。",
+      "ko": "A: 성함이 어떻게 되세요? B: 다나카입니다.",
+      "zh_HK": "A: 請問你叫咩名呀？ B: 我姓田中。",
+      "fr": "A : Comment vous appelez-vous ? B : Je m'appelle Tanaka."
     },
     "related": "授業で先生と生徒がよく使う必須表現です。",
     "romaji": "namae"
@@ -423,13 +423,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "vocabulary / word"
     },
     "example": {
-      "ja": "A: <ruby>毎日<rt>まいにち</rt></ruby><ruby>新<rt>あたら</rt></ruby>しい<ruby>単語<rt>たんご</rt></ruby>を10<ruby>個<rt>こ</rt></ruby><ruby>覚<rt>おぼ</rt></ruby>えています。<br/>B: すばらしいですね！<ruby>私<rt>わたし</rt></ruby>も<ruby>頑張<rt>がんば</rt></ruby>ります。",
-      "en": "A: I memorize 10 new vocabulary words every day.\nB: That is wonderful! I'll do my best too.",
-      "zh_TW": "A: 我每天背10個新單字。<br/>B: 太厲害了！我也要加油。",
-      "zh_CN": "A: 我每天背10个新单词。<br/>B: 太厉害了！我也要加油。",
-      "ko": "A: 매일 새로운 단어를 10개씩 외우고 있어요.\nB: 대단하시네요! 저도 열심히 하겠습니다.",
-      "zh_HK": "A: 我每日背10個新單字。<br/>B: 好犀利呀！我都要加油。",
-      "fr": "A: J'apprends 10 nouveaux mots de vocabulaire chaque jour.\nB: C'est formidable ! Je vais faire de mon mieux aussi."
+      "ja": "A: <ruby>毎日<rt>まいにち</rt></ruby>、<ruby>新<rt>あたら</rt></ruby>しい<ruby>単語<rt>たんご</rt></ruby>を<ruby>勉強<rt>べんきょう</rt></ruby>します。 B: いいですね。<ruby>私<rt>わたし</rt></ruby>も<ruby>勉強<rt>べんきょう</rt></ruby>します。",
+      "en": "A: I study new vocabulary every day. B: That's great! I'll study too.",
+      "zh_TW": "A: 我每天都學習新單字。 B: 真不錯！我也來學。",
+      "zh_CN": "A: 我每天都学习新单词。 B: 真不错！我也一起学。",
+      "ko": "A: 매일 새로운 단어를 공부해요. B: 좋네요. 저도 공부할게요.",
+      "zh_HK": "A: 我每日都會學新單字。 B: 好呀！我都一齊學。",
+      "fr": "A : J'étudie de nouveaux mots tous les jours. B : C'est super ! Je vais étudier moi aussi."
     },
     "related": "授業で先生と生徒がよく使う必須表現です。",
     "romaji": "tango"
@@ -452,13 +452,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "sentence / text"
     },
     "example": {
-      "ja": "A: この<ruby>文<rt>ぶん</rt></ruby>の<ruby>意味<rt>いみ</rt></ruby>がわかりますか？<br/>B: はい、とてもわかりやすい<ruby>文<rt>ぶん</rt></ruby>ですね。",
-      "en": "A: Do you understand the meaning of this sentence?\nB: Yes, it is a very easy-to-understand sentence.",
-      "zh_TW": "A: 你懂這個句子的意思嗎？<br/>B: 懂，這是一個很容易理解的句子。",
-      "zh_CN": "A: 你懂这个句子的意思吗？<br/>B: 懂，这是一个很容易理解的句子。",
-      "ko": "A: 이 문장의 의미를 아시겠어요?\nB: 네, 아주 이해하기 쉬운 문장이네요.",
-      "zh_HK": "A: 你明唔明呢句句子的意思？<br/>B: 明，呢句好易明。",
-      "fr": "A: Comprenez-vous le sens de cette phrase ?\nB: Oui, c'est une phrase très facile à comprendre."
+      "ja": "A: この<ruby>文<rt>ぶん</rt></ruby>の<ruby>意味<rt>いみ</rt></ruby>がわかりますか？ B: はい、わかります。とてもやさしい<ruby>文<rt>ぶん</rt></ruby>ですね。",
+      "en": "A: Do you understand the meaning of this sentence? B: Yes, I do. It's a very easy sentence.",
+      "zh_TW": "A: 你懂這個句子的意思嗎？ B: 懂，這是一個很簡單的句子。",
+      "zh_CN": "A: 你懂这个句子的意思吗？ B: 懂，这是一个很简单的句子。",
+      "ko": "A: 이 문장의 뜻을 아시겠어요? B: 네, 알겠어요. 아주 쉬운 문장이네요.",
+      "zh_HK": "A: 你明唔明呢句句子嘅意思呀？ B: 明呀，呢句好簡單啫。",
+      "fr": "A : Comprenez-vous le sens de cette phrase ? B : Oui, je comprends. C'est une phrase très facile."
     },
     "related": "授業で先生と生徒がよく使う必須表現です。",
     "romaji": "bunshou / bun"
@@ -481,13 +481,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "pronunciation"
     },
     "example": {
-      "ja": "A: <ruby>田中<rt>たなか</rt></ruby>さんは<ruby>発音<rt>はつおん</rt></ruby>がとても<ruby>綺麗<rt>きれい</rt></ruby>ですね。<br/>B: ありがとうございます。<ruby>毎日<rt>まいにち</rt></ruby><ruby>練習<rt>れんしゅう</rt></ruby>しています。",
-      "en": "A: Your pronunciation is very clean, Tanaka-san.\nB: Thank you. I practice every day.",
-      "zh_TW": "A: 田中先生的發音非常標準漂亮呢。<br/>B: 謝謝，我每天都有練習。",
-      "zh_CN": "A: 田中先生的发音非常标准好听呢。<br/>B: 谢谢，我每天都有练习。",
-      "ko": "A: 다나카 씨는 발음이 아주 좋으시네요.\nB: 감사합니다. 매일 연습하고 있어요.",
-      "zh_HK": "A: 田中先生嘅發音好標準好聽呀。<br/>B: 多謝，我每日都有練習。",
-      "fr": "A: Votre prononciation est très belle, Tanaka-san.\nB: Merci. Je m'entraîne tous les jours."
+      "ja": "A: <ruby>田中<rt>たなか</rt></ruby>さんの<ruby>発音<rt>はつおん</rt></ruby>はとてもきれいですね。 B: ありがとうございます。<ruby>毎日<rt>まいにち</rt></ruby><ruby>練習<rt>れんしゅう</rt></ruby>します。",
+      "en": "A: Tanaka, your pronunciation is very clear and nice. B: Thank you. I practice every day.",
+      "zh_TW": "A: 田中先生，您的發音非常標準呢。 B: 謝謝您，我每天都練習。",
+      "zh_CN": "A: 田中，你的发音非常标准呢。 B: 谢谢，我每天都练习。",
+      "ko": "A: 다나카 씨는 발음이 아주 좋네요. B: 감사합니다. 매일 연습해요.",
+      "zh_HK": "A: 田中，你嘅發音好準好靚呀！ B: 多謝晒，我每日都有練習㗎。",
+      "fr": "A : Tanaka, votre prononciation est très belle. B : Merci beaucoup. Je m'entraîne tous les jours."
     },
     "related": "授業で先生と生徒がよく使う必須表現です。",
     "romaji": "hatsuon"
@@ -539,13 +539,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "conversation"
     },
     "example": {
-      "ja": "A: <ruby>日本語<rt>にほんご</rt></ruby>で<ruby>日常会話<rt>にちじょうかいわ</rt></ruby>ができるようになりたいです。<br/>B: <ruby>毎日<rt>まいにち</rt></ruby><ruby>話<rt>はな</rt></ruby>せば、すぐに<ruby>上手<rt>じょうず</rt></ruby>になりますよ。",
-      "en": "A: I want to be able to have daily conversations in Japanese.\nB: If you speak every day, you'll improve quickly.",
-      "zh_TW": "A: 我想學會用日文進行日常對話。<br/>B: 只要每天說，很快就會進步喔。",
-      "zh_CN": "A: 我想学会用日文进行日常会话。<br/>B: 只要每天说，很快就会进步哦。",
-      "ko": "A: 일본어로 일상 대화를 할 수 있게 되고 싶어요.\nB: 매일 이야기하면 금방 늘 거예요.",
-      "zh_HK": "A: 我想學識用日文講日常對話。<br/>B: 只要每日講，好快就會進步㗎喇。",
-      "fr": "A: Je veux être capable de tenir une conversation quotidienne en japonais.\nB: Si vous parlez tous les jours, vous progresserez rapidement."
+      "ja": "A: <ruby>日本語<rt>にほんご</rt></ruby>の<ruby>会話<rt>かいわ</rt></ruby>は<ruby>楽<rt>たの</rt></ruby>しいですか？ B: はい、とても<ruby>楽<rt>たの</rt></ruby>しいです。",
+      "en": "A: Is Japanese conversation fun? B: Yes, it's very fun.",
+      "zh_TW": "A: 日語會話有趣嗎？ B: 是的，非常有趣。",
+      "zh_CN": "A: 日语会话有趣吗？ B: 是的，非常有趣。",
+      "ko": "A: 일본어 회화는 재미있어요? B: 네, 아주 재미있어요.",
+      "zh_HK": "A: 日文會話好唔好玩呀？ B: 好玩呀，非常有趣。",
+      "fr": "A : La conversation en japonais est-elle amusante ? B : Oui, c'est très amusant."
     },
     "related": "授業で先生と生徒がよく使う必須表現です。",
     "romaji": "kaiwa"
@@ -568,13 +568,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "for example"
     },
     "example": {
-      "ja": "A: <ruby>好<rt>す</rt></ruby>きな<ruby>日本料理<rt>にほんりょうり</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか？<br/>B: <ruby>例<rt>たと</rt></ruby>えば、<ruby>寿司<rt>すし</rt></ruby>や<ruby>天<rt>てん</rt></ruby>ぷらが<ruby>大好<rt>だいす</rt></ruby>きです。",
-      "en": "A: What Japanese food do you like?\nB: For example, I love sushi and tempura.",
-      "zh_TW": "A: 你喜歡什麼日本料理？<br/>B: 例如壽司和天婦羅，我都非常喜歡。",
-      "zh_CN": "A: 你喜欢什么日本料理？<br/>B: 比如寿司和天妇罗，我都非常喜欢。",
-      "ko": "A: 좋아하는 일본 음식은 무엇인가요?\nB: 예를 들면 초밥이나 튀김을 정말 좋아해요.",
-      "zh_HK": "A: 你鍾意食咩日本嘢？<br/>B: 例如壽司同天婦羅，我都好鍾意。",
-      "fr": "A: Quel plat japonais aimez-vous ?\nB: Par exemple, j'adore les sushis et les tempuras."
+      "ja": "A: <ruby>好<rt>す</rt></ruby>きな<ruby>日本料理<rt>にほんりょうり</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか？ B: <ruby>例<rt>たと</rt></ruby>えば、すしとラーメンが<ruby>好<rt>す</rt></ruby>きです。",
+      "en": "A: What Japanese food do you like? B: For example, I like sushi and ramen.",
+      "zh_TW": "A: 你喜歡什麼日本料理？ B: 例如，我喜歡壽司和拉麵。",
+      "zh_CN": "A: 你喜欢什么日本料理？ B: 例如，我喜欢寿司和拉面。",
+      "ko": "A: 좋아하는 일본 요리가 뭐예요? B: 예를 들면 초밥하고 라멘을 좋아해요.",
+      "zh_HK": "A: 你鍾意食咩日本菜呀？ B: 例如我好鍾意食壽司同拉麵。",
+      "fr": "A : Quels plats japonais aimez-vous ? B : Par exemple, j'aime les sushis et les ramen."
     },
     "related": "授業で先生と生徒がよく使う必須表現です。",
     "romaji": "tatoeba"
@@ -597,13 +597,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "lesson / class"
     },
     "example": {
-      "ja": "A: <ruby>日本語<rt>にほんご</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>は<ruby>何時<rt>なんじ</rt></ruby>からですか？<br/>B: <ruby>午前<rt>ごぜん</rt></ruby><ruby>9時<rt>くじ</rt></ruby>からです。<ruby>遅<rt>おく</rt></ruby>れないようにしましょう。",
-      "en": "A: What time does the Japanese class start?\nB: It starts at 9:00 AM. Let's make sure not to be late.",
-      "zh_TW": "A: 日文課幾點開始？<br/>B: 早上9點開始，不要遲到喔。",
-      "zh_CN": "A: 日文课几点开始？<br/>B: 早上9点开始，不要迟到哦。",
-      "ko": "A: 일본어 수업은 몇 시부터인가요?\nB: 오전 9시부터예요. 늦지 않도록 해요.",
-      "zh_HK": "A: 日文堂幾點開始？<br/>B: 早上9點開始，千祈唔好遲到呀。",
-      "fr": "A: À quelle heure commence le cours de japonais ?\nB: Il commence à 9h00. Ne soyons pas en retard."
+      "ja": "A: <ruby>日本語<rt>にほんご</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>は<ruby>何時<rt>なんじ</rt></ruby>からですか？ B: <ruby>午前<rt>ごぜん</rt></ruby><ruby>九時<rt>くじ</rt></ruby>からです。",
+      "en": "A: What time does the Japanese class start? B: It starts at 9:00 a.m.",
+      "zh_TW": "A: 日語課是幾點開始？ B: 從上午九點開始。",
+      "zh_CN": "A: 日语课是几点开始？ B: 从上午九点开始。",
+      "ko": "A: 일본어 수업은 몇 시부터예요? B: 오전 9시부터예요.",
+      "zh_HK": "A: 日文堂幾點開始呀？ B: 上晝九點開始。",
+      "fr": "A : À quelle heure commence le cours de japonais ? B : Il commence à neuf heures du matin."
     },
     "related": "授業で先生と生徒がよく使う必須表現です。",
     "romaji": "jugyou"
@@ -655,13 +655,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "Japanese language"
     },
     "example": {
-      "ja": "A: <ruby>日本語<rt>にほんご</rt></ruby>の<ruby>勉強<rt>べんきょう</rt></ruby>は<ruby>楽<rt>たの</rt></ruby>しいですか？<br/>B: はい、とても<ruby>面白<rt>おもしろ</rt></ruby>くて<ruby>好<rt>す</rt></ruby>きです！",
-      "en": "A: Is studying Japanese fun?<br/>B: Yes, it is very interesting and I love it!",
-      "zh_TW": "A: 學習日語很有趣嗎？<br/>B: 是的，非常有趣，我很喜歡！",
-      "zh_CN": "A: 学日语有趣吗？<br/>B: 是的，非常有趣，我很喜欢！",
-      "ko": "A: 일본어 공부는 재미있나요?<br/>B: 네, 아주 재미있고 좋아해요!",
-      "zh_HK": "A: 學日文開唔開心呀？<br/>B: 係呀，好得意，我好鍾意！",
-      "fr": "A: Est-ce amusant d'apprendre le japonais ?<br/>B: Oui, c'est très intéressant et j'adore ça !"
+      "ja": "A: <ruby>日本語<rt>にほんご</rt></ruby>の<ruby>勉強<rt>べんきょう</rt></ruby>は<ruby>楽<rt>たの</rt></ruby>しいですか？ B: はい、とても<ruby>面白<rt>おもしろ</rt></ruby>いです。",
+      "en": "A: Do you enjoy studying Japanese? B: Yes, it's very interesting.",
+      "zh_TW": "A: 學日語開心嗎？ B: 是的，非常有意思。",
+      "zh_CN": "A: 学日语开心吗？ B: 是的，非常有意思。",
+      "ko": "A: 일본어 공부는 즐거워요? B: 네, 아주 재미있어요.",
+      "zh_HK": "A: 學日文開唔開心呀？ B: 開心呀，好有趣㗎。",
+      "fr": "A : Aimez-vous étudier le japonais ? B : Oui, c'est très intéressant."
     },
     "related": "授業で先生と生徒がよく使う必須表現です。",
     "romaji": "nihongo"
@@ -713,13 +713,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "that's correct / you're right"
     },
     "example": {
-      "ja": "A: <ruby>先生<rt>せんせい</rt></ruby>、この<ruby>発音<rt>はつおん</rt></ruby>で<ruby>合<rt>あ</rt></ruby>ってますか？<br/>B: はい、とても<ruby>上手<rt>じょうず</rt></ruby>に<ruby>合<rt>あ</rt></ruby>ってますよ！",
-      "en": "A: Teacher, is this pronunciation correct?<br>B: Yes, it is very well correct!",
-      "zh_TW": "A: 老師，這樣發音正確嗎？<br>B: 是的，非常標準正確喔！",
-      "zh_CN": "A: 老師，這樣發音正確嗎？<br>B: 是的，非常標準正確喔！",
-      "ko": "A: 선생님, 이 발음이 맞나요?<br>B: 네, 아주 잘 맞아요!",
-      "zh_HK": "A: 老師，這樣發音正確嗎？<br>B: 是的，非常標準正確喔！",
-      "fr": "A: Teacher, is this pronunciation correct?<br>B: Yes, it is very well correct!"
+      "ja": "A: <ruby>先生<rt>せんせい</rt></ruby>、この<ruby>答<rt>こた</rt></ruby>えは<ruby>合<rt>あ</rt></ruby>ってますか？ B: はい、<ruby>合<rt>あ</rt></ruby>ってますよ。",
+      "en": "A: Teacher, is this answer correct? B: Yes, that's right!",
+      "zh_TW": "A: 老師，這個答案對嗎？ B: 對，答對了喔！",
+      "zh_CN": "A: 老师，这个答案对吗？ B: 对，答对了！",
+      "ko": "A: 선생님, 이 답이 맞아요? B: 네, 맞아요!",
+      "zh_HK": "A: 老師，呢個答案啱唔啱呀？ B: 啱呀，答啱咗喇！",
+      "fr": "A : Professeur, est-ce que cette réponse est correcte ? B : Oui, c'est juste !"
     },
     "related": "【確認】正解・一致していることを伝える表現",
     "romaji": "attemasu"
@@ -771,13 +771,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "so close! / almost!"
     },
     "example": {
-      "ja": "A: <ruby>答<rt>こた</rt></ruby>えは「いぬ」ですか？<br/>B: <ruby>惜<rt>お</rt></ruby>しい！<ruby>正解<rt>せいかい</rt></ruby>は「ねこ」でした。",
-      "en": "A: Is the answer 'dog'?\nB: So close! The correct answer was 'cat'.",
-      "zh_TW": "A: 答案是「狗」嗎？<br/>B: 差一點！正確答案是「貓」。",
-      "zh_CN": "A: 答案是「狗」吗？<br/>B: 差一点！正确答案是「猫」。",
-      "ko": "A: 답은 '개'인가요?\nB: 아까워요! 정답은 '고양이'였어요.",
-      "zh_HK": "A: 答案係咪「狗」呀？<br/>B: 差少少！正確答案係「貓」。",
-      "fr": "A: La réponse est 'chien' ?\nB: Presque ! La bonne réponse était 'chat'."
+      "ja": "A: <ruby>答<rt>こた</rt></ruby>えは「いぬ」ですか？ B: <ruby>惜<rt>お</rt></ruby>しいです！<ruby>答<rt>こた</rt></ruby>えは「ねこ」です。",
+      "en": "A: Is the answer \"inu\"? B: So close! The answer is \"neko\".",
+      "zh_TW": "A: 答案是「inu」嗎？ B: 好可惜，差一點！答案是「neko」。",
+      "zh_CN": "A: 答案是“inu”吗？ B: 真可惜，差一点！答案是“neko”。",
+      "ko": "A: 답이 '이누'인가요? B: 아깝네요! 답은 '네코'예요.",
+      "zh_HK": "A: 答案係咪「inu」呀？ B: 差少少咋！答案係「neko」。",
+      "fr": "A : Est-ce que la réponse est « inu » ? B : Presque ! La réponse est « neko »."
     },
     "related": "授業で先生と生徒がよく使う必須表現です。",
     "romaji": "oshii"
@@ -1061,13 +1061,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "I cannot do it"
     },
     "example": {
-      "ja": "A: パソコンの<ruby>設定<rt>せってい</rt></ruby>を<ruby>手伝<rt>てつだ</rt></ruby>ってもらえますか？<br/>B: すみません、<ruby>私<rt>わたし</rt></ruby>もあまり<ruby>詳<rt>くわ</rt></ruby>しくないので、うまくできません。",
-      "en": "A: Could you help me set up my computer?<br/>B: I'm sorry, I'm not very familiar with it either, so I can't do it well.",
-      "zh_TW": "A: 可以幫我設定電腦嗎？<br/>B: 不好意思，我也不太熟悉，所以沒辦法做好。",
-      "zh_CN": "A: 可以帮我设置电脑吗？<br/>B: 不好意思，我也不太熟悉，所以没办法做好。",
-      "ko": "A: 컴퓨터 설정을 좀 도와주실 수 있나요?<br/>B: 죄송해요, 저도 잘 몰라서 제대로 하질 못해요.",
-      "zh_HK": "A: 可唔可以幫我設定部電腦呀？<br/>B: 唔好意思，我都唔係好熟，所以搞唔掂。",
-      "fr": "A: Pourriez-vous m'aider à configurer mon ordinateur ?<br/>B: Désolé, je ne m'y connais pas beaucoup non plus, je ne peux pas bien le faire."
+      "ja": "A: <ruby>明日<rt>あした</rt></ruby>、<ruby>一緒<rt>いっしょ</rt></ruby>にテニスをしますか？ B: すみません、<ruby>私<rt>わたし</rt></ruby>はテニスができません。",
+      "en": "A: Would you like to play tennis together tomorrow? B: I'm sorry, I can't play tennis.",
+      "zh_TW": "A: 明天要不要一起打網球？ B: 不好意思，我不會打網球。",
+      "zh_CN": "A: 明天一起打网球吗？ B: 不好意思，我不会打网球。",
+      "ko": "A: 내일 같이 테니스 칠까요? B: 죄송해요, 저는 테니스를 못 쳐요.",
+      "zh_HK": "A: 聽日一唔一齊打網球呀？ B: 唔好意思，我唔識打網球呀。",
+      "fr": "A : Voulez-vous jouer au tennis ensemble demain ? B : Désolé, je ne sais pas jouer au tennis."
     },
     "related": "授業で先生と生徒がよく使う必須表現です。",
     "romaji": "dekimasen"
@@ -1264,13 +1264,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "How about this one?"
     },
     "example": {
-      "ja": "A: どの<ruby>服<rt>ふく</rt></ruby>が<ruby>似合<rt>にあ</rt></ruby>いますか？<br/>B: これはどうですか？とても<ruby>似合<rt>にあ</rt></ruby>っていますよ。",
-      "en": "A: Which clothes look good on me?\nB: How about this one? It suits you very well.",
-      "zh_TW": "A: 哪件衣服適合我呢？<br/>B: 這個怎麼樣？非常適合你喔。",
-      "zh_CN": "A: 哪件衣服适合我呢？<br/>B: 这个怎么样？非常适合你哦。",
-      "ko": "A: 어떤 옷이 잘 어울리나요?\nB: 이건 어때요? 아주 잘 어울려요.",
-      "zh_HK": "A: 邊件衫襯我多啲？<br/>B: 呢件點睇？好襯你呀。",
-      "fr": "A: Quel vêtement me va bien ?\nB: Que pensez-vous de celui-ci ? Il vous va très bien."
+      "ja": "A: <ruby>新<rt>あたら</rt></ruby>しいかばんがほしいです。 B: これはどうですか？とてもかわいいですよ。",
+      "en": "A: I want a new bag. B: How about this one? It's very cute.",
+      "zh_TW": "A: 我想要一個新包包。 B: 這個怎麼樣？非常可愛喔。",
+      "zh_CN": "A: 我想要一个新包。 B: 这个怎么样？非常可爱哦。",
+      "ko": "A: 새 가방이 갖고 싶어요. B: 이건 어때요? 아주 귀여워요.",
+      "zh_HK": "A: 我想要個新袋呀。 B: 呢個點呀？好得意㗎！",
+      "fr": "A : Je veux un nouveau sac. B : Que pensez-vous de celui-ci ? Il est très mignon."
     },
     "related": "授業で先生と生徒がよく使う必須表現です。",
     "romaji": "kore wa dou desu ka?"
@@ -1467,13 +1467,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "How are you?"
     },
     "example": {
-      "ja": "<ruby>伊藤<rt>いとう</rt></ruby>さん、お<ruby>元気<rt>げんき</rt></ruby>ですか？<br/>はい、とても<ruby>元気<rt>げんき</rt></ruby>です！",
-      "en": "Ito-san, how are you?<br>Yes, I'm very well!",
-      "zh_TW": "伊藤先生，你好嗎？<br>是的，我很好！",
-      "zh_CN": "伊藤先生，你好嗎？<br>是的，我很好！",
-      "ko": "이토 씨, 잘 지내세요?<br>네, 아주 잘 지내요!",
-      "zh_HK": "伊藤先生，你好嗎？<br>是的，我很好！",
-      "fr": "Ito-san, how are you?<br>Yes, I'm very well!"
+      "ja": "A: <ruby>田中<rt>たなか</rt></ruby>さん、<ruby>元気<rt>げんき</rt></ruby>ですか？ B: はい、とても<ruby>元気<rt>げんき</rt></ruby>です。",
+      "en": "A: Tanaka, how are you? B: I'm very well, thank you!",
+      "zh_TW": "A: 田中，你好嗎？ B: 是的，我非常有精神！",
+      "zh_CN": "A: 田中，你好吗？ B: 是的，我很好！",
+      "ko": "A: 다나카 씨, 잘 지내세요? B: 네, 아주 잘 지내요.",
+      "zh_HK": "A: 田中，你近排好唔好呀？ B: 好呀，好精神！",
+      "fr": "A : Tanaka, comment allez-vous ? B : Oui, je vais très bien."
     },
     "related": "【ローマ字】genkidesuka?\n日常会話の必須基本フレーズ（simple phrase）です。",
     "romaji": "genki desu ka?"
@@ -1641,13 +1641,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "Thank you for the meal (said after eating)"
     },
     "example": {
-      "ja": "とてもおいしかったです。ごちそうさまでした。<br/>お<ruby>口<rt>くち</rt></ruby>に<ruby>合<rt>あ</rt></ruby>ってよかったです。",
-      "en": "It was very delicious. Thank you for the meal.<br>I'm glad you liked it.",
-      "zh_TW": "非常好吃。謝謝款待。<br>合您口味真是太好了。",
-      "zh_CN": "非常好吃。謝謝款待。<br>合您口味真是太好了。",
-      "ko": "정말 맛있었습니다. 잘 먹었습니다.<br>입에 맞으셨다니 다행이에요.",
-      "zh_HK": "非常好吃。謝謝款待。<br>合您口味真是太好了。",
-      "fr": "It was very delicious. Thank you for the meal.<br>I'm glad you liked it."
+      "ja": "A: とてもおいしかったです。ごちそうさまでした。 B: どういたしまして。",
+      "en": "A: It was delicious. Thank you for the meal. B: You're welcome.",
+      "zh_TW": "A: 非常好吃，謝謝款待！ B: 不客氣。",
+      "zh_CN": "A: 非常好吃，谢谢款待！ B: 不客气。",
+      "ko": "A: 정말 맛있었어요. 잘 먹었습니다. B: 천만에요.",
+      "zh_HK": "A: 好味呀！多謝款待。 B: 唔使客氣。",
+      "fr": "A : C'était délicieux. Merci pour ce repas. B : Je vous en prie."
     },
     "related": "【ローマ字】gochisou samadeshita\n日常会話の必須基本フレーズ（simple phrase）です。",
     "romaji": "gochisousama deshita"
@@ -1670,13 +1670,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "Thank you (polite)"
     },
     "example": {
-      "ja": "ペンを<ruby>貸<rt>か</rt></ruby>してくれて、ありがとうございます。<br/>いいえ、どういたしまして。",
-      "en": "Thank you for lending me the pen.<br>No, you're welcome.",
-      "zh_TW": "謝謝你借我筆。<br>不客氣。",
-      "zh_CN": "謝謝你借我筆。<br>不客氣。",
-      "ko": "펜을 빌려주셔서 감사합니다.<br>아니에요, 천만에요.",
-      "zh_HK": "謝謝你借我筆。<br>不客氣。",
-      "fr": "Thank you for lending me the pen.<br>No, you're welcome."
+      "ja": "A: すてきなプレゼントですね。ありがとうございます。 B: どういたしまして。",
+      "en": "A: What a wonderful gift! Thank you very much. B: You're welcome.",
+      "zh_TW": "A: 真棒的禮物啊！非常謝謝您。 B: 不客氣。",
+      "zh_CN": "A: 真棒的礼物啊！非常谢谢您。 B: 不客气。",
+      "ko": "A: 멋진 선물이네요. 감사합니다. B: 천만에요.",
+      "zh_HK": "A: 份禮物好靚呀，多謝晒！ B: 唔使客氣。",
+      "fr": "A : Quel magnifique cadeau ! Merci beaucoup. B : De rien."
     },
     "related": "【ローマ字】arigatou gozaimasu\n日常会話の必須基本フレーズ（simple phrase）です。",
     "romaji": "arigatou gozaimasu"
@@ -1728,13 +1728,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "I'm sorry"
     },
     "example": {
-      "ja": "<ruby>遅<rt>おく</rt></ruby>れてしまって、<ruby>本当<rt>ほんとう</rt></ruby>にごめんなさい。<br/><ruby>大丈夫<rt>だいじょうぶ</rt></ruby>ですよ、<ruby>気<rt>き</rt></ruby>にしないでください。",
-      "en": "I'm so sorry for being late.<br>It's okay, please don't worry about it.",
-      "zh_TW": "遲到了，真的很對不起。<br>沒關係的，請別介意。",
-      "zh_CN": "遲到了，真的很對不起。<br>沒關係的，請別介意。",
-      "ko": "늦어서 정말 미안해요.<br>괜찮아요, 신경 쓰지 마세요.",
-      "zh_HK": "遲到了，真的很對不起。<br>沒關係的，請別介意。",
-      "fr": "I'm so sorry for being late.<br>It's okay, please don't worry about it."
+      "ja": "A: <ruby>遅<rt>おく</rt></ruby>れました。ごめんなさい。 B: <ruby>大丈夫<rt>だいじょうぶ</rt></ruby>ですよ。",
+      "en": "A: I'm late. I'm sorry. B: It's okay.",
+      "zh_TW": "A: 我遲到了，對不起。 B: 沒關係喔。",
+      "zh_CN": "A: 我迟到了，对不起。 B: 没关系哦。",
+      "ko": "A: 늦었어요. 죄송해요. B: 괜찮아요.",
+      "zh_HK": "A: 我遲咗添，對唔住呀。 B: 冇問題啦。",
+      "fr": "A : Je suis en retard. Pardon. B : Ce n'est rien."
     },
     "related": "【ローマ字】gomennasai\n日常会話の必須基本フレーズ（simple phrase）です。",
     "romaji": "gomennasai"
@@ -1960,13 +1960,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "I'm okay / It's fine"
     },
     "example": {
-      "ja": "A: <ruby>少<rt>すこ</rt></ruby>し<ruby>熱<rt>ねつ</rt></ruby>があるようですが、<ruby>体調<rt>たいちょう</rt></ruby>は<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>ですか？<br/>B: <ruby>心配<rt>しんぱい</rt></ruby>してくれてありがとう。<ruby>薬<rt>くすり</rt></ruby>を<ruby>飲<rt>の</rt></ruby>んだので<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>です。",
-      "en": "A: You seem to have a slight fever, are you alright? B: Thank you for worrying about me. I took some medicine, so I'm okay.",
-      "zh_TW": "A: 你看起來有點發燒，身體還好嗎？ B: 謝謝你的關心。我已經吃了藥，所以沒事了。",
-      "zh_CN": "A: 你看起来有点发烧，身体还好吗？ B: 谢谢你的关心。我已经吃了药，所以没事了。",
-      "ko": "A: 열이 조금 있는 것 같은데, 몸 상태는 괜찮으세요? B: 걱정해 줘서 고마워요. 약을 먹어서 괜찮습니다.",
-      "zh_HK": "A: 你好似有啲發燒噉喎，身體頂唔頂得順呀？ B: 多謝你關心。我食咗藥喇，冇事嘅。",
-      "fr": "A: Vous semblez avoir un peu de fièvre, ça va ? B: Merci de vous inquiéter. J'ai pris des médicaments, donc tout va bien."
+      "ja": "A: <ruby>頭<rt>あたま</rt></ruby>が<ruby>痛<rt>いた</rt></ruby>いですか？ B: いいえ、もう<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>です。ありがとうございます。",
+      "en": "A: Does your head hurt? B: No, I'm fine now. Thank you.",
+      "zh_TW": "A: 你頭痛嗎？ B: 不，我已經沒事了，謝謝你。",
+      "zh_CN": "A: 你头疼吗？ B: 不，我已经没事了，谢谢你。",
+      "ko": "A: 머리가 아파요? B: 아니요, 이제 괜찮아요. 감사합니다.",
+      "zh_HK": "A: 你頭唔頭痛呀？ B: 唔痛喇，已經冇事，多謝你。",
+      "fr": "A : Avez-vous mal à la tête ? B : Non, ça va mieux maintenant. Merci."
     },
     "related": "【気遣いへの返答】問題ないことを伝える表現",
     "romaji": "daijoubudesu"
@@ -2047,13 +2047,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "chaise"
     },
     "example": {
-      "ja": "この<ruby>椅子<rt>いす</rt></ruby>は<ruby>背<rt>せ</rt></ruby>もたれが<ruby>柔<rt>やわ</rt></ruby>らかくて、<ruby>長時間<rt>ちょうじかん</rt></ruby><ruby>座<rt>すわ</rt></ruby>っても<ruby>疲<rt>つか</rt></ruby>れません。",
-      "en": "This chair has a soft backrest, so I don't get tired even after sitting for hours.",
-      "zh_TW": "這張椅子的靠背很軟，久坐也不會累。",
-      "zh_CN": "这张椅子的靠背很软，久坐也不会累。",
-      "ko": "이 의자는 등받이가 푹신해서 오래 앉아 있어도 피곤하지 않아요.",
-      "zh_HK": "呢張櫈個椅背好軟，坐好耐都唔會攰。",
-      "fr": "Cette chaise a un dossier moelleux, on ne se fatigue pas même assis longtemps."
+      "ja": "<ruby>部屋<rt>へや</rt></ruby>に<ruby>大<rt>おお</rt></ruby>きい<ruby>机<rt>つくえ</rt></ruby>と<ruby>椅子<rt>いす</rt></ruby>があります。",
+      "en": "There is a big desk and a chair in the room.",
+      "zh_TW": "房間裡有一張大書桌和一把椅子。",
+      "zh_CN": "房间里有一张大书桌和一把椅子。",
+      "ko": "방에 큰 책상과 의자가 있어요.",
+      "zh_HK": "間房入面有張大書枱同張凳。",
+      "fr": "Il y a un grand bureau et une chaise dans la chambre."
     },
     "related": "【名詞】椅子（家具・座る道具）",
     "romaji": "isu"
@@ -2076,13 +2076,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "livre"
     },
     "example": {
-      "ja": "<ruby>寝<rt>ね</rt></ruby>る<ruby>前<rt>まえ</rt></ruby>に<ruby>少<rt>すこ</rt></ruby>しだけ<ruby>本<rt>ほん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>むのが<ruby>毎晩<rt>まいばん</rt></ruby>の<ruby>日課<rt>にっか</rt></ruby>です。",
-      "en": "Reading a book for a little while before sleeping is my nightly routine.",
-      "zh_TW": "睡前稍微讀一下書是我每晚的固定習慣。",
-      "zh_CN": "睡前稍微读一下书是我每晚的固定习惯。",
-      "ko": "잠들기 전에 책을 조금 읽는 것이 매일 밤의 일과예요.",
-      "zh_HK": "瞓覺前睇陣書係我每晚嘅生活習慣。",
-      "fr": "Lire un livre un petit moment avant de dormir est ma routine nocturne."
+      "ja": "<ruby>私<rt>わたし</rt></ruby>は<ruby>毎晩<rt>まいばん</rt></ruby>、<ruby>部屋<rt>へや</rt></ruby>で<ruby>本<rt>ほん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>みます。",
+      "en": "I read a book in my room every night.",
+      "zh_TW": "我每天晚上都在房間裡看書。",
+      "zh_CN": "我每天晚上都在房间里看书。",
+      "ko": "저는 매일 밤 방에서 책을 읽어요.",
+      "zh_HK": "我每晚都會喺房入面睇書。",
+      "fr": "Je lis un livre dans ma chambre tous les soirs."
     },
     "related": "【名詞】本（書籍・読書）",
     "romaji": "hon"
@@ -2192,13 +2192,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "journal"
     },
     "example": {
-      "ja": "<ruby>父<rt>ちち</rt></ruby>は<ruby>毎朝<rt>まいあさ</rt></ruby>、コーヒーを<ruby>飲<rt>の</rt></ruby>みながら<ruby>新聞<rt>しんぶん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>みます。",
-      "en": "My father reads the newspaper every morning while drinking coffee.",
-      "zh_TW": "父親每天早晨一邊喝咖啡一邊看報紙。",
-      "zh_CN": "父亲每天早晨一边喝咖啡一边看报纸。",
-      "ko": "아버지는 매일 아침 커피를 마시면서 신문을 읽으세요.",
-      "zh_HK": "阿爸每日朝早邊飲咖啡邊睇報紙。",
-      "fr": "Mon père lit le journal tous les matins en buvant son café."
+      "ja": "<ruby>父<rt>ちち</rt></ruby>は<ruby>毎朝<rt>まいあさ</rt></ruby>、<ruby>新聞<rt>しんぶん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>みます。",
+      "en": "My father reads the newspaper every morning.",
+      "zh_TW": "我爸爸每天早上都會看報紙。",
+      "zh_CN": "我爸爸每天早上都会看报纸。",
+      "ko": "아버지는 매일 아침 신문을 읽으세요.",
+      "zh_HK": "我爸爸每日朝早都會睇報紙。",
+      "fr": "Mon père lit le journal tous les matins."
     },
     "related": "【名詞】新聞（日刊紙・情報メディア）",
     "romaji": "shinbun"
@@ -2250,13 +2250,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "téléphone portable"
     },
     "example": {
-      "ja": "<ruby>電車<rt>でんしゃ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>では<ruby>携帯電話<rt>けいたいでんわ</rt></ruby>をマナーモードに<ruby>設定<rt>せってい</rt></ruby>してください。",
-      "en": "Please set your mobile phone to silent mode on the train.",
-      "zh_TW": "在電車內請將手機設定為靜音模式。",
-      "zh_CN": "在电车内请将手机设置为静音模式。",
-      "ko": "전철 안에서는 휴대전화를 매너 모드로 설정해 주세요.",
-      "zh_HK": "搭緊火車嗰陣請將手機較做靜音模式。",
-      "fr": "Veuillez mettre votre téléphone en mode silencieux dans le train."
+      "ja": "<ruby>私<rt>わたし</rt></ruby>の<ruby>携帯電話<rt>けいたいでんわ</rt></ruby>は<ruby>黒<rt>くろ</rt></ruby>いです。とても<ruby>便利<rt>べんり</rt></ruby>です。",
+      "en": "My mobile phone is black. It's very convenient.",
+      "zh_TW": "我的手機是黑色的，非常方便。",
+      "zh_CN": "我的手机是黑色的，非常方便。",
+      "ko": "제 휴대전화는 검은색이에요. 아주 편리해요.",
+      "zh_HK": "我部手提電話係黑色嘅，好方便。",
+      "fr": "Mon téléphone portable est noir. Il est très pratique."
     },
     "related": "【名詞】携帯電話（ガラケー・通話機器）",
     "romaji": "keitaidenwa"
@@ -2337,13 +2337,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "montre / horloge"
     },
     "example": {
-      "ja": "<ruby>壁<rt>かべ</rt></ruby>の<ruby>時計<rt>とけい</rt></ruby>を<ruby>見<rt>み</rt></ruby>たら、もう<ruby>約束<rt>やくそく</rt></ruby>の<ruby>時間<rt>じかん</rt></ruby>の5<ruby>分前<rt>ふんまえ</rt></ruby>でした。",
-      "en": "When I looked at the clock on the wall, it was already 5 minutes before our meeting time.",
-      "zh_TW": "看了牆上的鐘，發現已經到約定時間前5分鐘了。",
-      "zh_CN": "看了墙上的钟，发现已经到约定时间前5分钟了。",
-      "ko": "벽시계를 보니 벌써 약속 시간 5분 전이었어요.",
-      "zh_HK": "望下牆上個鐘，已經係約定時間前5分鐘喇。",
-      "fr": "En regardant l'horloge au mur, j'ai vu qu'il ne restait que 5 minutes avant le rendez-vous."
+      "ja": "<ruby>誕生日<rt>たんじょうび</rt></ruby>に<ruby>新<rt>あたら</rt></ruby>しい<ruby>時計<rt>とけい</rt></ruby>を<ruby>買<rt>か</rt></ruby>いました。",
+      "en": "I bought a new watch for my birthday.",
+      "zh_TW": "我在生日那天買了一支新手錶。",
+      "zh_CN": "我在生日那天买了一块新手表。",
+      "ko": "생일에 새 시계를 샀어요.",
+      "zh_HK": "我生日買咗隻新手錶。",
+      "fr": "J'ai acheté une nouvelle montre pour mon anniversaire."
     },
     "related": "【名詞】時計（腕時計・置時計など時間を知る道具）",
     "romaji": "tokei"
@@ -2366,13 +2366,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "téléphone"
     },
     "example": {
-      "ja": "A: さっき<ruby>田中<rt>たなか</rt></ruby>さんから<ruby>電話<rt>でんわ</rt></ruby>がありましたよ。<br/>B: わかりました、すぐに<ruby>折り返<rt>おりかえ</rt></ruby>しますね。",
-      "en": "A: There was a phone call from Tanaka-san earlier.<br>B: Got it, I will call him right back.",
-      "zh_TW": "A: 剛才田中先生有打電話過來喔。<br>B: 好的，我馬上回電給他。",
-      "zh_CN": "A: 刚才田中先生有打电话过来喔。<br>B: 好的，我马上回电给他。",
-      "ko": "A: 아까 다나카 씨한테서 전화 왔었어요.<br>B: 알겠습니다, 바로 다시 전화 걸게요.",
-      "zh_HK": "A: 頭先田中先生打過電話嚟搵你啊。<br>B: 收到，我即刻覆返佢電話。",
-      "fr": "A: Tanaka-san a téléphoné tout à l'heure.<br>B: Bien reçu, je le rappelle tout de suite."
+      "ja": "<ruby>昨日<rt>きのう</rt></ruby>の<ruby>夜<rt>よる</rt></ruby>、<ruby>友達<rt>ともだち</rt></ruby>に<ruby>電話<rt>でんわ</rt></ruby>をしました。",
+      "en": "I called my friend last night.",
+      "zh_TW": "我昨晚打電話給朋友了。",
+      "zh_CN": "我昨晚给朋友打电话了。",
+      "ko": "어젯밤에 친구에게 전화했어요.",
+      "zh_HK": "我尋晚打咗電話畀朋友。",
+      "fr": "J'ai téléphoné à mon ami hier soir."
     },
     "related": "【名詞】電話（固定電話・通話機器）",
     "romaji": "denwa"
@@ -2424,13 +2424,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "télévision"
     },
     "example": {
-      "ja": "<ruby>夜<rt>よる</rt></ruby>ごはんを<ruby>食<rt>た</rt></ruby>べた<ruby>後<rt>あと</rt></ruby>、<ruby>家族<rt>かぞく</rt></ruby>とテレビを<ruby>見<rt>み</rt></ruby>ながらお<ruby>茶<rt>ちゃ</rt></ruby>を<ruby>飲<rt>の</rt></ruby>みます。",
-      "en": "After eating dinner, I drink tea while watching TV with my family.",
-      "zh_TW": "吃完晚餐後，我和家人一邊看電視一邊喝茶。",
-      "zh_CN": "吃完晚饭后，我和家人一边看电视一边喝茶。",
-      "ko": "저녁을 먹은 뒤 가족들과 TV를 보면서 차를 마셔요.",
-      "zh_HK": "食完晚飯之後，同屋企人一齊睇電視飲杯茶。",
-      "fr": "Après le dîner, je bois du thé en regardant la télévision en famille."
+      "ja": "<ruby>毎晩<rt>まいばん</rt></ruby>、<ruby>家族<rt>かぞく</rt></ruby>とテレビを<ruby>見<rt>み</rt></ruby>ます。",
+      "en": "I watch TV with my family every night.",
+      "zh_TW": "我每天晚上都和家人一起看電視。",
+      "zh_CN": "我每天晚上都和家人一起看电视。",
+      "ko": "매일 밤 가족과 텔레비전을 봐요.",
+      "zh_HK": "我每晚都會同屋企人一齊睇電視。",
+      "fr": "Je regarde la télévision avec ma famille tous les soirs."
     },
     "related": "【名詞】テレビ（家庭用電化製品・映像機器）",
     "romaji": "terebi"
@@ -2453,13 +2453,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "fenêtre"
     },
     "example": {
-      "ja": "<ruby>空気<rt>くうき</rt></ruby>がこもっているので、<ruby>窓<rt>まど</rt></ruby>を<ruby>開<rt>あ</rt></ruby>けて<ruby>換気<rt>かんき</rt></ruby>しましょう。",
-      "en": "The air feels stuffy, so let's open the window to ventilate the room.",
-      "zh_TW": "空氣有點悶，我們打開窗戶通風一下吧。",
-      "zh_CN": "空气有点闷，我们打开窗户通风一下吧。",
-      "ko": "공기가 답답하니 창문을 열고 환기합시다.",
-      "zh_HK": "間屋好焗，開開隻窗吹下風通通氣啦。",
-      "fr": "L'air est étouffant, ouvrons la fenêtre pour aérer."
+      "ja": "<ruby>今日<rt>きょう</rt></ruby>はいい<ruby>天気<rt>てんき</rt></ruby>ですね。<ruby>窓<rt>まど</rt></ruby>を<ruby>開<rt>あ</rt></ruby>けましょう。",
+      "en": "The weather is nice today, isn't it? Let's open the window.",
+      "zh_TW": "今天天氣真好呢，我們打開窗戶吧。",
+      "zh_CN": "今天天气真好啊，我们打开窗户吧。",
+      "ko": "오늘은 날씨가 좋네요. 창문을 열어요.",
+      "zh_HK": "今日天氣幾好呀，我哋開窗啦。",
+      "fr": "Il fait beau aujourd'hui, n'est-ce pas ? Ouvrons la fenêtre."
     },
     "related": "【名詞】窓（部屋や建物の採光・換気用の窓）",
     "romaji": "mado"
@@ -2540,13 +2540,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "dictionnaire"
     },
     "example": {
-      "ja": "わからない<ruby>単語<rt>たんご</rt></ruby>に<ruby>出会<rt>であ</rt></ruby>ったら、すぐに<ruby>辞書<rt>じしょ</rt></ruby>で<ruby>意味<rt>いみ</rt></ruby>を<ruby>調<rt>しら</rt></ruby>べます。",
-      "en": "Whenever I encounter an unfamiliar word, I immediately look up its meaning in the dictionary.",
-      "zh_TW": "遇到不懂的單字時，我會立刻查字典確認意思。",
-      "zh_CN": "遇到不懂的单词时，我会立刻查字典确认意思。",
-      "ko": "모르는 단어가 나오면 바로 사전에서 뜻을 찾아요.",
-      "zh_HK": "見到唔識嘅生字，我會即刻查字典睇下點解。",
-      "fr": "Quand je tombe sur un mot inconnu, je cherche immédiatement sa signification dans le dictionnaire."
+      "ja": "<ruby>私<rt>わたし</rt></ruby>は<ruby>毎日<rt>まいにち</rt></ruby>、<ruby>日本語<rt>にほんご</rt></ruby>の<ruby>辞書<rt>じしょ</rt></ruby>を<ruby>使<rt>つか</rt></ruby>います。",
+      "en": "I use a Japanese dictionary every day.",
+      "zh_TW": "我每天都使用日語字典。",
+      "zh_CN": "我每天都使用日语词典。",
+      "ko": "저는 매일 일본어 사전을 사용해요.",
+      "zh_HK": "我每日都會用日文字典。",
+      "fr": "J'utilise un dictionnaire de japonais tous les jours."
     },
     "related": "【名詞】辞書（言葉の意味を調べる辞典・ディクショナリー）",
     "romaji": "jisho"
@@ -2598,13 +2598,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "magazine"
     },
     "example": {
-      "ja": "<ruby>本屋<rt>ほんや</rt></ruby>の<ruby>店頭<rt>てんとう</rt></ruby>で、<ruby>旅行<rt>りょこう</rt></ruby>の<ruby>特集<rt>とくしゅう</rt></ruby>が<ruby>載<rt>の</rt></ruby>っている<ruby>雑誌<rt>ざっし</rt></ruby>を<ruby>立ち読<rt>たちよ</rt></ruby>みしました。",
-      "en": "At the front of the bookstore, I flipped through a magazine featuring travel destinations.",
-      "zh_TW": "在書店門口，我翻閱了一本刊登旅遊特輯的雜誌。",
-      "zh_CN": "在书店门口，我翻阅了一本刊登旅游特辑的杂志。",
-      "ko": "서점 입구에서 여행 특집이 실린 잡지를 서서 읽었어요.",
-      "zh_HK": "喺書店門口翻咗幾頁介紹旅行嘅雜誌。",
-      "fr": "Devant la librairie, j'ai feuilleté un magazine avec un dossier spécial sur les voyages."
+      "ja": "<ruby>本屋<rt>ほんや</rt></ruby>で<ruby>旅行<rt>りょこう</rt></ruby>の<ruby>雑誌<rt>ざっし</rt></ruby>を<ruby>買<rt>か</rt></ruby>いました。",
+      "en": "I bought a travel magazine at the bookstore.",
+      "zh_TW": "我在書店買了一本旅遊雜誌。",
+      "zh_CN": "我在书店买了一本旅游杂志。",
+      "ko": "서점에서 여행 잡지를 샀어요.",
+      "zh_HK": "我喺書店買咗本旅遊雜誌。",
+      "fr": "J'ai acheté un magazine de voyage à la librairie."
     },
     "related": "【名詞】雑誌（週刊誌・月刊誌などの定期刊行物）",
     "romaji": "zasshi"
@@ -2975,13 +2975,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "père"
     },
     "example": {
-      "ja": "<ruby>私<rt>わたし</rt></ruby>の<ruby>父<rt>ちち</rt></ruby>は<ruby>自動車<rt>じどうしゃ</rt></ruby>メーカーでエンジニアとして<ruby>働<rt>はたら</rt></ruby>いています。",
-      "en": "My father works as an engineer at an automobile manufacturer.",
-      "zh_TW": "我的父親在一家汽車製造商擔任工程師。",
-      "zh_CN": "我的父亲在一家汽车制造商担任工程师。",
-      "ko": "저희 아버지는 자동차 회사에서 엔지니어로 일하고 계십니다.",
-      "zh_HK": "我爸爸喺一間汽車製造廠做工程師。",
-      "fr": "Mon père travaille comme ingénieur chez un constructeur automobile."
+      "ja": "<ruby>私<rt>わたし</rt></ruby>の<ruby>父<rt>ちち</rt></ruby>は<ruby>会社員<rt>かいしゃいん</rt></ruby>です。<ruby>毎日<rt>まいにち</rt></ruby>、<ruby>電車<rt>でんしゃ</rt></ruby>で<ruby>会社<rt>かいしゃ</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きます。",
+      "en": "My father is an office worker. He goes to the office by train every day.",
+      "zh_TW": "我爸爸是上班族，每天搭電車去公司。",
+      "zh_CN": "我爸爸是公司职员，每天坐电车去公司。",
+      "ko": "저희 아버지는 회사원이에요. 매일 전철로 회사에 가세요.",
+      "zh_HK": "我爸爸係打工仔，每日搭電車返公司。",
+      "fr": "Mon père est employé de bureau. Il va au travail en train tous les jours."
     },
     "related": "【代名詞・家族】父 (人称代名詞・親族の呼称)",
     "romaji": "chichi"
@@ -3004,13 +3004,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "mère"
     },
     "example": {
-      "ja": "<ruby>母<rt>はは</rt></ruby>は<ruby>料理<rt>りょうり</rt></ruby>がとても<ruby>上手<rt>じょうず</rt></ruby>で、<ruby>毎日<rt>まいにち</rt></ruby><ruby>美味<rt>おい</rt></ruby>しいお<ruby>弁当<rt>べんとう</rt></ruby>を<ruby>作<rt>つく</rt></ruby>ってくれます。",
-      "en": "My mother is very good at cooking and makes delicious bento boxes for me every day.",
-      "zh_TW": "我的母親很擅長做菜，每天都會為我準備好吃的便當。",
-      "zh_CN": "我的母亲很擅长做菜，每天都会为我准备好吃的便当。",
-      "ko": "저희 어머니는 요리를 아주 잘하셔서 매일 맛있는 도시락을 싸 주십니다.",
-      "zh_HK": "我媽媽煮嘢食好叻，每日都會幫我整好味嘅便當。",
-      "fr": "Ma mère est très douée en cuisine et me prépare de délicieux bentos tous les jours."
+      "ja": "<ruby>母<rt>はは</rt></ruby>は<ruby>料理<rt>りょうり</rt></ruby>がとても<ruby>上手<rt>じょうず</rt></ruby>です。<ruby>毎日<rt>まいにち</rt></ruby>おいしいお<ruby>弁当<rt>べんとう</rt></ruby>を<ruby>作<rt>つく</rt></ruby>ります。",
+      "en": "My mother is very good at cooking. She makes delicious bento lunches every day.",
+      "zh_TW": "我媽媽很會做菜，每天都做美味的便當。",
+      "zh_CN": "我妈妈很会做饭，每天都做美味的便当。",
+      "ko": "어머니는 요리를 아주 잘하세요. 매일 맛있는 도시락을 만드세요.",
+      "zh_HK": "我媽媽煮嘢食好叻，每日都會整好好味嘅飯盒。",
+      "fr": "Ma mère cuisine très bien. Elle prépare de délicieux bentos tous les jours."
     },
     "related": "【代名詞・家族】母 (人称代名詞・親族の呼称)",
     "romaji": "haha"
@@ -3091,13 +3091,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "frère cadet"
     },
     "example": {
-      "ja": "<ruby>弟<rt>おとうと</rt></ruby>はサッカーがとても<ruby>上手<rt>じょうず</rt></ruby>です。",
-      "en": "My younger brother is very good at soccer.",
-      "zh_TW": "我弟弟足球踢得非常好。",
-      "zh_CN": "我弟弟足球踢得非常好。",
-      "ko": "남동생은 축구를 아주 잘합니다.",
-      "zh_HK": "我細佬踢足球踢得好叻。",
-      "fr": "Mon petit frère est très fort au football."
+      "ja": "<ruby>弟<rt>おとうと</rt></ruby>はサッカーが<ruby>大好<rt>だいす</rt></ruby>きです。<ruby>毎日<rt>まいにち</rt></ruby><ruby>公園<rt>こうえん</rt></ruby>で<ruby>練習<rt>れんしゅう</rt></ruby>します。",
+      "en": "My younger brother loves soccer. He practices at the park every day.",
+      "zh_TW": "我弟弟非常喜歡踢足球，每天都在公園練習。",
+      "zh_CN": "我弟弟非常喜欢踢足球，每天都在公园练习。",
+      "ko": "남동생은 축구를 아주 좋아해요. 매일 공원에서 연습해요.",
+      "zh_HK": "我細佬好鍾意踢波，每日都會去公園練波。",
+      "fr": "Mon petit frère adore le football. Il s'entraîne au parc tous les jours."
     },
     "related": "【代名詞・家族】弟 (人称代名詞・親族の呼称)",
     "romaji": "otouto"
@@ -3207,13 +3207,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "oncle"
     },
     "example": {
-      "ja": "<ruby>私<rt>わたし</rt></ruby>の<ruby>叔父<rt>おじ</rt></ruby>は<ruby>京都<rt>きょうと</rt></ruby>で<ruby>和菓子<rt>わがし</rt></ruby>の<ruby>職人<rt>しょくにん</rt></ruby>をしています。",
-      "en": "My uncle works as a traditional Japanese sweets craftsman in Kyoto.",
-      "zh_TW": "我的叔父（舅舅）在京都從事日式傳統點心點心師傅的工作。",
-      "zh_CN": "我的叔父（舅舅）在京都从事日式传统点心师傅的工作。",
-      "ko": "저의 삼촌은 교토에서 화과자 장인으로 일하고 계십니다.",
-      "zh_HK": "我阿叔（舅父）喺京都做和菓子師傅。",
-      "fr": "Mon oncle travaille comme artisan de pâtisseries traditionnelles à Kyoto."
+      "ja": "<ruby>私<rt>わたし</rt></ruby>の<ruby>叔父<rt>おじ</rt></ruby>は<ruby>英語<rt>えいご</rt></ruby>の<ruby>先生<rt>せんせい</rt></ruby>です。とても<ruby>面白<rt>おもしろ</rt></ruby>い<ruby>人<rt>ひと</rt></ruby>です。",
+      "en": "My uncle is an English teacher. He is a very fun person.",
+      "zh_TW": "我的叔叔是英文老師，是一個非常有趣的人。",
+      "zh_CN": "我的叔叔是英语老师，是一个非常有趣的人。",
+      "ko": "저희 삼촌은 영어 선생님이에요. 아주 재미있는 분이에요.",
+      "zh_HK": "我叔叔係英文老師，個人好風趣搞笑。",
+      "fr": "Mon oncle est professeur d'anglais. C'est une personne très amusante."
     },
     "related": "【代名詞・家族】叔父 (人称代名詞・親族の呼称)",
     "romaji": "oji"
@@ -3236,13 +3236,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "tante"
     },
     "example": {
-      "ja": "<ruby>私<rt>わたし</rt></ruby>の<ruby>叔母<rt>おば</rt></ruby>はピアノの<ruby>先生<rt>せんせい</rt></ruby>で、とても<ruby>優<rt>やさ</rt></ruby>しい<ruby>人<rt>ひと</rt></ruby>です。",
-      "en": "My aunt is a piano teacher and is a very kind person.",
-      "zh_TW": "我的姑姑（阿姨）是鋼琴老師，為人非常溫柔。",
-      "zh_CN": "我的姑姑（阿姨）是钢琴老师，为人非常温柔。",
-      "ko": "저의 이모는 피아노 선생님이시며 매우 상냥하신 분입니다.",
-      "zh_HK": "我姑姐（阿姨）係鋼琴老師，個人好溫柔。",
-      "fr": "Ma tante est professeur de piano et c'est une personne très gentille."
+      "ja": "<ruby>私<rt>わたし</rt></ruby>の<ruby>叔母<rt>おば</rt></ruby>はピアノの<ruby>先生<rt>せんせい</rt></ruby>です。とても<ruby>優<rt>やさ</rt></ruby>しい<ruby>人<rt>ひと</rt></ruby>です。",
+      "en": "My aunt is a piano teacher. She is a very kind person.",
+      "zh_TW": "我的阿姨是鋼琴老師，是一個非常溫柔的人。",
+      "zh_CN": "我的阿姨是钢琴老师，是一个非常温柔的人。",
+      "ko": "저희 이모는 피아노 선생님이에요. 아주 상냥한 분이에요.",
+      "zh_HK": "我阿姨係鋼琴老師，個人好溫柔。",
+      "fr": "Ma tante est professeure de piano. C'est une personne très gentille."
     },
     "related": "【代名詞・家族】叔母 (人称代名詞・親族の呼称)",
     "romaji": "oba"
@@ -3323,13 +3323,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "parents"
     },
     "example": {
-      "ja": "<ruby>週末<rt>しゅうまつ</rt></ruby>は<ruby>実家<rt>じっか</rt></ruby>に<ruby>帰<rt>かえ</rt></ruby>って、<ruby>両親<rt>りょうしん</rt></ruby>とごはんを<ruby>食<rt>た</rt></ruby>べます。",
-      "en": "On weekends I return to my parents' home and eat meals with them.",
-      "zh_TW": "週末我會回老家，和父母一起吃飯。",
-      "zh_CN": "周末我会回老家，和父母一起吃饭。",
-      "ko": "주말에는 본가에 가서 부모님과 함께 식사를 합니다.",
-      "zh_HK": "週末我會返屋企，同爸爸媽媽一齊食飯。",
-      "fr": "Le week-end, je rentre chez mes parents et je mange avec eux."
+      "ja": "<ruby>日曜日<rt>にちようび</rt></ruby>に<ruby>両親<rt>りょうしん</rt></ruby>とレストランで<ruby>晩<rt>ばん</rt></ruby>ごはんを<ruby>食<rt>た</rt></ruby>べます。",
+      "en": "I will eat dinner at a restaurant with my parents on Sunday.",
+      "zh_TW": "星期天我要和父母一起在餐廳吃晚餐。",
+      "zh_CN": "星期天我要和父母一起在餐厅吃晚饭。",
+      "ko": "일요일에 부모님과 레스토랑에서 저녁을 먹어요.",
+      "zh_HK": "星期日我會同爸爸媽媽去餐廳食晚飯。",
+      "fr": "Dimanche, je vais dîner au restaurant avec mes parents."
     },
     "related": "【代名詞・家族】両親 (人称代名詞・親族の呼称)",
     "romaji": "ryoushin"
@@ -3439,13 +3439,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "épouse / femme"
     },
     "example": {
-      "ja": "<ruby>私<rt>わたし</rt></ruby>の<ruby>妻<rt>つま</rt></ruby>は<ruby>料理<rt>りょうり</rt></ruby>がとても<ruby>上手<rt>じょうず</rt></ruby>で、<ruby>毎晩<rt>まいばん</rt></ruby>おいしいご<ruby>飯<rt>はん</rt></ruby>を<ruby>作<rt>つく</rt></ruby>ってくれます。",
-      "en": "My wife is very good at cooking and makes delicious meals for me every evening.",
-      "zh_TW": "我的太太非常擅長料理，每天晚上都會做美味的飯菜給我吃。",
-      "zh_CN": "我的太太非常擅长料理，每天晚上都会做美味的饭菜给我吃。",
-      "ko": "제 아내는 요리를 아주 잘해서 매일 밤 맛있는 밥을 만들어 줍니다.",
-      "zh_HK": "我太太好叻煮嘢食，每晚都煮好餸畀我食。",
-      "fr": "Ma femme cuisine très bien et me prépare de délicieux repas tous les soirs."
+      "ja": "<ruby>私<rt>わたし</rt></ruby>の<ruby>妻<rt>つま</rt></ruby>は<ruby>料理<rt>りょうり</rt></ruby>が<ruby>好<rt>す</rt></ruby>きです。<ruby>毎晩<rt>まいばん</rt></ruby>おいしい<ruby>料理<rt>りょうり</rt></ruby>を<ruby>作<rt>つく</rt></ruby>ります。",
+      "en": "My wife likes cooking. She makes delicious food every evening.",
+      "zh_TW": "我太太喜歡做菜，每天晚上都做美味的料理。",
+      "zh_CN": "我妻子喜欢做饭，每天晚上都做美味的菜肴。",
+      "ko": "제 아내는 요리를 좋아해요. 매일 밤 맛있는 요리를 만들어요.",
+      "zh_HK": "我太太好鍾意煮嘢食，每晚都會煮好好味嘅菜。",
+      "fr": "Ma femme aime cuisiner. Elle prépare de délicieux plats tous les soirs."
     },
     "related": "【代名詞・家族】妻 (人称代名詞・親族の呼称)",
     "romaji": "tsuma"
@@ -3468,13 +3468,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "couple marié / mari et femme"
     },
     "example": {
-      "ja": "<ruby>田中<rt>たなか</rt></ruby>さんご<ruby>夫婦<rt>ふうふ</rt></ruby>はとても<ruby>仲<rt>なか</rt></ruby>が<ruby>良<rt>よ</rt></ruby>くて、いつも<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>散歩<rt>さんぽ</rt></ruby>しています。",
-      "en": "Mr. and Mrs. Tanaka are very close as a married couple, always walking together.",
-      "zh_TW": "田中夫婦感情非常好，總是兩個人一起去散步。",
-      "zh_CN": "田中夫妇感情非常好，总是两个人一起去散步。",
-      "ko": "다나카 씨 부부는 사이가 매우 좋아서 언제나 함께 산책을 합니다.",
-      "zh_HK": "田中夫婦感情好融洽，成日都一齊去散步。",
-      "fr": "Le couple Tanaka s'entend très bien et se promène toujours ensemble."
+      "ja": "<ruby>田中<rt>たなか</rt></ruby>さんの<ruby>両親<rt>りょうしん</rt></ruby>はとても<ruby>優<rt>やさ</rt></ruby>しい<ruby>夫婦<rt>ふうふ</rt></ruby>です。<ruby>毎朝<rt>まいあさ</rt></ruby><ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>散歩<rt>さんぽ</rt></ruby>します。",
+      "en": "Tanaka's parents are a very kind couple. They take a walk together every morning.",
+      "zh_TW": "田中的父母是非常溫柔的一對夫妻，每天早上都一起散步。",
+      "zh_CN": "田中的父母是非常温柔的一对夫妻，每天早上都一起散步。",
+      "ko": "다나카 씨의 부모님은 아주 다정한 부부예요. 매일 아침 함께 산책하세요.",
+      "zh_HK": "田中嘅父母係一對好溫柔嘅夫婦，每日朝早都會一齊去散步。",
+      "fr": "Les parents de Tanaka forment un couple très gentil. Ils se promènent ensemble tous les matins."
     },
     "related": "【代名詞・家族】夫婦 (人称代名詞・親族の呼称)",
     "romaji": "fuufu"
@@ -3526,13 +3526,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "chambre / pièce"
     },
     "example": {
-      "ja": "<ruby>私<rt>わたし</rt></ruby>の<ruby>部屋<rt>へや</rt></ruby>は<ruby>日当<rt>ひあ</rt></ruby>たりが<ruby>良<rt>よ</rt></ruby>くて、とても<ruby>居心地<rt>いごこち</rt></ruby>がいいです。",
-      "en": "My room gets plenty of sunlight and is very cozy.",
-      "zh_TW": "我的房間採光很好，住起來非常舒適。",
-      "zh_CN": "我的房间采光很好，住起来非常舒适。",
-      "ko": "제 방은 볕이 잘 들어서 아주 아늑하고 편안해요.",
-      "zh_HK": "我間房好通風陽光好足，住落好舒服。",
-      "fr": "Ma chambre est bien ensoleillée et très agréable à vivre."
+      "ja": "<ruby>私<rt>わたし</rt></ruby>の<ruby>部屋<rt>へや</rt></ruby>は<ruby>広<rt>ひろ</rt></ruby>いです。<ruby>大<rt>おお</rt></ruby>きい<ruby>窓<rt>まど</rt></ruby>があります。",
+      "en": "My room is spacious. It has a big window.",
+      "zh_TW": "我的房間很寬敞，有一扇大窗戶。",
+      "zh_CN": "我的房间很宽敞，有一扇大窗户。",
+      "ko": "제 방은 넓어요. 큰 창문이 있어요.",
+      "zh_HK": "我間房好闊落，仲有隻大窗。",
+      "fr": "Ma chambre est spacieuse. Elle a une grande fenêtre."
     },
     "related": "【場所・施設】部屋 (街の施設・建物・移動先)",
     "romaji": "heya"
@@ -3584,7 +3584,7 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "école primaire"
     },
     "example": {
-      "ja": "<ruby>近所<rt>きんじょ</rt></ruby>の<ruby>小学校<rt>しょうがっこう</rt></ruby>から、<ruby>子供<rt>こども</rt></ruby>たちの<ruby>元気<rt>げんき</rt></ruby>な<ruby>笑<rt>わら</rt></ruby>い<ruby>声<rt>こえ</rt></ruby>が<ruby>聞<rt>き</rt></ruby>こえてきます。",
+      "ja": "<ruby>近所<rt>きんじょ</rt></ruby>の<ruby>小学校<rt>しょうがっこう</rt></ruby>から、<ruby>子供<rt>こども</rt></ruby>たちの<ruby>元気<rt>げんき</rt></ruby>な<ruby>笑<rt>わら</rt></ruby>い<ruby>声<rt>ごえ</rt></ruby>が<ruby>聞<rt>き</rt></ruby>こえてきます。",
       "en": "From the nearby elementary school, the lively laughter of children can be heard.",
       "zh_TW": "從附近的小學傳來了孩子們元氣滿滿的笑聲。",
       "zh_CN": "从附近的小学传来了孩子们元气满满的笑声。",
@@ -3613,13 +3613,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "collège"
     },
     "example": {
-      "ja": "<ruby>中学校<rt>ちゅうがっこう</rt></ruby>の<ruby>時<rt>とき</rt></ruby>はテニス<ruby>部<rt>ぶ</rt></ruby>に<ruby>所属<rt>しょぞく</rt></ruby>して、<ruby>毎日<rt>まいにち</rt></ruby><ruby>汗<rt>あせ</rt></ruby>を<ruby>流<rt>なが</rt></ruby>していました。",
-      "en": "In middle school, I belonged to the tennis club and practiced hard every day.",
-      "zh_TW": "國中時我參加了網球社，每天都在球場上揮灑汗水。",
-      "zh_CN": "初中时我参加了网球社，每天都在球场上挥洒汗水。",
-      "ko": "중학교 때는 테니스부에 소속되어 매일 땀을 흘리며 연습했어요.",
-      "zh_HK": "中學嗰陣我入咗網球學會，日日都練到成身汗。",
-      "fr": "Au collège, j'étais dans le club de tennis et je m'entraînais dur tous les jours."
+      "ja": "<ruby>家<rt>いえ</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くに<ruby>大<rt>おお</rt></ruby>きい<ruby>中学校<rt>ちゅうがっこう</rt></ruby>があります。",
+      "en": "There is a big junior high school near my house.",
+      "zh_TW": "我家附近有一所很大的國中。",
+      "zh_CN": "我家附近有一所很大的中学。",
+      "ko": "집 근처에 큰 중학교가 있어요.",
+      "zh_HK": "我屋企附近有間好大嘅中學。",
+      "fr": "Il y a un grand collège près de chez moi."
     },
     "related": "【場所・施設】中学校 (街の施設・建物・移動先)",
     "romaji": "chuugakkou"
@@ -3700,13 +3700,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "banque"
     },
     "example": {
-      "ja": "<ruby>生活費<rt>せいかつひ</rt></ruby>を<ruby>下<rt>お</rt></ruby>ろすために、<ruby>駅前<rt>えきまえ</rt></ruby>の<ruby>銀行<rt>ぎんこう</rt></ruby>のATMに<ruby>寄<rt>よ</rt></ruby>りました。",
-      "en": "To withdraw living expenses, I stopped by the ATM at the bank in front of the station.",
-      "zh_TW": "為了提領生活費，我順路去了車站前銀行的ATM。",
-      "zh_CN": "为了提取生活费，我顺路去了车站前银行的ATM。",
-      "ko": "생활비를 찾기 위해 역 앞 은행 ATM에 들렀어요.",
-      "zh_HK": "為咗撳啲生活費，我去咗站前銀行嘅櫃員機撳錢。",
-      "fr": "Pour retirer de l'argent de poche, je suis passé au distributeur de la banque devant la gare."
+      "ja": "<ruby>駅<rt>えき</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>に<ruby>銀行<rt>ぎんこう</rt></ruby>があります。<ruby>今日<rt>きょう</rt></ruby>、<ruby>銀行<rt>ぎんこう</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きます。",
+      "en": "There is a bank in front of the station. I will go to the bank today.",
+      "zh_TW": "車站前面有一家銀行，我今天要去銀行。",
+      "zh_CN": "车站前面有一家银行，我今天要去银行。",
+      "ko": "역 앞에 은행이 있어요. 오늘 은행에 갈 거예요.",
+      "zh_HK": "車站前面有間銀行，我今日要去銀行。",
+      "fr": "Il y a une banque devant la gare. Je vais à la banque aujourd'hui."
     },
     "related": "【場所・施設】銀行 (街の施設・建物・移動先)",
     "romaji": "ginkou"
@@ -3729,13 +3729,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "bureau de poste"
     },
     "example": {
-      "ja": "<ruby>海外<rt>かいがい</rt></ruby>にいる<ruby>友達<rt>ともだち</rt></ruby>にプレゼントを<ruby>送<rt>おく</rt></ruby>るため、<ruby>郵便局<rt>ゆうびんきょく</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きました。",
-      "en": "I went to the post office to send a present to my friend living overseas.",
-      "zh_TW": "為了寄禮物給海外的朋友，我去了郵局。",
-      "zh_CN": "为了寄礼物给海外的朋友，我去了邮局。",
-      "ko": "해외에 있는 친구에게 선물을 보내기 위해 우체국에 갔어요.",
-      "zh_HK": "去郵局寄份禮物畀外國嘅好朋友。",
-      "fr": "Je suis allé à la poste pour envoyer un cadeau à un ami qui vit à l'étranger."
+      "ja": "<ruby>郵便局<rt>ゆうびんきょく</rt></ruby>で<ruby>切手<rt>きって</rt></ruby>を<ruby>買<rt>か</rt></ruby>いました。<ruby>友達<rt>ともだち</rt></ruby>に<ruby>手紙<rt>てがみ</rt></ruby>を<ruby>出<rt>だ</rt></ruby>します。",
+      "en": "I bought stamps at the post office. I will send a letter to my friend.",
+      "zh_TW": "我在郵局買了郵票，要寄信給朋友。",
+      "zh_CN": "我在邮局买了邮票，要给朋友寄信。",
+      "ko": "우체국에서 우표를 샀어요. 친구에게 편지를 보낼 거예요.",
+      "zh_HK": "我喺郵局買咗郵票，要寄信畀朋友。",
+      "fr": "J'ai acheté des timbres à la poste. Je vais envoyer une lettre à mon ami."
     },
     "related": "【場所・施設】郵便局 (街の施設・建物・移動先)",
     "romaji": "yuubinkyoku"
@@ -3787,13 +3787,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "hôpital"
     },
     "example": {
-      "ja": "<ruby>熱<rt>ねつ</rt></ruby>が38<ruby>度<rt>ど</rt></ruby>まで<ruby>上<rt>あ</rt></ruby>がったので、<ruby>近<rt>ちか</rt></ruby>くの<ruby>病院<rt>びょういん</rt></ruby>で<ruby>診<rt>み</rt></ruby>てもらいました。",
-      "en": "Since my fever rose to 38 degrees, I got examined at a nearby hospital.",
-      "zh_TW": "因為燒到了38度，我去附近的醫院掛號看診了。",
-      "zh_CN": "因为烧到了38度，我去附近的医院挂号看诊了。",
-      "ko": "열이 38도까지 올라서 근처 병원에서 진료를 받았어요.",
-      "zh_HK": "燒到三十八度咁高，即刻去咗附近間診所睇醫生。",
-      "fr": "Comme ma fièvre est montée à 38 degrés, je me suis fait examiner à l'hôpital voisin."
+      "ja": "<ruby>昨日<rt>きのう</rt></ruby>、<ruby>風邪<rt>かぜ</rt></ruby>をひきました。<ruby>今日<rt>きょう</rt></ruby>、<ruby>病院<rt>びょういん</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きます。",
+      "en": "I caught a cold yesterday. I am going to the hospital today.",
+      "zh_TW": "我昨天感冒了，今天要去醫院。",
+      "zh_CN": "我昨天感冒了，今天要去医院。",
+      "ko": "어제 감기에 걸렸어요. 오늘 병원에 갈 거예요.",
+      "zh_HK": "我尋日冷親呀，今日要去醫院睇醫生。",
+      "fr": "J'ai attrapé un rhume hier. Je vais à l'hôpital aujourd'hui."
     },
     "related": "【場所・施設】病院 (街の施設・建物・移動先)",
     "romaji": "byouin"
@@ -3845,13 +3845,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "cantine / réfectoire"
     },
     "example": {
-      "ja": "お<ruby>昼休<rt>ひるやす</rt></ruby>みになると、<ruby>学食<rt>がくしょく</rt></ruby>の<ruby>定食<rt>ていしょく</rt></ruby>を<ruby>食<rt>た</rt></ruby>べる<ruby>学生<rt>がくせい</rt></ruby>で<ruby>食堂<rt>しょくどう</rt></ruby>がいっぱいになります。",
-      "en": "During lunch break, the cafeteria becomes packed with students eating set meals.",
-      "zh_TW": "到了午休時間，食堂就會擠滿來吃學生定食的學生。",
-      "zh_CN": "到了午休时间，食堂就会挤满来吃学生定食的学生。",
-      "ko": "점심시간이 되면 학식 정식을 먹으려는 학생들로 식당이 꽉 차요.",
-      "zh_HK": "到咗食晏時間，間飯堂迫滿晒排隊食學生餐嘅同學。",
-      "fr": "Pendant la pause déjeuner, la cantine est comble d'étudiants qui mangent leur menu du jour."
+      "ja": "<ruby>昼<rt>ひる</rt></ruby>ごはんは<ruby>毎日<rt>まいにち</rt></ruby>、<ruby>大学<rt>だいがく</rt></ruby>の<ruby>食堂<rt>しょくどう</rt></ruby>で<ruby>食<rt>た</rt></ruby>べます。",
+      "en": "I eat lunch at the university cafeteria every day.",
+      "zh_TW": "我每天都在大學的餐廳吃午餐。",
+      "zh_CN": "我每天都在大学的食堂吃午饭。",
+      "ko": "점심은 매일 대학교 식당에서 먹어요.",
+      "zh_HK": "我每日都會喺大學飯堂食晏。",
+      "fr": "Je déjeune tous les jours à la cafétéria de l'université."
     },
     "related": "【場所・施設】食堂 (街の施設・建物・移動先)",
     "romaji": "shokudou"
@@ -3874,13 +3874,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "gare / station"
     },
     "example": {
-      "ja": "A: <ruby>明日<rt>あした</rt></ruby>の<ruby>待ち合<rt>まちあ</rt></ruby>わせはどこにする？<br/>B: <ruby>新宿駅<rt>しんじゅくえき</rt></ruby>の<ruby>東口<rt>ひがしぐち</rt></ruby>の<ruby>改札<rt>かいさつ</rt></ruby><ruby>前<rt>まえ</rt></ruby>はどう？",
-      "en": "A: Where should we meet up tomorrow?<br>B: How about in front of Shinjuku Station's East Exit ticket gates?",
-      "zh_TW": "A: 明天的碰頭地點選在哪裡好？<br>B: 新宿站東口剪票口前怎麼樣？",
-      "zh_CN": "A: 明天的碰头地点选在哪里好？<br>B: 新宿站东口检票口前怎么样？",
-      "ko": "A: 내일 어디서 만날까?<br>B: 신주쿠역 동쪽 출구 개찰구 앞은 어때?",
-      "zh_HK": "A: 聽日約喺邊度等好啊？<br>B: 新宿站東口出閘位前面好唔好？",
-      "fr": "A: Où se donne-t-on rendez-vous demain ?<br>B: Que dis-tu de devant les portillons de la sortie Est de la gare de Shinjuku ?"
+      "ja": "A: <ruby>明日<rt>あした</rt></ruby>、どこで<ruby>会<rt>あ</rt></ruby>いますか？ B: <ruby>駅<rt>えき</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>で<ruby>会<rt>あ</rt></ruby>いましょう。",
+      "en": "A: Where shall we meet tomorrow? B: Let's meet in front of the station.",
+      "zh_TW": "A: 明天我們在哪裡見面？ B: 我們在車站前面見面吧。",
+      "zh_CN": "A: 明天我们在哪里见面？ B: 我们在车站前面见面吧。",
+      "ko": "A: 내일 어디서 만날까요? B: 역 앞에서 만나요.",
+      "zh_HK": "A: 聽日喺邊度等呀？ B: 喺車站門口等啦。",
+      "fr": "A : Où nous retrouvons-nous demain ? B : Retrouvons-nous devant la gare."
     },
     "related": "【場所・施設】駅 (街の施設・建物・移動先)",
     "romaji": "eki"
@@ -3903,13 +3903,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "magasin / boutique"
     },
     "example": {
-      "ja": "<ruby>商店街<rt>しょうてんがい</rt></ruby>の<ruby>小<rt>ちい</rt></ruby>さなお<ruby>店<rt>みせ</rt></ruby>で、<ruby>手作<rt>てづく</rt></ruby>りの<ruby>美味<rt>おい</rt></ruby>しいお<ruby>菓子<rt>かし</rt></ruby>を<ruby>見<rt>み</rt></ruby>つけました。",
-      "en": "In a small shop on the shopping street, I found delicious handmade sweets.",
-      "zh_TW": "在商店街的一家小店裡，我發現了美味的手作點心。",
-      "zh_CN": "在商店街的一家小店里，我发现了美味的手作点心。",
-      "ko": "상점가의 작은 가게에서 맛있는 수제 과자를 발견했어요.",
-      "zh_HK": "喺商店街間小店度，畀我搵到好好食嘅自家手製甜品。",
-      "fr": "Dans une petite boutique de la rue commerçante, j'ai déniché de délicieuses pâtisseries artisanales."
+      "ja": "<ruby>駅<rt>えき</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くに<ruby>小<rt>ちい</rt></ruby>さいパンの<ruby>店<rt>みせ</rt></ruby>があります。とてもおいしいです。",
+      "en": "There is a small bakery near the station. It's very delicious.",
+      "zh_TW": "車站附近有一家小麵包店，非常好吃。",
+      "zh_CN": "车站附近有一家小面包店，非常好吃。",
+      "ko": "역 근처에 작은 빵집이 있어요. 아주 맛있어요.",
+      "zh_HK": "車站附近有間細細哋嘅麵包店，啲麵包好好食。",
+      "fr": "Il y a une petite boulangerie près de la gare. C'est très délicieux."
     },
     "related": "【場所・施設】店 (街の施設・建物・移動先)",
     "romaji": "mise"
@@ -4019,13 +4019,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "bureau"
     },
     "example": {
-      "ja": "<ruby>荷物<rt>にもつ</rt></ruby>の<ruby>受け取<rt>うけと</rt></ruby>り<ruby>確認<rt>かくにん</rt></ruby>のため、ビルの<ruby>管理事務所<rt>かんりじむしょ</rt></ruby>へ<ruby>立<rt>た</rt></ruby>ち<ruby>寄<rt>よ</rt></ruby>りました。",
-      "en": "To confirm parcel delivery, I dropped by the building management office.",
-      "zh_TW": "為了確認包裹簽收，我順路去了大樓管理事務所。",
-      "zh_CN": "为了确认包裹签收，我顺路去了大楼管理事务所。",
-      "ko": "택배 수령 확인을 위해 건물 관리사무소에 들렀어요.",
-      "zh_HK": "為咗簽收件包裹，我去咗大廈管理處問下。",
-      "fr": "Pour confirmer la réception d'un colis, je suis passé au bureau de gestion de l'immeuble."
+      "ja": "<ruby>会社<rt>かいしゃ</rt></ruby>の<ruby>事務所<rt>じむしょ</rt></ruby>は<ruby>三階<rt>さんがい</rt></ruby>です。",
+      "en": "The company office is on the third floor.",
+      "zh_TW": "公司的辦公室在三樓。",
+      "zh_CN": "公司的办公室在三楼。",
+      "ko": "회사 사무실은 3층이에요.",
+      "zh_HK": "公司嘅寫字樓喺三樓。",
+      "fr": "Le bureau de l'entreprise est au troisième étage."
     },
     "related": "【場所・施設】事務所 (街の施設・建物・移動先)",
     "romaji": "jimusho"
@@ -4077,13 +4077,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "réception / accueil"
     },
     "example": {
-      "ja": "ビルに<ruby>入<rt>はい</rt></ruby>ったら、まず<ruby>受付<rt>うけつけ</rt></ruby>で<ruby>入館<rt>にゅうかん</rt></ruby><ruby>証<rt>しょう</rt></ruby>を<ruby>受け取<rt>うけと</rt></ruby>ってください。",
-      "en": "When you enter the building, please first pick up your visitor badge at the reception desk.",
-      "zh_TW": "進入大樓時，請先在一樓接待櫃台領取入館證。",
-      "zh_CN": "进入大楼时，请先在一楼接待柜台领取入馆证。",
-      "ko": "빌딩에 들어가시면 먼저 안내 데스크에서 방문증을 받아주세요.",
-      "zh_HK": "入到大廈之後，記得先去接待處登記拎張訪客證。",
-      "fr": "En entrant dans l'immeuble, veuillez d'abord récupérer votre badge visiteur à l'accueil."
+      "ja": "<ruby>入口<rt>いりぐち</rt></ruby>の<ruby>横<rt>よこ</rt></ruby>に<ruby>受付<rt>うけつけ</rt></ruby>があります。まず<ruby>受付<rt>うけつけ</rt></ruby>へ<ruby>行<rt>い</rt></ruby>ってください。",
+      "en": "There is a reception desk next to the entrance. Please go to the reception desk first.",
+      "zh_TW": "入口旁邊有櫃檯，請先到櫃檯報到。",
+      "zh_CN": "入口旁边有前台，请先去前台。",
+      "ko": "입구 옆에 안내 데스크가 있어요. 먼저 안내 데스크로 가 주세요.",
+      "zh_HK": "入口隔離有個接待處，請你先去接待處。",
+      "fr": "Il y a une réception à côté de l'entrée. Veuillez d'abord aller à la réception."
     },
     "related": "【場所・施設】受付 (街の施設・建物・移動先)",
     "romaji": "uketsuke"
@@ -4106,13 +4106,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "escalier"
     },
     "example": {
-      "ja": "<ruby>健康<rt>けんこう</rt></ruby>のために、エレベーターを<ruby>使<rt>つか</rt></ruby>わずに<ruby>階段<rt>かいだん</rt></ruby>を<ruby>上<rt>のぼ</rt></ruby>るようにしています。",
-      "en": "For my health, I make an effort to take the stairs instead of using the elevator.",
-      "zh_TW": "為了健康，我盡量不搭電梯，改走樓梯上樓。",
-      "zh_CN": "为了健康，我尽量不坐电梯，改走楼梯上楼。",
-      "ko": "건강을 위해 엘리베이터 대신 계단을 걸어 올라가려고 해요.",
-      "zh_HK": "為咗健康著想，我平時盡量唔搭升降機改行樓梯。",
-      "fr": "Pour ma santé, j'essaie de monter par les escaliers plutôt que de prendre l'ascenseur."
+      "ja": "<ruby>二階<rt>にかい</rt></ruby>の<ruby>教室<rt>きょうしつ</rt></ruby>へ<ruby>階段<rt>かいだん</rt></ruby>で<ruby>行<rt>い</rt></ruby>きます。",
+      "en": "I take the stairs to the classroom on the second floor.",
+      "zh_TW": "我走樓梯去二樓的教室。",
+      "zh_CN": "我走楼梯去二楼的教室。",
+      "ko": "2층 교실에 계단으로 가요.",
+      "zh_HK": "我行樓梯去二樓嘅課室。",
+      "fr": "Je prends les escaliers pour aller à la salle de classe au deuxième étage."
     },
     "related": "【場所・施設】階段 (街の施設・建物・移動先)",
     "romaji": "kaidan"
@@ -4193,13 +4193,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "toit"
     },
     "example": {
-      "ja": "<ruby>天気<rt>てんき</rt></ruby>のいいお<ruby>昼休<rt>ひるやす</rt></ruby>みに、オフィスの<ruby>屋上<rt>おくじょう</rt></ruby>で<ruby>街<rt>まち</rt></ruby>の<ruby>景色<rt>けしき</rt></ruby>を<ruby>眺<rt>なが</rt></ruby>めながらお<ruby>弁当<rt>べんとう</rt></ruby>を<ruby>食<rt>た</rt></ruby>べました。",
-      "en": "During lunch break on a sunny day, I ate my bento on the office rooftop while gazing at the city view.",
-      "zh_TW": "天氣晴朗的午休時間，我在辦公大樓頂樓一邊眺望城市景色一邊吃便當。",
-      "zh_CN": "天气晴朗的午休时间，我在办公大楼顶楼一边眺望城市景色一边吃便当。",
-      "ko": "날씨 좋은 점심시간에 회사 옥상에서 도시 풍경을 바라보며 도시락을 먹었어요.",
-      "zh_HK": "好天嗰陣放晏，上咗公司天台邊睇風景邊食便當好舒服。",
-      "fr": "Pendant la pause déjeuner par beau temps, j'ai mangé mon bento sur le toit de l'immeuble avec vue sur la ville."
+      "ja": "<ruby>今日<rt>きょう</rt></ruby>はいい<ruby>天気<rt>てんき</rt></ruby>です。ビルの<ruby>屋上<rt>おくじょう</rt></ruby>でお<ruby>弁当<rt>べんとう</rt></ruby>を<ruby>食<rt>た</rt></ruby>べましょう。",
+      "en": "The weather is nice today. Let's eat our bento on the rooftop of the building.",
+      "zh_TW": "今天天氣很好，我們去大樓的頂樓吃便當吧。",
+      "zh_CN": "今天天气很好，我们去大楼的屋顶吃便当吧。",
+      "ko": "오늘은 날씨가 좋아요. 빌딩 옥상에서 도시락을 먹어요.",
+      "zh_HK": "今日天氣咁好，我哋去大廈天台食飯盒啦。",
+      "fr": "Il fait beau aujourd'hui. Mangeons notre bento sur le toit de l'immeuble."
     },
     "related": "【場所・施設】屋上 (街の施設・建物・移動先)",
     "romaji": "okujou"
@@ -4222,13 +4222,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "parc d'attractions"
     },
     "example": {
-      "ja": "<ruby>週末<rt>しゅうまつ</rt></ruby>に<ruby>家族<rt>かぞく</rt></ruby>で<ruby>遊園地<rt>ゆうえんち</rt></ruby>へ<ruby>行<rt>い</rt></ruby>って、<ruby>大観<rt>たいかん</rt></ruby><ruby>覧<rt>らん</rt></ruby><ruby>車<rt>くるま</rt></ruby>やジェットコースターに<ruby>乗<rt>の</rt></ruby>りました。",
-      "en": "On the weekend, I went to the amusement park with my family and rode the giant Ferris wheel and roller coaster.",
-      "zh_TW": "週末我和家人去遊樂園，搭了摩天輪和雲霄飛車。",
-      "zh_CN": "周末我和家人去游乐园，坐了摩天轮和过山车。",
-      "ko": "주말에 가족들과 놀이공원에 가서 대관람차와 롤러코스터를 탔어요.",
-      "zh_HK": "放假同屋企人去主題樂園玩，坐咗摩天輪同過山車好刺激。",
-      "fr": "Ce week-end, je suis allé au parc d'attractions en famille et nous sommes montés sur la grande roue et les montagnes russes."
+      "ja": "<ruby>日曜日<rt>にちようび</rt></ruby>に<ruby>家族<rt>かぞく</rt></ruby>と<ruby>遊園地<rt>ゆうえんち</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きました。とても<ruby>楽<rt>たの</rt></ruby>しかったです。",
+      "en": "I went to the amusement park with my family on Sunday. It was very fun.",
+      "zh_TW": "星期天我和家人一起去了遊樂園，非常開心。",
+      "zh_CN": "星期天我和家人一起去了游乐园，非常开心。",
+      "ko": "일요일에 가족과 놀이공원에 갔어요. 아주 즐거웠어요.",
+      "zh_HK": "星期日我同屋企人去咗遊樂場，玩得好開心。",
+      "fr": "Dimanche, je suis allé au parc d'attractions avec ma famille. C'était très amusant."
     },
     "related": "【場所・施設】遊園地 (街の施設・建物・移動先)",
     "romaji": "yuuenchi"
@@ -4251,13 +4251,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "bibliothèque"
     },
     "example": {
-      "ja": "<ruby>静<rt>しず</rt></ruby>かな<ruby>図書館<rt>としょかん</rt></ruby>の<ruby>窓際<rt>まどぎわ</rt></ruby>の<ruby>席<rt>せき</rt></ruby>で、<ruby>資格<rt>しかく</rt></ruby><ruby>試験<rt>しけん</rt></ruby>の<ruby>勉強<rt>べんきょう</rt></ruby>に<ruby>集中<rt>しゅうちゅう</rt></ruby>しました。",
-      "en": "At a quiet window seat in the library, I concentrated on studying for my certification exam.",
-      "zh_TW": "在安靜的圖書館靠窗座位上，我專心準備證照考試。",
-      "zh_CN": "在安静的图书馆靠窗座位上，我专心准备资格考试。",
-      "ko": "조용한 도서관 창가 자리에 앉아 자격증 시험공부에 집중했어요.",
-      "zh_HK": "喺圖書館好靜嘅窗邊位，專心溫緊證書專業試。",
-      "fr": "Assis à une table tranquille près de la fenêtre à la bibliothèque, je me suis concentré sur mes révisions d'examen."
+      "ja": "<ruby>土曜日<rt>どようび</rt></ruby>はいつも<ruby>図書館<rt>としょかん</rt></ruby>で<ruby>日本語<rt>にほんご</rt></ruby>を<ruby>勉強<rt>べんきょう</rt></ruby>します。",
+      "en": "On Saturdays, I always study Japanese at the library.",
+      "zh_TW": "星期六我總是在圖書館學日語。",
+      "zh_CN": "星期六我总是在图书馆学日语。",
+      "ko": "토요일에는 항상 도서관에서 일본어를 공부해요.",
+      "zh_HK": "星期六我通常都會去圖書館溫日文。",
+      "fr": "Le samedi, j'étudie toujours le japonais à la bibliothèque."
     },
     "related": "【場所・施設】図書館 (街の施設・建物・移動先)",
     "romaji": "toshokan"
@@ -4280,13 +4280,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "musée d'art"
     },
     "example": {
-      "ja": "<ruby>週末<rt>しゅうまつ</rt></ruby>に<ruby>美術館<rt>びじゅつかん</rt></ruby>へ<ruby>行<rt>い</rt></ruby>って、<ruby>好<rt>す</rt></ruby>きな<ruby>画家<rt>がか</rt></ruby>の<ruby>特別展<rt>とくべつてん</rt></ruby>をゆっくり<ruby>鑑賞<rt>かんしょう</rt></ruby>しました。",
-      "en": "I went to the art museum on the weekend and leisurely admired a special exhibition of my favorite painter.",
-      "zh_TW": "週末我去美術館，悠閒地欣賞了喜愛畫家的特別畫展。",
-      "zh_CN": "周末我去美术馆，悠闲地欣赏了喜爱画家的特别画展。",
-      "ko": "주말에 미술관에 가서 좋아하는 화가의 특별전을 여유롭게 감상했어요.",
-      "zh_HK": "週末去咗藝術館，好仔細咁欣賞咗自己最鍾意嗰位畫家嘅特展。",
-      "fr": "Le week-end, je suis allé au musée des beaux-arts pour apprécier l'exposition temporaire de mon peintre préféré."
+      "ja": "<ruby>昨日<rt>きのう</rt></ruby>、<ruby>友達<rt>ともだち</rt></ruby>と<ruby>美術館<rt>びじゅつかん</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きました。きれいな<ruby>絵<rt>え</rt></ruby>をたくさん<ruby>見<rt>み</rt></ruby>ました。",
+      "en": "Yesterday I went to an art museum with my friend. I saw many beautiful paintings.",
+      "zh_TW": "昨天我和朋友去了美術館，看了很多漂亮的畫。",
+      "zh_CN": "昨天我和朋友去了美术馆，看了很多漂亮的画。",
+      "ko": "어제 친구와 미술관에 갔어요. 아름다운 그림을 많이 봤어요.",
+      "zh_HK": "尋日我同朋友去咗美術館，睇咗好多靚畫。",
+      "fr": "Hier, je suis allé au musée d'art avec mon ami. J'ai vu beaucoup de beaux tableaux."
     },
     "related": "【場所・施設】美術館 (街の施設・建物・移動先)",
     "romaji": "bijutsukan"
@@ -4309,13 +4309,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "cinéma"
     },
     "example": {
-      "ja": "<ruby>映画館<rt>えいがかん</rt></ruby>の<ruby>大画面<rt>だいがめん</rt></ruby>と<ruby>迫力<rt>はくりょく</rt></ruby>のある<ruby>音響<rt>おんきょう</rt></ruby>で<ruby>見<rt>み</rt></ruby>るアクション<ruby>映画<rt>えいが</rt></ruby>は<ruby>最高<rt>さいこう</rt></ruby>です。",
-      "en": "Watching an action movie on the big screen with powerful theater sound is the absolute best.",
-      "zh_TW": "在電影院大螢幕與震撼音效下看動作片，感受是最棒的。",
-      "zh_CN": "在电影院大银幕与震撼音效下看动作片，感受是最棒的。",
-      "ko": "영화관의 큰 화면과 웅장한 사운드로 보는 액션 영화는 최고예요.",
-      "zh_HK": "去戲院用大銀幕同環迴立體聲睇動作片，真係爽到爆。",
-      "fr": "Regarder un film d'action sur grand écran avec un son puissant au cinéma, c'est ce qu'il y a de mieux."
+      "ja": "<ruby>週末<rt>しゅうまつ</rt></ruby>に<ruby>映画館<rt>えいがかん</rt></ruby>で<ruby>新<rt>あたら</rt></ruby>しい<ruby>映画<rt>えいが</rt></ruby>を<ruby>見<rt>み</rt></ruby>ました。",
+      "en": "I watched a new movie at the movie theater on the weekend.",
+      "zh_TW": "週末我在電影院看了一部新電影。",
+      "zh_CN": "周末我在电影院看了一部新电影。",
+      "ko": "주말에 영화관에서 새 영화를 봤어요.",
+      "zh_HK": "週末我喺戲院睇咗套新戲。",
+      "fr": "J'ai vu un nouveau film au cinéma ce week-end."
     },
     "related": "【場所・施設】映画館 (街の施設・建物・移動先)",
     "romaji": "eigakan"
@@ -4396,13 +4396,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "chat"
     },
     "example": {
-      "ja": "<ruby>家<rt>いえ</rt></ruby>で<ruby>白<rt>しろ</rt></ruby>い<ruby>猫<rt>ねこ</rt></ruby>を<ruby>飼<rt>か</rt></ruby>っています。とてもおとなしいです。",
-      "en": "I have a white cat at home. It is very gentle.",
-      "zh_TW": "我家裡養了一隻白貓，非常乖巧。",
-      "zh_CN": "我家里养了一只白猫，非常乖巧。",
-      "ko": "집에서 흰 고양이를 키우고 있습니다. 아주 얌전해요.",
-      "zh_HK": "我屋企養咗隻白貓，好乖好聽話。",
-      "fr": "J'ai un chat blanc à la maison. Il est très calme."
+      "ja": "<ruby>私<rt>わたし</rt></ruby>の<ruby>家<rt>いえ</rt></ruby>に<ruby>白<rt>しろ</rt></ruby>い<ruby>猫<rt>ねこ</rt></ruby>がいます。とてもかわいいです。",
+      "en": "There is a white cat at my house. It's very cute.",
+      "zh_TW": "我家有一隻白貓，非常可愛。",
+      "zh_CN": "我家有一只白猫，非常可爱。",
+      "ko": "저희 집에 하얀 고양이가 있어요. 아주 귀여워요.",
+      "zh_HK": "我屋企有隻白色貓仔，好得意㗎。",
+      "fr": "J'ai un chat blanc à la maison. Il est très mignon."
     },
     "related": "【生き物】猫 (動物・存在には「います」を使用)",
     "romaji": "neko"
@@ -4425,13 +4425,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "vache / bœuf"
     },
     "example": {
-      "ja": "<ruby>牧場<rt>ぼくじょう</rt></ruby>で<ruby>牛<rt>うし</rt></ruby>を<ruby>見<rt>み</rt></ruby>て、<ruby>新鮮<rt>しんせん</rt></ruby>なミルクを<ruby>飲<rt>の</rt></ruby>みました。",
-      "en": "I saw cows at the farm and drank fresh milk.",
-      "zh_TW": "在牧場看了牛，還喝了新鮮的牛奶。",
-      "zh_CN": "在牧场看了牛，还喝了新鲜的牛奶。",
-      "ko": "목장에서 소를 보고 신선한 우유를 마셨습니다.",
-      "zh_HK": "喺牧場睇咗牛牛，仲飲咗新鮮牛奶。",
-      "fr": "J'ai vu des vaches à la ferme et bu du lait frais."
+      "ja": "<ruby>動物園<rt>どうぶつえん</rt></ruby>で<ruby>大<rt>おお</rt></ruby>きい<ruby>牛<rt>うし</rt></ruby>を<ruby>見<rt>み</rt></ruby>ました。",
+      "en": "I saw a big cow at the zoo.",
+      "zh_TW": "我在動物園看到了大牛。",
+      "zh_CN": "我在动物园看到了大牛。",
+      "ko": "동물원에서 큰 소를 봤어요.",
+      "zh_HK": "我喺動物園見到一隻大牛。",
+      "fr": "J'ai vu une grande vache au zoo."
     },
     "related": "【生き物】牛 (動物・存在には「います」を使用)",
     "romaji": "ushi"
@@ -4454,13 +4454,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "cochon / porc"
     },
     "example": {
-      "ja": "<ruby>牧場<rt>ぼくじょう</rt></ruby>には<ruby>小<rt>ちい</rt></ruby>さくて<ruby>可愛<rt>かわい</rt></ruby>い<ruby>子豚<rt>こぶた</rt></ruby>がたくさんいました。",
-      "en": "There were many small, cute piglets at the farm.",
-      "zh_TW": "牧場裡有很多小巧可愛的小豬。",
-      "zh_CN": "牧场里有很多小巧可爱的小猪。",
-      "ko": "목장에는 작고 귀여운 새끼 돼지들이 많이 있었습니다.",
-      "zh_HK": "牧場度有好多又細又得意嘅小豬。",
-      "fr": "Il y avait beaucoup de petits porcelets mignons à la ferme."
+      "ja": "あそこに<ruby>小<rt>ちい</rt></ruby>さい<ruby>豚<rt>ぶた</rt></ruby>がいます。とてもかわいいです。",
+      "en": "There is a small pig over there. It's very cute.",
+      "zh_TW": "那裡有一隻小豬，非常可愛。",
+      "zh_CN": "那里有一只小猪，非常可爱。",
+      "ko": "저기에 작은 돼지가 있어요. 아주 귀여워요.",
+      "zh_HK": "嗰度有隻豬仔呀，好得意！",
+      "fr": "Il y a un petit cochon là-bas. Il est très mignon."
     },
     "related": "【生き物】豚 (動物・存在には「います」を使用)",
     "romaji": "buta"
@@ -4657,13 +4657,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "girafe"
     },
     "example": {
-      "ja": "きりんは<ruby>首<rt>くび</rt></ruby>がとても<ruby>長<rt>なが</rt></ruby>くて、<ruby>高<rt>たか</rt></ruby>い<ruby>木<rt>き</rt></ruby>の<ruby>葉<rt>は</rt></ruby>を<ruby>食<rt>た</rt></ruby>べます。",
-      "en": "Giraffes have very long necks and eat leaves from tall trees.",
-      "zh_TW": "長頸鹿的脖子很長，會吃高大樹木上的葉子。",
-      "zh_CN": "长颈鹿的脖子很长，会吃高大树木上的叶子。",
-      "ko": "기린은 목이 매우 길어서 높은 나무의 잎을 먹습니다.",
+      "ja": "きりんは<ruby>首<rt>くび</rt></ruby>がとても<ruby>長<rt>なが</rt></ruby>いです。<ruby>高<rt>たか</rt></ruby>い<ruby>木<rt>き</rt></ruby>の<ruby>葉<rt>は</rt></ruby>を<ruby>食<rt>た</rt></ruby>べます。",
+      "en": "Giraffes have very long necks. They eat leaves from tall trees.",
+      "zh_TW": "長頸鹿的脖子非常長，會吃高樹上的葉子。",
+      "zh_CN": "长颈鹿的脖子非常长，吃高树上的叶子。",
+      "ko": "기린은 목이 아주 길어요. 높은 나무의 잎을 먹어요.",
       "zh_HK": "長頸鹿條頸好長，會食高樹上面嘅樹葉。",
-      "fr": "Les girafes ont un très long cou et mangent les feuilles des grands arbres."
+      "fr": "Les girafes ont un très long cou. Elles mangent les feuilles des grands arbres."
     },
     "related": "【生き物】きりん (動物・存在には「います」を使用)",
     "romaji": "kirin"
@@ -4686,13 +4686,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "serpent"
     },
     "example": {
-      "ja": "<ruby>山<rt>やま</rt></ruby>を<ruby>歩<rt>ある</rt></ruby>くときは、<ruby>足元<rt>あしもと</rt></ruby>の<ruby>蛇<rt>へび</rt></ruby>に<ruby>気<rt>き</rt></ruby>をつけてください。",
-      "en": "When walking in the mountains, please watch out for snakes underfoot.",
-      "zh_TW": "在山裡行走時，請小心腳下的蛇。",
-      "zh_CN": "在山里行走时，请小心脚下的蛇。",
-      "ko": "산을 걸을 때는 발밑의 뱀을 조심하세요.",
-      "zh_HK": "行山嗰陣，請小心腳底下嘅蛇。",
-      "fr": "Lorsque vous marchez en montagne, faites attention aux serpents sous vos pieds."
+      "ja": "<ruby>山<rt>やま</rt></ruby>の<ruby>道<rt>みち</rt></ruby>で<ruby>長<rt>なが</rt></ruby>い<ruby>蛇<rt>へび</rt></ruby>を<ruby>見<rt>み</rt></ruby>ました。",
+      "en": "I saw a long snake on the mountain path.",
+      "zh_TW": "我在山路上看到了一條長蛇。",
+      "zh_CN": "我在山路上看到了一条长蛇。",
+      "ko": "산길에서 긴 뱀을 봤어요.",
+      "zh_HK": "我喺山路見到一條好長嘅蛇。",
+      "fr": "J'ai vu un long serpent sur le chemin de montagne."
     },
     "related": "【生き物】蛇 (動物・存在には「います」を使用)",
     "romaji": "hebi"
@@ -4715,13 +4715,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "ours"
     },
     "example": {
-      "ja": "<ruby>山<rt>やま</rt></ruby>に<ruby>登<rt>のぼ</rt></ruby>るときは、<ruby>熊<rt>くま</rt></ruby>よけの<ruby>鈴<rt>すず</rt></ruby>をつけます。",
-      "en": "When climbing mountains, people attach a bear bell.",
-      "zh_TW": "去爬山的時候，會戴上驅熊鈴鐺。",
-      "zh_CN": "去爬山的时候，会戴上防熊铃铛。",
-      "ko": "산에 오를 때는 곰 퇴치용 방울을 답니다.",
-      "zh_HK": "去行山嗰陣，會帶個防熊鈴鐺。",
-      "fr": "En faisant de la randonnée en montagne, on porte une cloche anti-ours."
+      "ja": "<ruby>動物園<rt>どうぶつえん</rt></ruby>に<ruby>大<rt>おお</rt></ruby>きい<ruby>茶色<rt>ちゃいろ</rt></ruby>の<ruby>熊<rt>くま</rt></ruby>がいます。",
+      "en": "There is a big brown bear at the zoo.",
+      "zh_TW": "動物園裡有一隻很大的棕色熊。",
+      "zh_CN": "动物园里有一只很大的棕色熊。",
+      "ko": "동물원에 큰 갈색 곰이 있어요.",
+      "zh_HK": "動物園入面有隻好大嘅啡色熊。",
+      "fr": "Il y a un grand ours brun au zoo."
     },
     "related": "【生き物】熊 (動物・存在には「います」を使用)",
     "romaji": "kuma"
@@ -4976,13 +4976,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "élève du primaire"
     },
     "example": {
-      "ja": "<ruby>近所<rt>きんじょ</rt></ruby>の<ruby>小学生<rt>しょうがくせい</rt></ruby>たちが、<ruby>元気<rt>げんき</rt></ruby>に<ruby>登校<rt>とうこう</rt></ruby>しています。",
-      "en": "Elementary school students in the neighborhood are cheerfully heading to school.",
-      "zh_TW": "附近的小學生們精神飽滿地上學去。",
-      "zh_CN": "附近的小学生们精神饱满地上学去。",
-      "ko": "이웃의 초등학생들이 활기차게 등교하고 있습니다.",
-      "zh_HK": "附近嘅小學生好有精神咁返學。",
-      "fr": "Les écoliers du quartier vont joyeusement à l'école."
+      "ja": "<ruby>私<rt>わたし</rt></ruby>の<ruby>妹<rt>いもうと</rt></ruby>は<ruby>小学生<rt>しょうがくせい</rt></ruby>です。<ruby>毎朝<rt>まいあさ</rt></ruby><ruby>元気<rt>げんき</rt></ruby>に<ruby>学校<rt>がっこう</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きます。",
+      "en": "My younger sister is an elementary school student. She goes to school cheerfully every morning.",
+      "zh_TW": "我妹妹是小學生，每天早上都很有精神地去上學。",
+      "zh_CN": "我妹妹是小学生，每天早上都很有精神地去上学。",
+      "ko": "제 여동생은 초등학생이에요. 매일 아침 활기차게 학교에 가요.",
+      "zh_HK": "我細妹係小學生，每日朝早都好精靈咁返學。",
+      "fr": "Ma petite sœur est à l'école primaire. Elle va à l'école pleine d'énergie tous les matins."
     },
     "related": "【職業・身分】小学生 (仕事や社会的立場を表す語彙)",
     "romaji": "shougakusei"
@@ -5121,13 +5121,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "femme / personne féminine"
     },
     "example": {
-      "ja": "<ruby>受付<rt>うけつけ</rt></ruby>に<ruby>親切<rt>しんせつ</rt></ruby>な<ruby>女性<rt>じょせい</rt></ruby>のスタッフがいて、<ruby>案内<rt>あんない</rt></ruby>してくれました。",
-      "en": "There was a kind female staff member at the reception who guided me.",
-      "zh_TW": "接待處有一位親切的女性工作人員為我帶路導引。",
-      "zh_CN": "接待处有一位亲切的女性工作人员为我带路导引。",
-      "ko": "안내 데스크에 친절한 여성 직원이 있어서 안내해 주었습니다.",
-      "zh_HK": "接待處有位好親切嘅女職員為我帶路。",
-      "fr": "Il y avait une hôtesse d'accueil très gentille à la réception qui m'a guidé."
+      "ja": "<ruby>受付<rt>うけつけ</rt></ruby>の<ruby>女性<rt>じょせい</rt></ruby>はとても<ruby>親切<rt>しんせつ</rt></ruby>です。",
+      "en": "The woman at the reception desk is very kind.",
+      "zh_TW": "櫃檯的那位女性非常親切。",
+      "zh_CN": "前台的那位女性非常亲切。",
+      "ko": "안내 데스크의 여성분은 아주 친절해요.",
+      "zh_HK": "接待處嗰位女士好親切好有禮貌。",
+      "fr": "La femme à la réception est très aimable."
     },
     "related": "【職業・身分】女性 (仕事や社会的立場を表す語彙)",
     "romaji": "josei / onna"
@@ -5208,13 +5208,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "médecin"
     },
     "example": {
-      "ja": "<ruby>体調<rt>たいちょう</rt></ruby>が<ruby>悪<rt>わる</rt></ruby>いので、<ruby>病院<rt>びょういん</rt></ruby>で<ruby>医者<rt>いしゃ</rt></ruby>に<ruby>診<rt>み</rt></ruby>てもらいました。",
-      "en": "Since I wasn't feeling well, I had a doctor examine me at the hospital.",
-      "zh_TW": "因為身體不舒服，我去醫院讓醫生看診。",
-      "zh_CN": "因为身体不舒服，我去医院让医生看诊。",
-      "ko": "몸 상태가 좋지 않아서 병원에서 의사에게 진찰을 받았습니다.",
-      "zh_HK": "因為唔多舒服，所以去咗醫院睇醫生。",
-      "fr": "Comme je ne me sentais pas bien, je me suis fait examiner par un médecin à l'hôpital."
+      "ja": "<ruby>私<rt>わたし</rt></ruby>の<ruby>兄<rt>あに</rt></ruby>は<ruby>病院<rt>びょういん</rt></ruby>の<ruby>医者<rt>いしゃ</rt></ruby>です。とても<ruby>親切<rt>しんせつ</rt></ruby>な<ruby>人<rt>ひと</rt></ruby>です。",
+      "en": "My older brother is a doctor at a hospital. He is a very kind person.",
+      "zh_TW": "我哥哥是醫院的醫生，是一個非常親切的人。",
+      "zh_CN": "我哥哥是医院的医生，是一个非常亲切的人。",
+      "ko": "저희 형은 병원 의사예요. 아주 친절한 사람이에요.",
+      "zh_HK": "我阿哥係醫院醫生，個人好親切。",
+      "fr": "Mon grand frère est médecin à l'hôpital. C'est une personne très gentille."
     },
     "related": "【職業・身分】医者 (仕事や社会的立場を表す語彙)",
     "romaji": "isha"
@@ -5295,13 +5295,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "professeur / maître"
     },
     "example": {
-      "ja": "A: <ruby>日本語<rt>にほんご</rt></ruby>を<ruby>教<rt>おし</rt></ruby>えてくれた<ruby>先生<rt>せんせい</rt></ruby>にお<ruby>礼<rt>れい</rt></ruby>の<ruby>手紙<rt>てがみ</rt></ruby>を<ruby>書<rt>か</rt></ruby>きました。<br/>B: きっと<ruby>先生<rt>せんせい</rt></ruby>も<ruby>喜<rt>よろこ</rt></ruby>んでくれますね！",
-      "en": "A: I wrote a thank-you letter to the teacher who taught me Japanese. B: I'm sure the teacher will be delighted!",
-      "zh_TW": "A: 我寫了一封感謝信給教我日語的老師。 B: 老師一定會非常高興的！",
-      "zh_CN": "A: 我写了一封感谢信给教我日语的老师。 B: 老师一定会非常高兴的！",
-      "ko": "A: 일본어를 가르쳐 주신 선생님께 감사의 편지를 썼어요. B: 분명 선생님도 기뻐하실 거예요!",
-      "zh_HK": "A: 我寫咗封感謝信俾教我日文嘅老師呀。 B: 老師睇到一定會好開心！",
-      "fr": "A: J'ai écrit une lettre de remerciement au professeur qui m'a enseigné le japonais. B: Je suis sûr que le professeur sera ravi !"
+      "ja": "A: <ruby>田中<rt>たなか</rt></ruby><ruby>先生<rt>せんせい</rt></ruby>はどんな<ruby>先生<rt>せんせい</rt></ruby>ですか？ B: とても<ruby>優<rt>やさ</rt></ruby>しい<ruby>先生<rt>せんせい</rt></ruby>です。",
+      "en": "A: What kind of teacher is Tanaka-sensei? B: He is a very kind teacher.",
+      "zh_TW": "A: 田中老師是怎樣的老師？ B: 他是一位非常溫柔的老師。",
+      "zh_CN": "A: 田中老师是怎样的老师？ B: 他是一位非常温柔的老师。",
+      "ko": "A: 다나카 선생님은 어떤 분이세요? B: 아주 상냥한 선생님이세요.",
+      "zh_HK": "A: 田中老師係點嘅老師呀？ B: 佢係一位好溫柔嘅老師。",
+      "fr": "A : Comment est le professeur Tanaka ? B : C'est un professeur très gentil."
     },
     "related": "【職業・身分】先生 (仕事や社会的立場を表す語彙)",
     "romaji": "sensei"
@@ -5411,13 +5411,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "chauffeur"
     },
     "example": {
-      "ja": "バスの<ruby>運転手<rt>うんてんしゅ</rt></ruby>さんが、<ruby>笑顔<rt>えがお</rt></ruby>で<ruby>挨拶<rt>あいさつ</rt></ruby>してくれました。",
-      "en": "The bus driver greeted me with a warm smile.",
-      "zh_TW": "公車司機面帶微笑地向我打了招呼。",
-      "zh_CN": "公交车司机面带微笑地向我打了招呼。",
-      "ko": "버스 기사님이 웃는 얼굴로 인사해 주셨습니다.",
-      "zh_HK": "巴士司機笑面迎人咁同我打招呼。",
-      "fr": "Le chauffeur de bus m'a salué avec le sourire."
+      "ja": "バスの<ruby>運転手<rt>うんてんしゅ</rt></ruby>さんはとても<ruby>親切<rt>しんせつ</rt></ruby>でした。",
+      "en": "The bus driver was very kind.",
+      "zh_TW": "公車司機非常親切。",
+      "zh_CN": "公交车司机非常亲切。",
+      "ko": "버스 기사님이 아주 친절하셨어요.",
+      "zh_HK": "個巴士司機好好人好親切。",
+      "fr": "Le chauffeur de bus était très aimable."
     },
     "related": "【職業・身分】運転手 (仕事や社会的立場を表す語彙)",
     "romaji": "untenshu"
@@ -5440,13 +5440,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "vendeur(euse) / employé(e)"
     },
     "example": {
-      "ja": "コンビニの<ruby>店員<rt>てんいん</rt></ruby>さんが、とても<ruby>丁寧<rt>ていねい</rt></ruby>に<ruby>対応<rt>たいおう</rt></ruby>してくれました。",
-      "en": "The convenience store clerk assisted me very politely.",
-      "zh_TW": "便利商店的店員非常親切有禮地接待了我。",
-      "zh_CN": "便利店的店员非常亲切有礼地接待了我。",
-      "ko": "편의점 점원이 아주 친절하고 정중하게 응대해 주었습니다.",
-      "zh_HK": "便利店個店員態度好好、好有禮貌咁幫我。",
-      "fr": "L'employé de la supérette s'est occupé de moi très poliment."
+      "ja": "カフェの<ruby>店員<rt>てんいん</rt></ruby>さんはとても<ruby>優<rt>やさ</rt></ruby>しいです。",
+      "en": "The staff at the cafe are very kind.",
+      "zh_TW": "咖啡廳的店員非常溫柔。",
+      "zh_CN": "咖啡店的店员非常友善。",
+      "ko": "카페 직원분이 아주 상냥해요.",
+      "zh_HK": "間咖啡店嘅店員好溫柔好好人。",
+      "fr": "Le personnel du café est très gentil."
     },
     "related": "【職業・身分】店員 (仕事や社会的立場を表す語彙)",
     "romaji": "ten'in"
@@ -5527,13 +5527,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "acteur"
     },
     "example": {
-      "ja": "A: あのドラマの<ruby>俳優<rt>はいゆう</rt></ruby>さん、<ruby>演技<rt>えんぎ</rt></ruby>がとても<ruby>上手<rt>じょうず</rt></ruby>ですね。<br/>B: ええ、<ruby>私<rt>わたし</rt></ruby>も<ruby>大好<rt>だいす</rt></ruby>きな<ruby>俳優<rt>はいゆう</rt></ruby>です。",
-      "en": "A: The actor in that drama is really good at acting, isn't he?<br/>B: Yes, he's an actor I love too.",
-      "zh_TW": "A: 那部日劇的男演員演技真的很棒呢。<br/>B: 是啊，也是我很喜歡的一位演員。",
-      "zh_CN": "A: 那部日剧的男演员演技真的很棒呢。<br/>B: 是啊，也是我很喜欢的一位演员。",
-      "ko": "A: 그 드라마에 나오는 배우, 연기를 정말 잘하네요.<br/>B: 네, 저도 아주 좋아하는 배우예요.",
-      "zh_HK": "A: 嗰套劇個男主角演技真係好叻喎。<br/>B: 係呀，佢都係我好鍾意嘅演員嚟㗎。",
-      "fr": "A: L'acteur de cette série joue vraiment très bien, n'est-ce pas ?<br/>B: Oui, c'est aussi un acteur que j'adore."
+      "ja": "A: あの<ruby>映画<rt>えいが</rt></ruby>の<ruby>俳優<rt>はいゆう</rt></ruby>さんはかっこいいですね。 B: はい、<ruby>私<rt>わたし</rt></ruby>も<ruby>大好<rt>だいす</rt></ruby>きな<ruby>俳優<rt>はいゆう</rt></ruby>です。",
+      "en": "A: The actor in that movie is handsome, isn't he? B: Yes, he is my favorite actor too.",
+      "zh_TW": "A: 那部電影的演員真帥呢。 B: 是啊，他也是我非常喜歡的演員。",
+      "zh_CN": "A: 那部电影的演员真帅啊。 B: 是啊，他也是我非常喜欢的演员。",
+      "ko": "A: 저 영화 배우 정말 멋있네요. B: 네, 저도 정말 좋아하는 배우예요.",
+      "zh_HK": "A: 嗰套戲嘅男演員好靚仔呀！ B: 係呀，我都好鍾意佢㗎。",
+      "fr": "A : L'acteur de ce film est vraiment beau, n'est-ce pas ? B : Oui, c'est aussi un acteur que j'adore."
     },
     "related": "【職業・身分】俳優 (仕事や社会的立場を表す語彙)",
     "romaji": "haiyuu"
@@ -5614,13 +5614,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "carte / plan"
     },
     "example": {
-      "ja": "スマートフォンの<ruby>地図<rt>ちず</rt></ruby>を<ruby>見<rt>み</rt></ruby>ながら、レストランへ<ruby>向<rt>む</rt></ruby>かいました。",
-      "en": "I headed to the restaurant while looking at the map on my smartphone.",
-      "zh_TW": "一邊看著智慧型手機上的地圖，一邊前往餐廳。",
-      "zh_CN": "一边看着智能手机上的地图，一边前往餐厅。",
-      "ko": "스마트폰 지도를 보면서 식당으로 향했습니다.",
-      "zh_HK": "一路睇住手機個地圖，一路行去間餐廳度。",
-      "fr": "Je me suis dirigé vers le restaurant en regardant la carte sur mon smartphone."
+      "ja": "この<ruby>地図<rt>ちず</rt></ruby>を<ruby>見<rt>み</rt></ruby>てください。ここが<ruby>駅<rt>えき</rt></ruby>です。",
+      "en": "Please look at this map. This is the station.",
+      "zh_TW": "請看這張地圖，這裡就是車站。",
+      "zh_CN": "请看这张地图，这里就是车站。",
+      "ko": "이 지도를 보세요. 여기가 역이에요.",
+      "zh_HK": "請睇下呢幅地圖，呢度就係車站。",
+      "fr": "Veuillez regarder cette carte. Voici la gare."
     },
     "related": "【地理・地名】地図 (国名・地域・行政区画)",
     "romaji": "chizu"
@@ -5672,13 +5672,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "préfecture"
     },
     "example": {
-      "ja": "<ruby>沖縄県<rt>おきなわけん</rt></ruby>へ<ruby>旅行<rt>りょこう</rt></ruby>に<ruby>行<rt>い</rt></ruby>きました。<ruby>海<rt>うみ</rt></ruby>がとてもきれいで、たのしかったです。",
-      "en": "I traveled to Okinawa Prefecture. The sea was very beautiful and I had a lot of fun.",
-      "zh_TW": "我去了沖繩縣旅行。大海非常漂亮，玩得很開心。",
-      "zh_CN": "我去了冲绳县旅行。大海非常漂亮，玩得很开心。",
-      "ko": "오키나와현으로 여행을 갔습니다. 바다가 아주 아름다웠고 즐거웠습니다.",
-      "zh_HK": "我去咗沖繩縣旅行。個海好靚，玩得好開心。",
-      "fr": "Je suis allé en voyage dans la préfecture d'Okinawa. La mer était magnifique et je me suis beaucoup amusé."
+      "ja": "<ruby>夏休<rt>なつやす</rt></ruby>みに<ruby>沖縄県<rt>おきなわけん</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きました。<ruby>海<rt>うみ</rt></ruby>がとてもきれいでした。",
+      "en": "I went to Okinawa Prefecture during summer vacation. The sea was very beautiful.",
+      "zh_TW": "暑假我去了沖繩縣，大海非常美麗。",
+      "zh_CN": "暑假我去了冲绳县，大海非常美丽。",
+      "ko": "여름방학에 오키나와현에 갔어요. 바다가 정말 예뻤어요.",
+      "zh_HK": "暑假我去咗沖繩縣，個海好靚呀。",
+      "fr": "Je suis allé dans la préfecture d'Okinawa pendant les vacances d'été. La mer était magnifique."
     },
     "related": "【地理・地名】県 (国名・地域・行政区画)",
     "romaji": "ken"
@@ -5701,13 +5701,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "ville / bourg"
     },
     "example": {
-      "ja": "この<ruby>町<rt>まち</rt></ruby>は<ruby>静<rt>しず</rt></ruby>かで、とても<ruby>住<rt>す</rt></ruby>みやすいです。",
-      "en": "This town is quiet and very easy to live in.",
-      "zh_TW": "這座小鎮很安靜，非常宜居。",
-      "zh_CN": "这座小镇很安静，非常宜居。",
-      "ko": "이 동네는 조용하고 살기 아주 좋습니다.",
-      "zh_HK": "呢個小鎮好安靜，好舒服好住。",
-      "fr": "Cette ville est calme et très agréable à vivre."
+      "ja": "この<ruby>町<rt>まち</rt></ruby>はとても<ruby>静<rt>しず</rt></ruby>かです。<ruby>公園<rt>こうえん</rt></ruby>もたくさんあります。",
+      "en": "This town is very quiet. There are also many parks.",
+      "zh_TW": "這個城鎮非常安靜，也有很多公園。",
+      "zh_CN": "这个小镇非常安静，也有很多公园。",
+      "ko": "이 마을은 아주 조용해요. 공원도 많이 있어요.",
+      "zh_HK": "呢個市鎮好靜，仲有好多公園。",
+      "fr": "Cette ville est très calme. Il y a aussi beaucoup de parcs."
     },
     "related": "【地理・地名】町 (国名・地域・行政区画)",
     "romaji": "machi"
@@ -6020,13 +6020,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "États-Unis"
     },
     "example": {
-      "ja": "<ruby>親友<rt>しんゆう</rt></ruby>は<ruby>今<rt>いま</rt></ruby><ruby>アメリカ<rt>あめりか</rt></ruby>のニューヨークに<ruby>住<rt>す</rt></ruby>んでいて、<ruby>毎日<rt>まいにち</rt></ruby><ruby>連絡<rt>れんらく</rt></ruby>を<ruby>取<rt>と</rt></ruby>り<ruby>合<rt>あ</rt></ruby>っています。",
-      "en": "My best friend now lives in New York, America, and we keep in touch every day.",
-      "zh_TW": "我的摯友現在住在美國紐約，我們每天都有聯絡。",
-      "zh_CN": "我的挚友现在住在美国纽约，我们每天都有联系。",
-      "ko": "절친한 친구는 지금 미국 뉴욕에 살고 있어서 매일 연락을 주고받고 있습니다.",
-      "zh_HK": "我最好嘅朋友依家喺美國紐約住，我哋每日都會傾計。",
-      "fr": "Mon meilleur ami vit actuellement à New York aux États-Unis, et nous restons en contact tous les jours."
+      "ja": "<ruby>来年<rt>らいねん</rt></ruby>、アメリカへ<ruby>旅行<rt>りょこう</rt></ruby>に<ruby>行<rt>い</rt></ruby>きたいです。",
+      "en": "I want to go on a trip to America next year.",
+      "zh_TW": "明年我想去美國旅行。",
+      "zh_CN": "明年我想去美国旅行。",
+      "ko": "내년에 미국으로 여행을 가고 싶어요.",
+      "zh_HK": "出年我想去美國旅行。",
+      "fr": "L'année prochaine, je veux partir en voyage aux États-Unis."
     },
     "related": "【地理・地名】アメリカ (国名・地域・行政区画)",
     "romaji": "amerika"
@@ -6137,13 +6137,13 @@ window.INITIAL_VOCAB_DATA = [
       "ja": "アジアの島・地域"
     },
     "example": {
-      "ja": "A: <ruby>台湾<rt>たいわん</rt></ruby>へ<ruby>行<rt>い</rt></ruby>ったことがありますか？<br/>B: はい、<ruby>夜市<rt>よいち</rt></ruby>のグルメがとてもおいしかったです！",
-      "en": "A: Have you ever been to Taiwan?<br/>B: Yes, the night market street food was delicious!",
-      "zh_TW": "A: 你去過台灣嗎？<br/>B: 是的，夜市的小吃美食真的太美味了！",
-      "zh_CN": "A: 你去过台湾吗？<br/>B: 是的，夜市的小吃美食真的太好吃了！",
-      "ko": "A: 대만에 가본 적이 있나요?<br/>B: 네, 야시장의 길거리 음식이 정말 맛있었어요!",
-      "zh_HK": "A: 你去過台灣未呀？<br/>B: 去過呀，夜市啲小食真係超級好食！",
-      "fr": "A: Êtes-vous déjà allé à Taïwan ?<br/>B: Oui, la street food des marchés de nuit était délicieuse !"
+      "ja": "<ruby>先月<rt>せんげつ</rt></ruby>、<ruby>台湾<rt>たいわん</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きました。<ruby>料理<rt>りょうり</rt></ruby>がとてもおいしかったです。",
+      "en": "I went to Taiwan last month. The food was very delicious.",
+      "zh_TW": "上個月我去了台灣，那裡的料理非常好吃。",
+      "zh_CN": "上个月我去了台湾，那里的料理非常好吃。",
+      "ko": "지난달에 대만에 갔어요. 음식이 정말 맛있었어요.",
+      "zh_HK": "上個月我去咗台灣，啲嘢食好好味。",
+      "fr": "Je suis allé à Taïwan le mois dernier. La cuisine était délicieuse."
     },
     "related": "アジアの島・地域を指す名詞です。",
     "romaji": "taiwan"
@@ -6253,13 +6253,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "corps"
     },
     "example": {
-      "ja": "<ruby>健康<rt>けんこう</rt></ruby>のために、<ruby>体<rt>からだ</rt></ruby>をしっかり<ruby>動<rt>うご</rt></ruby>かして<ruby>運動<rt>うんどう</rt></ruby>しましょう。",
-      "en": "For good health, let's move our bodies and exercise regularly.",
-      "zh_TW": "為了身體健康，讓我們多活動身體好好運動吧。",
-      "zh_CN": "为了身体健康，让我们多活动身体好好运动吧。",
-      "ko": "건강을 위해 몸을 부지런히 움직여 운동합시다.",
-      "zh_HK": "為咗身體健康，大家要多啲郁動身體做運動啦。",
-      "fr": "Pour être en bonne santé, bougeons bien le corps et faisons du sport."
+      "ja": "<ruby>毎日<rt>まいにち</rt></ruby>、たくさん<ruby>歩<rt>ある</rt></ruby>きます。<ruby>体<rt>からだ</rt></ruby>にとてもいいです。",
+      "en": "I walk a lot every day. It is very good for the body.",
+      "zh_TW": "我每天都走很多路，對身體非常好。",
+      "zh_CN": "我每天都走很多路，对身体非常好。",
+      "ko": "매일 많이 걸어요. 몸에 아주 좋아요.",
+      "zh_HK": "我每日都行好多路，對身體好好。",
+      "fr": "Je marche beaucoup tous les jours. C'est très bon pour le corps."
     },
     "related": "【身体部位】体 (人体の名称・健康や症状の表現)",
     "romaji": "karada"
@@ -6340,13 +6340,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "eye"
     },
     "example": {
-      "ja": "パソコンを<ruby>長時間<rt>ちょうじかん</rt></ruby><ruby>使<rt>つか</rt></ruby>ったので、<ruby>目<rt>め</rt></ruby>が<ruby>少<rt>すこ</rt></ruby>し<ruby>疲<rt>つか</rt></ruby>れました。",
-      "en": "Since I used the computer for a long time, my eyes are a little tired.",
-      "zh_TW": "因為長時間使用電腦，眼睛有點累了。",
-      "zh_CN": "因为长时间使用电脑，眼睛有点累了。",
-      "ko": "컴퓨터를 오랫동안 사용해서 눈이 조금 피로합니다.",
-      "zh_HK": "用咗好耐電腦，對眼有少少攰。",
-      "fr": "Comme j'ai utilisé l'ordinateur pendant longtemps, j'ai les yeux un peu fatigués."
+      "ja": "<ruby>今日<rt>きょう</rt></ruby>はたくさん<ruby>本<rt>ほん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>みました。<ruby>目<rt>め</rt></ruby>が<ruby>少<rt>すこ</rt></ruby>し<ruby>疲<rt>つか</rt></ruby>れました。",
+      "en": "I read a lot of books today. My eyes are a little tired.",
+      "zh_TW": "今天看了很多書，眼睛有點累了。",
+      "zh_CN": "今天看了很多书，眼睛有点累了。",
+      "ko": "오늘 책을 많이 읽었어요. 눈이 조금 피곤해요.",
+      "zh_HK": "今日睇咗好多書，對眼有啲攰。",
+      "fr": "J'ai beaucoup lu aujourd'hui. Mes yeux sont un peu fatigués."
     },
     "related": "【身体部位】目 (人体の名称・健康や症状の表現)",
     "romaji": "me"
@@ -6369,13 +6369,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "nose"
     },
     "example": {
-      "ja": "<ruby>花粉症<rt>かふんしょう</rt></ruby>の<ruby>季節<rt>きせつ</rt></ruby>なので、<ruby>鼻<rt>はな</rt></ruby>がむずむずします。",
-      "en": "Since it's pollen allergy season, my nose is ticklish.",
-      "zh_TW": "因為是花粉症的季節，鼻子癢癢的。",
-      "zh_CN": "因为是花粉症的季节，鼻子痒痒的。",
-      "ko": "꽃가루 알레르기 계절이라 코가 간질간질합니다.",
-      "zh_HK": "因為係鼻敏感花粉症季節，個鼻痕痕地。",
-      "fr": "C'est la saison des allergies au pollen, donc j'ai le nez qui chatouille."
+      "ja": "<ruby>象<rt>ぞう</rt></ruby>は<ruby>鼻<rt>はな</rt></ruby>がとても<ruby>長<rt>なが</rt></ruby>いです。",
+      "en": "Elephants have very long noses.",
+      "zh_TW": "大象的鼻子非常長。",
+      "zh_CN": "大象的鼻子非常长。",
+      "ko": "코끼리는 코가 아주 길어요.",
+      "zh_HK": "大象個鼻好長。",
+      "fr": "Les éléphants ont un très long nez."
     },
     "related": "【身体部位】鼻 (人体の名称・健康や症状の表現)",
     "romaji": "hana"
@@ -6427,13 +6427,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "ear"
     },
     "example": {
-      "ja": "A: <ruby>耳<rt>みみ</rt></ruby>がよく<ruby>聞<rt>き</rt></ruby>こえません。<br/>B: <ruby>病院<rt>びょういん</rt></ruby>の<ruby>耳鼻科<rt>じびか</rt></ruby>で<ruby>診<rt>み</rt></ruby>てもらいましょう。",
-      "en": "A: My ears cannot hear well.<br/>B: Let's get them checked at an ENT clinic.",
-      "zh_TW": "A: 我的耳朵聽不太清楚。<br/>B: 去醫院的耳鼻喉科看一下吧。",
-      "zh_CN": "A: 我的耳朵听不太清楚。<br/>B: 去医院的耳鼻喉科看一下吧。",
-      "ko": "A: 귀가 잘 들리지 않아요.<br/>B: 이비인후과 병원에서 진료를 받아 봅시다.",
-      "zh_HK": "A: 我隻耳聽得唔係好清。<br/>B: 不如去睇下耳鼻喉科啦。",
-      "fr": "A: Je n'entends pas bien des oreilles.<br/>B: Allons consulter chez un ORL à l'hôpital."
+      "ja": "うさぎは<ruby>耳<rt>みみ</rt></ruby>がとても<ruby>長<rt>なが</rt></ruby>いです。かわいいですね。",
+      "en": "Rabbits have very long ears. They're so cute!",
+      "zh_TW": "兔子的耳朵非常長，真可愛呢。",
+      "zh_CN": "兔子的耳朵非常长，真可爱呢。",
+      "ko": "토끼는 귀가 아주 길어요. 귀엽네요.",
+      "zh_HK": "兔仔對耳仔好長，好得意呀！",
+      "fr": "Les lapins ont de très longues oreilles. Ils sont mignons !"
     },
     "related": "【身体部位】耳 (人体の名称・健康や症状の表現)",
     "romaji": "mimi"
@@ -6456,13 +6456,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "tooth / teeth"
     },
     "example": {
-      "ja": "<ruby>毎食後<rt>まいしょくご</rt></ruby>に、しっかりと<ruby>歯<rt>は</rt></ruby>を<ruby>磨<rt>みが</rt></ruby>くようにしています。",
-      "en": "I make sure to brush my teeth thoroughly after every meal.",
-      "zh_TW": "我每次吃完飯後都會認真刷牙。",
-      "zh_CN": "我每次吃完饭后都会认真刷牙。",
-      "ko": "식사 후마다 꼼꼼히 이를 닦으려고 노력합니다.",
-      "zh_HK": "我每次食完飯之後都會認真刷牙。",
-      "fr": "Je prends soin de bien me brosser les dents après chaque repas."
+      "ja": "<ruby>毎朝<rt>まいあさ</rt></ruby>、<ruby>朝<rt>あさ</rt></ruby>ごはんのあとで<ruby>歯<rt>は</rt></ruby>を<ruby>磨<rt>みが</rt></ruby>きます。",
+      "en": "I brush my teeth after breakfast every morning.",
+      "zh_TW": "我每天早上吃完早餐後都會刷牙。",
+      "zh_CN": "我每天早上吃完早饭后都会刷牙。",
+      "ko": "매일 아침 식사 후에 양치질을 해요.",
+      "zh_HK": "我每日朝早食完早餐都會刷牙。",
+      "fr": "Tous les matins, je me brosse les dents après le petit-déjeuner."
     },
     "related": "【身体部位】歯 (人体の名称・健康や症状の表現)",
     "romaji": "ha"
@@ -6514,13 +6514,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "arm"
     },
     "example": {
-      "ja": "ジムでトレーニングをして、<ruby>腕<rt>うで</rt></ruby>の<ruby>筋肉<rt>きんにく</rt></ruby>を<ruby>鍛<rt>きた</rt></ruby>えています。",
-      "en": "I train at the gym to build my arm muscles.",
-      "zh_TW": "我在健身房鍛鍊手臂的肌肉。",
-      "zh_CN": "我在健身房锻炼手臂的肌肉。",
-      "ko": "헬스장에서 운동하며 팔 근육을 단련하고 있습니다.",
-      "zh_HK": "我喺Gym房做運動，練緊手臂肌肉。",
-      "fr": "Je m'entraîne à la salle de sport pour muscler mes bras."
+      "ja": "<ruby>昨日<rt>きのう</rt></ruby>、たくさんテニスをしました。<ruby>今日<rt>きょう</rt></ruby>は<ruby>腕<rt>うで</rt></ruby>が<ruby>少<rt>すこ</rt></ruby>し<ruby>痛<rt>いた</rt></ruby>いです。",
+      "en": "I played a lot of tennis yesterday. My arm hurts a little today.",
+      "zh_TW": "昨天打了很多網球，今天手臂有點痛。",
+      "zh_CN": "昨天打了很多网球，今天手臂有点痛。",
+      "ko": "어제 테니스를 많이 쳤어요. 오늘 팔이 조금 아파요.",
+      "zh_HK": "尋日打咗好耐網球，今日隻手臂有啲痛。",
+      "fr": "J'ai beaucoup joué au tennis hier. J'ai un peu mal au bras aujourd'hui."
     },
     "related": "【身体部位】腕 (人体の名称・健康や症状の表現)",
     "romaji": "ude"
@@ -6572,13 +6572,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "leg"
     },
     "example": {
-      "ja": "<ruby>彼<rt>かれ</rt></ruby>は<ruby>背<rt>せ</rt></ruby>が<ruby>高<rt>たか</rt></ruby>くて、<ruby>脚<rt>あし</rt></ruby>がとても<ruby>長<rt>なが</rt></ruby>いモデルさんです。",
-      "en": "He is tall and is a model with very long legs.",
-      "zh_TW": "他的身材高大，是一位腿非常修長的模特兒。",
-      "zh_CN": "他的身材高大，是一位腿非常修长的模特。",
-      "ko": "그는 키가 크고 다리가 아주 긴 모델입니다.",
-      "zh_HK": "佢好高大，係一個對腳好長嘅模特兒。",
-      "fr": "Il est grand et c'est un mannequin aux jambes très longues."
+      "ja": "<ruby>兄<rt>あに</rt></ruby>は<ruby>背<rt>せ</rt></ruby>がとても<ruby>高<rt>たか</rt></ruby>いです。<ruby>脚<rt>あし</rt></ruby>も<ruby>長<rt>なが</rt></ruby>いです。",
+      "en": "My older brother is very tall. His legs are long too.",
+      "zh_TW": "我哥哥個子非常高，腿也很長。",
+      "zh_CN": "我哥哥个子非常高，腿也很长。",
+      "ko": "저희 형은 키가 아주 커요. 다리도 길어요.",
+      "zh_HK": "我阿哥好高，對腳又長。",
+      "fr": "Mon grand frère est très grand. Il a aussi de longues jambes."
     },
     "related": "【身体部位】脚 (人体の名称・健康や症状の表現)",
     "romaji": "ashi"
@@ -6601,13 +6601,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "hand"
     },
     "example": {
-      "ja": "<ruby>食事<rt>しょくじ</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>に、<ruby>石鹸<rt>せっけん</rt></ruby>できれいに<ruby>手<rt>て</rt></ruby>を<ruby>洗<rt>あら</rt></ruby>いましょう。",
-      "en": "Let's wash our hands clean with soap before eating.",
-      "zh_TW": "吃飯前，用肥皂把手洗乾淨吧。",
-      "zh_CN": "吃饭前，用肥皂把手洗干净吧。",
-      "ko": "식사 전에 비누로 손을 깨끗이 씻읍시다.",
-      "zh_HK": "食飯之前，用番梘洗乾淨對手啦。",
-      "fr": "Lavons-nous bien les mains avec du savon avant le repas."
+      "ja": "ごはんの<ruby>前<rt>まえ</rt></ruby>に、きれいに<ruby>手<rt>て</rt></ruby>を<ruby>洗<rt>あら</rt></ruby>いましょう。",
+      "en": "Let's wash our hands well before eating.",
+      "zh_TW": "吃飯前，把雙手洗乾淨吧。",
+      "zh_CN": "吃饭前，把双手洗干净吧。",
+      "ko": "식사 전에 손을 깨끗이 씻어요.",
+      "zh_HK": "食飯之前要洗乾淨隻手呀。",
+      "fr": "Lavons-nous bien les mains avant de manger."
     },
     "related": "【身体部位】手 (人体の名称・健康や症状の表現)",
     "romaji": "te"
@@ -6630,13 +6630,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "back"
     },
     "example": {
-      "ja": "<ruby>姿勢<rt>しせい</rt></ruby>をよくするために、<ruby>背中<rt>せなか</rt></ruby>をまっすぐ<ruby>伸<rt>の</rt></ruby>ばします。",
-      "en": "To improve posture, straighten your back.",
-      "zh_TW": "為了保持良好體態，請挺直背部。",
-      "zh_CN": "为了保持良好体态，请挺直背部。",
-      "ko": "자세를 바르게 하기 위해 등을 곧게 폅니다.",
-      "zh_HK": "為咗坐姿好啲，將個背脊挺直。",
-      "fr": "Pour avoir une bonne posture, tenez votre dos bien droit."
+      "ja": "<ruby>少<rt>すこ</rt></ruby>し<ruby>背中<rt>せなか</rt></ruby>が<ruby>痛<rt>いた</rt></ruby>いです。<ruby>今日<rt>きょう</rt></ruby>は<ruby>早<rt>はや</rt></ruby>く<ruby>寝<rt>ね</rt></ruby>ます。",
+      "en": "My back hurts a little. I will go to bed early today.",
+      "zh_TW": "我的背有點痛，今天早點睡。",
+      "zh_CN": "我的后背有点痛，今天早点睡。",
+      "ko": "등이 조금 아파요. 오늘은 일찍 잘 거예요.",
+      "zh_HK": "個背脊有啲痛，今日早啲瞓。",
+      "fr": "J'ai un peu mal au dos. Je vais me coucher tôt aujourd'hui."
     },
     "related": "【身体部位】背中 (人体の名称・健康や症状の表現)",
     "romaji": "senaka"
@@ -6659,13 +6659,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "shoulder"
     },
     "example": {
-      "ja": "デスクワークが<ruby>多<rt>おお</rt></ruby>いので、よく<ruby>肩<rt>かた</rt></ruby>が<ruby>凝<rt>こ</rt></ruby>ります。",
-      "en": "Since I do a lot of desk work, my shoulders often get stiff.",
-      "zh_TW": "因為經常坐辦公桌工作，肩膀常常很僵硬。",
-      "zh_CN": "因为经常坐办公桌工作，肩膀常常很僵硬。",
-      "ko": "데스크워크가 많아서 어깨가 자주 뭉칩니다.",
-      "zh_HK": "因為成日坐喺位做嘢，個菠蘿蓋同膊頭成日好攰好痛。",
-      "fr": "Comme je travaille beaucoup assis à un bureau, j'ai souvent les épaules raides."
+      "ja": "<ruby>重<rt>おも</rt></ruby>いかばんを<ruby>持<rt>も</rt></ruby>ちました。<ruby>肩<rt>かた</rt></ruby>が<ruby>少<rt>すこ</rt></ruby>し<ruby>痛<rt>いた</rt></ruby>いです。",
+      "en": "I carried a heavy bag. My shoulder hurts a little.",
+      "zh_TW": "我提了很重的包包，肩膀有點痛。",
+      "zh_CN": "我拎了很重的包，肩膀有点痛。",
+      "ko": "무거운 가방을 들었어요. 어깨가 조금 아파요.",
+      "zh_HK": "拎咗個好重嘅袋，膊頭有啲痛。",
+      "fr": "J'ai porté un sac lourd. J'ai un peu mal à l'épaule."
     },
     "related": "【身体部位】肩 (人体の名称・健康や症状の表現)",
     "romaji": "kata"
@@ -6688,13 +6688,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "eyebrow"
     },
     "example": {
-      "ja": "<ruby>美容院<rt>びよういん</rt></ruby>で<ruby>眉毛<rt>まゆげ</rt></ruby>の<ruby>形<rt>かたち</rt></ruby>をきれいに<ruby>整<rt>ととの</rt></ruby>えてもらいました。",
-      "en": "I had my eyebrows neatly shaped at the beauty salon.",
-      "zh_TW": "在美容院請造型師幫我把眉毛修整得很好看。",
-      "zh_CN": "在美容院请造型师帮我把眉毛修整得很好看。",
-      "ko": "미용실에서 눈썹 모양을 깔끔하게 다듬었습니다.",
-      "zh_HK": "去美容院叫髮型師幫我修整好對眉。",
-      "fr": "Je me suis fait épiler et dessiner les sourcils au salon de beauté."
+      "ja": "<ruby>弟<rt>おとうと</rt></ruby>の<ruby>眉毛<rt>まゆげ</rt></ruby>は<ruby>黒<rt>くろ</rt></ruby>いです。<ruby>父<rt>ちち</rt></ruby>と<ruby>同<rt>おな</rt></ruby>じです。",
+      "en": "My younger brother's eyebrows are black. They are the same as our father's.",
+      "zh_TW": "弟弟的眉毛是黑色的，和爸爸一樣。",
+      "zh_CN": "弟弟的眉毛是黑色的，和爸爸一样。",
+      "ko": "남동생 눈썹은 까매요. 아버지와 똑같아요.",
+      "zh_HK": "細佬條眉毛係黑色嘅，同爸爸一樣。",
+      "fr": "Les sourcils de mon petit frère sont noirs. Ils sont pareils à ceux de mon père."
     },
     "related": "【身体部位】眉毛 (人体の名称・健康や症状の表現)",
     "romaji": "mayuge"
@@ -6746,13 +6746,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "thumb"
     },
     "example": {
-      "ja": "スマホを<ruby>片手<rt>かたて</rt></ruby>で<ruby>操作<rt>そうさ</rt></ruby>するときは、<ruby>主<rt>おも</rt></ruby>に<ruby>親指<rt>おやゆび</rt></ruby>を<ruby>使<rt>つか</rt></ruby>います。",
-      "en": "When operating a smartphone with one hand, I mainly use my thumb.",
-      "zh_TW": "單手滑手機的時候，主要都是使用大拇指。",
-      "zh_CN": "单手玩手机的时候，主要都是使用大拇指。",
-      "ko": "스마트폰을 한 손으로 조작할 때는 주로 엄지손가락을 사용합니다.",
-      "zh_HK": "單手用電話嗰陣，主要都係用大拇指。",
-      "fr": "Quand j'utilise mon smartphone d'une seule main, je me sers principalement de mon pouce."
+      "ja": "<ruby>親指<rt>おやゆび</rt></ruby>でスマホのボタンを<ruby>押<rt>お</rt></ruby>します。",
+      "en": "I press the smartphone button with my thumb.",
+      "zh_TW": "我用大拇指按手機的按鍵。",
+      "zh_CN": "我用大拇指按手机的按键。",
+      "ko": "엄지손가락으로 스마트폰 버튼을 눌러요.",
+      "zh_HK": "用手指公撳手機個掣。",
+      "fr": "J'appuie sur le bouton du smartphone avec mon pouce."
     },
     "related": "【身体部位】親指 (人体の名称・健康や症状の表現)",
     "romaji": "oyayubi"
@@ -6833,13 +6833,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "ring finger"
     },
     "example": {
-      "ja": "<ruby>左手<rt>ひだりて</rt></ruby>の<ruby>薬指<rt>くすりゆび</rt></ruby>に、<ruby>結婚指輪<rt>けっこんゆびわ</rt></ruby>を<ruby>大切<rt>たいせつ</rt></ruby>にはめています。",
-      "en": "I cherish wearing my wedding ring on the ring finger of my left hand.",
-      "zh_TW": "在左手的無名指上，珍重地戴著結婚戒指。",
-      "zh_CN": "在左手的无名指上，珍重地戴着结婚戒指。",
-      "ko": "왼손 약지 손가락에 결혼반지를 소중히 끼고 있습니다.",
-      "zh_HK": "喺左手無名指上面，好珍惜咁戴住隻結婚戒指。",
-      "fr": "Je porte précieusement mon alliance à l'annulaire de la main gauche."
+      "ja": "きれいな<ruby>指輪<rt>ゆびわ</rt></ruby>を<ruby>左手<rt>ひだりて</rt></ruby>の<ruby>薬指<rt>くすりゆび</rt></ruby>につけます。",
+      "en": "I put a pretty ring on the ring finger of my left hand.",
+      "zh_TW": "我把漂亮的戒指戴在左手的無名指上。",
+      "zh_CN": "我把漂亮的戒指戴在左手的无名指上。",
+      "ko": "예쁜 반지를 왼손 약지에 껴요.",
+      "zh_HK": "將隻靚戒指戴喺左手無名指上面。",
+      "fr": "Je mets une jolie bague à l'annulaire de ma main gauche."
     },
     "related": "【身体部位】薬指 (人体の名称・健康や症状の表現)",
     "romaji": "kusuriyubi"
@@ -6862,13 +6862,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "little finger / pinky"
     },
     "example": {
-      "ja": "<ruby>家具<rt>かぐ</rt></ruby>の<ruby>角<rt>かど</rt></ruby>に<ruby>足<rt>あし</rt></ruby>の<ruby>小指<rt>こゆび</rt></ruby>をぶつけてしまい、とても<ruby>痛<rt>いた</rt></ruby>かったです。",
-      "en": "I stubbed my little toe on the corner of the furniture, and it hurt very much.",
-      "zh_TW": "腳的小拇指撞到了家具的邊角，痛得不得了。",
-      "zh_CN": "脚的小脚趾撞到了家具的边角，痛得不得了。",
-      "ko": "가구 모서리에 발의 새끼발가락을 부딪쳐서 너무 아팠습니다.",
-      "zh_HK": "隻腳尾指撞到傢俬角位，痛到入心入肺。",
-      "fr": "Je me suis cogné le petit orteil contre le coin d'un meuble, ça faisait extrêmement mal."
+      "ja": "<ruby>手<rt>て</rt></ruby>の<ruby>指<rt>ゆび</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で、<ruby>小指<rt>こゆび</rt></ruby>がいちばん<ruby>小<rt>ちい</rt></ruby>さいです。",
+      "en": "Among the fingers on the hand, the pinky is the smallest.",
+      "zh_TW": "在手指當中，小指是最小的。",
+      "zh_CN": "在手指当中，小指是最小的。",
+      "ko": "손가락 중에서 새끼손가락이 제일 작아요.",
+      "zh_HK": "手指入面，尾指係最細隻嘅。",
+      "fr": "Parmi les doigts de la main, l'auriculaire est le plus petit."
     },
     "related": "【身体部位】小指 (人体の名称・健康や症状の表現)",
     "romaji": "koyubi"
@@ -6891,13 +6891,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "beard / mustache / facial hair"
     },
     "example": {
-      "ja": "<ruby>父<rt>ちち</rt></ruby>は<ruby>毎朝<rt>まいあさ</rt></ruby><ruby>出社<rt>しゅっしゃ</rt></ruby>する<ruby>前<rt>まえ</rt></ruby>に、<ruby>電気<rt>でんき</rt></ruby>シェーバーで<ruby>丁寧<rt>ていねい</rt></ruby>に<ruby>髭<rt>ひげ</rt></ruby>を<ruby>剃<rt>そ</rt></ruby>ります。",
-      "en": "My father carefully shaves his beard with an electric shaver every morning before going to work.",
-      "zh_TW": "父親每天早上去上班前，都會用電動刮鬍刀仔細刮鬍子。",
-      "zh_CN": "父亲每天早上去上班前，都会用电动剃须刀仔细刮胡子。",
-      "ko": "아버지는 매일 아침 출근하기 전에 전기면도기로 수염을 깔끔하게 깎으십니다.",
-      "zh_HK": "爸爸每日朝早上班之前，都會用電鬚刨好仔細咁剃鬚。",
-      "fr": "Mon père se rase soigneusement la barbe avec un rasoir électrique chaque matin avant d'aller au travail."
+      "ja": "<ruby>父<rt>ちち</rt></ruby>の<ruby>髭<rt>ひげ</rt></ruby>は<ruby>黒<rt>くろ</rt></ruby>いです。<ruby>祖父<rt>そふ</rt></ruby>の<ruby>髭<rt>ひげ</rt></ruby>は<ruby>白<rt>しろ</rt></ruby>いです。",
+      "en": "My father's beard is black. My grandfather's beard is white.",
+      "zh_TW": "我爸爸的鬍子是黑色的，爺爺的鬍子是白色的。",
+      "zh_CN": "我爸爸的胡子是黑色的，爷爷的胡子是白色的。",
+      "ko": "아버지 수염은 까매요. 할아버지 수염은 하얘요.",
+      "zh_HK": "我爸爸啲鬚係黑色嘅，阿爺啲鬚係白色嘅。",
+      "fr": "La barbe de mon père est noire. Celle de mon grand-père est blanche."
     },
     "related": "【身体部位】髭 (人体の名称・健康や症状の表現)",
     "romaji": "hige"
@@ -7007,13 +7007,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "left"
     },
     "example": {
-      "ja": "<ruby>駅<rt>えき</rt></ruby>の<ruby>改札<rt>かいさつ</rt></ruby>を<ruby>出<rt>で</rt></ruby>て、<ruby>左<rt>ひだり</rt></ruby>に<ruby>進<rt>すす</rt></ruby>んでください。",
-      "en": "Exit the station ticket gate and please proceed to the left.",
-      "zh_TW": "出車站剪票口後，請往左邊走。",
-      "zh_CN": "出车站检票口后，请往左边走。",
-      "ko": "역 개찰구를 나와서 왼쪽으로 가세요.",
-      "zh_HK": "出咗閘機之後，請向左邊行。",
-      "fr": "Sortez des portillons de la gare et avancez vers la gauche."
+      "ja": "あの<ruby>角<rt>かど</rt></ruby>を<ruby>左<rt>ひだり</rt></ruby>へ<ruby>曲<rt>ま</rt></ruby>がってください。<ruby>銀行<rt>ぎんこう</rt></ruby>があります。",
+      "en": "Please turn left at that corner. There is a bank there.",
+      "zh_TW": "請在那個轉角向左轉，那裡有一家銀行。",
+      "zh_CN": "请在那个拐角向左转，那里有一家银行。",
+      "ko": "저 모퉁이에서 왼쪽으로 도세요. 은행이 있어요.",
+      "zh_HK": "請喺前面個街角轉左，就會見到間銀行。",
+      "fr": "Veuillez tourner à gauche à ce coin. Il y a une banque."
     },
     "related": "【語彙】ひだり (位置に関する基本語彙)",
     "romaji": "hidari"
@@ -7065,13 +7065,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "behind / in back of"
     },
     "example": {
-      "ja": "<ruby>映画館<rt>えいがかん</rt></ruby>では、<ruby>後<rt>うし</rt></ruby>ろの<ruby>席<rt>せき</rt></ruby>のほうが<ruby>画面<rt>がめん</rt></ruby>を<ruby>見<rt>み</rt></ruby>やすいです。",
-      "en": "In movie theaters, it is easier to see the screen from the back seats.",
-      "zh_TW": "在電影院裡，後面的座位比較容易看清楚螢幕。",
-      "zh_CN": "在电影院里，后面的座位比较容易看清楚屏幕。",
-      "ko": "영화관에서는 뒷자리가 화면을 보기가 더 편합니다.",
-      "zh_HK": "喺戲院入面，後面嘅位會容易睇到個熒幕啲。",
-      "fr": "Au cinéma, les sièges du fond permettent de mieux voir l'écran."
+      "ja": "<ruby>教室<rt>きょうしつ</rt></ruby>の<ruby>後<rt>うし</rt></ruby>ろに<ruby>大<rt>おお</rt></ruby>きい<ruby>時計<rt>とけい</rt></ruby>があります。",
+      "en": "There is a big clock at the back of the classroom.",
+      "zh_TW": "教室後面有一個大時鐘。",
+      "zh_CN": "教室后面有一个大时钟。",
+      "ko": "교실 뒤에 큰 시계가 있어요.",
+      "zh_HK": "課室後面有個大鐘。",
+      "fr": "Il y a une grande horloge au fond de la salle de classe."
     },
     "related": "【語彙】うしろ (位置に関する基本語彙)",
     "romaji": "ushiro"
@@ -7123,13 +7123,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "outside"
     },
     "example": {
-      "ja": "<ruby>今日<rt>きょう</rt></ruby>は<ruby>外<rt>そと</rt></ruby>がとても<ruby>寒<rt>さむ</rt></ruby>いので、コートを<ruby>着<rt>き</rt></ruby>ていきましょう。",
-      "en": "It is very cold outside today, so let's wear a coat.",
-      "zh_TW": "今天外面非常冷，穿上大衣外套再出門吧。",
-      "zh_CN": "今天外面非常冷，穿上大衣外套再出门吧。",
-      "ko": "오늘은 밖이 매우 추우니 코트를 입고 나갑시다.",
-      "zh_HK": "今日出面超級凍，著件大褸先好出去啦。",
-      "fr": "Il fait très froid dehors aujourd'hui, mettons un manteau."
+      "ja": "<ruby>今日<rt>きょう</rt></ruby>は<ruby>外<rt>そと</rt></ruby>がとても<ruby>寒<rt>さむ</rt></ruby>いです。コートを<ruby>着<rt>き</rt></ruby>ましょう。",
+      "en": "It is very cold outside today. Let's put on a coat.",
+      "zh_TW": "今天外面非常冷，穿件大衣吧。",
+      "zh_CN": "今天外面非常冷，穿件大衣吧。",
+      "ko": "오늘은 밖이 아주 추워요. 코트를 입어요.",
+      "zh_HK": "今日出面好凍呀，着件大褸啦。",
+      "fr": "Il fait très froid dehors aujourd'hui. Mettons un manteau."
     },
     "related": "【語彙】そと (位置に関する基本語彙)",
     "romaji": "soto"
@@ -7152,13 +7152,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "next to / beside"
     },
     "example": {
-      "ja": "<ruby>鈴木<rt>すずき</rt></ruby>さんの<ruby>隣<rt>となり</rt></ruby>の<ruby>席<rt>せき</rt></ruby>に<ruby>座<rt>すわ</rt></ruby>ってもいいですか？",
-      "en": "May I sit in the seat next to Suzuki?",
-      "zh_TW": "我可以坐在鈴木先生隔壁的座位嗎？",
-      "zh_CN": "我可以坐在铃木先生隔壁的座位吗？",
-      "ko": "스즈키 씨 옆자리에 앉아도 될까요?",
-      "zh_HK": "我可唔可以坐喺鈴木先生隔離個位呀？",
-      "fr": "Puis-je m'asseoir sur le siège à côté de M. Suzuki ?"
+      "ja": "<ruby>駅<rt>えき</rt></ruby>の<ruby>隣<rt>となり</rt></ruby>に<ruby>新<rt>あたら</rt></ruby>しいカフェがあります。",
+      "en": "There is a new cafe next to the station.",
+      "zh_TW": "車站旁邊有一家新開的咖啡廳。",
+      "zh_CN": "车站旁边有一家新的咖啡店。",
+      "ko": "역 옆에 새 카페가 있어요.",
+      "zh_HK": "車站隔離有間新嘅咖啡店。",
+      "fr": "Il y a un nouveau café à côté de la gare."
     },
     "related": "【語彙】となり (位置に関する基本語彙)",
     "romaji": "tonari"
@@ -7384,13 +7384,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "6"
     },
     "example": {
-      "ja": "<ruby>夕方<rt>ゆうがた</rt></ruby>6<ruby>時<rt>じ</rt></ruby>にレストランを<ruby>予約<rt>よやく</rt></ruby>しました。<br/><ruby>遅<rt>おく</rt></ruby>れないように<ruby>行<rt>い</rt></ruby>きましょう。",
-      "en": "I reserved a restaurant for 6 PM.<br>Let's go so we won't be late.",
-      "zh_TW": "預訂了傍晚六點的餐廳。<br>注意不要遲到喔。",
-      "zh_CN": "預訂了傍晚六點的餐廳。<br>注意不要遲到喔。",
-      "ko": "저녁 6시에 식당을 예약했어요.<br>늦지 않게 가요.",
-      "zh_HK": "預訂了傍晚六點的餐廳。<br>注意不要遲到喔。",
-      "fr": "I reserved a restaurant for 6 PM.<br>Let's go so we won't be late."
+      "ja": "<ruby>毎日<rt>まいにち</rt></ruby>、<ruby>朝<rt>あさ</rt></ruby><ruby>六時<rt>ろくじ</rt></ruby>に<ruby>起<rt>お</rt></ruby>きます。",
+      "en": "I wake up at 6:00 every morning.",
+      "zh_TW": "我每天早上六點起床。",
+      "zh_CN": "我每天早上六点起床。",
+      "ko": "매일 아침 6시에 일어나요.",
+      "zh_HK": "我每日朝早六點起身。",
+      "fr": "Je me lève à six heures du matin tous les jours."
     },
     "related": "【数字】6",
     "romaji": "roku"
@@ -7500,13 +7500,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "10"
     },
     "example": {
-      "ja": "テストで100<ruby>点<rt>てん</rt></ruby><ruby>満点<rt>まんてん</rt></ruby><ruby>中<rt>ちゅう</rt></ruby>、10<ruby>点<rt>てん</rt></ruby><ruby>満点<rt>まんてん</rt></ruby>を<ruby>取<rt>と</rt></ruby>りました！<br/>よくがんばりましたね。",
-      "en": "I got a perfect 10 on the quiz!<br>You did great.",
-      "zh_TW": "小考拿到滿分十分！<br>做得真棒呢。",
-      "zh_CN": "小考拿到滿分十分！<br>做得真棒呢。",
-      "ko": "퀴즈에서 10점 만점을 받았어요!<br>정말 잘했네요.",
-      "zh_HK": "小考拿到滿分十分！<br>做得真棒呢。",
-      "fr": "I got a perfect 10 on the quiz!<br>You did great."
+      "ja": "<ruby>教室<rt>きょうしつ</rt></ruby>に<ruby>学生<rt>がくせい</rt></ruby>が<ruby>十人<rt>じゅうにん</rt></ruby>います。",
+      "en": "There are ten students in the classroom.",
+      "zh_TW": "教室裡有十位學生。",
+      "zh_CN": "教室里有十名学生。",
+      "ko": "교실에 학생이 열 명 있어요.",
+      "zh_HK": "課室入面有十個學生。",
+      "fr": "Il y a dix étudiants dans la salle de classe."
     },
     "related": "【数字】10",
     "romaji": "juu"
@@ -7529,13 +7529,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "100"
     },
     "example": {
-      "ja": "100<ruby>円<rt>えん</rt></ruby>ショップで<ruby>便利<rt>べんり</rt></ruby>な<ruby>小物<rt>こもの</rt></ruby>を<ruby>買<rt>か</rt></ruby>いました。<br/><ruby>安<rt>やす</rt></ruby>くて<ruby>助<rt>たす</rt></ruby>かりますね。",
-      "en": "I bought useful gadgets at the 100-yen shop.<br>It's cheap and helpful.",
-      "zh_TW": "在百圓商店買了實用的小物品。<br>便宜又幫大忙呢。",
-      "zh_CN": "在百圓商店買了實用的小物品。<br>便宜又幫大忙呢。",
-      "ko": "100엔 숍에서 편리한 소품을 샀어요.<br>저렴해서 좋네요.",
-      "zh_HK": "在百圓商店買了實用的小物品。<br>便宜又幫大忙呢。",
-      "fr": "I bought useful gadgets at the 100-yen shop.<br>It's cheap and helpful."
+      "ja": "このノートは<ruby>百円<rt>ひゃくえん</rt></ruby>です。とても<ruby>安<rt>やす</rt></ruby>いです。",
+      "en": "This notebook is 100 yen. It's very cheap.",
+      "zh_TW": "這本筆記本一百日圓，非常便宜。",
+      "zh_CN": "这本笔记本一百日元，非常便宜。",
+      "ko": "이 노트는 100엔이에요. 아주 싸요.",
+      "zh_HK": "呢本簿一百円，好平呀。",
+      "fr": "Ce cahier coûte cent yens. Il est très bon marché."
     },
     "related": "【数字】100 (ひゃく)",
     "romaji": "hyaku"
@@ -7587,13 +7587,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "10,000"
     },
     "example": {
-      "ja": "<ruby>一<rt>いち</rt></ruby><ruby>万<rt>まん</rt></ruby><ruby>円<rt>えん</rt></ruby><ruby>札<rt>さつ</rt></ruby>をお<ruby>札入<rt>さつい</rt></ruby>れに<ruby>入<rt>い</rt></ruby>れました。<br/><ruby>落<rt>お</rt></ruby>とさないように<ruby>気<rt>き</rt></ruby>をつけます。",
-      "en": "I put a 10,000-yen bill into my wallet.<br>I'll be careful not to drop it.",
-      "zh_TW": "把一萬日圓鈔票放進了皮夾。<br>小心不要弄丟了。",
-      "zh_CN": "把一萬日圓鈔票放進了皮夾。<br>小心不要弄丟了。",
-      "ko": "1만 엔짜리 지폐를 지갑에 넣었어요.<br>잃어버리지 않게 조심할게요.",
-      "zh_HK": "把一萬日圓鈔票放進了皮夾。<br>小心不要弄丟了。",
-      "fr": "I put a 10,000-yen bill into my wallet.<br>I'll be careful not to drop it."
+      "ja": "この<ruby>時計<rt>とけい</rt></ruby>は<ruby>一万円<rt>いちまんえん</rt></ruby>です。とてもきれいです。",
+      "en": "This watch is 10,000 yen. It's very pretty.",
+      "zh_TW": "這支手錶一萬日圓，非常漂亮。",
+      "zh_CN": "这块手表一万日元，非常漂亮。",
+      "ko": "이 시계는 1만 엔이에요. 아주 예뻐요.",
+      "zh_HK": "呢隻手錶一萬円，好靚呀。",
+      "fr": "Cette montre coûte dix mille yens. Elle est très jolie."
     },
     "related": "【数字】10,000 (まん)",
     "romaji": "man"
@@ -7906,7 +7906,7 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "November"
     },
     "example": {
-      "ja": "1<ruby>1月<rt>いちがつ</rt></ruby>は<ruby>朝晩<rt>あさばん</rt></ruby>が<ruby>冷え込<rt>ひえこ</rt></ruby>みますね。<br/><ruby>温<rt>あたた</rt></ruby>かい<ruby>鍋<rt>なべ</rt></ruby><ruby>料理<rt>りょうり</rt></ruby>が<ruby>食<rt>た</rt></ruby>べたいです。",
+      "ja": "<ruby>11月<rt>じゅういちがつ</rt></ruby>は<ruby>朝晩<rt>あさばん</rt></ruby>が<ruby>冷え込<rt>ひえこ</rt></ruby>みますね。<br/><ruby>温<rt>あたた</rt></ruby>かい<ruby>鍋<rt>なべ</rt></ruby><ruby>料理<rt>りょうり</rt></ruby>が<ruby>食<rt>た</rt></ruby>べたいです。",
       "en": "It gets chilly mornings and evenings in November.<br>I want to eat hot pot.",
       "zh_TW": "十一月早晚變得很冷呢。<br>想吃熱騰騰的火鍋。",
       "zh_CN": "十一月早晚變得很冷呢。<br>想吃熱騰騰的火鍋。",
@@ -7935,7 +7935,7 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "December"
     },
     "example": {
-      "ja": "1<ruby>2月<rt>にがつ</rt></ruby>はクリスマスや<ruby>大晦日<rt>おおみそか</rt></ruby>があります。<br/><ruby>一<rt>いち</rt></ruby><ruby>年<rt>ねん</rt></ruby>があっという<ruby>間<rt>あいだ</rt></ruby>ですね。",
+      "ja": "<ruby>12月<rt>じゅうにがつ</rt></ruby>はクリスマスや<ruby>大晦日<rt>おおみそか</rt></ruby>があります。<br/><ruby>一<rt>いち</rt></ruby><ruby>年<rt>ねん</rt></ruby>があっという<ruby>間<rt>ま</rt></ruby>ですね。",
       "en": "December has Christmas and New Year's Eve.<br>A year passed by in a flash.",
       "zh_TW": "十二月有聖誕節和除夕夜。<br>一年過得真快呢。",
       "zh_CN": "十二月有聖誕節和除夕夜。<br>一年過得真快呢。",
@@ -8312,7 +8312,7 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "the 24th"
     },
     "example": {
-      "ja": "1<ruby>2月<rt>にがつ</rt></ruby><ruby>24日<rt>にじゅうよっか</rt></ruby>はクリスマスイブですね。<br/>ケーキを<ruby>予約<rt>よやく</rt></ruby>しました。",
+      "ja": "<ruby>12月<rt>じゅうにがつ</rt></ruby><ruby>24日<rt>にじゅうよっか</rt></ruby>はクリスマスイブですね。<br/>ケーキを<ruby>予約<rt>よやく</rt></ruby>しました。",
       "en": "December 24th is Christmas Eve.<br>I reserved a cake.",
       "zh_TW": "十二月二十四號是聖誕夜呢。<br>我訂了蛋糕。",
       "zh_CN": "十二月二十四號是聖誕夜呢。<br>我訂了蛋糕。",
@@ -8486,13 +8486,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "lundi"
     },
     "example": {
-      "ja": "<ruby>月曜日<rt>げつようび</rt></ruby>は<ruby>毎週<rt>まいしゅう</rt></ruby>ミーティングがあります。<br/><ruby>気持<rt>きも</rt></ruby>ちを<ruby>切り替<rt>きりか</rt></ruby>えてがんばりましょう。",
-      "en": "Every Monday we have a meeting.<br>Let's switch gears and do our best.",
-      "zh_TW": "每個星期一都有會議。<br>轉換心情一起加油吧。",
-      "zh_CN": "每個星期一都有會議。<br>轉換心情一起加油吧。",
-      "ko": "월요일에는 매주 회의가 있어요.<br>마음을 다잡고 힘내요.",
-      "zh_HK": "每個星期一都有會議。<br>轉換心情一起加油吧。",
-      "fr": "Every Monday we have a meeting.<br>Let's switch gears and do our best."
+      "ja": "<ruby>月曜日<rt>げつようび</rt></ruby>の<ruby>午前<rt>ごぜん</rt></ruby>は<ruby>日本語<rt>にほんご</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>があります。",
+      "en": "There is a Japanese class on Monday morning.",
+      "zh_TW": "星期一上午有日語課。",
+      "zh_CN": "星期一上午有日语课。",
+      "ko": "월요일 오전에는 일본어 수업이 있어요.",
+      "zh_HK": "星期一上晝有日文堂。",
+      "fr": "J'ai un cours de japonais le lundi matin."
     },
     "related": "週の始まりの曜日です。",
     "romaji": "getsuyoubi"
@@ -8544,13 +8544,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "mercredi"
     },
     "example": {
-      "ja": "<ruby>水曜日<rt>すいようび</rt></ruby>は<ruby>映画館<rt>えいがかん</rt></ruby>の<ruby>割引<rt>わりびき</rt></ruby>デーです。<br/><ruby>仕事<rt>しごと</rt></ruby><ruby>帰<rt>がえ</rt></ruby>りに<ruby>映画<rt>えいが</rt></ruby>を<ruby>見<rt>み</rt></ruby>に<ruby>行<rt>い</rt></ruby>きます。",
-      "en": "Wednesday is movie discount day.<br>I go see a movie after work.",
-      "zh_TW": "星期三是電影院優惠日。<br>下班後去看電影。",
-      "zh_CN": "星期三是電影院優惠日。<br>下班後去看電影。",
-      "ko": "수요일은 영화관 할인 데이예요.<br>퇴근길에 영화 보러 가요.",
-      "zh_HK": "星期三是電影院優惠日。<br>下班後去看電影。",
-      "fr": "Wednesday is movie discount day.<br>I go see a movie after work."
+      "ja": "<ruby>水曜日<rt>すいようび</rt></ruby>の<ruby>夜<rt>よる</rt></ruby>、<ruby>映画館<rt>えいがかん</rt></ruby>で<ruby>映画<rt>えいが</rt></ruby>を<ruby>見<rt>み</rt></ruby>ます。",
+      "en": "I watch a movie at the movie theater on Wednesday night.",
+      "zh_TW": "星期三晚上我在電影院看電影。",
+      "zh_CN": "星期三晚上我在电影院看电影。",
+      "ko": "수요일 밤에 영화관에서 영화를 봐요.",
+      "zh_HK": "星期三晚我會去戲院睇戲。",
+      "fr": "Mercredi soir, je regarde un film au cinéma."
     },
     "related": "【曜日】すいようび (週の折り返し)",
     "romaji": "suiyoubi"
@@ -8631,13 +8631,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "samedi"
     },
     "example": {
-      "ja": "<ruby>土曜日<rt>どようび</rt></ruby>は<ruby>朝<rt>あさ</rt></ruby>ゆっくり<ruby>起<rt>お</rt></ruby>きます。<br/>お<ruby>気に入<rt>きにい</rt></ruby>りのカフェへ<ruby>行<rt>い</rt></ruby>きます。",
-      "en": "On Saturdays I wake up slowly in the morning.<br>I go to my favorite cafe.",
-      "zh_TW": "星期六早上慢慢起床。<br>去心儀的咖啡廳。",
-      "zh_CN": "星期六早上慢慢起床。<br>去心儀的咖啡廳。",
-      "ko": "토요일에는 아침에 늦잠을 자요.<br>좋아하는 카페에 가요.",
-      "zh_HK": "星期六早上慢慢起床。<br>去心儀的咖啡廳。",
-      "fr": "On Saturdays I wake up slowly in the morning.<br>I go to my favorite cafe."
+      "ja": "<ruby>土曜日<rt>どようび</rt></ruby>は<ruby>朝<rt>あさ</rt></ruby>ゆっくり<ruby>起<rt>お</rt></ruby>きて、カフェへ<ruby>行<rt>い</rt></ruby>きます。",
+      "en": "On Saturdays, I wake up slowly in the morning and go to a café.",
+      "zh_TW": "星期六早上我會慢慢起床，然後去咖啡廳。",
+      "zh_CN": "星期六早上我会慢慢起床，然后去咖啡馆。",
+      "ko": "토요일에는 아침에 천천히 일어나서 카페에 가요.",
+      "zh_HK": "星期六朝早我會慢慢起身，跟住去咖啡店。",
+      "fr": "Le samedi, je me lève tranquillement le matin et je vais au café."
     },
     "related": "【曜日】どようび (休日の始まり)",
     "romaji": "doyoubi"
@@ -8747,13 +8747,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "during the morning / before noon"
     },
     "example": {
-      "ja": "<ruby>午前中<rt>ごぜんちゅう</rt></ruby>は<ruby>掃除<rt>そうじ</rt></ruby>と<ruby>洗濯<rt>せんたく</rt></ruby>をします。<br/><ruby>部屋<rt>へや</rt></ruby>がすっきりしました。",
-      "en": "I do cleaning and laundry during the morning.<br>The room is refreshed.",
-      "zh_TW": "整個上午都在打掃和洗衣服。<br>房間變得好清爽。",
-      "zh_CN": "整個上午都在打掃和洗衣服。<br>房間變得好清爽。",
-      "ko": "오전 내내 청소와 빨래를 해요.<br>방이 말끔해졌어요.",
-      "zh_HK": "整個上午都在打掃和洗衣服。<br>房間變得好清爽。",
-      "fr": "I do cleaning and laundry during the morning.<br>The room is refreshed."
+      "ja": "<ruby>午前中<rt>ごぜんちゅう</rt></ruby>は<ruby>部屋<rt>へや</rt></ruby>の<ruby>掃除<rt>そうじ</rt></ruby>と<ruby>洗濯<rt>せんたく</rt></ruby>をします。",
+      "en": "During the morning, I clean my room and do the laundry.",
+      "zh_TW": "上午我會打掃房間和洗衣服。",
+      "zh_CN": "上午我会打扫房间和洗衣服。",
+      "ko": "오전에는 방 청소와 빨래를 해요.",
+      "zh_HK": "上晝我會執拾間房同洗衫。",
+      "fr": "Dans la matinée, je nettoie ma chambre et je fais la lessive."
     },
     "related": "【時間帯】午前の間の時間",
     "romaji": "gozenchuu"
@@ -8863,13 +8863,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "night"
     },
     "example": {
-      "ja": "<ruby>夜<rt>よる</rt></ruby>は<ruby>静<rt>しず</rt></ruby>かに<ruby>本<rt>ほん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで<ruby>過<rt>す</rt></ruby>ごします。<br/><ruby>落ち着<rt>おちつ</rt></ruby>いた<ruby>時間<rt>じかん</rt></ruby>ですね。",
-      "en": "At night I spend time quietly reading books.<br>It's relaxing time.",
-      "zh_TW": "夜晚安靜地看書度過。<br>令人平靜的時光呢。",
-      "zh_CN": "夜晚安靜地看書度過。<br>令人平靜的時光呢。",
-      "ko": "밤에는 조용히 책을 읽으며 보내요.<br>차분한 시간이네요.",
-      "zh_HK": "夜晚安靜地看書度過。<br>令人平靜的時光呢。",
-      "fr": "At night I spend time quietly reading books.<br>It's relaxing time."
+      "ja": "<ruby>夜<rt>よる</rt></ruby>は<ruby>静<rt>しず</rt></ruby>かな<ruby>部屋<rt>へや</rt></ruby>で<ruby>本<rt>ほん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>みます。",
+      "en": "At night, I read books in a quiet room.",
+      "zh_TW": "晚上我在安靜的房間裡看書。",
+      "zh_CN": "晚上我在安静的房间里看书。",
+      "ko": "밤에는 조용한 방에서 책을 읽어요.",
+      "zh_HK": "夜晚我喺安靜嘅房入面睇書。",
+      "fr": "Le soir, je lis un livre dans une pièce calme."
     },
     "related": "【時間帯】日没後の暗い時間",
     "romaji": "yoru"
@@ -8892,7 +8892,7 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "midnight / middle of the night"
     },
     "example": {
-      "ja": "<ruby>真夜中<rt>まよなか</rt></ruby>に<ruby>急<rt>いそ</rt></ruby>に<ruby>電話<rt>でんわ</rt></ruby>が<ruby>鳴<rt>な</rt></ruby>ってびっくりしました。<br/><ruby>何事<rt>なにごと</rt></ruby>かと<ruby>思<rt>おも</rt></ruby>いましたよ。",
+      "ja": "<ruby>真夜中<rt>まよなか</rt></ruby>に<ruby>急<rt>きゅう</rt></ruby>に<ruby>電話<rt>でんわ</rt></ruby>が<ruby>鳴<rt>な</rt></ruby>ってびっくりしました。<br/><ruby>何事<rt>なにごと</rt></ruby>かと<ruby>思<rt>おも</rt></ruby>いましたよ。",
       "en": "The phone rang suddenly in the middle of the night and startled me.<br>I wondered what happened.",
       "zh_TW": "半夜電話突然響起嚇了一跳。<br>還以為發生了什麼事呢。",
       "zh_CN": "半夜電話突然響起嚇了一跳。<br>還以為發生了什麼事呢。",
@@ -8921,13 +8921,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "every day"
     },
     "example": {
-      "ja": "<ruby>毎日<rt>まいにち</rt></ruby>30<ruby>分<rt>ぷん</rt></ruby><ruby>日本語<rt>にほんご</rt></ruby>を<ruby>勉強<rt>べんきょう</rt></ruby>しています。<br/><ruby>継続<rt>けいぞく</rt></ruby>が<ruby>力<rt>ちから</rt></ruby>ですね！",
-      "en": "I study Japanese for 30 minutes every day.<br>Continuity is power!",
-      "zh_TW": "每天學習三十分鐘日語。<br>持續就是力量呢！",
-      "zh_CN": "每天學習三十分鐘日語。<br>持續就是力量呢！",
-      "ko": "매일 30분씩 일본어를 공부해요.<br>꾸준함이 힘이네요!",
-      "zh_HK": "每天學習三十分鐘日語。<br>持續就是力量呢！",
-      "fr": "I study Japanese for 30 minutes every day.<br>Continuity is power!"
+      "ja": "<ruby>毎日<rt>まいにち</rt></ruby><ruby>30分<rt>さんじゅっぷん</rt></ruby>、<ruby>日本語<rt>にほんご</rt></ruby>を<ruby>勉強<rt>べんきょう</rt></ruby>しています。",
+      "en": "I study Japanese for 30 minutes every day.",
+      "zh_TW": "我每天學日文30分鐘。",
+      "zh_CN": "我每天学习30分钟日语。",
+      "ko": "매일 30분씩 일본어를 공부하고 있어요.",
+      "zh_HK": "我每日學30分鐘日文。",
+      "fr": "J'étudie le japonais pendant 30 minutes tous les jours."
     },
     "related": "【頻度】一日も欠かさず行うこと",
     "romaji": "mainichi"
@@ -9298,13 +9298,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "three"
     },
     "example": {
-      "ja": "<ruby>窓際<rt>まどぎわ</rt></ruby>に<ruby>観葉<rt>かんよう</rt></ruby><ruby>植物<rt>しょくぶつ</rt></ruby>がみっつ<ruby>並<rt>なら</rt></ruby>んでいます。<br/><ruby>緑<rt>みどり</rt></ruby>が<ruby>綺麗<rt>きれい</rt></ruby>ですね。",
-      "en": "There are three houseplants lined up by the window.<br>The greenery is pretty.",
-      "zh_TW": "窗邊並排著三個盆栽植物。<br>綠意盎然很美呢。",
-      "zh_CN": "窗邊並排著三個盆栽植物。<br>綠意盎然很美呢。",
-      "ko": "창가에 화분이 세 개 놓여 있어요.<br>초록빛이 예쁘네요.",
-      "zh_HK": "窗邊並排著三個盆栽植物。<br>綠意盎然很美呢。",
-      "fr": "There are three houseplants lined up by the window.<br>The greenery is pretty."
+      "ja": "テーブルの<ruby>上<rt>うえ</rt></ruby>にりんごがみっつあります。",
+      "en": "There are three apples on the table.",
+      "zh_TW": "桌子上有三個蘋果。",
+      "zh_CN": "桌子上有三个苹果。",
+      "ko": "테이블 위에 사과가 세 개 있어요.",
+      "zh_HK": "張枱上面有三個蘋果。",
+      "fr": "Il y a trois pommes sur la table."
     },
     "related": "【和語数え方】みっつ (3個)",
     "romaji": "mittsu"
@@ -9980,13 +9980,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "six personnes"
     },
     "example": {
-      "ja": "A: レストランの<ruby>予約<rt>よやく</rt></ruby>は<ruby>何人<rt>なんにん</rt></ruby>ですか？<br/>B: <ruby>同僚<rt>どうりょう</rt></ruby>を<ruby>含<rt>ふく</rt></ruby>めて<ruby>全部<rt>ぜんぶ</rt></ruby>で<ruby>六人<rt>ろくにん</rt></ruby>です。",
-      "en": "A: How many people is the restaurant reservation for?<br/>B: Six people in total, including colleagues.",
-      "zh_TW": "A：餐廳預約是幾位呢？<br/>B：包含同事在內總共是六個人。",
-      "zh_CN": "A：餐厅预约是几位呢？<br/>B：包含同事在内总共是六个人。",
-      "ko": "A: 식당 예약은 몇 명인가요?<br/>B: 동료를 포함해서 총 여섯 명입니다.",
-      "zh_HK": "A：餐廳訂位幾多位呀？<br/>B：包埋同事總共係六位。",
-      "fr": "A : La réservation au restaurant est pour combien de personnes ?<br/>B : Six personnes au total, collègues compris."
+      "ja": "A: パーティーに<ruby>何人<rt>なんにん</rt></ruby><ruby>来<rt>き</rt></ruby>ますか。B: <ruby>全部<rt>ぜんぶ</rt></ruby>で<ruby>六人<rt>ろくにん</rt></ruby>です。",
+      "en": "A: How many people are coming to the party? B: Six people in total.",
+      "zh_TW": "A：派對會有幾個人來？B：總共六個人。",
+      "zh_CN": "A：派对会有几个人来？B：一共六个人。",
+      "ko": "A: 파티에 몇 명 와요? B: 전부 여섯 명이에요.",
+      "zh_HK": "A：派對有幾多個人嚟呀？B：總共六個人。",
+      "fr": "A : Combien de personnes viennent à la fête ? B : Six personnes en tout."
     },
     "related": "【助数詞】ろくにん（6人の人物を数える表現）",
     "romaji": "rokunin"
@@ -10158,13 +10158,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "right now / this very moment"
     },
     "example": {
-      "ja": "たった<ruby>今<rt>いま</rt></ruby>、<ruby>駅<rt>えき</rt></ruby>に<ruby>着<rt>つ</rt></ruby>きました。<br/><ruby>改札口<rt>かいさつぐち</rt></ruby>で<ruby>待<rt>ま</rt></ruby>っていますね。",
-      "en": "I've just arrived at the station right now.<br>I'll wait at the ticket gate.",
-      "zh_TW": "我剛剛才剛到達車站。<br>會在剪票口等你喔。",
-      "zh_CN": "我剛剛才剛到達車站。<br>會在剪票口等你喔。",
-      "ko": "방금 막 역에 도착했어요.<br>개찰구에서 기다릴게요.",
-      "zh_HK": "我剛剛才剛到達車站。<br>會在剪票口等你喔。",
-      "fr": "I've just arrived at the station right now.<br>I'll wait at the ticket gate."
+      "ja": "たった<ruby>今<rt>いま</rt></ruby>、<ruby>駅<rt>えき</rt></ruby>に<ruby>着<rt>つ</rt></ruby>きました。これから<ruby>家<rt>いえ</rt></ruby>へ<ruby>帰<rt>かえ</rt></ruby>ります。",
+      "en": "I just arrived at the station right now. I'm heading home now.",
+      "zh_TW": "我剛剛到車站了。現在要回家了。",
+      "zh_CN": "我刚刚到车站。现在要回家了。",
+      "ko": "방금 역에 도착했어요. 이제 집에 갈 거예요.",
+      "zh_HK": "我啱啱到咗車站，而家返屋企喇。",
+      "fr": "Je viens tout juste d'arriver à la gare. Je rentre à la maison maintenant."
     },
     "related": "【時制】ほんの少し前の直前の瞬間",
     "romaji": "imasugu / tattaima"
@@ -10593,13 +10593,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "this month"
     },
     "example": {
-      "ja": "<ruby>今月<rt>こんげつ</rt></ruby>は<ruby>出張<rt>しゅっちょう</rt></ruby>がたくさんあります。<br/><ruby>体調<rt>たいちょう</rt></ruby>に<ruby>気<rt>き</rt></ruby>をつけたいです。",
-      "en": "I have a lot of business trips this month.<br>I want to take care of my health.",
-      "zh_TW": "這個月有很多出差。<br>想多注意身體健康。",
-      "zh_CN": "這個月有很多出差。<br>想多注意身體健康。",
-      "ko": "이번 달은 출장이 많아요.<br>건강 관리에 유의하고 싶어요.",
-      "zh_HK": "這個月有很多出差。<br>想多注意身體健康。",
-      "fr": "I have a lot of business trips this month.<br>I want to take care of my health."
+      "ja": "<ruby>今月<rt>こんげつ</rt></ruby>は<ruby>仕事<rt>しごと</rt></ruby>がたくさんあります。とても<ruby>忙<rt>いそが</rt></ruby>しいです。",
+      "en": "I have a lot of work this month. I am very busy.",
+      "zh_TW": "這個月有很多工作，非常忙。",
+      "zh_CN": "这个月有很多工作，非常忙。",
+      "ko": "이번 달은 일이 많아요. 아주 바빠요.",
+      "zh_HK": "今個月有好多嘢做，真係好忙。",
+      "fr": "J'ai beaucoup de travail ce mois-ci. Je suis très occupé."
     },
     "related": "【期間】現在の月",
     "romaji": "kongetsu"
@@ -10825,13 +10825,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "year-round / all year long"
     },
     "example": {
-      "ja": "この<ruby>島<rt>しま</rt></ruby>は<ruby>一<rt>いち</rt></ruby><ruby>年<rt>ねん</rt></ruby><ruby>中<rt>ちゅう</rt></ruby><ruby>暖<rt>あたた</rt></ruby>かくて<ruby>過<rt>す</rt></ruby>ごしやすいです。<br/><ruby>観光<rt>かんこう</rt></ruby><ruby>客<rt>きゃく</rt></ruby>がたくさん<ruby>訪<rt>おとず</rt></ruby>れます。",
-      "en": "This island is warm and comfortable all year round.<br>Many tourists visit.",
-      "zh_TW": "這座島一年四季都很溫暖舒適。<br>有許多觀光客造訪。",
-      "zh_CN": "這座島一年四季都很溫暖舒適。<br>有許多觀光客造訪。",
-      "ko": "이 섬은 일 년 내내 따뜻해서 살기 좋아요.<br>관광객이 많이 찾아요.",
-      "zh_HK": "這座島一年四季都很溫暖舒適。<br>有許多觀光客造訪。",
-      "fr": "This island is warm and comfortable all year round.<br>Many tourists visit."
+      "ja": "この<ruby>町<rt>まち</rt></ruby>は<ruby>一年中<rt>いちねんじゅう</rt></ruby><ruby>暖<rt>あたた</rt></ruby>かくて、いいところです。",
+      "en": "This town is warm all year round and is a nice place.",
+      "zh_TW": "這個城鎮一年四季都很溫暖，是個好地方。",
+      "zh_CN": "这座城镇一年四季都很温暖，是个好地方。",
+      "ko": "이 마을은 일 년 내내 따뜻해서 좋은 곳이에요.",
+      "zh_HK": "呢個城鎮一年四季都好暖，係個好地方。",
+      "fr": "Cette ville est chaude toute l'année et c'est un endroit agréable."
     },
     "related": "【期間】春夏秋冬の一年間ずっと",
     "romaji": "ichinenjuu"
@@ -11144,13 +11144,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "to listen"
     },
     "example": {
-      "ja": "<ruby>休日<rt>きゅうじつ</rt></ruby>に<ruby>部屋<rt>へや</rt></ruby>で<ruby>好<rt>す</rt></ruby>きな<ruby>音楽<rt>おんがく</rt></ruby>を<ruby>聴<rt>き</rt></ruby>きます。<br/><ruby>心<rt>こころ</rt></ruby>が<ruby>落ち着<rt>おちつ</rt></ruby>きますね。",
-      "en": "I listen to my favorite music in my room on weekends.<br>My mind calms down.",
-      "zh_TW": "放假時在房間裡聽喜歡的音樂。<br>心情平靜了下來呢。",
-      "zh_CN": "放假時在房間裡聽喜歡的音樂。<br>心情平靜了下來呢。",
-      "ko": "휴일에 방에서 좋아하는 음악을 듣습니다.<br>마음이 편안해지네요.",
-      "zh_HK": "放假時在房間裡聽喜歡的音樂。<br>心情平靜了下來呢。",
-      "fr": "I listen to my favorite music in my room on weekends.<br>My mind calms down."
+      "ja": "<ruby>休<rt>やす</rt></ruby>みの<ruby>日<rt>ひ</rt></ruby>に、<ruby>部屋<rt>へや</rt></ruby>で<ruby>好<rt>す</rt></ruby>きな<ruby>音楽<rt>おんがく</rt></ruby>を<ruby>聴<rt>き</rt></ruby>きます。",
+      "en": "On my days off, I listen to my favorite music in my room.",
+      "zh_TW": "放假的日子，我會在房間裡聽喜歡的音樂。",
+      "zh_CN": "休息日，我会在房间里听喜欢的音乐。",
+      "ko": "쉬는 날에 방에서 좋아하는 음악을 들어요.",
+      "zh_HK": "放假嗰陣，我會喺房入面聽鍾意嘅音樂。",
+      "fr": "Les jours de congé, j'écoute ma musique préférée dans ma chambre."
     },
     "related": "【動詞】聴く (熱心に耳を傾けること)",
     "romaji": "kiku / kikimasu"
@@ -11173,13 +11173,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "to read"
     },
     "example": {
-      "ja": "<ruby>寝<rt>ね</rt></ruby>る<ruby>前<rt>まえ</rt></ruby>にベッドで<ruby>本<rt>ほん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>むのが<ruby>日課<rt>にっか</rt></ruby>です。",
-      "en": "Reading books in bed before sleeping is my daily routine.",
-      "zh_TW": "睡前在床上看書是我的每日習慣。",
-      "zh_CN": "睡前在床上看书是我的每日习惯。",
-      "ko": "자기 전에 침대에서 책을 읽는 것이 일과입니다.",
-      "zh_HK": "瞓覺之前喺張床度睇書係我每日嘅習慣。",
-      "fr": "Lire au lit avant de dormir est ma routine quotidienne."
+      "ja": "<ruby>毎晩<rt>まいばん</rt></ruby>、<ruby>寝<rt>ね</rt></ruby>る<ruby>前<rt>まえ</rt></ruby>にベッドで<ruby>本<rt>ほん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>みます。",
+      "en": "Every night, I read a book in bed before going to sleep.",
+      "zh_TW": "每天晚上睡覺前，我都會在床上看書。",
+      "zh_CN": "每天晚上睡觉前，我都会在床上看书。",
+      "ko": "매일 밤 자기 전에 침대에서 책을 읽어요.",
+      "zh_HK": "每晚臨瞓之前，我都會喺張床度睇書。",
+      "fr": "Chaque soir, je lis un livre au lit avant de dormir."
     },
     "related": "【原型（辞書形）】読む（よむ）\n【ます形】読みます\n【て形】読んで\n【ない形】読まない\n【た形】読んだ\n【グループ・連語】1グループ (五段) / 「本を読む」",
     "romaji": "yomu / yomimasu"
@@ -11289,13 +11289,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "to do"
     },
     "example": {
-      "ja": "<ruby>土曜日<rt>どようび</rt></ruby>にテニスをします。<br/>いい<ruby>汗<rt>あせ</rt></ruby>をかきましょう。",
-      "en": "I play tennis on Saturday.<br>Let's work up a good sweat.",
-      "zh_TW": "星期六打網球。<br>痛快地流一身汗吧。",
-      "zh_CN": "星期六打網球。<br>痛快地流一身汗吧。",
-      "ko": "토요일에 테니스를 칩니다.<br>기분 좋게 땀 흘려요.",
-      "zh_HK": "星期六打網球。<br>痛快地流一身汗吧。",
-      "fr": "I play tennis on Saturday.<br>Let's work up a good sweat."
+      "ja": "<ruby>土曜日<rt>どようび</rt></ruby>に<ruby>友達<rt>ともだち</rt></ruby>とテニスをします。",
+      "en": "I play tennis with my friends on Saturday.",
+      "zh_TW": "星期六我和朋友打網球。",
+      "zh_CN": "星期六我和朋友打网球。",
+      "ko": "토요일에 친구와 테니스를 쳐요.",
+      "zh_HK": "星期六我會同朋友打網球。",
+      "fr": "Samedi, je joue au tennis avec des amis."
     },
     "related": "【動詞】する (動作・行動)",
     "romaji": "suru / shimasu"
@@ -11318,13 +11318,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "to begin / to start (intransitive)"
     },
     "example": {
-      "ja": "<ruby>朝<rt>あさ</rt></ruby><ruby>9時<rt>くじ</rt></ruby>から<ruby>会議<rt>かいぎ</rt></ruby>が<ruby>始<rt>はじ</rt></ruby>まります。<br/><ruby>資料<rt>しりょう</rt></ruby>を<ruby>配<rt>くば</rt></ruby>りましょう。",
-      "en": "The meeting starts from 9 AM.<br>Let's distribute the materials.",
-      "zh_TW": "早上九點開始開會。<br>發放資料吧。",
-      "zh_CN": "早上九點開始開會。<br>發放資料吧。",
-      "ko": "아침 9시부터 회의가 시작됩니다.<br>자료를 나눠줘요.",
-      "zh_HK": "早上九點開始開會。<br>發放資料吧。",
-      "fr": "The meeting starts from 9 AM.<br>Let's distribute the materials."
+      "ja": "<ruby>授業<rt>じゅぎょう</rt></ruby>は<ruby>朝<rt>あさ</rt></ruby><ruby>9時<rt>くじ</rt></ruby>から<ruby>始<rt>はじ</rt></ruby>まります。",
+      "en": "Class starts at 9:00 in the morning.",
+      "zh_TW": "課程從早上9點開始。",
+      "zh_CN": "课程从早上9点开始。",
+      "ko": "수업은 아침 9시부터 시작해요.",
+      "zh_HK": "堂課由朝早9點開始。",
+      "fr": "Le cours commence à 9 heures du matin."
     },
     "related": "【動詞】始まる (自動詞)",
     "romaji": "hajimaru / hajimarimasu"
@@ -11608,13 +11608,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "train / electric train"
     },
     "example": {
-      "ja": "<ruby>毎朝<rt>まいあさ</rt></ruby>、<ruby>満員<rt>まんいん</rt></ruby><ruby>電車<rt>でんしゃ</rt></ruby>に<ruby>乗<rt>の</rt></ruby>って<ruby>会社<rt>かいしゃ</rt></ruby>へ<ruby>通<rt>かよ</rt></ruby>っています。",
-      "en": "Every morning, I commute to work on a packed train.",
-      "zh_TW": "每天早上我都搭乘滿載的電車去上班。",
-      "zh_CN": "每天早上我都搭乘满载的电车去上班。",
-      "ko": "매일 아침 만원 전철을 타고 회사에 통근하고 있습니다.",
-      "zh_HK": "每天早上我都搭乘滿載的電車去上班。",
-      "fr": "Chaque matin, je prends un train bondé pour aller au travail."
+      "ja": "<ruby>毎朝<rt>まいあさ</rt></ruby>、<ruby>電車<rt>でんしゃ</rt></ruby>に<ruby>乗<rt>の</rt></ruby>って<ruby>会社<rt>かいしゃ</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きます。",
+      "en": "Every morning, I take the train to work.",
+      "zh_TW": "每天早上我搭電車去公司。",
+      "zh_CN": "每天早上我乘电车去公司。",
+      "ko": "매일 아침 전철을 타고 회사에 가요.",
+      "zh_HK": "每日朝早我都搭電車返公司。",
+      "fr": "Chaque matin, je prends le train pour aller au travail."
     },
     "related": "【乗り物の助詞】電車「に」乗る ／ 電車「で」行く",
     "romaji": "densha"
@@ -11927,13 +11927,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "first of all / to begin with"
     },
     "example": {
-      "ja": "カレーの<ruby>作り方<rt>つくりかた</rt></ruby>ですが、まず<ruby>野菜<rt>やさい</rt></ruby>とお<ruby>肉<rt>にく</rt></ruby>を<ruby>切<rt>き</rt></ruby>ります。<br/>そのあと<ruby>鍋<rt>なべ</rt></ruby>で<ruby>炒<rt>いた</rt></ruby>めますよ。",
-      "en": "As for making curry, first cut the vegetables and meat.<br>After that, fry them in a pot.",
-      "zh_TW": "關於咖哩的做法，首先把蔬菜和肉切塊。<br>之後再放進鍋子裡炒。",
-      "zh_CN": "關於咖哩的做法，首先把蔬菜和肉切塊。<br>之後再放進鍋子裡炒。",
-      "ko": "카레 만드는 법인데, 먼저 야채와 고기를 썰어요.<br>그 후에 냄비에서 볶아요.",
-      "zh_HK": "關於咖哩的做法，首先把蔬菜和肉切塊。<br>之後再放進鍋子裡炒。",
-      "fr": "As for making curry, first cut the vegetables and meat.<br>After that, fry them in a pot."
+      "ja": "カレーを<ruby>作<rt>つく</rt></ruby>ります。まず、<ruby>野菜<rt>やさい</rt></ruby>と<ruby>肉<rt>にく</rt></ruby>を<ruby>切<rt>き</rt></ruby>ります。",
+      "en": "I'm going to make curry. First, I cut the vegetables and meat.",
+      "zh_TW": "我要做咖哩。首先，切蔬菜和肉。",
+      "zh_CN": "我要做咖喱。首先，切蔬菜和肉。",
+      "ko": "카레를 만들어요. 먼저 채소와 고기를 썰어요.",
+      "zh_HK": "我煮咖哩。首先切菜同切肉。",
+      "fr": "Je vais faire du curry. D'abord, je coupe les légumes et la viande."
     },
     "related": "【順序】物事の一番初めの行動を表します。",
     "romaji": "mazu"
@@ -11956,13 +11956,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "next / then"
     },
     "example": {
-      "ja": "まず<ruby>野菜<rt>やさい</rt></ruby>を<ruby>炒<rt>いた</rt></ruby>めて、<ruby>次<rt>つぎ</rt></ruby>に<ruby>水<rt>みず</rt></ruby>を<ruby>入<rt>い</rt></ruby>れます。<br/><ruby>火<rt>ひ</rt></ruby>を<ruby>弱<rt>よわ</rt></ruby>めて<ruby>煮込<rt>にこ</rt></ruby>みましょう。",
-      "en": "First fry the vegetables, next add water.<br>Turn down the heat and simmer.",
-      "zh_TW": "首先把蔬菜炒熟，接下來加水。<br>把火調小慢慢燉煮吧。",
-      "zh_CN": "首先把蔬菜炒熟，接下來加水。<br>把火調小慢慢燉煮吧。",
-      "ko": "먼저 야채를 볶고, 다음에 물을 넣어요.<br>불을 줄이고 푹 끓여요.",
-      "zh_HK": "首先把蔬菜炒熟，接下來加水。<br>把火調小慢慢燉煮吧。",
-      "fr": "First fry the vegetables, next add water.<br>Turn down the heat and simmer."
+      "ja": "まず<ruby>野菜<rt>やさい</rt></ruby>を<ruby>洗<rt>あら</rt></ruby>います。<ruby>次<rt>つぎ</rt></ruby>に、<ruby>野菜<rt>やさい</rt></ruby>を<ruby>切<rt>き</rt></ruby>ります。",
+      "en": "First, I wash the vegetables. Next, I cut them.",
+      "zh_TW": "首先洗蔬菜。接下來切蔬菜。",
+      "zh_CN": "首先洗蔬菜。接下来切蔬菜。",
+      "ko": "먼저 채소를 씻어요. 다음에 채소를 썰어요.",
+      "zh_HK": "首先洗菜，跟住切菜。",
+      "fr": "D'abord, je lave les légumes. Ensuite, je les coupe."
     },
     "related": "【順序】「まず」の次の段階を表します。",
     "romaji": "tsugini"
@@ -12188,13 +12188,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "after that / afterwards"
     },
     "example": {
-      "ja": "<ruby>大学<rt>だいがく</rt></ruby>を<ruby>卒業<rt>そつぎょう</rt></ruby>して、その<ruby>後<rt>ご</rt></ruby><ruby>日本<rt>にほん</rt></ruby>の<ruby>会社<rt>かいしゃ</rt></ruby>に<ruby>就職<rt>しゅうしょく</rt></ruby>しました。<br/><ruby>毎日<rt>まいにち</rt></ruby><ruby>充実<rt>じゅうじつ</rt></ruby>しています。",
-      "en": "I graduated from college, and after that I got a job at a Japanese company.<br>Every day is fulfilling.",
-      "zh_TW": "大學畢業後，之後進了一家日本公司工作。<br>每天都很充實。",
-      "zh_CN": "大學畢業後，之後進了一家日本公司工作。<br>每天都很充實。",
-      "ko": "대학교를 졸업하고, 그 후 일본 회사에 취직했어요.<br>매일 충실하게 보내고 있어요.",
-      "zh_HK": "大學畢業後，之後進了一家日本公司工作。<br>每天都很充實。",
-      "fr": "I graduated from college, and after that I got a job at a Japanese company.<br>Every day is fulfilling."
+      "ja": "<ruby>朝<rt>あさ</rt></ruby>ごはんを<ruby>食<rt>た</rt></ruby>べます。その<ruby>後<rt>あと</rt></ruby>、<ruby>学校<rt>がっこう</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きます。",
+      "en": "I eat breakfast. After that, I go to school.",
+      "zh_TW": "我吃早餐。之後去學校。",
+      "zh_CN": "我吃早饭。之后去学校。",
+      "ko": "아침밥을 먹어요. 그 후에 학교에 가요.",
+      "zh_HK": "我食早餐，之後返學。",
+      "fr": "Je prends le petit-déjeuner. Après cela, je vais à l'école."
     },
     "related": "【推移】ある出来事のあとの展開",
     "romaji": "sonoato"
@@ -12275,7 +12275,7 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "about / around (approximation)"
     },
     "example": {
-      "ja": "<ruby>駅<rt>えき</rt></ruby>から<ruby>家<rt>いえ</rt></ruby>まで<ruby>歩<rt>ある</rt></ruby>いて1<ruby>5分<rt>ごふん</rt></ruby>くらいかかります。<br/>ちょうどいい<ruby>運動<rt>うんどう</rt></ruby>になりますよ。",
+      "ja": "<ruby>駅<rt>えき</rt></ruby>から<ruby>家<rt>いえ</rt></ruby>まで<ruby>歩<rt>ある</rt></ruby>いて<ruby>15分<rt>じゅうごふん</rt></ruby>くらいかかります。<br/>ちょうどいい<ruby>運動<rt>うんどう</rt></ruby>になりますよ。",
       "en": "It takes about 15 minutes to walk from the station to home.<br>It's just the right exercise.",
       "zh_TW": "從車站走路到家裡大約需要十五分鐘左右。<br>剛好當作適度的運動呢。",
       "zh_CN": "從車站走路到家裡大約需要十五分鐘左右。<br>剛好當作適度的運動呢。",
@@ -12391,13 +12391,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "sometimes"
     },
     "example": {
-      "ja": "<ruby>普段<rt>ふだん</rt></ruby>は<ruby>自炊<rt>じすい</rt></ruby>ですが、ときどき<ruby>外食<rt>がいしょく</rt></ruby>をします。<br/>いい<ruby>息抜<rt>いきぬ</rt></ruby>きになりますね。",
-      "en": "I usually cook for myself, but sometimes I eat out.<br>It's a nice breath of fresh air.",
-      "zh_TW": "平常都自己煮，但有時會去外面吃。<br>是很棒的放鬆呢。",
-      "zh_CN": "平常都自己煮，但有時會去外面吃。<br>是很棒的放鬆呢。",
-      "ko": "평소에는 직접 요리하지만 가끔 외식을 해요.<br>좋은 기분 전환이 되네요.",
-      "zh_HK": "平常都自己煮，但有時會去外面吃。<br>是很棒的放鬆呢。",
-      "fr": "I usually cook for myself, but sometimes I eat out.<br>It's a nice breath of fresh air."
+      "ja": "ときどき<ruby>家族<rt>かぞく</rt></ruby>とレストランへ<ruby>行<rt>い</rt></ruby>きます。",
+      "en": "I sometimes go to a restaurant with my family.",
+      "zh_TW": "我有時候會和家人去餐廳。",
+      "zh_CN": "我有时会和家人去餐厅。",
+      "ko": "가끔 가족과 레스토랑에 가요.",
+      "zh_HK": "我有時會同屋企人去餐廳。",
+      "fr": "Je vais parfois au restaurant avec ma famille."
     },
     "related": "【頻度】たまに・時々",
     "romaji": "tokidoki / tamani"
@@ -12420,13 +12420,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "not very often / not much"
     },
     "example": {
-      "ja": "<ruby>辛<rt>から</rt></ruby>い<ruby>料理<rt>りょうり</rt></ruby>はあまり<ruby>食<rt>た</rt></ruby>べられません。<br/><ruby>甘口<rt>あまくち</rt></ruby>のカレーが<ruby>好<rt>す</rt></ruby>きです。",
-      "en": "I can't eat spicy food very much.<br>I like mild curry.",
-      "zh_TW": "太辣的料理我不太能吃。<br>我喜歡甜味咖哩。",
-      "zh_CN": "太辣的料理我不太能吃。<br>我喜欢甜味咖哩。",
-      "ko": "매운 음식은 별로 못 먹어요.<br>순한 맛 카레를 좋아해요.",
-      "zh_HK": "太辣的料理我不太能吃。<br>我喜歡甜味咖哩。",
-      "fr": "I can't eat spicy food very much.<br>I like mild curry."
+      "ja": "<ruby>辛<rt>から</rt></ruby>い<ruby>料理<rt>りょうり</rt></ruby>はあまり<ruby>食<rt>た</rt></ruby>べません。<ruby>甘<rt>あま</rt></ruby>いカレーが<ruby>好<rt>す</rt></ruby>きです。",
+      "en": "I don't eat spicy food very often. I like sweet curry.",
+      "zh_TW": "我不太吃辣的料理，我喜歡甜味咖哩。",
+      "zh_CN": "我不太吃辣的菜，我喜欢甜味咖喱。",
+      "ko": "매운 요리는 별로 안 먹어요. 달콤한 카레를 좋아해요.",
+      "zh_HK": "我唔係好食辣嘢，我鍾意食甜味咖哩。",
+      "fr": "Je ne mange pas souvent de plats épicés. J'aime le curry doux."
     },
     "related": "【頻度・程度】「あまり〜ない」で否定と呼応します。",
     "romaji": "amari"
@@ -12478,13 +12478,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "meal / rice / food"
     },
     "example": {
-      "ja": "<ruby>炊<rt>た</rt></ruby>きたての<ruby>温<rt>あたた</rt></ruby>かいごはんとおかずを<ruby>食<rt>た</rt></ruby>べました。",
-      "en": "I ate freshly cooked warm rice and side dishes.",
-      "zh_TW": "我吃了剛煮好熱騰騰的白飯和配菜。",
-      "zh_CN": "我吃了刚煮好热腾腾的米饭和配菜。",
-      "ko": "갓 지은 따뜻한 밥과 반찬을 먹었습니다.",
-      "zh_HK": "我食咗啱啱煮好熱辣辣嘅白飯同配菜。",
-      "fr": "J'ai mangé du riz chaud fraîchement cuit et des plats d'accompagnement."
+      "ja": "<ruby>朝<rt>あさ</rt></ruby>、<ruby>温<rt>あたた</rt></ruby>かいごはんと<ruby>卵<rt>たまご</rt></ruby>を<ruby>食<rt>た</rt></ruby>べました。",
+      "en": "In the morning, I ate warm rice and eggs.",
+      "zh_TW": "早上我吃了熱騰騰的白飯和雞蛋。",
+      "zh_CN": "早上我吃了温热的米饭和鸡蛋。",
+      "ko": "아침에 따뜻한 밥과 달걀을 먹었어요.",
+      "zh_HK": "朝早我食咗熱辣辣嘅白飯同雞蛋。",
+      "fr": "Le matin, j'ai mangé du riz chaud et des œufs."
     },
     "related": "【ニュアンス】「ごはん」は白米とお食事全般の両方を意味します。",
     "romaji": "gohan"
@@ -12594,13 +12594,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "dinner"
     },
     "example": {
-      "ja": "<ruby>今夜<rt>こんや</rt></ruby>の<ruby>夜<rt>よる</rt></ruby>ごはんは、<ruby>家族<rt>かぞく</rt></ruby>で<ruby>手作<rt>てづく</rt></ruby>りのカレーライスを<ruby>食<rt>た</rt></ruby>べます。",
-      "en": "For tonight's dinner, our family is eating homemade curry rice.",
-      "zh_TW": "今晚的晚餐，全家一起吃自製的咖哩飯。",
-      "zh_CN": "今晚的晚餐，全家一起吃自制的咖喱饭。",
-      "ko": "오늘 밤 저녁밥은 가족과 함께 직접 만든 카레라이스를 먹습니다.",
-      "zh_HK": "今晚嘅晚飯，成家人一齊食自製嘅咖喱飯。",
-      "fr": "Pour le dîner de ce soir, nous mangeons en famille du riz au curry fait maison."
+      "ja": "<ruby>今日<rt>きょう</rt></ruby>の<ruby>夜<rt>よる</rt></ruby>ごはんは、<ruby>家族<rt>かぞく</rt></ruby>でカレーライスを<ruby>食<rt>た</rt></ruby>べます。",
+      "en": "For tonight's dinner, I'm eating curry rice with my family.",
+      "zh_TW": "今天的晚餐，我要和家人一起吃咖哩飯。",
+      "zh_CN": "今天的晚饭，我要和家人一起吃咖喱饭。",
+      "ko": "오늘 저녁밥은 가족과 함께 카레라이스를 먹어요.",
+      "zh_HK": "今晚食晚飯，我會同屋企人一齊食咖哩飯。",
+      "fr": "Pour le dîner de ce soir, je mange du riz au curry en famille."
     },
     "related": "【類語】夜ごはん ＝ 夕食（ゆうしょく）／ 晩ご飯（ばんごはん）",
     "romaji": "yorugohan"
@@ -12681,13 +12681,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "water"
     },
     "example": {
-      "ja": "<ruby>喉<rt>のど</rt></ruby>が<ruby>渇<rt>かわ</rt></ruby>いたので、<ruby>冷<rt>つめ</rt></ruby>たいお<ruby>水<rt>みず</rt></ruby>を<ruby>一杯<rt>いっぱい</rt></ruby><ruby>飲<rt>の</rt></ruby>みました。",
-      "en": "Since I was thirsty, I drank a glass of cold water.",
-      "zh_TW": "因為口渴了，我喝了一杯冰水。",
-      "zh_CN": "因为口渴了，我喝了一杯冰水。",
-      "ko": "목이 말라서 시원한 물을 한 잔 마셨습니다.",
-      "zh_HK": "因為好口渴，我飲咗一杯凍水。",
-      "fr": "Comme j'avais soif, j'ai bu un verre d'eau fraîche."
+      "ja": "<ruby>暑<rt>あつ</rt></ruby>いですから、<ruby>冷<rt>つめ</rt></ruby>たいお<ruby>水<rt>みず</rt></ruby>を<ruby>一杯<rt>いっぱい</rt></ruby><ruby>飲<rt>の</rt></ruby>みました。",
+      "en": "Because it's hot, I drank a glass of cold water.",
+      "zh_TW": "因為很熱，我喝了一杯冰水。",
+      "zh_CN": "因为很热，我喝了一杯凉水。",
+      "ko": "더워서 차가운 물을 한 잔 마셨어요.",
+      "zh_HK": "因為好熱，所以我飲咗一杯凍水。",
+      "fr": "Comme il fait chaud, j'ai bu un verre d'eau fraîche."
     },
     "related": "【飲み物】水は「飲む」。飲食店では無料の水を「お冷（おひや）」とも呼びます。",
     "romaji": "omizu"
@@ -12797,13 +12797,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "alcohol / sake / drink"
     },
     "example": {
-      "ja": "<ruby>二十歳<rt>はたち</rt></ruby>の<ruby>誕生日<rt>たんじょうび</rt></ruby>に、<ruby>家族<rt>かぞく</rt></ruby>と<ruby>初<rt>はじ</rt></ruby>めてお<ruby>酒<rt>さけ</rt></ruby>で<ruby>乾杯<rt>かんぱい</rt></ruby>しました。",
-      "en": "On my 20th birthday, I toasted with alcohol for the first time with my family.",
-      "zh_TW": "在二十歲生日那天，我和家人第一次喝酒乾杯慶祝。",
-      "zh_CN": "在二十岁生日那天，我和家人第一次喝酒干杯庆祝。",
-      "ko": "스무 살 생일에 가족과 처음으로 술로 건배했습니다.",
-      "zh_HK": "喺二十歲生日嗰日，我同屋企人第一次飲酒乾杯。",
-      "fr": "Pour mon 20e anniversaire, j'ai trinqué pour la première fois avec de l'alcool en famille."
+      "ja": "<ruby>土曜日<rt>どようび</rt></ruby>の<ruby>夜<rt>よる</rt></ruby>に<ruby>友達<rt>ともだち</rt></ruby>とお<ruby>酒<rt>さけ</rt></ruby>を<ruby>飲<rt>の</rt></ruby>みました。",
+      "en": "I drank alcohol with my friends on Saturday night.",
+      "zh_TW": "星期六晚上我和朋友喝了酒。",
+      "zh_CN": "星期六晚上我和朋友喝了酒。",
+      "ko": "토요일 밤에 친구와 술을 마셨어요.",
+      "zh_HK": "星期六晚我同朋友飲咗酒。",
+      "fr": "Samedi soir, j'ai bu de l'alcool avec des amis."
     },
     "related": "【法律・文化】日本では飲酒は20歳から。「お酒を飲む」。",
     "romaji": "osake"
@@ -12884,13 +12884,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "fish"
     },
     "example": {
-      "ja": "<ruby>市場<rt>いちば</rt></ruby>で<ruby>買<rt>か</rt></ruby>った<ruby>新鮮<rt>しんせん</rt></ruby>なお<ruby>魚<rt>さかな</rt></ruby>を、お<ruby>刺身<rt>さしみ</rt></ruby>にして<ruby>食<rt>た</rt></ruby>べました。",
-      "en": "I ate fresh fish bought at the market prepared as sashimi.",
-      "zh_TW": "把在市場買的新鮮魚做成生魚片享用。",
-      "zh_CN": "把在市场买的新鲜鱼做成生鱼片享用。",
-      "ko": "시장에서 산 신선한 생선을 회로 떠서 먹었습니다.",
-      "zh_HK": "將街市買嘅新鮮魚整成刺身食。",
-      "fr": "J'ai mangé du poisson frais acheté au marché préparé en sashimi."
+      "ja": "スーパーでおいしいお<ruby>魚<rt>さかな</rt></ruby>を<ruby>買<rt>か</rt></ruby>いました。",
+      "en": "I bought delicious fish at the supermarket.",
+      "zh_TW": "我在超市買了好吃的魚。",
+      "zh_CN": "我在超市买了好吃的鱼。",
+      "ko": "슈퍼마켓에서 맛있는 생선을 샀어요.",
+      "zh_HK": "我喺超級市場買咗好好食嘅魚。",
+      "fr": "J'ai acheté du bon poisson au supermarché."
     },
     "related": "【丁寧表現】「魚」に「お」を付けた丁寧・親しみのある表現です。",
     "romaji": "osakana"
@@ -13000,13 +13000,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "onion"
     },
     "example": {
-      "ja": "<ruby>玉<rt>たま</rt></ruby>ねぎをじっくり<ruby>炒<rt>いた</rt></ruby>めると、<ruby>料理<rt>りょうり</rt></ruby>の<ruby>甘<rt>あま</rt></ruby>みが<ruby>引<rt>ひ</rt></ruby>き<ruby>立<rt>た</rt></ruby>ちます。",
-      "en": "Stir-frying onions slowly brings out the sweetness in dishes.",
-      "zh_TW": "把洋蔥慢慢炒軟，能襯托出料理的鮮甜。",
-      "zh_CN": "把洋葱慢慢炒软，能衬托出料理的鲜甜。",
-      "ko": "양파를 푹 볶으면 요리의 단맛이 살아납니다.",
-      "zh_HK": "將洋蔥慢慢炒透，可以帶出成味餸嘅鮮甜。",
-      "fr": "Faire revenir lentement les oignons fait ressortir la douceur du plat."
+      "ja": "このスープには<ruby>玉<rt>たま</rt></ruby>ねぎがたくさん<ruby>入<rt>はい</rt></ruby>っています。",
+      "en": "There are a lot of onions in this soup.",
+      "zh_TW": "這碗湯裡放了很多洋蔥。",
+      "zh_CN": "这碗汤里放了很多洋葱。",
+      "ko": "이 수프에는 양파가 많이 들어 있어요.",
+      "zh_HK": "呢碗湯入面放咗好多洋蔥。",
+      "fr": "Il y a beaucoup d'oignons dans cette soupe."
     },
     "related": "【数え方】玉ねぎは「1個（いっこ）」「2個（にこ）」と数えます。",
     "romaji": "tamanegi"
@@ -13058,13 +13058,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "cucumber"
     },
     "example": {
-      "ja": "<ruby>夏<rt>なつ</rt></ruby>に<ruby>冷<rt>ひ</rt></ruby>やしたきゅうりを、お<ruby>味噌<rt>みそ</rt></ruby>につけて<ruby>丸<rt>まる</rt></ruby>かじりしました。",
-      "en": "In summer, I munched on a whole chilled cucumber dipped in miso paste.",
-      "zh_TW": "夏天時，把冰鎮黃瓜沾著味噌整根大口咬著吃。",
-      "zh_CN": "夏天时，把冰镇黄瓜蘸着味噌整根大口咬着吃。",
-      "ko": "여름에 차갑게 식힌 오이를 된장에 찍어 통째로 베어 물었습니다.",
-      "zh_HK": "夏天嗰陣，將雪凍嘅青瓜點住味噌成條咁咬嚟食。",
-      "fr": "En été, j'ai croqué dans un concombre frais trempé dans de la pâte miso."
+      "ja": "サラダにきゅうりとトマトを<ruby>入<rt>い</rt></ruby>れました。",
+      "en": "I put cucumbers and tomatoes in the salad.",
+      "zh_TW": "我在沙拉裡放了小黃瓜和番茄。",
+      "zh_CN": "我在沙拉里放了黄瓜和西红柿。",
+      "ko": "샐러드에 오이와 토마토를 넣었어요.",
+      "zh_HK": "我喺沙律入面放咗青瓜同番茄。",
+      "fr": "J'ai mis du concombre et des tomates dans la salade."
     },
     "related": "【数え方】きゅうりは「1本（いっぽん）」「2本（にほん）」と数えます。",
     "romaji": "kyuuri"
@@ -13174,13 +13174,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "pork"
     },
     "example": {
-      "ja": "<ruby>今夜<rt>こんや</rt></ruby>のおかずに、<ruby>豚肉<rt>ぶたにく</rt></ruby>とキャベツの<ruby>炒<rt>いた</rt></ruby>め<ruby>物<rt>もの</rt></ruby>を<ruby>作<rt>つく</rt></ruby>りました。",
-      "en": "For tonight's side dish, I cooked stir-fried pork and cabbage.",
-      "zh_TW": "今晚的配菜，我做了豬肉炒高麗菜。",
-      "zh_CN": "今晚的配菜，我做了猪肉炒圆白菜。",
-      "ko": "오늘 밤 반찬으로 돼지고기 양배추 볶음을 만들었습니다.",
-      "zh_HK": "今晚嘅配菜，我炒咗豬肉炒椰菜。",
-      "fr": "Comme plat pour ce soir, j'ai préparé un sauté de porc et de chou."
+      "ja": "<ruby>今日<rt>きょう</rt></ruby>の<ruby>晩<rt>ばん</rt></ruby>ごはんは、<ruby>豚肉<rt>ぶたにく</rt></ruby>と<ruby>野菜<rt>やさい</rt></ruby>の<ruby>料理<rt>りょうり</rt></ruby>を<ruby>作<rt>つく</rt></ruby>ります。",
+      "en": "For dinner today, I will make a dish with pork and vegetables.",
+      "zh_TW": "今天的晚餐我要做豬肉蔬菜料理。",
+      "zh_CN": "今天的晚饭我要做猪肉蔬菜菜肴。",
+      "ko": "오늘 저녁밥으로 돼지고기와 채소 요리를 만들어요.",
+      "zh_HK": "今晚嘅晚飯我會煮豬肉炒菜。",
+      "fr": "Pour le dîner de ce soir, je prépare un plat de porc aux légumes."
     },
     "related": "【料理】とんかつ（豚カツ）、豚汁（ぶたじる・とんじる）、生姜焼きなど。",
     "romaji": "butaniku"
@@ -13203,13 +13203,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "chicken (meat)"
     },
     "example": {
-      "ja": "<ruby>子<rt>こ</rt></ruby>どもたちが<ruby>大好<rt>だいす</rt></ruby>きな、ジューシーな<ruby>鶏肉<rt>とりにく</rt></ruby>の<ruby>唐揚<rt>からあ</rt></ruby>げを<ruby>揚<rt>あ</rt></ruby>げました。",
-      "en": "I fried juicy chicken karaage that the children love.",
-      "zh_TW": "我炸了孩子們最喜歡的多汁日式炸雞。",
-      "zh_CN": "我炸了孩子们最喜欢的多汁日式炸鸡。",
-      "ko": "아이들이 아주 좋아하는 육즙 가득한 닭고기 가라아게를 튀겼습니다.",
-      "zh_HK": "我炸咗小朋友最鍾意食嘅多汁日式炸雞。",
-      "fr": "J'ai fait frire du karaage de poulet juteux que les enfants adorent."
+      "ja": "<ruby>私<rt>わたし</rt></ruby>は<ruby>鶏肉<rt>とりにく</rt></ruby>のカレーが<ruby>大好<rt>だいす</rt></ruby>きです。",
+      "en": "I love chicken curry.",
+      "zh_TW": "我最喜歡雞肉咖哩。",
+      "zh_CN": "我非常喜欢鸡肉咖喱。",
+      "ko": "저는 닭고기 카레를 아주 좋아해요.",
+      "zh_HK": "我最鍾意食雞肉咖哩。",
+      "fr": "J'adore le curry au poulet."
     },
     "related": "【料理】焼き鳥、唐揚げ、親子丼などで親しまれる人気のお肉です。",
     "romaji": "toriniku"
@@ -13261,13 +13261,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "grape / grapes"
     },
     "example": {
-      "ja": "<ruby>秋<rt>あき</rt></ruby>になると<ruby>甘<rt>あま</rt></ruby>くて<ruby>美味<rt>おい</rt></ruby>しいぶどうが<ruby>実<rt>みの</rt></ruby>ります。<br/><ruby>冷<rt>ひ</rt></ruby>やして<ruby>食<rt>た</rt></ruby>べましょう。",
-      "en": "In autumn, sweet and delicious grapes ripen.<br>Let's chill and eat them.",
-      "zh_TW": "到了秋天會結出香甜可口的葡萄。<br>冰鎮後再來吃吧。",
-      "zh_CN": "到了秋天會結出香甜可口的葡萄。<br>冰鎮後再來吃吧。",
-      "ko": "가을이 되면 달콤하고 맛있는 포도가 열려요.<br>시원하게 해서 먹어요.",
-      "zh_HK": "到了秋天會結出香甜可口的葡萄。<br>冰鎮後再來吃吧。",
-      "fr": "In autumn, sweet and delicious grapes ripen.<br>Let's chill and eat them."
+      "ja": "<ruby>秋<rt>あき</rt></ruby>のぶどうは<ruby>甘<rt>あま</rt></ruby>くておいしいです。",
+      "en": "Autumn grapes are sweet and delicious.",
+      "zh_TW": "秋天的葡萄又甜又好吃。",
+      "zh_CN": "秋天的葡萄又甜又好吃。",
+      "ko": "가을 포도는 달고 맛있어요.",
+      "zh_HK": "秋天嘅提子又甜又好食。",
+      "fr": "Les raisins d'automne sont sucrés et délicieux."
     },
     "related": "【名詞】果物・秋の味覚",
     "romaji": "budou"
@@ -13725,13 +13725,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "faire / fabriquer / cuisiner"
     },
     "example": {
-      "ja": "<ruby>休日<rt>きゅうじつ</rt></ruby>は<ruby>手作<rt>てづく</rt></ruby>りのパスタを<ruby>作<rt>つく</rt></ruby>ります。",
-      "en": "I make homemade pasta on days off.",
-      "zh_TW": "休息日我會親手做意大利麵。",
-      "zh_CN": "休息日我会亲手做意大利面。",
-      "ko": "휴일에는 수제 파스타를 만듭니다.",
-      "zh_HK": "放假嗰陣我會自己煮意粉。",
-      "fr": "Je fais des pâtes maison les jours de repos."
+      "ja": "<ruby>日曜日<rt>にちようび</rt></ruby>に<ruby>家<rt>いえ</rt></ruby>でパスタを<ruby>作<rt>つく</rt></ruby>ります。",
+      "en": "I make pasta at home on Sundays.",
+      "zh_TW": "星期天我在家裡做義大利麵。",
+      "zh_CN": "星期天我在家里做意大利面。",
+      "ko": "일요일에 집에서 파스타를 만들어요.",
+      "zh_HK": "星期日我會喺屋企煮意粉。",
+      "fr": "Le dimanche, je prépare des pâtes à la maison."
     },
     "related": "【動詞】作る (ます形: つくります)",
     "romaji": "tsukuru / tsukurimasu"
@@ -13754,13 +13754,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "to cut"
     },
     "example": {
-      "ja": "<ruby>包丁<rt>ほうちょう</rt></ruby>で<ruby>野菜<rt>やさい</rt></ruby>を<ruby>切<rt>き</rt></ruby>ります。",
-      "en": "I cut vegetables with a kitchen knife.",
-      "zh_TW": "用菜刀切蔬菜。",
-      "zh_CN": "用菜刀切蔬菜。",
-      "ko": "칼로 야채를 썹니다.",
-      "zh_HK": "用菜刀切菜。",
-      "fr": "Je coupe des légumes avec un couteau de cuisine."
+      "ja": "はさみで<ruby>紙<rt>かみ</rt></ruby>を<ruby>切<rt>き</rt></ruby>ります。",
+      "en": "I cut paper with scissors.",
+      "zh_TW": "我用剪刀剪紙。",
+      "zh_CN": "我用剪刀剪纸。",
+      "ko": "가위로 종이를 잘라요.",
+      "zh_HK": "我用較剪剪紙。",
+      "fr": "Je coupe le papier avec des ciseaux."
     },
     "related": "【動詞】切る (ます形: きります)",
     "romaji": "kiru / kirimasu"
@@ -14102,13 +14102,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "work / job"
     },
     "example": {
-      "ja": "<ruby>新<rt>あたら</rt></ruby>しい<ruby>仕事<rt>しごと</rt></ruby>にも<ruby>少<rt>すこ</rt></ruby>しずつ<ruby>慣<rt>な</rt></ruby>れてきて、<ruby>毎日<rt>まいにち</rt></ruby>とても<ruby>充実<rt>じゅうじつ</rt></ruby>しています。",
-      "en": "I'm gradually getting used to my new job, and every day feels very fulfilling.",
-      "zh_TW": "我也逐漸習慣了新工作，每天都過得非常充實。",
-      "zh_CN": "我也逐渐习惯了新工作，每天都过得非常充实。",
-      "ko": "새로운 일에도 조금씩 익숙해져서 매일 매우 충실하게 보내고 있습니다.",
-      "zh_HK": "我漸漸適應咗新嘅工作，每日都過得好充實。",
-      "fr": "Je m'habitue peu à peu à mon nouveau travail et chaque jour est très épanouissant."
+      "ja": "<ruby>月曜日<rt>げつようび</rt></ruby>から<ruby>金曜日<rt>きんようび</rt></ruby>まで<ruby>会社<rt>かいしゃ</rt></ruby>で<ruby>仕事<rt>しごと</rt></ruby>します。",
+      "en": "I work at the company from Monday to Friday.",
+      "zh_TW": "我從星期一到星期五在公司工作。",
+      "zh_CN": "我从星期一到星期五在公司工作。",
+      "ko": "월요일부터 금요일까지 회사에서 일해요.",
+      "zh_HK": "我由星期一到星期五都喺公司返工。",
+      "fr": "Je travaille à l'entreprise du lundi au vendredi."
     },
     "related": "【原型（辞書形）】仕事する\n【ます形】仕事します\n【名詞形】仕事\n【グループ】3グループ (サ変)",
     "romaji": "shigotosuru / shigotoshimasu"
@@ -14218,13 +14218,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "faire la lessive"
     },
     "example": {
-      "ja": "<ruby>天気<rt>てんき</rt></ruby>がいいので、<ruby>洗濯物<rt>せんたくもの</rt></ruby>を<ruby>外<rt>そと</rt></ruby>に<ruby>干<rt>ほ</rt></ruby>しました。<br/>すぐ<ruby>乾<rt>かわ</rt></ruby>きそうですね。",
-      "en": "The weather is good, so I hung the laundry outside.<br>It seems like it will dry soon.",
-      "zh_TW": "天氣很好，把洗好的衣服晾在外面。<br>看起來馬上就會乾呢。",
-      "zh_CN": "天氣很好，把洗好的衣服晾在外面。<br>看起來馬上就會乾呢。",
-      "ko": "날씨가 좋아서 빨래를 밖에 널었어요.<br>금방 마를 것 같네요.",
-      "zh_HK": "天氣很好，把洗好的衣服晾在外面。<br>看起來馬上就會乾呢。",
-      "fr": "The weather is good, so I hung the laundry outside.<br>It seems like it will dry soon."
+      "ja": "<ruby>今日<rt>きょう</rt></ruby>は<ruby>天気<rt>てんき</rt></ruby>がいいですから、<ruby>朝<rt>あさ</rt></ruby><ruby>洗濯<rt>せんたく</rt></ruby>します。",
+      "en": "The weather is nice today, so I'll do the laundry in the morning.",
+      "zh_TW": "今天天氣很好，所以我早上洗衣服。",
+      "zh_CN": "今天天气很好，所以我早上洗衣服。",
+      "ko": "오늘은 날씨가 좋아서 아침에 빨래해요.",
+      "zh_HK": "今日天氣好好，所以我朝早洗衫。",
+      "fr": "Il fait beau aujourd'hui, donc je fais la lessive ce matin."
     },
     "related": "【原型（辞書形）】洗濯する\n【ます形】洗濯します\n【名詞形】洗濯\n【グループ】3グループ (サ変)",
     "romaji": "sentakusuru / sentakushimasu"
@@ -14334,13 +14334,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "exercise / sport"
     },
     "example": {
-      "ja": "<ruby>健康<rt>けんこう</rt></ruby>のためにジムで<ruby>運動<rt>うんどう</rt></ruby>を<ruby>始<rt>はじ</rt></ruby>めました。<br/><ruby>汗<rt>あせ</rt></ruby>を<ruby>流<rt>なが</rt></ruby>すとすっきりします。",
-      "en": "I started exercising at the gym for health.<br>Sweating feels refreshing.",
-      "zh_TW": "為了健康開始去健身房運動。<br>流流汗整個人都神清氣爽。",
-      "zh_CN": "為了健康開始去健身房運動。<br>流流汗整個人都神清氣爽。",
-      "ko": "건강을 위해 헬스장에서 운동을 시작했어요.<br>땀 흘리면 개운해요.",
-      "zh_HK": "為了健康開始去健身房運動。<br>流流汗整個人都神清氣爽。",
-      "fr": "I started exercising at the gym for health.<br>Sweating feels refreshing."
+      "ja": "<ruby>毎週<rt>まいしゅう</rt></ruby>、<ruby>公園<rt>こうえん</rt></ruby>で<ruby>運動<rt>うんどう</rt></ruby>します。",
+      "en": "Every week, I exercise at the park.",
+      "zh_TW": "我每週都在公園運動。",
+      "zh_CN": "我每周都在公园运动。",
+      "ko": "매주 공원에서 운동해요.",
+      "zh_HK": "我每個星期都喺公園做運動。",
+      "fr": "Chaque semaine, je fais de l'exercice au parc."
     },
     "related": "【原型（辞書形）】運動する\n【ます形】運動します\n【名詞形】運動\n【グループ】3グループ (サ変)",
     "romaji": "undousuru / undoushimasu"
@@ -14363,13 +14363,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "meal / dining"
     },
     "example": {
-      "ja": "<ruby>家族<rt>かぞく</rt></ruby>そろって<ruby>楽<rt>たの</rt></ruby>しく<ruby>食事<rt>しょくじ</rt></ruby>をしました。<br/><ruby>会話<rt>かいわ</rt></ruby>が<ruby>弾<rt>はず</rt></ruby>みましたよ。",
-      "en": "The whole family enjoyed a meal together.<br>The conversation was lively.",
-      "zh_TW": "全家人聚在一起開心地用餐。<br>聊得好盡興喔。",
-      "zh_CN": "全家人聚在一起開心地用餐。<br>聊得好盡興喔。",
-      "ko": "온 가족이 모여 즐겁게 식사했어요.<br>이야기꽃을 피웠네요.",
-      "zh_HK": "全家人聚在一起開心地用餐。<br>聊得好盡興喔。",
-      "fr": "The whole family enjoyed a meal together.<br>The conversation was lively."
+      "ja": "<ruby>日曜日<rt>にちようび</rt></ruby>に<ruby>家族<rt>かぞく</rt></ruby>とレストランで<ruby>食事<rt>しょくじ</rt></ruby>します。",
+      "en": "I dine at a restaurant with my family on Sunday.",
+      "zh_TW": "星期天我和家人在餐廳吃飯。",
+      "zh_CN": "星期天我和家人在餐厅吃饭。",
+      "ko": "일요일에 가족과 레스토랑에서 식사해요.",
+      "zh_HK": "星期日我會同屋企人喺餐廳食飯。",
+      "fr": "Dimanche, je prends un repas au restaurant avec ma famille."
     },
     "related": "【原型（辞書形）】食事する\n【ます形】食事します\n【名詞形】食事\n【グループ】3グループ (サ変)",
     "romaji": "shokujisuru / shokujishimasu"
@@ -14392,13 +14392,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "phone call / telephone"
     },
     "example": {
-      "ja": "<ruby>電車<rt>でんしゃ</rt></ruby>に<ruby>乗<rt>の</rt></ruby>る<ruby>前<rt>まえ</rt></ruby>に、<ruby>急<rt>いそ</rt></ruby>ぎの<ruby>電話<rt>でんわ</rt></ruby>を<ruby>一本<rt>いっぽん</rt></ruby>かけました。",
-      "en": "Before boarding the train, I made one urgent phone call.",
-      "zh_TW": "在搭電車之前，我撥了一通緊急電話。",
-      "zh_CN": "在乘电车之前，我拨了一通紧急电话。",
-      "ko": "전철을 타기 전에 급한 전화 한 통을 걸었어요.",
-      "zh_HK": "搭火車之前，我打咗個緊急電話。",
-      "fr": "Avant de monter dans le train, j'ai passé un coup de fil urgent."
+      "ja": "<ruby>夜<rt>よる</rt></ruby>、<ruby>国<rt>くに</rt></ruby>の<ruby>母<rt>はは</rt></ruby>に<ruby>電話<rt>でんわ</rt></ruby>します。",
+      "en": "At night, I call my mother back home.",
+      "zh_TW": "晚上我會打電話給在老家的媽媽。",
+      "zh_CN": "晚上我会给在老家的妈妈打电话。",
+      "ko": "밤에 고향에 계신 어머니께 전화해요.",
+      "zh_HK": "夜晚我會打電話畀家鄉嘅媽咪。",
+      "fr": "Le soir, je téléphone à ma mère dans mon pays."
     },
     "related": "【原型（辞書形）】電話する\n【ます形】電話します\n【名詞形】電話\n【グループ】3グループ (サ変)",
     "romaji": "denwasuru / denwashimasu"
@@ -14566,13 +14566,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "consultation / discussion / advice"
     },
     "example": {
-      "ja": "<ruby>進路<rt>しんろ</rt></ruby>について<ruby>先生<rt>せんせい</rt></ruby>に<ruby>相談<rt>そうだん</rt></ruby>しました。<br/><ruby>良<rt>よ</rt></ruby>いアドバイスをもらいましたよ。",
-      "en": "I consulted with the teacher about my future path.<br>I got good advice.",
-      "zh_TW": "向老師諮詢了升學就業方向。<br>得到了很好的建議喔。",
-      "zh_CN": "向老師諮詢了升學就業方向。<br>得到了很好的建議喔。",
-      "ko": "진로에 대해 선생님께 상담했어요.<br>좋은 조언을 얻었네요.",
-      "zh_HK": "向老師諮詢了升學就業方向。<br>得到了很好的建議喔。",
-      "fr": "I consulted with the teacher about my future path.<br>I got good advice."
+      "ja": "<ruby>旅行<rt>りょこう</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>に<ruby>家族<rt>かぞく</rt></ruby>と<ruby>相談<rt>そうだん</rt></ruby>します。",
+      "en": "I consult with my family before the trip.",
+      "zh_TW": "旅行前我會和家人商量。",
+      "zh_CN": "旅行前我会和家人商量。",
+      "ko": "여행 전에 가족과 상의해요.",
+      "zh_HK": "去旅行之前我會同屋企人商量。",
+      "fr": "Je discute avec ma famille avant le voyage."
     },
     "related": "【原型（辞書形）】相談する\n【ます形】相談します\n【名詞形】相談\n【グループ】3グループ (サ変)",
     "romaji": "soudansuru / soudanshimasu"
@@ -14595,13 +14595,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "caution / warning / attention"
     },
     "example": {
-      "ja": "<ruby>階段<rt>かいだん</rt></ruby>で<ruby>滑<rt>すべ</rt></ruby>らないように<ruby>注意<rt>ちゅうい</rt></ruby>してください。<br/><ruby>足元<rt>あしもと</rt></ruby>をよく<ruby>見<rt>み</rt></ruby>てね。",
-      "en": "Be careful not to slip on the stairs.<br>Watch your step.",
-      "zh_TW": "請注意不要在樓梯上滑倒。<br>要看清腳下喔。",
-      "zh_CN": "請注意不要在樓梯上滑倒。<br>要看清腳下喔。",
-      "ko": "계단에서 미끄러지지 않게 주의하세요.<br>발밑을 잘 살펴요.",
-      "zh_HK": "請注意不要在樓梯上滑倒。<br>要看清腳下喔。",
-      "fr": "Be careful not to slip on the stairs.<br>Watch your step."
+      "ja": "<ruby>車<rt>くるま</rt></ruby>がたくさん<ruby>来<rt>き</rt></ruby>ますから、<ruby>注意<rt>ちゅうい</rt></ruby>してください。",
+      "en": "Many cars are coming, so please be careful.",
+      "zh_TW": "有很多車子開過來，請小心注意。",
+      "zh_CN": "有很多车开过来，请注意安全。",
+      "ko": "차가 많이 오니까 주의하세요.",
+      "zh_HK": "有好多車行緊過嚟，唔該小心啲呀。",
+      "fr": "Il y a beaucoup de voitures qui arrivent, faites attention s'il vous plaît."
     },
     "related": "【原型（辞書形）】注意する\n【ます形】注意します\n【名詞形】注意\n【グループ】3グループ (サ変)",
     "romaji": "chuuisuru / chuuishimasu"
@@ -14740,13 +14740,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "school enrollment / starting school"
     },
     "example": {
-      "ja": "<ruby>弟<rt>おとうと</rt></ruby>がこの<ruby>春<rt>はる</rt></ruby>、<ruby>高校<rt>こうこう</rt></ruby>に<ruby>入学<rt>にゅうがく</rt></ruby>しました。<br/><ruby>新<rt>あたら</rt></ruby>しい<ruby>制服<rt>せいふく</rt></ruby>が<ruby>似合<rt>にあ</rt></ruby>っています。",
-      "en": "My younger brother entered high school this spring.<br>The new uniform suits him.",
-      "zh_TW": "弟弟今年春天進了高中就讀。<br>新制服很適合他呢。",
-      "zh_CN": "弟弟今年春天進了高中就讀。<br>新制服很適合他呢。",
-      "ko": "남동생이 올봄에 고등학교에 입학했어요.<br>새 교복이 잘 어울려요.",
-      "zh_HK": "弟弟今年春天進了高中就讀。<br>新制服很適合他呢。",
-      "fr": "My younger brother entered high school this spring.<br>The new uniform suits him."
+      "ja": "<ruby>弟<rt>おとうと</rt></ruby>は<ruby>今年<rt>ことし</rt></ruby>の<ruby>春<rt>はる</rt></ruby>、<ruby>大学<rt>だいがく</rt></ruby>に<ruby>入学<rt>にゅうがく</rt></ruby>しました。",
+      "en": "My younger brother entered university this spring.",
+      "zh_TW": "我弟弟今年春天進了大學。",
+      "zh_CN": "我弟弟今年春天考上了大学。",
+      "ko": "남동생은 올해 봄에 대학에 입학했어요.",
+      "zh_HK": "我細佬今年春天入咗大學。",
+      "fr": "Mon petit frère est entré à l'université ce printemps."
     },
     "related": "【原型（辞書形）】入学する\n【ます形】入学します\n【名詞形】入学\n【グループ】3グループ (サ変)",
     "romaji": "nyuugakusuru / nyuugakushimasu"
@@ -14827,13 +14827,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "explanation"
     },
     "example": {
-      "ja": "<ruby>先生<rt>せんせい</rt></ruby>が<ruby>文法<rt>ぶんぽう</rt></ruby>のルールをわかりやすく<ruby>説明<rt>せつめい</rt></ruby>してくれました。<br/>すっきり<ruby>理解<rt>りかい</rt></ruby>できました。",
-      "en": "The teacher explained the grammar rules clearly.<br>I was able to understand completely.",
-      "zh_TW": "老師淺顯易懂地解說了文法規則。<br>完全聽懂了。",
-      "zh_CN": "老師淺顯易懂地解說了文法規則。<br>完全聽懂了。",
-      "ko": "선생님이 문법 규칙을 알기 쉽게 설명해 주셨어요.<br>깔끔하게 이해했어요.",
-      "zh_HK": "老師淺顯易懂地解說了文法規則。<br>完全聽懂了。",
-      "fr": "The teacher explained the grammar rules clearly.<br>I was able to understand completely."
+      "ja": "<ruby>先生<rt>せんせい</rt></ruby>が<ruby>新<rt>あたら</rt></ruby>しい<ruby>言葉<rt>ことば</rt></ruby>をゆっくり<ruby>説明<rt>せつめい</rt></ruby>しました。",
+      "en": "The teacher slowly explained the new words.",
+      "zh_TW": "老師慢慢地說明了新單字。",
+      "zh_CN": "老师慢慢地讲解了新词。",
+      "ko": "선생님께서 새 단어를 천천히 설명하셨어요.",
+      "zh_HK": "老師慢慢咁解釋咗啲新詞語。",
+      "fr": "Le professeur a lentement expliqué les nouveaux mots."
     },
     "related": "【原型（辞書形）】説明する\n【ます形】説明します\n【名詞形】説明\n【グループ】3グループ (サ変)",
     "romaji": "setsumeisuru / setsumeishimasu"
@@ -14885,13 +14885,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "question / inquiry"
     },
     "example": {
-      "ja": "A: <ruby>日本語<rt>にほんご</rt></ruby>の<ruby>文法<rt>ぶんぽう</rt></ruby>について<ruby>質問<rt>しつもん</rt></ruby>してもいいですか？<br/>B: もちろんです！わからないところは<ruby>何<rt>なん</rt></ruby>でも<ruby>質問<rt>しつもん</rt></ruby>してくださいね。",
-      "en": "A: May I ask a question about Japanese grammar? B: Of course! Feel free to ask anything you don't understand.",
-      "zh_TW": "A: 可以請教您關於日語文法的問題嗎？ B: 當然可以！有不懂的地方請儘管提問喔。",
-      "zh_CN": "A: 可以请教您关于日语语法的问题吗？ B: 当然可以！有不懂的地方请尽管提问哦。",
-      "ko": "A: 일본어 문법에 대해 질문해도 될까요? B: 물론이죠! 모르는 것은 무엇이든 질문하세요.",
-      "zh_HK": "A: 請問可唔可以問關於日文文法嘅問題呀？ B: 當然得啦！有唔明嘅隨時問啦。",
-      "fr": "A: Puis-je poser une question sur la grammaire japonaise ? B: Bien sûr ! N'hésitez pas à poser toutes vos questions."
+      "ja": "A: <ruby>先生<rt>せんせい</rt></ruby>、<ruby>今<rt>いま</rt></ruby><ruby>質問<rt>しつもん</rt></ruby>してもいいですか。B: はい、どうぞ！",
+      "en": "A: Teacher, may I ask a question now? B: Yes, go ahead!",
+      "zh_TW": "A：老師，我現在可以發問嗎？B：可以，請問吧！",
+      "zh_CN": "A：老师，我现在可以提问吗？B：可以，请问吧！",
+      "ko": "A: 선생님, 지금 질문해도 될까요? B: 네, 말씀하세요!",
+      "zh_HK": "A：老師，我而家可唔可以問問題呀？B：可以，問啦！",
+      "fr": "A : Professeur, puis-je poser une question maintenant ? B : Oui, je vous en prie !"
     },
     "related": "【原型（辞書形）】質問する\n【ます形】質問します\n【名詞形】質問\n【グループ】3グループ (サ変)",
     "romaji": "shitsumonsuru / shitsumonshimasu"
@@ -15030,13 +15030,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "Really?"
     },
     "example": {
-      "ja": "A: <ruby>田中<rt>たなか</rt></ruby>さん、<ruby>来月<rt>らいげつ</rt></ruby>から<ruby>東京<rt>とうきょう</rt></ruby>の<ruby>本社<rt>ほんしゃ</rt></ruby>に<ruby>転勤<rt>てんきん</rt></ruby>するんだ。<br/>B: ええっ、<ruby>本当<rt>ほんとう</rt></ruby>ですか！？<ruby>寂<rt>さび</rt></ruby>しくなりますね。",
-      "en": "A: Tanaka-san is transferring to the Tokyo head office next month.<br>B: Really!? We are going to miss him.",
-      "zh_TW": "A: 田中先生下個月要調到東京總公司了。<br>B: 咦，真的嗎！？會很捨不得呢。",
-      "zh_CN": "A: 田中先生下个月要调到东京总公司了。<br>B: 咦，真的吗！？会很舍不得呢。",
-      "ko": "A: 다나카 씨, 다음 달부터 도쿄 본사로 전근 가신대요.<br>B: 네, 정말이에요!? 많이 섭섭하겠네요.",
-      "zh_HK": "A: 田中先生下個月調去東京總部喇。<br>B: 吓，真係㗎！？會好唔捨得㗎喎。",
-      "fr": "A: Tanaka-san est transféré au siège de Tokyo le mois prochain.<br>B: Vraiment !? Il va nous manquer."
+      "ja": "A: <ruby>来月<rt>らいげつ</rt></ruby>、<ruby>日本<rt>にほん</rt></ruby>へ<ruby>旅行<rt>りょこう</rt></ruby>に<ruby>行<rt>い</rt></ruby>きます。B: ほんとうですか。いいですね！",
+      "en": "A: I'm going on a trip to Japan next month. B: Really? That's great!",
+      "zh_TW": "A：下個月我要去日本旅行。B：真的嗎？真好呢！",
+      "zh_CN": "A：下个月我要去日本旅行。B：真的吗？真不错！",
+      "ko": "A: 다음 달에 일본으로 여행을 가요. B: 정말이에요? 좋겠어요!",
+      "zh_HK": "A：下個月我去日本旅行呀。B：真係㗎？幾好喎！",
+      "fr": "A : Le mois prochain, je pars en voyage au Japon. B : Vraiment ? C'est super !"
     },
     "related": "【相槌・談話標識】ほんとうですか (会話を円滑につなぐ自然な応答表現)",
     "romaji": "hontou desu ka"
@@ -15204,13 +15204,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "Um... / Let me see..."
     },
     "example": {
-      "ja": "A: <ruby>次<rt>つぎ</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>の<ruby>日程<rt>にってい</rt></ruby>はどうしますか？<br/>B: ええと、<ruby>来週<rt>らいしゅう</rt></ruby>の<ruby>火曜日<rt>かようび</rt></ruby>の3<ruby>時<rt>じ</rt></ruby>はいかがですか？",
-      "en": "A: What shall we do for the next lesson schedule?<br/>B: Well (let's see), how about next Tuesday at 3 o'clock?",
-      "zh_TW": "A: 下次課程的時間怎麼安排呢？<br/>B: 嗯……下週二下午3點如何呢？",
-      "zh_CN": "A: 下次课程的时间怎么安排呢？<br/>B: 嗯……下周二下午3点如何呢？",
-      "ko": "A: 다음 수업 일정은 어떻게 할까요?<br/>B: 음, 다음 주 화요일 3시는 어떠세요?",
-      "zh_HK": "A: 下次上堂嘅時間點安排好呀？<br/>B: 嗯……下個禮拜二下晝3點點睇？",
-      "fr": "A: Que fait-on pour l'horaire du prochain cours ?<br/>B: Eh bien, que diriez-vous de mardi prochain à 15 heures ?"
+      "ja": "A: <ruby>次<rt>つぎ</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>はいつですか。B: ええと、<ruby>来週<rt>らいしゅう</rt></ruby>の<ruby>火曜日<rt>かようび</rt></ruby>です。",
+      "en": "A: When is the next class? B: Um, it's next Tuesday.",
+      "zh_TW": "A：下次上課是什麼時候？B：嗯……是下星期二。",
+      "zh_CN": "A：下次上课是什么时候？B：嗯……是下星期二。",
+      "ko": "A: 다음 수업은 언제예요? B: 음, 다음 주 화요일이에요.",
+      "zh_HK": "A：下一堂係幾時呀？B：嗯……係下個星期二。",
+      "fr": "A : Quand a lieu le prochain cours ? B : Euh, mardi prochain."
     },
     "related": "【相槌・談話標識】ええと (会話を円滑につなぐ自然な応答表現)",
     "romaji": "eeto"
@@ -15552,13 +15552,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "alone (forme en te)"
     },
     "example": {
-      "ja": "A: <ruby>休日<rt>きゅうじつ</rt></ruby>は<ruby>一人<rt>ひとり</rt></ruby>で<ruby>美術館<rt>びじゅつかん</rt></ruby>をゆっくり<ruby>回<rt>まわ</rt></ruby>るのが<ruby>好<rt>す</rt></ruby>きです。<br/>B: <ruby>落ち着<rt>おちつ</rt></ruby>いて<ruby>鑑賞<rt>かんしょう</rt></ruby>できて<ruby>素敵<rt>すてき</rt></ruby>ですね。",
-      "en": "A: On holidays, I enjoy strolling through art museums alone at my own pace.<br>B: That sounds lovely, you can appreciate the art peacefully.",
-      "zh_TW": "A: 放假時我喜歡一個人悠閒地逛美術館。<br>B: 可以靜下心來欣賞，真不錯呢。",
-      "zh_CN": "A: 放假时我喜欢一个人悠闲地逛美术馆。<br>B: 可以静下心来欣赏，真不错呢。",
-      "ko": "A: 휴일에는 혼자서 미술관을 여유롭게 둘러보는 걸 좋아해요.<br>B: 조용히 감상할 수 있어서 멋지네요.",
-      "zh_HK": "A: 放假嗰陣我鍾意一個人靜靜地行美術館。<br>B: 可以靜靜睇展覽，幾好啊。",
-      "fr": "A: Pendant les jours de repos, j'aime visiter les musées d'art seul et à mon rythme.<br>B: C'est agréable, on peut contempler calmement."
+      "ja": "<ruby>休<rt>やす</rt></ruby>みの<ruby>日<rt>ひ</rt></ruby>に、ひとりで<ruby>映画<rt>えいが</rt></ruby>を<ruby>見<rt>み</rt></ruby>に<ruby>行<rt>い</rt></ruby>きました。",
+      "en": "On my day off, I went to see a movie alone.",
+      "zh_TW": "放假那天，我一個人去看電影了。",
+      "zh_CN": "休息日那天，我一个人去看电影了。",
+      "ko": "쉬는 날에 혼자 영화를 보러 갔어요.",
+      "zh_HK": "放假嗰日，我自己一個去咗睇戲。",
+      "fr": "Mon jour de congé, je suis allé voir un film tout seul."
     },
     "related": "【相槌・談話標識】ひとりで (会話を円滑につなぐ自然な応答表現)",
     "romaji": "hitoride"
@@ -15581,7 +15581,7 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "all together (forme en te)"
     },
     "example": {
-      "ja": "A: <ruby>仕事<rt>しごと</rt></ruby>が<ruby>終<rt>お</rt></ruby>わったら、みんなで<ruby>焼き肉<rt>やきにく</rt></ruby>を<ruby>食<rt>た</rt></ruby>べに<ruby>行<rt>い</rt></ruby>きましょう！<br/>B: <ruby>賛成<rt>さんせい</rt></ruby>！お<ruby>腹<rt>はら</rt></ruby>をすかせておきますね。",
+      "ja": "A: <ruby>仕事<rt>しごと</rt></ruby>が<ruby>終<rt>お</rt></ruby>わったら、みんなで<ruby>焼き肉<rt>やきにく</rt></ruby>を<ruby>食<rt>た</rt></ruby>べに<ruby>行<rt>い</rt></ruby>きましょう！<br/>B: <ruby>賛成<rt>さんせい</rt></ruby>！お<ruby>腹<rt>なか</rt></ruby>をすかせておきますね。",
       "en": "A: When work is done, let's all go eat yakiniku together!<br>B: Agreed! I'll make sure to save room.",
       "zh_TW": "A: 工作結束後，大家一起去吃燒肉吧！<br>B: 贊成！我會空著肚子等的。",
       "zh_CN": "A: 工作结束后，大家一起去吃烤肉吧！<br>B: 赞成！我会空着肚子等的。",
@@ -16016,13 +16016,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "easy"
     },
     "example": {
-      "ja": "<ruby>初級<rt>しょきゅう</rt></ruby>の<ruby>教科書<rt>きょうかしょ</rt></ruby>なので、<ruby>易<rt>やさ</rt></ruby>しい<ruby>日本語<rt>にほんご</rt></ruby>で<ruby>丁寧<rt>ていねい</rt></ruby>に<ruby>説明<rt>せつめい</rt></ruby>してあります。",
-      "en": "Since this is a beginner textbook, it is clearly explained in simple Japanese.",
-      "zh_TW": "因為是初級教材，所以用淺顯易懂的日語做了親切的解說。",
-      "zh_CN": "因为是初级教材，所以用浅显易懂的日语做了亲切的解说。",
-      "ko": "초급 교재라서 알기 쉬운 일본어로 친절하게 설명되어 있어요.",
-      "zh_HK": "呢本係初級書，所以用好簡單嘅日文詳細解釋晒。",
-      "fr": "Comme c'est un manuel pour débutants, tout est expliqué avec bienveillance en japonais simple."
+      "ja": "この<ruby>日本語<rt>にほんご</rt></ruby>の<ruby>本<rt>ほん</rt></ruby>は<ruby>易<rt>やさ</rt></ruby>しいですから、よくわかります。",
+      "en": "This Japanese book is easy, so I understand it well.",
+      "zh_TW": "這本日文書很簡單，所以我都看得懂。",
+      "zh_CN": "这本日语书很简单，所以我很明白。",
+      "ko": "이 일본어 책은 쉬워서 잘 이해돼요.",
+      "zh_HK": "呢本日文書好淺，所以我好明白。",
+      "fr": "Ce livre de japonais est facile, donc je le comprends bien."
     },
     "related": "【い形容詞】易しい (否定: 易しくない / 過去: 易しかった)",
     "romaji": "yasashii"
@@ -16074,13 +16074,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "expensive / high"
     },
     "example": {
-      "ja": "このカメラは<ruby>性能<rt>せいのう</rt></ruby>がいいですが、<ruby>少<rt>すこ</rt></ruby>し<ruby>高<rt>たか</rt></ruby>いです。",
-      "en": "This camera has great performance, but it is a bit expensive.",
-      "zh_TW": "這台相機性能很好，但稍微有點貴。",
-      "zh_CN": "这台相机性能很好，但稍微有点贵。",
-      "ko": "이 카메라는 성능이 좋지만 조금 비쌉니다.",
-      "zh_HK": "呢部相機性能好好，但係有少少貴。",
-      "fr": "Cet appareil photo est très performant, mais il est un peu cher."
+      "ja": "このカメラはいいですが、<ruby>少<rt>すこ</rt></ruby>し<ruby>高<rt>たか</rt></ruby>いです。",
+      "en": "This camera is good, but it's a little expensive.",
+      "zh_TW": "這台相機很好，但是有點貴。",
+      "zh_CN": "这台相机很好，但是有点贵。",
+      "ko": "이 카메라는 좋지만 조금 비싸요.",
+      "zh_HK": "呢部相機幾好，但係有少少貴。",
+      "fr": "Cet appareil photo est bien, mais il est un peu cher."
     },
     "related": "【い形容詞】高い (否定: 高くない / 過去: 高かった)",
     "romaji": "takai"
@@ -16161,13 +16161,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "interesting / fun"
     },
     "example": {
-      "ja": "<ruby>昨日<rt>きのう</rt></ruby><ruby>友達<rt>ともだち</rt></ruby>に<ruby>勧<rt>すす</rt></ruby>められたドラマ、<ruby>展開<rt>てんかい</rt></ruby>が<ruby>予想<rt>よそう</rt></ruby>できなくて<ruby>本当<rt>ほんとう</rt></ruby>に<ruby>面白<rt>おもしろ</rt></ruby>いです！",
-      "en": "The TV drama my friend recommended yesterday is so interesting because you can't predict what happens next!",
-      "zh_TW": "昨天朋友推薦給我的日劇，劇情發展讓人猜不到，真的非常有趣！",
-      "zh_CN": "昨天朋友推荐给我的日剧，剧情发展让人猜不到，真的非常有趣！",
-      "ko": "어제 친구가 추천해 준 드라마, 다음 전개를 예상할 수 없어서 정말 재미있어요!",
-      "zh_HK": "琴日朋友介紹我睇套劇，估唔到個發展真係好好睇好吸引！",
-      "fr": "La série que mon ami m'a recommandée hier est captivante, on ne devine jamais la suite !"
+      "ja": "<ruby>昨日<rt>きのう</rt></ruby><ruby>見<rt>み</rt></ruby>た<ruby>映画<rt>えいが</rt></ruby>はとても<ruby>面白<rt>おもしろ</rt></ruby>かったです。",
+      "en": "The movie I saw yesterday was very interesting.",
+      "zh_TW": "昨天看的電影非常好看。",
+      "zh_CN": "昨天看的电影非常有趣。",
+      "ko": "어제 본 영화는 정말 재미있었어요.",
+      "zh_HK": "尋日睇嗰套戲好好睇呀。",
+      "fr": "Le film que j'ai vu hier était très intéressant."
     },
     "related": "【い形容詞】面白い (否定: 面白くない / 過去: 面白かった)",
     "romaji": "omoshiroi"
@@ -16248,13 +16248,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "happy / glad / pleased"
     },
     "example": {
-      "ja": "<ruby>難<rt>むずか</rt></ruby>しい<ruby>日本語<rt>にほんご</rt></ruby>の<ruby>試験<rt>しけん</rt></ruby>に<ruby>合格<rt>ごうかく</rt></ruby>できて、<ruby>飛<rt>と</rt></ruby>び<ruby>上<rt>あ</rt></ruby>がるほど<ruby>嬉<rt>うれ</rt></ruby>しいです！",
-      "en": "Passing the difficult Japanese exam made me so happy I could jump for joy!",
-      "zh_TW": "能夠通過困難的日檢考試，高興得簡直要跳起來！",
-      "zh_CN": "能够通过困难的日语考试，高兴得简直要跳起来！",
-      "ko": "어려운 일본어 시험에 합격해서 날아갈 듯이 기뻐요!",
-      "zh_HK": "考試合格咗咁難嘅日語試，開心到直情想跳起！",
-      "fr": "Avoir réussi ce difficile examen de japonais me rend tellement heureux que j'en sauterais de joie !"
+      "ja": "<ruby>友達<rt>ともだち</rt></ruby>に<ruby>誕生日<rt>たんじょうび</rt></ruby>のプレゼントをもらいました。とても<ruby>嬉<rt>うれ</rt></ruby>しいです！",
+      "en": "I received a birthday present from my friend. I'm so happy!",
+      "zh_TW": "我收到了朋友送的生日禮物，非常開心！",
+      "zh_CN": "我收到了朋友送的生日礼物，非常开心！",
+      "ko": "친구에게 생일 선물을 받았어요. 정말 기뻐요!",
+      "zh_HK": "我收到朋友送嘅生日禮物，真係好開心！",
+      "fr": "J'ai reçu un cadeau d'anniversaire de mon ami. Je suis très content !"
     },
     "related": "【い形容詞】嬉しい (否定: 嬉しくない / 過去: 嬉しかった)",
     "romaji": "ureshii"
@@ -16567,13 +16567,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "unpleasant / disliked / reluctant"
     },
     "example": {
-      "ja": "<ruby>雨<rt>あめ</rt></ruby>の<ruby>日<rt>ひ</rt></ruby>に<ruby>満員<rt>まんいん</rt></ruby><ruby>電車<rt>でんしゃ</rt></ruby>に<ruby>乗<rt>の</rt></ruby>るのは、とても<ruby>嫌<rt>いや</rt></ruby>なものです。",
-      "en": "Riding a crowded train on a rainy day is a very unpleasant thing.",
-      "zh_TW": "在下雨天搭乘客滿擁擠的電車，真的是令人討厭的事。",
-      "zh_CN": "在下雨天搭乘客满拥挤的电车，真的是令人讨厌的事。",
-      "ko": "비 오는 날에 만원 전철을 타는 것은 참 싫은 일입니다.",
-      "zh_HK": "落雨天仲要搭迫爆嘅電車，真係好令人討厭。",
-      "fr": "Prendre un train bondé un jour de pluie est une chose très désagréable."
+      "ja": "<ruby>今日<rt>きょう</rt></ruby>は<ruby>風<rt>かぜ</rt></ruby>が<ruby>強<rt>つよ</rt></ruby>くて、<ruby>嫌<rt>いや</rt></ruby>な<ruby>天気<rt>てんき</rt></ruby>ですね。",
+      "en": "The wind is strong today; it's unpleasant weather.",
+      "zh_TW": "今天風很大，真是討厭的天氣呢。",
+      "zh_CN": "今天风很大，真是糟糕的天气啊。",
+      "ko": "오늘은 바람이 강해서 싫은 날씨네요.",
+      "zh_HK": "今日咁大風，天氣真係討厭呀。",
+      "fr": "Il y a beaucoup de vent aujourd'hui, quel temps désagréable."
     },
     "related": "【な形容詞】嫌な (否定: 嫌なではない・じゃありません / 過去: 嫌なでした)",
     "romaji": "iyana"
@@ -16625,13 +16625,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "skillful / good at"
     },
     "example": {
-      "ja": "マリアさんは<ruby>箸<rt>はし</rt></ruby>の<ruby>使<rt>つか</rt></ruby>い<ruby>方<rt>かた</rt></ruby>がとても<ruby>上手<rt>じょうず</rt></ruby>ですね！",
-      "en": "Maria is very skilled at using chopsticks!",
-      "zh_TW": "瑪麗亞拿筷子的姿勢非常熟練好看呢！",
-      "zh_CN": "玛丽亚拿筷子的姿势非常熟练好看呢！",
-      "ko": "마리아 씨는 젓가락질을 정말 잘하시네요!",
-      "zh_HK": "Maria用筷子真係好叻好熟手！",
-      "fr": "Maria manie très bien les baguettes !"
+      "ja": "マリアさんは<ruby>日本語<rt>にほんご</rt></ruby>がとても<ruby>上手<rt>じょうず</rt></ruby>ですね。",
+      "en": "Maria, you are very good at Japanese!",
+      "zh_TW": "瑪麗亞的日文非常好呢。",
+      "zh_CN": "玛丽亚的日语非常好呢。",
+      "ko": "마리아 씨는 일본어를 아주 잘하시네요.",
+      "zh_HK": "瑪麗亞啲日文講得好好喎。",
+      "fr": "Maria, vous parlez très bien japonais !"
     },
     "related": "【な形容詞】上手な (否定: 上手なではない・じゃありません / 過去: 上手なでした)",
     "romaji": "jouzuna"
@@ -16741,13 +16741,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "tough / hard / serious"
     },
     "example": {
-      "ja": "<ruby>引越<rt>ひっこ</rt></ruby>しの<ruby>準備<rt>じゅんび</rt></ruby>はとても<ruby>大変<rt>たいへん</rt></ruby>でした。",
-      "en": "Preparing for moving was very tough.",
-      "zh_TW": "搬家的準備工作非常辛苦。",
-      "zh_CN": "搬家的准备工作非常辛苦。",
-      "ko": "이사 준비는 매우 힘들었습니다.",
-      "zh_HK": "搬屋嘅準備工夫真係好辛苦。",
-      "fr": "Les préparatifs du déménagement ont été très difficiles."
+      "ja": "<ruby>毎日<rt>まいにち</rt></ruby>の<ruby>仕事<rt>しごと</rt></ruby>は<ruby>少<rt>すこ</rt></ruby>し<ruby>大変<rt>たいへん</rt></ruby>ですが、<ruby>楽<rt>たの</rt></ruby>しいです。",
+      "en": "My daily work is a bit tough, but it's fun.",
+      "zh_TW": "每天的工作雖然有點辛苦，但是很有趣。",
+      "zh_CN": "每天的工作虽然有点辛苦，但是很开心。",
+      "ko": "매일 하는 일은 조금 힘들지만 즐거워요.",
+      "zh_HK": "每日返工雖然有少少辛苦，但係幾開心。",
+      "fr": "Mon travail quotidien est un peu difficile, mais il est agréable."
     },
     "related": "【な形容詞】大変な (否定: 大変なではない・じゃありません / 過去: 大変なでした)",
     "romaji": "taihenna"
@@ -16770,13 +16770,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "important / precious / valuable"
     },
     "example": {
-      "ja": "<ruby>家族<rt>かぞく</rt></ruby>と<ruby>過<rt>す</rt></ruby>ごす<ruby>時間<rt>じかん</rt></ruby>は、<ruby>私<rt>わたし</rt></ruby>にとって<ruby>何<rt>なに</rt></ruby>よりも<ruby>大切<rt>たいせつ</rt></ruby>です。",
-      "en": "Time spent with my family is more precious to me than anything else.",
-      "zh_TW": "和家人一起度過的時間，對我來說比什麼都還要珍貴重要。",
-      "zh_CN": "和家人一起度过的时间，对我来说比什么都还要珍贵重要。",
-      "ko": "가족과 보내는 시간은 저에게 무엇보다도 소중합니다.",
-      "zh_HK": "同屋企人一齊嘅時間，對我嚟講比任何嘢都珍貴緊要。",
-      "fr": "Le temps passé avec ma famille est plus précieux que tout pour moi."
+      "ja": "これは<ruby>母<rt>はは</rt></ruby>にもらった<ruby>大切<rt>たいせつ</rt></ruby>な<ruby>時計<rt>とけい</rt></ruby>です。",
+      "en": "This is a precious watch that my mother gave me.",
+      "zh_TW": "這是媽媽送我的珍貴手錶。",
+      "zh_CN": "这是妈妈送给我的珍贵手表。",
+      "ko": "이것은 어머니께 받은 소중한 시계예요.",
+      "zh_HK": "呢隻係媽咪送畀我嘅珍貴手錶。",
+      "fr": "C'est une montre précieuse que ma mère m'a offerte."
     },
     "related": "【な形容詞】大切な (否定: 大切なではない・じゃありません / 過去: 大切なでした)",
     "romaji": "taisetsuna"
@@ -16857,13 +16857,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "color"
     },
     "example": {
-      "ja": "A: どんな<ruby>色<rt>いろ</rt></ruby>が<ruby>好<rt>す</rt></ruby>きですか？<br/>B: <ruby>落<rt>お</rt></ruby>ち<ruby>着<rt>つ</rt></ruby>いた<ruby>青色<rt>あおいろ</rt></ruby>が<ruby>好<rt>す</rt></ruby>きです。",
-      "en": "A: What kind of color do you like?<br/>B: I like a calm blue color.",
-      "zh_TW": "A: 你喜歡什麼顏色？<br/>B: 我喜歡沉穩的藍色。",
-      "zh_CN": "A: 你喜欢什么颜色？<br/>B: 我喜欢沉稳的蓝色。",
-      "ko": "A: 어떤 색을 좋아하세요?<br/>B: 차분한 파란색을 좋아합니다.",
-      "zh_HK": "A: 你鍾意咩顏色呀？<br/>B: 我鍾意沉實嘅藍色。",
-      "fr": "A: Quelle couleur aimez-vous ?<br/>B: J'aime le bleu apaisant."
+      "ja": "A: どんな<ruby>色<rt>いろ</rt></ruby>が<ruby>好<rt>す</rt></ruby>きですか。B: <ruby>青<rt>あお</rt></ruby>が<ruby>好<rt>す</rt></ruby>きです。",
+      "en": "A: What kind of color do you like? B: I like blue.",
+      "zh_TW": "A：你喜歡什麼顏色？B：我喜歡藍色。",
+      "zh_CN": "A：你喜欢什么颜色？B：我喜欢蓝色。",
+      "ko": "A: 어떤 색을 좋아해요? B: 파란색을 좋아해요.",
+      "zh_HK": "A：你鍾意咩顏色呀？B：我鍾意藍色。",
+      "fr": "A : Quelle couleur aimez-vous ? B : J'aime le bleu."
     },
     "related": "【性状・感覚】色 (色合いや味覚を表す表現)",
     "romaji": "iro"
@@ -16886,13 +16886,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "flavor / taste"
     },
     "example": {
-      "ja": "このスープは<ruby>素材<rt>そざい</rt></ruby>の<ruby>味<rt>あじ</rt></ruby>を<ruby>大切<rt>たいせつ</rt></ruby>にしていて、とてもやさしい<ruby>味<rt>あじ</rt></ruby>がします。",
-      "en": "This soup cherishes the natural flavors of the ingredients and has a very gentle taste.",
-      "zh_TW": "這道湯品注重食材的原味，味道非常溫和順口。",
-      "zh_CN": "这道汤品注重食材的原味，味道非常温和顺口。",
-      "ko": "이 수프는 식재료 본연의 맛을 살려 아주 부드러운 맛이 납니다.",
-      "zh_HK": "呢個湯重視食材嘅原味，味道非常清甜溫和。",
-      "fr": "Cette soupe respecte la saveur des ingrédients et a un goût très doux."
+      "ja": "このスープはとてもいい<ruby>味<rt>あじ</rt></ruby>ですね。",
+      "en": "This soup has a very good flavor.",
+      "zh_TW": "這碗湯的味道非常好呢。",
+      "zh_CN": "这碗汤的味道真好啊。",
+      "ko": "이 수프는 정말 좋은 맛이네요.",
+      "zh_HK": "呢碗湯嘅味道好好喎。",
+      "fr": "Cette soupe a vraiment très bon goût."
     },
     "related": "【性状・感覚】味 (色合いや味覚を表す表現)",
     "romaji": "aji"
@@ -16944,13 +16944,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "black"
     },
     "example": {
-      "ja": "<ruby>面接<rt>めんせつ</rt></ruby>のために、<ruby>黒<rt>くろ</rt></ruby>いスーツと<ruby>靴<rt>くつ</rt></ruby>を<ruby>準備<rt>じゅんび</rt></ruby>しました。",
-      "en": "I prepared a black suit and shoes for the job interview.",
-      "zh_TW": "為了面試，我準備了黑色的西裝和皮鞋。",
-      "zh_CN": "为了面试，我准备了黑色的西装和皮鞋。",
-      "ko": "면접을 위해 검은색 정장과 구두를 준비했습니다.",
-      "zh_HK": "為咗去面試，我準備咗套黑色西裝同黑皮鞋。",
-      "fr": "J'ai préparé un costume noir et des chaussures pour l'entretien."
+      "ja": "デパートで<ruby>黒<rt>くろ</rt></ruby>い<ruby>靴<rt>くつ</rt></ruby>を<ruby>買<rt>か</rt></ruby>いました。",
+      "en": "I bought black shoes at the department store.",
+      "zh_TW": "我在百貨公司買了黑色的鞋子。",
+      "zh_CN": "我在百货商场买了黑色的鞋。",
+      "ko": "백화점에서 검은색 구두를 샀어요.",
+      "zh_HK": "我喺百貨公司買咗一對黑色鞋。",
+      "fr": "J'ai acheté des chaussures noires au grand magasin."
     },
     "related": "【性状・感覚】黒い (色合いや味覚を表す表現)",
     "romaji": "kuro / kuroi"
@@ -16973,13 +16973,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "red"
     },
     "example": {
-      "ja": "<ruby>秋<rt>あき</rt></ruby>になると、<ruby>木<rt>き</rt></ruby>の<ruby>葉<rt>は</rt></ruby>が<ruby>赤<rt>あか</rt></ruby>く<ruby>染<rt>そ</rt></ruby>まって<ruby>紅葉<rt>こうよう</rt></ruby>が<ruby>見事<rt>みごと</rt></ruby>です。",
-      "en": "When autumn comes, tree leaves turn red and the autumn foliage is magnificent.",
-      "zh_TW": "一到秋天，樹葉變紅，紅葉景色十分壯觀。",
-      "zh_CN": "一到秋天，树叶变红，红叶景色十分壮观。",
-      "ko": "가을이 되면 나뭇잎이 붉게 물들어 단풍이 장관을 이룹니다.",
-      "zh_HK": "一到秋天，樹葉染到好紅，啲紅葉風景好靚。",
-      "fr": "Quand l'automne arrive, les feuilles des arbres virent au rouge et les couleurs sont splendides."
+      "ja": "<ruby>机<rt>つくえ</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>に<ruby>赤<rt>あか</rt></ruby>いりんごがあります。",
+      "en": "There is a red apple on the desk.",
+      "zh_TW": "書桌上有紅色的蘋果。",
+      "zh_CN": "书桌上有红苹果。",
+      "ko": "책상 위에 빨간 사과가 있어요.",
+      "zh_HK": "張書枱上面有個紅蘋果。",
+      "fr": "Il y a une pomme rouge sur le bureau."
     },
     "related": "【性状・感覚】赤い (色合いや味覚を表す表現)",
     "romaji": "aka / akai"
@@ -17002,13 +17002,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "blue"
     },
     "example": {
-      "ja": "<ruby>晴<rt>は</rt></ruby>れた<ruby>日<rt>ひ</rt></ruby>の<ruby>海<rt>うみ</rt></ruby>は、<ruby>青<rt>あお</rt></ruby>くてとても<ruby>澄<rt>す</rt></ruby>んでいます。",
-      "en": "On a sunny day, the sea is blue and very clear.",
-      "zh_TW": "晴天時的大海湛藍清澈。",
-      "zh_CN": "晴天时的大海湛蓝清澈。",
-      "ko": "맑은 날의 바다는 푸르고 아주 맑습니다.",
-      "zh_HK": "晴天嗰陣個海好藍好清澈。",
-      "fr": "Par une journée ensoleillée, la mer est bleue et très limpide."
+      "ja": "<ruby>今日<rt>きょう</rt></ruby>は<ruby>空<rt>そら</rt></ruby>が<ruby>青<rt>あお</rt></ruby>くて、とてもきれいです。",
+      "en": "The sky is blue today and very pretty.",
+      "zh_TW": "今天天空很藍，非常漂亮。",
+      "zh_CN": "今天天空很蓝，非常漂亮。",
+      "ko": "오늘은 하늘이 파랗고 아주 예뻐요.",
+      "zh_HK": "今日個天好藍，真係好靚。",
+      "fr": "Aujourd'hui, le ciel est bleu et très beau."
     },
     "related": "【性状・感覚】青い (色合いや味覚を表す表現)",
     "romaji": "ao / aoi"
@@ -17060,7 +17060,7 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "brown"
     },
     "example": {
-      "ja": "わが<ruby>家<rt>いえ</rt></ruby>では<ruby>茶色<rt>ちゃいろ</rt></ruby>いトイプードルを<ruby>飼<rt>か</rt></ruby>っています。とても<ruby>人懐<rt>ひとなつ</rt></ruby>っこいです。",
+      "ja": "わが<ruby>家<rt>や</rt></ruby>では<ruby>茶色<rt>ちゃいろ</rt></ruby>いトイプードルを<ruby>飼<rt>か</rt></ruby>っています。とても<ruby>人懐<rt>ひとなつ</rt></ruby>っこいです。",
       "en": "We have a brown toy poodle at home. It is very friendly.",
       "zh_TW": "我們家養了一隻褐色的貴賓狗。非常親人可愛。",
       "zh_CN": "我们家养了一只褐色的贵宾犬。非常亲人可爱。",
@@ -17118,13 +17118,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "pink"
     },
     "example": {
-      "ja": "<ruby>春<rt>はる</rt></ruby>の<ruby>桜<rt>さくら</rt></ruby>は、やさしいピンク<ruby>色<rt>いろ</rt></ruby>の<ruby>花びら<rt>はなびら</rt></ruby>がとてもきれいです。",
-      "en": "Spring cherry blossoms have soft pink petals that are very beautiful.",
-      "zh_TW": "春天的櫻花有著溫柔的粉紅色花瓣，非常美麗。",
-      "zh_CN": "春天的樱花有着温柔的粉红色花瓣，非常美丽。",
-      "ko": "봄 벚꽃은 은은한 분홍빛 꽃잎이 아주 아름답습니다.",
-      "zh_HK": "春天嘅櫻花有著好溫柔嘅粉紅色花瓣，好靚。",
-      "fr": "Les cerisiers de printemps ont des pétales d'un rose délicat qui sont très beaux."
+      "ja": "<ruby>妹<rt>いもうと</rt></ruby>はピンクの<ruby>服<rt>ふく</rt></ruby>が<ruby>好<rt>す</rt></ruby>きです。",
+      "en": "My younger sister likes pink clothes.",
+      "zh_TW": "我妹妹喜歡粉紅色的衣服。",
+      "zh_CN": "我妹妹喜欢粉红色的衣服。",
+      "ko": "여동생은 분홍색 옷을 좋아해요.",
+      "zh_HK": "我阿妹鍾意粉紅色嘅衫。",
+      "fr": "Ma petite sœur aime les vêtements roses."
     },
     "related": "【性状・感覚】ピンク (色合いや味覚を表す表現)",
     "romaji": "pinku"
@@ -17147,13 +17147,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "grey"
     },
     "example": {
-      "ja": "<ruby>冬<rt>ふゆ</rt></ruby>のおしゃれに<ruby>合<rt>あ</rt></ruby>わせやすい、<ruby>上品<rt>じょうひん</rt></ruby>な<ruby>グレー<rt>ぐれー</rt></ruby>のウールコートを<ruby>買<rt>か</rt></ruby>いました。",
-      "en": "I bought an elegant gray wool coat that is easy to pair with winter outfits.",
-      "zh_TW": "買了一件優雅的灰色羊毛大衣，冬天非常好搭衣服。",
-      "zh_CN": "买了一件优雅的灰色羊毛大衣，冬天非常好搭衣服。",
-      "ko": "겨울 패션에 맞춰 입기 쉬운 고급스러운 회색 울 코트를 샀습니다.",
-      "zh_HK": "買咗件好斯文嘅灰色羊毛大褸，冬天非常之好襯衫。",
-      "fr": "J'ai acheté un élégant manteau en laine gris, très facile à assortir en hiver."
+      "ja": "<ruby>寒<rt>さむ</rt></ruby>くなりましたから、グレーのコートを<ruby>買<rt>か</rt></ruby>いました。",
+      "en": "It got cold, so I bought a grey coat.",
+      "zh_TW": "天氣變冷了，所以我買了一件灰色的外套。",
+      "zh_CN": "天气变冷了，所以我买了一件灰色的大衣。",
+      "ko": "추워져서 회색 코트를 샀어요.",
+      "zh_HK": "天氣凍咗，所以我買咗件灰色大褸。",
+      "fr": "Il s'est mis à faire froid, alors j'ai acheté un manteau gris."
     },
     "related": "【性状・感覚】グレー (色合いや味覚を表す表現)",
     "romaji": "guree"
@@ -17292,13 +17292,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "salty"
     },
     "example": {
-      "ja": "<ruby>汗<rt>あせ</rt></ruby>をかいた<ruby>後<rt>あと</rt></ruby>は、<ruby>少<rt>すこ</rt></ruby>し<ruby>しょっぱい<rt>しょっぱい</rt></ruby><ruby>梅干<rt>うめぼ</rt></ruby>しやスポーツドリンクが<ruby>美味<rt>おい</rt></ruby>しく<ruby>感<rt>かん</rt></ruby>じます。",
-      "en": "After sweating, slightly salty pickled plums or sports drinks taste delicious.",
-      "zh_TW": "流汗之後，吃點微鹹的梅干或喝運動飲料會覺得格外美味。",
-      "zh_CN": "流汗之后，吃点微咸的梅干或喝运动饮料会觉得格外美味。",
-      "ko": "땀을 흘린 뒤에는 살짝 짠 매실장아찌나 이온 음료가 맛있게 느껴집니다.",
-      "zh_HK": "出完汗之後，食少少帶鹹味嘅話梅或者飲運動飲品特別好味。",
-      "fr": "Après avoir transpiré, les prunes salées ou les boissons énergétiques sont particulièrement savoureuses."
+      "ja": "このスープは<ruby>少<rt>すこ</rt></ruby>ししょっぱいです。",
+      "en": "This soup is a little salty.",
+      "zh_TW": "這碗湯有點鹹。",
+      "zh_CN": "这碗汤有点咸。",
+      "ko": "이 수프는 조금 짜요.",
+      "zh_HK": "呢碗湯有少少鹹。",
+      "fr": "Cette soupe est un peu salée."
     },
     "related": "【性状・感覚】しょっぱい (色合いや味覚を表す表現)",
     "romaji": "shiokarai / shoppai"
@@ -17321,13 +17321,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "sour"
     },
     "example": {
-      "ja": "<ruby>搾<rt>しぼ</rt></ruby>りたてのレモンを<ruby>入<rt>い</rt></ruby>れた<ruby>紅茶<rt>こうちゃ</rt></ruby>は、ほどよく<ruby>酸<rt>す</rt></ruby>っぱい<ruby>風味<rt>ふうみ</rt></ruby>で<ruby>爽<rt>さわ</rt></ruby>やかです。",
-      "en": "Black tea with freshly squeezed lemon has a refreshingly tart flavor.",
-      "zh_TW": "加入了現擠檸檬汁的紅茶，酸度恰到好處，十分清爽。",
-      "zh_CN": "加入了现挤柠檬汁的红茶，酸度恰到好处，十分清爽。",
-      "ko": "갓 짠 레몬을 넣은 홍차는 적당히 새콤한 맛이 나서 상쾌합니다.",
-      "zh_HK": "加咗新鮮檸檬汁嘅紅茶，酸酸地好清爽。",
-      "fr": "Le thé noir avec du citron fraîchement pressé a une saveur agréablement acidulée et rafraîchissante."
+      "ja": "このレモンはとても<ruby>酸<rt>す</rt></ruby>っぱいです。",
+      "en": "This lemon is very sour.",
+      "zh_TW": "這顆檸檬非常酸。",
+      "zh_CN": "这个柠檬非常酸。",
+      "ko": "이 레몬은 아주 셔요.",
+      "zh_HK": "呢個檸檬好酸呀。",
+      "fr": "Ce citron est très acide."
     },
     "related": "【性状・感覚】酸っぱい (色合いや味覚を表す表現)",
     "romaji": "suppai"
@@ -17466,13 +17466,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "le rendez-vous (point de rencontre)"
     },
     "example": {
-      "ja": "<ruby>渋谷駅<rt>しぶやえき</rt></ruby>のハチ<ruby>公前<rt>こうまえ</rt></ruby>の<ruby>広場<rt>ひろば</rt></ruby>で、<ruby>友達<rt>ともだち</rt></ruby>と<ruby>待<rt>ま</rt></ruby>ち<ruby>合<rt>あ</rt></ruby>わせをしています。",
-      "en": "I am meeting up with my friend in the square in front of Hachiko at Shibuya Station.",
-      "zh_TW": "我和朋友約在澀谷站八公像前的廣場碰面碰頭。",
-      "zh_CN": "我和朋友约在涩谷站八公像前的广场碰面。",
-      "ko": "시부야역 하치코 동상 앞 광장에서 친구와 만나기로 약속했습니다.",
-      "zh_HK": "同朋友約好喺澀谷站八公像前面個廣場等。",
-      "fr": "J'ai rendez-vous avec un ami sur la place devant la statue d'Hachiko à la gare de Shibuya."
+      "ja": "<ruby>駅<rt>えき</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>で<ruby>友達<rt>ともだち</rt></ruby>と<ruby>待<rt>ま</rt></ruby>ち<ruby>合<rt>あ</rt></ruby>わせをしています。",
+      "en": "I'm meeting up with my friend in front of the station.",
+      "zh_TW": "我約了朋友在車站前見面。",
+      "zh_CN": "我约了朋友在车站前碰面。",
+      "ko": "역 앞에서 친구와 만나기로 했어요.",
+      "zh_HK": "我約咗朋友喺車站門口等。",
+      "fr": "J'ai rendez-vous avec mon ami devant la gare."
     },
     "related": "【文化・余暇】待ち合わせ (趣味・スポーツ・娯楽・スケジュール)",
     "romaji": "machiawase"
@@ -17495,13 +17495,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "une affaire / une course à faire"
     },
     "example": {
-      "ja": "A: <ruby>今日<rt>きょう</rt></ruby>の<ruby>放課後<rt>ほうかご</rt></ruby>、<ruby>何<rt>なに</rt></ruby>か<ruby>用事<rt>ようじ</rt></ruby>がありますか？<br/>B: <ruby>図書館<rt>としょかん</rt></ruby>へ<ruby>本<rt>ほん</rt></ruby>を<ruby>返<rt>かえ</rt></ruby>しに<ruby>行<rt>い</rt></ruby>く<ruby>用事<rt>ようじ</rt></ruby>があります。",
-      "en": "A: Do you have any errands after school today?<br/>B: I have an errand to return books to the library.",
-      "zh_TW": "A: 今天放學後有什麼事嗎？<br/>B: 我有事要去圖書館還書。",
-      "zh_CN": "A: 今天放学后有什么事吗？<br/>B: 我有事要去图书馆还书。",
-      "ko": "A: 오늘 방과 후에 무슨 볼일이 있나요?<br/>B: 도서관에 책을 반납하러 갈 일이 있습니다.",
-      "zh_HK": "A: 今日放學之後有冇嘢要做呀？<br/>B: 我要去圖書館還書呀。",
-      "fr": "A: Avez-vous quelque chose à faire après les cours aujourd'hui ?<br/>B: Je dois aller rendre des livres à la bibliothèque."
+      "ja": "A: <ruby>今日<rt>きょう</rt></ruby>の<ruby>午後<rt>ごご</rt></ruby>、<ruby>何<rt>なに</rt></ruby>か<ruby>用事<rt>ようじ</rt></ruby>がありますか。B: はい、<ruby>銀行<rt>ぎんこう</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きます。",
+      "en": "A: Do you have any errands this afternoon? B: Yes, I'm going to the bank.",
+      "zh_TW": "A：今天下午你有什麼事要辦嗎？B：有，我要去銀行。",
+      "zh_CN": "A：今天下午你有什么事要办吗？B：有，我要去银行。",
+      "ko": "A: 오늘 오후에 무슨 볼일이 있어요? B: 네, 은행에 가요.",
+      "zh_HK": "A：今日下晝你有冇嘢要辦呀？B：有呀，我要去銀行。",
+      "fr": "A : Avez-vous quelque chose à faire cet après-midi ? B : Oui, je vais à la banque."
     },
     "related": "【文化・余暇】用事 (趣味・スポーツ・娯楽・スケジュール)",
     "romaji": "youji"
@@ -17669,13 +17669,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "la romance / l'amour"
     },
     "example": {
-      "ja": "<ruby>若者<rt>わかもの</rt></ruby>の<ruby>恋愛<rt>れんあい</rt></ruby>をテーマにしたドラマが、<ruby>今<rt>いま</rt></ruby>とても<ruby>人気<rt>にんき</rt></ruby>を<ruby>集<rt>あつ</rt></ruby>めています。",
-      "en": "A drama themed around young people's romance is currently gaining huge popularity.",
-      "zh_TW": "以年輕人的戀愛為主題的日劇，現在非常受歡迎。",
-      "zh_CN": "以年轻人的恋爱为主题的电视剧，现在非常受欢迎。",
-      "ko": "청춘들의 연애를 테마로 한 드라마가 지금 큰 인기를 얻고 있습니다.",
-      "zh_HK": "以年輕人拍拖戀愛為主題嘅劇集，依家好受歡迎。",
-      "fr": "Un feuilleton sur le thème des amours de jeunesse connaît actuellement un énorme succès."
+      "ja": "<ruby>私<rt>わたし</rt></ruby>は<ruby>恋愛<rt>れんあい</rt></ruby>の<ruby>映画<rt>えいが</rt></ruby>が<ruby>好<rt>す</rt></ruby>きです。",
+      "en": "I like romance movies.",
+      "zh_TW": "我喜歡愛情電影。",
+      "zh_CN": "我喜欢爱情电影。",
+      "ko": "저는 로맨스 영화를 좋아해요.",
+      "zh_HK": "我鍾意睇愛情片。",
+      "fr": "J'aime les films romantiques."
     },
     "related": "【文化・余暇】恋愛 (趣味・スポーツ・娯楽・スケジュール)",
     "romaji": "ren'ai"
@@ -17698,13 +17698,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "le mystère / le roman policier"
     },
     "example": {
-      "ja": "A: このミステリー<ruby>小説<rt>しょうせつ</rt></ruby>、<ruby>結末<rt>けつまつ</rt></ruby>が<ruby>全<rt>まった</rt></ruby>く<ruby>予想<rt>よそう</rt></ruby>できませんでした！<br/>B: <ruby>面白<rt>おもしろ</rt></ruby>そうですね、<ruby>私<rt>わたし</rt></ruby>も<ruby>読<rt>よ</rt></ruby>んでみたいです。",
-      "en": "A: With this mystery novel, I couldn't predict the ending at all!<br>B: Sounds fascinating, I'd love to read it too.",
-      "zh_TW": "A: 這本推理小說的結局我完全猜不到！<br>B: 聽起來很有趣，我也想讀讀看。",
-      "zh_CN": "A: 这本悬疑小说的结局我完全猜不到！<br>B: 听起来很有趣，我也想读读看。",
-      "ko": "A: 이 미스터리 소설, 결말을 전혀 예상할 수 없었어요!<br>B: 재미있겠네요, 저도 읽어보고 싶어요.",
-      "zh_HK": "A: 呢本懸疑小說個結局我完全估唔到！<br>B: 聽落好吸引喎，我都想睇下。",
-      "fr": "A: Je n'ai pas du tout pu deviner la fin de ce roman policier !<br>B: Ça a l'air passionnant, j'aimerais le lire aussi."
+      "ja": "このミステリーの<ruby>本<rt>ほん</rt></ruby>はとても<ruby>面白<rt>おもしろ</rt></ruby>いです。",
+      "en": "This mystery book is very interesting.",
+      "zh_TW": "這本推理書非常有趣。",
+      "zh_CN": "这本推理书非常有趣。",
+      "ko": "이 추리 책은 아주 재미있어요.",
+      "zh_HK": "呢本推理書好好睇呀。",
+      "fr": "Ce livre policier est très intéressant."
     },
     "related": "【文化・余暇】ミステリー (趣味・スポーツ・娯楽・スケジュール)",
     "romaji": "misuterii"
@@ -17785,13 +17785,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "le football"
     },
     "example": {
-      "ja": "A: <ruby>今夜<rt>こんや</rt></ruby>はワールドカップのサッカーの<ruby>試合<rt>しあい</rt></ruby>がありますよ。<br/>B: テレビの<ruby>前<rt>まえ</rt></ruby>で<ruby>応援<rt>おうえん</rt></ruby>しなきゃいけませんね！",
-      "en": "A: There's a World Cup soccer match tonight.<br>B: We definitely need to cheer in front of the TV!",
-      "zh_TW": "A: 今晚有世界盃足球賽喔。<br>B: 必須守在電視機前加油應援呢！",
-      "zh_CN": "A: 今晚有世界杯足球赛喔。<br>B: 必须守在电视机前加油助威呢！",
-      "ko": "A: 오늘 밤 월드컵 축구 경기가 있어요.<br>B: TV 앞에서 열심히 응원해야겠네요!",
-      "zh_HK": "A: 今晚有世界盃足球賽事播啊。<br>B: 一定要坐喺電視前面大力打氣！",
-      "fr": "A: Il y a un match de football de la Coupe du Monde ce soir.<br>B: On doit absolument encourager l'équipe devant la télé !"
+      "ja": "<ruby>日曜日<rt>にちようび</rt></ruby>に<ruby>公園<rt>こうえん</rt></ruby>で<ruby>友達<rt>ともだち</rt></ruby>とサッカーをします。",
+      "en": "I play soccer with my friends at the park on Sunday.",
+      "zh_TW": "星期天我和朋友在公園踢足球。",
+      "zh_CN": "星期天我和朋友在公园踢足球。",
+      "ko": "일요일에 공원에서 친구와 축구를 해요.",
+      "zh_HK": "星期日我會同朋友喺公園踢波。",
+      "fr": "Le dimanche, je joue au football avec des amis au parc."
     },
     "related": "【文化・余暇】サッカー (趣味・スポーツ・娯楽・スケジュール)",
     "romaji": "sakkaa"
@@ -17814,13 +17814,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "le volley-ball"
     },
     "example": {
-      "ja": "A: <ruby>中学校<rt>ちゅうがっこう</rt></ruby>の<ruby>時<rt>とき</rt></ruby>、バレーボール<ruby>部<rt>ぶ</rt></ruby>に<ruby>所属<rt>しょぞく</rt></ruby>していました。<br/>B: <ruby>身長<rt>しんちょう</rt></ruby>が<ruby>高<rt>たか</rt></ruby>いからアタッカーだったんですか？",
-      "en": "A: In middle school, I was in the volleyball club.<br>B: Since you are tall, were you a spiker?",
-      "zh_TW": "A: 我國中時參加過排球社。<br>B: 因為你個子高，所以是主攻手嗎？",
-      "zh_CN": "A: 我初中时参加过排球社。<br>B: 因为你个子高，所以是主攻手吗？",
-      "ko": "A: 중학교 때 배구부에 속해 있었어요.<br>B: 키가 크시니까 공격수였나요?",
-      "zh_HK": "A: 我中學嗰陣入過排球隊㗎。<br>B: 你咁高，嗰陣係咪做扣殺員？",
-      "fr": "A: Au collège, je faisais partie du club de volley-ball.<br>B: Comme vous êtes grand, vous étiez attaquant ?"
+      "ja": "<ruby>私<rt>わたし</rt></ruby>は<ruby>学校<rt>がっこう</rt></ruby>でバレーボールをしています。",
+      "en": "I play volleyball at school.",
+      "zh_TW": "我在學校打排球。",
+      "zh_CN": "我在学校打排球。",
+      "ko": "저는 학교에서 배구를 하고 있어요.",
+      "zh_HK": "我喺學校有打排球。",
+      "fr": "Je joue au volley-ball à l'école."
     },
     "related": "【文化・余暇】バレーボール／バレー (趣味・スポーツ・娯楽・スケジュール)",
     "romaji": "bareebooru / baree"
@@ -17843,13 +17843,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "le basket-ball"
     },
     "example": {
-      "ja": "A: <ruby>放課後<rt>ほうかご</rt></ruby>、<ruby>体育館<rt>たいいくかん</rt></ruby>でバスケの<ruby>試合<rt>しあい</rt></ruby>をやっています。<br/>B: <ruby>観<rt>み</rt></ruby>に<ruby>行<rt>い</rt></ruby>こう！<ruby>応援<rt>おうえん</rt></ruby>しようよ。",
-      "en": "A: After school, they are playing a basketball game in the gym.<br>B: Let's go watch and cheer for them!",
-      "zh_TW": "A: 放學後體育館有籃球比賽喔。<br>B: 去看吧！一起去加油。",
-      "zh_CN": "A: 放学后体育馆有篮球比赛喔。<br>B: 去看吧！一起去加油。",
-      "ko": "A: 방과 후에 체육관에서 농구 경기가 열려요.<br>B: 보러 가자! 같이 응원하자.",
-      "zh_HK": "A: 放學之後體育館有場籃球波賽啊。<br>B: 入去睇啦！一齊去打氣。",
-      "fr": "A: Après les cours, il y a un match de basket au gymnase.<br>B: Allons regarder et les encourager !"
+      "ja": "<ruby>弟<rt>おとうと</rt></ruby>はバスケットボールがとても<ruby>上手<rt>じょうず</rt></ruby>です。",
+      "en": "My younger brother is very good at basketball.",
+      "zh_TW": "我弟弟很會打籃球。",
+      "zh_CN": "我弟弟打篮球很厉害。",
+      "ko": "남동생은 농구를 아주 잘해요.",
+      "zh_HK": "我細佬打籃球好叻。",
+      "fr": "Mon petit frère est très fort au basket-ball."
     },
     "related": "【文化・余暇】バスケットボール／バスケ (趣味・スポーツ・娯楽・スケジュール)",
     "romaji": "basukettobooru / basuke"
@@ -17901,13 +17901,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "le baseball"
     },
     "example": {
-      "ja": "A: <ruby>昨日<rt>きのう</rt></ruby>のプロ<ruby>野球中継<rt>やきゅうちゅうけい</rt></ruby>、<ruby>見<rt>み</rt></ruby>ましたか？<br/>B: <ruby>逆転<rt>ぎゃくてん</rt></ruby>ホームランの<ruby>瞬間<rt>しゅんかん</rt></ruby>、<ruby>大興奮<rt>だいこうふん</rt></ruby>でした！",
-      "en": "A: Did you watch yesterday's pro baseball broadcast?<br>B: I was so excited during that comeback home run!",
-      "zh_TW": "A: 昨天職棒轉播你看了嗎？<br>B: 逆轉全壘打那一刻，太讓人興奮了！",
-      "zh_CN": "A: 昨天职业棒球转播你看了吗？<br>B: 逆转全垒打那一刻，太让人兴奋了！",
-      "ko": "A: 어제 프로야구 중계 보셨어요?<br>B: 역전 홈런 나오는 순간 완전 흥분했어요!",
-      "zh_HK": "A: 琴日場職業棒球直播你有冇睇？<br>B: 逆轉全壘打嗰一吓，真係激動到跳起！",
-      "fr": "A: Avez-vous regardé le match de baseball professionnel hier ?<br>B: Au moment du home run de la victoire, c'était incroyable !"
+      "ja": "<ruby>昨日<rt>きのう</rt></ruby>の<ruby>夜<rt>よる</rt></ruby>、テレビで<ruby>野球<rt>やきゅう</rt></ruby>を<ruby>見<rt>み</rt></ruby>ました。",
+      "en": "Last night, I watched baseball on TV.",
+      "zh_TW": "昨天晚上我在電視上看了棒球。",
+      "zh_CN": "昨天晚上我在电视上看了棒球。",
+      "ko": "어젯밤에 텔레비전으로 야구를 봤어요.",
+      "zh_HK": "尋晚我喺電視睇咗棒球。",
+      "fr": "Hier soir, j'ai regardé le baseball à la télévision."
     },
     "related": "【文化・余暇】野球 (趣味・スポーツ・娯楽・スケジュール)",
     "romaji": "yakyuu"
@@ -17959,13 +17959,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "sumo"
     },
     "example": {
-      "ja": "A: <ruby>日本<rt>にほん</rt></ruby>の<ruby>大相撲<rt>おおずもう</rt></ruby>を<ruby>見<rt>み</rt></ruby>たことがありますか？<br/>B: はい、テレビで<ruby>試合<rt>しあい</rt></ruby>を<ruby>応援<rt>おうえん</rt></ruby>しました。とても<ruby>迫力<rt>はくりょく</rt></ruby>がありました！",
-      "en": "A: Have you ever watched Japanese Grand Sumo wrestling?<br/>B: Yes, I cheered during the match on TV. It was very thrilling!",
-      "zh_TW": "A: 你看過日本的大相撲嗎？<br/>B: 看過，在電視上幫選手加油，真的非常有震撼力！",
-      "zh_CN": "A: 你看过日本的大相扑吗？<br/>B: 看过，在电视上帮选手加油，真的非常有震撼力！",
-      "ko": "A: 일본의 스모 경기를 본 적이 있나요?<br/>B: 네, 텔레비전으로 응원했어요. 아주 박진감이 넘쳤습니다!",
-      "zh_HK": "A: 你有冇睇過日本嘅大相撲比賽呀？<br/>B: 睇過呀，喺電視度睇真係好有氣勢好有震撼力！",
-      "fr": "A: Avez-vous déjà regardé un tournoi de sumo japonais ?<br/>B: Oui, j'ai suivi un combat à la télévision, c'était très impressionnant !"
+      "ja": "<ruby>日本<rt>にほん</rt></ruby>で<ruby>初<rt>はじ</rt></ruby>めて<ruby>相撲<rt>すもう</rt></ruby>を<ruby>見<rt>み</rt></ruby>ました。とても<ruby>面白<rt>おもしろ</rt></ruby>かったです。",
+      "en": "I watched sumo for the first time in Japan. It was very interesting.",
+      "zh_TW": "我在日本第一次看了相撲，非常有趣。",
+      "zh_CN": "我在日本第一次看了相扑，非常有趣。",
+      "ko": "일본에서 처음으로 스모를 봤어요. 아주 재미있었어요.",
+      "zh_HK": "我喺日本第一次睇相撲，真係好好睇。",
+      "fr": "J'ai vu du sumo pour la première fois au Japon. C'était très intéressant."
     },
     "related": "【文化・余暇】相撲 (趣味・スポーツ・娯楽・スケジュール)",
     "romaji": "sumou"
@@ -17988,13 +17988,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "le judo"
     },
     "example": {
-      "ja": "<ruby>兄<rt>あに</rt></ruby>は<ruby>子供<rt>こども</rt></ruby>の<ruby>頃<rt>ころ</rt></ruby>から<ruby>道場<rt>どうじょう</rt></ruby>に<ruby>通<rt>かよ</rt></ruby>って<ruby>柔道<rt>じゅうどう</rt></ruby>の<ruby>稽古<rt>けいこ</rt></ruby>に<ruby>励<rt>はげ</rt></ruby>んでいます。",
-      "en": "My older brother has attended a dojo since childhood and trains hard in judo.",
-      "zh_TW": "我哥哥從小就去道場，非常認真地練習柔道。",
-      "zh_CN": "我哥哥从小就去道场，非常认真地练习柔道。",
-      "ko": "형은 어릴 때부터 도장에 다니며 유도 수련에 힘쓰고 있습니다.",
-      "zh_HK": "我阿哥細細個就去館度學柔道，好勤力練習。",
-      "fr": "Mon frère aîné fréquente un dojo depuis son enfance et s'entraîne assidûment au judo."
+      "ja": "<ruby>兄<rt>あに</rt></ruby>は<ruby>毎週<rt>まいしゅう</rt></ruby><ruby>土曜日<rt>どようび</rt></ruby>に<ruby>柔道<rt>じゅうどう</rt></ruby>を<ruby>練習<rt>れんしゅう</rt></ruby>しています。",
+      "en": "My older brother practices judo every Saturday.",
+      "zh_TW": "我哥哥每個星期六都在練習柔道。",
+      "zh_CN": "我哥哥每个星期六都在练习柔道。",
+      "ko": "형은 매주 토요일에 유도를 연습하고 있어요.",
+      "zh_HK": "我阿哥每個星期六都會練習柔道。",
+      "fr": "Mon grand frère pratique le judo tous les samedis."
     },
     "related": "【文化・余暇】柔道 (趣味・スポーツ・娯楽・スケジュール)",
     "romaji": "juudou"
@@ -18046,13 +18046,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "le kendo"
     },
     "example": {
-      "ja": "A: <ruby>剣道<rt>けんどう</rt></ruby>の<ruby>道場<rt>どうじょう</rt></ruby>から、<ruby>気迫<rt>きはく</rt></ruby>のこもった<ruby>大<rt>おお</rt></ruby>きな<ruby>掛け声<rt>かけごえ</rt></ruby>が<ruby>聞<rt>き</rt></ruby>こえます。<br/>B: <ruby>礼儀正<rt>れいぎただ</rt></ruby>しくて<ruby>引<rt>ひ</rt></ruby>き<ruby>締<rt>し</rt></ruby>まりますね。",
-      "en": "A: Powerful, spirited kiai shouts can be heard from the kendo dojo.<br>B: It is so disciplined and respectful.",
-      "zh_TW": "A: 從劍道道場傳來了充滿氣魄的宏亮吶喊聲。<br>B: 禮節端莊，讓人精神為之一振呢。",
-      "zh_CN": "A: 从剑道道场传来了充满气魄的洪亮呐喊声。<br>B: 礼节端庄，让人精神为之一振呢。",
-      "ko": "A: 검도 도장에서 기합이 가득 담긴 우렁찬 목소리가 들려요.<br>B: 예의 바르고 마음이 절로 다잡아지네요.",
-      "zh_HK": "A: 喺劍道道場傳出好有氣魄嘅大聲喝彩。<br>B: 規矩嚴肅，成個人都精神晒。",
-      "fr": "A: De puissants cris martiaux résonnent depuis le dojo de kendo.<br>B: C'est très discipliné et respectueux."
+      "ja": "<ruby>学校<rt>がっこう</rt></ruby>で<ruby>日本<rt>にほん</rt></ruby>の<ruby>剣道<rt>けんどう</rt></ruby>を<ruby>習<rt>なら</rt></ruby>いたいです。",
+      "en": "I want to learn Japanese kendo at school.",
+      "zh_TW": "我想在學校學日本的劍道。",
+      "zh_CN": "我想在学校学习日本的剑道。",
+      "ko": "학교에서 일본 검도를 배우고 싶어요.",
+      "zh_HK": "我想喺學校學日本劍道。",
+      "fr": "Je veux apprendre le kendo japonais à l'école."
     },
     "related": "【文化・余暇】剣道 (趣味・スポーツ・娯楽・スケジュール)",
     "romaji": "kendou"
@@ -18075,13 +18075,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "la saison"
     },
     "example": {
-      "ja": "<ruby>日本<rt>にほん</rt></ruby>の<ruby>四季<rt>しき</rt></ruby>は<ruby>美<rt>うつく</rt></ruby>しく、それぞれの<ruby>季節<rt>きせつ</rt></ruby>で<ruby>景色<rt>けしき</rt></ruby>や<ruby>旬<rt>しゅん</rt></ruby>の<ruby>食<rt>た</rt></ruby>べ<ruby>物<rt>もの</rt></ruby>を<ruby>楽<rt>たの</rt></ruby>しめます。",
-      "en": "Japan has four distinct seasons, and you can enjoy beautiful scenery and seasonal foods in every season.",
-      "zh_TW": "日本四季分明，在任何季節都能享受美麗的風景與當季美食。",
-      "zh_CN": "日本四季分明，在任何季节都能享受美丽的风景与应季美食。",
-      "ko": "일본에는 사계절이 있어 어느 계절이나 아름다운 경치와 제철 음식을 즐길 수 있습니다.",
-      "zh_HK": "日本四季分明，無論咩季節都可以欣賞到好靚嘅風景同當造嘅美食。",
-      "fr": "Le Japon a quatre saisons bien marquées, et l'on peut profiter de magnifiques paysages et de mets de saison en toute période."
+      "ja": "A: どの<ruby>季節<rt>きせつ</rt></ruby>が<ruby>一番<rt>いちばん</rt></ruby><ruby>好<rt>す</rt></ruby>きですか。B: <ruby>秋<rt>あき</rt></ruby>が<ruby>一番<rt>いちばん</rt></ruby><ruby>好<rt>す</rt></ruby>きです。",
+      "en": "A: Which season do you like best? B: I like autumn the best.",
+      "zh_TW": "A：你最喜歡哪個季節？B：我最喜歡秋天。",
+      "zh_CN": "A：你最喜欢哪个季节？B：我最喜欢秋天。",
+      "ko": "A: 어느 계절을 가장 좋아해요? B: 가을을 가장 좋아해요.",
+      "zh_HK": "A：你最鍾意邊個季節呀？B：我最鍾意秋天。",
+      "fr": "A : Quelle saison préférez-vous ? B : Je préfère l'automne."
     },
     "related": "【気象・四季】季節 (日本の気候・季節の風物詩)",
     "romaji": "kisetsu"
@@ -18104,13 +18104,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "le printemps"
     },
     "example": {
-      "ja": "<ruby>春<rt>はる</rt></ruby>になると<ruby>桜<rt>さくら</rt></ruby>が<ruby>咲<rt>さ</rt></ruby>いて、お<ruby>花見<rt>はなみ</rt></ruby>をする<ruby>人<rt>ひと</rt></ruby>で<ruby>賑<rt>にぎ</rt></ruby>わいます。",
-      "en": "When spring comes, cherry blossoms bloom and parks are lively with people viewing the flowers.",
-      "zh_TW": "一到春天櫻花盛開，到處都是賞櫻的人潮十分熱鬧。",
-      "zh_CN": "一到春天樱花盛开，到处都是赏樱的人潮十分热闹。",
-      "ko": "봄이 되면 벚꽃이 피어 꽃구경을 하는 사람들로 붐빕니다.",
-      "zh_HK": "一到春天櫻花開，周圍都係賞櫻嘅人好熱鬧。",
-      "fr": "Au printemps, les cerisiers fleurissent et s'animent avec les gens qui admirent les fleurs."
+      "ja": "<ruby>春<rt>はる</rt></ruby>は<ruby>暖<rt>あたた</rt></ruby>かくて、<ruby>桜<rt>さくら</rt></ruby>がきれいに<ruby>咲<rt>さ</rt></ruby>きます。",
+      "en": "Spring is warm, and the cherry blossoms bloom beautifully.",
+      "zh_TW": "春天很溫暖，櫻花開得很漂亮。",
+      "zh_CN": "春天很温暖，樱花开得很漂亮。",
+      "ko": "봄은 따뜻하고 벚꽃이 예쁘게 피어요.",
+      "zh_HK": "春天好暖，啲櫻花開得好靚。",
+      "fr": "Le printemps est doux et les cerisiers fleurissent magnifiquement."
     },
     "related": "【気象・四季】春 (日本の気候・季節の風物詩)",
     "romaji": "haru"
@@ -18191,7 +18191,7 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "l'hiver"
     },
     "example": {
-      "ja": "<ruby>冬<rt>ふゆ</rt></ruby>はスキー<ruby>場<rt>ば</rt></ruby>へ<ruby>行<rt>い</rt></ruby>って、<ruby>雪景色<rt>ゆきげしき</rt></ruby>を<ruby>眺<rt>なが</rt></ruby>めながら<ruby>温泉<rt>おんせん</rt></ruby>に<ruby>入<rt>はい</rt></ruby>りたいです。",
+      "ja": "<ruby>冬<rt>ふゆ</rt></ruby>はスキー<ruby>場<rt>じょう</rt></ruby>へ<ruby>行<rt>い</rt></ruby>って、<ruby>雪景色<rt>ゆきげしき</rt></ruby>を<ruby>眺<rt>なが</rt></ruby>めながら<ruby>温泉<rt>おんせん</rt></ruby>に<ruby>入<rt>はい</rt></ruby>りたいです。",
       "en": "In winter, I want to go to a ski resort and soak in an onsen while viewing snow.",
       "zh_TW": "冬天時想去滑雪場，一邊欣賞雪景一邊泡溫泉。",
       "zh_CN": "冬天时想去滑雪场，一边欣赏雪景一边泡温泉。",
@@ -18278,13 +18278,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "le beau temps / ensoleillé"
     },
     "example": {
-      "ja": "A: <ruby>明日<rt>あした</rt></ruby>の<ruby>天気<rt>てんき</rt></ruby>はどうですか？<br/>B: <ruby>明日<rt>あした</rt></ruby>は<ruby>一日中<rt>いちにちじゅう</rt></ruby>すっきりと<ruby>晴<rt>は</rt></ruby>れる<ruby>予報<rt>よほう</rt></ruby>です。",
-      "en": "A: How is tomorrow's weather?<br/>B: It is forecast to be clearly sunny all day tomorrow.",
-      "zh_TW": "A: 明天的天氣如何？<br/>B: 氣象預報明天一整天都會是晴空萬里的晴天。",
-      "zh_CN": "A: 明天的天气如何？<br/>B: 气象预报明天一整天都会是晴空万里的晴天。",
-      "ko": "A: 내일 날씨는 어떤가요?<br/>B: 내일은 하루 종일 맑을 예보입니다.",
-      "zh_HK": "A: 聽日天氣點呀？<br/>B: 天氣預報話聽日成日都係晴天。",
-      "fr": "A: Quel temps fera-t-il demain ?<br/>B: Il est prévu qu'il fasse un grand soleil toute la journée."
+      "ja": "A: <ruby>明日<rt>あした</rt></ruby>の<ruby>天気<rt>てんき</rt></ruby>はどうですか。B: <ruby>明日<rt>あした</rt></ruby>は<ruby>晴<rt>は</rt></ruby>れです。",
+      "en": "A: How is tomorrow's weather? B: Tomorrow will be sunny.",
+      "zh_TW": "A：明天的天氣怎麼樣？B：明天是晴天。",
+      "zh_CN": "A：明天的天气怎么样？B：明天是晴天。",
+      "ko": "A: 내일 날씨는 어때요? B: 내일은 맑음이에요.",
+      "zh_HK": "A：聽日天氣點呀？B：聽日係晴天。",
+      "fr": "A : Quel temps fera-t-il demain ? B : Demain, il fera beau."
     },
     "related": "【気象・四季】晴れ (日本の気候・季節の風物詩)",
     "romaji": "hare"
@@ -18307,7 +18307,7 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "nuageux / le temps couvert"
     },
     "example": {
-      "ja": "<ruby>今日<rt>きょう</rt></ruby>は<ruby>曇<rt>くも</rt></ruby>り<ruby>空<rt>あ</rt></ruby>で、<ruby>日差<rt>ひざ</rt></ruby>しが<ruby>弱<rt>よわ</rt></ruby>くて<ruby>過<rt>す</rt></ruby>ごしやすいです。",
+      "ja": "<ruby>今日<rt>きょう</rt></ruby>は<ruby>曇<rt>くも</rt></ruby>り<ruby>空<rt>ぞら</rt></ruby>で、<ruby>日差<rt>ひざ</rt></ruby>しが<ruby>弱<rt>よわ</rt></ruby>くて<ruby>過<rt>す</rt></ruby>ごしやすいです。",
       "en": "Today is a cloudy sky, with mild sunlight making it comfortable to spend the day.",
       "zh_TW": "今天是陰天，陽光不刺眼，天氣十分舒適。",
       "zh_CN": "今天是阴天，阳光不刺眼，天气十分舒适。",
@@ -18365,13 +18365,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "les fleurs de cerisier (sakura)"
     },
     "example": {
-      "ja": "<ruby>春<rt>はる</rt></ruby>になると、<ruby>川<rt>かわ</rt></ruby><ruby>沿<rt>ぞ</rt></ruby>いの<ruby>桜<rt>さくら</rt></ruby><ruby>並木<rt>なみき</rt></ruby>が<ruby>ピンク色<rt>ぴんくいろ</rt></ruby>に<ruby>染<rt>そ</rt></ruby>まります。",
-      "en": "In spring, the row of cherry trees along the river turns pink.",
-      "zh_TW": "一到春天，河畔的櫻花樹道就會染上一整片粉紅色。",
-      "zh_CN": "一到春天，河畔的樱花树道就会染上一整片粉红色。",
-      "ko": "봄이 되면 강변의 벚나무 길이 분홍빛으로 물듭니다.",
-      "zh_HK": "一到春天，河邊成排櫻花樹就會變晒粉紅色好靚。",
-      "fr": "Au printemps, l'allée de cerisiers le long de la rivière se teinte de rose."
+      "ja": "<ruby>公園<rt>こうえん</rt></ruby>の<ruby>桜<rt>さくら</rt></ruby>がとてもきれいです。<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>撮<rt>と</rt></ruby>りましょう。",
+      "en": "The cherry blossoms in the park are very pretty. Let's take a photo.",
+      "zh_TW": "公園的櫻花非常漂亮，我們來拍照吧。",
+      "zh_CN": "公园的樱花非常漂亮，我们拍张照吧。",
+      "ko": "공원의 벚꽃이 정말 예뻐요. 사진을 찍어요.",
+      "zh_HK": "公園啲櫻花好靚呀，一齊影相啦。",
+      "fr": "Les cerisiers du parc sont très beaux. Prenons une photo."
     },
     "related": "【気象・四季】桜 (日本の気候・季節の風物詩)",
     "romaji": "sakura"
@@ -18452,13 +18452,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "le festival (matsuri)"
     },
     "example": {
-      "ja": "<ruby>地元<rt>じもと</rt></ruby>の<ruby>夏<rt>なつ</rt></ruby><ruby>祭<rt>まつり</rt></ruby>で<ruby>浴衣<rt>ゆかた</rt></ruby>を<ruby>着<rt>き</rt></ruby>て、<ruby>屋台<rt>やたい</rt></ruby>のたこ<ruby>焼<rt>や</rt></ruby>きを<ruby>食<rt>た</rt></ruby>べました。",
-      "en": "At the local summer festival, I wore a yukata and ate takoyaki from food stalls.",
-      "zh_TW": "在當地的夏日祭典上穿著浴衣，品嚐了攤販的章魚燒。",
-      "zh_CN": "在当地的夏日祭典上穿着浴衣，品尝了摊贩的章鱼烧。",
-      "ko": "동네 여름 축제에서 유카타를 입고 포장마차 타코야키를 먹었습니다.",
-      "zh_HK": "喺地方夏祭著住浴衣，食街邊檔嘅章魚燒。",
-      "fr": "Au festival d'été local, j'ai porté un yukata et mangé des takoyaki aux stands."
+      "ja": "<ruby>夏<rt>なつ</rt></ruby>の<ruby>祭<rt>まつ</rt></ruby>りに<ruby>友達<rt>ともだち</rt></ruby>と<ruby>行<rt>い</rt></ruby>きました。とても<ruby>楽<rt>たの</rt></ruby>しかったです。",
+      "en": "I went to the summer festival with my friends. It was a lot of fun.",
+      "zh_TW": "我和朋友去了夏日祭典，非常開心。",
+      "zh_CN": "我和朋友去了夏日祭典，非常开心。",
+      "ko": "여름 축제에 친구와 갔어요. 정말 즐거웠어요.",
+      "zh_HK": "我同朋友去咗夏日祭典，真係好好玩。",
+      "fr": "Je suis allé au festival d'été avec des amis. C'était très amusant."
     },
     "related": "【気象・四季】祭り (日本の気候・季節の風物詩)",
     "romaji": "matsuri"
@@ -18539,13 +18539,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "la rivière / le fleuve"
     },
     "example": {
-      "ja": "<ruby>京都<rt>きょうと</rt></ruby>の<ruby>鴨川<rt>かもがわ</rt></ruby>のほとりを<ruby>散歩<rt>さんぽ</rt></ruby>すると、<ruby>風<rt>かぜ</rt></ruby>が<ruby>心地<rt>ここち</rt></ruby>よいです。",
-      "en": "When strolling along the Kamogawa River in Kyoto, the breeze feels pleasant.",
-      "zh_TW": "在京都鴨川河畔散步時，迎面而來的微風讓人感覺格外舒服。",
-      "zh_CN": "在京都鸭川河畔散步时，迎面而来的微风让人感觉格外舒服。",
-      "ko": "교토 카모가와 강변을 산책하면 바람이 기분 좋습니다.",
-      "zh_HK": "喺京都鴨川河邊散步，啲微風吹埋嚟好舒服。",
-      "fr": "En se promenant au bord de la rivière Kamo à Kyoto, la brise est très agréable."
+      "ja": "<ruby>家<rt>いえ</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くにきれいな<ruby>川<rt>かわ</rt></ruby>があります。<ruby>毎朝<rt>まいあさ</rt></ruby>そこを<ruby>散歩<rt>さんぽ</rt></ruby>します。",
+      "en": "There is a pretty river near my house. I take a walk there every morning.",
+      "zh_TW": "我家附近有一條漂亮的河流，我每天早上都在那裡散步。",
+      "zh_CN": "我家附近有一条漂亮的河流，我每天早上都在那里散步。",
+      "ko": "집 근처에 예쁜 강이 있어요. 매일 아침 그곳을 산책해요.",
+      "zh_HK": "我屋企附近有條好靚嘅河，我每日朝早都會去嗰度散步。",
+      "fr": "Il y a une jolie rivière près de chez moi. Je m'y promène tous les matins."
     },
     "related": "【気象・四季】川 (日本の気候・季節の風物詩)",
     "romaji": "kawa"
@@ -18568,13 +18568,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "les feuilles d'automne (momiji)"
     },
     "example": {
-      "ja": "1<ruby>1月<rt>いちがつ</rt></ruby>になると、<ruby>京都<rt>きょうと</rt></ruby>の<ruby>山々<rt>やまやま</rt></ruby>が<ruby>見事<rt>みごと</rt></ruby>な<ruby>紅葉<rt>こうよう</rt></ruby>で<ruby>赤<rt>あか</rt></ruby>や<ruby>黄色<rt>きいろ</rt></ruby>に<ruby>染<rt>そ</rt></ruby>まります。",
-      "en": "In November, Kyoto's mountains turn red and yellow with splendid autumn foliage.",
-      "zh_TW": "一到11月，京都的山巒就會被壯麗的紅葉染成一片美麗的紅與黃。",
-      "zh_CN": "一到11月，京都的山峦就会被壮丽的红叶染成一片美丽的红与黄。",
-      "ko": "11월이 되면 교토의 산들이 화려한 단풍으로 붉고 노랗게 물듭니다.",
-      "zh_HK": "一到11月，京都啲山頭就會染成一片好壯觀嘅紅葉黃葉。",
-      "fr": "En novembre, les montagnes de Kyoto se teintent de rouge et de jaune avec de superbes feuillages d'automne."
+      "ja": "<ruby>11月<rt>じゅういちがつ</rt></ruby>に<ruby>京都<rt>きょうと</rt></ruby>へ<ruby>紅葉<rt>こうよう</rt></ruby>を<ruby>見<rt>み</rt></ruby>に<ruby>行<rt>い</rt></ruby>きました。とてもきれいでした。",
+      "en": "I went to Kyoto in November to see the autumn leaves. They were very beautiful.",
+      "zh_TW": "我11月去了京都看楓葉，非常漂亮。",
+      "zh_CN": "我11月去了京都看红叶，非常漂亮。",
+      "ko": "11월에 교토에 단풍을 보러 갔어요. 정말 예뻤어요.",
+      "zh_HK": "我11月去咗京都睇紅葉，真係好靚。",
+      "fr": "En novembre, je suis allé à Kyoto pour voir les feuilles d'automne. C'était très beau."
     },
     "related": "【気象・四季】紅葉 (日本の気候・季節の風物詩)",
     "romaji": "kouyou"
@@ -18684,7 +18684,7 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "Noël"
     },
     "example": {
-      "ja": "1<ruby>2月<rt>にがつ</rt></ruby>になると<ruby>街中<rt>まちじゅう</rt></ruby>がイルミネーションで<ruby>輝<rt>かがや</rt></ruby>き、クリスマスの<ruby>雰囲気<rt>ふんいき</rt></ruby>に<ruby>包<rt>つつ</rt></ruby>まれます。",
+      "ja": "<ruby>12月<rt>じゅうにがつ</rt></ruby>になると<ruby>街中<rt>まちじゅう</rt></ruby>がイルミネーションで<ruby>輝<rt>かがや</rt></ruby>き、クリスマスの<ruby>雰囲気<rt>ふんいき</rt></ruby>に<ruby>包<rt>つつ</rt></ruby>まれます。",
       "en": "In December, the town glitters with illuminations and is enveloped in a Christmas atmosphere.",
       "zh_TW": "一到12月整座城市就被聖誕燈飾點亮，洋溢著浪漫的聖誕節氛圍。",
       "zh_CN": "一到12月整座城市就被圣诞灯饰点亮，洋溢着浪漫的圣诞节氛围。",
@@ -18858,13 +18858,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "éteindre / effacer"
     },
     "example": {
-      "ja": "<ruby>寝<rt>ね</rt></ruby>る<ruby>前<rt>まえ</rt></ruby>にテレビの<ruby>電源<rt>でんげん</rt></ruby>を<ruby>消<rt>け</rt></ruby>します。<br/><ruby>静<rt>しず</rt></ruby>かになりました。",
-      "en": "I turn off the TV power before sleeping.<br>It has become quiet.",
-      "zh_TW": "睡前把電視關掉。<br>變安靜了。",
-      "zh_CN": "睡前把電視關掉。<br>變安靜了。",
-      "ko": "자기 전에 TV 전원을 끕니다.<br>조용해졌어요.",
-      "zh_HK": "睡前把電視關掉。<br>變安靜了。",
-      "fr": "I turn off the TV power before sleeping.<br>It has become quiet."
+      "ja": "<ruby>寝<rt>ね</rt></ruby>る<ruby>前<rt>まえ</rt></ruby>に<ruby>部屋<rt>へや</rt></ruby>の<ruby>電気<rt>でんき</rt></ruby>を<ruby>消<rt>け</rt></ruby>します。",
+      "en": "I turn off the room light before going to sleep.",
+      "zh_TW": "睡覺前我會關掉房間的燈。",
+      "zh_CN": "睡觉前我会关掉房间的灯。",
+      "ko": "자기 전에 방 불을 꺼요.",
+      "zh_HK": "臨瞓之前我會熄咗間房嘅燈。",
+      "fr": "J'éteins la lumière de la chambre avant de dormir."
     },
     "related": "【動詞】消す (電気や火を止めること)",
     "romaji": "kesu / keshimasu"
@@ -18916,13 +18916,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "attendre"
     },
     "example": {
-      "ja": "<ruby>駅<rt>えき</rt></ruby>の<ruby>改札<rt>かいさつ</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>で<ruby>友達<rt>ともだち</rt></ruby>を<ruby>待<rt>ま</rt></ruby>ちます。",
-      "en": "I wait for my friend in front of the station ticket gate.",
-      "zh_TW": "在車站剪票口前等朋友。",
-      "zh_CN": "在车站检票口前等朋友。",
-      "ko": "역 개찰구 앞에서 친구를 기다립니다.",
-      "zh_HK": "喺車站入閘機前面等朋友。",
-      "fr": "J'attends mon ami devant les portillons de la gare."
+      "ja": "<ruby>駅<rt>えき</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>で<ruby>友達<rt>ともだち</rt></ruby>を<ruby>待<rt>ま</rt></ruby>ちます。",
+      "en": "I wait for my friend in front of the station.",
+      "zh_TW": "我在車站前等朋友。",
+      "zh_CN": "我在车站前等朋友。",
+      "ko": "역 앞에서 친구를 기다려요.",
+      "zh_HK": "我喺車站門口等朋友。",
+      "fr": "J'attends mon ami devant la gare."
     },
     "related": "【原型（辞書形）】待つ（まつ）\n【ます形】待ちます\n【て形】待って\n【ない形】待たない\n【た形】待った\n【グループ・連語】1グループ (五段) / 「駅で友達を待つ」",
     "romaji": "matsu / machimasu"
@@ -19119,13 +19119,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "montrer"
     },
     "example": {
-      "ja": "<ruby>改札<rt>かいさつ</rt></ruby>で<ruby>駅員<rt>えきいん</rt></ruby>さんに<ruby>切符<rt>きっぷ</rt></ruby>を<ruby>見<rt>み</rt></ruby>せます。",
-      "en": "I show my ticket to the station staff at the ticket gate.",
-      "zh_TW": "在剪票口向車站工作人員出示車票。",
-      "zh_CN": "在检票口向车站工作人员出示车票。",
-      "ko": "개찰구에서 역무원에게 표를 보여 줍니다.",
-      "zh_HK": "喺閘口向車站職員出示車飛。",
-      "fr": "Je montre mon billet à l'employé de la gare au portillon."
+      "ja": "<ruby>友達<rt>ともだち</rt></ruby>に<ruby>旅行<rt>りょこう</rt></ruby>の<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>見<rt>み</rt></ruby>せます。",
+      "en": "I show my travel photos to my friend.",
+      "zh_TW": "我給朋友看旅行的照片。",
+      "zh_CN": "我给朋友看旅行的照片。",
+      "ko": "친구에게 여행 사진을 보여 줘요.",
+      "zh_HK": "我畀旅行啲相朋友睇。",
+      "fr": "Je montre mes photos de voyage à mon ami."
     },
     "related": "【原型（辞書形）】見せる（みせる）\n【ます形】見せます\n【て形】見せて\n【ない形】見せない\n【た形】見せた\n【グループ・連語】2グループ (一段) / 「写真を見せる」",
     "romaji": "miseru / misemasu"
@@ -19293,13 +19293,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "les jours fériés consécutifs"
     },
     "example": {
-      "ja": "<ruby>来週<rt>らいしゅう</rt></ruby>の<ruby>祝日<rt>しゅくじつ</rt></ruby>は<ruby>連休<rt>れんきゅう</rt></ruby>になるので、<ruby>温泉<rt>おんせん</rt></ruby><ruby>旅行<rt>りょこう</rt></ruby>へ<ruby>行<rt>い</rt></ruby>く<ruby>予定<rt>よてい</rt></ruby>です。",
-      "en": "Next week has a public holiday making it a three-day weekend, so I plan to go on a hot spring trip.",
-      "zh_TW": "下週剛好遇到國定假日有三天連假，我打算去溫泉旅行。",
-      "zh_CN": "下周刚好遇到法定节假日有三天小长假，我打算去温泉旅行。",
-      "ko": "다음 주는 공휴일이 있어 사흘 연휴이므로 온천 여행을 갈 계획입니다.",
-      "zh_HK": "下個禮拜撞正公眾假期有三日連假，打算去浸溫泉旅行。",
-      "fr": "La semaine prochaine, il y a un jour férié et un week-end de trois jours, je prévois donc d'aller aux sources chaudes."
+      "ja": "<ruby>来月<rt>らいげつ</rt></ruby>の<ruby>連休<rt>れんきゅう</rt></ruby>に、<ruby>家族<rt>かぞく</rt></ruby>と<ruby>旅行<rt>りょこう</rt></ruby>に<ruby>行<rt>い</rt></ruby>きます。",
+      "en": "During next month's consecutive holidays, I'm going on a trip with my family.",
+      "zh_TW": "下個月的連假，我要和家人去旅行。",
+      "zh_CN": "下个月的连休假期，我要和家人去旅行。",
+      "ko": "다음 달 연휴에 가족과 여행을 가요.",
+      "zh_HK": "下個月連假，我會同屋企人去旅行。",
+      "fr": "Pendant les jours fériés du mois prochain, je pars en voyage avec ma famille."
     },
     "related": "【語彙】連休 (お出掛けに関する基本語彙)",
     "romaji": "renkyuu"
@@ -19322,13 +19322,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "les beaux-arts / l'art"
     },
     "example": {
-      "ja": "<ruby>休日<rt>きゅうじつ</rt></ruby>に<ruby>美術館<rt>びじゅつかん</rt></ruby>へ<ruby>行<rt>い</rt></ruby>って、<ruby>素晴<rt>すば</rt></ruby>らしい<ruby>現代<rt>げんだい</rt></ruby><ruby>美術<rt>びじゅつ</rt></ruby>の<ruby>作品<rt>さくひん</rt></ruby>を<ruby>鑑賞<rt>かんしょう</rt></ruby>しました。",
-      "en": "On my day off, I went to an art museum and appreciated wonderful contemporary art works.",
-      "zh_TW": "休假時去了美術館，欣賞了精彩的現代美術作品。",
-      "zh_CN": "休假时去了美术馆，欣赏了精彩的现代美术作品。",
-      "ko": "휴일에 미술관에 가서 훌륭한 현대미술 작품을 감상했습니다.",
-      "zh_HK": "放假嗰陣去咗美術館，欣賞咗好靚嘅現代藝術作品。",
-      "fr": "Pendant mon jour de congé, je suis allé au musée des beaux-arts et j'ai admiré de magnifiques œuvres d'art moderne."
+      "ja": "<ruby>私<rt>わたし</rt></ruby>は<ruby>美術<rt>びじゅつ</rt></ruby>が<ruby>好<rt>す</rt></ruby>きですから、よく<ruby>絵<rt>え</rt></ruby>を<ruby>見<rt>み</rt></ruby>に<ruby>行<rt>い</rt></ruby>きます。",
+      "en": "I like art, so I often go to see paintings.",
+      "zh_TW": "因為我喜歡美術，所以常常去看畫。",
+      "zh_CN": "因为我喜欢美术，所以经常去看画。",
+      "ko": "저는 미술을 좋아해서 자주 그림을 보러 가요.",
+      "zh_HK": "因為我鍾意美術，所以成日去睇畫。",
+      "fr": "J'aime l'art, alors je vais souvent voir des tableaux."
     },
     "related": "【語彙】美術 (お出掛けに関する基本語彙)",
     "romaji": "bijutsu"
@@ -19380,13 +19380,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "le musée"
     },
     "example": {
-      "ja": "<ruby>国立<rt>こくりつ</rt></ruby><ruby>科学<rt>かがく</rt></ruby><ruby>博物館<rt>はくぶつかん</rt></ruby>で、<ruby>大<rt>おお</rt></ruby>きな<ruby>恐竜<rt>きょうりゅう</rt></ruby>の<ruby>化石<rt>かせき</rt></ruby>を<ruby>見学<rt>けんがく</rt></ruby>しました。",
-      "en": "At the National Museum of Nature and Science, we toured the large dinosaur fossils.",
-      "zh_TW": "在國立科學博物館參觀了巨大的恐龍化石。",
-      "zh_CN": "在国立科学博物馆参观了巨大的恐龙化石。",
-      "ko": "국립과학박물관에서 거대한 공룡 화석을 견학했습니다.",
-      "zh_HK": "喺國立科學博物館參觀咗好大件嘅恐龍化石。",
-      "fr": "Au musée national des sciences, nous avons admiré de grands fossiles de dinosaures."
+      "ja": "<ruby>昨日<rt>きのう</rt></ruby>、<ruby>友達<rt>ともだち</rt></ruby>と<ruby>東京<rt>とうきょう</rt></ruby>の<ruby>博物館<rt>はくぶつかん</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きました。",
+      "en": "Yesterday, I went to a museum in Tokyo with my friend.",
+      "zh_TW": "昨天我和朋友去了東京的博物館。",
+      "zh_CN": "昨天我和朋友去了东京的博物馆。",
+      "ko": "어제 친구와 도쿄의 박물관에 갔어요.",
+      "zh_HK": "尋日我同朋友去咗東京嘅博物館。",
+      "fr": "Hier, je suis allé dans un musée à Tokyo avec un ami."
     },
     "related": "【語彙】博物館 (お出掛けに関する基本語彙)",
     "romaji": "hakubutsukan"
@@ -19409,13 +19409,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "le temple bouddhiste"
     },
     "example": {
-      "ja": "<ruby>京都<rt>きょうと</rt></ruby>の<ruby>古<rt>ふる</rt></ruby>いきれいなお<ruby>寺<rt>てら</rt></ruby>を<ruby>散策<rt>さんさく</rt></ruby>して、<ruby>心<rt>こころ</rt></ruby>が<ruby>落ち着<rt>おちつ</rt></ruby>きました。",
-      "en": "Strolling through an ancient beautiful temple in Kyoto soothed my soul.",
-      "zh_TW": "漫步在京都古老美麗的寺院裡，心情平靜了下來。",
-      "zh_CN": "漫步在京都古老美丽的寺院里，心情平静了下来。",
-      "ko": "교토의 오래되고 아름다운 절을 산책하니 마음이 차분해졌어요.",
-      "zh_HK": "行過京都一間古老又靚嘅寺廟，成個人心情平靜晒。",
-      "fr": "Se promener dans un vieux temple magnifique de Kyoto m'a apaisé l'esprit."
+      "ja": "<ruby>京都<rt>きょうと</rt></ruby>には<ruby>古<rt>ふる</rt></ruby>いお<ruby>寺<rt>てら</rt></ruby>がたくさんあります。",
+      "en": "There are many old temples in Kyoto.",
+      "zh_TW": "京都裡有很多古老的寺廟。",
+      "zh_CN": "京都里有很多古老的寺庙。",
+      "ko": "교토에는 오래된 절이 많이 있어요.",
+      "zh_HK": "京都入面有好多古老嘅寺廟。",
+      "fr": "Il y a beaucoup de vieux temples à Kyoto."
     },
     "related": "【語彙】お寺 (お出掛けに関する基本語彙)",
     "romaji": "otera"
@@ -19467,13 +19467,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "l'église"
     },
     "example": {
-      "ja": "<ruby>街角<rt>まちかど</rt></ruby>にある<ruby>歴史<rt>れきし</rt></ruby>ある<ruby>教会<rt>きょうかい</rt></ruby>を<ruby>見学<rt>けんがく</rt></ruby>しました。",
-      "en": "I toured a historic church on the street corner.",
-      "zh_TW": "我參觀了位於街角、具有歷史氣息的教堂。",
-      "zh_CN": "我参观了位于街角、具有历史气息的教堂。",
-      "ko": "길모퉁이에 있는 역사 깊은 교회를 견학했습니다.",
-      "zh_HK": "我參觀咗街角一座好有歷史嘅教堂。",
-      "fr": "J'ai visité une église historique située au coin de la rue."
+      "ja": "<ruby>駅<rt>えき</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くに<ruby>白<rt>しろ</rt></ruby>くてきれいな<ruby>教会<rt>きょうかい</rt></ruby>があります。",
+      "en": "There is a pretty white church near the station.",
+      "zh_TW": "車站附近有一座白色又漂亮的教堂。",
+      "zh_CN": "车站附近有一座白色又漂亮的教堂。",
+      "ko": "역 근처에 하얗고 예쁜 교회가 있어요.",
+      "zh_HK": "車站附近有一間白色好靚嘅教堂。",
+      "fr": "Il y a une jolie église blanche près de la gare."
     },
     "related": "【語彙】教会 (お出掛けに関する基本語彙)",
     "romaji": "kyoukai"
@@ -19496,13 +19496,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "le gymnase"
     },
     "example": {
-      "ja": "<ruby>雨<rt>あめ</rt></ruby>の<ruby>日<rt>ひ</rt></ruby>でも<ruby>体育館<rt>たいいくかん</rt></ruby>で<ruby>思い切<rt>おもいき</rt></ruby>りバドミントンが<ruby>楽<rt>たの</rt></ruby>しめます。",
-      "en": "Even on rainy days, you can fully enjoy playing badminton inside the gymnasium.",
-      "zh_TW": "就算遇到下雨天，也能在體育館盡情打羽毛球。",
-      "zh_CN": "就算遇到下雨天，也能在体育馆尽情打羽毛球。",
-      "ko": "비 오는 날에도 체육관에서 마음껏 배드민턴을 칠 수 있어요.",
-      "zh_HK": "落雨嗰陣都可以去體育館痛痛快快咁打場羽毛球。",
-      "fr": "Même par temps de pluie, on peut profiter du badminton au gymnase."
+      "ja": "<ruby>雨<rt>あめ</rt></ruby>の<ruby>日<rt>ひ</rt></ruby>は、<ruby>学校<rt>がっこう</rt></ruby>の<ruby>体育館<rt>たいいくかん</rt></ruby>で<ruby>運動<rt>うんどう</rt></ruby>します。",
+      "en": "On rainy days, we exercise in the school gymnasium.",
+      "zh_TW": "下雨天我們在學校的體育館運動。",
+      "zh_CN": "下雨天我们在学校的体育馆运动。",
+      "ko": "비 오는 날에는 학교 체육관에서 운동해요.",
+      "zh_HK": "落雨嗰陣，我哋會喺學校嘅體育館做運動。",
+      "fr": "Les jours de pluie, je fais du sport dans le gymnase de l'école."
     },
     "related": "【語彙】体育館 (お出掛けに関する基本語彙)",
     "romaji": "taiikukan"
@@ -19525,13 +19525,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "l'ambassade"
     },
     "example": {
-      "ja": "ワーキングホリデーのビザを<ruby>申請<rt>しんせい</rt></ruby>するために、<ruby>来週<rt>らいしゅう</rt></ruby><ruby>大使館<rt>たいしかん</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きます。",
-      "en": "Next week, I am going to the embassy to apply for a working holiday visa.",
-      "zh_TW": "為了申請打工度假簽證，我下週要去一趟大使館。",
-      "zh_CN": "为了申请打工度假签证，我下周要去一趟大使馆。",
-      "ko": "워킹홀리데이 비자를 신청하기 위해 다음 주에 대사관에 갑니다.",
-      "zh_HK": "為咗申請Working Holiday簽證，我下個禮拜要去一趟大使館。",
-      "fr": "J'irai à l'ambassade la semaine prochaine pour demander un visa vacances-travail."
+      "ja": "<ruby>来週<rt>らいしゅう</rt></ruby>、<ruby>日本<rt>にほん</rt></ruby>の<ruby>大使館<rt>たいしかん</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きます。",
+      "en": "Next week, I am going to the Japanese embassy.",
+      "zh_TW": "下星期我要去日本大使館。",
+      "zh_CN": "下星期我要去日本大使馆。",
+      "ko": "다음 주에 일본 대사관에 가요.",
+      "zh_HK": "下個星期我要去日本大使館。",
+      "fr": "La semaine prochaine, je vais à l'ambassade du Japon."
     },
     "related": "【語彙】大使館 (お出掛けに関する基本語彙)",
     "romaji": "taishikan"
@@ -19554,13 +19554,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "la piscine"
     },
     "example": {
-      "ja": "<ruby>暑<rt>あつ</rt></ruby>い<ruby>夏休<rt>なつやす</rt></ruby>みには、<ruby>市民<rt>しみん</rt></ruby>プールへ<ruby>行<rt>い</rt></ruby>って<ruby>友達<rt>ともだち</rt></ruby>と<ruby>思い切<rt>おもいき</rt></ruby>り<ruby>泳<rt>およ</rt></ruby>ぎます。",
-      "en": "During the hot summer vacation, I go to the public pool and swim to my heart's content with friends.",
-      "zh_TW": "炎熱的暑假裡，我和朋友會去市民游泳池痛痛快快地游泳。",
-      "zh_CN": "炎热的暑假里，我和朋友会去市民游泳池痛痛快快地游泳。",
-      "ko": "더운 여름방학에는 시민 수영장에 가서 친구들과 신나게 수영을 합니다.",
-      "zh_HK": "熱辣辣嘅暑假，我會同朋友去公眾泳池游水游到夠。",
-      "fr": "Pendant les chaudes vacances d'été, je vais à la piscine municipale nager avec des amis."
+      "ja": "<ruby>夏休<rt>なつやす</rt></ruby>みに<ruby>友達<rt>ともだち</rt></ruby>とプールで<ruby>泳<rt>およ</rt></ruby>ぎました。",
+      "en": "During summer vacation, I swam in the pool with my friends.",
+      "zh_TW": "暑假時我和朋友在游泳池游泳。",
+      "zh_CN": "暑假时我和朋友在游泳池游泳。",
+      "ko": "여름방학에 친구와 수영장에서 수영했어요.",
+      "zh_HK": "放暑假嗰陣，我同朋友去咗泳池游水。",
+      "fr": "Pendant les vacances d'été, j'ai nagé à la piscine avec des amis."
     },
     "related": "【語彙】プール (お出掛けに関する基本語彙)",
     "romaji": "puuru"
@@ -19583,13 +19583,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "la mairie / l'hôtel de ville"
     },
     "example": {
-      "ja": "<ruby>住所<rt>じゅうしょ</rt></ruby>が<ruby>変<rt>か</rt></ruby>わったので、<ruby>住民票<rt>じゅうみんひょう</rt></ruby>を<ruby>更新<rt>こうしん</rt></ruby>しに<ruby>市役所<rt>しやくしょ</rt></ruby>の<ruby>窓口<rt>まどぐち</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きました。",
-      "en": "Since my address changed, I went to the city hall counter to update my residency certificate.",
-      "zh_TW": "因為搬家換了地址，我去市公所櫃台更新住民票登記。",
-      "zh_CN": "因为搬家换了地址，我去市政厅柜台更新住民票登记。",
-      "ko": "주소가 바뀌어서 주민표를 갱신하러 시청 창구에 갔어요.",
-      "zh_HK": "搬咗屋改咗地址，要去市政廳櫃檯更新返居民登記證。",
-      "fr": "Comme j'ai déménagé, je suis allé au guichet de la mairie pour mettre à jour mon certificat de résidence."
+      "ja": "<ruby>市役所<rt>しやくしょ</rt></ruby>は<ruby>駅<rt>えき</rt></ruby>から<ruby>歩<rt>ある</rt></ruby>いて<ruby>10分<rt>じゅっぷん</rt></ruby>です。",
+      "en": "City hall is a 10-minute walk from the station.",
+      "zh_TW": "市政府從車站走路10分鐘就到了。",
+      "zh_CN": "市政府从车站步行10分钟就到。",
+      "ko": "시청은 역에서 걸어서 10분이에요.",
+      "zh_HK": "市政府由車站行過去要10分鐘。",
+      "fr": "La mairie est à 10 minutes à pied de la gare."
     },
     "related": "【語彙】市役所 (お出掛けに関する基本語彙)",
     "romaji": "shiyakusho"
@@ -19641,13 +19641,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "la caserne de pompiers"
     },
     "example": {
-      "ja": "<ruby>近所<rt>きんじょ</rt></ruby>で<ruby>火災<rt>かさい</rt></ruby>が<ruby>発生<rt>はっせい</rt></ruby>したときは、<ruby>落<rt>お</rt></ruby>ち<ruby>着<rt>つ</rt></ruby>いてすぐに<ruby>消防署<rt>しょうぼうしょ</rt></ruby>に<ruby>通報<rt>つうほう</rt></ruby>しましょう。",
-      "en": "If a fire occurs in the neighborhood, stay calm and immediately call the fire department.",
-      "zh_TW": "鄰近地區發生火災時，請保持冷靜並立刻通報消防局。",
-      "zh_CN": "邻近地区发生火灾时，请保持冷静并立刻通报消防局。",
-      "ko": "근처에서 화재가 발생했을 때는 침착하게 바로 소방서에 신고합시다.",
-      "zh_HK": "附近發生火警嗰陣，記得要冷靜並且即刻打去消防局報案。",
-      "fr": "Si un incendie se déclare dans le quartier, gardez votre calme et appelez immédiatement les pompiers."
+      "ja": "<ruby>消防署<rt>しょうぼうしょ</rt></ruby>は<ruby>郵便局<rt>ゆうびんきょく</rt></ruby>の<ruby>隣<rt>となり</rt></ruby>にあります。",
+      "en": "The fire station is next to the post office.",
+      "zh_TW": "消防局在郵局旁邊。",
+      "zh_CN": "消防局在邮局旁边。",
+      "ko": "소방서는 우체국 옆에 있어요.",
+      "zh_HK": "消防局喺郵局隔籬。",
+      "fr": "La caserne de pompiers est à côté de la poste."
     },
     "related": "【語彙】消防署 (お出掛けに関する基本語彙)",
     "romaji": "shoubousho"
@@ -19670,7 +19670,7 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "la supérette (konbini)"
     },
     "example": {
-      "ja": "<ruby>夜遅<rt>よるおそ</rt></ruby>くにお<ruby>腹<rt>はら</rt></ruby>が<ruby>空<rt>あ</rt></ruby>いたので、コンビニでおにぎりを<ruby>買<rt>か</rt></ruby>ってきました。",
+      "ja": "<ruby>夜遅<rt>よるおそ</rt></ruby>くにお<ruby>腹<rt>なか</rt></ruby>が<ruby>空<rt>す</rt></ruby>いたので、コンビニでおにぎりを<ruby>買<rt>か</rt></ruby>ってきました。",
       "en": "I got hungry late at night, so I bought some onigiri at the convenience store.",
       "zh_TW": "深夜肚子餓了，於是我去便利商店買了飯糰吃。",
       "zh_CN": "深夜肚子饿了，于是我去便利店买了饭团吃。",
@@ -19699,13 +19699,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "le salon de thé / le café"
     },
     "example": {
-      "ja": "レトロな<ruby>雰囲気<rt>ふんいき</rt></ruby>の<ruby>喫茶店<rt>きっさてん</rt></ruby>で、<ruby>名物<rt>めいぶつ</rt></ruby>のプリンとブレンドコーヒーを<ruby>楽<rt>たの</rt></ruby>しみました。",
-      "en": "At a coffee shop with a retro vibe, I enjoyed their specialty pudding and blended coffee.",
-      "zh_TW": "在一家充滿懷舊復古氛圍的喫茶店裡，享用了招牌布丁和綜合特調咖啡。",
-      "zh_CN": "在一家充满怀旧复古氛围的咖啡馆里，享用了招牌布丁和综合特调咖啡。",
-      "ko": "레트로한 분위기의 카페(킷사텐)에서 유명한 푸딩과 블렌드 커피를 즐겼습니다.",
-      "zh_HK": "喺一間充滿懷舊復古Feel嘅日式喫茶店，試咗佢哋招牌布甸同咖啡。",
-      "fr": "Dans un café rétro traditionnel, j'ai dégusté leur fameux flan avec un café mélangé maison."
+      "ja": "<ruby>駅<rt>えき</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>の<ruby>喫茶店<rt>きっさてん</rt></ruby>でコーヒーを<ruby>飲<rt>の</rt></ruby>みました。",
+      "en": "I drank coffee at the coffee shop in front of the station.",
+      "zh_TW": "我在車站前的咖啡店喝了咖啡。",
+      "zh_CN": "我在车站前的咖啡店喝了咖啡。",
+      "ko": "역 앞 찻집에서 커피를 마셨어요.",
+      "zh_HK": "我喺車站門口間咖啡店飲咗杯咖啡。",
+      "fr": "J'ai bu un café dans le salon de thé devant la gare."
     },
     "related": "【語彙】喫茶店 (お出掛けに関する基本語彙)",
     "romaji": "kissaten"
@@ -19728,13 +19728,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "la boulangerie"
     },
     "example": {
-      "ja": "<ruby>駅前<rt>えきまえ</rt></ruby>の<ruby>小<rt>ちい</rt></ruby>さなパン<ruby>屋<rt>や</rt></ruby>から、<ruby>焼<rt>や</rt></ruby>き<ruby>立<rt>た</rt></ruby>てのクロワッサンのいい<ruby>香<rt>かお</rt></ruby>りが<ruby>漂<rt>ただよ</rt></ruby>ってきます。",
-      "en": "From the small bakery in front of the station, the delicious aroma of freshly baked croissants wafts out.",
-      "zh_TW": "車站前的小麵包店飄出了剛出爐可頌的迷人香氣。",
-      "zh_CN": "车站前的小面包店飘出了刚出炉可颂的迷人香气。",
-      "ko": "역 앞 작은 빵집에서 갓 구운 크루아상의 고소한 냄새가 솔솔 풍겨와요.",
-      "zh_HK": "站前嗰間麵包小店傳出啱啱出爐牛角包嘅撲鼻香味。",
-      "fr": "Une bonne odeur de croissants chauds s'échappe de la petite boulangerie devant la gare."
+      "ja": "<ruby>毎朝<rt>まいあさ</rt></ruby>、<ruby>駅<rt>えき</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くのパン<ruby>屋<rt>や</rt></ruby>でパンを<ruby>買<rt>か</rt></ruby>います。",
+      "en": "Every morning, I buy bread at the bakery near the station.",
+      "zh_TW": "每天早上我都在車站附近的麵包店買麵包。",
+      "zh_CN": "每天早上我都在车站附近的面包店买面包。",
+      "ko": "매일 아침 역 근처 빵집에서 빵을 사요.",
+      "zh_HK": "每日朝早我都會喺車站附近間麵包舖買麵包。",
+      "fr": "Chaque matin, j'achète du pain à la boulangerie près de la gare."
     },
     "related": "【語彙】パン屋 (お出掛けに関する基本語彙)",
     "romaji": "pan'ya"
@@ -19757,13 +19757,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "le caviste / le magasin de spiritueux"
     },
     "example": {
-      "ja": "<ruby>地元<rt>じもと</rt></ruby>の<ruby>銘酒<rt>めいしゅ</rt></ruby>が<ruby>揃<rt>そろ</rt></ruby>っている<ruby>酒屋<rt>さかや</rt></ruby>で、<ruby>父<rt>ちち</rt></ruby>への<ruby>誕生日<rt>たんじょうび</rt></ruby>プレゼントを<ruby>選<rt>えら</rt></ruby>びました。",
-      "en": "At a liquor store stocked with local sake brands, I picked out a birthday present for my father.",
-      "zh_TW": "在齊聚當地名酒的酒莊裡，我挑選了給父親的生日禮物。",
-      "zh_CN": "在齐聚当地名酒的酒庄里，我挑选了给父亲的生日礼物。",
-      "ko": "지역 명주가 가득한 주류 전문점에서 아버지 생신 선물을 골랐어요.",
-      "zh_HK": "喺間賣各地地道清酒嘅酒莊，揀咗支好酒送畀阿爸做生日禮物。",
-      "fr": "Dans une boutique de vins et spiritueux avec de grands sakés régionaux, j'ai choisi un cadeau d'anniversaire pour mon père."
+      "ja": "<ruby>駅<rt>えき</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くの<ruby>酒屋<rt>さかや</rt></ruby>で、おいしいお<ruby>酒<rt>さけ</rt></ruby>を<ruby>買<rt>か</rt></ruby>いました。",
+      "en": "I bought delicious alcohol at the liquor store near the station.",
+      "zh_TW": "我在車站附近的酒舖買了好喝的酒。",
+      "zh_CN": "我在车站附近的酒铺买了很好喝的酒。",
+      "ko": "역 근처 술집(주류 판매점)에서 맛있는 술을 샀어요.",
+      "zh_HK": "我喺車站附近嘅酒舖買咗好好飲嘅酒。",
+      "fr": "J'ai acheté un bon alcool au magasin de spiritueux près de la gare."
     },
     "related": "【語彙】酒屋 (お出掛けに関する基本語彙)",
     "romaji": "sakaya"
@@ -19786,13 +19786,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "le marchand defruits et légumes"
     },
     "example": {
-      "ja": "<ruby>商店街<rt>しょうてんがい</rt></ruby>の<ruby>八百屋<rt>やおや</rt></ruby>さんで、<ruby>採<rt>と</rt></ruby>れたての<ruby>新鮮<rt>しんせん</rt></ruby>なトマトときゅうりを<ruby>買<rt>か</rt></ruby>いました。",
-      "en": "At the greengrocer in the shopping street, I bought freshly picked tomatoes and cucumbers.",
-      "zh_TW": "在商店街的蔬果店（八百屋）買了剛摘下來的新鮮番茄和小黃瓜。",
-      "zh_CN": "在商店街的蔬菜水果店买了刚采摘的新鲜番茄和黄瓜。",
-      "ko": "상점가의 채소가게(야오야)에서 갓 수확한 신선한 토마토와 오이를 샀습니다.",
-      "zh_HK": "喺商店街嘅菜檔買咗新鮮摘落嚟嘅蕃茄同青瓜。",
-      "fr": "Chez le primeur de la rue commerçante, j'ai acheté des tomates et des concombres fraîchement cueillis."
+      "ja": "<ruby>家<rt>いえ</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くの<ruby>八百屋<rt>やおや</rt></ruby>で、りんごと<ruby>野菜<rt>やさい</rt></ruby>を<ruby>買<rt>か</rt></ruby>いました。",
+      "en": "I bought apples and vegetables at the greengrocer near my house.",
+      "zh_TW": "我在家附近的蔬果店買了蘋果和蔬菜。",
+      "zh_CN": "我在家附近的蔬菜水果店买了苹果和蔬菜。",
+      "ko": "집 근처 채소 가게에서 사과와 채소를 샀어요.",
+      "zh_HK": "我喺屋企附近嘅菜檔買咗蘋果同蔬菜。",
+      "fr": "J'ai acheté des pommes et des légumes chez le primeur près de chez moi."
     },
     "related": "【語彙】八百屋 (お出掛けに関する基本語彙)",
     "romaji": "yaoya"
@@ -19815,13 +19815,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "le guichet de billets"
     },
     "example": {
-      "ja": "<ruby>新幹線<rt>しんかんせん</rt></ruby>の<ruby>指定席<rt>していせき</rt></ruby>を<ruby>買<rt>か</rt></ruby>うため、<ruby>切符<rt>きっぷ</rt></ruby><ruby>売り場<rt>うりば</rt></ruby>の<ruby>窓口<rt>まどぐち</rt></ruby>に<ruby>並<rt>なら</rt></ruby>びました。",
-      "en": "I lined up at the ticket office counter to buy reserved Shinkansen seats.",
-      "zh_TW": "為了購買新幹線指定席座位，我在售票處窗口排隊。",
-      "zh_CN": "为了购买新干线指定席座位，我在售票处窗口排队。",
-      "ko": "신칸센 지정석을 사기 위해 매표소 창구에 줄을 섰어요.",
-      "zh_HK": "為咗買新幹線劃位車飛，我喺售票處櫃位排隊。",
-      "fr": "J'ai fait la queue au guichet pour acheter des billets réservés pour le Shinkansen."
+      "ja": "すみません、<ruby>切符<rt>きっぷ</rt></ruby><ruby>売<rt>う</rt></ruby>り<ruby>場<rt>ば</rt></ruby>はどこですか。",
+      "en": "Excuse me, where is the ticket counter?",
+      "zh_TW": "請問售票處在哪裡？",
+      "zh_CN": "请问售票处在哪里？",
+      "ko": "실례합니다, 매표소가 어디에 있나요?",
+      "zh_HK": "唔該，售票處喺邊度呀？",
+      "fr": "Excusez-moi, où se trouve le guichet des billets ?"
     },
     "related": "【交通・鉄道】切符売り場 (駅施設・乗り物・移動に関する語彙)",
     "romaji": "kippuuriba"
@@ -19844,13 +19844,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "le distributeur de billets"
     },
     "example": {
-      "ja": "<ruby>交通<rt>こうつう</rt></ruby><ruby>系<rt>けい</rt></ruby>ICカードの<ruby>残高<rt>ざんだか</rt></ruby>が<ruby>足<rt>た</rt></ruby>りなくなったので、<ruby>券売機<rt>けんばいき</rt></ruby>でチャージしました。",
-      "en": "My IC card balance ran low, so I recharged it at the automated ticket machine.",
-      "zh_TW": "因為交通IC卡餘額不足，我在自動售票機加值了卡片。",
-      "zh_CN": "因为交通IC卡余额不足，我在自动售票机充值了卡片。",
-      "ko": "교통카드 잔액이 부족해져서 자동발매기에서 충전했어요.",
-      "zh_HK": "張交通IC卡唔夠錢扣，我去自動售票機增值咗五百円。",
-      "fr": "Comme le solde de ma carte de transport était insuffisant, je l'ai rechargée à la borne automatique."
+      "ja": "<ruby>駅<rt>えき</rt></ruby>の<ruby>券売機<rt>けんばいき</rt></ruby>で、<ruby>東京<rt>とうきょう</rt></ruby>までの<ruby>切符<rt>きっぷ</rt></ruby>を<ruby>買<rt>か</rt></ruby>いました。",
+      "en": "I bought a ticket to Tokyo at the station's ticket vending machine.",
+      "zh_TW": "我在車站的自動售票機買了到東京的車票。",
+      "zh_CN": "我在车站的自动售票机买了去东京的车票。",
+      "ko": "역 자동발매기에서 도쿄까지 가는 표를 샀어요.",
+      "zh_HK": "我喺車站嘅自動售票機買咗去東京嘅車飛。",
+      "fr": "J'ai acheté un billet pour Tokyo au distributeur de billets de la gare."
     },
     "related": "【交通・鉄道】券売機 (駅施設・乗り物・移動に関する語彙)",
     "romaji": "kenbaiki"
@@ -19960,13 +19960,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "la sortie est"
     },
     "example": {
-      "ja": "A: どこで<ruby>待ち合<rt>まちあ</rt></ruby>わせる？<br/>B: <ruby>東口<rt>ひがしぐち</rt></ruby>の<ruby>広場<rt>ひろば</rt></ruby>にある<ruby>大<rt>おお</rt></ruby>きな<ruby>時計台<rt>とけいだい</rt></ruby>の<ruby>下<rt>した</rt></ruby>で<ruby>待<rt>ま</rt></ruby>っているね。",
-      "en": "A: Where shall we meet?<br>B: I'll be waiting under the big clock tower in the East Exit plaza.",
-      "zh_TW": "A: 我們要在哪裡碰面？<br>B: 我在東口廣場的大鐘樓下方等你喔。",
-      "zh_CN": "A: 我们要在哪里碰面？<br>B: 我在东口广场的大钟楼下方等你喔。",
-      "ko": "A: 어디서 만날까?<br>B: 동쪽 출구 광장에 있는 큰 시계탑 밑에서 기다릴게.",
-      "zh_HK": "A: 約喺邊度見面啊？<br>B: 我喺東口個大鐘樓廣場下面等你啦。",
-      "fr": "A: Où se retrouve-t-on ?<br>B: Je t'attendrai sous la grande horloge de la place de la sortie Est."
+      "ja": "あした、<ruby>十時<rt>じゅうじ</rt></ruby>に<ruby>駅<rt>えき</rt></ruby>の<ruby>東口<rt>ひがしぐち</rt></ruby>で<ruby>会<rt>あ</rt></ruby>いましょう。",
+      "en": "Let's meet at the east exit of the station at 10 o'clock tomorrow.",
+      "zh_TW": "明天十點我們在車站東口見面吧。",
+      "zh_CN": "明天十点我们在车站东口见面吧。",
+      "ko": "내일 열 시에 역 동쪽 출구에서 만나요.",
+      "zh_HK": "聽日十點我哋喺車站東口見啦。",
+      "fr": "Retrouvons-nous demain à dix heures à la sortie est de la gare."
     },
     "related": "【交通・鉄道】東口 (駅施設・乗り物・移動に関する語彙)",
     "romaji": "higashiguchi"
@@ -20018,13 +20018,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "la sortie sud"
     },
     "example": {
-      "ja": "<ruby>南口<rt>みなみぐち</rt></ruby>の<ruby>歩行者天国<rt>ほこうしゃてんごく</rt></ruby>は、<ruby>週末<rt>しゅうまつ</rt></ruby>になると<ruby>多<rt>おお</rt></ruby>くの<ruby>人<rt>にん</rt></ruby>で<ruby>賑<rt>にぎ</rt></ruby>わいます。",
-      "en": "The pedestrian mall by the South Exit bustles with crowds on weekends.",
-      "zh_TW": "南口的行人徒步區一到週末就擠滿了逛街人潮，非常熱鬧。",
-      "zh_CN": "南口的步行街一到周末就挤满了逛街人潮，非常热闹。",
-      "ko": "남쪽 출구의 차 없는 거리는 주말이 되면 수많은 사람들로 활기를 띱니다.",
-      "zh_HK": "南口嗰條行人專用區一到週末就有好多人出嚟行街，好熱鬧。",
-      "fr": "La zone piétonne de la sortie Sud s'anime avec beaucoup de monde le week-end."
+      "ja": "<ruby>駅<rt>えき</rt></ruby>の<ruby>南口<rt>みなみぐち</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>に、<ruby>大<rt>おお</rt></ruby>きいデパートがあります。",
+      "en": "There is a big department store in front of the south exit of the station.",
+      "zh_TW": "車站南口前面有一家大型百貨公司。",
+      "zh_CN": "车站南口前面有一家大百货商场。",
+      "ko": "역 남쪽 출구 앞에 큰 백화점이 있어요.",
+      "zh_HK": "車站南口前面有間好大嘅百貨公司。",
+      "fr": "Il y a un grand magasin devant la sortie sud de la gare."
     },
     "related": "【交通・鉄道】南口 (駅施設・乗り物・移動に関する語彙)",
     "romaji": "minamiguchi"
@@ -20134,13 +20134,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "le train express"
     },
     "example": {
-      "ja": "この<ruby>電車<rt>でんしゃ</rt></ruby>は<ruby>急行<rt>きゅうこう</rt></ruby>なので、<ruby>各駅停車<rt>かくえきていしゃ</rt></ruby>よりも<ruby>早<rt>はや</rt></ruby>く<ruby>目的地<rt>もくてきち</rt></ruby>に<ruby>着<rt>つ</rt></ruby>きますよ。",
-      "en": "This train is an express, so it arrives at the destination faster than the local train.",
-      "zh_TW": "這班電車是急行列車，所以會比各站皆停的普通車更快到達目的地喔。",
-      "zh_CN": "这班电车是快车，所以会比每站都停的普通车更快到达目的地哦。",
-      "ko": "이 전철은 급행열차라서 각역정차 열차보다 목적지에 더 빨리 도착해요.",
-      "zh_HK": "呢班車係急行火車，所以會快過架架停嘅普通車到目的地㗎。",
-      "fr": "Ce train est un express, il arrive donc plus vite à destination que l'omnibus."
+      "ja": "この<ruby>電車<rt>でんしゃ</rt></ruby>は<ruby>急行<rt>きゅうこう</rt></ruby>ですから、とても<ruby>速<rt>はや</rt></ruby>いです。",
+      "en": "This train is an express train, so it is very fast.",
+      "zh_TW": "這班電車是急行列車，所以非常快。",
+      "zh_CN": "这趟电车是快车，所以非常快。",
+      "ko": "이 전철은 급행이라서 아주 빨라요.",
+      "zh_HK": "呢班電車係急行列車，所以好快。",
+      "fr": "Ce train est un express, donc il est très rapide."
     },
     "related": "【交通・鉄道】急行 (駅施設・乗り物・移動に関する語彙)",
     "romaji": "kyuukou"
@@ -20250,13 +20250,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "départ à / de ~"
     },
     "example": {
-      "ja": "この<ruby>電車<rt>でんしゃ</rt></ruby>は<ruby>東京<rt>とうきょう</rt></ruby><ruby>駅<rt>えき</rt></ruby>10<ruby>時<rt>じ</rt></ruby><ruby>発<rt>はつ</rt></ruby>ののぞみ<ruby>号<rt>ごう</rt></ruby>です。<br/><ruby>指定席<rt>していせき</rt></ruby>に<ruby>座<rt>すわ</rt></ruby>りましょう。",
-      "en": "This train is the Nozomi departing from Tokyo Station at 10:00.<br>Let's sit in reserved seats.",
-      "zh_TW": "這班車是十點從東京車站出發的希望號。<br>坐在指定席上吧。",
-      "zh_CN": "這班車是十點從東京車站出發的希望號。<br>坐在指定席上吧。",
-      "ko": "이 열차는 도쿄역 10시 출발 노조미호입니다.<br>지정석에 앉아요.",
-      "zh_HK": "這班車是十點從東京車站出發的希望號。<br>坐在指定席上吧。",
-      "fr": "This train is the Nozomi departing from Tokyo Station at 10:00.<br>Let's sit in reserved seats."
+      "ja": "これは<ruby>十時<rt>じゅうじ</rt></ruby><ruby>発<rt>はつ</rt></ruby>の<ruby>電車<rt>でんしゃ</rt></ruby>です。いっしょに<ruby>乗<rt>の</rt></ruby>りましょう。",
+      "en": "This is the 10 o'clock train. Let's get on together.",
+      "zh_TW": "這是十點發車的電車。我們一起搭吧。",
+      "zh_CN": "这是十点发车的电车。我们一起上车吧。",
+      "ko": "이것은 열 시 출발 전철이에요. 같이 타요.",
+      "zh_HK": "呢班係十點開出嘅電車，我哋一齊上車啦。",
+      "fr": "C'est le train qui part à dix heures. Montons ensemble."
     },
     "related": "【交通】出発地・出発時刻を表す接尾辞",
     "romaji": "~hatsu"
@@ -20337,13 +20337,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "l'aller simple"
     },
     "example": {
-      "ja": "<ruby>帰<rt>かえ</rt></ruby>りの<ruby>日程<rt>にってい</rt></ruby>がまだ<ruby>決<rt>き</rt></ruby>まっていないので、<ruby>新幹線<rt>しんかんせん</rt></ruby>の<ruby>片道<rt>かたみち</rt></ruby><ruby>切符<rt>きっぷ</rt></ruby>だけ<ruby>購入<rt>こうにゅう</rt></ruby>しました。",
-      "en": "Since my return schedule is not yet decided, I only purchased a one-way Shinkansen ticket.",
-      "zh_TW": "因為回程的日期還沒決定，所以我只買了新幹線的單程票。",
-      "zh_CN": "因为回程的日期还没决定，所以我只买了新干线的单程票。",
-      "ko": "돌아오는 일정이 아직 정해지지 않아서 신칸센 편도 티켓만 구매했습니다.",
-      "zh_HK": "因為回程嘅日子仲未定好，所以我剩係買咗新幹線嘅單程飛。",
-      "fr": "Comme ma date de retour n'est pas encore fixée, je n'ai acheté qu'un aller simple pour le Shinkansen."
+      "ja": "<ruby>東京<rt>とうきょう</rt></ruby>まで、<ruby>片道<rt>かたみち</rt></ruby>の<ruby>切符<rt>きっぷ</rt></ruby>を<ruby>一枚<rt>いちまい</rt></ruby>ください。",
+      "en": "Please give me one one-way ticket to Tokyo.",
+      "zh_TW": "請給我一張到東京的單程票。",
+      "zh_CN": "请给我一张到东京的单程票。",
+      "ko": "도쿄까지 가는 편도 표 한 장 주세요.",
+      "zh_HK": "唔該俾一張去東京嘅單程車飛我。",
+      "fr": "Un billet aller simple pour Tokyo, s'il vous plaît."
     },
     "related": "【交通・鉄道】片道 (駅施設・乗り物・移動に関する語彙)",
     "romaji": "katamichi"
@@ -20366,13 +20366,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "l'aller-retour"
     },
     "example": {
-      "ja": "<ruby>京都<rt>きょうと</rt></ruby>までの<ruby>新幹線<rt>しんかんせん</rt></ruby>は、<ruby>往復<rt>おうふく</rt></ruby>でチケットを<ruby>予約<rt>よやく</rt></ruby>したほうが<ruby>割引<rt>わりびき</rt></ruby>でお<ruby>得<rt>とく</rt></ruby>です。",
-      "en": "For the Shinkansen to Kyoto, booking round-trip tickets is a better deal with discounts.",
-      "zh_TW": "去京都的新幹線，買來回往返車票會有折扣比較划算。",
-      "zh_CN": "去京都的新干线，买往返车票会有折扣比较划算。",
-      "ko": "교토까지 가는 신칸센은 왕복으로 티켓을 예약하는 편이 할인되어 더 이득입니다.",
-      "zh_HK": "去京都嘅新幹線，買來回往返車飛會有折抵好多。",
-      "fr": "Pour le Shinkansen jusqu'à Kyoto, il est plus avantageux de réserver un billet aller-retour avec une réduction."
+      "ja": "<ruby>京都<rt>きょうと</rt></ruby>まで、<ruby>往復<rt>おうふく</rt></ruby>の<ruby>切符<rt>きっぷ</rt></ruby>を<ruby>買<rt>か</rt></ruby>いました。",
+      "en": "I bought a round-trip ticket to Kyoto.",
+      "zh_TW": "我買了到京都的來回票。",
+      "zh_CN": "我买了去京都的往返票。",
+      "ko": "교토까지 가는 왕복 표를 샀어요.",
+      "zh_HK": "我買咗去京都嘅來回車飛。",
+      "fr": "J'ai acheté un billet aller-retour pour Kyoto."
     },
     "related": "【交通・鉄道】往復 (駅施設・乗り物・移動に関する語彙)",
     "romaji": "oufuku"
@@ -20685,13 +20685,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "to listen (forme en te) (forme en ~te / demande ou enchaînement)"
     },
     "example": {
-      "ja": "イヤホンで<ruby>好<rt>す</rt></ruby>きな<ruby>曲<rt>きょく</rt></ruby>を<ruby>聴<rt>き</rt></ruby>いてリラックスしています。<br/>いい<ruby>曲<rt>きょく</rt></ruby>ですね。",
-      "en": "I am listening to my favorite song with earphones and relaxing.<br>It's a nice song.",
-      "zh_TW": "戴耳機聽喜歡的歌曲放鬆身心。<br>真好聽的歌呢。",
-      "zh_CN": "戴耳機聽喜歡的歌曲放鬆身心。<br>真好聽的歌呢。",
-      "ko": "이어폰으로 좋아하는 노래를 들으며 쉬고 있어요.<br>좋은 곡이네요.",
-      "zh_HK": "戴耳機聽喜歡的歌曲放鬆身心。<br>真好聽的歌呢。",
-      "fr": "I am listening to my favorite song with earphones and relaxing.<br>It's a nice song."
+      "ja": "<ruby>毎朝<rt>まいあさ</rt></ruby>、<ruby>好<rt>す</rt></ruby>きな<ruby>音楽<rt>おんがく</rt></ruby>を<ruby>聴<rt>き</rt></ruby>いています。",
+      "en": "Every morning, I listen to my favorite music.",
+      "zh_TW": "我每天早上都聽喜歡的音樂。",
+      "zh_CN": "我每天早上都听喜欢的音乐。",
+      "ko": "매일 아침 좋아하는 음악을 들어요.",
+      "zh_HK": "我每日朝早都會聽鍾意嘅音樂。",
+      "fr": "Chaque matin, j'écoute la musique que j'aime."
     },
     "related": "【動詞て形】聴いて (聴く)",
     "romaji": "kiite"
@@ -20888,13 +20888,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "to end / to finish (forme en te) (forme en ~te / demande ou enchaînement)"
     },
     "example": {
-      "ja": "テストが<ruby>終<rt>お</rt></ruby>わって、<ruby>肩<rt>かた</rt></ruby>の<ruby>荷<rt>に</rt></ruby>が<ruby>下<rt>お</rt></ruby>りました。<br/>みんなで<ruby>遊<rt>あそ</rt></ruby>びに<ruby>行<rt>い</rt></ruby>こう！",
-      "en": "The test ended and a weight was lifted from my shoulders.<br>Let's go hang out!",
-      "zh_TW": "考試結束了整個人如釋重負。<br>大家一起去玩吧！",
-      "zh_CN": "考試結束了整個人如釋重負。<br>大家一起去玩吧！",
-      "ko": "시험이 끝나서 마음이 후련해요.<br>다 같이 놀러 가자!",
-      "zh_HK": "考試結束了整個人如釋重負。<br>大家一起去玩吧！",
-      "fr": "The test ended and a weight was lifted from my shoulders.<br>Let's go hang out!"
+      "ja": "<ruby>仕事<rt>しごと</rt></ruby>が<ruby>終<rt>お</rt></ruby>わってから、<ruby>友達<rt>ともだち</rt></ruby>とご<ruby>飯<rt>はん</rt></ruby>を<ruby>食<rt>た</rt></ruby>べます。",
+      "en": "After work finishes, I will eat a meal with my friend.",
+      "zh_TW": "工作結束後，我要和朋友一起吃飯。",
+      "zh_CN": "工作结束后，我要和朋友一起吃饭。",
+      "ko": "일이 끝난 후에 친구와 밥을 먹어요.",
+      "zh_HK": "放工之後，我會同朋友去食飯。",
+      "fr": "Après le travail, je vais manger avec un ami."
     },
     "related": "【動詞て形】終わって (終わる)",
     "romaji": "owatte"
@@ -20917,13 +20917,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "to work (forme en te) (forme en ~te / demande ou enchaînement)"
     },
     "example": {
-      "ja": "<ruby>日本<rt>にほん</rt></ruby>で<ruby>一生懸命<rt>いっしょうけんめい</rt></ruby><ruby>働<rt>はたら</rt></ruby>いて、<ruby>家族<rt>かぞく</rt></ruby>に<ruby>仕送<rt>しおく</rt></ruby>りしています。<br/>やりがいがありますよ。",
-      "en": "I work hard in Japan and send money to my family.<br>It is rewarding.",
-      "zh_TW": "在日本努力工作寄錢回家。<br>很有成就感喔。",
-      "zh_CN": "在日本努力工作寄錢回家。<br>很有成就感喔。",
-      "ko": "일본에서 열심히 일해서 가족에게 송금하고 있어요.<br>보람차네요.",
-      "zh_HK": "在日本努力工作寄錢回家。<br>很有成就感喔。",
-      "fr": "I work hard in Japan and send money to my family.<br>It is rewarding."
+      "ja": "<ruby>姉<rt>あね</rt></ruby>は<ruby>東京<rt>とうきょう</rt></ruby>の<ruby>大<rt>おお</rt></ruby>きい<ruby>会社<rt>かいしゃ</rt></ruby>で<ruby>働<rt>はたら</rt></ruby>いています。",
+      "en": "My older sister works at a big company in Tokyo.",
+      "zh_TW": "我姊姊在東京的一家大公司工作。",
+      "zh_CN": "我姐姐在东京的一家大公司工作。",
+      "ko": "언니(누나)는 도쿄의 큰 회사에서 일하고 있어요.",
+      "zh_HK": "我家姐喺東京一間大公司返工。",
+      "fr": "Ma grande sœur travaille dans une grande entreprise à Tokyo."
     },
     "related": "【動詞て形】働いて (働く)",
     "romaji": "hataraite"
@@ -21091,13 +21091,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "to rest (forme en te) (forme en ~te / demande ou enchaînement)"
     },
     "example": {
-      "ja": "<ruby>体調<rt>たいちょう</rt></ruby>が<ruby>悪<rt>わる</rt></ruby>い<ruby>時<rt>とき</rt></ruby>は、<ruby>無理<rt>むり</rt></ruby>をしないでしっかり<ruby>休<rt>やす</rt></ruby>んでくださいね。<br/>お<ruby>大事<rt>だいじ</rt></ruby>に。",
-      "en": "When you feel unwell, please don't push yourself and rest well.<br>Take care.",
-      "zh_TW": "身體不舒服時千萬不要勉強，好好休息喔。<br>祝早日康復。",
-      "zh_CN": "身體不舒服時千萬不要勉強，好好休息喔。<br>祝早日康復。",
-      "ko": "몸이 안 좋을 때는 무리하지 말고 푹 쉬세요.<br>몸조리 잘해요.",
-      "zh_HK": "身體不舒服時千萬不要勉強，好好休息喔。<br>祝早日康復。",
-      "fr": "When you feel unwell, please don't push yourself and rest well.<br>Take care."
+      "ja": "<ruby>疲<rt>つか</rt></ruby>れたときは、<ruby>家<rt>いえ</rt></ruby>でゆっくり<ruby>休<rt>やす</rt></ruby>んでください。",
+      "en": "When you are tired, please rest well at home.",
+      "zh_TW": "累的時候，請在家好好休息。",
+      "zh_CN": "累的时候，请在家里好好休息。",
+      "ko": "피곤할 때는 집에서 푹 쉬세요.",
+      "zh_HK": "攰嘅時候，喺屋企慢慢休息啦。",
+      "fr": "Quand vous êtes fatigué, reposez-vous bien à la maison."
     },
     "related": "【動詞て形】休んで (休む)",
     "romaji": "yasunde"
@@ -21149,13 +21149,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "to leave / to go out (forme en te) (forme en ~te / demande ou enchaînement)"
     },
     "example": {
-      "ja": "<ruby>改札口<rt>かいさつぐち</rt></ruby>を<ruby>出<rt>で</rt></ruby>て、<ruby>右<rt>みぎ</rt></ruby>へ<ruby>曲<rt>ま</rt></ruby>がると<ruby>広場<rt>ひろば</rt></ruby>がありますよ。<br/>そこで<ruby>会<rt>あ</rt></ruby>いましょう。",
-      "en": "Exit the ticket gate and turn right, you'll find a plaza.<br>Let's meet there.",
-      "zh_TW": "出剪票口往右轉就有一個廣場喔。<br>我們在那裡碰面吧。",
-      "zh_CN": "出剪票口往右轉就有一個廣場喔。<br>我們在那裡碰面吧。",
-      "ko": "개찰구를 나와서 오른쪽으로 돌면 광장이 있어요.<br>거기서 만나요.",
-      "zh_HK": "出剪票口往右轉就有一個廣場喔。<br>我們在那裡碰面吧。",
-      "fr": "Exit the ticket gate and turn right, you'll find a plaza.<br>Let's meet there."
+      "ja": "<ruby>駅<rt>えき</rt></ruby>を<ruby>出<rt>で</rt></ruby>て、<ruby>右<rt>みぎ</rt></ruby>へ<ruby>曲<rt>ま</rt></ruby>がってください。",
+      "en": "Please leave the station and turn right.",
+      "zh_TW": "出車站後，請向右轉。",
+      "zh_CN": "出车站后，请向右转。",
+      "ko": "역을 나와서 오른쪽으로 도세요.",
+      "zh_HK": "出咗車站之後，向右轉啦。",
+      "fr": "Sortez de la gare et tournez à droite, s'il vous plaît."
     },
     "related": "【動詞て形】出て (出る)",
     "romaji": "dete"
@@ -21265,13 +21265,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "to walk (forme en te) (forme en ~te / demande ou enchaînement)"
     },
     "example": {
-      "ja": "<ruby>健康<rt>けんこう</rt></ruby>のために、<ruby>毎朝<rt>まいあさ</rt></ruby><ruby>一駅<rt>ひとえき</rt></ruby><ruby>手前<rt>てまえ</rt></ruby>で<ruby>降<rt>お</rt></ruby>りて<ruby>歩<rt>ある</rt></ruby>いて<ruby>会社<rt>かいしゃ</rt></ruby>へ<ruby>通<rt>かよ</rt></ruby>っています。",
-      "en": "For my health, I get off one station early every morning and walk to work.",
-      "zh_TW": "為了健康，我每天早上都提早一站下車，走路去上班。",
-      "zh_CN": "为了健康，我每天早上都提前一站下车，走路去上班。",
-      "ko": "건강을 위해 매일 아침 한 정거장 전에 내려서 걸어서 출근합니다.",
-      "zh_HK": "為咗健康，我每日朝早都提早一個站落車，行路去返工。",
-      "fr": "Pour ma santé, je descends une station plus tôt chaque matin et vais au travail à pied."
+      "ja": "<ruby>毎日<rt>まいにち</rt></ruby>、うちから<ruby>駅<rt>えき</rt></ruby>まで<ruby>歩<rt>ある</rt></ruby>いて<ruby>行<rt>い</rt></ruby>きます。",
+      "en": "Every day, I walk from my house to the station.",
+      "zh_TW": "我每天從家裡走路去車站。",
+      "zh_CN": "我每天从家里走路去车站。",
+      "ko": "매일 집에서 역까지 걸어가요.",
+      "zh_HK": "我每日都會由屋企行路去車站。",
+      "fr": "Tous les jours, je vais à pied de chez moi à la gare."
     },
     "related": "【動詞て形】歩いて (歩く)",
     "romaji": "aruite"
@@ -21352,13 +21352,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "to wash (forme en te) (forme en ~te / demande ou enchaînement)"
     },
     "example": {
-      "ja": "<ruby>汚<rt>よご</rt></ruby>れた<ruby>手<rt>て</rt></ruby>をきれいに<ruby>洗<rt>あら</rt></ruby>って、タオルで<ruby>拭<rt>ふ</rt></ruby>きましょう。<br/>すっきり<ruby>清潔<rt>せいけつ</rt></ruby>ですね。",
-      "en": "Wash your dirty hands cleanly and wipe with a towel.<br>Clean and refreshed.",
-      "zh_TW": "把髒手洗乾淨，用毛巾擦乾吧。<br>清爽又乾淨。",
-      "zh_CN": "把髒手洗乾淨，用毛巾擦乾吧。<br>清爽又乾淨。",
-      "ko": "더러워진 손을 깨끗이 씻고 수건으로 닦아요.<br>개운하고 청결하네요.",
-      "zh_HK": "把髒手洗乾淨，用毛巾擦乾吧。<br>清爽又乾淨。",
-      "fr": "Wash your dirty hands cleanly and wipe with a towel.<br>Clean and refreshed."
+      "ja": "ご<ruby>飯<rt>はん</rt></ruby>を<ruby>食<rt>た</rt></ruby>べる<ruby>前<rt>まえ</rt></ruby>に、<ruby>手<rt>て</rt></ruby>を<ruby>洗<rt>あら</rt></ruby>ってください。",
+      "en": "Please wash your hands before eating.",
+      "zh_TW": "吃飯前請洗手。",
+      "zh_CN": "吃饭前请洗手。",
+      "ko": "밥을 먹기 전에 손을 씻으세요.",
+      "zh_HK": "食飯之前唔該洗手呀。",
+      "fr": "Veuillez vous laver les mains avant de manger."
     },
     "related": "【動詞て形】洗って (洗う)",
     "romaji": "aratte"
@@ -21468,13 +21468,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "to close (forme en te) (forme en ~te / demande ou enchaînement)"
     },
     "example": {
-      "ja": "エアコンをつけているので、ドアをしっかり<ruby>閉<rt>し</rt></ruby>めてください。<br/><ruby>冷気<rt>れいき</rt></ruby>を<ruby>逃<rt>に</rt></ruby>がさないようにね。",
-      "en": "Because the AC is on, please close the door firmly.<br>So cold air won't escape.",
-      "zh_TW": "冷氣開著請把門關好。<br>別讓冷氣跑掉囉。",
-      "zh_CN": "冷氣開著請把門關好。<br>別讓冷氣跑掉囉。",
-      "ko": "에어컨을 켜 두었으니 문을 꼭 닫아 주세요.<br>냉기가 빠져나가지 않게요.",
-      "zh_HK": "冷氣開著請把門關好。<br>別讓冷氣跑掉囉。",
-      "fr": "Because the AC is on, please close the door firmly.<br>So cold air won't escape."
+      "ja": "<ruby>寒<rt>さむ</rt></ruby>いから、<ruby>窓<rt>まど</rt></ruby>を<ruby>閉<rt>し</rt></ruby>めてください。",
+      "en": "It is cold, so please close the window.",
+      "zh_TW": "很冷，請把窗戶關上。",
+      "zh_CN": "很冷，请把窗户关上。",
+      "ko": "추우니까 창문을 닫아 주세요.",
+      "zh_HK": "好凍呀，唔該閂咗隻窗啦。",
+      "fr": "Il fait froid, fermez la fenêtre s'il vous plaît."
     },
     "related": "【動詞て形】閉めて (閉める)",
     "romaji": "shimete"
@@ -21497,13 +21497,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "to use (forme en te) (forme en ~te / demande ou enchaînement)"
     },
     "example": {
-      "ja": "このパソコンを<ruby>使<rt>つか</rt></ruby>って、プレゼンの<ruby>資料<rt>しりょう</rt></ruby>を<ruby>作<rt>つく</rt></ruby>りました。<br/><ruby>作業<rt>さぎょう</rt></ruby>がはかどります。",
-      "en": "I used this PC to create the presentation materials.<br>Work goes smoothly.",
-      "zh_TW": "用這台電腦製作了簡報資料。<br>工作進度很順利。",
-      "zh_CN": "用這台電腦製作了簡報資料。<br>工作進度很順利。",
-      "ko": "이 컴퓨터를 써서 발표 자료를 만들었어요.<br>작업이 잘되네요.",
-      "zh_HK": "用這台電腦製作了簡報資料。<br>工作進度很順利。",
-      "fr": "I used this PC to create the presentation materials.<br>Work goes smoothly."
+      "ja": "この<ruby>辞書<rt>じしょ</rt></ruby>を<ruby>使<rt>つか</rt></ruby>って、<ruby>漢字<rt>かんじ</rt></ruby>を<ruby>勉強<rt>べんきょう</rt></ruby>します。",
+      "en": "I use this dictionary to study kanji.",
+      "zh_TW": "我用這本字典學習漢字。",
+      "zh_CN": "我用这本词典学习汉字。",
+      "ko": "이 사전을 사용해서 한자를 공부해요.",
+      "zh_HK": "我用呢本字典學漢字。",
+      "fr": "J'utilise ce dictionnaire pour étudier les kanji."
     },
     "related": "【動詞て形】使って (使う)",
     "romaji": "tsukatte"
@@ -21526,13 +21526,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "to make (forme en te) (forme en ~te / demande ou enchaînement)"
     },
     "example": {
-      "ja": "<ruby>夕<rt>ゆう</rt></ruby>ご<ruby>飯<rt>はん</rt></ruby>においしいカレーを<ruby>作<rt>つく</rt></ruby>って、みんなで<ruby>食<rt>た</rt></ruby>べました。<br/><ruby>大好評<rt>だいこうひょう</rt></ruby>でした！",
-      "en": "I made delicious curry for dinner and we all ate it.<br>It was very popular!",
-      "zh_TW": "晚餐煮了美味的咖哩大家一起吃。<br>大受好評！",
-      "zh_CN": "晚餐煮了美味的咖哩大家一起吃。<br>大受好評！",
-      "ko": "저녁으로 맛있는 카레를 만들어 다 함께 먹었어요.<br>인기 만점이었어요!",
-      "zh_HK": "晚餐煮了美味的咖哩大家一起吃。<br>大受好評！",
-      "fr": "I made delicious curry for dinner and we all ate it.<br>It was very popular!"
+      "ja": "<ruby>晩<rt>ばん</rt></ruby>ご<ruby>飯<rt>はん</rt></ruby>にカレーを<ruby>作<rt>つく</rt></ruby>って、<ruby>家族<rt>かぞく</rt></ruby>と<ruby>食<rt>た</rt></ruby>べました。",
+      "en": "I made curry for dinner and ate it with my family.",
+      "zh_TW": "晚餐我做了咖哩，和家人一起吃了。",
+      "zh_CN": "晚饭我做了咖喱，和家人一起吃了。",
+      "ko": "저녁밥으로 카레를 만들어서 가족과 먹었어요.",
+      "zh_HK": "晚飯我煮咗咖喱，同屋企人一齊食。",
+      "fr": "J'ai préparé du curry pour le dîner et je l'ai mangé avec ma famille."
     },
     "related": "【動詞て形】作って (作る)",
     "romaji": "tsukutte"
@@ -21584,13 +21584,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "to write (forme en te) (forme en ~te / demande ou enchaînement)"
     },
     "example": {
-      "ja": "<ruby>申込書<rt>もうしこみしょ</rt></ruby>に<ruby>名前<rt>なまえ</rt></ruby>と<ruby>住所<rt>じゅうしょ</rt></ruby>を<ruby>書<rt>か</rt></ruby>いて、<ruby>提出<rt>ていしゅつ</rt></ruby>してください。<br/>ボールペンで<ruby>書<rt>か</rt></ruby>きます。",
-      "en": "Write your name and address on the application and submit it.<br>Write with a ballpoint pen.",
-      "zh_TW": "在申請書上寫上姓名與地址後提交。<br>請用原子筆填寫。",
-      "zh_CN": "在申請書上寫上姓名與地址後提交。<br>請用原子筆填寫。",
-      "ko": "신청서에 이름과 주소를 쓰고 제출해 주세요.<br>볼펜으로 적어요.",
-      "zh_HK": "在申請書上寫上姓名與地址後提交。<br>請用原子筆填寫。",
-      "fr": "Write your name and address on the application and submit it.<br>Write with a ballpoint pen."
+      "ja": "ここに<ruby>名前<rt>なまえ</rt></ruby>と<ruby>電話番号<rt>でんわばんごう</rt></ruby>を<ruby>書<rt>か</rt></ruby>いてください。",
+      "en": "Please write your name and phone number here.",
+      "zh_TW": "請在這裡寫上姓名和電話號碼。",
+      "zh_CN": "请在这里写上姓名和电话号码。",
+      "ko": "여기에 이름과 전화번호를 써 주세요.",
+      "zh_HK": "唔該喺呢度寫低名同電話號碼。",
+      "fr": "Veuillez écrire votre nom et votre numéro de téléphone ici."
     },
     "related": "【動詞て形】書いて (書く)",
     "romaji": "kaite"
@@ -21613,13 +21613,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "to answer (forme en te) (forme en ~te / demande ou enchaînement)"
     },
     "example": {
-      "ja": "<ruby>質問<rt>しつもん</rt></ruby>に<ruby>対<rt>たい</rt></ruby>して<ruby>自分<rt>じぶん</rt></ruby>の<ruby>言葉<rt>ことば</rt></ruby>で<ruby>堂々<rt>どうどう</rt></ruby>と<ruby>答<rt>こた</rt></ruby>えて、<ruby>面接<rt>めんせつ</rt></ruby>を<ruby>乗り切<rt>のりき</rt></ruby>りました！<br/>がんばりましたね。",
-      "en": "I answered the questions proudly in my own words and got through the interview!<br>Good job.",
-      "zh_TW": "用自己的話自信滿滿地回答問題，順利通過面試！<br>好棒！",
-      "zh_CN": "用自己的話自信滿滿地回答問題，順利通過面試！<br>好棒！",
-      "ko": "질문에 자신의 말로 당당히 답해서 면접을 잘 치렀어요!<br>수고했어요.",
-      "zh_HK": "用自己的話自信滿滿地回答問題，順利通過面試！<br>好棒！",
-      "fr": "I answered the questions proudly in my own words and got through the interview!<br>Good job."
+      "ja": "<ruby>先生<rt>せんせい</rt></ruby>の<ruby>質問<rt>しつもん</rt></ruby>に、<ruby>日本語<rt>にほんご</rt></ruby>で<ruby>答<rt>こた</rt></ruby>えてください。",
+      "en": "Please answer the teacher's question in Japanese.",
+      "zh_TW": "請用日語回答老師的問題。",
+      "zh_CN": "请用日语回答老师的问题。",
+      "ko": "선생님의 질문에 일본어로 대답해 주세요.",
+      "zh_HK": "唔該用日文答老師嘅問題。",
+      "fr": "Veuillez répondre à la question du professeur en japonais."
     },
     "related": "【動詞て形】答えて (答える)",
     "romaji": "kotaete"
@@ -21758,13 +21758,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "to think / to feel (forme en te) (forme en ~te / demande ou enchaînement)"
     },
     "example": {
-      "ja": "ずっと<ruby>会<rt>あ</rt></ruby>いたいと<ruby>思<rt>おも</rt></ruby>って、<ruby>手紙<rt>てがみ</rt></ruby>を<ruby>書<rt>か</rt></ruby>きました。<br/><ruby>気持<rt>きも</rt></ruby>ちが<ruby>伝<rt>つた</rt></ruby>わるといいですね。",
-      "en": "I wrote a letter thinking I wanted to see you all along.<br>Hope my feelings reach you.",
-      "zh_TW": "心裡一直想著很想見你，所以寫了這封信。<br>希望心意能傳達過去。",
-      "zh_CN": "心裡一直想著很想見你，所以寫了這封信。<br>希望心意能傳達過去。",
-      "ko": "줄곧 만나고 싶다고 생각해서 편지를 썼어요.<br>마음이 전해지면 좋겠네요.",
-      "zh_HK": "心裡一直想著很想見你，所以寫了這封信。<br>希望心意能傳達過去。",
-      "fr": "I wrote a letter thinking I wanted to see you all along.<br>Hope my feelings reach you."
+      "ja": "<ruby>日本語<rt>にほんご</rt></ruby>の<ruby>勉強<rt>べんきょう</rt></ruby>は<ruby>楽<rt>たの</rt></ruby>しいと<ruby>思<rt>おも</rt></ruby>っています。",
+      "en": "I think studying Japanese is fun.",
+      "zh_TW": "我覺得學日語很有趣。",
+      "zh_CN": "我觉得学日语很有趣。",
+      "ko": "일본어 공부는 재미있다고 생각해요.",
+      "zh_HK": "我覺得學日文好好玩。",
+      "fr": "Je pense qu'étudier le japonais est amusant."
     },
     "related": "【動詞て形】思って (思う)",
     "romaji": "omotte"
@@ -21990,13 +21990,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "to turn off (forme en te) (forme en ~te / demande ou enchaînement)"
     },
     "example": {
-      "ja": "<ruby>出掛<rt>でか</rt></ruby>ける<ruby>前<rt>まえ</rt></ruby>に<ruby>部屋<rt>へや</rt></ruby>の<ruby>電気<rt>でんき</rt></ruby>を<ruby>消<rt>け</rt></ruby>してください。<br/><ruby>節電<rt>せつでん</rt></ruby>になりますよ。",
-      "en": "Please turn off the room lights before going out.<br>It saves electricity.",
-      "zh_TW": "出門前請把房間的燈關掉。<br>可以省電喔。",
-      "zh_CN": "出門前請把房間的燈關掉。<br>可以省電喔。",
-      "ko": "외출하기 전에 방 불을 꺼 주세요.<br>절전이 돼요.",
-      "zh_HK": "出門前請把房間的燈關掉。<br>可以省電喔。",
-      "fr": "Please turn off the room lights before going out.<br>It saves electricity."
+      "ja": "<ruby>部屋<rt>へや</rt></ruby>を<ruby>出<rt>で</rt></ruby>る<ruby>前<rt>まえ</rt></ruby>に、<ruby>電気<rt>でんき</rt></ruby>を<ruby>消<rt>け</rt></ruby>してください。",
+      "en": "Please turn off the light before leaving the room.",
+      "zh_TW": "離開房間前，請把燈關掉。",
+      "zh_CN": "离开房间前，请把灯关掉。",
+      "ko": "방을 나가기 전에 불을 꺼 주세요.",
+      "zh_HK": "出房之前唔該熄燈呀。",
+      "fr": "Veuillez éteindre la lumière avant de quitter la pièce."
     },
     "related": "【動詞て形】消して (消す)",
     "romaji": "keshite"
@@ -22019,13 +22019,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "to hurry (forme en te) (forme en ~te / demande ou enchaînement)"
     },
     "example": {
-      "ja": "<ruby>急<rt>いそ</rt></ruby>いで<ruby>駅<rt>えき</rt></ruby>へ<ruby>走<rt>はし</rt></ruby>って、なんとか<ruby>電車<rt>でんしゃ</rt></ruby>に<ruby>間に合<rt>まにあ</rt></ruby>いました！<br/>よかったです。",
-      "en": "I hurried and ran to the station, and barely caught the train!<br>I'm glad.",
-      "zh_TW": "急忙跑向車站，總算趕上了電車！<br>太好了。",
-      "zh_CN": "急忙跑向車站，總算趕上了電車！<br>太好了。",
-      "ko": "서둘러 역으로 뛰어가서 간신히 열차를 탔어요!<br>다행이에요.",
-      "zh_HK": "急忙跑向車站，總算趕上了電車！<br>太好了。",
-      "fr": "I hurried and ran to the station, and barely caught the train!<br>I'm glad."
+      "ja": "<ruby>時間<rt>じかん</rt></ruby>がないから、<ruby>急<rt>いそ</rt></ruby>いで<ruby>駅<rt>えき</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きます。",
+      "en": "I don't have time, so I will hurry to the station.",
+      "zh_TW": "沒時間了，所以我急忙趕去車站。",
+      "zh_CN": "没时间了，所以我急忙赶去车站。",
+      "ko": "시간이 없어서 서둘러 역으로 가요.",
+      "zh_HK": "冇時間喇，所以我急住去車站。",
+      "fr": "Je n'ai pas le temps, alors je me dépêche d'aller à la gare."
     },
     "related": "【動詞て形】急いで (急ぐ)",
     "romaji": "isoide"
@@ -22570,13 +22570,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "faire / fabriquer / cuisiner"
     },
     "example": {
-      "ja": "<ruby>友達<rt>ともだち</rt></ruby>の<ruby>誕生日<rt>たんじょうび</rt></ruby>に<ruby>手作<rt>てづく</rt></ruby>りのバースデーケーキを<ruby>作<rt>つく</rt></ruby>ります。<br/><ruby>喜<rt>よろこ</rt></ruby>んでくれるといいな。",
-      "en": "I make a handmade birthday cake for my friend's birthday.<br>Hope they like it.",
-      "zh_TW": "在朋友生日時親手做生日蛋糕。<br>希望他會開心。",
-      "zh_CN": "在朋友生日時親手做生日蛋糕。<br>希望他會開心。",
-      "ko": "친구 생일에 직접 만든 생일 케이크를 만듭니다.<br>좋아해 주면 좋겠네요.",
-      "zh_HK": "在朋友生日時親手做生日蛋糕。<br>希望他會開心。",
-      "fr": "I make a handmade birthday cake for my friend's birthday.<br>Hope they like it."
+      "ja": "<ruby>日曜日<rt>にちようび</rt></ruby>に<ruby>友達<rt>ともだち</rt></ruby>の<ruby>誕生日<rt>たんじょうび</rt></ruby>ケーキを<ruby>作<rt>つく</rt></ruby>ります。",
+      "en": "I will make a birthday cake for my friend on Sunday.",
+      "zh_TW": "星期天我要做朋友的生日蛋糕。",
+      "zh_CN": "星期天我要做朋友的生日蛋糕。",
+      "ko": "일요일에 친구 생일 케이크를 만들어요.",
+      "zh_HK": "星期日我會整朋友嘅生日蛋糕。",
+      "fr": "Dimanche, je vais faire un gâteau d'anniversaire pour mon ami."
     },
     "related": "【動詞】作る (製作・調理すること)",
     "romaji": "tsukuru / tsukurimasu"
@@ -22599,13 +22599,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "vendre"
     },
     "example": {
-      "ja": "フリーマーケットで<ruby>手作<rt>てづく</rt></ruby>りのアクセサリーを<ruby>売<rt>う</rt></ruby>ります。<br/>たくさん<ruby>売<rt>う</rt></ruby>れるといいですね。",
-      "en": "I sell handmade accessories at the flea market.<br>Hope they sell a lot.",
-      "zh_TW": "在跳蚤市場販賣手工飾品。<br>希望可以大賣。",
-      "zh_CN": "在跳蚤市場販賣手工飾品。<br>希望可以大賣。",
-      "ko": "벼룩시장에서 직접 만든 액세서리를 팝니다.<br>많이 팔리면 좋겠네요.",
-      "zh_HK": "在跳蚤市場販賣手工飾品。<br>希望可以大賣。",
-      "fr": "I sell handmade accessories at the flea market.<br>Hope they sell a lot."
+      "ja": "<ruby>土曜日<rt>どようび</rt></ruby>に、<ruby>公園<rt>こうえん</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>で<ruby>花<rt>はな</rt></ruby>を<ruby>売<rt>う</rt></ruby>ります。",
+      "en": "On Saturday, I will sell flowers in front of the park.",
+      "zh_TW": "星期六我會在公園前面賣花。",
+      "zh_CN": "星期六我会在公园前面卖花。",
+      "ko": "토요일에 공원 앞에서 꽃을 팔아요.",
+      "zh_HK": "星期六我會喺公園前面賣花。",
+      "fr": "Samedi, je vais vendre des fleurs devant le parc."
     },
     "related": "【動詞】売る (販売すること)",
     "romaji": "uru / urimasu"
@@ -22686,13 +22686,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "se lever / être debout"
     },
     "example": {
-      "ja": "<ruby>電車<rt>でんしゃ</rt></ruby>でお<ruby>年寄<rt>としよ</rt></ruby>りに<ruby>席<rt>せき</rt></ruby>を<ruby>譲<rt>ゆず</rt></ruby>るために<ruby>立<rt>た</rt></ruby>ちます。",
-      "en": "I stand up to give my seat to an elderly person on the train.",
-      "zh_TW": "在電車上為了讓座給長者而站起來。",
-      "zh_CN": "在电车上为了让座给老人而站起来。",
-      "ko": "전철에서 어르신께 자리를 양보하기 위해 일어섭니다.",
-      "zh_HK": "喺火車上為咗讓座畀長者而企起身。",
-      "fr": "Je me lève pour céder ma place à une personne âgée dans le train."
+      "ja": "<ruby>電車<rt>でんしゃ</rt></ruby>がいっぱいですから、ドアの<ruby>近<rt>ちか</rt></ruby>くに<ruby>立<rt>た</rt></ruby>ちます。",
+      "en": "The train is full, so I will stand near the door.",
+      "zh_TW": "電車裡擠滿了人，所以我站在門附近。",
+      "zh_CN": "电车里挤满了人，所以我站在门附近。",
+      "ko": "전철에 사람이 가득해서 문 근처에 서요.",
+      "zh_HK": "電車好逼，所以我企喺度門附近。",
+      "fr": "Le train est plein, alors je reste debout près de la porte."
     },
     "related": "【原型（辞書形）】立つ（たつ）\n【ます形】立ちます\n【て形】立って\n【ない形】立たない\n【た形】立った\n【グループ・連語】1グループ (五段) / 「席を立つ」",
     "romaji": "tatsu / tachimasu"
@@ -23005,13 +23005,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "contacter"
     },
     "example": {
-      "ja": "<ruby>駅<rt>えき</rt></ruby>に<ruby>着<rt>つ</rt></ruby>いたら<ruby>電話<rt>でんわ</rt></ruby>で<ruby>連絡<rt>れんらく</rt></ruby>しますね。<br/><ruby>改札<rt>かいさつ</rt></ruby>で<ruby>待<rt>ま</rt></ruby>っていてください。",
-      "en": "I will contact you by phone when I arrive at the station.<br>Please wait at the gate.",
-      "zh_TW": "到達車站後會打電話聯絡你喔。<br>請在剪票口等我。",
-      "zh_CN": "到達車站後會打電話聯絡你喔。<br>請在剪票口等我。",
-      "ko": "역에 도착하면 전화로 연락할게요.<br>개찰구에서 기다려 주세요.",
-      "zh_HK": "到達車站後會打電話聯絡你喔。<br>請在剪票口等我。",
-      "fr": "I will contact you by phone when I arrive at the station.<br>Please wait at the gate."
+      "ja": "<ruby>駅<rt>えき</rt></ruby>に<ruby>着<rt>つ</rt></ruby>いたら、すぐ<ruby>電話<rt>でんわ</rt></ruby>で<ruby>連絡<rt>れんらく</rt></ruby>します。",
+      "en": "Once I arrive at the station, I will contact you right away by phone.",
+      "zh_TW": "一到車站，我就立刻打電話聯絡你。",
+      "zh_CN": "一到车站，我就立刻打电话联系你。",
+      "ko": "역에 도착하면 바로 전화로 연락할게요.",
+      "zh_HK": "一到車站，我就即刻打電話聯絡你。",
+      "fr": "Dès que j'arriverai à la gare, je vous contacterai par téléphone."
     },
     "related": "【動詞】連絡する (知らせを伝えること)",
     "romaji": "renrakusuru / renrakushimasu"
@@ -23237,13 +23237,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "changer / modifier (transitif)"
     },
     "example": {
-      "ja": "<ruby>気分転換<rt>きぶんてんかん</rt></ruby>にカーテンの<ruby>色<rt>いろ</rt></ruby>を<ruby>変<rt>か</rt></ruby>えます。",
-      "en": "I change the color of the curtains for a change of pace.",
-      "zh_TW": "為了轉換心情而更換窗簾的顏色。",
-      "zh_CN": "为了转换心情而更换窗帘的颜色。",
-      "ko": "기분 전환을 위해 커튼 색을 바꿉니다.",
-      "zh_HK": "為咗轉下心情而換窗簾嘅顏色。",
-      "fr": "Je change la couleur des rideaux pour changer d'ambiance."
+      "ja": "<ruby>来月<rt>らいげつ</rt></ruby>、<ruby>電話番号<rt>でんわばんごう</rt></ruby>を<ruby>変<rt>か</rt></ruby>えます。",
+      "en": "Next month, I will change my phone number.",
+      "zh_TW": "下個月我要換電話號碼。",
+      "zh_CN": "下个月我要换电话号码。",
+      "ko": "다음 달에 전화번호를 바꿔요.",
+      "zh_HK": "下個月我會轉電話號碼。",
+      "fr": "Le mois prochain, je vais changer de numéro de téléphone."
     },
     "related": "【動詞】変える (他動詞: 変更すること)",
     "romaji": "kaeru / kaemasu"
@@ -23382,13 +23382,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "faire attention"
     },
     "example": {
-      "ja": "<ruby>夜道<rt>よみち</rt></ruby>では<ruby>足元<rt>あしもと</rt></ruby>に<ruby>気<rt>き</rt></ruby>を<ruby>付<rt>つ</rt></ruby>けます。",
-      "en": "I watch my step on dark roads at night.",
-      "zh_TW": "在夜路上會小心注意腳下。",
-      "zh_CN": "在夜路上会小心注意脚下。",
-      "ko": "밤길에서는 발밑을 조심합니다.",
-      "zh_HK": "行夜路嗰陣會睇清楚腳下。",
-      "fr": "Je fais attention où je mets les pieds sur les routes de nuit."
+      "ja": "<ruby>車<rt>くるま</rt></ruby>が<ruby>多<rt>おお</rt></ruby>いですから、<ruby>歩<rt>ある</rt></ruby>くときに<ruby>気<rt>き</rt></ruby>を<ruby>付<rt>つ</rt></ruby>けます。",
+      "en": "There are many cars, so I am careful when walking.",
+      "zh_TW": "車子很多，所以走路時我會小心。",
+      "zh_CN": "车很多，所以走路时我会小心。",
+      "ko": "차가 많아서 걸을 때 조심해요.",
+      "zh_HK": "呢度好多車，所以行路嘅時候會小心啲。",
+      "fr": "Il y a beaucoup de voitures, donc je fais attention en marchant."
     },
     "related": "【動詞】気を付ける (注意を払うこと)",
     "romaji": "ki o tsukeru / ki o tsukemasu"
@@ -23469,7 +23469,7 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "emporter"
     },
     "example": {
-      "ja": "<ruby>明日<rt>あした</rt></ruby>は<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>お</rt></ruby>りそうだから、<ruby>傘<rt>かさ</rt></ruby>を<ruby>持<rt>も</rt></ruby>って<ruby>行<rt>い</rt></ruby>くのを<ruby>忘<rt>わす</rt></ruby>れないでね。",
+      "ja": "<ruby>明日<rt>あした</rt></ruby>は<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>りそうだから、<ruby>傘<rt>かさ</rt></ruby>を<ruby>持<rt>も</rt></ruby>って<ruby>行<rt>い</rt></ruby>くのを<ruby>忘<rt>わす</rt></ruby>れないでね。",
       "en": "It looks like rain tomorrow, so don't forget to take an umbrella with you.",
       "zh_TW": "明天看起來會下雨，出門記得帶傘喔。",
       "zh_CN": "明天看起来会下雨，出门记得带伞喔。",
@@ -23643,13 +23643,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "tard / lent"
     },
     "example": {
-      "ja": "<ruby>台風<rt>たいふう</rt></ruby>の<ruby>影響<rt>えいきょう</rt></ruby>で<ruby>電車<rt>でんしゃ</rt></ruby>のダイヤが<ruby>乱<rt>みだ</rt></ruby>れて、<ruby>到着<rt>とうちゃく</rt></ruby>が1<ruby>時間<rt>じかん</rt></ruby><ruby>遅<rt>おそ</rt></ruby>くなりました。",
-      "en": "Due to the typhoon, the train schedule was delayed and our arrival was an hour late.",
-      "zh_TW": "受颱風影響電車班次誤點，抵達時間晚了一小時。",
-      "zh_CN": "受台风影响电车班次延误，到达时间晚了一小时。",
-      "ko": "태풍의 영향으로 열차 운행이 지연되어 도착이 한 시간 늦어졌어요.",
-      "zh_HK": "受打風影響火車延誤，遲咗成個鐘先到站。",
-      "fr": "En raison du typhon, les trains ont été retardés et nous sommes arrivés avec une heure de retard."
+      "ja": "このバスは<ruby>少<rt>すこ</rt></ruby>し<ruby>遅<rt>おそ</rt></ruby>いですね。",
+      "en": "This bus is a bit slow, isn't it?",
+      "zh_TW": "這班公車有點慢呢。",
+      "zh_CN": "这辆公交车有点慢呢。",
+      "ko": "이 버스는 조금 느리네요.",
+      "zh_HK": "呢架巴士有啲慢喎。",
+      "fr": "Ce bus est un peu lent, n'est-ce pas ?"
     },
     "related": "【い形容詞】遅い (否定: 遅くない / 過去: 遅かった)",
     "romaji": "osoi"
@@ -23701,13 +23701,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "léger"
     },
     "example": {
-      "ja": "この<ruby>最新<rt>さいしん</rt></ruby>の<ruby>折<rt>お</rt></ruby>りたたみ<ruby>傘<rt>かさ</rt></ruby>は、カバンに<ruby>入<rt>い</rt></ruby>れても<ruby>気<rt>き</rt></ruby>にならないほど<ruby>軽<rt>かる</rt></ruby>いです。",
-      "en": "This latest folding umbrella is so light you barely notice it in your bag.",
-      "zh_TW": "這把最新的折疊傘非常輕巧，放進包包裡幾乎感覺不到重量。",
-      "zh_CN": "这把最新的折叠伞非常轻巧，放进包包里几乎感觉不到重量。",
-      "ko": "이 최신 접이식 우산은 가방에 넣어도 무게가 느껴지지 않을 정도로 가벼워요.",
-      "zh_HK": "呢把最新嘅縮骨遮好輕，擺入袋都唔覺重。",
-      "fr": "Ce tout dernier parapluie pliable est si léger qu'on ne le sent presque pas dans le sac."
+      "ja": "この<ruby>新<rt>あたら</rt></ruby>しいかばんは、とても<ruby>軽<rt>かる</rt></ruby>くて<ruby>便利<rt>べんり</rt></ruby>です。",
+      "en": "This new bag is very light and convenient.",
+      "zh_TW": "這個新包包非常輕又方便。",
+      "zh_CN": "这个新包非常轻便。",
+      "ko": "이 새 가방은 아주 가볍고 편리해요.",
+      "zh_HK": "呢個新袋好輕又方便。",
+      "fr": "Ce nouveau sac est très léger et pratique."
     },
     "related": "【い形容詞】軽い (否定: 軽くない / 過去: 軽かった)",
     "romaji": "karui"
@@ -23730,13 +23730,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "lumineux / clair"
     },
     "example": {
-      "ja": "<ruby>大<rt>おお</rt></ruby>きな<ruby>窓<rt>まど</rt></ruby>からたっぷり<ruby>光<rt>ひかり</rt></ruby>が<ruby>入<rt>はい</rt></ruby>ってくるので、<ruby>昼間<rt>ひるま</rt></ruby>は<ruby>照明<rt>しょうめい</rt></ruby>がいらないほど<ruby>明<rt>あか</rt></ruby>るいです。",
-      "en": "Lots of sunlight comes through the large window, so it's bright enough without turning on lights during the day.",
-      "zh_TW": "大片窗戶採光極佳，白天明亮得甚至不需要開燈。",
-      "zh_CN": "大片窗户采光极佳，白天明亮得甚至不需要开灯。",
-      "ko": "큰 창문으로 햇살이 가득 들어와서 낮에는 불을 켜지 않아도 될 만큼 밝아요.",
-      "zh_HK": "隻大窗好猛太陽，日光日白直情唔使開燈都夠光。",
-      "fr": "La grande fenêtre laisse entrer beaucoup de lumière, il fait si clair qu'on n'a pas besoin d'allumer le jour."
+      "ja": "<ruby>私<rt>わたし</rt></ruby>の<ruby>部屋<rt>へや</rt></ruby>は<ruby>窓<rt>まど</rt></ruby>が<ruby>大<rt>おお</rt></ruby>きくて、とても<ruby>明<rt>あか</rt></ruby>るいです。",
+      "en": "My room has a big window and is very bright.",
+      "zh_TW": "我的房間窗戶很大，非常明亮。",
+      "zh_CN": "我的房间窗户很大，非常明亮。",
+      "ko": "제 방은 창문이 크고 아주 밝아요.",
+      "zh_HK": "我間房隻窗好大，好光猛。",
+      "fr": "Ma chambre a une grande fenêtre et elle est très lumineuse."
     },
     "related": "【い形容詞】明るい (否定: 明るくない / 過去: 明るかった)",
     "romaji": "akarui"
@@ -23759,13 +23759,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "sombre"
     },
     "example": {
-      "ja": "<ruby>夜道<rt>よみち</rt></ruby>は<ruby>足元<rt>あしもと</rt></ruby>が<ruby>暗<rt>くら</rt></ruby>くて<ruby>危<rt>あぶ</rt></ruby>ないから、スマホのライトをつけて<ruby>歩<rt>ある</rt></ruby>きましょう。",
-      "en": "The night path is dark and dangerous underfoot, so let's walk with our smartphone light on.",
-      "zh_TW": "夜晚的路上視線昏暗很危險，我們打開手機手電筒走吧。",
-      "zh_CN": "夜晚的路上视线昏暗很危险，我们打开手机手电筒走吧。",
-      "ko": "밤길은 발밑이 어두워서 위험하니 스마트폰 손전등을 켜고 걸어요.",
-      "zh_HK": "夜晚條路黑鼆鼆好易kick親，開著部手機支燈照住行啦。",
-      "fr": "Le chemin est sombre la nuit, allumons la lampe torche du smartphone pour marcher en sécurité."
+      "ja": "この<ruby>部屋<rt>へや</rt></ruby>は<ruby>少<rt>すこ</rt></ruby>し<ruby>暗<rt>くら</rt></ruby>いですから、<ruby>電気<rt>でんき</rt></ruby>をつけましょう。",
+      "en": "This room is a bit dark, so let's turn on the light.",
+      "zh_TW": "這個房間有點暗，我們把燈打開吧。",
+      "zh_CN": "这个房间有点暗，我们把灯打开吧。",
+      "ko": "이 방은 조금 어두우니까 불을 켜요.",
+      "zh_HK": "呢間房有啲暗，開燈啦。",
+      "fr": "Cette pièce est un peu sombre, allumons la lumière."
     },
     "related": "【い形容詞】暗い (否定: 暗くない / 過去: 暗かった)",
     "romaji": "kurai"
@@ -23846,13 +23846,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "vaste / spacieux"
     },
     "example": {
-      "ja": "<ruby>引っ越<rt>ひっこ</rt></ruby>した<ruby>新<rt>あたら</rt></ruby>しいアパートは、リビングが<ruby>広<rt>ひろ</rt></ruby>くて<ruby>開放感<rt>かいほうかん</rt></ruby>があります。",
-      "en": "My newly moved apartment has a spacious living room and feels very open.",
-      "zh_TW": "新搬進的公寓客廳非常寬敞，充滿開放通透感。",
-      "zh_CN": "新搬进的公寓客厅非常宽敞，充满开放通透感。",
-      "ko": "새로 이사한 아파트는 거실이 넓어서 개방감이 아주 좋아요.",
-      "zh_HK": "搬咗去間新屋個客廳好闊落，坐喺度好開揚好舒服。",
-      "fr": "Mon nouvel appartement a un grand salon spacieux et très aéré."
+      "ja": "この<ruby>公園<rt>こうえん</rt></ruby>はとても<ruby>広<rt>ひろ</rt></ruby>くて、きれいです。",
+      "en": "This park is very spacious and clean.",
+      "zh_TW": "這座公園非常寬廣又漂亮。",
+      "zh_CN": "这座公园非常宽敞又漂亮。",
+      "ko": "이 공원은 아주 넓고 깨끗해요.",
+      "zh_HK": "呢個公園又大又靚。",
+      "fr": "Ce parc est très grand et joli."
     },
     "related": "【い形容詞】広い (否定: 広くない / 過去: 広かった)",
     "romaji": "hiroi"
@@ -23875,13 +23875,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "étroit"
     },
     "example": {
-      "ja": "<ruby>道<rt>みち</rt></ruby>が<ruby>狭<rt>せま</rt></ruby>いので、<ruby>車同士<rt>くるまどうし</rt></ruby>がすれ<ruby>違<rt>ちが</rt></ruby>う<ruby>時<rt>とき</rt></ruby>はスピードを<ruby>落<rt>お</rt></ruby>とします。",
-      "en": "Because the road is narrow, cars slow down when passing each other.",
-      "zh_TW": "因為道路很窄，會車時必須放慢車速。",
-      "zh_CN": "因为道路很窄，会车时必须放慢车速。",
-      "ko": "길이 좁아서 차끼리 엇갈려 지나갈 때는 속도를 줄여요.",
-      "zh_HK": "條路好窄，對頭車迎面過嗰陣要收慢速度慢慢行。",
-      "fr": "Comme la route est étroite, les voitures ralentissent pour se croiser."
+      "ja": "<ruby>駅<rt>えき</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>の<ruby>道<rt>みち</rt></ruby>は<ruby>少<rt>すこ</rt></ruby>し<ruby>狭<rt>せま</rt></ruby>いですから、<ruby>気<rt>き</rt></ruby>を<ruby>付<rt>つ</rt></ruby>けてください。",
+      "en": "The road in front of the station is a bit narrow, so please be careful.",
+      "zh_TW": "車站前面的路有點窄，請小心。",
+      "zh_CN": "车站前面的路有点窄，请小心。",
+      "ko": "역 앞 길은 조금 좁으니까 조심하세요.",
+      "zh_HK": "車站前面條路有啲窄，行路小心啲呀。",
+      "fr": "La rue devant la gare est un peu étroite, faites attention s'il vous plaît."
     },
     "related": "【い形容詞】狭い (否定: 狭くない / 過去: 狭かった)",
     "romaji": "semai"
@@ -23904,13 +23904,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "proche / près"
     },
     "example": {
-      "ja": "このホテルは<ruby>最寄<rt>もよ</rt></ruby>りの<ruby>駅<rt>えき</rt></ruby>から<ruby>歩<rt>ある</rt></ruby>いて<ruby>3分<rt>さんぷん</rt></ruby>と<ruby>近<rt>ちか</rt></ruby>くて、<ruby>観光<rt>かんこう</rt></ruby>にとても<ruby>便利<rt>べんり</rt></ruby>です。",
-      "en": "This hotel is close, just a 3-minute walk from the nearest station, making sightseeing very convenient.",
-      "zh_TW": "這間飯店距離最近的車站步行只要3分鐘，觀光非常方便。",
-      "zh_CN": "这间饭店距离最近的车站步行只要3分钟，观光非常方便。",
-      "ko": "이 호텔은 가장 가까운 역에서 걸어서 3분으로 가까워 관광하기에 매우 편리해요.",
-      "zh_HK": "呢間酒店離最近嘅車站行路3分鐘就到，去邊度觀光都咁方便。",
-      "fr": "Cet hôtel est proche, à seulement 3 minutes à pied de la gare, ce qui est très pratique pour visiter."
+      "ja": "<ruby>私<rt>わたし</rt></ruby>の<ruby>家<rt>いえ</rt></ruby>は<ruby>駅<rt>えき</rt></ruby>から<ruby>近<rt>ちか</rt></ruby>いですから、とても<ruby>便利<rt>べんり</rt></ruby>です。",
+      "en": "My house is close to the station, so it is very convenient.",
+      "zh_TW": "我家離車站很近，所以非常方便。",
+      "zh_CN": "我家离车站很近，所以非常方便。",
+      "ko": "제 집은 역에서 가까워서 아주 편리해요.",
+      "zh_HK": "我屋企離車站好近，所以好方便。",
+      "fr": "Ma maison est proche de la gare, donc c'est très pratique."
     },
     "related": "【い形容詞】近い (否定: 近くない / 過去: 近かった)",
     "romaji": "chikai"
@@ -23933,13 +23933,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "loin / éloigné"
     },
     "example": {
-      "ja": "<ruby>実家<rt>じっか</rt></ruby>はここから<ruby>遠<rt>とお</rt></ruby>いので、お<ruby>正月<rt>しょうがつ</rt></ruby>と<ruby>夏休<rt>なつやす</rt></ruby>みに<ruby>新幹線<rt>しんかんせん</rt></ruby>で<ruby>帰省<rt>きせい</rt></ruby>します。",
-      "en": "My parents' home is far from here, so I return by Shinkansen during New Year's and summer holidays.",
-      "zh_TW": "老家離這裡很遠，所以我都在新年和暑假搭新幹線返鄉探親。",
-      "zh_CN": "老家离这里很远，所以我都在新年和暑假坐新干线返乡探亲。",
-      "ko": "본가는 여기서 멀어서 설날과 여름휴가 때 신칸센을 타고 고향에 가요.",
-      "zh_HK": "我屋企鄉下離呢度好遠，多數等過年同放暑假搭新幹線返去探親。",
-      "fr": "La maison de mes parents est loin d'ici, je rentre en Shinkansen au Nouvel An et en été."
+      "ja": "<ruby>学校<rt>がっこう</rt></ruby>はうちから<ruby>遠<rt>とお</rt></ruby>いですから、<ruby>毎朝<rt>まいあさ</rt></ruby>バスで<ruby>行<rt>い</rt></ruby>きます。",
+      "en": "School is far from my house, so I go by bus every morning.",
+      "zh_TW": "學校離我家很遠，所以我每天早上搭公車去。",
+      "zh_CN": "学校离我家很远，所以我每天早上坐公交车去。",
+      "ko": "학교는 집에서 멀어서 매일 아침 버스로 가요.",
+      "zh_HK": "學校離我屋企好遠，所以我每日朝早搭巴士返學。",
+      "fr": "L'école est loin de chez moi, alors j'y vais en bus chaque matin."
     },
     "related": "【い形容詞】遠い (否定: 遠くない / 過去: 遠かった)",
     "romaji": "tooi"
@@ -23962,13 +23962,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "douloureux / avoir mal"
     },
     "example": {
-      "ja": "<ruby>靴擦<rt>くつず</rt></ruby>れをしてかかとが<ruby>痛<rt>いた</rt></ruby>いので、<ruby>絆創膏<rt>ばんそうこう</rt></ruby>を<ruby>貼<rt>は</rt></ruby>りました。",
-      "en": "My heel hurts from shoe blisters, so I put on an adhesive bandage.",
-      "zh_TW": "因為磨腳後腳跟很痛，所以我貼了OK繃。",
-      "zh_CN": "因为磨脚后脚跟很痛，所以我贴了创可贴。",
-      "ko": "구두에 발뒤꿈치가 까져서 아프길래 반창고를 붙였어요.",
-      "zh_HK": "對新鞋刮腳後爭好痛，貼咗塊膠布先好啲。",
-      "fr": "Mes talons me font mal à cause des frottements de chaussures, j'ai mis un pansement."
+      "ja": "きのうたくさん<ruby>歩<rt>ある</rt></ruby>きましたから、<ruby>足<rt>あし</rt></ruby>が<ruby>痛<rt>いた</rt></ruby>いです。",
+      "en": "I walked a lot yesterday, so my legs hurt.",
+      "zh_TW": "昨天走了很多路，所以腳很痛。",
+      "zh_CN": "昨天走了很多路，所以脚很疼。",
+      "ko": "어제 많이 걸어서 다리가 아파요.",
+      "zh_HK": "尋日行咗好多路，所以隻腳好痛。",
+      "fr": "J'ai beaucoup marché hier, alors j'ai mal aux jambes."
     },
     "related": "【い形容詞】痛い (否定: 痛くない / 過去: 痛かった)",
     "romaji": "itai"
@@ -24107,13 +24107,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "effrayant / avoir peur"
     },
     "example": {
-      "ja": "<ruby>高<rt>たか</rt></ruby>い<ruby>所<rt>ところ</rt></ruby>が<ruby>苦手<rt>にがて</rt></ruby>なので、ビルのガラス<ruby>張<rt>は</rt></ruby>りの<ruby>展望台<rt>てんぼうだい</rt></ruby>は<ruby>足<rt>あし</rt></ruby>がすくんで<ruby>怖<rt>こわ</rt></ruby>いです。",
-      "en": "Since I'm afraid of heights, standing on a glass observation deck of a skyscraper terrifies me.",
-      "zh_TW": "因為我有懼高症，站在高樓玻璃展望台時雙腳發軟，覺得好可怕。",
-      "zh_CN": "因为我有恐高症，站在高楼玻璃展望台时双脚发软，觉得好可怕。",
-      "ko": "고소공포증이 있어서 빌딩의 통유리 전망대에 서면 다리가 떨리고 무서워요.",
-      "zh_HK": "我本身有畏高，上親高樓嗰啲全玻璃觀景台就腳軟好驚。",
-      "fr": "Comme j'ai le vertige, me tenir sur le pont d'observation vitré d'un gratte-ciel m'effraie."
+      "ja": "<ruby>夜<rt>よる</rt></ruby>、<ruby>暗<rt>くら</rt></ruby>い<ruby>道<rt>みち</rt></ruby>を<ruby>歩<rt>ある</rt></ruby>くのは<ruby>少<rt>すこ</rt></ruby>し<ruby>怖<rt>こわ</rt></ruby>いです。",
+      "en": "Walking on a dark road at night is a bit scary.",
+      "zh_TW": "晚上走在昏暗的路上感覺有點可怕。",
+      "zh_CN": "晚上走在昏暗的路上有点害怕。",
+      "ko": "밤에 어두운 길을 걷는 것은 조금 무서워요.",
+      "zh_HK": "夜晚行暗嘅路有啲驚。",
+      "fr": "Marcher dans une rue sombre la nuit fait un peu peur."
     },
     "related": "【い形容詞】怖い (否定: 怖くない / 過去: 怖かった)",
     "romaji": "kowai"
@@ -24252,13 +24252,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "avoir mal aux dents"
     },
     "example": {
-      "ja": "<ruby>虫歯<rt>むしば</rt></ruby>のせいで<ruby>歯<rt>は</rt></ruby>が<ruby>痛<rt>いた</rt></ruby>いので、<ruby>今日<rt>きょう</rt></ruby>の<ruby>午後<rt>ごご</rt></ruby>に<ruby>歯医者<rt>はいしゃ</rt></ruby>の<ruby>予約<rt>よやく</rt></ruby>を<ruby>入<rt>い</rt></ruby>れました。",
-      "en": "My tooth hurts because of a cavity, so I made an appointment with the dentist for this afternoon.",
-      "zh_TW": "因為蛀牙牙齒很痛，我預約了今天下午看牙醫。",
-      "zh_CN": "因为蛀牙牙齿很痛，我预约了今天下午看牙医。",
-      "ko": "충치 때문에 이가 아파서 오늘 오후에 치과 예약을 잡았습니다.",
-      "zh_HK": "因為有蛀牙搞到牙痛，我約咗今日下晝去睇牙醫。",
-      "fr": "J'ai mal aux dents à cause d'une carie, alors j'ai pris rendez-vous chez le dentiste cet après-midi."
+      "ja": "<ruby>朝<rt>あさ</rt></ruby>から<ruby>歯<rt>は</rt></ruby>が<ruby>痛<rt>いた</rt></ruby>いですから、<ruby>今日<rt>きょう</rt></ruby>、<ruby>病院<rt>びょういん</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きます。",
+      "en": "My tooth has hurt since this morning, so I will go to the hospital today.",
+      "zh_TW": "從早上起牙齒就一直痛，所以我今天要去醫院。",
+      "zh_CN": "从早上起牙就一直疼，所以我今天要去医院。",
+      "ko": "아침부터 이가 아파서 오늘 병원에 가요.",
+      "zh_HK": "由朝早開始就牙痛，所以我今日會去醫院。",
+      "fr": "J'ai mal aux dents depuis ce matin, donc je vais à l'hôpital aujourd'hui."
     },
     "related": "【医療・健康】歯が痛い (体調不良・病院受診時の症状表現)",
     "romaji": "ha ga itai"
@@ -24339,13 +24339,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "avoir le nez qui coule"
     },
     "example": {
-      "ja": "<ruby>花粉<rt>かふん</rt></ruby><ruby>症<rt>しょう</rt></ruby>の<ruby>季節<rt>きせつ</rt></ruby>で、くしゃみと<ruby>鼻水<rt>はなみず</rt></ruby>が<ruby>出<rt>で</rt></ruby>るのが<ruby>止<rt>と</rt></ruby>まりません。<br/>ティッシュが<ruby>手放<rt>てばな</rt></ruby>せませんね。",
-      "en": "It's allergy season and I can't stop sneezing and having a runny nose.<br>Can't let go of tissues.",
-      "zh_TW": "花粉症季節到了，噴嚏和鼻水流個不停。<br>衛生紙隨身不離手呢。",
-      "zh_CN": "花粉症季節到了，噴嚏和鼻水流個不停。<br>衛生紙隨身不離手呢。",
-      "ko": "꽃가루 알레르기 철이라 재채기와 콧물이 멈추지 않아요.<br>휴지를 손에서 놓을 수 없네요.",
-      "zh_HK": "花粉症季節到了，噴嚏和鼻水流個不停。<br>衛生紙隨身不離手呢。",
-      "fr": "It's allergy season and I can't stop sneezing and having a runny nose.<br>Can't let go of tissues."
+      "ja": "<ruby>風邪<rt>かぜ</rt></ruby>をひきましたから、<ruby>朝<rt>あさ</rt></ruby>から<ruby>鼻水<rt>はなみず</rt></ruby>が<ruby>出<rt>で</rt></ruby>ます。",
+      "en": "I caught a cold, so I have had a runny nose since this morning.",
+      "zh_TW": "我感冒了，所以從早上起就一直流鼻水。",
+      "zh_CN": "我感冒了，所以从早上起就一直流鼻涕。",
+      "ko": "감기에 걸려서 아침부터 콧물이 나와요.",
+      "zh_HK": "我冷親，所以由朝早開始就流鼻水。",
+      "fr": "J'ai attrapé un rhume, alors j'ai le nez qui coule depuis ce matin."
     },
     "related": "【症状】鼻の粘膜から分泌液が出ること",
     "romaji": "hanamizu ga deru"
@@ -24455,13 +24455,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "avoir des vertiges"
     },
     "example": {
-      "ja": "<ruby>急<rt>いそ</rt></ruby>に<ruby>立ち上<rt>たちあ</rt></ruby>がったらクラクラとめまいがしたので、<ruby>椅子<rt>いす</rt></ruby>に<ruby>座<rt>すわ</rt></ruby>りました。<br/><ruby>水分<rt>すいぶん</rt></ruby>を<ruby>取<rt>と</rt></ruby>りましょう。",
-      "en": "When I suddenly stood up, I felt dizzy and dizzy, so I sat on a chair.<br>Let's take fluids.",
-      "zh_TW": "突然站起身感到一陣頭暈目眩，趕緊坐回椅子上。<br>補充一下水分吧。",
-      "zh_CN": "突然站起身感到一陣頭暈目眩，趕緊坐回椅子上。<br>補充一下水分吧。",
-      "ko": "갑자기 일어났더니 어질어질 현기증이 나서 의자에 앉았어요.<br>수분을 섭취해요.",
-      "zh_HK": "突然站起身感到一陣頭暈目眩，趕緊坐回椅子上。<br>補充一下水分吧。",
-      "fr": "When I suddenly stood up, I felt dizzy and dizzy, so I sat on a chair.<br>Let's take fluids."
+      "ja": "<ruby>少<rt>すこ</rt></ruby>しめまいがしますから、いすに<ruby>座<rt>すわ</rt></ruby>って<ruby>休<rt>やす</rt></ruby>みます。",
+      "en": "I feel a little dizzy, so I will sit on a chair and rest.",
+      "zh_TW": "我有點頭暈，所以先坐到椅子上休息。",
+      "zh_CN": "我有点头晕，所以先坐在椅子上休息。",
+      "ko": "조금 어지러워서 의자에 앉아서 쉬어요.",
+      "zh_HK": "我有啲頭暈，所以坐喺張凳度唞吓。",
+      "fr": "J'ai un peu le vertige, alors je m'assieds sur une chaise pour me reposer."
     },
     "related": "【症状】目が回るような感覚",
     "romaji": "memai ga suru"
@@ -24484,13 +24484,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "avoir la diarrhée"
     },
     "example": {
-      "ja": "お<ruby>腹<rt>なか</rt></ruby>を<ruby>冷<rt>ひ</rt></ruby>やして<ruby>下痢<rt>げり</rt></ruby>をするので、<ruby>温<rt>あたた</rt></ruby>かいおかゆを<ruby>食<rt>た</rt></ruby>べます。<br/><ruby>胃腸<rt>いちょう</rt></ruby>を<ruby>休<rt>やす</rt></ruby>めましょう。",
-      "en": "My stomach got chilled and I have diarrhea, so I eat warm porridge.<br>Rest your stomach.",
-      "zh_TW": "肚子著涼拉肚子，吃點溫熱的清粥。<br>讓腸胃好好休息吧。",
-      "zh_CN": "肚子著涼拉肚子，吃點溫熱的清粥。<br>讓腸胃好好休息吧。",
-      "ko": "배를 차게 해서 설사를 하니 따뜻한 죽을 먹을게요.<br>위장을 쉬게 해요.",
-      "zh_HK": "肚子著涼拉肚子，吃點溫熱的清粥。<br>讓腸胃好好休息吧。",
-      "fr": "My stomach got chilled and I have diarrhea, so I eat warm porridge.<br>Rest your stomach."
+      "ja": "<ruby>冷<rt>つめ</rt></ruby>たいものをたくさん<ruby>飲<rt>の</rt></ruby>んで、<ruby>下痢<rt>げり</rt></ruby>をしました。",
+      "en": "I drank a lot of cold drinks and got diarrhea.",
+      "zh_TW": "喝了太多冰冷的飲料，結果拉肚子了。",
+      "zh_CN": "喝了太多凉的东西，结果拉肚子了。",
+      "ko": "차가운 것을 많이 마셔서 설사를 했어요.",
+      "zh_HK": "飲咗太多凍嘢，搞到肚瀉。",
+      "fr": "J'ai bu beaucoup de boissons froides et j'ai eu la diarrhée."
     },
     "related": "【症状】お腹を下すこと",
     "romaji": "geri o suru"
@@ -24542,13 +24542,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "se blesser"
     },
     "example": {
-      "ja": "サッカーの<ruby>試合<rt>しあい</rt></ruby>で<ruby>転<rt>ころ</rt></ruby>んで<ruby>膝<rt>ひざ</rt></ruby>にけがをしましたが、<ruby>大<rt>たい</rt></ruby>したことはありません。<br/><ruby>消毒<rt>しょうどく</rt></ruby>しましたよ。",
-      "en": "I fell in the soccer match and injured my knee, but it's nothing serious.<br>I disinfected it.",
-      "zh_TW": "踢足球比賽時摔倒膝蓋受了傷，不過沒什麼大礙。<br>已經消毒好囉。",
-      "zh_CN": "踢足球比賽時摔倒膝蓋受了傷，不過沒什麼大礙。<br>已經消毒好囉。",
-      "ko": "축구 경기에서 넘어져 무릎을 다쳤지만 큰일은 아니에요.<br>소독했네요.",
-      "zh_HK": "踢足球比賽時摔倒膝蓋受了傷，不過沒什麼大礙。<br>已經消毒好囉。",
-      "fr": "I fell in the soccer match and injured my knee, but it's nothing serious.<br>I disinfected it."
+      "ja": "<ruby>公園<rt>こうえん</rt></ruby>で<ruby>走<rt>はし</rt></ruby>っていて、<ruby>足<rt>あし</rt></ruby>にけがをしました。",
+      "en": "I injured my leg while running in the park.",
+      "zh_TW": "在公園跑步的時候，腳受傷了。",
+      "zh_CN": "在公园跑步的时候，脚受伤了。",
+      "ko": "공원에서 달리다가 다리를 다쳤어요.",
+      "zh_HK": "喺公園跑步嗰陣整親隻腳。",
+      "fr": "Je me suis blessé à la jambe en courant dans le parc."
     },
     "related": "【症状】体に傷を負うこと",
     "romaji": "kega o suru"
@@ -24571,13 +24571,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "se brûler"
     },
     "example": {
-      "ja": "<ruby>熱<rt>あつ</rt></ruby>いヤカンに<ruby>触<rt>さわ</rt></ruby>って<ruby>軽<rt>かる</rt></ruby>くやけどをするので、<ruby>冷<rt>つめ</rt></ruby>たい<ruby>水<rt>みず</rt></ruby>で<ruby>冷<rt>ひ</rt></ruby>やしました。<br/><ruby>流水<rt>りゅうすい</rt></ruby>で<ruby>冷<rt>ひ</rt></ruby>やすのが<ruby>大切<rt>たいせつ</rt></ruby>です。",
-      "en": "I touched the hot kettle and got a slight burn, so I cooled it with cold water.<br>Cooling under water is key.",
-      "zh_TW": "摸到熱水壺稍微燙到了，趕緊用冷水沖涼降溫。<br>用流動清水降溫很重要喔。",
-      "zh_CN": "摸到熱水壺稍微燙到了，趕緊用冷水沖涼降溫。<br>用流動清水降溫很重要喔。",
-      "ko": "뜨거운 주전자를 만져 살짝 데어서 찬물로 식혔어요.<br>흐르는 물에 식히는 게 중요해요.",
-      "zh_HK": "摸到熱水壺稍微燙到了，趕緊用冷水沖涼降溫。<br>用流動清水降溫很重要喔。",
-      "fr": "I touched the hot kettle and got a slight burn, so I cooled it with cold water.<br>Cooling under water is key."
+      "ja": "<ruby>熱<rt>あつ</rt></ruby>いお<ruby>茶<rt>ちゃ</rt></ruby>で、<ruby>手<rt>て</rt></ruby>にやけどをしました。",
+      "en": "I burned my hand with hot tea.",
+      "zh_TW": "被熱茶燙傷了手。",
+      "zh_CN": "被热茶烫伤了手。",
+      "ko": "뜨거운 차에 손을 데었어요.",
+      "zh_HK": "俾熱茶焫親隻手。",
+      "fr": "Je me suis brûlé la main avec du thé chaud."
     },
     "related": "【症状】熱による皮膚の損傷",
     "romaji": "yakedo o suru"
@@ -24687,13 +24687,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "qui démange"
     },
     "example": {
-      "ja": "<ruby>蚊<rt>か</rt></ruby>に<ruby>刺<rt>さ</rt></ruby>されて<ruby>腕<rt>うで</rt></ruby>が<ruby>痒<rt>かゆ</rt></ruby>いので、お<ruby>薬<rt>くすり</rt></ruby>を<ruby>塗<rt>ぬ</rt></ruby>りました。",
-      "en": "Because a mosquito bit my arm and it was itchy, I applied medicine.",
-      "zh_TW": "被蚊子咬了手臂很癢，所以塗了藥。",
-      "zh_CN": "被蚊子咬了手臂很痒，所以涂了药。",
-      "ko": "모기에 물려 팔이 가려워서 약을 발랐습니다.",
-      "zh_HK": "俾蚊咬到隻手好痕，所以搽咗藥膏。",
-      "fr": "Comme un moustique m'a piqué au bras et que ça me démangeait, j'ai appliqué une pommade."
+      "ja": "<ruby>手<rt>て</rt></ruby>がとてもかゆいですから、<ruby>薬<rt>くすり</rt></ruby>をつけます。",
+      "en": "My hand is very itchy, so I will put on some medicine.",
+      "zh_TW": "手非常癢，所以我擦了藥。",
+      "zh_CN": "手非常痒，所以我涂了点药。",
+      "ko": "손이 아주 가려워서 약을 발라요.",
+      "zh_HK": "隻手好痕，所以我搽啲藥膏。",
+      "fr": "Ma main me démange beaucoup, alors je mets de la crème."
     },
     "related": "【医療・健康】かゆい (体調不良・病院受診時の症状表現)",
     "romaji": "kayui"
@@ -24745,13 +24745,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "la grippe"
     },
     "example": {
-      "ja": "<ruby>高熱<rt>こうねつ</rt></ruby>が<ruby>出<rt>で</rt></ruby>て<ruby>病院<rt>びょういん</rt></ruby>で<ruby>検査<rt>けんさ</rt></ruby>を<ruby>受<rt>う</rt></ruby>けたら、<ruby>インフルエンザ<rt>いんふるえんざ</rt></ruby>だと<ruby>診断<rt>しんだん</rt></ruby>されました。",
-      "en": "When I got a high fever and got tested at the hospital, I was diagnosed with the flu.",
-      "zh_TW": "發高燒去醫院檢查後，被診斷出得了流感。",
-      "zh_CN": "发高烧去医院检查后，被诊断出得了流感。",
-      "ko": "고열이 나서 병원에서 검사를 받았더니 독감(인플루엔자)으로 진단받았습니다.",
-      "zh_HK": "發高燒去醫院驗，結果證實中咗流感。",
-      "fr": "Quand j'ai eu une forte fièvre et que j'ai fait un test à l'hôpital, on m'a diagnostiqué la grippe."
+      "ja": "インフルエンザになりましたから、<ruby>今週<rt>こんしゅう</rt></ruby>は<ruby>学校<rt>がっこう</rt></ruby>を<ruby>休<rt>やす</rt></ruby>みます。",
+      "en": "I got the flu, so I will be absent from school this week.",
+      "zh_TW": "我得了流感，所以這星期向學校請假。",
+      "zh_CN": "我得了流感，所以这周向学校请假。",
+      "ko": "독감에 걸려서 이번 주는 학교를 쉬어요.",
+      "zh_HK": "我中咗流感，所以今個星期請假唔返學。",
+      "fr": "J'ai attrapé la grippe, donc je n'irai pas à l'école cette semaine."
     },
     "related": "【医療・健康】インフルエンザ (体調不良・病院受診時の症状表現)",
     "romaji": "infuruenza"
@@ -24774,13 +24774,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "l'appendicite"
     },
     "example": {
-      "ja": "<ruby>右<rt>みぎ</rt></ruby>の<ruby>下腹部<rt>かふくぶ</rt></ruby>が<ruby>急<rt>きゅう</rt></ruby>に<ruby>激<rt>はげ</rt></ruby>しく<ruby>痛<rt>いた</rt></ruby>むので、<ruby>盲腸<rt>もうちょう</rt></ruby>ではないかと<ruby>心配<rt>しんぱい</rt></ruby>です。",
-      "en": "The lower right side of my abdomen suddenly hurts intensely, so I am worried it might be appendicitis.",
-      "zh_TW": "右下腹部突然劇烈疼痛，很擔心是不是盲腸炎（闌尾炎）。",
-      "zh_CN": "右下腹部突然剧烈疼痛，很担心是不是阑尾炎。",
-      "ko": "오른쪽 아랫배가 갑자기 심하게 아파서 맹장염이 아닌가 걱정됩니다.",
-      "zh_HK": "右邊下腹突然痛得好犀利，好驚係盲腸炎。",
-      "fr": "Le bas-ventre droit me fait soudain très mal, je crains que ce ne soit une appendicite."
+      "ja": "<ruby>先週<rt>せんしゅう</rt></ruby>、<ruby>盲腸<rt>もうちょう</rt></ruby>で<ruby>病院<rt>びょういん</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きました。",
+      "en": "Last week, I went to the hospital for appendicitis.",
+      "zh_TW": "上星期我因為盲腸炎去了醫院。",
+      "zh_CN": "上周我因为阑尾炎去了医院。",
+      "ko": "지난주에 맹장염 때문에 병원에 갔어요.",
+      "zh_HK": "上個星期我因為盲腸炎去咗醫院。",
+      "fr": "La semaine dernière, je suis allé à l'hôpital pour une appendicite."
     },
     "related": "【医療・健康】盲腸 (体調不良・病院受診時の症状表現)",
     "romaji": "mouchou"
@@ -24832,13 +24832,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "l'entorse / la foulure"
     },
     "example": {
-      "ja": "<ruby>階段<rt>かいだん</rt></ruby>で<ruby>足首<rt>あしくび</rt></ruby>を<ruby>ねんざ<rt>ねんざ</rt></ruby>してしまったので、<ruby>氷<rt>こおり</rt></ruby>で<ruby>冷<rt>ひ</rt></ruby>やして<ruby>湿布<rt>しっぷ</rt></ruby>を<ruby>貼<rt>は</rt></ruby>りました。",
-      "en": "I sprained my ankle on the stairs, so I iced it and applied a pain relief patch.",
-      "zh_TW": "在樓梯上扭傷了腳踝，所以敷了冰塊並貼上痠痛貼布。",
-      "zh_CN": "在楼梯上扭伤了脚踝，所以敷了冰块并贴上酸痛贴布。",
-      "ko": "계단에서 발목을 삐어서 얼음찜질을 하고 파스를 붙였습니다.",
-      "zh_HK": "喺樓梯拗柴扭親個腳眼，即刻敷冰再貼膏藥。",
-      "fr": "Je me suis foulé la cheville dans les escaliers, alors j'ai mis de la glace et un patch analgésique."
+      "ja": "<ruby>階段<rt>かいだん</rt></ruby>で<ruby>足<rt>あし</rt></ruby>をねんざしました。とても<ruby>痛<rt>いた</rt></ruby>いです。",
+      "en": "I sprained my ankle on the stairs. It hurts a lot.",
+      "zh_TW": "我在樓梯扭傷了腳，非常痛。",
+      "zh_CN": "我在楼梯上扭伤了脚，非常疼。",
+      "ko": "계단에서 발을 삐었어요. 아주 아파요.",
+      "zh_HK": "我喺樓梯拗柴，隻腳好痛。",
+      "fr": "Je me suis foulé la cheville dans les escaliers. Ça fait très mal."
     },
     "related": "【医療・健康】ねんざ (体調不良・病院受診時の症状表現)",
     "romaji": "nenza"
@@ -25180,13 +25180,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "to ask / to hear"
     },
     "example": {
-      "ja": "<ruby>彼<rt>かれ</rt></ruby>のプライベートのことは、あえて<ruby>聞<rt>き</rt></ruby>かないようにしている。",
-      "en": "I make a point of not asking about his private life.",
-      "zh_TW": "他的私事，我特意不去多問。",
-      "zh_CN": "他的私事，我特意不去多問。",
-      "ko": "그의 개인적인 일은 굳이 묻지 않으려고 해요.",
-      "zh_HK": "他的私事，我特意不去多問。",
-      "fr": "I make a point of not asking about his private life."
+      "ja": "テストのときは、<ruby>友達<rt>ともだち</rt></ruby>に<ruby>聞<rt>き</rt></ruby>かないでください。",
+      "en": "During the test, please do not ask your friends.",
+      "zh_TW": "考試的時候，請不要問朋友。",
+      "zh_CN": "考试的时候，请不要问朋友。",
+      "ko": "시험 볼 때는 친구에게 물어보지 마세요.",
+      "zh_HK": "考試嗰陣唔好問朋友呀。",
+      "fr": "Pendant l'examen, ne demandez rien à vos amis, s'il vous plaît."
     },
     "related": "【文法】1グループ (五段)",
     "romaji": "kikanai"
@@ -25238,13 +25238,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "to read"
     },
     "example": {
-      "ja": "<ruby>電子書籍<rt>でんししょせき</rt></ruby>ばかりで、<ruby>紙<rt>かみ</rt></ruby>の<ruby>本<rt>ほん</rt></ruby>はほとんど<ruby>読<rt>よ</rt></ruby>まない。",
-      "en": "I only read e-books and hardly read paper books.",
-      "zh_TW": "我只看電子書，幾乎不讀紙本書。",
-      "zh_CN": "我只看電子書，幾乎不讀紙本書。",
-      "ko": "전자책만 읽고 종이책은 거의 안 읽어요.",
-      "zh_HK": "我只看電子書，幾乎不讀紙本書。",
-      "fr": "I only read e-books and hardly read paper books."
+      "ja": "<ruby>忙<rt>いそが</rt></ruby>しいですから、<ruby>朝<rt>あさ</rt></ruby>は<ruby>新聞<rt>しんぶん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>まないで<ruby>家<rt>いえ</rt></ruby>を<ruby>出<rt>で</rt></ruby>ます。",
+      "en": "I am busy, so I leave the house without reading the newspaper in the morning.",
+      "zh_TW": "因為很忙，所以我早上不看報紙就出門了。",
+      "zh_CN": "因为很忙，所以我早上不看报纸就出门了。",
+      "ko": "바빠서 아침에는 신문을 읽지 않고 집을 나가요.",
+      "zh_HK": "因為好忙，所以我朝早唔睇報紙就出門口。",
+      "fr": "Je suis occupé, donc je sors de chez moi sans lire le journal le matin."
     },
     "related": "【文法】1グループ (五段)",
     "romaji": "yomanai"
@@ -26050,13 +26050,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "to make"
     },
     "example": {
-      "ja": "<ruby>今日<rt>きょう</rt></ruby>は<ruby>疲<rt>つか</rt></ruby>れたので、<ruby>晩<rt>ばん</rt></ruby>ご<ruby>飯<rt>はん</rt></ruby>を<ruby>作<rt>つく</rt></ruby>らないで<ruby>外食<rt>がいしょく</rt></ruby>する。",
-      "en": "I'm tired today, so I won't make dinner and will eat out.",
-      "zh_TW": "今天累了，不煮晚餐改在外面吃。",
-      "zh_CN": "今天累了，不煮晚餐改在外面吃。",
-      "ko": "오늘은 피곤해서 저녁을 안 만들고 외식해요.",
-      "zh_HK": "今天累了，不煮晚餐改在外面吃。",
-      "fr": "I'm tired today, so I won't make dinner and will eat out."
+      "ja": "<ruby>今日<rt>きょう</rt></ruby>は<ruby>疲<rt>つか</rt></ruby>れましたから、<ruby>晩<rt>ばん</rt></ruby>ご<ruby>飯<rt>はん</rt></ruby>を<ruby>作<rt>つく</rt></ruby>らないで<ruby>外<rt>そと</rt></ruby>で<ruby>食<rt>た</rt></ruby>べます。",
+      "en": "I am tired today, so I will eat out instead of making dinner.",
+      "zh_TW": "今天累了，所以不做晚餐，去外面吃。",
+      "zh_CN": "今天累了，所以不做晚饭，去外面吃。",
+      "ko": "오늘은 피곤해서 저녁밥을 만들지 않고 밖에서 먹어요.",
+      "zh_HK": "今日好攰，所以唔煮飯，出去食。",
+      "fr": "Je suis fatigué aujourd'hui, donc je ne fais pas à dîner et je vais manger dehors."
     },
     "related": "【文法】1グループ (五段)",
     "romaji": "tsukuranai"
@@ -26137,13 +26137,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "to answer"
     },
     "example": {
-      "ja": "<ruby>不審<rt>ふしん</rt></ruby>なアンケートには<ruby>答<rt>こた</rt></ruby>えない<ruby>方がいい<rt>ほうがいい</rt></ruby>。",
-      "en": "It's better not to answer suspicious surveys.",
-      "zh_TW": "可疑的問卷調查最好不要回答。",
-      "zh_CN": "可疑的問卷調查最好不要回答。",
-      "ko": "의심스러운 설문조사에는 대답하지 않는 편이 좋아요.",
-      "zh_HK": "可疑的問卷調查最好不要回答。",
-      "fr": "It's better not to answer suspicious surveys."
+      "ja": "この<ruby>質問<rt>しつもん</rt></ruby>には、まだ<ruby>答<rt>こた</rt></ruby>えないでください。",
+      "en": "Please do not answer this question yet.",
+      "zh_TW": "這個問題請先不要回答。",
+      "zh_CN": "这个问题请先不要回答。",
+      "ko": "이 질문에는 아직 대답하지 마세요.",
+      "zh_HK": "呢條問題唔好答住呀。",
+      "fr": "Veuillez ne pas encore répondre à cette question."
     },
     "related": "【文法】2グループ (一段)",
     "romaji": "kotaenai"
@@ -26485,13 +26485,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "to turn on"
     },
     "example": {
-      "ja": "<ruby>節電<rt>せつでん</rt></ruby>のために、<ruby>昼間<rt>ひるま</rt></ruby>は<ruby>電気<rt>でんき</rt></ruby>をつけない。",
-      "en": "To save electricity, I don't turn on lights in the daytime.",
-      "zh_TW": "為了省電，白天不開燈。",
-      "zh_CN": "為了省電，白天不開燈。",
-      "ko": "절전을 위해 낮에는 불을 켜지 않아요.",
-      "zh_HK": "為了省電，白天不開燈。",
-      "fr": "To save electricity, I don't turn on lights in the daytime."
+      "ja": "<ruby>今<rt>いま</rt></ruby>は<ruby>勉強<rt>べんきょう</rt></ruby>の<ruby>時間<rt>じかん</rt></ruby>ですから、テレビをつけないでください。",
+      "en": "It is study time now, so please do not turn on the TV.",
+      "zh_TW": "現在是讀書時間，請不要開電視。",
+      "zh_CN": "现在是学习时间，请不要开电视。",
+      "ko": "지금은 공부 시간이라서 텔레비전을 켜지 마세요.",
+      "zh_HK": "而家係溫書時間，唔好開電視呀。",
+      "fr": "C'est l'heure d'étudier maintenant, n'allumez pas la télévision s'il vous plaît."
     },
     "related": "【文法】2グループ (一段)",
     "romaji": "tsukenai"
@@ -26514,13 +26514,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "to turn off"
     },
     "example": {
-      "ja": "<ruby>暗<rt>くら</rt></ruby>いのが<ruby>怖<rt>こわ</rt></ruby>いので、<ruby>豆電球<rt>まめでんきゅう</rt></ruby>を<ruby>消<rt>け</rt></ruby>さないで<ruby>寝<rt>ね</rt></ruby>る。",
-      "en": "I am afraid of darkness, so I sleep without turning off the nightlight.",
-      "zh_TW": "因為害怕黑暗，所以不關夜燈睡覺。",
-      "zh_CN": "因為害怕黑暗，所以不關夜燈睡覺。",
-      "ko": "어두운 게 무서워서 미등을 끄지 않고 자요.",
-      "zh_HK": "因為害怕黑暗，所以不關夜燈睡覺。",
-      "fr": "I am afraid of darkness, so I sleep without turning off the nightlight."
+      "ja": "<ruby>暗<rt>くら</rt></ruby>いのが<ruby>怖<rt>こわ</rt></ruby>いですから、<ruby>電気<rt>でんき</rt></ruby>を<ruby>消<rt>け</rt></ruby>さないで<ruby>寝<rt>ね</rt></ruby>ます。",
+      "en": "I am afraid of the dark, so I sleep without turning off the light.",
+      "zh_TW": "因為怕黑，所以我都開著燈睡覺。",
+      "zh_CN": "因为怕黑，所以我都不关灯睡觉。",
+      "ko": "어두운 것이 무서워서 불을 끄지 않고 자요.",
+      "zh_HK": "因為我怕黑，所以我唔熄燈瞓覺。",
+      "fr": "J'ai peur du noir, alors je dors sans éteindre la lumière."
     },
     "related": "【文法】1グループ (五段)",
     "romaji": "kesanai"
@@ -26630,13 +26630,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "to take / to get"
     },
     "example": {
-      "ja": "<ruby>人<rt>ひと</rt></ruby>のものを<ruby>勝手<rt>かって</rt></ruby>に<ruby>取<rt>と</rt></ruby>らないでください。",
-      "en": "Please do not take other people's belongings without permission.",
-      "zh_TW": "請不要擅自拿別人的東西。",
-      "zh_CN": "請不要擅自拿別人的東西。",
-      "ko": "남의 물건을 마음대로 집어 가지 마세요.",
-      "zh_HK": "請不要擅自拿別人的東西。",
-      "fr": "Please do not take other people's belongings without permission."
+      "ja": "まだ<ruby>食<rt>た</rt></ruby>べますから、このお<ruby>皿<rt>さら</rt></ruby>を<ruby>取<rt>と</rt></ruby>らないでください。",
+      "en": "I am still eating, so please do not take this plate.",
+      "zh_TW": "我還在吃，請不要收走這個盤子。",
+      "zh_CN": "我还在吃，请不要拿走这个盘子。",
+      "ko": "아직 먹고 있으니까 이 접시를 가져가지 마세요.",
+      "zh_HK": "我仲食緊，唔該唔好收走呢隻碟呀。",
+      "fr": "Je n'ai pas fini de manger, ne prenez pas cette assiette s'il vous plaît."
     },
     "related": "【文法】1グループ (五段)",
     "romaji": "toranai"
@@ -26659,13 +26659,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "to help (with a task)"
     },
     "example": {
-      "ja": "<ruby>自分<rt>じぶん</rt></ruby>の<ruby>力<rt>ちから</rt></ruby>でやりたいそうなので、あえて<ruby>手伝<rt>てつだ</rt></ruby>わない。",
-      "en": "He wants to do it on his own, so I intentionally don't help.",
-      "zh_TW": "聽說他想靠自己的力量完成，所以我特意不去幫忙。",
-      "zh_CN": "聽說他想靠自己的力量完成，所以我特意不去幫忙。",
-      "ko": "혼자 힘으로 하고 싶어 해서 굳이 도와주지 않아요.",
-      "zh_HK": "聽說他想靠自己的力量完成，所以我特意不去幫忙。",
-      "fr": "He wants to do it on his own, so I intentionally don't help."
+      "ja": "<ruby>一人<rt>ひとり</rt></ruby>でやりたいですから、<ruby>手伝<rt>てつだ</rt></ruby>わないでください。",
+      "en": "I want to do it by myself, so please do not help me.",
+      "zh_TW": "我想自己一個人做，請不要幫忙。",
+      "zh_CN": "我想自己一个人做，请不要帮忙。",
+      "ko": "혼자서 하고 싶으니까 도와주지 마세요.",
+      "zh_HK": "我想自己一個人做，唔好幫手呀。",
+      "fr": "Je veux le faire tout seul, ne m'aidez pas s'il vous plaît."
     },
     "related": "【文法】1グループ (五段)",
     "romaji": "tetsudawanai"
@@ -26746,13 +26746,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "to call"
     },
     "example": {
-      "ja": "<ruby>近所迷惑<rt>きんじょめいわく</rt></ruby>になるので、<ruby>夜遅<rt>よるおそ</rt></ruby>くに<ruby>大声<rt>おおごえ</rt></ruby>で<ruby>呼<rt>よ</rt></ruby>ばないで。",
-      "en": "It bothers the neighbors, so please don't shout to call out late at night.",
-      "zh_TW": "會打擾鄰居，深夜請不要大聲呼叫。",
-      "zh_CN": "會打擾鄰居，深夜請不要大聲呼叫。",
-      "ko": "이웃에게 폐가 되니 밤늦게 큰 소리로 부르지 마세요.",
-      "zh_HK": "會打擾鄰居，深夜請不要大聲呼叫。",
-      "fr": "It bothers the neighbors, so please don't shout to call out late at night."
+      "ja": "ここは<ruby>図書館<rt>としょかん</rt></ruby>ですから、<ruby>大<rt>おお</rt></ruby>きい<ruby>声<rt>こえ</rt></ruby>で<ruby>呼<rt>よ</rt></ruby>ばないでください。",
+      "en": "This is a library, so please do not call out in a loud voice.",
+      "zh_TW": "這裡是圖書館，請不要大聲叫人。",
+      "zh_CN": "这里是图书馆，请不要大声喊人。",
+      "ko": "여기는 도서관이니까 큰 소리로 부르지 마세요.",
+      "zh_HK": "呢度係圖書館，唔好咁大聲叫人呀。",
+      "fr": "Nous sommes dans une bibliothèque, n'appelez pas à voix haute s'il vous plaît."
     },
     "related": "【文法】1グループ (五段)",
     "romaji": "yobanai"
@@ -26949,13 +26949,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "to change trains / transfer"
     },
     "example": {
-      "ja": "この<ruby>電車<rt>でんしゃ</rt></ruby>は<ruby>直通<rt>ちょくつう</rt></ruby>だから、<ruby>途中<rt>とちゅう</rt></ruby>で<ruby>乗り換<rt>のりか</rt></ruby>えないで<ruby>着<rt>つ</rt></ruby>きます。",
-      "en": "This train runs direct, so it arrives without transferring on the way.",
-      "zh_TW": "這班車是直達車，途中不用轉車就能抵達。",
-      "zh_CN": "這班車是直達車，途中不用轉車就能抵達。",
-      "ko": "이 전철은 직통이라 도중에 환승하지 않고 도착해요.",
-      "zh_HK": "這班車是直達車，途中不用轉車就能抵達。",
-      "fr": "This train runs direct, so it arrives without transferring on the way."
+      "ja": "この<ruby>電車<rt>でんしゃ</rt></ruby>に<ruby>乗<rt>の</rt></ruby>ると、<ruby>乗<rt>の</rt></ruby>り<ruby>換<rt>か</rt></ruby>えないで<ruby>東京駅<rt>とうきょうえき</rt></ruby>に<ruby>着<rt>つ</rt></ruby>きます。",
+      "en": "If you take this train, you will arrive at Tokyo Station without transferring.",
+      "zh_TW": "搭這班電車的話，不用轉車就能到東京車站。",
+      "zh_CN": "坐这趟电车的话，不用换乘就能到东京站。",
+      "ko": "이 전철을 타면 갈아타지 않고 도쿄역에 도착해요.",
+      "zh_HK": "搭呢班電車唔使轉車就去到東京站。",
+      "fr": "Si vous prenez ce train, vous arriverez à la gare de Tokyo sans changer de train."
     },
     "related": "【文法】2グループ (一段)",
     "romaji": "norikaenai"
@@ -27065,13 +27065,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "to place / to put"
     },
     "example": {
-      "ja": "<ruby>通路<rt>つうろ</rt></ruby>に<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>置<rt>お</rt></ruby>かないでください。",
-      "en": "Please do not place your baggage in the aisle.",
-      "zh_TW": "請不要把行李放在走道上。",
-      "zh_CN": "請不要把行李放在走道上。",
-      "ko": "통로에 짐을 놓지 마세요.",
-      "zh_HK": "請不要把行李放在走道上。",
-      "fr": "Please do not place your baggage in the aisle."
+      "ja": "ドアの<ruby>前<rt>まえ</rt></ruby>に<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>置<rt>お</rt></ruby>かないでください。",
+      "en": "Please do not put luggage in front of the door.",
+      "zh_TW": "請不要把行李放在門前面。",
+      "zh_CN": "请不要把行李放在门前面。",
+      "ko": "문 앞에 짐을 두지 마세요.",
+      "zh_HK": "唔好擺行李喺度門前面呀。",
+      "fr": "Veuillez ne pas poser vos bagages devant la porte."
     },
     "related": "【文法】1グループ (五段)",
     "romaji": "okanai"
@@ -27239,13 +27239,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "to live / to reside"
     },
     "example": {
-      "ja": "<ruby>都会<rt>とかい</rt></ruby>は<ruby>騒<rt>さわ</rt></ruby>がしいので、<ruby>将来<rt>しょうらい</rt></ruby>は<ruby>住<rt>す</rt></ruby>まないつもりです。",
-      "en": "Cities are noisy, so I plan not to live there in the future.",
-      "zh_TW": "大城市太吵雜，我將來不打算住在市區。",
-      "zh_CN": "大城市太吵雜，我將來不打算住在市區。",
-      "ko": "도시는 복잡하고 시끄러워서 장래에는 살지 않을 생각이에요.",
-      "zh_HK": "大城市太吵雜，我將來不打算住在市區。",
-      "fr": "Cities are noisy, so I plan not to live there in the future."
+      "ja": "この<ruby>部屋<rt>へや</rt></ruby>は<ruby>少<rt>すこ</rt></ruby>し<ruby>狭<rt>せま</rt></ruby>いですから、ここには<ruby>住<rt>す</rt></ruby>まないと<ruby>思<rt>おも</rt></ruby>います。",
+      "en": "This room is a bit small, so I think I won't live here.",
+      "zh_TW": "這間房間有點窄，我想我不會住在這裡。",
+      "zh_CN": "这间房间有点窄，我想我不会住在这里。",
+      "ko": "이 방은 조금 좁아서 여기에는 살지 않을 것 같아요.",
+      "zh_HK": "呢間房有啲細，我諗我唔會住呢度。",
+      "fr": "Cette pièce est un peu petite, donc je pense que je ne vais pas habiter ici."
     },
     "related": "【文法】1グループ (五段)",
     "romaji": "sumanai"
@@ -27268,13 +27268,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "to smoke / to inhale"
     },
     "example": {
-      "ja": "<ruby>健康<rt>けんこう</rt></ruby>のために、タバコは<ruby>一切<rt>いっさい</rt></ruby><ruby>吸<rt>す</rt></ruby>わない。",
-      "en": "For my health, I do not smoke cigarettes at all.",
-      "zh_TW": "為了健康，完全不抽菸。",
-      "zh_CN": "為了健康，完全不抽菸。",
-      "ko": "건강을 위해 담배는 전혀 피우지 않아요.",
-      "zh_HK": "為了健康，完全不抽菸。",
-      "fr": "For my health, I do not smoke cigarettes at all."
+      "ja": "ここは<ruby>病院<rt>びょういん</rt></ruby>ですから、たばこを<ruby>吸<rt>す</rt></ruby>わないでください。",
+      "en": "This is a hospital, so please do not smoke.",
+      "zh_TW": "這裡是醫院，請不要抽菸。",
+      "zh_CN": "这里是医院，请不要抽烟。",
+      "ko": "여기는 병원이니까 담배를 피우지 마세요.",
+      "zh_HK": "呢度係醫院，唔好食煙呀。",
+      "fr": "Nous sommes dans un hôpital, ne fumez pas s'il vous plaît."
     },
     "related": "【文法】1グループ (五段)",
     "romaji": "suwanai"
@@ -27413,13 +27413,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "to return (something)"
     },
     "example": {
-      "ja": "<ruby>借<rt>か</rt></ruby>りた<ruby>本<rt>ほん</rt></ruby>を<ruby>期限<rt>きげん</rt></ruby>までに<ruby>返<rt>かえ</rt></ruby>さないのはよくない。",
-      "en": "It is not good not to return borrowed books by the due date.",
-      "zh_TW": "借來的書不在期限前歸還是不好的。",
-      "zh_CN": "借來的書不在期限前歸還是不好的。",
-      "ko": "빌린 책을 기한까지 돌려주지 않는 것은 좋지 않아요.",
-      "zh_HK": "借來的書不在期限前歸還是不好的。",
-      "fr": "It is not good not to return borrowed books by the due date."
+      "ja": "<ruby>借<rt>か</rt></ruby>りた<ruby>本<rt>ほん</rt></ruby>を<ruby>返<rt>かえ</rt></ruby>さないのは、よくないです。",
+      "en": "It is not good not to return a borrowed book.",
+      "zh_TW": "借了書不還不好。",
+      "zh_CN": "借了书不还不好。",
+      "ko": "빌린 책을 돌려주지 않는 것은 좋지 않아요.",
+      "zh_HK": "借咗書唔還唔好㗎。",
+      "fr": "Ce n'est pas bien de ne pas rendre un livre emprunté."
     },
     "related": "【文法】1グループ (五段)",
     "romaji": "kaesanai"
@@ -27877,13 +27877,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "to say / to tell"
     },
     "example": {
-      "ja": "<ruby>愚痴<rt>ぐち</rt></ruby>を<ruby>言<rt>い</rt></ruby>わないで、<ruby>前向<rt>まえむ</rt></ruby>きに<ruby>頑張<rt>がんば</rt></ruby>ろう。",
-      "en": "Let's not complain and do our best positively.",
-      "zh_TW": "別發牢騷，積極努力吧。",
-      "zh_CN": "別發牢騷，積極努力吧。",
-      "ko": "불평을 말하지 말고 긍정적으로 노력하자.",
-      "zh_HK": "別發牢騷，積極努力吧。",
-      "fr": "Let's not complain and do our best positively."
+      "ja": "これはあしたのプレゼントですから、まだ<ruby>友達<rt>ともだち</rt></ruby>に<ruby>言<rt>い</rt></ruby>わないでください。",
+      "en": "This is a present for tomorrow, so please do not tell our friend yet.",
+      "zh_TW": "這是明天的禮物，請先不要告訴朋友。",
+      "zh_CN": "这是明天的礼物，请先不要告诉朋友。",
+      "ko": "이것은 내일 줄 선물이니까 아직 친구에게 말하지 마세요.",
+      "zh_HK": "呢份係聽日嘅禮物，唔好同朋友講住呀。",
+      "fr": "C'est le cadeau de demain, ne le dites pas encore à notre ami s'il vous plaît."
     },
     "related": "【文法】1グループ (五段)",
     "romaji": "iwanai"
@@ -27906,13 +27906,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "to pay attention / to be careful"
     },
     "example": {
-      "ja": "<ruby>足元<rt>あしもと</rt></ruby>に<ruby>気<rt>き</rt></ruby>を<ruby>付<rt>つ</rt></ruby>けないと、<ruby>転<rt>ころ</rt></ruby>んでしまいますよ。",
-      "en": "If you don't watch your step, you will trip and fall.",
-      "zh_TW": "不注意腳下的話，會跌倒喔。",
-      "zh_CN": "不注意腳下的話，會跌倒喔。",
-      "ko": "발밑을 조심하지 않으면 넘어져요.",
-      "zh_HK": "不注意腳下的話，會跌倒喔。",
-      "fr": "If you don't watch your step, you will trip and fall."
+      "ja": "<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>って<ruby>道<rt>みち</rt></ruby>が<ruby>暗<rt>くら</rt></ruby>いですから、<ruby>気<rt>き</rt></ruby>を<ruby>付<rt>つ</rt></ruby>けないと<ruby>危<rt>あぶ</rt></ruby>ないです。",
+      "en": "It is raining and the road is dark, so it is dangerous if you are not careful.",
+      "zh_TW": "下雨了而且路很暗，不小心會很危險。",
+      "zh_CN": "下雨了而且路很暗，不小心会很危险。",
+      "ko": "비가 오고 길이 어두워서 조심하지 않으면 위험해요.",
+      "zh_HK": "落雨條路又暗，唔小心會好危險。",
+      "fr": "Il pleut et la route est sombre, donc c'est dangereux si on ne fait pas attention."
     },
     "related": "【文法】2グループ (一段)",
     "romaji": "ki o tsukenai"
@@ -28022,13 +28022,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "to bring (something)"
     },
     "example": {
-      "ja": "<ruby>今日<rt>きょう</rt></ruby>は<ruby>教科書<rt>きょうかしょ</rt></ruby>を<ruby>持<rt>も</rt></ruby>ってこないで、タブレットだけ<ruby>持参<rt>じさん</rt></ruby>した。",
-      "en": "Today I didn't bring textbooks, only brought my tablet.",
-      "zh_TW": "今天沒帶教科書來，只帶了平板。",
-      "zh_CN": "今天沒帶教科書來，只帶了平板。",
-      "ko": "오늘은 교과서를 가져오지 않고 태블릿만 지참했어요.",
-      "zh_HK": "今天沒帶教科書來，只帶了平板。",
-      "fr": "Today I didn't bring textbooks, only brought my tablet."
+      "ja": "あしたはテストですから、<ruby>辞書<rt>じしょ</rt></ruby>を<ruby>持<rt>も</rt></ruby>ってこないでください。",
+      "en": "There is a test tomorrow, so please do not bring a dictionary.",
+      "zh_TW": "明天有考試，請不要帶字典來。",
+      "zh_CN": "明天有考试，请不要带词典来。",
+      "ko": "내일은 시험이니까 사전을 가져오지 마세요.",
+      "zh_HK": "聽日有測驗，唔好帶字典返嚟呀。",
+      "fr": "Demain c'est l'examen, n'apportez pas de dictionnaire s'il vous plaît."
     },
     "related": "【文法】3グループ (カ変複合)",
     "romaji": "mottekonai"
@@ -28138,13 +28138,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "can return / go home"
     },
     "example": {
-      "ja": "<ruby>仕事<rt>しごと</rt></ruby>が<ruby>片付<rt>かたづ</rt></ruby>いたので、<ruby>定時<rt>ていじ</rt></ruby>に<ruby>帰<rt>かえ</rt></ruby>れる。",
-      "en": "My work is finished, so I can go home on time.",
-      "zh_TW": "工作處理完了，可以準時回家。",
-      "zh_CN": "工作處理完了，可以準時回家。",
-      "ko": "일이 마무리되어서 정시에 퇴근할 수 있어요.",
-      "zh_HK": "工作處理完了，可以準時回家。",
-      "fr": "My work is finished, so I can go home on time."
+      "ja": "<ruby>今日<rt>きょう</rt></ruby>は<ruby>仕事<rt>しごと</rt></ruby>が<ruby>早<rt>はや</rt></ruby>く<ruby>終<rt>お</rt></ruby>わりますから、<ruby>六時<rt>ろくじ</rt></ruby>に<ruby>帰<rt>かえ</rt></ruby>れると<ruby>思<rt>おも</rt></ruby>います。",
+      "en": "Work finishes early today, so I think I can go home at 6 o'clock.",
+      "zh_TW": "今天工作會早點結束，我想六點就能回家。",
+      "zh_CN": "今天工作会早点结束，我想六点就能回家。",
+      "ko": "오늘은 일이 일찍 끝나서 여섯 시에 집에 갈 수 있을 것 같아요.",
+      "zh_HK": "今日早啲收工，我諗六點就可以返屋企。",
+      "fr": "Le travail finit tôt aujourd'hui, donc je pense que je pourrai rentrer à six heures."
     },
     "related": "【文法】可能動詞 (1グループ派生)",
     "romaji": "kaereru"
@@ -28196,13 +28196,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "can ask / hear"
     },
     "example": {
-      "ja": "<ruby>先生<rt>せんせい</rt></ruby>が<ruby>職員室<rt>しょくいんしつ</rt></ruby>にいるので、<ruby>直接<rt>ちょくせつ</rt></ruby><ruby>質問<rt>しつもん</rt></ruby>が<ruby>聞<rt>き</rt></ruby>ける。",
-      "en": "The teacher is in the staff room, so I can ask questions directly.",
-      "zh_TW": "老師在辦公室，所以可以直接詢問問題。",
-      "zh_CN": "老師在辦公室，所以可以直接詢問問題。",
-      "ko": "선생님이 교무실에 계셔서 직접 질문을 여쭤볼 수 있어요.",
-      "zh_HK": "老師在辦公室，所以可以直接詢問問題。",
-      "fr": "The teacher is in the staff room, so I can ask questions directly."
+      "ja": "<ruby>今<rt>いま</rt></ruby>、<ruby>先生<rt>せんせい</rt></ruby>が<ruby>教室<rt>きょうしつ</rt></ruby>にいますから、わからないことを<ruby>聞<rt>き</rt></ruby>けると<ruby>思<rt>おも</rt></ruby>います。",
+      "en": "The teacher is in the classroom now, so I think you can ask about what you don't understand.",
+      "zh_TW": "現在老師在教室裡，我想可以去問不懂的地方。",
+      "zh_CN": "现在老师在教室里，我想可以去问不懂的地方。",
+      "ko": "지금 선생님이 교실에 계셔서 모르는 것을 물어볼 수 있을 것 같아요.",
+      "zh_HK": "而家老師喺課室入面，我諗可以問唔明嘅嘢。",
+      "fr": "Le professeur est dans la salle de classe maintenant, donc je pense qu'on peut lui poser des questions."
     },
     "related": "【文法】可能動詞 (1グループ派生)",
     "romaji": "kikeru"
@@ -28341,13 +28341,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "can buy"
     },
     "example": {
-      "ja": "ネットで<ruby>限定<rt>げんてい</rt></ruby>のチケットが<ruby>買<rt>か</rt></ruby>える。",
-      "en": "You can buy limited tickets online.",
-      "zh_TW": "可以在網上買到限定門票。",
-      "zh_CN": "可以在网上买到限定门票。",
-      "ko": "인터넷에서 한정 티켓을 살 수 있다.",
-      "zh_HK": "可以喺網上買到限定門票。",
-      "fr": "On peut acheter des billets limités sur Internet."
+      "ja": "この<ruby>店<rt>みせ</rt></ruby>では、いろいろな<ruby>国<rt>くに</rt></ruby>の<ruby>食<rt>た</rt></ruby>べ<ruby>物<rt>もの</rt></ruby>が<ruby>買<rt>か</rt></ruby>えるから<ruby>便利<rt>べんり</rt></ruby>です。",
+      "en": "You can buy foods from many different countries at this store, so it is convenient.",
+      "zh_TW": "在這家店可以買到各國的食物，非常方便。",
+      "zh_CN": "在这家店可以买到各国的食物，非常方便。",
+      "ko": "이 가게에서는 여러 나라 음식을 살 수 있어서 편리해요.",
+      "zh_HK": "呢間舖頭可以買到唔同國家嘅嘢食，好方便。",
+      "fr": "Dans ce magasin, on peut acheter de la nourriture de différents pays, c'est pratique."
     },
     "related": "【文法】可能動詞 (1グループ派生)",
     "romaji": "kaeru"
@@ -28399,13 +28399,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "can work"
     },
     "example": {
-      "ja": "ビザが<ruby>更新<rt>こうしん</rt></ruby>できたので、<ruby>日本<rt>にほん</rt></ruby>でまだ<ruby>働<rt>はたら</rt></ruby>ける。",
-      "en": "My visa was renewed, so I can still work in Japan.",
-      "zh_TW": "簽證續簽成功了，還可以繼續在日本工作。",
-      "zh_CN": "簽證續簽成功了，還可以繼續在日本工作。",
-      "ko": "비자가 갱신되어서 일본에서 계속 일할 수 있어요.",
-      "zh_HK": "簽證續簽成功了，還可以繼續在日本工作。",
-      "fr": "My visa was renewed, so I can still work in Japan."
+      "ja": "<ruby>元気<rt>げんき</rt></ruby>になりましたから、あしたからまた<ruby>働<rt>はたら</rt></ruby>けると<ruby>思<rt>おも</rt></ruby>います。",
+      "en": "I have recovered, so I think I can work again from tomorrow.",
+      "zh_TW": "我恢復元氣了，我想從明天起又能繼續工作。",
+      "zh_CN": "我恢复精神了，我想从明天起又能继续工作了。",
+      "ko": "건강해져서 내일부터 다시 일할 수 있을 것 같아요.",
+      "zh_HK": "我好返晒喇，我諗聽日可以再返工。",
+      "fr": "Je vais mieux maintenant, donc je pense pouvoir travailler à nouveau dès demain."
     },
     "related": "【文法】可能動詞 (1グループ派生)",
     "romaji": "hatarakeru"
@@ -28428,13 +28428,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "can be surprised"
     },
     "example": {
-      "ja": "<ruby>大人<rt>おとな</rt></ruby>になっても<ruby>純粋<rt>じゅんすい</rt></ruby>に<ruby>驚<rt>おどろ</rt></ruby>ける<ruby>心<rt>こころ</rt></ruby>を<ruby>持<rt>も</rt></ruby>っていたい。",
-      "en": "Even as an adult, I want to keep a heart that can be purely surprised.",
-      "zh_TW": "即使長大成人，也希望保有純真驚喜的心。",
-      "zh_CN": "即使長大成人，也希望保有純真驚喜的心。",
-      "ko": "어른이 되어서도 순수하게 놀랄 수 있는 마음을 간직하고 싶어요.",
-      "zh_HK": "即使長大成人，也希望保有純真驚喜的心。",
-      "fr": "Even as an adult, I want to keep a heart that can be purely surprised."
+      "ja": "<ruby>毎日<rt>まいにち</rt></ruby>、<ruby>新<rt>あたら</rt></ruby>しいことに<ruby>驚<rt>おどろ</rt></ruby>けるのは、とても<ruby>楽<rt>たの</rt></ruby>しいです。",
+      "en": "Being able to be surprised by new things every day is very fun.",
+      "zh_TW": "每天都能對新鮮事物感到驚奇，真是非常開心。",
+      "zh_CN": "每天都能对新事物感到惊喜，真是非常开心。",
+      "ko": "매일 새로운 것에 놀랄 수 있는 것은 아주 즐거워요.",
+      "zh_HK": "每日都可以對新事物覺得驚喜，好開心。",
+      "fr": "Pouvoir s'étonner de nouvelles choses chaque jour, c'est très agréable."
     },
     "related": "【文法】可能動詞 (1グループ派生)",
     "romaji": "odorokeru"
@@ -28457,13 +28457,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "can ride / get on"
     },
     "example": {
-      "ja": "<ruby>練習<rt>れんしゅう</rt></ruby>のおかげで、<ruby>自転車<rt>じてんしゃ</rt></ruby>に<ruby>乗<rt>の</rt></ruby>れるようになった。",
-      "en": "Thanks to practice, I became able to ride a bicycle.",
-      "zh_TW": "多虧了練習，變得會騎腳踏車了。",
-      "zh_CN": "多虧了練習，變得會騎腳踏車了。",
-      "ko": "연습 덕분에 자전거를 탈 수 있게 되었어요.",
-      "zh_HK": "多虧了練習，變得會騎腳踏車了。",
-      "fr": "Thanks to practice, I became able to ride a bicycle."
+      "ja": "<ruby>今<rt>いま</rt></ruby>、<ruby>駅<rt>えき</rt></ruby>へ<ruby>行<rt>い</rt></ruby>くと、<ruby>八時<rt>はちじ</rt></ruby>の<ruby>電車<rt>でんしゃ</rt></ruby>に<ruby>乗<rt>の</rt></ruby>れると<ruby>思<rt>おも</rt></ruby>います。",
+      "en": "If we go to the station now, I think we can catch the 8 o'clock train.",
+      "zh_TW": "現在去車站的話，我想搭得上八點的電車。",
+      "zh_CN": "现在去车站的话，我想赶得上八点的电车。",
+      "ko": "지금 역에 가면 여덟 시 전철을 탈 수 있을 것 같아요.",
+      "zh_HK": "而家去車站嘅話，我諗搭到八點班電車。",
+      "fr": "Si nous allons à la gare maintenant, je pense que nous pourrons prendre le train de huit heures."
     },
     "related": "【文法】可能動詞 (1グループ派生)",
     "romaji": "noreru"
@@ -28602,13 +28602,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "can sleep"
     },
     "example": {
-      "ja": "<ruby>枕<rt>まくら</rt></ruby>を<ruby>変<rt>か</rt></ruby>えたら、ぐっすり<ruby>寝<rt>ね</rt></ruby>られるようになった。",
-      "en": "After changing pillows, I can now sleep soundly.",
-      "zh_TW": "換了枕頭之後，能熟睡了。",
-      "zh_CN": "換了枕頭之後，能熟睡了。",
-      "ko": "베개를 바꾸었더니 푹 잘 수 있게 되었어요.",
-      "zh_HK": "換了枕頭之後，能熟睡了。",
-      "fr": "After changing pillows, I can now sleep soundly."
+      "ja": "この<ruby>部屋<rt>へや</rt></ruby>はとても<ruby>静<rt>しず</rt></ruby>かですから、よく<ruby>寝<rt>ね</rt></ruby>られると<ruby>思<rt>おも</rt></ruby>います。",
+      "en": "This room is very quiet, so I think I can sleep well.",
+      "zh_TW": "這間房間非常安靜，我想可以睡得很好。",
+      "zh_CN": "这间房间非常安静，我想可以睡得很好。",
+      "ko": "이 방은 아주 조용해서 푹 잘 수 있을 것 같아요.",
+      "zh_HK": "呢間房好靜，我諗可以瞓得好好。",
+      "fr": "Cette chambre est très calme, donc je pense pouvoir bien dormir."
     },
     "related": "【文法】可能動詞 (2グループ派生)",
     "romaji": "nerareru"
@@ -28979,13 +28979,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "can run"
     },
     "example": {
-      "ja": "<ruby>体力<rt>たいりょく</rt></ruby>がついて、５キロも<ruby>休<rt>やす</rt></ruby>まずに<ruby>走<rt>はし</rt></ruby>れる。",
-      "en": "My stamina increased, and I can run 5 kilometers without resting.",
-      "zh_TW": "體力變好了，不休息也能跑完五公里。",
-      "zh_CN": "體力變好了，不休息也能跑完五公里。",
-      "ko": "체력이 붙어서 5킬로미터도 쉬지 않고 달릴 수 있어요.",
-      "zh_HK": "體力變好了，不休息也能跑完五公里。",
-      "fr": "My stamina increased, and I can run 5 kilometers without resting."
+      "ja": "この<ruby>靴<rt>くつ</rt></ruby>はとても<ruby>軽<rt>かる</rt></ruby>いですから、<ruby>速<rt>はや</rt></ruby>く<ruby>走<rt>はし</rt></ruby>れると<ruby>思<rt>おも</rt></ruby>います。",
+      "en": "These shoes are very light, so I think I can run fast.",
+      "zh_TW": "這雙鞋非常輕，我想可以跑得很快。",
+      "zh_CN": "这双鞋非常轻，我想可以跑得很快。",
+      "ko": "이 신발은 아주 가벼워서 빨리 달릴 수 있을 것 같아요.",
+      "zh_HK": "呢對鞋好輕，我諗可以跑得好快。",
+      "fr": "Ces chaussures sont très légères, donc je pense pouvoir courir vite."
     },
     "related": "【文法】可能動詞 (1グループ走るの可能形)",
     "romaji": "hashireru"
@@ -29037,13 +29037,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "can wash"
     },
     "example": {
-      "ja": "このスーツは<ruby>自宅<rt>じたく</rt></ruby>の<ruby>洗濯機<rt>せんたくき</rt></ruby>で<ruby>洗<rt>あら</rt></ruby>える。",
-      "en": "This suit can be washed in a home washing machine.",
-      "zh_TW": "這套西裝可以用家裡的洗衣機洗。",
-      "zh_CN": "这套西装可以用家里的洗衣机洗。",
-      "ko": "이 양복은 집 세탁기로 세탁할 수 있다.",
-      "zh_HK": "呢套西裝可以用屋企部洗衣機洗。",
-      "fr": "Ce costume peut être lavé dans la machine à laver de la maison."
+      "ja": "このシャツはうちで<ruby>洗<rt>あら</rt></ruby>えるから、とても<ruby>便利<rt>べんり</rt></ruby>です。",
+      "en": "This shirt can be washed at home, so it is very convenient.",
+      "zh_TW": "這件襯衫可以在家洗，非常方便。",
+      "zh_CN": "这件衬衫可以在家里洗，非常方便。",
+      "ko": "이 셔츠는 집에서 빨 수 있어서 아주 편리해요.",
+      "zh_HK": "呢件恤衫可以喺屋企洗，好方便。",
+      "fr": "Cette chemise peut se laver à la maison, c'est très pratique."
     },
     "related": "【文法】可能動詞 (1グループ洗うの可能形)",
     "romaji": "araeru"
@@ -29124,13 +29124,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "can make"
     },
     "example": {
-      "ja": "<ruby>母<rt>はは</rt></ruby>に<ruby>教<rt>おそ</rt></ruby>わって、おいしいカレーが<ruby>作<rt>つく</rt></ruby>れるようになった。",
-      "en": "Taught by my mother, I became able to make delicious curry.",
-      "zh_TW": "跟媽媽學過之後，變得能做出美味的咖哩了。",
-      "zh_CN": "跟媽媽學過之後，變得能做出美味的咖哩了。",
-      "ko": "어머니께 배워서 맛있는 카레를 만들 수 있게 되었어요.",
-      "zh_HK": "跟媽媽學過之後，變得能做出美味的咖哩了。",
-      "fr": "Taught by my mother, I became able to make delicious curry."
+      "ja": "<ruby>妹<rt>いもうと</rt></ruby>は<ruby>料理<rt>りょうり</rt></ruby>が<ruby>上手<rt>じょうず</rt></ruby>ですから、おいしいケーキが<ruby>作<rt>つく</rt></ruby>れると<ruby>思<rt>おも</rt></ruby>います。",
+      "en": "My younger sister is good at cooking, so I think she can make a delicious cake.",
+      "zh_TW": "我妹妹很會做菜，我想她能做出好吃的蛋糕。",
+      "zh_CN": "我妹妹很会做饭，我想她能做出好吃的蛋糕。",
+      "ko": "여동생은 요리를 잘해서 맛있는 케이크를 만들 수 있을 것 같아요.",
+      "zh_HK": "我細妹好識煮嘢食，我諗佢整到好好味嘅蛋糕。",
+      "fr": "Ma petite sœur cuisine bien, donc je pense qu'elle peut faire un délicieux gâteau."
     },
     "related": "【文法】可能動詞 (1グループ作るの可能形)",
     "romaji": "tsukureru"
@@ -29153,13 +29153,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "can cut / is sharp"
     },
     "example": {
-      "ja": "この<ruby>包丁<rt>ほうちょう</rt></ruby>はよく<ruby>切<rt>き</rt></ruby>れるので、<ruby>料理<rt>りょうり</rt></ruby>が<ruby>楽<rt>たの</rt></ruby>しい。",
-      "en": "This kitchen knife cuts very well, so cooking is fun.",
-      "zh_TW": "這把菜刀切得很俐落，做菜真開心。",
-      "zh_CN": "這把菜刀切得很俐落，做菜真開心。",
-      "ko": "이 식칼은 잘 들어서 요리가 즐거워요.",
-      "zh_HK": "這把菜刀切得很俐落，做菜真開心。",
-      "fr": "This kitchen knife cuts very well, so cooking is fun."
+      "ja": "このナイフはよく<ruby>切<rt>き</rt></ruby>れるから、<ruby>気<rt>き</rt></ruby>を<ruby>付<rt>つ</rt></ruby>けてください。",
+      "en": "This knife is very sharp, so please be careful.",
+      "zh_TW": "這把刀很鋒利，請小心使用。",
+      "zh_CN": "这把刀很锋利，请小心使用。",
+      "ko": "이 칼은 잘 드니까 조심하세요.",
+      "zh_HK": "呢把刀好利，用嘅時候小心啲呀。",
+      "fr": "Ce couteau coupe très bien, faites attention s'il vous plaît."
     },
     "related": "【文法】可能動詞 (1グループ切るの可能形)",
     "romaji": "kireru"
@@ -29269,13 +29269,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "can be known / find out"
     },
     "example": {
-      "ja": "インターネットのおかげで、<ruby>最新<rt>さいしん</rt></ruby>の<ruby>情報<rt>じょうほう</rt></ruby>がすぐに<ruby>知<rt>し</rt></ruby>れる。",
-      "en": "Thanks to the internet, the latest information can be known right away.",
-      "zh_TW": "多虧了網路，能立刻得知最新的資訊。",
-      "zh_CN": "多虧了網路，能立刻得知最新的資訊。",
-      "ko": "인터넷 덕분에 최신 정보를 바로 알 수 있어요.",
-      "zh_HK": "多虧了網路，能立刻得知最新的資訊。",
-      "fr": "Thanks to the internet, the latest information can be known right away."
+      "ja": "インターネットで、いろいろな<ruby>国<rt>くに</rt></ruby>のニュースがすぐ<ruby>知<rt>し</rt></ruby>れるから<ruby>便利<rt>べんり</rt></ruby>です。",
+      "en": "It is convenient because you can quickly find out news from many countries on the internet.",
+      "zh_TW": "透過網路可以馬上得知各國的新聞，非常方便。",
+      "zh_CN": "通过互联网可以马上了解到各国的新闻，非常方便。",
+      "ko": "인터넷으로 여러 나라 뉴스를 바로 알 수 있어서 편리해요.",
+      "zh_HK": "上網即刻可以知到唔同國家嘅新聞，好方便。",
+      "fr": "C'est pratique car on peut vite connaître les nouvelles de différents pays sur Internet."
     },
     "related": "【文法】可能動詞 (1グループ知るの可能形)",
     "romaji": "shireru"
@@ -29298,13 +29298,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "can go out / attend"
     },
     "example": {
-      "ja": "<ruby>体調<rt>たいちょう</rt></ruby>が<ruby>良<rt>よ</rt></ruby>くなったので、<ruby>明日<rt>あした</rt></ruby>の<ruby>試合<rt>しあい</rt></ruby>に<ruby>出<rt>で</rt></ruby>られる。",
-      "en": "My physical condition improved, so I can participate in tomorrow's match.",
-      "zh_TW": "身體恢復了，所以能參加明天的比賽。",
-      "zh_CN": "身體恢復了，所以能參加明天的比賽。",
-      "ko": "몸 상태가 좋아져서 내일 시합에 나갈 수 있어요.",
-      "zh_HK": "身體恢復了，所以能參加明天的比賽。",
-      "fr": "My physical condition improved, so I can participate in tomorrow's match."
+      "ja": "<ruby>元気<rt>げんき</rt></ruby>になりましたから、あしたのパーティーに<ruby>出<rt>で</rt></ruby>られると<ruby>思<rt>おも</rt></ruby>います。",
+      "en": "I have recovered, so I think I can attend tomorrow's party.",
+      "zh_TW": "我恢復元氣了，我想明天可以去參加派對。",
+      "zh_CN": "我恢复精神了，我想明天可以去参加派对。",
+      "ko": "건강해져서 내일 파티에 참석할 수 있을 것 같아요.",
+      "zh_HK": "我好返晒喇，我諗聽日可以去派對。",
+      "fr": "Je vais mieux, donc je pense pouvoir aller à la fête demain."
     },
     "related": "【文法】可能動詞 (2グループ出るの可能形)",
     "romaji": "derareru"
@@ -29327,13 +29327,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "can wear (top)"
     },
     "example": {
-      "ja": "<ruby>痩<rt>や</rt></ruby>せたので、お<ruby>気<rt>き</rt></ruby>に<ruby>入<rt>い</rt></ruby>りのドレスがまた<ruby>着<rt>き</rt></ruby>られる。",
-      "en": "I lost weight, so I can wear my favorite dress again.",
-      "zh_TW": "瘦下來了，又穿得下心愛的洋裝了。",
-      "zh_CN": "瘦下來了，又穿得下心愛的洋裝了。",
-      "ko": "살이 빠져서 마음에 드는 드레스를 다시 입을 수 있어요.",
-      "zh_HK": "瘦下來了，又穿得下心愛的洋裝了。",
-      "fr": "I lost weight, so I can wear my favorite dress again."
+      "ja": "この<ruby>上着<rt>うわぎ</rt></ruby>は<ruby>春<rt>はる</rt></ruby>にも<ruby>秋<rt>あき</rt></ruby>にも<ruby>着<rt>き</rt></ruby>られるから、<ruby>便利<rt>べんり</rt></ruby>です。",
+      "en": "This jacket can be worn in both spring and autumn, so it is convenient.",
+      "zh_TW": "這件外套春天和秋天都能穿，很方便。",
+      "zh_CN": "这件外套春天和秋天都能穿，很方便。",
+      "ko": "이 겉옷은 봄에도 가을에도 입을 수 있어서 편리해요.",
+      "zh_HK": "呢件外套春天同秋天都著得，好方便。",
+      "fr": "On peut porter cette veste au printemps comme en automne, c'est pratique."
     },
     "related": "【文法】可能動詞 (2グループ着るの可能形)",
     "romaji": "kirareru"
@@ -29385,13 +29385,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "can close"
     },
     "example": {
-      "ja": "カーテンを<ruby>閉<rt>し</rt></ruby>められるので、<ruby>日差<rt>ひざ</rt></ruby>しが<ruby>強<rt>つよ</rt></ruby>くても<ruby>平気<rt>へいき</rt></ruby>です。",
-      "en": "I can close the curtain, so even if the sunlight is strong it's fine.",
-      "zh_TW": "可以拉上窗簾，所以就算陽光強烈也沒關係。",
-      "zh_CN": "可以拉上窗簾，所以就算陽光強烈也沒關係。",
-      "ko": "커튼을 닫을 수 있어서 햇빛이 강해도 괜찮아요.",
-      "zh_HK": "可以拉上窗簾，所以就算陽光強烈也沒關係。",
-      "fr": "I can close the curtain, so even if the sunlight is strong it's fine."
+      "ja": "この<ruby>窓<rt>まど</rt></ruby>はボタンで<ruby>閉<rt>し</rt></ruby>められるから、とても<ruby>便利<rt>べんり</rt></ruby>です。",
+      "en": "This window can be closed with a button, so it is very convenient.",
+      "zh_TW": "這扇窗戶按按鈕就能關上，非常方便。",
+      "zh_CN": "这扇窗户按按钮就能关上，非常方便。",
+      "ko": "이 창문은 버튼으로 닫을 수 있어서 아주 편리해요.",
+      "zh_HK": "呢隻窗撳掣就閂到，好方便。",
+      "fr": "Cette fenêtre peut se fermer avec un bouton, c'est très pratique."
     },
     "related": "【文法】可能動詞 (2グループ閉めるの可能形)",
     "romaji": "shimerareru"
@@ -29646,13 +29646,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "pouvoir allumer"
     },
     "example": {
-      "en": "Because I changed the remote batteries, I can turn on the air conditioner.",
-      "fr": "Comme j'ai changé les piles de la télécommande, je peux allumer la climatisation.",
-      "ja": "リモコンの<ruby>電池<rt>でんち</rt></ruby>を<ruby>換<rt>か</rt></ruby>えたので、エアコンをつけられる。",
-      "ko": "리모컨 배터리를 갈아서 에어컨을 켤 수 있다.",
-      "zh_CN": "换了遥控器的电池，所以能开空调了。",
-      "zh_HK": "換咗遙控嘅電，所以開到冷氣喇。",
-      "zh_TW": "換了遙控器的電池，所以能開空調了。"
+      "ja": "このスイッチで、<ruby>部屋<rt>へや</rt></ruby>の<ruby>電気<rt>でんき</rt></ruby>をつけられるから<ruby>便利<rt>べんり</rt></ruby>です。",
+      "en": "You can turn on the room light with this switch, so it is convenient.",
+      "zh_TW": "用這個開關就能開房間的燈，很方便。",
+      "zh_CN": "用这个开关就能开房间的灯，很方便。",
+      "ko": "이 스위치로 방 불을 켤 수 있어서 편리해요.",
+      "zh_HK": "用呢個掣就開到間房嘅燈，好方便。",
+      "fr": "On peut allumer la lumière de la pièce avec cet interrupteur, c'est pratique."
     },
     "related": "【文法】可能動詞 (2グループ派生)",
     "romaji": "tsukerareru"
@@ -29849,13 +29849,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "pouvoir secourir / sauver"
     },
     "example": {
-      "ja": "<ruby>救助隊<rt>きゅうじょたい</rt></ruby>のおかげで、<ruby>早<rt>はや</rt></ruby>く<ruby>助<rt>たす</rt></ruby>けられる。",
-      "en": "Thanks to the rescue team, they can be rescued quickly.",
-      "zh_TW": "多虧了救援隊，能夠迅速獲救。",
-      "zh_CN": "多亏了救援队，能够迅速获救。",
-      "ko": "구조대 덕분에 빨리 구조될 수 있습니다.",
-      "zh_HK": "多得救援隊，可以好快獲救。",
-      "fr": "Grâce aux sauveteurs, ils peuvent être secourus rapidement."
+      "ja": "<ruby>日本語<rt>にほんご</rt></ruby>がわかりますから、<ruby>困<rt>こま</rt></ruby>っている<ruby>人<rt>ひと</rt></ruby>を<ruby>助<rt>たす</rt></ruby>けられると<ruby>思<rt>おも</rt></ruby>います。",
+      "en": "I understand Japanese, so I think I can help people in trouble.",
+      "zh_TW": "我懂日語，我想可以幫助有困難的人。",
+      "zh_CN": "我懂日语，我想可以帮助有困难的人。",
+      "ko": "일본어를 알기 때문에 곤란한 사람을 도울 수 있을 것 같아요.",
+      "zh_HK": "我識日文，我諗可以幫到有需要嘅人。",
+      "fr": "Je comprends le japonais, donc je pense pouvoir aider les personnes en difficulté."
     },
     "related": "【文法】可能動詞 (2グループ派生)",
     "romaji": "tasukerareru"
@@ -29994,13 +29994,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "pouvoir entrer"
     },
     "example": {
-      "en": "If you take off your shoes, you can enter this Japanese-style room.",
-      "fr": "En enlevant vos chaussures, vous pouvez entrer dans cette pièce japonaise.",
-      "ja": "<ruby>靴<rt>くつ</rt></ruby>を<ruby>脱<rt>ぬ</rt></ruby>げば、こちらの<ruby>和室<rt>わしつ</rt></ruby>に<ruby>入<rt>はい</rt></ruby>れる。",
-      "ko": "신발을 벗으면 이 다다미방에 들어갈 수 있다.",
-      "zh_CN": "脱了鞋就能进这间日式房间。",
-      "zh_HK": "除咗鞋嘅話，就可以入呢間和室。",
-      "zh_TW": "脫了鞋就能進這間日式房間。"
+      "ja": "この<ruby>公園<rt>こうえん</rt></ruby>は、<ruby>朝<rt>あさ</rt></ruby><ruby>七時<rt>しちじ</rt></ruby>から<ruby>入<rt>はい</rt></ruby>れると<ruby>思<rt>おも</rt></ruby>います。",
+      "en": "I think you can enter this park from 7 o'clock in the morning.",
+      "zh_TW": "這座公園我想從早上七點就可以進去。",
+      "zh_CN": "这座公园我想从早上七点就可以进去。",
+      "ko": "이 공원은 아침 일곱 시부터 들어갈 수 있을 것 같아요.",
+      "zh_HK": "呢個公園我諗朝早七點就可以入去。",
+      "fr": "Je pense qu'on peut entrer dans ce parc dès sept heures du matin."
     },
     "related": "【文法】可能動詞 (1グループ「入る」の可能形：入れる[はいれる])",
     "romaji": "haireru"
@@ -30052,13 +30052,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "pouvoir tomber (pluie/neige)"
     },
     "example": {
-      "ja": "<ruby>気温<rt>きおん</rt></ruby>がここまで<ruby>下<rt>さ</rt></ruby>がれば、<ruby>今夜<rt>こんや</rt></ruby>は<ruby>雪<rt>ゆき</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>れるかもしれません。",
-      "en": "If the temperature drops this low, snow might fall tonight.",
-      "zh_TW": "氣溫降到這麼低的話，今晚說不定會下雪。",
-      "zh_CN": "气温降到这么低的话，今晚说不定会下雪。",
-      "ko": "기온이 이렇게까지 내려가면 오늘 밤엔 눈이 내릴 수도 있겠어요.",
-      "zh_HK": "氣溫跌到咁低，今晚可能真係會落雪。",
-      "fr": "Si la température descend aussi bas, il se pourrait qu'il neige ce soir."
+      "ja": "<ruby>今日<rt>きょう</rt></ruby>はとても<ruby>寒<rt>さむ</rt></ruby>いですから、<ruby>今晩<rt>こんばん</rt></ruby>は<ruby>雪<rt>ゆき</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>るかもしれません。",
+      "en": "It is very cold today, so it might snow tonight.",
+      "zh_TW": "今天非常冷，今晚可能會下雪。",
+      "zh_CN": "今天非常冷，今晚可能会下雪。",
+      "ko": "오늘은 아주 추워서 오늘 밤에 눈이 올지도 몰라요.",
+      "zh_HK": "今日好凍，今晚可能會落雪。",
+      "fr": "Il fait très froid aujourd'hui, donc il va peut-être neiger ce soir."
     },
     "related": "【文法】可能動詞 (1グループ派生)",
     "romaji": "fureru"
@@ -30139,13 +30139,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "pouvoir mettre dedans / insérer"
     },
     "example": {
-      "en": "In this backpack, you can easily fit a laptop too.",
-      "fr": "Dans ce sac à dos, on peut ranger facilement un ordinateur portable.",
-      "ja": "このリュックには、ノートパソコンもゆったり<ruby>入<rt>い</rt></ruby>れられる。",
-      "ko": "이 배낭에는 노트북도 넉넉히 넣을 수 있다.",
-      "zh_CN": "这个背包里连笔记本电脑也能轻松装下。",
-      "zh_HK": "呢個背囊好大，連部手提電腦都擺得落。",
-      "zh_TW": "這個背包裡連筆記型電腦也能輕鬆裝下。"
+      "ja": "この<ruby>大<rt>おお</rt></ruby>きいかばんには、<ruby>本<rt>ほん</rt></ruby>がたくさん<ruby>入<rt>い</rt></ruby>れられるから<ruby>便利<rt>べんり</rt></ruby>です。",
+      "en": "You can put many books into this big bag, so it is convenient.",
+      "zh_TW": "這個大包包可以放很多書，很方便。",
+      "zh_CN": "这个大包可以放很多书，很方便。",
+      "ko": "이 큰 가방에는 책을 많이 넣을 수 있어서 편리해요.",
+      "zh_HK": "呢個大袋可以放好多書，好方便。",
+      "fr": "On peut mettre beaucoup de livres dans ce grand sac, c'est pratique."
     },
     "related": "【文法】可能動詞 (2グループ「入れる[いれる]」の可能形)",
     "romaji": "irerareru"
@@ -30168,13 +30168,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "pouvoir sortir / soumettre"
     },
     "example": {
-      "en": "Because homework finished early, I can submit the report before the deadline.",
-      "fr": "Comme mes devoirs sont finis tôt, je peux rendre le rapport avant la date limite.",
-      "ja": "<ruby>宿題<rt>しゅくだい</rt></ruby>が<ruby>早<rt>はや</rt></ruby>く<ruby>終<rt>お</rt></ruby>わったので、<ruby>期限<rt>きげん</rt></ruby><ruby>前<rt>まえ</rt></ruby>にレポートを<ruby>出<rt>だ</rt></ruby>せる。",
-      "ko": "숙제가 일찍 끝나서 마감 전에 보고서를 제출할 수 있다.",
-      "zh_CN": "因为作业早早做完了，可以在截止日期前交报告。",
-      "zh_HK": "因為功課好快做完，可以在截止日期前交report報告。",
-      "zh_TW": "因為作業早早做完了，可以在截止日期前交報告。"
+      "ja": "<ruby>宿題<rt>しゅくだい</rt></ruby>が<ruby>終<rt>お</rt></ruby>わりましたから、あした<ruby>先生<rt>せんせい</rt></ruby>に<ruby>出<rt>だ</rt></ruby>せると<ruby>思<rt>おも</rt></ruby>います。",
+      "en": "I finished my homework, so I think I can submit it to the teacher tomorrow.",
+      "zh_TW": "作業寫完了，我想明天可以交給老師。",
+      "zh_CN": "作业写完了，我想明天可以交给老师。",
+      "ko": "숙제가 끝나서 내일 선생님께 낼 수 있을 것 같아요.",
+      "zh_HK": "功課做完喇，我諗聽日可以交俾老師。",
+      "fr": "J'ai fini mes devoirs, donc je pense pouvoir les rendre au professeur demain."
     },
     "related": "【文法】可能動詞 (1グループ派生)",
     "romaji": "daseru"
@@ -30342,13 +30342,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "pouvoir s'asseoir"
     },
     "example": {
-      "ja": "<ruby>始発<rt>しはつ</rt></ruby><ruby>電車<rt>でんしゃ</rt></ruby>に<ruby>乗<rt>の</rt></ruby>れば、ゆっくり<ruby>座<rt>すわ</rt></ruby>れる。",
-      "en": "If you take the first train, you can take a seat comfortably.",
-      "zh_TW": "如果坐首班車的話，就能舒舒服服地坐著。",
-      "zh_CN": "如果坐首班车的话，就能舒舒服服地坐着。",
-      "ko": "첫차를 타면 편안하게 앉을 수 있습니다.",
-      "zh_HK": "搭頭班車嘅話，就可以舒舒服服咁坐。",
-      "fr": "Si vous prenez le premier train, vous pouvez vous asseoir confortablement."
+      "ja": "<ruby>早<rt>はや</rt></ruby>い<ruby>電車<rt>でんしゃ</rt></ruby>に<ruby>乗<rt>の</rt></ruby>ると、いつも<ruby>座<rt>すわ</rt></ruby>れるからいいです。",
+      "en": "It is nice because I can always get a seat if I take an early train.",
+      "zh_TW": "搭早一點的電車總是有位子坐，真好。",
+      "zh_CN": "坐早一点的电车总是有座位，真好。",
+      "ko": "이른 전철을 타면 항상 앉을 수 있어서 좋아요.",
+      "zh_HK": "搭早啲嘅電車次次都有位坐，真係好。",
+      "fr": "C'est bien car en prenant un train tôt, je peux toujours m'asseoir."
     },
     "related": "【文法】可能動詞 (1グループ派生)",
     "romaji": "suwareru"
@@ -30400,13 +30400,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "pouvoir habiter / vivre"
     },
     "example": {
-      "en": "This neighborhood is safe, and you can live here with great peace of mind.",
-      "fr": "Ce quartier est sûr et on peut y habiter en toute tranquillité.",
-      "ja": "この<ruby>街<rt>まち</rt></ruby>は<ruby>治安<rt>ちあん</rt></ruby>がよく、とても<ruby>安心<rt>あんしん</rt></ruby>して<ruby>住<rt>す</rt></ruby>める。",
-      "ko": "이 동네는 치안이 좋아서 매우 안심하고 살 수 있다.",
-      "zh_CN": "这个小镇治安良好，能非常安心地居住。",
-      "zh_HK": "呢區治安好，可以好安心咁住。",
-      "zh_TW": "這個小鎮治安良好，能非常安心地居住。"
+      "ja": "この<ruby>新<rt>あたら</rt></ruby>しいアパートには、<ruby>来月<rt>らいげつ</rt></ruby>から<ruby>住<rt>す</rt></ruby>めると<ruby>思<rt>おも</rt></ruby>います。",
+      "en": "I think I can live in this new apartment starting next month.",
+      "zh_TW": "我想從下個月起就能住進這間新公寓。",
+      "zh_CN": "我想从下个月起就能住进这间新公寓。",
+      "ko": "이 새 아파트에는 다음 달부터 살 수 있을 것 같아요.",
+      "zh_HK": "我諗下個月開始就可以住入呢間新公寓。",
+      "fr": "Je pense pouvoir habiter dans ce nouvel appartement à partir du mois prochain."
     },
     "related": "【文法】可能動詞 (1グループ派生)",
     "romaji": "sumeru"
@@ -30458,13 +30458,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "pouvoir mémoriser / retenir"
     },
     "example": {
-      "en": "Thanks to the flashcards, I can memorize new words quickly.",
-      "fr": "Grâce aux cartes mémoire, on peut mémoriser rapidement de nouveaux mots.",
-      "ja": "フラッシュカードのおかげで、<ruby>新<rt>あたら</rt></ruby>しい<ruby>単語<rt>たんご</rt></ruby>がすぐ<ruby>覚<rt>おぼ</rt></ruby>えられる。",
-      "ko": "단어 카드 덕분에 새로운 단어를 금방 외울 수 있다.",
-      "zh_CN": "多亏字卡，能很快记住新单词。",
-      "zh_HK": "多得flashcard，好快就記到新單字。",
-      "zh_TW": "多虧字卡，能很快記住新單詞。"
+      "ja": "<ruby>毎日<rt>まいにち</rt></ruby><ruby>少<rt>すこ</rt></ruby>しずつ<ruby>勉強<rt>べんきょう</rt></ruby>すると、<ruby>漢字<rt>かんじ</rt></ruby>がよく<ruby>覚<rt>おぼ</rt></ruby>えられると<ruby>思<rt>おも</rt></ruby>います。",
+      "en": "If you study a little bit every day, I think you can remember kanji well.",
+      "zh_TW": "每天一點一點地學習的話，我想就能好好記住漢字。",
+      "zh_CN": "每天一点一点地学习的话，我想就能好好记住汉字。",
+      "ko": "매일 조금씩 공부하면 한자를 잘 외울 수 있을 것 같아요.",
+      "zh_HK": "每日溫少少嘅話，我諗可以記熟啲漢字。",
+      "fr": "Si on étudie un peu chaque jour, je pense qu'on peut bien mémoriser les kanji."
     },
     "related": "【文法】可能動詞 (2グループ派生)",
     "romaji": "oboerareru"
@@ -30545,13 +30545,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "pouvoir payer"
     },
     "example": {
-      "en": "Here, you can pay not only with a credit card but also with smartphone payment.",
-      "fr": "Ici, on peut payer non seulement par carte de crédit, mais aussi par paiement mobile.",
-      "ja": "ここならクレジットカードだけでなく、スマホ<ruby>決済<rt>けっさい</rt></ruby>でも<ruby>払<rt>はら</rt></ruby>える。",
-      "ko": "여기서는 신용카드뿐만 아니라 스마트폰 결제로도 결제할 수 있다.",
-      "zh_CN": "在这里不仅能用信用卡，还能用移动支付付款。",
-      "zh_HK": "喺呢度除咗可以用信用卡，仲可以用手機支付俾錢。",
-      "zh_TW": "在這裡不僅能用信用卡，還能用行動支付付款。"
+      "ja": "このレストランでは、カードで<ruby>払<rt>はら</rt></ruby>えるから<ruby>便利<rt>べんり</rt></ruby>です。",
+      "en": "You can pay by card at this restaurant, so it is convenient.",
+      "zh_TW": "這家餐廳可以刷卡付款，很方便。",
+      "zh_CN": "这家餐厅可以刷卡付款，很方便。",
+      "ko": "이 레스토랑에서는 카드로 결제할 수 있어서 편리해요.",
+      "zh_HK": "呢間餐廳可以碌卡俾錢，好方便。",
+      "fr": "On peut payer par carte dans ce restaurant, c'est pratique."
     },
     "related": "【文法】可能動詞 (1グループ派生)",
     "romaji": "haraeru"
@@ -30603,13 +30603,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "pouvoir démissionner / arrêter"
     },
     "example": {
-      "en": "If you have strong willpower, you can stop eating too many sweets too.",
-      "fr": "Avec une forte volonté, on peut aussi arrêter de manger trop de sucreries.",
-      "ja": "<ruby>強<rt>つよ</rt></ruby>い<ruby>意志<rt>いし</rt></ruby>があれば、<ruby>甘<rt>あま</rt></ruby>いものの<ruby>食<rt>た</rt></ruby>べすぎも<ruby>辞<rt>や</rt></ruby>められる。",
-      "ko": "강한 의지만 있다면 단것을 과식하는 것도 그만둘 수 있다.",
-      "zh_CN": "只要有坚强的意志，连吃太多甜食的习惯也能戒掉。",
-      "zh_HK": "只要有堅定嘅意志，食太甜嘅習慣都可以戒得到。",
-      "zh_TW": "只要有堅強的意志，連吃太多甜食的習慣也能戒掉。"
+      "ja": "<ruby>今月<rt>こんげつ</rt></ruby>で、この<ruby>仕事<rt>しごと</rt></ruby>を<ruby>辞<rt>や</rt></ruby>められると<ruby>思<rt>おも</rt></ruby>います。",
+      "en": "I think I can quit this job at the end of this month.",
+      "zh_TW": "我想這個月結束後就能辭掉這份工作。",
+      "zh_CN": "我想这个月结束后就能辞掉这份工作。",
+      "ko": "이번 달로 이 일을 그만둘 수 있을 것 같아요.",
+      "zh_HK": "我諗今個月完咗就可以辭咗呢份工。",
+      "fr": "Je pense pouvoir quitter ce travail à la fin de ce mois."
     },
     "related": "【文法】可能動詞 (2グループ派生)",
     "romaji": "yamerareru"
@@ -30777,13 +30777,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "pouvoir laver le linge"
     },
     "example": {
-      "en": "This sweater can be washed even in a home washing machine.",
-      "fr": "Ce pull peut être lavé même dans la machine à laver familiale.",
-      "ja": "このセーターは<ruby>自宅<rt>じたく</rt></ruby>の<ruby>洗濯機<rt>せんたくき</rt></ruby>でも<ruby>洗濯<rt>せんたく</rt></ruby>できる。",
-      "ko": "이 스웨터는 집 세탁기로도 세탁할 수 있다.",
-      "zh_CN": "这件毛衣在家里的洗衣机里也能清洗。",
-      "zh_HK": "呢件毛衣用屋企部洗衣機都洗得。",
-      "zh_TW": "這件毛衣在家裡的洗衣機裡也能清洗。"
+      "ja": "このシャツは<ruby>家<rt>いえ</rt></ruby>で<ruby>洗濯<rt>せんたく</rt></ruby>できる。",
+      "en": "You can wash this shirt at home.",
+      "zh_TW": "這件襯衫可以在家洗。",
+      "zh_CN": "这件衬衫可以在家洗。",
+      "ko": "이 셔츠는 집에서 세탁할 수 있어요.",
+      "zh_HK": "呢件恤衫可以喺屋企洗。",
+      "fr": "On peut laver cette chemise à la maison."
     },
     "related": "【文法】可能動詞 (3グループ「する」→「できる」)",
     "romaji": "sentakudekiru"
@@ -30835,13 +30835,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "pouvoir chanter"
     },
     "example": {
-      "en": "Because I memorized the lyrics, I can sing Japanese anime songs.",
-      "fr": "Comme j'ai appris les paroles, je peux chanter des chansons d'anime en japonais.",
-      "ja": "<ruby>歌詞<rt>かし</rt></ruby>を<ruby>覚<rt>おぼ</rt></ruby>えたので、<ruby>日本語<rt>にほんご</rt></ruby>のアニメソングが<ruby>歌<rt>うた</rt></ruby>える。",
-      "ko": "가사를 외웠기 때문에 일본 애니메이션 노래를 부를 수 있다.",
-      "zh_CN": "因为记住了歌词，能唱日语动漫歌曲了。",
-      "zh_HK": "背熟咗歌詞，所以唱到日文動漫歌喇。",
-      "zh_TW": "因為記住了歌詞，能唱日語動漫歌曲了。"
+      "ja": "<ruby>私<rt>わたし</rt></ruby>は<ruby>日本語<rt>にほんご</rt></ruby>の<ruby>歌<rt>うた</rt></ruby>が<ruby>歌<rt>うた</rt></ruby>える。",
+      "en": "I can sing Japanese songs.",
+      "zh_TW": "我會唱日文歌。",
+      "zh_CN": "我会唱日语歌。",
+      "ko": "저는 일본어 노래를 부를 수 있어요.",
+      "zh_HK": "我識唱日文歌。",
+      "fr": "Je sais chanter des chansons japonaises."
     },
     "related": "【文法】可能動詞 (1グループ派生)",
     "romaji": "utaeru"
@@ -30922,13 +30922,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "pouvoir changer / modifier"
     },
     "example": {
-      "en": "Online, you can easily change the hotel reservation dates.",
-      "fr": "En ligne, on peut facilement modifier les dates de réservation d'hôtel.",
-      "ja": "ネットからなら、ホテルの<ruby>予約<rt>よやく</rt></ruby><ruby>日程<rt>にってい</rt></ruby>を<ruby>簡単<rt>かんたん</rt></ruby>に<ruby>変<rt>か</rt></ruby>えられる。",
-      "ko": "온라인에서는 호텔 예약 일정을 쉽게 변경할 수 있다.",
-      "zh_CN": "在网上可以轻松更改饭店的预约日期。",
-      "zh_HK": "喺網上可以好容易改到酒店嘅訂房日子。",
-      "zh_TW": "在網上可以輕鬆更改飯店的預約日期。"
+      "ja": "<ruby>駅<rt>えき</rt></ruby>で<ruby>切符<rt>きっぷ</rt></ruby>の<ruby>時間<rt>じかん</rt></ruby>を<ruby>変<rt>か</rt></ruby>えられる。",
+      "en": "You can change the ticket time at the station.",
+      "zh_TW": "在車站可以更改車票的時間。",
+      "zh_CN": "在车站可以更改车票的时间。",
+      "ko": "역에서 표 시간을 바꿀 수 있어요.",
+      "zh_HK": "喺車站可以改車飛嘅時間。",
+      "fr": "On peut changer l'horaire du billet à la gare."
     },
     "related": "【文法】可能動詞 (2グループ派生)",
     "romaji": "kaerareru"
@@ -31009,13 +31009,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "pouvoir obtenir / décrocher"
     },
     "example": {
-      "en": "If you study hard, you will surely be able to obtain the JLPT qualification.",
-      "fr": "En étudiant sérieusement, on peut certainement obtenir le diplôme du JLPT.",
-      "ja": "しっかり<ruby>勉強<rt>べんきょう</rt></ruby>すれば、JLPTの<ruby>資格<rt>しかく</rt></ruby>がきっと<ruby>取<rt>と</rt></ruby>れる。",
-      "ko": "열심히 공부하면 JLPT 자격을 분명히 취득할 수 있다.",
-      "zh_CN": "好好学习的话，一定能考取JLPT资格证书。",
-      "zh_HK": "畀心機溫書嘅話，一定考到JLPT證書。",
-      "zh_TW": "好好學習的話，一定能考取JLPT資格證書。"
+      "ja": "<ruby>来週<rt>らいしゅう</rt></ruby>の<ruby>月曜日<rt>げつようび</rt></ruby>に<ruby>休<rt>やす</rt></ruby>みが<ruby>取<rt>と</rt></ruby>れる。",
+      "en": "I can take a day off next Monday.",
+      "zh_TW": "下週一可以請假。",
+      "zh_CN": "下周一可以休假。",
+      "ko": "다음 주 월요일에 쉴 수 있어요.",
+      "zh_HK": "下個禮拜一可以放假。",
+      "fr": "Je peux prendre un jour de congé lundi prochain."
     },
     "related": "【文法】可能動詞 (1グループ派生)",
     "romaji": "toreru"
@@ -31067,13 +31067,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "pouvoir faire attention"
     },
     "example": {
-      "en": "If you know in advance, you can watch your step.",
-      "fr": "Si on le sait à l'avance, on peut faire attention où l'on met les pieds.",
-      "ja": "あらかじめ<ruby>知<rt>し</rt></ruby>っていれば、<ruby>足元<rt>あしもと</rt></ruby>に<ruby>気<rt>き</rt></ruby>を<ruby>付<rt>つ</rt></ruby>けられる。",
-      "ko": "미리 알고 있다면 발밑을 조심할 수 있다.",
-      "zh_CN": "如果事先知道的话，就能注意脚下了。",
-      "zh_HK": "如果一早知嘅話，就可以留意腳下安全。",
-      "zh_TW": "如果事先知道的話，就能注意腳下了。"
+      "ja": "<ruby>明<rt>あか</rt></ruby>るい<ruby>道<rt>みち</rt></ruby>だから、<ruby>車<rt>くるま</rt></ruby>によく<ruby>気<rt>き</rt></ruby>を<ruby>付<rt>つ</rt></ruby>けられる。",
+      "en": "Because it's a bright road, you can watch out well for cars.",
+      "zh_TW": "因為這條路很亮，所以可以好好注意來車。",
+      "zh_CN": "因为这条路很亮，所以可以好好注意车辆。",
+      "ko": "밝은 길이라서 차를 잘 조심할 수 있어요.",
+      "zh_HK": "因為條路好光，所以可以好好小心啲車。",
+      "fr": "Comme la rue est bien éclairée, on peut bien faire attention aux voitures."
     },
     "related": "【文法】可能動詞 (2グループ派生)",
     "romaji": "ki o tsukerareru"
@@ -31183,13 +31183,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "pouvoir apporter"
     },
     "example": {
-      "en": "You can bring your favorite notebook to tomorrow's lesson.",
-      "fr": "Vous pouvez apporter votre carnet préféré au cours de demain.",
-      "ja": "<ruby>明日<rt>あした</rt></ruby>のレッスンに、お<ruby>気<rt>き</rt></ruby>に<ruby>入<rt>い</rt></ruby>りのノートを<ruby>持<rt>も</rt></ruby>って<ruby>来<rt>こ</rt></ruby>られる。",
-      "ko": "내일 수업에 마음에 드는 공책을 가져올 수 있다.",
-      "zh_CN": "可以把喜欢的笔记本带到明天的课堂来。",
-      "zh_HK": "聽日上堂可以帶自己鍾意本notebook嚟。",
-      "zh_TW": "可以把喜歡的筆記本帶到明天的課堂來。"
+      "ja": "<ruby>明日<rt>あした</rt></ruby>のクラスに、<ruby>好<rt>す</rt></ruby>きな<ruby>本<rt>ほん</rt></ruby>を<ruby>持<rt>も</rt></ruby>って<ruby>来<rt>こ</rt></ruby>られる。",
+      "en": "You can bring your favorite book to tomorrow's class.",
+      "zh_TW": "明天的課可以帶自己喜歡的書來。",
+      "zh_CN": "明天的课可以带自己喜欢的书来。",
+      "ko": "내일 수업에 좋아하는 책을 가져올 수 있어요.",
+      "zh_HK": "聽日上堂可以帶自己鍾意嘅書返嚟。",
+      "fr": "Tu peux apporter un livre que tu aimes au cours de demain."
     },
     "related": "【文法】可能動詞 (3グループ「来る」の可能形：来[こ]られる)",
     "romaji": "mottekorareru"
@@ -31444,13 +31444,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "a bu"
     },
     "example": {
-      "ja": "<ruby>運動<rt>うんどう</rt></ruby>のあとで、<ruby>冷<rt>つめ</rt></ruby>たいお<ruby>茶<rt>ちゃ</rt></ruby>をぐっと<ruby>飲<rt>の</rt></ruby>んだ。",
-      "en": "After exercising, I drank cold green tea in a big gulp.",
-      "zh_TW": "運動之後，大口喝了冰涼的綠茶。",
-      "zh_CN": "运动之后，大口喝了冰凉的绿茶。",
-      "ko": "운동 후에 시원한 차를 벌컥벌컥 마셨어요.",
-      "zh_HK": "做完運動之後，大啖大啖飲咗杯凍茶。",
-      "fr": "Après le sport, j'ai bu du thé frais d'un trait."
+      "ja": "<ruby>散歩<rt>さんぽ</rt></ruby>のあとで、<ruby>冷<rt>つめ</rt></ruby>たいお<ruby>茶<rt>ちゃ</rt></ruby>を<ruby>飲<rt>の</rt></ruby>んだ。",
+      "en": "After a walk, I drank cold tea.",
+      "zh_TW": "散步之後，我喝了冰茶。",
+      "zh_CN": "散步之后，我喝了冰茶。",
+      "ko": "산책한 후에 시원한 차를 마셨어요.",
+      "zh_HK": "散完步之後，我飲咗杯凍茶。",
+      "fr": "Après la promenade, j'ai bu du thé froid."
     },
     "related": "【文法】1グループ (五段・撥音便)",
     "romaji": "nonda"
@@ -31676,13 +31676,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "a acheté"
     },
     "example": {
-      "ja": "デパートのセールで、お<ruby>気<rt>き</rt></ruby>に<ruby>入<rt>い</rt></ruby>りのコートを<ruby>買<rt>か</rt></ruby>った。",
-      "en": "At the department store sale, I bought my favorite coat.",
-      "zh_TW": "在百貨公司的特賣會上，買下了中意的大衣。",
-      "zh_CN": "在百货公司的特卖会上，买下了中意的大衣。",
-      "ko": "백화점 세일에서 마음에 드는 코트를 샀어요.",
-      "zh_HK": "喺百貨公司大減價買咗件心水大褸。",
-      "fr": "Pendant les soldes au grand magasin, j'ai acheté mon manteau préféré."
+      "ja": "<ruby>昨日<rt>きのう</rt></ruby>、デパートで<ruby>新<rt>あたら</rt></ruby>しいコートを<ruby>買<rt>か</rt></ruby>った。",
+      "en": "Yesterday, I bought a new coat at the department store.",
+      "zh_TW": "昨天我在百貨公司買了一件新大衣。",
+      "zh_CN": "昨天我在百货商店买了一件新大衣。",
+      "ko": "어제 백화점에서 새 코트를 샀어요.",
+      "zh_HK": "尋日喺百貨公司買咗件新褸。",
+      "fr": "Hier, j'ai acheté un nouveau manteau au grand magasin."
     },
     "related": "【文法】1グループ (五段・促音便)",
     "romaji": "katta"
@@ -31763,13 +31763,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "s'est terminé / a fini"
     },
     "example": {
-      "ja": "<ruby>長<rt>なが</rt></ruby>い<ruby>会議<rt>かいぎ</rt></ruby>がようやく<ruby>終<rt>お</rt></ruby>わった。",
-      "en": "The long meeting finally ended.",
-      "zh_TW": "漫長的會議終於結束了。",
-      "zh_CN": "漫长的会议终于结束了。",
-      "ko": "길었던 회의가 마침내 끝났다.",
-      "zh_HK": "漫長嘅會議終於完咗。",
-      "fr": "La longue réunion s'est enfin terminée."
+      "ja": "<ruby>今日<rt>きょう</rt></ruby>の<ruby>仕事<rt>しごと</rt></ruby>が5<ruby>時<rt>じ</rt></ruby>に<ruby>終<rt>お</rt></ruby>わった。",
+      "en": "Today's work finished at five o'clock.",
+      "zh_TW": "今天的工作在五點結束了。",
+      "zh_CN": "今天的工作在五点结束了。",
+      "ko": "오늘 일이 다섯 시에 끝났어요.",
+      "zh_HK": "今日嘅工作五點就做完咗。",
+      "fr": "Le travail d'aujourd'hui s'est terminé à cinq heures."
     },
     "related": "【文法】1グループ (五段・促音便)",
     "romaji": "owatta"
@@ -31792,13 +31792,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "a travaillé"
     },
     "example": {
-      "ja": "<ruby>学生<rt>がくせい</rt></ruby>の<ruby>頃<rt>ころ</rt></ruby>、カフェでアルバイトとして<ruby>働<rt>はたら</rt></ruby>いた。",
-      "en": "When I was a student, I worked part-time at a cafe.",
-      "zh_TW": "學生時代在咖啡館做過兼職工作。",
-      "zh_CN": "学生时代在咖啡馆做过兼职工作。",
-      "ko": "학생 시절 카페에서 아르바이트로 일했다.",
-      "zh_HK": "讀書嗰陣喺cafe做過兼職返工。",
-      "fr": "Quand j'étais étudiant, j'ai travaillé à temps partiel dans un café."
+      "ja": "<ruby>去年<rt>きょねん</rt></ruby>、<ruby>駅<rt>えき</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くのカフェで<ruby>働<rt>はたら</rt></ruby>いた。",
+      "en": "Last year, I worked at a cafe near the station.",
+      "zh_TW": "去年我在車站附近的咖啡廳工作過。",
+      "zh_CN": "去年我在车站附近的咖啡馆工作过。",
+      "ko": "작년에 역 근처 카페에서 일했어요.",
+      "zh_HK": "舊年我喺車站附近嘅咖啡店做過嘢。",
+      "fr": "L'année dernière, j'ai travaillé dans un café près de la gare."
     },
     "related": "【文法】1グループ (五段・イ音便)",
     "romaji": "hataraita"
@@ -32169,13 +32169,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "a couru"
     },
     "example": {
-      "ja": "<ruby>遅刻<rt>ちこく</rt></ruby>しそうだったので、<ruby>駅<rt>えき</rt></ruby>まで<ruby>全力<rt>ぜんりょく</rt></ruby>で<ruby>走<rt>はし</rt></ruby>った。",
-      "en": "Because I seemed likely to be late, I ran to the station with all my might.",
-      "zh_TW": "因為快要遲到了，全力跑向了車站。",
-      "zh_CN": "因为快要迟到了，全力跑向了车站。",
-      "ko": "지각할 것 같아서 역까지 전력으로 달렸다.",
-      "zh_HK": "就嚟遲到，所以博命跑去車站。",
-      "fr": "Comme je risquais d'être en retard, j'ai couru de toutes mes forces jusqu'à la gare."
+      "ja": "<ruby>今朝<rt>けさ</rt></ruby>、<ruby>公園<rt>こうえん</rt></ruby>で30<ruby>分<rt>ぷん</rt></ruby><ruby>走<rt>はし</rt></ruby>った。",
+      "en": "This morning, I ran in the park for 30 minutes.",
+      "zh_TW": "今天早上我在公園跑了三十分鐘。",
+      "zh_CN": "今天早上我在公园跑了三十分钟。",
+      "ko": "오늘 아침에 공원에서 30분 동안 달렸어요.",
+      "zh_HK": "今朝我喺公園跑咗三十分鐘步。",
+      "fr": "Ce matin, j'ai couru trente minutes dans le parc."
     },
     "related": "【文法】1グループ (五段・促音便)",
     "romaji": "hashitta"
@@ -32227,13 +32227,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "a lavé"
     },
     "example": {
-      "ja": "<ruby>帰宅<rt>きたく</rt></ruby>してすぐに、<ruby>石鹸<rt>せっけん</rt></ruby>で<ruby>手<rt>て</rt></ruby>をキレイに<ruby>洗<rt>あら</rt></ruby>った。",
-      "en": "Right after coming home, I washed my hands cleanly with soap.",
-      "zh_TW": "一回到家就馬上用肥皂把手洗得乾乾淨淨。",
-      "zh_CN": "一回到家就马上用肥皂把手洗得干干净净。",
-      "ko": "귀가하자마자 비누로 손을 깨끗이 씻었다.",
-      "zh_HK": "一返到屋企即刻用番梘洗乾淨隻手。",
-      "fr": "Dès que je suis rentré chez moi, je me suis bien lavé les mains avec du savon."
+      "ja": "<ruby>家<rt>いえ</rt></ruby>に<ruby>帰<rt>かえ</rt></ruby>ってから、<ruby>手<rt>て</rt></ruby>をきれいに<ruby>洗<rt>あら</rt></ruby>った。",
+      "en": "After getting home, I washed my hands cleanly.",
+      "zh_TW": "回家之後，我把手洗得乾乾淨淨。",
+      "zh_CN": "回家之后，我把手洗得干干净净。",
+      "ko": "집에 돌아와서 손을 깨끗이 씻었어요.",
+      "zh_HK": "返到屋企之後，我將對手洗到乾乾淨淨。",
+      "fr": "Après être rentré à la maison, je me suis bien lavé les mains."
     },
     "related": "【文法】1グループ (五段・促音便)",
     "romaji": "aratta"
@@ -32430,13 +32430,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "a coupé"
     },
     "example": {
-      "ja": "<ruby>料理<rt>りょうり</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>に、<ruby>包丁<rt>ほうちょう</rt></ruby>でトマトを<ruby>薄<rt>うす</rt></ruby>く<ruby>切<rt>き</rt></ruby>った。",
-      "en": "Before cooking, I sliced the tomatoes thinly with a kitchen knife.",
-      "zh_TW": "做菜前用菜刀把番茄切成了薄片。",
-      "zh_CN": "做菜前用菜刀把番茄切成了薄片。",
-      "ko": "요리하기 전에 칼로 토마토를 얇게 썰었다.",
-      "zh_HK": "煮飯之前用菜刀將番茄切薄片。",
-      "fr": "Avant de cuisiner, j'ai tranché finement les tomates avec un couteau."
+      "ja": "ナイフでりんごを<ruby>小<rt>ちい</rt></ruby>さく<ruby>切<rt>き</rt></ruby>った。",
+      "en": "I cut the apple into small pieces with a knife.",
+      "zh_TW": "我用刀子把蘋果切小塊。",
+      "zh_CN": "我用刀把苹果切成了小块。",
+      "ko": "칼로 사과를 작게 잘랐어요.",
+      "zh_HK": "我用刀仔將個蘋果切到細細嚿。",
+      "fr": "J'ai coupé la pomme en petits morceaux avec un couteau."
     },
     "related": "【文法】1グループ (五段・促音便「切る」→「切った[きった]」)",
     "romaji": "kitta"
@@ -32720,13 +32720,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "a pu faire / a réussi"
     },
     "example": {
-      "ja": "<ruby>練習<rt>れんしゅう</rt></ruby>を<ruby>重<rt>かさ</rt></ruby>ねて、<ruby>難<rt>むずか</rt></ruby>しい<ruby>課題<rt>かだい</rt></ruby>が<ruby>無事<rt>ぶじ</rt></ruby>にできた！",
-      "en": "With repeated practice, I successfully accomplished the difficult task!",
-      "zh_TW": "經過反復練習，順利完成了難題！",
-      "zh_CN": "经过反复练习，顺利完成了难题！",
-      "ko": "연습을 거듭하여 어려운 과제를 무사히 해냈다!",
-      "zh_HK": "經過反覆練習，順利完成咗個難題！",
-      "fr": "À force d'entraînement, j'ai réussi sans problème cette tâche difficile !"
+      "ja": "たくさん<ruby>練習<rt>れんしゅう</rt></ruby>して、<ruby>難<rt>むずか</rt></ruby>しい<ruby>宿題<rt>しゅくだい</rt></ruby>ができた。",
+      "en": "I practiced a lot and managed to do the difficult homework.",
+      "zh_TW": "我練習了很多次，終於把困難的作業做完了。",
+      "zh_CN": "我练习了很多，把难的作业做出来了。",
+      "ko": "많이 연습해서 어려운 숙제를 해냈어요.",
+      "zh_HK": "練習咗好多次，終於做到份好難嘅功課。",
+      "fr": "J'ai beaucoup pratiqué et j'ai réussi à faire le devoir difficile."
     },
     "related": "【文法】2グループ (一段)",
     "romaji": "dekita"
@@ -32865,13 +32865,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "a éteint / a effacé"
     },
     "example": {
-      "ja": "<ruby>寝<rt>ね</rt></ruby>る<ruby>前<rt>まえ</rt></ruby>に、テレビの<ruby>電源<rt>でんげん</rt></ruby>をしっかり<ruby>消<rt>け</rt></ruby>した。",
-      "en": "Before going to sleep, I made sure to turn off the TV.",
-      "zh_TW": "睡前好好關掉了電視電源。",
-      "zh_CN": "睡前好好关掉了电视电源。",
-      "ko": "자기 전에 TV 전원을 확실하게 껐다.",
-      "zh_HK": "瞓覺之前熄好咗電視嘅電源。",
-      "fr": "Avant de me coucher, j'ai bien éteint la télévision."
+      "ja": "<ruby>寝<rt>ね</rt></ruby>る<ruby>前<rt>まえ</rt></ruby>に、<ruby>部屋<rt>へや</rt></ruby>の<ruby>電気<rt>でんき</rt></ruby>を<ruby>消<rt>け</rt></ruby>した。",
+      "en": "Before going to bed, I turned off the room light.",
+      "zh_TW": "睡覺前，我關了房間的電燈。",
+      "zh_CN": "睡觉前，我关了房间的灯。",
+      "ko": "자기 전에 방 불을 껐어요.",
+      "zh_HK": "瞓覺之前，我熄咗房燈。",
+      "fr": "Avant de dormir, j'ai éteint la lumière de la chambre."
     },
     "related": "【文法】1グループ (五段)",
     "romaji": "keshita"
@@ -32923,13 +32923,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "a attendu"
     },
     "example": {
-      "ja": "<ruby>駅<rt>えき</rt></ruby>の<ruby>改札<rt>かいさつ</rt></ruby><ruby>前<rt>まえ</rt></ruby>で、<ruby>友達<rt>ともだち</rt></ruby>が<ruby>来<rt>く</rt></ruby>るのを<ruby>待<rt>ま</rt></ruby>った。",
-      "en": "In front of the station ticket gate, I waited for my friend to arrive.",
-      "zh_TW": "在車站剪票口前等朋友來。",
-      "zh_CN": "在车站检票口前等朋友来。",
-      "ko": "역 개찰구 앞에서 친구가 오기를 기다렸다.",
-      "zh_HK": "喺車站入閘機前面等朋友嚟。",
-      "fr": "Devant les portillons de la gare, j'ai attendu l'arrivée de mon ami."
+      "ja": "<ruby>駅<rt>えき</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>で、<ruby>友達<rt>ともだち</rt></ruby>を10<ruby>分<rt>ぷん</rt></ruby><ruby>待<rt>ま</rt></ruby>った。",
+      "en": "I waited for my friend for 10 minutes in front of the station.",
+      "zh_TW": "我在車站前面等了朋友十分鐘。",
+      "zh_CN": "我在车站前面等了朋友十分钟。",
+      "ko": "역 앞에서 친구를 10분 기다렸어요.",
+      "zh_HK": "我喺車站前面等咗朋友十分鐘。",
+      "fr": "J'ai attendu mon ami dix minutes devant la gare."
     },
     "related": "【文法】1グループ (五段・促音便)",
     "romaji": "matta"
@@ -33068,13 +33068,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "a parlé / a discuté"
     },
     "example": {
-      "ja": "<ruby>先生<rt>せんせい</rt></ruby>と<ruby>将来<rt>しょうらい</rt></ruby>の<ruby>夢<rt>ゆめ</rt></ruby>についてじっくり<ruby>話<rt>はな</rt></ruby>した。",
-      "en": "I talked thoroughly with my teacher about my future dreams.",
-      "zh_TW": "和老師深入聊了未來的夢想。",
-      "zh_CN": "和老师深入聊了未来的梦想。",
-      "ko": "선생님과 장래 희망에 대해 차분히 이야기했다.",
-      "zh_HK": "同老師好好傾咗下將來嘅夢想。",
-      "fr": "J'ai discuté en profondeur de mes rêves d'avenir avec mon professeur."
+      "ja": "<ruby>昨日<rt>きのう</rt></ruby>、カフェで<ruby>友達<rt>ともだち</rt></ruby>とたくさん<ruby>話<rt>はな</rt></ruby>した。",
+      "en": "Yesterday, I talked a lot with my friend at a cafe.",
+      "zh_TW": "昨天我和朋友在咖啡廳聊了很多。",
+      "zh_CN": "昨天我和朋友在咖啡馆聊了很多。",
+      "ko": "어제 카페에서 친구와 이야기를 많이 나눴어요.",
+      "zh_HK": "尋日同朋友喺咖啡店傾咗好多偈。",
+      "fr": "Hier, j'ai beaucoup discuté avec un ami au café."
     },
     "related": "【文法】1グループ (五段)",
     "romaji": "hanashita"
@@ -33097,13 +33097,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "a appelé"
     },
     "example": {
-      "ja": "<ruby>大声<rt>おおごえ</rt></ruby>で<ruby>友達<rt>ともだち</rt></ruby>の<ruby>名前<rt>なまえ</rt></ruby>を<ruby>呼<rt>よ</rt></ruby>んだ。",
+      "ja": "<ruby>大<rt>おお</rt></ruby>きい<ruby>声<rt>こえ</rt></ruby>で<ruby>友達<rt>ともだち</rt></ruby>の<ruby>名前<rt>なまえ</rt></ruby>を<ruby>呼<rt>よ</rt></ruby>んだ。",
       "en": "I called my friend's name in a loud voice.",
-      "zh_TW": "大聲喊了朋友的名字。",
-      "zh_CN": "大声喊了朋友的名字。",
-      "ko": "큰 소리로 친구의 이름을 불렀다.",
-      "zh_HK": "大聲叫朋友個名。",
-      "fr": "J'ai crié le nom de mon ami à haute voix."
+      "zh_TW": "我大聲叫了朋友的名字。",
+      "zh_CN": "我大声喊了朋友的名字。",
+      "ko": "큰 소리로 친구 이름을 불렀어요.",
+      "zh_HK": "我好大聲叫咗朋友個名。",
+      "fr": "J'ai appelé mon ami par son nom à haute voix."
     },
     "related": "【文法】1グループ (五段・撥音便)",
     "romaji": "yonda"
@@ -33213,13 +33213,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "est sorti / est apparu"
     },
     "example": {
-      "ja": "<ruby>雨<rt>あめ</rt></ruby>あがりの<ruby>空<rt>そら</rt></ruby>に、きれいな<ruby>虹<rt>にじ</rt></ruby>が<ruby>出<rt>で</rt></ruby>た。",
-      "en": "A beautiful rainbow appeared in the sky after the rain.",
-      "zh_TW": "雨後的空中出現了美麗的彩虹。",
-      "zh_CN": "雨后的空中出现了美丽的彩虹。",
-      "ko": "비가 갠 하늘에 예쁜 무지개가 떴다.",
-      "zh_HK": "落完雨嘅天空出咗條好靚嘅彩虹。",
-      "fr": "Un bel arc-en-ciel est apparu dans le ciel après la pluie."
+      "ja": "<ruby>今朝<rt>けさ</rt></ruby>は7<ruby>時<rt>じ</rt></ruby>に<ruby>家<rt>いえ</rt></ruby>を<ruby>出<rt>で</rt></ruby>た。",
+      "en": "This morning, I left home at seven o'clock.",
+      "zh_TW": "今天早上我七點出了門。",
+      "zh_CN": "今天早上我七点离开了家。",
+      "ko": "오늘 아침에는 7시에 집을 나왔어요.",
+      "zh_HK": "今朝我七點就出咗門口。",
+      "fr": "Ce matin, je suis parti de la maison à sept heures."
     },
     "related": "【文法】2グループ (一段)",
     "romaji": "deta"
@@ -33561,13 +33561,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "s'est levé / s'est tenu debout"
     },
     "example": {
-      "ja": "お<ruby>年寄<rt>としよ</rt></ruby>りに<ruby>席<rt>せき</rt></ruby>をゆずるため、スッと<ruby>立<rt>た</rt></ruby>った。",
-      "en": "I stood up smoothly to give my seat to an elderly person.",
-      "zh_TW": "為了給長者讓座，俐落地站了起來。",
-      "zh_CN": "为了给老人让座，利落地站了起来。",
-      "ko": "어르신께 자리를 양보하기 위해 벌떡 일어섰다.",
-      "zh_HK": "為咗讓座畀長者，好快咁企咗起身。",
-      "fr": "Je me suis levé aussitôt pour céder ma place à une personne âgée."
+      "ja": "<ruby>先生<rt>せんせい</rt></ruby>が<ruby>教室<rt>きょうしつ</rt></ruby>に<ruby>入<rt>はい</rt></ruby>ったから、みんなで<ruby>立<rt>た</rt></ruby>った。",
+      "en": "Because the teacher entered the classroom, everyone stood up.",
+      "zh_TW": "因為老師進了教室，所以大家一起站了起來。",
+      "zh_CN": "因为老师进了教室，大家一起站了起来。",
+      "ko": "선생님이 교실에 들어오셔서 다 같이 일어났어요.",
+      "zh_HK": "因為老師入咗課室，所以大家一齊企起身。",
+      "fr": "Comme le professeur est entré dans la classe, tout le monde s'est levé."
     },
     "related": "【文法】1グループ (五段・促音便)",
     "romaji": "tatta"
@@ -33735,13 +33735,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "a payé"
     },
     "example": {
-      "ja": "コンビニで<ruby>公共<rt>こうきょう</rt></ruby><ruby>料金<rt>りょうきん</rt></ruby>をしっかりと<ruby>払<rt>はら</rt></ruby>った。",
-      "en": "I paid the utility bills properly at the convenience store.",
-      "zh_TW": "在便利店繳清了公共事業費。",
-      "zh_CN": "在便利店缴清了公共事业费。",
-      "ko": "편의점에서 공공요금을 확실하게 냈다.",
-      "zh_HK": "喺便利店交妥咗水電煤等雜費。",
-      "fr": "J'ai bien payé mes factures d'eau et d'électricité au kombini."
+      "ja": "レストランで<ruby>昼<rt>ひる</rt></ruby>ごはんのお<ruby>金<rt>かね</rt></ruby>を<ruby>払<rt>はら</rt></ruby>った。",
+      "en": "I paid for lunch at the restaurant.",
+      "zh_TW": "我在餐廳付了午餐的錢。",
+      "zh_CN": "我在餐厅付了午饭的钱。",
+      "ko": "식당에서 점심값을 냈어요.",
+      "zh_HK": "我喺餐廳畀咗晏晝飯錢。",
+      "fr": "J'ai payé le déjeuner au restaurant."
     },
     "related": "【文法】1グループ (五段・促音便)",
     "romaji": "haratta"
@@ -33793,13 +33793,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "a démissionné / a arrêté"
     },
     "example": {
-      "ja": "<ruby>長年<rt>ながねん</rt></ruby><ruby>勤<rt>つと</rt></ruby>めた<ruby>会社<rt>かいしゃ</rt></ruby>を<ruby>円満<rt>えんまん</rt></ruby>に<ruby>辞<rt>や</rt></ruby>めた。",
-      "en": "I left on good terms from the company where I worked for many years.",
-      "zh_TW": "圓滿辭去了工作多年的公司。",
-      "zh_CN": "圆满辞去了工作多年的公司。",
-      "ko": "오랫동안 근무했던 회사를 원만하게 그만두었다.",
-      "zh_HK": "好順利咁辭咗做咗好多年嘅公司。",
-      "fr": "J'ai quitté en bons termes l'entreprise où j'avais travaillé de longues années."
+      "ja": "<ruby>兄<rt>あに</rt></ruby>は<ruby>先月<rt>せんげつ</rt></ruby>、その<ruby>会社<rt>かいしゃ</rt></ruby>を<ruby>辞<rt>や</rt></ruby>めた。",
+      "en": "My older brother quit that company last month.",
+      "zh_TW": "我哥哥上個月從那家公司離職了。",
+      "zh_CN": "我哥哥上个月辞掉了那家公司的工作。",
+      "ko": "형은 지난달에 그 회사를 그만뒀어요.",
+      "zh_HK": "我阿哥上個月辭咗嗰間公司份工。",
+      "fr": "Mon grand frère a quitté cette entreprise le mois dernier."
     },
     "related": "【文法】2グループ (一段)",
     "romaji": "yameta"
@@ -33880,13 +33880,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "a contacté / a prévenu"
     },
     "example": {
-      "ja": "<ruby>集合<rt>しゅうごう</rt></ruby><ruby>場所<rt>ばしょ</rt></ruby>の<ruby>変更<rt>へんこう</rt></ruby>について、グループに<ruby>連絡<rt>れんらく</rt></ruby>した。",
-      "en": "I contacted the group about the change of meeting place.",
-      "zh_TW": "就集合地點的變更向群組發送了通知。",
-      "zh_CN": "就集合地点的变更向群组发送了通知。",
-      "ko": "집합 장소 변경에 대해 그룹에 연락했다.",
-      "zh_HK": "喺group入面通知大家改咗集合地點。",
-      "fr": "J'ai contacté le groupe pour le changement du lieu de rendez-vous."
+      "ja": "<ruby>駅<rt>えき</rt></ruby>に<ruby>着<rt>つ</rt></ruby>いたから、<ruby>友達<rt>ともだち</rt></ruby>に<ruby>電話<rt>でんわ</rt></ruby>で<ruby>連絡<rt>れんらく</rt></ruby>した。",
+      "en": "I arrived at the station, so I contacted my friend by phone.",
+      "zh_TW": "因為到了車站，所以我打電話聯絡了朋友。",
+      "zh_CN": "因为到了车站，我打电话联系了朋友。",
+      "ko": "역에 도착해서 친구에게 전화로 연락했어요.",
+      "zh_HK": "因為到咗車站，所以我打電話聯絡咗朋友。",
+      "fr": "Comme je suis arrivé à la gare, j'ai contacté mon ami par téléphone."
     },
     "related": "【文法】3グループ (サ変)",
     "romaji": "renrakushita"
@@ -33996,13 +33996,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "a joué (d'un instrument à cordes / piano)"
     },
     "example": {
-      "ja": "<ruby>発表会<rt>はっぴょうかい</rt></ruby>で、<ruby>心<rt>こころ</rt></ruby>を<ruby>込<rt>こ</rt></ruby>めてピアノを<ruby>弾<rt>ひ</rt></ruby>いた。",
-      "en": "At the recital, I played the piano with all my heart.",
-      "zh_TW": "在發表會上全心全意彈奏了鋼琴。",
-      "zh_CN": "在发表会上全心全意弹奏了钢琴。",
-      "ko": "발표회에서 온 마음을 다해 피아노를 쳤다.",
-      "zh_HK": "喺發表會上好用心咁彈鋼琴。",
-      "fr": "Lors du récital, j'ai joué du piano de tout mon cœur."
+      "ja": "<ruby>昨日<rt>きのう</rt></ruby>、<ruby>家<rt>いえ</rt></ruby>で<ruby>妹<rt>いもうと</rt></ruby>とピアノを<ruby>弾<rt>ひ</rt></ruby>いた。",
+      "en": "Yesterday, I played the piano at home with my younger sister.",
+      "zh_TW": "昨天我在家裡和妹妹一起彈了鋼琴。",
+      "zh_CN": "昨天我在家里和妹妹一起弹了钢琴。",
+      "ko": "어제 집에서 여동생과 피아노를 쳤어요.",
+      "zh_HK": "尋日喺屋企同細妹一齊彈咗鋼琴。",
+      "fr": "Hier, j'ai joué du piano à la maison avec ma petite sœur."
     },
     "related": "【文法】1グループ (五段・イ音便)",
     "romaji": "hiita"
@@ -34054,13 +34054,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "a collecté / a rassemblé"
     },
     "example": {
-      "ja": "<ruby>日本<rt>にほん</rt></ruby><ruby>旅行<rt>りょこう</rt></ruby>の<ruby>記念<rt>きねん</rt></ruby>に、<ruby>各地<rt>かくち</rt></ruby>の<ruby>御朱印<rt>ごしゅいん</rt></ruby>を<ruby>集<rt>あつ</rt></ruby>めた。",
-      "en": "As a souvenir of my Japan trip, I collected goshuin stamps from various places.",
-      "zh_TW": "作為日本旅行的紀念，收集了各地的御朱印。",
-      "zh_CN": "作为日本旅行的纪念，收集了各地的御朱印。",
-      "ko": "일본 여행 기념으로 각지의 고슈인을 모았다.",
-      "zh_HK": "為咗紀念日本旅行，收集咗唔同地方嘅御朱印。",
-      "fr": "En souvenir de mon voyage au Japon, j'ai collectionné les goshuin de divers endroits."
+      "ja": "<ruby>旅行<rt>りょこう</rt></ruby>で<ruby>日本<rt>にほん</rt></ruby>の<ruby>切手<rt>きって</rt></ruby>をたくさん<ruby>集<rt>あつ</rt></ruby>めた。",
+      "en": "I collected many Japanese stamps on my trip.",
+      "zh_TW": "我在旅行時收集了很多日本的郵票。",
+      "zh_CN": "我在旅行时收集了很多日本邮票。",
+      "ko": "여행하면서 일본 우표를 많이 모았어요.",
+      "zh_HK": "去旅行嗰陣我儲咗好多日本郵票。",
+      "fr": "J'ai collectionné beaucoup de timbres japonais pendant mon voyage."
     },
     "related": "【文法】2グループ (一段)",
     "romaji": "atsumeta"
@@ -34083,13 +34083,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "a jeté"
     },
     "example": {
-      "ja": "<ruby>大掃除<rt>おおそうじ</rt></ruby>で、<ruby>使<rt>つか</rt></ruby>わなくなった<ruby>古<rt>ふる</rt></ruby>いものを<ruby>思<rt>おも</rt></ruby>い<ruby>切<rt>き</rt></ruby>って<ruby>捨<rt>す</rt></ruby>てた。",
-      "en": "During the big cleaning, I made up my mind to throw away old things I no longer used.",
-      "zh_TW": "在大掃除中下定決心扔掉了不再使用的舊物。",
-      "zh_CN": "在大扫除中下定决心扔掉了不再使用的旧物。",
-      "ko": "대청소에서 쓰지 않게 된 오래된 물건을 과감히 버렸다.",
-      "zh_HK": "喺大掃除度，決心抌咗啲冇用嘅舊嘢。",
-      "fr": "Pendant le grand nettoyage, j'ai résolument jeté les vieux objets dont je ne me servais plus."
+      "ja": "<ruby>部屋<rt>へや</rt></ruby>を<ruby>掃除<rt>そうじ</rt></ruby>して、<ruby>古<rt>ふる</rt></ruby>い<ruby>新聞<rt>しんぶん</rt></ruby>を<ruby>捨<rt>す</rt></ruby>てた。",
+      "en": "I cleaned my room and threw away the old newspapers.",
+      "zh_TW": "我打掃了房間，把舊報紙丟掉了。",
+      "zh_CN": "我打扫了房间，把旧报纸扔掉了。",
+      "ko": "방을 청소하고 오래된 신문을 버렸어요.",
+      "zh_HK": "我執咗間房，仲抌咗啲舊報紙。",
+      "fr": "J'ai nettoyé ma chambre et jeté les vieux journaux."
     },
     "related": "【文法】2グループ (一段)",
     "romaji": "suteta"
@@ -34112,13 +34112,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "a changé / a modifié"
     },
     "example": {
-      "ja": "<ruby>気分転換<rt>きぶんてんかん</rt></ruby>に、スマホのケースを<ruby>新<rt>あたら</rt></ruby>しいものに<ruby>変<rt>か</rt></ruby>えた。",
-      "en": "For a change of mood, I changed my phone case to a new one.",
-      "zh_TW": "為了轉換心情，把手機殼換成了新的。",
-      "zh_CN": "为了转换心情，把手机壳换成了新的。",
-      "ko": "기분 전환으로 스마트폰 케이스를 새것으로 바꿨다.",
-      "zh_HK": "為咗轉下心情，換咗個新嘅電話殼。",
-      "fr": "Pour changer d'air, j'ai remplacé ma coque de smartphone par une neuve."
+      "ja": "<ruby>古<rt>ふる</rt></ruby>くなったから、かばんを<ruby>新<rt>あたら</rt></ruby>しいものに<ruby>変<rt>か</rt></ruby>えた。",
+      "en": "Because it got old, I changed my bag to a new one.",
+      "zh_TW": "因為變舊了，我把包包換成新的了。",
+      "zh_CN": "因为旧了，我把包换成了新的。",
+      "ko": "오래되어서 가방을 새것으로 바꿨어요.",
+      "zh_HK": "因為舊咗，所以我換咗個新袋。",
+      "fr": "Comme il était usé, j'ai changé mon sac pour un neuf."
     },
     "related": "【文法】2グループ (一段)",
     "romaji": "kaeta"
@@ -34257,13 +34257,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "a fait attention"
     },
     "example": {
-      "ja": "<ruby>雪道<rt>ゆきみち</rt></ruby>で<ruby>転<rt>ころ</rt></ruby>ばないよう、<ruby>足元<rt>あしもと</rt></ruby>に<ruby>気<rt>き</rt></ruby>を<ruby>付<rt>つ</rt></ruby>けた。",
-      "en": "To avoid slipping on the snowy road, I watched my step carefully.",
-      "zh_TW": "為了不在雪路上跌倒，特別小心了腳下。",
-      "zh_CN": "为了不在雪路上跌倒，特别小心了脚下。",
-      "ko": "눈길에서 넘어지지 않도록 발밑을 조심했다.",
-      "zh_HK": "為咗唔喺雪地上跌親，好小心睇住腳下。",
-      "fr": "Pour ne pas glisser sur la route enneigée, j'ai fait bien attention où je mettais les pieds."
+      "ja": "<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>っていたから、<ruby>車<rt>くるま</rt></ruby>に<ruby>気<rt>き</rt></ruby>を<ruby>付<rt>つ</rt></ruby>けた。",
+      "en": "Because it was raining, I watched out for cars.",
+      "zh_TW": "因為在下雨，所以我很注意車子。",
+      "zh_CN": "因为在下雨，所以我很注意车辆。",
+      "ko": "비가 오고 있어서 차를 조심했어요.",
+      "zh_HK": "因為落緊雨，所以我好小心啲車。",
+      "fr": "Comme il pleuvait, j'ai fait attention aux voitures."
     },
     "related": "【文法】2グループ (一段)",
     "romaji": "ki o tsuketa"
@@ -34344,13 +34344,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "a emporté"
     },
     "example": {
-      "ja": "ピクニックに、<ruby>手作<rt>てづく</rt></ruby>りのお<ruby>弁当<rt>べんとう</rt></ruby>を<ruby>持<rt>も</rt></ruby>って<ruby>行<rt>い</rt></ruby>った。",
-      "en": "I took a homemade bento lunch to the picnic.",
-      "zh_TW": "去野餐時帶了親手做的便當。",
-      "zh_CN": "去野餐时带了亲手做的便当。",
-      "ko": "소풍에 직접 만든 도시락을 가지고 갔다.",
-      "zh_HK": "去野餐嗰陣帶咗自己整嘅便當去。",
-      "fr": "Pour le pique-nique, j'ai apporté un bento fait maison."
+      "ja": "<ruby>公園<rt>こうえん</rt></ruby>にお<ruby>弁当<rt>べんとう</rt></ruby>とお<ruby>茶<rt>ちゃ</rt></ruby>を<ruby>持<rt>も</rt></ruby>って<ruby>行<rt>い</rt></ruby>った。",
+      "en": "I took a boxed lunch and tea to the park.",
+      "zh_TW": "我帶了便當和茶去公園。",
+      "zh_CN": "我带了便当和茶去公园。",
+      "ko": "공원에 도시락과 차를 가지고 갔어요.",
+      "zh_HK": "我帶咗飯盒同茶去公園。",
+      "fr": "J'ai apporté un bento et du thé au parc."
     },
     "related": "【文法】1グループ (五段・促音便「行く」→「行った[いった]」)",
     "romaji": "motteitta"
@@ -35156,13 +35156,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "faire la lessive (forme en -te)"
     },
     "example": {
-      "ja": "<ruby>天気<rt>てんき</rt></ruby>がいいですから、<ruby>服<rt>ふく</rt></ruby>を<ruby>洗濯<rt>せんたく</rt></ruby>して<ruby>外<rt>そと</rt></ruby>に<ruby>干<rt>ほ</rt></ruby>しましょう。",
-      "en": "Since the weather is nice, let's wash the clothes and hang them outside.",
-      "zh_TW": "因為天氣好，把衣服洗了晾在外面吧。",
-      "zh_CN": "因为天气好，把衣服洗了晾在外面吧。",
-      "ko": "날씨가 좋으니까 옷을 세탁해서 밖에 널어요.",
-      "zh_HK": "今日好天，洗咗啲衫之後晾喺出面啦。",
-      "fr": "Comme il fait beau, faisons la lessive et étendons le linge dehors."
+      "ja": "<ruby>日曜日<rt>にちようび</rt></ruby>に<ruby>服<rt>ふく</rt></ruby>を<ruby>洗濯<rt>せんたく</rt></ruby>して、<ruby>部屋<rt>へや</rt></ruby>を<ruby>掃除<rt>そうじ</rt></ruby>しました。",
+      "en": "On Sunday, I washed my clothes and cleaned my room.",
+      "zh_TW": "星期天我洗了衣服，也打掃了房間。",
+      "zh_CN": "星期天我洗了衣服，并打扫了房间。",
+      "ko": "일요일에 옷을 빨고 방을 청소했어요.",
+      "zh_HK": "星期日我洗咗衫，仲執咗房。",
+      "fr": "Dimanche, j'ai lavé mes vêtements et nettoyé ma chambre."
     },
     "related": "洗濯します（ます形） / 洗濯する（辞書形）",
     "romaji": "sentakushite"
@@ -36171,13 +36171,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "billet ; ticket"
     },
     "example": {
-      "ja": "<ruby>改札<rt>かいさつ</rt></ruby>に<ruby>入<rt>はい</rt></ruby>る<ruby>前<rt>まえ</rt></ruby>に、<ruby>切符<rt>きっぷ</rt></ruby>を<ruby>買<rt>か</rt></ruby>ってください。",
-      "en": "Please buy a ticket before entering the ticket gate.",
-      "zh_TW": "進剪票口之前請先買車票。",
-      "zh_CN": "进检票口之前请先买车票。",
-      "ko": "개찰구에 들어가기 전에 표를 사 주세요.",
-      "zh_HK": "入閘之前請買車飛先。",
-      "fr": "Veuillez acheter un billet avant de passer le portillon."
+      "ja": "<ruby>電車<rt>でんしゃ</rt></ruby>に<ruby>乗<rt>の</rt></ruby>る<ruby>前<rt>まえ</rt></ruby>に、<ruby>駅<rt>えき</rt></ruby>で<ruby>切符<rt>きっぷ</rt></ruby>を<ruby>買<rt>か</rt></ruby>ってください。",
+      "en": "Please buy a ticket at the station before getting on the train.",
+      "zh_TW": "搭電車之前，請先在車站買車票。",
+      "zh_CN": "坐电车之前，请先在车站买票。",
+      "ko": "전철을 타기 전에 역에서 표를 사세요.",
+      "zh_HK": "搭火車之前，請先喺車站買飛。",
+      "fr": "Veuillez acheter un billet à la gare avant de monter dans le train."
     },
     "related": "電車 / 駅",
     "romaji": "kippu"
@@ -36838,7 +36838,7 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "... yens"
     },
     "example": {
-      "ja": "このノートは<ruby>一<rt>いち</rt></ruby><ruby>冊<rt>さつ</rt></ruby><ruby>百<rt>ひゃく</rt></ruby><ruby>五<rt>ご</rt></ruby><ruby>十<rt>じゅう</rt></ruby><ruby>円<rt>えん</rt></ruby>です。",
+      "ja": "このノートは<ruby>一冊<rt>いっさつ</rt></ruby><ruby>百<rt>ひゃく</rt></ruby><ruby>五<rt>ご</rt></ruby><ruby>十<rt>じゅう</rt></ruby><ruby>円<rt>えん</rt></ruby>です。",
       "en": "This notebook is 150 yen per volume.",
       "zh_TW": "這本筆記本一本一百五十日圓。",
       "zh_CN": "这本笔记本一本一百五十日元。",
@@ -38868,13 +38868,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "sale ; en désordre"
     },
     "example": {
-      "ja": "<ruby>手<rt>て</rt></ruby>が<ruby>汚<rt>きたな</rt></ruby>いですから、<ruby>石鹸<rt>せっけん</rt></ruby>できれいに<ruby>洗<rt>あら</rt></ruby>ってください。",
-      "en": "Your hands are dirty, so please wash them cleanly with soap.",
-      "zh_TW": "手很髒，請用肥皂洗乾淨。",
-      "zh_CN": "手很脏，请用肥皂洗干净。",
-      "ko": "손이 더러우니까 비누로 깨끗이 씻어 주세요.",
-      "zh_HK": "隻手好污糟，請用番梘洗乾淨啦。",
-      "fr": "Vos mains sont sales, veuillez les laver soigneusement avec du savon."
+      "ja": "<ruby>手<rt>て</rt></ruby>が<ruby>汚<rt>きたな</rt></ruby>いですから、<ruby>食事<rt>しょくじ</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>によく<ruby>洗<rt>あら</rt></ruby>ってください。",
+      "en": "Your hands are dirty, so please wash them well before eating.",
+      "zh_TW": "你的手很髒，吃飯前請好好洗手。",
+      "zh_CN": "你的手很脏，吃饭前请好好洗手。",
+      "ko": "손이 더러우니까 식사 전에 깨끗이 씻으세요.",
+      "zh_HK": "你對手好污糟，食飯之前要洗乾淨手呀。",
+      "fr": "Tes mains sont sales, alors lave-les bien avant de manger."
     },
     "related": "きれい / 洗う",
     "romaji": "kitanai"
@@ -39970,13 +39970,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "casser ; détruire (transitif)"
     },
     "example": {
-      "ja": "<ruby>弟<rt>おとうと</rt></ruby>が<ruby>誤<rt>あやま</rt></ruby>っておもちゃを<ruby>壊<rt>こわ</rt></ruby>してしまいました。",
-      "en": "My younger brother accidentally broke the toy.",
-      "zh_TW": "弟弟不小心把玩具弄壞了。",
-      "zh_CN": "弟弟不小心把玩具弄坏了。",
-      "ko": "남동생이 실수로 장난감을 고장 내 버렸습니다.",
-      "zh_HK": "細佬唔小心整爛咗件玩具。",
-      "fr": "Mon petit frère a cassé le jouet par mégarde."
+      "ja": "<ruby>弟<rt>おとうと</rt></ruby>が<ruby>私<rt>わたし</rt></ruby>の<ruby>大切<rt>たいせつ</rt></ruby>な<ruby>時計<rt>とけい</rt></ruby>を<ruby>壊<rt>こわ</rt></ruby>してしまいました。",
+      "en": "My younger brother accidentally broke my precious watch.",
+      "zh_TW": "弟弟把我珍貴的手錶弄壞了。",
+      "zh_CN": "弟弟把我珍贵的手表弄坏了。",
+      "ko": "남동생이 제 소중한 시계를 망가뜨려 버렸어요.",
+      "zh_HK": "細佬整爛咗我隻好珍貴嘅錶。",
+      "fr": "Mon petit frère a cassé ma montre préférée."
     },
     "related": "壊れる（自動詞） / 直す",
     "romaji": "kowasu / kowashimasu"
@@ -40028,13 +40028,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "salir (transitif)"
     },
     "example": {
-      "ja": "コーヒーをこぼして、<ruby>新<rt>あたら</rt></ruby>しいシャツを<ruby>汚<rt>よご</rt></ruby>してしまいました。",
-      "en": "I spilled coffee and stained my new shirt.",
-      "zh_TW": "灑了咖啡，把新襯衫弄髒了。",
-      "zh_CN": "洒了咖啡，把新衬衫弄脏了。",
-      "ko": "커피를 쏟아서 새 셔츠를 더럽히고 말았습니다.",
-      "zh_HK": "我倒瀉咗咖啡，整污糟咗件新恤衫。",
-      "fr": "J'ai renversé du café et j'ai sali ma chemise neuve."
+      "ja": "<ruby>雨<rt>あめ</rt></ruby>の<ruby>日<rt>ひ</rt></ruby>に<ruby>外<rt>そと</rt></ruby>で<ruby>遊<rt>あそ</rt></ruby>んで、<ruby>白<rt>しろ</rt></ruby>い<ruby>靴<rt>くつ</rt></ruby>を<ruby>汚<rt>よご</rt></ruby>してしまいました。",
+      "en": "I played outside on a rainy day and got my white shoes dirty.",
+      "zh_TW": "下雨天在外面玩，把白鞋弄髒了。",
+      "zh_CN": "下雨天在外面玩，把白鞋弄脏了。",
+      "ko": "비 오는 날 밖에서 놀다가 흰 신발을 더럽혀 버렸어요.",
+      "zh_HK": "落雨天喺出面玩，整污糟咗對白鞋。",
+      "fr": "J'ai joué dehors un jour de pluie et j'ai sali mes chaussures blanches."
     },
     "related": "汚れる（自動詞） / 洗う",
     "romaji": "yogosu / yogoshimasu"
@@ -40521,13 +40521,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "planter"
     },
     "example": {
-      "ja": "<ruby>週末<rt>しゅうまつ</rt></ruby>に<ruby>庭<rt>にわ</rt></ruby>にトマトの<ruby>苗<rt>なえ</rt></ruby>を<ruby>植<rt>う</rt></ruby>えました。",
-      "en": "On the weekend, I planted tomato seedlings in the garden.",
-      "zh_TW": "週末在院子裡種了番茄苗。",
-      "zh_CN": "周末在院子里种了番茄苗。",
-      "ko": "주말에 정원에 토마토 모종을 심었습니다.",
-      "zh_HK": "週末我喺花園度種咗啲番茄苗。",
-      "fr": "Ce week-end, j'ai planté des pieds de tomates dans le jardin."
+      "ja": "<ruby>春<rt>はる</rt></ruby>になったので、<ruby>庭<rt>にわ</rt></ruby>にきれいな<ruby>花<rt>はな</rt></ruby>を<ruby>植<rt>う</rt></ruby>えました。",
+      "en": "Spring has come, so I planted pretty flowers in the garden.",
+      "zh_TW": "春天到了，所以我在院子裡種了漂亮的花。",
+      "zh_CN": "春天到了，所以我在院子里种了漂亮的花。",
+      "ko": "봄이 되어서 마당에 예쁜 꽃을 심었어요.",
+      "zh_HK": "春天到咗，所以我喺花園種咗啲好靚嘅花。",
+      "fr": "Comme le printemps est arrivé, j'ai planté de jolies fleurs dans le jardin."
     },
     "related": "庭 / 育てる",
     "romaji": "ueru / uemasu"
@@ -40550,13 +40550,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "être décidé ; être fixé (intransitif)"
     },
     "example": {
-      "ja": "<ruby>来月<rt>らいげつ</rt></ruby>の<ruby>出張<rt>しゅっちょう</rt></ruby>の<ruby>日程<rt>にってい</rt></ruby>が<ruby>決<rt>き</rt></ruby>まりました。",
-      "en": "The schedule for next month's business trip has been decided.",
-      "zh_TW": "下個月出差的日程定下來了。",
-      "zh_CN": "下个月出差的日程定下来了。",
-      "ko": "다음 달 출장 일정이 정해졌습니다.",
-      "zh_HK": "下個月出差嘅行程已經定好咗。",
-      "fr": "Le programme du voyage d'affaires du mois prochain a été fixé."
+      "ja": "<ruby>来月<rt>らいげつ</rt></ruby>の<ruby>旅行<rt>りょこう</rt></ruby>の<ruby>予定<rt>よてい</rt></ruby>が<ruby>決<rt>き</rt></ruby>まりました。",
+      "en": "Next month's travel plan has been decided.",
+      "zh_TW": "下個月的旅行計畫已經決定好了。",
+      "zh_CN": "下个月的旅行计划已经定下来了。",
+      "ko": "다음 달 여행 일정이 정해졌어요.",
+      "zh_HK": "下個月去旅行嘅計劃已經決定好咗。",
+      "fr": "Le programme du voyage du mois prochain a été décidé."
     },
     "related": "決める（他動詞）",
     "romaji": "kimaru / kimarimasu"
@@ -41072,13 +41072,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "buvons (forme volitive)"
     },
     "example": {
-      "ja": "<ruby>喉<rt>のど</rt></ruby>が<ruby>渇<rt>かわ</rt></ruby>いたから、<ruby>冷<rt>つめ</rt></ruby>たい<ruby>水<rt>みず</rt></ruby>を<ruby>飲<rt>の</rt></ruby>もう。",
-      "en": "I'm thirsty, so let's drink some cold water.",
-      "zh_TW": "口渴了，喝點冷水吧。",
-      "zh_CN": "口渴了，喝点冷水吧。",
-      "ko": "목이 마르니까 찬물을 마시자.",
-      "zh_HK": "好頸渴呀，飲啲凍水啦。",
-      "fr": "J'ai soif, buvons de l'eau fraîche."
+      "ja": "とても<ruby>暑<rt>あつ</rt></ruby>いから、<ruby>冷<rt>つめ</rt></ruby>たい<ruby>水<rt>みず</rt></ruby>を<ruby>飲<rt>の</rt></ruby>もう。",
+      "en": "It's very hot, so let's drink some cold water.",
+      "zh_TW": "天氣很熱，我們喝點冰水吧。",
+      "zh_CN": "天气很热，我们喝点冰水吧。",
+      "ko": "너무 더우니까 시원한 물을 마시자.",
+      "zh_HK": "天氣好熱，一齊飲啲凍水啦。",
+      "fr": "Il fait très chaud, buvons de l'eau fraîche."
     },
     "related": "飲みます（ます形） / 飲む（辞書形）",
     "romaji": "nomou"
@@ -42348,13 +42348,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "flèche (symbole)"
     },
     "example": {
-      "ja": "<ruby>床<rt>ゆか</rt></ruby>にある<ruby>青<rt>あお</rt></ruby>い<ruby>矢印<rt>やじるし</rt></ruby>に<ruby>沿<rt>そ</rt></ruby>って<ruby>進<rt>すす</rt></ruby>んでください。",
-      "en": "Please proceed along the blue arrows on the floor.",
-      "zh_TW": "請沿著地上的藍色箭頭往前走。",
-      "zh_CN": "请沿着地上的蓝色箭头往前走。",
-      "ko": "바닥에 있는 파란 화살표를 따라 진행해 주세요.",
-      "zh_HK": "請跟住地下嘅藍色箭嘴指示向前行。",
-      "fr": "Veuillez avancer en suivant les flèches bleues au sol."
+      "ja": "<ruby>駅<rt>えき</rt></ruby>の<ruby>青<rt>あお</rt></ruby>い<ruby>矢印<rt>やじるし</rt></ruby>を<ruby>見<rt>み</rt></ruby>て、まっすぐ<ruby>歩<rt>ある</rt></ruby>いてください。",
+      "en": "Look at the blue arrow at the station and walk straight ahead.",
+      "zh_TW": "請看著車站裡的藍色箭頭直走。",
+      "zh_CN": "请看着车站里的蓝色箭头一直走。",
+      "ko": "역의 파란색 화살표를 보고 똑바로 걸어가세요.",
+      "zh_HK": "望住車站個藍色箭嘴，一直行就得。",
+      "fr": "Suivez la flèche bleue dans la gare et marchez tout droit."
     },
     "related": "マーク / 線",
     "romaji": "yajirushi"
@@ -42464,13 +42464,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "si l'on écrit (forme conditionnelle)"
     },
     "example": {
-      "ja": "ここに<ruby>名前<rt>なまえ</rt></ruby>と<ruby>住所<rt>じゅうしょ</rt></ruby>を<ruby>書<rt>か</rt></ruby>けば、<ruby>手続<rt>てつづ</rt></ruby>きは<ruby>終<rt>お</rt></ruby>わりです。",
-      "en": "If you write your name and address here, the procedure is complete.",
-      "zh_TW": "只要在這裡寫上名字和地址，手續就完成了。",
-      "zh_CN": "只要在这里写上名字和住址，手续就完成了。",
-      "ko": "여기에 이름과 주소를 적으면 수속은 끝납니다.",
-      "zh_HK": "只要喺呢度寫低名同地址，手續就搞掂㗎喇。",
-      "fr": "Si vous écrivez votre nom et votre adresse ici, la procédure sera terminée."
+      "ja": "ここに<ruby>名前<rt>なまえ</rt></ruby>と<ruby>住所<rt>じゅうしょ</rt></ruby>を<ruby>書<rt>か</rt></ruby>けば、<ruby>終<rt>お</rt></ruby>わりです。",
+      "en": "If you write your name and address here, you're all done.",
+      "zh_TW": "只要在這裡寫上姓名和地址就完成了。",
+      "zh_CN": "只要在这里写上姓名和地址就完成了。",
+      "ko": "여기에 이름과 주소를 쓰면 끝이에요.",
+      "zh_HK": "喺呢度寫低個名同地址就搞掂。",
+      "fr": "Si vous écrivez votre nom et votre adresse ici, c'est terminé."
     },
     "related": "書きます（ます形） / 書く（辞書形）",
     "romaji": "kakeba"
@@ -43131,7 +43131,7 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "être en retard"
     },
     "example": {
-      "ja": "<ruby>雪<rt>ゆき</rt></ruby>の<ruby>影響<rt>えいきょう</rt></ruby>で、<ruby>電車<rt>でんしゃ</rt></ruby>が<ruby>十分<rt>じゅうぶん</rt></ruby>ぐらい<ruby>遅<rt>おく</rt></ruby>れています。",
+      "ja": "<ruby>雪<rt>ゆき</rt></ruby>の<ruby>影響<rt>えいきょう</rt></ruby>で、<ruby>電車<rt>でんしゃ</rt></ruby>が<ruby>十分<rt>じゅっぷん</rt></ruby>ぐらい<ruby>遅<rt>おく</rt></ruby>れています。",
       "en": "Due to the snow, the train is delayed by about ten minutes.",
       "zh_TW": "受下雪影響，電車誤點了十分鐘左右。",
       "zh_CN": "受下雪影响，电车晚点了十分钟左右。",
@@ -43421,7 +43421,7 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "habitude ; coutume"
     },
     "example": {
-      "ja": "<ruby>毎朝<rt>まいあさ</rt></ruby>コップ<ruby>一<rt>いち</rt></ruby><ruby>杯<rt>はい</rt></ruby>の<ruby>水<rt>みず</rt></ruby>を<ruby>飲<rt>の</rt></ruby>むのが<ruby>私<rt>わたし</rt></ruby>の<ruby>習慣<rt>しゅうかん</rt></ruby>です。",
+      "ja": "<ruby>毎朝<rt>まいあさ</rt></ruby>コップ<ruby>一杯<rt>いっぱい</rt></ruby>の<ruby>水<rt>みず</rt></ruby>を<ruby>飲<rt>の</rt></ruby>むのが<ruby>私<rt>わたし</rt></ruby>の<ruby>習慣<rt>しゅうかん</rt></ruby>です。",
       "en": "Drinking a glass of water every morning is my habit.",
       "zh_TW": "每天早上喝一杯水是我的習慣。",
       "zh_CN": "每天早上喝一杯水是我的习惯。",
@@ -44001,13 +44001,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "se faire marcher dessus (forme passive)"
     },
     "example": {
-      "ja": "<ruby>満員<rt>まんいん</rt></ruby><ruby>電車<rt>でんしゃ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で、<ruby>隣<rt>となり</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>に<ruby>足<rt>あし</rt></ruby>を<ruby>踏<rt>ふ</rt></ruby>まれました。",
-      "en": "In the crowded train, my foot was stepped on by the person next to me.",
-      "zh_TW": "在擁擠的電車裡，被旁邊的人踩了腳。",
-      "zh_CN": "在拥挤的电车里，被旁边的人踩了脚。",
-      "ko": "만원 전철 안에서 옆 사람에게 발을 밟혔습니다.",
-      "zh_HK": "喺逼爆人嘅電車入面，我隻腳俾隔離個人踩親。",
-      "fr": "Dans le train bondé, la personne à côté de moi m'a marché sur le pied."
+      "ja": "<ruby>電車<rt>でんしゃ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で、<ruby>隣<rt>となり</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>に<ruby>足<rt>あし</rt></ruby>を<ruby>踏<rt>ふ</rt></ruby>まれました。",
+      "en": "On the train, the person next to me stepped on my foot.",
+      "zh_TW": "在電車裡，我的腳被旁邊的人踩到了。",
+      "zh_CN": "在电车里，我的脚被旁边的人踩到了。",
+      "ko": "전철 안에서 옆 사람에게 발을 밟혔어요.",
+      "zh_HK": "喺火車入面，畀隔離個人踩親隻腳。",
+      "fr": "Dans le train, la personne à côté de moi m'a marché sur le pied."
     },
     "related": "踏む",
     "romaji": "fumareru"
@@ -44030,13 +44030,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "marcher sur ; fouler"
     },
     "example": {
-      "ja": "<ruby>暗<rt>くら</rt></ruby>い<ruby>道<rt>みち</rt></ruby>で<ruby>誤<rt>あやま</rt></ruby>って<ruby>水<rt>みず</rt></ruby>たまりを<ruby>踏<rt>ふ</rt></ruby>んでしまいました。",
-      "en": "On a dark road, I accidentally stepped in a puddle.",
-      "zh_TW": "在黑漆漆的路上不小心踩進了水坑裡。",
-      "zh_CN": "在黑漆漆的路上不小心踩进了水坑里。",
-      "ko": "어두운 길에서 실수로 물웅덩이를 밟아 버렸습니다.",
-      "zh_HK": "喺條黑麻麻嘅路度，我唔小心踩咗落水氹。",
-      "fr": "Sur une route sombre, j'ai marché par mégarde dans une flaque d'eau."
+      "ja": "<ruby>部屋<rt>へや</rt></ruby>が<ruby>暗<rt>くら</rt></ruby>かったので、<ruby>眼鏡<rt>めがね</rt></ruby>を<ruby>踏<rt>ふ</rt></ruby>んでしまいました。",
+      "en": "The room was dark, so I accidentally stepped on my glasses.",
+      "zh_TW": "因為房間很暗，我不小心踩到了眼鏡。",
+      "zh_CN": "因为房间很暗，我不小心踩到了眼镜。",
+      "ko": "방이 어두워서 안경을 밟아 버렸어요.",
+      "zh_HK": "因為間房太暗，我唔小心踩親副眼鏡。",
+      "fr": "Comme la pièce était sombre, j'ai marché sur mes lunettes par erreur."
     },
     "related": "踏まれる / 足",
     "romaji": "fumu / fumimasu"
@@ -44117,13 +44117,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "se faire mordre / piquer (forme passive)"
     },
     "example": {
-      "ja": "<ruby>公園<rt>こうえん</rt></ruby>を<ruby>散歩<rt>さんぽ</rt></ruby>していたら、<ruby>蚊<rt>か</rt></ruby>に<ruby>足<rt>あし</rt></ruby>を<ruby>噛<rt>か</rt></ruby>まれました。",
-      "en": "While taking a walk in the park, my leg was bitten by a mosquito.",
-      "zh_TW": "在公園散步時，腿被蚊子咬了。",
-      "zh_CN": "在公园散步时，腿被蚊子咬了。",
-      "ko": "공원을 산책하다가 모기에게 다리를 물렸습니다.",
-      "zh_HK": "喺公園散步嗰陣，我隻腳俾蚊咬親。",
-      "fr": "En me promenant dans le parc, je me suis fait piquer à la jambe par un moustique."
+      "ja": "<ruby>昨日<rt>きのう</rt></ruby>、<ruby>公園<rt>こうえん</rt></ruby>で<ruby>小<rt>ちい</rt></ruby>さい<ruby>犬<rt>いぬ</rt></ruby>に<ruby>手<rt>て</rt></ruby>を<ruby>噛<rt>か</rt></ruby>まれました。",
+      "en": "Yesterday, a small dog bit my hand in the park.",
+      "zh_TW": "昨天我在公園被小狗咬了手。",
+      "zh_CN": "昨天我在公园被小狗咬了手。",
+      "ko": "어제 공원에서 작은 강아지에게 손을 물렸어요.",
+      "zh_HK": "尋日喺公園畀隻狗仔咬親隻手。",
+      "fr": "Hier, un petit chien m'a mordu la main dans le parc."
     },
     "related": "噛む",
     "romaji": "kamareru"
@@ -44813,13 +44813,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "incendie"
     },
     "example": {
-      "ja": "<ruby>冬<rt>ふゆ</rt></ruby>は<ruby>空気<rt>くうき</rt></ruby>が<ruby>乾燥<rt>かんそう</rt></ruby>しているので、<ruby>火事<rt>かじ</rt></ruby>に<ruby>気<rt>き</rt></ruby>をつけましょう。",
-      "en": "Since the air is dry in winter, let's be careful of fires.",
-      "zh_TW": "冬天空氣乾燥，請大家小心火災。",
-      "zh_CN": "冬天空气干燥，请大家小心火灾。",
-      "ko": "겨울에는 공기가 건조하므로 화재에 조심합시다.",
-      "zh_HK": "冬天空氣乾燥，大家要小心火燭。",
-      "fr": "Comme l'air est sec en hiver, faisons attention aux incendies."
+      "ja": "<ruby>冬<rt>ふゆ</rt></ruby>は<ruby>火事<rt>かじ</rt></ruby>が<ruby>多<rt>おお</rt></ruby>いですから、<ruby>気<rt>き</rt></ruby>をつけましょう。",
+      "en": "There are many fires in winter, so let's be careful.",
+      "zh_TW": "冬天火災很多，大家要多小心。",
+      "zh_CN": "冬天火灾很多，大家要多小心。",
+      "ko": "겨울에는 화재가 많으니까 조심합시다.",
+      "zh_HK": "冬天好易發生火燭，大家要小心啲。",
+      "fr": "Il y a beaucoup d'incendies en hiver, alors faisons attention."
     },
     "related": "関連語: 消防車（しょうぼうしゃ）",
     "romaji": "kaji"
@@ -44958,13 +44958,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "résultat"
     },
     "example": {
-      "ja": "<ruby>来週<rt>らいしゅう</rt></ruby>の<ruby>月曜日<rt>げつようび</rt></ruby>に<ruby>健康<rt>けんこう</rt></ruby><ruby>診断<rt>しんだん</rt></ruby>の<ruby>結果<rt>けっか</rt></ruby>が<ruby>出<rt>で</rt></ruby>ます。",
-      "en": "The results of the health checkup will come out next Monday.",
-      "zh_TW": "下週一出健檢結果。",
-      "zh_CN": "下周一出体检结果。",
-      "ko": "다음 주 월요일에 건강검진 결과가 나옵니다.",
-      "zh_HK": "下星期一會出身體檢查嘅結果。",
-      "fr": "Les résultats du bilan de santé seront connus lundi prochain."
+      "ja": "<ruby>来週<rt>らいしゅう</rt></ruby>の<ruby>月曜日<rt>げつようび</rt></ruby>に<ruby>試験<rt>しけん</rt></ruby>の<ruby>結果<rt>けっか</rt></ruby>が<ruby>出<rt>で</rt></ruby>ます。",
+      "en": "The exam results will come out next Monday.",
+      "zh_TW": "考試結果會在下週一公布。",
+      "zh_CN": "考试结果会在下周一公布。",
+      "ko": "다음 주 월요일에 시험 결과가 나와요.",
+      "zh_HK": "下個禮拜一會出考試結果。",
+      "fr": "Les résultats de l'examen sortiront lundi prochain."
     },
     "related": "対義語: 原因（げんいん）",
     "romaji": "kekka"
@@ -45103,13 +45103,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "compter"
     },
     "example": {
-      "ja": "パーティーに<ruby>参加<rt>さんか</rt></ruby>する<ruby>人数<rt>にんずう</rt></ruby>を<ruby>数<rt>かぞ</rt></ruby>えてください。",
-      "en": "Please count the number of people participating in the party.",
-      "zh_TW": "請數一下參加派對的人數。",
-      "zh_CN": "请数一下参加派对的人数。",
-      "ko": "파티에 참가하는 인원수를 세어 주세요.",
-      "zh_HK": "唔該數下參加派對嘅人數。",
-      "fr": "Veuillez compter le nombre de personnes participant à la fête."
+      "ja": "<ruby>財布<rt>さいふ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>のお<ruby>金<rt>かね</rt></ruby>を<ruby>数<rt>かぞ</rt></ruby>えました。",
+      "en": "I counted the money in my wallet.",
+      "zh_TW": "我數了錢包裡的錢。",
+      "zh_CN": "我数了钱包里的钱。",
+      "ko": "지갑 안에 있는 돈을 세었어요.",
+      "zh_HK": "我數咗銀包入面嘅錢。",
+      "fr": "J'ai compté l'argent dans mon portefeuille."
     },
     "related": "一段動詞",
     "romaji": "kazoeru / kazoemasu"
@@ -45219,13 +45219,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "échanger / remplacer"
     },
     "example": {
-      "ja": "<ruby>電球<rt>でんきゅう</rt></ruby>が<ruby>切<rt>き</rt></ruby>れたので、<ruby>新<rt>あたら</rt></ruby>しいものと<ruby>取り替<rt>とりか</rt></ruby>えました。",
-      "en": "The lightbulb burned out, so I replaced it with a new one.",
-      "zh_TW": "燈泡壞了，所以換了一個新的。",
-      "zh_CN": "灯泡坏了，所以换了一个新的。",
-      "ko": "전구가 나가서 새것으로 갈아 끼웠습니다.",
-      "zh_HK": "個燈膽燒咗，所以換咗個新嘅。",
-      "fr": "L'ampoule a grillé, je l'ai donc remplacée par une neuve."
+      "ja": "このシャツは<ruby>小<rt>ちい</rt></ruby>さいので、<ruby>大<rt>おお</rt></ruby>きいものと<ruby>取<rt>と</rt></ruby>り<ruby>替<rt>か</rt></ruby>えてもらいました。",
+      "en": "This shirt was small, so I had it exchanged for a bigger one.",
+      "zh_TW": "這件襯衫太小了，所以我請店家幫我換了一件大的。",
+      "zh_CN": "这件衬衫太小了，所以我请店员换了一件大的。",
+      "ko": "이 셔츠가 작아서 큰 것으로 교환받았어요.",
+      "zh_HK": "呢件恤衫細咗啲，所以我叫店員幫我換咗件大啲嘅。",
+      "fr": "Cette chemise était trop petite, alors je l'ai fait échanger contre une plus grande."
     },
     "related": "一段動詞 / 類義語: 交換する",
     "romaji": "torikaeru / torikaemasu"
@@ -45335,13 +45335,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "design / modèle"
     },
     "example": {
-      "ja": "このバッグはシンプルでデザインがとても<ruby>素敵<rt>すてき</rt></ruby>です。",
-      "en": "This bag is simple and has a very lovely design.",
-      "zh_TW": "這個包包很簡約，設計非常漂亮。",
-      "zh_CN": "这个包很简约，款式非常漂亮。",
-      "ko": "이 가방은 심플하고 디자인이 매우 멋집니다.",
-      "zh_HK": "呢個袋好簡約，款式設計好靚。",
-      "fr": "Ce sac est simple et son design est très joli."
+      "ja": "このかばんは<ruby>色<rt>いろ</rt></ruby>もデザインもとてもきれいです。",
+      "en": "Both the color and the design of this bag are very pretty.",
+      "zh_TW": "這個包包的顏色和設計都非常漂亮。",
+      "zh_CN": "这个包的颜色和设计都非常漂亮。",
+      "ko": "이 가방은 색깔도 디자인도 아주 예뻐요.",
+      "zh_HK": "呢個袋無論顏色定設計都好靚。",
+      "fr": "La couleur et le design de ce sac sont tous les deux très jolis."
     },
     "related": "名詞・サ変動詞",
     "romaji": "dezain"
@@ -45538,13 +45538,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "cadeau / présent"
     },
     "example": {
-      "ja": "<ruby>母<rt>はは</rt></ruby>の<ruby>日<rt>ひ</rt></ruby>に<ruby>感謝<rt>かんしゃ</rt></ruby>の<ruby>気持<rt>きも</rt></ruby>ちを<ruby>込<rt>こ</rt></ruby>めて<ruby>贈り物<rt>おくりもの</rt></ruby>をしました。",
-      "en": "I gave a gift filled with gratitude on Mother's Day.",
-      "zh_TW": "在母親節那天，我懷著感謝的心情送了禮物。",
-      "zh_CN": "在母亲节那天，我怀着感谢的心情送了礼物。",
-      "ko": "어머니날에 감사의 마음을 담아 선물을 했습니다.",
-      "zh_HK": "喺母親節嗰日，我懷住感謝嘅心意送咗份禮物。",
-      "fr": "J'ai offert un cadeau plein de gratitude pour la fête des Mères."
+      "ja": "<ruby>母<rt>はは</rt></ruby>の<ruby>誕生日<rt>たんじょうび</rt></ruby>に<ruby>贈<rt>おく</rt></ruby>り<ruby>物<rt>もの</rt></ruby>を<ruby>買<rt>か</rt></ruby>いました。",
+      "en": "I bought a gift for my mother's birthday.",
+      "zh_TW": "我為媽媽的生日買了禮物。",
+      "zh_CN": "我为妈妈的生日买了礼物。",
+      "ko": "어머니 생신에 선물을 샀어요.",
+      "zh_HK": "我買咗份禮物送畀媽咪慶祝生日。",
+      "fr": "J'ai acheté un cadeau pour l'anniversaire de ma mère."
     },
     "related": "類義語: プレゼント",
     "romaji": "okurimono"
@@ -45741,13 +45741,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "aîné / senior (école, travail)"
     },
     "example": {
-      "ja": "わからないことがあったら、<ruby>職場<rt>しょくば</rt></ruby>の<ruby>先輩<rt>せんぱい</rt></ruby>に<ruby>何<rt>なん</rt></ruby>でも<ruby>聞<rt>き</rt></ruby>いてください。",
-      "en": "If there is anything you don't understand, please ask your workplace seniors anything.",
-      "zh_TW": "如果有不明白的地方，請儘管問職場的前輩。",
-      "zh_CN": "如果有不明白的地方，请尽管问职场的前辈。",
-      "ko": "모르는 것이 있으면 직장 선배에게 무엇이든 물어보세요.",
-      "zh_HK": "如果有唔明嘅地方，隨便問公司嘅前輩啦。",
-      "fr": "S'il y a quelque chose que vous ne comprenez pas, n'hésitez pas à demander à vos aînés au travail."
+      "ja": "わからないことがあったら、<ruby>会社<rt>かいしゃ</rt></ruby>の<ruby>先輩<rt>せんぱい</rt></ruby>に<ruby>何<rt>なん</rt></ruby>でも<ruby>聞<rt>き</rt></ruby>いてください。",
+      "en": "If there is anything you don't understand, please ask your senior colleagues at work anything.",
+      "zh_TW": "如果有不懂的地方，什麼都可以問公司的前輩。",
+      "zh_CN": "如果有不明白的地方，什么都可以问公司的前辈。",
+      "ko": "모르는 것이 있으면 회사 선배에게 무엇이든 물어보세요.",
+      "zh_HK": "有咩唔明嘅話，咩都可以問公司嘅前輩。",
+      "fr": "Si vous ne comprenez pas quelque chose, demandez n'importe quoi aux collègues plus expérimentés."
     },
     "related": "対義語: 後輩（こうはい）",
     "romaji": "senpai"
@@ -45799,13 +45799,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "supérieur hiérarchique / patron"
     },
     "example": {
-      "ja": "<ruby>出張<rt>しゅっちょう</rt></ruby>のスケジュールについて、<ruby>上司<rt>じょうし</rt></ruby>に<ruby>相談<rt>そうだん</rt></ruby>しました。",
-      "en": "I consulted my boss about the business trip schedule.",
-      "zh_TW": "關於出差的日程，我和上司商量了一下。",
-      "zh_CN": "关于出差的日程，我和上司商量了一下。",
-      "ko": "출장 스케줄에 대해 상사에게 상담했습니다.",
-      "zh_HK": "關於出差嘅行程，我同上司傾過。",
-      "fr": "J'ai consulté mon supérieur au sujet du programme du voyage d'affaires."
+      "ja": "<ruby>仕事<rt>しごと</rt></ruby>のことで、<ruby>上司<rt>じょうし</rt></ruby>に<ruby>相談<rt>そうだん</rt></ruby>しました。",
+      "en": "I consulted my boss about work.",
+      "zh_TW": "我為了工作的事找上司商量了。",
+      "zh_CN": "我为了工作的事找上司商量了。",
+      "ko": "일 때문에 상사와 상담했어요.",
+      "zh_HK": "我為咗工作嘅事搵咗上司商量。",
+      "fr": "J'ai consulté mon supérieur au sujet du travail."
     },
     "related": "対義語: 部下（ぶか）",
     "romaji": "joushi"
@@ -45886,13 +45886,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "chef de section / chef de service"
     },
     "example": {
-      "ja": "<ruby>作成<rt>さくせい</rt></ruby>したレポートを<ruby>鈴木<rt>すずき</rt></ruby><ruby>課長<rt>かちょう</rt></ruby>にチェックしていただきました。",
-      "en": "I had Section Manager Suzuki check the report I prepared.",
-      "zh_TW": "我請鈴木課長檢查了我寫的報告。",
-      "zh_CN": "我请铃木科长检查了我写的报告。",
-      "ko": "작성한 보고서를 스즈키 과장님께 확인받았습니다.",
-      "zh_HK": "我請鈴木課長幫我檢查咗份報告。",
-      "fr": "J'ai fait vérifier le rapport que j'ai rédigé par le chef de section Suzuki."
+      "ja": "<ruby>書<rt>か</rt></ruby>いたレポートを<ruby>鈴木<rt>すずき</rt></ruby><ruby>課長<rt>かちょう</rt></ruby>に<ruby>見<rt>み</rt></ruby>ていただきました。",
+      "en": "I had Section Manager Suzuki look over the report I wrote.",
+      "zh_TW": "我請鈴木課長幫我看了寫好的報告。",
+      "zh_CN": "我请铃木科长帮我看了写好的报告。",
+      "ko": "작성한 보고서를 스즈키 과장님께 봐 달라고 부탁드렸어요.",
+      "zh_HK": "我請咗鈴木課長幫我睇我寫嘅報告。",
+      "fr": "J'ai demandé au chef de section Suzuki de relire le rapport que j'ai écrit."
     },
     "related": "役職名",
     "romaji": "kachou"
@@ -46031,13 +46031,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "mari / époux (de quelqu'un d'autre)"
     },
     "example": {
-      "ja": "<ruby>鈴木<rt>すずき</rt></ruby>さんのご<ruby>主人<rt>しゅじん</rt></ruby>は、<ruby>先月<rt>せんげつ</rt></ruby>からロンドンへ<ruby>出張<rt>しゅっちょう</rt></ruby>していらっしゃいます。",
-      "en": "Ms. Suzuki's husband has been on a business trip to London since last month.",
-      "zh_TW": "鈴木小姐的先生從上個月起去倫敦出差了。",
-      "zh_CN": "铃木小姐的先生从上个月起去伦敦出差了。",
-      "ko": "스즈키 씨의 남편분은 지난달부터 런던으로 출장을 가 계십니다.",
-      "zh_HK": "鈴木小姐嘅先生由上個月開始去咗倫敦出差。",
-      "fr": "Le mari de Mme Suzuki est en voyage d'affaires à Londres depuis le mois dernier."
+      "ja": "<ruby>鈴木<rt>すずき</rt></ruby>さんのご<ruby>主人<rt>しゅじん</rt></ruby>は、<ruby>今<rt>いま</rt></ruby>ロンドンにいらっしゃいます。",
+      "en": "Mrs. Suzuki's husband is in London right now.",
+      "zh_TW": "鈴木太太的先生現在在倫敦。",
+      "zh_CN": "铃木女士的先生现在在伦敦。",
+      "ko": "스즈키 씨의 남편분은 지금 런던에 계십니다.",
+      "zh_HK": "鈴木太太嘅先生而家喺倫敦。",
+      "fr": "Le mari de Mme Suzuki est à Londres en ce moment."
     },
     "related": "自分の夫: 夫（おっと）・主人",
     "romaji": "goshujin"
@@ -46176,13 +46176,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "lettre de recommandation"
     },
     "example": {
-      "ja": "<ruby>大学院<rt>だいがくいん</rt></ruby>に<ruby>進学<rt>しんがく</rt></ruby>するため、<ruby>教授<rt>きょうじゅ</rt></ruby>に<ruby>推薦<rt>すいせん</rt></ruby><ruby>状<rt>じょう</rt></ruby>をお<ruby>願<rt>ねが</rt></ruby>いしました。",
-      "en": "To go on to graduate school, I asked my professor for a letter of recommendation.",
-      "zh_TW": "為了考研究所，我拜託教授寫了推薦信。",
-      "zh_CN": "为了考研究生，我拜托教授写了推荐信。",
-      "ko": "대학원에 진학하기 위해 교수님께 추천서를 부탁드렸습니다.",
-      "zh_HK": "為咗升讀研究院，我拜託教授幫我寫推薦信。",
-      "fr": "Pour entrer à l'école doctorale, j'ai demandé une lettre de recommandation à mon professeur."
+      "ja": "<ruby>大学<rt>だいがく</rt></ruby>に<ruby>入<rt>はい</rt></ruby>るために、<ruby>先生<rt>せんせい</rt></ruby>に<ruby>推薦状<rt>すいせんじょう</rt></ruby>を<ruby>書<rt>か</rt></ruby>いていただきました。",
+      "en": "To enter university, I had my teacher write a letter of recommendation for me.",
+      "zh_TW": "為了考大學，我請老師幫我寫了推薦信。",
+      "zh_CN": "为了考大学，我请老师帮我写了推荐信。",
+      "ko": "대학에 입학하기 위해 선생님께 추천서를 써 달라고 부탁드렸어요.",
+      "zh_HK": "為咗入大學，我請咗老師幫我寫推薦信。",
+      "fr": "Pour entrer à l'université, j'ai demandé à mon professeur de m'écrire une lettre de recommandation."
     },
     "related": "表現: 推薦状を書く",
     "romaji": "suisenjou"
@@ -46234,13 +46234,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "être pris en charge / être redevable"
     },
     "example": {
-      "ja": "<ruby>日本<rt>にほん</rt></ruby>にいる<ruby>間<rt>あいだ</rt></ruby>、<ruby>田中<rt>たなか</rt></ruby>さんご<ruby>夫妻<rt>ふさい</rt></ruby>には<ruby>本当<rt>ほんとう</rt></ruby>にお<ruby>世話<rt>せわ</rt></ruby>になりました。",
-      "en": "While I was in Japan, I was truly taken care of by Mr. and Mrs. Tanaka.",
-      "zh_TW": "在日本期間，我真的受到了田中先生夫婦的很多照顧。",
-      "zh_CN": "在日本期间，我真的受到了田中先生夫妇的很多照顾。",
-      "ko": "일본에 있는 동안 다나카 씨 부부에게 정말 신세를 많이 졌습니다.",
-      "zh_HK": "喺日本嗰陣，我真係受到田中先生同太太好多照顧。",
-      "fr": "Pendant mon séjour au Japon, M. et Mme Tanaka se sont vraiment bien occupés de moi."
+      "ja": "<ruby>日本<rt>にほん</rt></ruby>にいる<ruby>間<rt>あいだ</rt></ruby>、<ruby>田中<rt>たなか</rt></ruby>さんには<ruby>本当<rt>ほんとう</rt></ruby>にお<ruby>世話<rt>せわ</rt></ruby>になりました。",
+      "en": "While I was in Japan, Mr. Tanaka took really good care of me.",
+      "zh_TW": "在日本的這段期間，真的非常感謝田中先生的照顧。",
+      "zh_CN": "在日本期间，真的非常感谢田中先生的照顾。",
+      "ko": "일본에 있는 동안 다나카 씨께 정말 신세를 많이 졌습니다.",
+      "zh_HK": "喺日本嗰段時間，真係好多謝田中先生嘅照顧。",
+      "fr": "Pendant mon séjour au Japon, M. Tanaka m'a vraiment beaucoup aidé."
     },
     "related": "挨拶: いつもお世話になっております",
     "romaji": "osewa ni naru"
@@ -46408,13 +46408,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "faire bouillir (de l'eau)"
     },
     "example": {
-      "ja": "コーヒーを<ruby>飲<rt>の</rt></ruby>むために、やかんのお<ruby>湯<rt>ゆ</rt></ruby>を<ruby>沸<rt>わ</rt></ruby>かしました。",
-      "en": "I boiled water in the kettle to drink coffee.",
-      "zh_TW": "為了喝咖啡，我用茶壺燒開了水。",
-      "zh_CN": "为了喝咖啡，我用烧水壶烧开了水。",
-      "ko": "커피를 마시기 위해 주전자 물을 끓였습니다.",
-      "zh_HK": "為咗飲咖啡，我用煲煲滾咗啲水。",
-      "fr": "J'ai fait bouillir de l'eau dans la bouilloire pour boire du café."
+      "ja": "コーヒーを<ruby>飲<rt>の</rt></ruby>むために、お<ruby>湯<rt>ゆ</rt></ruby>を<ruby>沸<rt>わ</rt></ruby>かしました。",
+      "en": "I boiled water to make coffee.",
+      "zh_TW": "為了喝咖啡，我燒了熱水。",
+      "zh_CN": "为了喝咖啡，我烧了热水。",
+      "ko": "커피를 마시려고 물을 끓였어요.",
+      "zh_HK": "為咗沖咖啡，我煲咗滾水。",
+      "fr": "J'ai fait bouillir de l'eau pour boire du café."
     },
     "related": "五段動詞（他動詞） / 自動詞: 沸く",
     "romaji": "wakasu / wakashimasu"
@@ -46611,13 +46611,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "tournevis"
     },
     "example": {
-      "ja": "<ruby>椅子<rt>いす</rt></ruby>のネジが<ruby>緩<rt>ゆる</rt></ruby>んでいたので、ドライバーで<ruby>締<rt>し</rt></ruby>めました。",
-      "en": "The screw on the chair was loose, so I tightened it with a screwdriver.",
-      "zh_TW": "椅子的螺絲鬆了，我用螺絲起子轉緊了。",
-      "zh_CN": "椅子的螺丝松了，我用螺丝刀拧紧了。",
-      "ko": "의자 나사가 느슨해져서 드라이버로 조였습니다.",
-      "zh_HK": "張凳粒螺絲鬆咗，我用螺絲批扭緊返佢。",
-      "fr": "La vis de la chaise était desserrée, je l'ai donc resserrée avec un tournevis."
+      "ja": "このいすを<ruby>直<rt>なお</rt></ruby>すのに、ドライバーが<ruby>必要<rt>ひつよう</rt></ruby>です。",
+      "en": "I need a screwdriver to fix this chair.",
+      "zh_TW": "修理這張椅子需要螺絲起子。",
+      "zh_CN": "修这把椅子需要螺丝刀。",
+      "ko": "이 의자를 고치는 데 드라이버가 필요해요.",
+      "zh_HK": "整返張凳需要一把螺絲批。",
+      "fr": "J'ai besoin d'un tournevis pour réparer cette chaise."
     },
     "related": "道具を表す名詞",
     "romaji": "doraibaa"
@@ -46669,13 +46669,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "outil / ustensile"
     },
     "example": {
-      "ja": "キャンプに<ruby>行<rt>い</rt></ruby>くために<ruby>必要<rt>ひつよう</rt></ruby>な<ruby>道具<rt>どうぐ</rt></ruby>を<ruby>揃<rt>そろ</rt></ruby>えました。",
-      "en": "I gathered the necessary tools to go camping.",
-      "zh_TW": "我備齊了去露營所需的工具。",
-      "zh_CN": "我备齐了去露营所需的工具。",
-      "ko": "캠핑을 가기 위해 필요한 도구를 갖추었습니다.",
-      "zh_HK": "我買齊咗去露營要用嘅工具。",
-      "fr": "J'ai rassemblé le matériel nécessaire pour aller camper."
+      "ja": "<ruby>料理<rt>りょうり</rt></ruby>を<ruby>作<rt>つく</rt></ruby>るために、<ruby>必要<rt>ひつよう</rt></ruby>な<ruby>道具<rt>どうぐ</rt></ruby>を<ruby>準備<rt>じゅんび</rt></ruby>しました。",
+      "en": "I prepared the tools needed for cooking.",
+      "zh_TW": "為了做菜，我準備了需要的工具。",
+      "zh_CN": "为了做菜，我准备了需要的工具。",
+      "ko": "요리를 만들기 위해 필요한 도구를 준비했어요.",
+      "zh_HK": "為咗煮飯，我準備好咗要用嘅工具。",
+      "fr": "J'ai préparé les ustensiles nécessaires pour cuisiner."
     },
     "related": "関連語: 料理の道具",
     "romaji": "dougu"
@@ -47075,13 +47075,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "facile pour écrire"
     },
     "example": {
-      "ja": "このボールペンは<ruby>滑<rt>なめ</rt></ruby>らかでとても<ruby>書<rt>か</rt></ruby>きやすいです。",
-      "en": "This ballpoint pen is smooth and very easy to write with.",
-      "zh_TW": "這支原子筆很順滑，非常好寫。",
-      "zh_CN": "这支圆珠笔很顺滑，非常好写。",
-      "ko": "이 볼펜은 부드러워서 매우 쓰기 편합니다.",
-      "zh_HK": "呢支原子筆好順滑，好好寫。",
-      "fr": "Ce stylo-bille glisse bien et est très agréable pour écrire."
+      "ja": "このペンは<ruby>軽<rt>かる</rt></ruby>くて、とても<ruby>書<rt>か</rt></ruby>きやすいです。",
+      "en": "This pen is light and very easy to write with.",
+      "zh_TW": "這支筆很輕，非常好寫。",
+      "zh_CN": "这支笔很轻，非常好写。",
+      "ko": "이 펜은 가벼워서 아주 쓰기 편해요.",
+      "zh_HK": "呢支筆好輕，非常好寫。",
+      "fr": "Ce stylo est léger et très agréable pour écrire."
     },
     "related": "対義語: 書きにくい",
     "romaji": "kakiyasui"
@@ -47336,13 +47336,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "sûr / en sécurité"
     },
     "example": {
-      "ja": "<ruby>地震<rt>じしん</rt></ruby>が<ruby>起<rt>お</rt></ruby>きたら、まず<ruby>安全<rt>あんぜん</rt></ruby>な<ruby>場所<rt>ばしょ</rt></ruby>へ<ruby>避難<rt>ひなん</rt></ruby>してください。",
-      "en": "If an earthquake occurs, please evacuate to a safe place first.",
-      "zh_TW": "如果發生地震，請先避難到安全的地方。",
-      "zh_CN": "如果发生地震，请先转移到安全的地方。",
-      "ko": "지진이 일어나면 우선 안전한 장소로 대피해 주세요.",
-      "zh_HK": "如果發生地震，請先疏散去安全嘅地方。",
-      "fr": "En cas de tremblement de terre, évacuez d'abord vers un endroit sûr."
+      "ja": "<ruby>地震<rt>じしん</rt></ruby>が<ruby>起<rt>お</rt></ruby>きたら、すぐ<ruby>安全<rt>あんぜん</rt></ruby>な<ruby>場所<rt>ばしょ</rt></ruby>へ<ruby>行<rt>い</rt></ruby>ってください。",
+      "en": "If an earthquake happens, please go to a safe place right away.",
+      "zh_TW": "如果發生地震，請立刻前往安全的地方。",
+      "zh_CN": "如果发生地震，请立刻去安全的地方。",
+      "ko": "지진이 나면 바로 안전한 곳으로 가세요.",
+      "zh_HK": "如果發生地震，要即刻去安全嘅地方。",
+      "fr": "En cas de tremblement de terre, rendez-vous tout de suite dans un endroit sûr."
     },
     "related": "対義語: 危険な（きけんな）",
     "romaji": "anzenna"
@@ -47800,13 +47800,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "certificat de garantie"
     },
     "example": {
-      "ja": "パソコンが<ruby>故障<rt>こしょう</rt></ruby>したときのために、<ruby>保証書<rt>ほしょうしょ</rt></ruby>を<ruby>大切<rt>たいせつ</rt></ruby>に<ruby>保管<rt>ほかん</rt></ruby>しています。",
-      "en": "I keep the warranty card safely in case my computer breaks down.",
-      "zh_TW": "以防電腦出故障，我把保固卡妥善保管著。",
-      "zh_CN": "以防电脑出故障，我把保修卡妥善保管着。",
-      "ko": "컴퓨터가 고장 났을 때를 대비해 보증서를 소중히 보관하고 있습니다.",
-      "zh_HK": "為免部電腦壞咗要整，我好好咁收埋張保養證。",
-      "fr": "Je garde précieusement le certificat de garantie au cas où mon ordinateur tomberait en panne."
+      "ja": "パソコンが<ruby>壊<rt>こわ</rt></ruby>れたときのために、<ruby>保証書<rt>ほしょうしょ</rt></ruby>を<ruby>大切<rt>たいせつ</rt></ruby>に<ruby>箱<rt>はこ</rt></ruby>に<ruby>入<rt>い</rt></ruby>れてあります。",
+      "en": "I keep the warranty card carefully in a box in case my computer breaks.",
+      "zh_TW": "為了以防電腦壞掉，我把保固書好好收在盒子裡。",
+      "zh_CN": "为了防止电脑坏掉，我把保修卡好好放在盒子里。",
+      "ko": "컴퓨터가 고장 날 때를 대비해 보증서를 소중히 상자에 넣어 두었어요.",
+      "zh_HK": "為咗以防電腦壞咗，我將張保養證好好放喺個盒入面。",
+      "fr": "Je garde précieusement la carte de garantie dans une boîte au cas où mon ordinateur tomberait en panne."
     },
     "related": "複合名詞",
     "romaji": "hoshousho"
@@ -47974,13 +47974,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "avoir un goût (de)"
     },
     "example": {
-      "ja": "このキャンディーは<ruby>爽<rt>さわ</rt></ruby>やかなレモンの<ruby>味<rt>あじ</rt></ruby>がします。",
-      "en": "This candy tastes like refreshing lemon.",
-      "zh_TW": "這顆糖有清爽的檸檬味。",
-      "zh_CN": "这颗糖有清爽的柠檬味。",
-      "ko": "이 사탕은 상쾌한 레몬 맛이 납니다.",
-      "zh_HK": "呢粒糖有好清新嘅檸檬味。",
-      "fr": "Ce bonbon a un goût rafraîchissant de citron."
+      "ja": "このケーキはレモンの<ruby>味<rt>あじ</rt></ruby>がして、おいしいです。",
+      "en": "This cake tastes like lemon and is delicious.",
+      "zh_TW": "這個蛋糕有檸檬的味道，很好吃。",
+      "zh_CN": "这个蛋糕有柠檬的味道，很好吃。",
+      "ko": "이 케이크는 레몬 맛이 나서 맛있어요.",
+      "zh_HK": "呢件蛋糕有檸檬味，好好食。",
+      "fr": "Ce gâteau a un goût de citron et il est délicieux."
     },
     "related": "五感表現（味覚）",
     "romaji": "aji ga suru"
@@ -48322,13 +48322,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "faire boire / laisser boire"
     },
     "example": {
-      "ja": "<ruby>熱<rt>ねつ</rt></ruby>がある<ruby>子<rt>こ</rt></ruby>どもに<ruby>薬<rt>くすり</rt></ruby>を<ruby>飲<rt>の</rt></ruby>ませて、<ruby>早<rt>はや</rt></ruby>く<ruby>寝<rt>ね</rt></ruby>かせました。",
-      "en": "I gave medicine to my child who had a fever and put them to bed early.",
-      "zh_TW": "我給發燒的孩子喝了藥，讓他早點睡下了。",
-      "zh_CN": "我给发烧的孩子喝了药，让他早点睡下了。",
-      "ko": "열이 있는 아이에게 약을 먹이고 일찍 재웠습니다.",
-      "zh_HK": "我餵咗發燒嘅小朋友食藥，再氹佢早啲瞓。",
-      "fr": "J'ai fait boire son médicament à mon enfant qui avait de la fièvre et je l'ai couché tôt."
+      "ja": "<ruby>母<rt>はは</rt></ruby>は<ruby>熱<rt>ねつ</rt></ruby>がある<ruby>弟<rt>おとうと</rt></ruby>に<ruby>薬<rt>くすり</rt></ruby>を<ruby>飲<rt>の</rt></ruby>ませました。",
+      "en": "My mother had my younger brother, who had a fever, take medicine.",
+      "zh_TW": "媽媽讓發燒的弟弟吃了藥。",
+      "zh_CN": "妈妈让发烧的弟弟吃了药。",
+      "ko": "어머니께서 열이 나는 남동생에게 약을 먹이셨어요.",
+      "zh_HK": "媽咪畀發緊燒嘅細佬食咗藥。",
+      "fr": "Ma mère a fait prendre un médicament à mon petit frère qui avait de la fièvre."
     },
     "related": "「飲む」（五段）の使役形",
     "romaji": "nomaseru"
@@ -48496,13 +48496,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "faire ranger"
     },
     "example": {
-      "ja": "<ruby>散<rt>ち</rt></ruby>らかったおもちゃを<ruby>子<rt>こ</rt></ruby>どもに<ruby>自分<rt>じぶん</rt></ruby>で<ruby>片付<rt>かたづ</rt></ruby>けさせました。",
-      "en": "I made my child tidy up the scattered toys by themselves.",
-      "zh_TW": "我讓孩子自己把亂七八糟的玩具收拾好。",
-      "zh_CN": "我让孩子自己把乱七八糟的玩具收拾好。",
-      "ko": "어질러진 장난감을 아이가 스스로 치우게 했습니다.",
-      "zh_HK": "我叫小朋友自己執返好晒啲亂七八糟嘅玩具。",
-      "fr": "J'ai fait ranger ses jouets éparpillés à mon enfant lui-même."
+      "ja": "<ruby>母<rt>はは</rt></ruby>は<ruby>弟<rt>おとうと</rt></ruby>に<ruby>部屋<rt>へや</rt></ruby>のおもちゃを<ruby>片付<rt>かたづ</rt></ruby>けさせました。",
+      "en": "My mother made my younger brother tidy up the toys in his room.",
+      "zh_TW": "媽媽叫弟弟把房間裡的玩具收拾好。",
+      "zh_CN": "妈妈让弟弟把房间里的玩具收拾好。",
+      "ko": "어머니께서 남동생에게 방의 장난감을 치우게 하셨어요.",
+      "zh_HK": "媽咪叫細佬執返好間房啲玩具。",
+      "fr": "Ma mère a fait ranger les jouets de la chambre à mon petit frère."
     },
     "related": "「片付ける」（一段）の使役形",
     "romaji": "katazukesaseru"
@@ -48554,13 +48554,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "laisser se reposer"
     },
     "example": {
-      "ja": "<ruby>課長<rt>かちょう</rt></ruby>は<ruby>体調<rt>たいちょう</rt></ruby>が<ruby>悪<rt>わる</rt></ruby>そうな<ruby>鈴木<rt>すずき</rt></ruby>さんを<ruby>早<rt>はや</rt></ruby>く<ruby>帰<rt>かえ</rt></ruby>らせて<ruby>休<rt>やす</rt></ruby>ませました。",
-      "en": "The section manager let Ms. Suzuki, who looked unwell, go home early and rest.",
-      "zh_TW": "課長讓看起來身體不舒服的鈴木小姐早點回家休息了。",
-      "zh_CN": "科长让看起来身体不舒服的铃木小姐早点回家休息了。",
-      "ko": "과장님은 몸 상태가 안 좋아 보이는 스즈키 씨를 일찍 퇴근시켜 쉬게 했습니다.",
-      "zh_HK": "課長見鈴木小姐好似唔係幾舒服，就俾佢早啲返屋企休息。",
-      "fr": "Le chef de section a laissé Mme Suzuki, qui semblait souffrante, rentrer tôt pour se reposer."
+      "ja": "<ruby>課長<rt>かちょう</rt></ruby>は<ruby>風邪<rt>かぜ</rt></ruby>をひいた<ruby>鈴木<rt>すずき</rt></ruby>さんを<ruby>家<rt>いえ</rt></ruby>で<ruby>休<rt>やす</rt></ruby>ませました。",
+      "en": "The section manager let Suzuki, who caught a cold, rest at home.",
+      "zh_TW": "課長讓感冒的鈴木在家休息。",
+      "zh_CN": "科长让感冒的铃木在家休息。",
+      "ko": "과장님은 감기에 걸린 스즈키 씨를 집에서 쉬게 했어요.",
+      "zh_HK": "課長畀感冒嘅鈴木返屋企休息。",
+      "fr": "Le chef de section a laissé Suzuki se reposer chez lui car il avait attrapé un rhume."
     },
     "related": "「休む」（五段）の使役形",
     "romaji": "yasumaseru"
@@ -48670,13 +48670,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "être obligé d'écrire"
     },
     "example": {
-      "ja": "<ruby>宿題<rt>しゅくだい</rt></ruby>を<ruby>忘<rt>わす</rt></ruby>れて、<ruby>先生<rt>せんせい</rt></ruby>に<ruby>反省<rt>はんせい</rt></ruby><ruby>文<rt>ぶん</rt></ruby>を3<ruby>枚<rt>まい</rt></ruby>も<ruby>書<rt>か</rt></ruby>かされました。",
-      "en": "I forgot my homework and was made by the teacher to write three pages of a reflection essay.",
-      "zh_TW": "因為忘記帶作業，被老師罰寫了三頁悔過書。",
-      "zh_CN": "因为忘带作业，被老师罚写了三页检讨书。",
-      "ko": "숙제를 잊어버려서 선생님께 반성문을 3장이나 쓰게 되었습니다.",
-      "zh_HK": "因為唔記得交功課，俾老師罰寫咗三張悔過書。",
-      "fr": "Comme j'avais oublié mes devoirs, le professeur m'a obligé à écrire trois pages de réflexion."
+      "ja": "<ruby>宿題<rt>しゅくだい</rt></ruby>を<ruby>忘<rt>わす</rt></ruby>れて、<ruby>先生<rt>せんせい</rt></ruby>に<ruby>漢字<rt>かんじ</rt></ruby>を50<ruby>回<rt>かい</rt></ruby>も<ruby>書<rt>か</rt></ruby>かされました。",
+      "en": "I forgot my homework, so the teacher made me write the kanji 50 times.",
+      "zh_TW": "因為忘了寫作業，老師罰我把漢字寫了五十遍。",
+      "zh_CN": "因为忘了写作业，老师罚我把汉字写了五十遍。",
+      "ko": "숙제를 잊어버려서 선생님께 한자를 50번이나 쓰게 되었어요.",
+      "zh_HK": "因為唔記得做功課，畀老師罰抄咗五十次漢字。",
+      "fr": "Comme j'avais oublié mes devoirs, le professeur m'a fait écrire les kanjis cinquante fois."
     },
     "related": "「書く」（五段）の使役受身形",
     "romaji": "kakasareru"
@@ -48989,13 +48989,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "voir / regarder (honorifique)"
     },
     "example": {
-      "ja": "<ruby>部長<rt>ぶちょう</rt></ruby>、こちらの<ruby>新<rt>あたら</rt></ruby>しい<ruby>資料<rt>しりょう</rt></ruby>はもうご<ruby>覧<rt>らん</rt></ruby>になりましたか。",
-      "en": "Director, have you already looked at this new document?",
-      "zh_TW": "部長，這份新資料您已經看過了嗎？",
-      "zh_CN": "部长，这份新资料您已经看过了吗？",
-      "ko": "부장님, 이쪽의 새로운 자료는 벌써 보셨습니까?",
-      "zh_HK": "部長，呢份新資料你已經過目未呀？",
-      "fr": "Monsieur le directeur, avez-vous déjà consulté ce nouveau document ?"
+      "ja": "<ruby>部長<rt>ぶちょう</rt></ruby>、<ruby>今日<rt>きょう</rt></ruby>の<ruby>新聞<rt>しんぶん</rt></ruby>はもうご<ruby>覧<rt>らん</rt></ruby>になりましたか。",
+      "en": "Manager, have you already looked at today's newspaper?",
+      "zh_TW": "部長，您已經看過今天的報紙了嗎？",
+      "zh_CN": "部长，您已经看过今天的报纸了吗？",
+      "ko": "부장님, 오늘 신문은 벌써 보셨습니까?",
+      "zh_HK": "部長，請問您睇咗今日份報紙未呀？",
+      "fr": "Monsieur le directeur, avez-vous déjà lu le journal d'aujourd'hui ?"
     },
     "related": "「見る」の尊敬語",
     "romaji": "goranninaru / goranninarimasu"
@@ -49366,13 +49366,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "faire (humble)"
     },
     "example": {
-      "ja": "<ruby>詳<rt>くわ</rt></ruby>しい<ruby>日程<rt>にってい</rt></ruby>が<ruby>決<rt>き</rt></ruby>まりましたら、すぐにご<ruby>連絡<rt>れんらく</rt></ruby>いたします。",
-      "en": "Once the detailed schedule is decided, I will contact you immediately.",
-      "zh_TW": "詳細日程定下來後，我會馬上聯繫您。",
-      "zh_CN": "详细日程定下来后，我会马上联系您。",
-      "ko": "자세한 일정이 정해지면 바로 연락드리겠습니다.",
-      "zh_HK": "詳細行程定好之後，我會即刻聯絡你。",
-      "fr": "Dès que le programme détaillé sera fixé, je vous contacterai immédiatement."
+      "ja": "<ruby>会議<rt>かいぎ</rt></ruby>の<ruby>時間<rt>じかん</rt></ruby>が<ruby>決<rt>き</rt></ruby>まりましたら、すぐにご<ruby>連絡<rt>れんらく</rt></ruby>いたします。",
+      "en": "Once the meeting time is decided, I will contact you right away.",
+      "zh_TW": "會議時間決定之後，我會立刻與您聯絡。",
+      "zh_CN": "会议时间确定后，我会立刻与您联系。",
+      "ko": "회의 시간이 정해지면 바로 연락드리겠습니다.",
+      "zh_HK": "開會時間決定好之後，我會即刻聯絡您。",
+      "fr": "Dès que l'heure de la réunion sera fixée, je vous contacterai aussitôt."
     },
     "related": "「する」の謙譲語・丁重語",
     "romaji": "itasu / itashimasu"
@@ -49395,13 +49395,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "savoir / penser (humble)"
     },
     "example": {
-      "ja": "はい、その<ruby>件<rt>けん</rt></ruby>につきましてはよく<ruby>存<rt>ぞん</rt></ruby>じております。",
-      "en": "Yes, I am well aware of that matter.",
-      "zh_TW": "是的，關於那件事我很清楚。",
-      "zh_CN": "是的，关于那件事我很清楚。",
-      "ko": "네, 그 건에 대해서는 잘 알고 있습니다.",
-      "zh_HK": "係，關於嗰件事我都好清楚。",
-      "fr": "Oui, je suis tout à fait au courant de cette affaire."
+      "ja": "はい、<ruby>田中<rt>たなか</rt></ruby><ruby>部長<rt>ぶちょう</rt></ruby>のことはよく<ruby>存<rt>ぞん</rt></ruby>じております。",
+      "en": "Yes, I know Manager Tanaka very well.",
+      "zh_TW": "是的，我非常了解田中部長。",
+      "zh_CN": "是的，我非常熟悉田中部长。",
+      "ko": "네, 다나카 부장님에 대해서는 잘 알고 있습니다.",
+      "zh_HK": "係呀，我好認識田中部長。",
+      "fr": "Oui, je connais très bien le directeur Tanaka."
     },
     "related": "「知る・思う」の謙譲語（否定: 存じません）",
     "romaji": "zonjiru / zonjimasu"
@@ -49540,13 +49540,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "excusez-moi / je prends congé"
     },
     "example": {
-      "ja": "それでは、お<ruby>先<rt>さき</rt></ruby>に<ruby>失礼<rt>しつれい</rt></ruby>いたします。",
-      "en": "Well then, please excuse me for leaving before you.",
-      "zh_TW": "那麼，我先告辭了。",
-      "zh_CN": "那么，我先告辞了。",
-      "ko": "그럼 먼저 실례하겠습니다(퇴근하겠습니다).",
-      "zh_HK": "咁我走先喇，失禮晒。",
-      "fr": "Sur ce, je vous prie de m'excuser, je pars en premier."
+      "ja": "<ruby>今日<rt>きょう</rt></ruby>はこれで<ruby>失礼<rt>しつれい</rt></ruby>いたします。また<ruby>明日<rt>あした</rt></ruby>よろしくお<ruby>願<rt>ねが</rt></ruby>いいたします。",
+      "en": "I will take my leave for today. Thank you, and see you tomorrow.",
+      "zh_TW": "今天我就先告辭了。明天也請多多指教。",
+      "zh_CN": "今天我就先告辞了。明天也请多多关照。",
+      "ko": "오늘은 이만 실례하겠습니다. 내일도 잘 부탁드립니다.",
+      "zh_HK": "今日我就先告辭喇。聽日都請多多指教。",
+      "fr": "Je vais prendre congé pour aujourd'hui. À demain et merci encore."
     },
     "related": "入退室や退勤時の挨拶",
     "romaji": "shitsureiitashimasu"
@@ -49714,13 +49714,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "se rassembler / se réunir"
     },
     "example": {
-      "ja": "<ruby>明日<rt>あした</rt></ruby>の<ruby>朝<rt>あさ</rt></ruby>9<ruby>時<rt>じ</rt></ruby>に<ruby>駅<rt>えき</rt></ruby>の<ruby>改札<rt>かいさつ</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>に<ruby>集<rt>あつ</rt></ruby>まってください。",
-      "en": "Please gather in front of the station ticket gate at 9 a.m. tomorrow.",
-      "zh_TW": "請明天早上九點在車站剪票口前集合。",
-      "zh_CN": "请明天早上九点在车站检票口前集合。",
-      "ko": "내일 아침 9시에 역 개찰구 앞에 모여 주세요.",
-      "zh_HK": "聽日朝早九點請喺車站入閘機前面集合。",
-      "fr": "Veuillez vous rassembler devant les portillons de la gare demain matin à 9 heures."
+      "ja": "<ruby>明日<rt>あした</rt></ruby>の<ruby>朝<rt>あさ</rt></ruby>9<ruby>時<rt>じ</rt></ruby>に、<ruby>駅<rt>えき</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>に<ruby>集<rt>あつ</rt></ruby>まってください。",
+      "en": "Please gather in front of the station at 9:00 tomorrow morning.",
+      "zh_TW": "請明天早上九點在車站前面集合。",
+      "zh_CN": "请明天早上九点在车站前面集合。",
+      "ko": "내일 아침 9시에 역 앞에 모여 주세요.",
+      "zh_HK": "請聽朝九點喺車站前面集合。",
+      "fr": "Veuillez vous rassembler devant la gare demain matin à neuf heures."
     },
     "related": "五段動詞（自動詞） / 他動詞: 集める",
     "romaji": "atsumaru / atsumarimasu"
@@ -49743,13 +49743,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "bouger / fonctionner"
     },
     "example": {
-      "ja": "<ruby>電池<rt>でんち</rt></ruby>を<ruby>入れ替<rt>いれか</rt></ruby>えたら、<ruby>時計<rt>とけい</rt></ruby>がまた<ruby>動<rt>うご</rt></ruby>き<ruby>始<rt>はじ</rt></ruby>めました。",
-      "en": "When I replaced the battery, the clock started working again.",
-      "zh_TW": "換了電池之後，時鐘又開始走了。",
-      "zh_CN": "换了电池之后，钟又开始走了。",
-      "ko": "건전지를 갈아 끼웠더니 시계가 다시 움직이기 시작했습니다.",
-      "zh_HK": "換咗電芯之後，個鐘又開始行返喇。",
-      "fr": "Quand j'ai changé la pile, l'horloge s'est remise à fonctionner."
+      "ja": "<ruby>古<rt>ふる</rt></ruby>い<ruby>時計<rt>とけい</rt></ruby>を<ruby>直<rt>なお</rt></ruby>したら、また<ruby>動<rt>うご</rt></ruby>き<ruby>始<rt>はじ</rt></ruby>めました。",
+      "en": "After I fixed the old clock, it started working again.",
+      "zh_TW": "修好舊時鐘之後，它又開始動了。",
+      "zh_CN": "修好旧时钟后，它又开始走了。",
+      "ko": "오래된 시계를 고쳤더니 다시 움직이기 시작했어요.",
+      "zh_HK": "整返好個舊鐘之後，佢又再行返喇。",
+      "fr": "Quand j'ai réparé la vieille horloge, elle s'est remise à marcher."
     },
     "related": "五段動詞（自動詞） / 他動詞: 動かす",
     "romaji": "ugoku / ugokimasu"
@@ -50120,13 +50120,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "faire du bruit / chahuter"
     },
     "example": {
-      "ja": "<ruby>電車<rt>でんしゃ</rt></ruby>や<ruby>図書館<rt>としょかん</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で<ruby>大声<rt>おおごえ</rt></ruby>で<ruby>騒<rt>さわ</rt></ruby>いではいけません。",
-      "en": "You must not make a loud racket inside trains or libraries.",
-      "zh_TW": "在電車或圖書館裡不可以大聲喧嘩。",
-      "zh_CN": "在电车或图书馆里不可以大声喧哗。",
-      "ko": "전철이나 도서관 안에서 큰 소리로 떠들면 안 됩니다.",
-      "zh_HK": "喺電車或者圖書館入面唔可以大聲喧嘩。",
-      "fr": "Il ne faut pas faire de bruit à voix haute dans le train ou à la bibliothèque."
+      "ja": "<ruby>図書館<rt>としょかん</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で<ruby>騒<rt>さわ</rt></ruby>いではいけません。",
+      "en": "You must not make noise inside the library.",
+      "zh_TW": "在圖書館裡面不可以吵鬧。",
+      "zh_CN": "在图书馆里面不可以吵闹。",
+      "ko": "도서관 안에서 떠들면 안 돼요.",
+      "zh_HK": "唔可以喺圖書館入面嘈喧巴閉。",
+      "fr": "Il est interdit de faire du bruit dans la bibliothèque."
     },
     "related": "五段動詞",
     "romaji": "sawagu / sawagimasu"
@@ -50294,13 +50294,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "tourner / faire le tour"
     },
     "example": {
-      "ja": "<ruby>風<rt>かぜ</rt></ruby>が<ruby>吹<rt>ふ</rt></ruby>いて、<ruby>丘<rt>おか</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>の<ruby>風車<rt>かざぐるま</rt></ruby>がゆっくり<ruby>回<rt>まわ</rt></ruby>っています。",
-      "en": "The wind is blowing, and the windmill on the hill is turning slowly.",
-      "zh_TW": "風吹過來，山丘上的風車正慢慢地轉動著。",
-      "zh_CN": "风吹过来，山丘上的风车正慢慢地转动着。",
-      "ko": "바람이 불어서 언덕 위의 풍차가 천천히 돌고 있습니다.",
-      "zh_HK": "吹緊風，山丘上面嘅風車慢慢咁轉緊。",
-      "fr": "Le vent souffle et le moulin sur la colline tourne lentement."
+      "ja": "<ruby>京都<rt>きょうと</rt></ruby>の<ruby>有名<rt>ゆうめい</rt></ruby>なお<ruby>寺<rt>てら</rt></ruby>をいろいろ<ruby>回<rt>まわ</rt></ruby>りました。",
+      "en": "I went around visiting various famous temples in Kyoto.",
+      "zh_TW": "我走訪了京都許多有名的寺廟。",
+      "zh_CN": "我游览了京都许多有名的寺庙。",
+      "ko": "교토의 유명한 절을 여러 곳 둘러보았어요.",
+      "zh_HK": "我行勻咗京都好多出名嘅寺廟。",
+      "fr": "J'ai fait le tour de plusieurs temples célèbres de Kyoto."
     },
     "related": "五段動詞（自動詞） / 他動詞: 回す",
     "romaji": "mawaru / mawarimasu"
@@ -50323,13 +50323,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "s'excuser / demander pardon"
     },
     "example": {
-      "ja": "<ruby>約束<rt>やくそく</rt></ruby>の<ruby>時間<rt>じかん</rt></ruby>を<ruby>間違<rt>まちが</rt></ruby>えてしまい、<ruby>鈴木<rt>すずき</rt></ruby>さんに<ruby>素直<rt>すなお</rt></ruby>に<ruby>謝<rt>あやま</rt></ruby>りました。",
-      "en": "I got the appointment time wrong and sincerely apologized to Ms. Suzuki.",
-      "zh_TW": "我搞錯了約定的時間，誠懇地向鈴木小姐道了歉。",
-      "zh_CN": "我搞错了约定的时间，诚恳地向铃木小姐道了歉。",
-      "ko": "약속 시간을 착각해서 스즈키 씨에게 솔직하게 사과했습니다.",
-      "zh_HK": "我搞錯咗約定嘅時間，好誠懇咁同鈴木小姐道歉。",
-      "fr": "Je me suis trompé d'heure de rendez-vous et je me suis sincèrement excusé auprès de Mme Suzuki."
+      "ja": "<ruby>約束<rt>やくそく</rt></ruby>の<ruby>時間<rt>じかん</rt></ruby>に<ruby>遅<rt>おく</rt></ruby>れてしまい、<ruby>鈴木<rt>すずき</rt></ruby>さんに<ruby>謝<rt>あやま</rt></ruby>りました。",
+      "en": "I was late for our appointment, so I apologized to Suzuki.",
+      "zh_TW": "因為約會遲到了，我向鈴木先生道了歉。",
+      "zh_CN": "因为约会迟到了，我向铃木先生道了歉。",
+      "ko": "약속 시간에 늦어 버려서 스즈키 씨에게 사과했어요.",
+      "zh_HK": "因為約咗時間遲到，我同鈴木先生道咗歉。",
+      "fr": "Comme je suis arrivé en retard au rendez-vous, je me suis excusé auprès de Suzuki."
     },
     "related": "五段動詞",
     "romaji": "ayamaru / ayamarimasu"
@@ -50439,13 +50439,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "penser / réfléchir"
     },
     "example": {
-      "ja": "<ruby>卒業<rt>そつぎょう</rt></ruby>した<ruby>後<rt>あと</rt></ruby>の<ruby>進路<rt>しんろ</rt></ruby>について、いろいろ<ruby>考<rt>かんが</rt></ruby>えています。",
-      "en": "I am thinking about various options for my career path after graduation.",
-      "zh_TW": "我正在考慮畢業後的出路。",
-      "zh_CN": "我正在考虑毕业后的出路。",
-      "ko": "졸업한 후의 진로에 대해 여러 가지로 생각하고 있습니다.",
-      "zh_HK": "我諗緊畢業之後嘅出路。",
-      "fr": "Je réfléchis beaucoup à mon orientation après l'obtention de mon diplôme."
+      "ja": "<ruby>大学<rt>だいがく</rt></ruby>を<ruby>卒業<rt>そつぎょう</rt></ruby>した<ruby>後<rt>あと</rt></ruby>の<ruby>仕事<rt>しごと</rt></ruby>をいろいろ<ruby>考<rt>かんが</rt></ruby>えています。",
+      "en": "I am thinking about various jobs for after graduating from university.",
+      "zh_TW": "我正在考慮大學畢業後的各種工作。",
+      "zh_CN": "我正在考虑大学毕业后的各种工作。",
+      "ko": "대학을 졸업한 후의 일에 대해 여러 가지로 생각하고 있어요.",
+      "zh_HK": "我諗緊大學畢業之後做咩工好。",
+      "fr": "Je réfléchis à différents emplois pour après la fin de mes études universitaires."
     },
     "related": "一段動詞 / 名詞: 考え",
     "romaji": "kangaeru / kangaemasu"
@@ -50468,13 +50468,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "comparer"
     },
     "example": {
-      "ja": "<ruby>二<rt>ふた</rt></ruby>つのパソコンの<ruby>性能<rt>せいのう</rt></ruby>と<ruby>値段<rt>ねだん</rt></ruby>をよく<ruby>比<rt>くら</rt></ruby>べてから<ruby>買<rt>か</rt></ruby>いました。",
-      "en": "I carefully compared the performance and price of the two computers before buying.",
-      "zh_TW": "我仔細比較了兩台電腦的性能和價格後才買。",
-      "zh_CN": "我仔细比较了两台电脑的性能和价格后才买。",
-      "ko": "두 컴퓨터의 성능과 가격을 잘 비교해 본 후에 샀습니다.",
-      "zh_HK": "我仔細比較咗兩部電腦嘅性能同價錢之後先買。",
-      "fr": "J'ai bien comparé les performances et le prix des deux ordinateurs avant d'acheter."
+      "ja": "<ruby>二<rt>ふた</rt></ruby>つのパソコンの<ruby>値段<rt>ねだん</rt></ruby>と<ruby>重<rt>おも</rt></ruby>さをよく<ruby>比<rt>くら</rt></ruby>べてから<ruby>買<rt>か</rt></ruby>いました。",
+      "en": "I carefully compared the price and weight of the two computers before buying one.",
+      "zh_TW": "我仔細比較了兩台電腦的價格和重量之後才買。",
+      "zh_CN": "我仔细比较了两台电脑的价格和重量之后才买的。",
+      "ko": "두 대의 컴퓨터 가격과 무게를 잘 비교한 뒤에 샀어요.",
+      "zh_HK": "我比較清楚兩部電腦嘅價錢同重量先買。",
+      "fr": "J'ai bien comparé le prix et le poids des deux ordinateurs avant d'acheter."
     },
     "related": "一段動詞",
     "romaji": "kuraberu / kurabemasu"
@@ -50555,13 +50555,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "informer / prévenir"
     },
     "example": {
-      "ja": "<ruby>引越<rt>ひっこ</rt></ruby>しが<ruby>終<rt>お</rt></ruby>わったら、<ruby>新<rt>あたら</rt></ruby>しい<ruby>住所<rt>じゅうしょ</rt></ruby>をみんなに<ruby>知<rt>し</rt></ruby>らせます。",
-      "en": "Once the move is finished, I will let everyone know my new address.",
-      "zh_TW": "搬完家後，我會把新地址通知大家。",
-      "zh_CN": "搬完家后，我会把新地址通知大家。",
-      "ko": "이사가 끝나면 새 주소를 모두에게 알리겠습니다.",
-      "zh_HK": "搬完屋之後，我會將新地址通知大家。",
-      "fr": "Une fois le déménagement terminé, je communiquerai ma nouvelle adresse à tout le monde."
+      "ja": "<ruby>新<rt>あたら</rt></ruby>しい<ruby>住所<rt>じゅうしょ</rt></ruby>が<ruby>決<rt>き</rt></ruby>まったら、みんなに<ruby>知<rt>し</rt></ruby>らせます。",
+      "en": "Once my new address is decided, I will let everyone know.",
+      "zh_TW": "等新地址決定之後，我會通知大家。",
+      "zh_CN": "等新地址确定后，我会通知大家。",
+      "ko": "새 주소가 정해지면 모두에게 알려 줄게요.",
+      "zh_HK": "決定咗新地址之後，我會通知大家。",
+      "fr": "Quand ma nouvelle adresse sera fixée, je préviendrai tout le monde."
     },
     "related": "一段動詞 / 名詞: お知らせ",
     "romaji": "shiraseru / shirasemasu"
@@ -50903,13 +50903,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "diminuer / baisser"
     },
     "example": {
-      "ja": "<ruby>無駄<rt>むだ</rt></ruby>な<ruby>買い物<rt>かいもの</rt></ruby>をやめたら、<ruby>毎月<rt>まいつき</rt></ruby>の<ruby>出費<rt>しゅっぴ</rt></ruby>が<ruby>減<rt>へ</rt></ruby>りました。",
-      "en": "When I stopped making wasteful purchases, my monthly expenses decreased.",
-      "zh_TW": "停止了不必要的購物後，每月的開銷減少了。",
-      "zh_CN": "停止了不必要的购物后，每月的开销减少了。",
-      "ko": "불필요한 쇼핑을 그만두었더니 매달 지출이 줄었습니다.",
-      "zh_HK": "戒咗買無謂嘢之後，每個月嘅開支減少咗。",
-      "fr": "Quand j'ai arrêté les achats inutiles, mes dépenses mensuelles ont diminué."
+      "ja": "<ruby>毎日<rt>まいにち</rt></ruby><ruby>料理<rt>りょうり</rt></ruby>を<ruby>作<rt>つく</rt></ruby>るようになってから、<ruby>使<rt>つか</rt></ruby>うお<ruby>金<rt>かね</rt></ruby>が<ruby>減<rt>へ</rt></ruby>りました。",
+      "en": "Since I started cooking every day, the money I spend has decreased.",
+      "zh_TW": "開始每天自己做飯之後，花費變少了。",
+      "zh_CN": "开始每天自己做饭之后，花的钱变少了。",
+      "ko": "매일 요리를 하게 된 후부터 쓰는 돈이 줄었어요.",
+      "zh_HK": "自從日日自己煮飯之後，使嘅錢少咗好多。",
+      "fr": "Depuis que je cuisine tous les jours, mes dépenses ont diminué."
     },
     "related": "五段動詞（自動詞） / 対義語: 増える",
     "romaji": "heru / herimasu"
@@ -51541,13 +51541,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "important / précieux"
     },
     "example": {
-      "ja": "<ruby>明日<rt>あした</rt></ruby>は<ruby>大事<rt>だいじ</rt></ruby>な<ruby>面接<rt>めんせつ</rt></ruby>があるので、<ruby>早<rt>はや</rt></ruby>く<ruby>寝<rt>ね</rt></ruby>ます。",
-      "en": "Because I have an important interview tomorrow, I will go to bed early.",
-      "zh_TW": "明天有重要的面試，所以我要早點睡。",
-      "zh_CN": "明天有重要的面试，所以我要早点睡。",
-      "ko": "내일은 중요한 면접이 있어서 일찍 잡니다.",
-      "zh_HK": "聽日有個好重要嘅面試，所以我要早啲瞓。",
-      "fr": "J'ai un entretien important demain, je vais donc me coucher tôt."
+      "ja": "<ruby>明日<rt>あした</rt></ruby>は<ruby>大事<rt>だいじ</rt></ruby>な<ruby>試験<rt>しけん</rt></ruby>があるので、<ruby>今夜<rt>こんや</rt></ruby>は<ruby>早<rt>はや</rt></ruby>く<ruby>寝<rt>ね</rt></ruby>ます。",
+      "en": "I have an important exam tomorrow, so I will go to bed early tonight.",
+      "zh_TW": "明天有重要的考試，所以今晚我要早點睡。",
+      "zh_CN": "明天有重要的考试，所以今晚我要早点睡。",
+      "ko": "내일 중요한 시험이 있어서 오늘 밤은 일찍 잘 거예요.",
+      "zh_HK": "聽日有個好重要嘅考試，所以今晚早啲瞓。",
+      "fr": "J'ai un examen important demain, alors je vais me coucher tôt ce soir."
     },
     "related": "な形容詞 / 類義語: 大切な",
     "romaji": "daijina"
@@ -51773,13 +51773,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "futon / literie japonaise"
     },
     "example": {
-      "ja": "<ruby>天気<rt>てんき</rt></ruby>がいいので、ベランダに<ruby>布団<rt>ふとん</rt></ruby>を<ruby>干<rt>ほ</rt></ruby>しました。",
-      "en": "Since the weather was nice, I aired out the futon on the balcony.",
-      "zh_TW": "因為天氣好，我在陽台上曬了棉被。",
-      "zh_CN": "因为天气好，我在阳台上晒了被子。",
-      "ko": "날씨가 좋아서 베란다에 이불을 널었습니다.",
-      "zh_HK": "因為好天，我喺露台曬棉被。",
-      "fr": "Comme il faisait beau, j'ai mis le futon à aérer sur le balcon."
+      "ja": "<ruby>朝<rt>あさ</rt></ruby><ruby>起<rt>お</rt></ruby>きたら、<ruby>毎日<rt>まいにち</rt></ruby><ruby>自分<rt>じぶん</rt></ruby>で<ruby>布団<rt>ふとん</rt></ruby>を<ruby>片付<rt>かたづ</rt></ruby>けます。",
+      "en": "Every morning after I wake up, I put away my futon by myself.",
+      "zh_TW": "每天早上起床後，我都會自己收棉被。",
+      "zh_CN": "每天早上起床后，我都会自己收拾被褥。",
+      "ko": "아침에 일어나면 매일 스스로 이불을 정리해요.",
+      "zh_HK": "每朝起身之後，我都會自己摺好張被。",
+      "fr": "Chaque matin au réveil, je range mon futon moi-même."
     },
     "related": "表現: 布団を敷く（しく）",
     "romaji": "futon"
@@ -51831,13 +51831,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "toit"
     },
     "example": {
-      "ja": "<ruby>雪<rt>ゆき</rt></ruby>がたくさん<ruby>降<rt>ふ</rt></ruby>って、<ruby>家<rt>いえ</rt></ruby>の<ruby>屋根<rt>やね</rt></ruby>が<ruby>真っ白<rt>まっしろ</rt></ruby>になりました。",
-      "en": "A lot of snow fell, and the roof of the house turned pure white.",
-      "zh_TW": "下了很大的雪，屋頂變得一片雪白。",
-      "zh_CN": "下了很大的雪，房顶变得一片雪白。",
-      "ko": "눈이 많이 내려서 집 지붕이 새하얗게 변했습니다.",
-      "zh_HK": "落咗好大雪，屋頂變到全白。",
-      "fr": "Il a beaucoup neigé et le toit de la maison est devenu tout blanc."
+      "ja": "<ruby>雪<rt>ゆき</rt></ruby>がたくさん<ruby>降<rt>ふ</rt></ruby>って、<ruby>家<rt>いえ</rt></ruby>の<ruby>屋根<rt>やね</rt></ruby>が<ruby>白<rt>しろ</rt></ruby>くなりました。",
+      "en": "A lot of snow fell, and the roof of the house turned white.",
+      "zh_TW": "下了很多雪，房子的屋頂變白了。",
+      "zh_CN": "下了很多雪，房子的屋顶变白了。",
+      "ko": "눈이 많이 내려서 집 지붕이 하얘졌어요.",
+      "zh_HK": "落咗好多雪，間屋嘅屋頂變晒白色。",
+      "fr": "Il a beaucoup neigé et le toit de la maison est devenu blanc."
     },
     "related": "住居の部分",
     "romaji": "yane"
@@ -52469,13 +52469,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "industrie"
     },
     "example": {
-      "ja": "<ruby>日本<rt>にほん</rt></ruby>は<ruby>自動車<rt>じどうしゃ</rt></ruby>や<ruby>電子<rt>でんし</rt></ruby><ruby>部品<rt>ぶひん</rt></ruby>の<ruby>工業<rt>こうぎょう</rt></ruby>がとても<ruby>発達<rt>はったつ</rt></ruby>しています。",
-      "en": "In Japan, the automobile and electronic parts industries are very developed.",
-      "zh_TW": "日本的汽車和電子零件工業非常發達。",
-      "zh_CN": "日本的汽车和电子零件工业非常发达。",
-      "ko": "일본은 자동차나 전자 부품 공업이 매우 발달해 있습니다.",
-      "zh_HK": "日本嘅汽車同電子零件工業非常發達。",
-      "fr": "Au Japon, l'industrie automobile et celle des composants électroniques sont très développées."
+      "ja": "この<ruby>町<rt>まち</rt></ruby>は<ruby>車<rt>くるま</rt></ruby>の<ruby>工業<rt>こうぎょう</rt></ruby>で<ruby>有名<rt>ゆうめい</rt></ruby>です。",
+      "en": "This town is famous for its automobile industry.",
+      "zh_TW": "這座城鎮以汽車工業聞名。",
+      "zh_CN": "这座城市以汽车工业闻名。",
+      "ko": "이 도시는 자동차 공업으로 유명해요.",
+      "zh_HK": "呢個市鎮以汽車工業好出名。",
+      "fr": "Cette ville est célèbre pour son industrie automobile."
     },
     "related": "関連語: 工業地帯",
     "romaji": "kougyou"
@@ -52556,13 +52556,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "science"
     },
     "example": {
-      "ja": "<ruby>子<rt>こ</rt></ruby>どもと<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>科学<rt>かがく</rt></ruby><ruby>博物館<rt>はくぶつかん</rt></ruby>へ<ruby>行<rt>い</rt></ruby>って、<ruby>宇宙<rt>うちゅう</rt></ruby>の<ruby>展示<rt>てんじ</rt></ruby>を<ruby>見<rt>み</rt></ruby>ました。",
-      "en": "I went to the science museum with my child and saw an exhibition about space.",
-      "zh_TW": "我和孩子一起去科學博物館看了宇宙展覽。",
-      "zh_CN": "我和孩子一起去科学博物馆看了宇宙展览。",
-      "ko": "아이와 함께 과학 박물관에 가서 우주 전시를 보았습니다.",
-      "zh_HK": "我同小朋友一齊去科學博物館睇咗關於宇宙嘅展覽。",
-      "fr": "Je suis allé au musée des sciences avec mon enfant pour voir l'exposition sur l'espace."
+      "ja": "<ruby>弟<rt>おとうと</rt></ruby>は<ruby>科学<rt>かがく</rt></ruby>が<ruby>好<rt>す</rt></ruby>きで、よく<ruby>科学<rt>かがく</rt></ruby>の<ruby>本<rt>ほん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んでいます。",
+      "en": "My younger brother likes science and often reads science books.",
+      "zh_TW": "弟弟喜歡科學，常常看科學方面的書。",
+      "zh_CN": "弟弟喜欢科学，经常看科学方面的书。",
+      "ko": "남동생은 과학을 좋아해서 과학 책을 자주 읽어요.",
+      "zh_HK": "細佬好鍾意科學，成日睇科學書。",
+      "fr": "Mon petit frère aime la science et lit souvent des livres scientifiques."
     },
     "related": "関連語: 科学者",
     "romaji": "kagaku"
@@ -52614,13 +52614,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "éducation / enseignement"
     },
     "example": {
-      "ja": "<ruby>佐藤<rt>さとう</rt></ruby>さんは<ruby>将来<rt>しょうらい</rt></ruby>、<ruby>子<rt>こ</rt></ruby>どもの<ruby>教育<rt>きょういく</rt></ruby>に<ruby>関<rt>かか</rt></ruby>わる<ruby>仕事<rt>しごと</rt></ruby>がしたいそうです。",
-      "en": "I hear that Ms. Sato wants to do work related to children's education in the future.",
-      "zh_TW": "聽說佐藤小姐將來想從事與兒童教育相關的工作。",
-      "zh_CN": "听说佐藤小姐将来想从事与儿童教育相关的工作。",
-      "ko": "사토 씨는 장래에 아이들의 교육과 관련된 일을 하고 싶다고 합니다.",
-      "zh_HK": "聽講佐藤小姐將來想做同小朋友教育有關嘅工作。",
-      "fr": "Il paraît que Mme Sato souhaite travailler dans le domaine de l'éducation des enfants à l'avenir."
+      "ja": "<ruby>佐藤<rt>さとう</rt></ruby>さんは<ruby>将来<rt>しょうらい</rt></ruby>、<ruby>子<rt>こ</rt></ruby>どもの<ruby>教育<rt>きょういく</rt></ruby>の<ruby>仕事<rt>しごと</rt></ruby>がしたいそうです。",
+      "en": "I heard that Sato wants to work in children's education in the future.",
+      "zh_TW": "聽說佐藤將來想從事兒童教育的工作。",
+      "zh_CN": "听说佐藤将来想从事儿童教育的工作。",
+      "ko": "사토 씨는 장래에 아이들 교육 일을 하고 싶다고 해요.",
+      "zh_HK": "聽講佐藤將來想做兒童教育嘅工作。",
+      "fr": "Il paraît que Sato voudrait travailler dans l'éducation des enfants à l'avenir."
     },
     "related": "名詞・サ変動詞",
     "romaji": "kyouiku"
@@ -52643,13 +52643,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "recherche / étude"
     },
     "example": {
-      "ja": "<ruby>高橋<rt>たかはし</rt></ruby>さんは<ruby>大学院<rt>だいがくいん</rt></ruby>で<ruby>新<rt>あたら</rt></ruby>しいエネルギーについての<ruby>研究<rt>けんきゅう</rt></ruby>をしています。",
-      "en": "Ms. Takahashi is conducting research on new energy at graduate school.",
-      "zh_TW": "高橋小姐正在研究所進行關於新能源的研究。",
-      "zh_CN": "高桥小姐正在研究生院进行关于新能源的研究。",
-      "ko": "다카하시 씨는 대학원에서 새로운 에너지에 대한 연구를 하고 있습니다.",
-      "zh_HK": "高橋小姐喺研究院做緊關於新能源嘅研究。",
-      "fr": "Mme Takahashi fait des recherches sur les nouvelles énergies à l'école doctorale."
+      "ja": "<ruby>高橋<rt>たかはし</rt></ruby>さんは<ruby>大学<rt>だいがく</rt></ruby>で<ruby>日本語<rt>にほんご</rt></ruby>の<ruby>研究<rt>けんきゅう</rt></ruby>をしています。",
+      "en": "Takahashi is doing research on the Japanese language at university.",
+      "zh_TW": "高橋在大學裡研究日語。",
+      "zh_CN": "高桥在大学里研究日语。",
+      "ko": "다카하시 씨는 대학에서 일본어 연구를 하고 있어요.",
+      "zh_HK": "高橋喺大學研究緊日文。",
+      "fr": "Takahashi fait des recherches sur la langue japonaise à l'université."
     },
     "related": "名詞・サ変動詞 / 研究者",
     "romaji": "kenkyuu"
@@ -52788,13 +52788,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "lycée (terme officiel)"
     },
     "example": {
-      "ja": "<ruby>履歴<rt>りれき</rt></ruby><ruby>書<rt>しょ</rt></ruby>には「<ruby>高校<rt>こうこう</rt></ruby>」ではなく「<ruby>高等<rt>こうとう</rt></ruby><ruby>学校<rt>がっこう</rt></ruby>」と<ruby>書<rt>か</rt></ruby>くのが<ruby>正式<rt>せいしき</rt></ruby>です。",
-      "en": "On a resume, it is official to write 'Koutougakkou' rather than 'Koukou'.",
-      "zh_TW": "在履歷表上，正式的寫法是「高等學校」而不是「高校」。",
-      "zh_CN": "在简历上，正式的写法是“高等学校”而不是“高校”。",
-      "ko": "이력서에는 '고교'가 아니라 '고등학교'라고 쓰는 것이 정식입니다.",
-      "zh_HK": "喺履歷表上面，正式寫法係寫「高等學校」而唔係簡寫「高校」。",
-      "fr": "Sur un CV, la forme officielle est d'écrire « Kōtōgakkō » plutôt que l'abréviation « Kōkō »."
+      "ja": "<ruby>妹<rt>いもうと</rt></ruby>は<ruby>来年<rt>らいねん</rt></ruby>から<ruby>駅<rt>えき</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くの<ruby>高等学校<rt>こうとうがっこう</rt></ruby>に<ruby>通<rt>かよ</rt></ruby>います。",
+      "en": "Starting next year, my younger sister will attend a senior high school near the station.",
+      "zh_TW": "妹妹明年起要去車站附近的高級中學上學。",
+      "zh_CN": "妹妹明年起要去车站附近的高级中学上学。",
+      "ko": "여동생은 내년부터 역 근처 고등학교에 다녀요.",
+      "zh_HK": "細妹出年開始會去車站附近嘅中學返學。",
+      "fr": "À partir de l'année prochaine, ma petite sœur ira dans un lycée près de la gare."
     },
     "related": "略称: 高校（こうこう）",
     "romaji": "koutougakkou"
@@ -53049,13 +53049,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "côte / plage / bord de mer"
     },
     "example": {
-      "ja": "<ruby>夕方<rt>ゆうがた</rt></ruby>に<ruby>海岸<rt>かいがん</rt></ruby>を<ruby>歩<rt>ある</rt></ruby>きながら、きれいな<ruby>夕日<rt>ゆうひ</rt></ruby>を<ruby>見<rt>み</rt></ruby>ました。",
-      "en": "In the evening, I watched the beautiful sunset while walking along the beach.",
-      "zh_TW": "傍晚我在海岸邊散步，看到了美麗的夕陽。",
-      "zh_CN": "傍晚我在海滩上散步，看到了美丽的夕阳。",
-      "ko": "저녁에 해안을 걸으면서 아름다운 석양을 보았습니다.",
-      "zh_HK": "傍晚我一邊喺海灘散步，一邊睇好靚嘅日落。",
-      "fr": "Le soir, j'ai admiré le beau coucher de soleil en marchant le long de la plage."
+      "ja": "<ruby>夕方<rt>ゆうがた</rt></ruby>に<ruby>海岸<rt>かいがん</rt></ruby>を<ruby>歩<rt>ある</rt></ruby>きながら、きれいな<ruby>海<rt>うみ</rt></ruby>を<ruby>見<rt>み</rt></ruby>ました。",
+      "en": "In the evening, I looked at the beautiful sea while walking along the coast.",
+      "zh_TW": "傍晚我一邊沿著海岸散步，一邊欣賞美麗的大海。",
+      "zh_CN": "傍晚我一边沿着海岸散步，一边欣赏美丽的大海。",
+      "ko": "저녁에 해안을 걸으면서 아름다운 바다를 보았어요.",
+      "zh_HK": "黃昏嗰陣我一路沿海邊行，一路睇住個好靚嘅海。",
+      "fr": "Le soir, j'ai admiré la belle mer tout en marchant le long de la côte."
     },
     "related": "自然・地理の名詞",
     "romaji": "kaigan"
@@ -53629,13 +53629,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "aérodrome / aéroport"
     },
     "example": {
-      "ja": "<ruby>飛行場<rt>ひこうじょう</rt></ruby>から<ruby>飛び立<rt>とびた</rt></ruby>つ<ruby>飛行機<rt>ひこうき</rt></ruby>を<ruby>近<rt>ちか</rt></ruby>くで<ruby>見<rt>み</rt></ruby>ました。",
-      "en": "I watched the airplanes taking off from the airfield up close.",
-      "zh_TW": "我近距離觀看了從機場起飛的飛機。",
-      "zh_CN": "我近距离观看了从机场起飞的飞机。",
-      "ko": "비행장에서 이륙하는 비행기를 가까이서 보았습니다.",
-      "zh_HK": "我好近距離咁睇從飛機場起飛嘅飛機。",
-      "fr": "J'ai regardé de près les avions décoller de l'aérodrome."
+      "ja": "<ruby>今日<rt>きょう</rt></ruby>、<ruby>飛行場<rt>ひこうじょう</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くで<ruby>大<rt>おお</rt></ruby>きい<ruby>飛行機<rt>ひこうき</rt></ruby>を<ruby>見<rt>み</rt></ruby>ました。",
+      "en": "Today, I saw a big airplane near the airfield.",
+      "zh_TW": "今天我在飛機場附近看到了一架大飛機。",
+      "zh_CN": "今天我在飞机场附近看到了一架大飞机。",
+      "ko": "오늘 비행장 근처에서 큰 비행기를 보았어요.",
+      "zh_HK": "今日喺飛機場附近見到一架好大嘅飛機。",
+      "fr": "Aujourd'hui, j'ai vu un grand avion près de l'aérodrome."
     },
     "related": "類義語: 空港（くうこう）",
     "romaji": "hikoujou"
@@ -53919,13 +53919,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "tu / toi (familier)"
     },
     "example": {
-      "ja": "<ruby>田中<rt>たなか</rt></ruby><ruby>課長<rt>かちょう</rt></ruby>は<ruby>後輩<rt>こうはい</rt></ruby>に「<ruby>君<rt>きみ</rt></ruby>の<ruby>企画<rt>きかく</rt></ruby><ruby>書<rt>しょ</rt></ruby>はとても<ruby>良<rt>よ</rt></ruby>かったよ」と<ruby>言<rt>い</rt></ruby>いました。",
-      "en": "Section Manager Tanaka said to his junior, 'Your proposal was very good.'",
-      "zh_TW": "田中課長對後輩說：「你的企劃書非常不錯喔。」",
-      "zh_CN": "田中科长对后辈说：“你的策划书非常不错哦。”",
-      "ko": "다나카 과장님은 후배에게 “자네 기획서는 아주 좋았어”라고 말했습니다.",
-      "zh_HK": "田中課長同後輩講：「你份計劃書寫得好好喎。」",
-      "fr": "Le chef de section Tanaka a dit à son subordonné : « Ton projet était très bien. »"
+      "ja": "<ruby>田中<rt>たなか</rt></ruby><ruby>課長<rt>かちょう</rt></ruby>は「<ruby>君<rt>きみ</rt></ruby>のレポートはとてもよかったよ」と<ruby>言<rt>い</rt></ruby>いました。",
+      "en": "Section Manager Tanaka said, 'Your report was very good.'",
+      "zh_TW": "田中課長說：「你的報告寫得非常好喔。」",
+      "zh_CN": "田中科长说：“你的报告写得非常好。”",
+      "ko": "다나카 과장님은 '자네 보고서가 아주 좋았네'라고 말했어요.",
+      "zh_HK": "田中課長話：「你份報告寫得好好呀。」",
+      "fr": "Le chef de section Tanaka a dit : « Ton rapport était très bien. »"
     },
     "related": "親しい間柄・目下への第二人称",
     "romaji": "kimi"
@@ -53948,13 +53948,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "cheveux"
     },
     "example": {
-      "ja": "<ruby>髪<rt>かみ</rt></ruby>が<ruby>伸<rt>の</rt></ruby>びてきたので、<ruby>週末<rt>しゅうまつ</rt></ruby>に<ruby>美容<rt>びよう</rt></ruby><ruby>院<rt>いん</rt></ruby>へ<ruby>行<rt>い</rt></ruby>って<ruby>切<rt>き</rt></ruby>ってもらいます。",
-      "en": "Since my hair has grown long, I will go to the hair salon on the weekend to get it cut.",
-      "zh_TW": "頭髮變長了，週末我要去美容院剪頭髮。",
-      "zh_CN": "头发长长了，周末我要去理发店剪头发。",
-      "ko": "머리카락이 자라서 주말에 미용실에 가서 자를 겁니다.",
-      "zh_HK": "頭髮長咗，週末我會去髮型屋剪頭髮。",
-      "fr": "Comme mes cheveux ont poussé, j'irai chez le coiffeur ce week-end pour les faire couper."
+      "ja": "<ruby>髪<rt>かみ</rt></ruby>が<ruby>長<rt>なが</rt></ruby>くなったので、<ruby>週末<rt>しゅうまつ</rt></ruby>に<ruby>切<rt>き</rt></ruby>りに<ruby>行<rt>い</rt></ruby>きます。",
+      "en": "My hair has gotten long, so I'm going to get it cut this weekend.",
+      "zh_TW": "頭髮變長了，我週末要去剪頭髮。",
+      "zh_CN": "头发变长了，我周末要去剪头发。",
+      "ko": "머리가 길어져서 주말에 자르러 갈 거예요.",
+      "zh_HK": "頭髮長咗，我週末會去剪頭髮。",
+      "fr": "Mes cheveux ont poussé, alors j'irai les faire couper ce week-end."
     },
     "related": "関連語: 髪の毛（かみのけ）",
     "romaji": "kami"
@@ -54267,13 +54267,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "règle / règlement"
     },
     "example": {
-      "ja": "<ruby>寮<rt>りょう</rt></ruby>には<ruby>門限<rt>もんげん</rt></ruby>などの<ruby>規則<rt>きそく</rt></ruby>がありますので、<ruby>必<rt>かなら</rt></ruby>ず<ruby>守<rt>まも</rt></ruby>ってください。",
-      "en": "The dormitory has rules such as a curfew, so please be sure to follow them.",
-      "zh_TW": "宿舍有門禁等規定，請務必遵守。",
-      "zh_CN": "宿舍有门禁等规章制度，请务必遵守。",
-      "ko": "기숙사에는 통금 시간 등의 규칙이 있으므로 반드시 지켜 주세요.",
-      "zh_HK": "宿舍有門禁等等嘅規矩，請一定要遵守。",
-      "fr": "Le dortoir a un règlement, comme un couvre-feu, veuillez donc impérativement le respecter."
+      "ja": "<ruby>学校<rt>がっこう</rt></ruby>の<ruby>規則<rt>きそく</rt></ruby>は<ruby>必<rt>かなら</rt></ruby>ず<ruby>守<rt>まも</rt></ruby>ってください。",
+      "en": "Please be sure to follow the school rules.",
+      "zh_TW": "請務必遵守學校的規定。",
+      "zh_CN": "请务必遵守学校的规定。",
+      "ko": "학교 규칙은 반드시 지켜 주세요.",
+      "zh_HK": "一定要遵守學校嘅規則。",
+      "fr": "Veuillez absolument respecter les règles de l'école."
     },
     "related": "表現: 規則を守る",
     "romaji": "kisoku"
@@ -54354,13 +54354,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "responsabilité"
     },
     "example": {
-      "ja": "<ruby>引き受<rt>ひきう</rt></ruby>けた<ruby>仕事<rt>しごと</rt></ruby>は、<ruby>最後<rt>さいご</rt></ruby>まで<ruby>責任<rt>せきにん</rt></ruby>を<ruby>持<rt>も</rt></ruby>ってやり<ruby>遂<rt>と</rt></ruby>げます。",
-      "en": "I will carry out the work I undertook responsibly until the very end.",
-      "zh_TW": "接手的工作，我會負起責任一直做到最後。",
-      "zh_CN": "接手的工作，我会负起责任一直做到最后。",
-      "ko": "맡은 일은 끝까지 책임을 지고 해내겠습니다.",
-      "zh_HK": "接咗手嘅工作，我會負起責任一直做到最後。",
-      "fr": "Je mènerai jusqu'au bout et avec responsabilité le travail que j'ai accepté."
+      "ja": "<ruby>自分<rt>じぶん</rt></ruby>の<ruby>仕事<rt>しごと</rt></ruby>は、<ruby>最後<rt>さいご</rt></ruby>まで<ruby>責任<rt>せきにん</rt></ruby>を<ruby>持<rt>も</rt></ruby>ってやります。",
+      "en": "I will take responsibility and see my own work through to the end.",
+      "zh_TW": "自己的工作，我會負起責任做到最後。",
+      "zh_CN": "自己的工作，我会负起责任做到最后。",
+      "ko": "자신이 맡은 일은 끝까지 책임을 지고 할게요.",
+      "zh_HK": "自己嘅工作，我會負責任做到最後。",
+      "fr": "J'assumerai la responsabilité de mon travail jusqu'au bout."
     },
     "related": "表現: 責任を持つ",
     "romaji": "sekinin"
@@ -54818,13 +54818,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "alors / sur ce / aussitôt"
     },
     "example": {
-      "ja": "カーテンを<ruby>開<rt>あ</rt></ruby>けました。すると、<ruby>外<rt>そと</rt></ruby>は<ruby>一<rt>いち</rt></ruby><ruby>面<rt>めん</rt></ruby><ruby>真っ白<rt>まっしろ</rt></ruby>な<ruby>雪<rt>ゆき</rt></ruby>でした。",
-      "en": "I opened the curtains. Thereupon, outside was completely covered in pure white snow.",
-      "zh_TW": "我拉開窗簾。只見外面一片白雪皚皚。",
-      "zh_CN": "我拉开窗帘。只见外面一片白雪皑皑。",
-      "ko": "커튼을 열었습니다. 그러자 밖은 온통 새하얀 눈이었습니다.",
-      "zh_HK": "我拉開窗簾，就見到出面一片雪白。",
-      "fr": "J'ai ouvert les rideaux. Alors, tout était recouvert de neige blanche dehors."
+      "ja": "<ruby>朝<rt>あさ</rt></ruby>、<ruby>窓<rt>まど</rt></ruby>を<ruby>開<rt>あ</rt></ruby>けました。すると、<ruby>外<rt>そと</rt></ruby>は<ruby>雪<rt>ゆき</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>っていました。",
+      "en": "In the morning, I opened the window. Just then, I saw it was snowing outside.",
+      "zh_TW": "早上我打開窗戶，結果外面正在下雪。",
+      "zh_CN": "早上我打开窗户，结果外面正在下雪。",
+      "ko": "아침에 창문을 열었어요. 그랬더니 밖에 눈이 내리고 있었어요.",
+      "zh_HK": "朝早我打開隻窗，點知出面落緊雪。",
+      "fr": "Le matin, j'ai ouvert la fenêtre. Et là, il neigeait dehors."
     },
     "related": "接続詞",
     "romaji": "suruto"
@@ -54876,13 +54876,13 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "mais / cependant / toutefois"
     },
     "example": {
-      "ja": "このカメラは<ruby>少<rt>すこ</rt></ruby>し<ruby>高<rt>たか</rt></ruby>いです。けれども、<ruby>性能<rt>せいのう</rt></ruby>はとてもいいです。",
-      "en": "This camera is a bit expensive. However, its performance is very good.",
-      "zh_TW": "這台相機有點貴。不過性能非常好。",
-      "zh_CN": "这台相机有点贵。不过性能非常好。",
-      "ko": "이 카메라는 조금 비쌉니다. 하지만 성능은 매우 좋습니다.",
-      "zh_HK": "呢部相機有啲貴。不過性能就非常好。",
-      "fr": "Cet appareil photo est un peu cher. Cependant, ses performances sont excellentes."
+      "ja": "このカメラは<ruby>少<rt>すこ</rt></ruby>し<ruby>高<rt>たか</rt></ruby>いです。けれども、とても<ruby>使<rt>つか</rt></ruby>いやすいです。",
+      "en": "This camera is a little expensive. However, it is very easy to use.",
+      "zh_TW": "這台相機有點貴，但是非常好用。",
+      "zh_CN": "这台相机有点贵，但是非常好用。",
+      "ko": "이 카메라는 조금 비싸요. 하지만 아주 사용하기 편해요.",
+      "zh_HK": "呢部相機有少少貴，但係非常好用。",
+      "fr": "Cet appareil photo est un peu cher. Cependant, il est très facile à utiliser."
     },
     "related": "「けれど・けど」の丁寧な形",
     "romaji": "keredomo"

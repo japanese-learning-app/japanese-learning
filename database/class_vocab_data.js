@@ -2314,7 +2314,7 @@ window.CLASS_VOCAB_DATA = [
       "fr": "médecine"
     },
     "example": {
-      "ja": "お<ruby>医者<rt>いしゃ</rt></ruby>さんにもらった<ruby>風邪<rt>かぜ</rt></ruby><ruby>薬<rt>くすり</rt></ruby>を<ruby>飲<rt>の</rt></ruby>んだら、<ruby>熱<rt>ねつ</rt></ruby>が<ruby>下<rt>さ</rt></ruby>がって<ruby>楽<rt>らく</rt></ruby>になりました。",
+      "ja": "お<ruby>医者<rt>いしゃ</rt></ruby>さんにもらった<ruby>風邪薬<rt>かぜぐすり</rt></ruby>を<ruby>飲<rt>の</rt></ruby>んだら、<ruby>熱<rt>ねつ</rt></ruby>が<ruby>下<rt>さ</rt></ruby>がって<ruby>楽<rt>らく</rt></ruby>になりました。",
       "en": "After taking the cold medicine given by the doctor, my fever went down and I felt much better.",
       "zh_TW": "吃了醫生開的感冒藥之後，燒退了，感覺輕鬆多了。",
       "zh_CN": "吃了医生开的感冒药之后，烧退了，感觉舒服多了。",
@@ -2514,7 +2514,7 @@ window.CLASS_VOCAB_DATA = [
       "fr": "dents du fond / molaires"
     },
     "example": {
-      "ja": "A: <ruby>冷<rt>つめ</rt></ruby>たいアイスを<ruby>食<rt>た</rt></ruby>べると<ruby>奥歯<rt>おくば</rt></ruby>がキーンとしみるんだ。<br/>B: <ruby>知覚<rt>ちかく</rt></ruby><ruby>過敏<rt>かびん</rt></ruby>かもしれないね。<ruby>奥歯<rt>おくば</rt></ruby><ruby>用<rt>よう</rt></ruby>の<ruby>歯磨<rt>はみが</rt></ruby>き<ruby>粉<rt>こな</rt></ruby>を<ruby>使<rt>つか</rt></ruby>ってみたら？",
+      "ja": "A: <ruby>冷<rt>つめ</rt></ruby>たいアイスを<ruby>食<rt>た</rt></ruby>べると<ruby>奥歯<rt>おくば</rt></ruby>がキーンとしみるんだ。<br/>B: <ruby>知覚<rt>ちかく</rt></ruby><ruby>過敏<rt>かびん</rt></ruby>かもしれないね。<ruby>奥歯<rt>おくば</rt></ruby><ruby>用<rt>よう</rt></ruby>の<ruby>歯磨<rt>はみが</rt></ruby>き<ruby>粉<rt>こ</rt></ruby>を<ruby>使<rt>つか</rt></ruby>ってみたら？",
       "en": "A: When I eat cold ice cream, my back teeth sting sharply.<br/>B: It might be sensitivity. Why don't you try toothpaste for molars?",
       "zh_TW": "A: When I eat cold ice cream, my back teeth sting sharply.<br/>B: It might be sensitivity. Why don't you try toothpaste for molars?",
       "zh_CN": "A: When I eat cold ice cream, my back teeth sting sharply.<br/>B: It might be sensitivity. Why don't you try toothpaste for molars?",
@@ -4031,7 +4031,7 @@ window.CLASS_VOCAB_DATA = [
       "fr": "peau"
     },
     "example": {
-      "ja": "<ruby>冬場<rt>ふゆば</rt></ruby>は<ruby>空気<rt>くうき</rt></ruby>が<ruby>乾燥<rt>かんそう</rt></ruby>するので、<ruby>化粧水<rt>けしょうすい</rt></ruby>やクリームを<ruby>塗<rt>ぬ</rt></ruby>って<ruby>肌<rt>はだ</rt></ruby>を<ruby>保<rt>ほ</rt></ruby><ruby>湿<rt>しめ</rt></ruby>しています。",
+      "ja": "<ruby>冬場<rt>ふゆば</rt></ruby>は<ruby>空気<rt>くうき</rt></ruby>が<ruby>乾燥<rt>かんそう</rt></ruby>するので、<ruby>化粧水<rt>けしょうすい</rt></ruby>やクリームを<ruby>塗<rt>ぬ</rt></ruby>って<ruby>肌<rt>はだ</rt></ruby>を<ruby>保湿<rt>ほしつ</rt></ruby>しています。",
       "en": "The air is dry in winter, so I apply lotion and cream to moisturize my skin.",
       "zh_TW": "冬天空氣乾燥，我都會塗抹化妝水和乳霜來做好肌膚保濕。",
       "zh_CN": "冬天空气干燥，我都会涂抹化妆水和乳霜来做好肌肤保湿。",
@@ -4514,7 +4514,7 @@ window.CLASS_VOCAB_DATA = [
       "fr": "une bouchée; une gorgée"
     },
     "example": {
-      "ja": "A: このケーキ、すごく<ruby>美味<rt>おい</rt></ruby>しいから<ruby>一<rt>いち</rt></ruby><ruby>口<rt>くち</rt></ruby><ruby>食<rt>た</rt></ruby>べてみて！<br/>B: ありがとう、じゃあ<ruby>一<rt>いち</rt></ruby><ruby>口<rt>くち</rt></ruby>いただきますね。",
+      "ja": "A: このケーキ、すごく<ruby>美味<rt>おい</rt></ruby>しいから<ruby>一口<rt>ひとくち</rt></ruby><ruby>食<rt>た</rt></ruby>べてみて！<br/>B: ありがとう、じゃあ<ruby>一口<rt>ひとくち</rt></ruby>いただきますね。",
       "en": "A: This cake is delicious, please try a bite!<br/>B: Thank you, then I will have one bite.",
       "zh_TW": "A: This cake is delicious, please try a bite!<br/>B: Thank you, then I will have one bite.",
       "zh_CN": "A: This cake is delicious, please try a bite!<br/>B: Thank you, then I will have one bite.",
@@ -5594,7 +5594,7 @@ window.CLASS_VOCAB_DATA = [
       "fr": "j'ai faim"
     },
     "example": {
-      "ja": "A: たくさん<ruby>歩<rt>ある</rt></ruby>いたので、お<ruby>腹<rt>なか</rt></ruby>が<ruby>空<rt>あ</rt></ruby>きましたね。<br/>B: <ruby>近<rt>ちか</rt></ruby>くに<ruby>美味<rt>おい</rt></ruby>しい<ruby>定食<rt>ていしょく</rt></ruby><ruby>屋<rt>や</rt></ruby>さんがあるので<ruby>入<rt>はい</rt></ruby>りましょう！",
+      "ja": "A: たくさん<ruby>歩<rt>ある</rt></ruby>いたので、お<ruby>腹<rt>なか</rt></ruby>が<ruby>空<rt>す</rt></ruby>きましたね。<br/>B: <ruby>近<rt>ちか</rt></ruby>くに<ruby>美味<rt>おい</rt></ruby>しい<ruby>定食<rt>ていしょく</rt></ruby><ruby>屋<rt>や</rt></ruby>さんがあるので<ruby>入<rt>はい</rt></ruby>りましょう！",
       "en": "A: We walked a lot, so I'm hungry.<br/>B: There is a delicious set-meal restaurant nearby, so let's go in!",
       "zh_TW": "A: We walked a lot, so I'm hungry.<br/>B: There is a delicious set-meal restaurant nearby, so let's go in!",
       "zh_CN": "A: We walked a lot, so I'm hungry.<br/>B: There is a delicious set-meal restaurant nearby, so let's go in!",
@@ -10428,7 +10428,7 @@ window.CLASS_VOCAB_DATA = [
       "fr": "enough / sufficient / suffisant / assez"
     },
     "example": {
-      "ja": "A: お<ruby>腹<rt>はら</rt></ruby>いっぱい<ruby>食<rt>た</rt></ruby>べましたか？<br/>B: はい、<ruby>十分<rt>じゅうぶん</rt></ruby><ruby>満足<rt>まんぞく</rt></ruby>できる<ruby>量<rt>りょう</rt></ruby>でした。ごちそうさまでした！",
+      "ja": "A: お<ruby>腹<rt>なか</rt></ruby>いっぱい<ruby>食<rt>た</rt></ruby>べましたか？<br/>B: はい、<ruby>十分<rt>じゅうぶん</rt></ruby><ruby>満足<rt>まんぞく</rt></ruby>できる<ruby>量<rt>りょう</rt></ruby>でした。ごちそうさまでした！",
       "en": "A: Did you eat enough to be full?<br/>B: Yes, it was plenty and satisfying. Thank you for the meal!",
       "zh_TW": "A: Did you eat enough to be full?<br/>B: Yes, it was plenty and satisfying. Thank you for the meal!",
       "zh_CN": "A: Did you eat enough to be full?<br/>B: Yes, it was plenty and satisfying. Thank you for the meal!",
@@ -10633,7 +10633,7 @@ window.CLASS_VOCAB_DATA = [
       "fr": "how many months / combien de mois"
     },
     "example": {
-      "ja": "A: <ruby>日本語<rt>にほんご</rt></ruby><ruby>学校<rt>がっこう</rt></ruby>には<ruby>何<rt>なん</rt></ruby><ruby>ヶ月<rt>かげつ</rt></ruby><ruby>間<rt>あいだ</rt></ruby><ruby>通<rt>かよ</rt></ruby>う<ruby>予定<rt>よてい</rt></ruby>ですか？<br/>B: <ruby>半年<rt>はんとし</rt></ruby><ruby>間<rt>あいだ</rt></ruby>、<ruby>約<rt>やく</rt></ruby>6<ruby>ヶ月<rt>かげつ</rt></ruby><ruby>間<rt>あいだ</rt></ruby><ruby>通<rt>かよ</rt></ruby>って<ruby>勉強<rt>べんきょう</rt></ruby>するつもりです。",
+      "ja": "A: <ruby>日本語<rt>にほんご</rt></ruby><ruby>学校<rt>がっこう</rt></ruby>には<ruby>何<rt>なん</rt></ruby><ruby>ヶ月間<rt>かげつかん</rt></ruby><ruby>通<rt>かよ</rt></ruby>う<ruby>予定<rt>よてい</rt></ruby>ですか？<br/>B: <ruby>半年<rt>はんとし</rt></ruby><ruby>間<rt>あいだ</rt></ruby>、<ruby>約<rt>やく</rt></ruby>6<ruby>ヶ月間<rt>かげつかん</rt></ruby><ruby>通<rt>かよ</rt></ruby>って<ruby>勉強<rt>べんきょう</rt></ruby>するつもりです。",
       "en": "A: How many months do you plan to attend the Japanese language school?<br/>B: I intend to study there for half a year, about 6 months.",
       "zh_TW": "A: How many months do you plan to attend the Japanese language school?<br/>B: I intend to study there for half a year, about 6 months.",
       "zh_CN": "A: How many months do you plan to attend the Japanese language school?<br/>B: I intend to study there for half a year, about 6 months.",
@@ -11517,7 +11517,7 @@ window.CLASS_VOCAB_DATA = [
       "fr": "for 〜 months / pendant 〜 mois"
     },
     "example": {
-      "ja": "A: <ruby>日本語<rt>にほんご</rt></ruby>を<ruby>勉強<rt>べんきょう</rt></ruby>してどれくらいですか？<br/>B: ちょうど3<ruby>ヶ月<rt>かげつ</rt></ruby><ruby>間<rt>あいだ</rt></ruby><ruby>勉強<rt>べんきょう</rt></ruby>を<ruby>続<rt>つづ</rt></ruby>けています。",
+      "ja": "A: <ruby>日本語<rt>にほんご</rt></ruby>を<ruby>勉強<rt>べんきょう</rt></ruby>してどれくらいですか？<br/>B: ちょうど3<ruby>ヶ月間<rt>かげつかん</rt></ruby><ruby>勉強<rt>べんきょう</rt></ruby>を<ruby>続<rt>つづ</rt></ruby>けています。",
       "en": "A: How long have you been studying Japanese?<br/>B: I've been studying for exactly three months.",
       "zh_TW": "A：你學日文多久了？<br/>B：我已經學習了整整三個月了。",
       "zh_CN": "A：你学日语多久了？<br/>B：我已经学习了整整三个月了。",
@@ -13194,7 +13194,7 @@ window.CLASS_VOCAB_DATA = [
       "fr": "j'ai faim"
     },
     "example": {
-      "ja": "A: たくさん<ruby>泳<rt>およ</rt></ruby>いだので、お<ruby>腹<rt>なか</rt></ruby>が<ruby>空<rt>あ</rt></ruby>きましたね。<br/>B: <ruby>近<rt>ちか</rt></ruby>くのカフェでサンドイッチでも<ruby>食<rt>た</rt></ruby>べましょう。",
+      "ja": "A: たくさん<ruby>泳<rt>およ</rt></ruby>いだので、お<ruby>腹<rt>なか</rt></ruby>が<ruby>空<rt>す</rt></ruby>きましたね。<br/>B: <ruby>近<rt>ちか</rt></ruby>くのカフェでサンドイッチでも<ruby>食<rt>た</rt></ruby>べましょう。",
       "en": "A: We swam a lot, so I'm hungry.<br/>B: Let's grab sandwiches at a nearby cafe.",
       "zh_TW": "A: We swam a lot, so I'm hungry.<br/>B: Let's grab sandwiches at a nearby cafe.",
       "zh_CN": "A: We swam a lot, so I'm hungry.<br/>B: Let's grab sandwiches at a nearby cafe.",
@@ -13398,7 +13398,7 @@ window.CLASS_VOCAB_DATA = [
       "fr": "taxe incluse"
     },
     "example": {
-      "ja": "A: この<ruby>商品<rt>しょうひん</rt></ruby>の<ruby>価格<rt>かかく</rt></ruby>は<ruby>税込<rt>ぜいこみ</rt></ruby>ですか、それとも<ruby>税<rt>ぜい</rt></ruby><ruby>抜<rt>ばつ</rt></ruby>ですか？<br/>B: <ruby>表示<rt>ひょうじ</rt></ruby>されている<ruby>価格<rt>かかく</rt></ruby>はすべて<ruby>税込<rt>ぜいこみ</rt></ruby><ruby>価格<rt>かかく</rt></ruby>となっております。",
+      "ja": "A: この<ruby>商品<rt>しょうひん</rt></ruby>の<ruby>価格<rt>かかく</rt></ruby>は<ruby>税込<rt>ぜいこみ</rt></ruby>ですか、それとも<ruby>税抜<rt>ぜいぬき</rt></ruby>ですか？<br/>B: <ruby>表示<rt>ひょうじ</rt></ruby>されている<ruby>価格<rt>かかく</rt></ruby>はすべて<ruby>税込<rt>ぜいこみ</rt></ruby><ruby>価格<rt>かかく</rt></ruby>となっております。",
       "en": "A: Is the price for this product tax-included or tax-excluded?<br/>B: All displayed prices are tax included.",
       "zh_TW": "A: Is the price for this product tax-included or tax-excluded?<br/>B: All displayed prices are tax included.",
       "zh_CN": "A: Is the price for this product tax-included or tax-excluded?<br/>B: All displayed prices are tax included.",
@@ -13423,7 +13423,7 @@ window.CLASS_VOCAB_DATA = [
       "fr": "hors taxes"
     },
     "example": {
-      "ja": "A: メニューの<ruby>金額<rt>きんがく</rt></ruby>は<ruby>税<rt>ぜい</rt></ruby><ruby>抜<rt>ばつ</rt></ruby><ruby>表示<rt>ひょうじ</rt></ruby>ですのでご<ruby>注意<rt>ちゅうい</rt></ruby>ください。<br/>B: <ruby>会計<rt>かいけい</rt></ruby>の<ruby>時<rt>とき</rt></ruby>に<ruby>消費<rt>しょうひ</rt></ruby><ruby>税<rt>ぜい</rt></ruby>が<ruby>加算<rt>かさん</rt></ruby>されるんですね。",
+      "ja": "A: メニューの<ruby>金額<rt>きんがく</rt></ruby>は<ruby>税抜<rt>ぜいぬき</rt></ruby><ruby>表示<rt>ひょうじ</rt></ruby>ですのでご<ruby>注意<rt>ちゅうい</rt></ruby>ください。<br/>B: <ruby>会計<rt>かいけい</rt></ruby>の<ruby>時<rt>とき</rt></ruby>に<ruby>消費<rt>しょうひ</rt></ruby><ruby>税<rt>ぜい</rt></ruby>が<ruby>加算<rt>かさん</rt></ruby>されるんですね。",
       "en": "A: Please note that menu amounts are shown tax excluded.<br/>B: So consumption tax will be added at checkout.",
       "zh_TW": "A: Please note that menu amounts are shown tax excluded.<br/>B: So consumption tax will be added at checkout.",
       "zh_CN": "A: Please note that menu amounts are shown tax excluded.<br/>B: So consumption tax will be added at checkout.",
@@ -13448,7 +13448,7 @@ window.CLASS_VOCAB_DATA = [
       "fr": "Boutique à 100 yens (tout est bon marché)"
     },
     "example": {
-      "ja": "A: ノートやボールペンを<ruby>買<rt>か</rt></ruby>いたいんだけど、どこが<ruby>安<rt>やす</rt></ruby>いかな？<br/>B: <ruby>駅前<rt>えきまえ</rt></ruby>の<ruby>百<rt>ひゃく</rt></ruby><ruby>均<rt>ひとし</rt></ruby>に<ruby>行<rt>い</rt></ruby>けば、<ruby>文房具<rt>ぶんぼうぐ</rt></ruby>が<ruby>何<rt>なん</rt></ruby>でも<ruby>揃<rt>そろ</rt></ruby>っていて<ruby>安<rt>やす</rt></ruby>く<ruby>買<rt>か</rt></ruby>えるよ。",
+      "ja": "A: ノートやボールペンを<ruby>買<rt>か</rt></ruby>いたいんだけど、どこが<ruby>安<rt>やす</rt></ruby>いかな？<br/>B: <ruby>駅前<rt>えきまえ</rt></ruby>の<ruby>百均<rt>ひゃっきん</rt></ruby>に<ruby>行<rt>い</rt></ruby>けば、<ruby>文房具<rt>ぶんぼうぐ</rt></ruby>が<ruby>何<rt>なん</rt></ruby>でも<ruby>揃<rt>そろ</rt></ruby>っていて<ruby>安<rt>やす</rt></ruby>く<ruby>買<rt>か</rt></ruby>えるよ。",
       "en": "A: I want to buy some notebooks and pens. Where would be cheap?<br/>B: If you go to the 100-yen shop in front of the station, they have all kinds of stationery cheap.",
       "zh_TW": "A: 我想買筆記本和原子筆，哪裡比較便宜呢？<br/>B: 去車站前的百元商店的話，文具應有盡有而且很便宜喔。",
       "zh_CN": "A: 我想买笔记本和圆珠笔，哪里比较便宜呢？<br/>B: 去车站前的一元店（百元店）的话，文具应有尽有而且很便宜哦。",
@@ -15438,7 +15438,7 @@ window.CLASS_VOCAB_DATA = [
       "fr": "brosse à dents"
     },
     "example": {
-      "ja": "A: <ruby>歯ブラシ<rt>はぶらし</rt></ruby>ってどのくらいの<ruby>頻度<rt>ひんど</rt></ruby>で<ruby>交換<rt>こうかん</rt></ruby>していますか？<br/>B: <ruby>毛<rt>け</rt></ruby><ruby>先<rt>さき</rt></ruby>が<ruby>開<rt>ひら</rt></ruby>いてくるので、だいたい<ruby>月<rt>つき</rt></ruby>に<ruby>一<rt>いち</rt></ruby><ruby>回<rt>かい</rt></ruby><ruby>新<rt>あたら</rt></ruby>しいものに<ruby>変<rt>か</rt></ruby>えています。",
+      "ja": "A: <ruby>歯ブラシ<rt>はぶらし</rt></ruby>ってどのくらいの<ruby>頻度<rt>ひんど</rt></ruby>で<ruby>交換<rt>こうかん</rt></ruby>していますか？<br/>B: <ruby>毛<rt>け</rt></ruby><ruby>先<rt>さき</rt></ruby>が<ruby>開<rt>ひら</rt></ruby>いてくるので、だいたい<ruby>月<rt>つき</rt></ruby>に<ruby>一回<rt>いっかい</rt></ruby><ruby>新<rt>あたら</rt></ruby>しいものに<ruby>変<rt>か</rt></ruby>えています。",
       "en": "A: How often do you replace your toothbrush?<br/>B: The bristles start to fray, so I usually switch to a new one about once a month.",
       "zh_TW": "A: 你大概多久換一次牙刷呢？<br/>B: 因為刷毛會開叉，我大概一個月換一次新的。",
       "zh_CN": "A: 你大概多久换一次牙刷呢？<br/>B: 因为刷毛会分叉，我大概一个月换一次新的。",
@@ -16964,7 +16964,7 @@ window.CLASS_VOCAB_DATA = [
       "fr": "être traumatisé"
     },
     "example": {
-      "ja": "A: <ruby>子供<rt>こども</rt></ruby>の<ruby>頃<rt>ごろ</rt></ruby>に<ruby>犬<rt>いぬ</rt></ruby>に<ruby>噛<rt>か</rt></ruby>まれて、それから<ruby>犬<rt>いぬ</rt></ruby>が<ruby>怖<rt>こわ</rt></ruby>いんだ。<br/>B: それは<ruby>完全<rt>かんぜん</rt></ruby>にトラウマになってるね。",
+      "ja": "A: <ruby>子供<rt>こども</rt></ruby>の<ruby>頃<rt>ころ</rt></ruby>に<ruby>犬<rt>いぬ</rt></ruby>に<ruby>噛<rt>か</rt></ruby>まれて、それから<ruby>犬<rt>いぬ</rt></ruby>が<ruby>怖<rt>こわ</rt></ruby>いんだ。<br/>B: それは<ruby>完全<rt>かんぜん</rt></ruby>にトラウマになってるね。",
       "en": "A: I was bitten by a dog when I was a kid, and I've been scared of dogs ever since.<br/>B: That's definitely become a trauma for you.",
       "zh_TW": "A: 我小時候被狗咬過，從那之後就很怕狗。<br/>B: 那已經完全留下陰影了呢。",
       "zh_CN": "A: 我小时候被狗咬过，从那之后就很怕狗。<br/>B: 那已经完全留下阴影了呢。",
@@ -17706,7 +17706,7 @@ window.CLASS_VOCAB_DATA = [
       "fr": "un an de plus"
     },
     "example": {
-      "ja": "A: <ruby>彼<rt>かれ</rt></ruby>は<ruby>同<rt>おな</rt></ruby>い<ruby>年<rt>ねん</rt></ruby>？<br/>B: ううん、<ruby>私<rt>わたし</rt></ruby>より<ruby>一<rt>いち</rt></ruby><ruby>歳<rt>さい</rt></ruby><ruby>年上<rt>としうえ</rt></ruby>だよ。",
+      "ja": "A: <ruby>彼<rt>かれ</rt></ruby>は<ruby>同<rt>おな</rt></ruby>い<ruby>年<rt>どし</rt></ruby>？<br/>B: ううん、<ruby>私<rt>わたし</rt></ruby>より<ruby>一<rt>いち</rt></ruby><ruby>歳<rt>さい</rt></ruby><ruby>年上<rt>としうえ</rt></ruby>だよ。",
       "en": "A: Is he the same age as you?<br/>B: No, he is one year older than me.",
       "zh_TW": "A: 他和你同年嗎？<br/>B: 不是，他比我大一歲。",
       "zh_CN": "A: 他和你同年吗？<br/>B: 不是，他比我大一岁。",
@@ -17840,7 +17840,7 @@ window.CLASS_VOCAB_DATA = [
       "fr": "excessif"
     },
     "example": {
-      "ja": "A: ダイエットでご<ruby>飯<rt>めし</rt></ruby>を<ruby>全然<rt>ぜんぜん</rt></ruby><ruby>食<rt>た</rt></ruby>べてないの。<br/>B: <ruby>過度<rt>かど</rt></ruby>な<ruby>食事<rt>しょくじ</rt></ruby><ruby>制限<rt>せいげん</rt></ruby>は<ruby>体<rt>からだ</rt></ruby>に<ruby>悪<rt>わる</rt></ruby>いよ。",
+      "ja": "A: ダイエットでご<ruby>飯<rt>はん</rt></ruby>を<ruby>全然<rt>ぜんぜん</rt></ruby><ruby>食<rt>た</rt></ruby>べてないの。<br/>B: <ruby>過度<rt>かど</rt></ruby>な<ruby>食事<rt>しょくじ</rt></ruby><ruby>制限<rt>せいげん</rt></ruby>は<ruby>体<rt>からだ</rt></ruby>に<ruby>悪<rt>わる</rt></ruby>いよ。",
       "en": "A: I haven't eaten any rice for my diet.<br/>B: Excessive dietary restrictions are bad for your health.",
       "zh_TW": "A: 我為了減肥完全沒吃飯。<br/>B: 過度的飲食限制對身體不好喔。",
       "zh_CN": "A: 我为了减肥完全没吃饭。<br/>B: 过度的饮食限制对身体不好哦。",
@@ -21418,7 +21418,7 @@ window.CLASS_VOCAB_DATA = [
       "fr": "les cheveux sont abîmés"
     },
     "example": {
-      "ja": "A: <ruby>毎日<rt>まいにち</rt></ruby>のヘアアイロンのせいで、<ruby>毛<rt>け</rt></ruby><ruby>先<rt>さき</rt></ruby>がパサついて<ruby>髪<rt>かみ</rt></ruby>が<ruby>傷<rt>いた</rt></ruby>んできたよ。<br/>B: <ruby>洗髪<rt>せんぱつ</rt></ruby><ruby>後<rt>ご</rt></ruby>にしっかりヘアオイルをつけて<ruby>保<rt>ほ</rt></ruby><ruby>湿<rt>しめ</rt></ruby>した<ruby>方<rt>ほう</rt></ruby>がいいよ。",
+      "ja": "A: <ruby>毎日<rt>まいにち</rt></ruby>のヘアアイロンのせいで、<ruby>毛<rt>け</rt></ruby><ruby>先<rt>さき</rt></ruby>がパサついて<ruby>髪<rt>かみ</rt></ruby>が<ruby>傷<rt>いた</rt></ruby>んできたよ。<br/>B: <ruby>洗髪<rt>せんぱつ</rt></ruby><ruby>後<rt>ご</rt></ruby>にしっかりヘアオイルをつけて<ruby>保湿<rt>ほしつ</rt></ruby>した<ruby>方<rt>ほう</rt></ruby>がいいよ。",
       "en": "A: Using a curling iron every day made my ends dry and damaged my hair.<br/>B: You should apply hair oil after washing your hair to keep it moisturized.",
       "zh_TW": "A: 每天用離子夾燙頭髮，髮尾變得好乾燥、頭髮都受損了。<br/>B: 洗完頭之後最好好好塗抹護髮油來保濕喔。",
       "zh_CN": "A: 每天用卷发棒烫头发，发尾变得好干燥、头发都受损了。<br/>B: 洗完头之后最好好好涂抹护发精油来保湿哦。",
@@ -22047,7 +22047,7 @@ window.CLASS_VOCAB_DATA = [
       "fr": "tout à la fois / simultanément"
     },
     "example": {
-      "ja": "A: チャイムが<ruby>鳴<rt>な</rt></ruby>ると、<ruby>生徒<rt>せいと</rt></ruby>たちが<ruby>一斉<rt>いっせい</rt></ruby>に<ruby>教室<rt>きょうしつ</rt></ruby>から<ruby>走り出<rt>はしりだ</rt></ruby>しました。<br/>B: みんなお<ruby>腹<rt>なか</rt></ruby>が<ruby>空<rt>あ</rt></ruby>いていて、<ruby>一斉<rt>いっせい</rt></ruby>に<ruby>学<rt>がく</rt></ruby><ruby>食<rt>しょく</rt></ruby>に<ruby>向<rt>む</rt></ruby>かったんですね。",
+      "ja": "A: チャイムが<ruby>鳴<rt>な</rt></ruby>ると、<ruby>生徒<rt>せいと</rt></ruby>たちが<ruby>一斉<rt>いっせい</rt></ruby>に<ruby>教室<rt>きょうしつ</rt></ruby>から<ruby>走り出<rt>はしりだ</rt></ruby>しました。<br/>B: みんなお<ruby>腹<rt>なか</rt></ruby>が<ruby>空<rt>す</rt></ruby>いていて、<ruby>一斉<rt>いっせい</rt></ruby>に<ruby>学<rt>がく</rt></ruby><ruby>食<rt>しょく</rt></ruby>に<ruby>向<rt>む</rt></ruby>かったんですね。",
       "en": "A: When the chime rang, students rushed out of classrooms all at once.<br/>B: Everyone was hungry and headed to the cafeteria simultaneously.",
       "zh_TW": "A: When the chime rang, students rushed out of classrooms all at once.<br/>B: Everyone was hungry and headed to the cafeteria simultaneously.",
       "zh_CN": "A: When the chime rang, students rushed out of classrooms all at once.<br/>B: Everyone was hungry and headed to the cafeteria simultaneously.",
@@ -23992,7 +23992,7 @@ window.CLASS_VOCAB_DATA = [
       "fr": "activité extrascolaire / cours"
     },
     "example": {
-      "ja": "A: <ruby>子<rt>こ</rt></ruby>どもの<ruby>頃<rt>ごろ</rt></ruby>、<ruby>何<rt>なに</rt></ruby>か<ruby>習<rt>なら</rt></ruby>い<ruby>事<rt>ごと</rt></ruby>してた？<br/>B: ピアノと<ruby>水泳<rt>すいえい</rt></ruby>をやってたよ。",
+      "ja": "A: <ruby>子<rt>こ</rt></ruby>どもの<ruby>頃<rt>ころ</rt></ruby>、<ruby>何<rt>なに</rt></ruby>か<ruby>習<rt>なら</rt></ruby>い<ruby>事<rt>ごと</rt></ruby>してた？<br/>B: ピアノと<ruby>水泳<rt>すいえい</rt></ruby>をやってたよ。",
       "en": "A: Did you take any extracurricular lessons when you were a kid?<br/>B: I did piano and swimming.",
       "zh_TW": "A: 妳小時候有上過什麼才藝課嗎？<br/>B: 我學過鋼琴和游泳。",
       "zh_CN": "A: 你小时候有上过什么才艺课吗？<br/>B: 我学过钢琴和游泳。",
@@ -26080,7 +26080,7 @@ window.CLASS_VOCAB_DATA = [
       "fr": "graisse / lipides"
     },
     "example": {
-      "ja": "A: お<ruby>腹<rt>はら</rt></ruby><ruby>周<rt>まわ</rt></ruby>りの<ruby>脂肪<rt>しぼう</rt></ruby>がなかなか<ruby>落<rt>お</rt></ruby>ちないんだよね。<br/>B: <ruby>腹筋<rt>ふっきん</rt></ruby>だけでなく、<ruby>有酸素<rt>ゆうさんそ</rt></ruby><ruby>運動<rt>うんどう</rt></ruby>も<ruby>一緒<rt>いっしょ</rt></ruby>にやるといいよ。",
+      "ja": "A: お<ruby>腹<rt>なか</rt></ruby><ruby>周<rt>まわ</rt></ruby>りの<ruby>脂肪<rt>しぼう</rt></ruby>がなかなか<ruby>落<rt>お</rt></ruby>ちないんだよね。<br/>B: <ruby>腹筋<rt>ふっきん</rt></ruby>だけでなく、<ruby>有酸素<rt>ゆうさんそ</rt></ruby><ruby>運動<rt>うんどう</rt></ruby>も<ruby>一緒<rt>いっしょ</rt></ruby>にやるといいよ。",
       "en": "A: The fat around my stomach just won't go away.<br/>B: You should do aerobic exercises along with sit-ups.",
       "zh_TW": "A: 肚子周圍的脂肪很難減下來呢。<br/>B: 除了仰臥起坐，搭配有氧運動一起做比較好喔。",
       "zh_CN": "A: 肚子周围的脂肪很难减下来呢。<br/>B: 除了仰卧起坐，搭配有氧运动一起做比较好哦。",
@@ -26183,7 +26183,7 @@ window.CLASS_VOCAB_DATA = [
       "fr": "dents en avant"
     },
     "example": {
-      "ja": "A: <ruby>子<rt>こ</rt></ruby>どもの<ruby>頃<rt>ごろ</rt></ruby>、<ruby>出<rt>で</rt></ruby>っ<ruby>歯<rt>ぱ</rt></ruby>がコンプレックスだったんだ。<br/>B: <ruby>矯正<rt>きょうせい</rt></ruby>したらすごく<ruby>綺麗<rt>きれい</rt></ruby>な<ruby>歯並<rt>はなら</rt></ruby>びになったね。",
+      "ja": "A: <ruby>子<rt>こ</rt></ruby>どもの<ruby>頃<rt>ころ</rt></ruby>、<ruby>出<rt>で</rt></ruby>っ<ruby>歯<rt>ぱ</rt></ruby>がコンプレックスだったんだ。<br/>B: <ruby>矯正<rt>きょうせい</rt></ruby>したらすごく<ruby>綺麗<rt>きれい</rt></ruby>な<ruby>歯並<rt>はなら</rt></ruby>びになったね。",
       "en": "A: I was self-conscious about my buck teeth when I was a kid.<br/>B: They look perfectly straight now after you got braces.",
       "zh_TW": "A: 小時候，暴牙是我的自卑之處。<br/>B: 矯正之後牙齒變得很整齊了呢。",
       "zh_CN": "A: 小时候，龅牙是我的自卑之处。<br/>B: 矫正之后牙齿变得很整齐了呢。",
@@ -27075,7 +27075,7 @@ window.CLASS_VOCAB_DATA = [
       "fr": "〜pendant〜 mois / pendant〜 mois / sur une période de〜 mois"
     },
     "example": {
-      "ja": "A: <ruby>夏休<rt>なつやす</rt></ruby>みの2<ruby>ヶ月<rt>かげつ</rt></ruby><ruby>間<rt>あいだ</rt></ruby>、<ruby>語学<rt>ごがく</rt></ruby><ruby>学校<rt>がっこう</rt></ruby>で<ruby>集中<rt>しゅうちゅう</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>日本語<rt>にほんご</rt></ruby>を<ruby>学<rt>まな</rt></ruby>びました。<br/>B: まとまった<ruby>期間<rt>きかん</rt></ruby>みっちり<ruby>勉強<rt>べんきょう</rt></ruby>した<ruby>成果<rt>せいか</rt></ruby>が<ruby>出<rt>で</rt></ruby>ていますね。",
+      "ja": "A: <ruby>夏休<rt>なつやす</rt></ruby>みの2<ruby>ヶ月間<rt>かげつかん</rt></ruby>、<ruby>語学<rt>ごがく</rt></ruby><ruby>学校<rt>がっこう</rt></ruby>で<ruby>集中<rt>しゅうちゅう</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>日本語<rt>にほんご</rt></ruby>を<ruby>学<rt>まな</rt></ruby>びました。<br/>B: まとまった<ruby>期間<rt>きかん</rt></ruby>みっちり<ruby>勉強<rt>べんきょう</rt></ruby>した<ruby>成果<rt>せいか</rt></ruby>が<ruby>出<rt>で</rt></ruby>ていますね。",
       "en": "A: For the 2-month period of summer vacation, I studied Japanese intensively.<br/>B: Intensive study over that block of time is showing results.",
       "zh_TW": "A: For the 2-month period of summer vacation, I studied Japanese intensively.<br/>B: Intensive study over that block of time is showing results.",
       "zh_CN": "A: For the 2-month period of summer vacation, I studied Japanese intensively.<br/>B: Intensive study over that block of time is showing results.",
@@ -28387,7 +28387,7 @@ window.CLASS_VOCAB_DATA = [
       "fr": "aller voir une maison / regarder à l'intérieur / voir une propriété / visiter un lieu"
     },
     "example": {
-      "ja": "A: ネットで<ruby>気<rt>き</rt></ruby>になった<ruby>部屋<rt>へや</rt></ruby>を<ruby>見<rt>み</rt></ruby>つけたんだけど、<ruby>申し込<rt>もうしこ</rt></ruby>もうかな。<br/>B: <ruby>日当たり<rt>ひあたり</rt></ruby>や<ruby>騒音<rt>そうおん</rt></ruby>も<ruby>確<rt>たし</rt></ruby>かめたいから、<ruby>契約<rt>けいやく</rt></ruby><ruby>前<rt>まえ</rt></ruby>に<ruby>必<rt>かなら</rt></ruby>ず<ruby>内<rt>うち</rt></ruby><ruby>見<rt>み</rt></ruby>に<ruby>行<rt>い</rt></ruby>った<ruby>方<rt>ほう</rt></ruby>がいいよ。",
+      "ja": "A: ネットで<ruby>気<rt>き</rt></ruby>になった<ruby>部屋<rt>へや</rt></ruby>を<ruby>見<rt>み</rt></ruby>つけたんだけど、<ruby>申し込<rt>もうしこ</rt></ruby>もうかな。<br/>B: <ruby>日当たり<rt>ひあたり</rt></ruby>や<ruby>騒音<rt>そうおん</rt></ruby>も<ruby>確<rt>たし</rt></ruby>かめたいから、<ruby>契約<rt>けいやく</rt></ruby><ruby>前<rt>まえ</rt></ruby>に<ruby>必<rt>かなら</rt></ruby>ず<ruby>内見<rt>ないけん</rt></ruby>に<ruby>行<rt>い</rt></ruby>った<ruby>方<rt>ほう</rt></ruby>がいいよ。",
       "en": "A: I found an apartment online that I like—should I apply for it?<br/>B: You should definitely go for a property viewing before signing, to check sunlight and noise levels.",
       "zh_TW": "A: 我在網路上找到一間中意的房子，該不該直接提出申請呢？<br/>B: 還需要確認採光和隔音，簽約前一定要去實地看房比較好喔。",
       "zh_CN": "A: 我在网上找到一间中意的房子，该不该直接提出申请呢？<br/>B: 还需要确认采光和隔音，签约前一定要去实地看房比较好哦。",
@@ -28695,7 +28695,7 @@ window.CLASS_VOCAB_DATA = [
       "fr": "Boutique à 1 000 wons / Daiso / Boutique à 100 yens / Magasin à un dollar"
     },
     "example": {
-      "ja": "A: <ruby>引っ越<rt>ひっこ</rt></ruby>してきたばかりで、キッチン<ruby>用<rt>よう</rt></ruby>の<ruby>小物<rt>こもの</rt></ruby>が<ruby>足<rt>た</rt></ruby>りないんだ。<br/>B: <ruby>百<rt>ひゃく</rt></ruby><ruby>均<rt>ひとし</rt></ruby>に<ruby>行<rt>い</rt></ruby>けばスポンジやお<ruby>皿<rt>さら</rt></ruby>も<ruby>安<rt>やす</rt></ruby>く<ruby>手<rt>て</rt></ruby>に<ruby>入<rt>はい</rt></ruby>るから、まずは<ruby>見<rt>み</rt></ruby>に<ruby>行<rt>い</rt></ruby>ってみなよ。",
+      "ja": "A: <ruby>引っ越<rt>ひっこ</rt></ruby>してきたばかりで、キッチン<ruby>用<rt>よう</rt></ruby>の<ruby>小物<rt>こもの</rt></ruby>が<ruby>足<rt>た</rt></ruby>りないんだ。<br/>B: <ruby>百均<rt>ひゃっきん</rt></ruby>に<ruby>行<rt>い</rt></ruby>けばスポンジやお<ruby>皿<rt>さら</rt></ruby>も<ruby>安<rt>やす</rt></ruby>く<ruby>手<rt>て</rt></ruby>に<ruby>入<rt>はい</rt></ruby>るから、まずは<ruby>見<rt>み</rt></ruby>に<ruby>行<rt>い</rt></ruby>ってみなよ。",
       "en": "A: I just moved in, and I'm missing some small kitchen supplies.<br/>B: If you head to a 100-yen shop, you can get sponges and plates cheaply, so go take a look first.",
       "zh_TW": "A: 我剛搬家過來，廚房的生活雜物還缺不少。<br/>B: 去百元商店的話海綿和盤子都能便宜買到，先去那裡看看吧。",
       "zh_CN": "A: 我刚搬家过来，厨房的生活杂物还缺不少。<br/>B: 去一元店（百元店）的话海绵和盘子都能便宜买到，先去那里看看吧。",
@@ -31397,7 +31397,7 @@ window.CLASS_VOCAB_DATA = [
       "fr": "Corée du Sud"
     },
     "example": {
-      "ja": "A: <ruby>来月<rt>らいげつ</rt></ruby>、<ruby>韓国<rt>かんこく</rt></ruby>へ<ruby>旅行<rt>りょこう</rt></ruby>に<ruby>行<rt>い</rt></ruby>きます。<br/>B: いいですね！<ruby>美<rt>お</rt></ruby><ruby>味<rt>あじ</rt></ruby>しいものをたくさん<ruby>食<rt>た</rt></ruby>べてきてください。",
+      "ja": "A: <ruby>来月<rt>らいげつ</rt></ruby>、<ruby>韓国<rt>かんこく</rt></ruby>へ<ruby>旅行<rt>りょこう</rt></ruby>に<ruby>行<rt>い</rt></ruby>きます。<br/>B: いいですね！<ruby>美味<rt>おい</rt></ruby>しいものをたくさん<ruby>食<rt>た</rt></ruby>べてきてください。",
       "en": "A: I'm traveling to South Korea next month.<br/>B: That's nice! Please eat lots of delicious food.",
       "zh_TW": "A: 下個月我要去韓國旅行。<br/>B: 真好！請多吃點好吃的東西喔。",
       "zh_CN": "A: 下个月我要去韩国旅行。<br/>B: 真好！请多吃点好吃的东西哦。",
@@ -31476,7 +31476,7 @@ window.CLASS_VOCAB_DATA = [
       "fr": "encore une fois / encore une fois"
     },
     "example": {
-      "ja": "A: すみません、もう<ruby>一度<rt>いちど</rt></ruby><ruby>聞き取<rt>ききと</rt></ruby>れなかったので<ruby>教<rt>おし</rt></ruby>えていただけますか？<br/>B: はい、もう<ruby>一<rt>いち</rt></ruby><ruby>回<rt>かい</rt></ruby>ゆっくり<ruby>説明<rt>せつめい</rt></ruby>しますね。",
+      "ja": "A: すみません、もう<ruby>一度<rt>いちど</rt></ruby><ruby>聞き取<rt>ききと</rt></ruby>れなかったので<ruby>教<rt>おし</rt></ruby>えていただけますか？<br/>B: はい、もう<ruby>一回<rt>いっかい</rt></ruby>ゆっくり<ruby>説明<rt>せつめい</rt></ruby>しますね。",
       "en": "A: Excuse me, I couldn't catch that once again; could you tell me?<br/>B: Yes, I will explain it slowly one more time.",
       "zh_TW": "A: Excuse me, I couldn't catch that once again; could you tell me?<br/>B: Yes, I will explain it slowly one more time.",
       "zh_CN": "A: Excuse me, I couldn't catch that once again; could you tell me?<br/>B: Yes, I will explain it slowly one more time.",
@@ -32380,7 +32380,7 @@ window.CLASS_VOCAB_DATA = [
       "fr": "plan / calendrier"
     },
     "example": {
-      "ja": "プロジェクトを<ruby>期日<rt>きじつ</rt></ruby><ruby>通<rt>どお</rt></ruby>りに<ruby>完成<rt>かんせい</rt></ruby>させるため、<ruby>詳細<rt>しょうさい</rt></ruby>な<ruby>進行<rt>しんこう</rt></ruby><ruby>計画<rt>けいかく</rt></ruby>を<ruby>作<rt>つく</rt></ruby><ruby>成<rt>な</rt></ruby>しました。",
+      "ja": "プロジェクトを<ruby>期日<rt>きじつ</rt></ruby><ruby>通<rt>どお</rt></ruby>りに<ruby>完成<rt>かんせい</rt></ruby>させるため、<ruby>詳細<rt>しょうさい</rt></ruby>な<ruby>進行<rt>しんこう</rt></ruby><ruby>計画<rt>けいかく</rt></ruby>を<ruby>作成<rt>さくせい</rt></ruby>しました。",
       "en": "To finish the project on schedule, we drew up a detailed progress plan.",
       "zh_TW": "為了讓專案如期完成，我們制定了詳細的進度計畫。",
       "zh_CN": "为了让项目如期完成，我们制定了详细的进度计划。",
@@ -33933,7 +33933,7 @@ window.CLASS_VOCAB_DATA = [
       "fr": "porc"
     },
     "example": {
-      "ja": "スーパーのタイムセールで<ruby>豚肉<rt>ぶたにく</rt></ruby>をまとめ<ruby>買<rt>か</rt></ruby>いして、<ruby>小分<rt>こわ</rt></ruby>けにして<ruby>冷凍<rt>れいとう</rt></ruby><ruby>保存<rt>ほぞん</rt></ruby>しました。",
+      "ja": "スーパーのタイムセールで<ruby>豚肉<rt>ぶたにく</rt></ruby>をまとめ<ruby>買<rt>が</rt></ruby>いして、<ruby>小分<rt>こわ</rt></ruby>けにして<ruby>冷凍<rt>れいとう</rt></ruby><ruby>保存<rt>ほぞん</rt></ruby>しました。",
       "en": "I bought pork in bulk during the supermarket sale and froze it in small portions.",
       "zh_TW": "我在超市特價時買了大量豬肉，分裝成小份冷凍保存起來。",
       "zh_CN": "我在超市特价时买了大量猪肉，分装成小份冷冻保存起来。",
@@ -34008,7 +34008,7 @@ window.CLASS_VOCAB_DATA = [
       "fr": "un (petit animal / poisson)"
     },
     "example": {
-      "ja": "A: お<ruby>庭<rt>にわ</rt></ruby>の<ruby>草<rt>くさ</rt></ruby>むらで<ruby>猫<rt>ねこ</rt></ruby>が<ruby>一<rt>いち</rt></ruby><ruby>匹<rt>ひき</rt></ruby>、<ruby>気持<rt>きも</rt></ruby>ちよさそうに<ruby>日向<rt>ひなた</rt></ruby>ぼっこしているよ。<br/>B: <ruby>暖<rt>あたた</rt></ruby>かくてうとうと<ruby>眠<rt>ねむ</rt></ruby>っているみたいで<ruby>可愛<rt>かわい</rt></ruby>いね。",
+      "ja": "A: お<ruby>庭<rt>にわ</rt></ruby>の<ruby>草<rt>くさ</rt></ruby>むらで<ruby>猫<rt>ねこ</rt></ruby>が<ruby>一匹<rt>いっぴき</rt></ruby>、<ruby>気持<rt>きも</rt></ruby>ちよさそうに<ruby>日向<rt>ひなた</rt></ruby>ぼっこしているよ。<br/>B: <ruby>暖<rt>あたた</rt></ruby>かくてうとうと<ruby>眠<rt>ねむ</rt></ruby>っているみたいで<ruby>可愛<rt>かわい</rt></ruby>いね。",
       "en": "A: There is one cat basking happily in the sun in the yard's grass.<br/>B: It looks so cute dozing off in the warmth.",
       "zh_TW": "A: 庭院草叢裡有一隻貓，很舒服地在那裡曬太陽呢。<br/>B: 暖洋洋地好像在打瞌睡，真可愛。",
       "zh_CN": "A: 庭院草丛里有一只猫，很舒服地在那里晒太阳呢。<br/>B: 暖洋洋地好像在打瞌睡，真可爱。",
@@ -34391,7 +34391,7 @@ window.CLASS_VOCAB_DATA = [
       "fr": "race de chien"
     },
     "example": {
-      "ja": "A: あなたが<ruby>飼<rt>か</rt></ruby>っているワンちゃんの<ruby>犬<rt>いぬ</rt></ruby><ruby>種<rt>しゅ</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか？<br/>B: <ruby>柴犬<rt>しばいぬ</rt></ruby>という<ruby>日本<rt>にほん</rt></ruby><ruby>犬<rt>けん</rt></ruby>の<ruby>犬<rt>いぬ</rt></ruby><ruby>種<rt>しゅ</rt></ruby>ですよ。<ruby>賢<rt>かしこ</rt></ruby>くて<ruby>忠実<rt>ちゅうじつ</rt></ruby>です。",
+      "ja": "A: あなたが<ruby>飼<rt>か</rt></ruby>っているワンちゃんの<ruby>犬種<rt>けんしゅ</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか？<br/>B: <ruby>柴犬<rt>しばいぬ</rt></ruby>という<ruby>日本<rt>にほん</rt></ruby><ruby>犬<rt>けん</rt></ruby>の<ruby>犬種<rt>けんしゅ</rt></ruby>ですよ。<ruby>賢<rt>かしこ</rt></ruby>くて<ruby>忠実<rt>ちゅうじつ</rt></ruby>です。",
       "en": "A: What dog breed is your pet dog?<br/>B: It's a Shiba Inu, a Japanese breed. Clever and loyal.",
       "zh_TW": "A: What dog breed is your pet dog?<br/>B: It's a Shiba Inu, a Japanese breed. Clever and loyal.",
       "zh_CN": "A: What dog breed is your pet dog?<br/>B: It's a Shiba Inu, a Japanese breed. Clever and loyal.",
@@ -39192,7 +39192,7 @@ window.CLASS_VOCAB_DATA = [
       "fr": "subir des dommages; être touché par une catastrophe"
     },
     "example": {
-      "ja": "A: <ruby>昨日<rt>きのう</rt></ruby>の<ruby>大型<rt>おおがた</rt></ruby><ruby>台風<rt>たいふう</rt></ruby>で、<ruby>何<rt>なに</rt></ruby>か<ruby>被害<rt>ひがい</rt></ruby>に<ruby>遭<rt>あ</rt></ruby>いませんでしたか？<br/>B: <ruby>幸<rt>さいわ</rt></ruby>い<ruby>窓<rt>まど</rt></ruby>や<ruby>屋根<rt>やね</rt></ruby>は<ruby>無事<rt>ぶじ</rt></ruby>でしたが、<ruby>一<rt>いち</rt></ruby><ruby>晩<rt>ばん</rt></ruby><ruby>中<rt>ちゅう</rt></ruby><ruby>停電<rt>ていでん</rt></ruby>して<ruby>大変<rt>たいへん</rt></ruby>でした。",
+      "ja": "A: <ruby>昨日<rt>きのう</rt></ruby>の<ruby>大型<rt>おおがた</rt></ruby><ruby>台風<rt>たいふう</rt></ruby>で、<ruby>何<rt>なに</rt></ruby>か<ruby>被害<rt>ひがい</rt></ruby>に<ruby>遭<rt>あ</rt></ruby>いませんでしたか？<br/>B: <ruby>幸<rt>さいわ</rt></ruby>い<ruby>窓<rt>まど</rt></ruby>や<ruby>屋根<rt>やね</rt></ruby>は<ruby>無事<rt>ぶじ</rt></ruby>でしたが、<ruby>一晩<rt>ひとばん</rt></ruby><ruby>中<rt>ちゅう</rt></ruby><ruby>停電<rt>ていでん</rt></ruby>して<ruby>大変<rt>たいへん</rt></ruby>でした。",
       "en": "A: Did you suffer any damage from yesterday's massive typhoon?<br/>B: Fortunately our windows and roof were safe, but we lost power all night which was tough.",
       "zh_TW": "A: 昨天的強烈颱風，你們有遭受什麼災情損失嗎？<br/>B: 幸好窗戶和屋頂都沒事，但停電了一整晚真的很折騰。",
       "zh_CN": "A: 昨天的强烈台风，你们有遭受什么灾情损失吗？<br/>B: 幸好窗户和屋顶都没事，但停电了一整晚真的很折腾。",
@@ -40400,7 +40400,7 @@ window.CLASS_VOCAB_DATA = [
       "fr": "utilisable aussi bien au soleil qu'à la pluie (parapluie)"
     },
     "example": {
-      "ja": "A: この<ruby>傘<rt>かさ</rt></ruby>、<ruby>晴雨<rt>せいう</rt></ruby><ruby>兼用<rt>けんよう</rt></ruby>だから<ruby>日傘<rt>ひがさ</rt></ruby>としても<ruby>使<rt>つか</rt></ruby>えるよ。<br/>B: <ruby>紫外線<rt>しがいせん</rt></ruby>も<ruby>急<rt>きゅう</rt></ruby>な<ruby>雨<rt>あめ</rt></ruby>も<ruby>防<rt>ふせ</rt></ruby>げるから、<ruby>一<rt>いち</rt></ruby><ruby>本<rt>ほん</rt></ruby><ruby>持<rt>も</rt></ruby>っておくと<ruby>重宝<rt>ちょうほう</rt></ruby>するね。",
+      "ja": "A: この<ruby>傘<rt>かさ</rt></ruby>、<ruby>晴雨<rt>せいう</rt></ruby><ruby>兼用<rt>けんよう</rt></ruby>だから<ruby>日傘<rt>ひがさ</rt></ruby>としても<ruby>使<rt>つか</rt></ruby>えるよ。<br/>B: <ruby>紫外線<rt>しがいせん</rt></ruby>も<ruby>急<rt>きゅう</rt></ruby>な<ruby>雨<rt>あめ</rt></ruby>も<ruby>防<rt>ふせ</rt></ruby>げるから、<ruby>一本<rt>いっぽん</rt></ruby><ruby>持<rt>も</rt></ruby>っておくと<ruby>重宝<rt>ちょうほう</rt></ruby>するね。",
       "en": "A: This umbrella is for both sun and rain, so it works as a parasol too.<br/>B: It blocks UV rays and sudden rain, so having one is super handy.",
       "zh_TW": "A: This umbrella is for both sun and rain, so it works as a parasol too.<br/>B: It blocks UV rays and sudden rain, so having one is super handy.",
       "zh_CN": "A: This umbrella is for both sun and rain, so it works as a parasol too.<br/>B: It blocks UV rays and sudden rain, so having one is super handy.",
@@ -45544,7 +45544,7 @@ window.CLASS_VOCAB_DATA = [
       "fr": "To be dry and rough / to feel coarse and lifeless"
     },
     "example": {
-      "ja": "A: <ruby>紫外線<rt>しがいせん</rt></ruby>とカラーリングで<ruby>髪の毛<rt>かみのけ</rt></ruby>がパサつくのが<ruby>悩<rt>なや</rt></ruby>みです。<br/>B: ヘアオイルをつけて<ruby>保<rt>ほ</rt></ruby><ruby>湿<rt>しめ</rt></ruby>トリートメントをするとしっとりまとまりますよ。",
+      "ja": "A: <ruby>紫外線<rt>しがいせん</rt></ruby>とカラーリングで<ruby>髪の毛<rt>かみのけ</rt></ruby>がパサつくのが<ruby>悩<rt>なや</rt></ruby>みです。<br/>B: ヘアオイルをつけて<ruby>保湿<rt>ほしつ</rt></ruby>トリートメントをするとしっとりまとまりますよ。",
       "en": "A: My hair feeling dry and coarse from UV rays and dyeing is a worry.<br/>B: Applying hair oil and moisturizing treatments keeps it sleek.",
       "zh_TW": "A: My hair feeling dry and coarse from UV rays and dyeing is a worry.<br/>B: Applying hair oil and moisturizing treatments keeps it sleek.",
       "zh_CN": "A: My hair feeling dry and coarse from UV rays and dyeing is a worry.<br/>B: Applying hair oil and moisturizing treatments keeps it sleek.",
@@ -46428,7 +46428,7 @@ window.CLASS_VOCAB_DATA = [
       "fr": "Traditional"
     },
     "example": {
-      "ja": "A: <ruby>京都<rt>きょうと</rt></ruby>には<ruby>伝統<rt>でんとう</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>木造<rt>もくぞう</rt></ruby><ruby>建築<rt>けんちく</rt></ruby>がたくさん<ruby>残<rt>のこ</rt></ruby>っていますね。<br/>B: <ruby>何<rt>なん</rt></ruby><ruby>百<rt>ひゃく</rt></ruby><ruby>年<rt>ねん</rt></ruby>も<ruby>受け継<rt>うけつ</rt></ruby>がれてきた<ruby>伝統<rt>でんとう</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>技術<rt>ぎじゅつ</rt></ruby>の<ruby>素晴<rt>すば</rt></ruby>らしさを<ruby>感<rt>かん</rt></ruby>じます。",
+      "ja": "A: <ruby>京都<rt>きょうと</rt></ruby>には<ruby>伝統<rt>でんとう</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>木造<rt>もくぞう</rt></ruby><ruby>建築<rt>けんちく</rt></ruby>がたくさん<ruby>残<rt>のこ</rt></ruby>っていますね。<br/>B: <ruby>何百<rt>なんびゃく</rt></ruby><ruby>年<rt>ねん</rt></ruby>も<ruby>受け継<rt>うけつ</rt></ruby>がれてきた<ruby>伝統<rt>でんとう</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>技術<rt>ぎじゅつ</rt></ruby>の<ruby>素晴<rt>すば</rt></ruby>らしさを<ruby>感<rt>かん</rt></ruby>じます。",
       "en": "A: Many traditional wooden architectures remain preserved in Kyoto.<br/>B: You feel the brilliance of traditional techniques passed down for centuries.",
       "zh_TW": "A: Many traditional wooden architectures remain preserved in Kyoto.<br/>B: You feel the brilliance of traditional techniques passed down for centuries.",
       "zh_CN": "A: Many traditional wooden architectures remain preserved in Kyoto.<br/>B: You feel the brilliance of traditional techniques passed down for centuries.",
@@ -46896,7 +46896,7 @@ window.CLASS_VOCAB_DATA = [
       "fr": "\"In the blink of an eye\" / \"in no time\""
     },
     "example": {
-      "ja": "A: <ruby>楽<rt>たの</rt></ruby>しかった<ruby>夏休<rt>なつやす</rt></ruby>みもあっという<ruby>間<rt>ま</rt></ruby>に<ruby>終<rt>お</rt></ruby>わってしまいましたね。<br/>B: <ruby>本当<rt>ほんとう</rt></ruby>にあっという<ruby>間<rt>あいだ</rt></ruby>でした！また<ruby>次<rt>つぎ</rt></ruby>の<ruby>休<rt>やす</rt></ruby>みを<ruby>楽<rt>たの</rt></ruby>しみに<ruby>頑張<rt>がんば</rt></ruby>りましょう。",
+      "ja": "A: <ruby>楽<rt>たの</rt></ruby>しかった<ruby>夏休<rt>なつやす</rt></ruby>みもあっという<ruby>間<rt>ま</rt></ruby>に<ruby>終<rt>お</rt></ruby>わってしまいましたね。<br/>B: <ruby>本当<rt>ほんとう</rt></ruby>にあっという<ruby>間<rt>ま</rt></ruby>でした！また<ruby>次<rt>つぎ</rt></ruby>の<ruby>休<rt>やす</rt></ruby>みを<ruby>楽<rt>たの</rt></ruby>しみに<ruby>頑張<rt>がんば</rt></ruby>りましょう。",
       "en": "A: The fun summer vacation ended in the blink of an eye, didn't it?<br/>B: It was over in no time! Let's do our best looking forward to the next break.",
       "zh_TW": "A: The fun summer vacation ended in the blink of an eye, didn't it?<br/>B: It was over in no time! Let's do our best looking forward to the next break.",
       "zh_CN": "A: The fun summer vacation ended in the blink of an eye, didn't it?<br/>B: It was over in no time! Let's do our best looking forward to the next break.",
@@ -47156,7 +47156,7 @@ window.CLASS_VOCAB_DATA = [
       "fr": "A hands-off / laissez-faire approach"
     },
     "example": {
-      "ja": "A: <ruby>私<rt>わたし</rt></ruby>の<ruby>両親<rt>りょうしん</rt></ruby>は<ruby>子供<rt>こども</rt></ruby>の<ruby>意志<rt>いし</rt></ruby>を<ruby>尊重<rt>そんちょう</rt></ruby>する<ruby>放任<rt>ほうにん</rt></ruby><ruby>主義<rt>しゅぎ</rt></ruby>でした。<br/>B: <ruby>放任<rt>ほうにん</rt></ruby><ruby>主義<rt>しゅぎ</rt></ruby>のおかげで<ruby>自立<rt>じりつ</rt></ruby><ruby>心<rt>こころ</rt></ruby>がしっかり<ruby>育<rt>そだ</rt></ruby>ったんですね。",
+      "ja": "A: <ruby>私<rt>わたし</rt></ruby>の<ruby>両親<rt>りょうしん</rt></ruby>は<ruby>子供<rt>こども</rt></ruby>の<ruby>意志<rt>いし</rt></ruby>を<ruby>尊重<rt>そんちょう</rt></ruby>する<ruby>放任<rt>ほうにん</rt></ruby><ruby>主義<rt>しゅぎ</rt></ruby>でした。<br/>B: <ruby>放任<rt>ほうにん</rt></ruby><ruby>主義<rt>しゅぎ</rt></ruby>のおかげで<ruby>自立心<rt>じりつしん</rt></ruby>がしっかり<ruby>育<rt>そだ</rt></ruby>ったんですね。",
       "en": "A: My parents had a laissez-faire approach respecting their children's will.<br/>B: Thanks to a hands-off approach, your independence was well nurtured.",
       "zh_TW": "A: My parents had a laissez-faire approach respecting their children's will.<br/>B: Thanks to a hands-off approach, your independence was well nurtured.",
       "zh_CN": "A: My parents had a laissez-faire approach respecting their children's will.<br/>B: Thanks to a hands-off approach, your independence was well nurtured.",
@@ -47494,7 +47494,7 @@ window.CLASS_VOCAB_DATA = [
       "fr": "All-you-can-eat."
     },
     "example": {
-      "ja": "A: <ruby>週末<rt>しゅうまつ</rt></ruby>に<ruby>焼肉<rt>やきにく</rt></ruby>の<ruby>食<rt>た</rt></ruby>べ<ruby>放題<rt>ほうだい</rt></ruby>に<ruby>行<rt>い</rt></ruby>かない？お<ruby>腹<rt>はら</rt></ruby>いっぱいお<ruby>肉<rt>にく</rt></ruby>が<ruby>食<rt>た</rt></ruby>べたいんだ。<br/>B: いいね！カルビもロースも<ruby>好<rt>す</rt></ruby>きなだけ<ruby>頼<rt>たの</rt></ruby>もう。",
+      "ja": "A: <ruby>週末<rt>しゅうまつ</rt></ruby>に<ruby>焼肉<rt>やきにく</rt></ruby>の<ruby>食<rt>た</rt></ruby>べ<ruby>放題<rt>ほうだい</rt></ruby>に<ruby>行<rt>い</rt></ruby>かない？お<ruby>腹<rt>なか</rt></ruby>いっぱいお<ruby>肉<rt>にく</rt></ruby>が<ruby>食<rt>た</rt></ruby>べたいんだ。<br/>B: いいね！カルビもロースも<ruby>好<rt>す</rt></ruby>きなだけ<ruby>頼<rt>たの</rt></ruby>もう。",
       "en": "A: Want to go to an all-you-can-eat yakiniku restaurant this weekend? I want to eat my fill of meat.<br/>B: Sounds great! Let's order as much short rib and sirloin as we want.",
       "zh_TW": "A: 週末要不要去吃燒肉吃到飽？我想大口吃肉吃到飽。<br/>B: 好啊！牛五花和牛里肌想點多少就點多少。",
       "zh_CN": "A: 周末要不要去吃烤肉自助餐（吃到饱）？我想大口吃肉吃到饱。<br/>B: 好啊！牛五花和牛里脊想点多少就点多少。",
@@ -47572,7 +47572,7 @@ window.CLASS_VOCAB_DATA = [
       "fr": "contrat"
     },
     "example": {
-      "ja": "<ruby>記念<rt>きねん</rt></ruby><ruby>日<rt>ひ</rt></ruby>のディナーをゆっくり<ruby>過<rt>す</rt></ruby>ごすため、1<ruby>ヶ月<rt>かげつ</rt></ruby><ruby>前<rt>まえ</rt></ruby>から<ruby>人気<rt>にんき</rt></ruby>レストランを<ruby>予約<rt>よやく</rt></ruby>しておきました。",
+      "ja": "<ruby>記念日<rt>きねんび</rt></ruby>のディナーをゆっくり<ruby>過<rt>す</rt></ruby>ごすため、1<ruby>ヶ月<rt>かげつ</rt></ruby><ruby>前<rt>まえ</rt></ruby>から<ruby>人気<rt>にんき</rt></ruby>レストランを<ruby>予約<rt>よやく</rt></ruby>しておきました。",
       "en": "To spend a relaxing anniversary dinner, I reserved a popular restaurant a month in advance.",
       "zh_TW": "為了悠閒地度過紀念日晚餐，我早在一個月前就預約好了人氣熱門餐廳。",
       "zh_CN": "为了悠闲地度过纪念日晚餐，我早在一个月前就预订好了一家热门餐厅。",
@@ -47780,7 +47780,7 @@ window.CLASS_VOCAB_DATA = [
       "fr": "\"At the latest\""
     },
     "example": {
-      "ja": "A: <ruby>会議<rt>かいぎ</rt></ruby>の<ruby>開始<rt>かいし</rt></ruby><ruby>時間<rt>じかん</rt></ruby>は<ruby>何<rt>なん</rt></ruby><ruby>時<rt>じ</rt></ruby>ですか？<br/>B: <ruby>遅<rt>おそ</rt></ruby>くても1<ruby>4時<rt>よじ</rt></ruby>までには<ruby>会議<rt>かいぎ</rt></ruby><ruby>室<rt>しつ</rt></ruby>に<ruby>集合<rt>しゅうごう</rt></ruby>してください。",
+      "ja": "A: <ruby>会議<rt>かいぎ</rt></ruby>の<ruby>開始<rt>かいし</rt></ruby><ruby>時間<rt>じかん</rt></ruby>は<ruby>何<rt>なん</rt></ruby><ruby>時<rt>じ</rt></ruby>ですか？<br/>B: <ruby>遅<rt>おそ</rt></ruby>くても<ruby>14時<rt>じゅうよじ</rt></ruby>までには<ruby>会議<rt>かいぎ</rt></ruby><ruby>室<rt>しつ</rt></ruby>に<ruby>集合<rt>しゅうごう</rt></ruby>してください。",
       "en": "A: What time does the meeting start?<br/>B: At the latest, please gather in the meeting room by 14:00.",
       "zh_TW": "A: What time does the meeting start?<br/>B: At the latest, please gather in the meeting room by 14:00.",
       "zh_CN": "A: What time does the meeting start?<br/>B: At the latest, please gather in the meeting room by 14:00.",
@@ -49209,7 +49209,7 @@ window.CLASS_VOCAB_DATA = [
       "fr": "A particular commitment / attention to detail"
     },
     "example": {
-      "ja": "A: このラーメン<ruby>屋<rt>や</rt></ruby>さんは、<ruby>自家製<rt>じかせい</rt></ruby><ruby>麺<rt>めん</rt></ruby>とスープに<ruby>強<rt>つよ</rt></ruby>いこだわりを<ruby>持<rt>も</rt></ruby>っています。<br/>B: <ruby>一<rt>いち</rt></ruby><ruby>杯<rt>はい</rt></ruby><ruby>一<rt>いち</rt></ruby><ruby>杯<rt>はい</rt></ruby>に<ruby>注<rt>そそ</rt></ruby>がれた<ruby>職人<rt>しょくにん</rt></ruby>のこだわりが<ruby>味<rt>あじ</rt></ruby>に<ruby>表<rt>あらわ</rt></ruby>れていますね。",
+      "ja": "A: このラーメン<ruby>屋<rt>や</rt></ruby>さんは、<ruby>自家製<rt>じかせい</rt></ruby><ruby>麺<rt>めん</rt></ruby>とスープに<ruby>強<rt>つよ</rt></ruby>いこだわりを<ruby>持<rt>も</rt></ruby>っています。<br/>B: <ruby>一杯<rt>いっぱい</rt></ruby><ruby>一杯<rt>いっぱい</rt></ruby>に<ruby>注<rt>そそ</rt></ruby>がれた<ruby>職人<rt>しょくにん</rt></ruby>のこだわりが<ruby>味<rt>あじ</rt></ruby>に<ruby>表<rt>あらわ</rt></ruby>れていますね。",
       "en": "A: This ramen shop holds particular commitment to homemade noodles and broth.<br/>B: The artisan's attention to detail poured into each bowl shines through.",
       "zh_TW": "A: This ramen shop holds particular commitment to homemade noodles and broth.<br/>B: The artisan's attention to detail poured into each bowl shines through.",
       "zh_CN": "A: This ramen shop holds particular commitment to homemade noodles and broth.<br/>B: The artisan's attention to detail poured into each bowl shines through.",
@@ -49391,7 +49391,7 @@ window.CLASS_VOCAB_DATA = [
       "fr": "herbe"
     },
     "example": {
-      "ja": "<ruby>庭<rt>にわ</rt></ruby>のあちこちに<ruby>雑<rt>ざつ</rt></ruby><ruby>草<rt>くさ</rt></ruby>が<ruby>生<rt>は</rt></ruby>えてきたので、<ruby>週末<rt>しゅうまつ</rt></ruby>に<ruby>家族<rt>かぞく</rt></ruby>できれいに<ruby>草<rt>くさ</rt></ruby>むしりをしました。",
+      "ja": "<ruby>庭<rt>にわ</rt></ruby>のあちこちに<ruby>雑草<rt>ざっそう</rt></ruby>が<ruby>生<rt>は</rt></ruby>えてきたので、<ruby>週末<rt>しゅうまつ</rt></ruby>に<ruby>家族<rt>かぞく</rt></ruby>できれいに<ruby>草<rt>くさ</rt></ruby>むしりをしました。",
       "en": "Weeds sprouted all over the garden, so on the weekend our family weeded it clean together.",
       "zh_TW": "花園各處長出了雜草，所以週末時全家人一起把雜草拔得乾乾淨淨。",
       "zh_CN": "花园各处长出了杂草，所以周末时全家人一起把杂草拔得干干净净。",
@@ -51523,7 +51523,7 @@ window.CLASS_VOCAB_DATA = [
       "fr": "avoir des doutes"
     },
     "example": {
-      "ja": "A: <ruby>電車<rt>でんしゃ</rt></ruby>のドアを<ruby>出<rt>で</rt></ruby>る<ruby>時<rt>とき</rt></ruby>に、カバンのストラップが<ruby>手<rt>て</rt></ruby>すりに<ruby>引っ掛<rt>ひっか</rt></ruby>かりました。<br/>B: <ruby>混雑<rt>こんざつ</rt></ruby><ruby>時<rt>とき</rt></ruby>は<ruby>思<rt>おも</rt></ruby>わぬところに<ruby>荷物<rt>にもつ</rt></ruby>が<ruby>引っ掛<rt>ひっか</rt></ruby>かるので<ruby>注意<rt>ちゅうい</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>ですね。",
+      "ja": "A: <ruby>電車<rt>でんしゃ</rt></ruby>のドアを<ruby>出<rt>で</rt></ruby>る<ruby>時<rt>とき</rt></ruby>に、カバンのストラップが<ruby>手<rt>て</rt></ruby>すりに<ruby>引っ掛<rt>ひっか</rt></ruby>かりました。<br/>B: <ruby>混雑時<rt>こんざつじ</rt></ruby>は<ruby>思<rt>おも</rt></ruby>わぬところに<ruby>荷物<rt>にもつ</rt></ruby>が<ruby>引っ掛<rt>ひっか</rt></ruby>かるので<ruby>注意<rt>ちゅうい</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>ですね。",
       "en": "A: When exiting the train door, my bag's strap got caught on the handrail.<br/>B: In crowded moments luggage can get hooked unexpectedly, so caution is needed.",
       "zh_TW": "A: When exiting the train door, my bag's strap got caught on the handrail.<br/>B: In crowded moments luggage can get hooked unexpectedly, so caution is needed.",
       "zh_CN": "A: When exiting the train door, my bag's strap got caught on the handrail.<br/>B: In crowded moments luggage can get hooked unexpectedly, so caution is needed.",
@@ -58095,7 +58095,7 @@ window.CLASS_VOCAB_DATA = [
       "fr": "sudden shower, sudden downpour"
     },
     "example": {
-      "ja": "<ruby>夏<rt>なつ</rt></ruby>の<ruby>午後<rt>ごご</rt></ruby>には、<ruby>突然<rt>とつぜん</rt></ruby><ruby>空<rt>そら</rt></ruby>が<ruby>暗<rt>くら</rt></ruby>くなって<ruby>にわか雨<rt>にわかあめ</rt></ruby>が<ruby>降<rt>お</rt></ruby>りやすい。",
+      "ja": "<ruby>夏<rt>なつ</rt></ruby>の<ruby>午後<rt>ごご</rt></ruby>には、<ruby>突然<rt>とつぜん</rt></ruby><ruby>空<rt>そら</rt></ruby>が<ruby>暗<rt>くら</rt></ruby>くなって<ruby>にわか雨<rt>にわかあめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>りやすい。",
       "en": "In summer afternoons, the sky often suddenly turns dark and a sudden shower is likely to fall.",
       "zh_TW": "In summer afternoons, the sky often suddenly turns dark and a sudden shower is likely to fall.",
       "zh_CN": "In summer afternoons, the sky often suddenly turns dark and a sudden shower is likely to fall.",
@@ -58355,7 +58355,7 @@ window.CLASS_VOCAB_DATA = [
       "fr": "sold out"
     },
     "example": {
-      "ja": "<ruby>楽<rt>たの</rt></ruby>しみにしていた<ruby>限定<rt>げんてい</rt></ruby>スイーツは、<ruby>午後<rt>ごご</rt></ruby>３<ruby>時<rt>とき</rt></ruby>にはもう<ruby>売<rt>う</rt></ruby>り<ruby>切<rt>き</rt></ruby>れになっていた。",
+      "ja": "<ruby>楽<rt>たの</rt></ruby>しみにしていた<ruby>限定<rt>げんてい</rt></ruby>スイーツは、<ruby>午後<rt>ごご</rt></ruby>３<ruby>時<rt>じ</rt></ruby>にはもう<ruby>売<rt>う</rt></ruby>り<ruby>切<rt>き</rt></ruby>れになっていた。",
       "en": "The limited-edition sweets I was looking forward to were already sold out by 3:00 PM.",
       "zh_TW": "The limited-edition sweets I was looking forward to were already sold out by 3:00 PM.",
       "zh_CN": "The limited-edition sweets I was looking forward to were already sold out by 3:00 PM.",
@@ -58485,7 +58485,7 @@ window.CLASS_VOCAB_DATA = [
       "fr": "the middle ten days of a month (11th-20th), mid-..."
     },
     "example": {
-      "ja": "<ruby>新<rt>あたら</rt></ruby>しいスマホの<ruby>発売<rt>はつばい</rt></ruby><ruby>日<rt>ひ</rt></ruby>は、<ruby>今月<rt>こんげつ</rt></ruby><ruby>中旬<rt>ちゅうじゅん</rt></ruby>を<ruby>予定<rt>よてい</rt></ruby>しています。",
+      "ja": "<ruby>新<rt>あたら</rt></ruby>しいスマホの<ruby>発売日<rt>はつばいび</rt></ruby>は、<ruby>今月<rt>こんげつ</rt></ruby><ruby>中旬<rt>ちゅうじゅん</rt></ruby>を<ruby>予定<rt>よてい</rt></ruby>しています。",
       "en": "The release date of the new smartphone is scheduled for mid-month.",
       "zh_TW": "The release date of the new smartphone is scheduled for mid-month.",
       "zh_CN": "The release date of the new smartphone is scheduled for mid-month.",
@@ -58719,7 +58719,7 @@ window.CLASS_VOCAB_DATA = [
       "fr": "the strongest, unbeatable"
     },
     "example": {
-      "ja": "この<ruby>二<rt>に</rt></ruby><ruby>人<rt>ひと</rt></ruby>がタッグを<ruby>組<rt>く</rt></ruby>めば、まさに<ruby>最強<rt>さいきょう</rt></ruby>のチームになる。",
+      "ja": "この<ruby>二人<rt>ふたり</rt></ruby>がタッグを<ruby>組<rt>く</rt></ruby>めば、まさに<ruby>最強<rt>さいきょう</rt></ruby>のチームになる。",
       "en": "If these two team up, it will truly become an unbeatable team.",
       "zh_TW": "If these two team up, it will truly become an unbeatable team.",
       "zh_CN": "If these two team up, it will truly become an unbeatable team.",
@@ -58875,7 +58875,7 @@ window.CLASS_VOCAB_DATA = [
       "fr": "1. to face each other (physically) 2. to confront, to tackle seriously (issues, oneself)"
     },
     "example": {
-      "ja": "1. テーブルを<ruby>挟<rt>はさ</rt></ruby>んで<ruby>二<rt>に</rt></ruby><ruby>人<rt>ひと</rt></ruby>で<ruby>向<rt>む</rt></ruby>き<ruby>合<rt>あ</rt></ruby>って<ruby>話<rt>はな</rt></ruby>した。<br>2. <ruby>自分<rt>じぶん</rt></ruby>の<ruby>弱点<rt>じゃくてん</rt></ruby>としっかり<ruby>向<rt>む</rt></ruby>き<ruby>合<rt>あ</rt></ruby>い、<ruby>克服<rt>こくふく</rt></ruby>する<ruby>努力<rt>どりょく</rt></ruby>をしよう。",
+      "ja": "1. テーブルを<ruby>挟<rt>はさ</rt></ruby>んで<ruby>二人<rt>ふたり</rt></ruby>で<ruby>向<rt>む</rt></ruby>き<ruby>合<rt>あ</rt></ruby>って<ruby>話<rt>はな</rt></ruby>した。<br>2. <ruby>自分<rt>じぶん</rt></ruby>の<ruby>弱点<rt>じゃくてん</rt></ruby>としっかり<ruby>向<rt>む</rt></ruby>き<ruby>合<rt>あ</rt></ruby>い、<ruby>克服<rt>こくふく</rt></ruby>する<ruby>努力<rt>どりょく</rt></ruby>をしよう。",
       "en": "1. We sat facing each other across the table and talked. 2. Let's confront our own weaknesses squarely and make an effort to overcome them.",
       "zh_TW": "1. We sat facing each other across the table and talked. 2. Let's confront our own weaknesses squarely and make an effort to overcome them.",
       "zh_CN": "1. We sat facing each other across the table and talked. 2. Let's confront our own weaknesses squarely and make an effort to overcome them.",
@@ -59265,7 +59265,7 @@ window.CLASS_VOCAB_DATA = [
       "fr": "restoration, repair, recovery"
     },
     "example": {
-      "ja": "<ruby>歴史<rt>れきし</rt></ruby>ある<ruby>古<rt>ふる</rt></ruby>い<ruby>絵画<rt>かいが</rt></ruby>が、<ruby>専門<rt>せんもん</rt></ruby><ruby>家<rt>いえ</rt></ruby>によって<ruby>見事<rt>みごと</rt></ruby>に<ruby>修復<rt>しゅうふく</rt></ruby>された。",
+      "ja": "<ruby>歴史<rt>れきし</rt></ruby>ある<ruby>古<rt>ふる</rt></ruby>い<ruby>絵画<rt>かいが</rt></ruby>が、<ruby>専門家<rt>せんもんか</rt></ruby>によって<ruby>見事<rt>みごと</rt></ruby>に<ruby>修復<rt>しゅうふく</rt></ruby>された。",
       "en": "The historic old painting was splendidly restored by specialists.",
       "zh_TW": "The historic old painting was splendidly restored by specialists.",
       "zh_CN": "The historic old painting was splendidly restored by specialists.",
@@ -59343,7 +59343,7 @@ window.CLASS_VOCAB_DATA = [
       "fr": "to have a pleasant aroma, to be fragrant"
     },
     "example": {
-      "ja": "<ruby>淹<rt>淹</rt></ruby>れたてのコーヒーから、とても<ruby>香<rt>こう</rt></ruby>ばしい<ruby>香<rt>かお</rt></ruby>りが<ruby>漂<rt>ただよ</rt></ruby>っている。",
+      "ja": "<ruby>淹<rt>い</rt></ruby>れたてのコーヒーから、とても<ruby>香<rt>こう</rt></ruby>ばしい<ruby>香<rt>かお</rt></ruby>りが<ruby>漂<rt>ただよ</rt></ruby>っている。",
       "en": "A very fragrant aroma is wafting from the freshly brewed coffee.",
       "zh_TW": "A very fragrant aroma is wafting from the freshly brewed coffee.",
       "zh_CN": "A very fragrant aroma is wafting from the freshly brewed coffee.",
@@ -59421,7 +59421,7 @@ window.CLASS_VOCAB_DATA = [
       "fr": "1. to sink, to submerge 2. to set (sun, moon) 3. to feel depressed, to be gloomy"
     },
     "example": {
-      "ja": "1. <ruby>夕日<rt>ゆうひ</rt></ruby>が<ruby>水平<rt>すいへい</rt></ruby><ruby>線<rt>せん</rt></ruby>の<ruby>彼方<rt>かなた</rt></ruby>にゆっくりと<ruby>沈<rt>しず</rt></ruby>んでいった。<br>2. <ruby>試験<rt>しけん</rt></ruby>に<ruby>落<rt>お</rt></ruby>ちてしまい、<ruby>一<rt>いち</rt></ruby><ruby>日<rt>ひ</rt></ruby><ruby>中<rt>なか</rt></ruby><ruby>気分<rt>きぶん</rt></ruby>が<ruby>沈<rt>しず</rt></ruby>んでいる。",
+      "ja": "1. <ruby>夕日<rt>ゆうひ</rt></ruby>が<ruby>水平<rt>すいへい</rt></ruby><ruby>線<rt>せん</rt></ruby>の<ruby>彼方<rt>かなた</rt></ruby>にゆっくりと<ruby>沈<rt>しず</rt></ruby>んでいった。<br>2. <ruby>試験<rt>しけん</rt></ruby>に<ruby>落<rt>お</rt></ruby>ちてしまい、<ruby>一日中<rt>いちにちじゅう</rt></ruby><ruby>気分<rt>きぶん</rt></ruby>が<ruby>沈<rt>しず</rt></ruby>んでいる。",
       "en": "1. The evening sun slowly set beyond the horizon. 2. Failing the exam, my spirits have been sinking all day.",
       "zh_TW": "1. The evening sun slowly set beyond the horizon. 2. Failing the exam, my spirits have been sinking all day.",
       "zh_CN": "1. The evening sun slowly set beyond the horizon. 2. Failing the exam, my spirits have been sinking all day.",
@@ -59551,7 +59551,7 @@ window.CLASS_VOCAB_DATA = [
       "fr": "salary, wages, pay"
     },
     "example": {
-      "ja": "<ruby>毎月<rt>まいつき</rt></ruby>２５<ruby>日<rt>ひ</rt></ruby>は<ruby>給料<rt>きゅうりょう</rt></ruby><ruby>日<rt>ひ</rt></ruby>なので、<ruby>仕事<rt>しごと</rt></ruby>を<ruby>終<rt>お</rt></ruby>えたら<ruby>美味<rt>おい</rt></ruby>しいものを<ruby>食<rt>た</rt></ruby>べます。",
+      "ja": "<ruby>毎月<rt>まいつき</rt></ruby>２５<ruby>日<rt>にち</rt></ruby>は<ruby>給料日<rt>きゅうりょうび</rt></ruby>なので、<ruby>仕事<rt>しごと</rt></ruby>を<ruby>終<rt>お</rt></ruby>えたら<ruby>美味<rt>おい</rt></ruby>しいものを<ruby>食<rt>た</rt></ruby>べます。",
       "en": "Every month the 25th is payday, so after finishing work I eat something delicious.",
       "zh_TW": "Every month the 25th is payday, so after finishing work I eat something delicious.",
       "zh_CN": "Every month the 25th is payday, so after finishing work I eat something delicious.",
@@ -59577,7 +59577,7 @@ window.CLASS_VOCAB_DATA = [
       "fr": "battle, fight, struggle, contest"
     },
     "example": {
-      "ja": "<ruby>決勝<rt>けっしょう</rt></ruby><ruby>戦<rt>せん</rt></ruby>は、<ruby>両<rt>りょう</rt></ruby>チームが<ruby>一<rt>いち</rt></ruby><ruby>歩<rt>ほ</rt></ruby>も<ruby>引<rt>ひ</rt></ruby>かない<ruby>激<rt>はげ</rt></ruby>しい<ruby>戦<rt>たたか</rt></ruby>いとなった。",
+      "ja": "<ruby>決勝<rt>けっしょう</rt></ruby><ruby>戦<rt>せん</rt></ruby>は、<ruby>両<rt>りょう</rt></ruby>チームが<ruby>一歩<rt>いっぽ</rt></ruby>も<ruby>引<rt>ひ</rt></ruby>かない<ruby>激<rt>はげ</rt></ruby>しい<ruby>戦<rt>たたか</rt></ruby>いとなった。",
       "en": "The finals became a fierce battle where neither team took a single step back.",
       "zh_TW": "The finals became a fierce battle where neither team took a single step back.",
       "zh_CN": "The finals became a fierce battle where neither team took a single step back.",
@@ -60409,7 +60409,7 @@ window.CLASS_VOCAB_DATA = [
       "fr": "to take (things), to bring along"
     },
     "example": {
-      "ja": "<ruby>明日<rt>あした</rt></ruby>は<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>お</rt></ruby>りそうなので、<ruby>傘<rt>かさ</rt></ruby>を<ruby>持<rt>も</rt></ruby>っていったほうがいいですよ。",
+      "ja": "<ruby>明日<rt>あした</rt></ruby>は<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>りそうなので、<ruby>傘<rt>かさ</rt></ruby>を<ruby>持<rt>も</rt></ruby>っていったほうがいいですよ。",
       "en": "It looks like rain tomorrow, so you had better take an umbrella.",
       "zh_TW": "It looks like rain tomorrow, so you had better take an umbrella.",
       "zh_CN": "It looks like rain tomorrow, so you had better take an umbrella.",
@@ -60617,7 +60617,7 @@ window.CLASS_VOCAB_DATA = [
       "fr": "to feel down, to be in low spirits"
     },
     "example": {
-      "ja": "<ruby>雨<rt>あめ</rt></ruby>が<ruby>何<rt>なん</rt></ruby><ruby>日<rt>ひ</rt></ruby>も<ruby>降り続く<rt>ふりつづく</rt></ruby>と、なんとなく<ruby>気分<rt>きぶん</rt></ruby>が<ruby>沈<rt>しず</rt></ruby>んで<ruby>元気<rt>げんき</rt></ruby>がなくなってしまう。",
+      "ja": "<ruby>雨<rt>あめ</rt></ruby>が<ruby>何日<rt>なんにち</rt></ruby>も<ruby>降り続く<rt>ふりつづく</rt></ruby>と、なんとなく<ruby>気分<rt>きぶん</rt></ruby>が<ruby>沈<rt>しず</rt></ruby>んで<ruby>元気<rt>げんき</rt></ruby>がなくなってしまう。",
       "en": "When rain continues for days, my mood somehow sinks and I lose energy.",
       "zh_TW": "When rain continues for days, my mood somehow sinks and I lose energy.",
       "zh_CN": "When rain continues for days, my mood somehow sinks and I lose energy.",
@@ -62828,7 +62828,7 @@ window.CLASS_VOCAB_DATA = [
       "fr": "same generation, peer group"
     },
     "example": {
-      "ja": "<ruby>同世代<rt>どうせだい</rt></ruby>の<ruby>友達<rt>ともだち</rt></ruby>とは、<ruby>昔<rt>むかし</rt></ruby>のドラマやアニメの<ruby>話<rt>はな</rt></ruby>で<ruby>盛り上がる<rt>もりあがる</rt></ruby>。",
+      "ja": "<ruby>同世代<rt>どうせだい</rt></ruby>の<ruby>友達<rt>ともだち</rt></ruby>とは、<ruby>昔<rt>むかし</rt></ruby>のドラマやアニメの<ruby>話<rt>はなし</rt></ruby>で<ruby>盛り上がる<rt>もりあがる</rt></ruby>。",
       "en": "With friends of the same generation, we get excited talking about old TV dramas and anime.",
       "zh_TW": "With friends of the same generation, we get excited talking about old TV dramas and anime.",
       "zh_CN": "With friends of the same generation, we get excited talking about old TV dramas and anime.",
@@ -63918,7 +63918,7 @@ window.CLASS_VOCAB_DATA = [
       "fr": "bien s'entendre / être proches"
     },
     "example": {
-      "ja": "A: あの2<ruby>人<rt>ふたり</rt></ruby>はいつも<ruby>一緒<rt>いっしょ</rt></ruby>ですね。<br/>B: ええ、<ruby>昔<rt>むかし</rt></ruby>からとても<ruby>仲<rt>なか</rt></ruby>が<ruby>良<rt>よ</rt></ruby>い<ruby>親友<rt>しんゆう</rt></ruby>なんです。",
+      "ja": "A: あの<ruby>2人<rt>ふたり</rt></ruby>はいつも<ruby>一緒<rt>いっしょ</rt></ruby>ですね。<br/>B: ええ、<ruby>昔<rt>むかし</rt></ruby>からとても<ruby>仲<rt>なか</rt></ruby>が<ruby>良<rt>よ</rt></ruby>い<ruby>親友<rt>しんゆう</rt></ruby>なんです。",
       "zh_TW": "A: 那兩個人總是在一起呢。<br/>B: 是啊，他們從小就是感情非常好的摯友。",
       "zh_CN": "A: 那两个人总是在一起呢。<br/>B: 是啊，他们从小就是感情非常好的挚友。",
       "en": "A: Those two are always together, aren't they?<br/>B: Yes, they've been very close best friends for a long time.",

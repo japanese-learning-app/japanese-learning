@@ -811,14 +811,18 @@
     const exSec = document.getElementById('modal-ex-sec');
     if (w.examples && w.examples.length > 0) {
       exSec.style.display = 'block';
-      exContainer.innerHTML = w.examples.map(ex => `
+      exContainer.innerHTML = w.examples.map(ex => {
+        const safeRubyJa = escRubyHtml(ex.ja);
+        const plainJa = String(ex.ja || '').replace(/<rt[^>]*>[\s\S]*?<\/rt>/gi, '').replace(/<[^>]+>/g, '').trim();
+        return `
         <div class="modal-ex-item">
           <div class="modal-ex-ja">
-            ${esc(ex.ja)}
-            <button class="modal-ex-tts" onclick="speakText('${escAttr(ex.ja)}')" title="Listen">▶</button>
+            <span>${safeRubyJa}</span>
+            <button class="modal-ex-tts" onclick="speakText('${escAttr(plainJa)}')" title="Listen">▶</button>
           </div>
           <div class="modal-ex-en">${esc(ex.en)}</div>
-        </div>`).join('');
+        </div>`;
+      }).join('');
     } else {
       exSec.style.display = 'none';
       exContainer.innerHTML = '';
@@ -969,7 +973,13 @@
     if (!str) return '';
     return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
-  function escAttr(str) { return (str || '').replace(/'/g, "\\'"); }
+  function escRubyHtml(str) {
+    if (!str) return '';
+    return esc(String(str))
+      .replace(/&lt;(\/?(?:ruby|rt|rp))&gt;/gi, '<$1>')
+      .replace(/&lt;br\s*\/?&gt;/gi, '<br/>');
+  }
+  function escAttr(str) { return (str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;'); }
 </script>
 </body>
 </html>

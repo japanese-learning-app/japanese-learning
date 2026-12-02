@@ -85,7 +85,7 @@
     ],
     "五": [
       { word: "五時（ごじ）", ja: "夕方（ゆうがた） 五時（ごじ）に 仕事（しごと）が 終（お）わります。", en: "Work finishes at 5 PM." },
-      { word: "五月（ごがつ）", ja: "五月（ごがつ）の 風（かぜ）は とても 爽（さわ）やかです。", en: "The May breeze is very refreshing." },
+      { word: "五月（ごがつ）", ja: "五月（ごがつ）は とても 暖（あたた）かいです。", en: "May is very warm." },
       { word: "五つ（いつつ）", ja: "みかんが 五つ（いつつ） あります。", en: "There are five tangerines." }
     ],
     "六": [
@@ -102,11 +102,11 @@
     ],
     "九": [
       { word: "九時（くじ）", ja: "午前（ごぜん） 九時（くじ）に 授業（じゅぎょう）が 始（はじ）まります。", en: "Class begins at 9 AM." },
-      { word: "九月（くがつ）", ja: "九月（くがつ）に 新（あたら）しい 学期（がっき）が 始（はじ）まります。", en: "The new semester begins in September." }
+      { word: "九月（くがつ）", ja: "九月（くがつ）に 日本（にほん）へ 行（い）きます。", en: "I will go to Japan in September." }
     ],
     "十": [
       { word: "十（じゅう）", ja: "箱（はこ）の 中（なか）に ボールが 十個（じゅっこ） 入（はい）っています。", en: "There are ten balls inside the box." },
-      { word: "十月（じゅうがつ）", ja: "十月（じゅうがつ）に 紅葉（こうよう）を 見（み）に 行（い）きます。", en: "I will go to see the autumn leaves in October." },
+      { word: "十月（じゅうがつ）", ja: "十月（じゅうがつ）は 涼（すず）しいです。", en: "October is cool." },
       { word: "十日（とおか）", ja: "来月（らいげつ）の 十日（とおか）に 会（あ）いましょう。", en: "Let's meet on the 10th of next month." }
     ],
     "百": [
@@ -114,16 +114,16 @@
       { word: "百人（ひゃくにん）", ja: "百人（ひゃくにん）の 人（ひと）が 集（あつ）まりました。", en: "One hundred people gathered." }
     ],
     "千": [
-      { word: "千（せん）", ja: "千円（せんえん）札（さつ）で 支払（しはら）いました。", en: "I paid with a 1,000-yen bill." },
-      { word: "千人（せんにん）", ja: "会場（かいじょう）に 千人（せんにん）以上（いじょう）の 観客（かんきゃく）が 来（き）ました。", en: "More than a thousand spectators came." }
+      { word: "千円（せんえん）", ja: "この 本（ほん）は 千円（せんえん）です。", en: "This book is 1,000 yen." },
+      { word: "千人（せんにん）", ja: "この 学校（がっこう）に 千人（せんにん）の 学生（がくせい）が います。", en: "There are 1,000 students at this school." }
     ],
     "万": [
-      { word: "一万（いちまん）", ja: "一万円（いちまんえん）を 貯金（ちょきん）しました。", en: "I saved 10,000 yen." },
-      { word: "万全（ばんぜん）", ja: "万全（ばんぜん）の 準備（じゅんび）を して 試験（しけん）を 受（う）けます。", en: "I will take the exam with thorough preparation." }
+      { word: "一万円（いちまんえん）", ja: "その 靴（くつ）は 一万円（いちまんえん）でした。", en: "Those shoes were 10,000 yen." },
+      { word: "三万円（さんまんえん）", ja: "自転車（じてんしゃ）を 三万円（さんまんえん）で 買（か）いました。", en: "I bought a bicycle for 30,000 yen." }
     ],
     "円": [
       { word: "円（えん）", ja: "この 本（ほん）は 五百円（ごひゃくえん）です。", en: "This book is 500 yen." },
-      { word: "円高（えんだか）", ja: "円高（えんだか）で 海外（かいがい）旅行（りょこう）が 人気（にんき）です。", en: "Overseas travel is popular due to the strong yen." }
+      { word: "百円（ひゃくえん）", ja: "この お茶（ちゃ）は 百円（ひゃくえん）です。", en: "This tea is 100 yen." }
     ],
     "年": [
       { word: "今年（ことし）", ja: "今年（ことし） 日本語（にほんご）の 試験（しけん）に 合格（ごうかく）したいです。", en: "I want to pass the Japanese exam this year." },
@@ -142,7 +142,7 @@
     ],
     "火": [
       { word: "火曜日（かようび）", ja: "火曜日（かようび）に 日本語（にほんご）の テストが あります。", en: "There is a Japanese test on Tuesday." },
-      { word: "火（ひ）", ja: "火（ひ）の 取（と）り扱（あつか）いに 気（き）をつけてください。", en: "Please be careful when handling fire." }
+      { word: "火（ひ）", ja: "料理（りょうり）の あとで、火（ひ）を 消（け）します。", en: "I turn off the stove fire after cooking." }
     ],
     "水": [
       { word: "水曜日（すいようび）", ja: "水曜日（すいようび）は 学校（がっこう）が 休（やす）みです。", en: "School is off on Wednesday." },
@@ -181,7 +181,7 @@
     ],
     "生": [
       { word: "先生（せんせい）", ja: "とても 優（やさ）しい 先生（せんせい）です。", en: "He is a very kind teacher." },
-      { word: "生活（せいかつ）", ja: "日本（にほん）での 生活（せいかつ）に 慣（な）れました。", en: "I have gotten used to life in Japan." },
+      { word: "学生（がくせい）", ja: "田中（たなか）さんは 大学（だいがく）の 学生（がくせい）です。", en: "Tanaka-san is a university student." },
       { word: "生まれる（うまれる）", ja: "私（わたし）は 四月（しがつ）に 生（う）まれました。", en: "I was born in April." }
     ],
     "大": [
@@ -200,7 +200,7 @@
     "国": [
       { word: "外国（がいこく）", ja: "外国（がいこく）へ 旅行（りょこう）に 行（い）きたいです。", en: "I want to travel abroad." },
       { word: "国（くに）", ja: "あなたの 国（くに）は どちらですか？", en: "Which country are you from?" },
-      { word: "外国人（がいこくじん）", ja: "街（まち）で 外国人（がいこくじん）の 観光客（かんこうきゃく）を 見（み）かけました。", en: "I saw foreign tourists in town." }
+      { word: "外国人（がいこくじん）", ja: "クラスに 外国人（がいこくじん）の 友達（ともだち）が います。", en: "I have a foreign friend in my class." }
     ],
     "本": [
       { word: "日本（にほん）", ja: "日本（にほん）の 春（はる）は 桜（さくら）が きれいです。", en: "In Japanese spring, the cherry blossoms are beautiful." },
@@ -217,7 +217,7 @@
     ],
     "間": [
       { word: "時間（じかん）", ja: "一時間（いちじかん） 散歩（さんぽ）を しました。", en: "I took a walk for one hour." },
-      { word: "間（あいだ）", ja: "本（ほん）と 本（ほん）の 間（あいだ）に 手紙（てがみ）が 挟（はさ）まっています。", en: "A letter is sandwiched between the books." }
+      { word: "間（あいだ）", ja: "銀行（ぎんこう）と 駅（えき）の 間（あいだ）に 本屋（ほんや）が あります。", en: "There is a bookstore between the bank and the station." }
     ],
     "分": [
       { word: "分（ふん / ぷん）", ja: "あと 十（じゅっ）分（ぷん）で 電車（でんしゃ）が 来（き）ます。", en: "The train will arrive in ten minutes." },

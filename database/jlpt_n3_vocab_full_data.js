@@ -105,8 +105,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "あいじょう",
     "ruby": "<ruby>愛情<rt>あいじょう</rt></ruby>",
     "meaning": "love; affection",
-    "ex_ja": "<ruby>親<rt>おや</rt></ruby>は<ruby>深<rt>ふか</rt></ruby>い<ruby>愛情<rt>あいじょう</rt></ruby>を<ruby>持<rt>も</rt></ruby>って<ruby>子供<rt>こども</rt></ruby>を<ruby>見守<rt>みまも</rt></ruby>り、その<ruby>健<rt>すこ</rt></ruby>やかな<ruby>成長<rt>せいちょう</rt></ruby>を<ruby>心<rt>こころ</rt></ruby>から<ruby>応援<rt>おうえん</rt></ruby>している。",
-    "ex_en": "Parents watch over their children with deep affection and wholeheartedly support their healthy growth."
+    "ex_ja": "<ruby>親<rt>おや</rt></ruby>は<ruby>深<rt>ふか</rt></ruby>い<ruby>愛情<rt>あいじょう</rt></ruby>を<ruby>持<rt>も</rt></ruby>って<ruby>子供<rt>こども</rt></ruby>を<ruby>育<rt>そだ</rt></ruby>てている。",
+    "ex_en": "Parents raise their children with deep love and affection."
   },
   {
     "id": "n3_v_0005_1",
@@ -137,8 +137,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "あいて",
     "ruby": "<ruby>相手<rt>あいて</rt></ruby>",
     "meaning": "companion; partner; company",
-    "ex_ja": "<ruby>交渉<rt>こうしょう</rt></ruby>をスムーズに<ruby>進<rt>すす</rt></ruby>めるためには、<ruby>相手<rt>あいて</rt></ruby>の<ruby>意見<rt>いけん</rt></ruby>や<ruby>立場<rt>たちば</rt></ruby>を<ruby>尊重<rt>そんちょう</rt></ruby>する<ruby>姿勢<rt>しせい</rt></ruby>が<ruby>何<rt>なに</rt></ruby>より<ruby>大切<rt>たいせつ</rt></ruby>だ。",
-    "ex_en": "In order to conduct negotiations smoothly, an attitude of respecting the other party's opinion and position is above all important."
+    "ex_ja": "<ruby>話<rt>はな</rt></ruby>すときは、<ruby>相手<rt>あいて</rt></ruby>の<ruby>意見<rt>いけん</rt></ruby>をよく<ruby>聞<rt>き</rt></ruby>くことが<ruby>大切<rt>たいせつ</rt></ruby>です。",
+    "ex_en": "When talking, it is important to listen carefully to the other person's opinion."
   },
   {
     "id": "n3_v_0007_1",
@@ -185,8 +185,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "あくしゅ",
     "ruby": "<ruby>握手<rt>あくしゅ</rt></ruby>",
     "meaning": "handshake",
-    "ex_ja": "<ruby>試合<rt>しあい</rt></ruby>が<ruby>終<rt>お</rt></ruby>わった<ruby>後<rt>あと</rt></ruby>、<ruby>両<rt>りょう</rt></ruby>チームの<ruby>選手<rt>せんしゅ</rt></ruby>たちはお<ruby>互<rt>たが</rt></ruby>いに<ruby>笑顔<rt>えがお</rt></ruby>で<ruby>固<rt>かた</rt></ruby>い<ruby>握手<rt>あくしゅ</rt></ruby>を<ruby>交<rt>か</rt></ruby>わした。",
-    "ex_en": "After the match ended, the players from both teams exchanged firm handshakes with smiles."
+    "ex_ja": "<ruby>試合<rt>しあい</rt></ruby>のあとで、<ruby>選手<rt>せんしゅ</rt></ruby>たちは<ruby>笑顔<rt>えがお</rt></ruby>で<ruby>握手<rt>あくしゅ</rt></ruby>をした。",
+    "ex_en": "After the match, the players shook hands with smiles."
   },
   {
     "id": "n3_v_0010_1",
@@ -233,8 +233,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "あせ",
     "ruby": "<ruby>汗<rt>あせ</rt></ruby>",
     "meaning": "sweat; perspiration",
-    "ex_ja": "<ruby>夏<rt>なつ</rt></ruby>の<ruby>日差<rt>ひざ</rt></ruby>しを<ruby>浴<rt>あ</rt></ruby>びながら<ruby>一生懸命<rt>いっしょうけんめい</rt></ruby><ruby>走<rt>はし</rt></ruby>ったので、<ruby>顔<rt>かお</rt></ruby>や<ruby>背中<rt>せなか</rt></ruby>にたくさんの<ruby>汗<rt>あせ</rt></ruby>をかいた。",
-    "ex_en": "Having run hard under the summer sun, I broke into a heavy sweat on my face and back."
+    "ex_ja": "<ruby>夏<rt>なつ</rt></ruby>の<ruby>暑<rt>あつ</rt></ruby>い<ruby>日<rt>ひ</rt></ruby>に<ruby>外<rt>そと</rt></ruby>を<ruby>走<rt>はし</rt></ruby>ったので、たくさんの<ruby>汗<rt>あせ</rt></ruby>が<ruby>出<rt>で</rt></ruby>た。",
+    "ex_en": "Because I ran outside on a hot summer day, I broke into a lot of sweat."
   },
   {
     "id": "n3_v_0013_1",
@@ -249,8 +249,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "あちこち",
     "ruby": "あちこち",
     "meaning": "here and there",
-    "ex_ja": "<ruby>休日<rt>きゅうじつ</rt></ruby>に<ruby>街<rt>まち</rt></ruby>のあちこちを<ruby>歩<rt>ある</rt></ruby>き<ruby>回<rt>まわ</rt></ruby>って、おしゃれな<ruby>雑貨<rt>ざっか</rt></ruby><ruby>屋<rt>や</rt></ruby>や<ruby>美味<rt>おい</rt></ruby>しいパン<ruby>屋<rt>や</rt></ruby>を<ruby>見<rt>み</rt></ruby>つけた。",
-    "ex_en": "Walking around here and there in town on my day off, I found stylish general stores and a delicious bakery."
+    "ex_ja": "<ruby>休日<rt>きゅうじつ</rt></ruby>に<ruby>町<rt>まち</rt></ruby>のあちこちを<ruby>歩<rt>ある</rt></ruby>いて、おいしいパン<ruby>屋<rt>や</rt></ruby>を<ruby>見<rt>み</rt></ruby>つけた。",
+    "ex_en": "Walking here and there around town on my day off, I found a delicious bakery."
   },
   {
     "id": "n3_v_0014_1",
@@ -297,8 +297,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "あぶら",
     "ruby": "<ruby>油<rt>あぶら</rt></ruby>",
     "meaning": "oil",
-    "ex_ja": "フライパンに<ruby>少量<rt>しょうりょう</rt></ruby>の<ruby>油<rt>あぶら</rt></ruby>を<ruby>引<rt>ひ</rt></ruby>いてから、<ruby>新鮮<rt>しんせん</rt></ruby>な<ruby>野菜<rt>やさい</rt></ruby>とお<ruby>肉<rt>にく</rt></ruby>を<ruby>手早<rt>てばや</rt></ruby>く<ruby>炒<rt>いた</rt></ruby>めた。",
-    "ex_en": "After coating the frying pan with a small amount of oil, I quickly stir-fried fresh vegetables and meat."
+    "ex_ja": "フライパンに<ruby>少<rt>すこ</rt></ruby>し<ruby>油<rt>あぶら</rt></ruby>を<ruby>入<rt>い</rt></ruby>れてから、<ruby>野菜<rt>やさい</rt></ruby>と<ruby>肉<rt>にく</rt></ruby>を<ruby>焼<rt>や</rt></ruby>いた。",
+    "ex_en": "After putting a little oil into the frying pan, I cooked the vegetables and meat."
   },
   {
     "id": "n3_v_0017_1",
@@ -329,8 +329,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "あらし",
     "ruby": "<ruby>嵐<rt>あらし</rt></ruby>",
     "meaning": "storm; tempest",
-    "ex_ja": "<ruby>激<rt>はげ</rt></ruby>しい<ruby>嵐<rt>あらし</rt></ruby>が<ruby>通<rt>とお</rt></ruby>り<ruby>過<rt>す</rt></ruby>ぎた<ruby>翌朝<rt>よくあさ</rt></ruby>、<ruby>空<rt>そら</rt></ruby>は<ruby>雲<rt>くも</rt></ruby><ruby>一つ<rt>ひとつ</rt></ruby>ない<ruby>青空<rt>あおぞら</rt></ruby>になり、<ruby>爽<rt>さわ</rt></ruby>やかな<ruby>風<rt>かぜ</rt></ruby>が<ruby>吹<rt>ふ</rt></ruby>いていた。",
-    "ex_en": "The morning after the fierce storm passed, the sky became a cloudless blue and a refreshing breeze was blowing."
+    "ex_ja": "<ruby>強<rt>つよ</rt></ruby>い<ruby>嵐<rt>あらし</rt></ruby>が<ruby>過<rt>す</rt></ruby>ぎた<ruby>次<rt>つぎ</rt></ruby>の<ruby>朝<rt>あさ</rt></ruby>は、きれいな<ruby>青空<rt>あおぞら</rt></ruby>になった。",
+    "ex_en": "The morning after the strong storm passed, the sky became a clear blue."
   },
   {
     "id": "n3_v_0019_1",
@@ -489,8 +489,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "あんない",
     "ruby": "<ruby>案内<rt>あんない</rt></ruby>",
     "meaning": "information; guidance; leading",
-    "ex_ja": "<ruby>東京<rt>とうきょう</rt></ruby>を<ruby>初<rt>はじ</rt></ruby>めて<ruby>訪<rt>おとず</rt></ruby>れた<ruby>友人<rt>ゆうじん</rt></ruby>のために、<ruby>有名<rt>ゆうめい</rt></ruby>な<ruby>浅草<rt>あさくさ</rt></ruby>や<ruby>展望<rt>てんぼう</rt></ruby><ruby>台<rt>だい</rt></ruby>を<ruby>一日<rt>いちにち</rt></ruby>かけて<ruby>案内<rt>あんない</rt></ruby>した。",
-    "ex_en": "For my friend visiting Tokyo for the first time, I guided him around famous Asakusa and the observation deck all day."
+    "ex_ja": "<ruby>初<rt>はじ</rt></ruby>めて<ruby>東京<rt>とうきょう</rt></ruby>に<ruby>来<rt>き</rt></ruby>た<ruby>友達<rt>ともだち</rt></ruby>に、<ruby>有名<rt>ゆうめい</rt></ruby>な<ruby>場所<rt>ばしょ</rt></ruby>を<ruby>一日<rt>いちにち</rt></ruby><ruby>案内<rt>あんない</rt></ruby>した。",
+    "ex_en": "I showed my friend, who came to Tokyo for the first time, around famous places all day."
   },
   {
     "id": "n3_v_0029_1",
@@ -505,8 +505,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "あんなに",
     "ruby": "あんなに",
     "meaning": "to that extent; to that degree",
-    "ex_ja": "あんなにきれいな<ruby>夕焼<rt>ゆうや</rt></ruby>けを<ruby>見<rt>み</rt></ruby>たのは、この<ruby>町<rt>まち</rt></ruby>に<ruby>引<rt>ひ</rt></ruby>っ<ruby>越<rt>こ</rt></ruby>してきてから<ruby>初<rt>はじ</rt></ruby>めてです。",
-    "ex_en": "It is the first time I have seen such a gorgeous sunset since moving to this town."
+    "ex_ja": "あんなにきれいな<ruby>海<rt>うみ</rt></ruby>を<ruby>見<rt>み</rt></ruby>たのは、この<ruby>町<rt>まち</rt></ruby>に<ruby>引<rt>ひ</rt></ruby>っ<ruby>越<rt>こ</rt></ruby>してから<ruby>初<rt>はじ</rt></ruby>めてです。",
+    "ex_en": "It is the first time I have seen such a beautiful sea since moving to this town."
   },
   {
     "id": "n3_v_0030_1",
@@ -537,8 +537,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "い",
     "ruby": "<ruby>異<rt>い</rt></ruby>",
     "meaning": "objection",
-    "ex_ja": "<ruby>会議<rt>かいぎ</rt></ruby>で<ruby>決<rt>き</rt></ruby>められた<ruby>新<rt>あたら</rt></ruby>しい<ruby>方針<rt>ほうしん</rt></ruby>に<ruby>対<rt>たい</rt></ruby>して、<ruby>異<rt>い</rt></ruby>を<ruby>唱<rt>とな</rt></ruby>える<ruby>人<rt>ひと</rt></ruby>は<ruby>一人<rt>ひとり</rt></ruby>もいなかった。",
-    "ex_en": "Not a single person raised an objection against the new policy decided at the meeting."
+    "ex_ja": "<ruby>会議<rt>かいぎ</rt></ruby>で<ruby>決<rt>き</rt></ruby>まった<ruby>新<rt>あたら</rt></ruby>しい<ruby>計画<rt>けいかく</rt></ruby>に、<ruby>異<rt>い</rt></ruby>を<ruby>立<rt>た</rt></ruby>てる<ruby>人<rt>ひと</rt></ruby>は<ruby>一人<rt>ひとり</rt></ruby>もいなかった。",
+    "ex_en": "Not a single person raised an objection to the new plan decided at the meeting."
   },
   {
     "id": "n3_v_0032_1",
@@ -617,8 +617,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "いがい",
     "ruby": "<ruby>意外<rt>いがい</rt></ruby>",
     "meaning": "unexpected; surprising",
-    "ex_ja": "<ruby>難<rt>むずか</rt></ruby>しいと<ruby>思<rt>おも</rt></ruby>っていた<ruby>料理<rt>りょうり</rt></ruby>が<ruby>意外<rt>いがい</rt></ruby>に<ruby>簡単<rt>かんたん</rt></ruby>に<ruby>作<rt>つく</rt></ruby>れて、<ruby>家族<rt>かぞく</rt></ruby>にもとても<ruby>好評<rt>こうひょう</rt></ruby>だった。",
-    "ex_en": "The dish I thought would be difficult was surprisingly easy to make and was very popular with my family."
+    "ex_ja": "<ruby>難<rt>むずか</rt></ruby>しいと<ruby>思<rt>おも</rt></ruby>っていた<ruby>料理<rt>りょうり</rt></ruby>が<ruby>意外<rt>いがい</rt></ruby>に<ruby>簡単<rt>かんたん</rt></ruby>に<ruby>作<rt>つく</rt></ruby>れて、<ruby>家族<rt>かぞく</rt></ruby>にも<ruby>喜<rt>よろこ</rt></ruby>ばれた。",
+    "ex_en": "The dish I thought would be difficult was surprisingly easy to make, and my family was happy with it too."
   },
   {
     "id": "n3_v_0037_1",
@@ -633,8 +633,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "いき",
     "ruby": "<ruby>息<rt>いき</rt></ruby>",
     "meaning": "breath; tone",
-    "ex_ja": "<ruby>階段<rt>かいだん</rt></ruby>を<ruby>急<rt>いそ</rt></ruby>いで<ruby>駆<rt>か</rt></ruby>け<ruby>上<rt>あ</rt></ruby>がったせいで、しばらくの<ruby>間<rt>あいだ</rt></ruby>は<ruby>息<rt>いき</rt></ruby>が<ruby>切<rt>き</rt></ruby>れて<ruby>話<rt>はな</rt></ruby>せなかった。",
-    "ex_en": "Because I ran up the stairs in a hurry, I was out of breath and could not speak for a while."
+    "ex_ja": "<ruby>階段<rt>かいだん</rt></ruby>を<ruby>急<rt>いそ</rt></ruby>いで<ruby>上<rt>のぼ</rt></ruby>ったので、しばらく<ruby>息<rt>いき</rt></ruby>が<ruby>切<rt>き</rt></ruby>れて<ruby>話<rt>はな</rt></ruby>せなかった。",
+    "ex_en": "Because I went up the stairs in a hurry, I was out of breath and could not speak for a while."
   },
   {
     "id": "n3_v_0038_1",
@@ -665,8 +665,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "いきもの",
     "ruby": "<ruby>生<rt>い</rt></ruby>き<ruby>物<rt>もの</rt></ruby>",
     "meaning": "living thing; animal",
-    "ex_ja": "<ruby>森<rt>もり</rt></ruby>の<ruby>中<rt>なか</rt></ruby>には<ruby>珍<rt>めずら</rt></ruby>しい<ruby>鳥<rt>とり</rt></ruby>や<ruby>昆虫<rt>こんちゅう</rt></ruby>など、たくさんの<ruby>生<rt>い</rt></ruby>き<ruby>物<rt>もの</rt></ruby>が<ruby>静<rt>しず</rt></ruby>かに<ruby>暮<rt>く</rt></ruby>らしている。",
-    "ex_en": "In the forest, many living creatures such as rare birds and insects live quietly."
+    "ex_ja": "この<ruby>森<rt>もり</rt></ruby>の<ruby>中<rt>なか</rt></ruby>には、<ruby>鳥<rt>とり</rt></ruby>や<ruby>虫<rt>むし</rt></ruby>などたくさんの<ruby>生<rt>い</rt></ruby>き<ruby>物<rt>もの</rt></ruby>が<ruby>住<rt>す</rt></ruby>んでいる。",
+    "ex_en": "Many living things, such as birds and insects, live in this forest."
   },
   {
     "id": "n3_v_0040_1",
@@ -729,8 +729,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "いし",
     "ruby": "<ruby>意志<rt>いし</rt></ruby>",
     "meaning": "will; volition",
-    "ex_ja": "<ruby>最後<rt>さいご</rt></ruby>まであきらめずにやり<ruby>抜<rt>ぬ</rt></ruby>くという<ruby>強<rt>つよ</rt></ruby>い<ruby>意志<rt>いし</rt></ruby>を<ruby>持<rt>も</rt></ruby>って、<ruby>毎日<rt>まいにち</rt></ruby>の<ruby>練習<rt>れんしゅう</rt></ruby>に<ruby>励<rt>はげ</rt></ruby>んだ。",
-    "ex_en": "With a strong will to see it through to the end without giving up, I worked hard at daily practice."
+    "ex_ja": "<ruby>最後<rt>さいご</rt></ruby>まであきらめないという<ruby>強<rt>つよ</rt></ruby>い<ruby>意志<rt>いし</rt></ruby>を<ruby>持<rt>も</rt></ruby>って、<ruby>毎日<rt>まいにち</rt></ruby><ruby>練習<rt>れんしゅう</rt></ruby>した。",
+    "ex_en": "With a strong will not to give up until the end, I practiced every day."
   },
   {
     "id": "n3_v_0044_1",
@@ -1049,7 +1049,7 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "いっしゅ",
     "ruby": "<ruby>一種<rt>いっしゅ</rt></ruby>",
     "meaning": "a species; a kind; a variety",
-    "ex_ja": "クジラは<ruby>魚<rt>さかな</rt></ruby>のように<ruby>見<rt>み</rt></ruby>えるけれども、<ruby>実<rt>じつ</rt></ruby>は<ruby>海<rt>うみ</rt></ruby>で<ruby>暮<rt>く</rt></ruby>らす<ruby>哺乳類<rt>ほにゅうるい</rt></ruby>の<ruby>一<rt>いち</rt></ruby><ruby>種<rt>しゅ</rt></ruby>である。",
+    "ex_ja": "クジラは<ruby>魚<rt>さかな</rt></ruby>のように<ruby>見<rt>み</rt></ruby>えるけれども、<ruby>実<rt>じつ</rt></ruby>は<ruby>海<rt>うみ</rt></ruby>で<ruby>暮<rt>く</rt></ruby>らす<ruby>哺乳類<rt>ほにゅうるい</rt></ruby>の<ruby>一種<rt>いっしゅ</rt></ruby>である。",
     "ex_en": "Although whales look like fish, they are actually a species of mammal living in the sea."
   },
   {
@@ -1081,8 +1081,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "いっしょう",
     "ruby": "<ruby>一生<rt>いっしょう</rt></ruby>",
     "meaning": "whole life; a lifetime; all through life",
-    "ex_ja": "<ruby>学生<rt>がくせい</rt></ruby><ruby>時代<rt>じだい</rt></ruby>に<ruby>打<rt>う</rt></ruby>ち<ruby>込<rt>こ</rt></ruby>んだ<ruby>部<rt>ぶ</rt></ruby><ruby>活動<rt>かつどう</rt></ruby>の<ruby>経験<rt>けいけん</rt></ruby>は、<ruby>私<rt>わたし</rt></ruby>にとって<ruby>一生<rt>いっしょう</rt></ruby>の<ruby>宝物<rt>ほうもつ</rt></ruby>になっている。",
-    "ex_en": "The experience of club activities that I devoted myself to during my student days has become a lifelong treasure for me."
+    "ex_ja": "<ruby>学生<rt>がくせい</rt></ruby>のときに<ruby>友達<rt>ともだち</rt></ruby>と<ruby>行<rt>い</rt></ruby>った<ruby>旅行<rt>りょこう</rt></ruby>は、<ruby>一生<rt>いっしょう</rt></ruby><ruby>忘<rt>わす</rt></ruby>れられない<ruby>思<rt>おも</rt></ruby>い<ruby>出<rt>で</rt></ruby>です。",
+    "ex_en": "The trip I took with my friends when I was a student is a memory I will never forget in my whole life."
   },
   {
     "id": "n3_v_0066_1",
@@ -1145,8 +1145,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "いっぱん",
     "ruby": "<ruby>一般<rt>いっぱん</rt></ruby>",
     "meaning": "general; liberal; universal; ordinary; average",
-    "ex_ja": "この<ruby>美術館<rt>びじゅつかん</rt></ruby>の<ruby>特別<rt>とくべつ</rt></ruby><ruby>展示<rt>てんじ</rt></ruby>は、<ruby>来週<rt>らいしゅう</rt></ruby>の<ruby>月曜日<rt>げつようび</rt></ruby>から<ruby>一般<rt>いっぱん</rt></ruby>の<ruby>来場<rt>らいじょう</rt></ruby><ruby>者<rt>しゃ</rt></ruby>にも<ruby>公開<rt>こうかい</rt></ruby>される。",
-    "ex_en": "The special exhibition at this art museum will be opened to the general public starting next Monday."
+    "ex_ja": "この<ruby>美術館<rt>びじゅつかん</rt></ruby>の<ruby>特別<rt>とくべつ</rt></ruby>な<ruby>部屋<rt>へや</rt></ruby>は、<ruby>来週<rt>らいしゅう</rt></ruby>の<ruby>月曜日<rt>げつようび</rt></ruby>から<ruby>一般<rt>いっぱん</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>も<ruby>入<rt>はい</rt></ruby>れるようになる。",
+    "ex_en": "Starting next Monday, the general public will also be able to enter the special room of this art museum."
   },
   {
     "id": "n3_v_0070_1",
@@ -1193,8 +1193,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "いつでも",
     "ruby": "いつでも",
     "meaning": "(at) any time; always; at all times; never (neg)",
-    "ex_ja": "<ruby>分<rt>わ</rt></ruby>からないことがあれば、<ruby>遠慮<rt>えんりょ</rt></ruby>しないでいつでも<ruby>気軽<rt>きがる</rt></ruby>に<ruby>質問<rt>しつもん</rt></ruby>してくださいね。",
-    "ex_en": "If there is anything you do not understand, please feel free to ask questions at any time without hesitation."
+    "ex_ja": "<ruby>分<rt>わ</rt></ruby>からないことがあれば、<ruby>遠慮<rt>えんりょ</rt></ruby>しないでいつでも<ruby>質問<rt>しつもん</rt></ruby>してくださいね。",
+    "ex_en": "If there is anything you do not understand, please ask questions at any time without hesitation."
   },
   {
     "id": "n3_v_0073_1",
@@ -1241,8 +1241,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "いとこ",
     "ruby": "<ruby>従兄弟<rt>いとこ</rt></ruby>",
     "meaning": "cousin (male)",
-    "ex_ja": "<ruby>夏休<rt>なつやす</rt></ruby>みに<ruby>田舎<rt>いなか</rt></ruby>へ<ruby>帰省<rt>きせい</rt></ruby>したとき、<ruby>同<rt>おな</rt></ruby>い<ruby>年<rt>どし</rt></ruby>の<ruby>従兄弟<rt>いとこ</rt></ruby>と<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>川<rt>かわ</rt></ruby>で<ruby>泳<rt>およ</rt></ruby>いで<ruby>遊<rt>あそ</rt></ruby>んだ。",
-    "ex_en": "When I returned to my hometown during summer vacation, I swam and played in the river with my cousin of the same age."
+    "ex_ja": "<ruby>夏休<rt>なつやす</rt></ruby>みに<ruby>田舎<rt>いなか</rt></ruby>へ<ruby>帰<rt>かえ</rt></ruby>ったとき、<ruby>同<rt>おな</rt></ruby>じ<ruby>年<rt>とし</rt></ruby>の<ruby>従兄弟<rt>いとこ</rt></ruby>と<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>川<rt>かわ</rt></ruby>で<ruby>泳<rt>およ</rt></ruby>いだ。",
+    "ex_en": "When I went back to the countryside during summer vacation, I swam in the river with my cousin of the same age."
   },
   {
     "id": "n3_v_0076_1",
@@ -1273,8 +1273,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "いね",
     "ruby": "<ruby>稲<rt>いね</rt></ruby>",
     "meaning": "rice-plant",
-    "ex_ja": "<ruby>秋<rt>あき</rt></ruby>になると<ruby>田<rt>た</rt></ruby>んぼの<ruby>稲<rt>いね</rt></ruby>が<ruby>黄金<rt>おうごん</rt></ruby><ruby>色<rt>しょく</rt></ruby>に<ruby>実<rt>みの</rt></ruby>り、<ruby>農家<rt>のうか</rt></ruby>の<ruby>方々<rt>かたがた</rt></ruby>が<ruby>忙<rt>いそが</rt></ruby>しく<ruby>収穫<rt>しゅうかく</rt></ruby>を<ruby>始<rt>はじ</rt></ruby>める。",
-    "ex_en": "When autumn arrives, the rice plants in the paddies ripen to a golden color, and farmers busily begin harvesting."
+    "ex_ja": "<ruby>秋<rt>あき</rt></ruby>になると、<ruby>田<rt>た</rt></ruby>んぼの<ruby>稲<rt>いね</rt></ruby>が<ruby>黄色<rt>きいろ</rt></ruby>くなって、とてもきれいな<ruby>景色<rt>けしき</rt></ruby>になる。",
+    "ex_en": "When autumn comes, the rice plants in the paddies turn yellow and make a very beautiful scene."
   },
   {
     "id": "n3_v_0078_1",
@@ -1289,8 +1289,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "いのち",
     "ruby": "<ruby>命<rt>いのち</rt></ruby>",
     "meaning": "command; decree; life; destiny",
-    "ex_ja": "シートベルトを<ruby>正<rt>ただ</rt></ruby>しく<ruby>着用<rt>ちゃくよう</rt></ruby>することは、<ruby>大切<rt>たいせつ</rt></ruby>な<ruby>命<rt>いのち</rt></ruby>を<ruby>守<rt>まも</rt></ruby>るために<ruby>欠<rt>か</rt></ruby>かせない<ruby>習慣<rt>しゅうかん</rt></ruby>だ。",
-    "ex_en": "Fastening your seatbelt properly is an indispensable habit for protecting precious lives."
+    "ex_ja": "シートベルトを<ruby>正<rt>ただ</rt></ruby>しく<ruby>使<rt>つか</rt></ruby>うことは、<ruby>大切<rt>たいせつ</rt></ruby>な<ruby>命<rt>いのち</rt></ruby>を<ruby>守<rt>まも</rt></ruby>るために<ruby>必要<rt>ひつよう</rt></ruby>です。",
+    "ex_en": "Using a seatbelt properly is necessary to protect precious lives."
   },
   {
     "id": "n3_v_0079_1",
@@ -1385,7 +1385,7 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "いや",
     "ruby": "<ruby>否<rt>いや</rt></ruby>",
     "meaning": "no; the noes",
-    "ex_ja": "その<ruby>提案<rt>ていあん</rt></ruby>に<ruby>賛成<rt>さんせい</rt></ruby>するか<ruby>否<rt>いや</rt></ruby>かについて、<ruby>明日<rt>あした</rt></ruby>までに<ruby>返事<rt>へんじ</rt></ruby>をしなければならない。",
+    "ex_ja": "その<ruby>提案<rt>ていあん</rt></ruby>に<ruby>賛成<rt>さんせい</rt></ruby>するか<ruby>否<rt>いな</rt></ruby>かについて、<ruby>明日<rt>あした</rt></ruby>までに<ruby>返事<rt>へんじ</rt></ruby>をしなければならない。",
     "ex_en": "Regarding whether we agree to that proposal or no, we must give an answer by tomorrow."
   },
   {
@@ -1449,8 +1449,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "いりょう",
     "ruby": "<ruby>医療<rt>いりょう</rt></ruby>",
     "meaning": "medical care; medical treatment",
-    "ex_ja": "<ruby>離<rt>はな</rt></ruby>れて<ruby>暮<rt>く</rt></ruby>らす<ruby>島<rt>しま</rt></ruby>の<ruby>人々<rt>ひとびと</rt></ruby>にも<ruby>十分<rt>じゅうぶん</rt></ruby>な<ruby>医療<rt>いりょう</rt></ruby>を<ruby>届<rt>とど</rt></ruby>けるため、<ruby>新<rt>あたら</rt></ruby>しい<ruby>診療<rt>しんりょう</rt></ruby><ruby>所<rt>しょ</rt></ruby>が<ruby>建<rt>た</rt></ruby>てられた。",
-    "ex_en": "To deliver sufficient medical care to people living on remote islands, a new clinic was built."
+    "ex_ja": "<ruby>遠<rt>とお</rt></ruby>くの<ruby>島<rt>しま</rt></ruby>に<ruby>住<rt>す</rt></ruby>む<ruby>人々<rt>ひとびと</rt></ruby>にも<ruby>十分<rt>じゅうぶん</rt></ruby>な<ruby>医療<rt>いりょう</rt></ruby>を<ruby>届<rt>とど</rt></ruby>けるため、<ruby>新<rt>あたら</rt></ruby>しい<ruby>病院<rt>びょういん</rt></ruby>が<ruby>建<rt>た</rt></ruby>てられた。",
+    "ex_en": "A new hospital was built to deliver sufficient medical care to people living on distant islands."
   },
   {
     "id": "n3_v_0089_1",
@@ -1497,8 +1497,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "いんさつ",
     "ruby": "<ruby>印刷<rt>いんさつ</rt></ruby>",
     "meaning": "printing",
-    "ex_ja": "<ruby>会議<rt>かいぎ</rt></ruby>で<ruby>配<rt>くば</rt></ruby>る<ruby>資料<rt>しりょう</rt></ruby>を<ruby>三十部<rt>さんじゅうぶ</rt></ruby><ruby>印刷<rt>いんさつ</rt></ruby>するために、<ruby>新<rt>あたら</rt></ruby>しい<ruby>用紙<rt>ようし</rt></ruby>をコピー<ruby>機<rt>き</rt></ruby>に<ruby>補充<rt>ほじゅう</rt></ruby>した。",
-    "ex_en": "To print thirty copies of the handout for the meeting, I replenished the copier with new paper."
+    "ex_ja": "<ruby>会議<rt>かいぎ</rt></ruby>で<ruby>配<rt>くば</rt></ruby>る<ruby>資料<rt>しりょう</rt></ruby>を<ruby>三十枚<rt>さんじゅうまい</rt></ruby><ruby>印刷<rt>いんさつ</rt></ruby>するために、<ruby>新<rt>あたら</rt></ruby>しい<ruby>紙<rt>かみ</rt></ruby>をコピー<ruby>機<rt>き</rt></ruby>に<ruby>入<rt>い</rt></ruby>れた。",
+    "ex_en": "To print thirty sheets of the handout for the meeting, I put new paper into the copier."
   },
   {
     "id": "n3_v_0092_1",
@@ -1561,7 +1561,7 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "うお",
     "ruby": "<ruby>魚<rt>うお</rt></ruby>",
     "meaning": "fish",
-    "ex_ja": "<ruby>澄<rt>す</rt></ruby>んだ<ruby>川<rt>かわ</rt></ruby>の<ruby>底<rt>そこ</rt></ruby>を<ruby>覗<rt>のぞ</rt></ruby>き<ruby>込<rt>こ</rt></ruby>むと、<ruby>小<rt>ちい</rt></ruby>さな<ruby>魚<rt>うお</rt></ruby>が<ruby>群<rt>む</rt></ruby>れを<ruby>作<rt>つく</rt></ruby>って<ruby>元気<rt>げんき</rt></ruby>に<ruby>泳<rt>およ</rt></ruby>いでいた。",
+    "ex_ja": "<ruby>澄<rt>す</rt></ruby>んだ<ruby>川<rt>かわ</rt></ruby>の<ruby>底<rt>そこ</rt></ruby>を<ruby>覗<rt>のぞ</rt></ruby>き<ruby>込<rt>こ</rt></ruby>むと、<ruby>小<rt>ちい</rt></ruby>さな<ruby>魚<rt>さかな</rt></ruby>が<ruby>群<rt>む</rt></ruby>れを<ruby>作<rt>つく</rt></ruby>って<ruby>元気<rt>げんき</rt></ruby>に<ruby>泳<rt>およ</rt></ruby>いでいた。",
     "ex_en": "When I peered into the bottom of the clear river, small fish were swimming energetically in a school."
   },
   {
@@ -1577,8 +1577,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "うさぎ",
     "ruby": "<ruby>兎<rt>うさぎ</rt></ruby>",
     "meaning": "rabbit; hare; cony",
-    "ex_ja": "<ruby>動物<rt>どうぶつ</rt></ruby><ruby>園<rt>えん</rt></ruby>のふれあい<ruby>広場<rt>ひろば</rt></ruby>で、ふわふわした<ruby>白<rt>しろ</rt></ruby>い<ruby>兎<rt>うさぎ</rt></ruby>を<ruby>優<rt>やさ</rt></ruby>しく<ruby>抱<rt>だ</rt></ruby>っこさせてもらった。",
-    "ex_en": "At thezoo's petting plaza, I was allowed to gently hold a fluffy white rabbit."
+    "ex_ja": "<ruby>動物園<rt>どうぶつえん</rt></ruby>で、<ruby>耳<rt>みみ</rt></ruby>の<ruby>長<rt>なが</rt></ruby>い<ruby>白<rt>しろ</rt></ruby>い<ruby>兎<rt>うさぎ</rt></ruby>ににんじんをあげた。",
+    "ex_en": "At the zoo, I gave carrots to a white rabbit with long ears."
   },
   {
     "id": "n3_v_0097_1",
@@ -1673,8 +1673,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "うま",
     "ruby": "<ruby>馬<rt>うま</rt></ruby>",
     "meaning": "horse",
-    "ex_ja": "<ruby>高原<rt>こうげん</rt></ruby>の<ruby>牧場<rt>ぼくじょう</rt></ruby>で<ruby>茶色<rt>ちゃいろ</rt></ruby>い<ruby>馬<rt>うま</rt></ruby>の<ruby>背中<rt>せなか</rt></ruby>に<ruby>乗<rt>の</rt></ruby>せてもらい、ゆっくりと<ruby>草原<rt>そうげん</rt></ruby>を<ruby>一周<rt>いっしゅう</rt></ruby>した。",
-    "ex_en": "At a highland ranch, I was given a ride on the back of a brown horse and went slowly around the meadow."
+    "ex_ja": "<ruby>北海道<rt>ほっかいどう</rt></ruby>へ<ruby>旅行<rt>りょこう</rt></ruby>したとき、<ruby>広<rt>ひろ</rt></ruby>い<ruby>緑<rt>みどり</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で<ruby>茶色<rt>ちゃいろ</rt></ruby>い<ruby>馬<rt>うま</rt></ruby>に<ruby>乗<rt>の</rt></ruby>った。",
+    "ex_en": "When I traveled to Hokkaido, I rode a brown horse amid the wide greenery."
   },
   {
     "id": "n3_v_0103_1",
@@ -1705,8 +1705,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "うめ",
     "ruby": "<ruby>梅<rt>うめ</rt></ruby>",
     "meaning": "plum; plum-tree; lowest (of a three-tier ranking system)",
-    "ex_ja": "<ruby>二月<rt>にがつ</rt></ruby>の<ruby>終<rt>お</rt></ruby>わり<ruby>頃<rt>ころ</rt></ruby>になると、<ruby>庭<rt>にわ</rt></ruby>の<ruby>梅<rt>うめ</rt></ruby>の<ruby>木<rt>き</rt></ruby>に<ruby>白<rt>しろ</rt></ruby>やピンクの<ruby>可愛<rt>かわい</rt></ruby>らしい<ruby>花<rt>はな</rt></ruby>が<ruby>咲<rt>さ</rt></ruby>き<ruby>始<rt>はじ</rt></ruby>める。",
-    "ex_en": "Toward the end of February, lovely white and pink blossoms begin to bloom on the plum tree in the garden."
+    "ex_ja": "<ruby>二月<rt>にがつ</rt></ruby>の<ruby>終<rt>お</rt></ruby>わりごろになると、<ruby>庭<rt>にわ</rt></ruby>の<ruby>梅<rt>うめ</rt></ruby>の<ruby>木<rt>き</rt></ruby>に<ruby>白<rt>しろ</rt></ruby>やピンクのきれいな<ruby>花<rt>はな</rt></ruby>が<ruby>咲<rt>さ</rt></ruby>く。",
+    "ex_en": "Around the end of February, pretty white and pink flowers bloom on the plum tree in the garden."
   },
   {
     "id": "n3_v_0105_1",
@@ -1721,7 +1721,7 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "うわ",
     "ruby": "<ruby>上<rt>うわ</rt></ruby>",
     "meaning": "upper; outer; surface",
-    "ex_ja": "<ruby>言葉<rt>ことば</rt></ruby>の<ruby>上<rt>うわ</rt></ruby>だけの<ruby>約束<rt>やくそく</rt></ruby>ではなく、<ruby>誠意<rt>せいい</rt></ruby>を<ruby>行動<rt>こうどう</rt></ruby>で<ruby>示<rt>しめ</rt></ruby>すことが<ruby>大切<rt>たいせつ</rt></ruby>だ。",
+    "ex_ja": "<ruby>言葉<rt>ことば</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>だけの<ruby>約束<rt>やくそく</rt></ruby>ではなく、<ruby>誠意<rt>せいい</rt></ruby>を<ruby>行動<rt>こうどう</rt></ruby>で<ruby>示<rt>しめ</rt></ruby>すことが<ruby>大切<rt>たいせつ</rt></ruby>だ。",
     "ex_en": "Rather than a promise on the surface of words alone, it is important to show sincerity through actions."
   },
   {
@@ -1833,8 +1833,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "えいきゅう",
     "ruby": "<ruby>永久<rt>えいきゅう</rt></ruby>",
     "meaning": "eternity; perpetuity; immortality",
-    "ex_ja": "この<ruby>美術館<rt>びじゅつかん</rt></ruby>の<ruby>友<rt>とも</rt></ruby>の<ruby>会<rt>かい</rt></ruby>に<ruby>入会<rt>にゅうかい</rt></ruby>すると、<ruby>永久<rt>えいきゅう</rt></ruby>に<ruby>割引<rt>わりびき</rt></ruby><ruby>料金<rt>りょうきん</rt></ruby>で<ruby>展示<rt>てんじ</rt></ruby>を<ruby>見<rt>み</rt></ruby>ることができる。",
-    "ex_en": "Once you join this art museum's friends association, you can view exhibitions at a discounted rate in perpetuity."
+    "ex_ja": "この<ruby>美術館<rt>びじゅつかん</rt></ruby>の<ruby>会員<rt>かいいん</rt></ruby>になると、<ruby>永久<rt>えいきゅう</rt></ruby>に<ruby>安<rt>やす</rt></ruby>い<ruby>値段<rt>ねだん</rt></ruby>で<ruby>絵<rt>え</rt></ruby>を<ruby>見<rt>み</rt></ruby>ることができる。",
+    "ex_en": "If you become a member of this art museum, you can view the paintings at a lower price forever."
   },
   {
     "id": "n3_v_0113_1",
@@ -1881,8 +1881,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "えいせい",
     "ruby": "<ruby>衛星<rt>えいせい</rt></ruby>",
     "meaning": "satellite",
-    "ex_ja": "<ruby>気象<rt>きしょう</rt></ruby><ruby>衛星<rt>えいせい</rt></ruby>から<ruby>送<rt>おく</rt></ruby>られてくる<ruby>雲<rt>くも</rt></ruby>の<ruby>画像<rt>がぞう</rt></ruby>を<ruby>見<rt>み</rt></ruby>て、<ruby>明日<rt>あした</rt></ruby>の<ruby>天気<rt>てんき</rt></ruby>を<ruby>詳<rt>くわ</rt></ruby>しく<ruby>予測<rt>よそく</rt></ruby>する。",
-    "ex_en": "By looking at cloud images sent from a weather satellite, tomorrow's weather is forecast in detail."
+    "ex_ja": "<ruby>空<rt>そら</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>にある<ruby>衛星<rt>えいせい</rt></ruby>から<ruby>送<rt>おく</rt></ruby>られてくる<ruby>雲<rt>くも</rt></ruby>の<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>見<rt>み</rt></ruby>て、<ruby>明日<rt>あした</rt></ruby>の<ruby>天気<rt>てんき</rt></ruby>を<ruby>調<rt>しら</rt></ruby>べる。",
+    "ex_en": "We look at cloud photos sent from a satellite high in the sky to check tomorrow's weather."
   },
   {
     "id": "n3_v_0116_1",
@@ -1913,8 +1913,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "えがお",
     "ruby": "<ruby>笑顔<rt>えがお</rt></ruby>",
     "meaning": "smiling face",
-    "ex_ja": "<ruby>久<rt>ひさ</rt></ruby>しぶりに<ruby>再会<rt>さいかい</rt></ruby>した<ruby>祖父母<rt>そふぼ</rt></ruby>が、<ruby>変<rt>か</rt></ruby>わらない<ruby>優<rt>やさ</rt></ruby>しい<ruby>笑顔<rt>えがお</rt></ruby>で<ruby>私<rt>わたし</rt></ruby>たちを<ruby>迎<rt>むか</rt></ruby>えてくれた。",
-    "ex_en": "My grandparents, whom I reunited with after a long time, welcomed us with their unchanging, gentle smiling faces."
+    "ex_ja": "<ruby>久<rt>ひさ</rt></ruby>しぶりに<ruby>会<rt>あ</rt></ruby>った<ruby>祖母<rt>そぼ</rt></ruby>が、<ruby>優<rt>やさ</rt></ruby>しい<ruby>笑顔<rt>えがお</rt></ruby>で<ruby>私<rt>わたし</rt></ruby>たちを<ruby>迎<rt>むか</rt></ruby>えてくれた。",
+    "ex_en": "My grandmother, whom I saw for the first time in a while, welcomed us with a gentle smiling face."
   },
   {
     "id": "n3_v_0118_1",
@@ -1993,8 +1993,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "えんじょ",
     "ruby": "<ruby>援助<rt>えんじょ</rt></ruby>",
     "meaning": "assistance; aid; support",
-    "ex_ja": "<ruby>大雨<rt>おおあめ</rt></ruby>で<ruby>被害<rt>ひがい</rt></ruby>を<ruby>受<rt>う</rt></ruby>けた<ruby>地域<rt>ちいき</rt></ruby>へ、<ruby>全国<rt>ぜんこく</rt></ruby>から<ruby>温<rt>あたた</rt></ruby>かい<ruby>励<rt>はげ</rt></ruby>ましと<ruby>多<rt>おお</rt></ruby>くの<ruby>援助<rt>えんじょ</rt></ruby>が<ruby>届<rt>とど</rt></ruby>けられた。",
-    "ex_en": "Warm encouragement and much assistance from all over the country were delivered to the region damaged by heavy rain."
+    "ex_ja": "<ruby>大雨<rt>おおあめ</rt></ruby>で<ruby>困<rt>こま</rt></ruby>っている<ruby>町<rt>まち</rt></ruby>へ、<ruby>全国<rt>ぜんこく</rt></ruby>からたくさんの<ruby>援助<rt>えんじょ</rt></ruby>が<ruby>届<rt>とど</rt></ruby>けられた。",
+    "ex_en": "A great deal of assistance from across the country was delivered to the town troubled by heavy rain."
   },
   {
     "id": "n3_v_0123_1",
@@ -2073,8 +2073,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "おう",
     "ruby": "<ruby>王<rt>おう</rt></ruby>",
     "meaning": "king; ruler; sovereign; monarch",
-    "ex_ja": "<ruby>昔話<rt>むかしばなし</rt></ruby>に<ruby>出<rt>で</rt></ruby>てくる<ruby>賢<rt>かしこ</rt></ruby>い<ruby>王<rt>おう</rt></ruby>は、<ruby>国中<rt>くになか</rt></ruby>の<ruby>人々<rt>ひとびと</rt></ruby>が<ruby>平和<rt>へいわ</rt></ruby>に<ruby>暮<rt>く</rt></ruby>らせるように<ruby>力<rt>ちから</rt></ruby>を<ruby>尽<rt>つ</rt></ruby>くした。",
-    "ex_en": "The wise king appearing in the folktale devoted his strength so that people throughout the land could live peacefully."
+    "ex_ja": "<ruby>昔話<rt>むかしばなし</rt></ruby>に<ruby>出<rt>で</rt></ruby>てくる<ruby>優<rt>やさ</rt></ruby>しい<ruby>王<rt>おう</rt></ruby>は、<ruby>国<rt>くに</rt></ruby>の<ruby>人々<rt>ひとびと</rt></ruby>が<ruby>平和<rt>へいわ</rt></ruby>に<ruby>暮<rt>く</rt></ruby>らせるように<ruby>働<rt>はたら</rt></ruby>いた。",
+    "ex_en": "The kind king in the folktale worked so that the people of the country could live in peace."
   },
   {
     "id": "n3_v_0128_1",
@@ -2089,8 +2089,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "おうさま",
     "ruby": "<ruby>王様<rt>おうさま</rt></ruby>",
     "meaning": "king",
-    "ex_ja": "ライオンはその<ruby>堂々<rt>どうどう</rt></ruby>とした<ruby>姿<rt>すがた</rt></ruby>から、<ruby>昔<rt>むかし</rt></ruby>から<ruby>百獣<rt>ひゃくじゅう</rt></ruby>の<ruby>王様<rt>おうさま</rt></ruby>と<ruby>呼<rt>よ</rt></ruby>ばれて<ruby>親<rt>した</rt></ruby>しまれている。",
-    "ex_en": "Because of its majestic appearance, the lion has long been affectionately called the king of beasts."
+    "ex_ja": "ライオンは<ruby>強<rt>つよ</rt></ruby>くて<ruby>立派<rt>りっぱ</rt></ruby>なので、<ruby>昔<rt>むかし</rt></ruby>から<ruby>動物<rt>どうぶつ</rt></ruby>の<ruby>王様<rt>おうさま</rt></ruby>と<ruby>呼<rt>よ</rt></ruby>ばれている。",
+    "ex_en": "Because lions are strong and magnificent, they have long been called the king of animals."
   },
   {
     "id": "n3_v_0129_1",
@@ -2105,8 +2105,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "おうじ",
     "ruby": "<ruby>王子<rt>おうじ</rt></ruby>",
     "meaning": "prince",
-    "ex_ja": "<ruby>物語<rt>ものがたり</rt></ruby>の<ruby>最後<rt>さいご</rt></ruby>に<ruby>勇敢<rt>ゆうかん</rt></ruby>な<ruby>王子<rt>おうじ</rt></ruby>が<ruby>現<rt>あらわ</rt></ruby>れて、<ruby>森<rt>もり</rt></ruby>の<ruby>城<rt>しろ</rt></ruby>に<ruby>閉<rt>と</rt></ruby>じ<ruby>込<rt>こ</rt></ruby>められた<ruby>姫<rt>ひめ</rt></ruby>を<ruby>助<rt>たす</rt></ruby>け<ruby>出<rt>だ</rt></ruby>した。",
-    "ex_en": "At the end of the story, a brave prince appeared and rescued the princess trapped in the forest castle."
+    "ex_ja": "この<ruby>物語<rt>ものがたり</rt></ruby>では、<ruby>優<rt>やさ</rt></ruby>しい<ruby>王子<rt>おうじ</rt></ruby>が<ruby>森<rt>もり</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で<ruby>道<rt>みち</rt></ruby>に<ruby>迷<rt>まよ</rt></ruby>った<ruby>少女<rt>しょうじょ</rt></ruby>を<ruby>助<rt>たす</rt></ruby>ける。",
+    "ex_en": "In this story, a kind prince helps a girl who got lost in the forest."
   },
   {
     "id": "n3_v_0130_1",
@@ -2249,7 +2249,7 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "おせん",
     "ruby": "<ruby>汚染<rt>おせん</rt></ruby>",
     "meaning": "pollution; contamination",
-    "ex_ja": "<ruby>川<rt>かわ</rt></ruby>や<ruby>海<rt>うみ</rt></ruby>の<ruby>汚染<rt>おせん</rt></ruby>を<ruby>防<rt>ふせ</rt></ruby>ぐために、<ruby>地域<rt>ちいき</rt></ruby>の<ruby>住民<rt>じゅうみん</rt></ruby>が<ruby>集<rt>あつ</rt></ruby>まって<ruby>定期<rt>ていき</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>清掃<rt>せいそう</rt></ruby><ruby>活動<rt>かつどう</rt></ruby>を<ruby>行<rt>い</rt></ruby>っている。",
+    "ex_ja": "<ruby>川<rt>かわ</rt></ruby>や<ruby>海<rt>うみ</rt></ruby>の<ruby>汚染<rt>おせん</rt></ruby>を<ruby>防<rt>ふせ</rt></ruby>ぐために、<ruby>地域<rt>ちいき</rt></ruby>の<ruby>住民<rt>じゅうみん</rt></ruby>が<ruby>集<rt>あつ</rt></ruby>まって<ruby>定期<rt>ていき</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>清掃<rt>せいそう</rt></ruby><ruby>活動<rt>かつどう</rt></ruby>を<ruby>行<rt>おこな</rt></ruby>っている。",
     "ex_en": "To prevent pollution of rivers and the sea, local residents gather and carry out regular cleanup activities."
   },
   {
@@ -2265,8 +2265,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "おだやか",
     "ruby": "<ruby>穏<rt>おだ</rt></ruby>やか",
     "meaning": "calm; gentle; quiet",
-    "ex_ja": "<ruby>今日<rt>きょう</rt></ruby>は<ruby>風<rt>かぜ</rt></ruby>もなく<ruby>穏<rt>おだ</rt></ruby>やかな<ruby>晴天<rt>せいてん</rt></ruby>に<ruby>恵<rt>めぐ</rt></ruby>まれたので、<ruby>洗濯物<rt>せんたくもの</rt></ruby>が<ruby>気持<rt>きも</rt></ruby>ちよく<ruby>乾<rt>かわ</rt></ruby>いた。",
-    "ex_en": "Blessed with calm, clear weather without any wind today, the laundry dried pleasantly."
+    "ex_ja": "<ruby>今日<rt>きょう</rt></ruby>は<ruby>風<rt>かぜ</rt></ruby>もなく<ruby>穏<rt>おだ</rt></ruby>やかな<ruby>天気<rt>てんき</rt></ruby>だったので、<ruby>洗濯物<rt>せんたくもの</rt></ruby>がよく<ruby>乾<rt>かわ</rt></ruby>いた。",
+    "ex_en": "Because the weather was calm with no wind today, the laundry dried well."
   },
   {
     "id": "n3_v_0140_1",
@@ -2329,8 +2329,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "おび",
     "ruby": "<ruby>帯<rt>おび</rt></ruby>",
     "meaning": "band (e.g. conduction; valence)",
-    "ex_ja": "<ruby>成人<rt>せいじん</rt></ruby><ruby>式<rt>しき</rt></ruby>の<ruby>朝<rt>あさ</rt></ruby>、<ruby>姉<rt>あね</rt></ruby>は<ruby>華<rt>はな</rt></ruby>やかな<ruby>振袖<rt>ふりそで</rt></ruby>に<ruby>金色<rt>きんいろ</rt></ruby>の<ruby>美<rt>うつく</rt></ruby>しい<ruby>帯<rt>おび</rt></ruby>を<ruby>結<rt>むす</rt></ruby>んで<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>撮<rt>と</rt></ruby>ってもらった。",
-    "ex_en": "On the morning of the Coming-of-Age Ceremony, my older sister tied a beautiful gold sash over her gorgeous kimono and had her picture taken."
+    "ex_ja": "お<ruby>正月<rt>しょうがつ</rt></ruby>に、<ruby>姉<rt>あね</rt></ruby>は<ruby>赤<rt>あか</rt></ruby>い<ruby>着物<rt>きもの</rt></ruby>にきれいな<ruby>帯<rt>おび</rt></ruby>を<ruby>結<rt>むす</rt></ruby>んで<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>撮<rt>と</rt></ruby>った。",
+    "ex_en": "On New Year's, my older sister tied a pretty sash over her red kimono and took a photo."
   },
   {
     "id": "n3_v_0144_1",
@@ -2377,8 +2377,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "おめにかかる",
     "ruby": "<ruby>お目<rt>おめ</rt></ruby>に<ruby>掛<rt>か</rt></ruby>かる",
     "meaning": "to meet (humble); to see (someone respected)",
-    "ex_ja": "<ruby>来週<rt>らいしゅう</rt></ruby>の<ruby>展示<rt>てんじ</rt></ruby><ruby>会<rt>かい</rt></ruby>で<ruby>先生<rt>せんせい</rt></ruby>にまたお<ruby>目<rt>め</rt></ruby>に<ruby>掛<rt>か</rt></ruby>かるのを、<ruby>今<rt>いま</rt></ruby>から<ruby>心待<rt>こころま</rt></ruby>ちにしております。",
-    "ex_en": "I am already looking forward to meeting you again at next week's exhibition, Professor."
+    "ex_ja": "<ruby>来週<rt>らいしゅう</rt></ruby>のパーティーで<ruby>先生<rt>せんせい</rt></ruby>にまたお<ruby>目<rt>め</rt></ruby>に<ruby>掛<rt>か</rt></ruby>かるのを、<ruby>楽<rt>たの</rt></ruby>しみにしております。",
+    "ex_en": "I am looking forward to seeing you again at next week's party, Professor."
   },
   {
     "id": "n3_v_0147_1",
@@ -2425,8 +2425,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "おもわず",
     "ruby": "<ruby>思<rt>おも</rt></ruby>わず",
     "meaning": "unintentional; spontaneous",
-    "ex_ja": "<ruby>展望<rt>てんぼう</rt></ruby><ruby>台<rt>だい</rt></ruby>から<ruby>見下<rt>みお</rt></ruby>ろした<ruby>夜景<rt>やけい</rt></ruby>があまりに<ruby>美<rt>うつく</rt></ruby>しくて、<ruby>思<rt>おも</rt></ruby>わず<ruby>感嘆<rt>かんたん</rt></ruby>の<ruby>声<rt>こえ</rt></ruby>を<ruby>上<rt>あ</rt></ruby>げてしまった。",
-    "ex_en": "The night view looking down from the observation deck was so beautiful that I spontaneously let out a cry of admiration."
+    "ex_ja": "<ruby>山<rt>やま</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>から<ruby>見<rt>み</rt></ruby>た<ruby>景色<rt>けしき</rt></ruby>があまりにきれいで、<ruby>思<rt>おも</rt></ruby>わず<ruby>声<rt>こえ</rt></ruby>が<ruby>出<rt>で</rt></ruby>てしまった。",
+    "ex_en": "The view from the top of the mountain was so beautiful that I let out a cry without thinking."
   },
   {
     "id": "n3_v_0150_1",
@@ -2505,7 +2505,7 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "おん",
     "ruby": "<ruby>音<rt>おん</rt></ruby>",
     "meaning": "sound; note",
-    "ex_ja": "<ruby>静<rt>しず</rt></ruby>かな<ruby>森<rt>もり</rt></ruby>の<ruby>中<rt>なか</rt></ruby>を<ruby>歩<rt>ある</rt></ruby>いていると、<ruby>遠<rt>とお</rt></ruby>くから<ruby>小川<rt>おがわ</rt></ruby>のせせらぎの<ruby>音<rt>おん</rt></ruby>が<ruby>心地<rt>ここち</rt></ruby>よく<ruby>響<rt>ひび</rt></ruby>いてきた。",
+    "ex_ja": "<ruby>静<rt>しず</rt></ruby>かな<ruby>森<rt>もり</rt></ruby>の<ruby>中<rt>なか</rt></ruby>を<ruby>歩<rt>ある</rt></ruby>いていると、<ruby>遠<rt>とお</rt></ruby>くから<ruby>小川<rt>おがわ</rt></ruby>のせせらぎの<ruby>音<rt>おと</rt></ruby>が<ruby>心地<rt>ここち</rt></ruby>よく<ruby>響<rt>ひび</rt></ruby>いてきた。",
     "ex_en": "Walking through the quiet forest, the sound of a murmuring brook echoed pleasantly from afar."
   },
   {
@@ -2521,8 +2521,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "おんだん",
     "ruby": "<ruby>温暖<rt>おんだん</rt></ruby>",
     "meaning": "warmth",
-    "ex_ja": "この<ruby>島<rt>しま</rt></ruby>は<ruby>一年<rt>いちねん</rt></ruby>を<ruby>通<rt>とお</rt></ruby>して<ruby>気候<rt>きこう</rt></ruby>が<ruby>温暖<rt>おんだん</rt></ruby>なので、<ruby>冬<rt>ふゆ</rt></ruby>でもたくさんの<ruby>色<rt>いろ</rt></ruby><ruby>鮮<rt>あざ</rt></ruby>やかな<ruby>花<rt>はな</rt></ruby>が<ruby>咲<rt>さ</rt></ruby>いている。",
-    "ex_en": "Because this island has a mild climate throughout the year, many colorful flowers bloom even in winter."
+    "ex_ja": "この<ruby>島<rt>しま</rt></ruby>は<ruby>一年<rt>いちねん</rt></ruby>を<ruby>通<rt>とお</rt></ruby>して<ruby>気候<rt>きこう</rt></ruby>が<ruby>温暖<rt>おんだん</rt></ruby>なので、<ruby>冬<rt>ふゆ</rt></ruby>でもたくさんの<ruby>花<rt>はな</rt></ruby>が<ruby>咲<rt>さ</rt></ruby>いている。",
+    "ex_en": "Because this island has a mild climate throughout the year, many flowers bloom even in winter."
   },
   {
     "id": "n3_v_0156_1",
@@ -2553,8 +2553,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "か",
     "ruby": "<ruby>可<rt>か</rt></ruby>",
     "meaning": "passable",
-    "ex_ja": "<ruby>今回<rt>こんかい</rt></ruby>の<ruby>企画<rt>きかく</rt></ruby><ruby>書<rt>しょ</rt></ruby>は<ruby>審査<rt>しんさ</rt></ruby>の<ruby>結果<rt>けっか</rt></ruby>、<ruby>可<rt>か</rt></ruby>と<ruby>判定<rt>はんてい</rt></ruby>されたので<ruby>来月<rt>らいげつ</rt></ruby>から<ruby>準備<rt>じゅんび</rt></ruby>に<ruby>入<rt>はい</rt></ruby>ることができる。",
-    "ex_en": "As a result of the review, this proposal was judged passable, so we can begin preparations next month."
+    "ex_ja": "<ruby>今回<rt>こんかい</rt></ruby>の<ruby>計画<rt>けいかく</rt></ruby>は<ruby>会議<rt>かいぎ</rt></ruby>で<ruby>可<rt>か</rt></ruby>とされたので、<ruby>来月<rt>らいげつ</rt></ruby>から<ruby>準備<rt>じゅんび</rt></ruby>を<ruby>始<rt>はじ</rt></ruby>める。",
+    "ex_en": "Because this plan was approved as passable at the meeting, we will start preparations next month."
   },
   {
     "id": "n3_v_0158_1",
@@ -2585,8 +2585,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "かい",
     "ruby": "<ruby>会<rt>かい</rt></ruby>",
     "meaning": "meeting; assembly; party; association; club",
-    "ex_ja": "<ruby>毎月<rt>まいつき</rt></ruby><ruby>一回<rt>いっかい</rt></ruby>、<ruby>読書<rt>どくしょ</rt></ruby>が<ruby>好<rt>す</rt></ruby>きな<ruby>仲間<rt>なかま</rt></ruby>が<ruby>集<rt>あつ</rt></ruby>まる<ruby>会<rt>かい</rt></ruby>に<ruby>参加<rt>さんか</rt></ruby>して、お<ruby>勧<rt>すす</rt></ruby>めの<ruby>本<rt>ほん</rt></ruby>を<ruby>紹介<rt>しょうかい</rt></ruby>し<ruby>合<rt>あ</rt></ruby>っている。",
-    "ex_en": "Once a month, I participate in a club where book lovers gather and introduce recommended books to one another."
+    "ex_ja": "<ruby>毎月<rt>まいつき</rt></ruby><ruby>一回<rt>いっかい</rt></ruby>、<ruby>本<rt>ほん</rt></ruby>が<ruby>好<rt>す</rt></ruby>きな<ruby>人<rt>ひと</rt></ruby>が<ruby>集<rt>あつ</rt></ruby>まる<ruby>会<rt>かい</rt></ruby>に<ruby>参加<rt>さんか</rt></ruby>して、<ruby>面白<rt>おもしろ</rt></ruby>い<ruby>本<rt>ほん</rt></ruby>を<ruby>紹介<rt>しょうかい</rt></ruby>している。",
+    "ex_en": "Once a month, I join a club where people who love books gather, and I introduce interesting books."
   },
   {
     "id": "n3_v_0160_1",
@@ -2857,8 +2857,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "かくじつ",
     "ruby": "<ruby>確実<rt>かくじつ</rt></ruby>",
     "meaning": "certainty; reliability; soundness",
-    "ex_ja": "<ruby>大切<rt>たいせつ</rt></ruby>な<ruby>書類<rt>しょるい</rt></ruby>を<ruby>取引<rt>とりひき</rt></ruby><ruby>先<rt>さき</rt></ruby>に<ruby>届<rt>とど</rt></ruby>けるため、<ruby>最<rt>もっと</rt></ruby>も<ruby>確実<rt>かくじつ</rt></ruby>な<ruby>方法<rt>ほうほう</rt></ruby>で<ruby>郵送<rt>ゆうそう</rt></ruby>することにした。",
-    "ex_en": "To deliver the important documents to our business partner, we decided to mail them by the most reliable method."
+    "ex_ja": "<ruby>大切<rt>たいせつ</rt></ruby>な<ruby>書類<rt>しょるい</rt></ruby>を<ruby>届<rt>とど</rt></ruby>けるため、<ruby>最<rt>もっと</rt></ruby>も<ruby>確実<rt>かくじつ</rt></ruby>な<ruby>方法<rt>ほうほう</rt></ruby>で<ruby>送<rt>おく</rt></ruby>ることにした。",
+    "ex_en": "To deliver the important documents, I decided to send them by the most reliable method."
   },
   {
     "id": "n3_v_0177_1",
@@ -2889,7 +2889,7 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "かくにん",
     "ruby": "<ruby>確認<rt>かくにん</rt></ruby>",
     "meaning": "affirmation; confirmation",
-    "ex_ja": "<ruby>明日<rt>あした</rt></ruby>の<ruby>集合<rt>しゅうごう</rt></ruby><ruby>時間<rt>じかん</rt></ruby>と<ruby>場所<rt>ばしょ</rt></ruby>について、<ruby>間違<rt>まちが</rt></ruby>いがないか<ruby>参加<rt>さんか</rt></ruby><ruby>者<rt>しゃ</rt></ruby>にメールで<ruby>最終<rt>さいしゅう</rt></ruby><ruby>確認<rt>かくにん</rt></ruby>を<ruby>行<rt>い</rt></ruby>った。",
+    "ex_ja": "<ruby>明日<rt>あした</rt></ruby>の<ruby>集合<rt>しゅうごう</rt></ruby><ruby>時間<rt>じかん</rt></ruby>と<ruby>場所<rt>ばしょ</rt></ruby>について、<ruby>間違<rt>まちが</rt></ruby>いがないか<ruby>参加<rt>さんか</rt></ruby><ruby>者<rt>しゃ</rt></ruby>にメールで<ruby>最終<rt>さいしゅう</rt></ruby><ruby>確認<rt>かくにん</rt></ruby>を<ruby>行<rt>おこな</rt></ruby>った。",
     "ex_en": "Regarding tomorrow's meeting time and place, I sent a final confirmation email to participants to make sure there were no mistakes."
   },
   {
@@ -2905,8 +2905,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "かぐ",
     "ruby": "<ruby>家具<rt>かぐ</rt></ruby>",
     "meaning": "furniture",
-    "ex_ja": "<ruby>新<rt>あたら</rt></ruby>しい<ruby>部屋<rt>へや</rt></ruby>に<ruby>引<rt>ひ</rt></ruby>っ<ruby>越<rt>こ</rt></ruby>したのを<ruby>機<rt>き</rt></ruby>に、<ruby>木<rt>き</rt></ruby>の<ruby>温<rt>ぬく</rt></ruby>もりが<ruby>感<rt>かん</rt></ruby>じられる<ruby>家具<rt>かぐ</rt></ruby>をそろえた。",
-    "ex_en": "Taking the opportunity of moving into a new room, I furnished it with furniture that has the warm feel of wood."
+    "ex_ja": "<ruby>新<rt>あたら</rt></ruby>しい<ruby>部屋<rt>へや</rt></ruby>に<ruby>引<rt>ひ</rt></ruby>っ<ruby>越<rt>こ</rt></ruby>したので、<ruby>木<rt>き</rt></ruby>でできた<ruby>家具<rt>かぐ</rt></ruby>をいくつか<ruby>買<rt>か</rt></ruby>った。",
+    "ex_en": "Because I moved to a new room, I bought several pieces of wooden furniture."
   },
   {
     "id": "n3_v_0180_1",
@@ -3081,8 +3081,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "かず",
     "ruby": "<ruby>数<rt>かず</rt></ruby>",
     "meaning": "number; figure",
-    "ex_ja": "パーティーに<ruby>参加<rt>さんか</rt></ruby>する<ruby>人<rt>ひと</rt></ruby>の<ruby>数<rt>かず</rt></ruby>を<ruby>正確<rt>せいかく</rt></ruby>に<ruby>把握<rt>はあく</rt></ruby>するため、<ruby>事前<rt>じぜん</rt></ruby>に<ruby>出欠<rt>しゅっけつ</rt></ruby>のアンケートを<ruby>取<rt>と</rt></ruby>った。",
-    "ex_en": "To accurately grasp the number of people attending the party, we conducted an attendance survey in advance."
+    "ex_ja": "パーティーに<ruby>参加<rt>さんか</rt></ruby>する<ruby>人<rt>ひと</rt></ruby>の<ruby>数<rt>かず</rt></ruby>を<ruby>知<rt>し</rt></ruby>るため、みんなに<ruby>連絡<rt>れんらく</rt></ruby>して<ruby>聞<rt>き</rt></ruby>いた。",
+    "ex_en": "To find out the number of people attending the party, I contacted everyone and asked."
   },
   {
     "id": "n3_v_0191_1",
@@ -3225,8 +3225,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "かっこう",
     "ruby": "<ruby>格好<rt>かっこう</rt></ruby>",
     "meaning": "shape; form; posture; suitability",
-    "ex_ja": "<ruby>山登<rt>やまのぼ</rt></ruby>りに<ruby>出<rt>で</rt></ruby>かけるときは、<ruby>動<rt>うご</rt></ruby>きやすくて<ruby>気温<rt>きおん</rt></ruby>の<ruby>変化<rt>へんか</rt></ruby>にも<ruby>対応<rt>たいおう</rt></ruby>できる<ruby>格好<rt>かっこう</rt></ruby>が<ruby>一番<rt>いちばん</rt></ruby>だ。",
-    "ex_en": "When going mountain climbing, an outfit that is easy to move in and adaptable to temperature changes is best."
+    "ex_ja": "<ruby>山<rt>やま</rt></ruby>に<ruby>登<rt>のぼ</rt></ruby>るときは、<ruby>動<rt>うご</rt></ruby>きやすくて<ruby>暖<rt>あたた</rt></ruby>かい<ruby>格好<rt>かっこう</rt></ruby>が<ruby>一番<rt>いちばん</rt></ruby>いい。",
+    "ex_en": "When climbing a mountain, an outfit that is warm and easy to move in is the best."
   },
   {
     "id": "n3_v_0200_1",
@@ -3433,8 +3433,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "から",
     "ruby": "<ruby>空<rt>から</rt></ruby>",
     "meaning": "sky",
-    "ex_ja": "<ruby>水筒<rt>すいとう</rt></ruby>の<ruby>中身<rt>なかみ</rt></ruby>がすっかり<ruby>空<rt>から</rt></ruby>になってしまったので、<ruby>休憩<rt>きゅうけい</rt></ruby><ruby>所<rt>しょ</rt></ruby>で<ruby>冷<rt>つめ</rt></ruby>たいお<ruby>茶<rt>ちゃ</rt></ruby>を<ruby>補充<rt>ほじゅう</rt></ruby>した。",
-    "ex_en": "Because the contents of my water bottle had become completely empty, I refilled it with cold tea at the rest area."
+    "ex_ja": "コップが<ruby>空<rt>から</rt></ruby>になったので、<ruby>冷<rt>つめ</rt></ruby>たいお<ruby>茶<rt>ちゃ</rt></ruby>を<ruby>入<rt>い</rt></ruby>れた。",
+    "ex_en": "Because my glass became empty, I poured some cold tea."
   },
   {
     "id": "n3_v_0213_1",
@@ -3673,8 +3673,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "かんしゃ",
     "ruby": "<ruby>感謝<rt>かんしゃ</rt></ruby>",
     "meaning": "thanks; gratitude",
-    "ex_ja": "いつも<ruby>温<rt>あたた</rt></ruby>かく<ruby>支<rt>ささ</rt></ruby>えてくれる<ruby>家族<rt>かぞく</rt></ruby>への<ruby>感謝<rt>かんしゃ</rt></ruby>の<ruby>気持<rt>きも</rt></ruby>ちを<ruby>込<rt>こ</rt></ruby>めて、<ruby>手紙<rt>てがみ</rt></ruby>と<ruby>花束<rt>はなたば</rt></ruby>を<ruby>贈<rt>おく</rt></ruby>った。",
-    "ex_en": "Filled with feelings of gratitude toward my family who always warmly support me, I presented them with a letter and a bouquet."
+    "ex_ja": "いつも<ruby>助<rt>たす</rt></ruby>けてくれる<ruby>家族<rt>かぞく</rt></ruby>への<ruby>感謝<rt>かんしゃ</rt></ruby>の<ruby>気持<rt>きも</rt></ruby>ちを<ruby>伝<rt>つた</rt></ruby>えるため、<ruby>手紙<rt>てがみ</rt></ruby>を<ruby>書<rt>か</rt></ruby>いた。",
+    "ex_en": "To convey my feelings of gratitude to my family who always help me, I wrote a letter."
   },
   {
     "id": "n3_v_0228_1",
@@ -3785,8 +3785,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "かんせい",
     "ruby": "<ruby>完成<rt>かんせい</rt></ruby>",
     "meaning": "(1) complete; completion; (2) perfection; accomplishment",
-    "ex_ja": "<ruby>半年<rt>はんとし</rt></ruby>かけて<ruby>少<rt>すこ</rt></ruby>しずつ<ruby>組<rt>く</rt></ruby>み<ruby>立<rt>た</rt></ruby>てていた<ruby>木<rt>き</rt></ruby>の<ruby>模型<rt>もけい</rt></ruby>が、<ruby>昨日<rt>きのう</rt></ruby>の<ruby>夜<rt>よる</rt></ruby>ついに<ruby>完成<rt>かんせい</rt></ruby>した。",
-    "ex_en": "The wooden model that I had been assembling little by little over half a year was finally completed last night."
+    "ex_ja": "<ruby>半年<rt>はんとし</rt></ruby>かけて<ruby>少<rt>すこ</rt></ruby>しずつ<ruby>作<rt>つく</rt></ruby>っていた<ruby>木<rt>き</rt></ruby>の<ruby>机<rt>つくえ</rt></ruby>が、<ruby>昨日<rt>きのう</rt></ruby>ついに<ruby>完成<rt>かんせい</rt></ruby>した。",
+    "ex_en": "The wooden desk I had been making little by little over half a year was finally completed yesterday."
   },
   {
     "id": "n3_v_0235_1",
@@ -3801,8 +3801,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "かんぜん",
     "ruby": "<ruby>完全<rt>かんぜん</rt></ruby>",
     "meaning": "perfection; completeness",
-    "ex_ja": "<ruby>怪我<rt>けが</rt></ruby>をした<ruby>足<rt>あし</rt></ruby>が<ruby>完全<rt>かんぜん</rt></ruby>に<ruby>治<rt>なお</rt></ruby>るまでは、<ruby>無理<rt>むり</rt></ruby>な<ruby>運動<rt>うんどう</rt></ruby>を<ruby>控<rt>ひか</rt></ruby>えて<ruby>安静<rt>あんせい</rt></ruby>に<ruby>過<rt>す</rt></ruby>ごすつもりだ。",
-    "ex_en": "Until my injured leg is completely healed, I plan to refrain from strenuous exercise and rest quietly."
+    "ex_ja": "けがをした<ruby>足<rt>あし</rt></ruby>が<ruby>完全<rt>かんぜん</rt></ruby>に<ruby>治<rt>なお</rt></ruby>るまでは、<ruby>無理<rt>むり</rt></ruby>な<ruby>運動<rt>うんどう</rt></ruby>をしないで<ruby>家<rt>いえ</rt></ruby>で<ruby>休<rt>やす</rt></ruby>むつもりだ。",
+    "ex_en": "Until my injured leg is completely healed, I plan to rest at home without doing strenuous exercise."
   },
   {
     "id": "n3_v_0236_1",
@@ -3817,7 +3817,7 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "かんとく",
     "ruby": "<ruby>監督<rt>かんとく</rt></ruby>",
     "meaning": "supervision; control; superintendence",
-    "ex_ja": "<ruby>映画<rt>えいが</rt></ruby>の<ruby>撮影<rt>さつえい</rt></ruby><ruby>現場<rt>げんば</rt></ruby>では、<ruby>有名<rt>ゆうめい</rt></ruby>な<ruby>監督<rt>かんとく</rt></ruby>が<ruby>俳優<rt>はいゆう</rt></ruby>たちに<ruby>熱心<rt>ねっしん</rt></ruby>に<ruby>演技<rt>えんぎ</rt></ruby>の<ruby>指導<rt>しどう</rt></ruby>を<ruby>行<rt>い</rt></ruby>っていた。",
+    "ex_ja": "<ruby>映画<rt>えいが</rt></ruby>の<ruby>撮影<rt>さつえい</rt></ruby><ruby>現場<rt>げんば</rt></ruby>では、<ruby>有名<rt>ゆうめい</rt></ruby>な<ruby>監督<rt>かんとく</rt></ruby>が<ruby>俳優<rt>はいゆう</rt></ruby>たちに<ruby>熱心<rt>ねっしん</rt></ruby>に<ruby>演技<rt>えんぎ</rt></ruby>の<ruby>指導<rt>しどう</rt></ruby>を<ruby>行<rt>おこな</rt></ruby>っていた。",
     "ex_en": "At the movie filming site, a famous director was enthusiastically giving acting guidance to the actors."
   },
   {
@@ -3849,8 +3849,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "かんりょう",
     "ruby": "<ruby>完了<rt>かんりょう</rt></ruby>",
     "meaning": "completion; conclusion",
-    "ex_ja": "インターネットでの<ruby>申<rt>もう</rt></ruby>し<ruby>込<rt>こ</rt></ruby>み<ruby>手続<rt>てつづ</rt></ruby>きが<ruby>無事<rt>ぶじ</rt></ruby>に<ruby>完了<rt>かんりょう</rt></ruby>し、<ruby>確認<rt>かくにん</rt></ruby>のメールが<ruby>届<rt>とど</rt></ruby>いた。",
-    "ex_en": "The online application procedure was safely completed, and a confirmation email arrived."
+    "ex_ja": "インターネットでの<ruby>予約<rt>よやく</rt></ruby>が<ruby>無事<rt>ぶじ</rt></ruby>に<ruby>完了<rt>かんりょう</rt></ruby>し、<ruby>確認<rt>かくにん</rt></ruby>のメールが<ruby>届<rt>とど</rt></ruby>いた。",
+    "ex_en": "My online reservation was safely completed, and a confirmation email arrived."
   },
   {
     "id": "n3_v_0239_1",
@@ -3945,8 +3945,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "がく",
     "ruby": "<ruby>学<rt>がく</rt></ruby>",
     "meaning": "learning; scholarship; erudition; knowledge",
-    "ex_ja": "いくつになっても<ruby>新<rt>あたら</rt></ruby>しいことを<ruby>知<rt>し</rt></ruby>ろうとする<ruby>学<rt>がく</rt></ruby>への<ruby>情熱<rt>じょうねつ</rt></ruby>を、<ruby>忘<rt>わす</rt></ruby>れずに<ruby>持<rt>も</rt></ruby>ち<ruby>続<rt>つづ</rt></ruby>けたい。",
-    "ex_en": "No matter how old I get, I want to keep holding on to a passion for learning and seeking to know new things."
+    "ex_ja": "あの<ruby>先生<rt>せんせい</rt></ruby>は<ruby>学<rt>がく</rt></ruby>があり、どんな<ruby>質問<rt>しつもん</rt></ruby>にも<ruby>分<rt>わ</rt></ruby>かりやすく<ruby>答<rt>こた</rt></ruby>えてくれる。",
+    "ex_en": "That teacher is very learned and answers any question in an easy-to-understand way."
   },
   {
     "id": "n3_v_0245_1",
@@ -4057,8 +4057,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "きおく",
     "ruby": "<ruby>記憶<rt>きおく</rt></ruby>",
     "meaning": "memory; recollection; remembrance",
-    "ex_ja": "<ruby>幼<rt>おさな</rt></ruby>い<ruby>頃<rt>ころ</rt></ruby>に<ruby>家族<rt>かぞく</rt></ruby>で<ruby>海<rt>うみ</rt></ruby>へ<ruby>遊<rt>あそ</rt></ruby>びに<ruby>行<rt>い</rt></ruby>った<ruby>楽<rt>たの</rt></ruby>しい<ruby>記憶<rt>きおく</rt></ruby>が、<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>見<rt>み</rt></ruby>るたびに<ruby>鮮<rt>あざ</rt></ruby>やかに<ruby>蘇<rt>よみがえ</rt></ruby>る。",
-    "ex_en": "Fond memories of going to the beach with my family when I was young vividly come back whenever I look at photos."
+    "ex_ja": "<ruby>小<rt>ちい</rt></ruby>さいころに<ruby>家族<rt>かぞく</rt></ruby>で<ruby>海<rt>うみ</rt></ruby>へ<ruby>行<rt>い</rt></ruby>った<ruby>楽<rt>たの</rt></ruby>しい<ruby>記憶<rt>きおく</rt></ruby>は、<ruby>今<rt>いま</rt></ruby>でもはっきり<ruby>覚<rt>おぼ</rt></ruby>えている。",
+    "ex_en": "I still clearly remember the happy memory of going to the beach with my family when I was little."
   },
   {
     "id": "n3_v_0252_1",
@@ -4121,8 +4121,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "きかん",
     "ruby": "<ruby>機関<rt>きかん</rt></ruby>",
     "meaning": "organ; mechanism; facility; engine",
-    "ex_ja": "<ruby>大雪<rt>おおゆき</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>ったため、<ruby>電車<rt>でんしゃ</rt></ruby>やバスなどの<ruby>公共<rt>こうきょう</rt></ruby><ruby>交通<rt>こうつう</rt></ruby><ruby>機関<rt>きかん</rt></ruby>に<ruby>遅<rt>おく</rt></ruby>れが<ruby>出<rt>で</rt></ruby>ているそうだ。",
-    "ex_en": "Because heavy snow fell, public transportation facilities such as trains and buses are reportedly experiencing delays."
+    "ex_ja": "<ruby>大雪<rt>おおゆき</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>ったため、<ruby>電車<rt>でんしゃ</rt></ruby>やバスなどの<ruby>交通<rt>こうつう</rt></ruby><ruby>機関<rt>きかん</rt></ruby>が<ruby>止<rt>と</rt></ruby>まっているそうだ。",
+    "ex_en": "Because heavy snow fell, transportation systems such as trains and buses are reportedly stopped."
   },
   {
     "id": "n3_v_0256_1",
@@ -4201,8 +4201,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "きしゃ",
     "ruby": "<ruby>記者<rt>きしゃ</rt></ruby>",
     "meaning": "reporter",
-    "ex_ja": "<ruby>新聞<rt>しんぶん</rt></ruby><ruby>社<rt>しゃ</rt></ruby>の<ruby>記者<rt>きしゃ</rt></ruby>が<ruby>地元<rt>じもと</rt></ruby>の<ruby>古<rt>ふる</rt></ruby>いお<ruby>祭<rt>まつ</rt></ruby>りを<ruby>取材<rt>しゅざい</rt></ruby>して、<ruby>翌朝<rt>よくあさ</rt></ruby>の<ruby>紙面<rt>しめん</rt></ruby>に<ruby>大<rt>おお</rt></ruby>きな<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>載<rt>の</rt></ruby>せた。",
-    "ex_en": "A newspaper reporter covered the old local festival and ran a large photo in the next morning's paper."
+    "ex_ja": "<ruby>新聞<rt>しんぶん</rt></ruby>の<ruby>記者<rt>きしゃ</rt></ruby>が<ruby>町<rt>まち</rt></ruby>の<ruby>古<rt>ふる</rt></ruby>いお<ruby>祭<rt>まつ</rt></ruby>りを<ruby>見<rt>み</rt></ruby>に<ruby>来<rt>き</rt></ruby>て、<ruby>大<rt>おお</rt></ruby>きな<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>撮<rt>と</rt></ruby>った。",
+    "ex_en": "A newspaper reporter came to see the town's old festival and took large photos."
   },
   {
     "id": "n3_v_0261_1",
@@ -4313,8 +4313,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "きにゅう",
     "ruby": "<ruby>記入<rt>きにゅう</rt></ruby>",
     "meaning": "entry; filling in of forms",
-    "ex_ja": "<ruby>受付<rt>うけつけ</rt></ruby>で<ruby>渡<rt>わた</rt></ruby>された<ruby>申込<rt>もうしこみ</rt></ruby><ruby>用紙<rt>ようし</rt></ruby>に、<ruby>名前<rt>なまえ</rt></ruby>と<ruby>住所<rt>じゅうしょ</rt></ruby>を<ruby>黒<rt>くろ</rt></ruby>のボールペンで<ruby>丁寧<rt>ていねい</rt></ruby>に<ruby>記入<rt>きにゅう</rt></ruby>した。",
-    "ex_en": "On the application form handed to me at reception, I carefully filled in my name and address with a black ballpoint pen."
+    "ex_ja": "<ruby>受付<rt>うけつけ</rt></ruby>で<ruby>渡<rt>わた</rt></ruby>された<ruby>紙<rt>かみ</rt></ruby>に、<ruby>名前<rt>なまえ</rt></ruby>と<ruby>住所<rt>じゅうしょ</rt></ruby>を<ruby>黒<rt>くろ</rt></ruby>のボールペンで<ruby>丁寧<rt>ていねい</rt></ruby>に<ruby>記入<rt>きにゅう</rt></ruby>した。",
+    "ex_en": "On the paper handed to me at the reception desk, I carefully filled in my name and address with a black ballpoint pen."
   },
   {
     "id": "n3_v_0268_1",
@@ -4425,8 +4425,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "きみ",
     "ruby": "<ruby>気味<rt>きみ</rt></ruby>",
     "meaning": "-like; -looking; -looked",
-    "ex_ja": "<ruby>昨日<rt>きのう</rt></ruby>から<ruby>少<rt>すこ</rt></ruby>し<ruby>風邪<rt>かぜ</rt></ruby><ruby>気味<rt>きみ</rt></ruby>で<ruby>喉<rt>のど</rt></ruby>が<ruby>痛<rt>いた</rt></ruby>むので、<ruby>温<rt>あたた</rt></ruby>かい<ruby>生姜<rt>しょうが</rt></ruby><ruby>湯<rt>ゆ</rt></ruby>を<ruby>飲<rt>の</rt></ruby>んで<ruby>早<rt>はや</rt></ruby>めに<ruby>休<rt>やす</rt></ruby>むことにした。",
-    "ex_en": "Because I have had a slight touch of a cold since yesterday and my throat hurts, I decided to drink warm ginger tea and rest early."
+    "ex_ja": "<ruby>昨日<rt>きのう</rt></ruby>から<ruby>少<rt>すこ</rt></ruby>し<ruby>風邪<rt>かぜ</rt></ruby><ruby>気味<rt>ぎみ</rt></ruby>なので、<ruby>温<rt>あたた</rt></ruby>かいお<ruby>茶<rt>ちゃ</rt></ruby>を<ruby>飲<rt>の</rt></ruby>んで<ruby>早<rt>はや</rt></ruby>めに<ruby>寝<rt>ね</rt></ruby>ることにした。",
+    "ex_en": "Because I have had a slight touch of a cold since yesterday, I decided to drink warm tea and go to bed early."
   },
   {
     "id": "n3_v_0275_1",
@@ -4489,7 +4489,7 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "きゅう",
     "ruby": "<ruby>球<rt>きゅう</rt></ruby>",
     "meaning": "globe; sphere; ball",
-    "ex_ja": "ピッチャーが<ruby>投<rt>な</rt></ruby>げた<ruby>速<rt>はや</rt></ruby>い<ruby>球<rt>きゅう</rt></ruby>を、バッターが<ruby>力<rt>ちから</rt></ruby>いっぱい<ruby>振<rt>ふ</rt></ruby>り<ruby>抜<rt>ぬ</rt></ruby>いて<ruby>外野<rt>がいや</rt></ruby>へ<ruby>飛<rt>と</rt></ruby>ばした。",
+    "ex_ja": "ピッチャーが<ruby>投<rt>な</rt></ruby>げた<ruby>速<rt>はや</rt></ruby>い<ruby>球<rt>たま</rt></ruby>を、バッターが<ruby>力<rt>ちから</rt></ruby>いっぱい<ruby>振<rt>ふ</rt></ruby>り<ruby>抜<rt>ぬ</rt></ruby>いて<ruby>外野<rt>がいや</rt></ruby>へ<ruby>飛<rt>と</rt></ruby>ばした。",
     "ex_en": "The batter swung with all his might at the fast ball thrown by the pitcher and sent it flying into the outfield."
   },
   {
@@ -4809,7 +4809,7 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "きょうりょく",
     "ruby": "<ruby>強力<rt>きょうりょく</rt></ruby>",
     "meaning": "herculean strength; mountain carrier-guide",
-    "ex_ja": "<ruby>台風<rt>たいふう</rt></ruby>の<ruby>強<rt>つよ</rt></ruby>い<ruby>風<rt>かぜ</rt></ruby>にも<ruby>耐<rt>た</rt></ruby>えられるように、より<ruby>強力<rt>きょうりょく</rt></ruby>な<ruby>接着<rt>せっちゃく</rt></ruby><ruby>剤<rt>ざい</rt></ruby>を<ruby>使<rt>つか</rt></ruby>って<ruby>屋根<rt>やね</rt></ruby>の<ruby>修理<rt>しゅうり</rt></ruby>を<ruby>行<rt>い</rt></ruby>った。",
+    "ex_ja": "<ruby>台風<rt>たいふう</rt></ruby>の<ruby>強<rt>つよ</rt></ruby>い<ruby>風<rt>かぜ</rt></ruby>にも<ruby>耐<rt>た</rt></ruby>えられるように、より<ruby>強力<rt>きょうりょく</rt></ruby>な<ruby>接着<rt>せっちゃく</rt></ruby><ruby>剤<rt>ざい</rt></ruby>を<ruby>使<rt>つか</rt></ruby>って<ruby>屋根<rt>やね</rt></ruby>の<ruby>修理<rt>しゅうり</rt></ruby>を<ruby>行<rt>おこな</rt></ruby>った。",
     "ex_en": "So that it could withstand the strong winds of a typhoon, we repaired the roof using a more powerful adhesive."
   },
   {
@@ -4857,8 +4857,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "きょだい",
     "ruby": "<ruby>巨大<rt>きょだい</rt></ruby>",
     "meaning": "huge; gigantic; enormous",
-    "ex_ja": "<ruby>水族館<rt>すいぞくかん</rt></ruby>の<ruby>巨大<rt>きょだい</rt></ruby>な<ruby>水槽<rt>すいそう</rt></ruby>の<ruby>中<rt>なか</rt></ruby>を、ジンベエザメがゆったりと<ruby>泳<rt>およ</rt></ruby>ぐ<ruby>姿<rt>すがた</rt></ruby>に<ruby>圧倒<rt>あっとう</rt></ruby>された。",
-    "ex_en": "I was overwhelmed by the sight of a whale shark swimming leisurely inside the aquarium's huge tank."
+    "ex_ja": "<ruby>公園<rt>こうえん</rt></ruby>の<ruby>真<rt>ま</rt></ruby>ん<ruby>中<rt>なか</rt></ruby>にある<ruby>巨大<rt>きょだい</rt></ruby>な<ruby>木<rt>き</rt></ruby>の<ruby>下<rt>した</rt></ruby>で、<ruby>家族<rt>かぞく</rt></ruby>とお<ruby>弁当<rt>べんとう</rt></ruby>を<ruby>食<rt>た</rt></ruby>べた。",
+    "ex_en": "I ate a boxed lunch with my family under the huge tree in the middle of the park."
   },
   {
     "id": "n3_v_0302_1",
@@ -4873,8 +4873,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "きよう",
     "ruby": "<ruby>器用<rt>きよう</rt></ruby>",
     "meaning": "skillful; handy",
-    "ex_ja": "<ruby>祖母<rt>そぼ</rt></ruby>は<ruby>手先<rt>てさき</rt></ruby>がとても<ruby>器用<rt>きよう</rt></ruby>で、<ruby>余<rt>あま</rt></ruby>った<ruby>布<rt>ぬの</rt></ruby>を<ruby>使<rt>つか</rt></ruby>って<ruby>可愛<rt>かわい</rt></ruby>らしい<ruby>人形<rt>にんぎょう</rt></ruby>や<ruby>小物<rt>こもの</rt></ruby>をすぐに<ruby>作<rt>つく</rt></ruby>ってしまう。",
-    "ex_en": "My grandmother is very skillful with her hands and quickly makes cute dolls and small accessories using leftover cloth."
+    "ex_ja": "<ruby>祖母<rt>そぼ</rt></ruby>は<ruby>手<rt>て</rt></ruby>がとても<ruby>器用<rt>きよう</rt></ruby>で、<ruby>布<rt>ぬの</rt></ruby>を<ruby>使<rt>つか</rt></ruby>ってきれいな<ruby>人形<rt>にんぎょう</rt></ruby>をすぐに<ruby>作<rt>つく</rt></ruby>ってしまう。",
+    "ex_en": "My grandmother is very skillful with her hands and quickly makes pretty dolls using cloth."
   },
   {
     "id": "n3_v_0303_1",
@@ -4969,8 +4969,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "きんこ",
     "ruby": "<ruby>金庫<rt>きんこ</rt></ruby>",
     "meaning": "safe; vault; treasury; provider of funds",
-    "ex_ja": "<ruby>会社<rt>かいしゃ</rt></ruby>の<ruby>大切<rt>たいせつ</rt></ruby>な<ruby>書類<rt>しょるい</rt></ruby>や<ruby>印鑑<rt>いんかん</rt></ruby>は、<ruby>鍵<rt>かぎ</rt></ruby>のかかる<ruby>頑丈<rt>がんじょう</rt></ruby>な<ruby>金庫<rt>きんこ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>に<ruby>厳重<rt>げんじゅう</rt></ruby>に<ruby>保管<rt>ほかん</rt></ruby>されている。",
-    "ex_en": "The company's important documents and seals are strictly kept inside a sturdy locked safe."
+    "ex_ja": "<ruby>会社<rt>かいしゃ</rt></ruby>の<ruby>大切<rt>たいせつ</rt></ruby>な<ruby>書類<rt>しょるい</rt></ruby>やお<ruby>金<rt>かね</rt></ruby>は、<ruby>鍵<rt>かぎ</rt></ruby>のかかる<ruby>金庫<rt>きんこ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>にしまってある。",
+    "ex_en": "The company's important documents and money are kept inside a locked safe."
   },
   {
     "id": "n3_v_0309_1",
@@ -5017,8 +5017,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "きんぞく",
     "ruby": "<ruby>金属<rt>きんぞく</rt></ruby>",
     "meaning": "metal",
-    "ex_ja": "この<ruby>橋<rt>はし</rt></ruby>は<ruby>錆<rt>さ</rt></ruby>びにくい<ruby>特殊<rt>とくしゅ</rt></ruby>な<ruby>金属<rt>きんぞく</rt></ruby>で<ruby>作<rt>つく</rt></ruby>られているため、<ruby>何<rt>なん</rt></ruby><ruby>十年<rt>じゅうねん</rt></ruby><ruby>経<rt>た</rt></ruby>っても<ruby>頑丈<rt>がんじょう</rt></ruby>なままだ。",
-    "ex_en": "Because this bridge is made of a special rust-resistant metal, it remains sturdy even after decades."
+    "ex_ja": "この<ruby>橋<rt>はし</rt></ruby>は<ruby>強<rt>つよ</rt></ruby>い<ruby>金属<rt>きんぞく</rt></ruby>で<ruby>作<rt>つく</rt></ruby>られているため、<ruby>何十年<rt>なんじゅうねん</rt></ruby><ruby>経<rt>た</rt></ruby>っても<ruby>安全<rt>あんぜん</rt></ruby>に<ruby>使<rt>つか</rt></ruby>える。",
+    "ex_en": "Because this bridge is made of strong metal, it can be used safely even after decades."
   },
   {
     "id": "n3_v_0312_1",
@@ -5033,8 +5033,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "きんだい",
     "ruby": "<ruby>近代<rt>きんだい</rt></ruby>",
     "meaning": "present day",
-    "ex_ja": "<ruby>大学<rt>だいがく</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>で<ruby>日本<rt>にほん</rt></ruby>の<ruby>近代<rt>きんだい</rt></ruby>の<ruby>文学<rt>ぶんがく</rt></ruby><ruby>作品<rt>さくひん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>み、<ruby>当時<rt>とうじ</rt></ruby>の<ruby>人々<rt>ひとびと</rt></ruby>の<ruby>暮<rt>く</rt></ruby>らしについて<ruby>考<rt>かんが</rt></ruby>えを<ruby>深<rt>ふか</rt></ruby>めた。",
-    "ex_en": "In my university class, I read modern Japanese literary works and deepened my thoughts on how people lived at that time."
+    "ex_ja": "<ruby>大学<rt>だいがく</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>で<ruby>日本<rt>にほん</rt></ruby>の<ruby>近代<rt>きんだい</rt></ruby>の<ruby>歴史<rt>れきし</rt></ruby>を<ruby>学<rt>まな</rt></ruby>び、<ruby>当時<rt>とうじ</rt></ruby>の<ruby>人々<rt>ひとびと</rt></ruby>の<ruby>生活<rt>せいかつ</rt></ruby>について<ruby>知<rt>し</rt></ruby>った。",
+    "ex_en": "In my university class, I studied modern Japanese history and learned about people's lives at that time."
   },
   {
     "id": "n3_v_0313_1",
@@ -5113,8 +5113,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "てごろ",
     "ruby": "<ruby>手頃<rt>てごろ</rt></ruby>",
     "meaning": "moderate; handy; reasonable (price or size)",
-    "ex_ja": "<ruby>駅前<rt>えきまえ</rt></ruby>のパン<ruby>屋<rt>や</rt></ruby>さんは<ruby>値段<rt>ねだん</rt></ruby>が<ruby>手頃<rt>てごろ</rt></ruby>で<ruby>味<rt>あじ</rt></ruby>も<ruby>美味<rt>おい</rt></ruby>しいので、<ruby>毎朝<rt>まいあさ</rt></ruby><ruby>多<rt>おお</rt></ruby>くの<ruby>人<rt>ひと</rt></ruby>で<ruby>賑<rt>にぎ</rt></ruby>わっている。",
-    "ex_en": "Because the bakery in front of the station has reasonable prices and delicious taste, it is bustling with many people every morning."
+    "ex_ja": "<ruby>駅前<rt>えきまえ</rt></ruby>のパン<ruby>屋<rt>や</rt></ruby>さんは<ruby>値段<rt>ねだん</rt></ruby>が<ruby>手頃<rt>てごろ</rt></ruby>でおいしいので、<ruby>毎朝<rt>まいあさ</rt></ruby>たくさんの<ruby>客<rt>きゃく</rt></ruby>が<ruby>来<rt>く</rt></ruby>る。",
+    "ex_en": "Because the bakery in front of the station has reasonable prices and delicious bread, many customers come every morning."
   },
   {
     "id": "n3_v_0318_1",
@@ -5129,8 +5129,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "ぎかい",
     "ruby": "<ruby>議会<rt>ぎかい</rt></ruby>",
     "meaning": "Diet; congress; parliament",
-    "ex_ja": "<ruby>市<rt>し</rt></ruby>の<ruby>新<rt>あたら</rt></ruby>しい<ruby>図書館<rt>としょかん</rt></ruby>を<ruby>建設<rt>けんせつ</rt></ruby>する<ruby>予算<rt>よさん</rt></ruby><ruby>案<rt>あん</rt></ruby>について、<ruby>来週<rt>らいしゅう</rt></ruby>の<ruby>議会<rt>ぎかい</rt></ruby>で<ruby>話<rt>はな</rt></ruby>し<ruby>合<rt>あ</rt></ruby>いが<ruby>行<rt>おこな</rt></ruby>われる。",
-    "ex_en": "Regarding the budget bill to build a new city library, discussions will be held at next week's municipal assembly."
+    "ex_ja": "<ruby>市<rt>し</rt></ruby>に<ruby>新<rt>あたら</rt></ruby>しい<ruby>図書館<rt>としょかん</rt></ruby>を<ruby>建<rt>た</rt></ruby>てるかどうか、<ruby>来週<rt>らいしゅう</rt></ruby>の<ruby>議会<rt>ぎかい</rt></ruby>で<ruby>決<rt>き</rt></ruby>まるそうだ。",
+    "ex_en": "It is said that next week's city assembly will decide whether to build a new library in the city."
   },
   {
     "id": "n3_v_0319_1",
@@ -5145,8 +5145,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "ぎし",
     "ruby": "<ruby>技師<rt>ぎし</rt></ruby>",
     "meaning": "engineer; technician",
-    "ex_ja": "<ruby>長年<rt>ながねん</rt></ruby>トンネルの<ruby>建設<rt>けんせつ</rt></ruby>に<ruby>携<rt>たずさ</rt></ruby>わってきたベテランの<ruby>技師<rt>ぎし</rt></ruby>が、<ruby>安全<rt>あんぜん</rt></ruby><ruby>確認<rt>かくにん</rt></ruby>の<ruby>検査<rt>けんさ</rt></ruby>を<ruby>担当<rt>たんとう</rt></ruby>した。",
-    "ex_en": "A veteran engineer who has been involved in tunnel construction for many years was in charge of the safety inspection."
+    "ex_ja": "<ruby>経験<rt>けいけん</rt></ruby>の<ruby>長<rt>なが</rt></ruby>い<ruby>技師<rt>ぎし</rt></ruby>が、<ruby>新<rt>あたら</rt></ruby>しい<ruby>機械<rt>きかい</rt></ruby>の<ruby>安全<rt>あんぜん</rt></ruby>を<ruby>丁寧<rt>ていねい</rt></ruby>に<ruby>調<rt>しら</rt></ruby>べた。",
+    "ex_en": "An engineer with long experience carefully checked the safety of the new machine."
   },
   {
     "id": "n3_v_0320_1",
@@ -5161,8 +5161,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "ぎちょう",
     "ruby": "<ruby>議長<rt>ぎちょう</rt></ruby>",
     "meaning": "chairman",
-    "ex_ja": "<ruby>会議<rt>かいぎ</rt></ruby>がスムーズに<ruby>進<rt>すす</rt></ruby>むように、<ruby>議長<rt>ぎちょう</rt></ruby>が<ruby>参加<rt>さんか</rt></ruby><ruby>者<rt>しゃ</rt></ruby><ruby>一人<rt>ひとり</rt></ruby>ひとりに<ruby>順番<rt>じゅんばん</rt></ruby>に<ruby>発言<rt>はつげん</rt></ruby>を<ruby>促<rt>うなが</rt></ruby>した。",
-    "ex_en": "So that the meeting would proceed smoothly, the chairperson prompted each participant to speak in turn."
+    "ex_ja": "<ruby>会議<rt>かいぎ</rt></ruby>がうまく<ruby>進<rt>すす</rt></ruby>むように、<ruby>議長<rt>ぎちょう</rt></ruby>が<ruby>順番<rt>じゅんばん</rt></ruby>にみんなの<ruby>意見<rt>いけん</rt></ruby>を<ruby>聞<rt>き</rt></ruby>いた。",
+    "ex_en": "So that the meeting would go smoothly, the chairperson listened to everyone's opinions in turn."
   },
   {
     "id": "n3_v_0321_1",
@@ -5257,8 +5257,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "ぎん",
     "ruby": "<ruby>銀<rt>ぎん</rt></ruby>",
     "meaning": "(1) silver; silver coin; silver paint",
-    "ex_ja": "<ruby>丁寧<rt>ていねい</rt></ruby>に<ruby>磨<rt>みが</rt></ruby>かれた<ruby>銀<rt>ぎん</rt></ruby>のスプーンが、テーブルの<ruby>上<rt>うえ</rt></ruby>の<ruby>照明<rt>しょうめい</rt></ruby>を<ruby>反射<rt>はんしゃ</rt></ruby>して<ruby>美<rt>うつく</rt></ruby>しく<ruby>光<rt>ひか</rt></ruby>っていた。",
-    "ex_en": "The carefully polished silver spoon reflected the lighting above the table and shone beautifully."
+    "ex_ja": "きれいに<ruby>磨<rt>みが</rt></ruby>いた<ruby>銀<rt>ぎん</rt></ruby>のスプーンが、<ruby>明<rt>あか</rt></ruby>るい<ruby>光<rt>ひかり</rt></ruby>を<ruby>受<rt>う</rt></ruby>けてきらきら<ruby>光<rt>ひか</rt></ruby>っていた。",
+    "ex_en": "The cleanly polished silver spoon was shining brightly in the bright light."
   },
   {
     "id": "n3_v_0327_1",
@@ -5433,8 +5433,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "くれ",
     "ruby": "<ruby>暮<rt>く</rt></ruby>れ",
     "meaning": "year end; sunset; nightfall; end",
-    "ex_ja": "<ruby>十二月<rt>じゅうにがつ</rt></ruby>の<ruby>暮<rt>く</rt></ruby>れが<ruby>近<rt>ちか</rt></ruby>づいてくると、<ruby>商店<rt>しょうてん</rt></ruby><ruby>街<rt>がい</rt></ruby>はお<ruby>正月<rt>しょうがつ</rt></ruby>の<ruby>準備<rt>じゅんび</rt></ruby>をする<ruby>買<rt>か</rt></ruby>い<ruby>物<rt>もの</rt></ruby><ruby>客<rt>きゃく</rt></ruby>で<ruby>賑<rt>にぎ</rt></ruby>わう。",
-    "ex_en": "As the end of December approaches, the shopping street bustles with shoppers preparing for New Year's."
+    "ex_ja": "<ruby>十二月<rt>じゅうにがつ</rt></ruby>の<ruby>暮<rt>く</rt></ruby>れが<ruby>近<rt>ちか</rt></ruby>づくと、<ruby>町<rt>まち</rt></ruby>はお<ruby>正月<rt>しょうがつ</rt></ruby>の<ruby>買<rt>か</rt></ruby>い<ruby>物<rt>もの</rt></ruby>をする<ruby>人<rt>ひと</rt></ruby>でにぎやかになる。",
+    "ex_en": "As the end of December approaches, the town becomes lively with people shopping for New Year's."
   },
   {
     "id": "n3_v_0338_1",
@@ -5529,8 +5529,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "めじるし",
     "ruby": "<ruby>目印<rt>めじるし</rt></ruby>",
     "meaning": "landmark; sign; mark",
-    "ex_ja": "<ruby>広<rt>ひろ</rt></ruby>い<ruby>駐車<rt>ちゅうしゃ</rt></ruby><ruby>場<rt>じょう</rt></ruby>で<ruby>自分<rt>じぶん</rt></ruby>の<ruby>車<rt>くるま</rt></ruby>を<ruby>見失<rt>みうしな</rt></ruby>わないように、<ruby>柱<rt>はしら</rt></ruby>の<ruby>番号<rt>ばんごう</rt></ruby>を<ruby>目印<rt>めじるし</rt></ruby>として<ruby>覚<rt>おぼ</rt></ruby>えておいた。",
-    "ex_en": "So as not to lose sight of my car in the wide parking lot, I remembered the pillar number as a landmark."
+    "ex_ja": "<ruby>広<rt>ひろ</rt></ruby>い<ruby>駐車場<rt>ちゅうしゃじょう</rt></ruby>で<ruby>自分<rt>じぶん</rt></ruby>の<ruby>車<rt>くるま</rt></ruby>がすぐ<ruby>分<rt>わ</rt></ruby>かるように、<ruby>近<rt>ちか</rt></ruby>くの<ruby>番号<rt>ばんごう</rt></ruby>を<ruby>目印<rt>めじるし</rt></ruby>にして<ruby>覚<rt>おぼ</rt></ruby>えた。",
+    "ex_en": "So I could easily find my car in the wide parking lot, I remembered the nearby number as a landmark."
   },
   {
     "id": "n3_v_0344_1",
@@ -5577,8 +5577,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "けいい",
     "ruby": "<ruby>敬意<rt>けいい</rt></ruby>",
     "meaning": "respect; honour",
-    "ex_ja": "<ruby>長年<rt>ながねん</rt></ruby><ruby>地域<rt>ちいき</rt></ruby>のために<ruby>尽<rt>つ</rt></ruby>くしてこられた<ruby>先生<rt>せんせい</rt></ruby>に、<ruby>深<rt>ふか</rt></ruby>い<ruby>敬意<rt>けいい</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>して<ruby>感謝<rt>かんしゃ</rt></ruby><ruby>状<rt>じょう</rt></ruby>が<ruby>贈<rt>おく</rt></ruby>られた。",
-    "ex_en": "Showing deep respect to the teacher who devoted himself to the community for many years, a letter of appreciation was presented."
+    "ex_ja": "<ruby>長<rt>なが</rt></ruby>い<ruby>間<rt>あいだ</rt></ruby>この<ruby>町<rt>まち</rt></ruby>のために<ruby>働<rt>はたら</rt></ruby>いてくれた<ruby>先生<rt>せんせい</rt></ruby>に、<ruby>深<rt>ふか</rt></ruby>い<ruby>敬意<rt>けいい</rt></ruby>を<ruby>持<rt>も</rt></ruby>っている。",
+    "ex_en": "I have deep respect for the teacher who worked for this town for a long time."
   },
   {
     "id": "n3_v_0347_1",
@@ -5657,8 +5657,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "けいこう",
     "ruby": "<ruby>傾向<rt>けいこう</rt></ruby>",
     "meaning": "tendency; trend; inclination",
-    "ex_ja": "<ruby>最近<rt>さいきん</rt></ruby>は<ruby>健康<rt>けんこう</rt></ruby><ruby>志向<rt>しこう</rt></ruby>が<ruby>高<rt>たか</rt></ruby>まり、<ruby>塩分<rt>えんぶん</rt></ruby>や<ruby>糖分<rt>とうぶん</rt></ruby>を<ruby>控<rt>ひか</rt></ruby>えた<ruby>食品<rt>しょくひん</rt></ruby>を<ruby>選<rt>えら</rt></ruby>ぶ<ruby>人<rt>ひと</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>える<ruby>傾向<rt>けいこう</rt></ruby>にある。",
-    "ex_en": "Recently health consciousness has risen, and there is a tendency for more people to choose foods low in salt and sugar."
+    "ex_ja": "<ruby>最近<rt>さいきん</rt></ruby>は<ruby>健康<rt>けんこう</rt></ruby>に<ruby>気<rt>き</rt></ruby>をつけて、<ruby>野菜<rt>やさい</rt></ruby>をたくさん<ruby>食<rt>た</rt></ruby>べる<ruby>人<rt>ひと</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>える<ruby>傾向<rt>けいこう</rt></ruby>にある。",
+    "ex_en": "Recently, there is a tendency for more people to take care of their health and eat lots of vegetables."
   },
   {
     "id": "n3_v_0352_1",
@@ -5673,8 +5673,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "けいこく",
     "ruby": "<ruby>警告<rt>けいこく</rt></ruby>",
     "meaning": "warning; advice",
-    "ex_ja": "<ruby>台風<rt>たいふう</rt></ruby>が<ruby>近<rt>ちか</rt></ruby>づいているため、<ruby>気象庁<rt>きしょうちょう</rt></ruby>から<ruby>早<rt>はや</rt></ruby>めの<ruby>避難<rt>ひなん</rt></ruby>を<ruby>促<rt>うなが</rt></ruby>す<ruby>強<rt>つよ</rt></ruby>い<ruby>警告<rt>けいこく</rt></ruby>が<ruby>出<rt>だ</rt></ruby>された。",
-    "ex_en": "Because a typhoon is approaching, a strong warning urging early evacuation was issued by the Meteorological Agency."
+    "ex_ja": "<ruby>強<rt>つよ</rt></ruby>い<ruby>台風<rt>たいふう</rt></ruby>が<ruby>近<rt>ちか</rt></ruby>づいているので、<ruby>外<rt>そと</rt></ruby>に<ruby>出<rt>で</rt></ruby>ないようにという<ruby>警告<rt>けいこく</rt></ruby>が<ruby>出<rt>で</rt></ruby>た。",
+    "ex_en": "Because a strong typhoon is approaching, a warning was issued telling people not to go outside."
   },
   {
     "id": "n3_v_0353_1",
@@ -5705,8 +5705,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "けいじ",
     "ruby": "<ruby>刑事<rt>けいじ</rt></ruby>",
     "meaning": "criminal case; (police) detective",
-    "ex_ja": "テレビで<ruby>人気<rt>にんき</rt></ruby>の<ruby>推理<rt>すいり</rt></ruby>ドラマでは、ベテランの<ruby>刑事<rt>けいじ</rt></ruby>が<ruby>鋭<rt>するど</rt></ruby>い<ruby>観察<rt>かんさつ</rt></ruby><ruby>力<rt>りょく</rt></ruby>で<ruby>謎<rt>なぞ</rt></ruby>を<ruby>解<rt>と</rt></ruby>き<ruby>明<rt>あ</rt></ruby>かしていく。",
-    "ex_en": "In the popular mystery drama on TV, a veteran detective unravels mysteries with his sharp powers of observation."
+    "ex_ja": "テレビで<ruby>人気<rt>にんき</rt></ruby>のドラマでは、<ruby>頭<rt>あたま</rt></ruby>のいい<ruby>刑事<rt>けいじ</rt></ruby>が<ruby>難<rt>むずか</rt></ruby>しい<ruby>事件<rt>じけん</rt></ruby>を<ruby>解決<rt>かいけつ</rt></ruby>していく。",
+    "ex_en": "In the popular TV drama, a clever detective solves difficult cases."
   },
   {
     "id": "n3_v_0355_1",
@@ -5753,8 +5753,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "けいゆ",
     "ruby": "<ruby>経由<rt>けいゆ</rt></ruby>",
     "meaning": "go by the way; via",
-    "ex_ja": "このバスは<ruby>市役所<rt>しやくしょ</rt></ruby>を<ruby>経由<rt>けいゆ</rt></ruby>してから、<ruby>終点<rt>しゅうてん</rt></ruby>の<ruby>総合<rt>そうごう</rt></ruby><ruby>病院<rt>びょういん</rt></ruby>へ<ruby>向<rt>む</rt></ruby>かうルートを<ruby>走<rt>はし</rt></ruby>っている。",
-    "ex_en": "This bus runs on a route that goes via City Hall before heading to the general hospital at the terminal."
+    "ex_ja": "このバスは<ruby>市役所<rt>しやくしょ</rt></ruby>を<ruby>経由<rt>けいゆ</rt></ruby>してから、<ruby>駅<rt>えき</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>の<ruby>大<rt>おお</rt></ruby>きな<ruby>病院<rt>びょういん</rt></ruby>へ<ruby>行<rt>い</rt></ruby>く。",
+    "ex_en": "This bus goes via City Hall and then goes to the large hospital in front of the station."
   },
   {
     "id": "n3_v_0358_1",
@@ -5929,8 +5929,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "けつろん",
     "ruby": "<ruby>結論<rt>けつろん</rt></ruby>",
     "meaning": "conclusion",
-    "ex_ja": "<ruby>二時間<rt>にじかん</rt></ruby>にわたって<ruby>話<rt>はな</rt></ruby>し<ruby>合<rt>あ</rt></ruby>いを<ruby>続<rt>つづ</rt></ruby>けたが、<ruby>今日<rt>きょう</rt></ruby><ruby>中<rt>ちゅう</rt></ruby>に<ruby>結論<rt>けつろん</rt></ruby>を<ruby>出<rt>だ</rt></ruby>すことはできなかった。",
-    "ex_en": "We continued discussing for two hours, but we were unable to reach a conclusion before the end of the day."
+    "ex_ja": "<ruby>二時間<rt>にじかん</rt></ruby>も<ruby>会議<rt>かいぎ</rt></ruby>を<ruby>続<rt>つづ</rt></ruby>けたが、まだ<ruby>結論<rt>けつろん</rt></ruby>を<ruby>出<rt>だ</rt></ruby>すことはできなかった。",
+    "ex_en": "We continued the meeting for two hours, but we still could not reach a conclusion."
   },
   {
     "id": "n3_v_0369_1",
@@ -6137,8 +6137,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "げ",
     "ruby": "<ruby>下<rt>げ</rt></ruby>",
     "meaning": "under; below; beneath",
-    "ex_ja": "その<ruby>歴史<rt>れきし</rt></ruby><ruby>小説<rt>しょうせつ</rt></ruby>は<ruby>上<rt>うえ</rt></ruby>の<ruby>巻<rt>まき</rt></ruby>と<ruby>下<rt>げ</rt></ruby>の<ruby>巻<rt>まき</rt></ruby>に<ruby>分<rt>わ</rt></ruby>かれており、<ruby>週末<rt>しゅうまつ</rt></ruby>に<ruby>最後<rt>さいご</rt></ruby>まで<ruby>読<rt>よ</rt></ruby>み<ruby>終<rt>お</rt></ruby>えた。",
-    "ex_en": "That historical novel is divided into an upper volume and a lower volume, and I finished reading it to the end over the weekend."
+    "ex_ja": "その<ruby>人気<rt>にんき</rt></ruby>の<ruby>小説<rt>しょうせつ</rt></ruby>は<ruby>上<rt>じょう</rt></ruby>と<ruby>下<rt>げ</rt></ruby>の<ruby>二冊<rt>にさつ</rt></ruby>に<ruby>分<rt>わ</rt></ruby>かれていて、<ruby>週末<rt>しゅうまつ</rt></ruby>に<ruby>最後<rt>さいご</rt></ruby>まで<ruby>読<rt>よ</rt></ruby>み<ruby>終<rt>お</rt></ruby>わった。",
+    "ex_en": "That popular novel is divided into two books, part one and part two, and I finished reading it to the end over the weekend."
   },
   {
     "id": "n3_v_0382_1",
@@ -6169,8 +6169,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "げき",
     "ruby": "<ruby>劇<rt>げき</rt></ruby>",
     "meaning": "drama; play",
-    "ex_ja": "<ruby>文化<rt>ぶんか</rt></ruby><ruby>祭<rt>さい</rt></ruby>のステージで<ruby>私<rt>わたし</rt></ruby>たちのクラスが<ruby>上演<rt>じょうえん</rt></ruby>した<ruby>劇<rt>げき</rt></ruby>は、<ruby>見<rt>み</rt></ruby>に<ruby>来<rt>き</rt></ruby>た<ruby>人<rt>ひと</rt></ruby>たちから<ruby>大<rt>だい</rt></ruby><ruby>好評<rt>こうひょう</rt></ruby>だった。",
-    "ex_en": "The play performed by our class on the school festival stage was very well received by the people who came to watch."
+    "ex_ja": "<ruby>学校<rt>がっこう</rt></ruby>のお<ruby>祭<rt>まつ</rt></ruby>りで<ruby>私<rt>わたし</rt></ruby>たちのクラスがやった<ruby>劇<rt>げき</rt></ruby>は、<ruby>見<rt>み</rt></ruby>に<ruby>来<rt>き</rt></ruby>た<ruby>人<rt>ひと</rt></ruby>たちにとても<ruby>喜<rt>よろこ</rt></ruby>ばれた。",
+    "ex_en": "The play our class put on at the school festival was very well liked by the people who came to watch."
   },
   {
     "id": "n3_v_0384_1",
@@ -6217,8 +6217,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "げんかい",
     "ruby": "<ruby>限界<rt>げんかい</rt></ruby>",
     "meaning": "limit; bound",
-    "ex_ja": "<ruby>一人<rt>ひとり</rt></ruby>で<ruby>抱<rt>かか</rt></ruby>え<ruby>込<rt>こ</rt></ruby>める<ruby>仕事<rt>しごと</rt></ruby>の<ruby>量<rt>りょう</rt></ruby>には<ruby>限界<rt>げんかい</rt></ruby>があるので、<ruby>早<rt>はや</rt></ruby>めに<ruby>周<rt>まわ</rt></ruby>りの<ruby>同僚<rt>どうりょう</rt></ruby>に<ruby>相談<rt>そうだん</rt></ruby>した<ruby>方<rt>ほう</rt></ruby>がいい。",
-    "ex_en": "Since there is a limit to the amount of work one can handle alone, it is better to consult colleagues around you early on."
+    "ex_ja": "<ruby>一人<rt>ひとり</rt></ruby>でできる<ruby>仕事<rt>しごと</rt></ruby>の<ruby>量<rt>りょう</rt></ruby>には<ruby>限界<rt>げんかい</rt></ruby>があるので、<ruby>早<rt>はや</rt></ruby>めに<ruby>周<rt>まわ</rt></ruby>りの<ruby>人<rt>ひと</rt></ruby>に<ruby>相談<rt>そうだん</rt></ruby>した<ruby>方<rt>ほう</rt></ruby>がいい。",
+    "ex_en": "Since there is a limit to the amount of work you can do alone, it is better to consult the people around you early."
   },
   {
     "id": "n3_v_0387_1",
@@ -6313,8 +6313,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "げんじょう",
     "ruby": "<ruby>現状<rt>げんじょう</rt></ruby>",
     "meaning": "present condition; existing state; status quo",
-    "ex_ja": "まずは<ruby>職場<rt>しょくば</rt></ruby>の<ruby>現状<rt>げんじょう</rt></ruby>を<ruby>正<rt>ただ</rt></ruby>しく<ruby>把握<rt>はあく</rt></ruby>したうえで、どこを<ruby>直<rt>なお</rt></ruby>すべきかをみんなで<ruby>話<rt>はな</rt></ruby>し<ruby>合<rt>あ</rt></ruby>った。",
-    "ex_en": "After first accurately grasping the present condition of the workplace, everyone discussed what should be fixed."
+    "ex_ja": "まずは<ruby>会社<rt>かいしゃ</rt></ruby>の<ruby>現状<rt>げんじょう</rt></ruby>を<ruby>正<rt>ただ</rt></ruby>しく<ruby>知<rt>し</rt></ruby>ってから、<ruby>次<rt>つぎ</rt></ruby>の<ruby>計画<rt>けいかく</rt></ruby>をみんなで<ruby>考<rt>かんが</rt></ruby>えた。",
+    "ex_en": "After first accurately learning the current condition of the company, everyone thought about the next plan."
   },
   {
     "id": "n3_v_0393_1",
@@ -6361,8 +6361,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "こい",
     "ruby": "<ruby>恋<rt>こい</rt></ruby>",
     "meaning": "love; tender passion",
-    "ex_ja": "<ruby>高校生<rt>こうこうせい</rt></ruby>の<ruby>頃<rt>ころ</rt></ruby>の<ruby>淡<rt>あわ</rt></ruby>い<ruby>恋<rt>こい</rt></ruby>の<ruby>思<rt>おも</rt></ruby>い<ruby>出<rt>で</rt></ruby>を<ruby>描<rt>えが</rt></ruby>いたその<ruby>映画<rt>えいが</rt></ruby>は、<ruby>多<rt>おお</rt></ruby>くの<ruby>若<rt>わか</rt></ruby>い<ruby>世代<rt>せだい</rt></ruby>の<ruby>共感<rt>きょうかん</rt></ruby>を<ruby>呼<rt>よ</rt></ruby>んだ。",
-    "ex_en": "That movie depicting fond memories of young love in high school resonated with many people of the younger generation."
+    "ex_ja": "<ruby>高校生<rt>こうこうせい</rt></ruby>のころの<ruby>恋<rt>こい</rt></ruby>の<ruby>思<rt>おも</rt></ruby>い<ruby>出<rt>で</rt></ruby>を<ruby>書<rt>か</rt></ruby>いたその<ruby>小説<rt>しょうせつ</rt></ruby>は、<ruby>若<rt>わか</rt></ruby>い<ruby>人<rt>ひと</rt></ruby>たちにとても<ruby>人気<rt>にんき</rt></ruby>がある。",
+    "ex_en": "That novel written about memories of high school love is very popular among young people."
   },
   {
     "id": "n3_v_0396_1",
@@ -6425,8 +6425,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "こうか",
     "ruby": "<ruby>硬貨<rt>こうか</rt></ruby>",
     "meaning": "coin",
-    "ex_ja": "<ruby>自動<rt>じどう</rt></ruby><ruby>販売<rt>はんばい</rt></ruby><ruby>機<rt>き</rt></ruby>で<ruby>飲<rt>の</rt></ruby>み<ruby>物<rt>もの</rt></ruby>を<ruby>買<rt>か</rt></ruby>うために、<ruby>財布<rt>さいふ</rt></ruby>の<ruby>小銭<rt>こぜに</rt></ruby><ruby>入<rt>い</rt></ruby>れから<ruby>百円<rt>ひゃくえん</rt></ruby>の<ruby>硬貨<rt>こうか</rt></ruby>を<ruby>二枚<rt>にまい</rt></ruby><ruby>取<rt>と</rt></ruby>り<ruby>出<rt>だ</rt></ruby>した。",
-    "ex_en": "To buy a drink from the vending machine, I took two hundred-yen coins out of the coin purse of my wallet."
+    "ex_ja": "<ruby>飲<rt>の</rt></ruby>み<ruby>物<rt>もの</rt></ruby>を<ruby>買<rt>か</rt></ruby>うために、<ruby>財布<rt>さいふ</rt></ruby>から<ruby>百円<rt>ひゃくえん</rt></ruby>の<ruby>硬貨<rt>こうか</rt></ruby>を<ruby>二枚<rt>にまい</rt></ruby><ruby>出<rt>だ</rt></ruby>した。",
+    "ex_en": "To buy a drink, I took two 100-yen coins out of my wallet."
   },
   {
     "id": "n3_v_0400_1",
@@ -6521,8 +6521,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "こうげき",
     "ruby": "<ruby>攻撃<rt>こうげき</rt></ruby>",
     "meaning": "attack; strike; offensive; criticism; censure",
-    "ex_ja": "バレーボールの<ruby>試合<rt>しあい</rt></ruby>で、<ruby>私<rt>わたし</rt></ruby>たちのチームは<ruby>相手<rt>あいて</rt></ruby>の<ruby>隙<rt>ひま</rt></ruby>を<ruby>突<rt>つ</rt></ruby>いた<ruby>素早<rt>すばや</rt></ruby>い<ruby>攻撃<rt>こうげき</rt></ruby>で<ruby>得点<rt>とくてん</rt></ruby>を<ruby>重<rt>かさ</rt></ruby>ねた。",
-    "ex_en": "In the volleyball match, our team scored repeatedly with quick attacks that exploited gaps in the opponent's defense."
+    "ex_ja": "サッカーの<ruby>試合<rt>しあい</rt></ruby>で、<ruby>私<rt>わたし</rt></ruby>たちのチームは<ruby>速<rt>はや</rt></ruby>い<ruby>攻撃<rt>こうげき</rt></ruby>で<ruby>点<rt>てん</rt></ruby>を<ruby>取<rt>と</rt></ruby>った。",
+    "ex_en": "In the soccer match, our team scored a point with a fast attack."
   },
   {
     "id": "n3_v_0406_1",
@@ -6569,8 +6569,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "こうしゃ",
     "ruby": "<ruby>後者<rt>こうしゃ</rt></ruby>",
     "meaning": "the latter",
-    "ex_ja": "<ruby>山<rt>やま</rt></ruby>へ<ruby>行<rt>い</rt></ruby>くか<ruby>海<rt>うみ</rt></ruby>へ<ruby>行<rt>い</rt></ruby>くか<ruby>二つ<rt>ふたつ</rt></ruby>の<ruby>案<rt>あん</rt></ruby>が<ruby>出<rt>で</rt></ruby>たが、<ruby>多数決<rt>たすうけつ</rt></ruby>で<ruby>後者<rt>こうしゃ</rt></ruby>の<ruby>海<rt>うみ</rt></ruby>へ<ruby>行<rt>い</rt></ruby>くことに<ruby>決<rt>き</rt></ruby>まった。",
-    "ex_en": "Two plans were proposed, whether to go to the mountains or the sea, and by majority vote the latter, going to the sea, was decided."
+    "ex_ja": "<ruby>山<rt>やま</rt></ruby>へ<ruby>行<rt>い</rt></ruby>くか<ruby>海<rt>うみ</rt></ruby>へ<ruby>行<rt>い</rt></ruby>くか<ruby>迷<rt>まよ</rt></ruby>ったが、<ruby>結局<rt>けっきょく</rt></ruby><ruby>後者<rt>こうしゃ</rt></ruby>の<ruby>海<rt>うみ</rt></ruby>へ<ruby>行<rt>い</rt></ruby>くことに<ruby>決<rt>き</rt></ruby>めた。",
+    "ex_en": "I couldn't decide whether to go to the mountains or the sea, so in the end I decided on the latter, going to the sea."
   },
   {
     "id": "n3_v_0409_1",
@@ -6649,8 +6649,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "こうふく",
     "ruby": "<ruby>幸福<rt>こうふく</rt></ruby>",
     "meaning": "happiness; blessedness",
-    "ex_ja": "<ruby>家族<rt>かぞく</rt></ruby><ruby>全員<rt>ぜんいん</rt></ruby>が<ruby>健康<rt>けんこう</rt></ruby>で<ruby>食卓<rt>しょくたく</rt></ruby>を<ruby>囲<rt>かこ</rt></ruby>めることこそが、<ruby>私<rt>わたし</rt></ruby>にとって<ruby>何<rt>なに</rt></ruby>よりの<ruby>幸福<rt>こうふく</rt></ruby>だと<ruby>感<rt>かん</rt></ruby>じている。",
-    "ex_en": "Being able to sit around the dining table with my whole family in good health is what I feel is my greatest happiness."
+    "ex_ja": "<ruby>家族<rt>かぞく</rt></ruby>みんなが<ruby>元気<rt>げんき</rt></ruby>で<ruby>一緒<rt>いっしょ</rt></ruby>にご<ruby>飯<rt>はん</rt></ruby>を<ruby>食<rt>た</rt></ruby>べられることが、<ruby>私<rt>わたし</rt></ruby>の<ruby>一番<rt>いちばん</rt></ruby>の<ruby>幸福<rt>こうふく</rt></ruby>です。",
+    "ex_en": "Being able to eat meals together with my whole family in good health is my greatest happiness."
   },
   {
     "id": "n3_v_0414_1",
@@ -6841,8 +6841,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "こし",
     "ruby": "<ruby>腰<rt>こし</rt></ruby>",
     "meaning": "hip",
-    "ex_ja": "<ruby>重<rt>おも</rt></ruby>い<ruby>段<rt>だん</rt></ruby>ボール<ruby>箱<rt>ばこ</rt></ruby>を<ruby>急<rt>きゅう</rt></ruby>に<ruby>持<rt>も</rt></ruby>ち<ruby>上<rt>あ</rt></ruby>げると<ruby>腰<rt>こし</rt></ruby>を<ruby>痛<rt>いた</rt></ruby>めることがあるので、<ruby>膝<rt>ひざ</rt></ruby>を<ruby>曲<rt>ま</rt></ruby>げてゆっくり<ruby>持<rt>も</rt></ruby>った。",
-    "ex_en": "Because lifting a heavy cardboard box suddenly can hurt your lower back, I bent my knees and lifted it slowly."
+    "ex_ja": "<ruby>重<rt>おも</rt></ruby>い<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>急<rt>きゅう</rt></ruby>に<ruby>持<rt>も</rt></ruby>ち<ruby>上<rt>あ</rt></ruby>げたら、<ruby>腰<rt>こし</rt></ruby>が<ruby>痛<rt>いた</rt></ruby>くなってしまった。",
+    "ex_en": "When I suddenly lifted the heavy luggage, my lower back started hurting."
   },
   {
     "id": "n3_v_0426_1",
@@ -6873,8 +6873,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "こじん",
     "ruby": "<ruby>個人<rt>こじん</rt></ruby>",
     "meaning": "individual; private person; personal; private",
-    "ex_ja": "アンケートに<ruby>記入<rt>きにゅう</rt></ruby>された<ruby>個人<rt>こじん</rt></ruby>の<ruby>名前<rt>なまえ</rt></ruby>や<ruby>住所<rt>じゅうしょ</rt></ruby>などの<ruby>情報<rt>じょうほう</rt></ruby>は、<ruby>外部<rt>がいぶ</rt></ruby>に<ruby>漏<rt>も</rt></ruby>れないよう<ruby>厳重<rt>げんじゅう</rt></ruby>に<ruby>管理<rt>かんり</rt></ruby>する。",
-    "ex_en": "Personal information such as names and addresses filled in on the survey is strictly managed so that it does not leak outside."
+    "ex_ja": "<ruby>名前<rt>なまえ</rt></ruby>や<ruby>住所<rt>じゅうしょ</rt></ruby>などの<ruby>個人<rt>こじん</rt></ruby>の<ruby>情報<rt>じょうほう</rt></ruby>は、ほかの<ruby>人<rt>ひと</rt></ruby>に<ruby>見<rt>み</rt></ruby>られないように<ruby>大切<rt>たいせつ</rt></ruby>に<ruby>守<rt>まも</rt></ruby>っている。",
+    "ex_en": "Personal information such as names and addresses is carefully protected so that other people cannot see it."
   },
   {
     "id": "n3_v_0428_1",
@@ -6889,7 +6889,7 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "こっか",
     "ruby": "<ruby>国家<rt>こっか</rt></ruby>",
     "meaning": "state; country; nation",
-    "ex_ja": "<ruby>貴重<rt>きちょう</rt></ruby>な<ruby>歴史<rt>れきし</rt></ruby><ruby>的<rt>てき</rt></ruby><ruby>建造<rt>けんぞう</rt></ruby><ruby>物<rt>ぶつ</rt></ruby>は<ruby>国家<rt>こっか</rt></ruby>の<ruby>大切<rt>たいせつ</rt></ruby>な<ruby>財産<rt>ざいさん</rt></ruby>として、<ruby>後<rt>あと</rt></ruby>の<ruby>世代<rt>せだい</rt></ruby>まで<ruby>丁寧<rt>ていねい</rt></ruby>に<ruby>守<rt>まも</rt></ruby>られている。",
+    "ex_ja": "<ruby>貴重<rt>きちょう</rt></ruby>な<ruby>歴史<rt>れきし</rt></ruby><ruby>的<rt>てき</rt></ruby><ruby>建造<rt>けんぞう</rt></ruby><ruby>物<rt>ぶつ</rt></ruby>は<ruby>国家<rt>こっか</rt></ruby>の<ruby>大切<rt>たいせつ</rt></ruby>な<ruby>財産<rt>ざいさん</rt></ruby>として、<ruby>後<rt>のち</rt></ruby>の<ruby>世代<rt>せだい</rt></ruby>まで<ruby>丁寧<rt>ていねい</rt></ruby>に<ruby>守<rt>まも</rt></ruby>られている。",
     "ex_en": "Precious historical buildings are carefully protected for future generations as important assets of the nation."
   },
   {
@@ -6905,8 +6905,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "なかなおり",
     "ruby": "<ruby>仲直<rt>なかなお</rt></ruby>り",
     "meaning": "reconciliation; making peace (with a friend)",
-    "ex_ja": "<ruby>昨日<rt>きのう</rt></ruby>は<ruby>些細<rt>ささい</rt></ruby>なことで<ruby>親友<rt>しんゆう</rt></ruby>と<ruby>意見<rt>いけん</rt></ruby>が<ruby>食<rt>く</rt></ruby>い<ruby>違<rt>ちが</rt></ruby>ったが、<ruby>今朝<rt>けさ</rt></ruby>は<ruby>笑顔<rt>えがお</rt></ruby>で<ruby>挨拶<rt>あいさつ</rt></ruby>をして<ruby>仲直<rt>なかなお</rt></ruby>りした。",
-    "ex_en": "Yesterday I had a minor disagreement with my close friend, but this morning we greeted each other with smiles and made peace."
+    "ex_ja": "<ruby>昨日<rt>きのう</rt></ruby>はちょっとしたことで<ruby>友達<rt>ともだち</rt></ruby>とけんかしたが、<ruby>今朝<rt>けさ</rt></ruby>は<ruby>笑顔<rt>えがお</rt></ruby>で<ruby>仲直<rt>なかなお</rt></ruby>りした。",
+    "ex_en": "Yesterday I had a quarrel with my friend over a small thing, but this morning we made up with smiles."
   },
   {
     "id": "n3_v_0430_1",
@@ -6937,8 +6937,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "こっせつ",
     "ruby": "<ruby>骨折<rt>こっせつ</rt></ruby>",
     "meaning": "bone fracture",
-    "ex_ja": "スキー<ruby>場<rt>じょう</rt></ruby>で<ruby>転<rt>ころ</rt></ruby>んで<ruby>腕<rt>うで</rt></ruby>を<ruby>骨折<rt>こっせつ</rt></ruby>してしまった<ruby>友人<rt>ゆうじん</rt></ruby>を<ruby>励<rt>はげ</rt></ruby>ますため、クラスみんなで<ruby>千羽鶴<rt>せんばづる</rt></ruby>を<ruby>折<rt>お</rt></ruby>った。",
-    "ex_en": "To cheer up our friend who fell at the ski resort and fractured his arm, the whole class folded a thousand paper cranes."
+    "ex_ja": "スキーで<ruby>転<rt>ころ</rt></ruby>んで<ruby>腕<rt>うで</rt></ruby>を<ruby>骨折<rt>こっせつ</rt></ruby>してしまったので、<ruby>一<rt>いっ</rt></ruby>か<ruby>月<rt>げつ</rt></ruby>ほど<ruby>病院<rt>びょういん</rt></ruby>に<ruby>通<rt>かよ</rt></ruby>った。",
+    "ex_en": "Because I fell while skiing and fractured my arm, I went to the hospital for about a month."
   },
   {
     "id": "n3_v_0432_1",
@@ -6969,8 +6969,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "ことわざ",
     "ruby": "<ruby>諺<rt>ことわざ</rt></ruby>",
     "meaning": "proverb; maxim",
-    "ex_ja": "「<ruby>失敗<rt>しっぱい</rt></ruby>は<ruby>成功<rt>せいこう</rt></ruby>のもと」という<ruby>諺<rt>ことわざ</rt></ruby>があるように、うまくいかなくても<ruby>諦<rt>あきら</rt></ruby>めずに<ruby>挑戦<rt>ちょうせん</rt></ruby>したい。",
-    "ex_en": "Just as there is the proverb \"Failure is the stepping stone to success,\" I want to keep trying without giving up even if things do not go well."
+    "ex_ja": "「<ruby>失敗<rt>しっぱい</rt></ruby>は<ruby>成功<rt>せいこう</rt></ruby>のもと」という<ruby>諺<rt>ことわざ</rt></ruby>があるように、うまくいかなくてもあきらめずに<ruby>頑張<rt>がんば</rt></ruby>りたい。",
+    "ex_en": "Just as there is the proverb \"Failure is the stepping stone to success,\" I want to keep doing my best without giving up even when things don't go well."
   },
   {
     "id": "n3_v_0434_1",
@@ -7193,8 +7193,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "こんにちは",
     "ruby": "こんにちは",
     "meaning": "hello; good day (daytime greeting; id)",
-    "ex_ja": "<ruby>近所<rt>きんじょ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>と<ruby>道<rt>みち</rt></ruby>ですれ<ruby>違<rt>ちが</rt></ruby>ったときは、いつも<ruby>明<rt>あか</rt></ruby>るい<ruby>声<rt>こえ</rt></ruby>で「こんにちは」と<ruby>挨拶<rt>あいさつ</rt></ruby>を<ruby>交<rt>か</rt></ruby>わしている。",
-    "ex_en": "Whenever I pass neighbors on the street, I always exchange a cheerful \"Hello\" greeting with them."
+    "ex_ja": "<ruby>近所<rt>きんじょ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>に<ruby>道<rt>みち</rt></ruby>で<ruby>会<rt>あ</rt></ruby>ったときは、いつも<ruby>明<rt>あか</rt></ruby>るい<ruby>声<rt>こえ</rt></ruby>で「こんにちは」と<ruby>挨拶<rt>あいさつ</rt></ruby>している。",
+    "ex_en": "Whenever I meet neighbors on the street, I always greet them with a cheerful \"Hello.\""
   },
   {
     "id": "n3_v_0448_1",
@@ -7225,8 +7225,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "こんらん",
     "ruby": "<ruby>混乱<rt>こんらん</rt></ruby>",
     "meaning": "disorder; chaos; confusion; mayhem",
-    "ex_ja": "<ruby>突然<rt>とつぜん</rt></ruby>の<ruby>停電<rt>ていでん</rt></ruby>で<ruby>駅<rt>えき</rt></ruby>の<ruby>改札<rt>かいさつ</rt></ruby><ruby>付近<rt>ふきん</rt></ruby>が<ruby>一時<rt>いちじ</rt></ruby><ruby>混乱<rt>こんらん</rt></ruby>したが、<ruby>駅員<rt>えきいん</rt></ruby>さんの<ruby>丁寧<rt>ていねい</rt></ruby>な<ruby>誘導<rt>ゆうどう</rt></ruby>ですぐに<ruby>落<rt>お</rt></ruby>ち<ruby>着<rt>つ</rt></ruby>いた。",
-    "ex_en": "The area near the station ticket gates was briefly in confusion due to a sudden power outage, but it quickly calmed down thanks to the station staff's polite guidance."
+    "ex_ja": "<ruby>急<rt>きゅう</rt></ruby>な<ruby>大雨<rt>おおあめ</rt></ruby>で<ruby>電車<rt>でんしゃ</rt></ruby>が<ruby>止<rt>と</rt></ruby>まり、<ruby>駅<rt>えき</rt></ruby>の<ruby>中<rt>なか</rt></ruby>はしばらく<ruby>混乱<rt>こんらん</rt></ruby>していた。",
+    "ex_en": "The trains stopped because of the sudden heavy rain, and the inside of the station was in confusion for a while."
   },
   {
     "id": "n3_v_0450_1",
@@ -7273,8 +7273,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "ごうかく",
     "ruby": "<ruby>合格<rt>ごうかく</rt></ruby>",
     "meaning": "success; passing (e.g. exam); eligibility",
-    "ex_ja": "<ruby>半年<rt>はんとし</rt></ruby><ruby>間<rt>かん</rt></ruby><ruby>毎日<rt>まいにち</rt></ruby>コツコツ<ruby>勉強<rt>べんきょう</rt></ruby>を<ruby>続<rt>つづ</rt></ruby>けた<ruby>努力<rt>どりょく</rt></ruby>が<ruby>実<rt>み</rt></ruby>を<ruby>結<rt>むす</rt></ruby>び、<ruby>念願<rt>ねんがん</rt></ruby>の<ruby>資格<rt>しかく</rt></ruby><ruby>試験<rt>しけん</rt></ruby>に<ruby>無事<rt>ぶじ</rt></ruby><ruby>合格<rt>ごうかく</rt></ruby>した。",
-    "ex_en": "My efforts of studying steadily every day for half a year bore fruit, and I safely passed the long-awaited qualification exam."
+    "ex_ja": "<ruby>半年<rt>はんとし</rt></ruby><ruby>毎日<rt>まいにち</rt></ruby><ruby>一生懸命<rt>いっしょうけんめい</rt></ruby><ruby>勉強<rt>べんきょう</rt></ruby>したので、<ruby>日本語<rt>にほんご</rt></ruby>の<ruby>試験<rt>しけん</rt></ruby>に<ruby>無事<rt>ぶじ</rt></ruby><ruby>合格<rt>ごうかく</rt></ruby>した。",
+    "ex_en": "Because I studied very hard every day for half a year, I safely passed the Japanese exam."
   },
   {
     "id": "n3_v_0453_1",
@@ -7353,8 +7353,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "ごく",
     "ruby": "<ruby>極<rt>ごく</rt></ruby>",
     "meaning": "quite; very",
-    "ex_ja": "これは<ruby>極<rt>ごく</rt></ruby>ありふれた<ruby>日常<rt>にちじょう</rt></ruby>の<ruby>出来事<rt>できごと</rt></ruby>だが、<ruby>後<rt>あと</rt></ruby>から<ruby>振<rt>ふ</rt></ruby>り<ruby>返<rt>かえ</rt></ruby>るととても<ruby>大切<rt>たいせつ</rt></ruby>な<ruby>思<rt>おも</rt></ruby>い<ruby>出<rt>で</rt></ruby>になる。",
-    "ex_en": "This is a quite ordinary everyday occurrence, but looking back later it becomes a very precious memory."
+    "ex_ja": "これは<ruby>極<rt>ごく</rt></ruby><ruby>普通<rt>ふつう</rt></ruby>の<ruby>毎日<rt>まいにち</rt></ruby>の<ruby>出来事<rt>できごと</rt></ruby>だが、とても<ruby>大切<rt>たいせつ</rt></ruby>な<ruby>思<rt>おも</rt></ruby>い<ruby>出<rt>で</rt></ruby>になった。",
+    "ex_en": "This is a very ordinary everyday event, yet it became a very precious memory."
   },
   {
     "id": "n3_v_0458_1",
@@ -7417,8 +7417,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "さいこう",
     "ruby": "<ruby>最高<rt>さいこう</rt></ruby>",
     "meaning": "highest; supreme; the most",
-    "ex_ja": "<ruby>山頂<rt>さんちょう</rt></ruby>から<ruby>眺<rt>なが</rt></ruby>めた<ruby>夕焼<rt>ゆうや</rt></ruby>けの<ruby>景色<rt>けしき</rt></ruby>はこれまでで<ruby>最高<rt>さいこう</rt></ruby>に<ruby>美<rt>うつく</rt></ruby>しかった。",
-    "ex_en": "The sunset view from the mountaintop was the most beautiful I had ever seen."
+    "ex_ja": "<ruby>山<rt>やま</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>から<ruby>見<rt>み</rt></ruby>た<ruby>景色<rt>けしき</rt></ruby>は、これまでで<ruby>最高<rt>さいこう</rt></ruby>にきれいだった。",
+    "ex_en": "The view from the top of the mountain was the most beautiful I had ever seen."
   },
   {
     "id": "n3_v_0462_1",
@@ -7561,8 +7561,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "さくひん",
     "ruby": "<ruby>作品<rt>さくひん</rt></ruby>",
     "meaning": "work; opus; performance; production",
-    "ex_ja": "<ruby>市<rt>し</rt></ruby>の<ruby>美術館<rt>びじゅつかん</rt></ruby>で<ruby>地元<rt>じもと</rt></ruby>の<ruby>高校生<rt>こうこうせい</rt></ruby>が<ruby>描<rt>えが</rt></ruby>いた<ruby>絵画<rt>かいが</rt></ruby>の<ruby>作品<rt>さくひん</rt></ruby>が<ruby>展示<rt>てんじ</rt></ruby>されている。",
-    "ex_en": "Painting works drawn by local high school students are on display at the city art museum."
+    "ex_ja": "<ruby>市<rt>し</rt></ruby>の<ruby>美術館<rt>びじゅつかん</rt></ruby>には、<ruby>高校生<rt>こうこうせい</rt></ruby>が<ruby>描<rt>か</rt></ruby>いた<ruby>絵<rt>え</rt></ruby>の<ruby>作品<rt>さくひん</rt></ruby>がたくさん<ruby>並<rt>なら</rt></ruby>んでいる。",
+    "ex_en": "Many paintings created by high school students are lined up at the city art museum."
   },
   {
     "id": "n3_v_0471_1",
@@ -7801,8 +7801,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "さる",
     "ruby": "<ruby>猿<rt>さる</rt></ruby>",
     "meaning": "monkey",
-    "ex_ja": "<ruby>山<rt>やま</rt></ruby>の<ruby>温泉<rt>おんせん</rt></ruby>に<ruby>野生<rt>やせい</rt></ruby>の<ruby>猿<rt>さる</rt></ruby>が<ruby>群<rt>む</rt></ruby>れでやって<ruby>来<rt>き</rt></ruby>て<ruby>気持<rt>きも</rt></ruby>ちよさそうに<ruby>温<rt>あたた</rt></ruby>まる。",
-    "ex_en": "Wild monkeys come in a troop to the mountain hot spring and warm themselves comfortably."
+    "ex_ja": "<ruby>冬<rt>ふゆ</rt></ruby>になると、<ruby>山<rt>やま</rt></ruby>の<ruby>温泉<rt>おんせん</rt></ruby>に<ruby>猿<rt>さる</rt></ruby>がやって<ruby>来<rt>き</rt></ruby>て<ruby>気持<rt>きも</rt></ruby>ちよさそうに<ruby>入<rt>はい</rt></ruby>っている。",
+    "ex_en": "When winter comes, monkeys come to the mountain hot spring and soak in it looking very comfortable."
   },
   {
     "id": "n3_v_0486_1",
@@ -8105,8 +8105,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "ししゅつ",
     "ruby": "<ruby>支出<rt>ししゅつ</rt></ruby>",
     "meaning": "expenditure; expenses",
-    "ex_ja": "<ruby>毎月<rt>まいつき</rt></ruby>のお<ruby>金<rt>かね</rt></ruby>の<ruby>収入<rt>しゅうにゅう</rt></ruby>と<ruby>支出<rt>ししゅつ</rt></ruby>を<ruby>家計<rt>かけい</rt></ruby><ruby>簿<rt>ぼ</rt></ruby>に<ruby>記録<rt>きろく</rt></ruby>して<ruby>無駄遣<rt>むだづか</rt></ruby>いを<ruby>減<rt>へ</rt></ruby>らす。",
-    "ex_en": "I record monthly income and expenditures in a household account book to reduce wasteful spending."
+    "ex_ja": "<ruby>毎月<rt>まいつき</rt></ruby>の<ruby>収入<rt>しゅうにゅう</rt></ruby>と<ruby>支出<rt>ししゅつ</rt></ruby>をノートに<ruby>書<rt>か</rt></ruby>いて、お<ruby>金<rt>かね</rt></ruby>を<ruby>大切<rt>たいせつ</rt></ruby>に<ruby>使<rt>つか</rt></ruby>うようにしている。",
+    "ex_en": "I write down my monthly income and expenses in a notebook and try to use money carefully."
   },
   {
     "id": "n3_v_0505_1",
@@ -8137,8 +8137,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "しぜん",
     "ruby": "<ruby>自然<rt>しぜん</rt></ruby>",
     "meaning": "nature; spontaneous",
-    "ex_ja": "<ruby>週末<rt>しゅうまつ</rt></ruby>は<ruby>都会<rt>とかい</rt></ruby>の<ruby>騒<rt>さわ</rt></ruby>がしさを<ruby>離<rt>はな</rt></ruby>れて<ruby>自然<rt>しぜん</rt></ruby>の<ruby>豊<rt>ゆた</rt></ruby>かな<ruby>高原<rt>こうげん</rt></ruby>で<ruby>過<rt>す</rt></ruby>ごしたい。",
-    "ex_en": "On the weekend, I want to get away from the hustle and bustle of the city and spend time in the highlands rich in nature."
+    "ex_ja": "<ruby>週末<rt>しゅうまつ</rt></ruby>は<ruby>静<rt>しず</rt></ruby>かで<ruby>自然<rt>しぜん</rt></ruby>が<ruby>豊<rt>ゆた</rt></ruby>かな<ruby>山<rt>やま</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くでゆっくり<ruby>過<rt>す</rt></ruby>ごしたい。",
+    "ex_en": "On the weekend, I want to spend time relaxing near the quiet mountains rich in nature."
   },
   {
     "id": "n3_v_0507_1",
@@ -8169,7 +8169,7 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "した",
     "ruby": "<ruby>舌<rt>した</rt></ruby>",
     "meaning": "tongue",
-    "ex_ja": "<ruby>出来<rt>でき</rt></ruby><ruby>立<rt>た</rt></ruby>ての<ruby>熱<rt>あつ</rt></ruby>いスープを<ruby>急<rt>いそ</rt></ruby>いで<ruby>飲<rt>の</rt></ruby>んだら<ruby>舌<rt>した</rt></ruby>をやけどしてしまった。",
+    "ex_ja": "<ruby>出来<rt>でき</rt></ruby><ruby>立<rt>だ</rt></ruby>ての<ruby>熱<rt>あつ</rt></ruby>いスープを<ruby>急<rt>いそ</rt></ruby>いで<ruby>飲<rt>の</rt></ruby>んだら<ruby>舌<rt>した</rt></ruby>をやけどしてしまった。",
     "ex_en": "When I drank the piping hot soup in a hurry, I burned my tongue."
   },
   {
@@ -8185,8 +8185,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "したがって",
     "ruby": "したがって",
     "meaning": "therefore; consequently; in accordance with",
-    "ex_ja": "<ruby>台風<rt>たいふう</rt></ruby>が<ruby>近<rt>ちか</rt></ruby>づいている。したがって<ruby>明日<rt>あした</rt></ruby>の<ruby>野外<rt>やがい</rt></ruby>イベントは<ruby>中止<rt>ちゅうし</rt></ruby>になる。",
-    "ex_en": "A typhoon is approaching; therefore, tomorrow's outdoor event will be canceled."
+    "ex_ja": "<ruby>強<rt>つよ</rt></ruby>い<ruby>台風<rt>たいふう</rt></ruby>が<ruby>近<rt>ちか</rt></ruby>づいている。したがって、<ruby>明日<rt>あした</rt></ruby>の<ruby>外<rt>そと</rt></ruby>でのイベントは<ruby>中止<rt>ちゅうし</rt></ruby>になる。",
+    "ex_en": "A strong typhoon is approaching. Therefore, tomorrow's outdoor event will be canceled."
   },
   {
     "id": "n3_v_0510_1",
@@ -8281,8 +8281,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "しつぎょう",
     "ruby": "<ruby>失業<rt>しつぎょう</rt></ruby>",
     "meaning": "unemployment",
-    "ex_ja": "<ruby>勤<rt>つと</rt></ruby>めていた<ruby>工場<rt>こうじょう</rt></ruby>が<ruby>閉鎖<rt>へいさ</rt></ruby>されて<ruby>失業<rt>しつぎょう</rt></ruby>したが、すぐに<ruby>新<rt>あたら</rt></ruby>しい<ruby>職場<rt>しょくば</rt></ruby>を<ruby>探<rt>さが</rt></ruby>した。",
-    "ex_en": "I became unemployed when the factory I worked at closed down, but I immediately looked for a new workplace."
+    "ex_ja": "<ruby>働<rt>はたら</rt></ruby>いていた<ruby>工場<rt>こうじょう</rt></ruby>がなくなって<ruby>失業<rt>しつぎょう</rt></ruby>したが、すぐに<ruby>新<rt>あたら</rt></ruby>しい<ruby>仕事<rt>しごと</rt></ruby>を<ruby>探<rt>さが</rt></ruby>した。",
+    "ex_en": "I became unemployed when the factory where I worked closed down, but I immediately looked for a new job."
   },
   {
     "id": "n3_v_0516_1",
@@ -8361,8 +8361,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "しはい",
     "ruby": "<ruby>支配<rt>しはい</rt></ruby>",
     "meaning": "rule; control; direction",
-    "ex_ja": "<ruby>感情<rt>かんじょう</rt></ruby>に<ruby>支配<rt>しはい</rt></ruby>されずに<ruby>落<rt>お</rt></ruby>ち<ruby>着<rt>つ</rt></ruby>いた<ruby>態度<rt>たいど</rt></ruby>で<ruby>話<rt>はな</rt></ruby>し<ruby>合<rt>あ</rt></ruby>いを<ruby>進<rt>すす</rt></ruby>めることが<ruby>大事<rt>だいじ</rt></ruby>だ。",
-    "ex_en": "It is important to proceed with the discussion in a calm manner without being controlled by emotions."
+    "ex_ja": "<ruby>感情<rt>かんじょう</rt></ruby>に<ruby>支配<rt>しはい</rt></ruby>されずに、<ruby>落<rt>お</rt></ruby>ち<ruby>着<rt>つ</rt></ruby>いて<ruby>考<rt>かんが</rt></ruby>えることが<ruby>大切<rt>たいせつ</rt></ruby>だ。",
+    "ex_en": "It is important to think calmly without being controlled by your emotions."
   },
   {
     "id": "n3_v_0521_1",
@@ -8393,8 +8393,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "しばい",
     "ruby": "<ruby>芝居<rt>しばい</rt></ruby>",
     "meaning": "play; drama",
-    "ex_ja": "<ruby>週末<rt>しゅうまつ</rt></ruby>に<ruby>劇場<rt>げきじょう</rt></ruby>の<ruby>大<rt>おお</rt></ruby>きな<ruby>舞台<rt>ぶたい</rt></ruby>で<ruby>演<rt>えん</rt></ruby>じられる<ruby>古典<rt>こてん</rt></ruby>の<ruby>芝居<rt>しばい</rt></ruby>を<ruby>観<rt>かん</rt></ruby>に<ruby>行<rt>い</rt></ruby>きました。",
-    "ex_en": "On the weekend, I went to see a classical play performed on the grand stage of the theater."
+    "ex_ja": "<ruby>週末<rt>しゅうまつ</rt></ruby>に<ruby>友達<rt>ともだち</rt></ruby>と<ruby>劇場<rt>げきじょう</rt></ruby>へ<ruby>行<rt>い</rt></ruby>って、<ruby>有名<rt>ゆうめい</rt></ruby>な<ruby>芝居<rt>しばい</rt></ruby>を<ruby>見<rt>み</rt></ruby>ました。",
+    "ex_en": "On the weekend, I went to the theater with my friend and watched a famous play."
   },
   {
     "id": "n3_v_0523_1",
@@ -8457,8 +8457,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "しぼう",
     "ruby": "<ruby>死亡<rt>しぼう</rt></ruby>",
     "meaning": "death; mortality",
-    "ex_ja": "<ruby>冬<rt>ふゆ</rt></ruby>の<ruby>山<rt>やま</rt></ruby>で<ruby>遭難<rt>そうなん</rt></ruby>して<ruby>死亡<rt>しぼう</rt></ruby>する<ruby>事故<rt>じこ</rt></ruby>を<ruby>防<rt>ふせ</rt></ruby>ぐため、<ruby>登山<rt>とざん</rt></ruby><ruby>届<rt>とどけ</rt></ruby>を<ruby>必<rt>かなら</rt></ruby>ず<ruby>提出<rt>ていしゅつ</rt></ruby>する。",
-    "ex_en": "To prevent fatal accidents from getting lost in winter mountains, always submit a climbing plan."
+    "ex_ja": "シートベルトを<ruby>正<rt>ただ</rt></ruby>しく<ruby>使<rt>つか</rt></ruby>うと、<ruby>交通<rt>こうつう</rt></ruby><ruby>事故<rt>じこ</rt></ruby>による<ruby>死亡<rt>しぼう</rt></ruby>を<ruby>大<rt>おお</rt></ruby>きく<ruby>減<rt>へ</rt></ruby>らすことができる。",
+    "ex_en": "Using a seatbelt properly can greatly reduce deaths from traffic accidents."
   },
   {
     "id": "n3_v_0527_1",
@@ -8649,8 +8649,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "しゅうだん",
     "ruby": "<ruby>集団<rt>しゅうだん</rt></ruby>",
     "meaning": "group; mass",
-    "ex_ja": "<ruby>渡<rt>わた</rt></ruby>り<ruby>鳥<rt>どり</rt></ruby>が<ruby>大<rt>おお</rt></ruby>きな<ruby>集団<rt>しゅうだん</rt></ruby>を<ruby>作<rt>つく</rt></ruby>って<ruby>南<rt>みなみ</rt></ruby>の<ruby>暖<rt>あたた</rt></ruby>かい<ruby>地域<rt>ちいき</rt></ruby>へと<ruby>飛<rt>と</rt></ruby>んでいきました。",
-    "ex_en": "Migratory birds formed a large group and flew toward the warm southern region."
+    "ex_ja": "<ruby>秋<rt>あき</rt></ruby>になると、<ruby>鳥<rt>とり</rt></ruby>が<ruby>大<rt>おお</rt></ruby>きな<ruby>集団<rt>しゅうだん</rt></ruby>を<ruby>作<rt>つく</rt></ruby>って<ruby>南<rt>みなみ</rt></ruby>の<ruby>暖<rt>あたた</rt></ruby>かい<ruby>地方<rt>ちほう</rt></ruby>へ<ruby>飛<rt>と</rt></ruby>んでいく。",
+    "ex_en": "When autumn comes, birds form a large group and fly to warm southern regions."
   },
   {
     "id": "n3_v_0539_1",
@@ -8729,8 +8729,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "うちあわせ",
     "ruby": "<ruby>打<rt>う</rt></ruby>ち<ruby>合<rt>あ</rt></ruby>わせ",
     "meaning": "preliminary meeting; briefing; arrangement",
-    "ex_ja": "<ruby>来週<rt>らいしゅう</rt></ruby>のイベントの<ruby>進行<rt>しんこう</rt></ruby>について<ruby>担当<rt>たんとう</rt></ruby><ruby>者<rt>しゃ</rt></ruby>と<ruby>事前<rt>じぜん</rt></ruby>の<ruby>打<rt>う</rt></ruby>ち<ruby>合<rt>あ</rt></ruby>わせを<ruby>行<rt>おこな</rt></ruby>った。",
-    "ex_en": "I held a preliminary meeting with the person in charge regarding the schedule for next week's event."
+    "ex_ja": "<ruby>来週<rt>らいしゅう</rt></ruby>のイベントについて、<ruby>昨日<rt>きのう</rt></ruby>みんなで<ruby>打<rt>う</rt></ruby>ち<ruby>合<rt>あ</rt></ruby>わせをした。",
+    "ex_en": "Yesterday, everyone held a planning meeting about next week's event."
   },
   {
     "id": "n3_v_0544_1",
@@ -8777,7 +8777,7 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "しゅちょう",
     "ruby": "<ruby>主張<rt>しゅちょう</rt></ruby>",
     "meaning": "claim; request; insistence; assertion",
-    "ex_ja": "<ruby>自分<rt>じぶん</rt></ruby>の<ruby>意見<rt>いけん</rt></ruby>をただ<ruby>主張<rt>しゅちょう</rt></ruby>するだけでなく<ruby>相手<rt>あいて</rt></ruby>の<ruby>話<rt>はなし</rt></ruby>にも<ruby>耳<rt>みみ</rt></ruby>を<ruby>傾<rt>かたむ</rt></ruby>けよう。",
+    "ex_ja": "<ruby>自分<rt>じぶん</rt></ruby>の<ruby>意見<rt>いけん</rt></ruby>を<ruby>主張<rt>しゅちょう</rt></ruby>するだけでなく、<ruby>相手<rt>あいて</rt></ruby>の<ruby>話<rt>はなし</rt></ruby>もよく<ruby>聞<rt>き</rt></ruby>こう。",
     "ex_en": "Let us not only assert our own opinions, but also listen carefully to what the other person says."
   },
   {
@@ -8873,7 +8873,7 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "しゅふ",
     "ruby": "<ruby>主婦<rt>しゅふ</rt></ruby>",
     "meaning": "housewife; mistress",
-    "ex_ja": "<ruby>地域<rt>ちいき</rt></ruby>の<ruby>料理<rt>りょうり</rt></ruby><ruby>教室<rt>きょうしつ</rt></ruby>には<ruby>主婦<rt>しゅふ</rt></ruby>だけでなく<ruby>一人<rt>ひとり</rt></ruby><ruby>暮<rt>く</rt></ruby>らしの<ruby>学生<rt>がくせい</rt></ruby>も<ruby>多<rt>おお</rt></ruby>く<ruby>通<rt>かよ</rt></ruby>う。",
+    "ex_ja": "<ruby>地域<rt>ちいき</rt></ruby>の<ruby>料理<rt>りょうり</rt></ruby><ruby>教室<rt>きょうしつ</rt></ruby>には<ruby>主婦<rt>しゅふ</rt></ruby>だけでなく<ruby>一人暮<rt>ひとりぐ</rt></ruby>らしの<ruby>学生<rt>がくせい</rt></ruby>も<ruby>多<rt>おお</rt></ruby>く<ruby>通<rt>かよ</rt></ruby>う。",
     "ex_en": "Not only housewives, but also many students living alone attend the local cooking class."
   },
   {
@@ -8921,8 +8921,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "しゅんかん",
     "ruby": "<ruby>瞬間<rt>しゅんかん</rt></ruby>",
     "meaning": "moment; second; instant",
-    "ex_ja": "<ruby>夜空<rt>よぞら</rt></ruby>に<ruby>大<rt>おお</rt></ruby>きな<ruby>花火<rt>はなび</rt></ruby>が<ruby>上<rt>あ</rt></ruby>がった<ruby>瞬間<rt>しゅんかん</rt></ruby>、<ruby>会場<rt>かいじょう</rt></ruby>から<ruby>大<rt>おお</rt></ruby>きな<ruby>歓声<rt>かんせい</rt></ruby>が<ruby>沸<rt>わ</rt></ruby>き<ruby>起<rt>お</rt></ruby>こった。",
-    "ex_en": "The moment the huge fireworks went up into the night sky, a loud cheer erupted from the venue."
+    "ex_ja": "<ruby>夜<rt>よる</rt></ruby>の<ruby>空<rt>そら</rt></ruby>に<ruby>大<rt>おお</rt></ruby>きな<ruby>花火<rt>はなび</rt></ruby>が<ruby>上<rt>あ</rt></ruby>がった<ruby>瞬間<rt>しゅんかん</rt></ruby>、みんなから<ruby>大<rt>おお</rt></ruby>きな<ruby>声<rt>こえ</rt></ruby>が<ruby>出<rt>で</rt></ruby>た。",
+    "ex_en": "The moment the big fireworks went up into the night sky, everyone let out a loud shout."
   },
   {
     "id": "n3_v_0556_1",
@@ -8969,8 +8969,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "しょうがい",
     "ruby": "<ruby>生涯<rt>しょうがい</rt></ruby>",
     "meaning": "one's lifetime",
-    "ex_ja": "<ruby>彼<rt>かれ</rt></ruby>は<ruby>日本<rt>にほん</rt></ruby>の<ruby>伝統<rt>でんとう</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>工芸<rt>こうげい</rt></ruby><ruby>品<rt>ひん</rt></ruby>の<ruby>技術<rt>ぎじゅつ</rt></ruby>を<ruby>次<rt>つぎ</rt></ruby>の<ruby>世代<rt>せだい</rt></ruby>へ<ruby>伝<rt>つた</rt></ruby>えることに<ruby>生涯<rt>しょうがい</rt></ruby>を<ruby>捧<rt>ささ</rt></ruby>げた。",
-    "ex_en": "He devoted his entire lifetime to passing on traditional Japanese craft techniques to the next generation."
+    "ex_ja": "その<ruby>画家<rt>がか</rt></ruby>は<ruby>美<rt>うつく</rt></ruby>しい<ruby>自然<rt>しぜん</rt></ruby>の<ruby>絵<rt>え</rt></ruby>を<ruby>描<rt>か</rt></ruby>き<ruby>続<rt>つづ</rt></ruby>け、<ruby>生涯<rt>しょうがい</rt></ruby>で<ruby>千枚<rt>せんまい</rt></ruby><ruby>以上<rt>いじょう</rt></ruby>の<ruby>作品<rt>さくひん</rt></ruby>を<ruby>残<rt>のこ</rt></ruby>した。",
+    "ex_en": "That painter kept painting pictures of beautiful nature and left behind over a thousand works in his lifetime."
   },
   {
     "id": "n3_v_0559_1",
@@ -9161,8 +9161,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "しょうにん",
     "ruby": "<ruby>商人<rt>しょうにん</rt></ruby>",
     "meaning": "trader; shopkeeper; merchant",
-    "ex_ja": "<ruby>江戸<rt>えど</rt></ruby><ruby>時代<rt>じだい</rt></ruby>にはこの<ruby>港町<rt>みなとちょう</rt></ruby>に<ruby>多<rt>おお</rt></ruby>くの<ruby>商人<rt>しょうにん</rt></ruby>が<ruby>集<rt>あつ</rt></ruby>まり、<ruby>取引<rt>とりひき</rt></ruby>で<ruby>賑<rt>にぎ</rt></ruby>わっていた。",
-    "ex_en": "In the Edo period, many merchants gathered in this port town, and it bustled with trade."
+    "ex_ja": "<ruby>昔<rt>むかし</rt></ruby>はこの<ruby>港<rt>みなと</rt></ruby>の<ruby>町<rt>まち</rt></ruby>にたくさんの<ruby>商人<rt>しょうにん</rt></ruby>が<ruby>集<rt>あつ</rt></ruby>まり、とてもにぎやかだったそうだ。",
+    "ex_en": "In the old days, many merchants gathered in this port town, and it was reportedly very lively."
   },
   {
     "id": "n3_v_0571_1",
@@ -9193,8 +9193,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "しょうねん",
     "ruby": "<ruby>少年<rt>しょうねん</rt></ruby>",
     "meaning": "boys; juveniles",
-    "ex_ja": "<ruby>野球<rt>やきゅう</rt></ruby>のユニフォームを<ruby>着<rt>き</rt></ruby>た<ruby>少年<rt>しょうねん</rt></ruby>たちが<ruby>夕暮<rt>ゆうぐ</rt></ruby>れの<ruby>広場<rt>ひろば</rt></ruby>でボールを<ruby>追<rt>お</rt></ruby>う。",
-    "ex_en": "Boys wearing baseball uniforms chase a ball in the plaza at dusk."
+    "ex_ja": "<ruby>夕方<rt>ゆうがた</rt></ruby>の<ruby>公園<rt>こうえん</rt></ruby>で、<ruby>元気<rt>げんき</rt></ruby>な<ruby>少年<rt>しょうねん</rt></ruby>たちが<ruby>野球<rt>やきゅう</rt></ruby>の<ruby>練習<rt>れんしゅう</rt></ruby>をしている。",
+    "ex_en": "In the park in the evening, energetic boys are practicing baseball."
   },
   {
     "id": "n3_v_0573_1",
@@ -9385,8 +9385,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "しょくもつ",
     "ruby": "<ruby>食物<rt>しょくもつ</rt></ruby>",
     "meaning": "food; foodstuff",
-    "ex_ja": "よく<ruby>噛<rt>か</rt></ruby>んで<ruby>食物<rt>しょくもつ</rt></ruby>を<ruby>食<rt>た</rt></ruby>べることは<ruby>胃<rt>い</rt></ruby>や<ruby>腸<rt>ちょう</rt></ruby>の<ruby>消化<rt>しょうか</rt></ruby>を<ruby>助<rt>たす</rt></ruby>けるために<ruby>大切<rt>たいせつ</rt></ruby>だ。",
-    "ex_en": "Chewing food thoroughly is important for aiding digestion in the stomach and intestines."
+    "ex_ja": "<ruby>健康<rt>けんこう</rt></ruby>のためには、<ruby>栄養<rt>えいよう</rt></ruby>のバランスがいい<ruby>食物<rt>しょくもつ</rt></ruby>を<ruby>毎日<rt>まいにち</rt></ruby><ruby>食<rt>た</rt></ruby>べることが<ruby>大切<rt>たいせつ</rt></ruby>だ。",
+    "ex_en": "For your health, it is important to eat food with a good nutritional balance every day."
   },
   {
     "id": "n3_v_0585_1",
@@ -9481,8 +9481,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "しょもつ",
     "ruby": "<ruby>書物<rt>しょもつ</rt></ruby>",
     "meaning": "books",
-    "ex_ja": "<ruby>大学<rt>だいがく</rt></ruby>の<ruby>図書館<rt>としょかん</rt></ruby>には<ruby>百年<rt>ひゃくねん</rt></ruby><ruby>以上<rt>いじょう</rt></ruby><ruby>前<rt>まえ</rt></ruby>に<ruby>書<rt>か</rt></ruby>かれた<ruby>貴重<rt>きちょう</rt></ruby>な<ruby>書物<rt>しょもつ</rt></ruby>が<ruby>保管<rt>ほかん</rt></ruby>されている。",
-    "ex_en": "Valuable books written over a hundred years ago are preserved in the university library."
+    "ex_ja": "<ruby>大学<rt>だいがく</rt></ruby>の<ruby>図書館<rt>としょかん</rt></ruby>には、<ruby>百年<rt>ひゃくねん</rt></ruby><ruby>以上<rt>いじょう</rt></ruby><ruby>前<rt>まえ</rt></ruby>に<ruby>書<rt>か</rt></ruby>かれた<ruby>古<rt>ふる</rt></ruby>い<ruby>書物<rt>しょもつ</rt></ruby>が<ruby>大切<rt>たいせつ</rt></ruby>に<ruby>置<rt>お</rt></ruby>かれている。",
+    "ex_en": "Old books written over a hundred years ago are carefully kept in the university library."
   },
   {
     "id": "n3_v_0591_1",
@@ -9609,8 +9609,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "しんけん",
     "ruby": "<ruby>真剣<rt>しんけん</rt></ruby>",
     "meaning": "seriousness; earnestness",
-    "ex_ja": "<ruby>大会<rt>たいかい</rt></ruby>の<ruby>本番<rt>ほんばん</rt></ruby>を<ruby>来週<rt>らいしゅう</rt></ruby>に<ruby>控<rt>ひか</rt></ruby>え、<ruby>選手<rt>せんしゅ</rt></ruby>たちは<ruby>真剣<rt>しんけん</rt></ruby>な<ruby>表情<rt>ひょうじょう</rt></ruby>で<ruby>練習<rt>れんしゅう</rt></ruby>に<ruby>励<rt>はげ</rt></ruby>んでいる。",
-    "ex_en": "With the main tournament coming up next week, the players are practicing hard with serious expressions."
+    "ex_ja": "<ruby>来週<rt>らいしゅう</rt></ruby>の<ruby>試合<rt>しあい</rt></ruby>に<ruby>向<rt>む</rt></ruby>けて、<ruby>選手<rt>せんしゅ</rt></ruby>たちは<ruby>真剣<rt>しんけん</rt></ruby>な<ruby>顔<rt>かお</rt></ruby>で<ruby>毎日<rt>まいにち</rt></ruby><ruby>練習<rt>れんしゅう</rt></ruby>している。",
+    "ex_en": "Preparing for next week's match, the players are practicing every day with serious faces."
   },
   {
     "id": "n3_v_0599_1",
@@ -9721,8 +9721,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "しんぞう",
     "ruby": "<ruby>心臓<rt>しんぞう</rt></ruby>",
     "meaning": "heart",
-    "ex_ja": "<ruby>階段<rt>かいだん</rt></ruby>を<ruby>急<rt>いそ</rt></ruby>いで<ruby>駆<rt>か</rt></ruby>け<ruby>上<rt>あ</rt></ruby>がったら<ruby>心臓<rt>しんぞう</rt></ruby>がどきどきと<ruby>速<rt>はや</rt></ruby>く<ruby>打<rt>う</rt></ruby>ち<ruby>始<rt>はじ</rt></ruby>めました。",
-    "ex_en": "When I ran up the stairs in a hurry, my heart started beating fast."
+    "ex_ja": "たくさんの<ruby>人<rt>ひと</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>で<ruby>発表<rt>はっぴょう</rt></ruby>する<ruby>前<rt>まえ</rt></ruby>、<ruby>緊張<rt>きんちょう</rt></ruby>して<ruby>心臓<rt>しんぞう</rt></ruby>がどきどきした。",
+    "ex_en": "Before giving a presentation in front of many people, I got nervous and my heart pounded."
   },
   {
     "id": "n3_v_0606_1",
@@ -9801,8 +9801,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "しんぱん",
     "ruby": "<ruby>審判<rt>しんぱん</rt></ruby>",
     "meaning": "refereeing; trial; judgement; umpire; referee",
-    "ex_ja": "サッカーの<ruby>試合<rt>しあい</rt></ruby>で<ruby>審判<rt>しんぱん</rt></ruby>が<ruby>笛<rt>ふえ</rt></ruby>を<ruby>吹<rt>ふ</rt></ruby>き、<ruby>前半<rt>ぜんはん</rt></ruby>の<ruby>終了<rt>しゅうりょう</rt></ruby>を<ruby>選手<rt>せんしゅ</rt></ruby>たちに<ruby>告<rt>つ</rt></ruby>げた。",
-    "ex_en": "In the soccer match, the referee blew the whistle to signal the end of the first half to the players."
+    "ex_ja": "<ruby>野球<rt>やきゅう</rt></ruby>の<ruby>試合<rt>しあい</rt></ruby>で、<ruby>審判<rt>しんぱん</rt></ruby>が<ruby>大<rt>おお</rt></ruby>きな<ruby>声<rt>こえ</rt></ruby>で「アウト」と<ruby>言<rt>い</rt></ruby>った。",
+    "ex_en": "In the baseball game, the umpire called \"Out!\" in a loud voice."
   },
   {
     "id": "n3_v_0611_1",
@@ -9817,8 +9817,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "しんぽ",
     "ruby": "<ruby>進歩<rt>しんぽ</rt></ruby>",
     "meaning": "progress; development",
-    "ex_ja": "<ruby>医療<rt>いりょう</rt></ruby>の<ruby>技術<rt>ぎじゅつ</rt></ruby>が<ruby>目覚<rt>めざ</rt></ruby>ましい<ruby>進歩<rt>しんぽ</rt></ruby>を<ruby>遂<rt>と</rt></ruby>げ、<ruby>多<rt>おお</rt></ruby>くの<ruby>病気<rt>びょうき</rt></ruby>が<ruby>治<rt>なお</rt></ruby>るようになった。",
-    "ex_en": "Medical technology has made remarkable progress, allowing many illnesses to be cured."
+    "ex_ja": "<ruby>医療<rt>いりょう</rt></ruby>の<ruby>技術<rt>ぎじゅつ</rt></ruby>が<ruby>大<rt>おお</rt></ruby>きく<ruby>進歩<rt>しんぽ</rt></ruby>して、たくさんの<ruby>病気<rt>びょうき</rt></ruby>が<ruby>治<rt>なお</rt></ruby>るようになった。",
+    "ex_en": "Medical technology has made great progress, and many illnesses can now be cured."
   },
   {
     "id": "n3_v_0612_1",
@@ -9881,8 +9881,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "ジェットき",
     "ruby": "ジェット<ruby>機<rt>き</rt></ruby>",
     "meaning": "jet aeroplane",
-    "ex_ja": "<ruby>空港<rt>くうこう</rt></ruby>の<ruby>展望<rt>てんぼう</rt></ruby>デッキから<ruby>大<rt>おお</rt></ruby>きなジェット<ruby>機<rt>き</rt></ruby>が<ruby>力強<rt>ちからづよ</rt></ruby>く<ruby>離陸<rt>りりく</rt></ruby>するのを<ruby>見送<rt>みおく</rt></ruby>った。",
-    "ex_en": "From the airport observation deck, I watched a large jet airplane take off powerfully."
+    "ex_ja": "<ruby>空港<rt>くうこう</rt></ruby>の<ruby>屋上<rt>おくじょう</rt></ruby>から、<ruby>大<rt>おお</rt></ruby>きなジェット<ruby>機<rt>き</rt></ruby>が<ruby>空<rt>そら</rt></ruby>へ<ruby>飛<rt>と</rt></ruby>んでいくのを<ruby>見<rt>み</rt></ruby>た。",
+    "ex_en": "From the rooftop of the airport, I watched a large jet airplane fly up into the sky."
   },
   {
     "id": "n3_v_0616_1",
@@ -9945,8 +9945,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "じけん",
     "ruby": "<ruby>事件<rt>じけん</rt></ruby>",
     "meaning": "event; affair; incident",
-    "ex_ja": "<ruby>小説<rt>しょうせつ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で<ruby>名<rt>めい</rt></ruby><ruby>探偵<rt>たんてい</rt></ruby>が<ruby>不思議<rt>ふしぎ</rt></ruby>な<ruby>事件<rt>じけん</rt></ruby>の<ruby>謎<rt>なぞ</rt></ruby>を<ruby>鮮<rt>あざ</rt></ruby>やかな<ruby>推理<rt>すいり</rt></ruby>で<ruby>解<rt>と</rt></ruby>き<ruby>明<rt>あ</rt></ruby>かした。",
-    "ex_en": "In the novel, the famous detective solved the mystery of the strange incident with brilliant deduction."
+    "ex_ja": "この<ruby>小説<rt>しょうせつ</rt></ruby>は、<ruby>町<rt>まち</rt></ruby>で<ruby>起<rt>お</rt></ruby>きた<ruby>不思議<rt>ふしぎ</rt></ruby>な<ruby>事件<rt>じけん</rt></ruby>を<ruby>大学生<rt>だいがくせい</rt></ruby>が<ruby>調<rt>しら</rt></ruby>べる<ruby>話<rt>はなし</rt></ruby>です。",
+    "ex_en": "This novel is a story about a university student investigating a mysterious incident that happened in town."
   },
   {
     "id": "n3_v_0620_1",
@@ -10041,8 +10041,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "じたい",
     "ruby": "<ruby>事態<rt>じたい</rt></ruby>",
     "meaning": "situation; present state of affairs",
-    "ex_ja": "<ruby>大雪<rt>おおゆき</rt></ruby>で<ruby>電車<rt>でんしゃ</rt></ruby>が<ruby>止<rt>と</rt></ruby>まるという<ruby>大変<rt>たいへん</rt></ruby>な<ruby>事態<rt>じたい</rt></ruby>になったが、<ruby>落<rt>お</rt></ruby>ち<ruby>着<rt>つ</rt></ruby>いて<ruby>対応<rt>たいおう</rt></ruby>した。",
-    "ex_en": "Although it became a serious situation with trains stopped by heavy snow, we responded calmly."
+    "ex_ja": "<ruby>大雪<rt>おおゆき</rt></ruby>で<ruby>電車<rt>でんしゃ</rt></ruby>が<ruby>止<rt>と</rt></ruby>まるという<ruby>大変<rt>たいへん</rt></ruby>な<ruby>事態<rt>じたい</rt></ruby>になったが、みんな<ruby>落<rt>お</rt></ruby>ち<ruby>着<rt>つ</rt></ruby>いていた。",
+    "ex_en": "It became a serious situation with the trains stopped by heavy snow, but everyone stayed calm."
   },
   {
     "id": "n3_v_0626_1",
@@ -10105,8 +10105,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "じっし",
     "ruby": "<ruby>実施<rt>じっし</rt></ruby>",
     "meaning": "enforcement; enact; put into practice; carry out; operation",
-    "ex_ja": "<ruby>来週<rt>らいしゅう</rt></ruby>の<ruby>月曜日<rt>げつようび</rt></ruby>から<ruby>全校<rt>ぜんこう</rt></ruby><ruby>生徒<rt>せいと</rt></ruby>を<ruby>対象<rt>たいしょう</rt></ruby>とした<ruby>交通<rt>こうつう</rt></ruby><ruby>安全<rt>あんぜん</rt></ruby>の<ruby>講習<rt>こうしゅう</rt></ruby>を<ruby>実施<rt>じっし</rt></ruby>します。",
-    "ex_en": "Starting next Monday, we will conduct a traffic safety course for all students in the school."
+    "ex_ja": "<ruby>来週<rt>らいしゅう</rt></ruby>の<ruby>月曜日<rt>げつようび</rt></ruby>に、<ruby>生徒<rt>せいと</rt></ruby>みんなにアンケートを<ruby>実施<rt>じっし</rt></ruby>します。",
+    "ex_en": "Next Monday, we will conduct a survey for all the students."
   },
   {
     "id": "n3_v_0630_1",
@@ -10137,8 +10137,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "じつに",
     "ruby": "<ruby>実<rt>じつ</rt></ruby>に",
     "meaning": "indeed; truly; surely",
-    "ex_ja": "<ruby>彼<rt>かれ</rt></ruby>が<ruby>作<rt>つく</rt></ruby>った<ruby>木彫<rt>きぼ</rt></ruby>りの<ruby>置物<rt>おきもの</rt></ruby>は<ruby>実<rt>じつ</rt></ruby>に<ruby>精巧<rt>せいこう</rt></ruby>で、<ruby>本物<rt>ほんもの</rt></ruby>の<ruby>小鳥<rt>ことり</rt></ruby>のように<ruby>見<rt>み</rt></ruby>えた。",
-    "ex_en": "The wood-carved ornament he made was truly exquisite and looked just like a real little bird."
+    "ex_ja": "<ruby>彼<rt>かれ</rt></ruby>が<ruby>作<rt>つく</rt></ruby>った<ruby>木<rt>き</rt></ruby>の<ruby>小鳥<rt>ことり</rt></ruby>は<ruby>実<rt>じつ</rt></ruby>に<ruby>上手<rt>じょうず</rt></ruby>で、<ruby>本物<rt>ほんもの</rt></ruby>のように<ruby>見<rt>み</rt></ruby>えた。",
+    "ex_en": "The wooden little bird he made was truly well crafted and looked like a real one."
   },
   {
     "id": "n3_v_0632_1",
@@ -10169,8 +10169,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "じどう",
     "ruby": "<ruby>自動<rt>じどう</rt></ruby>",
     "meaning": "automatic; self-motion",
-    "ex_ja": "<ruby>建物<rt>たてもの</rt></ruby>の<ruby>入<rt>い</rt></ruby>り<ruby>口<rt>くち</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>に<ruby>立<rt>た</rt></ruby>つと、ガラスの<ruby>扉<rt>とびら</rt></ruby>が<ruby>自動<rt>じどう</rt></ruby>で<ruby>静<rt>しず</rt></ruby>かに<ruby>開<rt>あ</rt></ruby>きました。",
-    "ex_en": "When I stood in front of the building entrance, the glass doors quietly opened automatically."
+    "ex_ja": "<ruby>建物<rt>たてもの</rt></ruby>の<ruby>入口<rt>いりぐち</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>に<ruby>立<rt>た</rt></ruby>つと、ガラスのドアが<ruby>自動<rt>じどう</rt></ruby>で<ruby>静<rt>しず</rt></ruby>かに<ruby>開<rt>あ</rt></ruby>いた。",
+    "ex_en": "When I stood in front of the building's entrance, the glass door quietly opened automatically."
   },
   {
     "id": "n3_v_0634_1",
@@ -10281,8 +10281,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "じゅうし",
     "ruby": "<ruby>重視<rt>じゅうし</rt></ruby>",
     "meaning": "importance; stress; serious consideration",
-    "ex_ja": "<ruby>私<rt>わたし</rt></ruby>たちの<ruby>会社<rt>かいしゃ</rt></ruby>では<ruby>経験<rt>けいけん</rt></ruby>の<ruby>年数<rt>ねんすう</rt></ruby>よりも<ruby>仕事<rt>しごと</rt></ruby>への<ruby>熱意<rt>ねつい</rt></ruby>を<ruby>重視<rt>じゅうし</rt></ruby>して<ruby>採用<rt>さいよう</rt></ruby>する。",
-    "ex_en": "Our company places importance on enthusiasm for the work rather than years of experience when hiring."
+    "ex_ja": "<ruby>私<rt>わたし</rt></ruby>たちの<ruby>会社<rt>かいしゃ</rt></ruby>では、<ruby>値段<rt>ねだん</rt></ruby>の<ruby>安<rt>やす</rt></ruby>さよりも<ruby>安全<rt>あんぜん</rt></ruby>を<ruby>重視<rt>じゅうし</rt></ruby>して<ruby>商品<rt>しょうひん</rt></ruby>を<ruby>作<rt>つく</rt></ruby>っている。",
+    "ex_en": "At our company, we make products placing more importance on safety than on low prices."
   },
   {
     "id": "n3_v_0641_1",
@@ -10473,8 +10473,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "じょうきょう",
     "ruby": "<ruby>上京<rt>じょうきょう</rt></ruby>",
     "meaning": "proceeding to the capital (Tokyo)",
-    "ex_ja": "<ruby>彼<rt>かれ</rt></ruby>は<ruby>大学<rt>だいがく</rt></ruby>の<ruby>入学<rt>にゅうがく</rt></ruby>を<ruby>機<rt>き</rt></ruby>に<ruby>故郷<rt>こきょう</rt></ruby>の<ruby>鹿児島<rt>かごしま</rt></ruby>を<ruby>離<rt>はな</rt></ruby>れて<ruby>一人<rt>ひとり</rt></ruby>で<ruby>上京<rt>じょうきょう</rt></ruby>してきました。",
-    "ex_en": "Upon entering university, he left his hometown of Kagoshima and came up to Tokyo alone."
+    "ex_ja": "<ruby>彼<rt>かれ</rt></ruby>は<ruby>大学<rt>だいがく</rt></ruby>に<ruby>入<rt>はい</rt></ruby>るため、<ruby>九州<rt>きゅうしゅう</rt></ruby>から<ruby>一人<rt>ひとり</rt></ruby>で<ruby>上京<rt>じょうきょう</rt></ruby>してきた。",
+    "ex_en": "He came up to Tokyo alone from Kyushu to enter university."
   },
   {
     "id": "n3_v_0653_1",
@@ -10681,8 +10681,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "じょゆう",
     "ruby": "<ruby>女優<rt>じょゆう</rt></ruby>",
     "meaning": "actress",
-    "ex_ja": "<ruby>映画<rt>えいが</rt></ruby>で<ruby>主演<rt>しゅえん</rt></ruby>を<ruby>務<rt>つと</rt></ruby>めた<ruby>人気<rt>にんき</rt></ruby>の<ruby>女優<rt>じょゆう</rt></ruby>が<ruby>舞台<rt>ぶたい</rt></ruby><ruby>挨拶<rt>あいさつ</rt></ruby>で<ruby>観客<rt>かんきゃく</rt></ruby>に<ruby>笑顔<rt>えがお</rt></ruby>を<ruby>向<rt>む</rt></ruby>けた。",
-    "ex_en": "The popular actress who played the lead role in the movie smiled at the audience during the stage greeting."
+    "ex_ja": "あの<ruby>有名<rt>ゆうめい</rt></ruby>な<ruby>女優<rt>じょゆう</rt></ruby>が<ruby>出<rt>で</rt></ruby>ている<ruby>新<rt>あたら</rt></ruby>しい<ruby>映画<rt>えいが</rt></ruby>を、<ruby>週末<rt>しゅうまつ</rt></ruby>に<ruby>見<rt>み</rt></ruby>に<ruby>行<rt>い</rt></ruby>く<ruby>予定<rt>よてい</rt></ruby>だ。",
+    "ex_en": "I plan to go see the new movie starring that famous actress this weekend."
   },
   {
     "id": "n3_v_0666_1",
@@ -10857,8 +10857,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "すえ",
     "ruby": "<ruby>末<rt>すえ</rt></ruby>",
     "meaning": "the end of; powder",
-    "ex_ja": "<ruby>長<rt>なが</rt></ruby>い<ruby>話<rt>はな</rt></ruby>し<ruby>合<rt>あ</rt></ruby>いの<ruby>末<rt>すえ</rt></ruby>に、ようやく<ruby>全員<rt>ぜんいん</rt></ruby>が<ruby>納得<rt>なっとく</rt></ruby>できる<ruby>結論<rt>けつろん</rt></ruby>にたどり<ruby>着<rt>つ</rt></ruby>いた。",
-    "ex_en": "At the end of a long discussion, we finally reached a conclusion that everyone could agree on."
+    "ex_ja": "<ruby>長<rt>なが</rt></ruby>い<ruby>会議<rt>かいぎ</rt></ruby>の<ruby>末<rt>すえ</rt></ruby>に、ようやくみんなが<ruby>賛成<rt>さんせい</rt></ruby>できる<ruby>結論<rt>けつろん</rt></ruby>が<ruby>出<rt>で</rt></ruby>た。",
+    "ex_en": "At the end of a long meeting, we finally reached a conclusion that everyone could agree with."
   },
   {
     "id": "n3_v_0677_1",
@@ -10873,8 +10873,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "すがた",
     "ruby": "<ruby>姿<rt>すがた</rt></ruby>",
     "meaning": "figure; shape; appearance",
-    "ex_ja": "<ruby>遠<rt>とお</rt></ruby>くの<ruby>山<rt>やま</rt></ruby>の<ruby>頂<rt>いただき</rt></ruby>が<ruby>白<rt>しろ</rt></ruby>い<ruby>雪<rt>ゆき</rt></ruby>に<ruby>覆<rt>おお</rt></ruby>われた<ruby>美<rt>うつく</rt></ruby>しい<ruby>姿<rt>すがた</rt></ruby>を<ruby>電車<rt>でんしゃ</rt></ruby>の<ruby>窓<rt>まど</rt></ruby>から<ruby>眺<rt>なが</rt></ruby>めました。",
-    "ex_en": "From the train window, I gazed at the beautiful sight of the distant mountain peak covered in white snow."
+    "ex_ja": "<ruby>電車<rt>でんしゃ</rt></ruby>の<ruby>窓<rt>まど</rt></ruby>から、<ruby>白<rt>しろ</rt></ruby>い<ruby>雪<rt>ゆき</rt></ruby>が<ruby>積<rt>つ</rt></ruby>もった<ruby>富士山<rt>ふじさん</rt></ruby>の<ruby>美<rt>うつく</rt></ruby>しい<ruby>姿<rt>すがた</rt></ruby>が<ruby>見<rt>み</rt></ruby>えた。",
+    "ex_en": "From the train window, I could see the beautiful sight of Mount Fuji covered in white snow."
   },
   {
     "id": "n3_v_0678_1",
@@ -10905,8 +10905,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "すじ",
     "ruby": "<ruby>筋<rt>すじ</rt></ruby>",
     "meaning": "muscle; string; line",
-    "ex_ja": "<ruby>急<rt>きゅう</rt></ruby>に<ruby>重<rt>おも</rt></ruby>い<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>持<rt>も</rt></ruby>ち<ruby>上<rt>あ</rt></ruby>げたせいで、<ruby>肩<rt>かた</rt></ruby>の<ruby>筋<rt>すじ</rt></ruby>を<ruby>痛<rt>いた</rt></ruby>めて<ruby>病院<rt>びょういん</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きました。",
-    "ex_en": "Because I suddenly lifted heavy luggage, I strained a muscle in my shoulder and went to the hospital."
+    "ex_ja": "<ruby>運動<rt>うんどう</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>に、<ruby>足<rt>あし</rt></ruby>の<ruby>筋<rt>すじ</rt></ruby>をよく<ruby>伸<rt>の</rt></ruby>ばしておいた。",
+    "ex_en": "Before exercising, I stretched the muscles in my legs well."
   },
   {
     "id": "n3_v_0680_1",
@@ -10937,8 +10937,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "すでに",
     "ruby": "<ruby>既<rt>すで</rt></ruby>に",
     "meaning": "already; too late",
-    "ex_ja": "<ruby>急<rt>いそ</rt></ruby>いで<ruby>駅<rt>えき</rt></ruby>のホームへ<ruby>駆<rt>か</rt></ruby>け<ruby>上<rt>あ</rt></ruby>がったが、<ruby>電車<rt>でんしゃ</rt></ruby>は<ruby>既<rt>すで</rt></ruby>に<ruby>発車<rt>はっしゃ</rt></ruby>したあとだった。",
-    "ex_en": "I ran up to the station platform in a hurry, but the train had already departed."
+    "ex_ja": "<ruby>急<rt>いそ</rt></ruby>いで<ruby>駅<rt>えき</rt></ruby>のホームへ<ruby>走<rt>はし</rt></ruby>ったが、<ruby>電車<rt>でんしゃ</rt></ruby>は<ruby>既<rt>すで</rt></ruby>に<ruby>出発<rt>しゅっぱつ</rt></ruby>したあとだった。",
+    "ex_en": "I ran to the station platform in a hurry, but the train had already departed."
   },
   {
     "id": "n3_v_0682_1",
@@ -10953,8 +10953,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "すなわち",
     "ruby": "すなわち",
     "meaning": "that is; namely; i.e.",
-    "ex_ja": "<ruby>私<rt>わたし</rt></ruby>の<ruby>母<rt>はは</rt></ruby>の<ruby>兄<rt>あに</rt></ruby>、すなわち<ruby>私<rt>わたし</rt></ruby>の<ruby>伯父<rt>おじ</rt></ruby>は<ruby>北海道<rt>ほっかいどう</rt></ruby>でリンゴの<ruby>果樹<rt>かじゅ</rt></ruby><ruby>園<rt>えん</rt></ruby>を<ruby>営<rt>いとな</rt></ruby>んでいる。",
-    "ex_en": "My mother's older brother, that is, my uncle, runs an apple orchard in Hokkaido."
+    "ex_ja": "<ruby>母<rt>はは</rt></ruby>の<ruby>兄<rt>あに</rt></ruby>、すなわち<ruby>私<rt>わたし</rt></ruby>のおじは、<ruby>北海道<rt>ほっかいどう</rt></ruby>でりんごを<ruby>作<rt>つく</rt></ruby>っている。",
+    "ex_en": "My mother's older brother, that is, my uncle, grows apples in Hokkaido."
   },
   {
     "id": "n3_v_0683_1",
@@ -11001,7 +11001,7 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "すみ",
     "ruby": "<ruby>角<rt>すみ</rt></ruby>",
     "meaning": "horn",
-    "ex_ja": "<ruby>部屋<rt>へや</rt></ruby>の<ruby>角<rt>すみ</rt></ruby>に<ruby>小<rt>ちい</rt></ruby>さな<ruby>丸<rt>まる</rt></ruby>いテーブルを<ruby>置<rt>お</rt></ruby>いて<ruby>読書<rt>どくしょ</rt></ruby>のための<ruby>場所<rt>ばしょ</rt></ruby>を<ruby>作<rt>つく</rt></ruby>った。",
+    "ex_ja": "<ruby>部屋<rt>へや</rt></ruby>の<ruby>角<rt>かど</rt></ruby>に<ruby>小<rt>ちい</rt></ruby>さな<ruby>丸<rt>まる</rt></ruby>いテーブルを<ruby>置<rt>お</rt></ruby>いて<ruby>読書<rt>どくしょ</rt></ruby>のための<ruby>場所<rt>ばしょ</rt></ruby>を<ruby>作<rt>つく</rt></ruby>った。",
     "ex_en": "I placed a small round table in the corner of the room and created a spot for reading."
   },
   {
@@ -11065,8 +11065,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "せい",
     "ruby": "<ruby>性<rt>せい</rt></ruby>",
     "meaning": "sex; gender",
-    "ex_ja": "アンケート<ruby>用紙<rt>ようし</rt></ruby>の<ruby>最初<rt>さいしょ</rt></ruby>の<ruby>欄<rt>らん</rt></ruby>に<ruby>年齢<rt>ねんれい</rt></ruby>と<ruby>性<rt>せい</rt></ruby>を<ruby>記入<rt>きにゅう</rt></ruby>する<ruby>項目<rt>こうもく</rt></ruby>が<ruby>設<rt>もう</rt></ruby>けられている。",
-    "ex_en": "In the first section of the questionnaire form, there is an item for filling in age and gender."
+    "ex_ja": "アンケートの<ruby>最初<rt>さいしょ</rt></ruby>のところに、<ruby>年齢<rt>ねんれい</rt></ruby>と<ruby>性<rt>せい</rt></ruby>を<ruby>書<rt>か</rt></ruby>く<ruby>場所<rt>ばしょ</rt></ruby>がある。",
+    "ex_en": "At the beginning of the questionnaire, there is a place to write your age and gender."
   },
   {
     "id": "n3_v_0690_1",
@@ -11113,7 +11113,7 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "せい",
     "ruby": "<ruby>生<rt>せい</rt></ruby>",
     "meaning": "(1) draft (beer); (2) raw; unprocessed",
-    "ex_ja": "<ruby>港<rt>みなと</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くの<ruby>食堂<rt>しょくどう</rt></ruby>で、<ruby>朝<rt>あさ</rt></ruby><ruby>採<rt>と</rt></ruby>れたばかりの<ruby>生<rt>せい</rt></ruby>のウニを<ruby>丼<rt>どんぶり</rt></ruby>にして<ruby>味<rt>あじ</rt></ruby>わった。",
+    "ex_ja": "<ruby>港<rt>みなと</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くの<ruby>食堂<rt>しょくどう</rt></ruby>で、<ruby>朝<rt>あさ</rt></ruby><ruby>採<rt>と</rt></ruby>れたばかりの<ruby>生<rt>なま</rt></ruby>のウニを<ruby>丼<rt>どんぶり</rt></ruby>にして<ruby>味<rt>あじ</rt></ruby>わった。",
     "ex_en": "At a diner near the port, I savored freshly harvested raw sea urchin in a rice bowl."
   },
   {
@@ -11129,7 +11129,7 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "せい",
     "ruby": "<ruby>背<rt>せい</rt></ruby>",
     "meaning": "height; stature",
-    "ex_ja": "<ruby>弟<rt>おとうと</rt></ruby>はこの<ruby>一<rt>いち</rt></ruby><ruby>年間<rt>ねんかん</rt></ruby>で<ruby>急<rt>きゅう</rt></ruby>に<ruby>背<rt>せい</rt></ruby>が<ruby>伸<rt>の</rt></ruby>びて、ついに<ruby>父<rt>ちち</rt></ruby>の<ruby>身長<rt>しんちょう</rt></ruby>を<ruby>追<rt>お</rt></ruby>い<ruby>越<rt>こ</rt></ruby>した。",
+    "ex_ja": "<ruby>弟<rt>おとうと</rt></ruby>はこの<ruby>一<rt>いち</rt></ruby><ruby>年間<rt>ねんかん</rt></ruby>で<ruby>急<rt>きゅう</rt></ruby>に<ruby>背<rt>せ</rt></ruby>が<ruby>伸<rt>の</rt></ruby>びて、ついに<ruby>父<rt>ちち</rt></ruby>の<ruby>身長<rt>しんちょう</rt></ruby>を<ruby>追<rt>お</rt></ruby>い<ruby>越<rt>こ</rt></ruby>した。",
     "ex_en": "My younger brother suddenly grew taller over the past year and finally surpassed our father's height."
   },
   {
@@ -11273,8 +11273,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "せいさん",
     "ruby": "<ruby>精算<rt>せいさん</rt></ruby>",
     "meaning": "exact calculation, adjustment",
-    "ex_ja": "<ruby>改札<rt>かいさつ</rt></ruby>を<ruby>出<rt>で</rt></ruby>る<ruby>前<rt>まえ</rt></ruby>に<ruby>自動<rt>じどう</rt></ruby><ruby>券売<rt>けんばい</rt></ruby><ruby>機<rt>き</rt></ruby>で<ruby>乗<rt>の</rt></ruby>り<ruby>越<rt>こ</rt></ruby>し<ruby>分<rt>ぶん</rt></ruby>の<ruby>運賃<rt>うんちん</rt></ruby>を<ruby>精算<rt>せいさん</rt></ruby>してください。",
-    "ex_en": "Please settle the fare for the extra distance at the ticket machine before exiting the ticket gate."
+    "ex_ja": "<ruby>駅<rt>えき</rt></ruby>を<ruby>出<rt>で</rt></ruby>る<ruby>前<rt>まえ</rt></ruby>に、<ruby>機械<rt>きかい</rt></ruby>で<ruby>切符<rt>きっぷ</rt></ruby>の<ruby>足<rt>た</rt></ruby>りない<ruby>分<rt>ぶん</rt></ruby>を<ruby>精算<rt>せいさん</rt></ruby>してください。",
+    "ex_en": "Before leaving the station, please pay the remaining fare difference at the machine."
   },
   {
     "id": "n3_v_0703_1",
@@ -11385,8 +11385,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "せいちょう",
     "ruby": "<ruby>成長<rt>せいちょう</rt></ruby>",
     "meaning": "growth; grow to adulthood",
-    "ex_ja": "<ruby>春<rt>はる</rt></ruby>に<ruby>植<rt>う</rt></ruby>えたひまわりの<ruby>苗<rt>なえ</rt></ruby>が<ruby>夏<rt>なつ</rt></ruby>の<ruby>太陽<rt>たいよう</rt></ruby>を<ruby>浴<rt>あ</rt></ruby>びてぐんぐん<ruby>成長<rt>せいちょう</rt></ruby>していった。",
-    "ex_en": "The sunflower seedlings planted in spring soaked up the summer sun and grew rapidly."
+    "ex_ja": "<ruby>春<rt>はる</rt></ruby>に<ruby>植<rt>う</rt></ruby>えた<ruby>花<rt>はな</rt></ruby>が、<ruby>夏<rt>なつ</rt></ruby>の<ruby>太陽<rt>たいよう</rt></ruby>の<ruby>光<rt>ひかり</rt></ruby>でどんどん<ruby>成長<rt>せいちょう</rt></ruby>した。",
+    "ex_en": "The flowers planted in spring grew rapidly in the summer sunlight."
   },
   {
     "id": "n3_v_0710_1",
@@ -11417,8 +11417,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "せいねん",
     "ruby": "<ruby>青年<rt>せいねん</rt></ruby>",
     "meaning": "youth; young man",
-    "ex_ja": "<ruby>重<rt>おも</rt></ruby>い<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>持<rt>も</rt></ruby>って<ruby>階段<rt>かいだん</rt></ruby>で<ruby>困<rt>こま</rt></ruby>っていたお<ruby>年寄<rt>としよ</rt></ruby>りを<ruby>親切<rt>しんせつ</rt></ruby>な<ruby>青年<rt>せいねん</rt></ruby>が<ruby>助<rt>たす</rt></ruby>けていた。",
-    "ex_en": "A kind young man was helping an elderly person who was struggling on the stairs with heavy luggage."
+    "ex_ja": "<ruby>重<rt>おも</rt></ruby>い<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>持<rt>も</rt></ruby>って<ruby>階段<rt>かいだん</rt></ruby>で<ruby>困<rt>こま</rt></ruby>っていたおばあさんを、<ruby>親切<rt>しんせつ</rt></ruby>な<ruby>青年<rt>せいねん</rt></ruby>が<ruby>助<rt>たす</rt></ruby>けていた。",
+    "ex_en": "A kind young man was helping an elderly woman who was struggling on the stairs with heavy luggage."
   },
   {
     "id": "n3_v_0712_1",
@@ -11465,8 +11465,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "せいぶつ",
     "ruby": "<ruby>生物<rt>せいぶつ</rt></ruby>",
     "meaning": "raw food",
-    "ex_ja": "<ruby>南<rt>みなみ</rt></ruby>の<ruby>暖<rt>あたた</rt></ruby>かい<ruby>海<rt>うみ</rt></ruby>には<ruby>色<rt>いろ</rt></ruby><ruby>鮮<rt>あざ</rt></ruby>やかな<ruby>魚<rt>さかな</rt></ruby>やサンゴなど<ruby>多様<rt>たよう</rt></ruby>な<ruby>生物<rt>せいぶつ</rt></ruby>が<ruby>暮<rt>く</rt></ruby>らしている。",
-    "ex_en": "A wide variety of living creatures, such as colorful fish and coral, live in the warm southern seas."
+    "ex_ja": "<ruby>南<rt>みなみ</rt></ruby>の<ruby>暖<rt>あたた</rt></ruby>かい<ruby>海<rt>うみ</rt></ruby>には、きれいな<ruby>魚<rt>さかな</rt></ruby>などいろいろな<ruby>生物<rt>せいぶつ</rt></ruby>が<ruby>住<rt>す</rt></ruby>んでいる。",
+    "ex_en": "Various living creatures, such as colorful fish, live in the warm southern seas."
   },
   {
     "id": "n3_v_0715_1",
@@ -11481,8 +11481,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "せいめい",
     "ruby": "<ruby>生命<rt>せいめい</rt></ruby>",
     "meaning": "life; existence",
-    "ex_ja": "<ruby>豊<rt>ゆた</rt></ruby>かな<ruby>森<rt>もり</rt></ruby>と<ruby>清<rt>きよ</rt></ruby>らかな<ruby>水<rt>みず</rt></ruby>はすべての<ruby>動物<rt>どうぶつ</rt></ruby>の<ruby>生命<rt>せいめい</rt></ruby>を<ruby>支<rt>ささ</rt></ruby>える<ruby>大切<rt>たいせつ</rt></ruby>な<ruby>源<rt>みなもと</rt></ruby>です。",
-    "ex_en": "Rich forests and pure water are vital sources that support the life of all animals."
+    "ex_ja": "<ruby>豊<rt>ゆた</rt></ruby>かな<ruby>森<rt>もり</rt></ruby>ときれいな<ruby>水<rt>みず</rt></ruby>は、すべての<ruby>動物<rt>どうぶつ</rt></ruby>の<ruby>生命<rt>せいめい</rt></ruby>を<ruby>守<rt>まも</rt></ruby>るために<ruby>大切<rt>たいせつ</rt></ruby>です。",
+    "ex_en": "Rich forests and clean water are important for protecting the life of all animals."
   },
   {
     "id": "n3_v_0716_1",
@@ -11497,8 +11497,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "せき",
     "ruby": "<ruby>咳<rt>せき</rt></ruby>",
     "meaning": "cough",
-    "ex_ja": "<ruby>空気<rt>くうき</rt></ruby>が<ruby>乾燥<rt>かんそう</rt></ruby>していて<ruby>咳<rt>せき</rt></ruby>が<ruby>出<rt>で</rt></ruby>るので、<ruby>部屋<rt>へや</rt></ruby>に<ruby>加湿<rt>かしつ</rt></ruby><ruby>器<rt>き</rt></ruby>を<ruby>置<rt>お</rt></ruby>いて<ruby>喉<rt>のど</rt></ruby>をいたわる。",
-    "ex_en": "Because the air is dry and I have a cough, I put a humidifier in the room to soothe my throat."
+    "ex_ja": "<ruby>風邪<rt>かぜ</rt></ruby>をひいて<ruby>昨日<rt>きのう</rt></ruby>から<ruby>咳<rt>せき</rt></ruby>が<ruby>止<rt>と</rt></ruby>まらないので、<ruby>病院<rt>びょういん</rt></ruby>へ<ruby>行<rt>い</rt></ruby>った。",
+    "ex_en": "Because I caught a cold and my cough has not stopped since yesterday, I went to the hospital."
   },
   {
     "id": "n3_v_0717_1",
@@ -11529,8 +11529,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "せきにん",
     "ruby": "<ruby>責任<rt>せきにん</rt></ruby>",
     "meaning": "duty; responsibility",
-    "ex_ja": "<ruby>自分<rt>じぶん</rt></ruby>が<ruby>引<rt>ひ</rt></ruby>き<ruby>受<rt>う</rt></ruby>けた<ruby>仕事<rt>しごと</rt></ruby>は<ruby>最後<rt>さいご</rt></ruby>まで<ruby>責任<rt>せきにん</rt></ruby>を<ruby>持<rt>も</rt></ruby>ってやり<ruby>遂<rt>と</rt></ruby>げなければならない。",
-    "ex_en": "One must take responsibility and see any work one has undertaken through to the very end."
+    "ex_ja": "<ruby>約束<rt>やくそく</rt></ruby>した<ruby>仕事<rt>しごと</rt></ruby>は、<ruby>最後<rt>さいご</rt></ruby>まで<ruby>責任<rt>せきにん</rt></ruby>を<ruby>持<rt>も</rt></ruby>ってやらなければならない。",
+    "ex_en": "You must take responsibility and see through to the end any job you promised to do."
   },
   {
     "id": "n3_v_0719_1",
@@ -11545,8 +11545,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "せきゆ",
     "ruby": "<ruby>石油<rt>せきゆ</rt></ruby>",
     "meaning": "oil; petroleum; kerosene",
-    "ex_ja": "プラスチックや<ruby>化学<rt>かがく</rt></ruby><ruby>繊維<rt>せんい</rt></ruby>など、<ruby>身<rt>み</rt></ruby>の<ruby>回<rt>まわ</rt></ruby>りの<ruby>多<rt>おお</rt></ruby>くの<ruby>製品<rt>せいひん</rt></ruby>が<ruby>石油<rt>せきゆ</rt></ruby>から<ruby>作<rt>つく</rt></ruby>られる。",
-    "ex_en": "Many everyday products around us, such as plastics and synthetic fibers, are made from petroleum."
+    "ex_ja": "プラスチックなど、<ruby>私<rt>わたし</rt></ruby>たちの<ruby>生活<rt>せいかつ</rt></ruby>で<ruby>使<rt>つか</rt></ruby>うたくさんの<ruby>物<rt>もの</rt></ruby>が<ruby>石油<rt>せきゆ</rt></ruby>から<ruby>作<rt>つく</rt></ruby>られている。",
+    "ex_en": "Many things we use in our daily lives, such as plastic, are made from petroleum."
   },
   {
     "id": "n3_v_0720_1",
@@ -11609,8 +11609,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "せつ",
     "ruby": "<ruby>説<rt>せつ</rt></ruby>",
     "meaning": "theory",
-    "ex_ja": "<ruby>恐竜<rt>きょうりゅう</rt></ruby>がなぜ<ruby>地球<rt>ちきゅう</rt></ruby>から<ruby>姿<rt>すがた</rt></ruby>を<ruby>消<rt>け</rt></ruby>したのかについては<ruby>様々<rt>さまざま</rt></ruby>な<ruby>説<rt>せつ</rt></ruby>が<ruby>唱<rt>とな</rt></ruby>えられている。",
-    "ex_en": "Various theories have been proposed as to why dinosaurs disappeared from the earth."
+    "ex_ja": "なぜ<ruby>昔<rt>むかし</rt></ruby>の<ruby>大<rt>おお</rt></ruby>きな<ruby>動物<rt>どうぶつ</rt></ruby>が<ruby>地球<rt>ちきゅう</rt></ruby>からいなくなったのかについては、いろいろな<ruby>説<rt>せつ</rt></ruby>がある。",
+    "ex_en": "There are various theories about why the large animals of ancient times disappeared from the Earth."
   },
   {
     "id": "n3_v_0724_1",
@@ -11721,8 +11721,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "せんたく",
     "ruby": "<ruby>選択<rt>せんたく</rt></ruby>",
     "meaning": "selection; choice",
-    "ex_ja": "<ruby>将来<rt>しょうらい</rt></ruby>の<ruby>進路<rt>しんろ</rt></ruby>を<ruby>決<rt>き</rt></ruby>める<ruby>際<rt>さい</rt></ruby>には、<ruby>自分<rt>じぶん</rt></ruby>が<ruby>本当<rt>ほんとう</rt></ruby>にやりたい<ruby>道<rt>みち</rt></ruby>を<ruby>選択<rt>せんたく</rt></ruby>してほしい。",
-    "ex_en": "When deciding your future career path, I want you to choose the path you truly want to pursue."
+    "ex_ja": "<ruby>将来<rt>しょうらい</rt></ruby>の<ruby>仕事<rt>しごと</rt></ruby>を<ruby>決<rt>き</rt></ruby>めるときは、<ruby>自分<rt>じぶん</rt></ruby>が<ruby>本当<rt>ほんとう</rt></ruby>にやりたい<ruby>道<rt>みち</rt></ruby>を<ruby>選択<rt>せんたく</rt></ruby>してほしい。",
+    "ex_en": "When deciding on your future job, I want you to choose the path you truly want to take."
   },
   {
     "id": "n3_v_0731_1",
@@ -11801,8 +11801,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "ぜつめつ",
     "ruby": "<ruby>絶滅<rt>ぜつめつ</rt></ruby>",
     "meaning": "destruction; extinction",
-    "ex_ja": "<ruby>森<rt>もり</rt></ruby>の<ruby>環境<rt>かんきょう</rt></ruby>を<ruby>守<rt>まも</rt></ruby>り、<ruby>絶滅<rt>ぜつめつ</rt></ruby>の<ruby>恐<rt>おそ</rt></ruby>れがある<ruby>珍<rt>めずら</rt></ruby>しい<ruby>鳥<rt>とり</rt></ruby>や<ruby>動物<rt>どうぶつ</rt></ruby>たちを<ruby>保護<rt>ほご</rt></ruby>しよう。",
-    "ex_en": "Let us protect the forest environment and conserve rare birds and animals that are in danger of extinction."
+    "ex_ja": "<ruby>森<rt>もり</rt></ruby>の<ruby>自然<rt>しぜん</rt></ruby>を<ruby>守<rt>まも</rt></ruby>って、<ruby>絶滅<rt>ぜつめつ</rt></ruby>しそうな<ruby>珍<rt>めずら</rt></ruby>しい<ruby>動物<rt>どうぶつ</rt></ruby>たちを<ruby>大切<rt>たいせつ</rt></ruby>にしよう。",
+    "ex_en": "Let's protect the forest's nature and take good care of the rare animals that are in danger of extinction."
   },
   {
     "id": "n3_v_0736_1",
@@ -11817,8 +11817,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "ぜひ",
     "ruby": "<ruby>是非<rt>ぜひ</rt></ruby>",
     "meaning": "certainly; without fail",
-    "ex_ja": "<ruby>近<rt>ちか</rt></ruby>くへお<ruby>越<rt>こ</rt></ruby>しの<ruby>際<rt>さい</rt></ruby>は<ruby>是非<rt>ぜひ</rt></ruby>うちの<ruby>新<rt>あたら</rt></ruby>しいお<ruby>店<rt>みせ</rt></ruby>にも<ruby>気軽<rt>きがる</rt></ruby>にお<ruby>立<rt>た</rt></ruby>ち<ruby>寄<rt>よ</rt></ruby>りください。",
-    "ex_en": "When you come to the neighborhood, please by all means feel free to drop by our new shop."
+    "ex_ja": "<ruby>近<rt>ちか</rt></ruby>くに<ruby>来<rt>き</rt></ruby>たときは、<ruby>是非<rt>ぜひ</rt></ruby>わたしの<ruby>新<rt>あたら</rt></ruby>しいお<ruby>店<rt>みせ</rt></ruby>にも<ruby>遊<rt>あそ</rt></ruby>びに<ruby>来<rt>き</rt></ruby>てください。",
+    "ex_en": "When you come nearby, please definitely come visit my new shop too."
   },
   {
     "id": "n3_v_0737_1",
@@ -11849,8 +11849,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "ぜん",
     "ruby": "<ruby>善<rt>ぜん</rt></ruby>",
     "meaning": "good; goodness; right; virtue",
-    "ex_ja": "<ruby>物語<rt>ものがたり</rt></ruby>の<ruby>最後<rt>さいご</rt></ruby>には<ruby>善<rt>ぜん</rt></ruby>の<ruby>心<rt>こころ</rt></ruby>を<ruby>持<rt>も</rt></ruby>つ<ruby>主人公<rt>しゅじんこう</rt></ruby>が<ruby>困難<rt>こんなん</rt></ruby>を<ruby>乗<rt>の</rt></ruby>り<ruby>越<rt>こ</rt></ruby>えて<ruby>平和<rt>へいわ</rt></ruby>を<ruby>取<rt>と</rt></ruby>り<ruby>戻<rt>もど</rt></ruby>す。",
-    "ex_en": "At the end of the story, the protagonist with a good heart overcomes difficulties and restores peace."
+    "ex_ja": "この<ruby>物語<rt>ものがたり</rt></ruby>では、<ruby>善<rt>ぜん</rt></ruby>の<ruby>心<rt>こころ</rt></ruby>を<ruby>持<rt>も</rt></ruby>つ<ruby>主人公<rt>しゅじんこう</rt></ruby>が<ruby>最後<rt>さいご</rt></ruby>にみんなを<ruby>幸<rt>しあわ</rt></ruby>せにする。",
+    "ex_en": "In this story, the protagonist with a good heart makes everyone happy in the end."
   },
   {
     "id": "n3_v_0739_1",
@@ -11865,8 +11865,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "ぜんいん",
     "ruby": "<ruby>全員<rt>ぜんいん</rt></ruby>",
     "meaning": "all members (unanimity); all hands; the whole crew",
-    "ex_ja": "クラスの<ruby>全員<rt>ぜんいん</rt></ruby>で<ruby>力<rt>ちから</rt></ruby>を<ruby>合<rt>あ</rt></ruby>わせて<ruby>準備<rt>じゅんび</rt></ruby>した<ruby>文化<rt>ぶんか</rt></ruby><ruby>祭<rt>さい</rt></ruby>の<ruby>展示<rt>てんじ</rt></ruby>が<ruby>大<rt>だい</rt></ruby><ruby>成功<rt>せいこう</rt></ruby>を<ruby>収<rt>おさ</rt></ruby>めた。",
-    "ex_en": "The cultural festival exhibition prepared by all members of the class working together was a great success."
+    "ex_ja": "クラスの<ruby>全員<rt>ぜんいん</rt></ruby>で<ruby>力<rt>ちから</rt></ruby>を<ruby>合<rt>あ</rt></ruby>わせて<ruby>準備<rt>じゅんび</rt></ruby>した<ruby>劇<rt>げき</rt></ruby>の<ruby>発表<rt>はっぴょう</rt></ruby>が<ruby>成功<rt>せいこう</rt></ruby>した。",
+    "ex_en": "The play performance that all members of the class worked together to prepare succeeded."
   },
   {
     "id": "n3_v_0740_1",
@@ -11913,7 +11913,7 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "ぜんしん",
     "ruby": "<ruby>前進<rt>ぜんしん</rt></ruby>",
     "meaning": "advance; drive; progress",
-    "ex_ja": "<ruby>失敗<rt>しっぱい</rt></ruby>を<ruby>恐<rt>おそ</rt></ruby>れずに<ruby>一<rt>いち</rt></ruby><ruby>歩<rt>ほ</rt></ruby>ずつでも<ruby>目標<rt>もくひょう</rt></ruby>に<ruby>向<rt>む</rt></ruby>かって<ruby>前進<rt>ぜんしん</rt></ruby>し<ruby>続<rt>つづ</rt></ruby>けることが<ruby>大切<rt>たいせつ</rt></ruby>だ。",
+    "ex_ja": "<ruby>失敗<rt>しっぱい</rt></ruby>を<ruby>恐<rt>おそ</rt></ruby>れずに<ruby>一歩<rt>いっぽ</rt></ruby>ずつでも<ruby>目標<rt>もくひょう</rt></ruby>に<ruby>向<rt>む</rt></ruby>かって<ruby>前進<rt>ぜんしん</rt></ruby>し<ruby>続<rt>つづ</rt></ruby>けることが<ruby>大切<rt>たいせつ</rt></ruby>だ。",
     "ex_en": "It is important to keep moving forward toward your goal step by step without fearing failure."
   },
   {
@@ -12009,7 +12009,7 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "そうぞう",
     "ruby": "<ruby>想像<rt>そうぞう</rt></ruby>",
     "meaning": "imagination; guess",
-    "ex_ja": "<ruby>百年<rt>ひゃくねん</rt></ruby><ruby>後<rt>あと</rt></ruby>の<ruby>未来<rt>みらい</rt></ruby>の<ruby>街<rt>まち</rt></ruby>がどのようになっているか<ruby>自由<rt>じゆう</rt></ruby>に<ruby>想像<rt>そうぞう</rt></ruby>して<ruby>絵<rt>え</rt></ruby>を<ruby>描<rt>えが</rt></ruby>いた。",
+    "ex_ja": "<ruby>百年後<rt>ひゃくねんご</rt></ruby>の<ruby>未来<rt>みらい</rt></ruby>の<ruby>街<rt>まち</rt></ruby>がどのようになっているか<ruby>自由<rt>じゆう</rt></ruby>に<ruby>想像<rt>そうぞう</rt></ruby>して<ruby>絵<rt>え</rt></ruby>を<ruby>描<rt>えが</rt></ruby>いた。",
     "ex_en": "I freely imagined what a city a hundred years in the future would look like and drew a picture."
   },
   {
@@ -12057,8 +12057,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "そうち",
     "ruby": "<ruby>装置<rt>そうち</rt></ruby>",
     "meaning": "equipment; installation; apparatus",
-    "ex_ja": "<ruby>建物<rt>たてもの</rt></ruby>の<ruby>天井<rt>てんじょう</rt></ruby>には<ruby>火災<rt>かさい</rt></ruby>の<ruby>煙<rt>けむり</rt></ruby>を<ruby>素早<rt>すばや</rt></ruby>く<ruby>感知<rt>かんち</rt></ruby>する<ruby>安全<rt>あんぜん</rt></ruby>の<ruby>装置<rt>そうち</rt></ruby>が<ruby>取<rt>と</rt></ruby>り<ruby>付<rt>つ</rt></ruby>けられている。",
-    "ex_en": "A safety device that quickly detects fire smoke is installed on the ceiling of the building."
+    "ex_ja": "この<ruby>建物<rt>たてもの</rt></ruby>には、<ruby>火事<rt>かじ</rt></ruby>の<ruby>煙<rt>けむり</rt></ruby>をすぐに<ruby>見<rt>み</rt></ruby>つける<ruby>安全<rt>あんぜん</rt></ruby>な<ruby>装置<rt>そうち</rt></ruby>がついている。",
+    "ex_en": "This building is equipped with a safety device that immediately detects fire smoke."
   },
   {
     "id": "n3_v_0752_1",
@@ -12121,8 +12121,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "そこ",
     "ruby": "<ruby>底<rt>そこ</rt></ruby>",
     "meaning": "bottom; sole",
-    "ex_ja": "<ruby>水<rt>みず</rt></ruby>が<ruby>透<rt>す</rt></ruby>き<ruby>通<rt>とお</rt></ruby>っていて、<ruby>湖<rt>みずうみ</rt></ruby>の<ruby>深<rt>ふか</rt></ruby>い<ruby>底<rt>そこ</rt></ruby>に<ruby>沈<rt>しず</rt></ruby>んでいる<ruby>小石<rt>こいし</rt></ruby>までくっきり<ruby>見<rt>み</rt></ruby>える。",
-    "ex_en": "The water is crystal clear, so even the pebbles resting at the deep bottom of the lake are clearly visible."
+    "ex_ja": "<ruby>水<rt>みず</rt></ruby>がとてもきれいなので、<ruby>湖<rt>みずうみ</rt></ruby>の<ruby>底<rt>そこ</rt></ruby>にある<ruby>小<rt>ちい</rt></ruby>さな<ruby>石<rt>いし</rt></ruby>まではっきり<ruby>見<rt>み</rt></ruby>える。",
+    "ex_en": "Because the water is very clear, you can clearly see even the small stones at the bottom of the lake."
   },
   {
     "id": "n3_v_0756_1",
@@ -12377,8 +12377,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "そんけい",
     "ruby": "<ruby>尊敬<rt>そんけい</rt></ruby>",
     "meaning": "respect; esteem; reverence; honour",
-    "ex_ja": "どんな<ruby>人<rt>ひと</rt></ruby>に<ruby>対<rt>たい</rt></ruby>しても<ruby>誠実<rt>せいじつ</rt></ruby>に<ruby>接<rt>せっ</rt></ruby>する<ruby>父<rt>ちち</rt></ruby>の<ruby>姿<rt>すがた</rt></ruby>を<ruby>私<rt>わたし</rt></ruby>は<ruby>心<rt>こころ</rt></ruby>から<ruby>尊敬<rt>そんけい</rt></ruby>しています。",
-    "ex_en": "I sincerely respect my father for the way he treats everyone with honesty."
+    "ex_ja": "どんな<ruby>人<rt>ひと</rt></ruby>にもいつも<ruby>親切<rt>しんせつ</rt></ruby>な<ruby>父<rt>ちち</rt></ruby>のことを、<ruby>私<rt>わたし</rt></ruby>は<ruby>心<rt>こころ</rt></ruby>から<ruby>尊敬<rt>そんけい</rt></ruby>しています。",
+    "ex_en": "I sincerely respect my father, who is always kind to everyone."
   },
   {
     "id": "n3_v_0772_1",
@@ -12393,8 +12393,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "そんざい",
     "ruby": "<ruby>存在<rt>そんざい</rt></ruby>",
     "meaning": "existence; being",
-    "ex_ja": "<ruby>困<rt>こま</rt></ruby>ったときにいつも<ruby>励<rt>はげ</rt></ruby>ましてくれる<ruby>友人<rt>ゆうじん</rt></ruby>は<ruby>私<rt>わたし</rt></ruby>にとってかけがえのない<ruby>存在<rt>そんざい</rt></ruby>だ。",
-    "ex_en": "Friends who always encourage me when I am in trouble are an irreplaceable presence to me."
+    "ex_ja": "<ruby>困<rt>こま</rt></ruby>ったときにいつも<ruby>助<rt>たす</rt></ruby>けてくれる<ruby>友達<rt>ともだち</rt></ruby>は、<ruby>私<rt>わたし</rt></ruby>にとってとても<ruby>大切<rt>たいせつ</rt></ruby>な<ruby>存在<rt>そんざい</rt></ruby>だ。",
+    "ex_en": "Friends who always help me when I am in trouble are a very important presence to me."
   },
   {
     "id": "n3_v_0773_1",
@@ -12409,8 +12409,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "そんちょう",
     "ruby": "<ruby>尊重<rt>そんちょう</rt></ruby>",
     "meaning": "respect; esteem; regard",
-    "ex_ja": "<ruby>話<rt>はな</rt></ruby>し<ruby>合<rt>あ</rt></ruby>いでは<ruby>自分<rt>じぶん</rt></ruby>の<ruby>考<rt>かんが</rt></ruby>えだけでなく、<ruby>相手<rt>あいて</rt></ruby>の<ruby>意見<rt>いけん</rt></ruby>も<ruby>尊重<rt>そんちょう</rt></ruby>することが<ruby>大切<rt>たいせつ</rt></ruby>だ。",
-    "ex_en": "In a discussion, it is important to respect the other person's opinion as well as your own thoughts."
+    "ex_ja": "<ruby>自分<rt>じぶん</rt></ruby>の<ruby>考<rt>かんが</rt></ruby>えだけでなく、<ruby>相手<rt>あいて</rt></ruby>の<ruby>意見<rt>いけん</rt></ruby>も<ruby>尊重<rt>そんちょう</rt></ruby>することが<ruby>大切<rt>たいせつ</rt></ruby>だ。",
+    "ex_en": "It is important to respect the other person's opinion as well as your own thoughts."
   },
   {
     "id": "n3_v_0774_1",
@@ -12473,8 +12473,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "た",
     "ruby": "<ruby>田<rt>た</rt></ruby>",
     "meaning": "rice field",
-    "ex_ja": "<ruby>五月<rt>ごがつ</rt></ruby>になると<ruby>農家<rt>のうか</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>たちが<ruby>水<rt>みず</rt></ruby>を<ruby>張<rt>は</rt></ruby>った<ruby>田<rt>た</rt></ruby>に<ruby>稲<rt>いね</rt></ruby>の<ruby>苗<rt>なえ</rt></ruby>を<ruby>綺麗<rt>きれい</rt></ruby>に<ruby>植<rt>う</rt></ruby>えていく。",
-    "ex_en": "When May arrives, farmers neatly plant rice seedlings into the water-filled rice fields."
+    "ex_ja": "<ruby>秋<rt>あき</rt></ruby>になると、<ruby>広<rt>ひろ</rt></ruby>い<ruby>田<rt>た</rt></ruby>でおいしいお<ruby>米<rt>こめ</rt></ruby>がたくさんとれる。",
+    "ex_en": "When autumn comes, a lot of delicious rice is harvested in the wide rice fields."
   },
   {
     "id": "n3_v_0778_1",
@@ -12537,8 +12537,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "たいおん",
     "ruby": "<ruby>体温<rt>たいおん</rt></ruby>",
     "meaning": "temperature (body)",
-    "ex_ja": "<ruby>少<rt>すこ</rt></ruby>し<ruby>寒気<rt>さむけ</rt></ruby>がしたので<ruby>体温<rt>たいおん</rt></ruby>を<ruby>測<rt>はか</rt></ruby>ってみたら、いつもより<ruby>少<rt>すこ</rt></ruby>し<ruby>熱<rt>ねつ</rt></ruby>が<ruby>高<rt>たか</rt></ruby>かった。",
-    "ex_en": "Because I felt a slight chill, I took my body temperature and found it was slightly higher than usual."
+    "ex_ja": "<ruby>少<rt>すこ</rt></ruby>し<ruby>頭<rt>あたま</rt></ruby>が<ruby>痛<rt>いた</rt></ruby>かったので<ruby>体温<rt>たいおん</rt></ruby>を<ruby>測<rt>はか</rt></ruby>ってみたら、いつもより<ruby>熱<rt>ねつ</rt></ruby>が<ruby>高<rt>たか</rt></ruby>かった。",
+    "ex_en": "Because my head hurt a little, I took my body temperature and found that my fever was higher than usual."
   },
   {
     "id": "n3_v_0782_1",
@@ -12569,8 +12569,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "たいき",
     "ruby": "<ruby>大気<rt>たいき</rt></ruby>",
     "meaning": "atmosphere",
-    "ex_ja": "<ruby>地球<rt>ちきゅう</rt></ruby>を<ruby>取<rt>と</rt></ruby>り<ruby>巻<rt>ま</rt></ruby>く<ruby>大気<rt>たいき</rt></ruby>があるおかげで、<ruby>私<rt>わたし</rt></ruby>たちは<ruby>呼吸<rt>こきゅう</rt></ruby>をして<ruby>生<rt>い</rt></ruby>きることができる。",
-    "ex_en": "Thanks to the atmosphere surrounding the earth, we are able to breathe and live."
+    "ex_ja": "<ruby>地球<rt>ちきゅう</rt></ruby>のまわりに<ruby>大気<rt>たいき</rt></ruby>があるおかげで、<ruby>私<rt>わたし</rt></ruby>たちは<ruby>生<rt>い</rt></ruby>きることができる。",
+    "ex_en": "Thanks to the atmosphere around the earth, we are able to live."
   },
   {
     "id": "n3_v_0784_1",
@@ -12617,8 +12617,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "たいし",
     "ruby": "<ruby>大使<rt>たいし</rt></ruby>",
     "meaning": "ambassador",
-    "ex_ja": "<ruby>国際<rt>こくさい</rt></ruby><ruby>文化<rt>ぶんか</rt></ruby>フェスティバルの<ruby>会場<rt>かいじょう</rt></ruby>に<ruby>各国<rt>かっこく</rt></ruby>の<ruby>親善<rt>しんぜん</rt></ruby>の<ruby>大使<rt>たいし</rt></ruby>が<ruby>招<rt>まね</rt></ruby>かれて<ruby>交流<rt>こうりゅう</rt></ruby>した。",
-    "ex_en": "Goodwill ambassadors from various countries were invited to the international cultural festival venue and interacted with visitors."
+    "ex_ja": "<ruby>国際<rt>こくさい</rt></ruby><ruby>会議<rt>かいぎ</rt></ruby>の<ruby>会場<rt>かいじょう</rt></ruby>にいろいろな<ruby>国<rt>くに</rt></ruby>の<ruby>大使<rt>たいし</rt></ruby>が<ruby>来<rt>き</rt></ruby>て、あいさつをした。",
+    "ex_en": "Ambassadors from various countries came to the international conference venue and gave greetings."
   },
   {
     "id": "n3_v_0787_1",
@@ -12713,8 +12713,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "たいど",
     "ruby": "<ruby>態度<rt>たいど</rt></ruby>",
     "meaning": "attitude; manner",
-    "ex_ja": "<ruby>相手<rt>あいて</rt></ruby>の<ruby>話<rt>はなし</rt></ruby>を<ruby>真剣<rt>しんけん</rt></ruby>に<ruby>聞<rt>き</rt></ruby>く<ruby>態度<rt>たいど</rt></ruby>は、<ruby>言葉<rt>ことば</rt></ruby><ruby>以上<rt>いじょう</rt></ruby>に<ruby>信頼<rt>しんらい</rt></ruby><ruby>関係<rt>かんけい</rt></ruby>を<ruby>深<rt>ふか</rt></ruby>めてくれます。",
-    "ex_en": "An attitude of listening earnestly to the other person deepens trust even more than words."
+    "ex_ja": "<ruby>相手<rt>あいて</rt></ruby>の<ruby>話<rt>はなし</rt></ruby>をまじめに<ruby>聞<rt>き</rt></ruby>く<ruby>態度<rt>たいど</rt></ruby>は、とても<ruby>大切<rt>たいせつ</rt></ruby>だと<ruby>思<rt>おも</rt></ruby>います。",
+    "ex_en": "I think an attitude of listening seriously to what the other person says is very important."
   },
   {
     "id": "n3_v_0793_1",
@@ -12825,8 +12825,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "たく",
     "ruby": "<ruby>宅<rt>たく</rt></ruby>",
     "meaning": "house; home; husband",
-    "ex_ja": "<ruby>本日<rt>ほんじつ</rt></ruby>お<ruby>届<rt>とど</rt></ruby>けした<ruby>荷物<rt>にもつ</rt></ruby>はご<ruby>不在<rt>ふざい</rt></ruby>でしたので、お<ruby>隣<rt>となり</rt></ruby>の<ruby>佐藤<rt>さとう</rt></ruby><ruby>様<rt>さま</rt></ruby>の<ruby>宅<rt>たく</rt></ruby>へ<ruby>預<rt>あづ</rt></ruby>けました。",
-    "ex_en": "Because you were away when the parcel was delivered today, we left it at your neighbor Mr. Sato's house."
+    "ex_ja": "<ruby>昨日<rt>きのう</rt></ruby>、<ruby>先生<rt>せんせい</rt></ruby>のお<ruby>宅<rt>たく</rt></ruby>に<ruby>行<rt>い</rt></ruby>って、<ruby>日本語<rt>にほんご</rt></ruby>の<ruby>本<rt>ほん</rt></ruby>を<ruby>借<rt>か</rt></ruby>りました。",
+    "ex_en": "Yesterday I went to my teacher's house and borrowed a Japanese book."
   },
   {
     "id": "n3_v_0800_1",
@@ -12889,8 +12889,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "ただ",
     "ruby": "<ruby>唯<rt>ただ</rt></ruby>",
     "meaning": "free of charge; mere; sole; only; usual; common",
-    "ex_ja": "<ruby>彼<rt>かれ</rt></ruby>は<ruby>言<rt>い</rt></ruby>い<ruby>訳<rt>わけ</rt></ruby>を<ruby>一切<rt>いっさい</rt></ruby>せず、<ruby>唯<rt>ただ</rt></ruby><ruby>黙々<rt>もくもく</rt></ruby>と<ruby>自分<rt>じぶん</rt></ruby>のやるべき<ruby>練習<rt>れんしゅう</rt></ruby>を<ruby>続<rt>つづ</rt></ruby>けていた。",
-    "ex_en": "Without making any excuses at all, he simply continued the practice he needed to do in silence."
+    "ex_ja": "<ruby>彼<rt>かれ</rt></ruby>は<ruby>何<rt>なに</rt></ruby>も<ruby>言<rt>い</rt></ruby>わずに、<ruby>唯<rt>ただ</rt></ruby><ruby>静<rt>しず</rt></ruby>かに<ruby>毎日<rt>まいにち</rt></ruby>の<ruby>練習<rt>れんしゅう</rt></ruby>を<ruby>続<rt>つづ</rt></ruby>けていた。",
+    "ex_en": "Without saying anything, he simply continued his daily practice quietly."
   },
   {
     "id": "n3_v_0804_1",
@@ -12921,8 +12921,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "たちあがる",
     "ruby": "<ruby>立<rt>た</rt></ruby>ち<ruby>上<rt>あ</rt></ruby>がる",
     "meaning": "to stand up; to get to one's feet",
-    "ex_ja": "<ruby>電車<rt>でんしゃ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>でお<ruby>年寄<rt>としよ</rt></ruby>りが<ruby>乗<rt>の</rt></ruby>ってきたので、すぐに<ruby>席<rt>せき</rt></ruby>から<ruby>立<rt>た</rt></ruby>ち<ruby>上<rt>あ</rt></ruby>がって<ruby>譲<rt>ゆず</rt></ruby>った。",
-    "ex_en": "When an elderly person boarded the train, I immediately stood up from my seat and offered it."
+    "ex_ja": "<ruby>電車<rt>でんしゃ</rt></ruby>に<ruby>小<rt>ちい</rt></ruby>さな<ruby>子供<rt>こども</rt></ruby>を<ruby>連<rt>つ</rt></ruby>れたお<ruby>母<rt>かあ</rt></ruby>さんが<ruby>乗<rt>の</rt></ruby>ってきたので、すぐに<ruby>席<rt>せき</rt></ruby>から<ruby>立<rt>た</rt></ruby>ち<ruby>上<rt>あ</rt></ruby>がった。",
+    "ex_en": "When a mother with a small child boarded the train, I immediately stood up from my seat."
   },
   {
     "id": "n3_v_0806_1",
@@ -12969,8 +12969,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "たとえ",
     "ruby": "たとえ",
     "meaning": "simile; metaphor; allegory",
-    "ex_ja": "<ruby>難<rt>むずか</rt></ruby>しい<ruby>科学<rt>かがく</rt></ruby>の<ruby>仕組<rt>しく</rt></ruby>みを<ruby>身近<rt>みぢか</rt></ruby>な<ruby>料理<rt>りょうり</rt></ruby>のたとえを<ruby>使<rt>つか</rt></ruby>って<ruby>分<rt>わ</rt></ruby>かりやすく<ruby>説明<rt>せつめい</rt></ruby>した。",
-    "ex_en": "He explained the complex scientific mechanism in an easy-to-understand way using a familiar cooking metaphor."
+    "ex_ja": "<ruby>難<rt>むずか</rt></ruby>しい<ruby>科学<rt>かがく</rt></ruby>の<ruby>話<rt>はなし</rt></ruby>を、<ruby>料理<rt>りょうり</rt></ruby>のたとえを<ruby>使<rt>つか</rt></ruby>って<ruby>分<rt>わ</rt></ruby>かりやすく<ruby>説明<rt>せつめい</rt></ruby>した。",
+    "ex_en": "She explained the difficult science topic in an easy-to-understand way using a cooking metaphor."
   },
   {
     "id": "n3_v_0809_1",
@@ -13001,8 +13001,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "たにん",
     "ruby": "<ruby>他人<rt>たにん</rt></ruby>",
     "meaning": "another person; unrelated person; outsider; stranger",
-    "ex_ja": "<ruby>親<rt>した</rt></ruby>しい<ruby>間柄<rt>あいだがら</rt></ruby>であっても、<ruby>他人<rt>たにん</rt></ruby>の<ruby>秘密<rt>ひみつ</rt></ruby>を<ruby>勝手<rt>かって</rt></ruby>に<ruby>言<rt>い</rt></ruby>いふらすのは<ruby>良<rt>よ</rt></ruby>くないことだ。",
-    "ex_en": "Even among close acquaintances, spreading another person's secrets without permission is not good."
+    "ex_ja": "どんなに<ruby>仲<rt>なか</rt></ruby>がよくても、<ruby>他人<rt>たにん</rt></ruby>の<ruby>秘密<rt>ひみつ</rt></ruby>をほかの<ruby>人<rt>ひと</rt></ruby>に<ruby>話<rt>はな</rt></ruby>してはいけない。",
+    "ex_en": "No matter how close you are, you must not tell another person's secret to others."
   },
   {
     "id": "n3_v_0811_1",
@@ -13017,8 +13017,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "たね",
     "ruby": "<ruby>種<rt>たね</rt></ruby>",
     "meaning": "(1) seed; (2) material; (3) cause; source",
-    "ex_ja": "<ruby>春<rt>はる</rt></ruby>になったら<ruby>花<rt>はな</rt></ruby>が<ruby>咲<rt>さ</rt></ruby>くように、<ruby>秋<rt>あき</rt></ruby>のうちに<ruby>庭<rt>にわ</rt></ruby>の<ruby>鉢植<rt>はちう</rt></ruby>えにチューリップの<ruby>種<rt>たね</rt></ruby>と<ruby>球根<rt>きゅうこん</rt></ruby>を<ruby>植<rt>う</rt></ruby>えた。",
-    "ex_en": "So that flowers would bloom in spring, I planted tulip seeds and bulbs in the garden pots during autumn."
+    "ex_ja": "<ruby>春<rt>はる</rt></ruby>になったらきれいな<ruby>花<rt>はな</rt></ruby>が<ruby>咲<rt>さ</rt></ruby>くように、<ruby>庭<rt>にわ</rt></ruby>に<ruby>花<rt>はな</rt></ruby>の<ruby>種<rt>たね</rt></ruby>を<ruby>植<rt>う</rt></ruby>えた。",
+    "ex_en": "So that beautiful flowers would bloom in spring, I planted flower seeds in the garden."
   },
   {
     "id": "n3_v_0812_1",
@@ -13241,8 +13241,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "たんじゅん",
     "ruby": "<ruby>単純<rt>たんじゅん</rt></ruby>",
     "meaning": "simplicity",
-    "ex_ja": "このパズルはルールがとても<ruby>単純<rt>たんじゅん</rt></ruby>なので、<ruby>小<rt>ちい</rt></ruby>さな<ruby>子<rt>こ</rt></ruby>どもからお<ruby>年寄<rt>としよ</rt></ruby>りまで<ruby>楽<rt>たの</rt></ruby>しめる。",
-    "ex_en": "Because the rules of this puzzle are very simple, everyone from young children to the elderly can enjoy it."
+    "ex_ja": "このゲームのルールはとても<ruby>単純<rt>たんじゅん</rt></ruby>なので、<ruby>小<rt>ちい</rt></ruby>さな<ruby>子供<rt>こども</rt></ruby>から<ruby>大人<rt>おとな</rt></ruby>までみんなで<ruby>楽<rt>たの</rt></ruby>しめる。",
+    "ex_en": "Because the rules of this game are very simple, everyone from young children to adults can enjoy it together."
   },
   {
     "id": "n3_v_0826_1",
@@ -13257,8 +13257,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "たんじょう",
     "ruby": "<ruby>誕生<rt>たんじょう</rt></ruby>",
     "meaning": "birth",
-    "ex_ja": "<ruby>動物<rt>どうぶつ</rt></ruby><ruby>園<rt>えん</rt></ruby>で<ruby>愛<rt>あい</rt></ruby>らしいパンダの<ruby>赤<rt>あか</rt></ruby>ちゃんが<ruby>誕生<rt>たんじょう</rt></ruby>し、<ruby>連日<rt>れんじつ</rt></ruby><ruby>多<rt>おお</rt></ruby>くの<ruby>見物<rt>けんぶつ</rt></ruby><ruby>客<rt>きゃく</rt></ruby>で<ruby>賑<rt>にぎ</rt></ruby>わっている。",
-    "ex_en": "An adorable baby panda was born at the zoo, and it is bustling with many visitors every day."
+    "ex_ja": "<ruby>動物園<rt>どうぶつえん</rt></ruby>でかわいいパンダの<ruby>赤<rt>あか</rt></ruby>ちゃんが<ruby>誕生<rt>たんじょう</rt></ruby>し、<ruby>毎日<rt>まいにち</rt></ruby>たくさんの<ruby>人<rt>ひと</rt></ruby>が<ruby>見<rt>み</rt></ruby>に<ruby>来<rt>き</rt></ruby>ている。",
+    "ex_en": "A cute baby panda was born at the zoo, and many people come to see it every day."
   },
   {
     "id": "n3_v_0827_1",
@@ -13369,8 +13369,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "みはらし",
     "ruby": "<ruby>見晴<rt>みは</rt></ruby>らし",
     "meaning": "view; prospect; outlook",
-    "ex_ja": "ロープウェイで<ruby>登<rt>のぼ</rt></ruby>った<ruby>展望<rt>てんぼう</rt></ruby><ruby>台<rt>だい</rt></ruby>は<ruby>見晴<rt>みは</rt></ruby>らしが<ruby>良<rt>よ</rt></ruby>く、<ruby>遠<rt>とお</rt></ruby>くの<ruby>島<rt>しま</rt></ruby>まで<ruby>見渡<rt>みわた</rt></ruby>せた。",
-    "ex_en": "The observation deck we reached by ropeway had a great view, allowing us to look out as far as the distant islands."
+    "ex_ja": "この<ruby>山<rt>やま</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>は<ruby>見晴<rt>みは</rt></ruby>らしがよくて、<ruby>晴<rt>は</rt></ruby>れた<ruby>日<rt>ひ</rt></ruby>には<ruby>遠<rt>とお</rt></ruby>くの<ruby>島<rt>しま</rt></ruby>まで<ruby>見<rt>み</rt></ruby>える。",
+    "ex_en": "The top of this mountain has a great view, and on sunny days you can see as far as the distant islands."
   },
   {
     "id": "n3_v_0834_1",
@@ -13401,8 +13401,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "だいひょう",
     "ruby": "<ruby>代表<rt>だいひょう</rt></ruby>",
     "meaning": "representative; representation; delegation; type; example; model",
-    "ex_ja": "<ruby>全校<rt>ぜんこう</rt></ruby><ruby>生徒<rt>せいと</rt></ruby>の<ruby>代表<rt>だいひょう</rt></ruby>として、<ruby>卒業<rt>そつぎょう</rt></ruby><ruby>式<rt>しき</rt></ruby>の<ruby>壇上<rt>だんじょう</rt></ruby>で<ruby>感謝<rt>かんしゃ</rt></ruby>の<ruby>言葉<rt>ことば</rt></ruby>を<ruby>堂々<rt>どうどう</rt></ruby>と<ruby>述<rt>の</rt></ruby>べました。",
-    "ex_en": "As the representative of the entire student body, I proudly delivered words of gratitude on stage at the graduation ceremony."
+    "ex_ja": "<ruby>学生<rt>がくせい</rt></ruby>の<ruby>代表<rt>だいひょう</rt></ruby>として、<ruby>卒業式<rt>そつぎょうしき</rt></ruby>で<ruby>先生<rt>せんせい</rt></ruby>たちにお<ruby>礼<rt>れい</rt></ruby>の<ruby>言葉<rt>ことば</rt></ruby>を<ruby>話<rt>はな</rt></ruby>しました。",
+    "ex_en": "As the representative of the students, I spoke words of thanks to the teachers at the graduation ceremony."
   },
   {
     "id": "n3_v_0836_1",
@@ -13465,8 +13465,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "だけど",
     "ruby": "だけど",
     "meaning": "however",
-    "ex_ja": "<ruby>甘<rt>あま</rt></ruby>いお<ruby>菓子<rt>かし</rt></ruby>は<ruby>控<rt>ひか</rt></ruby>えようと<ruby>思<rt>おも</rt></ruby>っている。だけど<ruby>目<rt>め</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>にケーキがあると<ruby>食<rt>た</rt></ruby>べてしまう。",
-    "ex_en": "I am trying to cut back on sweet treats. However, when there is cake right in front of me, I end up eating it."
+    "ex_ja": "<ruby>甘<rt>あま</rt></ruby>いお<ruby>菓子<rt>かし</rt></ruby>は<ruby>食<rt>た</rt></ruby>べすぎないようにしている。だけど、<ruby>目<rt>め</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>にケーキがあると<ruby>食<rt>た</rt></ruby>べてしまう。",
+    "ex_en": "I try not to eat too many sweets. However, when there is cake in front of me, I end up eating it."
   },
   {
     "id": "n3_v_0840_1",
@@ -13577,8 +13577,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "ち",
     "ruby": "<ruby>地<rt>ち</rt></ruby>",
     "meaning": "earth",
-    "ex_ja": "<ruby>長<rt>なが</rt></ruby>い<ruby>航海<rt>こうかい</rt></ruby>を<ruby>終<rt>お</rt></ruby>えた<ruby>船乗<rt>ふなの</rt></ruby>りたちが、ようやく<ruby>故郷<rt>こきょう</rt></ruby>の<ruby>地<rt>ち</rt></ruby>に<ruby>足<rt>あし</rt></ruby>を<ruby>踏<rt>ふ</rt></ruby>み<ruby>入<rt>い</rt></ruby>れた。",
-    "ex_en": "After finishing their long voyage, the sailors finally set foot on the land of their hometown."
+    "ex_ja": "<ruby>長<rt>なが</rt></ruby>い<ruby>旅<rt>たび</rt></ruby>が<ruby>終<rt>お</rt></ruby>わって、やっと<ruby>自分<rt>じぶん</rt></ruby>の<ruby>生<rt>う</rt></ruby>まれた<ruby>地<rt>ち</rt></ruby>に<ruby>帰<rt>かえ</rt></ruby>ってきた。",
+    "ex_en": "After the long journey ended, I finally returned to the land where I was born."
   },
   {
     "id": "n3_v_0847_1",
@@ -13593,8 +13593,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "ちい",
     "ruby": "<ruby>地位<rt>ちい</rt></ruby>",
     "meaning": "(social) position; status",
-    "ex_ja": "<ruby>高<rt>たか</rt></ruby>い<ruby>地位<rt>ちい</rt></ruby>や<ruby>名誉<rt>めいよ</rt></ruby>を<ruby>得<rt>え</rt></ruby>ることよりも、<ruby>家族<rt>かぞく</rt></ruby>と<ruby>穏<rt>おだ</rt></ruby>やかに<ruby>暮<rt>く</rt></ruby>らすことを<ruby>望<rt>のぞ</rt></ruby>んでいる。",
-    "ex_en": "Rather than gaining high social status or prestige, I wish to live peacefully with my family."
+    "ex_ja": "<ruby>高<rt>たか</rt></ruby>い<ruby>地位<rt>ちい</rt></ruby>やたくさんのお<ruby>金<rt>かね</rt></ruby>よりも、<ruby>家族<rt>かぞく</rt></ruby>と<ruby>毎日<rt>まいにち</rt></ruby><ruby>元気<rt>げんき</rt></ruby>に<ruby>暮<rt>く</rt></ruby>らすほうが<ruby>大切<rt>たいせつ</rt></ruby>だ。",
+    "ex_en": "Living healthily every day with my family is more important than high social status or lots of money."
   },
   {
     "id": "n3_v_0848_1",
@@ -13609,8 +13609,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "ちいき",
     "ruby": "<ruby>地域<rt>ちいき</rt></ruby>",
     "meaning": "area; region",
-    "ex_ja": "<ruby>雪<rt>ゆき</rt></ruby>の<ruby>多<rt>おお</rt></ruby>い<ruby>地域<rt>ちいき</rt></ruby>では、<ruby>冬<rt>ふゆ</rt></ruby>の<ruby>間<rt>あいだ</rt></ruby>に<ruby>屋根<rt>やね</rt></ruby>の<ruby>雪<rt>ゆき</rt></ruby>を<ruby>下<rt>お</rt></ruby>ろす<ruby>作業<rt>さぎょう</rt></ruby>が<ruby>欠<rt>か</rt></ruby>かせません。",
-    "ex_en": "In regions with heavy snowfall, the work of clearing snow off the roofs during winter is indispensable."
+    "ex_ja": "<ruby>雪<rt>ゆき</rt></ruby>の<ruby>多<rt>おお</rt></ruby>い<ruby>地域<rt>ちいき</rt></ruby>では、<ruby>冬<rt>ふゆ</rt></ruby>に<ruby>家<rt>いえ</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>の<ruby>雪<rt>ゆき</rt></ruby>を<ruby>片付<rt>かたづ</rt></ruby>けるのが<ruby>大変<rt>たいへん</rt></ruby>です。",
+    "ex_en": "In regions with a lot of snow, clearing the snow in front of the house in winter is hard work."
   },
   {
     "id": "n3_v_0849_1",
@@ -13721,8 +13721,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "ちこく",
     "ruby": "<ruby>遅刻<rt>ちこく</rt></ruby>",
     "meaning": "lateness; late coming",
-    "ex_ja": "<ruby>目覚<rt>めざ</rt></ruby>まし<ruby>時計<rt>とけい</rt></ruby>が<ruby>鳴<rt>な</rt></ruby>らなくて<ruby>寝坊<rt>ねぼう</rt></ruby>したが、<ruby>走<rt>はし</rt></ruby>ったので<ruby>授業<rt>じゅぎょう</rt></ruby>の<ruby>遅刻<rt>ちこく</rt></ruby>は<ruby>免<rt>まぬか</rt></ruby>れた。",
-    "ex_en": "I overslept because my alarm clock did not ring, but because I ran, I avoided being late for class."
+    "ex_ja": "<ruby>朝<rt>あさ</rt></ruby><ruby>寝坊<rt>ねぼう</rt></ruby>してしまったが、<ruby>駅<rt>えき</rt></ruby>まで<ruby>走<rt>はし</rt></ruby>ったので<ruby>授業<rt>じゅぎょう</rt></ruby>に<ruby>遅刻<rt>ちこく</rt></ruby>しなかった。",
+    "ex_en": "I overslept in the morning, but because I ran to the station, I wasn't late for class."
   },
   {
     "id": "n3_v_0856_1",
@@ -13769,8 +13769,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "ちちおや",
     "ruby": "<ruby>父親<rt>ちちおや</rt></ruby>",
     "meaning": "father",
-    "ex_ja": "<ruby>普段<rt>ふだん</rt></ruby>は<ruby>無口<rt>むくち</rt></ruby>な<ruby>父親<rt>ちちおや</rt></ruby>が、<ruby>私<rt>わたし</rt></ruby>の<ruby>就職<rt>しゅうしょく</rt></ruby>が<ruby>決<rt>き</rt></ruby>まったときは<ruby>誰<rt>だれ</rt></ruby>よりも<ruby>喜<rt>よろこ</rt></ruby>んでくれた。",
-    "ex_en": "My usually quiet father rejoiced more than anyone else when my employment was decided."
+    "ex_ja": "ふだんはあまり<ruby>話<rt>はな</rt></ruby>さない<ruby>父親<rt>ちちおや</rt></ruby>が、<ruby>私<rt>わたし</rt></ruby>の<ruby>合格<rt>ごうかく</rt></ruby>をだれよりも<ruby>喜<rt>よろこ</rt></ruby>んでくれた。",
+    "ex_en": "My father, who usually doesn't talk much, was happier than anyone about my passing the exam."
   },
   {
     "id": "n3_v_0859_1",
@@ -13865,8 +13865,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "ちゅう",
     "ruby": "<ruby>注<rt>ちゅう</rt></ruby>",
     "meaning": "annotation; explanatory note",
-    "ex_ja": "<ruby>古<rt>ふる</rt></ruby>い<ruby>言葉<rt>ことば</rt></ruby>の<ruby>意味<rt>いみ</rt></ruby>が<ruby>分<rt>わ</rt></ruby>かるように、ページの<ruby>隅<rt>すみ</rt></ruby>に<ruby>小<rt>ちい</rt></ruby>さな<ruby>注<rt>ちゅう</rt></ruby>が<ruby>添<rt>そ</rt></ruby>えられている。",
-    "ex_en": "Small annotations are added in the corner of the page so that the meanings of old words can be understood."
+    "ex_ja": "<ruby>難<rt>むずか</rt></ruby>しい<ruby>言葉<rt>ことば</rt></ruby>の<ruby>意味<rt>いみ</rt></ruby>が<ruby>分<rt>わ</rt></ruby>かるように、ページの<ruby>下<rt>した</rt></ruby>に<ruby>小<rt>ちい</rt></ruby>さな<ruby>注<rt>ちゅう</rt></ruby>が<ruby>書<rt>か</rt></ruby>いてある。",
+    "ex_en": "A small note is written at the bottom of the page so that the meanings of difficult words can be understood."
   },
   {
     "id": "n3_v_0865_1",
@@ -13897,8 +13897,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "ちゅうがく",
     "ruby": "<ruby>中学<rt>ちゅうがく</rt></ruby>",
     "meaning": "middle school; junior high school",
-    "ex_ja": "<ruby>中学<rt>ちゅうがく</rt></ruby>の<ruby>三<rt>さん</rt></ruby><ruby>年間<rt>ねんかん</rt></ruby>は<ruby>吹奏楽<rt>すいそうがく</rt></ruby><ruby>部<rt>ぶ</rt></ruby>に<ruby>所属<rt>しょぞく</rt></ruby>して、<ruby>毎日<rt>まいにち</rt></ruby>トランペットの<ruby>練習<rt>れんしゅう</rt></ruby>に<ruby>打<rt>う</rt></ruby>ち<ruby>込<rt>こ</rt></ruby>んだ。",
-    "ex_en": "During my three years of junior high school, I belonged to the brass band club and devoted myself to practicing the trumpet every day."
+    "ex_ja": "<ruby>中学<rt>ちゅうがく</rt></ruby>の<ruby>三年間<rt>さんねんかん</rt></ruby>は<ruby>音楽<rt>おんがく</rt></ruby>のクラブに<ruby>入<rt>はい</rt></ruby>って、<ruby>毎日<rt>まいにち</rt></ruby><ruby>一生懸命<rt>いっしょうけんめい</rt></ruby><ruby>練習<rt>れんしゅう</rt></ruby>した。",
+    "ex_en": "During my three years of junior high school, I joined the music club and practiced hard every day."
   },
   {
     "id": "n3_v_0867_1",
@@ -13929,8 +13929,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "ちゅうし",
     "ruby": "<ruby>中止<rt>ちゅうし</rt></ruby>",
     "meaning": "suspension; stoppage; discontinuance; interruption",
-    "ex_ja": "<ruby>激<rt>はげ</rt></ruby>しい<ruby>雷雨<rt>らいう</rt></ruby>が<ruby>予想<rt>よそう</rt></ruby>されるため、<ruby>今夜<rt>こんや</rt></ruby>の<ruby>野外<rt>やがい</rt></ruby>コンサートは<ruby>残念<rt>ざんねん</rt></ruby>ながら<ruby>中止<rt>ちゅうし</rt></ruby>となった。",
-    "ex_en": "Because a severe thunderstorm is forecast, tonight's outdoor concert has unfortunately been canceled."
+    "ex_ja": "<ruby>強<rt>つよ</rt></ruby>い<ruby>雨<rt>あめ</rt></ruby>と<ruby>風<rt>かぜ</rt></ruby>が<ruby>続<rt>つづ</rt></ruby>いているため、<ruby>今日<rt>きょう</rt></ruby>の<ruby>公園<rt>こうえん</rt></ruby>でのコンサートは<ruby>残念<rt>ざんねん</rt></ruby>ながら<ruby>中止<rt>ちゅうし</rt></ruby>になった。",
+    "ex_en": "Because strong rain and wind are continuing, today's concert in the park was unfortunately canceled."
   },
   {
     "id": "n3_v_0869_1",
@@ -14265,8 +14265,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "つち",
     "ruby": "<ruby>土<rt>つち</rt></ruby>",
     "meaning": "earth; soil",
-    "ex_ja": "プランターに<ruby>栄養<rt>えいよう</rt></ruby>たっぷりの<ruby>柔<rt>やわ</rt></ruby>らかい<ruby>土<rt>つち</rt></ruby>を<ruby>入<rt>い</rt></ruby>れて、ミニトマトの<ruby>苗<rt>なえ</rt></ruby>を<ruby>植<rt>う</rt></ruby>えた。",
-    "ex_en": "I put soft, nutrient-rich soil into a planter and planted cherry tomato seedlings."
+    "ex_ja": "<ruby>庭<rt>にわ</rt></ruby>のやわらかい<ruby>土<rt>つち</rt></ruby>に、トマトの<ruby>種<rt>たね</rt></ruby>をていねいに<ruby>植<rt>う</rt></ruby>えた。",
+    "ex_en": "I carefully planted tomato seeds in the soft soil of the garden."
   },
   {
     "id": "n3_v_0890_1",
@@ -14393,8 +14393,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "つみ",
     "ruby": "<ruby>罪<rt>つみ</rt></ruby>",
     "meaning": "crime; fault; indiscretion",
-    "ex_ja": "<ruby>自分<rt>じぶん</rt></ruby>の<ruby>犯<rt>おか</rt></ruby>した<ruby>過<rt>あやま</rt></ruby>ちや<ruby>罪<rt>つみ</rt></ruby>を<ruby>素直<rt>すなお</rt></ruby>に<ruby>認<rt>みと</rt></ruby>めて、<ruby>相手<rt>あいて</rt></ruby>に<ruby>心<rt>こころ</rt></ruby>の<ruby>底<rt>そこ</rt></ruby>から<ruby>深<rt>ふか</rt></ruby>く<ruby>謝<rt>あやま</rt></ruby>りました。",
-    "ex_en": "I honestly admitted the mistakes and faults I had committed and apologized deeply from the bottom of my heart."
+    "ex_ja": "<ruby>自分<rt>じぶん</rt></ruby>の<ruby>罪<rt>つみ</rt></ruby>をきちんと<ruby>認<rt>みと</rt></ruby>めて、<ruby>相手<rt>あいて</rt></ruby>に<ruby>心<rt>こころ</rt></ruby>から<ruby>謝<rt>あやま</rt></ruby>ることが<ruby>大切<rt>たいせつ</rt></ruby>だ。",
+    "ex_en": "It is important to properly admit your own fault and apologize sincerely to the other person."
   },
   {
     "id": "n3_v_0898_1",
@@ -14457,8 +14457,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "ていき",
     "ruby": "<ruby>定期<rt>ていき</rt></ruby>",
     "meaning": "fixed term",
-    "ex_ja": "<ruby>通勤<rt>つうきん</rt></ruby>や<ruby>通学<rt>つうがく</rt></ruby>で<ruby>毎日<rt>まいにち</rt></ruby><ruby>同<rt>おな</rt></ruby>じ<ruby>区間<rt>くかん</rt></ruby>の<ruby>電車<rt>でんしゃ</rt></ruby>に<ruby>乗<rt>の</rt></ruby>るなら、<ruby>定期<rt>ていき</rt></ruby>の<ruby>乗車<rt>じょうしゃ</rt></ruby><ruby>券<rt>けん</rt></ruby>を<ruby>買<rt>か</rt></ruby>うとお<ruby>得<rt>とく</rt></ruby>だ。",
-    "ex_en": "If you ride the train on the same section every day for commuting to work or school, buying a commuter pass is a good deal."
+    "ex_ja": "<ruby>毎日<rt>まいにち</rt></ruby><ruby>同<rt>おな</rt></ruby>じ<ruby>駅<rt>えき</rt></ruby>から<ruby>電車<rt>でんしゃ</rt></ruby>に<ruby>乗<rt>の</rt></ruby>るなら、<ruby>定期<rt>ていき</rt></ruby>を<ruby>買<rt>か</rt></ruby>ったほうが<ruby>安<rt>やす</rt></ruby>くなる。",
+    "ex_en": "If you take the train from the same station every day, it is cheaper to buy a commuter pass."
   },
   {
     "id": "n3_v_0902_1",
@@ -14569,8 +14569,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "てきど",
     "ruby": "<ruby>適度<rt>てきど</rt></ruby>",
     "meaning": "moderate",
-    "ex_ja": "<ruby>植物<rt>しょくぶつ</rt></ruby>を<ruby>元気<rt>げんき</rt></ruby>に<ruby>育<rt>そだ</rt></ruby>てるためには、<ruby>適度<rt>てきど</rt></ruby>な<ruby>水<rt>みず</rt></ruby>やりと<ruby>日当<rt>ひあ</rt></ruby>たりの<ruby>良<rt>よ</rt></ruby>さが<ruby>欠<rt>か</rt></ruby>かせません。",
-    "ex_en": "To grow plants healthily, moderate watering and good sunlight are essential."
+    "ex_ja": "<ruby>健康<rt>けんこう</rt></ruby>のために、<ruby>毎日<rt>まいにち</rt></ruby><ruby>適度<rt>てきど</rt></ruby>な<ruby>運動<rt>うんどう</rt></ruby>と<ruby>十分<rt>じゅうぶん</rt></ruby>な<ruby>休<rt>やす</rt></ruby>みが<ruby>必要<rt>ひつよう</rt></ruby>です。",
+    "ex_en": "For your health, moderate exercise and sufficient rest every day are necessary."
   },
   {
     "id": "n3_v_0909_1",
@@ -14649,8 +14649,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "てつがく",
     "ruby": "<ruby>哲学<rt>てつがく</rt></ruby>",
     "meaning": "philosophy",
-    "ex_ja": "<ruby>大学<rt>だいがく</rt></ruby>の<ruby>講義<rt>こうぎ</rt></ruby>で<ruby>古代<rt>こだい</rt></ruby>ギリシャの<ruby>哲学<rt>てつがく</rt></ruby>について<ruby>学<rt>まな</rt></ruby>び、<ruby>人間<rt>にんげん</rt></ruby>とは<ruby>何<rt>なに</rt></ruby>かを<ruby>深<rt>ふか</rt></ruby>く<ruby>考<rt>かんが</rt></ruby>えた。",
-    "ex_en": "In a university lecture, I learned about ancient Greek philosophy and thought deeply about what it means to be human."
+    "ex_ja": "<ruby>大学<rt>だいがく</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>で<ruby>哲学<rt>てつがく</rt></ruby>を<ruby>勉強<rt>べんきょう</rt></ruby>して、<ruby>人間<rt>にんげん</rt></ruby>の<ruby>幸<rt>しあわ</rt></ruby>せについて<ruby>深<rt>ふか</rt></ruby>く<ruby>考<rt>かんが</rt></ruby>えた。",
+    "ex_en": "I studied philosophy in a university class and thought deeply about human happiness."
   },
   {
     "id": "n3_v_0914_1",
@@ -14729,8 +14729,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "てんこう",
     "ruby": "<ruby>天候<rt>てんこう</rt></ruby>",
     "meaning": "weather",
-    "ex_ja": "<ruby>山<rt>やま</rt></ruby>の<ruby>頂上<rt>ちょうじょう</rt></ruby><ruby>付近<rt>ふきん</rt></ruby>は<ruby>天候<rt>てんこう</rt></ruby>が<ruby>急変<rt>きゅうへん</rt></ruby>しやすいので、<ruby>晴<rt>は</rt></ruby>れていても<ruby>雨具<rt>あまぐ</rt></ruby>を<ruby>必<rt>かなら</rt></ruby>ず<ruby>持参<rt>じさん</rt></ruby>しよう。",
-    "ex_en": "Because the weather near the mountaintop can change suddenly, let us always bring rain gear even if it is sunny."
+    "ex_ja": "<ruby>山<rt>やま</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>は<ruby>天候<rt>てんこう</rt></ruby>が<ruby>急<rt>きゅう</rt></ruby>に<ruby>変<rt>か</rt></ruby>わりやすいので、<ruby>晴<rt>は</rt></ruby>れていても<ruby>傘<rt>かさ</rt></ruby>を<ruby>持<rt>も</rt></ruby>って<ruby>行<rt>い</rt></ruby>こう。",
+    "ex_en": "Because the weather on the mountain can change suddenly, let's bring an umbrella even if it is sunny."
   },
   {
     "id": "n3_v_0919_1",
@@ -15257,8 +15257,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "とも",
     "ruby": "<ruby>友<rt>とも</rt></ruby>",
     "meaning": "friend; companion; pal",
-    "ex_ja": "<ruby>困<rt>こま</rt></ruby>ったときにすぐ<ruby>助<rt>たす</rt></ruby>け<ruby>合<rt>あ</rt></ruby>える<ruby>親<rt>した</rt></ruby>しい<ruby>友<rt>とも</rt></ruby>がいることは、<ruby>本当<rt>ほんとう</rt></ruby>に<ruby>心強<rt>こころづよ</rt></ruby>い。",
-    "ex_en": "Having a close friend with whom you can help each other right away in times of trouble is truly reassuring."
+    "ex_ja": "<ruby>困<rt>こま</rt></ruby>ったときにすぐ<ruby>助<rt>たす</rt></ruby>けてくれる<ruby>大切<rt>たいせつ</rt></ruby>な<ruby>友<rt>とも</rt></ruby>がいることは、<ruby>本当<rt>ほんとう</rt></ruby>にうれしい。",
+    "ex_en": "Having a precious friend who immediately helps me in times of trouble makes me truly happy."
   },
   {
     "id": "n3_v_0952_1",
@@ -15353,7 +15353,7 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "どうか",
     "ruby": "どうか",
     "meaning": "copper coin",
-    "ex_ja": "どうかこの<ruby>珍<rt>めずら</rt></ruby>しい<ruby>昔<rt>むかし</rt></ruby>のお<ruby>金<rt>かね</rt></ruby>を、<ruby>箱<rt>はこ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で<ruby>大切<rt>たいせつ</rt></ruby>に<ruby>保管<rt>ほかん</rt></ruby>してください。",
+    "ex_ja": "どうかこの<ruby>珍<rt>めずら</rt></ruby>しい<ruby>昔<rt>むかし</rt></ruby>のお<ruby>金<rt>かね</rt></ruby>を、<ruby>箱<rt>はこ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>に<ruby>大切<rt>たいせつ</rt></ruby>にしまっておいてください。",
     "ex_en": "Please keep this rare old coin safely stored inside the box."
   },
   {
@@ -15481,8 +15481,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "どうりょう",
     "ruby": "<ruby>同僚<rt>どうりょう</rt></ruby>",
     "meaning": "coworker; colleague; associate",
-    "ex_ja": "<ruby>職場<rt>しょくば</rt></ruby>の<ruby>同僚<rt>どうりょう</rt></ruby>と<ruby>昼休<rt>ひるやす</rt></ruby>みに、<ruby>駅<rt>えき</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くにある<ruby>定食屋<rt>ていしょくや</rt></ruby>へ<ruby>食事<rt>しょくじ</rt></ruby>に<ruby>行<rt>い</rt></ruby>った。",
-    "ex_en": "During lunch break, I went with a coworker to eat at a set-meal restaurant near the station."
+    "ex_ja": "<ruby>会社<rt>かいしゃ</rt></ruby>の<ruby>同僚<rt>どうりょう</rt></ruby>と<ruby>昼休<rt>ひるやす</rt></ruby>みに、<ruby>駅<rt>えき</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くのレストランへ<ruby>食事<rt>しょくじ</rt></ruby>に<ruby>行<rt>い</rt></ruby>った。",
+    "ex_en": "During lunch break, I went with a coworker from the company to eat at a restaurant near the station."
   },
   {
     "id": "n3_v_0966_1",
@@ -15753,8 +15753,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "なかなか",
     "ruby": "なかなか",
     "meaning": "very; considerably; easily",
-    "ex_ja": "このパズルは<ruby>見<rt>み</rt></ruby>た<ruby>目<rt>め</rt></ruby>よりも<ruby>複雑<rt>ふくざつ</rt></ruby>で、なかなか<ruby>最後<rt>さいご</rt></ruby>の<ruby>一<rt>ひと</rt></ruby>ピースがはまらない。",
-    "ex_en": "This puzzle is more complicated than it looks, and the final piece does not easily fit into place."
+    "ex_ja": "この<ruby>問題<rt>もんだい</rt></ruby>は<ruby>思<rt>おも</rt></ruby>っていたより<ruby>難<rt>むずか</rt></ruby>しくて、なかなか<ruby>正<rt>ただ</rt></ruby>しい<ruby>答<rt>こた</rt></ruby>えが<ruby>見<rt>み</rt></ruby>つからない。",
+    "ex_en": "This problem is more difficult than I thought, and I cannot easily find the right answer."
   },
   {
     "id": "n3_v_0983_1",
@@ -15801,8 +15801,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "ながめ",
     "ruby": "<ruby>眺<rt>なが</rt></ruby>め",
     "meaning": "scene; view; prospect; outlook",
-    "ex_ja": "ロープウェイで<ruby>登<rt>のぼ</rt></ruby>った<ruby>展望台<rt>てんぼうだい</rt></ruby>からの<ruby>眺<rt>なが</rt></ruby>めは、<ruby>息<rt>いき</rt></ruby>をのむほど<ruby>素晴<rt>すば</rt></ruby>らしかった。",
-    "ex_en": "The view from the observation deck we reached by ropeway was breathtakingly wonderful."
+    "ex_ja": "ホテルの<ruby>一番<rt>いちばん</rt></ruby><ruby>上<rt>うえ</rt></ruby>の<ruby>階<rt>かい</rt></ruby>からの<ruby>眺<rt>なが</rt></ruby>めは、<ruby>海<rt>うみ</rt></ruby>が<ruby>見<rt>み</rt></ruby>えてとてもすばらしかった。",
+    "ex_en": "The view from the top floor of the hotel, where you could see the ocean, was very wonderful."
   },
   {
     "id": "n3_v_0986_1",
@@ -16281,8 +16281,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "ぬの",
     "ruby": "<ruby>布<rt>ぬの</rt></ruby>",
     "meaning": "cloth",
-    "ex_ja": "<ruby>母<rt>はは</rt></ruby>は<ruby>花柄<rt>はながら</rt></ruby>の<ruby>柔<rt>やわ</rt></ruby>らかい<ruby>布<rt>ぬの</rt></ruby>を<ruby>使<rt>つか</rt></ruby>って、<ruby>素敵<rt>すてき</rt></ruby>なエプロンを<ruby>縫<rt>ぬ</rt></ruby>ってくれました。",
-    "ex_en": "Using a soft floral cloth, my mother sewed a lovely apron for me."
+    "ex_ja": "<ruby>母<rt>はは</rt></ruby>はやわらかい<ruby>白<rt>しろ</rt></ruby>い<ruby>布<rt>ぬの</rt></ruby>を<ruby>使<rt>つか</rt></ruby>って、きれいなバッグを<ruby>作<rt>つく</rt></ruby>ってくれました。",
+    "ex_en": "My mother used soft white cloth to make a pretty bag for me."
   },
   {
     "id": "n3_v_1016_1",
@@ -16377,8 +16377,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "ねったい",
     "ruby": "<ruby>熱帯<rt>ねったい</rt></ruby>",
     "meaning": "tropics",
-    "ex_ja": "<ruby>植物園<rt>しょくぶつえん</rt></ruby>の<ruby>温室<rt>おんしつ</rt></ruby>には、<ruby>熱帯<rt>ねったい</rt></ruby>の<ruby>地域<rt>ちいき</rt></ruby>に<ruby>育<rt>そだ</rt></ruby>つ<ruby>色鮮<rt>いろあざ</rt></ruby>やかな<ruby>花<rt>はな</rt></ruby>がたくさん<ruby>咲<rt>さ</rt></ruby>いている。",
-    "ex_en": "In the botanical garden's greenhouse, many brightly colored flowers that grow in tropical regions are in bloom."
+    "ex_ja": "この<ruby>公園<rt>こうえん</rt></ruby>には、<ruby>熱帯<rt>ねったい</rt></ruby>の<ruby>地域<rt>ちいき</rt></ruby>で<ruby>育<rt>そだ</rt></ruby>つ<ruby>珍<rt>めずら</rt></ruby>しい<ruby>花<rt>はな</rt></ruby>がたくさん<ruby>咲<rt>さ</rt></ruby>いている。",
+    "ex_en": "In this park, many rare flowers that grow in tropical regions are blooming."
   },
   {
     "id": "n3_v_1022_1",
@@ -16441,8 +16441,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "ねんだい",
     "ruby": "<ruby>年代<rt>ねんだい</rt></ruby>",
     "meaning": "age; era; period; date",
-    "ex_ja": "この<ruby>音楽祭<rt>おんがくさい</rt></ruby>には、<ruby>子供<rt>こども</rt></ruby>からお<ruby>年寄<rt>としよ</rt></ruby>りまで<ruby>幅広<rt>はばひろ</rt></ruby>い<ruby>年代<rt>ねんだい</rt></ruby>の<ruby>人々<rt>ひとびと</rt></ruby>が<ruby>参加<rt>さんか</rt></ruby>している。",
-    "ex_en": "People of a wide range of age groups, from children to the elderly, participate in this music festival."
+    "ex_ja": "この<ruby>音楽<rt>おんがく</rt></ruby>のコンサートには、<ruby>子供<rt>こども</rt></ruby>から<ruby>大人<rt>おとな</rt></ruby>までいろいろな<ruby>年代<rt>ねんだい</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>が<ruby>参加<rt>さんか</rt></ruby>している。",
+    "ex_en": "People of various age groups, from children to adults, participate in this music concert."
   },
   {
     "id": "n3_v_1026_1",
@@ -16521,8 +16521,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "のうぎょう",
     "ruby": "<ruby>農業<rt>のうぎょう</rt></ruby>",
     "meaning": "agriculture",
-    "ex_ja": "この<ruby>村<rt>むら</rt></ruby>では、<ruby>豊<rt>ゆた</rt></ruby>かな<ruby>水<rt>みず</rt></ruby>と<ruby>太陽<rt>たいよう</rt></ruby>の<ruby>恵<rt>めぐ</rt></ruby>みを<ruby>生<rt>い</rt></ruby>かした<ruby>農業<rt>のうぎょう</rt></ruby>が<ruby>盛<rt>さか</rt></ruby>んに<ruby>行<rt>おこな</rt></ruby>われている。",
-    "ex_en": "In this village, agriculture that makes the most of abundant water and sunshine is thriving."
+    "ex_ja": "この<ruby>村<rt>むら</rt></ruby>は<ruby>水<rt>みず</rt></ruby>がきれいで、<ruby>昔<rt>むかし</rt></ruby>から<ruby>農業<rt>のうぎょう</rt></ruby>がとても<ruby>盛<rt>さか</rt></ruby>んです。",
+    "ex_en": "This village has clean water, and agriculture has been very thriving here since long ago."
   },
   {
     "id": "n3_v_1031_1",
@@ -16537,8 +16537,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "のうみん",
     "ruby": "<ruby>農民<rt>のうみん</rt></ruby>",
     "meaning": "farmers; peasants",
-    "ex_ja": "<ruby>秋<rt>あき</rt></ruby>の<ruby>収穫<rt>しゅうかく</rt></ruby>が<ruby>無事<rt>ぶじ</rt></ruby>に<ruby>終<rt>お</rt></ruby>わり、<ruby>農民<rt>のうみん</rt></ruby>たちは<ruby>豊作<rt>ほうさく</rt></ruby>を<ruby>祝<rt>いわ</rt></ruby>うお<ruby>祭<rt>まつ</rt></ruby>りを<ruby>楽<rt>たの</rt></ruby>しみました。",
-    "ex_en": "With the autumn harvest safely finished, the farmers enjoyed a festival celebrating the abundant crop."
+    "ex_ja": "<ruby>秋<rt>あき</rt></ruby>になっておいしいお<ruby>米<rt>こめ</rt></ruby>がたくさんとれたので、<ruby>村<rt>むら</rt></ruby>の<ruby>農民<rt>のうみん</rt></ruby>たちはとても<ruby>喜<rt>よろこ</rt></ruby>んだ。",
+    "ex_en": "Because autumn came and a lot of delicious rice was harvested, the farmers of the village were very happy."
   },
   {
     "id": "n3_v_1032_1",
@@ -16729,8 +16729,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "はくぶつかん",
     "ruby": "<ruby>博物館<rt>はくぶつかん</rt></ruby>",
     "meaning": "museum",
-    "ex_ja": "<ruby>週末<rt>しゅうまつ</rt></ruby>に<ruby>国立<rt>こくりつ</rt></ruby>の<ruby>博物館<rt>はくぶつかん</rt></ruby>を<ruby>訪<rt>おとず</rt></ruby>れて、<ruby>恐竜<rt>きょうりゅう</rt></ruby>の<ruby>大<rt>おお</rt></ruby>きな<ruby>化石<rt>かせき</rt></ruby>を<ruby>見学<rt>けんがく</rt></ruby>しました。",
-    "ex_en": "I visited the national museum on the weekend and looked at large dinosaur fossils."
+    "ex_ja": "<ruby>週末<rt>しゅうまつ</rt></ruby>に<ruby>友達<rt>ともだち</rt></ruby>と<ruby>博物館<rt>はくぶつかん</rt></ruby>へ<ruby>行<rt>い</rt></ruby>って、<ruby>昔<rt>むかし</rt></ruby>の<ruby>道具<rt>どうぐ</rt></ruby>や<ruby>絵<rt>え</rt></ruby>を<ruby>見学<rt>けんがく</rt></ruby>しました。",
+    "ex_en": "On the weekend I went to the museum with my friend and viewed old tools and paintings."
   },
   {
     "id": "n3_v_1044_1",
@@ -16857,8 +16857,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "はだ",
     "ruby": "<ruby>肌<rt>はだ</rt></ruby>",
     "meaning": "skin",
-    "ex_ja": "<ruby>冬<rt>ふゆ</rt></ruby>は<ruby>空気<rt>くうき</rt></ruby>が<ruby>乾燥<rt>かんそう</rt></ruby>して<ruby>肌<rt>はだ</rt></ruby>が<ruby>荒<rt>あ</rt></ruby>れやすいので、<ruby>風呂上<rt>ふろあ</rt></ruby>がりにクリームを<ruby>塗<rt>ぬ</rt></ruby>る。",
-    "ex_en": "In winter the air is dry and skin gets rough easily, so I apply cream after taking a bath."
+    "ex_ja": "<ruby>冬<rt>ふゆ</rt></ruby>は<ruby>空気<rt>くうき</rt></ruby>が<ruby>乾<rt>かわ</rt></ruby>くので、お<ruby>風呂<rt>ふろ</rt></ruby>のあとで<ruby>肌<rt>はだ</rt></ruby>にクリームを<ruby>塗<rt>ぬ</rt></ruby>るようにしている。",
+    "ex_en": "Because the air is dry in winter, I make sure to apply cream to my skin after taking a bath."
   },
   {
     "id": "n3_v_1052_1",
@@ -17001,8 +17001,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "はね",
     "ruby": "<ruby>羽<rt>はね</rt></ruby>",
     "meaning": "counter for birds; counter for rabbits",
-    "ex_ja": "<ruby>湖<rt>みずうみ</rt></ruby>のほとりで、<ruby>白鳥<rt>はくちょう</rt></ruby>が<ruby>真<rt>ま</rt></ruby>っ<ruby>白<rt>しろ</rt></ruby>な<ruby>羽<rt>はね</rt></ruby>を<ruby>広<rt>ひろ</rt></ruby>げて<ruby>優美<rt>ゆうび</rt></ruby>に<ruby>休<rt>やす</rt></ruby>んでいました。",
-    "ex_en": "By the shore of the lake, a swan was resting gracefully with its pure white wings spread."
+    "ex_ja": "<ruby>公園<rt>こうえん</rt></ruby>の<ruby>池<rt>いけ</rt></ruby>で、<ruby>白<rt>しろ</rt></ruby>い<ruby>鳥<rt>とり</rt></ruby>がきれいな<ruby>羽<rt>はね</rt></ruby>を<ruby>広<rt>ひろ</rt></ruby>げて<ruby>休<rt>やす</rt></ruby>んでいた。",
+    "ex_en": "At the park pond, a white bird was resting with its pretty wings spread out."
   },
   {
     "id": "n3_v_1061_1",
@@ -17033,8 +17033,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "はば",
     "ruby": "<ruby>幅<rt>はば</rt></ruby>",
     "meaning": "width; breadth",
-    "ex_ja": "この<ruby>橋<rt>はし</rt></ruby>は<ruby>幅<rt>はば</rt></ruby>がたっぷりあるので、<ruby>大<rt>おお</rt></ruby>きなバス<ruby>同士<rt>どうし</rt></ruby>でも<ruby>楽<rt>らく</rt></ruby>にすれ<ruby>違<rt>ちが</rt></ruby>えます。",
-    "ex_en": "Because this bridge has plenty of width, even large buses can easily pass each other."
+    "ex_ja": "この<ruby>橋<rt>はし</rt></ruby>は<ruby>幅<rt>はば</rt></ruby>が<ruby>広<rt>ひろ</rt></ruby>いので、<ruby>大<rt>おお</rt></ruby>きなバスが<ruby>二台<rt>にだい</rt></ruby><ruby>同時<rt>どうじ</rt></ruby>に<ruby>通<rt>とお</rt></ruby>ることができる。",
+    "ex_en": "Because this bridge is wide, two large buses can pass across at the same time."
   },
   {
     "id": "n3_v_1063_1",
@@ -17177,8 +17177,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "ば",
     "ruby": "<ruby>場<rt>ば</rt></ruby>",
     "meaning": "place; field (physics)",
-    "ex_ja": "<ruby>地域<rt>ちいき</rt></ruby>のお<ruby>祭<rt>まつ</rt></ruby>りは、<ruby>住民<rt>じゅうみん</rt></ruby>がお<ruby>互<rt>たが</rt></ruby>いに<ruby>交流<rt>こうりゅう</rt></ruby>を<ruby>深<rt>ふか</rt></ruby>める<ruby>大切<rt>たいせつ</rt></ruby>な<ruby>場<rt>ば</rt></ruby>になっています。",
-    "ex_en": "The local festival serves as an important place for residents to deepen exchanges with one another."
+    "ex_ja": "<ruby>町<rt>まち</rt></ruby>のお<ruby>祭<rt>まつ</rt></ruby>りは、<ruby>近所<rt>きんじょ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>たちが<ruby>楽<rt>たの</rt></ruby>しく<ruby>話<rt>はな</rt></ruby>す<ruby>大切<rt>たいせつ</rt></ruby>な<ruby>場<rt>ば</rt></ruby>になっている。",
+    "ex_en": "The town festival serves as an important place for neighbors to talk happily."
   },
   {
     "id": "n3_v_1072_1",
@@ -17241,8 +17241,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "ばめん",
     "ruby": "<ruby>場面<rt>ばめん</rt></ruby>",
     "meaning": "scene; setting (e.g. of novel)",
-    "ex_ja": "<ruby>映画<rt>えいが</rt></ruby>の<ruby>最後<rt>さいご</rt></ruby>で<ruby>主人公<rt>しゅじんこう</rt></ruby>が<ruby>家族<rt>かぞく</rt></ruby>と<ruby>再会<rt>さいかい</rt></ruby>する<ruby>場面<rt>ばめん</rt></ruby>は、<ruby>何度<rt>なんど</rt></ruby><ruby>見<rt>み</rt></ruby>ても<ruby>感動<rt>かんどう</rt></ruby>する。",
-    "ex_en": "The scene at the end of the movie where the protagonist reunites with his family is moving no matter how many times I watch it."
+    "ex_ja": "<ruby>映画<rt>えいが</rt></ruby>の<ruby>最後<rt>さいご</rt></ruby>で<ruby>主人公<rt>しゅじんこう</rt></ruby>が<ruby>家族<rt>かぞく</rt></ruby>にもう<ruby>一度<rt>いちど</rt></ruby><ruby>会<rt>あ</rt></ruby>う<ruby>場面<rt>ばめん</rt></ruby>は、<ruby>何度<rt>なんど</rt></ruby><ruby>見<rt>み</rt></ruby>ても<ruby>感動<rt>かんどう</rt></ruby>する。",
+    "ex_en": "The scene at the end of the movie where the protagonist meets his family again is moving no matter how many times I watch it."
   },
   {
     "id": "n3_v_1076_1",
@@ -17305,8 +17305,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "ひげき",
     "ruby": "<ruby>悲劇<rt>ひげき</rt></ruby>",
     "meaning": "tragedy",
-    "ex_ja": "シェイクスピアの<ruby>代表的<rt>だいひょうてき</rt></ruby>な<ruby>悲劇<rt>ひげき</rt></ruby>が、<ruby>来月<rt>らいげつ</rt></ruby>この<ruby>劇場<rt>げきじょう</rt></ruby>で<ruby>上演<rt>じょうえん</rt></ruby>されることになった。",
-    "ex_en": "One of Shakespeare's representative tragedies is scheduled to be staged at this theater next month."
+    "ex_ja": "<ruby>有名<rt>ゆうめい</rt></ruby>な<ruby>悲劇<rt>ひげき</rt></ruby>の<ruby>小説<rt>しょうせつ</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>最後<rt>さいご</rt></ruby>は<ruby>涙<rt>なみだ</rt></ruby>が<ruby>出<rt>で</rt></ruby>てしまった。",
+    "ex_en": "I read a famous tragic novel, and in the end tears came out."
   },
   {
     "id": "n3_v_1080_1",
@@ -17321,8 +17321,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "ひこう",
     "ruby": "<ruby>飛行<rt>ひこう</rt></ruby>",
     "meaning": "aviation",
-    "ex_ja": "<ruby>渡<rt>わた</rt></ruby>り<ruby>鳥<rt>どり</rt></ruby>たちは、<ruby>何千<rt>なんぜん</rt></ruby>キロもの<ruby>距離<rt>きょり</rt></ruby>を<ruby>休<rt>やす</rt></ruby>まずに<ruby>飛行<rt>ひこう</rt></ruby>して<ruby>海<rt>うみ</rt></ruby>を<ruby>越<rt>こ</rt></ruby>えていく。",
-    "ex_en": "Migratory birds fly thousands of kilometers without resting to cross the sea."
+    "ex_ja": "その<ruby>鳥<rt>とり</rt></ruby>たちは、<ruby>長<rt>なが</rt></ruby>い<ruby>距離<rt>きょり</rt></ruby>を<ruby>休<rt>やす</rt></ruby>まずに<ruby>飛行<rt>ひこう</rt></ruby>して<ruby>海<rt>うみ</rt></ruby>を<ruby>渡<rt>わた</rt></ruby>っていく。",
+    "ex_en": "Those birds fly long distances without resting to cross the sea."
   },
   {
     "id": "n3_v_1081_1",
@@ -17401,8 +17401,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "ひてい",
     "ruby": "<ruby>否定<rt>ひてい</rt></ruby>",
     "meaning": "negation; denial; repudiation",
-    "ex_ja": "<ruby>相手<rt>あいて</rt></ruby>の<ruby>意見<rt>いけん</rt></ruby>をすぐに<ruby>否定<rt>ひてい</rt></ruby>するのではなく、まずは<ruby>最後<rt>さいご</rt></ruby>まで<ruby>耳<rt>みみ</rt></ruby>を<ruby>傾<rt>かたむ</rt></ruby>けよう。",
-    "ex_en": "Instead of immediately denying the other person's opinion, let us first listen until the end."
+    "ex_ja": "<ruby>相手<rt>あいて</rt></ruby>の<ruby>意見<rt>いけん</rt></ruby>をすぐに<ruby>否定<rt>ひてい</rt></ruby>するのではなく、まず<ruby>最後<rt>さいご</rt></ruby>までよく<ruby>聞<rt>き</rt></ruby>こう。",
+    "ex_en": "Rather than immediately rejecting the other person's opinion, let's first listen carefully until the end."
   },
   {
     "id": "n3_v_1086_1",
@@ -17513,8 +17513,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "ひょうか",
     "ruby": "<ruby>評価<rt>ひょうか</rt></ruby>",
     "meaning": "valuation; estimation; assessment; evaluation",
-    "ex_ja": "<ruby>丁寧<rt>ていねい</rt></ruby>な<ruby>仕事<rt>しごと</rt></ruby>ぶりと<ruby>誠実<rt>せいじつ</rt></ruby>な<ruby>人柄<rt>ひとがら</rt></ruby>が<ruby>評価<rt>ひょうか</rt></ruby>されて、<ruby>彼<rt>かれ</rt></ruby>はリーダーに<ruby>選<rt>えら</rt></ruby>ばれた。",
-    "ex_en": "Valued for his careful work and sincere character, he was chosen as the leader."
+    "ex_ja": "いつもていねいに<ruby>仕事<rt>しごと</rt></ruby>をすることが<ruby>評価<rt>ひょうか</rt></ruby>されて、<ruby>彼<rt>かれ</rt></ruby>はリーダーに<ruby>選<rt>えら</rt></ruby>ばれた。",
+    "ex_en": "Appreciated for always doing his work carefully, he was chosen as the leader."
   },
   {
     "id": "n3_v_1093_1",
@@ -17577,8 +17577,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "ひょうめん",
     "ruby": "<ruby>表面<rt>ひょうめん</rt></ruby>",
     "meaning": "surface; outside; face; appearance",
-    "ex_ja": "<ruby>湖<rt>みずうみ</rt></ruby>の<ruby>表面<rt>ひょうめん</rt></ruby>が<ruby>朝<rt>あさ</rt></ruby>の<ruby>光<rt>ひかり</rt></ruby>を<ruby>反射<rt>はんしゃ</rt></ruby>して、<ruby>鏡<rt>かがみ</rt></ruby>のようにきらきらと<ruby>光<rt>ひか</rt></ruby>っていた。",
-    "ex_en": "The surface of the lake reflected the morning light and sparkled like a mirror."
+    "ex_ja": "<ruby>湖<rt>みずうみ</rt></ruby>の<ruby>表面<rt>ひょうめん</rt></ruby>が<ruby>朝<rt>あさ</rt></ruby>の<ruby>光<rt>ひかり</rt></ruby>を<ruby>受<rt>う</rt></ruby>けて、<ruby>鏡<rt>かがみ</rt></ruby>のようにきれいに<ruby>光<rt>ひか</rt></ruby>っていた。",
+    "ex_en": "The surface of the lake caught the morning light and was shining beautifully like a mirror."
   },
   {
     "id": "n3_v_1097_1",
@@ -17689,8 +17689,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "びん",
     "ruby": "<ruby>瓶<rt>びん</rt></ruby>",
     "meaning": "bottle",
-    "ex_ja": "<ruby>自家製<rt>じかせい</rt></ruby>のいちごジャムを、<ruby>熱湯<rt>ねっとう</rt></ruby>で<ruby>消毒<rt>しょうどく</rt></ruby>したガラスの<ruby>瓶<rt>びん</rt></ruby>にたっぷり<ruby>詰<rt>つ</rt></ruby>めた。",
-    "ex_en": "I packed homemade strawberry jam into a glass bottle sterilized with boiling water."
+    "ex_ja": "<ruby>自分<rt>じぶん</rt></ruby>で<ruby>作<rt>つく</rt></ruby>ったりんごジャムを、きれいに<ruby>洗<rt>あら</rt></ruby>ったガラスの<ruby>瓶<rt>びん</rt></ruby>に<ruby>入<rt>い</rt></ruby>れた。",
+    "ex_en": "I put the apple jam I made myself into a cleanly washed glass bottle."
   },
   {
     "id": "n3_v_1104_1",
@@ -17737,8 +17737,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "ふうけい",
     "ruby": "<ruby>風景<rt>ふうけい</rt></ruby>",
     "meaning": "scenery",
-    "ex_ja": "<ruby>電車<rt>でんしゃ</rt></ruby>の<ruby>窓<rt>まど</rt></ruby>から<ruby>見<rt>み</rt></ruby>えるのどかな<ruby>田舎<rt>いなか</rt></ruby>の<ruby>風景<rt>ふうけい</rt></ruby>に、<ruby>心<rt>こころ</rt></ruby>がすっかり<ruby>癒<rt>いや</rt></ruby>された。",
-    "ex_en": "My heart was completely soothed by the peaceful rural scenery visible from the train window."
+    "ex_ja": "<ruby>電車<rt>でんしゃ</rt></ruby>の<ruby>窓<rt>まど</rt></ruby>から<ruby>見<rt>み</rt></ruby>える<ruby>静<rt>しず</rt></ruby>かな<ruby>田舎<rt>いなか</rt></ruby>の<ruby>風景<rt>ふうけい</rt></ruby>を<ruby>見<rt>み</rt></ruby>て、<ruby>安心<rt>あんしん</rt></ruby>した<ruby>気持<rt>きも</rt></ruby>ちになった。",
+    "ex_en": "Looking at the quiet countryside scenery visible from the train window, I felt a sense of peace."
   },
   {
     "id": "n3_v_1107_1",
@@ -17769,8 +17769,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "ふえ",
     "ruby": "<ruby>笛<rt>ふえ</rt></ruby>",
     "meaning": "flute; pipe",
-    "ex_ja": "お<ruby>祭<rt>まつ</rt></ruby>りの<ruby>夜<rt>よる</rt></ruby>、<ruby>神社<rt>じんじゃ</rt></ruby>の<ruby>方<rt>ほう</rt></ruby>から<ruby>太鼓<rt>たいこ</rt></ruby>の<ruby>音<rt>おと</rt></ruby>と<ruby>共<rt>とも</rt></ruby>に<ruby>澄<rt>す</rt></ruby>んだ<ruby>笛<rt>ふえ</rt></ruby>の<ruby>音色<rt>ねいろ</rt></ruby>が<ruby>聞<rt>き</rt></ruby>こえてきた。",
-    "ex_en": "On the night of the festival, the clear tone of a flute could be heard along with the sound of drums from the direction of the shrine."
+    "ex_ja": "お<ruby>祭<rt>まつ</rt></ruby>りの<ruby>夜<rt>よる</rt></ruby>、<ruby>神社<rt>じんじゃ</rt></ruby>の<ruby>方<rt>ほう</rt></ruby>からきれいな<ruby>笛<rt>ふえ</rt></ruby>の<ruby>音<rt>おと</rt></ruby>が<ruby>聞<rt>き</rt></ruby>こえてきた。",
+    "ex_en": "On the night of the festival, the clear sound of a flute could be heard from the direction of the shrine."
   },
   {
     "id": "n3_v_1109_1",
@@ -17961,8 +17961,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "ふそく",
     "ruby": "<ruby>不足<rt>ふそく</rt></ruby>",
     "meaning": "insufficiency; shortage; deficiency; lack; dearth",
-    "ex_ja": "<ruby>野菜<rt>やさい</rt></ruby>の<ruby>不足<rt>ふそく</rt></ruby>を<ruby>補<rt>おぎな</rt></ruby>うために、<ruby>毎日<rt>まいにち</rt></ruby>の<ruby>食事<rt>しょくじ</rt></ruby>に<ruby>具<rt>ぐ</rt></ruby>だくさんのスープを<ruby>添<rt>そ</rt></ruby>えている。",
-    "ex_en": "To make up for a lack of vegetables, I serve a soup packed with ingredients with every day's meals."
+    "ex_ja": "<ruby>野菜<rt>やさい</rt></ruby>が<ruby>不足<rt>ふそく</rt></ruby>しないように、<ruby>毎日<rt>まいにち</rt></ruby>の<ruby>食事<rt>しょくじ</rt></ruby>でサラダを<ruby>食<rt>た</rt></ruby>べるようにしている。",
+    "ex_en": "So that I don't have a shortage of vegetables, I make sure to eat salad with my daily meals."
   },
   {
     "id": "n3_v_1121_1",
@@ -18105,8 +18105,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "ふろ",
     "ruby": "<ruby>風呂<rt>ふろ</rt></ruby>",
     "meaning": "bath",
-    "ex_ja": "<ruby>運動<rt>うんどう</rt></ruby>してたっぷり<ruby>汗<rt>あせ</rt></ruby>をかいた<ruby>後<rt>あと</rt></ruby>に、<ruby>温<rt>あたた</rt></ruby>かい<ruby>風呂<rt>ふろ</rt></ruby>にゆっくりつかるのは<ruby>最高<rt>さいこう</rt></ruby>だ。",
-    "ex_en": "Soaking leisurely in a warm bath after exercising and working up a good sweat is the best feeling."
+    "ex_ja": "<ruby>運動<rt>うんどう</rt></ruby>して<ruby>疲<rt>つか</rt></ruby>れたあとに、<ruby>温<rt>あたた</rt></ruby>かいお<ruby>風呂<rt>ふろ</rt></ruby>にゆっくり<ruby>入<rt>はい</rt></ruby>るのは<ruby>最高<rt>さいこう</rt></ruby>だ。",
+    "ex_en": "Taking a leisurely soak in a warm bath after getting tired from exercise is the best."
   },
   {
     "id": "n3_v_1130_1",
@@ -18153,8 +18153,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "ぶ",
     "ruby": "<ruby>無<rt>ぶ</rt></ruby>",
     "meaning": "nothing; naught; nil; zero",
-    "ex_ja": "「<ruby>無<rt>ぶ</rt></ruby>」という<ruby>漢字<rt>かんじ</rt></ruby>は、<ruby>無事<rt>ぶじ</rt></ruby>や<ruby>無礼<rt>ぶれい</rt></ruby>のように「ぶ」と<ruby>読<rt>よ</rt></ruby>むこともある。",
-    "ex_en": "The kanji character for \"nothing\" is also read as \"bu,\" as in words like \"buji\" (safety) and \"burei\" (rudeness)."
+    "ex_ja": "「<ruby>無<rt>ぶ</rt></ruby>」という<ruby>漢字<rt>かんじ</rt></ruby>は、「<ruby>無事<rt>ぶじ</rt></ruby>」のように「ぶ」と<ruby>読<rt>よ</rt></ruby>むことがある。",
+    "ex_en": "The kanji '無' is sometimes read as 'bu,' as in the word 'buji' (safe)."
   },
   {
     "id": "n3_v_1133_1",
@@ -18297,8 +18297,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "ぶんめい",
     "ruby": "<ruby>文明<rt>ぶんめい</rt></ruby>",
     "meaning": "civilization; culture",
-    "ex_ja": "<ruby>大<rt>おお</rt></ruby>きな<ruby>川<rt>かわ</rt></ruby>の<ruby>流域<rt>りゅういき</rt></ruby>では、<ruby>昔<rt>むかし</rt></ruby>から<ruby>農業<rt>のうぎょう</rt></ruby>とともに<ruby>豊<rt>ゆた</rt></ruby>かな<ruby>文明<rt>ぶんめい</rt></ruby>が<ruby>栄<rt>さか</rt></ruby>えてきました。",
-    "ex_en": "Along the basins of great rivers, rich civilizations have flourished alongside agriculture since ancient times."
+    "ex_ja": "<ruby>大<rt>おお</rt></ruby>きな<ruby>川<rt>かわ</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くでは、<ruby>昔<rt>むかし</rt></ruby>から<ruby>農業<rt>のうぎょう</rt></ruby>といっしょに<ruby>文明<rt>ぶんめい</rt></ruby>が<ruby>発達<rt>はったつ</rt></ruby>してきた。",
+    "ex_en": "Near large rivers, civilizations have developed alongside agriculture since ancient times."
   },
   {
     "id": "n3_v_1142_1",
@@ -18329,8 +18329,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "へい",
     "ruby": "<ruby>塀<rt>へい</rt></ruby>",
     "meaning": "wall; fence",
-    "ex_ja": "その<ruby>古<rt>ふる</rt></ruby>い<ruby>屋敷<rt>やしき</rt></ruby>のまわりは、<ruby>美<rt>うつく</rt></ruby>しい<ruby>石<rt>いし</rt></ruby>の<ruby>塀<rt>へい</rt></ruby>でぐるりと<ruby>静<rt>しず</rt></ruby>かに<ruby>囲<rt>かこ</rt></ruby>まれていた。",
-    "ex_en": "The grounds around that old mansion were quietly enclosed all the way around by a beautiful stone wall."
+    "ex_ja": "その<ruby>古<rt>ふる</rt></ruby>い<ruby>家<rt>いえ</rt></ruby>のまわりは、<ruby>高<rt>たか</rt></ruby>い<ruby>石<rt>いし</rt></ruby>の<ruby>塀<rt>へい</rt></ruby>で<ruby>静<rt>しず</rt></ruby>かに<ruby>囲<rt>かこ</rt></ruby>まれていた。",
+    "ex_en": "The area around that old house was quietly surrounded by a tall stone wall."
   },
   {
     "id": "n3_v_1144_1",
@@ -18553,8 +18553,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "ほうふ",
     "ruby": "<ruby>豊富<rt>ほうふ</rt></ruby>",
     "meaning": "abundance; wealth; plenty; bounty",
-    "ex_ja": "この<ruby>山里<rt>やまざと</rt></ruby>は<ruby>清<rt>きよ</rt></ruby>らかな<ruby>湧<rt>わ</rt></ruby>き<ruby>水<rt>みず</rt></ruby>が<ruby>豊富<rt>ほうふ</rt></ruby>で、おいしいお<ruby>米<rt>こめ</rt></ruby>がたくさん<ruby>採<rt>と</rt></ruby>れます。",
-    "ex_en": "This mountain village has an abundance of pure spring water and produces a lot of delicious rice."
+    "ex_ja": "この<ruby>村<rt>むら</rt></ruby>はきれいな<ruby>水<rt>みず</rt></ruby>が<ruby>豊富<rt>ほうふ</rt></ruby>なので、おいしいお<ruby>米<rt>こめ</rt></ruby>がたくさんとれる。",
+    "ex_en": "Because this village has plenty of clean water, a lot of delicious rice is produced."
   },
   {
     "id": "n3_v_1158_1",
@@ -18585,8 +18585,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "ほうもん",
     "ruby": "<ruby>訪問<rt>ほうもん</rt></ruby>",
     "meaning": "call; visit",
-    "ex_ja": "<ruby>夏休<rt>なつやす</rt></ruby>みに<ruby>姉妹<rt>しまい</rt></ruby><ruby>都市<rt>とし</rt></ruby>の<ruby>学校<rt>がっこう</rt></ruby>を<ruby>訪問<rt>ほうもん</rt></ruby>して、<ruby>現地<rt>げんち</rt></ruby>の<ruby>生徒<rt>せいと</rt></ruby>たちと<ruby>交流<rt>こうりゅう</rt></ruby>を<ruby>深<rt>ふか</rt></ruby>めた。",
-    "ex_en": "During summer vacation we visited a school in our sister city and deepened our exchange with the local students."
+    "ex_ja": "<ruby>夏休<rt>なつやす</rt></ruby>みに<ruby>外国<rt>がいこく</rt></ruby>の<ruby>学校<rt>がっこう</rt></ruby>を<ruby>訪問<rt>ほうもん</rt></ruby>して、そこの<ruby>生徒<rt>せいと</rt></ruby>たちと<ruby>友達<rt>ともだち</rt></ruby>になった。",
+    "ex_en": "During summer vacation, I visited a school in a foreign country and became friends with the students there."
   },
   {
     "id": "n3_v_1160_1",
@@ -18823,7 +18823,7 @@ window.JLPT_N3_VOCAB_DATA = [
     "page": 40,
     "word": "間",
     "reading": "ま",
-    "ruby": "<ruby>間<rt>あいだ</rt></ruby>",
+    "ruby": "<ruby>間<rt>ま</rt></ruby>",
     "meaning": "space; room; time; pause",
     "ex_ja": "<ruby>話<rt>はなし</rt></ruby>の<ruby>途中<rt>とちゅう</rt></ruby>でちょうどよい<ruby>間<rt>ま</rt></ruby>をおくことで、<ruby>聞<rt>き</rt></ruby>き<ruby>手<rt>て</rt></ruby>に<ruby>内容<rt>ないよう</rt></ruby>が<ruby>伝<rt>つた</rt></ruby>わりやすくなる。",
     "ex_en": "By leaving a well-timed pause in the middle of a speech, the content becomes easier for listeners to follow."
@@ -18953,8 +18953,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "まじめ",
     "ruby": "<ruby>真面目<rt>まじめ</rt></ruby>",
     "meaning": "diligent; serious; honest",
-    "ex_ja": "<ruby>彼<rt>かれ</rt></ruby>はとても<ruby>真面目<rt>まじめ</rt></ruby>な<ruby>性格<rt>せいかく</rt></ruby>で、<ruby>頼<rt>たの</rt></ruby>まれた<ruby>仕事<rt>しごと</rt></ruby>はいつも<ruby>期限<rt>きげん</rt></ruby>までにやり<ruby>遂<rt>と</rt></ruby>げる。",
-    "ex_en": "He has a very diligent personality and always completes assigned work before the deadline."
+    "ex_ja": "<ruby>彼<rt>かれ</rt></ruby>はとても<ruby>真面目<rt>まじめ</rt></ruby>な<ruby>性格<rt>せいかく</rt></ruby>で、<ruby>頼<rt>たの</rt></ruby>まれた<ruby>仕事<rt>しごと</rt></ruby>はいつも<ruby>最後<rt>さいご</rt></ruby>まできちんとやる。",
+    "ex_en": "He has a very diligent personality and always properly finishes the work he is asked to do."
   },
   {
     "id": "n3_v_1183_1",
@@ -19017,8 +19017,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "まち",
     "ruby": "<ruby>街<rt>まち</rt></ruby>",
     "meaning": "(1) town; (2) street; road",
-    "ex_ja": "<ruby>冬<rt>ふゆ</rt></ruby>が<ruby>近<rt>ちか</rt></ruby>づくと、<ruby>街<rt>まち</rt></ruby>の<ruby>並木道<rt>なみきみち</rt></ruby>がきらびやかなイルミネーションで<ruby>明<rt>あか</rt></ruby>るく<ruby>彩<rt>いろど</rt></ruby>られる。",
-    "ex_en": "As winter approaches, the tree-lined streets of the town are brightly illuminated with sparkling lights."
+    "ex_ja": "<ruby>冬<rt>ふゆ</rt></ruby>が<ruby>近<rt>ちか</rt></ruby>づくと、<ruby>街<rt>まち</rt></ruby>の<ruby>道<rt>みち</rt></ruby>がきれいな<ruby>光<rt>ひかり</rt></ruby>で<ruby>明<rt>あか</rt></ruby>るく<ruby>飾<rt>かざ</rt></ruby>られる。",
+    "ex_en": "As winter approaches, the streets of the town are brightly decorated with beautiful lights."
   },
   {
     "id": "n3_v_1187_1",
@@ -19257,8 +19257,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "みやこ",
     "ruby": "<ruby>都<rt>みやこ</rt></ruby>",
     "meaning": "capital",
-    "ex_ja": "<ruby>京都<rt>きょうと</rt></ruby>は<ruby>長<rt>なが</rt></ruby>い<ruby>間<rt>あいだ</rt></ruby><ruby>日本<rt>にほん</rt></ruby>の<ruby>都<rt>みやこ</rt></ruby>として<ruby>栄<rt>さか</rt></ruby>え、<ruby>今<rt>いま</rt></ruby>も<ruby>歴史的<rt>れきしてき</rt></ruby>な<ruby>建物<rt>たてもの</rt></ruby>が<ruby>多<rt>おお</rt></ruby>く<ruby>残<rt>のこ</rt></ruby>っている。",
-    "ex_en": "Kyoto flourished as the capital of Japan for a long time, and many historical buildings still remain today."
+    "ex_ja": "<ruby>京都<rt>きょうと</rt></ruby>は<ruby>昔<rt>むかし</rt></ruby>、<ruby>長<rt>なが</rt></ruby>い<ruby>間<rt>あいだ</rt></ruby><ruby>日本<rt>にほん</rt></ruby>の<ruby>都<rt>みやこ</rt></ruby>だったため、<ruby>今<rt>いま</rt></ruby>も<ruby>古<rt>ふる</rt></ruby>い<ruby>建物<rt>たてもの</rt></ruby>がたくさん<ruby>残<rt>のこ</rt></ruby>っている。",
+    "ex_en": "Because Kyoto was the capital of Japan for a long time in the past, many old buildings still remain today."
   },
   {
     "id": "n3_v_1202_1",
@@ -19769,8 +19769,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "もちあげる",
     "ruby": "<ruby>持<rt>も</rt></ruby>ち<ruby>上<rt>あ</rt></ruby>げる",
     "meaning": "to lift up; to raise; to flatter",
-    "ex_ja": "<ruby>本<rt>ほん</rt></ruby>がぎっしり<ruby>詰<rt>つ</rt></ruby>まった<ruby>段<rt>だん</rt></ruby>ボール<ruby>箱<rt>ばこ</rt></ruby>を、<ruby>腰<rt>こし</rt></ruby>を<ruby>痛<rt>いた</rt></ruby>めないようゆっくり<ruby>持<rt>も</rt></ruby>ち<ruby>上<rt>あ</rt></ruby>げた。",
-    "ex_en": "I slowly lifted the cardboard box packed full of books so as not to hurt my back."
+    "ex_ja": "<ruby>本<rt>ほん</rt></ruby>がたくさん<ruby>入<rt>はい</rt></ruby>った<ruby>重<rt>おも</rt></ruby>い<ruby>箱<rt>はこ</rt></ruby>を、<ruby>二人<rt>ふたり</rt></ruby>で<ruby>力<rt>ちから</rt></ruby>を<ruby>合<rt>あ</rt></ruby>わせてゆっくり<ruby>持<rt>も</rt></ruby>ち<ruby>上<rt>あ</rt></ruby>げた。",
+    "ex_en": "The two of us worked together and slowly lifted the heavy box filled with many books."
   },
   {
     "id": "n3_v_1234_1",
@@ -19833,8 +19833,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "もの",
     "ruby": "<ruby>者<rt>もの</rt></ruby>",
     "meaning": "person",
-    "ex_ja": "<ruby>会場<rt>かいじょう</rt></ruby>への<ruby>入場<rt>にゅうじょう</rt></ruby>は、<ruby>事前<rt>じぜん</rt></ruby>に<ruby>申<rt>もう</rt></ruby>し<ruby>込<rt>こ</rt></ruby>みをした<ruby>者<rt>もの</rt></ruby>に<ruby>限<rt>かぎ</rt></ruby>らせていただきます。",
-    "ex_en": "Admission to the venue is limited to persons who registered in advance."
+    "ex_ja": "この<ruby>会場<rt>かいじょう</rt></ruby>に<ruby>入<rt>はい</rt></ruby>れるのは、<ruby>予約<rt>よやく</rt></ruby>をした<ruby>者<rt>もの</rt></ruby>だけです。",
+    "ex_en": "Only persons who have made a reservation can enter this venue."
   },
   {
     "id": "n3_v_1238_1",
@@ -19897,8 +19897,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "やく",
     "ruby": "<ruby>役<rt>やく</rt></ruby>",
     "meaning": "use; service; role; position",
-    "ex_ja": "<ruby>文化祭<rt>ぶんかさい</rt></ruby>の<ruby>劇<rt>げき</rt></ruby>で<ruby>主役<rt>しゅやく</rt></ruby>の<ruby>友人<rt>ゆうじん</rt></ruby>を<ruby>支<rt>ささ</rt></ruby>える<ruby>大切<rt>たいせつ</rt></ruby>な<ruby>役<rt>やく</rt></ruby>を<ruby>任<rt>まか</rt></ruby>され、<ruby>練習<rt>れんしゅう</rt></ruby>に<ruby>力<rt>ちから</rt></ruby>が<ruby>入<rt>はい</rt></ruby>る。",
-    "ex_en": "Entrusted with an important role supporting my friend who plays the lead in the school festival play, I am putting energy into practice."
+    "ex_ja": "<ruby>学校<rt>がっこう</rt></ruby>の<ruby>劇<rt>げき</rt></ruby>で<ruby>大切<rt>たいせつ</rt></ruby>な<ruby>役<rt>やく</rt></ruby>をもらったので、<ruby>毎日<rt>まいにち</rt></ruby><ruby>一生懸命<rt>いっしょうけんめい</rt></ruby><ruby>練習<rt>れんしゅう</rt></ruby>している。",
+    "ex_en": "Because I got an important role in the school play, I am practicing hard every day."
   },
   {
     "id": "n3_v_1242_1",
@@ -20361,8 +20361,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "ようじん",
     "ruby": "<ruby>用心<rt>ようじん</rt></ruby>",
     "meaning": "care; precaution; guarding; caution",
-    "ex_ja": "<ruby>山<rt>やま</rt></ruby>の<ruby>天気<rt>てんき</rt></ruby>は<ruby>急<rt>きゅう</rt></ruby>に<ruby>変<rt>か</rt></ruby>わることがあるので、<ruby>晴<rt>は</rt></ruby>れていても<ruby>雨具<rt>あまぐ</rt></ruby>を<ruby>持<rt>も</rt></ruby>って<ruby>用心<rt>ようじん</rt></ruby>しよう。",
-    "ex_en": "Since mountain weather can change suddenly, let us take precautions by bringing rain gear even if it is sunny."
+    "ex_ja": "<ruby>山<rt>やま</rt></ruby>の<ruby>天気<rt>てんき</rt></ruby>は<ruby>急<rt>きゅう</rt></ruby>に<ruby>変<rt>か</rt></ruby>わることがあるので、<ruby>晴<rt>は</rt></ruby>れていても<ruby>傘<rt>かさ</rt></ruby>を<ruby>持<rt>も</rt></ruby>って<ruby>用心<rt>ようじん</rt></ruby>しよう。",
+    "ex_en": "Since mountain weather can change suddenly, let's be cautious and bring an umbrella even if it's sunny."
   },
   {
     "id": "n3_v_1271_1",
@@ -20393,8 +20393,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "ようするに",
     "ruby": "<ruby>要<rt>よう</rt></ruby>するに",
     "meaning": "in a word; after all; the point is ..; in short ..",
-    "ex_ja": "<ruby>長々<rt>ながなが</rt></ruby>と<ruby>説明<rt>せつめい</rt></ruby>したが、<ruby>要<rt>よう</rt></ruby>するに<ruby>基本<rt>きほん</rt></ruby>の<ruby>練習<rt>れんしゅう</rt></ruby>を<ruby>毎日<rt>まいにち</rt></ruby><ruby>欠<rt>か</rt></ruby>かさないことが<ruby>大切<rt>たいせつ</rt></ruby>なのだ。",
-    "ex_en": "I explained at length, but in short, what matters is never skipping basic practice every day."
+    "ex_ja": "いろいろ<ruby>説明<rt>せつめい</rt></ruby>したが、<ruby>要<rt>よう</rt></ruby>するに<ruby>毎日<rt>まいにち</rt></ruby><ruby>少<rt>すこ</rt></ruby>しずつ<ruby>練習<rt>れんしゅう</rt></ruby>することが<ruby>大切<rt>たいせつ</rt></ruby>なのだ。",
+    "ex_en": "I explained various things, but in short, practicing a little bit every day is what's important."
   },
   {
     "id": "n3_v_1273_1",
@@ -20489,8 +20489,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "よそく",
     "ruby": "<ruby>予測<rt>よそく</rt></ruby>",
     "meaning": "prediction; estimation",
-    "ex_ja": "<ruby>過去<rt>かこ</rt></ruby>の<ruby>気象<rt>きしょう</rt></ruby>データを<ruby>詳<rt>くわ</rt></ruby>しく<ruby>調<rt>しら</rt></ruby>べることで、<ruby>台風<rt>たいふう</rt></ruby>の<ruby>進路<rt>しんろ</rt></ruby>を<ruby>正確<rt>せいかく</rt></ruby>に<ruby>予測<rt>よそく</rt></ruby>できるようになった。",
-    "ex_en": "By examining past weather data in detail, it has become possible to accurately predict the path of typhoons."
+    "ex_ja": "<ruby>過去<rt>かこ</rt></ruby>の<ruby>天気<rt>てんき</rt></ruby>のデータをよく<ruby>調<rt>しら</rt></ruby>べると、<ruby>台風<rt>たいふう</rt></ruby>の<ruby>動<rt>うご</rt></ruby>きを<ruby>正確<rt>せいかく</rt></ruby>に<ruby>予測<rt>よそく</rt></ruby>できる。",
+    "ex_en": "By carefully examining past weather data, we can accurately predict the movement of a typhoon."
   },
   {
     "id": "n3_v_1279_1",
@@ -20505,8 +20505,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "よなか",
     "ruby": "<ruby>夜中<rt>よなか</rt></ruby>",
     "meaning": "midnight; dead of night",
-    "ex_ja": "<ruby>夜中<rt>よなか</rt></ruby>にふと<ruby>目<rt>め</rt></ruby>が<ruby>覚<rt>さ</rt></ruby>めて<ruby>窓<rt>まど</rt></ruby>の<ruby>外<rt>そと</rt></ruby>を<ruby>見<rt>み</rt></ruby>ると、<ruby>満月<rt>まんげつ</rt></ruby>が<ruby>庭<rt>にわ</rt></ruby>を<ruby>白<rt>しろ</rt></ruby>く<ruby>照<rt>て</rt></ruby>らしていた。",
-    "ex_en": "When I happened to wake up in the middle of the night and looked outside the window, a full moon was shining white over the garden."
+    "ex_ja": "<ruby>夜中<rt>よなか</rt></ruby>に<ruby>目<rt>め</rt></ruby>が<ruby>覚<rt>さ</rt></ruby>めて<ruby>窓<rt>まど</rt></ruby>の<ruby>外<rt>そと</rt></ruby>を<ruby>見<rt>み</rt></ruby>ると、<ruby>大<rt>おお</rt></ruby>きくてきれいな<ruby>月<rt>つき</rt></ruby>が<ruby>光<rt>ひか</rt></ruby>っていた。",
+    "ex_en": "When I woke up in the middle of the night and looked out the window, a big, beautiful moon was shining."
   },
   {
     "id": "n3_v_1280_1",
@@ -20601,8 +20601,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "よめ",
     "ruby": "<ruby>嫁<rt>よめ</rt></ruby>",
     "meaning": "bride; daughter-in-law",
-    "ex_ja": "<ruby>息子<rt>むすこ</rt></ruby>の<ruby>嫁<rt>よめ</rt></ruby>が<ruby>心<rt>こころ</rt></ruby>を<ruby>込<rt>こ</rt></ruby>めて<ruby>焼<rt>や</rt></ruby>いてくれたケーキを、<ruby>家族<rt>かぞく</rt></ruby><ruby>皆<rt>みんな</rt></ruby>で<ruby>味<rt>あじ</rt></ruby>わった。",
-    "ex_en": "The whole family savored the cake that my son's bride baked for us with all her heart."
+    "ex_ja": "<ruby>息子<rt>むすこ</rt></ruby>の<ruby>嫁<rt>よめ</rt></ruby>がていねいに<ruby>焼<rt>や</rt></ruby>いてくれたケーキを、<ruby>家族<rt>かぞく</rt></ruby>みんなで<ruby>楽<rt>たの</rt></ruby>しく<ruby>食<rt>た</rt></ruby>べた。",
+    "ex_en": "The whole family happily ate the cake that my son's wife carefully baked for us."
   },
   {
     "id": "n3_v_1286_1",
@@ -20729,8 +20729,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "りこう",
     "ruby": "<ruby>利口<rt>りこう</rt></ruby>",
     "meaning": "clever; shrewd; bright; sharp; wise; intelligent",
-    "ex_ja": "うちの<ruby>犬<rt>いぬ</rt></ruby>はとても<ruby>利口<rt>りこう</rt></ruby>で、「<ruby>待<rt>ま</rt></ruby>て」と「お<ruby>手<rt>て</rt></ruby>」の<ruby>合図<rt>あいず</rt></ruby>をたった1<ruby>日<rt>にち</rt></ruby>で<ruby>覚<rt>おぼ</rt></ruby>えた。",
-    "ex_en": "Our dog is very clever and learned the signals for \"stay\" and \"shake hands\" in just one day."
+    "ex_ja": "うちの<ruby>犬<rt>いぬ</rt></ruby>はとても<ruby>利口<rt>りこう</rt></ruby>で、<ruby>教<rt>おし</rt></ruby>えた<ruby>言葉<rt>ことば</rt></ruby>を<ruby>一日<rt>いちにち</rt></ruby>ですぐに<ruby>覚<rt>おぼ</rt></ruby>えた。",
+    "ex_en": "Our dog is very clever and immediately learned the words we taught it in one day."
   },
   {
     "id": "n3_v_1294_1",
@@ -20793,8 +20793,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "りつ",
     "ruby": "<ruby>率<rt>りつ</rt></ruby>",
     "meaning": "rate; ratio; proportion; percentage",
-    "ex_ja": "<ruby>新<rt>あたら</rt></ruby>しい<ruby>学習<rt>がくしゅう</rt></ruby>プログラムを<ruby>取<rt>と</rt></ruby>り<ruby>入<rt>い</rt></ruby>れたことで、<ruby>試験<rt>しけん</rt></ruby>の<ruby>合格<rt>ごうかく</rt></ruby><ruby>率<rt>りつ</rt></ruby>が<ruby>大幅<rt>おおはば</rt></ruby>に<ruby>上<rt>あ</rt></ruby>がった。",
-    "ex_en": "By introducing the new study program, the pass rate for the examination rose significantly."
+    "ex_ja": "<ruby>新<rt>あたら</rt></ruby>しい<ruby>勉強<rt>べんきょう</rt></ruby>の<ruby>方法<rt>ほうほう</rt></ruby>を<ruby>使<rt>つか</rt></ruby>ったら、<ruby>試験<rt>しけん</rt></ruby>の<ruby>合格<rt>ごうかく</rt></ruby><ruby>率<rt>りつ</rt></ruby>がとても<ruby>上<rt>あ</rt></ruby>がった。",
+    "ex_en": "When we used the new study method, the pass rate for the exam rose a great deal."
   },
   {
     "id": "n3_v_1298_1",
@@ -21017,8 +21017,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "れんぞく",
     "ruby": "<ruby>連続<rt>れんぞく</rt></ruby>",
     "meaning": "serial; consecutive; continuity; continuing",
-    "ex_ja": "<ruby>先週<rt>せんしゅう</rt></ruby>は<ruby>五日間<rt>いつかかん</rt></ruby><ruby>連続<rt>れんぞく</rt></ruby>で<ruby>暖<rt>あたた</rt></ruby>かい<ruby>晴天<rt>せいてん</rt></ruby>が<ruby>続<rt>つづ</rt></ruby>き、<ruby>公園<rt>こうえん</rt></ruby>の<ruby>桜<rt>さくら</rt></ruby>が<ruby>一気<rt>いっき</rt></ruby>に<ruby>満開<rt>まんかい</rt></ruby>になった。",
-    "ex_en": "Last week warm sunny weather continued for five consecutive days, and the cherry blossoms in the park came into full bloom all at once."
+    "ex_ja": "<ruby>先週<rt>せんしゅう</rt></ruby>は<ruby>五日間<rt>いつかかん</rt></ruby><ruby>連続<rt>れんぞく</rt></ruby>で<ruby>暖<rt>あたた</rt></ruby>かい<ruby>天気<rt>てんき</rt></ruby>が<ruby>続<rt>つづ</rt></ruby>き、<ruby>公園<rt>こうえん</rt></ruby>の<ruby>桜<rt>さくら</rt></ruby>がきれいに<ruby>咲<rt>さ</rt></ruby>いた。",
+    "ex_en": "Last week warm weather continued for five consecutive days, and the cherry blossoms in the park bloomed beautifully."
   },
   {
     "id": "n3_v_1312_1",
@@ -21065,8 +21065,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "ろんそう",
     "ruby": "<ruby>論争<rt>ろんそう</rt></ruby>",
     "meaning": "controversy; dispute",
-    "ex_ja": "<ruby>新<rt>あたら</rt></ruby>しい<ruby>図書館<rt>としょかん</rt></ruby>のデザインをめぐって、<ruby>建築家<rt>けんちくか</rt></ruby>たちの<ruby>間<rt>あいだ</rt></ruby>で<ruby>活発<rt>かっぱつ</rt></ruby>な<ruby>論争<rt>ろんそう</rt></ruby>が<ruby>行<rt>おこな</rt></ruby>われた。",
-    "ex_en": "A lively debate took place among the architects over the design of the new library."
+    "ex_ja": "<ruby>新<rt>あたら</rt></ruby>しい<ruby>図書館<rt>としょかん</rt></ruby>のデザインについて、<ruby>会議<rt>かいぎ</rt></ruby>で<ruby>長<rt>なが</rt></ruby>い<ruby>論争<rt>ろんそう</rt></ruby>が<ruby>行<rt>おこな</rt></ruby>われた。",
+    "ex_en": "A long debate took place at the meeting about the design of the new library."
   },
   {
     "id": "n3_v_1315_1",
@@ -21145,8 +21145,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "わき",
     "ruby": "<ruby>脇<rt>わき</rt></ruby>",
     "meaning": "side",
-    "ex_ja": "<ruby>重<rt>おも</rt></ruby>い<ruby>辞書<rt>じしょ</rt></ruby>を<ruby>脇<rt>わき</rt></ruby>にしっかり<ruby>抱<rt>かか</rt></ruby>えて、<ruby>図書館<rt>としょかん</rt></ruby>の<ruby>階段<rt>かいだん</rt></ruby>を3<ruby>階<rt>がい</rt></ruby>の<ruby>閲覧室<rt>えつらんしつ</rt></ruby>まで<ruby>上<rt>のぼ</rt></ruby>った。",
-    "ex_en": "Tucking the heavy dictionary firmly under my arm, I climbed the library stairs to the third-floor reading room."
+    "ex_ja": "<ruby>道<rt>みち</rt></ruby>の<ruby>脇<rt>わき</rt></ruby>に、<ruby>白<rt>しろ</rt></ruby>くてきれいな<ruby>花<rt>はな</rt></ruby>がたくさん<ruby>咲<rt>さ</rt></ruby>いていた。",
+    "ex_en": "Many pretty white flowers were blooming along the side of the road."
   },
   {
     "id": "n3_v_1320_1",
@@ -21225,8 +21225,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "わん",
     "ruby": "<ruby>湾<rt>わん</rt></ruby>",
     "meaning": "bay; gulf; inlet",
-    "ex_ja": "<ruby>展望台<rt>てんぼうだい</rt></ruby>に<ruby>立<rt>た</rt></ruby>つと、<ruby>静<rt>しず</rt></ruby>かな<ruby>湾<rt>わん</rt></ruby>の<ruby>中<rt>なか</rt></ruby>に<ruby>大小<rt>だいしょう</rt></ruby>さまざまな<ruby>漁船<rt>ぎょせん</rt></ruby>が<ruby>浮<rt>う</rt></ruby>かんでいるのが<ruby>見<rt>み</rt></ruby>える。",
-    "ex_en": "Standing on the observation deck, you can see fishing boats large and small floating inside the calm bay."
+    "ex_ja": "<ruby>高<rt>たか</rt></ruby>い<ruby>山<rt>やま</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>から<ruby>見<rt>み</rt></ruby>ると、<ruby>静<rt>しず</rt></ruby>かな<ruby>湾<rt>わん</rt></ruby>にたくさんの<ruby>船<rt>ふね</rt></ruby>が<ruby>浮<rt>う</rt></ruby>かんでいるのが<ruby>見<rt>み</rt></ruby>える。",
+    "ex_en": "Looking from the top of the tall mountain, you can see many boats floating in the quiet bay."
   },
   {
     "id": "n3_v_1325_1",
@@ -21417,8 +21417,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "あずける",
     "ruby": "<ruby>預<rt>あず</rt></ruby>ける",
     "meaning": "to give into custody; to entrust; to deposit",
-    "ex_ja": "<ruby>美術館<rt>びじゅつかん</rt></ruby>の<ruby>展示室<rt>てんじしつ</rt></ruby>に<ruby>入<rt>はい</rt></ruby>る<ruby>前<rt>まえ</rt></ruby>に、<ruby>大<rt>おお</rt></ruby>きな<ruby>荷物<rt>にもつ</rt></ruby>や<ruby>傘<rt>かさ</rt></ruby>を<ruby>入口<rt>いりぐち</rt></ruby>のロッカーに<ruby>預<rt>あず</rt></ruby>けた。",
-    "ex_en": "Before entering the museum exhibition rooms, I deposited my large bag and umbrella in a locker at the entrance."
+    "ex_ja": "<ruby>美術館<rt>びじゅつかん</rt></ruby>に<ruby>入<rt>はい</rt></ruby>る<ruby>前<rt>まえ</rt></ruby>に、<ruby>大<rt>おお</rt></ruby>きな<ruby>荷物<rt>にもつ</rt></ruby>や<ruby>傘<rt>かさ</rt></ruby>を<ruby>入口<rt>いりぐち</rt></ruby>のロッカーに<ruby>預<rt>あず</rt></ruby>けた。",
+    "ex_en": "Before entering the art museum, I deposited my large bag and umbrella in a locker at the entrance."
   },
   {
     "id": "n3_v_0007_2",
@@ -21433,8 +21433,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "あたえる",
     "ruby": "<ruby>与<rt>あた</rt></ruby>える",
     "meaning": "to give; to present; to award",
-    "ex_ja": "<ruby>先生<rt>せんせい</rt></ruby>からいただいた<ruby>温<rt>あたた</rt></ruby>かい<ruby>励<rt>はげ</rt></ruby>ましの<ruby>言葉<rt>ことば</rt></ruby>が、<ruby>私<rt>わたし</rt></ruby>に<ruby>大<rt>おお</rt></ruby>きな<ruby>自信<rt>じしん</rt></ruby>を<ruby>与<rt>あた</rt></ruby>えてくれた。",
-    "ex_en": "The warm words of encouragement from my teacher gave me great confidence."
+    "ex_ja": "<ruby>先生<rt>せんせい</rt></ruby>からの<ruby>温<rt>あたた</rt></ruby>かい<ruby>言葉<rt>ことば</rt></ruby>が、<ruby>私<rt>わたし</rt></ruby>に<ruby>大<rt>おお</rt></ruby>きな<ruby>自信<rt>じしん</rt></ruby>を<ruby>与<rt>あた</rt></ruby>えてくれた。",
+    "ex_en": "The warm words from my teacher gave me great confidence."
   },
   {
     "id": "n3_v_0008_2",
@@ -21529,8 +21529,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "あびる",
     "ruby": "<ruby>浴<rt>あ</rt></ruby>びる",
     "meaning": "to bathe; to bask in the sun; to shower",
-    "ex_ja": "<ruby>朝<rt>あさ</rt></ruby>の<ruby>走<rt>はし</rt></ruby>り<ruby>込<rt>こ</rt></ruby>みでたくさん<ruby>汗<rt>あせ</rt></ruby>をかいたあと、<ruby>熱<rt>あつ</rt></ruby>めのシャワーを<ruby>浴<rt>あ</rt></ruby>びてさっぱりした。",
-    "ex_en": "After working up a big sweat on my morning run, I took a warm shower and felt refreshed."
+    "ex_ja": "<ruby>朝<rt>あさ</rt></ruby>、たくさん<ruby>走<rt>はし</rt></ruby>ったあとに、<ruby>温<rt>あたた</rt></ruby>かいシャワーを<ruby>浴<rt>あ</rt></ruby>びて<ruby>気持<rt>きも</rt></ruby>ちがよくなった。",
+    "ex_en": "In the morning, after running a lot, I took a warm shower and felt great."
   },
   {
     "id": "n3_v_0014_2",
@@ -21593,8 +21593,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "あらわれる",
     "ruby": "<ruby>現<rt>あらわ</rt></ruby>れる",
     "meaning": "(1) to appear; to come in sight; to become visible; (2) to express oneself",
-    "ex_ja": "<ruby>雲<rt>くも</rt></ruby>の<ruby>間<rt>あいだ</rt></ruby>から<ruby>満月<rt>まんげつ</rt></ruby>が<ruby>現<rt>あらわ</rt></ruby>れると、<ruby>静<rt>しず</rt></ruby>かな<ruby>海<rt>うみ</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>に<ruby>銀色<rt>ぎんいろ</rt></ruby>の<ruby>道<rt>みち</rt></ruby>が<ruby>浮<rt>う</rt></ruby>かび<ruby>上<rt>あ</rt></ruby>がった。",
-    "ex_en": "When the full moon appeared from between the clouds, a silver path emerged across the calm sea."
+    "ex_ja": "<ruby>雲<rt>くも</rt></ruby>の<ruby>間<rt>あいだ</rt></ruby>から<ruby>明<rt>あか</rt></ruby>るい<ruby>月<rt>つき</rt></ruby>が<ruby>現<rt>あらわ</rt></ruby>れると、<ruby>静<rt>しず</rt></ruby>かな<ruby>海<rt>うみ</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>がきれいに<ruby>光<rt>ひか</rt></ruby>った。",
+    "ex_en": "When the bright moon appeared from between the clouds, the surface of the quiet sea shone beautifully."
   },
   {
     "id": "n3_v_0018_2",
@@ -21753,8 +21753,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "いだく",
     "ruby": "<ruby>抱<rt>いだ</rt></ruby>く",
     "meaning": "(sl) to embrace; to hug; to harbour; to entertain",
-    "ex_ja": "<ruby>彼<rt>かれ</rt></ruby>は<ruby>宇宙<rt>うちゅう</rt></ruby>の<ruby>仕組<rt>しく</rt></ruby>みに<ruby>対<rt>たい</rt></ruby>して<ruby>大<rt>おお</rt></ruby>きな<ruby>関心<rt>かんしん</rt></ruby>を<ruby>抱<rt>いだ</rt></ruby>き、<ruby>天文学<rt>てんもんがく</rt></ruby>の<ruby>道<rt>みち</rt></ruby>へと<ruby>進<rt>すす</rt></ruby>みました。",
-    "ex_en": "He harbored a deep interest in the workings of the universe and advanced into the field of astronomy."
+    "ex_ja": "<ruby>彼<rt>かれ</rt></ruby>は<ruby>宇宙<rt>うちゅう</rt></ruby>に<ruby>大<rt>おお</rt></ruby>きな<ruby>関心<rt>かんしん</rt></ruby>を<ruby>抱<rt>いだ</rt></ruby>いて、<ruby>大学<rt>だいがく</rt></ruby>で<ruby>星<rt>ほし</rt></ruby>の<ruby>研究<rt>けんきゅう</rt></ruby>をしている。",
+    "ex_en": "Harboring a great interest in space, he is researching stars at university."
   },
   {
     "id": "n3_v_0028_2",
@@ -22057,8 +22057,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "おうじる",
     "ruby": "<ruby>応<rt>おう</rt></ruby>じる",
     "meaning": "to respond; to satisfy; to accept; to comply with; to apply for",
-    "ex_ja": "お<ruby>客<rt>きゃく</rt></ruby>さまの<ruby>希望<rt>きぼう</rt></ruby>に<ruby>柔軟<rt>じゅうなん</rt></ruby>に<ruby>応<rt>おう</rt></ruby>じられるよう、<ruby>三種類<rt>さんしゅるい</rt></ruby>のコース<ruby>料理<rt>りょうり</rt></ruby>をご<ruby>用意<rt>ようい</rt></ruby>しています。",
-    "ex_en": "So that we can respond flexibly to our guests' wishes, we offer three types of course meals."
+    "ex_ja": "お<ruby>客<rt>きゃく</rt></ruby>さんの<ruby>希望<rt>きぼう</rt></ruby>に<ruby>応<rt>おう</rt></ruby>じられるように、<ruby>三種類<rt>さんしゅるい</rt></ruby>の<ruby>料理<rt>りょうり</rt></ruby>を<ruby>用意<rt>ようい</rt></ruby>しています。",
+    "ex_en": "So that we can meet our customers' wishes, we have prepared three kinds of dishes."
   },
   {
     "id": "n3_v_0047_2",
@@ -22073,8 +22073,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "おえる",
     "ruby": "<ruby>終<rt>お</rt></ruby>える",
     "meaning": "to finish",
-    "ex_ja": "<ruby>今日<rt>きょう</rt></ruby>やるべき<ruby>仕事<rt>しごと</rt></ruby>をすべて<ruby>終<rt>お</rt></ruby>えてから、<ruby>帰<rt>かえ</rt></ruby>り<ruby>道<rt>みち</rt></ruby>に<ruby>本屋<rt>ほんや</rt></ruby>へ<ruby>立<rt>た</rt></ruby>ち<ruby>寄<rt>よ</rt></ruby>って<ruby>雑誌<rt>ざっし</rt></ruby>を<ruby>買<rt>か</rt></ruby>った。",
-    "ex_en": "After finishing all the work I needed to do today, I stopped by a bookstore on my way home and bought a magazine."
+    "ex_ja": "<ruby>今日<rt>きょう</rt></ruby>の<ruby>仕事<rt>しごと</rt></ruby>を<ruby>全部<rt>ぜんぶ</rt></ruby><ruby>終<rt>お</rt></ruby>えてから、<ruby>帰<rt>かえ</rt></ruby>るときに<ruby>本屋<rt>ほんや</rt></ruby>に<ruby>寄<rt>よ</rt></ruby>って<ruby>雑誌<rt>ざっし</rt></ruby>を<ruby>買<rt>か</rt></ruby>った。",
+    "ex_en": "After finishing all of today's work, I stopped by a bookstore on my way home and bought a magazine."
   },
   {
     "id": "n3_v_0048_2",
@@ -22169,8 +22169,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "おそれる",
     "ruby": "<ruby>恐<rt>おそ</rt></ruby>れる",
     "meaning": "to fear; to be afraid of",
-    "ex_ja": "<ruby>失敗<rt>しっぱい</rt></ruby>を<ruby>恐<rt>おそ</rt></ruby>れずに、まずは<ruby>自分<rt>じぶん</rt></ruby>の<ruby>力<rt>ちから</rt></ruby>で<ruby>新<rt>あたら</rt></ruby>しいことに<ruby>挑戦<rt>ちょうせん</rt></ruby>してみよう。",
-    "ex_en": "Without fearing failure, let us first try challenging something new with our own strength."
+    "ex_ja": "<ruby>失敗<rt>しっぱい</rt></ruby>を<ruby>恐<rt>おそ</rt></ruby>れずに、まず<ruby>新<rt>あたら</rt></ruby>しいことを<ruby>自分<rt>じぶん</rt></ruby>の<ruby>力<rt>ちから</rt></ruby>でやってみよう。",
+    "ex_en": "Without fearing failure, let's first try doing something new on our own."
   },
   {
     "id": "n3_v_0054_2",
@@ -22233,8 +22233,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "おめにかかる",
     "ruby": "お<ruby>目<rt>め</rt></ruby>に<ruby>掛<rt>か</rt></ruby>かる",
     "meaning": "meet ~, see ~",
-    "ex_ja": "<ruby>来週<rt>らいしゅう</rt></ruby>の<ruby>展示会<rt>てんじかい</rt></ruby>で、また<ruby>先生<rt>せんせい</rt></ruby>にお<ruby>目<rt>め</rt></ruby>に<ruby>掛<rt>か</rt></ruby>かれるのを<ruby>楽<rt>たの</rt></ruby>しみにしています。",
-    "ex_en": "I am looking forward to being able to see you again at next week's exhibition."
+    "ex_ja": "<ruby>来週<rt>らいしゅう</rt></ruby>のパーティーで、また<ruby>先生<rt>せんせい</rt></ruby>にお<ruby>目<rt>め</rt></ruby>に<ruby>掛<rt>か</rt></ruby>かれるのを<ruby>楽<rt>たの</rt></ruby>しみにしています。",
+    "ex_en": "I am looking forward to being able to see you again at next week's party."
   },
   {
     "id": "n3_v_0058_2",
@@ -22281,8 +22281,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "おろす",
     "ruby": "<ruby>下<rt>おろ</rt></ruby>す",
     "meaning": "to lower; to let go down",
-    "ex_ja": "<ruby>審査員<rt>しんさいん</rt></ruby>たちは<ruby>相談<rt>そうだん</rt></ruby>の<ruby>結果<rt>けっか</rt></ruby>、どの<ruby>作品<rt>さくひん</rt></ruby>を<ruby>選<rt>えら</rt></ruby>ぶかについて<ruby>最終的<rt>さいしゅうてき</rt></ruby>な<ruby>判断<rt>はんだん</rt></ruby>を<ruby>下<rt>くだ</rt></ruby>した。",
-    "ex_en": "As a result of their consultation, the judges handed down a final decision on which work to choose."
+    "ex_ja": "<ruby>車<rt>くるま</rt></ruby>から<ruby>重<rt>おも</rt></ruby>い<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>下<rt>おろ</rt></ruby>すのを、みんなで<ruby>手伝<rt>てつだ</rt></ruby>いました。",
+    "ex_en": "Everyone helped to unload the heavy luggage from the car."
   },
   {
     "id": "n3_v_0061_2",
@@ -22713,8 +22713,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "きらう",
     "ruby": "<ruby>嫌<rt>きら</rt></ruby>う",
     "meaning": "to hate; to dislike; to loathe",
-    "ex_ja": "<ruby>面倒<rt>めんどう</rt></ruby>な<ruby>仕事<rt>しごと</rt></ruby>を<ruby>嫌<rt>きら</rt></ruby>わずに<ruby>最後<rt>さいご</rt></ruby>まで<ruby>丁寧<rt>ていねい</rt></ruby>にやり<ruby>遂<rt>と</rt></ruby>げる<ruby>姿勢<rt>しせい</rt></ruby>が<ruby>大切<rt>たいせつ</rt></ruby>だ。",
-    "ex_en": "It is important to have an attitude of carefully completing troublesome work to the end without disliking it."
+    "ex_ja": "<ruby>大変<rt>たいへん</rt></ruby>な<ruby>仕事<rt>しごと</rt></ruby>を<ruby>嫌<rt>きら</rt></ruby>わないで、<ruby>最後<rt>さいご</rt></ruby>までていねいにやることが<ruby>大切<rt>たいせつ</rt></ruby>だ。",
+    "ex_en": "It is important not to dislike hard work and to do it carefully until the end."
   },
   {
     "id": "n3_v_0088_2",
@@ -23353,8 +23353,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "すくう",
     "ruby": "<ruby>救<rt>すく</rt></ruby>う",
     "meaning": "to rescue from; to help out of",
-    "ex_ja": "<ruby>川<rt>かわ</rt></ruby>に<ruby>落<rt>お</rt></ruby>ちて<ruby>困<rt>こま</rt></ruby>っていた<ruby>子猫<rt>こねこ</rt></ruby>を、<ruby>通<rt>とお</rt></ruby>りかかった<ruby>優<rt>やさ</rt></ruby>しい<ruby>人<rt>ひと</rt></ruby>が<ruby>無事<rt>ぶじ</rt></ruby>に<ruby>救<rt>すく</rt></ruby>った。",
-    "ex_en": "A kind passerby safely rescued the kitten that had fallen into the river and was in trouble."
+    "ex_ja": "<ruby>川<rt>かわ</rt></ruby>に<ruby>落<rt>お</rt></ruby>ちて<ruby>困<rt>こま</rt></ruby>っていた<ruby>小<rt>ちい</rt></ruby>さな<ruby>猫<rt>ねこ</rt></ruby>を、<ruby>近<rt>ちか</rt></ruby>くにいた<ruby>優<rt>やさ</rt></ruby>しい<ruby>人<rt>ひと</rt></ruby>が<ruby>無事<rt>ぶじ</rt></ruby>に<ruby>救<rt>すく</rt></ruby>った。",
+    "ex_en": "A kind person nearby safely rescued the small cat that had fallen into the river and was in trouble."
   },
   {
     "id": "n3_v_0128_2",
@@ -23465,8 +23465,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "する",
     "ruby": "<ruby>為<rt>す</rt></ruby>る",
     "meaning": "to change; to be of use; to reach to",
-    "ex_ja": "この<ruby>古<rt>ふる</rt></ruby>い<ruby>時計<rt>とけい</rt></ruby>を<ruby>修理<rt>しゅうり</rt></ruby>してもらうには、<ruby>少<rt>すく</rt></ruby>なくとも<ruby>一万円<rt>いちまんえん</rt></ruby>は<ruby>為<rt>す</rt></ruby>るそうだ。",
-    "ex_en": "I heard that having this old watch repaired will cost at least ten thousand yen."
+    "ex_ja": "この<ruby>古<rt>ふる</rt></ruby>い<ruby>時計<rt>とけい</rt></ruby>を<ruby>修理<rt>しゅうり</rt></ruby>してもらうと、<ruby>一万円<rt>いちまんえん</rt></ruby>ぐらい<ruby>為<rt>す</rt></ruby>るそうだ。",
+    "ex_en": "I heard that having this old watch repaired costs about ten thousand yen."
   },
   {
     "id": "n3_v_0135_2",
@@ -23513,8 +23513,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "そだつ",
     "ruby": "<ruby>育<rt>そだ</rt></ruby>つ",
     "meaning": "to raise (child); to be brought up; to grow (up)",
-    "ex_ja": "<ruby>春<rt>はる</rt></ruby>に<ruby>植<rt>う</rt></ruby>えたトマトの<ruby>苗<rt>なえ</rt></ruby>が、<ruby>毎日<rt>まいにち</rt></ruby>の<ruby>水<rt>みず</rt></ruby>やりのおかげですくすくと<ruby>大<rt>おお</rt></ruby>きく<ruby>育<rt>そだ</rt></ruby>った。",
-    "ex_en": "Thanks to daily watering, the tomato seedlings planted in spring grew up big and healthy."
+    "ex_ja": "<ruby>春<rt>はる</rt></ruby>に<ruby>植<rt>う</rt></ruby>えたトマトの<ruby>種<rt>たね</rt></ruby>が、<ruby>毎日<rt>まいにち</rt></ruby><ruby>水<rt>みず</rt></ruby>をやったおかげで<ruby>大<rt>おお</rt></ruby>きく<ruby>育<rt>そだ</rt></ruby>った。",
+    "ex_en": "Thanks to watering them every day, the tomato seeds planted in spring grew big."
   },
   {
     "id": "n3_v_0138_2",
@@ -23593,8 +23593,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "たすける",
     "ruby": "<ruby>助<rt>たす</rt></ruby>ける",
     "meaning": "to help; to save; to rescue",
-    "ex_ja": "<ruby>重<rt>おも</rt></ruby>い<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>持<rt>も</rt></ruby>って<ruby>階段<rt>かいだん</rt></ruby>で<ruby>困<rt>こま</rt></ruby>っているお<ruby>年寄<rt>としよ</rt></ruby>りを<ruby>見<rt>み</rt></ruby>かけて、すぐに<ruby>助<rt>たす</rt></ruby>けた。",
-    "ex_en": "Seeing an elderly person having trouble on the stairs with heavy luggage, I helped them right away."
+    "ex_ja": "<ruby>重<rt>おも</rt></ruby>い<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>持<rt>も</rt></ruby>って<ruby>階段<rt>かいだん</rt></ruby>で<ruby>困<rt>こま</rt></ruby>っている<ruby>人<rt>ひと</rt></ruby>を<ruby>見<rt>み</rt></ruby>て、すぐに<ruby>助<rt>たす</rt></ruby>けた。",
+    "ex_en": "Seeing a person having trouble on the stairs with heavy luggage, I immediately helped them."
   },
   {
     "id": "n3_v_0143_2",
@@ -23737,8 +23737,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "たんなる",
     "ruby": "<ruby>単<rt>たん</rt></ruby>なる",
     "meaning": "mere; simple; sheer",
-    "ex_ja": "それは<ruby>単<rt>たん</rt></ruby>なるうわさにすぎないので、あまり<ruby>本気<rt>ほんき</rt></ruby>にして<ruby>心配<rt>しんぱい</rt></ruby>する<ruby>必要<rt>ひつよう</rt></ruby>はない。",
-    "ex_en": "Since that is nothing more than a mere rumor, there is no need to take it too seriously and worry."
+    "ex_ja": "それは<ruby>単<rt>たん</rt></ruby>なるうわさだから、あまり<ruby>心配<rt>しんぱい</rt></ruby>する<ruby>必要<rt>ひつよう</rt></ruby>はないよ。",
+    "ex_en": "That's just a mere rumor, so there's no need to worry too much."
   },
   {
     "id": "n3_v_0152_2",
@@ -24377,8 +24377,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "のびる",
     "ruby": "<ruby>伸<rt>の</rt></ruby>びる",
     "meaning": "to stretch; to extend; to make progress; to grow (beard; body height)",
-    "ex_ja": "<ruby>半年<rt>はんとし</rt></ruby>ぶりに<ruby>会<rt>あ</rt></ruby>った<ruby>甥<rt>おい</rt></ruby>の<ruby>背<rt>せ</rt></ruby>がすごく<ruby>伸<rt>の</rt></ruby>びていて、<ruby>最初<rt>さいしょ</rt></ruby>は<ruby>誰<rt>だれ</rt></ruby>だか<ruby>分<rt>わ</rt></ruby>からなかった。",
-    "ex_en": "My nephew, whom I met for the first time in half a year, had grown so much taller that at first I couldn't tell who he was."
+    "ex_ja": "<ruby>一年<rt>いちねん</rt></ruby><ruby>前<rt>まえ</rt></ruby>に<ruby>会<rt>あ</rt></ruby>ったときより、<ruby>弟<rt>おとうと</rt></ruby>の<ruby>背<rt>せ</rt></ruby>がすごく<ruby>伸<rt>の</rt></ruby>びていて<ruby>驚<rt>おどろ</rt></ruby>いた。",
+    "ex_en": "I was surprised that my younger brother had grown so much taller than when I saw him a year ago."
   },
   {
     "id": "n3_v_0192_2",
@@ -24553,8 +24553,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "はぶく",
     "ruby": "<ruby>省<rt>はぶ</rt></ruby>く",
     "meaning": "to omit; to eliminate; to curtail; to economize",
-    "ex_ja": "<ruby>説明<rt>せつめい</rt></ruby>が<ruby>長<rt>なが</rt></ruby>くなりすぎないように、<ruby>細<rt>こま</rt></ruby>かい<ruby>数字<rt>すうじ</rt></ruby>や<ruby>重複<rt>ちょうふく</rt></ruby>する<ruby>部分<rt>ぶぶん</rt></ruby>は<ruby>思<rt>おも</rt></ruby>い<ruby>切<rt>き</rt></ruby>って<ruby>省<rt>はぶ</rt></ruby>いた。",
-    "ex_en": "So that the explanation would not become too long, I boldly omitted minor figures and overlapping parts."
+    "ex_ja": "<ruby>説明<rt>せつめい</rt></ruby>が<ruby>長<rt>なが</rt></ruby>くなりすぎないように、<ruby>細<rt>こま</rt></ruby>かい<ruby>数字<rt>すうじ</rt></ruby>や<ruby>同<rt>おな</rt></ruby>じ<ruby>部分<rt>ぶぶん</rt></ruby>は<ruby>省<rt>はぶ</rt></ruby>いた。",
+    "ex_en": "So that the explanation would not get too long, I omitted minor numbers and repeated parts."
   },
   {
     "id": "n3_v_0203_2",
@@ -24713,8 +24713,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "ぶつ",
     "ruby": "<ruby>打<rt>ぶ</rt></ruby>つ",
     "meaning": "to hit; to strike",
-    "ex_ja": "<ruby>暗<rt>くら</rt></ruby>い<ruby>廊下<rt>ろうか</rt></ruby>を<ruby>急<rt>いそ</rt></ruby>いで<ruby>歩<rt>ある</rt></ruby>いていたとき、うっかり<ruby>柱<rt>はしら</rt></ruby>に<ruby>肩<rt>かた</rt></ruby>を<ruby>強<rt>つよ</rt></ruby>く<ruby>打<rt>ぶ</rt></ruby>ってしまった。",
-    "ex_en": "While walking hurriedly down the dark hallway, I accidentally hit my shoulder hard against a pillar."
+    "ex_ja": "<ruby>暗<rt>くら</rt></ruby>い<ruby>部屋<rt>へや</rt></ruby>を<ruby>急<rt>いそ</rt></ruby>いで<ruby>歩<rt>ある</rt></ruby>いていたら、<ruby>机<rt>つくえ</rt></ruby>の<ruby>角<rt>かど</rt></ruby>に<ruby>足<rt>あし</rt></ruby>を<ruby>強<rt>つよ</rt></ruby>く<ruby>打<rt>ぶ</rt></ruby>ってしまった。",
+    "ex_en": "While walking hurriedly through the dark room, I accidentally hit my leg hard against the corner of the desk."
   },
   {
     "id": "n3_v_0213_2",
@@ -24729,8 +24729,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "へらす",
     "ruby": "<ruby>減<rt>へ</rt></ruby>らす",
     "meaning": "to abate; to decrease; to diminish; to shorten",
-    "ex_ja": "<ruby>毎月<rt>まいつき</rt></ruby>の<ruby>無駄<rt>むだ</rt></ruby>な<ruby>出費<rt>しゅっぴ</rt></ruby>を<ruby>少<rt>すこ</rt></ruby>しでも<ruby>減<rt>へ</rt></ruby>らすために、<ruby>毎日<rt>まいにち</rt></ruby>お<ruby>弁当<rt>べんとう</rt></ruby>を<ruby>作<rt>つく</rt></ruby>って<ruby>持<rt>も</rt></ruby>っていっている。",
-    "ex_en": "To reduce unnecessary monthly expenses even a little, I make and bring a boxed lunch every day."
+    "ex_ja": "<ruby>毎月<rt>まいつき</rt></ruby><ruby>使<rt>つか</rt></ruby>うお<ruby>金<rt>かね</rt></ruby>を<ruby>少<rt>すこ</rt></ruby>しでも<ruby>減<rt>へ</rt></ruby>らすために、<ruby>毎日<rt>まいにち</rt></ruby>お<ruby>弁当<rt>べんとう</rt></ruby>を<ruby>作<rt>つく</rt></ruby>って<ruby>持<rt>も</rt></ruby>って<ruby>行<rt>い</rt></ruby>っている。",
+    "ex_en": "To reduce the money I spend each month even a little, I make and bring a boxed lunch every day."
   },
   {
     "id": "n3_v_0214_2",
@@ -25049,8 +25049,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "むける",
     "ruby": "<ruby>向<rt>む</rt></ruby>ける",
     "meaning": "to turn towards; to point",
-    "ex_ja": "カメラのレンズを<ruby>美<rt>うつく</rt></ruby>しい<ruby>夕焼<rt>ゆうや</rt></ruby>けの<ruby>空<rt>そら</rt></ruby>に<ruby>向<rt>む</rt></ruby>けて、<ruby>何枚<rt>なんまい</rt></ruby>も<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>撮<rt>と</rt></ruby>った。",
-    "ex_en": "Pointing the camera lens toward the beautiful sunset sky, I took many photos."
+    "ex_ja": "カメラをきれいな<ruby>夕方<rt>ゆうがた</rt></ruby>の<ruby>空<rt>そら</rt></ruby>に<ruby>向<rt>む</rt></ruby>けて、<ruby>何枚<rt>なんまい</rt></ruby>も<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>撮<rt>と</rt></ruby>った。",
+    "ex_en": "Pointing my camera toward the beautiful evening sky, I took many photos."
   },
   {
     "id": "n3_v_0234_2",
@@ -25241,8 +25241,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "やぶる",
     "ruby": "<ruby>破<rt>やぶ</rt></ruby>る",
     "meaning": "to tear; to violate; to defeat; to smash; to destroy",
-    "ex_ja": "<ruby>友達<rt>ともだち</rt></ruby>と<ruby>交<rt>か</rt></ruby>わした<ruby>約束<rt>やくそく</rt></ruby>は、どんなに<ruby>小<rt>ちい</rt></ruby>さなことであっても<ruby>決<rt>けっ</rt></ruby>して<ruby>破<rt>やぶ</rt></ruby>ってはいけない。",
-    "ex_en": "A promise made with a friend must never be broken, no matter how small it is."
+    "ex_ja": "<ruby>友達<rt>ともだち</rt></ruby>とした<ruby>約束<rt>やくそく</rt></ruby>は、どんなに<ruby>小<rt>ちい</rt></ruby>さなことでも<ruby>決<rt>けっ</rt></ruby>して<ruby>破<rt>やぶ</rt></ruby>ってはいけない。",
+    "ex_en": "You must never break a promise you made with a friend, no matter how small it is."
   },
   {
     "id": "n3_v_0246_2",
@@ -25289,8 +25289,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "ゆずる",
     "ruby": "<ruby>譲<rt>ゆず</rt></ruby>る",
     "meaning": "to turn over; to assign; to hand over",
-    "ex_ja": "<ruby>混<rt>こ</rt></ruby>んでいる<ruby>電車<rt>でんしゃ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で、<ruby>重<rt>おも</rt></ruby>そうなかばんを<ruby>持<rt>も</rt></ruby>ったお<ruby>年寄<rt>としよ</rt></ruby>りに<ruby>席<rt>せき</rt></ruby>を<ruby>譲<rt>ゆず</rt></ruby>った。",
-    "ex_en": "On the crowded train, I gave up my seat to an elderly person holding a heavy-looking bag."
+    "ex_ja": "<ruby>込<rt>こ</rt></ruby>んでいる<ruby>電車<rt>でんしゃ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で、<ruby>重<rt>おも</rt></ruby>そうなかばんを<ruby>持<rt>も</rt></ruby>った<ruby>人<rt>ひと</rt></ruby>に<ruby>席<rt>せき</rt></ruby>を<ruby>譲<rt>ゆず</rt></ruby>った。",
+    "ex_en": "On the crowded train, I gave up my seat to a person holding a heavy-looking bag."
   },
   {
     "id": "n3_v_0249_2",
@@ -25529,8 +25529,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "いきおい",
     "ruby": "<ruby>勢<rt>いきお</rt></ruby>い",
     "meaning": "force; vigor; energy; spirit",
-    "ex_ja": "<ruby>台風<rt>たいふう</rt></ruby>が<ruby>近<rt>ちか</rt></ruby>づくにつれて<ruby>雨<rt>あめ</rt></ruby>と<ruby>風<rt>かぜ</rt></ruby>の<ruby>勢<rt>いきお</rt></ruby>いが<ruby>強<rt>つよ</rt></ruby>まり、<ruby>外<rt>そと</rt></ruby>に<ruby>出<rt>で</rt></ruby>られなくなった。",
-    "ex_en": "As the typhoon approached, the force of the rain and wind intensified, and we could no longer go outside."
+    "ex_ja": "<ruby>台風<rt>たいふう</rt></ruby>が<ruby>近<rt>ちか</rt></ruby>づいて<ruby>雨<rt>あめ</rt></ruby>と<ruby>風<rt>かぜ</rt></ruby>の<ruby>勢<rt>いきお</rt></ruby>いが<ruby>強<rt>つよ</rt></ruby>くなり、<ruby>外<rt>そと</rt></ruby>に<ruby>出<rt>で</rt></ruby>られなくなった。",
+    "ex_en": "The typhoon approached and the force of the rain and wind grew strong, so we couldn't go outside."
   },
   {
     "id": "n3_v_0005_3",
@@ -25593,8 +25593,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "うまい",
     "ruby": "うまい",
     "meaning": "delicious",
-    "ex_ja": "この<ruby>食堂<rt>しょくどう</rt></ruby>の<ruby>焼<rt>や</rt></ruby>き<ruby>魚<rt>ざかな</rt></ruby><ruby>定食<rt>ていしょく</rt></ruby>は、いつ<ruby>食<rt>た</rt></ruby>べても<ruby>本当<rt>ほんとう</rt></ruby>にうまいと<ruby>近所<rt>きんじょ</rt></ruby>で<ruby>評判<rt>ひょうばん</rt></ruby>だ。",
-    "ex_en": "The grilled fish set meal at this diner has a reputation in the neighborhood for being truly delicious whenever you eat it."
+    "ex_ja": "この<ruby>食堂<rt>しょくどう</rt></ruby>の<ruby>魚<rt>さかな</rt></ruby><ruby>料理<rt>りょうり</rt></ruby>は、いつ<ruby>食<rt>た</rt></ruby>べても<ruby>本当<rt>ほんとう</rt></ruby>にうまいと<ruby>近所<rt>きんじょ</rt></ruby>で<ruby>有名<rt>ゆうめい</rt></ruby>だ。",
+    "ex_en": "The fish dishes at this diner are famous in the neighborhood for being truly delicious whenever you eat them."
   },
   {
     "id": "n3_v_0009_3",
@@ -25705,8 +25705,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "かしこい",
     "ruby": "<ruby>賢<rt>かしこ</rt></ruby>い",
     "meaning": "wise; clever; smart",
-    "ex_ja": "この<ruby>犬<rt>いぬ</rt></ruby>はとても<ruby>賢<rt>かしこ</rt></ruby>くて、<ruby>教<rt>おし</rt></ruby>えた<ruby>合図<rt>あいず</rt></ruby>をたった<ruby>三日<rt>みっか</rt></ruby>ですっかり<ruby>覚<rt>おぼ</rt></ruby>えてしまった。",
-    "ex_en": "This dog is very smart and completely learned the signals we taught it in just three days."
+    "ex_ja": "この<ruby>犬<rt>いぬ</rt></ruby>はとても<ruby>賢<rt>かしこ</rt></ruby>くて、<ruby>教<rt>おし</rt></ruby>えたことを<ruby>三日<rt>みっか</rt></ruby>ですっかり<ruby>覚<rt>おぼ</rt></ruby>えてしまった。",
+    "ex_en": "This dog is very smart and completely learned what we taught it in three days."
   },
   {
     "id": "n3_v_0016_3",
@@ -25769,8 +25769,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "くさい",
     "ruby": "<ruby>臭<rt>くさ</rt></ruby>い",
     "meaning": "odour; scent; smell; stench",
-    "ex_ja": "<ruby>冷蔵庫<rt>れいぞうこ</rt></ruby>の<ruby>奥<rt>おく</rt></ruby>に<ruby>古<rt>ふる</rt></ruby>くなった<ruby>魚<rt>さかな</rt></ruby>が<ruby>入<rt>はい</rt></ruby>っていたせいで、<ruby>扉<rt>とびら</rt></ruby>を<ruby>開<rt>あ</rt></ruby>けると<ruby>臭<rt>くさ</rt></ruby>いにおいがした。",
-    "ex_en": "Because old fish had been left in the back of the refrigerator, there was a bad smell when I opened the door."
+    "ex_ja": "<ruby>冷蔵庫<rt>れいぞうこ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>に<ruby>古<rt>ふる</rt></ruby>い<ruby>魚<rt>さかな</rt></ruby>が<ruby>残<rt>のこ</rt></ruby>っていて、ドアを<ruby>開<rt>あ</rt></ruby>けると<ruby>臭<rt>くさ</rt></ruby>いにおいがした。",
+    "ex_en": "Old fish was left inside the refrigerator, so when I opened the door there was a bad smell."
   },
   {
     "id": "n3_v_0020_3",
@@ -26185,8 +26185,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "まるい",
     "ruby": "<ruby>丸<rt>まる</rt></ruby>い",
     "meaning": "round; circular; spherical",
-    "ex_ja": "<ruby>十五夜<rt>じゅうごや</rt></ruby>の<ruby>夜空<rt>よぞら</rt></ruby>を<ruby>見上<rt>みあ</rt></ruby>げると、<ruby>大<rt>おお</rt></ruby>きくて<ruby>丸<rt>まる</rt></ruby>い<ruby>満月<rt>まんげつ</rt></ruby>が<ruby>明<rt>あか</rt></ruby>るく<ruby>光<rt>ひか</rt></ruby>っていた。",
-    "ex_en": "When I looked up at the night sky of the harvest moon, a big, round full moon was shining brightly."
+    "ex_ja": "<ruby>夜<rt>よる</rt></ruby>の<ruby>空<rt>そら</rt></ruby>を<ruby>見<rt>み</rt></ruby>たら、<ruby>大<rt>おお</rt></ruby>きくて<ruby>丸<rt>まる</rt></ruby>い<ruby>月<rt>つき</rt></ruby>が<ruby>明<rt>あか</rt></ruby>るく<ruby>光<rt>ひか</rt></ruby>っていた。",
+    "ex_en": "When I looked at the night sky, a big, round moon was shining brightly."
   },
   {
     "id": "n3_v_0046_3",
@@ -26377,8 +26377,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "あと",
     "ruby": "あと",
     "meaning": "(1) trace; tracks; (2) remains; ruins; (3) scar",
-    "ex_ja": "テーブルの<ruby>上<rt>うえ</rt></ruby>にコップの<ruby>水<rt>みず</rt></ruby>のあとが<ruby>残<rt>のこ</rt></ruby>っていたので、<ruby>布巾<rt>ふきん</rt></ruby>できれいに<ruby>拭<rt>ふ</rt></ruby>き<ruby>取<rt>と</rt></ruby>った。",
-    "ex_en": "Because a water ring from a glass remained on the table, I wiped it clean with a dishcloth."
+    "ex_ja": "テーブルの<ruby>上<rt>うえ</rt></ruby>にコップの<ruby>水<rt>みず</rt></ruby>のあとが<ruby>残<rt>のこ</rt></ruby>っていたので、タオルできれいにした。",
+    "ex_en": "Because a water mark from a glass remained on the table, I cleaned it off with a towel."
   },
   {
     "id": "n3_v_0006_4",
@@ -26441,8 +26441,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "あんまり",
     "ruby": "あんまり",
     "meaning": "not very; not much; remainder; rest",
-    "ex_ja": "<ruby>辛<rt>から</rt></ruby>い<ruby>料理<rt>りょうり</rt></ruby>はあんまり<ruby>得意<rt>とくい</rt></ruby>ではないので、カレーはいつも<ruby>甘口<rt>あまくち</rt></ruby>を<ruby>選<rt>えら</rt></ruby>ぶようにしている。",
-    "ex_en": "I am not very good with spicy food, so I always make sure to choose mild curry."
+    "ex_ja": "<ruby>辛<rt>から</rt></ruby>い<ruby>料理<rt>りょうり</rt></ruby>はあんまり<ruby>得意<rt>とくい</rt></ruby>ではないので、いつも<ruby>甘<rt>あま</rt></ruby>いカレーを<ruby>選<rt>えら</rt></ruby>ぶようにしている。",
+    "ex_en": "I am not very good with spicy food, so I always choose mild curry."
   },
   {
     "id": "n3_v_0010_4",
@@ -26489,8 +26489,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "おとこのひと",
     "ruby": "<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>",
     "meaning": "man",
-    "ex_ja": "<ruby>道<rt>みち</rt></ruby>に<ruby>迷<rt>まよ</rt></ruby>って<ruby>困<rt>こま</rt></ruby>っていたとき、<ruby>通<rt>とお</rt></ruby>りかかった<ruby>優<rt>やさ</rt></ruby>しい<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>が<ruby>駅<rt>えき</rt></ruby>まで<ruby>案内<rt>あんない</rt></ruby>してくれた。",
-    "ex_en": "When I was lost and in trouble, a kind man passing by guided me to the station."
+    "ex_ja": "<ruby>道<rt>みち</rt></ruby>に<ruby>迷<rt>まよ</rt></ruby>って<ruby>困<rt>こま</rt></ruby>っていたとき、<ruby>近<rt>ちか</rt></ruby>くを<ruby>歩<rt>ある</rt></ruby>いていた<ruby>優<rt>やさ</rt></ruby>しい<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>が<ruby>駅<rt>えき</rt></ruby>まで<ruby>案内<rt>あんない</rt></ruby>してくれた。",
+    "ex_en": "When I was lost and in trouble, a kind man walking nearby guided me to the station."
   },
   {
     "id": "n3_v_0013_4",
@@ -26857,8 +26857,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "さっぱり",
     "ruby": "さっぱり",
     "meaning": "feeling refreshed; feeling relieved; neat; trimmed",
-    "ex_ja": "たくさん<ruby>汗<rt>あせ</rt></ruby>をかいた<ruby>後<rt>あと</rt></ruby>にぬるめのシャワーを<ruby>浴<rt>あ</rt></ruby>びて、<ruby>気分<rt>きぶん</rt></ruby>がとてもさっぱりした。",
-    "ex_en": "After sweating a lot, I took a lukewarm shower and felt very refreshed."
+    "ex_ja": "<ruby>暑<rt>あつ</rt></ruby>い<ruby>日<rt>ひ</rt></ruby>に<ruby>外<rt>そと</rt></ruby>から<ruby>帰<rt>かえ</rt></ruby>ってシャワーを<ruby>浴<rt>あ</rt></ruby>びたら、<ruby>気分<rt>きぶん</rt></ruby>がとてもさっぱりした。",
+    "ex_en": "When I came home from outside on a hot day and took a shower, I felt very refreshed."
   },
   {
     "id": "n3_v_0036_4",
@@ -27225,8 +27225,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "としより",
     "ruby": "<ruby>年寄<rt>としより</rt></ruby>",
     "meaning": "old people; the aged",
-    "ex_ja": "このバスには、お<ruby>年寄<rt>としよ</rt></ruby>りや<ruby>体<rt>からだ</rt></ruby>の<ruby>不自由<rt>ふじゆう</rt></ruby>な<ruby>人<rt>ひと</rt></ruby>が<ruby>楽<rt>らく</rt></ruby>に<ruby>乗<rt>の</rt></ruby>り<ruby>降<rt>お</rt></ruby>りできる<ruby>工夫<rt>くふう</rt></ruby>がされている。",
-    "ex_en": "This bus is designed so that elderly people and people with physical disabilities can get on and off easily."
+    "ex_ja": "この<ruby>町<rt>まち</rt></ruby>は、お<ruby>年寄<rt>としより</rt></ruby>にも<ruby>子供<rt>こども</rt></ruby>にも<ruby>住<rt>す</rt></ruby>みやすいところだと<ruby>思<rt>おも</rt></ruby>う。",
+    "ex_en": "I think this town is an easy place to live for both elderly people and children."
   },
   {
     "id": "n3_v_0059_4",
@@ -27481,8 +27481,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "ほり",
     "ruby": "<ruby>濠<rt>ほり</rt></ruby>",
     "meaning": "moat",
-    "ex_ja": "<ruby>古<rt>ふる</rt></ruby>いお<ruby>城<rt>しろ</rt></ruby>の<ruby>周<rt>まわ</rt></ruby>りを<ruby>囲<rt>かこ</rt></ruby>む<ruby>広<rt>ひろ</rt></ruby>い<ruby>濠<rt>ほり</rt></ruby>には、<ruby>春<rt>はる</rt></ruby>になると<ruby>桜<rt>さくら</rt></ruby>の<ruby>花<rt>はな</rt></ruby>びらがたくさん<ruby>浮<rt>う</rt></ruby>かぶ。",
-    "ex_en": "In the wide moat surrounding the old castle, many cherry blossom petals float when spring comes."
+    "ex_ja": "<ruby>古<rt>ふる</rt></ruby>いお<ruby>城<rt>しろ</rt></ruby>のまわりを<ruby>囲<rt>かこ</rt></ruby>む<ruby>広<rt>ひろ</rt></ruby>い<ruby>濠<rt>ほり</rt></ruby>に、<ruby>春<rt>はる</rt></ruby>になると<ruby>桜<rt>さくら</rt></ruby>の<ruby>花<rt>はな</rt></ruby>がたくさん<ruby>浮<rt>う</rt></ruby>かぶ。",
+    "ex_en": "In the wide moat surrounding the old castle, many cherry blossoms float when spring comes."
   },
   {
     "id": "n3_v_0075_4",
@@ -27529,8 +27529,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "まつり",
     "ruby": "<ruby>祭<rt>まつり</rt></ruby>",
     "meaning": "festival; feast",
-    "ex_ja": "<ruby>夏<rt>なつ</rt></ruby>の<ruby>祭<rt>まつ</rt></ruby>りの<ruby>日<rt>ひ</rt></ruby>には、<ruby>町中<rt>まちじゅう</rt></ruby>にたくさんのちょうちんが<ruby>飾<rt>かざ</rt></ruby>られて<ruby>夜遅<rt>よるおそ</rt></ruby>くまで<ruby>賑<rt>にぎ</rt></ruby>わう。",
-    "ex_en": "On the day of the summer festival, many lanterns are hung throughout the town and it stays lively until late at night."
+    "ex_ja": "<ruby>夏<rt>なつ</rt></ruby>の<ruby>祭<rt>まつり</rt></ruby>の<ruby>日<rt>ひ</rt></ruby>には、<ruby>町<rt>まち</rt></ruby>にたくさんの<ruby>人<rt>ひと</rt></ruby>が<ruby>集<rt>あつ</rt></ruby>まって<ruby>夜<rt>よる</rt></ruby><ruby>遅<rt>おそ</rt></ruby>くまでにぎやかだ。",
+    "ex_en": "On the day of the summer festival, many people gather in town and it stays lively until late at night."
   },
   {
     "id": "n3_v_0078_4",
@@ -27577,8 +27577,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "みごと",
     "ruby": "<ruby>見事<rt>みごと</rt></ruby>",
     "meaning": "splendid; magnificent; beautiful; admirable",
-    "ex_ja": "<ruby>選手<rt>せんしゅ</rt></ruby>たちの<ruby>見事<rt>みごと</rt></ruby>な<ruby>協力<rt>きょうりょく</rt></ruby>プレーが<ruby>決<rt>き</rt></ruby>まり、スタジアムは<ruby>大<rt>おお</rt></ruby>きな<ruby>歓声<rt>かんせい</rt></ruby>に<ruby>包<rt>つつ</rt></ruby>まれた。",
-    "ex_en": "A splendid cooperative play by the athletes succeeded, and the stadium was filled with loud cheers."
+    "ex_ja": "<ruby>選手<rt>せんしゅ</rt></ruby>たちの<ruby>見事<rt>みごと</rt></ruby>な<ruby>試合<rt>しあい</rt></ruby>を<ruby>見<rt>み</rt></ruby>て、<ruby>会場<rt>かいじょう</rt></ruby>のみんなが<ruby>大<rt>おお</rt></ruby>きな<ruby>声<rt>こえ</rt></ruby>で<ruby>喜<rt>よろこ</rt></ruby>んだ。",
+    "ex_en": "Watching the athletes' splendid match, everyone in the venue cheered loudly with joy."
   },
   {
     "id": "n3_v_0081_4",
@@ -27673,7 +27673,7 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "ものごと",
     "ruby": "<ruby>物事<rt>ものごと</rt></ruby>",
     "meaning": "things; everything",
-    "ex_ja": "どんな<ruby>時<rt>とき</rt></ruby>でも<ruby>物事<rt>ものごと</rt></ruby>を<ruby>良<rt>よ</rt></ruby>い<ruby>方<rt>かた</rt></ruby>に<ruby>考<rt>かんが</rt></ruby>えるようにすると、<ruby>毎日<rt>まいにち</rt></ruby>を<ruby>明<rt>あか</rt></ruby>るく<ruby>過<rt>す</rt></ruby>ごすことができる。",
+    "ex_ja": "どんな<ruby>時<rt>とき</rt></ruby>でも<ruby>物事<rt>ものごと</rt></ruby>を<ruby>良<rt>よ</rt></ruby>い<ruby>方<rt>ほう</rt></ruby>に<ruby>考<rt>かんが</rt></ruby>えるようにすると、<ruby>毎日<rt>まいにち</rt></ruby>を<ruby>明<rt>あか</rt></ruby>るく<ruby>過<rt>す</rt></ruby>ごすことができる。",
     "ex_en": "If you try to look on the bright side of things at all times, you can spend every day cheerfully."
   },
   {
@@ -27737,8 +27737,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "ゆっくり",
     "ruby": "ゆっくり",
     "meaning": "slowly; at ease",
-    "ex_ja": "お<ruby>年寄<rt>としよ</rt></ruby>りや<ruby>子供<rt>こども</rt></ruby>にも<ruby>分<rt>わ</rt></ruby>かりやすいように、<ruby>大<rt>おお</rt></ruby>きな<ruby>声<rt>こえ</rt></ruby>でゆっくりと<ruby>説明<rt>せつめい</rt></ruby>してください。",
-    "ex_en": "Please explain slowly in a loud voice so that it is easy for elderly people and children to understand."
+    "ex_ja": "<ruby>子供<rt>こども</rt></ruby>にも<ruby>分<rt>わ</rt></ruby>かりやすいように、<ruby>大<rt>おお</rt></ruby>きな<ruby>声<rt>こえ</rt></ruby>でゆっくり<ruby>説明<rt>せつめい</rt></ruby>してください。",
+    "ex_en": "Please explain slowly in a loud voice so that it is easy for children to understand."
   },
   {
     "id": "n3_v_0091_4",
@@ -27801,8 +27801,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "ふと",
     "ruby": "ふと",
     "meaning": "suddenly; casually; accidentally; incidentally; unexpectedly; unintentionally",
-    "ex_ja": "<ruby>仕事<rt>しごと</rt></ruby>の<ruby>合間<rt>あいま</rt></ruby>にふと<ruby>窓<rt>まど</rt></ruby>の<ruby>外<rt>そと</rt></ruby>を<ruby>見<rt>み</rt></ruby>ると、きれいな<ruby>虹<rt>にじ</rt></ruby>が<ruby>空<rt>そら</rt></ruby>にかかっていた。",
-    "ex_en": "When I casually looked out the window during a break in my work, a beautiful rainbow was arching across the sky."
+    "ex_ja": "<ruby>休<rt>やす</rt></ruby>み<ruby>時間<rt>じかん</rt></ruby>にふと<ruby>窓<rt>まど</rt></ruby>の<ruby>外<rt>そと</rt></ruby>を<ruby>見<rt>み</rt></ruby>ると、もう<ruby>雪<rt>ゆき</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>り<ruby>始<rt>はじ</rt></ruby>めていた。",
+    "ex_en": "When I casually looked out the window during break time, snow had already started falling."
   },
   {
     "id": "n3_v_0001_5",
@@ -27817,8 +27817,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "アイスクリーム",
     "ruby": "アイスクリーム",
     "meaning": "ice cream",
-    "ex_ja": "お<ruby>風呂上<rt>ふろあ</rt></ruby>がりに<ruby>冷<rt>つめ</rt></ruby>たいバニラのアイスクリームを<ruby>食<rt>た</rt></ruby>べるのが、<ruby>夏<rt>なつ</rt></ruby>の<ruby>一番<rt>いちばん</rt></ruby>の<ruby>楽<rt>たの</rt></ruby>しみだ。",
-    "ex_en": "Eating cold vanilla ice cream after a bath is my greatest pleasure in summer."
+    "ex_ja": "お<ruby>風呂<rt>ふろ</rt></ruby>に<ruby>入<rt>はい</rt></ruby>ったあとに<ruby>冷<rt>つめ</rt></ruby>たいアイスクリームを<ruby>食<rt>た</rt></ruby>べるのが、<ruby>夏<rt>なつ</rt></ruby>の<ruby>一番<rt>いちばん</rt></ruby>の<ruby>楽<rt>たの</rt></ruby>しみだ。",
+    "ex_en": "Eating cold ice cream after taking a bath is my greatest pleasure in summer."
   },
   {
     "id": "n3_v_0002_5",
@@ -28009,8 +28009,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "カード",
     "ruby": "カード",
     "meaning": "card; curd",
-    "ex_ja": "<ruby>友達<rt>ともだち</rt></ruby>の<ruby>誕生日<rt>たんじょうび</rt></ruby>プレゼントに、お<ruby>祝<rt>いわ</rt></ruby>いの<ruby>言葉<rt>ことば</rt></ruby>を<ruby>書<rt>か</rt></ruby>いた<ruby>手作<rt>てづく</rt></ruby>りのカードを<ruby>添<rt>そ</rt></ruby>えて<ruby>渡<rt>わた</rt></ruby>した。",
-    "ex_en": "With my friend's birthday present, I attached and handed over a handmade card with congratulatory words."
+    "ex_ja": "<ruby>友達<rt>ともだち</rt></ruby>の<ruby>誕生日<rt>たんじょうび</rt></ruby>に、お<ruby>祝<rt>いわ</rt></ruby>いの<ruby>言葉<rt>ことば</rt></ruby>を<ruby>書<rt>か</rt></ruby>いたカードをプレゼントといっしょに<ruby>渡<rt>わた</rt></ruby>した。",
+    "ex_en": "On my friend's birthday, I handed over a card with congratulatory words together with a present."
   },
   {
     "id": "n3_v_0014_5",
@@ -28169,8 +28169,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "ケース",
     "ruby": "ケース",
     "meaning": "case",
-    "ex_ja": "<ruby>眼鏡<rt>めがね</rt></ruby>を<ruby>外<rt>はず</rt></ruby>したときは、<ruby>傷<rt>きず</rt></ruby>がつかないように<ruby>必<rt>かなら</rt></ruby>ず<ruby>専用<rt>せんよう</rt></ruby>のケースに<ruby>入<rt>い</rt></ruby>れて<ruby>保管<rt>ほかん</rt></ruby>している。",
-    "ex_en": "Whenever I take off my glasses, I always keep them in their dedicated case so they won't get scratched."
+    "ex_ja": "<ruby>眼鏡<rt>めがね</rt></ruby>を<ruby>外<rt>はず</rt></ruby>したときは、<ruby>壊<rt>こわ</rt></ruby>れないように<ruby>必<rt>かなら</rt></ruby>ず<ruby>自分<rt>じぶん</rt></ruby>のケースに<ruby>入<rt>い</rt></ruby>れておいている。",
+    "ex_en": "Whenever I take off my glasses, I always keep them in my case so they won't break."
   },
   {
     "id": "n3_v_0024_5",
@@ -28233,8 +28233,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "コーチ",
     "ruby": "コーチ",
     "meaning": "coach",
-    "ex_ja": "<ruby>新<rt>あたら</rt></ruby>しい<ruby>水泳<rt>すいえい</rt></ruby>のコーチに<ruby>泳<rt>およ</rt></ruby>ぎ<ruby>方<rt>かた</rt></ruby>のコツを<ruby>教<rt>おし</rt></ruby>えてもらい、タイムがぐんと<ruby>縮<rt>ちぢ</rt></ruby>まった。",
-    "ex_en": "After being taught swimming tips by the new swim coach, my time improved dramatically."
+    "ex_ja": "<ruby>新<rt>あたら</rt></ruby>しい<ruby>水泳<rt>すいえい</rt></ruby>のコーチに<ruby>泳<rt>およ</rt></ruby>ぎ<ruby>方<rt>かた</rt></ruby>を<ruby>教<rt>おし</rt></ruby>えてもらって、<ruby>前<rt>まえ</rt></ruby>よりずっと<ruby>速<rt>はや</rt></ruby>く<ruby>泳<rt>およ</rt></ruby>げるようになった。",
+    "ex_en": "After the new swimming coach taught me how to swim, I became able to swim much faster than before."
   },
   {
     "id": "n3_v_0028_5",
@@ -28313,8 +28313,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "じぇっとき",
     "ruby": "ジェット<ruby>機<rt>き</rt></ruby>",
     "meaning": "jet airplane; jetliner",
-    "ex_ja": "<ruby>空港<rt>くうこう</rt></ruby>の<ruby>展望<rt>てんぼう</rt></ruby>デッキから、<ruby>大<rt>おお</rt></ruby>きなジェット<ruby>機<rt>き</rt></ruby>が<ruby>青空<rt>あおぞら</rt></ruby>へ<ruby>力強<rt>ちからづよ</rt></ruby>く<ruby>飛<rt>と</rt></ruby>び<ruby>立<rt>た</rt></ruby>つのを<ruby>見送<rt>みおく</rt></ruby>った。",
-    "ex_en": "From the airport observation deck, I watched a large jet airplane take off powerfully into the blue sky."
+    "ex_ja": "<ruby>空港<rt>くうこう</rt></ruby>の<ruby>屋上<rt>おくじょう</rt></ruby>から、<ruby>大<rt>おお</rt></ruby>きなジェット<ruby>機<rt>き</rt></ruby>が<ruby>青<rt>あお</rt></ruby>い<ruby>空<rt>そら</rt></ruby>へ<ruby>飛<rt>と</rt></ruby>んで<ruby>行<rt>い</rt></ruby>くのを<ruby>見<rt>み</rt></ruby>た。",
+    "ex_en": "From the rooftop of the airport, I watched a large jet airplane fly off into the blue sky."
   },
   {
     "id": "n3_v_0033_5",
@@ -28537,8 +28537,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "タイプライター",
     "ruby": "タイプライター",
     "meaning": "typewriter",
-    "ex_ja": "<ruby>博物館<rt>はくぶつかん</rt></ruby>の<ruby>展示室<rt>てんじしつ</rt></ruby>で、<ruby>百年<rt>ひゃくねん</rt></ruby>ほど<ruby>前<rt>まえ</rt></ruby>に<ruby>実際<rt>じっさい</rt></ruby>に<ruby>使<rt>つか</rt></ruby>われていた<ruby>古<rt>ふる</rt></ruby>いタイプライターを<ruby>見<rt>み</rt></ruby>た。",
-    "ex_en": "In the museum's exhibition room, I saw an old typewriter that was actually used about a hundred years ago."
+    "ex_ja": "<ruby>博物館<rt>はくぶつかん</rt></ruby>で、<ruby>百年<rt>ひゃくねん</rt></ruby>ぐらい<ruby>前<rt>まえ</rt></ruby>に<ruby>使<rt>つか</rt></ruby>われていた<ruby>古<rt>ふる</rt></ruby>いタイプライターを<ruby>見<rt>み</rt></ruby>た。",
+    "ex_en": "At the museum, I saw an old typewriter that was used about a hundred years ago."
   },
   {
     "id": "n3_v_0047_5",
@@ -28601,8 +28601,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "チャンス",
     "ruby": "チャンス",
     "meaning": "chance; opportunity",
-    "ex_ja": "せっかく<ruby>巡<rt>めぐ</rt></ruby>ってきた<ruby>大<rt>おお</rt></ruby>きなチャンスを<ruby>逃<rt>のが</rt></ruby>さないように、<ruby>日頃<rt>ひごろ</rt></ruby>からしっかり<ruby>準備<rt>じゅんび</rt></ruby>しておきたい。",
-    "ex_en": "So as not to miss a big opportunity that comes along, I want to be well prepared on a daily basis."
+    "ex_ja": "せっかくの<ruby>大<rt>おお</rt></ruby>きなチャンスをむだにしないように、<ruby>毎日<rt>まいにち</rt></ruby>しっかり<ruby>準備<rt>じゅんび</rt></ruby>しておきたい。",
+    "ex_en": "So as not to waste a hard-earned big opportunity, I want to prepare well every day."
   },
   {
     "id": "n3_v_0051_5",
@@ -28841,8 +28841,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "ノー",
     "ruby": "ノー",
     "meaning": "no",
-    "ex_ja": "<ruby>無理<rt>むり</rt></ruby>な<ruby>頼<rt>たの</rt></ruby>みごとをされたときは、あいまいな<ruby>返事<rt>へんじ</rt></ruby>をせずにノーとはっきり<ruby>断<rt>ことわ</rt></ruby>ることも<ruby>大切<rt>たいせつ</rt></ruby>だ。",
-    "ex_en": "When asked for an unreasonable favor, it is also important to clearly say no rather than giving a vague answer."
+    "ex_ja": "<ruby>無理<rt>むり</rt></ruby>なお<ruby>願<rt>ねが</rt></ruby>いをされたときは、ノーとはっきり<ruby>断<rt>ことわ</rt></ruby>ることも<ruby>大切<rt>たいせつ</rt></ruby>だ。",
+    "ex_en": "When asked for an unreasonable favor, it is also important to clearly say no and decline."
   },
   {
     "id": "n3_v_0066_5",
@@ -28953,8 +28953,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "パイロット",
     "ruby": "パイロット",
     "meaning": "pilot",
-    "ex_ja": "<ruby>弟<rt>おとうと</rt></ruby>は<ruby>子供<rt>こども</rt></ruby>のころからの<ruby>夢<rt>ゆめ</rt></ruby>だった<ruby>飛行機<rt>ひこうき</rt></ruby>のパイロットになるため、<ruby>毎日<rt>まいにち</rt></ruby><ruby>訓練<rt>くんれん</rt></ruby>に<ruby>励<rt>はげ</rt></ruby>んでいる。",
-    "ex_en": "To become an airplane pilot, which has been his dream since childhood, my younger brother works hard at training every day."
+    "ex_ja": "<ruby>弟<rt>おとうと</rt></ruby>は<ruby>子供<rt>こども</rt></ruby>のころからの<ruby>夢<rt>ゆめ</rt></ruby>だった<ruby>飛行機<rt>ひこうき</rt></ruby>のパイロットになるため、<ruby>毎日<rt>まいにち</rt></ruby><ruby>一生懸命<rt>いっしょうけんめい</rt></ruby><ruby>勉強<rt>べんきょう</rt></ruby>している。",
+    "ex_en": "To become an airplane pilot, which has been his dream since childhood, my younger brother studies hard every day."
   },
   {
     "id": "n3_v_0073_5",
@@ -29129,7 +29129,7 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "プロ",
     "ruby": "プロ",
     "meaning": "professional",
-    "ex_ja": "プロが<ruby>作<rt>つく</rt></ruby>ったケーキは<ruby>味<rt>あじ</rt></ruby>が<ruby>素晴<rt>すば</rt></ruby>らしいだけでなく、<ruby>見<rt>み</rt></ruby>た<ruby>目<rt>め</rt></ruby>の<ruby>飾<rt>かざ</rt></ruby>り<ruby>付<rt>つ</rt></ruby>けもほんとうに<ruby>美<rt>うつく</rt></ruby>しい。",
+    "ex_ja": "プロが<ruby>作<rt>つく</rt></ruby>ったケーキは<ruby>味<rt>あじ</rt></ruby>が<ruby>素晴<rt>すば</rt></ruby>らしいだけでなく、<ruby>見<rt>み</rt></ruby>た<ruby>目<rt>め</rt></ruby>の<ruby>飾<rt>かざ</rt></ruby>り<ruby>付<rt>づ</rt></ruby>けもほんとうに<ruby>美<rt>うつく</rt></ruby>しい。",
     "ex_en": "A cake made by a professional not only tastes wonderful, but its visual decoration is also truly beautiful."
   },
   {
@@ -29177,8 +29177,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "ペンキ",
     "ruby": "ペンキ",
     "meaning": "(n) paint (nl: pek)",
-    "ex_ja": "<ruby>庭<rt>にわ</rt></ruby>の<ruby>木<rt>き</rt></ruby>の<ruby>柵<rt>さく</rt></ruby>に<ruby>白<rt>しろ</rt></ruby>いペンキを<ruby>塗<rt>ぬ</rt></ruby>り<ruby>直<rt>なお</rt></ruby>したら、<ruby>家<rt>いえ</rt></ruby>の<ruby>周<rt>まわ</rt></ruby>りがとても<ruby>明<rt>あか</rt></ruby>るくきれいになった。",
-    "ex_en": "When I repainted the wooden garden fence with white paint, the area around the house became very bright and clean."
+    "ex_ja": "<ruby>家<rt>いえ</rt></ruby>の<ruby>壁<rt>かべ</rt></ruby>に<ruby>白<rt>しろ</rt></ruby>いペンキを<ruby>塗<rt>ぬ</rt></ruby>ったら、とても<ruby>明<rt>あか</rt></ruby>るくてきれいになった。",
+    "ex_en": "When I painted the walls of the house with white paint, it became very bright and clean."
   },
   {
     "id": "n3_v_0087_5",
@@ -29225,8 +29225,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "ボート",
     "ruby": "ボート",
     "meaning": "rowing boat",
-    "ex_ja": "<ruby>天気<rt>てんき</rt></ruby>がよかったので、<ruby>公園<rt>こうえん</rt></ruby>の<ruby>広<rt>ひろ</rt></ruby>い<ruby>池<rt>いけ</rt></ruby>でボートを<ruby>漕<rt>こ</rt></ruby>いで<ruby>気持<rt>きも</rt></ruby>ちよい<ruby>風<rt>かぜ</rt></ruby>を<ruby>楽<rt>たの</rt></ruby>しんだ。",
-    "ex_en": "Because the weather was nice, we rowed a boat on the wide pond in the park and enjoyed the pleasant breeze."
+    "ex_ja": "<ruby>天気<rt>てんき</rt></ruby>がよかったので、<ruby>公園<rt>こうえん</rt></ruby>の<ruby>広<rt>ひろ</rt></ruby>い<ruby>池<rt>いけ</rt></ruby>でボートに<ruby>乗<rt>の</rt></ruby>って<ruby>気持<rt>きも</rt></ruby>ちのいい<ruby>風<rt>かぜ</rt></ruby>を<ruby>楽<rt>たの</rt></ruby>しんだ。",
+    "ex_en": "Because the weather was nice, I rode a boat on the wide pond in the park and enjoyed the pleasant breeze."
   },
   {
     "id": "n3_v_0090_5",
@@ -29481,8 +29481,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "ロケット",
     "ruby": "ロケット",
     "meaning": "locket; rocket",
-    "ex_ja": "<ruby>宇宙<rt>うちゅう</rt></ruby>へ<ruby>向<rt>む</rt></ruby>けて<ruby>大<rt>おお</rt></ruby>きなロケットが<ruby>打<rt>う</rt></ruby>ち<ruby>上<rt>あ</rt></ruby>げられる<ruby>様子<rt>ようす</rt></ruby>を、テレビの<ruby>中継<rt>ちゅうけい</rt></ruby>で<ruby>見守<rt>みまも</rt></ruby>った。",
-    "ex_en": "We watched the launch of the large rocket into space on a live television broadcast."
+    "ex_ja": "<ruby>宇宙<rt>うちゅう</rt></ruby>へ<ruby>大<rt>おお</rt></ruby>きなロケットが<ruby>飛<rt>と</rt></ruby>んで<ruby>行<rt>い</rt></ruby>く<ruby>様子<rt>ようす</rt></ruby>を、テレビのニュースで<ruby>見<rt>み</rt></ruby>た。",
+    "ex_en": "I watched on the TV news as a large rocket flew off into space."
   },
   {
     "id": "n3_v_0106_5",

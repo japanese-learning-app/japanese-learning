@@ -902,7 +902,7 @@ window.JLPT_N5_VOCAB_DATA = [
     "page": 2,
     "word": "大勢",
     "reading": "おおぜい",
-    "ruby": "<ruby>大勢<rt>たいせい</rt></ruby>",
+    "ruby": "<ruby>大勢<rt>おおぜい</rt></ruby>",
     "meaning": "great number of people",
     "ex_ja": "<ruby>駅<rt>えき</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>に<ruby>大勢<rt>おおぜい</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>がいます。",
     "ex_en": "There are many people in front of the station."
@@ -1013,7 +1013,7 @@ window.JLPT_N5_VOCAB_DATA = [
     "color": "blue",
     "page": 3,
     "word": "伯父/叔父",
-    "reading": "おじいさん",
+    "reading": "おじ",
     "ruby": "<ruby>伯父<rt>おじ</rt></ruby>/<ruby>叔父<rt>おじ</rt></ruby>",
     "meaning": "grandfather; male senior citizen",
     "ex_ja": "おじいさんは、<ruby>毎朝<rt>まいあさ</rt></ruby>ラジオを<ruby>聞<rt>き</rt></ruby>きます。",
@@ -1142,7 +1142,7 @@ window.JLPT_N5_VOCAB_DATA = [
     "page": 3,
     "word": "一昨年",
     "reading": "おととし",
-    "ruby": "<ruby>一昨年<rt>いっさくねん</rt></ruby>",
+    "ruby": "<ruby>一昨年<rt>おととし</rt></ruby>",
     "meaning": "year before last",
     "ex_ja": "<ruby>一昨年<rt>おととし</rt></ruby>、<ruby>初<rt>はじ</rt></ruby>めて<ruby>日本<rt>にほん</rt></ruby>に<ruby>来<rt>き</rt></ruby>ました。",
     "ex_en": "The year before last, I came to Japan for the first time."
@@ -1240,8 +1240,8 @@ window.JLPT_N5_VOCAB_DATA = [
     "reading": "おばさん",
     "ruby": "<ruby>伯母<rt>おば</rt></ruby>さん/<ruby>叔母<rt>おば</rt></ruby>さん",
     "meaning": "aunt",
-    "ex_ja": "パン<ruby>屋<rt>や</rt></ruby>のおばさんが、おまけをくれました。",
-    "ex_en": "The woman at the bakery gave me a little extra."
+    "ex_ja": "<ruby>私<rt>わたし</rt></ruby>のおばさんは、<ruby>東京<rt>とうきょう</rt></ruby>に<ruby>住<rt>す</rt></ruby>んでいます。",
+    "ex_en": "My aunt lives in Tokyo."
   },
   {
     "id": "n5_v_0076_1",
@@ -1368,8 +1368,8 @@ window.JLPT_N5_VOCAB_DATA = [
     "reading": "おんなのこ",
     "ruby": "<ruby>女<rt>おんな</rt></ruby>の<ruby>子<rt>こ</rt></ruby>",
     "meaning": "girl",
-    "ex_ja": "<ruby>女<rt>おんな</rt></ruby>の<ruby>子<rt>こ</rt></ruby>が、<ruby>赤<rt>あか</rt></ruby>い<ruby>傘<rt>かさ</rt></ruby>をさしています。",
-    "ex_en": "A girl is holding a red umbrella."
+    "ex_ja": "<ruby>公園<rt>こうえん</rt></ruby>で<ruby>女<rt>おんな</rt></ruby>の<ruby>子<rt>こ</rt></ruby>が<ruby>遊<rt>あそ</rt></ruby>んでいます。",
+    "ex_en": "A girl is playing in the park."
   },
   {
     "id": "n5_v_0084_1",
@@ -1574,10 +1574,10 @@ window.JLPT_N5_VOCAB_DATA = [
     "page": 4,
     "word": "角",
     "reading": "かど",
-    "ruby": "<ruby>角<rt>かく</rt></ruby>",
+    "ruby": "<ruby>角<rt>かど</rt></ruby>",
     "meaning": "a corner",
-    "ex_ja": "<ruby>机<rt>つくえ</rt></ruby>の<ruby>角<rt>かく</rt></ruby>に<ruby>手<rt>て</rt></ruby>をぶつけて、<ruby>痛<rt>いた</rt></ruby>かったです。",
-    "ex_en": "I bumped my hand on the corner of the desk, and it hurt."
+    "ex_ja": "あの<ruby>角<rt>かど</rt></ruby>を<ruby>右<rt>みぎ</rt></ruby>に<ruby>曲<rt>ま</rt></ruby>がってください。",
+    "ex_en": "Please turn right at that corner."
   },
   {
     "id": "n5_v_0097_1",
@@ -3688,8 +3688,8 @@ window.JLPT_N5_VOCAB_DATA = [
     "reading": "たいせつ",
     "ruby": "<ruby>大切<rt>たいせつ</rt></ruby>",
     "meaning": "important",
-    "ex_ja": "<ruby>家族<rt>かぞく</rt></ruby>と<ruby>友達<rt>ともだち</rt></ruby>は、<ruby>私<rt>わたし</rt></ruby>にとって<ruby>大切<rt>たいせつ</rt></ruby>な<ruby>人<rt>ひと</rt></ruby>です。",
-    "ex_en": "My family and friends are important people to me."
+    "ex_ja": "<ruby>家族<rt>かぞく</rt></ruby>と<ruby>友達<rt>ともだち</rt></ruby>は、とても<ruby>大切<rt>たいせつ</rt></ruby>です。",
+    "ex_en": "Family and friends are very important."
   },
   {
     "id": "n5_v_0229_1",
@@ -4166,7 +4166,7 @@ window.JLPT_N5_VOCAB_DATA = [
     "page": 9,
     "word": "出口",
     "reading": "でぐち",
-    "ruby": "<ruby>出口<rt>いでぐち</rt></ruby>",
+    "ruby": "<ruby>出口<rt>でぐち</rt></ruby>",
     "meaning": "exit",
     "ex_ja": "<ruby>地下鉄<rt>ちかてつ</rt></ruby>の<ruby>出口<rt>でぐち</rt></ruby>で、<ruby>待<rt>ま</rt></ruby>っています。",
     "ex_en": "I'm waiting at the subway exit."
@@ -4454,9 +4454,9 @@ window.JLPT_N5_VOCAB_DATA = [
     "page": 10,
     "word": "鶏肉",
     "reading": "とりにく",
-    "ruby": "<ruby>鶏肉<rt>けいにく</rt></ruby>",
+    "ruby": "<ruby>鶏肉<rt>とりにく</rt></ruby>",
     "meaning": "chicken meat",
-    "ex_ja": "<ruby>鶏肉<rt>けいにく</rt></ruby>を、フライパンで<ruby>焼<rt>や</rt></ruby>きました。",
+    "ex_ja": "<ruby>鶏肉<rt>とりにく</rt></ruby>を、フライパンで<ruby>焼<rt>や</rt></ruby>きました。",
     "ex_en": "I cooked chicken in a frying pan."
   },
   {
@@ -5398,7 +5398,7 @@ window.JLPT_N5_VOCAB_DATA = [
     "page": 12,
     "word": "一月",
     "reading": "ひとつき",
-    "ruby": "<ruby>一月<rt>いちがつ</rt></ruby>",
+    "ruby": "<ruby>一月<rt>ひとつき</rt></ruby>",
     "meaning": "one month",
     "ex_ja": "<ruby>日本<rt>にほん</rt></ruby>に<ruby>来<rt>き</rt></ruby>て、もうすぐ<ruby>一月<rt>ひとつき</rt></ruby>になります。",
     "ex_en": "It will soon be a month since I came to Japan."
@@ -5686,7 +5686,7 @@ window.JLPT_N5_VOCAB_DATA = [
     "page": 12,
     "word": "辺",
     "reading": "へん",
-    "ruby": "<ruby>辺<rt>あたり</rt></ruby>",
+    "ruby": "<ruby>辺<rt>へん</rt></ruby>",
     "meaning": "area",
     "ex_ja": "この<ruby>辺<rt>あたり</rt></ruby>に、<ruby>郵便<rt>ゆうびん</rt></ruby><ruby>局<rt>きょく</rt></ruby>はありますか。",
     "ex_en": "Is there a post office around here?"
@@ -5974,7 +5974,7 @@ window.JLPT_N5_VOCAB_DATA = [
     "page": 13,
     "word": "万",
     "reading": "まん",
-    "ruby": "<ruby>万<rt>ばん</rt></ruby>",
+    "ruby": "<ruby>万<rt>まん</rt></ruby>",
     "meaning": "ten thousand",
     "ex_ja": "この<ruby>自転車<rt>じてんしゃ</rt></ruby>は、<ruby>二<rt>に</rt></ruby><ruby>万<rt>まん</rt></ruby><ruby>円<rt>えん</rt></ruby>でした。",
     "ex_en": "This bicycle was 20,000 yen."
@@ -6392,7 +6392,7 @@ window.JLPT_N5_VOCAB_DATA = [
     "reading": "やま",
     "ruby": "<ruby>山<rt>やま</rt></ruby>",
     "meaning": "mountain",
-    "ex_ja": "あの<ruby>山<rt>やま</rt></ruby>は、<ruby>冬<rt>ふゆ</rt></ruby>になると<ruby>雪<rt>ゆき</rt></ruby>が<ruby>降<rt>お</rt></ruby>ります。",
+    "ex_ja": "あの<ruby>山<rt>やま</rt></ruby>は、<ruby>冬<rt>ふゆ</rt></ruby>になると<ruby>雪<rt>ゆき</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>ります。",
     "ex_en": "It snows on that mountain in winter."
   },
   {
@@ -6454,7 +6454,7 @@ window.JLPT_N5_VOCAB_DATA = [
     "page": 14,
     "word": "昨夜",
     "reading": "ゆうべ",
-    "ruby": "<ruby>昨夜<rt>さくや</rt></ruby>",
+    "ruby": "<ruby>昨夜<rt>ゆうべ</rt></ruby>",
     "meaning": "last night",
     "ex_ja": "<ruby>昨夜<rt>ゆうべ</rt></ruby>は、よく<ruby>寝<rt>ね</rt></ruby>ました。",
     "ex_en": "I slept well last night."
@@ -6488,7 +6488,7 @@ window.JLPT_N5_VOCAB_DATA = [
     "reading": "ゆき",
     "ruby": "<ruby>雪<rt>ゆき</rt></ruby>",
     "meaning": "snow",
-    "ex_ja": "<ruby>昨日<rt>きのう</rt></ruby>の<ruby>夜<rt>よる</rt></ruby>、<ruby>初<rt>はじ</rt></ruby>めて<ruby>雪<rt>ゆき</rt></ruby>が<ruby>降<rt>お</rt></ruby>りました。",
+    "ex_ja": "<ruby>昨日<rt>きのう</rt></ruby>の<ruby>夜<rt>よる</rt></ruby>、<ruby>初<rt>はじ</rt></ruby>めて<ruby>雪<rt>ゆき</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>りました。",
     "ex_en": "Snow fell for the first time last night."
   },
   {
@@ -6806,7 +6806,7 @@ window.JLPT_N5_VOCAB_DATA = [
     "page": 15,
     "word": "私",
     "reading": "わたくし",
-    "ruby": "<ruby>私<rt>わたし</rt></ruby>",
+    "ruby": "<ruby>私<rt>わたくし</rt></ruby>",
     "meaning": "(humble) I; myself",
     "ex_ja": "<ruby>私<rt>わたし</rt></ruby>は、<ruby>東京<rt>とうきょう</rt></ruby>から<ruby>来<rt>き</rt></ruby>ました。",
     "ex_en": "I came from Tokyo."
@@ -7062,7 +7062,7 @@ window.JLPT_N5_VOCAB_DATA = [
     "page": 1,
     "word": "居る",
     "reading": "いる",
-    "ruby": "<ruby>居<rt>お</rt></ruby>る",
+    "ruby": "<ruby>居<rt>い</rt></ruby>る",
     "meaning": "to be; to have (used for people and animals)",
     "ex_ja": "<ruby>公園<rt>こうえん</rt></ruby>に、<ruby>犬<rt>いぬ</rt></ruby>が<ruby>二匹<rt>にひき</rt></ruby>います。",
     "ex_en": "There are two dogs in the park."
@@ -8488,7 +8488,7 @@ window.JLPT_N5_VOCAB_DATA = [
     "reading": "ふる",
     "ruby": "<ruby>降<rt>ふ</rt></ruby>る",
     "meaning": "to fall; e.g. rain or snow",
-    "ex_ja": "<ruby>昨日<rt>きのう</rt></ruby>の<ruby>夜<rt>よる</rt></ruby>、<ruby>雪<rt>ゆき</rt></ruby>が<ruby>降<rt>お</rt></ruby>りました。",
+    "ex_ja": "<ruby>昨日<rt>きのう</rt></ruby>の<ruby>夜<rt>よる</rt></ruby>、<ruby>雪<rt>ゆき</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>りました。",
     "ex_en": "It snowed last night."
   },
   {
