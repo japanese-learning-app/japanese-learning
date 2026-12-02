@@ -22394,7 +22394,7 @@ window.JLPT_N2_VOCAB_DATA = [
     "reading": "じゅうたく",
     "ruby": "<ruby>住宅<rt>じゅうたく</rt></ruby>",
     "meaning": "resident, housing",
-    "ex_ja": "<ruby>駅<rt>えき</rt></ruby>から<ruby>歩<rt>ある</rt></ruby>いて<ruby>十分<rt>じゅうぶん</rt></ruby>ほどの<ruby>静<rt>しず</rt></ruby>かな<ruby>住宅<rt>じゅうたく</rt></ruby><ruby>街<rt>がい</rt></ruby>に、<ruby>日当<rt>ひあ</rt></ruby>たりの<ruby>良<rt>よ</rt></ruby>いマンションを<ruby>見<rt>み</rt></ruby>つけて<ruby>契約<rt>けいやく</rt></ruby>した。",
+    "ex_ja": "<ruby>駅<rt>えき</rt></ruby>から<ruby>歩<rt>ある</rt></ruby>いて<ruby>十分<rt>じゅっぷん</rt></ruby>ほどの<ruby>静<rt>しず</rt></ruby>かな<ruby>住宅<rt>じゅうたく</rt></ruby><ruby>街<rt>がい</rt></ruby>に、<ruby>日当<rt>ひあ</rt></ruby>たりの<ruby>良<rt>よ</rt></ruby>いマンションを<ruby>見<rt>み</rt></ruby>つけて<ruby>契約<rt>けいやく</rt></ruby>した。",
     "ex_en": "In a quiet residential neighborhood about a ten-minute walk from the station, I found a sunny apartment and signed a lease."
   },
   {

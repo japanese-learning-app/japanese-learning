@@ -1,7 +1,7 @@
 {
   "version": "2026-12-03",
-  "min_protected_fixes": 29,
-  "min_regression_checks": 42,
+  "min_protected_fixes": 30,
+  "min_regression_checks": 43,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -178,6 +178,12 @@
       "category": "全フラッシュカード（アプリ本体・授業語彙・JLPT N5〜N1・五十音単語帳・漢字）のふりがな全件精査＆レベル別例文全面見直し",
       "requirement": "①アプリ本体(js/data.js)・授業語彙(class_vocab_data.js)・JLPT N5〜N1(jlpt_n*_vocab_full_data.js)・五十音単語帳(jlpt_vocab_all.js)・毎日漢字(kanji_daily_quiz_dataset.js)・辞書例文(dict_examples_map.js)の全50,731例文をJanome+68,000語辞書で全件精査し、文脈依存の読み誤り(何なに/なん・音訓混同・連濁・促音・数字分割・見出し語ルビズレ計360件+)を完全修正して裸漢字・誤ルビ0件を維持すること。②初級(N5/N4)に難解な語彙・敬語・上級文法が混在していた例文(js/data.js 376件・JLPT N5/N4/N3 360件・漢字プリセット/毎日漢字N5-N4 26件・jlpt_vocab_all未収録/不適切913件+テンプレート除去)をすべてレベル適合の自然な例文＋完全ルビへ刷新し、jlpt_vocab.htmlで安全にルビ表示すること",
       "automated_check": "verify_all_regressions.py:G13"
+    },
+    {
+      "id": "FIX-030",
+      "category": "全フラッシュカード第2次敵対的ふりがな監査（送り仮名重複・漢語接尾辞音訓ズレ・文脈多音字『方/十分/入店』・数字分割の恒久ブロック）",
+      "requirement": "第1次精査後の全17データセットを対象に送り仮名重複・2〜5文字複合語・漢語接尾辞・文脈多音字を別手法で再監査し、残存していた『入(にゅう)店(みせ)』『入(い)れない』『歩いて十分(じゅうぶん)ほど』『ご協力いただいた方(ほう)に』を修正。全フラッシュカードで数字分割ルビおよび同種誤読の再発を0件に維持すること",
+      "automated_check": "verify_all_regressions.py:G14"
     }
   ]
 }

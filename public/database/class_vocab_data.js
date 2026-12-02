@@ -45024,7 +45024,7 @@ window.CLASS_VOCAB_DATA = [
       "fr": "à l'avenir"
     },
     "example": {
-      "ja": "A: <ruby>本日<rt>ほんじつ</rt></ruby>の<ruby>営業<rt>えいぎょう</rt></ruby>は<ruby>午後<rt>ごご</rt></ruby>6<ruby>時<rt>じ</rt></ruby><ruby>以降<rt>いこう</rt></ruby>、<ruby>貸切<rt>かしきり</rt></ruby><ruby>営業<rt>えいぎょう</rt></ruby>となります。<br/>B: 6<ruby>時<rt>じ</rt></ruby><ruby>以降<rt>いこう</rt></ruby>は<ruby>入<rt>い</rt></ruby>れないんですね。<ruby>早<rt>はや</rt></ruby>めに<ruby>入<rt>にゅう</rt></ruby><ruby>店<rt>みせ</rt></ruby>しておきましょう。",
+      "ja": "A: <ruby>本日<rt>ほんじつ</rt></ruby>の<ruby>営業<rt>えいぎょう</rt></ruby>は<ruby>午後<rt>ごご</rt></ruby>6<ruby>時<rt>じ</rt></ruby><ruby>以降<rt>いこう</rt></ruby>、<ruby>貸切<rt>かしきり</rt></ruby><ruby>営業<rt>えいぎょう</rt></ruby>となります。<br/>B: 6<ruby>時<rt>じ</rt></ruby><ruby>以降<rt>いこう</rt></ruby>は<ruby>入<rt>はい</rt></ruby>れないんですね。<ruby>早<rt>はや</rt></ruby>めに<ruby>入店<rt>にゅうてん</rt></ruby>しておきましょう。",
       "en": "A: Today's operation will be reserved for private hire from 6:00 PM onwards.<br/>B: So entry isn't allowed after 6:00. Let's enter early.",
       "zh_TW": "A: Today's operation will be reserved for private hire from 6:00 PM onwards.<br/>B: So entry isn't allowed after 6:00. Let's enter early.",
       "zh_CN": "A: Today's operation will be reserved for private hire from 6:00 PM onwards.<br/>B: So entry isn't allowed after 6:00. Let's enter early.",

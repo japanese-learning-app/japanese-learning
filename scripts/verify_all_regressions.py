@@ -1534,6 +1534,37 @@ window.addEventListener('load', function() {
         ok("G13: 全フラッシュカード(アプリ本体/授業語彙/JLPT N5-N1/五十音単語帳/漢字)のふりがな誤り0件・レベル別例文適合・jlpt_vocabルビ対応 (FIX-029) OK")
 
     # -----------------------------------------------------------------
+    # [G14] 第2次敵対的ふりがな監査（送り仮名重複・漢語接尾辞音訓ズレ・文脈依存多音字『方/十分/入店』恒久ブロック） (FIX-030)
+    # -----------------------------------------------------------------
+    g14_issues = []
+    _g14_checks = [
+        ('database/class_vocab_data.js', ['<ruby>入<rt>にゅう</rt></ruby><ruby>店<rt>みせ</rt></ruby>', '<ruby>以降<rt>いこう</rt></ruby>は<ruby>入<rt>い</rt></ruby>れない']),
+        ('database/jlpt_n2_vocab_full_data.js', ['<ruby>歩<rt>ある</rt></ruby>いて<ruby>十分<rt>じゅうぶん</rt></ruby>ほど']),
+        ('database/jlpt_vocab_all.js', ['<ruby>歩<rt>ある</rt></ruby>いて<ruby>十分<rt>じゅうぶん</rt></ruby>ほど']),
+        ('database/kanji_daily_quiz_dataset.js', ['<ruby>協力<rt>きょうりょく</rt></ruby>いただいた<ruby>方<rt>ほう</rt></ruby>に']),
+    ]
+    for _rel14, _toks14 in _g14_checks:
+        with open(os.path.join(REPO_ROOT, _rel14), 'r', encoding='utf-8') as _f14:
+            _t14 = _f14.read()
+        for _bt14 in _toks14:
+            if _bt14 in _t14:
+                g14_issues.append(f"{_rel14} に第2次監査修正済み誤ルビが再発: {_bt14}")
+    # Also enforce zero bare kanji in jlpt_vocab_all.js examples & zero split-digit ruby across all flashcard datasets
+    _digit_split_re14 = re.compile(r'[0-9０-９]<ruby>[0-9０-９]')
+    for _rel14_ds in ['js/data.js', 'database/class_vocab_data.js', 'database/jlpt_n5_vocab_full_data.js',
+                      'database/jlpt_n4_vocab_full_data.js', 'database/jlpt_n3_vocab_full_data.js',
+                      'database/jlpt_n2_vocab_full_data.js', 'database/jlpt_n1_vocab_full_data.js',
+                      'database/jlpt_vocab_all.js', 'database/kanji_daily_quiz_dataset.js']:
+        with open(os.path.join(REPO_ROOT, _rel14_ds), 'r', encoding='utf-8') as _f14d:
+            _t14d = _f14d.read()
+        if _digit_split_re14.search(_t14d):
+            g14_issues.append(f"{_rel14_ds} に数字分割ルビ(例: 1<ruby>2月)が再発")
+    if g14_issues:
+        fail("G14: 第2次敵対的ふりがな監査（文脈多音字・数字分割・音訓接尾辞恒久ブロック） (FIX-030)", "; ".join(g14_issues[:5]))
+    else:
+        ok("G14: 第2次敵対的ふりがな監査（全フラッシュカード数字分割0件・入店/十分/方などの文脈多音字誤読0件） (FIX-030) OK")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

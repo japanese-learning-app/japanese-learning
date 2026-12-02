@@ -49754,7 +49754,7 @@ window.JLPT_DAILY_KANJI_DATA = {
             "level": "N1",
             "questionSentence": "アンケートにご協力いただいた方に粗品を進{テイ}します。",
             "fullSentence": "アンケートにご協力いただいた方に粗品を進呈します。",
-            "rubySentence": "アンケートにご<ruby>協力<rt>きょうりょく</rt></ruby>いただいた<ruby>方<rt>ほう</rt></ruby>に<ruby>粗品<rt>そしな</rt></ruby>を<ruby>進<rt>しん</rt></ruby><strong style=\"color:#1D4ED8; font-weight:800;\"><ruby>呈<rt>てい</rt></ruby></strong>します。",
+            "rubySentence": "アンケートにご<ruby>協力<rt>きょうりょく</rt></ruby>いただいた<ruby>方<rt>かた</rt></ruby>に<ruby>粗品<rt>そしな</rt></ruby>を<ruby>進<rt>しん</rt></ruby><strong style=\"color:#1D4ED8; font-weight:800;\"><ruby>呈<rt>てい</rt></ruby></strong>します。",
             "translation": "We will present a small gift to those who cooperate with the survey.",
             "targetKana": "テイ",
             "kanji": "呈",
