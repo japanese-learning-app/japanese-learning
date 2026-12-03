@@ -6410,7 +6410,7 @@
   // --- Data Loading & Persistence ---
   function initData() {
     // Master data version check to ensure newly added cards & furigana updates are immediately visible
-    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261203_0248';
+    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261204_0225';
     const savedVersion = localStorage.getItem('haku_vocab_version');
 
     // 🛡️ Active Auto-Heal: Purge/clean any cards in localStorage where meaning was polluted with "vs" distinction
@@ -7696,6 +7696,34 @@
       if (results.length === 0) {
         const emptyDiv = document.createElement('div');
         emptyDiv.className = 'text-center py-10 text-slate-400 text-sm';
+        const qTrim = (sidebarSearchQuery || '').trim();
+        if (window.SmartDictionary && window.SmartDictionary.isSafeJapaneseTerm(qTrim) && window._fcAutoDictTried !== qTrim) {
+          emptyDiv.innerHTML = `
+            <p class="font-bold text-sky-600 mb-1">🔍 「${qTrim}」をオンライン辞書から検索中…</p>
+            <p class="text-xs text-slate-400">見つかった場合、自動的にこのアプリの辞書へ追加します</p>
+          `;
+          targetDom.appendChild(emptyDiv);
+          if (!window._fcAutoDictFetching || window._fcAutoDictFetching !== qTrim) {
+            window._fcAutoDictFetching = qTrim;
+            window.SmartDictionary.lookupOrFetchAndAdd(qTrim).then(res => {
+              window._fcAutoDictTried = qTrim;
+              window._fcAutoDictFetching = null;
+              if (res && res.entry && (sidebarSearchQuery || '').trim() === qTrim) {
+                renderSearchResults();
+              } else if ((sidebarSearchQuery || '').trim() === qTrim) {
+                emptyDiv.innerHTML = `
+                  <i data-lucide="search-x" class="w-8 h-8 mx-auto mb-2 text-slate-300"></i>
+                  <p class="font-bold">${currentLang === 'ja' ? '一致する単語が見つかりませんでした' : 'No matching words found'}</p>
+                `;
+                lucide.createIcons({ root: targetDom });
+              }
+            }).catch(() => {
+              window._fcAutoDictTried = qTrim;
+              window._fcAutoDictFetching = null;
+            });
+          }
+          return;
+        }
         emptyDiv.innerHTML = `
           <i data-lucide="search-x" class="w-8 h-8 mx-auto mb-2 text-slate-300"></i>
           <p class="font-bold">${currentLang === 'ja' ? '一致する単語が見つかりませんでした' : 'No matching words found'}</p>
@@ -11868,7 +11896,9 @@
           wordToFind = parts.slice(1, parts.length - 1).join('_');
         }
       }
-      const entry = window.DICT_DATA.find(d => d.w === wordToFind || d.w === cardId);
+      const entry = (window.SmartDictionary && typeof window.SmartDictionary.lookupLocal === 'function')
+        ? (window.SmartDictionary.lookupLocal(wordToFind) || window.SmartDictionary.lookupLocal(cardId))
+        : window.DICT_DATA.find(d => d.w === wordToFind || d.w === cardId);
       if (entry) {
         const exMap = window.DICT_EXAMPLES_MAP || {};
         const matchedEx = exMap[entry.w] || (entry.r ? exMap[entry.r] : null);

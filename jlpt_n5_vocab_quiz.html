@@ -1809,7 +1809,7 @@
         🎴 単語帳
       </a>
       <!-- 辞書検索 Button -->
-      <button class="header-btn" id="btnHeaderDict" title="内蔵辞書（68,000語）で単語を検索">
+      <button class="header-btn" id="btnHeaderDict" title="内蔵辞書（87,000語+自動追加）で単語を検索">
         🔍 辞書検索
       </button>
       <!-- ふりがな ON/OFF Toggle -->
@@ -2144,6 +2144,8 @@
 
 <!-- Load Database -->
 <script src="auth.js"></script>
+<script src="database/dictionary_data.js?v=20261204_0200" defer></script>
+<script src="js/smart_dictionary.js?v=20261204_0200"></script>
 <script src="user_progress.js"></script>
 <script src="database/jlpt_n5_vocab_quiz_data.js?v=20261102_2030"></script>
 
@@ -3123,7 +3125,18 @@
 
     // 4. Search in Dictionary Data (Exact match first, then startsWith, then includes)
     let dictMatch = null;
-    if (window.DICT_DATA && Array.isArray(window.DICT_DATA)) {
+    if (window.SmartDictionary && typeof window.SmartDictionary.lookupLocal === 'function') {
+      const sdMatch = window.SmartDictionary.lookupLocal(cleanQ);
+      if (sdMatch) {
+        dictMatch = {
+          term: sdMatch.w,
+          reading: sdMatch.r || '',
+          meaning: Array.isArray(sdMatch.m) ? sdMatch.m.join('; ') : (sdMatch.m || ''),
+          level: sdMatch.l ? `JLPT ${sdMatch.l}` : (sdMatch.autoAdded ? '自動追加辞書' : '語彙')
+        };
+      }
+    }
+    if (!dictMatch && window.DICT_DATA && Array.isArray(window.DICT_DATA)) {
       const dMatch = window.DICT_DATA.find(d => d.w === cleanQ || d.r === cleanQ)
         || window.DICT_DATA.find(d => d.w && d.w.startsWith(cleanQ))
         || window.DICT_DATA.find(d => (d.w && d.w.includes(cleanQ)) || (d.r && d.r.includes(cleanQ)));
@@ -3175,12 +3188,26 @@
     };
   }
 
-  function renderDictLookup(query) {
+  function renderDictLookup(query, _skipAutoFetch) {
     if (!modalDictResultContent) return;
     const cleanQ = cleanSearchWord(query);
     const result = searchDictionaryOnPage(query);
     if (!result || result.meaning === '意味・解説が見つかりませんでした。') {
       const termForSearch = cleanQ || query;
+      if (!_skipAutoFetch && window.SmartDictionary && window.SmartDictionary.isSafeJapaneseTerm(termForSearch)) {
+        modalDictResultContent.innerHTML = `<div style="padding:20px 12px; text-align:center;"><div style="font-size:18px; font-weight:800; color:#1E5989; margin-bottom:6px;">${termForSearch}</div><p style="font-size:12px; color:#6B7280;">🔍 オンライン辞書から意味を取得してアプリ内蔵辞書へ自動追加しています…</p></div>`;
+        window.SmartDictionary.lookupOrFetchAndAdd(termForSearch).then(res => {
+          if (res && res.entry) {
+            renderDictLookup(res.entry.w || termForSearch, true);
+            if (res.autoAdded && modalDictResultContent) {
+              modalDictResultContent.insertAdjacentHTML('afterbegin', '<div style="margin-bottom:8px; padding:6px 10px; background:#ECFDF5; border:1px solid #6EE7B7; border-radius:8px; color:#065F46; font-size:11px; font-weight:700;">✨ アプリ内蔵辞書に自動追加しました！</div>');
+            }
+          } else {
+            renderDictLookup(termForSearch, true);
+          }
+        }).catch(() => renderDictLookup(termForSearch, true));
+        return;
+      }
       modalDictResultContent.innerHTML = `
         <div style="padding:18px 12px; text-align:center;">
           <div style="font-size:18px; font-weight:800; color:#1F2937; margin-bottom:6px;">${termForSearch}</div>
@@ -3314,7 +3341,7 @@
           id: 'jlpt_saved_' + encodeURIComponent(clean),
           word: clean,
           reading: (dictInfo && dictInfo.reading) || '',
-          meaning: (dictInfo && dictInfo.meaning) || '辞書検索から追加',
+          meaning: (dictInfo && dictInfo.meaning && !String(dictInfo.meaning).includes('意味・解説が見つかりませんでした')) ? dictInfo.meaning : '',
           exampleJa: (dictInfo && dictInfo.example_ja) || '',
           exampleNative: (dictInfo && dictInfo.example_en) || '',
           level: (dictInfo && dictInfo.level) || 'N5語彙',

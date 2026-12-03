@@ -4367,6 +4367,9 @@ rt {
         <span id="lesson-viewer-title" style="font-size:0.95rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#FFFFFF;">テキスト教材</span>
       </div>
       <div style="display:flex; align-items:center; gap:8px; flex-shrink:0; flex-wrap:wrap;">
+        <button type="button" id="lesson-viewer-script-btn" data-teacher-display="inline-flex" class="lesson-viewer-ctrl-btn teacher-only-lesson-hub teacher-strict-only" style="display:none; background:#ECFDF5; color:#065F46; border-color:#6EE7B7;" onclick="openCurrentLessonScriptWindow()" title="この課の先生用カンペ・教え方台本を画面共有しない別ウィンドウで開きます（先生のみ表示）">
+          📖 台本（別窓）
+        </button>
         <button type="button" id="lesson-viewer-split-wb-btn" data-teacher-display="inline-flex" class="lesson-viewer-ctrl-btn teacher-only-lesson-hub teacher-strict-only" style="display:none; background:#FEF3C7; color:#92400E; border-color:#FDE68A;" onclick="toggleLessonViewerSplitBoard()" title="左にテキスト、右にペンタブ黒板を並べて板書します（先生ログイン中のみ表示）">
           🖊️ 横並び板書
         </button>
@@ -5024,13 +5027,15 @@ rt {
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
-<script src="database/class_vocab_data.js?v=20261203_0248"></script>
-<script src="database/jlpt_vocab_all.js?v=20261203_0248"></script>
-<script src="database/modern_slang_data.js?v=20261203_0248"></script>
-<script src="js/data.js?v=20261203_0248"></script>
-<script src="auth.js?v=20261203_0248"></script>
-<script src="user_progress.js?v=20261203_0248"></script>
-<script src="js/lesson_hub.js?v=20261203_0248"></script>
+<script src="database/class_vocab_data.js?v=20261204_0225"></script>
+<script src="database/jlpt_vocab_all.js?v=20261204_0225"></script>
+<script src="database/modern_slang_data.js?v=20261204_0225"></script>
+<script src="database/dictionary_data.js?v=20261204_0225"></script>
+<script src="js/smart_dictionary.js?v=20261204_0225"></script>
+<script src="js/data.js?v=20261204_0225"></script>
+<script src="auth.js?v=20261204_0225"></script>
+<script src="user_progress.js?v=20261204_0225"></script>
+<script src="js/lesson_hub.js?v=20261204_0225"></script>
 
 <script src="database/kanji_practice_sheets_data.js"></script>
 <script src="database/kanji_writing_quiz_data.js"></script>
@@ -6350,6 +6355,40 @@ Advice: Concise explanation in English why it is corrected.
       exactMatches.push({ word: cleanWord, reading: c.reading, meanings: c.meanings, level: c.level });
     }
 
+    // 1.5 SmartDictionary (87,000+語内蔵辞書 + JLPT文法 + 授業語彙 + 自動追加辞書 + 活用形/送り仮名復元) からも網羅検索
+    if (window.SmartDictionary && typeof window.SmartDictionary.lookupLocal === 'function') {
+      const sdHit = window.SmartDictionary.lookupLocal(cleanWord, hintReading);
+      if (sdHit && Array.isArray(sdHit.m) && sdHit.m.length > 0) {
+        const alreadyTop = exactMatches.some(m => m.word === sdHit.w && (!sdHit.r || m.reading === sdHit.r));
+        if (!alreadyTop) {
+          const sdItem = {
+            word: sdHit.w,
+            reading: sdHit.r || hintReading || '',
+            meanings: sdHit.m,
+            zh: sdHit.zh || [],
+            fr: sdHit.fr || [],
+            level: sdHit.l || (sdHit.autoAdded ? '自動追加辞書' : '内蔵辞書'),
+            autoAdded: !!sdHit.autoAdded
+          };
+          if (exactMatches.length === 0) exactMatches.unshift(sdItem);
+          else exactMatches.push(sdItem);
+        }
+      }
+      if (partialMatches.length < 5) {
+        const relList = window.SmartDictionary.findRelatedLocal(cleanWord, 5);
+        relList.forEach(r => {
+          if (!exactMatches.some(m => m.word === r.w) && !partialMatches.some(m => m.word === r.w) && partialMatches.length < 5) {
+            partialMatches.push({
+              word: r.w,
+              reading: r.r || '',
+              meanings: r.m || [],
+              level: r.l || '辞書'
+            });
+          }
+        });
+      }
+    }
+
     const matches = [...exactMatches, ...partialMatches];
 
     // 2. 3段階敬語データ (ExpressionTransformer)
@@ -6364,123 +6403,170 @@ Advice: Concise explanation in English why it is corrected.
     const contentEl = document.getElementById('chat-dict-modal-content');
     if (!contentEl) return;
 
-    if (matches.length === 0) {
-      let html = `
-        <div style="background:#F8FAFC; border:1.5px solid #E2E8F0; border-radius:14px; padding:20px; text-align:center;">
-          <div style="font-size:1.35rem; font-weight:800; color:#1E293B; margin-bottom:6px;">${escapeHtml(cleanWord)}</div>
-          <p style="font-size:0.85rem; color:#64748B; margin-bottom:16px;">内蔵辞書に完全一致する見出し語がありませんでしたが、Googleで検索するか、マイリストに保存して後で復習できます。</p>
-          <div style="display:flex; flex-direction:column; gap:10px;">
-            <a href="https://www.google.com/search?q=${encodeURIComponent(cleanWord + ' 意味')}" target="_blank" rel="noopener noreferrer" style="background:#4285F4; color:white; border-radius:12px; padding:12px 18px; font-weight:800; font-size:0.92rem; text-decoration:none; display:flex; align-items:center; justify-content:center; gap:8px; box-shadow:0 3px 10px rgba(66,133,244,0.25); transition:background 0.2s;" onmouseover="this.style.background='#3367D6'" onmouseout="this.style.background='#4285F4'">
-              <svg style="width:18px; height:18px; flex-shrink:0;" viewBox="0 0 24 24" fill="currentColor">
+    function renderChatDictResultHtml(item, relatedItems, exprData, isNewlyAdded) {
+      const topWord = item.word || cleanWord;
+      const topReading = item.reading || hintReading || '';
+      const topLevel = item.level || '内蔵辞書';
+      const topMeanings = Array.isArray(item.meanings) ? item.meanings.join(', ') : String(item.meanings || '');
+      const zhLine = (Array.isArray(item.zh) && item.zh.length > 0)
+        ? `<div style="margin-top:6px; font-size:0.84rem; color:#0F766E;"><strong>中文:</strong> ${escapeHtml(item.zh.slice(0, 3).join(' / '))}</div>` : '';
+      const frLine = (Array.isArray(item.fr) && item.fr.length > 0)
+        ? `<div style="margin-top:4px; font-size:0.84rem; color:#4338CA;"><strong>Français:</strong> ${escapeHtml(item.fr.slice(0, 3).join(' / '))}</div>` : '';
+      const addedBanner = isNewlyAdded
+        ? `<div style="margin-bottom:12px; padding:8px 12px; background:#ECFDF5; border:1px solid #6EE7B7; border-radius:10px; color:#065F46; font-size:0.8rem; font-weight:700; display:flex; align-items:center; gap:6px;"><span>✨</span><span>アプリ内蔵辞書になかった単語を自動検索し、このアプリの辞書に追加しました！次回からは即座に引けます。</span></div>`
+        : (item.autoAdded ? `<div style="margin-bottom:10px; font-size:0.74rem; color:#047857; font-weight:700;">✨ 学習中に自動追加された辞書単語</div>` : '');
+
+      let h = `
+        ${addedBanner}
+        <div style="background:#F0F9FF; border:1.5px solid #BAE6FD; border-radius:14px; padding:16px; margin-bottom:16px;">
+          <div style="display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+            <div>
+              <span style="font-size:0.75rem; font-weight:800; background:#0284C7; color:white; padding:2px 8px; border-radius:6px; margin-right:6px;">${escapeHtml(topLevel)}</span>
+              <span style="font-size:1.45rem; font-weight:800; color:#0F172A;">${escapeHtml(topWord)}</span>
+              ${topReading && topReading !== topWord ? `<span style="font-size:0.95rem; color:#0369A1; font-weight:700; margin-left:8px;">【${escapeHtml(topReading)}】</span>` : ''}
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button onclick="window.playGoogleTTS && window.playGoogleTTS('${escapeJs(topWord)}')" style="background:#EFF6FF; border:1px solid #BFDBFE; color:#1D4ED8; padding:6px 12px; border-radius:8px; font-weight:700; font-size:0.8rem; cursor:pointer; display:inline-flex; align-items:center; gap:4px;">
+                🔊 発音
+              </button>
+              <button id="dict-save-btn-${escapeJs(topWord)}" onclick="toggleSaveWordFromDict('${escapeJs(topWord)}', '${escapeJs(topReading)}', '${escapeJs(topMeanings)}', '${escapeJs(topLevel)}')" style="background:#10B981; border:none; color:white; padding:6px 14px; border-radius:8px; font-weight:700; font-size:0.8rem; cursor:pointer; display:inline-flex; align-items:center; gap:4px;">
+                🔖 マイリストに追加
+              </button>
+            </div>
+          </div>
+          <div style="margin-top:10px; font-size:0.9rem; color:#334155; line-height:1.5;">
+            <strong>意味・英語:</strong> ${escapeHtml(topMeanings)}
+          </div>
+          ${zhLine}
+          ${frLine}
+          <div style="margin-top:12px; text-align:right;">
+            <a href="https://www.google.com/search?q=${encodeURIComponent(topWord + ' 意味')}" target="_blank" rel="noopener noreferrer" style="font-size:0.8rem; color:#2563EB; font-weight:700; text-decoration:none; display:inline-flex; align-items:center; gap:4px;">
+              <svg style="width:14px; height:14px;" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12.24 10.285V14.4h6.806c-.275 1.765-2.056 5.174-6.806 5.174-4.095 0-7.439-3.389-7.439-7.574s3.345-7.574 7.439-7.574c2.33 0 3.891.989 4.785 1.849l3.254-3.138C18.189 1.186 15.479 0 12.24 0c-6.635 0-12 5.365-12 12s5.365 12 12 12c6.926 0 11.52-4.869 11.52-11.726 0-.788-.085-1.39-.189-1.989H12.24z"/>
               </svg>
-              <span>Googleで「${escapeHtml(cleanWord)}」を検索</span>
+              <span>Googleでさらに詳しく検索 →</span>
             </a>
-            <button id="dict-save-btn-${escapeJs(cleanWord)}" onclick="toggleSaveWordFromDict('${escapeJs(cleanWord)}', '${escapeJs(hintReading || '')}', '語彙メモ', '重要語')" style="background:#F1F5F9; border:1px solid #CBD5E1; color:#334155; padding:10px 16px; border-radius:12px; font-weight:700; font-size:0.85rem; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px;">
-              🔖 「${escapeHtml(cleanWord)}」をマイリストに保存
-            </button>
           </div>
         </div>
       `;
-      contentEl.innerHTML = html;
-      const modal = document.getElementById('chat-dict-modal');
+      if (relatedItems && relatedItems.length > 0) {
+        h += `
+          <div style="margin-bottom:14px;">
+            <div style="font-size:0.85rem; font-weight:800; color:#475569; margin-bottom:8px;">📚 関連する単語</div>
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              ${relatedItems.slice(0, 4).map(m => `
+                <div style="display:flex; align-items:center; justify-content:space-between; padding:8px 12px; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; gap:8px;">
+                  <div style="display:flex; align-items:baseline; gap:6px; flex-wrap:wrap;">
+                    <strong style="font-size:0.95rem; color:#0F172A;">${escapeHtml(m.word)}</strong>
+                    ${m.reading ? `<span style="font-size:0.8rem; color:#64748B;">(${escapeHtml(m.reading)})</span>` : ''}
+                    <span style="font-size:0.68rem; background:#E0F2FE; color:#0369A1; font-weight:800; padding:1px 5px; border-radius:4px;">${escapeHtml(m.level || '辞書')}</span>
+                    <span style="font-size:0.8rem; color:#475569;">${escapeHtml((m.meanings || []).slice(0, 2).join(', '))}</span>
+                  </div>
+                  <button onclick="saveExpressionToMylist('${escapeJs(m.word)}', '${escapeJs(m.reading || '')}', '${escapeJs((m.meanings || []).join(' / '))}', '${escapeJs(m.level || '辞書')}')" style="background:#F0FDF4; border:1px solid #86EFAC; color:#166534; font-size:0.75rem; font-weight:700; padding:3px 8px; border-radius:6px; cursor:pointer; white-space:nowrap;">
+                    🔖 保存
+                  </button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+      if (exprData && exprData.levels) {
+        const lv = exprData.levels;
+        h += `
+          <div style="margin-top:12px; border-top:1.5px solid #E2E8F0; padding-top:12px;">
+            <div style="font-size:0.85rem; font-weight:800; color:#475569; margin-bottom:8px;">🔄 相手に応じた言い換え（丁寧度別）</div>
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              <div style="padding:8px 12px; background:#FEF3C7; border:1px solid #FDE68A; border-radius:8px; font-size:0.82rem;">
+                <span style="font-weight:800; color:#92400E;">① タメ口:</span> <span style="font-weight:700; color:#1E293B;">${escapeHtml(lv.casual.text)}</span> <span style="color:#78350F;">(${escapeHtml(lv.casual.scene)})</span>
+              </div>
+              <div style="padding:8px 12px; background:#EFF6FF; border:1px solid #BFDBFE; border-radius:8px; font-size:0.82rem;">
+                <span style="font-weight:800; color:#1E40AF;">② 丁寧語:</span> <span style="font-weight:700; color:#1E293B;">${escapeHtml(lv.polite.text)}</span> <span style="color:#1E3A8A;">(${escapeHtml(lv.polite.scene)})</span>
+              </div>
+              <div style="padding:8px 12px; background:#F5F3FF; border:1px solid #DDD6FE; border-radius:8px; font-size:0.82rem;">
+                <span style="font-weight:800; color:#5B21B6;">③ 最高敬語:</span> <span style="font-weight:700; color:#1E293B;">${escapeHtml(lv.honorific.text)}</span> <span style="color:#4C1D95;">(${escapeHtml(lv.honorific.scene)})</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      return h;
+    }
+
+    const modal = document.getElementById('chat-dict-modal');
+    const openModalNow = () => {
       if (modal) {
         modal.classList.add('open');
         modal.style.display = 'flex';
         modal.style.opacity = '1';
         modal.style.visibility = 'visible';
       }
+    };
+
+    if (matches.length === 0) {
+      const renderNotFound = () => {
+        contentEl.innerHTML = `
+          <div style="background:#F8FAFC; border:1.5px solid #E2E8F0; border-radius:14px; padding:20px; text-align:center;">
+            <div style="font-size:1.35rem; font-weight:800; color:#1E293B; margin-bottom:6px;">${escapeHtml(cleanWord)}</div>
+            <p style="font-size:0.85rem; color:#64748B; margin-bottom:16px;">辞書に該当する見出し語が見つかりませんでしたが、Googleで検索するか、マイリストに保存して後で復習できます。</p>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <a href="https://www.google.com/search?q=${encodeURIComponent(cleanWord + ' 意味')}" target="_blank" rel="noopener noreferrer" style="background:#4285F4; color:white; border-radius:12px; padding:12px 18px; font-weight:800; font-size:0.92rem; text-decoration:none; display:flex; align-items:center; justify-content:center; gap:8px; box-shadow:0 3px 10px rgba(66,133,244,0.25); transition:background 0.2s;" onmouseover="this.style.background='#3367D6'" onmouseout="this.style.background='#4285F4'">
+                <svg style="width:18px; height:18px; flex-shrink:0;" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12.24 10.285V14.4h6.806c-.275 1.765-2.056 5.174-6.806 5.174-4.095 0-7.439-3.389-7.439-7.574s3.345-7.574 7.439-7.574c2.33 0 3.891.989 4.785 1.849l3.254-3.138C18.189 1.186 15.479 0 12.24 0c-6.635 0-12 5.365-12 12s5.365 12 12 12c6.926 0 11.52-4.869 11.52-11.726 0-.788-.085-1.39-.189-1.989H12.24z"/>
+                </svg>
+                <span>Googleで「${escapeHtml(cleanWord)}」を検索</span>
+              </a>
+              <button id="dict-save-btn-${escapeJs(cleanWord)}" onclick="toggleSaveWordFromDict('${escapeJs(cleanWord)}', '${escapeJs(hintReading || '')}', '語彙メモ', '重要語')" style="background:#F1F5F9; border:1px solid #CBD5E1; color:#334155; padding:10px 16px; border-radius:12px; font-weight:700; font-size:0.85rem; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px;">
+                🔖 「${escapeHtml(cleanWord)}」をマイリストに保存
+              </button>
+            </div>
+          </div>
+        `;
+      };
+
+      // 自己進化型辞書：アプリにない単語をオンライン辞書から自動取得してアプリ内蔵辞書へ追加！
+      if (window.SmartDictionary && typeof window.SmartDictionary.lookupOrFetchAndAdd === 'function') {
+        contentEl.innerHTML = `
+          <div style="background:#F0F9FF; border:1.5px solid #BAE6FD; border-radius:14px; padding:24px; text-align:center;">
+            <div style="font-size:1.3rem; font-weight:800; color:#0369A1; margin-bottom:8px;">${escapeHtml(cleanWord)}</div>
+            <div style="font-size:0.88rem; color:#475569; font-weight:600;">🔍 オンライン辞書から意味を検索し、アプリ内蔵辞書へ自動追加しています…</div>
+          </div>
+        `;
+        openModalNow();
+        window.SmartDictionary.lookupOrFetchAndAdd(cleanWord, hintReading).then(res => {
+          if (res && res.entry) {
+            const e = res.entry;
+            const autoItem = {
+              word: e.w,
+              reading: e.r || hintReading || '',
+              meanings: e.m || [],
+              zh: e.zh || [],
+              fr: e.fr || [],
+              level: e.l || '自動追加辞書',
+              autoAdded: true
+            };
+            contentEl.innerHTML = renderChatDictResultHtml(autoItem, [], expressionData, !!res.autoAdded);
+            if (typeof UserProgress !== 'undefined' && UserProgress.isVocabSaved(autoItem.word)) {
+              const btn = document.getElementById(`dict-save-btn-${autoItem.word}`);
+              if (btn) { btn.style.background = '#059669'; btn.innerHTML = '✅ マイリスト保存中'; }
+            }
+          } else {
+            renderNotFound();
+          }
+        }).catch(() => renderNotFound());
+        return;
+      }
+
+      renderNotFound();
+      openModalNow();
       return;
     }
 
-    const topWord = matches[0]?.word || cleanWord;
-    const topReading = matches[0]?.reading || hintReading || '';
-    const topLevel = matches[0]?.level || '一般';
-    const topMeanings = matches[0]?.meanings ? matches[0].meanings.join(', ') : '日本語会話フレーズ・単語';
+    const topItem = matches[0];
+    contentEl.innerHTML = renderChatDictResultHtml(topItem, matches.slice(1, 5), expressionData, false);
+    openModalNow();
 
-    let html = `
-      <div style="background:#F0F9FF; border:1.5px solid #BAE6FD; border-radius:14px; padding:16px; margin-bottom:16px;">
-        <div style="display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:8px;">
-          <div>
-            <span style="font-size:0.75rem; font-weight:800; background:#0284C7; color:white; padding:2px 8px; border-radius:6px; margin-right:6px;">${topLevel}</span>
-            <span style="font-size:1.45rem; font-weight:800; color:#0F172A;">${escapeHtml(topWord)}</span>
-            ${topReading && topReading !== topWord ? `<span style="font-size:0.95rem; color:#0369A1; font-weight:700; margin-left:8px;">【${escapeHtml(topReading)}】</span>` : ''}
-          </div>
-          <div style="display:flex; gap:8px;">
-            <button onclick="window.playGoogleTTS && window.playGoogleTTS('${escapeJs(topWord)}')" style="background:#EFF6FF; border:1px solid #BFDBFE; color:#1D4ED8; padding:6px 12px; border-radius:8px; font-weight:700; font-size:0.8rem; cursor:pointer; display:inline-flex; align-items:center; gap:4px;">
-              🔊 発音
-            </button>
-            <button id="dict-save-btn-${escapeJs(topWord)}" onclick="toggleSaveWordFromDict('${escapeJs(topWord)}', '${escapeJs(topReading)}', '${escapeJs(topMeanings)}', '${topLevel}')" style="background:#10B981; border:none; color:white; padding:6px 14px; border-radius:8px; font-weight:700; font-size:0.8rem; cursor:pointer; display:inline-flex; align-items:center; gap:4px;">
-              🔖 マイリストに追加
-            </button>
-          </div>
-        </div>
-        <div style="margin-top:10px; font-size:0.9rem; color:#334155; line-height:1.5;">
-          <strong>意味・英語:</strong> ${escapeHtml(topMeanings)}
-        </div>
-        <div style="margin-top:12px; text-align:right;">
-          <a href="https://www.google.com/search?q=${encodeURIComponent(topWord + ' 意味')}" target="_blank" rel="noopener noreferrer" style="font-size:0.8rem; color:#2563EB; font-weight:700; text-decoration:none; display:inline-flex; align-items:center; gap:4px;">
-            <svg style="width:14px; height:14px;" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12.24 10.285V14.4h6.806c-.275 1.765-2.056 5.174-6.806 5.174-4.095 0-7.439-3.389-7.439-7.574s3.345-7.574 7.439-7.574c2.33 0 3.891.989 4.785 1.849l3.254-3.138C18.189 1.186 15.479 0 12.24 0c-6.635 0-12 5.365-12 12s5.365 12 12 12c6.926 0 11.52-4.869 11.52-11.726 0-.788-.085-1.39-.189-1.989H12.24z"/>
-            </svg>
-            <span>Googleでさらに詳しく検索 →</span>
-          </a>
-        </div>
-      </div>
-    `;
-
-    if (matches.length > 1) {
-      html += `
-        <div style="margin-bottom:14px;">
-          <div style="font-size:0.85rem; font-weight:800; color:#475569; margin-bottom:8px;">📚 関連するJLPT単語</div>
-          <div style="display:flex; flex-direction:column; gap:6px;">
-            ${matches.slice(1, 5).map(m => `
-              <div style="display:flex; align-items:center; justify-content:space-between; padding:8px 12px; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; gap:8px;">
-                <div style="display:flex; align-items:baseline; gap:6px; flex-wrap:wrap;">
-                  <strong style="font-size:0.95rem; color:#0F172A;">${escapeHtml(m.word)}</strong>
-                  ${m.reading ? `<span style="font-size:0.8rem; color:#64748B;">(${escapeHtml(m.reading)})</span>` : ''}
-                  <span style="font-size:0.68rem; background:#E0F2FE; color:#0369A1; font-weight:800; padding:1px 5px; border-radius:4px;">${m.level}</span>
-                  <span style="font-size:0.8rem; color:#475569;">${escapeHtml((m.meanings || []).slice(0, 2).join(', '))}</span>
-                </div>
-                <button onclick="saveExpressionToMylist('${escapeJs(m.word)}', '${escapeJs(m.reading || '')}', '${escapeJs((m.meanings || []).join(' / '))}', '${m.level}')" style="background:#F0FDF4; border:1px solid #86EFAC; color:#166534; font-size:0.75rem; font-weight:700; padding:3px 8px; border-radius:6px; cursor:pointer; white-space:nowrap;">
-                  🔖 保存
-                </button>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-      `;
-    }
-
-    if (expressionData && expressionData.levels) {
-      const lv = expressionData.levels;
-      html += `
-        <div style="margin-top:12px; border-top:1.5px solid #E2E8F0; padding-top:12px;">
-          <div style="font-size:0.85rem; font-weight:800; color:#475569; margin-bottom:8px;">🔄 相手に応じた言い換え（丁寧度別）</div>
-          <div style="display:flex; flex-direction:column; gap:6px;">
-            <div style="padding:8px 12px; background:#FEF3C7; border:1px solid #FDE68A; border-radius:8px; font-size:0.82rem;">
-              <span style="font-weight:800; color:#92400E;">① タメ口:</span> <span style="font-weight:700; color:#1E293B;">${escapeHtml(lv.casual.text)}</span> <span style="color:#78350F;">(${escapeHtml(lv.casual.scene)})</span>
-            </div>
-            <div style="padding:8px 12px; background:#EFF6FF; border:1px solid #BFDBFE; border-radius:8px; font-size:0.82rem;">
-              <span style="font-weight:800; color:#1E40AF;">② 丁寧語:</span> <span style="font-weight:700; color:#1E293B;">${escapeHtml(lv.polite.text)}</span> <span style="color:#1E3A8A;">(${escapeHtml(lv.polite.scene)})</span>
-            </div>
-            <div style="padding:8px 12px; background:#F5F3FF; border:1px solid #DDD6FE; border-radius:8px; font-size:0.82rem;">
-              <span style="font-weight:800; color:#5B21B6;">③ 最高敬語:</span> <span style="font-weight:700; color:#1E293B;">${escapeHtml(lv.honorific.text)}</span> <span style="color:#4C1D95;">(${escapeHtml(lv.honorific.scene)})</span>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    contentEl.innerHTML = html;
-    const modal = document.getElementById('chat-dict-modal');
-    if (modal) {
-      modal.classList.add('open');
-      modal.style.display = 'flex';
-      modal.style.opacity = '1';
-      modal.style.visibility = 'visible';
-    }
-
+    const topWord = topItem?.word || cleanWord;
     if (typeof UserProgress !== 'undefined' && UserProgress.isVocabSaved(topWord)) {
       const btn = document.getElementById(`dict-save-btn-${topWord}`);
       if (btn) {
@@ -7572,6 +7658,14 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     } catch (e) {}
   }
 
+  let currentLessonViewerStageNum = 1;
+  let currentLessonViewerLessonNum = 1;
+
+  function openCurrentLessonScriptWindow() {
+    const url = `teacher_dashboard.html?mode=script_popup&stage=${encodeURIComponent(currentLessonViewerStageNum)}&lesson=${encodeURIComponent(currentLessonViewerLessonNum)}`;
+    window.open(url, 'haku_teacher_script_popup', 'width=760,height=840,noopener,noreferrer');
+  }
+
   function openLessonViewer(fileUrl, title) {
     const modal = document.getElementById('modal-lesson-viewer');
     const iframe = document.getElementById('lesson-viewer-iframe');
@@ -7584,8 +7678,15 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     const mRev = String(fileUrl || '').match(/Stage(\d+)-総復習/i);
     if (mLesson) {
       badgeText = `STAGE ${mLesson[1]} - LESSON ${mLesson[2]}`;
+      currentLessonViewerStageNum = parseInt(mLesson[1], 10) || 1;
+      currentLessonViewerLessonNum = parseInt(mLesson[2], 10) || 1;
     } else if (mRev) {
       badgeText = `STAGE ${mRev[1]} - 総復習`;
+      currentLessonViewerStageNum = parseInt(mRev[1], 10) || 1;
+      currentLessonViewerLessonNum = 1;
+    } else if (/PreStage/i.test(String(fileUrl || ''))) {
+      currentLessonViewerStageNum = 0;
+      currentLessonViewerLessonNum = 0;
     }
     if (badgeEl) badgeEl.textContent = badgeText;
 
@@ -16710,6 +16811,24 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     cachedUnifiedMylist = window.UserProgress.getUnifiedMylist();
     updateUnifiedMylistTabCounts(true);
     filterUnifiedMylist();
+
+    // 過去に辞書未収録で「意味・解説が見つかりませんでした。」や読み欠けのまま保存された項目があれば
+    // オンライン辞書から自動補完＆アプリ辞書へ追加して再描画する
+    if (window.SmartDictionary && typeof window.SmartDictionary.lookupOrFetchAndAdd === 'function') {
+      const brokenItems = cachedUnifiedMylist.filter(it =>
+        window.SmartDictionary.isBrokenMeaning(it.meaning, it.word) ||
+        window.SmartDictionary.isBrokenReading(it.reading, it.word)
+      ).slice(0, 6);
+      if (brokenItems.length > 0) {
+        Promise.all(brokenItems.map(it => window.SmartDictionary.lookupOrFetchAndAdd(it.word, ''))).then(results => {
+          if (results.some(r => r && r.entry)) {
+            cachedUnifiedMylist = window.UserProgress.getUnifiedMylist();
+            updateUnifiedMylistTabCounts(true);
+            filterUnifiedMylist();
+          }
+        }).catch(() => {});
+      }
+    }
   }
 
   function updateUnifiedMylistTabCounts(skipRefresh) {

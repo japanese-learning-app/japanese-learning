@@ -1405,7 +1405,14 @@
         try { localStorage.setItem(`haku_custom_cards_${studentId}`, JSON.stringify(dedupeCustomCardsArray(customCards))); } catch (e) {}
       }
 
-      return Array.from(unifiedMap.values());
+      const finalList = Array.from(unifiedMap.values());
+      // 3. 過去に「意味・解説が見つかりませんでした。」や読み欠け(例: 吐息 (吐息) 吐息)で保存された項目を内蔵辞書・自動追加辞書から自動修復
+      if (typeof window !== 'undefined' && window.SmartDictionary && typeof window.SmartDictionary.repairMylistItem === 'function') {
+        for (let i = 0; i < finalList.length; i++) {
+          finalList[i] = window.SmartDictionary.repairMylistItem(finalList[i]);
+        }
+      }
+      return finalList;
     }
 
     // テキスト内選択保存（例: Stage1-Lesson1 の「デザイナー」選択保存）時にページ内単語プールやDBから読み・意味・例文を自動補完
@@ -1415,17 +1422,22 @@
       if (!wKey) return vocabItem;
 
       const enriched = { ...vocabItem, word: wKey };
-      const isGenericMeaning = !enriched.meaning || /^テキストから保存/.test(String(enriched.meaning));
+      const rawMeaningStr = String(enriched.meaning || '').trim();
+      const isGenericMeaning = !rawMeaningStr
+        || rawMeaningStr === wKey
+        || rawMeaningStr.includes('意味・解説が見つかりませんでした')
+        || /^テキストから保存|^語彙メモ$|^会話特訓から保存$|^ビジネス敬語から保存$|^Saved Word$/.test(rawMeaningStr);
+      const isGenericReading = !enriched.reading || (enriched.reading === wKey && /[\u4e00-\u9fff々]/.test(wKey));
 
       // 1. 現在開いているテキストDOM内の .word-pool-card から検索
-      if (typeof document !== 'undefined' && (!enriched.reading || isGenericMeaning || !enriched.exampleJa)) {
+      if (typeof document !== 'undefined' && (isGenericReading || isGenericMeaning || !enriched.exampleJa)) {
         try {
           const cards = document.querySelectorAll('.word-pool-card');
           for (let i = 0; i < cards.length; i++) {
             const el = cards[i];
             const dw = normalizeWordKey(el.dataset.word || '');
             if (dw && dw === wKey) {
-              if (!enriched.reading && el.dataset.reading) enriched.reading = el.dataset.reading;
+              if (isGenericReading && el.dataset.reading) enriched.reading = el.dataset.reading;
               if (isGenericMeaning) {
                 const enMean = el.dataset.meaning || (el.querySelector('.pool-word-trans')?.textContent || '').trim();
                 const natEl = el.querySelector('.i18n-native');
@@ -1442,15 +1454,15 @@
       }
 
       // 2. マスター語彙プールから補完
-      if (!enriched.reading || isGenericMeaning || !enriched.exampleJa) {
+      if (isGenericReading || isGenericMeaning || !enriched.exampleJa) {
         const { poolByWord } = this.buildMasterVocabMaps(studentId);
         const found = poolByWord.get(wKey);
         if (found) {
           const studentLang = (window.AppAuth && window.AppAuth.getCurrentStudent && window.AppAuth.getCurrentStudent()?.lang) || 'en';
-          if (!enriched.reading) enriched.reading = found.reading || found.r || '';
+          if (isGenericReading && (found.reading || found.r)) enriched.reading = found.reading || found.r;
           if (isGenericMeaning) {
             const m = this.formatCardMeaning(found, studentLang);
-            if (m) enriched.meaning = m;
+            if (m && m !== wKey && !m.includes('意味・解説が見つかりませんでした')) enriched.meaning = m;
           }
           if (!enriched.exampleJa) {
             const ex = this.formatCardExamples(found, studentLang);
@@ -1458,6 +1470,25 @@
             if (!enriched.exampleNative && ex.exNat) enriched.exampleNative = ex.exNat;
           }
           if (!enriched.id && found.id) enriched.id = found.id;
+        }
+      }
+
+      // 3. SmartDictionary（87,000+語内蔵辞書＋活用形復元＋送り仮名補完＋自動追加辞書）から補完
+      if (typeof window !== 'undefined' && window.SmartDictionary && typeof window.SmartDictionary.lookupLocal === 'function') {
+        const stillNeedsMeaning = window.SmartDictionary.isBrokenMeaning(enriched.meaning, wKey);
+        const stillNeedsReading = window.SmartDictionary.isBrokenReading(enriched.reading, wKey);
+        if (stillNeedsMeaning || stillNeedsReading) {
+          const hit = window.SmartDictionary.lookupLocal(wKey, !stillNeedsReading ? enriched.reading : '');
+          if (hit) {
+            if (stillNeedsReading && hit.r) enriched.reading = hit.r;
+            if (stillNeedsMeaning) {
+              const fm = window.SmartDictionary.formatEntryMeaningForStudent(hit);
+              if (fm) enriched.meaning = fm;
+            }
+            if ((!enriched.level || enriched.level === '重要語' || enriched.level === 'マイリスト') && hit.l) {
+              enriched.level = hit.l;
+            }
+          }
         }
       }
 

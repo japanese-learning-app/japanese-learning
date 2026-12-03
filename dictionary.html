@@ -599,9 +599,9 @@
     </div>
     <div>
       <div class="header-title">日本語多言語辞書 Multilingual Dictionary</div>
-      <div class="header-sub">68,000 Japanese Headwords · English · Chinese · French</div>
+      <div class="header-sub" id="header-sub-count">87,000+ Japanese Headwords · English · Chinese · French · Auto-Growing</div>
     </div>
-    <div class="header-count" id="total-count">68,000 語収録</div>
+    <div class="header-count" id="total-count">87,000+ 語収録</div>
   </div>
 </header>
 
@@ -633,8 +633,8 @@
       <button class="pill-btn n1" id="pill-N1" onclick="setLevel('N1')">N1</button>
     </div>
     <div class="search-hint">
-      <span>Tip: ひらがな、カタカナ、漢字、英語、中国語、フランス語、ローマ字に完全対応。</span>
-      <span>日本語見出し語数: 68,000語</span>
+      <span>Tip: ひらがな、カタカナ、漢字、英語、中国語、フランス語、ローマ字に完全対応。未登録の日本語はオンライン辞書から自動取得してこのアプリに追加されます。</span>
+      <span id="hint-total-count">日本語見出し語数: 87,000+語</span>
     </div>
   </div>
 </div>
@@ -646,14 +646,14 @@
     <div class="welcome-box">
       <div class="welcome-title">日本語多言語辞書</div>
       <div class="welcome-sub">
-        日本語の見出し語だけで68,000語を網羅した高機能多言語辞書です。<br>
-        日本語はもちろん、英語・中国語（簡体字/繁体字）・フランス語・ローマ字のどの言語からでも瞬時に検索できます。
+        アプリ内の全単語を網羅した87,000語以上の多言語辞書です。<br>
+        まだ登録されていない日本語を調べた場合も、自動で意味・読みを取得してこのアプリの辞書に追加します！
       </div>
       <div class="source-pills">
-        <span class="source-pill">日本語見出し語 68,000語</span>
+        <span class="source-pill" id="welcome-total-pill">日本語見出し語 87,000+語</span>
         <span class="source-pill zh">中国語訳 46,400+語</span>
-        <span class="source-pill fr">フランス語訳 25,200+語</span>
-        <span class="source-pill">JLPT N5–N1 8,900+語</span>
+        <span class="source-pill fr">フランス語訳 27,000+語</span>
+        <span class="source-pill">JLPT N5–N1 ＆ 全アプリ出現語網羅</span>
       </div>
       <div class="try-title">おすすめの検索例：</div>
       <div class="try-pills">
@@ -738,7 +738,8 @@
 <!-- Load dictionary data -->
 <script src="auth.js?v=20261021_0110"></script>
 <script src="user_progress.js?v=20261021_0110"></script>
-<script src="database/dictionary_data.js"></script>
+<script src="database/dictionary_data.js?v=20261204_0200"></script>
+<script src="js/smart_dictionary.js?v=20261204_0200"></script>
 <script>
   // Romaji to Hiragana converter map
   const ROMAJI_MAP = {
@@ -814,12 +815,25 @@
   const PAGE_SIZE = 40;
   let currentModalEntry = null;
 
+  function refreshDictTotalCounts() {
+    if (!window.DICT_DATA) return;
+    const total = DICT_DATA.length.toLocaleString();
+    const el1 = document.getElementById('total-count');
+    const el2 = document.getElementById('hint-total-count');
+    const el3 = document.getElementById('welcome-total-pill');
+    const el4 = document.getElementById('header-sub-count');
+    if (el1) el1.textContent = `${total} 語収録`;
+    if (el2) el2.textContent = `日本語見出し語数: ${total}語`;
+    if (el3) el3.textContent = `日本語見出し語 ${total}語`;
+    if (el4) el4.textContent = `${total} Japanese Headwords · English · Chinese · French · Auto-Growing`;
+  }
+
   window.addEventListener('load', () => {
     document.getElementById('loading-overlay').classList.add('hidden');
-    if (window.DICT_DATA) {
-      document.getElementById('total-count').textContent =
-        `${DICT_DATA.length.toLocaleString()} 語収録`;
+    if (window.SmartDictionary && typeof window.SmartDictionary.ensureIndex === 'function') {
+      window.SmartDictionary.ensureIndex();
     }
+    refreshDictTotalCounts();
 
     // Check URL param or sessionStorage
     const params = new URLSearchParams(window.location.search);
@@ -916,14 +930,56 @@
     document.getElementById('empty-state').style.display = 'none';
     document.getElementById('load-more-btn').style.display = 'none';
 
+    if (matchedEntries.length === 0 && window.SmartDictionary) {
+      const smartHit = window.SmartDictionary.lookupLocal(rawQ);
+      if (smartHit) {
+        matchedEntries = [smartHit];
+      }
+    }
+
     if (matchedEntries.length === 0) {
       document.getElementById('results-header-row').style.display = 'none';
       const emptyBtn = document.getElementById('empty-google-btn');
       const emptyText = document.getElementById('empty-google-text');
+      const emptyTitle = document.querySelector('#empty-state .empty-title');
+      const emptySub = document.querySelector('#empty-state .empty-sub');
       if (emptyBtn && emptyText) {
         emptyBtn.href = `https://www.google.com/search?q=${encodeURIComponent(currentQuery + ' 意味')}`;
         emptyText.textContent = `Googleで「${currentQuery}」を検索`;
       }
+
+      // 自己進化型辞書：未登録の日本語をオンライン辞書から自動取得してアプリ辞書へ自動追加！
+      if (window.SmartDictionary && window.SmartDictionary.isSafeJapaneseTerm(rawQ)) {
+        const searchToken = ++window._smartDictFetchToken || (window._smartDictFetchToken = 1);
+        if (emptyTitle) emptyTitle.textContent = `🔍 「${rawQ}」をオンライン辞書で検索中…`;
+        if (emptySub) emptySub.textContent = '見つかった場合は、自動的にこのアプリの辞書へ追加します。';
+        document.getElementById('empty-state').style.display = 'block';
+        window.SmartDictionary.lookupOrFetchAndAdd(rawQ).then(res => {
+          if (window._smartDictFetchToken !== searchToken) return;
+          if (res && res.entry) {
+            refreshDictTotalCounts();
+            matchedEntries = [res.entry];
+            displayedCount = 0;
+            document.getElementById('empty-state').style.display = 'none';
+            document.getElementById('results-header-row').style.display = 'block';
+            document.getElementById('matched-count').textContent = '1';
+            document.getElementById('query-label').textContent = ` for "${rawQ}" — ✨ アプリの辞書に自動追加しました！`;
+            document.getElementById('dict-grid').innerHTML = '';
+            loadMore();
+          } else {
+            if (emptyTitle) emptyTitle.textContent = '見つかりませんでした (No results found)';
+            if (emptySub) emptySub.textContent = 'スペルを確認するか、別の言語（日本語・英語・中国語・かな）で検索してください。';
+          }
+        }).catch(() => {
+          if (window._smartDictFetchToken !== searchToken) return;
+          if (emptyTitle) emptyTitle.textContent = '見つかりませんでした (No results found)';
+          if (emptySub) emptySub.textContent = 'スペルを確認するか、別の言語（日本語・英語・中国語・かな）で検索してください。';
+        });
+        return;
+      }
+
+      if (emptyTitle) emptyTitle.textContent = '見つかりませんでした (No results found)';
+      if (emptySub) emptySub.textContent = 'スペルを確認するか、別の言語（日本語・英語・中国語・かな）で検索してください。';
       document.getElementById('empty-state').style.display = 'block';
       return;
     }
@@ -972,6 +1028,7 @@
       ? `<span class="dict-level-badge level-${entry.l}">${entry.l}</span>` : '';
 
     let tagsHtml = '';
+    if (entry.autoAdded) tagsHtml += `<span class="dict-lang-badge" style="background:#ECFDF5;color:#047857;border:1px solid #6EE7B7;">✨ 自動追加</span>`;
     if (entry.p) tagsHtml += `<span class="dict-pos">${escHtml(entry.p)}</span>`;
     if (entry.zh && entry.zh.length > 0) tagsHtml += `<span class="dict-lang-badge badge-zh">中</span>`;
     if (entry.fr && entry.fr.length > 0) tagsHtml += `<span class="dict-lang-badge badge-fr">FR</span>`;

@@ -13,6 +13,7 @@
   <script src="auth.js?v=20261021_0110"></script>
   <script src="user_progress.js?v=20261021_0110"></script>
   <script src="database/dictionary_data.js" defer></script>
+  <script src="js/smart_dictionary.js?v=20261204_0200"></script>
   <script src="js/google_tts_engine.js"></script>
   <script src="database/jlpt_n3_listening_data.js"></script>
   <style>
@@ -1008,14 +1009,14 @@
       openDictModal(selectedListeningText);
     }
 
-    function openDictModal(term) {
+    function openDictModal(term, _skipAutoFetch, _justAutoAdded) {
       const modal = document.getElementById('dict-modal');
       const content = document.getElementById('dict-modal-content');
       if (!modal || !content) return;
 
       const dictData = window.DICT_DATA || window.DICTIONARY_DATA || [];
-      let entry = null;
-      if (dictData.length > 0) {
+      let entry = (window.SmartDictionary && typeof window.SmartDictionary.lookupLocal === "function") ? window.SmartDictionary.lookupLocal(term) : null;
+      if (!entry && dictData.length > 0) {
         entry = dictData.find(d => (d.w || d.word) === term || (d.r || d.reading) === term);
         if (!entry && term.length >= 2) {
           entry = dictData.find(d => (d.w || d.word).startsWith(term));
@@ -1029,6 +1030,7 @@
         const level = entry.l || entry.level || '';
 
         content.innerHTML = `
+          ${_justAutoAdded ? `<div class="mb-3 p-2 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold">✨ アプリ内蔵辞書に自動追加しました！</div>` : ""}
           <div class="mb-4">
             <div class="flex items-center gap-2">
               <span class="text-2xl font-black text-[#1F2D3D]">${word}</span>
@@ -1051,6 +1053,18 @@
           </a>
         `;
       } else {
+        if (!_skipAutoFetch && window.SmartDictionary && window.SmartDictionary.isSafeJapaneseTerm(term)) {
+          content.innerHTML = `<div class="py-6 text-center"><div class="text-xl font-bold text-slate-800 mb-2">${term}</div><p class="text-xs text-slate-500">🔍 オンライン辞書から意味を取得し、アプリ内蔵辞書へ自動追加しています…</p></div>`;
+          modal.classList.add('show');
+          window.SmartDictionary.lookupOrFetchAndAdd(term).then(res => {
+            if (res && res.entry) {
+              openDictModal(res.entry.w || term, true, !!res.autoAdded);
+            } else {
+              openDictModal(term, true, false);
+            }
+          }).catch(() => openDictModal(term, true, false));
+          return;
+        }
         content.innerHTML = `
           <div class="mb-3">
             <div class="text-xl font-bold text-slate-800">${term}</div>

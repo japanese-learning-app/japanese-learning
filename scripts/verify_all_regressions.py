@@ -1565,6 +1565,57 @@ window.addEventListener('load', function() {
         ok("G14: 第2次敵対的ふりがな監査（全フラッシュカード数字分割0件・入店/十分/方などの文脈多音字誤読0件） (FIX-030) OK")
 
     # -----------------------------------------------------------------
+    # [G15] アプリ全出現語の内蔵辞書網羅(87,000+語) ＆ 自己進化型自動追加辞書エンジン ＆ マイリスト自動修復 (FIX-031)
+    # -----------------------------------------------------------------
+    g15_issues = []
+    _dict_path15 = os.path.join(REPO_ROOT, 'database/dictionary_data.js')
+    with open(_dict_path15, 'r', encoding='utf-8') as _f15:
+        _dtxt15 = _f15.read()
+    _dm15 = re.search(r'=\s*(\[.*\]);?\s*$', _dtxt15, re.S)
+    if not _dm15:
+        g15_issues.append("database/dictionary_data.js の JSON 配列パースに失敗")
+    else:
+        _dlist15 = json.loads(_dm15.group(1))
+        if len(_dlist15) < 87000:
+            g15_issues.append(f"database/dictionary_data.js の収録語数が不足 ({len(_dlist15)} < 87000)")
+        _dmap15 = {d.get('w'): d for d in _dlist15 if isinstance(d, dict) and d.get('w')}
+        _req_words15 = ['吐息', '醍醐味', '徹底', '面持ち', '面持', '言語知識', '読解', '聴解', '最上級', '誤用', '話者', '直訳', '文型', '言い換え', '類義語', 'にほかならない', 'を契機に', 'どころではない']
+        for _rw15 in _req_words15:
+            _ent15 = _dmap15.get(_rw15)
+            if not _ent15 or not _ent15.get('m'):
+                g15_issues.append(f"必須アプリ出現語 '{_rw15}' が内蔵辞書に未収録または意味が空です")
+    _sd_path15 = os.path.join(REPO_ROOT, 'js/smart_dictionary.js')
+    _sd_pub15 = os.path.join(REPO_ROOT, 'public/js/smart_dictionary.js')
+    if not os.path.exists(_sd_path15) or not os.path.exists(_sd_pub15):
+        g15_issues.append("js/smart_dictionary.js または public/js/smart_dictionary.js が存在しません")
+    else:
+        with open(_sd_path15, 'r', encoding='utf-8') as _fsd15:
+            _sd_txt15 = _fsd15.read()
+        for _tok15 in ['lookupLocal', 'lookupOrFetchAndAdd', 'addEntry', 'repairMylistItem', 'isSafeJapaneseTerm', 'jotoba.de/api/search/words']:
+            if _tok15 not in _sd_txt15:
+                g15_issues.append(f"js/smart_dictionary.js に必須機能 '{_tok15}' が欠落")
+    _req_dict_pages15 = (
+        ['app.html', 'mypage.html', 'index.html', 'dictionary.html'] +
+        [f'jlpt_{lv}_{kind}.html' for lv in ('n1', 'n2', 'n3', 'n4', 'n5') for kind in ('vocab_quiz', 'grammar_quiz', 'reading', 'listening')]
+    )
+    for _pg15 in _req_dict_pages15:
+        with open(os.path.join(REPO_ROOT, _pg15), 'r', encoding='utf-8') as _fpg15:
+            _pgt15 = _fpg15.read()
+        if 'database/dictionary_data.js' not in _pgt15 or 'js/smart_dictionary.js' not in _pgt15:
+            g15_issues.append(f"{_pg15} に dictionary_data.js または smart_dictionary.js の読込が欠落")
+    with open(os.path.join(REPO_ROOT, 'user_progress.js'), 'r', encoding='utf-8') as _fup15:
+        if 'repairMylistItem' not in _fup15.read():
+            g15_issues.append("user_progress.js にマイリスト破損項目自動修復 (repairMylistItem) が欠落")
+    with open(os.path.join(REPO_ROOT, 'teacher_dashboard.html'), 'r', encoding='utf-8') as _ftd15:
+        _tdt15 = _ftd15.read()
+        if 'auto-dict-list' not in _tdt15 or 'addManualDictEntryFromDash' not in _tdt15:
+            g15_issues.append("teacher_dashboard.html に自動追加辞書管理パネルが欠落")
+    if g15_issues:
+        fail("G15: アプリ全出現語辞書網羅(87,000+語) ＆ 自己進化型自動追加辞書 ＆ マイリスト自動修復検査 (FIX-031)", "; ".join(g15_issues[:5]))
+    else:
+        ok(f"G15: アプリ全出現語の内蔵辞書完全網羅({len(_dlist15):,}語・吐息/醍醐味/徹底/面持等全収録)・全24ページ自己進化型辞書接続・マイリスト自動修復・先生辞書管理パネル (FIX-031) OK")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

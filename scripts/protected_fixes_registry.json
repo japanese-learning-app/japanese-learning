@@ -1,7 +1,7 @@
 {
-  "version": "2026-12-03",
-  "min_protected_fixes": 30,
-  "min_regression_checks": 43,
+  "version": "2026-12-04",
+  "min_protected_fixes": 31,
+  "min_regression_checks": 44,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -184,6 +184,12 @@
       "category": "全フラッシュカード第2次敵対的ふりがな監査（送り仮名重複・漢語接尾辞音訓ズレ・文脈多音字『方/十分/入店』・数字分割の恒久ブロック）",
       "requirement": "第1次精査後の全17データセットを対象に送り仮名重複・2〜5文字複合語・漢語接尾辞・文脈多音字を別手法で再監査し、残存していた『入(にゅう)店(みせ)』『入(い)れない』『歩いて十分(じゅうぶん)ほど』『ご協力いただいた方(ほう)に』を修正。全フラッシュカードで数字分割ルビおよび同種誤読の再発を0件に維持すること",
       "automated_check": "verify_all_regressions.py:G14"
+    },
+    {
+      "id": "FIX-031",
+      "category": "アプリ全出現語の内蔵辞書完全網羅(87,246語) ＆ 生徒検索による自己進化型自動追加辞書(SmartDictionary) ＆ マイリスト破損項目自動修復",
+      "requirement": "①アプリ全データ・全HTML教材に出現する未収録語(15,088語：吐息/醍醐味/面持/読解/聴解/言語知識/最上級/誤用/類義語/JLPT文法等)をJMdict完全版およびアプリ内DBから統合し、database/dictionary_data.jsを87,246語へ大幅拡充すること。②app.html・mypage.html・index.html・dictionary.html・JLPT N1〜N5全20演習ページにdatabase/dictionary_data.jsと共通エンジンjs/smart_dictionary.jsを接続し、活用形復元・<ruby>送り仮名欠け補完(面持→面持ち等)・未知語のオンライン辞書(Jotoba/Wiktionary)自動取得＆アプリ内蔵辞書への永久追加(localStorage＋Firestoreクラウド同期)を維持すること。③user_progress.jsとapp.htmlで『意味・解説が見つかりませんでした。』や読み欠けのまま保存されたマイリスト項目を自動修復し、teacher_dashboard.htmlで自動追加語の一覧確認・手動追加・JSONコピーが行えること",
+      "automated_check": "verify_all_regressions.py:G15"
     }
   ]
 }
