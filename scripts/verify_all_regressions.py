@@ -1636,6 +1636,25 @@ window.addEventListener('load', function() {
         ok("G16: フラッシュカード＆JLPT画面UI刷新（重複3択ピル廃止・ヘッダー🏠ホームボタン・総合ポータル廃止・JLPTスリム化＆カードCTA一本化・カード表裏★配置） (FIX-032) OK")
 
     # -----------------------------------------------------------------
+    # [G17] スマホ(375px)・タブレット(768px/1024px) レスポンシブUI最適化（折り返し防止・サイドバー分離・1行タブ） (FIX-033)
+    # -----------------------------------------------------------------
+    g17_issues = []
+    if '#vocabSidebar {\n        display: none !important;' not in index_html or 'id="vocabSidebar" class="hidden md:block' not in index_html:
+        g17_issues.append("index.html でスマホ幅時の #vocabSidebar 非表示ガードが欠落しています")
+    if 'md:w-[292px]' not in index_html:
+        g17_issues.append("index.html でタブレット縦(768px)向けのサイドバー幅最適化(md:w-[292px])が欠落しています")
+    for _tok17 in ('id="navMylist"', 'id="btnMarkReview"', 'id="btnStudyMylist"'):
+        m17 = re.search(rf'<button[^>]*{_tok17}[^>]*>', index_html)
+        if not m17 or 'whitespace-nowrap' not in m17.group(0):
+            g17_issues.append(f"index.html の {_tok17} に折り返し防止(whitespace-nowrap)が欠落しています")
+    if 'whitespace-nowrap' not in app_js[app_js.find('function switchView'):app_js.find('function switchView')+1200]:
+        g17_issues.append("js/app.js の switchView() タブクラスに whitespace-nowrap が欠落しています")
+    if g17_issues:
+        fail("G17: スマホ(375px)・タブレット(768px/1024px) レスポンシブUI最適化 (FIX-033)", "; ".join(g17_issues[:5]))
+    else:
+        ok("G17: スマホ(375px)・タブレット(768px/1024px) レスポンシブUI最適化（1行4タブ・スマホサイドバー非表示・タブレット4ボタン1行＆フォルダ幅調整・マイリスト1行揃い） (FIX-033) OK")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

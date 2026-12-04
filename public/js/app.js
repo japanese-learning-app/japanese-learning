@@ -6171,7 +6171,7 @@
     const btnPrevLabel = document.getElementById('btnPrevLabel');
     if (btnPrevLabel) btnPrevLabel.textContent = isJa ? '前へ' : 'Prev';
     const btnMarkReviewLabel = document.getElementById('btnMarkReviewLabel');
-    if (btnMarkReviewLabel) btnMarkReviewLabel.textContent = isJa ? 'もう一度！' : 'Again / Review';
+    if (btnMarkReviewLabel) btnMarkReviewLabel.textContent = isJa ? 'もう一度' : 'Again';
     const btnMarkKnownLabel = document.getElementById('btnMarkKnownLabel');
     if (btnMarkKnownLabel) btnMarkKnownLabel.textContent = isJa ? '覚えた！' : 'Learned!';
     const btnNextLabel = document.getElementById('btnNextLabel');
@@ -6258,10 +6258,10 @@
         labelText = '연습 카드';
         titleText = '연습 카드로 학습하기';
       } else if (lang === 'fr') {
-        labelText = 'Cartes de pratique';
+        labelText = 'Cartes';
         titleText = 'Pratiquer avec les cartes mémoire';
       } else {
-        labelText = 'Practice Cards';
+        labelText = 'Study Cards';
         titleText = 'Practice with flashcards';
       }
       btnStudyMylistLabel.textContent = labelText;
@@ -6414,7 +6414,7 @@
   // --- Data Loading & Persistence ---
   function initData() {
     // Master data version check to ensure newly added cards & furigana updates are immediately visible
-    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261205_0248';
+    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261205_0317';
     const savedVersion = localStorage.getItem('haku_vocab_version');
 
     // 🛡️ Active Auto-Heal: Purge/clean any cards in localStorage where meaning was polluted with "vs" distinction
@@ -9949,19 +9949,19 @@
 
     // Header row: [Folder icon] [初級 1-10 (262語)] ... [Play] [Check/Test] [Chevron]
     const headerDiv = document.createElement('div');
-    headerDiv.className = 'px-3.5 py-3 hover:bg-slate-50 cursor-pointer flex items-center justify-between select-none transition';
+    headerDiv.className = 'px-2.5 lg:px-3.5 py-2.5 lg:py-3 hover:bg-slate-50 cursor-pointer flex items-center justify-between gap-1 select-none transition';
     headerDiv.innerHTML = `
-      <div class="flex items-center space-x-2.5 truncate pr-2">
-        <i data-lucide="${isExpanded ? 'folder-open' : 'folder'}" class="w-5 h-5 text-deepNavy shrink-0"></i>
-        <span class="text-sm font-bold text-darkNavyText truncate">${bilingualFolderTitle}</span>
-        <span class="text-xs text-slate-400 font-medium shrink-0">(${folderCards.length}語)</span>
+      <div class="flex items-center space-x-1.5 lg:space-x-2 min-w-0 flex-1">
+        <i data-lucide="${isExpanded ? 'folder-open' : 'folder'}" class="w-4 h-4 lg:w-5 lg:h-5 text-deepNavy shrink-0"></i>
+        <span class="text-xs lg:text-sm font-bold text-darkNavyText truncate">${bilingualFolderTitle}</span>
+        <span class="text-[11px] lg:text-xs text-slate-400 font-medium shrink-0">(${folderCards.length}語)</span>
       </div>
-      <div class="flex items-center space-x-2 shrink-0">
+      <div class="flex items-center space-x-0.5 lg:space-x-1.5 shrink-0">
         <button class="btn-overview-play p-1 text-deepNavy hover:bg-slate-100 rounded-lg transition" title="このフォルダの全単語を学習">
-          <i data-lucide="play" class="w-4 h-4 fill-deepNavy text-deepNavy"></i>
+          <i data-lucide="play" class="w-3.5 h-3.5 lg:w-4 lg:h-4 fill-deepNavy text-deepNavy"></i>
         </button>
         <button class="btn-overview-test p-1 text-emerald-600 hover:bg-slate-100 rounded-lg transition" title="このフォルダのテストを開始">
-          <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
+          <i data-lucide="check-circle-2" class="w-3.5 h-3.5 lg:w-4 lg:h-4 text-emerald-600"></i>
         </button>
         <button class="btn-overview-toggle p-0.5 text-slate-400 hover:text-deepNavy transition" title="${isExpanded ? '閉じる' : '開く'}">
           <i data-lucide="${isExpanded ? 'chevron-up' : 'chevron-down'}" class="w-4 h-4"></i>
@@ -13396,8 +13396,8 @@
     const navMylist = document.getElementById('navMylist');
     const navJlpt = document.getElementById('navJlpt');
 
-    const inactiveClass = 'flex-1 max-w-[150px] py-1.5 px-2.5 rounded-full border border-softBorder hover:border-deepNavy bg-white text-slate-700 flex items-center justify-center space-x-1.5 transition shrink-0';
-    const activeClass = 'flex-1 max-w-[150px] py-1.5 px-2.5 rounded-full text-white bg-deepNavy flex items-center justify-center space-x-1.5 transition shadow-xs shrink-0';
+    const inactiveClass = 'flex-1 max-w-[160px] py-1.5 px-1.5 sm:px-2.5 rounded-full border border-softBorder hover:border-deepNavy bg-white text-slate-700 flex items-center justify-center gap-1 transition shrink-0 whitespace-nowrap';
+    const activeClass = 'flex-1 max-w-[160px] py-1.5 px-1.5 sm:px-2.5 rounded-full text-white bg-deepNavy flex items-center justify-center gap-1 transition shadow-xs shrink-0 whitespace-nowrap';
 
     if (navStudy) navStudy.className = (viewName === 'flashcards') ? activeClass : inactiveClass;
     if (navQuiz) navQuiz.className = (viewName === 'quiz' || viewName === 'test') ? activeClass : inactiveClass;

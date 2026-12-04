@@ -1,7 +1,7 @@
 {
   "version": "2026-12-05",
-  "min_protected_fixes": 32,
-  "min_regression_checks": 45,
+  "min_protected_fixes": 33,
+  "min_regression_checks": 46,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -196,6 +196,12 @@
       "category": "フラッシュカード・JLPT画面のUI大刷新（重複3択ピル廃止・ホームボタン設置・JLPTカードCTA一本化・カード内★集約・表記統一）",
       "requirement": "①index.htmlから上部タブと重複する『Shared Deck | My Deck | JLPT』3択ピル(filterAllDeck/filterMyDeck/filterJlptDeck)を完全削除し、生徒専用単語帳はフォルダ一覧最上部(createStudentCustomDeckBanner)へ直感統合すること。②ナビタブの『総合ポータル』ボタンを廃止し、ヘッダー左上(btnHeaderHome)とドロワー最上部(drawerLinkPortalHome)にapp.htmlへ戻る『ホーム』ボタンを固定配置し、タブ表記も『カード/テスト/マイリスト/JLPT』(英語時はCards/Quiz/My List/JLPT)へ統一すること。③カード上部の冗長ツールバー(studyToolbar)を廃止して進捗＋プログレスバー＋日⇄英切替の1行バーへ集約し、★マイリスト保存ボタンをカード表面(btnStarCurrent)と裏面(btnStarBack)の右上に同期配置すること。④JLPTタブの巨大ピンクバナー・重複紺色バー(btnJlptBackHome/btnJlptPracticeCards)・重複紹介バナー(jlptBannerBox)を撤去し、N5〜N1タブ＋検索・単一フラッシュカードCTA(jlptMasterFlashcardBanner)＋五十音フィルターのスリム3段構成を維持すること",
       "automated_check": "verify_all_regressions.py:G16"
+    },
+    {
+      "id": "FIX-033",
+      "category": "スマホ(375px)・タブレット(768px/1024px) レスポンシブUI最適化（折り返し防止・サイドバー分離・1行タブ・アイコン視認性）",
+      "requirement": "①スマホ幅(767px以下)でPC用#vocabSidebarを完全非表示にし、folderButtonsContainerMobileの余分な下余白を削除して単元学習時にカードが1画面中央に収まること。②ナビタブ4ボタンにwhitespace-nowrapとコンパクト余白を適用しスマホ375pxでも全タブ1行(高さ約43px)＆アクティブ時アイコン白視認性を確保し、タブレット・PC向けにフル幅白帯バーへ統一すること。③タブレット縦(768px)でサイドバー幅(md:w-[292px])とフォルダ行余白・下部4ボタン(whitespace-nowrap＆簡潔ラベル)を最適化し、フォルダ名可読性と4ボタン1行揃いを両立すること。④マイリスト操作3ボタン(Folders/Study Cards/Test)とJLPTフラッシュカードCTAのスマホ幅レイアウト崩れを防止すること",
+      "automated_check": "verify_all_regressions.py:G17"
     }
   ]
 }

@@ -245,6 +245,9 @@
         z-index: 9999 !important;
       }
       /* スマホ版: 覚えた！・もう一度！ボタンを非表示にし、戻る・次のボタンを特大化 */
+      #vocabSidebar {
+        display: none !important;
+      }
       #btnMarkReview,
       #btnMarkKnown {
         display: none !important;
@@ -409,11 +412,11 @@
       <button id="btnOpenMenuDrawer" class="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition active:scale-95" title="Menu">
         <i data-lucide="menu" class="w-5 h-5"></i>
       </button>
-      <a href="app.html" id="btnHeaderHome" class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold flex items-center space-x-1 transition active:scale-95" style="text-decoration:none;" title="ホームに戻る (Back to Home)">
+      <a href="app.html" id="btnHeaderHome" class="px-2 sm:px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold flex items-center space-x-1 transition active:scale-95" style="text-decoration:none;" title="ホームに戻る (Back to Home)">
         <i data-lucide="home" class="w-4 h-4 shrink-0"></i>
         <span id="btnHeaderHomeLabel" class="hidden sm:inline">ホーム</span>
       </a>
-      <span id="headerStudentBadge" class="hidden md:inline-block text-[10px] text-blue-100 font-medium bg-white/10 px-2 py-0.5 rounded-full">Guest</span>
+      <span id="headerStudentBadge" class="hidden lg:inline-block text-[10px] text-blue-100 font-medium bg-white/10 px-2 py-0.5 rounded-full">Guest</span>
     </div>
 
     <!-- Center Section: Integrated Search Bar -->
@@ -474,25 +477,27 @@
     </div>
   </header>
 
-  <!-- Navigation Tabs (Cards, Quiz, My List, JLPT) -->
-  <nav class="bg-white/85 backdrop-blur-sm border-b border-softBorder px-2 sm:px-3 py-1.5 flex justify-center text-xs font-bold text-slate-600 gap-1.5 sm:gap-2 max-w-4xl mx-auto w-full overflow-x-auto no-scrollbar">
-    <button id="navStudy" class="flex-1 max-w-[160px] py-1.5 px-2.5 rounded-full text-white bg-deepNavy flex items-center justify-center space-x-1 transition shadow-xs shrink-0">
-      <i data-lucide="layers" class="w-3.5 h-3.5"></i>
-      <span id="navStudyLabel">カード</span>
-    </button>
-    <button id="navQuiz" class="flex-1 max-w-[160px] py-1.5 px-2.5 rounded-full border border-softBorder hover:border-deepNavy bg-white text-slate-700 flex items-center justify-center space-x-1.5 transition shrink-0">
-      <i data-lucide="help-circle" class="w-3.5 h-3.5 text-deepNavy"></i>
-      <span id="navQuizLabel">テスト</span>
-    </button>
-    <button id="navMylist" class="flex-1 max-w-[160px] py-1.5 px-2.5 rounded-full border border-softBorder hover:border-deepNavy bg-white text-slate-700 flex items-center justify-center space-x-1 transition shrink-0">
-      <i data-lucide="star" class="w-3.5 h-3.5 text-coralPink"></i>
-      <span><span id="navMylistLabel">マイリスト</span> (<span id="mylistCountBadge">0</span>)</span>
-    </button>
-    <button id="navJlpt" class="flex-1 max-w-[160px] py-1.5 px-2.5 rounded-full border border-softBorder hover:border-deepNavy bg-white text-slate-700 flex items-center justify-center space-x-1 transition shrink-0">
-      <i data-lucide="book-open" class="w-3.5 h-3.5 text-teal-600"></i>
-      <span id="navJlptLabel">JLPT</span>
-    </button>
-  </nav>
+  <!-- Navigation Tabs (Full-bleed bar, 1-line compact on mobile 375px+) -->
+  <div class="w-full bg-white/90 backdrop-blur-sm border-b border-softBorder">
+    <nav class="px-2 sm:px-3 py-1.5 flex justify-center text-[11px] sm:text-xs font-bold text-slate-600 gap-1 sm:gap-2 max-w-4xl mx-auto w-full overflow-x-auto no-scrollbar">
+      <button id="navStudy" class="flex-1 max-w-[160px] py-1.5 px-1.5 sm:px-2.5 rounded-full text-white bg-deepNavy flex items-center justify-center gap-1 transition shadow-xs shrink-0 whitespace-nowrap">
+        <i data-lucide="layers" class="w-3.5 h-3.5 shrink-0"></i>
+        <span id="navStudyLabel">カード</span>
+      </button>
+      <button id="navQuiz" class="flex-1 max-w-[160px] py-1.5 px-1.5 sm:px-2.5 rounded-full border border-softBorder hover:border-deepNavy bg-white text-slate-700 flex items-center justify-center gap-1 transition shrink-0 whitespace-nowrap">
+        <i data-lucide="help-circle" class="w-3.5 h-3.5 shrink-0"></i>
+        <span id="navQuizLabel">テスト</span>
+      </button>
+      <button id="navMylist" class="flex-1 max-w-[160px] py-1.5 px-1.5 sm:px-2.5 rounded-full border border-softBorder hover:border-deepNavy bg-white text-slate-700 flex items-center justify-center gap-1 transition shrink-0 whitespace-nowrap">
+        <i data-lucide="star" class="w-3.5 h-3.5 text-coralPink shrink-0"></i>
+        <span><span id="navMylistLabel">マイリスト</span> (<span id="mylistCountBadge">0</span>)</span>
+      </button>
+      <button id="navJlpt" class="flex-1 max-w-[160px] py-1.5 px-1.5 sm:px-2.5 rounded-full border border-softBorder hover:border-deepNavy bg-white text-slate-700 flex items-center justify-center gap-1 transition shrink-0 whitespace-nowrap">
+        <i data-lucide="book-open" class="w-3.5 h-3.5 shrink-0"></i>
+        <span id="navJlptLabel">JLPT</span>
+      </button>
+    </nav>
+  </div>
 
   <!-- MAIN APP CONTAINER (PC: 2-Column Responsive Layout / Mobile: 1-Column) -->
   <main id="mainContainer" class="flex-1 w-full max-w-5xl mx-auto p-3 sm:p-4 pb-32 sm:pb-8 transition-all">
@@ -500,8 +505,8 @@
     <!-- ==================== VIEW 1: FLASHCARDS + VOCAB DICTIONARY ==================== -->
     <div id="viewFlashcards" class="w-full flex flex-col md:flex-row md:items-start gap-4">
 
-      <!-- LEFT COLUMN: SIDEBAR FOLDERS & UNITS (Hidden on Mobile by default, Visible on PC md:) -->
-      <aside id="vocabSidebar" class="w-full md:w-80 lg:w-96 shrink-0 space-y-2">
+      <!-- LEFT COLUMN: SIDEBAR FOLDERS & UNITS (Hidden on Mobile, Balanced on Tablet md:, Wider on Desktop lg:) -->
+      <aside id="vocabSidebar" class="hidden md:block w-full md:w-[292px] lg:w-80 xl:w-96 shrink-0 space-y-2">
         <div class="bg-white rounded-2xl p-3 border border-softBorder shadow-sm space-y-2">
           <div class="flex items-center justify-between pb-1">
             <span id="folderOverviewTitle" class="text-xs font-bold text-darkNavyText">Select Folder</span>
@@ -530,7 +535,7 @@
                 <span>Shuffle All Units</span>
               </button>
             </div>
-            <div class="flex flex-col space-y-2 pb-24" id="folderButtonsContainerMobile">
+            <div class="flex flex-col space-y-2 pb-1" id="folderButtonsContainerMobile">
               <!-- Dynamically populated vertical accordion folders on mobile -->
             </div>
           </div>
@@ -703,30 +708,30 @@
           </div>
         </div>
 
-        <!-- Bottom Controls (スマホ: 戻る・次への特大2ボタン / PC: 4ボタン配置) -->
-        <div class="mt-3 flex items-center justify-between gap-2.5 sm:gap-2.5">
+        <!-- Bottom Controls (スマホ: 前へ・次への特大2ボタン / タブレット・PC: 1行揃い4ボタン) -->
+        <div class="mt-3 flex items-center justify-between gap-2 sm:gap-2.5">
           <!-- 前へ (Prev) -->
-          <button id="btnPrev" class="flex-1 md:flex-none py-3.5 md:py-3 px-4 md:px-3.5 rounded-full bg-white border-2 md:border border-softBorder hover:border-deepNavy text-darkNavyText font-black md:font-bold flex items-center justify-center space-x-1.5 md:space-x-1 transition shadow-sm md:shadow-xs active:scale-95 text-sm md:text-xs shrink-0 md:shrink" title="前へ (Prev)">
-            <i data-lucide="chevron-left" class="w-5 h-5 md:w-4 md:h-4 stroke-[2.5]"></i>
+          <button id="btnPrev" class="flex-1 md:flex-none py-3.5 md:py-2.5 px-4 md:px-3 rounded-full bg-white border-2 md:border border-softBorder hover:border-deepNavy text-darkNavyText font-black md:font-bold flex items-center justify-center space-x-1 transition shadow-sm md:shadow-xs active:scale-95 text-sm md:text-xs shrink-0 whitespace-nowrap" title="前へ (Prev)">
+            <i data-lucide="chevron-left" class="w-5 h-5 md:w-4 md:h-4 stroke-[2.5] shrink-0"></i>
             <span id="btnPrevLabel">前へ</span>
           </button>
 
-          <!-- 【PC版専用】もう一度！ (左側: オレンジ系) -->
-          <button id="btnMarkReview" class="hidden md:flex flex-1 py-3 px-3 rounded-full bg-amber-50 hover:bg-amber-100 border-2 border-amber-400 text-amber-800 font-extrabold items-center justify-center space-x-1.5 transition shadow-sm active:scale-95 text-xs sm:text-sm" title="もう一度復習する">
-            <i data-lucide="rotate-ccw" class="w-4 h-4 text-amber-600 stroke-[2.5]"></i>
-            <span id="btnMarkReviewLabel">もう一度！</span>
+          <!-- 【タブレット・PC版専用】もう一度！ (左側: オレンジ系) -->
+          <button id="btnMarkReview" class="hidden md:flex flex-1 py-2.5 px-2.5 rounded-full bg-amber-50 hover:bg-amber-100 border-2 border-amber-400 text-amber-800 font-extrabold items-center justify-center space-x-1 transition shadow-sm active:scale-95 text-xs whitespace-nowrap" title="もう一度復習する">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5 text-amber-600 stroke-[2.5] shrink-0"></i>
+            <span id="btnMarkReviewLabel">もう一度</span>
           </button>
 
-          <!-- 【PC版専用】覚えた！ (右側: エメラルドグリーン系) -->
-          <button id="btnMarkKnown" class="hidden md:flex flex-1 py-3 px-3 rounded-full bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-500 text-emerald-800 font-extrabold items-center justify-center space-x-1.5 transition shadow-sm active:scale-95 text-xs sm:text-sm" title="覚えた！">
-            <i data-lucide="check" class="w-4 h-4 text-emerald-600 stroke-[3]"></i>
+          <!-- 【タブレット・PC版専用】覚えた！ (右側: エメラルドグリーン系) -->
+          <button id="btnMarkKnown" class="hidden md:flex flex-1 py-2.5 px-2.5 rounded-full bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-500 text-emerald-800 font-extrabold items-center justify-center space-x-1 transition shadow-sm active:scale-95 text-xs whitespace-nowrap" title="覚えた！">
+            <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600 stroke-[3] shrink-0"></i>
             <span id="btnMarkKnownLabel">覚えた！</span>
           </button>
 
           <!-- 次へ (Next) -->
-          <button id="btnNext" class="flex-1 md:flex-none py-3.5 md:py-3 px-4 md:px-3.5 rounded-full bg-coralPink hover:bg-coralPinkHover text-white font-black md:font-bold flex items-center justify-center space-x-1.5 md:space-x-1 transition shadow-sm md:shadow-xs active:scale-95 text-sm md:text-xs shrink-0 md:shrink" title="次へ (Next)">
+          <button id="btnNext" class="flex-1 md:flex-none py-3.5 md:py-2.5 px-4 md:px-3 rounded-full bg-coralPink hover:bg-coralPinkHover text-white font-black md:font-bold flex items-center justify-center space-x-1 transition shadow-sm md:shadow-xs active:scale-95 text-sm md:text-xs shrink-0 whitespace-nowrap" title="次へ (Next)">
             <span id="btnNextLabel">次へ</span>
-            <i data-lucide="chevron-right" class="w-5 h-5 md:w-4 md:h-4 stroke-[2.5]"></i>
+            <i data-lucide="chevron-right" class="w-5 h-5 md:w-4 md:h-4 stroke-[2.5] shrink-0"></i>
           </button>
         </div>
 
@@ -866,21 +871,21 @@
           <h3 id="mylistHeaderTitle" class="font-bold text-darkNavyText text-lg">My List</h3>
         </div>
 
-        <!-- Mylist Action Controls: Folder Toggle, Practice Cards, Test -->
+        <!-- Mylist Action Controls: Folder Toggle, Practice Cards, Test (1-line aligned on mobile 375px+) -->
         <div class="flex items-center justify-between gap-1.5 mb-3">
-          <button id="btnToggleMylistFolders" class="px-3 py-1.5 rounded-full border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 text-xs font-bold transition flex items-center space-x-1 shadow-2xs" title="フォルダ一覧を開く / 閉じる">
-            <i data-lucide="folder" class="w-3.5 h-3.5 text-deepNavy"></i>
+          <button id="btnToggleMylistFolders" class="px-2.5 sm:px-3 py-1.5 rounded-full border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 text-[11px] sm:text-xs font-bold transition flex items-center space-x-1 shadow-2xs whitespace-nowrap shrink-0" title="フォルダ一覧を開く / 閉じる">
+            <i data-lucide="folder" class="w-3.5 h-3.5 text-deepNavy shrink-0"></i>
             <span id="btnToggleMylistFoldersLabel">フォルダ</span>
-            <i id="iconToggleFoldersArrow" data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 transition-transform duration-200"></i>
+            <i id="iconToggleFoldersArrow" data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 transition-transform duration-200 shrink-0"></i>
           </button>
 
-          <div class="flex items-center space-x-1.5">
-            <button id="btnStudyMylist" class="px-3 py-1.5 rounded-full bg-deepNavy text-white text-xs font-bold shadow-xs transition hover:opacity-90 flex items-center space-x-1" title="練習カードで学習する">
-              <i data-lucide="play" class="w-3 h-3 fill-white"></i>
+          <div class="flex items-center space-x-1.5 shrink-0">
+            <button id="btnStudyMylist" class="px-2.5 sm:px-3 py-1.5 rounded-full bg-deepNavy text-white text-[11px] sm:text-xs font-bold shadow-xs transition hover:opacity-90 flex items-center space-x-1 whitespace-nowrap" title="練習カードで学習する">
+              <i data-lucide="play" class="w-3 h-3 fill-white shrink-0"></i>
               <span id="btnStudyMylistLabel">練習カード</span>
             </button>
-            <button id="btnTestMylist" class="px-3 py-1.5 rounded-full bg-emerald-600 text-white text-xs font-bold shadow-xs transition hover:bg-emerald-700 flex items-center space-x-1" title="Test selected folder or all">
-              <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-white"></i>
+            <button id="btnTestMylist" class="px-2.5 sm:px-3 py-1.5 rounded-full bg-emerald-600 text-white text-[11px] sm:text-xs font-bold shadow-xs transition hover:bg-emerald-700 flex items-center space-x-1 whitespace-nowrap" title="Test selected folder or all">
+              <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-white shrink-0"></i>
               <span id="btnTestMylistLabel">テスト</span>
             </button>
           </div>
@@ -969,9 +974,9 @@
             <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
           </div>
 
-          <div class="flex items-center gap-2 shrink-0">
-            <!-- Single Unified JLPT Flashcard CTA (Replaces duplicate giant pink banner & navy practice button) -->
-            <a id="jlptMasterFlashcardBanner" href="jlpt_n5_vocab_cards.html" class="px-3 py-1.5 rounded-xl bg-coralPink hover:bg-coralPinkHover text-white font-bold text-xs shadow-xs transition active:scale-95 flex items-center gap-1.5" style="text-decoration:none;">
+          <div class="flex items-center gap-2 w-full sm:w-auto shrink-0">
+            <!-- Single Unified JLPT Flashcard CTA (Full-width balanced on mobile, compact on tablet/desktop) -->
+            <a id="jlptMasterFlashcardBanner" href="jlpt_n5_vocab_cards.html" class="flex-1 sm:flex-none justify-center px-3 py-1.5 rounded-xl bg-coralPink hover:bg-coralPinkHover text-white font-bold text-xs shadow-xs transition active:scale-95 flex items-center gap-1.5 whitespace-nowrap" style="text-decoration:none;">
               <i data-lucide="layers" class="w-3.5 h-3.5 shrink-0"></i>
               <span id="jlptMasterFlashcardTitle">N5 カードで学ぶ</span>
               <span id="jlptMasterFlashcardCount" class="text-[10px] px-1.5 py-0.2 rounded-full bg-white/25 font-bold">702語</span>
@@ -1629,17 +1634,17 @@
   <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
 
   <!-- Database & App Scripts -->
-  <script src="database/jlpt_vocab_all.js?v=20261205_0248"></script>
-  <script src="database/dictionary_data.js?v=20261205_0248"></script>
-  <script src="js/smart_dictionary.js?v=20261205_0248"></script>
-  <script src="database/modern_slang_data.js?v=20261205_0248"></script>
-  <script src="database/dict_examples_map.js?v=20261205_0248"></script>
-  <script src="database/class_vocab_data.js?v=20261205_0248"></script>
-  <script src="database/r2_tts_manifest.js?v=20261205_0248"></script>
-  <script src="js/data.js?v=20261205_0248"></script>
-  <script src="auth.js?v=20261205_0248"></script>
-  <script src="user_progress.js?v=20261205_0248"></script>
-  <script src="js/app.js?v=20261205_0248"></script>
+  <script src="database/jlpt_vocab_all.js?v=20261205_0317"></script>
+  <script src="database/dictionary_data.js?v=20261205_0317"></script>
+  <script src="js/smart_dictionary.js?v=20261205_0317"></script>
+  <script src="database/modern_slang_data.js?v=20261205_0317"></script>
+  <script src="database/dict_examples_map.js?v=20261205_0317"></script>
+  <script src="database/class_vocab_data.js?v=20261205_0317"></script>
+  <script src="database/r2_tts_manifest.js?v=20261205_0317"></script>
+  <script src="js/data.js?v=20261205_0317"></script>
+  <script src="auth.js?v=20261205_0317"></script>
+  <script src="user_progress.js?v=20261205_0317"></script>
+  <script src="js/app.js?v=20261205_0317"></script>
   <script>
     if (window.lucide) {
       lucide.createIcons();
