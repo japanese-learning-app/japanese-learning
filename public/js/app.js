@@ -6093,17 +6093,24 @@
       topSearch.placeholder = searchPlaceholders[lang] || 'Search words...';
     }
 
-    // 2. Navigation Tabs
+    // 2. Header Home & Navigation Tabs (Clean consistent wording)
+    const btnHeaderHomeLabel = document.getElementById('btnHeaderHomeLabel');
+    if (btnHeaderHomeLabel) btnHeaderHomeLabel.textContent = isJa ? 'ホーム' : 'Home';
     const navStudyLabel = document.getElementById('navStudyLabel');
-    if (navStudyLabel) navStudyLabel.textContent = isJa ? 'フラッシュカード' : 'Flashcards';
+    if (navStudyLabel) navStudyLabel.textContent = isJa ? 'カード' : 'Cards';
     const navQuizLabel = document.getElementById('navQuizLabel');
-    if (navQuizLabel) navQuizLabel.textContent = isJa ? 'Quiz / Test' : 'Quiz / Test';
+    if (navQuizLabel) navQuizLabel.textContent = isJa ? 'テスト' : 'Quiz';
     const navMylistLabel = document.getElementById('navMylistLabel');
     if (navMylistLabel) navMylistLabel.textContent = isJa ? 'マイリスト' : 'My List';
     const navJlptLabel = document.getElementById('navJlptLabel');
-    if (navJlptLabel) navJlptLabel.textContent = isJa ? 'JLPT' : 'JLPT';
+    if (navJlptLabel) navJlptLabel.textContent = 'JLPT';
     const drawerJlptLabel = document.getElementById('drawerJlptLabel');
     if (drawerJlptLabel) drawerJlptLabel.textContent = isJa ? 'JLPT 単語リスト' : 'JLPT Vocab List';
+    const jlptMasterTitle = document.getElementById('jlptMasterFlashcardTitle');
+    if (jlptMasterTitle) {
+      const lv = currentJlptLevel || 'N5';
+      jlptMasterTitle.textContent = isJa ? `${lv} カードで学ぶ` : `${lv} Flashcards`;
+    }
 
     // 3. Left Sidebar Curriculum Header
     const sideCurricTitle = document.getElementById('sidebarCurriculumTitle');
@@ -6113,18 +6120,13 @@
     const btnShuffleSideLabel = document.getElementById('btnShuffleAllSidebarLabel');
     if (btnShuffleSideLabel) btnShuffleSideLabel.textContent = isJa ? '全シャッフル' : 'Shuffle All';
 
-    // 4. Deck Controls & Reverse Button
-    const filterAll = document.getElementById('filterAllDeck');
-    if (filterAll) filterAll.textContent = isJa ? '全員共有' : 'Shared Deck';
-    const filterMy = document.getElementById('filterMyDeck');
-    if (filterMy) filterMy.textContent = isJa ? '生徒専用' : 'My Deck';
-
+    // 4. Reverse Mode Button (Compact & clear)
     const reverseLabel = document.getElementById('reverseModeLabel');
     if (reverseLabel) {
       if (isJa) {
-        reverseLabel.textContent = isReverseMode ? '表面: 英語' : '表面: 日本語';
+        reverseLabel.textContent = isReverseMode ? '英 ⇄ 日' : '日 ⇄ 英';
       } else {
-        reverseLabel.textContent = isReverseMode ? 'Front: English' : 'Front: Japanese';
+        reverseLabel.textContent = isReverseMode ? 'EN ⇄ JP' : 'JP ⇄ EN';
       }
     }
 
@@ -6335,8 +6337,10 @@
     // 11. Side Drawer Menu
     const drawerMenuLabel = document.getElementById('drawerMenuLabel');
     if (drawerMenuLabel) drawerMenuLabel.textContent = isJa ? 'メニュー' : 'Navigation Menu';
+    const drawerPortalHomeLabel = document.getElementById('drawerPortalHomeLabel');
+    if (drawerPortalHomeLabel) drawerPortalHomeLabel.textContent = isJa ? 'ホームに戻る' : 'Back to Home';
     const drawerHomeLabel = document.getElementById('drawerHomeLabel');
-    if (drawerHomeLabel) drawerHomeLabel.textContent = isJa ? 'ホーム (単語カード)' : 'Home (Flashcards)';
+    if (drawerHomeLabel) drawerHomeLabel.textContent = isJa ? 'フラッシュカード' : 'Flashcards';
     const drawerMylistLabel = document.getElementById('drawerMylistLabel');
     if (drawerMylistLabel) drawerMylistLabel.textContent = isJa ? 'マイリスト' : 'My List';
     const drawerQuizLabel = document.getElementById('drawerQuizLabel');
@@ -6410,7 +6414,7 @@
   // --- Data Loading & Persistence ---
   function initData() {
     // Master data version check to ensure newly added cards & furigana updates are immediately visible
-    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261204_0225';
+    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261205_0248';
     const savedVersion = localStorage.getItem('haku_vocab_version');
 
     // 🛡️ Active Auto-Heal: Purge/clean any cards in localStorage where meaning was polluted with "vs" distinction
@@ -10046,12 +10050,72 @@
     return folderWrapper;
   }
 
+  function createStudentCustomDeckBanner(myCardsCount) {
+    const isJa = currentLang === 'ja';
+    const isSelected = (currentDeckFilter === 'mine');
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `w-full p-2.5 rounded-2xl border transition flex items-center justify-between text-left shadow-2xs ${
+      isSelected
+        ? 'bg-amber-50 border-amber-400 ring-1 ring-amber-300'
+        : 'bg-gradient-to-r from-amber-50/80 to-rose-50/70 border-amber-200 hover:border-amber-400'
+    }`;
+    const title = isJa ? 'あなた専用の単語帳' : 'My Custom Deck';
+    const sub = isJa ? '授業で追加された専用カード' : 'Personal lesson vocabulary';
+    const countLabel = isJa ? `${myCardsCount}語` : `${myCardsCount}`;
+    btn.innerHTML = `
+      <div class="flex items-center space-x-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-xl bg-amber-400 text-white flex items-center justify-center shrink-0 shadow-2xs">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="text-xs font-extrabold text-darkNavyText truncate">${title}</div>
+          <div class="text-[10px] text-slate-500 truncate">${sub}</div>
+        </div>
+      </div>
+      <div class="flex items-center space-x-1 shrink-0">
+        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white text-amber-700 border border-amber-200">${countLabel}</span>
+        <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-amber-600"></i>
+      </div>
+    `;
+    btn.addEventListener('click', () => {
+      currentDeckFilter = 'mine';
+      currentFolder = 'all';
+      currentSection = 'all';
+      currentNavLevel = 'study';
+      isMylistStudyMode = false;
+      isSearchStudyMode = false;
+      const secName = document.getElementById('activeStudySectionName');
+      const foldName = document.getElementById('activeStudyFolderName');
+      if (secName) secName.textContent = title;
+      if (foldName) foldName.textContent = currentStudent ? currentStudent.name : '';
+      const fPanel = document.getElementById('folderOverviewPanel');
+      const uPanel = document.getElementById('unitListPanel');
+      const aHeader = document.getElementById('activeStudyHeader');
+      if (fPanel) fPanel.classList.add('hidden');
+      if (uPanel) uPanel.classList.add('hidden');
+      if (aHeader) aHeader.classList.remove('hidden');
+      updateActiveDeck();
+      renderFolderOverview();
+    });
+    return btn;
+  }
+
   function renderFolderOverview() {
     const pcContainer = document.getElementById('folderButtonsContainer');
     const mobileContainer = document.getElementById('folderButtonsContainerMobile');
 
     const containers = [pcContainer, mobileContainer].filter(Boolean);
     containers.forEach(c => { c.innerHTML = ''; });
+
+    // 生徒専用カードがある場合は、フォルダ一覧の一番上に直感的な専用デッキを統合表示（重複3択ピル不要）
+    if (currentStudent) {
+      const myCardsCount = vocabList.filter(c => c.studentId === currentStudent.id).length;
+      if (myCardsCount > 0) {
+        if (pcContainer) pcContainer.appendChild(createStudentCustomDeckBanner(myCardsCount));
+        if (mobileContainer) mobileContainer.appendChild(createStudentCustomDeckBanner(myCardsCount));
+      }
+    }
 
     FOLDER_CONFIGS.forEach(fc => {
       if (pcContainer) pcContainer.appendChild(createFolderElement(fc));
@@ -10118,6 +10182,7 @@
   }
 
   function startStudyingSection(sectionNum, sectionTitle) {
+    currentDeckFilter = 'all';
     currentSection = sectionNum;
     currentNavLevel = 'study';
 
@@ -10142,6 +10207,7 @@
   }
 
   function startStudyingEntireFolder() {
+    currentDeckFilter = 'all';
     currentSection = 'all';
     currentNavLevel = 'study';
 
@@ -10688,14 +10754,22 @@
 
     const romajiText = getCardRomaji(card, jpWord, readingText);
 
-    // Check Star / Mylist state
+    // Check Star / Mylist state (Sync both Front & Back card star buttons)
+    const isStarred = mylistSet.has(card.id);
     const btnStar = document.getElementById('btnStarCurrent');
-    if (mylistSet.has(card.id)) {
-      btnStar.innerHTML = `<i data-lucide="star" class="w-5 h-5 fill-amber-400 text-amber-400"></i>`;
-    } else {
-      btnStar.innerHTML = `<i data-lucide="star" class="w-5 h-5 text-slate-300"></i>`;
+    if (btnStar) {
+      btnStar.innerHTML = isStarred
+        ? `<i data-lucide="star" class="w-5 h-5 fill-amber-400 text-amber-400"></i>`
+        : `<i data-lucide="star" class="w-5 h-5 text-slate-400"></i>`;
+      lucide.createIcons({ root: btnStar });
     }
-    lucide.createIcons({ root: btnStar });
+    const btnStarBack = document.getElementById('btnStarBack');
+    if (btnStarBack) {
+      btnStarBack.innerHTML = isStarred
+        ? `<i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>`
+        : `<i data-lucide="star" class="w-4 h-4 text-slate-400"></i>`;
+      lucide.createIcons({ root: btnStarBack });
+    }
 
     // Multi-language translation lookup (必ず母国語 & 英語)
     const targetMeaning = getBilingualMeaning(meaningObj, currentLang, jpWord);
@@ -13716,9 +13790,9 @@
       const reverseLabel = document.getElementById('reverseModeLabel');
       if (reverseLabel) {
         if (currentLang === 'ja') {
-          reverseLabel.textContent = isReverseMode ? '表面: 英語' : '表面: 日本語';
+          reverseLabel.textContent = isReverseMode ? '英 ⇄ 日' : '日 ⇄ 英';
         } else {
-          reverseLabel.textContent = isReverseMode ? 'Front: English' : 'Front: Japanese';
+          reverseLabel.textContent = isReverseMode ? 'EN ⇄ JP' : 'JP ⇄ EN';
         }
       }
       renderCurrentCard();
@@ -13752,6 +13826,7 @@
 
     // Shuffle ALL cards
     document.getElementById('btnShuffleAll').addEventListener('click', () => {
+      currentDeckFilter = 'all';
       currentFolder = 'all';
       currentSection = 'all';
       const isJa = currentLang === 'ja';
@@ -13789,15 +13864,19 @@
       }
     });
 
-    // Star / Mylist Toggle on current card
-    document.getElementById('btnStarCurrent').addEventListener('click', (e) => {
+    // Star / Mylist Toggle on current card (Front & Back synced)
+    const handleStarCurrentClick = (e) => {
       e.stopPropagation();
       if (!activeDeck[currentIndex]) return;
       const card = activeDeck[currentIndex];
       promptFolderSelectAndAdd(card, () => {
         renderCurrentCard();
       });
-    });
+    };
+    const btnStarCurrentEl = document.getElementById('btnStarCurrent');
+    if (btnStarCurrentEl) btnStarCurrentEl.addEventListener('click', handleStarCurrentClick);
+    const btnStarBackEl = document.getElementById('btnStarBack');
+    if (btnStarBackEl) btnStarBackEl.addEventListener('click', handleStarCurrentClick);
 
     // --- Card Marking Helpers (覚えた！ & もう一度！) ---
     function markCardLearned(cardToMark = null) {
@@ -16525,7 +16604,7 @@
         totalAll += len;
         const tabCountEl = document.getElementById('jlptTabCount-' + lvl);
         if (tabCountEl && len > 0) {
-          tabCountEl.textContent = len.toLocaleString() + ' words';
+          tabCountEl.textContent = len.toLocaleString();
         }
       });
       const totalAllEl = document.getElementById('jlptTotalAllLevelsBadge');
@@ -16563,7 +16642,7 @@
     const allBtn = document.getElementById('jlptRow-all');
     if (allBtn) allBtn.classList.add('active');
 
-    // Update banner & Master Flashcard link for current level
+    // Update Master Flashcard CTA for current level (Single concise button)
     const info = JLPT_LEVEL_INFO[level] || JLPT_LEVEL_INFO['N5'];
     const fcBanner = document.getElementById('jlptMasterFlashcardBanner');
     if (fcBanner && info.fcUrl) {
@@ -16571,11 +16650,11 @@
     }
     const fcTitle = document.getElementById('jlptMasterFlashcardTitle');
     if (fcTitle) {
-      fcTitle.textContent = `JLPT ${level} 文字・語彙 マスター フラッシュカード`;
+      fcTitle.textContent = (currentLang === 'ja') ? `${level} カードで学ぶ` : `${level} Flashcards`;
     }
     const fcCount = document.getElementById('jlptMasterFlashcardCount');
     if (fcCount && info.fcCount) {
-      fcCount.textContent = info.fcCount;
+      fcCount.textContent = info.fcCount.replace(/^全/, '');
     }
 
     const bannerBox = document.getElementById('jlptBannerBox');

@@ -1616,6 +1616,26 @@ window.addEventListener('load', function() {
         ok(f"G15: アプリ全出現語の内蔵辞書完全網羅({len(_dlist15):,}語・吐息/醍醐味/徹底/面持等全収録)・全24ページ自己進化型辞書接続・マイリスト自動修復・先生辞書管理パネル (FIX-031) OK")
 
     # -----------------------------------------------------------------
+    # [G16] フラッシュカード・JLPT画面UI刷新（重複3択ピル廃止・ホームボタン設置・JLPTカードCTA一本化・カード内★配置） (FIX-032)
+    # -----------------------------------------------------------------
+    g16_issues = []
+    for _removed_id in ('id="filterAllDeck"', 'id="filterMyDeck"', 'id="filterJlptDeck"', 'id="studyToolbar"', 'id="btnJlptPracticeCards"', 'id="btnJlptBackHome"', 'id="jlptBannerBox"'):
+        if _removed_id in index_html:
+            g16_issues.append(f"index.html に廃止済みの重複UI要素 {_removed_id} が残存しています")
+    if '<span>総合ポータル</span>' in index_html:
+        g16_issues.append("index.html ナビタブに廃止済みの『総合ポータル』ボタンが残存しています")
+    for _required_tok in ('href="app.html" id="btnHeaderHome"', 'href="app.html" id="drawerLinkPortalHome"', 'id="btnStarCurrent"', 'id="btnStarBack"', 'id="jlptMasterFlashcardBanner"'):
+        if _required_tok not in index_html:
+            g16_issues.append(f"index.html に新UI必須要素 {_required_tok} が欠落しています")
+    for _js_tok in ('createStudentCustomDeckBanner', 'btnStarBack', 'btnHeaderHomeLabel'):
+        if _js_tok not in app_js:
+            g16_issues.append(f"js/app.js に新UI連動ロジック '{_js_tok}' が欠落しています")
+    if g16_issues:
+        fail("G16: フラッシュカード＆JLPT画面UI刷新（重複ピル廃止・ホームに戻るボタン・JLPT一本化・カード内★） (FIX-032)", "; ".join(g16_issues[:5]))
+    else:
+        ok("G16: フラッシュカード＆JLPT画面UI刷新（重複3択ピル廃止・ヘッダー🏠ホームボタン・総合ポータル廃止・JLPTスリム化＆カードCTA一本化・カード表裏★配置） (FIX-032) OK")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------
