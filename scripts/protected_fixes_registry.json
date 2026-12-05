@@ -1,7 +1,7 @@
 {
   "version": "2026-12-06",
-  "min_protected_fixes": 42,
-  "min_regression_checks": 55,
+  "min_protected_fixes": 43,
+  "min_regression_checks": 56,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -256,6 +256,12 @@
       "category": "ペンタブ反応抜けバグ完全修正（pressure=0非ブロック・0.025極小しきい値・3px移動自動復帰・700msガード）＆板書右50%きっちり固定＋ホバーリング",
       "requirement": "①js/lesson_hub.jsおよび01_Stage1/Stage1-Lesson1〜6.htmlの板書で、書き始めの微弱筆圧やpressure===0環境でストローク全体がドロップされるバグを完全修正すること（minStartPressure=0.025・pressure===0は絶対にブロックしない・pendingContact＋3px移動で即描画開始・トラックパッド遮断は700msへ短縮）。②XPPenカスタム画面エリア(右50%)と1:1一致するようapp.htmlおよびStage 1全6課の板書幅を右50%きっちり固定し、Stage 1板書にもホバー位置リング(.wb-pen-hover-ring)と右50%設定ガイドを搭載すること",
       "automated_check": "verify_all_regressions.py:G26"
+    },
+    {
+      "id": "FIX-043",
+      "category": "textbooks.html & Stage 1 全6課 スマホ(390px)・タブレット縦(768px)・横(1024px) レスポンシブ最適化（1行ヘッダー・860px以下上下分割板書・横はみ出し0px）",
+      "requirement": "①textbooks.htmlおよびStage 1全6課のヘッダーを390px〜1440pxの全画面幅で折り返しのない1行(48〜56px)に保ち、NEXT LESSONバッジやStageバナーの折り返し崩れ・横はみ出しを0pxにすること。②860px以下(スマホ390px＆タブレット縦768px)で板書を開いた際は左右2分割ではなく上テキスト48%×下板書52%の上下分割へ自動切替し、スマホ板書展開時は上部バナーを一時非表示にして下部保存バーまで画面内に完全収容すること。③タブレット横(1024px)以上では左右50%分割＋横スクロール対応5ステップバーを維持すること",
+      "automated_check": "verify_all_regressions.py:G27"
     }
   ]
 }

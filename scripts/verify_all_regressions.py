@@ -1900,6 +1900,24 @@ window.addEventListener('load', function() {
         ok("G26: ペンタブ反応抜け完全修正(pressure=0非ブロック/0.025しきい値/3px自動復帰/700msガード)＆板書右50%きっちり固定＋ホバー位置リング (FIX-042) OK")
 
     # -----------------------------------------------------------------
+    # [G27] スマホ(390px)・タブレット縦(768px)・横(1024px) レスポンシブ完全対応（1行ヘッダー・860px以下上下分割板書・横はみ出しゼロ） (FIX-043)
+    # -----------------------------------------------------------------
+    g27_issues = []
+    _tb27 = read_text('textbooks.html')
+    for _treq27 in ('flex-wrap: nowrap;', '.brand-badge { display: none; }', '.stage-banner { grid-template-columns: 1fr;', 'min-width: 640px;'):
+        if _treq27 not in _tb27:
+            g27_issues.append(f"textbooks.html にスマホ/タブレット対応CSS '{_treq27}' が欠落しています")
+    for _sn27 in range(1, 7):
+        _st27 = read_text(f'01_Stage1/Stage1-Lesson{_sn27}.html')
+        for _sreq27 in ('@media screen and (max-width: 860px)', 'flex-direction: column;', 'body.wb-open .mobile-rec-banner { display: none !important; }', 'flex-wrap: nowrap;'):
+            if _sreq27 not in _st27:
+                g27_issues.append(f"01_Stage1/Stage1-Lesson{_sn27}.html にスマホ/タブレット対応CSS '{_sreq27}' が欠落しています")
+    if g27_issues:
+        fail("G27: textbooks.html & Stage 1 全6課 スマホ390px・タブレット768/1024px レスポンシブ保護 (FIX-043)", "; ".join(g27_issues[:5]))
+    else:
+        ok("G27: textbooks.html & Stage 1全6課 スマホ390px・タブレット縦768px/横1024px レスポンシブ保護（全幅1行ヘッダー・860px以下上下分割板書・横はみ出しゼロ） (FIX-043) OK")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------
