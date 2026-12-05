@@ -2,6 +2,30 @@
 // State management, multi-language switching, 3D card flipping, TTS speech, Quiz mode, Mylist, and Admin batch import
 
 (function() {
+  // 🛡️ Safe localStorage writer: prevents QuotaExceededError (e.g. when whiteboard/student data fills 5MB limit) from ever crashing flashcards startup
+  function safeLocalStorageSet(key, value) {
+    // Never store redundant ~3.3MB seed copy 'haku_vocab_data' in 5MB localStorage quota (seed cards always load from js/data.js; custom cards live in haku_all_custom_cards / haku_permanent_custom_archive)
+    if (key === 'haku_vocab_data') {
+      try { localStorage.removeItem('haku_vocab_data'); } catch (e) {}
+      return false;
+    }
+    try {
+      localStorage.setItem(key, value);
+      return true;
+    } catch (e) {
+      // Auto-reclaim space from redundant caches and retry once
+      try { localStorage.removeItem('haku_vocab_data'); } catch (_) {}
+      try { localStorage.removeItem('haku_lost_cards_report'); } catch (_) {}
+      try {
+        localStorage.setItem(key, value);
+        return true;
+      } catch (e2) {
+        console.warn('[Storage Quota Guard] Skipped writing', key, e2 && e2.message);
+        return false;
+      }
+    }
+  }
+
   // --- State ---
   let vocabList = [];
   let students = [];
@@ -6414,7 +6438,7 @@
   // --- Data Loading & Persistence ---
   function initData() {
     // Master data version check to ensure newly added cards & furigana updates are immediately visible
-    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261206_0111';
+    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261206_0121';
     const savedVersion = localStorage.getItem('haku_vocab_version');
 
     // 🛡️ Active Auto-Heal: Purge/clean any cards in localStorage where meaning was polluted with "vs" distinction
@@ -6453,7 +6477,7 @@
             if (items.length !== beforeLen) modified = true;
           }
           if (modified) {
-            localStorage.setItem(storageKey, JSON.stringify(items));
+            safeLocalStorageSet(storageKey, JSON.stringify(items));
           }
         }
       } catch (e) {}
@@ -6702,8 +6726,8 @@
       return true;
     });
 
-    localStorage.setItem('haku_all_custom_cards', JSON.stringify(allCustomCards));
-    localStorage.setItem('haku_permanent_custom_archive', JSON.stringify(allCustomCards));
+    safeLocalStorageSet('haku_all_custom_cards', JSON.stringify(allCustomCards));
+    safeLocalStorageSet('haku_permanent_custom_archive', JSON.stringify(allCustomCards));
 
     // Construct vocabList strictly: seed cards first, then custom cards (guaranteed 0 duplicates)
     const seenVocabIds = new Set();
@@ -6721,7 +6745,7 @@
       }
     });
     vocabList = finalVocabList;
-    localStorage.setItem('haku_vocab_data', JSON.stringify(vocabList));
+    safeLocalStorageSet('haku_vocab_data', JSON.stringify(vocabList));
 
     if (savedVersion !== CURRENT_DATA_VERSION) {
       // Reload latest master list when version updates, while preserving edits & newly added ones
@@ -6751,7 +6775,7 @@
       } else {
         students = seedStudents;
       }
-      localStorage.setItem('haku_students', JSON.stringify(students));
+      safeLocalStorageSet('haku_students', JSON.stringify(students));
 
       // Initialize per-student exact tab card mappings
       const CLASS_FOLDER_ID = 'folder_class_words';
@@ -6792,7 +6816,7 @@
         try { stFolders = JSON.parse(localStorage.getItem(foldersKey) || '[]'); } catch (e) { stFolders = []; }
         if (!stFolders.find(f => f.id === CLASS_FOLDER_ID)) {
           stFolders.unshift({ id: CLASS_FOLDER_ID, name: CLASS_FOLDER_NAME });
-          localStorage.setItem(foldersKey, JSON.stringify(stFolders));
+          safeLocalStorageSet(foldersKey, JSON.stringify(stFolders));
         }
         // Preserve all existing student cards and add all tagged class words (Non-destructive union)
         let stSet = [];
@@ -6880,8 +6904,8 @@
           }
         });
 
-        localStorage.setItem(key, JSON.stringify(Array.from(finalStudentSet)));
-        localStorage.setItem(mapKey, JSON.stringify(stMap));
+        safeLocalStorageSet(key, JSON.stringify(Array.from(finalStudentSet)));
+        safeLocalStorageSet(mapKey, JSON.stringify(stMap));
       });
 
       // Purge any corrupted cards from local storage across custom cards and student mylists
@@ -6889,16 +6913,16 @@
         let storedCustom = JSON.parse(localStorage.getItem('haku_all_custom_cards') || '[]');
         if (Array.isArray(storedCustom)) {
           storedCustom = storedCustom.filter(c => !isCorruptedCard(c));
-          localStorage.setItem('haku_all_custom_cards', JSON.stringify(storedCustom));
+          safeLocalStorageSet('haku_all_custom_cards', JSON.stringify(storedCustom));
         }
         let storedVocab = JSON.parse(localStorage.getItem('haku_vocab_data') || '[]');
         if (Array.isArray(storedVocab)) {
           storedVocab = storedVocab.filter(c => !isCorruptedCard(c));
-          localStorage.setItem('haku_vocab_data', JSON.stringify(storedVocab));
+          safeLocalStorageSet('haku_vocab_data', JSON.stringify(storedVocab));
         }
       } catch(e) {}
 
-      localStorage.setItem('haku_vocab_version', CURRENT_DATA_VERSION);
+      safeLocalStorageSet('haku_vocab_version', CURRENT_DATA_VERSION);
     }
 
     const activeSeedStudents = (window.AppAuth && typeof window.AppAuth.getStudents === 'function') 
@@ -8036,8 +8060,8 @@
     _isSettingStudentInternal = true;
     currentStudent = student;
     if (student && (student.id === 'haku' || student.id === 'admin') && !fromExternalSync) {
-      localStorage.setItem('haku_teacher_session', 'true');
-      localStorage.setItem('haku_teacher_student_view_mode', 'false');
+      safeLocalStorageSet('haku_teacher_session', 'true');
+      safeLocalStorageSet('haku_teacher_student_view_mode', 'false');
     }
     const isDirectTeacher = !!(student && (student.id === 'haku' || student.id === 'admin'));
     const isTeacher = (window.AppAuth && typeof window.AppAuth.isTeacher === 'function')
@@ -8066,7 +8090,7 @@
 
     if (student) {
       try {
-        localStorage.setItem('haku_current_student_id', student.id);
+        safeLocalStorageSet('haku_current_student_id', student.id);
         if (window.AppAuth && typeof window.AppAuth.refreshCurrentStudent === 'function') {
           window.AppAuth.refreshCurrentStudent();
           if (!fromExternalSync && typeof window.AppAuth.broadcastAuthSync === 'function') {
@@ -8222,8 +8246,8 @@
             }
           });
           if (storedAllChanged) {
-            localStorage.setItem('haku_all_custom_cards', JSON.stringify(storedAll));
-            localStorage.setItem('haku_vocab_data', JSON.stringify(vocabList));
+            safeLocalStorageSet('haku_all_custom_cards', JSON.stringify(storedAll));
+            safeLocalStorageSet('haku_vocab_data', JSON.stringify(vocabList));
           }
         }
       }
@@ -8257,7 +8281,7 @@
       foldersUpdated = true;
     }
     if (foldersUpdated) {
-      localStorage.setItem(foldersKey, JSON.stringify(mylistFolders));
+      safeLocalStorageSet(foldersKey, JSON.stringify(mylistFolders));
     }
 
     const savedMap = localStorage.getItem(mapKey);
@@ -8352,8 +8376,8 @@
       });
 
       if (needsSave) {
-        localStorage.setItem(key, JSON.stringify(Array.from(mylistSet)));
-        localStorage.setItem(mapKey, JSON.stringify(mylistCardFolderMap));
+        safeLocalStorageSet(key, JSON.stringify(Array.from(mylistSet)));
+        safeLocalStorageSet(mapKey, JSON.stringify(mylistCardFolderMap));
       }
     } else if (studentPrefix === '0013') {
       let needsSave = false;
@@ -8369,8 +8393,8 @@
         }
       });
       if (needsSave) {
-        localStorage.setItem(key, JSON.stringify(Array.from(mylistSet)));
-        localStorage.setItem(mapKey, JSON.stringify(mylistCardFolderMap));
+        safeLocalStorageSet(key, JSON.stringify(Array.from(mylistSet)));
+        safeLocalStorageSet(mapKey, JSON.stringify(mylistCardFolderMap));
       }
     } else if (studentPrefix === '0013') {
       let needsSave = false;
@@ -8386,8 +8410,8 @@
         }
       });
       if (needsSave) {
-        localStorage.setItem(key, JSON.stringify(Array.from(mylistSet)));
-        localStorage.setItem(mapKey, JSON.stringify(mylistCardFolderMap));
+        safeLocalStorageSet(key, JSON.stringify(Array.from(mylistSet)));
+        safeLocalStorageSet(mapKey, JSON.stringify(mylistCardFolderMap));
       }
     } else if (studentPrefix === '0023') {
       let needsSave = false;
@@ -8415,8 +8439,8 @@
         });
       }
       if (needsSave) {
-        localStorage.setItem(key, JSON.stringify(Array.from(mylistSet)));
-        localStorage.setItem(mapKey, JSON.stringify(mylistCardFolderMap));
+        safeLocalStorageSet(key, JSON.stringify(Array.from(mylistSet)));
+        safeLocalStorageSet(mapKey, JSON.stringify(mylistCardFolderMap));
       }
     } else if (studentPrefix === '0010' && typeof ELIIE_CURATED_CARDS !== 'undefined') {
       let needsSave = false;
@@ -8431,8 +8455,8 @@
         }
       });
       if (needsSave) {
-        localStorage.setItem(key, JSON.stringify(Array.from(mylistSet)));
-        localStorage.setItem(mapKey, JSON.stringify(mylistCardFolderMap));
+        safeLocalStorageSet(key, JSON.stringify(Array.from(mylistSet)));
+        safeLocalStorageSet(mapKey, JSON.stringify(mylistCardFolderMap));
       }
     } else if (studentPrefix === '0027') {
       let needsSave = false;
@@ -8455,8 +8479,8 @@
         }
       });
       if (needsSave) {
-        localStorage.setItem(key, JSON.stringify(Array.from(mylistSet)));
-        localStorage.setItem(mapKey, JSON.stringify(mylistCardFolderMap));
+        safeLocalStorageSet(key, JSON.stringify(Array.from(mylistSet)));
+        safeLocalStorageSet(mapKey, JSON.stringify(mylistCardFolderMap));
       }
     } else if (studentPrefix === '0028') {
       let needsSave = false;
@@ -8479,8 +8503,8 @@
         }
       });
       if (needsSave) {
-        localStorage.setItem(key, JSON.stringify(Array.from(mylistSet)));
-        localStorage.setItem(mapKey, JSON.stringify(mylistCardFolderMap));
+        safeLocalStorageSet(key, JSON.stringify(Array.from(mylistSet)));
+        safeLocalStorageSet(mapKey, JSON.stringify(mylistCardFolderMap));
       }
     }
 
@@ -8500,8 +8524,8 @@
       }
     });
     if (autoDiscoveredAny) {
-      localStorage.setItem(key, JSON.stringify(Array.from(mylistSet)));
-      localStorage.setItem(mapKey, JSON.stringify(mylistCardFolderMap));
+      safeLocalStorageSet(key, JSON.stringify(Array.from(mylistSet)));
+      safeLocalStorageSet(mapKey, JSON.stringify(mylistCardFolderMap));
     }
 
     // Universal self-healing & strict deduplication for any student
@@ -8568,8 +8592,8 @@
 
 
     if (needsCleanSave) {
-      localStorage.setItem(key, JSON.stringify(Array.from(mylistSet)));
-      localStorage.setItem(mapKey, JSON.stringify(mylistCardFolderMap));
+      safeLocalStorageSet(key, JSON.stringify(Array.from(mylistSet)));
+      safeLocalStorageSet(mapKey, JSON.stringify(mylistCardFolderMap));
     }
 
     updateMylistBadge();
@@ -9051,13 +9075,13 @@
               });
               if (localAddedFromCloud) {
                 const stKey = `haku_mylist_${studentId}`;
-                localStorage.setItem(stKey, JSON.stringify(Array.from(mylistSet)));
+                safeLocalStorageSet(stKey, JSON.stringify(Array.from(mylistSet)));
               }
             }
             if (cloudData.cardFolderMap && typeof cloudData.cardFolderMap === 'object') {
               mylistCardFolderMap = { ...cloudData.cardFolderMap, ...mylistCardFolderMap };
               const mapKey = `haku_mylist_card_map_${studentId}`;
-              localStorage.setItem(mapKey, JSON.stringify(mylistCardFolderMap));
+              safeLocalStorageSet(mapKey, JSON.stringify(mylistCardFolderMap));
             }
           }
         } catch (e) {
@@ -9113,7 +9137,7 @@
         let localRemoved = [];
         try { localRemoved = JSON.parse(localStorage.getItem(`haku_removed_ids_${studentId}`) || '[]'); } catch (e) {}
         const removedSet = new Set([...(Array.isArray(data.removedIds) ? data.removedIds : []), ...(Array.isArray(localRemoved) ? localRemoved : [])]);
-        try { localStorage.setItem(`haku_removed_ids_${studentId}`, JSON.stringify(Array.from(removedSet))); } catch (e) {}
+        try { safeLocalStorageSet(`haku_removed_ids_${studentId}`, JSON.stringify(Array.from(removedSet))); } catch (e) {}
 
         // 1. Sync custom card definitions (e.g. newly imported cards from PC or JLPT savedVocab)
         const incomingCustomCards = Array.isArray(data.customCards) ? data.customCards.slice() : [];
@@ -9181,9 +9205,9 @@
             }
           });
           if (vocabChanged) {
-            localStorage.setItem('haku_vocab_data', JSON.stringify(vocabList));
-            localStorage.setItem('haku_all_custom_cards', JSON.stringify(storedCustom));
-            localStorage.setItem(`haku_custom_cards_${studentId}`, JSON.stringify(incomingCustomCards));
+            safeLocalStorageSet('haku_vocab_data', JSON.stringify(vocabList));
+            safeLocalStorageSet('haku_all_custom_cards', JSON.stringify(storedCustom));
+            safeLocalStorageSet(`haku_custom_cards_${studentId}`, JSON.stringify(incomingCustomCards));
             changed = true;
           }
         }
@@ -9298,9 +9322,9 @@
           const key = `haku_mylist_${studentId}`;
           const foldersKey = `haku_mylist_folders_${studentId}`;
           const mapKey = `haku_mylist_card_map_${studentId}`;
-          localStorage.setItem(key, JSON.stringify(Array.from(mylistSet)));
-          localStorage.setItem(foldersKey, JSON.stringify(mylistFolders));
-          localStorage.setItem(mapKey, JSON.stringify(mylistCardFolderMap));
+          safeLocalStorageSet(key, JSON.stringify(Array.from(mylistSet)));
+          safeLocalStorageSet(foldersKey, JSON.stringify(mylistFolders));
+          safeLocalStorageSet(mapKey, JSON.stringify(mylistCardFolderMap));
 
           // Also sync down to jlpt_progress_${studentId}.savedVocab so JLPT pages see cloud items
           if (Array.isArray(data.savedVocab)) {
@@ -9316,7 +9340,7 @@
                 }
               });
               prog.savedVocab = existingSaved;
-              localStorage.setItem(progKey, JSON.stringify(prog));
+              safeLocalStorageSet(progKey, JSON.stringify(prog));
             } catch (e) {}
           }
           console.log(`Cloud data successfully synced down for ${studentId}! ☁️✨`);
@@ -9388,7 +9412,7 @@
           cleaned.push(c);
         }
       });
-      localStorage.setItem('haku_all_custom_cards', JSON.stringify(cleaned));
+      safeLocalStorageSet('haku_all_custom_cards', JSON.stringify(cleaned));
 
       vocabList = vocabList.filter(c => !isStubCard(c));
       const existingVocabIds = new Set(vocabList.map(c => c.id));
@@ -9398,7 +9422,7 @@
           existingVocabIds.add(c.id);
         }
       });
-      localStorage.setItem('haku_vocab_data', JSON.stringify(vocabList));
+      safeLocalStorageSet('haku_vocab_data', JSON.stringify(vocabList));
 
       recordWordNames(Array.from(pool.values()));
 
@@ -9427,7 +9451,7 @@
           } catch (e) {}
         }
       }
-      try { localStorage.setItem('haku_lost_cards_report', JSON.stringify({ at: Date.now(), report: lostReport })); } catch (e) {}
+      try { safeLocalStorageSet('haku_lost_cards_report', JSON.stringify({ at: Date.now(), report: lostReport })); } catch (e) {}
       renderLostCardsReport();
       console.log(`Card recovery: pool=${pool.size}, repaired students=${repaired}`);
     } catch (err) {
@@ -9490,7 +9514,7 @@
         const key = `haku_mylist_${sid}`;
         try {
           const arr = JSON.parse(localStorage.getItem(key) || '[]').filter(id => !ids.includes(id));
-          localStorage.setItem(key, JSON.stringify(arr));
+          safeLocalStorageSet(key, JSON.stringify(arr));
         } catch (e) {}
         if (currentStudent && currentStudent.id === sid) ids.forEach(id => mylistSet.delete(id));
         // クラウド
@@ -9507,7 +9531,7 @@
         try {
           const d = JSON.parse(localStorage.getItem('haku_lost_cards_report') || '{}');
           if (d.report && d.report[sid]) d.report[sid] = d.report[sid].filter(id => !ids.includes(id));
-          localStorage.setItem('haku_lost_cards_report', JSON.stringify(d));
+          safeLocalStorageSet('haku_lost_cards_report', JSON.stringify(d));
         } catch (e) {}
         renderLostCardsReport();
         updateMylistBadge();
@@ -9552,7 +9576,7 @@
         remSet.add(wordToRemove);
         remSet.add('jlpt_saved_' + encodeURIComponent(wordToRemove));
       }
-      localStorage.setItem(remKey, JSON.stringify(Array.from(remSet)));
+      safeLocalStorageSet(remKey, JSON.stringify(Array.from(remSet)));
     } catch (e) {}
 
     // Remove from jlpt_progress_${studentPrefix}.savedVocab and legacy JLPT keys
@@ -9562,7 +9586,7 @@
         const prog = JSON.parse(localStorage.getItem(progKey) || '{}');
         if (Array.isArray(prog.savedVocab)) {
           prog.savedVocab = prog.savedVocab.filter(v => v && v.word !== wordToRemove && v.id !== idToRemove);
-          localStorage.setItem(progKey, JSON.stringify(prog));
+          safeLocalStorageSet(progKey, JSON.stringify(prog));
         }
       } catch (e) {}
       if (window.UserProgress && typeof window.UserProgress.removeSavedVocab === 'function') {
@@ -9577,9 +9601,9 @@
     const foldersKey = `haku_mylist_folders_${studentPrefix}`;
     const mapKey = `haku_mylist_card_map_${studentPrefix}`;
 
-    localStorage.setItem(key, JSON.stringify(Array.from(mylistSet)));
-    localStorage.setItem(foldersKey, JSON.stringify(mylistFolders));
-    localStorage.setItem(mapKey, JSON.stringify(mylistCardFolderMap));
+    safeLocalStorageSet(key, JSON.stringify(Array.from(mylistSet)));
+    safeLocalStorageSet(foldersKey, JSON.stringify(mylistFolders));
+    safeLocalStorageSet(mapKey, JSON.stringify(mylistCardFolderMap));
 
     const mylistCards = getMylistCards();
     try { recordWordNames(mylistCards); } catch (e) {}
@@ -9601,7 +9625,7 @@
         }
       });
       if (remModified) {
-        localStorage.setItem(remKey, JSON.stringify(Array.from(removedSet)));
+        safeLocalStorageSet(remKey, JSON.stringify(Array.from(removedSet)));
       }
     } catch (e) {}
 
@@ -9683,12 +9707,12 @@
             dedupedStudentCustom.push(sc);
           }
         });
-        localStorage.setItem(`haku_custom_cards_${studentPrefix}`, JSON.stringify(dedupedStudentCustom));
-        localStorage.setItem('haku_all_custom_cards', JSON.stringify(allCustom));
-        localStorage.setItem('haku_vocab_data', JSON.stringify(vocabList));
+        safeLocalStorageSet(`haku_custom_cards_${studentPrefix}`, JSON.stringify(dedupedStudentCustom));
+        safeLocalStorageSet('haku_all_custom_cards', JSON.stringify(allCustom));
+        safeLocalStorageSet('haku_vocab_data', JSON.stringify(vocabList));
       }
       if (progModified) {
-        localStorage.setItem(progKey, JSON.stringify(prog));
+        safeLocalStorageSet(progKey, JSON.stringify(prog));
       }
     } catch (e) {
       console.warn('Unified local sync note:', e);
@@ -10288,7 +10312,7 @@
         total: activeDeck.length,
         timestamp: Date.now()
       };
-      localStorage.setItem('haku_deck_progress_map', JSON.stringify(map));
+      safeLocalStorageSet('haku_deck_progress_map', JSON.stringify(map));
     } catch (e) {}
   }
 
@@ -12102,7 +12126,7 @@
     try { return JSON.parse(localStorage.getItem('haku_word_names') || '{}') || {}; } catch (e) { return {}; }
   }
   function saveWordNameRegistry(reg) {
-    try { localStorage.setItem('haku_word_names', JSON.stringify(reg)); } catch (e) {}
+    try { safeLocalStorageSet('haku_word_names', JSON.stringify(reg)); } catch (e) {}
   }
   function isCustomCardId(id) {
     return typeof id === 'string' && !id.startsWith('class_word_') && !/^card_\d{4}$/.test(id);
@@ -12185,7 +12209,7 @@
         }
         const c = getOnlineDictCache();
         c[word] = { en: en || '(meaning not found — please ask your teacher)', t: Date.now() };
-        try { localStorage.setItem('haku_online_dict_cache', JSON.stringify(c)); } catch (e) {}
+        try { safeLocalStorageSet('haku_online_dict_cache', JSON.stringify(c)); } catch (e) {}
       })
       .catch(() => { onlineLookupFailed.add(word); })
       .finally(() => {
@@ -12700,7 +12724,7 @@
             e.stopPropagation();
             if (!confirm(`生徒「${st.name}」（ID: ${st.id}）を削除しますか？`)) return;
             students = students.filter(s => s.id !== st.id);
-            localStorage.setItem('haku_students', JSON.stringify(students));
+            safeLocalStorageSet('haku_students', JSON.stringify(students));
             renderAdminStudentList();
             showToast(`生徒「${st.name}」を削除しました`);
           });
@@ -13229,14 +13253,14 @@
             const exIdx = stored.findIndex(c => c.id === newCard.id);
             if (exIdx >= 0) stored[exIdx] = newCard;
             else stored.push(newCard);
-            localStorage.setItem('haku_all_custom_cards', JSON.stringify(stored));
+            safeLocalStorageSet('haku_all_custom_cards', JSON.stringify(stored));
 
             // Permanent immutable local archive backup
             const archive = JSON.parse(localStorage.getItem('haku_permanent_custom_archive') || '[]');
             const exAIdx = archive.findIndex(c => c.id === newCard.id);
             if (exAIdx >= 0) archive[exAIdx] = newCard;
             else archive.push(newCard);
-            localStorage.setItem('haku_permanent_custom_archive', JSON.stringify(archive));
+            safeLocalStorageSet('haku_permanent_custom_archive', JSON.stringify(archive));
           } catch (e) {}
 
           const vIdx = vocabList.findIndex(c => c.id === newCard.id);
@@ -13257,7 +13281,7 @@
       }
 
       // どの生徒向けにインポートした場合でも、常にアプリのカスタム辞書マスターに登録
-      localStorage.setItem('haku_vocab_data', JSON.stringify(vocabList));
+      safeLocalStorageSet('haku_vocab_data', JSON.stringify(vocabList));
 
       const syncErrors = [];
 
@@ -13282,7 +13306,7 @@
           if (destFolderId === 'folder_class_words') {
             if (!stFolders.find(f => f.id === 'folder_class_words')) {
               stFolders.unshift({ id: 'folder_class_words', name: destFolderName });
-              localStorage.setItem(foldersKey, JSON.stringify(stFolders));
+              safeLocalStorageSet(foldersKey, JSON.stringify(stFolders));
             }
           }
 
@@ -13291,14 +13315,14 @@
           try { stMap = JSON.parse(localStorage.getItem(mapKey) || '{}'); } catch (e) { stMap = {}; }
           if (destFolderId) {
             addedCardIds.forEach(id => { stMap[id] = destFolderId; });
-            localStorage.setItem(mapKey, JSON.stringify(stMap));
+            safeLocalStorageSet(mapKey, JSON.stringify(stMap));
           }
 
           // Mylist items
           let stSet = [];
           try { stSet = JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) { stSet = []; }
           const setObj = new Set([...stSet, ...addedCardIds]);
-          localStorage.setItem(key, JSON.stringify(Array.from(setObj)));
+          safeLocalStorageSet(key, JSON.stringify(Array.from(setObj)));
 
           // Synchronize to Cloud for this student safely through mutex with await
           if (stId !== 'guest') {
@@ -13314,7 +13338,7 @@
                   studentCustomCards.push(c);
                 }
               });
-              localStorage.setItem(`haku_custom_cards_${stId}`, JSON.stringify(studentCustomCards));
+              safeLocalStorageSet(`haku_custom_cards_${stId}`, JSON.stringify(studentCustomCards));
             } catch (e) {
               const seenFallback = new Set();
               vocabList.forEach(c => {
@@ -13554,7 +13578,7 @@
 
     function handleToggleFurigana() {
       isFuriganaEnabled = !isFuriganaEnabled;
-      localStorage.setItem('haku_furigana_enabled', isFuriganaEnabled ? 'true' : 'false');
+      safeLocalStorageSet('haku_furigana_enabled', isFuriganaEnabled ? 'true' : 'false');
       updateFuriganaUi();
       showToast(isFuriganaEnabled ? 'ふりがなを表示します（ON）' : 'ふりがなを非表示にしました（OFF）');
     }
@@ -13578,7 +13602,7 @@
 
     function handleToggleAutoAudio() {
       isAutoAudioEnabled = !isAutoAudioEnabled;
-      localStorage.setItem('haku_auto_audio_enabled', isAutoAudioEnabled ? 'true' : 'false');
+      safeLocalStorageSet('haku_auto_audio_enabled', isAutoAudioEnabled ? 'true' : 'false');
       updateAutoAudioUi();
       showToast(isAutoAudioEnabled ? '音声自動再生を有効にしました（ON 🔊）' : '音声自動再生を解除しました（OFF 🔇）');
       if (isAutoAudioEnabled && activeDeck[currentIndex]) {
@@ -14250,7 +14274,7 @@
     if (btnToggleMulti) {
       btnToggleMulti.addEventListener('click', () => {
         isMultilingualEnabled = !isMultilingualEnabled;
-        localStorage.setItem('haku_multilingual_quiz', isMultilingualEnabled ? 'true' : 'false');
+        safeLocalStorageSet('haku_multilingual_quiz', isMultilingualEnabled ? 'true' : 'false');
         updateMultilingualButtonUI();
         renderQuizQuestion();
         showToast(isMultilingualEnabled ? '🌐 多言語ヒント: ON（表示中）' : '🌐 多言語ヒント: OFF（日本語のみ）');
@@ -14332,7 +14356,7 @@
       selectMylistSortElem.value = mylistSortOrder;
       selectMylistSortElem.addEventListener('change', (e) => {
         mylistSortOrder = e.target.value;
-        localStorage.setItem('haku_mylist_sort_order', mylistSortOrder);
+        safeLocalStorageSet('haku_mylist_sort_order', mylistSortOrder);
         renderMylistItems();
       });
     }
@@ -14458,7 +14482,7 @@
         if (!teacherUser) {
           teacherUser = { id: 'haku', name: 'ハク先生', lang: 'ja', passcode: 'ppooiillkk' };
           students.unshift(teacherUser);
-          localStorage.setItem('haku_students', JSON.stringify(students));
+          safeLocalStorageSet('haku_students', JSON.stringify(students));
         }
         setStudent(teacherUser);
         document.getElementById('loginModal').classList.add('hidden');
@@ -14483,10 +14507,10 @@
             if (!student) {
               student = { id: studentIdInput, name: `生徒${studentIdInput}`, lang: 'en', passcode: passcodeInput };
               students.push(student);
-              localStorage.setItem('haku_students', JSON.stringify(students));
+              safeLocalStorageSet('haku_students', JSON.stringify(students));
             } else {
               student.passcode = passcodeInput;
-              localStorage.setItem('haku_students', JSON.stringify(students));
+              safeLocalStorageSet('haku_students', JSON.stringify(students));
             }
           }
         } catch (authErr) {
@@ -14587,7 +14611,7 @@
         };
 
         students.push(newStudent);
-        localStorage.setItem('haku_students', JSON.stringify(students));
+        safeLocalStorageSet('haku_students', JSON.stringify(students));
         if (typeof MASTER_STUDENT_PASSCODES !== 'undefined') {
           MASTER_STUDENT_PASSCODES[idVal] = pinVal;
         }
@@ -14596,7 +14620,7 @@
         const CLASS_FOLDER_ID = 'folder_class_words';
         const CLASS_FOLDER_NAME = '授業で習った言葉';
         const foldersKey = `haku_mylist_folders_${idVal}`;
-        localStorage.setItem(foldersKey, JSON.stringify([{ id: CLASS_FOLDER_ID, name: CLASS_FOLDER_NAME }]));
+        safeLocalStorageSet(foldersKey, JSON.stringify([{ id: CLASS_FOLDER_ID, name: CLASS_FOLDER_NAME }]));
 
         // ☁️ Automatically provision Firebase Cloud Auth account behind the scenes
         try {
@@ -14685,7 +14709,7 @@
         if (idx !== -1) {
           students[idx] = { ...studentBeingEdited };
         }
-        localStorage.setItem('haku_students', JSON.stringify(students));
+        safeLocalStorageSet('haku_students', JSON.stringify(students));
 
         // If currently logged-in student is this student, update session info
         if (currentStudent && currentStudent.id === studentId) {

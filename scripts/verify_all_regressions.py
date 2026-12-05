@@ -1956,6 +1956,22 @@ window.addEventListener('load', function() {
         ok("G28: 板書(js/lesson_hub.js & Stage1全6課)＆直接ペン 6層空中直線ワープ遮断（buttons===0即終了・pointerId固定・lostpointercapture/window pointerup・筆圧離脱・120pxワープ遮断・Coalescedベジェ） (FIX-044) OK")
 
     # -----------------------------------------------------------------
+    # [G29] フラッシュカード localStorage 5MB上限(QuotaExceededError)起動クラッシュ完全根治 ＆ 3.3MB重複キャッシュ廃止 (FIX-045)
+    # -----------------------------------------------------------------
+    g29_issues = []
+    if 'function safeLocalStorageSet(key, value)' not in app_js:
+        g29_issues.append("js/app.js に QuotaExceededError 防御ヘルパー safeLocalStorageSet が欠落しています")
+    if "if (key === 'haku_vocab_data')" not in app_js or "localStorage.removeItem('haku_vocab_data')" not in app_js:
+        g29_issues.append("js/app.js に 3.3MB重複キャッシュ haku_vocab_data の保存禁止＆自動解放ガードが欠落しています")
+    raw_ls_calls = app_js.count('localStorage.setItem(')
+    if raw_ls_calls > 2:
+        g29_issues.append(f"js/app.js に safeLocalStorageSet を経由しない未保護の localStorage.setItem が残存しています ({raw_ls_calls}件 > 2件)")
+    if g29_issues:
+        fail("G29: フラッシュカード localStorage 5MB上限(QuotaExceededError)起動クラッシュ完全根治 (FIX-045)", "; ".join(g29_issues[:5]))
+    else:
+        ok("G29: フラッシュカード localStorage 5MB上限(QuotaExceededError)完全根治（全81箇所safeLocalStorageSet保護・3.3MB重複haku_vocab_data自動解放＆保存廃止・満杯時クラッシュ0件） (FIX-045) OK")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

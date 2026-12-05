@@ -1,7 +1,7 @@
 {
   "version": "2026-12-06",
-  "min_protected_fixes": 44,
-  "min_regression_checks": 57,
+  "min_protected_fixes": 45,
+  "min_regression_checks": 58,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -268,6 +268,12 @@
       "category": "板書(js/lesson_hub.js & Stage 1全6課)＆直接ペン 6層「空中直線ワープ／クモの巣バグ」完全遮断ガード",
       "requirement": "ペンタブでペン先を浮かせた際のpointerup取りこぼしやトラックパッド・別ポインタ混線による空中直線接続（クモの巣・画面端への急ワープ）をゼロにするため、js/lesson_hub.js（およびpublic同期）と01_Stage1/Stage1-Lesson1〜6.htmlの板書・直接ペンの両方に①毎move/Coalescedイベントでの(buttons&1)===0&&(buttons&32)===0即終了、②activePointerId/activePid固定、③lostpointercapture・window pointerup・window blurでの強制終了、④アナログ筆圧離脱(<0.008)検知、⑤1フレーム120px超(distSq>14400)ワープ遮断、⑥getCoalescedEvents()+ベジェ補間を常時有効化すること",
       "automated_check": "verify_all_regressions.py:G28"
+    },
+    {
+      "id": "FIX-045",
+      "category": "フラッシュカード localStorage 5MB上限(QuotaExceededError)起動クラッシュ完全根治 ＆ 3.3MB重複キャッシュ(haku_vocab_data)自動解放",
+      "requirement": "ペンタブ板書や生徒データ蓄積でブラウザlocalStorageが5MB上限付近になった際に、js/app.jsのinitData()が3.3MBもの重複シードデータ(haku_vocab_data)を無保護localStorage.setItem()で書き込んでQuotaExceededErrorでクラッシュし、フォルダ空＆初期ダミー『単語 / 1 / 50』のままフリーズする不具合を根治すること。js/app.jsの全81箇所の書き込みをsafeLocalStorageSet()で保護し、haku_vocab_dataの重複保存を廃止・起動時に既存キャッシュを自動削除して空き容量を解放すること",
+      "automated_check": "verify_all_regressions.py:G29"
     }
   ]
 }
