@@ -2142,42 +2142,67 @@ rt {
     align-items: center;
     gap: 5px;
     flex-wrap: wrap;
-    background: rgba(15, 23, 42, 0.92);
-    color: #FFFFFF;
-    padding: 6px 11px;
+    background: rgba(255, 255, 255, 0.96);
+    color: #132A2E;
+    padding: 5px 10px;
     border-radius: 14px;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+    border: 1.5px solid #B6DCE3;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 8px 22px rgba(0, 48, 56, 0.18);
   }
   .lesson-viewer-overlay-bar button {
-    background: rgba(255, 255, 255, 0.15);
-    color: #FFFFFF;
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    border-radius: 999px;
-    padding: 4px 9px;
+    background: #FFFFFF;
+    color: #24464D;
+    border: 1px solid #D0E3E8;
+    border-radius: 8px;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     font-size: 0.73rem;
     font-weight: 800;
     cursor: pointer;
-    transition: opacity 0.15s, transform 0.1s;
+    transition: opacity 0.15s, background 0.14s, border-color 0.14s;
+  }
+  .lesson-viewer-overlay-bar button:hover {
+    background: #EBF8F5;
+    border-color: #008698;
   }
   .lesson-viewer-overlay-bar button:disabled {
-    opacity: 0.38;
+    opacity: 0.35;
     cursor: not-allowed;
   }
   .lesson-viewer-overlay-bar button.active {
-    background: #FFFFFF;
-    color: #0F172A;
-    box-shadow: 0 0 0 2px #FACC15;
+    background: #EBF8F5;
+    color: #004751;
+    border-color: #008698;
+    box-shadow: 0 2px 6px rgba(0, 134, 152, 0.2);
+  }
+  .lesson-viewer-overlay-bar .lv-ov-done-btn {
+    width: auto;
+    padding: 0 11px;
+    background: #005864;
+    border-color: #005864;
+    color: #FFFFFF;
+    border-radius: 999px;
+    gap: 4px;
+  }
+  .lesson-viewer-overlay-bar .lv-ov-done-btn:hover {
+    background: #004751;
   }
   .lesson-viewer-wb-dock {
     width: 45%;
-    min-width: 360px;
+    min-width: 380px;
     max-width: 680px;
     height: 100%;
-    border-left: 3px solid #006E7F;
-    background: #F1F5F9;
+    border-left: 2px solid #B6DCE3;
+    background: #FFFFFF;
     display: none;
     flex-direction: column;
     overflow: hidden;
+    position: relative;
   }
   .lesson-viewer-wb-dock.wb-maximized {
     width: 100% !important;
@@ -2192,23 +2217,95 @@ rt {
       min-width: 0;
       height: 48%;
       border-left: none;
-      border-top: 3px solid #006E7F;
+      border-top: 2px solid #B6DCE3;
     }
   }
   .lv-wb-btn {
     background: #FFFFFF;
-    border: 1.5px solid #CBD5E1;
+    border: 1px solid #D0E3E8;
     border-radius: 8px;
-    padding: 4px 8px;
+    min-width: 30px;
+    height: 30px;
+    padding: 0 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     font-size: 0.74rem;
     font-weight: 800;
-    color: #1E293B;
+    color: #24464D;
     cursor: pointer;
+    transition: 0.14s;
   }
+  .lv-wb-btn:hover { background: #EBF8F5; border-color: #008698; }
   .lv-wb-btn.active {
-    background: #1E5989;
+    background: #004751;
     color: #FFFFFF;
-    border-color: #1E5989;
+    border-color: #004751;
+  }
+  .lv-wb-color-btn {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border-radius: 8px;
+    border: 1.5px solid transparent;
+    background: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.14s;
+  }
+  .lv-wb-color-btn:hover { background: #E9F4F6; }
+  .lv-wb-color-btn.active {
+    background: #FFFFFF;
+    border-color: #008698;
+    box-shadow: 0 2px 6px rgba(0, 134, 152, 0.18);
+  }
+  .lv-wb-sep { width: 1px; height: 20px; background: #D0E3E8; margin: 0 2px; flex-shrink: 0; }
+  .lv-wb-faq-mini {
+    margin-left: auto;
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    border: 1px solid #BFD8DF;
+    background: #FFFFFF;
+    color: #3B595F;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.14s;
+  }
+  .lv-wb-faq-mini:hover { background: #EBF8F5; color: #004751; border-color: #008698; }
+  .lv-wb-settings-popover {
+    display: none;
+    position: absolute;
+    top: 86px;
+    right: 12px;
+    width: 296px;
+    max-width: calc(100% - 24px);
+    background: #FFFFFF;
+    border: 1.5px solid #008698;
+    border-radius: 14px;
+    padding: 12px 14px;
+    box-shadow: 0 14px 32px rgba(0, 48, 56, 0.22);
+    z-index: 45;
+  }
+  .lv-wb-settings-popover.open { display: block; }
+  .lv-wb-pop-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 9px;
+    background: #F7FCFB;
+    border: 1px solid #D8EAEE;
+    border-radius: 8px;
+    margin-bottom: 6px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #132A2E;
+    cursor: pointer;
   }
 
   /* ---- ビジネス敬語マスター スタイル ---- */
@@ -4406,85 +4503,159 @@ rt {
         <iframe id="lesson-viewer-iframe" class="lesson-viewer-iframe" src="about:blank" title="Lesson Content"></iframe>
         <canvas id="lesson-viewer-overlay-canvas" class="lesson-viewer-overlay-canvas" width="1200" height="900"></canvas>
         <div id="lesson-viewer-overlay-bar" class="lesson-viewer-overlay-bar">
-          <span id="lv-ov-student-scope-badge" style="font-size:0.70rem; font-weight:800; color:#A7F3D0; background:rgba(16,185,129,0.22); border:1px solid rgba(110,231,183,0.45); padding:2px 8px; border-radius:999px;" title="この書き込みはテキスト本体には上書きされず、他の生徒の画面や別の生徒へ切り替えた画面には一切表示されません">🔒 他生徒には非表示</span>
-          <button type="button" class="lv-ov-tool-btn active" onclick="setLvOverlayTool('pen', '#E11D48', this)">🔴 赤ペン</button>
-          <button type="button" class="lv-ov-tool-btn" onclick="setLvOverlayTool('pen', '#0284C7', this)">🔵 青ペン</button>
-          <button type="button" class="lv-ov-tool-btn" onclick="setLvOverlayTool('pen', '#1E293B', this)">⚫ 黒ペン</button>
-          <button type="button" class="lv-ov-tool-btn" style="border-color:#FDE047;" onclick="setLvOverlayTool('highlighter', '#FACC15', this)" title="文字が透けて読める黄色蛍光マーカー（Shiftを押しながら引くと真っ直ぐな直線になります）">🖍️ 黄マーカー</button>
-          <button type="button" class="lv-ov-tool-btn" style="border-color:#F9A8D4;" onclick="setLvOverlayTool('highlighter', '#F472B6', this)" title="文字が透けて読めるピンク蛍光マーカー">🩷 桃マーカー</button>
-          <button type="button" class="lv-ov-tool-btn" style="border-color:#86EFAC;" onclick="setLvOverlayTool('highlighter', '#4ADE80', this)" title="文字が透けて読める緑蛍光マーカー">🟢 緑マーカー</button>
-          <select onchange="setLvOverlaySize(this.value)" style="padding:3px 6px; border-radius:999px; border:1px solid rgba(255,255,255,0.35); background:rgba(255,255,255,0.16); color:#FFF; font-size:0.72rem; font-weight:800; cursor:pointer;" title="ペン・マーカーの太さ">
-            <option value="2.2" style="color:#0F172A;">細</option>
-            <option value="3.5" selected style="color:#0F172A;">標準</option>
-            <option value="5.8" style="color:#0F172A;">太</option>
+          <span id="lv-ov-student-scope-badge" style="font-size:0.68rem; font-weight:800; color:#005864; background:#EBF8F5; border:1px solid #7ACBC1; padding:2px 8px; border-radius:999px;" title="この書き込みはテキスト本体には上書きされず、他の生徒の画面や別の生徒へ切り替えた画面には一切表示されません">他生徒非表示</span>
+          <!-- 確定パレット1（黄色・黒なし：4色・C2色アイコン） -->
+          <button type="button" class="lv-ov-tool-btn active" onclick="setLvOverlayTool('pen', '#D64F72', this)" title="ローズピンク">
+            <svg width="20" height="20" viewBox="0 0 32 32" fill="none"><path d="M5 24.5 C12 22.5, 22.5 13.5, 23 7.8 C23.3 5.2, 20.6 4.4, 18.2 6.6 C14.5 10, 10.8 18.8, 12.6 22.8 C14.2 26.2, 21.8 25.8, 25.8 21.6 C27.2 20, 26.4 18.2, 24.5 19" stroke="#D64F72" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button type="button" class="lv-ov-tool-btn" onclick="setLvOverlayTool('pen', '#2E6F9E', this)" title="スレートブルー">
+            <svg width="20" height="20" viewBox="0 0 32 32" fill="none"><path d="M5 24.5 C12 22.5, 22.5 13.5, 23 7.8 C23.3 5.2, 20.6 4.4, 18.2 6.6 C14.5 10, 10.8 18.8, 12.6 22.8 C14.2 26.2, 21.8 25.8, 25.8 21.6 C27.2 20, 26.4 18.2, 24.5 19" stroke="#2E6F9E" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <span class="lv-wb-sep"></span>
+          <button type="button" class="lv-ov-tool-btn" onclick="setLvOverlayTool('highlighter', '#F9A8D4', this)" title="マイルド桃蛍光マーカー（文字が透けて読めます）">
+            <svg width="20" height="20" viewBox="0 0 32 32" fill="none"><path d="M6 22 L24 8" stroke="#F9A8D4" stroke-opacity="0.78" stroke-width="8.5" stroke-linecap="round"/><path d="M7.5 23.5 L25.5 9.5" stroke="#EC4899" stroke-opacity="0.88" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+          <button type="button" class="lv-ov-tool-btn" onclick="setLvOverlayTool('highlighter', '#7DD3FC', this)" title="マイルド空蛍光マーカー（文字が透けて読めます）">
+            <svg width="20" height="20" viewBox="0 0 32 32" fill="none"><path d="M6 22 L24 8" stroke="#7DD3FC" stroke-opacity="0.78" stroke-width="8.5" stroke-linecap="round"/><path d="M7.5 23.5 L25.5 9.5" stroke="#0284C7" stroke-opacity="0.85" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+          <span class="lv-wb-sep"></span>
+          <select onchange="setLvOverlaySize(this.value)" style="height:30px; padding:0 6px; border-radius:8px; border:1px solid #D0E3E8; background:#FFFFFF; color:#132A2E; font-size:0.72rem; font-weight:700; cursor:pointer;" title="ペン・マーカーの太さ">
+            <option value="2.2">細</option>
+            <option value="3.5" selected>標準</option>
+            <option value="5.8">太</option>
           </select>
-          <button type="button" class="lv-ov-tool-btn" onclick="setLvOverlayTool('eraser', '', this)">🧹 消しゴム</button>
-          <button type="button" id="lv-ov-undo-btn" onclick="undoLvOverlayCanvas()" disabled title="1つ戻る (Cmd+Z / Ctrl+Z)">↩️ 戻る</button>
-          <button type="button" id="lv-ov-redo-btn" onclick="redoLvOverlayCanvas()" disabled title="1つ進む (Cmd+Shift+Z)">↪️ 進む</button>
-          <button type="button" onclick="clearLvOverlayCanvas()" title="全消去（間違えて押しても『↩️戻る』で復元できます）">🗑️ 全消去</button>
-          <button type="button" style="background:#10B981; border-color:#10B981;" onclick="toggleLessonViewerOverlayPen()">👆 スクロールに戻る</button>
+          <button type="button" class="lv-ov-tool-btn" onclick="setLvOverlayTool('eraser', '', this)" title="消しゴム" aria-label="消しゴム">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>
+          </button>
+          <button type="button" id="lv-ov-undo-btn" onclick="undoLvOverlayCanvas()" disabled title="1つ戻る (Cmd+Z / Ctrl+Z)" aria-label="戻る">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+          </button>
+          <button type="button" id="lv-ov-redo-btn" onclick="redoLvOverlayCanvas()" disabled title="1つ進む (Cmd+Shift+Z)" aria-label="進む">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3L21 13"/></svg>
+          </button>
+          <button type="button" onclick="clearLvOverlayCanvas()" title="全消去（戻るで復元可能）" aria-label="全消去">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+          </button>
+          <button type="button" class="lv-ov-done-btn" onclick="toggleLessonViewerOverlayPen()" title="スクロールに戻る">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            <span>終了</span>
+          </button>
         </div>
       </div>
 
-      <!-- 先生用：テキスト横並びペンタブ黒板ドック -->
+      <!-- 先生用：画面分割ペンタブ板書（新クリーンデザイン・C2色アイコン・2B鉛筆Aデフォルト・3設定は小?設定内） -->
       <div id="lesson-viewer-wb-dock" class="lesson-viewer-wb-dock">
-        <div style="background:#143D5E; color:#FFFFFF; padding:7px 12px; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-          <span style="font-size:0.8rem; font-weight:800;">🎨 授業板書ボード（筆圧対応）</span>
-          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-            <button type="button" id="lv-wb-maximize-btn" onclick="toggleLvSplitWbMaximize()" style="background:#0284C7; border:1px solid #7DD3FC; color:#FFF; border-radius:999px; padding:2px 10px; font-size:0.73rem; font-weight:800; cursor:pointer;" title="黒板を画面いっぱいに広げてペンタブ全体と位置を合わせやすくします">⛶ 黒板を最大化</button>
-            <button type="button" onclick="toggleLessonViewerSplitBoard()" style="background:rgba(255,255,255,0.16); border:1px solid rgba(255,255,255,0.35); color:#FFF; border-radius:999px; padding:2px 10px; font-size:0.74rem; font-weight:800; cursor:pointer;">閉じる ✕</button>
+        <div style="background:#004751; color:#FFFFFF; padding:8px 12px; display:flex; align-items:center; justify-content:space-between; gap:8px;">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="12.5" rx="2.5"/><path d="M12 16v4.5"/><path d="M8.5 20.5h7"/></svg>
+            <span style="font-size:0.82rem; font-weight:800;">授業板書</span>
+            <button type="button" id="lv-wb-pencil-pill" onclick="toggleLvSplitWbPencilMode(!(_lvSplitWbInstance && _lvSplitWbInstance.pencilMode))" style="background:#FFF4C2; color:#132A2E; border:none; border-radius:999px; padding:2px 9px; font-size:0.7rem; font-weight:800; cursor:pointer;" title="2B鉛筆タッチ ⇄ なめらかペン切替">2B 鉛筆</button>
+          </div>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <button type="button" id="lv-wb-maximize-btn" onclick="toggleLvSplitWbMaximize()" style="width:28px; height:28px; display:inline-flex; align-items:center; justify-content:center; background:rgba(255,255,255,0.14); border:1px solid rgba(255,255,255,0.3); color:#FFF; border-radius:8px; cursor:pointer;" title="黒板を最大化 / 横並びに戻す" aria-label="最大化">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            </button>
+            <button type="button" onclick="toggleLessonViewerSplitBoard()" style="width:28px; height:28px; display:inline-flex; align-items:center; justify-content:center; background:rgba(255,255,255,0.14); border:1px solid rgba(255,255,255,0.3); color:#FFF; border-radius:8px; cursor:pointer;" title="板書を閉じる" aria-label="閉じる">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
           </div>
         </div>
-        <div style="padding:8px 10px; background:#E2E8F0; display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
-          <button type="button" class="lv-wb-btn active" onclick="setLvSplitWbTool('pen', '#1E293B', this)">🖊️黒</button>
-          <button type="button" class="lv-wb-btn" onclick="setLvSplitWbTool('pen', '#E11D48', this)">🖊️赤</button>
-          <button type="button" class="lv-wb-btn" onclick="setLvSplitWbTool('pen', '#0284C7', this)">🖊️青</button>
-          <button type="button" class="lv-wb-btn" onclick="setLvSplitWbTool('pen', '#059669', this)">🖊️緑</button>
-          <button type="button" class="lv-wb-btn" onclick="setLvSplitWbTool('highlighter', '#FACC15', this)">🖍️黄蛍光</button>
-          <button type="button" class="lv-wb-btn" onclick="setLvSplitWbTool('highlighter', '#F472B6', this)">🩷桃蛍光</button>
-          <button type="button" class="lv-wb-btn" onclick="setLvSplitWbTool('eraser', '#FFFDF9', this)">🧹消去</button>
-          <select onchange="setLvSplitWbSize(this.value)" style="padding:3px 6px; border-radius:7px; border:1px solid #CBD5E1; font-size:0.74rem; font-weight:700;">
+        <div style="padding:7px 10px; background:#F6FAFB; border-bottom:1px solid #D8EAEE; display:flex; align-items:center; gap:4px; flex-wrap:wrap;">
+          <!-- C2色アイコン：ペン4色（筆記体クルン ℓ） -->
+          <button type="button" class="lv-wb-color-btn active" onclick="setLvSplitWbTool('pen', '#2B343B', this)" title="黒（グラファイト）">
+            <svg width="21" height="21" viewBox="0 0 32 32" fill="none"><path d="M5 24.5 C12 22.5, 22.5 13.5, 23 7.8 C23.3 5.2, 20.6 4.4, 18.2 6.6 C14.5 10, 10.8 18.8, 12.6 22.8 C14.2 26.2, 21.8 25.8, 25.8 21.6 C27.2 20, 26.4 18.2, 24.5 19" stroke="#2B343B" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button type="button" class="lv-wb-color-btn" onclick="setLvSplitWbTool('pen', '#D64F72', this)" title="赤（ローズピンク）">
+            <svg width="21" height="21" viewBox="0 0 32 32" fill="none"><path d="M5 24.5 C12 22.5, 22.5 13.5, 23 7.8 C23.3 5.2, 20.6 4.4, 18.2 6.6 C14.5 10, 10.8 18.8, 12.6 22.8 C14.2 26.2, 21.8 25.8, 25.8 21.6 C27.2 20, 26.4 18.2, 24.5 19" stroke="#D64F72" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button type="button" class="lv-wb-color-btn" onclick="setLvSplitWbTool('pen', '#2E6F9E', this)" title="青（スレートブルー）">
+            <svg width="21" height="21" viewBox="0 0 32 32" fill="none"><path d="M5 24.5 C12 22.5, 22.5 13.5, 23 7.8 C23.3 5.2, 20.6 4.4, 18.2 6.6 C14.5 10, 10.8 18.8, 12.6 22.8 C14.2 26.2, 21.8 25.8, 25.8 21.6 C27.2 20, 26.4 18.2, 24.5 19" stroke="#2E6F9E" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button type="button" class="lv-wb-color-btn" onclick="setLvSplitWbTool('pen', '#1E8A68', this)" title="緑（フォレストグリーン）">
+            <svg width="21" height="21" viewBox="0 0 32 32" fill="none"><path d="M5 24.5 C12 22.5, 22.5 13.5, 23 7.8 C23.3 5.2, 20.6 4.4, 18.2 6.6 C14.5 10, 10.8 18.8, 12.6 22.8 C14.2 26.2, 21.8 25.8, 25.8 21.6 C27.2 20, 26.4 18.2, 24.5 19" stroke="#1E8A68" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <span class="lv-wb-sep"></span>
+          <!-- C2色アイコン：蛍光2色（斜めマーカー帯） -->
+          <button type="button" class="lv-wb-color-btn" onclick="setLvSplitWbTool('highlighter', '#FACC15', this)" title="黄蛍光">
+            <svg width="21" height="21" viewBox="0 0 32 32" fill="none"><path d="M6 22 L24 8" stroke="#FACC15" stroke-opacity="0.64" stroke-width="8.5" stroke-linecap="round"/><path d="M7.5 23.5 L25.5 9.5" stroke="#EAB308" stroke-opacity="0.9" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+          <button type="button" class="lv-wb-color-btn" onclick="setLvSplitWbTool('highlighter', '#F472B6', this)" title="桃蛍光">
+            <svg width="21" height="21" viewBox="0 0 32 32" fill="none"><path d="M6 22 L24 8" stroke="#F472B6" stroke-opacity="0.60" stroke-width="8.5" stroke-linecap="round"/><path d="M7.5 23.5 L25.5 9.5" stroke="#EC4899" stroke-opacity="0.88" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+          <span class="lv-wb-sep"></span>
+          <!-- 統一ラインSVGアイコン群（絵文字ゼロ） -->
+          <button type="button" class="lv-wb-btn" onclick="setLvSplitWbTool('eraser', '#FFFDF9', this)" title="消しゴム" aria-label="消しゴム">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>
+          </button>
+          <button type="button" class="lv-wb-btn" onclick="stampLvSplitWbText()" title="文字入力（Klee One）" aria-label="文字入力">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+          </button>
+          <select onchange="setLvSplitWbSize(this.value)" style="height:30px; padding:0 5px; border-radius:8px; border:1px solid #D0E3E8; background:#FFFFFF; color:#132A2E; font-size:0.72rem; font-weight:700;">
             <option value="2.2">細</option>
             <option value="3.2" selected>標準</option>
             <option value="5.5">太</option>
           </select>
-          <select onchange="setLvSplitWbBg(this.value)" style="padding:3px 6px; border-radius:7px; border:1px solid #CBD5E1; font-size:0.74rem; font-weight:700;">
+          <select onchange="setLvSplitWbBg(this.value)" style="height:30px; padding:0 5px; border-radius:8px; border:1px solid #D0E3E8; background:#FFFFFF; color:#132A2E; font-size:0.72rem; font-weight:700;">
             <option value="lined" selected>横罫</option>
             <option value="plain">白紙</option>
             <option value="grid">方眼</option>
             <option value="kanji">漢字マス</option>
           </select>
-          <button type="button" class="lv-wb-btn" onclick="stampLvSplitWbText()">🔤文字</button>
-          <button type="button" class="lv-wb-btn" onclick="undoLvSplitWb()">↩️</button>
-          <button type="button" class="lv-wb-btn" onclick="redoLvSplitWb()">↪️</button>
-          <button type="button" class="lv-wb-btn" onclick="clearLvSplitWb()">🗑️</button>
-          <label style="display:inline-flex; align-items:center; gap:3px; font-size:0.71rem; font-weight:800; color:#0F172A; background:#E0F2FE; border:1px solid #7DD3FC; padding:2px 7px; border-radius:999px; cursor:pointer;" title="ペン先が浮いている微弱な反応で線が出るのを防ぎ、しっかり接地した瞬間から書き始めます">
-            <input type="checkbox" id="lv-wb-opt-firmcontact" checked onchange="toggleLvSplitWbFirmContact(this.checked)" />
-            <span>🎯しっかり接地</span>
-          </label>
-          <label style="display:inline-flex; align-items:center; gap:3px; font-size:0.71rem; font-weight:800; color:#0F172A; background:#FEF9C3; border:1px solid #FDE047; padding:2px 7px; border-radius:999px; cursor:pointer;" title="板タブの手ブレをなめらかに補正します">
-            <input type="checkbox" id="lv-wb-opt-smoothing" checked onchange="toggleLvSplitWbSmoothing(this.checked)" />
-            <span>✨美文字</span>
-          </label>
-          <label style="display:inline-flex; align-items:center; gap:3px; font-size:0.71rem; font-weight:800; color:#0F172A; background:#ECFDF5; border:1px solid #6EE7B7; padding:2px 7px; border-radius:999px; cursor:pointer;" title="手のひらタッチやMacBookトラックパッドの割り込み誤反応を防ぎます">
-            <input type="checkbox" id="lv-wb-opt-palmguard" checked onchange="toggleLvSplitWbPalmGuard(this.checked)" />
-            <span>✋誤反応防止</span>
-          </label>
-          <button type="button" class="lv-wb-btn" style="background:#EFF6FF; color:#1D4ED8; border-color:#93C5FD;" onclick="if(window.LessonHub && window.LessonHub.openPenTabletFaqModal) window.LessonHub.openPenTabletFaqModal()">❓ペンタブFAQ</button>
+          <span class="lv-wb-sep"></span>
+          <button type="button" class="lv-wb-btn" onclick="undoLvSplitWb()" title="1つ戻る" aria-label="戻る">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+          </button>
+          <button type="button" class="lv-wb-btn" onclick="redoLvSplitWb()" title="1つ進む" aria-label="進む">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3L21 13"/></svg>
+          </button>
+          <button type="button" class="lv-wb-btn" onclick="clearLvSplitWb()" title="このページを全消去" aria-label="全消去">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+          </button>
+          <!-- 小さなFAQ＆設定ボタン（しっかり接地・美文字・誤反応防止・2B鉛筆・ペンタブFAQを格納） -->
+          <button type="button" class="lv-wb-faq-mini" onclick="toggleLvWbSettingsPopover()" title="ペンタブ設定 ＆ FAQ" aria-label="設定とFAQ">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </button>
         </div>
-        <div id="lv-wb-page-pills" style="padding:6px 10px; background:#F8FAFC; border-bottom:1px solid #CBD5E1; display:flex; align-items:center; gap:5px; flex-wrap:wrap;"></div>
-        <div style="flex:1; padding:8px; overflow:auto; display:flex; align-items:center; justify-content:center; background:#E2E8F0;">
-          <div style="width:100%; background:#FFFDF9; border:2px solid #94A3B8; border-radius:10px; overflow:hidden; box-shadow:0 4px 12px rgba(0,0,0,0.08);">
+        <!-- 小さな?アイコンから開く設定＆FAQポップオーバー（3項目はすべてデフォルトON） -->
+        <div id="lv-wb-settings-popover" class="lv-wb-settings-popover">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+            <span style="font-size:0.8rem; font-weight:800; color:#004751;">板書・ペンタブ設定（標準ON）</span>
+            <button type="button" class="lv-wb-btn" style="width:24px; height:24px; min-width:24px;" onclick="toggleLvWbSettingsPopover(false)" aria-label="閉じる">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+          <label class="lv-wb-pop-row" title="ペン先が浮いている微弱な反応で線が出るのを防ぎ、しっかり接地した瞬間から書き始めます">
+            <span>しっかり接地（ズレ防止）</span>
+            <input type="checkbox" id="lv-wb-opt-firmcontact" checked onchange="toggleLvSplitWbFirmContact(this.checked)" />
+          </label>
+          <label class="lv-wb-pop-row" title="板タブの手ブレをなめらかに補正します">
+            <span>美文字補正（手ブレ軽減）</span>
+            <input type="checkbox" id="lv-wb-opt-smoothing" checked onchange="toggleLvSplitWbSmoothing(this.checked)" />
+          </label>
+          <label class="lv-wb-pop-row" title="手のひらタッチやMacBookトラックパッドの割り込み誤反応を防ぎます">
+            <span>誤反応防止（手・トラックパッド）</span>
+            <input type="checkbox" id="lv-wb-opt-palmguard" checked onchange="toggleLvSplitWbPalmGuard(this.checked)" />
+          </label>
+          <label class="lv-wb-pop-row" title="2B鉛筆の紙目グレイン表現をON/OFFします">
+            <span>2B 鉛筆タッチ（紙目質感）</span>
+            <input type="checkbox" id="lv-wb-opt-pencil" checked onchange="toggleLvSplitWbPencilMode(this.checked)" />
+          </label>
+          <button type="button" style="width:100%; margin-top:4px; padding:7px 10px; border-radius:9px; border:1px solid #008698; background:#EBF8F5; color:#004751; font-size:0.75rem; font-weight:800; cursor:pointer;" onclick="toggleLvWbSettingsPopover(false); if(window.LessonHub && window.LessonHub.openPenTabletFaqModal) window.LessonHub.openPenTabletFaqModal()">ペンタブ設定ガイド・FAQを開く</button>
+        </div>
+        <div id="lv-wb-page-pills" style="padding:6px 10px; background:#FFFFFF; border-bottom:1px solid #E5F0F2; display:flex; align-items:center; gap:5px; flex-wrap:wrap;"></div>
+        <div style="flex:1; padding:8px; overflow:auto; display:flex; align-items:center; justify-content:center; background:#F0F6F7;">
+          <div style="width:100%; background:#FFFDF9; border:1.5px solid #C4DFE6; border-radius:10px; overflow:hidden; box-shadow:0 4px 12px rgba(0,48,56,0.06);">
             <canvas id="lesson-viewer-wb-canvas" width="900" height="620" style="width:100%; height:auto; display:block; touch-action:none; cursor:crosshair;"></canvas>
           </div>
         </div>
-        <div style="padding:8px 12px; background:#FFFFFF; border-top:1.5px solid #CBD5E1; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+        <div style="padding:8px 12px; background:#F6FAFB; border-top:1px solid #D8EAEE; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
           <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-            <span style="font-size:0.76rem; font-weight:800; color:#143D5E;">👤 保存先生徒：</span>
-            <select id="lv-wb-student-select" onchange="if(window.AppAuth && window.AppAuth.hasTeacherSession && window.AppAuth.hasTeacherSession()) window.AppAuth.switchTeacherTargetStudent(this.value)" style="padding:5px 8px; border-radius:8px; border:1.5px solid #80BFE0; font-size:0.78rem; font-weight:800; color:#143D5E;"></select>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3B595F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <select id="lv-wb-student-select" onchange="if(window.AppAuth && window.AppAuth.hasTeacherSession && window.AppAuth.hasTeacherSession()) window.AppAuth.switchTeacherTargetStudent(this.value)" style="padding:5px 8px; border-radius:8px; border:1px solid #BFD8DF; background:#FFFFFF; font-size:0.76rem; font-weight:700; color:#132A2E;"></select>
           </div>
-          <button type="button" onclick="saveLessonViewerBoardToStudent()" style="background:#1486AD; color:#FFFFFF; border:none; border-radius:9px; padding:7px 14px; font-size:0.78rem; font-weight:800; cursor:pointer;">
-            💾 この生徒の『今日の板書』へ保存
+          <button type="button" onclick="saveLessonViewerBoardToStudent()" style="display:inline-flex; align-items:center; gap:6px; background:#006897; color:#FFFFFF; border:none; border-radius:999px; padding:6px 14px; font-size:0.76rem; font-weight:800; cursor:pointer;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            <span>今日の板書へ保存</span>
           </button>
         </div>
       </div>
@@ -5006,15 +5177,15 @@ rt {
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
-<script src="database/class_vocab_data.js?v=20261206_0008"></script>
-<script src="database/jlpt_vocab_all.js?v=20261206_0008" async fetchpriority="low"></script>
-<script src="database/modern_slang_data.js?v=20261206_0008"></script>
-<script src="database/dictionary_data.js?v=20261206_0008" async fetchpriority="low"></script>
-<script src="js/smart_dictionary.js?v=20261206_0008"></script>
-<script src="js/data.js?v=20261206_0008"></script>
-<script src="auth.js?v=20261206_0008"></script>
-<script src="user_progress.js?v=20261206_0008"></script>
-<script src="js/lesson_hub.js?v=20261206_0008"></script>
+<script src="database/class_vocab_data.js?v=20261206_0018"></script>
+<script src="database/jlpt_vocab_all.js?v=20261206_0018" async fetchpriority="low"></script>
+<script src="database/modern_slang_data.js?v=20261206_0018"></script>
+<script src="database/dictionary_data.js?v=20261206_0018" async fetchpriority="low"></script>
+<script src="js/smart_dictionary.js?v=20261206_0018"></script>
+<script src="js/data.js?v=20261206_0018"></script>
+<script src="auth.js?v=20261206_0018"></script>
+<script src="user_progress.js?v=20261206_0018"></script>
+<script src="js/lesson_hub.js?v=20261206_0018"></script>
 
 <script src="database/kanji_practice_sheets_data.js"></script>
 <script src="database/kanji_writing_quiz_data.js"></script>
@@ -7707,7 +7878,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
   let _lvSplitWbInstance = null;
   let _lvOverlayActive = false;
   let _lvOverlayTool = 'pen';
-  let _lvOverlayColor = '#E11D48';
+  let _lvOverlayColor = '#D64F72';
   let _lvOverlaySize = 3.5;
   let _lvOverlayAttached = false;
   let _lvOverlayUndoStack = [];
@@ -7880,9 +8051,37 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       if (smEl) smEl.checked = !!_lvSplitWbInstance.smoothing;
       const pgEl = document.getElementById('lv-wb-opt-palmguard');
       if (pgEl) pgEl.checked = !!_lvSplitWbInstance.palmGuard;
+      const penEl = document.getElementById('lv-wb-opt-pencil');
+      if (penEl) penEl.checked = !!_lvSplitWbInstance.pencilMode;
+      const pill = document.getElementById('lv-wb-pencil-pill');
+      if (pill) {
+        pill.textContent = _lvSplitWbInstance.pencilMode ? '2B 鉛筆' : 'ペン';
+        pill.style.background = _lvSplitWbInstance.pencilMode ? '#FFF4C2' : 'rgba(255,255,255,0.16)';
+        pill.style.color = _lvSplitWbInstance.pencilMode ? '#132A2E' : '#FFFFFF';
+      }
       renderLvWbPagePills();
     }
     populateLvWbStudentSelect();
+  }
+
+  function toggleLvWbSettingsPopover(force) {
+    const pop = document.getElementById('lv-wb-settings-popover');
+    if (!pop) return;
+    const next = (typeof force === 'boolean') ? force : !pop.classList.contains('open');
+    pop.classList.toggle('open', next);
+  }
+
+  function toggleLvSplitWbPencilMode(checked) {
+    if (_lvSplitWbInstance) _lvSplitWbInstance.pencilMode = !!checked;
+    localStorage.setItem('haku_wb_pencil_mode', checked ? 'true' : 'false');
+    const penEl = document.getElementById('lv-wb-opt-pencil');
+    if (penEl) penEl.checked = !!checked;
+    const pill = document.getElementById('lv-wb-pencil-pill');
+    if (pill) {
+      pill.textContent = checked ? '2B 鉛筆' : 'ペン';
+      pill.style.background = checked ? '#FFF4C2' : 'rgba(255,255,255,0.16)';
+      pill.style.color = checked ? '#132A2E' : '#FFFFFF';
+    }
   }
 
   function toggleLvSplitWbFirmContact(checked) {
@@ -7912,13 +8111,14 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     if (!isOpening) {
       dock.classList.remove('wb-maximized');
       if (iframePane) iframePane.style.display = '';
-      if (maxBtn) maxBtn.textContent = '⛶ 黒板を最大化';
+      if (maxBtn) maxBtn.title = '黒板を最大化 / 横並びに戻す';
+      toggleLvWbSettingsPopover(false);
     }
     if (box) box.classList.toggle('split-board-open', isOpening);
     if (btn) btn.classList.toggle('active', isOpening);
     if (isOpening) {
       setTimeout(() => ensureLvSplitWbInitialized(), 30);
-      if (typeof showToast === 'function') showToast('🖊️ テキストの横にペンタブ黒板を開きました！');
+      if (typeof showToast === 'function') showToast('画面分割で板書を開きました');
     }
   }
 
@@ -7929,7 +8129,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     if (!dock) return;
     const isMax = dock.classList.toggle('wb-maximized');
     if (iframePane) iframePane.style.display = isMax ? 'none' : '';
-    if (maxBtn) maxBtn.textContent = isMax ? '📖 横並びに戻す' : '⛶ 黒板を最大化';
+    if (maxBtn) maxBtn.title = isMax ? '横並びに戻す' : '黒板を最大化';
   }
 
   function setLvSplitWbTool(tool, color, btnEl) {
@@ -7937,7 +8137,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     if (!_lvSplitWbInstance) return;
     _lvSplitWbInstance.tool = tool;
     _lvSplitWbInstance.color = color;
-    document.querySelectorAll('#lesson-viewer-wb-dock .lv-wb-btn').forEach(b => {
+    document.querySelectorAll('#lesson-viewer-wb-dock .lv-wb-color-btn, #lesson-viewer-wb-dock .lv-wb-btn').forEach(b => {
       if (b.textContent.indexOf('黒板') < 0 && b.textContent.indexOf('ページ') < 0) b.classList.remove('active');
     });
     if (btnEl) btnEl.classList.add('active');

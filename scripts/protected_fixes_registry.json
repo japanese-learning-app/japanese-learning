@@ -1,7 +1,7 @@
 {
   "version": "2026-12-06",
-  "min_protected_fixes": 38,
-  "min_regression_checks": 51,
+  "min_protected_fixes": 39,
+  "min_regression_checks": 52,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -232,6 +232,12 @@
       "category": "全主要ページ（app.html / mypage.html / JLPT文法テキストN1〜N5）の巨大DB同期ブロッキング完全解消＆永久防止ガード",
       "requirement": "app.html（dictionary_data.js 12.3MB / jlpt_vocab_all.js 5.5MB / kanji_daily_quiz_dataset.js 3.1MB / html2pdf）・mypage.html（dictionary_data.js / jlpt_vocab_all.js / jlpt_questions_data.js）・JLPT N1〜N5文法テキスト5ページ（dictionary_data.js）の巨大補助DBをすべて async fetchpriority=\"low\" で非同期バックグラウンド読込にし、初期画面表示の同期ブロッキングを完全解消して二度と同期読込へ戻らないよう自動検証すること",
       "automated_check": "verify_all_regressions.py:G22"
+    },
+    {
+      "id": "FIX-039",
+      "category": "画面分割板書＆テキスト直接ペンの確定デザイン刷新（C2色アイコン・2B鉛筆Aデフォルト・Klee One・直接ペン パレット1の4色［黄・黒なし］・3設定の?集約）",
+      "requirement": "①js/lesson_hub.jsのPenTabletWhiteboardに2B鉛筆A(pencilMode標準ON・紙目グレイン描画drawPencilStroke)とKlee One手書き風テキストスタンプ(stampText)を搭載すること。②app.htmlの横並び板書(#lesson-viewer-wb-dock)をC2色アイコン(筆記体クルンℓ＋斜め蛍光帯)・絵文字ゼロ細線SVGアイコンに刷新し、しっかり接地/美文字/誤反応防止の3設定は標準ON維持のまま小さな?設定ポップオーバー(#lv-wb-settings-popover)へ集約すること。③テキスト直接ペン(#lesson-viewer-overlay-bar)をすりガラス白バー＆確定パレット1の4色(ローズピンク#D64F72・スレートブルー#2E6F9E・マイルド桃蛍光#F9A8D4・マイルド空蛍光#7DD3FC)へ刷新し、不要な黄色と黒を完全撤去すること",
+      "automated_check": "verify_all_regressions.py:G23"
     }
   ]
 }

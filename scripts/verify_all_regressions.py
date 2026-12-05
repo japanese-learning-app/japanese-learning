@@ -1195,7 +1195,7 @@ window.addEventListener('load', function() {
         ok("G4: ペンタブ書き始めズレ防止(しっかり接地・空中微弱反応カット) ＆ 講師用『❓ペンタブ設定・FAQ』内蔵 (FIX-020) OK")
 
     g5_issues = []
-    for req_g5_app in ['undoLvOverlayCanvas', 'redoLvOverlayCanvas', 'lv-ov-undo-btn', 'lv-ov-redo-btn', 'renderHighlighterPath', '#F472B6', '#4ADE80', 'toggleLvSplitWbMaximize']:
+    for req_g5_app in ['undoLvOverlayCanvas', 'redoLvOverlayCanvas', 'lv-ov-undo-btn', 'lv-ov-redo-btn', 'renderHighlighterPath', '#F472B6', '#7DD3FC', 'toggleLvSplitWbMaximize']:
         if req_g5_app not in _app_txt:
             g5_issues.append(f"app.html のテキスト直接ペン/横並び黒板に '{req_g5_app}' が欠落しています")
     for req_g5_lh in ['renderHighlighterPath', '画面エリアの設定', 'マウスモード']:
@@ -1791,6 +1791,29 @@ window.addEventListener('load', function() {
         fail("G22: 全主要ページ(app/mypage/JLPT文法テキストN1〜N5)の巨大DB同期ブロッキング防止 (FIX-038)", "; ".join(g22_issues[:5]))
     else:
         ok("G22: 全主要7ページ(app/mypage/JLPT N1〜N5文法テキスト)の巨大DB(dictionary_data/jlpt_vocab_all/kanji_daily_quiz/jlpt_questions) async低優先度非同期化＆同期ブロッキング0件 (FIX-038) OK")
+
+    # -----------------------------------------------------------------
+    # [G23] 画面分割板書＆テキスト直接ペンの洗練UI刷新（C2色アイコン・2B鉛筆Aデフォルト・Klee One・パレット1の4色［黄・黒削除］・3設定の?集約） (FIX-039)
+    # -----------------------------------------------------------------
+    g23_issues = []
+    for _tok_lh in ('this.pencilMode', 'drawPencilStroke(', 'toggleWbPencilMode(', '"Klee One"'):
+        if _tok_lh not in lh_js:
+            g23_issues.append(f"js/lesson_hub.js に確定仕様 '{_tok_lh}' が欠落しています")
+    for _tok_app in ('lv-wb-color-btn', 'lv-wb-settings-popover', 'lv-wb-opt-pencil', 'toggleLvSplitWbPencilMode', 'toggleLvWbSettingsPopover', '#D64F72', '#2E6F9E', '#F9A8D4', '#7DD3FC'):
+        if _tok_app not in _app_txt:
+            g23_issues.append(f"app.html に確定仕様 '{_tok_app}' が欠落しています")
+    _ov_m = re.search(r'<div id="lesson-viewer-overlay-bar"[\s\S]*?</div>', _app_txt)
+    if not _ov_m:
+        g23_issues.append("app.html に #lesson-viewer-overlay-bar が見つかりません")
+    else:
+        _ov_html = _ov_m.group(0)
+        for _banned_c in ('#FACC15', '#1E293B', '黄マーカー', '黒ペン'):
+            if _banned_c in _ov_html:
+                g23_issues.append(f"テキスト直接ペンに不要色 '{_banned_c}' が残存しています（黄・黒は削除確定）")
+    if g23_issues:
+        fail("G23: 板書＆直接ペン確定仕様(C2色アイコン/2B鉛筆A/Klee One/パレット1 4色・黄黒なし/3設定?集約) (FIX-039)", "; ".join(g23_issues[:5]))
+    else:
+        ok("G23: 板書＆直接ペン確定仕様(C2筆記体色アイコン・2B鉛筆Aデフォルト・Klee One・直接ペン パレット1 4色［黄・黒削除］・3設定の小?集約) (FIX-039) OK")
 
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)

@@ -775,6 +775,7 @@
       this.smoothing = localStorage.getItem('haku_wb_smoothing') !== 'false'; // default ON
       this.palmGuard = localStorage.getItem('haku_wb_palm_guard') !== 'false'; // default ON
       this.firmContact = localStorage.getItem('haku_wb_firm_contact') !== 'false'; // default ON (空中・かすり微弱筆圧カット)
+      this.pencilMode = localStorage.getItem('haku_wb_pencil_mode') !== 'false'; // default ON (鉛筆A: 2B紙目グレイン質感)
       this.minStartPressure = 0.10;
       this.minReleasePressure = 0.03;
       this.bgStyle = 'lined'; // 'plain' | 'lined' | 'grid' | 'kanji'
@@ -1109,7 +1110,47 @@
       ctx.restore();
     }
 
+    drawPencilStroke(p1, p2, pressure) {
+      const ctx = this.ctx;
+      const hex = (this.color || '#2B343B').replace('#', '');
+      const r = parseInt(hex.slice(0, 2), 16) || 43;
+      const g = parseInt(hex.slice(2, 4), 16) || 52;
+      const b = parseInt(hex.slice(4, 6), 16) || 59;
+      const pVal = (typeof pressure === 'number' && pressure > 0) ? pressure : 0.5;
+      const sz = Math.max(1.4, (this.baseSize || 3.2) * (0.65 + pVal * 0.75));
+      const dist = Math.hypot(p2.x - p1.x, p2.y - p1.y);
+      const steps = Math.max(1, Math.ceil(dist * 1.35));
+      const rad = Math.max(1.2, sz * 0.62);
+      ctx.save();
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.strokeStyle = `rgba(${r},${g},${b},0.46)`;
+      ctx.lineWidth = Math.max(1.1, sz * 0.52);
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(p1.x, p1.y);
+      ctx.lineTo(p2.x, p2.y);
+      ctx.stroke();
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        const cx = p1.x + (p2.x - p1.x) * t;
+        const cy = p1.y + (p2.y - p1.y) * t;
+        for (let k = 0; k < 7; k++) {
+          const px = cx + (Math.random() - 0.5) * 2 * rad;
+          const py = cy + (Math.random() - 0.5) * 2 * rad;
+          const tooth = (Math.sin(px * 1.9) * Math.cos(py * 1.9) + 1) * 0.5;
+          if (tooth < 0.22) continue;
+          ctx.fillStyle = `rgba(${r},${g},${b},${(0.22 * (0.45 + 0.55 * tooth)).toFixed(3)})`;
+          ctx.fillRect(px, py, 1.15, 1.15);
+        }
+      }
+      ctx.restore();
+    }
+
     drawDot(pt) {
+      if (this.tool === 'pen' && this.pencilMode && !this.tempEraser) {
+        this.drawPencilStroke(pt, { x: pt.x + 0.5, y: pt.y + 0.5 }, pt.pressure);
+        return;
+      }
       this.applyStrokeStyle(pt.pressure);
       this.ctx.beginPath();
       this.ctx.arc(pt.x, pt.y, this.ctx.lineWidth / 2, 0, Math.PI * 2);
@@ -1119,6 +1160,16 @@
 
     drawCurveSegment(pStart, pCtrl, pEnd) {
       if (!pStart || !pCtrl || !pEnd) return;
+      if (this.tool === 'pen' && this.pencilMode && !this.tempEraser) {
+        const pMid = (pStart.pressure + pEnd.pressure) * 0.5;
+        const q1 = {
+          x: 0.25 * pStart.x + 0.5 * pCtrl.x + 0.25 * pEnd.x,
+          y: 0.25 * pStart.y + 0.5 * pCtrl.y + 0.25 * pEnd.y
+        };
+        this.drawPencilStroke(pStart, q1, pMid);
+        this.drawPencilStroke(q1, pEnd, pMid);
+        return;
+      }
       this.applyStrokeStyle((pStart.pressure + pEnd.pressure) * 0.5);
       this.ctx.beginPath();
       this.ctx.moveTo(pStart.x, pStart.y);
@@ -1129,6 +1180,10 @@
 
     drawSegment(p1, p2) {
       if (!p1 || !p2) return;
+      if (this.tool === 'pen' && this.pencilMode && !this.tempEraser) {
+        this.drawPencilStroke(p1, p2, (p1.pressure + p2.pressure) / 2);
+        return;
+      }
       this.applyStrokeStyle((p1.pressure + p2.pressure) / 2);
       this.ctx.beginPath();
       this.ctx.moveTo(p1.x, p1.y);
@@ -1252,7 +1307,7 @@
       if (!text || !this.canvas) return;
       this.pushUndoSnapshot();
       this.ctx.save();
-      this.ctx.font = 'bold 26px "Noto Sans JP", sans-serif';
+      this.ctx.font = '600 26px "Klee One", "Noto Sans JP", sans-serif';
       this.ctx.fillStyle = this.color;
       const y = 70 + ((this.undoStack.length % 6) * 62);
       this.ctx.fillText(text, 48, y);
@@ -2569,6 +2624,12 @@
       mainWhiteboard.firmContact = !!checked;
       localStorage.setItem('haku_wb_firm_contact', checked ? 'true' : 'false');
       showHubToast(checked ? '🎯 しっかり接地モード（空中の微弱反応カット）を ON にしました' : '軽い筆圧でもすぐ反応するモードにしました');
+    },
+
+    toggleWbPencilMode(checked) {
+      mainWhiteboard.pencilMode = !!checked;
+      localStorage.setItem('haku_wb_pencil_mode', checked ? 'true' : 'false');
+      showHubToast(checked ? '2B 鉛筆タッチを ON にしました' : 'なめらかデジタルペンに切り替えました');
     },
 
     openPenTabletFaqModal() {
