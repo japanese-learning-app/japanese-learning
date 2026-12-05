@@ -1,0 +1,1976 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Japanese Textbook &amp; Curriculum Index (Stage 1–12)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* ベース構造変数（body[data-theme]で4配色を完全切替） */
+    --page-bg: #F1F1F2;
+    --header-bg: #283655;
+    --header-line: #1E1F26;
+    --header-text: #FFFFFF;
+    --brand-badge-bg: #E5EFFC;
+    --brand-badge-border: #C5D2E4;
+    --brand-badge-text: #283655;
+    --hero-bg: #FFFFFF;
+    --hero-border: #283655;
+    --hero-title: #1E1F26;
+    --hero-sub: #4D648D;
+    --hero-eyebrow-bg: #E5EFFC;
+    --hero-eyebrow-text: #283655;
+    --hero-eyebrow-sub: #6E7B91;
+    --hero-cta-bg: #FFF4C2;
+    --hero-cta-border: #DEC96F;
+    --hero-cta-text: #1E1F26;
+    --hero-cta-hover-bg: #F7E59A;
+    --hero-shadow: none;
+    --hero-dark: #283655;
+    --stage-band: #FFFFFF;
+    --stage-band-border: #D9DFEA;
+    --stage-accent: #283655;
+    --stage-desc: #4D648D;
+    --card-bg: #FFFFFF;
+    --card-border: #D9DFEA;
+    --card-border-w: 1px;
+    --card-radius: 0px;
+    --card-shadow: none;
+    --card-hover-shadow: 0 6px 18px rgba(30, 31, 38, 0.08);
+    --next-border: #283655;
+    --primary: #283655;
+    --primary-hover: #1E1F26;
+    --accent-soft: #E5EFFC;
+    --accent-strong: #FFF4C2;
+    --accent-strong-text: #1E1F26;
+    --accent-strong-border: #DEC96F;
+    --done-bg: #EEF6F0;
+    --done-border: #B7D9C2;
+    --done-text: #1F5B35;
+    --japan-bg: #F5F7FA;
+    --japan-border: #D9DFEA;
+    --japan-left: #4D648D;
+    --japan-label: #283655;
+    --pill-bg: #E5EFFC;
+    --pill-border: #D9DFEA;
+    --pill-text: #4D648D;
+    --pill-accent-bg: #283655;
+    --pill-accent-text: #FFFFFF;
+    --text-dark: #1E1F26;
+    --text-sub: #4D648D;
+    --text-muted: #6E7B91;
+    --border-light: #D9DFEA;
+    --btn-radius: 8px;
+    --chip-radius: 6px;
+    --stage-active-bg: #283655;
+    --stage-active-code-bg: #FFF4C2;
+    --stage-active-code-text: #1E1F26;
+    --stage-active-bar: #FFF4C2;
+    --stage-bar-track: #E5EFFC;
+    --stage-bar-fill: #283655;
+  }
+
+  /* ==============================================================
+     THEME 1: 緑基調（onedo.jp/recruit/ スタイル）
+     白キャンバス × パステルセージドット帯 × 鮮やかリーフグリーン太枠 × 深い森グリーン＆黒
+     ============================================================== */
+  body[data-theme="onedo"] {
+    --page-bg: #FFFFFF;
+    --header-bg: #FFFFFF;
+    --header-line: #111111;
+    --header-text: #111111;
+    --brand-badge-bg: #275F31;
+    --brand-badge-border: #275F31;
+    --brand-badge-text: #FFFFFF;
+    --hero-bg: #275F31;
+    --hero-border: #275F31;
+    --hero-title: #FFFFFF;
+    --hero-sub: #E4F2DA;
+    --hero-eyebrow-bg: #EAF2DD;
+    --hero-eyebrow-text: #275F31;
+    --hero-eyebrow-sub: #D1E6B0;
+    --hero-cta-bg: #FFFFFF;
+    --hero-cta-border: #FFFFFF;
+    --hero-cta-text: #111111;
+    --hero-cta-hover-bg: #D1E6B0;
+    --hero-shadow: none;
+    --hero-dark: #275F31;
+    --stage-band: #EAF2DD;
+    --stage-band-border: #6CBB66;
+    --stage-accent: #275F31;
+    --stage-desc: #1F2E21;
+    --card-bg: #FFFFFF;
+    --card-border: #6CBB66;
+    --card-border-w: 3px;
+    --card-radius: 14px;
+    --card-shadow: none;
+    --card-hover-shadow: 0 8px 0 rgba(108, 187, 102, 0.22);
+    --next-border: #275F31;
+    --primary: #111111;
+    --primary-hover: #275F31;
+    --accent-soft: #EAF2DD;
+    --accent-strong: #6CBB66;
+    --accent-strong-text: #FFFFFF;
+    --accent-strong-border: #6CBB66;
+    --done-bg: #EAF2DD;
+    --done-border: #6CBB66;
+    --done-text: #275F31;
+    --japan-bg: #F4F9EC;
+    --japan-border: #D1E6B0;
+    --japan-left: #6CBB66;
+    --japan-label: #275F31;
+    --pill-bg: #FFFFFF;
+    --pill-border: #6CBB66;
+    --pill-text: #275F31;
+    --pill-accent-bg: #275F31;
+    --pill-accent-text: #FFFFFF;
+    --text-dark: #111111;
+    --text-sub: #324234;
+    --text-muted: #5A6B5D;
+    --border-light: #CFE3B8;
+    --btn-radius: 6px;
+    --chip-radius: 12px;
+    --stage-active-bg: #275F31;
+    --stage-active-code-bg: #D1E6B0;
+    --stage-active-code-text: #275F31;
+    --stage-active-bar: #6CBB66;
+    --stage-bar-track: #EAF2DD;
+    --stage-bar-fill: #6CBB66;
+  }
+  body[data-theme="onedo"] .stage-banner {
+    background-color: #EAF2DD;
+    background-image: radial-gradient(#D1E6B0 24%, transparent 25%);
+    background-size: 14px 14px;
+    border: 3px solid #6CBB66;
+    border-left: 10px solid #275F31;
+  }
+  body[data-theme="onedo"] header { box-shadow: none; }
+  body[data-theme="onedo"] .role-seg { background: #EAF2DD; border-color: #6CBB66; }
+  body[data-theme="onedo"] .role-seg button { color: #275F31; }
+  body[data-theme="onedo"] .role-seg button.active { background: #275F31; color: #FFFFFF; }
+  body[data-theme="onedo"] .lang-sel { border-color: #111111; color: #111111; }
+  body[data-theme="onedo"] .level-tab { border-width: 2px; border-color: #CFE3B8; color: #111111; }
+  body[data-theme="onedo"] .level-tab.active { background: #111111; border-color: #111111; color: #FFFFFF; box-shadow: none; }
+  body[data-theme="onedo"] .lc-num { background: #275F31; }
+  body[data-theme="onedo"] .lesson-card.is-next .lc-num { background: #111111; }
+  body[data-theme="onedo"] .btn-open-lesson { background: #111111; }
+  body[data-theme="onedo"] .btn-open-lesson:hover { background: #275F31; }
+
+  /* ==============================================================
+     THEME 2: ネイビー基調（確定デザイン design-preview1 完全準拠）
+     #F1F1F2 キャンバス × #FFFFFF 建築角0pxカード × #283655 インディゴ × #FFF4C2 バターイエロー
+     ============================================================== */
+  body[data-theme="navy"] .study-hero {
+    border-width: 2px;
+    border-radius: 0px;
+  }
+  body[data-theme="navy"] .stage-banner {
+    border-radius: 0px;
+    border: 1px solid #D9DFEA;
+    border-left: 5px solid #283655;
+  }
+  body[data-theme="navy"] .lesson-card { border-radius: 0px; }
+  body[data-theme="navy"] .lesson-card.is-next { border: 2px solid #283655; box-shadow: 0 6px 18px rgba(40, 54, 85, 0.1); }
+  body[data-theme="navy"] .btn-hero-cta { border-radius: 999px; box-shadow: 0 2px 8px rgba(30, 31, 38, 0.08); }
+  body[data-theme="navy"] .hero-thumb { border: 1.5px solid #D9DFEA; box-shadow: none; border-radius: 8px; }
+  body[data-theme="navy"] .sb-illust { border: 1.5px solid #D9DFEA; box-shadow: none; border-radius: 8px; }
+  body[data-theme="navy"] .stage-chip { border-radius: 0px; }
+  body[data-theme="navy"] .stage-chip.active { box-shadow: none; }
+  body[data-theme="navy"] .syllabus-table-box { border-radius: 0px; }
+  body[data-theme="navy"] .lc-status-next { border: 1px solid #DEC96F; }
+
+  /* ==============================================================
+     THEME 3: ピンク × 青系（洗練ローズピンク × コバルトブルー）
+     清涼コバルトブルーの安心感 × 華やかローズ＆ソフトブラッシュのときめき
+     ============================================================== */
+  body[data-theme="pinkblue"] {
+    --page-bg: #F6F8FD;
+    --header-bg: #244482;
+    --header-line: #F38EB1;
+    --header-text: #FFFFFF;
+    --brand-badge-bg: #E45C8B;
+    --brand-badge-border: #F7A5C2;
+    --brand-badge-text: #FFFFFF;
+    --hero-bg: linear-gradient(135deg, #1E386D 0%, #2C549F 100%);
+    --hero-border: #5C83CA;
+    --hero-title: #FFFFFF;
+    --hero-sub: #E0ECFF;
+    --hero-eyebrow-bg: #FFE3EE;
+    --hero-eyebrow-text: #9E1F4E;
+    --hero-eyebrow-sub: #F9C6D9;
+    --hero-cta-bg: #E65D8D;
+    --hero-cta-border: #FFFFFF;
+    --hero-cta-text: #FFFFFF;
+    --hero-cta-hover-bg: #D14777;
+    --hero-shadow: 0 12px 28px rgba(36, 68, 130, 0.22);
+    --hero-dark: #1E386D;
+    --stage-band: #EAF2FE;
+    --stage-band-border: #C3D9F8;
+    --stage-accent: #E45C8B;
+    --stage-desc: #2B426B;
+    --card-bg: #FFFFFF;
+    --card-border: #D6E2F5;
+    --card-border-w: 1.5px;
+    --card-radius: 18px;
+    --card-shadow: 0 4px 14px rgba(36, 68, 130, 0.05);
+    --card-hover-shadow: 0 10px 24px rgba(36, 68, 130, 0.12);
+    --next-border: #E45C8B;
+    --primary: #244482;
+    --primary-hover: #E45C8B;
+    --accent-soft: #EAF2FE;
+    --accent-strong: #FFE2ED;
+    --accent-strong-text: #9E1F4E;
+    --accent-strong-border: #F5B5CC;
+    --done-bg: #EDF4FE;
+    --done-border: #B3CEF5;
+    --done-text: #1F4486;
+    --japan-bg: #FFF3F7;
+    --japan-border: #F6C5D7;
+    --japan-left: #E45C8B;
+    --japan-label: #B0295B;
+    --pill-bg: #FFFFFF;
+    --pill-border: #C3D9F8;
+    --pill-text: #244482;
+    --pill-accent-bg: #E45C8B;
+    --pill-accent-text: #FFFFFF;
+    --text-dark: #1A253D;
+    --text-sub: #42557A;
+    --text-muted: #6C7D9E;
+    --border-light: #D6E2F5;
+    --btn-radius: 999px;
+    --chip-radius: 14px;
+    --stage-active-bg: #1E386D;
+    --stage-active-code-bg: #F69BB9;
+    --stage-active-code-text: #1E386D;
+    --stage-active-bar: #F69BB9;
+    --stage-bar-track: #E2ECFB;
+    --stage-bar-fill: #E45C8B;
+  }
+  body[data-theme="pinkblue"] .lesson-card.is-next { border: 2.5px solid #E45C8B; box-shadow: 0 8px 22px rgba(228, 92, 139, 0.15); }
+  body[data-theme="pinkblue"] .lesson-card.is-next .lc-num { background: #E45C8B; }
+  body[data-theme="pinkblue"] .lc-status-next { border: 1px solid #F5B5CC; }
+
+  /* ==============================================================
+     THEME 4: 黄色 × 青系（サンフラワーイエロー × ロイヤルブルー）
+     くっきりロイヤルブルーの知性 × 太陽イエローの明るいモチベーション
+     ============================================================== */
+  body[data-theme="yellowblue"] {
+    --page-bg: #F4F8FC;
+    --header-bg: #1B4A85;
+    --header-line: #F7C948;
+    --header-text: #FFFFFF;
+    --brand-badge-bg: #F7C948;
+    --brand-badge-border: #F7C948;
+    --brand-badge-text: #143561;
+    --hero-bg: linear-gradient(135deg, #14396B 0%, #1E59A3 100%);
+    --hero-border: #5E95D6;
+    --hero-title: #FFFFFF;
+    --hero-sub: #DCEBFB;
+    --hero-eyebrow-bg: #FBD24D;
+    --hero-eyebrow-text: #143561;
+    --hero-eyebrow-sub: #CBE1FA;
+    --hero-cta-bg: #FBD24D;
+    --hero-cta-border: #FFFFFF;
+    --hero-cta-text: #143561;
+    --hero-cta-hover-bg: #FFFFFF;
+    --hero-shadow: 0 12px 28px rgba(20, 57, 107, 0.22);
+    --hero-dark: #14396B;
+    --stage-band: #E5F1FD;
+    --stage-band-border: #B8D5F4;
+    --stage-accent: #EDA900;
+    --stage-desc: #214066;
+    --card-bg: #FFFFFF;
+    --card-border: #CEE0F3;
+    --card-border-w: 1.5px;
+    --card-radius: 18px;
+    --card-shadow: 0 4px 14px rgba(27, 74, 133, 0.05);
+    --card-hover-shadow: 0 10px 24px rgba(27, 74, 133, 0.12);
+    --next-border: #1B4A85;
+    --primary: #1B4A85;
+    --primary-hover: #143561;
+    --accent-soft: #E5F1FD;
+    --accent-strong: #FBD24D;
+    --accent-strong-text: #143561;
+    --accent-strong-border: #E5B526;
+    --done-bg: #EAF3FC;
+    --done-border: #A8CBF2;
+    --done-text: #18447A;
+    --japan-bg: #FFFBEB;
+    --japan-border: #F2DA7A;
+    --japan-left: #E8A800;
+    --japan-label: #966800;
+    --pill-bg: #FFFFFF;
+    --pill-border: #B8D5F4;
+    --pill-text: #1B4A85;
+    --pill-accent-bg: #1B4A85;
+    --pill-accent-text: #FFFFFF;
+    --text-dark: #14263D;
+    --text-sub: #3A5475;
+    --text-muted: #647D9C;
+    --border-light: #CEE0F3;
+    --btn-radius: 999px;
+    --chip-radius: 14px;
+    --stage-active-bg: #14396B;
+    --stage-active-code-bg: #FBD24D;
+    --stage-active-code-text: #143561;
+    --stage-active-bar: #FBD24D;
+    --stage-bar-track: #DFECF9;
+    --stage-bar-fill: #E8A800;
+  }
+  body[data-theme="yellowblue"] .lesson-card.is-next { border: 2.5px solid #1B4A85; box-shadow: 0 8px 22px rgba(27, 74, 133, 0.15); }
+  body[data-theme="yellowblue"] .lc-status-next { border: 1px solid #E5B526; }
+
+  /* テーマ切替プレビューバー（4案をワンクリックで比較） */
+  .theme-preview-bar {
+    background: #171B24;
+    color: #E2E8F0;
+    border-bottom: 1px solid #2D3545;
+    font-size: 0.78rem;
+  }
+  .tpb-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 8px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .tpb-label { font-weight: 800; color: #CBD5E1; letter-spacing: 0.02em; }
+  .tpb-btns { display: flex; gap: 7px; flex-wrap: wrap; }
+  .tpb-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #232A38;
+    color: #E2E8F0;
+    border: 1px solid #3B465C;
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .tpb-btn:hover { background: #30394C; }
+  .tpb-btn.active { background: #FFFFFF; color: #111827; border-color: #FFFFFF; }
+  .swatch-pair { display: inline-flex; align-items: center; gap: 2px; }
+  .sw-dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.2); display: inline-block; }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', "Yu Gothic", YuGothic, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+    background: var(--page-bg);
+    color: var(--text-dark);
+    line-height: 1.65;
+    min-height: 100vh;
+    padding-bottom: 72px;
+    transition: background 0.18s ease;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--header-bg);
+    border-bottom: 2px solid var(--header-line);
+    color: var(--header-text);
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.1);
+  }
+  .header-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 11px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-badge {
+    background: var(--brand-badge-bg);
+    border: 1.5px solid var(--brand-badge-border);
+    color: var(--brand-badge-text);
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 3px 11px;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+  }
+  .brand-title { font-size: 1rem; font-weight: 800; }
+  .header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .lang-sel {
+    background: #FFFFFF;
+    color: var(--text-dark);
+    border: 1.5px solid var(--border-light);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .role-seg {
+    display: inline-flex;
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 999px;
+    padding: 3px;
+  }
+  .role-seg button {
+    border: none;
+    background: transparent;
+    color: rgba(255,255,255,0.92);
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 5px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: 0.16s;
+  }
+  .role-seg button.active { background: #FFFFFF; color: var(--hero-dark); }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 24px 20px 0; }
+
+  /* 先生専用バー（生徒には完全非表示） */
+  .teacher-panel {
+    display: none;
+    background: #FFFFFF;
+    border: 2px solid var(--primary);
+    border-left: 8px solid var(--primary);
+    border-radius: var(--card-radius);
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    gap: 14px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .teacher-panel.show { display: flex; }
+  .tp-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .tp-label { font-size: 0.78rem; font-weight: 800; color: var(--text-dark); }
+  .tp-pill {
+    border: 1.5px solid var(--border-light);
+    background: #FFFFFF;
+    color: var(--text-dark);
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .tp-pill.active { background: var(--primary); border-color: var(--primary); color: #FFFFFF; }
+
+  /* LEVEL 1: Study Plan Hero */
+  .study-hero {
+    background: var(--hero-bg);
+    border: 2px solid var(--hero-border);
+    border-radius: var(--card-radius);
+    padding: 22px 26px;
+    margin-bottom: 22px;
+    color: var(--hero-title);
+    box-shadow: var(--hero-shadow);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 22px;
+  }
+  .study-hero.hidden { display: none; }
+  .hero-left { display: flex; align-items: center; gap: 20px; }
+  .hero-thumb {
+    width: 128px;
+    height: 82px;
+    border-radius: 12px;
+    object-fit: cover;
+    border: 2.5px solid rgba(255,255,255,0.8);
+    background: #FFFDF8;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.16);
+  }
+  .hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 7px; }
+  .eyebrow-badge {
+    background: var(--hero-eyebrow-bg);
+    color: var(--hero-eyebrow-text);
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+  }
+  .eyebrow-sub { font-size: 0.78rem; font-weight: 700; color: var(--hero-eyebrow-sub); }
+  .hero-title { font-size: 1.22rem; font-weight: 800; color: var(--hero-title); margin-bottom: 5px; line-height: 1.38; }
+  .hero-sub { font-size: 0.85rem; color: var(--hero-sub); }
+  .btn-hero-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--hero-cta-bg);
+    color: var(--hero-cta-text);
+    border: 2px solid var(--hero-cta-border);
+    border-radius: var(--btn-radius);
+    padding: 12px 24px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.18s;
+  }
+  .btn-hero-cta:hover { background: var(--hero-cta-hover-bg); transform: translateY(-1px); }
+
+  /* レベル切替タブ */
+  .level-tabs-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .level-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+  .level-tab {
+    background: #FFFFFF;
+    border: 1.5px solid var(--border-light);
+    color: var(--text-dark);
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 800;
+    padding: 9px 18px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: 0.16s;
+  }
+  .level-tab.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #FFFFFF;
+  }
+  .search-box {
+    width: 270px;
+    max-width: 100%;
+    padding: 8px 14px;
+    border: 1.5px solid var(--border-light);
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 0.84rem;
+    background: #FFFFFF;
+    color: var(--text-dark);
+  }
+  .search-box:focus { outline: none; border-color: var(--primary); }
+
+  /* 横並び Stage マップバー */
+  .stage-rail {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 4px 2px 14px;
+    margin-bottom: 14px;
+  }
+  .stage-chip {
+    flex: 0 0 auto;
+    min-width: 154px;
+    background: #FFFFFF;
+    border: 1.5px solid var(--border-light);
+    border-radius: var(--chip-radius);
+    padding: 11px 14px;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.16s;
+  }
+  .stage-chip:hover { border-color: var(--primary); }
+  .stage-chip.active {
+    background: var(--stage-active-bg);
+    border-color: var(--stage-active-bg);
+    color: #FFFFFF;
+    box-shadow: 0 6px 14px rgba(15, 23, 42, 0.16);
+  }
+  .sc-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+  .sc-code {
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--text-dark);
+  }
+  .stage-chip.active .sc-code { background: var(--stage-active-code-bg); color: var(--stage-active-code-text); }
+  .sc-count { font-size: 0.72rem; font-weight: 700; color: var(--text-muted); }
+  .stage-chip.active .sc-count { color: rgba(255,255,255,0.82); }
+  .sc-title { font-size: 0.82rem; font-weight: 700; line-height: 1.35; }
+  .sc-bar { height: 4px; border-radius: 999px; background: var(--stage-bar-track); margin-top: 8px; overflow: hidden; }
+  .stage-chip.active .sc-bar { background: rgba(255,255,255,0.22); }
+  .sc-bar-fill { height: 100%; background: var(--stage-bar-fill); border-radius: 999px; }
+  .stage-chip.active .sc-bar-fill { background: var(--stage-active-bar); }
+
+  /* LEVEL 2: Stage 見出し帯 */
+  .stage-banner {
+    background: var(--stage-band);
+    border: 1.5px solid var(--stage-band-border);
+    border-left: 8px solid var(--stage-accent);
+    border-radius: var(--card-radius);
+    padding: 20px 24px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .sb-left { display: flex; align-items: center; gap: 18px; flex: 1; min-width: 260px; }
+  .sb-illust {
+    width: 126px;
+    height: 84px;
+    border-radius: 12px;
+    object-fit: cover;
+    border: 2.5px solid #FFFFFF;
+    background: #FFFDF8;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+    flex-shrink: 0;
+  }
+  .sb-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+  .meta-pill {
+    font-size: 0.73rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--pill-bg);
+    border: 1px solid var(--pill-border);
+    color: var(--pill-text);
+  }
+  .meta-pill.accent {
+    background: var(--pill-accent-bg);
+    border-color: var(--pill-accent-bg);
+    color: var(--pill-accent-text);
+  }
+  .sb-title { font-size: 1.24rem; font-weight: 800; color: var(--hero-dark); margin-bottom: 4px; }
+  .sb-desc { font-size: 0.86rem; color: var(--stage-desc); font-weight: 500; }
+
+  /* LEVEL 3: 個別レッスンカード */
+  .lesson-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .lesson-card {
+    background: var(--card-bg);
+    border: var(--card-border-w) solid var(--card-border);
+    border-radius: var(--card-radius);
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    box-shadow: var(--card-shadow);
+    transition: all 0.18s;
+  }
+  .lesson-card:hover {
+    border-color: var(--primary);
+    box-shadow: var(--card-hover-shadow);
+    transform: translateY(-2px);
+  }
+  .lesson-card.is-next { border-color: var(--next-border); }
+  .lc-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .lc-badge-group { display: flex; align-items: center; gap: 8px; }
+  .lc-num {
+    background: var(--primary);
+    color: #FFFFFF;
+    font-size: 0.74rem;
+    font-weight: 800;
+    padding: 3px 11px;
+    border-radius: 999px;
+  }
+  .lc-time { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); }
+  .lc-status-done {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.73rem;
+    font-weight: 800;
+    color: var(--done-text);
+    background: var(--done-bg);
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--done-border);
+  }
+  .lc-status-next {
+    font-size: 0.73rem;
+    font-weight: 800;
+    color: var(--accent-strong-text);
+    background: var(--accent-strong);
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .lc-title { font-size: 1.02rem; font-weight: 800; color: var(--text-dark); line-height: 1.42; }
+  .lc-japan-box {
+    background: var(--japan-bg);
+    border: 1px solid var(--japan-border);
+    border-left: 4px solid var(--japan-left);
+    border-radius: 8px;
+    padding: 9px 13px;
+    font-size: 0.82rem;
+    color: var(--text-dark);
+  }
+  .lc-japan-label {
+    font-weight: 800;
+    color: var(--japan-label);
+    font-size: 0.72rem;
+    display: block;
+    margin-bottom: 2px;
+  }
+  .lc-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border-light);
+  }
+  .lc-fc { font-size: 0.76rem; font-weight: 700; color: var(--text-muted); }
+  .lc-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn-sub {
+    background: #FFFFFF;
+    color: var(--text-dark);
+    border: 1.5px solid var(--border-light);
+    border-radius: var(--btn-radius);
+    padding: 6px 13px;
+    font-family: inherit;
+    font-size: 0.77rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-sub:hover { border-color: var(--primary); background: var(--accent-soft); }
+  .btn-open-lesson {
+    background: var(--primary);
+    color: #FFFFFF;
+    border: none;
+    border-radius: var(--btn-radius);
+    padding: 7px 16px;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .btn-open-lesson:hover { background: var(--primary-hover); }
+  .btn-open-lesson.draft {
+    background: var(--accent-soft);
+    color: var(--text-dark);
+    border: 1px solid var(--border-light);
+  }
+
+  /* シラバス一覧表 */
+  .syllabus-table-box {
+    display: none;
+    background: #FFFFFF;
+    border: 1.5px solid var(--border-light);
+    border-radius: var(--card-radius);
+    overflow-x: auto;
+  }
+  .syllabus-table-box.show { display: block; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+  th, td { padding: 11px 14px; border-bottom: 1px solid var(--border-light); text-align: left; vertical-align: top; }
+  th { background: var(--hero-dark); color: #FFFFFF; font-weight: 700; white-space: nowrap; }
+  tr:hover td { background: var(--accent-soft); cursor: pointer; }
+
+  /* 右スライド教案ドロワー */
+  .backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.36); z-index: 60; display: none; }
+  .backdrop.open { display: block; }
+  .drawer {
+    position: fixed; top: 0; right: 0; width: 520px; max-width: 100vw; height: 100vh;
+    background: #FFFFFF; border-left: 3px solid var(--primary); z-index: 70;
+    transform: translateX(100%); transition: transform 0.2s ease; display: flex; flex-direction: column;
+  }
+  .drawer.open { transform: translateX(0); }
+  .drawer-head {
+    background: var(--hero-dark); color: #FFFFFF; padding: 16px 20px;
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+  }
+  .drawer-close {
+    background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.5); color: #FFFFFF;
+    border-radius: 999px; padding: 5px 12px; font-family: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+  }
+  .drawer-body { padding: 20px; overflow-y: auto; flex: 1; }
+  .d-card {
+    background: #F8FAFC; border: 1.5px solid var(--border-light); border-left: 5px solid var(--primary);
+    border-radius: 10px; padding: 14px 16px; margin-bottom: 14px;
+  }
+  .d-title { font-size: 0.76rem; font-weight: 800; color: var(--primary); margin-bottom: 6px; }
+  .board-pre {
+    background: #FFFFFF; border: 1.5px solid var(--border-light); border-radius: 8px;
+    padding: 10px 12px; font-family: ui-monospace, Menlo, monospace; font-size: 0.82rem; white-space: pre-wrap; color: var(--text-dark);
+  }
+  .tl-row { display: flex; gap: 10px; font-size: 0.82rem; padding: 5px 0; border-bottom: 1px dashed var(--border-light); }
+  .tl-row:last-child { border-bottom: none; }
+  .tl-min { font-weight: 800; color: var(--primary); width: 64px; flex-shrink: 0; }
+
+  /* 生徒用・学習設定ボタン＆プロフィールチップ＆設定モーダル（design-preview1統一） */
+  .btn-gear {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #FFFFFF;
+    color: var(--text-dark);
+    border: 1.5px solid var(--border-light);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.16s;
+  }
+  .btn-gear:hover { background: var(--accent-soft); border-color: var(--primary); }
+  .hero-profile-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #F5F7FA;
+    color: var(--primary);
+    border: 1px solid var(--border-light);
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .hero-profile-btn:hover { background: var(--accent-soft); border-color: var(--primary); }
+  .settings-modal-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(30, 31, 38, 0.45);
+    z-index: 80;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .settings-modal-bg.open { display: flex; }
+  .settings-modal {
+    background: #FFFFFF;
+    border: 2px solid var(--primary);
+    width: 540px;
+    max-width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 44px rgba(30, 31, 38, 0.24);
+  }
+  .sm-head {
+    background: var(--primary);
+    color: #FFFFFF;
+    padding: 16px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .sm-head h3 { font-size: 1.02rem; font-weight: 800; }
+  .sm-body { padding: 20px 22px 22px; }
+  .sm-section { margin-bottom: 18px; }
+  .sm-label { font-size: 0.84rem; font-weight: 800; color: var(--text-dark); margin-bottom: 4px; }
+  .sm-desc { font-size: 0.78rem; color: var(--text-sub); margin-bottom: 10px; }
+  .sm-persona-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .sm-choice {
+    text-align: left;
+    background: #FFFFFF;
+    border: 1.5px solid var(--border-light);
+    border-radius: 8px;
+    padding: 11px 13px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.15s;
+  }
+  .sm-choice:hover { border-color: var(--primary); background: #F8FAFD; }
+  .sm-choice.active {
+    border: 2px solid var(--primary);
+    background: var(--accent-soft);
+  }
+  .sm-choice-title { display: block; font-size: 0.86rem; font-weight: 800; color: var(--text-dark); margin-bottom: 2px; }
+  .sm-choice-sub { display: block; font-size: 0.74rem; color: var(--text-sub); line-height: 1.38; }
+  .sm-dur-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .sm-sync-note {
+    background: #FFFDF0;
+    border: 1px solid #DEC96F;
+    border-radius: 8px;
+    padding: 10px 13px;
+    font-size: 0.78rem;
+    color: var(--text-dark);
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+  .sm-footer { display: flex; justify-content: flex-end; gap: 10px; }
+
+  /* スマホ限定：タブレットまたはPC推奨バナー（768px以上では完全非表示） */
+  .mobile-rec-banner {
+    display: none;
+    background: #FFF4C2;
+    border-bottom: 1.5px solid #DEC96F;
+    color: #1E1F26;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  .mrb-inner {
+    padding: 9px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .mrb-left { display: flex; align-items: center; gap: 8px; line-height: 1.4; }
+  .mrb-close {
+    background: rgba(30,31,38,0.08);
+    border: none;
+    color: #1E1F26;
+    border-radius: 999px;
+    width: 24px;
+    height: 24px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  /* レッスン一覧テーブル：進捗バー＆PDFダウンロードボタン */
+  .list-progress-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 13px 18px;
+    background: #F5F7FA;
+    border-bottom: 1px solid var(--border-light);
+  }
+  .lpb-text { font-size: 0.84rem; font-weight: 800; color: var(--primary); }
+  .lpb-track-wrap { display: flex; align-items: center; gap: 10px; flex: 1; max-width: 340px; min-width: 180px; }
+  .lpb-track { flex: 1; height: 8px; background: #DCE5F2; border-radius: 999px; overflow: hidden; }
+  .lpb-fill { height: 100%; background: var(--primary); border-radius: 999px; transition: width 0.2s; }
+  .lpb-pct { font-size: 0.78rem; font-weight: 800; color: var(--primary); min-width: 38px; text-align: right; }
+  .prog-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    border: 1px solid var(--border-light);
+    background: #F5F7FA;
+    color: var(--text-muted);
+  }
+  .prog-btn.done { background: var(--done-bg); border-color: var(--done-border); color: var(--done-text); }
+  .prog-btn.next { background: #FFF4C2; border-color: #DEC96F; color: #1E1F26; }
+  .btn-pdf-dl {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #FFFFFF;
+    color: var(--primary);
+    border: 1.5px solid var(--primary);
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-family: inherit;
+    font-size: 0.74rem;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-pdf-dl:hover { background: var(--primary); color: #FFFFFF; }
+  .pdf-soon {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    background: #F5F7FA;
+    border: 1px solid var(--border-light);
+    border-radius: 6px;
+    padding: 4px 8px;
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 767px) {
+    .mobile-rec-banner:not(.dismissed) { display: block; }
+  }
+  @media (max-width: 860px) {
+    .lesson-grid { grid-template-columns: 1fr; }
+    .study-hero { grid-template-columns: 1fr; }
+    .hero-left { flex-direction: column; align-items: flex-start; }
+    .sm-persona-grid, .sm-dur-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body data-theme="navy">
+
+<!-- スマホ表示限定：タブレット・PC推奨案内 -->
+<div id="mobile-rec-banner" class="mobile-rec-banner">
+  <div class="mrb-inner">
+    <div class="mrb-left">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+      <span id="ui-mobile-rec">For the best reading &amp; whiteboard experience, we recommend using a tablet or PC.</span>
+    </div>
+    <button class="mrb-close" onclick="document.getElementById('mobile-rec-banner').classList.add('dismissed')" aria-label="Close">✕</button>
+  </div>
+</div>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <a href="app.html" style="display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.34);color:#FFFFFF;border-radius:999px;padding:4px 12px;font-size:0.76rem;font-weight:700;text-decoration:none;white-space:nowrap;">← Home</a>
+      <span class="brand-badge">STAGE 1 – 12</span>
+      <span id="ui-brand-title" class="brand-title">Original Japanese Textbook Index</span>
+    </div>
+    <div class="header-actions">
+      <a href="index.html" class="btn-gear" style="text-decoration:none; background:rgba(255,255,255,0.14); color:#FFFFFF; border-color:rgba(255,255,255,0.34);">Flashcards</a>
+      <button id="btn-open-settings" class="btn-gear" onclick="openSettings()" aria-label="Study Settings">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span id="ui-settings-btn">Settings</span>
+      </button>
+      <div class="role-seg">
+        <button id="btn-student" class="active" onclick="setRole('student')">Student View</button>
+        <button id="btn-teacher" onclick="setRole('teacher')">Teacher View</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="teacher-panel" class="teacher-panel">
+    <div class="tp-group">
+      <span id="ui-tp-persona" class="tp-label">生徒タイプ別「自分のこと」質問：</span>
+      <button class="tp-pill active" data-p="student" onclick="setPersona('student')">学生 / Student</button>
+      <button class="tp-pill" data-p="worker" onclick="setPersona('worker')">社会人 / Worker</button>
+      <button class="tp-pill" data-p="life" onclick="setPersona('life')">ライフ / Life</button>
+      <button class="tp-pill" data-p="travel" onclick="setPersona('travel')">旅行 / Travel</button>
+    </div>
+    <div class="tp-group">
+      <span id="ui-tp-dur" class="tp-label">授業時間：</span>
+      <button class="tp-pill" data-d="25" onclick="setDuration(25)">25 min</button>
+      <button class="tp-pill active" data-d="50" onclick="setDuration(50)">50 min</button>
+    </div>
+  </section>
+
+  <!-- LEVEL 1: 主役 Study Plan カード（濃ティール×白×レモンイエローで一撃メリハリ！） -->
+  <section id="study-hero" class="study-hero">
+    <div class="hero-left">
+      <img class="hero-thumb" src="images/arimasu_imasu_illustration.jpg" onerror="this.src='images/stage1_dialogue.jpg'" alt="Next Lesson">
+      <div>
+        <div class="hero-eyebrow">
+          <span id="ui-next-badge" class="eyebrow-badge">NEXT LESSON</span>
+          <span id="ui-hero-plan-sub" class="eyebrow-sub">YOUR STUDY PLAN · 50 min</span>
+          <button id="ui-hero-profile-chip" class="hero-profile-btn" onclick="openSettings()">
+            <span id="ui-hero-profile-txt">Student · 50 min</span>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          </button>
+        </div>
+        <div id="ui-hero-title" class="hero-title"></div>
+        <div id="ui-hero-sub" class="hero-sub"></div>
+      </div>
+    </div>
+    <a id="ui-hero-btn" class="btn-hero-cta" href="01_Stage1/Stage1-Lesson5.html">
+      <span id="ui-hero-btn-txt">Open This Lesson</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </a>
+  </section>
+
+  <div class="level-tabs-row">
+    <div class="level-tabs">
+      <button id="lt-n5" class="level-tab active" onclick="setLevel('n5')"></button>
+      <button id="lt-n4" class="level-tab" onclick="setLevel('n4')"></button>
+      <button id="lt-all" class="level-tab" onclick="setLevel('all')"></button>
+    </div>
+    <input id="search-input" class="search-box" type="search" oninput="render()">
+  </div>
+
+  <div id="stage-rail" class="stage-rail"></div>
+
+  <!-- LEVEL 2 (ソフトシアンStage帯) + LEVEL 3 (白レッスンカード) -->
+  <section id="stage-view">
+    <div id="stage-banner" class="stage-banner"></div>
+    <div id="lesson-grid" class="lesson-grid"></div>
+  </section>
+
+  <section id="syllabus-table-box" class="syllabus-table-box">
+    <div class="list-progress-bar">
+      <div id="lpb-text" class="lpb-text">Overall Progress: 7 / 68 Lessons Done</div>
+      <div class="lpb-track-wrap">
+        <div class="lpb-track"><div id="lpb-fill" class="lpb-fill" style="width:10%"></div></div>
+        <span id="lpb-pct" class="lpb-pct">10%</span>
+      </div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Stage</th>
+          <th>Lesson</th>
+          <th id="th-theme">Grammar Topic</th>
+          <th id="th-prog">Progress</th>
+          <th id="th-japan">What you can say in Japan</th>
+          <th id="th-fc">Flashcards</th>
+          <th id="th-pdf">PDF</th>
+          <th id="th-act">Action</th>
+        </tr>
+      </thead>
+      <tbody id="syllabus-tbody"></tbody>
+    </table>
+  </section>
+</main>
+
+<div id="backdrop" class="backdrop" onclick="closeDrawer()"></div>
+<aside id="drawer" class="drawer">
+  <div class="drawer-head">
+    <div>
+      <div id="d-meta" style="font-size:0.75rem; opacity:0.88;"></div>
+      <h2 id="d-title" style="font-size:1.06rem; margin-top:4px;"></h2>
+    </div>
+    <button id="ui-drawer-close" class="drawer-close" onclick="closeDrawer()">Close ✕</button>
+  </div>
+  <div id="drawer-body" class="drawer-body"></div>
+</aside>
+
+<!-- 生徒用：学習プロフィール設定モーダル（ライフスタイル＆25/50分ペースを全68レッスンへ自動連動） -->
+<div id="settings-modal-bg" class="settings-modal-bg" onclick="if(event.target===this) closeSettings()">
+  <div class="settings-modal" role="dialog" aria-modal="true" aria-labelledby="sm-title">
+    <div class="sm-head">
+      <h3 id="sm-title">Study Profile Settings</h3>
+      <button id="sm-close-btn" class="drawer-close" onclick="closeSettings()">Close ✕</button>
+    </div>
+    <div class="sm-body">
+      <div class="sm-section">
+        <div id="sm-p-label" class="sm-label">1. Your Lifestyle (Talking Profile)</div>
+        <div id="sm-p-desc" class="sm-desc">Choose once to personalize Step 4 "Talk About Yourself!" questions across all 68 lessons.</div>
+        <div class="sm-persona-grid">
+          <button class="sm-choice" data-sp="student" onclick="setPersona('student')">
+            <span id="sm-p-student-t" class="sm-choice-title">Student</span>
+            <span id="sm-p-student-s" class="sm-choice-sub">School, campus, classes &amp; friends</span>
+          </button>
+          <button class="sm-choice" data-sp="worker" onclick="setPersona('worker')">
+            <span id="sm-p-worker-t" class="sm-choice-title">Working Adult</span>
+            <span id="sm-p-worker-s" class="sm-choice-sub">Office, remote work, colleagues &amp; commutes</span>
+          </button>
+          <button class="sm-choice" data-sp="life" onclick="setPersona('life')">
+            <span id="sm-p-life-t" class="sm-choice-title">Daily Life / Freelance</span>
+            <span id="sm-p-life-s" class="sm-choice-sub">Home, family, pets &amp; neighborhood</span>
+          </button>
+          <button class="sm-choice" data-sp="travel" onclick="setPersona('travel')">
+            <span id="sm-p-travel-t" class="sm-choice-title">Travel &amp; Culture</span>
+            <span id="sm-p-travel-s" class="sm-choice-sub">Japan trips, hotels, cafes &amp; sightseeing</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="sm-section">
+        <div id="sm-d-label" class="sm-label">2. Lesson &amp; Study Pace</div>
+        <div id="sm-d-desc" class="sm-desc">Adjusts your Study Plan time estimate and teacher lesson pacing.</div>
+        <div class="sm-dur-grid">
+          <button class="sm-choice" data-sd="25" onclick="setDuration(25)">
+            <span id="sm-d-25-t" class="sm-choice-title">25 min (Focused)</span>
+            <span id="sm-d-25-s" class="sm-choice-sub">Quick daily session or 25-min lesson</span>
+          </button>
+          <button class="sm-choice" data-sd="50" onclick="setDuration(50)">
+            <span id="sm-d-50-t" class="sm-choice-title">50 min (Standard)</span>
+            <span id="sm-d-50-s" class="sm-choice-sub">Complete textbook + conversation practice</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="sm-section">
+        <div id="sm-l-label" class="sm-label">3. Display Language (Student Settings Sync)</div>
+        <div id="sm-l-desc" class="sm-desc">Stage 1 textbook preview currently focuses on English; full multi-language switching will apply globally from Settings.</div>
+        <select id="lang-sel" class="lang-sel" style="width:100%; padding:9px 14px; border-radius:8px;" onchange="setLang(this.value)" aria-label="Interface Language">
+          <option value="en">EN English (Primary)</option>
+          <option value="ja">日本語 (JA)</option>
+        </select>
+      </div>
+
+      <div id="sm-sync-note" class="sm-sync-note"></div>
+
+      <div class="sm-footer">
+        <button id="sm-save-btn" class="btn-open-lesson" style="padding:10px 22px; font-size:0.86rem;" onclick="closeSettings()">Save &amp; Apply ✓</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const UI = {
+  ja: {
+    brand: 'オリジナル日本語テキスト一覧',
+    studentView: '生徒ビュー', teacherView: '先生ビュー（教案）',
+    nextBadge: '次のレッスン', planSub: 'YOUR STUDY PLAN · 目安 25〜50分',
+    heroTitle: 'Stage 1 - Lesson 5：〜に〜があります・います（存在と家族）',
+    heroSub: '日本に行ったら「この町にスーパーがありますか？」「兄がいます」が話せます！ ｜ フラッシュカード：Items, Places, Animals & Family',
+    heroBtn: 'このレッスンを開く',
+    ltN5: '初級Ⅰ（Pre〜Stage 6 · N5）', ltN4: '初級Ⅱ（Stage 7〜12 · N4）', ltAll: 'レッスン一覧（全68）',
+    searchPh: '文法・場面で検索（例：あります）',
+    estTime: '目安 25〜50分', done: '完了 ✓', nextTag: 'NEXT', notStarted: '未学習',
+    japanLabel: '日本に行ったらできる会話', sitPrefix: 'シチュエーション：',
+    linkedFc: 'フラッシュカード：', openLesson: 'テキストを開く →', previewBtn: '概要を見る', teacherBtn: '教案＆質問', draftBtn: '詳細を見る',
+    lessonsUnit: '全{n}レッスン（各25〜50分）', readyPill: '✓ 全6レッスン試作テキスト体験OK',
+    thTheme: '文法テーマ', thProg: '進捗状況', thJapan: '日本に行ったらできる会話', thFc: 'フラッシュカード', thPdf: 'PDF', thAct: '操作',
+    pdfDl: 'A4横 PDF', pdfSoon: '準備中',
+    overallProg: '全体の進捗：{done} / {total} レッスン完了（クリックで完了切替テストOK）',
+    mobileRec: 'おすすめ：テキストの見やすさ・板書機能のため、タブレットまたはPCでのご利用を推奨しています。',
+    close: '閉じる ✕', openFull: 'このレッスンのテキストを開く →', keyPattern: '基本パターン'
+  },
+  en: {
+    brand: 'Original Japanese Textbook Index',
+    studentView: 'Student View', teacherView: 'Teacher View',
+    nextBadge: 'NEXT LESSON', planSub: 'YOUR STUDY PLAN · 25–50 min',
+    heroTitle: 'Stage 1 - Lesson 5: 〜に〜があります / います (Existence & Family)',
+    heroSub: 'In Japan, you can ask "Is there a supermarket in this town?" and talk about your family! | Flashcards: Items, Places, Animals & Family',
+    heroBtn: 'Open This Lesson',
+    ltN5: 'Beginner I (Pre–Stage 6 · N5)', ltN4: 'Beginner II (Stage 7–12 · N4)', ltAll: 'Lesson List (68)',
+    searchPh: 'Search grammar or scenes...',
+    estTime: '25–50 min', done: 'Done ✓', nextTag: 'NEXT', notStarted: 'Not started',
+    japanLabel: 'What you can say in Japan', sitPrefix: 'Situation: ',
+    linkedFc: 'Flashcards: ', openLesson: 'Open Lesson →', previewBtn: 'Overview', teacherBtn: 'Lesson Plan', draftBtn: 'Preview',
+    lessonsUnit: '{n} Lessons (25–50 min each)', readyPill: '✓ All 6 Lessons Interactive Preview Ready',
+    thTheme: 'Grammar Topic', thProg: 'Progress', thJapan: 'What you can say in Japan', thFc: 'Flashcards', thPdf: 'PDF', thAct: 'Action',
+    pdfDl: 'PDF ↓', pdfSoon: 'Soon',
+    overallProg: 'Overall Progress: {done} / {total} Lessons Done (tap status to test)',
+    mobileRec: 'Tip: For comfortable reading & whiteboard notes, we recommend using a tablet or PC.',
+    close: 'Close ✕', openFull: 'Open Full Lesson Textbook →', keyPattern: 'Key Pattern'
+  },
+  zhcn: {
+    brand: '原创日语教材目录',
+    studentView: '学生视图', teacherView: '教师视图（教案）',
+    nextBadge: '下一节课', planSub: '学习计划 · 约25〜50分钟',
+    heroTitle: 'Stage 1 - Lesson 5：〜に〜があります・います（存在与家人）',
+    heroSub: '去日本时可以问「附近有便利店吗？」并介绍自己的家人！ ｜ 联动单词卡：NEW #09・#11',
+    heroBtn: '打开本课教材',
+    ltN5: '初级Ⅰ（Pre〜Stage 6 · N5）', ltN4: '初级Ⅱ（Stage 7〜12 · N4）', ltAll: '全部大纲一览（68课）',
+    searchPh: '搜索语法或场景（如：あります、て形）',
+    estTime: '约25〜50分钟', done: '已完成 ✓', nextTag: '下一节',
+    japanLabel: '去日本时能进行的对话', sitPrefix: '场景：',
+    linkedFc: '联动词卡：', openLesson: '打开教材 →', previewBtn: '查看概要', teacherBtn: '教案与提问', draftBtn: '查看详情',
+    lessonsUnit: '共{n}节（每节25〜50分钟）', readyPill: '✓ 全部6节新教材可立即体验',
+    thTheme: '语法主题', thTime: '时长', thJapan: '去日本时能进行的对话', thFc: '联动词卡', thAct: '操作',
+    close: '关闭 ✕', openFull: '打开本节完整教材 →', keyPattern: '核心句型'
+  },
+  zhtw: {
+    brand: '原創日語教材目錄',
+    studentView: '學生視圖', teacherView: '教師視圖（教案）',
+    nextBadge: '下一堂課', planSub: '學習計畫 · 約25〜50分鐘',
+    heroTitle: 'Stage 1 - Lesson 5：〜に〜があります・います（存在與家人）',
+    heroSub: '去日本時可以問「附近有便利商店嗎？」並介紹自己的家人！ ｜ 連動單字卡：NEW #09・#11',
+    heroBtn: '開啟本課教材',
+    ltN5: '初級Ⅰ（Pre〜Stage 6 · N5）', ltN4: '初級Ⅱ（Stage 7〜12 · N4）', ltAll: '全部大綱一覽（68單元）',
+    searchPh: '搜尋文法或情境（如：あります、て形）',
+    estTime: '約25〜50分鐘', done: '已完成 ✓', nextTag: '下一堂',
+    japanLabel: '去日本時能進行的對話', sitPrefix: '情境：',
+    linkedFc: '連動字卡：', openLesson: '開啟教材 →', previewBtn: '查看概要', teacherBtn: '教案與提問', draftBtn: '查看詳情',
+    lessonsUnit: '共{n}單元（每單元25〜50分鐘）', readyPill: '✓ 全部6單元新教材可立即體驗',
+    thTheme: '文法主題', thTime: '時長', thJapan: '去日本時能進行的對話', thFc: '連動字卡', thAct: '操作',
+    close: '關閉 ✕', openFull: '開啟本單元完整教材 →', keyPattern: '核心句型'
+  },
+  cant: {
+    brand: '原創日文教材目錄',
+    studentView: '學生畫面', teacherView: '老師畫面（教案）',
+    nextBadge: '下一堂', planSub: '學習計劃 · 約25〜50分鐘',
+    heroTitle: 'Stage 1 - Lesson 5：〜に〜があります・います（存在同屋企人）',
+    heroSub: '去日本可以問「附近有冇便利店？」同介紹屋企人！ ｜ 連動生字卡：NEW #09・#11',
+    heroBtn: '開呢一堂教材',
+    ltN5: '初級Ⅰ（Pre〜Stage 6 · N5）', ltN4: '初級Ⅱ（Stage 7〜12 · N4）', ltAll: '全部大綱一覽（68單元）',
+    searchPh: '搜尋文法或者情境（例：あります、て形）',
+    estTime: '約25〜50分鐘', done: '完成 ✓', nextTag: '下一堂',
+    japanLabel: '去日本可以傾嘅對話', sitPrefix: '情境：',
+    linkedFc: '連動字卡：', openLesson: '開教材 →', previewBtn: '睇概要', teacherBtn: '教案同問題', draftBtn: '睇詳情',
+    lessonsUnit: '共{n}堂（每堂25〜50分鐘）', readyPill: '✓ 全部6堂新教材可以即刻試睇',
+    thTheme: '文法主題', thTime: '時間', thJapan: '去日本可以傾嘅對話', thFc: '連動字卡', thAct: '操作',
+    close: '關閉 ✕', openFull: '開呢一堂完整教材 →', keyPattern: '核心句型'
+  },
+  ko: {
+    brand: '오리지널 일본어 교재 목차',
+    studentView: '학생 화면', teacherView: '선생님 화면 (교안)',
+    nextBadge: '다음 레슨', planSub: '스터디 플랜 · 25~50분',
+    heroTitle: 'Stage 1 - Lesson 5: 〜に〜があります・います (존재와 가족)',
+    heroSub: '일본에서 "근처에 편의점이 있나요?", "형이 있어요"라고 말할 수 있습니다! | 단어장: NEW #09・#11',
+    heroBtn: '이 레슨 열기',
+    ltN5: '초급Ⅰ (Pre~Stage 6 · N5)', ltN4: '초급Ⅱ (Stage 7~12 · N4)', ltAll: '전체 커리큘럼 (68레슨)',
+    searchPh: '문법 또는 상황 검색 (예: arimasu, te-form)',
+    estTime: '25~50분', done: '완료 ✓', nextTag: 'NEXT',
+    japanLabel: '일본에서 바로 쓸 수 있는 회화', sitPrefix: '상황: ',
+    linkedFc: '연동 단어장: ', openLesson: '교재 열기 →', previewBtn: '개요 보기', teacherBtn: '교안 & 질문', draftBtn: '미리보기',
+    lessonsUnit: '총 {n}레슨 (각 25~50분)', readyPill: '✓ 6개 레슨 모두 체험 가능',
+    thTheme: '문법 주제', thTime: '시간', thJapan: '일본에서 쓸 수 있는 회화', thFc: '연동 단어장', thAct: '열기',
+    close: '닫기 ✕', openFull: '전체 교재 열기 →', keyPattern: '핵심 패턴'
+  }
+};
+
+function tObj(obj, lang) {
+  if (!obj) return '';
+  if (typeof obj === 'string') return obj;
+  return obj[lang] || obj.en || obj.ja || '';
+}
+
+const STAGES = [
+  {
+    id:'Pre', level:'n5', code:'Pre-Stage',
+    short:{ ja:'文字とルール', en:'Scripts & Rules', zhcn:'文字与规则', zhtw:'文字與規則', cant:'文字同規則', ko:'문자와 규칙' },
+    name:{ ja:'Pre-Stage：日本語の入口と文字のルール', en:'Pre-Stage: Japanese Basics & Writing Scripts', zhcn:'Pre-Stage：日语入门与文字规则', zhtw:'Pre-Stage：日語入門與文字規則', cant:'Pre-Stage：日文入門同文字規則', ko:'Pre-Stage: 일본어 입문과 문자 규칙' },
+    desc:{ ja:'文字3種・1拍リズム・語順と教室フレーズ。会話と並行して楽しく進めます。', en:'Learn the 3 scripts, 1-beat rhythm, word order, and essential classroom phrases alongside speaking.', zhcn:'学习三种文字、节拍、语序和课堂用语，边说边学。', zhtw:'學習三種文字、節拍、語序和課堂用語，邊說邊學。', cant:'學三種文字、節拍、語序同課堂用語，邊講邊學。', ko:'3가지 문자, 박자, 어순과 교실 표현을 회화와 함께 배웁니다.' },
+    fc:'NEW #00–#01', img:'images/stage1_dialogue.jpg',
+    lessons:[
+      { id:'P-1', num:'Lesson 1', file:'00_Pre-Stage/PreStage_BasicRules.html', title:{ ja:'日本語の基本ルール（3文字・1拍・語順）＆ 教室フレーズ', en:'Japanese Basic Rules (3 Scripts, Rhythm, SOV) & Classroom Phrases' }, fc:'NEW #00–#01', done:true,
+        sit:{ ja:'日本語学校・初日の挨拶', en:'First Day Greeting' },
+        japan:{ ja:'先生や友達に「はじめまして」「もう一度お願いします」と言える！', en:'Greet people with "Hajimemashite" and ask "One more time, please!"' },
+        core:'日本語は1文字＝1拍、動詞が一番うしろ！教室で困った時の3フレーズからスタート。', board:'[ わたし ] は [ すし ] を [ たべます ]。',
+        q:{ student:'どうして日本語を勉強したいですか？', worker:'仕事で日本語を使いたいですか？', life:'好きな日本の食べ物や文化は何ですか？', travel:'日本で一番行ってみたい場所はどこですか？' }
+      },
+      { id:'P-2', num:'Lesson 2', title:{ ja:'ひらがな読み入門（清音・濁音・拗音・長音・促音）', en:'Hiragana Reading Basics (Voiced, Combined, Long & Small Tsu)' }, fc:'NEW #00', done:true,
+        sit:{ ja:'日本の街歩き・看板読み', en:'Reading Street Signs' },
+        japan:{ ja:'お店のメニューや駅のひらがな看板が読めるようになる！', en:'Read real hiragana menus and station signs in Japan!' },
+        core:'1回10文字ずつ「読む」ことに集中。書くのはアプリ宿題へ回して授業テンポを守る！', board:'か→が / きゃ・きゅ・きょ / きって',
+        q:{ student:'読みにくいひらがなはどれ？', worker:'通勤の5分で読めそうな単語は？', life:'家の中のモノをひらがなで読もう！', travel:'日本のメニュー（すし・そば）を読もう！' }
+      },
+      { id:'P-3', num:'Lesson 3', title:{ ja:'カタカナ読み入門（外来語・ソ/ン・シ/ツの見分け方）', en:'Katakana Reading Basics (Loanwords & Tricky Pairs)' }, fc:'NEW #01', done:true,
+        sit:{ ja:'カフェ・レストラン注文', en:'Cafe & Menu Reading' },
+        japan:{ ja:'カフェのメニューや自分の名前をカタカナで読める！', en:'Read your own name and order coffee or ramen from katakana menus!' },
+        core:'ひらがなが8割読めてから導入！自分の名前・国・好きなメニューから入ると楽しい。', board:'シ (↗) vs ツ (↓) / ン (↗) vs ソ (↓)',
+        q:{ student:'自分の名前と専攻をカタカナで言うと？', worker:'職種をカタカナで発音してみよう！', life:'カフェでよく頼むメニューをカタカナで読もう！', travel:'旅行必須カタカナ（ホテル・トイレ・ラーメン）！' }
+      }
+    ]
+  },
+  {
+    id:'Stage 1', level:'n5', code:'Stage 1',
+    short:{ ja:'自己紹介と存在', en:'Self-Intro & Existence', zhcn:'自我介绍与存在', zhtw:'自我介紹與存在', cant:'自我介紹同存在', ko:'자기소개와 존재' },
+    name:{ ja:'Stage 1：わたし・モノ・場所・存在', en:'Stage 1: Myself, Things, Places & Existence', zhcn:'Stage 1：自我介绍・物品・地点与存在', zhtw:'Stage 1：自我介紹・物品・地點與存在', cant:'Stage 1：自我介紹・物件・地點同存在', ko:'Stage 1: 자기소개・사물・장소와 존재' },
+    desc:{ ja:'自己紹介・こそあどに加えて「あります・います（家族・部屋・街）」と位置を超初期に習得！このStageだけで自分の世界を紹介できます。', en:'Introduce yourself, point to things & places, and talk about your family, room, and neighborhood right from Stage 1!', zhcn:'除了自我介绍与指示词，还在最早期学习「あります・います（家人、房间、街区）」和方位词！', zhtw:'除了自我介紹與指示詞，還在最早期學習「あります・います（家人、房間、街區）」和方位詞！', cant:'除咗自我介紹同指示詞，仲喺最初期學埋「あります・います（屋企人、間房、街區）」同方位詞！', ko:'자기소개와 지시어에 더해 「あります・います(가족·방·동네)」와 위치 표현까지 Stage 1에서 완성합니다!' },
+    fc:'Stage 1 Decks (Jobs, Family, Items, Places, Animals, Positions)', img:'images/stage1_dialogue.jpg',
+    lessons:[
+      { id:'1-1', num:'Lesson 1', file:'01_Stage1/Stage1-Lesson1.html',
+        title:{ ja:'〜は〜です / じゃありません / ですか？（名前・職業・国籍）', en:'〜は〜です / じゃありません / ですか？ (Name, Job & Nationality)', zhcn:'〜は〜です / じゃありません / ですか？（姓名・职业・国籍）', zhtw:'〜は〜です / じゃありません / ですか？（姓名・職業・國籍）', cant:'〜は〜です / じゃありません / ですか？（名・職業・國籍）', ko:'〜は〜です / じゃありません / ですか？ (이름・직업・국적)' },
+        fc:'Jobs, Countries & Basics', done:true,
+        sit:{ ja:'はじめての自己紹介（会社員・看護師など）', en:'Meeting Someone New' },
+        japan:{ ja:'「わたしは会社員です」「看護師です」と初対面の人に自己紹介＆質問ができる！', en:'Introduce your name, job (company employee, nurse, teacher), and country naturally!' },
+        core:'「は（wa）」は話題の看板、「です」は文末の丁寧ボタン。質問は語順そのまま「か？」を足すだけ！',
+        board:'[ わたし ] は [ 会社員 ] です。\n[ わたし ] は [ 学生 ] じゃありません。[ 銀行員 ] です。\n[ 鈴木さん ] は [ 先生 ] ですか？',
+        q:{ student:'大学生ですか？高校生ですか？日本語の学生ですか？', worker:'お仕事は会社員ですか？銀行員ですか？医者や看護師ですか？', life:'お仕事は先生ですか？アルバイトですか？お国はどちらですか？', travel:'お国はアメリカですか？イギリスですか？留学生ですか？' }
+      },
+      { id:'1-2', num:'Lesson 2', file:'01_Stage1/Stage1-Lesson2.html',
+        title:{ ja:'助詞「の」（所有・所属）・「も」＆ 家族の呼び方', en:'Particles の (Possession) & も (Also) + Family Terms' },
+        fc:'Family, Pronouns & Jobs', done:true,
+        sit:{ ja:'家族と仕事のトーク', en:'Chatting About Family & Work' },
+        japan:{ ja:'「父は銀行員です」「母は高校の先生です」「兄は病院の看護師です」と家族や所属を話せる！', en:'Talk naturally about your school, hospital/workplace, and family ("My brother is a hospital nurse!")' },
+        core:'「A の B」は後ろのBが主役。自分の家族（父・母・兄・姉）と相手の家族（お父さん・お母さん・お兄さん・お姉さん）を区別！',
+        board:'[ わたし ] の [ 父 ] は [ 銀行員 ] です。\n[ 母 ] も [ 銀行員 ] です。',
+        q:{ student:'どこの学校の学生ですか？お兄さんやお姉さんも学生ですか？', worker:'銀行員ですか？公務員ですか？ご両親も会社員ですか？', life:'ご両親のお仕事は何ですか？いとこも日本語の学生ですか？', travel:'ご両親も日本語の学生ですか？それはお父さんの時計ですか？' }
+      },
+      { id:'1-3', num:'Lesson 3', file:'01_Stage1/Stage1-Lesson3.html',
+        title:{ ja:'モノの指示語：これ・それ・あれ / この・その・あの', en:'Pointing to Things: これ・それ・あれ / この・その・あの' },
+        fc:'Everyday Items', done:true,
+        sit:{ ja:'お店で手帳・傘・鞄を聞く', en:'Shopping & Asking About Items' },
+        japan:{ ja:'日本のお店で「これは何ですか？」「それは日本の手帳です」「あの傘も日本のですか？」と聞ける！', en:'At Japanese shops, ask "What is this?", "Is that umbrella from Japan too?", or "This one, please!"' },
+        core:'「これ」は単独で主語、「この＋名詞」は必ず後ろにモノの名前（辞書・手帳・傘・鞄・靴・鍵）がくっつく！',
+        board:'私に近い：これ / この＋名詞\n相手に近い：それ / その＋名詞\n遠い：あれ / あの＋名詞',
+        q:{ student:'それは何ですか？ノートですか？この辞書は日本語の辞書ですか？', worker:'そのパソコンは事務所のですか？その手帳は仕事の手帳ですか？', life:'その鞄はあなたのですか？その傘はお母さんのですか？', travel:'これは何ですか？日本の地図ですか？その靴は日本の靴ですか？' }
+      },
+      { id:'1-4', num:'Lesson 4', file:'01_Stage1/Stage1-Lesson4.html',
+        title:{ ja:'場所の指示語：ここ・そこ・あそこ / 疑問詞：なに・だれ・どこ', en:'Places & Questions: ここ・そこ・あそこ / なに・だれ・どこ' },
+        fc:'Places & Countries', done:true,
+        sit:{ ja:'お店・駅でトイレや売り場を聞く', en:'Asking Where Places Are' },
+        japan:{ ja:'駅やお店で「すみません、トイレはどこですか？」「靴の売り場もあそこですか？」と場所を尋ねられる！', en:'Ask "Where is the restroom?" and "Where is the shoe section?" at stations and shops!' },
+        core:'ここ・そこ・あそこ＝場所！疑問詞（なん/だれ/どこ）は答えの位置にそのまま置くだけ！',
+        board:'トイレ は [ どこ ] ですか？ ➔ [ あちら・地下 ] です。',
+        q:{ student:'あなたの大学や学校はどこですか？図書館や食堂はどこですか？', worker:'あなたの事務所はどこですか？会議室や受付はどこですか？', life:'あなたの町のスーパーはどこですか？図書館や映画館はどこですか？', travel:'美術館や遊園地はどこですか？お店で「靴の売り場はどこですか？」練習！' }
+      },
+      { id:'1-5', num:'Lesson 5', file:'01_Stage1/Stage1-Lesson5.html',
+        title:{ ja:'存在表現：〜に〜があります・います / 否定 / 〜や〜と（家族 I have 含む）', en:'Existence & Family: 〜に〜があります / います & 〜や〜と' },
+        fc:'Items, Places, Animals & Family', done:false, next:true,
+        sit:{ ja:'町のお店探し＆家族・動物トーク', en:'Finding Places in Town & Talking About Family' },
+        japan:{ ja:'「この町にスーパーがありますか？」「銀行や郵便局もあります」「兄がいます」と話せる！', en:'Ask "Is there a supermarket in this town?" and say "I have an older brother / a dog!"' },
+        core:'動く生き物（人・動物）＝います／動かないモノ・場所＝あります。家族・動物を「持っている (I have)」も「います」！',
+        board:'[ 部屋 ] に [ 机と椅子 ] が あります。\n[ 部屋 ] に [ 犬 ] が います。\n★ わたしは 兄が います。(I have)',
+        q:{ student:'大学や学校に図書館や食堂がありますか？部屋にテレビやパソコンがありますか？', worker:'事務所に会議室や受付がありますか？町に銀行や郵便局がありますか？', life:'町にスーパーや公園がありますか？家に犬や猫や鳥がいますか？', travel:'あなたの町に映画館や美術館がありますか？部屋に日本の本や地図がありますか？' }
+      },
+      { id:'1-6', num:'Lesson 6', file:'01_Stage1/Stage1-Lesson6.html',
+        title:{ ja:'位置名詞（全10語：上・下・右・左・前・後ろ・中・外・隣・間）＋ Stage 1 まとめ', en:'All 10 Position Words + Stage 1 Wrap-Up' },
+        fc:'Positions (10), Places & Items', done:false,
+        sit:{ ja:'道案内（駅の隣・銀行と郵便局の間）＆部屋紹介', en:'Giving Exact Locations & Describing Your Room' },
+        japan:{ ja:'「図書館は駅の隣にあります」「銀行と郵便局の間にあります」「鍵は鞄の中にあります」と説明できる！', en:'Describe exact locations like "next to the station" or "between the bank and the post office!"' },
+        core:'位置は必ず「モノ ＋ の ＋ 位置 ＋ に」のサンドイッチ！（机 の 上 に 本があります）。全10語を完全マスター！',
+        board:'[ 机 ] の [ 上 ] に [ 本とペン ] が あります。\n[ 図書館 ] は [ 銀行 ] と [ 郵便局 ] の [ 間 ] に あります。',
+        q:{ student:'机の上に何がありますか？鞄の中に本や辞書がありますか？', worker:'机の上にパソコンや手帳がありますか？事務所の右や左に何がありますか？', life:'家の隣や前に何がありますか？スーパーは何と何の間にありますか？', travel:'駅の隣にスーパーや銀行がありますか？鞄の中に地図や傘がありますか？' }
+      }
+    ]
+  },
+  {
+    id:'Stage 2', level:'n5', code:'Stage 2',
+    short:{ ja:'時間と毎日の行動', en:'Time & Daily Verbs' },
+    name:{ ja:'Stage 2：数字・時間・毎日の行動', en:'Stage 2: Numbers, Time & Daily Actions' },
+    desc:{ ja:'数字・値段・日付・時刻・数え方を一括マスターしてから、基本動詞ます形4変化とお誘いへスッキリ繋げます。', en:'Master numbers, dates, time, and counters together, then build natural daily routines with masu-form verbs and invitations.' },
+    fc:'NEW #08, #12–#23', img:'images/stage1_dialogue.jpg',
+    lessons:[
+      { id:'2-1', file:'02_Stage2/Stage2-Lesson1.html', num:'Lesson 1', title:{ ja:'数字（1〜1万）・値段「いくらですか」・年齢', en:'Numbers (1–10,000), Prices (いくらですか) & Age' }, fc:'NEW #08', sit:{ ja:'買い物', en:'Shopping' }, japan:{ ja:'お店で「これはいくらですか？」と値段を聞いて買い物できる！', en:'Ask prices ("How much is this?") and shop confidently in Japan!' }, core:'300・600・800の音の例外だけ押さえて即お買い物練習！', board:'これは [ いくら ] ですか？ ➔ [ 500円 ] です。', q:{ student:'学食のランチはいくら？', worker:'会社近くのコーヒーはいくら？', life:'よく買うパンはいくら？', travel:'日本のラーメンはいくらくらい？' } },
+      { id:'2-2', file:'02_Stage2/Stage2-Lesson2.html', num:'Lesson 2', title:{ ja:'日付（月・日）・曜日・時刻・〜から〜まで', en:'Dates, Days of the Week, Time & 〜から〜まで' }, fc:'NEW #12–#13', sit:{ ja:'ホテル・営業時間', en:'Business Hours & Reservations' }, japan:{ ja:'お店の営業時間や自分の誕生日・予定を正確に言える！', en:'Check store opening hours and share your birthday & weekly schedule!' }, core:'「〜から〜まで」で営業時間・仕事時間を1文で表現。', board:'仕事は [ 9時 ] から [ 6時 ] までです。', q:{ student:'1限は何時から何時まで？', worker:'仕事は何時から何時まで？', life:'スーパーは何時から？', travel:'日本旅行はいつからいつまで？' } },
+      { id:'2-3', file:'02_Stage2/Stage2-Lesson3.html', num:'Lesson 3', title:{ ja:'もの・人の数え方（ひとつ〜とお／ひとり〜／助数詞）', en:'Counting Things & People (ひとつ〜とお / ひとり〜)' }, fc:'NEW #14', sit:{ ja:'カフェ・レストラン注文', en:'Ordering at Cafes' }, japan:{ ja:'カフェで「コーヒーをふたつください」「2人です」と注文できる！', en:'Say "Table for two" and order "Two coffees, please!" at any Japanese cafe.' }, core:'万能の「ひとつ〜とお」でまずは何でも注文OK！', board:'コーヒーを [ ふたつ ] ください ／ 家族は [ 4人 ] です。', q:{ student:'クラスは何人？', worker:'1日にコーヒー何杯飲む？', life:'家族は何人？', travel:'カフェで注文練習しよう！' } },
+      { id:'2-4', file:'02_Stage2/Stage2-Lesson4.html', num:'Lesson 4', title:{ ja:'基本動詞ます形4変化（現在/否定/過去/過去否定）＋ します動詞', en:'Polite Verbs (ます 4 Forms) & する-Verbs' }, fc:'NEW #15–#18', sit:{ ja:'友だちとの雑談', en:'Daily Routine Chat' }, japan:{ ja:'「きのう東京へ行きました」「毎朝コーヒーを飲みます」と1日を話せる！', en:'Talk about your daily habits and what you did yesterday!' }, core:'動詞のしっぽ4つだけ（ます/ません/ました/ませんでした）！', board:'たべます / たべません / たべました / たべませんでした', q:{ student:'毎日何時に起きますか？', worker:'昨日は残業しましたか？', life:'毎日料理しますか？', travel:'日本に行ったら何を食べますか？' } },
+      { id:'2-5', num:'Lesson 5', title:{ ja:'移動＆行動の助詞（へ・で・を・と）＋ 頻度副詞', en:'Action Particles (へ・で・を・と) & Frequency Adverbs' }, fc:'NEW #19–#22', sit:{ ja:'電車・移動＆ランチ', en:'Commuting & Dining' }, japan:{ ja:'「電車で渋谷へ行きます」「友達とカフェで食べます」と詳しく語れる！', en:'Say where you go, how you get there, who you go with, and what you do!' }, core:'へ(方向)・で(乗り物/場所)・を(目的語)・と(一緒の人)の4助詞！', board:'[ 電車 ] で [ 会社 ] へ 行きます。', q:{ student:'どうやって学校へ行きますか？', worker:'どうやって通勤しますか？', life:'いつもどこで買い物しますか？', travel:'日本では電車とバスどっちがいい？' } },
+      { id:'2-6', num:'Lesson 6', title:{ ja:'お誘い 〜ませんか / 〜ましょう・よ・ね ＋ Stage 2 まとめ', en:'Invitations (〜ませんか / 〜ましょう) + Stage 2 Wrap-Up' }, fc:'NEW #23', sit:{ ja:'友だちとの誘い', en:'Making Weekend Plans' }, japan:{ ja:'友達を「週末いっしょに食べに行きませんか？」「いいですね！」と誘える！', en:'Invite friends out for food or sightseeing and respond naturally!' }, core:'誘う＝〜ませんか？／賛成＝いいですね、〜ましょう！', board:'いっしょに 映画を 見ませんか？ ➔ 見ましょう！', q:{ student:'テスト後に友達を何に誘う？', worker:'仕事帰りに同僚を食事に誘ってみよう！', life:'週末何をしましょうか？', travel:'旅行先で友達をラーメンに誘おう！' } }
+    ]
+  },
+  {
+    id:'Stage 3', level:'n5', code:'Stage 3',
+    short:{ ja:'感想・比較・願い', en:'Adjectives & Desires' },
+    name:{ ja:'Stage 3：感想・好み・比較・願い', en:'Stage 3: Impressions, Comparisons & Desires' },
+    desc:{ ja:'形容詞から比較・「〜から vs 〜ので」同時導入・願望（ほしい/たい）まで一直線！', en:'Express impressions with adjectives, compare things, give reasons with から/ので, and share your wishes.' },
+    fc:'NEW #24–#31', img:'images/stage1_dialogue.jpg',
+    lessons:[
+      { id:'3-1', file:'03_Stage3/Stage3-Lesson1.html', num:'Lesson 1', title:{ ja:'い形容詞・な形容詞（現在肯定・否定・名詞修飾）', en:'i-Adjectives & na-Adjectives (Present & Modifying Nouns)' }, fc:'NEW #24–#27', sit:{ ja:'レストラン感想', en:'Food & Town Impressions' }, japan:{ ja:'「このラーメンは美味しいです」「静かな町です」と感想が言える！', en:'Describe delicious food, lively cities, and quiet neighborhoods!' }, core:'いAdj＝くない／なAdj＝名詞と同じ＋名詞前だけ「な」。', board:'大きい➔大きくない ／ 静かな町', q:{ student:'大学はどんな学校？', worker:'今の仕事は忙しい？', life:'住んでいる町は静か？', travel:'日本食はどんな味？' } },
+      { id:'3-2', file:'03_Stage3/Stage3-Lesson2.html', num:'Lesson 2', title:{ ja:'形容詞・名詞の過去形 ＆ 〜はどうですか／どうでしたか', en:'Past Tense Adjectives & Asking Impressions (どうでしたか)' }, fc:'NEW #25–#26', sit:{ ja:'週末の感想トーク', en:'Weekend Recap' }, japan:{ ja:'「旅行はどうでしたか？」「とても楽しかったです！」と感想を伝え合える！', en:'Share how your trip, movie, or weekend was!' }, core:'い→かった／な・名詞→でした。', board:'テストは どうでしたか？ ➔ むずかしかったです。', q:{ student:'先週の週末はどうでしたか？', worker:'昨日の会議はどうでしたか？', life:'最近行ったお店はどうでしたか？', travel:'一番楽しかった旅行はどうでしたか？' } },
+      { id:'3-3', file:'03_Stage3/Stage3-Lesson3.html', num:'Lesson 3', title:{ ja:'好み・能力 好き・上手・わかる（が）＋ 疑問詞整理', en:'Likes & Skills (好き・上手・わかる + が)' }, fc:'NEW #28', sit:{ ja:'趣味トーク', en:'Hobbies & Tastes' }, japan:{ ja:'「日本の音楽が好きです」「料理が上手ですね」と趣味トークができる！', en:'Talk about your favorite foods, music, and skills!' }, core:'好き・上手・わかるの前は必ず「が」！', board:'わたしは [ 音楽 ] が すきです。', q:{ student:'好きな教科は何？', worker:'仕事で得意なことは？', life:'料理は好きですか？', travel:'日本食で何が一番好き？' } },
+      { id:'3-4', file:'03_Stage3/Stage3-Lesson4.html', num:'Lesson 4', title:{ ja:'比較と最上級 より / どちらが / 〜の中で一番', en:'Comparisons & Superlatives (より / どちらが / 一番)' }, fc:'NEW #29', sit:{ ja:'買い物・比較', en:'Comparing Options' }, japan:{ ja:'お店で2つの商品を比べたり、一番好きな季節や料理を語れる！', en:'Compare two options and talk about your #1 favorite!' }, core:'2つは「どちらが〜」、3つ以上は「〜の中で一番」。', board:'春と 秋と どちらが 好きですか？', q:{ student:'オンラインと対面どっちが好き？', worker:'在宅と出社どっちが好き？', life:'犬と猫どっちが好き？', travel:'東京と京都どちらへ行きたい？' } },
+      { id:'3-5', file:'03_Stage3/Stage3-Lesson5.html', num:'Lesson 5', title:{ ja:'理由の2種 〜から vs 〜ので ＋ 形容詞の名詞化 〜の', en:'Giving Reasons (〜から vs 〜ので) & 〜の (The Red One)' }, fc:'NEW #27', sit:{ ja:'買い物・理由説明', en:'Shopping & Explaining Why' }, japan:{ ja:'「安いのでこの店が好きです」「赤いのをください」と理由付きで話せる！', en:'Explain why naturally and ask for "the red one / small one" at shops!' }, core:'カジュアル主観「〜から」vs 丁寧やわらか「〜ので」。', board:'安いから好きです ／ 用事があるので先に帰ります。', q:{ student:'なぜ日本語を勉強していますか？', worker:'今の仕事が好きな理由は？', life:'住んでいる町が好きな理由は？', travel:'お店で「赤いのをください」練習！' } },
+      { id:'3-6', num:'Lesson 6', title:{ ja:'願望 ほしい・たい・目的移動 〜へ〜に行く ＋ まとめ', en:'Desires (ほしい・たい) & Purpose of Going + Wrap-Up' }, fc:'NEW #30–#31', sit:{ ja:'旅行プラン', en:'Travel Wishes & Interview' }, japan:{ ja:'「京都へお寺を見に行きたいです」「新しいカメラが欲しいです」と夢を語れる！', en:'Say what you want and where you want to go in Japan!' }, core:'モノ＝がほしい／アクション＝Vたいです。', board:'日本へ ラーメンを たべに いきたいです！', q:{ student:'誕生日に何が欲しい？', worker:'有給を取って何をしたい？', life:'今日何が食べたい？', travel:'日本でどこへ何をしに行きたい？' } }
+    ]
+  },
+  {
+    id:'Stage 4', level:'n5', code:'Stage 4',
+    short:{ ja:'て形（お願い・進行）', en:'Te-Form & Requests' },
+    name:{ ja:'Stage 4：お願い・今の行動・文をつなぐ', en:'Stage 4: Te-Form — Requests, Ongoing Actions & Joining' },
+    desc:{ ja:'動詞3グループ＋て形リズム歌から、丁寧な依頼・進行中・連続動作・形容詞接続まで一気につなげます。', en:'Master the 3 verb groups and te-form to make polite requests, describe actions in progress, and connect sentences.' },
+    fc:'NEW #32–#38', img:'images/stage1_dialogue.jpg',
+    lessons:[
+      { id:'4-1', file:'04_Stage4/Stage4-Lesson1.html', num:'Lesson 1', title:{ ja:'動詞3グループの見分け方 ＆ て形変換', en:'3 Verb Groups & Te-Form Conversion Song' }, fc:'NEW #32–#35', sit:{ ja:'動詞トレーニング', en:'Core Verb Rhythm' }, japan:{ ja:'あらゆる便利表現（お願い・進行・許可）の土台が完成！', en:'Unlock the master connector for requests, ongoing actions, and permission!' }, core:'ますの前1文字だけ見る！リズム歌4チーム。', board:'い・ち・り→って / み・び・に→んで / き→いて / し→して', q:{ student:'勉強系動詞5つをて形に！', worker:'仕事動詞5つをて形に！', life:'暮らし動詞5つをて形に！', travel:'旅行動詞5つをて形に！' } },
+      { id:'4-2', file:'04_Stage4/Stage4-Lesson2.html', num:'Lesson 2', title:{ ja:'丁寧なおねがい 〜てください ＋ 枕詞', en:'Polite Requests (〜てください) + Soft Openers' }, fc:'NEW #36', sit:{ ja:'道案内・お店でお願い', en:'Making Polite Requests' }, japan:{ ja:'「すみませんが、もう一度ゆっくり話してください」と優しく頼める！', en:'Politely ask for help, photos, or slower speech anywhere in Japan!' }, core:'枕詞「すみませんが…」を足すだけで優しいネイティブ依頼に！', board:'すみませんが、写真を 撮って ください。', q:{ student:'授業中よく頼むことは？', worker:'同僚への丁寧な依頼練習！', life:'お店や宅配でよく頼む表現！', travel:'駅で道を教えてもらう練習！' } },
+      { id:'4-3', file:'04_Stage4/Stage4-Lesson3.html', num:'Lesson 3', title:{ ja:'今の進行 〜ています① ＋ 〜ましょうか ＋ 疑問詞＋か', en:'Ongoing Actions (〜ています) & Offering Help (〜ましょうか)' }, fc:'NEW #37', sit:{ ja:'今の状況＆親切', en:'Right Now & Offering Help' }, japan:{ ja:'「今、日本語を勉強しています」「手伝いましょうか？」と会話が弾む！', en:'Say what you are doing right now and kindly offer help!' }, core:'今している進行中＋「何か・どこか」。', board:'今、日本語を 勉強して います ／ 持ちましょうか？', q:{ student:'今何を勉強していますか？', worker:'今どんなプロジェクト中？', life:'最近ハマっていることは？', travel:'次の旅行を計画中ですか？' } },
+      { id:'4-4', file:'04_Stage4/Stage4-Lesson4.html', num:'Lesson 4', title:{ ja:'動作をつなぐ Vて、Vて ＆ Vてから、V2', en:'Chaining Actions (Vて、Vて & Vてから)' }, fc:'NEW #38', sit:{ ja:'1日のルーティン', en:'Storytelling Your Day' }, japan:{ ja:'「朝起きて、コーヒーを飲んで…」「仕事が終わってから行きます」と語れる！', en:'Describe your morning routine and step-by-step plans smoothly!' }, core:'Vて、Vて＝連続／Vてから＝V1完了が前提！', board:'起きて、シャワーを 浴びて、出かけます。', q:{ student:'起きてから学校までの流れは？', worker:'帰ってから寝るまで何をする？', life:'休日の朝の過ごし方は？', travel:'日本に着いてからの3ステップは？' } },
+      { id:'4-5', file:'04_Stage4/Stage4-Lesson5.html', num:'Lesson 5', title:{ ja:'形容詞・名詞をつなぐ 〜くて・〜で ＋ Stage 4 まとめ', en:'Joining Adjectives (〜くて・〜で) + Stage 4 Wrap-Up' }, fc:'NEW #34–#38', sit:{ ja:'お気に入り紹介', en:'Describing Favorite Spots' }, japan:{ ja:'「広くて明るくて静かなカフェです」と魅力をたっぷり紹介できる！', en:'Combine multiple traits to praise your favorite cafe, friend, or city!' }, core:'いAdj→くて／なAdj・名詞→で。', board:'安くて おいしくて、便利な 店です！', q:{ student:'仲のいい友達はどんな人？', worker:'オフィスの雰囲気は？', life:'お気に入りのお店を紹介して！', travel:'おすすめ都市を3つの特徴で紹介！' } }
+    ]
+  },
+  {
+    id:'Stage 5', level:'n5', code:'Stage 5',
+    short:{ ja:'ルール・ない形', en:'Rules & Nai-Form' },
+    name:{ ja:'Stage 5：ルール・マナー・体調ケア', en:'Stage 5: Rules, Manners, Health & Nai-Form' },
+    desc:{ ja:'「許可・禁止」の直後に「ない形・禁止依頼・義務・不要」を接続！関連性100%のルール統一Stageです。', en:'Everything about permission, rules, obligations, and visiting a clinic — unified in one logical Stage.' },
+    fc:'NEW #39–#44', img:'images/stage1_dialogue.jpg',
+    lessons:[
+      { id:'5-1', file:'05_Stage5/Stage5-Lesson1.html', num:'Lesson 1', title:{ ja:'許可 〜てもいいですか ＆ 禁止 〜てはいけません', en:'Permission (〜てもいい) & Prohibition (〜てはいけません)' }, fc:'NEW #34–#38', sit:{ ja:'日本のマナー', en:'Japanese Manners' }, japan:{ ja:'「ここで写真を撮ってもいいですか？」と日本のマナーを確認できる！', en:'Check rules politely: "May I take a photo here?"' }, core:'てもいい(OK) vs てはいけません(ルール禁止)。', board:'写真を 撮っても いいですか？ ／ 撮っては いけません。', q:{ student:'教室で飲んでもいい？', worker:'オフィスで普段着はOK？', life:'家のルールはある？', travel:'日本の温泉マナー知ってる？' } },
+      { id:'5-2', file:'05_Stage5/Stage5-Lesson2.html', num:'Lesson 2', title:{ ja:'ない形 変換 ＆ 柔らかい禁止依頼 〜ないでください', en:'Nai-Form & Polite "Please Don\'t" (〜ないでください)' }, fc:'NEW #40–#42', sit:{ ja:'優しいお願い', en:'Gentle Requests' }, japan:{ ja:'「心配しないでください」「忘れないでください」と優しく伝えられる！', en:'Politely ask someone not to worry or not to forget!' }, core:'Ⅰはi→a＋ない(い→わ)。', board:'飲みます→飲まない ／ 心配 しないで ください。', q:{ student:'友達に言いたい「〜ないで」は？', worker:'同僚に「無理しないで」練習！', life:'家族にやめてほしいことは？', travel:'旅行で気をつけることは？' } },
+      { id:'5-3', file:'05_Stage5/Stage5-Lesson3.html', num:'Lesson 3', title:{ ja:'義務 〜なければなりません ＆ 不要 〜なくてもいいです', en:'Must (〜なければなりません) vs Don\'t Have To (〜なくてもいい)' }, fc:'NEW #43–#44', sit:{ ja:'仕事・旅行ルール', en:'Work & Travel Rules' }, japan:{ ja:'「明日早く起きなければなりません」「チップを払わなくてもいいです」が言える！', en:'Clearly express what you must do vs what you don\'t have to do!' }, core:'義務(Must) vs 不要(Don\'t have to)！禁止と混ぜない。', board:'行かなければなりません vs 行かなくてもいいです', q:{ student:'今週やらなきゃいけない課題は？', worker:'毎日出社しなければなりませんか？', life:'毎日絶対する家事は何？', travel:'日本でチップは払わなくてもいい！' } },
+      { id:'5-4', num:'Lesson 4', title:{ ja:'体・病気の症状 × 許可・義務の実践（病院・薬局）', en:'Health & Symptoms at a Pharmacy / Clinic' }, fc:'NEW #39', sit:{ ja:'病院・薬局', en:'Pharmacy & Clinic' }, japan:{ ja:'日本の薬局や病院で「熱があって頭が痛いです」と症状を相談できる！', en:'Explain symptoms like fever or headache at a Japanese pharmacy!' }, core:'体・症状の語彙を許可・義務と合体させて実戦！', board:'頭が 痛いです ➔ 薬を 飲まなければなりません。', q:{ student:'寝不足で頭が痛いときどうする？', worker:'体調が悪いとき休めますか？', life:'風邪のとき何を食べますか？', travel:'薬局で症状を伝えるロールプレイ！' } },
+      { id:'5-5', num:'Lesson 5', title:{ ja:'付帯状況 〜ないで（〜せずに）＋ Stage 5 まとめ', en:'"Without Doing" (〜ないで) + Stage 5 Wrap-Up' }, fc:'NEW #39–#44', sit:{ ja:'カフェ注文', en:'Customizing Orders' }, japan:{ ja:'「砂糖を入れないで飲みます」「傘を持たないで出た」と細かく言える！', en:'Customize orders like "Coffee without sugar" and share daily stories!' }, core:'V1ないで、V2＝V1せずにV2をする。', board:'砂糖を 入れないで、コーヒーを 飲みます。', q:{ student:'朝ごはんを食べないで学校へ行く？', worker:'メモを取らないで覚えられる？', life:'コーヒーに砂糖を入れないで飲む？', travel:'予約しないで入れるお店は？' } }
+    ]
+  },
+  {
+    id:'Stage 6', level:'n5', code:'Stage 6',
+    short:{ ja:'経験・可能（N5完成）', en:'Experience & N5 Goal' },
+    name:{ ja:'Stage 6：経験・特技・本音トーク（N5完成！）', en:'Stage 6: Experiences, Abilities & Plain Form (JLPT N5 Complete!)' },
+    desc:{ ja:'た形・趣味・可能動詞・普通形（タメ口＆意見）を制覇し、JLPT N5を完全卒業します！', en:'Master ta-form experiences, hobbies, potential verbs, and plain form opinions to complete JLPT N5!' },
+    fc:'NEW #45–#57', img:'images/stage1_dialogue.jpg',
+    lessons:[
+      { id:'6-1', file:'06_Stage6/Stage6-Lesson1.html', num:'Lesson 1', title:{ ja:'た形 ＆ 経験 〜たことがあります', en:'Ta-Form & Life Experiences (〜たことがあります)' }, fc:'NEW #45–#47', sit:{ ja:'旅行体験', en:'Travel Experiences' }, japan:{ ja:'「富士山に登ったことがあります」「寿司を食べたことがあります」と語れる！', en:'Share memorable travel and food experiences!' }, core:'て形の「て→た」だけ！新ルール暗記不要。', board:'行って→行った ／ 日本へ 行った ことが あります。', q:{ student:'アルバイトや留学経験は？', worker:'海外出張したことは？', life:'日本料理を作ったことは？', travel:'納豆や温泉を試したことは？' } },
+      { id:'6-2', file:'06_Stage6/Stage6-Lesson2.html', num:'Lesson 2', title:{ ja:'列挙 〜たり〜たりします ＆ 変化 〜くなります／になります', en:'Listing Activities (〜たり〜たり) & Becoming (〜くなる/になる)' }, fc:'NEW #48–#49', sit:{ ja:'休日トーク', en:'Weekend Stories' }, japan:{ ja:'「休日は映画を見たり掃除したりします」「日本語が上手になりました」が言える！', en:'Talk about weekend routines and how things have changed!' }, core:'〜たり〜たりします＝代表例を挙げる最強休日トーク！', board:'映画を 見たり、買い物したり します。', q:{ student:'テスト後の週末は何をしたりする？', worker:'連休はどう過ごしますか？', life:'最近寒くなりましたか？', travel:'日本に行ったら何をしたりしたい？' } },
+      { id:'6-3', file:'06_Stage6/Stage6-Lesson3.html', num:'Lesson 3', title:{ ja:'辞書形 ＋ 趣味は〜ことです / 〜ことができます', en:'Dictionary Form, Hobbies (〜こと) & Can Do' }, fc:'NEW #50–#51', sit:{ ja:'趣味・自己PR', en:'Hobbies & Self-Intro' }, japan:{ ja:'「私の趣味は写真を撮ることです」「ピアノを弾くことができます」と語れる！', en:'Talk deeply about your hobbies and skills!' }, core:'辞書形＋「こと」でアクションを名詞に変身！', board:'趣味は [ 写真を 撮る ] こと です。', q:{ student:'本当の趣味や特技は何？', worker:'何ヶ国語話せますか？', life:'料理を作ることは好き？', travel:'漢字を読むことができますか？' } },
+      { id:'6-4', file:'06_Stage6/Stage6-Lesson4.html', num:'Lesson 4', title:{ ja:'可能動詞 ＋ 見える・聞こえる ＋ 〜しか〜ない', en:'Potential Verbs, Can See/Hear & Only (〜しか〜ない)' }, fc:'NEW #52–#54', sit:{ ja:'面接・ホテル', en:'Skills & Hotel Views' }, japan:{ ja:'「少ししか話せませんが、メニューが読めます」「窓から海が見えます」が言える！', en:'Say what you can do, what is visible from your window, and "only a little"!' }, core:'可能表現＋自然可能＋限定を一括整理！', board:'話せます ／ 富士山が 見えます ／ 少ししか 話せません。', q:{ student:'どんな料理が作れますか？', worker:'オフィスの窓から何が見える？', life:'部屋の窓から何が見える？', travel:'辛い料理が食べられますか？' } },
+      { id:'6-5', num:'Lesson 5', title:{ ja:'行動の前後 〜前に / 〜た後で', en:'Before & After (〜前に / 〜た後で)' }, fc:'NEW #55', sit:{ ja:'手順・予約', en:'Routines & Steps' }, japan:{ ja:'「寝る前に本を読みます」「仕事が終わった後でジムへ行きます」が言える！', en:'Explain clear before-and-after routines!' }, core:'辞書形＋前に／た形＋後で。', board:'寝る 前に、スマホを 見ます ／ 終わった 後で、行きます。', q:{ student:'寝る前にいつも何をする？', worker:'仕事を始める前のルーティンは？', life:'買い物前にメモを書く？', travel:'日本へ行く前に何を準備する？' } },
+      { id:'6-6', num:'Lesson 6', title:{ ja:'普通形（タメ口）＋ 〜と思います / と言いました ＋ N5卒業', en:'Plain Form, Opinions (〜と思う) & Quoting (N5 Complete!)' }, fc:'NEW #56–#57', sit:{ ja:'友だち雑談', en:'Casual Chat & Opinions' }, japan:{ ja:'友達とタメ口で話し、「日本の電車は便利だと思います」と意見を言える！', en:'Chat casually with friends and share your honest opinions!' }, core:'普通形を覚えると「〜と思う」「〜と言った」が一気に開通！', board:'便利だ と 思います ／ 友達は「行く」と 言いました。', q:{ student:'AI勉強はどう思いますか？', worker:'在宅と出社どっちがいいと思う？', life:'あなたの町は住みやすいと思う？', travel:'日本の文化で一番面白いと思うのは？' } }
+    ]
+  },
+  { id:'Stage 7', level:'n4', code:'Stage 7', short:{ ja:'説明と感謝（授受）', en:'Nuance & Giving' }, name:{ ja:'Stage 7：背景説明・人とのやりとりと感謝', en:'Stage 7: Explanations (〜んです), Modifiers & Giving/Receiving' }, desc:{ ja:'「〜んです」「名詞修飾」と授受表現を一本化！', en:'Master conversational nuance (〜んです), noun modifiers, and giving/receiving favors.' }, fc:'NEW #58–#59', img:'images/stage1_dialogue.jpg', lessons:[
+    { id:'7-1', file:'07_Stage7/Stage7-Lesson1.html', num:'Lesson 1', title:{ ja:'事情・理由のニュアンス 〜んですか／〜んです', en:'Nuanced Explanations & Context (〜んです)' }, fc:'NEW #58', sit:{ ja:'相談', en:'Explaining Situations' }, japan:{ ja:'「どうしたんですか？」「実は道に迷ったんです」と自然な会話ができる！', en:'Sound warm and natural when explaining why or asking what happened!' }, core:'事実の奥にある事情・共感を伝えるスイッチ。', board:'どうしたんですか？ ➔ 頭が 痛いんです。', q:{ student:'最近ワクワクしてることは？', worker:'仕事で忙しい事情はある？', life:'最近ちょっと困ってることは？', travel:'日本で一番やりたい理由は？' } },
+    { id:'7-2', file:'07_Stage7/Stage7-Lesson2.html', num:'Lesson 2', title:{ ja:'名詞修飾節 ＆ 名詞化 〜のは・のが・のを', en:'Noun Modifiers & Nominalizing (〜のは/のが/のを)' }, fc:'NEW #58', sit:{ ja:'価値観トーク', en:'Describing Things' }, japan:{ ja:'「きのう買った服です」「料理を作るのが好きです」と詳しく話せる！', en:'Describe specific items ("the book I bought yesterday") and favorite activities!' }, core:'文まるごと名詞を飾る＋のは/のが/のを。', board:'きのう 買った 本 ／ 料理を 作る のが 好きです。', q:{ student:'PCはいつ買ったもの？', worker:'仕事で一番楽しいのは？', life:'料理と片付けどっちが好き？', travel:'日本で買いたいモノを説明して！' } },
+    { id:'7-3', file:'07_Stage7/Stage7-Lesson3.html', num:'Lesson 3', title:{ ja:'モノの授受 あげます・もらいます・くれます', en:'Giving & Receiving Items (あげる・もらう・くれる)' }, fc:'NEW #59', sit:{ ja:'プレゼント', en:'Gifts & Souvenirs' }, japan:{ ja:'「友達が誕生日プレゼントをくれました」と正しく伝えられる！', en:'Talk clearly about gifts and souvenirs using Japanese perspective!' }, core:'矢印の向きだけ！（相手→私＝くれる）。', board:'友達が わたしに 本を くれました。', q:{ student:'誕生日に何をもらった？', worker:'同僚にお土産をあげる？', life:'一番嬉しかったプレゼントは？', travel:'お土産に何をあげたい？' } },
+    { id:'7-4', file:'07_Stage7/Stage7-Lesson4.html', num:'Lesson 4', title:{ ja:'行動の恩恵 〜てあげます・もらいます・くれます', en:'Doing & Receiving Favors (〜てあげる/もらう/くれる)' }, fc:'NEW #59', sit:{ ja:'お礼と感謝', en:'Expressing Gratitude' }, japan:{ ja:'「駅まで送ってくれました！」と温かい感謝が言える！', en:'Express heartfelt gratitude when someone helps you!' }, core:'モノを「て形」に入れ替えるだけ！', board:'友達が 手伝って くれました！', q:{ student:'最近助けてもらったことは？', worker:'同僚に感謝していることは？', life:'家族が手伝ってくれる家事は？', travel:'旅行先で親切にしてもらった話は？' } },
+    { id:'7-5', file:'07_Stage7/Stage7-Lesson5.html', num:'Lesson 5', title:{ ja:'丁寧な依頼 〜ていただけませんか ＋ ながら・し ＋ まとめ', en:'Very Polite Requests, While (〜ながら) & Multiple Reasons (〜し)' }, fc:'NEW #59', sit:{ ja:'おすすめ紹介', en:'Recommending Spots' }, japan:{ ja:'「ここは安いし美味しいし最高です！」「教えていただけませんか」が言える！', en:'Make very polite requests and recommend places with multiple reasons!' }, core:'ながら(同時)＋し(理由並列)＋ていただけませんか。', board:'この店は 安いし、美味しいし、近いんです！', q:{ student:'音楽を聴きながら勉強する？', worker:'職場のいい所を「〜し」で！', life:'家事をしながら何を聴く？', travel:'おすすめスポットを「〜し」で紹介！' } }
+  ]},
+  { id:'Stage 8', level:'n4', code:'Stage 8', short:{ ja:'状態・段取り・失敗', en:'States & Prep' }, name:{ ja:'Stage 8：モノの状態・段取り・うっかり失敗', en:'Stage 8: Transitive/Intransitive & Te-Form States' }, desc:{ ja:'自他動詞＋「ています②・てある・ておく・てしまう」の4兄弟を完全制覇！', en:'Conquer transitive vs intransitive pairs and the 4 key state/prep patterns together.' }, fc:'NEW #60–#61', img:'images/stage1_dialogue.jpg', lessons:[
+    { id:'8-1', file:'08_Stage8/Stage8-Lesson1.html', num:'Lesson 1', title:{ ja:'自動詞 vs 他動詞（人がやる「を」vs モノが「が」）', en:'Transitive (を) vs Intransitive (が) Verb Pairs' }, fc:'NEW #60', sit:{ ja:'ホテル・故障', en:'Reporting Issues' }, japan:{ ja:'「電気がつきます／つけます」を正しく使い分けられる！', en:'Master core pairs like open/close and turn on/off naturally!' }, core:'人＝他動詞(を)／モノ＝自動詞(が)。', board:'ドアを 開けます vs ドアが 開きます', q:{ student:'PCが壊れたことは？', worker:'朝オフィスで何をつける？', life:'よく落とすモノは？', travel:'自動ドアを描写しよう！' } },
+    { id:'8-2', file:'08_Stage8/Stage8-Lesson2.html', num:'Lesson 2', title:{ ja:'結果の状態［自動詞］ています②', en:'Resulting States ([Intransitive] ています)' }, fc:'NEW #60', sit:{ ja:'状況描写', en:'Describing Scenes' }, japan:{ ja:'「電気がついています」「道が混んでいます」と今の状態を実況できる！', en:'Describe the current state right in front of you!' }, core:'目の前に残る状態は必ず【自動詞＋ています】！', board:'✓ 窓が 開いています ／ ✕ 窓を 開けています', q:{ student:'今、部屋の窓は開いてる？', worker:'朝の電車は混んでいますか？', life:'近所のスーパーは開いてる？', travel:'日本のコンビニの様子を描写！' } },
+    { id:'8-3', file:'08_Stage8/Stage8-Lesson3.html', num:'Lesson 3', title:{ ja:'意図的な準備状態［他動詞］てあります', en:'Prepared States ([Transitive] てあります)' }, fc:'NEW #61', sit:{ ja:'予約確認', en:'Confirming Bookings' }, japan:{ ja:'「ホテルはもう予約してあります！」と準備済みを伝えられる！', en:'Say "The hotel is already booked!" clearly.' }, core:'誰かが意図的に準備済みの状態＝【他動詞＋てあります】。', board:'ホテルは もう 予約して あります。', q:{ student:'部屋の壁に何が貼ってある？', worker:'会議資料は準備してある？', life:'冷蔵庫にいつも入れてある物は？', travel:'次の旅行で予約済みのものは？' } },
+    { id:'8-4', file:'08_Stage8/Stage8-Lesson4.html', num:'Lesson 4', title:{ ja:'事前準備と放置 〜ておきます', en:'Doing in Advance (〜ておきます)' }, fc:'NEW #61', sit:{ ja:'事前準備', en:'Pre-Trip Prep' }, japan:{ ja:'「旅行の前に切符を買っておきます」と段取りを話せる！', en:'Talk about preparing things in advance ("〜とく" in speech)!' }, core:'あとで困らないための事前アクション。', board:'旅行の前に、ホテルを 予約して おきます。', q:{ student:'テスト前に何をしておく？', worker:'プレゼン前に調べておくことは？', life:'来客前に何を買っておく？', travel:'日本へ行く前に何を準備しておく？' } },
+    { id:'8-5', file:'08_Stage8/Stage8-Lesson5.html', num:'Lesson 5', title:{ ja:'完了と後悔 〜てしまいます ＋ Stage 8 まとめ', en:'Completion & Oops! (〜てしまいます) + Wrap-Up' }, fc:'NEW #60–#61', sit:{ ja:'忘れ物・トラブル', en:'Lost Items & Oops Moments' }, japan:{ ja:'「電車に傘を忘れてしまいました！」とハプニングをリアルに伝えられる！', en:'Tell relatable "oops, I accidentally..." stories naturally!' }, core:'完了＆あーやっちゃった！（会話では〜ちゃった）。', board:'電車に 傘を 忘れて しまいました…', q:{ student:'最近寝坊や忘れ物は？', worker:'うっかりしてしまった経験は？', life:'つい買いすぎたものは？', travel:'旅行中のハプニング話は？' } }
+  ]},
+  { id:'Stage 9', level:'n4', code:'Stage 9', short:{ ja:'もしも・条件・相談', en:'Conditionals & Advice' }, name:{ ja:'Stage 9：もしもの話・お悩み相談とアドバイス', en:'Stage 9: Time, 4 Conditionals & Giving Advice' }, desc:{ ja:'時間・4大条件（と・たら・なら・ば）・逆接「ても」・アドバイスを1つのStageへ完全集約！', en:'All 4 Japanese conditionals (と・たら・なら・ば), "even if", and giving advice unified cleanly.' }, fc:'NEW #58, #63–#64, #68', img:'images/stage1_dialogue.jpg', lessons:[
+    { id:'9-1', file:'09_Stage9/Stage9-Lesson1.html', num:'Lesson 1', title:{ ja:'時と期間 〜とき（辞書形 vs た形）＆ 〜間／間に', en:'When (〜とき) & While (〜間 / 〜間に)' }, fc:'NEW #58', sit:{ ja:'旅行思い出', en:'Travel Stories' }, japan:{ ja:'「日本へ行くとき両替します」「行ったとき買いました」を使い分け！', en:'Distinguish "before going" vs "after arriving" with 〜とき!' }, core:'行くとき(前) vs 行ったとき(後)！', board:'行くとき（前） vs 行ったとき（後）', q:{ student:'ストレスのとき何をする？', worker:'忙しいときどうリフレッシュ？', life:'料理を作っている間に何する？', travel:'日本へ行くとき必ず持つものは？' } },
+    { id:'9-2', file:'09_Stage9/Stage9-Lesson2.html', num:'Lesson 2', title:{ ja:'必然条件 〜と（道案内・機械・自然）', en:'Automatic Results (〜と: Directions & Nature)' }, fc:'NEW #58', sit:{ ja:'詳しい道案内', en:'Giving Directions' }, japan:{ ja:'「まっすぐ行くと右に駅があります」とスマートに道案内できる！', en:'Give crystal-clear street directions and machine instructions!' }, core:'Aすれば100%必ずBになる。', board:'まっすぐ 行くと、右に 駅が あります。', q:{ student:'駅から大学までどう行く？', worker:'職場の機械の使い方は？', life:'冬になるとどうなる？', travel:'おすすめ店への道案内をしよう！' } },
+    { id:'9-3', file:'09_Stage9/Stage9-Lesson3.html', num:'Lesson 3', title:{ ja:'万能仮定 〜たら ＆ 逆接条件 〜ても', en:'"If / When" (〜たら) & "Even If" (〜ても)' }, fc:'NEW #64', sit:{ ja:'予定相談', en:'What-If Plans' }, japan:{ ja:'「もし雨が降ったら行きません」「雨が降っても行きます」が言える！', en:'Use the most versatile "if" (たら) and "even if" (ても)!' }, core:'迷ったら最強のif「たら」！', board:'もし 1億円 当たったら… ／ 雨が 降っても 行きます。', q:{ student:'来週ずっと休講になったら？', worker:'1ヶ月有給が取れたら？', life:'宝くじが当たったら？', travel:'日本に1年住めるとしたらどこ？' } },
+    { id:'9-4', num:'Lesson 4', title:{ ja:'話題条件 〜なら ＋ 条件形 〜ば（4大条件総整理）', en:'Topic-Based "If" (〜なら) & 〜ば (4 Conditionals Summary)' }, fc:'NEW #64', sit:{ ja:'おすすめ提案', en:'Recommendations' }, japan:{ ja:'「温泉なら箱根がいいよ！」「話せば話すほど上手になる」と提案できる！', en:'Give tailored recommendations with なら and master all 4 conditionals!' }, core:'相手の話題を受ける「なら」＋比例「ば〜ほど」。', board:'温泉 なら 箱根が おすすめ！', q:{ student:'ランチならどのお店？', worker:'仕事効率を上げるなら？', life:'住むなら都会と田舎どっち？', travel:'日本食なら何が一番おすすめ？' } },
+    { id:'9-5', num:'Lesson 5', title:{ ja:'相談と助言 〜たらいいですか / たほうがいい ＋ 場合', en:'Asking & Giving Advice (〜たほうがいい) + In Case Of (〜場合)' }, fc:'NEW #63', sit:{ ja:'アドバイス', en:'Travel & Health Advice' }, japan:{ ja:'「無理をしないほうがいいですよ」「迷った場合は駅員に聞いてね」と助言できる！', en:'Ask for and give helpful advice smoothly!' }, core:'相談(たらいい)➔助言(たほうがいい)➔万一(場合は)。', board:'早く 寝たほうが いいですよ', q:{ student:'後輩にアドバイスするなら？', worker:'新入社員へアドバイス！', life:'健康のためにやったほうがいいことは？', travel:'自国へ旅行する日本人への注意点は？' } },
+    { id:'9-6', num:'Lesson 6', title:{ ja:'埋め込み疑問 か・かどうか ＋ 試行 〜てみます ＋ まとめ', en:'Embedded Questions (か / かどうか) & Try Doing (〜てみる)' }, fc:'NEW #68', sit:{ ja:'試着・買い物', en:'Trying On Clothes' }, japan:{ ja:'お店で「サイズが合うかどうか、着てみます！」と試着・相談ができる！', en:'Say "I\'ll try it on to see if it fits!" at clothing stores!' }, core:'疑問を文に埋め込む＋「試しに〜てみる」。', board:'サイズが 合うか どうか、着て みます。', q:{ student:'来学期どの授業を取るか決まった？', worker:'新しいツールを試したことは？', life:'試着してから買うタイプ？', travel:'日本で体験してみたいことは？' } }
+  ]},
+  { id:'Stage 10', level:'n4', code:'Stage 10', short:{ ja:'計画・目標・使い心地', en:'Goals & Reviews' }, name:{ ja:'Stage 10：将来の計画・目標・習慣・使い勝手', en:'Stage 10: Plans, Goals, Habits & Reviews' }, desc:{ ja:'意向形・つもり・ように・ために・やすい/にくい・すぎるまで、自分の未来とこだわりを語ります。', en:'Express future plans, daily habits, purposes, and honest product/life reviews.' }, fc:'NEW #62, #65, #67, #70–#71', img:'images/stage1_dialogue.jpg', lessons:[
+    { id:'10-1', file:'10_Stage10/Stage10-Lesson1.html', num:'Lesson 1', title:{ ja:'意向形 ＋ 〜ようと思っています / つもり / 予定', en:'Volitional Form & Future Plans (〜ようと思う / つもり / 予定)' }, fc:'NEW #62', sit:{ ja:'将来計画', en:'Future Plans' }, japan:{ ja:'「来年は日本へ旅行に行こうと思っています」と将来のプランを語れる！', en:'Share upcoming travel, study, or career plans with clear certainty levels!' }, core:'ようと思う➔つもり➔予定の3段階。', board:'夏休みに 沖縄へ 行こうと 思っています。', q:{ student:'卒業後の計画は？', worker:'3年後のキャリア目標は？', life:'次の連休の予定は？', travel:'次の日本旅行で何をするつもり？' } },
+    { id:'10-2', file:'10_Stage10/Stage10-Lesson2.html', num:'Lesson 2', title:{ ja:'目標と習慣 〜ように / ようになる / ようにしています', en:'Growth (〜ようになる) & Daily Habits (〜ようにしている)' }, fc:'NEW #65', sit:{ ja:'成長トーク', en:'Habits & Progress' }, japan:{ ja:'「毎日15分勉強するようにしています」「日本語が話せるようになりました！」が言える！', en:'Celebrate what you can now do and describe your daily routines!' }, core:'成長(ようになる)＋毎日の心がけ(ようにしています)。', board:'日本語が 話せるように なりました！', q:{ student:'日本語のための毎日の習慣は？', worker:'健康のために心がけていることは？', life:'続けている暮らしのコツは？', travel:'分かるようになった日本語は？' } },
+    { id:'10-3', file:'10_Stage10/Stage10-Lesson3.html', num:'Lesson 3', title:{ ja:'意志目的 〜ために vs 用途・費用 〜のに', en:'Purpose (〜ために) vs Use/Cost (〜のに)' }, fc:'NEW #70', sit:{ ja:'面接・紹介', en:'Goals & Useful Tools' }, japan:{ ja:'「旅行のために貯金しています」「このアプリは覚えるのに便利です」が言える！', en:'Talk about your goals and explain what tools are useful for!' }, core:'意志＝ために／用途・時間＝のに。', board:'日本へ 行く ために 貯金 ／ 覚える のに 便利', q:{ student:'夢のために頑張っていることは？', worker:'時短のために何を使ってる？', life:'暮らしで便利な道具は？', travel:'旅行資金のために何かしてる？' } },
+    { id:'10-4', num:'Lesson 4', title:{ ja:'使い勝手と過度 〜やすい・にくい / 〜すぎる', en:'Easy/Hard to Do (〜やすい/にくい) & Too Much (〜すぎる)' }, fc:'NEW #71', sit:{ ja:'買い物レビュー', en:'Shopping Reviews' }, japan:{ ja:'「この靴は歩きやすいです」「昨日食べすぎました！」とリアルな感想が言える！', en:'Review shoes, apps, and cities naturally ("easy to walk in", "ate too much")!' }, core:'ます形＋やすい／にくい／すぎる！', board:'歩きやすいです ／ 食べすぎました！', q:{ student:'日本語で覚えやすい所は？', worker:'今の環境は働きやすい？', life:'住みやすい街ですか？', travel:'日本の電車は分かりやすい？' } },
+    { id:'10-5', num:'Lesson 5', title:{ ja:'感情の原因 〜て・で ＆ 予想外の逆接 〜のに ＋ まとめ', en:'Emotional Causes (〜て/で) & Disappointment (〜のに)' }, fc:'NEW #67, #71', sit:{ ja:'感情トーク', en:'Sharing Feelings' }, japan:{ ja:'「ニュースを聞いて安心しました」「約束したのに来ませんでした！」と語れる！', en:'Express surprise, relief, and frustration naturally!' }, core:'感情きっかけ＝て/で、予想外の不満＝のに。', board:'合格したと 聞いて 安心しました ／ 約束した のに！', q:{ student:'最近びっくり・安心したことは？', worker:'準備したのに変わった経験は？', life:'早起きしたのに…な体験は？', travel:'旅行先で「行ったのに休み」は？' } }
+  ]},
+  { id:'Stage 11', level:'n4', code:'Stage 11', short:{ ja:'推量・受身・使役', en:'Looks, Passive & Causative' }, name:{ ja:'Stage 11：見た目・うわさ・標識・視点の転換', en:'Stage 11: Looks/Hearsay, Signs, Passive & Causative' }, desc:{ ja:'混同しやすい「様態そう vs 伝聞そう」を隣接比較し、標識・受身形・使役形を攻略！', en:'Compare "looks like" vs "I heard", read street signs, and master passive & causative forms.' }, fc:'NEW #63, #66, #70, #72–#73', img:'images/stage1_dialogue.jpg', lessons:[
+    { id:'11-1', file:'11_Stage11/Stage11-Lesson1.html', num:'Lesson 1', title:{ ja:'推量 かもしれない ＋ 見た目・直前の「様態〜そう」', en:'Might (かもしれない) & "Looks Like" (様態〜そう)' }, fc:'NEW #63, #70', sit:{ ja:'レストラン・天気', en:'Food & Weather' }, japan:{ ja:'「わあ、美味しそう！」「雨が降りそうですね」と実況できる！', en:'React naturally: "That cake looks delicious!" / "It looks like rain!"' }, core:'目で見えた第一印象＝語幹＋そう。', board:'おいしそう！ ／ 今にも 雨が 降りそうです。', q:{ student:'今度のテストは難しそう？', worker:'今週の仕事は大変そう？', life:'美味しそうな料理を実況！', travel:'日本の写真を見て感想トーク！' } },
+    { id:'11-2', file:'11_Stage11/Stage11-Lesson2.html', num:'Lesson 2', title:{ ja:'伝聞 〜そうだ（によると）＋ 根拠推量 ようだ・みたいだ', en:'Hearsay ("I Heard" 〜そうだ) & Sensory Guesses (みたい/よう)' }, fc:'NEW #72', sit:{ ja:'ニュース・口コミ', en:'Sharing Reviews & News' }, japan:{ ja:'「天気予報によると明日は寒いそうです」「いい匂いがしますね」と共有できる！', en:'Share weather forecasts, reviews, and sensory impressions!' }, core:'普通形＋そうだ＝人から聞いた伝聞！', board:'天気予報によると 明日は 寒い そうです。', q:{ student:'SNSによると今流行りは？', worker:'ニュースによると業界は？', life:'口コミで評判のいい店は？', travel:'日本の〇〇はどうだそう？' } },
+    { id:'11-3', file:'11_Stage11/Stage11-Lesson3.html', num:'Lesson 3', title:{ ja:'タイミングと確信 〜ところだ / たばかり / はずだ', en:'Exact Timing (〜ところ / たばかり) & Expectation (〜はず)' }, fc:'NEW #72', sit:{ ja:'待ち合わせ・進捗', en:'Status Updates' }, japan:{ ja:'「ちょうど今から出かけるところです」「先月始めたばかりです」と伝えられる！', en:'Give precise updates: "Just about to leave!" / "Just started last month!"' }, core:'今まさに(ところ)・直後(たばかり)・確信(はず)。', board:'これから 出かける ところです ／ 買った ばかりです。', q:{ student:'最近始めたばかりのことは？', worker:'最近買ったばかりの物は？', life:'最近始めたことはある？', travel:'日本に着いたばかりの気持ちは？' } },
+    { id:'11-4', file:'11_Stage11/Stage11-Lesson4.html', num:'Lesson 4', title:{ ja:'標識と手順 命令形・禁止形 / という意味 / とおりに', en:'Signs (Imperative/Prohibitive), Meaning & "Just As" (〜とおりに)' }, fc:'NEW #63', sit:{ ja:'看板・美容院', en:'Street Signs & Salons' }, japan:{ ja:'看板の意味がわかり、「この写真どおりにしてください」と美容院で頼める！', en:'Understand Japanese signs and say "Please cut it just like this photo!"' }, core:'命令禁止は看板理解用！とおりに＝手順・美容院。', board:'「立入禁止」は「入るな」と いう 意味です。', q:{ student:'レシピどおり派？アレンジ派？', worker:'伝言を頼む練習！', life:'得意料理の手順を教えて！', travel:'駅の漢字標識を読んでみよう！' } },
+    { id:'11-5', num:'Lesson 5', title:{ ja:'受身形（直接・迷惑の受身「雨に降られた」・〜によって）', en:'Passive Voice (Direct, Suffering Passive & 〜によって)' }, fc:'NEW #66', sit:{ ja:'体験談トーク', en:'Storytelling & Troubles' }, japan:{ ja:'「満員電車で足を踏まれました」「部長に褒められました」と語れる！', en:'Tell real stories like getting caught in the rain or praised at work!' }, core:'日本語の迷惑体験は受身形！', board:'帰りに 雨に 降られました ／ 部長に 褒められました。', q:{ student:'最近褒められたことは？', worker:'電車で困った体験は？', life:'雨に降られた体験は？', travel:'自国の名物は誰によって建てられた？' } },
+    { id:'11-6', num:'Lesson 6', title:{ ja:'使役形・使役受身形（させる/させられる・させていただけませんか）', en:'Causative & Polite Permission (〜させていただけませんか)' }, fc:'NEW #73', sit:{ ja:'職場・許可申請', en:'Workplace Requests' }, japan:{ ja:'「明日休ませていただけませんか」「2時間待たされました！」が言える！', en:'Politely ask for leave or permission ("May I take tomorrow off?")!' }, core:'最強ビジネス表現「させていただけませんか」！', board:'明日、早退させて いただけませんか？', q:{ student:'子どもの頃させられたことは？', worker:'職場で休暇を頼むロールプレイ！', life:'家族に自由にさせてることは？', travel:'お店で「試着させて」練習！' } }
+  ]},
+  { id:'Stage 12', level:'n4', code:'Stage 12', short:{ ja:'ビジネス敬語（N4完成）', en:'Keigo (N4 Complete)' }, name:{ ja:'Stage 12：大人の日本語・ビジネス敬語マスター（N4完成！）', en:'Stage 12: Polite & Business Japanese — Keigo Master (N4 Complete!)' }, desc:{ ja:'尊敬語・謙譲語・丁重語・授受敬語を1つのStageへ完全統合！', en:'Master honorific, humble, and polite business Japanese in one streamlined Stage.' }, fc:'NEW #69, #74–#81', img:'images/stage1_dialogue.jpg', lessons:[
+    { id:'12-1', file:'12_Stage12/Stage12-Lesson1.html', num:'Lesson 1', title:{ ja:'敬語の全体地図 ＆ 授受の敬語（くださる・いただく）', en:'Keigo Map & Polite Giving/Receiving (くださる・いただく)' }, fc:'NEW #69', sit:{ ja:'上司へのお礼', en:'Thanking Seniors' }, japan:{ ja:'上司や先生に「教えていただき、ありがとうございます」と上品に感謝できる！', en:'Thank teachers, managers, or hosts with graceful Japanese!' }, core:'↑相手を上げる(尊敬)と↓自分を下げる(謙譲)の2矢印！', board:'先生が 教えて くださいました ／ 教えて いただきました。', q:{ student:'恩師に何を教えていただいた？', worker:'上司に感謝していることは？', life:'年上の方からいただいた物は？', travel:'お店で丁寧に対応してくださった思い出は？' } },
+    { id:'12-2', file:'12_Stage12/Stage12-Lesson2.html', num:'Lesson 2', title:{ ja:'尊敬語（いらっしゃる・おっしゃる / お〜になる / お〜ください）', en:'Honorific Language (尊敬語: Raising Others)' }, fc:'NEW #74', sit:{ ja:'来客対応', en:'Hospitality & Clients' }, japan:{ ja:'「社長はもうお帰りになりました」「こちらをご覧ください」と対応できる！', en:'Understand staff greetings and speak respectfully to guests & managers!' }, core:'特別尊敬動詞5大セット＋「お＋ます形＋になる」。', board:'いらっしゃいます / おっしゃいます / お帰りに なりました', q:{ student:'教授に予定を聞く練習！', worker:'取引先への接客フレーズ練習！', life:'店員さんの尊敬語を聞き取ろう！', travel:'高級旅館で聞く尊敬語を攻略！' } },
+    { id:'12-3', file:'12_Stage12/Stage12-Lesson3.html', num:'Lesson 3', title:{ ja:'謙譲語・丁重語（参る・伺う・申す / お〜する / でございます）', en:'Humble & Courteous Language (謙譲語・丁重語)' }, fc:'NEW #74', sit:{ ja:'電話・メール', en:'Phone & Business Email' }, japan:{ ja:'「〇〇と申します」「明日3時に伺います」と電話・メール対応ができる！', en:'Introduce yourself formally and handle reservations or business calls!' }, core:'自分の動きを低く丁寧に！参る・伺う・申す。', board:'お荷物を お持ち します ／ 明日 伺います。', q:{ student:'就活面接の挨拶を実演！', worker:'ビジネス電話フレーズ練習！', life:'丁寧な問い合わせ電話練習！', travel:'レストラン予約電話を練習！' } },
+    { id:'12-4', file:'12_Stage12/Stage12-Lesson4.html', num:'Lesson 4', title:{ ja:'ビジネス＆丁寧コミュニケーション総合ロールプレイ ＋ N4完成！', en:'Real-World Keigo Roleplay & JLPT N4 Graduation!' }, fc:'NEW #75–#81', sit:{ ja:'総合ビジネス＆高級旅館', en:'Full Business & Ryokan Roleplay' }, japan:{ ja:'日本の職場・面接・高級ホテルで自信を持って敬語を使いこなせる！', en:'Navigate interviews, Japanese offices, and luxury ryokans with confidence!' }, core:'主語が相手(↑尊敬)か自分(↓謙譲)かを0.5秒で確認！', board:'主語＝相手 ➔ ↑尊敬語 ／ 主語＝自分 ➔ ↓謙譲語', q:{ student:'インターン面接ロールプレイ！', worker:'取引先訪問フルロールプレイ！', life:'丁寧な挨拶＆お礼ロールプレイ！', travel:'高級旅館チェックインロールプレイ！' } }
+  ]}
+];
+
+const urlParams = new URLSearchParams(window.location.search);
+const urlLang = urlParams.get('lang');
+const urlTheme = urlParams.get('theme');
+const urlPersona = urlParams.get('persona');
+const urlDur = urlParams.get('dur');
+const savedLang = (function(){ try { return localStorage.getItem('jp_preview_lang'); } catch(e){ return null; } })();
+const savedPersona = (function(){ try { return localStorage.getItem('jp_preview_persona'); } catch(e){ return null; } })();
+const savedDur = (function(){ try { return localStorage.getItem('jp_preview_dur'); } catch(e){ return null; } })();
+const VALID_THEMES = ['onedo', 'navy', 'pinkblue', 'yellowblue'];
+const VALID_PERSONAS = ['student', 'worker', 'life', 'travel'];
+const urlView = urlParams.get('view');
+let state = {
+  lang: (urlLang && UI[urlLang]) ? urlLang : ((savedLang && UI[savedLang]) ? savedLang : 'en'),
+  theme: VALID_THEMES.includes(urlTheme) ? urlTheme : 'navy',
+  role: 'student',
+  level: urlView === 'all' ? 'all' : 'n5',
+  selectedStageId: 'Stage 1',
+  persona: VALID_PERSONAS.includes(urlPersona) ? urlPersona : (VALID_PERSONAS.includes(savedPersona) ? savedPersona : 'student'),
+  duration: (urlDur === '25' || urlDur === '50') ? Number(urlDur) : ((savedDur === '25' || savedDur === '50') ? Number(savedDur) : 50),
+  activeLesson: null
+};
+// 完了ステータスのローカル永続化（レッスン一覧・マイページ進捗連動デモ）
+let doneMap = (function(){
+  try { const raw = localStorage.getItem('jp_preview_done'); if (raw) return JSON.parse(raw); } catch(e) {}
+  const init = {};
+  STAGES.forEach(s => s.lessons.forEach(l => { if (l.done) init[l.id] = true; }));
+  return init;
+})();
+function isDone(lid) { return !!doneMap[lid]; }
+function toggleDone(lid) {
+  doneMap[lid] = !doneMap[lid];
+  try { localStorage.setItem('jp_preview_done', JSON.stringify(doneMap)); } catch(e) {}
+  render();
+}
+
+const SETTINGS_I18N = {
+  en: {
+    btn:'Settings', title:'Study Profile Settings',
+    pLabel:'1. Your Lifestyle (Talking Profile)', pDesc:'Choose once to personalize Step 4 "Talk About Yourself!" questions across all 68 lessons.',
+    dLabel:'2. Lesson & Study Pace', dDesc:'Adjusts your Study Plan time estimate and teacher lesson pacing.',
+    d25t:'25 min (Focused)', d25s:'Quick daily session or 25-min lesson',
+    d50t:'50 min (Standard)', d50s:'Full lesson + deeper conversation practice',
+    syncNote:'Your choice is saved and automatically syncs into every Stage 1–12 lesson and A4 Landscape PDF.',
+    save:'Save & Apply ✓', sampleQ:'Your Personalized Speaking Question',
+    personas:{
+      student:['Student','School, campus, classes & friends'],
+      worker:['Working Adult','Office, remote work, colleagues & commutes'],
+      life:['Daily Life / Freelance','Home, family, pets & neighborhood'],
+      travel:['Travel & Culture','Japan trips, hotels, cafes & sightseeing']
+    },
+    durUnit:'{d} min', planPrefix:'YOUR STUDY PLAN · {d} min'
+  },
+  ja: {
+    btn:'学習設定', title:'生徒プロフィール・学習設定',
+    pLabel:'1. あなたのライフスタイル（話すテーマ）', pDesc:'一度選ぶだけで、全68レッスンの Step 4「自分のことを話そう！」が自分専用の質問に自動変化します。',
+    dLabel:'2. 1回の学習・授業ペース', dDesc:'Study Planの目安時間と、先生の授業タイムラインに自動反映されます。',
+    d25t:'25分（サクッと集中）', d25s:'スキマ時間や25分マンツーマン授業向け',
+    d50t:'50分（じっくり標準）', d50s:'文法・ドリル・会話までフル完結',
+    syncNote:'設定は自動保存され、テキストを開いた瞬間の「自分のことを話そう！」とA4横PDFにすぐ反映されます。',
+    save:'保存して反映する ✓', sampleQ:'あなた専用の口頭質問プレビュー',
+    personas:{
+      student:['学生','大学・高校・専攻・友達トーク'],
+      worker:['社会人','会社・在宅ワーク・同僚・通勤トーク'],
+      life:['ライフ・フリー','暮らし・家族・ペット・ご近所トーク'],
+      travel:['旅行・カルチャー','日本旅行・ホテル・カフェ・観光トーク']
+    },
+    durUnit:'目安 {d}分', planPrefix:'YOUR STUDY PLAN · 目安 {d}分'
+  },
+  zhcn: {
+    btn:'学习设置', title:'学习档案设置',
+    pLabel:'1. 你的生活身份（口语话题）', pDesc:'选择一次，全部68节教材的 Step 4「聊聊你自己」将自动切换为贴合你真实生活的提问。',
+    dLabel:'2. 单次学习 / 课程节奏', dDesc:'自动调整学习计划时长与教师课程时间线。',
+    d25t:'25分钟（高效专注）', d25s:'适合碎片时间或25分钟一对一课程',
+    d50t:'50分钟（标准完整）', d50s:'语法＋练习＋深度口语对话一次完成',
+    syncNote:'设置会自动保存并同步到所有 Stage 1–12 教材及 A4 横向 PDF。',
+    save:'保存并应用 ✓', sampleQ:'为你定制的口语提问预览',
+    personas:{
+      student:['学生','校园、专业、社团与同学话题'],
+      worker:['上班族','职场、远程办公、同事与通勤话题'],
+      life:['生活 / 自由职业','居家、家人、宠物与社区话题'],
+      travel:['旅行与文化','日本旅行、酒店、咖啡馆与观光话题']
+    },
+    durUnit:'约{d}分钟', planPrefix:'学习计划 · 约{d}分钟'
+  },
+  zhtw: {
+    btn:'學習設定', title:'學習檔案設定',
+    pLabel:'1. 你的生活型態（口說主題）', pDesc:'選擇一次，全部68單元的 Step 4「聊聊你自己」會自動切換為貼合你真實生活的提問。',
+    dLabel:'2. 單次學習 / 課程節奏', dDesc:'自動調整學習計畫時長與教師課程時間軸。',
+    d25t:'25分鐘（高效專注）', d25s:'適合零碎時間或25分鐘一對一課程',
+    d50t:'50分鐘（標準完整）', d50s:'文法＋練習＋深度口說對話一次完成',
+    syncNote:'設定會自動儲存並同步到所有 Stage 1–12 教材與 A4 橫式 PDF。',
+    save:'儲存並套用 ✓', sampleQ:'為你客製的口說提問預覽',
+    personas:{
+      student:['學生','校園、科系、社團與同學話題'],
+      worker:['上班族','職場、遠距工作、同事與通勤話題'],
+      life:['生活 / 自由接案','居家、家人、寵物與鄰里話題'],
+      travel:['旅行與文化','日本旅遊、飯店、咖啡廳與觀光話題']
+    },
+    durUnit:'約{d}分鐘', planPrefix:'學習計畫 · 約{d}分鐘'
+  },
+  cant: {
+    btn:'學習設定', title:'學習檔案設定',
+    pLabel:'1. 你嘅生活模式（傾計主題）', pDesc:'揀一次，全部68堂嘅 Step 4「講下你自己」就會自動轉成最啱你生活嘅問題。',
+    dLabel:'2. 每堂學習 / 上堂節奏', dDesc:'自動配合你嘅學習計劃同老師教學時間。',
+    d25t:'25分鐘（快手集中）', d25s:'啱晒短時間或者25分鐘一對一課堂',
+    d50t:'50分鐘（標準完整）', d50s:'文法＋練習＋深入口語對話一次過搞掂',
+    syncNote:'設定會自動儲存，即時同步去全部 Stage 1–12 教材同 A4 橫向 PDF。',
+    save:'儲存並套用 ✓', sampleQ:'專屬你嘅口語問題預覽',
+    personas:{
+      student:['學生','學校、科目、同學同校園生活'],
+      worker:['返工族','公司、遙距工作、同事同返工日常'],
+      life:['生活 / 自由身','屋企、家人、寵物同社區日常'],
+      travel:['旅行同文化','日本旅行、酒店、咖啡室同觀光']
+    },
+    durUnit:'約{d}分鐘', planPrefix:'學習計劃 · 約{d}分鐘'
+  },
+  ko: {
+    btn:'학습 설정', title:'학습 프로필 설정',
+    pLabel:'1. 내 라이프스타일 (말하기 주제)', pDesc:'한 번만 선택하면 전체 68레슨의 Step 4 "내 이야기 하기" 질문이 내 생활에 맞게 자동 변경됩니다.',
+    dLabel:'2. 1회 학습 / 수업 시간', dDesc:'스터디 플랜 예상 시간과 선생님 수업 타임라인에 자동 반영됩니다.',
+    d25t:'25분 (핵심 집중)', d25s:'짧은 자습 또는 25분 1:1 레슨용',
+    d50t:'50분 (표준 완성)', d50s:'문법·드릴·심화 회화까지 한 번에',
+    syncNote:'설정은 자동 저장되어 모든 Stage 1–12 교재와 A4 가로 PDF에 즉시 반영됩니다.',
+    save:'저장하고 적용 ✓', sampleQ:'나에게 맞춤화된 말하기 질문 미리보기',
+    personas:{
+      student:['학생','학교, 전공, 캠퍼스 & 친구 이야기'],
+      worker:['직장인','회사, 재택근무, 동료 & 출퇴근 이야기'],
+      life:['라이프 / 프리랜서','집, 가족, 반려동물 & 동네 이야기'],
+      travel:['여행 & 문화','일본 여행, 호텔, 카페 & 관광 이야기']
+    },
+    durUnit:'{d}분', planPrefix:'스터디 플랜 · {d}분'
+  }
+};
+
+function setTheme(t) {
+  state.theme = VALID_THEMES.includes(t) ? t : 'navy';
+  document.body.setAttribute('data-theme', state.theme);
+}
+setTheme(state.theme);
+
+function openSettings() {
+  renderSettingsModal();
+  document.getElementById('settings-modal-bg').classList.add('open');
+}
+function closeSettings() {
+  document.getElementById('settings-modal-bg').classList.remove('open');
+}
+function renderSettingsModal() {
+  const s = SETTINGS_I18N[state.lang] || SETTINGS_I18N.en;
+  const u = UI[state.lang] || UI.en;
+  document.getElementById('sm-title').textContent = s.title;
+  document.getElementById('sm-close-btn').textContent = u.close;
+  document.getElementById('sm-p-label').textContent = s.pLabel;
+  document.getElementById('sm-p-desc').textContent = s.pDesc;
+  ['student','worker','life','travel'].forEach(k => {
+    document.getElementById('sm-p-' + k + '-t').textContent = s.personas[k][0];
+    document.getElementById('sm-p-' + k + '-s').textContent = s.personas[k][1];
+  });
+  document.getElementById('sm-d-label').textContent = s.dLabel;
+  document.getElementById('sm-d-desc').textContent = s.dDesc;
+  document.getElementById('sm-d-25-t').textContent = s.d25t;
+  document.getElementById('sm-d-25-s').textContent = s.d25s;
+  document.getElementById('sm-d-50-t').textContent = s.d50t;
+  document.getElementById('sm-d-50-s').textContent = s.d50s;
+  document.getElementById('sm-sync-note').textContent = s.syncNote;
+  document.getElementById('sm-save-btn').textContent = s.save;
+  document.querySelectorAll('[data-sp]').forEach(b => b.classList.toggle('active', b.dataset.sp === state.persona));
+  document.querySelectorAll('[data-sd]').forEach(b => b.classList.toggle('active', Number(b.dataset.sd) === state.duration));
+}
+
+const PERSONA_NAMES = { student:'学生 / Student', worker:'社会人 / Worker', life:'ライフ / Life', travel:'旅行 / Travel' };
+
+function setLang(l) {
+  state.lang = UI[l] ? l : 'en';
+  try { localStorage.setItem('jp_preview_lang', state.lang); } catch(e) {}
+  document.getElementById('lang-sel').value = state.lang;
+  render();
+  if (state.activeLesson) renderDrawer(state.activeLesson);
+}
+
+function setRole(r) {
+  state.role = r;
+  document.getElementById('btn-student').classList.toggle('active', r === 'student');
+  document.getElementById('btn-teacher').classList.toggle('active', r === 'teacher');
+  document.getElementById('teacher-panel').classList.toggle('show', r === 'teacher');
+  document.getElementById('study-hero').classList.toggle('hidden', r === 'teacher' || state.level === 'all');
+  render();
+  if (state.activeLesson) renderDrawer(state.activeLesson);
+}
+
+function setLevel(lv) {
+  state.level = lv;
+  ['n5','n4','all'].forEach(k => document.getElementById('lt-'+k).classList.toggle('active', k === lv));
+  if (lv === 'n5' && !STAGES.find(s => s.id === state.selectedStageId && s.level === 'n5')) state.selectedStageId = 'Stage 1';
+  if (lv === 'n4' && !STAGES.find(s => s.id === state.selectedStageId && s.level === 'n4')) state.selectedStageId = 'Stage 7';
+  document.getElementById('study-hero').classList.toggle('hidden', state.role === 'teacher' || lv === 'all');
+  render();
+}
+
+function selectStage(id) { state.selectedStageId = id; render(); }
+
+function setPersona(p) {
+  state.persona = VALID_PERSONAS.includes(p) ? p : 'student';
+  try { localStorage.setItem('jp_preview_persona', state.persona); } catch(e) {}
+  document.querySelectorAll('#teacher-panel [data-p]').forEach(b => b.classList.toggle('active', b.dataset.p === state.persona));
+  render();
+  renderSettingsModal();
+  if (state.activeLesson) renderDrawer(state.activeLesson);
+}
+
+function setDuration(d) {
+  state.duration = Number(d) === 25 ? 25 : 50;
+  try { localStorage.setItem('jp_preview_dur', String(state.duration)); } catch(e) {}
+  document.querySelectorAll('#teacher-panel [data-d]').forEach(b => b.classList.toggle('active', Number(b.dataset.d) === state.duration));
+  render();
+  renderSettingsModal();
+  if (state.activeLesson) renderDrawer(state.activeLesson);
+}
+
+function findLesson(lid) {
+  for (const s of STAGES) for (const l of s.lessons) if (l.id === lid) return { stage: s, lesson: l };
+  return null;
+}
+
+function lessonHref(file, printMode) {
+  return file + '?lang=' + encodeURIComponent(state.lang) + '&persona=' + encodeURIComponent(state.persona) + '&dur=' + encodeURIComponent(state.duration) + (printMode ? '&print=1' : '');
+}
+
+function render() {
+  const u = UI[state.lang] || UI.en;
+  const sI18n = SETTINGS_I18N[state.lang] || SETTINGS_I18N.en;
+  const durLabel = sI18n.durUnit.replace('{d}', state.duration);
+  const personaTitle = (sI18n.personas[state.persona] || sI18n.personas.student)[0];
+  const langEl = document.getElementById('lang-sel');
+  if (langEl) langEl.value = state.lang;
+  document.getElementById('ui-mobile-rec').textContent = u.mobileRec || UI.en.mobileRec;
+  document.getElementById('ui-brand-title').textContent = u.brand;
+  document.getElementById('ui-settings-btn').textContent = sI18n.btn;
+  document.getElementById('btn-student').textContent = u.studentView;
+  document.getElementById('btn-teacher').textContent = u.teacherView;
+  document.getElementById('ui-next-badge').textContent = u.nextBadge;
+  document.getElementById('ui-hero-plan-sub').textContent = sI18n.planPrefix.replace('{d}', state.duration);
+  document.getElementById('ui-hero-profile-txt').textContent = personaTitle + ' · ' + state.duration + ' min';
+  document.getElementById('ui-hero-title').textContent = u.heroTitle;
+  document.getElementById('ui-hero-sub').textContent = u.heroSub;
+  document.getElementById('ui-hero-btn-txt').textContent = u.heroBtn;
+  document.getElementById('ui-hero-btn').href = lessonHref('01_Stage1/Stage1-Lesson5.html');
+  document.querySelectorAll('#teacher-panel [data-p]').forEach(b => b.classList.toggle('active', b.dataset.p === state.persona));
+  document.querySelectorAll('#teacher-panel [data-d]').forEach(b => b.classList.toggle('active', Number(b.dataset.d) === state.duration));
+  ['n5','n4','all'].forEach(k => document.getElementById('lt-'+k).classList.toggle('active', k === state.level));
+  document.getElementById('study-hero').classList.toggle('hidden', state.role === 'teacher' || state.level === 'all');
+  document.getElementById('lt-n5').textContent = u.ltN5;
+  document.getElementById('lt-n4').textContent = u.ltN4;
+  document.getElementById('lt-all').textContent = u.ltAll;
+  document.getElementById('search-input').placeholder = u.searchPh;
+  document.getElementById('th-theme').textContent = u.thTheme;
+  document.getElementById('th-prog').textContent = u.thProg || 'Progress';
+  document.getElementById('th-japan').textContent = u.thJapan;
+  document.getElementById('th-fc').textContent = u.thFc;
+  document.getElementById('th-pdf').textContent = u.thPdf || 'PDF';
+  document.getElementById('th-act').textContent = u.thAct;
+  document.getElementById('ui-drawer-close').textContent = u.close;
+
+  const q = (document.getElementById('search-input').value || '').trim().toLowerCase();
+  const railEl = document.getElementById('stage-rail');
+  const stageView = document.getElementById('stage-view');
+  const tableBox = document.getElementById('syllabus-table-box');
+
+  if (state.level === 'all' || q) {
+    railEl.style.display = 'none';
+    stageView.style.display = 'none';
+    tableBox.classList.add('show');
+    let totalAll = 0, doneAll = 0;
+    STAGES.forEach(s => s.lessons.forEach(l => { totalAll++; if (isDone(l.id)) doneAll++; }));
+    const pctAll = totalAll ? Math.round((doneAll / totalAll) * 100) : 0;
+    document.getElementById('lpb-text').textContent = (u.overallProg || UI.en.overallProg).replace('{done}', doneAll).replace('{total}', totalAll);
+    document.getElementById('lpb-fill').style.width = pctAll + '%';
+    document.getElementById('lpb-pct').textContent = pctAll + '%';
+
+    let rows = '';
+    STAGES.forEach(s => {
+      s.lessons.forEach(l => {
+        const hay = `${s.code} ${tObj(s.name,'ja')} ${tObj(s.name,'en')} ${l.num} ${tObj(l.title,'ja')} ${tObj(l.title,'en')} ${tObj(l.japan,'ja')} ${tObj(l.japan,'en')} ${l.fc}`.toLowerCase();
+        if (q && !hay.includes(q)) return;
+        const done = isDone(l.id);
+        const progCls = done ? 'done' : (l.next ? 'next' : '');
+        const progTxt = done ? u.done : (l.next ? u.nextTag : (u.notStarted || 'Not started'));
+        rows += `
+          <tr onclick="${l.file ? `window.location.href='${lessonHref(l.file)}'` : `openDrawer('${l.id}')`}">
+            <td style="white-space:nowrap; font-weight:800; color:var(--primary);">${s.code}</td>
+            <td style="white-space:nowrap; font-weight:700;">${l.num}</td>
+            <td><strong>${tObj(l.title, state.lang)}</strong></td>
+            <td style="white-space:nowrap;">
+              <button class="prog-btn ${progCls}" onclick="event.stopPropagation(); toggleDone('${l.id}')">${progTxt}</button>
+            </td>
+            <td>${tObj(l.japan, state.lang)}</td>
+            <td style="white-space:nowrap; color:var(--primary); font-weight:700;">${l.fc}</td>
+            <td style="white-space:nowrap;">
+              ${l.file
+                ? `<a class="btn-pdf-dl" href="${lessonHref(l.file, true)}" target="_blank" onclick="event.stopPropagation()">${u.pdfDl || 'PDF ↓'}</a>`
+                : `<span class="pdf-soon">${u.pdfSoon || 'Soon'}</span>`}
+            </td>
+            <td style="white-space:nowrap;">
+              ${l.file ? `<a class="btn-open-lesson" href="${lessonHref(l.file)}" onclick="event.stopPropagation()">${u.openLesson}</a>` : `<button class="btn-open-lesson draft" onclick="event.stopPropagation(); openDrawer('${l.id}')">${u.draftBtn}</button>`}
+            </td>
+          </tr>
+        `;
+      });
+    });
+    document.getElementById('syllabus-tbody').innerHTML = rows || '<tr><td colspan="8" style="text-align:center; padding:24px;">No matching lessons found.</td></tr>';
+    return;
+  }
+
+  railEl.style.display = 'flex';
+  stageView.style.display = 'block';
+  tableBox.classList.remove('show');
+
+  const visibleStages = STAGES.filter(s => s.level === state.level);
+  railEl.innerHTML = visibleStages.map(s => {
+    const doneCnt = s.lessons.filter(l => isDone(l.id)).length;
+    const pct = Math.round((doneCnt / s.lessons.length) * 100);
+    return `
+      <button class="stage-chip ${s.id === state.selectedStageId ? 'active' : ''}" onclick="selectStage('${s.id}')">
+        <div class="sc-top">
+          <span class="sc-code">${s.code}</span>
+          <span class="sc-count">${doneCnt}/${s.lessons.length}</span>
+        </div>
+        <div class="sc-title">${tObj(s.short, state.lang)}</div>
+        <div class="sc-bar"><div class="sc-bar-fill" style="width:${pct}%"></div></div>
+      </button>
+    `;
+  }).join('');
+
+  const cur = visibleStages.find(s => s.id === state.selectedStageId) || visibleStages[0];
+  document.getElementById('stage-banner').innerHTML = `
+    <div class="sb-left">
+      <img class="sb-illust" src="${cur.img}" alt="${cur.code}">
+      <div>
+        <div class="sb-meta">
+          <span class="meta-pill">${cur.code} · ${u.lessonsUnit.replace('{n}', cur.lessons.length)}</span>
+          <span class="meta-pill">${u.linkedFc}${cur.fc}</span>
+          ${cur.id === 'Stage 1' ? `<span class="meta-pill accent">${u.readyPill}</span>` : ''}
+        </div>
+        <div class="sb-title">${tObj(cur.name, state.lang)}</div>
+        <div class="sb-desc">${tObj(cur.desc, state.lang)}</div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('lesson-grid').innerHTML = cur.lessons.map(l => {
+    const done = isDone(l.id);
+    return `
+    <article class="lesson-card ${l.next ? 'is-next' : ''}">
+      <div>
+        <div class="lc-top">
+          <div class="lc-badge-group">
+            <span class="lc-num">${cur.code} - ${l.num}</span>
+            <span class="lc-time">${durLabel}</span>
+          </div>
+          ${done ? `<span class="lc-status-done">${u.done}</span>` : l.next ? `<span class="lc-status-next">${u.nextTag}</span>` : ''}
+        </div>
+        <h3 class="lc-title" style="margin:10px 0 8px;">${tObj(l.title, state.lang)}</h3>
+        <div class="lc-japan-box">
+          <span class="lc-japan-label">${u.japanLabel} (${u.sitPrefix}${tObj(l.sit, state.lang)})</span>
+          ${tObj(l.japan, state.lang)}
+        </div>
+      </div>
+      <div class="lc-footer">
+        <span class="lc-fc">${u.linkedFc}${l.fc}</span>
+        <div class="lc-actions">
+          <button class="btn-sub" onclick="openDrawer('${l.id}')">${state.role === 'teacher' ? u.teacherBtn : u.previewBtn}</button>
+          ${l.file
+            ? `<a class="btn-open-lesson" href="${lessonHref(l.file)}">${u.openLesson}</a>`
+            : `<button class="btn-open-lesson draft" onclick="openDrawer('${l.id}')">${u.draftBtn}</button>`}
+        </div>
+      </div>
+    </article>
+  `; }).join('');
+}
+
+function openDrawer(lid) {
+  state.activeLesson = lid;
+  renderDrawer(lid);
+  document.getElementById('backdrop').classList.add('open');
+  document.getElementById('drawer').classList.add('open');
+}
+
+function closeDrawer() {
+  state.activeLesson = null;
+  document.getElementById('backdrop').classList.remove('open');
+  document.getElementById('drawer').classList.remove('open');
+}
+
+function renderDrawer(lid) {
+  const found = findLesson(lid);
+  if (!found) return;
+  const { stage, lesson } = found;
+  const u = UI[state.lang] || UI.en;
+  const sI18n = SETTINGS_I18N[state.lang] || SETTINGS_I18N.en;
+  const durLabel = sI18n.durUnit.replace('{d}', state.duration);
+  const personaTitle = (sI18n.personas[state.persona] || sI18n.personas.student)[0];
+  document.getElementById('d-meta').textContent = `${stage.code} - ${lesson.num} | ${durLabel} | ${u.linkedFc}${lesson.fc}`;
+  document.getElementById('d-title').textContent = tObj(lesson.title, state.lang);
+
+  const tl = state.duration === 25
+    ? [['00-03m','Warm-up (1 review Q)'],['03-08m','Visual Grammar & 1-Sec Core'],['08-15m','Speaking Drill (6 Qs)'],['15-23m',`Talk About Yourself (${PERSONA_NAMES[state.persona]})`],['23-25m','Real Japan Chat & Linked FC']]
+    : [['00-05m','Icebreaker small talk'],['05-10m','Homework & script/kanji check'],['10-18m','Visual Grammar & Board Diagram'],['18-32m','Instant Speaking Drill (6–8 Qs)'],['32-44m',`Personal Conversation (${PERSONA_NAMES[state.persona]})`],['44-50m','Real Japan Chat & Study Plan Check ✓']];
+
+  let body = '';
+  if (lesson.file) {
+    body += `<div style="margin-bottom:14px;"><a class="btn-hero-cta" style="width:100%;" href="${lessonHref(lesson.file)}">${u.openFull}</a></div>`;
+  }
+  if (state.role === 'teacher') {
+    body += `
+      <div class="d-card"><div class="d-title">1. 1秒コア（授業前に頭に入れる本質）</div><div style="font-size:0.9rem; font-weight:700;">${lesson.core}</div></div>
+      <div class="d-card"><div class="d-title">2. ペンタブ板書メモ</div><div class="board-pre">${lesson.board}</div></div>
+      <div class="d-card">
+        <div class="d-title">3. 生徒タイプ別「自分のこと」口頭質問（${PERSONA_NAMES[state.persona]}）</div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
+          ${Object.entries(PERSONA_NAMES).map(([k,v]) => `<button class="tp-pill ${state.persona===k?'active':''}" onclick="setPersona('${k}')">${v.split(' / ')[0]}</button>`).join('')}
+        </div>
+        <div style="background:#FFFFFF; border:1px solid var(--border-light); border-radius:8px; padding:10px 12px; font-size:0.88rem; font-weight:600;">${lesson.q[state.persona]}</div>
+      </div>
+      <div class="d-card">
+        <div class="d-title">4. タイムライン（${state.duration}分版）</div>
+        ${tl.map(([m,t]) => `<div class="tl-row"><span class="tl-min">${m}</span><span>${t}</span></div>`).join('')}
+      </div>
+    `;
+  } else {
+    body += `
+      <div class="d-card" style="background:var(--japan-bg); border-left-color:var(--japan-left);">
+        <div class="d-title">${u.japanLabel}</div>
+        <div style="font-size:0.92rem; font-weight:700; margin-bottom:6px;">${tObj(lesson.japan, state.lang)}</div>
+        <div style="font-size:0.8rem; color:var(--text-sub);">${u.sitPrefix}${tObj(lesson.sit, state.lang)}</div>
+      </div>
+      <div class="d-card" style="background:#FFFDF0; border-left-color:#DEC96F;">
+        <div class="d-title">${sI18n.sampleQ} (${personaTitle})</div>
+        <div style="font-size:0.9rem; font-weight:700; margin-bottom:8px;">${lesson.q[state.persona]}</div>
+        <button class="btn-sub" onclick="closeDrawer(); openSettings();" style="font-size:0.74rem; padding:4px 10px;">${sI18n.btn} ✎</button>
+      </div>
+      <div class="d-card"><div class="d-title">${u.keyPattern || 'Key Pattern'}</div><div class="board-pre">${lesson.board}</div></div>
+      <div class="d-card"><div class="d-title">${u.linkedFc}</div><div style="font-size:0.88rem; font-weight:700; color:var(--primary);">${lesson.fc}</div></div>
+    `;
+  }
+  document.getElementById('drawer-body').innerHTML = body;
+}
+
+render();
+</script>
+</body>
+</html>

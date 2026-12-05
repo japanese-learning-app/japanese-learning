@@ -3540,12 +3540,12 @@ rt {
           </div>
         </li>
         <li>
-          <div class="sidebar-nav-item" onclick="closeSidebar(); openModal('curriculum');">
+          <a href="textbooks.html" class="sidebar-nav-item">
             <span class="sidebar-icon">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
             </span>
             <span>テキスト (Textbooks)</span>
-          </div>
+          </a>
         </li>
         <li>
           <a href="index.html" class="sidebar-nav-item">
@@ -3788,19 +3788,19 @@ rt {
     </div>
 
     <!-- 4. テキスト -->
-    <div class="portal-card" onclick="openModal('curriculum')">
+    <div class="portal-card" onclick="window.location.href='textbooks.html'">
       <div>
         <div class="card-top">
           <div class="card-icon-box icon-blue">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
           </div>
-          <span class="card-badge badge-blue">全12ステージ（65教材）</span>
+          <span class="card-badge badge-blue">Pre〜Stage 12（全68レッスン）</span>
         </div>
         <div class="card-title" style="display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;"><span>テキスト</span><span style="font-size:0.9rem; font-weight:700; color:var(--text-sub);">Textbooks</span></div>
-        <div class="card-desc">基礎から応用まで完全体系化。全65レッスン教材をワンタップで開いて学習。進捗管理・共有ノート対応。</div>
+        <div class="card-desc">基礎から応用まで完全体系化。フラッシュカード100%連動・進捗管理・画面分割板書・A4横PDF対応の全68レッスン。</div>
         <div class="card-tags">
           <span class="card-tag">Stage 1〜12体系</span>
-          <span class="card-tag">各課テキスト直通</span>
+          <span class="card-tag">A4横PDF・板書対応</span>
           <span class="card-tag">進捗管理</span>
           <span class="card-tag">先生の共有ノート</span>
         </div>
@@ -4435,6 +4435,9 @@ rt {
           受講中のレッスンをクリックすると、文法解説・例文・単語・音声プレイヤー付きのテキスト教材が直接開きます。
         </div>
                 <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a href="textbooks.html" id="curriculum-new-index-link" class="top-user-chip" style="background:#283655; color:white; font-size:0.82rem; border:none; cursor:pointer; font-weight:800; display:inline-flex; align-items:center; gap:4px; text-decoration:none;">
+            新テキスト一覧（全68レッスン）を開く →
+          </a>
           <a href="index.html" id="curriculum-flashcards-link" class="top-user-chip" style="background:#008698; color:white; font-size:0.82rem; border:none; cursor:pointer; font-weight:800; display:inline-flex; align-items:center; gap:4px; text-decoration:none;">
             🃏 テキスト連動フラッシュカードを開く（1,901語）
           </a>
@@ -5177,15 +5180,15 @@ rt {
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
-<script src="database/class_vocab_data.js?v=20261206_0018"></script>
-<script src="database/jlpt_vocab_all.js?v=20261206_0018" async fetchpriority="low"></script>
-<script src="database/modern_slang_data.js?v=20261206_0018"></script>
-<script src="database/dictionary_data.js?v=20261206_0018" async fetchpriority="low"></script>
-<script src="js/smart_dictionary.js?v=20261206_0018"></script>
-<script src="js/data.js?v=20261206_0018"></script>
-<script src="auth.js?v=20261206_0018"></script>
-<script src="user_progress.js?v=20261206_0018"></script>
-<script src="js/lesson_hub.js?v=20261206_0018"></script>
+<script src="database/class_vocab_data.js?v=20261206_0029"></script>
+<script src="database/jlpt_vocab_all.js?v=20261206_0029" async fetchpriority="low"></script>
+<script src="database/modern_slang_data.js?v=20261206_0029"></script>
+<script src="database/dictionary_data.js?v=20261206_0029" async fetchpriority="low"></script>
+<script src="js/smart_dictionary.js?v=20261206_0029"></script>
+<script src="js/data.js?v=20261206_0029"></script>
+<script src="auth.js?v=20261206_0029"></script>
+<script src="user_progress.js?v=20261206_0029"></script>
+<script src="js/lesson_hub.js?v=20261206_0029"></script>
 
 <script src="database/kanji_practice_sheets_data.js"></script>
 <script src="database/kanji_writing_quiz_data.js"></script>
@@ -7266,33 +7269,43 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     {
       num: 1,
       stageCode: "Stage 1",
-      title: "出会い・身の回り・存在表現",
-      sub: "わたしは〜です / これ・それ・あれ / ここ・そこ / あります・います",
-      badge: "Lesson 1〜4",
+      title: "わたし・モノ・場所・存在",
+      sub: "わたしは〜です / の・も・家族 / これ・それ・あれ / ここ・そこ / あります・います / 位置全10語",
+      badge: "Lesson 1〜6",
       lessons: [
         {
-          name: "Lesson 1: 〜は〜です（基本文・所有・否定・疑問・も）",
-          topic: "〜は〜です / 〜の〜（私の・彼の） / 〜じゃありません / 〜ですか / 〜も / 総復習 ｜ 📚 FC: #03・#06・#07",
+          name: "Lesson 1: 〜は〜です / じゃありません / ですか？（名前・職業・国籍）",
+          topic: "会社員・銀行員・医者・看護師・先生・公務員・弁護士 ｜ FC: Jobs, Countries & Basics",
           file: "01_Stage1/Stage1-Lesson1.html"
         },
         {
-          name: "Lesson 2: これ／それ／あれ・〜の（指示詞・物の名前・所有）",
-          topic: "これ・それ・あれ / この・その・あの / 名詞＋の＋名詞 ｜ 📚 FC: #02・#55",
+          name: "Lesson 2: 助詞「の」（所有・所属）・「も」＆ 家族の呼び方",
+          topic: "父・母・兄・姉・弟・妹 / ご両親・いとこ ｜ FC: Family, Pronouns & Jobs",
           file: "01_Stage1/Stage1-Lesson2.html"
         },
         {
-          name: "Lesson 3: ここ／そこ／あそこ（場所・建物・方向・値段）",
-          topic: "ここ・そこ・あそこ / こちら・そちら・あちら / いくらですか ｜ 📚 FC: #04・#10・#55",
+          name: "Lesson 3: モノの指示語：これ・それ・あれ / この・その・あの",
+          topic: "辞書・ノート・手帳・鉛筆・消しゴム・鞄・傘・靴・鍵 ｜ FC: Everyday Items",
           file: "01_Stage1/Stage1-Lesson3.html"
         },
         {
-          name: "Lesson 4: 〜に〜があります／います（存在・所在・はとがの違い）",
-          topic: "人・動物「います」/ モノ・植物「あります」/ 上・下・前・後ろ ｜ 📚 FC: #05・#09・#56",
+          name: "Lesson 4: 場所の指示語：ここ・そこ・あそこ / 疑問詞：なに・だれ・どこ",
+          topic: "トイレ・売り場・地下・受付・会議室・事務所・図書館・スーパー ｜ FC: Places & Countries",
           file: "01_Stage1/Stage1-Lesson4.html"
         },
         {
-          name: "🏆 Stage 1 実戦総復習テスト＆会話演習",
-          topic: "Lesson 1〜4の文法・単語・聞き取り総まとめ ｜ 📚 FC: #00〜#10・#55〜#56",
+          name: "Lesson 5: 存在表現：〜に〜があります・います / 否定 / 〜や〜と（家族含む）",
+          topic: "部屋・机・椅子・犬・猫・鳥・スーパー・銀行・郵便局・公園 ｜ FC: Items, Places, Animals & Family",
+          file: "01_Stage1/Stage1-Lesson5.html"
+        },
+        {
+          name: "Lesson 6: 位置名詞（全10語：上・下・右・左・前・後ろ・中・外・隣・間）＋ まとめ",
+          topic: "全10位置名詞のサンドイッチ公式 ＋ Stage 1 総まとめ ｜ FC: Positions (10), Places & Items",
+          file: "01_Stage1/Stage1-Lesson6.html"
+        },
+        {
+          name: "Stage 1 実戦総復習テスト＆会話演習",
+          topic: "Stage 1 の文法・単語・聞き取り総まとめ",
           file: "01_Stage1/Stage1-総復習.html",
           isReview: true
         }

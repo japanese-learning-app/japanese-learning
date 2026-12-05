@@ -1816,6 +1816,45 @@ window.addEventListener('load', function() {
         ok("G23: 板書＆直接ペン確定仕様(C2筆記体色アイコン・2B鉛筆Aデフォルト・Klee One・直接ペン パレット1 4色［黄・黒削除］・3設定の小?集約) (FIX-039) OK")
 
     # -----------------------------------------------------------------
+    # [G24] 新ネイビー版テキストインデックス(textbooks.html)＆Stage 1 全6レッスン本番統合・Klee One・公式R2音声・app.html直通接続保護 (FIX-040)
+    # -----------------------------------------------------------------
+    g24_issues = []
+    _tb_root = os.path.join(REPO_ROOT, 'textbooks.html')
+    _tb_pub = os.path.join(REPO_ROOT, 'public/textbooks.html')
+    if not os.path.exists(_tb_root) or not os.path.exists(_tb_pub):
+        g24_issues.append("textbooks.html または public/textbooks.html が存在しません")
+    else:
+        with open(_tb_root, 'rb') as _fta, open(_tb_pub, 'rb') as _ftb:
+            if _fta.read() != _ftb.read():
+                g24_issues.append("textbooks.html と public/textbooks.html が不一致です")
+        _tb_txt = read_text('textbooks.html')
+        for _tb_req in ('data-theme="navy"', 'href="app.html"', 'href="index.html"', '01_Stage1/Stage1-Lesson1.html', '01_Stage1/Stage1-Lesson6.html', 'settings-modal'):
+            if _tb_req not in _tb_txt:
+                g24_issues.append(f"textbooks.html に必須要素 '{_tb_req}' が欠落しています")
+        if '<div class="theme-preview-bar">' in _tb_txt:
+            g24_issues.append("textbooks.html に試作用テーマ比較バー(.theme-preview-bar)が残存しています")
+    if "href=\"textbooks.html\"" not in _app_txt or "window.location.href='textbooks.html'" not in _app_txt:
+        g24_issues.append("app.html のホームカード/サイドバーから textbooks.html への直通導線が欠落しています")
+    for _sn in range(1, 7):
+        _sp = os.path.join(REPO_ROOT, f'01_Stage1/Stage1-Lesson{_sn}.html')
+        if not os.path.exists(_sp):
+            g24_issues.append(f"01_Stage1/Stage1-Lesson{_sn}.html が存在しません")
+        else:
+            _st = read_text(f'01_Stage1/Stage1-Lesson{_sn}.html')
+            for _sreq in ('Klee One', 'pub-95dd142a51f242c2916c8214162da494.r2.dev', 'step-roadmap', 'wb-split-pane', '#D64F72', '#7DD3FC', '../textbooks.html', '../index.html'):
+                if _sreq not in _st:
+                    g24_issues.append(f"01_Stage1/Stage1-Lesson{_sn}.html に必須仕様 '{_sreq}' が欠落しています")
+            if '何ですか？' in _st and 'お名前はなんですか？' not in _st and _sn == 1:
+                g24_issues.append("Stage1-Lesson1.html のR2読み上げ文字列に 'お名前はなんですか？' が見つかりません")
+    for _img_req in ('images/stage1_dialogue.jpg', 'images/stage1_kosoado_clean.jpg', 'images/stage1_places_clean.jpg', 'images/arimasu_imasu_illustration.jpg', 'images/position_words_illustration.jpg'):
+        if not os.path.exists(os.path.join(REPO_ROOT, _img_req)):
+            g24_issues.append(f"Stage 1 必須クリーンイラストが欠落: {_img_req}")
+    if g24_issues:
+        fail("G24: 新ネイビー版テキストインデックス(textbooks.html)＆Stage 1 全6課本番統合・app.html直通接続保護 (FIX-040)", "; ".join(g24_issues[:5]))
+    else:
+        ok("G24: 新ネイビー版テキストインデックス(textbooks.html↔public同期)＆Stage 1全6課本番統合(Klee One/公式R2音声/画面分割2B鉛筆板書/4色直接ペン/クリーンイラスト5種)＆app.html直通導線 (FIX-040) OK")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

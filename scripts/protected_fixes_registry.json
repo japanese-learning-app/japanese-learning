@@ -1,7 +1,7 @@
 {
   "version": "2026-12-06",
-  "min_protected_fixes": 39,
-  "min_regression_checks": 52,
+  "min_protected_fixes": 40,
+  "min_regression_checks": 53,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -238,6 +238,12 @@
       "category": "画面分割板書＆テキスト直接ペンの確定デザイン刷新（C2色アイコン・2B鉛筆Aデフォルト・Klee One・直接ペン パレット1の4色［黄・黒なし］・3設定の?集約）",
       "requirement": "①js/lesson_hub.jsのPenTabletWhiteboardに2B鉛筆A(pencilMode標準ON・紙目グレイン描画drawPencilStroke)とKlee One手書き風テキストスタンプ(stampText)を搭載すること。②app.htmlの横並び板書(#lesson-viewer-wb-dock)をC2色アイコン(筆記体クルンℓ＋斜め蛍光帯)・絵文字ゼロ細線SVGアイコンに刷新し、しっかり接地/美文字/誤反応防止の3設定は標準ON維持のまま小さな?設定ポップオーバー(#lv-wb-settings-popover)へ集約すること。③テキスト直接ペン(#lesson-viewer-overlay-bar)をすりガラス白バー＆確定パレット1の4色(ローズピンク#D64F72・スレートブルー#2E6F9E・マイルド桃蛍光#F9A8D4・マイルド空蛍光#7DD3FC)へ刷新し、不要な黄色と黒を完全撤去すること",
       "automated_check": "verify_all_regressions.py:G23"
+    },
+    {
+      "id": "FIX-040",
+      "category": "新ネイビー版テキストインデックス(textbooks.html)＆Stage 1 全6レッスン本番統合・app.html直通接続・クリーンイラスト5種配置",
+      "requirement": "①確定ネイビー基調の新テキスト一覧(textbooks.html / public/textbooks.html)を本番リポジトリへ統合し、ホーム(app.html)・フラッシュカード(index.html)・生徒設定モーダル・68レッスン一覧(進捗状況＋A4横PDF列)・Stage 1全6課および既存Pre-Stage/Stage 2〜12全45教材への直通リンクを維持すること。②01_Stage1/Stage1-Lesson1〜6.htmlをFC100%連動・Klee One書体・公式Google Cloud TTS(Neural2) R2音声・独自連結5ステップバー・「あ」×B5×P1ヘッダー・画面分割2B鉛筆板書・パレット1 4色直接ペン・A4横ど真ん中4ページPDF仕様で本番配備し、app.htmlホームカードおよびサイドバーから直通接続すること",
+      "automated_check": "verify_all_regressions.py:G24"
     }
   ]
 }
