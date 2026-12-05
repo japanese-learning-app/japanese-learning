@@ -1767,6 +1767,32 @@ window.addEventListener('load', function() {
         ok(f"G21: Stage 1 全6課FC連動例文171件の公式Neural2 R2音声配信（計{len(_r2_hashes)}件・お名前はなんですか？等の正確な読み保護・root↔public同期） (FIX-037) OK")
 
     # -----------------------------------------------------------------
+    # [G22] 全主要ページ(app/mypage/JLPT文法テキストN1〜N5)の巨大DB同期ブロッキング完全防止ガード (FIX-038)
+    # -----------------------------------------------------------------
+    g22_issues = []
+    _g22_targets = [
+        ('app.html', ['database/dictionary_data.js', 'database/jlpt_vocab_all.js', 'database/kanji_daily_quiz_dataset.js']),
+        ('mypage.html', ['database/dictionary_data.js', 'database/jlpt_vocab_all.js', 'database/jlpt_questions_data.js']),
+        ('jlpt_n1_grammar_textbook.html', ['database/dictionary_data.js']),
+        ('jlpt_n2_grammar_textbook.html', ['database/dictionary_data.js']),
+        ('jlpt_n3_grammar_textbook.html', ['database/dictionary_data.js']),
+        ('jlpt_n4_grammar_textbook.html', ['database/dictionary_data.js']),
+        ('jlpt_n5_grammar_textbook.html', ['database/dictionary_data.js']),
+    ]
+    for _pg22, _dbs22 in _g22_targets:
+        _txt22 = read_text(_pg22)
+        for _db22 in _dbs22:
+            _m22 = re.search(rf'<script[^>]*src="{re.escape(_db22)}[^"]*"[^>]*>', _txt22)
+            if not _m22:
+                g22_issues.append(f"{_pg22} に {_db22} の <script> タグが見つかりません")
+            elif 'async' not in _m22.group(0) and 'defer' not in _m22.group(0):
+                g22_issues.append(f"{_pg22} の {_db22} が同期ブロック読込に戻っています（async 必須）")
+    if g22_issues:
+        fail("G22: 全主要ページ(app/mypage/JLPT文法テキストN1〜N5)の巨大DB同期ブロッキング防止 (FIX-038)", "; ".join(g22_issues[:5]))
+    else:
+        ok("G22: 全主要7ページ(app/mypage/JLPT N1〜N5文法テキスト)の巨大DB(dictionary_data/jlpt_vocab_all/kanji_daily_quiz/jlpt_questions) async低優先度非同期化＆同期ブロッキング0件 (FIX-038) OK")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

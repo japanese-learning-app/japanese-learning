@@ -1,7 +1,7 @@
 {
-  "version": "2026-12-05",
-  "min_protected_fixes": 37,
-  "min_regression_checks": 50,
+  "version": "2026-12-06",
+  "min_protected_fixes": 38,
+  "min_regression_checks": 51,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -226,6 +226,12 @@
       "category": "Stage 1 新テキスト全6課・フラッシュカード100%連動例文171件の公式Google Cloud TTS(Neural2) R2配信＆読み精度保護",
       "requirement": "Stage 1 全6レッスンのフラッシュカード完全連動例文・ドリル・インタビュー質問・実戦会話の全171文を、読み誤り防止（お名前はなんですか？の「なに」誤読防止・母は→ははは回避・？。重複回避・全10位置名詞・看護師/銀行員/スーパー/図書館/手帳/傘等の正確な読み固定）のうえ公式Google Cloud TTS(ja-JP-Neural2-B)でCloudflare R2へ配信し、database/r2_tts_manifest.json(8,540件以上)およびroot↔publicのr2_tts_manifest.js完全同期を維持すること",
       "automated_check": "verify_all_regressions.py:G21"
+    },
+    {
+      "id": "FIX-038",
+      "category": "全主要ページ（app.html / mypage.html / JLPT文法テキストN1〜N5）の巨大DB同期ブロッキング完全解消＆永久防止ガード",
+      "requirement": "app.html（dictionary_data.js 12.3MB / jlpt_vocab_all.js 5.5MB / kanji_daily_quiz_dataset.js 3.1MB / html2pdf）・mypage.html（dictionary_data.js / jlpt_vocab_all.js / jlpt_questions_data.js）・JLPT N1〜N5文法テキスト5ページ（dictionary_data.js）の巨大補助DBをすべて async fetchpriority=\"low\" で非同期バックグラウンド読込にし、初期画面表示の同期ブロッキングを完全解消して二度と同期読込へ戻らないよう自動検証すること",
+      "automated_check": "verify_all_regressions.py:G22"
     }
   ]
 }
