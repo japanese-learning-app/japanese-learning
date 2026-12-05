@@ -1708,6 +1708,27 @@ window.addEventListener('load', function() {
         ok("G19: JMdict全219,330語64分割シャード・11言語別パック・5重厳格差別語フィルター・全ページ🌐翻訳ボタン・JLPT教科書辞書・kanji_master削除＆全CCライセンス表記 (FIX-035) OK")
 
     # -----------------------------------------------------------------
+    # [G20] フラッシュカード起動ブロッキング解消（巨大補助DB3本 25.7MB の async 低優先度遅延読込＆コア defer 並列化） (FIX-036)
+    # -----------------------------------------------------------------
+    g20_issues = []
+    app_js_pos = index_html.find('js/app.js')
+    for _heavy_db in ('database/jlpt_vocab_all.js', 'database/dict_examples_map.js', 'database/dictionary_data.js'):
+        _m20 = re.search(rf'<script[^>]*src="{re.escape(_heavy_db)}[^"]*"[^>]*>', index_html)
+        if not _m20:
+            g20_issues.append(f"index.html に {_heavy_db} の <script> タグが見つかりません")
+        else:
+            if 'async' not in _m20.group(0):
+                g20_issues.append(f"index.html の {_heavy_db} が同期ブロック読込に戻っています（async 必須）")
+            if app_js_pos != -1 and _m20.start() < app_js_pos:
+                g20_issues.append(f"index.html の {_heavy_db} が js/app.js より前に配置されています（起動遅延原因）")
+    if '__onJlptVocabLoaded' not in app_js:
+        g20_issues.append("js/app.js に非同期JLPT語彙到着時の自動再描画コールバック(__onJlptVocabLoaded)が欠落しています")
+    if g20_issues:
+        fail("G20: フラッシュカード爆速起動（巨大補助DB25.7MB非同期化＆起動ブロッキング防止） (FIX-036)", "; ".join(g20_issues[:5]))
+    else:
+        ok("G20: フラッシュカード爆速起動（巨大補助DB3本25.7MBをjs/app.js後方にasync低優先度配置・コアdefer並列化・JLPT非同期自動再描画） (FIX-036) OK")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

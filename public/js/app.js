@@ -6414,7 +6414,7 @@
   // --- Data Loading & Persistence ---
   function initData() {
     // Master data version check to ensure newly added cards & furigana updates are immediately visible
-    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261205_2307';
+    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261205_2338';
     const savedVersion = localStorage.getItem('haku_vocab_version');
 
     // 🛡️ Active Auto-Heal: Purge/clean any cards in localStorage where meaning was polluted with "vs" distinction
@@ -16597,6 +16597,15 @@
   function initJlptView() {
     updateJlptHeaderSavedCount();
     const db = getJlptVocabDb();
+    if (!db) {
+      const container = document.getElementById('jlptWordsContainer');
+      const emptyEl = document.getElementById('jlptEmptyState');
+      if (emptyEl) emptyEl.classList.add('hidden');
+      if (container) {
+        container.innerHTML = '<div class="col-span-full text-center py-10 bg-white rounded-2xl border border-softBorder text-slate-500 text-xs font-bold">⏳ JLPT単語データを読み込み中...</div>';
+      }
+      return;
+    }
     if (db) {
       let totalAll = 0;
       ['N5', 'N4', 'N3', 'N2', 'N1'].forEach(lvl => {
@@ -16614,6 +16623,13 @@
     }
     switchJlptLevel(currentJlptLevel || 'N5');
   }
+
+  window.__onJlptVocabLoaded = function() {
+    const viewJlptEl = document.getElementById('viewJlpt');
+    if (viewJlptEl && !viewJlptEl.classList.contains('hidden')) {
+      initJlptView();
+    }
+  };
 
   function updateJlptHeaderSavedCount() {
     const el = document.getElementById('jlptSavedCount');
