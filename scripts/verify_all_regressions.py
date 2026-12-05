@@ -1972,6 +1972,66 @@ window.addEventListener('load', function() {
         ok("G29: フラッシュカード localStorage 5MB上限(QuotaExceededError)完全根治（全81箇所safeLocalStorageSet保護・3.3MB重複haku_vocab_data自動解放＆保存廃止・満杯時クラッシュ0件） (FIX-045) OK")
 
     # -----------------------------------------------------------------
+    # [G30] 全15ステージ(Pre〜Stage 14)・全73レッスン確定カリキュラム＆実FC全83デッキ(#00〜#82)100%連動保護 (FIX-046)
+    # -----------------------------------------------------------------
+    g30_issues = []
+    _tb30 = read_text('textbooks.html')
+    _pub_tb30 = read_text('public/textbooks.html')
+    if _tb30 != _pub_tb30:
+        g30_issues.append("textbooks.html と public/textbooks.html が不一致です")
+    for _req30 in (
+        'STAGE 1 – 14',
+        'レッスン一覧（全73）',
+        '"id": "Stage 13"',
+        '"id": "Stage 14"',
+        '事情の「〜んです」＆ 丁寧な理由「〜ので」',
+        '同時進行「〜ながら」＆ 理由の列挙「〜し、〜し」',
+        '試行「〜てみます」＆ 感情の原因「〜て・〜で',
+        '見た目・直前の「様態 〜そう',
+        '確信「〜はずだ」× 予想外の逆接「〜のに」',
+        '伝聞「〜そうだ（〜によると）」',
+    ):
+        if _req30 not in _tb30:
+            g30_issues.append(f"textbooks.html に確定カリキュラム必須項目 '{_req30}' が欠落しています")
+    # STAGES JSON を直接解析して 15ステージ・73レッスン・実FC #00〜#82 全83デッキ網羅・リンク先実在を検証
+    _s30_i = _tb30.find('const STAGES = [')
+    _e30_i = _tb30.find('\n];\n\nconst urlParams', _s30_i)
+    if _s30_i == -1 or _e30_i == -1:
+        g30_issues.append("textbooks.html から STAGES 配列を抽出できません")
+    else:
+        try:
+            _stages30 = json.loads(_tb30[_s30_i + len('const STAGES = '):_e30_i + 2])
+            if len(_stages30) != 15:
+                g30_issues.append(f"ステージ数が15ではありません ({len(_stages30)})")
+            _lcnt30 = sum(len(s.get('lessons', [])) for s in _stages30)
+            if _lcnt30 != 73:
+                g30_issues.append(f"総レッスン数が73ではありません ({_lcnt30})")
+            _cov30 = set()
+            for _st30 in _stages30:
+                for _ls30 in _st30.get('lessons', []):
+                    _fc30 = _ls30.get('fc', '')
+                    for _a30, _b30 in re.findall(r'#(\d+)[–\-~〜]#(\d+)', _fc30):
+                        for _n30 in range(int(_a30), int(_b30) + 1):
+                            _cov30.add(_n30)
+                    for _n30 in re.findall(r'#(\d+)', _fc30):
+                        _cov30.add(int(_n30))
+                    _fp30 = _ls30.get('file')
+                    if _fp30 and not os.path.exists(os.path.join(REPO_ROOT, _fp30)):
+                        g30_issues.append(f"レッスン {_ls30.get('id')} のリンク先ファイルが存在しません: {_fp30}")
+            _miss30 = set(range(83)) - _cov30
+            if _miss30:
+                g30_issues.append(f"未連動のフラッシュカードデッキがあります: {sorted(_miss30)[:10]}")
+        except Exception as _ex30:
+            g30_issues.append(f"STAGES JSON 解析エラー: {_ex30}")
+    for _app_lbl30, _app_src30 in (('app.html', _app_txt), ('public/app.html', read_text('public/app.html'))):
+        if 'Pre〜Stage 14（全73レッスン）' not in _app_src30:
+            g30_issues.append(f"{_app_lbl30} に 'Pre〜Stage 14（全73レッスン）' 表記が欠落しています")
+    if g30_issues:
+        fail("G30: 全15ステージ・全73レッスン確定カリキュラム＆実FC全83デッキ(#00〜#82)100%連動保護 (FIX-046)", "; ".join(g30_issues[:5]))
+    else:
+        ok("G30: 全15ステージ(Pre〜Stage 14)・全73レッスン確定カリキュラム＆実FC全83デッキ(#00〜#82)100%連動・全6効率順再編保護 (FIX-046) OK")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

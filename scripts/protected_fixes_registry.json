@@ -1,7 +1,7 @@
 {
   "version": "2026-12-06",
-  "min_protected_fixes": 45,
-  "min_regression_checks": 58,
+  "min_protected_fixes": 46,
+  "min_regression_checks": 59,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -274,6 +274,12 @@
       "category": "フラッシュカード localStorage 5MB上限(QuotaExceededError)起動クラッシュ完全根治 ＆ 3.3MB重複キャッシュ(haku_vocab_data)自動解放",
       "requirement": "ペンタブ板書や生徒データ蓄積でブラウザlocalStorageが5MB上限付近になった際に、js/app.jsのinitData()が3.3MBもの重複シードデータ(haku_vocab_data)を無保護localStorage.setItem()で書き込んでQuotaExceededErrorでクラッシュし、フォルダ空＆初期ダミー『単語 / 1 / 50』のままフリーズする不具合を根治すること。js/app.jsの全81箇所の書き込みをsafeLocalStorageSet()で保護し、haku_vocab_dataの重複保存を廃止・起動時に既存キャッシュを自動削除して空き容量を解放すること",
       "automated_check": "verify_all_regressions.py:G29"
+    },
+    {
+      "id": "FIX-046",
+      "category": "全15ステージ(Pre〜Stage 14)・全73レッスン確定カリキュラム刷新＆実フラッシュカード全83デッキ(#00〜#82)100%正確連動",
+      "requirement": "①textbooks.html(およびpublic同期)を全15ステージ(Pre-Stage＋Stage 1〜6 N5全37課＋Stage 7〜14 N4全36課＝全73レッスン)へ確定刷新し、6大効率再編(①様態〜そう[11-2]と伝聞〜そうだ[12-4]の6課分離、②用途〜のに[11-4]と逆接〜のに×はずだ[12-3]の分離、③〜てみます＆感情原因〜て/でのStage 7-4前倒し、④〜ながら/〜し[7-3]と授受専用Stage 8の独立、⑤受身・使役専用Stage 13と敬語Stage 14の分離、⑥〜んです×〜のでのStage 7-1同時導入)を永久保護すること。②全73レッスンのFC番号をjs/data.jsの実セクション#00〜#82(全83デッキ・1,901語)と100%ズレなく連動させ、app.html(およびpublic)の表記も全73レッスンへ同期すること",
+      "automated_check": "verify_all_regressions.py:G30"
     }
   ]
 }
