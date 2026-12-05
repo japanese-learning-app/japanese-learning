@@ -1,7 +1,7 @@
 {
   "version": "2026-12-05",
-  "min_protected_fixes": 34,
-  "min_regression_checks": 47,
+  "min_protected_fixes": 35,
+  "min_regression_checks": 48,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -208,6 +208,12 @@
       "category": "著作権クリーンアップ（app.html 古いQuizlet宿題モーダル・課番号一致ラベル・仮例文・旧1,040語バッジの完全撤去）",
       "requirement": "①app.html および public/app.html から古い #modal-quizlet-homework モーダルと約235KBの QUIZLET_HOMEWORK_SETS 配列（市販教科書の課番号一致ラベル・仮例文『これは大切なノートです。』『そうです練習を毎日します。』・Quizlet名称を含む）を完全削除すること。②テキストモーダル内ボタンをメイン本番フラッシュカード(index.html)への直通リンク(#curriculum-flashcards-link)へ差し替え、ホーム画面のフラッシュカードバッジ・説明文も旧表記『初級1〜43課（1,040語）』から最新の『初級 全12ステージ連動（1,901語）』へ更新すること",
       "automated_check": "verify_all_regressions.py:G18"
+    },
+    {
+      "id": "FIX-035",
+      "category": "JMdict全219,330語(466,840表記)64分割シャード・11言語別パック・5重厳格差別語フィルター・🌐翻訳ボタン・JLPTマスターテキスト辞書・kanji_master削除＆全CCライセンス表記",
+      "requirement": "①外部サービス由来フィールド混入の未使用ファイル database/kanji_master.json (ルート＆public/)を完全削除すること。②JMdict全219,330語を64分割軽量シャード(database/dict_shards/core_00..63.json)として搭載し、11言語(英・簡体・台湾華語OpenCC・香港広東語・韓KRDICT/Wiktionary・仏・西・独・尼・越・泰)をJMdict概念ハブ統合で漢字/ひらがなズレ0件かつ生徒選択1言語のみオンデマンド読込(database/dict_langs/*.json)で実装すること。③js/smart_dictionary.jsに公開タイミングA対応の5重厳格差別語/個人情報/JMdict危険タグフィルターと先生永久ブロック削除機能、全ページ共通🌐翻訳ボタン(方法A)、JLPTマスターテキストN1〜N5の文字選択辞書/翻訳/保存バーを搭載すること。④app.html・dictionary.html等にJMdict/KANJIDIC2(CC BY-SA 4.0)・KanjiVG(CC BY-SA 3.0)・Wiktionary(CC BY-SA 4.0)・KRDICT(CC BY-SA 2.0 KR)・OpenCC(Apache 2.0)の正式出典とライセンス表記を設置すること",
+      "automated_check": "verify_all_regressions.py:G19"
     }
   ]
 }

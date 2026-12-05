@@ -4991,21 +4991,30 @@ rt {
 <footer>
   <p>© Japanese Learning App · All rights reserved.</p>
   <p style="margin-top:4px;">体系的日本語カリキュラム · 健全な学習環境を提供しています</p>
+  <div id="app-data-attribution" style="max-width:860px; margin:12px auto 0; font-size:0.72rem; line-height:1.65; color:#64748B; text-align:left; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:10px 14px;">
+    <strong>Data Attribution &amp; Licenses:</strong>
+    Dictionary &amp; Kanji data include
+    <a href="https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project" target="_blank" rel="noopener noreferrer" style="color:#0284C7;">JMdict / KANJIDIC2</a> (EDRDG &amp; Jim Breen, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" style="color:#0284C7;">CC BY-SA 4.0</a>),
+    <a href="https://kanjivg.tagaini.net/" target="_blank" rel="noopener noreferrer" style="color:#0284C7;">KanjiVG</a> (© Ulrich Apel, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer" style="color:#0284C7;">CC BY-SA 3.0</a>),
+    <a href="https://kaikki.org/" target="_blank" rel="noopener noreferrer" style="color:#0284C7;">Wiktionary via Kaikki.org</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" style="color:#0284C7;">CC BY-SA 4.0</a>),
+    <a href="https://krdict.korean.go.kr/" target="_blank" rel="noopener noreferrer" style="color:#0284C7;">KRDICT</a> (National Institute of Korean Language / 국립국어원, lexical translations without examples, <a href="https://creativecommons.org/licenses/by-sa/2.0/kr/" target="_blank" rel="noopener noreferrer" style="color:#0284C7;">CC BY-SA 2.0 KR</a>),
+    and <a href="https://github.com/BYVoid/OpenCC" target="_blank" rel="noopener noreferrer" style="color:#0284C7;">OpenCC</a> (<a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer" style="color:#0284C7;">Apache 2.0</a>).
+  </div>
 </footer>
 
 <!-- External Scripts -->
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
-<script src="database/class_vocab_data.js?v=20261205_2018"></script>
-<script src="database/jlpt_vocab_all.js?v=20261205_2018"></script>
-<script src="database/modern_slang_data.js?v=20261205_2018"></script>
-<script src="database/dictionary_data.js?v=20261205_2018"></script>
-<script src="js/smart_dictionary.js?v=20261205_2018"></script>
-<script src="js/data.js?v=20261205_2018"></script>
-<script src="auth.js?v=20261205_2018"></script>
-<script src="user_progress.js?v=20261205_2018"></script>
-<script src="js/lesson_hub.js?v=20261205_2018"></script>
+<script src="database/class_vocab_data.js?v=20261205_2307"></script>
+<script src="database/jlpt_vocab_all.js?v=20261205_2307"></script>
+<script src="database/modern_slang_data.js?v=20261205_2307"></script>
+<script src="database/dictionary_data.js?v=20261205_2307"></script>
+<script src="js/smart_dictionary.js?v=20261205_2307"></script>
+<script src="js/data.js?v=20261205_2307"></script>
+<script src="auth.js?v=20261205_2307"></script>
+<script src="user_progress.js?v=20261205_2307"></script>
+<script src="js/lesson_hub.js?v=20261205_2307"></script>
 
 <script src="database/kanji_practice_sheets_data.js"></script>
 <script src="database/kanji_writing_quiz_data.js"></script>
@@ -6213,6 +6222,17 @@ Advice: Concise explanation in English why it is corrected.
     }
   }
 
+  function handleToolbarTranslateClick() {
+    if (currentSelectedWord) {
+      if (window.SmartDictionary && typeof window.SmartDictionary.openGoogleTranslate === 'function') {
+        window.SmartDictionary.openGoogleTranslate(currentSelectedWord);
+      } else {
+        window.open('https://translate.google.com/?sl=ja&tl=en&text=' + encodeURIComponent(currentSelectedWord) + '&op=translate', '_blank', 'noopener,noreferrer');
+      }
+      hideChatSelectionToolbar();
+    }
+  }
+
   function hideChatSelectionToolbar() {
     const tb = document.getElementById('chat-selection-toolbar');
     if (tb) tb.style.display = 'none';
@@ -6382,6 +6402,20 @@ Advice: Concise explanation in English why it is corrected.
         ? `<div style="margin-top:6px; font-size:0.84rem; color:#0F766E;"><strong>中文:</strong> ${escapeHtml(item.zh.slice(0, 3).join(' / '))}</div>` : '';
       const frLine = (Array.isArray(item.fr) && item.fr.length > 0)
         ? `<div style="margin-top:4px; font-size:0.84rem; color:#4338CA;"><strong>Français:</strong> ${escapeHtml(item.fr.slice(0, 3).join(' / '))}</div>` : '';
+      let nativeLangLine = '';
+      if (window.SmartDictionary && typeof window.SmartDictionary.getActiveStudentLang === 'function') {
+        const sLang = window.SmartDictionary.getActiveStudentLang();
+        if (sLang && sLang !== 'en') {
+          const nTr = item._nativeTrans || window.SmartDictionary.getTranslationSync(topWord, item, sLang);
+          const lMeta = window.SmartDictionary.SUPPORTED_LANGS[sLang];
+          if (nTr && lMeta) {
+            nativeLangLine = `<div style="margin-top:6px; font-size:0.88rem; color:#0369A1; font-weight:700;"><strong>${escapeHtml(lMeta.label)}:</strong> ${escapeHtml(nTr)}</div>`;
+          }
+        }
+      }
+      const gTransUrl = (window.SmartDictionary && typeof window.SmartDictionary.getGoogleTranslateUrl === 'function')
+        ? window.SmartDictionary.getGoogleTranslateUrl(topWord)
+        : `https://translate.google.com/?sl=ja&tl=en&text=${encodeURIComponent(topWord)}&op=translate`;
       const addedBanner = isNewlyAdded
         ? `<div style="margin-bottom:12px; padding:8px 12px; background:#ECFDF5; border:1px solid #6EE7B7; border-radius:10px; color:#065F46; font-size:0.8rem; font-weight:700; display:flex; align-items:center; gap:6px;"><span>✨</span><span>アプリ内蔵辞書になかった単語を自動検索し、このアプリの辞書に追加しました！次回からは即座に引けます。</span></div>`
         : (item.autoAdded ? `<div style="margin-bottom:10px; font-size:0.74rem; color:#047857; font-weight:700;">✨ 学習中に自動追加された辞書単語</div>` : '');
@@ -6404,12 +6438,16 @@ Advice: Concise explanation in English why it is corrected.
               </button>
             </div>
           </div>
-          <div style="margin-top:10px; font-size:0.9rem; color:#334155; line-height:1.5;">
+          ${nativeLangLine}
+          <div style="margin-top:8px; font-size:0.9rem; color:#334155; line-height:1.5;">
             <strong>意味・英語:</strong> ${escapeHtml(topMeanings)}
           </div>
-          ${zhLine}
-          ${frLine}
-          <div style="margin-top:12px; text-align:right;">
+          ${nativeLangLine ? '' : zhLine}
+          ${nativeLangLine ? '' : frLine}
+          <div style="margin-top:12px; display:flex; justify-content:flex-end; gap:12px; flex-wrap:wrap;">
+            <a href="${gTransUrl}" target="_blank" rel="noopener noreferrer" style="font-size:0.8rem; color:#7C3AED; font-weight:700; text-decoration:none; display:inline-flex; align-items:center; gap:4px;">
+              <span>🌐 Google翻訳で詳しく見る →</span>
+            </a>
             <a href="https://www.google.com/search?q=${encodeURIComponent(topWord + ' 意味')}" target="_blank" rel="noopener noreferrer" style="font-size:0.8rem; color:#2563EB; font-weight:700; text-decoration:none; display:inline-flex; align-items:center; gap:4px;">
               <svg style="width:14px; height:14px;" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12.24 10.285V14.4h6.806c-.275 1.765-2.056 5.174-6.806 5.174-4.095 0-7.439-3.389-7.439-7.574s3.345-7.574 7.439-7.574c2.33 0 3.891.989 4.785 1.849l3.254-3.138C18.189 1.186 15.479 0 12.24 0c-6.635 0-12 5.365-12 12s5.365 12 12 12c6.926 0 11.52-4.869 11.52-11.726 0-.788-.085-1.39-.189-1.989H12.24z"/>
@@ -16928,6 +16966,9 @@ Advice: Explanation in ${targetLangName} why it is corrected.
   <span id="chat-selection-text-preview" style="font-weight:800; max-width:120px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#38BDF8; font-size:0.85rem; padding:0 2px;"></span>
   <button class="sel-btn-dict" onclick="handleToolbarDictClick()" style="background:#0284C7; color:white; border:none; padding:6px 12px; border-radius:6px; font-weight:700; font-size:0.8rem; cursor:pointer; display:inline-flex; align-items:center; gap:4px; transition:background 0.15s;" onmouseover="this.style.background='#0369A1'" onmouseout="this.style.background='#0284C7'" title="タップして辞書を開く">
     🔍 辞書で調べる
+  </button>
+  <button class="sel-btn-translate" onclick="handleToolbarTranslateClick()" style="background:#7C3AED; color:white; border:none; padding:6px 12px; border-radius:6px; font-weight:700; font-size:0.8rem; cursor:pointer; display:inline-flex; align-items:center; gap:4px; transition:background 0.15s;" onmouseover="this.style.background='#6D28D9'" onmouseout="this.style.background='#7C3AED'" title="生徒の母国語でGoogle翻訳を開く">
+    🌐 翻訳する
   </button>
   <button class="sel-btn-save" onclick="handleToolbarSaveClick()" style="background:#10B981; color:white; border:none; padding:6px 12px; border-radius:6px; font-weight:700; font-size:0.8rem; cursor:pointer; display:inline-flex; align-items:center; gap:4px; transition:background 0.15s;" onmouseover="this.style.background='#059669'" onmouseout="this.style.background='#10B981'" title="タップしてマイリスト保存">
     🔖 マイリスト保存

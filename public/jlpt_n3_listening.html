@@ -1026,7 +1026,7 @@
       if (entry) {
         const word = entry.w || entry.word;
         const reading = entry.r || entry.reading || '';
-        const meanings = Array.isArray(entry.m) ? entry.m.join(', ') : (entry.meaning || entry.m || '');
+        const meanings = (window.SmartDictionary && window.SmartDictionary.formatEntryMeaningForStudent) ? window.SmartDictionary.formatEntryMeaningForStudent(entry) : (Array.isArray(entry.m) ? entry.m.join(', ') : (entry.meaning || entry.m || ''));
         const level = entry.l || entry.level || '';
 
         content.innerHTML = `

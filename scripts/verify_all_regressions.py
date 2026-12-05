@@ -1671,6 +1671,43 @@ window.addEventListener('load', function() {
         ok("G18: app.html 古いQuizlet宿題モーダル・課番号ラベル・仮例文・旧1,040語バッジ完全撤去＆本番1,901語FC直通化 (FIX-034) OK")
 
     # -----------------------------------------------------------------
+    # [G19] JMdict全21.9万語64分割シャード・11言語別パック・5重差別語フィルター・🌐翻訳ボタン・JLPT教科書辞書・kanji_master削除＆全CCライセンス表記 (FIX-035)
+    # -----------------------------------------------------------------
+    g19_issues = []
+    for _km_rel19 in ('database/kanji_master.json', 'public/database/kanji_master.json'):
+        if os.path.exists(os.path.join(REPO_ROOT, _km_rel19)):
+            g19_issues.append(f"削除済みの外部由来ファイル {_km_rel19} が残存しています")
+    for _sh_i19 in range(64):
+        for _base19 in ('database/dict_shards', 'public/database/dict_shards'):
+            if not os.path.exists(os.path.join(REPO_ROOT, _base19, f'core_{_sh_i19:02d}.json')):
+                g19_issues.append(f"{_base19}/core_{_sh_i19:02d}.json が欠落しています")
+                break
+    for _lk19 in ('zh_CN', 'zh_TW', 'zh_HK', 'ko', 'fr', 'es', 'de', 'id', 'vi', 'th', 'manifest'):
+        for _lbase19 in ('database/dict_langs', 'public/database/dict_langs'):
+            if not os.path.exists(os.path.join(REPO_ROOT, _lbase19, f'{_lk19}.json')):
+                g19_issues.append(f"{_lbase19}/{_lk19}.json が欠落しています")
+    _sd_v2_txt19 = read_text('js/smart_dictionary.js')
+    for _tok19 in ('checkSafetyForSharedDict', 'BLOCKED_JMDICT_TAGS', 'BLOCKED_EN_DEF_RE', 'BLOCKED_JA_TERM_RE', 'deleteFromSharedCloudAndBlock', 'lookupInShardsAsync', 'loadLanguagePack', 'openGoogleTranslate', 'getCreditsBannerHtml', 'KanjiVG', 'KANJIDIC2', 'KRDICT'):
+        if _tok19 not in _sd_v2_txt19:
+            g19_issues.append(f"js/smart_dictionary.js に必須機能/表記 '{_tok19}' が欠落")
+    for _cred_tok19 in ('JMdict / KANJIDIC2', 'KanjiVG', 'Wiktionary', 'KRDICT', 'OpenCC'):
+        if _cred_tok19 not in app_html:
+            g19_issues.append(f"app.html フッターに必須クレジット '{_cred_tok19}' が欠落")
+    if 'handleToolbarTranslateClick' not in app_html or '🌐 翻訳する' not in app_html:
+        g19_issues.append("app.html の文字選択ツールバーに '🌐 翻訳する' ボタンが欠落")
+    _dict_html19 = read_text('dictionary.html')
+    if 'dict-native-lang-select' not in _dict_html19 or 'dict-credits-container' not in _dict_html19:
+        g19_issues.append("dictionary.html に11言語セレクターまたはクレジット枠が欠落")
+    for _lv19 in ('n1', 'n2', 'n3', 'n4', 'n5'):
+        _tb19 = read_text(f'jlpt_{_lv19}_grammar_textbook.html')
+        if 'js/smart_dictionary.js' not in _tb19 or 'id="tb-selection-toolbar"' not in _tb19:
+            g19_issues.append(f"jlpt_{_lv19}_grammar_textbook.html に文字選択辞書/翻訳ツールバーが欠落")
+    if g19_issues:
+        fail("G19: JMdict全21.9万語64分割シャード・11言語別パック・5重差別語フィルター・翻訳ボタン・JLPT教科書辞書・ライセンス表記検査 (FIX-035)", "; ".join(g19_issues[:5]))
+    else:
+        ok("G19: JMdict全219,330語64分割シャード・11言語別パック・5重厳格差別語フィルター・全ページ🌐翻訳ボタン・JLPT教科書辞書・kanji_master削除＆全CCライセンス表記 (FIX-035) OK")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

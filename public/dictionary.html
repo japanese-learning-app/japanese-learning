@@ -599,9 +599,24 @@
     </div>
     <div>
       <div class="header-title">日本語多言語辞書 Multilingual Dictionary</div>
-      <div class="header-sub" id="header-sub-count">87,000+ Japanese Headwords · English · Chinese · French · Auto-Growing</div>
+      <div class="header-sub" id="header-sub-count">219,000+ Japanese Headwords (JMdict) · 11 Languages · Auto-Growing</div>
     </div>
-    <div class="header-count" id="total-count">87,000+ 語収録</div>
+    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+      <select id="dict-native-lang-select" onchange="onChangeDictNativeLang(this.value)" style="background:rgba(255,255,255,0.18); color:white; border:1px solid rgba(255,255,255,0.4); border-radius:10px; padding:5px 10px; font-size:0.78rem; font-weight:700; cursor:pointer; outline:none;" title="母国語パックを選択（選んだ1言語だけ自動ダウンロード）">
+        <option value="en" style="color:#0F172A;">🌐 English (219k)</option>
+        <option value="zh_TW" style="color:#0F172A;">🇹🇼 繁體中文 / 台灣 (65k)</option>
+        <option value="zh_CN" style="color:#0F172A;">🇨🇳 简体中文 (65k)</option>
+        <option value="zh_HK" style="color:#0F172A;">🇭🇰 廣東話 / 香港 (65k)</option>
+        <option value="ko" style="color:#0F172A;">🇰🇷 한국어 (37k)</option>
+        <option value="fr" style="color:#0F172A;">🇫🇷 Français (40k)</option>
+        <option value="es" style="color:#0F172A;">🇪🇸 Español (51k)</option>
+        <option value="de" style="color:#0F172A;">🇩🇪 Deutsch (129k)</option>
+        <option value="id" style="color:#0F172A;">🇮🇩 Bahasa Indonesia (32k)</option>
+        <option value="vi" style="color:#0F172A;">🇻🇳 Tiếng Việt (34k)</option>
+        <option value="th" style="color:#0F172A;">🇹🇭 ภาษาไทย (32k)</option>
+      </select>
+      <div class="header-count" id="total-count">219,000+ 語収録</div>
+    </div>
   </div>
 </header>
 
@@ -633,8 +648,8 @@
       <button class="pill-btn n1" id="pill-N1" onclick="setLevel('N1')">N1</button>
     </div>
     <div class="search-hint">
-      <span>Tip: ひらがな、カタカナ、漢字、英語、中国語、フランス語、ローマ字に完全対応。未登録の日本語はオンライン辞書から自動取得してこのアプリに追加されます。</span>
-      <span id="hint-total-count">日本語見出し語数: 87,000+語</span>
+      <span>Tip: ひらがな、カタカナ、漢字、英語、中国語、フランス語、ローマ字に完全対応。右上の言語メニューから母国語を選ぶと、その1言語パックだけを軽量読込します。</span>
+      <span id="hint-total-count">JMdict全219,330語（466,840表記）対応</span>
     </div>
   </div>
 </div>
@@ -644,16 +659,16 @@
   <!-- Welcome state shown initially -->
   <div class="welcome-state" id="welcome-state">
     <div class="welcome-box">
-      <div class="welcome-title">日本語多言語辞書</div>
+      <div class="welcome-title">日本語多言語辞書（11言語対応）</div>
       <div class="welcome-sub">
-        アプリ内の全単語を網羅した87,000語以上の多言語辞書です。<br>
-        まだ登録されていない日本語を調べた場合も、自動で意味・読みを取得してこのアプリの辞書に追加します！
+        JMdict全219,330語（466,840表記）を軽量分割搭載した11言語対応の日本語辞書です。<br>
+        未登録の新語を調べた場合も、安全フィルター確認後に自動でアプリ内蔵辞書へ追加します！
       </div>
       <div class="source-pills">
-        <span class="source-pill" id="welcome-total-pill">日本語見出し語 87,000+語</span>
-        <span class="source-pill zh">中国語訳 46,400+語</span>
-        <span class="source-pill fr">フランス語訳 27,000+語</span>
-        <span class="source-pill">JLPT N5–N1 ＆ 全アプリ出現語網羅</span>
+        <span class="source-pill" id="welcome-total-pill">JMdict 全219,330語</span>
+        <span class="source-pill zh">中文/台/港 65,000語</span>
+        <span class="source-pill fr">仏/西/独 40k〜129k語</span>
+        <span class="source-pill">韓/尼/越/泰 32k〜37k語</span>
       </div>
       <div class="try-title">おすすめの検索例：</div>
       <div class="try-pills">
@@ -695,6 +710,7 @@
   </div>
 
   <button id="load-more-btn" style="display:none" onclick="loadMore()">さらに読み込む Load more ↓</button>
+  <div id="dict-credits-container"></div>
 </div>
 
 <!-- Detail Modal -->
@@ -708,6 +724,11 @@
 
     <div class="modal-section-title">English Meanings</div>
     <ul class="modal-meanings-list" id="modal-meanings"></ul>
+
+    <div id="modal-native-wrap" style="display:none; background:#EFF6FF; border:1px solid #BFDBFE;" class="modal-trans-block">
+      <div class="trans-block-label" id="modal-native-label" style="color:#1D4ED8;">母国語訳</div>
+      <div class="trans-block-val" id="modal-native-val" style="color:#0F172A; font-weight:700;"></div>
+    </div>
 
     <div id="modal-zh-wrap" style="display:none" class="modal-trans-block">
       <div class="trans-block-label">中文 (Chinese)</div>
@@ -727,6 +748,9 @@
       <button class="modal-tts-btn" id="modal-save-mylist-btn" onclick="toggleModalDictMylist()" style="background:#FFFBEB; color:#B45309; border:1px solid #FDE68A;">
         ⭐ マイリストに保存
       </button>
+      <a id="modal-gtrans-btn" href="#" target="_blank" rel="noopener noreferrer" style="display:inline-flex; align-items:center; gap:6px; background:#7C3AED; color:white; padding:8px 14px; border-radius:10px; font-weight:700; font-size:0.85rem; text-decoration:none; box-shadow:0 2px 6px rgba(124,58,237,0.25);">
+        🌐 Google翻訳
+      </a>
       <a id="modal-google-btn" href="#" target="_blank" rel="noopener noreferrer" style="display:inline-flex; align-items:center; gap:6px; background:#4285F4; color:white; padding:8px 14px; border-radius:10px; font-weight:700; font-size:0.85rem; text-decoration:none; box-shadow:0 2px 6px rgba(66,133,244,0.25);">
         <svg style="width:14px;height:14px;flex-shrink:0;" viewBox="0 0 24 24" fill="currentColor"><path d="M12.24 10.285V14.4h6.806c-.275 1.765-2.056 5.174-6.806 5.174-4.095 0-7.439-3.389-7.439-7.574s3.345-7.574 7.439-7.574c2.33 0 3.891.989 4.785 1.849l3.254-3.138C18.189 1.186 15.479 0 12.24 0c-6.635 0-12 5.365-12 12s5.365 12 12 12c6.926 0 11.52-4.869 11.52-11.726 0-.788-.085-1.39-.189-1.989H12.24z"/></svg>
         Googleで検索
@@ -816,22 +840,46 @@
   let currentModalEntry = null;
 
   function refreshDictTotalCounts() {
-    if (!window.DICT_DATA) return;
-    const total = DICT_DATA.length.toLocaleString();
     const el1 = document.getElementById('total-count');
     const el2 = document.getElementById('hint-total-count');
     const el3 = document.getElementById('welcome-total-pill');
     const el4 = document.getElementById('header-sub-count');
-    if (el1) el1.textContent = `${total} 語収録`;
-    if (el2) el2.textContent = `日本語見出し語数: ${total}語`;
-    if (el3) el3.textContent = `日本語見出し語 ${total}語`;
-    if (el4) el4.textContent = `${total} Japanese Headwords · English · Chinese · French · Auto-Growing`;
+    const autoN = (window.SmartDictionary && window.SmartDictionary.getAutoAddedEntries)
+      ? window.SmartDictionary.getAutoAddedEntries().length : 0;
+    const totalNum = (219330 + autoN).toLocaleString();
+    if (el1) el1.textContent = `${totalNum} 語対応`;
+    if (el2) el2.textContent = `JMdict全${totalNum}語（466,840表記・11言語）`;
+    if (el3) el3.textContent = `JMdict 全${totalNum}語`;
+    if (el4) el4.textContent = `${totalNum} Japanese Headwords (JMdict) · 11 Languages · Auto-Growing`;
+  }
+
+  function onChangeDictNativeLang(lang) {
+    if (!window.SmartDictionary) return;
+    window.SmartDictionary.setPreferredLang(lang);
+    window.SmartDictionary.loadLanguagePack(lang).then(() => {
+      if (currentQuery) runSearch();
+      if (currentModalEntry && document.getElementById('modal-overlay').classList.contains('open')) {
+        openModal(currentModalEntry);
+      }
+    });
   }
 
   window.addEventListener('load', () => {
     document.getElementById('loading-overlay').classList.add('hidden');
     if (window.SmartDictionary && typeof window.SmartDictionary.ensureIndex === 'function') {
       window.SmartDictionary.ensureIndex();
+      const sel = document.getElementById('dict-native-lang-select');
+      const activeLang = window.SmartDictionary.getActiveStudentLang();
+      if (sel) sel.value = activeLang;
+      if (activeLang !== 'en') {
+        window.SmartDictionary.loadLanguagePack(activeLang).then(() => {
+          if (currentQuery) runSearch();
+        });
+      }
+      const credEl = document.getElementById('dict-credits-container');
+      if (credEl && typeof window.SmartDictionary.getCreditsBannerHtml === 'function') {
+        credEl.innerHTML = window.SmartDictionary.getCreditsBannerHtml();
+      }
     }
     refreshDictTotalCounts();
 
@@ -1038,12 +1086,18 @@
     ).join('');
 
     let transBoxHtml = '';
-    if ((entry.zh && entry.zh.length > 0) || (entry.fr && entry.fr.length > 0)) {
+    const activeLang = (window.SmartDictionary && window.SmartDictionary.getActiveStudentLang) ? window.SmartDictionary.getActiveStudentLang() : 'en';
+    const nativeTr = (activeLang !== 'en' && window.SmartDictionary) ? window.SmartDictionary.getTranslationSync(entry.w, entry, activeLang) : '';
+    const langMeta = (window.SmartDictionary && window.SmartDictionary.SUPPORTED_LANGS) ? window.SmartDictionary.SUPPORTED_LANGS[activeLang] : null;
+    if (nativeTr || (entry.zh && entry.zh.length > 0) || (entry.fr && entry.fr.length > 0)) {
       transBoxHtml = '<div class="dict-trans-box">';
-      if (entry.zh && entry.zh.length > 0) {
+      if (nativeTr && langMeta) {
+        transBoxHtml += `<div style="color:#0369A1; font-weight:700; margin-bottom:2px;">${escHtml(langMeta.short)}: ${escHtml(nativeTr)}</div>`;
+      }
+      if (!nativeTr && entry.zh && entry.zh.length > 0) {
         transBoxHtml += `<div class="trans-zh">中: ${escHtml(entry.zh.slice(0, 2).join(' / '))}</div>`;
       }
-      if (entry.fr && entry.fr.length > 0) {
+      if (activeLang !== 'fr' && entry.fr && entry.fr.length > 0) {
         transBoxHtml += `<div class="trans-fr">FR: ${escHtml(entry.fr.slice(0, 2).join(' / '))}</div>`;
       }
       transBoxHtml += '</div>';
@@ -1099,6 +1153,27 @@
       document.getElementById('modal-fr-val').textContent = entry.fr.join(' / ');
     } else {
       frWrap.style.display = 'none';
+    }
+
+    const nativeWrap = document.getElementById('modal-native-wrap');
+    if (nativeWrap && window.SmartDictionary) {
+      const activeLang = window.SmartDictionary.getActiveStudentLang();
+      const lMeta = window.SmartDictionary.SUPPORTED_LANGS[activeLang];
+      const nTr = activeLang !== 'en' ? window.SmartDictionary.getTranslationSync(entry.w, entry, activeLang) : '';
+      if (nTr && lMeta) {
+        nativeWrap.style.display = 'block';
+        document.getElementById('modal-native-label').textContent = lMeta.label;
+        document.getElementById('modal-native-val').textContent = nTr;
+      } else {
+        nativeWrap.style.display = 'none';
+      }
+    }
+
+    const gTransBtn = document.getElementById('modal-gtrans-btn');
+    if (gTransBtn) {
+      gTransBtn.href = (window.SmartDictionary && window.SmartDictionary.getGoogleTranslateUrl)
+        ? window.SmartDictionary.getGoogleTranslateUrl(entry.w)
+        : `https://translate.google.com/?sl=ja&tl=en&text=${encodeURIComponent(entry.w)}&op=translate`;
     }
 
     const gBtn = document.getElementById('modal-google-btn');

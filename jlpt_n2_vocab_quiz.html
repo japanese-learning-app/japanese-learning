@@ -2136,6 +2136,7 @@
 <div id="copyDictSnackbar" class="copy-dict-snackbar" style="display:none;">
   <span class="copy-snack-text">📋「<strong id="copySnackWord"></strong>」をコピーしました</span>
   <button type="button" class="copy-snack-btn" id="btnCopySnackSearch">🔍 辞書で検索</button>
+  <button type="button" class="copy-snack-btn" id="btnCopySnackTranslate" onclick="window.SmartDictionary && window.SmartDictionary.openGoogleTranslate(typeof lastCopiedWord!=='undefined'?lastCopiedWord:'')" style="background:#7C3AED;color:#fff;">🌐 翻訳</button>
   <button type="button" class="copy-snack-close" id="btnCloseCopySnack">✕</button>
 </div>
 
@@ -3131,7 +3132,7 @@
         dictMatch = {
           term: sdMatch.w,
           reading: sdMatch.r || '',
-          meaning: Array.isArray(sdMatch.m) ? sdMatch.m.join('; ') : (sdMatch.m || ''),
+          meaning: (window.SmartDictionary && window.SmartDictionary.formatEntryMeaningForStudent) ? window.SmartDictionary.formatEntryMeaningForStudent(sdMatch) : (Array.isArray(sdMatch.m) ? sdMatch.m.join('; ') : (sdMatch.m || '')),
           level: sdMatch.l ? `JLPT ${sdMatch.l}` : (sdMatch.autoAdded ? '自動追加辞書' : '語彙')
         };
       }

@@ -1,35 +1,62 @@
 /**
- * Smart Self-Evolving Dictionary Engine (window.SmartDictionary)
- * -----------------------------------------------------------------
- * 1. 全ページ共通の高速・高精度日本語辞書検索（87,000+語内蔵辞書 + JLPT文法 + 授業語彙 + スラング）
- * 2. 活用形復元（deinflect）＋ <ruby>選択時の送り仮名欠け補完（例: 「面持」→「面持ち」）
- * 3. 未知語を生徒が調べた際に、無料公開辞書API（Jotoba / Wiktionary）から即時取得し、
- *    このアプリの内蔵辞書（window.DICT_DATA / localStorage / Firestoreクラウド）へ自動追加する自己進化エンジン
- * 4. 過去に「意味・解説が見つかりませんでした。」や読み欠けで保存されたマイリスト項目の自動修復
+ * Smart Self-Evolving Multilingual Dictionary Engine v2.0 (window.SmartDictionary)
+ * -------------------------------------------------------------------------------
+ * 1. 3層ハイブリッド検索:
+ *    - Layer 1: 常駐コア辞書 (window.DICT_DATA ~90,000+語) + JLPT文法 + 授業語彙 + スラング + 自動追加語
+ *    - Layer 2: JMdict全219,330語・約35万表記の64分割軽量シャード (database/dict_shards/core_00..63.json)
+ *    - Layer 3: それでも未収録の新語・流行語をオンライン辞書から即時取得し、5重厳格フィルター通過語を
+ *               アプリ内蔵辞書（メモリ・localStorage・Firestore生徒＆全生徒共有コレクション）へ自動追加
+ * 2. 生徒の選択言語別パック方式 (11言語: en, zh_CN, zh_TW, zh_HK, ko, fr, es, de, id, vi, th):
+ *    - 生徒の母国語1ファイル (database/dict_langs/{lang}.json) のみオンデマンド読込・キャッシュ
+ *    - JMdict概念ハブ統合により、同一単語の漢字表記とひらがな表記の訳ズレ 0件
+ * 3. 全ページ共通「🌐 翻訳する」ヘルパー (方法A: 生徒の母国語自動セット Google翻訳)
+ * 4. 5重厳格差別語・不適切語・個人情報ブロックフィルター (公開タイミングA対応)
+ * 5. 公式出典＆CCライセンス表記ビルダー (JMdict / KANJIDIC2 / KanjiVG / Wiktionary / KRDICT / OpenCC)
  */
 (function () {
   'use strict';
 
   const STORAGE_KEY = 'haku_auto_dict_entries_v1';
+  const BLOCKLIST_KEY = 'haku_dict_blocklist_v1';
+  const LANG_PREF_KEY = 'haku_dict_display_lang';
   const MAX_AUTO_ENTRIES = 2000;
   const FIREBASE_PROJECT_ID = 'japanese-learning-e8a53';
+  const SHARD_COUNT = 64;
+
+  const SUPPORTED_LANGS = {
+    en:    { label: 'English',         short: 'EN',   gtrans: 'en',    pack: null },
+    zh_TW: { label: '繁體中文 (台灣)',  short: '台灣',  gtrans: 'zh-TW', pack: 'zh_TW' },
+    zh_CN: { label: '简体中文',         short: '简体',  gtrans: 'zh-CN', pack: 'zh_CN' },
+    zh_HK: { label: '廣東話 (香港)',    short: '香港',  gtrans: 'zh-TW', pack: 'zh_HK' },
+    ko:    { label: '한국어',           short: '한국어', gtrans: 'ko',    pack: 'ko' },
+    fr:    { label: 'Français',        short: 'FR',   gtrans: 'fr',    pack: 'fr' },
+    es:    { label: 'Español',         short: 'ES',   gtrans: 'es',    pack: 'es' },
+    de:    { label: 'Deutsch',         short: 'DE',   gtrans: 'de',    pack: 'de' },
+    id:    { label: 'Bahasa Indonesia',short: 'ID',   gtrans: 'id',    pack: 'id' },
+    vi:    { label: 'Tiếng Việt',      short: 'VI',   gtrans: 'vi',    pack: 'vi' },
+    th:    { label: 'ภาษาไทย',         short: 'TH',   gtrans: 'th',    pack: 'th' }
+  };
 
   const POS_MAP_JOTOBA = {
-    Noun: 'n',
-    Verb: 'v',
-    Adjective: 'adj',
-    Adverb: 'adv',
-    Expression: 'exp',
-    Conjunction: 'conj',
-    Interjection: 'int',
-    Pronoun: 'p'
+    Noun: 'n', Verb: 'v', Adjective: 'adj', Adverb: 'adv',
+    Expression: 'exp', Conjunction: 'conj', Interjection: 'int', Pronoun: 'p'
   };
+
+  // --- 5重厳格フィルター用ルール（差別語・卑語・罵倒・暴力・薬物・性的・センシティブ・個人情報） ---
+  const BLOCKED_JMDICT_TAGS = /\b(vulg|vulgar|derog|derogatory|sens|sensitive|rude|x-rated|obsc|offensive|slur|profan)\b/i;
+  const BLOCKED_EN_DEF_RE = /\b(ethnic slur|racial slur|homophobic slur|derogatory|pejorative|vulgar|profanity|obscene|pornograph\w*|expletive|swear word|hate speech|nigger|faggot|retard|cunt|fuck\w*|whore|slut|bitch|nazi|antisemit\w*)\b/i;
+  const BLOCKED_JA_TERM_RE = /(死ね|殺す|ころす|キチガイ|きちがい|気違い|ガイジ|がいじ|池沼|ちしょう|チョン|シナ人|支那|土人|穢多|非人|部落民|めくら|つんぼ|おし|びっこ|かたわ|ちんこ|まんこ|おまんこ|ちんぽ|セックス|レイプ|強姦|覚せい剤|覚醒剤|大麻|コカイン|ヘロイン|自殺しろ|くたばれ|クソ野郎|糞野郎|バカ野郎|馬鹿野郎|アホ|ボケナス|売春|援交)/i;
+  const PERSONAL_INFO_RE = /(https?:\/\/|www\.|@|＠|\d{4,}|[\r\n]|〒|\d{2,3}-\d{3,4}|様$|さん$|くん$|ちゃん$|先生$|様へ|都道府県|市区町村|[0-9０-９]{2,}丁目)/;
 
   let _indexedBaseLen = -1;
   let _byWord = new Map();
   let _byReading = new Map();
-  let _inFlightFetch = new Map(); // word -> Promise
+  let _shardCache = new Map();       // shardIdx -> Promise or Object
+  let _langPackCache = new Map();    // langKey -> Object (word -> translated string)
+  let _langPackLoading = new Map();  // langKey -> Promise
+  let _inFlightFetch = new Map();    // word -> Promise
   let _cloudLoadedForStudent = null;
+  let _sharedLoaded = false;
   let _syncChannel = null;
 
   try {
@@ -49,6 +76,29 @@
       window.location &&
       /[?&](__e2e_test|__colin_parity|__audit_sid|__teacher_sync_e2e)=/.test(window.location.search || '')
     );
+  }
+
+  // Resolve base relative path (handles root pages vs subfolder lesson pages like 01_Stage1/)
+  function getBasePrefix() {
+    try {
+      const scripts = document.querySelectorAll('script[src*="smart_dictionary.js"]');
+      for (let i = 0; i < scripts.length; i++) {
+        const src = scripts[i].getAttribute('src') || '';
+        const idx = src.indexOf('js/smart_dictionary.js');
+        if (idx >= 0) return src.slice(0, idx);
+      }
+    } catch (e) {}
+    return '';
+  }
+
+  // FNV-1a 32-bit hash matching Python fnv1a_shard() 100%
+  function fnv1aShard(word) {
+    let h = 0x811c9dc5;
+    for (let i = 0; i < word.length; i++) {
+      h ^= word.charCodeAt(i);
+      h = Math.imul(h, 0x01000193) >>> 0;
+    }
+    return h % SHARD_COUNT;
   }
 
   function stripHtmlAndRuby(raw) {
@@ -77,15 +127,112 @@
     return /[\u4e00-\u9fff々]/.test(String(str || ''));
   }
 
+  function normalizeLangCode(raw) {
+    if (!raw) return 'en';
+    const s = String(raw).trim().replace('-', '_');
+    if (SUPPORTED_LANGS[s]) return s;
+    const low = s.toLowerCase();
+    if (low === 'zhtw' || low === 'zh_tw' || low === 'tw') return 'zh_TW';
+    if (low === 'zhcn' || low === 'zh_cn' || low === 'cn' || low === 'zh') return 'zh_CN';
+    if (low === 'zhhk' || low === 'zh_hk' || low === 'cant' || low === 'yue' || low === 'hk') return 'zh_HK';
+    if (low.startsWith('ko')) return 'ko';
+    if (low.startsWith('fr')) return 'fr';
+    if (low.startsWith('es')) return 'es';
+    if (low.startsWith('de')) return 'de';
+    if (low.startsWith('id') || low.startsWith('in')) return 'id';
+    if (low.startsWith('vi')) return 'vi';
+    if (low.startsWith('th')) return 'th';
+    return 'en';
+  }
+
+  function getActiveStudentLang() {
+    try {
+      const pref = localStorage.getItem(LANG_PREF_KEY);
+      if (pref && SUPPORTED_LANGS[pref]) return pref;
+    } catch (e) {}
+    try {
+      if (window.AppAuth && typeof window.AppAuth.getCurrentStudent === 'function') {
+        const st = window.AppAuth.getCurrentStudent();
+        if (st && st.lang) return normalizeLangCode(st.lang);
+      }
+    } catch (e) {}
+    return 'en';
+  }
+
+  function setPreferredLang(langCode) {
+    const norm = normalizeLangCode(langCode);
+    try { localStorage.setItem(LANG_PREF_KEY, norm); } catch (e) {}
+    loadLanguagePack(norm);
+    return norm;
+  }
+
+  // ---- Blocklist (Permanent Teacher Block — Gate 5) ----
+  function getBlocklist() {
+    try {
+      const arr = JSON.parse(localStorage.getItem(BLOCKLIST_KEY) || '[]');
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function addToBlocklist(word) {
+    const w = cleanQuery(word);
+    if (!w) return;
+    const set = new Set(getBlocklist());
+    set.add(w);
+    try { localStorage.setItem(BLOCKLIST_KEY, JSON.stringify(Array.from(set))); } catch (e) {}
+  }
+
+  function isBlocklisted(word) {
+    const w = cleanQuery(word);
+    if (!w) return false;
+    return getBlocklist().includes(w);
+  }
+
+  // ---- 5-Gate Strict Safety Filter (Gate 1 - 5) ----
   function isSafeJapaneseTerm(term) {
     if (!term || typeof term !== 'string') return false;
     const t = term.trim();
-    if (t.length < 1 || t.length > 20) return false;
-    // Must contain at least one Japanese character (kanji/hiragana/katakana)
+    // Gate 1: Length 1..15 (for shared auto-add 2..15), Japanese chars only (no spaces/URLs/emails/phones/emojis/personal info)
+    if (t.length < 1 || t.length > 15) return false;
     if (!/[\u3040-\u309f\u30a0-\u30ff\u4e00-\u9fff々]/.test(t)) return false;
-    // Exclude URLs, emails, phone numbers, long digits, newlines
-    if (/https?:\/\/|@|\d{4,}|[\r\n]/.test(t)) return false;
+    if (/[\s\u3000]/.test(t)) return false;
+    if (PERSONAL_INFO_RE.test(t)) return false;
+    // Reject emoji / pictographs
+    if (/[\uD800-\uDBFF][\uDC00-\uDFFF]/.test(t)) return false;
+    // Gate 4 (term side): Blocked Japanese slurs / offensive / illegal / sensitive words
+    if (BLOCKED_JA_TERM_RE.test(t)) return false;
+    // Gate 5: Teacher blocklist
+    if (isBlocklisted(t)) return false;
     return true;
+  }
+
+  function checkSafetyForSharedDict(word, fetchedObj, rawMiscTags) {
+    const w = cleanQuery(word);
+    // Gate 1: Strict Japanese input (min 2 chars for shared community dict, max 15 chars, no PII)
+    if (!w || w.length < 2 || w.length > 15 || !isSafeJapaneseTerm(w)) {
+      return { ok: false, reason: 'gate1_input_filter' };
+    }
+    // Gate 2: Must be verified in official dictionary (Jotoba/JMdict) — never allow invented/user-typed gibberish
+    if (!fetchedObj || fetchedObj.addedSource !== 'jotoba') {
+      return { ok: false, reason: 'gate2_official_dict_required' };
+    }
+    // Gate 3: JMdict official sensitive/derogatory/vulgar/X tags
+    const tagsStr = Array.isArray(rawMiscTags) ? rawMiscTags.join(' ') : String(rawMiscTags || '');
+    if (tagsStr && BLOCKED_JMDICT_TAGS.test(tagsStr)) {
+      return { ok: false, reason: 'gate3_jmdict_sensitive_tag' };
+    }
+    // Gate 4: Japanese & English definition check for slurs/vulgarity/hate/obscenity
+    const mStr = Array.isArray(fetchedObj.m) ? fetchedObj.m.join(' ') : String(fetchedObj.m || '');
+    if (BLOCKED_JA_TERM_RE.test(fetchedObj.w || '') || BLOCKED_EN_DEF_RE.test(mStr)) {
+      return { ok: false, reason: 'gate4_ng_word_or_def' };
+    }
+    // Gate 5: Teacher blocklist
+    if (isBlocklisted(w) || isBlocklisted(fetchedObj.w || '')) {
+      return { ok: false, reason: 'gate5_teacher_blocklist' };
+    }
+    return { ok: true, reason: 'passed_all_5_gates' };
   }
 
   function isBrokenMeaning(meaning, word) {
@@ -94,7 +241,7 @@
     if (!m) return true;
     if (m === w) return true;
     if (m.indexOf('意味・解説が見つかりませんでした') >= 0) return true;
-    if (m === '（意味なし）' || m === '語彙メモ' || m === '会話特訓から保存' || m === 'Saved Word' || m === '—') return true;
+    if (m === '（意味なし）' || m === '語彙メモ' || m === '会話特訓から保存' || m === 'ビジネス敬語から保存' || m === 'Saved Word' || m === '—') return true;
     if (/^テキストから保存/.test(m)) return true;
     return false;
   }
@@ -108,13 +255,155 @@
     return false;
   }
 
+  // ---- On-demand Per-Student Language Pack Loader (11 languages) ----
+  async function loadLanguagePack(langCode) {
+    const norm = normalizeLangCode(langCode || getActiveStudentLang());
+    const meta = SUPPORTED_LANGS[norm];
+    if (!meta || !meta.pack) return null; // 'en' is built into core & shards
+    if (_langPackCache.has(norm)) return _langPackCache.get(norm);
+    if (_langPackLoading.has(norm)) return _langPackLoading.get(norm);
+    if (typeof fetch !== 'function') return null;
+
+    const url = `${getBasePrefix()}database/dict_langs/${meta.pack}.json`;
+    const p = fetch(url)
+      .then(r => (r.ok ? r.json() : null))
+      .then(obj => {
+        if (obj && typeof obj === 'object') {
+          _langPackCache.set(norm, obj);
+          return obj;
+        }
+        return null;
+      })
+      .catch(() => null)
+      .finally(() => { _langPackLoading.delete(norm); });
+
+    _langPackLoading.set(norm, p);
+    return p;
+  }
+
+  function getTranslationSync(word, entry, langOverride) {
+    const lang = normalizeLangCode(langOverride || getActiveStudentLang());
+    const w = cleanQuery(word || (entry && entry.w) || '');
+    if (lang === 'en') {
+      return entry && Array.isArray(entry.m) ? entry.m.slice(0, 4).join(', ') : '';
+    }
+    const pack = _langPackCache.get(lang);
+    if (pack) {
+      if (w && pack[w]) return pack[w];
+      if (entry && entry.w && pack[entry.w]) return pack[entry.w];
+      if (entry && entry.r && pack[entry.r]) return pack[entry.r];
+    }
+    // Fallback to inline zh/fr already embedded in core DICT_DATA
+    if (entry) {
+      if ((lang === 'zh_CN' || lang === 'zh_TW' || lang === 'zh_HK') && Array.isArray(entry.zh) && entry.zh.length > 0) {
+        return entry.zh.slice(0, 3).join(' / ');
+      }
+      if (lang === 'fr' && Array.isArray(entry.fr) && entry.fr.length > 0) {
+        return entry.fr.slice(0, 3).join(' / ');
+      }
+    }
+    return '';
+  }
+
+  async function getTranslationAsync(word, entry, langOverride) {
+    const lang = normalizeLangCode(langOverride || getActiveStudentLang());
+    if (lang !== 'en' && !_langPackCache.has(lang)) {
+      await loadLanguagePack(lang);
+    }
+    return getTranslationSync(word, entry, lang);
+  }
+
+  // ---- Layer 2: 64-Shard JMdict Full Lookup (219,330 entries, ~350k forms) ----
+  async function loadCoreShard(shardIdx) {
+    if (_shardCache.has(shardIdx)) {
+      const v = _shardCache.get(shardIdx);
+      return v instanceof Promise ? await v : v;
+    }
+    if (typeof fetch !== 'function') return null;
+    const pad = String(shardIdx).padStart(2, '0');
+    const url = `${getBasePrefix()}database/dict_shards/core_${pad}.json`;
+    const p = fetch(url)
+      .then(r => (r.ok ? r.json() : null))
+      .then(data => {
+        if (data && typeof data === 'object') {
+          _shardCache.set(shardIdx, data);
+          return data;
+        }
+        _shardCache.delete(shardIdx);
+        return null;
+      })
+      .catch(() => {
+        _shardCache.delete(shardIdx);
+        return null;
+      });
+    _shardCache.set(shardIdx, p);
+    return p;
+  }
+
+  async function lookupInShardsAsync(rawQuery) {
+    const q = cleanQuery(rawQuery);
+    if (!q) return null;
+    const candidates = generateCandidates(q);
+    // Also add 1-char okurigana completions for 2+ char kanji stems
+    if (q.length >= 2 && /^[\u4e00-\u9fff々]+$/.test(q)) {
+      ['ち', 'き', 'み', 'り', 'い', 'う', 'く', 'す', 'つ', 'ぬ', 'ぶ', 'む', 'る'].forEach(ok => {
+        if (!candidates.includes(q + ok)) candidates.push(q + ok);
+      });
+    }
+    // Fetch only needed shards (deduped, max 4 shards)
+    const shardIds = [];
+    for (let i = 0; i < candidates.length && shardIds.length < 4; i++) {
+      const sid = fnv1aShard(candidates[i]);
+      if (!shardIds.includes(sid)) shardIds.push(sid);
+    }
+    await Promise.all(shardIds.map(loadCoreShard));
+
+    for (let i = 0; i < candidates.length; i++) {
+      const cand = candidates[i];
+      const sh = _shardCache.get(fnv1aShard(cand));
+      if (sh && !(sh instanceof Promise) && sh[cand]) {
+        const rec = sh[cand]; // [reading, [en...], pos?, level?]
+        const entry = {
+          w: cand,
+          r: rec[0] || '',
+          m: Array.isArray(rec[1]) ? rec[1] : [],
+          zh: [],
+          fr: [],
+          p: rec[2] || '',
+          l: rec[3] || '',
+          fromShard: true
+        };
+        if (entry.m.length > 0) {
+          // Attach student's active language translation if pack loaded
+          const activeLang = getActiveStudentLang();
+          if (activeLang !== 'en') {
+            const tr = await getTranslationAsync(cand, entry, activeLang);
+            if (tr) {
+              if (activeLang.startsWith('zh')) entry.zh = [tr];
+              else if (activeLang === 'fr') entry.fr = [tr];
+              entry._nativeTrans = tr;
+              entry._nativeLang = activeLang;
+            }
+          }
+          // Cache into memory index for instant subsequent lookup
+          injectEntryIntoMemory(entry);
+          return entry;
+        }
+      }
+    }
+    return null;
+  }
+
   // ---- LocalStorage persistence for auto-added words ----
   function loadAutoAddedEntries() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return [];
+      const bl = new Set(getBlocklist());
       const parsed = JSON.parse(raw);
-      return Array.isArray(parsed) ? parsed.filter(e => e && e.w && Array.isArray(e.m) && e.m.length > 0) : [];
+      return Array.isArray(parsed)
+        ? parsed.filter(e => e && e.w && !bl.has(e.w) && Array.isArray(e.m) && e.m.length > 0)
+        : [];
     } catch (e) {
       return [];
     }
@@ -166,7 +455,6 @@
     _byWord = new Map();
     _byReading = new Map();
 
-    // Index auto-added entries first so they are always available even before dictionary_data.js loads
     const stored = loadAutoAddedEntries();
     const baseSet = new Set();
     for (let i = 0; i < arr.length; i++) {
@@ -175,17 +463,12 @@
       baseSet.add(d.w);
     }
     if (stored.length > 0 && Array.isArray(window.DICT_DATA)) {
-      let addedAny = false;
       for (let i = stored.length - 1; i >= 0; i--) {
         const s = stored[i];
         if (s && s.w && !baseSet.has(s.w)) {
           window.DICT_DATA.unshift(s);
           baseSet.add(s.w);
-          addedAny = true;
         }
-      }
-      if (addedAny) {
-        // arr reference is same window.DICT_DATA
       }
     }
 
@@ -193,9 +476,7 @@
     for (let i = 0; i < finalArr.length; i++) {
       const d = finalArr[i];
       if (!d || !d.w) continue;
-      if (!_byWord.has(d.w)) {
-        _byWord.set(d.w, d);
-      }
+      if (!_byWord.has(d.w)) _byWord.set(d.w, d);
       if (d.r) {
         let rList = _byReading.get(d.r);
         if (!rList) {
@@ -206,12 +487,10 @@
       }
     }
 
-    // Also include MODERN_SLANG_DATA if loaded
     if (Array.isArray(window.MODERN_SLANG_DATA)) {
       for (let i = 0; i < window.MODERN_SLANG_DATA.length; i++) {
         const s = window.MODERN_SLANG_DATA[i];
-        if (!s || !s.w) continue;
-        if (!_byWord.has(s.w)) _byWord.set(s.w, s);
+        if (s && s.w && !_byWord.has(s.w)) _byWord.set(s.w, s);
       }
     }
 
@@ -221,12 +500,9 @@
   // ---- Deinflection & Candidate Generation ----
   function generateCandidates(word) {
     const out = [];
-    const push = (w) => {
-      if (w && !out.includes(w)) out.push(w);
-    };
+    const push = (w) => { if (w && !out.includes(w)) out.push(w); };
     push(word);
 
-    // 1. Common verb / adjective / polite / particle endings
     const verbReplacements = [
       ['ませんでした', ['る', 'う', 'く', 'ぐ', 'す', 'つ', 'ぬ', 'ぶ', 'む']],
       ['ました', ['る', 'う', 'く', 'ぐ', 'す', 'つ', 'ぬ', 'ぶ', 'む']],
@@ -270,14 +546,11 @@
       const [sfx, repls] = verbReplacements[i];
       if (word.endsWith(sfx) && word.length > sfx.length) {
         const stem = word.slice(0, -sfx.length);
-        // For masu-stem i-row -> u-row conversion (例: 食べます -> 食べる, 飲みます -> 飲む, 書きます -> 書く)
         if (sfx === 'ます' || sfx === 'ました' || sfx === 'ません' || sfx === 'ませんでした' || sfx === 'たい') {
           push(stem + 'る');
           const lastCh = stem.slice(-1);
           const iToU = { い: 'う', き: 'く', ぎ: 'ぐ', し: 'す', ち: 'つ', に: 'ぬ', び: 'ぶ', み: 'む', り: 'る' };
-          if (iToU[lastCh]) {
-            push(stem.slice(0, -1) + iToU[lastCh]);
-          }
+          if (iToU[lastCh]) push(stem.slice(0, -1) + iToU[lastCh]);
           if (stem.endsWith('し') && stem.length >= 2) {
             push(stem.slice(0, -1));
             push(stem.slice(0, -1) + 'する');
@@ -287,18 +560,13 @@
           push(stem + 'る');
           const lastCh = stem.slice(-1);
           const aToU = { わ: 'う', か: 'く', が: 'ぐ', さ: 'す', た: 'つ', な: 'ぬ', ば: 'ぶ', ま: 'む', ら: 'る' };
-          if (aToU[lastCh]) {
-            push(stem.slice(0, -1) + aToU[lastCh]);
-          }
+          if (aToU[lastCh]) push(stem.slice(0, -1) + aToU[lastCh]);
         }
-        for (let r = 0; r < repls.length; r++) {
-          push(stem + repls[r]);
-        }
+        for (let r = 0; r < repls.length; r++) push(stem + repls[r]);
         if (stem.length >= 2) push(stem);
       }
     }
 
-    // 2. Trailing particles / adjective/noun suffixes
     const stripSuffixes = [
       '的に', '的な', '的', 'とか', 'など', 'から', 'まで', 'より', 'だけ', 'ほど', 'くらい', 'ぐらい',
       'する', 'した', 'して', 'され', 'な', 'だ', 'に', 'を', 'の', 'が', 'は', 'で', 'と', 'へ', 'も', 'さ', 'く'
@@ -311,15 +579,12 @@
       }
     }
 
-    // 3. Leading honorific お / ご
     if ((word.startsWith('お') || word.startsWith('ご')) && word.length >= 3) {
       push(word.slice(1));
     }
 
-    // 4. Katakana <-> Hiragana
     const hira = katakanaToHiragana(word);
     if (hira !== word) push(hira);
-
     return out;
   }
 
@@ -353,20 +618,13 @@
     }
 
     return {
-      w: w,
-      r: r === w ? '' : r,
-      m: m,
-      zh: zh,
-      fr: fr,
-      p: obj.p || '',
-      l: obj.l || obj.levelCode || obj.level || '',
-      autoAdded: !!obj.autoAdded,
-      _source: sourceLabel || 'dict'
+      w: w, r: r === w ? '' : r, m: m, zh: zh, fr: fr,
+      p: obj.p || '', l: obj.l || obj.levelCode || obj.level || '',
+      autoAdded: !!obj.autoAdded, _source: sourceLabel || 'dict'
     };
   }
 
   function lookupInAuxDbs(candidates, hintReading) {
-    // 1. JLPT_VOCAB
     if (window.JLPT_VOCAB && typeof window.JLPT_VOCAB === 'object') {
       const levels = ['N5', 'N4', 'N3', 'N2', 'N1'];
       for (let c = 0; c < candidates.length; c++) {
@@ -389,7 +647,6 @@
         if (best) return best;
       }
     }
-    // 2. JLPT_ALL_GRAMMAR_DICT
     if (Array.isArray(window.JLPT_ALL_GRAMMAR_DICT)) {
       for (let c = 0; c < candidates.length; c++) {
         const cand = candidates[c];
@@ -402,7 +659,6 @@
         }
       }
     }
-    // 3. CLASS_VOCAB_DATA / INITIAL_VOCAB_DATA
     const pools = [window.CLASS_VOCAB_DATA, window.INITIAL_VOCAB_DATA];
     for (let pi = 0; pi < pools.length; pi++) {
       const pool = pools[pi];
@@ -419,7 +675,7 @@
     return null;
   }
 
-  // ---- Main Local Lookup (Synchronous, O(1)) ----
+  // ---- Layer 1: Main Local Lookup (Synchronous, O(1)) ----
   function lookupLocal(rawQuery, hintReading) {
     ensureIndex();
     const q = cleanQuery(rawQuery);
@@ -427,19 +683,13 @@
 
     const candidates = generateCandidates(q);
 
-    // 1. Exact headword match in DICT_DATA (respecting hintReading if reading matches multiple)
     for (let i = 0; i < candidates.length; i++) {
-      const cand = candidates[i];
-      const hit = _byWord.get(cand);
-      if (hit && Array.isArray(hit.m) && hit.m.length > 0) {
-        return hit;
-      }
+      const hit = _byWord.get(candidates[i]);
+      if (hit && Array.isArray(hit.m) && hit.m.length > 0) return hit;
     }
 
-    // 2. Exact reading match in DICT_DATA
     for (let i = 0; i < candidates.length; i++) {
-      const cand = candidates[i];
-      const rList = _byReading.get(cand);
+      const rList = _byReading.get(candidates[i]);
       if (rList && rList.length > 0) {
         if (hintReading) {
           const exactR = rList.find(d => d.r === hintReading);
@@ -449,35 +699,26 @@
       }
     }
 
-    // 3. Auxiliary in-app DBs (JLPT vocab, JLPT grammar, curriculum cards)
     const auxHit = lookupInAuxDbs(candidates, hintReading);
     if (auxHit) return auxHit;
 
-    // 4. <ruby> Okurigana-clipped kanji stem completion (e.g. 「面持」 -> 「面持ち」, 「気持」 -> 「気持ち」, 「手続」 -> 「手続き」)
     if (q.length >= 2 && /^[\u4e00-\u9fff々]+$/.test(q)) {
       const commonOkuri = ['ち', 'き', 'み', 'り', 'い', 'う', 'く', 'す', 'つ', 'ぬ', 'ぶ', 'む', 'る', 'え', 'し', 'じ', 'せ', 'て', 'ね', 'べ', 'め', 'れ', 'か', 'さ', 'た', 'な', 'ば', 'ま', 'ら'];
       for (let i = 0; i < commonOkuri.length; i++) {
         const hit = _byWord.get(q + commonOkuri[i]);
-        if (hit && Array.isArray(hit.m) && hit.m.length > 0) {
-          return hit;
-        }
+        if (hit && Array.isArray(hit.m) && hit.m.length > 0) return hit;
       }
-      // Broader prefix check for 2+ kanji compounds (length <= q.length + 2)
       const arr = Array.isArray(window.DICT_DATA) ? window.DICT_DATA : [];
       for (let i = 0; i < arr.length; i++) {
         const d = arr[i];
         if (d && d.w && d.w.length <= q.length + 2 && d.w.startsWith(q) && Array.isArray(d.m) && d.m.length > 0) {
-          if (/^[\u3040-\u309f]+$/.test(d.w.slice(q.length))) {
-            return d;
-          }
+          if (/^[\u3040-\u309f]+$/.test(d.w.slice(q.length))) return d;
         }
       }
     }
-
     return null;
   }
 
-  // ---- Related matches for modal display ----
   function findRelatedLocal(rawQuery, limit) {
     ensureIndex();
     const q = cleanQuery(rawQuery);
@@ -497,7 +738,7 @@
     return out;
   }
 
-  // ---- Online Dictionary Auto-Fetch (Self-Evolving Engine) ----
+  // ---- Layer 3: Online Dictionary Auto-Fetch (Jotoba / Wiktionary) with 5-Gate Safety ----
   async function fetchFromJotoba(word) {
     try {
       const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
@@ -514,13 +755,11 @@
       const words = Array.isArray(data && data.words) ? data.words : [];
       if (words.length === 0) return null;
 
-      // Prefer exact kanji or kana match
       const candidates = generateCandidates(word);
       let picked = words.find(
         w => w.reading && (candidates.includes(w.reading.kanji) || candidates.includes(w.reading.kana))
       );
       if (!picked) {
-        // Accept first match only if it's very close (shares kanji or starts with query)
         const first = words[0];
         const fk = (first.reading && (first.reading.kanji || first.reading.kana)) || '';
         if (fk && (fk === word || fk.startsWith(word) || word.startsWith(fk))) {
@@ -532,8 +771,13 @@
       const headword = picked.reading.kanji || picked.reading.kana || word;
       const reading = picked.reading.kana || '';
       const glosses = [];
+      const miscTags = [];
       let posCode = '';
       (picked.senses || []).forEach(s => {
+        if (Array.isArray(s.misc)) {
+          s.misc.forEach(t => miscTags.push(typeof t === 'string' ? t : JSON.stringify(t)));
+        }
+        if (s.information) miscTags.push(String(s.information));
         if (!posCode && Array.isArray(s.pos) && s.pos.length > 0) {
           const p0 = s.pos[0];
           const pk = typeof p0 === 'string' ? p0 : Object.keys(p0 || {})[0];
@@ -541,31 +785,26 @@
         }
         (s.glosses || []).forEach(g => {
           const gt = String(g || '').trim();
-          if (gt && glosses.length < 5 && !glosses.includes(gt)) {
-            glosses.push(gt);
-          }
+          if (gt && glosses.length < 5 && !glosses.includes(gt)) glosses.push(gt);
         });
       });
       if (glosses.length === 0) return null;
 
       let lvl = '';
-      if (picked.jlpt && /^N[1-5]$/i.test(String(picked.jlpt))) {
-        lvl = String(picked.jlpt).toUpperCase();
-      } else if (typeof picked.jlpt === 'number' && picked.jlpt >= 1 && picked.jlpt <= 5) {
-        lvl = 'N' + picked.jlpt;
-      }
+      if (picked.jlpt && /^N[1-5]$/i.test(String(picked.jlpt))) lvl = String(picked.jlpt).toUpperCase();
+      else if (typeof picked.jlpt === 'number' && picked.jlpt >= 1 && picked.jlpt <= 5) lvl = 'N' + picked.jlpt;
 
       return {
-        w: headword,
-        r: reading === headword ? '' : reading,
-        m: glosses,
-        zh: [],
-        fr: [],
-        p: posCode,
-        l: lvl,
-        autoAdded: true,
-        addedSource: 'jotoba',
-        addedAt: new Date().toISOString()
+        entry: {
+          w: headword,
+          r: reading === headword ? '' : reading,
+          m: glosses,
+          zh: [], fr: [], p: posCode, l: lvl,
+          autoAdded: true,
+          addedSource: 'jotoba',
+          addedAt: new Date().toISOString()
+        },
+        miscTags: miscTags
       };
     } catch (e) {
       return null;
@@ -589,23 +828,16 @@
       ja.forEach(sec => {
         (sec.definitions || []).forEach(d => {
           const txt = stripHtmlAndRuby(d.definition || '').replace(/\s+/g, ' ').trim();
-          if (txt && defs.length < 4 && !defs.includes(txt)) {
-            defs.push(txt);
-          }
+          if (txt && defs.length < 4 && !defs.includes(txt)) defs.push(txt);
         });
       });
       if (defs.length === 0) return null;
       return {
-        w: word,
-        r: '',
-        m: defs,
-        zh: [],
-        fr: [],
-        p: '',
-        l: '',
-        autoAdded: true,
-        addedSource: 'wiktionary_en',
-        addedAt: new Date().toISOString()
+        entry: {
+          w: word, r: '', m: defs, zh: [], fr: [], p: '', l: '',
+          autoAdded: true, addedSource: 'wiktionary_en', addedAt: new Date().toISOString()
+        },
+        miscTags: []
       };
     } catch (e) {
       return null;
@@ -633,23 +865,18 @@
         .filter(l => l && !l.startsWith('==') && l.length >= 4 && l.length <= 140);
       if (lines.length === 0) return null;
       return {
-        w: word,
-        r: '',
-        m: lines.slice(0, 2),
-        zh: [],
-        fr: [],
-        p: '',
-        l: '',
-        autoAdded: true,
-        addedSource: 'wiktionary_ja',
-        addedAt: new Date().toISOString()
+        entry: {
+          w: word, r: '', m: lines.slice(0, 2), zh: [], fr: [], p: '', l: '',
+          autoAdded: true, addedSource: 'wiktionary_ja', addedAt: new Date().toISOString()
+        },
+        miscTags: []
       };
     } catch (e) {
       return null;
     }
   }
 
-  // ---- Firestore Cloud Sync (Student doc + Shared Dictionary try) ----
+  // ---- Firestore Cloud Sync (Student doc + Shared Dictionary Timing A + Blocklist) ----
   function toFsVal(val) {
     if (val === null || val === undefined) return { nullValue: null };
     if (typeof val === 'string') return { stringValue: val };
@@ -658,9 +885,7 @@
     if (Array.isArray(val)) return val.length === 0 ? { arrayValue: {} } : { arrayValue: { values: val.map(toFsVal) } };
     if (typeof val === 'object') {
       const fields = {};
-      Object.keys(val).forEach(k => {
-        if (val[k] !== undefined) fields[k] = toFsVal(val[k]);
-      });
+      Object.keys(val).forEach(k => { if (val[k] !== undefined) fields[k] = toFsVal(val[k]); });
       return { mapValue: { fields } };
     }
     return { stringValue: String(val) };
@@ -672,9 +897,7 @@
     if ('booleanValue' in v) return Boolean(v.booleanValue);
     if ('integerValue' in v) return Number(v.integerValue);
     if ('doubleValue' in v) return Number(v.doubleValue);
-    if ('arrayValue' in v) {
-      return Array.isArray(v.arrayValue && v.arrayValue.values) ? v.arrayValue.values.map(fromFsVal) : [];
-    }
+    if ('arrayValue' in v) return Array.isArray(v.arrayValue && v.arrayValue.values) ? v.arrayValue.values.map(fromFsVal) : [];
     if ('mapValue' in v) {
       const f = (v.mapValue && v.mapValue.fields) || {};
       const o = {};
@@ -684,7 +907,11 @@
     return null;
   }
 
-  async function syncAutoDictToCloud(newEntry) {
+  function sharedDocIdFor(word) {
+    return 'w_' + encodeURIComponent(word).replace(/%/g, '_').slice(0, 120);
+  }
+
+  async function syncAutoDictToCloud(newEntry, allowSharedPublish) {
     if (isE2ESandbox()) return false;
     if (!window.UserProgress || typeof window.UserProgress.getCurrentStudentId !== 'function') return false;
     const sid = window.UserProgress.getCurrentStudentId();
@@ -708,7 +935,7 @@
         addedBy: sid
       };
 
-      // 1. Always merge into the student's own Firestore document (guaranteed permitted by rules)
+      // 1. Always merge into the student's own Firestore doc
       const studentUrl = `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents/students/${encodeURIComponent(sid)}`;
       let mergedList = loadAutoAddedEntries();
       try {
@@ -718,8 +945,8 @@
           const existingCloud = doc && doc.fields && doc.fields.autoDictEntries ? fromFsVal(doc.fields.autoDictEntries) : [];
           if (Array.isArray(existingCloud)) {
             const byW = new Map();
-            existingCloud.forEach(e => { if (e && e.w) byW.set(e.w, e); });
-            mergedList.forEach(e => { if (e && e.w) byW.set(e.w, e); });
+            existingCloud.forEach(e => { if (e && e.w && !isBlocklisted(e.w)) byW.set(e.w, e); });
+            mergedList.forEach(e => { if (e && e.w && !isBlocklisted(e.w)) byW.set(e.w, e); });
             byW.set(compactEntry.w, compactEntry);
             mergedList = Array.from(byW.values()).slice(0, 500);
           }
@@ -728,61 +955,72 @@
 
       await fetch(`${studentUrl}?updateMask.fieldPaths=autoDictEntries`, {
         method: 'PATCH',
-        headers: {
-          Authorization: `Bearer ${token}`,
-          'Content-Type': 'application/json'
-        },
+        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({
           fields: {
             autoDictEntries: toFsVal(mergedList.map(e => ({
-              w: e.w,
-              r: e.r || '',
-              m: Array.isArray(e.m) ? e.m.slice(0, 4) : [],
-              zh: Array.isArray(e.zh) ? e.zh.slice(0, 2) : [],
-              fr: Array.isArray(e.fr) ? e.fr.slice(0, 2) : [],
-              p: e.p || '',
-              l: e.l || '',
-              addedSource: e.addedSource || 'auto',
-              addedAt: e.addedAt || '',
-              addedBy: e.addedBy || sid
+              w: e.w, r: e.r || '', m: Array.isArray(e.m) ? e.m.slice(0, 4) : [],
+              zh: Array.isArray(e.zh) ? e.zh.slice(0, 2) : [], fr: Array.isArray(e.fr) ? e.fr.slice(0, 2) : [],
+              p: e.p || '', l: e.l || '', addedSource: e.addedSource || 'auto',
+              addedAt: e.addedAt || '', addedBy: e.addedBy || sid
             })))
           }
         })
       });
 
-      // 2. Also attempt shared community dictionary doc (if Firestore rules allow it, all students get it live!)
-      try {
-        const sharedDocId = 'w_' + encodeURIComponent(compactEntry.w).replace(/%/g, '_').slice(0, 120);
-        const sharedUrl = `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents/shared_dictionary/${sharedDocId}`;
-        await fetch(sharedUrl, {
-          method: 'PATCH',
-          headers: {
-            Authorization: `Bearer ${token}`,
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            fields: {
-              w: toFsVal(compactEntry.w),
-              r: toFsVal(compactEntry.r),
-              m: toFsVal(compactEntry.m),
-              zh: toFsVal(compactEntry.zh),
-              fr: toFsVal(compactEntry.fr),
-              p: toFsVal(compactEntry.p),
-              l: toFsVal(compactEntry.l),
-              addedSource: toFsVal(compactEntry.addedSource),
-              addedAt: toFsVal(compactEntry.addedAt),
-              addedBy: toFsVal(sid)
-            }
-          })
-        });
-      } catch (e) {
-        // Silently ignore if shared_dictionary collection rules aren't open yet
+      // 2. Timing A: Publish immediately to shared_dictionary ONLY if passed all 5 strict safety gates (or added by teacher)
+      if (allowSharedPublish) {
+        try {
+          const sharedUrl = `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents/shared_dictionary/${sharedDocIdFor(compactEntry.w)}`;
+          await fetch(sharedUrl, {
+            method: 'PATCH',
+            headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              fields: {
+                w: toFsVal(compactEntry.w),
+                r: toFsVal(compactEntry.r),
+                m: toFsVal(compactEntry.m),
+                zh: toFsVal(compactEntry.zh),
+                fr: toFsVal(compactEntry.fr),
+                p: toFsVal(compactEntry.p),
+                l: toFsVal(compactEntry.l),
+                addedSource: toFsVal(compactEntry.addedSource),
+                addedAt: toFsVal(compactEntry.addedAt),
+                addedBy: toFsVal(sid),
+                safetyVerified: toFsVal(true)
+              }
+            })
+          });
+        } catch (e) {}
       }
-
       return true;
     } catch (e) {
       return false;
     }
+  }
+
+  async function deleteFromSharedCloudAndBlock(word) {
+    const w = cleanQuery(word);
+    if (!w) return false;
+    addToBlocklist(w);
+    const next = loadAutoAddedEntries().filter(e => e.w !== w);
+    saveAutoAddedEntries(next);
+
+    if (isE2ESandbox()) return true;
+    try {
+      const sid = (window.UserProgress && window.UserProgress.getCurrentStudentId) ? window.UserProgress.getCurrentStudentId() : 'haku';
+      const token = (window.UserProgress && window.UserProgress.getRestIdToken) ? await window.UserProgress.getRestIdToken(sid) : null;
+      if (!token) return true;
+      const sharedUrl = `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents/shared_dictionary/${sharedDocIdFor(w)}`;
+      await fetch(sharedUrl, { method: 'DELETE', headers: { Authorization: `Bearer ${token}` } });
+      const blUrl = `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents/shared_dictionary_blocklist/${sharedDocIdFor(w)}`;
+      await fetch(blUrl, {
+        method: 'PATCH',
+        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ fields: { w: toFsVal(w), blockedAt: toFsVal(new Date().toISOString()) } })
+      });
+    } catch (e) {}
+    return true;
   }
 
   async function pullAutoDictFromCloud() {
@@ -798,6 +1036,19 @@
       const token = await window.UserProgress.getRestIdToken(sid);
       if (!token) return 0;
 
+      // 0. Pull teacher blocklist if available
+      try {
+        const blUrl = `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents/shared_dictionary_blocklist?pageSize=200`;
+        const blResp = await fetch(blUrl, { headers: { Authorization: `Bearer ${token}` } });
+        if (blResp.ok) {
+          const blJson = await blResp.json();
+          (blJson.documents || []).forEach(d => {
+            const bw = d && d.fields && fromFsVal(d.fields.w);
+            if (bw) addToBlocklist(bw);
+          });
+        }
+      } catch (e) {}
+
       // 1. Pull student's own autoDictEntries
       const studentUrl = `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents/students/${encodeURIComponent(sid)}`;
       const resp = await fetch(studentUrl, { headers: { Authorization: `Bearer ${token}` } });
@@ -807,51 +1058,51 @@
         if (Array.isArray(arr)) pulled = pulled.concat(arr);
       }
 
-      // 2. Also try pulling shared_dictionary collection (if rules allow)
-      try {
-        const sharedUrl = `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents/shared_dictionary?pageSize=200`;
-        const sResp = await fetch(sharedUrl, { headers: { Authorization: `Bearer ${token}` } });
-        if (sResp.ok) {
-          const sJson = await sResp.json();
-          const docs = Array.isArray(sJson && sJson.documents) ? sJson.documents : [];
-          docs.forEach(d => {
-            if (!d || !d.fields) return;
-            const entry = {
-              w: fromFsVal(d.fields.w),
-              r: fromFsVal(d.fields.r) || '',
-              m: fromFsVal(d.fields.m) || [],
-              zh: fromFsVal(d.fields.zh) || [],
-              fr: fromFsVal(d.fields.fr) || [],
-              p: fromFsVal(d.fields.p) || '',
-              l: fromFsVal(d.fields.l) || '',
-              autoAdded: true,
-              addedSource: fromFsVal(d.fields.addedSource) || 'shared',
-              addedAt: fromFsVal(d.fields.addedAt) || '',
-              addedBy: fromFsVal(d.fields.addedBy) || ''
-            };
-            if (entry.w && Array.isArray(entry.m) && entry.m.length > 0) {
-              pulled.push(entry);
-            }
-          });
-        }
-      } catch (e) {}
+      // 2. Pull shared_dictionary (all students benefit in real time — Timing A!)
+      if (!_sharedLoaded) {
+        _sharedLoaded = true;
+        try {
+          const sharedUrl = `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents/shared_dictionary?pageSize=300`;
+          const sResp = await fetch(sharedUrl, { headers: { Authorization: `Bearer ${token}` } });
+          if (sResp.ok) {
+            const sJson = await sResp.json();
+            (sJson.documents || []).forEach(d => {
+              if (!d || !d.fields) return;
+              const entry = {
+                w: fromFsVal(d.fields.w),
+                r: fromFsVal(d.fields.r) || '',
+                m: fromFsVal(d.fields.m) || [],
+                zh: fromFsVal(d.fields.zh) || [],
+                fr: fromFsVal(d.fields.fr) || [],
+                p: fromFsVal(d.fields.p) || '',
+                l: fromFsVal(d.fields.l) || '',
+                autoAdded: true,
+                addedSource: fromFsVal(d.fields.addedSource) || 'shared',
+                addedAt: fromFsVal(d.fields.addedAt) || '',
+                addedBy: fromFsVal(d.fields.addedBy) || ''
+              };
+              if (entry.w && !isBlocklisted(entry.w) && !BLOCKED_JA_TERM_RE.test(entry.w) && Array.isArray(entry.m) && entry.m.length > 0 && !BLOCKED_EN_DEF_RE.test(entry.m.join(' '))) {
+                pulled.push(entry);
+              }
+            });
+          }
+        } catch (e) {}
+      }
 
       if (pulled.length > 0) {
         const current = loadAutoAddedEntries();
         const byW = new Map();
-        current.forEach(e => { if (e && e.w) byW.set(e.w, e); });
+        current.forEach(e => { if (e && e.w && !isBlocklisted(e.w)) byW.set(e.w, e); });
         let addedCount = 0;
         pulled.forEach(e => {
-          if (e && e.w && Array.isArray(e.m) && e.m.length > 0) {
+          if (e && e.w && !isBlocklisted(e.w) && Array.isArray(e.m) && e.m.length > 0) {
             e.autoAdded = true;
             if (!byW.has(e.w)) addedCount++;
             byW.set(e.w, e);
             injectEntryIntoMemory(e);
           }
         });
-        if (addedCount > 0) {
-          saveAutoAddedEntries(Array.from(byW.values()));
-        }
+        if (addedCount > 0) saveAutoAddedEntries(Array.from(byW.values()));
         return addedCount;
       }
     } catch (e) {}
@@ -879,58 +1130,72 @@
     if (!clean.w || clean.m.length === 0) return null;
     if (clean.r === clean.w) clean.r = '';
 
-    // 1. Inject into in-memory window.DICT_DATA + Maps
     injectEntryIntoMemory(clean);
-
-    // 2. Save to localStorage (persists across all pages & reloads)
     const list = loadAutoAddedEntries().filter(e => e.w !== clean.w);
     list.unshift(clean);
     saveAutoAddedEntries(list);
 
-    // 3. Async cloud backup & cross-device sync
     if (!opts || opts.syncCloud !== false) {
-      syncAutoDictToCloud(clean);
+      const allowShared = !!(opts && opts.allowSharedPublish) || clean.addedSource === 'teacher';
+      syncAutoDictToCloud(clean, allowShared);
     }
     return clean;
   }
 
-  // ---- Main Async Lookup: Local -> Online Auto-Fetch -> Permanent Auto-Add ----
+  // ---- Main 3-Layer Async Lookup: Core -> 64 Shards (219k JMdict) -> Online Self-Evolve ----
   async function lookupOrFetchAndAdd(rawQuery, hintReading) {
     const q = cleanQuery(rawQuery);
     if (!q) return { entry: null, autoAdded: false };
 
-    // Step 1: Instant local lookup (87,000+ built-in + auto-added words)
+    // Layer 1: Instant local core lookup (~90k+ words + auto-added)
     const localHit = lookupLocal(q, hintReading);
     if (localHit) {
+      const activeLang = getActiveStudentLang();
+      if (activeLang !== 'en') {
+        const tr = await getTranslationAsync(localHit.w, localHit, activeLang);
+        if (tr) { localHit._nativeTrans = tr; localHit._nativeLang = activeLang; }
+      }
       return { entry: localHit, autoAdded: false, source: localHit.autoAdded ? 'auto_cache' : 'builtin' };
     }
 
-    // Step 2: Safety filter & sandbox guard before external API lookup
+    // Layer 2: Full JMdict 219,330-entry 64-shard lookup (0.05s from app's own files!)
+    const shardHit = await lookupInShardsAsync(q);
+    if (shardHit) {
+      return { entry: shardHit, autoAdded: false, source: 'jmdict_shard' };
+    }
+
+    // Layer 3: Self-evolving online lookup (only for words not even in 219k JMdict)
     if (!isSafeJapaneseTerm(q) || isE2ESandbox() || typeof fetch !== 'function') {
       return { entry: null, autoAdded: false };
     }
-
-    // Deduplicate concurrent requests for the same word
-    if (_inFlightFetch.has(q)) {
-      return _inFlightFetch.get(q);
-    }
+    if (_inFlightFetch.has(q)) return _inFlightFetch.get(q);
 
     const p = (async () => {
       try {
-        // Try Jotoba (JMdict 210k+ words, CORS-enabled), then en.wiktionary, then ja.wiktionary
-        let fetched = await fetchFromJotoba(q);
-        if (!fetched) fetched = await fetchFromEnWiktionary(q);
-        if (!fetched) fetched = await fetchFromJaWiktionary(q);
+        let fetchedWrap = await fetchFromJotoba(q);
+        if (!fetchedWrap) fetchedWrap = await fetchFromEnWiktionary(q);
+        if (!fetchedWrap) fetchedWrap = await fetchFromJaWiktionary(q);
 
-        if (fetched && Array.isArray(fetched.m) && fetched.m.length > 0) {
+        if (fetchedWrap && fetchedWrap.entry && Array.isArray(fetchedWrap.entry.m) && fetchedWrap.entry.m.length > 0) {
+          const fetched = fetchedWrap.entry;
           if (!fetched.r && hintReading) fetched.r = cleanQuery(hintReading);
-          const saved = addEntry(fetched);
-          // If the user searched a conjugated/variant form different from canonical headword, also register an alias if safe
-          if (saved && saved.w !== q && q.length >= 2 && isSafeJapaneseTerm(q) && !_byWord.has(q)) {
-            const alias = Object.assign({}, saved, { w: q });
-            injectEntryIntoMemory(alias);
+
+          // Run 5-Gate Strict Safety Filter before adding to shared dictionary!
+          const gate = checkSafetyForSharedDict(q, fetched, fetchedWrap.miscTags);
+          if (!gate.ok && (gate.reason === 'gate3_jmdict_sensitive_tag' || gate.reason === 'gate4_ng_word_or_def' || gate.reason === 'gate5_teacher_blocklist')) {
+            // Do NOT auto-add offensive/slur/sensitive words to app dictionary at all
+            return { entry: null, autoAdded: false, blockedReason: gate.reason };
           }
-          return { entry: saved || fetched, autoAdded: true, source: fetched.addedSource || 'online' };
+          const saved = addEntry(fetched, { allowSharedPublish: gate.ok });
+          if (saved && saved.w !== q && q.length >= 2 && isSafeJapaneseTerm(q) && !_byWord.has(q)) {
+            injectEntryIntoMemory(Object.assign({}, saved, { w: q }));
+          }
+          return {
+            entry: saved || fetched,
+            autoAdded: true,
+            sharedPublished: gate.ok,
+            source: fetched.addedSource || 'online'
+          };
         }
         return { entry: null, autoAdded: false };
       } finally {
@@ -942,7 +1207,22 @@
     return p;
   }
 
-  // ---- Repair a Mylist Item whose reading/meaning was missing or broken ----
+  // ---- Method A: Open Google Translate with Student's Native Language Pre-Selected ----
+  function getGoogleTranslateUrl(text, targetLangOverride) {
+    const clean = stripHtmlAndRuby(text || '');
+    const lang = normalizeLangCode(targetLangOverride || getActiveStudentLang());
+    const tl = (SUPPORTED_LANGS[lang] && SUPPORTED_LANGS[lang].gtrans) || 'en';
+    return `https://translate.google.com/?sl=ja&tl=${encodeURIComponent(tl)}&text=${encodeURIComponent(clean)}&op=translate`;
+  }
+
+  function openGoogleTranslate(text, targetLangOverride) {
+    const clean = stripHtmlAndRuby(text || '');
+    if (!clean) return;
+    const url = getGoogleTranslateUrl(clean, targetLangOverride);
+    window.open(url, '_blank', 'noopener,noreferrer');
+  }
+
+  // ---- Repair Mylist Item whose reading/meaning was missing or broken ----
   function repairMylistItem(item) {
     if (!item || !item.word) return item;
     const w = cleanQuery(item.word);
@@ -955,22 +1235,11 @@
     if (!hit) return item;
 
     const repaired = Object.assign({}, item);
-    if (needsReading && hit.r) {
-      repaired.reading = hit.r;
-    } else if (repaired.reading === w && !hasKanji(w)) {
-      repaired.reading = w;
-    }
+    if (needsReading && hit.r) repaired.reading = hit.r;
+    else if (repaired.reading === w && !hasKanji(w)) repaired.reading = w;
+
     if (needsMeaning && Array.isArray(hit.m) && hit.m.length > 0) {
-      const studentLang =
-        (window.AppAuth && window.AppAuth.getCurrentStudent && window.AppAuth.getCurrentStudent()?.lang) || 'en';
-      const enStr = hit.m.slice(0, 3).join(', ');
-      if ((studentLang === 'zh_TW' || studentLang === 'zh_CN' || studentLang === 'zh_HK') && Array.isArray(hit.zh) && hit.zh.length > 0) {
-        repaired.meaning = `${hit.zh.slice(0, 2).join(' / ')} (${enStr})`;
-      } else if (studentLang === 'fr' && Array.isArray(hit.fr) && hit.fr.length > 0) {
-        repaired.meaning = `${hit.fr.slice(0, 2).join(' / ')} (${enStr})`;
-      } else {
-        repaired.meaning = enStr;
-      }
+      repaired.meaning = formatEntryMeaningForStudent(hit);
     }
     if (hit.l && (!repaired.level || repaired.level === 'フラッシュカード' || repaired.level === '辞書検索' || repaired.level === 'マイリスト')) {
       repaired.level = hit.l;
@@ -979,33 +1248,56 @@
     return repaired;
   }
 
-  function formatEntryMeaningForStudent(entry) {
+  function formatEntryMeaningForStudent(entry, langOverride) {
     if (!entry) return '';
-    const studentLang =
-      (window.AppAuth && window.AppAuth.getCurrentStudent && window.AppAuth.getCurrentStudent()?.lang) || 'en';
+    const lang = normalizeLangCode(langOverride || getActiveStudentLang());
     const enStr = Array.isArray(entry.m) ? entry.m.slice(0, 4).join(', ') : String(entry.m || '');
-    if ((studentLang === 'zh_TW' || studentLang === 'zh_CN' || studentLang === 'zh_HK') && Array.isArray(entry.zh) && entry.zh.length > 0) {
-      return `${entry.zh.slice(0, 2).join(' / ')}${enStr ? ` (${enStr})` : ''}`;
+    if (lang === 'en') return enStr;
+    const nativeStr = entry._nativeTrans && entry._nativeLang === lang
+      ? entry._nativeTrans
+      : getTranslationSync(entry.w, entry, lang);
+    if (nativeStr && enStr && nativeStr !== enStr) {
+      return `${nativeStr} (${enStr})`;
     }
-    if (studentLang === 'fr' && Array.isArray(entry.fr) && entry.fr.length > 0) {
-      return `${entry.fr.slice(0, 2).join(' / ')}${enStr ? ` (${enStr})` : ''}`;
-    }
-    return enStr;
+    return nativeStr || enStr;
   }
 
-  // ---- Auto-init on DOM ready & storage/auth updates ----
+  // ---- Official Attribution & CC License Credits Block ----
+  function getCreditsBannerHtml() {
+    return `
+      <div class="smart-dict-credits" style="margin-top:24px; padding:14px 18px; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; font-size:0.74rem; color:#475569; line-height:1.65;">
+        <div style="font-weight:800; color:#1E293B; margin-bottom:4px;">📜 辞書・漢字データ出典 ＆ ライセンス表記 (Data Attribution &amp; Licenses)</div>
+        <div>
+          • <strong>JMdict / KANJIDIC2</strong>: Property of the <a href="https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project" target="_blank" rel="noopener noreferrer" style="color:#0284C7;text-decoration:underline;">Electronic Dictionary Research and Development Group (EDRDG)</a> &amp; Jim Breen, used under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" style="color:#0284C7;text-decoration:underline;">CC BY-SA 4.0</a>.<br>
+          • <strong>KanjiVG</strong> (漢字筆順SVG): Copyright © Ulrich Apel, used under <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer" style="color:#0284C7;text-decoration:underline;">CC BY-SA 3.0</a> (<a href="https://kanjivg.tagaini.net/" target="_blank" rel="noopener noreferrer" style="color:#0284C7;text-decoration:underline;">kanjivg.tagaini.net</a>).<br>
+          • <strong>Wiktionary</strong> (via <a href="https://kaikki.org/" target="_blank" rel="noopener noreferrer" style="color:#0284C7;text-decoration:underline;">Kaikki.org</a>): Multilingual translations used under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" style="color:#0284C7;text-decoration:underline;">CC BY-SA 4.0</a>.<br>
+          • <strong>KRDICT (한국어기초사전)</strong>: National Institute of Korean Language (국립국어원), lexical translations (no examples) used under <a href="https://creativecommons.org/licenses/by-sa/2.0/kr/" target="_blank" rel="noopener noreferrer" style="color:#0284C7;text-decoration:underline;">CC BY-SA 2.0 KR</a>.<br>
+          • <strong>OpenCC</strong> (台灣標準繁體／香港繁體変換): Used under <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer" style="color:#0284C7;text-decoration:underline;">Apache License 2.0</a>.
+        </div>
+      </div>
+    `;
+  }
+
+  // ---- Auto-init ----
   function initAutoDict() {
     injectStoredEntriesIntoDictData();
+    // Preload ONLY the active student's chosen language pack (1 file, cached by browser!)
+    const activeLang = getActiveStudentLang();
+    if (activeLang !== 'en' && !isE2ESandbox()) {
+      setTimeout(() => loadLanguagePack(activeLang), 250);
+    }
     setTimeout(pullAutoDictFromCloud, 800);
     if (window.AppAuth && typeof window.AppAuth.onAuthStateChanged === 'function') {
       window.AppAuth.onAuthStateChanged(function () {
         _cloudLoadedForStudent = null;
+        const nextLang = getActiveStudentLang();
+        if (nextLang !== 'en' && !isE2ESandbox()) loadLanguagePack(nextLang);
         setTimeout(pullAutoDictFromCloud, 400);
       });
     }
     if (typeof window !== 'undefined') {
       window.addEventListener('storage', function (e) {
-        if (e && e.key === STORAGE_KEY) {
+        if (e && (e.key === STORAGE_KEY || e.key === BLOCKLIST_KEY)) {
           injectStoredEntriesIntoDictData();
         }
       });
@@ -1020,16 +1312,28 @@
     }
   }
 
-  // Expose public API
   window.SmartDictionary = {
-    version: '1.0.0',
+    version: '2.0.0',
+    SUPPORTED_LANGS: SUPPORTED_LANGS,
+    SHARD_COUNT: SHARD_COUNT,
+    fnv1aShard: fnv1aShard,
     cleanQuery: cleanQuery,
+    normalizeLangCode: normalizeLangCode,
+    getActiveStudentLang: getActiveStudentLang,
+    setPreferredLang: setPreferredLang,
+    loadLanguagePack: loadLanguagePack,
+    getTranslationSync: getTranslationSync,
+    getTranslationAsync: getTranslationAsync,
     isSafeJapaneseTerm: isSafeJapaneseTerm,
+    checkSafetyForSharedDict: checkSafetyForSharedDict,
+    isBlocklisted: isBlocklisted,
+    getBlocklist: getBlocklist,
     isBrokenMeaning: isBrokenMeaning,
     isBrokenReading: isBrokenReading,
     generateCandidates: generateCandidates,
     ensureIndex: ensureIndex,
     lookupLocal: lookupLocal,
+    lookupInShardsAsync: lookupInShardsAsync,
     findRelatedLocal: findRelatedLocal,
     lookupOrFetchAndAdd: lookupOrFetchAndAdd,
     addEntry: addEntry,
@@ -1040,8 +1344,12 @@
       saveAutoAddedEntries(next);
       return next.length;
     },
+    deleteFromSharedCloudAndBlock: deleteFromSharedCloudAndBlock,
+    openGoogleTranslate: openGoogleTranslate,
+    getGoogleTranslateUrl: getGoogleTranslateUrl,
     repairMylistItem: repairMylistItem,
     formatEntryMeaningForStudent: formatEntryMeaningForStudent,
+    getCreditsBannerHtml: getCreditsBannerHtml,
     pullAutoDictFromCloud: pullAutoDictFromCloud,
     getTotalCount: function () {
       ensureIndex();
