@@ -941,8 +941,13 @@
         }
         if (this.pendingPenContact && (this.activePointerId === null || e.pointerId === this.activePointerId)) {
           if (this.shouldIgnorePointer(e)) return;
+          if (typeof e.buttons === 'number' && (e.buttons & 1) === 0 && (e.buttons & 32) === 0) {
+            finishStroke(e);
+            return;
+          }
           e.preventDefault();
-          const preEvents = (typeof e.getCoalescedEvents === 'function') ? e.getCoalescedEvents() : [e];
+          const _preCe = (typeof e.getCoalescedEvents === 'function') ? e.getCoalescedEvents() : null;
+          const preEvents = (_preCe && _preCe.length) ? _preCe : [e];
           for (const pev of preEvents) {
             const curPt = getPos(pev);
             const moved = this.pendingStartPt ? Math.hypot(curPt.x - this.pendingStartPt.x, curPt.y - this.pendingStartPt.y) : 0;
@@ -956,17 +961,33 @@
         if (!this.isDrawing) return;
         if (this.activePointerId !== null && e.pointerId !== this.activePointerId) return;
         if (this.shouldIgnorePointer(e)) return;
+        // ペン先・消しゴムが離れた瞬間(buttons===0)はpointerup取りこぼし時でも即終了（空中直線ワープ完全防止！）
+        if (typeof e.buttons === 'number' && (e.buttons & 1) === 0 && (e.buttons & 32) === 0) {
+          finishStroke(e);
+          return;
+        }
         if (this.firmContact && e.pointerType === 'pen' && typeof e.pressure === 'number' && e.pressure > 0 && e.pressure !== 0.5 && e.pressure < this.minReleasePressure) {
           finishStroke(e);
           return;
         }
         e.preventDefault();
-        const events = (typeof e.getCoalescedEvents === 'function') ? e.getCoalescedEvents() : [e];
+        const _ce = (typeof e.getCoalescedEvents === 'function') ? e.getCoalescedEvents() : null;
+        const events = (_ce && _ce.length) ? _ce : [e];
         for (const ev of events) {
+          if (typeof ev.buttons === 'number' && (ev.buttons & 1) === 0 && (ev.buttons & 32) === 0) {
+            finishStroke(ev);
+            return;
+          }
           const raw = getPos(ev);
           const dx = raw.x - this.smoothPt.x;
           const dy = raw.y - this.smoothPt.y;
-          if ((dx * dx + dy * dy) < 0.35) continue;
+          const distSq = dx * dx + dy * dy;
+          if (distSq < 0.35) continue;
+          // 1イベントで120px以上ワープした場合はペン離脱・再着地とみなし直線接続を遮断
+          if (distSq > 14400) {
+            finishStroke(ev);
+            return;
+          }
 
           const effTool = this.tempEraser ? 'eraser' : this.tool;
           if (effTool === 'highlighter') {
@@ -1037,6 +1058,12 @@
 
       this.canvas.onpointerup = finishStroke;
       this.canvas.onpointercancel = finishStroke;
+      this.canvas.onlostpointercapture = finishStroke;
+      if (!this._boundWinFinish) {
+        this._boundWinFinish = true;
+        window.addEventListener('pointerup', finishStroke);
+        window.addEventListener('blur', () => finishStroke());
+      }
       this.canvas.onpointerleave = (e) => {
         if (this.hoverRing) this.hoverRing.style.display = 'none';
       };

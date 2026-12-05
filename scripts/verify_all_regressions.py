@@ -1918,6 +1918,44 @@ window.addEventListener('load', function() {
         ok("G27: textbooks.html & Stage 1全6課 スマホ390px・タブレット縦768px/横1024px レスポンシブ保護（全幅1行ヘッダー・860px以下上下分割板書・横はみ出しゼロ） (FIX-043) OK")
 
     # -----------------------------------------------------------------
+    # [G28] 板書＆直接ペン 6層「空中直線ワープ／クモの巣バグ」完全遮断ガード (FIX-044)
+    # -----------------------------------------------------------------
+    g28_issues = []
+    _lh28 = read_text('js/lesson_hub.js')
+    _pub_lh28 = read_text('public/js/lesson_hub.js')
+    for _lbl28, _src28 in (('js/lesson_hub.js', _lh28), ('public/js/lesson_hub.js', _pub_lh28)):
+        for _req28 in (
+            '(e.buttons & 1) === 0 && (e.buttons & 32) === 0',
+            '(ev.buttons & 1) === 0 && (ev.buttons & 32) === 0',
+            'distSq > 14400',
+            'onlostpointercapture = finishStroke',
+            "window.addEventListener('pointerup', finishStroke)",
+            '(_ce && _ce.length) ? _ce : [e]',
+        ):
+            if _req28 not in _src28:
+                g28_issues.append(f"{_lbl28} に空中直線ワープ遮断ガード '{_req28}' が欠落しています")
+    for _sn28 in range(1, 7):
+        _st28 = read_text(f'01_Stage1/Stage1-Lesson{_sn28}.html')
+        for _sreq28 in (
+            '(e.buttons & 1) === 0 && (e.buttons & 32) === 0',
+            '(ev.buttons & 1) === 0 && (ev.buttons & 32) === 0',
+            'activePid',
+            'distSq > 14400',
+            'dx * dx + dy * dy > 14400',
+            "addEventListener('lostpointercapture', endStroke)",
+            "addEventListener('lostpointercapture', endPen)",
+            'sawAnalogPressure',
+            'getCoalescedEvents',
+            '(_ce && _ce.length) ? _ce : [e]',
+        ):
+            if _sreq28 not in _st28:
+                g28_issues.append(f"01_Stage1/Stage1-Lesson{_sn28}.html に6層クモの巣防止ガード '{_sreq28}' が欠落しています")
+    if g28_issues:
+        fail("G28: 板書＆直接ペン 6層「空中直線ワープ／クモの巣バグ」完全遮断ガード (FIX-044)", "; ".join(g28_issues[:5]))
+    else:
+        ok("G28: 板書(js/lesson_hub.js & Stage1全6課)＆直接ペン 6層空中直線ワープ遮断（buttons===0即終了・pointerId固定・lostpointercapture/window pointerup・筆圧離脱・120pxワープ遮断・Coalescedベジェ） (FIX-044) OK")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

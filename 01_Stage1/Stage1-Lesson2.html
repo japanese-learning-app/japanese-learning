@@ -776,7 +776,6 @@
     .vd-two-col, .vd-three-col, .pitfall-card, .drill-grid, .next-actions-grid { grid-template-columns: 1fr; }
     .vd-pos-grid { grid-template-columns: repeat(2, 1fr); }
   }
-
   body.in-iframe header, body.in-iframe .mobile-rec-banner { display: none !important; }
   body.in-iframe .container { margin-top: 14px; }
 
@@ -1573,7 +1572,10 @@ function initWbCanvas() {
   window.addEventListener('resize', resizeWbCanvas);
   const ctx = c.getContext('2d');
   c.addEventListener('contextmenu', e => e.preventDefault());
-  let drawing = false, pendingContact = false, pendingStart = null, lastPt = null, midPt = null;
+  let drawing = false, pendingContact = false, pendingStart = null;
+  let activePid = null, sawAnalogPressure = false;
+  let lastPt = null, smoothPt = null, midPt = null;
+
   const updateHover = (e) => {
     if (!ring) return;
     const r = c.getBoundingClientRect();
@@ -1589,16 +1591,63 @@ function initWbCanvas() {
     // pressure===0や固定0.5環境は絶対にブロックせず、極微弱な空中かすり(0 < p < 0.025)のみ待機
     return (p > 0 && p !== 0.5 && p < 0.025);
   };
+  const endStroke = (e) => {
+    if (e && activePid !== null && e.pointerId !== undefined && e.pointerId !== activePid) return;
+    drawing = false;
+    pendingContact = false;
+    pendingStart = null;
+    activePid = null;
+    sawAnalogPressure = false;
+    lastPt = null; smoothPt = null; midPt = null;
+  };
   const startStroke = (e, x, y) => {
     pendingContact = false; pendingStart = null;
     pushWbSnap();
     drawing = true;
+    activePid = e.pointerId;
+    sawAnalogPressure = (e.pointerType === 'pen' && typeof e.pressure === 'number' && e.pressure > 0.05 && e.pressure !== 0.5);
     try { c.setPointerCapture(e.pointerId); } catch(_) {}
-    lastPt = [x, y]; midPt = [x, y];
+    lastPt = [x, y]; smoothPt = [x, y]; midPt = [x, y];
     if (wbTool === 'pen' && wbCfg.pencil) {
       drawPencilSeg(ctx, x, y, x + 0.5, y + 0.5, wbColor, wbSize);
     }
   };
+  const drawCurveStep = (x, y) => {
+    const dx = x - smoothPt[0], dy = y - smoothPt[1];
+    const distSq = dx * dx + dy * dy;
+    if (distSq < 0.35) return true;
+    // 1フレーム120px超ワープはペン離脱・再着地とみなして空中直線接続を完全遮断！
+    if (distSq > 14400) { endStroke(); return false; }
+    const alpha = wbCfg.smooth ? 0.56 : 1.0;
+    const nextSmooth = [smoothPt[0] + dx * alpha, smoothPt[1] + dy * alpha];
+    const nextMid = [(smoothPt[0] + nextSmooth[0]) * 0.5, (smoothPt[1] + nextSmooth[1]) * 0.5];
+    if (wbTool === 'eraser') {
+      ctx.save(); ctx.globalCompositeOperation = 'destination-out';
+      ctx.lineWidth = wbSize * 6; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(midPt[0], midPt[1]); ctx.quadraticCurveTo(smoothPt[0], smoothPt[1], nextMid[0], nextMid[1]); ctx.stroke();
+      ctx.restore();
+    } else if (wbTool === 'hl') {
+      ctx.save(); ctx.globalAlpha = 0.24; ctx.strokeStyle = wbColor;
+      ctx.lineWidth = wbSize * 5.2; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.beginPath(); ctx.moveTo(midPt[0], midPt[1]); ctx.quadraticCurveTo(smoothPt[0], smoothPt[1], nextMid[0], nextMid[1]); ctx.stroke();
+      ctx.restore();
+    } else if (wbCfg.pencil) {
+      // ベジェ中点分割で滑らかな2B鉛筆描画
+      const qx = 0.25 * midPt[0] + 0.5 * smoothPt[0] + 0.25 * nextMid[0];
+      const qy = 0.25 * midPt[1] + 0.5 * smoothPt[1] + 0.25 * nextMid[1];
+      drawPencilSeg(ctx, midPt[0], midPt[1], qx, qy, wbColor, wbSize);
+      drawPencilSeg(ctx, qx, qy, nextMid[0], nextMid[1], wbColor, wbSize);
+    } else {
+      ctx.save(); ctx.strokeStyle = wbColor; ctx.lineWidth = wbSize; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.beginPath(); ctx.moveTo(midPt[0], midPt[1]);
+      if (wbCfg.smooth) ctx.quadraticCurveTo(smoothPt[0], smoothPt[1], nextMid[0], nextMid[1]);
+      else ctx.lineTo(x, y);
+      ctx.stroke(); ctx.restore();
+    }
+    lastPt = [x, y]; smoothPt = nextSmooth; midPt = nextMid;
+    return true;
+  };
+
   c.addEventListener('pointerleave', () => { if (ring) ring.style.display = 'none'; });
   c.addEventListener('pointerdown', e => {
     if (e.pointerType === 'pen') lastPenTs = Date.now();
@@ -1621,6 +1670,7 @@ function initWbCanvas() {
     }
     if (isLowHoverPen(e)) {
       pendingContact = true;
+      activePid = e.pointerId;
       pendingStart = [x, y];
       try { c.setPointerCapture(e.pointerId); } catch(_) {}
       return;
@@ -1630,40 +1680,39 @@ function initWbCanvas() {
   c.addEventListener('pointermove', e => {
     if (e.pointerType === 'pen') lastPenTs = Date.now();
     updateHover(e);
+    if (activePid !== null && e.pointerId !== activePid) return;
+    // ペン先が離れた瞬間(buttons===0)はpointerup取りこぼしでも即座に描画終了（空中直線ワープ完全遮断！）
+    if ((drawing || pendingContact) && typeof e.buttons === 'number' && (e.buttons & 1) === 0 && (e.buttons & 32) === 0) {
+      endStroke(e);
+      return;
+    }
     const r = c.getBoundingClientRect();
-    const cur = [e.clientX - r.left, e.clientY - r.top];
     if (pendingContact && !drawing) {
-      const moved = pendingStart ? Math.hypot(cur[0] - pendingStart[0], cur[1] - pendingStart[1]) : 0;
+      const x = e.clientX - r.left, y = e.clientY - r.top;
+      const moved = pendingStart ? Math.hypot(x - pendingStart[0], y - pendingStart[1]) : 0;
       if (!isLowHoverPen(e) || ((e.buttons & 1) && moved >= 3)) {
-        startStroke(e, cur[0], cur[1]);
+        startStroke(e, x, y);
       }
       return;
     }
     if (!drawing || !lastPt) return;
-    const nextMid = [(lastPt[0] + cur[0]) / 2, (lastPt[1] + cur[1]) / 2];
-    if (wbTool === 'eraser') {
-      ctx.save(); ctx.globalCompositeOperation = 'destination-out';
-      ctx.lineWidth = wbSize * 6; ctx.lineCap = 'round';
-      ctx.beginPath(); ctx.moveTo(lastPt[0], lastPt[1]); ctx.lineTo(cur[0], cur[1]); ctx.stroke();
-      ctx.restore();
-    } else if (wbTool === 'hl') {
-      ctx.save(); ctx.globalAlpha = 0.24; ctx.strokeStyle = wbColor;
-      ctx.lineWidth = wbSize * 5.2; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-      ctx.beginPath(); ctx.moveTo(lastPt[0], lastPt[1]); ctx.lineTo(cur[0], cur[1]); ctx.stroke();
-      ctx.restore();
-    } else if (wbCfg.pencil) {
-      drawPencilSeg(ctx, lastPt[0], lastPt[1], cur[0], cur[1], wbColor, wbSize);
-    } else {
-      ctx.save(); ctx.strokeStyle = wbColor; ctx.lineWidth = wbSize; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-      ctx.beginPath(); ctx.moveTo(midPt[0], midPt[1]);
-      if (wbCfg.smooth) ctx.quadraticCurveTo(lastPt[0], lastPt[1], nextMid[0], nextMid[1]);
-      else ctx.lineTo(cur[0], cur[1]);
-      ctx.stroke(); ctx.restore();
+    if (e.pointerType === 'pen' && typeof e.pressure === 'number') {
+      if (e.pressure > 0.05 && e.pressure !== 0.5) sawAnalogPressure = true;
+      if (sawAnalogPressure && e.pressure < 0.008) { endStroke(e); return; }
     }
-    lastPt = cur; midPt = nextMid;
+    const _ce = (typeof e.getCoalescedEvents === 'function') ? e.getCoalescedEvents() : null;
+    const evs = (_ce && _ce.length) ? _ce : [e];
+    for (const ev of evs) {
+      if (typeof ev.buttons === 'number' && (ev.buttons & 1) === 0 && (ev.buttons & 32) === 0) { endStroke(ev); return; }
+      const x = ev.clientX - r.left, y = ev.clientY - r.top;
+      if (!drawCurveStep(x, y)) return;
+    }
   });
-  c.addEventListener('pointerup', () => { drawing = false; pendingContact = false; pendingStart = null; lastPt = null; });
-  c.addEventListener('pointercancel', () => { drawing = false; pendingContact = false; pendingStart = null; lastPt = null; });
+  c.addEventListener('pointerup', endStroke);
+  c.addEventListener('pointercancel', endStroke);
+  c.addEventListener('lostpointercapture', endStroke);
+  window.addEventListener('pointerup', endStroke);
+  window.addEventListener('blur', () => endStroke());
 }
 
 /* ===== テキスト直接書き込みペン（確定：パレット1の4色［黄・黒なし］＋Undo/Redo・太さ切替） ===== */
@@ -1714,26 +1763,46 @@ function initPagePenCanvas() {
   const resize = () => { const r = c.getBoundingClientRect(); if (r.width && r.height) { c.width = r.width; c.height = r.height; } };
   resize(); window.addEventListener('resize', resize);
   const ctx = c.getContext('2d');
-  let down = false, prev = null;
+  c.addEventListener('contextmenu', e => e.preventDefault());
+  let down = false, prev = null, activePid = null;
+  const endPen = (e) => {
+    if (e && activePid !== null && e.pointerId !== undefined && e.pointerId !== activePid) return;
+    down = false; prev = null; activePid = null;
+  };
   c.addEventListener('pointerdown', e => {
+    if (e.button !== 0 && e.button !== 5) return;
     pushPenSnap();
-    down = true; c.setPointerCapture(e.pointerId);
+    down = true; activePid = e.pointerId;
+    try { c.setPointerCapture(e.pointerId); } catch(_) {}
     const r = c.getBoundingClientRect();
     prev = [e.clientX - r.left, e.clientY - r.top];
   });
   c.addEventListener('pointermove', e => {
     if (!down || !prev) return;
+    if (activePid !== null && e.pointerId !== activePid) return;
+    if (typeof e.buttons === 'number' && (e.buttons & 1) === 0 && (e.buttons & 32) === 0) { endPen(e); return; }
     const r = c.getBoundingClientRect();
-    const cur = [e.clientX - r.left, e.clientY - r.top];
-    ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    if (penTool === 'eraser') { ctx.globalCompositeOperation = 'destination-out'; ctx.lineWidth = penSize * 6; }
-    else if (penTool === 'hl') { ctx.globalAlpha = 0.28; ctx.strokeStyle = penColor; ctx.lineWidth = penSize * 5; }
-    else { ctx.strokeStyle = penColor; ctx.lineWidth = penSize; }
-    ctx.beginPath(); ctx.moveTo(prev[0], prev[1]); ctx.lineTo(cur[0], cur[1]); ctx.stroke();
-    ctx.restore();
-    prev = cur;
+    const _ce = (typeof e.getCoalescedEvents === 'function') ? e.getCoalescedEvents() : null;
+    const evs = (_ce && _ce.length) ? _ce : [e];
+    for (const ev of evs) {
+      if (typeof ev.buttons === 'number' && (ev.buttons & 1) === 0 && (ev.buttons & 32) === 0) { endPen(ev); return; }
+      const cur = [ev.clientX - r.left, ev.clientY - r.top];
+      const dx = cur[0] - prev[0], dy = cur[1] - prev[1];
+      if (dx * dx + dy * dy > 14400) { endPen(ev); return; }
+      ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      if (penTool === 'eraser') { ctx.globalCompositeOperation = 'destination-out'; ctx.lineWidth = penSize * 6; }
+      else if (penTool === 'hl') { ctx.globalAlpha = 0.28; ctx.strokeStyle = penColor; ctx.lineWidth = penSize * 5; }
+      else { ctx.strokeStyle = penColor; ctx.lineWidth = penSize; }
+      ctx.beginPath(); ctx.moveTo(prev[0], prev[1]); ctx.lineTo(cur[0], cur[1]); ctx.stroke();
+      ctx.restore();
+      prev = cur;
+    }
   });
-  c.addEventListener('pointerup', () => { down = false; prev = null; });
+  c.addEventListener('pointerup', endPen);
+  c.addEventListener('pointercancel', endPen);
+  c.addEventListener('lostpointercapture', endPen);
+  window.addEventListener('pointerup', endPen);
+  window.addEventListener('blur', () => endPen());
 }
 function toggleWhiteboard() {
   const open = document.body.classList.toggle('wb-open');
@@ -1852,7 +1921,6 @@ initUI();
 window.downloadA4LandscapePDF = function() { window.print(); };
 window.applyLanguage = function() {};
 if (window.self !== window.top) { document.body.classList.add('in-iframe'); }
-
 if (urlParams.get('wb') === '1') {
   window.addEventListener('load', () => setTimeout(() => toggleWhiteboard(), 120));
 }

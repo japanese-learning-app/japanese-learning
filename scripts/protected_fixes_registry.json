@@ -1,7 +1,7 @@
 {
   "version": "2026-12-06",
-  "min_protected_fixes": 43,
-  "min_regression_checks": 56,
+  "min_protected_fixes": 44,
+  "min_regression_checks": 57,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -262,6 +262,12 @@
       "category": "textbooks.html & Stage 1 全6課 スマホ(390px)・タブレット縦(768px)・横(1024px) レスポンシブ最適化（1行ヘッダー・860px以下上下分割板書・横はみ出し0px）",
       "requirement": "①textbooks.htmlおよびStage 1全6課のヘッダーを390px〜1440pxの全画面幅で折り返しのない1行(48〜56px)に保ち、NEXT LESSONバッジやStageバナーの折り返し崩れ・横はみ出しを0pxにすること。②860px以下(スマホ390px＆タブレット縦768px)で板書を開いた際は左右2分割ではなく上テキスト48%×下板書52%の上下分割へ自動切替し、スマホ板書展開時は上部バナーを一時非表示にして下部保存バーまで画面内に完全収容すること。③タブレット横(1024px)以上では左右50%分割＋横スクロール対応5ステップバーを維持すること",
       "automated_check": "verify_all_regressions.py:G27"
+    },
+    {
+      "id": "FIX-044",
+      "category": "板書(js/lesson_hub.js & Stage 1全6課)＆直接ペン 6層「空中直線ワープ／クモの巣バグ」完全遮断ガード",
+      "requirement": "ペンタブでペン先を浮かせた際のpointerup取りこぼしやトラックパッド・別ポインタ混線による空中直線接続（クモの巣・画面端への急ワープ）をゼロにするため、js/lesson_hub.js（およびpublic同期）と01_Stage1/Stage1-Lesson1〜6.htmlの板書・直接ペンの両方に①毎move/Coalescedイベントでの(buttons&1)===0&&(buttons&32)===0即終了、②activePointerId/activePid固定、③lostpointercapture・window pointerup・window blurでの強制終了、④アナログ筆圧離脱(<0.008)検知、⑤1フレーム120px超(distSq>14400)ワープ遮断、⑥getCoalescedEvents()+ベジェ補間を常時有効化すること",
+      "automated_check": "verify_all_regressions.py:G28"
     }
   ]
 }
