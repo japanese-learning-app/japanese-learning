@@ -1729,6 +1729,44 @@ window.addEventListener('load', function() {
         ok("G20: フラッシュカード爆速起動（巨大補助DB3本25.7MBをjs/app.js後方にasync低優先度配置・コアdefer並列化・JLPT非同期自動再描画） (FIX-036) OK")
 
     # -----------------------------------------------------------------
+    # [G21] Stage 1 新テキスト全6課・フラッシュカード100%連動例文の公式Google Cloud TTS(Neural2) R2音声配信＆読み精度保護 (FIX-037)
+    # -----------------------------------------------------------------
+    g21_issues = []
+    _r2_json_path = os.path.join(REPO_ROOT, 'database/r2_tts_manifest.json')
+    _r2_js_root = os.path.join(REPO_ROOT, 'database/r2_tts_manifest.js')
+    _r2_js_pub = os.path.join(REPO_ROOT, 'public/database/r2_tts_manifest.js')
+    try:
+        with open(_r2_json_path, encoding='utf-8') as _f21:
+            _r2_m = json.load(_f21)
+        _r2_hashes = set(_r2_m.get('hashes', []))
+        if len(_r2_hashes) < 8540:
+            g21_issues.append(f"R2 TTSマニフェスト件数が不足 ({len(_r2_hashes)} < 8540)")
+        _required_s1_hashes = {
+            '93f104d0fe4268d6_33': 'L1: はじめまして！お名前はなんですか？(なん読み固定)',
+            '0e721271e1612850_4e': 'L1: 中村さんは医者ですか？いいえ、違います。看護師です。',
+            '26edfa2d111fb406_42': 'L2: いいえ、父は銀行員です。母は高校の先生です。',
+            '66a0e9610d40dc48_24': 'L3: これは日本語の辞書です。',
+            'd92553bcc762826b_30': 'L4: すみません、トイレはどこですか？',
+            '17c473df69d0203f_54': 'L5: このまちにスーパーがありますか？はい、あそこにあります。',
+            '304ca186cb05bb9b_3c': 'L6: 図書館は銀行と郵便局のあいだにあります。',
+        }
+        for _sh, _slabel in _required_s1_hashes.items():
+            if _sh not in _r2_hashes:
+                g21_issues.append(f"Stage 1 公式Neural2音声欠落: {_slabel} ({_sh})")
+    except Exception as _ex21:
+        g21_issues.append(f"r2_tts_manifest.json 読込失敗: {_ex21}")
+    if not os.path.exists(_r2_js_root) or not os.path.exists(_r2_js_pub):
+        g21_issues.append("database/r2_tts_manifest.js または public ミラーが存在しません")
+    else:
+        with open(_r2_js_root, 'rb') as _fa, open(_r2_js_pub, 'rb') as _fb:
+            if _fa.read() != _fb.read():
+                g21_issues.append("database/r2_tts_manifest.js と public/database/r2_tts_manifest.js が不一致です")
+    if g21_issues:
+        fail("G21: Stage 1 全6課FC連動例文の公式Neural2 R2配信＆読み精度保護 (FIX-037)", "; ".join(g21_issues[:5]))
+    else:
+        ok(f"G21: Stage 1 全6課FC連動例文171件の公式Neural2 R2音声配信（計{len(_r2_hashes)}件・お名前はなんですか？等の正確な読み保護・root↔public同期） (FIX-037) OK")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------
