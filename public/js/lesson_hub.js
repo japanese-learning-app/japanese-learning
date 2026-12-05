@@ -776,8 +776,8 @@
       this.palmGuard = localStorage.getItem('haku_wb_palm_guard') !== 'false'; // default ON
       this.firmContact = localStorage.getItem('haku_wb_firm_contact') !== 'false'; // default ON (空中・かすり微弱筆圧カット)
       this.pencilMode = localStorage.getItem('haku_wb_pencil_mode') !== 'false'; // default ON (鉛筆A: 2B紙目グレイン質感)
-      this.minStartPressure = 0.10;
-      this.minReleasePressure = 0.03;
+      this.minStartPressure = 0.025;
+      this.minReleasePressure = 0.008;
       this.bgStyle = 'lined'; // 'plain' | 'lined' | 'grid' | 'kanji'
       this.isDrawing = false;
       this.pendingPenContact = false;
@@ -846,8 +846,8 @@
       if (!this.palmGuard) return false;
       // タッチ（指・手のひら）による誤反応をブロック
       if (e.pointerType === 'touch') return true;
-      // ペンタブ(pen)使用中〜直後4秒間は、手首がMacBookのトラックパッドに触れて出るmouse割り込みをブロック
-      if (e.pointerType === 'mouse' && (Date.now() - this.lastPenActiveAt < 4000)) {
+      // ペンタブ(pen)使用中〜直後0.7秒間は、手首がMacBookのトラックパッドに触れて出るmouse割り込みをブロック（切替やマウスモードを邪魔しない短時間）
+      if (e.pointerType === 'mouse' && (Date.now() - this.lastPenActiveAt < 700)) {
         return true;
       }
       return false;
@@ -880,8 +880,8 @@
       const isLowHoverPen = (ev) => {
         if (!this.firmContact || ev.pointerType !== 'pen') return false;
         const p = typeof ev.pressure === 'number' ? ev.pressure : 0;
-        // マウス互換や固定0.5の環境は除外し、アナログ微弱筆圧(0 < p < 0.10)の空中かすり反応のみ待機させる
-        return (p === 0 || (p > 0 && p !== 0.5 && p < this.minStartPressure));
+        // pressure===0 や固定0.5の環境（マウスモード等）は絶対にブロックしない！極微弱な空中かすり(0 < p < 0.025)のみ待機
+        return (p > 0 && p !== 0.5 && p < this.minStartPressure);
       };
 
       const beginStrokeAt = (ev) => {
@@ -921,8 +921,9 @@
         this.tempEraser = (e.button === 5 || (e.buttons & 32) === 32);
         this.updateHoverRing(e);
         if (isLowHoverPen(e)) {
-          // まだペン先が浮いている・かすっている微弱反応の間は線を出さず、しっかり接地した瞬間に書き始める
+          // まだペン先が浮いている・かすっている極微弱反応の間だけ待機し、筆圧上昇または3px移動で即描画開始
           this.pendingPenContact = true;
+          this.pendingStartPt = getPos(e);
           this.isDrawing = false;
           this.updatePointerStatus({ pointerType: 'pen', pressure: e.pressure || 0 }, false);
           return;
@@ -943,7 +944,9 @@
           e.preventDefault();
           const preEvents = (typeof e.getCoalescedEvents === 'function') ? e.getCoalescedEvents() : [e];
           for (const pev of preEvents) {
-            if (!isLowHoverPen(pev)) {
+            const curPt = getPos(pev);
+            const moved = this.pendingStartPt ? Math.hypot(curPt.x - this.pendingStartPt.x, curPt.y - this.pendingStartPt.y) : 0;
+            if (!isLowHoverPen(pev) || ((pev.buttons & 1) && moved >= 3)) {
               beginStrokeAt(pev);
               break;
             }

@@ -1878,6 +1878,28 @@ window.addEventListener('load', function() {
         ok("G25: textbooks.html ヘッダー極限シンプル化（右上は歯車アイコンのみ・Flashcards/Teacher View削除）＆設定モーダルからStudy Pace撤去 (FIX-041) OK")
 
     # -----------------------------------------------------------------
+    # [G26] ペンタブ反応抜けバグ完全修正（pressure=0非ブロック・0.025極小しきい値・3px自動描画開始・0.7秒ガード短縮）＆右50%きっちり固定＋ホバー位置リング (FIX-042)
+    # -----------------------------------------------------------------
+    g26_issues = []
+    if 'this.minStartPressure = 0.025' not in lh_js:
+        g26_issues.append("js/lesson_hub.js の minStartPressure が 0.025 になっていません")
+    if 'p === 0 || (p > 0' in lh_js:
+        g26_issues.append("js/lesson_hub.js の isLowHoverPen に pressure===0 ブロックバグが残存しています")
+    if 'moved >= 3' not in lh_js or 'lastPenActiveAt < 700' not in lh_js:
+        g26_issues.append("js/lesson_hub.js に 3px自動描画復帰または 700ms短縮ガードが欠落しています")
+    if 'width: 50%;' not in _app_txt:
+        g26_issues.append("app.html の横並び板書幅が右50%固定(width: 50%)になっていません")
+    for _sn26 in range(1, 7):
+        _st26 = read_text(f'01_Stage1/Stage1-Lesson{_sn26}.html')
+        for _req26 in ('flex: 0 0 50%', 'wb-pen-hover-ring', 'pendingContact', 'p < 0.025', 'moved >= 3', 'lastPenTs < 700'):
+            if _req26 not in _st26:
+                g26_issues.append(f"01_Stage1/Stage1-Lesson{_sn26}.html に '{_req26}' が欠落しています")
+    if g26_issues:
+        fail("G26: ペンタブ反応抜けバグ完全修正＆右50%固定＋ホバー位置リング (FIX-042)", "; ".join(g26_issues[:5]))
+    else:
+        ok("G26: ペンタブ反応抜け完全修正(pressure=0非ブロック/0.025しきい値/3px自動復帰/700msガード)＆板書右50%きっちり固定＋ホバー位置リング (FIX-042) OK")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

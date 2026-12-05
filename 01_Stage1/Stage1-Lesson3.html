@@ -419,7 +419,7 @@
     overflow: hidden;
   }
   body.wb-open .lesson-pane {
-    flex: 1 1 54%;
+    flex: 0 0 50%;
     min-width: 0;
     height: 100%;
     overflow-y: auto;
@@ -444,9 +444,9 @@
 
   body.wb-open .wb-split-pane {
     display: flex;
-    flex: 0 0 46%;
-    min-width: 390px;
-    max-width: 680px;
+    flex: 0 0 50%;
+    min-width: 380px;
+    max-width: none;
     height: 100%;
     flex-direction: column;
     background: #FFFFFF;
@@ -604,6 +604,16 @@
     background-size: 72px 72px;
   }
   #wb-canvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+  .wb-pen-hover-ring {
+    position: absolute;
+    pointer-events: none;
+    border-radius: 50%;
+    border: 1.5px solid #008698;
+    background: rgba(0, 134, 152, 0.14);
+    transform: translate(-50%, -50%);
+    display: none;
+    z-index: 12;
+  }
 
   .wb-footer {
     padding: 8px 12px;
@@ -1208,6 +1218,7 @@
 
   <div class="wb-canvas-wrap" id="wb-canvas-wrap" data-bg="lined">
     <canvas id="wb-canvas"></canvas>
+    <div id="wb-pen-hover-ring" class="wb-pen-hover-ring"></div>
   </div>
 
   <!-- 下部：生徒別保存バー -->
@@ -1292,10 +1303,11 @@
       <input type="checkbox" id="opt-pencil" checked onchange="wbCfg.pencil=this.checked; syncBrushBadge();">
     </label>
     <div class="wb-faq-list">
-      <strong>ペンタブ快適設定ガイド（XPPen Deco 640 等）</strong>
+      <strong>ペンタブを「右半分の板書だけ」に反応させる設定（XPPen 等）</strong>
       <ul>
-        <li>ドライバ設定は<strong>「マウスモード」</strong>または<strong>「画面枠固定」</strong>にすると狙った位置にズレなく書けます。</li>
-        <li>板書を広く使いたい時は右上の<strong>最大化アイコン</strong>で全画面表示にできます。</li>
+        <li><strong>方法A（一番おすすめ・板書専用化）：</strong>XPPenドライバ ➔ <code>作業エリア</code> ➔ <code>画面</code> ➔ <strong>「カスタム」</strong>で画面の<strong>右半分（50%〜100%）</strong>だけを囲んで保存！本アプリの板書は右50%きっちり固定なので、板タブ全体が板書ボードだけに1:1でピタッと対応します。</li>
+        <li><strong>方法B（画面全体もペンで操作したい時）：</strong>ドライバのペン設定で<strong>「マウスモード」</strong>をONにすると、板タブの左上を触っても画面左上に飛びません。</li>
+        <li><strong>強く押しても反応しにくい時：</strong>ドライバの「筆圧設定」を<strong>デフォルト（リセット）</strong>へ戻してください（本アプリ側の筆圧判定も極小しきい値0.025＆自動復帰対応済みです）。</li>
       </ul>
     </div>
     <button class="cta-btn" style="width:100%; margin-top:14px;" onclick="closeModals()">Close</button>
@@ -1522,16 +1534,43 @@ function resizeWbCanvas() {
 function initWbCanvas() {
   const c = document.getElementById('wb-canvas');
   if (!c) return;
+  const ring = document.getElementById('wb-pen-hover-ring');
   resizeWbCanvas();
   window.addEventListener('resize', resizeWbCanvas);
   const ctx = c.getContext('2d');
   c.addEventListener('contextmenu', e => e.preventDefault());
-  let drawing = false, lastPt = null, midPt = null;
+  let drawing = false, pendingContact = false, pendingStart = null, lastPt = null, midPt = null;
+  const updateHover = (e) => {
+    if (!ring) return;
+    const r = c.getBoundingClientRect();
+    const x = e.clientX - r.left, y = e.clientY - r.top;
+    const sz = wbTool === 'eraser' ? Math.max(18, wbSize * 6) : wbTool === 'hl' ? Math.max(16, wbSize * 4.5) : Math.max(10, wbSize * 3.2);
+    ring.style.display = 'block';
+    ring.style.left = x + 'px'; ring.style.top = y + 'px';
+    ring.style.width = sz + 'px'; ring.style.height = sz + 'px';
+  };
+  const isLowHoverPen = (e) => {
+    if (!wbCfg.firm || e.pointerType !== 'pen') return false;
+    const p = typeof e.pressure === 'number' ? e.pressure : 0;
+    // pressure===0や固定0.5環境は絶対にブロックせず、極微弱な空中かすり(0 < p < 0.025)のみ待機
+    return (p > 0 && p !== 0.5 && p < 0.025);
+  };
+  const startStroke = (e, x, y) => {
+    pendingContact = false; pendingStart = null;
+    pushWbSnap();
+    drawing = true;
+    try { c.setPointerCapture(e.pointerId); } catch(_) {}
+    lastPt = [x, y]; midPt = [x, y];
+    if (wbTool === 'pen' && wbCfg.pencil) {
+      drawPencilSeg(ctx, x, y, x + 0.5, y + 0.5, wbColor, wbSize);
+    }
+  };
+  c.addEventListener('pointerleave', () => { if (ring) ring.style.display = 'none'; });
   c.addEventListener('pointerdown', e => {
     if (e.pointerType === 'pen') lastPenTs = Date.now();
-    if (wbCfg.palm && (e.pointerType === 'touch' || (e.pointerType === 'mouse' && Date.now() - lastPenTs < 4000))) return;
+    if (wbCfg.palm && (e.pointerType === 'touch' || (e.pointerType === 'mouse' && Date.now() - lastPenTs < 700))) return;
     if (e.button !== 0 && e.button !== 5) return;
-    if (wbCfg.firm && e.pointerType === 'pen' && e.pressure > 0 && e.pressure < 0.08) return;
+    updateHover(e);
     const r = c.getBoundingClientRect();
     const x = e.clientX - r.left, y = e.clientY - r.top;
     if (wbTool === 'text') {
@@ -1546,14 +1585,27 @@ function initWbCanvas() {
       }
       return;
     }
-    pushWbSnap();
-    drawing = true; c.setPointerCapture(e.pointerId);
-    lastPt = [x, y]; midPt = [x, y];
+    if (isLowHoverPen(e)) {
+      pendingContact = true;
+      pendingStart = [x, y];
+      try { c.setPointerCapture(e.pointerId); } catch(_) {}
+      return;
+    }
+    startStroke(e, x, y);
   });
   c.addEventListener('pointermove', e => {
-    if (!drawing || !lastPt) return;
+    if (e.pointerType === 'pen') lastPenTs = Date.now();
+    updateHover(e);
     const r = c.getBoundingClientRect();
     const cur = [e.clientX - r.left, e.clientY - r.top];
+    if (pendingContact && !drawing) {
+      const moved = pendingStart ? Math.hypot(cur[0] - pendingStart[0], cur[1] - pendingStart[1]) : 0;
+      if (!isLowHoverPen(e) || ((e.buttons & 1) && moved >= 3)) {
+        startStroke(e, cur[0], cur[1]);
+      }
+      return;
+    }
+    if (!drawing || !lastPt) return;
     const nextMid = [(lastPt[0] + cur[0]) / 2, (lastPt[1] + cur[1]) / 2];
     if (wbTool === 'eraser') {
       ctx.save(); ctx.globalCompositeOperation = 'destination-out';
@@ -1576,7 +1628,8 @@ function initWbCanvas() {
     }
     lastPt = cur; midPt = nextMid;
   });
-  c.addEventListener('pointerup', () => { drawing = false; lastPt = null; });
+  c.addEventListener('pointerup', () => { drawing = false; pendingContact = false; pendingStart = null; lastPt = null; });
+  c.addEventListener('pointercancel', () => { drawing = false; pendingContact = false; pendingStart = null; lastPt = null; });
 }
 
 /* ===== テキスト直接書き込みペン（確定：パレット1の4色［黄・黒なし］＋Undo/Redo・太さ切替） ===== */
