@@ -1,4 +1,4 @@
-// JLPT N4 Complete Vocabulary Flashcard Dataset (668 Words)
+// JLPT N4 Complete Vocabulary Flashcard Dataset (844 Words)
 window.JLPT_N4_VOCAB_CATEGORIES = [
   {
     "id": 1,
@@ -6,7 +6,7 @@ window.JLPT_N4_VOCAB_CATEGORIES = [
     "short": "名詞",
     "group": "初級語彙マスター",
     "color": "blue",
-    "count": 378
+    "count": 436
   },
   {
     "id": 2,
@@ -14,7 +14,7 @@ window.JLPT_N4_VOCAB_CATEGORIES = [
     "short": "動詞",
     "group": "初級語彙マスター",
     "color": "emerald",
-    "count": 177
+    "count": 218
   },
   {
     "id": 3,
@@ -22,7 +22,7 @@ window.JLPT_N4_VOCAB_CATEGORIES = [
     "short": "形容詞",
     "group": "初級語彙マスター",
     "color": "amber",
-    "count": 33
+    "count": 59
   },
   {
     "id": 4,
@@ -30,7 +30,7 @@ window.JLPT_N4_VOCAB_CATEGORIES = [
     "short": "副詞・連語",
     "group": "初級語彙マスター",
     "color": "purple",
-    "count": 31
+    "count": 58
   },
   {
     "id": 5,
@@ -38,7 +38,7 @@ window.JLPT_N4_VOCAB_CATEGORIES = [
     "short": "カタカナ",
     "group": "初級語彙マスター",
     "color": "rose",
-    "count": 49
+    "count": 73
   }
 ];
 
@@ -46,22 +46,6 @@ window.JLPT_N4_VOCAB_DATA = [
   {
     "id": "n4_v_0001_1",
     "num": 1,
-    "cat_id": 1,
-    "cat_name": "名詞 [N4基本]",
-    "cat_short": "名詞",
-    "cat_group": "初級語彙マスター",
-    "color": "blue",
-    "page": 1,
-    "word": "あ",
-    "reading": "あ",
-    "ruby": "あ",
-    "meaning": "Ah",
-    "ex_ja": "あ、<ruby>机<rt>つくえ</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>に<ruby>大切<rt>たいせつ</rt></ruby>な<ruby>手帳<rt>てちょう</rt></ruby>を<ruby>忘<rt>わす</rt></ruby>れてしまいました。",
-    "ex_en": "Oh, I left my important notebook on the desk."
-  },
-  {
-    "id": "n4_v_0002_1",
-    "num": 2,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -76,8 +60,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I also want to become a kind teacher like that in the future."
   },
   {
-    "id": "n4_v_0003_1",
-    "num": 3,
+    "id": "n4_v_0002_1",
+    "num": 2,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -92,8 +76,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "There is a small flower shop between the bank and the post office."
   },
   {
-    "id": "n4_v_0004_1",
-    "num": 4,
+    "id": "n4_v_0003_1",
+    "num": 3,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -108,24 +92,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "A healthy and cute baby was born to my older sister."
   },
   {
-    "id": "n4_v_0005_1",
-    "num": 5,
-    "cat_id": 1,
-    "cat_name": "名詞 [N4基本]",
-    "cat_short": "名詞",
-    "cat_group": "初級語彙マスター",
-    "color": "blue",
-    "page": 1,
-    "word": "赤ん坊",
-    "reading": "あかんぼう",
-    "ruby": "<ruby>赤<rt>あか</rt></ruby>ん<ruby>坊<rt>ぼう</rt></ruby>",
-    "meaning": "baby",
-    "ex_ja": "<ruby>隣<rt>となり</rt></ruby>の<ruby>部屋<rt>へや</rt></ruby>で、<ruby>赤<rt>あか</rt></ruby>ん<ruby>坊<rt>ぼう</rt></ruby>が<ruby>気持<rt>きも</rt></ruby>ちよさそうに<ruby>寝<rt>ね</rt></ruby>ています。",
-    "ex_en": "In the next room, the baby is sleeping comfortably."
-  },
-  {
-    "id": "n4_v_0006_1",
-    "num": 6,
+    "id": "n4_v_0004_1",
+    "num": 4,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -140,24 +108,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "The soup my mother made has a gentle flavor and I love it."
   },
   {
-    "id": "n4_v_0007_1",
-    "num": 7,
-    "cat_id": 1,
-    "cat_name": "名詞 [N4基本]",
-    "cat_short": "名詞",
-    "cat_group": "初級語彙マスター",
-    "color": "blue",
-    "page": 1,
-    "word": "明日",
-    "reading": "あす",
-    "ruby": "<ruby>明日<rt>あす</rt></ruby>",
-    "meaning": "tomorrow (polite/formal reading あす)",
-    "ex_ja": "<ruby>明日<rt>あす</rt></ruby>の<ruby>午前<rt>ごぜん</rt></ruby><ruby>十時<rt>じゅうじ</rt></ruby>に、<ruby>駅<rt>えき</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>でお<ruby>待<rt>ま</rt></ruby>ちしています。",
-    "ex_en": "I will be waiting for you in front of the station at ten o'clock tomorrow morning."
-  },
-  {
-    "id": "n4_v_0008_1",
-    "num": 8,
+    "id": "n4_v_0005_1",
+    "num": 5,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -172,8 +124,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "On Sunday, I will invite my friends and go to the beach to play."
   },
   {
-    "id": "n4_v_0009_1",
-    "num": 9,
+    "id": "n4_v_0006_1",
+    "num": 6,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -188,8 +140,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I was truly relieved to be able to pass the exam safely."
   },
   {
-    "id": "n4_v_0010_1",
-    "num": 10,
+    "id": "n4_v_0007_1",
+    "num": 7,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -204,8 +156,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Cars do not pass on this road, so children can walk safely too."
   },
   {
-    "id": "n4_v_0011_1",
-    "num": 11,
+    "id": "n4_v_0008_1",
+    "num": 8,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -220,8 +172,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I showed my friend who came to Japan around the famous places in Kyoto."
   },
   {
-    "id": "n4_v_0012_1",
-    "num": 12,
+    "id": "n4_v_0009_1",
+    "num": 9,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -236,8 +188,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Children aged ten and under can enter this art museum for free."
   },
   {
-    "id": "n4_v_0013_1",
-    "num": 13,
+    "id": "n4_v_0010_1",
+    "num": 10,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -252,8 +204,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Except for Sunday mornings, I am always at home."
   },
   {
-    "id": "n4_v_0014_1",
-    "num": 14,
+    "id": "n4_v_0011_1",
+    "num": 11,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -268,24 +220,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "My older brother earnestly studies medical science every day at the university medical school."
   },
   {
-    "id": "n4_v_0015_1",
-    "num": 15,
-    "cat_id": 1,
-    "cat_name": "名詞 [N4基本]",
-    "cat_short": "名詞",
-    "cat_group": "初級語彙マスター",
-    "color": "blue",
-    "page": 1,
-    "word": "いくらても",
-    "reading": "いくらても",
-    "ruby": "いくらても",
-    "meaning": "however much one may ~",
-    "ex_ja": "このお<ruby>菓子<rt>かし</rt></ruby>はおいしくて、いくら<ruby>食<rt>た</rt></ruby>べても<ruby>飽<rt>あ</rt></ruby>きません。",
-    "ex_en": "These sweets are so delicious that no matter how much I eat, I never get tired of them."
-  },
-  {
-    "id": "n4_v_0016_1",
-    "num": 16,
+    "id": "n4_v_0012_1",
+    "num": 12,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -300,8 +236,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "At the meeting, all participants clearly stated their own opinions."
   },
   {
-    "id": "n4_v_0017_1",
-    "num": 17,
+    "id": "n4_v_0013_1",
+    "num": 13,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -316,8 +252,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I walked along the riverbank and picked up many pretty round stones."
   },
   {
-    "id": "n4_v_0018_1",
-    "num": 18,
+    "id": "n4_v_0014_1",
+    "num": 14,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -332,24 +268,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "It takes more than ten minutes on foot from the station, so let's take a bus."
   },
   {
-    "id": "n4_v_0019_1",
-    "num": 19,
-    "cat_id": 1,
-    "cat_name": "名詞 [N4基本]",
-    "cat_short": "名詞",
-    "cat_group": "初級語彙マスター",
-    "color": "blue",
-    "page": 1,
-    "word": "急ぐ",
-    "reading": "いそぐ",
-    "ruby": "<ruby>急<rt>いそ</rt></ruby>ぐ",
-    "meaning": "to hurry",
-    "ex_ja": "<ruby>電車<rt>でんしゃ</rt></ruby>の<ruby>時間<rt>じかん</rt></ruby>が<ruby>近<rt>ちか</rt></ruby>いので、<ruby>少<rt>すこ</rt></ruby>し<ruby>急<rt>いそ</rt></ruby>ぐ<ruby>必要<rt>ひつよう</rt></ruby>があります。",
-    "ex_en": "Since the train time is approaching, we need to hurry a little."
-  },
-  {
-    "id": "n4_v_0020_1",
-    "num": 20,
+    "id": "n4_v_0015_1",
+    "num": 15,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -364,8 +284,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "During winter vacation, I went skiing in Hokkaido just once."
   },
   {
-    "id": "n4_v_0021_1",
-    "num": 21,
+    "id": "n4_v_0016_1",
+    "num": 16,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -380,8 +300,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I am practicing with utmost effort for next month's piano recital."
   },
   {
-    "id": "n4_v_0022_1",
-    "num": 22,
+    "id": "n4_v_0017_1",
+    "num": 17,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -396,8 +316,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Please return books borrowed from the library within two weeks."
   },
   {
-    "id": "n4_v_0023_1",
-    "num": 23,
+    "id": "n4_v_0018_1",
+    "num": 18,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -412,8 +332,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "During summer vacation, I go to visit the countryside where my grandparents live."
   },
   {
-    "id": "n4_v_0024_1",
-    "num": 24,
+    "id": "n4_v_0019_1",
+    "num": 19,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -428,8 +348,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "When you arrive at the hospital, please write your name at the first-floor reception desk first."
   },
   {
-    "id": "n4_v_0025_1",
-    "num": 25,
+    "id": "n4_v_0020_1",
+    "num": 20,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -444,8 +364,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Because he is an honest person, he never tells a lie."
   },
   {
-    "id": "n4_v_0026_1",
-    "num": 26,
+    "id": "n4_v_0021_1",
+    "num": 21,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -460,8 +380,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Let's finish our shopping quickly before it starts raining."
   },
   {
-    "id": "n4_v_0027_1",
-    "num": 27,
+    "id": "n4_v_0022_1",
+    "num": 22,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -476,8 +396,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Because I was holding heavy luggage the whole time, my arms got tired."
   },
   {
-    "id": "n4_v_0028_1",
-    "num": 28,
+    "id": "n4_v_0023_1",
+    "num": 23,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -492,8 +412,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Please write your name and address on the back of the paper."
   },
   {
-    "id": "n4_v_0029_1",
-    "num": 29,
+    "id": "n4_v_0024_1",
+    "num": 24,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -508,8 +428,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I bought new shoes at the shoe department on the first floor of the department store."
   },
   {
-    "id": "n4_v_0030_1",
-    "num": 30,
+    "id": "n4_v_0025_1",
+    "num": 25,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -524,14 +444,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "“Won't you walk home together today?” “Yeah, sure.”"
   },
   {
-    "id": "n4_v_0031_1",
-    "num": 31,
+    "id": "n4_v_0026_1",
+    "num": 26,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 2,
+    "page": 1,
     "word": "運転手",
     "reading": "うんてんしゅ",
     "ruby": "<ruby>運転手<rt>うんてんしゅ</rt></ruby>",
@@ -540,14 +460,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "The bus driver greeted us with a smile."
   },
   {
-    "id": "n4_v_0032_1",
-    "num": 32,
+    "id": "n4_v_0027_1",
+    "num": 27,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 2,
+    "page": 1,
     "word": "運転",
     "reading": "うんてん",
     "ruby": "<ruby>運転<rt>うんてん</rt></ruby>",
@@ -556,14 +476,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Because the road is hard to see on rainy nights, I drive the car carefully."
   },
   {
-    "id": "n4_v_0033_1",
-    "num": 33,
+    "id": "n4_v_0028_1",
+    "num": 28,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 2,
+    "page": 1,
     "word": "運動",
     "reading": "うんどう",
     "ruby": "<ruby>運動<rt>うんどう</rt></ruby>",
@@ -572,14 +492,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "For my health, I exercise in the park for about thirty minutes every morning."
   },
   {
-    "id": "n4_v_0034_1",
-    "num": 34,
+    "id": "n4_v_0029_1",
+    "num": 29,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 2,
+    "page": 1,
     "word": "枝",
     "reading": "えだ",
     "ruby": "<ruby>枝<rt>えだ</rt></ruby>",
@@ -588,14 +508,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "A strong wind is blowing, and the branches of the garden tree are swaying."
   },
   {
-    "id": "n4_v_0035_1",
-    "num": 35,
+    "id": "n4_v_0030_1",
+    "num": 30,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 2,
+    "page": 1,
     "word": "遠慮",
     "reading": "えんりょ",
     "ruby": "<ruby>遠慮<rt>えんりょ</rt></ruby>",
@@ -604,8 +524,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "There are plenty of sweets, so please do not hold back and eat some."
   },
   {
-    "id": "n4_v_0036_1",
-    "num": 36,
+    "id": "n4_v_0031_1",
+    "num": 31,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -620,8 +540,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Thanks to the teacher explaining it politely, I understood it very well."
   },
   {
-    "id": "n4_v_0037_1",
-    "num": 37,
+    "id": "n4_v_0032_1",
+    "num": 32,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -636,8 +556,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "This bus comes every fifteen minutes."
   },
   {
-    "id": "n4_v_0038_1",
-    "num": 38,
+    "id": "n4_v_0033_1",
+    "num": 33,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -652,8 +572,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "The population of Japan is currently about 120 million."
   },
   {
-    "id": "n4_v_0039_1",
-    "num": 39,
+    "id": "n4_v_0034_1",
+    "num": 34,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -668,8 +588,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "During lunch break, I went up to the rooftop of the department store and looked at the blue sky."
   },
   {
-    "id": "n4_v_0040_1",
-    "num": 40,
+    "id": "n4_v_0035_1",
+    "num": 35,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -684,8 +604,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "On my birthday, I received a wonderful gift from my family."
   },
   {
-    "id": "n4_v_0041_1",
-    "num": 41,
+    "id": "n4_v_0036_1",
+    "num": 36,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -700,8 +620,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Mr. Tanaka's child will become an elementary school student starting this year."
   },
   {
-    "id": "n4_v_0042_1",
-    "num": 42,
+    "id": "n4_v_0037_1",
+    "num": 37,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -716,8 +636,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "The thick futon for winter is put away in the room's closet."
   },
   {
-    "id": "n4_v_0043_1",
-    "num": 43,
+    "id": "n4_v_0038_1",
+    "num": 38,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -732,8 +652,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "The company president's daughter is very good at playing the violin."
   },
   {
-    "id": "n4_v_0044_1",
-    "num": 44,
+    "id": "n4_v_0039_1",
+    "num": 39,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -748,8 +668,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "On Sunday afternoon, I visited my teacher's home to pay my respects."
   },
   {
-    "id": "n4_v_0045_1",
-    "num": 45,
+    "id": "n4_v_0040_1",
+    "num": 40,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -764,8 +684,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "At my travel destination, I bought many souvenirs for my family and friends."
   },
   {
-    "id": "n4_v_0046_1",
-    "num": 46,
+    "id": "n4_v_0041_1",
+    "num": 41,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -780,8 +700,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "After playing, my younger brother put his toys away in the box by himself."
   },
   {
-    "id": "n4_v_0047_1",
-    "num": 47,
+    "id": "n4_v_0042_1",
+    "num": 42,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -796,8 +716,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Write the recipient's name and address neatly on the front of the postcard."
   },
   {
-    "id": "n4_v_0048_1",
-    "num": 48,
+    "id": "n4_v_0043_1",
+    "num": 43,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -812,8 +732,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "After becoming a university student and starting to live alone, I came to appreciate my parents."
   },
   {
-    "id": "n4_v_0049_1",
-    "num": 49,
+    "id": "n4_v_0044_1",
+    "num": 44,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -828,8 +748,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "The instructor at the pool taught me how to swim well."
   },
   {
-    "id": "n4_v_0050_1",
-    "num": 50,
+    "id": "n4_v_0045_1",
+    "num": 45,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -844,8 +764,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I wrote a thank-you letter to the teacher who always takes care of me."
   },
   {
-    "id": "n4_v_0051_1",
-    "num": 51,
+    "id": "n4_v_0046_1",
+    "num": 46,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -860,8 +780,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "On my day off, I took a leisurely walk along the coast with my family."
   },
   {
-    "id": "n4_v_0052_1",
-    "num": 52,
+    "id": "n4_v_0047_1",
+    "num": 47,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -876,8 +796,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "From two o'clock in the afternoon, there is an important meeting about next month's schedule."
   },
   {
-    "id": "n4_v_0053_1",
-    "num": 53,
+    "id": "n4_v_0048_1",
+    "num": 48,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -892,8 +812,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "We talked about the new work in the third-floor meeting room."
   },
   {
-    "id": "n4_v_0054_1",
-    "num": 54,
+    "id": "n4_v_0049_1",
+    "num": 49,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -908,8 +828,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Many people had gathered at the concert venue."
   },
   {
-    "id": "n4_v_0055_1",
-    "num": 55,
+    "id": "n4_v_0050_1",
+    "num": 50,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -924,8 +844,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Let's practice having conversations in Japanese every day, even if only a little at a time."
   },
   {
-    "id": "n4_v_0056_1",
-    "num": 56,
+    "id": "n4_v_0051_1",
+    "num": 51,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -940,8 +860,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "My younger brother has liked science since childhood and often does experiments."
   },
   {
-    "id": "n4_v_0057_1",
-    "num": 57,
+    "id": "n4_v_0052_1",
+    "num": 52,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -956,8 +876,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Before going out, I check my clothes and hair in the mirror at the entrance."
   },
   {
-    "id": "n4_v_0058_1",
-    "num": 58,
+    "id": "n4_v_0053_1",
+    "num": 53,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -972,8 +892,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "In winter the air is dry, so we take care not to cause a fire."
   },
   {
-    "id": "n4_v_0059_1",
-    "num": 59,
+    "id": "n4_v_0054_1",
+    "num": 54,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -988,8 +908,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I am very grateful to the people in the neighborhood for treating me so kindly."
   },
   {
-    "id": "n4_v_0060_1",
-    "num": 60,
+    "id": "n4_v_0055_1",
+    "num": 55,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -1004,14 +924,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "After the meal, the whole family helped with tidying up the kitchen."
   },
   {
-    "id": "n4_v_0061_1",
-    "num": 61,
+    "id": "n4_v_0056_1",
+    "num": 56,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 3,
+    "page": 2,
     "word": "形",
     "reading": "かたち",
     "ruby": "<ruby>形<rt>かたち</rt></ruby>",
@@ -1020,14 +940,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I baked cute star-shaped cookies together with my younger sister."
   },
   {
-    "id": "n4_v_0062_1",
-    "num": 62,
+    "id": "n4_v_0057_1",
+    "num": 57,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 3,
+    "page": 2,
     "word": "課長",
     "reading": "かちょう",
     "ruby": "<ruby>課長<rt>かちょう</rt></ruby>",
@@ -1036,14 +956,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Since there was something I did not understand, I immediately consulted the section manager."
   },
   {
-    "id": "n4_v_0063_1",
-    "num": 63,
+    "id": "n4_v_0058_1",
+    "num": 58,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 3,
+    "page": 2,
     "word": "家内",
     "reading": "かない",
     "ruby": "<ruby>家内<rt>かない</rt></ruby>",
@@ -1052,14 +972,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "On weekends, I go shopping at the nearby supermarket with my wife."
   },
   {
-    "id": "n4_v_0064_1",
-    "num": 64,
+    "id": "n4_v_0059_1",
+    "num": 59,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 3,
+    "page": 2,
     "word": "必ず",
     "reading": "かならず",
     "ruby": "<ruby>必<rt>かなら</rt></ruby>ず",
@@ -1068,14 +988,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Please be sure to submit your homework by tomorrow morning."
   },
   {
-    "id": "n4_v_0065_1",
-    "num": 65,
+    "id": "n4_v_0060_1",
+    "num": 60,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 3,
+    "page": 2,
     "word": "金持ち",
     "reading": "かねもち",
     "ruby": "<ruby>金持<rt>かねも</rt></ruby>ち",
@@ -1084,8 +1004,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I heard that the person who lives in that big house is a famous rich person."
   },
   {
-    "id": "n4_v_0066_1",
-    "num": 66,
+    "id": "n4_v_0061_1",
+    "num": 61,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -1100,8 +1020,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "The person living in that big house is a famous wealthy person."
   },
   {
-    "id": "n4_v_0067_1",
-    "num": 67,
+    "id": "n4_v_0062_1",
+    "num": 62,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -1116,8 +1036,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "She is very good at singing and can also play the piano."
   },
   {
-    "id": "n4_v_0068_1",
-    "num": 68,
+    "id": "n4_v_0063_1",
+    "num": 63,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -1132,8 +1052,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I decorated the white wall of my room with photos taken on my trip."
   },
   {
-    "id": "n4_v_0069_1",
-    "num": 69,
+    "id": "n4_v_0064_1",
+    "num": 64,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -1148,8 +1068,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Since summer came and it got hot, I cut my hair short."
   },
   {
-    "id": "n4_v_0070_1",
-    "num": 70,
+    "id": "n4_v_0065_1",
+    "num": 65,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -1164,8 +1084,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "He comes to school early every morning and studies earnestly."
   },
   {
-    "id": "n4_v_0071_1",
-    "num": 71,
+    "id": "n4_v_0066_1",
+    "num": 66,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -1180,8 +1100,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "They have been close friends since elementary school."
   },
   {
-    "id": "n4_v_0072_1",
-    "num": 72,
+    "id": "n4_v_0067_1",
+    "num": 67,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -1196,24 +1116,24 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "It is said that there is a deep connection between these two events."
   },
   {
-    "id": "n4_v_0073_1",
-    "num": 73,
+    "id": "n4_v_0068_1",
+    "num": 68,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
     "page": 3,
-    "word": "看護婦",
-    "reading": "かんごふ",
-    "ruby": "<ruby>看護婦<rt>かんごふ</rt></ruby>",
-    "meaning": "female nurse",
-    "ex_ja": "<ruby>入院<rt>にゅういん</rt></ruby>している<ruby>間<rt>あいだ</rt></ruby>、<ruby>病院<rt>びょういん</rt></ruby>の<ruby>看護<rt>かんご</rt></ruby><ruby>婦<rt>ふ</rt></ruby>さんが<ruby>優<rt>やさ</rt></ruby>しく<ruby>世話<rt>せわ</rt></ruby>をしてくれました。",
-    "ex_en": "While I was hospitalized, the nurse at the hospital kindly took care of me."
+    "word": "看護師",
+    "reading": "かんごし",
+    "ruby": "<ruby>看護師<rt>かんごし</rt></ruby>",
+    "meaning": "nurse",
+    "ex_ja": "<ruby>入院<rt>にゅういん</rt></ruby>している<ruby>間<rt>ま</rt></ruby>、<ruby>病院<rt>びょういん</rt></ruby>の<ruby>看護師<rt>かんごし</rt></ruby>さんが<ruby>優<rt>やさ</rt></ruby>しく<ruby>世話<rt>せわ</rt></ruby>をしてくれました。",
+    "ex_en": "While I was in the hospital, the nurse kindly took care of me."
   },
   {
-    "id": "n4_v_0074_1",
-    "num": 74,
+    "id": "n4_v_0069_1",
+    "num": 69,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -1228,8 +1148,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "The recipe for this dish is very simple, so you can make it right away."
   },
   {
-    "id": "n4_v_0075_1",
-    "num": 75,
+    "id": "n4_v_0070_1",
+    "num": 70,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -1244,8 +1164,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "When crossing the street, please pay close attention to cars from both sides."
   },
   {
-    "id": "n4_v_0076_1",
-    "num": 76,
+    "id": "n4_v_0071_1",
+    "num": 71,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -1260,8 +1180,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "If I have another opportunity, I would definitely like to travel to Hokkaido."
   },
   {
-    "id": "n4_v_0077_1",
-    "num": 77,
+    "id": "n4_v_0072_1",
+    "num": 72,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -1276,8 +1196,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "The river water is rising due to the typhoon, so it is dangerous to get close."
   },
   {
-    "id": "n4_v_0078_1",
-    "num": 78,
+    "id": "n4_v_0073_1",
+    "num": 73,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -1292,8 +1212,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I took a leisurely trip riding an old steam train running through the mountains."
   },
   {
-    "id": "n4_v_0079_1",
-    "num": 79,
+    "id": "n4_v_0074_1",
+    "num": 74,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -1308,8 +1228,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Japan has four beautiful seasons: spring, summer, autumn, and winter."
   },
   {
-    "id": "n4_v_0080_1",
-    "num": 80,
+    "id": "n4_v_0075_1",
+    "num": 75,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -1324,8 +1244,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Let's follow the library rules so that everyone can use it comfortably."
   },
   {
-    "id": "n4_v_0081_1",
-    "num": 81,
+    "id": "n4_v_0076_1",
+    "num": 76,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -1340,8 +1260,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Because this scarf is made of silk, it is very soft."
   },
   {
-    "id": "n4_v_0082_1",
-    "num": 82,
+    "id": "n4_v_0077_1",
+    "num": 77,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -1356,8 +1276,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "When I opened the window and let in fresh air, I felt refreshed."
   },
   {
-    "id": "n4_v_0083_1",
-    "num": 83,
+    "id": "n4_v_0078_1",
+    "num": 78,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -1372,8 +1292,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "The book you lent me was very interesting all the way to the end."
   },
   {
-    "id": "n4_v_0084_1",
-    "num": 84,
+    "id": "n4_v_0079_1",
+    "num": 79,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -1388,8 +1308,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "The weather is nice today, and it feels really good."
   },
   {
-    "id": "n4_v_0085_1",
-    "num": 85,
+    "id": "n4_v_0080_1",
+    "num": 80,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -1404,8 +1324,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "On New Year's Day, I wore a kimono with my grandmother's help."
   },
   {
-    "id": "n4_v_0086_1",
-    "num": 86,
+    "id": "n4_v_0081_1",
+    "num": 81,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -1420,8 +1340,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Because the food at that restaurant is delicious, there are always many customers."
   },
   {
-    "id": "n4_v_0087_1",
-    "num": 87,
+    "id": "n4_v_0082_1",
+    "num": 82,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -1436,8 +1356,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Some urgent business came up, and I became unable to go to today's gathering."
   },
   {
-    "id": "n4_v_0088_1",
-    "num": 88,
+    "id": "n4_v_0083_1",
+    "num": 83,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -1452,8 +1372,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "If you take the express train, you will arrive at your destination station in thirty minutes."
   },
   {
-    "id": "n4_v_0089_1",
-    "num": 89,
+    "id": "n4_v_0084_1",
+    "num": 84,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -1468,8 +1388,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I am studying about children's education at university."
   },
   {
-    "id": "n4_v_0090_1",
-    "num": 90,
+    "id": "n4_v_0085_1",
+    "num": 85,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -1484,14 +1404,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "On Sunday morning, I visited the quiet church on the hill."
   },
   {
-    "id": "n4_v_0091_1",
-    "num": 91,
+    "id": "n4_v_0086_1",
+    "num": 86,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 4,
+    "page": 3,
     "word": "競争",
     "reading": "きょうそう",
     "ruby": "<ruby>競争<rt>きょうそう</rt></ruby>",
@@ -1500,14 +1420,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "At the sports day, I had a fun running race with my friends."
   },
   {
-    "id": "n4_v_0092_1",
-    "num": 92,
+    "id": "n4_v_0087_1",
+    "num": 87,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 4,
+    "page": 3,
     "word": "興味",
     "reading": "きょうみ",
     "ruby": "<ruby>興味<rt>きょうみ</rt></ruby>",
@@ -1516,14 +1436,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I have a deep interest in traditional Japanese buildings and gardens."
   },
   {
-    "id": "n4_v_0093_1",
-    "num": 93,
+    "id": "n4_v_0088_1",
+    "num": 88,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 4,
+    "page": 3,
     "word": "近所",
     "reading": "きんじょ",
     "ruby": "<ruby>近所<rt>きんじょ</rt></ruby>",
@@ -1532,14 +1452,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I just moved here, but the people in the neighborhood are very kind."
   },
   {
-    "id": "n4_v_0094_1",
-    "num": 94,
+    "id": "n4_v_0089_1",
+    "num": 89,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 4,
+    "page": 3,
     "word": "技術",
     "reading": "ぎじゅつ",
     "ruby": "<ruby>技術<rt>ぎじゅつ</rt></ruby>",
@@ -1548,14 +1468,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I want to study new technology in Japan."
   },
   {
-    "id": "n4_v_0095_1",
-    "num": 95,
+    "id": "n4_v_0090_1",
+    "num": 90,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 4,
+    "page": 3,
     "word": "空気",
     "reading": "くうき",
     "ruby": "<ruby>空気<rt>くうき</rt></ruby>",
@@ -1564,8 +1484,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "The mountain air is clean and feels very pleasant."
   },
   {
-    "id": "n4_v_0096_1",
-    "num": 96,
+    "id": "n4_v_0091_1",
+    "num": 91,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -1580,8 +1500,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "So as not to be late for the flight, I arrived at the airport early."
   },
   {
-    "id": "n4_v_0097_1",
-    "num": 97,
+    "id": "n4_v_0092_1",
+    "num": 92,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -1596,8 +1516,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Spring came and it got warm, and green grass started growing in the garden."
   },
   {
-    "id": "n4_v_0098_1",
-    "num": 98,
+    "id": "n4_v_0093_1",
+    "num": 93,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -1612,8 +1532,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Because I was looking at the computer for a long time, my neck started to hurt."
   },
   {
-    "id": "n4_v_0099_1",
-    "num": 99,
+    "id": "n4_v_0094_1",
+    "num": 94,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -1628,8 +1548,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Since there are many dark clouds in the sky, it might rain."
   },
   {
-    "id": "n4_v_0100_1",
-    "num": 100,
+    "id": "n4_v_0095_1",
+    "num": 95,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -1644,8 +1564,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Because I am feeling a little unwell, I will go home early and rest today."
   },
   {
-    "id": "n4_v_0101_1",
-    "num": 101,
+    "id": "n4_v_0096_1",
+    "num": 96,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -1660,8 +1580,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Our cat has white fur and is very cute."
   },
   {
-    "id": "n4_v_0102_1",
-    "num": 102,
+    "id": "n4_v_0097_1",
+    "num": 97,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -1676,8 +1596,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "For next month's summer vacation, my family is making travel plans."
   },
   {
-    "id": "n4_v_0103_1",
-    "num": 103,
+    "id": "n4_v_0098_1",
+    "num": 98,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -1692,8 +1612,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Living in a foreign country became a valuable experience for me."
   },
   {
-    "id": "n4_v_0104_1",
-    "num": 104,
+    "id": "n4_v_0099_1",
+    "num": 99,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -1708,8 +1628,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Because I found a wallet on the street, I turned it in to the nearby police."
   },
   {
-    "id": "n4_v_0105_1",
-    "num": 105,
+    "id": "n4_v_0100_1",
+    "num": 100,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -1724,8 +1644,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Because my older brother is interested in the economy, he reads the newspaper every day."
   },
   {
-    "id": "n4_v_0106_1",
-    "num": 106,
+    "id": "n4_v_0101_1",
+    "num": 101,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -1735,13 +1655,13 @@ window.JLPT_N4_VOCAB_DATA = [
     "word": "けが",
     "reading": "けが",
     "ruby": "けが",
-    "meaning": "injury; hurt; wound",
+    "meaning": "injury; hurt",
     "ex_ja": "スポーツをする<ruby>前<rt>まえ</rt></ruby>には、けがをしないように<ruby>準備<rt>じゅんび</rt></ruby><ruby>運動<rt>うんどう</rt></ruby>をします。",
     "ex_en": "Before playing sports, we do warm-up exercises so as not to get injured."
   },
   {
-    "id": "n4_v_0107_1",
-    "num": 107,
+    "id": "n4_v_0102_1",
+    "num": 102,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -1756,8 +1676,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "The scenery viewed from the top of the mountain is indescribably beautiful."
   },
   {
-    "id": "n4_v_0108_1",
-    "num": 108,
+    "id": "n4_v_0103_1",
+    "num": 103,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -1772,8 +1692,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I neatly erased the mistake made with a pencil using an eraser."
   },
   {
-    "id": "n4_v_0109_1",
-    "num": 109,
+    "id": "n4_v_0104_1",
+    "num": 104,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -1788,8 +1708,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I will never tell anyone else the important secret I heard here."
   },
   {
-    "id": "n4_v_0110_1",
-    "num": 110,
+    "id": "n4_v_0105_1",
+    "num": 105,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -1804,8 +1724,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "This bag is a little heavy, but it is sturdy and very easy to use."
   },
   {
-    "id": "n4_v_0111_1",
-    "num": 111,
+    "id": "n4_v_0106_1",
+    "num": 106,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -1820,8 +1740,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Although it is still cold outside, I can feel spring approaching little by little."
   },
   {
-    "id": "n4_v_0112_1",
-    "num": 112,
+    "id": "n4_v_0107_1",
+    "num": 107,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -1836,8 +1756,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Elementary school students toured the bread factory and learned how it is made."
   },
   {
-    "id": "n4_v_0113_1",
-    "num": 113,
+    "id": "n4_v_0108_1",
+    "num": 108,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -1852,8 +1772,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I had a quarrel with my younger brother over a small matter, but we quickly made up."
   },
   {
-    "id": "n4_v_0114_1",
-    "num": 114,
+    "id": "n4_v_0109_1",
+    "num": 109,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -1868,8 +1788,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "My older sister is continuing her research on new medicine at university."
   },
   {
-    "id": "n4_v_0115_1",
-    "num": 115,
+    "id": "n4_v_0110_1",
+    "num": 110,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -1884,8 +1804,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "The professor has been in the laboratory all morning examining experimental data."
   },
   {
-    "id": "n4_v_0116_1",
-    "num": 116,
+    "id": "n4_v_0111_1",
+    "num": 111,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -1900,24 +1820,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "On the weekend, I went to Kyoto and went sightseeing around old temples and townscapes."
   },
   {
-    "id": "n4_v_0117_1",
-    "num": 117,
-    "cat_id": 1,
-    "cat_name": "名詞 [N4基本]",
-    "cat_short": "名詞",
-    "cat_group": "初級語彙マスター",
-    "color": "blue",
-    "page": 4,
-    "word": "下宿",
-    "reading": "げしゅく",
-    "ruby": "<ruby>下宿<rt>げしゅく</rt></ruby>",
-    "meaning": "lodging",
-    "ex_ja": "<ruby>大学<rt>だいがく</rt></ruby>が<ruby>遠<rt>とお</rt></ruby>いので、<ruby>学校<rt>がっこう</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くのアパートに<ruby>下宿<rt>げしゅく</rt></ruby>しています。",
-    "ex_en": "Because the university is far away, I board at an apartment near the school."
-  },
-  {
-    "id": "n4_v_0118_1",
-    "num": 118,
+    "id": "n4_v_0112_1",
+    "num": 112,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -1932,8 +1836,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "The cause of the train delay was strong wind and rain."
   },
   {
-    "id": "n4_v_0119_1",
-    "num": 119,
+    "id": "n4_v_0113_1",
+    "num": 113,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -1948,8 +1852,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "The child wearing a red hat over there is my younger sister."
   },
   {
-    "id": "n4_v_0120_1",
-    "num": 120,
+    "id": "n4_v_0114_1",
+    "num": 114,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -1964,14 +1868,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "My parents left the city and live in a quiet suburb with lots of greenery."
   },
   {
-    "id": "n4_v_0121_1",
-    "num": 121,
+    "id": "n4_v_0115_1",
+    "num": 115,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 5,
+    "page": 4,
     "word": "講義",
     "reading": "こうぎ",
     "ruby": "<ruby>講義<rt>こうぎ</rt></ruby>",
@@ -1980,14 +1884,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "That professor's history lectures are always interesting and easy to understand."
   },
   {
-    "id": "n4_v_0122_1",
-    "num": 122,
+    "id": "n4_v_0116_1",
+    "num": 116,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 5,
+    "page": 4,
     "word": "工業",
     "reading": "こうぎょう",
     "ruby": "<ruby>工業<rt>こうぎょう</rt></ruby>",
@@ -1996,14 +1900,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "This region has been a place where the automobile manufacturing industry has flourished since long ago."
   },
   {
-    "id": "n4_v_0123_1",
-    "num": 123,
+    "id": "n4_v_0117_1",
+    "num": 117,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 5,
+    "page": 4,
     "word": "高校",
     "reading": "こうこう",
     "ruby": "<ruby>高校<rt>こうこう</rt></ruby>",
@@ -2012,14 +1916,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "During my three years of high school, I played the trumpet every day in the brass band club."
   },
   {
-    "id": "n4_v_0124_1",
-    "num": 124,
+    "id": "n4_v_0118_1",
+    "num": 118,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 5,
+    "page": 4,
     "word": "工事",
     "reading": "こうじ",
     "ruby": "<ruby>工事<rt>こうじ</rt></ruby>",
@@ -2028,14 +1932,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Because road construction work is going on in front of the station, I took a different route."
   },
   {
-    "id": "n4_v_0125_1",
-    "num": 125,
+    "id": "n4_v_0119_1",
+    "num": 119,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 5,
+    "page": 4,
     "word": "高校生",
     "reading": "こうこうせい",
     "ruby": "<ruby>高校生<rt>こうこうせい</rt></ruby>",
@@ -2044,14 +1948,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Many high school students commuting to school ride the morning train."
   },
   {
-    "id": "n4_v_0126_1",
-    "num": 126,
+    "id": "n4_v_0120_1",
+    "num": 120,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 5,
+    "page": 4,
     "word": "工場",
     "reading": "こうじょう",
     "ruby": "<ruby>工場<rt>こうじょう</rt></ruby>",
@@ -2060,8 +1964,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "My uncle works at a confectionery factory near the station."
   },
   {
-    "id": "n4_v_0127_1",
-    "num": 127,
+    "id": "n4_v_0121_1",
+    "num": 121,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -2076,8 +1980,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "On the day of school entrance, the principal gave a speech to the students."
   },
   {
-    "id": "n4_v_0128_1",
-    "num": 128,
+    "id": "n4_v_0122_1",
+    "num": 122,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -2092,8 +1996,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "This town has convenient bus and train transportation, making it very easy to live in."
   },
   {
-    "id": "n4_v_0129_1",
-    "num": 129,
+    "id": "n4_v_0123_1",
+    "num": 123,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -2108,8 +2012,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Starting next spring, my older brother will attend a nearby senior high school."
   },
   {
-    "id": "n4_v_0130_1",
-    "num": 130,
+    "id": "n4_v_0124_1",
+    "num": 124,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -2124,8 +2028,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "The graduation ceremony will be held in the school's spacious auditorium starting at ten in the morning."
   },
   {
-    "id": "n4_v_0131_1",
-    "num": 131,
+    "id": "n4_v_0125_1",
+    "num": 125,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -2140,8 +2044,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Since graduating from university, my older sister has been working as a civil servant at city hall."
   },
   {
-    "id": "n4_v_0132_1",
-    "num": 132,
+    "id": "n4_v_0126_1",
+    "num": 126,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -2156,8 +2060,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Next month, an international conference will be held in this town."
   },
   {
-    "id": "n4_v_0133_1",
-    "num": 133,
+    "id": "n4_v_0127_1",
+    "num": 127,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -2172,8 +2076,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Thanks to my friend's warm words, my heart felt much lighter."
   },
   {
-    "id": "n4_v_0134_1",
-    "num": 134,
+    "id": "n4_v_0128_1",
+    "num": 128,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -2188,8 +2092,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Because the washing machine suddenly broke down, I requested a repair."
   },
   {
-    "id": "n4_v_0135_1",
-    "num": 135,
+    "id": "n4_v_0129_1",
+    "num": 129,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -2204,8 +2108,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Please write the test answers clearly on the paper."
   },
   {
-    "id": "n4_v_0136_1",
-    "num": 136,
+    "id": "n4_v_0130_1",
+    "num": 130,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -2220,8 +2124,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "The book you lent me the other day was very helpful."
   },
   {
-    "id": "n4_v_0137_1",
-    "num": 137,
+    "id": "n4_v_0131_1",
+    "num": 131,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -2236,8 +2140,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "These days, mornings and evenings have become much cooler, and it feels like autumn."
   },
   {
-    "id": "n4_v_0138_1",
-    "num": 138,
+    "id": "n4_v_0132_1",
+    "num": 132,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -2252,8 +2156,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I bought five kilograms of delicious rice at the supermarket."
   },
   {
-    "id": "n4_v_0139_1",
-    "num": 139,
+    "id": "n4_v_0133_1",
+    "num": 133,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -2268,8 +2172,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I am going to the library from now to prepare for next week's presentation."
   },
   {
-    "id": "n4_v_0140_1",
-    "num": 140,
+    "id": "n4_v_0134_1",
+    "num": 134,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -2284,8 +2188,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "This coming Sunday, I am going to see a movie with my friends from class."
   },
   {
-    "id": "n4_v_0141_1",
-    "num": 141,
+    "id": "n4_v_0135_1",
+    "num": 135,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -2300,8 +2204,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Since the sky is very clear tonight, it looks like we will be able to see the beautiful moon and stars."
   },
   {
-    "id": "n4_v_0142_1",
-    "num": 142,
+    "id": "n4_v_0136_1",
+    "num": 136,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -2316,24 +2220,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I hear that Mrs. Yamada's husband is very good at cooking."
   },
   {
-    "id": "n4_v_0143_1",
-    "num": 143,
-    "cat_id": 1,
-    "cat_name": "名詞 [N4基本]",
-    "cat_short": "名詞",
-    "cat_group": "初級語彙マスター",
-    "color": "blue",
-    "page": 5,
-    "word": "御主人",
-    "reading": "ごしゅじん",
-    "ruby": "<ruby>御主人<rt>ごしゅじん</rt></ruby>",
-    "meaning": "(honorable) your husband",
-    "ex_ja": "<ruby>御主人<rt>ごしゅじん</rt></ruby>にも、どうぞよろしくお<ruby>伝<rt>つた</rt></ruby>えくださいませ。",
-    "ex_en": "Please give my best regards to your husband as well."
-  },
-  {
-    "id": "n4_v_0144_1",
-    "num": 144,
+    "id": "n4_v_0137_1",
+    "num": 137,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -2348,8 +2236,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "If you know where the new library is, please tell me."
   },
   {
-    "id": "n4_v_0145_1",
-    "num": 145,
+    "id": "n4_v_0138_1",
+    "num": 138,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -2364,8 +2252,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "You must not throw away trash in the park."
   },
   {
-    "id": "n4_v_0146_1",
-    "num": 146,
+    "id": "n4_v_0139_1",
+    "num": 139,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -2380,8 +2268,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Recently, I have been making a point of waking up early every morning and walking for about thirty minutes."
   },
   {
-    "id": "n4_v_0147_1",
-    "num": 147,
+    "id": "n4_v_0140_1",
+    "num": 140,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -2396,8 +2284,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Without giving up halfway, let's do our best on our own until the very end."
   },
   {
-    "id": "n4_v_0148_1",
-    "num": 148,
+    "id": "n4_v_0141_1",
+    "num": 141,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -2412,8 +2300,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Even the bicycle, which was difficult at first, I became able to ride after practicing."
   },
   {
-    "id": "n4_v_0149_1",
-    "num": 149,
+    "id": "n4_v_0142_1",
+    "num": 142,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -2428,8 +2316,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "My house is right at the top of this long slope."
   },
   {
-    "id": "n4_v_0150_1",
-    "num": 150,
+    "id": "n4_v_0143_1",
+    "num": 143,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -2444,14 +2332,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Sports are very popular at this school."
   },
   {
-    "id": "n4_v_0151_1",
-    "num": 151,
+    "id": "n4_v_0144_1",
+    "num": 144,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 6,
+    "page": 5,
     "word": "さっき",
     "reading": "さっき",
     "ruby": "さっき",
@@ -2460,14 +2348,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "It was raining until just a little while ago, but now it has completely cleared up."
   },
   {
-    "id": "n4_v_0152_1",
-    "num": 152,
+    "id": "n4_v_0145_1",
+    "num": 145,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 6,
+    "page": 5,
     "word": "さ来月",
     "reading": "さらいげつ",
     "ruby": "さ<ruby>来月<rt>らいげつ</rt></ruby>",
@@ -2476,14 +2364,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "On the tenth of the month after next, my older sister's wedding will be held at a hotel."
   },
   {
-    "id": "n4_v_0153_1",
-    "num": 153,
+    "id": "n4_v_0146_1",
+    "num": 146,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 6,
+    "page": 5,
     "word": "さ来週",
     "reading": "さらいしゅう",
     "ruby": "さ<ruby>来週<rt>らいしゅう</rt></ruby>",
@@ -2492,14 +2380,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "On Friday the week after next, there will be a concert in the school gymnasium."
   },
   {
-    "id": "n4_v_0154_1",
-    "num": 154,
+    "id": "n4_v_0147_1",
+    "num": 147,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 6,
+    "page": 5,
     "word": "騒ぐ",
     "reading": "さわぐ",
     "ruby": "<ruby>騒<rt>さわ</rt></ruby>ぐ",
@@ -2508,14 +2396,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Inside libraries and art museums, let's refrain from making a racket in a loud voice."
   },
   {
-    "id": "n4_v_0155_1",
-    "num": 155,
+    "id": "n4_v_0148_1",
+    "num": 148,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 6,
+    "page": 5,
     "word": "産業",
     "reading": "さんぎょう",
     "ruby": "<ruby>産業<rt>さんぎょう</rt></ruby>",
@@ -2524,14 +2412,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "To protect beautiful nature, environmentally friendly industries are growing."
   },
   {
-    "id": "n4_v_0156_1",
-    "num": 156,
+    "id": "n4_v_0149_1",
+    "num": 149,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 6,
+    "page": 5,
     "word": "残念",
     "reading": "ざんねん",
     "ruby": "<ruby>残念<rt>ざんねん</rt></ruby>",
@@ -2540,14 +2428,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "It rained on the day of our much-awaited trip, which is very disappointing."
   },
   {
-    "id": "n4_v_0157_1",
-    "num": 157,
+    "id": "n4_v_0150_1",
+    "num": 150,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 6,
+    "page": 5,
     "word": "市",
     "reading": "し",
     "ruby": "<ruby>市<rt>し</rt></ruby>",
@@ -2556,8 +2444,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "In the city where we live, there is a large library and park."
   },
   {
-    "id": "n4_v_0158_1",
-    "num": 158,
+    "id": "n4_v_0151_1",
+    "num": 151,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -2572,8 +2460,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Since there is an important soccer match tomorrow, I will go to bed early."
   },
   {
-    "id": "n4_v_0159_1",
-    "num": 159,
+    "id": "n4_v_0152_1",
+    "num": 152,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -2588,8 +2476,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I asked my teacher how to study kanji."
   },
   {
-    "id": "n4_v_0160_1",
-    "num": 160,
+    "id": "n4_v_0153_1",
+    "num": 153,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -2604,8 +2492,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "For next week's Japanese exam, I am reviewing vocabulary every day."
   },
   {
-    "id": "n4_v_0161_1",
-    "num": 161,
+    "id": "n4_v_0154_1",
+    "num": 154,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -2620,8 +2508,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Because I am going on a trip, I put new underwear in my bag."
   },
   {
-    "id": "n4_v_0162_1",
-    "num": 162,
+    "id": "n4_v_0155_1",
+    "num": 155,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -2636,8 +2524,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Since I am departing early tomorrow morning, I will make preparations for the trip tonight."
   },
   {
-    "id": "n4_v_0163_1",
-    "num": 163,
+    "id": "n4_v_0156_1",
+    "num": 156,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -2652,8 +2540,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Even if you fail once, let's try one more time."
   },
   {
-    "id": "n4_v_0164_1",
-    "num": 164,
+    "id": "n4_v_0157_1",
+    "num": 157,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -2668,8 +2556,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "When entering the teacher's room, first knock and say “Excuse me.”"
   },
   {
-    "id": "n4_v_0165_1",
-    "num": 165,
+    "id": "n4_v_0158_1",
+    "num": 158,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -2684,8 +2572,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "This shop has a wide variety of goods, making shopping very enjoyable."
   },
   {
-    "id": "n4_v_0166_1",
-    "num": 166,
+    "id": "n4_v_0159_1",
+    "num": 159,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -2700,8 +2588,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "After riding the boat for about an hour, we arrived at a small island surrounded by beautiful sea."
   },
   {
-    "id": "n4_v_0167_1",
-    "num": 167,
+    "id": "n4_v_0160_1",
+    "num": 160,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -2716,8 +2604,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "On Sunday morning, many citizens gathered and cleaned the park."
   },
   {
-    "id": "n4_v_0168_1",
-    "num": 168,
+    "id": "n4_v_0161_1",
+    "num": 161,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -2732,8 +2620,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "When we graduate from university and go out into society, we take responsibility for our own actions."
   },
   {
-    "id": "n4_v_0169_1",
-    "num": 169,
+    "id": "n4_v_0162_1",
+    "num": 162,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -2748,8 +2636,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "The company president is in the meeting room right now."
   },
   {
-    "id": "n4_v_0170_1",
-    "num": 170,
+    "id": "n4_v_0163_1",
+    "num": 163,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -2764,8 +2652,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Depending on the country or region, dining manners and lifestyle customs differ."
   },
   {
-    "id": "n4_v_0171_1",
-    "num": 171,
+    "id": "n4_v_0164_1",
+    "num": 164,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -2780,8 +2668,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Due to circumstances, I will not be able to attend next week's meeting."
   },
   {
-    "id": "n4_v_0172_1",
-    "num": 172,
+    "id": "n4_v_0165_1",
+    "num": 165,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -2796,8 +2684,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "The sightseeing bus departs from the south exit of the station at eight o'clock sharp in the morning."
   },
   {
-    "id": "n4_v_0173_1",
-    "num": 173,
+    "id": "n4_v_0166_1",
+    "num": 166,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -2812,8 +2700,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "My hobby is taking my camera and photographing landscapes on my days off."
   },
   {
-    "id": "n4_v_0174_1",
-    "num": 174,
+    "id": "n4_v_0167_1",
+    "num": 167,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -2828,8 +2716,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "At the party, I introduced my friend from the same class to my older sister."
   },
   {
-    "id": "n4_v_0175_1",
-    "num": 175,
+    "id": "n4_v_0168_1",
+    "num": 168,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -2844,8 +2732,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "My younger brother entered elementary school this April and attends cheerfully every day."
   },
   {
-    "id": "n4_v_0176_1",
-    "num": 176,
+    "id": "n4_v_0169_1",
+    "num": 169,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -2860,8 +2748,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "At New Year's, the whole family gathers together and eats delicious food."
   },
   {
-    "id": "n4_v_0177_1",
-    "num": 177,
+    "id": "n4_v_0170_1",
+    "num": 170,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -2876,8 +2764,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Yesterday I finally finished reading the novel I had been reading little by little before bed."
   },
   {
-    "id": "n4_v_0178_1",
-    "num": 178,
+    "id": "n4_v_0171_1",
+    "num": 171,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -2892,8 +2780,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I invited close friends to the house I newly moved into and had a meal together."
   },
   {
-    "id": "n4_v_0179_1",
-    "num": 179,
+    "id": "n4_v_0172_1",
+    "num": 172,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -2908,8 +2796,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I have understood the details of your request, so I will prepare right away."
   },
   {
-    "id": "n4_v_0180_1",
-    "num": 180,
+    "id": "n4_v_0173_1",
+    "num": 173,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -2924,14 +2812,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Because I want to work abroad in the future, I am earnestly studying languages starting now."
   },
   {
-    "id": "n4_v_0181_1",
-    "num": 181,
+    "id": "n4_v_0174_1",
+    "num": 174,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 7,
+    "page": 6,
     "word": "食事",
     "reading": "しょくじ",
     "ruby": "<ruby>食事<rt>しょくじ</rt></ruby>",
@@ -2940,14 +2828,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "On the weekend, I enjoyed a meal at a restaurant in front of the station with my family."
   },
   {
-    "id": "n4_v_0182_1",
-    "num": 182,
+    "id": "n4_v_0175_1",
+    "num": 175,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 7,
+    "page": 6,
     "word": "食料品",
     "reading": "しょくりょうひん",
     "ruby": "<ruby>食料品<rt>しょくりょうひん</rt></ruby>",
@@ -2956,14 +2844,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "In the evening, I went to the supermarket to buy groceries."
   },
   {
-    "id": "n4_v_0183_1",
-    "num": 183,
+    "id": "n4_v_0176_1",
+    "num": 176,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 7,
+    "page": 6,
     "word": "親切",
     "reading": "しんせつ",
     "ruby": "<ruby>親切<rt>しんせつ</rt></ruby>",
@@ -2972,14 +2860,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "When I didn't know the way, a person nearby kindly showed me."
   },
   {
-    "id": "n4_v_0184_1",
-    "num": 184,
+    "id": "n4_v_0177_1",
+    "num": 177,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 7,
+    "page": 6,
     "word": "心配",
     "reading": "しんぱい",
     "ruby": "<ruby>心配<rt>しんぱい</rt></ruby>",
@@ -2988,14 +2876,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Since I have arrived safely at my destination, please do not worry."
   },
   {
-    "id": "n4_v_0185_1",
-    "num": 185,
+    "id": "n4_v_0178_1",
+    "num": 178,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 7,
+    "page": 6,
     "word": "新聞社",
     "reading": "しんぶんしゃ",
     "ruby": "<ruby>新聞社<rt>しんぶんしゃ</rt></ruby>",
@@ -3004,14 +2892,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Since graduating from university, my older brother has been working at a newspaper company and writes articles every day."
   },
   {
-    "id": "n4_v_0186_1",
-    "num": 186,
+    "id": "n4_v_0179_1",
+    "num": 179,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 7,
+    "page": 6,
     "word": "字",
     "reading": "じ",
     "ruby": "<ruby>字<rt>じ</rt></ruby>",
@@ -3020,14 +2908,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Let's write neat characters in the notebook so that it is easy for the reader to understand."
   },
   {
-    "id": "n4_v_0187_1",
-    "num": 187,
+    "id": "n4_v_0180_1",
+    "num": 180,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 7,
+    "page": 6,
     "word": "事故",
     "reading": "じこ",
     "ruby": "<ruby>事故<rt>じこ</rt></ruby>",
@@ -3036,8 +2924,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Because accidents happen easily at intersections, I look closely at the traffic light before crossing."
   },
   {
-    "id": "n4_v_0188_1",
-    "num": 188,
+    "id": "n4_v_0181_1",
+    "num": 181,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -3052,8 +2940,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Last night there was a big earthquake, and I was very surprised."
   },
   {
-    "id": "n4_v_0189_1",
-    "num": 189,
+    "id": "n4_v_0182_1",
+    "num": 182,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -3068,8 +2956,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "This old castle was built in an era about four hundred years ago."
   },
   {
-    "id": "n4_v_0190_1",
-    "num": 190,
+    "id": "n4_v_0183_1",
+    "num": 183,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -3084,8 +2972,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "When I do not know the reading or meaning of a kanji, I look it up in this dictionary."
   },
   {
-    "id": "n4_v_0191_1",
-    "num": 191,
+    "id": "n4_v_0184_1",
+    "num": 184,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -3100,8 +2988,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Anyone who has a question, please come to the office on the first floor."
   },
   {
-    "id": "n4_v_0192_1",
-    "num": 192,
+    "id": "n4_v_0185_1",
+    "num": 185,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -3116,8 +3004,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Because my older brother is studying for a test, I will be quiet so as not to disturb him."
   },
   {
-    "id": "n4_v_0193_1",
-    "num": 193,
+    "id": "n4_v_0186_1",
+    "num": 186,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -3132,8 +3020,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Because I moved, I sent postcards to let my friends know my new address."
   },
   {
-    "id": "n4_v_0194_1",
-    "num": 194,
+    "id": "n4_v_0187_1",
+    "num": 187,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -3148,8 +3036,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "After entering junior high school, my younger brother started practicing judo in the gymnasium."
   },
   {
-    "id": "n4_v_0195_1",
-    "num": 195,
+    "id": "n4_v_0188_1",
+    "num": 188,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -3164,8 +3052,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "There is still plenty of time until departure, so it's okay not to rush."
   },
   {
-    "id": "n4_v_0196_1",
-    "num": 196,
+    "id": "n4_v_0189_1",
+    "num": 189,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -3180,8 +3068,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Before the guests arrived, I cleaned the room and prepared the meal."
   },
   {
-    "id": "n4_v_0197_1",
-    "num": 197,
+    "id": "n4_v_0190_1",
+    "num": 190,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -3196,8 +3084,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Since the afternoon is free time, please tour whichever places you like."
   },
   {
-    "id": "n4_v_0198_1",
-    "num": 198,
+    "id": "n4_v_0191_1",
+    "num": 191,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -3212,8 +3100,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "A young woman at the reception desk guided me to the venue."
   },
   {
-    "id": "n4_v_0199_1",
-    "num": 199,
+    "id": "n4_v_0192_1",
+    "num": 192,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -3228,8 +3116,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Recently, the population of this town has been steadily increasing."
   },
   {
-    "id": "n4_v_0200_1",
-    "num": 200,
+    "id": "n4_v_0193_1",
+    "num": 193,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -3244,8 +3132,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "At New Year's, I went to a nearby Shinto shrine together with my family."
   },
   {
-    "id": "n4_v_0201_1",
-    "num": 201,
+    "id": "n4_v_0194_1",
+    "num": 194,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -3260,8 +3148,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "In summer, I go to the public pool every week to practice swimming."
   },
   {
-    "id": "n4_v_0202_1",
-    "num": 202,
+    "id": "n4_v_0195_1",
+    "num": 195,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -3276,8 +3164,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Tap water in Japan is clean, so you can drink it as it is."
   },
   {
-    "id": "n4_v_0203_1",
-    "num": 203,
+    "id": "n4_v_0196_1",
+    "num": 196,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -3292,8 +3180,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "My younger sister is good at mathematics and quickly solves even difficult calculation problems."
   },
   {
-    "id": "n4_v_0204_1",
-    "num": 204,
+    "id": "n4_v_0197_1",
+    "num": 197,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -3308,8 +3196,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "When I walked along the beach, fine sand got inside my shoes."
   },
   {
-    "id": "n4_v_0205_1",
-    "num": 205,
+    "id": "n4_v_0198_1",
+    "num": 198,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -3324,8 +3212,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Using a vacuum cleaner, I cleaned right into the corners of the room so no dust remained."
   },
   {
-    "id": "n4_v_0206_1",
-    "num": 206,
+    "id": "n4_v_0199_1",
+    "num": 199,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -3340,8 +3228,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I was surprised that my friend, whom I met for the first time in a long while, had grown so much taller."
   },
   {
-    "id": "n4_v_0207_1",
-    "num": 207,
+    "id": "n4_v_0200_1",
+    "num": 200,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -3356,8 +3244,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I have gradually gotten used to my new life in Japan, and every day is enjoyable."
   },
   {
-    "id": "n4_v_0208_1",
-    "num": 208,
+    "id": "n4_v_0201_1",
+    "num": 201,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -3372,8 +3260,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "In this region, many sweet apples and grapes are produced."
   },
   {
-    "id": "n4_v_0209_1",
-    "num": 209,
+    "id": "n4_v_0202_1",
+    "num": 202,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -3388,8 +3276,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "When I organized the books and notebooks on my desk, it became very neat."
   },
   {
-    "id": "n4_v_0210_1",
-    "num": 210,
+    "id": "n4_v_0203_1",
+    "num": 203,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -3404,14 +3292,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "At this art museum, you can see many old Western paintings."
   },
   {
-    "id": "n4_v_0211_1",
-    "num": 211,
+    "id": "n4_v_0204_1",
+    "num": 204,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 8,
+    "page": 7,
     "word": "世界",
     "reading": "せかい",
     "ruby": "<ruby>世界<rt>せかい</rt></ruby>",
@@ -3420,14 +3308,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "In the future, I want to travel to various countries around the world and talk with many people."
   },
   {
-    "id": "n4_v_0212_1",
-    "num": 212,
+    "id": "n4_v_0205_1",
+    "num": 205,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 8,
+    "page": 7,
     "word": "席",
     "reading": "せき",
     "ruby": "<ruby>席<rt>せき</rt></ruby>",
@@ -3436,14 +3324,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Because the train was crowded, I couldn't sit in a seat."
   },
   {
-    "id": "n4_v_0213_1",
-    "num": 213,
+    "id": "n4_v_0206_1",
+    "num": 206,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 8,
+    "page": 7,
     "word": "説明",
     "reading": "せつめい",
     "ruby": "<ruby>説明<rt>せつめい</rt></ruby>",
@@ -3452,14 +3340,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Because the teacher explained it simply, I understood it well."
   },
   {
-    "id": "n4_v_0214_1",
-    "num": 214,
+    "id": "n4_v_0207_1",
+    "num": 207,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 8,
+    "page": 7,
     "word": "背中",
     "reading": "せなか",
     "ruby": "<ruby>背中<rt>せなか</rt></ruby>",
@@ -3468,14 +3356,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "When sitting in a chair, keeping your back straight makes you less likely to get tired."
   },
   {
-    "id": "n4_v_0215_1",
-    "num": 215,
+    "id": "n4_v_0208_1",
+    "num": 208,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 8,
+    "page": 7,
     "word": "世話",
     "reading": "せわ",
     "ruby": "<ruby>世話<rt>せわ</rt></ruby>",
@@ -3484,14 +3372,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "While my mother is away, I am supposed to take care of my little sister."
   },
   {
-    "id": "n4_v_0216_1",
-    "num": 216,
+    "id": "n4_v_0209_1",
+    "num": 209,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 8,
+    "page": 7,
     "word": "線",
     "reading": "せん",
     "ruby": "<ruby>線<rt>せん</rt></ruby>",
@@ -3500,14 +3388,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I drew a straight line with a red pen under the important words in the textbook."
   },
   {
-    "id": "n4_v_0217_1",
-    "num": 217,
+    "id": "n4_v_0210_1",
+    "num": 210,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 8,
+    "page": 7,
     "word": "洗濯物",
     "reading": "せんたくもの",
     "ruby": "<ruby>洗濯物<rt>せんたくもの</rt></ruby>",
@@ -3516,8 +3404,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Since it looks like it's going to rain, I brought the laundry from outside into the room."
   },
   {
-    "id": "n4_v_0218_1",
-    "num": 218,
+    "id": "n4_v_0211_1",
+    "num": 211,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -3532,8 +3420,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "A senior student at my university kindly gave me advice on how to study."
   },
   {
-    "id": "n4_v_0219_1",
-    "num": 219,
+    "id": "n4_v_0212_1",
+    "num": 212,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -3548,8 +3436,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "My older sister's major at university is Japanese culture."
   },
   {
-    "id": "n4_v_0220_1",
-    "num": 220,
+    "id": "n4_v_0213_1",
+    "num": 213,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -3564,8 +3452,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "When you come to the neighborhood, please by all means come visit our house too."
   },
   {
-    "id": "n4_v_0221_1",
-    "num": 221,
+    "id": "n4_v_0214_1",
+    "num": 214,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -3580,8 +3468,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Because I went to bed early yesterday, I am not sleepy at all today."
   },
   {
-    "id": "n4_v_0222_1",
-    "num": 222,
+    "id": "n4_v_0215_1",
+    "num": 215,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -3596,8 +3484,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Whenever you are in trouble, please consult with me anytime."
   },
   {
-    "id": "n4_v_0223_1",
-    "num": 223,
+    "id": "n4_v_0216_1",
+    "num": 216,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -3612,8 +3500,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "After graduating from university next spring, I intend to return to my hometown and work."
   },
   {
-    "id": "n4_v_0224_1",
-    "num": 224,
+    "id": "n4_v_0217_1",
+    "num": 217,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -3628,8 +3516,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "My grandfather is turning eighty, but he works energetically in the field every day."
   },
   {
-    "id": "n4_v_0225_1",
-    "num": 225,
+    "id": "n4_v_0218_1",
+    "num": 218,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -3644,8 +3532,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "We always decorate the entrance with seasonal flowers grown by my grandmother in the garden."
   },
   {
-    "id": "n4_v_0226_1",
-    "num": 226,
+    "id": "n4_v_0219_1",
+    "num": 219,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -3660,8 +3548,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "The roads were congested this morning. Because of that, the arrival of the bus was delayed."
   },
   {
-    "id": "n4_v_0227_1",
-    "num": 227,
+    "id": "n4_v_0220_1",
+    "num": 220,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -3676,8 +3564,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "This room is close to the station, and moreover, it gets great sunlight."
   },
   {
-    "id": "n4_v_0228_1",
-    "num": 228,
+    "id": "n4_v_0221_1",
+    "num": 221,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -3692,8 +3580,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Since I had studied well for today's test, it was not all that difficult."
   },
   {
-    "id": "n4_v_0229_1",
-    "num": 229,
+    "id": "n4_v_0222_1",
+    "num": 222,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -3708,8 +3596,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "It has started getting dark outside, so let's head home soon."
   },
   {
-    "id": "n4_v_0230_1",
-    "num": 230,
+    "id": "n4_v_0223_1",
+    "num": 223,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -3724,8 +3612,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "There is still plenty of time, so you do not need to hurry that much."
   },
   {
-    "id": "n4_v_0231_1",
-    "num": 231,
+    "id": "n4_v_0224_1",
+    "num": 224,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -3740,8 +3628,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "My injury has completely healed, and I can finally leave the hospital next Monday."
   },
   {
-    "id": "n4_v_0232_1",
-    "num": 232,
+    "id": "n4_v_0225_1",
+    "num": 225,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -3756,8 +3644,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Because a strong typhoon is approaching, I brought the flowerpots in the garden inside the house."
   },
   {
-    "id": "n4_v_0233_1",
-    "num": 233,
+    "id": "n4_v_0226_1",
+    "num": 226,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -3772,8 +3660,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "If I remember correctly, I think his birthday is on the fifteenth of next month."
   },
   {
-    "id": "n4_v_0234_1",
-    "num": 234,
+    "id": "n4_v_0227_1",
+    "num": 227,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -3788,8 +3676,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "My grandmother's house has a spacious tatami room."
   },
   {
-    "id": "n4_v_0235_1",
-    "num": 235,
+    "id": "n4_v_0228_1",
+    "num": 228,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -3804,8 +3692,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I like fruits very much, for example apples and mandarin oranges."
   },
   {
-    "id": "n4_v_0236_1",
-    "num": 236,
+    "id": "n4_v_0229_1",
+    "num": 229,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -3820,8 +3708,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Please return books you have finished reading to their original shelf rather than leaving them on the desk."
   },
   {
-    "id": "n4_v_0237_1",
-    "num": 237,
+    "id": "n4_v_0230_1",
+    "num": 230,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -3836,8 +3724,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I am already looking forward to going to a hot spring with my family during next month's holidays."
   },
   {
-    "id": "n4_v_0238_1",
-    "num": 238,
+    "id": "n4_v_0231_1",
+    "num": 231,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -3852,8 +3740,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I usually cook at home, but occasionally I also eat out."
   },
   {
-    "id": "n4_v_0239_1",
-    "num": 239,
+    "id": "n4_v_0232_1",
+    "num": 232,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -3868,8 +3756,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "For the sake of my family's health, I make well-balanced meals every day."
   },
   {
-    "id": "n4_v_0240_1",
-    "num": 240,
+    "id": "n4_v_0233_1",
+    "num": 233,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -3884,14 +3772,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "My older sister became a university student this year and commutes to campus by train every day."
   },
   {
-    "id": "n4_v_0241_1",
-    "num": 241,
+    "id": "n4_v_0234_1",
+    "num": 234,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 9,
+    "page": 8,
     "word": "大事",
     "reading": "だいじ",
     "ruby": "<ruby>大事<rt>だいじ</rt></ruby>",
@@ -3900,14 +3788,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Because this watch was given to me by my grandfather, I have always used it with great care."
   },
   {
-    "id": "n4_v_0242_1",
-    "num": 242,
+    "id": "n4_v_0235_1",
+    "num": 235,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 9,
+    "page": 8,
     "word": "大体",
     "reading": "だいたい",
     "ruby": "<ruby>大体<rt>だいたい</rt></ruby>",
@@ -3916,14 +3804,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Preparations for tomorrow's trip are mostly finished."
   },
   {
-    "id": "n4_v_0243_1",
-    "num": 243,
+    "id": "n4_v_0236_1",
+    "num": 236,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 9,
+    "page": 8,
     "word": "大分",
     "reading": "だいぶ",
     "ruby": "<ruby>大分<rt>だいぶ</rt></ruby>",
@@ -3932,14 +3820,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "After taking medicine and resting well, my fever went down and I felt much better."
   },
   {
-    "id": "n4_v_0244_1",
-    "num": 244,
+    "id": "n4_v_0237_1",
+    "num": 237,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 9,
+    "page": 8,
     "word": "だから",
     "reading": "だから",
     "ruby": "だから",
@@ -3948,14 +3836,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "It has been raining heavily since morning today. Therefore, the match is canceled."
   },
   {
-    "id": "n4_v_0245_1",
-    "num": 245,
+    "id": "n4_v_0238_1",
+    "num": 238,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 9,
+    "page": 8,
     "word": "建て",
     "reading": "だて",
     "ruby": "<ruby>建<rt>だ</rt></ruby>て",
@@ -3964,14 +3852,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "A new five-story library was built near the station."
   },
   {
-    "id": "n4_v_0246_1",
-    "num": 246,
+    "id": "n4_v_0239_1",
+    "num": 239,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 9,
+    "page": 8,
     "word": "だめ",
     "reading": "だめ",
     "ruby": "だめ",
@@ -3980,14 +3868,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "You must not write in library books with a pen."
   },
   {
-    "id": "n4_v_0247_1",
-    "num": 247,
+    "id": "n4_v_0240_1",
+    "num": 240,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 9,
+    "page": 8,
     "word": "男性",
     "reading": "だんせい",
     "ruby": "<ruby>男性<rt>だんせい</rt></ruby>",
@@ -3996,8 +3884,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "That man wearing black glasses is the new math teacher."
   },
   {
-    "id": "n4_v_0248_1",
-    "num": 248,
+    "id": "n4_v_0241_1",
+    "num": 241,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -4012,8 +3900,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Because it is snowing and cold outside, I turned on the room heating to make it warm."
   },
   {
-    "id": "n4_v_0249_1",
-    "num": 249,
+    "id": "n4_v_0242_1",
+    "num": 242,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -4028,8 +3916,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I cut my finger slightly on paper and it bled, so I immediately put on a bandage."
   },
   {
-    "id": "n4_v_0250_1",
-    "num": 250,
+    "id": "n4_v_0243_1",
+    "num": 243,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -4044,8 +3932,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Even a heavy desk that cannot be moved alone can be carried if everyone combines their strength."
   },
   {
-    "id": "n4_v_0251_1",
-    "num": 251,
+    "id": "n4_v_0244_1",
+    "num": 244,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -4060,8 +3948,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "No matter how many times I explained, my younger brother would not listen to me at all."
   },
   {
-    "id": "n4_v_0252_1",
-    "num": 252,
+    "id": "n4_v_0245_1",
+    "num": 245,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -4076,8 +3964,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Little Hanako next door always greets me cheerfully."
   },
   {
-    "id": "n4_v_0253_1",
-    "num": 253,
+    "id": "n4_v_0246_1",
+    "num": 246,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -4092,8 +3980,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Because the road is dark, please walk carefully and watch out for cars."
   },
   {
-    "id": "n4_v_0254_1",
-    "num": 254,
+    "id": "n4_v_0247_1",
+    "num": 247,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -4108,8 +3996,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "The junior high school I attended was a quiet school near the mountains."
   },
   {
-    "id": "n4_v_0255_1",
-    "num": 255,
+    "id": "n4_v_0248_1",
+    "num": 248,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -4124,8 +4012,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I got a flu vaccination shot at the hospital."
   },
   {
-    "id": "n4_v_0256_1",
-    "num": 256,
+    "id": "n4_v_0249_1",
+    "num": 249,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -4140,40 +4028,24 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I parked the car in the supermarket's spacious parking lot and went shopping."
   },
   {
-    "id": "n4_v_0257_1",
-    "num": 257,
+    "id": "n4_v_0250_1",
+    "num": 250,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
     "page": 9,
-    "word": "ついて",
-    "reading": "ついて",
-    "ruby": "ついて",
-    "meaning": "about, concerning",
-    "ex_ja": "<ruby>日本<rt>にほん</rt></ruby>の<ruby>文化<rt>ぶんか</rt></ruby>について、<ruby>図書館<rt>としょかん</rt></ruby>の<ruby>本<rt>ほん</rt></ruby>で<ruby>調<rt>しら</rt></ruby>べました。",
-    "ex_en": "I researched Japanese culture using books at the library."
-  },
-  {
-    "id": "n4_v_0258_1",
-    "num": 258,
-    "cat_id": 1,
-    "cat_name": "名詞 [N4基本]",
-    "cat_short": "名詞",
-    "cat_group": "初級語彙マスター",
-    "color": "blue",
-    "page": 9,
-    "word": "つき",
+    "word": "月",
     "reading": "つき",
-    "ruby": "つき",
+    "ruby": "<ruby>月<rt>つき</rt></ruby>",
     "meaning": "moon",
-    "ex_ja": "<ruby>今夜<rt>こんや</rt></ruby>は<ruby>雲<rt>くも</rt></ruby>が<ruby>一つ<rt>ひとつ</rt></ruby>もなくて、まんまるできれいなつきが<ruby>見<rt>み</rt></ruby>えます。",
-    "ex_en": "There is not a single cloud tonight, and a perfectly round, beautiful moon can be seen."
+    "ex_ja": "<ruby>今夜<rt>こんや</rt></ruby>は<ruby>雲<rt>くも</rt></ruby>が<ruby>一<rt>ひと</rt></ruby>つもなくて、<ruby>丸<rt>まる</rt></ruby>くてきれいな<ruby>月<rt>つき</rt></ruby>が<ruby>見<rt>み</rt></ruby>えます。",
+    "ex_en": "There is not a single cloud tonight, and we can see a round, beautiful moon."
   },
   {
-    "id": "n4_v_0259_1",
-    "num": 259,
+    "id": "n4_v_0251_1",
+    "num": 251,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -4188,8 +4060,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Next Tuesday is inconvenient for me, so could you change it to Wednesday?"
   },
   {
-    "id": "n4_v_0260_1",
-    "num": 260,
+    "id": "n4_v_0252_1",
+    "num": 252,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -4204,8 +4076,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "On Sundays, I go shopping and take walks in the park together with my wife."
   },
   {
-    "id": "n4_v_0261_1",
-    "num": 261,
+    "id": "n4_v_0253_1",
+    "num": 253,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -4220,8 +4092,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "The shop staff always speak to me in polite language."
   },
   {
-    "id": "n4_v_0262_1",
-    "num": 262,
+    "id": "n4_v_0254_1",
+    "num": 254,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -4236,8 +4108,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Both the size and brightness of this room are just suitable for studying."
   },
   {
-    "id": "n4_v_0263_1",
-    "num": 263,
+    "id": "n4_v_0255_1",
+    "num": 255,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -4252,8 +4124,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Because my hands get cold on winter mornings, I put on warm gloves and go out."
   },
   {
-    "id": "n4_v_0264_1",
-    "num": 264,
+    "id": "n4_v_0256_1",
+    "num": 256,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -4268,8 +4140,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I went on a trip to Nara and visited many old, historic temples."
   },
   {
-    "id": "n4_v_0265_1",
-    "num": 265,
+    "id": "n4_v_0257_1",
+    "num": 257,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -4284,8 +4156,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "On this math test, I was able to get a high score of ninety points."
   },
   {
-    "id": "n4_v_0266_1",
-    "num": 266,
+    "id": "n4_v_0258_1",
+    "num": 258,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -4300,8 +4172,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Because the shirt size did not fit, I asked the shop assistant for another one."
   },
   {
-    "id": "n4_v_0267_1",
-    "num": 267,
+    "id": "n4_v_0259_1",
+    "num": 259,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -4316,8 +4188,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "According to the morning weather forecast, it will rain in the afternoon, so I will bring an umbrella."
   },
   {
-    "id": "n4_v_0268_1",
-    "num": 268,
+    "id": "n4_v_0260_1",
+    "num": 260,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -4332,8 +4204,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "On the weekend, I invited a friend and went to see the painting exhibition at the city art museum."
   },
   {
-    "id": "n4_v_0269_1",
-    "num": 269,
+    "id": "n4_v_0261_1",
+    "num": 261,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -4348,8 +4220,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "For my health, I try to eat as many vegetables as possible every day."
   },
   {
-    "id": "n4_v_0270_1",
-    "num": 270,
+    "id": "n4_v_0262_1",
+    "num": 262,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -4364,30 +4236,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Because the room started getting dark, I turned on the electric light."
   },
   {
-    "id": "n4_v_0271_1",
-    "num": 271,
+    "id": "n4_v_0263_1",
+    "num": 263,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 10,
-    "word": "電報",
-    "reading": "でんぽう",
-    "ruby": "<ruby>電報<rt>でんぽう</rt></ruby>",
-    "meaning": "telegram",
-    "ex_ja": "<ruby>友人<rt>ゆうじん</rt></ruby>の<ruby>結婚式<rt>けっこんしき</rt></ruby>に<ruby>出席<rt>しゅっせき</rt></ruby>できなかったので、お<ruby>祝<rt>いわ</rt></ruby>いの<ruby>電報<rt>でんぽう</rt></ruby>を<ruby>送<rt>おく</rt></ruby>りました。",
-    "ex_en": "Because I could not attend my friend's wedding ceremony, I sent a congratulatory telegram."
-  },
-  {
-    "id": "n4_v_0272_1",
-    "num": 272,
-    "cat_id": 1,
-    "cat_name": "名詞 [N4基本]",
-    "cat_short": "名詞",
-    "cat_group": "初級語彙マスター",
-    "color": "blue",
-    "page": 10,
+    "page": 9,
     "word": "特に",
     "reading": "とくに",
     "ruby": "<ruby>特<rt>とく</rt></ruby>に",
@@ -4396,14 +4252,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Among the seasons, I especially like spring best when the cherry blossoms bloom."
   },
   {
-    "id": "n4_v_0273_1",
-    "num": 273,
+    "id": "n4_v_0264_1",
+    "num": 264,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 10,
+    "page": 9,
     "word": "特別",
     "reading": "とくべつ",
     "ruby": "<ruby>特別<rt>とくべつ</rt></ruby>",
@@ -4412,14 +4268,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "On my mother's birthday, we made a more special meal than usual and celebrated together."
   },
   {
-    "id": "n4_v_0274_1",
-    "num": 274,
+    "id": "n4_v_0265_1",
+    "num": 265,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 10,
+    "page": 9,
     "word": "とこや",
     "reading": "とこや",
     "ruby": "とこや",
@@ -4428,14 +4284,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "On Sunday morning, I had my hair cut short at the neighborhood barbershop."
   },
   {
-    "id": "n4_v_0275_1",
-    "num": 275,
+    "id": "n4_v_0266_1",
+    "num": 266,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 10,
+    "page": 9,
     "word": "途中",
     "reading": "とちゅう",
     "ruby": "<ruby>途中<rt>とちゅう</rt></ruby>",
@@ -4444,14 +4300,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "On the way to school, I met my elementary school teacher for the first time in a long while."
   },
   {
-    "id": "n4_v_0276_1",
-    "num": 276,
+    "id": "n4_v_0267_1",
+    "num": 267,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 10,
+    "page": 9,
     "word": "特急",
     "reading": "とっきゅう",
     "ruby": "<ruby>特急<rt>とっきゅう</rt></ruby>",
@@ -4460,14 +4316,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "If you take the limited express train, you can get there from Tokyo in about an hour."
   },
   {
-    "id": "n4_v_0277_1",
-    "num": 277,
+    "id": "n4_v_0268_1",
+    "num": 268,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 10,
+    "page": 9,
     "word": "道具",
     "reading": "どうぐ",
     "ruby": "<ruby>道具<rt>どうぐ</rt></ruby>",
@@ -4476,14 +4332,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Tools used for cooking and cleaning are washed clean and put away after use."
   },
   {
-    "id": "n4_v_0278_1",
-    "num": 278,
+    "id": "n4_v_0269_1",
+    "num": 269,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 10,
+    "page": 9,
     "word": "動物園",
     "reading": "どうぶつえん",
     "ruby": "<ruby>動物園<rt>どうぶつえん</rt></ruby>",
@@ -4492,30 +4348,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "On Sunday, my family went to the zoo and saw big elephants and giraffes."
   },
   {
-    "id": "n4_v_0279_1",
-    "num": 279,
+    "id": "n4_v_0270_1",
+    "num": 270,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 10,
-    "word": "泥棒",
-    "reading": "どろぼう",
-    "ruby": "<ruby>泥棒<rt>どろぼう</rt></ruby>",
-    "meaning": "thief",
-    "ex_ja": "<ruby>家<rt>いえ</rt></ruby>に<ruby>泥棒<rt>どろぼう</rt></ruby>が<ruby>入<rt>はい</rt></ruby>らないように、<ruby>出<rt>で</rt></ruby>かけるときは<ruby>必<rt>かなら</rt></ruby>ず<ruby>鍵<rt>かぎ</rt></ruby>をかけます。",
-    "ex_en": "So that a thief does not break into the house, I always lock the door when going out."
-  },
-  {
-    "id": "n4_v_0280_1",
-    "num": 280,
-    "cat_id": 1,
-    "cat_name": "名詞 [N4基本]",
-    "cat_short": "名詞",
-    "cat_group": "初級語彙マスター",
-    "color": "blue",
-    "page": 10,
+    "page": 9,
     "word": "どんどん",
     "reading": "どんどん",
     "ruby": "どんどん",
@@ -4524,8 +4364,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "As I continued practicing every day, my Japanese got better and better."
   },
   {
-    "id": "n4_v_0281_1",
-    "num": 281,
+    "id": "n4_v_0271_1",
+    "num": 271,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -4540,8 +4380,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Because the bus did not come easily, I decided to walk to the station."
   },
   {
-    "id": "n4_v_0282_1",
-    "num": 282,
+    "id": "n4_v_0272_1",
+    "num": 272,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -4556,8 +4396,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Listening to the teacher's explanation, I was convinced, thinking, “I see, so that's how it is.”"
   },
   {
-    "id": "n4_v_0283_1",
-    "num": 283,
+    "id": "n4_v_0273_1",
+    "num": 273,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -4572,8 +4412,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "My family lives in a two-story house with a cherry tree in the garden."
   },
   {
-    "id": "n4_v_0284_1",
-    "num": 284,
+    "id": "n4_v_0274_1",
+    "num": 274,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -4588,8 +4428,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "For my Japanese studies, I write a short diary entry every night before going to bed."
   },
   {
-    "id": "n4_v_0285_1",
-    "num": 285,
+    "id": "n4_v_0275_1",
+    "num": 275,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -4604,8 +4444,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "It was decided that my grandmother would be hospitalized for just three days for a checkup."
   },
   {
-    "id": "n4_v_0286_1",
-    "num": 286,
+    "id": "n4_v_0276_1",
+    "num": 276,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -4620,8 +4460,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "To enter university next spring, I am studying earnestly every day."
   },
   {
-    "id": "n4_v_0287_1",
-    "num": 287,
+    "id": "n4_v_0277_1",
+    "num": 277,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -4636,8 +4476,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "My younger sister takes great care of the cute doll bought for her on her birthday."
   },
   {
-    "id": "n4_v_0288_1",
-    "num": 288,
+    "id": "n4_v_0278_1",
+    "num": 278,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -4652,8 +4492,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Even though this fruit is very sweet and delicious, I am glad the price is low."
   },
   {
-    "id": "n4_v_0289_1",
-    "num": 289,
+    "id": "n4_v_0279_1",
+    "num": 279,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -4668,8 +4508,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "The students were earnestly studying for their exams at the library."
   },
   {
-    "id": "n4_v_0290_1",
-    "num": 290,
+    "id": "n4_v_0280_1",
+    "num": 280,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -4684,8 +4524,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Because I caught a cold and have a slight fever, I will drink warm soup and go to bed today."
   },
   {
-    "id": "n4_v_0291_1",
-    "num": 291,
+    "id": "n4_v_0281_1",
+    "num": 281,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -4700,8 +4540,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I forgot to set the alarm clock and overslept this morning."
   },
   {
-    "id": "n4_v_0292_1",
-    "num": 292,
+    "id": "n4_v_0282_1",
+    "num": 282,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -4716,8 +4556,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I caught a cold yesterday, and my throat hurts a little."
   },
   {
-    "id": "n4_v_0293_1",
-    "num": 293,
+    "id": "n4_v_0283_1",
+    "num": 283,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -4732,8 +4572,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "My younger brother loves vehicles such as trains and buses, and often takes photos of them."
   },
   {
-    "id": "n4_v_0294_1",
-    "num": 294,
+    "id": "n4_v_0284_1",
+    "num": 284,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -4748,8 +4588,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "When autumn comes, the leaves of the mountain trees turn red and yellow and are very pretty."
   },
   {
-    "id": "n4_v_0295_1",
-    "num": 295,
+    "id": "n4_v_0285_1",
+    "num": 285,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -4764,8 +4604,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I humbly viewed the wonderful painting drawn by the teacher at the exhibition."
   },
   {
-    "id": "n4_v_0296_1",
-    "num": 296,
+    "id": "n4_v_0286_1",
+    "num": 286,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -4780,8 +4620,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Because my tooth hurts, I am going to the dentist in the afternoon."
   },
   {
-    "id": "n4_v_0297_1",
-    "num": 297,
+    "id": "n4_v_0287_1",
+    "num": 287,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -4796,8 +4636,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Mr. Tanaka should arrive here soon, so let's wait a little longer."
   },
   {
-    "id": "n4_v_0298_1",
-    "num": 298,
+    "id": "n4_v_0288_1",
+    "num": 288,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -4812,8 +4652,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "After listening to the audio and practicing every day, my English pronunciation became clear."
   },
   {
-    "id": "n4_v_0299_1",
-    "num": 299,
+    "id": "n4_v_0289_1",
+    "num": 289,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -4828,8 +4668,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Spring came and the cherry blossoms were in full bloom, so we had cherry-blossom viewing in the park on the weekend."
   },
   {
-    "id": "n4_v_0300_1",
-    "num": 300,
+    "id": "n4_v_0290_1",
+    "num": 290,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -4844,14 +4684,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "During the cool morning hours, I took a walk through the quiet woods behind my house."
   },
   {
-    "id": "n4_v_0301_1",
-    "num": 301,
+    "id": "n4_v_0291_1",
+    "num": 291,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 11,
+    "page": 10,
     "word": "反対",
     "reading": "はんたい",
     "ruby": "<ruby>反対<rt>はんたい</rt></ruby>",
@@ -4860,14 +4700,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "When I got on in a hurry, it was a train going in the opposite direction, so I got off at the next station."
   },
   {
-    "id": "n4_v_0302_1",
-    "num": 302,
+    "id": "n4_v_0292_1",
+    "num": 292,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 11,
+    "page": 10,
     "word": "場合",
     "reading": "ばあい",
     "ruby": "<ruby>場合<rt>ばあい</rt></ruby>",
@@ -4876,14 +4716,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "In case it rains tomorrow, the match will be moved to next week."
   },
   {
-    "id": "n4_v_0303_1",
-    "num": 303,
+    "id": "n4_v_0293_1",
+    "num": 293,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 11,
+    "page": 10,
     "word": "倍",
     "reading": "ばい",
     "ruby": "<ruby>倍<rt>ばい</rt></ruby>",
@@ -4892,14 +4732,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "During the consecutive holidays, the roads were congested, and it took twice the usual time."
   },
   {
-    "id": "n4_v_0304_1",
-    "num": 304,
+    "id": "n4_v_0294_1",
+    "num": 294,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 11,
+    "page": 10,
     "word": "場所",
     "reading": "ばしょ",
     "ruby": "<ruby>場所<rt>ばしょ</rt></ruby>",
@@ -4908,14 +4748,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Please tell me the time and location of the party once more."
   },
   {
-    "id": "n4_v_0305_1",
-    "num": 305,
+    "id": "n4_v_0295_1",
+    "num": 295,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 11,
+    "page": 10,
     "word": "番組",
     "reading": "ばんぐみ",
     "ruby": "<ruby>番組<rt>ばんぐみ</rt></ruby>",
@@ -4924,14 +4764,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I like watching the animal program broadcast every Sunday night with my family."
   },
   {
-    "id": "n4_v_0306_1",
-    "num": 306,
+    "id": "n4_v_0296_1",
+    "num": 296,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 11,
+    "page": 10,
     "word": "日",
     "reading": "ひ",
     "ruby": "<ruby>日<rt>ひ</rt></ruby>",
@@ -4940,14 +4780,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "In winter the days get shorter, so it already gets dark outside around five in the evening."
   },
   {
-    "id": "n4_v_0307_1",
-    "num": 307,
+    "id": "n4_v_0297_1",
+    "num": 297,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 11,
+    "page": 10,
     "word": "火",
     "reading": "ひ",
     "ruby": "<ruby>火<rt>ひ</rt></ruby>",
@@ -4956,14 +4796,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "When I finish cooking, I always make sure that the gas fire is turned off."
   },
   {
-    "id": "n4_v_0308_1",
-    "num": 308,
+    "id": "n4_v_0298_1",
+    "num": 298,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 11,
+    "page": 10,
     "word": "引き出し",
     "reading": "ひきだし",
     "ruby": "<ruby>引<rt>ひ</rt></ruby>き<ruby>出<rt>だ</rt></ruby>し",
@@ -4972,14 +4812,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "The scissors and glue are in the top drawer of the desk."
   },
   {
-    "id": "n4_v_0309_1",
-    "num": 309,
+    "id": "n4_v_0299_1",
+    "num": 299,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 11,
+    "page": 10,
     "word": "ひげ",
     "reading": "ひげ",
     "ruby": "ひげ",
@@ -4988,14 +4828,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "The man with a beard standing over there is the music teacher."
   },
   {
-    "id": "n4_v_0310_1",
-    "num": 310,
+    "id": "n4_v_0300_1",
+    "num": 300,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 11,
+    "page": 10,
     "word": "飛行場",
     "reading": "ひこうじょう",
     "ruby": "<ruby>飛行場<rt>ひこうじょう</rt></ruby>",
@@ -5004,8 +4844,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Tomorrow morning, I am going to the airport to pick up my friend."
   },
   {
-    "id": "n4_v_0311_1",
-    "num": 311,
+    "id": "n4_v_0301_1",
+    "num": 301,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -5020,8 +4860,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "The view of the morning sun and clouds seen from the top of this mountain is extremely beautiful."
   },
   {
-    "id": "n4_v_0312_1",
-    "num": 312,
+    "id": "n4_v_0302_1",
+    "num": 302,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -5036,8 +4876,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I put the things necessary for the trip into my bag so I wouldn't forget them."
   },
   {
-    "id": "n4_v_0313_1",
-    "num": 313,
+    "id": "n4_v_0303_1",
+    "num": 303,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -5052,8 +4892,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Even though it was warm during the daytime, it suddenly got chilly at night."
   },
   {
-    "id": "n4_v_0314_1",
-    "num": 314,
+    "id": "n4_v_0304_1",
+    "num": 304,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -5068,8 +4908,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "During the school lunch break, I eat my boxed lunch while chatting with friends in the classroom."
   },
   {
-    "id": "n4_v_0315_1",
-    "num": 315,
+    "id": "n4_v_0305_1",
+    "num": 305,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -5084,8 +4924,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "On my day off, I went to the art museum in the park and looked at famous paintings."
   },
   {
-    "id": "n4_v_0316_1",
-    "num": 316,
+    "id": "n4_v_0306_1",
+    "num": 306,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -5100,8 +4940,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "How to use this machine is a little complicated, but you'll get used to it soon."
   },
   {
-    "id": "n4_v_0317_1",
-    "num": 317,
+    "id": "n4_v_0307_1",
+    "num": 307,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -5116,8 +4956,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "So as not to forget the grammar I learned today, I reviewed it after returning home."
   },
   {
-    "id": "n4_v_0318_1",
-    "num": 318,
+    "id": "n4_v_0308_1",
+    "num": 308,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -5132,8 +4972,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Because the express train skips some stations, I took the local train."
   },
   {
-    "id": "n4_v_0319_1",
-    "num": 319,
+    "id": "n4_v_0309_1",
+    "num": 309,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -5148,8 +4988,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I can sleep better on a futon than on a bed."
   },
   {
-    "id": "n4_v_0320_1",
-    "num": 320,
+    "id": "n4_v_0310_1",
+    "num": 310,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -5164,8 +5004,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Riding in a small wooden boat, we moved slowly across the quiet lake."
   },
   {
-    "id": "n4_v_0321_1",
-    "num": 321,
+    "id": "n4_v_0311_1",
+    "num": 311,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -5180,8 +5020,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "In this area, the number of buses decreases at night, so it is a little inconvenient."
   },
   {
-    "id": "n4_v_0322_1",
-    "num": 322,
+    "id": "n4_v_0312_1",
+    "num": 312,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -5196,8 +5036,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "There was a polite explanation from the department manager regarding how to proceed with the new work."
   },
   {
-    "id": "n4_v_0323_1",
-    "num": 323,
+    "id": "n4_v_0313_1",
+    "num": 313,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -5212,8 +5052,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I am very interested in Japanese culture."
   },
   {
-    "id": "n4_v_0324_1",
-    "num": 324,
+    "id": "n4_v_0314_1",
+    "num": 314,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -5228,8 +5068,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "At university, I would like to study modern Japanese literature in depth."
   },
   {
-    "id": "n4_v_0325_1",
-    "num": 325,
+    "id": "n4_v_0315_1",
+    "num": 315,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -5244,8 +5084,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Let's thoroughly practice not only new vocabulary, but also how to use grammar."
   },
   {
-    "id": "n4_v_0326_1",
-    "num": 326,
+    "id": "n4_v_0316_1",
+    "num": 316,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -5260,8 +5100,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Because my computer was making a strange sound, I had someone at the shop look at it."
   },
   {
-    "id": "n4_v_0327_1",
-    "num": 327,
+    "id": "n4_v_0317_1",
+    "num": 317,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -5276,8 +5116,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I politely wrote a thank-you reply to the email I received from my teacher."
   },
   {
-    "id": "n4_v_0328_1",
-    "num": 328,
+    "id": "n4_v_0318_1",
+    "num": 318,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -5292,8 +5132,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Because this red pen is out of ink, please use a different pen."
   },
   {
-    "id": "n4_v_0329_1",
-    "num": 329,
+    "id": "n4_v_0319_1",
+    "num": 319,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -5308,8 +5148,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Starting at seven o'clock tomorrow evening, a special music program will be broadcast on television."
   },
   {
-    "id": "n4_v_0330_1",
-    "num": 330,
+    "id": "n4_v_0320_1",
+    "num": 320,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -5324,14 +5164,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Before going to a foreign country, I look up that country's laws in advance."
   },
   {
-    "id": "n4_v_0331_1",
-    "num": 331,
+    "id": "n4_v_0321_1",
+    "num": 321,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 12,
+    "page": 11,
     "word": "星",
     "reading": "ほし",
     "ruby": "<ruby>星<rt>ほし</rt></ruby>",
@@ -5340,14 +5180,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Because there are no clouds tonight, many stars are visible in the sky."
   },
   {
-    "id": "n4_v_0332_1",
-    "num": 332,
+    "id": "n4_v_0322_1",
+    "num": 322,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 12,
+    "page": 11,
     "word": "ほとんど",
     "reading": "ほとんど",
     "ruby": "ほとんど",
@@ -5356,14 +5196,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Because I woke up early on my morning off, my homework was almost all finished in the morning."
   },
   {
-    "id": "n4_v_0333_1",
-    "num": 333,
+    "id": "n4_v_0323_1",
+    "num": 323,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 12,
+    "page": 11,
     "word": "ほど",
     "reading": "ほど",
     "ruby": "ほど",
@@ -5372,14 +5212,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "This winter is not as cold as last year, so it is easy to get by."
   },
   {
-    "id": "n4_v_0334_1",
-    "num": 334,
+    "id": "n4_v_0324_1",
+    "num": 324,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 12,
+    "page": 11,
     "word": "翻訳",
     "reading": "ほんやく",
     "ruby": "<ruby>翻訳<rt>ほんやく</rt></ruby>",
@@ -5388,14 +5228,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Famous foreign picture books have been translated into Japanese and are lined up at the bookstore."
   },
   {
-    "id": "n4_v_0335_1",
-    "num": 335,
+    "id": "n4_v_0325_1",
+    "num": 325,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 12,
+    "page": 11,
     "word": "貿易",
     "reading": "ぼうえき",
     "ruby": "<ruby>貿易<rt>ぼうえき</rt></ruby>",
@@ -5404,14 +5244,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Japan actively conducts trade with foreign countries."
   },
   {
-    "id": "n4_v_0336_1",
-    "num": 336,
+    "id": "n4_v_0326_1",
+    "num": 326,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 12,
+    "page": 11,
     "word": "僕",
     "reading": "ぼく",
     "ruby": "<ruby>僕<rt>ぼく</rt></ruby>",
@@ -5420,14 +5260,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "My hobby is playing the guitar on my days off."
   },
   {
-    "id": "n4_v_0337_1",
-    "num": 337,
+    "id": "n4_v_0327_1",
+    "num": 327,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 12,
+    "page": 11,
     "word": "まじめ",
     "reading": "まじめ",
     "ruby": "まじめ",
@@ -5436,14 +5276,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Mr. Tanaka always studies Japanese earnestly."
   },
   {
-    "id": "n4_v_0338_1",
-    "num": 338,
+    "id": "n4_v_0328_1",
+    "num": 328,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 12,
+    "page": 11,
     "word": "まず",
     "reading": "まず",
     "ruby": "まず",
@@ -5452,14 +5292,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "When you get home, let's wash our hands clean first of all."
   },
   {
-    "id": "n4_v_0339_1",
-    "num": 339,
+    "id": "n4_v_0329_1",
+    "num": 329,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 12,
+    "page": 11,
     "word": "または",
     "reading": "または",
     "ruby": "または",
@@ -5468,14 +5308,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Please write your name with a black ballpoint pen or a pencil."
   },
   {
-    "id": "n4_v_0340_1",
-    "num": 340,
+    "id": "n4_v_0330_1",
+    "num": 330,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 12,
+    "page": 11,
     "word": "まま",
     "reading": "まま",
     "ruby": "まま",
@@ -5484,8 +5324,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "It will get cold if you leave the train window open."
   },
   {
-    "id": "n4_v_0341_1",
-    "num": 341,
+    "id": "n4_v_0331_1",
+    "num": 331,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -5500,8 +5340,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "My younger brother loves reading Japanese comics."
   },
   {
-    "id": "n4_v_0342_1",
-    "num": 342,
+    "id": "n4_v_0332_1",
+    "num": 332,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -5516,8 +5356,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I placed a round table in the middle of the room."
   },
   {
-    "id": "n4_v_0343_1",
-    "num": 343,
+    "id": "n4_v_0333_1",
+    "num": 333,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -5532,8 +5372,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "During summer vacation, I went camping at a quiet lake with my family."
   },
   {
-    "id": "n4_v_0344_1",
-    "num": 344,
+    "id": "n4_v_0334_1",
+    "num": 334,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -5548,8 +5388,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Every morning, I drink warm miso soup before going out."
   },
   {
-    "id": "n4_v_0345_1",
-    "num": 345,
+    "id": "n4_v_0335_1",
+    "num": 335,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -5564,8 +5404,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Everyone in the class cleaned the gymnasium together."
   },
   {
-    "id": "n4_v_0346_1",
-    "num": 346,
+    "id": "n4_v_0336_1",
+    "num": 336,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -5580,8 +5420,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "My grandmother often tells me about life in the old days."
   },
   {
-    "id": "n4_v_0347_1",
-    "num": 347,
+    "id": "n4_v_0337_1",
+    "num": 337,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -5596,8 +5436,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "When summer comes, various insects gather on the trees in the park."
   },
   {
-    "id": "n4_v_0348_1",
-    "num": 348,
+    "id": "n4_v_0338_1",
+    "num": 338,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -5612,8 +5452,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "My son became a high school student this spring."
   },
   {
-    "id": "n4_v_0349_1",
-    "num": 349,
+    "id": "n4_v_0339_1",
+    "num": 339,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -5628,8 +5468,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "My daughter happily practices the piano every day."
   },
   {
-    "id": "n4_v_0350_1",
-    "num": 350,
+    "id": "n4_v_0340_1",
+    "num": 340,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -5644,8 +5484,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Since spring break is coming soon, I am making travel plans."
   },
   {
-    "id": "n4_v_0351_1",
-    "num": 351,
+    "id": "n4_v_0341_1",
+    "num": 341,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -5660,8 +5500,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "If it rains tomorrow, I will watch a movie at home."
   },
   {
-    "id": "n4_v_0352_1",
-    "num": 352,
+    "id": "n4_v_0342_1",
+    "num": 342,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -5676,8 +5516,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Not to mention English, I can also speak a little French."
   },
   {
-    "id": "n4_v_0353_1",
-    "num": 353,
+    "id": "n4_v_0343_1",
+    "num": 343,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -5692,8 +5532,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Mt. Fuji is famous as the highest mountain in Japan."
   },
   {
-    "id": "n4_v_0354_1",
-    "num": 354,
+    "id": "n4_v_0344_1",
+    "num": 344,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -5708,8 +5548,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "This white shirt is made of cotton, so it is very comfortable to wear."
   },
   {
-    "id": "n4_v_0355_1",
-    "num": 355,
+    "id": "n4_v_0345_1",
+    "num": 345,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -5724,8 +5564,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I made a promise to watch a movie with my friend on Sunday."
   },
   {
-    "id": "n4_v_0356_1",
-    "num": 356,
+    "id": "n4_v_0346_1",
+    "num": 346,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -5740,8 +5580,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "On a cold night, it feels great to soak slowly in hot water."
   },
   {
-    "id": "n4_v_0357_1",
-    "num": 357,
+    "id": "n4_v_0347_1",
+    "num": 347,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -5756,8 +5596,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Cars made in this factory are exported all over the world."
   },
   {
-    "id": "n4_v_0358_1",
-    "num": 358,
+    "id": "n4_v_0348_1",
+    "num": 348,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -5772,8 +5612,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Japan imports many fruits and vegetables from foreign countries."
   },
   {
-    "id": "n4_v_0359_1",
-    "num": 359,
+    "id": "n4_v_0349_1",
+    "num": 349,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -5788,8 +5628,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I slightly cut my finger while I was cooking."
   },
   {
-    "id": "n4_v_0360_1",
-    "num": 360,
+    "id": "n4_v_0350_1",
+    "num": 350,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -5804,14 +5644,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I gave my mother a beautiful silver ring for her birthday."
   },
   {
-    "id": "n4_v_0361_1",
-    "num": 361,
+    "id": "n4_v_0351_1",
+    "num": 351,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 13,
+    "page": 12,
     "word": "夢",
     "reading": "ゆめ",
     "ruby": "<ruby>夢<rt>ゆめ</rt></ruby>",
@@ -5820,14 +5660,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "My future dream is to open my own bakery."
   },
   {
-    "id": "n4_v_0362_1",
-    "num": 362,
+    "id": "n4_v_0352_1",
+    "num": 352,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 13,
+    "page": 12,
     "word": "用",
     "reading": "よう",
     "ruby": "<ruby>用<rt>よう</rt></ruby>",
@@ -5836,14 +5676,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I have business at the bank today, so I will leave a little early."
   },
   {
-    "id": "n4_v_0363_1",
-    "num": 363,
+    "id": "n4_v_0353_1",
+    "num": 353,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 13,
+    "page": 12,
     "word": "用意",
     "reading": "ようい",
     "ruby": "<ruby>用意<rt>ようい</rt></ruby>",
@@ -5852,14 +5692,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Before the guests arrived, I prepared tea and sweets."
   },
   {
-    "id": "n4_v_0364_1",
-    "num": 364,
+    "id": "n4_v_0354_1",
+    "num": 354,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 13,
+    "page": 12,
     "word": "用事",
     "reading": "ようじ",
     "ruby": "<ruby>用事<rt>ようじ</rt></ruby>",
@@ -5868,14 +5708,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Something urgent came up, so I cannot go to tomorrow's dinner party."
   },
   {
-    "id": "n4_v_0365_1",
-    "num": 365,
+    "id": "n4_v_0355_1",
+    "num": 355,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 13,
+    "page": 12,
     "word": "予習",
     "reading": "よしゅう",
     "ruby": "<ruby>予習<rt>よしゅう</rt></ruby>",
@@ -5884,14 +5724,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Before class, I always prepare by studying the new words in the textbook."
   },
   {
-    "id": "n4_v_0366_1",
-    "num": 366,
+    "id": "n4_v_0356_1",
+    "num": 356,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 13,
+    "page": 12,
     "word": "予定",
     "reading": "よてい",
     "ruby": "<ruby>予定<rt>よてい</rt></ruby>",
@@ -5900,14 +5740,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I wrote next week's schedule in my notebook in advance."
   },
   {
-    "id": "n4_v_0367_1",
-    "num": 367,
+    "id": "n4_v_0357_1",
+    "num": 357,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 13,
+    "page": 12,
     "word": "予約",
     "reading": "よやく",
     "ruby": "<ruby>予約<rt>よやく</rt></ruby>",
@@ -5916,14 +5756,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I reserved a restaurant near the station for four people."
   },
   {
-    "id": "n4_v_0368_1",
-    "num": 368,
+    "id": "n4_v_0358_1",
+    "num": 358,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 13,
+    "page": 12,
     "word": "理由",
     "reading": "りゆう",
     "ruby": "<ruby>理由<rt>りゆう</rt></ruby>",
@@ -5932,14 +5772,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I asked the station attendant the reason why the train was delayed."
   },
   {
-    "id": "n4_v_0369_1",
-    "num": 369,
+    "id": "n4_v_0359_1",
+    "num": 359,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 13,
+    "page": 12,
     "word": "両方",
     "reading": "りょうほう",
     "ruby": "<ruby>両方<rt>りょうほう</rt></ruby>",
@@ -5948,14 +5788,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I like both black tea and coffee, and I drink them every day."
   },
   {
-    "id": "n4_v_0370_1",
-    "num": 370,
+    "id": "n4_v_0360_1",
+    "num": 360,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
     "color": "blue",
-    "page": 13,
+    "page": 12,
     "word": "旅館",
     "reading": "りょかん",
     "ruby": "<ruby>旅館<rt>りょかん</rt></ruby>",
@@ -5964,8 +5804,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "We stayed at an old Japanese inn in Kyoto and bathed in the hot spring."
   },
   {
-    "id": "n4_v_0371_1",
-    "num": 371,
+    "id": "n4_v_0361_1",
+    "num": 361,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -5980,8 +5820,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "On holidays, I often use the city library."
   },
   {
-    "id": "n4_v_0372_1",
-    "num": 372,
+    "id": "n4_v_0362_1",
+    "num": 362,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -5996,8 +5836,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Yesterday afternoon, I happened to be away from home when the package arrived."
   },
   {
-    "id": "n4_v_0373_1",
-    "num": 373,
+    "id": "n4_v_0363_1",
+    "num": 363,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -6012,8 +5852,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Because it was very hot outside, I turned on the room's air conditioner."
   },
   {
-    "id": "n4_v_0374_1",
-    "num": 374,
+    "id": "n4_v_0364_1",
+    "num": 364,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -6028,8 +5868,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I am researching old Japanese castles and history in books."
   },
   {
-    "id": "n4_v_0375_1",
-    "num": 375,
+    "id": "n4_v_0365_1",
+    "num": 365,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -6044,8 +5884,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Please contact me by phone right away when you arrive at the station."
   },
   {
-    "id": "n4_v_0376_1",
-    "num": 376,
+    "id": "n4_v_0366_1",
+    "num": 366,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -6060,8 +5900,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I do not understand the reason why she suddenly went home."
   },
   {
-    "id": "n4_v_0377_1",
-    "num": 377,
+    "id": "n4_v_0367_1",
+    "num": 367,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -6076,8 +5916,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Before getting off the train, let's check to make sure nothing is left behind."
   },
   {
-    "id": "n4_v_0378_1",
-    "num": 378,
+    "id": "n4_v_0368_1",
+    "num": 368,
     "cat_id": 1,
     "cat_name": "名詞 [N4基本]",
     "cat_short": "名詞",
@@ -6092,14 +5932,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "At this school, the percentage of students commuting by bicycle is high."
   },
   {
-    "id": "n4_v_0001_2",
-    "num": 1,
-    "cat_id": 2,
-    "cat_name": "動詞 [N4基本]",
-    "cat_short": "動詞",
+    "id": "n4_v_0369_1",
+    "num": 369,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
     "cat_group": "初級語彙マスター",
-    "color": "emerald",
-    "page": 1,
+    "color": "blue",
+    "page": 13,
     "word": "あいさつ",
     "reading": "あいさつ",
     "ruby": "あいさつ",
@@ -6108,24 +5948,1096 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Every morning, I give a cheerful greeting to my neighbors."
   },
   {
-    "id": "n4_v_0002_2",
-    "num": 2,
+    "id": "n4_v_0370_1",
+    "num": 370,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 13,
+    "word": "お祝い",
+    "reading": "おいわい",
+    "ruby": "お<ruby>祝<rt>いわ</rt></ruby>い",
+    "meaning": "congratulation",
+    "ex_ja": "いとこの<ruby>結婚<rt>けっこん</rt></ruby>のお<ruby>祝<rt>いわ</rt></ruby>いに、ペアのカップを<ruby>贈<rt>おく</rt></ruby>りました。",
+    "ex_en": "To celebrate my cousin's wedding, I gave them a pair of cups."
+  },
+  {
+    "id": "n4_v_0371_1",
+    "num": 371,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 13,
+    "word": "お見舞い",
+    "reading": "おみまい",
+    "ruby": "お<ruby>見舞<rt>みま</rt></ruby>い",
+    "meaning": "calling on someone who is ill; enquiry",
+    "ex_ja": "<ruby>入院<rt>にゅういん</rt></ruby>している<ruby>友達<rt>ともだち</rt></ruby>のお<ruby>見舞<rt>みま</rt></ruby>いに、<ruby>果物<rt>くだもの</rt></ruby>を<ruby>持<rt>も</rt></ruby>って<ruby>行<rt>い</rt></ruby>きました。",
+    "ex_en": "I brought fruit to visit my friend who is in the hospital."
+  },
+  {
+    "id": "n4_v_0372_1",
+    "num": 372,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 13,
+    "word": "におい",
+    "reading": "におい",
+    "ruby": "におい",
+    "meaning": "a smell",
+    "ex_ja": "パン<ruby>屋<rt>や</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>を<ruby>通<rt>とお</rt></ruby>ると、いつもいいにおいがします。",
+    "ex_en": "Whenever I pass in front of the bakery, there is always a nice smell."
+  },
+  {
+    "id": "n4_v_0373_1",
+    "num": 373,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 13,
+    "word": "定期券",
+    "reading": "ていきけん",
+    "ruby": "<ruby>定期券<rt>ていきけん</rt></ruby>",
+    "meaning": "commuter pass",
+    "ex_ja": "<ruby>毎月<rt>まいつき</rt></ruby>、<ruby>駅<rt>えき</rt></ruby>の<ruby>窓口<rt>まどぐち</rt></ruby>で<ruby>新<rt>あたら</rt></ruby>しい<ruby>定期券<rt>ていきけん</rt></ruby>を<ruby>買<rt>か</rt></ruby>っています。",
+    "ex_en": "I buy a new commuter pass at the station counter every month."
+  },
+  {
+    "id": "n4_v_0374_1",
+    "num": 374,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 13,
+    "word": "終電",
+    "reading": "しゅうでん",
+    "ruby": "<ruby>終電<rt>しゅうでん</rt></ruby>",
+    "meaning": "last train (of the day)",
+    "ex_ja": "<ruby>終電<rt>しゅうでん</rt></ruby>に<ruby>間に合<rt>まにあ</rt></ruby>うように、<ruby>十時<rt>じゅうじ</rt></ruby>ごろお<ruby>店<rt>みせ</rt></ruby>を<ruby>出<rt>で</rt></ruby>ました。",
+    "ex_en": "I left the restaurant around ten o'clock to catch the last train."
+  },
+  {
+    "id": "n4_v_0375_1",
+    "num": 375,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 13,
+    "word": "始発",
+    "reading": "しはつ",
+    "ruby": "<ruby>始発<rt>しはつ</rt></ruby>",
+    "meaning": "first train (of the day)",
+    "ex_ja": "<ruby>旅行<rt>りょこう</rt></ruby>の<ruby>日<rt>ひ</rt></ruby>は、<ruby>朝<rt>あさ</rt></ruby>の<ruby>五時<rt>ごじ</rt></ruby>に<ruby>始発<rt>しはつ</rt></ruby>の<ruby>電車<rt>でんしゃ</rt></ruby>に<ruby>乗<rt>の</rt></ruby>りました。",
+    "ex_en": "On the day of the trip, I took the first train at five in the morning."
+  },
+  {
+    "id": "n4_v_0376_1",
+    "num": 376,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 13,
+    "word": "遅延",
+    "reading": "ちえん",
+    "ruby": "<ruby>遅延<rt>ちえん</rt></ruby>",
+    "meaning": "delay (of a train or bus)",
+    "ex_ja": "<ruby>大雨<rt>おおあめ</rt></ruby>で、<ruby>今朝<rt>けさ</rt></ruby>は<ruby>電車<rt>でんしゃ</rt></ruby>に<ruby>五分<rt>ごふん</rt></ruby>くらいの<ruby>遅延<rt>ちえん</rt></ruby>がありました。",
+    "ex_en": "Because of the heavy rain, the train had about a five-minute delay this morning."
+  },
+  {
+    "id": "n4_v_0377_1",
+    "num": 377,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 13,
+    "word": "渋滞",
+    "reading": "じゅうたい",
+    "ruby": "<ruby>渋滞<rt>じゅうたい</rt></ruby>",
+    "meaning": "traffic jam; congestion",
+    "ex_ja": "<ruby>休日<rt>きゅうじつ</rt></ruby>は<ruby>道<rt>みち</rt></ruby>が<ruby>混<rt>こ</rt></ruby>んでいて、<ruby>大<rt>おお</rt></ruby>きな<ruby>渋滞<rt>じゅうたい</rt></ruby>になりやすいです。",
+    "ex_en": "The roads are crowded on holidays, so big traffic jams happen easily."
+  },
+  {
+    "id": "n4_v_0378_1",
+    "num": 378,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 13,
+    "word": "横断歩道",
+    "reading": "おうだんほどう",
+    "ruby": "<ruby>横断歩道<rt>おうだんほどう</rt></ruby>",
+    "meaning": "crosswalk; pedestrian crossing",
+    "ex_ja": "<ruby>車<rt>くるま</rt></ruby>をよく<ruby>見<rt>み</rt></ruby>てから、<ruby>安全<rt>あんぜん</rt></ruby>に<ruby>横断歩道<rt>おうだんほどう</rt></ruby>を<ruby>渡<rt>わた</rt></ruby>りましょう。",
+    "ex_en": "Let's look carefully for cars and cross the crosswalk safely."
+  },
+  {
+    "id": "n4_v_0379_1",
+    "num": 379,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 13,
+    "word": "駐輪場",
+    "reading": "ちゅうりんじょう",
+    "ruby": "<ruby>駐輪場<rt>ちゅうりんじょう</rt></ruby>",
+    "meaning": "bicycle parking area",
+    "ex_ja": "<ruby>駅<rt>えき</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くにある<ruby>駐輪場<rt>ちゅうりんじょう</rt></ruby>に<ruby>自転車<rt>じてんしゃ</rt></ruby>を<ruby>止<rt>と</rt></ruby>めました。",
+    "ex_en": "I parked my bicycle in the bicycle parking area near the station."
+  },
+  {
+    "id": "n4_v_0380_1",
+    "num": 380,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 13,
+    "word": "非常口",
+    "reading": "ひじょうぐち",
+    "ruby": "<ruby>非常口<rt>ひじょうぐち</rt></ruby>",
+    "meaning": "emergency exit",
+    "ex_ja": "<ruby>映画館<rt>えいがかん</rt></ruby>に<ruby>入<rt>はい</rt></ruby>ったら、まず<ruby>非常口<rt>ひじょうぐち</rt></ruby>の<ruby>場所<rt>ばしょ</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>します。",
+    "ex_en": "When I enter a movie theater, I first check where the emergency exit is."
+  },
+  {
+    "id": "n4_v_0381_1",
+    "num": 381,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 13,
+    "word": "救急車",
+    "reading": "きゅうきゅうしゃ",
+    "ruby": "<ruby>救急車<rt>きゅうきゅうしゃ</rt></ruby>",
+    "meaning": "ambulance",
+    "ex_ja": "<ruby>救急車<rt>きゅうきゅうしゃ</rt></ruby>の<ruby>音<rt>おと</rt></ruby>が<ruby>聞<rt>き</rt></ruby>こえたら、<ruby>車<rt>くるま</rt></ruby>は<ruby>道<rt>みち</rt></ruby>の<ruby>左側<rt>ひだりがわ</rt></ruby>に<ruby>止<rt>と</rt></ruby>まります。",
+    "ex_en": "When you hear an ambulance, cars pull over to the left side of the road."
+  },
+  {
+    "id": "n4_v_0382_1",
+    "num": 382,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 13,
+    "word": "市役所",
+    "reading": "しやくしょ",
+    "ruby": "<ruby>市役所<rt>しやくしょ</rt></ruby>",
+    "meaning": "city hall; municipal office",
+    "ex_ja": "<ruby>引っ越<rt>ひっこ</rt></ruby>しをしたので、<ruby>市役所<rt>しやくしょ</rt></ruby>で<ruby>住所<rt>じゅうしょ</rt></ruby>の<ruby>変更<rt>へんこう</rt></ruby>をしました。",
+    "ex_en": "Since I moved, I changed my address at city hall."
+  },
+  {
+    "id": "n4_v_0383_1",
+    "num": 383,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 13,
+    "word": "商店街",
+    "reading": "しょうてんがい",
+    "ruby": "<ruby>商店街<rt>しょうてんがい</rt></ruby>",
+    "meaning": "shopping street; shopping district",
+    "ex_ja": "<ruby>駅<rt>えき</rt></ruby>の<ruby>南側<rt>みなみがわ</rt></ruby>には、<ruby>昔<rt>むかし</rt></ruby>ながらのにぎやかな<ruby>商店街<rt>しょうてんがい</rt></ruby>があります。",
+    "ex_en": "On the south side of the station, there is a lively old-fashioned shopping street."
+  },
+  {
+    "id": "n4_v_0384_1",
+    "num": 384,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 13,
+    "word": "都会",
+    "reading": "とかい",
+    "ruby": "<ruby>都会<rt>とかい</rt></ruby>",
+    "meaning": "city; urban area",
+    "ex_ja": "<ruby>都会<rt>とかい</rt></ruby>は<ruby>交通<rt>こうつう</rt></ruby>が<ruby>便利<rt>べんり</rt></ruby>ですが、<ruby>自然<rt>しぜん</rt></ruby>の<ruby>多<rt>おお</rt></ruby>い<ruby>場所<rt>ばしょ</rt></ruby>も<ruby>好<rt>す</rt></ruby>きです。",
+    "ex_en": "The city has convenient transportation, though I also like places with lots of nature."
+  },
+  {
+    "id": "n4_v_0385_1",
+    "num": 385,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 13,
+    "word": "一人暮らし",
+    "reading": "ひとりぐらし",
+    "ruby": "<ruby>一人暮<rt>ひとりぐ</rt></ruby>らし",
+    "meaning": "living alone",
+    "ex_ja": "<ruby>春<rt>はる</rt></ruby>から<ruby>大学<rt>だいがく</rt></ruby>に<ruby>入<rt>はい</rt></ruby>って、<ruby>初<rt>はじ</rt></ruby>めての<ruby>一人暮<rt>ひとりぐ</rt></ruby>らしを<ruby>始<rt>はじ</rt></ruby>めます。",
+    "ex_en": "Starting this spring, I am entering university and living alone for the first time."
+  },
+  {
+    "id": "n4_v_0386_1",
+    "num": 386,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 13,
+    "word": "時刻表",
+    "reading": "じこくひょう",
+    "ruby": "<ruby>時刻表<rt>じこくひょう</rt></ruby>",
+    "meaning": "timetable; schedule",
+    "ex_ja": "バス<ruby>停<rt>てい</rt></ruby>の<ruby>時刻<rt>じこく</rt></ruby><ruby>表<rt>ひょう</rt></ruby>を<ruby>見<rt>み</rt></ruby>て、<ruby>次<rt>つぎ</rt></ruby>のバスの<ruby>時間<rt>じかん</rt></ruby>を<ruby>調<rt>しら</rt></ruby>べました。",
+    "ex_en": "I looked at the bus stop timetable to check when the next bus comes."
+  },
+  {
+    "id": "n4_v_0387_1",
+    "num": 387,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 13,
+    "word": "努力",
+    "reading": "どりょく",
+    "ruby": "<ruby>努力<rt>どりょく</rt></ruby>",
+    "meaning": "effort; hard work; endeavor",
+    "ex_ja": "<ruby>毎日<rt>まいにち</rt></ruby>の<ruby>努力<rt>どりょく</rt></ruby>のおかげで、<ruby>日本語<rt>にほんご</rt></ruby>が<ruby>上手<rt>じょうず</rt></ruby>に<ruby>話<rt>はな</rt></ruby>せるようになりました。",
+    "ex_en": "Thanks to my daily effort, I have become able to speak Japanese well."
+  },
+  {
+    "id": "n4_v_0388_1",
+    "num": 388,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 13,
+    "word": "感謝",
+    "reading": "かんしゃ",
+    "ruby": "<ruby>感謝<rt>かんしゃ</rt></ruby>",
+    "meaning": "gratitude; appreciation; thanks",
+    "ex_ja": "いつも<ruby>優<rt>やさ</rt></ruby>しく<ruby>教<rt>おし</rt></ruby>えてくれる<ruby>先生<rt>せんせい</rt></ruby>に、<ruby>心<rt>こころ</rt></ruby>から<ruby>感謝<rt>かんしゃ</rt></ruby>しています。",
+    "ex_en": "I feel deep gratitude toward my teacher, who always teaches me kindly."
+  },
+  {
+    "id": "n4_v_0389_1",
+    "num": 389,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 13,
+    "word": "領収書",
+    "reading": "りょうしゅうしょ",
+    "ruby": "<ruby>領収書<rt>りょうしゅうしょ</rt></ruby>",
+    "meaning": "receipt (official)",
+    "ex_ja": "<ruby>会社<rt>かいしゃ</rt></ruby>の<ruby>買い物<rt>かいもの</rt></ruby>なので、レジで<ruby>領収書<rt>りょうしゅうしょ</rt></ruby>をもらいました。",
+    "ex_en": "Since it was a purchase for my company, I got an official receipt at the register."
+  },
+  {
+    "id": "n4_v_0390_1",
+    "num": 390,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 13,
+    "word": "税込",
+    "reading": "ぜいこみ",
+    "ruby": "<ruby>税込<rt>ぜいこみ</rt></ruby>",
+    "meaning": "tax included",
+    "ex_ja": "このお<ruby>店<rt>みせ</rt></ruby>のランチセットは、<ruby>税込<rt>ぜいこみ</rt></ruby>で<ruby>千<rt>せん</rt></ruby><ruby>円<rt>えん</rt></ruby>です。",
+    "ex_en": "The lunch set at this restaurant is 1,000 yen with tax included."
+  },
+  {
+    "id": "n4_v_0391_1",
+    "num": 391,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 14,
+    "word": "割引",
+    "reading": "わりびき",
+    "ruby": "<ruby>割引<rt>わりびき</rt></ruby>",
+    "meaning": "discount",
+    "ex_ja": "<ruby>学生<rt>がくせい</rt></ruby><ruby>証<rt>しょう</rt></ruby>を<ruby>見<rt>み</rt></ruby>せると、<ruby>美術館<rt>びじゅつかん</rt></ruby>の<ruby>入場<rt>にゅうじょう</rt></ruby><ruby>料<rt>りょう</rt></ruby>が<ruby>割引<rt>わりびき</rt></ruby>になります。",
+    "ex_en": "If you show your student ID, you get a discount on the museum admission fee."
+  },
+  {
+    "id": "n4_v_0392_1",
+    "num": 392,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 14,
+    "word": "無料",
+    "reading": "むりょう",
+    "ruby": "<ruby>無料<rt>むりょう</rt></ruby>",
+    "meaning": "free of charge",
+    "ex_ja": "この<ruby>公園<rt>こうえん</rt></ruby>は<ruby>誰<rt>だれ</rt></ruby>でも<ruby>無料<rt>むりょう</rt></ruby>で<ruby>入<rt>はい</rt></ruby>ることができます。",
+    "ex_en": "Anyone can enter this park free of charge."
+  },
+  {
+    "id": "n4_v_0393_1",
+    "num": 393,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 14,
+    "word": "有料",
+    "reading": "ゆうりょう",
+    "ruby": "<ruby>有料<rt>ゆうりょう</rt></ruby>",
+    "meaning": "paid; fee-charging",
+    "ex_ja": "<ruby>買い物<rt>かいもの</rt></ruby>の<ruby>袋<rt>ふくろ</rt></ruby>は<ruby>有料<rt>ゆうりょう</rt></ruby>なので、いつも<ruby>自分<rt>じぶん</rt></ruby>の<ruby>袋<rt>ふくろ</rt></ruby>を<ruby>持<rt>も</rt></ruby>ちます。",
+    "ex_en": "Since shopping bags cost extra, I always carry my own bag."
+  },
+  {
+    "id": "n4_v_0394_1",
+    "num": 394,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 14,
+    "word": "禁煙",
+    "reading": "きんえん",
+    "ruby": "<ruby>禁煙<rt>きんえん</rt></ruby>",
+    "meaning": "no smoking",
+    "ex_ja": "このカフェは<ruby>全部<rt>ぜんぶ</rt></ruby>の<ruby>席<rt>せき</rt></ruby>が<ruby>禁煙<rt>きんえん</rt></ruby>なので、<ruby>空気<rt>くうき</rt></ruby>がきれいです。",
+    "ex_en": "All seats in this cafe are non-smoking, so the air is clean."
+  },
+  {
+    "id": "n4_v_0395_1",
+    "num": 395,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 14,
+    "word": "満席",
+    "reading": "まんせき",
+    "ruby": "<ruby>満席<rt>まんせき</rt></ruby>",
+    "meaning": "full; no seats available",
+    "ex_ja": "<ruby>人気<rt>にんき</rt></ruby>のレストランは、<ruby>昼休<rt>ひるやす</rt></ruby>みの<ruby>時間<rt>じかん</rt></ruby>はいつも<ruby>満席<rt>まんせき</rt></ruby>です。",
+    "ex_en": "The popular restaurant is always full during lunch break."
+  },
+  {
+    "id": "n4_v_0396_1",
+    "num": 396,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 14,
+    "word": "両替",
+    "reading": "りょうがえ",
+    "ruby": "<ruby>両替<rt>りょうがえ</rt></ruby>",
+    "meaning": "currency exchange; making change",
+    "ex_ja": "<ruby>空港<rt>くうこう</rt></ruby>の<ruby>銀行<rt>ぎんこう</rt></ruby>で、ドルを<ruby>日本<rt>にほん</rt></ruby><ruby>円<rt>えん</rt></ruby>に<ruby>両替<rt>りょうがえ</rt></ruby>しました。",
+    "ex_en": "I exchanged dollars into Japanese yen at the bank in the airport."
+  },
+  {
+    "id": "n4_v_0397_1",
+    "num": 397,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 14,
+    "word": "窓口",
+    "reading": "まどぐち",
+    "ruby": "<ruby>窓口<rt>まどぐち</rt></ruby>",
+    "meaning": "counter; service window",
+    "ex_ja": "<ruby>分<rt>わ</rt></ruby>からないことがあったら、<ruby>案内<rt>あんない</rt></ruby>の<ruby>窓口<rt>まどぐち</rt></ruby>で<ruby>聞<rt>き</rt></ruby>いてください。",
+    "ex_en": "If there is anything you do not understand, please ask at the information counter."
+  },
+  {
+    "id": "n4_v_0398_1",
+    "num": 398,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 14,
+    "word": "営業",
+    "reading": "えいぎょう",
+    "ruby": "<ruby>営業<rt>えいぎょう</rt></ruby>",
+    "meaning": "business; being open for business",
+    "ex_ja": "このパン<ruby>屋<rt>や</rt></ruby>は<ruby>朝<rt>あさ</rt></ruby>の<ruby>七時<rt>しちじ</rt></ruby>から<ruby>夜<rt>よる</rt></ruby>の<ruby>八時<rt>はちじ</rt></ruby>まで<ruby>営業<rt>えいぎょう</rt></ruby>しています。",
+    "ex_en": "This bakery is open for business from 7 a.m. to 8 p.m."
+  },
+  {
+    "id": "n4_v_0399_1",
+    "num": 399,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 14,
+    "word": "節約",
+    "reading": "せつやく",
+    "ruby": "<ruby>節約<rt>せつやく</rt></ruby>",
+    "meaning": "saving money; economizing",
+    "ex_ja": "<ruby>電気<rt>でんき</rt></ruby>をこまめに<ruby>消<rt>け</rt></ruby>して、<ruby>毎月<rt>まいつき</rt></ruby><ruby>少<rt>すこ</rt></ruby>しずつ<ruby>節約<rt>せつやく</rt></ruby>しています。",
+    "ex_en": "I turn off the lights often and save a little money every month."
+  },
+  {
+    "id": "n4_v_0400_1",
+    "num": 400,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 14,
+    "word": "無駄",
+    "reading": "むだ",
+    "ruby": "<ruby>無駄<rt>むだ</rt></ruby>",
+    "meaning": "waste; futility",
+    "ex_ja": "<ruby>食べ物<rt>たべもの</rt></ruby>を<ruby>無駄<rt>むだ</rt></ruby>にしないように、<ruby>必要<rt>ひつよう</rt></ruby>な<ruby>分<rt>ぶん</rt></ruby>だけ<ruby>買<rt>か</rt></ruby>います。",
+    "ex_en": "So as not to waste food, I only buy the amount I need."
+  },
+  {
+    "id": "n4_v_0401_1",
+    "num": 401,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 14,
+    "word": "工夫",
+    "reading": "くふう",
+    "ruby": "<ruby>工夫<rt>くふう</rt></ruby>",
+    "meaning": "ingenuity; creative way; device",
+    "ex_ja": "<ruby>狭<rt>せま</rt></ruby>い<ruby>部屋<rt>へや</rt></ruby>でも<ruby>広<rt>ひろ</rt></ruby>く<ruby>使<rt>つか</rt></ruby>えるように、<ruby>棚<rt>たな</rt></ruby>の<ruby>置<rt>お</rt></ruby>き<ruby>方<rt>かた</rt></ruby>を<ruby>工夫<rt>くふう</rt></ruby>しました。",
+    "ex_en": "I arranged the shelves creatively so I can use even a small room spaciously."
+  },
+  {
+    "id": "n4_v_0402_1",
+    "num": 402,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 14,
+    "word": "環境",
+    "reading": "かんきょう",
+    "ruby": "<ruby>環境<rt>かんきょう</rt></ruby>",
+    "meaning": "environment",
+    "ex_ja": "<ruby>自然<rt>しぜん</rt></ruby>の<ruby>環境<rt>かんきょう</rt></ruby>を<ruby>守<rt>まも</rt></ruby>るために、ごみを<ruby>正<rt>ただ</rt></ruby>しく<ruby>分<rt>わ</rt></ruby>けています。",
+    "ex_en": "To protect the natural environment, I sort my trash properly."
+  },
+  {
+    "id": "n4_v_0403_1",
+    "num": 403,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 14,
+    "word": "避難",
+    "reading": "ひなん",
+    "ruby": "<ruby>避難<rt>ひなん</rt></ruby>",
+    "meaning": "evacuation; taking shelter",
+    "ex_ja": "<ruby>大<rt>おお</rt></ruby>きな<ruby>地震<rt>じしん</rt></ruby>のときは、<ruby>近<rt>ちか</rt></ruby>くの<ruby>学校<rt>がっこう</rt></ruby>の<ruby>体育館<rt>たいいくかん</rt></ruby>へ<ruby>避難<rt>ひなん</rt></ruby>します。",
+    "ex_en": "During a big earthquake, we evacuate to the nearby school gym."
+  },
+  {
+    "id": "n4_v_0404_1",
+    "num": 404,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 14,
+    "word": "停電",
+    "reading": "ていでん",
+    "ruby": "<ruby>停電<rt>ていでん</rt></ruby>",
+    "meaning": "power outage; blackout",
+    "ex_ja": "<ruby>台風<rt>たいふう</rt></ruby>の<ruby>夜<rt>よる</rt></ruby>に<ruby>少<rt>すこ</rt></ruby>しだけ<ruby>停電<rt>ていでん</rt></ruby>しましたが、すぐにつきました。",
+    "ex_en": "The power went out briefly on the night of the typhoon, but it came right back on."
+  },
+  {
+    "id": "n4_v_0405_1",
+    "num": 405,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 14,
+    "word": "消毒",
+    "reading": "しょうどく",
+    "ruby": "<ruby>消毒<rt>しょうどく</rt></ruby>",
+    "meaning": "disinfection; sanitizing",
+    "ex_ja": "お<ruby>店<rt>みせ</rt></ruby>の<ruby>入り口<rt>いりくち</rt></ruby>で<ruby>手<rt>て</rt></ruby>を<ruby>消毒<rt>しょうどく</rt></ruby>してから<ruby>中<rt>なか</rt></ruby>に<ruby>入<rt>はい</rt></ruby>りました。",
+    "ex_en": "I sanitized my hands at the shop entrance before going inside."
+  },
+  {
+    "id": "n4_v_0406_1",
+    "num": 406,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 14,
+    "word": "体温",
+    "reading": "たいおん",
+    "ruby": "<ruby>体温<rt>たいおん</rt></ruby>",
+    "meaning": "body temperature",
+    "ex_ja": "<ruby>少<rt>すこ</rt></ruby>し<ruby>熱<rt>ねつ</rt></ruby>がありそうなので、<ruby>体温<rt>たいおん</rt></ruby>を<ruby>測<rt>はか</rt></ruby>ってみます。",
+    "ex_en": "It feels like I might have a slight fever, so I will take my body temperature."
+  },
+  {
+    "id": "n4_v_0407_1",
+    "num": 407,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 14,
+    "word": "保険証",
+    "reading": "ほけんしょう",
+    "ruby": "<ruby>保険証<rt>ほけんしょう</rt></ruby>",
+    "meaning": "health insurance card",
+    "ex_ja": "<ruby>病院<rt>びょういん</rt></ruby>へ<ruby>行<rt>い</rt></ruby>くときは、<ruby>忘<rt>わす</rt></ruby>れずに<ruby>保険証<rt>ほけんしょう</rt></ruby>を<ruby>持<rt>も</rt></ruby>っていきます。",
+    "ex_en": "When I go to the hospital, I make sure to bring my health insurance card."
+  },
+  {
+    "id": "n4_v_0408_1",
+    "num": 408,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 14,
+    "word": "協力",
+    "reading": "きょうりょく",
+    "ruby": "<ruby>協力<rt>きょうりょく</rt></ruby>",
+    "meaning": "cooperation; collaboration",
+    "ex_ja": "みんなの<ruby>協力<rt>きょうりょく</rt></ruby>があって、<ruby>無事<rt>ぶじ</rt></ruby>にイベントを<ruby>終<rt>お</rt></ruby>えることができました。",
+    "ex_en": "Thanks to everyone's cooperation, we were able to finish the event smoothly."
+  },
+  {
+    "id": "n4_v_0409_1",
+    "num": 409,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 14,
+    "word": "後輩",
+    "reading": "こうはい",
+    "ruby": "<ruby>後輩<rt>こうはい</rt></ruby>",
+    "meaning": "junior (at school or work)",
+    "ex_ja": "<ruby>新<rt>あたら</rt></ruby>しく<ruby>入<rt>はい</rt></ruby>った<ruby>後輩<rt>こうはい</rt></ruby>に、<ruby>仕事<rt>しごと</rt></ruby>のやり<ruby>方<rt>かた</rt></ruby>を<ruby>親切<rt>しんせつ</rt></ruby>に<ruby>教<rt>おし</rt></ruby>えました。",
+    "ex_en": "I kindly taught the newly joined junior colleague how to do the job."
+  },
+  {
+    "id": "n4_v_0410_1",
+    "num": 410,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 14,
+    "word": "家賃",
+    "reading": "やちん",
+    "ruby": "<ruby>家賃<rt>やちん</rt></ruby>",
+    "meaning": "rent (for housing)",
+    "ex_ja": "このアパートは<ruby>駅<rt>えき</rt></ruby>から<ruby>近<rt>ちか</rt></ruby>いのに、<ruby>家賃<rt>やちん</rt></ruby>がとても<ruby>安<rt>やす</rt></ruby>いです。",
+    "ex_en": "Even though this apartment is close to the station, the rent is very cheap."
+  },
+  {
+    "id": "n4_v_0411_1",
+    "num": 411,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 14,
+    "word": "貯金",
+    "reading": "ちょきん",
+    "ruby": "<ruby>貯金<rt>ちょきん</rt></ruby>",
+    "meaning": "savings; saving money",
+    "ex_ja": "<ruby>将来<rt>しょうらい</rt></ruby>の<ruby>旅行<rt>りょこう</rt></ruby>のために、<ruby>毎月<rt>まいつき</rt></ruby><ruby>少<rt>すこ</rt></ruby>しずつ<ruby>貯金<rt>ちょきん</rt></ruby>をしています。",
+    "ex_en": "I am saving a little money every month for a future trip."
+  },
+  {
+    "id": "n4_v_0412_1",
+    "num": 412,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 14,
+    "word": "現金",
+    "reading": "げんきん",
+    "ruby": "<ruby>現金<rt>げんきん</rt></ruby>",
+    "meaning": "cash",
+    "ex_ja": "<ruby>小<rt>ちい</rt></ruby>さなお<ruby>店<rt>みせ</rt></ruby>では<ruby>現金<rt>げんきん</rt></ruby>しか<ruby>使<rt>つか</rt></ruby>えないこともあります。",
+    "ex_en": "At small shops, sometimes only cash is accepted."
+  },
+  {
+    "id": "n4_v_0413_1",
+    "num": 413,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 14,
+    "word": "提出",
+    "reading": "ていしゅつ",
+    "ruby": "<ruby>提出<rt>ていしゅつ</rt></ruby>",
+    "meaning": "submission; handing in",
+    "ex_ja": "レポートの<ruby>提出<rt>ていしゅつ</rt></ruby>は<ruby>今週<rt>こんしゅう</rt></ruby>の<ruby>金曜日<rt>きんようび</rt></ruby>の<ruby>夕方<rt>ゆうがた</rt></ruby>までです。",
+    "ex_en": "Report submission is due by this Friday evening."
+  },
+  {
+    "id": "n4_v_0414_1",
+    "num": 414,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 14,
+    "word": "締切",
+    "reading": "しめきり",
+    "ruby": "<ruby>締切<rt>しめきり</rt></ruby>",
+    "meaning": "deadline",
+    "ex_ja": "<ruby>申し込<rt>もうしこ</rt></ruby>みの<ruby>締切<rt>しめきり</rt></ruby>に<ruby>間に合<rt>まにあ</rt></ruby>うように、<ruby>急<rt>いそ</rt></ruby>いで<ruby>書類<rt>しょるい</rt></ruby>を<ruby>書<rt>か</rt></ruby>きました。",
+    "ex_en": "I hurried to fill out the forms so I would make the application deadline."
+  },
+  {
+    "id": "n4_v_0415_1",
+    "num": 415,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 14,
+    "word": "提案",
+    "reading": "ていあん",
+    "ruby": "<ruby>提案<rt>ていあん</rt></ruby>",
+    "meaning": "proposal; suggestion; proposition",
+    "ex_ja": "<ruby>会議<rt>かいぎ</rt></ruby>で<ruby>中村<rt>なかむら</rt></ruby>さんがした<ruby>提案<rt>ていあん</rt></ruby>は、とても<ruby>分<rt>わ</rt></ruby>かりやすかったです。",
+    "ex_en": "The proposal Nakamura made at the meeting was very easy to understand."
+  },
+  {
+    "id": "n4_v_0416_1",
+    "num": 416,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 14,
+    "word": "欠席",
+    "reading": "けっせき",
+    "ruby": "<ruby>欠席<rt>けっせき</rt></ruby>",
+    "meaning": "absence",
+    "ex_ja": "<ruby>熱<rt>ねつ</rt></ruby>が<ruby>出<rt>で</rt></ruby>たので、<ruby>今日<rt>きょう</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>は<ruby>欠席<rt>けっせき</rt></ruby>することにしました。",
+    "ex_en": "I have a fever, so I decided to be absent from today's class."
+  },
+  {
+    "id": "n4_v_0417_1",
+    "num": 417,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 14,
+    "word": "有給",
+    "reading": "ゆうきゅう",
+    "ruby": "<ruby>有給<rt>ゆうきゅう</rt></ruby>",
+    "meaning": "paid leave; paid vacation",
+    "ex_ja": "<ruby>来週<rt>らいしゅう</rt></ruby>の<ruby>金曜日<rt>きんようび</rt></ruby>は<ruby>有給<rt>ゆうきゅう</rt></ruby>を<ruby>取<rt>と</rt></ruby>って、<ruby>家族<rt>かぞく</rt></ruby>と<ruby>温泉<rt>おんせん</rt></ruby>へ<ruby>行<rt>い</rt></ruby>く<ruby>予定<rt>よてい</rt></ruby>です。",
+    "ex_en": "I plan to take paid leave next Friday and go to a hot spring with my family."
+  },
+  {
+    "id": "n4_v_0418_1",
+    "num": 418,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 14,
+    "word": "合格",
+    "reading": "ごうかく",
+    "ruby": "<ruby>合格<rt>ごうかく</rt></ruby>",
+    "meaning": "passing (an exam)",
+    "ex_ja": "<ruby>毎日<rt>まいにち</rt></ruby><ruby>一生懸命<rt>いっしょうけんめい</rt></ruby><ruby>勉強<rt>べんきょう</rt></ruby>して、<ruby>日本語<rt>にほんご</rt></ruby>の<ruby>試験<rt>しけん</rt></ruby>に<ruby>合格<rt>ごうかく</rt></ruby>しました。",
+    "ex_en": "I studied hard every day and passed the Japanese exam."
+  },
+  {
+    "id": "n4_v_0419_1",
+    "num": 419,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 14,
+    "word": "時給",
+    "reading": "じきゅう",
+    "ruby": "<ruby>時給<rt>じきゅう</rt></ruby>",
+    "meaning": "hourly wage",
+    "ex_ja": "このカフェのアルバイトは、<ruby>時給<rt>じきゅう</rt></ruby>が<ruby>千<rt>せん</rt></ruby><ruby>二<rt>に</rt></ruby><ruby>百<rt>ひゃく</rt></ruby><ruby>円<rt>えん</rt></ruby>です。",
+    "ex_en": "The hourly wage for this cafe part-time job is 1,200 yen."
+  },
+  {
+    "id": "n4_v_0420_1",
+    "num": 420,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 14,
+    "word": "履歴書",
+    "reading": "りれきしょ",
+    "ruby": "<ruby>履歴書<rt>りれきしょ</rt></ruby>",
+    "meaning": "resume; curriculum vitae",
+    "ex_ja": "<ruby>面接<rt>めんせつ</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>に、きれいな<ruby>字<rt>じ</rt></ruby>で<ruby>丁寧<rt>ていねい</rt></ruby>に<ruby>履歴書<rt>りれきしょ</rt></ruby>を<ruby>書<rt>か</rt></ruby>きました。",
+    "ex_en": "Before the interview, I carefully wrote my resume in neat handwriting."
+  },
+  {
+    "id": "n4_v_0421_1",
+    "num": 421,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 15,
+    "word": "面接",
+    "reading": "めんせつ",
+    "ruby": "<ruby>面接<rt>めんせつ</rt></ruby>",
+    "meaning": "interview",
+    "ex_ja": "<ruby>明日<rt>あした</rt></ruby>は<ruby>会社<rt>かいしゃ</rt></ruby>の<ruby>面接<rt>めんせつ</rt></ruby>があるので、スーツを<ruby>準備<rt>じゅんび</rt></ruby>しました。",
+    "ex_en": "I have a company interview tomorrow, so I prepared my suit."
+  },
+  {
+    "id": "n4_v_0422_1",
+    "num": 422,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 15,
+    "word": "残業",
+    "reading": "ざんぎょう",
+    "ruby": "<ruby>残業<rt>ざんぎょう</rt></ruby>",
+    "meaning": "overtime work",
+    "ex_ja": "<ruby>今週<rt>こんしゅう</rt></ruby>は<ruby>仕事<rt>しごと</rt></ruby>が<ruby>忙<rt>いそが</rt></ruby>しくて、<ruby>少<rt>すこ</rt></ruby>し<ruby>残業<rt>ざんぎょう</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>えました。",
+    "ex_en": "Work has been busy this week, so my overtime increased a little."
+  },
+  {
+    "id": "n4_v_0423_1",
+    "num": 423,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 15,
+    "word": "給料",
+    "reading": "きゅうりょう",
+    "ruby": "<ruby>給料<rt>きゅうりょう</rt></ruby>",
+    "meaning": "salary; wages",
+    "ex_ja": "<ruby>初<rt>はじ</rt></ruby>めての<ruby>給料<rt>きゅうりょう</rt></ruby>で、<ruby>両親<rt>りょうしん</rt></ruby>においしいケーキを<ruby>買<rt>か</rt></ruby>いました。",
+    "ex_en": "With my first salary, I bought a delicious cake for my parents."
+  },
+  {
+    "id": "n4_v_0424_1",
+    "num": 424,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 15,
+    "word": "就職",
+    "reading": "しゅうしょく",
+    "ruby": "<ruby>就職<rt>しゅうしょく</rt></ruby>",
+    "meaning": "finding employment; getting a job",
+    "ex_ja": "<ruby>佐藤<rt>さとう</rt></ruby>さんは<ruby>大学<rt>だいがく</rt></ruby>を<ruby>卒業<rt>そつぎょう</rt></ruby>してから、<ruby>東京<rt>とうきょう</rt></ruby>の<ruby>会社<rt>かいしゃ</rt></ruby>に<ruby>就職<rt>しゅうしょく</rt></ruby>しました。",
+    "ex_en": "After graduating from university, Sato got a job at a company in Tokyo."
+  },
+  {
+    "id": "n4_v_0425_1",
+    "num": 425,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 15,
+    "word": "名刺",
+    "reading": "めいし",
+    "ruby": "<ruby>名刺<rt>めいし</rt></ruby>",
+    "meaning": "business card",
+    "ex_ja": "<ruby>初<rt>はじ</rt></ruby>めて<ruby>会<rt>あ</rt></ruby>ったお<ruby>客様<rt>きゃくさま</rt></ruby>と、<ruby>両手<rt>りょうて</rt></ruby>で<ruby>丁寧<rt>ていねい</rt></ruby>に<ruby>名刺<rt>めいし</rt></ruby>を<ruby>交換<rt>こうかん</rt></ruby>しました。",
+    "ex_en": "I politely exchanged business cards with both hands with a client I met for the first time."
+  },
+  {
+    "id": "n4_v_0426_1",
+    "num": 426,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 15,
+    "word": "打ち合わせ",
+    "reading": "うちあわせ",
+    "ruby": "<ruby>打ち合<rt>うちあ</rt></ruby>わせ",
+    "meaning": "meeting; briefing; arrangement",
+    "ex_ja": "<ruby>午後<rt>ごご</rt></ruby>の<ruby>二時<rt>にじ</rt></ruby>から<ruby>会議<rt>かいぎ</rt></ruby><ruby>室<rt>しつ</rt></ruby>で、<ruby>次<rt>つぎ</rt></ruby>のイベントの<ruby>打ち合<rt>うちあ</rt></ruby>わせをします。",
+    "ex_en": "We will have a meeting about the next event in the conference room at 2 p.m."
+  },
+  {
+    "id": "n4_v_0427_1",
+    "num": 427,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 15,
+    "word": "資料",
+    "reading": "しりょう",
+    "ruby": "<ruby>資料<rt>しりょう</rt></ruby>",
+    "meaning": "materials; documents; data",
+    "ex_ja": "<ruby>会議<rt>かいぎ</rt></ruby>が<ruby>始<rt>はじ</rt></ruby>まる<ruby>前<rt>まえ</rt></ruby>に、<ruby>全員<rt>ぜんいん</rt></ruby><ruby>分<rt>ぶん</rt></ruby>の<ruby>資料<rt>しりょう</rt></ruby>を<ruby>机<rt>つくえ</rt></ruby>に<ruby>配<rt>くば</rt></ruby>りました。",
+    "ex_en": "Before the meeting started, I distributed documents for everyone onto the desks."
+  },
+  {
+    "id": "n4_v_0428_1",
+    "num": 428,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 15,
+    "word": "成長",
+    "reading": "せいちょう",
+    "ruby": "<ruby>成長<rt>せいちょう</rt></ruby>",
+    "meaning": "growth; development",
+    "ex_ja": "<ruby>毎日<rt>まいにち</rt></ruby><ruby>少<rt>すこ</rt></ruby>しずつ<ruby>勉強<rt>べんきょう</rt></ruby>を<ruby>続<rt>つづ</rt></ruby>けることで、<ruby>自分<rt>じぶん</rt></ruby>の<ruby>成長<rt>せいちょう</rt></ruby>を<ruby>感<rt>かん</rt></ruby>じられます。",
+    "ex_en": "By continuing to study a little every day, I can feel my own growth."
+  },
+  {
+    "id": "n4_v_0429_1",
+    "num": 429,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 15,
+    "word": "報告",
+    "reading": "ほうこく",
+    "ruby": "<ruby>報告<rt>ほうこく</rt></ruby>",
+    "meaning": "report; information",
+    "ex_ja": "<ruby>仕事<rt>しごと</rt></ruby>が<ruby>終<rt>お</rt></ruby>わったら、すぐ<ruby>上司<rt>じょうし</rt></ruby>に<ruby>結果<rt>けっか</rt></ruby>を<ruby>報告<rt>ほうこく</rt></ruby>します。",
+    "ex_en": "As soon as the task is finished, I will report the result to my boss."
+  },
+  {
+    "id": "n4_v_0430_1",
+    "num": 430,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 15,
+    "word": "賛成",
+    "reading": "さんせい",
+    "ruby": "<ruby>賛成<rt>さんせい</rt></ruby>",
+    "meaning": "agreement; approval; support",
+    "ex_ja": "<ruby>田中<rt>たなか</rt></ruby>さんの<ruby>新<rt>あたら</rt></ruby>しいアイデアに、みんなが<ruby>賛成<rt>さんせい</rt></ruby>しました。",
+    "ex_en": "Everyone agreed with Tanaka's new idea."
+  },
+  {
+    "id": "n4_v_0431_1",
+    "num": 431,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 15,
+    "word": "条件",
+    "reading": "じょうけん",
+    "ruby": "<ruby>条件<rt>じょうけん</rt></ruby>",
+    "meaning": "condition; requirement; terms",
+    "ex_ja": "<ruby>駅<rt>えき</rt></ruby>に<ruby>近<rt>ちか</rt></ruby>くて<ruby>明<rt>あか</rt></ruby>るい<ruby>部屋<rt>へや</rt></ruby>という<ruby>条件<rt>じょうけん</rt></ruby>で<ruby>家<rt>いえ</rt></ruby>を<ruby>探<rt>さが</rt></ruby>しています。",
+    "ex_en": "I am looking for a home under the condition that it is bright and close to the station."
+  },
+  {
+    "id": "n4_v_0432_1",
+    "num": 432,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 15,
+    "word": "結果",
+    "reading": "けっか",
+    "ruby": "<ruby>結果<rt>けっか</rt></ruby>",
+    "meaning": "result; outcome",
+    "ex_ja": "<ruby>先週<rt>せんしゅう</rt></ruby><ruby>受<rt>う</rt></ruby>けた<ruby>試験<rt>しけん</rt></ruby>の<ruby>結果<rt>けっか</rt></ruby>が、<ruby>明日<rt>あした</rt></ruby>の<ruby>朝<rt>あさ</rt></ruby><ruby>分<rt>わ</rt></ruby>かります。",
+    "ex_en": "I will find out the result of the exam I took last week tomorrow morning."
+  },
+  {
+    "id": "n4_v_0433_1",
+    "num": 433,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 15,
+    "word": "成功",
+    "reading": "せいこう",
+    "ruby": "<ruby>成功<rt>せいこう</rt></ruby>",
+    "meaning": "success",
+    "ex_ja": "みんなで<ruby>力<rt>ちから</rt></ruby>を<ruby>合<rt>あ</rt></ruby>わせたおかげで、パーティーは<ruby>大<rt>だい</rt></ruby><ruby>成功<rt>せいこう</rt></ruby>でした。",
+    "ex_en": "Thanks to everyone working together, the party was a huge success."
+  },
+  {
+    "id": "n4_v_0434_1",
+    "num": 434,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 15,
+    "word": "目標",
+    "reading": "もくひょう",
+    "ruby": "<ruby>目標<rt>もくひょう</rt></ruby>",
+    "meaning": "goal; target; objective",
+    "ex_ja": "<ruby>今年<rt>ことし</rt></ruby>の<ruby>目標<rt>もくひょう</rt></ruby>は、<ruby>毎日<rt>まいにち</rt></ruby><ruby>二十分<rt>にじゅっぷん</rt></ruby><ruby>以上<rt>いじょう</rt></ruby><ruby>日本語<rt>にほんご</rt></ruby>を<ruby>読<rt>よ</rt></ruby>むことです。",
+    "ex_en": "My goal this year is to read Japanese for over twenty minutes every day."
+  },
+  {
+    "id": "n4_v_0435_1",
+    "num": 435,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 15,
+    "word": "上司",
+    "reading": "じょうし",
+    "ruby": "<ruby>上司<rt>じょうし</rt></ruby>",
+    "meaning": "boss; superior",
+    "ex_ja": "<ruby>困<rt>こま</rt></ruby>ったことがあったとき、いつも<ruby>上司<rt>じょうし</rt></ruby>が<ruby>相談<rt>そうだん</rt></ruby>に<ruby>乗<rt>の</rt></ruby>ってくれます。",
+    "ex_en": "Whenever I have a problem, my boss is always willing to give me advice."
+  },
+  {
+    "id": "n4_v_0436_1",
+    "num": 436,
+    "cat_id": 1,
+    "cat_name": "名詞 [N4基本]",
+    "cat_short": "名詞",
+    "cat_group": "初級語彙マスター",
+    "color": "blue",
+    "page": 15,
+    "word": "責任",
+    "reading": "せきにん",
+    "ruby": "<ruby>責任<rt>せきにん</rt></ruby>",
+    "meaning": "responsibility; duty",
+    "ex_ja": "<ruby>任<rt>まか</rt></ruby>された<ruby>仕事<rt>しごと</rt></ruby>は、<ruby>最後<rt>さいご</rt></ruby>まで<ruby>責任<rt>せきにん</rt></ruby>を<ruby>持<rt>も</rt></ruby>ってやります。",
+    "ex_en": "I carry out any work entrusted to me with responsibility until the very end."
+  },
+  {
+    "id": "n4_v_0001_2",
+    "num": 1,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
     "cat_group": "初級語彙マスター",
     "color": "emerald",
     "page": 1,
-    "word": "あいさつする",
-    "reading": "あいさつする",
-    "ruby": "あいさつする",
-    "meaning": "to greet",
-    "ex_ja": "<ruby>教室<rt>きょうしつ</rt></ruby>に<ruby>入<rt>はい</rt></ruby>るときに、<ruby>先生<rt>せんせい</rt></ruby>に<ruby>元気<rt>げんき</rt></ruby>よくあいさつしました。",
-    "ex_en": "When entering the classroom, I greeted the teacher cheerfully."
+    "word": "急ぐ",
+    "reading": "いそぐ",
+    "ruby": "<ruby>急<rt>いそ</rt></ruby>ぐ",
+    "meaning": "to hurry",
+    "ex_ja": "<ruby>電車<rt>でんしゃ</rt></ruby>の<ruby>時間<rt>じかん</rt></ruby>が<ruby>近<rt>ちか</rt></ruby>いので、<ruby>少<rt>すこ</rt></ruby>し<ruby>急<rt>いそ</rt></ruby>ぐ<ruby>必要<rt>ひつよう</rt></ruby>があります。",
+    "ex_en": "Since the train time is approaching, we need to hurry a little."
   },
   {
-    "id": "n4_v_0003_2",
-    "num": 3,
+    "id": "n4_v_0002_2",
+    "num": 2,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -6140,8 +7052,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "These white shoes go well with any clothes."
   },
   {
-    "id": "n4_v_0004_2",
-    "num": 4,
+    "id": "n4_v_0003_2",
+    "num": 3,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -6156,8 +7068,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Spring has come, and the daytime temperature has gradually risen."
   },
   {
-    "id": "n4_v_0005_2",
-    "num": 5,
+    "id": "n4_v_0004_2",
+    "num": 4,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -6172,8 +7084,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "A seat near the window became available, so I sat there."
   },
   {
-    "id": "n4_v_0006_2",
-    "num": 6,
+    "id": "n4_v_0005_2",
+    "num": 5,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -6188,8 +7100,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I gave my younger sister a cute picture book for her birthday."
   },
   {
-    "id": "n4_v_0007_2",
-    "num": 7,
+    "id": "n4_v_0006_2",
+    "num": 6,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -6204,8 +7116,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "On Saturday morning, ten students gathered in front of the station."
   },
   {
-    "id": "n4_v_0008_2",
-    "num": 8,
+    "id": "n4_v_0007_2",
+    "num": 7,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -6220,8 +7132,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "My hobby is collecting rare stamps from around the world."
   },
   {
-    "id": "n4_v_0009_2",
-    "num": 9,
+    "id": "n4_v_0008_2",
+    "num": 8,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -6236,8 +7148,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Because I was late for the appointed time, I apologized to my friend right away."
   },
   {
-    "id": "n4_v_0010_2",
-    "num": 10,
+    "id": "n4_v_0009_2",
+    "num": 9,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -6252,8 +7164,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Without water and air, human beings cannot live."
   },
   {
-    "id": "n4_v_0011_2",
-    "num": 11,
+    "id": "n4_v_0010_2",
+    "num": 10,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -6268,8 +7180,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Our whole family celebrated my grandfather's eightieth birthday."
   },
   {
-    "id": "n4_v_0012_2",
-    "num": 12,
+    "id": "n4_v_0011_2",
+    "num": 11,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -6284,8 +7196,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I will take care of the preparations for tomorrow's meeting."
   },
   {
-    "id": "n4_v_0013_2",
-    "num": 13,
+    "id": "n4_v_0012_2",
+    "num": 12,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -6300,8 +7212,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I received a very beautiful fountain pen from my teacher."
   },
   {
-    "id": "n4_v_0014_2",
-    "num": 14,
+    "id": "n4_v_0013_2",
+    "num": 13,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -6316,8 +7228,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "On New Year's, I go to a shrine and pray for my family's health."
   },
   {
-    "id": "n4_v_0015_2",
-    "num": 15,
+    "id": "n4_v_0014_2",
+    "num": 14,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -6332,8 +7244,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Professor Tanaka is in the library right now."
   },
   {
-    "id": "n4_v_0016_2",
-    "num": 16,
+    "id": "n4_v_0015_2",
+    "num": 15,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -6348,8 +7260,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Because spring arrived, I planted white flowers in the garden."
   },
   {
-    "id": "n4_v_0017_2",
-    "num": 17,
+    "id": "n4_v_0016_2",
+    "num": 16,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -6364,8 +7276,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Next Monday, I will visit your home to give my greetings."
   },
   {
-    "id": "n4_v_0018_2",
-    "num": 18,
+    "id": "n4_v_0017_2",
+    "num": 17,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -6380,8 +7292,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I am taking a Japanese exam next month, so I study every day."
   },
   {
-    "id": "n4_v_0019_2",
-    "num": 19,
+    "id": "n4_v_0018_2",
+    "num": 18,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -6396,8 +7308,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "A strong wind is blowing, and the branches of the garden tree are moving a lot."
   },
   {
-    "id": "n4_v_0020_2",
-    "num": 20,
+    "id": "n4_v_0019_2",
+    "num": 19,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -6412,8 +7324,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "My older brother hit a strong ball in the tennis match."
   },
   {
-    "id": "n4_v_0021_2",
-    "num": 21,
+    "id": "n4_v_0020_2",
+    "num": 20,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -6428,8 +7340,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I copied the important sentences written on the blackboard into my notebook."
   },
   {
-    "id": "n4_v_0022_2",
-    "num": 22,
+    "id": "n4_v_0021_2",
+    "num": 21,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -6444,8 +7356,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Starting next month, we will move to a new office near the station."
   },
   {
-    "id": "n4_v_0023_2",
-    "num": 23,
+    "id": "n4_v_0022_2",
+    "num": 22,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -6460,8 +7372,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I chose a brightly colored scarf as a present for my mother."
   },
   {
-    "id": "n4_v_0024_2",
-    "num": 24,
+    "id": "n4_v_0023_2",
+    "num": 23,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -6476,8 +7388,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Welcome, you have kindly come from afar."
   },
   {
-    "id": "n4_v_0025_2",
-    "num": 25,
+    "id": "n4_v_0024_2",
+    "num": 24,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -6492,8 +7404,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I sent photos taken on my trip to my grandmother in the countryside."
   },
   {
-    "id": "n4_v_0026_2",
-    "num": 26,
+    "id": "n4_v_0025_2",
+    "num": 25,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -6508,8 +7420,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "The bus was delayed by twenty minutes due to snow, so I had a bit of trouble."
   },
   {
-    "id": "n4_v_0027_2",
-    "num": 27,
+    "id": "n4_v_0026_2",
+    "num": 26,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -6524,8 +7436,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I am leaving early tomorrow, so please wake me up at six o'clock."
   },
   {
-    "id": "n4_v_0028_2",
-    "num": 28,
+    "id": "n4_v_0027_2",
+    "num": 27,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -6540,8 +7452,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "The graduation ceremony was held in the school gymnasium."
   },
   {
-    "id": "n4_v_0029_2",
-    "num": 29,
+    "id": "n4_v_0028_2",
+    "num": 28,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -6556,8 +7468,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I broke a glass cup and was scolded by my mother."
   },
   {
-    "id": "n4_v_0030_2",
-    "num": 30,
+    "id": "n4_v_0029_2",
+    "num": 29,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -6572,14 +7484,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "When autumn comes, many leaves fall from the trees in the park."
   },
   {
-    "id": "n4_v_0031_2",
-    "num": 31,
+    "id": "n4_v_0030_2",
+    "num": 30,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
     "cat_group": "初級語彙マスター",
     "color": "emerald",
-    "page": 2,
+    "page": 1,
     "word": "おっしゃる",
     "reading": "おっしゃる",
     "ruby": "おっしゃる",
@@ -6588,8 +7500,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I wrote down what the teacher said in my pocket notebook."
   },
   {
-    "id": "n4_v_0032_2",
-    "num": 32,
+    "id": "n4_v_0031_2",
+    "num": 31,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -6604,8 +7516,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I accidentally dropped my key while going down the stairs."
   },
   {
-    "id": "n4_v_0033_2",
-    "num": 33,
+    "id": "n4_v_0032_2",
+    "num": 32,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -6620,8 +7532,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "On the night of the summer festival, everyone formed a circle and danced happily."
   },
   {
-    "id": "n4_v_0034_2",
-    "num": 34,
+    "id": "n4_v_0033_2",
+    "num": 33,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -6636,8 +7548,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I was surprised that my younger brother, whom I hadn't seen in a long time, had grown so tall."
   },
   {
-    "id": "n4_v_0035_2",
-    "num": 35,
+    "id": "n4_v_0034_2",
+    "num": 34,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -6652,8 +7564,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "When I hear this song, I remember my elementary school days."
   },
   {
-    "id": "n4_v_0036_2",
-    "num": 36,
+    "id": "n4_v_0035_2",
+    "num": 35,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -6668,8 +7580,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I think the weather will probably be nice tomorrow."
   },
   {
-    "id": "n4_v_0037_2",
-    "num": 37,
+    "id": "n4_v_0036_2",
+    "num": 36,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -6684,8 +7596,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Since your leg hurts, please go down the stairs slowly."
   },
   {
-    "id": "n4_v_0038_2",
-    "num": 38,
+    "id": "n4_v_0037_2",
+    "num": 37,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -6700,8 +7612,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Tomorrow morning, I will be at the office the whole time."
   },
   {
-    "id": "n4_v_0039_2",
-    "num": 39,
+    "id": "n4_v_0038_2",
+    "num": 38,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -6716,8 +7628,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I folded the white paper in half and put it in an envelope."
   },
   {
-    "id": "n4_v_0040_2",
-    "num": 40,
+    "id": "n4_v_0039_2",
+    "num": 39,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -6732,8 +7644,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "The ribs of my umbrella broke in yesterday's strong wind."
   },
   {
-    "id": "n4_v_0041_2",
-    "num": 41,
+    "id": "n4_v_0040_2",
+    "num": 40,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -6748,8 +7660,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I have already finished reading this book, so I can return it anytime."
   },
   {
-    "id": "n4_v_0042_2",
-    "num": 42,
+    "id": "n4_v_0041_2",
+    "num": 41,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -6764,8 +7676,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I changed the color of the room's curtains to match the season."
   },
   {
-    "id": "n4_v_0043_2",
-    "num": 43,
+    "id": "n4_v_0042_2",
+    "num": 42,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -6780,8 +7692,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I hung a new calendar on the wall."
   },
   {
-    "id": "n4_v_0044_2",
-    "num": 44,
+    "id": "n4_v_0043_2",
+    "num": 43,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -6796,8 +7708,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "When you decorate the entryway with yellow flowers, the house becomes brighter."
   },
   {
-    "id": "n4_v_0045_2",
-    "num": 45,
+    "id": "n4_v_0044_2",
+    "num": 44,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -6812,8 +7724,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "After dinner, I tidied up the top of my desk neatly."
   },
   {
-    "id": "n4_v_0046_2",
-    "num": 46,
+    "id": "n4_v_0045_2",
+    "num": 45,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -6828,8 +7740,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "When going to the mountains, it is best to wear clothes that are easy to walk in."
   },
   {
-    "id": "n4_v_0047_2",
-    "num": 47,
+    "id": "n4_v_0046_2",
+    "num": 46,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -6844,8 +7756,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Thanks to everyone practicing together, we won the soccer match."
   },
   {
-    "id": "n4_v_0048_2",
-    "num": 48,
+    "id": "n4_v_0047_2",
+    "num": 47,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -6860,8 +7772,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I don't mind getting a little wet, so let's head out."
   },
   {
-    "id": "n4_v_0049_2",
-    "num": 49,
+    "id": "n4_v_0048_2",
+    "num": 48,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -6876,8 +7788,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Chewing your food well before swallowing is good for your body."
   },
   {
-    "id": "n4_v_0050_2",
-    "num": 50,
+    "id": "n4_v_0049_2",
+    "num": 49,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -6892,8 +7804,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Every morning, I take the train for thirty minutes to commute to work."
   },
   {
-    "id": "n4_v_0051_2",
-    "num": 51,
+    "id": "n4_v_0050_2",
+    "num": 50,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -6908,8 +7820,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "It is windy today, so the laundry looks like it will dry quickly."
   },
   {
-    "id": "n4_v_0052_2",
-    "num": 52,
+    "id": "n4_v_0051_2",
+    "num": 51,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -6924,8 +7836,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "When I returned to my hometown for the first time in ten years, the scenery in front of the station had changed."
   },
   {
-    "id": "n4_v_0053_2",
-    "num": 53,
+    "id": "n4_v_0052_2",
+    "num": 52,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -6940,8 +7852,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I am thinking right now about what I will do after graduating."
   },
   {
-    "id": "n4_v_0054_2",
-    "num": 54,
+    "id": "n4_v_0053_2",
+    "num": 53,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -6956,8 +7868,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I will do my best so that I can get a good score on the next test."
   },
   {
-    "id": "n4_v_0055_2",
-    "num": 55,
+    "id": "n4_v_0054_2",
+    "num": 54,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -6972,8 +7884,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "When I open the window, I can hear the voices of small birds from outside."
   },
   {
-    "id": "n4_v_0056_2",
-    "num": 56,
+    "id": "n4_v_0055_2",
+    "num": 55,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -6988,8 +7900,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "The destination for next month's school trip has finally been decided."
   },
   {
-    "id": "n4_v_0057_2",
-    "num": 57,
+    "id": "n4_v_0056_2",
+    "num": 56,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -7004,8 +7916,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I looked at the menu and decided which dish to order."
   },
   {
-    "id": "n4_v_0058_2",
-    "num": 58,
+    "id": "n4_v_0057_2",
+    "num": 57,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -7020,8 +7932,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "The teacher kindly taught me how to memorize kanji."
   },
   {
-    "id": "n4_v_0059_2",
-    "num": 59,
+    "id": "n4_v_0058_2",
+    "num": 58,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -7036,8 +7948,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "After comparing the prices at the two stores, I bought the cheaper one."
   },
   {
-    "id": "n4_v_0060_2",
-    "num": 60,
+    "id": "n4_v_0059_2",
+    "num": 59,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -7052,14 +7964,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "My older sister gave me cute sweets as a souvenir from her trip."
   },
   {
-    "id": "n4_v_0061_2",
-    "num": 61,
+    "id": "n4_v_0060_2",
+    "num": 60,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
     "cat_group": "初級語彙マスター",
     "color": "emerald",
-    "page": 3,
+    "page": 2,
     "word": "暮れる",
     "reading": "くれる",
     "ruby": "<ruby>暮<rt>く</rt></ruby>れる",
@@ -7068,40 +7980,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "When autumn comes, the sun already sets around five o'clock in the evening."
   },
   {
-    "id": "n4_v_0062_2",
-    "num": 62,
-    "cat_id": 2,
-    "cat_name": "動詞 [N4基本]",
-    "cat_short": "動詞",
-    "cat_group": "初級語彙マスター",
-    "color": "emerald",
-    "page": 3,
-    "word": "けがする",
-    "reading": "けがする",
-    "ruby": "けがする",
-    "meaning": "to injure",
-    "ex_ja": "サッカーの<ruby>練習<rt>れんしゅう</rt></ruby><ruby>中<rt>ちゅう</rt></ruby>に<ruby>転<rt>ころ</rt></ruby>んで、<ruby>足<rt>あし</rt></ruby>をけがしました。",
-    "ex_en": "I fell during soccer practice and injured my leg."
-  },
-  {
-    "id": "n4_v_0063_2",
-    "num": 63,
-    "cat_id": 2,
-    "cat_name": "動詞 [N4基本]",
-    "cat_short": "動詞",
-    "cat_group": "初級語彙マスター",
-    "color": "emerald",
-    "page": 3,
-    "word": "けんかする",
-    "reading": "けんかする",
-    "ruby": "けんかする",
-    "meaning": "to quarrel",
-    "ex_ja": "<ruby>昨日<rt>きのう</rt></ruby>、<ruby>弟<rt>おとうと</rt></ruby>とつまらないことでけんかしてしまいました。",
-    "ex_en": "Yesterday, I ended up quarreling with my younger brother over something trivial."
-  },
-  {
-    "id": "n4_v_0064_2",
-    "num": 64,
+    "id": "n4_v_0061_2",
+    "num": 61,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -7116,8 +7996,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "If you hold this box like this, it is easy to carry."
   },
   {
-    "id": "n4_v_0065_2",
-    "num": 65,
+    "id": "n4_v_0062_2",
+    "num": 62,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -7132,8 +8012,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Around eight o'clock in the morning, the roads get very crowded with cars."
   },
   {
-    "id": "n4_v_0066_2",
-    "num": 66,
+    "id": "n4_v_0063_2",
+    "num": 63,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -7148,8 +8028,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I carelessly dropped my precious watch and broke it."
   },
   {
-    "id": "n4_v_0067_2",
-    "num": 67,
+    "id": "n4_v_0064_2",
+    "num": 64,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -7164,8 +8044,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Because the old washing machine broke, I bought a new one."
   },
   {
-    "id": "n4_v_0068_2",
-    "num": 68,
+    "id": "n4_v_0065_2",
+    "num": 65,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -7180,8 +8060,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "On New Year's, my mother makes a big feast for us."
   },
   {
-    "id": "n4_v_0069_2",
-    "num": 69,
+    "id": "n4_v_0066_2",
+    "num": 66,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -7196,8 +8076,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Please take a look at this new catalog."
   },
   {
-    "id": "n4_v_0070_2",
-    "num": 70,
+    "id": "n4_v_0067_2",
+    "num": 67,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -7212,8 +8092,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I looked for my lost glasses in the room for thirty minutes."
   },
   {
-    "id": "n4_v_0071_2",
-    "num": 71,
+    "id": "n4_v_0068_2",
+    "num": 68,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -7228,8 +8108,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Because I took medicine, my fever went down completely at night."
   },
   {
-    "id": "n4_v_0072_2",
-    "num": 72,
+    "id": "n4_v_0069_2",
+    "num": 69,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -7244,8 +8124,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "The TV is loud, so please turn down the volume a little."
   },
   {
-    "id": "n4_v_0073_2",
-    "num": 73,
+    "id": "n4_v_0070_2",
+    "num": 70,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -7260,8 +8140,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I presented a bouquet of flowers to the teacher who took care of me."
   },
   {
-    "id": "n4_v_0074_2",
-    "num": 74,
+    "id": "n4_v_0071_2",
+    "num": 71,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -7276,8 +8156,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Please do not touch the paintings in the art museum with your hands."
   },
   {
-    "id": "n4_v_0075_2",
-    "num": 75,
+    "id": "n4_v_0072_2",
+    "num": 72,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -7292,8 +8172,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Because I forgot my homework, I was strictly scolded by the teacher."
   },
   {
-    "id": "n4_v_0076_2",
-    "num": 76,
+    "id": "n4_v_0073_2",
+    "num": 73,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -7308,8 +8188,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Please sit in the lobby chair and wait for a little while."
   },
   {
-    "id": "n4_v_0077_2",
-    "num": 77,
+    "id": "n4_v_0074_2",
+    "num": 74,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -7324,8 +8204,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "If the meeting time changes, I will notify everyone by email."
   },
   {
-    "id": "n4_v_0078_2",
-    "num": 78,
+    "id": "n4_v_0075_2",
+    "num": 75,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -7340,8 +8220,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I looked up how to read the unfamiliar kanji in a dictionary."
   },
   {
-    "id": "n4_v_0079_2",
-    "num": 79,
+    "id": "n4_v_0076_2",
+    "num": 76,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -7356,8 +8236,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "While we were chatting happily, it passed ten o'clock in no time."
   },
   {
-    "id": "n4_v_0080_2",
-    "num": 80,
+    "id": "n4_v_0077_2",
+    "num": 77,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -7372,8 +8252,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Trains around noon are uncrowded, so you can get a seat right away."
   },
   {
-    "id": "n4_v_0081_2",
-    "num": 81,
+    "id": "n4_v_0078_2",
+    "num": 78,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -7388,8 +8268,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "With everyone's cooperation, preparations for the work are progressing smoothly."
   },
   {
-    "id": "n4_v_0082_2",
-    "num": 82,
+    "id": "n4_v_0079_2",
+    "num": 79,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -7404,8 +8284,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I threw away the old magazines that I no longer read all together."
   },
   {
-    "id": "n4_v_0083_2",
-    "num": 83,
+    "id": "n4_v_0080_2",
+    "num": 80,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -7420,8 +8300,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "On snowy days, the roads are slippery, so I walk carefully."
   },
   {
-    "id": "n4_v_0084_2",
-    "num": 84,
+    "id": "n4_v_0081_2",
+    "num": 81,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -7436,24 +8316,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Once my errand at the bank is finished, I will go straight home."
   },
   {
-    "id": "n4_v_0085_2",
-    "num": 85,
-    "cat_id": 2,
-    "cat_name": "動詞 [N4基本]",
-    "cat_short": "動詞",
-    "cat_group": "初級語彙マスター",
-    "color": "emerald",
-    "page": 3,
-    "word": "そう",
-    "reading": "そう",
-    "ruby": "そう",
-    "meaning": "looking like ~; appearing that ~; so",
-    "ex_ja": "<ruby>空<rt>そら</rt></ruby>が<ruby>暗<rt>くら</rt></ruby>くなってきたので、もうすぐ<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>りそうです。",
-    "ex_en": "The sky has gotten dark, so it looks like it will rain soon."
-  },
-  {
-    "id": "n4_v_0086_2",
-    "num": 86,
+    "id": "n4_v_0082_2",
+    "num": 82,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -7468,8 +8332,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "My mother is growing various vegetables on the balcony."
   },
   {
-    "id": "n4_v_0087_2",
-    "num": 87,
+    "id": "n4_v_0083_2",
+    "num": 83,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -7484,8 +8348,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Last night, an old tree in the garden fell down in the strong wind."
   },
   {
-    "id": "n4_v_0088_2",
-    "num": 88,
+    "id": "n4_v_0084_2",
+    "num": 84,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -7500,8 +8364,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "The soup tasted a little weak, so I added a bit of salt."
   },
   {
-    "id": "n4_v_0089_2",
-    "num": 89,
+    "id": "n4_v_0085_2",
+    "num": 85,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -7516,8 +8380,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Because I got lost, I asked for directions to the station at the police box."
   },
   {
-    "id": "n4_v_0090_2",
-    "num": 90,
+    "id": "n4_v_0086_2",
+    "num": 86,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -7532,14 +8396,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "During summer vacation, I visited the house of my uncle who lives in Kyoto."
   },
   {
-    "id": "n4_v_0091_2",
-    "num": 91,
+    "id": "n4_v_0087_2",
+    "num": 87,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
     "cat_group": "初級語彙マスター",
     "color": "emerald",
-    "page": 4,
+    "page": 3,
     "word": "建てる",
     "reading": "たてる",
     "ruby": "<ruby>建<rt>た</rt></ruby>てる",
@@ -7548,14 +8412,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "They are building a new library near the station."
   },
   {
-    "id": "n4_v_0092_2",
-    "num": 92,
+    "id": "n4_v_0088_2",
+    "num": 88,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
     "cat_group": "初級語彙マスター",
     "color": "emerald",
-    "page": 4,
+    "page": 3,
     "word": "立てる",
     "reading": "たてる",
     "ruby": "<ruby>立<rt>た</rt></ruby>てる",
@@ -7564,14 +8428,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I made a fun plan for next month's family trip."
   },
   {
-    "id": "n4_v_0093_2",
-    "num": 93,
+    "id": "n4_v_0089_2",
+    "num": 89,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
     "cat_group": "初級語彙マスター",
     "color": "emerald",
-    "page": 4,
+    "page": 3,
     "word": "楽しむ",
     "reading": "たのしむ",
     "ruby": "<ruby>楽<rt>たの</rt></ruby>しむ",
@@ -7580,14 +8444,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "On the weekend, I enjoyed a picnic in the park with my family."
   },
   {
-    "id": "n4_v_0094_2",
-    "num": 94,
+    "id": "n4_v_0090_2",
+    "num": 90,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
     "cat_group": "初級語彙マスター",
     "color": "emerald",
-    "page": 4,
+    "page": 3,
     "word": "足りる",
     "reading": "たりる",
     "ruby": "<ruby>足<rt>た</rt></ruby>りる",
@@ -7596,8 +8460,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "If I have one hundred yen more, it will be enough to buy this book."
   },
   {
-    "id": "n4_v_0095_2",
-    "num": 95,
+    "id": "n4_v_0091_2",
+    "num": 91,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -7612,8 +8476,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Just as I arrived at the bus stop, it suddenly started raining."
   },
   {
-    "id": "n4_v_0096_2",
-    "num": 96,
+    "id": "n4_v_0092_2",
+    "num": 92,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -7628,8 +8492,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "My younger brother caught a big insect in the woods during summer vacation."
   },
   {
-    "id": "n4_v_0097_2",
-    "num": 97,
+    "id": "n4_v_0093_2",
+    "num": 93,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -7644,8 +8508,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Daily breakfast is included in the price of this room."
   },
   {
-    "id": "n4_v_0098_2",
-    "num": 98,
+    "id": "n4_v_0094_2",
+    "num": 94,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -7660,8 +8524,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Every year, my grandmother pickles cucumbers harvested from our garden in salt."
   },
   {
-    "id": "n4_v_0099_2",
-    "num": 99,
+    "id": "n4_v_0095_2",
+    "num": 95,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -7676,8 +8540,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I told my father, who had just come home, that there had been a phone call."
   },
   {
-    "id": "n4_v_0100_2",
-    "num": 100,
+    "id": "n4_v_0096_2",
+    "num": 96,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -7692,8 +8556,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "The store clerk wrapped the present in beautiful paper for me."
   },
   {
-    "id": "n4_v_0101_2",
-    "num": 101,
+    "id": "n4_v_0097_2",
+    "num": 97,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -7708,8 +8572,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Fine weather has continued all week since Monday."
   },
   {
-    "id": "n4_v_0102_2",
-    "num": 102,
+    "id": "n4_v_0098_2",
+    "num": 98,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -7724,8 +8588,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "For my health, I continue taking a thirty-minute walk every morning."
   },
   {
-    "id": "n4_v_0103_2",
-    "num": 103,
+    "id": "n4_v_0099_2",
+    "num": 99,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -7740,8 +8604,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "On Sunday, I went to the river with my father and caught three big fish."
   },
   {
-    "id": "n4_v_0104_2",
-    "num": 104,
+    "id": "n4_v_0100_2",
+    "num": 100,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -7756,8 +8620,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "On my day off, I took my younger sister to the zoo."
   },
   {
-    "id": "n4_v_0105_2",
-    "num": 105,
+    "id": "n4_v_0101_2",
+    "num": 101,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -7772,8 +8636,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Before dinner, I always help my mother with the cooking."
   },
   {
-    "id": "n4_v_0106_2",
-    "num": 106,
+    "id": "n4_v_0102_2",
+    "num": 102,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -7788,8 +8652,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "The key I had been looking for for hours was finally found."
   },
   {
-    "id": "n4_v_0107_2",
-    "num": 107,
+    "id": "n4_v_0103_2",
+    "num": 103,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -7804,8 +8668,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "On days with nice weather, you can see all the way to the distant mountains."
   },
   {
-    "id": "n4_v_0108_2",
-    "num": 108,
+    "id": "n4_v_0104_2",
+    "num": 104,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -7820,8 +8684,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Every morning, I go to the station by passing through this wide park."
   },
   {
-    "id": "n4_v_0109_2",
-    "num": 109,
+    "id": "n4_v_0105_2",
+    "num": 105,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -7836,8 +8700,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I turned in the wallet I picked up on the street to a nearby police box."
   },
   {
-    "id": "n4_v_0110_2",
-    "num": 110,
+    "id": "n4_v_0106_2",
+    "num": 106,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -7852,8 +8716,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "When I travel to Tokyo, I stay at a hotel near the station."
   },
   {
-    "id": "n4_v_0111_2",
-    "num": 111,
+    "id": "n4_v_0107_2",
+    "num": 107,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -7868,8 +8732,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Please park your bicycle in the parking lot in front of the store."
   },
   {
-    "id": "n4_v_0112_2",
-    "num": 112,
+    "id": "n4_v_0108_2",
+    "num": 108,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -7884,8 +8748,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Because the electric light in the room got dim, I replaced it with a new one."
   },
   {
-    "id": "n4_v_0113_2",
-    "num": 113,
+    "id": "n4_v_0109_2",
+    "num": 109,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -7900,8 +8764,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I corrected the mistakes in my essay with a red pen."
   },
   {
-    "id": "n4_v_0114_2",
-    "num": 114,
+    "id": "n4_v_0110_2",
+    "num": 110,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -7916,8 +8780,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "After keeping warm and getting a good rest, my cold was completely cured."
   },
   {
-    "id": "n4_v_0115_2",
-    "num": 115,
+    "id": "n4_v_0111_2",
+    "num": 111,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -7932,8 +8796,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "When I asked my father, the broken bicycle was fixed right away."
   },
   {
-    "id": "n4_v_0116_2",
-    "num": 116,
+    "id": "n4_v_0112_2",
+    "num": 112,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -7948,8 +8812,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I was moved by the final scene of the movie and cried a little."
   },
   {
-    "id": "n4_v_0117_2",
-    "num": 117,
+    "id": "n4_v_0113_2",
+    "num": 113,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -7964,8 +8828,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "The dog we loved dearly passed away last winter."
   },
   {
-    "id": "n4_v_0118_2",
-    "num": 118,
+    "id": "n4_v_0114_2",
+    "num": 114,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -7980,8 +8844,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "We ran out of milk in the refrigerator, so I am going to buy some."
   },
   {
-    "id": "n4_v_0119_2",
-    "num": 119,
+    "id": "n4_v_0115_2",
+    "num": 115,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -7996,8 +8860,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I played with my dog in the park by throwing a ball."
   },
   {
-    "id": "n4_v_0120_2",
-    "num": 120,
+    "id": "n4_v_0116_2",
+    "num": 116,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -8012,14 +8876,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "What kind of things do you usually do on your days off?"
   },
   {
-    "id": "n4_v_0121_2",
-    "num": 121,
+    "id": "n4_v_0117_2",
+    "num": 117,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
     "cat_group": "初級語彙マスター",
     "color": "emerald",
-    "page": 5,
+    "page": 4,
     "word": "鳴る",
     "reading": "なる",
     "ruby": "<ruby>鳴<rt>な</rt></ruby>る",
@@ -8028,14 +8892,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "The doorbell rang, so I hurriedly opened the door."
   },
   {
-    "id": "n4_v_0122_2",
-    "num": 122,
+    "id": "n4_v_0118_2",
+    "num": 118,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
     "cat_group": "初級語彙マスター",
     "color": "emerald",
-    "page": 5,
+    "page": 4,
     "word": "なるべく",
     "reading": "なるべく",
     "ruby": "なるべく",
@@ -8044,14 +8908,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I try to eat as many vegetables as possible every day."
   },
   {
-    "id": "n4_v_0123_2",
-    "num": 123,
+    "id": "n4_v_0119_2",
+    "num": 119,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
     "cat_group": "初級語彙マスター",
     "color": "emerald",
-    "page": 5,
+    "page": 4,
     "word": "慣れる",
     "reading": "なれる",
     "ruby": "<ruby>慣<rt>な</rt></ruby>れる",
@@ -8060,14 +8924,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I have gradually gotten used to life at my new school."
   },
   {
-    "id": "n4_v_0124_2",
-    "num": 124,
+    "id": "n4_v_0120_2",
+    "num": 120,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
     "cat_group": "初級語彙マスター",
     "color": "emerald",
-    "page": 5,
+    "page": 4,
     "word": "逃げる",
     "reading": "にげる",
     "ruby": "<ruby>逃<rt>に</rt></ruby>げる",
@@ -8076,8 +8940,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "When I approached to take a photo, the small bird flew away."
   },
   {
-    "id": "n4_v_0125_2",
-    "num": 125,
+    "id": "n4_v_0121_2",
+    "num": 121,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -8092,8 +8956,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "My older sister and I resemble each other closely not only in our faces, but also in our voices."
   },
   {
-    "id": "n4_v_0126_2",
-    "num": 126,
+    "id": "n4_v_0122_2",
+    "num": 122,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -8108,8 +8972,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I lock my bicycle securely so that it won't be stolen."
   },
   {
-    "id": "n4_v_0127_2",
-    "num": 127,
+    "id": "n4_v_0123_2",
+    "num": 123,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -8124,8 +8988,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "For breakfast, I spread strawberry jam on toasted bread."
   },
   {
-    "id": "n4_v_0128_2",
-    "num": 128,
+    "id": "n4_v_0124_2",
+    "num": 124,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -8140,8 +9004,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Because I went out without an umbrella, my clothes got wet in the rain."
   },
   {
-    "id": "n4_v_0129_2",
-    "num": 129,
+    "id": "n4_v_0125_2",
+    "num": 125,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -8156,8 +9020,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Because I walked a lot yesterday, I was able to sleep soundly at night."
   },
   {
-    "id": "n4_v_0130_2",
-    "num": 130,
+    "id": "n4_v_0126_2",
+    "num": 126,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -8172,8 +9036,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Some curry from dinner is left over, so I will eat it tomorrow morning."
   },
   {
-    "id": "n4_v_0131_2",
-    "num": 131,
+    "id": "n4_v_0127_2",
+    "num": 127,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -8188,8 +9052,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "At Tokyo Station, I transferred from the bullet train to the subway."
   },
   {
-    "id": "n4_v_0132_2",
-    "num": 132,
+    "id": "n4_v_0128_2",
+    "num": 128,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -8204,8 +9068,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "The two of us carried the large luggage up to the room on the second floor."
   },
   {
-    "id": "n4_v_0133_2",
-    "num": 133,
+    "id": "n4_v_0129_2",
+    "num": 129,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -8220,8 +9084,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Last month, I started jogging every morning for my health."
   },
   {
-    "id": "n4_v_0134_2",
-    "num": 134,
+    "id": "n4_v_0130_2",
+    "num": 130,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -8236,8 +9100,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I paid for the book and notebook in cash at the register."
   },
   {
-    "id": "n4_v_0135_2",
-    "num": 135,
+    "id": "n4_v_0131_2",
+    "num": 131,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -8252,8 +9116,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "My feet get cold at night, so I wear thick socks to bed."
   },
   {
-    "id": "n4_v_0136_2",
-    "num": 136,
+    "id": "n4_v_0132_2",
+    "num": 132,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -8268,8 +9132,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "On a clear night, many stars shine beautifully in the sky."
   },
   {
-    "id": "n4_v_0137_2",
-    "num": 137,
+    "id": "n4_v_0133_2",
+    "num": 133,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -8284,8 +9148,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Before the trip, I withdrew some money at the bank."
   },
   {
-    "id": "n4_v_0138_2",
-    "num": 138,
+    "id": "n4_v_0134_2",
+    "num": 134,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -8300,24 +9164,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Next month, I will move to a quiet apartment near the station."
   },
   {
-    "id": "n4_v_0139_2",
-    "num": 139,
-    "cat_id": 2,
-    "cat_name": "動詞 [N4基本]",
-    "cat_short": "動詞",
-    "cat_group": "初級語彙マスター",
-    "color": "emerald",
-    "page": 5,
-    "word": "開く",
-    "reading": "ひらく",
-    "ruby": "<ruby>開<rt>ひら</rt></ruby>く",
-    "meaning": "to open an event",
-    "ex_ja": "<ruby>今度<rt>こんど</rt></ruby>の<ruby>土曜日<rt>どようび</rt></ruby>に、<ruby>歓迎<rt>かんげい</rt></ruby>パーティーを<ruby>開<rt>ひら</rt></ruby>きます。",
-    "ex_en": "We will hold a welcome party this coming Saturday."
-  },
-  {
-    "id": "n4_v_0140_2",
-    "num": 140,
+    "id": "n4_v_0135_2",
+    "num": 135,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -8332,8 +9180,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "In the autumn park, I picked up lots of pretty red leaves."
   },
   {
-    "id": "n4_v_0141_2",
-    "num": 141,
+    "id": "n4_v_0136_2",
+    "num": 136,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -8343,13 +9191,13 @@ window.JLPT_N4_VOCAB_DATA = [
     "word": "びっくりする",
     "reading": "びっくりする",
     "ruby": "びっくりする",
-    "meaning": "to be surprised",
+    "meaning": "to be surprised; to be amazed",
     "ex_ja": "<ruby>急<rt>きゅう</rt></ruby>に<ruby>大<rt>おお</rt></ruby>きい<ruby>音<rt>おと</rt></ruby>がしたので、とてもびっくりしました。",
     "ex_en": "There was a sudden loud noise, so I was very surprised."
   },
   {
-    "id": "n4_v_0142_2",
-    "num": 142,
+    "id": "n4_v_0137_2",
+    "num": 137,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -8364,8 +9212,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "When spring comes, the number of people taking walks in this park increases."
   },
   {
-    "id": "n4_v_0143_2",
-    "num": 143,
+    "id": "n4_v_0138_2",
+    "num": 138,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -8380,8 +9228,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I ate too many sweet snacks and gained a little weight."
   },
   {
-    "id": "n4_v_0144_2",
-    "num": 144,
+    "id": "n4_v_0139_2",
+    "num": 139,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -8396,8 +9244,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Inside the crowded train, I accidentally stepped on the foot of the person next to me."
   },
   {
-    "id": "n4_v_0145_2",
-    "num": 145,
+    "id": "n4_v_0140_2",
+    "num": 140,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -8412,8 +9260,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "After I left the house, it suddenly started to rain."
   },
   {
-    "id": "n4_v_0146_2",
-    "num": 146,
+    "id": "n4_v_0141_2",
+    "num": 141,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -8428,8 +9276,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "In autumn, lots of sweet and delicious grapes line the store shelves."
   },
   {
-    "id": "n4_v_0147_2",
-    "num": 147,
+    "id": "n4_v_0142_2",
+    "num": 142,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -8444,8 +9292,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I gave my speech well and was praised by the teacher."
   },
   {
-    "id": "n4_v_0148_2",
-    "num": 148,
+    "id": "n4_v_0143_2",
+    "num": 143,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -8460,8 +9308,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Thank you for waiting; I will bring your tea right away."
   },
   {
-    "id": "n4_v_0149_2",
-    "num": 149,
+    "id": "n4_v_0144_2",
+    "num": 144,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -8476,8 +9324,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Unfortunately, we lost yesterday's basketball game."
   },
   {
-    "id": "n4_v_0150_2",
-    "num": 150,
+    "id": "n4_v_0145_2",
+    "num": 145,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -8492,14 +9340,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I dialed the phone number with one digit wrong by mistake."
   },
   {
-    "id": "n4_v_0151_2",
-    "num": 151,
+    "id": "n4_v_0146_2",
+    "num": 146,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
     "cat_group": "初級語彙マスター",
     "color": "emerald",
-    "page": 6,
+    "page": 5,
     "word": "間に合う",
     "reading": "まにあう",
     "ruby": "<ruby>間<rt>ま</rt></ruby>に<ruby>合<rt>あ</rt></ruby>う",
@@ -8508,14 +9356,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Because I ran to the station, I made it in time for the eight o'clock train."
   },
   {
-    "id": "n4_v_0152_2",
-    "num": 152,
+    "id": "n4_v_0147_2",
+    "num": 147,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
     "cat_group": "初級語彙マスター",
     "color": "emerald",
-    "page": 6,
+    "page": 5,
     "word": "回る",
     "reading": "まわる",
     "ruby": "<ruby>回<rt>まわ</rt></ruby>る",
@@ -8524,14 +9372,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I walked slowly around the pond over the course of an hour."
   },
   {
-    "id": "n4_v_0153_2",
-    "num": 153,
+    "id": "n4_v_0148_2",
+    "num": 148,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
     "cat_group": "初級語彙マスター",
     "color": "emerald",
-    "page": 6,
+    "page": 5,
     "word": "回す",
     "reading": "まわす",
     "ruby": "<ruby>回<rt>まわ</rt></ruby>す",
@@ -8540,14 +9388,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "If you turn the key to the right, the door opens."
   },
   {
-    "id": "n4_v_0154_2",
-    "num": 154,
+    "id": "n4_v_0149_2",
+    "num": 149,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
     "cat_group": "初級語彙マスター",
     "color": "emerald",
-    "page": 6,
+    "page": 5,
     "word": "見える",
     "reading": "みえる",
     "ruby": "<ruby>見<rt>み</rt></ruby>える",
@@ -8556,14 +9404,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "From the rooftop of this building, you can see the blue sea clearly."
   },
   {
-    "id": "n4_v_0155_2",
-    "num": 155,
+    "id": "n4_v_0150_2",
+    "num": 150,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
     "cat_group": "初級語彙マスター",
     "color": "emerald",
-    "page": 6,
+    "page": 5,
     "word": "見つかる",
     "reading": "みつかる",
     "ruby": "<ruby>見<rt>み</rt></ruby>つかる",
@@ -8572,8 +9420,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "The ticket I lost yesterday was found at the bottom of my bag."
   },
   {
-    "id": "n4_v_0156_2",
-    "num": 156,
+    "id": "n4_v_0151_2",
+    "num": 151,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -8588,8 +9436,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "At a secondhand bookstore, I found the book I had wanted to read for a long time."
   },
   {
-    "id": "n4_v_0157_2",
-    "num": 157,
+    "id": "n4_v_0152_2",
+    "num": 152,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -8604,8 +9452,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I am heading to the airport now, so I will arrive around five o'clock."
   },
   {
-    "id": "n4_v_0158_2",
-    "num": 158,
+    "id": "n4_v_0153_2",
+    "num": 153,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -8620,8 +9468,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I welcomed my friend who came from abroad at the airport lobby."
   },
   {
-    "id": "n4_v_0159_2",
-    "num": 159,
+    "id": "n4_v_0154_2",
+    "num": 154,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -8636,8 +9484,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Please enjoy the food while it is still warm."
   },
   {
-    "id": "n4_v_0160_2",
-    "num": 160,
+    "id": "n4_v_0155_2",
+    "num": 155,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -8652,8 +9500,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Thank you very much from the bottom of my heart for always being so kind."
   },
   {
-    "id": "n4_v_0161_2",
-    "num": 161,
+    "id": "n4_v_0156_2",
+    "num": 156,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -8668,8 +9516,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Nice to meet you; my name is Yamada, and I will be working here starting next month."
   },
   {
-    "id": "n4_v_0162_2",
-    "num": 162,
+    "id": "n4_v_0157_2",
+    "num": 157,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -8684,8 +9532,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Because I forgot my umbrella, I went back home once more."
   },
   {
-    "id": "n4_v_0163_2",
-    "num": 163,
+    "id": "n4_v_0158_2",
+    "num": 158,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -8700,8 +9548,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I received a new watch from my mother as a graduation gift."
   },
   {
-    "id": "n4_v_0164_2",
-    "num": 164,
+    "id": "n4_v_0159_2",
+    "num": 159,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -8716,8 +9564,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "On Sunday mornings, I bake and eat pancakes at home."
   },
   {
-    "id": "n4_v_0165_2",
-    "num": 165,
+    "id": "n4_v_0160_2",
+    "num": 160,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -8732,8 +9580,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "This small dictionary is very useful when traveling."
   },
   {
-    "id": "n4_v_0166_2",
-    "num": 166,
+    "id": "n4_v_0161_2",
+    "num": 161,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -8748,8 +9596,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "The apple cake baked deliciously in the oven."
   },
   {
-    "id": "n4_v_0167_2",
-    "num": 167,
+    "id": "n4_v_0162_2",
+    "num": 162,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -8764,8 +9612,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "After swimming in the pool every day, I lost three kilograms."
   },
   {
-    "id": "n4_v_0168_2",
-    "num": 168,
+    "id": "n4_v_0163_2",
+    "num": 163,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -8780,8 +9628,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "The rain stopped in the afternoon, so I went out shopping."
   },
   {
-    "id": "n4_v_0169_2",
-    "num": 169,
+    "id": "n4_v_0164_2",
+    "num": 164,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -8796,8 +9644,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "The train sways, so please hold on tightly to the strap."
   },
   {
-    "id": "n4_v_0170_2",
-    "num": 170,
+    "id": "n4_v_0165_2",
+    "num": 165,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -8812,8 +9660,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Because I played outside on a rainy day, my shoes got dirty with mud."
   },
   {
-    "id": "n4_v_0171_2",
-    "num": 171,
+    "id": "n4_v_0166_2",
+    "num": 166,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -8828,8 +9676,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "On my way home from school, I stopped by the bookstore in front of the station for a bit."
   },
   {
-    "id": "n4_v_0172_2",
-    "num": 172,
+    "id": "n4_v_0167_2",
+    "num": 167,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -8844,8 +9692,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "When I gave her a present, my grandmother was very delighted."
   },
   {
-    "id": "n4_v_0173_2",
-    "num": 173,
+    "id": "n4_v_0168_2",
+    "num": 168,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -8860,8 +9708,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I boiled water in order to drink tea."
   },
   {
-    "id": "n4_v_0174_2",
-    "num": 174,
+    "id": "n4_v_0169_2",
+    "num": 169,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -8876,8 +9724,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I parted ways with my friend in front of the station and got on the train alone."
   },
   {
-    "id": "n4_v_0175_2",
-    "num": 175,
+    "id": "n4_v_0170_2",
+    "num": 170,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -8892,8 +9740,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "The bath is heated and ready, so please go ahead and get in first."
   },
   {
-    "id": "n4_v_0176_2",
-    "num": 176,
+    "id": "n4_v_0171_2",
+    "num": 171,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -8908,8 +9756,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Hearing the funny story, we all laughed until our stomachs hurt."
   },
   {
-    "id": "n4_v_0177_2",
-    "num": 177,
+    "id": "n4_v_0172_2",
+    "num": 172,
     "cat_id": 2,
     "cat_name": "動詞 [N4基本]",
     "cat_short": "動詞",
@@ -8922,6 +9770,742 @@ window.JLPT_N4_VOCAB_DATA = [
     "meaning": "to break",
     "ex_ja": "テーブルの<ruby>上<rt>うえ</rt></ruby>から<ruby>皿<rt>さら</rt></ruby>が<ruby>落<rt>お</rt></ruby>ちて、<ruby>二つ<rt>ふたつ</rt></ruby>に<ruby>割<rt>わ</rt></ruby>れました。",
     "ex_en": "A plate fell off the table and broke into two pieces."
+  },
+  {
+    "id": "n4_v_0173_2",
+    "num": 173,
+    "cat_id": 2,
+    "cat_name": "動詞 [N4基本]",
+    "cat_short": "動詞",
+    "cat_group": "初級語彙マスター",
+    "color": "emerald",
+    "page": 6,
+    "word": "チェックする",
+    "reading": "チェックする",
+    "ruby": "チェックする",
+    "meaning": "to check; to inspect",
+    "ex_ja": "<ruby>作文<rt>さくぶん</rt></ruby>を<ruby>先生<rt>せんせい</rt></ruby>に<ruby>出<rt>だ</rt></ruby>す<ruby>前<rt>まえ</rt></ruby>に、<ruby>漢字<rt>かんじ</rt></ruby>の<ruby>間違<rt>まちが</rt></ruby>いをチェックしました。",
+    "ex_en": "Before handing in my essay to the teacher, I checked for kanji mistakes."
+  },
+  {
+    "id": "n4_v_0174_2",
+    "num": 174,
+    "cat_id": 2,
+    "cat_name": "動詞 [N4基本]",
+    "cat_short": "動詞",
+    "cat_group": "初級語彙マスター",
+    "color": "emerald",
+    "page": 6,
+    "word": "申し込む",
+    "reading": "もうしこむ",
+    "ruby": "<ruby>申し込<rt>もうしこ</rt></ruby>む",
+    "meaning": "to apply for; to sign up for",
+    "ex_ja": "<ruby>来月<rt>らいげつ</rt></ruby>の<ruby>料理<rt>りょうり</rt></ruby><ruby>教室<rt>きょうしつ</rt></ruby>に、<ruby>友達<rt>ともだち</rt></ruby>と<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>申し込<rt>もうしこ</rt></ruby>みました。",
+    "ex_en": "I signed up for next month's cooking class together with my friend."
+  },
+  {
+    "id": "n4_v_0175_2",
+    "num": 175,
+    "cat_id": 2,
+    "cat_name": "動詞 [N4基本]",
+    "cat_short": "動詞",
+    "cat_group": "初級語彙マスター",
+    "color": "emerald",
+    "page": 6,
+    "word": "振り込む",
+    "reading": "ふりこむ",
+    "ruby": "<ruby>振り込<rt>ふりこ</rt></ruby>む",
+    "meaning": "to transfer money (into a bank account)",
+    "ex_ja": "<ruby>今月<rt>こんげつ</rt></ruby>の<ruby>家賃<rt>やちん</rt></ruby>を<ruby>銀行<rt>ぎんこう</rt></ruby>から<ruby>大家<rt>おおや</rt></ruby>さんの<ruby>口座<rt>こうざ</rt></ruby>に<ruby>振り込<rt>ふりこ</rt></ruby>みました。",
+    "ex_en": "I transferred this month's rent from the bank into the landlord's account."
+  },
+  {
+    "id": "n4_v_0176_2",
+    "num": 176,
+    "cat_id": 2,
+    "cat_name": "動詞 [N4基本]",
+    "cat_short": "動詞",
+    "cat_group": "初級語彙マスター",
+    "color": "emerald",
+    "page": 6,
+    "word": "受け取る",
+    "reading": "うけとる",
+    "ruby": "<ruby>受け取<rt>うけと</rt></ruby>る",
+    "meaning": "to receive; to accept",
+    "ex_ja": "<ruby>玄関<rt>げんかん</rt></ruby>で<ruby>宅配便<rt>たくはいびん</rt></ruby>の<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>受け取<rt>うけと</rt></ruby>って、サインをしました。",
+    "ex_en": "I received the delivery package at the front door and signed for it."
+  },
+  {
+    "id": "n4_v_0177_2",
+    "num": 177,
+    "cat_id": 2,
+    "cat_name": "動詞 [N4基本]",
+    "cat_short": "動詞",
+    "cat_group": "初級語彙マスター",
+    "color": "emerald",
+    "page": 6,
+    "word": "預かる",
+    "reading": "あずかる",
+    "ruby": "<ruby>預<rt>あず</rt></ruby>かる",
+    "meaning": "to look after; to keep (for someone)",
+    "ex_ja": "<ruby>鈴木<rt>すずき</rt></ruby>さんが<ruby>旅行<rt>りょこう</rt></ruby>に<ruby>出<rt>で</rt></ruby>かけるので、<ruby>大切<rt>たいせつ</rt></ruby>な<ruby>鍵<rt>かぎ</rt></ruby>を<ruby>預<rt>あず</rt></ruby>かりました。",
+    "ex_en": "Because Suzuki is going on a trip, I looked after their important key."
+  },
+  {
+    "id": "n4_v_0178_2",
+    "num": 178,
+    "cat_id": 2,
+    "cat_name": "動詞 [N4基本]",
+    "cat_short": "動詞",
+    "cat_group": "初級語彙マスター",
+    "color": "emerald",
+    "page": 6,
+    "word": "預ける",
+    "reading": "あずける",
+    "ruby": "<ruby>預<rt>あず</rt></ruby>ける",
+    "meaning": "to deposit; to leave (in someone's care)",
+    "ex_ja": "ホテルのフロントに<ruby>大<rt>おお</rt></ruby>きな<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>預<rt>あづ</rt></ruby>けてから<ruby>観光<rt>かんこう</rt></ruby>しました。",
+    "ex_en": "I left my big luggage at the hotel front desk and then went sightseeing."
+  },
+  {
+    "id": "n4_v_0179_2",
+    "num": 179,
+    "cat_id": 2,
+    "cat_name": "動詞 [N4基本]",
+    "cat_short": "動詞",
+    "cat_group": "初級語彙マスター",
+    "color": "emerald",
+    "page": 6,
+    "word": "戻す",
+    "reading": "もどす",
+    "ruby": "<ruby>戻<rt>もど</rt></ruby>す",
+    "meaning": "to put back; to return (something)",
+    "ex_ja": "<ruby>読<rt>よ</rt></ruby>み<ruby>終<rt>お</rt></ruby>わった<ruby>本<rt>ほん</rt></ruby>は、<ruby>元<rt>もと</rt></ruby>の<ruby>棚<rt>たな</rt></ruby>にきちんと<ruby>戻<rt>もど</rt></ruby>してください。",
+    "ex_en": "Please put the books you have finished reading back neatly on the original shelf."
+  },
+  {
+    "id": "n4_v_0180_2",
+    "num": 180,
+    "cat_id": 2,
+    "cat_name": "動詞 [N4基本]",
+    "cat_short": "動詞",
+    "cat_group": "初級語彙マスター",
+    "color": "emerald",
+    "page": 6,
+    "word": "片付く",
+    "reading": "かたづく",
+    "ruby": "<ruby>片付<rt>かたづ</rt></ruby>く",
+    "meaning": "to be tidied up; to be put in order",
+    "ex_ja": "みんなで<ruby>手伝<rt>てつだ</rt></ruby>ったので、<ruby>部屋<rt>へや</rt></ruby>があっという<ruby>間<rt>ま</rt></ruby>に<ruby>片付<rt>かたづ</rt></ruby>きました。",
+    "ex_en": "Because everyone helped, the room got tidied up in no time."
+  },
+  {
+    "id": "n4_v_0181_2",
+    "num": 181,
+    "cat_id": 2,
+    "cat_name": "動詞 [N4基本]",
+    "cat_short": "動詞",
+    "cat_group": "初級語彙マスター",
+    "color": "emerald",
+    "page": 7,
+    "word": "広げる",
+    "reading": "ひろげる",
+    "ruby": "<ruby>広<rt>ひろ</rt></ruby>げる",
+    "meaning": "to spread out; to open wide; to expand",
+    "ex_ja": "<ruby>机<rt>つくえ</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>に<ruby>大<rt>おお</rt></ruby>きな<ruby>地図<rt>ちず</rt></ruby>を<ruby>広<rt>ひろ</rt></ruby>げて、<ruby>旅行<rt>りょこう</rt></ruby>の<ruby>計画<rt>けいかく</rt></ruby>を<ruby>立<rt>た</rt></ruby>てました。",
+    "ex_en": "I spread out a big map on the desk and made plans for the trip."
+  },
+  {
+    "id": "n4_v_0182_2",
+    "num": 182,
+    "cat_id": 2,
+    "cat_name": "動詞 [N4基本]",
+    "cat_short": "動詞",
+    "cat_group": "初級語彙マスター",
+    "color": "emerald",
+    "page": 7,
+    "word": "伸びる",
+    "reading": "のびる",
+    "ruby": "<ruby>伸<rt>の</rt></ruby>びる",
+    "meaning": "to grow (hair or plants); to stretch; to extend",
+    "ex_ja": "<ruby>髪<rt>かみ</rt></ruby>がずいぶん<ruby>伸<rt>の</rt></ruby>びたので、<ruby>週末<rt>しゅうまつ</rt></ruby>に<ruby>切<rt>き</rt></ruby>りに<ruby>行<rt>い</rt></ruby>こうと<ruby>思<rt>おも</rt></ruby>います。",
+    "ex_en": "My hair has grown quite long, so I think I will go get it cut this weekend."
+  },
+  {
+    "id": "n4_v_0183_2",
+    "num": 183,
+    "cat_id": 2,
+    "cat_name": "動詞 [N4基本]",
+    "cat_short": "動詞",
+    "cat_group": "初級語彙マスター",
+    "color": "emerald",
+    "page": 7,
+    "word": "許す",
+    "reading": "ゆるす",
+    "ruby": "<ruby>許<rt>ゆる</rt></ruby>す",
+    "meaning": "to forgive; to permit; to allow",
+    "ex_ja": "きちんと<ruby>謝<rt>あやま</rt></ruby>ったので、<ruby>友達<rt>ともだち</rt></ruby>はすぐに<ruby>私<rt>わたし</rt></ruby>を<ruby>許<rt>ゆる</rt></ruby>してくれました。",
+    "ex_en": "Because I apologized properly, my friend forgave me right away."
+  },
+  {
+    "id": "n4_v_0184_2",
+    "num": 184,
+    "cat_id": 2,
+    "cat_name": "動詞 [N4基本]",
+    "cat_short": "動詞",
+    "cat_group": "初級語彙マスター",
+    "color": "emerald",
+    "page": 7,
+    "word": "冷める",
+    "reading": "さめる",
+    "ruby": "<ruby>冷<rt>さ</rt></ruby>める",
+    "meaning": "to cool down; to become cold",
+    "ex_ja": "せっかくの<ruby>料理<rt>りょうり</rt></ruby>が<ruby>冷<rt>さ</rt></ruby>める<ruby>前<rt>まえ</rt></ruby>に、<ruby>早<rt>はや</rt></ruby>く<ruby>食<rt>た</rt></ruby>べましょう。",
+    "ex_en": "Let's eat quickly before this nice meal cools down."
+  },
+  {
+    "id": "n4_v_0185_2",
+    "num": 185,
+    "cat_id": 2,
+    "cat_name": "動詞 [N4基本]",
+    "cat_short": "動詞",
+    "cat_group": "初級語彙マスター",
+    "color": "emerald",
+    "page": 7,
+    "word": "溶ける",
+    "reading": "とける",
+    "ruby": "<ruby>溶<rt>と</rt></ruby>ける",
+    "meaning": "to melt; to dissolve",
+    "ex_ja": "<ruby>暖<rt>あたた</rt></ruby>かい<ruby>日差<rt>ひざ</rt></ruby>しのおかげで、<ruby>道<rt>みち</rt></ruby>の<ruby>雪<rt>ゆき</rt></ruby>がすっかり<ruby>溶<rt>と</rt></ruby>けました。",
+    "ex_en": "Thanks to the warm sunshine, the snow on the road melted completely."
+  },
+  {
+    "id": "n4_v_0186_2",
+    "num": 186,
+    "cat_id": 2,
+    "cat_name": "動詞 [N4基本]",
+    "cat_short": "動詞",
+    "cat_group": "初級語彙マスター",
+    "color": "emerald",
+    "page": 7,
+    "word": "譲る",
+    "reading": "ゆずる",
+    "ruby": "<ruby>譲<rt>ゆず</rt></ruby>る",
+    "meaning": "to give up (a seat); to yield; to hand over",
+    "ex_ja": "<ruby>混<rt>こ</rt></ruby>んでいる<ruby>電車<rt>でんしゃ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で、お<ruby>年寄<rt>としよ</rt></ruby>りに<ruby>席<rt>せき</rt></ruby>を<ruby>譲<rt>ゆず</rt></ruby>りました。",
+    "ex_en": "On the crowded train, I gave up my seat to an elderly person."
+  },
+  {
+    "id": "n4_v_0187_2",
+    "num": 187,
+    "cat_id": 2,
+    "cat_name": "動詞 [N4基本]",
+    "cat_short": "動詞",
+    "cat_group": "初級語彙マスター",
+    "color": "emerald",
+    "page": 7,
+    "word": "汚す",
+    "reading": "よごす",
+    "ruby": "<ruby>汚<rt>よご</rt></ruby>す",
+    "meaning": "to make dirty; to stain",
+    "ex_ja": "<ruby>白<rt>しろ</rt></ruby>いシャツを<ruby>汚<rt>よご</rt></ruby>さないように、<ruby>気<rt>き</rt></ruby>をつけてカレーを<ruby>食<rt>た</rt></ruby>べました。",
+    "ex_en": "I ate curry carefully so as not to stain my white shirt."
+  },
+  {
+    "id": "n4_v_0188_2",
+    "num": 188,
+    "cat_id": 2,
+    "cat_name": "動詞 [N4基本]",
+    "cat_short": "動詞",
+    "cat_group": "初級語彙マスター",
+    "color": "emerald",
+    "page": 7,
+    "word": "割る",
+    "reading": "わる",
+    "ruby": "<ruby>割<rt>わ</rt></ruby>る",
+    "meaning": "to break; to crack; to divide",
+    "ex_ja": "<ruby>皿<rt>さら</rt></ruby>を<ruby>洗<rt>あら</rt></ruby>っているときに、うっかりコップを<ruby>割<rt>わ</rt></ruby>ってしまいました。",
+    "ex_en": "While washing the dishes, I accidentally broke a glass."
+  },
+  {
+    "id": "n4_v_0189_2",
+    "num": 189,
+    "cat_id": 2,
+    "cat_name": "動詞 [N4基本]",
+    "cat_short": "動詞",
+    "cat_group": "初級語彙マスター",
+    "color": "emerald",
+    "page": 7,
+    "word": "破る",
+    "reading": "やぶる",
+    "ruby": "<ruby>破<rt>やぶ</rt></ruby>る",
+    "meaning": "to tear; to rip; to break (a promise)",
+    "ex_ja": "<ruby>友達<rt>ともだち</rt></ruby>との<ruby>大切<rt>たいせつ</rt></ruby>な<ruby>約束<rt>やくそく</rt></ruby>は、<ruby>絶対<rt>ぜったい</rt></ruby>に<ruby>破<rt>やぶ</rt></ruby>らないようにしています。",
+    "ex_en": "I make sure never to break an important promise with a friend."
+  },
+  {
+    "id": "n4_v_0190_2",
+    "num": 190,
+    "cat_id": 2,
+    "cat_name": "動詞 [N4基本]",
+    "cat_short": "動詞",
+    "cat_group": "初級語彙マスター",
+    "color": "emerald",
+    "page": 7,
+    "word": "外す",
+    "reading": "はずす",
+    "ruby": "<ruby>外<rt>はず</rt></ruby>す",
+    "meaning": "to remove; to take off; to unfasten",
+    "ex_ja": "<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>撮<rt>と</rt></ruby>るときだけ、めがねを<ruby>外<rt>はず</rt></ruby>してもいいですか。",
+    "ex_en": "May I take off my glasses just while taking the photo?"
+  },
+  {
+    "id": "n4_v_0191_2",
+    "num": 191,
+    "cat_id": 2,
+    "cat_name": "動詞 [N4基本]",
+    "cat_short": "動詞",
+    "cat_group": "初級語彙マスター",
+    "color": "emerald",
+    "page": 7,
+    "word": "減らす",
+    "reading": "へらす",
+    "ruby": "<ruby>減<rt>へ</rt></ruby>らす",
+    "meaning": "to reduce; to decrease",
+    "ex_ja": "<ruby>健康<rt>けんこう</rt></ruby>のために、<ruby>甘<rt>あま</rt></ruby>いお<ruby>菓子<rt>かし</rt></ruby>の<ruby>量<rt>りょう</rt></ruby>を<ruby>少<rt>すこ</rt></ruby>しずつ<ruby>減<rt>へ</rt></ruby>らしています。",
+    "ex_en": "For my health, I am gradually reducing the amount of sweet snacks I eat."
+  },
+  {
+    "id": "n4_v_0192_2",
+    "num": 192,
+    "cat_id": 2,
+    "cat_name": "動詞 [N4基本]",
+    "cat_short": "動詞",
+    "cat_group": "初級語彙マスター",
+    "color": "emerald",
+    "page": 7,
+    "word": "増やす",
+    "reading": "ふやす",
+    "ruby": "<ruby>増<rt>ふ</rt></ruby>やす",
+    "meaning": "to increase; to add to",
+    "ex_ja": "<ruby>日本語<rt>にほんご</rt></ruby>の<ruby>勉強<rt>べんきょう</rt></ruby><ruby>時間<rt>じかん</rt></ruby>を、<ruby>毎日<rt>まいにち</rt></ruby><ruby>十五分<rt>じゅうごふん</rt></ruby>ずつ<ruby>増<rt>ふ</rt></ruby>やしたいです。",
+    "ex_en": "I want to increase my Japanese study time by fifteen minutes each day."
+  },
+  {
+    "id": "n4_v_0193_2",
+    "num": 193,
+    "cat_id": 2,
+    "cat_name": "動詞 [N4基本]",
+    "cat_short": "動詞",
+    "cat_group": "初級語彙マスター",
+    "color": "emerald",
+    "page": 7,
+    "word": "伸ばす",
+    "reading": "のばす",
+    "ruby": "<ruby>伸<rt>の</rt></ruby>ばす",
+    "meaning": "to stretch; to extend; to grow (hair)",
+    "ex_ja": "<ruby>朝<rt>あさ</rt></ruby><ruby>起<rt>お</rt></ruby>きたら、<ruby>大<rt>おお</rt></ruby>きく<ruby>腕<rt>うで</rt></ruby>を<ruby>伸<rt>の</rt></ruby>ばして<ruby>深呼吸<rt>しんこきゅう</rt></ruby>をします。",
+    "ex_en": "When I wake up in the morning, I stretch my arms wide and take a deep breath."
+  },
+  {
+    "id": "n4_v_0194_2",
+    "num": 194,
+    "cat_id": 2,
+    "cat_name": "動詞 [N4基本]",
+    "cat_short": "動詞",
+    "cat_group": "初級語彙マスター",
+    "color": "emerald",
+    "page": 7,
+    "word": "隠す",
+    "reading": "かくす",
+    "ruby": "<ruby>隠<rt>かく</rt></ruby>す",
+    "meaning": "to hide; to conceal",
+    "ex_ja": "<ruby>誕生<rt>たんじょう</rt></ruby><ruby>日<rt>び</rt></ruby>まで<ruby>見<rt>み</rt></ruby>つからないように、プレゼントを<ruby>棚<rt>たな</rt></ruby>に<ruby>隠<rt>かく</rt></ruby>しました。",
+    "ex_en": "I hid the present on the shelf so it would not be found before the birthday."
+  },
+  {
+    "id": "n4_v_0195_2",
+    "num": 195,
+    "cat_id": 2,
+    "cat_name": "動詞 [N4基本]",
+    "cat_short": "動詞",
+    "cat_group": "初級語彙マスター",
+    "color": "emerald",
+    "page": 7,
+    "word": "助かる",
+    "reading": "たすかる",
+    "ruby": "<ruby>助<rt>たす</rt></ruby>かる",
+    "meaning": "to be saved; to be very helpful",
+    "ex_ja": "<ruby>重<rt>おも</rt></ruby>い<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>運<rt>はこ</rt></ruby>ぶのを<ruby>手伝<rt>てつだ</rt></ruby>ってくれて、<ruby>本当<rt>ほんとう</rt></ruby>に<ruby>助<rt>たす</rt></ruby>かりました。",
+    "ex_en": "You really helped me out by helping carry the heavy luggage."
+  },
+  {
+    "id": "n4_v_0196_2",
+    "num": 196,
+    "cat_id": 2,
+    "cat_name": "動詞 [N4基本]",
+    "cat_short": "動詞",
+    "cat_group": "初級語彙マスター",
+    "color": "emerald",
+    "page": 7,
+    "word": "勧める",
+    "reading": "すすめる",
+    "ruby": "<ruby>勧<rt>すす</rt></ruby>める",
+    "meaning": "to recommend; to advise; to encourage",
+    "ex_ja": "<ruby>友達<rt>ともだち</rt></ruby>に<ruby>面白<rt>おもしろ</rt></ruby>い<ruby>小説<rt>しょうせつ</rt></ruby>を<ruby>勧<rt>すす</rt></ruby>められたので、<ruby>今日<rt>きょう</rt></ruby><ruby>買<rt>か</rt></ruby>って<ruby>読<rt>よ</rt></ruby>みます。",
+    "ex_en": "My friend recommended an interesting novel to me, so I will buy and read it today."
+  },
+  {
+    "id": "n4_v_0197_2",
+    "num": 197,
+    "cat_id": 2,
+    "cat_name": "動詞 [N4基本]",
+    "cat_short": "動詞",
+    "cat_group": "初級語彙マスター",
+    "color": "emerald",
+    "page": 7,
+    "word": "守る",
+    "reading": "まもる",
+    "ruby": "<ruby>守<rt>まも</rt></ruby>る",
+    "meaning": "to protect; to follow (a rule)",
+    "ex_ja": "<ruby>図書館<rt>としょかん</rt></ruby>では<ruby>静<rt>しず</rt></ruby>かにするというルールをみんなで<ruby>守<rt>まも</rt></ruby>ります。",
+    "ex_en": "Everyone follows the rule to stay quiet in the library."
+  },
+  {
+    "id": "n4_v_0198_2",
+    "num": 198,
+    "cat_id": 2,
+    "cat_name": "動詞 [N4基本]",
+    "cat_short": "動詞",
+    "cat_group": "初級語彙マスター",
+    "color": "emerald",
+    "page": 7,
+    "word": "断る",
+    "reading": "ことわる",
+    "ruby": "<ruby>断<rt>ことわ</rt></ruby>る",
+    "meaning": "to refuse; to decline",
+    "ex_ja": "<ruby>用事<rt>ようじ</rt></ruby>があったので、<ruby>残念<rt>ざんねん</rt></ruby>ですが<ruby>食事<rt>しょくじ</rt></ruby>の<ruby>誘<rt>さそ</rt></ruby>いを<ruby>断<rt>ことわ</rt></ruby>りました。",
+    "ex_en": "I had another commitment, so unfortunately I declined the dinner invitation."
+  },
+  {
+    "id": "n4_v_0199_2",
+    "num": 199,
+    "cat_id": 2,
+    "cat_name": "動詞 [N4基本]",
+    "cat_short": "動詞",
+    "cat_group": "初級語彙マスター",
+    "color": "emerald",
+    "page": 7,
+    "word": "信じる",
+    "reading": "しんじる",
+    "ruby": "<ruby>信<rt>しん</rt></ruby>じる",
+    "meaning": "to believe; to trust",
+    "ex_ja": "<ruby>自分<rt>じぶん</rt></ruby>の<ruby>力<rt>ちから</rt></ruby>を<ruby>信<rt>しん</rt></ruby>じて、<ruby>最後<rt>さいご</rt></ruby>まで<ruby>試験<rt>しけん</rt></ruby>を<ruby>頑張<rt>がんば</rt></ruby>りましょう。",
+    "ex_en": "Let's believe in our own ability and do our best on the exam until the end."
+  },
+  {
+    "id": "n4_v_0200_2",
+    "num": 200,
+    "cat_id": 2,
+    "cat_name": "動詞 [N4基本]",
+    "cat_short": "動詞",
+    "cat_group": "初級語彙マスター",
+    "color": "emerald",
+    "page": 7,
+    "word": "任せる",
+    "reading": "まかせる",
+    "ruby": "<ruby>任<rt>まか</rt></ruby>せる",
+    "meaning": "to entrust; to leave to someone",
+    "ex_ja": "<ruby>高橋<rt>たかはし</rt></ruby>さんは<ruby>経験<rt>けいけん</rt></ruby>が<ruby>豊富<rt>ほうふ</rt></ruby>なので、この<ruby>仕事<rt>しごと</rt></ruby>は<ruby>安心<rt>あんしん</rt></ruby>して<ruby>任<rt>まか</rt></ruby>せられます。",
+    "ex_en": "Takahashi has plenty of experience, so I can confidently leave this task to them."
+  },
+  {
+    "id": "n4_v_0201_2",
+    "num": 201,
+    "cat_id": 2,
+    "cat_name": "動詞 [N4基本]",
+    "cat_short": "動詞",
+    "cat_group": "初級語彙マスター",
+    "color": "emerald",
+    "page": 7,
+    "word": "測る",
+    "reading": "はかる",
+    "ruby": "<ruby>測<rt>はか</rt></ruby>る",
+    "meaning": "to measure; to weigh",
+    "ex_ja": "<ruby>新<rt>あたら</rt></ruby>しい<ruby>棚<rt>たな</rt></ruby>を<ruby>買<rt>か</rt></ruby>う<ruby>前<rt>まえ</rt></ruby>に、<ruby>部屋<rt>へや</rt></ruby>の<ruby>広<rt>ひろ</rt></ruby>さをきちんと<ruby>測<rt>はか</rt></ruby>りました。",
+    "ex_en": "Before buying a new shelf, I carefully measured the size of the room."
+  },
+  {
+    "id": "n4_v_0202_2",
+    "num": 202,
+    "cat_id": 2,
+    "cat_name": "動詞 [N4基本]",
+    "cat_short": "動詞",
+    "cat_group": "初級語彙マスター",
+    "color": "emerald",
+    "page": 7,
+    "word": "励ます",
+    "reading": "はげます",
+    "ruby": "<ruby>励<rt>はげ</rt></ruby>ます",
+    "meaning": "to encourage; to cheer up",
+    "ex_ja": "<ruby>試験<rt>しけん</rt></ruby>の<ruby>前日<rt>ぜんじつ</rt></ruby>に、<ruby>家族<rt>かぞく</rt></ruby>が<ruby>温<rt>あたた</rt></ruby>かい<ruby>言葉<rt>ことば</rt></ruby>で<ruby>私<rt>わたし</rt></ruby>を<ruby>励<rt>はげ</rt></ruby>ましてくれました。",
+    "ex_en": "The day before the exam, my family encouraged me with warm words."
+  },
+  {
+    "id": "n4_v_0203_2",
+    "num": 203,
+    "cat_id": 2,
+    "cat_name": "動詞 [N4基本]",
+    "cat_short": "動詞",
+    "cat_group": "初級語彙マスター",
+    "color": "emerald",
+    "page": 7,
+    "word": "悩む",
+    "reading": "なやむ",
+    "ruby": "<ruby>悩<rt>なや</rt></ruby>む",
+    "meaning": "to worry; to be troubled",
+    "ex_ja": "どの<ruby>色<rt>いろ</rt></ruby>のかばんを<ruby>買<rt>か</rt></ruby>うか、お<ruby>店<rt>みせ</rt></ruby>で<ruby>長<rt>なが</rt></ruby>い<ruby>時間<rt>じかん</rt></ruby><ruby>悩<rt>なや</rt></ruby>みました。",
+    "ex_en": "I spent a long time worrying over which color bag to buy at the store."
+  },
+  {
+    "id": "n4_v_0204_2",
+    "num": 204,
+    "cat_id": 2,
+    "cat_name": "動詞 [N4基本]",
+    "cat_short": "動詞",
+    "cat_group": "初級語彙マスター",
+    "color": "emerald",
+    "page": 7,
+    "word": "迷う",
+    "reading": "まよう",
+    "ruby": "<ruby>迷<rt>まよ</rt></ruby>う",
+    "meaning": "to get lost; to hesitate",
+    "ex_ja": "<ruby>初<rt>はじ</rt></ruby>めての<ruby>町<rt>まち</rt></ruby>だったので、<ruby>駅<rt>えき</rt></ruby>を<ruby>出<rt>で</rt></ruby>てすぐ<ruby>道<rt>みち</rt></ruby>に<ruby>迷<rt>まよ</rt></ruby>いました。",
+    "ex_en": "Because it was my first time in the town, I got lost right after leaving the station."
+  },
+  {
+    "id": "n4_v_0205_2",
+    "num": 205,
+    "cat_id": 2,
+    "cat_name": "動詞 [N4基本]",
+    "cat_short": "動詞",
+    "cat_group": "初級語彙マスター",
+    "color": "emerald",
+    "page": 7,
+    "word": "確かめる",
+    "reading": "たしかめる",
+    "ruby": "<ruby>確<rt>たし</rt></ruby>かめる",
+    "meaning": "to confirm; to make sure",
+    "ex_ja": "<ruby>家<rt>いえ</rt></ruby>を<ruby>出<rt>で</rt></ruby>る<ruby>前<rt>まえ</rt></ruby>に、<ruby>窓<rt>まど</rt></ruby>の<ruby>鍵<rt>かぎ</rt></ruby>が<ruby>閉<rt>し</rt></ruby>まっているか<ruby>確<rt>たし</rt></ruby>かめました。",
+    "ex_en": "Before leaving the house, I made sure that the window locks were closed."
+  },
+  {
+    "id": "n4_v_0206_2",
+    "num": 206,
+    "cat_id": 2,
+    "cat_name": "動詞 [N4基本]",
+    "cat_short": "動詞",
+    "cat_group": "初級語彙マスター",
+    "color": "emerald",
+    "page": 7,
+    "word": "試す",
+    "reading": "ためす",
+    "ruby": "<ruby>試<rt>ため</rt></ruby>す",
+    "meaning": "to try; to test",
+    "ex_ja": "<ruby>新<rt>あたら</rt></ruby>しい<ruby>料理<rt>りょうり</rt></ruby>の<ruby>作り方<rt>つくりかた</rt></ruby>を<ruby>本<rt>ほん</rt></ruby>で<ruby>見<rt>み</rt></ruby>たので、<ruby>今晩<rt>こんばん</rt></ruby><ruby>試<rt>ため</rt></ruby>してみます。",
+    "ex_en": "I saw a new recipe in a book, so I will try it out tonight."
+  },
+  {
+    "id": "n4_v_0207_2",
+    "num": 207,
+    "cat_id": 2,
+    "cat_name": "動詞 [N4基本]",
+    "cat_short": "動詞",
+    "cat_group": "初級語彙マスター",
+    "color": "emerald",
+    "page": 7,
+    "word": "返品する",
+    "reading": "へんぴんする",
+    "ruby": "<ruby>返品<rt>へんぴん</rt></ruby>する",
+    "meaning": "to return (purchased goods)",
+    "ex_ja": "<ruby>買<rt>か</rt></ruby>ったシャツに<ruby>傷<rt>きず</rt></ruby>があったので、お<ruby>店<rt>みせ</rt></ruby>へ<ruby>持<rt>も</rt></ruby>って<ruby>行<rt>い</rt></ruby>って<ruby>返品<rt>へんぴん</rt></ruby>しました。",
+    "ex_en": "There was a flaw on the shirt I bought, so I took it back to the shop and returned it."
+  },
+  {
+    "id": "n4_v_0208_2",
+    "num": 208,
+    "cat_id": 2,
+    "cat_name": "動詞 [N4基本]",
+    "cat_short": "動詞",
+    "cat_group": "初級語彙マスター",
+    "color": "emerald",
+    "page": 7,
+    "word": "感動する",
+    "reading": "かんどうする",
+    "ruby": "<ruby>感動<rt>かんどう</rt></ruby>する",
+    "meaning": "to be deeply moved; to be touched",
+    "ex_ja": "<ruby>昨日<rt>きのう</rt></ruby><ruby>見<rt>み</rt></ruby>た<ruby>映画<rt>えいが</rt></ruby>はとても<ruby>素晴<rt>すば</rt></ruby>らしい<ruby>話<rt>はなし</rt></ruby>で、<ruby>本当<rt>ほんとう</rt></ruby>に<ruby>感動<rt>かんどう</rt></ruby>しました。",
+    "ex_en": "The movie I saw yesterday had such a wonderful story that I was truly moved."
+  },
+  {
+    "id": "n4_v_0209_2",
+    "num": 209,
+    "cat_id": 2,
+    "cat_name": "動詞 [N4基本]",
+    "cat_short": "動詞",
+    "cat_group": "初級語彙マスター",
+    "color": "emerald",
+    "page": 7,
+    "word": "充電する",
+    "reading": "じゅうでんする",
+    "ruby": "<ruby>充電<rt>じゅうでん</rt></ruby>する",
+    "meaning": "to charge (a battery or device)",
+    "ex_ja": "<ruby>明日<rt>あした</rt></ruby>の<ruby>旅行<rt>りょこう</rt></ruby>のために、<ruby>寝<rt>ね</rt></ruby>る<ruby>前<rt>まえ</rt></ruby>にカメラを<ruby>充電<rt>じゅうでん</rt></ruby>します。",
+    "ex_en": "For tomorrow's trip, I will charge the camera before going to bed."
+  },
+  {
+    "id": "n4_v_0210_2",
+    "num": 210,
+    "cat_id": 2,
+    "cat_name": "動詞 [N4基本]",
+    "cat_short": "動詞",
+    "cat_group": "初級語彙マスター",
+    "color": "emerald",
+    "page": 7,
+    "word": "検索する",
+    "reading": "けんさくする",
+    "ruby": "<ruby>検索<rt>けんさく</rt></ruby>する",
+    "meaning": "to search (online or in a database)",
+    "ex_ja": "<ruby>分<rt>わ</rt></ruby>からない<ruby>言葉<rt>ことば</rt></ruby>があったら、すぐ<ruby>辞書<rt>じしょ</rt></ruby>で<ruby>検索<rt>けんさく</rt></ruby>しています。",
+    "ex_en": "Whenever I encounter an unknown word, I search it in the dictionary right away."
+  },
+  {
+    "id": "n4_v_0211_2",
+    "num": 211,
+    "cat_id": 2,
+    "cat_name": "動詞 [N4基本]",
+    "cat_short": "動詞",
+    "cat_group": "初級語彙マスター",
+    "color": "emerald",
+    "page": 8,
+    "word": "保存する",
+    "reading": "ほぞんする",
+    "ruby": "<ruby>保存<rt>ほぞん</rt></ruby>する",
+    "meaning": "to save (a file or data); to preserve",
+    "ex_ja": "<ruby>大事<rt>だいじ</rt></ruby>なレポートが<ruby>消<rt>き</rt></ruby>えないように、こまめに<ruby>保存<rt>ほぞん</rt></ruby>しましょう。",
+    "ex_en": "Let's save often so that our important report does not disappear."
+  },
+  {
+    "id": "n4_v_0212_2",
+    "num": 212,
+    "cat_id": 2,
+    "cat_name": "動詞 [N4基本]",
+    "cat_short": "動詞",
+    "cat_group": "初級語彙マスター",
+    "color": "emerald",
+    "page": 8,
+    "word": "削除する",
+    "reading": "さくじょする",
+    "ruby": "<ruby>削除<rt>さくじょ</rt></ruby>する",
+    "meaning": "to delete; to erase",
+    "ex_ja": "もう<ruby>使<rt>つか</rt></ruby>わない<ruby>古<rt>ふる</rt></ruby>い<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>整理<rt>せいり</rt></ruby>して、<ruby>少<rt>すこ</rt></ruby>しずつ<ruby>削除<rt>さくじょ</rt></ruby>しました。",
+    "ex_en": "I organized the old photos I no longer use and deleted them little by little."
+  },
+  {
+    "id": "n4_v_0213_2",
+    "num": 213,
+    "cat_id": 2,
+    "cat_name": "動詞 [N4基本]",
+    "cat_short": "動詞",
+    "cat_group": "初級語彙マスター",
+    "color": "emerald",
+    "page": 8,
+    "word": "送信する",
+    "reading": "そうしんする",
+    "ruby": "<ruby>送信<rt>そうしん</rt></ruby>する",
+    "meaning": "to send; to transmit",
+    "ex_ja": "<ruby>内容<rt>ないよう</rt></ruby>をよく<ruby>読み直<rt>よみなお</rt></ruby>してから、<ruby>先生<rt>せんせい</rt></ruby>に<ruby>連絡<rt>れんらく</rt></ruby>を<ruby>送信<rt>そうしん</rt></ruby>しました。",
+    "ex_en": "After carefully rereading the message, I sent it to my teacher."
+  },
+  {
+    "id": "n4_v_0214_2",
+    "num": 214,
+    "cat_id": 2,
+    "cat_name": "動詞 [N4基本]",
+    "cat_short": "動詞",
+    "cat_group": "初級語彙マスター",
+    "color": "emerald",
+    "page": 8,
+    "word": "登録する",
+    "reading": "とうろくする",
+    "ruby": "<ruby>登録<rt>とうろく</rt></ruby>する",
+    "meaning": "to register; to sign up",
+    "ex_ja": "<ruby>図書館<rt>としょかん</rt></ruby>で<ruby>本<rt>ほん</rt></ruby>を<ruby>借<rt>か</rt></ruby>りるために、<ruby>受付<rt>うけつけ</rt></ruby>で<ruby>名前<rt>なまえ</rt></ruby>を<ruby>登録<rt>とうろく</rt></ruby>しました。",
+    "ex_en": "I registered my name at the reception desk to borrow books at the library."
+  },
+  {
+    "id": "n4_v_0215_2",
+    "num": 215,
+    "cat_id": 2,
+    "cat_name": "動詞 [N4基本]",
+    "cat_short": "動詞",
+    "cat_group": "初級語彙マスター",
+    "color": "emerald",
+    "page": 8,
+    "word": "修理する",
+    "reading": "しゅうりする",
+    "ruby": "<ruby>修理<rt>しゅうり</rt></ruby>する",
+    "meaning": "to repair; to fix",
+    "ex_ja": "<ruby>自転車<rt>じてんしゃ</rt></ruby>のブレーキの<ruby>調子<rt>ちょうし</rt></ruby>が<ruby>悪<rt>わる</rt></ruby>いので、お<ruby>店<rt>みせ</rt></ruby>で<ruby>修理<rt>しゅうり</rt></ruby>してもらいました。",
+    "ex_en": "My bicycle brakes were acting up, so I had them repaired at the shop."
+  },
+  {
+    "id": "n4_v_0216_2",
+    "num": 216,
+    "cat_id": 2,
+    "cat_name": "動詞 [N4基本]",
+    "cat_short": "動詞",
+    "cat_group": "初級語彙マスター",
+    "color": "emerald",
+    "page": 8,
+    "word": "交換する",
+    "reading": "こうかんする",
+    "ruby": "<ruby>交換<rt>こうかん</rt></ruby>する",
+    "meaning": "to exchange; to replace",
+    "ex_ja": "<ruby>時計<rt>とけい</rt></ruby>が<ruby>止<rt>と</rt></ruby>まってしまったので、<ruby>新<rt>あたら</rt></ruby>しい<ruby>電池<rt>でんち</rt></ruby>に<ruby>交換<rt>こうかん</rt></ruby>しました。",
+    "ex_en": "My watch stopped, so I replaced it with a new battery."
+  },
+  {
+    "id": "n4_v_0217_2",
+    "num": 217,
+    "cat_id": 2,
+    "cat_name": "動詞 [N4基本]",
+    "cat_short": "動詞",
+    "cat_group": "初級語彙マスター",
+    "color": "emerald",
+    "page": 8,
+    "word": "試着する",
+    "reading": "しちゃくする",
+    "ruby": "<ruby>試着<rt>しちゃく</rt></ruby>する",
+    "meaning": "to try on (clothes)",
+    "ex_ja": "サイズが<ruby>合<rt>あ</rt></ruby>うか<ruby>確<rt>たし</rt></ruby>かめるために、コートを<ruby>試着<rt>しちゃく</rt></ruby>してみました。",
+    "ex_en": "I tried on the coat to check whether the size fit."
+  },
+  {
+    "id": "n4_v_0218_2",
+    "num": 218,
+    "cat_id": 2,
+    "cat_name": "動詞 [N4基本]",
+    "cat_short": "動詞",
+    "cat_group": "初級語彙マスター",
+    "color": "emerald",
+    "page": 8,
+    "word": "緊張する",
+    "reading": "きんちょうする",
+    "ruby": "<ruby>緊張<rt>きんちょう</rt></ruby>する",
+    "meaning": "to feel nervous; to be tense",
+    "ex_ja": "<ruby>大勢<rt>おおぜい</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>でスピーチをするときは、いつも<ruby>少<rt>すこ</rt></ruby>し<ruby>緊張<rt>きんちょう</rt></ruby>します。",
+    "ex_en": "I always feel a little nervous when giving a speech in front of many people."
   },
   {
     "id": "n4_v_0001_3",
@@ -9028,12 +10612,12 @@ window.JLPT_N4_VOCAB_DATA = [
     "cat_group": "初級語彙マスター",
     "color": "amber",
     "page": 1,
-    "word": "お祝い",
-    "reading": "おいわい",
-    "ruby": "お<ruby>祝<rt>いわ</rt></ruby>い",
-    "meaning": "congratulation",
-    "ex_ja": "いとこの<ruby>結婚<rt>けっこん</rt></ruby>のお<ruby>祝<rt>いわ</rt></ruby>いに、ペアのカップを<ruby>贈<rt>おく</rt></ruby>りました。",
-    "ex_en": "To celebrate my cousin's wedding, I gave them a pair of cups."
+    "word": "おかしい",
+    "reading": "おかしい",
+    "ruby": "おかしい",
+    "meaning": "strange or funny",
+    "ex_ja": "その<ruby>映画<rt>えいが</rt></ruby>はとてもおかしくて、みんなで<ruby>笑<rt>わら</rt></ruby>いました。",
+    "ex_en": "That movie was so funny that everyone laughed."
   },
   {
     "id": "n4_v_0008_3",
@@ -9044,12 +10628,12 @@ window.JLPT_N4_VOCAB_DATA = [
     "cat_group": "初級語彙マスター",
     "color": "amber",
     "page": 1,
-    "word": "おかしい",
-    "reading": "おかしい",
-    "ruby": "おかしい",
-    "meaning": "strange or funny",
-    "ex_ja": "その<ruby>映画<rt>えいが</rt></ruby>はとてもおかしくて、みんなで<ruby>笑<rt>わら</rt></ruby>いました。",
-    "ex_en": "That movie was so funny that everyone laughed."
+    "word": "固い",
+    "reading": "かたい",
+    "ruby": "<ruby>固<rt>かた</rt></ruby>い",
+    "meaning": "firm; solid; tight",
+    "ex_ja": "このりんごは<ruby>少<rt>すこ</rt></ruby>し<ruby>固<rt>かた</rt></ruby>いですが、<ruby>甘<rt>あま</rt></ruby>くておいしいです。",
+    "ex_en": "This apple is a little firm, but it is sweet and delicious."
   },
   {
     "id": "n4_v_0009_3",
@@ -9060,48 +10644,16 @@ window.JLPT_N4_VOCAB_DATA = [
     "cat_group": "初級語彙マスター",
     "color": "amber",
     "page": 1,
-    "word": "お見舞い",
-    "reading": "おみまい",
-    "ruby": "お<ruby>見舞<rt>みま</rt></ruby>い",
-    "meaning": "calling on someone who is ill; enquiry",
-    "ex_ja": "<ruby>入院<rt>にゅういん</rt></ruby>している<ruby>友達<rt>ともだち</rt></ruby>のお<ruby>見舞<rt>みま</rt></ruby>いに、<ruby>果物<rt>くだもの</rt></ruby>を<ruby>持<rt>も</rt></ruby>って<ruby>行<rt>い</rt></ruby>きました。",
-    "ex_en": "I brought fruit to visit my friend who is in the hospital."
-  },
-  {
-    "id": "n4_v_0010_3",
-    "num": 10,
-    "cat_id": 3,
-    "cat_name": "形容詞 [N4基本]",
-    "cat_short": "形容詞",
-    "cat_group": "初級語彙マスター",
-    "color": "amber",
-    "page": 1,
-    "word": "固い",
-    "reading": "かたい",
-    "ruby": "<ruby>固<rt>かた</rt></ruby>い",
-    "meaning": "hard; solid; firm",
-    "ex_ja": "このりんごは<ruby>少<rt>すこ</rt></ruby>し<ruby>固<rt>かた</rt></ruby>いですが、<ruby>甘<rt>あま</rt></ruby>くておいしいです。",
-    "ex_en": "This apple is a little firm, but it is sweet and delicious."
-  },
-  {
-    "id": "n4_v_0011_3",
-    "num": 11,
-    "cat_id": 3,
-    "cat_name": "形容詞 [N4基本]",
-    "cat_short": "形容詞",
-    "cat_group": "初級語彙マスター",
-    "color": "amber",
-    "page": 1,
     "word": "硬い",
     "reading": "かたい",
     "ruby": "<ruby>硬<rt>かた</rt></ruby>い",
-    "meaning": "hard; rigid (of stone, metal, etc.)",
+    "meaning": "hard; stiff; rigid (stone, metal, expression)",
     "ex_ja": "この<ruby>城<rt>しろ</rt></ruby>の<ruby>壁<rt>かべ</rt></ruby>は<ruby>硬<rt>かた</rt></ruby>い<ruby>石<rt>いし</rt></ruby>で<ruby>作<rt>つく</rt></ruby>られているので、とても<ruby>丈夫<rt>じょうぶ</rt></ruby>です。",
     "ex_en": "Because the walls of this castle are made of hard stone, they are very sturdy."
   },
   {
-    "id": "n4_v_0012_3",
-    "num": 12,
+    "id": "n4_v_0010_3",
+    "num": 10,
     "cat_id": 3,
     "cat_name": "形容詞 [N4基本]",
     "cat_short": "形容詞",
@@ -9116,8 +10668,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I am sad that my close friend moved far away."
   },
   {
-    "id": "n4_v_0013_3",
-    "num": 13,
+    "id": "n4_v_0011_3",
+    "num": 11,
     "cat_id": 3,
     "cat_name": "形容詞 [N4基本]",
     "cat_short": "形容詞",
@@ -9132,8 +10684,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "At our school's soccer club, daily practice is strict."
   },
   {
-    "id": "n4_v_0014_3",
-    "num": 14,
+    "id": "n4_v_0012_3",
+    "num": 12,
     "cat_id": 3,
     "cat_name": "形容詞 [N4基本]",
     "cat_short": "形容詞",
@@ -9148,8 +10700,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Because the print on the map was small, I put on my glasses to look at it."
   },
   {
-    "id": "n4_v_0015_3",
-    "num": 15,
+    "id": "n4_v_0013_3",
+    "num": 13,
     "cat_id": 3,
     "cat_name": "形容詞 [N4基本]",
     "cat_short": "形容詞",
@@ -9164,8 +10716,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Walking alone on a dark road at night is a little scary."
   },
   {
-    "id": "n4_v_0016_3",
-    "num": 16,
+    "id": "n4_v_0014_3",
+    "num": 14,
     "cat_id": 3,
     "cat_name": "形容詞 [N4基本]",
     "cat_short": "形容詞",
@@ -9180,8 +10732,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Living alone away from my family is sometimes lonely."
   },
   {
-    "id": "n4_v_0017_3",
-    "num": 17,
+    "id": "n4_v_0015_3",
+    "num": 15,
     "cat_id": 3,
     "cat_name": "形容詞 [N4基本]",
     "cat_short": "形容詞",
@@ -9196,8 +10748,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Yesterday's fireworks festival was lively with a huge crowd."
   },
   {
-    "id": "n4_v_0018_3",
-    "num": 18,
+    "id": "n4_v_0016_3",
+    "num": 16,
     "cat_id": 3,
     "cat_name": "形容詞 [N4基本]",
     "cat_short": "形容詞",
@@ -9212,8 +10764,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "The view of the sea from the hotel window was truly wonderful."
   },
   {
-    "id": "n4_v_0019_3",
-    "num": 19,
+    "id": "n4_v_0017_3",
+    "num": 17,
     "cat_id": 3,
     "cat_name": "形容詞 [N4基本]",
     "cat_short": "形容詞",
@@ -9228,24 +10780,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I do not understand such a difficult problem yet."
   },
   {
-    "id": "n4_v_0020_3",
-    "num": 20,
-    "cat_id": 3,
-    "cat_name": "形容詞 [N4基本]",
-    "cat_short": "形容詞",
-    "cat_group": "初級語彙マスター",
-    "color": "amber",
-    "page": 1,
-    "word": "たいてい",
-    "reading": "たいてい",
-    "ruby": "たいてい",
-    "meaning": "usually",
-    "ex_ja": "<ruby>日曜日<rt>にちようび</rt></ruby>の<ruby>朝<rt>あさ</rt></ruby>は、たいてい<ruby>家<rt>いえ</rt></ruby>でゆっくりコーヒーを<ruby>飲<rt>の</rt></ruby>みます。",
-    "ex_en": "On Sunday mornings, I usually drink coffee leisurely at home."
-  },
-  {
-    "id": "n4_v_0021_3",
-    "num": 21,
+    "id": "n4_v_0018_3",
+    "num": 18,
     "cat_id": 3,
     "cat_name": "形容詞 [N4基本]",
     "cat_short": "形容詞",
@@ -9260,24 +10796,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Please choose one correct answer and circle the number."
   },
   {
-    "id": "n4_v_0022_3",
-    "num": 22,
-    "cat_id": 3,
-    "cat_name": "形容詞 [N4基本]",
-    "cat_short": "形容詞",
-    "cat_group": "初級語彙マスター",
-    "color": "amber",
-    "page": 1,
-    "word": "におい",
-    "reading": "におい",
-    "ruby": "におい",
-    "meaning": "a smell",
-    "ex_ja": "パン<ruby>屋<rt>や</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>を<ruby>通<rt>とお</rt></ruby>ると、いつもいいにおいがします。",
-    "ex_en": "Whenever I pass in front of the bakery, there is always a nice smell."
-  },
-  {
-    "id": "n4_v_0023_3",
-    "num": 23,
+    "id": "n4_v_0019_3",
+    "num": 19,
     "cat_id": 3,
     "cat_name": "形容詞 [N4基本]",
     "cat_short": "形容詞",
@@ -9292,8 +10812,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "This medicine is a little bitter, but it works right away when you take it."
   },
   {
-    "id": "n4_v_0024_3",
-    "num": 24,
+    "id": "n4_v_0020_3",
+    "num": 20,
     "cat_id": 3,
     "cat_name": "形容詞 [N4基本]",
     "cat_short": "形容詞",
@@ -9308,8 +10828,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "These new shoes are light, so it is hard to get tired even if you walk for a long time."
   },
   {
-    "id": "n4_v_0025_3",
-    "num": 25,
+    "id": "n4_v_0021_3",
+    "num": 21,
     "cat_id": 3,
     "cat_name": "形容詞 [N4基本]",
     "cat_short": "形容詞",
@@ -9324,8 +10844,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Because I stayed up late last night, I am very sleepy today."
   },
   {
-    "id": "n4_v_0026_3",
-    "num": 26,
+    "id": "n4_v_0022_3",
+    "num": 22,
     "cat_id": 3,
     "cat_name": "形容詞 [N4基本]",
     "cat_short": "形容詞",
@@ -9340,8 +10860,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Singing in front of a large crowd is still a little embarrassing."
   },
   {
-    "id": "n4_v_0027_3",
-    "num": 27,
+    "id": "n4_v_0023_3",
+    "num": 23,
     "cat_id": 3,
     "cat_name": "形容詞 [N4基本]",
     "cat_short": "形容詞",
@@ -9356,8 +10876,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Because there was terrible rain and wind in the afternoon, I stayed home the whole time."
   },
   {
-    "id": "n4_v_0028_3",
-    "num": 28,
+    "id": "n4_v_0024_3",
+    "num": 24,
     "cat_id": 3,
     "cat_name": "形容詞 [N4基本]",
     "cat_short": "形容詞",
@@ -9372,8 +10892,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Because this lake is very deep in the middle, you must not swim in it."
   },
   {
-    "id": "n4_v_0029_3",
-    "num": 29,
+    "id": "n4_v_0025_3",
+    "num": 25,
     "cat_id": 3,
     "cat_name": "形容詞 [N4基本]",
     "cat_short": "形容詞",
@@ -9388,8 +10908,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "It is very rare for it to snow in spring in this area."
   },
   {
-    "id": "n4_v_0030_3",
-    "num": 30,
+    "id": "n4_v_0026_3",
+    "num": 26,
     "cat_id": 3,
     "cat_name": "形容詞 [N4基本]",
     "cat_short": "形容詞",
@@ -9404,6 +10924,70 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "The senior sitting next to me always teaches me kindly."
   },
   {
+    "id": "n4_v_0027_3",
+    "num": 27,
+    "cat_id": 3,
+    "cat_name": "形容詞 [N4基本]",
+    "cat_short": "形容詞",
+    "cat_group": "初級語彙マスター",
+    "color": "amber",
+    "page": 1,
+    "word": "やすい",
+    "reading": "やすい",
+    "ruby": "やすい",
+    "meaning": "easy to do ~",
+    "ex_ja": "この<ruby>辞書<rt>じしょ</rt></ruby>は<ruby>字<rt>じ</rt></ruby>が<ruby>大<rt>おお</rt></ruby>きくて、とても<ruby>読<rt>よ</rt></ruby>みやすいです。",
+    "ex_en": "This dictionary has large print and is very easy to read."
+  },
+  {
+    "id": "n4_v_0028_3",
+    "num": 28,
+    "cat_id": 3,
+    "cat_name": "形容詞 [N4基本]",
+    "cat_short": "形容詞",
+    "cat_group": "初級語彙マスター",
+    "color": "amber",
+    "page": 1,
+    "word": "柔らかい",
+    "reading": "やわらかい",
+    "ruby": "<ruby>柔<rt>やわ</rt></ruby>らかい",
+    "meaning": "soft",
+    "ex_ja": "<ruby>焼<rt>や</rt></ruby>きたてのパンは、<ruby>中<rt>なか</rt></ruby>がとても<ruby>柔<rt>やわ</rt></ruby>らかくておいしいです。",
+    "ex_en": "Freshly baked bread is very soft inside and delicious."
+  },
+  {
+    "id": "n4_v_0029_3",
+    "num": 29,
+    "cat_id": 3,
+    "cat_name": "形容詞 [N4基本]",
+    "cat_short": "形容詞",
+    "cat_group": "初級語彙マスター",
+    "color": "amber",
+    "page": 1,
+    "word": "よろしい",
+    "reading": "よろしい",
+    "ruby": "よろしい",
+    "meaning": "(respectful) OK; all right",
+    "ex_ja": "<ruby>準備<rt>じゅんび</rt></ruby>ができましたら、いつ<ruby>始<rt>はじ</rt></ruby>めてもよろしいですよ。",
+    "ex_en": "Once you are ready, it is all right to start anytime."
+  },
+  {
+    "id": "n4_v_0030_3",
+    "num": 30,
+    "cat_id": 3,
+    "cat_name": "形容詞 [N4基本]",
+    "cat_short": "形容詞",
+    "cat_group": "初級語彙マスター",
+    "color": "amber",
+    "page": 1,
+    "word": "明確",
+    "reading": "めいかく",
+    "ruby": "<ruby>明確<rt>めいかく</rt></ruby>",
+    "meaning": "clear; definite; explicit",
+    "ex_ja": "<ruby>先生<rt>せんせい</rt></ruby>の<ruby>説明<rt>せつめい</rt></ruby>はとても<ruby>明確<rt>めいかく</rt></ruby>なので、<ruby>難<rt>むずか</rt></ruby>しい<ruby>文法<rt>ぶんぽう</rt></ruby>もすぐ<ruby>分<rt>わ</rt></ruby>かります。",
+    "ex_en": "The teacher's explanations are very clear, so I quickly understand even difficult grammar."
+  },
+  {
     "id": "n4_v_0031_3",
     "num": 31,
     "cat_id": 3,
@@ -9412,12 +10996,12 @@ window.JLPT_N4_VOCAB_DATA = [
     "cat_group": "初級語彙マスター",
     "color": "amber",
     "page": 2,
-    "word": "やすい",
-    "reading": "やすい",
-    "ruby": "やすい",
-    "meaning": "easy to do ~",
-    "ex_ja": "この<ruby>辞書<rt>じしょ</rt></ruby>は<ruby>字<rt>じ</rt></ruby>が<ruby>大<rt>おお</rt></ruby>きくて、とても<ruby>読<rt>よ</rt></ruby>みやすいです。",
-    "ex_en": "This dictionary has large print and is very easy to read."
+    "word": "優秀",
+    "reading": "ゆうしゅう",
+    "ruby": "<ruby>優秀<rt>ゆうしゅう</rt></ruby>",
+    "meaning": "excellent; superior; outstanding",
+    "ex_ja": "<ruby>佐藤<rt>さとう</rt></ruby>さんはとても<ruby>優秀<rt>ゆうしゅう</rt></ruby>な<ruby>学生<rt>がくせい</rt></ruby>で、いつも<ruby>成績<rt>せいせき</rt></ruby>がいいです。",
+    "ex_en": "Sato is a very outstanding student and always gets good grades."
   },
   {
     "id": "n4_v_0032_3",
@@ -9428,12 +11012,12 @@ window.JLPT_N4_VOCAB_DATA = [
     "cat_group": "初級語彙マスター",
     "color": "amber",
     "page": 2,
-    "word": "柔らかい",
-    "reading": "やわらかい",
-    "ruby": "<ruby>柔<rt>やわ</rt></ruby>らかい",
-    "meaning": "soft",
-    "ex_ja": "<ruby>焼<rt>や</rt></ruby>きたてのパンは、<ruby>中<rt>なか</rt></ruby>がとても<ruby>柔<rt>やわ</rt></ruby>らかくておいしいです。",
-    "ex_en": "Freshly baked bread is very soft inside and delicious."
+    "word": "正確",
+    "reading": "せいかく",
+    "ruby": "<ruby>正確<rt>せいかく</rt></ruby>",
+    "meaning": "accurate; exact",
+    "ex_ja": "<ruby>日本<rt>にほん</rt></ruby>の<ruby>電車<rt>でんしゃ</rt></ruby>は<ruby>時間<rt>じかん</rt></ruby>が<ruby>正確<rt>せいかく</rt></ruby>なので、<ruby>予定<rt>よてい</rt></ruby>が<ruby>立<rt>た</rt></ruby>てやすいです。",
+    "ex_en": "Japanese trains are accurate on time, so it is easy to make plans."
   },
   {
     "id": "n4_v_0033_3",
@@ -9444,16 +11028,480 @@ window.JLPT_N4_VOCAB_DATA = [
     "cat_group": "初級語彙マスター",
     "color": "amber",
     "page": 2,
-    "word": "よろしい",
-    "reading": "よろしい",
-    "ruby": "よろしい",
-    "meaning": "(respectful) OK; all right",
-    "ex_ja": "<ruby>準備<rt>じゅんび</rt></ruby>ができましたら、いつ<ruby>始<rt>はじ</rt></ruby>めてもよろしいですよ。",
-    "ex_en": "Once you are ready, it is all right to start anytime."
+    "word": "適切",
+    "reading": "てきせつ",
+    "ruby": "<ruby>適切<rt>てきせつ</rt></ruby>",
+    "meaning": "appropriate; suitable",
+    "ex_ja": "<ruby>場面<rt>ばめん</rt></ruby>に<ruby>合<rt>あ</rt></ruby>わせて<ruby>適切<rt>てきせつ</rt></ruby>な<ruby>言葉<rt>ことば</rt></ruby>を<ruby>選<rt>えら</rt></ruby>ぶことが<ruby>大切<rt>たいせつ</rt></ruby>です。",
+    "ex_en": "It is important to choose appropriate words according to the situation."
+  },
+  {
+    "id": "n4_v_0034_3",
+    "num": 34,
+    "cat_id": 3,
+    "cat_name": "形容詞 [N4基本]",
+    "cat_short": "形容詞",
+    "cat_group": "初級語彙マスター",
+    "color": "amber",
+    "page": 2,
+    "word": "豊富",
+    "reading": "ほうふ",
+    "ruby": "<ruby>豊富<rt>ほうふ</rt></ruby>",
+    "meaning": "abundant; rich (in variety)",
+    "ex_ja": "このスーパーは<ruby>新鮮<rt>しんせん</rt></ruby>な<ruby>野菜<rt>やさい</rt></ruby>や<ruby>果物<rt>くだもの</rt></ruby>の<ruby>種類<rt>しゅるい</rt></ruby>が<ruby>豊富<rt>ほうふ</rt></ruby>です。",
+    "ex_en": "This supermarket has an abundant variety of fresh vegetables and fruits."
+  },
+  {
+    "id": "n4_v_0035_3",
+    "num": 35,
+    "cat_id": 3,
+    "cat_name": "形容詞 [N4基本]",
+    "cat_short": "形容詞",
+    "cat_group": "初級語彙マスター",
+    "color": "amber",
+    "page": 2,
+    "word": "積極的",
+    "reading": "せっきょくてき",
+    "ruby": "<ruby>積極的<rt>せっきょくてき</rt></ruby>",
+    "meaning": "active; proactive; positive",
+    "ex_ja": "<ruby>授業<rt>じゅぎょう</rt></ruby>では<ruby>恥<rt>は</rt></ruby>ずかしがらずに、<ruby>積極<rt>せっきょく</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>質問<rt>しつもん</rt></ruby>するようにしています。",
+    "ex_en": "In class, I try not to be shy and ask questions proactively."
+  },
+  {
+    "id": "n4_v_0036_3",
+    "num": 36,
+    "cat_id": 3,
+    "cat_name": "形容詞 [N4基本]",
+    "cat_short": "形容詞",
+    "cat_group": "初級語彙マスター",
+    "color": "amber",
+    "page": 2,
+    "word": "具体的",
+    "reading": "ぐたいてき",
+    "ruby": "<ruby>具体的<rt>ぐたいてき</rt></ruby>",
+    "meaning": "concrete; specific",
+    "ex_ja": "<ruby>先生<rt>せんせい</rt></ruby>が<ruby>具体<rt>ぐたい</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>例<rt>れい</rt></ruby>を<ruby>出<rt>だ</rt></ruby>してくれたので、よく<ruby>分<rt>わ</rt></ruby>かりました。",
+    "ex_en": "The teacher gave a concrete example, so I understood it well."
+  },
+  {
+    "id": "n4_v_0037_3",
+    "num": 37,
+    "cat_id": 3,
+    "cat_name": "形容詞 [N4基本]",
+    "cat_short": "形容詞",
+    "cat_group": "初級語彙マスター",
+    "color": "amber",
+    "page": 2,
+    "word": "一般的",
+    "reading": "いっぱんてき",
+    "ruby": "<ruby>一般的<rt>いっぱんてき</rt></ruby>",
+    "meaning": "general; common",
+    "ex_ja": "<ruby>日本<rt>にほん</rt></ruby>では、<ruby>家<rt>いえ</rt></ruby>に<ruby>入<rt>はい</rt></ruby>るとき<ruby>靴<rt>くつ</rt></ruby>を<ruby>脱<rt>ぬ</rt></ruby>ぐのが<ruby>一般<rt>いっぱん</rt></ruby><ruby>的<rt>てき</rt></ruby>です。",
+    "ex_en": "In Japan, it is common to take off your shoes when entering a house."
+  },
+  {
+    "id": "n4_v_0038_3",
+    "num": 38,
+    "cat_id": 3,
+    "cat_name": "形容詞 [N4基本]",
+    "cat_short": "形容詞",
+    "cat_group": "初級語彙マスター",
+    "color": "amber",
+    "page": 2,
+    "word": "効果的",
+    "reading": "こうかてき",
+    "ruby": "<ruby>効果的<rt>こうかてき</rt></ruby>",
+    "meaning": "effective",
+    "ex_ja": "<ruby>声<rt>こえ</rt></ruby>に<ruby>出<rt>だ</rt></ruby>して<ruby>読<rt>よ</rt></ruby>む<ruby>練習<rt>れんしゅう</rt></ruby>は、<ruby>発音<rt>はつおん</rt></ruby>を<ruby>覚<rt>おぼ</rt></ruby>えるのにとても<ruby>効果<rt>こうか</rt></ruby><ruby>的<rt>てき</rt></ruby>です。",
+    "ex_en": "Practicing reading aloud is very effective for learning pronunciation."
+  },
+  {
+    "id": "n4_v_0039_3",
+    "num": 39,
+    "cat_id": 3,
+    "cat_name": "形容詞 [N4基本]",
+    "cat_short": "形容詞",
+    "cat_group": "初級語彙マスター",
+    "color": "amber",
+    "page": 2,
+    "word": "健康的",
+    "reading": "けんこうてき",
+    "ruby": "<ruby>健康的<rt>けんこうてき</rt></ruby>",
+    "meaning": "healthy",
+    "ex_ja": "<ruby>早寝<rt>はやね</rt></ruby><ruby>早起<rt>はやお</rt></ruby>きをして、<ruby>毎日<rt>まいにち</rt></ruby><ruby>健康<rt>けんこう</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>生活<rt>せいかつ</rt></ruby>を<ruby>送<rt>おく</rt></ruby>っています。",
+    "ex_en": "I go to bed early and wake up early, living a healthy lifestyle every day."
+  },
+  {
+    "id": "n4_v_0040_3",
+    "num": 40,
+    "cat_id": 3,
+    "cat_name": "形容詞 [N4基本]",
+    "cat_short": "形容詞",
+    "cat_group": "初級語彙マスター",
+    "color": "amber",
+    "page": 2,
+    "word": "素直",
+    "reading": "すなお",
+    "ruby": "<ruby>素直<rt>すなお</rt></ruby>",
+    "meaning": "honest; straightforward; obedient",
+    "ex_ja": "<ruby>自分<rt>じぶん</rt></ruby>の<ruby>気持<rt>きも</rt></ruby>ちを<ruby>素直<rt>すなお</rt></ruby>に<ruby>伝<rt>つた</rt></ruby>えたら、<ruby>友達<rt>ともだち</rt></ruby>とすぐ<ruby>仲良<rt>なかよ</rt></ruby>くなれました。",
+    "ex_en": "When I expressed my feelings honestly, I quickly became close with my friend."
+  },
+  {
+    "id": "n4_v_0041_3",
+    "num": 41,
+    "cat_id": 3,
+    "cat_name": "形容詞 [N4基本]",
+    "cat_short": "形容詞",
+    "cat_group": "初級語彙マスター",
+    "color": "amber",
+    "page": 2,
+    "word": "器用",
+    "reading": "きよう",
+    "ruby": "<ruby>器用<rt>きよう</rt></ruby>",
+    "meaning": "skillful; handy; dexterous",
+    "ex_ja": "<ruby>鈴木<rt>すずき</rt></ruby>さんは<ruby>手先<rt>てさき</rt></ruby>がとても<ruby>器用<rt>きよう</rt></ruby>で、<ruby>何<rt>なん</rt></ruby>でも<ruby>上手<rt>じょうず</rt></ruby>に<ruby>作<rt>つく</rt></ruby>ります。",
+    "ex_en": "Suzuki is very handy with their hands and makes everything skillfully."
+  },
+  {
+    "id": "n4_v_0042_3",
+    "num": 42,
+    "cat_id": 3,
+    "cat_name": "形容詞 [N4基本]",
+    "cat_short": "形容詞",
+    "cat_group": "初級語彙マスター",
+    "color": "amber",
+    "page": 2,
+    "word": "効率的",
+    "reading": "こうりつてき",
+    "ruby": "<ruby>効率的<rt>こうりつてき</rt></ruby>",
+    "meaning": "efficient",
+    "ex_ja": "<ruby>朝<rt>あさ</rt></ruby>の<ruby>静<rt>しず</rt></ruby>かな<ruby>時間<rt>じかん</rt></ruby>に<ruby>勉強<rt>べんきょう</rt></ruby>すると、とても<ruby>効率<rt>こうりつ</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>覚<rt>おぼ</rt></ruby>えられます。",
+    "ex_en": "Studying during the quiet morning hours lets you memorize very efficiently."
+  },
+  {
+    "id": "n4_v_0043_3",
+    "num": 43,
+    "cat_id": 3,
+    "cat_name": "形容詞 [N4基本]",
+    "cat_short": "形容詞",
+    "cat_group": "初級語彙マスター",
+    "color": "amber",
+    "page": 2,
+    "word": "国際的",
+    "reading": "こくさいてき",
+    "ruby": "<ruby>国際的<rt>こくさいてき</rt></ruby>",
+    "meaning": "international",
+    "ex_ja": "この<ruby>大学<rt>だいがく</rt></ruby>では、<ruby>国際<rt>こくさい</rt></ruby><ruby>的<rt>てき</rt></ruby>なイベントが<ruby>毎年<rt>まいとし</rt></ruby>たくさん<ruby>開<rt>ひら</rt></ruby>かれます。",
+    "ex_en": "Many international events are held at this university every year."
+  },
+  {
+    "id": "n4_v_0044_3",
+    "num": 44,
+    "cat_id": 3,
+    "cat_name": "形容詞 [N4基本]",
+    "cat_short": "形容詞",
+    "cat_group": "初級語彙マスター",
+    "color": "amber",
+    "page": 2,
+    "word": "退屈",
+    "reading": "たいくつ",
+    "ruby": "<ruby>退屈<rt>たいくつ</rt></ruby>",
+    "meaning": "boring; tedious",
+    "ex_ja": "<ruby>長<rt>なが</rt></ruby>い<ruby>待ち時間<rt>まちじかん</rt></ruby>も、<ruby>面白<rt>おもしろ</rt></ruby>い<ruby>本<rt>ほん</rt></ruby>があれば<ruby>全然<rt>ぜんぜん</rt></ruby><ruby>退屈<rt>たいくつ</rt></ruby>ではありません。",
+    "ex_en": "Even a long wait is not boring at all if you have an interesting book."
+  },
+  {
+    "id": "n4_v_0045_3",
+    "num": 45,
+    "cat_id": 3,
+    "cat_name": "形容詞 [N4基本]",
+    "cat_short": "形容詞",
+    "cat_group": "初級語彙マスター",
+    "color": "amber",
+    "page": 2,
+    "word": "現代的",
+    "reading": "げんだいてき",
+    "ruby": "<ruby>現代的<rt>げんだいてき</rt></ruby>",
+    "meaning": "modern; contemporary",
+    "ex_ja": "<ruby>駅<rt>えき</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くに、ガラスを<ruby>使<rt>つか</rt></ruby>った<ruby>現代<rt>げんだい</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>美術館<rt>びじゅつかん</rt></ruby>ができました。",
+    "ex_en": "A modern art museum made with glass opened near the station."
+  },
+  {
+    "id": "n4_v_0046_3",
+    "num": 46,
+    "cat_id": 3,
+    "cat_name": "形容詞 [N4基本]",
+    "cat_short": "形容詞",
+    "cat_group": "初級語彙マスター",
+    "color": "amber",
+    "page": 2,
+    "word": "貴重",
+    "reading": "きちょう",
+    "ruby": "<ruby>貴重<rt>きちょう</rt></ruby>",
+    "meaning": "precious; valuable",
+    "ex_ja": "<ruby>海外<rt>かいがい</rt></ruby>で<ruby>生活<rt>せいかつ</rt></ruby>した<ruby>一<rt>いち</rt></ruby><ruby>年間<rt>ねんかん</rt></ruby>は、<ruby>私<rt>わたし</rt></ruby>にとってとても<ruby>貴重<rt>きちょう</rt></ruby>な<ruby>経験<rt>けいけん</rt></ruby>です。",
+    "ex_en": "The year I lived abroad is a very valuable experience for me."
+  },
+  {
+    "id": "n4_v_0047_3",
+    "num": 47,
+    "cat_id": 3,
+    "cat_name": "形容詞 [N4基本]",
+    "cat_short": "形容詞",
+    "cat_group": "初級語彙マスター",
+    "color": "amber",
+    "page": 2,
+    "word": "豪華",
+    "reading": "ごうか",
+    "ruby": "<ruby>豪華<rt>ごうか</rt></ruby>",
+    "meaning": "gorgeous; luxurious",
+    "ex_ja": "<ruby>父<rt>ちち</rt></ruby>の<ruby>誕生<rt>たんじょう</rt></ruby><ruby>日<rt>び</rt></ruby>に、<ruby>家族<rt>かぞく</rt></ruby>みんなで<ruby>豪華<rt>ごうか</rt></ruby>な<ruby>夕食<rt>ゆうしょく</rt></ruby>を<ruby>食<rt>た</rt></ruby>べました。",
+    "ex_en": "On my father's birthday, the whole family had a luxurious dinner."
+  },
+  {
+    "id": "n4_v_0048_3",
+    "num": 48,
+    "cat_id": 3,
+    "cat_name": "形容詞 [N4基本]",
+    "cat_short": "形容詞",
+    "cat_group": "初級語彙マスター",
+    "color": "amber",
+    "page": 2,
+    "word": "地味",
+    "reading": "じみ",
+    "ruby": "<ruby>地味<rt>じみ</rt></ruby>",
+    "meaning": "plain; modest; understated",
+    "ex_ja": "<ruby>仕事<rt>しごと</rt></ruby>に<ruby>着<rt>き</rt></ruby>ていく<ruby>服<rt>ふく</rt></ruby>は、<ruby>落ち着<rt>おちつ</rt></ruby>いた<ruby>地味<rt>じみ</rt></ruby>な<ruby>色<rt>いろ</rt></ruby>を<ruby>選<rt>えら</rt></ruby>んでいます。",
+    "ex_en": "For clothes to wear to work, I choose calm, understated colors."
+  },
+  {
+    "id": "n4_v_0049_3",
+    "num": 49,
+    "cat_id": 3,
+    "cat_name": "形容詞 [N4基本]",
+    "cat_short": "形容詞",
+    "cat_group": "初級語彙マスター",
+    "color": "amber",
+    "page": 2,
+    "word": "派手",
+    "reading": "はで",
+    "ruby": "<ruby>派手<rt>はで</rt></ruby>",
+    "meaning": "flashy; bright; showy",
+    "ex_ja": "お<ruby>祭<rt>まつ</rt></ruby>りの<ruby>日<rt>ひ</rt></ruby>は、<ruby>少<rt>すこ</rt></ruby>し<ruby>派手<rt>はで</rt></ruby>な<ruby>色<rt>いろ</rt></ruby>の<ruby>浴衣<rt>ゆかた</rt></ruby>を<ruby>着<rt>き</rt></ruby>て<ruby>出<rt>で</rt></ruby>かけました。",
+    "ex_en": "On the day of the festival, I went out wearing a slightly bright-colored yukata."
+  },
+  {
+    "id": "n4_v_0050_3",
+    "num": 50,
+    "cat_id": 3,
+    "cat_name": "形容詞 [N4基本]",
+    "cat_short": "形容詞",
+    "cat_group": "初級語彙マスター",
+    "color": "amber",
+    "page": 2,
+    "word": "不器用",
+    "reading": "ぶきよう",
+    "ruby": "<ruby>不器用<rt>ぶきよう</rt></ruby>",
+    "meaning": "clumsy; unskillful",
+    "ex_ja": "<ruby>私<rt>わたし</rt></ruby>は<ruby>少<rt>すこ</rt></ruby>し<ruby>不器用<rt>ぶきよう</rt></ruby>ですが、<ruby>気持<rt>きも</rt></ruby>ちを<ruby>込<rt>こ</rt></ruby>めてプレゼントを<ruby>包<rt>つつ</rt></ruby>みました。",
+    "ex_en": "I am a bit clumsy, but I wrapped the present with care."
+  },
+  {
+    "id": "n4_v_0051_3",
+    "num": 51,
+    "cat_id": 3,
+    "cat_name": "形容詞 [N4基本]",
+    "cat_short": "形容詞",
+    "cat_group": "初級語彙マスター",
+    "color": "amber",
+    "page": 2,
+    "word": "きつい",
+    "reading": "きつい",
+    "ruby": "きつい",
+    "meaning": "tight; tough; demanding",
+    "ex_ja": "この<ruby>靴<rt>くつ</rt></ruby>は<ruby>少<rt>すこ</rt></ruby>しきついので、もう<ruby>一<rt>ひと</rt></ruby>つ<ruby>大<rt>おお</rt></ruby>きいサイズを<ruby>試<rt>ため</rt></ruby>します。",
+    "ex_en": "These shoes are a little tight, so I will try one size larger."
+  },
+  {
+    "id": "n4_v_0052_3",
+    "num": 52,
+    "cat_id": 3,
+    "cat_name": "形容詞 [N4基本]",
+    "cat_short": "形容詞",
+    "cat_group": "初級語彙マスター",
+    "color": "amber",
+    "page": 2,
+    "word": "穏やか",
+    "reading": "おだやか",
+    "ruby": "<ruby>穏<rt>おだ</rt></ruby>やか",
+    "meaning": "calm; mild; gentle",
+    "ex_ja": "<ruby>今日<rt>きょう</rt></ruby>は<ruby>風<rt>かぜ</rt></ruby>も<ruby>弱<rt>よわ</rt></ruby>くて、<ruby>散歩<rt>さんぽ</rt></ruby>にぴったりの<ruby>穏<rt>おだ</rt></ruby>やかな<ruby>天気<rt>てんき</rt></ruby>です。",
+    "ex_en": "Today the wind is light and the weather is mild, perfect for a walk."
+  },
+  {
+    "id": "n4_v_0053_3",
+    "num": 53,
+    "cat_id": 3,
+    "cat_name": "形容詞 [N4基本]",
+    "cat_short": "形容詞",
+    "cat_group": "初級語彙マスター",
+    "color": "amber",
+    "page": 2,
+    "word": "悔しい",
+    "reading": "くやしい",
+    "ruby": "<ruby>悔<rt>くや</rt></ruby>しい",
+    "meaning": "frustrating; regrettable",
+    "ex_ja": "あと<ruby>一<rt>いち</rt></ruby><ruby>点<rt>てん</rt></ruby>で<ruby>合格<rt>ごうかく</rt></ruby>だったので、とても<ruby>悔<rt>くや</rt></ruby>しい<ruby>気持<rt>きも</rt></ruby>ちになりました。",
+    "ex_en": "I missed passing by just one point, so I felt very frustrated."
+  },
+  {
+    "id": "n4_v_0054_3",
+    "num": 54,
+    "cat_id": 3,
+    "cat_name": "形容詞 [N4基本]",
+    "cat_short": "形容詞",
+    "cat_group": "初級語彙マスター",
+    "color": "amber",
+    "page": 2,
+    "word": "手軽",
+    "reading": "てがる",
+    "ruby": "<ruby>手軽<rt>てがる</rt></ruby>",
+    "meaning": "easy; simple; handy; inexpensive",
+    "ex_ja": "<ruby>忙<rt>いそが</rt></ruby>しい<ruby>朝<rt>あさ</rt></ruby>でも、このスープならお<ruby>湯<rt>ゆ</rt></ruby>を<ruby>入<rt>い</rt></ruby>れるだけで<ruby>手軽<rt>てがる</rt></ruby>に<ruby>作<rt>つく</rt></ruby>れます。",
+    "ex_en": "Even on busy mornings, you can easily make this soup just by adding hot water."
+  },
+  {
+    "id": "n4_v_0055_3",
+    "num": 55,
+    "cat_id": 3,
+    "cat_name": "形容詞 [N4基本]",
+    "cat_short": "形容詞",
+    "cat_group": "初級語彙マスター",
+    "color": "amber",
+    "page": 2,
+    "word": "親しい",
+    "reading": "したしい",
+    "ruby": "<ruby>親<rt>した</rt></ruby>しい",
+    "meaning": "close; intimate (friends)",
+    "ex_ja": "<ruby>週末<rt>しゅうまつ</rt></ruby>は<ruby>親<rt>した</rt></ruby>しい<ruby>友達<rt>ともだち</rt></ruby>を<ruby>家<rt>いえ</rt></ruby>に<ruby>呼<rt>よ</rt></ruby>んで、<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>料理<rt>りょうり</rt></ruby>を<ruby>作<rt>つく</rt></ruby>ります。",
+    "ex_en": "On the weekend, I will invite close friends over and cook together."
+  },
+  {
+    "id": "n4_v_0056_3",
+    "num": 56,
+    "cat_id": 3,
+    "cat_name": "形容詞 [N4基本]",
+    "cat_short": "形容詞",
+    "cat_group": "初級語彙マスター",
+    "color": "amber",
+    "page": 2,
+    "word": "詳しい",
+    "reading": "くわしい",
+    "ruby": "<ruby>詳<rt>くわ</rt></ruby>しい",
+    "meaning": "detailed; knowledgeable",
+    "ex_ja": "<ruby>田中<rt>たなか</rt></ruby>さんは<ruby>日本<rt>にほん</rt></ruby>の<ruby>歴史<rt>れきし</rt></ruby>にとても<ruby>詳<rt>くわ</rt></ruby>しいので、よく<ruby>教<rt>おし</rt></ruby>えてくれます。",
+    "ex_en": "Tanaka is very knowledgeable about Japanese history and often teaches me."
+  },
+  {
+    "id": "n4_v_0057_3",
+    "num": 57,
+    "cat_id": 3,
+    "cat_name": "形容詞 [N4基本]",
+    "cat_short": "形容詞",
+    "cat_group": "初級語彙マスター",
+    "color": "amber",
+    "page": 2,
+    "word": "おとなしい",
+    "reading": "おとなしい",
+    "ruby": "おとなしい",
+    "meaning": "quiet; gentle; well-behaved",
+    "ex_ja": "<ruby>隣<rt>となり</rt></ruby>の<ruby>家<rt>いえ</rt></ruby>の<ruby>犬<rt>いぬ</rt></ruby>はとてもおとなしいので、<ruby>子<rt>こ</rt></ruby>どもにも<ruby>人気<rt>にんき</rt></ruby>があります。",
+    "ex_en": "The neighbor's dog is very gentle, so it is popular with children too."
+  },
+  {
+    "id": "n4_v_0058_3",
+    "num": 58,
+    "cat_id": 3,
+    "cat_name": "形容詞 [N4基本]",
+    "cat_short": "形容詞",
+    "cat_group": "初級語彙マスター",
+    "color": "amber",
+    "page": 2,
+    "word": "気軽",
+    "reading": "きがる",
+    "ruby": "<ruby>気軽<rt>きがる</rt></ruby>",
+    "meaning": "casual; carefree; feeling free to",
+    "ex_ja": "<ruby>分<rt>わ</rt></ruby>からないことがあれば、いつでも<ruby>気軽<rt>きがる</rt></ruby>に<ruby>声<rt>こえ</rt></ruby>をかけてください。",
+    "ex_en": "If there is anything you do not understand, please feel free to ask anytime."
+  },
+  {
+    "id": "n4_v_0059_3",
+    "num": 59,
+    "cat_id": 3,
+    "cat_name": "形容詞 [N4基本]",
+    "cat_short": "形容詞",
+    "cat_group": "初級語彙マスター",
+    "color": "amber",
+    "page": 2,
+    "word": "頼もしい",
+    "reading": "たのもしい",
+    "ruby": "<ruby>頼<rt>たの</rt></ruby>もしい",
+    "meaning": "reliable; dependable; trustworthy",
+    "ex_ja": "<ruby>困<rt>こま</rt></ruby>ったときにすぐ<ruby>助<rt>たす</rt></ruby>けてくれる<ruby>高橋<rt>たかはし</rt></ruby>さんは、<ruby>本当<rt>ほんとう</rt></ruby>に<ruby>頼<rt>たの</rt></ruby>もしい<ruby>先輩<rt>せんぱい</rt></ruby>です。",
+    "ex_en": "Takahashi, who helps out right away whenever there is trouble, is a truly dependable senior."
   },
   {
     "id": "n4_v_0001_4",
     "num": 1,
+    "cat_id": 4,
+    "cat_name": "副詞・連語 [N4基本]",
+    "cat_short": "副詞・連語",
+    "cat_group": "初級語彙マスター",
+    "color": "purple",
+    "page": 1,
+    "word": "いくらでも",
+    "reading": "いくらでも",
+    "ruby": "いくらでも",
+    "meaning": "as much as one likes; however much",
+    "ex_ja": "この<ruby>果物<rt>くだもの</rt></ruby>はとてもおいしくて、いくらでも<ruby>食<rt>た</rt></ruby>べられます。",
+    "ex_en": "This fruit is so delicious that I can eat as much as I like."
+  },
+  {
+    "id": "n4_v_0002_4",
+    "num": 2,
+    "cat_id": 4,
+    "cat_name": "副詞・連語 [N4基本]",
+    "cat_short": "副詞・連語",
+    "cat_group": "初級語彙マスター",
+    "color": "purple",
+    "page": 1,
+    "word": "について",
+    "reading": "について",
+    "ruby": "について",
+    "meaning": "about; concerning",
+    "ex_ja": "<ruby>日本<rt>にほん</rt></ruby>の<ruby>文化<rt>ぶんか</rt></ruby>について、<ruby>図書館<rt>としょかん</rt></ruby>の<ruby>本<rt>ほん</rt></ruby>で<ruby>調<rt>しら</rt></ruby>べました。",
+    "ex_en": "I researched Japanese culture using books at the library."
+  },
+  {
+    "id": "n4_v_0003_4",
+    "num": 3,
+    "cat_id": 4,
+    "cat_name": "副詞・連語 [N4基本]",
+    "cat_short": "副詞・連語",
+    "cat_group": "初級語彙マスター",
+    "color": "purple",
+    "page": 1,
+    "word": "たいてい",
+    "reading": "たいてい",
+    "ruby": "たいてい",
+    "meaning": "usually",
+    "ex_ja": "<ruby>日曜日<rt>にちようび</rt></ruby>の<ruby>朝<rt>あさ</rt></ruby>は、たいてい<ruby>家<rt>いえ</rt></ruby>でゆっくりコーヒーを<ruby>飲<rt>の</rt></ruby>みます。",
+    "ex_en": "On Sunday mornings, I usually drink coffee leisurely at home."
+  },
+  {
+    "id": "n4_v_0004_4",
+    "num": 4,
     "cat_id": 4,
     "cat_name": "副詞・連語 [N4基本]",
     "cat_short": "副詞・連語",
@@ -9468,8 +11516,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "A button came off my shirt, so I sewed it on with white thread."
   },
   {
-    "id": "n4_v_0002_4",
-    "num": 2,
+    "id": "n4_v_0005_4",
+    "num": 5,
     "cat_id": 4,
     "cat_name": "副詞・連語 [N4基本]",
     "cat_short": "副詞・連語",
@@ -9484,8 +11532,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "My husband likes cooking and makes dinner for us on weekends."
   },
   {
-    "id": "n4_v_0003_4",
-    "num": 3,
+    "id": "n4_v_0006_4",
+    "num": 6,
     "cat_id": 4,
     "cat_name": "副詞・連語 [N4基本]",
     "cat_short": "副詞・連語",
@@ -9500,8 +11548,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I handed over a thousand-yen bill and received one hundred twenty yen in change."
   },
   {
-    "id": "n4_v_0004_4",
-    "num": 4,
+    "id": "n4_v_0007_4",
+    "num": 7,
     "cat_id": 4,
     "cat_name": "副詞・連語 [N4基本]",
     "cat_short": "副詞・連語",
@@ -9516,8 +11564,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I can hear the beautiful sound of a piano from the next room."
   },
   {
-    "id": "n4_v_0005_4",
-    "num": 5,
+    "id": "n4_v_0008_4",
+    "num": 8,
     "cat_id": 4,
     "cat_name": "副詞・連語 [N4基本]",
     "cat_short": "副詞・連語",
@@ -9532,8 +11580,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I watched a traditional dance at the town's summer festival."
   },
   {
-    "id": "n4_v_0006_4",
-    "num": 6,
+    "id": "n4_v_0009_4",
+    "num": 9,
     "cat_id": 4,
     "cat_name": "副詞・連語 [N4基本]",
     "cat_short": "副詞・連語",
@@ -9548,8 +11596,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "There is a festival at the shrine this weekend, so I am really looking forward to it."
   },
   {
-    "id": "n4_v_0007_4",
-    "num": 7,
+    "id": "n4_v_0010_4",
+    "num": 10,
     "cat_id": 4,
     "cat_name": "副詞・連語 [N4基本]",
     "cat_short": "副詞・連語",
@@ -9564,8 +11612,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "At the end of summer vacation, I went for a drive to the sea with my family."
   },
   {
-    "id": "n4_v_0008_4",
-    "num": 8,
+    "id": "n4_v_0011_4",
+    "num": 11,
     "cat_id": 4,
     "cat_name": "副詞・連語 [N4基本]",
     "cat_short": "副詞・連語",
@@ -9580,8 +11628,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "On my way back from work, I bought vegetables and milk at the supermarket."
   },
   {
-    "id": "n4_v_0009_4",
-    "num": 9,
+    "id": "n4_v_0012_4",
+    "num": 12,
     "cat_id": 4,
     "cat_name": "副詞・連語 [N4基本]",
     "cat_short": "副詞・連語",
@@ -9596,8 +11644,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I attended the meeting in place of the department manager, who caught a cold."
   },
   {
-    "id": "n4_v_0010_4",
-    "num": 10,
+    "id": "n4_v_0013_4",
+    "num": 13,
     "cat_id": 4,
     "cat_name": "副詞・連語 [N4基本]",
     "cat_short": "副詞・連語",
@@ -9612,8 +11660,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Since you practice every day, you will surely win the next match."
   },
   {
-    "id": "n4_v_0011_4",
-    "num": 11,
+    "id": "n4_v_0014_4",
+    "num": 14,
     "cat_id": 4,
     "cat_name": "副詞・連語 [N4基本]",
     "cat_short": "副詞・連語",
@@ -9628,8 +11676,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "If there is anything you don't understand, please ask the teacher anything."
   },
   {
-    "id": "n4_v_0012_4",
-    "num": 12,
+    "id": "n4_v_0015_4",
+    "num": 15,
     "cat_id": 4,
     "cat_name": "副詞・連語 [N4基本]",
     "cat_short": "副詞・連語",
@@ -9644,8 +11692,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Early in the morning, two cute little birds were perched on the garden tree."
   },
   {
-    "id": "n4_v_0013_4",
-    "num": 13,
+    "id": "n4_v_0016_4",
+    "num": 16,
     "cat_id": 4,
     "cat_name": "副詞・連語 [N4基本]",
     "cat_short": "副詞・連語",
@@ -9660,8 +11708,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "The wind is strong, so please hold your hat firmly so it doesn't blow away."
   },
   {
-    "id": "n4_v_0014_4",
-    "num": 14,
+    "id": "n4_v_0017_4",
+    "num": 17,
     "cat_id": 4,
     "cat_name": "副詞・連語 [N4基本]",
     "cat_short": "副詞・連語",
@@ -9676,8 +11724,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "The top of the mountain had already completely turned autumn colors."
   },
   {
-    "id": "n4_v_0015_4",
-    "num": 15,
+    "id": "n4_v_0018_4",
+    "num": 18,
     "cat_id": 4,
     "cat_name": "副詞・連語 [N4基本]",
     "cat_short": "副詞・連語",
@@ -9692,24 +11740,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "When I opened the window, a cool breeze came straight in."
   },
   {
-    "id": "n4_v_0016_4",
-    "num": 16,
-    "cat_id": 4,
-    "cat_name": "副詞・連語 [N4基本]",
-    "cat_short": "副詞・連語",
-    "cat_group": "初級語彙マスター",
-    "color": "purple",
-    "page": 1,
-    "word": "すり",
-    "reading": "すり",
-    "ruby": "すり",
-    "meaning": "pickpocket",
-    "ex_ja": "<ruby>人<rt>ひと</rt></ruby>が<ruby>多<rt>おお</rt></ruby>い<ruby>場所<rt>ばしょ</rt></ruby>では、すりに<ruby>気<rt>き</rt></ruby>をつけてかばんを<ruby>持<rt>も</rt></ruby>ちます。",
-    "ex_en": "In crowded places, I hold my bag carefully to watch out for pickpockets."
-  },
-  {
-    "id": "n4_v_0017_4",
-    "num": 17,
+    "id": "n4_v_0019_4",
+    "num": 19,
     "cat_id": 4,
     "cat_name": "副詞・連語 [N4基本]",
     "cat_short": "副詞・連語",
@@ -9724,8 +11756,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I opened the box. Then, a cute doll came out from inside."
   },
   {
-    "id": "n4_v_0018_4",
-    "num": 18,
+    "id": "n4_v_0020_4",
+    "num": 20,
     "cat_id": 4,
     "cat_name": "副詞・連語 [N4基本]",
     "cat_short": "副詞・連語",
@@ -9740,8 +11772,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Because I am interested in world geography, I often look at maps."
   },
   {
-    "id": "n4_v_0019_4",
-    "num": 19,
+    "id": "n4_v_0021_4",
+    "num": 21,
     "cat_id": 4,
     "cat_name": "副詞・連語 [N4基本]",
     "cat_short": "副詞・連語",
@@ -9756,8 +11788,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "This summer vacation, I intend to travel around Hokkaido by train."
   },
   {
-    "id": "n4_v_0020_4",
-    "num": 20,
+    "id": "n4_v_0022_4",
+    "num": 22,
     "cat_id": 4,
     "cat_name": "副詞・連語 [N4基本]",
     "cat_short": "副詞・連語",
@@ -9772,8 +11804,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "In Tokyo Metropolis, there are many art museums and large parks."
   },
   {
-    "id": "n4_v_0021_4",
-    "num": 21,
+    "id": "n4_v_0023_4",
+    "num": 23,
     "cat_id": 4,
     "cat_name": "副詞・連語 [N4基本]",
     "cat_short": "副詞・連語",
@@ -9788,8 +11820,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Please speak clearly so that people in the back seats can hear you too."
   },
   {
-    "id": "n4_v_0022_4",
-    "num": 22,
+    "id": "n4_v_0024_4",
+    "num": 24,
     "cat_id": 4,
     "cat_name": "副詞・連語 [N4基本]",
     "cat_short": "副詞・連語",
@@ -9804,8 +11836,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "When I had just come to Japan, I could only read hiragana."
   },
   {
-    "id": "n4_v_0023_4",
-    "num": 23,
+    "id": "n4_v_0025_4",
+    "num": 25,
     "cat_id": 4,
     "cat_name": "副詞・連語 [N4基本]",
     "cat_short": "副詞・連語",
@@ -9820,8 +11852,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "When I open the curtains early in the morning, sunlight enters the room."
   },
   {
-    "id": "n4_v_0024_4",
-    "num": 24,
+    "id": "n4_v_0026_4",
+    "num": 26,
     "cat_id": 4,
     "cat_name": "副詞・連語 [N4基本]",
     "cat_short": "副詞・連語",
@@ -9836,8 +11868,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "On Sunday, I had a meal with my high school friend for the first time in a long while."
   },
   {
-    "id": "n4_v_0025_4",
-    "num": 25,
+    "id": "n4_v_0027_4",
+    "num": 27,
     "cat_id": 4,
     "cat_name": "副詞・連語 [N4基本]",
     "cat_short": "副詞・連語",
@@ -9852,8 +11884,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Around this station, many new shops are lined up."
   },
   {
-    "id": "n4_v_0026_4",
-    "num": 26,
+    "id": "n4_v_0028_4",
+    "num": 28,
     "cat_id": 4,
     "cat_name": "副詞・連語 [N4基本]",
     "cat_short": "副詞・連語",
@@ -9868,8 +11900,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "In the evening, at the harbor, I watched a big white ship head out to sea."
   },
   {
-    "id": "n4_v_0027_4",
-    "num": 27,
+    "id": "n4_v_0029_4",
+    "num": 29,
     "cat_id": 4,
     "cat_name": "副詞・連語 [N4基本]",
     "cat_short": "副詞・連語",
@@ -9884,8 +11916,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Running while carrying heavy luggage is completely impossible for me."
   },
   {
-    "id": "n4_v_0028_4",
-    "num": 28,
+    "id": "n4_v_0030_4",
+    "num": 30,
     "cat_id": 4,
     "cat_name": "副詞・連語 [N4基本]",
     "cat_short": "副詞・連語",
@@ -9900,14 +11932,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "On the weekend, I refreshed myself by walking along a path in a quiet forest."
   },
   {
-    "id": "n4_v_0029_4",
-    "num": 29,
+    "id": "n4_v_0031_4",
+    "num": 31,
     "cat_id": 4,
     "cat_name": "副詞・連語 [N4基本]",
     "cat_short": "副詞・連語",
     "cat_group": "初級語彙マスター",
     "color": "purple",
-    "page": 1,
+    "page": 2,
     "word": "やっと",
     "reading": "やっと",
     "ruby": "やっと",
@@ -9916,14 +11948,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "After waiting for the bus for a whole hour, I finally arrived home."
   },
   {
-    "id": "n4_v_0030_4",
-    "num": 30,
+    "id": "n4_v_0032_4",
+    "num": 32,
     "cat_id": 4,
     "cat_name": "副詞・連語 [N4基本]",
     "cat_short": "副詞・連語",
     "cat_group": "初級語彙マスター",
     "color": "purple",
-    "page": 1,
+    "page": 2,
     "word": "やはり",
     "reading": "やはり",
     "ruby": "やはり",
@@ -9932,8 +11964,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Just as the weather forecast said, it rained in the afternoon after all."
   },
   {
-    "id": "n4_v_0031_4",
-    "num": 31,
+    "id": "n4_v_0033_4",
+    "num": 33,
     "cat_id": 4,
     "cat_name": "副詞・連語 [N4基本]",
     "cat_short": "副詞・連語",
@@ -9946,6 +11978,406 @@ window.JLPT_N4_VOCAB_DATA = [
     "meaning": "as I thought; after all (spoken form)",
     "ex_ja": "いろいろ<ruby>迷<rt>まよ</rt></ruby>ったけれど、やっぱりこの<ruby>赤<rt>あか</rt></ruby>い<ruby>靴<rt>くつ</rt></ruby>にします。",
     "ex_en": "I hesitated a lot, but after all, I'll go with these red shoes."
+  },
+  {
+    "id": "n4_v_0034_4",
+    "num": 34,
+    "cat_id": 4,
+    "cat_name": "副詞・連語 [N4基本]",
+    "cat_short": "副詞・連語",
+    "cat_group": "初級語彙マスター",
+    "color": "purple",
+    "page": 2,
+    "word": "せっかく",
+    "reading": "せっかく",
+    "ruby": "せっかく",
+    "meaning": "with much trouble; specially; kindly",
+    "ex_ja": "せっかく<ruby>海<rt>うみ</rt></ruby>まで<ruby>来<rt>き</rt></ruby>たので、きれいな<ruby>夕日<rt>ゆうひ</rt></ruby>を<ruby>見<rt>み</rt></ruby>てから<ruby>帰<rt>かえ</rt></ruby>りましょう。",
+    "ex_en": "Since we came all the way to the sea, let's watch the pretty sunset before heading home."
+  },
+  {
+    "id": "n4_v_0035_4",
+    "num": 35,
+    "cat_id": 4,
+    "cat_name": "副詞・連語 [N4基本]",
+    "cat_short": "副詞・連語",
+    "cat_group": "初級語彙マスター",
+    "color": "purple",
+    "page": 2,
+    "word": "そのまま",
+    "reading": "そのまま",
+    "ruby": "そのまま",
+    "meaning": "as it is; just like that",
+    "ex_ja": "<ruby>机<rt>つくえ</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>の<ruby>資料<rt>しりょう</rt></ruby>は<ruby>午後<rt>ごご</rt></ruby>も<ruby>使<rt>つか</rt></ruby>うので、そのままにしておいてください。",
+    "ex_en": "We will use the documents on the desk this afternoon too, so please leave them as they are."
+  },
+  {
+    "id": "n4_v_0036_4",
+    "num": 36,
+    "cat_id": 4,
+    "cat_name": "副詞・連語 [N4基本]",
+    "cat_short": "副詞・連語",
+    "cat_group": "初級語彙マスター",
+    "color": "purple",
+    "page": 2,
+    "word": "いきなり",
+    "reading": "いきなり",
+    "ruby": "いきなり",
+    "meaning": "suddenly; abruptly; out of nowhere",
+    "ex_ja": "さっきまで<ruby>晴<rt>は</rt></ruby>れていたのに、いきなり<ruby>強<rt>つよ</rt></ruby>い<ruby>雨<rt>あめ</rt></ruby>が<ruby>降り出<rt>ふりだ</rt></ruby>しました。",
+    "ex_en": "It was sunny until just a moment ago, and then suddenly heavy rain started falling."
+  },
+  {
+    "id": "n4_v_0037_4",
+    "num": 37,
+    "cat_id": 4,
+    "cat_name": "副詞・連語 [N4基本]",
+    "cat_short": "副詞・連語",
+    "cat_group": "初級語彙マスター",
+    "color": "purple",
+    "page": 2,
+    "word": "思わず",
+    "reading": "おもわず",
+    "ruby": "<ruby>思<rt>おも</rt></ruby>わず",
+    "meaning": "unintentionally; reflexively",
+    "ex_ja": "あまりにも<ruby>美<rt>うつく</rt></ruby>しい<ruby>景色<rt>けしき</rt></ruby>を<ruby>見<rt>み</rt></ruby>て、<ruby>思<rt>おも</rt></ruby>わず<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>撮<rt>と</rt></ruby>りました。",
+    "ex_en": "Seeing such a stunning view, I reflexively took a photo."
+  },
+  {
+    "id": "n4_v_0038_4",
+    "num": 38,
+    "cat_id": 4,
+    "cat_name": "副詞・連語 [N4基本]",
+    "cat_short": "副詞・連語",
+    "cat_group": "初級語彙マスター",
+    "color": "purple",
+    "page": 2,
+    "word": "つい",
+    "reading": "つい",
+    "ruby": "つい",
+    "meaning": "unintentionally; by mistake",
+    "ex_ja": "このお<ruby>菓子<rt>かし</rt></ruby>はおいしくて、つい<ruby>食<rt>た</rt></ruby>べすぎてしまいます。",
+    "ex_en": "These snacks are so delicious that I end up eating too many without meaning to."
+  },
+  {
+    "id": "n4_v_0039_4",
+    "num": 39,
+    "cat_id": 4,
+    "cat_name": "副詞・連語 [N4基本]",
+    "cat_short": "副詞・連語",
+    "cat_group": "初級語彙マスター",
+    "color": "purple",
+    "page": 2,
+    "word": "うっかり",
+    "reading": "うっかり",
+    "ruby": "うっかり",
+    "meaning": "carelessly; absentmindedly",
+    "ex_ja": "<ruby>急<rt>いそ</rt></ruby>いで<ruby>家<rt>いえ</rt></ruby>を<ruby>出<rt>で</rt></ruby>たので、うっかり<ruby>傘<rt>かさ</rt></ruby>を<ruby>忘<rt>わす</rt></ruby>れてしまいました。",
+    "ex_en": "I left the house in a hurry and carelessly forgot my umbrella."
+  },
+  {
+    "id": "n4_v_0040_4",
+    "num": 40,
+    "cat_id": 4,
+    "cat_name": "副詞・連語 [N4基本]",
+    "cat_short": "副詞・連語",
+    "cat_group": "初級語彙マスター",
+    "color": "purple",
+    "page": 2,
+    "word": "わざわざ",
+    "reading": "わざわざ",
+    "ruby": "わざわざ",
+    "meaning": "expressly; going out of one's way",
+    "ex_ja": "<ruby>忙<rt>いそが</rt></ruby>しいのに、わざわざ<ruby>駅<rt>えき</rt></ruby>まで<ruby>迎<rt>むか</rt></ruby>えに<ruby>来<rt>き</rt></ruby>てくれてありがとう。",
+    "ex_en": "Thank you for going out of your way to pick me up at the station even though you are busy."
+  },
+  {
+    "id": "n4_v_0041_4",
+    "num": 41,
+    "cat_id": 4,
+    "cat_name": "副詞・連語 [N4基本]",
+    "cat_short": "副詞・連語",
+    "cat_group": "初級語彙マスター",
+    "color": "purple",
+    "page": 2,
+    "word": "わざと",
+    "reading": "わざと",
+    "ruby": "わざと",
+    "meaning": "on purpose; intentionally",
+    "ex_ja": "わざとやったのではなく、<ruby>手<rt>て</rt></ruby>が<ruby>滑<rt>すべ</rt></ruby>って<ruby>落<rt>お</rt></ruby>としてしまいました。",
+    "ex_en": "I did not do it on purpose; my hand slipped and I dropped it."
+  },
+  {
+    "id": "n4_v_0042_4",
+    "num": 42,
+    "cat_id": 4,
+    "cat_name": "副詞・連語 [N4基本]",
+    "cat_short": "副詞・連語",
+    "cat_group": "初級語彙マスター",
+    "color": "purple",
+    "page": 2,
+    "word": "つまり",
+    "reading": "つまり",
+    "ruby": "つまり",
+    "meaning": "in other words; that is to say",
+    "ex_ja": "<ruby>母<rt>はは</rt></ruby>の<ruby>妹<rt>いもうと</rt></ruby>、つまり<ruby>私<rt>わたし</rt></ruby>のおばが<ruby>来週<rt>らいしゅう</rt></ruby><ruby>遊<rt>あそ</rt></ruby>びに<ruby>来<rt>き</rt></ruby>ます。",
+    "ex_en": "My mother's younger sister, in other words my aunt, is coming to visit next week."
+  },
+  {
+    "id": "n4_v_0043_4",
+    "num": 43,
+    "cat_id": 4,
+    "cat_name": "副詞・連語 [N4基本]",
+    "cat_short": "副詞・連語",
+    "cat_group": "初級語彙マスター",
+    "color": "purple",
+    "page": 2,
+    "word": "ただし",
+    "reading": "ただし",
+    "ruby": "ただし",
+    "meaning": "however; provided that",
+    "ex_ja": "この<ruby>部屋<rt>へや</rt></ruby>は<ruby>自由<rt>じゆう</rt></ruby>に<ruby>使<rt>つか</rt></ruby>えます。ただし、<ruby>食べ物<rt>たべもの</rt></ruby>は<ruby>持ち込<rt>もちこ</rt></ruby>めません。",
+    "ex_en": "You may use this room freely; however, food cannot be brought inside."
+  },
+  {
+    "id": "n4_v_0044_4",
+    "num": 44,
+    "cat_id": 4,
+    "cat_name": "副詞・連語 [N4基本]",
+    "cat_short": "副詞・連語",
+    "cat_group": "初級語彙マスター",
+    "color": "purple",
+    "page": 2,
+    "word": "しかも",
+    "reading": "しかも",
+    "ruby": "しかも",
+    "meaning": "moreover; furthermore",
+    "ex_ja": "この<ruby>食堂<rt>しょくどう</rt></ruby>は<ruby>料理<rt>りょうり</rt></ruby>がおいしくて、しかも<ruby>値段<rt>ねだん</rt></ruby>がとても<ruby>安<rt>やす</rt></ruby>いです。",
+    "ex_en": "This cafeteria has delicious food, and moreover the prices are very cheap."
+  },
+  {
+    "id": "n4_v_0045_4",
+    "num": 45,
+    "cat_id": 4,
+    "cat_name": "副詞・連語 [N4基本]",
+    "cat_short": "副詞・連語",
+    "cat_group": "初級語彙マスター",
+    "color": "purple",
+    "page": 2,
+    "word": "そのため",
+    "reading": "そのため",
+    "ruby": "そのため",
+    "meaning": "therefore; for that reason",
+    "ex_ja": "<ruby>大雪<rt>おおゆき</rt></ruby>が<ruby>降<rt>お</rt></ruby>りました。そのため、<ruby>今朝<rt>けさ</rt></ruby>はバスが<ruby>遅<rt>おく</rt></ruby>れています。",
+    "ex_en": "Heavy snow fell. For that reason, the buses are delayed this morning."
+  },
+  {
+    "id": "n4_v_0046_4",
+    "num": 46,
+    "cat_id": 4,
+    "cat_name": "副詞・連語 [N4基本]",
+    "cat_short": "副詞・連語",
+    "cat_group": "初級語彙マスター",
+    "color": "purple",
+    "page": 2,
+    "word": "ところが",
+    "reading": "ところが",
+    "ruby": "ところが",
+    "meaning": "however; even so",
+    "ex_ja": "<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>ると<ruby>思<rt>おも</rt></ruby>って<ruby>傘<rt>かさ</rt></ruby>を<ruby>持<rt>も</rt></ruby>ちました。ところが、<ruby>一日中<rt>いちにちじゅう</rt></ruby><ruby>晴<rt>は</rt></ruby>れでした。",
+    "ex_en": "I brought an umbrella thinking it would rain; however, it was sunny all day."
+  },
+  {
+    "id": "n4_v_0047_4",
+    "num": 47,
+    "cat_id": 4,
+    "cat_name": "副詞・連語 [N4基本]",
+    "cat_short": "副詞・連語",
+    "cat_group": "初級語彙マスター",
+    "color": "purple",
+    "page": 2,
+    "word": "ところで",
+    "reading": "ところで",
+    "ruby": "ところで",
+    "meaning": "by the way",
+    "ex_ja": "ところで、<ruby>来週<rt>らいしゅう</rt></ruby>の<ruby>土曜日<rt>どようび</rt></ruby>のお<ruby>花見<rt>はなみ</rt></ruby>は<ruby>何時<rt>なんじ</rt></ruby>から<ruby>始<rt>はじ</rt></ruby>まりますか。",
+    "ex_en": "By the way, what time does next Saturday's cherry blossom viewing start?"
+  },
+  {
+    "id": "n4_v_0048_4",
+    "num": 48,
+    "cat_id": 4,
+    "cat_name": "副詞・連語 [N4基本]",
+    "cat_short": "副詞・連語",
+    "cat_group": "初級語彙マスター",
+    "color": "purple",
+    "page": 2,
+    "word": "それでも",
+    "reading": "それでも",
+    "ruby": "それでも",
+    "meaning": "even so; nevertheless",
+    "ex_ja": "<ruby>漢字<rt>かんじ</rt></ruby>の<ruby>勉強<rt>べんきょう</rt></ruby>は<ruby>大変<rt>たいへん</rt></ruby>ですが、それでも<ruby>毎日<rt>まいにち</rt></ruby><ruby>続<rt>つづ</rt></ruby>けています。",
+    "ex_en": "Studying kanji is hard, but even so I keep doing it every day."
+  },
+  {
+    "id": "n4_v_0049_4",
+    "num": 49,
+    "cat_id": 4,
+    "cat_name": "副詞・連語 [N4基本]",
+    "cat_short": "副詞・連語",
+    "cat_group": "初級語彙マスター",
+    "color": "purple",
+    "page": 2,
+    "word": "あるいは",
+    "reading": "あるいは",
+    "ruby": "あるいは",
+    "meaning": "or; possibly",
+    "ex_ja": "<ruby>連絡<rt>れんらく</rt></ruby>は<ruby>電話<rt>でんわ</rt></ruby>、あるいは<ruby>手紙<rt>てがみ</rt></ruby>でお<ruby>願<rt>ねが</rt></ruby>いします。",
+    "ex_en": "Please contact us by telephone or by letter."
+  },
+  {
+    "id": "n4_v_0050_4",
+    "num": 50,
+    "cat_id": 4,
+    "cat_name": "副詞・連語 [N4基本]",
+    "cat_short": "副詞・連語",
+    "cat_group": "初級語彙マスター",
+    "color": "purple",
+    "page": 2,
+    "word": "絶対に",
+    "reading": "ぜったいに",
+    "ruby": "<ruby>絶対<rt>ぜったい</rt></ruby>に",
+    "meaning": "absolutely; definitely",
+    "ex_ja": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>試験<rt>しけん</rt></ruby>では、<ruby>絶対<rt>ぜったい</rt></ruby>に<ruby>合格<rt>ごうかく</rt></ruby>できるように<ruby>毎日<rt>まいにち</rt></ruby><ruby>勉強<rt>べんきょう</rt></ruby>します。",
+    "ex_en": "I will study every day so that I definitely pass the next exam."
+  },
+  {
+    "id": "n4_v_0051_4",
+    "num": 51,
+    "cat_id": 4,
+    "cat_name": "副詞・連語 [N4基本]",
+    "cat_short": "副詞・連語",
+    "cat_group": "初級語彙マスター",
+    "color": "purple",
+    "page": 2,
+    "word": "たしかに",
+    "reading": "たしかに",
+    "ruby": "たしかに",
+    "meaning": "certainly; indeed; surely",
+    "ex_ja": "たしかにその<ruby>方法<rt>ほうほう</rt></ruby>は<ruby>便利<rt>べんり</rt></ruby>ですが、<ruby>少<rt>すこ</rt></ruby>し<ruby>時間<rt>じかん</rt></ruby>がかかりますね。",
+    "ex_en": "That method is certainly convenient, though it takes a little time."
+  },
+  {
+    "id": "n4_v_0052_4",
+    "num": 52,
+    "cat_id": 4,
+    "cat_name": "副詞・連語 [N4基本]",
+    "cat_short": "副詞・連語",
+    "cat_group": "初級語彙マスター",
+    "color": "purple",
+    "page": 2,
+    "word": "おそらく",
+    "reading": "おそらく",
+    "ruby": "おそらく",
+    "meaning": "probably; perhaps",
+    "ex_ja": "<ruby>空<rt>そら</rt></ruby>が<ruby>暗<rt>くら</rt></ruby>くなってきたので、おそらく<ruby>夕方<rt>ゆうがた</rt></ruby>から<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>るでしょう。",
+    "ex_en": "The sky is getting dark, so it will probably rain from this evening."
+  },
+  {
+    "id": "n4_v_0053_4",
+    "num": 53,
+    "cat_id": 4,
+    "cat_name": "副詞・連語 [N4基本]",
+    "cat_short": "副詞・連語",
+    "cat_group": "初級語彙マスター",
+    "color": "purple",
+    "page": 2,
+    "word": "もしかしたら",
+    "reading": "もしかしたら",
+    "ruby": "もしかしたら",
+    "meaning": "perhaps; maybe; by any chance",
+    "ex_ja": "もしかしたら、<ruby>教室<rt>きょうしつ</rt></ruby>に<ruby>手袋<rt>てぶくろ</rt></ruby>を<ruby>忘<rt>わす</rt></ruby>れてきたかもしれません。",
+    "ex_en": "Maybe I left my gloves behind in the classroom."
+  },
+  {
+    "id": "n4_v_0054_4",
+    "num": 54,
+    "cat_id": 4,
+    "cat_name": "副詞・連語 [N4基本]",
+    "cat_short": "副詞・連語",
+    "cat_group": "初級語彙マスター",
+    "color": "purple",
+    "page": 2,
+    "word": "めったに",
+    "reading": "めったに",
+    "ruby": "めったに",
+    "meaning": "rarely; seldom",
+    "ex_ja": "<ruby>私<rt>わたし</rt></ruby>のふるさとでは、<ruby>冬<rt>ふゆ</rt></ruby>でも<ruby>雪<rt>ゆき</rt></ruby>はめったに<ruby>降<rt>ふ</rt></ruby>りません。",
+    "ex_en": "In my hometown, it rarely snows even in winter."
+  },
+  {
+    "id": "n4_v_0055_4",
+    "num": 55,
+    "cat_id": 4,
+    "cat_name": "副詞・連語 [N4基本]",
+    "cat_short": "副詞・連語",
+    "cat_group": "初級語彙マスター",
+    "color": "purple",
+    "page": 2,
+    "word": "ようやく",
+    "reading": "ようやく",
+    "ruby": "ようやく",
+    "meaning": "finally; at last",
+    "ex_ja": "<ruby>長<rt>なが</rt></ruby>い<ruby>時間<rt>じかん</rt></ruby><ruby>探<rt>さが</rt></ruby>して、ようやく<ruby>気に入<rt>きにい</rt></ruby>る<ruby>靴<rt>くつ</rt></ruby>が<ruby>見<rt>み</rt></ruby>つかりました。",
+    "ex_en": "After searching for a long time, I finally found shoes I liked."
+  },
+  {
+    "id": "n4_v_0056_4",
+    "num": 56,
+    "cat_id": 4,
+    "cat_name": "副詞・連語 [N4基本]",
+    "cat_short": "副詞・連語",
+    "cat_group": "初級語彙マスター",
+    "color": "purple",
+    "page": 2,
+    "word": "ほっと",
+    "reading": "ほっと",
+    "ruby": "ほっと",
+    "meaning": "with relief",
+    "ex_ja": "なくしたと<ruby>思<rt>おも</rt></ruby>っていた<ruby>財布<rt>さいふ</rt></ruby>が<ruby>見<rt>み</rt></ruby>つかって、ほっとしました。",
+    "ex_en": "I felt relieved when I found the wallet I thought I had lost."
+  },
+  {
+    "id": "n4_v_0057_4",
+    "num": 57,
+    "cat_id": 4,
+    "cat_name": "副詞・連語 [N4基本]",
+    "cat_short": "副詞・連語",
+    "cat_group": "初級語彙マスター",
+    "color": "purple",
+    "page": 2,
+    "word": "ぴったり",
+    "reading": "ぴったり",
+    "ruby": "ぴったり",
+    "meaning": "exactly; fitting perfectly",
+    "ex_ja": "このシャツはサイズも<ruby>色<rt>いろ</rt></ruby>も<ruby>私<rt>わたし</rt></ruby>にぴったりです。",
+    "ex_en": "Both the size and color of this shirt fit me perfectly."
+  },
+  {
+    "id": "n4_v_0058_4",
+    "num": 58,
+    "cat_id": 4,
+    "cat_name": "副詞・連語 [N4基本]",
+    "cat_short": "副詞・連語",
+    "cat_group": "初級語彙マスター",
+    "color": "purple",
+    "page": 2,
+    "word": "がっかり",
+    "reading": "がっかり",
+    "ruby": "がっかり",
+    "meaning": "disappointed; let down",
+    "ex_ja": "<ruby>楽<rt>たの</rt></ruby>しみにしていたお<ruby>店<rt>みせ</rt></ruby>が<ruby>休<rt>やす</rt></ruby>みだったので、<ruby>少<rt>すこ</rt></ruby>しがっかりしました。",
+    "ex_en": "The shop I was looking forward to visiting was closed, so I was a bit disappointed."
   },
   {
     "id": "n4_v_0001_5",
@@ -10212,48 +12644,16 @@ window.JLPT_N4_VOCAB_DATA = [
     "cat_group": "初級語彙マスター",
     "color": "rose",
     "page": 1,
-    "word": "コンピュータ",
-    "reading": "コンピュータ",
-    "ruby": "コンピュータ",
-    "meaning": "computer",
-    "ex_ja": "<ruby>図書館<rt>としょかん</rt></ruby>のコンピュータを<ruby>使<rt>つか</rt></ruby>って、<ruby>必要<rt>ひつよう</rt></ruby>な<ruby>本<rt>ほん</rt></ruby>を<ruby>探<rt>さが</rt></ruby>しました。",
-    "ex_en": "I used the library's computer to search for the books I needed."
-  },
-  {
-    "id": "n4_v_0018_5",
-    "num": 18,
-    "cat_id": 5,
-    "cat_name": "カタカナ語 [N4基本]",
-    "cat_short": "カタカナ",
-    "cat_group": "初級語彙マスター",
-    "color": "rose",
-    "page": 1,
     "word": "コンピューター",
     "reading": "コンピューター",
     "ruby": "コンピューター",
-    "meaning": "computer (personal computer)",
+    "meaning": "computer",
     "ex_ja": "<ruby>新<rt>あたら</rt></ruby>しいコンピューターで、<ruby>旅行<rt>りょこう</rt></ruby>の<ruby>写真<rt>しゃしん</rt></ruby>と<ruby>動画<rt>どうが</rt></ruby>を<ruby>整理<rt>せいり</rt></ruby>しました。",
     "ex_en": "I organized my travel photos and videos on my new computer."
   },
   {
-    "id": "n4_v_0019_5",
-    "num": 19,
-    "cat_id": 5,
-    "cat_name": "カタカナ語 [N4基本]",
-    "cat_short": "カタカナ",
-    "cat_group": "初級語彙マスター",
-    "color": "rose",
-    "page": 1,
-    "word": "コート",
-    "reading": "コート",
-    "ruby": "コート",
-    "meaning": "tennis court; sports court",
-    "ex_ja": "<ruby>日曜日<rt>にちようび</rt></ruby>は<ruby>公園<rt>こうえん</rt></ruby>のコートで、<ruby>友達<rt>ともだち</rt></ruby>とテニスをします。",
-    "ex_en": "On Sunday, I will play tennis with my friends on the park court."
-  },
-  {
-    "id": "n4_v_0020_5",
-    "num": 20,
+    "id": "n4_v_0018_5",
+    "num": 18,
     "cat_id": 5,
     "cat_name": "カタカナ語 [N4基本]",
     "cat_short": "カタカナ",
@@ -10268,8 +12668,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Every morning, I eat a salad of fresh tomatoes and lettuce."
   },
   {
-    "id": "n4_v_0021_5",
-    "num": 21,
+    "id": "n4_v_0019_5",
+    "num": 19,
     "cat_id": 5,
     "cat_name": "カタカナ語 [N4基本]",
     "cat_short": "カタカナ",
@@ -10284,8 +12684,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "When going to the beach on a hot day, I always wear light sandals."
   },
   {
-    "id": "n4_v_0022_5",
-    "num": 22,
+    "id": "n4_v_0020_5",
+    "num": 20,
     "cat_id": 5,
     "cat_name": "カタカナ語 [N4基本]",
     "cat_short": "カタカナ",
@@ -10300,8 +12700,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "For lunch, I made and ate an egg and ham sandwich."
   },
   {
-    "id": "n4_v_0023_5",
-    "num": 23,
+    "id": "n4_v_0021_5",
+    "num": 21,
     "cat_id": 5,
     "cat_name": "カタカナ語 [N4基本]",
     "cat_short": "カタカナ",
@@ -10316,8 +12716,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I spread apple jam on warm toast and eat it."
   },
   {
-    "id": "n4_v_0024_5",
-    "num": 24,
+    "id": "n4_v_0022_5",
+    "num": 22,
     "cat_id": 5,
     "cat_name": "カタカナ語 [N4基本]",
     "cat_short": "カタカナ",
@@ -10332,24 +12732,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Watching it on a big screen at a movie theater is very impressive."
   },
   {
-    "id": "n4_v_0025_5",
-    "num": 25,
-    "cat_id": 5,
-    "cat_name": "カタカナ語 [N4基本]",
-    "cat_short": "カタカナ",
-    "cat_group": "初級語彙マスター",
-    "color": "rose",
-    "page": 1,
-    "word": "ステレオ",
-    "reading": "ステレオ",
-    "ruby": "ステレオ",
-    "meaning": "stereo",
-    "ex_ja": "<ruby>父<rt>ちち</rt></ruby>は<ruby>居間<rt>いま</rt></ruby>のステレオで、クラシック<ruby>音楽<rt>おんがく</rt></ruby>を<ruby>聴<rt>き</rt></ruby>いています。",
-    "ex_en": "My father is listening to classical music on the stereo in the living room."
-  },
-  {
-    "id": "n4_v_0026_5",
-    "num": 26,
+    "id": "n4_v_0023_5",
+    "num": 23,
     "cat_id": 5,
     "cat_name": "カタカナ語 [N4基本]",
     "cat_short": "カタカナ",
@@ -10364,8 +12748,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "On a celebratory day, we ate delicious steak at a restaurant."
   },
   {
-    "id": "n4_v_0027_5",
-    "num": 27,
+    "id": "n4_v_0024_5",
+    "num": 24,
     "cat_id": 5,
     "cat_name": "カタカナ語 [N4基本]",
     "cat_short": "カタカナ",
@@ -10380,8 +12764,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "My older brother put on a new black suit and went to the company."
   },
   {
-    "id": "n4_v_0028_5",
-    "num": 28,
+    "id": "n4_v_0025_5",
+    "num": 25,
     "cat_id": 5,
     "cat_name": "カタカナ語 [N4基本]",
     "cat_short": "カタカナ",
@@ -10396,8 +12780,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Since it is a three-day trip, I packed my luggage into a small suitcase."
   },
   {
-    "id": "n4_v_0029_5",
-    "num": 29,
+    "id": "n4_v_0026_5",
+    "num": 26,
     "cat_id": 5,
     "cat_name": "カタカナ語 [N4基本]",
     "cat_short": "カタカナ",
@@ -10412,8 +12796,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "In the evening, I bought fish and vegetables for dinner at the supermarket in front of the station."
   },
   {
-    "id": "n4_v_0030_5",
-    "num": 30,
+    "id": "n4_v_0027_5",
+    "num": 27,
     "cat_id": 5,
     "cat_name": "カタカナ語 [N4基本]",
     "cat_short": "カタカナ",
@@ -10428,14 +12812,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I installed new software on my computer and made New Year's cards."
   },
   {
-    "id": "n4_v_0031_5",
-    "num": 31,
+    "id": "n4_v_0028_5",
+    "num": 28,
     "cat_id": 5,
     "cat_name": "カタカナ語 [N4基本]",
     "cat_short": "カタカナ",
     "cat_group": "初級語彙マスター",
     "color": "rose",
-    "page": 2,
+    "page": 1,
     "word": "タイプ",
     "reading": "タイプ",
     "ruby": "タイプ",
@@ -10444,14 +12828,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I am the type of person who wakes up early in the morning to study."
   },
   {
-    "id": "n4_v_0032_5",
-    "num": 32,
+    "id": "n4_v_0029_5",
+    "num": 29,
     "cat_id": 5,
     "cat_name": "カタカナ語 [N4基本]",
     "cat_short": "カタカナ",
     "cat_group": "初級語彙マスター",
     "color": "rose",
-    "page": 2,
+    "page": 1,
     "word": "チェック",
     "reading": "チェック",
     "ruby": "チェック",
@@ -10460,30 +12844,14 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Hotel check-in is available starting at three o'clock in the afternoon."
   },
   {
-    "id": "n4_v_0033_5",
-    "num": 33,
+    "id": "n4_v_0030_5",
+    "num": 30,
     "cat_id": 5,
     "cat_name": "カタカナ語 [N4基本]",
     "cat_short": "カタカナ",
     "cat_group": "初級語彙マスター",
     "color": "rose",
-    "page": 2,
-    "word": "チェックする",
-    "reading": "チェックする",
-    "ruby": "チェックする",
-    "meaning": "to check",
-    "ex_ja": "<ruby>作文<rt>さくぶん</rt></ruby>を<ruby>先生<rt>せんせい</rt></ruby>に<ruby>出<rt>だ</rt></ruby>す<ruby>前<rt>まえ</rt></ruby>に、<ruby>漢字<rt>かんじ</rt></ruby>の<ruby>間違<rt>まちが</rt></ruby>いをチェックしました。",
-    "ex_en": "Before handing in my essay to the teacher, I checked for kanji mistakes."
-  },
-  {
-    "id": "n4_v_0034_5",
-    "num": 34,
-    "cat_id": 5,
-    "cat_name": "カタカナ語 [N4基本]",
-    "cat_short": "カタカナ",
-    "cat_group": "初級語彙マスター",
-    "color": "rose",
-    "page": 2,
+    "page": 1,
     "word": "テキスト",
     "reading": "テキスト",
     "ruby": "テキスト",
@@ -10492,8 +12860,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "In Japanese class, we always use this blue textbook."
   },
   {
-    "id": "n4_v_0035_5",
-    "num": 35,
+    "id": "n4_v_0031_5",
+    "num": 31,
     "cat_id": 5,
     "cat_name": "カタカナ語 [N4基本]",
     "cat_short": "カタカナ",
@@ -10508,8 +12876,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "On weekends with nice weather, I play tennis with my friends and work up a sweat."
   },
   {
-    "id": "n4_v_0036_5",
-    "num": 36,
+    "id": "n4_v_0032_5",
+    "num": 32,
     "cat_id": 5,
     "cat_name": "カタカナ語 [N4基本]",
     "cat_short": "カタカナ",
@@ -10524,8 +12892,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "My mother bought a brown leather handbag at the department store."
   },
   {
-    "id": "n4_v_0037_5",
-    "num": 37,
+    "id": "n4_v_0033_5",
+    "num": 33,
     "cat_id": 5,
     "cat_name": "カタカナ語 [N4基本]",
     "cat_short": "カタカナ",
@@ -10540,8 +12908,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Tonight's dinner is cheese hamburger steak, which my younger sister loves."
   },
   {
-    "id": "n4_v_0038_5",
-    "num": 38,
+    "id": "n4_v_0034_5",
+    "num": 34,
     "cat_id": 5,
     "cat_name": "カタカナ語 [N4基本]",
     "cat_short": "カタカナ",
@@ -10556,8 +12924,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Every day I use a personal computer to do work for the company."
   },
   {
-    "id": "n4_v_0039_5",
-    "num": 39,
+    "id": "n4_v_0035_5",
+    "num": 35,
     "cat_id": 5,
     "cat_name": "カタカナ語 [N4基本]",
     "cat_short": "カタカナ",
@@ -10572,8 +12940,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "A little girl is walking in the park holding hands with her dad."
   },
   {
-    "id": "n4_v_0040_5",
-    "num": 40,
+    "id": "n4_v_0036_5",
+    "num": 36,
     "cat_id": 5,
     "cat_name": "カタカナ語 [N4基本]",
     "cat_short": "カタカナ",
@@ -10588,8 +12956,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "My mother works part-time at a nearby bakery only in the morning."
   },
   {
-    "id": "n4_v_0041_5",
-    "num": 41,
+    "id": "n4_v_0037_5",
+    "num": 37,
     "cat_id": 5,
     "cat_name": "カタカナ語 [N4基本]",
     "cat_short": "カタカナ",
@@ -10604,8 +12972,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "A new ten-story building was built in front of the station."
   },
   {
-    "id": "n4_v_0042_5",
-    "num": 42,
+    "id": "n4_v_0038_5",
+    "num": 38,
     "cat_id": 5,
     "cat_name": "カタカナ語 [N4基本]",
     "cat_short": "カタカナ",
@@ -10620,8 +12988,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "My younger sister has been taking piano lessons every week since she was six years old."
   },
   {
-    "id": "n4_v_0043_5",
-    "num": 43,
+    "id": "n4_v_0039_5",
+    "num": 39,
     "cat_id": 5,
     "cat_name": "カタカナ語 [N4基本]",
     "cat_short": "カタカナ",
@@ -10636,8 +13004,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I sent the order form by fax from the office."
   },
   {
-    "id": "n4_v_0044_5",
-    "num": 44,
+    "id": "n4_v_0040_5",
+    "num": 40,
     "cat_id": 5,
     "cat_name": "カタカナ語 [N4基本]",
     "cat_short": "カタカナ",
@@ -10652,8 +13020,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "I am wondering what kind of present to give for my friend's birthday."
   },
   {
-    "id": "n4_v_0045_5",
-    "num": 45,
+    "id": "n4_v_0041_5",
+    "num": 41,
     "cat_id": 5,
     "cat_name": "カタカナ語 [N4基本]",
     "cat_short": "カタカナ",
@@ -10668,8 +13036,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "The bell signaling the end of class rang out in the classroom."
   },
   {
-    "id": "n4_v_0046_5",
-    "num": 46,
+    "id": "n4_v_0042_5",
+    "num": 42,
     "cat_id": 5,
     "cat_name": "カタカナ語 [N4基本]",
     "cat_short": "カタカナ",
@@ -10684,8 +13052,8 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "Holding my shopping basket, I lined up at the least crowded register."
   },
   {
-    "id": "n4_v_0047_5",
-    "num": 47,
+    "id": "n4_v_0043_5",
+    "num": 43,
     "cat_id": 5,
     "cat_name": "カタカナ語 [N4基本]",
     "cat_short": "カタカナ",
@@ -10700,6 +13068,70 @@ window.JLPT_N4_VOCAB_DATA = [
     "ex_en": "On the weekend, I read books at the library and wrote a history report."
   },
   {
+    "id": "n4_v_0044_5",
+    "num": 44,
+    "cat_id": 5,
+    "cat_name": "カタカナ語 [N4基本]",
+    "cat_short": "カタカナ",
+    "cat_group": "初級語彙マスター",
+    "color": "rose",
+    "page": 2,
+    "word": "オンライン",
+    "reading": "オンライン",
+    "ruby": "オンライン",
+    "meaning": "online",
+    "ex_ja": "<ruby>毎週<rt>まいしゅう</rt></ruby><ruby>火曜日<rt>かようび</rt></ruby>に、<ruby>家<rt>いえ</rt></ruby>でオンラインの<ruby>日本語<rt>にほんご</rt></ruby><ruby>授業<rt>じゅぎょう</rt></ruby>を<ruby>受<rt>う</rt></ruby>けています。",
+    "ex_en": "Every Tuesday, I take an online Japanese lesson at home."
+  },
+  {
+    "id": "n4_v_0045_5",
+    "num": 45,
+    "cat_id": 5,
+    "cat_name": "カタカナ語 [N4基本]",
+    "cat_short": "カタカナ",
+    "cat_group": "初級語彙マスター",
+    "color": "rose",
+    "page": 2,
+    "word": "リモート",
+    "reading": "リモート",
+    "ruby": "リモート",
+    "meaning": "remote (work or study)",
+    "ex_ja": "<ruby>中村<rt>なかむら</rt></ruby>さんの<ruby>会社<rt>かいしゃ</rt></ruby>では、<ruby>週<rt>しゅう</rt></ruby>に<ruby>二<rt>に</rt></ruby><ruby>回<rt>かい</rt></ruby>リモートで<ruby>働<rt>はたら</rt></ruby>くことができます。",
+    "ex_en": "At Nakamura's company, you can work remotely twice a week."
+  },
+  {
+    "id": "n4_v_0046_5",
+    "num": 46,
+    "cat_id": 5,
+    "cat_name": "カタカナ語 [N4基本]",
+    "cat_short": "カタカナ",
+    "cat_group": "初級語彙マスター",
+    "color": "rose",
+    "page": 2,
+    "word": "ダウンロード",
+    "reading": "ダウンロード",
+    "ruby": "ダウンロード",
+    "meaning": "download",
+    "ex_ja": "<ruby>授業<rt>じゅぎょう</rt></ruby>で<ruby>使<rt>つか</rt></ruby>う<ruby>新<rt>あたら</rt></ruby>しい<ruby>教材<rt>きょうざい</rt></ruby>をパソコンにダウンロードしました。",
+    "ex_en": "I downloaded the new teaching materials for class onto my computer."
+  },
+  {
+    "id": "n4_v_0047_5",
+    "num": 47,
+    "cat_id": 5,
+    "cat_name": "カタカナ語 [N4基本]",
+    "cat_short": "カタカナ",
+    "cat_group": "初級語彙マスター",
+    "color": "rose",
+    "page": 2,
+    "word": "アップロード",
+    "reading": "アップロード",
+    "ruby": "アップロード",
+    "meaning": "upload",
+    "ex_ja": "<ruby>書<rt>か</rt></ruby>き<ruby>終<rt>お</rt></ruby>わった<ruby>宿題<rt>しゅくだい</rt></ruby>の<ruby>写真<rt>しゃしん</rt></ruby>を、<ruby>学校<rt>がっこう</rt></ruby>のページにアップロードしました。",
+    "ex_en": "I uploaded a photo of my finished homework to the school page."
+  },
+  {
     "id": "n4_v_0048_5",
     "num": 48,
     "cat_id": 5,
@@ -10708,12 +13140,12 @@ window.JLPT_N4_VOCAB_DATA = [
     "cat_group": "初級語彙マスター",
     "color": "rose",
     "page": 2,
-    "word": "リポート",
-    "reading": "リポート",
-    "ruby": "リポート",
-    "meaning": "report (news report / paper)",
-    "ex_ja": "テレビのニュースで、アナウンサーが<ruby>祭<rt>まつ</rt></ruby>りの<ruby>様子<rt>ようす</rt></ruby>をリポートしていました。",
-    "ex_en": "On the TV news, an announcer was reporting on the festival."
+    "word": "パスワード",
+    "reading": "パスワード",
+    "ruby": "パスワード",
+    "meaning": "password",
+    "ex_ja": "<ruby>安全<rt>あんぜん</rt></ruby>のために、パスワードは<ruby>他<rt>ほか</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>に<ruby>教<rt>おし</rt></ruby>えてはいけません。",
+    "ex_en": "For safety, you must not tell your password to other people."
   },
   {
     "id": "n4_v_0049_5",
@@ -10724,12 +13156,395 @@ window.JLPT_N4_VOCAB_DATA = [
     "cat_group": "初級語彙マスター",
     "color": "rose",
     "page": 2,
-    "word": "ワープロ",
-    "reading": "ワープロ",
-    "ruby": "ワープロ",
-    "meaning": "word processor",
-    "ex_ja": "<ruby>父<rt>ちち</rt></ruby>の<ruby>書斎<rt>しょさい</rt></ruby>には、<ruby>昔<rt>むかし</rt></ruby><ruby>使<rt>つか</rt></ruby>っていた<ruby>古<rt>ふる</rt></ruby>いワープロが<ruby>置<rt>お</rt></ruby>いてあります。",
-    "ex_en": "In my father's study, there is an old word processor he used to use."
+    "word": "アカウント",
+    "reading": "アカウント",
+    "ruby": "アカウント",
+    "meaning": "account (user account)",
+    "ex_ja": "<ruby>学習<rt>がくしゅう</rt></ruby>サイトを<ruby>使<rt>つか</rt></ruby>うために、まず<ruby>自分<rt>じぶん</rt></ruby>のアカウントを<ruby>作<rt>つく</rt></ruby>りました。",
+    "ex_en": "To use the study website, I first created my own account."
+  },
+  {
+    "id": "n4_v_0050_5",
+    "num": 50,
+    "cat_id": 5,
+    "cat_name": "カタカナ語 [N4基本]",
+    "cat_short": "カタカナ",
+    "cat_group": "初級語彙マスター",
+    "color": "rose",
+    "page": 2,
+    "word": "ログイン",
+    "reading": "ログイン",
+    "ruby": "ログイン",
+    "meaning": "login; sign in",
+    "ex_ja": "<ruby>名前<rt>なまえ</rt></ruby>とパスワードを<ruby>入<rt>い</rt></ruby>れて、<ruby>会員<rt>かいいん</rt></ruby>ページにログインしました。",
+    "ex_en": "I entered my name and password to log in to the member page."
+  },
+  {
+    "id": "n4_v_0051_5",
+    "num": 51,
+    "cat_id": 5,
+    "cat_name": "カタカナ語 [N4基本]",
+    "cat_short": "カタカナ",
+    "cat_group": "初級語彙マスター",
+    "color": "rose",
+    "page": 2,
+    "word": "タブレット",
+    "reading": "タブレット",
+    "ruby": "タブレット",
+    "meaning": "tablet (computer)",
+    "ex_ja": "<ruby>軽<rt>かる</rt></ruby>くて<ruby>持<rt>も</rt></ruby>ちやすいので、<ruby>電車<rt>でんしゃ</rt></ruby>ではタブレットで<ruby>本<rt>ほん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>みます。",
+    "ex_en": "Since it is light and easy to hold, I read books on a tablet on the train."
+  },
+  {
+    "id": "n4_v_0052_5",
+    "num": 52,
+    "cat_id": 5,
+    "cat_name": "カタカナ語 [N4基本]",
+    "cat_short": "カタカナ",
+    "cat_group": "初級語彙マスター",
+    "color": "rose",
+    "page": 2,
+    "word": "キーボード",
+    "reading": "キーボード",
+    "ruby": "キーボード",
+    "meaning": "keyboard",
+    "ex_ja": "<ruby>日本語<rt>にほんご</rt></ruby>のレポートを<ruby>書<rt>か</rt></ruby>くために、キーボードの<ruby>練習<rt>れんしゅう</rt></ruby>をしています。",
+    "ex_en": "I am practicing on the keyboard in order to write Japanese reports."
+  },
+  {
+    "id": "n4_v_0053_5",
+    "num": 53,
+    "cat_id": 5,
+    "cat_name": "カタカナ語 [N4基本]",
+    "cat_short": "カタカナ",
+    "cat_group": "初級語彙マスター",
+    "color": "rose",
+    "page": 2,
+    "word": "データ",
+    "reading": "データ",
+    "ruby": "データ",
+    "meaning": "data",
+    "ex_ja": "<ruby>大切<rt>たいせつ</rt></ruby>なデータは、パソコンとは<ruby>別<rt>べつ</rt></ruby>の<ruby>場所<rt>ばしょ</rt></ruby>にもコピーしています。",
+    "ex_en": "I also copy important data to a separate place outside my computer."
+  },
+  {
+    "id": "n4_v_0054_5",
+    "num": 54,
+    "cat_id": 5,
+    "cat_name": "カタカナ語 [N4基本]",
+    "cat_short": "カタカナ",
+    "cat_group": "初級語彙マスター",
+    "color": "rose",
+    "page": 2,
+    "word": "ファイル",
+    "reading": "ファイル",
+    "ruby": "ファイル",
+    "meaning": "file (digital or paper)",
+    "ex_ja": "<ruby>授業<rt>じゅぎょう</rt></ruby>のプリントがバラバラにならないように、ファイルに<ruby>入<rt>い</rt></ruby>れます。",
+    "ex_en": "I put my class handouts in a file so they do not get scattered."
+  },
+  {
+    "id": "n4_v_0055_5",
+    "num": 55,
+    "cat_id": 5,
+    "cat_name": "カタカナ語 [N4基本]",
+    "cat_short": "カタカナ",
+    "cat_group": "初級語彙マスター",
+    "color": "rose",
+    "page": 2,
+    "word": "バッテリー",
+    "reading": "バッテリー",
+    "ruby": "バッテリー",
+    "meaning": "battery",
+    "ex_ja": "<ruby>地図<rt>ちず</rt></ruby>をずっと<ruby>見<rt>み</rt></ruby>ていたら、バッテリーが<ruby>少<rt>すく</rt></ruby>なくなってきました。",
+    "ex_en": "Because I kept looking at the map, the battery is getting low."
+  },
+  {
+    "id": "n4_v_0056_5",
+    "num": 56,
+    "cat_id": 5,
+    "cat_name": "カタカナ語 [N4基本]",
+    "cat_short": "カタカナ",
+    "cat_group": "初級語彙マスター",
+    "color": "rose",
+    "page": 2,
+    "word": "ケーブル",
+    "reading": "ケーブル",
+    "ruby": "ケーブル",
+    "meaning": "cable; cord",
+    "ex_ja": "パソコンと<ruby>画面<rt>がめん</rt></ruby>をケーブルでつないで、みんなで<ruby>資料<rt>しりょう</rt></ruby>を<ruby>見<rt>み</rt></ruby>ました。",
+    "ex_en": "We connected the computer and monitor with a cable and viewed the materials together."
+  },
+  {
+    "id": "n4_v_0057_5",
+    "num": 57,
+    "cat_id": 5,
+    "cat_name": "カタカナ語 [N4基本]",
+    "cat_short": "カタカナ",
+    "cat_group": "初級語彙マスター",
+    "color": "rose",
+    "page": 2,
+    "word": "キャンセル",
+    "reading": "キャンセル",
+    "ruby": "キャンセル",
+    "meaning": "cancellation",
+    "ex_ja": "<ruby>急<rt>きゅう</rt></ruby>な<ruby>用事<rt>ようじ</rt></ruby>ができたので、ホテルの<ruby>予約<rt>よやく</rt></ruby>をキャンセルしました。",
+    "ex_en": "An urgent errand came up, so I canceled my hotel reservation."
+  },
+  {
+    "id": "n4_v_0058_5",
+    "num": 58,
+    "cat_id": 5,
+    "cat_name": "カタカナ語 [N4基本]",
+    "cat_short": "カタカナ",
+    "cat_group": "初級語彙マスター",
+    "color": "rose",
+    "page": 2,
+    "word": "チェックイン",
+    "reading": "チェックイン",
+    "ruby": "チェックイン",
+    "meaning": "check-in (hotel or airport)",
+    "ex_ja": "このホテルは<ruby>午後<rt>ごご</rt></ruby>の<ruby>三時<rt>さんじ</rt></ruby>からチェックインができます。",
+    "ex_en": "You can check in at this hotel starting from 3 p.m."
+  },
+  {
+    "id": "n4_v_0059_5",
+    "num": 59,
+    "cat_id": 5,
+    "cat_name": "カタカナ語 [N4基本]",
+    "cat_short": "カタカナ",
+    "cat_group": "初級語彙マスター",
+    "color": "rose",
+    "page": 2,
+    "word": "テイクアウト",
+    "reading": "テイクアウト",
+    "ruby": "テイクアウト",
+    "meaning": "takeout; takeaway",
+    "ex_ja": "<ruby>今日<rt>きょう</rt></ruby>は<ruby>家<rt>いえ</rt></ruby>でゆっくり<ruby>食<rt>た</rt></ruby>べたいので、お<ruby>弁当<rt>べんとう</rt></ruby>をテイクアウトします。",
+    "ex_en": "I want to eat comfortably at home today, so I will get a bento for takeout."
+  },
+  {
+    "id": "n4_v_0060_5",
+    "num": 60,
+    "cat_id": 5,
+    "cat_name": "カタカナ語 [N4基本]",
+    "cat_short": "カタカナ",
+    "cat_group": "初級語彙マスター",
+    "color": "rose",
+    "page": 2,
+    "word": "デリバリー",
+    "reading": "デリバリー",
+    "ruby": "デリバリー",
+    "meaning": "delivery (food or goods)",
+    "ex_ja": "<ruby>外<rt>そと</rt></ruby>は<ruby>強<rt>つよ</rt></ruby>い<ruby>雨<rt>あめ</rt></ruby>なので、<ruby>今晩<rt>こんばん</rt></ruby>の<ruby>食事<rt>しょくじ</rt></ruby>はデリバリーで<ruby>頼<rt>たの</rt></ruby>みましょう。",
+    "ex_en": "It is raining hard outside, so let's order dinner by delivery tonight."
+  },
+  {
+    "id": "n4_v_0061_5",
+    "num": 61,
+    "cat_id": 5,
+    "cat_name": "カタカナ語 [N4基本]",
+    "cat_short": "カタカナ",
+    "cat_group": "初級語彙マスター",
+    "color": "rose",
+    "page": 3,
+    "word": "キャッシュレス",
+    "reading": "キャッシュレス",
+    "ruby": "キャッシュレス",
+    "meaning": "cashless (payment)",
+    "ex_ja": "<ruby>最近<rt>さいきん</rt></ruby>はキャッシュレスで<ruby>支払<rt>しはら</rt></ruby>えるお<ruby>店<rt>みせ</rt></ruby>がとても<ruby>増<rt>ふ</rt></ruby>えました。",
+    "ex_en": "Recently, the number of shops where you can pay cashlessly has increased a lot."
+  },
+  {
+    "id": "n4_v_0062_5",
+    "num": 62,
+    "cat_id": 5,
+    "cat_name": "カタカナ語 [N4基本]",
+    "cat_short": "カタカナ",
+    "cat_group": "初級語彙マスター",
+    "color": "rose",
+    "page": 3,
+    "word": "クーポン",
+    "reading": "クーポン",
+    "ruby": "クーポン",
+    "meaning": "coupon",
+    "ex_ja": "お<ruby>得<rt>とく</rt></ruby>なクーポンを<ruby>使<rt>つか</rt></ruby>って、コーヒーを<ruby>百<rt>ひゃく</rt></ruby><ruby>円安<rt>えんやす</rt></ruby>く<ruby>買<rt>か</rt></ruby>いました。",
+    "ex_en": "I used a discount coupon and bought coffee for 100 yen less."
+  },
+  {
+    "id": "n4_v_0063_5",
+    "num": 63,
+    "cat_id": 5,
+    "cat_name": "カタカナ語 [N4基本]",
+    "cat_short": "カタカナ",
+    "cat_group": "初級語彙マスター",
+    "color": "rose",
+    "page": 3,
+    "word": "エコバッグ",
+    "reading": "エコバッグ",
+    "ruby": "エコバッグ",
+    "meaning": "reusable shopping bag; eco-bag",
+    "ex_ja": "スーパーへ<ruby>買い物<rt>かいもの</rt></ruby>に<ruby>行<rt>い</rt></ruby>くときは、いつもエコバッグを<ruby>持<rt>も</rt></ruby>っていきます。",
+    "ex_en": "When I go shopping at the supermarket, I always bring a reusable eco-bag."
+  },
+  {
+    "id": "n4_v_0064_5",
+    "num": 64,
+    "cat_id": 5,
+    "cat_name": "カタカナ語 [N4基本]",
+    "cat_short": "カタカナ",
+    "cat_group": "初級語彙マスター",
+    "color": "rose",
+    "page": 3,
+    "word": "リサイクル",
+    "reading": "リサイクル",
+    "ruby": "リサイクル",
+    "meaning": "recycling",
+    "ex_ja": "<ruby>飲<rt>の</rt></ruby>み<ruby>終<rt>お</rt></ruby>わったペットボトルは、<ruby>洗<rt>あら</rt></ruby>ってからリサイクルに<ruby>出<rt>だ</rt></ruby>します。",
+    "ex_en": "After finishing a plastic bottle, I wash it and put it out for recycling."
+  },
+  {
+    "id": "n4_v_0065_5",
+    "num": 65,
+    "cat_id": 5,
+    "cat_name": "カタカナ語 [N4基本]",
+    "cat_short": "カタカナ",
+    "cat_group": "初級語彙マスター",
+    "color": "rose",
+    "page": 3,
+    "word": "アレルギー",
+    "reading": "アレルギー",
+    "ruby": "アレルギー",
+    "meaning": "allergy",
+    "ex_ja": "<ruby>食べ物<rt>たべもの</rt></ruby>のアレルギーがある<ruby>場合<rt>ばあい</rt></ruby>は、<ruby>注文<rt>ちゅうもん</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>に<ruby>店員<rt>てんいん</rt></ruby>に<ruby>伝<rt>つた</rt></ruby>えます。",
+    "ex_en": "If you have a food allergy, let the staff know before ordering."
+  },
+  {
+    "id": "n4_v_0066_5",
+    "num": 66,
+    "cat_id": 5,
+    "cat_name": "カタカナ語 [N4基本]",
+    "cat_short": "カタカナ",
+    "cat_group": "初級語彙マスター",
+    "color": "rose",
+    "page": 3,
+    "word": "ストレス",
+    "reading": "ストレス",
+    "ruby": "ストレス",
+    "meaning": "stress",
+    "ex_ja": "<ruby>好<rt>す</rt></ruby>きな<ruby>音楽<rt>おんがく</rt></ruby>を<ruby>聞<rt>き</rt></ruby>いたり<ruby>散歩<rt>さんぽ</rt></ruby>をしたりして、ストレスを<ruby>減<rt>へ</rt></ruby>らします。",
+    "ex_en": "I reduce stress by listening to my favorite music and taking walks."
+  },
+  {
+    "id": "n4_v_0067_5",
+    "num": 67,
+    "cat_id": 5,
+    "cat_name": "カタカナ語 [N4基本]",
+    "cat_short": "カタカナ",
+    "cat_group": "初級語彙マスター",
+    "color": "rose",
+    "page": 3,
+    "word": "カロリー",
+    "reading": "カロリー",
+    "ruby": "カロリー",
+    "meaning": "calorie",
+    "ex_ja": "お<ruby>菓子<rt>かし</rt></ruby>の<ruby>袋<rt>ふくろ</rt></ruby>の<ruby>裏<rt>うら</rt></ruby>を<ruby>見<rt>み</rt></ruby>て、カロリーを<ruby>確<rt>たし</rt></ruby>かめてから<ruby>買<rt>か</rt></ruby>います。",
+    "ex_en": "I look at the back of the snack bag to check the calories before buying."
+  },
+  {
+    "id": "n4_v_0068_5",
+    "num": 68,
+    "cat_id": 5,
+    "cat_name": "カタカナ語 [N4基本]",
+    "cat_short": "カタカナ",
+    "cat_group": "初級語彙マスター",
+    "color": "rose",
+    "page": 3,
+    "word": "ストレッチ",
+    "reading": "ストレッチ",
+    "ruby": "ストレッチ",
+    "meaning": "stretching (exercise)",
+    "ex_ja": "<ruby>毎晩<rt>まいばん</rt></ruby>お<ruby>風呂<rt>ふろ</rt></ruby>のあとに<ruby>十五分<rt>じゅうごふん</rt></ruby>だけストレッチをしてから<ruby>寝<rt>ね</rt></ruby>ます。",
+    "ex_en": "Every night after my bath, I do stretching for fifteen minutes before going to sleep."
+  },
+  {
+    "id": "n4_v_0069_5",
+    "num": 69,
+    "cat_id": 5,
+    "cat_name": "カタカナ語 [N4基本]",
+    "cat_short": "カタカナ",
+    "cat_group": "初級語彙マスター",
+    "color": "rose",
+    "page": 3,
+    "word": "マナー",
+    "reading": "マナー",
+    "ruby": "マナー",
+    "meaning": "manners; etiquette",
+    "ex_ja": "<ruby>電車<rt>でんしゃ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で<ruby>電話<rt>でんわ</rt></ruby>をしないのが、<ruby>日本<rt>にほん</rt></ruby>の<ruby>大切<rt>たいせつ</rt></ruby>なマナーです。",
+    "ex_en": "Not talking on the phone inside the train is an important matter of etiquette in Japan."
+  },
+  {
+    "id": "n4_v_0070_5",
+    "num": 70,
+    "cat_id": 5,
+    "cat_name": "カタカナ語 [N4基本]",
+    "cat_short": "カタカナ",
+    "cat_group": "初級語彙マスター",
+    "color": "rose",
+    "page": 3,
+    "word": "アンケート",
+    "reading": "アンケート",
+    "ruby": "アンケート",
+    "meaning": "questionnaire; survey",
+    "ex_ja": "コンサートのあとに、<ruby>感想<rt>かんそう</rt></ruby>を<ruby>書<rt>か</rt></ruby>くアンケートに<ruby>答<rt>こた</rt></ruby>えました。",
+    "ex_en": "After the concert, I answered a survey to share my impressions."
+  },
+  {
+    "id": "n4_v_0071_5",
+    "num": 71,
+    "cat_id": 5,
+    "cat_name": "カタカナ語 [N4基本]",
+    "cat_short": "カタカナ",
+    "cat_group": "初級語彙マスター",
+    "color": "rose",
+    "page": 3,
+    "word": "シフト",
+    "reading": "シフト",
+    "ruby": "シフト",
+    "meaning": "work shift",
+    "ex_ja": "<ruby>来月<rt>らいげつ</rt></ruby>のアルバイトのシフトを<ruby>店長<rt>てんちょう</rt></ruby>に<ruby>提出<rt>ていしゅつ</rt></ruby>しました。",
+    "ex_en": "I submitted my part-time job shift schedule for next month to the manager."
+  },
+  {
+    "id": "n4_v_0072_5",
+    "num": 72,
+    "cat_id": 5,
+    "cat_name": "カタカナ語 [N4基本]",
+    "cat_short": "カタカナ",
+    "cat_group": "初級語彙マスター",
+    "color": "rose",
+    "page": 3,
+    "word": "スケジュール",
+    "reading": "スケジュール",
+    "ruby": "スケジュール",
+    "meaning": "schedule",
+    "ex_ja": "<ruby>来週<rt>らいしゅう</rt></ruby>のスケジュールを<ruby>確認<rt>かくにん</rt></ruby>してから、<ruby>会<rt>あ</rt></ruby>う<ruby>日<rt>ひ</rt></ruby>を<ruby>決<rt>き</rt></ruby>めましょう。",
+    "ex_en": "Let's check next week's schedule and then decide which day to meet."
+  },
+  {
+    "id": "n4_v_0073_5",
+    "num": 73,
+    "cat_id": 5,
+    "cat_name": "カタカナ語 [N4基本]",
+    "cat_short": "カタカナ",
+    "cat_group": "初級語彙マスター",
+    "color": "rose",
+    "page": 3,
+    "word": "アドバイス",
+    "reading": "アドバイス",
+    "ruby": "アドバイス",
+    "meaning": "advice",
+    "ex_ja": "<ruby>先輩<rt>せんぱい</rt></ruby>から<ruby>分<rt>わ</rt></ruby>かりやすいアドバイスをもらって、とても<ruby>助<rt>たす</rt></ruby>かりました。",
+    "ex_en": "I got easy-to-understand advice from my senior, and it was very helpful."
   }
 ];
-

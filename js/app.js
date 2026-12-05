@@ -6462,7 +6462,7 @@
   // --- Data Loading & Persistence ---
   function initData() {
     // Master data version check to ensure newly added cards & furigana updates are immediately visible
-    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261206_0232';
+    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261206_0302';
     const savedVersion = localStorage.getItem('haku_vocab_version');
 
     // 🛡️ Active Auto-Heal: Purge/clean any cards in localStorage where meaning was polluted with "vs" distinction
@@ -16700,11 +16700,11 @@
   }
 
   const JLPT_LEVEL_INFO = {
-    N5: { title: 'JLPT N5 — 初級 (Beginner)', sub: '基本の日常生活単語。日本語学習のスタートライン。', cls: 'banner-n5', count: '1,937', fcUrl: 'jlpt_n5_vocab_cards.html', fcCount: '全702語' },
-    N4: { title: 'JLPT N4 — 初中級 (Elementary)', sub: '身近な日常会話・よく使われる表現。', cls: 'banner-n4', count: '1,497', fcUrl: 'jlpt_n4_vocab_cards.html', fcCount: '全668語' },
-    N3: { title: 'JLPT N3 — 中級 (Intermediate)', sub: '日常の幅広い場面で使われる重要単語。', cls: 'banner-n3', count: '1,841', fcUrl: 'jlpt_n3_vocab_cards.html', fcCount: '全1,841語' },
-    N2: { title: 'JLPT N2 — 上級 (Upper Intermediate)', sub: '新聞・ビジネス・幅広いトピックの語彙。', cls: 'banner-n2', count: '1,949', fcUrl: 'jlpt_n2_vocab_cards.html', fcCount: '全3,412語' },
-    N1: { title: 'JLPT N1 — 最上級 (Advanced)', sub: '論理的・専門的で高度な表現を含む総合語彙。', cls: 'banner-n1', count: '3,747', fcUrl: 'jlpt_n1_vocab_cards.html', fcCount: '全3,747語' },
+    N5: { title: 'JLPT N5 — 初級 (Beginner)', sub: '基本の日常生活単語。日本語学習のスタートライン。', cls: 'banner-n5', count: '863', fcUrl: 'jlpt_n5_vocab_cards.html', fcCount: '全863語' },
+    N4: { title: 'JLPT N4 — 初中級 (Elementary)', sub: '身近な日常会話・よく使われる表現。', cls: 'banner-n4', count: '844', fcUrl: 'jlpt_n4_vocab_cards.html', fcCount: '全844語' },
+    N3: { title: 'JLPT N3 — 中級 (Intermediate)', sub: '日常の幅広い場面で使われる重要単語。', cls: 'banner-n3', count: '1,923', fcUrl: 'jlpt_n3_vocab_cards.html', fcCount: '全1,923語' },
+    N2: { title: 'JLPT N2 — 上級 (Upper Intermediate)', sub: '新聞・ビジネス・幅広いトピックの語彙。', cls: 'banner-n2', count: '3,521', fcUrl: 'jlpt_n2_vocab_cards.html', fcCount: '全3,521語' },
+    N1: { title: 'JLPT N1 — 最上級 (Advanced)', sub: '論理的・専門的で高度な表現を含む総合語彙。', cls: 'banner-n1', count: '3,676', fcUrl: 'jlpt_n1_vocab_cards.html', fcCount: '全3,676語' },
   };
 
   const JLPT_PAGE_SIZE = 60;

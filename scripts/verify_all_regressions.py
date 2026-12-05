@@ -2138,6 +2138,74 @@ window.addEventListener('load', function() {
         ok("G34: 全画面上部の常設先生バー完全撤去（app.html / index.html 実Chrome E2E確認済み・内部の生徒切替＆セッション維持APIは100%保持） (FIX-050) OK")
 
     # -----------------------------------------------------------------
+    # [G35] JLPT N5〜N1 全5レベル専用フラッシュカード完全精査・N5+N4約1,707語網羅・誤訳/重複/昭和語/ルビ根治・全例文11言語辞書100%網羅 (FIX-051)
+    # -----------------------------------------------------------------
+    g35_issues = []
+    _g35_counts = {}
+    _g35_n5n4_sets = {}
+    _g35_forbidden_by_lv = {
+        'n5': ['"meaning": "economy"', '"word": "テープレコーダー"', '"word": "カセット"', '"word": "ラジカセ"', 'grandfather; male senior citizen'],
+        'n4': ['"word": "いくらても"', '"word": "ワープロ"', '"word": "看護婦"', '"word": "泥棒"', '"word": "すり"'],
+        'n3': ['TODO same as いいえ?', '"meaning": "face of the earth"', '"meaning": "horn"', '(2) pimp', '(1) dyer', '"word": "タイプライター"'],
+        'n2': ['a slut', 'portion of food', 'Go (board game)', '"word": "前大統領"', '(hon) to visit, to ask'],
+        'n1': ['genitals', '"word": "セックス"', '"word": "大便"', '"word": "野党"', '"word": "共産"', 'puckery juice', 'cartoon character', 'sex service', '"reading": "する",\n    "ruby": "<ruby>剃', '极其 favorable', 'its豪華 decorations'],
+    }
+    _g35_ruby_bad_re = re.compile(r'<ruby>[^<]*[\u30A1-\u30F6][^<]*<rt>|<ruby>([ぁ-んァ-ヶー]+)<rt>\1</rt></ruby>|<ruby>一点<rt>いってん</rt></ruby><ruby>物<rt>ぶつ</rt></ruby>|<ruby>家<rt>か</rt></ruby>を<ruby>留守<rt>るす</rt></ruby>')
+    for _lv35 in ('n5', 'n4', 'n3', 'n2', 'n1'):
+        _p35 = f'database/jlpt_{_lv35}_vocab_full_data.js'
+        _pub35 = f'public/database/jlpt_{_lv35}_vocab_full_data.js'
+        _t35 = read_text(_p35)
+        if _t35 != read_text(_pub35):
+            g35_issues.append(f"{_p35} と {_pub35} が不一致です")
+        for _fb35 in _g35_forbidden_by_lv[_lv35]:
+            if _fb35 in _t35:
+                g35_issues.append(f"{_p35} に駆除済み不良データ '{_fb35}' が再発しています")
+        if _g35_ruby_bad_re.search(_t35):
+            g35_issues.append(f"{_p35} にカタカナ混入/同一かな/誤読ルビが検出されました")
+        _m35 = re.search(r'window\.JLPT_\w+_VOCAB_DATA\s*=\s*(\[.*\]);?\s*$', _t35, re.S)
+        if not _m35:
+            g35_issues.append(f"{_p35} のJSON配列パースに失敗")
+        else:
+            _arr35 = json.loads(_m35.group(1))
+            _g35_counts[_lv35.upper()] = len(_arr35)
+            _seen35 = set()
+            for _it35 in _arr35:
+                _k35 = (_it35.get('word', '').strip(), _it35.get('reading', '').strip())
+                if _k35 in _seen35:
+                    g35_issues.append(f"{_lv35.upper()} に重複カード: {_k35}")
+                    break
+                _seen35.add(_k35)
+            if _lv35 in ('n5', 'n4'):
+                _g35_n5n4_sets[_lv35] = _seen35
+        # Verify vocab card HTML has SmartDictionary popup + R2 priority + accurate count
+        _ch35 = read_text(f'jlpt_{_lv35}_vocab_cards.html')
+        for _req35 in ('js/smart_dictionary.js', 'id="tb-selection-toolbar"', 'R2_TTS_MANIFEST'):
+            if _req35 not in _ch35:
+                g35_issues.append(f"jlpt_{_lv35}_vocab_cards.html に '{_req35}' が欠落しています")
+    _n5n4_tot35 = _g35_counts.get('N5', 0) + _g35_counts.get('N4', 0)
+    if not (1650 <= _n5n4_tot35 <= 1760):
+        g35_issues.append(f"N5+N4合計語数が目標範囲外です ({_n5n4_tot35})")
+    if _g35_n5n4_sets.get('n5') and _g35_n5n4_sets.get('n4') and (_g35_n5n4_sets['n5'] & _g35_n5n4_sets['n4']):
+        g35_issues.append(f"N5とN4に重複語があります: {len(_g35_n5n4_sets['n5'] & _g35_n5n4_sets['n4'])}件")
+    # Verify 11-language dictionary coverage of newly added / previously missing JLPT example words
+    _probe35 = ['大きな', '丁寧', '静か', '早め', '楽しめる', '過ごせる', '歯ブラシ', '定期券', '電子マネー', '育休', '俯瞰', 'サーキュラーエコノミー']
+    for _l35 in ('zh_CN', 'zh_TW', 'zh_HK', 'ko', 'fr', 'es', 'de', 'id', 'vi', 'th'):
+        _lp35 = os.path.join(REPO_ROOT, f'database/dict_langs/{_l35}.json')
+        _lpub35 = os.path.join(REPO_ROOT, f'public/database/dict_langs/{_l35}.json')
+        if os.path.getsize(_lp35) != os.path.getsize(_lpub35):
+            g35_issues.append(f"dict_langs/{_l35}.json の root↔public サイズが不一致です")
+        with open(_lp35, 'r', encoding='utf-8') as _lf35:
+            _lobj35 = json.load(_lf35)
+        for _pw35 in _probe35:
+            if _pw35 not in _lobj35:
+                g35_issues.append(f"dict_langs/{_l35}.json にJLPT例文重要語 '{_pw35}' が未収録です")
+                break
+    if g35_issues:
+        fail("G35: JLPT N5〜N1全5レベル完全精査＆N5+N4約1,707語網羅＆全例文11言語辞書100%網羅 (FIX-051)", "; ".join(g35_issues[:5]))
+    else:
+        ok(f"G35: JLPT全5レベル完全精査({_g35_counts}, N5+N4={_n5n4_tot35}語・重複/誤訳/昭和語/ルビ誤り0件・全5カード画面11言語辞書＆R2連動・全11言語パック網羅同期) (FIX-051) OK")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

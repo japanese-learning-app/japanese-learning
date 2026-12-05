@@ -1,47 +1,47 @@
 {
   "shards": 64,
   "totalConcepts": 219330,
-  "totalForms": 466840,
+  "totalForms": 467406,
   "langs": {
     "zh_CN": {
-      "forms": 149685,
-      "sizeMB": 6.39
+      "forms": 150922,
+      "sizeMB": 6.44
     },
     "zh_TW": {
-      "forms": 149685,
-      "sizeMB": 6.04
+      "forms": 150922,
+      "sizeMB": 6.09
     },
     "zh_HK": {
-      "forms": 149685,
-      "sizeMB": 6.31
+      "forms": 150922,
+      "sizeMB": 6.36
     },
     "ko": {
-      "forms": 86527,
-      "sizeMB": 3.45
+      "forms": 89168,
+      "sizeMB": 3.55
     },
     "fr": {
-      "forms": 91497,
-      "sizeMB": 4.85
+      "forms": 93710,
+      "sizeMB": 4.95
     },
     "es": {
-      "forms": 117026,
-      "sizeMB": 5.71
+      "forms": 118877,
+      "sizeMB": 5.8
     },
     "de": {
-      "forms": 283745,
-      "sizeMB": 15.88
+      "forms": 284530,
+      "sizeMB": 15.92
     },
     "id": {
-      "forms": 74773,
-      "sizeMB": 3.43
+      "forms": 78172,
+      "sizeMB": 3.57
     },
     "vi": {
-      "forms": 80426,
-      "sizeMB": 4.49
+      "forms": 83672,
+      "sizeMB": 4.64
     },
     "th": {
-      "forms": 76110,
-      "sizeMB": 9.34
+      "forms": 79584,
+      "sizeMB": 9.62
     }
   }
 }

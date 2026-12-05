@@ -1,5 +1,4 @@
-// JLPT N3 Complete Vocabulary Flashcard Dataset (1841 Words)
-// Clean readings, authentic non-sensitive examples, and English translations
+// JLPT N3 Complete Vocabulary Flashcard Dataset (1,923 Words)
 window.JLPT_N3_VOCAB_CATEGORIES = [
   {
     "id": 1,
@@ -7,7 +6,7 @@ window.JLPT_N3_VOCAB_CATEGORIES = [
     "short": "名詞",
     "group": "中級語彙マスター",
     "color": "blue",
-    "count": 1330
+    "count": 1352
   },
   {
     "id": 2,
@@ -15,7 +14,7 @@ window.JLPT_N3_VOCAB_CATEGORIES = [
     "short": "動詞",
     "group": "中級語彙マスター",
     "color": "emerald",
-    "count": 259
+    "count": 270
   },
   {
     "id": 3,
@@ -23,7 +22,7 @@ window.JLPT_N3_VOCAB_CATEGORIES = [
     "short": "形容詞",
     "group": "中級語彙マスター",
     "color": "amber",
-    "count": 52
+    "count": 64
   },
   {
     "id": 4,
@@ -31,7 +30,7 @@ window.JLPT_N3_VOCAB_CATEGORIES = [
     "short": "副詞",
     "group": "中級語彙マスター",
     "color": "purple",
-    "count": 94
+    "count": 117
   },
   {
     "id": 5,
@@ -39,7 +38,7 @@ window.JLPT_N3_VOCAB_CATEGORIES = [
     "short": "カタカナ・連語",
     "group": "中級語彙マスター",
     "color": "rose",
-    "count": 106
+    "count": 120
   }
 ];
 
@@ -600,7 +599,7 @@ window.JLPT_N3_VOCAB_DATA = [
     "word": "いえ",
     "reading": "いえ",
     "ruby": "いえ",
-    "meaning": "TODO same as いいえ?",
+    "meaning": "no (polite/soft form of いいえ)",
     "ex_ja": "「お<ruby>荷物<rt>にもつ</rt></ruby>は<ruby>重<rt>おも</rt></ruby>くないですか」と<ruby>聞<rt>き</rt></ruby>かれ、「いえ、<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>ですよ」と<ruby>笑顔<rt>えがお</rt></ruby>で<ruby>答<rt>こた</rt></ruby>えた。",
     "ex_en": "Asked whether my luggage was heavy, I replied with a smile, \"No, I am quite all right.\""
   },
@@ -1112,7 +1111,7 @@ window.JLPT_N3_VOCAB_DATA = [
     "word": "一体",
     "reading": "いったい",
     "ruby": "<ruby>一体<rt>いったい</rt></ruby>",
-    "meaning": "(1) one object; one body; (2) what on earth?; really?; (3) generally",
+    "meaning": "one object; one body; what on earth?; really?; generally",
     "ex_ja": "こんな<ruby>夜<rt>よる</rt></ruby><ruby>遅<rt>おそ</rt></ruby>くに<ruby>一体<rt>いったい</rt></ruby><ruby>誰<rt>だれ</rt></ruby>が<ruby>訪<rt>たず</rt></ruby>ねてきたのかと、<ruby>不思議<rt>ふしぎ</rt></ruby>に<ruby>思<rt>おも</rt></ruby>いながら<ruby>玄関<rt>げんかん</rt></ruby>へ<ruby>出<rt>で</rt></ruby>た。",
     "ex_en": "Wondering who on earth could be visiting so late at night, I went out to the front door."
   },
@@ -1128,7 +1127,7 @@ window.JLPT_N3_VOCAB_DATA = [
     "word": "一致",
     "reading": "いっち",
     "ruby": "<ruby>一致<rt>いっち</rt></ruby>",
-    "meaning": "(1) coincidence; agreement; (2) conformity",
+    "meaning": "coincidence; agreement; conformity",
     "ex_ja": "<ruby>会議<rt>かいぎ</rt></ruby>で<ruby>話<rt>はな</rt></ruby>し<ruby>合<rt>あ</rt></ruby>った<ruby>結果<rt>けっか</rt></ruby>、メンバー<ruby>全員<rt>ぜんいん</rt></ruby>の<ruby>意見<rt>いけん</rt></ruby>が<ruby>一致<rt>いっち</rt></ruby>して<ruby>新<rt>あたら</rt></ruby>しい<ruby>計画<rt>けいかく</rt></ruby>が<ruby>決<rt>き</rt></ruby>まった。",
     "ex_en": "As a result of discussing it at the meeting, all members' opinions agreed and the new plan was decided."
   },
@@ -1160,7 +1159,7 @@ window.JLPT_N3_VOCAB_DATA = [
     "word": "一方",
     "reading": "いっぽう",
     "ruby": "<ruby>一方<rt>いっぽう</rt></ruby>",
-    "meaning": "(1) on the other hand; (2) meanwhile; (3) only; simple; in turn",
+    "meaning": "on the other hand; meanwhile; only; simple; in turn",
     "ex_ja": "<ruby>兄<rt>あに</rt></ruby>は<ruby>休日<rt>きゅうじつ</rt></ruby>に<ruby>外<rt>そと</rt></ruby>で<ruby>運動<rt>うんどう</rt></ruby>するのが<ruby>好<rt>す</rt></ruby>きな<ruby>一方<rt>いっぽう</rt></ruby>で、<ruby>弟<rt>おとうと</rt></ruby>は<ruby>家<rt>いえ</rt></ruby>で<ruby>静<rt>しず</rt></ruby>かに<ruby>読書<rt>どくしょ</rt></ruby>をするのが<ruby>好<rt>す</rt></ruby>きだ。",
     "ex_en": "While my older brother likes exercising outside on holidays, on the other hand my younger brother likes reading quietly at home."
   },
@@ -1240,7 +1239,7 @@ window.JLPT_N3_VOCAB_DATA = [
     "word": "従兄弟",
     "reading": "いとこ",
     "ruby": "<ruby>従兄弟<rt>いとこ</rt></ruby>",
-    "meaning": "cousin (male)",
+    "meaning": "cousin",
     "ex_ja": "<ruby>夏休<rt>なつやす</rt></ruby>みに<ruby>田舎<rt>いなか</rt></ruby>へ<ruby>帰<rt>かえ</rt></ruby>ったとき、<ruby>同<rt>おな</rt></ruby>じ<ruby>年<rt>とし</rt></ruby>の<ruby>従兄弟<rt>いとこ</rt></ruby>と<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>川<rt>かわ</rt></ruby>で<ruby>泳<rt>およ</rt></ruby>いだ。",
     "ex_en": "When I went back to the countryside during summer vacation, I swam in the river with my cousin of the same age."
   },
@@ -1416,7 +1415,7 @@ window.JLPT_N3_VOCAB_DATA = [
     "word": "依頼",
     "reading": "いらい",
     "ruby": "<ruby>依頼<rt>いらい</rt></ruby>",
-    "meaning": "(1) request; commission; dispatch; (2) dependence; trust",
+    "meaning": "request; commission; dispatch; dependence; trust",
     "ex_ja": "<ruby>来月<rt>らいげつ</rt></ruby>の<ruby>講演<rt>こうえん</rt></ruby><ruby>会<rt>かい</rt></ruby>の<ruby>司会<rt>しかい</rt></ruby>を<ruby>先輩<rt>せんぱい</rt></ruby>から<ruby>依頼<rt>いらい</rt></ruby>されて、<ruby>喜<rt>よろこ</rt></ruby>んで<ruby>引<rt>ひ</rt></ruby>き<ruby>受<rt>う</rt></ruby>けることにした。",
     "ex_en": "Requested by my senior to host next month's lecture meeting, I gladly decided to accept."
   },
@@ -1608,7 +1607,7 @@ window.JLPT_N3_VOCAB_DATA = [
     "word": "後",
     "reading": "うしろ",
     "ruby": "<ruby>後<rt>うしろ</rt></ruby>",
-    "meaning": "afterwards; since then; in the future",
+    "meaning": "behind; back; rear",
     "ex_ja": "<ruby>列<rt>れつ</rt></ruby>の<ruby>後<rt>うしろ</rt></ruby>に<ruby>並<rt>なら</rt></ruby>んでいる<ruby>人<rt>ひと</rt></ruby>たちのために、<ruby>少<rt>すこ</rt></ruby>しずつ<ruby>前<rt>まえ</rt></ruby>へ<ruby>詰<rt>つ</rt></ruby>めて<ruby>場所<rt>ばしょ</rt></ruby>を<ruby>空<rt>あ</rt></ruby>けた。",
     "ex_en": "For the people lined up at the back of the queue, we moved forward little by little to make room."
   },
@@ -2341,32 +2340,16 @@ window.JLPT_N3_VOCAB_DATA = [
     "cat_group": "中級語彙マスター",
     "color": "blue",
     "page": 5,
-    "word": "おまえ",
-    "reading": "おまえ",
-    "ruby": "おまえ",
-    "meaning": "(fam) you (sing); presence (of a high personage)",
-    "ex_ja": "「おまえは<ruby>本当<rt>ほんとう</rt></ruby>に<ruby>釣<rt>つ</rt></ruby>りが<ruby>上手<rt>じょうず</rt></ruby>だな」と、<ruby>父<rt>ちち</rt></ruby>が<ruby>弟<rt>おとうと</rt></ruby>の<ruby>釣<rt>つ</rt></ruby>った<ruby>大<rt>おお</rt></ruby>きな<ruby>魚<rt>さかな</rt></ruby>を<ruby>見<rt>み</rt></ruby>て<ruby>感心<rt>かんしん</rt></ruby>した。",
-    "ex_en": "\"You really are good at fishing,\" said my father admiringly as he looked at the big fish my younger brother caught."
-  },
-  {
-    "id": "n3_v_0145_1",
-    "num": 145,
-    "cat_id": 1,
-    "cat_name": "名詞 [中級重要]",
-    "cat_short": "名詞",
-    "cat_group": "中級語彙マスター",
-    "color": "blue",
-    "page": 5,
     "word": "お前",
     "reading": "おまえ",
     "ruby": "お<ruby>前<rt>まえ</rt></ruby>",
-    "meaning": "you (sing), presence (of a high personage)",
+    "meaning": "you (informal, mostly masculine)",
     "ex_ja": "<ruby>幼<rt>おさな</rt></ruby>なじみの<ruby>友達<rt>ともだち</rt></ruby>に「お<ruby>前<rt>まえ</rt></ruby>、<ruby>元気<rt>げんき</rt></ruby>そうだな」と<ruby>数<rt>すう</rt></ruby><ruby>年<rt>ねん</rt></ruby>ぶりの<ruby>同窓会<rt>どうそうかい</rt></ruby>で<ruby>声<rt>こえ</rt></ruby>をかけられた。",
     "ex_en": "My childhood friend called out to me, \"Hey, you look in great shape!\" at our first class reunion in several years."
   },
   {
-    "id": "n3_v_0146_1",
-    "num": 146,
+    "id": "n3_v_0145_1",
+    "num": 145,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -2381,8 +2364,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I am looking forward to seeing you again at next week's party, Professor."
   },
   {
-    "id": "n3_v_0147_1",
-    "num": 147,
+    "id": "n3_v_0146_1",
+    "num": 146,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -2397,8 +2380,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When I flip through the pages of the graduation album, fond memories of my student days come back one after another."
   },
   {
-    "id": "n3_v_0148_1",
-    "num": 148,
+    "id": "n3_v_0147_1",
+    "num": 147,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -2413,8 +2396,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Taking advantage of the mild climate, mainly fruits such as mandarins and lemons are cultivated in this region."
   },
   {
-    "id": "n3_v_0149_1",
-    "num": 149,
+    "id": "n3_v_0148_1",
+    "num": 148,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -2429,30 +2412,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The view from the top of the mountain was so beautiful that I let out a cry without thinking."
   },
   {
-    "id": "n3_v_0150_1",
-    "num": 150,
+    "id": "n3_v_0149_1",
+    "num": 149,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
     "page": 5,
-    "word": "おや",
-    "reading": "おや",
-    "ruby": "おや",
-    "meaning": "parents",
-    "ex_ja": "おや、こんなところに<ruby>探<rt>さが</rt></ruby>していた<ruby>鍵<rt>かぎ</rt></ruby>があったのかと、<ruby>本棚<rt>ほんだな</rt></ruby>の<ruby>隅<rt>すみ</rt></ruby>を<ruby>見<rt>み</rt></ruby>て<ruby>驚<rt>おどろ</rt></ruby>いた。",
-    "ex_en": "Oh! Looking at the corner of the bookshelf, I was surprised to find the key I had been looking for right there."
-  },
-  {
-    "id": "n3_v_0151_1",
-    "num": 151,
-    "cat_id": 1,
-    "cat_name": "名詞 [中級重要]",
-    "cat_short": "名詞",
-    "cat_group": "中級語彙マスター",
-    "color": "blue",
-    "page": 6,
     "word": "泳ぎ",
     "reading": "およぎ",
     "ruby": "<ruby>泳<rt>およ</rt></ruby>ぎ",
@@ -2461,14 +2428,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "My younger brother started attending swimming classes last summer, and now he has become very good at swimming."
   },
   {
-    "id": "n3_v_0152_1",
-    "num": 152,
+    "id": "n3_v_0150_1",
+    "num": 150,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 6,
+    "page": 5,
     "word": "およそ",
     "reading": "およそ",
     "ruby": "およそ",
@@ -2477,8 +2444,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "From the station to this museum is a distance of roughly fifteen minutes on foot, making it just right for a walk."
   },
   {
-    "id": "n3_v_0153_1",
-    "num": 153,
+    "id": "n3_v_0151_1",
+    "num": 151,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -2493,8 +2460,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Without forgetting the kindness I received when I was in trouble, I want to be of help to someone else this time."
   },
   {
-    "id": "n3_v_0154_1",
-    "num": 154,
+    "id": "n3_v_0152_1",
+    "num": 152,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -2509,8 +2476,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Walking through the quiet forest, the sound of a murmuring brook echoed pleasantly from afar."
   },
   {
-    "id": "n3_v_0155_1",
-    "num": 155,
+    "id": "n3_v_0153_1",
+    "num": 153,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -2525,8 +2492,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because this island has a mild climate throughout the year, many flowers bloom even in winter."
   },
   {
-    "id": "n3_v_0156_1",
-    "num": 156,
+    "id": "n3_v_0154_1",
+    "num": 154,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -2541,8 +2508,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "So that the plants grow healthily, the temperature and humidity inside the greenhouse are finely managed every day."
   },
   {
-    "id": "n3_v_0157_1",
-    "num": 157,
+    "id": "n3_v_0155_1",
+    "num": 155,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -2557,8 +2524,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because this plan was approved as passable at the meeting, we will start preparations next month."
   },
   {
-    "id": "n3_v_0158_1",
-    "num": 158,
+    "id": "n3_v_0156_1",
+    "num": 156,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -2573,8 +2540,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Starting today, we advanced to Lesson 5 of the Japanese textbook and began studying new grammatical expressions."
   },
   {
-    "id": "n3_v_0159_1",
-    "num": 159,
+    "id": "n3_v_0157_1",
+    "num": 157,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -2589,8 +2556,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Once a month, I join a club where people who love books gather, and I introduce interesting books."
   },
   {
-    "id": "n3_v_0160_1",
-    "num": 160,
+    "id": "n3_v_0158_1",
+    "num": 158,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -2605,8 +2572,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The roller coaster at this amusement park is popular, and some people ride it many times in a single day."
   },
   {
-    "id": "n3_v_0161_1",
-    "num": 161,
+    "id": "n3_v_0159_1",
+    "num": 159,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -2621,8 +2588,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When you become a member of the sports club, you can freely use the pool and training room at any time."
   },
   {
-    "id": "n3_v_0162_1",
-    "num": 162,
+    "id": "n3_v_0160_1",
+    "num": 160,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -2637,8 +2604,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "On my day off, I visited the city art museum and leisurely appreciated old European paintings."
   },
   {
-    "id": "n3_v_0163_1",
-    "num": 163,
+    "id": "n3_v_0161_1",
+    "num": 161,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -2653,8 +2620,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "After graduating from university, I am thinking of studying abroad to learn the local language and culture firsthand."
   },
   {
-    "id": "n3_v_0164_1",
-    "num": 164,
+    "id": "n3_v_0162_1",
+    "num": 162,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -2669,8 +2636,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "After finishing the meal, I settled the bill for my share in front of the register and left the restaurant."
   },
   {
-    "id": "n3_v_0165_1",
-    "num": 165,
+    "id": "n3_v_0163_1",
+    "num": 163,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -2685,8 +2652,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Thanks to consulting my senior, I was able to safely resolve the problem I had been worrying about alone."
   },
   {
-    "id": "n3_v_0166_1",
-    "num": 166,
+    "id": "n3_v_0164_1",
+    "num": 164,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -2701,8 +2668,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "In preparation for next month's local festival, a meeting where neighborhood association members gathered was held at the community center."
   },
   {
-    "id": "n3_v_0167_1",
-    "num": 167,
+    "id": "n3_v_0165_1",
+    "num": 165,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -2717,8 +2684,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "With the ten o'clock morning signal, the examination commenced, and the examinees opened their question papers all at once."
   },
   {
-    "id": "n3_v_0168_1",
-    "num": 168,
+    "id": "n3_v_0166_1",
+    "num": 166,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -2733,8 +2700,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Even when reading the same poem, it is interesting that various interpretations can be made depending on the reader's experience."
   },
   {
-    "id": "n3_v_0169_1",
-    "num": 169,
+    "id": "n3_v_0167_1",
+    "num": 167,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -2749,8 +2716,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "In order to improve the working environment at the workplace, new lighting and wide desks are to be introduced."
   },
   {
-    "id": "n3_v_0170_1",
-    "num": 170,
+    "id": "n3_v_0168_1",
+    "num": 168,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -2765,8 +2732,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "By setting the air conditioner temperature appropriately, I keep the room comfortable and pleasant even in summer."
   },
   {
-    "id": "n3_v_0171_1",
-    "num": 171,
+    "id": "n3_v_0169_1",
+    "num": 169,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -2781,8 +2748,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Thanks to taking a leisurely rest for about a week, I completely recovered from my cold and regained my energy."
   },
   {
-    "id": "n3_v_0172_1",
-    "num": 172,
+    "id": "n3_v_0170_1",
+    "num": 170,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -2797,8 +2764,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because the weather was favorable this year and plenty of vegetables were harvested, prices are lower than last year."
   },
   {
-    "id": "n3_v_0173_1",
-    "num": 173,
+    "id": "n3_v_0171_1",
+    "num": 171,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -2813,8 +2780,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because I have liked experiments since high school, I specialize in researching chemistry at university."
   },
   {
-    "id": "n3_v_0174_1",
-    "num": 174,
+    "id": "n3_v_0172_1",
+    "num": 172,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -2829,8 +2796,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Before heading out, I checked once more whether I had properly locked the front door key."
   },
   {
-    "id": "n3_v_0175_1",
-    "num": 175,
+    "id": "n3_v_0173_1",
+    "num": 173,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -2845,8 +2812,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "No matter how difficult the exam might be, I made up my mind with resolution to keep trying until the end and started studying."
   },
   {
-    "id": "n3_v_0176_1",
-    "num": 176,
+    "id": "n3_v_0174_1",
+    "num": 174,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -2861,8 +2828,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "To deliver the important documents, I decided to send them by the most reliable method."
   },
   {
-    "id": "n3_v_0177_1",
-    "num": 177,
+    "id": "n3_v_0175_1",
+    "num": 175,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -2877,8 +2844,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because the small letters were hard to read, I magnified the screen display to double its size to check it."
   },
   {
-    "id": "n3_v_0178_1",
-    "num": 178,
+    "id": "n3_v_0176_1",
+    "num": 176,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -2893,8 +2860,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Regarding tomorrow's meeting time and place, I sent a final confirmation email to participants to make sure there were no mistakes."
   },
   {
-    "id": "n3_v_0179_1",
-    "num": 179,
+    "id": "n3_v_0177_1",
+    "num": 177,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -2909,8 +2876,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because I moved to a new room, I bought several pieces of wooden furniture."
   },
   {
-    "id": "n3_v_0180_1",
-    "num": 180,
+    "id": "n3_v_0178_1",
+    "num": 178,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -2925,14 +2892,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When evening came and the sun tilted west, my shadow stretching across the ground grew very long."
   },
   {
-    "id": "n3_v_0181_1",
-    "num": 181,
+    "id": "n3_v_0179_1",
+    "num": 179,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 7,
+    "page": 6,
     "word": "陰",
     "reading": "かげ",
     "ruby": "<ruby>陰<rt>かげ</rt></ruby>",
@@ -2941,14 +2908,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "On days with strong sunlight, I step into the shade of a large tree and take a break while feeling the cool breeze."
   },
   {
-    "id": "n3_v_0182_1",
-    "num": 182,
+    "id": "n3_v_0180_1",
+    "num": 180,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 7,
+    "page": 6,
     "word": "加減",
     "reading": "かげん",
     "ruby": "<ruby>加減<rt>かげん</rt></ruby>",
@@ -2957,8 +2924,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "After checking the temperature adjustment of the bathwater, I soaked leisurely in the tub up to my shoulders."
   },
   {
-    "id": "n3_v_0183_1",
-    "num": 183,
+    "id": "n3_v_0181_1",
+    "num": 181,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -2973,8 +2940,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Rather than regretting past failures forever, it is important to make use of that experience and move forward."
   },
   {
-    "id": "n3_v_0184_1",
-    "num": 184,
+    "id": "n3_v_0182_1",
+    "num": 182,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -2989,8 +2956,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "On Sunday morning, my mother took a woven bamboo shopping basket and went to the neighborhood morning market to buy vegetables."
   },
   {
-    "id": "n3_v_0185_1",
-    "num": 185,
+    "id": "n3_v_0183_1",
+    "num": 183,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -3005,8 +2972,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because fires break out easily in the winter season when the air is dry, we thoroughly check all sources of fire."
   },
   {
-    "id": "n3_v_0186_1",
-    "num": 186,
+    "id": "n3_v_0184_1",
+    "num": 184,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -3021,8 +2988,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Together with warm green tea, I deliciously enjoyed sweet pastries made with seasonal fruits."
   },
   {
-    "id": "n3_v_0187_1",
-    "num": 187,
+    "id": "n3_v_0185_1",
+    "num": 185,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -3037,8 +3004,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because he owed me a favor from a previous loan, he treated me to lunch today."
   },
   {
-    "id": "n3_v_0188_1",
-    "num": 188,
+    "id": "n3_v_0186_1",
+    "num": 186,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -3053,8 +3020,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The new song by that singer with a beautiful voice was featured on this week's music program and became a hot topic."
   },
   {
-    "id": "n3_v_0189_1",
-    "num": 189,
+    "id": "n3_v_0187_1",
+    "num": 187,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -3069,8 +3036,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "In our dual-income household, my spouse and I share housework such as cooking and laundry equally."
   },
   {
-    "id": "n3_v_0190_1",
-    "num": 190,
+    "id": "n3_v_0188_1",
+    "num": 188,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -3085,8 +3052,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "To find out the number of people attending the party, I contacted everyone and asked."
   },
   {
-    "id": "n3_v_0191_1",
-    "num": 191,
+    "id": "n3_v_0189_1",
+    "num": 189,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -3101,8 +3068,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "During summer vacation, I plan to work part-time at a bookstore and earn money to go on a trip by myself."
   },
   {
-    "id": "n3_v_0192_1",
-    "num": 192,
+    "id": "n3_v_0190_1",
+    "num": 190,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -3117,8 +3084,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "After rolling out the cookie dough thinly, we had fun cutting it out using star and heart molds."
   },
   {
-    "id": "n3_v_0193_1",
-    "num": 193,
+    "id": "n3_v_0191_1",
+    "num": 191,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -3133,8 +3100,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "My shoulders got stiff from continuous work at the computer, so I did light stretches to loosen up my body."
   },
   {
-    "id": "n3_v_0194_1",
-    "num": 194,
+    "id": "n3_v_0192_1",
+    "num": 192,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -3149,8 +3116,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Thanks to the local volunteer people, the flower beds in the park are always kept clean."
   },
   {
-    "id": "n3_v_0195_1",
-    "num": 195,
+    "id": "n3_v_0193_1",
+    "num": 193,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -3165,8 +3132,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "This upcoming holiday weekend, I plan to go on a day trip to a hot spring resort about two hours away by train."
   },
   {
-    "id": "n3_v_0196_1",
-    "num": 196,
+    "id": "n3_v_0194_1",
+    "num": 194,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -3181,8 +3148,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Seeing genuine works of art with your own eyes has great value that cannot be replaced by anything else."
   },
   {
-    "id": "n3_v_0197_1",
-    "num": 197,
+    "id": "n3_v_0195_1",
+    "num": 195,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -3197,8 +3164,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "After a fierce match that continued into overtime, our team finally claimed victory."
   },
   {
-    "id": "n3_v_0198_1",
-    "num": 198,
+    "id": "n3_v_0196_1",
+    "num": 196,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -3213,8 +3180,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The shopping street on weekends is overflowing with shoppers, and cheerful voices echo from every shop, full of liveliness."
   },
   {
-    "id": "n3_v_0199_1",
-    "num": 199,
+    "id": "n3_v_0197_1",
+    "num": 197,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -3229,8 +3196,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When climbing a mountain, an outfit that is warm and easy to move in is the best."
   },
   {
-    "id": "n3_v_0200_1",
-    "num": 200,
+    "id": "n3_v_0198_1",
+    "num": 198,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -3245,8 +3212,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "After school, I participate in brass band club activities and practice repeatedly for next month's regular concert."
   },
   {
-    "id": "n3_v_0201_1",
-    "num": 201,
+    "id": "n3_v_0199_1",
+    "num": 199,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -3261,8 +3228,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Making effective practical use of waiting time for commuter trains, I continue studying English vocabulary little by little every day."
   },
   {
-    "id": "n3_v_0202_1",
-    "num": 202,
+    "id": "n3_v_0200_1",
+    "num": 200,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -3277,8 +3244,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Care is needed because an expensive product does not necessarily suit your own way of using it."
   },
   {
-    "id": "n3_v_0203_1",
-    "num": 203,
+    "id": "n3_v_0201_1",
+    "num": 201,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -3288,13 +3255,13 @@ window.JLPT_N3_VOCAB_DATA = [
     "word": "金",
     "reading": "かね",
     "ruby": "<ruby>金<rt>かね</rt></ruby>",
-    "meaning": "(1) gold; (2) gold general (shogi) (abbr)",
+    "meaning": "money; metal",
     "ex_ja": "<ruby>学生<rt>がくせい</rt></ruby><ruby>時代<rt>じだい</rt></ruby>は<ruby>親<rt>おや</rt></ruby>から<ruby>金<rt>かね</rt></ruby>を<ruby>借<rt>か</rt></ruby>りずに、<ruby>自分<rt>じぶん</rt></ruby>でアルバイトをして<ruby>学費<rt>がくひ</rt></ruby>を<ruby>払<rt>はら</rt></ruby>った。",
     "ex_en": "During my student days, without borrowing money from my parents, I worked a part-time job myself and paid my tuition."
   },
   {
-    "id": "n3_v_0204_1",
-    "num": 204,
+    "id": "n3_v_0202_1",
+    "num": 202,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -3309,8 +3276,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "He reportedly expanded his business earnestly from a young age and became a famous rich person in a single generation."
   },
   {
-    "id": "n3_v_0205_1",
-    "num": 205,
+    "id": "n3_v_0203_1",
+    "num": 203,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -3325,8 +3292,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Using the internet, it is possible to look up materials in libraries around the world while staying at home."
   },
   {
-    "id": "n3_v_0206_1",
-    "num": 206,
+    "id": "n3_v_0204_1",
+    "num": 204,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -3341,8 +3308,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Around the old tree stump in the corner of the garden, new green sprouts came out when spring arrived."
   },
   {
-    "id": "n3_v_0207_1",
-    "num": 207,
+    "id": "n3_v_0205_1",
+    "num": 205,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -3357,8 +3324,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "On New Year's morning, I went to a nearby shrine with my family and prayed to the gods for a year of health and safety."
   },
   {
-    "id": "n3_v_0208_1",
-    "num": 208,
+    "id": "n3_v_0206_1",
+    "num": 206,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -3373,8 +3340,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because summer arrived and it got hot, I went to the hair salon and had my long hair cut short."
   },
   {
-    "id": "n3_v_0209_1",
-    "num": 209,
+    "id": "n3_v_0207_1",
+    "num": 207,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -3389,8 +3356,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When I was in junior high school, mathematics was a weak subject for me, but by asking the teacher questions I gradually came to like it."
   },
   {
-    "id": "n3_v_0210_1",
-    "num": 210,
+    "id": "n3_v_0208_1",
+    "num": 208,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -3405,30 +3372,30 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Since the weather might turn bad and rain in the afternoon, I put a folding umbrella in my bag."
   },
   {
-    "id": "n3_v_0211_1",
-    "num": 211,
+    "id": "n3_v_0209_1",
+    "num": 209,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 8,
+    "page": 7,
     "word": "火曜",
     "reading": "かよう",
     "ruby": "<ruby>火曜<rt>かよう</rt></ruby>",
-    "meaning": "(abbr) Tuesday",
+    "meaning": "Tuesday",
     "ex_ja": "<ruby>毎週<rt>まいしゅう</rt></ruby><ruby>火曜<rt>かよう</rt></ruby>の<ruby>夕方<rt>ゆうがた</rt></ruby>は<ruby>近所<rt>きんじょ</rt></ruby>の<ruby>体育館<rt>たいいくかん</rt></ruby>へ<ruby>通<rt>かよ</rt></ruby>って、<ruby>友達<rt>ともだち</rt></ruby>と<ruby>一緒<rt>いっしょ</rt></ruby>にバドミントンを<ruby>楽<rt>たの</rt></ruby>しんでいる。",
     "ex_en": "Every Tuesday evening, I go to the neighborhood gymnasium and enjoy playing badminton with my friends."
   },
   {
-    "id": "n3_v_0212_1",
-    "num": 212,
+    "id": "n3_v_0210_1",
+    "num": 210,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 8,
+    "page": 7,
     "word": "空",
     "reading": "から",
     "ruby": "<ruby>空<rt>から</rt></ruby>",
@@ -3437,8 +3404,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because my glass became empty, I poured some cold tea."
   },
   {
-    "id": "n3_v_0213_1",
-    "num": 213,
+    "id": "n3_v_0211_1",
+    "num": 211,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -3453,8 +3420,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "They have been close friends since their student days, and even now after graduating they gather once a month for a meal."
   },
   {
-    "id": "n3_v_0214_1",
-    "num": 214,
+    "id": "n3_v_0212_1",
+    "num": 212,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -3469,8 +3436,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When spring comes, cherry blossoms bloom in full glory along the banks of the river flowing through the center of town, and many people enjoy strolling."
   },
   {
-    "id": "n3_v_0215_1",
-    "num": 215,
+    "id": "n3_v_0213_1",
+    "num": 213,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -3485,8 +3452,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Beyond the large river flowing leisurely across the vast plain, mountains dyed in the setting sun were visible."
   },
   {
-    "id": "n3_v_0216_1",
-    "num": 216,
+    "id": "n3_v_0214_1",
+    "num": 214,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -3501,8 +3468,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Apple skin contains many nutrients, so I wash it cleanly and eat it as is."
   },
   {
-    "id": "n3_v_0217_1",
-    "num": 217,
+    "id": "n3_v_0215_1",
+    "num": 215,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -3517,8 +3484,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "As a birthday gift for my father, I chose a durable leather wallet that conforms to the hand the more it is used."
   },
   {
-    "id": "n3_v_0218_1",
-    "num": 218,
+    "id": "n3_v_0216_1",
+    "num": 216,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -3533,8 +3500,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "My sharp intuition cultivated from many years of experience worked, and I reached the destination without getting lost."
   },
   {
-    "id": "n3_v_0219_1",
-    "num": 219,
+    "id": "n3_v_0217_1",
+    "num": 217,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -3549,8 +3516,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "After washing the inside of the finished juice can cleanly, I put it into the recycling collection box."
   },
   {
-    "id": "n3_v_0220_1",
-    "num": 220,
+    "id": "n3_v_0218_1",
+    "num": 218,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -3565,8 +3532,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Although I had not touched the instrument for a while, the sensation in my fingers quickly returned after practicing a little."
   },
   {
-    "id": "n3_v_0221_1",
-    "num": 221,
+    "id": "n3_v_0219_1",
+    "num": 219,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -3581,8 +3548,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "If you first write down your thoughts in a notebook, your mind becomes organized and it becomes easier to speak."
   },
   {
-    "id": "n3_v_0222_1",
-    "num": 222,
+    "id": "n3_v_0220_1",
+    "num": 220,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -3597,8 +3564,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When the play reached its climax, the audience in the venue held their breath and gazed at the stage."
   },
   {
-    "id": "n3_v_0223_1",
-    "num": 223,
+    "id": "n3_v_0221_1",
+    "num": 221,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -3613,8 +3580,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Wanting to raise children in an environment rich in nature, we moved to a quiet town in the suburbs."
   },
   {
-    "id": "n3_v_0224_1",
-    "num": 224,
+    "id": "n3_v_0222_1",
+    "num": 222,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -3629,8 +3596,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "To warmly welcome the member who newly joined the team, we held a tea party during lunch break."
   },
   {
-    "id": "n3_v_0225_1",
-    "num": 225,
+    "id": "n3_v_0223_1",
+    "num": 223,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -3645,8 +3612,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When autumn arrives, many people from all over the country visit this town for sightseeing to catch a glimpse of the beautiful autumn leaves."
   },
   {
-    "id": "n3_v_0226_1",
-    "num": 226,
+    "id": "n3_v_0224_1",
+    "num": 224,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -3661,8 +3628,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "As an independent research project for summer vacation, I observed how the morning glories planted in the garden grew every day."
   },
   {
-    "id": "n3_v_0227_1",
-    "num": 227,
+    "id": "n3_v_0225_1",
+    "num": 225,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -3677,8 +3644,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "To convey my feelings of gratitude to my family who always help me, I wrote a letter."
   },
   {
-    "id": "n3_v_0228_1",
-    "num": 228,
+    "id": "n3_v_0226_1",
+    "num": 226,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -3693,8 +3660,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Even though he is still an elementary school student, he always tidies his room neatly, which I truly admire."
   },
   {
-    "id": "n3_v_0229_1",
-    "num": 229,
+    "id": "n3_v_0227_1",
+    "num": 227,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -3709,8 +3676,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Recently, more people have a strong interest in environmental issues, and many use eco-bags for shopping."
   },
   {
-    "id": "n3_v_0230_1",
-    "num": 230,
+    "id": "n3_v_0228_1",
+    "num": 228,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -3725,8 +3692,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Just by changing the room's curtains to a bright green color, the overall feel of the room changed completely."
   },
   {
-    "id": "n3_v_0231_1",
-    "num": 231,
+    "id": "n3_v_0229_1",
+    "num": 229,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -3741,8 +3708,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The doctors and nurses at that hospital stay close to each individual patient and examine them carefully."
   },
   {
-    "id": "n3_v_0232_1",
-    "num": 232,
+    "id": "n3_v_0230_1",
+    "num": 230,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -3757,8 +3724,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "After finishing the meal, I took the bill on the table and settled the check at the register."
   },
   {
-    "id": "n3_v_0233_1",
-    "num": 233,
+    "id": "n3_v_0231_1",
+    "num": 231,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -3773,8 +3740,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Watching a wonderful movie, various emotions such as sadness and joy welled up from deep within my chest."
   },
   {
-    "id": "n3_v_0234_1",
-    "num": 234,
+    "id": "n3_v_0232_1",
+    "num": 232,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -3784,13 +3751,13 @@ window.JLPT_N3_VOCAB_DATA = [
     "word": "完成",
     "reading": "かんせい",
     "ruby": "<ruby>完成<rt>かんせい</rt></ruby>",
-    "meaning": "(1) complete; completion; (2) perfection; accomplishment",
+    "meaning": "complete; completion; perfection; accomplishment",
     "ex_ja": "<ruby>半年<rt>はんとし</rt></ruby>かけて<ruby>少<rt>すこ</rt></ruby>しずつ<ruby>作<rt>つく</rt></ruby>っていた<ruby>木<rt>き</rt></ruby>の<ruby>机<rt>つくえ</rt></ruby>が、<ruby>昨日<rt>きのう</rt></ruby>ついに<ruby>完成<rt>かんせい</rt></ruby>した。",
     "ex_en": "The wooden desk I had been making little by little over half a year was finally completed yesterday."
   },
   {
-    "id": "n3_v_0235_1",
-    "num": 235,
+    "id": "n3_v_0233_1",
+    "num": 233,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -3805,8 +3772,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Until my injured leg is completely healed, I plan to rest at home without doing strenuous exercise."
   },
   {
-    "id": "n3_v_0236_1",
-    "num": 236,
+    "id": "n3_v_0234_1",
+    "num": 234,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -3821,8 +3788,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "At the movie filming site, a famous director was enthusiastically giving acting guidance to the actors."
   },
   {
-    "id": "n3_v_0237_1",
-    "num": 237,
+    "id": "n3_v_0235_1",
+    "num": 235,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -3837,8 +3804,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Deeply moved by the beauty of the sunrise viewed from the summit, I could not move from that spot for a while."
   },
   {
-    "id": "n3_v_0238_1",
-    "num": 238,
+    "id": "n3_v_0236_1",
+    "num": 236,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -3853,8 +3820,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "My online reservation was safely completed, and a confirmation email arrived."
   },
   {
-    "id": "n3_v_0239_1",
-    "num": 239,
+    "id": "n3_v_0237_1",
+    "num": 237,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -3869,8 +3836,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "We are analyzing in detail what kind of connection exists among the data collected in this survey."
   },
   {
-    "id": "n3_v_0240_1",
-    "num": 240,
+    "id": "n3_v_0238_1",
+    "num": 238,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -3885,14 +3852,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Staying up late and an unbalanced diet cause harm to health, so I want to strive for a regular lifestyle."
   },
   {
-    "id": "n3_v_0241_1",
-    "num": 241,
+    "id": "n3_v_0239_1",
+    "num": 239,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 9,
+    "page": 8,
     "word": "下書き",
     "reading": "したがき",
     "ruby": "<ruby>下書<rt>したが</rt></ruby>き",
@@ -3901,14 +3868,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Before writing out the important letter neatly in pen, I first made a rough draft in a notebook with a pencil to polish the text."
   },
   {
-    "id": "n3_v_0242_1",
-    "num": 242,
+    "id": "n3_v_0240_1",
+    "num": 240,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 9,
+    "page": 8,
     "word": "外出",
     "reading": "がいしゅつ",
     "ruby": "<ruby>外出<rt>がいしゅつ</rt></ruby>",
@@ -3917,8 +3884,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because the weather was nice on Sunday, instead of staying indoors, the whole family went out to the park."
   },
   {
-    "id": "n3_v_0243_1",
-    "num": 243,
+    "id": "n3_v_0241_1",
+    "num": 241,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -3933,8 +3900,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "An exhibition of works by that painter, who continued painting the beautiful mountains and rivers of his hometown, will be held at the art museum starting next month."
   },
   {
-    "id": "n3_v_0244_1",
-    "num": 244,
+    "id": "n3_v_0242_1",
+    "num": 242,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -3949,8 +3916,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "That teacher is very learned and answers any question in an easy-to-understand way."
   },
   {
-    "id": "n3_v_0245_1",
-    "num": 245,
+    "id": "n3_v_0243_1",
+    "num": 243,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -3965,8 +3932,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I put the watercolor painting I drew on my trip into a wooden frame and hung it on the white wall of the living room."
   },
   {
-    "id": "n3_v_0246_1",
-    "num": 246,
+    "id": "n3_v_0244_1",
+    "num": 244,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -3981,8 +3948,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "A famous scholar known worldwide for plant research will give a lecture at our university next time."
   },
   {
-    "id": "n3_v_0247_1",
-    "num": 247,
+    "id": "n3_v_0245_1",
+    "num": 245,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -3997,8 +3964,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Continuing to study even a little bit every day is the shortest path to improving in a foreign language."
   },
   {
-    "id": "n3_v_0248_1",
-    "num": 248,
+    "id": "n3_v_0246_1",
+    "num": 246,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -4013,8 +3980,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "University is a place not just for earning credits, but for deeply pursuing the scholarship you are interested in."
   },
   {
-    "id": "n3_v_0249_1",
-    "num": 249,
+    "id": "n3_v_0247_1",
+    "num": 247,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -4029,8 +3996,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Before the new school term started, I bought all the school supplies such as textbooks and notebooks."
   },
   {
-    "id": "n3_v_0250_1",
-    "num": 250,
+    "id": "n3_v_0248_1",
+    "num": 248,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -4045,8 +4012,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because I am on a diet, I firmly held back the urge to eat sweet snacks late at night."
   },
   {
-    "id": "n3_v_0251_1",
-    "num": 251,
+    "id": "n3_v_0249_1",
+    "num": 249,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -4061,8 +4028,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I still clearly remember the happy memory of going to the beach with my family when I was little."
   },
   {
-    "id": "n3_v_0252_1",
-    "num": 252,
+    "id": "n3_v_0250_1",
+    "num": 250,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -4077,8 +4044,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The temperature rose rapidly from the morning today, and by early afternoon it became as hot as summer."
   },
   {
-    "id": "n3_v_0253_1",
-    "num": 253,
+    "id": "n3_v_0251_1",
+    "num": 251,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -4093,8 +4060,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Thanks to the introduction of new machines in the factory, product assembly work has become much faster."
   },
   {
-    "id": "n3_v_0254_1",
-    "num": 254,
+    "id": "n3_v_0252_1",
+    "num": 252,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -4109,8 +4076,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Since the period for borrowing library books is two weeks, let's return them without fail by the due date."
   },
   {
-    "id": "n3_v_0255_1",
-    "num": 255,
+    "id": "n3_v_0253_1",
+    "num": 253,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -4125,8 +4092,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because heavy snow fell, transportation systems such as trains and buses are reportedly stopped."
   },
   {
-    "id": "n3_v_0256_1",
-    "num": 256,
+    "id": "n3_v_0254_1",
+    "num": 254,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -4141,8 +4108,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "My older brother is thinking of getting a job at a local enterprise that develops eco-friendly products."
   },
   {
-    "id": "n3_v_0257_1",
-    "num": 257,
+    "id": "n3_v_0255_1",
+    "num": 255,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -4157,8 +4124,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Having eaten a delicious lunch and taken a plenty long nap, I was in a very good mood in the afternoon."
   },
   {
-    "id": "n3_v_0258_1",
-    "num": 258,
+    "id": "n3_v_0256_1",
+    "num": 256,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -4173,8 +4140,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because Japan has a long, narrow shape from north to south, there are large differences in climate depending on the region."
   },
   {
-    "id": "n3_v_0259_1",
-    "num": 259,
+    "id": "n3_v_0257_1",
+    "num": 257,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -4189,8 +4156,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "A promenade is maintained along the quiet shore of the lake, allowing people to walk while enjoying nature in each season."
   },
   {
-    "id": "n3_v_0260_1",
-    "num": 260,
+    "id": "n3_v_0258_1",
+    "num": 258,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -4205,8 +4172,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "A newspaper reporter came to see the town's old festival and took large photos."
   },
   {
-    "id": "n3_v_0261_1",
-    "num": 261,
+    "id": "n3_v_0259_1",
+    "num": 259,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -4221,8 +4188,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "For making summer shirts, cotton fabric that is breathable and absorbs sweat well is most suitable."
   },
   {
-    "id": "n3_v_0262_1",
-    "num": 262,
+    "id": "n3_v_0260_1",
+    "num": 260,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -4237,8 +4204,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I read with interest the article about local volunteer activities that appeared in this morning's newspaper."
   },
   {
-    "id": "n3_v_0263_1",
-    "num": 263,
+    "id": "n3_v_0261_1",
+    "num": 261,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -4253,8 +4220,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I got a small cut on my finger from the edge of the paper, so I washed it with water and put on an adhesive bandage."
   },
   {
-    "id": "n3_v_0264_1",
-    "num": 264,
+    "id": "n3_v_0262_1",
+    "num": 262,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -4269,8 +4236,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "To live up to the high expectations from the people around me, I put my all into daily practice."
   },
   {
-    "id": "n3_v_0265_1",
-    "num": 265,
+    "id": "n3_v_0263_1",
+    "num": 263,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -4285,8 +4252,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because I was able to return home safely before it started raining, I was glad I did not have to use an umbrella."
   },
   {
-    "id": "n3_v_0266_1",
-    "num": 266,
+    "id": "n3_v_0264_1",
+    "num": 264,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -4301,8 +4268,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The one year I spent living abroad became a precious experience for me that money cannot buy."
   },
   {
-    "id": "n3_v_0267_1",
-    "num": 267,
+    "id": "n3_v_0265_1",
+    "num": 265,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -4317,8 +4284,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "On the paper handed to me at the reception desk, I carefully filled in my name and address with a black ballpoint pen."
   },
   {
-    "id": "n3_v_0268_1",
-    "num": 268,
+    "id": "n3_v_0266_1",
+    "num": 266,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -4333,8 +4300,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "To commemorate my grandparents' fiftieth wedding anniversary, all the relatives gathered on the weekend and held a celebratory dinner."
   },
   {
-    "id": "n3_v_0269_1",
-    "num": 269,
+    "id": "n3_v_0267_1",
+    "num": 267,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -4349,8 +4316,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The newly bought watch has a function that not only tells time but also records the number of steps."
   },
   {
-    "id": "n3_v_0270_1",
-    "num": 270,
+    "id": "n3_v_0268_1",
+    "num": 268,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -4365,14 +4332,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Even though they came all the way from afar to visit, I was away from home and felt truly sorry for them."
   },
   {
-    "id": "n3_v_0271_1",
-    "num": 271,
+    "id": "n3_v_0269_1",
+    "num": 269,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 10,
+    "page": 9,
     "word": "寄付",
     "reading": "きふ",
     "ruby": "<ruby>寄付<rt>きふ</rt></ruby>",
@@ -4381,14 +4348,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "We decided to collect picture books and children's books we had finished reading and donate them to the local children's library."
   },
   {
-    "id": "n3_v_0272_1",
-    "num": 272,
+    "id": "n3_v_0270_1",
+    "num": 270,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 10,
+    "page": 9,
     "word": "基本",
     "reading": "きほん",
     "ruby": "<ruby>基本<rt>きほん</rt></ruby>",
@@ -4397,8 +4364,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "In any sport, it is important to first firmly master the basic movements through daily practice."
   },
   {
-    "id": "n3_v_0273_1",
-    "num": 273,
+    "id": "n3_v_0271_1",
+    "num": 271,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -4413,8 +4380,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Anyone who has a preference regarding their work location for next year should submit the form by the end of this week."
   },
   {
-    "id": "n3_v_0274_1",
-    "num": 274,
+    "id": "n3_v_0272_1",
+    "num": 272,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -4429,8 +4396,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because I have had a slight touch of a cold since yesterday, I decided to drink warm tea and go to bed early."
   },
   {
-    "id": "n3_v_0275_1",
-    "num": 275,
+    "id": "n3_v_0273_1",
+    "num": 273,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -4445,8 +4412,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Deep in the forest, I found a mushroom of a strange shape I had never seen before and spontaneously took a photo."
   },
   {
-    "id": "n3_v_0276_1",
-    "num": 276,
+    "id": "n3_v_0274_1",
+    "num": 274,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -4461,8 +4428,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The baseball game was played through nine innings, and it was a close contest where nobody knew who would win until the end."
   },
   {
-    "id": "n3_v_0277_1",
-    "num": 277,
+    "id": "n3_v_0275_1",
+    "num": 275,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -4477,8 +4444,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because a new library opened in front of the station, the former library building is being used as a museum."
   },
   {
-    "id": "n3_v_0278_1",
-    "num": 278,
+    "id": "n3_v_0276_1",
+    "num": 276,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -4493,8 +4460,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The batter swung with all his might at the fast ball thrown by the pitcher and sent it flying into the outfield."
   },
   {
-    "id": "n3_v_0279_1",
-    "num": 279,
+    "id": "n3_v_0277_1",
+    "num": 277,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -4509,8 +4476,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because the Japanese classes are divided into grades by level, you can learn comfortably at your own pace."
   },
   {
-    "id": "n3_v_0280_1",
-    "num": 280,
+    "id": "n3_v_0278_1",
+    "num": 278,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -4525,8 +4492,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Next month, I plan to take a one-week summer holiday and travel to a remote island in Okinawa with my family."
   },
   {
-    "id": "n3_v_0281_1",
-    "num": 281,
+    "id": "n3_v_0279_1",
+    "num": 279,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -4541,8 +4508,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "After studying continuously for two hours, I make sure to take a break of about fifteen minutes and drink tea."
   },
   {
-    "id": "n3_v_0282_1",
-    "num": 282,
+    "id": "n3_v_0280_1",
+    "num": 280,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -4557,8 +4524,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "With the spread of the internet, our lives and ways of working have changed rapidly over the past few years."
   },
   {
-    "id": "n3_v_0283_1",
-    "num": 283,
+    "id": "n3_v_0281_1",
+    "num": 281,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -4573,8 +4540,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Just as a dry sponge rapidly absorbs water, children learn new knowledge."
   },
   {
-    "id": "n3_v_0284_1",
-    "num": 284,
+    "id": "n3_v_0282_1",
+    "num": 282,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -4589,8 +4556,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The climber who lost his way in the mountains was safely rescued by a helicopter the following morning."
   },
   {
-    "id": "n3_v_0285_1",
-    "num": 285,
+    "id": "n3_v_0283_1",
+    "num": 283,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -4605,8 +4572,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Basking in the spring sunlight, the tulip sprouts planted in the garden grew rapidly."
   },
   {
-    "id": "n3_v_0286_1",
-    "num": 286,
+    "id": "n3_v_0284_1",
+    "num": 284,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -4621,8 +4588,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Just as the sky grew dark, it suddenly started raining, so I took shelter from the rain under nearby eaves."
   },
   {
-    "id": "n3_v_0287_1",
-    "num": 287,
+    "id": "n3_v_0285_1",
+    "num": 285,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -4637,8 +4604,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "On the day I received my first salary, I invited my parents, who raised me until now, to dinner at a restaurant."
   },
   {
-    "id": "n3_v_0288_1",
-    "num": 288,
+    "id": "n3_v_0286_1",
+    "num": 286,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -4653,8 +4620,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I put the English textbook and notebook to be used in tomorrow's class into my bag before forgetting."
   },
   {
-    "id": "n3_v_0289_1",
-    "num": 289,
+    "id": "n3_v_0287_1",
+    "num": 287,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -4669,8 +4636,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Safe drinking water is supplied every day using water trucks to the region where the drought has continued."
   },
   {
-    "id": "n3_v_0290_1",
-    "num": 290,
+    "id": "n3_v_0288_1",
+    "num": 288,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -4685,8 +4652,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Toward the track and field competition to be held next month, the athletes practice on the field every day."
   },
   {
-    "id": "n3_v_0291_1",
-    "num": 291,
+    "id": "n3_v_0289_1",
+    "num": 289,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -4701,8 +4668,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Admiring the English teacher who was my mentor in high school, I wanted to pursue a career in education in the future too."
   },
   {
-    "id": "n3_v_0292_1",
-    "num": 292,
+    "id": "n3_v_0290_1",
+    "num": 290,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -4717,8 +4684,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I reported to the professor who guided me in my university seminar that my graduation thesis was safely completed."
   },
   {
-    "id": "n3_v_0293_1",
-    "num": 293,
+    "id": "n3_v_0291_1",
+    "num": 291,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -4733,8 +4700,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "To emphasize the particularly important parts in the presentation, I changed the text color to red when making the slides."
   },
   {
-    "id": "n3_v_0294_1",
-    "num": 294,
+    "id": "n3_v_0292_1",
+    "num": 292,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -4749,8 +4716,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Even with people you meet for the first time, you can quickly warm up to each other once you find a common hobby like music or movies."
   },
   {
-    "id": "n3_v_0295_1",
-    "num": 295,
+    "id": "n3_v_0293_1",
+    "num": 293,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -4765,8 +4732,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The environmental conservation research that two universities had been conducting jointly finally achieved great results."
   },
   {
-    "id": "n3_v_0296_1",
-    "num": 296,
+    "id": "n3_v_0294_1",
+    "num": 294,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -4781,8 +4748,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Walking alone along the dark mountain path at night, I felt fear even at the sound of the wind and my legs froze."
   },
   {
-    "id": "n3_v_0297_1",
-    "num": 297,
+    "id": "n3_v_0295_1",
+    "num": 295,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -4797,8 +4764,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "To make the local summer festival a success, people from the shopping street are cooperating to move forward with preparations."
   },
   {
-    "id": "n3_v_0298_1",
-    "num": 298,
+    "id": "n3_v_0296_1",
+    "num": 296,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -4813,8 +4780,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "So that it could withstand the strong winds of a typhoon, we repaired the roof using a more powerful adhesive."
   },
   {
-    "id": "n3_v_0299_1",
-    "num": 299,
+    "id": "n3_v_0297_1",
+    "num": 297,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -4829,8 +4796,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "To take photos in the school library, it is necessary to get permission from a teacher in advance."
   },
   {
-    "id": "n3_v_0300_1",
-    "num": 300,
+    "id": "n3_v_0298_1",
+    "num": 298,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -4845,14 +4812,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I went to the post office in front of the station and mailed a parcel and a letter to a friend living far away."
   },
   {
-    "id": "n3_v_0301_1",
-    "num": 301,
+    "id": "n3_v_0299_1",
+    "num": 299,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 11,
+    "page": 10,
     "word": "巨大",
     "reading": "きょだい",
     "ruby": "<ruby>巨大<rt>きょだい</rt></ruby>",
@@ -4861,14 +4828,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I ate a boxed lunch with my family under the huge tree in the middle of the park."
   },
   {
-    "id": "n3_v_0302_1",
-    "num": 302,
+    "id": "n3_v_0300_1",
+    "num": 300,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 11,
+    "page": 10,
     "word": "器用",
     "reading": "きよう",
     "ruby": "<ruby>器用<rt>きよう</rt></ruby>",
@@ -4877,8 +4844,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "My grandmother is very skillful with her hands and quickly makes pretty dolls using cloth."
   },
   {
-    "id": "n3_v_0303_1",
-    "num": 303,
+    "id": "n3_v_0301_1",
+    "num": 301,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -4893,8 +4860,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Using a cleanly washed piece of white cloth, I polished the window glass and the tabletop until they sparkled."
   },
   {
-    "id": "n3_v_0304_1",
-    "num": 304,
+    "id": "n3_v_0302_1",
+    "num": 302,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -4909,8 +4876,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "By recording what I eat and the number of steps I walk in a notebook every day, I can understand my health condition well."
   },
   {
-    "id": "n3_v_0305_1",
-    "num": 305,
+    "id": "n3_v_0303_1",
+    "num": 303,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -4925,8 +4892,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When I come home from outside, I wash my hands carefully with soap to wash away germs that cause colds."
   },
   {
-    "id": "n3_v_0306_1",
-    "num": 306,
+    "id": "n3_v_0304_1",
+    "num": 304,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -4941,8 +4908,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Three years have passed since my father quit smoking for his health, and now his physical condition has completely improved."
   },
   {
-    "id": "n3_v_0307_1",
-    "num": 307,
+    "id": "n3_v_0305_1",
+    "num": 305,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -4957,8 +4924,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When shopping, I am careful not to exceed the budgeted amount of money in my wallet."
   },
   {
-    "id": "n3_v_0308_1",
-    "num": 308,
+    "id": "n3_v_0306_1",
+    "num": 306,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -4973,8 +4940,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The company's important documents and money are kept inside a locked safe."
   },
   {
-    "id": "n3_v_0309_1",
-    "num": 309,
+    "id": "n3_v_0307_1",
+    "num": 307,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -4989,8 +4956,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because playing with balls and fireworks is prohibited inside this park, we followed the rules and enjoyed a walk."
   },
   {
-    "id": "n3_v_0310_1",
-    "num": 310,
+    "id": "n3_v_0308_1",
+    "num": 308,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -5005,8 +4972,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Even among close friends, lending and borrowing money causes trouble, so I never do it."
   },
   {
-    "id": "n3_v_0311_1",
-    "num": 311,
+    "id": "n3_v_0309_1",
+    "num": 309,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -5021,8 +4988,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because this bridge is made of strong metal, it can be used safely even after decades."
   },
   {
-    "id": "n3_v_0312_1",
-    "num": 312,
+    "id": "n3_v_0310_1",
+    "num": 310,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -5037,8 +5004,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "In my university class, I studied modern Japanese history and learned about people's lives at that time."
   },
   {
-    "id": "n3_v_0313_1",
-    "num": 313,
+    "id": "n3_v_0311_1",
+    "num": 311,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -5053,8 +5020,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I get nervous when presenting in front of a large crowd, but taking a deep breath calms my mind."
   },
   {
-    "id": "n3_v_0314_1",
-    "num": 314,
+    "id": "n3_v_0312_1",
+    "num": 312,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -5069,8 +5036,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The day after going mountain climbing for the first time in a while, my leg muscles hurt and going down the stairs was tough."
   },
   {
-    "id": "n3_v_0315_1",
-    "num": 315,
+    "id": "n3_v_0313_1",
+    "num": 313,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -5085,8 +5052,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "My older sister, who studied economics at university, got a job at a local financial institution after graduation and works at the counter."
   },
   {
-    "id": "n3_v_0316_1",
-    "num": 316,
+    "id": "n3_v_0314_1",
+    "num": 314,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -5096,13 +5063,13 @@ window.JLPT_N3_VOCAB_DATA = [
     "word": "金曜",
     "reading": "きんよう",
     "ruby": "<ruby>金曜<rt>きんよう</rt></ruby>",
-    "meaning": "(abbr) Friday",
+    "meaning": "Friday",
     "ex_ja": "<ruby>毎週<rt>まいしゅう</rt></ruby><ruby>金曜<rt>きんよう</rt></ruby>の<ruby>夜<rt>よる</rt></ruby>は<ruby>家族<rt>かぞく</rt></ruby>みんなでリビングに<ruby>集<rt>あつ</rt></ruby>まり、<ruby>好<rt>す</rt></ruby>きな<ruby>映画<rt>えいが</rt></ruby>を<ruby>見<rt>み</rt></ruby>るのが<ruby>楽<rt>たの</rt></ruby>しみだ。",
     "ex_en": "Every Friday night, the whole family gathers in the living room, and we look forward to watching our favorite movies."
   },
   {
-    "id": "n3_v_0317_1",
-    "num": 317,
+    "id": "n3_v_0315_1",
+    "num": 315,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -5117,8 +5084,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because the bakery in front of the station has reasonable prices and delicious bread, many customers come every morning."
   },
   {
-    "id": "n3_v_0318_1",
-    "num": 318,
+    "id": "n3_v_0316_1",
+    "num": 316,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -5133,8 +5100,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "It is said that next week's city assembly will decide whether to build a new library in the city."
   },
   {
-    "id": "n3_v_0319_1",
-    "num": 319,
+    "id": "n3_v_0317_1",
+    "num": 317,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -5149,8 +5116,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "An engineer with long experience carefully checked the safety of the new machine."
   },
   {
-    "id": "n3_v_0320_1",
-    "num": 320,
+    "id": "n3_v_0318_1",
+    "num": 318,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -5165,8 +5132,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "So that the meeting would go smoothly, the chairperson listened to everyone's opinions in turn."
   },
   {
-    "id": "n3_v_0321_1",
-    "num": 321,
+    "id": "n3_v_0319_1",
+    "num": 319,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -5181,8 +5148,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "In Japan, there is a system of compulsory education in which all children study at elementary and junior high schools."
   },
   {
-    "id": "n3_v_0322_1",
-    "num": 322,
+    "id": "n3_v_0320_1",
+    "num": 320,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -5197,8 +5164,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "If there is anything I feel even slightly doubtful about during class, I make sure to ask the teacher rather than leaving it unresolved."
   },
   {
-    "id": "n3_v_0323_1",
-    "num": 323,
+    "id": "n3_v_0321_1",
+    "num": 321,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -5213,8 +5180,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because I was looking at the map upside down, I ended up walking in the completely opposite direction from my destination."
   },
   {
-    "id": "n3_v_0324_1",
-    "num": 324,
+    "id": "n3_v_0322_1",
+    "num": 322,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -5229,8 +5196,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "From a young age, I was strictly taught manners so as not to rest my elbows on the table or walk around during meals."
   },
   {
-    "id": "n3_v_0325_1",
-    "num": 325,
+    "id": "n3_v_0323_1",
+    "num": 323,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -5245,8 +5212,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "To decide the theme for the school festival, everyone in the class had earnest discussions until after school."
   },
   {
-    "id": "n3_v_0326_1",
-    "num": 326,
+    "id": "n3_v_0324_1",
+    "num": 324,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -5256,13 +5223,13 @@ window.JLPT_N3_VOCAB_DATA = [
     "word": "銀",
     "reading": "ぎん",
     "ruby": "<ruby>銀<rt>ぎん</rt></ruby>",
-    "meaning": "(1) silver; silver coin; silver paint",
+    "meaning": "silver; silver coin; silver paint",
     "ex_ja": "きれいに<ruby>磨<rt>みが</rt></ruby>いた<ruby>銀<rt>ぎん</rt></ruby>のスプーンが、<ruby>明<rt>あか</rt></ruby>るい<ruby>光<rt>ひかり</rt></ruby>を<ruby>受<rt>う</rt></ruby>けてきらきら<ruby>光<rt>ひか</rt></ruby>っていた。",
     "ex_en": "The cleanly polished silver spoon was shining brightly in the bright light."
   },
   {
-    "id": "n3_v_0327_1",
-    "num": 327,
+    "id": "n3_v_0325_1",
+    "num": 325,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -5277,8 +5244,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "While gazing at the beautiful autumn leaves, my grandfather jotted down a haiku verse in his notebook."
   },
   {
-    "id": "n3_v_0328_1",
-    "num": 328,
+    "id": "n3_v_0326_1",
+    "num": 326,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -5293,8 +5260,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "If it is for a hobby I truly love, waking up early and going out is no trouble at all."
   },
   {
-    "id": "n3_v_0329_1",
-    "num": 329,
+    "id": "n3_v_0327_1",
+    "num": 327,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -5309,8 +5276,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Touching my hair when I am thinking about something has been a habit of mine for a long time."
   },
   {
-    "id": "n3_v_0330_1",
-    "num": 330,
+    "id": "n3_v_0328_1",
+    "num": 328,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -5325,14 +5292,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "To water the flower bed in the garden, I connected a long rubber tube to the water faucet and let the water flow."
   },
   {
-    "id": "n3_v_0331_1",
-    "num": 331,
+    "id": "n3_v_0329_1",
+    "num": 329,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 12,
+    "page": 11,
     "word": "苦痛",
     "reading": "くつう",
     "ruby": "<ruby>苦痛<rt>くつう</rt></ruby>",
@@ -5341,14 +5308,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Unable to bear the severe pain in my tooth, I rushed to the neighborhood dental clinic first thing in the morning to be examined."
   },
   {
-    "id": "n3_v_0332_1",
-    "num": 332,
+    "id": "n3_v_0330_1",
+    "num": 330,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 12,
+    "page": 11,
     "word": "区別",
     "reading": "くべつ",
     "ruby": "<ruby>区別<rt>くべつ</rt></ruby>",
@@ -5357,8 +5324,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because the twin sisters look and sound exactly alike, people meeting them for the first time can hardly tell them apart."
   },
   {
-    "id": "n3_v_0333_1",
-    "num": 333,
+    "id": "n3_v_0331_1",
+    "num": 331,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -5373,8 +5340,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "On tomorrow's excursion, we will divide into groups of five and tour the museum in each group."
   },
   {
-    "id": "n3_v_0334_1",
-    "num": 334,
+    "id": "n3_v_0332_1",
+    "num": 332,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -5389,8 +5356,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "An association formed by local farmers opened a market selling freshly harvested vegetables directly."
   },
   {
-    "id": "n3_v_0335_1",
-    "num": 335,
+    "id": "n3_v_0333_1",
+    "num": 333,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -5405,8 +5372,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Since it is about a ten-minute walk from my house to the station, it makes for just the right exercise every morning."
   },
   {
-    "id": "n3_v_0336_1",
-    "num": 336,
+    "id": "n3_v_0334_1",
+    "num": 334,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -5421,8 +5388,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Away from busy city life, I am enjoying a peaceful livelihood in the countryside rich in nature."
   },
   {
-    "id": "n3_v_0337_1",
-    "num": 337,
+    "id": "n3_v_0335_1",
+    "num": 335,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -5437,8 +5404,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "As the end of December approaches, the town becomes lively with people shopping for New Year's."
   },
   {
-    "id": "n3_v_0338_1",
-    "num": 338,
+    "id": "n3_v_0336_1",
+    "num": 336,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -5453,8 +5420,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "It is surely because he experienced many hardships when he was young that he can be kind to everyone now."
   },
   {
-    "id": "n3_v_0339_1",
-    "num": 339,
+    "id": "n3_v_0337_1",
+    "num": 337,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -5469,8 +5436,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When learning a new kanji, I write down and memorize both the Chinese and native Japanese readings in my notebook."
   },
   {
-    "id": "n3_v_0340_1",
-    "num": 340,
+    "id": "n3_v_0338_1",
+    "num": 338,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -5485,8 +5452,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "An evacuation drill was conducted at school so that we can act calmly when an earthquake or fire occurs."
   },
   {
-    "id": "n3_v_0341_1",
-    "num": 341,
+    "id": "n3_v_0339_1",
+    "num": 339,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -5501,8 +5468,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "At a small bookstore on my trip, I happened to run into a close friend from my student days by chance, and we were both surprised."
   },
   {
-    "id": "n3_v_0342_1",
-    "num": 342,
+    "id": "n3_v_0340_1",
+    "num": 340,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -5517,8 +5484,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "To move the plan forward smoothly, we decided concretely who will do what and by when."
   },
   {
-    "id": "n3_v_0343_1",
-    "num": 343,
+    "id": "n3_v_0341_1",
+    "num": 341,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -5533,8 +5500,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "So I could easily find my car in the wide parking lot, I remembered the nearby number as a landmark."
   },
   {
-    "id": "n3_v_0344_1",
-    "num": 344,
+    "id": "n3_v_0342_1",
+    "num": 342,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -5549,8 +5516,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Rising early at six o'clock every morning and taking a walk with my dog in the cool air is my daily routine."
   },
   {
-    "id": "n3_v_0345_1",
-    "num": 345,
+    "id": "n3_v_0343_1",
+    "num": 343,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -5565,8 +5532,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The books I bought this month came to five volumes in all, and the cost was a total of about six thousand yen."
   },
   {
-    "id": "n3_v_0346_1",
-    "num": 346,
+    "id": "n3_v_0344_1",
+    "num": 344,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -5581,8 +5548,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I have deep respect for the teacher who worked for this town for a long time."
   },
   {
-    "id": "n3_v_0347_1",
-    "num": 347,
+    "id": "n3_v_0345_1",
+    "num": 345,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -5597,8 +5564,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "My father has now taken over the small bakery started by my grandfather, and the family runs it harmoniously together."
   },
   {
-    "id": "n3_v_0348_1",
-    "num": 348,
+    "id": "n3_v_0346_1",
+    "num": 346,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -5613,8 +5580,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "To make our summer vacation trip fulfilling, our family drew up a detailed plan a month in advance."
   },
   {
-    "id": "n3_v_0349_1",
-    "num": 349,
+    "id": "n3_v_0347_1",
+    "num": 347,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -5629,8 +5596,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Since the new station building was completed, shoppers have increased, and business conditions across the whole town have gradually improved."
   },
   {
-    "id": "n3_v_0350_1",
-    "num": 350,
+    "id": "n3_v_0348_1",
+    "num": 348,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -5645,8 +5612,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "My experience working in customer service at a part-time job has been greatly useful even after entering the workforce."
   },
   {
-    "id": "n3_v_0351_1",
-    "num": 351,
+    "id": "n3_v_0349_1",
+    "num": 349,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -5661,8 +5628,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Recently, there is a tendency for more people to take care of their health and eat lots of vegetables."
   },
   {
-    "id": "n3_v_0352_1",
-    "num": 352,
+    "id": "n3_v_0350_1",
+    "num": 350,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -5677,8 +5644,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because a strong typhoon is approaching, a warning was issued telling people not to go outside."
   },
   {
-    "id": "n3_v_0353_1",
-    "num": 353,
+    "id": "n3_v_0351_1",
+    "num": 351,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -5693,8 +5660,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "While calculating the prices of items in my shopping basket in my head, I selected them so they would stay within budget."
   },
   {
-    "id": "n3_v_0354_1",
-    "num": 354,
+    "id": "n3_v_0352_1",
+    "num": 352,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -5709,8 +5676,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "In the popular TV drama, a clever detective solves difficult cases."
   },
   {
-    "id": "n3_v_0355_1",
-    "num": 355,
+    "id": "n3_v_0353_1",
+    "num": 353,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -5725,8 +5692,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Looking at the notice at the station ticket gate, I learned that the train departure time had been changed."
   },
   {
-    "id": "n3_v_0356_1",
-    "num": 356,
+    "id": "n3_v_0354_1",
+    "num": 354,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -5741,8 +5708,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Before signing the contract for the apartment I am newly renting, I checked the rent and rules once more."
   },
   {
-    "id": "n3_v_0357_1",
-    "num": 357,
+    "id": "n3_v_0355_1",
+    "num": 355,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -5757,8 +5724,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "This bus goes via City Hall and then goes to the large hospital in front of the station."
   },
   {
-    "id": "n3_v_0358_1",
-    "num": 358,
+    "id": "n3_v_0356_1",
+    "num": 356,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -5773,8 +5740,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "If you do thorough warm-up exercises before a soccer match, you can prevent unexpected injuries."
   },
   {
-    "id": "n3_v_0359_1",
-    "num": 359,
+    "id": "n3_v_0357_1",
+    "num": 357,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -5789,8 +5756,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Every morning my older sister carefully puts on makeup in front of the mirror and then goes to work wearing her favorite clothes."
   },
   {
-    "id": "n3_v_0360_1",
-    "num": 360,
+    "id": "n3_v_0358_1",
+    "num": 358,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -5805,14 +5772,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "My grandfather, who was said to be stingy because he spent no money on himself, donated many books to the library."
   },
   {
-    "id": "n3_v_0361_1",
-    "num": 361,
+    "id": "n3_v_0359_1",
+    "num": 359,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 13,
+    "page": 12,
     "word": "結果",
     "reading": "けっか",
     "ruby": "<ruby>結果<rt>けっか</rt></ruby>",
@@ -5821,14 +5788,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "As a result of continuing to practice every single day without fail, I was able to win a prize in this year's piano competition."
   },
   {
-    "id": "n3_v_0362_1",
-    "num": 362,
+    "id": "n3_v_0360_1",
+    "num": 360,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 13,
+    "page": 12,
     "word": "欠陥",
     "reading": "けっかん",
     "ruby": "<ruby>欠陥<rt>けっかん</rt></ruby>",
@@ -5837,8 +5804,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Strict inspections are carried out so that not even a small defect is found in products made at the factory."
   },
   {
-    "id": "n3_v_0363_1",
-    "num": 363,
+    "id": "n3_v_0361_1",
+    "num": 361,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -5853,8 +5820,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I hesitated for thirty minutes over which clothes to wear, but after all I went with my usual white shirt and jeans."
   },
   {
-    "id": "n3_v_0364_1",
-    "num": 364,
+    "id": "n3_v_0362_1",
+    "num": 362,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -5869,8 +5836,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Firmly making up my mind to pass next year's exam without fail, I decided to wake up an hour earlier every morning."
   },
   {
-    "id": "n3_v_0365_1",
-    "num": 365,
+    "id": "n3_v_0363_1",
+    "num": 363,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -5885,8 +5852,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because I developed a fever, I called my teacher early in the morning to report that I would be absent from today's class."
   },
   {
-    "id": "n3_v_0366_1",
-    "num": 366,
+    "id": "n3_v_0364_1",
+    "num": 364,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -5901,8 +5868,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The host city for next year's national tournament was finally decided by yesterday's committee vote."
   },
   {
-    "id": "n3_v_0367_1",
-    "num": 367,
+    "id": "n3_v_0365_1",
+    "num": 365,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -5917,8 +5884,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Since everyone has strengths and weaknesses, it is important to help one another and move work forward together."
   },
   {
-    "id": "n3_v_0368_1",
-    "num": 368,
+    "id": "n3_v_0366_1",
+    "num": 366,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -5933,8 +5900,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "We continued the meeting for two hours, but we still could not reach a conclusion."
   },
   {
-    "id": "n3_v_0369_1",
-    "num": 369,
+    "id": "n3_v_0367_1",
+    "num": 367,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -5949,8 +5916,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "At the entrance of the movie theater, I picked up the admission ticket I had reserved and bought a drink before it started."
   },
   {
-    "id": "n3_v_0370_1",
-    "num": 370,
+    "id": "n3_v_0368_1",
+    "num": 368,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -5965,8 +5932,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Over the weekend, the whole family drove to a famous hot spring resort in the neighboring prefecture."
   },
   {
-    "id": "n3_v_0371_1",
-    "num": 371,
+    "id": "n3_v_0369_1",
+    "num": 369,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -5981,8 +5948,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Three new bakeries and cafes opened in a row near the station and have become quite a hot topic."
   },
   {
-    "id": "n3_v_0372_1",
-    "num": 372,
+    "id": "n3_v_0370_1",
+    "num": 370,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -5997,8 +5964,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I got into a quarrel with my younger brother over something trivial, but we completely made up before dinner."
   },
   {
-    "id": "n3_v_0373_1",
-    "num": 373,
+    "id": "n3_v_0371_1",
+    "num": 371,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -6013,8 +5980,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Opinions on that issue are divided even among experts, and discussions are still continuing."
   },
   {
-    "id": "n3_v_0374_1",
-    "num": 374,
+    "id": "n3_v_0372_1",
+    "num": 372,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -6029,8 +5996,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "So that I can live healthily and energetically forever, I strive for well-balanced meals and sleep."
   },
   {
-    "id": "n3_v_0375_1",
-    "num": 375,
+    "id": "n3_v_0373_1",
+    "num": 373,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -6045,8 +6012,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "At my annual health checkup, I had a blood examination and confirmed that there was nothing wrong with my body."
   },
   {
-    "id": "n3_v_0376_1",
-    "num": 376,
+    "id": "n3_v_0374_1",
+    "num": 374,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -6061,8 +6028,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "To make it easier to cross to the other bank of the river, a new bridge is scheduled to be constructed by next year."
   },
   {
-    "id": "n3_v_0377_1",
-    "num": 377,
+    "id": "n3_v_0375_1",
+    "num": 375,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -6077,8 +6044,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "My older brother is studying architecture at university and says he wants to design earthquake-resistant, livable houses in the future."
   },
   {
-    "id": "n3_v_0378_1",
-    "num": 378,
+    "id": "n3_v_0376_1",
+    "num": 376,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -6093,8 +6060,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Based on the valuable feedback received from customers, we began considering a review of our services."
   },
   {
-    "id": "n3_v_0379_1",
-    "num": 379,
+    "id": "n3_v_0377_1",
+    "num": 377,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -6109,8 +6076,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Having no idea at all where my dropped glove could be, I searched along the path I had walked once more."
   },
   {
-    "id": "n3_v_0380_1",
-    "num": 380,
+    "id": "n3_v_0378_1",
+    "num": 378,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -6125,8 +6092,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "On the night before a day off I tend to stay up late, but I try to wake up at the same time the next morning as much as possible."
   },
   {
-    "id": "n3_v_0381_1",
-    "num": 381,
+    "id": "n3_v_0379_1",
+    "num": 379,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -6141,8 +6108,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "That popular novel is divided into two books, part one and part two, and I finished reading it to the end over the weekend."
   },
   {
-    "id": "n3_v_0382_1",
-    "num": 382,
+    "id": "n3_v_0380_1",
+    "num": 380,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -6157,8 +6124,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because autumn has nice weather and is the perfect season for appreciating fine art, I went to an art museum on the weekend."
   },
   {
-    "id": "n3_v_0383_1",
-    "num": 383,
+    "id": "n3_v_0381_1",
+    "num": 381,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -6173,8 +6140,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The play our class put on at the school festival was very well liked by the people who came to watch."
   },
   {
-    "id": "n3_v_0384_1",
-    "num": 384,
+    "id": "n3_v_0382_1",
+    "num": 382,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -6189,8 +6156,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "At the large theater newly built in front of the station, I watched a stage performance by a famous theater troupe from overseas."
   },
   {
-    "id": "n3_v_0385_1",
-    "num": 385,
+    "id": "n3_v_0383_1",
+    "num": 383,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -6205,8 +6172,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because there is an all-hands meeting at the company every Monday morning, I go to work a little earlier than usual."
   },
   {
-    "id": "n3_v_0386_1",
-    "num": 386,
+    "id": "n3_v_0384_1",
+    "num": 384,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -6221,8 +6188,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Since there is a limit to the amount of work you can do alone, it is better to consult the people around you early."
   },
   {
-    "id": "n3_v_0387_1",
-    "num": 387,
+    "id": "n3_v_0385_1",
+    "num": 385,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -6237,8 +6204,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because cards cannot be used at that old shop, I withdrew cash at the bank before going shopping."
   },
   {
-    "id": "n3_v_0388_1",
-    "num": 388,
+    "id": "n3_v_0386_1",
+    "num": 386,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -6253,8 +6220,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "There are many languages in the world, but I think the feeling of caring for others is the same in every country."
   },
   {
-    "id": "n3_v_0389_1",
-    "num": 389,
+    "id": "n3_v_0387_1",
+    "num": 387,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -6269,8 +6236,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Since the current time is three o'clock sharp in the afternoon, we will now take a ten-minute break."
   },
   {
-    "id": "n3_v_0390_1",
-    "num": 390,
+    "id": "n3_v_0388_1",
+    "num": 388,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -6285,14 +6252,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Water droplets forming on window glass on winter mornings is a phenomenon in which room steam is cooled by the cold outside air."
   },
   {
-    "id": "n3_v_0391_1",
-    "num": 391,
+    "id": "n3_v_0389_1",
+    "num": 389,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 14,
+    "page": 13,
     "word": "現実",
     "reading": "げんじつ",
     "ruby": "<ruby>現実<rt>げんじつ</rt></ruby>",
@@ -6301,14 +6268,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The dream I had envisioned since childhood finally became a reality, and I was able to own my own shop."
   },
   {
-    "id": "n3_v_0392_1",
-    "num": 392,
+    "id": "n3_v_0390_1",
+    "num": 390,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 14,
+    "page": 13,
     "word": "現状",
     "reading": "げんじょう",
     "ruby": "<ruby>現状<rt>げんじょう</rt></ruby>",
@@ -6317,8 +6284,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "After first accurately learning the current condition of the company, everyone thought about the next plan."
   },
   {
-    "id": "n3_v_0393_1",
-    "num": 393,
+    "id": "n3_v_0391_1",
+    "num": 391,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -6333,8 +6300,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "In modern society, smartphones are widely used, and you can immediately contact people who are far away."
   },
   {
-    "id": "n3_v_0394_1",
-    "num": 394,
+    "id": "n3_v_0392_1",
+    "num": 392,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -6349,8 +6316,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "At the construction site where a new building is being built, workers were working wearing helmets."
   },
   {
-    "id": "n3_v_0395_1",
-    "num": 395,
+    "id": "n3_v_0393_1",
+    "num": 393,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -6365,8 +6332,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "That novel written about memories of high school love is very popular among young people."
   },
   {
-    "id": "n3_v_0396_1",
-    "num": 396,
+    "id": "n3_v_0394_1",
+    "num": 394,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -6381,8 +6348,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Reaching a covered bus stop right before it started raining was truly good fortune, I think."
   },
   {
-    "id": "n3_v_0397_1",
-    "num": 397,
+    "id": "n3_v_0395_1",
+    "num": 395,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -6397,8 +6364,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I went to listen to a lecture by a famous astronaut held at the civic center, and my interest in space deepened."
   },
   {
-    "id": "n3_v_0398_1",
-    "num": 398,
+    "id": "n3_v_0396_1",
+    "num": 396,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -6413,8 +6380,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Once I started stretching every night before bed, the effect of relieving my stiff shoulders appeared."
   },
   {
-    "id": "n3_v_0399_1",
-    "num": 399,
+    "id": "n3_v_0397_1",
+    "num": 397,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -6429,8 +6396,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "To buy a drink, I took two 100-yen coins out of my wallet."
   },
   {
-    "id": "n3_v_0400_1",
-    "num": 400,
+    "id": "n3_v_0398_1",
+    "num": 398,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -6445,8 +6412,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because that watch was a very high-priced item, I put it in its special box and stored it carefully so as not to break it."
   },
   {
-    "id": "n3_v_0401_1",
-    "num": 401,
+    "id": "n3_v_0399_1",
+    "num": 399,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -6461,8 +6428,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "After the practice match ended, we exchanged commemorative badges with the players of the opposing team and praised each other's good fight."
   },
   {
-    "id": "n3_v_0402_1",
-    "num": 402,
+    "id": "n3_v_0400_1",
+    "num": 400,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -6477,8 +6444,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "To quickly deliver a birthday present to my friend living overseas, I sent it by airmail from the post office."
   },
   {
-    "id": "n3_v_0403_1",
-    "num": 403,
+    "id": "n3_v_0401_1",
+    "num": 401,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -6493,8 +6460,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The spectacle of cherry blossoms in full bloom looked down upon from the top of the mountain was breathtakingly beautiful and unforgettable."
   },
   {
-    "id": "n3_v_0404_1",
-    "num": 404,
+    "id": "n3_v_0402_1",
+    "num": 402,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -6509,8 +6476,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "For contributing to local beautification activities over many years, a letter of appreciation was presented to the neighborhood association president by the mayor."
   },
   {
-    "id": "n3_v_0405_1",
-    "num": 405,
+    "id": "n3_v_0403_1",
+    "num": 403,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -6525,8 +6492,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "In the soccer match, our team scored a point with a fast attack."
   },
   {
-    "id": "n3_v_0406_1",
-    "num": 406,
+    "id": "n3_v_0404_1",
+    "num": 404,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -6541,8 +6508,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Drawn by the advertisement for a new exhibition I saw hanging in the train, I visited the art museum on the weekend."
   },
   {
-    "id": "n3_v_0407_1",
-    "num": 407,
+    "id": "n3_v_0405_1",
+    "num": 405,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -6557,8 +6524,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Even after graduating from university, I continue warm friendships with my peers from that time, and we gather once a year."
   },
   {
-    "id": "n3_v_0408_1",
-    "num": 408,
+    "id": "n3_v_0406_1",
+    "num": 406,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -6573,8 +6540,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I couldn't decide whether to go to the mountains or the sea, so in the end I decided on the latter, going to the sea."
   },
   {
-    "id": "n3_v_0409_1",
-    "num": 409,
+    "id": "n3_v_0407_1",
+    "num": 407,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -6589,8 +6556,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "This orchestra is composed not only of professional musicians, but also of local students and office workers."
   },
   {
-    "id": "n3_v_0410_1",
-    "num": 410,
+    "id": "n3_v_0408_1",
+    "num": 408,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -6605,8 +6572,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Thanks to using the newly opened expressway, we arrived at our destination in half the usual time."
   },
   {
-    "id": "n3_v_0411_1",
-    "num": 411,
+    "id": "n3_v_0409_1",
+    "num": 409,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -6621,8 +6588,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When a disaster occurs, it is important not to panic, but to check the safety of your surroundings and act calmly."
   },
   {
-    "id": "n3_v_0412_1",
-    "num": 412,
+    "id": "n3_v_0410_1",
+    "num": 410,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -6637,8 +6604,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "At the small workshop near my grandfather's house, craftsmen make furniture by hand every day."
   },
   {
-    "id": "n3_v_0413_1",
-    "num": 413,
+    "id": "n3_v_0411_1",
+    "num": 411,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -6653,8 +6620,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Being able to eat meals together with my whole family in good health is my greatest happiness."
   },
   {
-    "id": "n3_v_0414_1",
-    "num": 414,
+    "id": "n3_v_0412_1",
+    "num": 412,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -6669,8 +6636,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "So that the children would not quarrel over turns in the game, we decided the order fairly by rock-paper-scissors."
   },
   {
-    "id": "n3_v_0415_1",
-    "num": 415,
+    "id": "n3_v_0413_1",
+    "num": 413,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -6685,8 +6652,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "As destinations for next year's company trip, two places, Hokkaido and Kyushu, have been nominated as candidates."
   },
   {
-    "id": "n3_v_0416_1",
-    "num": 416,
+    "id": "n3_v_0414_1",
+    "num": 414,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -6701,8 +6668,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When deciding the schedule for an event, we make sure to fully take the participants' convenience into account."
   },
   {
-    "id": "n3_v_0417_1",
-    "num": 417,
+    "id": "n3_v_0415_1",
+    "num": 415,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -6717,8 +6684,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When you feel nervous, repeating slow, deep breaths calms down your pounding heart."
   },
   {
-    "id": "n3_v_0418_1",
-    "num": 418,
+    "id": "n3_v_0416_1",
+    "num": 416,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -6733,8 +6700,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "During the Obon holiday, I returned to my beloved hometown for the first time in a while and spent a fun time with my parents and old friends."
   },
   {
-    "id": "n3_v_0419_1",
-    "num": 419,
+    "id": "n3_v_0417_1",
+    "num": 417,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -6749,8 +6716,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When I was in elementary school, I liked reading stories aloud in Japanese language class and always raised my hand actively."
   },
   {
-    "id": "n3_v_0420_1",
-    "num": 420,
+    "id": "n3_v_0418_1",
+    "num": 418,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -6765,14 +6732,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "After class ended, the student on duty cleanly erased the writing on the blackboard and prepared for the next period."
   },
   {
-    "id": "n3_v_0421_1",
-    "num": 421,
+    "id": "n3_v_0419_1",
+    "num": 419,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 15,
+    "page": 14,
     "word": "克服",
     "reading": "こくふく",
     "ruby": "<ruby>克服<rt>こくふく</rt></ruby>",
@@ -6781,14 +6748,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I used to be bad with high places, but by practicing little by little every day, I finally overcame that weakness."
   },
   {
-    "id": "n3_v_0422_1",
-    "num": 422,
+    "id": "n3_v_0420_1",
+    "num": 420,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 15,
+    "page": 14,
     "word": "国民",
     "reading": "こくみん",
     "ruby": "<ruby>国民<rt>こくみん</rt></ruby>",
@@ -6797,8 +6764,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The sight of national team athletes excelling at the international sports tournament gave courage and excitement to many citizens."
   },
   {
-    "id": "n3_v_0423_1",
-    "num": 423,
+    "id": "n3_v_0421_1",
+    "num": 421,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -6813,8 +6780,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "On this vast land, plenty of grains such as wheat and corn are harvested every year."
   },
   {
-    "id": "n3_v_0424_1",
-    "num": 424,
+    "id": "n3_v_0422_1",
+    "num": 422,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -6829,8 +6796,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "From here on, the road gets narrow and cars cannot pass, so let's get off our bicycles and walk."
   },
   {
-    "id": "n3_v_0425_1",
-    "num": 425,
+    "id": "n3_v_0423_1",
+    "num": 423,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -6845,8 +6812,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When I suddenly lifted the heavy luggage, my lower back started hurting."
   },
   {
-    "id": "n3_v_0426_1",
-    "num": 426,
+    "id": "n3_v_0424_1",
+    "num": 424,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -6861,8 +6828,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because the washing machine we had used for many years suddenly broke down and stopped working, we called a repair person to fix it."
   },
   {
-    "id": "n3_v_0427_1",
-    "num": 427,
+    "id": "n3_v_0425_1",
+    "num": 425,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -6877,8 +6844,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Personal information such as names and addresses is carefully protected so that other people cannot see it."
   },
   {
-    "id": "n3_v_0428_1",
-    "num": 428,
+    "id": "n3_v_0426_1",
+    "num": 426,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -6893,8 +6860,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Precious historical buildings are carefully protected for future generations as important assets of the nation."
   },
   {
-    "id": "n3_v_0429_1",
-    "num": 429,
+    "id": "n3_v_0427_1",
+    "num": 427,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -6909,8 +6876,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Yesterday I had a quarrel with my friend over a small thing, but this morning we made up with smiles."
   },
   {
-    "id": "n3_v_0430_1",
-    "num": 430,
+    "id": "n3_v_0428_1",
+    "num": 428,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -6925,8 +6892,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When riding an international train running through Europe, you can sometimes cross national borders without showing your passport."
   },
   {
-    "id": "n3_v_0431_1",
-    "num": 431,
+    "id": "n3_v_0429_1",
+    "num": 429,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -6941,8 +6908,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because I fell while skiing and fractured my arm, I went to the hospital for about a month."
   },
   {
-    "id": "n3_v_0432_1",
-    "num": 432,
+    "id": "n3_v_0430_1",
+    "num": 430,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -6957,8 +6924,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When I opened the parcel that arrived from my mother in the countryside, it was filled with homemade jam and fresh fruit."
   },
   {
-    "id": "n3_v_0433_1",
-    "num": 433,
+    "id": "n3_v_0431_1",
+    "num": 431,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -6973,8 +6940,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Just as there is the proverb \"Failure is the stepping stone to success,\" I want to keep doing my best without giving up even when things don't go well."
   },
   {
-    "id": "n3_v_0434_1",
-    "num": 434,
+    "id": "n3_v_0432_1",
+    "num": 432,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -6989,8 +6956,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Putting wheat flour, eggs, and milk into a bowl and mixing them well, I baked fluffy pancakes."
   },
   {
-    "id": "n3_v_0435_1",
-    "num": 435,
+    "id": "n3_v_0433_1",
+    "num": 433,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -7005,8 +6972,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because this library has many rare materials on local history, I use it often."
   },
   {
-    "id": "n3_v_0436_1",
-    "num": 436,
+    "id": "n3_v_0434_1",
+    "num": 434,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -7021,8 +6988,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because people's preferences differ on the amount of sugar and milk in coffee, we made it so everyone can add their own."
   },
   {
-    "id": "n3_v_0437_1",
-    "num": 437,
+    "id": "n3_v_0435_1",
+    "num": 435,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -7037,8 +7004,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Using wheat grown in the wide fields of Hokkaido, we bake freshly baked fragrant bread every morning."
   },
   {
-    "id": "n3_v_0438_1",
-    "num": 438,
+    "id": "n3_v_0436_1",
+    "num": 436,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -7053,8 +7020,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "We built a small wooden shed in the corner of the garden to store shovels and watering cans used for gardening."
   },
   {
-    "id": "n3_v_0439_1",
-    "num": 439,
+    "id": "n3_v_0437_1",
+    "num": 437,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -7069,8 +7036,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "These books lined up on the desk were all borrowed from the library to write next week's report."
   },
   {
-    "id": "n3_v_0440_1",
-    "num": 440,
+    "id": "n3_v_0438_1",
+    "num": 438,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -7085,8 +7052,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When I was an elementary school student, every day after school I played ball with friends at the neighborhood park until it got dark."
   },
   {
-    "id": "n3_v_0441_1",
-    "num": 441,
+    "id": "n3_v_0439_1",
+    "num": 439,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -7101,8 +7068,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because I made many careless mistakes on the last test, this time I made sure to take plenty of time to review my answers."
   },
   {
-    "id": "n3_v_0442_1",
-    "num": 442,
+    "id": "n3_v_0440_1",
+    "num": 440,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -7117,8 +7084,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Making use of the lessons learned this time, from now on I want to devise ways to give even clearer explanations."
   },
   {
-    "id": "n3_v_0443_1",
-    "num": 443,
+    "id": "n3_v_0441_1",
+    "num": 441,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -7133,8 +7100,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The amusement park during the holiday weekend was crowded everywhere with families, but the weather was nice and it was very fun."
   },
   {
-    "id": "n3_v_0444_1",
-    "num": 444,
+    "id": "n3_v_0442_1",
+    "num": 442,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -7149,8 +7116,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I am truly grateful to my mother, who prepared so many dishes all by herself since morning."
   },
   {
-    "id": "n3_v_0445_1",
-    "num": 445,
+    "id": "n3_v_0443_1",
+    "num": 443,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -7165,8 +7132,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "No matter how great a difficulty we run into, if we join forces with our teammates we will surely be able to overcome it."
   },
   {
-    "id": "n3_v_0446_1",
-    "num": 446,
+    "id": "n3_v_0444_1",
+    "num": 444,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -7181,8 +7148,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Even in an era when science and technology have developed like today, we are often amazed by the magnitude of nature's power."
   },
   {
-    "id": "n3_v_0447_1",
-    "num": 447,
+    "id": "n3_v_0445_1",
+    "num": 445,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -7197,8 +7164,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Whenever I meet neighbors on the street, I always greet them with a cheerful \"Hello.\""
   },
   {
-    "id": "n3_v_0448_1",
-    "num": 448,
+    "id": "n3_v_0446_1",
+    "num": 446,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -7213,8 +7180,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "My older sister and her partner, who had been dating for many years, finally got engaged and will hold their wedding next spring."
   },
   {
-    "id": "n3_v_0449_1",
-    "num": 449,
+    "id": "n3_v_0447_1",
+    "num": 447,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -7229,8 +7196,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The trains stopped because of the sudden heavy rain, and the inside of the station was in confusion for a while."
   },
   {
-    "id": "n3_v_0450_1",
-    "num": 450,
+    "id": "n3_v_0448_1",
+    "num": 448,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -7245,14 +7212,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Checking the meaning carefully word by word while looking up in a dictionary, I read the picture book written in English to the end."
   },
   {
-    "id": "n3_v_0451_1",
-    "num": 451,
+    "id": "n3_v_0449_1",
+    "num": 449,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 16,
+    "page": 15,
     "word": "豪華",
     "reading": "ごうか",
     "ruby": "<ruby>豪華<rt>ごうか</rt></ruby>",
@@ -7261,14 +7228,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "At the party my family threw for me on the night of my birthday, gorgeous dishes were lined up on the table."
   },
   {
-    "id": "n3_v_0452_1",
-    "num": 452,
+    "id": "n3_v_0450_1",
+    "num": 450,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 16,
+    "page": 15,
     "word": "合格",
     "reading": "ごうかく",
     "ruby": "<ruby>合格<rt>ごうかく</rt></ruby>",
@@ -7277,8 +7244,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because I studied very hard every day for half a year, I safely passed the Japanese exam."
   },
   {
-    "id": "n3_v_0453_1",
-    "num": 453,
+    "id": "n3_v_0451_1",
+    "num": 451,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -7293,24 +7260,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When I totaled the prices of the vegetables and fruits in the basket, it came to two thousand yen, right on budget."
   },
   {
-    "id": "n3_v_0454_1",
-    "num": 454,
-    "cat_id": 1,
-    "cat_name": "名詞 [中級重要]",
-    "cat_short": "名詞",
-    "cat_group": "中級語彙マスター",
-    "color": "blue",
-    "page": 16,
-    "word": "強盗",
-    "reading": "ごうとう",
-    "ruby": "<ruby>強盗<rt>ごうとう</rt></ruby>",
-    "meaning": "robbery; burglary",
-    "ex_ja": "<ruby>宝石<rt>ほうせき</rt></ruby><ruby>店<rt>てん</rt></ruby>に<ruby>押<rt>お</rt></ruby>し<ruby>入<rt>い</rt></ruby>った<ruby>強盗<rt>ごうとう</rt></ruby>が、<ruby>駆<rt>か</rt></ruby>けつけた<ruby>警察官<rt>けいさつかん</rt></ruby>によってその<ruby>場<rt>ば</rt></ruby>ですぐに<ruby>取<rt>と</rt></ruby>り<ruby>押<rt>お</rt></ruby>さえられた。",
-    "ex_en": "A burglar who broke into a jewelry store was immediately apprehended on the spot by police officers who rushed to the scene."
-  },
-  {
-    "id": "n3_v_0455_1",
-    "num": 455,
+    "id": "n3_v_0452_1",
+    "num": 452,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -7325,8 +7276,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because I caused a misunderstanding by not explaining enough, I immediately called to explain my true intentions."
   },
   {
-    "id": "n3_v_0456_1",
-    "num": 456,
+    "id": "n3_v_0453_1",
+    "num": 453,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -7341,8 +7292,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "To work as an interpreter in the future, I am earnestly studying English and French in university language study classes."
   },
   {
-    "id": "n3_v_0457_1",
-    "num": 457,
+    "id": "n3_v_0454_1",
+    "num": 454,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -7357,8 +7308,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "This is a very ordinary everyday event, yet it became a very precious memory."
   },
   {
-    "id": "n3_v_0458_1",
-    "num": 458,
+    "id": "n3_v_0455_1",
+    "num": 455,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -7373,8 +7324,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "If you neglect daily light cleaning, dust and grime will soon accumulate in the room corners and on shelves."
   },
   {
-    "id": "n3_v_0459_1",
-    "num": 459,
+    "id": "n3_v_0456_1",
+    "num": 456,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -7389,8 +7340,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because it is a season with a large difference in temperature between day and night, it is reassuring to bring a light jacket when going out."
   },
   {
-    "id": "n3_v_0460_1",
-    "num": 460,
+    "id": "n3_v_0457_1",
+    "num": 457,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -7405,8 +7356,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "On the occasion of borrowing library books, please present your user card at the reception counter."
   },
   {
-    "id": "n3_v_0461_1",
-    "num": 461,
+    "id": "n3_v_0458_1",
+    "num": 458,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -7421,8 +7372,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The view from the top of the mountain was the most beautiful I had ever seen."
   },
   {
-    "id": "n3_v_0462_1",
-    "num": 462,
+    "id": "n3_v_0459_1",
+    "num": 459,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -7437,8 +7388,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I hurried toward the station ticket gate so as not to miss the last train."
   },
   {
-    "id": "n3_v_0463_1",
-    "num": 463,
+    "id": "n3_v_0460_1",
+    "num": 460,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -7453,8 +7404,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "My cell phone rang right in the middle of an important meeting and I panicked."
   },
   {
-    "id": "n3_v_0464_1",
-    "num": 464,
+    "id": "n3_v_0461_1",
+    "num": 461,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -7469,8 +7420,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The lowest temperature this week is expected to be below freezing, so let us wear warm clothes."
   },
   {
-    "id": "n3_v_0465_1",
-    "num": 465,
+    "id": "n3_v_0462_1",
+    "num": 462,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -7485,8 +7436,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "She was blessed with musical talent from an early age and won numerous awards."
   },
   {
-    "id": "n3_v_0466_1",
-    "num": 466,
+    "id": "n3_v_0463_1",
+    "num": 463,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -7501,8 +7452,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Students studying in the university law faculty went to observe an actual trial."
   },
   {
-    "id": "n3_v_0467_1",
-    "num": 467,
+    "id": "n3_v_0464_1",
+    "num": 464,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -7517,8 +7468,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "This river forms the border between two prefectures, and a long bridge spans across it."
   },
   {
-    "id": "n3_v_0468_1",
-    "num": 468,
+    "id": "n3_v_0465_1",
+    "num": 465,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -7533,8 +7484,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I want to finish all the weeding work in the garden before it gets dark."
   },
   {
-    "id": "n3_v_0469_1",
-    "num": 469,
+    "id": "n3_v_0466_1",
+    "num": 466,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -7549,8 +7500,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Last season, the team had very good results and was able to win the championship."
   },
   {
-    "id": "n3_v_0470_1",
-    "num": 470,
+    "id": "n3_v_0467_1",
+    "num": 467,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -7565,8 +7516,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Many paintings created by high school students are lined up at the city art museum."
   },
   {
-    "id": "n3_v_0471_1",
-    "num": 471,
+    "id": "n3_v_0468_1",
+    "num": 468,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -7581,8 +7532,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Thanks to the favorable weather this year, the crops in the field grew abundantly."
   },
   {
-    "id": "n3_v_0472_1",
-    "num": 472,
+    "id": "n3_v_0469_1",
+    "num": 469,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -7597,8 +7548,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When spring comes, beautiful cherry blossoms bloom all at once along the riverside avenue."
   },
   {
-    "id": "n3_v_0473_1",
-    "num": 473,
+    "id": "n3_v_0470_1",
+    "num": 470,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -7613,8 +7564,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "My grandfather enjoys a little bit of delicious local sake with his dinner."
   },
   {
-    "id": "n3_v_0474_1",
-    "num": 474,
+    "id": "n3_v_0471_1",
+    "num": 471,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -7629,8 +7580,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "A new novel by my favorite author will be on the bookstore shelves next week."
   },
   {
-    "id": "n3_v_0475_1",
-    "num": 475,
+    "id": "n3_v_0472_1",
+    "num": 472,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -7645,8 +7596,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "He is composing a song to be sung at the graduation ceremony while playing the guitar."
   },
   {
-    "id": "n3_v_0476_1",
-    "num": 476,
+    "id": "n3_v_0473_1",
+    "num": 473,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -7654,15 +7605,15 @@ window.JLPT_N3_VOCAB_DATA = [
     "color": "blue",
     "page": 16,
     "word": "札",
-    "reading": "さつ",
-    "ruby": "<ruby>札<rt>さつ</rt></ruby>",
-    "meaning": "(1) token; label; (2) ticket; (3) charm",
-    "ex_ja": "<ruby>木<rt>き</rt></ruby>の<ruby>枝<rt>えだ</rt></ruby>に<ruby>植物<rt>しょくぶつ</rt></ruby>の<ruby>名前<rt>なまえ</rt></ruby>が<ruby>書<rt>か</rt></ruby>かれた<ruby>小<rt>ちい</rt></ruby>さな<ruby>札<rt>ふだ</rt></ruby>が<ruby>丁寧<rt>ていねい</rt></ruby>に<ruby>取<rt>と</rt></ruby>り<ruby>付<rt>つ</rt></ruby>けてある。",
-    "ex_en": "Small labels with the names of the plants written on them are carefully attached to the tree branches."
+    "reading": "ふだ",
+    "ruby": "<ruby>札<rt>ふだ</rt></ruby>",
+    "meaning": "tag; label; card; sign",
+    "ex_ja": "<ruby>木<rt>き</rt></ruby>の<ruby>枝<rt>えだ</rt></ruby>に<ruby>植物<rt>しょくぶつ</rt></ruby>の<ruby>名前<rt>なまえ</rt></ruby>が<ruby>書<rt>か</rt></ruby>かれた<ruby>小<rt>ちい</rt></ruby>さな<ruby>札<rt>さつ</rt></ruby>が<ruby>丁寧<rt>ていねい</rt></ruby>に<ruby>取り付<rt>とりつ</rt></ruby>けてある。",
+    "ex_en": "A small tag with the plant name written on it is carefully attached to the tree branch."
   },
   {
-    "id": "n3_v_0477_1",
-    "num": 477,
+    "id": "n3_v_0474_1",
+    "num": 474,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -7677,8 +7628,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Well then, let us wrap up our break here and start our afternoon work."
   },
   {
-    "id": "n3_v_0478_1",
-    "num": 478,
+    "id": "n3_v_0475_1",
+    "num": 475,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -7693,8 +7644,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "In the desert, where the temperature difference between day and night is extreme, securing water is essential."
   },
   {
-    "id": "n3_v_0479_1",
-    "num": 479,
+    "id": "n3_v_0476_1",
+    "num": 476,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -7709,8 +7660,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "We have an appointment to meet under the big clock tower in front of the station at two in the afternoon."
   },
   {
-    "id": "n3_v_0480_1",
-    "num": 480,
+    "id": "n3_v_0477_1",
+    "num": 477,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -7725,14 +7676,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I was carefully taught traditional Japanese tea ceremony etiquette from the basics by my grandmother."
   },
   {
-    "id": "n3_v_0481_1",
-    "num": 481,
+    "id": "n3_v_0478_1",
+    "num": 478,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 17,
+    "page": 16,
     "word": "様々",
     "reading": "さまざま",
     "ruby": "<ruby>様々<rt>さまざま</rt></ruby>",
@@ -7741,30 +7692,30 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Various shops, ranging from fruit stands to secondhand bookstores, line this shopping street."
   },
   {
-    "id": "n3_v_0482_1",
-    "num": 482,
+    "id": "n3_v_0479_1",
+    "num": 479,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 17,
+    "page": 16,
     "word": "左右",
     "reading": "さゆう",
     "ruby": "<ruby>左右<rt>さゆう</rt></ruby>",
-    "meaning": "(1) left and right; (2) influence; control; domination",
+    "meaning": "left and right; influence; control; domination",
     "ex_ja": "<ruby>横断<rt>おうだん</rt></ruby><ruby>歩道<rt>ほどう</rt></ruby>を<ruby>渡<rt>わた</rt></ruby>るときは<ruby>左右<rt>さゆう</rt></ruby>をよく<ruby>確認<rt>かくにん</rt></ruby>してから<ruby>歩<rt>ある</rt></ruby>いてください。",
     "ex_en": "Please look carefully to the left and right before walking across the pedestrian crossing."
   },
   {
-    "id": "n3_v_0483_1",
-    "num": 483,
+    "id": "n3_v_0480_1",
+    "num": 480,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 17,
+    "page": 16,
     "word": "皿",
     "reading": "さら",
     "ruby": "<ruby>皿<rt>さら</rt></ruby>",
@@ -7773,8 +7724,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I gave a set of five white ceramic plates as a birthday present."
   },
   {
-    "id": "n3_v_0484_1",
-    "num": 484,
+    "id": "n3_v_0481_1",
+    "num": 481,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -7789,8 +7740,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "A strong wind blew from the morning today, and in the afternoon the rain grew even heavier."
   },
   {
-    "id": "n3_v_0485_1",
-    "num": 485,
+    "id": "n3_v_0482_1",
+    "num": 482,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -7805,8 +7756,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When winter comes, monkeys come to the mountain hot spring and soak in it looking very comfortable."
   },
   {
-    "id": "n3_v_0486_1",
-    "num": 486,
+    "id": "n3_v_0483_1",
+    "num": 483,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -7821,8 +7772,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "There was a sudden loud noise outside, causing a commotion that drew the neighbors together."
   },
   {
-    "id": "n3_v_0487_1",
-    "num": 487,
+    "id": "n3_v_0484_1",
+    "num": 484,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -7837,8 +7788,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Our whole family participated in the community cleanup activity held over the weekend."
   },
   {
-    "id": "n3_v_0488_1",
-    "num": 488,
+    "id": "n3_v_0485_1",
+    "num": 485,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -7853,8 +7804,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The materials compiled by my senior colleague were very easy to understand and served as a great reference."
   },
   {
-    "id": "n3_v_0489_1",
-    "num": 489,
+    "id": "n3_v_0486_1",
+    "num": 486,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -7869,8 +7820,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Trees in the forest absorb carbon dioxide and produce fresh oxygen."
   },
   {
-    "id": "n3_v_0490_1",
-    "num": 490,
+    "id": "n3_v_0487_1",
+    "num": 487,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -7885,8 +7836,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "On sunny holiday mornings, I take my beloved dog for a walk to the nearby park."
   },
   {
-    "id": "n3_v_0491_1",
-    "num": 491,
+    "id": "n3_v_0488_1",
+    "num": 488,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -7901,8 +7852,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "A healthy body and a warm family are precious assets that cannot be replaced by anything."
   },
   {
-    "id": "n3_v_0492_1",
-    "num": 492,
+    "id": "n3_v_0489_1",
+    "num": 489,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -7917,8 +7868,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I bought fresh vegetable and meat ingredients at the supermarket to make curry for dinner."
   },
   {
-    "id": "n3_v_0493_1",
-    "num": 493,
+    "id": "n3_v_0490_1",
+    "num": 490,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -7933,8 +7884,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I reserved a window seat on the bullet train and enjoyed the scenery from the train window."
   },
   {
-    "id": "n3_v_0494_1",
-    "num": 494,
+    "id": "n3_v_0491_1",
+    "num": 491,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -7949,8 +7900,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I made a mark at the spot between three and four to place a new bookshelf."
   },
   {
-    "id": "n3_v_0495_1",
-    "num": 495,
+    "id": "n3_v_0492_1",
+    "num": 492,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -7965,8 +7916,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Mr. Tanaka, who was invited to the lecture, has been researching environmental issues for many years."
   },
   {
-    "id": "n3_v_0496_1",
-    "num": 496,
+    "id": "n3_v_0493_1",
+    "num": 493,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -7981,8 +7932,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I copy into my notebook a poem that expresses the changing of the seasons in beautiful words."
   },
   {
-    "id": "n3_v_0497_1",
-    "num": 497,
+    "id": "n3_v_0494_1",
+    "num": 494,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -7997,8 +7948,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I feel truly happy from the bottom of my heart that my whole family can gather around the dining table in good health."
   },
   {
-    "id": "n3_v_0498_1",
-    "num": 498,
+    "id": "n3_v_0495_1",
+    "num": 495,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -8013,8 +7964,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Lunch at this cafeteria is inexpensive, and moreover, it is delicious and full of vegetables."
   },
   {
-    "id": "n3_v_0499_1",
-    "num": 499,
+    "id": "n3_v_0496_1",
+    "num": 496,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -8029,8 +7980,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "A welcome ceremony for the new employees starting in spring was held in a large hall."
   },
   {
-    "id": "n3_v_0500_1",
-    "num": 500,
+    "id": "n3_v_0497_1",
+    "num": 497,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -8045,8 +7996,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Commuting transportation expenses are paid by the company separately from the monthly salary."
   },
   {
-    "id": "n3_v_0501_1",
-    "num": 501,
+    "id": "n3_v_0498_1",
+    "num": 498,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -8061,8 +8012,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Small birds are chirping incessantly outside the window, heralding the arrival of spring."
   },
   {
-    "id": "n3_v_0502_1",
-    "num": 502,
+    "id": "n3_v_0499_1",
+    "num": 499,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -8077,8 +8028,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The letter from my friend living abroad served as a great stimulus for me."
   },
   {
-    "id": "n3_v_0503_1",
-    "num": 503,
+    "id": "n3_v_0500_1",
+    "num": 500,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -8093,8 +8044,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Let us make an effort to sort our trash in order to conserve the limited resources of the earth."
   },
   {
-    "id": "n3_v_0504_1",
-    "num": 504,
+    "id": "n3_v_0501_1",
+    "num": 501,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -8109,8 +8060,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I write down my monthly income and expenses in a notebook and try to use money carefully."
   },
   {
-    "id": "n3_v_0505_1",
-    "num": 505,
+    "id": "n3_v_0502_1",
+    "num": 502,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -8125,8 +8076,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I visited the memorial museum of a famous poet who loved the beautiful sea and mountains of his hometown."
   },
   {
-    "id": "n3_v_0506_1",
-    "num": 506,
+    "id": "n3_v_0503_1",
+    "num": 503,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -8141,8 +8092,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "On the weekend, I want to spend time relaxing near the quiet mountains rich in nature."
   },
   {
-    "id": "n3_v_0507_1",
-    "num": 507,
+    "id": "n3_v_0504_1",
+    "num": 504,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -8157,8 +8108,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "In my university class, I learned about the differences between ancient Western and Eastern thought."
   },
   {
-    "id": "n3_v_0508_1",
-    "num": 508,
+    "id": "n3_v_0505_1",
+    "num": 505,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -8173,8 +8124,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When I drank the piping hot soup in a hurry, I burned my tongue."
   },
   {
-    "id": "n3_v_0509_1",
-    "num": 509,
+    "id": "n3_v_0506_1",
+    "num": 506,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -8189,30 +8140,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "A strong typhoon is approaching. Therefore, tomorrow's outdoor event will be canceled."
   },
   {
-    "id": "n3_v_0510_1",
-    "num": 510,
+    "id": "n3_v_0507_1",
+    "num": 507,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
     "page": 17,
-    "word": "したがって",
-    "reading": "したがって",
-    "ruby": "したがって",
-    "meaning": "therefore; consequently; in accordance with",
-    "ex_ja": "<ruby>資料<rt>しりょう</rt></ruby>の<ruby>数字<rt>すうじ</rt></ruby>に<ruby>誤<rt>あやま</rt></ruby>りが<ruby>見<rt>み</rt></ruby>つかった。したがって<ruby>計算<rt>けいさん</rt></ruby>をやり<ruby>直<rt>なお</rt></ruby>す<ruby>必要<rt>ひつよう</rt></ruby>がある。",
-    "ex_en": "An error was found in the figures in the document; consequently, we need to redo the calculations."
-  },
-  {
-    "id": "n3_v_0511_1",
-    "num": 511,
-    "cat_id": 1,
-    "cat_name": "名詞 [中級重要]",
-    "cat_short": "名詞",
-    "cat_group": "中級語彙マスター",
-    "color": "blue",
-    "page": 18,
     "word": "支度",
     "reading": "したく",
     "ruby": "<ruby>支度<rt>したく</rt></ruby>",
@@ -8221,30 +8156,30 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Since I am leaving for a trip early tomorrow morning, I will do my preparations tonight."
   },
   {
-    "id": "n3_v_0512_1",
-    "num": 512,
+    "id": "n3_v_0508_1",
+    "num": 508,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 18,
+    "page": 17,
     "word": "次第",
     "reading": "しだい",
     "ruby": "<ruby>次第<rt>しだい</rt></ruby>",
-    "meaning": "(1) order; precedence; (2) circumstances; (3) immediate(ly)",
+    "meaning": "order; precedence; circumstances; immediate(ly)",
     "ex_ja": "<ruby>準備<rt>じゅんび</rt></ruby>が<ruby>整<rt>ととの</rt></ruby>い<ruby>次第<rt>しだい</rt></ruby>、すぐに<ruby>会議<rt>かいぎ</rt></ruby>を<ruby>始<rt>はじ</rt></ruby>めますので<ruby>席<rt>せき</rt></ruby>にお<ruby>着<rt>つ</rt></ruby>きください。",
     "ex_en": "We will start the meeting as soon as preparations are complete, so please take your seats."
   },
   {
-    "id": "n3_v_0513_1",
-    "num": 513,
+    "id": "n3_v_0509_1",
+    "num": 509,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 18,
+    "page": 17,
     "word": "七",
     "reading": "しち",
     "ruby": "<ruby>七<rt>しち</rt></ruby>",
@@ -8253,14 +8188,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "My little brother cheerfully read aloud that the number coming after six is seven."
   },
   {
-    "id": "n3_v_0514_1",
-    "num": 514,
+    "id": "n3_v_0510_1",
+    "num": 510,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 18,
+    "page": 17,
     "word": "質",
     "reading": "しつ",
     "ruby": "<ruby>質<rt>しつ</rt></ruby>",
@@ -8269,8 +8204,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because this bakery is particular about the quality of its ingredients, the bread smells wonderful."
   },
   {
-    "id": "n3_v_0515_1",
-    "num": 515,
+    "id": "n3_v_0511_1",
+    "num": 511,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -8285,8 +8220,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I became unemployed when the factory where I worked closed down, but I immediately looked for a new job."
   },
   {
-    "id": "n3_v_0516_1",
-    "num": 516,
+    "id": "n3_v_0512_1",
+    "num": 512,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -8301,8 +8236,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Even if we lose the match, let us not despair and keep practicing for the next tournament."
   },
   {
-    "id": "n3_v_0517_1",
-    "num": 517,
+    "id": "n3_v_0513_1",
+    "num": 513,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -8317,8 +8252,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "It has been decided that I will transfer to the new branch office opening in Osaka next month."
   },
   {
-    "id": "n3_v_0518_1",
-    "num": 518,
+    "id": "n3_v_0514_1",
+    "num": 514,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -8333,8 +8268,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I received coaching on proper swimming form from an experienced coach."
   },
   {
-    "id": "n3_v_0519_1",
-    "num": 519,
+    "id": "n3_v_0515_1",
+    "num": 515,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -8349,8 +8284,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Rare goods gathered from all over the country are lined up at the department store sale venue."
   },
   {
-    "id": "n3_v_0520_1",
-    "num": 520,
+    "id": "n3_v_0516_1",
+    "num": 516,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -8365,8 +8300,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "It is important to think calmly without being controlled by your emotions."
   },
   {
-    "id": "n3_v_0521_1",
-    "num": 521,
+    "id": "n3_v_0517_1",
+    "num": 517,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -8381,8 +8316,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I checked my bank account so that I would not forget the payment for this month's electricity bill."
   },
   {
-    "id": "n3_v_0522_1",
-    "num": 522,
+    "id": "n3_v_0518_1",
+    "num": 518,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -8397,8 +8332,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "On the weekend, I went to the theater with my friend and watched a famous play."
   },
   {
-    "id": "n3_v_0523_1",
-    "num": 523,
+    "id": "n3_v_0519_1",
+    "num": 519,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -8413,8 +8348,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Mountain weather is changeable, and even when it is sunny, it often rains in the afternoon."
   },
   {
-    "id": "n3_v_0524_1",
-    "num": 524,
+    "id": "n3_v_0520_1",
+    "num": 520,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -8429,8 +8364,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "We spread out our lunch boxes and ate lunch on the well-kept green lawn of the park."
   },
   {
-    "id": "n3_v_0525_1",
-    "num": 525,
+    "id": "n3_v_0521_1",
+    "num": 521,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -8445,8 +8380,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I saved up the necessary capital little by little to open a small cafe in cooperation with my friend."
   },
   {
-    "id": "n3_v_0526_1",
-    "num": 526,
+    "id": "n3_v_0522_1",
+    "num": 522,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -8461,8 +8396,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Using a seatbelt properly can greatly reduce deaths from traffic accidents."
   },
   {
-    "id": "n3_v_0527_1",
-    "num": 527,
+    "id": "n3_v_0523_1",
+    "num": 523,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -8477,8 +8412,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "They are very close sisters and always wear clothes of the same design."
   },
   {
-    "id": "n3_v_0528_1",
-    "num": 528,
+    "id": "n3_v_0524_1",
+    "num": 524,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -8489,12 +8424,12 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "しも",
     "ruby": "<ruby>霜<rt>しも</rt></ruby>",
     "meaning": "frost",
-    "ex_ja": "<ruby>冷<rt>ひ</rt></ruby>え<ruby>込<rt>こ</rt></ruby>んだ<ruby>冬<rt>ふゆ</rt></ruby>の<ruby>朝<rt>あさ</rt></ruby>、<ruby>畑<rt>はたけ</rt></ruby>の<ruby>土<rt>ど</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>に<ruby>白<rt>しろ</rt></ruby>い<ruby>霜<rt>しも</rt></ruby>が<ruby>降<rt>お</rt></ruby>りてきらきら<ruby>光<rt>ひか</rt></ruby>っていた。",
+    "ex_ja": "<ruby>冷<rt>ひ</rt></ruby>え<ruby>込<rt>こ</rt></ruby>んだ<ruby>冬<rt>ふゆ</rt></ruby>の<ruby>朝<rt>あさ</rt></ruby>、<ruby>畑<rt>はたけ</rt></ruby>の<ruby>土<rt>つち</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>に<ruby>白<rt>しろ</rt></ruby>い<ruby>霜<rt>しも</rt></ruby>が<ruby>降<rt>お</rt></ruby>りてきらきら<ruby>光<rt>ひか</rt></ruby>っていた。",
     "ex_en": "On a chilly winter morning, white frost had fallen on the soil of the field and was sparkling."
   },
   {
-    "id": "n3_v_0529_1",
-    "num": 529,
+    "id": "n3_v_0525_1",
+    "num": 525,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -8509,8 +8444,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "This year, I was finally able to finish paying off all the debt from when I built my house."
   },
   {
-    "id": "n3_v_0530_1",
-    "num": 530,
+    "id": "n3_v_0526_1",
+    "num": 526,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -8525,8 +8460,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Waterfowl gather and rest their wings on the shallow sandbank formed at the river mouth."
   },
   {
-    "id": "n3_v_0531_1",
-    "num": 531,
+    "id": "n3_v_0527_1",
+    "num": 527,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -8541,8 +8476,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "To maintain my health, I make a point of swimming in the pool twice a week."
   },
   {
-    "id": "n3_v_0532_1",
-    "num": 532,
+    "id": "n3_v_0528_1",
+    "num": 528,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -8557,8 +8492,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "A walking path where you can enjoy seasonal flowers is maintained around the circumference of the lake."
   },
   {
-    "id": "n3_v_0533_1",
-    "num": 533,
+    "id": "n3_v_0529_1",
+    "num": 529,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -8573,8 +8508,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Autumn arrived, and I helped harvest the sweet potatoes grown in my grandfather's field."
   },
   {
-    "id": "n3_v_0534_1",
-    "num": 534,
+    "id": "n3_v_0530_1",
+    "num": 530,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -8589,8 +8524,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I plan to use my summer vacation to travel leisurely around Hokkaido over two weeks."
   },
   {
-    "id": "n3_v_0535_1",
-    "num": 535,
+    "id": "n3_v_0531_1",
+    "num": 531,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -8605,8 +8540,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Many inquiries arrived from customers regarding the release timing of the new product."
   },
   {
-    "id": "n3_v_0536_1",
-    "num": 536,
+    "id": "n3_v_0532_1",
+    "num": 532,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -8621,8 +8556,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "After graduating from university, my older brother got a job at a local food manufacturer."
   },
   {
-    "id": "n3_v_0537_1",
-    "num": 537,
+    "id": "n3_v_0533_1",
+    "num": 533,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -8637,8 +8572,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Before submitting the report, I reread the text and corrected minor typos."
   },
   {
-    "id": "n3_v_0538_1",
-    "num": 538,
+    "id": "n3_v_0534_1",
+    "num": 534,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -8653,8 +8588,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When autumn comes, birds form a large group and fly to warm southern regions."
   },
   {
-    "id": "n3_v_0539_1",
-    "num": 539,
+    "id": "n3_v_0535_1",
+    "num": 535,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -8669,8 +8604,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "In the quiet study room of the library, I can concentrate on my studies without worrying about surrounding noise."
   },
   {
-    "id": "n3_v_0540_1",
-    "num": 540,
+    "id": "n3_v_0536_1",
+    "num": 536,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -8685,14 +8620,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Thanks to increasing my part-time shifts, my income this month increased slightly compared to last month."
   },
   {
-    "id": "n3_v_0541_1",
-    "num": 541,
+    "id": "n3_v_0537_1",
+    "num": 537,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 19,
+    "page": 18,
     "word": "主義",
     "reading": "しゅぎ",
     "ruby": "<ruby>主義<rt>しゅぎ</rt></ruby>",
@@ -8701,14 +8636,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "No matter how busy I am, it is my principle to always eat breakfast."
   },
   {
-    "id": "n3_v_0542_1",
-    "num": 542,
+    "id": "n3_v_0538_1",
+    "num": 538,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 19,
+    "page": 18,
     "word": "宿泊",
     "reading": "しゅくはく",
     "ruby": "<ruby>宿泊<rt>しゅくはく</rt></ruby>",
@@ -8717,14 +8652,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "For next month's trip to Kyoto, we decided to stay at an old ryokan with a rich history."
   },
   {
-    "id": "n3_v_0543_1",
-    "num": 543,
+    "id": "n3_v_0539_1",
+    "num": 539,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 19,
+    "page": 18,
     "word": "打ち合わせ",
     "reading": "うちあわせ",
     "ruby": "<ruby>打<rt>う</rt></ruby>ち<ruby>合<rt>あ</rt></ruby>わせ",
@@ -8733,14 +8668,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Yesterday, everyone held a planning meeting about next week's event."
   },
   {
-    "id": "n3_v_0544_1",
-    "num": 544,
+    "id": "n3_v_0540_1",
+    "num": 540,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 19,
+    "page": 18,
     "word": "手術",
     "reading": "しゅじゅつ",
     "ruby": "<ruby>手術<rt>しゅじゅつ</rt></ruby>",
@@ -8749,8 +8684,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The surgical operation to treat my leg injury went smoothly, and I can be discharged next week."
   },
   {
-    "id": "n3_v_0545_1",
-    "num": 545,
+    "id": "n3_v_0541_1",
+    "num": 541,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -8765,8 +8700,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "We use a ropeway as a means of transporting luggage to the mountaintop lodge."
   },
   {
-    "id": "n3_v_0546_1",
-    "num": 546,
+    "id": "n3_v_0542_1",
+    "num": 542,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -8781,8 +8716,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Let us not only assert our own opinions, but also listen carefully to what the other person says."
   },
   {
-    "id": "n3_v_0547_1",
-    "num": 547,
+    "id": "n3_v_0543_1",
+    "num": 543,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -8797,8 +8732,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The new teacher mentioned in his self-introduction that he comes from the snowy Tohoku region."
   },
   {
-    "id": "n3_v_0548_1",
-    "num": 548,
+    "id": "n3_v_0544_1",
+    "num": 544,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -8813,8 +8748,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I will gladly attend my friend's wedding reception to be held next Saturday."
   },
   {
-    "id": "n3_v_0549_1",
-    "num": 549,
+    "id": "n3_v_0545_1",
+    "num": 545,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -8829,8 +8764,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The bus will depart at eight o'clock sharp in the morning, so please do not be late."
   },
   {
-    "id": "n3_v_0550_1",
-    "num": 550,
+    "id": "n3_v_0546_1",
+    "num": 546,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -8845,8 +8780,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The cooking recipes she had been writing for many years were published as a book."
   },
   {
-    "id": "n3_v_0551_1",
-    "num": 551,
+    "id": "n3_v_0547_1",
+    "num": 547,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -8861,8 +8796,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "After winning through the tough qualifiers, we finally participated in the national brass band competition."
   },
   {
-    "id": "n3_v_0552_1",
-    "num": 552,
+    "id": "n3_v_0548_1",
+    "num": 548,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -8877,8 +8812,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Not only housewives, but also many students living alone attend the local cooking class."
   },
   {
-    "id": "n3_v_0553_1",
-    "num": 553,
+    "id": "n3_v_0549_1",
+    "num": 549,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -8893,8 +8828,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The principal industries of this town are tourism making use of the beautiful sea and fruit cultivation."
   },
   {
-    "id": "n3_v_0554_1",
-    "num": 554,
+    "id": "n3_v_0550_1",
+    "num": 550,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -8909,8 +8844,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "At this botanical garden, you can see rare varieties of roses from all over the world."
   },
   {
-    "id": "n3_v_0555_1",
-    "num": 555,
+    "id": "n3_v_0551_1",
+    "num": 551,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -8925,8 +8860,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The moment the big fireworks went up into the night sky, everyone let out a loud shout."
   },
   {
-    "id": "n3_v_0556_1",
-    "num": 556,
+    "id": "n3_v_0552_1",
+    "num": 552,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -8936,13 +8871,13 @@ window.JLPT_N3_VOCAB_DATA = [
     "word": "章",
     "reading": "しょう",
     "ruby": "<ruby>章<rt>しょう</rt></ruby>",
-    "meaning": "(1) chapter; section; (2) medal",
+    "meaning": "chapter; section; medal",
     "ex_ja": "この<ruby>歴史<rt>れきし</rt></ruby><ruby>小説<rt>しょうせつ</rt></ruby>の<ruby>第<rt>だい</rt></ruby>3の<ruby>章<rt>しょう</rt></ruby>には<ruby>主人公<rt>しゅじんこう</rt></ruby>の<ruby>若<rt>わか</rt></ruby>い<ruby>頃<rt>ころ</rt></ruby>の<ruby>冒険<rt>ぼうけん</rt></ruby>が<ruby>描<rt>えが</rt></ruby>かれている。",
     "ex_en": "The third chapter of this historical novel depicts the protagonist's youthful adventures."
   },
   {
-    "id": "n3_v_0557_1",
-    "num": 557,
+    "id": "n3_v_0553_1",
+    "num": 553,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -8957,8 +8892,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The sunflower painting my younger sister drew during summer vacation won a wonderful prize in the contest."
   },
   {
-    "id": "n3_v_0558_1",
-    "num": 558,
+    "id": "n3_v_0554_1",
+    "num": 554,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -8973,8 +8908,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "That painter kept painting pictures of beautiful nature and left behind over a thousand works in his lifetime."
   },
   {
-    "id": "n3_v_0559_1",
-    "num": 559,
+    "id": "n3_v_0555_1",
+    "num": 555,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -8989,8 +8924,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because a tree fallen on the road had become an obstacle to traffic, we cleared it away together."
   },
   {
-    "id": "n3_v_0560_1",
-    "num": 560,
+    "id": "n3_v_0556_1",
+    "num": 556,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -9005,8 +8940,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Thanks to being able to receive a university scholarship, I could focus on my research."
   },
   {
-    "id": "n3_v_0561_1",
-    "num": 561,
+    "id": "n3_v_0557_1",
+    "num": 557,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -9021,8 +8956,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "As soon as the noon chime rang, the employees headed to the cafeteria for lunch."
   },
   {
-    "id": "n3_v_0562_1",
-    "num": 562,
+    "id": "n3_v_0558_1",
+    "num": 558,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -9037,8 +8972,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I will connect you to the person in charge, so please hold on for just a moment."
   },
   {
-    "id": "n3_v_0563_1",
-    "num": 563,
+    "id": "n3_v_0559_1",
+    "num": 559,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -9053,8 +8988,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I honestly told my mother that I had broken the glass and apologized sincerely."
   },
   {
-    "id": "n3_v_0564_1",
-    "num": 564,
+    "id": "n3_v_0560_1",
+    "num": 560,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -9069,8 +9004,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "A little girl wearing a red hat is singing happily beside the flower bed in the park."
   },
   {
-    "id": "n3_v_0565_1",
-    "num": 565,
+    "id": "n3_v_0561_1",
+    "num": 561,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -9085,8 +9020,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Since I still have cold symptoms, I will stay warm and rest at home today."
   },
   {
-    "id": "n3_v_0566_1",
-    "num": 566,
+    "id": "n3_v_0562_1",
+    "num": 562,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -9101,8 +9036,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I invited close friends to the house I newly moved into and held a dinner party."
   },
   {
-    "id": "n3_v_0567_1",
-    "num": 567,
+    "id": "n3_v_0563_1",
+    "num": 563,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -9117,8 +9052,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The true identity of the footsteps heard on the roof in the middle of the night was the neighbor's cat."
   },
   {
-    "id": "n3_v_0568_1",
-    "num": 568,
+    "id": "n3_v_0564_1",
+    "num": 564,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -9133,8 +9068,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I have certainly noted your message regarding the change of date and time, so please rest assured."
   },
   {
-    "id": "n3_v_0569_1",
-    "num": 569,
+    "id": "n3_v_0565_1",
+    "num": 565,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -9149,8 +9084,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Let us slow down when riding so that bicycles do not collide with each other at street corners."
   },
   {
-    "id": "n3_v_0570_1",
-    "num": 570,
+    "id": "n3_v_0566_1",
+    "num": 566,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -9165,14 +9100,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "In the old days, many merchants gathered in this port town, and it was reportedly very lively."
   },
   {
-    "id": "n3_v_0571_1",
-    "num": 571,
+    "id": "n3_v_0567_1",
+    "num": 567,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 20,
+    "page": 19,
     "word": "承認",
     "reading": "しょうにん",
     "ruby": "<ruby>承認<rt>しょうにん</rt></ruby>",
@@ -9181,14 +9116,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The budget plan for the new project was officially approved at today's meeting."
   },
   {
-    "id": "n3_v_0572_1",
-    "num": 572,
+    "id": "n3_v_0568_1",
+    "num": 568,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 20,
+    "page": 19,
     "word": "少年",
     "reading": "しょうねん",
     "ruby": "<ruby>少年<rt>しょうねん</rt></ruby>",
@@ -9197,14 +9132,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "In the park in the evening, energetic boys are practicing baseball."
   },
   {
-    "id": "n3_v_0573_1",
-    "num": 573,
+    "id": "n3_v_0569_1",
+    "num": 569,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 20,
+    "page": 19,
     "word": "商売",
     "reading": "しょうばい",
     "ruby": "<ruby>商売<rt>しょうばい</rt></ruby>",
@@ -9213,14 +9148,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "My grandfather has been running a fruit shop business in front of this station since he was young."
   },
   {
-    "id": "n3_v_0574_1",
-    "num": 574,
+    "id": "n3_v_0570_1",
+    "num": 570,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 20,
+    "page": 19,
     "word": "消費",
     "reading": "しょうひ",
     "ruby": "<ruby>消費<rt>しょうひ</rt></ruby>",
@@ -9229,8 +9164,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because air conditioners are used in summer, household electricity consumption increases more than usual."
   },
   {
-    "id": "n3_v_0575_1",
-    "num": 575,
+    "id": "n3_v_0571_1",
+    "num": 571,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -9245,8 +9180,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Limited-season new products are lined up on the store shelves, catching the eyes of shoppers."
   },
   {
-    "id": "n3_v_0576_1",
-    "num": 576,
+    "id": "n3_v_0572_1",
+    "num": 572,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -9261,8 +9196,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Fire department personnel undergo rigorous training every day to protect the safety of the community."
   },
   {
-    "id": "n3_v_0577_1",
-    "num": 577,
+    "id": "n3_v_0573_1",
+    "num": 573,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -9277,8 +9212,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I presented my driver's license at the reception desk to prove my identity."
   },
   {
-    "id": "n3_v_0578_1",
-    "num": 578,
+    "id": "n3_v_0574_1",
+    "num": 574,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -9293,8 +9228,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Looking for employment where I could make use of my woodworking skills, I went to tour a furniture-making workshop."
   },
   {
-    "id": "n3_v_0579_1",
-    "num": 579,
+    "id": "n3_v_0575_1",
+    "num": 575,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -9309,8 +9244,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I had been thinking seriously since high school about what kind of occupation I wanted to pursue in the future."
   },
   {
-    "id": "n3_v_0580_1",
-    "num": 580,
+    "id": "n3_v_0576_1",
+    "num": 576,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -9325,8 +9260,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Regular meals with a well-balanced nutritional profile support daily health."
   },
   {
-    "id": "n3_v_0581_1",
-    "num": 581,
+    "id": "n3_v_0577_1",
+    "num": 577,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -9341,8 +9276,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The family gathered at the morning dining table set with warm soup and freshly baked bread."
   },
   {
-    "id": "n3_v_0582_1",
-    "num": 582,
+    "id": "n3_v_0578_1",
+    "num": 578,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -9357,8 +9292,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I want to use up the food items in the refrigerator without waste before their expiration dates pass."
   },
   {
-    "id": "n3_v_0583_1",
-    "num": 583,
+    "id": "n3_v_0579_1",
+    "num": 579,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -9373,8 +9308,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The plant placed by the window of the room soaked up the sunlight and spread out new leaves."
   },
   {
-    "id": "n3_v_0584_1",
-    "num": 584,
+    "id": "n3_v_0580_1",
+    "num": 580,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -9389,8 +9324,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "For your health, it is important to eat food with a good nutritional balance every day."
   },
   {
-    "id": "n3_v_0585_1",
-    "num": 585,
+    "id": "n3_v_0581_1",
+    "num": 581,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -9405,8 +9340,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "As cool autumn arrived and my appetite returned, I ate delicious grilled fish and new rice."
   },
   {
-    "id": "n3_v_0586_1",
-    "num": 586,
+    "id": "n3_v_0582_1",
+    "num": 582,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -9421,8 +9356,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Before heading out for camping, I bought three days' worth of food at a nearby market."
   },
   {
-    "id": "n3_v_0587_1",
-    "num": 587,
+    "id": "n3_v_0583_1",
+    "num": 583,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -9437,8 +9372,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "In preparation for an emergency disaster, we stockpile provisions such as water and hardtack in our home storage."
   },
   {
-    "id": "n3_v_0588_1",
-    "num": 588,
+    "id": "n3_v_0584_1",
+    "num": 584,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -9453,8 +9388,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "On holiday afternoons, my father retreats to his quiet study and reads history books."
   },
   {
-    "id": "n3_v_0589_1",
-    "num": 589,
+    "id": "n3_v_0585_1",
+    "num": 585,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -9469,8 +9404,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "After reading the contents of the contract carefully to the end, I signed in the bottom space."
   },
   {
-    "id": "n3_v_0590_1",
-    "num": 590,
+    "id": "n3_v_0586_1",
+    "num": 586,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -9485,8 +9420,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Old books written over a hundred years ago are carefully kept in the university library."
   },
   {
-    "id": "n3_v_0591_1",
-    "num": 591,
+    "id": "n3_v_0587_1",
+    "num": 587,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -9501,8 +9436,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I organized the documents scattered on the desk into files by category."
   },
   {
-    "id": "n3_v_0592_1",
-    "num": 592,
+    "id": "n3_v_0588_1",
+    "num": 588,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -9517,8 +9452,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Groups wishing to use the gymnasium should apply at the counter at least one week in advance."
   },
   {
-    "id": "n3_v_0593_1",
-    "num": 593,
+    "id": "n3_v_0589_1",
+    "num": 589,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -9533,8 +9468,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Joyful news arrived from my aunt living far away that a healthy baby had been born."
   },
   {
-    "id": "n3_v_0594_1",
-    "num": 594,
+    "id": "n3_v_0590_1",
+    "num": 590,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -9544,13 +9479,13 @@ window.JLPT_N3_VOCAB_DATA = [
     "word": "印",
     "reading": "しるし",
     "ruby": "<ruby>印<rt>しるし</rt></ruby>",
-    "meaning": "(1) mark; (2) symbol; (3) evidence",
+    "meaning": "mark; symbol; evidence",
     "ex_ja": "<ruby>大事<rt>だいじ</rt></ruby>なページがすぐ<ruby>分<rt>わ</rt></ruby>かるようにカレンダーに<ruby>赤<rt>あか</rt></ruby>いペンで<ruby>印<rt>しるし</rt></ruby>をつけた。",
     "ex_en": "I made a mark on the calendar with a red pen so I could immediately spot the important date."
   },
   {
-    "id": "n3_v_0595_1",
-    "num": 595,
+    "id": "n3_v_0591_1",
+    "num": 591,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -9565,8 +9500,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "A deep and wide moat surrounds the white castle towering on top of the hill."
   },
   {
-    "id": "n3_v_0596_1",
-    "num": 596,
+    "id": "n3_v_0592_1",
+    "num": 592,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -9581,8 +9516,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "My younger sister hopes to go on to an art university in Tokyo after graduating from high school."
   },
   {
-    "id": "n3_v_0597_1",
-    "num": 597,
+    "id": "n3_v_0593_1",
+    "num": 593,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -9597,8 +9532,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because I continued delicate work for a long time, even the nerves in my fingertips became completely exhausted."
   },
   {
-    "id": "n3_v_0598_1",
-    "num": 598,
+    "id": "n3_v_0594_1",
+    "num": 594,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -9613,8 +9548,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Preparing for next week's match, the players are practicing every day with serious faces."
   },
   {
-    "id": "n3_v_0599_1",
-    "num": 599,
+    "id": "n3_v_0595_1",
+    "num": 595,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -9629,8 +9564,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The old shrine at the top of the mountain has been deeply revered by the villagers since ancient times."
   },
   {
-    "id": "n3_v_0600_1",
-    "num": 600,
+    "id": "n3_v_0596_1",
+    "num": 596,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -9645,14 +9580,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Days with almost no rain have continued, making the water shortage for farm crops serious."
   },
   {
-    "id": "n3_v_0601_1",
-    "num": 601,
+    "id": "n3_v_0597_1",
+    "num": 597,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 21,
+    "page": 20,
     "word": "信号",
     "reading": "しんごう",
     "ruby": "<ruby>信号<rt>しんごう</rt></ruby>",
@@ -9661,14 +9596,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Let us make sure to cross the crosswalk after the pedestrian traffic light turns green."
   },
   {
-    "id": "n3_v_0602_1",
-    "num": 602,
+    "id": "n3_v_0598_1",
+    "num": 598,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 21,
+    "page": 20,
     "word": "診察",
     "reading": "しんさつ",
     "ruby": "<ruby>診察<rt>しんさつ</rt></ruby>",
@@ -9677,14 +9612,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because I had a sore throat, I had a medical examination at a nearby clinic on my way home from work."
   },
   {
-    "id": "n3_v_0603_1",
-    "num": 603,
+    "id": "n3_v_0599_1",
+    "num": 599,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 21,
+    "page": 20,
     "word": "親戚",
     "reading": "しんせき",
     "ruby": "<ruby>親戚<rt>しんせき</rt></ruby>",
@@ -9693,14 +9628,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "On New Year's, relatives gather at my grandparents' house and lively eat New Year's dishes together."
   },
   {
-    "id": "n3_v_0604_1",
-    "num": 604,
+    "id": "n3_v_0600_1",
+    "num": 600,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 21,
+    "page": 20,
     "word": "新鮮",
     "reading": "しんせん",
     "ruby": "<ruby>新鮮<rt>しんせん</rt></ruby>",
@@ -9709,8 +9644,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "At the port morning market, you can buy fresh fish that were landed just that morning."
   },
   {
-    "id": "n3_v_0605_1",
-    "num": 605,
+    "id": "n3_v_0601_1",
+    "num": 601,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -9725,8 +9660,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Before giving a presentation in front of many people, I got nervous and my heart pounded."
   },
   {
-    "id": "n3_v_0606_1",
-    "num": 606,
+    "id": "n3_v_0602_1",
+    "num": 602,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -9741,8 +9676,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Light stretching every morning is good for loosening up the body and starting the day pleasantly."
   },
   {
-    "id": "n3_v_0607_1",
-    "num": 607,
+    "id": "n3_v_0603_1",
+    "num": 603,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -9757,8 +9692,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When walking on a slippery snowy road, please watch your step and proceed with caution."
   },
   {
-    "id": "n3_v_0608_1",
-    "num": 608,
+    "id": "n3_v_0604_1",
+    "num": 604,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -9773,8 +9708,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When I had it measured at the health checkup, my height had grown two centimeters since last year."
   },
   {
-    "id": "n3_v_0609_1",
-    "num": 609,
+    "id": "n3_v_0605_1",
+    "num": 605,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -9789,8 +9724,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because my family worries if I come home late, I made sure to contact them early."
   },
   {
-    "id": "n3_v_0610_1",
-    "num": 610,
+    "id": "n3_v_0606_1",
+    "num": 606,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -9805,8 +9740,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "In the baseball game, the umpire called \"Out!\" in a loud voice."
   },
   {
-    "id": "n3_v_0611_1",
-    "num": 611,
+    "id": "n3_v_0607_1",
+    "num": 607,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -9821,8 +9756,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Medical technology has made great progress, and many illnesses can now be cured."
   },
   {
-    "id": "n3_v_0612_1",
-    "num": 612,
+    "id": "n3_v_0608_1",
+    "num": 608,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -9837,8 +9772,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I met my close friend since elementary school at a coffee shop for the first time in a while and chatted happily about old times."
   },
   {
-    "id": "n3_v_0613_1",
-    "num": 613,
+    "id": "n3_v_0609_1",
+    "num": 609,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -9853,8 +9788,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Always keeping even small promises is the first step toward earning the trust of those around you."
   },
   {
-    "id": "n3_v_0614_1",
-    "num": 614,
+    "id": "n3_v_0610_1",
+    "num": 610,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -9869,8 +9804,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Precisely because we deeply trust each other, I can entrust difficult work with peace of mind."
   },
   {
-    "id": "n3_v_0615_1",
-    "num": 615,
+    "id": "n3_v_0611_1",
+    "num": 611,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -9885,8 +9820,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "From the rooftop of the airport, I watched a large jet airplane fly up into the sky."
   },
   {
-    "id": "n3_v_0616_1",
-    "num": 616,
+    "id": "n3_v_0612_1",
+    "num": 612,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -9901,8 +9836,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Touching a hot pot directly with bare hands is dangerous, so please always use pot holders."
   },
   {
-    "id": "n3_v_0617_1",
-    "num": 617,
+    "id": "n3_v_0613_1",
+    "num": 613,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -9917,8 +9852,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When the warm season of May arrives, the roses in the garden bloom beautifully one after another."
   },
   {
-    "id": "n3_v_0618_1",
-    "num": 618,
+    "id": "n3_v_0614_1",
+    "num": 614,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -9933,8 +9868,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The bus will arrive shortly, so please line up at the bus stop and wait for a little while."
   },
   {
-    "id": "n3_v_0619_1",
-    "num": 619,
+    "id": "n3_v_0615_1",
+    "num": 615,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -9949,8 +9884,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "This novel is a story about a university student investigating a mysterious incident that happened in town."
   },
   {
-    "id": "n3_v_0620_1",
-    "num": 620,
+    "id": "n3_v_0616_1",
+    "num": 616,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -9965,8 +9900,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Since the time of departure is approaching, let us check once more that nothing is left behind."
   },
   {
-    "id": "n3_v_0621_1",
-    "num": 621,
+    "id": "n3_v_0617_1",
+    "num": 617,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -9981,8 +9916,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "If there is no inconvenience to your schedule, I would like to visit you next Tuesday."
   },
   {
-    "id": "n3_v_0622_1",
-    "num": 622,
+    "id": "n3_v_0618_1",
+    "num": 618,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -9997,8 +9932,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "It is important to think and act for oneself rather than just being told by others."
   },
   {
-    "id": "n3_v_0623_1",
-    "num": 623,
+    "id": "n3_v_0619_1",
+    "num": 619,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -10013,8 +9948,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Without being misled by rumors, I want to believe only the facts I have confirmed with my own eyes."
   },
   {
-    "id": "n3_v_0624_1",
-    "num": 624,
+    "id": "n3_v_0620_1",
+    "num": 620,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -10029,8 +9964,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "He contacted us to say he could no longer attend tomorrow's meeting due to sudden family circumstances."
   },
   {
-    "id": "n3_v_0625_1",
-    "num": 625,
+    "id": "n3_v_0621_1",
+    "num": 621,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -10045,8 +9980,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "It became a serious situation with the trains stopped by heavy snow, but everyone stayed calm."
   },
   {
-    "id": "n3_v_0626_1",
-    "num": 626,
+    "id": "n3_v_0622_1",
+    "num": 622,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -10061,8 +9996,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "In science class, we conducted an experiment on how plants grow toward the light."
   },
   {
-    "id": "n3_v_0627_1",
-    "num": 627,
+    "id": "n3_v_0623_1",
+    "num": 623,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -10077,8 +10012,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "It is important not only to make a wonderful plan, but also to carry it out persistently to the end."
   },
   {
-    "id": "n3_v_0628_1",
-    "num": 628,
+    "id": "n3_v_0624_1",
+    "num": 624,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -10093,8 +10028,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The power of the waterfall when I actually went to see it in person was far more impressive than in photos."
   },
   {
-    "id": "n3_v_0629_1",
-    "num": 629,
+    "id": "n3_v_0625_1",
+    "num": 625,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -10109,8 +10044,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Next Monday, we will conduct a survey for all the students."
   },
   {
-    "id": "n3_v_0630_1",
-    "num": 630,
+    "id": "n3_v_0626_1",
+    "num": 626,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -10125,14 +10060,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Years of effort bore fruit, and my dream of owning my own shop finally came true."
   },
   {
-    "id": "n3_v_0631_1",
-    "num": 631,
+    "id": "n3_v_0627_1",
+    "num": 627,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 22,
+    "page": 21,
     "word": "実に",
     "reading": "じつに",
     "ruby": "<ruby>実<rt>じつ</rt></ruby>に",
@@ -10141,14 +10076,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The wooden little bird he made was truly well crafted and looked like a real one."
   },
   {
-    "id": "n3_v_0632_1",
-    "num": 632,
+    "id": "n3_v_0628_1",
+    "num": 628,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 22,
+    "page": 21,
     "word": "実は",
     "reading": "じつは",
     "ruby": "<ruby>実<rt>じつ</rt></ruby>は",
@@ -10157,14 +10092,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I had kept it quiet from everyone until now, but as a matter of fact, I am going to study abroad starting next month."
   },
   {
-    "id": "n3_v_0633_1",
-    "num": 633,
+    "id": "n3_v_0629_1",
+    "num": 629,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 22,
+    "page": 21,
     "word": "自動",
     "reading": "じどう",
     "ruby": "<ruby>自動<rt>じどう</rt></ruby>",
@@ -10173,14 +10108,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When I stood in front of the building's entrance, the glass door quietly opened automatically."
   },
   {
-    "id": "n3_v_0634_1",
-    "num": 634,
+    "id": "n3_v_0630_1",
+    "num": 630,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 22,
+    "page": 21,
     "word": "自慢",
     "reading": "じまん",
     "ruby": "<ruby>自慢<rt>じまん</rt></ruby>",
@@ -10189,8 +10124,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "My father always boasts to the neighbors about the big, sweet tomatoes he grew in his field."
   },
   {
-    "id": "n3_v_0635_1",
-    "num": 635,
+    "id": "n3_v_0631_1",
+    "num": 631,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -10205,8 +10140,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "In the morning, I handled office work at the office such as organizing documents and answering phone calls."
   },
   {
-    "id": "n3_v_0636_1",
-    "num": 636,
+    "id": "n3_v_0632_1",
+    "num": 632,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -10221,8 +10156,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Well then, let us meet again at this cafe at the same time next week."
   },
   {
-    "id": "n3_v_0637_1",
-    "num": 637,
+    "id": "n3_v_0633_1",
+    "num": 633,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -10237,8 +10172,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Leaving large luggage in the middle of the aisle gets in the way of other people passing through."
   },
   {
-    "id": "n3_v_0638_1",
-    "num": 638,
+    "id": "n3_v_0634_1",
+    "num": 634,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -10253,8 +10188,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I calmed my mind by taking deep breaths while slowly counting the numbers from one to ten."
   },
   {
-    "id": "n3_v_0639_1",
-    "num": 639,
+    "id": "n3_v_0635_1",
+    "num": 635,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -10269,8 +10204,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I was troubled because I had no clue at all where I had left my umbrella behind."
   },
   {
-    "id": "n3_v_0640_1",
-    "num": 640,
+    "id": "n3_v_0636_1",
+    "num": 636,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -10285,8 +10220,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "At our company, we make products placing more importance on safety than on low prices."
   },
   {
-    "id": "n3_v_0641_1",
-    "num": 641,
+    "id": "n3_v_0637_1",
+    "num": 637,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -10301,8 +10236,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Since traffic congestion on the highway is expected on the first day of the consecutive holidays, let us leave home early in the morning."
   },
   {
-    "id": "n3_v_0642_1",
-    "num": 642,
+    "id": "n3_v_0638_1",
+    "num": 638,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -10317,8 +10252,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "A quiet residential area complete with supermarkets and hospitals spreads out around the station."
   },
   {
-    "id": "n3_v_0643_1",
-    "num": 643,
+    "id": "n3_v_0639_1",
+    "num": 639,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -10333,8 +10268,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because it was a serious decision affecting the future of the company, everyone spent time discussing it."
   },
   {
-    "id": "n3_v_0644_1",
-    "num": 644,
+    "id": "n3_v_0640_1",
+    "num": 640,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -10349,8 +10284,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The plaza of the newly completed civic hall has become a place of relaxation for local residents."
   },
   {
-    "id": "n3_v_0645_1",
-    "num": 645,
+    "id": "n3_v_0641_1",
+    "num": 641,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -10365,8 +10300,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I reviewed while underlining the important points that will appear on the exam with a red pen."
   },
   {
-    "id": "n3_v_0646_1",
-    "num": 646,
+    "id": "n3_v_0642_1",
+    "num": 642,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -10381,8 +10316,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because hot days have been continuing, demand for cold drinks and ice cream is high."
   },
   {
-    "id": "n3_v_0647_1",
-    "num": 647,
+    "id": "n3_v_0643_1",
+    "num": 643,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -10397,8 +10332,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Please enter inside when your name is called in the order of the numbered tickets handed out at reception."
   },
   {
-    "id": "n3_v_0648_1",
-    "num": 648,
+    "id": "n3_v_0644_1",
+    "num": 644,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -10413,8 +10348,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Thanks to everyone's support, preparations for the opening of the new store are progressing smoothly."
   },
   {
-    "id": "n3_v_0649_1",
-    "num": 649,
+    "id": "n3_v_0645_1",
+    "num": 645,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -10429,8 +10364,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Many people are lining up quietly in front of the popular bakery, waiting their turn."
   },
   {
-    "id": "n3_v_0650_1",
-    "num": 650,
+    "id": "n3_v_0646_1",
+    "num": 646,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -10445,8 +10380,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Preparations for the materials to be used in tomorrow's presentation are finally finished."
   },
   {
-    "id": "n3_v_0651_1",
-    "num": 651,
+    "id": "n3_v_0647_1",
+    "num": 647,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -10461,8 +10396,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The bus driver confirmed that all passengers were seated before pulling away."
   },
   {
-    "id": "n3_v_0652_1",
-    "num": 652,
+    "id": "n3_v_0648_1",
+    "num": 648,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -10477,8 +10412,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "He came up to Tokyo alone from Kyushu to enter university."
   },
   {
-    "id": "n3_v_0653_1",
-    "num": 653,
+    "id": "n3_v_0649_1",
+    "num": 649,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -10493,8 +10428,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I frequently checked the status of train operations affected by the typhoon on the station bulletin board."
   },
   {
-    "id": "n3_v_0654_1",
-    "num": 654,
+    "id": "n3_v_0650_1",
+    "num": 650,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -10509,8 +10444,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I decided on my part-time job after carefully comparing conditions such as working hours and pay."
   },
   {
-    "id": "n3_v_0655_1",
-    "num": 655,
+    "id": "n3_v_0651_1",
+    "num": 651,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -10525,8 +10460,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Not speaking loudly inside a library is natural common sense for everyone."
   },
   {
-    "id": "n3_v_0656_1",
-    "num": 656,
+    "id": "n3_v_0652_1",
+    "num": 652,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -10541,8 +10476,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The watch I had sent out for repair came back in a clean condition just like new."
   },
   {
-    "id": "n3_v_0657_1",
-    "num": 657,
+    "id": "n3_v_0653_1",
+    "num": 653,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -10557,8 +10492,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Thanks to attending a cooking class for half a year, my knife skills have improved considerably."
   },
   {
-    "id": "n3_v_0658_1",
-    "num": 658,
+    "id": "n3_v_0654_1",
+    "num": 654,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -10573,8 +10508,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "He always tells funny jokes and eases the tension of the people around him."
   },
   {
-    "id": "n3_v_0659_1",
-    "num": 659,
+    "id": "n3_v_0655_1",
+    "num": 655,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -10589,8 +10524,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "For the celebratory meal, I bought high-grade beef at the butcher shop even though it was a bit pricey."
   },
   {
-    "id": "n3_v_0660_1",
-    "num": 660,
+    "id": "n3_v_0656_1",
+    "num": 656,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -10605,14 +10540,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Before setting off on my trip, I gathered information on the local weather and transportation."
   },
   {
-    "id": "n3_v_0661_1",
-    "num": 661,
+    "id": "n3_v_0657_1",
+    "num": 657,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 23,
+    "page": 22,
     "word": "女王",
     "reading": "じょおう",
     "ruby": "<ruby>女王<rt>じょおう</rt></ruby>",
@@ -10621,14 +10556,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The kind queen appearing in the picture book is smiling in a beautiful dress."
   },
   {
-    "id": "n3_v_0662_1",
-    "num": 662,
+    "id": "n3_v_0658_1",
+    "num": 658,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 23,
+    "page": 22,
     "word": "女子",
     "reading": "じょし",
     "ruby": "<ruby>女子<rt>じょし</rt></ruby>",
@@ -10637,14 +10572,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "At tomorrow's track and field meet, the women's 100-meter final will attract the most attention."
   },
   {
-    "id": "n3_v_0663_1",
-    "num": 663,
+    "id": "n3_v_0659_1",
+    "num": 659,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 23,
+    "page": 22,
     "word": "助手",
     "reading": "じょしゅ",
     "ruby": "<ruby>助手<rt>じょしゅ</rt></ruby>",
@@ -10653,14 +10588,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "In the university laboratory, a young assistant supporting the professor's research is checking the data."
   },
   {
-    "id": "n3_v_0664_1",
-    "num": 664,
+    "id": "n3_v_0660_1",
+    "num": 660,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 23,
+    "page": 22,
     "word": "徐々に",
     "reading": "じょじょに",
     "ruby": "<ruby>徐々<rt>じょじょ</rt></ruby>に",
@@ -10669,8 +10604,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "As spring approaches, the cold is gradually easing and the sunlight is becoming warmer."
   },
   {
-    "id": "n3_v_0665_1",
-    "num": 665,
+    "id": "n3_v_0661_1",
+    "num": 661,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -10685,8 +10620,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I plan to go see the new movie starring that famous actress this weekend."
   },
   {
-    "id": "n3_v_0666_1",
-    "num": 666,
+    "id": "n3_v_0662_1",
+    "num": 662,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -10701,8 +10636,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The pond in this park is not natural, but man-made by people long ago."
   },
   {
-    "id": "n3_v_0667_1",
-    "num": 667,
+    "id": "n3_v_0663_1",
+    "num": 663,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -10717,8 +10652,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "At international sports tournaments, athletes foster friendships across races and national borders."
   },
   {
-    "id": "n3_v_0668_1",
-    "num": 668,
+    "id": "n3_v_0664_1",
+    "num": 664,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -10733,8 +10668,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Meeting my mentor became the turning point that greatly changed my subsequent life."
   },
   {
-    "id": "n3_v_0669_1",
-    "num": 669,
+    "id": "n3_v_0665_1",
+    "num": 665,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -10749,8 +10684,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "This biography depicts an outstanding figure who built a town hospital and saved many people."
   },
   {
-    "id": "n3_v_0670_1",
-    "num": 670,
+    "id": "n3_v_0666_1",
+    "num": 666,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -10765,8 +10700,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The moment astronauts landed on the moon is a major event in the history of humanity."
   },
   {
-    "id": "n3_v_0671_1",
-    "num": 671,
+    "id": "n3_v_0667_1",
+    "num": 667,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -10781,8 +10716,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Under the eaves of the house, swallows were carrying mud and grass to skillfully build a small nest."
   },
   {
-    "id": "n3_v_0672_1",
-    "num": 672,
+    "id": "n3_v_0668_1",
+    "num": 668,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -10792,13 +10727,13 @@ window.JLPT_N3_VOCAB_DATA = [
     "word": "水準",
     "reading": "すいじゅん",
     "ruby": "<ruby>水準<rt>すいじゅん</rt></ruby>",
-    "meaning": "(1) water level; (2) level; standard",
+    "meaning": "water level; level; standard",
     "ex_ja": "ダムの<ruby>工事<rt>こうじ</rt></ruby>が<ruby>終<rt>お</rt></ruby>わり、<ruby>川<rt>かわ</rt></ruby>の<ruby>水準<rt>すいじゅん</rt></ruby>を<ruby>一定<rt>いってい</rt></ruby>の<ruby>高<rt>たか</rt></ruby>さに<ruby>保<rt>たも</rt></ruby>つことができるようになった。",
     "ex_en": "With the dam construction completed, it became possible to maintain the water level of the river at a constant height."
   },
   {
-    "id": "n3_v_0673_1",
-    "num": 673,
+    "id": "n3_v_0669_1",
+    "num": 669,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -10813,8 +10748,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "With a recommendation from my homeroom teacher, I passed the exam for the university I had hoped to attend."
   },
   {
-    "id": "n3_v_0674_1",
-    "num": 674,
+    "id": "n3_v_0670_1",
+    "num": 670,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -10829,8 +10764,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "To avoid carrying fatigue into the next day, it is important to get plenty of sleep every night."
   },
   {
-    "id": "n3_v_0675_1",
-    "num": 675,
+    "id": "n3_v_0671_1",
+    "num": 671,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -10845,8 +10780,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Checking the figures on the graph one by one, I analyzed the changes in this year's sales."
   },
   {
-    "id": "n3_v_0676_1",
-    "num": 676,
+    "id": "n3_v_0672_1",
+    "num": 672,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -10861,8 +10796,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "At the end of a long meeting, we finally reached a conclusion that everyone could agree with."
   },
   {
-    "id": "n3_v_0677_1",
-    "num": 677,
+    "id": "n3_v_0673_1",
+    "num": 673,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -10877,8 +10812,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "From the train window, I could see the beautiful sight of Mount Fuji covered in white snow."
   },
   {
-    "id": "n3_v_0678_1",
-    "num": 678,
+    "id": "n3_v_0674_1",
+    "num": 674,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -10893,8 +10828,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Even though he worked until late last night, he does not show a tired face one bit."
   },
   {
-    "id": "n3_v_0679_1",
-    "num": 679,
+    "id": "n3_v_0675_1",
+    "num": 675,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -10909,8 +10844,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Before exercising, I stretched the muscles in my legs well."
   },
   {
-    "id": "n3_v_0680_1",
-    "num": 680,
+    "id": "n3_v_0676_1",
+    "num": 676,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -10925,8 +10860,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Every day I treasure and wear the lovely scarf my mother knitted for my birthday."
   },
   {
-    "id": "n3_v_0681_1",
-    "num": 681,
+    "id": "n3_v_0677_1",
+    "num": 677,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -10941,8 +10876,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I ran to the station platform in a hurry, but the train had already departed."
   },
   {
-    "id": "n3_v_0682_1",
-    "num": 682,
+    "id": "n3_v_0678_1",
+    "num": 678,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -10957,8 +10892,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "My mother's older brother, that is, my uncle, grows apples in Hokkaido."
   },
   {
-    "id": "n3_v_0683_1",
-    "num": 683,
+    "id": "n3_v_0679_1",
+    "num": 679,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -10973,8 +10908,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Moved by the orchestra's magnificent performance, applause rang out from the entire hall."
   },
   {
-    "id": "n3_v_0684_1",
-    "num": 684,
+    "id": "n3_v_0680_1",
+    "num": 680,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -10989,8 +10924,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "After finishing all of my summer vacation homework, I went out to swim at the beach with my friends."
   },
   {
-    "id": "n3_v_0685_1",
-    "num": 685,
+    "id": "n3_v_0681_1",
+    "num": 681,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -10998,15 +10933,15 @@ window.JLPT_N3_VOCAB_DATA = [
     "color": "blue",
     "page": 23,
     "word": "角",
-    "reading": "すみ",
-    "ruby": "<ruby>角<rt>すみ</rt></ruby>",
-    "meaning": "horn",
-    "ex_ja": "<ruby>部屋<rt>へや</rt></ruby>の<ruby>角<rt>かど</rt></ruby>に<ruby>小<rt>ちい</rt></ruby>さな<ruby>丸<rt>まる</rt></ruby>いテーブルを<ruby>置<rt>お</rt></ruby>いて<ruby>読書<rt>どくしょ</rt></ruby>のための<ruby>場所<rt>ばしょ</rt></ruby>を<ruby>作<rt>つく</rt></ruby>った。",
-    "ex_en": "I placed a small round table in the corner of the room and created a spot for reading."
+    "reading": "かど",
+    "ruby": "<ruby>角<rt>かど</rt></ruby>",
+    "meaning": "corner; turn; edge",
+    "ex_ja": "<ruby>部屋<rt>へや</rt></ruby>の<ruby>角<rt>かく</rt></ruby>に<ruby>小<rt>ちい</rt></ruby>さな<ruby>丸<rt>まる</rt></ruby>いテーブルを<ruby>置<rt>お</rt></ruby>いて<ruby>読書<rt>どくしょ</rt></ruby>のための<ruby>場所<rt>ばしょ</rt></ruby>を<ruby>作<rt>つく</rt></ruby>った。",
+    "ex_en": "I placed a small round table in the corner of the room to make a reading space."
   },
   {
-    "id": "n3_v_0686_1",
-    "num": 686,
+    "id": "n3_v_0682_1",
+    "num": 682,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -11021,8 +10956,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Drawing a diagram to show something communicates it much better to the other person than explaining with words alone."
   },
   {
-    "id": "n3_v_0687_1",
-    "num": 687,
+    "id": "n3_v_0683_1",
+    "num": 683,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -11037,8 +10972,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When I got off at my hometown station for the first time in a while, new buildings had been built and it had changed considerably."
   },
   {
-    "id": "n3_v_0688_1",
-    "num": 688,
+    "id": "n3_v_0684_1",
+    "num": 684,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -11053,8 +10988,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because I have had a terrible headache since morning, I decided to cancel my afternoon plans and go to bed early."
   },
   {
-    "id": "n3_v_0689_1",
-    "num": 689,
+    "id": "n3_v_0685_1",
+    "num": 685,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -11069,8 +11004,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "At the beginning of the questionnaire, there is a place to write your age and gender."
   },
   {
-    "id": "n3_v_0690_1",
-    "num": 690,
+    "id": "n3_v_0686_1",
+    "num": 686,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -11085,14 +11020,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because I drank strong coffee in the evening, I could not fall asleep easily even after getting into bed."
   },
   {
-    "id": "n3_v_0691_1",
-    "num": 691,
+    "id": "n3_v_0687_1",
+    "num": 687,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 24,
+    "page": 23,
     "word": "正",
     "reading": "せい",
     "ruby": "<ruby>正<rt>せい</rt></ruby>",
@@ -11101,30 +11036,30 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Read the question sentences, judge whether the content is true or false, and write the symbol in the answer column."
   },
   {
-    "id": "n3_v_0692_1",
-    "num": 692,
+    "id": "n3_v_0688_1",
+    "num": 688,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 24,
+    "page": 23,
     "word": "生",
-    "reading": "せい",
-    "ruby": "<ruby>生<rt>せい</rt></ruby>",
-    "meaning": "(1) draft (beer); (2) raw; unprocessed",
+    "reading": "なま",
+    "ruby": "<ruby>生<rt>なま</rt></ruby>",
+    "meaning": "raw; fresh; unprocessed; draft (beer)",
     "ex_ja": "<ruby>港<rt>みなと</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くの<ruby>食堂<rt>しょくどう</rt></ruby>で、<ruby>朝<rt>あさ</rt></ruby><ruby>採<rt>と</rt></ruby>れたばかりの<ruby>生<rt>なま</rt></ruby>のウニを<ruby>丼<rt>どんぶり</rt></ruby>にして<ruby>味<rt>あじ</rt></ruby>わった。",
-    "ex_en": "At a diner near the port, I savored freshly harvested raw sea urchin in a rice bowl."
+    "ex_en": "At a diner near the harbor, I enjoyed a rice bowl topped with freshly caught raw sea urchin."
   },
   {
-    "id": "n3_v_0693_1",
-    "num": 693,
+    "id": "n3_v_0689_1",
+    "num": 689,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 24,
+    "page": 23,
     "word": "背",
     "reading": "せい",
     "ruby": "<ruby>背<rt>せい</rt></ruby>",
@@ -11133,14 +11068,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "My younger brother suddenly grew taller over the past year and finally surpassed our father's height."
   },
   {
-    "id": "n3_v_0694_1",
-    "num": 694,
+    "id": "n3_v_0690_1",
+    "num": 690,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 24,
+    "page": 23,
     "word": "性格",
     "reading": "せいかく",
     "ruby": "<ruby>性格<rt>せいかく</rt></ruby>",
@@ -11149,8 +11084,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because she always has a bright and gentle personality, she is liked by everyone in the class."
   },
   {
-    "id": "n3_v_0695_1",
-    "num": 695,
+    "id": "n3_v_0691_1",
+    "num": 691,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -11165,8 +11100,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I listen to the radio time signal every morning to set the hands of my clock to the exact time."
   },
   {
-    "id": "n3_v_0696_1",
-    "num": 696,
+    "id": "n3_v_0692_1",
+    "num": 692,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -11181,8 +11116,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Since entering the new century, information and communication technologies have advanced at an astonishing speed."
   },
   {
-    "id": "n3_v_0697_1",
-    "num": 697,
+    "id": "n3_v_0693_1",
+    "num": 693,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -11197,8 +11132,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "After checking the itemized statement of repair costs, I billed the insurance company for the amount."
   },
   {
-    "id": "n3_v_0698_1",
-    "num": 698,
+    "id": "n3_v_0694_1",
+    "num": 694,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -11213,8 +11148,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I clean the kitchen every day so that it is always kept clean before cooking."
   },
   {
-    "id": "n3_v_0699_1",
-    "num": 699,
+    "id": "n3_v_0695_1",
+    "num": 695,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -11229,8 +11164,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "To protect the beautiful environment of the natural park, vehicle entry is strictly restricted."
   },
   {
-    "id": "n3_v_0700_1",
-    "num": 700,
+    "id": "n3_v_0696_1",
+    "num": 696,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -11245,8 +11180,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "After repeating failures many times, they finally succeeded in launching the new rocket."
   },
   {
-    "id": "n3_v_0701_1",
-    "num": 701,
+    "id": "n3_v_0697_1",
+    "num": 697,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -11261,8 +11196,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "This region has abundant sunlight, and delicious fruit is produced throughout the year."
   },
   {
-    "id": "n3_v_0702_1",
-    "num": 702,
+    "id": "n3_v_0698_1",
+    "num": 698,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -11277,8 +11212,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Before leaving the station, please pay the remaining fare difference at the machine."
   },
   {
-    "id": "n3_v_0703_1",
-    "num": 703,
+    "id": "n3_v_0699_1",
+    "num": 699,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -11293,8 +11228,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "It was announced within the company that the new branch manager will officially take office next Monday."
   },
   {
-    "id": "n3_v_0704_1",
-    "num": 704,
+    "id": "n3_v_0700_1",
+    "num": 700,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -11309,8 +11244,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Through sports, one can cultivate not only a healthy body, but also a strong spirit."
   },
   {
-    "id": "n3_v_0705_1",
-    "num": 705,
+    "id": "n3_v_0701_1",
+    "num": 701,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -11325,8 +11260,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Young people who turned twenty and joined the ranks of adults gathered for the coming-of-age ceremony."
   },
   {
-    "id": "n3_v_0706_1",
-    "num": 706,
+    "id": "n3_v_0702_1",
+    "num": 702,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -11341,8 +11276,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Thanks to reviewing vocabulary every single day without fail, my English exam grades improved significantly."
   },
   {
-    "id": "n3_v_0707_1",
-    "num": 707,
+    "id": "n3_v_0703_1",
+    "num": 703,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -11357,8 +11292,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The distance I can walk in a day is at most around ten kilometers, so let us not overdo it."
   },
   {
-    "id": "n3_v_0708_1",
-    "num": 708,
+    "id": "n3_v_0704_1",
+    "num": 704,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -11373,8 +11308,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "This factory uses the latest machinery to manufacture high-quality automobile parts."
   },
   {
-    "id": "n3_v_0709_1",
-    "num": 709,
+    "id": "n3_v_0705_1",
+    "num": 705,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -11389,8 +11324,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The flowers planted in spring grew rapidly in the summer sunlight."
   },
   {
-    "id": "n3_v_0710_1",
-    "num": 710,
+    "id": "n3_v_0706_1",
+    "num": 706,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -11405,8 +11340,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Systems that allow working people to continue their jobs with peace of mind while raising children have been established."
   },
   {
-    "id": "n3_v_0711_1",
-    "num": 711,
+    "id": "n3_v_0707_1",
+    "num": 707,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -11421,8 +11356,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "A kind young man was helping an elderly woman who was struggling on the stairs with heavy luggage."
   },
   {
-    "id": "n3_v_0712_1",
-    "num": 712,
+    "id": "n3_v_0708_1",
+    "num": 708,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -11437,8 +11372,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Inspectors check one by one to make sure there are no scratches on the finished products at the factory."
   },
   {
-    "id": "n3_v_0713_1",
-    "num": 713,
+    "id": "n3_v_0709_1",
+    "num": 709,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -11453,8 +11388,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "To quickly repair roads damaged by the typhoon, support measures were announced by the government."
   },
   {
-    "id": "n3_v_0714_1",
-    "num": 714,
+    "id": "n3_v_0710_1",
+    "num": 710,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -11469,8 +11404,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Various living creatures, such as colorful fish, live in the warm southern seas."
   },
   {
-    "id": "n3_v_0715_1",
-    "num": 715,
+    "id": "n3_v_0711_1",
+    "num": 711,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -11485,8 +11420,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Rich forests and clean water are important for protecting the life of all animals."
   },
   {
-    "id": "n3_v_0716_1",
-    "num": 716,
+    "id": "n3_v_0712_1",
+    "num": 712,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -11501,8 +11436,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because I caught a cold and my cough has not stopped since yesterday, I went to the hospital."
   },
   {
-    "id": "n3_v_0717_1",
-    "num": 717,
+    "id": "n3_v_0713_1",
+    "num": 713,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -11517,8 +11452,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because old steam locomotives burned coal to run, they billowed black smoke from their chimneys."
   },
   {
-    "id": "n3_v_0718_1",
-    "num": 718,
+    "id": "n3_v_0714_1",
+    "num": 714,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -11533,8 +11468,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "You must take responsibility and see through to the end any job you promised to do."
   },
   {
-    "id": "n3_v_0719_1",
-    "num": 719,
+    "id": "n3_v_0715_1",
+    "num": 715,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -11549,8 +11484,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Many things we use in our daily lives, such as plastic, are made from petroleum."
   },
   {
-    "id": "n3_v_0720_1",
-    "num": 720,
+    "id": "n3_v_0716_1",
+    "num": 716,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -11565,14 +11500,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When you graduate from university and enter society, you learn both the strictness and warmth of the world."
   },
   {
-    "id": "n3_v_0721_1",
-    "num": 721,
+    "id": "n3_v_0717_1",
+    "num": 717,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 25,
+    "page": 24,
     "word": "積極的",
     "reading": "せっきょくてき",
     "ruby": "<ruby>積極的<rt>せっきょくてき</rt></ruby>",
@@ -11581,14 +11516,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "In meetings, let us not just listen silently, but actively voice our own opinions."
   },
   {
-    "id": "n3_v_0722_1",
-    "num": 722,
+    "id": "n3_v_0718_1",
+    "num": 718,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 25,
+    "page": 24,
     "word": "設計",
     "reading": "せっけい",
     "ruby": "<ruby>設計<rt>せっけい</rt></ruby>",
@@ -11597,14 +11532,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Imagining our family's future life, we designed the floor plan of our new house."
   },
   {
-    "id": "n3_v_0723_1",
-    "num": 723,
+    "id": "n3_v_0719_1",
+    "num": 719,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 25,
+    "page": 24,
     "word": "説",
     "reading": "せつ",
     "ruby": "<ruby>説<rt>せつ</rt></ruby>",
@@ -11613,14 +11548,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "There are various theories about why the large animals of ancient times disappeared from the Earth."
   },
   {
-    "id": "n3_v_0724_1",
-    "num": 724,
+    "id": "n3_v_0720_1",
+    "num": 720,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 25,
+    "page": 24,
     "word": "設備",
     "reading": "せつび",
     "ruby": "<ruby>設備<rt>せつび</rt></ruby>",
@@ -11629,8 +11564,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The newly built municipal gymnasium is equipped with the latest training facilities."
   },
   {
-    "id": "n3_v_0725_1",
-    "num": 725,
+    "id": "n3_v_0721_1",
+    "num": 721,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -11645,8 +11580,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I turn off the lights in unused rooms frequently to save on monthly electricity bills."
   },
   {
-    "id": "n3_v_0726_1",
-    "num": 726,
+    "id": "n3_v_0722_1",
+    "num": 722,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -11661,8 +11596,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "While I was away from home on a trip, I asked my neighbor to look after my pet cat."
   },
   {
-    "id": "n3_v_0727_1",
-    "num": 727,
+    "id": "n3_v_0723_1",
+    "num": 723,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -11677,8 +11612,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "At university, I major in modern Japanese literature and am preparing my graduation thesis."
   },
   {
-    "id": "n3_v_0728_1",
-    "num": 728,
+    "id": "n3_v_0724_1",
+    "num": 724,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -11688,13 +11623,13 @@ window.JLPT_N3_VOCAB_DATA = [
     "word": "選手",
     "reading": "せんしゅ",
     "ruby": "<ruby>選手<rt>せんしゅ</rt></ruby>",
-    "meaning": "(1) player (in game); (2) team",
+    "meaning": "player; athlete",
     "ex_ja": "マラソン<ruby>大会<rt>たいかい</rt></ruby>で<ruby>最後<rt>さいご</rt></ruby>の<ruby>選手<rt>せんしゅ</rt></ruby>たちがゴールするまで<ruby>観客<rt>かんきゃく</rt></ruby>は<ruby>温<rt>あたた</rt></ruby>かい<ruby>拍手<rt>はくしゅ</rt></ruby>を<ruby>送<rt>おく</rt></ruby>った。",
     "ex_en": "At the marathon, the spectators gave warm applause until the very last runners crossed the finish line."
   },
   {
-    "id": "n3_v_0729_1",
-    "num": 729,
+    "id": "n3_v_0725_1",
+    "num": 725,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -11709,8 +11644,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The cookbook I borrowed from you the other day was very helpful, so I would like to thank you."
   },
   {
-    "id": "n3_v_0730_1",
-    "num": 730,
+    "id": "n3_v_0726_1",
+    "num": 726,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -11725,8 +11660,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When deciding on your future job, I want you to choose the path you truly want to take."
   },
   {
-    "id": "n3_v_0731_1",
-    "num": 731,
+    "id": "n3_v_0727_1",
+    "num": 727,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -11741,8 +11676,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Goods imported from abroad are subject to prescribed duties at airport customs."
   },
   {
-    "id": "n3_v_0732_1",
-    "num": 732,
+    "id": "n3_v_0728_1",
+    "num": 728,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -11757,8 +11692,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The taxes paid by us citizens are used for road maintenance, library operations, and so on."
   },
   {
-    "id": "n3_v_0733_1",
-    "num": 733,
+    "id": "n3_v_0729_1",
+    "num": 729,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -11773,8 +11708,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I usually try to be frugal, but for my birthday dinner alone, I enjoyed a little luxury."
   },
   {
-    "id": "n3_v_0734_1",
-    "num": 734,
+    "id": "n3_v_0730_1",
+    "num": 730,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -11789,8 +11724,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because I promised it was an important secret, I resolved in my heart never to tell anyone else."
   },
   {
-    "id": "n3_v_0735_1",
-    "num": 735,
+    "id": "n3_v_0731_1",
+    "num": 731,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -11805,8 +11740,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Let's protect the forest's nature and take good care of the rare animals that are in danger of extinction."
   },
   {
-    "id": "n3_v_0736_1",
-    "num": 736,
+    "id": "n3_v_0732_1",
+    "num": 732,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -11821,8 +11756,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When you come nearby, please definitely come visit my new shop too."
   },
   {
-    "id": "n3_v_0737_1",
-    "num": 737,
+    "id": "n3_v_0733_1",
+    "num": 733,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -11837,8 +11772,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I carefully reread all pages of the report to make sure there were no numerical errors."
   },
   {
-    "id": "n3_v_0738_1",
-    "num": 738,
+    "id": "n3_v_0734_1",
+    "num": 734,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -11853,8 +11788,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "In this story, the protagonist with a good heart makes everyone happy in the end."
   },
   {
-    "id": "n3_v_0739_1",
-    "num": 739,
+    "id": "n3_v_0735_1",
+    "num": 735,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -11869,8 +11804,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The play performance that all members of the class worked together to prepare succeeded."
   },
   {
-    "id": "n3_v_0740_1",
-    "num": 740,
+    "id": "n3_v_0736_1",
+    "num": 736,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -11885,8 +11820,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "With the spread of the internet, classes can be taken from any region across the country."
   },
   {
-    "id": "n3_v_0741_1",
-    "num": 741,
+    "id": "n3_v_0737_1",
+    "num": 737,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -11901,8 +11836,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Two proposals, red and blue, were put forward, and the former was more popular at the meeting."
   },
   {
-    "id": "n3_v_0742_1",
-    "num": 742,
+    "id": "n3_v_0738_1",
+    "num": 738,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -11917,8 +11852,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "It is important to keep moving forward toward your goal step by step without fearing failure."
   },
   {
-    "id": "n3_v_0743_1",
-    "num": 743,
+    "id": "n3_v_0739_1",
+    "num": 739,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -11928,13 +11863,13 @@ window.JLPT_N3_VOCAB_DATA = [
     "word": "全然",
     "reading": "ぜんぜん",
     "ruby": "<ruby>全然<rt>ぜんぜん</rt></ruby>",
-    "meaning": "(1) wholly; entirely; completely; (2) not at all (with neg. verb)",
+    "meaning": "wholly; entirely; completely; not at all (with neg. verb)",
     "ex_ja": "<ruby>昨日<rt>きのう</rt></ruby>は<ruby>夜<rt>よる</rt></ruby><ruby>遅<rt>おそ</rt></ruby>くまで<ruby>起<rt>お</rt></ruby>きていたのに、<ruby>今朝<rt>けさ</rt></ruby>は<ruby>全然<rt>ぜんぜん</rt></ruby><ruby>眠<rt>ねむ</rt></ruby>くなくて<ruby>元気<rt>げんき</rt></ruby>いっぱいだ。",
     "ex_en": "Even though I stayed up late last night, I am not sleepy at all this morning and am full of energy."
   },
   {
-    "id": "n3_v_0744_1",
-    "num": 744,
+    "id": "n3_v_0740_1",
+    "num": 740,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -11949,8 +11884,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Instead of getting caught up only in minor details, let us look over the whole plan and keep it balanced."
   },
   {
-    "id": "n3_v_0745_1",
-    "num": 745,
+    "id": "n3_v_0741_1",
+    "num": 741,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -11965,8 +11900,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Thanks to replacing them with double-paned glass windows, the noise from the road outside can no longer be heard."
   },
   {
-    "id": "n3_v_0746_1",
-    "num": 746,
+    "id": "n3_v_0742_1",
+    "num": 742,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -11981,8 +11916,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Operating the buttons on the new washing machine is very easy, so anyone can use it right away."
   },
   {
-    "id": "n3_v_0747_1",
-    "num": 747,
+    "id": "n3_v_0743_1",
+    "num": 743,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -11997,8 +11932,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "On Sunday mornings, I open the windows wide and clean every corner of the rooms throughout the house."
   },
   {
-    "id": "n3_v_0748_1",
-    "num": 748,
+    "id": "n3_v_0744_1",
+    "num": 744,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -12013,8 +11948,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I freely imagined what a city a hundred years in the future would look like and drew a picture."
   },
   {
-    "id": "n3_v_0749_1",
-    "num": 749,
+    "id": "n3_v_0745_1",
+    "num": 745,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -12029,8 +11964,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "It was decided that my father would inherit the mountain land and old house that my grandfather had treasured."
   },
   {
-    "id": "n3_v_0750_1",
-    "num": 750,
+    "id": "n3_v_0746_1",
+    "num": 746,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -12045,14 +11980,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Rather than worrying alone, it is good to consult a trusted senior colleague or family member early on."
   },
   {
-    "id": "n3_v_0751_1",
-    "num": 751,
+    "id": "n3_v_0747_1",
+    "num": 747,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 26,
+    "page": 25,
     "word": "装置",
     "reading": "そうち",
     "ruby": "<ruby>装置<rt>そうち</rt></ruby>",
@@ -12061,14 +11996,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "This building is equipped with a safety device that immediately detects fire smoke."
   },
   {
-    "id": "n3_v_0752_1",
-    "num": 752,
+    "id": "n3_v_0748_1",
+    "num": 748,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 26,
+    "page": 25,
     "word": "相当",
     "reading": "そうとう",
     "ruby": "<ruby>相当<rt>そうとう</rt></ruby>",
@@ -12077,14 +12012,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The wind is strong near the summit and it gets quite chilly even in spring, so let us bring thick jackets."
   },
   {
-    "id": "n3_v_0753_1",
-    "num": 753,
+    "id": "n3_v_0749_1",
+    "num": 749,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 26,
+    "page": 25,
     "word": "速度",
     "reading": "そくど",
     "ruby": "<ruby>速度<rt>そくど</rt></ruby>",
@@ -12093,24 +12028,24 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When driving on a winding mountain road, let us reduce our speed and pay attention to safety."
   },
   {
-    "id": "n3_v_0754_1",
-    "num": 754,
+    "id": "n3_v_0750_1",
+    "num": 750,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 26,
+    "page": 25,
     "word": "そこ",
     "reading": "そこ",
     "ruby": "そこ",
-    "meaning": "bottom; sole",
+    "meaning": "there; over there (near listener)",
     "ex_ja": "そこの<ruby>机<rt>つくえ</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>にある<ruby>青<rt>あお</rt></ruby>いファイルを<ruby>取<rt>と</rt></ruby>ってこちらへ<ruby>持<rt>も</rt></ruby>ってきてください。",
     "ex_en": "Please take the blue file on the desk over there and bring it here."
   },
   {
-    "id": "n3_v_0755_1",
-    "num": 755,
+    "id": "n3_v_0751_1",
+    "num": 751,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -12125,8 +12060,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because the water is very clear, you can clearly see even the small stones at the bottom of the lake."
   },
   {
-    "id": "n3_v_0756_1",
-    "num": 756,
+    "id": "n3_v_0752_1",
+    "num": 752,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -12141,8 +12076,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "For her child who dislikes vegetables, my mother thereupon chopped them finely and put them into the soup."
   },
   {
-    "id": "n3_v_0757_1",
-    "num": 757,
+    "id": "n3_v_0753_1",
+    "num": 753,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -12152,13 +12087,13 @@ window.JLPT_N3_VOCAB_DATA = [
     "word": "組織",
     "reading": "そしき",
     "ruby": "<ruby>組織<rt>そしき</rt></ruby>",
-    "meaning": "(1) organization; (2) structure; construction; (3) tissue; (4) system",
+    "meaning": "organization; structure; construction; tissue; system",
     "ex_ja": "ボランティアの<ruby>活動<rt>かつどう</rt></ruby>を<ruby>長<rt>なが</rt></ruby>く<ruby>続<rt>つづ</rt></ruby>けるために<ruby>地域<rt>ちいき</rt></ruby>の<ruby>新<rt>あたら</rt></ruby>しい<ruby>組織<rt>そしき</rt></ruby>を<ruby>立<rt>た</rt></ruby>ち<ruby>上<rt>あ</rt></ruby>げた。",
     "ex_en": "We launched a new local organization to continue our volunteer activities over the long term."
   },
   {
-    "id": "n3_v_0758_1",
-    "num": 758,
+    "id": "n3_v_0754_1",
+    "num": 754,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -12173,8 +12108,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "First, put eggs and milk into a bowl and mix well. And then add flour little by little."
   },
   {
-    "id": "n3_v_0759_1",
-    "num": 759,
+    "id": "n3_v_0755_1",
+    "num": 755,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -12189,8 +12124,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I quietly poured fragrant black tea from the warmed pot into cups and served it to the guests."
   },
   {
-    "id": "n3_v_0760_1",
-    "num": 760,
+    "id": "n3_v_0756_1",
+    "num": 756,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -12205,8 +12140,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When washing dishes, I rolled up my sleeves to my elbows so they would not get wet."
   },
   {
-    "id": "n3_v_0761_1",
-    "num": 761,
+    "id": "n3_v_0757_1",
+    "num": 757,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -12221,8 +12156,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "That movie has beautiful music and visuals, leaving you with a warm feeling after watching it."
   },
   {
-    "id": "n3_v_0762_1",
-    "num": 762,
+    "id": "n3_v_0758_1",
+    "num": 758,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -12237,8 +12172,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "It may still be difficult right now, but if you practice every day, you will get good at it before long."
   },
   {
-    "id": "n3_v_0763_1",
-    "num": 763,
+    "id": "n3_v_0759_1",
+    "num": 759,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -12253,8 +12188,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because the fruit has plenty of natural sweetness, it is delicious eaten as it is without adding sugar."
   },
   {
-    "id": "n3_v_0764_1",
-    "num": 764,
+    "id": "n3_v_0760_1",
+    "num": 760,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -12269,8 +12204,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "On cold winter nights, our family gathers beside the warm stove to play cards."
   },
   {
-    "id": "n3_v_0765_1",
-    "num": 765,
+    "id": "n3_v_0761_1",
+    "num": 761,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -12285,8 +12220,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I do not want to treat usable tools roughly; instead, I want to maintain them and treasure them for a long time."
   },
   {
-    "id": "n3_v_0766_1",
-    "num": 766,
+    "id": "n3_v_0762_1",
+    "num": 762,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -12301,8 +12236,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The students are studying in the library and laboratories toward their respective goals."
   },
   {
-    "id": "n3_v_0767_1",
-    "num": 767,
+    "id": "n3_v_0763_1",
+    "num": 763,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -12317,8 +12252,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Cold rain was falling outside; even so, the children ran out cheerfully to the park."
   },
   {
-    "id": "n3_v_0768_1",
-    "num": 768,
+    "id": "n3_v_0764_1",
+    "num": 764,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -12333,8 +12268,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Would you like hot coffee for your after-dinner drink, or would you prefer black tea?"
   },
   {
-    "id": "n3_v_0769_1",
-    "num": 769,
+    "id": "n3_v_0765_1",
+    "num": 765,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -12349,8 +12284,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "If you buy a cheap item in a hurry, it may break right away and end up being a loss instead."
   },
   {
-    "id": "n3_v_0770_1",
-    "num": 770,
+    "id": "n3_v_0766_1",
+    "num": 766,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -12365,8 +12300,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Due to last night's strong typhoon, the apple trees in the orchard suffered heavy damage."
   },
   {
-    "id": "n3_v_0771_1",
-    "num": 771,
+    "id": "n3_v_0767_1",
+    "num": 767,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -12381,8 +12316,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I sincerely respect my father, who is always kind to everyone."
   },
   {
-    "id": "n3_v_0772_1",
-    "num": 772,
+    "id": "n3_v_0768_1",
+    "num": 768,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -12397,8 +12332,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Friends who always help me when I am in trouble are a very important presence to me."
   },
   {
-    "id": "n3_v_0773_1",
-    "num": 773,
+    "id": "n3_v_0769_1",
+    "num": 769,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -12413,8 +12348,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "It is important to respect the other person's opinion as well as your own thoughts."
   },
   {
-    "id": "n3_v_0774_1",
-    "num": 774,
+    "id": "n3_v_0770_1",
+    "num": 770,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -12429,8 +12364,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The big elephant, a favorite at the zoo, skillfully ate apples using its long trunk."
   },
   {
-    "id": "n3_v_0775_1",
-    "num": 775,
+    "id": "n3_v_0771_1",
+    "num": 771,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -12445,8 +12380,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "With the creation of a new tourist attraction, the number of travelers visiting this town increased."
   },
   {
-    "id": "n3_v_0776_1",
-    "num": 776,
+    "id": "n3_v_0772_1",
+    "num": 772,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -12461,8 +12396,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Instead of thinking only of one's own benefit, one should also be considerate of the standpoint of others."
   },
   {
-    "id": "n3_v_0777_1",
-    "num": 777,
+    "id": "n3_v_0773_1",
+    "num": 773,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -12477,8 +12412,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When autumn comes, a lot of delicious rice is harvested in the wide rice fields."
   },
   {
-    "id": "n3_v_0778_1",
-    "num": 778,
+    "id": "n3_v_0774_1",
+    "num": 774,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -12493,8 +12428,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Two swan ornaments given as a wedding gift are lined up as a pair on the shelf."
   },
   {
-    "id": "n3_v_0779_1",
-    "num": 779,
+    "id": "n3_v_0775_1",
+    "num": 775,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -12509,8 +12444,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "To search for hikers lost on the snowy mountain, a rescue party headed up the mountain at dawn."
   },
   {
-    "id": "n3_v_0780_1",
-    "num": 780,
+    "id": "n3_v_0776_1",
+    "num": 776,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -12525,14 +12460,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "In today's third-period physical education class, we went out to the schoolyard and played a soccer match together."
   },
   {
-    "id": "n3_v_0781_1",
-    "num": 781,
+    "id": "n3_v_0777_1",
+    "num": 777,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 27,
+    "page": 26,
     "word": "体温",
     "reading": "たいおん",
     "ruby": "<ruby>体温<rt>たいおん</rt></ruby>",
@@ -12541,14 +12476,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because my head hurt a little, I took my body temperature and found that my fever was higher than usual."
   },
   {
-    "id": "n3_v_0782_1",
-    "num": 782,
+    "id": "n3_v_0778_1",
+    "num": 778,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 27,
+    "page": 26,
     "word": "大会",
     "reading": "たいかい",
     "ruby": "<ruby>大会<rt>たいかい</rt></ruby>",
@@ -12557,14 +12492,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Aiming for the summer national tournament, the baseball club members practice until late every day."
   },
   {
-    "id": "n3_v_0783_1",
-    "num": 783,
+    "id": "n3_v_0779_1",
+    "num": 779,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 27,
+    "page": 26,
     "word": "大気",
     "reading": "たいき",
     "ruby": "<ruby>大気<rt>たいき</rt></ruby>",
@@ -12573,14 +12508,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Thanks to the atmosphere around the earth, we are able to live."
   },
   {
-    "id": "n3_v_0784_1",
-    "num": 784,
+    "id": "n3_v_0780_1",
+    "num": 780,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 27,
+    "page": 26,
     "word": "退屈",
     "reading": "たいくつ",
     "ruby": "<ruby>退屈<rt>たいくつ</rt></ruby>",
@@ -12589,8 +12524,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "So as not to get bored while riding the long-distance bus, I brought along an interesting novel."
   },
   {
-    "id": "n3_v_0785_1",
-    "num": 785,
+    "id": "n3_v_0781_1",
+    "num": 781,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -12605,8 +12540,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I stayed at a hotel in Kyoto for three days on a business trip and toured an old temple on the final day."
   },
   {
-    "id": "n3_v_0786_1",
-    "num": 786,
+    "id": "n3_v_0782_1",
+    "num": 782,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -12621,8 +12556,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Ambassadors from various countries came to the international conference venue and gave greetings."
   },
   {
-    "id": "n3_v_0787_1",
-    "num": 787,
+    "id": "n3_v_0783_1",
+    "num": 783,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -12637,8 +12572,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I fell and scraped my knee a little, but I was relieved that it was not a serious injury."
   },
   {
-    "id": "n3_v_0788_1",
-    "num": 788,
+    "id": "n3_v_0784_1",
+    "num": 784,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -12653,8 +12588,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "This picture book is made targeting young children from three to six years old."
   },
   {
-    "id": "n3_v_0789_1",
-    "num": 789,
+    "id": "n3_v_0785_1",
+    "num": 785,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -12669,8 +12604,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "To maintain my health, I weigh myself after my bath every morning and record it on a graph."
   },
   {
-    "id": "n3_v_0790_1",
-    "num": 790,
+    "id": "n3_v_0786_1",
+    "num": 786,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -12685,8 +12620,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "In the movie, a great battle to protect peace in space was depicted with powerful visuals."
   },
   {
-    "id": "n3_v_0791_1",
-    "num": 791,
+    "id": "n3_v_0787_1",
+    "num": 787,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -12701,8 +12636,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "On holiday mornings, I usually either read quietly at home or tend to the garden."
   },
   {
-    "id": "n3_v_0792_1",
-    "num": 792,
+    "id": "n3_v_0788_1",
+    "num": 788,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -12717,8 +12652,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I think an attitude of listening seriously to what the other person says is very important."
   },
   {
-    "id": "n3_v_0793_1",
-    "num": 793,
+    "id": "n3_v_0789_1",
+    "num": 789,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -12733,24 +12668,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The majority of students who responded to the survey hoped for an extension of library opening hours."
   },
   {
-    "id": "n3_v_0794_1",
-    "num": 794,
-    "cat_id": 1,
-    "cat_name": "名詞 [中級重要]",
-    "cat_short": "名詞",
-    "cat_group": "中級語彙マスター",
-    "color": "blue",
-    "page": 27,
-    "word": "逮捕",
-    "reading": "たいほ",
-    "ruby": "<ruby>逮捕<rt>たいほ</rt></ruby>",
-    "meaning": "arrest; apprehension; capture",
-    "ex_ja": "<ruby>宝石<rt>ほうせき</rt></ruby><ruby>店<rt>てん</rt></ruby>から<ruby>指輪<rt>ゆびわ</rt></ruby>を<ruby>盗<rt>ぬす</rt></ruby>んだ<ruby>容疑<rt>ようぎ</rt></ruby><ruby>者<rt>しゃ</rt></ruby>が、<ruby>防犯<rt>ぼうはん</rt></ruby>カメラの<ruby>映像<rt>えいぞう</rt></ruby>を<ruby>手<rt>て</rt></ruby>がかりに<ruby>逮捕<rt>たいほ</rt></ruby>された。",
-    "ex_en": "The suspect who stole rings from the jewelry store was arrested based on clues from security camera footage."
-  },
-  {
-    "id": "n3_v_0795_1",
-    "num": 795,
+    "id": "n3_v_0790_1",
+    "num": 790,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -12765,8 +12684,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The dazzling sun rose from the eastern sky and brightly lit up the town wrapped in morning mist."
   },
   {
-    "id": "n3_v_0796_1",
-    "num": 796,
+    "id": "n3_v_0791_1",
+    "num": 791,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -12781,8 +12700,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When pitching a tent, let us remove stones and branches and choose ground that is as flat as possible."
   },
   {
-    "id": "n3_v_0797_1",
-    "num": 797,
+    "id": "n3_v_0792_1",
+    "num": 792,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -12797,8 +12716,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I crossed the wide ocean by airplane and set foot on the African continent for the first time."
   },
   {
-    "id": "n3_v_0798_1",
-    "num": 798,
+    "id": "n3_v_0793_1",
+    "num": 793,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -12813,8 +12732,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The old pocket watch I received from my grandfather as a child is my lifelong treasure."
   },
   {
-    "id": "n3_v_0799_1",
-    "num": 799,
+    "id": "n3_v_0794_1",
+    "num": 794,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -12829,8 +12748,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Yesterday I went to my teacher's house and borrowed a Japanese book."
   },
   {
-    "id": "n3_v_0800_1",
-    "num": 800,
+    "id": "n3_v_0795_1",
+    "num": 795,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -12845,8 +12764,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "If I remember correctly, her birthday is on April 10th, so let us send her a card."
   },
   {
-    "id": "n3_v_0801_1",
-    "num": 801,
+    "id": "n3_v_0796_1",
+    "num": 796,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -12861,8 +12780,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Since it was my first time cooking the dish, the shape fell apart somewhat, but the taste turned out delicious."
   },
   {
-    "id": "n3_v_0802_1",
-    "num": 802,
+    "id": "n3_v_0797_1",
+    "num": 797,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -12877,24 +12796,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Anyone can enter the botanical garden in this park free of charge and see rare flowers."
   },
   {
-    "id": "n3_v_0803_1",
-    "num": 803,
-    "cat_id": 1,
-    "cat_name": "名詞 [中級重要]",
-    "cat_short": "名詞",
-    "cat_group": "中級語彙マスター",
-    "color": "blue",
-    "page": 27,
-    "word": "唯",
-    "reading": "ただ",
-    "ruby": "<ruby>唯<rt>ただ</rt></ruby>",
-    "meaning": "free of charge; mere; sole; only; usual; common",
-    "ex_ja": "<ruby>彼<rt>かれ</rt></ruby>は<ruby>何<rt>なに</rt></ruby>も<ruby>言<rt>い</rt></ruby>わずに、<ruby>唯<rt>ただ</rt></ruby><ruby>静<rt>しず</rt></ruby>かに<ruby>毎日<rt>まいにち</rt></ruby>の<ruby>練習<rt>れんしゅう</rt></ruby>を<ruby>続<rt>つづ</rt></ruby>けていた。",
-    "ex_en": "Without saying anything, he simply continued his daily practice quietly."
-  },
-  {
-    "id": "n3_v_0804_1",
-    "num": 804,
+    "id": "n3_v_0798_1",
+    "num": 798,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -12909,8 +12812,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "If the fire alarm bell rings, please evacuate outside the building immediately."
   },
   {
-    "id": "n3_v_0805_1",
-    "num": 805,
+    "id": "n3_v_0799_1",
+    "num": 799,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -12925,8 +12828,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When a mother with a small child boarded the train, I immediately stood up from my seat."
   },
   {
-    "id": "n3_v_0806_1",
-    "num": 806,
+    "id": "n3_v_0800_1",
+    "num": 800,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -12941,8 +12844,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "If you try putting yourself in the other person's shoes, you can understand well why he said that."
   },
   {
-    "id": "n3_v_0807_1",
-    "num": 807,
+    "id": "n3_v_0801_1",
+    "num": 801,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -12957,8 +12860,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Many Japanese newspapers and novels arrange characters vertically to be read from right to left."
   },
   {
-    "id": "n3_v_0808_1",
-    "num": 808,
+    "id": "n3_v_0802_1",
+    "num": 802,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -12973,8 +12876,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "She explained the difficult science topic in an easy-to-understand way using a cooking metaphor."
   },
   {
-    "id": "n3_v_0809_1",
-    "num": 809,
+    "id": "n3_v_0803_1",
+    "num": 803,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -12989,8 +12892,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Fish that prefer cold water swim in the clear stream flowing through the deep valley between the mountains."
   },
   {
-    "id": "n3_v_0810_1",
-    "num": 810,
+    "id": "n3_v_0804_1",
+    "num": 804,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -13005,30 +12908,30 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "No matter how close you are, you must not tell another person's secret to others."
   },
   {
-    "id": "n3_v_0811_1",
-    "num": 811,
+    "id": "n3_v_0805_1",
+    "num": 805,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 28,
+    "page": 27,
     "word": "種",
     "reading": "たね",
     "ruby": "<ruby>種<rt>たね</rt></ruby>",
-    "meaning": "(1) seed; (2) material; (3) cause; source",
+    "meaning": "seed; material; cause; source",
     "ex_ja": "<ruby>春<rt>はる</rt></ruby>になったらきれいな<ruby>花<rt>はな</rt></ruby>が<ruby>咲<rt>さ</rt></ruby>くように、<ruby>庭<rt>にわ</rt></ruby>に<ruby>花<rt>はな</rt></ruby>の<ruby>種<rt>たね</rt></ruby>を<ruby>植<rt>う</rt></ruby>えた。",
     "ex_en": "So that beautiful flowers would bloom in spring, I planted flower seeds in the garden."
   },
   {
-    "id": "n3_v_0812_1",
-    "num": 812,
+    "id": "n3_v_0806_1",
+    "num": 806,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 28,
+    "page": 27,
     "word": "束",
     "reading": "たば",
     "ruby": "<ruby>束<rt>たば</rt></ruby>",
@@ -13037,14 +12940,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I had the colorful roses I bought at the flower shop tied together into a single bundle with a pretty ribbon."
   },
   {
-    "id": "n3_v_0813_1",
-    "num": 813,
+    "id": "n3_v_0807_1",
+    "num": 807,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 28,
+    "page": 27,
     "word": "度",
     "reading": "たび",
     "ruby": "<ruby>度<rt>たび</rt></ruby>",
@@ -13053,14 +12956,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Every time I open this album, the fun days spent with friends during my school years come back to life."
   },
   {
-    "id": "n3_v_0814_1",
-    "num": 814,
+    "id": "n3_v_0808_1",
+    "num": 808,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 28,
+    "page": 27,
     "word": "旅",
     "reading": "たび",
     "ruby": "<ruby>旅<rt>たび</rt></ruby>",
@@ -13069,14 +12972,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "A solo journey touring the coastline while swaying on a train calms the mind."
   },
   {
-    "id": "n3_v_0815_1",
-    "num": 815,
+    "id": "n3_v_0809_1",
+    "num": 809,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 28,
+    "page": 27,
     "word": "たびたび",
     "reading": "たびたび",
     "ruby": "たびたび",
@@ -13085,14 +12988,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I am truly sorry for calling you repeatedly while you are so busy."
   },
   {
-    "id": "n3_v_0816_1",
-    "num": 816,
+    "id": "n3_v_0810_1",
+    "num": 810,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 28,
+    "page": 27,
     "word": "多分",
     "reading": "たぶん",
     "ruby": "<ruby>多分<rt>たぶん</rt></ruby>",
@@ -13101,8 +13004,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Since dark clouds have spread across the western sky, it will probably rain starting in the evening."
   },
   {
-    "id": "n3_v_0817_1",
-    "num": 817,
+    "id": "n3_v_0811_1",
+    "num": 811,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -13117,8 +13020,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "On an occasional day off, I want to sleep in peacefully without setting an alarm clock."
   },
   {
-    "id": "n3_v_0818_1",
-    "num": 818,
+    "id": "n3_v_0812_1",
+    "num": 812,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -13133,8 +13036,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "At the festival target-shooting stall, I aimed at the toys on the shelf using cork pellets."
   },
   {
-    "id": "n3_v_0819_1",
-    "num": 819,
+    "id": "n3_v_0813_1",
+    "num": 813,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -13149,8 +13052,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because the cat was playing by rolling a ball of yarn around, the whole room ended up covered in thread."
   },
   {
-    "id": "n3_v_0820_1",
-    "num": 820,
+    "id": "n3_v_0814_1",
+    "num": 814,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -13165,8 +13068,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "At a cafe in Kyoto while traveling, I hit it off with a person who happened to sit at the same table by chance."
   },
   {
-    "id": "n3_v_0821_1",
-    "num": 821,
+    "id": "n3_v_0815_1",
+    "num": 815,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -13181,8 +13084,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "After walking home under the midsummer sun, cold barley tea is irresistibly delicious."
   },
   {
-    "id": "n3_v_0822_1",
-    "num": 822,
+    "id": "n3_v_0816_1",
+    "num": 816,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -13197,8 +13100,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "To see if the newly released lotion suited my skin, I first tried using a small size as a test."
   },
   {
-    "id": "n3_v_0823_1",
-    "num": 823,
+    "id": "n3_v_0817_1",
+    "num": 817,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -13213,8 +13116,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "In order to graduate from university, it is necessary to earn the required number of credits over four years."
   },
   {
-    "id": "n3_v_0824_1",
-    "num": 824,
+    "id": "n3_v_0818_1",
+    "num": 818,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -13229,8 +13132,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Whenever I come across an unfamiliar foreign word, I immediately look it up in a dictionary to check its meaning."
   },
   {
-    "id": "n3_v_0825_1",
-    "num": 825,
+    "id": "n3_v_0819_1",
+    "num": 819,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -13245,8 +13148,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because the rules of this game are very simple, everyone from young children to adults can enjoy it together."
   },
   {
-    "id": "n3_v_0826_1",
-    "num": 826,
+    "id": "n3_v_0820_1",
+    "num": 820,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -13261,8 +13164,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "A cute baby panda was born at the zoo, and many people come to see it every day."
   },
   {
-    "id": "n3_v_0827_1",
-    "num": 827,
+    "id": "n3_v_0821_1",
+    "num": 821,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -13277,8 +13180,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "For next month's company event, it was decided that I would be in charge of venue decoration and reception."
   },
   {
-    "id": "n3_v_0828_1",
-    "num": 828,
+    "id": "n3_v_0822_1",
+    "num": 822,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -13293,8 +13196,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "He is not angry; he was simply lost in thought and his reply was delayed."
   },
   {
-    "id": "n3_v_0829_1",
-    "num": 829,
+    "id": "n3_v_0823_1",
+    "num": 823,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -13309,8 +13212,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "On the wooden stand next to the entrance, I place a vase decorated with seasonal flowers."
   },
   {
-    "id": "n3_v_0830_1",
-    "num": 830,
+    "id": "n3_v_0824_1",
+    "num": 824,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -13325,8 +13228,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "You can freely choose the drink size from two options: large and small."
   },
   {
-    "id": "n3_v_0831_1",
-    "num": 831,
+    "id": "n3_v_0825_1",
+    "num": 825,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -13341,8 +13244,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "For the essay contest, I started writing a piece titled \"My Future Dream.\""
   },
   {
-    "id": "n3_v_0832_1",
-    "num": 832,
+    "id": "n3_v_0826_1",
+    "num": 826,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -13357,8 +13260,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I paid the price for the book I ordered online at a nearby convenience store."
   },
   {
-    "id": "n3_v_0833_1",
-    "num": 833,
+    "id": "n3_v_0827_1",
+    "num": 827,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -13373,8 +13276,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The top of this mountain has a great view, and on sunny days you can see as far as the distant islands."
   },
   {
-    "id": "n3_v_0834_1",
-    "num": 834,
+    "id": "n3_v_0828_1",
+    "num": 828,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -13389,8 +13292,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because the south-facing living room gets plenty of sunlight, it is warm during the daytime even in winter."
   },
   {
-    "id": "n3_v_0835_1",
-    "num": 835,
+    "id": "n3_v_0829_1",
+    "num": 829,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -13405,8 +13308,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "As the representative of the students, I spoke words of thanks to the teachers at the graduation ceremony."
   },
   {
-    "id": "n3_v_0836_1",
-    "num": 836,
+    "id": "n3_v_0830_1",
+    "num": 830,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -13421,8 +13324,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because it rained on Sunday, I spent the greater part of the day watching movies in my room."
   },
   {
-    "id": "n3_v_0837_1",
-    "num": 837,
+    "id": "n3_v_0831_1",
+    "num": 831,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -13437,8 +13340,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Tomorrow I will take the first bullet train in the morning. Therefore, let us get into bed by ten o'clock tonight."
   },
   {
-    "id": "n3_v_0838_1",
-    "num": 838,
+    "id": "n3_v_0832_1",
+    "num": 832,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -13453,8 +13356,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The path to the summit was steep. However, the sense of accomplishment when we reached the top was extraordinary."
   },
   {
-    "id": "n3_v_0839_1",
-    "num": 839,
+    "id": "n3_v_0833_1",
+    "num": 833,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -13469,8 +13372,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I try not to eat too many sweets. However, when there is cake in front of me, I end up eating it."
   },
   {
-    "id": "n3_v_0840_1",
-    "num": 840,
+    "id": "n3_v_0834_1",
+    "num": 834,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -13485,14 +13388,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Why are you bringing an umbrella? Because the weather forecast said it would rain in the afternoon!"
   },
   {
-    "id": "n3_v_0841_1",
-    "num": 841,
+    "id": "n3_v_0835_1",
+    "num": 835,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 29,
+    "page": 28,
     "word": "駄目",
     "reading": "だめ",
     "ruby": "<ruby>駄目<rt>だめ</rt></ruby>",
@@ -13501,14 +13404,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "With rain falling this heavily, today's tennis practice looks like it will be no good."
   },
   {
-    "id": "n3_v_0842_1",
-    "num": 842,
+    "id": "n3_v_0836_1",
+    "num": 836,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 29,
+    "page": 28,
     "word": "誰か",
     "reading": "だれか",
     "ruby": "<ruby>誰<rt>だれ</rt></ruby>か",
@@ -13517,14 +13420,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because the doorbell rang, I wondered if someone had come and went to open the door."
   },
   {
-    "id": "n3_v_0843_1",
-    "num": 843,
+    "id": "n3_v_0837_1",
+    "num": 837,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 29,
+    "page": 28,
     "word": "段",
     "reading": "だん",
     "ruby": "<ruby>段<rt>だん</rt></ruby>",
@@ -13533,14 +13436,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The stone stairway leading to the main hall of the temple has a hundred steps in all, making it good exercise to climb."
   },
   {
-    "id": "n3_v_0844_1",
-    "num": 844,
+    "id": "n3_v_0838_1",
+    "num": 838,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 29,
+    "page": 28,
     "word": "男子",
     "reading": "だんし",
     "ruby": "<ruby>男子<rt>だんし</rt></ruby>",
@@ -13549,14 +13452,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "At this year's chorus competition, the boys' deep and powerful singing voices were highly praised."
   },
   {
-    "id": "n3_v_0845_1",
-    "num": 845,
+    "id": "n3_v_0839_1",
+    "num": 839,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 29,
+    "page": 28,
     "word": "団体",
     "reading": "だんたい",
     "ruby": "<ruby>団体<rt>だんたい</rt></ruby>",
@@ -13565,14 +13468,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "At the art museum, admission fees are discounted when applying as a group of twenty or more people."
   },
   {
-    "id": "n3_v_0846_1",
-    "num": 846,
+    "id": "n3_v_0840_1",
+    "num": 840,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 29,
+    "page": 28,
     "word": "地",
     "reading": "ち",
     "ruby": "<ruby>地<rt>ち</rt></ruby>",
@@ -13581,8 +13484,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "After the long journey ended, I finally returned to the land where I was born."
   },
   {
-    "id": "n3_v_0847_1",
-    "num": 847,
+    "id": "n3_v_0841_1",
+    "num": 841,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -13597,8 +13500,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Living healthily every day with my family is more important than high social status or lots of money."
   },
   {
-    "id": "n3_v_0848_1",
-    "num": 848,
+    "id": "n3_v_0842_1",
+    "num": 842,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -13613,8 +13516,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "In regions with a lot of snow, clearing the snow in front of the house in winter is hard work."
   },
   {
-    "id": "n3_v_0849_1",
-    "num": 849,
+    "id": "n3_v_0843_1",
+    "num": 843,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -13629,8 +13532,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The wisdom cultivated by people of the past in their daily lives is still of great use to us today."
   },
   {
-    "id": "n3_v_0850_1",
-    "num": 850,
+    "id": "n3_v_0844_1",
+    "num": 844,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -13645,8 +13548,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "In the basement food hall of the department store, colorful bento boxes and side dishes are lined up."
   },
   {
-    "id": "n3_v_0851_1",
-    "num": 851,
+    "id": "n3_v_0845_1",
+    "num": 845,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -13661,8 +13564,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Lately, the morning and evening breezes have become quite cool, and we can feel the arrival of autumn."
   },
   {
-    "id": "n3_v_0852_1",
-    "num": 852,
+    "id": "n3_v_0846_1",
+    "num": 846,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -13677,8 +13580,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Since you prepared so carefully like this, tomorrow's presentation is sure to succeed."
   },
   {
-    "id": "n3_v_0853_1",
-    "num": 853,
+    "id": "n3_v_0847_1",
+    "num": 847,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -13693,8 +13596,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Seen from the window of the spacecraft, the earth was shining, covered in blue oceans and white clouds."
   },
   {
-    "id": "n3_v_0854_1",
-    "num": 854,
+    "id": "n3_v_0848_1",
+    "num": 848,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -13709,8 +13612,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "A new library and park were constructed in the district in front of the station where redevelopment is underway."
   },
   {
-    "id": "n3_v_0855_1",
-    "num": 855,
+    "id": "n3_v_0849_1",
+    "num": 849,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -13725,8 +13628,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I overslept in the morning, but because I ran to the station, I wasn't late for class."
   },
   {
-    "id": "n3_v_0856_1",
-    "num": 856,
+    "id": "n3_v_0850_1",
+    "num": 850,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -13741,8 +13644,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "By reading many books, you acquire broad knowledge of worlds you do not know."
   },
   {
-    "id": "n3_v_0857_1",
-    "num": 857,
+    "id": "n3_v_0851_1",
+    "num": 851,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -13757,8 +13660,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The newly appointed prefectural governor announced a plan to revitalize local tourism."
   },
   {
-    "id": "n3_v_0858_1",
-    "num": 858,
+    "id": "n3_v_0852_1",
+    "num": 852,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -13773,8 +13676,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "My father, who usually doesn't talk much, was happier than anyone about my passing the exam."
   },
   {
-    "id": "n3_v_0859_1",
-    "num": 859,
+    "id": "n3_v_0853_1",
+    "num": 853,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -13789,8 +13692,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Dolphins and crows are widely known as animals possessing very high intelligence."
   },
   {
-    "id": "n3_v_0860_1",
-    "num": 860,
+    "id": "n3_v_0854_1",
+    "num": 854,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -13805,8 +13708,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The red setting sun slowly sank toward the horizon stretching beyond the wide grassland."
   },
   {
-    "id": "n3_v_0861_1",
-    "num": 861,
+    "id": "n3_v_0855_1",
+    "num": 855,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -13821,8 +13724,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "More and more young people are leaving city life and moving to regional towns rich in nature."
   },
   {
-    "id": "n3_v_0862_1",
-    "num": 862,
+    "id": "n3_v_0856_1",
+    "num": 856,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -13837,8 +13740,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "To serve to the guests, I brewed the fragrant tea that my grandmother had carefully stored away."
   },
   {
-    "id": "n3_v_0863_1",
-    "num": 863,
+    "id": "n3_v_0857_1",
+    "num": 857,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -13853,8 +13756,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I finished tidying my room and shopping during the morning, and read leisurely in the afternoon."
   },
   {
-    "id": "n3_v_0864_1",
-    "num": 864,
+    "id": "n3_v_0858_1",
+    "num": 858,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -13869,8 +13772,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "A small note is written at the bottom of the page so that the meanings of difficult words can be understood."
   },
   {
-    "id": "n3_v_0865_1",
-    "num": 865,
+    "id": "n3_v_0859_1",
+    "num": 859,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -13885,8 +13788,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "There is a large fountain in the center of the plaza, and children enjoy playing in the water when summer comes."
   },
   {
-    "id": "n3_v_0866_1",
-    "num": 866,
+    "id": "n3_v_0860_1",
+    "num": 860,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -13901,8 +13804,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "During my three years of junior high school, I joined the music club and practiced hard every day."
   },
   {
-    "id": "n3_v_0867_1",
-    "num": 867,
+    "id": "n3_v_0861_1",
+    "num": 861,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -13912,13 +13815,13 @@ window.JLPT_N3_VOCAB_DATA = [
     "word": "中古",
     "reading": "ちゅうこ",
     "ruby": "<ruby>中古<rt>ちゅうこ</rt></ruby>",
-    "meaning": "(1) used; second-hand; old",
+    "meaning": "used; second-hand; old",
     "ex_ja": "<ruby>新品<rt>しんぴん</rt></ruby>の<ruby>自転車<rt>じてんしゃ</rt></ruby>は<ruby>高<rt>たか</rt></ruby>かったので、<ruby>状態<rt>じょうたい</rt></ruby>の<ruby>良<rt>よ</rt></ruby>い<ruby>中古<rt>ちゅうこ</rt></ruby>の<ruby>自転車<rt>じてんしゃ</rt></ruby>を<ruby>安<rt>やす</rt></ruby>く<ruby>買<rt>か</rt></ruby>いました。",
     "ex_en": "Because a brand-new bicycle was expensive, I bought a used bicycle in good condition cheaply."
   },
   {
-    "id": "n3_v_0868_1",
-    "num": 868,
+    "id": "n3_v_0862_1",
+    "num": 862,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -13933,8 +13836,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because strong rain and wind are continuing, today's concert in the park was unfortunately canceled."
   },
   {
-    "id": "n3_v_0869_1",
-    "num": 869,
+    "id": "n3_v_0863_1",
+    "num": 863,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -13949,8 +13852,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Since parking is prohibited on the road in front of the shop, let us use the nearby parking lot."
   },
   {
-    "id": "n3_v_0870_1",
-    "num": 870,
+    "id": "n3_v_0864_1",
+    "num": 864,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -13965,14 +13868,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "On sunny days, I sit on a park bench and eat a lunch of the bento my mother made for me."
   },
   {
-    "id": "n3_v_0871_1",
-    "num": 871,
+    "id": "n3_v_0865_1",
+    "num": 865,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 30,
+    "page": 29,
     "word": "中心",
     "reading": "ちゅうしん",
     "ruby": "<ruby>中心<rt>ちゅうしん</rt></ruby>",
@@ -13981,14 +13884,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Large buildings such as banks and department stores are gathered in the central area around the station."
   },
   {
-    "id": "n3_v_0872_1",
-    "num": 872,
+    "id": "n3_v_0866_1",
+    "num": 866,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 30,
+    "page": 29,
     "word": "注目",
     "reading": "ちゅうもく",
     "ruby": "<ruby>注目<rt>ちゅうもく</rt></ruby>",
@@ -13997,14 +13900,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "New energy technology that does not pollute the environment is attracting attention from all over the world."
   },
   {
-    "id": "n3_v_0873_1",
-    "num": 873,
+    "id": "n3_v_0867_1",
+    "num": 867,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 30,
+    "page": 29,
     "word": "注文",
     "reading": "ちゅうもん",
     "ruby": "<ruby>注文<rt>ちゅうもん</rt></ruby>",
@@ -14013,14 +13916,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "After taking a seat at the restaurant and looking at the menu, I ordered today's pasta."
   },
   {
-    "id": "n3_v_0874_1",
-    "num": 874,
+    "id": "n3_v_0868_1",
+    "num": 868,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 30,
+    "page": 29,
     "word": "長期",
     "reading": "ちょうき",
     "ruby": "<ruby>長期<rt>ちょうき</rt></ruby>",
@@ -14029,14 +13932,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Next month I will take a long vacation and go on a trip touring art museums in Europe."
   },
   {
-    "id": "n3_v_0875_1",
-    "num": 875,
+    "id": "n3_v_0869_1",
+    "num": 869,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 30,
+    "page": 29,
     "word": "調査",
     "reading": "ちょうさ",
     "ruby": "<ruby>調査<rt>ちょうさ</rt></ruby>",
@@ -14045,14 +13948,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Experts conducted a survey on what kinds of birds live in the forest."
   },
   {
-    "id": "n3_v_0876_1",
-    "num": 876,
+    "id": "n3_v_0870_1",
+    "num": 870,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 30,
+    "page": 29,
     "word": "調子",
     "reading": "ちょうし",
     "ruby": "<ruby>調子<rt>ちょうし</rt></ruby>",
@@ -14061,8 +13964,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because my physical condition is very good this morning, I got off one station earlier than usual and walked."
   },
   {
-    "id": "n3_v_0877_1",
-    "num": 877,
+    "id": "n3_v_0871_1",
+    "num": 871,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -14077,8 +13980,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "After spending three hours climbing the steep mountain trail, we finally arrived at the summit with a great view."
   },
   {
-    "id": "n3_v_0878_1",
-    "num": 878,
+    "id": "n3_v_0872_1",
+    "num": 872,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -14093,8 +13996,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "To pay for next year's overseas trip, I am saving a little bit each month from my allowance."
   },
   {
-    "id": "n3_v_0879_1",
-    "num": 879,
+    "id": "n3_v_0873_1",
+    "num": 873,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -14109,8 +14012,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Rather than just settling it by phone or email, I want to meet in person to express my gratitude."
   },
   {
-    "id": "n3_v_0880_1",
-    "num": 880,
+    "id": "n3_v_0874_1",
+    "num": 874,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -14125,8 +14028,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The author of this bestselling novel will hold a lecture at this town's library next week."
   },
   {
-    "id": "n3_v_0881_1",
-    "num": 881,
+    "id": "n3_v_0875_1",
+    "num": 875,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -14137,12 +14040,12 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "ついに",
     "ruby": "<ruby>遂<rt>つい</rt></ruby>に",
     "meaning": "finally; at last",
-    "ex_ja": "<ruby>何<rt>なん</rt></ruby><ruby>ヶ月<rt>かげつ</rt></ruby>もかけて<ruby>取<rt>と</rt></ruby>り<ruby>組<rt>く</rt></ruby>んできた<ruby>研究<rt>けんきゅう</rt></ruby>の<ruby>論文<rt>ろんぶん</rt></ruby>が、<ruby>遂<rt>つい</rt></ruby>に<ruby>今日<rt>きょう</rt></ruby><ruby>完成<rt>かんせい</rt></ruby>しました。",
+    "ex_ja": "<ruby>何<rt>なん</rt></ruby><ruby>か月<rt>かげつ</rt></ruby>もかけて<ruby>取<rt>と</rt></ruby>り<ruby>組<rt>く</rt></ruby>んできた<ruby>研究<rt>けんきゅう</rt></ruby>の<ruby>論文<rt>ろんぶん</rt></ruby>が、<ruby>遂<rt>つい</rt></ruby>に<ruby>今日<rt>きょう</rt></ruby><ruby>完成<rt>かんせい</rt></ruby>しました。",
     "ex_en": "The research paper I had been working on for many months was finally completed today."
   },
   {
-    "id": "n3_v_0882_1",
-    "num": 882,
+    "id": "n3_v_0876_1",
+    "num": 876,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -14157,8 +14060,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Express trains pass through this station without stopping, so please take a local train."
   },
   {
-    "id": "n3_v_0883_1",
-    "num": 883,
+    "id": "n3_v_0877_1",
+    "num": 877,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -14173,8 +14076,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "My younger brother, who is now in high school, commutes to school by bicycle every morning, taking thirty minutes each way."
   },
   {
-    "id": "n3_v_0884_1",
-    "num": 884,
+    "id": "n3_v_0878_1",
+    "num": 878,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -14189,8 +14092,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Due to water pipe construction, the road ahead is closed to vehicle traffic until evening."
   },
   {
-    "id": "n3_v_0885_1",
-    "num": 885,
+    "id": "n3_v_0879_1",
+    "num": 879,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -14205,8 +14108,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "At the campsite deep in the mountains, the signal was weak and cell phone communication did not connect well."
   },
   {
-    "id": "n3_v_0886_1",
-    "num": 886,
+    "id": "n3_v_0880_1",
+    "num": 880,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -14221,8 +14124,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Soaking leisurely in a lukewarm bath completely relieves the fatigue of a day's work."
   },
   {
-    "id": "n3_v_0887_1",
-    "num": 887,
+    "id": "n3_v_0881_1",
+    "num": 881,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -14237,8 +14140,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "A full moon floats in the clear autumn night sky, gently illuminating the trees in the garden."
   },
   {
-    "id": "n3_v_0888_1",
-    "num": 888,
+    "id": "n3_v_0882_1",
+    "num": 882,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -14253,8 +14156,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When spring came and it grew warm, the buds in the garden flower bed began blooming one after another."
   },
   {
-    "id": "n3_v_0889_1",
-    "num": 889,
+    "id": "n3_v_0883_1",
+    "num": 883,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -14269,8 +14172,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I carefully planted tomato seeds in the soft soil of the garden."
   },
   {
-    "id": "n3_v_0890_1",
-    "num": 890,
+    "id": "n3_v_0884_1",
+    "num": 884,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -14285,8 +14188,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When I opened the parcel wrapping that arrived from my grandmother, there were homemade jam and sweets inside."
   },
   {
-    "id": "n3_v_0891_1",
-    "num": 891,
+    "id": "n3_v_0885_1",
+    "num": 885,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -14301,8 +14204,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Curious about the continuation of the story I was reading yesterday, I opened the book as soon as I got home."
   },
   {
-    "id": "n3_v_0892_1",
-    "num": 892,
+    "id": "n3_v_0886_1",
+    "num": 886,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -14312,13 +14215,13 @@ window.JLPT_N3_VOCAB_DATA = [
     "word": "務め",
     "reading": "つとめ",
     "ruby": "<ruby>務<rt>つと</rt></ruby>め",
-    "meaning": "(1) service; duty; (2) Buddhist religious services",
+    "meaning": "duty; responsibility; role",
     "ex_ja": "<ruby>新入<rt>しんにゅう</rt></ruby><ruby>社員<rt>しゃいん</rt></ruby>を<ruby>温<rt>あたた</rt></ruby>かく<ruby>迎<rt>むか</rt></ruby>えて<ruby>仕事<rt>しごと</rt></ruby>を<ruby>教<rt>おし</rt></ruby>えるのは、<ruby>先輩<rt>せんぱい</rt></ruby>である<ruby>私<rt>わたし</rt></ruby>たちの<ruby>大切<rt>たいせつ</rt></ruby>な<ruby>務<rt>つと</rt></ruby>めだ。",
     "ex_en": "Warmly welcoming new employees and teaching them the job is our important duty as senior colleagues."
   },
   {
-    "id": "n3_v_0893_1",
-    "num": 893,
+    "id": "n3_v_0887_1",
+    "num": 887,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -14328,13 +14231,13 @@ window.JLPT_N3_VOCAB_DATA = [
     "word": "勤め",
     "reading": "つとめ",
     "ruby": "<ruby>勤<rt>つと</rt></ruby>め",
-    "meaning": "(1) service; duty; business; responsibility; task; (2) Buddhist religious services",
+    "meaning": "employment; service; office job",
     "ex_ja": "<ruby>父<rt>ちち</rt></ruby>は<ruby>定年<rt>ていねん</rt></ruby>を<ruby>迎<rt>むか</rt></ruby>えるまで<ruby>三<rt>さん</rt></ruby><ruby>十<rt>じゅう</rt></ruby><ruby>年間<rt>ねんかん</rt></ruby>、<ruby>駅<rt>えき</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くの<ruby>銀行<rt>ぎんこう</rt></ruby>の<ruby>勤<rt>つと</rt></ruby>めを<ruby>真面目<rt>まじめ</rt></ruby>に<ruby>続<rt>つづ</rt></ruby>けた。",
     "ex_en": "Until reaching retirement age, my father earnestly continued his service at the bank near the station for thirty years."
   },
   {
-    "id": "n3_v_0894_1",
-    "num": 894,
+    "id": "n3_v_0888_1",
+    "num": 888,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -14349,8 +14252,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "So that my little sister would not get lost in the crowd, I held her hand firmly as we walked."
   },
   {
-    "id": "n3_v_0895_1",
-    "num": 895,
+    "id": "n3_v_0889_1",
+    "num": 889,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -14365,8 +14268,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "In preparation for an emergency earthquake or fire, an emergency go-bag is always kept at the entrance."
   },
   {
-    "id": "n3_v_0896_1",
-    "num": 896,
+    "id": "n3_v_0890_1",
+    "num": 890,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -14381,8 +14284,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "A large white bird spread its beautiful wings wide and flew over the blue sea."
   },
   {
-    "id": "n3_v_0897_1",
-    "num": 897,
+    "id": "n3_v_0891_1",
+    "num": 891,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -14397,8 +14300,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "It is important to properly admit your own fault and apologize sincerely to the other person."
   },
   {
-    "id": "n3_v_0898_1",
-    "num": 898,
+    "id": "n3_v_0892_1",
+    "num": 892,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -14413,8 +14316,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "June arrived and the rainy season began, with gentle rain continuing to fall every day."
   },
   {
-    "id": "n3_v_0899_1",
-    "num": 899,
+    "id": "n3_v_0893_1",
+    "num": 893,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -14429,8 +14332,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "While I completed the check-in procedure at the inn's reception desk, my companion waited on a chair in the lobby."
   },
   {
-    "id": "n3_v_0900_1",
-    "num": 900,
+    "id": "n3_v_0894_1",
+    "num": 894,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -14445,14 +14348,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Everyone agreed with her proposal to bring reusable bags in order to reduce trash."
   },
   {
-    "id": "n3_v_0901_1",
-    "num": 901,
+    "id": "n3_v_0895_1",
+    "num": 895,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 31,
+    "page": 30,
     "word": "定期",
     "reading": "ていき",
     "ruby": "<ruby>定期<rt>ていき</rt></ruby>",
@@ -14461,14 +14364,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "If you take the train from the same station every day, it is cheaper to buy a commuter pass."
   },
   {
-    "id": "n3_v_0902_1",
-    "num": 902,
+    "id": "n3_v_0896_1",
+    "num": 896,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 31,
+    "page": 30,
     "word": "抵抗",
     "reading": "ていこう",
     "ruby": "<ruby>抵抗<rt>ていこう</rt></ruby>",
@@ -14477,14 +14380,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "At first, I felt some reluctance about speaking in front of many people and cameras."
   },
   {
-    "id": "n3_v_0903_1",
-    "num": 903,
+    "id": "n3_v_0897_1",
+    "num": 897,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 31,
+    "page": 30,
     "word": "提出",
     "reading": "ていしゅつ",
     "ruby": "<ruby>提出<rt>ていしゅつ</rt></ruby>",
@@ -14493,14 +14396,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The summer vacation homework report will be submitted to the teacher during the first class in September."
   },
   {
-    "id": "n3_v_0904_1",
-    "num": 904,
+    "id": "n3_v_0898_1",
+    "num": 898,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 31,
+    "page": 30,
     "word": "程度",
     "reading": "ていど",
     "ruby": "<ruby>程度<rt>ていど</rt></ruby>",
@@ -14509,14 +14412,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Even exercise to the degree of a light walk is very effective for maintaining health if continued every day."
   },
   {
-    "id": "n3_v_0905_1",
-    "num": 905,
+    "id": "n3_v_0899_1",
+    "num": 899,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 31,
+    "page": 30,
     "word": "停留所",
     "reading": "ていりゅうじょ",
     "ruby": "<ruby>停留所<rt>ていりゅうじょ</rt></ruby>",
@@ -14525,14 +14428,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "To go to the library, it is most convenient to take the bus departing from bus stop number three in front of the station."
   },
   {
-    "id": "n3_v_0906_1",
-    "num": 906,
+    "id": "n3_v_0900_1",
+    "num": 900,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 31,
+    "page": 30,
     "word": "敵",
     "reading": "てき",
     "ruby": "<ruby>敵<rt>てき</rt></ruby>",
@@ -14541,8 +14444,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "In yesterday's final match, we waged a fierce contest to the very end against a formidable rival team."
   },
   {
-    "id": "n3_v_0907_1",
-    "num": 907,
+    "id": "n3_v_0901_1",
+    "num": 901,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -14557,8 +14460,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Precisely when sudden trouble occurs, making an appropriate judgment without panicking is required."
   },
   {
-    "id": "n3_v_0908_1",
-    "num": 908,
+    "id": "n3_v_0902_1",
+    "num": 902,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -14573,8 +14476,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "For your health, moderate exercise and sufficient rest every day are necessary."
   },
   {
-    "id": "n3_v_0909_1",
-    "num": 909,
+    "id": "n3_v_0903_1",
+    "num": 903,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -14589,8 +14492,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Starting on the first of next month, the new discount rules will be applied to all users."
   },
   {
-    "id": "n3_v_0910_1",
-    "num": 910,
+    "id": "n3_v_0904_1",
+    "num": 904,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -14605,8 +14508,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "At the party, my older brother performed a splendid magic trick using playing cards, exciting the venue."
   },
   {
-    "id": "n3_v_0911_1",
-    "num": 911,
+    "id": "n3_v_0905_1",
+    "num": 905,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -14621,8 +14524,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "To prevent food poisoning, we thoroughly carry out handwashing and disinfection of utensils before cooking."
   },
   {
-    "id": "n3_v_0912_1",
-    "num": 912,
+    "id": "n3_v_0906_1",
+    "num": 906,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -14637,8 +14540,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because this frying pan is made of thick iron, heat conducts evenly and makes food taste delicious."
   },
   {
-    "id": "n3_v_0913_1",
-    "num": 913,
+    "id": "n3_v_0907_1",
+    "num": 907,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -14653,8 +14556,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I studied philosophy in a university class and thought deeply about human happiness."
   },
   {
-    "id": "n3_v_0914_1",
-    "num": 914,
+    "id": "n3_v_0908_1",
+    "num": 908,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -14669,8 +14572,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "From the window of the railroad running along the coast, you can gaze at the beautiful scenery of the blue sea and white lighthouse."
   },
   {
-    "id": "n3_v_0915_1",
-    "num": 915,
+    "id": "n3_v_0909_1",
+    "num": 909,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -14685,8 +14588,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "If you pull an all-nighter studying the day before an exam, you will get sleepy on the day and be unable to show your true ability."
   },
   {
-    "id": "n3_v_0916_1",
-    "num": 916,
+    "id": "n3_v_0910_1",
+    "num": 910,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -14701,8 +14604,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Homemade gyoza take some time and effort to wrap, but the whole family eats them happily."
   },
   {
-    "id": "n3_v_0917_1",
-    "num": 917,
+    "id": "n3_v_0911_1",
+    "num": 911,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -14717,8 +14620,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Heavy snowfall in regions along the Sea of Japan coast in winter can be called typical of Japan's winter climate."
   },
   {
-    "id": "n3_v_0918_1",
-    "num": 918,
+    "id": "n3_v_0912_1",
+    "num": 912,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -14733,8 +14636,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because the weather on the mountain can change suddenly, let's bring an umbrella even if it is sunny."
   },
   {
-    "id": "n3_v_0919_1",
-    "num": 919,
+    "id": "n3_v_0913_1",
+    "num": 913,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -14749,24 +14652,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "At this hot spring inn, you can enjoy natural hot springs bubbling up from the mountain and local seasonal cuisine."
   },
   {
-    "id": "n3_v_0920_1",
-    "num": 920,
-    "cat_id": 1,
-    "cat_name": "名詞 [中級重要]",
-    "cat_short": "名詞",
-    "cat_group": "中級語彙マスター",
-    "color": "blue",
-    "page": 31,
-    "word": "で",
-    "reading": "で",
-    "ruby": "で",
-    "meaning": "outflow; coming (going) out; graduate (of)",
-    "ex_ja": "<ruby>私<rt>わたし</rt></ruby>の<ruby>兄<rt>あに</rt></ruby>は<ruby>東京<rt>とうきょう</rt></ruby>にある<ruby>同<rt>おな</rt></ruby>じ<ruby>大学<rt>だいがく</rt></ruby>の<ruby>建築<rt>けんちく</rt></ruby><ruby>学科<rt>がっか</rt></ruby>のでで、<ruby>今<rt>いま</rt></ruby>は<ruby>住宅<rt>じゅうたく</rt></ruby>の<ruby>設計<rt>せっけい</rt></ruby>をしています。",
-    "ex_en": "My older brother is a graduate of the architecture department of the same university in Tokyo, and now designs houses."
-  },
-  {
-    "id": "n3_v_0921_1",
-    "num": 921,
+    "id": "n3_v_0914_1",
+    "num": 914,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -14781,8 +14668,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "This tea draws out a rich color and has a wonderful aroma."
   },
   {
-    "id": "n3_v_0922_1",
-    "num": 922,
+    "id": "n3_v_0915_1",
+    "num": 915,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -14797,24 +14684,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "To maintain my health, I try to walk every day as much as possible."
   },
   {
-    "id": "n3_v_0923_1",
-    "num": 923,
-    "cat_id": 1,
-    "cat_name": "名詞 [中級重要]",
-    "cat_short": "名詞",
-    "cat_group": "中級語彙マスター",
-    "color": "blue",
-    "page": 31,
-    "word": "出来るだけ",
-    "reading": "できるだけ",
-    "ruby": "<ruby>出来<rt>でき</rt></ruby>るだけ",
-    "meaning": "if at all possible",
-    "ex_ja": "<ruby>出来<rt>でき</rt></ruby>るだけ<ruby>早<rt>はや</rt></ruby>い<ruby>電車<rt>でんしゃ</rt></ruby>に<ruby>乗<rt>の</rt></ruby>って、<ruby>集合<rt>しゅうごう</rt></ruby><ruby>場所<rt>ばしょ</rt></ruby>へ<ruby>向<rt>む</rt></ruby>かいましょう。",
-    "ex_en": "If at all possible, let us take an early train and head to the meeting place."
-  },
-  {
-    "id": "n3_v_0924_1",
-    "num": 924,
+    "id": "n3_v_0916_1",
+    "num": 916,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -14829,8 +14700,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "If possible, please let me know your reply regarding attendance by tomorrow morning."
   },
   {
-    "id": "n3_v_0925_1",
-    "num": 925,
+    "id": "n3_v_0917_1",
+    "num": 917,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -14845,8 +14716,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Heavy snow is forecast for today; therefore, I will go home early."
   },
   {
-    "id": "n3_v_0926_1",
-    "num": 926,
+    "id": "n3_v_0918_1",
+    "num": 918,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -14861,8 +14732,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Well then, now that preparations are completely in place, let us begin the work."
   },
   {
-    "id": "n3_v_0927_1",
-    "num": 927,
+    "id": "n3_v_0919_1",
+    "num": 919,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -14877,8 +14748,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "This luggage is a bit heavy. However, I can carry it by myself well enough."
   },
   {
-    "id": "n3_v_0928_1",
-    "num": 928,
+    "id": "n3_v_0920_1",
+    "num": 920,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -14893,8 +14764,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "In science class, we learned how electrons move inside metals."
   },
   {
-    "id": "n3_v_0929_1",
-    "num": 929,
+    "id": "n3_v_0921_1",
+    "num": 921,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -14909,8 +14780,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "In this region, people continue to carefully preserve traditions from long ago."
   },
   {
-    "id": "n3_v_0930_1",
-    "num": 930,
+    "id": "n3_v_0922_1",
+    "num": 922,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -14925,14 +14796,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The leader of the new party announced a plan to support local livelihoods."
   },
   {
-    "id": "n3_v_0931_1",
-    "num": 931,
+    "id": "n3_v_0923_1",
+    "num": 923,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 32,
+    "page": 31,
     "word": "塔",
     "reading": "とう",
     "ruby": "<ruby>塔<rt>とう</rt></ruby>",
@@ -14941,14 +14812,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "At the back of the temple garden, a tall wooden pagoda stands quietly."
   },
   {
-    "id": "n3_v_0932_1",
-    "num": 932,
+    "id": "n3_v_0924_1",
+    "num": 924,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 32,
+    "page": 31,
     "word": "答案",
     "reading": "とうあん",
     "ruby": "<ruby>答案<rt>とうあん</rt></ruby>",
@@ -14957,14 +14828,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Before handing in my examination paper, I checked it over to make sure I had not forgotten to write my name."
   },
   {
-    "id": "n3_v_0933_1",
-    "num": 933,
+    "id": "n3_v_0925_1",
+    "num": 925,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 32,
+    "page": 31,
     "word": "当時",
     "reading": "とうじ",
     "ruby": "<ruby>当時<rt>とうじ</rt></ruby>",
@@ -14973,14 +14844,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "At that time I was still an elementary school student and played at the neighborhood park every day."
   },
   {
-    "id": "n3_v_0934_1",
-    "num": 934,
+    "id": "n3_v_0926_1",
+    "num": 926,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 32,
+    "page": 31,
     "word": "当然",
     "reading": "とうぜん",
     "ruby": "<ruby>当然<rt>とうぜん</rt></ruby>",
@@ -14989,14 +14860,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Since you practiced so earnestly every day, it is only natural that you won the championship."
   },
   {
-    "id": "n3_v_0935_1",
-    "num": 935,
+    "id": "n3_v_0927_1",
+    "num": 927,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 32,
+    "page": 31,
     "word": "到着",
     "reading": "とうちゃく",
     "ruby": "<ruby>到着<rt>とうちゃく</rt></ruby>",
@@ -15005,14 +14876,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "An announcement played at the airport saying the arrival of the airplane would be delayed by about thirty minutes."
   },
   {
-    "id": "n3_v_0936_1",
-    "num": 936,
+    "id": "n3_v_0928_1",
+    "num": 928,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 32,
+    "page": 31,
     "word": "投票",
     "reading": "とうひょう",
     "ruby": "<ruby>投票<rt>とうひょう</rt></ruby>",
@@ -15021,14 +14892,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "We decided on next year's student council representative through voting by the entire class."
   },
   {
-    "id": "n3_v_0937_1",
-    "num": 937,
+    "id": "n3_v_0929_1",
+    "num": 929,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 32,
+    "page": 31,
     "word": "通り過ぎる",
     "reading": "とおりすぎる",
     "ruby": "<ruby>通<rt>とお</rt></ruby>り<ruby>過<rt>す</rt></ruby>ぎる",
@@ -15037,14 +14908,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I got so absorbed in my book on the train that I rode past my station."
   },
   {
-    "id": "n3_v_0938_1",
-    "num": 938,
+    "id": "n3_v_0930_1",
+    "num": 930,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 32,
+    "page": 31,
     "word": "都会",
     "reading": "とかい",
     "ruby": "<ruby>都会<rt>とかい</rt></ruby>",
@@ -15053,8 +14924,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "In the city, trains and buses run until late at night, so getting around is very convenient."
   },
   {
-    "id": "n3_v_0939_1",
-    "num": 939,
+    "id": "n3_v_0931_1",
+    "num": 931,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -15064,13 +14935,13 @@ window.JLPT_N3_VOCAB_DATA = [
     "word": "時",
     "reading": "とき",
     "ruby": "<ruby>時<rt>とき</rt></ruby>",
-    "meaning": "(1) time; hour; (2) occasion; moment",
+    "meaning": "time; hour; occasion; moment",
     "ex_ja": "<ruby>子供<rt>こども</rt></ruby>の<ruby>時<rt>とき</rt></ruby>に<ruby>家族<rt>かぞく</rt></ruby>と<ruby>登<rt>のぼ</rt></ruby>った<ruby>山<rt>やま</rt></ruby>の<ruby>景色<rt>けしき</rt></ruby>を、<ruby>今<rt>いま</rt></ruby>でもはっきり<ruby>覚<rt>おぼ</rt></ruby>えている。",
     "ex_en": "Even now I clearly remember the scenery of the mountain I climbed with my family when I was a child."
   },
   {
-    "id": "n3_v_0940_1",
-    "num": 940,
+    "id": "n3_v_0932_1",
+    "num": 932,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -15085,8 +14956,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "My younger brother takes pride in his cooking and makes delicious pasta for us on weekends."
   },
   {
-    "id": "n3_v_0941_1",
-    "num": 941,
+    "id": "n3_v_0933_1",
+    "num": 933,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -15101,8 +14972,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The apples from this region are characterized by their large fruit and strong sweetness."
   },
   {
-    "id": "n3_v_0942_1",
-    "num": 942,
+    "id": "n3_v_0934_1",
+    "num": 934,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -15117,8 +14988,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I thought it would rain in the afternoon; however, it cleared up completely after noon."
   },
   {
-    "id": "n3_v_0943_1",
-    "num": 943,
+    "id": "n3_v_0935_1",
+    "num": 935,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -15133,8 +15004,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Today's meeting is over now. By the way, has next week's schedule been decided?"
   },
   {
-    "id": "n3_v_0944_1",
-    "num": 944,
+    "id": "n3_v_0936_1",
+    "num": 936,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -15149,8 +15020,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "During the autumn holiday weekend, I went mountain-climbing with my friends to a mountain with beautiful fall leaves."
   },
   {
-    "id": "n3_v_0945_1",
-    "num": 945,
+    "id": "n3_v_0937_1",
+    "num": 937,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -15165,8 +15036,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Many ships from around the world gather in this coastal city."
   },
   {
-    "id": "n3_v_0946_1",
-    "num": 946,
+    "id": "n3_v_0938_1",
+    "num": 938,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -15181,8 +15052,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The forest trees cultivated over many months and years protect the town."
   },
   {
-    "id": "n3_v_0947_1",
-    "num": 947,
+    "id": "n3_v_0939_1",
+    "num": 939,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -15197,8 +15068,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The newly built community center has a rich collection of books for children."
   },
   {
-    "id": "n3_v_0948_1",
-    "num": 948,
+    "id": "n3_v_0940_1",
+    "num": 940,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -15213,8 +15084,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The moment I opened the front door, a cold north wind blew in strongly."
   },
   {
-    "id": "n3_v_0949_1",
-    "num": 949,
+    "id": "n3_v_0941_1",
+    "num": 941,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -15229,8 +15100,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The soil in this area drains well and is suitable for growing vegetables and fruit."
   },
   {
-    "id": "n3_v_0950_1",
-    "num": 950,
+    "id": "n3_v_0942_1",
+    "num": 942,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -15245,8 +15116,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Just as I thought the sky had suddenly grown dark, large drops of rain abruptly began to fall."
   },
   {
-    "id": "n3_v_0951_1",
-    "num": 951,
+    "id": "n3_v_0943_1",
+    "num": 943,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -15261,8 +15132,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Having a precious friend who immediately helps me in times of trouble makes me truly happy."
   },
   {
-    "id": "n3_v_0952_1",
-    "num": 952,
+    "id": "n3_v_0944_1",
+    "num": 944,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -15277,8 +15148,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "It is a blessing to have friends with whom you can share both joys and hardships together."
   },
   {
-    "id": "n3_v_0953_1",
-    "num": 953,
+    "id": "n3_v_0945_1",
+    "num": 945,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -15293,8 +15164,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "At the zoo, I saw a tiger with magnificent yellow and black stripes up close."
   },
   {
-    "id": "n3_v_0954_1",
-    "num": 954,
+    "id": "n3_v_0946_1",
+    "num": 946,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -15309,8 +15180,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "In next week's class, we will take up the topic of traditional Japanese festivals."
   },
   {
-    "id": "n3_v_0955_1",
-    "num": 955,
+    "id": "n3_v_0947_1",
+    "num": 947,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -15325,8 +15196,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When I thanked her for helping me, she smiled and said, \"Not at all, we help each other.\""
   },
   {
-    "id": "n3_v_0956_1",
-    "num": 956,
+    "id": "n3_v_0948_1",
+    "num": 948,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -15341,24 +15212,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "These two paintings were painted by the exact same artist from the same period."
   },
   {
-    "id": "n3_v_0957_1",
-    "num": 957,
-    "cat_id": 1,
-    "cat_name": "名詞 [中級重要]",
-    "cat_short": "名詞",
-    "cat_group": "中級語彙マスター",
-    "color": "blue",
-    "page": 32,
-    "word": "どうか",
-    "reading": "どうか",
-    "ruby": "どうか",
-    "meaning": "copper coin",
-    "ex_ja": "どうかこの<ruby>珍<rt>めずら</rt></ruby>しい<ruby>昔<rt>むかし</rt></ruby>のお<ruby>金<rt>かね</rt></ruby>を、<ruby>箱<rt>はこ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>に<ruby>大切<rt>たいせつ</rt></ruby>にしまっておいてください。",
-    "ex_en": "Please keep this rare old coin safely stored inside the box."
-  },
-  {
-    "id": "n3_v_0958_1",
-    "num": 958,
+    "id": "n3_v_0949_1",
+    "num": 949,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -15373,8 +15228,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "At the history museum, I observed round copper coins that were used several hundred years ago."
   },
   {
-    "id": "n3_v_0959_1",
-    "num": 959,
+    "id": "n3_v_0950_1",
+    "num": 950,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -15389,8 +15244,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "In Japanese grammar class, we practiced how verb forms change."
   },
   {
-    "id": "n3_v_0960_1",
-    "num": 960,
+    "id": "n3_v_0951_1",
+    "num": 951,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -15405,14 +15260,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I want to see this movie on a big screen at a theater no matter what."
   },
   {
-    "id": "n3_v_0961_1",
-    "num": 961,
+    "id": "n3_v_0952_1",
+    "num": 952,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 33,
+    "page": 32,
     "word": "同時",
     "reading": "どうじ",
     "ruby": "<ruby>同時<rt>どうじ</rt></ruby>",
@@ -15421,14 +15276,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Two trains pulled into the station platform at almost the exact same time."
   },
   {
-    "id": "n3_v_0962_1",
-    "num": 962,
+    "id": "n3_v_0953_1",
+    "num": 953,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 33,
+    "page": 32,
     "word": "道徳",
     "reading": "どうとく",
     "ruby": "<ruby>道徳<rt>どうとく</rt></ruby>",
@@ -15437,14 +15292,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "During morals class in elementary school, we learned the importance of being considerate of others' feelings."
   },
   {
-    "id": "n3_v_0963_1",
-    "num": 963,
+    "id": "n3_v_0954_1",
+    "num": 954,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 33,
+    "page": 32,
     "word": "同様",
     "reading": "どうよう",
     "ruby": "<ruby>同様<rt>どうよう</rt></ruby>",
@@ -15453,14 +15308,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "This secondhand camera does not have a single scratch and is in clean condition just like new."
   },
   {
-    "id": "n3_v_0964_1",
-    "num": 964,
+    "id": "n3_v_0955_1",
+    "num": 955,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 33,
+    "page": 32,
     "word": "童謡",
     "reading": "どうよう",
     "ruby": "<ruby>童謡<rt>どうよう</rt></ruby>",
@@ -15469,14 +15324,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Even now I remember the nostalgic nursery rhymes my mother sang to me when I was little."
   },
   {
-    "id": "n3_v_0965_1",
-    "num": 965,
+    "id": "n3_v_0956_1",
+    "num": 956,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 33,
+    "page": 32,
     "word": "同僚",
     "reading": "どうりょう",
     "ruby": "<ruby>同僚<rt>どうりょう</rt></ruby>",
@@ -15485,14 +15340,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "During lunch break, I went with a coworker from the company to eat at a restaurant near the station."
   },
   {
-    "id": "n3_v_0966_1",
-    "num": 966,
+    "id": "n3_v_0957_1",
+    "num": 957,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 33,
+    "page": 32,
     "word": "道路",
     "reading": "どうろ",
     "ruby": "<ruby>道路<rt>どうろ</rt></ruby>",
@@ -15501,14 +15356,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The road in front of the station was widened, allowing both bicycles and pedestrians to pass safely."
   },
   {
-    "id": "n3_v_0967_1",
-    "num": 967,
+    "id": "n3_v_0958_1",
+    "num": 958,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 33,
+    "page": 32,
     "word": "毒",
     "reading": "どく",
     "ruby": "<ruby>毒<rt>どく</rt></ruby>",
@@ -15517,14 +15372,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Since there are poisonous mushrooms in the mountains, it is better not to pick ones you do not know."
   },
   {
-    "id": "n3_v_0968_1",
-    "num": 968,
+    "id": "n3_v_0959_1",
+    "num": 959,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 33,
+    "page": 32,
     "word": "読書",
     "reading": "どくしょ",
     "ruby": "<ruby>読書<rt>どくしょ</rt></ruby>",
@@ -15533,14 +15388,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "On long autumn nights, enjoying reading quietly in a peaceful room is the greatest luxury."
   },
   {
-    "id": "n3_v_0969_1",
-    "num": 969,
+    "id": "n3_v_0960_1",
+    "num": 960,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 33,
+    "page": 32,
     "word": "独身",
     "reading": "どくしん",
     "ruby": "<ruby>独身<rt>どくしん</rt></ruby>",
@@ -15549,8 +15404,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "My older brother is still single and freely enjoys his hobbies of camping and fishing on weekends."
   },
   {
-    "id": "n3_v_0970_1",
-    "num": 970,
+    "id": "n3_v_0961_1",
+    "num": 961,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -15565,8 +15420,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "This cheese has a unique aroma, but many people grow fond of it once they try it."
   },
   {
-    "id": "n3_v_0971_1",
-    "num": 971,
+    "id": "n3_v_0962_1",
+    "num": 962,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -15581,8 +15436,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Since graduating from university, I have been living financially independently without relying on my parents."
   },
   {
-    "id": "n3_v_0972_1",
-    "num": 972,
+    "id": "n3_v_0963_1",
+    "num": 963,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -15597,8 +15452,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Since the weather is so nice, I want to go out somewhere with lots of nature on my next day off."
   },
   {
-    "id": "n3_v_0973_1",
-    "num": 973,
+    "id": "n3_v_0964_1",
+    "num": 964,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -15613,8 +15468,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Every Saturday morning, I practice badminton at the neighborhood gymnasium."
   },
   {
-    "id": "n3_v_0974_1",
-    "num": 974,
+    "id": "n3_v_0965_1",
+    "num": 965,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -15629,8 +15484,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Thanks to continuing my steady effort without giving up, I was able to pass the qualification exam I aimed for."
   },
   {
-    "id": "n3_v_0975_1",
-    "num": 975,
+    "id": "n3_v_0966_1",
+    "num": 966,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -15645,8 +15500,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Three kinds of cake are lined up on the table; which one do you like best?"
   },
   {
-    "id": "n3_v_0976_1",
-    "num": 976,
+    "id": "n3_v_0967_1",
+    "num": 967,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -15661,8 +15516,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When I ran across the sports ground after the rain stopped, mud got on my shoes and the hems of my pants."
   },
   {
-    "id": "n3_v_0977_1",
-    "num": 977,
+    "id": "n3_v_0968_1",
+    "num": 968,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -15677,8 +15532,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "No matter how busy the day is, I always eat a proper breakfast before leaving home."
   },
   {
-    "id": "n3_v_0978_1",
-    "num": 978,
+    "id": "n3_v_0969_1",
+    "num": 969,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -15693,8 +15548,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "My family stayed at a famous hot-spring inn whose name is known throughout the country."
   },
   {
-    "id": "n3_v_0979_1",
-    "num": 979,
+    "id": "n3_v_0970_1",
+    "num": 970,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -15709,24 +15564,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Before signing the contract, I checked the written contents thoroughly from corner to corner."
   },
   {
-    "id": "n3_v_0980_1",
-    "num": 980,
-    "cat_id": 1,
-    "cat_name": "名詞 [中級重要]",
-    "cat_short": "名詞",
-    "cat_group": "中級語彙マスター",
-    "color": "blue",
-    "page": 33,
-    "word": "なお",
-    "reading": "なお",
-    "ruby": "なお",
-    "meaning": "straight; mischief; ordinary; common",
-    "ex_ja": "<ruby>明日<rt>あした</rt></ruby>の<ruby>行事<rt>ぎょうじ</rt></ruby>は<ruby>予定<rt>よてい</rt></ruby><ruby>通<rt>どお</rt></ruby>り<ruby>行<rt>おこな</rt></ruby>います。なお、<ruby>雨<rt>あめ</rt></ruby>の<ruby>場合<rt>ばあい</rt></ruby>は<ruby>体育館<rt>たいいくかん</rt></ruby>に<ruby>集<rt>あつ</rt></ruby>まります。",
-    "ex_en": "Tomorrow's event will be held as scheduled. Furthermore, in case of rain, we will gather in the gymnasium."
-  },
-  {
-    "id": "n3_v_0981_1",
-    "num": 981,
+    "id": "n3_v_0971_1",
+    "num": 971,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -15741,8 +15580,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Our cat and dog have a very good relationship and always sleep on the same cushion."
   },
   {
-    "id": "n3_v_0982_1",
-    "num": 982,
+    "id": "n3_v_0972_1",
+    "num": 972,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -15757,8 +15596,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "This problem is more difficult than I thought, and I cannot easily find the right answer."
   },
   {
-    "id": "n3_v_0983_1",
-    "num": 983,
+    "id": "n3_v_0973_1",
+    "num": 973,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -15773,8 +15612,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Once the middle of March passes, the daytime sunlight gradually begins to feel warmer."
   },
   {
-    "id": "n3_v_0984_1",
-    "num": 984,
+    "id": "n3_v_0974_1",
+    "num": 974,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -15789,8 +15628,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because I have teammates working hard toward the same goal, I can get through tough practices."
   },
   {
-    "id": "n3_v_0985_1",
-    "num": 985,
+    "id": "n3_v_0975_1",
+    "num": 975,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -15805,8 +15644,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The view from the top floor of the hotel, where you could see the ocean, was very wonderful."
   },
   {
-    "id": "n3_v_0986_1",
-    "num": 986,
+    "id": "n3_v_0976_1",
+    "num": 976,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -15821,8 +15660,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The current of the river is fast around here, so please be very careful near the water."
   },
   {
-    "id": "n3_v_0987_1",
-    "num": 987,
+    "id": "n3_v_0977_1",
+    "num": 977,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -15837,8 +15676,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Since this juice is made without sugar, you can taste the natural sweetness of the fruit itself."
   },
   {
-    "id": "n3_v_0988_1",
-    "num": 988,
+    "id": "n3_v_0978_1",
+    "num": 978,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -15853,8 +15692,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I love this town, because both the sea and the mountains are close by and it is easy to live in."
   },
   {
-    "id": "n3_v_0989_1",
-    "num": 989,
+    "id": "n3_v_0979_1",
+    "num": 979,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -15869,8 +15708,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The detective gathered clues one by one and finally solved the long-standing mystery."
   },
   {
-    "id": "n3_v_0990_1",
-    "num": 990,
+    "id": "n3_v_0980_1",
+    "num": 980,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -15885,14 +15724,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "After receiving a polite explanation from the person in charge, everyone was fully convinced by the policy."
   },
   {
-    "id": "n3_v_0991_1",
-    "num": 991,
+    "id": "n3_v_0981_1",
+    "num": 981,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 34,
+    "page": 33,
     "word": "等",
     "reading": "など",
     "ruby": "<ruby>等<rt>など</rt></ruby>",
@@ -15901,14 +15740,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Study tools such as dictionaries, notebooks, and the like are neatly arranged on the desk."
   },
   {
-    "id": "n3_v_0992_1",
-    "num": 992,
+    "id": "n3_v_0982_1",
+    "num": 982,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 34,
+    "page": 33,
     "word": "何",
     "reading": "なに",
     "ruby": "<ruby>何<rt>なに</rt></ruby>",
@@ -15917,14 +15756,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I secretly asked my younger sister what she wanted for her birthday present."
   },
   {
-    "id": "n3_v_0993_1",
-    "num": 993,
+    "id": "n3_v_0983_1",
+    "num": 983,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 34,
+    "page": 33,
     "word": "何か",
     "reading": "なにか",
     "ruby": "<ruby>何<rt>なに</rt></ruby>か",
@@ -15933,14 +15772,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Since I am hungry, let me make something simple using what is inside the refrigerator."
   },
   {
-    "id": "n3_v_0994_1",
-    "num": 994,
+    "id": "n3_v_0984_1",
+    "num": 984,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 34,
+    "page": 33,
     "word": "なにも",
     "reading": "なにも",
     "ruby": "なにも",
@@ -15949,14 +15788,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because I was tired and went right to sleep yesterday, I noticed nothing of the sound of rain at night."
   },
   {
-    "id": "n3_v_0995_1",
-    "num": 995,
+    "id": "n3_v_0985_1",
+    "num": 985,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 34,
+    "page": 33,
     "word": "鍋",
     "reading": "なべ",
     "ruby": "<ruby>鍋<rt>なべ</rt></ruby>",
@@ -15965,14 +15804,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "On cold winter evenings, we put plenty of vegetables and tofu into a large pot to warm ourselves up."
   },
   {
-    "id": "n3_v_0996_1",
-    "num": 996,
+    "id": "n3_v_0986_1",
+    "num": 986,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 34,
+    "page": 33,
     "word": "並",
     "reading": "なみ",
     "ruby": "<ruby>並<rt>なみ</rt></ruby>",
@@ -15981,14 +15820,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When I ordered a medium bowl of udon for lunch, the portion was larger than I expected and I am full."
   },
   {
-    "id": "n3_v_0997_1",
-    "num": 997,
+    "id": "n3_v_0987_1",
+    "num": 987,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 34,
+    "page": 33,
     "word": "波",
     "reading": "なみ",
     "ruby": "<ruby>波<rt>なみ</rt></ruby>",
@@ -15997,14 +15836,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Today the wind was calm and the ocean waves were gentle, so I took a leisurely walk along the sandy beach."
   },
   {
-    "id": "n3_v_0998_1",
-    "num": 998,
+    "id": "n3_v_0988_1",
+    "num": 988,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 34,
+    "page": 33,
     "word": "涙",
     "reading": "なみだ",
     "ruby": "<ruby>涙<rt>なみだ</rt></ruby>",
@@ -16013,14 +15852,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Hearing the warm words from my teacher at the graduation ceremony, tears welled up in my eyes involuntarily."
   },
   {
-    "id": "n3_v_0999_1",
-    "num": 999,
+    "id": "n3_v_0989_1",
+    "num": 989,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 34,
+    "page": 33,
     "word": "縄",
     "reading": "なわ",
     "ruby": "<ruby>縄<rt>なわ</rt></ruby>",
@@ -16029,14 +15868,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I tied up the old newspapers and magazines securely with a sturdy rope and took them to the collection point."
   },
   {
-    "id": "n3_v_1000_1",
-    "num": 1000,
+    "id": "n3_v_0990_1",
+    "num": 990,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 34,
+    "page": 33,
     "word": "何で",
     "reading": "なんで",
     "ruby": "<ruby>何<rt>なん</rt></ruby>で",
@@ -16045,8 +15884,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Yesterday's party was so much fun; why did you go home early?"
   },
   {
-    "id": "n3_v_1001_1",
-    "num": 1001,
+    "id": "n3_v_0991_1",
+    "num": 991,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -16061,8 +15900,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "At this new consultation desk, you can ask anything at all related to daily life."
   },
   {
-    "id": "n3_v_1002_1",
-    "num": 1002,
+    "id": "n3_v_0992_1",
+    "num": 992,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -16077,8 +15916,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I was worried because the roads were congested, but somehow I arrived at the venue by curtain time."
   },
   {
-    "id": "n3_v_1003_1",
-    "num": 1003,
+    "id": "n3_v_0993_1",
+    "num": 993,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -16093,8 +15932,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Since I am not very good at waking up early, I set two alarm clocks every morning."
   },
   {
-    "id": "n3_v_1004_1",
-    "num": 1004,
+    "id": "n3_v_0994_1",
+    "num": 994,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -16109,8 +15948,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Looking at the calendar together as a family, we decided which day next month we would move."
   },
   {
-    "id": "n3_v_1005_1",
-    "num": 1005,
+    "id": "n3_v_0995_1",
+    "num": 995,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -16125,8 +15964,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "For my health, I use the stairs instead of the elevator in my everyday life."
   },
   {
-    "id": "n3_v_1006_1",
-    "num": 1006,
+    "id": "n3_v_0996_1",
+    "num": 996,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -16141,8 +15980,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Since the weather looks nice this coming Sunday, my family will take boxed lunches and go on a picnic."
   },
   {
-    "id": "n3_v_1007_1",
-    "num": 1007,
+    "id": "n3_v_0997_1",
+    "num": 997,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -16157,8 +15996,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When I exposed the potted plants on the balcony to plenty of sunlight, beautiful flowers bloomed one after another."
   },
   {
-    "id": "n3_v_1008_1",
-    "num": 1008,
+    "id": "n3_v_0998_1",
+    "num": 998,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -16173,8 +16012,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "In autumn, even when mornings and evenings are cool, temperatures during the daytime can rise enough to make you sweat."
   },
   {
-    "id": "n3_v_1009_1",
-    "num": 1009,
+    "id": "n3_v_0999_1",
+    "num": 999,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -16189,8 +16028,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "At the international sports tournament, big applause was given for the achievements of Japan's athletes."
   },
   {
-    "id": "n3_v_1010_1",
-    "num": 1010,
+    "id": "n3_v_1000_1",
+    "num": 1000,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -16205,8 +16044,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I was hospitalized for just three days for tests, and I was relieved that the results showed nothing abnormal."
   },
   {
-    "id": "n3_v_1011_1",
-    "num": 1011,
+    "id": "n3_v_1001_1",
+    "num": 1001,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -16221,8 +16060,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "In April when the cherry blossoms were in full bloom, my younger sister entered the high school she had longed to attend."
   },
   {
-    "id": "n3_v_1012_1",
-    "num": 1012,
+    "id": "n3_v_1002_1",
+    "num": 1002,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -16237,8 +16076,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "At this art museum, you can enter at a discounted admission fee if you show your student ID."
   },
   {
-    "id": "n3_v_1013_1",
-    "num": 1013,
+    "id": "n3_v_1003_1",
+    "num": 1003,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -16253,8 +16092,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The bakery that newly opened in front of the station is very popular and lively with the scent of freshly baked bread."
   },
   {
-    "id": "n3_v_1014_1",
-    "num": 1014,
+    "id": "n3_v_1004_1",
+    "num": 1004,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -16269,8 +16108,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I think the wonderful thing about human beings is that we learn from mistakes and grow little by little."
   },
   {
-    "id": "n3_v_1015_1",
-    "num": 1015,
+    "id": "n3_v_1005_1",
+    "num": 1005,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -16285,8 +16124,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "My mother used soft white cloth to make a pretty bag for me."
   },
   {
-    "id": "n3_v_1016_1",
-    "num": 1016,
+    "id": "n3_v_1006_1",
+    "num": 1006,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -16301,8 +16140,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Due to the impact of an unseasonal typhoon, vegetable prices at the supermarket have gone up slightly."
   },
   {
-    "id": "n3_v_1017_1",
-    "num": 1017,
+    "id": "n3_v_1007_1",
+    "num": 1007,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -16317,8 +16156,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The reason a large tree does not fall even in strong winds is that it spreads its roots deep into the ground."
   },
   {
-    "id": "n3_v_1018_1",
-    "num": 1018,
+    "id": "n3_v_1008_1",
+    "num": 1008,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -16328,13 +16167,13 @@ window.JLPT_N3_VOCAB_DATA = [
     "word": "鼠",
     "reading": "ねずみ",
     "ruby": "<ruby>鼠<rt>ねずみ</rt></ruby>",
-    "meaning": "(1) mouse; rat; (2) dark gray; slate color",
+    "meaning": "mouse; rat",
     "ex_ja": "<ruby>古<rt>ふる</rt></ruby>い<ruby>倉庫<rt>そうこ</rt></ruby>の<ruby>片隅<rt>かたすみ</rt></ruby>を<ruby>掃除<rt>そうじ</rt></ruby>していたら、<ruby>小<rt>ちい</rt></ruby>さな<ruby>鼠<rt>ねずみ</rt></ruby>がちょろちょろと<ruby>走<rt>はし</rt></ruby>り<ruby>去<rt>さ</rt></ruby>った。",
     "ex_en": "While I was cleaning a corner of the old warehouse, a small mouse scurried away."
   },
   {
-    "id": "n3_v_1019_1",
-    "num": 1019,
+    "id": "n3_v_1009_1",
+    "num": 1009,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -16349,8 +16188,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The shoes at this shop are not only reasonably priced, but also light and very easy to walk in."
   },
   {
-    "id": "n3_v_1020_1",
-    "num": 1020,
+    "id": "n3_v_1010_1",
+    "num": 1010,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -16365,14 +16204,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The students took notes while enthusiastically observing the teacher's experiment."
   },
   {
-    "id": "n3_v_1021_1",
-    "num": 1021,
+    "id": "n3_v_1011_1",
+    "num": 1011,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 35,
+    "page": 34,
     "word": "熱帯",
     "reading": "ねったい",
     "ruby": "<ruby>熱帯<rt>ねったい</rt></ruby>",
@@ -16381,14 +16220,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "In this park, many rare flowers that grow in tropical regions are blooming."
   },
   {
-    "id": "n3_v_1022_1",
-    "num": 1022,
+    "id": "n3_v_1012_1",
+    "num": 1012,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 35,
+    "page": 34,
     "word": "熱中",
     "reading": "ねっちゅう",
     "ruby": "<ruby>熱中<rt>ねっちゅう</rt></ruby>",
@@ -16397,14 +16236,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "My son was so absorbed in his craft project that he even forgot it was time for dinner."
   },
   {
-    "id": "n3_v_1023_1",
-    "num": 1023,
+    "id": "n3_v_1013_1",
+    "num": 1013,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 35,
+    "page": 34,
     "word": "年間",
     "reading": "ねんかん",
     "ruby": "<ruby>年間<rt>ねんかん</rt></ruby>",
@@ -16413,14 +16252,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "More than one hundred thousand users visit this library over the course of a year."
   },
   {
-    "id": "n3_v_1024_1",
-    "num": 1024,
+    "id": "n3_v_1014_1",
+    "num": 1014,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 35,
+    "page": 34,
     "word": "年中",
     "reading": "ねんじゅう",
     "ruby": "<ruby>年中<rt>ねんじゅう</rt></ruby>",
@@ -16429,14 +16268,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Okinawa is relatively warm even in winter, so you can enjoy beautiful ocean scenery all year round."
   },
   {
-    "id": "n3_v_1025_1",
-    "num": 1025,
+    "id": "n3_v_1015_1",
+    "num": 1015,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 35,
+    "page": 34,
     "word": "年代",
     "reading": "ねんだい",
     "ruby": "<ruby>年代<rt>ねんだい</rt></ruby>",
@@ -16445,14 +16284,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "People of various age groups, from children to adults, participate in this music concert."
   },
   {
-    "id": "n3_v_1026_1",
-    "num": 1026,
+    "id": "n3_v_1016_1",
+    "num": 1016,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 35,
+    "page": 34,
     "word": "年齢",
     "reading": "ねんれい",
     "ruby": "<ruby>年齢<rt>ねんれい</rt></ruby>",
@@ -16461,14 +16300,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "My grandmother is so energetic that you would not guess her age of eighty, doing garden work every day."
   },
   {
-    "id": "n3_v_1027_1",
-    "num": 1027,
+    "id": "n3_v_1017_1",
+    "num": 1017,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 35,
+    "page": 34,
     "word": "野",
     "reading": "の",
     "ruby": "<ruby>野<rt>の</rt></ruby>",
@@ -16477,14 +16316,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Basking in the warm spring sunlight, I walked across the wide field and observed the wildflowers."
   },
   {
-    "id": "n3_v_1028_1",
-    "num": 1028,
+    "id": "n3_v_1018_1",
+    "num": 1018,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 35,
+    "page": 34,
     "word": "能",
     "reading": "のう",
     "ruby": "<ruby>能<rt>のう</rt></ruby>",
@@ -16493,14 +16332,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "On the weekend I watched a traditional Noh performance and was moved by its quiet, graceful movements."
   },
   {
-    "id": "n3_v_1029_1",
-    "num": 1029,
+    "id": "n3_v_1019_1",
+    "num": 1019,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 35,
+    "page": 34,
     "word": "農家",
     "reading": "のうか",
     "ruby": "<ruby>農家<rt>のうか</rt></ruby>",
@@ -16509,14 +16348,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "At the morning market, local farmers sell fresh vegetables picked just that morning."
   },
   {
-    "id": "n3_v_1030_1",
-    "num": 1030,
+    "id": "n3_v_1020_1",
+    "num": 1020,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 35,
+    "page": 34,
     "word": "農業",
     "reading": "のうぎょう",
     "ruby": "<ruby>農業<rt>のうぎょう</rt></ruby>",
@@ -16525,8 +16364,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "This village has clean water, and agriculture has been very thriving here since long ago."
   },
   {
-    "id": "n3_v_1031_1",
-    "num": 1031,
+    "id": "n3_v_1021_1",
+    "num": 1021,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -16541,8 +16380,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because autumn came and a lot of delicious rice was harvested, the farmers of the village were very happy."
   },
   {
-    "id": "n3_v_1032_1",
-    "num": 1032,
+    "id": "n3_v_1022_1",
+    "num": 1022,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -16557,8 +16396,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "He has very high language ability and can speak three foreign languages fluently."
   },
   {
-    "id": "n3_v_1033_1",
-    "num": 1033,
+    "id": "n3_v_1023_1",
+    "num": 1023,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -16573,8 +16412,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Having recovered completely from my injury, there is now hope that I can compete in next month's match."
   },
   {
-    "id": "n3_v_1034_1",
-    "num": 1034,
+    "id": "n3_v_1024_1",
+    "num": 1024,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -16589,8 +16428,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because the air was dry and my throat was parched, I drank a cup of warm lemon tea."
   },
   {
-    "id": "n3_v_1035_1",
-    "num": 1035,
+    "id": "n3_v_1025_1",
+    "num": 1025,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -16605,8 +16444,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "After finishing carrying the heavy luggage up to the third-floor room, I let out a deep sigh."
   },
   {
-    "id": "n3_v_1036_1",
-    "num": 1036,
+    "id": "n3_v_1026_1",
+    "num": 1026,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -16621,8 +16460,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "This summer's baseball tournament ended with a fine record of four wins and one loss."
   },
   {
-    "id": "n3_v_1037_1",
-    "num": 1037,
+    "id": "n3_v_1027_1",
+    "num": 1027,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -16637,8 +16476,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "After the campfire ended, we poured water over the remaining ash to put the fire out completely."
   },
   {
-    "id": "n3_v_1038_1",
-    "num": 1038,
+    "id": "n3_v_1028_1",
+    "num": 1028,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -16653,8 +16492,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The book I ordered is scheduled to be delivered to my home tomorrow morning."
   },
   {
-    "id": "n3_v_1039_1",
-    "num": 1039,
+    "id": "n3_v_1029_1",
+    "num": 1029,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -16669,8 +16508,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "That young actor played a difficult role in the movie very naturally."
   },
   {
-    "id": "n3_v_1040_1",
-    "num": 1040,
+    "id": "n3_v_1030_1",
+    "num": 1030,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -16685,8 +16524,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "During the Obon holiday, our whole family returned to our hometown and visited our ancestors' grave."
   },
   {
-    "id": "n3_v_1041_1",
-    "num": 1041,
+    "id": "n3_v_1031_1",
+    "num": 1031,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -16701,8 +16540,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "In recognition of her many years of research, my older sister was awarded a doctorate degree by the university."
   },
   {
-    "id": "n3_v_1042_1",
-    "num": 1042,
+    "id": "n3_v_1032_1",
+    "num": 1032,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -16717,8 +16556,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When the performance ended, warm applause from the audience in the hall continued for a long time."
   },
   {
-    "id": "n3_v_1043_1",
-    "num": 1043,
+    "id": "n3_v_1033_1",
+    "num": 1033,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -16733,8 +16572,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "On the weekend I went to the museum with my friend and viewed old tools and paintings."
   },
   {
-    "id": "n3_v_1044_1",
-    "num": 1044,
+    "id": "n3_v_1034_1",
+    "num": 1034,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -16749,8 +16588,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I cut the edge of the wrapping paper straight with craft scissors and made a book cover."
   },
   {
-    "id": "n3_v_1045_1",
-    "num": 1045,
+    "id": "n3_v_1035_1",
+    "num": 1035,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -16765,8 +16604,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "If one continues spending money without a plan, there is a risk of eventually going into bankruptcy."
   },
   {
-    "id": "n3_v_1046_1",
-    "num": 1046,
+    "id": "n3_v_1036_1",
+    "num": 1036,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -16781,8 +16620,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "A white line is clearly drawn along the edge of the road so that pedestrians can walk safely."
   },
   {
-    "id": "n3_v_1047_1",
-    "num": 1047,
+    "id": "n3_v_1037_1",
+    "num": 1037,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -16797,8 +16636,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Atop the pole on the sports field, a white flag is swaying pleasantly in the breeze under the blue sky."
   },
   {
-    "id": "n3_v_1048_1",
-    "num": 1048,
+    "id": "n3_v_1038_1",
+    "num": 1038,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -16813,8 +16652,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "My grandfather wakes up early every morning and waters the tomatoes and eggplants in the field out back."
   },
   {
-    "id": "n3_v_1049_1",
-    "num": 1049,
+    "id": "n3_v_1039_1",
+    "num": 1039,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -16829,8 +16668,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "On my twentieth birthday, my parents celebrated for me with a homemade feast."
   },
   {
-    "id": "n3_v_1050_1",
-    "num": 1050,
+    "id": "n3_v_1040_1",
+    "num": 1040,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -16845,14 +16684,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Green plants are said to have the function of purifying the air inside a room."
   },
   {
-    "id": "n3_v_1051_1",
-    "num": 1051,
+    "id": "n3_v_1041_1",
+    "num": 1041,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 36,
+    "page": 35,
     "word": "肌",
     "reading": "はだ",
     "ruby": "<ruby>肌<rt>はだ</rt></ruby>",
@@ -16861,14 +16700,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because the air is dry in winter, I make sure to apply cream to my skin after taking a bath."
   },
   {
-    "id": "n3_v_1052_1",
-    "num": 1052,
+    "id": "n3_v_1042_1",
+    "num": 1042,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 36,
+    "page": 35,
     "word": "裸",
     "reading": "はだか",
     "ruby": "<ruby>裸<rt>はだか</rt></ruby>",
@@ -16877,14 +16716,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The children jumped into the shallow pool naked and energetically enjoyed playing in the water."
   },
   {
-    "id": "n3_v_1053_1",
-    "num": 1053,
+    "id": "n3_v_1043_1",
+    "num": 1043,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 36,
+    "page": 35,
     "word": "発見",
     "reading": "はっけん",
     "ruby": "<ruby>発見<rt>はっけん</rt></ruby>",
@@ -16893,14 +16732,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "At the bottom of the deep sea, a new species of fish previously unknown was discovered."
   },
   {
-    "id": "n3_v_1054_1",
-    "num": 1054,
+    "id": "n3_v_1044_1",
+    "num": 1044,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 36,
+    "page": 35,
     "word": "発行",
     "reading": "はっこう",
     "ruby": "<ruby>発行<rt>はっこう</rt></ruby>",
@@ -16909,14 +16748,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "This monthly magazine is issued simultaneously at bookstores nationwide on the tenth of every month."
   },
   {
-    "id": "n3_v_1055_1",
-    "num": 1055,
+    "id": "n3_v_1045_1",
+    "num": 1045,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 36,
+    "page": 35,
     "word": "発車",
     "reading": "はっしゃ",
     "ruby": "<ruby>発車<rt>はっしゃ</rt></ruby>",
@@ -16925,14 +16764,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "An express train will soon depart from Track 3, so please step back behind the yellow line."
   },
   {
-    "id": "n3_v_1056_1",
-    "num": 1056,
+    "id": "n3_v_1046_1",
+    "num": 1046,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 36,
+    "page": 35,
     "word": "発達",
     "reading": "はったつ",
     "ruby": "<ruby>発達<rt>はったつ</rt></ruby>",
@@ -16941,14 +16780,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Thanks to the remarkable development of communication technology, we can contact distant friends right away."
   },
   {
-    "id": "n3_v_1057_1",
-    "num": 1057,
+    "id": "n3_v_1047_1",
+    "num": 1047,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 36,
+    "page": 35,
     "word": "発展",
     "reading": "はってん",
     "ruby": "<ruby>発展<rt>はってん</rt></ruby>",
@@ -16957,14 +16796,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "With the opening of the new station, commerce in this town developed more and more."
   },
   {
-    "id": "n3_v_1058_1",
-    "num": 1058,
+    "id": "n3_v_1048_1",
+    "num": 1048,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 36,
+    "page": 35,
     "word": "発表",
     "reading": "はっぴょう",
     "ruby": "<ruby>発表<rt>はっぴょう</rt></ruby>",
@@ -16973,14 +16812,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I presented the plant observation records I researched over summer vacation in front of everyone in the class."
   },
   {
-    "id": "n3_v_1059_1",
-    "num": 1059,
+    "id": "n3_v_1049_1",
+    "num": 1049,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 36,
+    "page": 35,
     "word": "発明",
     "reading": "はつめい",
     "ruby": "<ruby>発明<rt>はつめい</rt></ruby>",
@@ -16989,14 +16828,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Through the invention of the telephone and the light bulb, people's lives became dramatically more convenient."
   },
   {
-    "id": "n3_v_1060_1",
-    "num": 1060,
+    "id": "n3_v_1050_1",
+    "num": 1050,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 36,
+    "page": 35,
     "word": "羽",
     "reading": "はね",
     "ruby": "<ruby>羽<rt>はね</rt></ruby>",
@@ -17005,8 +16844,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "At the park pond, a white bird was resting with its pretty wings spread out."
   },
   {
-    "id": "n3_v_1061_1",
-    "num": 1061,
+    "id": "n3_v_1051_1",
+    "num": 1051,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -17021,8 +16860,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The kittens are snuggled up beside their gentle mother, sleeping peacefully."
   },
   {
-    "id": "n3_v_1062_1",
-    "num": 1062,
+    "id": "n3_v_1052_1",
+    "num": 1052,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -17037,8 +16876,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because this bridge is wide, two large buses can pass across at the same time."
   },
   {
-    "id": "n3_v_1063_1",
-    "num": 1063,
+    "id": "n3_v_1053_1",
+    "num": 1053,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -17053,8 +16892,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When spring comes, yellow dandelion flowers bloom in abundance all across the wide field."
   },
   {
-    "id": "n3_v_1064_1",
-    "num": 1064,
+    "id": "n3_v_1054_1",
+    "num": 1054,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -17069,8 +16908,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Hearing such a funny joke, I laughed out loud heartily from the bottom of my belly."
   },
   {
-    "id": "n3_v_1065_1",
-    "num": 1065,
+    "id": "n3_v_1055_1",
+    "num": 1055,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -17085,8 +16924,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "By putting sticky notes in the textbook, I checked the scope of material that will be on next week's test."
   },
   {
-    "id": "n3_v_1066_1",
-    "num": 1066,
+    "id": "n3_v_1056_1",
+    "num": 1056,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -17101,8 +16940,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "During adolescence I sometimes rebelled against my parents' words, but now I am very grateful to them."
   },
   {
-    "id": "n3_v_1067_1",
-    "num": 1067,
+    "id": "n3_v_1057_1",
+    "num": 1057,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -17117,8 +16956,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because there are windows on both the north and south sides, this room has great ventilation."
   },
   {
-    "id": "n3_v_1068_1",
-    "num": 1068,
+    "id": "n3_v_1058_1",
+    "num": 1058,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -17133,8 +16972,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Since mountain weather changes easily, the decision to turn back early was right."
   },
   {
-    "id": "n3_v_1069_1",
-    "num": 1069,
+    "id": "n3_v_1059_1",
+    "num": 1059,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -17149,8 +16988,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I intended just to browse standing at the bookstore, but the book looked so interesting that I bought it and took it home."
   },
   {
-    "id": "n3_v_1070_1",
-    "num": 1070,
+    "id": "n3_v_1060_1",
+    "num": 1060,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -17165,8 +17004,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "At this fruit shop, fresh locally picked peaches are sold for a limited season."
   },
   {
-    "id": "n3_v_1071_1",
-    "num": 1071,
+    "id": "n3_v_1061_1",
+    "num": 1061,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -17181,8 +17020,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The town festival serves as an important place for neighbors to talk happily."
   },
   {
-    "id": "n3_v_1072_1",
-    "num": 1072,
+    "id": "n3_v_1062_1",
+    "num": 1062,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -17197,8 +17036,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "He loves baseball so much that he is a baseball fanatic who does nothing but practice even on days off."
   },
   {
-    "id": "n3_v_1073_1",
-    "num": 1073,
+    "id": "n3_v_1063_1",
+    "num": 1063,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -17213,8 +17052,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Constructing the new tunnel took an enormous amount of expense and many years."
   },
   {
-    "id": "n3_v_1074_1",
-    "num": 1074,
+    "id": "n3_v_1064_1",
+    "num": 1064,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -17229,8 +17068,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "An undersea volcano erupted, giving birth to a small new island in the middle of the sea."
   },
   {
-    "id": "n3_v_1075_1",
-    "num": 1075,
+    "id": "n3_v_1065_1",
+    "num": 1065,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -17245,8 +17084,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The scene at the end of the movie where the protagonist meets his family again is moving no matter how many times I watch it."
   },
   {
-    "id": "n3_v_1076_1",
-    "num": 1076,
+    "id": "n3_v_1066_1",
+    "num": 1066,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -17261,8 +17100,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When evening comes, warm lights begin to glow one by one in the windows of the houses lining the harbor."
   },
   {
-    "id": "n3_v_1077_1",
-    "num": 1077,
+    "id": "n3_v_1067_1",
+    "num": 1067,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -17277,8 +17116,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "We carefully compared the estimates from three companies and chose the one with the best terms."
   },
   {
-    "id": "n3_v_1078_1",
-    "num": 1078,
+    "id": "n3_v_1068_1",
+    "num": 1068,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -17293,8 +17132,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The orchard suffered damage in last month's typhoon, but recovered through the farmers' efforts."
   },
   {
-    "id": "n3_v_1079_1",
-    "num": 1079,
+    "id": "n3_v_1069_1",
+    "num": 1069,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -17309,8 +17148,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I read a famous tragic novel, and in the end tears came out."
   },
   {
-    "id": "n3_v_1080_1",
-    "num": 1080,
+    "id": "n3_v_1070_1",
+    "num": 1070,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -17325,14 +17164,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Those birds fly long distances without resting to cross the sea."
   },
   {
-    "id": "n3_v_1081_1",
-    "num": 1081,
+    "id": "n3_v_1071_1",
+    "num": 1071,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 37,
+    "page": 36,
     "word": "膝",
     "reading": "ひざ",
     "ruby": "<ruby>膝<rt>ひざ</rt></ruby>",
@@ -17341,14 +17180,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because I went up and down the long stairs, some fatigue seems to have built up in my knees."
   },
   {
-    "id": "n3_v_1082_1",
-    "num": 1082,
+    "id": "n3_v_1072_1",
+    "num": 1072,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 37,
+    "page": 36,
     "word": "非常",
     "reading": "ひじょう",
     "ruby": "<ruby>非常<rt>ひじょう</rt></ruby>",
@@ -17357,14 +17196,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When you enter a building, first check where the emergency exits are located."
   },
   {
-    "id": "n3_v_1083_1",
-    "num": 1083,
+    "id": "n3_v_1073_1",
+    "num": 1073,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 37,
+    "page": 36,
     "word": "必死",
     "reading": "ひっし",
     "ruby": "<ruby>必死<rt>ひっし</rt></ruby>",
@@ -17373,14 +17212,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Trying not to miss the last bus, I ran frantically up the slope to the station."
   },
   {
-    "id": "n3_v_1084_1",
-    "num": 1084,
+    "id": "n3_v_1074_1",
+    "num": 1074,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 37,
+    "page": 36,
     "word": "日付",
     "reading": "ひづけ",
     "ruby": "<ruby>日付<rt>ひづけ</rt></ruby>",
@@ -17389,14 +17228,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "After writing today's date in the upper right corner of the document, I handed it to the clerk at the counter."
   },
   {
-    "id": "n3_v_1085_1",
-    "num": 1085,
+    "id": "n3_v_1075_1",
+    "num": 1075,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 37,
+    "page": 36,
     "word": "否定",
     "reading": "ひてい",
     "ruby": "<ruby>否定<rt>ひてい</rt></ruby>",
@@ -17405,14 +17244,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Rather than immediately rejecting the other person's opinion, let's first listen carefully until the end."
   },
   {
-    "id": "n3_v_1086_1",
-    "num": 1086,
+    "id": "n3_v_1076_1",
+    "num": 1076,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 37,
+    "page": 36,
     "word": "人込み",
     "reading": "ひとごみ",
     "ruby": "<ruby>人込<rt>ひとご</rt></ruby>み",
@@ -17421,14 +17260,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Since the area in front of the station on holidays is crowded with shoppers, we walked carefully so as not to get separated."
   },
   {
-    "id": "n3_v_1087_1",
-    "num": 1087,
+    "id": "n3_v_1077_1",
+    "num": 1077,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 37,
+    "page": 36,
     "word": "批判",
     "reading": "ひはん",
     "ruby": "<ruby>批判<rt>ひはん</rt></ruby>",
@@ -17437,14 +17276,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Anyone can merely criticize from the outside, but what matters is offering ideas for improvement."
   },
   {
-    "id": "n3_v_1088_1",
-    "num": 1088,
+    "id": "n3_v_1078_1",
+    "num": 1078,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 37,
+    "page": 36,
     "word": "批評",
     "reading": "ひひょう",
     "ruby": "<ruby>批評<rt>ひひょう</rt></ruby>",
@@ -17453,14 +17292,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "After reading a review of the new book in a literary magazine, I decided to buy the novel."
   },
   {
-    "id": "n3_v_1089_1",
-    "num": 1089,
+    "id": "n3_v_1079_1",
+    "num": 1079,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 37,
+    "page": 36,
     "word": "秘密",
     "reading": "ひみつ",
     "ruby": "<ruby>秘密<rt>ひみつ</rt></ruby>",
@@ -17469,24 +17308,24 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "To hold a surprise party on my mother's birthday, we kept it a secret until the day itself."
   },
   {
-    "id": "n3_v_1090_1",
-    "num": 1090,
+    "id": "n3_v_1080_1",
+    "num": 1080,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 37,
+    "page": 36,
     "word": "紐",
     "reading": "ひも",
     "ruby": "<ruby>紐<rt>ひも</rt></ruby>",
-    "meaning": "(1) string; cord; (2) pimp",
+    "meaning": "string; cord; shoelace",
     "ex_ja": "<ruby>運動靴<rt>うんどうぐつ</rt></ruby>の<ruby>紐<rt>ひも</rt></ruby>がほどけそうになっていたので、ベンチに<ruby>座<rt>すわ</rt></ruby>って<ruby>結<rt>むす</rt></ruby>び<ruby>直<rt>なお</rt></ruby>した。",
     "ex_en": "Since my sneaker shoelaces were about to come untied, I sat on a bench and tied them again."
   },
   {
-    "id": "n3_v_1091_1",
-    "num": 1091,
+    "id": "n3_v_1081_1",
+    "num": 1081,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -17501,8 +17340,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I compiled the survey results into an easy-to-understand table and included it in the meeting materials."
   },
   {
-    "id": "n3_v_1092_1",
-    "num": 1092,
+    "id": "n3_v_1082_1",
+    "num": 1082,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -17517,8 +17356,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Appreciated for always doing his work carefully, he was chosen as the leader."
   },
   {
-    "id": "n3_v_1093_1",
-    "num": 1093,
+    "id": "n3_v_1083_1",
+    "num": 1083,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -17533,8 +17372,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Expressing one's feelings in just the right words is harder than one might think."
   },
   {
-    "id": "n3_v_1094_1",
-    "num": 1094,
+    "id": "n3_v_1084_1",
+    "num": 1084,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -17549,8 +17388,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The moment she opened the present box, my younger sister's facial expression brightened up at once."
   },
   {
-    "id": "n3_v_1095_1",
-    "num": 1095,
+    "id": "n3_v_1085_1",
+    "num": 1085,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -17565,8 +17404,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "That pastry shop's cheesecake is said to have a very good reputation for its refined sweetness."
   },
   {
-    "id": "n3_v_1096_1",
-    "num": 1096,
+    "id": "n3_v_1086_1",
+    "num": 1086,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -17581,8 +17420,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The surface of the lake caught the morning light and was shining beautifully like a mirror."
   },
   {
-    "id": "n3_v_1097_1",
-    "num": 1097,
+    "id": "n3_v_1087_1",
+    "num": 1087,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -17597,8 +17436,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I calculated the expenses for next month's trip and decided to start saving money little by little."
   },
   {
-    "id": "n3_v_1098_1",
-    "num": 1098,
+    "id": "n3_v_1088_1",
+    "num": 1088,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -17613,8 +17452,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "My older sister, wearing her kimono gracefully, looked as lovely as a beauty in a painting."
   },
   {
-    "id": "n3_v_1099_1",
-    "num": 1099,
+    "id": "n3_v_1089_1",
+    "num": 1089,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -17629,8 +17468,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Just by adding a tiny pinch of salt to the soup, a subtle depth of flavor was created."
   },
   {
-    "id": "n3_v_1100_1",
-    "num": 1100,
+    "id": "n3_v_1090_1",
+    "num": 1090,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -17645,8 +17484,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "In the 100-meter dash final, victory was decided by a margin of just 0.1 seconds."
   },
   {
-    "id": "n3_v_1101_1",
-    "num": 1101,
+    "id": "n3_v_1091_1",
+    "num": 1091,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -17661,8 +17500,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When cutting a cake, I take care to make the pieces equal in size for all the siblings."
   },
   {
-    "id": "n3_v_1102_1",
-    "num": 1102,
+    "id": "n3_v_1092_1",
+    "num": 1092,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -17677,8 +17516,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because bus and train service in this area is very convenient, it is easy to live here even without a car."
   },
   {
-    "id": "n3_v_1103_1",
-    "num": 1103,
+    "id": "n3_v_1093_1",
+    "num": 1093,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -17693,8 +17532,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I put the apple jam I made myself into a cleanly washed glass bottle."
   },
   {
-    "id": "n3_v_1104_1",
-    "num": 1104,
+    "id": "n3_v_1094_1",
+    "num": 1094,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -17709,8 +17548,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The kanji character \"fu\" is often used at the beginning of words to express a negative meaning."
   },
   {
-    "id": "n3_v_1105_1",
-    "num": 1105,
+    "id": "n3_v_1095_1",
+    "num": 1095,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -17725,8 +17564,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I felt a bit anxious in an unfamiliar place, but the attendant kindly showed me the way."
   },
   {
-    "id": "n3_v_1106_1",
-    "num": 1106,
+    "id": "n3_v_1096_1",
+    "num": 1096,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -17741,8 +17580,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Looking at the quiet countryside scenery visible from the train window, I felt a sense of peace."
   },
   {
-    "id": "n3_v_1107_1",
-    "num": 1107,
+    "id": "n3_v_1097_1",
+    "num": 1097,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -17757,8 +17596,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The married couple living next door go out walking their dog together every morning on good terms."
   },
   {
-    "id": "n3_v_1108_1",
-    "num": 1108,
+    "id": "n3_v_1098_1",
+    "num": 1098,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -17773,8 +17612,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "On the night of the festival, the clear sound of a flute could be heard from the direction of the shrine."
   },
   {
-    "id": "n3_v_1109_1",
-    "num": 1109,
+    "id": "n3_v_1099_1",
+    "num": 1099,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -17789,8 +17628,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because this old bridge is undergoing repair work, passage across it is currently not permitted."
   },
   {
-    "id": "n3_v_1110_1",
-    "num": 1110,
+    "id": "n3_v_1100_1",
+    "num": 1100,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -17805,14 +17644,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When going mountain climbing, let us choose clothing that is easy to adjust to changes in temperature."
   },
   {
-    "id": "n3_v_1111_1",
-    "num": 1111,
+    "id": "n3_v_1101_1",
+    "num": 1101,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 38,
+    "page": 37,
     "word": "袋",
     "reading": "ふくろ",
     "ruby": "<ruby>袋<rt>ふくろ</rt></ruby>",
@@ -17821,14 +17660,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When I go shopping at the supermarket, I always carry a sturdy cloth bag in my purse."
   },
   {
-    "id": "n3_v_1112_1",
-    "num": 1112,
+    "id": "n3_v_1102_1",
+    "num": 1102,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 38,
+    "page": 37,
     "word": "不幸",
     "reading": "ふこう",
     "ruby": "<ruby>不幸<rt>ふこう</rt></ruby>",
@@ -17837,14 +17676,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Our family talked about how it was a blessing in disguise amidst misfortune that we escaped without any serious injury."
   },
   {
-    "id": "n3_v_1113_1",
-    "num": 1113,
+    "id": "n3_v_1103_1",
+    "num": 1103,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 38,
+    "page": 37,
     "word": "節",
     "reading": "ふし",
     "ruby": "<ruby>節<rt>ふし</rt></ruby>",
@@ -17853,14 +17692,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "My grandfather skillfully sings folk songs handed down from old times with a distinctive, beautiful melody."
   },
   {
-    "id": "n3_v_1114_1",
-    "num": 1114,
+    "id": "n3_v_1104_1",
+    "num": 1104,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 38,
+    "page": 37,
     "word": "不思議",
     "reading": "ふしぎ",
     "ruby": "<ruby>不思議<rt>ふしぎ</rt></ruby>",
@@ -17869,14 +17708,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Seeing two seven-colored rainbows arch side by side in the sky makes me think how truly mysterious nature is."
   },
   {
-    "id": "n3_v_1115_1",
-    "num": 1115,
+    "id": "n3_v_1105_1",
+    "num": 1105,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 38,
+    "page": 37,
     "word": "不自由",
     "reading": "ふじゆう",
     "ruby": "<ruby>不自由<rt>ふじゆう</rt></ruby>",
@@ -17885,14 +17724,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "After spraining my ankle I had inconvenience walking for a few days, but it healed completely back to normal."
   },
   {
-    "id": "n3_v_1116_1",
-    "num": 1116,
+    "id": "n3_v_1106_1",
+    "num": 1106,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 38,
+    "page": 37,
     "word": "夫人",
     "reading": "ふじん",
     "ruby": "<ruby>夫人<rt>ふじん</rt></ruby>",
@@ -17901,14 +17740,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "At the party venue, Professor Tanaka and his wife welcomed the guests with smiles."
   },
   {
-    "id": "n3_v_1117_1",
-    "num": 1117,
+    "id": "n3_v_1107_1",
+    "num": 1107,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 38,
+    "page": 37,
     "word": "婦人",
     "reading": "ふじん",
     "ruby": "<ruby>婦人<rt>ふじん</rt></ruby>",
@@ -17917,14 +17756,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "On the second floor of the department store, there is a women's clothing section lined with spring coats and blouses."
   },
   {
-    "id": "n3_v_1118_1",
-    "num": 1118,
+    "id": "n3_v_1108_1",
+    "num": 1108,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 38,
+    "page": 37,
     "word": "不正",
     "reading": "ふせい",
     "ruby": "<ruby>不正<rt>ふせい</rt></ruby>",
@@ -17933,14 +17772,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The proctor patrolled the classroom to ensure there was no unfair conduct during the exam."
   },
   {
-    "id": "n3_v_1119_1",
-    "num": 1119,
+    "id": "n3_v_1109_1",
+    "num": 1109,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 38,
+    "page": 37,
     "word": "防ぐ",
     "reading": "ふせぐ",
     "ruby": "<ruby>防<rt>ふせ</rt></ruby>ぐ",
@@ -17949,14 +17788,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "To prevent winter colds, I always wash my hands and gargle when I come home from outside."
   },
   {
-    "id": "n3_v_1120_1",
-    "num": 1120,
+    "id": "n3_v_1110_1",
+    "num": 1110,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 38,
+    "page": 37,
     "word": "不足",
     "reading": "ふそく",
     "ruby": "<ruby>不足<rt>ふそく</rt></ruby>",
@@ -17965,8 +17804,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "So that I don't have a shortage of vegetables, I make sure to eat salad with my daily meals."
   },
   {
-    "id": "n3_v_1121_1",
-    "num": 1121,
+    "id": "n3_v_1111_1",
+    "num": 1111,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -17981,8 +17820,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "They are twin sisters who look very much alike, and I was surprised that even their voices sound identical."
   },
   {
-    "id": "n3_v_1122_1",
-    "num": 1122,
+    "id": "n3_v_1112_1",
+    "num": 1112,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -17997,8 +17836,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Wait until spring brings warmer weather, and the birds that had returned north come back to this lake once again."
   },
   {
-    "id": "n3_v_1123_1",
-    "num": 1123,
+    "id": "n3_v_1113_1",
+    "num": 1113,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -18013,8 +17852,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Usually I commute to school by bicycle, but only on days with heavy rain I take the bus."
   },
   {
-    "id": "n3_v_1124_1",
-    "num": 1124,
+    "id": "n3_v_1114_1",
+    "num": 1114,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -18029,8 +17868,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "We sat down side by side on the edge of the pond and watched the carp swimming pleasantly in the water."
   },
   {
-    "id": "n3_v_1125_1",
-    "num": 1125,
+    "id": "n3_v_1115_1",
+    "num": 1115,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -18045,8 +17884,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "On New Year's, I dipped a new writing brush in plenty of ink and wrote this year's goal on paper."
   },
   {
-    "id": "n3_v_1126_1",
-    "num": 1126,
+    "id": "n3_v_1116_1",
+    "num": 1116,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -18061,8 +17900,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "A large ship that left the port glided quietly out to the open sea, raising white waves."
   },
   {
-    "id": "n3_v_1127_1",
-    "num": 1127,
+    "id": "n3_v_1117_1",
+    "num": 1117,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -18077,8 +17916,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Even when I am somewhat busy, I try to tackle my work cheerfully without voicing complaints."
   },
   {
-    "id": "n3_v_1128_1",
-    "num": 1128,
+    "id": "n3_v_1118_1",
+    "num": 1118,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -18093,8 +17932,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "So that we do not bottle up dissatisfaction with each other, our family makes time to talk every week."
   },
   {
-    "id": "n3_v_1129_1",
-    "num": 1129,
+    "id": "n3_v_1119_1",
+    "num": 1119,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -18109,8 +17948,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Taking a leisurely soak in a warm bath after getting tired from exercise is the best."
   },
   {
-    "id": "n3_v_1130_1",
-    "num": 1130,
+    "id": "n3_v_1120_1",
+    "num": 1120,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -18125,8 +17964,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "That cafe has a calm atmosphere where you can feel the warmth of wood, making it perfect for reading."
   },
   {
-    "id": "n3_v_1131_1",
-    "num": 1131,
+    "id": "n3_v_1121_1",
+    "num": 1121,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -18141,8 +17980,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "In this match the opposing team has more experience, so the odds are slightly against us."
   },
   {
-    "id": "n3_v_1132_1",
-    "num": 1132,
+    "id": "n3_v_1122_1",
+    "num": 1122,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -18150,15 +17989,15 @@ window.JLPT_N3_VOCAB_DATA = [
     "color": "blue",
     "page": 38,
     "word": "無",
-    "reading": "ぶ",
-    "ruby": "<ruby>無<rt>ぶ</rt></ruby>",
-    "meaning": "nothing; naught; nil; zero",
-    "ex_ja": "「<ruby>無<rt>ぶ</rt></ruby>」という<ruby>漢字<rt>かんじ</rt></ruby>は、「<ruby>無事<rt>ぶじ</rt></ruby>」のように「ぶ」と<ruby>読<rt>よ</rt></ruby>むことがある。",
-    "ex_en": "The kanji '無' is sometimes read as 'bu,' as in the word 'buji' (safe)."
+    "reading": "む",
+    "ruby": "<ruby>無<rt>む</rt></ruby>",
+    "meaning": "nothing; zero; nil; none",
+    "ex_ja": "<ruby>長年<rt>ながねん</rt></ruby>の<ruby>努力<rt>どりょく</rt></ruby>を<ruby>無<rt>む</rt></ruby>にしないよう、<ruby>最後<rt>さいご</rt></ruby>の<ruby>仕上<rt>しあ</rt></ruby>げまで<ruby>丁寧<rt>ていねい</rt></ruby>に<ruby>作業<rt>さぎょう</rt></ruby>を<ruby>続<rt>つづ</rt></ruby>けた。",
+    "ex_en": "So as not to waste years of effort, I continued working carefully right up to the final touches."
   },
   {
-    "id": "n3_v_1133_1",
-    "num": 1133,
+    "id": "n3_v_1123_1",
+    "num": 1123,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -18173,8 +18012,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "His greatest asset is his bright smile, which he never loses no matter how busy things get."
   },
   {
-    "id": "n3_v_1134_1",
-    "num": 1134,
+    "id": "n3_v_1124_1",
+    "num": 1124,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -18189,8 +18028,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "After the typhoon passed, I confirmed by phone the safety of my grandparents who live far away."
   },
   {
-    "id": "n3_v_1135_1",
-    "num": 1135,
+    "id": "n3_v_1125_1",
+    "num": 1125,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -18205,8 +18044,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "For the school festival play, we practiced projecting our voices repeatedly on the gymnasium stage."
   },
   {
-    "id": "n3_v_1136_1",
-    "num": 1136,
+    "id": "n3_v_1126_1",
+    "num": 1126,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -18221,8 +18060,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Since prices of groceries and other goods have risen recently, I save money by making a shopping list."
   },
   {
-    "id": "n3_v_1137_1",
-    "num": 1137,
+    "id": "n3_v_1127_1",
+    "num": 1127,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -18237,8 +18076,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "In a chemistry experiment, we confirmed that mixing two kinds of liquid produces a new substance."
   },
   {
-    "id": "n3_v_1138_1",
-    "num": 1138,
+    "id": "n3_v_1128_1",
+    "num": 1128,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -18253,8 +18092,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The overall flow of the report is good, but let me write the final conclusion section in a bit more detail."
   },
   {
-    "id": "n3_v_1139_1",
-    "num": 1139,
+    "id": "n3_v_1129_1",
+    "num": 1129,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -18269,8 +18108,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because an overly long sentence is hard to understand, I split it into two and rewrote it."
   },
   {
-    "id": "n3_v_1140_1",
-    "num": 1140,
+    "id": "n3_v_1130_1",
+    "num": 1130,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -18285,14 +18124,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "We analyzed the collected data in detail on a computer and clarified the cause."
   },
   {
-    "id": "n3_v_1141_1",
-    "num": 1141,
+    "id": "n3_v_1131_1",
+    "num": 1131,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 39,
+    "page": 38,
     "word": "文明",
     "reading": "ぶんめい",
     "ruby": "<ruby>文明<rt>ぶんめい</rt></ruby>",
@@ -18301,14 +18140,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Near large rivers, civilizations have developed alongside agriculture since ancient times."
   },
   {
-    "id": "n3_v_1142_1",
-    "num": 1142,
+    "id": "n3_v_1132_1",
+    "num": 1132,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 39,
+    "page": 38,
     "word": "分野",
     "reading": "ぶんや",
     "ruby": "<ruby>分野<rt>ぶんや</rt></ruby>",
@@ -18317,14 +18156,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Aiming to work in the medical field, she studies earnestly at university every day."
   },
   {
-    "id": "n3_v_1143_1",
-    "num": 1143,
+    "id": "n3_v_1133_1",
+    "num": 1133,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 39,
+    "page": 38,
     "word": "塀",
     "reading": "へい",
     "ruby": "<ruby>塀<rt>へい</rt></ruby>",
@@ -18333,14 +18172,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The area around that old house was quietly surrounded by a tall stone wall."
   },
   {
-    "id": "n3_v_1144_1",
-    "num": 1144,
+    "id": "n3_v_1134_1",
+    "num": 1134,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 39,
+    "page": 38,
     "word": "平均",
     "reading": "へいきん",
     "ruby": "<ruby>平均<rt>へいきん</rt></ruby>",
@@ -18349,14 +18188,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I totaled the test scores of everyone in the class and calculated the average for this time."
   },
   {
-    "id": "n3_v_1145_1",
-    "num": 1145,
+    "id": "n3_v_1135_1",
+    "num": 1135,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 39,
+    "page": 38,
     "word": "平和",
     "reading": "へいわ",
     "ruby": "<ruby>平和<rt>へいわ</rt></ruby>",
@@ -18365,14 +18204,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I sincerely wish for a future in which children around the world can live in peace with smiles."
   },
   {
-    "id": "n3_v_1146_1",
-    "num": 1146,
+    "id": "n3_v_1136_1",
+    "num": 1136,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 39,
+    "page": 38,
     "word": "変化",
     "reading": "へんか",
     "ruby": "<ruby>変化<rt>へんか</rt></ruby>",
@@ -18381,14 +18220,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "You can feel the seasonal change from spring to summer in the color of the leaves on the garden trees."
   },
   {
-    "id": "n3_v_1147_1",
-    "num": 1147,
+    "id": "n3_v_1137_1",
+    "num": 1137,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 39,
+    "page": 38,
     "word": "変更",
     "reading": "へんこう",
     "ruby": "<ruby>変更<rt>へんこう</rt></ruby>",
@@ -18397,14 +18236,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because the rain grew heavier, we changed tomorrow's practice location from the athletic field to the gymnasium."
   },
   {
-    "id": "n3_v_1148_1",
-    "num": 1148,
+    "id": "n3_v_1138_1",
+    "num": 1138,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 39,
+    "page": 38,
     "word": "別に",
     "reading": "べつに",
     "ruby": "<ruby>別<rt>べつ</rt></ruby>に",
@@ -18413,14 +18252,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Since I had no particular plans for the weekend, I spent it relaxing at home listening to music."
   },
   {
-    "id": "n3_v_1149_1",
-    "num": 1149,
+    "id": "n3_v_1139_1",
+    "num": 1139,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 39,
+    "page": 38,
     "word": "勉強",
     "reading": "べんきょう",
     "ruby": "<ruby>勉強<rt>べんきょう</rt></ruby>",
@@ -18429,14 +18268,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "For next month's Japanese exam, I study for two hours every day at the library."
   },
   {
-    "id": "n3_v_1150_1",
-    "num": 1150,
+    "id": "n3_v_1140_1",
+    "num": 1140,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 39,
+    "page": 38,
     "word": "弁当",
     "reading": "べんとう",
     "ruby": "<ruby>弁当<rt>べんとう</rt></ruby>",
@@ -18445,8 +18284,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "On the morning of the field trip, my mother woke up early and made me a boxed lunch with rolled omelet and rice balls."
   },
   {
-    "id": "n3_v_1151_1",
-    "num": 1151,
+    "id": "n3_v_1141_1",
+    "num": 1141,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -18461,8 +18300,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The path along the river is quieter and easier to walk along than the main street in front of the station."
   },
   {
-    "id": "n3_v_1152_1",
-    "num": 1152,
+    "id": "n3_v_1142_1",
+    "num": 1142,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -18477,8 +18316,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "A new law to protect beautiful natural forests and rivers was established starting this year."
   },
   {
-    "id": "n3_v_1153_1",
-    "num": 1153,
+    "id": "n3_v_1143_1",
+    "num": 1143,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -18493,8 +18332,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Facing the eastern direction where the sun rises, I walked slowly along the morning beach."
   },
   {
-    "id": "n3_v_1154_1",
-    "num": 1154,
+    "id": "n3_v_1144_1",
+    "num": 1144,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -18509,8 +18348,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "As soon as I return from my business trip, I plan to report the on-site survey results to the department manager."
   },
   {
-    "id": "n3_v_1155_1",
-    "num": 1155,
+    "id": "n3_v_1145_1",
+    "num": 1145,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -18525,8 +18364,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Inside the glass case, beautiful blue and red jewels are shining under the lights."
   },
   {
-    "id": "n3_v_1156_1",
-    "num": 1156,
+    "id": "n3_v_1146_1",
+    "num": 1146,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -18541,8 +18380,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The local radio station broadcasts local weather and events every morning starting at seven o'clock."
   },
   {
-    "id": "n3_v_1157_1",
-    "num": 1157,
+    "id": "n3_v_1147_1",
+    "num": 1147,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -18557,8 +18396,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because this village has plenty of clean water, a lot of delicious rice is produced."
   },
   {
-    "id": "n3_v_1158_1",
-    "num": 1158,
+    "id": "n3_v_1148_1",
+    "num": 1148,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -18573,8 +18412,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Everyone in the class shared ideas about effective methods for reducing waste."
   },
   {
-    "id": "n3_v_1159_1",
-    "num": 1159,
+    "id": "n3_v_1149_1",
+    "num": 1149,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -18589,8 +18428,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "During summer vacation, I visited a school in a foreign country and became friends with the students there."
   },
   {
-    "id": "n3_v_1160_1",
-    "num": 1160,
+    "id": "n3_v_1150_1",
+    "num": 1150,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -18605,8 +18444,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Besides this room, there is also a quiet meeting room on the second floor that small groups can use."
   },
   {
-    "id": "n3_v_1161_1",
-    "num": 1161,
+    "id": "n3_v_1151_1",
+    "num": 1151,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -18621,8 +18460,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "This wristwatch comes with a three-year warranty, so if it breaks down it can be repaired free of charge."
   },
   {
-    "id": "n3_v_1162_1",
-    "num": 1162,
+    "id": "n3_v_1152_1",
+    "num": 1152,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -18637,8 +18476,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "After opening jam or milk, please be sure to store it inside the refrigerator."
   },
   {
-    "id": "n3_v_1163_1",
-    "num": 1163,
+    "id": "n3_v_1153_1",
+    "num": 1153,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -18653,8 +18492,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I visited an old temple in Nara and bowed before a gentle statue of the Buddha smiling quietly."
   },
   {
-    "id": "n3_v_1164_1",
-    "num": 1164,
+    "id": "n3_v_1154_1",
+    "num": 1154,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -18669,8 +18508,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The higher you climb toward the summit, the colder the wind gets, so let us pack jackets in our backpacks."
   },
   {
-    "id": "n3_v_1165_1",
-    "num": 1165,
+    "id": "n3_v_1155_1",
+    "num": 1155,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -18685,8 +18524,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "A mother pushing a stroller is walking slowly along the wide sidewalk of the tree-lined street."
   },
   {
-    "id": "n3_v_1166_1",
-    "num": 1166,
+    "id": "n3_v_1156_1",
+    "num": 1156,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -18701,8 +18540,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "To build strong bones, I make sure to have milk and small fish every day."
   },
   {
-    "id": "n3_v_1167_1",
-    "num": 1167,
+    "id": "n3_v_1157_1",
+    "num": 1157,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -18717,8 +18556,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Watching the red flames flickering inside the fireplace makes my mind feel calm."
   },
   {
-    "id": "n3_v_1168_1",
-    "num": 1168,
+    "id": "n3_v_1158_1",
+    "num": 1158,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -18733,8 +18572,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "A cool autumn breeze touched my cheeks, and I felt firsthand that the season had changed."
   },
   {
-    "id": "n3_v_1169_1",
-    "num": 1169,
+    "id": "n3_v_1159_1",
+    "num": 1159,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -18749,8 +18588,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The decorations at the venue are almost finished, so all that remains is to wait for the guests to arrive."
   },
   {
-    "id": "n3_v_1170_1",
-    "num": 1170,
+    "id": "n3_v_1160_1",
+    "num": 1160,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -18765,14 +18604,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Since this letter is an important document, it is to be handed directly to the person himself."
   },
   {
-    "id": "n3_v_1171_1",
-    "num": 1171,
+    "id": "n3_v_1161_1",
+    "num": 1161,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 40,
+    "page": 39,
     "word": "本物",
     "reading": "ほんもの",
     "ruby": "<ruby>本物<rt>ほんもの</rt></ruby>",
@@ -18781,14 +18620,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The flowers displayed in this lobby are not artificial flowers, but all genuine fresh flowers."
   },
   {
-    "id": "n3_v_1172_1",
-    "num": 1172,
+    "id": "n3_v_1162_1",
+    "num": 1162,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 40,
+    "page": 39,
     "word": "棒",
     "reading": "ぼう",
     "ruby": "<ruby>棒<rt>ぼう</rt></ruby>",
@@ -18797,14 +18636,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "During gymnastics time, we held a long wooden rod in both hands and did exercises to stretch our backs."
   },
   {
-    "id": "n3_v_1173_1",
-    "num": 1173,
+    "id": "n3_v_1163_1",
+    "num": 1163,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 40,
+    "page": 39,
     "word": "冒険",
     "reading": "ぼうけん",
     "ruby": "<ruby>冒険<rt>ぼうけん</rt></ruby>",
@@ -18813,14 +18652,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When I was a child, just entering the small neighborhood woods felt like a grand adventure."
   },
   {
-    "id": "n3_v_1174_1",
-    "num": 1174,
+    "id": "n3_v_1164_1",
+    "num": 1164,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 40,
+    "page": 39,
     "word": "間",
     "reading": "ま",
     "ruby": "<ruby>間<rt>ま</rt></ruby>",
@@ -18829,30 +18668,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "By leaving a well-timed pause in the middle of a speech, the content becomes easier for listeners to follow."
   },
   {
-    "id": "n3_v_1175_1",
-    "num": 1175,
+    "id": "n3_v_1165_1",
+    "num": 1165,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 40,
-    "word": "まあ",
-    "reading": "まあ",
-    "ruby": "まあ",
-    "meaning": "(female) you might say",
-    "ex_ja": "「<ruby>今日<rt>きょう</rt></ruby>は<ruby>遠<rt>とお</rt></ruby>いところまで<ruby>来<rt>き</rt></ruby>てくれてありがとう」「まあ、お<ruby>元気<rt>げんき</rt></ruby>そうでよかったわ」",
-    "ex_en": "\"Thank you for coming all this way today.\" \"My, I am so glad to see you looking well.\""
-  },
-  {
-    "id": "n3_v_1176_1",
-    "num": 1176,
-    "cat_id": 1,
-    "cat_name": "名詞 [中級重要]",
-    "cat_short": "名詞",
-    "cat_group": "中級語彙マスター",
-    "color": "blue",
-    "page": 40,
+    "page": 39,
     "word": "迷子",
     "reading": "まいご",
     "ruby": "<ruby>迷子<rt>まいご</rt></ruby>",
@@ -18861,14 +18684,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The staff member at the information desk kindly looked after the little boy who got lost in the department store."
   },
   {
-    "id": "n3_v_1177_1",
-    "num": 1177,
+    "id": "n3_v_1166_1",
+    "num": 1166,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 40,
+    "page": 39,
     "word": "幕",
     "reading": "まく",
     "ruby": "<ruby>幕<rt>まく</rt></ruby>",
@@ -18877,14 +18700,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Along with the sound of a bell, the red stage curtain slowly rose and the play began."
   },
   {
-    "id": "n3_v_1178_1",
-    "num": 1178,
+    "id": "n3_v_1167_1",
+    "num": 1167,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 40,
+    "page": 39,
     "word": "負け",
     "reading": "まけ",
     "ruby": "<ruby>負<rt>ま</rt></ruby>け",
@@ -18893,14 +18716,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Using today's defeat as a springboard, I definitely want to win in the next tournament."
   },
   {
-    "id": "n3_v_1179_1",
-    "num": 1179,
+    "id": "n3_v_1168_1",
+    "num": 1168,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 40,
+    "page": 39,
     "word": "孫",
     "reading": "まご",
     "ruby": "<ruby>孫<rt>まご</rt></ruby>",
@@ -18909,14 +18732,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "My grandparents enjoyed setting off sparklers in the garden together with their grandchildren visiting for summer vacation."
   },
   {
-    "id": "n3_v_1180_1",
-    "num": 1180,
+    "id": "n3_v_1169_1",
+    "num": 1169,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 40,
+    "page": 39,
     "word": "まさか",
     "reading": "まさか",
     "ruby": "まさか",
@@ -18925,14 +18748,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "After it had been so sunny, I never imagined that it would start snowing in the evening."
   },
   {
-    "id": "n3_v_1181_1",
-    "num": 1181,
+    "id": "n3_v_1170_1",
+    "num": 1170,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 40,
+    "page": 39,
     "word": "まさに",
     "reading": "まさに",
     "ruby": "まさに",
@@ -18941,8 +18764,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The beauty of the sea of clouds viewed from the summit was truly a work of art created by nature."
   },
   {
-    "id": "n3_v_1182_1",
-    "num": 1182,
+    "id": "n3_v_1171_1",
+    "num": 1171,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -18957,8 +18780,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "He has a very diligent personality and always properly finishes the work he is asked to do."
   },
   {
-    "id": "n3_v_1183_1",
-    "num": 1183,
+    "id": "n3_v_1172_1",
+    "num": 1172,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -18973,8 +18796,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When you get home, first of all wash your hands clean before eating your snack."
   },
   {
-    "id": "n3_v_1184_1",
-    "num": 1184,
+    "id": "n3_v_1173_1",
+    "num": 1173,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -18989,8 +18812,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Since this movie was so moving, I plan to go see it again with my friend next week."
   },
   {
-    "id": "n3_v_1185_1",
-    "num": 1185,
+    "id": "n3_v_1174_1",
+    "num": 1174,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -19005,8 +18828,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Even though April has arrived, deep snow still remains atop the mountains in the northern country."
   },
   {
-    "id": "n3_v_1186_1",
-    "num": 1186,
+    "id": "n3_v_1175_1",
+    "num": 1175,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -19016,13 +18839,13 @@ window.JLPT_N3_VOCAB_DATA = [
     "word": "街",
     "reading": "まち",
     "ruby": "<ruby>街<rt>まち</rt></ruby>",
-    "meaning": "(1) town; (2) street; road",
+    "meaning": "town; street; road",
     "ex_ja": "<ruby>冬<rt>ふゆ</rt></ruby>が<ruby>近<rt>ちか</rt></ruby>づくと、<ruby>街<rt>まち</rt></ruby>の<ruby>道<rt>みち</rt></ruby>がきれいな<ruby>光<rt>ひかり</rt></ruby>で<ruby>明<rt>あか</rt></ruby>るく<ruby>飾<rt>かざ</rt></ruby>られる。",
     "ex_en": "As winter approaches, the streets of the town are brightly decorated with beautiful lights."
   },
   {
-    "id": "n3_v_1187_1",
-    "num": 1187,
+    "id": "n3_v_1176_1",
+    "num": 1176,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -19037,8 +18860,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "As autumn deepened, the maple leaves in the park turned a deep red in the sunlight."
   },
   {
-    "id": "n3_v_1188_1",
-    "num": 1188,
+    "id": "n3_v_1177_1",
+    "num": 1177,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -19053,8 +18876,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "If you walk straight down this wide road for about five minutes, you will see a white post office on your right."
   },
   {
-    "id": "n3_v_1189_1",
-    "num": 1189,
+    "id": "n3_v_1178_1",
+    "num": 1178,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -19064,13 +18887,13 @@ window.JLPT_N3_VOCAB_DATA = [
     "word": "松",
     "reading": "まつ",
     "ruby": "<ruby>松<rt>まつ</rt></ruby>",
-    "meaning": "(1) pine tree; (2) highest (of a three-tier ranking system)",
+    "meaning": "pine tree",
     "ex_ja": "<ruby>海岸<rt>かいがん</rt></ruby>に<ruby>沿<rt>そ</rt></ruby>って<ruby>立派<rt>りっぱ</rt></ruby>な<ruby>松<rt>まつ</rt></ruby>が<ruby>並<rt>なら</rt></ruby>んでおり、<ruby>強<rt>つよ</rt></ruby>い<ruby>海風<rt>うみかぜ</rt></ruby>から<ruby>町<rt>まち</rt></ruby>を<ruby>守<rt>まも</rt></ruby>っている。",
     "ex_en": "Magnificent pine trees line the coast, protecting the town from strong sea breezes."
   },
   {
-    "id": "n3_v_1190_1",
-    "num": 1190,
+    "id": "n3_v_1179_1",
+    "num": 1179,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -19085,8 +18908,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "My little brother wants to imitate everything his older brother does, walking around wearing a similar hat."
   },
   {
-    "id": "n3_v_1191_1",
-    "num": 1191,
+    "id": "n3_v_1180_1",
+    "num": 1180,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -19101,8 +18924,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "On the night of Setsubun, our whole family scattered roasted beans and wished for good health throughout the year."
   },
   {
-    "id": "n3_v_1192_1",
-    "num": 1192,
+    "id": "n3_v_1181_1",
+    "num": 1181,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -19117,8 +18940,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "On the calendar, I drew a big circle in red pen around the day with an important appointment so I would not forget."
   },
   {
-    "id": "n3_v_1193_1",
-    "num": 1193,
+    "id": "n3_v_1182_1",
+    "num": 1182,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -19133,8 +18956,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Today there is no wind and it is warm; although it is February, the weather feels just as if spring had arrived."
   },
   {
-    "id": "n3_v_1194_1",
-    "num": 1194,
+    "id": "n3_v_1183_1",
+    "num": 1183,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -19149,8 +18972,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "In preparation for a possible emergency by any chance, I keep water and a flashlight packed in a backpack at the entrance."
   },
   {
-    "id": "n3_v_1195_1",
-    "num": 1195,
+    "id": "n3_v_1184_1",
+    "num": 1184,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -19165,8 +18988,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The painting I spent a long time working on is finally finished, and I am very satisfied with it myself."
   },
   {
-    "id": "n3_v_1196_1",
-    "num": 1196,
+    "id": "n3_v_1185_1",
+    "num": 1185,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -19181,8 +19004,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The blueberry bush planted in the garden bore lots of sweet fruit again this summer."
   },
   {
-    "id": "n3_v_1197_1",
-    "num": 1197,
+    "id": "n3_v_1186_1",
+    "num": 1186,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -19197,8 +19020,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "As the cold weather grows harsher, please take good care of yourself and stay well."
   },
   {
-    "id": "n3_v_1198_1",
-    "num": 1198,
+    "id": "n3_v_1187_1",
+    "num": 1187,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -19213,8 +19036,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Even when everyone else was against me, my best friend alone stood by me as an ally and cheered me on to the end."
   },
   {
-    "id": "n3_v_1199_1",
-    "num": 1199,
+    "id": "n3_v_1188_1",
+    "num": 1188,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -19229,8 +19052,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Deep in this forest, the branches and leaves of large trees grow so thickly that it is dim even in the daytime."
   },
   {
-    "id": "n3_v_1200_1",
-    "num": 1200,
+    "id": "n3_v_1189_1",
+    "num": 1189,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -19245,14 +19068,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "A friend who went on a trip to Kyoto gave me matcha sweets as a souvenir."
   },
   {
-    "id": "n3_v_1201_1",
-    "num": 1201,
+    "id": "n3_v_1190_1",
+    "num": 1190,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 41,
+    "page": 40,
     "word": "都",
     "reading": "みやこ",
     "ruby": "<ruby>都<rt>みやこ</rt></ruby>",
@@ -19261,14 +19084,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because Kyoto was the capital of Japan for a long time in the past, many old buildings still remain today."
   },
   {
-    "id": "n3_v_1202_1",
-    "num": 1202,
+    "id": "n3_v_1191_1",
+    "num": 1191,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 41,
+    "page": 40,
     "word": "妙",
     "reading": "みょう",
     "ruby": "<ruby>妙<rt>みょう</rt></ruby>",
@@ -19277,14 +19100,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because the motor makes a strange sound when I press this switch, I decided to send it in for repair."
   },
   {
-    "id": "n3_v_1203_1",
-    "num": 1203,
+    "id": "n3_v_1192_1",
+    "num": 1192,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 41,
+    "page": 40,
     "word": "明後日",
     "reading": "みょうごにち",
     "ruby": "<ruby>明後日<rt>みょうごにち</rt></ruby>",
@@ -19293,14 +19116,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Since I will be busy with preparations tomorrow, please ship the luggage on the morning of the day after tomorrow."
   },
   {
-    "id": "n3_v_1204_1",
-    "num": 1204,
+    "id": "n3_v_1193_1",
+    "num": 1193,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 41,
+    "page": 40,
     "word": "未来",
     "reading": "みらい",
     "ruby": "<ruby>未来<rt>みらい</rt></ruby>",
@@ -19309,14 +19132,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "We want to build a bright future in which children can spread their wings toward their dreams."
   },
   {
-    "id": "n3_v_1205_1",
-    "num": 1205,
+    "id": "n3_v_1194_1",
+    "num": 1194,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 41,
+    "page": 40,
     "word": "魅力",
     "reading": "みりょく",
     "ruby": "<ruby>魅力<rt>みりょく</rt></ruby>",
@@ -19325,14 +19148,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The natural scenery showing beautiful expressions in each of the four seasons is this village's greatest charm."
   },
   {
-    "id": "n3_v_1206_1",
-    "num": 1206,
+    "id": "n3_v_1195_1",
+    "num": 1195,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 41,
+    "page": 40,
     "word": "皆",
     "reading": "みんな",
     "ruby": "<ruby>皆<rt>みんな</rt></ruby>",
@@ -19341,14 +19164,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Thanks to everyone sharing the picnic preparations, we were able to depart earlier than scheduled."
   },
   {
-    "id": "n3_v_1207_1",
-    "num": 1207,
+    "id": "n3_v_1196_1",
+    "num": 1196,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 41,
+    "page": 40,
     "word": "迎え",
     "reading": "むかえ",
     "ruby": "<ruby>迎<rt>むか</rt></ruby>え",
@@ -19357,14 +19180,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "To meet my grandmother arriving on the bullet train, I waited on the station platform with my father."
   },
   {
-    "id": "n3_v_1208_1",
-    "num": 1208,
+    "id": "n3_v_1197_1",
+    "num": 1197,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 41,
+    "page": 40,
     "word": "無視",
     "reading": "むし",
     "ruby": "<ruby>無視<rt>むし</rt></ruby>",
@@ -19373,14 +19196,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "It is important not to ignore the signs of fatigue your body gives off and to get rest early."
   },
   {
-    "id": "n3_v_1209_1",
-    "num": 1209,
+    "id": "n3_v_1198_1",
+    "num": 1198,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 41,
+    "page": 40,
     "word": "虫歯",
     "reading": "むしば",
     "ruby": "<ruby>虫歯<rt>むしば</rt></ruby>",
@@ -19389,14 +19212,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "To avoid getting cavities, I have made it a habit to brush my teeth carefully after every meal without fail."
   },
   {
-    "id": "n3_v_1210_1",
-    "num": 1210,
+    "id": "n3_v_1199_1",
+    "num": 1199,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 41,
+    "page": 40,
     "word": "寧ろ",
     "reading": "むしろ",
     "ruby": "<ruby>寧<rt>むし</rt></ruby>ろ",
@@ -19405,14 +19228,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Rather than waiting for a crowded bus, we might arrive faster if we walk instead."
   },
   {
-    "id": "n3_v_1211_1",
-    "num": 1211,
+    "id": "n3_v_1200_1",
+    "num": 1200,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 41,
+    "page": 40,
     "word": "無駄",
     "reading": "むだ",
     "ruby": "<ruby>無駄<rt>むだ</rt></ruby>",
@@ -19421,8 +19244,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Let us turn off the lights in unused rooms frequently to eliminate waste of energy."
   },
   {
-    "id": "n3_v_1212_1",
-    "num": 1212,
+    "id": "n3_v_1201_1",
+    "num": 1201,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -19437,8 +19260,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The puppy got completely engrossed in chasing a yellow butterfly that flew into the yard and ran all around."
   },
   {
-    "id": "n3_v_1213_1",
-    "num": 1213,
+    "id": "n3_v_1202_1",
+    "num": 1202,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -19453,8 +19276,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "While waiting for my name to be called at the competition, my heart was pounding in my chest."
   },
   {
-    "id": "n3_v_1214_1",
-    "num": 1214,
+    "id": "n3_v_1203_1",
+    "num": 1203,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -19469,8 +19292,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Anyone can enter this botanical garden free of charge on Greenery Day in May."
   },
   {
-    "id": "n3_v_1215_1",
-    "num": 1215,
+    "id": "n3_v_1204_1",
+    "num": 1204,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -19485,8 +19308,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "After the warm spring rain fell, tiny green sprouts poked their heads out of the soil in the flowerpot."
   },
   {
-    "id": "n3_v_1216_1",
-    "num": 1216,
+    "id": "n3_v_1205_1",
+    "num": 1205,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -19501,8 +19324,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "At the beginning of the meeting, I clearly explained the purpose of this event and the division of roles."
   },
   {
-    "id": "n3_v_1217_1",
-    "num": 1217,
+    "id": "n3_v_1206_1",
+    "num": 1206,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -19517,8 +19340,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "My grandfather is a master of bamboo craft and weaves beautiful baskets out of thin bamboo in no time."
   },
   {
-    "id": "n3_v_1218_1",
-    "num": 1218,
+    "id": "n3_v_1207_1",
+    "num": 1207,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -19533,8 +19356,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "A computer processes large volumes of calculations accurately according to program instructions."
   },
   {
-    "id": "n3_v_1219_1",
-    "num": 1219,
+    "id": "n3_v_1208_1",
+    "num": 1208,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -19549,8 +19372,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Inside the train, I hold my backpack in front of me so as not to bother surrounding passengers."
   },
   {
-    "id": "n3_v_1220_1",
-    "num": 1220,
+    "id": "n3_v_1209_1",
+    "num": 1209,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -19560,13 +19383,13 @@ window.JLPT_N3_VOCAB_DATA = [
     "word": "飯",
     "reading": "めし",
     "ruby": "<ruby>飯<rt>めし</rt></ruby>",
-    "meaning": "(sl) meals; food",
+    "meaning": "meals; food",
     "ex_ja": "キャンプ<ruby>場<rt>じょう</rt></ruby>で<ruby>仲間<rt>なかま</rt></ruby>と<ruby>一緒<rt>いっしょ</rt></ruby>に、<ruby>鉄鍋<rt>てつなべ</rt></ruby>で<ruby>炊<rt>た</rt></ruby>いたほかほかの<ruby>飯<rt>めし</rt></ruby>をおいしく<ruby>食<rt>た</rt></ruby>べた。",
     "ex_en": "At the campsite together with my friends, we deliciously ate steaming hot rice cooked in an iron pot."
   },
   {
-    "id": "n3_v_1221_1",
-    "num": 1221,
+    "id": "n3_v_1210_1",
+    "num": 1210,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -19581,8 +19404,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because this region is mild even in winter, snow rarely accumulates on the ground."
   },
   {
-    "id": "n3_v_1222_1",
-    "num": 1222,
+    "id": "n3_v_1211_1",
+    "num": 1211,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -19597,8 +19420,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "A 100-percent cotton shirt absorbs sweat well, so it is comfortable to wear even in summer."
   },
   {
-    "id": "n3_v_1223_1",
-    "num": 1223,
+    "id": "n3_v_1212_1",
+    "num": 1212,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -19613,8 +19436,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I think this new plan is excellent both in terms of cost and in terms of safety."
   },
   {
-    "id": "n3_v_1224_1",
-    "num": 1224,
+    "id": "n3_v_1213_1",
+    "num": 1213,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -19629,8 +19452,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "To get a driver's license, I started attending driving school last week."
   },
   {
-    "id": "n3_v_1225_1",
-    "num": 1225,
+    "id": "n3_v_1214_1",
+    "num": 1214,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -19645,8 +19468,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "While we were away, the lady next door kindly took care of our dog."
   },
   {
-    "id": "n3_v_1226_1",
-    "num": 1226,
+    "id": "n3_v_1215_1",
+    "num": 1215,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -19661,8 +19484,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I am truly sorry for arriving ten minutes late for our appointed time."
   },
   {
-    "id": "n3_v_1227_1",
-    "num": 1227,
+    "id": "n3_v_1216_1",
+    "num": 1216,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -19677,8 +19500,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Since it grew chilly at night, I took a thick blanket out of the closet to sleep with."
   },
   {
-    "id": "n3_v_1228_1",
-    "num": 1228,
+    "id": "n3_v_1217_1",
+    "num": 1217,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -19693,8 +19516,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I think the purpose of reading is not only to gain knowledge, but also to enrich the mind."
   },
   {
-    "id": "n3_v_1229_1",
-    "num": 1229,
+    "id": "n3_v_1218_1",
+    "num": 1218,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -19709,8 +19532,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "This year I set a goal of reading three books every month and have been using the library."
   },
   {
-    "id": "n3_v_1230_1",
-    "num": 1230,
+    "id": "n3_v_1219_1",
+    "num": 1219,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -19725,14 +19548,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Since this bakery is closed every Thursday, let us go buy bread on Friday morning."
   },
   {
-    "id": "n3_v_1231_1",
-    "num": 1231,
+    "id": "n3_v_1220_1",
+    "num": 1220,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 42,
+    "page": 41,
     "word": "もしも",
     "reading": "もしも",
     "ruby": "もしも",
@@ -19741,14 +19564,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "If it is raining tomorrow morning, tennis practice will be postponed until next week."
   },
   {
-    "id": "n3_v_1232_1",
-    "num": 1232,
+    "id": "n3_v_1221_1",
+    "num": 1221,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 42,
+    "page": 41,
     "word": "文字",
     "reading": "もじ",
     "ruby": "<ruby>文字<rt>もじ</rt></ruby>",
@@ -19757,14 +19580,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "So that my grandmother could read it easily, I wrote the characters on the postcard larger and more neatly than usual."
   },
   {
-    "id": "n3_v_1233_1",
-    "num": 1233,
+    "id": "n3_v_1222_1",
+    "num": 1222,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 42,
+    "page": 41,
     "word": "持ち上げる",
     "reading": "もちあげる",
     "ruby": "<ruby>持<rt>も</rt></ruby>ち<ruby>上<rt>あ</rt></ruby>げる",
@@ -19773,14 +19596,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The two of us worked together and slowly lifted the heavy box filled with many books."
   },
   {
-    "id": "n3_v_1234_1",
-    "num": 1234,
+    "id": "n3_v_1223_1",
+    "num": 1223,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 42,
+    "page": 41,
     "word": "勿論",
     "reading": "もちろん",
     "ruby": "<ruby>勿論<rt>もちろん</rt></ruby>",
@@ -19789,14 +19612,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "This movie has content that not only children, of course, but also adults can thoroughly enjoy."
   },
   {
-    "id": "n3_v_1235_1",
-    "num": 1235,
+    "id": "n3_v_1224_1",
+    "num": 1224,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 42,
+    "page": 41,
     "word": "尤も",
     "reading": "もっとも",
     "ruby": "<ruby>尤<rt>もっと</rt></ruby>も",
@@ -19805,14 +19628,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "It is only natural that he looks tired; apparently he was preparing until late last night."
   },
   {
-    "id": "n3_v_1236_1",
-    "num": 1236,
+    "id": "n3_v_1225_1",
+    "num": 1225,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 42,
+    "page": 41,
     "word": "最も",
     "reading": "もっとも",
     "ruby": "<ruby>最<rt>もっと</rt></ruby>も",
@@ -19821,14 +19644,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The day of the year when daytime is the longest is called the summer solstice."
   },
   {
-    "id": "n3_v_1237_1",
-    "num": 1237,
+    "id": "n3_v_1226_1",
+    "num": 1226,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 42,
+    "page": 41,
     "word": "者",
     "reading": "もの",
     "ruby": "<ruby>者<rt>もの</rt></ruby>",
@@ -19837,14 +19660,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Only persons who have made a reservation can enter this venue."
   },
   {
-    "id": "n3_v_1238_1",
-    "num": 1238,
+    "id": "n3_v_1227_1",
+    "num": 1227,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 42,
+    "page": 41,
     "word": "模様",
     "reading": "もよう",
     "ruby": "<ruby>模様<rt>もよう</rt></ruby>",
@@ -19853,14 +19676,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "My younger sister is wearing a cool-looking dress with a blue polka-dot pattern on a white background."
   },
   {
-    "id": "n3_v_1239_1",
-    "num": 1239,
+    "id": "n3_v_1228_1",
+    "num": 1228,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 42,
+    "page": 41,
     "word": "文句",
     "reading": "もんく",
     "ruby": "<ruby>文句<rt>もんく</rt></ruby>",
@@ -19869,14 +19692,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because everyone cooperated until the end without uttering a single complaint, the cleaning finished early."
   },
   {
-    "id": "n3_v_1240_1",
-    "num": 1240,
+    "id": "n3_v_1229_1",
+    "num": 1229,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 42,
+    "page": 41,
     "word": "やがて",
     "reading": "やがて",
     "ruby": "やがて",
@@ -19885,14 +19708,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The eastern sky gradually began to brighten, and before long the morning sun appeared from behind the mountains."
   },
   {
-    "id": "n3_v_1241_1",
-    "num": 1241,
+    "id": "n3_v_1230_1",
+    "num": 1230,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 42,
+    "page": 41,
     "word": "役",
     "reading": "やく",
     "ruby": "<ruby>役<rt>やく</rt></ruby>",
@@ -19901,8 +19724,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because I got an important role in the school play, I am practicing hard every day."
   },
   {
-    "id": "n3_v_1242_1",
-    "num": 1242,
+    "id": "n3_v_1231_1",
+    "num": 1231,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -19917,8 +19740,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "From this station to the park overlooking the sea, the distance is approximately fifteen minutes on foot."
   },
   {
-    "id": "n3_v_1243_1",
-    "num": 1243,
+    "id": "n3_v_1232_1",
+    "num": 1232,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -19933,8 +19756,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The Japanese translation of this foreign novel is so natural that you can read through it smoothly."
   },
   {
-    "id": "n3_v_1244_1",
-    "num": 1244,
+    "id": "n3_v_1233_1",
+    "num": 1233,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -19949,8 +19772,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Although it is a bit far from the station, I found an apartment with good sunlight and cheap rent."
   },
   {
-    "id": "n3_v_1245_1",
-    "num": 1245,
+    "id": "n3_v_1234_1",
+    "num": 1234,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -19965,8 +19788,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The procedure for this document is a bit troublesome, but if we follow the instructions we will make it in time."
   },
   {
-    "id": "n3_v_1246_1",
-    "num": 1246,
+    "id": "n3_v_1235_1",
+    "num": 1235,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -19981,8 +19804,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "We stayed at a quiet inn in the hot-spring town and savored dishes made with seasonal local fish and vegetables."
   },
   {
-    "id": "n3_v_1247_1",
-    "num": 1247,
+    "id": "n3_v_1236_1",
+    "num": 1236,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -19997,8 +19820,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Houses in this snowy region have steep roofs so that the snow slides off easily."
   },
   {
-    "id": "n3_v_1248_1",
-    "num": 1248,
+    "id": "n3_v_1237_1",
+    "num": 1237,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -20013,8 +19836,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because temperatures in March were low, the blooming of cherry blossoms this year is slightly later than usual."
   },
   {
-    "id": "n3_v_1249_1",
-    "num": 1249,
+    "id": "n3_v_1238_1",
+    "num": 1238,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -20029,8 +19852,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The ferry departing from this small port is the sole means of transportation for crossing to that island."
   },
   {
-    "id": "n3_v_1250_1",
-    "num": 1250,
+    "id": "n3_v_1239_1",
+    "num": 1239,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -20045,8 +19868,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "It took a little courage to present my opinion in front of a large crowd of people."
   },
   {
-    "id": "n3_v_1251_1",
-    "num": 1251,
+    "id": "n3_v_1240_1",
+    "num": 1240,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -20061,8 +19884,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "This train ticket is valid for three days from the date of purchase, so please do not lose it."
   },
   {
-    "id": "n3_v_1252_1",
-    "num": 1252,
+    "id": "n3_v_1241_1",
+    "num": 1241,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -20077,8 +19900,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "She not only has excellent grades, but is also kind to everyone and deeply trusted."
   },
   {
-    "id": "n3_v_1253_1",
-    "num": 1253,
+    "id": "n3_v_1242_1",
+    "num": 1242,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -20093,8 +19916,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The team that kept running without giving up until the final minute splendidly won the championship."
   },
   {
-    "id": "n3_v_1254_1",
-    "num": 1254,
+    "id": "n3_v_1243_1",
+    "num": 1243,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -20109,8 +19932,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Every year I get together with friends bound by a deep friendship that has not changed since graduation."
   },
   {
-    "id": "n3_v_1255_1",
-    "num": 1255,
+    "id": "n3_v_1244_1",
+    "num": 1244,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -20125,8 +19948,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "A cheerful picture postcard arrived from a high school friend who lives overseas."
   },
   {
-    "id": "n3_v_1256_1",
-    "num": 1256,
+    "id": "n3_v_1245_1",
+    "num": 1245,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -20141,8 +19964,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Thanks to the capable engineer who newly joined the team, development progressed smoothly."
   },
   {
-    "id": "n3_v_1257_1",
-    "num": 1257,
+    "id": "n3_v_1246_1",
+    "num": 1246,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -20157,8 +19980,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I sent a birthday card and present by mail to my cousin who lives far away."
   },
   {
-    "id": "n3_v_1258_1",
-    "num": 1258,
+    "id": "n3_v_1247_1",
+    "num": 1247,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -20173,8 +19996,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "On a cool autumn evening, I listened quietly to the sounds of insects coming from the garden."
   },
   {
-    "id": "n3_v_1259_1",
-    "num": 1259,
+    "id": "n3_v_1248_1",
+    "num": 1248,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -20189,8 +20012,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When I polished the wooden floor until it shone, the whole room felt bright and pleasant."
   },
   {
-    "id": "n3_v_1260_1",
-    "num": 1260,
+    "id": "n3_v_1249_1",
+    "num": 1249,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -20205,14 +20028,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "He always tells amusing stories and brings bright smiles to the people around him."
   },
   {
-    "id": "n3_v_1261_1",
-    "num": 1261,
+    "id": "n3_v_1250_1",
+    "num": 1250,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 43,
+    "page": 42,
     "word": "輸出",
     "reading": "ゆしゅつ",
     "ruby": "<ruby>輸出<rt>ゆしゅつ</rt></ruby>",
@@ -20221,14 +20044,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "High-quality pottery made in this region is exported overseas to Europe and other places."
   },
   {
-    "id": "n3_v_1262_1",
-    "num": 1262,
+    "id": "n3_v_1251_1",
+    "num": 1251,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 43,
+    "page": 42,
     "word": "豊か",
     "reading": "ゆたか",
     "ruby": "<ruby>豊<rt>ゆた</rt></ruby>か",
@@ -20237,14 +20060,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Various wild birds come to rest their wings each season in this park rich with greenery."
   },
   {
-    "id": "n3_v_1263_1",
-    "num": 1263,
+    "id": "n3_v_1252_1",
+    "num": 1252,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 43,
+    "page": 42,
     "word": "輸入",
     "reading": "ゆにゅう",
     "ruby": "<ruby>輸入<rt>ゆにゅう</rt></ruby>",
@@ -20253,14 +20076,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Rare fruits imported from foreign countries by ship and airplane are also lined up at the supermarket."
   },
   {
-    "id": "n3_v_1264_1",
-    "num": 1264,
+    "id": "n3_v_1253_1",
+    "num": 1253,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 43,
+    "page": 42,
     "word": "夜",
     "reading": "よ",
     "ruby": "<ruby>夜<rt>よ</rt></ruby>",
@@ -20269,14 +20092,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "As the quiet night deepened, I gazed at the stars by the window while drinking warm milk."
   },
   {
-    "id": "n3_v_1265_1",
-    "num": 1265,
+    "id": "n3_v_1254_1",
+    "num": 1254,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 43,
+    "page": 42,
     "word": "夜明け",
     "reading": "よあけ",
     "ruby": "<ruby>夜明<rt>よあ</rt></ruby>け",
@@ -20285,14 +20108,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "To see the sunrise from the summit, we left the mountain hut before daybreak while it was still dark."
   },
   {
-    "id": "n3_v_1266_1",
-    "num": 1266,
+    "id": "n3_v_1255_1",
+    "num": 1255,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 43,
+    "page": 42,
     "word": "様",
     "reading": "よう",
     "ruby": "<ruby>様<rt>よう</rt></ruby>",
@@ -20301,14 +20124,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When I folded the origami paper in the same way as the photo example, a pretty crane was completed."
   },
   {
-    "id": "n3_v_1267_1",
-    "num": 1267,
+    "id": "n3_v_1256_1",
+    "num": 1256,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 43,
+    "page": 42,
     "word": "容易",
     "reading": "ようい",
     "ruby": "<ruby>容易<rt>ようい</rt></ruby>",
@@ -20317,14 +20140,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "This problem was more complicated than it looked, and I could not easily find the answer."
   },
   {
-    "id": "n3_v_1268_1",
-    "num": 1268,
+    "id": "n3_v_1257_1",
+    "num": 1257,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 43,
+    "page": 42,
     "word": "陽気",
     "reading": "ようき",
     "ruby": "<ruby>陽気<rt>ようき</rt></ruby>",
@@ -20333,14 +20156,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Drawn out by the warm spring weather, I took a boxed lunch and went for a walk along the riverbank."
   },
   {
-    "id": "n3_v_1269_1",
-    "num": 1269,
+    "id": "n3_v_1258_1",
+    "num": 1258,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 43,
+    "page": 42,
     "word": "要求",
     "reading": "ようきゅう",
     "ruby": "<ruby>要求<rt>ようきゅう</rt></ruby>",
@@ -20349,14 +20172,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "In response to requests from users for more books, the library was expanded."
   },
   {
-    "id": "n3_v_1270_1",
-    "num": 1270,
+    "id": "n3_v_1259_1",
+    "num": 1259,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 43,
+    "page": 42,
     "word": "用心",
     "reading": "ようじん",
     "ruby": "<ruby>用心<rt>ようじん</rt></ruby>",
@@ -20365,14 +20188,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Since mountain weather can change suddenly, let's be cautious and bring an umbrella even if it's sunny."
   },
   {
-    "id": "n3_v_1271_1",
-    "num": 1271,
+    "id": "n3_v_1260_1",
+    "num": 1260,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 43,
+    "page": 42,
     "word": "様子",
     "reading": "ようす",
     "ruby": "<ruby>様子<rt>ようす</rt></ruby>",
@@ -20381,8 +20204,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When I looked out the window to check the state of things outside, the rain had completely stopped and the road was starting to dry."
   },
   {
-    "id": "n3_v_1272_1",
-    "num": 1272,
+    "id": "n3_v_1261_1",
+    "num": 1261,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -20397,8 +20220,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I explained various things, but in short, practicing a little bit every day is what's important."
   },
   {
-    "id": "n3_v_1273_1",
-    "num": 1273,
+    "id": "n3_v_1262_1",
+    "num": 1262,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -20413,8 +20236,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "To bake delicious bread, the quality of the flour and temperature control are important elements."
   },
   {
-    "id": "n3_v_1274_1",
-    "num": 1274,
+    "id": "n3_v_1263_1",
+    "num": 1263,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -20429,8 +20252,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I summarized the main points of the long article into a three-line note and introduced them at the start of the meeting."
   },
   {
-    "id": "n3_v_1275_1",
-    "num": 1275,
+    "id": "n3_v_1264_1",
+    "num": 1264,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -20445,8 +20268,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Since the days of the week for putting out burnable trash are set by neighborhood, let us check the chart."
   },
   {
-    "id": "n3_v_1276_1",
-    "num": 1276,
+    "id": "n3_v_1265_1",
+    "num": 1265,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -20461,8 +20284,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "A major discovery that no one had previously anticipated was achieved by a young researcher."
   },
   {
-    "id": "n3_v_1277_1",
-    "num": 1277,
+    "id": "n3_v_1266_1",
+    "num": 1266,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -20477,8 +20300,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "In preparing for the cultural festival, we used ingenuity to buy all the materials within the set budget."
   },
   {
-    "id": "n3_v_1278_1",
-    "num": 1278,
+    "id": "n3_v_1267_1",
+    "num": 1267,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -20493,8 +20316,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "By carefully examining past weather data, we can accurately predict the movement of a typhoon."
   },
   {
-    "id": "n3_v_1279_1",
-    "num": 1279,
+    "id": "n3_v_1268_1",
+    "num": 1268,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -20509,8 +20332,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When I woke up in the middle of the night and looked out the window, a big, beautiful moon was shining."
   },
   {
-    "id": "n3_v_1280_1",
-    "num": 1280,
+    "id": "n3_v_1269_1",
+    "num": 1269,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -20525,8 +20348,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "With the spread of the Internet, the way people work in society has changed greatly."
   },
   {
-    "id": "n3_v_1281_1",
-    "num": 1281,
+    "id": "n3_v_1270_1",
+    "num": 1270,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -20541,8 +20364,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "In case I get wet in a sudden rain, I keep one extra towel in my bag."
   },
   {
-    "id": "n3_v_1282_1",
-    "num": 1282,
+    "id": "n3_v_1271_1",
+    "num": 1271,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -20557,8 +20380,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Since the morning weather forecast said it would rain in the afternoon, I brought a folding umbrella."
   },
   {
-    "id": "n3_v_1283_1",
-    "num": 1283,
+    "id": "n3_v_1272_1",
+    "num": 1272,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -20573,8 +20396,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "To prevent heatstroke, please make sure to drink fluids frequently before you feel thirsty."
   },
   {
-    "id": "n3_v_1284_1",
-    "num": 1284,
+    "id": "n3_v_1273_1",
+    "num": 1273,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -20589,8 +20412,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because this kanji is difficult, I looked it up in a dictionary to check its correct reading and meaning."
   },
   {
-    "id": "n3_v_1285_1",
-    "num": 1285,
+    "id": "n3_v_1274_1",
+    "num": 1274,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -20605,8 +20428,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The whole family happily ate the cake that my son's wife carefully baked for us."
   },
   {
-    "id": "n3_v_1286_1",
-    "num": 1286,
+    "id": "n3_v_1275_1",
+    "num": 1275,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -20621,8 +20444,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Since we still have about thirty minutes to spare before departure time, let us drink tea and wait in the lobby."
   },
   {
-    "id": "n3_v_1287_1",
-    "num": 1287,
+    "id": "n3_v_1276_1",
+    "num": 1276,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -20637,8 +20460,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I cannot forget the joy I felt when the tomatoes I grew myself ripened red for the first time."
   },
   {
-    "id": "n3_v_1288_1",
-    "num": 1288,
+    "id": "n3_v_1277_1",
+    "num": 1277,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -20653,8 +20476,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The cold weather that had lasted since last week finally eased, and today it is warm enough to walk without a coat."
   },
   {
-    "id": "n3_v_1289_1",
-    "num": 1289,
+    "id": "n3_v_1278_1",
+    "num": 1278,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -20669,8 +20492,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The new washing machine is very quiet, making daily housework much easier than before."
   },
   {
-    "id": "n3_v_1290_1",
-    "num": 1290,
+    "id": "n3_v_1279_1",
+    "num": 1279,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -20685,14 +20508,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "All profits gained from this bazaar will be used for the local children's library."
   },
   {
-    "id": "n3_v_1291_1",
-    "num": 1291,
+    "id": "n3_v_1280_1",
+    "num": 1280,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 44,
+    "page": 43,
     "word": "理解",
     "reading": "りかい",
     "ruby": "<ruby>理解<rt>りかい</rt></ruby>",
@@ -20701,14 +20524,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Deeply understanding differences in each other's cultures and customs is the first step in international exchange."
   },
   {
-    "id": "n3_v_1292_1",
-    "num": 1292,
+    "id": "n3_v_1281_1",
+    "num": 1281,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 44,
+    "page": 43,
     "word": "陸",
     "reading": "りく",
     "ruby": "<ruby>陸<rt>りく</rt></ruby>",
@@ -20717,14 +20540,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Finishing the long boat journey, I stepped onto land for the first time in a while and breathed in the harbor air deeply."
   },
   {
-    "id": "n3_v_1293_1",
-    "num": 1293,
+    "id": "n3_v_1282_1",
+    "num": 1282,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 44,
+    "page": 43,
     "word": "利口",
     "reading": "りこう",
     "ruby": "<ruby>利口<rt>りこう</rt></ruby>",
@@ -20733,14 +20556,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Our dog is very clever and immediately learned the words we taught it in one day."
   },
   {
-    "id": "n3_v_1294_1",
-    "num": 1294,
+    "id": "n3_v_1283_1",
+    "num": 1283,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 44,
+    "page": 43,
     "word": "離婚",
     "reading": "りこん",
     "ruby": "<ruby>離婚<rt>りこん</rt></ruby>",
@@ -20749,14 +20572,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Even after my parents divorced, my father and mother continued to watch over my siblings and me warmly."
   },
   {
-    "id": "n3_v_1295_1",
-    "num": 1295,
+    "id": "n3_v_1284_1",
+    "num": 1284,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 44,
+    "page": 43,
     "word": "理想",
     "reading": "りそう",
     "ruby": "<ruby>理想<rt>りそう</rt></ruby>",
@@ -20765,14 +20588,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "He continues studying architecture in order to build his ideal house on a hill overlooking the sea."
   },
   {
-    "id": "n3_v_1296_1",
-    "num": 1296,
+    "id": "n3_v_1285_1",
+    "num": 1285,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 44,
+    "page": 43,
     "word": "立派",
     "reading": "りっぱ",
     "ruby": "<ruby>立派<rt>りっぱ</rt></ruby>",
@@ -20781,14 +20604,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The small sapling we planted to commemorate entering elementary school has now grown into a magnificent large tree."
   },
   {
-    "id": "n3_v_1297_1",
-    "num": 1297,
+    "id": "n3_v_1286_1",
+    "num": 1286,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 44,
+    "page": 43,
     "word": "率",
     "reading": "りつ",
     "ruby": "<ruby>率<rt>りつ</rt></ruby>",
@@ -20797,14 +20620,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When we used the new study method, the pass rate for the exam rose a great deal."
   },
   {
-    "id": "n3_v_1298_1",
-    "num": 1298,
+    "id": "n3_v_1287_1",
+    "num": 1287,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 44,
+    "page": 43,
     "word": "留学",
     "reading": "りゅうがく",
     "ruby": "<ruby>留学<rt>りゅうがく</rt></ruby>",
@@ -20813,14 +20636,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I am preparing my English in order to study abroad at a university in Canada for one year starting next spring."
   },
   {
-    "id": "n3_v_1299_1",
-    "num": 1299,
+    "id": "n3_v_1288_1",
+    "num": 1288,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 44,
+    "page": 43,
     "word": "流行",
     "reading": "りゅうこう",
     "ruby": "<ruby>流行<rt>りゅうこう</rt></ruby>",
@@ -20829,14 +20652,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "This spring, wearing bright yellow or green scarves is in fashion."
   },
   {
-    "id": "n3_v_1300_1",
-    "num": 1300,
+    "id": "n3_v_1289_1",
+    "num": 1289,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 44,
+    "page": 43,
     "word": "量",
     "reading": "りょう",
     "ruby": "<ruby>量<rt>りょう</rt></ruby>",
@@ -20845,14 +20668,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The portion sizes of rice in the cafeteria are generous so that even growing high school students will be satisfied."
   },
   {
-    "id": "n3_v_1301_1",
-    "num": 1301,
+    "id": "n3_v_1290_1",
+    "num": 1290,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
     "cat_group": "中級語彙マスター",
     "color": "blue",
-    "page": 44,
+    "page": 43,
     "word": "両替",
     "reading": "りょうがえ",
     "ruby": "<ruby>両替<rt>りょうがえ</rt></ruby>",
@@ -20861,8 +20684,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Before departing on my overseas trip, I exchanged Japanese yen for local currency at the bank counter in the airport."
   },
   {
-    "id": "n3_v_1302_1",
-    "num": 1302,
+    "id": "n3_v_1291_1",
+    "num": 1291,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -20877,8 +20700,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "At this municipal pool, children can swim for the low fee of 100 yen during the summer vacation period."
   },
   {
-    "id": "n3_v_1303_1",
-    "num": 1303,
+    "id": "n3_v_1292_1",
+    "num": 1292,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -20893,8 +20716,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When explaining grammar rules, giving clear concrete examples makes them easier to understand."
   },
   {
-    "id": "n3_v_1304_1",
-    "num": 1304,
+    "id": "n3_v_1293_1",
+    "num": 1293,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -20909,8 +20732,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I bowed politely and expressed my gratitude to the station attendant who kindly guided me."
   },
   {
-    "id": "n3_v_1305_1",
-    "num": 1305,
+    "id": "n3_v_1294_1",
+    "num": 1294,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -20925,8 +20748,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "In the tea ceremony class, you can learn not only how to prepare tea, but also proper manners and etiquette."
   },
   {
-    "id": "n3_v_1306_1",
-    "num": 1306,
+    "id": "n3_v_1295_1",
+    "num": 1295,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -20941,8 +20764,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Without panicking at the sudden trouble, the captain continued to give instructions calmly until the end."
   },
   {
-    "id": "n3_v_1307_1",
-    "num": 1307,
+    "id": "n3_v_1296_1",
+    "num": 1296,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -20957,8 +20780,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "A two-car train running through the snowy mountains came to a slow stop at a small unstaffed station."
   },
   {
-    "id": "n3_v_1308_1",
-    "num": 1308,
+    "id": "n3_v_1297_1",
+    "num": 1297,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -20973,8 +20796,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "To buy freshly baked melon bread, I lined up at the back of the long queue that had formed in front of the shop."
   },
   {
-    "id": "n3_v_1309_1",
-    "num": 1309,
+    "id": "n3_v_1298_1",
+    "num": 1298,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -20989,8 +20812,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "For next month's piano recital, I practice for an hour every day after coming home from school."
   },
   {
-    "id": "n3_v_1310_1",
-    "num": 1310,
+    "id": "n3_v_1299_1",
+    "num": 1299,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -21005,8 +20828,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When I hear the word \"summer,\" I naturally associate it with the blue sea and pure white cumulonimbus clouds."
   },
   {
-    "id": "n3_v_1311_1",
-    "num": 1311,
+    "id": "n3_v_1300_1",
+    "num": 1300,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -21021,8 +20844,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Last week warm weather continued for five consecutive days, and the cherry blossoms in the park bloomed beautifully."
   },
   {
-    "id": "n3_v_1312_1",
-    "num": 1312,
+    "id": "n3_v_1301_1",
+    "num": 1301,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -21037,8 +20860,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "A high school student gladly offered a priority seat to an elderly person who boarded the bus."
   },
   {
-    "id": "n3_v_1313_1",
-    "num": 1313,
+    "id": "n3_v_1302_1",
+    "num": 1302,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -21053,8 +20876,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Cold barley tea drunk after finishing a day's labor in the fields tastes exceptionally good."
   },
   {
-    "id": "n3_v_1314_1",
-    "num": 1314,
+    "id": "n3_v_1303_1",
+    "num": 1303,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -21069,8 +20892,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "A long debate took place at the meeting about the design of the new library."
   },
   {
-    "id": "n3_v_1315_1",
-    "num": 1315,
+    "id": "n3_v_1304_1",
+    "num": 1304,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -21085,8 +20908,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "As a culmination of four years of university research, I completed my graduation thesis on regional dialects."
   },
   {
-    "id": "n3_v_1316_1",
-    "num": 1316,
+    "id": "n3_v_1305_1",
+    "num": 1305,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -21101,8 +20924,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Everyone held hands to form a large circle around the campfire and sang happily."
   },
   {
-    "id": "n3_v_1317_1",
-    "num": 1317,
+    "id": "n3_v_1306_1",
+    "num": 1306,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -21117,8 +20940,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Parting from my best friend who was transferring schools was sad, but we promised to meet again and saw him off with smiles."
   },
   {
-    "id": "n3_v_1318_1",
-    "num": 1318,
+    "id": "n3_v_1307_1",
+    "num": 1307,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -21133,8 +20956,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Let us not try to get our own selfish way all the time, and instead value the opinions of those around us."
   },
   {
-    "id": "n3_v_1319_1",
-    "num": 1319,
+    "id": "n3_v_1308_1",
+    "num": 1308,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -21149,8 +20972,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Many pretty white flowers were blooming along the side of the road."
   },
   {
-    "id": "n3_v_1320_1",
-    "num": 1320,
+    "id": "n3_v_1309_1",
+    "num": 1309,
     "cat_id": 1,
     "cat_name": "名詞 [中級重要]",
     "cat_short": "名詞",
@@ -21165,6 +20988,182 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The white flowers blooming on this mountain peak can be seen for merely about one week out of the year."
   },
   {
+    "id": "n3_v_1310_1",
+    "num": 1310,
+    "cat_id": 1,
+    "cat_name": "名詞 [中級重要]",
+    "cat_short": "名詞",
+    "cat_group": "中級語彙マスター",
+    "color": "blue",
+    "page": 44,
+    "word": "話題",
+    "reading": "わだい",
+    "ruby": "<ruby>話題<rt>わだい</rt></ruby>",
+    "meaning": "topic; subject",
+    "ex_ja": "<ruby>昼休<rt>ひるやす</rt></ruby>みの<ruby>教室<rt>きょうしつ</rt></ruby>では、<ruby>昨日<rt>きのう</rt></ruby><ruby>放送<rt>ほうそう</rt></ruby>されたドラマの<ruby>話題<rt>わだい</rt></ruby>でみんなが<ruby>盛<rt>も</rt></ruby>り<ruby>上<rt>あ</rt></ruby>がっていた。",
+    "ex_en": "In the classroom during lunch break, everyone was chatting excitedly on the topic of the drama broadcast yesterday."
+  },
+  {
+    "id": "n3_v_1311_1",
+    "num": 1311,
+    "cat_id": 1,
+    "cat_name": "名詞 [中級重要]",
+    "cat_short": "名詞",
+    "cat_group": "中級語彙マスター",
+    "color": "blue",
+    "page": 44,
+    "word": "道順",
+    "reading": "みちじゅん",
+    "ruby": "<ruby>道順<rt>みちじゅん</rt></ruby>",
+    "meaning": "itinerary; route; directions",
+    "ex_ja": "<ruby>初<rt>はじ</rt></ruby>めて<ruby>訪<rt>たず</rt></ruby>ねる<ruby>美術館<rt>びじゅつかん</rt></ruby>だったので、<ruby>駅<rt>えき</rt></ruby>からの<ruby>道順<rt>みちじゅん</rt></ruby>を<ruby>地図<rt>ちず</rt></ruby>で<ruby>詳<rt>くわ</rt></ruby>しく<ruby>調<rt>しら</rt></ruby>べておいた。",
+    "ex_en": "Because it was my first time visiting the art museum, I checked the route from the station in detail on a map beforehand."
+  },
+  {
+    "id": "n3_v_1312_1",
+    "num": 1312,
+    "cat_id": 1,
+    "cat_name": "名詞 [中級重要]",
+    "cat_short": "名詞",
+    "cat_group": "中級語彙マスター",
+    "color": "blue",
+    "page": 44,
+    "word": "我々",
+    "reading": "われわれ",
+    "ruby": "<ruby>我々<rt>われわれ</rt></ruby>",
+    "meaning": "we",
+    "ex_ja": "<ruby>豊<rt>ゆた</rt></ruby>かな<ruby>自然<rt>しぜん</rt></ruby>の<ruby>環境<rt>かんきょう</rt></ruby>を<ruby>次<rt>つぎ</rt></ruby>の<ruby>世代<rt>せだい</rt></ruby>へ<ruby>残<rt>のこ</rt></ruby>していくことは、<ruby>我々<rt>われわれ</rt></ruby><ruby>全員<rt>ぜんいん</rt></ruby>の<ruby>大切<rt>たいせつ</rt></ruby>な<ruby>役目<rt>やくめ</rt></ruby>だ。",
+    "ex_en": "Passing down a rich natural environment to the next generation is an important duty for all of us."
+  },
+  {
+    "id": "n3_v_1313_1",
+    "num": 1313,
+    "cat_id": 1,
+    "cat_name": "名詞 [中級重要]",
+    "cat_short": "名詞",
+    "cat_group": "中級語彙マスター",
+    "color": "blue",
+    "page": 44,
+    "word": "湾",
+    "reading": "わん",
+    "ruby": "<ruby>湾<rt>わん</rt></ruby>",
+    "meaning": "bay; gulf; inlet",
+    "ex_ja": "<ruby>高<rt>たか</rt></ruby>い<ruby>山<rt>やま</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>から<ruby>見<rt>み</rt></ruby>ると、<ruby>静<rt>しず</rt></ruby>かな<ruby>湾<rt>わん</rt></ruby>にたくさんの<ruby>船<rt>ふね</rt></ruby>が<ruby>浮<rt>う</rt></ruby>かんでいるのが<ruby>見<rt>み</rt></ruby>える。",
+    "ex_en": "Looking from the top of the tall mountain, you can see many boats floating in the quiet bay."
+  },
+  {
+    "id": "n3_v_1314_1",
+    "num": 1314,
+    "cat_id": 1,
+    "cat_name": "名詞 [中級重要]",
+    "cat_short": "名詞",
+    "cat_group": "中級語彙マスター",
+    "color": "blue",
+    "page": 44,
+    "word": "しまった",
+    "reading": "しまった",
+    "ruby": "しまった",
+    "meaning": "oh no!; oops!; darn it!",
+    "ex_ja": "<ruby>駅<rt>えき</rt></ruby>の<ruby>改札<rt>かいさつ</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>でポケットを<ruby>探<rt>さが</rt></ruby>し、「しまった、<ruby>定期券<rt>ていきけん</rt></ruby>を<ruby>家<rt>いえ</rt></ruby>に<ruby>忘<rt>わす</rt></ruby>れた」と<ruby>気<rt>き</rt></ruby>づいた。",
+    "ex_en": "Searching my pockets in front of the station ticket gate, I realized, \"Oh no, I left my commuter pass at home!\""
+  },
+  {
+    "id": "n3_v_1315_1",
+    "num": 1315,
+    "cat_id": 1,
+    "cat_name": "名詞 [中級重要]",
+    "cat_short": "名詞",
+    "cat_group": "中級語彙マスター",
+    "color": "blue",
+    "page": 44,
+    "word": "すみません",
+    "reading": "すみません",
+    "ruby": "すみません",
+    "meaning": "sorry; excuse me",
+    "ex_ja": "「すみません、<ruby>市役所<rt>しやくしょ</rt></ruby>へ<ruby>行<rt>い</rt></ruby>くバスはどの<ruby>乗<rt>の</rt></ruby>り<ruby>場<rt>ば</rt></ruby>から<ruby>出<rt>で</rt></ruby>ますか」と<ruby>係員<rt>かかりいん</rt></ruby>に<ruby>尋<rt>たず</rt></ruby>ねた。",
+    "ex_en": "\"Excuse me, which stop does the bus for City Hall leave from?\" I asked the attendant."
+  },
+  {
+    "id": "n3_v_1316_1",
+    "num": 1316,
+    "cat_id": 1,
+    "cat_name": "名詞 [中級重要]",
+    "cat_short": "名詞",
+    "cat_group": "中級語彙マスター",
+    "color": "blue",
+    "page": 44,
+    "word": "それ",
+    "reading": "それ",
+    "ruby": "それ",
+    "meaning": "it; that",
+    "ex_ja": "「その<ruby>棚<rt>たな</rt></ruby>の<ruby>一番<rt>いちばん</rt></ruby><ruby>上<rt>うえ</rt></ruby>にある<ruby>箱<rt>はこ</rt></ruby>を<ruby>取<rt>と</rt></ruby>ってくれる？」「それには<ruby>古<rt>ふる</rt></ruby>いアルバムが<ruby>入<rt>はい</rt></ruby>っているよ」",
+    "ex_en": "\"Could you hand me the box on the very top of that shelf?\" \"That one has old photo albums inside.\""
+  },
+  {
+    "id": "n3_v_1317_1",
+    "num": 1317,
+    "cat_id": 1,
+    "cat_name": "名詞 [中級重要]",
+    "cat_short": "名詞",
+    "cat_group": "中級語彙マスター",
+    "color": "blue",
+    "page": 44,
+    "word": "電子マネー",
+    "reading": "でんしマネー",
+    "ruby": "<ruby>電子<rt>でんし</rt></ruby>マネー",
+    "meaning": "electronic money; digital payment",
+    "ex_ja": "<ruby>最近<rt>さいきん</rt></ruby>のコンビニでは、スマートフォンで<ruby>電子<rt>でんし</rt></ruby>マネーを<ruby>使<rt>つか</rt></ruby>って<ruby>支払<rt>しはら</rt></ruby>う<ruby>人<rt>ひと</rt></ruby>がとても<ruby>増<rt>ふ</rt></ruby>えている。",
+    "ex_en": "At convenience stores nowadays, the number of people paying with electronic money on their smartphones has grown rapidly."
+  },
+  {
+    "id": "n3_v_1318_1",
+    "num": 1318,
+    "cat_id": 1,
+    "cat_name": "名詞 [中級重要]",
+    "cat_short": "名詞",
+    "cat_group": "中級語彙マスター",
+    "color": "blue",
+    "page": 44,
+    "word": "食べ放題",
+    "reading": "たべほうだい",
+    "ruby": "<ruby>食べ放題<rt>たべほうだい</rt></ruby>",
+    "meaning": "all-you-can-eat",
+    "ex_ja": "<ruby>週末<rt>しゅうまつ</rt></ruby>に<ruby>田中<rt>たなか</rt></ruby>さんたちとイチゴの<ruby>食べ放題<rt>たべほうだい</rt></ruby>へ<ruby>行<rt>い</rt></ruby>き、<ruby>甘<rt>あま</rt></ruby>くて<ruby>新鮮<rt>しんせん</rt></ruby>な<ruby>実<rt>み</rt></ruby>をお<ruby>腹<rt>なか</rt></ruby>いっぱい<ruby>味<rt>あじ</rt></ruby>わった。",
+    "ex_en": "On the weekend, I went to an all-you-can-eat strawberry farm with Tanaka and friends and enjoyed fresh, sweet berries until we were full."
+  },
+  {
+    "id": "n3_v_1319_1",
+    "num": 1319,
+    "cat_id": 1,
+    "cat_name": "名詞 [中級重要]",
+    "cat_short": "名詞",
+    "cat_group": "中級語彙マスター",
+    "color": "blue",
+    "page": 44,
+    "word": "割り勘",
+    "reading": "わりかん",
+    "ruby": "<ruby>割り勘<rt>わりかん</rt></ruby>",
+    "meaning": "splitting the bill evenly",
+    "ex_ja": "<ruby>送別<rt>そうべつ</rt></ruby><ruby>会<rt>かい</rt></ruby>の<ruby>食事<rt>しょくじ</rt></ruby><ruby>代<rt>だい</rt></ruby>は<ruby>参加<rt>さんか</rt></ruby>した<ruby>六人<rt>ろくにん</rt></ruby>で<ruby>割り勘<rt>わりかん</rt></ruby>にして、<ruby>一人<rt>ひとり</rt></ruby>あたり<ruby>三千<rt>さんぜん</rt></ruby><ruby>円<rt>えん</rt></ruby>ずつ<ruby>集<rt>あつ</rt></ruby>めることになった。",
+    "ex_en": "We decided to split the farewell dinner bill evenly among the six of us, collecting 3,000 yen per person."
+  },
+  {
+    "id": "n3_v_1320_1",
+    "num": 1320,
+    "cat_id": 1,
+    "cat_name": "名詞 [中級重要]",
+    "cat_short": "名詞",
+    "cat_group": "中級語彙マスター",
+    "color": "blue",
+    "page": 44,
+    "word": "営業時間",
+    "reading": "えいぎょうじかん",
+    "ruby": "<ruby>営業時間<rt>えいぎょうじかん</rt></ruby>",
+    "meaning": "business hours; opening hours",
+    "ex_ja": "<ruby>祝日<rt>しゅくじつ</rt></ruby>は<ruby>近所<rt>きんじょ</rt></ruby>のスーパーの<ruby>営業時間<rt>えいぎょうじかん</rt></ruby>が<ruby>通常<rt>つうじょう</rt></ruby>より<ruby>三十分<rt>さんじゅっぷん</rt></ruby><ruby>短<rt>みじか</rt></ruby>くなるので、<ruby>夕方<rt>ゆうがた</rt></ruby>までに<ruby>買い物<rt>かいもの</rt></ruby>を<ruby>済<rt>す</rt></ruby>ませた。",
+    "ex_en": "Since the neighborhood supermarket's business hours are thirty minutes shorter than usual on holidays, I finished shopping before evening."
+  },
+  {
     "id": "n3_v_1321_1",
     "num": 1321,
     "cat_id": 1,
@@ -21173,12 +21172,12 @@ window.JLPT_N3_VOCAB_DATA = [
     "cat_group": "中級語彙マスター",
     "color": "blue",
     "page": 45,
-    "word": "話題",
-    "reading": "わだい",
-    "ruby": "<ruby>話題<rt>わだい</rt></ruby>",
-    "meaning": "topic; subject",
-    "ex_ja": "<ruby>昼休<rt>ひるやす</rt></ruby>みの<ruby>教室<rt>きょうしつ</rt></ruby>では、<ruby>昨日<rt>きのう</rt></ruby><ruby>放送<rt>ほうそう</rt></ruby>されたドラマの<ruby>話題<rt>わだい</rt></ruby>でみんなが<ruby>盛<rt>も</rt></ruby>り<ruby>上<rt>あ</rt></ruby>がっていた。",
-    "ex_en": "In the classroom during lunch break, everyone was chatting excitedly on the topic of the drama broadcast yesterday."
+    "word": "臨時休業",
+    "reading": "りんじきゅうぎょう",
+    "ruby": "<ruby>臨時休業<rt>りんじきゅうぎょう</rt></ruby>",
+    "meaning": "temporary closure (of a shop or business)",
+    "ex_ja": "<ruby>楽<rt>たの</rt></ruby>しみにしていたパン<ruby>屋<rt>や</rt></ruby>へ<ruby>行<rt>い</rt></ruby>ったら、<ruby>設備<rt>せつび</rt></ruby>の<ruby>点検<rt>てんけん</rt></ruby>のため<ruby>臨時休業<rt>りんじきゅうぎょう</rt></ruby>という<ruby>張り紙<rt>はりがみ</rt></ruby>が<ruby>出<rt>で</rt></ruby>ていた。",
+    "ex_en": "When I went to the bakery I had been looking forward to visiting, a notice said it was temporarily closed for equipment inspection."
   },
   {
     "id": "n3_v_1322_1",
@@ -21189,12 +21188,12 @@ window.JLPT_N3_VOCAB_DATA = [
     "cat_group": "中級語彙マスター",
     "color": "blue",
     "page": 45,
-    "word": "道順",
-    "reading": "みちじゅん",
-    "ruby": "<ruby>道順<rt>みちじゅん</rt></ruby>",
-    "meaning": "itinerary; route; directions",
-    "ex_ja": "<ruby>初<rt>はじ</rt></ruby>めて<ruby>訪<rt>たず</rt></ruby>ねる<ruby>美術館<rt>びじゅつかん</rt></ruby>だったので、<ruby>駅<rt>えき</rt></ruby>からの<ruby>道順<rt>みちじゅん</rt></ruby>を<ruby>地図<rt>ちず</rt></ruby>で<ruby>詳<rt>くわ</rt></ruby>しく<ruby>調<rt>しら</rt></ruby>べておいた。",
-    "ex_en": "Because it was my first time visiting the art museum, I checked the route from the station in detail on a map beforehand."
+    "word": "整理券",
+    "reading": "せいりけん",
+    "ruby": "<ruby>整理券<rt>せいりけん</rt></ruby>",
+    "meaning": "numbered waiting ticket",
+    "ex_ja": "<ruby>有名<rt>ゆうめい</rt></ruby>なラーメン<ruby>店<rt>てん</rt></ruby>は<ruby>開店<rt>かいてん</rt></ruby><ruby>前<rt>まえ</rt></ruby>から<ruby>行列<rt>ぎょうれつ</rt></ruby>ができるため、<ruby>朝<rt>あさ</rt></ruby>の<ruby>十時<rt>じゅうじ</rt></ruby>に<ruby>整理券<rt>せいりけん</rt></ruby>が<ruby>配<rt>くば</rt></ruby>られる<ruby>仕組<rt>しく</rt></ruby>みだ。",
+    "ex_en": "Because a line forms before opening at the famous ramen shop, numbered waiting tickets are handed out at 10 a.m."
   },
   {
     "id": "n3_v_1323_1",
@@ -21205,12 +21204,12 @@ window.JLPT_N3_VOCAB_DATA = [
     "cat_group": "中級語彙マスター",
     "color": "blue",
     "page": 45,
-    "word": "我々",
-    "reading": "われわれ",
-    "ruby": "<ruby>我々<rt>われわれ</rt></ruby>",
-    "meaning": "we",
-    "ex_ja": "<ruby>豊<rt>ゆた</rt></ruby>かな<ruby>自然<rt>しぜん</rt></ruby>の<ruby>環境<rt>かんきょう</rt></ruby>を<ruby>次<rt>つぎ</rt></ruby>の<ruby>世代<rt>せだい</rt></ruby>へ<ruby>残<rt>のこ</rt></ruby>していくことは、<ruby>我々<rt>われわれ</rt></ruby><ruby>全員<rt>ぜんいん</rt></ruby>の<ruby>大切<rt>たいせつ</rt></ruby>な<ruby>役目<rt>やくめ</rt></ruby>だ。",
-    "ex_en": "Passing down a rich natural environment to the next generation is an important duty for all of us."
+    "word": "再配達",
+    "reading": "さいはいたつ",
+    "ruby": "<ruby>再配達<rt>さいはいたつ</rt></ruby>",
+    "meaning": "redelivery (of a parcel)",
+    "ex_ja": "<ruby>留守<rt>るす</rt></ruby><ruby>中<rt>ちゅう</rt></ruby>に<ruby>届<rt>とど</rt></ruby>いた<ruby>荷物<rt>にもつ</rt></ruby>の<ruby>再配達<rt>さいはいたつ</rt></ruby>をネットから<ruby>依頼<rt>いらい</rt></ruby>し、<ruby>明日<rt>あした</rt></ruby>の<ruby>夜<rt>よる</rt></ruby><ruby>七時<rt>しちじ</rt></ruby><ruby>以降<rt>いこう</rt></ruby>に<ruby>受け取<rt>うけと</rt></ruby>る<ruby>予定<rt>よてい</rt></ruby>だ。",
+    "ex_en": "I requested redelivery online for the parcel that arrived while I was out, and I plan to receive it after 7 p.m. tomorrow."
   },
   {
     "id": "n3_v_1324_1",
@@ -21221,12 +21220,12 @@ window.JLPT_N3_VOCAB_DATA = [
     "cat_group": "中級語彙マスター",
     "color": "blue",
     "page": 45,
-    "word": "湾",
-    "reading": "わん",
-    "ruby": "<ruby>湾<rt>わん</rt></ruby>",
-    "meaning": "bay; gulf; inlet",
-    "ex_ja": "<ruby>高<rt>たか</rt></ruby>い<ruby>山<rt>やま</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>から<ruby>見<rt>み</rt></ruby>ると、<ruby>静<rt>しず</rt></ruby>かな<ruby>湾<rt>わん</rt></ruby>にたくさんの<ruby>船<rt>ふね</rt></ruby>が<ruby>浮<rt>う</rt></ruby>かんでいるのが<ruby>見<rt>み</rt></ruby>える。",
-    "ex_en": "Looking from the top of the tall mountain, you can see many boats floating in the quiet bay."
+    "word": "置き配",
+    "reading": "おきはい",
+    "ruby": "<ruby>置き配<rt>おきはい</rt></ruby>",
+    "meaning": "unattended doorstep delivery; drop-off delivery",
+    "ex_ja": "<ruby>仕事<rt>しごと</rt></ruby>で<ruby>帰宅<rt>きたく</rt></ruby>が<ruby>遅<rt>おそ</rt></ruby>くなる<ruby>日<rt>ひ</rt></ruby>は、<ruby>玄関<rt>げんかん</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>に<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>置<rt>お</rt></ruby>いてもらえる<ruby>置き配<rt>おきはい</rt></ruby>を<ruby>指定<rt>してい</rt></ruby>すると<ruby>便利<rt>べんり</rt></ruby>だ。",
+    "ex_en": "On days when I come home late from work, it is convenient to select unattended doorstep delivery so parcels are left by the front door."
   },
   {
     "id": "n3_v_1325_1",
@@ -21237,12 +21236,12 @@ window.JLPT_N3_VOCAB_DATA = [
     "cat_group": "中級語彙マスター",
     "color": "blue",
     "page": 45,
-    "word": "とん",
-    "reading": "とん",
-    "ruby": "とん",
-    "meaning": "ton",
-    "ex_ja": "この<ruby>工事<rt>こうじ</rt></ruby>で<ruby>使<rt>つか</rt></ruby>われる<ruby>大型<rt>おおがた</rt></ruby>のクレーンは、<ruby>一度<rt>いちど</rt></ruby>に10とんもの<ruby>重<rt>おも</rt></ruby>い<ruby>鉄骨<rt>てっこつ</rt></ruby>を<ruby>吊<rt>つ</rt></ruby>り<ruby>上<rt>あ</rt></ruby>げる。",
-    "ex_en": "The large crane used in this construction work hoists heavy steel frames weighing ten tons at a time."
+    "word": "宅配便",
+    "reading": "たくはいびん",
+    "ruby": "<ruby>宅配便<rt>たくはいびん</rt></ruby>",
+    "meaning": "home parcel delivery service; courier",
+    "ex_ja": "<ruby>北海道<rt>ほっかいどう</rt></ruby>の<ruby>祖母<rt>そぼ</rt></ruby>が<ruby>季節<rt>きせつ</rt></ruby>の<ruby>野菜<rt>やさい</rt></ruby>を<ruby>段<rt>だん</rt></ruby>ボールいっぱいに<ruby>詰<rt>つ</rt></ruby>めて、<ruby>宅配便<rt>たくはいびん</rt></ruby>で<ruby>東京<rt>とうきょう</rt></ruby>の<ruby>我が家<rt>わがや</rt></ruby>へ<ruby>送<rt>おく</rt></ruby>ってくれた。",
+    "ex_en": "My grandmother in Hokkaido packed a cardboard box full of seasonal vegetables and sent it to our home in Tokyo by parcel delivery."
   },
   {
     "id": "n3_v_1326_1",
@@ -21253,12 +21252,12 @@ window.JLPT_N3_VOCAB_DATA = [
     "cat_group": "中級語彙マスター",
     "color": "blue",
     "page": 45,
-    "word": "うん",
-    "reading": "うん",
-    "ruby": "うん",
-    "meaning": "fortune; luck",
-    "ex_ja": "「<ruby>明日<rt>あした</rt></ruby>のハイキング、<ruby>晴<rt>は</rt></ruby>れるといいね」「うん、きっと<ruby>気持<rt>きも</rt></ruby>ちのいい<ruby>天気<rt>てんき</rt></ruby>になるよ」",
-    "ex_en": "\"I hope it will be sunny for tomorrow's hike.\" \"Yeah, I am sure the weather will be pleasant.\""
+    "word": "節電",
+    "reading": "せつでん",
+    "ruby": "<ruby>節電<rt>せつでん</rt></ruby>",
+    "meaning": "saving electricity; power conservation",
+    "ex_ja": "<ruby>夏<rt>なつ</rt></ruby>の<ruby>節電<rt>せつでん</rt></ruby>を<ruby>意識<rt>いしき</rt></ruby>して、エアコンの<ruby>温度<rt>おんど</rt></ruby>を<ruby>二<rt>に</rt></ruby><ruby>十<rt>じゅう</rt></ruby><ruby>八<rt>はち</rt></ruby><ruby>度<rt>ど</rt></ruby>に<ruby>設定<rt>せってい</rt></ruby>し、<ruby>扇風機<rt>せんぷうき</rt></ruby>と<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>使<rt>つか</rt></ruby>っている。",
+    "ex_en": "Keeping summer power conservation in mind, I set the air conditioner to 28 degrees and use it together with an electric fan."
   },
   {
     "id": "n3_v_1327_1",
@@ -21269,12 +21268,12 @@ window.JLPT_N3_VOCAB_DATA = [
     "cat_group": "中級語彙マスター",
     "color": "blue",
     "page": 45,
-    "word": "しまった",
-    "reading": "しまった",
-    "ruby": "しまった",
-    "meaning": "Damn it!",
-    "ex_ja": "<ruby>駅<rt>えき</rt></ruby>の<ruby>改札<rt>かいさつ</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>でポケットを<ruby>探<rt>さが</rt></ruby>し、「しまった、<ruby>定期券<rt>ていきけん</rt></ruby>を<ruby>家<rt>いえ</rt></ruby>に<ruby>忘<rt>わす</rt></ruby>れた」と<ruby>気<rt>き</rt></ruby>づいた。",
-    "ex_en": "Searching my pockets in front of the station ticket gate, I realized, \"Oh no, I left my commuter pass at home!\""
+    "word": "時短",
+    "reading": "じたん",
+    "ruby": "<ruby>時短<rt>じたん</rt></ruby>",
+    "meaning": "time-saving; reducing cooking or working hours",
+    "ex_ja": "<ruby>平日<rt>へいじつ</rt></ruby>の<ruby>夕方<rt>ゆうがた</rt></ruby>は<ruby>忙<rt>いそが</rt></ruby>しいので、<ruby>休日<rt>きゅうじつ</rt></ruby>に<ruby>野菜<rt>やさい</rt></ruby>を<ruby>切<rt>き</rt></ruby>って<ruby>冷凍<rt>れいとう</rt></ruby>しておき、<ruby>料理<rt>りょうり</rt></ruby>の<ruby>時短<rt>じたん</rt></ruby>を<ruby>工夫<rt>くふう</rt></ruby>している。",
+    "ex_en": "Because weekday evenings are busy, I chop and freeze vegetables on my days off as a time-saving cooking trick."
   },
   {
     "id": "n3_v_1328_1",
@@ -21285,12 +21284,12 @@ window.JLPT_N3_VOCAB_DATA = [
     "cat_group": "中級語彙マスター",
     "color": "blue",
     "page": 45,
-    "word": "すみません",
-    "reading": "すみません",
-    "ruby": "すみません",
-    "meaning": "sorry; excuse me",
-    "ex_ja": "「すみません、<ruby>市役所<rt>しやくしょ</rt></ruby>へ<ruby>行<rt>い</rt></ruby>くバスはどの<ruby>乗<rt>の</rt></ruby>り<ruby>場<rt>ば</rt></ruby>から<ruby>出<rt>で</rt></ruby>ますか」と<ruby>係員<rt>かかりいん</rt></ruby>に<ruby>尋<rt>たず</rt></ruby>ねた。",
-    "ex_en": "\"Excuse me, which stop does the bus for City Hall leave from?\" I asked the attendant."
+    "word": "動画",
+    "reading": "どうが",
+    "ruby": "<ruby>動画<rt>どうが</rt></ruby>",
+    "meaning": "video; video clip",
+    "ex_ja": "<ruby>鈴木<rt>すずき</rt></ruby>さんは<ruby>毎晩<rt>まいばん</rt></ruby><ruby>料理<rt>りょうり</rt></ruby>の<ruby>解説<rt>かいせつ</rt></ruby><ruby>動画<rt>どうが</rt></ruby>を<ruby>見<rt>み</rt></ruby>ながら、<ruby>新<rt>あたら</rt></ruby>しい<ruby>和食<rt>わしょく</rt></ruby>の<ruby>作り方<rt>つくりかた</rt></ruby>を<ruby>少<rt>すこ</rt></ruby>しずつ<ruby>覚<rt>おぼ</rt></ruby>えている。",
+    "ex_en": "Suzuki watches cooking tutorial videos every night and gradually learns how to make new Japanese dishes."
   },
   {
     "id": "n3_v_1329_1",
@@ -21301,12 +21300,12 @@ window.JLPT_N3_VOCAB_DATA = [
     "cat_group": "中級語彙マスター",
     "color": "blue",
     "page": 45,
-    "word": "ね",
-    "reading": "ね",
-    "ruby": "ね",
-    "meaning": "value; price; cost; worth; merit",
-    "ex_ja": "この<ruby>果物<rt>くだもの</rt></ruby>は<ruby>香<rt>かお</rt></ruby>りも<ruby>甘<rt>あま</rt></ruby>さも<ruby>素晴<rt>すば</rt></ruby>らしくて、<ruby>値段<rt>ねだん</rt></ruby><ruby>以上<rt>いじょう</rt></ruby>の<ruby>価値<rt>かち</rt></ruby>がありますね。",
-    "ex_en": "This fruit has wonderful aroma and sweetness, making it well worth more than its price, isn't it?"
+    "word": "配信",
+    "reading": "はいしん",
+    "ruby": "<ruby>配信<rt>はいしん</rt></ruby>",
+    "meaning": "streaming; live broadcast; digital distribution",
+    "ex_ja": "<ruby>会場<rt>かいじょう</rt></ruby>へ<ruby>行<rt>い</rt></ruby>けなかった<ruby>人<rt>ひと</rt></ruby>のために、<ruby>今夜<rt>こんや</rt></ruby>のピアノコンサートはインターネットで<ruby>配信<rt>はいしん</rt></ruby>される。",
+    "ex_en": "For people who could not make it to the venue, tonight's piano concert will be streamed on the internet."
   },
   {
     "id": "n3_v_1330_1",
@@ -21317,12 +21316,364 @@ window.JLPT_N3_VOCAB_DATA = [
     "cat_group": "中級語彙マスター",
     "color": "blue",
     "page": 45,
-    "word": "それ",
-    "reading": "それ",
-    "ruby": "それ",
-    "meaning": "it; that",
-    "ex_ja": "「その<ruby>棚<rt>たな</rt></ruby>の<ruby>一番<rt>いちばん</rt></ruby><ruby>上<rt>うえ</rt></ruby>にある<ruby>箱<rt>はこ</rt></ruby>を<ruby>取<rt>と</rt></ruby>ってくれる？」「それには<ruby>古<rt>ふる</rt></ruby>いアルバムが<ruby>入<rt>はい</rt></ruby>っているよ」",
-    "ex_en": "\"Could you hand me the box on the very top of that shelf?\" \"That one has old photo albums inside.\""
+    "word": "投稿",
+    "reading": "とうこう",
+    "ruby": "<ruby>投稿<rt>とうこう</rt></ruby>",
+    "meaning": "post; posting (online); submission",
+    "ex_ja": "<ruby>京都<rt>きょうと</rt></ruby><ruby>旅行<rt>りょこう</rt></ruby>で<ruby>撮<rt>と</rt></ruby>った<ruby>美<rt>うつく</rt></ruby>しい<ruby>紅葉<rt>こうよう</rt></ruby>の<ruby>写真<rt>しゃしん</rt></ruby>に<ruby>感想<rt>かんそう</rt></ruby>を<ruby>添<rt>そ</rt></ruby>えて、ブログへ<ruby>初<rt>はじ</rt></ruby>めて<ruby>投稿<rt>とうこう</rt></ruby>してみた。",
+    "ex_en": "I added my impressions to a photo of the gorgeous autumn leaves I took in Kyoto and posted it on my blog for the first time."
+  },
+  {
+    "id": "n3_v_1331_1",
+    "num": 1331,
+    "cat_id": 1,
+    "cat_name": "名詞 [中級重要]",
+    "cat_short": "名詞",
+    "cat_group": "中級語彙マスター",
+    "color": "blue",
+    "page": 45,
+    "word": "通知",
+    "reading": "つうち",
+    "ruby": "<ruby>通知<rt>つうち</rt></ruby>",
+    "meaning": "notification; notice",
+    "ex_ja": "<ruby>試験<rt>しけん</rt></ruby><ruby>勉強<rt>べんきょう</rt></ruby>に<ruby>集中<rt>しゅうちゅう</rt></ruby>したいときは、スマートフォンの<ruby>通知<rt>つうち</rt></ruby>を<ruby>一時<rt>いちじ</rt></ruby><ruby>的<rt>てき</rt></ruby>にオフにするようにしている。",
+    "ex_en": "When I want to concentrate on studying for exams, I temporarily turn off notifications on my smartphone."
+  },
+  {
+    "id": "n3_v_1332_1",
+    "num": 1332,
+    "cat_id": 1,
+    "cat_name": "名詞 [中級重要]",
+    "cat_short": "名詞",
+    "cat_group": "中級語彙マスター",
+    "color": "blue",
+    "page": 45,
+    "word": "口コミ",
+    "reading": "くちこみ",
+    "ruby": "<ruby>口<rt>くち</rt></ruby>コミ",
+    "meaning": "word of mouth; user reviews",
+    "ex_ja": "<ruby>初<rt>はじ</rt></ruby>めて<ruby>泊<rt>と</rt></ruby>まる<ruby>温泉<rt>おんせん</rt></ruby><ruby>旅館<rt>りょかん</rt></ruby>を<ruby>選<rt>えら</rt></ruby>ぶときは、<ruby>実際<rt>じっさい</rt></ruby>に<ruby>利用<rt>りよう</rt></ruby>した<ruby>人<rt>ひと</rt></ruby>たちの<ruby>口<rt>くち</rt></ruby>コミを<ruby>参考<rt>さんこう</rt></ruby>にしている。",
+    "ex_en": "When choosing a hot spring inn I have never stayed at before, I refer to user reviews from people who actually stayed there."
+  },
+  {
+    "id": "n3_v_1333_1",
+    "num": 1333,
+    "cat_id": 1,
+    "cat_name": "名詞 [中級重要]",
+    "cat_short": "名詞",
+    "cat_group": "中級語彙マスター",
+    "color": "blue",
+    "page": 45,
+    "word": "本人確認",
+    "reading": "ほんにんかくにん",
+    "ruby": "<ruby>本人確認<rt>ほんにんかくにん</rt></ruby>",
+    "meaning": "identity verification",
+    "ex_ja": "<ruby>新<rt>あたら</rt></ruby>しい<ruby>銀行<rt>ぎんこう</rt></ruby>のサービスを<ruby>申し込<rt>もうしこ</rt></ruby>む<ruby>際<rt>さい</rt></ruby>、<ruby>窓口<rt>まどぐち</rt></ruby>で<ruby>運転<rt>うんてん</rt></ruby><ruby>免許<rt>めんきょ</rt></ruby><ruby>証<rt>しょう</rt></ruby>を<ruby>見<rt>み</rt></ruby>せて<ruby>本人確認<rt>ほんにんかくにん</rt></ruby>を<ruby>行<rt>おこな</rt></ruby>った。",
+    "ex_en": "When applying for a new bank service, I showed my driver's license at the counter for identity verification."
+  },
+  {
+    "id": "n3_v_1334_1",
+    "num": 1334,
+    "cat_id": 1,
+    "cat_name": "名詞 [中級重要]",
+    "cat_short": "名詞",
+    "cat_group": "中級語彙マスター",
+    "color": "blue",
+    "page": 45,
+    "word": "身分証明書",
+    "reading": "みぶんしょうめいしょ",
+    "ruby": "<ruby>身分証明書<rt>みぶんしょうめいしょ</rt></ruby>",
+    "meaning": "identification document; photo ID",
+    "ex_ja": "<ruby>図書館<rt>としょかん</rt></ruby>で<ruby>新<rt>あたら</rt></ruby>しく<ruby>利用<rt>りよう</rt></ruby>カードを<ruby>作<rt>つく</rt></ruby>るには、<ruby>住所<rt>じゅうしょ</rt></ruby>が<ruby>記載<rt>きさい</rt></ruby>された<ruby>身分証明書<rt>みぶんしょうめいしょ</rt></ruby>を<ruby>提示<rt>ていじ</rt></ruby>する<ruby>必要<rt>ひつよう</rt></ruby>がある。",
+    "ex_en": "To make a new library card, you need to present an identification document showing your address."
+  },
+  {
+    "id": "n3_v_1335_1",
+    "num": 1335,
+    "cat_id": 1,
+    "cat_name": "名詞 [中級重要]",
+    "cat_short": "名詞",
+    "cat_group": "中級語彙マスター",
+    "color": "blue",
+    "page": 45,
+    "word": "住民票",
+    "reading": "じゅうみんひょう",
+    "ruby": "<ruby>住民票<rt>じゅうみんひょう</rt></ruby>",
+    "meaning": "certificate of residence",
+    "ex_ja": "<ruby>引っ越<rt>ひっこ</rt></ruby>しの<ruby>手続<rt>てつづ</rt></ruby>きで<ruby>住民票<rt>じゅうみんひょう</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>になり、<ruby>昼休<rt>ひるやす</rt></ruby>みにみどり<ruby>市<rt>し</rt></ruby>の<ruby>役所<rt>やくしょ</rt></ruby>へ<ruby>取<rt>と</rt></ruby>りに<ruby>行<rt>い</rt></ruby>った。",
+    "ex_en": "I needed a certificate of residence for my moving paperwork, so I went to Midori City Hall during my lunch break to get one."
+  },
+  {
+    "id": "n3_v_1336_1",
+    "num": 1336,
+    "cat_id": 1,
+    "cat_name": "名詞 [中級重要]",
+    "cat_short": "名詞",
+    "cat_group": "中級語彙マスター",
+    "color": "blue",
+    "page": 45,
+    "word": "口座",
+    "reading": "こうざ",
+    "ruby": "<ruby>口座<rt>こうざ</rt></ruby>",
+    "meaning": "bank account",
+    "ex_ja": "<ruby>四月<rt>しがつ</rt></ruby>から<ruby>働<rt>はたら</rt></ruby>き<ruby>始<rt>はじ</rt></ruby>めることになったので、<ruby>給料<rt>きゅうりょう</rt></ruby>を<ruby>受け取<rt>うけと</rt></ruby>るための<ruby>銀行<rt>ぎんこう</rt></ruby><ruby>口座<rt>こうざ</rt></ruby>を<ruby>新<rt>あたら</rt></ruby>しく<ruby>開<rt>ひら</rt></ruby>いた。",
+    "ex_en": "Since I am starting work in April, I opened a new bank account to receive my salary."
+  },
+  {
+    "id": "n3_v_1337_1",
+    "num": 1337,
+    "cat_id": 1,
+    "cat_name": "名詞 [中級重要]",
+    "cat_short": "名詞",
+    "cat_group": "中級語彙マスター",
+    "color": "blue",
+    "page": 45,
+    "word": "手数料",
+    "reading": "てすうりょう",
+    "ruby": "<ruby>手数料<rt>てすうりょう</rt></ruby>",
+    "meaning": "handling fee; commission; service charge",
+    "ex_ja": "<ruby>平日<rt>へいじつ</rt></ruby>の<ruby>昼間<rt>ひるま</rt></ruby>に<ruby>駅前<rt>えきまえ</rt></ruby>の<ruby>銀行<rt>ぎんこう</rt></ruby>を<ruby>利用<rt>りよう</rt></ruby>すれば、お<ruby>金<rt>かね</rt></ruby>を<ruby>引き出<rt>ひきだ</rt></ruby>す<ruby>手数料<rt>てすうりょう</rt></ruby>がかからずに<ruby>済<rt>す</rt></ruby>む。",
+    "ex_en": "If you use the bank in front of the station during weekday daytime hours, you can avoid paying a fee to withdraw cash."
+  },
+  {
+    "id": "n3_v_1338_1",
+    "num": 1338,
+    "cat_id": 1,
+    "cat_name": "名詞 [中級重要]",
+    "cat_short": "名詞",
+    "cat_group": "中級語彙マスター",
+    "color": "blue",
+    "page": 45,
+    "word": "健康診断",
+    "reading": "けんこうしんだん",
+    "ruby": "<ruby>健康診断<rt>けんこうしんだん</rt></ruby>",
+    "meaning": "medical checkup; health screening",
+    "ex_ja": "<ruby>毎年<rt>まいとし</rt></ruby><ruby>秋<rt>あき</rt></ruby>に<ruby>会社<rt>かいしゃ</rt></ruby>で<ruby>健康診断<rt>けんこうしんだん</rt></ruby>があり、<ruby>視力<rt>しりょく</rt></ruby>や<ruby>血圧<rt>けつあつ</rt></ruby>に<ruby>異常<rt>いじょう</rt></ruby>がないと<ruby>分<rt>わ</rt></ruby>かって<ruby>安心<rt>あんしん</rt></ruby>した。",
+    "ex_en": "We have a company medical checkup every autumn, and I was relieved to find that my eyesight and blood pressure were normal."
+  },
+  {
+    "id": "n3_v_1339_1",
+    "num": 1339,
+    "cat_id": 1,
+    "cat_name": "名詞 [中級重要]",
+    "cat_short": "名詞",
+    "cat_group": "中級語彙マスター",
+    "color": "blue",
+    "page": 45,
+    "word": "予防接種",
+    "reading": "よぼうせっしゅ",
+    "ruby": "<ruby>予防接種<rt>よぼうせっしゅ</rt></ruby>",
+    "meaning": "vaccination; immunization",
+    "ex_ja": "<ruby>冬<rt>ふゆ</rt></ruby>が<ruby>本格<rt>ほんかく</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>始<rt>はじ</rt></ruby>まる<ruby>前<rt>まえ</rt></ruby>に、<ruby>近所<rt>きんじょ</rt></ruby>のクリニックでインフルエンザの<ruby>予防接種<rt>よぼうせっしゅ</rt></ruby>を<ruby>受<rt>う</rt></ruby>けてきた。",
+    "ex_en": "Before winter arrived in full force, I went to a nearby clinic to get my flu vaccination."
+  },
+  {
+    "id": "n3_v_1340_1",
+    "num": 1340,
+    "cat_id": 1,
+    "cat_name": "名詞 [中級重要]",
+    "cat_short": "名詞",
+    "cat_group": "中級語彙マスター",
+    "color": "blue",
+    "page": 45,
+    "word": "熱中症",
+    "reading": "ねっちゅうしょう",
+    "ruby": "<ruby>熱中症<rt>ねっちゅうしょう</rt></ruby>",
+    "meaning": "heatstroke",
+    "ex_ja": "<ruby>真夏<rt>まなつ</rt></ruby>に<ruby>屋外<rt>おくがい</rt></ruby>でスポーツをするときは、<ruby>熱中症<rt>ねっちゅうしょう</rt></ruby>を<ruby>防<rt>ふせ</rt></ruby>ぐためにこまめに<ruby>水分<rt>すいぶん</rt></ruby>と<ruby>塩分<rt>えんぶん</rt></ruby>をとろう。",
+    "ex_en": "When playing sports outdoors in midsummer, let's take in water and salt frequently to prevent heatstroke."
+  },
+  {
+    "id": "n3_v_1341_1",
+    "num": 1341,
+    "cat_id": 1,
+    "cat_name": "名詞 [中級重要]",
+    "cat_short": "名詞",
+    "cat_group": "中級語彙マスター",
+    "color": "blue",
+    "page": 45,
+    "word": "花粉症",
+    "reading": "かふんしょう",
+    "ruby": "<ruby>花粉症<rt>かふんしょう</rt></ruby>",
+    "meaning": "hay fever; pollen allergy",
+    "ex_ja": "<ruby>三月<rt>さんがつ</rt></ruby>は<ruby>春<rt>はる</rt></ruby>らしくて<ruby>好<rt>す</rt></ruby>きだが、<ruby>花粉症<rt>かふんしょう</rt></ruby>のため<ruby>目<rt>め</rt></ruby>がかゆくなるので<ruby>外出<rt>がいしゅつ</rt></ruby><ruby>時<rt>じ</rt></ruby>はマスクが<ruby>欠<rt>か</rt></ruby>かせない。",
+    "ex_en": "I like March because it feels like spring, but hay fever makes my eyes itchy, so a mask is essential when going out."
+  },
+  {
+    "id": "n3_v_1342_1",
+    "num": 1342,
+    "cat_id": 1,
+    "cat_name": "名詞 [中級重要]",
+    "cat_short": "名詞",
+    "cat_group": "中級語彙マスター",
+    "color": "blue",
+    "page": 45,
+    "word": "賞味期限",
+    "reading": "しょうみきげん",
+    "ruby": "<ruby>賞味期限<rt>しょうみきげん</rt></ruby>",
+    "meaning": "best-before date",
+    "ex_ja": "<ruby>冷蔵庫<rt>れいぞうこ</rt></ruby>の<ruby>奥<rt>おく</rt></ruby>から<ruby>出<rt>で</rt></ruby>てきたヨーグルトの<ruby>賞味<rt>しょうみ</rt></ruby><ruby>期限<rt>きげん</rt></ruby>を<ruby>確<rt>たし</rt></ruby>かめたら、まだ<ruby>三日<rt>みっか</rt></ruby>ほど<ruby>余裕<rt>よゆう</rt></ruby>があった。",
+    "ex_en": "When I checked the best-before date on the yogurt from the back of the fridge, there were still about three days left."
+  },
+  {
+    "id": "n3_v_1343_1",
+    "num": 1343,
+    "cat_id": 1,
+    "cat_name": "名詞 [中級重要]",
+    "cat_short": "名詞",
+    "cat_group": "中級語彙マスター",
+    "color": "blue",
+    "page": 45,
+    "word": "避難所",
+    "reading": "ひなんじょ",
+    "ruby": "<ruby>避難所<rt>ひなんじょ</rt></ruby>",
+    "meaning": "evacuation shelter",
+    "ex_ja": "<ruby>新<rt>あたら</rt></ruby>しい<ruby>町<rt>まち</rt></ruby>へ<ruby>引っ越<rt>ひっこ</rt></ruby>したら、まず<ruby>近<rt>ちか</rt></ruby>くの<ruby>小学校<rt>しょうがっこう</rt></ruby>など<ruby>一番<rt>いちばん</rt></ruby><ruby>近<rt>ちか</rt></ruby>い<ruby>避難所<rt>ひなんじょ</rt></ruby>の<ruby>場所<rt>ばしょ</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>しておこう。",
+    "ex_en": "After moving to a new town, make sure to first check the location of the nearest evacuation shelter, such as a local elementary school."
+  },
+  {
+    "id": "n3_v_1344_1",
+    "num": 1344,
+    "cat_id": 1,
+    "cat_name": "名詞 [中級重要]",
+    "cat_short": "名詞",
+    "cat_group": "中級語彙マスター",
+    "color": "blue",
+    "page": 45,
+    "word": "非常食",
+    "reading": "ひじょうしょく",
+    "ruby": "<ruby>非常食<rt>ひじょうしょく</rt></ruby>",
+    "meaning": "emergency food rations",
+    "ex_ja": "<ruby>我が家<rt>わがや</rt></ruby>では<ruby>災害<rt>さいがい</rt></ruby>に<ruby>備<rt>そな</rt></ruby>えて、<ruby>水<rt>みず</rt></ruby>を<ruby>入<rt>い</rt></ruby>れるだけで<ruby>食<rt>た</rt></ruby>べられるご<ruby>飯<rt>はん</rt></ruby>などの<ruby>非常食<rt>ひじょうしょく</rt></ruby>を<ruby>常備<rt>じょうび</rt></ruby>している。",
+    "ex_en": "In our household, we keep emergency food rations on hand for disasters, such as rice that can be eaten just by adding water."
+  },
+  {
+    "id": "n3_v_1345_1",
+    "num": 1345,
+    "cat_id": 1,
+    "cat_name": "名詞 [中級重要]",
+    "cat_short": "名詞",
+    "cat_group": "中級語彙マスター",
+    "color": "blue",
+    "page": 45,
+    "word": "備蓄",
+    "reading": "びちく",
+    "ruby": "<ruby>備蓄<rt>びちく</rt></ruby>",
+    "meaning": "stockpiling; emergency supplies",
+    "ex_ja": "<ruby>家族<rt>かぞく</rt></ruby><ruby>四人<rt>よにん</rt></ruby><ruby>分<rt>ぶん</rt></ruby>の<ruby>飲料<rt>いんりょう</rt></ruby><ruby>水<rt>すい</rt></ruby>と<ruby>乾電池<rt>かんでんち</rt></ruby>を<ruby>十分<rt>じゅうぶん</rt></ruby>に<ruby>備蓄<rt>びちく</rt></ruby>し、<ruby>毎年<rt>まいとし</rt></ruby><ruby>九月<rt>くがつ</rt></ruby>に<ruby>中身<rt>なかみ</rt></ruby>を<ruby>点検<rt>てんけん</rt></ruby>している。",
+    "ex_en": "We stockpile plenty of drinking water and dry-cell batteries for our family of four and inspect the supplies every September."
+  },
+  {
+    "id": "n3_v_1346_1",
+    "num": 1346,
+    "cat_id": 1,
+    "cat_name": "名詞 [中級重要]",
+    "cat_short": "名詞",
+    "cat_group": "中級語彙マスター",
+    "color": "blue",
+    "page": 45,
+    "word": "警報",
+    "reading": "けいほう",
+    "ruby": "<ruby>警報<rt>けいほう</rt></ruby>",
+    "meaning": "weather warning; official alert",
+    "ex_ja": "<ruby>朝<rt>あさ</rt></ruby>から<ruby>強<rt>つよ</rt></ruby>い<ruby>雨<rt>あめ</rt></ruby>が<ruby>続<rt>つづ</rt></ruby>いて<ruby>大雨<rt>おおあめ</rt></ruby><ruby>警報<rt>けいほう</rt></ruby>が<ruby>発表<rt>はっぴょう</rt></ruby>されたため、<ruby>今日<rt>きょう</rt></ruby>の<ruby>部<rt>ぶ</rt></ruby><ruby>活動<rt>かつどう</rt></ruby>は<ruby>中止<rt>ちゅうし</rt></ruby>になった。",
+    "ex_en": "Because heavy rain continued from morning and a heavy rain warning was issued, today's club activities were canceled."
+  },
+  {
+    "id": "n3_v_1347_1",
+    "num": 1347,
+    "cat_id": 1,
+    "cat_name": "名詞 [中級重要]",
+    "cat_short": "名詞",
+    "cat_group": "中級語彙マスター",
+    "color": "blue",
+    "page": 45,
+    "word": "緊急地震速報",
+    "reading": "きんきゅうじしんそくほう",
+    "ruby": "<ruby>緊急地震速報<rt>きんきゅうじしんそくほう</rt></ruby>",
+    "meaning": "earthquake early warning",
+    "ex_ja": "スマートフォンに<ruby>緊急地震速報<rt>きんきゅうじしんそくほう</rt></ruby>が<ruby>鳴<rt>な</rt></ruby>ったら、まず<ruby>丈夫<rt>じょうぶ</rt></ruby>な<ruby>机<rt>つくえ</rt></ruby>の<ruby>下<rt>した</rt></ruby>に<ruby>入<rt>はい</rt></ruby>って<ruby>頭<rt>あたま</rt></ruby>を<ruby>守<rt>まも</rt></ruby>ることが<ruby>大切<rt>たいせつ</rt></ruby>だ。",
+    "ex_en": "When an earthquake early warning sounds on your smartphone, it is important to first get under a sturdy desk and protect your head."
+  },
+  {
+    "id": "n3_v_1348_1",
+    "num": 1348,
+    "cat_id": 1,
+    "cat_name": "名詞 [中級重要]",
+    "cat_short": "名詞",
+    "cat_group": "中級語彙マスター",
+    "color": "blue",
+    "page": 45,
+    "word": "研修",
+    "reading": "けんしゅう",
+    "ruby": "<ruby>研修<rt>けんしゅう</rt></ruby>",
+    "meaning": "training; staff training course",
+    "ex_ja": "<ruby>入社<rt>にゅうしゃ</rt></ruby>したばかりの<ruby>四月<rt>しがつ</rt></ruby>は、ことほ<ruby>商社<rt>しょうしゃ</rt></ruby>の<ruby>本社<rt>ほんしゃ</rt></ruby>で<ruby>二<rt>に</rt></ruby><ruby>週間<rt>しゅうかん</rt></ruby>のビジネスマナー<ruby>研修<rt>けんしゅう</rt></ruby>を<ruby>受<rt>う</rt></ruby>けた。",
+    "ex_en": "In April right after joining the company, I took a two-week business etiquette training course at Kotoho Trading's headquarters."
+  },
+  {
+    "id": "n3_v_1349_1",
+    "num": 1349,
+    "cat_id": 1,
+    "cat_name": "名詞 [中級重要]",
+    "cat_short": "名詞",
+    "cat_group": "中級語彙マスター",
+    "color": "blue",
+    "page": 45,
+    "word": "請求書",
+    "reading": "せいきゅうしょ",
+    "ruby": "<ruby>請求書<rt>せいきゅうしょ</rt></ruby>",
+    "meaning": "invoice; bill",
+    "ex_ja": "<ruby>今月<rt>こんげつ</rt></ruby><ruby>分<rt>ぶん</rt></ruby>のデザイン<ruby>料<rt>りょう</rt></ruby>をまとめた<ruby>請求<rt>せいきゅう</rt></ruby><ruby>書<rt>しょ</rt></ruby>を<ruby>作成<rt>さくせい</rt></ruby>し、<ruby>経理<rt>けいり</rt></ruby>の<ruby>佐藤<rt>さとう</rt></ruby>さんに<ruby>内容<rt>ないよう</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>してもらった。",
+    "ex_en": "I prepared an invoice totaling this month's design fees and had Sato in accounting check the details."
+  },
+  {
+    "id": "n3_v_1350_1",
+    "num": 1350,
+    "cat_id": 1,
+    "cat_name": "名詞 [中級重要]",
+    "cat_short": "名詞",
+    "cat_group": "中級語彙マスター",
+    "color": "blue",
+    "page": 45,
+    "word": "担当者",
+    "reading": "たんとうしゃ",
+    "ruby": "<ruby>担当者<rt>たんとうしゃ</rt></ruby>",
+    "meaning": "person in charge",
+    "ex_ja": "<ruby>商品<rt>しょうひん</rt></ruby>の<ruby>納期<rt>のうき</rt></ruby>について<ruby>相談<rt>そうだん</rt></ruby>したいことがあるので、<ruby>営業<rt>えいぎょう</rt></ruby>の<ruby>担当<rt>たんとう</rt></ruby><ruby>者<rt>しゃ</rt></ruby>につないでいただけますか。",
+    "ex_en": "I have something to discuss regarding the product delivery date, so could you connect me to the sales representative in charge?"
+  },
+  {
+    "id": "n3_v_1351_1",
+    "num": 1351,
+    "cat_id": 1,
+    "cat_name": "名詞 [中級重要]",
+    "cat_short": "名詞",
+    "cat_group": "中級語彙マスター",
+    "color": "blue",
+    "page": 46,
+    "word": "取引先",
+    "reading": "とりひきさき",
+    "ruby": "<ruby>取引先<rt>とりひきさき</rt></ruby>",
+    "meaning": "business partner; client company",
+    "ex_ja": "<ruby>午後<rt>ごご</rt></ruby>は<ruby>大阪<rt>おおさか</rt></ruby>の<ruby>取引<rt>とりひき</rt></ruby><ruby>先<rt>さき</rt></ruby>を<ruby>訪問<rt>ほうもん</rt></ruby>して、<ruby>来月<rt>らいげつ</rt></ruby>から<ruby>発売<rt>はつばい</rt></ruby>する<ruby>新<rt>しん</rt></ruby><ruby>商品<rt>しょうひん</rt></ruby>のサンプルを<ruby>紹介<rt>しょうかい</rt></ruby>する<ruby>予定<rt>よてい</rt></ruby>だ。",
+    "ex_en": "This afternoon I plan to visit our client company in Osaka to introduce samples of the new product launching next month."
+  },
+  {
+    "id": "n3_v_1352_1",
+    "num": 1352,
+    "cat_id": 1,
+    "cat_name": "名詞 [中級重要]",
+    "cat_short": "名詞",
+    "cat_group": "中級語彙マスター",
+    "color": "blue",
+    "page": 46,
+    "word": "忘年会",
+    "reading": "ぼうねんかい",
+    "ruby": "<ruby>忘年会<rt>ぼうねんかい</rt></ruby>",
+    "meaning": "year-end party",
+    "ex_ja": "<ruby>十二月<rt>じゅうにがつ</rt></ruby>の<ruby>金曜日<rt>きんようび</rt></ruby>に<ruby>部署<rt>ぶしょ</rt></ruby>の<ruby>忘年会<rt>ぼうねんかい</rt></ruby>が<ruby>開<rt>ひら</rt></ruby>かれ、<ruby>今年<rt>ことし</rt></ruby>の<ruby>思い出<rt>おもいで</rt></ruby>を<ruby>語り合<rt>かたりあ</rt></ruby>いながら<ruby>楽<rt>たの</rt></ruby>しく<ruby>食事<rt>しょくじ</rt></ruby>をした。",
+    "ex_en": "Our department held its year-end party on a Friday in December, and we enjoyed a meal while talking about this year's memories."
   },
   {
     "id": "n3_v_0001_2",
@@ -21337,8 +21688,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "あいする",
     "ruby": "<ruby>愛<rt>あい</rt></ruby>する",
     "meaning": "to love",
-    "ex_ja": "その<ruby>画家<rt>がか</rt></ruby>は<ruby>故郷<rt>こきょう</rt></ruby>の<ruby>美<rt>うつく</rt></ruby>しい<ruby>山<rt>やま</rt></ruby>や<ruby>川<rt>かわ</rt></ruby>を<ruby>心<rt>こころ</rt></ruby>から<ruby>愛<rt>あい</rt></ruby>し、<ruby>生涯<rt>しょうがい</rt></ruby>たくさんの<ruby>風景画<rt>ふうけいが</rt></ruby>を<ruby>描<rt>えが</rt></ruby>いた。",
-    "ex_en": "The painter deeply loved the beautiful mountains and rivers of his hometown and painted many landscapes throughout his life."
+    "ex_ja": "その<ruby>画家<rt>がか</rt></ruby>は<ruby>故郷<rt>こきょう</rt></ruby>の<ruby>美<rt>うつく</rt></ruby>しい<ruby>山<rt>やま</rt></ruby>や<ruby>川<rt>かわ</rt></ruby>を<ruby>心<rt>こころ</rt></ruby>から<ruby>愛<rt>あい</rt></ruby>する<ruby>人<rt>ひと</rt></ruby>だった。",
+    "ex_en": "That painter was someone who deeply loved the beautiful mountains and rivers of his hometown."
   },
   {
     "id": "n3_v_0002_2",
@@ -21592,7 +21943,7 @@ window.JLPT_N3_VOCAB_DATA = [
     "word": "現れる",
     "reading": "あらわれる",
     "ruby": "<ruby>現<rt>あらわ</rt></ruby>れる",
-    "meaning": "(1) to appear; to come in sight; to become visible; (2) to express oneself",
+    "meaning": "to appear; to come in sight; to become visible; to express oneself",
     "ex_ja": "<ruby>雲<rt>くも</rt></ruby>の<ruby>間<rt>あいだ</rt></ruby>から<ruby>明<rt>あか</rt></ruby>るい<ruby>月<rt>つき</rt></ruby>が<ruby>現<rt>あらわ</rt></ruby>れると、<ruby>静<rt>しず</rt></ruby>かな<ruby>海<rt>うみ</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>がきれいに<ruby>光<rt>ひか</rt></ruby>った。",
     "ex_en": "When the bright moon appeared from between the clouds, the surface of the quiet sea shone beautifully."
   },
@@ -21637,22 +21988,6 @@ window.JLPT_N3_VOCAB_DATA = [
     "cat_group": "中級語彙マスター",
     "color": "emerald",
     "page": 1,
-    "word": "有る",
-    "reading": "ある",
-    "ruby": "<ruby>有<rt>あ</rt></ruby>る",
-    "meaning": "to be; to have",
-    "ex_ja": "<ruby>来月<rt>らいげつ</rt></ruby>の<ruby>土曜日<rt>どようび</rt></ruby>には<ruby>大切<rt>たいせつ</rt></ruby>な<ruby>資格<rt>しかく</rt></ruby>の<ruby>試験<rt>しけん</rt></ruby>が<ruby>有<rt>あ</rt></ruby>るので、<ruby>毎日<rt>まいにち</rt></ruby><ruby>図書館<rt>としょかん</rt></ruby>で<ruby>勉強<rt>べんきょう</rt></ruby>している。",
-    "ex_en": "Because I have an important qualification exam on a Saturday next month, I study at the library every day."
-  },
-  {
-    "id": "n3_v_0021_2",
-    "num": 21,
-    "cat_id": 2,
-    "cat_name": "動詞 [中級重要]",
-    "cat_short": "動詞",
-    "cat_group": "中級語彙マスター",
-    "color": "emerald",
-    "page": 1,
     "word": "合わせる",
     "reading": "あわせる",
     "ruby": "<ruby>合<rt>あ</rt></ruby>わせる",
@@ -21661,8 +21996,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Matching their rhythm and voices perfectly to the piano accompaniment, the choir performed a beautiful song."
   },
   {
-    "id": "n3_v_0022_2",
-    "num": 22,
+    "id": "n3_v_0021_2",
+    "num": 21,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -21677,8 +22012,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Let us count how many apples are left in the basket before going out shopping."
   },
   {
-    "id": "n3_v_0023_2",
-    "num": 23,
+    "id": "n3_v_0022_2",
+    "num": 22,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -21693,8 +22028,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "In front of the warm dishes arranged on the dining table, the whole family put their hands together and said \"Itadakimasu.\""
   },
   {
-    "id": "n3_v_0024_2",
-    "num": 24,
+    "id": "n3_v_0023_2",
+    "num": 23,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -21709,8 +22044,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "We received many sweet persimmons freshly picked from the garden from our neighbor."
   },
   {
-    "id": "n3_v_0025_2",
-    "num": 25,
+    "id": "n3_v_0024_2",
+    "num": 24,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -21725,8 +22060,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Lifting heavy luggage in an awkward posture can injure your lower back or spine, so let us be careful."
   },
   {
-    "id": "n3_v_0026_2",
-    "num": 26,
+    "id": "n3_v_0025_2",
+    "num": 25,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -21741,8 +22076,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Along the footpath leading from the trailhead at the base to the summit, lovely flowers bloom in spring."
   },
   {
-    "id": "n3_v_0027_2",
-    "num": 27,
+    "id": "n3_v_0026_2",
+    "num": 26,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -21752,13 +22087,13 @@ window.JLPT_N3_VOCAB_DATA = [
     "word": "抱く",
     "reading": "いだく",
     "ruby": "<ruby>抱<rt>いだ</rt></ruby>く",
-    "meaning": "(sl) to embrace; to hug; to harbour; to entertain",
+    "meaning": "to embrace; to hug; to harbour; to entertain",
     "ex_ja": "<ruby>彼<rt>かれ</rt></ruby>は<ruby>宇宙<rt>うちゅう</rt></ruby>に<ruby>大<rt>おお</rt></ruby>きな<ruby>関心<rt>かんしん</rt></ruby>を<ruby>抱<rt>いだ</rt></ruby>いて、<ruby>大学<rt>だいがく</rt></ruby>で<ruby>星<rt>ほし</rt></ruby>の<ruby>研究<rt>けんきゅう</rt></ruby>をしている。",
     "ex_en": "Harboring a great interest in space, he is researching stars at university."
   },
   {
-    "id": "n3_v_0028_2",
-    "num": 28,
+    "id": "n3_v_0027_2",
+    "num": 27,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -21773,8 +22108,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "To celebrate our grandparents' fiftieth wedding anniversary, all the relatives gathered together for the first time in a while."
   },
   {
-    "id": "n3_v_0029_2",
-    "num": 29,
+    "id": "n3_v_0028_2",
+    "num": 28,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -21789,8 +22124,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The consecutive holidays in May are what is called Golden Week, and many people go on trips."
   },
   {
-    "id": "n3_v_0030_2",
-    "num": 30,
+    "id": "n3_v_0029_2",
+    "num": 29,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -21800,19 +22135,19 @@ window.JLPT_N3_VOCAB_DATA = [
     "word": "伺う",
     "reading": "うかがう",
     "ruby": "<ruby>伺<rt>うかが</rt></ruby>う",
-    "meaning": "(hon) to visit; to ask; to inquire",
+    "meaning": "to visit; to ask; to inquire (humble)",
     "ex_ja": "<ruby>来週<rt>らいしゅう</rt></ruby>の<ruby>水曜日<rt>すいようび</rt></ruby>にそちらの<ruby>事務所<rt>じむしょ</rt></ruby>へ<ruby>伺<rt>うかが</rt></ruby>いますので、よろしくお<ruby>願<rt>ねが</rt></ruby>いいたします。",
     "ex_en": "I will visit your office next Wednesday, so I look forward to meeting with you."
   },
   {
-    "id": "n3_v_0031_2",
-    "num": 31,
+    "id": "n3_v_0030_2",
+    "num": 30,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
     "cat_group": "中級語彙マスター",
     "color": "emerald",
-    "page": 2,
+    "page": 1,
     "word": "受け取る",
     "reading": "うけとる",
     "ruby": "<ruby>受<rt>う</rt></ruby>け<ruby>取<rt>と</rt></ruby>る",
@@ -21821,8 +22156,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I received the package from the delivery person and signed the confirmation column with a ballpoint pen."
   },
   {
-    "id": "n3_v_0032_2",
-    "num": 32,
+    "id": "n3_v_0031_2",
+    "num": 31,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -21837,8 +22172,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "To rearrange the room, my older brother and I moved the large bookshelf over to the window."
   },
   {
-    "id": "n3_v_0033_2",
-    "num": 33,
+    "id": "n3_v_0032_2",
+    "num": 32,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -21853,8 +22188,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Without losing confidence even after losing the match, they began practicing toward their next goal."
   },
   {
-    "id": "n3_v_0034_2",
-    "num": 34,
+    "id": "n3_v_0033_2",
+    "num": 33,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -21869,8 +22204,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Such a breathtaking starry sky spread out overhead that I almost doubted my own eyes."
   },
   {
-    "id": "n3_v_0035_2",
-    "num": 35,
+    "id": "n3_v_0034_2",
+    "num": 34,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -21885,8 +22220,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "By handing out posters and flyers, we earnestly appealed to local residents about the importance of traffic safety."
   },
   {
-    "id": "n3_v_0036_2",
-    "num": 36,
+    "id": "n3_v_0035_2",
+    "num": 35,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -21901,8 +22236,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "At a summer festival stall, we enjoyed a game of shooting lined-up boxes of sweets with cork pellets."
   },
   {
-    "id": "n3_v_0037_2",
-    "num": 37,
+    "id": "n3_v_0036_2",
+    "num": 36,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -21917,8 +22252,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "After cooling the curry simmered in a large pot, I transferred it to a storage container and put it in the refrigerator."
   },
   {
-    "id": "n3_v_0038_2",
-    "num": 38,
+    "id": "n3_v_0037_2",
+    "num": 37,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -21933,8 +22268,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Seeing the brilliant move played by the master, the spectators in the hall groaned in admiration."
   },
   {
-    "id": "n3_v_0039_2",
-    "num": 39,
+    "id": "n3_v_0038_2",
+    "num": 38,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -21949,8 +22284,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Just as I was about to eat bread on a park bench, a bird swooped down from the sky and snatched it away."
   },
   {
-    "id": "n3_v_0040_2",
-    "num": 40,
+    "id": "n3_v_0039_2",
+    "num": 39,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -21965,8 +22300,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I want to do my best with all my strength so as not to betray the expectations of the teammates who trusted me."
   },
   {
-    "id": "n3_v_0041_2",
-    "num": 41,
+    "id": "n3_v_0040_2",
+    "num": 40,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -21981,8 +22316,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The strawberry cake at that shop is hugely popular and reportedly sells out completely during the morning."
   },
   {
-    "id": "n3_v_0042_2",
-    "num": 42,
+    "id": "n3_v_0041_2",
+    "num": 41,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -21997,8 +22332,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Using colored pencils across the whole sheet of drawing paper, I drew a picture of the sea I visited with my family during summer vacation."
   },
   {
-    "id": "n3_v_0043_2",
-    "num": 43,
+    "id": "n3_v_0042_2",
+    "num": 42,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -22013,8 +22348,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "By actually visiting the site in person to gather material, I gained valuable knowledge that could not be learned from books."
   },
   {
-    "id": "n3_v_0044_2",
-    "num": 44,
+    "id": "n3_v_0043_2",
+    "num": 43,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -22029,8 +22364,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "To catch up with the group of friends who departed ahead of us, we increased our walking pace a bit."
   },
   {
-    "id": "n3_v_0045_2",
-    "num": 45,
+    "id": "n3_v_0044_2",
+    "num": 44,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -22045,8 +22380,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The sight of the puppy energetically chasing the ball rolling across the meadow was adorable."
   },
   {
-    "id": "n3_v_0046_2",
-    "num": 46,
+    "id": "n3_v_0045_2",
+    "num": 45,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -22061,8 +22396,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "So that we can meet our customers' wishes, we have prepared three kinds of dishes."
   },
   {
-    "id": "n3_v_0047_2",
-    "num": 47,
+    "id": "n3_v_0046_2",
+    "num": 46,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -22077,8 +22412,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "After finishing all of today's work, I stopped by a bookstore on my way home and bought a magazine."
   },
   {
-    "id": "n3_v_0048_2",
-    "num": 48,
+    "id": "n3_v_0047_2",
+    "num": 47,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -22093,8 +22428,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When I opened the curtains on a winter morning, the lawn in the garden was completely covered with pure white frost."
   },
   {
-    "id": "n3_v_0049_2",
-    "num": 49,
+    "id": "n3_v_0048_2",
+    "num": 48,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -22109,8 +22444,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "To commemorate the retirement of the teacher who helped us for many years, our whole class presented a fountain pen we chose together."
   },
   {
-    "id": "n3_v_0050_2",
-    "num": 50,
+    "id": "n3_v_0049_2",
+    "num": 49,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -22125,8 +22460,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Scientists are investigating the cause of why such a mysterious phenomenon occurs."
   },
   {
-    "id": "n3_v_0051_2",
-    "num": 51,
+    "id": "n3_v_0050_2",
+    "num": 50,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -22141,8 +22476,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "After many years of research bore fruit, we were finally able to achieve great results."
   },
   {
-    "id": "n3_v_0052_2",
-    "num": 52,
+    "id": "n3_v_0051_2",
+    "num": 51,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -22157,8 +22492,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Since the sky has suddenly grown dark, it will probably rain starting in the evening."
   },
   {
-    "id": "n3_v_0053_2",
-    "num": 53,
+    "id": "n3_v_0052_2",
+    "num": 52,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -22173,8 +22508,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Without fearing failure, let's first try doing something new on our own."
   },
   {
-    "id": "n3_v_0054_2",
-    "num": 54,
+    "id": "n3_v_0053_2",
+    "num": 53,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -22189,8 +22524,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The performance of this new machine is by no means inferior when compared to previous products."
   },
   {
-    "id": "n3_v_0055_2",
-    "num": 55,
+    "id": "n3_v_0054_2",
+    "num": 54,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -22205,8 +22540,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "In places where the river current is fast, you must be very careful not to drown in the water."
   },
   {
-    "id": "n3_v_0056_2",
-    "num": 56,
+    "id": "n3_v_0055_2",
+    "num": 55,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -22221,24 +22556,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Since my younger sister passed her university exam, the whole family said congratulations to her."
   },
   {
-    "id": "n3_v_0057_2",
-    "num": 57,
-    "cat_id": 2,
-    "cat_name": "動詞 [中級重要]",
-    "cat_short": "動詞",
-    "cat_group": "中級語彙マスター",
-    "color": "emerald",
-    "page": 2,
-    "word": "お目に掛かる",
-    "reading": "おめにかかる",
-    "ruby": "お<ruby>目<rt>め</rt></ruby>に<ruby>掛<rt>か</rt></ruby>かる",
-    "meaning": "meet ~, see ~",
-    "ex_ja": "<ruby>来週<rt>らいしゅう</rt></ruby>のパーティーで、また<ruby>先生<rt>せんせい</rt></ruby>にお<ruby>目<rt>め</rt></ruby>に<ruby>掛<rt>か</rt></ruby>かれるのを<ruby>楽<rt>たの</rt></ruby>しみにしています。",
-    "ex_en": "I am looking forward to being able to see you again at next week's party."
-  },
-  {
-    "id": "n3_v_0058_2",
-    "num": 58,
+    "id": "n3_v_0056_2",
+    "num": 56,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -22253,8 +22572,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Lack of sleep exerts a bad influence on your physical health, so you should go to bed early."
   },
   {
-    "id": "n3_v_0059_2",
-    "num": 59,
+    "id": "n3_v_0057_2",
+    "num": 57,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -22269,8 +22588,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I will be at home all morning tomorrow, so please call me anytime."
   },
   {
-    "id": "n3_v_0060_2",
-    "num": 60,
+    "id": "n3_v_0058_2",
+    "num": 58,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -22285,14 +22604,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Everyone helped to unload the heavy luggage from the car."
   },
   {
-    "id": "n3_v_0061_2",
-    "num": 61,
+    "id": "n3_v_0059_2",
+    "num": 59,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
     "cat_group": "中級語彙マスター",
     "color": "emerald",
-    "page": 3,
+    "page": 2,
     "word": "降ろす",
     "reading": "おろす",
     "ruby": "<ruby>降<rt>お</rt></ruby>ろす",
@@ -22301,14 +22620,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I stopped the car in front of the station and unloaded all the heavy luggage from the trunk."
   },
   {
-    "id": "n3_v_0062_2",
-    "num": 62,
+    "id": "n3_v_0060_2",
+    "num": 60,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
     "cat_group": "中級語彙マスター",
     "color": "emerald",
-    "page": 3,
+    "page": 2,
     "word": "飼う",
     "reading": "かう",
     "ruby": "<ruby>飼<rt>か</rt></ruby>う",
@@ -22317,8 +22636,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "At our house, we have been keeping one small white dog since three years ago."
   },
   {
-    "id": "n3_v_0063_2",
-    "num": 63,
+    "id": "n3_v_0061_2",
+    "num": 61,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -22333,8 +22652,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "To freshen the air in the room, I make a point of opening the window right after waking up in the morning."
   },
   {
-    "id": "n3_v_0064_2",
-    "num": 64,
+    "id": "n3_v_0062_2",
+    "num": 62,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -22349,8 +22668,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Since the kitchen lightbulb burned out, I replaced it with a new one and brightened the room."
   },
   {
-    "id": "n3_v_0065_2",
-    "num": 65,
+    "id": "n3_v_0063_2",
+    "num": 63,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -22365,8 +22684,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because I was holding large packages in both arms, I could not open the door by myself."
   },
   {
-    "id": "n3_v_0066_2",
-    "num": 66,
+    "id": "n3_v_0064_2",
+    "num": 64,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -22381,8 +22700,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When I walk from my home to the station, it takes about twenty minutes."
   },
   {
-    "id": "n3_v_0067_2",
-    "num": 67,
+    "id": "n3_v_0065_2",
+    "num": 65,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -22397,8 +22716,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Since more people catch colds in winter, I make sure never to skip washing my hands."
   },
   {
-    "id": "n3_v_0068_2",
-    "num": 68,
+    "id": "n3_v_0066_2",
+    "num": 66,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -22413,8 +22732,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When I looked up at the night sky after the rain, countless stars were shining beautifully."
   },
   {
-    "id": "n3_v_0069_2",
-    "num": 69,
+    "id": "n3_v_0067_2",
+    "num": 67,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -22429,8 +22748,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The number of books that can be borrowed at one time at this library is limited to five per person."
   },
   {
-    "id": "n3_v_0070_2",
-    "num": 70,
+    "id": "n3_v_0068_2",
+    "num": 68,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -22445,8 +22764,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "So that my mother's birthday present would not be found, I quietly hid it in the back of the closet."
   },
   {
-    "id": "n3_v_0071_2",
-    "num": 71,
+    "id": "n3_v_0069_2",
+    "num": 69,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -22461,8 +22780,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When the sun hid behind the thick clouds, the surroundings suddenly became cool."
   },
   {
-    "id": "n3_v_0072_2",
-    "num": 72,
+    "id": "n3_v_0070_2",
+    "num": 70,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -22477,8 +22796,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "My hand slipped while I was washing the dishes, and the edge of my favorite cup chipped."
   },
   {
-    "id": "n3_v_0073_2",
-    "num": 73,
+    "id": "n3_v_0071_2",
+    "num": 71,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -22493,8 +22812,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "On the weekend, the whole family gathered around the dining table and happily ate warm hot-pot dishes."
   },
   {
-    "id": "n3_v_0074_2",
-    "num": 74,
+    "id": "n3_v_0072_2",
+    "num": 72,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -22509,8 +22828,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Before getting on the excursion bus, the teacher counted the number of students one by one."
   },
   {
-    "id": "n3_v_0075_2",
-    "num": 75,
+    "id": "n3_v_0073_2",
+    "num": 73,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -22525,8 +22844,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "My grandfather happily told us about his memories of traveling around the world when he was young."
   },
   {
-    "id": "n3_v_0076_2",
-    "num": 76,
+    "id": "n3_v_0074_2",
+    "num": 74,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -22541,8 +22860,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The garden flowers she had raised with great care withered away, and my grandmother was very sad."
   },
   {
-    "id": "n3_v_0077_2",
-    "num": 77,
+    "id": "n3_v_0075_2",
+    "num": 75,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -22557,8 +22876,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Since the sunlight outside was very strong, I put my hat on deeply before going out."
   },
   {
-    "id": "n3_v_0078_2",
-    "num": 78,
+    "id": "n3_v_0076_2",
+    "num": 76,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -22573,8 +22892,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I don't mind if my clothes get a little dirty, so I want you to help me weed the garden."
   },
   {
-    "id": "n3_v_0079_2",
-    "num": 79,
+    "id": "n3_v_0077_2",
+    "num": 77,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -22589,8 +22908,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because the lawn in the garden grew quite a bit during the summer, I mowed it neatly on Sunday morning."
   },
   {
-    "id": "n3_v_0080_2",
-    "num": 80,
+    "id": "n3_v_0078_2",
+    "num": 78,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -22605,8 +22924,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Seeing a puppy lost in the rain, I felt sorry for it and brought it home."
   },
   {
-    "id": "n3_v_0081_2",
-    "num": 81,
+    "id": "n3_v_0079_2",
+    "num": 79,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -22621,8 +22940,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I felt sorry for the little boy crying after dropping his sweets, so I shared a new one with him."
   },
   {
-    "id": "n3_v_0082_2",
-    "num": 82,
+    "id": "n3_v_0080_2",
+    "num": 80,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -22637,8 +22956,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The morning and evening breeze is gradually getting colder, and I can feel autumn approaching on my skin."
   },
   {
-    "id": "n3_v_0083_2",
-    "num": 83,
+    "id": "n3_v_0081_2",
+    "num": 81,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -22653,8 +22972,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "We gathered materials regarding nature conservation and discussed them with the whole class."
   },
   {
-    "id": "n3_v_0084_2",
-    "num": 84,
+    "id": "n3_v_0082_2",
+    "num": 82,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -22669,8 +22988,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Thanks to the medicine I got at the hospital working well, my sore throat was completely cured."
   },
   {
-    "id": "n3_v_0085_2",
-    "num": 85,
+    "id": "n3_v_0083_2",
+    "num": 83,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -22685,8 +23004,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "From the time I left home until I arrived at the station, I did not notice at all that I had forgotten my wallet."
   },
   {
-    "id": "n3_v_0086_2",
-    "num": 86,
+    "id": "n3_v_0084_2",
+    "num": 84,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -22701,8 +23020,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because these shoes are light and easy to walk in, I have liked and worn them ever since I bought them."
   },
   {
-    "id": "n3_v_0087_2",
-    "num": 87,
+    "id": "n3_v_0085_2",
+    "num": 85,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -22717,8 +23036,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "It is important not to dislike hard work and to do it carefully until the end."
   },
   {
-    "id": "n3_v_0088_2",
-    "num": 88,
+    "id": "n3_v_0086_2",
+    "num": 86,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -22728,13 +23047,13 @@ window.JLPT_N3_VOCAB_DATA = [
     "word": "切れる",
     "reading": "きれる",
     "ruby": "<ruby>切<rt>き</rt></ruby>れる",
-    "meaning": "(1) to cut well; to be sharp; (2) to break (off)",
+    "meaning": "to cut well; to be sharp; to break (off)",
     "ex_ja": "この<ruby>包丁<rt>ほうちょう</rt></ruby>はとてもよく<ruby>切<rt>き</rt></ruby>れるので、<ruby>料理<rt>りょうり</rt></ruby>をするときは<ruby>指<rt>ゆび</rt></ruby>に<ruby>気<rt>き</rt></ruby>をつけてください。",
     "ex_en": "This kitchen knife cuts very well, so please be careful with your fingers when cooking."
   },
   {
-    "id": "n3_v_0089_2",
-    "num": 89,
+    "id": "n3_v_0087_2",
+    "num": 87,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -22744,13 +23063,13 @@ window.JLPT_N3_VOCAB_DATA = [
     "word": "食う",
     "reading": "くう",
     "ruby": "<ruby>食<rt>く</rt></ruby>う",
-    "meaning": "(male) (vulg) to eat",
+    "meaning": "to eat (casual/rough)",
     "ex_ja": "<ruby>運動<rt>うんどう</rt></ruby>した<ruby>後<rt>あと</rt></ruby>でお<ruby>腹<rt>なか</rt></ruby>がとても<ruby>空<rt>す</rt></ruby>いていたので、<ruby>大盛<rt>おおも</rt></ruby>りのご<ruby>飯<rt>はん</rt></ruby>をあっという<ruby>間<rt>ま</rt></ruby>に<ruby>食<rt>く</rt></ruby>った。",
     "ex_en": "Because I was very hungry after exercising, I ate a large bowl of rice in no time."
   },
   {
-    "id": "n3_v_0090_2",
-    "num": 90,
+    "id": "n3_v_0088_2",
+    "num": 88,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -22765,14 +23084,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "In summer, food goes bad quickly, so you must put it in the refrigerator right after buying it."
   },
   {
-    "id": "n3_v_0091_2",
-    "num": 91,
+    "id": "n3_v_0089_2",
+    "num": 89,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
     "cat_group": "中級語彙マスター",
     "color": "emerald",
-    "page": 4,
+    "page": 3,
     "word": "下さる",
     "reading": "くださる",
     "ruby": "<ruby>下<rt>くだ</rt></ruby>さる",
@@ -22781,14 +23100,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The teacher kindly explained the answer to my question in very easy-to-understand words."
   },
   {
-    "id": "n3_v_0092_2",
-    "num": 92,
+    "id": "n3_v_0090_2",
+    "num": 90,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
     "cat_group": "中級語彙マスター",
     "color": "emerald",
-    "page": 4,
+    "page": 3,
     "word": "組む",
     "reading": "くむ",
     "ruby": "<ruby>組<rt>く</rt></ruby>む",
@@ -22797,8 +23116,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "To move forward with preparations for the school festival, everyone in the class put together a detailed schedule."
   },
   {
-    "id": "n3_v_0093_2",
-    "num": 93,
+    "id": "n3_v_0091_2",
+    "num": 91,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -22813,8 +23132,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "In the future, I want to move to a quiet town rich in nature and live at a leisurely pace."
   },
   {
-    "id": "n3_v_0094_2",
-    "num": 94,
+    "id": "n3_v_0092_2",
+    "num": 92,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -22829,8 +23148,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "So as not to repeat the same calculation mistake, I reviewed my work twice before submitting it."
   },
   {
-    "id": "n3_v_0095_2",
-    "num": 95,
+    "id": "n3_v_0093_2",
+    "num": 93,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -22845,8 +23164,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because the train was delayed, my schedule for the day went completely awry and I could not make the appointment on time."
   },
   {
-    "id": "n3_v_0096_2",
-    "num": 96,
+    "id": "n3_v_0094_2",
+    "num": 94,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -22861,8 +23180,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I had been suffering from an unexplained headache for days, but I finally felt better after taking medicine."
   },
   {
-    "id": "n3_v_0097_2",
-    "num": 97,
+    "id": "n3_v_0095_2",
+    "num": 95,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -22877,8 +23196,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Since the flavor of the soup was a bit weak, I added just a pinch of salt and stirred it."
   },
   {
-    "id": "n3_v_0098_2",
-    "num": 98,
+    "id": "n3_v_0096_2",
+    "num": 96,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -22893,8 +23212,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Our pet dog held a branch that had fallen in the garden in its mouth and happily ran over to us."
   },
   {
-    "id": "n3_v_0099_2",
-    "num": 99,
+    "id": "n3_v_0097_2",
+    "num": 97,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -22909,8 +23228,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Three new members will join starting next month, making the team even livelier."
   },
   {
-    "id": "n3_v_0100_2",
-    "num": 100,
+    "id": "n3_v_0098_2",
+    "num": 98,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -22925,8 +23244,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "This summer, days with temperatures exceeding thirty-five degrees continued, and it was very hot."
   },
   {
-    "id": "n3_v_0101_2",
-    "num": 101,
+    "id": "n3_v_0099_2",
+    "num": 99,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -22941,8 +23260,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because the temperature dropped below freezing last night, the water in the bucket in the yard was completely frozen."
   },
   {
-    "id": "n3_v_0102_2",
-    "num": 102,
+    "id": "n3_v_0100_2",
+    "num": 100,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -22957,8 +23276,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "To safely get through the severely cold winter, we prepared plenty of firewood and food in advance."
   },
   {
-    "id": "n3_v_0103_2",
-    "num": 103,
+    "id": "n3_v_0101_2",
+    "num": 101,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -22973,8 +23292,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Depending on the country or region, dining manners and lifestyle customs can differ greatly."
   },
   {
-    "id": "n3_v_0104_2",
-    "num": 104,
+    "id": "n3_v_0102_2",
+    "num": 102,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -22989,8 +23308,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because I had an unavoidable errand on the weekend, I declined a dinner invitation from my friend."
   },
   {
-    "id": "n3_v_0105_2",
-    "num": 105,
+    "id": "n3_v_0103_2",
+    "num": 103,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -23005,8 +23324,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Rather than sweet snacks, my grandfather prefers and often has astringent Japanese tea and rice crackers."
   },
   {
-    "id": "n3_v_0106_2",
-    "num": 106,
+    "id": "n3_v_0104_2",
+    "num": 104,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -23021,8 +23340,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Feeling as though my name had been called from behind, I stopped and slowly looked back."
   },
   {
-    "id": "n3_v_0107_2",
-    "num": 107,
+    "id": "n3_v_0105_2",
+    "num": 105,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -23037,8 +23356,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "On the slope that had become icy and slippery with snow, I walked carefully so as not to fall down."
   },
   {
-    "id": "n3_v_0108_2",
-    "num": 108,
+    "id": "n3_v_0106_2",
+    "num": 106,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -23053,8 +23372,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I went against my parents' wishes and started living alone, and I came to understand how hard housework is."
   },
   {
-    "id": "n3_v_0109_2",
-    "num": 109,
+    "id": "n3_v_0107_2",
+    "num": 107,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -23069,8 +23388,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "To get my friend on the opposite sidewalk to notice me, I shouted in a loud voice while waving my hand."
   },
   {
-    "id": "n3_v_0110_2",
-    "num": 110,
+    "id": "n3_v_0108_2",
+    "num": 108,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -23080,13 +23399,13 @@ window.JLPT_N3_VOCAB_DATA = [
     "word": "避ける",
     "reading": "さける",
     "ruby": "<ruby>避<rt>さ</rt></ruby>ける",
-    "meaning": "(1) to avoid (physical contact ); (2) to ward off; to avert",
+    "meaning": "to avoid (physical contact ); to ward off; to avert",
     "ex_ja": "<ruby>朝<rt>あさ</rt></ruby>の<ruby>道路<rt>どうろ</rt></ruby>の<ruby>混雑<rt>こんざつ</rt></ruby>を<ruby>避<rt>さ</rt></ruby>けるために、いつもより<ruby>三十分<rt>さんじゅっぷん</rt></ruby><ruby>早<rt>はや</rt></ruby>く<ruby>家<rt>いえ</rt></ruby>を<ruby>出<rt>で</rt></ruby>ることにした。",
     "ex_en": "To avoid the morning road congestion, I decided to leave home thirty minutes earlier than usual."
   },
   {
-    "id": "n3_v_0111_2",
-    "num": 111,
+    "id": "n3_v_0109_2",
+    "num": 109,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -23101,8 +23420,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "So that the young tree would not be blown down by the strong wind, we set up a thick pole and supported it firmly."
   },
   {
-    "id": "n3_v_0112_2",
-    "num": 112,
+    "id": "n3_v_0110_2",
+    "num": 110,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -23117,8 +23436,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Pointing at the red mark on the map with my finger, I carefully explained the directions from the station."
   },
   {
-    "id": "n3_v_0113_2",
-    "num": 113,
+    "id": "n3_v_0111_2",
+    "num": 111,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -23128,13 +23447,13 @@ window.JLPT_N3_VOCAB_DATA = [
     "word": "誘う",
     "reading": "さそう",
     "ruby": "<ruby>誘<rt>さそ</rt></ruby>う",
-    "meaning": "(1) to invite; to ask; (2) to tempt; to lure; to induce",
+    "meaning": "to invite; to ask; to tempt; to lure; to induce",
     "ex_ja": "<ruby>天気<rt>てんき</rt></ruby>がとてもよかったので、<ruby>近所<rt>きんじょ</rt></ruby>の<ruby>友達<rt>ともだち</rt></ruby>を<ruby>誘<rt>さそ</rt></ruby>って<ruby>公園<rt>こうえん</rt></ruby>へ<ruby>散歩<rt>さんぽ</rt></ruby>に<ruby>出<rt>で</rt></ruby>かけた。",
     "ex_en": "Because the weather was very nice, I invited a friend from the neighborhood and went out for a walk in the park."
   },
   {
-    "id": "n3_v_0114_2",
-    "num": 114,
+    "id": "n3_v_0112_2",
+    "num": 112,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -23149,8 +23468,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I was awakened by the loud sound of the alarm clock, got up right away, and opened the curtains."
   },
   {
-    "id": "n3_v_0115_2",
-    "num": 115,
+    "id": "n3_v_0113_2",
+    "num": 113,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -23165,8 +23484,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because of the voices of small birds chirping outside the window, I woke up earlier than usual this morning."
   },
   {
-    "id": "n3_v_0116_2",
-    "num": 116,
+    "id": "n3_v_0114_2",
+    "num": 114,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -23181,8 +23500,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "In the sky after the typhoon had passed away, a clear blue sky without a single cloud spread out."
   },
   {
-    "id": "n3_v_0117_2",
-    "num": 117,
+    "id": "n3_v_0115_2",
+    "num": 115,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -23197,8 +23516,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The children who were running around inside the library were being strictly scolded by the staff member."
   },
   {
-    "id": "n3_v_0118_2",
-    "num": 118,
+    "id": "n3_v_0116_2",
+    "num": 116,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -23213,8 +23532,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Sitting on the sandy beach, I watched the evening sun slowly sink into the western sea until the very end."
   },
   {
-    "id": "n3_v_0119_2",
-    "num": 119,
+    "id": "n3_v_0117_2",
+    "num": 117,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -23229,8 +23548,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When a disaster occurs, it is important to act in accordance with the staff's instructions without panicking."
   },
   {
-    "id": "n3_v_0120_2",
-    "num": 120,
+    "id": "n3_v_0118_2",
+    "num": 118,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -23245,14 +23564,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I decided to pay for the meal at the restaurant by card instead of cash at the register."
   },
   {
-    "id": "n3_v_0121_2",
-    "num": 121,
+    "id": "n3_v_0119_2",
+    "num": 119,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
     "cat_group": "中級語彙マスター",
     "color": "emerald",
-    "page": 5,
+    "page": 4,
     "word": "示す",
     "reading": "しめす",
     "ruby": "<ruby>示<rt>しめ</rt></ruby>す",
@@ -23261,24 +23580,24 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "We turned the data collected from the survey into a graph and clearly showed the results of the investigation."
   },
   {
-    "id": "n3_v_0122_2",
-    "num": 122,
+    "id": "n3_v_0120_2",
+    "num": 120,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
     "cat_group": "中級語彙マスター",
     "color": "emerald",
-    "page": 5,
+    "page": 4,
     "word": "占める",
     "reading": "しめる",
     "ruby": "<ruby>占<rt>し</rt></ruby>める",
-    "meaning": "(1) to comprise; to account for; to make up (of); (2) to hold; to occupy",
+    "meaning": "to comprise; to account for; to make up (of); to hold; to occupy",
     "ex_ja": "<ruby>食費<rt>しょくひ</rt></ruby>と<ruby>家賃<rt>やちん</rt></ruby>だけで、<ruby>毎月<rt>まいつき</rt></ruby>の<ruby>生活費<rt>せいかつひ</rt></ruby>の<ruby>半分<rt>はんぶん</rt></ruby><ruby>以上<rt>いじょう</rt></ruby>を<ruby>占<rt>し</rt></ruby>めている。",
     "ex_en": "Food expenses and rent alone account for more than half of my monthly living expenses."
   },
   {
-    "id": "n3_v_0123_2",
-    "num": 123,
+    "id": "n3_v_0121_2",
+    "num": 121,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -23293,8 +23612,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "With a high school friend I met for the first time in a long while, I chatted happily at a coffee shop for three hours."
   },
   {
-    "id": "n3_v_0124_2",
-    "num": 124,
+    "id": "n3_v_0122_2",
+    "num": 122,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -23309,8 +23628,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because several problems arose while moving forward with the plan, we had to review the schedule."
   },
   {
-    "id": "n3_v_0125_2",
-    "num": 125,
+    "id": "n3_v_0123_2",
+    "num": 123,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -23325,8 +23644,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "No matter how difficult the goal is, I want to believe in my own strength and continue making an effort until the end."
   },
   {
-    "id": "n3_v_0126_2",
-    "num": 126,
+    "id": "n3_v_0124_2",
+    "num": 124,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -23336,13 +23655,13 @@ window.JLPT_N3_VOCAB_DATA = [
     "word": "空く",
     "reading": "すく",
     "ruby": "<ruby>空<rt>す</rt></ruby>く",
-    "meaning": "(1) to open; to become empty; (2) to be less crowded",
+    "meaning": "to open; to become empty; to be less crowded",
     "ex_ja": "<ruby>昼休<rt>ひるやす</rt></ruby>みの<ruby>時間<rt>じかん</rt></ruby>を<ruby>過<rt>す</rt></ruby>ぎると、この<ruby>食堂<rt>しょくどう</rt></ruby>もだんだん<ruby>空<rt>す</rt></ruby>いてきて<ruby>座<rt>すわ</rt></ruby>りやすくなる。",
     "ex_en": "Once the lunch break hour passes, this cafeteria gradually becomes less crowded and easier to find a seat in."
   },
   {
-    "id": "n3_v_0127_2",
-    "num": 127,
+    "id": "n3_v_0125_2",
+    "num": 125,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -23357,8 +23676,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "A kind person nearby safely rescued the small cat that had fallen into the river and was in trouble."
   },
   {
-    "id": "n3_v_0128_2",
-    "num": 128,
+    "id": "n3_v_0126_2",
+    "num": 126,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -23373,8 +23692,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "She excels in musical talent and has received many awards since she was young."
   },
   {
-    "id": "n3_v_0129_2",
-    "num": 129,
+    "id": "n3_v_0127_2",
+    "num": 127,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -23389,8 +23708,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "During summer vacation, I stayed at my grandmother's house near the sea and spent a quiet time."
   },
   {
-    "id": "n3_v_0130_2",
-    "num": 130,
+    "id": "n3_v_0128_2",
+    "num": 128,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -23405,8 +23724,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "This seasonal cake recommended by the shop clerk was not too sweet and was very delicious."
   },
   {
-    "id": "n3_v_0131_2",
-    "num": 131,
+    "id": "n3_v_0129_2",
+    "num": 129,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -23421,8 +23740,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "So that we will be in time for next month's presentation, we are advancing preparations little by little every day."
   },
   {
-    "id": "n3_v_0132_2",
-    "num": 132,
+    "id": "n3_v_0130_2",
+    "num": 130,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -23437,8 +23756,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "After finishing all my homework by evening, I watched a movie at ease after dinner."
   },
   {
-    "id": "n3_v_0133_2",
-    "num": 133,
+    "id": "n3_v_0131_2",
+    "num": 131,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -23453,8 +23772,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The air at the top of the mountain was very clear, and we could clearly see the view of the distant town."
   },
   {
-    "id": "n3_v_0134_2",
-    "num": 134,
+    "id": "n3_v_0132_2",
+    "num": 132,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -23469,8 +23788,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I heard that having this old watch repaired costs about ten thousand yen."
   },
   {
-    "id": "n3_v_0135_2",
-    "num": 135,
+    "id": "n3_v_0133_2",
+    "num": 133,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -23485,8 +23804,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Instead of harshly blaming the person who failed, let us think together about what should be done next."
   },
   {
-    "id": "n3_v_0136_2",
-    "num": 136,
+    "id": "n3_v_0134_2",
+    "num": 134,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -23501,8 +23820,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Just as you say, I think so too—that we should take some time to think rather than deciding in a hurry."
   },
   {
-    "id": "n3_v_0137_2",
-    "num": 137,
+    "id": "n3_v_0135_2",
+    "num": 135,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -23517,8 +23836,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Thanks to watering them every day, the tomato seeds planted in spring grew big."
   },
   {
-    "id": "n3_v_0138_2",
-    "num": 138,
+    "id": "n3_v_0136_2",
+    "num": 136,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -23533,8 +23852,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "So that we won't be in trouble whenever a big earthquake occurs, we keep water and emergency food at home."
   },
   {
-    "id": "n3_v_0139_2",
-    "num": 139,
+    "id": "n3_v_0137_2",
+    "num": 137,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -23549,8 +23868,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I thought about the answer to the teacher's question and wrote it in my notebook."
   },
   {
-    "id": "n3_v_0140_2",
-    "num": 140,
+    "id": "n3_v_0138_2",
+    "num": 138,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -23565,8 +23884,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Last night's strong wind blew down all the bicycles that had been placed in the corner of the yard."
   },
   {
-    "id": "n3_v_0141_2",
-    "num": 141,
+    "id": "n3_v_0139_2",
+    "num": 139,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -23581,8 +23900,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I checked the station timetable once more to make sure there was no mistake about the train's departure time."
   },
   {
-    "id": "n3_v_0142_2",
-    "num": 142,
+    "id": "n3_v_0140_2",
+    "num": 140,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -23597,8 +23916,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Seeing a person having trouble on the stairs with heavy luggage, I immediately helped them."
   },
   {
-    "id": "n3_v_0143_2",
-    "num": 143,
+    "id": "n3_v_0141_2",
+    "num": 141,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -23613,8 +23932,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Aiming for the championship, the players competed with all their might without giving up until the final minute."
   },
   {
-    "id": "n3_v_0144_2",
-    "num": 144,
+    "id": "n3_v_0142_2",
+    "num": 142,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -23629,24 +23948,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Before entering the room, please be sure to knock lightly on the door twice and then call out."
   },
   {
-    "id": "n3_v_0145_2",
-    "num": 145,
-    "cat_id": 2,
-    "cat_name": "動詞 [中級重要]",
-    "cat_short": "動詞",
-    "cat_group": "中級語彙マスター",
-    "color": "emerald",
-    "page": 5,
-    "word": "立ち上がる",
-    "reading": "たちあがる",
-    "ruby": "<ruby>立<rt>た</rt></ruby>ち<ruby>上<rt>あ</rt></ruby>がる",
-    "meaning": "to stand up",
-    "ex_ja": "<ruby>名前<rt>なまえ</rt></ruby>を<ruby>呼<rt>よ</rt></ruby>ばれた<ruby>生徒<rt>せいと</rt></ruby>は、<ruby>椅子<rt>いす</rt></ruby>から<ruby>立<rt>た</rt></ruby>ち<ruby>上<rt>あ</rt></ruby>がってはっきりと<ruby>返事<rt>へんじ</rt></ruby>をした。",
-    "ex_en": "The student whose name was called stood up from their chair and answered clearly."
-  },
-  {
-    "id": "n3_v_0146_2",
-    "num": 146,
+    "id": "n3_v_0143_2",
+    "num": 143,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -23661,8 +23964,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "After continuing to walk up the mountain path for hours, we finally managed to reach the summit before noon."
   },
   {
-    "id": "n3_v_0147_2",
-    "num": 147,
+    "id": "n3_v_0144_2",
+    "num": 144,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -23677,8 +23980,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "For the sake of my health, I decided to completely cut off the habit of eating sweet snacks late at night."
   },
   {
-    "id": "n3_v_0148_2",
-    "num": 148,
+    "id": "n3_v_0145_2",
+    "num": 145,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -23693,8 +23996,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Five years have passed in the blink of an eye since I moved to this town."
   },
   {
-    "id": "n3_v_0149_2",
-    "num": 149,
+    "id": "n3_v_0146_2",
+    "num": 146,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -23709,8 +24012,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "At dinner today, I tried out the newly devised recipe to see if it would go well."
   },
   {
-    "id": "n3_v_0150_2",
-    "num": 150,
+    "id": "n3_v_0147_2",
+    "num": 147,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -23725,14 +24028,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Instead of always relying only on my parents, I want to make my own decisions about my own affairs."
   },
   {
-    "id": "n3_v_0151_2",
-    "num": 151,
+    "id": "n3_v_0148_2",
+    "num": 148,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
     "cat_group": "中級語彙マスター",
     "color": "emerald",
-    "page": 6,
+    "page": 5,
     "word": "単なる",
     "reading": "たんなる",
     "ruby": "<ruby>単<rt>たん</rt></ruby>なる",
@@ -23741,14 +24044,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "That's just a mere rumor, so there's no need to worry too much."
   },
   {
-    "id": "n3_v_0152_2",
-    "num": 152,
+    "id": "n3_v_0149_2",
+    "num": 149,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
     "cat_group": "中級語彙マスター",
     "color": "emerald",
-    "page": 6,
+    "page": 5,
     "word": "黙る",
     "reading": "だまる",
     "ruby": "<ruby>黙<rt>だま</rt></ruby>る",
@@ -23757,14 +24060,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When the teacher entered the classroom, the students who had been talking until then fell silent all at once."
   },
   {
-    "id": "n3_v_0153_2",
-    "num": 153,
+    "id": "n3_v_0150_2",
+    "num": 150,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
     "cat_group": "中級語彙マスター",
     "color": "emerald",
-    "page": 6,
+    "page": 5,
     "word": "通じる",
     "reading": "つうじる",
     "ruby": "<ruby>通<rt>つう</rt></ruby>じる",
@@ -23773,8 +24076,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Even though we could not communicate well in words, I was able to convey my feelings with a smile and gestures."
   },
   {
-    "id": "n3_v_0154_2",
-    "num": 154,
+    "id": "n3_v_0151_2",
+    "num": 151,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -23789,8 +24092,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I got caught in a sudden evening shower and took shelter under the station roof for a while."
   },
   {
-    "id": "n3_v_0155_2",
-    "num": 155,
+    "id": "n3_v_0152_2",
+    "num": 152,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -23805,8 +24108,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "So as not to fall inside the swaying bus, I firmly grasped the nearby handrail with my hand."
   },
   {
-    "id": "n3_v_0156_2",
-    "num": 156,
+    "id": "n3_v_0153_2",
+    "num": 153,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -23821,8 +24124,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "After graduating from university, it was decided that I would return to my hometown and take a job as an elementary school teacher."
   },
   {
-    "id": "n3_v_0157_2",
-    "num": 157,
+    "id": "n3_v_0154_2",
+    "num": 154,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -23837,8 +24140,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I spread plenty of strawberry jam on freshly baked bread and enjoyed it for breakfast."
   },
   {
-    "id": "n3_v_0158_2",
-    "num": 158,
+    "id": "n3_v_0155_2",
+    "num": 155,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -23853,8 +24156,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I neatly packed the change of clothes to take on the trip starting tomorrow into a large bag."
   },
   {
-    "id": "n3_v_0159_2",
-    "num": 159,
+    "id": "n3_v_0156_2",
+    "num": 156,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -23869,8 +24172,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The snow that kept falling all through the night had piled up to thirty centimeters in the yard by morning."
   },
   {
-    "id": "n3_v_0160_2",
-    "num": 160,
+    "id": "n3_v_0157_2",
+    "num": 157,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -23881,12 +24184,12 @@ window.JLPT_N3_VOCAB_DATA = [
     "reading": "てきする",
     "ruby": "<ruby>適<rt>てき</rt></ruby>する",
     "meaning": "to fit; to suit",
-    "ex_ja": "この<ruby>植物<rt>しょくぶつ</rt></ruby>は<ruby>寒<rt>さむ</rt></ruby>さに<ruby>弱<rt>よわ</rt></ruby>いため、<ruby>暖<rt>あたた</rt></ruby>かい<ruby>南<rt>みなみ</rt></ruby>の<ruby>地域<rt>ちいき</rt></ruby>で<ruby>育<rt>そだ</rt></ruby>てるのに<ruby>適<rt>てき</rt></ruby>している。",
-    "ex_en": "Because this plant is sensitive to the cold, it is suited to being grown in warm southern regions."
+    "ex_ja": "この<ruby>土地<rt>とち</rt></ruby>は<ruby>暖<rt>あたた</rt></ruby>かく、みかんの<ruby>栽培<rt>さいばい</rt></ruby>によく<ruby>適<rt>てき</rt></ruby>する<ruby>気候<rt>きこう</rt></ruby>だ。",
+    "ex_en": "This region is warm and has a climate well suited for growing mandarin oranges."
   },
   {
-    "id": "n3_v_0161_2",
-    "num": 161,
+    "id": "n3_v_0158_2",
+    "num": 158,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -23901,8 +24204,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "At a small station while traveling, I happened to come across a friend from elementary school for the first time in ten years."
   },
   {
-    "id": "n3_v_0162_2",
-    "num": 162,
+    "id": "n3_v_0159_2",
+    "num": 159,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -23917,24 +24220,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because the eye of the needle was very small, it took quite some time to thread the thin string through it."
   },
   {
-    "id": "n3_v_0163_2",
-    "num": 163,
-    "cat_id": 2,
-    "cat_name": "動詞 [中級重要]",
-    "cat_short": "動詞",
-    "cat_group": "中級語彙マスター",
-    "color": "emerald",
-    "page": 6,
-    "word": "通り過ぎる",
-    "reading": "とおりすぎる",
-    "ruby": "<ruby>通<rt>とお</rt></ruby>り<ruby>過<rt>す</rt></ruby>ぎる",
-    "meaning": "to pass; to pass through",
-    "ex_ja": "おしゃべりに<ruby>夢中<rt>むちゅう</rt></ruby>になっていたせいで、<ruby>降<rt>お</rt></ruby>りるはずの<ruby>駅<rt>えき</rt></ruby>をうっかり<ruby>通<rt>とお</rt></ruby>り<ruby>過<rt>す</rt></ruby>ぎてしまった。",
-    "ex_en": "Because I was absorbed in chatting, I carelessly passed right through the station where I was supposed to get off."
-  },
-  {
-    "id": "n3_v_0164_2",
-    "num": 164,
+    "id": "n3_v_0160_2",
+    "num": 160,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -23949,8 +24236,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I carefully untied the red ribbon tied around the gift box and opened the inside."
   },
   {
-    "id": "n3_v_0165_2",
-    "num": 165,
+    "id": "n3_v_0161_2",
+    "num": 161,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -23965,8 +24252,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because my shoelace came untied while I was walking, I sat down on a bench and tied it again."
   },
   {
-    "id": "n3_v_0166_2",
-    "num": 166,
+    "id": "n3_v_0162_2",
+    "num": 162,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -23981,8 +24268,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Finishing reading to the last page, I quietly closed the book and let out a deep breath."
   },
   {
-    "id": "n3_v_0167_2",
-    "num": 167,
+    "id": "n3_v_0163_2",
+    "num": 163,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -23997,8 +24284,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The book I ordered last Friday finally arrived at my home this morning."
   },
   {
-    "id": "n3_v_0168_2",
-    "num": 168,
+    "id": "n3_v_0164_2",
+    "num": 164,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -24013,8 +24300,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I will listen to the detailed reasons slowly later, so at any rate, rest first and drink something warm now."
   },
   {
-    "id": "n3_v_0169_2",
-    "num": 169,
+    "id": "n3_v_0165_2",
+    "num": 165,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -24029,8 +24316,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Since I was running out of time, I skipped over the difficult questions for the time being and moved on to the next page."
   },
   {
-    "id": "n3_v_0170_2",
-    "num": 170,
+    "id": "n3_v_0166_2",
+    "num": 166,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -24045,8 +24332,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When the bell rang signaling the end of class, the children energetically rushed out of the classroom onto the playground."
   },
   {
-    "id": "n3_v_0171_2",
-    "num": 171,
+    "id": "n3_v_0167_2",
+    "num": 167,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -24061,24 +24348,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "So that the documents would not come apart, I fastened the upper-left corner firmly with a stapler."
   },
   {
-    "id": "n3_v_0172_2",
-    "num": 172,
-    "cat_id": 2,
-    "cat_name": "動詞 [中級重要]",
-    "cat_short": "動詞",
-    "cat_group": "中級語彙マスター",
-    "color": "emerald",
-    "page": 6,
-    "word": "取り上げる",
-    "reading": "とりあげる",
-    "ruby": "<ruby>取<rt>と</rt></ruby>り<ruby>上<rt>あ</rt></ruby>げる",
-    "meaning": "to take up; to pick up; to disqualify; to confiscate; to deprive",
-    "ex_ja": "<ruby>生徒<rt>せいと</rt></ruby>たちが<ruby>出<rt>だ</rt></ruby>した<ruby>意見<rt>いけん</rt></ruby>の<ruby>中<rt>なか</rt></ruby>から、もっとも<ruby>良<rt>よ</rt></ruby>い<ruby>案<rt>あん</rt></ruby>を<ruby>会議<rt>かいぎ</rt></ruby>で<ruby>取<rt>と</rt></ruby>り<ruby>上<rt>あ</rt></ruby>げることにした。",
-    "ex_en": "From among the opinions put forward by the students, we decided to take up the best proposal at the meeting."
-  },
-  {
-    "id": "n3_v_0173_2",
-    "num": 173,
+    "id": "n3_v_0168_2",
+    "num": 168,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -24093,8 +24364,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because the top button of my coat came off, I sewed it back on with a needle and thread."
   },
   {
-    "id": "n3_v_0174_2",
-    "num": 174,
+    "id": "n3_v_0169_2",
+    "num": 169,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -24109,8 +24380,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because the bathwater had gone cold, I drained it all out and then washed the bathtub clean."
   },
   {
-    "id": "n3_v_0175_2",
-    "num": 175,
+    "id": "n3_v_0170_2",
+    "num": 170,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -24125,8 +24396,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "From the window of the inn, I gazed at the beautiful mountain scenery dyed red and yellow with autumn leaves."
   },
   {
-    "id": "n3_v_0176_2",
-    "num": 176,
+    "id": "n3_v_0171_2",
+    "num": 171,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -24141,8 +24412,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "A clear stream flows through the middle of the village, and children play in the water when summer comes."
   },
   {
-    "id": "n3_v_0177_2",
-    "num": 177,
+    "id": "n3_v_0172_2",
+    "num": 172,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -24157,8 +24428,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "If you neglect your daily practice, even the skills you took the trouble to acquire will quickly decline."
   },
   {
-    "id": "n3_v_0178_2",
-    "num": 178,
+    "id": "n3_v_0173_2",
+    "num": 173,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -24173,8 +24444,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "After worrying for many days over whether to go on to higher education or get a job, I decided to consult my teacher."
   },
   {
-    "id": "n3_v_0179_2",
-    "num": 179,
+    "id": "n3_v_0174_2",
+    "num": 174,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -24189,8 +24460,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "As I practiced repeatedly, I became able to play even difficult piano pieces all the way to the end."
   },
   {
-    "id": "n3_v_0180_2",
-    "num": 180,
+    "id": "n3_v_0175_2",
+    "num": 175,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -24205,14 +24476,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "That light blue shirt suits your atmosphere very well and looks refreshing."
   },
   {
-    "id": "n3_v_0181_2",
-    "num": 181,
+    "id": "n3_v_0176_2",
+    "num": 176,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
     "cat_group": "中級語彙マスター",
     "color": "emerald",
-    "page": 7,
+    "page": 6,
     "word": "握る",
     "reading": "にぎる",
     "ruby": "<ruby>握<rt>にぎ</rt></ruby>る",
@@ -24221,14 +24492,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "A small child crossed the pedestrian crossing while tightly grasping their mother's hand."
   },
   {
-    "id": "n3_v_0182_2",
-    "num": 182,
+    "id": "n3_v_0177_2",
+    "num": 177,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
     "cat_group": "中級語彙マスター",
     "color": "emerald",
-    "page": 7,
+    "page": 6,
     "word": "抜く",
     "reading": "ぬく",
     "ruby": "<ruby>抜<rt>ぬ</rt></ruby>く",
@@ -24237,14 +24508,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "For electrical appliances that are not used for a long time, it is better to unplug them for safety."
   },
   {
-    "id": "n3_v_0183_2",
-    "num": 183,
+    "id": "n3_v_0178_2",
+    "num": 178,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
     "cat_group": "中級語彙マスター",
     "color": "emerald",
-    "page": 7,
+    "page": 6,
     "word": "抜ける",
     "reading": "ぬける",
     "ruby": "<ruby>抜<rt>ぬ</rt></ruby>ける",
@@ -24253,14 +24524,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When autumn comes, a lot of our pet dog's fur falls out, so I clean frequently every day."
   },
   {
-    "id": "n3_v_0184_2",
-    "num": 184,
+    "id": "n3_v_0179_2",
+    "num": 179,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
     "cat_group": "中級語彙マスター",
     "color": "emerald",
-    "page": 7,
+    "page": 6,
     "word": "濡れる",
     "reading": "ぬれる",
     "ruby": "<ruby>濡<rt>ぬ</rt></ruby>れる",
@@ -24269,14 +24540,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When I went out without an umbrella, I got caught in heavy rain on the way and even my bag got wet."
   },
   {
-    "id": "n3_v_0185_2",
-    "num": 185,
+    "id": "n3_v_0180_2",
+    "num": 180,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
     "cat_group": "中級語彙マスター",
     "color": "emerald",
-    "page": 7,
+    "page": 6,
     "word": "願う",
     "reading": "ねがう",
     "ruby": "<ruby>願<rt>ねが</rt></ruby>う",
@@ -24285,8 +24556,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I wished from the bottom of my heart that my whole family would stay healthy and free of illness again this year."
   },
   {
-    "id": "n3_v_0186_2",
-    "num": 186,
+    "id": "n3_v_0181_2",
+    "num": 181,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -24301,8 +24572,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Since it would be a waste to leave behind food that was kindly made for me, I ate it all to the very end."
   },
   {
-    "id": "n3_v_0187_2",
-    "num": 187,
+    "id": "n3_v_0182_2",
+    "num": 182,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -24317,8 +24588,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I placed the freshly baked cookies onto a large plate and carried them to the table."
   },
   {
-    "id": "n3_v_0188_2",
-    "num": 188,
+    "id": "n3_v_0183_2",
+    "num": 183,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -24333,8 +24604,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Except for Mondays, this art museum is open from nine o'clock in the morning on all days of the week."
   },
   {
-    "id": "n3_v_0189_2",
-    "num": 189,
+    "id": "n3_v_0184_2",
+    "num": 184,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -24349,8 +24620,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Many people wish for a peaceful society where everyone can live with peace of mind."
   },
   {
-    "id": "n3_v_0190_2",
-    "num": 190,
+    "id": "n3_v_0185_2",
+    "num": 185,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -24365,8 +24636,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because I had been working while sitting for a long time, I stood up and stretched my back firmly."
   },
   {
-    "id": "n3_v_0191_2",
-    "num": 191,
+    "id": "n3_v_0186_2",
+    "num": 186,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -24381,8 +24652,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I was surprised that my younger brother had grown so much taller than when I saw him a year ago."
   },
   {
-    "id": "n3_v_0192_2",
-    "num": 192,
+    "id": "n3_v_0187_2",
+    "num": 187,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -24397,8 +24668,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "At the meeting, you are expected to state your own thoughts clearly without holding back."
   },
   {
-    "id": "n3_v_0193_2",
-    "num": 193,
+    "id": "n3_v_0188_2",
+    "num": 188,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -24413,8 +24684,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Early in the morning we climbed to the top of the mountain and watched the sun slowly rise in the eastern sky."
   },
   {
-    "id": "n3_v_0194_2",
-    "num": 194,
+    "id": "n3_v_0189_2",
+    "num": 189,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -24429,8 +24700,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Before buying a new bookshelf, I accurately measured the width and height of the place where I wanted to put it with a tape measure."
   },
   {
-    "id": "n3_v_0195_2",
-    "num": 195,
+    "id": "n3_v_0190_2",
+    "num": 190,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -24440,13 +24711,13 @@ window.JLPT_N3_VOCAB_DATA = [
     "word": "吐く",
     "reading": "はく",
     "ruby": "<ruby>吐<rt>は</rt></ruby>く",
-    "meaning": "(1) to breathe; (2) to tell (lies); (3) to vomit; to disgorge",
+    "meaning": "to breathe; to tell (lies); to vomit; to disgorge",
     "ex_ja": "<ruby>山<rt>やま</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>で<ruby>深<rt>ふか</rt></ruby>く<ruby>息<rt>いき</rt></ruby>を<ruby>吸<rt>す</rt></ruby>ってからゆっくりと<ruby>吐<rt>は</rt></ruby>くと、<ruby>気持<rt>きも</rt></ruby>ちがとても<ruby>落<rt>お</rt></ruby>ち<ruby>着<rt>つ</rt></ruby>いた。",
     "ex_en": "When I took a deep breath on top of the mountain and breathed out slowly, I felt very calm."
   },
   {
-    "id": "n3_v_0196_2",
-    "num": 196,
+    "id": "n3_v_0191_2",
+    "num": 191,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -24461,8 +24732,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Since I plan to walk a lot today, I put on sneakers that don't tire my feet easily and went out."
   },
   {
-    "id": "n3_v_0197_2",
-    "num": 197,
+    "id": "n3_v_0192_2",
+    "num": 192,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -24477,8 +24748,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When I get home, I first take off my watch and glasses and wash my hands in the washroom."
   },
   {
-    "id": "n3_v_0198_2",
-    "num": 198,
+    "id": "n3_v_0193_2",
+    "num": 193,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -24493,8 +24764,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "To solve the class problem, everyone stayed after school and talked it over thoroughly."
   },
   {
-    "id": "n3_v_0199_2",
-    "num": 199,
+    "id": "n3_v_0194_2",
+    "num": 194,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -24509,8 +24780,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I gently released the small fish I had been keeping in a bucket back into the wide river it came from."
   },
   {
-    "id": "n3_v_0200_2",
-    "num": 200,
+    "id": "n3_v_0195_2",
+    "num": 195,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -24525,8 +24796,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "During the test, we arranged the desks with some space between them so that the neighboring seats could not be seen."
   },
   {
-    "id": "n3_v_0201_2",
-    "num": 201,
+    "id": "n3_v_0196_2",
+    "num": 196,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -24541,8 +24812,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Taking university enrollment as an opportunity, I left the hometown where I was born and raised and started living in Tokyo."
   },
   {
-    "id": "n3_v_0202_2",
-    "num": 202,
+    "id": "n3_v_0197_2",
+    "num": 197,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -24557,8 +24828,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "So that the explanation would not get too long, I omitted minor numbers and repeated parts."
   },
   {
-    "id": "n3_v_0203_2",
-    "num": 203,
+    "id": "n3_v_0198_2",
+    "num": 198,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -24573,8 +24844,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "After arriving at the campground, we pitched a tent on the lawn of the open space before it got dark."
   },
   {
-    "id": "n3_v_0204_2",
-    "num": 204,
+    "id": "n3_v_0199_2",
+    "num": 199,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -24589,8 +24860,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Merely punishing people who broke the rules severely will probably not reduce the same problem."
   },
   {
-    "id": "n3_v_0205_2",
-    "num": 205,
+    "id": "n3_v_0200_2",
+    "num": 200,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -24605,8 +24876,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Since you can almost get run over by bicycles on night roads, I try to wear bright-colored clothes."
   },
   {
-    "id": "n3_v_0206_2",
-    "num": 206,
+    "id": "n3_v_0201_2",
+    "num": 201,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -24616,13 +24887,13 @@ window.JLPT_N3_VOCAB_DATA = [
     "word": "引っ張る",
     "reading": "ひっぱる",
     "ruby": "<ruby>引<rt>ひ</rt></ruby>っ<ruby>張<rt>ぱ</rt></ruby>る",
-    "meaning": "(1) to pull; to draw; to stretch; to drag; (2) to pull the ball (baseball)",
+    "meaning": "to pull; to draw; to stretch; to drag; to pull the ball (baseball)",
     "ex_ja": "ドアが<ruby>固<rt>かた</rt></ruby>くてなかなか<ruby>開<rt>あ</rt></ruby>かなかったので、<ruby>取<rt>と</rt></ruby>っ<ruby>手<rt>て</rt></ruby>を<ruby>両手<rt>りょうて</rt></ruby>で<ruby>強<rt>つよ</rt></ruby>く<ruby>引<rt>ひ</rt></ruby>っ<ruby>張<rt>ぱ</rt></ruby>った。",
     "ex_en": "Because the door was stiff and wouldn't open easily, I pulled the handle hard with both hands."
   },
   {
-    "id": "n3_v_0207_2",
-    "num": 207,
+    "id": "n3_v_0202_2",
+    "num": 202,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -24637,8 +24908,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When I opened the window, the sweet fragrance of the flowers blooming in the garden spread throughout the room."
   },
   {
-    "id": "n3_v_0208_2",
-    "num": 208,
+    "id": "n3_v_0203_2",
+    "num": 203,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -24653,8 +24924,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because this lemon drink contains a lot of vitamins, it is perfect for when you are tired."
   },
   {
-    "id": "n3_v_0209_2",
-    "num": 209,
+    "id": "n3_v_0204_2",
+    "num": 204,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -24664,13 +24935,13 @@ window.JLPT_N3_VOCAB_DATA = [
     "word": "振る",
     "reading": "ふる",
     "ruby": "<ruby>振<rt>ふ</rt></ruby>る",
-    "meaning": "(1) to wave; to shake; to swing; (2) to sprinkle; (3) to cast (actor); to allocate (work)",
+    "meaning": "to wave; to shake; to swing; to sprinkle; to cast (actor); to allocate (work)",
     "ex_ja": "<ruby>電車<rt>でんしゃ</rt></ruby>がホームを<ruby>離<rt>はな</rt></ruby>れて<ruby>見<rt>み</rt></ruby>えなくなるまで、<ruby>祖母<rt>そぼ</rt></ruby>はいつまでも<ruby>手<rt>て</rt></ruby>を<ruby>振<rt>ふ</rt></ruby>ってくれた。",
     "ex_en": "Until the train left the platform and went out of sight, my grandmother kept waving her hand."
   },
   {
-    "id": "n3_v_0210_2",
-    "num": 210,
+    "id": "n3_v_0205_2",
+    "num": 205,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -24685,14 +24956,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Whenever I give a speech in front of a large crowd, I always get nervous and my voice and hands tremble."
   },
   {
-    "id": "n3_v_0211_2",
-    "num": 211,
+    "id": "n3_v_0206_2",
+    "num": 206,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
     "cat_group": "中級語彙マスター",
     "color": "emerald",
-    "page": 8,
+    "page": 7,
     "word": "触れる",
     "reading": "ふれる",
     "ruby": "<ruby>触<rt>ふ</rt></ruby>れる",
@@ -24701,14 +24972,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Please be careful never to touch the artworks on display in the museum with your hands."
   },
   {
-    "id": "n3_v_0212_2",
-    "num": 212,
+    "id": "n3_v_0207_2",
+    "num": 207,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
     "cat_group": "中級語彙マスター",
     "color": "emerald",
-    "page": 8,
+    "page": 7,
     "word": "打つ",
     "reading": "ぶつ",
     "ruby": "<ruby>打<rt>ぶ</rt></ruby>つ",
@@ -24717,14 +24988,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "While walking hurriedly through the dark room, I accidentally hit my leg hard against the corner of the desk."
   },
   {
-    "id": "n3_v_0213_2",
-    "num": 213,
+    "id": "n3_v_0208_2",
+    "num": 208,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
     "cat_group": "中級語彙マスター",
     "color": "emerald",
-    "page": 8,
+    "page": 7,
     "word": "減らす",
     "reading": "へらす",
     "ruby": "<ruby>減<rt>へ</rt></ruby>らす",
@@ -24733,14 +25004,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "To reduce the money I spend each month even a little, I make and bring a boxed lunch every day."
   },
   {
-    "id": "n3_v_0214_2",
-    "num": 214,
+    "id": "n3_v_0209_2",
+    "num": 209,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
     "cat_group": "中級語彙マスター",
     "color": "emerald",
-    "page": 8,
+    "page": 7,
     "word": "減る",
     "reading": "へる",
     "ruby": "<ruby>減<rt>へ</rt></ruby>る",
@@ -24749,14 +25020,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When winter comes, the number of people walking in the park decreases, and the surroundings become very quiet."
   },
   {
-    "id": "n3_v_0215_2",
-    "num": 215,
+    "id": "n3_v_0210_2",
+    "num": 210,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
     "cat_group": "中級語彙マスター",
     "color": "emerald",
-    "page": 8,
+    "page": 7,
     "word": "吠える",
     "reading": "ほえる",
     "ruby": "<ruby>吠<rt>ほ</rt></ruby>える",
@@ -24765,8 +25036,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Every time the postal worker comes in front of the gate, the neighbor's dog barks loudly."
   },
   {
-    "id": "n3_v_0216_2",
-    "num": 216,
+    "id": "n3_v_0211_2",
+    "num": 211,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -24781,8 +25052,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Looking at the baby's face sleeping comfortably in the crib, my mother smiled gently."
   },
   {
-    "id": "n3_v_0217_2",
-    "num": 217,
+    "id": "n3_v_0212_2",
+    "num": 212,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -24797,8 +25068,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Being praised by my art teacher for the landscape painting I drew with all my might gave me great confidence."
   },
   {
-    "id": "n3_v_0218_2",
-    "num": 218,
+    "id": "n3_v_0213_2",
+    "num": 213,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -24813,8 +25084,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "We decided to entrust the restaurant selection for next month's welcome party entirely to Tanaka-san, who knows this area well."
   },
   {
-    "id": "n3_v_0219_2",
-    "num": 219,
+    "id": "n3_v_0214_2",
+    "num": 214,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -24829,8 +25100,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "After the spring equinox passes, the sunlight gradually grows stronger and the warmth increases day by day."
   },
   {
-    "id": "n3_v_0220_2",
-    "num": 220,
+    "id": "n3_v_0215_2",
+    "num": 215,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -24845,8 +25116,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "As his life in Japan has grown longer, his Japanese conversation has become more and more skillful."
   },
   {
-    "id": "n3_v_0221_2",
-    "num": 221,
+    "id": "n3_v_0216_2",
+    "num": 216,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -24861,8 +25132,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because I was tired and fell asleep right away last night, I did not notice at all that there was an earthquake."
   },
   {
-    "id": "n3_v_0222_2",
-    "num": 222,
+    "id": "n3_v_0217_2",
+    "num": 217,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -24877,8 +25148,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The opinions of all participating members finally came together, and the travel destination was decided as Hokkaido."
   },
   {
-    "id": "n3_v_0223_2",
-    "num": 223,
+    "id": "n3_v_0218_2",
+    "num": 218,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -24893,8 +25164,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I summarized the content to be presented at tomorrow's meeting clearly on a single handout."
   },
   {
-    "id": "n3_v_0224_2",
-    "num": 224,
+    "id": "n3_v_0219_2",
+    "num": 219,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -24909,8 +25180,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "At university, I want to study in depth not only foreign languages, but also the history and culture of each country."
   },
   {
-    "id": "n3_v_0225_2",
-    "num": 225,
+    "id": "n3_v_0220_2",
+    "num": 220,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -24925,8 +25196,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Since I settled into my new house after moving, I invited my close friends over for dinner."
   },
   {
-    "id": "n3_v_0226_2",
-    "num": 226,
+    "id": "n3_v_0221_2",
+    "num": 221,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -24941,8 +25212,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When riding a bicycle too, you must properly obey traffic rules in order to prevent accidents."
   },
   {
-    "id": "n3_v_0227_2",
-    "num": 227,
+    "id": "n3_v_0222_2",
+    "num": 222,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -24957,8 +25228,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "All the dishes on the menu looked so delicious that I hesitated quite a bit over what to order."
   },
   {
-    "id": "n3_v_0228_2",
-    "num": 228,
+    "id": "n3_v_0223_2",
+    "num": 223,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -24973,8 +25244,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When locking the door, please slowly turn the metal fitting under the knob to the right."
   },
   {
-    "id": "n3_v_0229_2",
-    "num": 229,
+    "id": "n3_v_0224_2",
+    "num": 224,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -24989,8 +25260,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The new workplace is full of vitality, and all the employees are working cheerfully."
   },
   {
-    "id": "n3_v_0230_2",
-    "num": 230,
+    "id": "n3_v_0225_2",
+    "num": 225,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -25005,8 +25276,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Honestly admitting one's own mistake and apologizing takes courage for anyone."
   },
   {
-    "id": "n3_v_0231_2",
-    "num": 231,
+    "id": "n3_v_0226_2",
+    "num": 226,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -25021,8 +25292,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "On holidays, I like going to the movie theater and watching talked-about new movies on a big screen."
   },
   {
-    "id": "n3_v_0232_2",
-    "num": 232,
+    "id": "n3_v_0227_2",
+    "num": 227,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -25037,8 +25308,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because the window of this room faces south, sunlight comes in during the daytime and keeps it warm even in winter."
   },
   {
-    "id": "n3_v_0233_2",
-    "num": 233,
+    "id": "n3_v_0228_2",
+    "num": 228,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -25053,8 +25324,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Pointing my camera toward the beautiful evening sky, I took many photos."
   },
   {
-    "id": "n3_v_0234_2",
-    "num": 234,
+    "id": "n3_v_0229_2",
+    "num": 229,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -25069,8 +25340,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "So that the box would not open while carrying the luggage, I tied it firmly with a thick string."
   },
   {
-    "id": "n3_v_0235_2",
-    "num": 235,
+    "id": "n3_v_0230_2",
+    "num": 230,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -25085,8 +25356,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The department manager ordered an experienced employee to take charge of preparing the new store."
   },
   {
-    "id": "n3_v_0236_2",
-    "num": 236,
+    "id": "n3_v_0231_2",
+    "num": 231,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -25101,8 +25372,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "To participate in the cooking class being held next month, I applied by document today."
   },
   {
-    "id": "n3_v_0237_2",
-    "num": 237,
+    "id": "n3_v_0232_2",
+    "num": 232,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -25117,24 +25388,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "On the night of the camp, the campfire was burning red with a crackling sound in the pitch-dark open space."
   },
   {
-    "id": "n3_v_0238_2",
-    "num": 238,
-    "cat_id": 2,
-    "cat_name": "動詞 [中級重要]",
-    "cat_short": "動詞",
-    "cat_group": "中級語彙マスター",
-    "color": "emerald",
-    "page": 8,
-    "word": "持ち上げる",
-    "reading": "もちあげる",
-    "ruby": "<ruby>持<rt>も</rt></ruby>ち<ruby>上<rt>あ</rt></ruby>げる",
-    "meaning": "to raise; to lift up; to flatter",
-    "ex_ja": "この<ruby>段<rt>だん</rt></ruby>ボール<ruby>箱<rt>ばこ</rt></ruby>には<ruby>本<rt>ほん</rt></ruby>がぎっしり<ruby>入<rt>はい</rt></ruby>っていて、<ruby>一人<rt>ひとり</rt></ruby>ではとても<ruby>持<rt>も</rt></ruby>ち<ruby>上<rt>あ</rt></ruby>げられない。",
-    "ex_en": "This cardboard box is packed full of books, so I cannot possibly lift it up by myself."
-  },
-  {
-    "id": "n3_v_0239_2",
-    "num": 239,
+    "id": "n3_v_0233_2",
+    "num": 233,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -25149,8 +25404,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Sturdy timber grown in the local mountains is used in the traditional buildings of this region."
   },
   {
-    "id": "n3_v_0240_2",
-    "num": 240,
+    "id": "n3_v_0234_2",
+    "num": 234,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -25165,14 +25420,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I heard this novel was written based on events that actually happened, and it is very compelling."
   },
   {
-    "id": "n3_v_0241_2",
-    "num": 241,
+    "id": "n3_v_0235_2",
+    "num": 235,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
     "cat_group": "中級語彙マスター",
     "color": "emerald",
-    "page": 9,
+    "page": 8,
     "word": "求める",
     "reading": "もとめる",
     "ruby": "<ruby>求<rt>もと</rt></ruby>める",
@@ -25181,14 +25436,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Seeking a better way of working, an increasing number of people are changing jobs to companies in new fields."
   },
   {
-    "id": "n3_v_0242_2",
-    "num": 242,
+    "id": "n3_v_0236_2",
+    "num": 236,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
     "cat_group": "中級語彙マスター",
     "color": "emerald",
-    "page": 9,
+    "page": 8,
     "word": "戻す",
     "reading": "もどす",
     "ruby": "<ruby>戻<rt>もど</rt></ruby>す",
@@ -25197,14 +25452,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Please be sure to return magazines you have finished reading in the library to their original place on the shelf."
   },
   {
-    "id": "n3_v_0243_2",
-    "num": 243,
+    "id": "n3_v_0237_2",
+    "num": 237,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
     "cat_group": "中級語彙マスター",
     "color": "emerald",
-    "page": 9,
+    "page": 8,
     "word": "貰う",
     "reading": "もらう",
     "ruby": "<ruby>貰<rt>もら</rt></ruby>う",
@@ -25213,14 +25468,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "As a graduation gift, I received a fountain pen that is very easy to write with from my uncle."
   },
   {
-    "id": "n3_v_0244_2",
-    "num": 244,
+    "id": "n3_v_0238_2",
+    "num": 238,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
     "cat_group": "中級語彙マスター",
     "color": "emerald",
-    "page": 9,
+    "page": 8,
     "word": "雇う",
     "reading": "やとう",
     "ruby": "<ruby>雇<rt>やと</rt></ruby>う",
@@ -25229,14 +25484,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Since the shop has gotten busy, we hired new staff to help out only on weekends."
   },
   {
-    "id": "n3_v_0245_2",
-    "num": 245,
+    "id": "n3_v_0239_2",
+    "num": 239,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
     "cat_group": "中級語彙マスター",
     "color": "emerald",
-    "page": 9,
+    "page": 8,
     "word": "破る",
     "reading": "やぶる",
     "ruby": "<ruby>破<rt>やぶ</rt></ruby>る",
@@ -25245,14 +25500,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "You must never break a promise you made with a friend, no matter how small it is."
   },
   {
-    "id": "n3_v_0246_2",
-    "num": 246,
+    "id": "n3_v_0240_2",
+    "num": 240,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
     "cat_group": "中級語彙マスター",
     "color": "emerald",
-    "page": 9,
+    "page": 8,
     "word": "辞める",
     "reading": "やめる",
     "ruby": "<ruby>辞<rt>や</rt></ruby>める",
@@ -25261,8 +25516,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "He left the company where he had worked for five years last month and is preparing to open his own bakery."
   },
   {
-    "id": "n3_v_0247_2",
-    "num": 247,
+    "id": "n3_v_0241_2",
+    "num": 241,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -25277,8 +25532,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "It is best to express feelings of gratitude not just by letter, but by meeting in person and saying it yourself."
   },
   {
-    "id": "n3_v_0248_2",
-    "num": 248,
+    "id": "n3_v_0242_2",
+    "num": 242,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -25293,8 +25548,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "On the crowded train, I gave up my seat to a person holding a heavy-looking bag."
   },
   {
-    "id": "n3_v_0249_2",
-    "num": 249,
+    "id": "n3_v_0243_2",
+    "num": 243,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -25309,8 +25564,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because he reflected deeply and apologized sincerely, I decided to forgive his mistake this time."
   },
   {
-    "id": "n3_v_0250_2",
-    "num": 250,
+    "id": "n3_v_0244_2",
+    "num": 244,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -25325,8 +25580,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because there were many curves on the mountain road and I got carsick on the bus, I opened the window to feel the cool breeze."
   },
   {
-    "id": "n3_v_0251_2",
-    "num": 251,
+    "id": "n3_v_0245_2",
+    "num": 245,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -25341,8 +25596,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When crossing a wide road with many cars, let us always cross at a pedestrian crossing with a traffic light."
   },
   {
-    "id": "n3_v_0252_2",
-    "num": 252,
+    "id": "n3_v_0246_2",
+    "num": 246,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -25357,8 +25612,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Since both the wind and rain have grown stronger outside, we had better give up on mountain climbing today."
   },
   {
-    "id": "n3_v_0253_2",
-    "num": 253,
+    "id": "n3_v_0247_2",
+    "num": 247,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -25373,8 +25628,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The residents gathered and earnestly discussed the town's future plans until late at night."
   },
   {
-    "id": "n3_v_0254_2",
-    "num": 254,
+    "id": "n3_v_0248_2",
+    "num": 248,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -25389,8 +25644,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Please separate burnable trash and plastic trash properly into separate bags when putting them out."
   },
   {
-    "id": "n3_v_0255_2",
-    "num": 255,
+    "id": "n3_v_0249_2",
+    "num": 249,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -25405,8 +25660,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "While carrying the dishes, my hand accidentally slipped and I broke my favorite platter."
   },
   {
-    "id": "n3_v_0256_2",
-    "num": 256,
+    "id": "n3_v_0250_2",
+    "num": 250,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -25421,8 +25676,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I heard that a new supermarket will be built next month on the large vacant lot in front of the station."
   },
   {
-    "id": "n3_v_0257_2",
-    "num": 257,
+    "id": "n3_v_0251_2",
+    "num": 251,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -25437,24 +25692,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I won't be able to see you for a while, but please give my best regards to your mother as well."
   },
   {
-    "id": "n3_v_0258_2",
-    "num": 258,
-    "cat_id": 2,
-    "cat_name": "動詞 [中級重要]",
-    "cat_short": "動詞",
-    "cat_group": "中級語彙マスター",
-    "color": "emerald",
-    "page": 9,
-    "word": "どう",
-    "reading": "どう",
-    "ruby": "どう",
-    "meaning": "child; servant; foolishness",
-    "ex_ja": "この<ruby>新<rt>あたら</rt></ruby>しいパソコンの<ruby>使<rt>つか</rt></ruby>い<ruby>方<rt>かた</rt></ruby>がよく<ruby>分<rt>わ</rt></ruby>からないのですが、どうすればいいでしょうか。",
-    "ex_en": "I don't quite understand how to use this new computer; what should I do?"
-  },
-  {
-    "id": "n3_v_0259_2",
-    "num": 259,
+    "id": "n3_v_0252_2",
+    "num": 252,
     "cat_id": 2,
     "cat_name": "動詞 [中級重要]",
     "cat_short": "動詞",
@@ -25467,6 +25706,294 @@ window.JLPT_N3_VOCAB_DATA = [
     "meaning": "to finish; to close; to do something completely",
     "ex_ja": "<ruby>夏休<rt>なつやす</rt></ruby>みの<ruby>宿題<rt>しゅくだい</rt></ruby>は<ruby>最後<rt>さいご</rt></ruby>まで<ruby>残<rt>のこ</rt></ruby>さずに、<ruby>七月<rt>しちがつ</rt></ruby>のうちに<ruby>全部<rt>ぜんぶ</rt></ruby>やってしまうつもりだ。",
     "ex_en": "Instead of leaving my summer homework until the very end, I intend to finish it all completely during July."
+  },
+  {
+    "id": "n3_v_0253_2",
+    "num": 253,
+    "cat_id": 2,
+    "cat_name": "動詞 [中級重要]",
+    "cat_short": "動詞",
+    "cat_group": "中級語彙マスター",
+    "color": "emerald",
+    "page": 9,
+    "word": "問い合わせる",
+    "reading": "といあわせる",
+    "ruby": "<ruby>問い合<rt>といあ</rt></ruby>わせる",
+    "meaning": "to inquire; to make an inquiry",
+    "ex_ja": "<ruby>申込<rt>もうしこみ</rt></ruby><ruby>書<rt>しょ</rt></ruby>に<ruby>分<rt>わ</rt></ruby>からない<ruby>点<rt>てん</rt></ruby>があったので、<ruby>受付<rt>うけつけ</rt></ruby><ruby>窓口<rt>まどぐち</rt></ruby>へ<ruby>電話<rt>でんわ</rt></ruby>して<ruby>直接<rt>ちょくせつ</rt></ruby><ruby>問い合<rt>といあ</rt></ruby>わせてみた。",
+    "ex_en": "There was something unclear on the application form, so I called the reception desk to inquire directly."
+  },
+  {
+    "id": "n3_v_0254_2",
+    "num": 254,
+    "cat_id": 2,
+    "cat_name": "動詞 [中級重要]",
+    "cat_short": "動詞",
+    "cat_group": "中級語彙マスター",
+    "color": "emerald",
+    "page": 9,
+    "word": "取り寄せる",
+    "reading": "とりよせる",
+    "ruby": "<ruby>取り寄<rt>とりよ</rt></ruby>せる",
+    "meaning": "to order (from afar); to have something sent over",
+    "ex_ja": "<ruby>近所<rt>きんじょ</rt></ruby>のひまわり<ruby>書店<rt>しょてん</rt></ruby>に<ruby>在庫<rt>ざいこ</rt></ruby>がなかった<ruby>小説<rt>しょうせつ</rt></ruby>を、<ruby>出版<rt>しゅっぱん</rt></ruby><ruby>社<rt>しゃ</rt></ruby>から<ruby>取り寄<rt>とりよ</rt></ruby>せて<ruby>購入<rt>こうにゅう</rt></ruby>することにした。",
+    "ex_en": "I decided to have the novel that was out of stock at nearby Himawari Bookstore ordered from the publisher and buy it."
+  },
+  {
+    "id": "n3_v_0255_2",
+    "num": 255,
+    "cat_id": 2,
+    "cat_name": "動詞 [中級重要]",
+    "cat_short": "動詞",
+    "cat_group": "中級語彙マスター",
+    "color": "emerald",
+    "page": 9,
+    "word": "受け付ける",
+    "reading": "うけつける",
+    "ruby": "<ruby>受け付<rt>うけつ</rt></ruby>ける",
+    "meaning": "to accept (an application); to receive",
+    "ex_ja": "<ruby>市民<rt>しみん</rt></ruby>マラソンの<ruby>参加<rt>さんか</rt></ruby><ruby>申し込<rt>もうしこ</rt></ruby>みは、<ruby>来月<rt>らいげつ</rt></ruby>の<ruby>十日<rt>とおか</rt></ruby>まで<ruby>公式<rt>こうしき</rt></ruby>ページで<ruby>受け付<rt>うけつ</rt></ruby>けているそうだ。",
+    "ex_en": "I heard they are accepting entries for the city marathon on the official website until the 10th of next month."
+  },
+  {
+    "id": "n3_v_0256_2",
+    "num": 256,
+    "cat_id": 2,
+    "cat_name": "動詞 [中級重要]",
+    "cat_short": "動詞",
+    "cat_group": "中級語彙マスター",
+    "color": "emerald",
+    "page": 9,
+    "word": "切り替える",
+    "reading": "きりかえる",
+    "ruby": "<ruby>切り替<rt>きりか</rt></ruby>える",
+    "meaning": "to switch; to change over",
+    "ex_ja": "<ruby>試合<rt>しあい</rt></ruby>で<ruby>悔<rt>くや</rt></ruby>しい<ruby>失敗<rt>しっぱい</rt></ruby>をしても、すぐに<ruby>気持<rt>きも</rt></ruby>ちを<ruby>切り替<rt>きりか</rt></ruby>えて<ruby>次<rt>つぎ</rt></ruby>のプレーに<ruby>集中<rt>しゅうちゅう</rt></ruby>することが<ruby>大切<rt>たいせつ</rt></ruby>だ。",
+    "ex_en": "Even if you make a frustrating mistake in a match, it is important to switch your mindset right away and focus on the next play."
+  },
+  {
+    "id": "n3_v_0257_2",
+    "num": 257,
+    "cat_id": 2,
+    "cat_name": "動詞 [中級重要]",
+    "cat_short": "動詞",
+    "cat_group": "中級語彙マスター",
+    "color": "emerald",
+    "page": 9,
+    "word": "書き直す",
+    "reading": "かきなおす",
+    "ruby": "<ruby>書き直<rt>かきなお</rt></ruby>す",
+    "meaning": "to rewrite; to write over again",
+    "ex_ja": "<ruby>先生<rt>せんせい</rt></ruby>からのアドバイスを<ruby>参考<rt>さんこう</rt></ruby>にして、<ruby>分<rt>わ</rt></ruby>かりにくかった<ruby>作文<rt>さくぶん</rt></ruby>の<ruby>段落<rt>だんらく</rt></ruby>を<ruby>丁寧<rt>ていねい</rt></ruby>に<ruby>書き直<rt>かきなお</rt></ruby>した。",
+    "ex_en": "Following my teacher's advice, I carefully rewrote the paragraph of my essay that had been hard to understand."
+  },
+  {
+    "id": "n3_v_0258_2",
+    "num": 258,
+    "cat_id": 2,
+    "cat_name": "動詞 [中級重要]",
+    "cat_short": "動詞",
+    "cat_group": "中級語彙マスター",
+    "color": "emerald",
+    "page": 9,
+    "word": "見直す",
+    "reading": "みなおす",
+    "ruby": "<ruby>見直<rt>みなお</rt></ruby>す",
+    "meaning": "to review; to reexamine; to reconsider",
+    "ex_ja": "<ruby>毎月<rt>まいつき</rt></ruby>の<ruby>出費<rt>しゅっぴ</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>えてきたので、<ruby>携帯<rt>けいたい</rt></ruby><ruby>電話<rt>でんわ</rt></ruby>の<ruby>料金<rt>りょうきん</rt></ruby>プランや<ruby>食費<rt>しょくひ</rt></ruby>の<ruby>使い方<rt>つかいかた</rt></ruby>を<ruby>見直<rt>みなお</rt></ruby>すことにした。",
+    "ex_en": "Since my monthly expenses have been rising, I decided to review my mobile phone plan and food spending."
+  },
+  {
+    "id": "n3_v_0259_2",
+    "num": 259,
+    "cat_id": 2,
+    "cat_name": "動詞 [中級重要]",
+    "cat_short": "動詞",
+    "cat_group": "中級語彙マスター",
+    "color": "emerald",
+    "page": 9,
+    "word": "取り組む",
+    "reading": "とりくむ",
+    "ruby": "<ruby>取り組<rt>とりく</rt></ruby>む",
+    "meaning": "to tackle; to work earnestly on",
+    "ex_ja": "はるみの<ruby>大学<rt>だいがく</rt></ruby>のゼミでは、<ruby>商店街<rt>しょうてんがい</rt></ruby>を<ruby>元気<rt>げんき</rt></ruby>にする<ruby>企画<rt>きかく</rt></ruby>に<ruby>学生<rt>がくせい</rt></ruby><ruby>全員<rt>ぜんいん</rt></ruby>で<ruby>熱心<rt>ねっしん</rt></ruby>に<ruby>取り組<rt>とりく</rt></ruby>んでいる。",
+    "ex_en": "In the seminar at Harumi University, all the students are earnestly working on a project to revitalize the shopping street."
+  },
+  {
+    "id": "n3_v_0260_2",
+    "num": 260,
+    "cat_id": 2,
+    "cat_name": "動詞 [中級重要]",
+    "cat_short": "動詞",
+    "cat_group": "中級語彙マスター",
+    "color": "emerald",
+    "page": 9,
+    "word": "向き合う",
+    "reading": "むきあう",
+    "ruby": "<ruby>向き合<rt>むきあ</rt></ruby>う",
+    "meaning": "to face; to confront; to deal with seriously",
+    "ex_ja": "<ruby>忙<rt>いそが</rt></ruby>しい<ruby>毎日<rt>まいにち</rt></ruby>の<ruby>中<rt>なか</rt></ruby>でも、<ruby>静<rt>しず</rt></ruby>かなカフェで<ruby>自分<rt>じぶん</rt></ruby>の<ruby>将来<rt>しょうらい</rt></ruby>の<ruby>目標<rt>もくひょう</rt></ruby>とじっくり<ruby>向き合<rt>むきあ</rt></ruby>う<ruby>時間<rt>じかん</rt></ruby>を<ruby>作<rt>つく</rt></ruby>っている。",
+    "ex_en": "Even in my busy daily life, I make time at a quiet cafe to seriously reflect on and face my future goals."
+  },
+  {
+    "id": "n3_v_0261_2",
+    "num": 261,
+    "cat_id": 2,
+    "cat_name": "動詞 [中級重要]",
+    "cat_short": "動詞",
+    "cat_group": "中級語彙マスター",
+    "color": "emerald",
+    "page": 9,
+    "word": "乗り越える",
+    "reading": "のりこえる",
+    "ruby": "<ruby>乗り越<rt>のりこ</rt></ruby>える",
+    "meaning": "to overcome; to get through (a difficulty)",
+    "ex_ja": "<ruby>留学<rt>りゅうがく</rt></ruby>したばかりのころは<ruby>言葉<rt>ことば</rt></ruby>の<ruby>壁<rt>かべ</rt></ruby>に<ruby>悩<rt>なや</rt></ruby>んだが、ホストファミリーの<ruby>励<rt>はげ</rt></ruby>ましで<ruby>乗り越<rt>のりこ</rt></ruby>えられた。",
+    "ex_en": "When I first started studying abroad, I struggled with the language barrier, but my host family's encouragement helped me overcome it."
+  },
+  {
+    "id": "n3_v_0262_2",
+    "num": 262,
+    "cat_id": 2,
+    "cat_name": "動詞 [中級重要]",
+    "cat_short": "動詞",
+    "cat_group": "中級語彙マスター",
+    "color": "emerald",
+    "page": 9,
+    "word": "やり直す",
+    "reading": "やりなおす",
+    "ruby": "やり<ruby>直<rt>なお</rt></ruby>す",
+    "meaning": "to redo; to start over",
+    "ex_ja": "<ruby>計算<rt>けいさん</rt></ruby>を<ruby>途中<rt>とちゅう</rt></ruby>で<ruby>間違<rt>まちが</rt></ruby>えてしまったので、<ruby>最初<rt>さいしょ</rt></ruby>からもう<ruby>一度<rt>いちど</rt></ruby>やり<ruby>直<rt>なお</rt></ruby>して<ruby>正<rt>ただ</rt></ruby>しい<ruby>答<rt>こた</rt></ruby>えを<ruby>出<rt>だ</rt></ruby>した。",
+    "ex_en": "Because I made a calculation mistake partway through, I redid it from the beginning and got the right answer."
+  },
+  {
+    "id": "n3_v_0263_2",
+    "num": 263,
+    "cat_id": 2,
+    "cat_name": "動詞 [中級重要]",
+    "cat_short": "動詞",
+    "cat_group": "中級語彙マスター",
+    "color": "emerald",
+    "page": 9,
+    "word": "見落とす",
+    "reading": "みおとす",
+    "ruby": "<ruby>見落<rt>みお</rt></ruby>とす",
+    "meaning": "to overlook; to miss seeing",
+    "ex_ja": "<ruby>大事<rt>だいじ</rt></ruby>な<ruby>提出<rt>ていしゅつ</rt></ruby><ruby>書類<rt>しょるい</rt></ruby>に<ruby>誤字<rt>ごじ</rt></ruby>がないか、<ruby>細<rt>こま</rt></ruby>かい<ruby>数字<rt>すうじ</rt></ruby>まで<ruby>見落<rt>みお</rt></ruby>とさないよう<ruby>何度<rt>なんど</rt></ruby>も<ruby>確認<rt>かくにん</rt></ruby>した。",
+    "ex_en": "I checked the important submission document repeatedly so I wouldn't overlook any typos or small numbers."
+  },
+  {
+    "id": "n3_v_0264_2",
+    "num": 264,
+    "cat_id": 2,
+    "cat_name": "動詞 [中級重要]",
+    "cat_short": "動詞",
+    "cat_group": "中級語彙マスター",
+    "color": "emerald",
+    "page": 9,
+    "word": "聞き逃す",
+    "reading": "ききのがす",
+    "ruby": "<ruby>聞き逃<rt>ききのが</rt></ruby>す",
+    "meaning": "to miss hearing",
+    "ex_ja": "<ruby>駅<rt>えき</rt></ruby>のアナウンスを<ruby>聞<rt>き</rt></ruby>き<ruby>逃<rt>のが</rt></ruby>してしまったので、ホームの<ruby>電光<rt>でんこう</rt></ruby><ruby>掲示板<rt>けいじばん</rt></ruby>で<ruby>次<rt>つぎ</rt></ruby>の<ruby>電車<rt>でんしゃ</rt></ruby>を<ruby>確<rt>たし</rt></ruby>かめた。",
+    "ex_en": "I missed the station announcement, so I checked the electronic departure board on the platform for the next train."
+  },
+  {
+    "id": "n3_v_0265_2",
+    "num": 265,
+    "cat_id": 2,
+    "cat_name": "動詞 [中級重要]",
+    "cat_short": "動詞",
+    "cat_group": "中級語彙マスター",
+    "color": "emerald",
+    "page": 9,
+    "word": "使いこなす",
+    "reading": "つかいこなす",
+    "ruby": "<ruby>使<rt>つか</rt></ruby>いこなす",
+    "meaning": "to master using; to handle proficiently",
+    "ex_ja": "<ruby>新<rt>あたら</rt></ruby>しく<ruby>買<rt>か</rt></ruby>ったカメラは<ruby>機能<rt>きのう</rt></ruby>が<ruby>豊富<rt>ほうふ</rt></ruby>だが、<ruby>週末<rt>しゅうまつ</rt></ruby>に<ruby>練習<rt>れんしゅう</rt></ruby>して<ruby>少<rt>すこ</rt></ruby>しずつ<ruby>使<rt>つか</rt></ruby>いこなせるようになった。",
+    "ex_en": "The new camera I bought has lots of features, and after practicing on weekends I gradually became able to handle it proficiently."
+  },
+  {
+    "id": "n3_v_0266_2",
+    "num": 266,
+    "cat_id": 2,
+    "cat_name": "動詞 [中級重要]",
+    "cat_short": "動詞",
+    "cat_group": "中級語彙マスター",
+    "color": "emerald",
+    "page": 9,
+    "word": "積み重ねる",
+    "reading": "つみかさねる",
+    "ruby": "<ruby>積み重<rt>つみかさ</rt></ruby>ねる",
+    "meaning": "to accumulate; to build up steadily",
+    "ex_ja": "<ruby>毎日<rt>まいにち</rt></ruby><ruby>十五分<rt>じゅうごふん</rt></ruby>でも<ruby>音読<rt>おんどく</rt></ruby>の<ruby>練習<rt>れんしゅう</rt></ruby>を<ruby>積み重<rt>つみかさ</rt></ruby>ねれば、<ruby>半年<rt>はんとし</rt></ruby><ruby>後<rt>ご</rt></ruby>には<ruby>大<rt>おお</rt></ruby>きな<ruby>実力<rt>じつりょく</rt></ruby>がついているはずだ。",
+    "ex_en": "If you steadily build up even fifteen minutes of reading-aloud practice every day, you should gain solid skills in half a year."
+  },
+  {
+    "id": "n3_v_0267_2",
+    "num": 267,
+    "cat_id": 2,
+    "cat_name": "動詞 [中級重要]",
+    "cat_short": "動詞",
+    "cat_group": "中級語彙マスター",
+    "color": "emerald",
+    "page": 9,
+    "word": "組み合わせる",
+    "reading": "くみあわせる",
+    "ruby": "<ruby>組み合<rt>くみあ</rt></ruby>わせる",
+    "meaning": "to combine; to put together",
+    "ex_ja": "<ruby>色<rt>いろ</rt></ruby>とりどりの<ruby>季節<rt>きせつ</rt></ruby>の<ruby>野菜<rt>やさい</rt></ruby>と<ruby>豆腐<rt>とうふ</rt></ruby>を<ruby>組み合<rt>くみあ</rt></ruby>わせると、<ruby>見た目<rt>みため</rt></ruby>もきれいで<ruby>栄養<rt>えいよう</rt></ruby><ruby>満点<rt>まんてん</rt></ruby>のサラダになる。",
+    "ex_en": "When you combine colorful seasonal vegetables with tofu, it makes a visually appealing, nutritious salad."
+  },
+  {
+    "id": "n3_v_0268_2",
+    "num": 268,
+    "cat_id": 2,
+    "cat_name": "動詞 [中級重要]",
+    "cat_short": "動詞",
+    "cat_group": "中級語彙マスター",
+    "color": "emerald",
+    "page": 9,
+    "word": "補う",
+    "reading": "おぎなう",
+    "ruby": "<ruby>補<rt>おぎな</rt></ruby>う",
+    "meaning": "to supplement; to make up for; to compensate",
+    "ex_ja": "<ruby>普段<rt>ふだん</rt></ruby>の<ruby>食事<rt>しょくじ</rt></ruby>で<ruby>不足<rt>ふそく</rt></ruby>しがちなビタミンを<ruby>補<rt>おぎな</rt></ruby>うため、<ruby>毎朝<rt>まいあさ</rt></ruby>のヨーグルトに<ruby>季節<rt>きせつ</rt></ruby>の<ruby>果物<rt>くだもの</rt></ruby>を<ruby>添<rt>そ</rt></ruby>えている。",
+    "ex_en": "To supplement the vitamins that tend to be lacking in my regular diet, I add seasonal fruit to my yogurt every morning."
+  },
+  {
+    "id": "n3_v_0269_2",
+    "num": 269,
+    "cat_id": 2,
+    "cat_name": "動詞 [中級重要]",
+    "cat_short": "動詞",
+    "cat_group": "中級語彙マスター",
+    "color": "emerald",
+    "page": 9,
+    "word": "整える",
+    "reading": "ととのえる",
+    "ruby": "<ruby>整<rt>ととの</rt></ruby>える",
+    "meaning": "to arrange; to put in order; to prepare",
+    "ex_ja": "<ruby>毎朝<rt>まいあさ</rt></ruby>きちんと<ruby>朝食<rt>ちょうしょく</rt></ruby>を<ruby>食<rt>た</rt></ruby>べて<ruby>生活<rt>せいかつ</rt></ruby>のリズムを<ruby>整<rt>ととの</rt></ruby>えると、<ruby>一日中<rt>いちにちじゅう</rt></ruby><ruby>頭<rt>あたま</rt></ruby>がさえて<ruby>仕事<rt>しごと</rt></ruby>がはかどる。",
+    "ex_en": "When I eat a proper breakfast every morning and keep my daily rhythm in order, my mind stays sharp and work goes smoothly all day."
+  },
+  {
+    "id": "n3_v_0270_2",
+    "num": 270,
+    "cat_id": 2,
+    "cat_name": "動詞 [中級重要]",
+    "cat_short": "動詞",
+    "cat_group": "中級語彙マスター",
+    "color": "emerald",
+    "page": 9,
+    "word": "保つ",
+    "reading": "たもつ",
+    "ruby": "<ruby>保<rt>たも</rt></ruby>つ",
+    "meaning": "to maintain; to keep; to preserve",
+    "ex_ja": "<ruby>中村<rt>なかむら</rt></ruby>さんは<ruby>七<rt>なな</rt></ruby><ruby>十<rt>じゅう</rt></ruby><ruby>歳<rt>さい</rt></ruby>を<ruby>過<rt>す</rt></ruby>ぎても<ruby>毎朝<rt>まいあさ</rt></ruby><ruby>公園<rt>こうえん</rt></ruby>を<ruby>歩<rt>ある</rt></ruby>いて、<ruby>元気<rt>げんき</rt></ruby>な<ruby>体力<rt>たいりょく</rt></ruby>と<ruby>健康<rt>けんこう</rt></ruby>を<ruby>保<rt>たも</rt></ruby>っている。",
+    "ex_en": "Even past age seventy, Nakamura walks in the park every morning to maintain his stamina and good health."
   },
   {
     "id": "n3_v_0001_3",
@@ -25893,22 +26420,6 @@ window.JLPT_N3_VOCAB_DATA = [
     "cat_group": "中級語彙マスター",
     "color": "amber",
     "page": 1,
-    "word": "素晴らしい",
-    "reading": "すばらしい",
-    "ruby": "<ruby>素晴<rt>すば</rt></ruby>らしい",
-    "meaning": "wonderful; splendid; magnificent",
-    "ex_ja": "オーケストラの<ruby>素晴<rt>すば</rt></ruby>らしい<ruby>演奏<rt>えんそう</rt></ruby>が<ruby>終<rt>お</rt></ruby>わると、<ruby>会場<rt>かいじょう</rt></ruby>の<ruby>中<rt>なか</rt></ruby>から<ruby>大<rt>おお</rt></ruby>きな<ruby>拍手<rt>はくしゅ</rt></ruby>が<ruby>起<rt>お</rt></ruby>こった。",
-    "ex_en": "When the orchestra's wonderful performance ended, loud applause broke out across the venue."
-  },
-  {
-    "id": "n3_v_0028_3",
-    "num": 28,
-    "cat_id": 3,
-    "cat_name": "形容詞 (い形・な形) [中級重要]",
-    "cat_short": "形容詞",
-    "cat_group": "中級語彙マスター",
-    "color": "amber",
-    "page": 1,
     "word": "鋭い",
     "reading": "するどい",
     "ruby": "<ruby>鋭<rt>するど</rt></ruby>い",
@@ -25917,8 +26428,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because he always asks sharp questions, I prepare my materials thoroughly before a presentation."
   },
   {
-    "id": "n3_v_0029_3",
-    "num": 29,
+    "id": "n3_v_0028_3",
+    "num": 28,
     "cat_id": 3,
     "cat_name": "形容詞 (い形・な形) [中級重要]",
     "cat_short": "形容詞",
@@ -25933,8 +26444,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "After the match ended, the players of both teams shook hands in praise of each other's good fight."
   },
   {
-    "id": "n3_v_0030_3",
-    "num": 30,
+    "id": "n3_v_0029_3",
+    "num": 29,
     "cat_id": 3,
     "cat_name": "形容詞 (い形・な形) [中級重要]",
     "cat_short": "形容詞",
@@ -25949,14 +26460,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The final match of the summer tournament turned into a fierce contest where no one knew who would win until the end."
   },
   {
-    "id": "n3_v_0031_3",
-    "num": 31,
+    "id": "n3_v_0030_3",
+    "num": 30,
     "cat_id": 3,
     "cat_name": "形容詞 (い形・な形) [中級重要]",
     "cat_short": "形容詞",
     "cat_group": "中級語彙マスター",
     "color": "amber",
-    "page": 2,
+    "page": 1,
     "word": "違い",
     "reading": "ちがい",
     "ruby": "<ruby>違<rt>ちが</rt></ruby>い",
@@ -25965,8 +26476,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "These two paintings look very similar, but if you look closely you can clearly tell the difference in color."
   },
   {
-    "id": "n3_v_0032_3",
-    "num": 32,
+    "id": "n3_v_0031_3",
+    "num": 31,
     "cat_id": 3,
     "cat_name": "形容詞 (い形・な形) [中級重要]",
     "cat_short": "形容詞",
@@ -25976,13 +26487,13 @@ window.JLPT_N3_VOCAB_DATA = [
     "word": "ちょうだい",
     "reading": "ちょうだい",
     "ruby": "ちょうだい",
-    "meaning": "(1) please do for me (preceded by -te); (2) reception; being given; get",
+    "meaning": "please do for me (preceded by -te); reception; being given; get",
     "ex_ja": "お<ruby>皿<rt>さら</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>のクッキーが<ruby>一<rt>ひと</rt></ruby>つ<ruby>残<rt>のこ</rt></ruby>っていたので、それもちょうだいと<ruby>姉<rt>あね</rt></ruby>に<ruby>頼<rt>たの</rt></ruby>んだ。",
     "ex_en": "Since there was one cookie left on the plate, I asked my older sister to give me that one too."
   },
   {
-    "id": "n3_v_0033_3",
-    "num": 33,
+    "id": "n3_v_0032_3",
+    "num": 32,
     "cat_id": 3,
     "cat_name": "形容詞 (い形・な形) [中級重要]",
     "cat_short": "形容詞",
@@ -25997,8 +26508,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "We have maintained good relations with our neighboring family for over ten years since we moved here."
   },
   {
-    "id": "n3_v_0034_3",
-    "num": 34,
+    "id": "n3_v_0033_3",
+    "num": 33,
     "cat_id": 3,
     "cat_name": "形容詞 (い形・な形) [中級重要]",
     "cat_short": "形容詞",
@@ -26013,8 +26524,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Having a close friend move away to a distant town is indeed very painful."
   },
   {
-    "id": "n3_v_0035_3",
-    "num": 35,
+    "id": "n3_v_0034_3",
+    "num": 34,
     "cat_id": 3,
     "cat_name": "形容詞 (い形・な形) [中級重要]",
     "cat_short": "形容詞",
@@ -26029,8 +26540,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "On Sunday, I spent my time from morning helping my mother with kitchen work and cleaning the garden."
   },
   {
-    "id": "n3_v_0036_3",
-    "num": 36,
+    "id": "n3_v_0035_3",
+    "num": 35,
     "cat_id": 3,
     "cat_name": "形容詞 (い形・な形) [中級重要]",
     "cat_short": "形容詞",
@@ -26045,8 +26556,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "My encounters with warm-hearted people while traveling have become a lifelong treasure for me."
   },
   {
-    "id": "n3_v_0037_3",
-    "num": 37,
+    "id": "n3_v_0036_3",
+    "num": 36,
     "cat_id": 3,
     "cat_name": "形容詞 (い形・な形) [中級重要]",
     "cat_short": "形容詞",
@@ -26061,8 +26572,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The final question on the test was so difficult that I kept thinking right up until the time limit."
   },
   {
-    "id": "n3_v_0038_3",
-    "num": 38,
+    "id": "n3_v_0037_3",
+    "num": 37,
     "cat_id": 3,
     "cat_name": "形容詞 (い形・な形) [中級重要]",
     "cat_short": "形容詞",
@@ -26077,8 +26588,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I am already really looking forward to seeing what kind of teacher will teach us in the new class."
   },
   {
-    "id": "n3_v_0039_3",
-    "num": 39,
+    "id": "n3_v_0038_3",
+    "num": 38,
     "cat_id": 3,
     "cat_name": "形容詞 (い形・な形) [中級重要]",
     "cat_short": "形容詞",
@@ -26093,8 +26604,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Whenever I pass in front of the bakery, the nice smell of freshly baked bread makes me stop in spite of myself."
   },
   {
-    "id": "n3_v_0040_3",
-    "num": 40,
+    "id": "n3_v_0039_3",
+    "num": 39,
     "cat_id": 3,
     "cat_name": "形容詞 (い形・な形) [中級重要]",
     "cat_short": "形容詞",
@@ -26109,8 +26620,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Our long-standing wish finally came true, and a new library was built in town."
   },
   {
-    "id": "n3_v_0041_3",
-    "num": 41,
+    "id": "n3_v_0040_3",
+    "num": 40,
     "cat_id": 3,
     "cat_name": "形容詞 (い形・な形) [中級重要]",
     "cat_short": "形容詞",
@@ -26125,8 +26636,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because heavy rain suddenly started falling in the afternoon, soccer practice was canceled."
   },
   {
-    "id": "n3_v_0042_3",
-    "num": 42,
+    "id": "n3_v_0041_3",
+    "num": 41,
     "cat_id": 3,
     "cat_name": "形容詞 (い形・な形) [中級重要]",
     "cat_short": "形容詞",
@@ -26141,8 +26652,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "These two triangles have the exact same side lengths and angles, and their areas are completely equal."
   },
   {
-    "id": "n3_v_0043_3",
-    "num": 43,
+    "id": "n3_v_0042_3",
+    "num": 42,
     "cat_id": 3,
     "cat_name": "形容詞 (い形・な形) [中級重要]",
     "cat_short": "形容詞",
@@ -26157,8 +26668,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "In the old days we lived a poor life, but the whole family joined forces and lived cheerfully."
   },
   {
-    "id": "n3_v_0044_3",
-    "num": 44,
+    "id": "n3_v_0043_3",
+    "num": 43,
     "cat_id": 3,
     "cat_name": "形容詞 (い形・な形) [中級重要]",
     "cat_short": "形容詞",
@@ -26173,8 +26684,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Once you finish writing your essay, let's check once more whether there are any kanji or grammar mistakes."
   },
   {
-    "id": "n3_v_0045_3",
-    "num": 45,
+    "id": "n3_v_0044_3",
+    "num": 44,
     "cat_id": 3,
     "cat_name": "形容詞 (い形・な形) [中級重要]",
     "cat_short": "形容詞",
@@ -26189,8 +26700,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When I looked at the night sky, a big, round moon was shining brightly."
   },
   {
-    "id": "n3_v_0046_3",
-    "num": 46,
+    "id": "n3_v_0045_3",
+    "num": 45,
     "cat_id": 3,
     "cat_name": "形容詞 (い形・な形) [中級重要]",
     "cat_short": "形容詞",
@@ -26205,8 +26716,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "To visit my friend who is hospitalized with a leg injury, I bought some fruit in front of the station."
   },
   {
-    "id": "n3_v_0047_3",
-    "num": 47,
+    "id": "n3_v_0046_3",
+    "num": 46,
     "cat_id": 3,
     "cat_name": "形容詞 (い形・な形) [中級重要]",
     "cat_short": "形容詞",
@@ -26221,8 +26732,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Right across from my house there is a small post office, so it is very convenient for mailing letters."
   },
   {
-    "id": "n3_v_0048_3",
-    "num": 48,
+    "id": "n3_v_0047_3",
+    "num": 47,
     "cat_id": 3,
     "cat_name": "形容詞 (い形・な形) [中級重要]",
     "cat_short": "形容詞",
@@ -26237,8 +26748,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Getting plenty of sleep and eating lots of vegetables is a very good habit for your health."
   },
   {
-    "id": "n3_v_0049_3",
-    "num": 49,
+    "id": "n3_v_0048_3",
+    "num": 48,
     "cat_id": 3,
     "cat_name": "形容詞 (い形・な形) [中級重要]",
     "cat_short": "形容詞",
@@ -26248,13 +26759,13 @@ window.JLPT_N3_VOCAB_DATA = [
     "word": "宜しい",
     "reading": "よろしい",
     "ruby": "<ruby>宜<rt>よろ</rt></ruby>しい",
-    "meaning": "(hon) good; OK; all right; fine; very well; will do; may; can",
+    "meaning": "good; fine; all right (polite)",
     "ex_ja": "こちらの<ruby>資料<rt>しりょう</rt></ruby>はもう<ruby>使<rt>つか</rt></ruby>いませんので、お<ruby>持<rt>も</rt></ruby>ち<ruby>帰<rt>かえ</rt></ruby>りになっても<ruby>宜<rt>よろ</rt></ruby>しいですよ。",
     "ex_en": "We won't be using these materials anymore, so it is quite all right if you take them home with you."
   },
   {
-    "id": "n3_v_0050_3",
-    "num": 50,
+    "id": "n3_v_0049_3",
+    "num": 49,
     "cat_id": 3,
     "cat_name": "形容詞 (い形・な形) [中級重要]",
     "cat_short": "形容詞",
@@ -26269,6 +26780,22 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Thanks to his humorous and funny story, the entire room was filled with big laughter."
   },
   {
+    "id": "n3_v_0050_3",
+    "num": 50,
+    "cat_id": 3,
+    "cat_name": "形容詞 (い形・な形) [中級重要]",
+    "cat_short": "形容詞",
+    "cat_group": "中級語彙マスター",
+    "color": "amber",
+    "page": 2,
+    "word": "爽やか",
+    "reading": "さわやか",
+    "ruby": "<ruby>爽<rt>さわ</rt></ruby>やか",
+    "meaning": "refreshing; crisp; pleasant",
+    "ex_ja": "<ruby>梅雨<rt>つゆ</rt></ruby><ruby>明<rt>あ</rt></ruby>けの<ruby>朝<rt>あさ</rt></ruby>は<ruby>空気<rt>くうき</rt></ruby>がとても<ruby>爽<rt>さわ</rt></ruby>やかで、<ruby>窓<rt>まど</rt></ruby>を<ruby>大<rt>おお</rt></ruby>きく<ruby>開<rt>あ</rt></ruby>けると<ruby>涼<rt>すず</rt></ruby>しい<ruby>風<rt>かぜ</rt></ruby>が<ruby>部屋<rt>へや</rt></ruby>に<ruby>入<rt>はい</rt></ruby>ってきた。",
+    "ex_en": "The morning air after the rainy season was so refreshing that when I opened the window wide, a cool breeze came into the room."
+  },
+  {
     "id": "n3_v_0051_3",
     "num": 51,
     "cat_id": 3,
@@ -26277,12 +26804,12 @@ window.JLPT_N3_VOCAB_DATA = [
     "cat_group": "中級語彙マスター",
     "color": "amber",
     "page": 2,
-    "word": "はい",
-    "reading": "はい",
-    "ruby": "はい",
-    "meaning": "wear; put on (sword)",
-    "ex_ja": "<ruby>先生<rt>せんせい</rt></ruby>から<ruby>名前<rt>なまえ</rt></ruby>を<ruby>呼<rt>よ</rt></ruby>ばれたら、<ruby>元気<rt>げんき</rt></ruby>よくはいと<ruby>返事<rt>へんじ</rt></ruby>をして<ruby>手<rt>て</rt></ruby>を<ruby>挙<rt>あ</rt></ruby>げてください。",
-    "ex_en": "When your name is called by the teacher, please answer yes energetically and raise your hand."
+    "word": "鮮やか",
+    "reading": "あざやか",
+    "ruby": "<ruby>鮮<rt>あざ</rt></ruby>やか",
+    "meaning": "vivid; bright; skillful",
+    "ex_ja": "<ruby>雨上<rt>あめあ</rt></ruby>がりの<ruby>公園<rt>こうえん</rt></ruby>に<ruby>咲<rt>さ</rt></ruby>いたあじさいは、<ruby>水滴<rt>すいてき</rt></ruby>にぬれて<ruby>鮮<rt>あざ</rt></ruby>やかな<ruby>青色<rt>あおいろ</rt></ruby>に<ruby>輝<rt>かがや</rt></ruby>いていた。",
+    "ex_en": "The hydrangeas blooming in the park after the rain sparkled in a vivid blue, wet with raindrops."
   },
   {
     "id": "n3_v_0052_3",
@@ -26293,16 +26820,336 @@ window.JLPT_N3_VOCAB_DATA = [
     "cat_group": "中級語彙マスター",
     "color": "amber",
     "page": 2,
-    "word": "しまい",
-    "reading": "しまい",
-    "ruby": "しまい",
-    "meaning": "sisters",
-    "ex_ja": "<ruby>彼女<rt>かのじょ</rt></ruby>たちはとても<ruby>仲<rt>なか</rt></ruby>の<ruby>良<rt>よ</rt></ruby>いしまいだそうで、いつもおそろいの<ruby>服<rt>ふく</rt></ruby>を<ruby>着<rt>き</rt></ruby>て<ruby>出<rt>で</rt></ruby>かけている。",
-    "ex_en": "I heard they are sisters who get along very well, and they always go out wearing matching clothes."
+    "word": "滑らか",
+    "reading": "なめらか",
+    "ruby": "<ruby>滑<rt>なめ</rt></ruby>らか",
+    "meaning": "smooth; silky; fluent",
+    "ex_ja": "この<ruby>洋菓子<rt>ようがし</rt></ruby><ruby>店<rt>てん</rt></ruby>のプリンは<ruby>口当<rt>くちあ</rt></ruby>たりがとても<ruby>滑<rt>なめ</rt></ruby>らかで、スプーンが<ruby>止<rt>と</rt></ruby>まらなくなるほどおいしい。",
+    "ex_en": "The pudding at this pastry shop has such a smooth texture that it is so delicious you can't stop eating it."
+  },
+  {
+    "id": "n3_v_0053_3",
+    "num": 53,
+    "cat_id": 3,
+    "cat_name": "形容詞 (い形・な形) [中級重要]",
+    "cat_short": "形容詞",
+    "cat_group": "中級語彙マスター",
+    "color": "amber",
+    "page": 2,
+    "word": "謙虚",
+    "reading": "けんきょ",
+    "ruby": "<ruby>謙虚<rt>けんきょ</rt></ruby>",
+    "meaning": "humble; modest",
+    "ex_ja": "<ruby>大<rt>おお</rt></ruby>きな<ruby>賞<rt>しょう</rt></ruby>をもらっても<ruby>自慢<rt>じまん</rt></ruby>せず、いつも<ruby>謙虚<rt>けんきょ</rt></ruby>な<ruby>態度<rt>たいど</rt></ruby>で<ruby>周囲<rt>しゅうい</rt></ruby>に<ruby>感謝<rt>かんしゃ</rt></ruby>する<ruby>先輩<rt>せんぱい</rt></ruby>を<ruby>尊敬<rt>そんけい</rt></ruby>している。",
+    "ex_en": "I respect my senior colleague, who never boasts even after winning a major award and always thanks those around him with a humble attitude."
+  },
+  {
+    "id": "n3_v_0054_3",
+    "num": 54,
+    "cat_id": 3,
+    "cat_name": "形容詞 (い形・な形) [中級重要]",
+    "cat_short": "形容詞",
+    "cat_group": "中級語彙マスター",
+    "color": "amber",
+    "page": 2,
+    "word": "誠実",
+    "reading": "せいじつ",
+    "ruby": "<ruby>誠実<rt>せいじつ</rt></ruby>",
+    "meaning": "sincere; honest; faithful",
+    "ex_ja": "<ruby>伊藤<rt>いとう</rt></ruby>さんはどんな<ruby>小<rt>ちい</rt></ruby>さな<ruby>約束<rt>やくそく</rt></ruby>も<ruby>必<rt>かなら</rt></ruby>ず<ruby>守<rt>まも</rt></ruby>る<ruby>誠実<rt>せいじつ</rt></ruby>な<ruby>人柄<rt>ひとがら</rt></ruby>なので、<ruby>職場<rt>しょくば</rt></ruby>の<ruby>全員<rt>ぜんいん</rt></ruby>から<ruby>厚<rt>あつ</rt></ruby>く<ruby>信頼<rt>しんらい</rt></ruby>されている。",
+    "ex_en": "Because Ito has a sincere character and always keeps even the smallest promises, everyone at the workplace trusts her deeply."
+  },
+  {
+    "id": "n3_v_0055_3",
+    "num": 55,
+    "cat_id": 3,
+    "cat_name": "形容詞 (い形・な形) [中級重要]",
+    "cat_short": "形容詞",
+    "cat_group": "中級語彙マスター",
+    "color": "amber",
+    "page": 2,
+    "word": "身近",
+    "reading": "みぢか",
+    "ruby": "<ruby>身近<rt>みぢか</rt></ruby>",
+    "meaning": "familiar; close at hand; everyday",
+    "ex_ja": "<ruby>図書館<rt>としょかん</rt></ruby>の<ruby>講座<rt>こうざ</rt></ruby>に<ruby>参加<rt>さんか</rt></ruby>したことで、<ruby>難<rt>むずか</rt></ruby>しそうに<ruby>見<rt>み</rt></ruby>えた<ruby>歴史<rt>れきし</rt></ruby>がぐっと<ruby>身近<rt>みぢか</rt></ruby>に<ruby>感<rt>かん</rt></ruby>じられるようになった。",
+    "ex_en": "By joining the library lecture, history that once seemed difficult began to feel much closer and more familiar."
+  },
+  {
+    "id": "n3_v_0056_3",
+    "num": 56,
+    "cat_id": 3,
+    "cat_name": "形容詞 (い形・な形) [中級重要]",
+    "cat_short": "形容詞",
+    "cat_group": "中級語彙マスター",
+    "color": "amber",
+    "page": 2,
+    "word": "柔軟",
+    "reading": "じゅうなん",
+    "ruby": "<ruby>柔軟<rt>じゅうなん</rt></ruby>",
+    "meaning": "flexible; adaptable",
+    "ex_ja": "<ruby>急<rt>きゅう</rt></ruby>な<ruby>予定<rt>よてい</rt></ruby><ruby>変更<rt>へんこう</rt></ruby>にも<ruby>対応<rt>たいおう</rt></ruby>できるよう、<ruby>日頃<rt>ひごろ</rt></ruby>から<ruby>柔軟<rt>じゅうなん</rt></ruby>な<ruby>考え方<rt>かんがえかた</rt></ruby>を<ruby>持<rt>も</rt></ruby>つように<ruby>心掛<rt>こころが</rt></ruby>けている。",
+    "ex_en": "I try to keep a flexible mindset day to day so that I can handle sudden schedule changes."
+  },
+  {
+    "id": "n3_v_0057_3",
+    "num": 57,
+    "cat_id": 3,
+    "cat_name": "形容詞 (い形・な形) [中級重要]",
+    "cat_short": "形容詞",
+    "cat_group": "中級語彙マスター",
+    "color": "amber",
+    "page": 2,
+    "word": "迅速",
+    "reading": "じんそく",
+    "ruby": "<ruby>迅速<rt>じんそく</rt></ruby>",
+    "meaning": "prompt; swift; rapid",
+    "ex_ja": "<ruby>注文<rt>ちゅうもん</rt></ruby>した<ruby>商品<rt>しょうひん</rt></ruby>の<ruby>破損<rt>はそん</rt></ruby>を<ruby>連絡<rt>れんらく</rt></ruby>したら、お<ruby>店<rt>みせ</rt></ruby>が<ruby>迅速<rt>じんそく</rt></ruby>に<ruby>新<rt>あたら</rt></ruby>しい<ruby>品<rt>しな</rt></ruby>を<ruby>送<rt>おく</rt></ruby>ってくれてありがたかった。",
+    "ex_en": "When I reported that the item I ordered was damaged, I was grateful that the shop promptly sent a replacement."
+  },
+  {
+    "id": "n3_v_0058_3",
+    "num": 58,
+    "cat_id": 3,
+    "cat_name": "形容詞 (い形・な形) [中級重要]",
+    "cat_short": "形容詞",
+    "cat_group": "中級語彙マスター",
+    "color": "amber",
+    "page": 2,
+    "word": "簡潔",
+    "reading": "かんけつ",
+    "ruby": "<ruby>簡潔<rt>かんけつ</rt></ruby>",
+    "meaning": "concise; brief and clear",
+    "ex_ja": "<ruby>会議<rt>かいぎ</rt></ruby>の<ruby>時間<rt>じかん</rt></ruby>が<ruby>限<rt>かぎ</rt></ruby>られているため、<ruby>報告<rt>ほうこく</rt></ruby><ruby>資料<rt>しりょう</rt></ruby>は<ruby>大切<rt>たいせつ</rt></ruby>な<ruby>要点<rt>ようてん</rt></ruby>だけを<ruby>簡潔<rt>かんけつ</rt></ruby>にまとめることにした。",
+    "ex_en": "Since meeting time is limited, I decided to summarize only the key points concisely in the report."
+  },
+  {
+    "id": "n3_v_0059_3",
+    "num": 59,
+    "cat_id": 3,
+    "cat_name": "形容詞 (い形・な形) [中級重要]",
+    "cat_short": "形容詞",
+    "cat_group": "中級語彙マスター",
+    "color": "amber",
+    "page": 2,
+    "word": "惜しい",
+    "reading": "おしい",
+    "ruby": "<ruby>惜<rt>お</rt></ruby>しい",
+    "meaning": "regrettable; close; a pity",
+    "ex_ja": "バスケットボールの<ruby>決勝<rt>けっしょう</rt></ruby><ruby>戦<rt>せん</rt></ruby>はわずかな<ruby>差<rt>さ</rt></ruby>で<ruby>負<rt>ま</rt></ruby>けてしまい、<ruby>本当<rt>ほんとう</rt></ruby>に<ruby>惜<rt>お</rt></ruby>しい<ruby>試合<rt>しあい</rt></ruby>だった。",
+    "ex_en": "We lost the basketball championship game by a narrow margin; it was truly a close, regrettable match."
+  },
+  {
+    "id": "n3_v_0060_3",
+    "num": 60,
+    "cat_id": 3,
+    "cat_name": "形容詞 (い形・な形) [中級重要]",
+    "cat_short": "形容詞",
+    "cat_group": "中級語彙マスター",
+    "color": "amber",
+    "page": 2,
+    "word": "心強い",
+    "reading": "こころづよい",
+    "ruby": "<ruby>心強<rt>こころづよ</rt></ruby>い",
+    "meaning": "reassuring; encouraging",
+    "ex_ja": "<ruby>初<rt>はじ</rt></ruby>めての<ruby>海外<rt>かいがい</rt></ruby><ruby>出張<rt>しゅっちょう</rt></ruby>で<ruby>少<rt>すこ</rt></ruby>し<ruby>不安<rt>ふあん</rt></ruby>だったが、<ruby>経験<rt>けいけん</rt></ruby><ruby>豊富<rt>ほうふ</rt></ruby>な<ruby>田中<rt>たなか</rt></ruby>さんが<ruby>同行<rt>どうこう</rt></ruby>してくれてとても<ruby>心強<rt>こころづよ</rt></ruby>い。",
+    "ex_en": "I was a little nervous about my first overseas business trip, so having the experienced Tanaka come along is very reassuring."
+  },
+  {
+    "id": "n3_v_0061_3",
+    "num": 61,
+    "cat_id": 3,
+    "cat_name": "形容詞 (い形・な形) [中級重要]",
+    "cat_short": "形容詞",
+    "cat_group": "中級語彙マスター",
+    "color": "amber",
+    "page": 3,
+    "word": "紛らわしい",
+    "reading": "まぎらわしい",
+    "ruby": "<ruby>紛<rt>まぎ</rt></ruby>らわしい",
+    "meaning": "confusing; easily mistaken",
+    "ex_ja": "この<ruby>二<rt>ふた</rt></ruby>つの<ruby>漢字<rt>かんじ</rt></ruby>は<ruby>形<rt>かたち</rt></ruby>がとても<ruby>似<rt>に</rt></ruby>ていて<ruby>紛<rt>まぎ</rt></ruby>らわしいので、ノートに<ruby>並<rt>なら</rt></ruby>べて<ruby>違<rt>ちが</rt></ruby>いを<ruby>整理<rt>せいり</rt></ruby>した。",
+    "ex_en": "These two kanji look so similar that they are easily confused, so I wrote them side by side in my notebook to sort out the difference."
+  },
+  {
+    "id": "n3_v_0062_3",
+    "num": 62,
+    "cat_id": 3,
+    "cat_name": "形容詞 (い形・な形) [中級重要]",
+    "cat_short": "形容詞",
+    "cat_group": "中級語彙マスター",
+    "color": "amber",
+    "page": 3,
+    "word": "煩わしい",
+    "reading": "わずらわしい",
+    "ruby": "<ruby>煩<rt>わずら</rt></ruby>わしい",
+    "meaning": "troublesome; annoying; bothersome",
+    "ex_ja": "<ruby>机<rt>つくえ</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>の<ruby>充電<rt>じゅうでん</rt></ruby>ケーブルが<ruby>絡<rt>から</rt></ruby>まって<ruby>煩<rt>わずら</rt></ruby>わしいので、<ruby>収納<rt>しゅうのう</rt></ruby>ボックスを<ruby>買<rt>か</rt></ruby>ってすっきりまとめた。",
+    "ex_en": "The charging cables on my desk kept tangling annoyingly, so I bought a storage box and organized them neatly."
+  },
+  {
+    "id": "n3_v_0063_3",
+    "num": 63,
+    "cat_id": 3,
+    "cat_name": "形容詞 (い形・な形) [中級重要]",
+    "cat_short": "形容詞",
+    "cat_group": "中級語彙マスター",
+    "color": "amber",
+    "page": 3,
+    "word": "物足りない",
+    "reading": "ものたりない",
+    "ruby": "<ruby>物足<rt>ものた</rt></ruby>りない",
+    "meaning": "somewhat unsatisfying; lacking something",
+    "ex_ja": "このスープは<ruby>塩<rt>しお</rt></ruby>が<ruby>少<rt>すこ</rt></ruby>し<ruby>足<rt>た</rt></ruby>りないせいか、いつもの<ruby>味<rt>あじ</rt></ruby>に<ruby>比<rt>くら</rt></ruby>べてやや<ruby>物足<rt>ものた</rt></ruby>りない<ruby>気<rt>き</rt></ruby>がする。",
+    "ex_en": "Perhaps because it is a little short on salt, this soup feels slightly lacking compared to its usual flavor."
+  },
+  {
+    "id": "n3_v_0064_3",
+    "num": 64,
+    "cat_id": 3,
+    "cat_name": "形容詞 (い形・な形) [中級重要]",
+    "cat_short": "形容詞",
+    "cat_group": "中級語彙マスター",
+    "color": "amber",
+    "page": 3,
+    "word": "待ち遠しい",
+    "reading": "まちどおしい",
+    "ruby": "<ruby>待ち遠<rt>まちどお</rt></ruby>しい",
+    "meaning": "eagerly awaited; hard to wait for",
+    "ex_ja": "<ruby>桜<rt>さくら</rt></ruby>が<ruby>満開<rt>まんかい</rt></ruby>になる<ruby>季節<rt>きせつ</rt></ruby>が<ruby>近<rt>ちか</rt></ruby>づくにつれ、<ruby>家族<rt>かぞく</rt></ruby>みんなで<ruby>花見<rt>はなみ</rt></ruby>をする<ruby>週末<rt>しゅうまつ</rt></ruby>が<ruby>待ち遠<rt>まちどお</rt></ruby>しくなってきた。",
+    "ex_en": "As cherry blossom season approaches, the weekend for viewing the blossoms with my whole family is becoming hard to wait for."
   },
   {
     "id": "n3_v_0001_4",
     "num": 1,
+    "cat_id": 4,
+    "cat_name": "副詞・オノマトペ [中級重要]",
+    "cat_short": "副詞",
+    "cat_group": "中級語彙マスター",
+    "color": "purple",
+    "page": 1,
+    "word": "おや",
+    "reading": "おや",
+    "ruby": "おや",
+    "meaning": "oh!; oh dear!; well! (surprise)",
+    "ex_ja": "おや、こんなところに<ruby>探<rt>さが</rt></ruby>していた<ruby>鍵<rt>かぎ</rt></ruby>があったのかと、<ruby>本棚<rt>ほんだな</rt></ruby>の<ruby>隅<rt>すみ</rt></ruby>を<ruby>見<rt>み</rt></ruby>て<ruby>驚<rt>おどろ</rt></ruby>いた。",
+    "ex_en": "Oh! Looking at the corner of the bookshelf, I was surprised to find the key I had been looking for right there."
+  },
+  {
+    "id": "n3_v_0002_4",
+    "num": 2,
+    "cat_id": 4,
+    "cat_name": "副詞・オノマトペ [中級重要]",
+    "cat_short": "副詞",
+    "cat_group": "中級語彙マスター",
+    "color": "purple",
+    "page": 1,
+    "word": "どうか",
+    "reading": "どうか",
+    "ruby": "どうか",
+    "meaning": "please; somehow; by all means",
+    "ex_ja": "どうかこの<ruby>珍<rt>めずら</rt></ruby>しい<ruby>昔<rt>むかし</rt></ruby>のお<ruby>金<rt>かね</rt></ruby>を、<ruby>箱<rt>はこ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>に<ruby>大切<rt>たいせつ</rt></ruby>にしまっておいてください。",
+    "ex_en": "Please keep this rare old coin safely stored inside the box."
+  },
+  {
+    "id": "n3_v_0003_4",
+    "num": 3,
+    "cat_id": 4,
+    "cat_name": "副詞・オノマトペ [中級重要]",
+    "cat_short": "副詞",
+    "cat_group": "中級語彙マスター",
+    "color": "purple",
+    "page": 1,
+    "word": "なお",
+    "reading": "なお",
+    "ruby": "なお",
+    "meaning": "furthermore; still; in addition; note that",
+    "ex_ja": "<ruby>明日<rt>あした</rt></ruby>の<ruby>行事<rt>ぎょうじ</rt></ruby>は<ruby>予定<rt>よてい</rt></ruby><ruby>通<rt>どお</rt></ruby>り<ruby>行<rt>おこな</rt></ruby>います。なお、<ruby>雨<rt>あめ</rt></ruby>の<ruby>場合<rt>ばあい</rt></ruby>は<ruby>体育館<rt>たいいくかん</rt></ruby>に<ruby>集<rt>あつ</rt></ruby>まります。",
+    "ex_en": "Tomorrow's event will be held as scheduled. Furthermore, in case of rain, we will gather in the gymnasium."
+  },
+  {
+    "id": "n3_v_0004_4",
+    "num": 4,
+    "cat_id": 4,
+    "cat_name": "副詞・オノマトペ [中級重要]",
+    "cat_short": "副詞",
+    "cat_group": "中級語彙マスター",
+    "color": "purple",
+    "page": 1,
+    "word": "まあ",
+    "reading": "まあ",
+    "ruby": "まあ",
+    "meaning": "well; oh my!; sort of; passably",
+    "ex_ja": "「<ruby>今日<rt>きょう</rt></ruby>は<ruby>遠<rt>とお</rt></ruby>いところまで<ruby>来<rt>き</rt></ruby>てくれてありがとう」「まあ、お<ruby>元気<rt>げんき</rt></ruby>そうでよかったです。」",
+    "ex_en": "\"Thank you for coming all this way today.\" \"Oh my, I am so glad to see you looking well.\""
+  },
+  {
+    "id": "n3_v_0005_4",
+    "num": 5,
+    "cat_id": 4,
+    "cat_name": "副詞・オノマトペ [中級重要]",
+    "cat_short": "副詞",
+    "cat_group": "中級語彙マスター",
+    "color": "purple",
+    "page": 1,
+    "word": "うん",
+    "reading": "うん",
+    "ruby": "うん",
+    "meaning": "yeah; yes (informal)",
+    "ex_ja": "「<ruby>明日<rt>あした</rt></ruby>のハイキング、<ruby>晴<rt>は</rt></ruby>れるといいね。」「うん、きっと<ruby>気持<rt>きも</rt></ruby>ちのいい<ruby>天気<rt>てんき</rt></ruby>になるよ。」",
+    "ex_en": "\"I hope the weather is sunny for tomorrow's hike.\" \"Yeah, I'm sure it will be a lovely day.\""
+  },
+  {
+    "id": "n3_v_0006_4",
+    "num": 6,
+    "cat_id": 4,
+    "cat_name": "副詞・オノマトペ [中級重要]",
+    "cat_short": "副詞",
+    "cat_group": "中級語彙マスター",
+    "color": "purple",
+    "page": 1,
+    "word": "ね",
+    "reading": "ね",
+    "ruby": "ね",
+    "meaning": "right?; isn't it? (seeking agreement)",
+    "ex_ja": "この<ruby>果物<rt>くだもの</rt></ruby>は<ruby>香<rt>かお</rt></ruby>りも<ruby>甘<rt>あま</rt></ruby>さも<ruby>素晴<rt>すば</rt></ruby>らしくて、<ruby>値段<rt>ねだん</rt></ruby><ruby>以上<rt>いじょう</rt></ruby>の<ruby>価値<rt>かち</rt></ruby>がありますね。",
+    "ex_en": "This fruit has wonderful aroma and sweetness, making it well worth more than its price, isn't it?"
+  },
+  {
+    "id": "n3_v_0007_4",
+    "num": 7,
+    "cat_id": 4,
+    "cat_name": "副詞・オノマトペ [中級重要]",
+    "cat_short": "副詞",
+    "cat_group": "中級語彙マスター",
+    "color": "purple",
+    "page": 1,
+    "word": "どう",
+    "reading": "どう",
+    "ruby": "どう",
+    "meaning": "how; in what way; what about",
+    "ex_ja": "この<ruby>新<rt>あたら</rt></ruby>しいパソコンの<ruby>使<rt>つか</rt></ruby>い<ruby>方<rt>かた</rt></ruby>がよく<ruby>分<rt>わ</rt></ruby>からないのですが、どうすればいいでしょうか。",
+    "ex_en": "I don't quite understand how to use this new computer; what should I do?"
+  },
+  {
+    "id": "n3_v_0008_4",
+    "num": 8,
+    "cat_id": 4,
+    "cat_name": "副詞・オノマトペ [中級重要]",
+    "cat_short": "副詞",
+    "cat_group": "中級語彙マスター",
+    "color": "purple",
+    "page": 1,
+    "word": "はい",
+    "reading": "はい",
+    "ruby": "はい",
+    "meaning": "yes; right; understood",
+    "ex_ja": "<ruby>先生<rt>せんせい</rt></ruby>から<ruby>名前<rt>なまえ</rt></ruby>を<ruby>呼<rt>よ</rt></ruby>ばれたら、<ruby>元気<rt>げんき</rt></ruby>よくはいと<ruby>返事<rt>へんじ</rt></ruby>をして<ruby>手<rt>て</rt></ruby>を<ruby>挙<rt>あ</rt></ruby>げてください。",
+    "ex_en": "When your name is called by the teacher, please answer yes energetically and raise your hand."
+  },
+  {
+    "id": "n3_v_0009_4",
+    "num": 9,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -26317,8 +27164,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because evening came and it gradually got dark outside, I turned on the light in the room."
   },
   {
-    "id": "n3_v_0002_4",
-    "num": 2,
+    "id": "n3_v_0010_4",
+    "num": 10,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -26333,8 +27180,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I drew a first-prize winning ticket in the shopping street lottery and received a hot spring trip ticket."
   },
   {
-    "id": "n3_v_0003_4",
-    "num": 3,
+    "id": "n3_v_0011_4",
+    "num": 11,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -26349,8 +27196,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "This vicinity is a quiet residential area, and with a green park nearby, it is easy to live in."
   },
   {
-    "id": "n3_v_0004_4",
-    "num": 4,
+    "id": "n3_v_0012_4",
+    "num": 12,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -26365,8 +27212,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Since there is a neighborhood association gathering tonight, I have to finish dinner early and go out."
   },
   {
-    "id": "n3_v_0005_4",
-    "num": 5,
+    "id": "n3_v_0013_4",
+    "num": 13,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -26376,13 +27223,13 @@ window.JLPT_N3_VOCAB_DATA = [
     "word": "あと",
     "reading": "あと",
     "ruby": "あと",
-    "meaning": "(1) trace; tracks; (2) remains; ruins; (3) scar",
+    "meaning": "trace; tracks; remains; ruins; scar",
     "ex_ja": "テーブルの<ruby>上<rt>うえ</rt></ruby>にコップの<ruby>水<rt>みず</rt></ruby>のあとが<ruby>残<rt>のこ</rt></ruby>っていたので、タオルできれいにした。",
     "ex_en": "Because a water mark from a glass remained on the table, I cleaned it off with a towel."
   },
   {
-    "id": "n3_v_0006_4",
-    "num": 6,
+    "id": "n3_v_0014_4",
+    "num": 14,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -26392,13 +27239,13 @@ window.JLPT_N3_VOCAB_DATA = [
     "word": "跡",
     "reading": "あと",
     "ruby": "<ruby>跡<rt>あと</rt></ruby>",
-    "meaning": "(1) trace; tracks; mark; sign; (2) remains; ruins; (3) scar",
+    "meaning": "trace; tracks; mark; sign; remains; ruins; scar",
     "ex_ja": "<ruby>雪<rt>ゆき</rt></ruby>の<ruby>積<rt>つ</rt></ruby>もった<ruby>山道<rt>やまみち</rt></ruby>に、<ruby>小<rt>ちい</rt></ruby>さなウサギが<ruby>走<rt>はし</rt></ruby>っていったような<ruby>足<rt>あし</rt></ruby>の<ruby>跡<rt>あと</rt></ruby>が<ruby>続<rt>つづ</rt></ruby>いていた。",
     "ex_en": "On the snow-covered mountain path, footprints continued as if a small rabbit had run along it."
   },
   {
-    "id": "n3_v_0007_4",
-    "num": 7,
+    "id": "n3_v_0015_4",
+    "num": 15,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -26413,8 +27260,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Although the title of this movie is famous, there are not very many people who have actually seen it."
   },
   {
-    "id": "n3_v_0008_4",
-    "num": 8,
+    "id": "n3_v_0016_4",
+    "num": 16,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -26429,8 +27276,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Since one numerical error was found in the document, I immediately corrected it to the right figure."
   },
   {
-    "id": "n3_v_0009_4",
-    "num": 9,
+    "id": "n3_v_0017_4",
+    "num": 17,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -26445,8 +27292,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I am not very good with spicy food, so I always choose mild curry."
   },
   {
-    "id": "n3_v_0010_4",
-    "num": 10,
+    "id": "n3_v_0018_4",
+    "num": 18,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -26461,8 +27308,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "While being rocked by the pleasantly warm train, I inadvertently dozed off."
   },
   {
-    "id": "n3_v_0011_4",
-    "num": 11,
+    "id": "n3_v_0019_4",
+    "num": 19,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -26477,8 +27324,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "While chatting with my friend at the cafe's terrace seats, evening came around in no time."
   },
   {
-    "id": "n3_v_0012_4",
-    "num": 12,
+    "id": "n3_v_0020_4",
+    "num": 20,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -26493,8 +27340,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When I was lost and in trouble, a kind man walking nearby guided me to the station."
   },
   {
-    "id": "n3_v_0013_4",
-    "num": 13,
+    "id": "n3_v_0021_4",
+    "num": 21,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -26509,8 +27356,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The long summer vacation finally comes to an end today, and classes for the new term start tomorrow."
   },
   {
-    "id": "n3_v_0014_4",
-    "num": 14,
+    "id": "n3_v_0022_4",
+    "num": 22,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -26525,8 +27372,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When I poured hot water, the wonderful aroma of freshly brewed black tea wafted across the living room."
   },
   {
-    "id": "n3_v_0015_4",
-    "num": 15,
+    "id": "n3_v_0023_4",
+    "num": 23,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -26541,8 +27388,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "In the preparations for the school festival, I was put in charge of drawing posters and making signs."
   },
   {
-    "id": "n3_v_0016_4",
-    "num": 16,
+    "id": "n3_v_0024_4",
+    "num": 24,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -26557,8 +27404,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Today's math test was considerably more difficult than I had expected, and I didn't have enough time."
   },
   {
-    "id": "n3_v_0017_4",
-    "num": 17,
+    "id": "n3_v_0025_4",
+    "num": 25,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -26573,8 +27420,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because the sky turned pitch dark and thunder started rumbling in the distance, I hurried home."
   },
   {
-    "id": "n3_v_0018_4",
-    "num": 18,
+    "id": "n3_v_0026_4",
+    "num": 26,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -26589,8 +27436,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "On a sunny autumn holiday, the whole family went out to an orchard for grape and apple picking."
   },
   {
-    "id": "n3_v_0019_4",
-    "num": 19,
+    "id": "n3_v_0027_4",
+    "num": 27,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -26605,8 +27452,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because the entrance management of this apartment building is thorough, you can live here with peace of mind even alone."
   },
   {
-    "id": "n3_v_0020_4",
-    "num": 20,
+    "id": "n3_v_0028_4",
+    "num": 28,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -26621,8 +27468,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The weekend hike she had been looking forward to was canceled due to rain, and my sister was disappointed."
   },
   {
-    "id": "n3_v_0021_4",
-    "num": 21,
+    "id": "n3_v_0029_4",
+    "num": 29,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -26637,8 +27484,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Ever since I started waking up at a set time every morning and eating breakfast properly, my physical condition has been great."
   },
   {
-    "id": "n3_v_0022_4",
-    "num": 22,
+    "id": "n3_v_0030_4",
+    "num": 30,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -26653,14 +27500,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "In this dormitory, there is a rule that everyone must be quiet after ten o'clock at night."
   },
   {
-    "id": "n3_v_0023_4",
-    "num": 23,
+    "id": "n3_v_0031_4",
+    "num": 31,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
     "cat_group": "中級語彙マスター",
     "color": "purple",
-    "page": 1,
+    "page": 2,
     "word": "霧",
     "reading": "きり",
     "ruby": "<ruby>霧<rt>きり</rt></ruby>",
@@ -26669,14 +27516,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Thick fog hung around the mountain this morning, and we couldn't see clearly even ten meters ahead."
   },
   {
-    "id": "n3_v_0024_4",
-    "num": 24,
+    "id": "n3_v_0032_4",
+    "num": 32,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
     "cat_group": "中級語彙マスター",
     "color": "purple",
-    "page": 1,
+    "page": 2,
     "word": "鎖",
     "reading": "くさり",
     "ruby": "<ruby>鎖<rt>くさり</rt></ruby>",
@@ -26685,14 +27532,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "So that my bicycle won't be stolen, I lock it with a sturdy iron chain at the station bicycle parking lot."
   },
   {
-    "id": "n3_v_0025_4",
-    "num": 25,
+    "id": "n3_v_0033_4",
+    "num": 33,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
     "cat_group": "中級語彙マスター",
     "color": "purple",
-    "page": 1,
+    "page": 2,
     "word": "下り",
     "reading": "くだり",
     "ruby": "<ruby>下<rt>くだ</rt></ruby>り",
@@ -26701,14 +27548,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because many people return to their hometowns during the Obon period, outbound bullet trains have been very crowded since morning."
   },
   {
-    "id": "n3_v_0026_4",
-    "num": 26,
+    "id": "n3_v_0034_4",
+    "num": 34,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
     "cat_group": "中級語彙マスター",
     "color": "purple",
-    "page": 1,
+    "page": 2,
     "word": "曇",
     "reading": "くもり",
     "ruby": "<ruby>曇<rt>くもり</rt></ruby>",
@@ -26717,14 +27564,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "According to the weather forecast, it will be cloudy all morning, but it will clear up and warm up in the afternoon."
   },
   {
-    "id": "n3_v_0027_4",
-    "num": 27,
+    "id": "n3_v_0035_4",
+    "num": 35,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
     "cat_group": "中級語彙マスター",
     "color": "purple",
-    "page": 1,
+    "page": 2,
     "word": "ぐっすり",
     "reading": "ぐっすり",
     "ruby": "ぐっすり",
@@ -26733,14 +27580,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Thanks to walking a lot during the day and feeling pleasantly tired, I was able to sleep soundly until morning."
   },
   {
-    "id": "n3_v_0028_4",
-    "num": 28,
+    "id": "n3_v_0036_4",
+    "num": 36,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
     "cat_group": "中級語彙マスター",
     "color": "purple",
-    "page": 1,
+    "page": 2,
     "word": "煙",
     "reading": "けむり",
     "ruby": "<ruby>煙<rt>けむり</rt></ruby>",
@@ -26749,14 +27596,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "From the direction of the campground in the distant mountains, white smoke was rising straight up toward the sky."
   },
   {
-    "id": "n3_v_0029_4",
-    "num": 29,
+    "id": "n3_v_0037_4",
+    "num": 37,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
     "cat_group": "中級語彙マスター",
     "color": "purple",
-    "page": 1,
+    "page": 2,
     "word": "権利",
     "reading": "けんり",
     "ruby": "<ruby>権利<rt>けんり</rt></ruby>",
@@ -26765,14 +27612,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "All residents have the important right to live safely and with peace of mind."
   },
   {
-    "id": "n3_v_0030_4",
-    "num": 30,
+    "id": "n3_v_0038_4",
+    "num": 38,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
     "cat_group": "中級語彙マスター",
     "color": "purple",
-    "page": 1,
+    "page": 2,
     "word": "恋人",
     "reading": "こいびと",
     "ruby": "<ruby>恋人<rt>こいびと</rt></ruby>",
@@ -26781,8 +27628,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Next month, my older brother is going to hold a wedding ceremony with his sweetheart from his student days."
   },
   {
-    "id": "n3_v_0031_4",
-    "num": 31,
+    "id": "n3_v_0039_4",
+    "num": 39,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -26797,8 +27644,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "On the afternoon of a hot day, cold barley tea with lots of ice in a glass is very delicious."
   },
   {
-    "id": "n3_v_0032_4",
-    "num": 32,
+    "id": "n3_v_0040_4",
+    "num": 40,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -26813,8 +27660,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Making use of the things I have experienced so far, I gave easy-to-understand advice to my juniors."
   },
   {
-    "id": "n3_v_0033_4",
-    "num": 33,
+    "id": "n3_v_0041_4",
+    "num": 41,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -26829,8 +27676,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Since the road seems a bit congested, depending on the circumstances my arrival might be delayed by about ten minutes."
   },
   {
-    "id": "n3_v_0034_4",
-    "num": 34,
+    "id": "n3_v_0042_4",
+    "num": 42,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -26845,8 +27692,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When early April arrives, the cherry trees along this river reach peak bloom all at once."
   },
   {
-    "id": "n3_v_0035_4",
-    "num": 35,
+    "id": "n3_v_0043_4",
+    "num": 43,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -26861,8 +27708,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When I came home from outside on a hot day and took a shower, I felt very refreshed."
   },
   {
-    "id": "n3_v_0036_4",
-    "num": 36,
+    "id": "n3_v_0044_4",
+    "num": 44,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -26877,8 +27724,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When I roughly counted the number of participants gathered at the venue, there were over a hundred people."
   },
   {
-    "id": "n3_v_0037_4",
-    "num": 37,
+    "id": "n3_v_0045_4",
+    "num": 45,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -26893,8 +27740,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I took my broken bicycle that wouldn't move to the shop and had the brakes repaired."
   },
   {
-    "id": "n3_v_0038_4",
-    "num": 38,
+    "id": "n3_v_0046_4",
+    "num": 46,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -26909,8 +27756,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "In geography class, we memorized the names of various countries in the world and the locations of their capitals."
   },
   {
-    "id": "n3_v_0039_4",
-    "num": 39,
+    "id": "n3_v_0047_4",
+    "num": 47,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -26925,8 +27772,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Since processing all the accumulated documents was finished in the morning, I started on another job in the afternoon."
   },
   {
-    "id": "n3_v_0040_4",
-    "num": 40,
+    "id": "n3_v_0048_4",
+    "num": 48,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -26941,8 +27788,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "My feet slipped on the icy road, and I landed on my bottom on the ground, which hurt a lot."
   },
   {
-    "id": "n3_v_0041_4",
-    "num": 41,
+    "id": "n3_v_0049_4",
+    "num": 49,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -26957,8 +27804,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "From changes in children's behavior and words, one can read their complex mentality at the time."
   },
   {
-    "id": "n3_v_0042_4",
-    "num": 42,
+    "id": "n3_v_0050_4",
+    "num": 50,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -26973,8 +27820,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The cat sat by the window and stared fixedly at the small bird perched on the tree in the garden."
   },
   {
-    "id": "n3_v_0043_4",
-    "num": 43,
+    "id": "n3_v_0051_4",
+    "num": 51,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -26989,8 +27836,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I rang the doorbell and waited for a while; thereupon, my mother came out from inside with a smile."
   },
   {
-    "id": "n3_v_0044_4",
-    "num": 44,
+    "id": "n3_v_0052_4",
+    "num": 52,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -27005,8 +27852,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The air is clearer today than last week, and the mountain scenery looks much more beautiful."
   },
   {
-    "id": "n3_v_0045_4",
-    "num": 45,
+    "id": "n3_v_0053_4",
+    "num": 53,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -27021,8 +27868,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because the inside of my desk drawer was messy, I threw away unneeded papers and organized it neatly."
   },
   {
-    "id": "n3_v_0046_4",
-    "num": 46,
+    "id": "n3_v_0054_4",
+    "num": 54,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -27037,8 +27884,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Her eyes when she smiles and her way of speaking look just like her mother when she was young."
   },
   {
-    "id": "n3_v_0047_4",
-    "num": 47,
+    "id": "n3_v_0055_4",
+    "num": 55,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -27048,13 +27895,13 @@ window.JLPT_N3_VOCAB_DATA = [
     "word": "そっと",
     "reading": "そっと",
     "ruby": "そっと",
-    "meaning": "face of the earth",
+    "meaning": "softly; gently; quietly",
     "ex_ja": "<ruby>昼寝<rt>ひるね</rt></ruby>をしている<ruby>赤<rt>あか</rt></ruby>ちゃんを<ruby>起<rt>お</rt></ruby>こさないように、タオルケットを<ruby>上<rt>うえ</rt></ruby>からそっとかけた。",
     "ex_en": "So as not to wake the baby taking a nap, I gently placed a towel blanket over them."
   },
   {
-    "id": "n3_v_0048_4",
-    "num": 48,
+    "id": "n3_v_0056_4",
+    "num": 56,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -27069,8 +27916,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "At the supermarket, I bought milk and bread, and also lettuce and tomatoes to use for tomorrow's salad."
   },
   {
-    "id": "n3_v_0049_4",
-    "num": 49,
+    "id": "n3_v_0057_4",
+    "num": 57,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -27085,8 +27932,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Putting away all the moving luggage was hard work, but the room has become spacious and feels great."
   },
   {
-    "id": "n3_v_0050_4",
-    "num": 50,
+    "id": "n3_v_0058_4",
+    "num": 58,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -27101,8 +27948,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Since there is still plenty of time, let's proceed with our preparations calmly without rushing."
   },
   {
-    "id": "n3_v_0051_4",
-    "num": 51,
+    "id": "n3_v_0059_4",
+    "num": 59,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -27117,8 +27964,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Happy news arrived from my older sister living abroad saying that she is doing well."
   },
   {
-    "id": "n3_v_0052_4",
-    "num": 52,
+    "id": "n3_v_0060_4",
+    "num": 60,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -27133,14 +27980,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "As a proxy for the section manager who had to take leave for a sudden business trip, I attended the afternoon meeting."
   },
   {
-    "id": "n3_v_0053_4",
-    "num": 53,
+    "id": "n3_v_0061_4",
+    "num": 61,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
     "cat_group": "中級語彙マスター",
     "color": "purple",
-    "page": 2,
+    "page": 3,
     "word": "ちゃんと",
     "reading": "ちゃんと",
     "ruby": "ちゃんと",
@@ -27149,14 +27996,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Before going out, I checked whether the window locks and the main gas valve were properly closed."
   },
   {
-    "id": "n3_v_0054_4",
-    "num": 54,
+    "id": "n3_v_0062_4",
+    "num": 62,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
     "cat_group": "中級語彙マスター",
     "color": "purple",
-    "page": 2,
+    "page": 3,
     "word": "つまり",
     "reading": "つまり",
     "ruby": "つまり",
@@ -27165,14 +28012,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "He is my father's older brother's son—in other words, the cousin closest in age to me."
   },
   {
-    "id": "n3_v_0055_4",
-    "num": 55,
+    "id": "n3_v_0063_4",
+    "num": 63,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
     "cat_group": "中級語彙マスター",
     "color": "purple",
-    "page": 2,
+    "page": 3,
     "word": "釣",
     "reading": "つり",
     "ruby": "<ruby>釣<rt>つり</rt></ruby>",
@@ -27181,14 +28028,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "On holidays, I look forward to waking up early in the morning and going fishing at the nearby sea with my father."
   },
   {
-    "id": "n3_v_0056_4",
-    "num": 56,
+    "id": "n3_v_0064_4",
+    "num": 64,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
     "cat_group": "中級語彙マスター",
     "color": "purple",
-    "page": 2,
+    "page": 3,
     "word": "出来事",
     "reading": "できごと",
     "ruby": "<ruby>出来事<rt>できごと</rt></ruby>",
@@ -27197,14 +28044,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "At the end of the day, I make a habit of writing down the fun events that happened that day in a notebook."
   },
   {
-    "id": "n3_v_0057_4",
-    "num": 57,
+    "id": "n3_v_0065_4",
+    "num": 65,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
     "cat_group": "中級語彙マスター",
     "color": "purple",
-    "page": 2,
+    "page": 3,
     "word": "通り",
     "reading": "とおり",
     "ruby": "<ruby>通<rt>とお</rt></ruby>り",
@@ -27213,14 +28060,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When I added the seasonings just as written in the cookbook, I was able to make it very deliciously."
   },
   {
-    "id": "n3_v_0058_4",
-    "num": 58,
+    "id": "n3_v_0066_4",
+    "num": 66,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
     "cat_group": "中級語彙マスター",
     "color": "purple",
-    "page": 2,
+    "page": 3,
     "word": "年寄",
     "reading": "としより",
     "ruby": "<ruby>年寄<rt>としより</rt></ruby>",
@@ -27229,14 +28076,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I think this town is an easy place to live for both elderly people and children."
   },
   {
-    "id": "n3_v_0059_4",
-    "num": 59,
+    "id": "n3_v_0067_4",
+    "num": 67,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
     "cat_group": "中級語彙マスター",
     "color": "purple",
-    "page": 2,
+    "page": 3,
     "word": "にっこり",
     "reading": "にっこり",
     "ruby": "にっこり",
@@ -27245,14 +28092,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When the photographer called out while taking the photo, all the children smiled sweetly."
   },
   {
-    "id": "n3_v_0060_4",
-    "num": 60,
+    "id": "n3_v_0068_4",
+    "num": 68,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
     "cat_group": "中級語彙マスター",
     "color": "purple",
-    "page": 2,
+    "page": 3,
     "word": "残り",
     "reading": "のこり",
     "ruby": "<ruby>残<rt>のこ</rt></ruby>り",
@@ -27261,8 +28108,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Since there was a lot of dinner curry left in the pot, I decided to eat the remainder for lunch tomorrow."
   },
   {
-    "id": "n3_v_0061_4",
-    "num": 61,
+    "id": "n3_v_0069_4",
+    "num": 69,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -27277,8 +28124,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "This Saturday, I want to spend my time leisurely listening to music at home without making any plans."
   },
   {
-    "id": "n3_v_0062_4",
-    "num": 62,
+    "id": "n3_v_0070_4",
+    "num": 70,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -27293,8 +28140,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Picking up a single book in the library was the beginning of my interest in science."
   },
   {
-    "id": "n3_v_0063_4",
-    "num": 63,
+    "id": "n3_v_0071_4",
+    "num": 71,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -27309,8 +28156,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The long hand and short hand of the old wall clock overlapped at twelve o'clock, and a chiming sound echoed."
   },
   {
-    "id": "n3_v_0064_4",
-    "num": 64,
+    "id": "n3_v_0072_4",
+    "num": 72,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -27320,13 +28167,13 @@ window.JLPT_N3_VOCAB_DATA = [
     "word": "ばったり",
     "reading": "ばったり",
     "ruby": "ばったり",
-    "meaning": "with a clash (thud); with a bang; plump; flop",
+    "meaning": "unexpectedly (running into someone); suddenly",
     "ex_ja": "デパートの<ruby>本屋<rt>ほんや</rt></ruby>で<ruby>本<rt>ほん</rt></ruby>を<ruby>探<rt>さが</rt></ruby>していたとき、<ruby>高校時代<rt>こうこうじだい</rt></ruby>の<ruby>友人<rt>ゆうじん</rt></ruby>にばったり<ruby>会<rt>あ</rt></ruby>って<ruby>驚<rt>おどろ</rt></ruby>いた。",
     "ex_en": "While looking for a book at the department store bookshop, I was surprised to bump right into a friend from high school."
   },
   {
-    "id": "n3_v_0065_4",
-    "num": 65,
+    "id": "n3_v_0073_4",
+    "num": 73,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -27341,8 +28188,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When you are going to be late coming home, be sure to drop a quick word to your family so they won't worry."
   },
   {
-    "id": "n3_v_0066_4",
-    "num": 66,
+    "id": "n3_v_0074_4",
+    "num": 74,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -27357,8 +28204,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "On days off, I like going around art museums quietly by myself without worrying about anyone else."
   },
   {
-    "id": "n3_v_0067_4",
-    "num": 67,
+    "id": "n3_v_0075_4",
+    "num": 75,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -27373,8 +28220,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Looking at the face of each and every student in the class, the teacher carefully handed out the diplomas."
   },
   {
-    "id": "n3_v_0068_4",
-    "num": 68,
+    "id": "n3_v_0076_4",
+    "num": 76,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -27389,8 +28236,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because someone suddenly called out to me in a loud voice from behind, I was startled and dropped the pen I was holding."
   },
   {
-    "id": "n3_v_0069_4",
-    "num": 69,
+    "id": "n3_v_0077_4",
+    "num": 77,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -27405,8 +28252,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The bookshelf I had just bought fit right into the empty space in the corner of the room."
   },
   {
-    "id": "n3_v_0070_4",
-    "num": 70,
+    "id": "n3_v_0078_4",
+    "num": 78,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -27421,8 +28268,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "People said we were at a disadvantage because the opposing team was taller, but we managed to win with fast passes."
   },
   {
-    "id": "n3_v_0071_4",
-    "num": 71,
+    "id": "n3_v_0079_4",
+    "num": 79,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -27437,8 +28284,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "My younger brother has loved mathematics and physics since high school and is majoring in engineering at university."
   },
   {
-    "id": "n3_v_0072_4",
-    "num": 72,
+    "id": "n3_v_0080_4",
+    "num": 80,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -27453,8 +28300,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because dust had accumulated on top of the shelf that hadn't been used for a long time, I wiped it with a damp cloth."
   },
   {
-    "id": "n3_v_0073_4",
-    "num": 73,
+    "id": "n3_v_0081_4",
+    "num": 81,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -27469,8 +28316,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "My grandfather, who is a craftsman, takes deep pride in his work and maintains his tools every day."
   },
   {
-    "id": "n3_v_0074_4",
-    "num": 74,
+    "id": "n3_v_0082_4",
+    "num": 82,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -27485,8 +28332,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "In the wide moat surrounding the old castle, many cherry blossoms float when spring comes."
   },
   {
-    "id": "n3_v_0075_4",
-    "num": 75,
+    "id": "n3_v_0083_4",
+    "num": 83,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -27501,8 +28348,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Everyone was surprised to learn that the story they thought was a joke was actually the truth."
   },
   {
-    "id": "n3_v_0076_4",
-    "num": 76,
+    "id": "n3_v_0084_4",
+    "num": 84,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -27517,8 +28364,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "As I sat on the bench and absentmindedly gazed at the clouds floating in the sky, my mind calmed down completely."
   },
   {
-    "id": "n3_v_0077_4",
-    "num": 77,
+    "id": "n3_v_0085_4",
+    "num": 85,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -27533,8 +28380,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "On the day of the summer festival, many people gather in town and it stays lively until late at night."
   },
   {
-    "id": "n3_v_0078_4",
-    "num": 78,
+    "id": "n3_v_0086_4",
+    "num": 86,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -27549,8 +28396,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Around the pond in the park there is an easy-to-run path, and many people jog there every morning."
   },
   {
-    "id": "n3_v_0079_4",
-    "num": 79,
+    "id": "n3_v_0087_4",
+    "num": 87,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -27565,8 +28412,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "To see off my close friend departing to study abroad, I went to the airport on Sunday morning."
   },
   {
-    "id": "n3_v_0080_4",
-    "num": 80,
+    "id": "n3_v_0088_4",
+    "num": 88,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -27581,8 +28428,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Watching the athletes' splendid match, everyone in the venue cheered loudly with joy."
   },
   {
-    "id": "n3_v_0081_4",
-    "num": 81,
+    "id": "n3_v_0089_4",
+    "num": 89,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -27592,13 +28439,13 @@ window.JLPT_N3_VOCAB_DATA = [
     "word": "元",
     "reading": "もと",
     "ruby": "<ruby>元<rt>もと</rt></ruby>",
-    "meaning": "(1) origin; original; (2) former",
+    "meaning": "origin; original; former",
     "ex_ja": "このカフェは<ruby>元<rt>もと</rt></ruby>は<ruby>古<rt>ふる</rt></ruby>い<ruby>倉庫<rt>そうこ</rt></ruby>だった<ruby>建物<rt>たてもの</rt></ruby>を<ruby>直<rt>なお</rt></ruby>して、おしゃれなお<ruby>店<rt>みせ</rt></ruby>にしたそうだ。",
     "ex_en": "I heard this cafe was made into a stylish shop by renovating a building that was originally an old warehouse."
   },
   {
-    "id": "n3_v_0082_4",
-    "num": 82,
+    "id": "n3_v_0090_4",
+    "num": 90,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -27613,14 +28460,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Based on the customer feedback collected in the survey, we decided to come up with a new menu."
   },
   {
-    "id": "n3_v_0083_4",
-    "num": 83,
+    "id": "n3_v_0091_4",
+    "num": 91,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
     "cat_group": "中級語彙マスター",
     "color": "purple",
-    "page": 3,
+    "page": 4,
     "word": "素",
     "reading": "もと",
     "ruby": "<ruby>素<rt>もと</rt></ruby>",
@@ -27629,14 +28476,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Just as failure is said to be the source of success, learning from mistakes leads to growth."
   },
   {
-    "id": "n3_v_0084_4",
-    "num": 84,
+    "id": "n3_v_0092_4",
+    "num": 92,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
     "cat_group": "中級語彙マスター",
     "color": "purple",
-    "page": 3,
+    "page": 4,
     "word": "物音",
     "reading": "ものおと",
     "ruby": "<ruby>物音<rt>ものおと</rt></ruby>",
@@ -27645,14 +28492,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "In the middle of the night, I heard a small rustling sound from the direction of the kitchen, so I got up to go look."
   },
   {
-    "id": "n3_v_0085_4",
-    "num": 85,
+    "id": "n3_v_0093_4",
+    "num": 93,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
     "cat_group": "中級語彙マスター",
     "color": "purple",
-    "page": 3,
+    "page": 4,
     "word": "物語",
     "reading": "ものがたり",
     "ruby": "<ruby>物語<rt>ものがたり</rt></ruby>",
@@ -27661,14 +28508,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When I was a child, I loved the mysterious adventure stories my mother read to me before bed."
   },
   {
-    "id": "n3_v_0086_4",
-    "num": 86,
+    "id": "n3_v_0094_4",
+    "num": 94,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
     "cat_group": "中級語彙マスター",
     "color": "purple",
-    "page": 3,
+    "page": 4,
     "word": "物事",
     "reading": "ものごと",
     "ruby": "<ruby>物事<rt>ものごと</rt></ruby>",
@@ -27677,14 +28524,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "If you try to look on the bright side of things at all times, you can spend every day cheerfully."
   },
   {
-    "id": "n3_v_0087_4",
-    "num": 87,
+    "id": "n3_v_0095_4",
+    "num": 95,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
     "cat_group": "中級語彙マスター",
     "color": "purple",
-    "page": 3,
+    "page": 4,
     "word": "役割",
     "reading": "やくわり",
     "ruby": "<ruby>役割<rt>やくわり</rt></ruby>",
@@ -27693,14 +28540,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When proceeding with group work, it is good to clearly decide each person's role at the beginning."
   },
   {
-    "id": "n3_v_0088_4",
-    "num": 88,
+    "id": "n3_v_0096_4",
+    "num": 96,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
     "cat_group": "中級語彙マスター",
     "color": "purple",
-    "page": 3,
+    "page": 4,
     "word": "やはり",
     "reading": "やはり",
     "ruby": "やはり",
@@ -27709,14 +28556,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I have traveled to many different places, but as expected, my own home is where I can relax and rest best."
   },
   {
-    "id": "n3_v_0089_4",
-    "num": 89,
+    "id": "n3_v_0097_4",
+    "num": 97,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
     "cat_group": "中級語彙マスター",
     "color": "purple",
-    "page": 3,
+    "page": 4,
     "word": "有利",
     "reading": "ゆうり",
     "ruby": "<ruby>有利<rt>ゆうり</rt></ruby>",
@@ -27725,14 +28572,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "If you become able to speak a foreign language, it will surely be very advantageous when looking for a job in the future."
   },
   {
-    "id": "n3_v_0090_4",
-    "num": 90,
+    "id": "n3_v_0098_4",
+    "num": 98,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
     "cat_group": "中級語彙マスター",
     "color": "purple",
-    "page": 3,
+    "page": 4,
     "word": "ゆっくり",
     "reading": "ゆっくり",
     "ruby": "ゆっくり",
@@ -27741,8 +28588,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Please explain slowly in a loud voice so that it is easy for children to understand."
   },
   {
-    "id": "n3_v_0091_4",
-    "num": 91,
+    "id": "n3_v_0099_4",
+    "num": 99,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -27757,8 +28604,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because the twist of the thick yarn in this sweater is firm, it hardly loses its shape even after being worn for years."
   },
   {
-    "id": "n3_v_0092_4",
-    "num": 92,
+    "id": "n3_v_0100_4",
+    "num": 100,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -27773,8 +28620,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "According to this morning's news, the cherry blossoms will bloom about a week earlier than usual this year."
   },
   {
-    "id": "n3_v_0093_4",
-    "num": 93,
+    "id": "n3_v_0101_4",
+    "num": 101,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -27789,8 +28636,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The cards we took the trouble to line up collapsed, but I know he didn't do it on purpose."
   },
   {
-    "id": "n3_v_0094_4",
-    "num": 94,
+    "id": "n3_v_0102_4",
+    "num": 102,
     "cat_id": 4,
     "cat_name": "副詞・オノマトペ [中級重要]",
     "cat_short": "副詞",
@@ -27803,6 +28650,246 @@ window.JLPT_N3_VOCAB_DATA = [
     "meaning": "suddenly; casually; accidentally; incidentally; unexpectedly; unintentionally",
     "ex_ja": "<ruby>休<rt>やす</rt></ruby>み<ruby>時間<rt>じかん</rt></ruby>にふと<ruby>窓<rt>まど</rt></ruby>の<ruby>外<rt>そと</rt></ruby>を<ruby>見<rt>み</rt></ruby>ると、もう<ruby>雪<rt>ゆき</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>り<ruby>始<rt>はじ</rt></ruby>めていた。",
     "ex_en": "When I casually looked out the window during break time, snow had already started falling."
+  },
+  {
+    "id": "n3_v_0103_4",
+    "num": 103,
+    "cat_id": 4,
+    "cat_name": "副詞・オノマトペ [中級重要]",
+    "cat_short": "副詞",
+    "cat_group": "中級語彙マスター",
+    "color": "purple",
+    "page": 4,
+    "word": "ひとまず",
+    "reading": "ひとまず",
+    "ruby": "ひとまず",
+    "meaning": "for the time being; for now",
+    "ex_ja": "<ruby>発表<rt>はっぴょう</rt></ruby><ruby>資料<rt>しりょう</rt></ruby>の<ruby>下書<rt>したが</rt></ruby>きがひとまず<ruby>完成<rt>かんせい</rt></ruby>したので、<ruby>明日<rt>あした</rt></ruby>の<ruby>朝<rt>あさ</rt></ruby>にもう<ruby>一度<rt>いちど</rt></ruby><ruby>見直<rt>みなお</rt></ruby>してから<ruby>提出<rt>ていしゅつ</rt></ruby>するつもりだ。",
+    "ex_en": "Since the draft of the presentation slides is finished for now, I plan to review it once more tomorrow morning before submitting it."
+  },
+  {
+    "id": "n3_v_0104_4",
+    "num": 104,
+    "cat_id": 4,
+    "cat_name": "副詞・オノマトペ [中級重要]",
+    "cat_short": "副詞",
+    "cat_group": "中級語彙マスター",
+    "color": "purple",
+    "page": 4,
+    "word": "ついつい",
+    "reading": "ついつい",
+    "ruby": "ついつい",
+    "meaning": "unintentionally; before one knows it",
+    "ex_ja": "この<ruby>小説<rt>しょうせつ</rt></ruby>は<ruby>展開<rt>てんかい</rt></ruby>がとても<ruby>面白<rt>おもしろ</rt></ruby>くて、<ruby>寝<rt>ね</rt></ruby>る<ruby>前<rt>まえ</rt></ruby>に<ruby>読<rt>よ</rt></ruby>み<ruby>始<rt>はじ</rt></ruby>めたらついつい<ruby>夜更<rt>よふ</rt></ruby>かししてしまった。",
+    "ex_en": "The plot of this novel is so gripping that once I started reading before bed, I unintentionally stayed up late."
+  },
+  {
+    "id": "n3_v_0105_4",
+    "num": 105,
+    "cat_id": 4,
+    "cat_name": "副詞・オノマトペ [中級重要]",
+    "cat_short": "副詞",
+    "cat_group": "中級語彙マスター",
+    "color": "purple",
+    "page": 4,
+    "word": "せめて",
+    "reading": "せめて",
+    "ruby": "せめて",
+    "meaning": "at least; at the very least",
+    "ex_ja": "<ruby>仕事<rt>しごと</rt></ruby>が<ruby>忙<rt>いそが</rt></ruby>しくて<ruby>毎日<rt>まいにち</rt></ruby><ruby>運動<rt>うんどう</rt></ruby>するのは<ruby>難<rt>むずか</rt></ruby>しくても、せめて<ruby>週末<rt>しゅうまつ</rt></ruby>の<ruby>朝<rt>あさ</rt></ruby>だけは<ruby>散歩<rt>さんぽ</rt></ruby>を<ruby>続<rt>つづ</rt></ruby>けたいと<ruby>思<rt>おも</rt></ruby>う。",
+    "ex_en": "Even if work makes it hard to exercise every day, I want to keep going for a walk at least on weekend mornings."
+  },
+  {
+    "id": "n3_v_0106_4",
+    "num": 106,
+    "cat_id": 4,
+    "cat_name": "副詞・オノマトペ [中級重要]",
+    "cat_short": "副詞",
+    "cat_group": "中級語彙マスター",
+    "color": "purple",
+    "page": 4,
+    "word": "さっそく",
+    "reading": "さっそく",
+    "ruby": "さっそく",
+    "meaning": "immediately; right away; at once",
+    "ex_ja": "<ruby>友達<rt>ともだち</rt></ruby>からおいしいお<ruby>茶<rt>ちゃ</rt></ruby>をいただいたので、<ruby>帰宅<rt>きたく</rt></ruby>してさっそくお<ruby>湯<rt>ゆ</rt></ruby>を<ruby>沸<rt>わ</rt></ruby>かして<ruby>飲<rt>の</rt></ruby>んでみた。",
+    "ex_en": "A friend gave me some delicious tea, so as soon as I got home I boiled water and tried it right away."
+  },
+  {
+    "id": "n3_v_0107_4",
+    "num": 107,
+    "cat_id": 4,
+    "cat_name": "副詞・オノマトペ [中級重要]",
+    "cat_short": "副詞",
+    "cat_group": "中級語彙マスター",
+    "color": "purple",
+    "page": 4,
+    "word": "とりあえず",
+    "reading": "とりあえず",
+    "ruby": "とりあえず",
+    "meaning": "for now; for the time being; first of all",
+    "ex_ja": "<ruby>引っ越<rt>ひっこ</rt></ruby>しの<ruby>荷物<rt>にもつ</rt></ruby>がまだ<ruby>片付<rt>かたづ</rt></ruby>いていないが、とりあえず<ruby>今夜<rt>こんや</rt></ruby><ruby>寝<rt>ね</rt></ruby>るための<ruby>布団<rt>ふとん</rt></ruby>だけは<ruby>整<rt>ととの</rt></ruby>えた。",
+    "ex_en": "My moving boxes aren't unpacked yet, but for now I at least got the futon ready for sleeping tonight."
+  },
+  {
+    "id": "n3_v_0108_4",
+    "num": 108,
+    "cat_id": 4,
+    "cat_name": "副詞・オノマトペ [中級重要]",
+    "cat_short": "副詞",
+    "cat_group": "中級語彙マスター",
+    "color": "purple",
+    "page": 4,
+    "word": "そもそも",
+    "reading": "そもそも",
+    "ruby": "そもそも",
+    "meaning": "in the first place; to begin with",
+    "ex_ja": "<ruby>話し合<rt>はなしあ</rt></ruby>いが<ruby>行き詰<rt>いきづ</rt></ruby>まったときは、そもそも<ruby>何<rt>なん</rt></ruby>のために<ruby>始<rt>はじ</rt></ruby>めた<ruby>計画<rt>けいかく</rt></ruby>なのか<ruby>一<rt>いち</rt></ruby><ruby>度<rt>ど</rt></ruby><ruby>考え直<rt>かんがえなお</rt></ruby>してみよう。",
+    "ex_en": "When a discussion gets stuck, let's pause and rethink why we started the project in the first place."
+  },
+  {
+    "id": "n3_v_0109_4",
+    "num": 109,
+    "cat_id": 4,
+    "cat_name": "副詞・オノマトペ [中級重要]",
+    "cat_short": "副詞",
+    "cat_group": "中級語彙マスター",
+    "color": "purple",
+    "page": 4,
+    "word": "あえて",
+    "reading": "あえて",
+    "ruby": "あえて",
+    "meaning": "deliberately; intentionally; daringly",
+    "ex_ja": "<ruby>休日<rt>きゅうじつ</rt></ruby>はあえてスマートフォンを<ruby>部屋<rt>へや</rt></ruby>に<ruby>置<rt>お</rt></ruby>いて、<ruby>近<rt>ちか</rt></ruby>くの<ruby>川<rt>かわ</rt></ruby><ruby>沿<rt>ぞ</rt></ruby>いを<ruby>静<rt>しず</rt></ruby>かに<ruby>散歩<rt>さんぽ</rt></ruby>するのが<ruby>好<rt>す</rt></ruby>きだ。",
+    "ex_en": "On my days off, I like to deliberately leave my smartphone in my room and take a quiet walk along the nearby river."
+  },
+  {
+    "id": "n3_v_0110_4",
+    "num": 110,
+    "cat_id": 4,
+    "cat_name": "副詞・オノマトペ [中級重要]",
+    "cat_short": "副詞",
+    "cat_group": "中級語彙マスター",
+    "color": "purple",
+    "page": 4,
+    "word": "かえって",
+    "reading": "かえって",
+    "ruby": "かえって",
+    "meaning": "on the contrary; rather; instead",
+    "ex_ja": "<ruby>早<rt>はや</rt></ruby>く<ruby>終<rt>お</rt></ruby>わらせようと<ruby>焦<rt>あせ</rt></ruby>って<ruby>作業<rt>さぎょう</rt></ruby>すると、ミスが<ruby>増<rt>ふ</rt></ruby>えてかえって<ruby>時間<rt>じかん</rt></ruby>がかかってしまう。",
+    "ex_en": "If you rush through your work to finish faster, mistakes pile up and it ends up taking longer instead."
+  },
+  {
+    "id": "n3_v_0111_4",
+    "num": 111,
+    "cat_id": 4,
+    "cat_name": "副詞・オノマトペ [中級重要]",
+    "cat_short": "副詞",
+    "cat_group": "中級語彙マスター",
+    "color": "purple",
+    "page": 4,
+    "word": "ばっちり",
+    "reading": "ばっちり",
+    "ruby": "ばっちり",
+    "meaning": "perfectly; completely; spot-on",
+    "ex_ja": "<ruby>何度<rt>なんど</rt></ruby>も<ruby>声<rt>こえ</rt></ruby>に<ruby>出<rt>だ</rt></ruby>して<ruby>発表<rt>はっぴょう</rt></ruby>の<ruby>練習<rt>れんしゅう</rt></ruby>をしたおかげで、<ruby>本番<rt>ほんばん</rt></ruby>のプレゼンはばっちり<ruby>成功<rt>せいこう</rt></ruby>した。",
+    "ex_en": "Thanks to practicing my speech aloud many times, the actual presentation went perfectly."
+  },
+  {
+    "id": "n3_v_0112_4",
+    "num": 112,
+    "cat_id": 4,
+    "cat_name": "副詞・オノマトペ [中級重要]",
+    "cat_short": "副詞",
+    "cat_group": "中級語彙マスター",
+    "color": "purple",
+    "page": 4,
+    "word": "じっくり",
+    "reading": "じっくり",
+    "ruby": "じっくり",
+    "meaning": "carefully; thoroughly; taking one's time",
+    "ex_ja": "<ruby>弱火<rt>よわび</rt></ruby>で<ruby>朝<rt>あさ</rt></ruby>からじっくり<ruby>煮込<rt>にこ</rt></ruby>んだカレーは、<ruby>野菜<rt>やさい</rt></ruby>の<ruby>甘<rt>あま</rt></ruby>みが<ruby>溶け込<rt>とけこ</rt></ruby>んで<ruby>格別<rt>かくべつ</rt></ruby>の<ruby>味<rt>あじ</rt></ruby>わいになる。",
+    "ex_en": "Curry simmered slowly over low heat since morning absorbs the sweetness of the vegetables and tastes extraordinary."
+  },
+  {
+    "id": "n3_v_0113_4",
+    "num": 113,
+    "cat_id": 4,
+    "cat_name": "副詞・オノマトペ [中級重要]",
+    "cat_short": "副詞",
+    "cat_group": "中級語彙マスター",
+    "color": "purple",
+    "page": 4,
+    "word": "こっそり",
+    "reading": "こっそり",
+    "ruby": "こっそり",
+    "meaning": "secretly; quietly; stealthily",
+    "ex_ja": "<ruby>母<rt>はは</rt></ruby>の<ruby>誕生<rt>たんじょう</rt></ruby><ruby>日<rt>び</rt></ruby>を<ruby>驚<rt>おどろ</rt></ruby>かせたくて、<ruby>兄<rt>あに</rt></ruby>と<ruby>二人<rt>ふたり</rt></ruby>でこっそりケーキと<ruby>花束<rt>はなたば</rt></ruby>の<ruby>準備<rt>じゅんび</rt></ruby>を<ruby>進<rt>すす</rt></ruby>めていた。",
+    "ex_en": "Wanting to surprise Mom on her birthday, my older brother and I secretly prepared a cake and a bouquet."
+  },
+  {
+    "id": "n3_v_0114_4",
+    "num": 114,
+    "cat_id": 4,
+    "cat_name": "副詞・オノマトペ [中級重要]",
+    "cat_short": "副詞",
+    "cat_group": "中級語彙マスター",
+    "color": "purple",
+    "page": 4,
+    "word": "すっきり",
+    "reading": "すっきり",
+    "ruby": "すっきり",
+    "meaning": "feeling refreshed; neat and tidy; clear",
+    "ex_ja": "<ruby>日曜日<rt>にちようび</rt></ruby>の<ruby>朝<rt>あさ</rt></ruby>に<ruby>部屋<rt>へや</rt></ruby>のいらない<ruby>本<rt>ほん</rt></ruby>を<ruby>整理<rt>せいり</rt></ruby>したら、<ruby>机<rt>つくえ</rt></ruby>の<ruby>周<rt>まわ</rt></ruby>りがすっきりして<ruby>気持<rt>きも</rt></ruby>ちがいい。",
+    "ex_en": "After sorting out the books I no longer needed on Sunday morning, the area around my desk looks neat and feels refreshing."
+  },
+  {
+    "id": "n3_v_0115_4",
+    "num": 115,
+    "cat_id": 4,
+    "cat_name": "副詞・オノマトペ [中級重要]",
+    "cat_short": "副詞",
+    "cat_group": "中級語彙マスター",
+    "color": "purple",
+    "page": 4,
+    "word": "たちまち",
+    "reading": "たちまち",
+    "ruby": "たちまち",
+    "meaning": "in an instant; at once; in no time",
+    "ex_ja": "<ruby>有名<rt>ゆうめい</rt></ruby>な<ruby>雑誌<rt>ざっし</rt></ruby>で<ruby>紹介<rt>しょうかい</rt></ruby>されたそのパン<ruby>屋<rt>や</rt></ruby>は、<ruby>週末<rt>しゅうまつ</rt></ruby>になるとたちまち<ruby>長<rt>なが</rt></ruby>い<ruby>行列<rt>ぎょうれつ</rt></ruby>ができるようになった。",
+    "ex_en": "After being featured in a famous magazine, that bakery began drawing long lines in no time on weekends."
+  },
+  {
+    "id": "n3_v_0116_4",
+    "num": 116,
+    "cat_id": 4,
+    "cat_name": "副詞・オノマトペ [中級重要]",
+    "cat_short": "副詞",
+    "cat_group": "中級語彙マスター",
+    "color": "purple",
+    "page": 4,
+    "word": "ばたばた",
+    "reading": "ばたばた",
+    "ruby": "ばたばた",
+    "meaning": "busily; hurriedly; in a rush",
+    "ex_ja": "<ruby>引っ越<rt>ひっこ</rt></ruby>しの<ruby>前日<rt>ぜんじつ</rt></ruby>は<ruby>荷造<rt>にづく</rt></ruby>りや<ruby>掃除<rt>そうじ</rt></ruby>で<ruby>朝<rt>あさ</rt></ruby>からばたばたして、<ruby>昼<rt>ひる</rt></ruby>ご<ruby>飯<rt>はん</rt></ruby>を<ruby>食<rt>た</rt></ruby>べる<ruby>暇<rt>ひま</rt></ruby>もなかった。",
+    "ex_en": "The day before moving, I was rushing around busily from morning packing and cleaning, with no time even to eat lunch."
+  },
+  {
+    "id": "n3_v_0117_4",
+    "num": 117,
+    "cat_id": 4,
+    "cat_name": "副詞・オノマトペ [中級重要]",
+    "cat_short": "副詞",
+    "cat_group": "中級語彙マスター",
+    "color": "purple",
+    "page": 4,
+    "word": "ぎりぎり",
+    "reading": "ぎりぎり",
+    "ruby": "ぎりぎり",
+    "meaning": "barely; at the very last minute; just in time",
+    "ex_ja": "バスが<ruby>少<rt>すこ</rt></ruby>し<ruby>遅<rt>おく</rt></ruby>れて<ruby>焦<rt>あせ</rt></ruby>ったが、<ruby>集合<rt>しゅうごう</rt></ruby><ruby>時間<rt>じかん</rt></ruby>の<ruby>三分<rt>さんぷん</rt></ruby><ruby>前<rt>まえ</rt></ruby>にぎりぎり<ruby>間に合<rt>まにあ</rt></ruby>ってほっとした。",
+    "ex_en": "I panicked when the bus was slightly delayed, so I was relieved to make it just in time three minutes before the meeting time."
   },
   {
     "id": "n3_v_0001_5",
@@ -27928,7 +29015,7 @@ window.JLPT_N3_VOCAB_DATA = [
     "word": "エネルギー",
     "reading": "エネルギー",
     "ruby": "エネルギー",
-    "meaning": "(n) energy (de: Energie)",
+    "meaning": "energy",
     "ex_ja": "<ruby>太陽<rt>たいよう</rt></ruby>の<ruby>光<rt>ひかり</rt></ruby>や<ruby>風<rt>かぜ</rt></ruby>の<ruby>力<rt>ちから</rt></ruby>を<ruby>利用<rt>りよう</rt></ruby>して、<ruby>自然<rt>しぜん</rt></ruby>のエネルギーから<ruby>電気<rt>でんき</rt></ruby>を<ruby>作<rt>つく</rt></ruby>る<ruby>工夫<rt>くふう</rt></ruby>が<ruby>広<rt>ひろ</rt></ruby>がっている。",
     "ex_en": "Efforts to generate electricity from natural energy using sunlight and wind power are spreading."
   },
@@ -27976,7 +29063,7 @@ window.JLPT_N3_VOCAB_DATA = [
     "word": "オーバー",
     "reading": "オーバー",
     "ruby": "オーバー",
-    "meaning": "(1) overcoat; (2) over",
+    "meaning": "overcoat; over; exaggerated",
     "ex_ja": "<ruby>外<rt>そと</rt></ruby>は<ruby>冷<rt>つめ</rt></ruby>たい<ruby>北風<rt>きたかぜ</rt></ruby>が<ruby>吹<rt>ふ</rt></ruby>いていたので、<ruby>厚手<rt>あつで</rt></ruby>のオーバーを<ruby>着<rt>き</rt></ruby>てマフラーを<ruby>巻<rt>ま</rt></ruby>いて<ruby>出<rt>で</rt></ruby>かけた。",
     "ex_en": "Since a cold north wind was blowing outside, I put on a thick overcoat and wrapped a scarf around my neck before going out."
   },
@@ -28056,7 +29143,7 @@ window.JLPT_N3_VOCAB_DATA = [
     "word": "キロ",
     "reading": "キロ",
     "ruby": "キロ",
-    "meaning": "(abbr) kilo-; kilogram; kilometre; 10^3",
+    "meaning": "kilo-; kilogram; kilometre; 10^3",
     "ex_ja": "<ruby>健康<rt>けんこう</rt></ruby>のために、<ruby>毎朝<rt>まいあさ</rt></ruby><ruby>家<rt>いえ</rt></ruby>の<ruby>周<rt>まわ</rt></ruby>りを<ruby>三<rt>さん</rt></ruby>キロほどゆっくり<ruby>走<rt>はし</rt></ruby>ることを<ruby>習慣<rt>しゅうかん</rt></ruby>にしている。",
     "ex_en": "For my health, I make it a habit to jog slowly around my house for about three kilometers every morning."
   },
@@ -28120,7 +29207,7 @@ window.JLPT_N3_VOCAB_DATA = [
     "word": "グラス",
     "reading": "グラス",
     "ruby": "グラス",
-    "meaning": "(1) glass; (2) grass",
+    "meaning": "glass (drinking glass)",
     "ex_ja": "<ruby>棚<rt>たな</rt></ruby>からきれいなガラスのグラスを<ruby>二つ<rt>ふたつ</rt></ruby><ruby>出<rt>だ</rt></ruby>して、<ruby>冷<rt>つめ</rt></ruby>たいリンゴジュースを<ruby>注<rt>そそ</rt></ruby>いだ。",
     "ex_en": "I took two pretty drinking glasses from the shelf and poured cold apple juice into them."
   },
@@ -28200,7 +29287,7 @@ window.JLPT_N3_VOCAB_DATA = [
     "word": "コピー",
     "reading": "コピー",
     "ruby": "コピー",
-    "meaning": "(1) a (photo)copy; (2) blurb on a book jacket",
+    "meaning": "copy; photocopy",
     "ex_ja": "<ruby>午後<rt>ごご</rt></ruby>の<ruby>会議<rt>かいぎ</rt></ruby>で<ruby>配<rt>くば</rt></ruby>る<ruby>資料<rt>しりょう</rt></ruby>が<ruby>足<rt>た</rt></ruby>りなくなったので、<ruby>急<rt>いそ</rt></ruby>いで<ruby>十部<rt>じゅうぶ</rt></ruby>ほどコピーをとった。",
     "ex_en": "Because we ran short of handouts to distribute at the afternoon meeting, I hurriedly made about ten copies."
   },
@@ -28280,7 +29367,7 @@ window.JLPT_N3_VOCAB_DATA = [
     "word": "サイン",
     "reading": "サイン",
     "ruby": "サイン",
-    "meaning": "(1) autograph; (2) sign; (3) sine",
+    "meaning": "signature; autograph; sign",
     "ex_ja": "<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>受<rt>う</rt></ruby>け<ruby>取<rt>と</rt></ruby>ったときに、<ruby>配達<rt>はいたつ</rt></ruby>の<ruby>確認<rt>かくにん</rt></ruby>の<ruby>紙<rt>かみ</rt></ruby>にボールペンで<ruby>自分<rt>じぶん</rt></ruby>のサインを<ruby>書<rt>か</rt></ruby>いた。",
     "ex_en": "When I received the package, I wrote my signature on the delivery confirmation slip with a ballpoint pen."
   },
@@ -28296,29 +29383,13 @@ window.JLPT_N3_VOCAB_DATA = [
     "word": "サービス",
     "reading": "サービス",
     "ruby": "サービス",
-    "meaning": "(1) service; support system; (2) goods or services without charge",
+    "meaning": "service; support system; goods or services without charge",
     "ex_ja": "このレストランは<ruby>料理<rt>りょうり</rt></ruby>がおいしいだけでなく、<ruby>店員<rt>てんいん</rt></ruby>さんのサービスもとても<ruby>丁寧<rt>ていねい</rt></ruby>で<ruby>気持<rt>きも</rt></ruby>ちがいい。",
     "ex_en": "Not only is the food delicious at this restaurant, but the staff's service is also very polite and pleasant."
   },
   {
     "id": "n3_v_0032_5",
     "num": 32,
-    "cat_id": 5,
-    "cat_name": "カタカナ語・連語 [中級重要]",
-    "cat_short": "カタカナ・連語",
-    "cat_group": "中級語彙マスター",
-    "color": "rose",
-    "page": 2,
-    "word": "ジェット機",
-    "reading": "じぇっとき",
-    "ruby": "ジェット<ruby>機<rt>き</rt></ruby>",
-    "meaning": "jet airplane; jetliner",
-    "ex_ja": "<ruby>空港<rt>くうこう</rt></ruby>の<ruby>屋上<rt>おくじょう</rt></ruby>から、<ruby>大<rt>おお</rt></ruby>きなジェット<ruby>機<rt>き</rt></ruby>が<ruby>青<rt>あお</rt></ruby>い<ruby>空<rt>そら</rt></ruby>へ<ruby>飛<rt>と</rt></ruby>んで<ruby>行<rt>い</rt></ruby>くのを<ruby>見<rt>み</rt></ruby>た。",
-    "ex_en": "From the rooftop of the airport, I watched a large jet airplane fly off into the blue sky."
-  },
-  {
-    "id": "n3_v_0033_5",
-    "num": 33,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -28333,8 +29404,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I squeezed fresh oranges I had just bought at the fruit shop and made cold juice."
   },
   {
-    "id": "n3_v_0034_5",
-    "num": 34,
+    "id": "n3_v_0033_5",
+    "num": 33,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -28349,8 +29420,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When playing with children in the park, I often wear jeans that are easy to move in and fine to get dirty."
   },
   {
-    "id": "n3_v_0035_5",
-    "num": 35,
+    "id": "n3_v_0034_5",
+    "num": 34,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -28365,8 +29436,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When leaving a room, I make a point of pressing the wall switch to turn off the lights frequently."
   },
   {
-    "id": "n3_v_0036_5",
-    "num": 36,
+    "id": "n3_v_0035_5",
+    "num": 35,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -28381,8 +29452,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When winter vacation comes, going skiing with my family to the snowy northern mountains is an annual tradition."
   },
   {
-    "id": "n3_v_0037_5",
-    "num": 37,
+    "id": "n3_v_0036_5",
+    "num": 36,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -28397,8 +29468,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "On a sunny winter Sunday, I went to an ice rink with my friends and enjoyed skating."
   },
   {
-    "id": "n3_v_0038_5",
-    "num": 38,
+    "id": "n3_v_0037_5",
+    "num": 37,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -28413,8 +29484,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because he jogs and stretches without fail every morning, he is in great shape."
   },
   {
-    "id": "n3_v_0039_5",
-    "num": 39,
+    "id": "n3_v_0038_5",
+    "num": 38,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -28429,8 +29500,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "To read books by my bed at night, I bought a desk lamp whose brightness can be adjusted."
   },
   {
-    "id": "n3_v_0040_5",
-    "num": 40,
+    "id": "n3_v_0039_5",
+    "num": 39,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -28445,8 +29516,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "She is a big movie star who fascinates fans around the world with her wonderful acting."
   },
   {
-    "id": "n3_v_0041_5",
-    "num": 41,
+    "id": "n3_v_0040_5",
+    "num": 40,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -28461,8 +29532,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Asked to do so at my friend's wedding party, I gave a congratulatory speech for about three minutes."
   },
   {
-    "id": "n3_v_0042_5",
-    "num": 42,
+    "id": "n3_v_0041_5",
+    "num": 41,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -28477,8 +29548,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The slowly simmered onion and potato soup warms you right to the core of your body."
   },
   {
-    "id": "n3_v_0043_5",
-    "num": 43,
+    "id": "n3_v_0042_5",
+    "num": 42,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -28493,8 +29564,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "This coffee shop's breakfast set comes with freshly baked toast, a salad, and coffee."
   },
   {
-    "id": "n3_v_0044_5",
-    "num": 44,
+    "id": "n3_v_0043_5",
+    "num": 43,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -28509,8 +29580,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "At the local sports center, anyone can use the pool and gymnasium for a low fee."
   },
   {
-    "id": "n3_v_0045_5",
-    "num": 45,
+    "id": "n3_v_0044_5",
+    "num": 44,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -28525,24 +29596,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "We placed a soft, comfortable sofa by the living room window so that we could relax."
   },
   {
-    "id": "n3_v_0046_5",
-    "num": 46,
-    "cat_id": 5,
-    "cat_name": "カタカナ語・連語 [中級重要]",
-    "cat_short": "カタカナ・連語",
-    "cat_group": "中級語彙マスター",
-    "color": "rose",
-    "page": 2,
-    "word": "タイプライター",
-    "reading": "タイプライター",
-    "ruby": "タイプライター",
-    "meaning": "typewriter",
-    "ex_ja": "<ruby>博物館<rt>はくぶつかん</rt></ruby>で、<ruby>百年<rt>ひゃくねん</rt></ruby>ぐらい<ruby>前<rt>まえ</rt></ruby>に<ruby>使<rt>つか</rt></ruby>われていた<ruby>古<rt>ふる</rt></ruby>いタイプライターを<ruby>見<rt>み</rt></ruby>た。",
-    "ex_en": "At the museum, I saw an old typewriter that was used about a hundred years ago."
-  },
-  {
-    "id": "n3_v_0047_5",
-    "num": 47,
+    "id": "n3_v_0045_5",
+    "num": 45,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -28557,8 +29612,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because the hand towel hanging in the washroom was wet, I replaced it with a dry new one."
   },
   {
-    "id": "n3_v_0048_5",
-    "num": 48,
+    "id": "n3_v_0046_5",
+    "num": 46,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -28568,13 +29623,13 @@ window.JLPT_N3_VOCAB_DATA = [
     "word": "ダイヤ",
     "reading": "ダイヤ",
     "ruby": "ダイヤ",
-    "meaning": "(1) dyer; (2) diagram; (3) (railway) schedule; (4) diamond",
+    "meaning": "train/bus schedule; diagram; diamond",
     "ex_ja": "<ruby>強<rt>つよ</rt></ruby>い<ruby>風<rt>かぜ</rt></ruby>の<ruby>影響<rt>えいきょう</rt></ruby>で<ruby>電車<rt>でんしゃ</rt></ruby>のダイヤが<ruby>乱<rt>みだ</rt></ruby>れていたため、いつもより<ruby>早<rt>はや</rt></ruby>めに<ruby>駅<rt>えき</rt></ruby>へ<ruby>向<rt>む</rt></ruby>かった。",
     "ex_en": "Because the train schedule was disrupted due to strong winds, I headed to the station earlier than usual."
   },
   {
-    "id": "n3_v_0049_5",
-    "num": 49,
+    "id": "n3_v_0047_5",
+    "num": 47,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -28589,8 +29644,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "On the stage at the school festival, our whole class performed the dance we had practiced to the music."
   },
   {
-    "id": "n3_v_0050_5",
-    "num": 50,
+    "id": "n3_v_0048_5",
+    "num": 48,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -28605,8 +29660,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "So as not to waste a hard-earned big opportunity, I want to prepare well every day."
   },
   {
-    "id": "n3_v_0051_5",
-    "num": 51,
+    "id": "n3_v_0049_5",
+    "num": 49,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -28621,8 +29676,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The cheese melted smoothly on top of the freshly baked pizza gave off a very appetizing aroma."
   },
   {
-    "id": "n3_v_0052_5",
-    "num": 52,
+    "id": "n3_v_0050_5",
+    "num": 50,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -28637,8 +29692,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Our team practiced by joining forces together and managed to win the district tournament."
   },
   {
-    "id": "n3_v_0053_5",
-    "num": 53,
+    "id": "n3_v_0051_5",
+    "num": 51,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -28653,8 +29708,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Choosing a flat spot on the riverbank, we assembled the tent securely so it wouldn't be blown away by the wind."
   },
   {
-    "id": "n3_v_0054_5",
-    "num": 54,
+    "id": "n3_v_0052_5",
+    "num": 52,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -28669,8 +29724,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "At the tourist information center, I got a brochure with a map of the town and checked the way to the castle."
   },
   {
-    "id": "n3_v_0055_5",
-    "num": 55,
+    "id": "n3_v_0053_5",
+    "num": 53,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -28685,8 +29740,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "This coming Sunday, I have a promise to go on a date with my girlfriend to the newly opened aquarium."
   },
   {
-    "id": "n3_v_0056_5",
-    "num": 56,
+    "id": "n3_v_0054_5",
+    "num": 54,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -28701,8 +29756,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "He has kept the top spot in sales performance for three consecutive years since joining the company."
   },
   {
-    "id": "n3_v_0057_5",
-    "num": 57,
+    "id": "n3_v_0055_5",
+    "num": 55,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -28712,13 +29767,13 @@ window.JLPT_N3_VOCAB_DATA = [
     "word": "トラック",
     "reading": "トラック",
     "ruby": "トラック",
-    "meaning": "(1) truck; (2) (running) track",
+    "meaning": "truck; (running) track",
     "ex_ja": "<ruby>引<rt>ひ</rt></ruby>っ<ruby>越<rt>こ</rt></ruby>しの<ruby>大<rt>おお</rt></ruby>きな<ruby>家具<rt>かぐ</rt></ruby>や<ruby>荷物<rt>にもつ</rt></ruby>を、<ruby>一台<rt>いちだい</rt></ruby>の<ruby>大型<rt>おおがた</rt></ruby>トラックにすべて<ruby>積<rt>つ</rt></ruby>み<ruby>込<rt>こ</rt></ruby>んで<ruby>運<rt>はこ</rt></ruby>んだ。",
     "ex_en": "We loaded all the large moving furniture and luggage onto a single large truck and transported them."
   },
   {
-    "id": "n3_v_0058_5",
-    "num": 58,
+    "id": "n3_v_0056_5",
+    "num": 56,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -28728,13 +29783,13 @@ window.JLPT_N3_VOCAB_DATA = [
     "word": "トランプ",
     "reading": "トランプ",
     "ruby": "トランプ",
-    "meaning": "playing cards (lit: trump)",
+    "meaning": "playing cards",
     "ex_ja": "<ruby>夕食<rt>ゆうしょく</rt></ruby>の<ruby>後<rt>あと</rt></ruby>でリビングに<ruby>集<rt>あつ</rt></ruby>まり、<ruby>家族<rt>かぞく</rt></ruby>みんなでトランプを<ruby>並<rt>なら</rt></ruby>べてカードゲームを<ruby>楽<rt>たの</rt></ruby>しんだ。",
     "ex_en": "After dinner, we gathered in the living room and the whole family laid out playing cards to enjoy a card game."
   },
   {
-    "id": "n3_v_0059_5",
-    "num": 59,
+    "id": "n3_v_0057_5",
+    "num": 57,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -28744,13 +29799,13 @@ window.JLPT_N3_VOCAB_DATA = [
     "word": "トン",
     "reading": "トン",
     "ruby": "トン",
-    "meaning": "ton (1000 lbs.)",
+    "meaning": "ton (metric ton, 1,000 kg)",
     "ex_ja": "この<ruby>丈夫<rt>じょうぶ</rt></ruby>な<ruby>鉄<rt>てつ</rt></ruby>の<ruby>橋<rt>はし</rt></ruby>は、<ruby>重<rt>おも</rt></ruby>さが<ruby>十<rt>じゅう</rt></ruby>トンもある<ruby>大<rt>おお</rt></ruby>きな<ruby>車<rt>くるま</rt></ruby>が<ruby>通<rt>とお</rt></ruby>ってもびくともしない。",
     "ex_en": "This sturdy iron bridge doesn't budge at all even when large vehicles weighing ten tons pass over it."
   },
   {
-    "id": "n3_v_0060_5",
-    "num": 60,
+    "id": "n3_v_0058_5",
+    "num": 58,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -28765,14 +29820,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When we came out of the long tunnel in the mountains, a pure white snowy landscape spread out before our eyes."
   },
   {
-    "id": "n3_v_0061_5",
-    "num": 61,
+    "id": "n3_v_0059_5",
+    "num": 59,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
     "cat_group": "中級語彙マスター",
     "color": "rose",
-    "page": 3,
+    "page": 2,
     "word": "ドライブ",
     "reading": "ドライブ",
     "ruby": "ドライブ",
@@ -28781,14 +29836,14 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "On weekends with nice weather, I take my family in the car and go for a drive around the lake."
   },
   {
-    "id": "n3_v_0062_5",
-    "num": 62,
+    "id": "n3_v_0060_5",
+    "num": 60,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
     "cat_group": "中級語彙マスター",
     "color": "rose",
-    "page": 3,
+    "page": 2,
     "word": "ドラマ",
     "reading": "ドラマ",
     "ruby": "ドラマ",
@@ -28797,8 +29852,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The whole family looks forward to watching the TV drama broadcast from nine o'clock every Friday night."
   },
   {
-    "id": "n3_v_0063_5",
-    "num": 63,
+    "id": "n3_v_0061_5",
+    "num": 61,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -28813,8 +29868,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "To attend my older sister's wedding ceremony, I bought a pretty new light-blue dress."
   },
   {
-    "id": "n3_v_0064_5",
-    "num": 64,
+    "id": "n3_v_0062_5",
+    "num": 62,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -28824,13 +29879,13 @@ window.JLPT_N3_VOCAB_DATA = [
     "word": "ノック",
     "reading": "ノック",
     "ruby": "ノック",
-    "meaning": "(1) knock; (2) fungo (baseball)",
+    "meaning": "knock; fungo (baseball)",
     "ex_ja": "<ruby>先生<rt>せんせい</rt></ruby>の<ruby>研究<rt>けんきゅう</rt></ruby><ruby>室<rt>しつ</rt></ruby>に<ruby>入<rt>はい</rt></ruby>るときは、まずドアを<ruby>軽<rt>かる</rt></ruby>くノックしてから<ruby>名前<rt>なまえ</rt></ruby>を<ruby>伝<rt>つた</rt></ruby>えるようにしている。",
     "ex_en": "When entering the professor's office, I make sure to first knock lightly on the door and then state my name."
   },
   {
-    "id": "n3_v_0065_5",
-    "num": 65,
+    "id": "n3_v_0063_5",
+    "num": 63,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -28845,8 +29900,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When asked for an unreasonable favor, it is also important to clearly say no and decline."
   },
   {
-    "id": "n3_v_0066_5",
-    "num": 66,
+    "id": "n3_v_0064_5",
+    "num": 64,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -28861,8 +29916,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Since autumn arrived and the mountain leaves changed color, we brought boxed lunches and went hiking."
   },
   {
-    "id": "n3_v_0067_5",
-    "num": 67,
+    "id": "n3_v_0065_5",
+    "num": 65,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -28877,8 +29932,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The employee who newly came to the neighboring department is not only tall and handsome, but also very thorough in his work."
   },
   {
-    "id": "n3_v_0068_5",
-    "num": 68,
+    "id": "n3_v_0066_5",
+    "num": 66,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -28893,8 +29948,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "My younger sister has kept practicing the violin since she was five and will perform in next month's concert."
   },
   {
-    "id": "n3_v_0069_5",
-    "num": 69,
+    "id": "n3_v_0067_5",
+    "num": 67,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -28909,8 +29964,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Since it is a short overnight trip, I packed my things into a light, easy-to-carry bag."
   },
   {
-    "id": "n3_v_0070_5",
-    "num": 70,
+    "id": "n3_v_0068_5",
+    "num": 68,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -28925,8 +29980,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because we had lots of camping gear, we rented a large van that could hold plenty of luggage and set off."
   },
   {
-    "id": "n3_v_0071_5",
-    "num": 71,
+    "id": "n3_v_0069_5",
+    "num": 69,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -28936,13 +29991,13 @@ window.JLPT_N3_VOCAB_DATA = [
     "word": "パイプ",
     "reading": "パイプ",
     "ruby": "パイプ",
-    "meaning": "(1) pipe; tube; (2) channels; official or otherwise",
+    "meaning": "pipe; tube; channels; official or otherwise",
     "ex_ja": "<ruby>冬<rt>ふゆ</rt></ruby>の<ruby>厳<rt>きび</rt></ruby>しい<ruby>寒<rt>さむ</rt></ruby>さで<ruby>水道<rt>すいどう</rt></ruby>のパイプが<ruby>凍<rt>こお</rt></ruby>ってしまい、<ruby>朝<rt>あさ</rt></ruby>のうちは<ruby>水<rt>みず</rt></ruby>が<ruby>出<rt>で</rt></ruby>なかった。",
     "ex_en": "Due to the severe winter cold, the water pipe froze and no water came out during the morning."
   },
   {
-    "id": "n3_v_0072_5",
-    "num": 72,
+    "id": "n3_v_0070_5",
+    "num": 70,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -28957,8 +30012,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "To become an airplane pilot, which has been his dream since childhood, my younger brother studies hard every day."
   },
   {
-    "id": "n3_v_0073_5",
-    "num": 73,
+    "id": "n3_v_0071_5",
+    "num": 71,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -28973,8 +30028,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "He sent an accurate pass to a teammate right in front of the goal, which led to the winning point."
   },
   {
-    "id": "n3_v_0074_5",
-    "num": 74,
+    "id": "n3_v_0072_5",
+    "num": 72,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -28989,8 +30044,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "In preparation for next month's overseas trip, I checked to make sure my passport had not expired."
   },
   {
-    "id": "n3_v_0075_5",
-    "num": 75,
+    "id": "n3_v_0073_5",
+    "num": 73,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -29005,8 +30060,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Since there is an eighty percent chance of rain this afternoon, I took a long umbrella when going out."
   },
   {
-    "id": "n3_v_0076_5",
-    "num": 76,
+    "id": "n3_v_0074_5",
+    "num": 74,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -29021,8 +30076,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I recorded a video of the children running with all their might at the sports day and showed it to their grandparents."
   },
   {
-    "id": "n3_v_0077_5",
-    "num": 77,
+    "id": "n3_v_0075_5",
+    "num": 75,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -29037,8 +30092,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "After work on a hot summer day, I look forward to drinking a glass of well-chilled beer."
   },
   {
-    "id": "n3_v_0078_5",
-    "num": 78,
+    "id": "n3_v_0076_5",
+    "num": 76,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -29053,8 +30108,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "On a warm spring holiday, we took sandwiches and fruit and went for a picnic at a park with a wide lawn."
   },
   {
-    "id": "n3_v_0079_5",
-    "num": 79,
+    "id": "n3_v_0077_5",
+    "num": 77,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -29069,8 +30124,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "So that the important notice sheet wouldn't fall, I pinned it securely to the wall board with red pins."
   },
   {
-    "id": "n3_v_0080_5",
-    "num": 80,
+    "id": "n3_v_0078_5",
+    "num": 78,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -29085,8 +30140,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "When going down a hill by bicycle, let's apply the brakes early so we don't pick up too much speed."
   },
   {
-    "id": "n3_v_0081_5",
-    "num": 81,
+    "id": "n3_v_0079_5",
+    "num": 79,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -29101,8 +30156,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "If you add five hundred yen to the basic price, you can include a dessert and a drink."
   },
   {
-    "id": "n3_v_0082_5",
-    "num": 82,
+    "id": "n3_v_0080_5",
+    "num": 80,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -29117,8 +30172,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "For our summer vacation trip, we chose a great-value plan that bundles the hotel and bullet train tickets."
   },
   {
-    "id": "n3_v_0083_5",
-    "num": 83,
+    "id": "n3_v_0081_5",
+    "num": 81,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -29133,8 +30188,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "A cake made by a professional not only tastes wonderful, but its visual decoration is also truly beautiful."
   },
   {
-    "id": "n3_v_0084_5",
-    "num": 84,
+    "id": "n3_v_0082_5",
+    "num": 82,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -29149,8 +30204,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because the trousers were a bit loose, I fastened a black leather belt to adjust them to the right fit."
   },
   {
-    "id": "n3_v_0085_5",
-    "num": 85,
+    "id": "n3_v_0083_5",
+    "num": 83,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -29165,8 +30220,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Sitting on a wooden bench in the shade of a tree, I leisurely watched a mother duck and her ducklings swimming in the pond."
   },
   {
-    "id": "n3_v_0086_5",
-    "num": 86,
+    "id": "n3_v_0084_5",
+    "num": 84,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -29176,13 +30231,13 @@ window.JLPT_N3_VOCAB_DATA = [
     "word": "ペンキ",
     "reading": "ペンキ",
     "ruby": "ペンキ",
-    "meaning": "(n) paint (nl: pek)",
+    "meaning": "paint",
     "ex_ja": "<ruby>家<rt>いえ</rt></ruby>の<ruby>壁<rt>かべ</rt></ruby>に<ruby>白<rt>しろ</rt></ruby>いペンキを<ruby>塗<rt>ぬ</rt></ruby>ったら、とても<ruby>明<rt>あか</rt></ruby>るくてきれいになった。",
     "ex_en": "When I painted the walls of the house with white paint, it became very bright and clean."
   },
   {
-    "id": "n3_v_0087_5",
-    "num": 87,
+    "id": "n3_v_0085_5",
+    "num": 85,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -29192,13 +30247,13 @@ window.JLPT_N3_VOCAB_DATA = [
     "word": "ホーム",
     "reading": "ホーム",
     "ruby": "ホーム",
-    "meaning": "(1) platform; (2) home",
+    "meaning": "platform; home",
     "ex_ja": "<ruby>駅<rt>えき</rt></ruby>のホームに<ruby>電車<rt>でんしゃ</rt></ruby>が<ruby>入<rt>はい</rt></ruby>ってくるときは、<ruby>危<rt>あぶ</rt></ruby>ないので<ruby>黄色<rt>きいろ</rt></ruby>い<ruby>線<rt>せん</rt></ruby>の<ruby>内側<rt>うちがわ</rt></ruby>でお<ruby>待<rt>ま</rt></ruby>ちください。",
     "ex_en": "When a train is pulling into the station platform, it is dangerous, so please wait behind the yellow line."
   },
   {
-    "id": "n3_v_0088_5",
-    "num": 88,
+    "id": "n3_v_0086_5",
+    "num": 86,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -29208,13 +30263,13 @@ window.JLPT_N3_VOCAB_DATA = [
     "word": "ボーイ",
     "reading": "ボーイ",
     "ruby": "ボーイ",
-    "meaning": "boy",
+    "meaning": "bellboy; waiter; boy",
     "ex_ja": "ホテルの<ruby>入口<rt>いりぐち</rt></ruby>に<ruby>立<rt>た</rt></ruby>っていたボーイさんが、<ruby>私<rt>わたし</rt></ruby>たちの<ruby>重<rt>おも</rt></ruby>いスーツケースを<ruby>部屋<rt>へや</rt></ruby>まで<ruby>運<rt>はこ</rt></ruby>んでくれた。",
     "ex_en": "The bellboy standing at the hotel entrance carried our heavy suitcases up to our room."
   },
   {
-    "id": "n3_v_0089_5",
-    "num": 89,
+    "id": "n3_v_0087_5",
+    "num": 87,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -29229,8 +30284,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because the weather was nice, I rode a boat on the wide pond in the park and enjoyed the pleasant breeze."
   },
   {
-    "id": "n3_v_0090_5",
-    "num": 90,
+    "id": "n3_v_0088_5",
+    "num": 88,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -29245,30 +30300,30 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I put plenty of lettuce and tomatoes into a large glass bowl and made a salad for the whole family."
   },
   {
-    "id": "n3_v_0091_5",
-    "num": 91,
+    "id": "n3_v_0089_5",
+    "num": 89,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
     "cat_group": "中級語彙マスター",
     "color": "rose",
-    "page": 4,
+    "page": 3,
     "word": "マイク",
     "reading": "マイク",
     "ruby": "マイク",
-    "meaning": "mike",
+    "meaning": "microphone",
     "ex_ja": "<ruby>一番<rt>いちばん</rt></ruby><ruby>後<rt>うし</rt></ruby>ろの<ruby>席<rt>せき</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>にもよく<ruby>聞<rt>き</rt></ruby>こえるように、マイクを<ruby>使<rt>つか</rt></ruby>って<ruby>大<rt>おお</rt></ruby>きな<ruby>声<rt>こえ</rt></ruby>で<ruby>挨拶<rt>あいさつ</rt></ruby>をした。",
     "ex_en": "So that people in the very back row could hear clearly too, I used a microphone and greeted everyone in a loud voice."
   },
   {
-    "id": "n3_v_0092_5",
-    "num": 92,
+    "id": "n3_v_0090_5",
+    "num": 90,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
     "cat_group": "中級語彙マスター",
     "color": "rose",
-    "page": 4,
+    "page": 3,
     "word": "マスター",
     "reading": "マスター",
     "ruby": "マスター",
@@ -29277,8 +30332,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The coffee brewed by the proprietor of this coffee shop is richly aromatic and delicious whenever I drink it."
   },
   {
-    "id": "n3_v_0093_5",
-    "num": 93,
+    "id": "n3_v_0091_5",
+    "num": 91,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -29293,8 +30348,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "The little boy spotted his mama returning from shopping and happily ran up to her."
   },
   {
-    "id": "n3_v_0094_5",
-    "num": 94,
+    "id": "n3_v_0092_5",
+    "num": 92,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -29309,8 +30364,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "At the market in front of the station held on Sunday mornings, lots of fresh local vegetables and fruits are lined up."
   },
   {
-    "id": "n3_v_0095_5",
-    "num": 95,
+    "id": "n3_v_0093_5",
+    "num": 93,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -29325,8 +30380,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "By reviewing my work before submitting the test answers, I was able to notice a careless calculation mistake."
   },
   {
-    "id": "n3_v_0096_5",
-    "num": 96,
+    "id": "n3_v_0094_5",
+    "num": 94,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -29341,8 +30396,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "On cold nights when you cannot sleep, drinking warm milk with a little honey helps you sleep well."
   },
   {
-    "id": "n3_v_0097_5",
-    "num": 97,
+    "id": "n3_v_0095_5",
+    "num": 95,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -29357,8 +30412,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "So as not to forget what to buy at the supermarket, I wrote a memo on a small piece of paper while looking in the fridge."
   },
   {
-    "id": "n3_v_0098_5",
-    "num": 98,
+    "id": "n3_v_0096_5",
+    "num": 96,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -29373,8 +30428,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Toward the band performance at the school festival, all the members gathered in the music room after school to practice."
   },
   {
-    "id": "n3_v_0099_5",
-    "num": 99,
+    "id": "n3_v_0097_5",
+    "num": 97,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -29389,8 +30444,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "His stories always have warm humor and bring smiles to the faces of the people listening around him."
   },
   {
-    "id": "n3_v_0100_5",
-    "num": 100,
+    "id": "n3_v_0098_5",
+    "num": 98,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -29405,8 +30460,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Across the blue summer sea, a yacht with white sails spread catches the wind and glides pleasantly along."
   },
   {
-    "id": "n3_v_0101_5",
-    "num": 101,
+    "id": "n3_v_0099_5",
+    "num": 99,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -29421,8 +30476,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "After graduating from university, I would like to go on a trip touring old castles and art museums in Europe."
   },
   {
-    "id": "n3_v_0102_5",
-    "num": 102,
+    "id": "n3_v_0100_5",
+    "num": 100,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -29437,8 +30492,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "As a writer for a travel magazine, she introduces beautiful scenery and delicious cuisine from all over Japan."
   },
   {
-    "id": "n3_v_0103_5",
-    "num": 103,
+    "id": "n3_v_0101_5",
+    "num": 101,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -29453,8 +30508,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Because I was bought a new tennis racket for my birthday, I am looking forward to weekend practice more and more."
   },
   {
-    "id": "n3_v_0104_5",
-    "num": 104,
+    "id": "n3_v_0102_5",
+    "num": 102,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -29469,8 +30524,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "Using three books borrowed from the library as references, I finished writing the history report due next week."
   },
   {
-    "id": "n3_v_0105_5",
-    "num": 105,
+    "id": "n3_v_0103_5",
+    "num": 103,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -29485,8 +30540,8 @@ window.JLPT_N3_VOCAB_DATA = [
     "ex_en": "I watched on the TV news as a large rocket flew off into space."
   },
   {
-    "id": "n3_v_0106_5",
-    "num": 106,
+    "id": "n3_v_0104_5",
+    "num": 104,
     "cat_id": 5,
     "cat_name": "カタカナ語・連語 [中級重要]",
     "cat_short": "カタカナ・連語",
@@ -29499,6 +30554,261 @@ window.JLPT_N3_VOCAB_DATA = [
     "meaning": "wine",
     "ex_ja": "<ruby>結婚記念日<rt>けっこんきねんび</rt></ruby>の<ruby>夕食<rt>ゆうしょく</rt></ruby>には、お<ruby>祝<rt>いわ</rt></ruby>いにいただいたおいしい<ruby>赤<rt>あか</rt></ruby>ワインを<ruby>開<rt>あ</rt></ruby>けて<ruby>乾杯<rt>かんぱい</rt></ruby>した。",
     "ex_en": "At our wedding anniversary dinner, we opened the delicious red wine we received as a gift and made a toast."
+  },
+  {
+    "id": "n3_v_0105_5",
+    "num": 105,
+    "cat_id": 5,
+    "cat_name": "カタカナ語・連語 [中級重要]",
+    "cat_short": "カタカナ・連語",
+    "cat_group": "中級語彙マスター",
+    "color": "rose",
+    "page": 4,
+    "word": "セルフレジ",
+    "reading": "セルフレジ",
+    "ruby": "セルフレジ",
+    "meaning": "self-checkout register",
+    "ex_ja": "<ruby>買い物<rt>かいもの</rt></ruby>の<ruby>点数<rt>てんすう</rt></ruby>が<ruby>少<rt>すく</rt></ruby>ない<ruby>日<rt>ひ</rt></ruby>は、<ruby>自分<rt>じぶん</rt></ruby>でバーコードを<ruby>読み取<rt>よみと</rt></ruby>るセルフレジを<ruby>使<rt>つか</rt></ruby>うと<ruby>会計<rt>かいけい</rt></ruby>が<ruby>早<rt>はや</rt></ruby>い。",
+    "ex_en": "On days when I only have a few items, using the self-checkout register to scan the barcodes myself makes paying quick."
+  },
+  {
+    "id": "n3_v_0106_5",
+    "num": 106,
+    "cat_id": 5,
+    "cat_name": "カタカナ語・連語 [中級重要]",
+    "cat_short": "カタカナ・連語",
+    "cat_group": "中級語彙マスター",
+    "color": "rose",
+    "page": 4,
+    "word": "イートイン",
+    "reading": "イートイン",
+    "ruby": "イートイン",
+    "meaning": "dining in; eat-in area",
+    "ex_ja": "<ruby>駅前<rt>えきまえ</rt></ruby>のパン<ruby>屋<rt>や</rt></ruby>には<ruby>明<rt>あか</rt></ruby>るいイートインの<ruby>席<rt>せき</rt></ruby>があるので、<ruby>焼<rt>や</rt></ruby>きたてのパンをコーヒーと<ruby>楽<rt>たの</rt></ruby>しめる。",
+    "ex_en": "The bakery in front of the station has a bright eat-in area, so you can enjoy freshly baked bread with coffee."
+  },
+  {
+    "id": "n3_v_0107_5",
+    "num": 107,
+    "cat_id": 5,
+    "cat_name": "カタカナ語・連語 [中級重要]",
+    "cat_short": "カタカナ・連語",
+    "cat_group": "中級語彙マスター",
+    "color": "rose",
+    "page": 4,
+    "word": "ラストオーダー",
+    "reading": "ラストオーダー",
+    "ruby": "ラストオーダー",
+    "meaning": "last order (at a restaurant)",
+    "ex_ja": "この<ruby>食堂<rt>しょくどう</rt></ruby>は<ruby>夜<rt>よる</rt></ruby>の<ruby>九時<rt>くじ</rt></ruby>がラストオーダーなので、デザートの<ruby>注文<rt>ちゅうもん</rt></ruby>は<ruby>早<rt>はや</rt></ruby>めに<ruby>済<rt>す</rt></ruby>ませておこう。",
+    "ex_en": "Last order at this diner is at 9 p.m., so let's make sure to order dessert early."
+  },
+  {
+    "id": "n3_v_0108_5",
+    "num": 108,
+    "cat_id": 5,
+    "cat_name": "カタカナ語・連語 [中級重要]",
+    "cat_short": "カタカナ・連語",
+    "cat_group": "中級語彙マスター",
+    "color": "rose",
+    "page": 4,
+    "word": "テレワーク",
+    "reading": "テレワーク",
+    "ruby": "テレワーク",
+    "meaning": "telework; remote work",
+    "ex_ja": "<ruby>週<rt>しゅう</rt></ruby>に<ruby>二<rt>に</rt></ruby><ruby>回<rt>かい</rt></ruby>テレワークができるようになり、<ruby>満員<rt>まんいん</rt></ruby><ruby>電車<rt>でんしゃ</rt></ruby>に<ruby>乗<rt>の</rt></ruby>らない<ruby>日<rt>ひ</rt></ruby>は<ruby>家事<rt>かじ</rt></ruby>にもゆとりが<ruby>生<rt>う</rt></ruby>まれた。",
+    "ex_en": "Since I became able to telework twice a week, I have more time for housework on days when I don't ride the crowded train."
+  },
+  {
+    "id": "n3_v_0109_5",
+    "num": 109,
+    "cat_id": 5,
+    "cat_name": "カタカナ語・連語 [中級重要]",
+    "cat_short": "カタカナ・連語",
+    "cat_group": "中級語彙マスター",
+    "color": "rose",
+    "page": 4,
+    "word": "サブスクリプション",
+    "reading": "サブスクリプション",
+    "ruby": "サブスクリプション",
+    "meaning": "subscription service",
+    "ex_ja": "<ruby>音楽<rt>おんがく</rt></ruby>を<ruby>聴<rt>き</rt></ruby>き<ruby>放題<rt>ほうだい</rt></ruby>で<ruby>楽<rt>たの</rt></ruby>しめるサブスクリプションに<ruby>登録<rt>とうろく</rt></ruby>し、<ruby>通勤<rt>つうきん</rt></ruby><ruby>中<rt>ちゅう</rt></ruby>にいろいろな<ruby>曲<rt>きょく</rt></ruby>を<ruby>探<rt>さが</rt></ruby>している。",
+    "ex_en": "I signed up for an unlimited music subscription service and discover all kinds of songs during my commute."
+  },
+  {
+    "id": "n3_v_0110_5",
+    "num": 110,
+    "cat_id": 5,
+    "cat_name": "カタカナ語・連語 [中級重要]",
+    "cat_short": "カタカナ・連語",
+    "cat_group": "中級語彙マスター",
+    "color": "rose",
+    "page": 4,
+    "word": "アップデート",
+    "reading": "アップデート",
+    "ruby": "アップデート",
+    "meaning": "software update; updating",
+    "ex_ja": "<ruby>寝<rt>ね</rt></ruby>る<ruby>前<rt>まえ</rt></ruby>にパソコンのアップデートを<ruby>始<rt>はじ</rt></ruby>めておけば、<ruby>翌朝<rt>よくあさ</rt></ruby>には<ruby>最新<rt>さいしん</rt></ruby>の<ruby>状態<rt>じょうたい</rt></ruby>で<ruby>快適<rt>かいてき</rt></ruby>に<ruby>使<rt>つか</rt></ruby>える。",
+    "ex_en": "If I start the computer update before going to bed, it will be up to date and ready to use smoothly the next morning."
+  },
+  {
+    "id": "n3_v_0111_5",
+    "num": 111,
+    "cat_id": 5,
+    "cat_name": "カタカナ語・連語 [中級重要]",
+    "cat_short": "カタカナ・連語",
+    "cat_group": "中級語彙マスター",
+    "color": "rose",
+    "page": 4,
+    "word": "インストール",
+    "reading": "インストール",
+    "ruby": "インストール",
+    "meaning": "installation (of software or an app)",
+    "ex_ja": "<ruby>日本語<rt>にほんご</rt></ruby>の<ruby>単語<rt>たんご</rt></ruby><ruby>帳<rt>ちょう</rt></ruby>アプリをタブレットにインストールして、<ruby>通学<rt>つうがく</rt></ruby>の<ruby>電車<rt>でんしゃ</rt></ruby><ruby>内<rt>ない</rt></ruby>で<ruby>毎日<rt>まいにち</rt></ruby><ruby>復習<rt>ふくしゅう</rt></ruby>している。",
+    "ex_en": "I installed a Japanese vocabulary app on my tablet and review with it every day on the train to school."
+  },
+  {
+    "id": "n3_v_0112_5",
+    "num": 112,
+    "cat_id": 5,
+    "cat_name": "カタカナ語・連語 [中級重要]",
+    "cat_short": "カタカナ・連語",
+    "cat_group": "中級語彙マスター",
+    "color": "rose",
+    "page": 4,
+    "word": "ワークライフバランス",
+    "reading": "ワークライフバランス",
+    "ruby": "ワークライフバランス",
+    "meaning": "work-life balance",
+    "ex_ja": "<ruby>最近<rt>さいきん</rt></ruby>は<ruby>残業<rt>ざんぎょう</rt></ruby>を<ruby>減<rt>へ</rt></ruby>らし、<ruby>趣味<rt>しゅみ</rt></ruby>や<ruby>家族<rt>かぞく</rt></ruby>との<ruby>時間<rt>じかん</rt></ruby>も<ruby>大切<rt>たいせつ</rt></ruby>にするワークライフバランスが<ruby>注目<rt>ちゅうもく</rt></ruby>されている。",
+    "ex_en": "Lately, work-life balance, which means reducing overtime and valuing hobbies and family time, has been attracting attention."
+  },
+  {
+    "id": "n3_v_0113_5",
+    "num": 113,
+    "cat_id": 5,
+    "cat_name": "カタカナ語・連語 [中級重要]",
+    "cat_short": "カタカナ・連語",
+    "cat_group": "中級語彙マスター",
+    "color": "rose",
+    "page": 4,
+    "word": "セキュリティ",
+    "reading": "セキュリティ",
+    "ruby": "セキュリティ",
+    "meaning": "security; data protection",
+    "ex_ja": "<ruby>大切<rt>たいせつ</rt></ruby>な<ruby>顧客<rt>こきゃく</rt></ruby>データを<ruby>安全<rt>あんぜん</rt></ruby>に<ruby>守<rt>まも</rt></ruby>るため、<ruby>社内<rt>しゃない</rt></ruby>のシステムは<ruby>定期<rt>ていき</rt></ruby><ruby>的<rt>てき</rt></ruby>にセキュリティを<ruby>強化<rt>きょうか</rt></ruby>している。",
+    "ex_en": "To safely protect important customer data, our company regularly strengthens its internal system security."
+  },
+  {
+    "id": "n3_v_0114_5",
+    "num": 114,
+    "cat_id": 5,
+    "cat_name": "カタカナ語・連語 [中級重要]",
+    "cat_short": "カタカナ・連語",
+    "cat_group": "中級語彙マスター",
+    "color": "rose",
+    "page": 4,
+    "word": "プライバシー",
+    "reading": "プライバシー",
+    "ruby": "プライバシー",
+    "meaning": "privacy",
+    "ex_ja": "<ruby>写真<rt>しゃしん</rt></ruby>をインターネットへ<ruby>載<rt>の</rt></ruby>せるときは、<ruby>周<rt>まわ</rt></ruby>りの<ruby>人<rt>ひと</rt></ruby>のプライバシーに<ruby>配慮<rt>はいりょ</rt></ruby>して<ruby>顔<rt>かお</rt></ruby>を<ruby>隠<rt>かく</rt></ruby>すようにしている。",
+    "ex_en": "When uploading photos to the internet, I make sure to hide bystanders' faces out of respect for their privacy."
+  },
+  {
+    "id": "n3_v_0115_5",
+    "num": 115,
+    "cat_id": 5,
+    "cat_name": "カタカナ語・連語 [中級重要]",
+    "cat_short": "カタカナ・連語",
+    "cat_group": "中級語彙マスター",
+    "color": "rose",
+    "page": 4,
+    "word": "クラウド",
+    "reading": "クラウド",
+    "ruby": "クラウド",
+    "meaning": "cloud computing; cloud storage",
+    "ex_ja": "<ruby>旅行<rt>りょこう</rt></ruby>の<ruby>写真<rt>しゃしん</rt></ruby>をクラウドに<ruby>保存<rt>ほぞん</rt></ruby>しておけば、スマートフォンを<ruby>買い替<rt>かいか</rt></ruby>えてもすぐに<ruby>閲覧<rt>えつらん</rt></ruby>できる。",
+    "ex_en": "If you save your travel photos in the cloud, you can view them right away even after switching to a new smartphone."
+  },
+  {
+    "id": "n3_v_0116_5",
+    "num": 116,
+    "cat_id": 5,
+    "cat_name": "カタカナ語・連語 [中級重要]",
+    "cat_short": "カタカナ・連語",
+    "cat_group": "中級語彙マスター",
+    "color": "rose",
+    "page": 4,
+    "word": "バックアップ",
+    "reading": "バックアップ",
+    "ruby": "バックアップ",
+    "meaning": "data backup",
+    "ex_ja": "<ruby>卒業<rt>そつぎょう</rt></ruby><ruby>論文<rt>ろんぶん</rt></ruby>のデータが<ruby>消<rt>き</rt></ruby>えてしまわないよう、<ruby>毎晩<rt>まいばん</rt></ruby><ruby>作業<rt>さぎょう</rt></ruby>の<ruby>終<rt>お</rt></ruby>わりに<ruby>必<rt>かなら</rt></ruby>ずバックアップを<ruby>取<rt>と</rt></ruby>っている。",
+    "ex_en": "So my graduation thesis data won't disappear, I make sure to back it up at the end of every evening's work."
+  },
+  {
+    "id": "n3_v_0117_5",
+    "num": 117,
+    "cat_id": 5,
+    "cat_name": "カタカナ語・連語 [中級重要]",
+    "cat_short": "カタカナ・連語",
+    "cat_group": "中級語彙マスター",
+    "color": "rose",
+    "page": 4,
+    "word": "バリアフリー",
+    "reading": "バリアフリー",
+    "ruby": "バリアフリー",
+    "meaning": "barrier-free; accessible design",
+    "ex_ja": "<ruby>新<rt>あたら</rt></ruby>しく<ruby>改装<rt>かいそう</rt></ruby>された<ruby>市民<rt>しみん</rt></ruby>ホールは、<ruby>段差<rt>だんさ</rt></ruby>のないバリアフリー<ruby>設計<rt>せっけい</rt></ruby>で<ruby>車<rt>くるま</rt></ruby>いすでも<ruby>移動<rt>いどう</rt></ruby>しやすい。",
+    "ex_en": "The newly renovated civic hall has a step-free, barrier-free design that makes it easy to get around in a wheelchair."
+  },
+  {
+    "id": "n3_v_0118_5",
+    "num": 118,
+    "cat_id": 5,
+    "cat_name": "カタカナ語・連語 [中級重要]",
+    "cat_short": "カタカナ・連語",
+    "cat_group": "中級語彙マスター",
+    "color": "rose",
+    "page": 4,
+    "word": "フードロス",
+    "reading": "フードロス",
+    "ruby": "フードロス",
+    "meaning": "food waste; food loss",
+    "ex_ja": "<ruby>買<rt>か</rt></ruby>いすぎを<ruby>防<rt>ふせ</rt></ruby>いで<ruby>食材<rt>しょくざい</rt></ruby>を<ruby>最後<rt>さいご</rt></ruby>まで<ruby>使い切<rt>つかいき</rt></ruby>ることが、<ruby>家庭<rt>かてい</rt></ruby>でできるフードロス<ruby>削減<rt>さくげん</rt></ruby>の<ruby>第一歩<rt>だいいっぽ</rt></ruby>だ。",
+    "ex_en": "Avoiding overbuying and using up every ingredient is the first step households can take toward reducing food waste."
+  },
+  {
+    "id": "n3_v_0119_5",
+    "num": 119,
+    "cat_id": 5,
+    "cat_name": "カタカナ語・連語 [中級重要]",
+    "cat_short": "カタカナ・連語",
+    "cat_group": "中級語彙マスター",
+    "color": "rose",
+    "page": 4,
+    "word": "ハザードマップ",
+    "reading": "ハザードマップ",
+    "ruby": "ハザードマップ",
+    "meaning": "hazard map; disaster risk map",
+    "ex_ja": "<ruby>市役所<rt>しやくしょ</rt></ruby>から<ruby>届<rt>とど</rt></ruby>いたハザードマップを<ruby>家族<rt>かぞく</rt></ruby>で<ruby>広<rt>ひろ</rt></ruby>げ、<ruby>台風<rt>たいふう</rt></ruby>や<ruby>大雨<rt>おおあめ</rt></ruby>のときの<ruby>安全<rt>あんぜん</rt></ruby>な<ruby>避難<rt>ひなん</rt></ruby><ruby>経路<rt>けいろ</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>した。",
+    "ex_en": "My family spread out the hazard map sent by City Hall and checked the safe evacuation routes for typhoons and heavy rain."
+  },
+  {
+    "id": "n3_v_0120_5",
+    "num": 120,
+    "cat_id": 5,
+    "cat_name": "カタカナ語・連語 [中級重要]",
+    "cat_short": "カタカナ・連語",
+    "cat_group": "中級語彙マスター",
+    "color": "rose",
+    "page": 4,
+    "word": "モチベーション",
+    "reading": "モチベーション",
+    "ruby": "モチベーション",
+    "meaning": "motivation",
+    "ex_ja": "<ruby>同<rt>おな</rt></ruby>じ<ruby>目標<rt>もくひょう</rt></ruby>を<ruby>持<rt>も</rt></ruby>つ<ruby>仲間<rt>なかま</rt></ruby>と<ruby>勉強<rt>べんきょう</rt></ruby>の<ruby>進<rt>すす</rt></ruby>み<ruby>具合<rt>ぐあい</rt></ruby>を<ruby>報告<rt>ほうこく</rt></ruby>し<ruby>合<rt>あ</rt></ruby>うと、<ruby>高<rt>たか</rt></ruby>いモチベーションを<ruby>維持<rt>いじ</rt></ruby>しやすい。",
+    "ex_en": "Sharing study progress with peers who have the same goal makes it easier to maintain high motivation."
   }
 ];
-

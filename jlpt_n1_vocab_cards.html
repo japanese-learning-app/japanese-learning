@@ -4,7 +4,7 @@
   <meta name="referrer" content="no-referrer">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>JLPT N1 文字・語彙 マスター フラッシュカード（全3,747語・全25カテゴリ完全網羅）</title>
+  <title>JLPT N1 文字・語彙 マスター フラッシュカード（全3,676語・全5カテゴリ）</title>
   
   <!-- Google Fonts: Inter & Noto Sans JP -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -262,7 +262,7 @@
             <span class="text-xs font-black px-2 py-0.5 rounded-full bg-white/20 text-white border border-white/30">N1</span>
             <h1 class="text-sm sm:text-base font-extrabold text-white">文字・語彙 マスター フラッシュカード</h1>
           </div>
-          <p class="text-[10px] sm:text-xs text-white/80 font-medium">全3,747語・全25カテゴリ完全網羅</p>
+          <p class="text-[10px] sm:text-xs text-white/80 font-medium">全3,676語・全5カテゴリ</p>
         </div>
       </div>
 
@@ -373,7 +373,7 @@
           <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
             <!-- 範囲切替ピル -->
             <div class="inline-flex p-0.5 bg-white/80 rounded-full border border-teal-200 text-[10px] font-bold">
-              <button id="btnScopeAll" onclick="setTestScope('all')" class="px-2 py-0.5 rounded-full bg-teal-600 text-white transition cursor-pointer">全3,747語</button>
+              <button id="btnScopeAll" onclick="setTestScope('all')" class="px-2 py-0.5 rounded-full bg-teal-600 text-white transition cursor-pointer">全3,676語</button>
               <button id="btnScopeCat" onclick="setTestScope('category')" class="px-2 py-0.5 rounded-full text-slate-600 hover:text-teal-700 transition cursor-pointer">このカテゴリ</button>
             </div>
 
@@ -523,7 +523,7 @@
                   <i data-lucide="volume-2" class="w-4 h-4"></i>
                 </button>
               </div>
-              <p id="backExampleJa" style="line-height: 2.2;" class="text-sm font-bold text-slate-800 leading-relaxed font-jp mb-1 select-text whitespace-pre-line">
+              <p id="backExampleJa" onclick="if(window.getSelection&&window.getSelection().toString().trim()){event.stopPropagation();}" style="line-height: 2.2;" class="text-sm font-bold text-slate-800 leading-relaxed font-jp mb-1 select-text whitespace-pre-line">
                 <ruby>彼<rt>かれ</rt></ruby>は<ruby>穴<rt>あな</rt></ruby>を<ruby>掘<rt>ほ</rt></ruby>った。
               </p>
               <p id="backExampleEn" class="text-xs text-slate-500 leading-normal border-t border-slate-200/60 pt-1 mt-1 font-sans select-text whitespace-pre-line">
@@ -574,7 +574,7 @@
   <div id="mobileDrawer" class="fixed inset-0 bg-black/40 backdrop-blur-xs z-50 hidden" onclick="closeMobileDrawerOnBg(event)">
     <div class="absolute bottom-0 inset-x-0 bg-white rounded-t-3xl max-h-[80vh] flex flex-col p-4 shadow-2xl">
       <div class="flex items-center justify-between pb-2 border-b border-slate-100">
-        <h3 class="font-extrabold text-sm text-darkNavyText">カテゴリを選択 (全25カテゴリ)</h3>
+        <h3 class="font-extrabold text-sm text-darkNavyText">カテゴリを選択 (全5カテゴリ)</h3>
         <button onclick="closeMobileDrawer()" class="p-1 rounded-full text-slate-400 hover:text-slate-600">✕</button>
       </div>
       <div class="flex-1 overflow-y-auto py-2 space-y-1" id="mobileCategoriesContainer">
@@ -657,6 +657,9 @@
   <!-- AUTH, USER PROGRESS & DATABASE SCRIPTS -->
   <script src="auth.js?v=20261021_0110"></script>
   <script src="user_progress.js?v=20261021_0110"></script>
+  <script src="database/r2_tts_manifest.js?v=20261206" defer></script>
+  <script src="database/dictionary_data.js?v=20261206" async fetchpriority="low"></script>
+  <script src="js/smart_dictionary.js?v=20261206" defer></script>
   <script src="database/jlpt_n1_vocab_full_data.js?v=20261102_2030"></script>
 
   <!-- FLASHCARD APPLICATION LOGIC -->
@@ -1139,6 +1142,7 @@
 
     // Card interactions
     window.flipCard = function() {
+      if (window.getSelection && window.getSelection().toString().trim().length > 0) return;
       if (!currentDeck || currentDeck.length === 0) return;
       isFlipped = !isFlipped;
       cardEl.classList.toggle('rotate-y-180', isFlipped);
@@ -1558,6 +1562,18 @@
       }
 
       // Google TTS API 呼び出し (最大200文字前後に制限されるため、長文はWeb Speech APIと自動ハイブリッド)
+      // Check Cloudflare R2 official Neural2 static audio first (instant, 0 API cost)
+      try {
+        if (lang === 'ja' && window.R2_TTS_MANIFEST && window.R2_TTS_MANIFEST[clean] && window.R2_TTS_BASE_URL) {
+          const _r2Url = window.R2_TTS_BASE_URL.replace(/\/+$/, '') + '/' + window.R2_TTS_MANIFEST[clean];
+          const _r2Audio = new Audio(_r2Url);
+          globalGoogleAudioInstance = _r2Audio;
+          _r2Audio.onerror = () => { fallbackSpeechSynthesis(clean, 'ja'); };
+          const _pR2 = _r2Audio.play();
+          if (_pR2 !== undefined) _pR2.catch(() => fallbackSpeechSynthesis(clean, 'ja'));
+          return;
+        }
+      } catch(_e) {}
       // 160文字以内のチャンクに分割して100% Google TTSで連続再生（長文でも機械音声へ落とさない）
       const _chunks = [];
       const _parts = clean.split(/(?<=[。！？!?\n])/);
@@ -1713,6 +1729,102 @@
     }
   })();
   </script>
+
+
+<!-- SmartDictionary Selection Toolbar & Dict Modal (JLPT Vocab Flashcards — 11 Languages) -->
+<div id="tb-selection-toolbar" style="display:none; position:fixed; z-index:9999; background:#0F172A; color:#fff; border-radius:10px; padding:6px 10px; box-shadow:0 8px 24px rgba(15,23,42,0.45); align-items:center; gap:6px; font-size:12px; border:1px solid #334155;">
+  <span id="tb-sel-preview" style="font-weight:800; color:#38BDF8; max-width:110px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"></span>
+  <button type="button" onclick="event.stopPropagation(); tbHandleDict()" style="background:#0284C7; color:#fff; border:none; padding:5px 10px; border-radius:6px; font-weight:700; cursor:pointer;">🔍 辞書</button>
+  <button type="button" onclick="event.stopPropagation(); tbHandleTranslate()" style="background:#7C3AED; color:#fff; border:none; padding:5px 10px; border-radius:6px; font-weight:700; cursor:pointer;">🌐 翻訳</button>
+  <button type="button" onclick="event.stopPropagation(); tbHandleSave()" style="background:#10B981; color:#fff; border:none; padding:5px 10px; border-radius:6px; font-weight:700; cursor:pointer;">🔖 保存</button>
+</div>
+<div id="tb-dict-modal" style="display:none; position:fixed; inset:0; z-index:10000; background:rgba(15,23,42,0.55); align-items:center; justify-content:center; padding:16px;" onclick="if(event.target===this)this.style.display='none'">
+  <div style="background:#fff; border-radius:16px; max-width:460px; width:100%; overflow:hidden; box-shadow:0 20px 50px rgba(0,0,0,0.28);">
+    <div style="background:#1995AD; color:#fff; padding:12px 16px; display:flex; align-items:center; justify-content:space-between;">
+      <strong style="font-size:14px;">📖 内蔵辞書（全例文・11言語対応）</strong>
+      <button type="button" onclick="document.getElementById('tb-dict-modal').style.display='none'" style="background:none; border:none; color:#fff; font-size:18px; cursor:pointer;">✕</button>
+    </div>
+    <div id="tb-dict-body" style="padding:18px; max-height:70vh; overflow-y:auto;"></div>
+  </div>
+</div>
+<script>
+(function(){
+  let _tbSel = '';
+  const tb = document.getElementById('tb-selection-toolbar');
+  const pv = document.getElementById('tb-sel-preview');
+  function updateTb() {
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed) { if (tb) tb.style.display = 'none'; return; }
+    const raw = sel.toString().replace(/\s+/g, '').trim();
+    if (!raw || raw.length > 30 || !/[\u3040-\u309f\u30a0-\u30ff\u4e00-\u9fff]/.test(raw)) { if (tb) tb.style.display = 'none'; return; }
+    _tbSel = raw;
+    if (pv) pv.textContent = raw;
+    try {
+      const rect = sel.getRangeAt(0).getBoundingClientRect();
+      tb.style.display = 'flex';
+      const top = Math.max(8, rect.top - 48);
+      const left = Math.max(8, Math.min(window.innerWidth - 290, rect.left + rect.width / 2 - 135));
+      tb.style.top = top + 'px';
+      tb.style.left = left + 'px';
+    } catch(e) {}
+  }
+  document.addEventListener('mouseup', () => setTimeout(updateTb, 20));
+  document.addEventListener('touchend', () => setTimeout(updateTb, 80));
+  document.addEventListener('mousedown', (e) => { if (tb && !tb.contains(e.target)) tb.style.display = 'none'; });
+
+  window.tbHandleTranslate = function() {
+    if (tb) tb.style.display = 'none';
+    if (_tbSel && window.SmartDictionary) window.SmartDictionary.openGoogleTranslate(_tbSel);
+  };
+  window.tbHandleSave = function() {
+    if (tb) tb.style.display = 'none';
+    if (!_tbSel || !window.UserProgress) return;
+    const hit = window.SmartDictionary ? window.SmartDictionary.lookupLocal(_tbSel) : null;
+    window.UserProgress.addSavedVocab({
+      id: 'jlpt_saved_' + encodeURIComponent((hit && hit.w) || _tbSel),
+      word: (hit && hit.w) || _tbSel,
+      reading: (hit && hit.r) || '',
+      meaning: hit && window.SmartDictionary ? window.SmartDictionary.formatEntryMeaningForStudent(hit) : '',
+      level: 'JLPT語彙',
+      source: 'jlpt'
+    });
+    if (typeof showToast === 'function') showToast('「' + ((hit && hit.w) || _tbSel) + '」をマイリストに保存しました！⭐');
+  };
+  window.tbHandleDict = function() {
+    if (tb) tb.style.display = 'none';
+    if (!_tbSel) return;
+    const modal = document.getElementById('tb-dict-modal');
+    const body = document.getElementById('tb-dict-body');
+    modal.style.display = 'flex';
+    body.innerHTML = '<div style="text-align:center;padding:18px;color:#475569;font-size:13px;">🔍 「' + _tbSel + '」を検索中…</div>';
+    if (!window.SmartDictionary) return;
+    window.SmartDictionary.lookupOrFetchAndAdd(_tbSel).then(res => {
+      const e = res && res.entry;
+      const gTrans = window.SmartDictionary.getGoogleTranslateUrl((e && e.w) || _tbSel);
+      if (e) {
+        const meaningText = window.SmartDictionary.formatEntryMeaningForStudent(e) || (e.m || []).join(', ');
+        const escW = e.w.replace(/'/g, "\\'");
+        const escR = (e.r || '').replace(/'/g, "\\'");
+        const escM = meaningText.replace(/'/g, "\\'");
+        body.innerHTML =
+          '<div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:6px;"><span style="font-size:22px;font-weight:800;color:#0F172A;">' + e.w + '</span>' +
+          (e.r && e.r !== e.w ? '<span style="font-size:13px;font-weight:700;color:#0284C7;">（' + e.r + '）</span>' : '') +
+          (e.l ? '<span style="font-size:11px;background:#E0F2FE;color:#0369A1;padding:2px 7px;border-radius:6px;font-weight:800;">' + e.l + '</span>' : '') + '</div>' +
+          '<div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:12px;font-size:14px;color:#1E293B;line-height:1.6;margin-bottom:14px;">' + meaningText + '</div>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+          '<button type="button" onclick="window.UserProgress&&window.UserProgress.addSavedVocab({id:\'jlpt_saved_\'+encodeURIComponent(\'' + escW + '\'),word:\'' + escW + '\',reading:\'' + escR + '\',meaning:\'' + escM + '\',level:\'' + (e.l || 'JLPT語彙') + '\',source:\'jlpt\'});document.getElementById(\'tb-dict-modal\').style.display=\'none\';" style="flex:1;background:#10B981;color:#fff;border:none;padding:9px 12px;border-radius:10px;font-weight:700;font-size:12px;cursor:pointer;">⭐ マイリスト保存</button>' +
+          '<a href="' + gTrans + '" target="_blank" rel="noopener noreferrer" style="background:#7C3AED;color:#fff;padding:9px 12px;border-radius:10px;font-weight:700;font-size:12px;text-decoration:none;">🌐 翻訳</a>' +
+          '</div>';
+      } else {
+        body.innerHTML =
+          '<div style="text-align:center;padding:12px;"><div style="font-size:18px;font-weight:800;margin-bottom:8px;">' + _tbSel + '</div>' +
+          '<p style="font-size:12px;color:#64748B;margin-bottom:14px;">辞書に一致する見出し語が見つかりませんでした。</p>' +
+          '<a href="' + gTrans + '" target="_blank" rel="noopener noreferrer" style="display:block;background:#7C3AED;color:#fff;padding:10px;border-radius:10px;font-weight:700;font-size:13px;text-decoration:none;">🌐 Google翻訳で調べる</a></div>';
+      }
+    });
+  };
+})();
+</script>
 
 </body>
 </html>
