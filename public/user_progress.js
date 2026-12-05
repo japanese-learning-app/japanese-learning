@@ -907,16 +907,21 @@
           map.set(item.id, { ...item });
           order.push(item.id);
         } else {
-          const completed = !!(prev.completed || item.completed);
-          const teacherChecked = !!(prev.teacherChecked || item.teacherChecked);
+          const prevTs = String(prev.updatedAt || prev.completedAt || prev.assignedAt || prev.date || '');
+          const itemTs = String(item.updatedAt || item.completedAt || item.assignedAt || item.date || '');
+          const newer = (itemTs > prevTs) ? item : prev;
+          const older = (itemTs > prevTs) ? prev : item;
+          const isTextbookHw = (newer.type === 'textbook_homework' || older.type === 'textbook_homework');
+          const completed = isTextbookHw ? !!newer.completed : !!(prev.completed || item.completed);
+          const teacherChecked = isTextbookHw ? !!newer.teacherChecked : !!(prev.teacherChecked || item.teacherChecked);
           map.set(item.id, {
-            ...(fromCloud ? item : prev),
-            ...(fromCloud ? prev : item),
+            ...older,
+            ...newer,
             completed,
             score: (prev.score !== null && prev.score !== undefined) ? prev.score : item.score,
-            completedAt: prev.completedAt || item.completedAt || null,
+            completedAt: newer.completedAt || older.completedAt || null,
             teacherChecked,
-            teacherCheckedAt: prev.teacherCheckedAt || item.teacherCheckedAt || null
+            teacherCheckedAt: newer.teacherCheckedAt || older.teacherCheckedAt || null
           });
         }
       };

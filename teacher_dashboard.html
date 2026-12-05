@@ -1468,12 +1468,16 @@
             if (Array.isArray(hwList)) {
               hwList.forEach(hw => {
                 if (hw && hw.completed && !hw.teacherChecked) {
+                  const ansPreview = hw.studentAnswer
+                    ? '✍️ ' + hw.studentAnswer.slice(0, 75) + (hw.studentAnswer.length > 75 ? '…' : '')
+                    : (hw.photoDataUrl ? '📷 手書きノートの写真が提出されています' : (hw.score ? `スコア: ${hw.score}` : '提出済み'));
                   items.push({
                     kind: 'homework',
                     student,
                     id: hw.id,
+                    lessonUrl: hw.lessonUrl || '',
                     title: hw.title || '宿題提出',
-                    detail: hw.score ? `スコア: ${hw.score}` : '提出済み',
+                    detail: ansPreview,
                     date: hw.completedAt ? hw.completedAt.slice(0, 10) : (hw.date || '')
                   });
                 }
@@ -1521,8 +1525,8 @@
               <div style="font-size:0.84rem; color:var(--muted); margin-top:3px;">${escapeHtml(it.detail)}</div>
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="act-btn green" onclick="openStudentDestination('${escapeHtml(it.student.id)}', 'mypage.html?tab=homework')">
-                ${it.kind === 'diary' ? '🖊️ 赤ペン添削を開く' : '👀 宿題を確認する'}
+              <button type="button" class="act-btn green" onclick="openStudentDestination('${escapeHtml(it.student.id)}', '${escapeHtml(it.lessonUrl || 'mypage.html?tab=homework')}')">
+                ${it.kind === 'diary' ? '🖊️ 赤ペン添削を開く' : (it.lessonUrl ? '📖 テキスト宿題を確認 →' : '👀 宿題を確認する')}
               </button>
               ${it.kind === 'homework' ? `
                 <button type="button" class="act-btn" onclick="markStudentHwDone('${escapeHtml(it.student.id)}', '${escapeHtml(it.id)}')">

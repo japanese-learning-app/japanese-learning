@@ -707,6 +707,146 @@
       }
     }
 
+    // テキスト連動「今回の宿題」出題・提出・返信・取得API（生徒別完全分離＋Firestore自動同期＋先生🟢通知連動）
+    getCurrentHomeworkForStudent(studentId) {
+      const sid = String(studentId || (this.currentStudent && this.currentStudent.id) || '');
+      const empty = { studentId: sid, currentPending: null, pendingList: [], completedList: [], allList: [] };
+      if (!sid || sid === 'haku' || sid === 'admin') return empty;
+      try {
+        const list = JSON.parse(localStorage.getItem('haku_student_homework_' + sid) || '[]');
+        if (!Array.isArray(list)) return empty;
+        const pendingList = list.filter(h => h && !h.completed);
+        const completedList = list.filter(h => h && h.completed);
+        pendingList.sort((a, b) => {
+          if (!!b.isCurrentHomework !== !!a.isCurrentHomework) return b.isCurrentHomework ? 1 : -1;
+          return String(b.assignedAt || b.updatedAt || b.date || '').localeCompare(String(a.assignedAt || a.updatedAt || a.date || ''));
+        });
+        completedList.sort((a, b) => String(b.completedAt || b.updatedAt || b.date || '').localeCompare(String(a.completedAt || a.updatedAt || a.date || '')));
+        return {
+          studentId: sid,
+          currentPending: pendingList[0] || null,
+          pendingList,
+          completedList,
+          allList: list
+        };
+      } catch (e) {
+        return empty;
+      }
+    }
+
+    assignTextbookHomework(studentId, hwInfo) {
+      const sid = String(studentId || (this.currentStudent && this.currentStudent.id) || '');
+      if (!sid || sid === 'haku' || sid === 'admin' || !hwInfo || !hwInfo.id) return null;
+      const key = 'haku_student_homework_' + sid;
+      let list = [];
+      try { list = JSON.parse(localStorage.getItem(key) || '[]') || []; } catch (e) { list = []; }
+      const nowIso = new Date().toISOString();
+      const todayStr = nowIso.slice(0, 10);
+      list.forEach(item => { if (item) item.isCurrentHomework = false; });
+      const idx = list.findIndex(item => item && item.id === hwInfo.id);
+      const baseObj = {
+        id: String(hwInfo.id),
+        type: 'textbook_homework',
+        lessonId: String(hwInfo.lessonId || ''),
+        lessonUrl: String(hwInfo.lessonUrl || ''),
+        title: String(hwInfo.title || 'テキスト宿題'),
+        prompt: String(hwInfo.prompt || ''),
+        date: todayStr,
+        assignedAt: nowIso,
+        updatedAt: nowIso,
+        isCurrentHomework: true,
+        completed: false,
+        completedAt: null,
+        teacherChecked: false,
+        teacherCheckedAt: null,
+        studentAnswer: '',
+        photoDataUrl: '',
+        teacherComment: ''
+      };
+      if (idx >= 0) {
+        list[idx] = {
+          ...list[idx],
+          ...baseObj,
+          studentAnswer: list[idx].studentAnswer || '',
+          photoDataUrl: list[idx].photoDataUrl || '',
+          teacherComment: list[idx].teacherComment || ''
+        };
+      } else {
+        list.unshift(baseObj);
+      }
+      try { localStorage.setItem(key, JSON.stringify(list)); } catch (e) {}
+      if (typeof window !== 'undefined' && window.UserProgress && typeof window.UserProgress.syncLessonHubForStudent === 'function') {
+        window.UserProgress.syncLessonHubForStudent(sid);
+      }
+      this.broadcastAuthSync();
+      this.updateAllHeaderUI();
+      return idx >= 0 ? list[idx] : list[0];
+    }
+
+    submitTextbookHomework(studentId, hwInfo) {
+      const sid = String(studentId || (this.currentStudent && this.currentStudent.id) || '');
+      if (!sid || sid === 'haku' || sid === 'admin' || !hwInfo || !hwInfo.id) return null;
+      const key = 'haku_student_homework_' + sid;
+      let list = [];
+      try { list = JSON.parse(localStorage.getItem(key) || '[]') || []; } catch (e) { list = []; }
+      const nowIso = new Date().toISOString();
+      const todayStr = nowIso.slice(0, 10);
+      const idx = list.findIndex(item => item && item.id === hwInfo.id);
+      const prev = idx >= 0 ? list[idx] : {};
+      const nextObj = {
+        ...prev,
+        id: String(hwInfo.id),
+        type: 'textbook_homework',
+        lessonId: String(hwInfo.lessonId || prev.lessonId || ''),
+        lessonUrl: String(hwInfo.lessonUrl || prev.lessonUrl || ''),
+        title: String(hwInfo.title || prev.title || 'テキスト宿題'),
+        prompt: String(hwInfo.prompt || prev.prompt || ''),
+        date: prev.date || todayStr,
+        updatedAt: nowIso,
+        isCurrentHomework: false,
+        completed: true,
+        completedAt: nowIso,
+        teacherChecked: false,
+        teacherCheckedAt: null,
+        studentAnswer: String(hwInfo.studentAnswer || ''),
+        photoDataUrl: String(hwInfo.photoDataUrl !== undefined ? hwInfo.photoDataUrl : (prev.photoDataUrl || ''))
+      };
+      if (idx >= 0) list[idx] = nextObj;
+      else list.unshift(nextObj);
+      try { localStorage.setItem(key, JSON.stringify(list)); } catch (e) {}
+      if (typeof window !== 'undefined' && window.UserProgress && typeof window.UserProgress.syncLessonHubForStudent === 'function') {
+        window.UserProgress.syncLessonHubForStudent(sid);
+      }
+      this.broadcastAuthSync();
+      this.updateAllHeaderUI();
+      return nextObj;
+    }
+
+    replyTextbookHomework(studentId, hwId, teacherComment) {
+      const sid = String(studentId || (this.currentStudent && this.currentStudent.id) || '');
+      if (!sid || !hwId) return false;
+      const key = 'haku_student_homework_' + sid;
+      let list = [];
+      try { list = JSON.parse(localStorage.getItem(key) || '[]') || []; } catch (e) { list = []; }
+      const idx = list.findIndex(item => item && item.id === hwId);
+      if (idx < 0) return false;
+      const nowIso = new Date().toISOString();
+      list[idx] = {
+        ...list[idx],
+        teacherComment: String(teacherComment || ''),
+        teacherChecked: true,
+        teacherCheckedAt: nowIso,
+        updatedAt: nowIso
+      };
+      try { localStorage.setItem(key, JSON.stringify(list)); } catch (e) {}
+      if (typeof window !== 'undefined' && window.UserProgress && typeof window.UserProgress.syncLessonHubForStudent === 'function') {
+        window.UserProgress.syncLessonHubForStudent(sid);
+      }
+      this.broadcastAuthSync();
+      this.updateAllHeaderUI();
+      return true;
+    }
+
     // 先生用の生徒別進捗＆次回授業メモの取得・保存
     getTeacherStudentNotes() {
       try {
@@ -787,6 +927,7 @@
         })
       ].join('');
 
+      const rootPrefix = /\/\d{2}_[^/]+\//.test(window.location.pathname || '') ? '../' : '';
       const greenPillHtml = (!previewOn && totalGreen > 0)
         ? `<span id="gtb-submission-green-badge" style="display:inline-flex; align-items:center; gap:4px; background:#10B981; color:#FFFFFF; border-radius:999px; padding:1px 7px; font-size:10.5px; font-weight:900; margin-left:4px; box-shadow:0 0 0 2px rgba(16,185,129,0.28);">🟢 ${totalGreen}件提出</span>`
         : '';
@@ -800,12 +941,12 @@
           </div>
           <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
             ${!previewOn ? `
-              <a href="teacher_dashboard.html" id="gtb-teacher-dashboard-link" style="display:inline-flex; align-items:center; background:${isTeacherDashboardPage ? '#FEF08A' : '#ECFDF5'}; color:${isTeacherDashboardPage ? '#78350F' : '#065F46'}; border:1.5px solid ${isTeacherDashboardPage ? '#FDE047' : '#6EE7B7'}; border-radius:999px; padding:4px 11px; font-size:11.5px; font-weight:800; text-decoration:none; white-space:nowrap;" title="先生ダッシュボード（生徒一覧・🟢宿題提出・進捗メモ・教え方台本）を開く">
+              <a href="${rootPrefix}teacher_dashboard.html" id="gtb-teacher-dashboard-link" style="display:inline-flex; align-items:center; background:${isTeacherDashboardPage ? '#FEF08A' : '#ECFDF5'}; color:${isTeacherDashboardPage ? '#78350F' : '#065F46'}; border:1.5px solid ${isTeacherDashboardPage ? '#FDE047' : '#6EE7B7'}; border-radius:999px; padding:4px 11px; font-size:11.5px; font-weight:800; text-decoration:none; white-space:nowrap;" title="先生ダッシュボード（生徒一覧・🟢宿題提出・進捗メモ・教え方台本）を開く">
                 🌸 先生ダッシュボード${greenPillHtml}
               </a>
             ` : ''}
             ${(!previewOn && !isFlashcardPage) ? `
-              <a href="mypage.html?tab=review" id="gtb-lesson-hub-link" style="background:#FDF2F8; color:#9D174D; border:1px solid #FBCFE8; border-radius:999px; padding:4px 10px; font-size:11.5px; font-weight:800; text-decoration:none; white-space:nowrap;">
+              <a href="${rootPrefix}mypage.html?tab=review" id="gtb-lesson-hub-link" style="background:#FDF2F8; color:#9D174D; border:1px solid #FBCFE8; border-radius:999px; padding:4px 10px; font-size:11.5px; font-weight:800; text-decoration:none; white-space:nowrap;">
                 📒 復習・板書
               </a>
             ` : ''}

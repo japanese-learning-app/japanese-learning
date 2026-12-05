@@ -3760,6 +3760,9 @@ rt {
     </div>
   </section>
 
+  <!-- 生徒が「宿題どれだったっけ？」を0秒解決：今回の宿題 1タップジャンプバナー（未提出宿題があるログイン生徒のみ自動表示） -->
+  <div id="portal-current-hw-banner" style="display:none; max-width:1100px; margin:0 auto 20px; background:linear-gradient(135deg,#FFFDF2 0%,#FFFFFF 100%); border:2px solid #283655; border-left:6px solid #D97706; border-radius:14px; padding:14px 20px; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; box-shadow:0 6px 18px rgba(40,54,85,0.08);"></div>
+
   <!-- 学習機能ポータルグリッド -->
   <div class="portal-grid">
 
@@ -5180,15 +5183,15 @@ rt {
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
-<script src="database/class_vocab_data.js?v=20261206_0207"></script>
-<script src="database/jlpt_vocab_all.js?v=20261206_0207" async fetchpriority="low"></script>
-<script src="database/modern_slang_data.js?v=20261206_0207"></script>
-<script src="database/dictionary_data.js?v=20261206_0207" async fetchpriority="low"></script>
-<script src="js/smart_dictionary.js?v=20261206_0207"></script>
-<script src="js/data.js?v=20261206_0207"></script>
-<script src="auth.js?v=20261206_0207"></script>
-<script src="user_progress.js?v=20261206_0207"></script>
-<script src="js/lesson_hub.js?v=20261206_0207"></script>
+<script src="database/class_vocab_data.js?v=20261206_0219"></script>
+<script src="database/jlpt_vocab_all.js?v=20261206_0219" async fetchpriority="low"></script>
+<script src="database/modern_slang_data.js?v=20261206_0219"></script>
+<script src="database/dictionary_data.js?v=20261206_0219" async fetchpriority="low"></script>
+<script src="js/smart_dictionary.js?v=20261206_0219"></script>
+<script src="js/data.js?v=20261206_0219"></script>
+<script src="auth.js?v=20261206_0219"></script>
+<script src="user_progress.js?v=20261206_0219"></script>
+<script src="js/lesson_hub.js?v=20261206_0219"></script>
 
 <script src="database/kanji_practice_sheets_data.js"></script>
 <script src="database/kanji_writing_quiz_data.js"></script>
@@ -17190,5 +17193,43 @@ Advice: Explanation in ${targetLangName} why it is corrected.
   <div style="position:absolute; bottom:-6px; left:50%; transform:translateX(-50%); width:0; height:0; border-left:6px solid transparent; border-right:6px solid transparent; border-top:6px solid #0F172A;"></div>
 </div>
 
+<script>
+(function(){
+  function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  window.renderPortalCurrentHomeworkBanner = function() {
+    var el = document.getElementById('portal-current-hw-banner');
+    if (!el) return;
+    var auth = window.AppAuth;
+    var st = auth && auth.currentStudent;
+    var sid = (st && st.id && st.id !== 'haku' && st.id !== 'admin') ? String(st.id) : '';
+    if (!sid || !auth || typeof auth.getCurrentHomeworkForStudent !== 'function') {
+      el.style.display = 'none';
+      return;
+    }
+    var sum = auth.getCurrentHomeworkForStudent(sid);
+    var hw = sum.currentPending;
+    if (!hw) {
+      el.style.display = 'none';
+      return;
+    }
+    var url = hw.lessonUrl || 'mypage.html?tab=homework';
+    var extra = sum.pendingList.length > 1 ? '（ほか未提出 ' + (sum.pendingList.length - 1) + '件）' : '';
+    el.style.display = 'flex';
+    el.innerHTML =
+      '<div style="flex:1; min-width:220px;">' +
+        '<div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">' +
+          '<span style="display:inline-flex; align-items:center; gap:4px; background:#FFF4C2; color:#7A5600; border:1px solid #DEC96F; border-radius:999px; padding:2px 10px; font-size:0.74rem; font-weight:800;">📌 今回の宿題 / Current Homework</span>' +
+          (extra ? '<span style="font-size:0.75rem; font-weight:800; color:#B45309;">' + esc(extra) + '</span>' : '') +
+        '</div>' +
+        '<div style="font-size:1rem; font-weight:800; color:#1E1F26;">' + esc(hw.title) + '</div>' +
+        (hw.prompt ? '<div style="font-size:0.8rem; color:#4A5568; margin-top:2px;">' + esc(hw.prompt) + '</div>' : '') +
+      '</div>' +
+      '<a href="' + esc(url) + '" style="display:inline-flex; align-items:center; gap:6px; background:#283655; color:#FFFFFF; border-radius:999px; padding:10px 18px; font-size:0.84rem; font-weight:800; text-decoration:none; white-space:nowrap;">今すぐ宿題へ飛ぶ →</a>';
+  };
+  window.addEventListener('load', function(){ window.renderPortalCurrentHomeworkBanner(); setTimeout(window.renderPortalCurrentHomeworkBanner, 450); });
+  window.addEventListener('haku-auth-synced', window.renderPortalCurrentHomeworkBanner);
+  window.addEventListener('storage', function(ev){ if (ev && ev.key && ev.key.startsWith('haku_student_homework_')) window.renderPortalCurrentHomeworkBanner(); });
+})();
+</script>
 </body>
 </html>

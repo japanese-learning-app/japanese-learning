@@ -2096,6 +2096,35 @@ window.addEventListener('load', function() {
         ok(f"G32: パターンA N5+N4完全網羅フラッシュカード(全97デッキ#00〜#96・2,217語・既存1,901ID完全保護・Stage 7→14完全昇順・公式R2音声{_r2_cnt32}件) (FIX-048) OK")
 
     # -----------------------------------------------------------------
+    # [G33] Stage 1 ステップバー選択時の数字黄色枠撤去 ＆ 授業生徒向けテキスト宿題提出・先生🟢通知・「今回の宿題」1タップジャンプ連動保護 (FIX-049)
+    # -----------------------------------------------------------------
+    g33_issues = []
+    for _sn33 in range(1, 7):
+        _st33 = read_text(f'01_Stage1/Stage1-Lesson{_sn33}.html')
+        if 'box-shadow: 0 0 0 3px var(--yellow-marker)' in _st33:
+            g33_issues.append(f"01_Stage1/Stage1-Lesson{_sn33}.html の .step-node.active .sn-num に不要な黄色枠(box-shadow)が残存しています")
+        for _req33 in ('id="lesson-hw-card"', 'submitThisLessonHomework', 'assignThisLessonHomework', 'src="../auth.js"', 'src="../user_progress.js"'):
+            if _req33 not in _st33:
+                g33_issues.append(f"01_Stage1/Stage1-Lesson{_sn33}.html に宿題提出機能 '{_req33}' が欠落しています")
+    for _lbl33, _src33 in (('auth.js', read_text('auth.js')), ('public/auth.js', read_text('public/auth.js'))):
+        for _fn33 in ('getCurrentHomeworkForStudent(', 'assignTextbookHomework(', 'submitTextbookHomework(', 'replyTextbookHomework('):
+            if _fn33 not in _src33:
+                g33_issues.append(f"{_lbl33} に宿題連動API '{_fn33}' が欠落しています")
+    for _lbl33t, _src33t in (('textbooks.html', read_text('textbooks.html')), ('public/textbooks.html', read_text('public/textbooks.html'))):
+        for _tk33t in ('id="current-hw-banner"', 'renderCurrentHomeworkBanner', 'assignLessonFromIndex', 'src="auth.js"'):
+            if _tk33t not in _src33t:
+                g33_issues.append(f"{_lbl33t} に今回の宿題ジャンプ機能 '{_tk33t}' が欠落しています")
+    for _lbl33a, _src33a in (('app.html', _app_txt), ('public/app.html', read_text('public/app.html'))):
+        if 'id="portal-current-hw-banner"' not in _src33a or 'renderPortalCurrentHomeworkBanner' not in _src33a:
+            g33_issues.append(f"{_lbl33a} にホーム「今回の宿題」ジャンプバナーが欠落しています")
+    if 'it.lessonUrl' not in read_text('teacher_dashboard.html'):
+        g33_issues.append("teacher_dashboard.html の提出トレイにテキスト宿題直通リンク(it.lessonUrl)が欠落しています")
+    if g33_issues:
+        fail("G33: Stage 1 ステップバー黄色枠撤去 ＆ テキスト宿題提出・先生🟢通知・今回の宿題1タップジャンプ保護 (FIX-049)", "; ".join(g33_issues[:5]))
+    else:
+        ok("G33: Stage 1全6課ステップバー選択数字の黄色枠撤去 ＆ 授業生徒向けテキスト宿題提出(テキスト/写真)→先生🟢自動通知→目次＆ホーム「今回の宿題」1タップジャンプ連動 (FIX-049) OK")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

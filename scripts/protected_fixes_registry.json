@@ -1,7 +1,7 @@
 {
   "version": "2026-12-06",
-  "min_protected_fixes": 48,
-  "min_regression_checks": 61,
+  "min_protected_fixes": 49,
+  "min_regression_checks": 62,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -292,6 +292,12 @@
       "category": "パターンA N5+N4完全網羅フラッシュカード拡張(全97デッキ・2,217語・既存ID完全保護・Stage 7→14完全昇順・卒業総復習5課追加・公式R2音声配信)",
       "requirement": "①通常レッスンの宿題負担を増やさず、Stage 6末尾(N5総復習①②・#59〜#64の6デッキ136語)およびStage 14末尾(N4総復習①②③・#89〜#96の8デッキ180語)へ計316語の6言語訳・自然例文・ルビ付き新カードを追加し、JLPT N5(97%+)・N4(96%+)の実用語彙を完全網羅すること。②既存1,901カード(card_0001〜card_1901)のIDは1件も変更せず全生徒のマイリスト・進捗を完全保護したまま、N4本編デッキ(#65〜#80)をStage 7→14の完全昇順へ体系化し、textbooks.html(全15ステージ・全78レッスン[N5:39+N4:39])・js/app.js(7フォルダ・97単元カタログ)・app.htmlおよび公式Google Cloud TTS(R2)音声マニフェスト(9,100+件)を完全同期すること",
       "automated_check": "verify_all_regressions.py:G32"
+    },
+    {
+      "id": "FIX-049",
+      "category": "Stage 1 ステップバー選択時の数字黄色枠撤去 ＆ 授業生徒向けテキスト宿題提出・先生🟢自動通知・目次＆ホーム「今回の宿題」1タップジャンプ連動",
+      "requirement": "①01_Stage1/Stage1-Lesson1〜6.htmlの5ステップバー(.step-node.active .sn-num)から数字を囲む黄色枠(box-shadow: 0 0 0 3px var(--yellow-marker))を撤去しクリーンな濃ティール丸表示にすること。②Stage 1全6課のStep 5末尾に授業生徒＆先生ログイン時のみ表示される宿題提出カード(#lesson-hw-card：テキスト入力・ノート写真添付・先生による『今回の宿題』1クリック設定・コメント返信＆確認済み機能)を搭載し、auth.js/user_progress.js経由でFirestoreクラウド同期＆先生バー・teacher_dashboard.htmlの🟢未確認提出通知と完全連動させること。③textbooks.htmlとapp.htmlに『📌 今回の宿題』1タップジャンプバナーを搭載し、生徒が迷わず該当レッスンの宿題欄(?step=5&hw=1)へ直通できるようにすること",
+      "automated_check": "verify_all_regressions.py:G33"
     }
   ]
 }
