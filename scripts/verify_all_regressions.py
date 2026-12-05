@@ -1655,6 +1655,22 @@ window.addEventListener('load', function() {
         ok("G17: スマホ(375px)・タブレット(768px/1024px) レスポンシブUI最適化（1行4タブ・スマホサイドバー非表示・タブレット4ボタン1行＆フォルダ幅調整・マイリスト1行揃い） (FIX-033) OK")
 
     # -----------------------------------------------------------------
+    # [G18] app.html の古い Quizlet宿題モーダル・市販教科書課番号ラベル・旧1,040語バッジ完全撤去 (FIX-034)
+    # -----------------------------------------------------------------
+    g18_issues = []
+    pub_app_html = read_text('public/app.html')
+    for _lbl18, _src18 in (('app.html', app_html), ('public/app.html', pub_app_html)):
+        for _forbidden18 in ('QUIZLET_HOMEWORK_SETS', 'id="modal-quizlet-homework"', '公式Quizlet宿題単語リスト', '初級1〜43課（1,040語）', '初級1〜43課 (1,040語)', 'これは大切なノートです。', 'そうです練習を毎日します。'):
+            if _forbidden18 in _src18:
+                g18_issues.append(f"{_lbl18} に撤去済みの旧表記/データ '{_forbidden18}' が残存しています")
+        if 'id="curriculum-flashcards-link"' not in _src18 or '初級 全12ステージ連動（1,901語）' not in _src18:
+            g18_issues.append(f"{_lbl18} に最新の1,901語フラッシュカード直通リンクまたは最新バッジ表記が欠落しています")
+    if g18_issues:
+        fail("G18: app.html 古いQuizletモーダル＆旧1,040語・課番号ラベル完全撤去 (FIX-034)", "; ".join(g18_issues[:5]))
+    else:
+        ok("G18: app.html 古いQuizlet宿題モーダル・課番号ラベル・仮例文・旧1,040語バッジ完全撤去＆本番1,901語FC直通化 (FIX-034) OK")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

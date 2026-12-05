@@ -1,7 +1,7 @@
 {
   "version": "2026-12-05",
-  "min_protected_fixes": 33,
-  "min_regression_checks": 46,
+  "min_protected_fixes": 34,
+  "min_regression_checks": 47,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -202,6 +202,12 @@
       "category": "スマホ(375px)・タブレット(768px/1024px) レスポンシブUI最適化（折り返し防止・サイドバー分離・1行タブ・アイコン視認性）",
       "requirement": "①スマホ幅(767px以下)でPC用#vocabSidebarを完全非表示にし、folderButtonsContainerMobileの余分な下余白を削除して単元学習時にカードが1画面中央に収まること。②ナビタブ4ボタンにwhitespace-nowrapとコンパクト余白を適用しスマホ375pxでも全タブ1行(高さ約43px)＆アクティブ時アイコン白視認性を確保し、タブレット・PC向けにフル幅白帯バーへ統一すること。③タブレット縦(768px)でサイドバー幅(md:w-[292px])とフォルダ行余白・下部4ボタン(whitespace-nowrap＆簡潔ラベル)を最適化し、フォルダ名可読性と4ボタン1行揃いを両立すること。④マイリスト操作3ボタン(Folders/Study Cards/Test)とJLPTフラッシュカードCTAのスマホ幅レイアウト崩れを防止すること",
       "automated_check": "verify_all_regressions.py:G17"
+    },
+    {
+      "id": "FIX-034",
+      "category": "著作権クリーンアップ（app.html 古いQuizlet宿題モーダル・課番号一致ラベル・仮例文・旧1,040語バッジの完全撤去）",
+      "requirement": "①app.html および public/app.html から古い #modal-quizlet-homework モーダルと約235KBの QUIZLET_HOMEWORK_SETS 配列（市販教科書の課番号一致ラベル・仮例文『これは大切なノートです。』『そうです練習を毎日します。』・Quizlet名称を含む）を完全削除すること。②テキストモーダル内ボタンをメイン本番フラッシュカード(index.html)への直通リンク(#curriculum-flashcards-link)へ差し替え、ホーム画面のフラッシュカードバッジ・説明文も旧表記『初級1〜43課（1,040語）』から最新の『初級 全12ステージ連動（1,901語）』へ更新すること",
+      "automated_check": "verify_all_regressions.py:G18"
     }
   ]
 }
