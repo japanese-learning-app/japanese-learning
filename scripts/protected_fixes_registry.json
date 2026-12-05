@@ -1,7 +1,7 @@
 {
   "version": "2026-12-06",
-  "min_protected_fixes": 49,
-  "min_regression_checks": 62,
+  "min_protected_fixes": 50,
+  "min_regression_checks": 63,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -298,6 +298,12 @@
       "category": "Stage 1 ステップバー選択時の数字黄色枠撤去 ＆ 授業生徒向けテキスト宿題提出・先生🟢自動通知・目次＆ホーム「今回の宿題」1タップジャンプ連動",
       "requirement": "①01_Stage1/Stage1-Lesson1〜6.htmlの5ステップバー(.step-node.active .sn-num)から数字を囲む黄色枠(box-shadow: 0 0 0 3px var(--yellow-marker))を撤去しクリーンな濃ティール丸表示にすること。②Stage 1全6課のStep 5末尾に授業生徒＆先生ログイン時のみ表示される宿題提出カード(#lesson-hw-card：テキスト入力・ノート写真添付・先生による『今回の宿題』1クリック設定・コメント返信＆確認済み機能)を搭載し、auth.js/user_progress.js経由でFirestoreクラウド同期＆先生バー・teacher_dashboard.htmlの🟢未確認提出通知と完全連動させること。③textbooks.htmlとapp.htmlに『📌 今回の宿題』1タップジャンプバナーを搭載し、生徒が迷わず該当レッスンの宿題欄(?step=5&hw=1)へ直通できるようにすること",
       "automated_check": "verify_all_regressions.py:G33"
+    },
+    {
+      "id": "FIX-050",
+      "category": "全画面上部の常設先生バー(#global-teacher-session-bar)完全撤去（新UIでは先生のホーム画面へ生徒切替を統合し全画面へ自動反映）",
+      "requirement": "auth.js（およびpublic/auth.js）の renderGlobalTeacherBar() から全画面上部を圧迫していた常設の黒い先生バー(#global-teacher-session-bar：生徒プルダウン・先生ダッシュボード・復習板書・ログアウト帯)を完全撤去し、実Chrome E2Eでapp.htmlおよびindex.html上部に常設バーが出ないことを保証すること。内部の先生セッション維持(hasTeacherSession)および全画面生徒切替同期API(switchTeacherTargetStudent)は100%保持し、フラッシュカード右上の先生管理アイコン(#userBtn)等から引き続き操作可能にすること",
+      "automated_check": "verify_all_regressions.py:G34"
     }
   ]
 }

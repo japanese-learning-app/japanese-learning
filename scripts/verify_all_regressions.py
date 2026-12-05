@@ -794,8 +794,8 @@ window.addEventListener('load', function() {
         // Running on app.html
         await window.AppAuth.login('haku', 'ppooiillkk');
         var gtb = document.getElementById('global-teacher-session-bar');
-        out.details.teacherBarVisible = !!(gtb && getComputedStyle(gtb).display !== 'none');
-        out.details.appHasGtbLessonHub = !!document.getElementById('gtb-lesson-hub-link');
+        out.details.teacherBarHidden = !(gtb && getComputedStyle(gtb).display !== 'none');
+        out.details.appHasPortalLessonHub = !!document.getElementById('portal-header-lesson-hub');
         window.AppAuth.switchTeacherTargetStudent('0012');
         out.details.switchedId = window.AppAuth.getCurrentStudent() ? window.AppAuth.getCurrentStudent().id : '';
         out.details.stillTeacherAfterSwitch = !!(window.AppAuth.hasTeacherSession() && window.AppAuth.isTeacher());
@@ -808,10 +808,10 @@ window.addEventListener('load', function() {
         // Even logging into a student ID directly must NOT log out teacher session!
         await window.AppAuth.login('0020', '3377');
         out.details.stillHasTeacherAfterStudentLogin = !!window.AppAuth.hasTeacherSession();
-        // Student view preview hides teacher-only buttons while keeping teacher bar!
+        // Student view preview hides teacher-only buttons while keeping teacher session!
         window.AppAuth.toggleStudentViewPreview(true);
         var hubBtn = document.getElementById('portal-header-lesson-hub');
-        out.details.previewHidesTeacherUi = (!window.AppAuth.isTeacher() && hubBtn && getComputedStyle(hubBtn).display === 'none' && gtb && getComputedStyle(gtb).display !== 'none');
+        out.details.previewHidesTeacherUi = (!window.AppAuth.isTeacher() && hubBtn && getComputedStyle(hubBtn).display === 'none');
         window.AppAuth.toggleStudentViewPreview(false);
         out.details.restoredTeacherUi = (window.AppAuth.isTeacher() && hubBtn && getComputedStyle(hubBtn).display !== 'none');
       } else {
@@ -827,7 +827,7 @@ window.addEventListener('load', function() {
         var adminBtn = document.getElementById('drawerBtnOpenAdmin');
         out.details.fcAdminPreserved = !!(adminBtn && !adminBtn.classList.contains('hidden'));
         var gtbIdx = document.getElementById('global-teacher-session-bar');
-        out.details.fcTeacherBarVisible = !!(gtbIdx && getComputedStyle(gtbIdx).display !== 'none');
+        out.details.fcTeacherBarHidden = !(gtbIdx && getComputedStyle(gtbIdx).display !== 'none');
         out.details.fcNoLessonHubAnywhere = !document.getElementById('navTeacherLessonHub') && !document.querySelector('a[href*="mypage.html?tab=review"]');
         // Switch student via Global Teacher Bar API directly on index.html -> Korean student 0003
         window.AppAuth.switchTeacherTargetStudent('0003');
@@ -1112,7 +1112,7 @@ window.addEventListener('load', function() {
                 _g9_e2e_di = di
                 t_errs = ts_app.get('errors', []) + ts_idx.get('errors', [])
                 if (t_errs or
-                        not da.get('teacherBarVisible') or
+                        not da.get('teacherBarHidden') or
                         da.get('switchedId') != '0012' or
                         not da.get('stillTeacherAfterSwitch') or
                         da.get('midoriHomeCount', 0) < 330 or
@@ -1125,12 +1125,12 @@ window.addEventListener('load', function() {
                         di.get('fcSyncedMidoriLang') != 'zh_TW' or
                         di.get('fcSyncedMidoriCount', 0) < 330 or
                         not di.get('fcAdminPreserved') or
-                        not di.get('fcTeacherBarVisible') or
+                        not di.get('fcTeacherBarHidden') or
                         di.get('fcSwitchedKoreanName') != '두성' or
                         di.get('fcSwitchedKoreanLang') != 'ko'):
                     fail("G1: 実Chrome 先生ログイン常時維持・1クリック生徒切替・ホーム⇄FCログイン同期テスト (FIX-017)", f"errs={t_errs}, app={da}, idx={di}")
                 else:
-                    ok("G1: 実Google Chrome E2E (FIX-017): 先生ログイン常時維持 / 全画面1クリック生徒切替(みどり繁體・두성韓国語) / 👁️生徒目線⇄🌸先生復帰 / ホーム⇄FC即時ログイン同期 OK")
+                    ok("G1: 実Google Chrome E2E (FIX-017): 先生ログイン常時維持 / 全画面1クリック生徒切替(みどり繁體・두성韓国語) / 上部常設バー非表示 / ホーム⇄FC即時ログイン同期 OK")
 
             # 6. teacher_dashboard.html live browser E2E (for G10 / FIX-026)
             _g10_e2e_td, _g10_e2e_err = run_chrome_e2e('teacher_dashboard.html')
@@ -1349,11 +1349,6 @@ window.addEventListener('load', function() {
         for _forbid in ['navTeacherLessonHub', 'mypage.html?tab=review', '授業復習・宿題']:
             if _forbid in _fc_txt:
                 g9_issues.append(f"{_fc_rel} にフラッシュカード不要な授業復習要素 '{_forbid}' が残存しています")
-    for _auth_rel in ['auth.js', 'public/auth.js']:
-        with open(os.path.join(REPO_ROOT, _auth_rel), 'r', encoding='utf-8') as _auf:
-            _au_txt = _auf.read()
-        if 'isFlashcardPage' not in _au_txt or '(!previewOn && !isFlashcardPage)' not in _au_txt:
-            g9_issues.append(f"{_auth_rel} にフラッシュカード画面での『復習・板書』リンク非表示ガード(isFlashcardPage)が欠落しています")
     if 'portal-header-lesson-hub' not in _app_txt7:
         g9_issues.append("app.html の総合ポータル側『授業復習・宿題』(portal-header-lesson-hub) が誤って消えています")
     with open(os.path.join(REPO_ROOT, 'mypage.html'), 'r', encoding='utf-8') as _mpf9:
@@ -1362,8 +1357,8 @@ window.addEventListener('load', function() {
     if CHROME_BIN and _g9_e2e_di is not None and _g9_e2e_da is not None:
         if not _g9_e2e_di.get('fcNoLessonHubAnywhere'):
             g9_issues.append("実Chrome E2E: 先生ログイン中のindex.htmlに授業復習・板書リンクが残存しています")
-        if not _g9_e2e_da.get('appHasGtbLessonHub'):
-            g9_issues.append("実Chrome E2E: 総合ポータル(app.html)の先生バーから『復習・板書』リンクが欠落しています")
+        if not _g9_e2e_da.get('appHasPortalLessonHub'):
+            g9_issues.append("実Chrome E2E: 総合ポータル(app.html)から『授業復習・宿題』リンクが欠落しています")
     if g9_issues:
         fail("G9: フラッシュカード画面(index.html) 単語専用化（授業復習・宿題/板書セクション完全撤去）検査 (FIX-025)", "; ".join(g9_issues[:5]))
     else:
@@ -1393,7 +1388,7 @@ window.addEventListener('load', function() {
     for _auth_rel10 in ['auth.js', 'public/auth.js']:
         with open(os.path.join(REPO_ROOT, _auth_rel10), 'r', encoding='utf-8') as _af10:
             _at10 = _af10.read()
-        for _req_a in ['getStudentSubmissionSummary', 'getAllSubmissionsSummary', 'markStudentHomeworkChecked', 'saveTeacherStudentNote', 'gtb-teacher-dashboard-link', 'gtb-submission-green-badge']:
+        for _req_a in ['getStudentSubmissionSummary', 'getAllSubmissionsSummary', 'markStudentHomeworkChecked', 'saveTeacherStudentNote']:
             if _req_a not in _at10:
                 g10_issues.append(f"{_auth_rel10} に必須機能 '{_req_a}' が欠落しています")
     for _idx_rel10 in ['index.html', 'public/index.html']:
@@ -1415,7 +1410,6 @@ window.addEventListener('load', function() {
             if (_td_errs or
                     not _td_d.get('guestLocked') or
                     not _td_d.get('teacherUnlocked') or
-                    not _td_d.get('gtbGreenVisible') or
                     not _td_d.get('cardGreenVisible') or
                     not _td_d.get('noteSaved') or
                     _td_d.get('afterCheckCount') != 1):
@@ -2123,6 +2117,25 @@ window.addEventListener('load', function() {
         fail("G33: Stage 1 ステップバー黄色枠撤去 ＆ テキスト宿題提出・先生🟢通知・今回の宿題1タップジャンプ保護 (FIX-049)", "; ".join(g33_issues[:5]))
     else:
         ok("G33: Stage 1全6課ステップバー選択数字の黄色枠撤去 ＆ 授業生徒向けテキスト宿題提出(テキスト/写真)→先生🟢自動通知→目次＆ホーム「今回の宿題」1タップジャンプ連動 (FIX-049) OK")
+
+    # -----------------------------------------------------------------
+    # [G34] 全画面上部の常設先生バー(#global-teacher-session-bar)完全撤去 (FIX-050)
+    # -----------------------------------------------------------------
+    g34_issues = []
+    for _auth_lbl34, _auth_src34 in (('auth.js', read_text('auth.js')), ('public/auth.js', read_text('public/auth.js'))):
+        if 'gtb-student-select' in _auth_src34 or 'gtb-teacher-dashboard-link' in _auth_src34 or 'gtb-logout-btn' in _auth_src34:
+            g34_issues.append(f"{_auth_lbl34} に廃止済みの常設先生バーHTML要素が残存しています")
+        if 'bar.parentNode.removeChild(bar)' not in _auth_src34:
+            g34_issues.append(f"{_auth_lbl34} の renderGlobalTeacherBar() に常設バー撤去ガードがありません")
+    if CHROME_BIN and _g9_e2e_da is not None and _g9_e2e_di is not None:
+        if not _g9_e2e_da.get('teacherBarHidden'):
+            g34_issues.append("実Chrome E2E: app.html に常設先生バーが表示されています")
+        if not _g9_e2e_di.get('fcTeacherBarHidden'):
+            g34_issues.append("実Chrome E2E: index.html に常設先生バーが表示されています")
+    if g34_issues:
+        fail("G34: 全画面上部の常設先生バー(#global-teacher-session-bar)完全撤去 (FIX-050)", "; ".join(g34_issues[:5]))
+    else:
+        ok("G34: 全画面上部の常設先生バー完全撤去（app.html / index.html 実Chrome E2E確認済み・内部の生徒切替＆セッション維持APIは100%保持） (FIX-050) OK")
 
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)

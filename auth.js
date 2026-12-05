@@ -881,81 +881,14 @@
       }
     }
 
-    // 先生ログイン維持中のみ全画面最上部に表示される「🎓 授業中の生徒ワンクリック切替 ＆ 👁️ 生徒目線プレビュー」バー
+    // 全画面上部の常設先生バーはUI簡素化のため廃止（FIX-050: 新UIでは先生のホーム画面に生徒切替を統合し、テキスト・フラッシュカード・設定へ自動反映する）
     renderGlobalTeacherBar() {
-      if (typeof document === 'undefined' || !document.body || typeof document.body.insertBefore !== 'function') return;
-      // テキスト閲覧用 iframe 内では親画面側にバーが出るため二重表示しない
-      try {
-        if (typeof window !== 'undefined' && window.top && window.self !== window.top) return;
-      } catch (e) { return; }
-
-      let bar = document.getElementById('global-teacher-session-bar');
-      if (!this.hasTeacherSession()) {
-        if (bar) bar.style.display = 'none';
-        return;
+      if (typeof document === 'undefined') return;
+      const bar = document.getElementById('global-teacher-session-bar');
+      if (bar && bar.parentNode) {
+        bar.parentNode.removeChild(bar);
       }
-
-      if (!bar) {
-        bar = document.createElement('div');
-        bar.id = 'global-teacher-session-bar';
-        bar.style.cssText = 'width:100%; z-index:99990; padding:6px 14px; font-family:"Inter","Yu Gothic","Noto Sans JP",sans-serif; font-size:12.5px; box-sizing:border-box; border-bottom:1.5px solid rgba(255,255,255,0.2);';
-        document.body.insertBefore(bar, document.body.firstChild);
-      }
-
-      const previewOn = this.isStudentPreviewMode();
-      const isFlashcardPage = !!(document.getElementById('navStudy') && document.getElementById('viewFlashcards'));
-      const isTeacherDashboardPage = !!(document.getElementById('teacher-dashboard-root'));
-      const curSid = (this.currentStudent && this.currentStudent.id) ? this.currentStudent.id : 'haku';
-      const students = this.getStudents().filter(st => st && st.id !== 'haku' && st.id !== 'admin');
-      const langShort = { en: 'EN', ko: 'KO', zh_TW: 'TW', zh_CN: 'CN', zh_HK: 'HK', fr: 'FR', ja: 'JA' };
-      const subSummary = this.getAllSubmissionsSummary();
-      const totalGreen = subSummary.totalGreenCount || 0;
-
-      bar.style.display = 'block';
-      bar.style.background = previewOn
-        ? 'linear-gradient(90deg, #92400E 0%, #B45309 100%)'
-        : 'linear-gradient(90deg, #0F2942 0%, #145374 100%)';
-      bar.style.color = '#FFFFFF';
-
-      const optionsHtml = [
-        `<option value="haku" ${(curSid === 'haku' || curSid === 'admin') ? 'selected' : ''}>🌸 ハク先生のみ（生徒未選択）</option>`,
-        ...students.map(st => {
-          const lg = langShort[st.lang] || (st.lang || 'EN').toUpperCase();
-          const stSub = subSummary.byStudent[st.id];
-          const greenPrefix = (stSub && stSub.hasGreenSubmission) ? '🟢 ' : '';
-          return `<option value="${st.id}" ${st.id === curSid ? 'selected' : ''}>${greenPrefix}${st.id}: ${st.name} [${lg}]</option>`;
-        })
-      ].join('');
-
-      const rootPrefix = /\/\d{2}_[^/]+\//.test(window.location.pathname || '') ? '../' : '';
-      const greenPillHtml = (!previewOn && totalGreen > 0)
-        ? `<span id="gtb-submission-green-badge" style="display:inline-flex; align-items:center; gap:4px; background:#10B981; color:#FFFFFF; border-radius:999px; padding:1px 7px; font-size:10.5px; font-weight:900; margin-left:4px; box-shadow:0 0 0 2px rgba(16,185,129,0.28);">🟢 ${totalGreen}件提出</span>`
-        : '';
-
-      bar.innerHTML = `
-        <div style="max-width:1240px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
-          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <select id="gtb-student-select" aria-label="生徒を選択" onchange="window.AppAuth.switchTeacherTargetStudent(this.value)" style="background:#FFFFFF; color:#0F172A; border:1.5px solid #7DD3FC; border-radius:8px; padding:3px 10px; font-size:12px; font-weight:800; cursor:pointer; outline:none;">
-              ${optionsHtml}
-            </select>
-          </div>
-          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-            ${!previewOn ? `
-              <a href="${rootPrefix}teacher_dashboard.html" id="gtb-teacher-dashboard-link" style="display:inline-flex; align-items:center; background:${isTeacherDashboardPage ? '#FEF08A' : '#ECFDF5'}; color:${isTeacherDashboardPage ? '#78350F' : '#065F46'}; border:1.5px solid ${isTeacherDashboardPage ? '#FDE047' : '#6EE7B7'}; border-radius:999px; padding:4px 11px; font-size:11.5px; font-weight:800; text-decoration:none; white-space:nowrap;" title="先生ダッシュボード（生徒一覧・🟢宿題提出・進捗メモ・教え方台本）を開く">
-                🌸 先生ダッシュボード${greenPillHtml}
-              </a>
-            ` : ''}
-            ${(!previewOn && !isFlashcardPage) ? `
-              <a href="${rootPrefix}mypage.html?tab=review" id="gtb-lesson-hub-link" style="background:#FDF2F8; color:#9D174D; border:1px solid #FBCFE8; border-radius:999px; padding:4px 10px; font-size:11.5px; font-weight:800; text-decoration:none; white-space:nowrap;">
-                📒 復習・板書
-              </a>
-            ` : ''}
-            <button type="button" id="gtb-logout-btn" onclick="window.AppAuth.promptLogout()" style="background:transparent; color:rgba(255,255,255,0.82); border:1px solid rgba(255,255,255,0.28); border-radius:999px; padding:3px 9px; font-size:11px; font-weight:700; cursor:pointer; white-space:nowrap;" title="先生セッションごと完全にログアウトします">
-              ログアウト
-            </button>
-          </div>
-        </div>
-      `;
+      return;
     }
 
     // ヘッダーUIを全画面で自動検出＆更新
