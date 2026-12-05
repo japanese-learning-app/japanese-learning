@@ -1,7 +1,7 @@
 {
   "version": "2026-12-06",
-  "min_protected_fixes": 47,
-  "min_regression_checks": 60,
+  "min_protected_fixes": 48,
+  "min_regression_checks": 61,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -286,6 +286,12 @@
       "category": "先生バー極限シンプル化・右上先生ダッシュボード管理画面統合・初期裏面(外国語表面)デフォルト化・先生モード母国語+英語100%保証",
       "requirement": "①auth.jsの先生バーから『🌸 ハク先生ログイン維持中』『🎓 授業・確認する生徒：』『👁️ 生徒目線で見る』ボタンを撤去し、生徒選択ドロップダウン＋先生ダッシュボード＋ログアウトのスリム構成にすること。②index.html右上の生徒ログインボタンを廃止し、先生ログイン時のみ表示される先生ダッシュボード管理アイコン(layout-dashboard)へ変更して、1クリックで生徒選択(#adminQuickSwitchStudent)＋生徒マイリスト一括追加管理画面(#viewAdmin)を開けるようにすること（生徒はホームのログインをそのまま引き継ぎ非表示）。③フラッシュカードの初期表示をデフォルト裏面（外国語表面→日本語裏面: isReverseMode=true）にすること。④getFallbackEnglishMeaning()導入とgetBilingualMeaning()修正により、先生モードおよび非英語生徒でカード表面・意味・例文訳に必ず『生徒の言語＋英語』を併記し、関連語・ニュアンス欄は生徒の言語で維持すること",
       "automated_check": "verify_all_regressions.py:G31"
+    },
+    {
+      "id": "FIX-048",
+      "category": "パターンA N5+N4完全網羅フラッシュカード拡張(全97デッキ・2,217語・既存ID完全保護・Stage 7→14完全昇順・卒業総復習5課追加・公式R2音声配信)",
+      "requirement": "①通常レッスンの宿題負担を増やさず、Stage 6末尾(N5総復習①②・#59〜#64の6デッキ136語)およびStage 14末尾(N4総復習①②③・#89〜#96の8デッキ180語)へ計316語の6言語訳・自然例文・ルビ付き新カードを追加し、JLPT N5(97%+)・N4(96%+)の実用語彙を完全網羅すること。②既存1,901カード(card_0001〜card_1901)のIDは1件も変更せず全生徒のマイリスト・進捗を完全保護したまま、N4本編デッキ(#65〜#80)をStage 7→14の完全昇順へ体系化し、textbooks.html(全15ステージ・全78レッスン[N5:39+N4:39])・js/app.js(7フォルダ・97単元カタログ)・app.htmlおよび公式Google Cloud TTS(R2)音声マニフェスト(9,100+件)を完全同期すること",
+      "automated_check": "verify_all_regressions.py:G32"
     }
   ]
 }

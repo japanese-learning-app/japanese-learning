@@ -6462,7 +6462,7 @@
   // --- Data Loading & Persistence ---
   function initData() {
     // Master data version check to ensure newly added cards & furigana updates are immediately visible
-    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261206_0145';
+    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261206_0207';
     const savedVersion = localStorage.getItem('haku_vocab_version');
 
     // 🛡️ Active Auto-Heal: Purge/clean any cards in localStorage where meaning was polluted with "vs" distinction
@@ -7156,47 +7156,47 @@
     },
     {
       id: 'folder_5',
-      title: '初級 52-58',
-      desc: '基本動詞4/5て形・街と移動・JLPT N5未習語完全網羅',
-      range: [52, 58],
+      title: '初級 52-64',
+      desc: 'て形応用・街と移動・JLPT N5完全網羅＆カタカナ特訓',
+      range: [52, 64],
       badge: 'STAGE 6・N5完',
       trans: {
-        en: 'Beginner 52-58 (Stage 6 & N5 Complete)',
-        zh_TW: '初級 52-58（Stage 6・N5總複習）',
-        zh_CN: '初级 52-58（Stage 6・N5总复习）',
-        ko: '초급 52-58 (Stage 6·N5 총정리)',
-        zh_HK: '初級 52-58（Stage 6・N5總複習）',
-        fr: 'Débutant 52-58 (Stage 6 & N5 Complet)'
+        en: 'Beginner 52-64 (Stage 6 & N5 Complete)',
+        zh_TW: '初級 52-64（Stage 6・N5完全制霸）',
+        zh_CN: '初级 52-64（Stage 6・N5完全制霸）',
+        ko: '초급 52-64 (Stage 6·N5 완전 정복)',
+        zh_HK: '初級 52-64（Stage 6・N5完全制霸）',
+        fr: 'Débutant 52-64 (Stage 6 & N5 Complet)'
       }
     },
     {
       id: 'folder_6',
-      title: '初級 59-74',
-      desc: '自他動詞・意向形・条件形・受身・授受・様態・使役・敬語',
-      range: [59, 74],
-      badge: 'STAGE 7-12',
+      title: '初級 65-80',
+      desc: 'Stage 7〜14 本編連動（感情・授受・自他動詞・条件・様態・意向・伝聞・受身・使役・敬語）',
+      range: [65, 80],
+      badge: 'STAGE 7-14',
       trans: {
-        en: 'Intermediate Prep 59-74 (Stages 7-12)',
-        zh_TW: '初中級 59-74（Stage 7-12）',
-        zh_CN: '初中级 59-74（Stage 7-12）',
-        ko: '초중급 59-74 (Stage 7-12)',
-        zh_HK: '初中級 59-74（Stage 7-12）',
-        fr: 'Intermédiaire 59-74 (Stages 7-12)'
+        en: 'Intermediate Prep 65-80 (Stages 7-14)',
+        zh_TW: '初中級 65-80（Stage 7-14）',
+        zh_CN: '初中级 65-80（Stage 7-14）',
+        ko: '초중급 65-80 (Stage 7-14)',
+        zh_HK: '初中級 65-80（Stage 7-14）',
+        fr: 'Intermédiaire 65-80 (Stages 7-14)'
       }
     },
     {
       id: 'folder_7',
-      title: '初級 75-82',
-      desc: 'JLPT N4未習動詞・形容詞・名詞・副詞・カタカナ語 完全制覇',
-      range: [75, 82],
-      badge: 'N4総復習',
+      title: '初級 81-96',
+      desc: 'JLPT N4未習語彙・必須動詞/形容詞/副詞・カタカナ完全制覇',
+      range: [81, 96],
+      badge: 'N4完全制覇',
       trans: {
-        en: 'JLPT N4 Complete Review 75-82',
-        zh_TW: 'JLPT N4總複習 75-82',
-        zh_CN: 'JLPT N4总复习 75-82',
-        ko: 'JLPT N4 총정리 75-82',
-        zh_HK: 'JLPT N4總複習 75-82',
-        fr: 'Révision Complète JLPT N4 75-82'
+        en: 'JLPT N4 Complete Mastery 81-96',
+        zh_TW: 'JLPT N4完全制霸 81-96',
+        zh_CN: 'JLPT N4完全制霸 81-96',
+        ko: 'JLPT N4 완전 정복 81-96',
+        zh_HK: 'JLPT N4完全制霸 81-96',
+        fr: 'Maîtrise Complète JLPT N4 81-96'
       }
     }
   ];
@@ -7262,30 +7262,44 @@
     { num: 56, title: '【N5総復習②】家・部屋・衣類・身の回りの未習N5名詞', folder_id: 'folder_5' },
     { num: 57, title: '【N5総復習③】自然・趣味・学習・日常の未習N5名詞', folder_id: 'folder_5' },
     { num: 58, title: '【N5総復習④】未習のN5動詞・形容詞・副詞', folder_id: 'folder_5' },
-    { num: 59, title: 'Stage 7 生活・送迎・継続・様子の新出語', folder_id: 'folder_6' },
-    { num: 60, title: 'Stage 7 自動詞・他動詞ペア完全攻略(1)', folder_id: 'folder_6' },
-    { num: 61, title: 'Stage 7 自動詞・他動詞ペア(2) ＆ 配置・準備', folder_id: 'folder_6' },
-    { num: 62, title: 'Stage 8 基本動詞 意向形（〜よう）＆ 将来計画', folder_id: 'folder_6' },
-    { num: 63, title: 'Stage 8 天気変化・標識・説明書・手順の新出語', folder_id: 'folder_6' },
-    { num: 64, title: 'Stage 8 基本動詞・形容詞 条件形（〜ば）＆ 条件表現', folder_id: 'folder_6' },
-    { num: 65, title: 'Stage 9 目標・習慣・生活管理の新出語', folder_id: 'folder_6' },
-    { num: 66, title: 'Stage 9 受身形（〜られる）＆ 歴史・社会の新出語', folder_id: 'folder_6' },
-    { num: 67, title: 'Stage 10 感情・トラブル・災害・原因の新出語', folder_id: 'folder_6' },
-    { num: 68, title: 'Stage 10 確認・試行・サイズ・買い物の新出語', folder_id: 'folder_6' },
-    { num: 69, title: 'Stage 10 授受表現（くださる・いただく・やる）と人間関係・相手の家族', folder_id: 'folder_6' },
-    { num: 70, title: 'Stage 11 目的・道具・様態（〜そう）の新出語', folder_id: 'folder_6' },
-    { num: 71, title: 'Stage 11 過度・難易・条件（場合）・逆接（のに）の新出語', folder_id: 'folder_6' },
-    { num: 72, title: 'Stage 12 局面・確信・伝聞・五感推量の新出語', folder_id: 'folder_6' },
-    { num: 73, title: 'Stage 12 使役形・使役受身形・許可求めの新出語', folder_id: 'folder_6' },
-    { num: 74, title: 'Stage 12 尊敬語・謙譲語・丁重語マスター', folder_id: 'folder_6' },
-    { num: 75, title: '【N4総復習①】未習N4動詞(1)（行動・移動・日常）', folder_id: 'folder_7' },
-    { num: 76, title: '【N4総復習②】未習N4動詞(2)（思考・伝達・生活）', folder_id: 'folder_7' },
-    { num: 77, title: '【N4総復習③】未習N4形容詞・性質・状態', folder_id: 'folder_7' },
-    { num: 78, title: '【N4総復習④】未習N4名詞(1)（住居・暮らし・衣食）', folder_id: 'folder_7' },
-    { num: 79, title: '【N4総復習⑤】未習N4名詞(2)（社会・経済・教育・文化）', folder_id: 'folder_7' },
-    { num: 80, title: '【N4総復習⑥】未習N4名詞(3)（自然・地理・場所・医療）', folder_id: 'folder_7' },
-    { num: 81, title: '【N4総復習⑦】未習N4名詞(4)（人間・身体・抽象概念）', folder_id: 'folder_7' },
-    { num: 82, title: '【N4総復習⑧】未習N4副詞・接続詞・カタカナ語総仕上げ', folder_id: 'folder_7' }
+    { num: 59, title: '【N5総復習⑤】日常必須名詞（映画・薬・お菓子・電気）', folder_id: 'folder_5' },
+    { num: 60, title: '【N5総復習⑥】時間・頻度・位置・人（毎月・二十歳・一緒・自分）', folder_id: 'folder_5' },
+    { num: 61, title: '【N5総復習⑦】疑問詞・指示語・超頻出会話フレーズ', folder_id: 'folder_5' },
+    { num: 62, title: '【N5総復習⑧】必須動詞・形容詞・副詞（かぶる・はく・かわいい・たくさん）', folder_id: 'folder_5' },
+    { num: 63, title: '【N5カタカナ①】暮らし・衣食・お店（任意・カタカナ特訓）', folder_id: 'folder_5' },
+    { num: 64, title: '【N5カタカナ②】身の回り・学校・単位（任意・カタカナ特訓）', folder_id: 'folder_5' },
+    { num: 65, title: 'Stage 7 生活・送迎・継続・様子の新出語', folder_id: 'folder_6' },
+    { num: 66, title: 'Stage 7 感情・トラブル・災害・原因の新出語', folder_id: 'folder_6' },
+    { num: 67, title: 'Stage 7 確認・試行・サイズ・買い物の新出語', folder_id: 'folder_6' },
+    { num: 68, title: 'Stage 8 授受表現（くださる・いただく・やる）と人間関係・相手の家族', folder_id: 'folder_6' },
+    { num: 69, title: 'Stage 9 自動詞・他動詞ペア完全攻略(1)', folder_id: 'folder_6' },
+    { num: 70, title: 'Stage 9 自動詞・他動詞ペア(2) ＆ 配置・準備', folder_id: 'folder_6' },
+    { num: 71, title: 'Stage 10 基本動詞・形容詞 条件形（〜ば）＆ 条件表現', folder_id: 'folder_6' },
+    { num: 72, title: 'Stage 11 過度・難易・条件（場合）・逆接（のに）の新出語', folder_id: 'folder_6' },
+    { num: 73, title: 'Stage 11 目的・道具・様態（〜そう）の新出語', folder_id: 'folder_6' },
+    { num: 74, title: 'Stage 11 基本動詞 意向形（〜よう）＆ 将来計画', folder_id: 'folder_6' },
+    { num: 75, title: 'Stage 11 目標・習慣・生活管理の新出語', folder_id: 'folder_6' },
+    { num: 76, title: 'Stage 12 天気変化・標識・説明書・手順の新出語', folder_id: 'folder_6' },
+    { num: 77, title: 'Stage 12 局面・確信・伝聞・五感推量の新出語', folder_id: 'folder_6' },
+    { num: 78, title: 'Stage 13 受身形（〜られる）＆ 歴史・社会の新出語', folder_id: 'folder_6' },
+    { num: 79, title: 'Stage 13 使役形・使役受身形・許可求めの新出語', folder_id: 'folder_6' },
+    { num: 80, title: 'Stage 14 尊敬語・謙譲語・丁重語マスター', folder_id: 'folder_6' },
+    { num: 81, title: '【N4総復習①】未習N4動詞(1)（行動・移動・日常）', folder_id: 'folder_7' },
+    { num: 82, title: '【N4総復習②】未習N4動詞(2)（思考・伝達・生活）', folder_id: 'folder_7' },
+    { num: 83, title: '【N4総復習③】未習N4形容詞・性質・状態', folder_id: 'folder_7' },
+    { num: 84, title: '【N4総復習④】未習N4名詞(1)（住居・暮らし・衣食）', folder_id: 'folder_7' },
+    { num: 85, title: '【N4総復習⑤】未習N4名詞(2)（社会・経済・教育・文化）', folder_id: 'folder_7' },
+    { num: 86, title: '【N4総復習⑥】未習N4名詞(3)（自然・地理・場所・医療）', folder_id: 'folder_7' },
+    { num: 87, title: '【N4総復習⑦】未習N4名詞(4)（人間・身体・抽象概念）', folder_id: 'folder_7' },
+    { num: 88, title: '【N4総復習⑧】未習N4副詞・接続詞・カタカナ語総仕上げ', folder_id: 'folder_7' },
+    { num: 89, title: '【N4総復習⑨】お出かけ・暮らし・医療・体調', folder_id: 'folder_7' },
+    { num: 90, title: '【N4総復習⑩】学校・仕事・社会・文化', folder_id: 'folder_7' },
+    { num: 91, title: '【N4総復習⑪】気持ち・人間関係・時間表現', folder_id: 'folder_7' },
+    { num: 92, title: '【N4総復習⑫】数量・位置・身の回り・自然', folder_id: 'folder_7' },
+    { num: 93, title: '【N4総復習⑬】必須N4動詞（日常・人間関係・敬語）', folder_id: 'folder_7' },
+    { num: 94, title: '【N4総復習⑭】必須N4形容詞・な形容詞・頻出副詞①', folder_id: 'folder_7' },
+    { num: 95, title: '【N4総復習⑮】必須N4接続詞・指示語・文法キーワード②', folder_id: 'folder_7' },
+    { num: 96, title: '【N4カタカナ総仕上げ】日常・グルメ・ビジネス外来語（任意特訓）', folder_id: 'folder_7' }
   ];
 
   function getCatalogSection(secNum) {

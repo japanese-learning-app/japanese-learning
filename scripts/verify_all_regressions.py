@@ -1666,12 +1666,12 @@ window.addEventListener('load', function() {
         for _forbidden18 in ('QUIZLET_HOMEWORK_SETS', 'id="modal-quizlet-homework"', '公式Quizlet宿題単語リスト', '初級1〜43課（1,040語）', '初級1〜43課 (1,040語)', 'これは大切なノートです。', 'そうです練習を毎日します。'):
             if _forbidden18 in _src18:
                 g18_issues.append(f"{_lbl18} に撤去済みの旧表記/データ '{_forbidden18}' が残存しています")
-        if 'id="curriculum-flashcards-link"' not in _src18 or '初級 全12ステージ連動（1,901語）' not in _src18:
-            g18_issues.append(f"{_lbl18} に最新の1,901語フラッシュカード直通リンクまたは最新バッジ表記が欠落しています")
+        if 'id="curriculum-flashcards-link"' not in _src18 or '初級 全14ステージ連動（2,217語）' not in _src18:
+            g18_issues.append(f"{_lbl18} に最新の2,217語フラッシュカード直通リンクまたは最新バッジ表記が欠落しています")
     if g18_issues:
         fail("G18: app.html 古いQuizletモーダル＆旧1,040語・課番号ラベル完全撤去 (FIX-034)", "; ".join(g18_issues[:5]))
     else:
-        ok("G18: app.html 古いQuizlet宿題モーダル・課番号ラベル・仮例文・旧1,040語バッジ完全撤去＆本番1,901語FC直通化 (FIX-034) OK")
+        ok("G18: app.html 古いQuizlet宿題モーダル・課番号ラベル・仮例文・旧1,040語バッジ完全撤去＆本番2,217語FC直通化 (FIX-034) OK")
 
     # -----------------------------------------------------------------
     # [G19] JMdict全21.9万語64分割シャード・11言語別パック・5重差別語フィルター・🌐翻訳ボタン・JLPT教科書辞書・kanji_master削除＆全CCライセンス表記 (FIX-035)
@@ -1975,7 +1975,7 @@ window.addEventListener('load', function() {
         ok("G29: フラッシュカード localStorage 5MB上限(QuotaExceededError)完全根治（全81箇所safeLocalStorageSet保護・3.3MB重複haku_vocab_data自動解放＆保存廃止・満杯時クラッシュ0件） (FIX-045) OK")
 
     # -----------------------------------------------------------------
-    # [G30] 全15ステージ(Pre〜Stage 14)・全73レッスン確定カリキュラム＆実FC全83デッキ(#00〜#82)100%連動保護 (FIX-046)
+    # [G30] 全15ステージ(Pre〜Stage 14)・全78レッスン確定カリキュラム＆実FC全97デッキ(#00〜#96)100%連動保護 (FIX-046)
     # -----------------------------------------------------------------
     g30_issues = []
     _tb30 = read_text('textbooks.html')
@@ -1984,7 +1984,7 @@ window.addEventListener('load', function() {
         g30_issues.append("textbooks.html と public/textbooks.html が不一致です")
     for _req30 in (
         'STAGE 1 – 14',
-        'レッスン一覧（全73）',
+        'レッスン一覧（全78）',
         '"id": "Stage 13"',
         '"id": "Stage 14"',
         '事情の「〜んです」＆ 丁寧な理由「〜ので」',
@@ -1996,7 +1996,7 @@ window.addEventListener('load', function() {
     ):
         if _req30 not in _tb30:
             g30_issues.append(f"textbooks.html に確定カリキュラム必須項目 '{_req30}' が欠落しています")
-    # STAGES JSON を直接解析して 15ステージ・73レッスン・実FC #00〜#82 全83デッキ網羅・リンク先実在を検証
+    # STAGES JSON を直接解析して 15ステージ・78レッスン・実FC #00〜#96 全97デッキ網羅・リンク先実在を検証
     _s30_i = _tb30.find('const STAGES = [')
     _e30_i = _tb30.find('\n];\n\nconst urlParams', _s30_i)
     if _s30_i == -1 or _e30_i == -1:
@@ -2007,8 +2007,8 @@ window.addEventListener('load', function() {
             if len(_stages30) != 15:
                 g30_issues.append(f"ステージ数が15ではありません ({len(_stages30)})")
             _lcnt30 = sum(len(s.get('lessons', [])) for s in _stages30)
-            if _lcnt30 != 73:
-                g30_issues.append(f"総レッスン数が73ではありません ({_lcnt30})")
+            if _lcnt30 != 78:
+                g30_issues.append(f"総レッスン数が78ではありません ({_lcnt30})")
             _cov30 = set()
             for _st30 in _stages30:
                 for _ls30 in _st30.get('lessons', []):
@@ -2021,18 +2021,18 @@ window.addEventListener('load', function() {
                     _fp30 = _ls30.get('file')
                     if _fp30 and not os.path.exists(os.path.join(REPO_ROOT, _fp30)):
                         g30_issues.append(f"レッスン {_ls30.get('id')} のリンク先ファイルが存在しません: {_fp30}")
-            _miss30 = set(range(83)) - _cov30
+            _miss30 = set(range(97)) - _cov30
             if _miss30:
                 g30_issues.append(f"未連動のフラッシュカードデッキがあります: {sorted(_miss30)[:10]}")
         except Exception as _ex30:
             g30_issues.append(f"STAGES JSON 解析エラー: {_ex30}")
     for _app_lbl30, _app_src30 in (('app.html', _app_txt), ('public/app.html', read_text('public/app.html'))):
-        if 'Pre〜Stage 14（全73レッスン）' not in _app_src30:
-            g30_issues.append(f"{_app_lbl30} に 'Pre〜Stage 14（全73レッスン）' 表記が欠落しています")
+        if 'Pre〜Stage 14（全78レッスン）' not in _app_src30:
+            g30_issues.append(f"{_app_lbl30} に 'Pre〜Stage 14（全78レッスン）' 表記が欠落しています")
     if g30_issues:
-        fail("G30: 全15ステージ・全73レッスン確定カリキュラム＆実FC全83デッキ(#00〜#82)100%連動保護 (FIX-046)", "; ".join(g30_issues[:5]))
+        fail("G30: 全15ステージ・全78レッスン確定カリキュラム＆実FC全97デッキ(#00〜#96)100%連動保護 (FIX-046)", "; ".join(g30_issues[:5]))
     else:
-        ok("G30: 全15ステージ(Pre〜Stage 14)・全73レッスン確定カリキュラム＆実FC全83デッキ(#00〜#82)100%連動・全6効率順再編保護 (FIX-046) OK")
+        ok("G30: 全15ステージ(Pre〜Stage 14)・全78レッスン確定カリキュラム＆実FC全97デッキ(#00〜#96)100%連動・全6効率順再編保護 (FIX-046) OK")
 
     # -----------------------------------------------------------------
     # [G31] 先生バー極限シンプル化・右上先生ダッシュボード管理画面統合・デフォルト裏面(外国語表面)・先生モード母国語+英語100%保証 (FIX-047)
@@ -2054,6 +2054,46 @@ window.addEventListener('load', function() {
         fail("G31: 先生バー簡素化・右上先生管理ボタン統合・デフォルト裏面・母国語+英語100%保証 (FIX-047)", "; ".join(g31_issues[:5]))
     else:
         ok("G31: 先生バー極限シンプル化(維持中/ラベル/生徒目線ボタン撤去)・右上先生ダッシュボード管理画面(生徒選択+マイリスト追加統合)・初期裏面デフォルト・母国語+英語100%補完 (FIX-047) OK")
+
+    # -----------------------------------------------------------------
+    # [G32] パターンA N5+N4完全網羅フラッシュカード(全97デッキ・2,217語・Stage 7→14完全昇順・既存ID完全保護・公式R2音声9,100+件) (FIX-048)
+    # -----------------------------------------------------------------
+    g32_issues = []
+    _dj32 = read_text('js/data.js')
+    _pub_dj32 = read_text('public/js/data.js')
+    if _dj32 != _pub_dj32:
+        g32_issues.append("js/data.js と public/js/data.js が不一致です")
+    try:
+        _cards32 = json.loads(_dj32[_dj32.find('['):_dj32.rfind(']') + 1])
+        if len(_cards32) < 2217:
+            g32_issues.append(f"js/data.js のカード数が2,217未満です ({len(_cards32)})")
+        _ids32 = {c.get('id') for c in _cards32}
+        _miss_orig32 = [f"card_{i:04d}" for i in range(1, 1902) if f"card_{i:04d}" not in _ids32]
+        if _miss_orig32:
+            g32_issues.append(f"既存カードIDが欠落しています: {_miss_orig32[:5]}")
+        _secs32 = {c.get('section_num') for c in _cards32}
+        if _secs32 != set(range(97)):
+            g32_issues.append(f"js/data.js のセクション番号が 0..96 連続ではありません (差分: {sorted(set(range(97)) ^ _secs32)[:8]})")
+        _wset32 = {c.get('word', '').split('・')[0] for c in _cards32}
+        for _key_w32 in ('映画', '薬', 'お菓子', '一番', '空港', '会議', 'お土産', '以上', 'あいさつする', 'すばらしい'):
+            if _key_w32 not in _wset32:
+                g32_issues.append(f"パターンA必須補完語 '{_key_w32}' が js/data.js に存在しません")
+    except Exception as _ex32:
+        g32_issues.append(f"js/data.js JSON 解析エラー: {_ex32}")
+    for _tok32 in ("title: '初級 52-64'", "title: '初級 65-80'", "title: '初級 81-96'", "num: 96, title: '【N4カタカナ総仕上げ】"):
+        if _tok32 not in app_js:
+            g32_issues.append(f"js/app.js に新フォルダ/カタログ定義 '{_tok32}' が欠落しています")
+    try:
+        with open(os.path.join(REPO_ROOT, 'database/r2_tts_manifest.json'), encoding='utf-8') as _rf32:
+            _r2_cnt32 = len(json.load(_rf32).get('hashes', []))
+        if _r2_cnt32 < 9100:
+            g32_issues.append(f"R2公式Neural2音声マニフェスト件数が不足 ({_r2_cnt32} < 9100)")
+    except Exception as _ex32r:
+        g32_issues.append(f"r2_tts_manifest.json 検証失敗: {_ex32r}")
+    if g32_issues:
+        fail("G32: パターンA N5+N4完全網羅フラッシュカード(全97デッキ・2,217語・昇順再編・R2音声) (FIX-048)", "; ".join(g32_issues[:5]))
+    else:
+        ok(f"G32: パターンA N5+N4完全網羅フラッシュカード(全97デッキ#00〜#96・2,217語・既存1,901ID完全保護・Stage 7→14完全昇順・公式R2音声{_r2_cnt32}件) (FIX-048) OK")
 
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
