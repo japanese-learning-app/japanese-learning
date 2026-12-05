@@ -1828,7 +1828,7 @@ window.addEventListener('load', function() {
             if _fta.read() != _ftb.read():
                 g24_issues.append("textbooks.html と public/textbooks.html が不一致です")
         _tb_txt = read_text('textbooks.html')
-        for _tb_req in ('data-theme="navy"', 'href="app.html"', 'href="index.html"', '01_Stage1/Stage1-Lesson1.html', '01_Stage1/Stage1-Lesson6.html', 'settings-modal'):
+        for _tb_req in ('data-theme="navy"', 'href="app.html"', '01_Stage1/Stage1-Lesson1.html', '01_Stage1/Stage1-Lesson6.html', 'settings-modal'):
             if _tb_req not in _tb_txt:
                 g24_issues.append(f"textbooks.html に必須要素 '{_tb_req}' が欠落しています")
         if '<div class="theme-preview-bar">' in _tb_txt:
@@ -1853,6 +1853,29 @@ window.addEventListener('load', function() {
         fail("G24: 新ネイビー版テキストインデックス(textbooks.html)＆Stage 1 全6課本番統合・app.html直通接続保護 (FIX-040)", "; ".join(g24_issues[:5]))
     else:
         ok("G24: 新ネイビー版テキストインデックス(textbooks.html↔public同期)＆Stage 1全6課本番統合(Klee One/公式R2音声/画面分割2B鉛筆板書/4色直接ペン/クリーンイラスト5種)＆app.html直通導線 (FIX-040) OK")
+
+    # -----------------------------------------------------------------
+    # [G25] textbooks.html ヘッダー極限シンプル化（歯車アイコンのみ・Flashcards/Teacher View削除）＆設定モーダルからStudy Pace撤去 (FIX-041)
+    # -----------------------------------------------------------------
+    g25_issues = []
+    _tb25 = read_text('textbooks.html')
+    _hdr25 = re.search(r'<header>[\s\S]*?</header>', _tb25)
+    if not _hdr25:
+        g25_issues.append("textbooks.html に <header> が見つかりません")
+    else:
+        _h25 = _hdr25.group(0)
+        for _banned_h in ('Flashcards', 'Teacher View', 'Student View', 'role-seg', 'ui-settings-btn', '>Settings<'):
+            if _banned_h in _h25:
+                g25_issues.append(f"textbooks.html ヘッダーに不要要素 '{_banned_h}' が残存しています")
+        if 'id="btn-open-settings"' not in _h25:
+            g25_issues.append("textbooks.html ヘッダーに歯車アイコン(#btn-open-settings)が見つかりません")
+    for _banned_m in ('sm-dur-grid', 'Lesson &amp; Study Pace', 'id="sm-d-label"'):
+        if _banned_m in _tb25:
+            g25_issues.append(f"textbooks.html 設定モーダルに不要な '{_banned_m}' が残存しています")
+    if g25_issues:
+        fail("G25: textbooks.html ヘッダー歯車アイコン統一＆設定モーダルStudy Pace撤去 (FIX-041)", "; ".join(g25_issues[:5]))
+    else:
+        ok("G25: textbooks.html ヘッダー極限シンプル化（右上は歯車アイコンのみ・Flashcards/Teacher View削除）＆設定モーダルからStudy Pace撤去 (FIX-041) OK")
 
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)

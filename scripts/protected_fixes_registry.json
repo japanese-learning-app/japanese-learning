@@ -1,7 +1,7 @@
 {
   "version": "2026-12-06",
-  "min_protected_fixes": 40,
-  "min_regression_checks": 53,
+  "min_protected_fixes": 41,
+  "min_regression_checks": 54,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -244,6 +244,12 @@
       "category": "新ネイビー版テキストインデックス(textbooks.html)＆Stage 1 全6レッスン本番統合・app.html直通接続・クリーンイラスト5種配置",
       "requirement": "①確定ネイビー基調の新テキスト一覧(textbooks.html / public/textbooks.html)を本番リポジトリへ統合し、ホーム(app.html)・フラッシュカード(index.html)・生徒設定モーダル・68レッスン一覧(進捗状況＋A4横PDF列)・Stage 1全6課および既存Pre-Stage/Stage 2〜12全45教材への直通リンクを維持すること。②01_Stage1/Stage1-Lesson1〜6.htmlをFC100%連動・Klee One書体・公式Google Cloud TTS(Neural2) R2音声・独自連結5ステップバー・「あ」×B5×P1ヘッダー・画面分割2B鉛筆板書・パレット1 4色直接ペン・A4横ど真ん中4ページPDF仕様で本番配備し、app.htmlホームカードおよびサイドバーから直通接続すること",
       "automated_check": "verify_all_regressions.py:G24"
+    },
+    {
+      "id": "FIX-041",
+      "category": "textbooks.html ヘッダー極限シンプル化（右上は歯車アイコンのみ・Flashcards/Teacher View削除）＆設定モーダルからLesson & Study Pace削除",
+      "requirement": "textbooks.html および public/textbooks.html のヘッダー右上から Flashcards ボタン・Student View/Teacher View 切替・Settings 文字ラベルを撤去してクリーンな歯車アイコン(#btn-open-settings)のみに統一し、設定モーダル内の 2. Lesson & Study Pace (25 min / 50 min) セクションを削除してライフスタイル＆表示言語の2項目構成に整理すること",
+      "automated_check": "verify_all_regressions.py:G25"
     }
   ]
 }
