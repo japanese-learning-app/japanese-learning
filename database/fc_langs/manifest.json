@@ -1,0 +1,34 @@
+{
+  "version": "2026-12-06",
+  "totalCards": 2217,
+  "inlineLangs": [
+    "en",
+    "zh_TW",
+    "zh_CN",
+    "zh_HK",
+    "ko",
+    "fr"
+  ],
+  "packLangs": {
+    "es": {
+      "cards": 2217,
+      "sizeKB": 244.4
+    },
+    "de": {
+      "cards": 2217,
+      "sizeKB": 256.4
+    },
+    "id": {
+      "cards": 2217,
+      "sizeKB": 244.7
+    },
+    "vi": {
+      "cards": 2217,
+      "sizeKB": 278.6
+    },
+    "th": {
+      "cards": 2217,
+      "sizeKB": 475.7
+    }
+  }
+}

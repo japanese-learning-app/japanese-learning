@@ -5954,6 +5954,103 @@
   };
   window.stopJapaneseSpeech = stopJapaneseSpeech;
 
+  // --- 全11言語フラッシュカードパック（es/de/id/vi/th オンデマンド読込）＆先生モード判定 ---
+  const FC_EXTERNAL_PACK_LANGS = new Set(['es', 'de', 'id', 'vi', 'th']);
+  const fcLangPackCache = Object.create(null);   // lang -> { card_0001: { m, e }, ... }
+  const fcLangPackLoading = Object.create(null); // lang -> Promise
+
+  function isTeacherModeActive() {
+    try {
+      if (window.AppAuth && typeof window.AppAuth.isTeacher === 'function' && window.AppAuth.isTeacher()) {
+        return true;
+      }
+    } catch (e) {}
+    return !!(currentStudent && (currentStudent.id === 'haku' || currentStudent.id === 'admin'));
+  }
+
+  function formatDualSubText(nativeSub, enSub, lang) {
+    const l = lang || currentLang;
+    if (!l || l === 'ja') return nativeSub || '';
+    if (l === 'en') return enSub || nativeSub || '';
+    const n = (nativeSub || '').trim();
+    let e = (enSub || '').trim();
+    if (isTeacherModeActive() && n && e && n !== e) {
+      // If both halves share the same N5/N4 prefix + range (folder subtitles), keep English concise to prevent truncation
+      if (/^N[1-5]\s/.test(n) && /^N[1-5]\s/.test(e)) {
+        e = e.replace(/^N[1-5]\s+/, '').replace(/\s+\d+[–-]\d+$/, '').trim();
+      }
+      return e && e !== n ? `${n} · ${e}` : n;
+    }
+    return n || e || '';
+  }
+
+  function applyFcLangPackToCards(lang, pack) {
+    if (!lang || !pack) return;
+    const applyOne = (c) => {
+      if (!c || !c.id) return;
+      const entry = pack[c.id];
+      if (!entry) return;
+      if (!c.meaning || typeof c.meaning !== 'object') c.meaning = {};
+      if (entry.m) c.meaning[lang] = entry.m;
+      if (entry.e) {
+        if (!c.example || typeof c.example !== 'object') c.example = {};
+        c.example[lang] = entry.e;
+      }
+    };
+    if (Array.isArray(window.INITIAL_VOCAB_DATA)) window.INITIAL_VOCAB_DATA.forEach(applyOne);
+    if (Array.isArray(vocabList)) vocabList.forEach(applyOne);
+    if (Array.isArray(activeDeck)) activeDeck.forEach(applyOne);
+  }
+
+  function loadFlashcardLangPack(lang) {
+    if (!lang || lang === 'ja') return Promise.resolve(null);
+    try {
+      if (window.SmartDictionary) {
+        if (typeof window.SmartDictionary.setDisplayLang === 'function') {
+          window.SmartDictionary.setDisplayLang(lang);
+        }
+        if (lang !== 'en' && typeof window.SmartDictionary.loadLanguagePack === 'function') {
+          window.SmartDictionary.loadLanguagePack(lang).catch(() => {});
+        }
+      }
+    } catch (e) {}
+    if (!FC_EXTERNAL_PACK_LANGS.has(lang)) return Promise.resolve(null);
+    if (fcLangPackCache[lang]) {
+      applyFcLangPackToCards(lang, fcLangPackCache[lang]);
+      return Promise.resolve(fcLangPackCache[lang]);
+    }
+    if (fcLangPackLoading[lang]) return fcLangPackLoading[lang];
+    const ver = encodeURIComponent(typeof CURRENT_DATA_VERSION !== 'undefined' ? CURRENT_DATA_VERSION : 'v1');
+    const p = fetch(`database/fc_langs/${lang}.json?v=${ver}`)
+      .then(r => (r.ok ? r.json() : null))
+      .then(pack => {
+        if (pack && typeof pack === 'object') {
+          fcLangPackCache[lang] = pack;
+          applyFcLangPackToCards(lang, pack);
+          if (currentLang === lang) {
+            if (typeof renderCurrentCard === 'function') renderCurrentCard();
+            if (typeof renderFolderOverview === 'function') renderFolderOverview();
+            const myView = document.getElementById('viewMylist');
+            if (myView && !myView.classList.contains('hidden') && typeof renderMylist === 'function') {
+              renderMylist();
+            }
+          }
+        }
+        delete fcLangPackLoading[lang];
+        return pack;
+      })
+      .catch(err => {
+        console.warn(`fc_langs/${lang}.json load skipped:`, err);
+        delete fcLangPackLoading[lang];
+        return null;
+      });
+    fcLangPackLoading[lang] = p;
+    return p;
+  }
+
+  window.__loadFcLangPack = loadFlashcardLangPack;
+  window.__isTeacherModeActive = isTeacherModeActive;
+
   // Helper to find a student's native translation when card meaning is English-only
   function getFallbackMeaningForWord(word, lang) {
     if (!word || !lang || lang === 'en' || lang === 'ja') return '';
@@ -5983,6 +6080,15 @@
         }
       }
     }
+    // 4. Check SmartDictionary 11-language pack (es/de/id/vi/th/zh_TW/zh_CN/zh_HK/ko/fr)
+    try {
+      if (window.SmartDictionary && typeof window.SmartDictionary.getLangMeaningSync === 'function') {
+        const cleanW = String(word).split(/[・（(／/]/)[0].trim();
+        const sdHit = window.SmartDictionary.getLangMeaningSync(word, lang)
+          || (cleanW && cleanW !== word ? window.SmartDictionary.getLangMeaningSync(cleanW, lang) : '');
+        if (sdHit && typeof sdHit === 'string') return sdHit;
+      }
+    } catch (e) {}
     return '';
   }
 
@@ -6125,6 +6231,7 @@
   // When 'ja' is selected, UI chrome adapts to Japanese. For all other languages, English is preserved.
   function applyUiLanguage(lang) {
     const isJa = (lang === 'ja');
+    loadFlashcardLangPack(lang);
 
     // 1. Top Header & Search
     const searchPlaceholders = {
@@ -6134,7 +6241,12 @@
       zh_CN: '搜索单词...',
       ko: '단어 검색...',
       zh_HK: '搜尋單字...',
-      fr: 'Chercher un mot...'
+      fr: 'Chercher un mot...',
+      es: 'Buscar palabras...',
+      de: 'Wörter suchen...',
+      id: 'Cari kosakata...',
+      vi: 'Tìm từ vựng...',
+      th: 'ค้นหาคำศัพท์...'
     };
     const topSearch = document.getElementById('globalTopSearchInput');
     if (topSearch) {
@@ -6168,13 +6280,19 @@
     const btnShuffleSideLabel = document.getElementById('btnShuffleAllSidebarLabel');
     if (btnShuffleSideLabel) btnShuffleSideLabel.textContent = isJa ? '全シャッフル' : 'Shuffle All';
 
-    // 4. Reverse Mode Button (Compact & clear)
+    // 4. Reverse Mode Button (Compact & clear across all 11 languages + Teacher dual indicator)
     const reverseLabel = document.getElementById('reverseModeLabel');
     if (reverseLabel) {
+      const langShorts = {
+        en: 'EN', zh_TW: '中文', zh_CN: '中文', zh_HK: '粵語', ko: '한국어',
+        fr: 'FR', es: 'ES', de: 'DE', id: 'ID', vi: 'VI', th: 'TH'
+      };
       if (isJa) {
         reverseLabel.textContent = isReverseMode ? '英 ⇄ 日' : '日 ⇄ 英';
       } else {
-        reverseLabel.textContent = isReverseMode ? 'EN ⇄ JP' : 'JP ⇄ EN';
+        const s = langShorts[lang] || 'EN';
+        const tag = (isTeacherModeActive() && lang !== 'en') ? `${s}/EN` : s;
+        reverseLabel.textContent = isReverseMode ? `${tag} ⇄ JP` : `JP ⇄ ${tag}`;
       }
     }
 
@@ -6259,6 +6377,11 @@
       else if (lang === 'zh_CN') mylistHeaderTitle.textContent = '我的清单';
       else if (lang === 'ko') mylistHeaderTitle.textContent = '마이 리스트';
       else if (lang === 'fr') mylistHeaderTitle.textContent = 'Ma liste';
+      else if (lang === 'es') mylistHeaderTitle.textContent = 'Mi lista';
+      else if (lang === 'de') mylistHeaderTitle.textContent = 'Meine Liste';
+      else if (lang === 'id') mylistHeaderTitle.textContent = 'Daftar Saya';
+      else if (lang === 'vi') mylistHeaderTitle.textContent = 'Danh sách của tôi';
+      else if (lang === 'th') mylistHeaderTitle.textContent = 'รายการของฉัน';
       else mylistHeaderTitle.textContent = 'My List';
     }
     const btnToggleFoldersLabel = document.getElementById('btnToggleMylistFoldersLabel');
@@ -6268,6 +6391,11 @@
       else if (lang === 'zh_CN') btnToggleFoldersLabel.textContent = '文件夹';
       else if (lang === 'ko') btnToggleFoldersLabel.textContent = '폴더';
       else if (lang === 'fr') btnToggleFoldersLabel.textContent = 'Dossiers';
+      else if (lang === 'es') btnToggleFoldersLabel.textContent = 'Carpetas';
+      else if (lang === 'de') btnToggleFoldersLabel.textContent = 'Ordner';
+      else if (lang === 'id') btnToggleFoldersLabel.textContent = 'Folder';
+      else if (lang === 'vi') btnToggleFoldersLabel.textContent = 'Thư mục';
+      else if (lang === 'th') btnToggleFoldersLabel.textContent = 'โฟลเดอร์';
       else btnToggleFoldersLabel.textContent = 'Folders';
     }
     const mylistFolderSectionTitle = document.getElementById('mylistFolderSectionTitle');
@@ -6277,6 +6405,11 @@
       else if (lang === 'zh_CN') mylistFolderSectionTitle.textContent = '📁 选择文件夹';
       else if (lang === 'ko') mylistFolderSectionTitle.textContent = '📁 폴더 선택';
       else if (lang === 'fr') mylistFolderSectionTitle.textContent = '📁 Choisir un dossier';
+      else if (lang === 'es') mylistFolderSectionTitle.textContent = '📁 Elegir carpeta';
+      else if (lang === 'de') mylistFolderSectionTitle.textContent = '📁 Ordner wählen';
+      else if (lang === 'id') mylistFolderSectionTitle.textContent = '📁 Pilih Folder';
+      else if (lang === 'vi') mylistFolderSectionTitle.textContent = '📁 Chọn thư mục';
+      else if (lang === 'th') mylistFolderSectionTitle.textContent = '📁 เลือกโฟลเดอร์';
       else mylistFolderSectionTitle.textContent = '📁 Select Folder';
     }
     const btnCreateMylistLabel = document.getElementById('btnCreateMylistFolderLabel');
@@ -6286,6 +6419,11 @@
       else if (lang === 'zh_CN') btnCreateMylistLabel.textContent = '+ 新建文件夹';
       else if (lang === 'ko') btnCreateMylistLabel.textContent = '+ 새 폴더';
       else if (lang === 'fr') btnCreateMylistLabel.textContent = '+ Nouveau dossier';
+      else if (lang === 'es') btnCreateMylistLabel.textContent = '+ Nueva carpeta';
+      else if (lang === 'de') btnCreateMylistLabel.textContent = '+ Neuer Ordner';
+      else if (lang === 'id') btnCreateMylistLabel.textContent = '+ Folder Baru';
+      else if (lang === 'vi') btnCreateMylistLabel.textContent = '+ Thư mục mới';
+      else if (lang === 'th') btnCreateMylistLabel.textContent = '+ สร้างโฟลเดอร์';
       else btnCreateMylistLabel.textContent = '+ New Folder';
     }
     const btnStudyMylist = document.getElementById('btnStudyMylist');
@@ -6462,7 +6600,7 @@
   // --- Data Loading & Persistence ---
   function initData() {
     // Master data version check to ensure newly added cards & furigana updates are immediately visible
-    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261206_0312';
+    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261206_0341';
     const savedVersion = localStorage.getItem('haku_vocab_version');
 
     // 🛡️ Active Auto-Heal: Purge/clean any cards in localStorage where meaning was polluted with "vs" distinction
@@ -7106,7 +7244,12 @@
         zh_CN: 'N5 基础 1–10',
         ko: 'N5 기초 1–10',
         zh_HK: 'N5 基礎 1–10',
-        fr: 'N5 Bases 1–10'
+        fr: 'N5 Bases 1–10',
+        es: 'N5 Básico 1–10',
+        de: 'N5 Grundlagen 1–10',
+        id: 'N5 Dasar 1–10',
+        vi: 'N5 Cơ bản 1–10',
+        th: 'N5 พื้นฐาน 1–10'
       }
     },
     {
@@ -7121,7 +7264,12 @@
         zh_CN: 'N5 日常 11–20',
         ko: 'N5 일상 11–20',
         zh_HK: 'N5 日常 11–20',
-        fr: 'N5 Quotidien 11–20'
+        fr: 'N5 Quotidien 11–20',
+        es: 'N5 Vida diaria 11–20',
+        de: 'N5 Alltag 11–20',
+        id: 'N5 Sehari-hari 11–20',
+        vi: 'N5 Hằng ngày 11–20',
+        th: 'N5 ชีวิตประจำวัน 11–20'
       }
     },
     {
@@ -7136,7 +7284,12 @@
         zh_CN: 'N5 会话 21–30',
         ko: 'N5 회화 21–30',
         zh_HK: 'N5 會話 21–30',
-        fr: 'N5 Expressions 21–30'
+        fr: 'N5 Expressions 21–30',
+        es: 'N5 Expresiones 21–30',
+        de: 'N5 Ausdrücke 21–30',
+        id: 'N5 Percakapan 21–30',
+        vi: 'N5 Hội thoại 21–30',
+        th: 'N5 บทสนทนา 21–30'
       }
     },
     {
@@ -7151,7 +7304,12 @@
         zh_CN: 'N5 动词变化 31–51',
         ko: 'N5 동사 활용 31–51',
         zh_HK: 'N5 動詞變化 31–51',
-        fr: 'N5 Verbes 31–51'
+        fr: 'N5 Verbes 31–51',
+        es: 'N5 Verbos 31–51',
+        de: 'N5 Verbformen 31–51',
+        id: 'N5 Kata Kerja 31–51',
+        vi: 'N5 Động từ 31–51',
+        th: 'N5 การผันกริยา 31–51'
       }
     },
     {
@@ -7166,7 +7324,12 @@
         zh_CN: 'N5 总复习 52–64',
         ko: 'N5 총복습 52–64',
         zh_HK: 'N5 總複習 52–64',
-        fr: 'N5 Révision 52–64'
+        fr: 'N5 Révision 52–64',
+        es: 'N5 Repaso 52–64',
+        de: 'N5 Wiederholung 52–64',
+        id: 'N5 Ulasan 52–64',
+        vi: 'N5 Ôn tập 52–64',
+        th: 'N5 ทบทวน 52–64'
       }
     },
     {
@@ -7181,7 +7344,12 @@
         zh_CN: 'N4 主修 65–80',
         ko: 'N4 핵심 65–80',
         zh_HK: 'N4 主修 65–80',
-        fr: 'N4 Essentiel 65–80'
+        fr: 'N4 Essentiel 65–80',
+        es: 'N4 Principal 65–80',
+        de: 'N4 Hauptteil 65–80',
+        id: 'N4 Inti 65–80',
+        vi: 'N4 Trọng tâm 65–80',
+        th: 'N4 เนื้อหาหลัก 65–80'
       }
     },
     {
@@ -7196,7 +7364,12 @@
         zh_CN: 'N4 总复习 81–96',
         ko: 'N4 총복습 81–96',
         zh_HK: 'N4 總複習 81–96',
-        fr: 'N4 Révision 81–96'
+        fr: 'N4 Révision 81–96',
+        es: 'N4 Repaso 81–96',
+        de: 'N4 Wiederholung 81–96',
+        id: 'N4 Ulasan 81–96',
+        vi: 'N4 Ôn tập 81–96',
+        th: 'N4 ทบทวน 81–96'
       }
     }
   ];
@@ -7318,106 +7491,106 @@
 
   // Multilingual translations for all 97 curriculum unit titles (0 to 96)
   const SECTION_TRANSLATIONS = {
-    0: { en: "Classroom Words", zh_TW: "課堂用語", zh_CN: "课堂用语", ko: "수업 용어", zh_HK: "課堂用語", fr: "Mots de classe" },
-    1: { en: "Basic Phrases", zh_TW: "基本短句", zh_CN: "基本短句", ko: "기본 표현", zh_HK: "基本短句", fr: "Phrases de base" },
-    2: { en: "Everyday Items", zh_TW: "隨身物品", zh_CN: "随身物品", ko: "주변 사물", zh_HK: "隨身物品", fr: "Objets du quotidien" },
-    3: { en: "People & Family", zh_TW: "人物與家人", zh_CN: "人物与家人", ko: "사람·가족", zh_HK: "人物與家人", fr: "Personnes & Famille" },
-    4: { en: "Places", zh_TW: "場所", zh_CN: "场所", ko: "장소", zh_HK: "場所", fr: "Lieux" },
-    5: { en: "Animals", zh_TW: "動物", zh_CN: "动物", ko: "동물", zh_HK: "動物", fr: "Animaux" },
-    6: { en: "Jobs & Roles", zh_TW: "職業與身分", zh_CN: "职业与身份", ko: "직업·신분", zh_HK: "職業與身分", fr: "Métiers" },
-    7: { en: "Countries & Cities", zh_TW: "國家與地名", zh_CN: "国家与地名", ko: "국가·지명", zh_HK: "國家與地名", fr: "Pays & Villes" },
-    8: { en: "Body Parts", zh_TW: "身體部位", zh_CN: "身体部位", ko: "신체 부위", zh_HK: "身體部位", fr: "Corps humain" },
-    9: { en: "Positions", zh_TW: "位置與方向", zh_CN: "位置与方向", ko: "위치·방향", zh_HK: "位置與方向", fr: "Positions" },
-    10: { en: "Numbers", zh_TW: "基本數字", zh_CN: "基本数字", ko: "기본 숫자", zh_HK: "基本數字", fr: "Nombres" },
-    11: { en: "Dates", zh_TW: "日期（月・日）", zh_CN: "日期（月・日）", ko: "날짜 (월·일)", zh_HK: "日期（月・日）", fr: "Dates" },
-    12: { en: "Time of Day", zh_TW: "時間與時段", zh_CN: "时间与时段", ko: "시간·시간대", zh_HK: "時間與時段", fr: "Heures" },
-    13: { en: "Counters", zh_TW: "計數詞", zh_CN: "量词", ko: "세는 단위", zh_HK: "計數詞", fr: "Compteurs" },
-    14: { en: "Time Words", zh_TW: "時間表現", zh_CN: "时间表达", ko: "시간 표현", zh_HK: "時間表現", fr: "Repères temporels" },
-    15: { en: "Basic Verbs 1", zh_TW: "基本動詞 ①", zh_CN: "基本动词 ①", ko: "기본 동사 ①", zh_HK: "基本動詞 ①", fr: "Verbes de base 1" },
-    16: { en: "Transport", zh_TW: "交通工具", zh_CN: "交通工具", ko: "교통수단", zh_HK: "交通工具", fr: "Transports" },
-    17: { en: "Frequency", zh_TW: "頻率與期間", zh_CN: "频率与期间", ko: "빈도·기간", zh_HK: "頻率與期間", fr: "Fréquence" },
-    18: { en: "Food & Drink", zh_TW: "食物與飲料", zh_CN: "食物与饮料", ko: "음식·음료", zh_HK: "食物與飲料", fr: "Alimentation" },
-    19: { en: "Basic Verbs 2", zh_TW: "基本動詞 ②", zh_CN: "基本动词 ②", ko: "기본 동사 ②", zh_HK: "基本動詞 ②", fr: "Verbes de base 2" },
-    20: { en: "Suru Verbs", zh_TW: "する動詞", zh_CN: "する动词", ko: "する 동사", zh_HK: "する動詞", fr: "Verbes en suru" },
-    21: { en: "Fillers & Connectors", zh_TW: "附和語與連接詞", zh_CN: "附和语与连接词", ko: "맞장구·접속사", zh_HK: "附和語與連接詞", fr: "Connecteurs" },
-    22: { en: "I-Adjectives 1", zh_TW: "い形容詞 ①", zh_CN: "い形容词 ①", ko: "い형용사 ①", zh_HK: "い形容詞 ①", fr: "Adjectifs en -i 1" },
-    23: { en: "Na-Adjectives", zh_TW: "な形容詞", zh_CN: "な形容词", ko: "な형용사", zh_HK: "な形容詞", fr: "Adjectifs en -na" },
-    24: { en: "Colors & Tastes", zh_TW: "顏色與味道", zh_CN: "颜色与味道", ko: "색상·맛", zh_HK: "顏色與味道", fr: "Couleurs & Goûts" },
-    25: { en: "Hobbies & Sports", zh_TW: "興趣與運動", zh_CN: "兴趣与运动", ko: "취미·스포츠", zh_HK: "興趣與運動", fr: "Loisirs & Sports" },
-    26: { en: "Seasons & Weather", zh_TW: "季節與天氣", zh_CN: "季节与天气", ko: "계절·날씨", zh_HK: "季節與天氣", fr: "Saisons & Météo" },
-    27: { en: "Basic Verbs 3", zh_TW: "基本動詞 ③", zh_CN: "基本动词 ③", ko: "기본 동사 ③", zh_HK: "基本動詞 ③", fr: "Verbes de base 3" },
-    28: { en: "Going Out", zh_TW: "外出", zh_CN: "外出", ko: "외출", zh_HK: "外出", fr: "Sorties" },
-    29: { en: "Trains & Stations", zh_TW: "電車與車站", zh_CN: "电车与车站", ko: "전철·역", zh_HK: "電車與車站", fr: "Trains & Gares" },
-    30: { en: "Te-form 1", zh_TW: "て形 ①", zh_CN: "て形 ①", ko: "て형 ①", zh_HK: "て形 ①", fr: "Forme en -te 1" },
-    31: { en: "Te-form 2", zh_TW: "て形 ②", zh_CN: "て形 ②", ko: "て형 ②", zh_HK: "て形 ②", fr: "Forme en -te 2" },
-    32: { en: "Te-form 3", zh_TW: "て形 ③", zh_CN: "て形 ③", ko: "て형 ③", zh_HK: "て形 ③", fr: "Forme en -te 3" },
-    33: { en: "Basic Verbs 4", zh_TW: "基本動詞 ④", zh_CN: "基本动词 ④", ko: "기본 동사 ④", zh_HK: "基本動詞 ④", fr: "Verbes de base 4" },
-    34: { en: "Basic Verbs 5", zh_TW: "基本動詞 ⑤", zh_CN: "基本动词 ⑤", ko: "기본 동사 ⑤", zh_HK: "基本動詞 ⑤", fr: "Verbes de base 5" },
-    35: { en: "I-Adjectives 2", zh_TW: "い形容詞 ②", zh_CN: "い形容词 ②", ko: "い형용사 ②", zh_HK: "い形容詞 ②", fr: "Adjectifs en -i 2" },
-    36: { en: "Health & Illness", zh_TW: "疾病與症狀", zh_CN: "疾病与症状", ko: "질병·증상", zh_HK: "疾病與症狀", fr: "Santé & Maladie" },
-    37: { en: "Nai-form 1", zh_TW: "ない形 ①", zh_CN: "ない形 ①", ko: "ない형 ①", zh_HK: "ない形 ①", fr: "Forme en -nai 1" },
-    38: { en: "Nai-form 2", zh_TW: "ない形 ②", zh_CN: "ない形 ②", ko: "ない형 ②", zh_HK: "ない形 ②", fr: "Forme en -nai 2" },
-    39: { en: "Nai-form 3", zh_TW: "ない形 ③", zh_CN: "ない形 ③", ko: "ない형 ③", zh_HK: "ない形 ③", fr: "Forme en -nai 3" },
-    40: { en: "Nai-form 4", zh_TW: "ない形 ④", zh_CN: "ない形 ④", ko: "ない형 ④", zh_HK: "ない形 ④", fr: "Forme en -nai 4" },
-    41: { en: "Nai-form 5", zh_TW: "ない形 ⑤", zh_CN: "ない形 ⑤", ko: "ない형 ⑤", zh_HK: "ない形 ⑤", fr: "Forme en -nai 5" },
-    42: { en: "Potential Form 1", zh_TW: "可能形 ①", zh_CN: "可能形 ①", ko: "가능형 ①", zh_HK: "可能形 ①", fr: "Forme potentielle 1" },
-    43: { en: "Potential Form 2", zh_TW: "可能形 ②", zh_CN: "可能形 ②", ko: "가능형 ②", zh_HK: "可能形 ②", fr: "Forme potentielle 2" },
-    44: { en: "Potential Form 3", zh_TW: "可能形 ③", zh_CN: "可能形 ③", ko: "가능형 ③", zh_HK: "可能形 ③", fr: "Forme potentielle 3" },
-    45: { en: "Potential Form 4", zh_TW: "可能形 ④", zh_CN: "可能形 ④", ko: "가능형 ④", zh_HK: "可能形 ④", fr: "Forme potentielle 4" },
-    46: { en: "Potential Form 5", zh_TW: "可能形 ⑤", zh_CN: "可能形 ⑤", ko: "가능형 ⑤", zh_HK: "可能形 ⑤", fr: "Forme potentielle 5" },
-    47: { en: "Ta-form 1", zh_TW: "た形 ①", zh_CN: "た形 ①", ko: "た형 ①", zh_HK: "た形 ①", fr: "Forme en -ta 1" },
-    48: { en: "Ta-form 2", zh_TW: "た形 ②", zh_CN: "た形 ②", ko: "た형 ②", zh_HK: "た形 ②", fr: "Forme en -ta 2" },
-    49: { en: "Ta-form 3", zh_TW: "た形 ③", zh_CN: "た形 ③", ko: "た형 ③", zh_HK: "た形 ③", fr: "Forme en -ta 3" },
-    50: { en: "Ta-form 4", zh_TW: "た形 ④", zh_CN: "た形 ④", ko: "た형 ④", zh_HK: "た形 ④", fr: "Forme en -ta 4" },
-    51: { en: "Ta-form 5", zh_TW: "た形 ⑤", zh_CN: "た形 ⑤", ko: "た형 ⑤", zh_HK: "た形 ⑤", fr: "Forme en -ta 5" },
-    52: { en: "Te-form 4", zh_TW: "て形 ④", zh_CN: "て形 ④", ko: "て형 ④", zh_HK: "て形 ④", fr: "Forme en -te 4" },
-    53: { en: "Te-form 5", zh_TW: "て形 ⑤", zh_CN: "て形 ⑤", ko: "て형 ⑤", zh_HK: "て形 ⑤", fr: "Forme en -te 5" },
-    54: { en: "Town & Directions", zh_TW: "街道與問路", zh_CN: "街道与问路", ko: "거리·길 안내", zh_HK: "街道與問路", fr: "Ville & Directions" },
-    55: { en: "Demonstratives & Questions", zh_TW: "指示詞與疑問詞", zh_CN: "指示词与疑问词", ko: "지시어·의문사", zh_HK: "指示詞與疑問詞", fr: "Démonstratifs & Questions" },
-    56: { en: "Home & Clothes", zh_TW: "居家與服飾", zh_CN: "居家与服饰", ko: "집·옷·생활용품", zh_HK: "居家與服飾", fr: "Maison & Vêtements" },
-    57: { en: "Nature & Study", zh_TW: "自然與學習", zh_CN: "自然与学习", ko: "자연·학습·취미", zh_HK: "自然與學習", fr: "Nature & Études" },
-    58: { en: "N5 Verbs & Adjectives", zh_TW: "N5 動詞與形容詞", zh_CN: "N5 动词与形容词", ko: "N5 동사·형용사", zh_HK: "N5 動詞與形容詞", fr: "Verbes & Adjectifs N5" },
-    59: { en: "N5 Daily Nouns", zh_TW: "N5 日常名詞", zh_CN: "N5 日常名词", ko: "N5 일상 명사", zh_HK: "N5 日常名詞", fr: "Noms quotidiens N5" },
-    60: { en: "N5 Time & People", zh_TW: "N5 時間與人物", zh_CN: "N5 时间与人物", ko: "N5 시간·위치·사람", zh_HK: "N5 時間與人物", fr: "Temps & Personnes N5" },
-    61: { en: "N5 Useful Phrases", zh_TW: "N5 常用會話", zh_CN: "N5 常用会话", ko: "N5 필수 회화", zh_HK: "N5 常用會話", fr: "Expressions utiles N5" },
-    62: { en: "N5 Core Verbs & Adverbs", zh_TW: "N5 必備動詞與副詞", zh_CN: "N5 必备动词与副词", ko: "N5 필수 동사·부사", zh_HK: "N5 必備動詞與副詞", fr: "Verbes & Adverbes N5" },
-    63: { en: "N5 Katakana 1", zh_TW: "N5 片假名 ①", zh_CN: "N5 片假名 ①", ko: "N5 가타카나 ①", zh_HK: "N5 片假名 ①", fr: "Katakana N5 1" },
-    64: { en: "N5 Katakana 2", zh_TW: "N5 片假名 ②", zh_CN: "N5 片假名 ②", ko: "N5 가타카나 ②", zh_HK: "N5 片假名 ②", fr: "Katakana N5 2" },
-    65: { en: "Daily Life & Actions", zh_TW: "生活與行動", zh_CN: "生活与行动", ko: "생활·일상 동작", zh_HK: "生活與行動", fr: "Vie quotidienne" },
-    66: { en: "Feelings & Trouble", zh_TW: "情緒與突發狀況", zh_CN: "情绪与突发状况", ko: "감정·트러블", zh_HK: "情緒與突發狀況", fr: "Émotions & Problèmes" },
-    67: { en: "Shopping & Sizing", zh_TW: "購物與尺寸", zh_CN: "购物与尺寸", ko: "쇼핑·사이즈", zh_HK: "購物與尺寸", fr: "Achats & Tailles" },
-    68: { en: "Giving, Receiving & Family", zh_TW: "授受表現與家人", zh_CN: "授受表达与家人", ko: "수수 표현·가족", zh_HK: "授受表現與家人", fr: "Donner, Recevoir & Famille" },
-    69: { en: "Transitive & Intransitive 1", zh_TW: "自動詞與他動詞 ①", zh_CN: "自动词与他动词 ①", ko: "자동사·타동사 ①", zh_HK: "自動詞與他動詞 ①", fr: "Verbes transitifs/intransitifs 1" },
-    70: { en: "Transitive & Intransitive 2", zh_TW: "自動詞與他動詞 ②", zh_CN: "自动词与他动词 ②", ko: "자동사·타동사 ②", zh_HK: "自動詞與他動詞 ②", fr: "Verbes transitifs/intransitifs 2" },
-    71: { en: "Conditional (-ba)", zh_TW: "條件形（〜ば）", zh_CN: "条件形（〜ば）", ko: "조건형 (〜ば)", zh_HK: "條件形（〜ば）", fr: "Conditionnel (-ba)" },
-    72: { en: "Conditions & Contrast", zh_TW: "條件與逆接", zh_CN: "条件与转折", ko: "조건·역접 (のに)", zh_HK: "條件與逆接", fr: "Conditions & Contraste" },
-    73: { en: "Purpose & Appearance", zh_TW: "目的與樣態（〜そう）", zh_CN: "目的与样态（〜そう）", ko: "목적·양태 (〜そう)", zh_HK: "目的與樣態（〜そう）", fr: "But & Apparence" },
-    74: { en: "Volitional (-you)", zh_TW: "意向形（〜よう）", zh_CN: "意向形（〜よう）", ko: "의향형 (〜よう)", zh_HK: "意向形（〜よう）", fr: "Forme volitive (-you)" },
-    75: { en: "Goals & Habits", zh_TW: "目標與習慣", zh_CN: "目标与习惯", ko: "목표·습관", zh_HK: "目標與習慣", fr: "Objectifs & Habitudes" },
-    76: { en: "Weather & Signs", zh_TW: "天氣與標誌步驟", zh_CN: "天气与标志步骤", ko: "날씨·절차·표지", zh_HK: "天氣與標誌步驟", fr: "Météo & Panneaux" },
-    77: { en: "Hearsay & Guessing", zh_TW: "傳聞與推量", zh_CN: "传闻与推测", ko: "전문·추량", zh_HK: "傳聞與推量", fr: "Ouï-dire & Supposition" },
-    78: { en: "Passive Form & History", zh_TW: "被動形與歷史", zh_CN: "被动形与历史", ko: "수동형·역사", zh_HK: "被動形與歷史", fr: "Passif & Histoire" },
-    79: { en: "Causative & Permission", zh_TW: "使役形與許可", zh_CN: "使役形与许可", ko: "사역형·허가", zh_HK: "使役形與許可", fr: "Causatif & Permission" },
-    80: { en: "Keigo (Polite Japanese)", zh_TW: "敬語（尊敬・謙讓）", zh_CN: "敬语（尊敬・谦让）", ko: "경어 (존경·겸양)", zh_HK: "敬語（尊敬・謙讓）", fr: "Keigo (Politesse)" },
-    81: { en: "N4 Verbs 1 (Actions)", zh_TW: "N4 動詞 ①（行動）", zh_CN: "N4 动词 ①（行动）", ko: "N4 동사 ① (행동)", zh_HK: "N4 動詞 ①（行動）", fr: "Verbes N4 1 (Actions)" },
-    82: { en: "N4 Verbs 2 (Thinking)", zh_TW: "N4 動詞 ②（思考）", zh_CN: "N4 动词 ②（思考）", ko: "N4 동사 ② (사고)", zh_HK: "N4 動詞 ②（思考）", fr: "Verbes N4 2 (Pensée)" },
-    83: { en: "N4 Adjectives", zh_TW: "N4 形容詞與狀態", zh_CN: "N4 形容词与状态", ko: "N4 형용사·상태", zh_HK: "N4 形容詞與狀態", fr: "Adjectifs N4" },
-    84: { en: "N4 Nouns 1 (Living)", zh_TW: "N4 名詞 ①（生活）", zh_CN: "N4 名词 ①（生活）", ko: "N4 명사 ① (생활)", zh_HK: "N4 名詞 ①（生活）", fr: "Noms N4 1 (Vie)" },
-    85: { en: "N4 Nouns 2 (Society)", zh_TW: "N4 名詞 ②（社會）", zh_CN: "N4 名词 ②（社会）", ko: "N4 명사 ② (사회)", zh_HK: "N4 名詞 ②（社會）", fr: "Noms N4 2 (Société)" },
-    86: { en: "N4 Nouns 3 (Nature)", zh_TW: "N4 名詞 ③（自然）", zh_CN: "N4 名词 ③（自然）", ko: "N4 명사 ③ (자연)", zh_HK: "N4 名詞 ③（自然）", fr: "Noms N4 3 (Nature)" },
-    87: { en: "N4 Nouns 4 (People)", zh_TW: "N4 名詞 ④（人物・抽象）", zh_CN: "N4 名词 ④（人物・抽象）", ko: "N4 명사 ④ (사람·추상)", zh_HK: "N4 名詞 ④（人物・抽象）", fr: "Noms N4 4 (Personnes)" },
-    88: { en: "N4 Adverbs & Connectors", zh_TW: "N4 副詞與連接詞", zh_CN: "N4 副词与连接词", ko: "N4 부사·접속사", zh_HK: "N4 副詞與連接詞", fr: "Adverbes & Connecteurs N4" },
-    89: { en: "N4 Outings & Health", zh_TW: "N4 外出與健康", zh_CN: "N4 外出与健康", ko: "N4 외출·건강", zh_HK: "N4 外出與健康", fr: "Sorties & Santé N4" },
-    90: { en: "N4 School & Work", zh_TW: "N4 學校與工作", zh_CN: "N4 学校与工作", ko: "N4 학교·직장", zh_HK: "N4 學校與工作", fr: "École & Travail N4" },
-    91: { en: "N4 Feelings & Time", zh_TW: "N4 心情與時間", zh_CN: "N4 心情与时间", ko: "N4 감정·시간", zh_HK: "N4 心情與時間", fr: "Émotions & Temps N4" },
-    92: { en: "N4 Quantities & Nature", zh_TW: "N4 數量與自然", zh_CN: "N4 数量与自然", ko: "N4 수량·자연", zh_HK: "N4 數量與自然", fr: "Quantités & Nature N4" },
-    93: { en: "N4 Verbs 3 (Daily & Keigo)", zh_TW: "N4 動詞 ③（敬語・日常）", zh_CN: "N4 动词 ③（敬语・日常）", ko: "N4 동사 ③ (경어·일상)", zh_HK: "N4 動詞 ③（敬語・日常）", fr: "Verbes N4 3 (Politesse)" },
-    94: { en: "N4 Adjectives & Adverbs", zh_TW: "N4 形容詞與副詞", zh_CN: "N4 形容词与副词", ko: "N4 형용사·부사", zh_HK: "N4 形容詞與副詞", fr: "Adjectifs & Adverbes N4" },
-    95: { en: "N4 Grammar Words", zh_TW: "N4 連接與文法詞", zh_CN: "N4 连接与语法词", ko: "N4 접속·문법어", zh_HK: "N4 連接與文法詞", fr: "Mots de grammaire N4" },
-    96: { en: "N4 Katakana", zh_TW: "N4 片假名", zh_CN: "N4 片假名", ko: "N4 가타카나", zh_HK: "N4 片假名", fr: "Katakana N4" }
+    0: { en: "Classroom Words", zh_TW: "課堂用語", zh_CN: "课堂用语", ko: "수업 용어", zh_HK: "課堂用語", fr: "Mots de classe", es: "Palabras de clase", de: "Unterrichtswörter", id: "Kosakata Kelas", vi: "Từ vựng lớp học", th: "คำศัพท์ในห้องเรียน" },
+    1: { en: "Basic Phrases", zh_TW: "基本短句", zh_CN: "基本短句", ko: "기본 표현", zh_HK: "基本短句", fr: "Phrases de base", es: "Frases básicas", de: "Grundphrasen", id: "Frasa Dasar", vi: "Mẫu câu cơ bản", th: "วลีพื้นฐาน" },
+    2: { en: "Everyday Items", zh_TW: "隨身物品", zh_CN: "随身物品", ko: "주변 사물", zh_HK: "隨身物品", fr: "Objets du quotidien", es: "Objetos cotidianos", de: "Alltagsgegenstände", id: "Benda Sehari-hari", vi: "Đồ vật quanh ta", th: "สิ่งของรอบตัว" },
+    3: { en: "People & Family", zh_TW: "人物與家人", zh_CN: "人物与家人", ko: "사람·가족", zh_HK: "人物與家人", fr: "Personnes & Famille", es: "Personas y familia", de: "Menschen & Familie", id: "Orang & Keluarga", vi: "Con người & Gia đình", th: "ผู้คนและครอบครัว" },
+    4: { en: "Places", zh_TW: "場所", zh_CN: "场所", ko: "장소", zh_HK: "場所", fr: "Lieux", es: "Lugares", de: "Orte", id: "Tempat", vi: "Địa điểm", th: "สถานที่" },
+    5: { en: "Animals", zh_TW: "動物", zh_CN: "动物", ko: "동물", zh_HK: "動物", fr: "Animaux", es: "Animales", de: "Tiere", id: "Hewan", vi: "Động vật", th: "สัตว์" },
+    6: { en: "Jobs & Roles", zh_TW: "職業與身分", zh_CN: "职业与身份", ko: "직업·신분", zh_HK: "職業與身分", fr: "Métiers", es: "Trabajos y oficios", de: "Berufe", id: "Pekerjaan", vi: "Nghề nghiệp", th: "อาชีพและงาน" },
+    7: { en: "Countries & Cities", zh_TW: "國家與地名", zh_CN: "国家与地名", ko: "국가·지명", zh_HK: "國家與地名", fr: "Pays & Villes", es: "Países y ciudades", de: "Länder & Städte", id: "Negara & Kota", vi: "Quốc gia & Địa danh", th: "ประเทศและชื่อสถานที่" },
+    8: { en: "Body Parts", zh_TW: "身體部位", zh_CN: "身体部位", ko: "신체 부위", zh_HK: "身體部位", fr: "Corps humain", es: "Partes del cuerpo", de: "Körperteile", id: "Bagian Tubuh", vi: "Bộ phận cơ thể", th: "อวัยวะร่างกาย" },
+    9: { en: "Positions", zh_TW: "位置與方向", zh_CN: "位置与方向", ko: "위치·방향", zh_HK: "位置與方向", fr: "Positions", es: "Posiciones y dirección", de: "Positionen & Richtung", id: "Posisi & Arah", vi: "Vị trí & Phương hướng", th: "ตำแหน่งและทิศทาง" },
+    10: { en: "Numbers", zh_TW: "基本數字", zh_CN: "基本数字", ko: "기본 숫자", zh_HK: "基本數字", fr: "Nombres", es: "Números básicos", de: "Grundzahlen", id: "Angka Dasar", vi: "Số đếm cơ bản", th: "ตัวเลขพื้นฐาน" },
+    11: { en: "Dates", zh_TW: "日期（月・日）", zh_CN: "日期（月・日）", ko: "날짜 (월·일)", zh_HK: "日期（月・日）", fr: "Dates", es: "Fechas (mes y día)", de: "Datum (Monat & Tag)", id: "Tanggal (Bulan & Hari)", vi: "Ngày tháng", th: "วันที่ (เดือนและวัน)" },
+    12: { en: "Time of Day", zh_TW: "時間與時段", zh_CN: "时间与时段", ko: "시간·시간대", zh_HK: "時間與時段", fr: "Heures", es: "Hora y momentos del día", de: "Uhrzeit & Tageszeiten", id: "Waktu & Jam", vi: "Thời gian & Giờ giấc", th: "เวลาและช่วงเวลา" },
+    13: { en: "Counters", zh_TW: "計數詞", zh_CN: "量词", ko: "세는 단위", zh_HK: "計數詞", fr: "Compteurs", es: "Contadores", de: "Zählwörter", id: "Kata Bantu Bilangan", vi: "Cách đếm", th: "ลักษณนามและการนับ" },
+    14: { en: "Time Words", zh_TW: "時間表現", zh_CN: "时间表达", ko: "시간 표현", zh_HK: "時間表現", fr: "Repères temporels", es: "Tiempo y adverbios", de: "Zeitangaben", id: "Keterangan Waktu", vi: "Thời gian & Thì", th: "คำบอกเวลา" },
+    15: { en: "Basic Verbs 1", zh_TW: "基本動詞 ①", zh_CN: "基本动词 ①", ko: "기본 동사 ①", zh_HK: "基本動詞 ①", fr: "Verbes de base 1", es: "Verbos básicos 1", de: "Grundverben 1", id: "Kata Kerja Dasar 1", vi: "Động từ cơ bản 1", th: "คำกริยาพื้นฐาน 1" },
+    16: { en: "Transport", zh_TW: "交通工具", zh_CN: "交通工具", ko: "교통수단", zh_HK: "交通工具", fr: "Transports", es: "Transporte", de: "Verkehrsmittel", id: "Transportasi", vi: "Phương tiện giao thông", th: "ยานพาหนะ" },
+    17: { en: "Frequency", zh_TW: "頻率與期間", zh_CN: "频率与期间", ko: "빈도·기간", zh_HK: "頻率與期間", fr: "Fréquence", es: "Frecuencia y duración", de: "Häufigkeit & Dauer", id: "Frekuensi & Durasi", vi: "Tần suất & Thời lượng", th: "ความถี่และระยะเวลา" },
+    18: { en: "Food & Drink", zh_TW: "食物與飲料", zh_CN: "食物与饮料", ko: "음식·음료", zh_HK: "食物與飲料", fr: "Alimentation", es: "Comida y bebida", de: "Essen & Trinken", id: "Makanan & Minuman", vi: "Đồ ăn & Thức uống", th: "อาหารและเครื่องดื่ม" },
+    19: { en: "Basic Verbs 2", zh_TW: "基本動詞 ②", zh_CN: "基本动词 ②", ko: "기본 동사 ②", zh_HK: "基本動詞 ②", fr: "Verbes de base 2", es: "Verbos básicos 2", de: "Grundverben 2", id: "Kata Kerja Dasar 2", vi: "Động từ cơ bản 2", th: "คำกริยาพื้นฐาน 2" },
+    20: { en: "Suru Verbs", zh_TW: "する動詞", zh_CN: "する动词", ko: "する 동사", zh_HK: "する動詞", fr: "Verbes en suru", es: "Verbos con Suru", de: "Suru-Verben", id: "Kata Kerja Suru", vi: "Động từ nhóm Suru", th: "คำกริยา Suru" },
+    21: { en: "Fillers & Connectors", zh_TW: "附和語與連接詞", zh_CN: "附和语与连接词", ko: "맞장구·접속사", zh_HK: "附和語與連接詞", fr: "Connecteurs", es: "Muletillas y conectores", de: "Reaktionen & Konjunktionen", id: "Respons & Kata Sambung", vi: "Từ đệm & Liên từ", th: "คำขานรับและคำเชื่อม" },
+    22: { en: "I-Adjectives 1", zh_TW: "い形容詞 ①", zh_CN: "い形容词 ①", ko: "い형용사 ①", zh_HK: "い形容詞 ①", fr: "Adjectifs en -i 1", es: "Adjetivos en -i 1", de: "i-Adjektive 1", id: "Kata Sifat -i 1", vi: "Tính từ đuôi -i 1", th: "คำคุณศัพท์อิ 1" },
+    23: { en: "Na-Adjectives", zh_TW: "な形容詞", zh_CN: "な形容词", ko: "な형용사", zh_HK: "な形容詞", fr: "Adjectifs en -na", es: "Adjetivos en -na", de: "na-Adjektive", id: "Kata Sifat -na", vi: "Tính từ đuôi -na", th: "คำคุณศัพท์นะ" },
+    24: { en: "Colors & Tastes", zh_TW: "顏色與味道", zh_CN: "颜色与味道", ko: "색상·맛", zh_HK: "顏色與味道", fr: "Couleurs & Goûts", es: "Colores y sabores", de: "Farben & Geschmack", id: "Warna & Rasa", vi: "Màu sắc & Hương vị", th: "สีและรสชาติ" },
+    25: { en: "Hobbies & Sports", zh_TW: "興趣與運動", zh_CN: "兴趣与运动", ko: "취미·스포츠", zh_HK: "興趣與運動", fr: "Loisirs & Sports", es: "Aficiones y deportes", de: "Hobbys & Sport", id: "Hobi & Olahraga", vi: "Sở thích & Thể thao", th: "งานอดิเรกและกีฬา" },
+    26: { en: "Seasons & Weather", zh_TW: "季節與天氣", zh_CN: "季节与天气", ko: "계절·날씨", zh_HK: "季節與天氣", fr: "Saisons & Météo", es: "Estaciones y clima", de: "Jahreszeiten & Wetter", id: "Musim & Cuaca", vi: "Mùa & Thời tiết", th: "ฤดูกาลและอากาศ" },
+    27: { en: "Basic Verbs 3", zh_TW: "基本動詞 ③", zh_CN: "基本动词 ③", ko: "기본 동사 ③", zh_HK: "基本動詞 ③", fr: "Verbes de base 3", es: "Verbos básicos 3", de: "Grundverben 3", id: "Kata Kerja Dasar 3", vi: "Động từ cơ bản 3", th: "คำกริยาพื้นฐาน 3" },
+    28: { en: "Going Out", zh_TW: "外出", zh_CN: "外出", ko: "외출", zh_HK: "外出", fr: "Sorties", es: "Salir y pasear", de: "Ausgehen", id: "Bepergian", vi: "Đi chơi & Ra ngoài", th: "การออกไปข้างนอก" },
+    29: { en: "Trains & Stations", zh_TW: "電車與車站", zh_CN: "电车与车站", ko: "전철·역", zh_HK: "電車與車站", fr: "Trains & Gares", es: "Trenes y estaciones", de: "Züge & Bahnhöfe", id: "Kereta & Stasiun", vi: "Tàu điện & Nhà ga", th: "รถไฟและสถานี" },
+    30: { en: "Te-form 1", zh_TW: "て形 ①", zh_CN: "て形 ①", ko: "て형 ①", zh_HK: "て形 ①", fr: "Forme en -te 1", es: "Forma Te 1", de: "Te-Form 1", id: "Bentuk Te 1", vi: "Thể Te 1", th: "รูป Te 1" },
+    31: { en: "Te-form 2", zh_TW: "て形 ②", zh_CN: "て形 ②", ko: "て형 ②", zh_HK: "て形 ②", fr: "Forme en -te 2", es: "Forma Te 2", de: "Te-Form 2", id: "Bentuk Te 2", vi: "Thể Te 2", th: "รูป Te 2" },
+    32: { en: "Te-form 3", zh_TW: "て形 ③", zh_CN: "て形 ③", ko: "て형 ③", zh_HK: "て形 ③", fr: "Forme en -te 3", es: "Forma Te 3", de: "Te-Form 3", id: "Bentuk Te 3", vi: "Thể Te 3", th: "รูป Te 3" },
+    33: { en: "Basic Verbs 4", zh_TW: "基本動詞 ④", zh_CN: "基本动词 ④", ko: "기본 동사 ④", zh_HK: "基本動詞 ④", fr: "Verbes de base 4", es: "Verbos básicos 4", de: "Grundverben 4", id: "Kata Kerja Dasar 4", vi: "Động từ cơ bản 4", th: "คำกริยาพื้นฐาน 4" },
+    34: { en: "Basic Verbs 5", zh_TW: "基本動詞 ⑤", zh_CN: "基本动词 ⑤", ko: "기본 동사 ⑤", zh_HK: "基本動詞 ⑤", fr: "Verbes de base 5", es: "Verbos básicos 5", de: "Grundverben 5", id: "Kata Kerja Dasar 5", vi: "Động từ cơ bản 5", th: "คำกริยาพื้นฐาน 5" },
+    35: { en: "I-Adjectives 2", zh_TW: "い形容詞 ②", zh_CN: "い形容词 ②", ko: "い형용사 ②", zh_HK: "い形容詞 ②", fr: "Adjectifs en -i 2", es: "Adjetivos en -i 2", de: "i-Adjektive 2", id: "Kata Sifat -i 2", vi: "Tính từ đuôi -i 2", th: "คำคุณศัพท์อิ 2" },
+    36: { en: "Health & Illness", zh_TW: "疾病與症狀", zh_CN: "疾病与症状", ko: "질병·증상", zh_HK: "疾病與症狀", fr: "Santé & Maladie", es: "Salud y síntomas", de: "Krankheit & Gesundheit", id: "Kesehatan & Gejala", vi: "Bệnh tật & Sức khỏe", th: "อาการป่วยและสุขภาพ" },
+    37: { en: "Nai-form 1", zh_TW: "ない形 ①", zh_CN: "ない形 ①", ko: "ない형 ①", zh_HK: "ない形 ①", fr: "Forme en -nai 1", es: "Forma Nai 1", de: "Nai-Form 1", id: "Bentuk Nai 1", vi: "Thể Nai 1", th: "รูป Nai 1" },
+    38: { en: "Nai-form 2", zh_TW: "ない形 ②", zh_CN: "ない形 ②", ko: "ない형 ②", zh_HK: "ない形 ②", fr: "Forme en -nai 2", es: "Forma Nai 2", de: "Nai-Form 2", id: "Bentuk Nai 2", vi: "Thể Nai 2", th: "รูป Nai 2" },
+    39: { en: "Nai-form 3", zh_TW: "ない形 ③", zh_CN: "ない形 ③", ko: "ない형 ③", zh_HK: "ない形 ③", fr: "Forme en -nai 3", es: "Forma Nai 3", de: "Nai-Form 3", id: "Bentuk Nai 3", vi: "Thể Nai 3", th: "รูป Nai 3" },
+    40: { en: "Nai-form 4", zh_TW: "ない形 ④", zh_CN: "ない形 ④", ko: "ない형 ④", zh_HK: "ない形 ④", fr: "Forme en -nai 4", es: "Forma Nai 4", de: "Nai-Form 4", id: "Bentuk Nai 4", vi: "Thể Nai 4", th: "รูป Nai 4" },
+    41: { en: "Nai-form 5", zh_TW: "ない形 ⑤", zh_CN: "ない形 ⑤", ko: "ない형 ⑤", zh_HK: "ない形 ⑤", fr: "Forme en -nai 5", es: "Forma Nai 5", de: "Nai-Form 5", id: "Bentuk Nai 5", vi: "Thể Nai 5", th: "รูป Nai 5" },
+    42: { en: "Potential Form 1", zh_TW: "可能形 ①", zh_CN: "可能形 ①", ko: "가능형 ①", zh_HK: "可能形 ①", fr: "Forme potentielle 1", es: "Forma potencial 1", de: "Potentialform 1", id: "Bentuk Potensial 1", vi: "Thể khả năng 1", th: "รูปสามารถ 1" },
+    43: { en: "Potential Form 2", zh_TW: "可能形 ②", zh_CN: "可能形 ②", ko: "가능형 ②", zh_HK: "可能形 ②", fr: "Forme potentielle 2", es: "Forma potencial 2", de: "Potentialform 2", id: "Bentuk Potensial 2", vi: "Thể khả năng 2", th: "รูปสามารถ 2" },
+    44: { en: "Potential Form 3", zh_TW: "可能形 ③", zh_CN: "可能形 ③", ko: "가능형 ③", zh_HK: "可能形 ③", fr: "Forme potentielle 3", es: "Forma potencial 3", de: "Potentialform 3", id: "Bentuk Potensial 3", vi: "Thể khả năng 3", th: "รูปสามารถ 3" },
+    45: { en: "Potential Form 4", zh_TW: "可能形 ④", zh_CN: "可能形 ④", ko: "가능형 ④", zh_HK: "可能形 ④", fr: "Forme potentielle 4", es: "Forma potencial 4", de: "Potentialform 4", id: "Bentuk Potensial 4", vi: "Thể khả năng 4", th: "รูปสามารถ 4" },
+    46: { en: "Potential Form 5", zh_TW: "可能形 ⑤", zh_CN: "可能形 ⑤", ko: "가능형 ⑤", zh_HK: "可能形 ⑤", fr: "Forme potentielle 5", es: "Forma potencial 5", de: "Potentialform 5", id: "Bentuk Potensial 5", vi: "Thể khả năng 5", th: "รูปสามารถ 5" },
+    47: { en: "Ta-form 1", zh_TW: "た形 ①", zh_CN: "た形 ①", ko: "た형 ①", zh_HK: "た形 ①", fr: "Forme en -ta 1", es: "Forma Ta 1", de: "Ta-Form 1", id: "Bentuk Ta 1", vi: "Thể Ta 1", th: "รูป Ta 1" },
+    48: { en: "Ta-form 2", zh_TW: "た形 ②", zh_CN: "た形 ②", ko: "た형 ②", zh_HK: "た形 ②", fr: "Forme en -ta 2", es: "Forma Ta 2", de: "Ta-Form 2", id: "Bentuk Ta 2", vi: "Thể Ta 2", th: "รูป Ta 2" },
+    49: { en: "Ta-form 3", zh_TW: "た形 ③", zh_CN: "た形 ③", ko: "た형 ③", zh_HK: "た形 ③", fr: "Forme en -ta 3", es: "Forma Ta 3", de: "Ta-Form 3", id: "Bentuk Ta 3", vi: "Thể Ta 3", th: "รูป Ta 3" },
+    50: { en: "Ta-form 4", zh_TW: "た形 ④", zh_CN: "た形 ④", ko: "た형 ④", zh_HK: "た形 ④", fr: "Forme en -ta 4", es: "Forma Ta 4", de: "Ta-Form 4", id: "Bentuk Ta 4", vi: "Thể Ta 4", th: "รูป Ta 4" },
+    51: { en: "Ta-form 5", zh_TW: "た形 ⑤", zh_CN: "た形 ⑤", ko: "た형 ⑤", zh_HK: "た形 ⑤", fr: "Forme en -ta 5", es: "Forma Ta 5", de: "Ta-Form 5", id: "Bentuk Ta 5", vi: "Thể Ta 5", th: "รูป Ta 5" },
+    52: { en: "Te-form 4", zh_TW: "て形 ④", zh_CN: "て形 ④", ko: "て형 ④", zh_HK: "て形 ④", fr: "Forme en -te 4", es: "Forma Te 4", de: "Te-Form 4", id: "Bentuk Te 4", vi: "Thể Te 4", th: "รูป Te 4" },
+    53: { en: "Te-form 5", zh_TW: "て形 ⑤", zh_CN: "て形 ⑤", ko: "て형 ⑤", zh_HK: "て形 ⑤", fr: "Forme en -te 5", es: "Forma Te 5", de: "Te-Form 5", id: "Bentuk Te 5", vi: "Thể Te 5", th: "รูป Te 5" },
+    54: { en: "Town & Directions", zh_TW: "街道與問路", zh_CN: "街道与问路", ko: "거리·길 안내", zh_HK: "街道與問路", fr: "Ville & Directions", es: "Ciudad y direcciones", de: "Stadt & Wegbeschreibung", id: "Kota & Penunjuk Arah", vi: "Phố xá & Chỉ đường", th: "เมืองและการบอกทาง" },
+    55: { en: "Demonstratives & Questions", zh_TW: "指示詞與疑問詞", zh_CN: "指示词与疑问词", ko: "지시어·의문사", zh_HK: "指示詞與疑問詞", fr: "Démonstratifs & Questions", es: "Demostrativos e interrogativos", de: "Demonstrativa & Fragewörter", id: "Kata Tunjuk & Tanya", vi: "Đại từ chỉ định & Nghi vấn", th: "คำชี้เฉพาะและคำถาม" },
+    56: { en: "Home & Clothes", zh_TW: "居家與服飾", zh_CN: "居家与服饰", ko: "집·옷·생활용품", zh_HK: "居家與服飾", fr: "Maison & Vêtements", es: "Casa y ropa", de: "Haus & Kleidung", id: "Rumah & Pakaian", vi: "Nhà cửa & Quần áo", th: "บ้านและเสื้อผ้า" },
+    57: { en: "Nature & Study", zh_TW: "自然與學習", zh_CN: "自然与学习", ko: "자연·학습·취미", zh_HK: "自然與學習", fr: "Nature & Études", es: "Naturaleza y estudio", de: "Natur & Lernen", id: "Alam & Belajar", vi: "Thiên nhiên & Học tập", th: "ธรรมชาติและการเรียน" },
+    58: { en: "N5 Verbs & Adjectives", zh_TW: "N5 動詞與形容詞", zh_CN: "N5 动词与形容词", ko: "N5 동사·형용사", zh_HK: "N5 動詞與形容詞", fr: "Verbes & Adjectifs N5", es: "Verbos y adjetivos N5", de: "N5 Verben & Adjektive", id: "Kata Kerja & Sifat N5", vi: "Động từ & Tính từ N5", th: "คำกริยาและคุณศัพท์ N5" },
+    59: { en: "N5 Daily Nouns", zh_TW: "N5 日常名詞", zh_CN: "N5 日常名词", ko: "N5 일상 명사", zh_HK: "N5 日常名詞", fr: "Noms quotidiens N5", es: "Sustantivos cotidianos N5", de: "N5 Alltagsnomen", id: "Kata Benda Harian N5", vi: "Danh từ đời sống N5", th: "คำนามประจำวัน N5" },
+    60: { en: "N5 Time & People", zh_TW: "N5 時間與人物", zh_CN: "N5 时间与人物", ko: "N5 시간·위치·사람", zh_HK: "N5 時間與人物", fr: "Temps & Personnes N5", es: "Tiempo, lugar y personas N5", de: "N5 Zeit, Ort & Personen", id: "Waktu, Tempat & Orang N5", vi: "Thời gian, Vị trí & Người N5", th: "เวลา สถานที่ และผู้คน N5" },
+    61: { en: "N5 Useful Phrases", zh_TW: "N5 常用會話", zh_CN: "N5 常用会话", ko: "N5 필수 회화", zh_HK: "N5 常用會話", fr: "Expressions utiles N5", es: "Frases de conversación N5", de: "N5 Gesprächsphrasen", id: "Frasa Percakapan N5", vi: "Câu giao tiếp N5", th: "วลีสนทนา N5" },
+    62: { en: "N5 Core Verbs & Adverbs", zh_TW: "N5 必備動詞與副詞", zh_CN: "N5 必备动词与副词", ko: "N5 필수 동사·부사", zh_HK: "N5 必備動詞與副詞", fr: "Verbes & Adverbes N5", es: "Verbos y adverbios N5", de: "N5 Verben & Adverbien", id: "Verba & Adverbia N5", vi: "Động từ & Phó từ N5", th: "คำกริยาและวิเศษณ์ N5" },
+    63: { en: "N5 Katakana 1", zh_TW: "N5 片假名 ①", zh_CN: "N5 片假名 ①", ko: "N5 가타카나 ①", zh_HK: "N5 片假名 ①", fr: "Katakana N5 1", es: "Katakana N5 1", de: "N5 Katakana 1", id: "Katakana N5 1", vi: "Katakana N5 1", th: "คาตาคานะ N5 1" },
+    64: { en: "N5 Katakana 2", zh_TW: "N5 片假名 ②", zh_CN: "N5 片假名 ②", ko: "N5 가타카나 ②", zh_HK: "N5 片假名 ②", fr: "Katakana N5 2", es: "Katakana N5 2", de: "N5 Katakana 2", id: "Katakana N5 2", vi: "Katakana N5 2", th: "คาตาคานะ N5 2" },
+    65: { en: "Daily Life & Actions", zh_TW: "生活與行動", zh_CN: "生活与行动", ko: "생활·일상 동작", zh_HK: "生活與行動", fr: "Vie quotidienne", es: "Vida diaria y acciones", de: "Alltag & Handlungen", id: "Aktivitas Sehari-hari", vi: "Đời sống & Hành động", th: "ชีวิตประจำวันและการกระทำ" },
+    66: { en: "Feelings & Trouble", zh_TW: "情緒與突發狀況", zh_CN: "情绪与突发状况", ko: "감정·트러블", zh_HK: "情緒與突發狀況", fr: "Émotions & Problèmes", es: "Sentimientos y problemas", de: "Gefühle & Probleme", id: "Perasaan & Masalah", vi: "Cảm xúc & Sự cố", th: "ความรู้สึกและปัญหา" },
+    67: { en: "Shopping & Sizing", zh_TW: "購物與尺寸", zh_CN: "购物与尺寸", ko: "쇼핑·사이즈", zh_HK: "購物與尺寸", fr: "Achats & Tailles", es: "Compras y tallas", de: "Einkaufen & Größen", id: "Belanja & Ukuran", vi: "Mua sắm & Kích cỡ", th: "การซื้อของและขนาด" },
+    68: { en: "Giving, Receiving & Family", zh_TW: "授受表現與家人", zh_CN: "授受表达与家人", ko: "수수 표현·가족", zh_HK: "授受表現與家人", fr: "Donner, Recevoir & Famille", es: "Dar, recibir y familia", de: "Geben, Nehmen & Familie", id: "Memberi, Menerima & Keluarga", vi: "Cho nhận & Gia đình", th: "การให้รับและครอบครัว" },
+    69: { en: "Transitive & Intransitive 1", zh_TW: "自動詞與他動詞 ①", zh_CN: "自动词与他动词 ①", ko: "자동사·타동사 ①", zh_HK: "自動詞與他動詞 ①", fr: "Verbes transitifs/intransitifs 1", es: "Transitivos e intransitivos 1", de: "Transitiv & Intransitiv 1", id: "Transitif & Intransitif 1", vi: "Tha động từ & Tự động từ 1", th: "สกรรมกริยาและอกรรมกริยา 1" },
+    70: { en: "Transitive & Intransitive 2", zh_TW: "自動詞與他動詞 ②", zh_CN: "自动词与他动词 ②", ko: "자동사·타동사 ②", zh_HK: "自動詞與他動詞 ②", fr: "Verbes transitifs/intransitifs 2", es: "Transitivos e intransitivos 2", de: "Transitiv & Intransitiv 2", id: "Transitif & Intransitif 2", vi: "Tha động từ & Tự động từ 2", th: "สกรรมกริยาและอกรรมกริยา 2" },
+    71: { en: "Conditional (-ba)", zh_TW: "條件形（〜ば）", zh_CN: "条件形（〜ば）", ko: "조건형 (〜ば)", zh_HK: "條件形（〜ば）", fr: "Conditionnel (-ba)", es: "Condicional (-ba)", de: "Konditional (-ba)", id: "Bentuk Pengandaian (-ba)", vi: "Thể điều kiện (-ba)", th: "รูปเงื่อนไข (-ba)" },
+    72: { en: "Conditions & Contrast", zh_TW: "條件與逆接", zh_CN: "条件与转折", ko: "조건·역접 (のに)", zh_HK: "條件與逆接", fr: "Conditions & Contraste", es: "Condición y contraste (noni)", de: "Bedingung & Gegensatz (noni)", id: "Syarat & Kontras (noni)", vi: "Điều kiện & Nghịch tiếp (noni)", th: "เงื่อนไขและขัดแย้ง (noni)" },
+    73: { en: "Purpose & Appearance", zh_TW: "目的與樣態（〜そう）", zh_CN: "目的与样态（〜そう）", ko: "목적·양태 (〜そう)", zh_HK: "目的與樣態（〜そう）", fr: "But & Apparence", es: "Propósito y apariencia (-sou)", de: "Zweck & Aussehen (-sou)", id: "Tujuan & Tampilan (-sou)", vi: "Mục đích & Trạng thái (-sou)", th: "จุดประสงค์และลักษณะ (-sou)" },
+    74: { en: "Volitional (-you)", zh_TW: "意向形（〜よう）", zh_CN: "意向形（〜よう）", ko: "의향형 (〜よう)", zh_HK: "意向形（〜よう）", fr: "Forme volitive (-you)", es: "Forma volitiva (-you)", de: "Volitivform (-you)", id: "Bentuk Ajakan (-you)", vi: "Thể ý chí (-you)", th: "รูปชักชวนตั้งใจ (-you)" },
+    75: { en: "Goals & Habits", zh_TW: "目標與習慣", zh_CN: "目标与习惯", ko: "목표·습관", zh_HK: "目標與習慣", fr: "Objectifs & Habitudes", es: "Metas y hábitos", de: "Ziele & Gewohnheiten", id: "Target & Kebiasaan", vi: "Mục tiêu & Thói quen", th: "เป้าหมายและกิจวัตร" },
+    76: { en: "Weather & Signs", zh_TW: "天氣與標誌步驟", zh_CN: "天气与标志步骤", ko: "날씨·절차·표지", zh_HK: "天氣與標誌步驟", fr: "Météo & Panneaux", es: "Clima, pasos y señales", de: "Wetter, Schritte & Schilder", id: "Cuaca, Langkah & Tanda", vi: "Thời tiết, Trình tự & Biển báo", th: "อากาศ ขั้นตอน และป้าย" },
+    77: { en: "Hearsay & Guessing", zh_TW: "傳聞與推量", zh_CN: "传闻与推测", ko: "전문·추량", zh_HK: "傳聞與推量", fr: "Ouï-dire & Supposition", es: "Rumores y suposición", de: "Hörensagen & Vermutung", id: "Kabar & Dugaan", vi: "Truyền đạt & Phỏng đoán", th: "การบอกเล่าและการคาดคะเน" },
+    78: { en: "Passive Form & History", zh_TW: "被動形與歷史", zh_CN: "被动形与历史", ko: "수동형·역사", zh_HK: "被動形與歷史", fr: "Passif & Histoire", es: "Voz pasiva e historia", de: "Passiv & Geschichte", id: "Bentuk Pasif & Sejarah", vi: "Thể bị động & Lịch sử", th: "รูปถูกกระทำและประวัติศาสตร์" },
+    79: { en: "Causative & Permission", zh_TW: "使役形與許可", zh_CN: "使役形与许可", ko: "사역형·허가", zh_HK: "使役形與許可", fr: "Causatif & Permission", es: "Causativo y permiso", de: "Kausativ & Erlaubnis", id: "Kausatif & Izin", vi: "Thể sai khiến & Cho phép", th: "รูปให้กระทำและการอนุญาต" },
+    80: { en: "Keigo (Polite Japanese)", zh_TW: "敬語（尊敬・謙讓）", zh_CN: "敬语（尊敬・谦让）", ko: "경어 (존경·겸양)", zh_HK: "敬語（尊敬・謙讓）", fr: "Keigo (Politesse)", es: "Keigo (lenguaje respetuoso)", de: "Keigo (Höflichkeitssprache)", id: "Keigo (Bahasa Sopan)", vi: "Kính ngữ (Keigo)", th: "คำสุภาพยกย่อง (Keigo)" },
+    81: { en: "N4 Verbs 1 (Actions)", zh_TW: "N4 動詞 ①（行動）", zh_CN: "N4 动词 ①（行动）", ko: "N4 동사 ① (행동)", zh_HK: "N4 動詞 ①（行動）", fr: "Verbes N4 1 (Actions)", es: "Verbos N4 1 (Acciones)", de: "N4 Verben 1 (Handlungen)", id: "Kata Kerja N4 1 (Tindakan)", vi: "Động từ N4 1 (Hành động)", th: "คำกริยา N4 1 (การกระทำ)" },
+    82: { en: "N4 Verbs 2 (Thinking)", zh_TW: "N4 動詞 ②（思考）", zh_CN: "N4 动词 ②（思考）", ko: "N4 동사 ② (사고)", zh_HK: "N4 動詞 ②（思考）", fr: "Verbes N4 2 (Pensée)", es: "Verbos N4 2 (Pensamiento)", de: "N4 Verben 2 (Denken)", id: "Kata Kerja N4 2 (Pikiran)", vi: "Động từ N4 2 (Tư duy)", th: "คำกริยา N4 2 (ความคิด)" },
+    83: { en: "N4 Adjectives", zh_TW: "N4 形容詞與狀態", zh_CN: "N4 形容词与状态", ko: "N4 형용사·상태", zh_HK: "N4 形容詞與狀態", fr: "Adjectifs N4", es: "Adjetivos y estados N4", de: "N4 Adjektive & Zustände", id: "Kata Sifat & Keadaan N4", vi: "Tính từ & Trạng thái N4", th: "คำคุณศัพท์และสภาพ N4" },
+    84: { en: "N4 Nouns 1 (Living)", zh_TW: "N4 名詞 ①（生活）", zh_CN: "N4 名词 ①（生活）", ko: "N4 명사 ① (생활)", zh_HK: "N4 名詞 ①（生活）", fr: "Noms N4 1 (Vie)", es: "Sustantivos N4 1 (Vida)", de: "N4 Nomen 1 (Alltag)", id: "Kata Benda N4 1 (Kehidupan)", vi: "Danh từ N4 1 (Đời sống)", th: "คำนาม N4 1 (ชีวิตประจำวัน)" },
+    85: { en: "N4 Nouns 2 (Society)", zh_TW: "N4 名詞 ②（社會）", zh_CN: "N4 名词 ②（社会）", ko: "N4 명사 ② (사회)", zh_HK: "N4 名詞 ②（社會）", fr: "Noms N4 2 (Société)", es: "Sustantivos N4 2 (Sociedad)", de: "N4 Nomen 2 (Gesellschaft)", id: "Kata Benda N4 2 (Sosial)", vi: "Danh từ N4 2 (Xã hội)", th: "คำนาม N4 2 (สังคม)" },
+    86: { en: "N4 Nouns 3 (Nature)", zh_TW: "N4 名詞 ③（自然）", zh_CN: "N4 名词 ③（自然）", ko: "N4 명사 ③ (자연)", zh_HK: "N4 名詞 ③（自然）", fr: "Noms N4 3 (Nature)", es: "Sustantivos N4 3 (Naturaleza)", de: "N4 Nomen 3 (Natur)", id: "Kata Benda N4 3 (Alam)", vi: "Danh từ N4 3 (Thiên nhiên)", th: "คำนาม N4 3 (ธรรมชาติ)" },
+    87: { en: "N4 Nouns 4 (People)", zh_TW: "N4 名詞 ④（人物・抽象）", zh_CN: "N4 名词 ④（人物・抽象）", ko: "N4 명사 ④ (사람·추상)", zh_HK: "N4 名詞 ④（人物・抽象）", fr: "Noms N4 4 (Personnes)", es: "Sustantivos N4 4 (Personas)", de: "N4 Nomen 4 (Menschen)", id: "Kata Benda N4 4 (Orang)", vi: "Danh từ N4 4 (Con người)", th: "คำนาม N4 4 (ผู้คนและนามธรรม)" },
+    88: { en: "N4 Adverbs & Connectors", zh_TW: "N4 副詞與連接詞", zh_CN: "N4 副词与连接词", ko: "N4 부사·접속사", zh_HK: "N4 副詞與連接詞", fr: "Adverbes & Connecteurs N4", es: "Adverbios y conectores N4", de: "N4 Adverbien & Konjunktionen", id: "Adverbia & Konjungsi N4", vi: "Phó từ & Liên từ N4", th: "คำวิเศษณ์และคำเชื่อม N4" },
+    89: { en: "N4 Outings & Health", zh_TW: "N4 外出與健康", zh_CN: "N4 外出与健康", ko: "N4 외출·건강", zh_HK: "N4 外出與健康", fr: "Sorties & Santé N4", es: "Salidas y salud N4", de: "N4 Ausgehen & Gesundheit", id: "Bepergian & Kesehatan N4", vi: "Ra ngoài & Sức khỏe N4", th: "การออกไปข้างนอกและสุขภาพ N4" },
+    90: { en: "N4 School & Work", zh_TW: "N4 學校與工作", zh_CN: "N4 学校与工作", ko: "N4 학교·직장", zh_HK: "N4 學校與工作", fr: "École & Travail N4", es: "Escuela y trabajo N4", de: "N4 Schule & Arbeit", id: "Sekolah & Kerja N4", vi: "Trường học & Công việc N4", th: "โรงเรียนและการทำงาน N4" },
+    91: { en: "N4 Feelings & Time", zh_TW: "N4 心情與時間", zh_CN: "N4 心情与时间", ko: "N4 감정·시간", zh_HK: "N4 心情與時間", fr: "Émotions & Temps N4", es: "Emociones y tiempo N4", de: "N4 Gefühle & Zeit", id: "Perasaan & Waktu N4", vi: "Cảm xúc & Thời gian N4", th: "อารมณ์และเวลา N4" },
+    92: { en: "N4 Quantities & Nature", zh_TW: "N4 數量與自然", zh_CN: "N4 数量与自然", ko: "N4 수량·자연", zh_HK: "N4 數量與自然", fr: "Quantités & Nature N4", es: "Cantidad y naturaleza N4", de: "N4 Menge & Natur", id: "Jumlah & Alam N4", vi: "Số lượng & Thiên nhiên N4", th: "จำนวนและธรรมชาติ N4" },
+    93: { en: "N4 Verbs 3 (Daily & Keigo)", zh_TW: "N4 動詞 ③（敬語・日常）", zh_CN: "N4 动词 ③（敬语・日常）", ko: "N4 동사 ③ (경어·일상)", zh_HK: "N4 動詞 ③（敬語・日常）", fr: "Verbes N4 3 (Politesse)", es: "Verbos N4 3 (Keigo y diario)", de: "N4 Verben 3 (Keigo & Alltag)", id: "Kata Kerja N4 3 (Keigo)", vi: "Động từ N4 3 (Kính ngữ)", th: "คำกริยา N4 3 (คำสุภาพและทั่วไป)" },
+    94: { en: "N4 Adjectives & Adverbs", zh_TW: "N4 形容詞與副詞", zh_CN: "N4 形容词与副词", ko: "N4 형용사·부사", zh_HK: "N4 形容詞與副詞", fr: "Adjectifs & Adverbes N4", es: "Adjetivos y adverbios N4", de: "N4 Adjektive & Adverbien", id: "Kata Sifat & Keterangan N4", vi: "Tính từ & Phó từ N4", th: "คำคุณศัพท์และวิเศษณ์ N4" },
+    95: { en: "N4 Grammar Words", zh_TW: "N4 連接與文法詞", zh_CN: "N4 连接与语法词", ko: "N4 접속·문법어", zh_HK: "N4 連接與文法詞", fr: "Mots de grammaire N4", es: "Palabras gramaticales N4", de: "N4 Grammatikwörter", id: "Kata Tata Bahasa N4", vi: "Từ ngữ pháp N4", th: "คำไวยากรณ์ N4" },
+    96: { en: "N4 Katakana", zh_TW: "N4 片假名", zh_CN: "N4 片假名", ko: "N4 가타카나", zh_HK: "N4 片假名", fr: "Katakana N4", es: "Katakana N4", de: "N4 Katakana", id: "Katakana N4", vi: "Katakana N4", th: "คาตาคานะ N4" }
   };
 
-  // Helper to format bilingual title: 日本語 (各言語訳)
+  // Helper to format bilingual title: 日本語 (各言語訳) — 先生モード時は「選択言語 / 英語」両表示
   function getBilingualSectionTitle(secNum, rawJapaneseTitle, lang) {
     const sInfo = getCatalogSection(secNum);
     const jpTitle = rawJapaneseTitle || (sInfo ? sInfo.title : `単元${secNum}`);
@@ -7427,7 +7600,11 @@
     const tMap = SECTION_TRANSLATIONS[secNum];
     if (!tMap) return jpTitle;
     const trans = tMap[lang] || tMap.en;
+    const enTrans = tMap.en || '';
     if (!trans) return jpTitle;
+    if (isTeacherModeActive() && lang !== 'en' && enTrans && trans !== enTrans) {
+      return `${jpTitle} (${trans} / ${enTrans})`;
+    }
     return `${jpTitle} (${trans})`;
   }
 
@@ -7435,7 +7612,11 @@
     if (!fc) return '';
     if (lang === 'ja' || !lang) return fc.title;
     const trans = fc.trans ? (fc.trans[lang] || fc.trans.en) : null;
+    const enTrans = fc.trans ? (fc.trans.en || '') : '';
     if (!trans || trans === fc.title) return fc.title;
+    if (isTeacherModeActive() && lang !== 'en' && enTrans && trans !== enTrans) {
+      return `${fc.title} (${trans} / ${enTrans})`;
+    }
     return `${fc.title} (${trans})`;
   }
 
@@ -7457,9 +7638,9 @@
       const folderWrapper = document.createElement('div');
       folderWrapper.className = 'border border-softBorder rounded-2xl bg-white shadow-2xs overflow-hidden transition-all shrink-0';
 
-      // Folder Header (2-line clean layout: Japanese title + count on line 1, localized subtitle on line 2)
+      // Folder Header (2-line clean layout: Japanese title + count on line 1, localized subtitle — Teacher Mode shows Native · English)
       const folderSubText = (currentLang && currentLang !== 'ja' && fc.trans)
-        ? (fc.trans[currentLang] || fc.trans.en || '')
+        ? formatDualSubText(fc.trans[currentLang] || fc.trans.en || '', fc.trans.en || '', currentLang)
         : (fc.desc || '');
       const headerDiv = document.createElement('div');
       headerDiv.className = 'px-3 py-2.5 bg-slate-50/80 hover:bg-lightBlueBg/40 cursor-pointer flex items-center justify-between gap-1.5 transition select-none';
@@ -7542,7 +7723,7 @@
 
           const secTransMap = SECTION_TRANSLATIONS[secNum];
           const secSubText = (currentLang && currentLang !== 'ja' && secTransMap)
-            ? (secTransMap[currentLang] || secTransMap.en || '')
+            ? formatDualSubText(secTransMap[currentLang] || secTransMap.en || '', secTransMap.en || '', currentLang)
             : '';
           unitItem.innerHTML = `
             <div class="flex items-center space-x-2 min-w-0 flex-1 pr-2">
@@ -10046,9 +10227,9 @@
     const folderWrapper = document.createElement('div');
     folderWrapper.className = 'border border-softBorder rounded-2xl bg-white shadow-2xs overflow-hidden transition-all shrink-0';
 
-    // Clean 2-line folder header: Line 1 = crisp Japanese title + count; Line 2 = localized subtitle (zero '...' truncation)
+    // Clean 2-line folder header: Line 1 = crisp Japanese title + count; Line 2 = localized subtitle (Teacher Mode: Native · English)
     const folderSubText = (currentLang && currentLang !== 'ja' && fc.trans)
-      ? (fc.trans[currentLang] || fc.trans.en || '')
+      ? formatDualSubText(fc.trans[currentLang] || fc.trans.en || '', fc.trans.en || '', currentLang)
       : (fc.desc || '');
     const headerDiv = document.createElement('div');
     headerDiv.className = 'px-2.5 lg:px-3.5 py-2 lg:py-2.5 hover:bg-slate-50 cursor-pointer flex items-center justify-between gap-1.5 select-none transition';
@@ -10127,7 +10308,7 @@
 
         const secTransMap = SECTION_TRANSLATIONS[secNum];
         const secSubText = (currentLang && currentLang !== 'ja' && secTransMap)
-          ? (secTransMap[currentLang] || secTransMap.en || '')
+          ? formatDualSubText(secTransMap[currentLang] || secTransMap.en || '', secTransMap.en || '', currentLang)
           : '';
         const unitItem = document.createElement('div');
         unitItem.className = `group flex items-center justify-between px-2.5 py-2 rounded-xl cursor-pointer transition text-xs ${
@@ -10271,7 +10452,7 @@
 
       const secTransMap = SECTION_TRANSLATIONS[secNum];
       const secSubText = (currentLang && currentLang !== 'ja' && secTransMap)
-        ? (secTransMap[currentLang] || secTransMap.en || '')
+        ? formatDualSubText(secTransMap[currentLang] || secTransMap.en || '', secTransMap.en || '', currentLang)
         : '';
       const unitBtn = document.createElement('button');
       unitBtn.className = 'w-full p-2.5 rounded-xl border border-slate-200 bg-white hover:border-rose-300 hover:bg-rose-50/50 flex items-center justify-between text-left transition text-xs font-semibold text-slate-800 shadow-2xs';
@@ -10895,7 +11076,18 @@
       lucide.createIcons({ root: btnStarBack });
     }
 
-    // Multi-language translation lookup (必ず母国語 & 英語)
+    // 11言語パック（es/de/id/vi/th）がキャッシュ済みなら最新訳を確実に反映
+    const cachedPackEntry = (fcLangPackCache[currentLang] && card.id) ? fcLangPackCache[currentLang][card.id] : null;
+    if (cachedPackEntry) {
+      if (cachedPackEntry.m && (!meaningObj[currentLang] || meaningObj[currentLang] === meaningObj.en)) {
+        meaningObj = { ...meaningObj, [currentLang]: cachedPackEntry.m };
+      }
+      if (cachedPackEntry.e && (!exampleObj[currentLang] || exampleObj[currentLang] === exampleObj.en)) {
+        exampleObj = { ...exampleObj, [currentLang]: cachedPackEntry.e };
+      }
+    }
+
+    // Multi-language translation lookup (全11言語＆先生モードは必ず「選択言語＋英語」)
     const targetMeaning = getBilingualMeaning(meaningObj, currentLang, jpWord);
     const targetExTrans = getBilingualExampleTrans(exampleObj, currentLang);
 
@@ -10919,7 +11111,8 @@
       if (btnSpeakFrontEl) btnSpeakFrontEl.classList.add('hidden');
       if (backMeaningLabel) backMeaningLabel.textContent = (currentLang === 'ja') ? '読み方' : '読み方 (Reading)';
       const targetLang = currentLang;
-      let nativeMeaning = meaningObj ? (meaningObj[targetLang] || '') : '';
+      const packEntry = (fcLangPackCache[targetLang] && card.id) ? fcLangPackCache[targetLang][card.id] : null;
+      let nativeMeaning = (packEntry && packEntry.m) || (meaningObj ? (meaningObj[targetLang] || '') : '');
       let enMeaning = meaningObj ? (meaningObj.en || '') : '';
 
       if (Array.isArray(card.meanings)) {
@@ -11036,23 +11229,23 @@
     if (rawRelated) {
       relContainer.classList.remove('hidden');
 
-      // Dictionary of linguistic terms for multilingual students
+      // Dictionary of linguistic terms for all 11 languages (+ Teacher Mode dual English)
       const LINGUISTIC_TERMS = {
-        '名詞': { en: 'Noun', zh_TW: '名詞', zh_CN: '名词', ko: '명사', zh_HK: '名詞', fr: 'Nom' },
-        '動詞': { en: 'Verb', zh_TW: '動詞', zh_CN: '动词', ko: '동사', zh_HK: '動詞', fr: 'Verbe' },
-        'い形容詞': { en: 'I-Adjective', zh_TW: 'い形容詞', zh_CN: 'い形容词', ko: 'い형용사', zh_HK: 'い形容詞', fr: 'Adjectif en -i' },
-        'な形容詞': { en: 'Na-Adjective', zh_TW: 'な形容詞', zh_CN: 'な形容词', ko: 'な형용사', zh_HK: 'な形容詞', fr: 'Adjectif en -na' },
-        '相槌': { en: 'Interjection / Backchannel', zh_TW: '附和語 / 應答', zh_CN: '附和语 / 应答', ko: '맞장구 / 리액션', zh_HK: '附和語 / 應答', fr: 'Interjection' },
-        '場所': { en: 'Place / Facility', zh_TW: '場所 / 設施', zh_CN: '场所 / 设施', ko: '장소 / 시설', zh_HK: '場所 / 設施', fr: 'Lieu / Installation' },
-        '代名詞': { en: 'Pronoun / Family', zh_TW: '代名詞 / 家族', zh_CN: '代名词 / 家族', ko: '대명사 / 가족', zh_HK: '代名詞 / 家族', fr: 'Pronom / Famille' },
-        '文法': { en: 'Grammar', zh_TW: '文法', zh_CN: '语法', ko: '문법', zh_HK: '語法', fr: 'Grammaire' },
-        '原型（辞書形）': { en: 'Dictionary Form', zh_TW: '原形（辭書形）', zh_CN: '原形（辞书形）', ko: '기본형 (사전형)', zh_HK: '原形（辭書形）', fr: 'Forme du dictionnaire' },
-        'ます形': { en: 'Masu Form', zh_TW: 'ます形', zh_CN: 'ます形', ko: 'ます형 (정중형)', zh_HK: 'ます形', fr: 'Forme en -masu' },
-        'て形': { en: 'Te Form', zh_TW: 'て形', zh_CN: 'て形', ko: 'て형 (연결형)', zh_HK: 'て形', fr: 'Forme en -te' },
-        'ない形': { en: 'Nai Form', zh_TW: 'ない形', zh_CN: 'ない形', ko: 'ない형 (부정형)', zh_HK: 'ない形', fr: 'Forme en -nai' },
-        'た形': { en: 'Ta Form', zh_TW: 'た形', zh_CN: 'た形', ko: 'た형 (과거형)', zh_HK: 'た形', fr: 'Forme en -ta' },
-        'グループ・連語': { en: 'Group & Collocation', zh_TW: '分類與慣用搭配', zh_CN: '分类与惯用搭配', ko: '그룹 및 연어', zh_HK: '分類與慣用搭配', fr: 'Groupe & Collocation' },
-        '日常会話の重要語彙': { en: 'Essential daily vocabulary', zh_TW: '日常會話重要語彙', zh_CN: '日常会话重要词汇', ko: '일상 회화 중요 어휘', zh_HK: '日常會話重要字詞', fr: 'Vocabulaire essentiel du quotidien' }
+        '名詞': { en: 'Noun', zh_TW: '名詞', zh_CN: '名词', ko: '명사', zh_HK: '名詞', fr: 'Nom', es: 'Sustantivo', de: 'Substantiv', id: 'Kata benda', vi: 'Danh từ', th: 'คำนาม' },
+        '動詞': { en: 'Verb', zh_TW: '動詞', zh_CN: '动词', ko: '동사', zh_HK: '動詞', fr: 'Verbe', es: 'Verbo', de: 'Verb', id: 'Kata kerja', vi: 'Động từ', th: 'คำกริยา' },
+        'い形容詞': { en: 'I-Adjective', zh_TW: 'い形容詞', zh_CN: 'い形容词', ko: 'い형용사', zh_HK: 'い形容詞', fr: 'Adjectif en -i', es: 'Adjetivo en -i', de: 'i-Adjektiv', id: 'Kata sifat -i', vi: 'Tính từ -i', th: 'คำคุณศัพท์อิ' },
+        'な形容詞': { en: 'Na-Adjective', zh_TW: 'な形容詞', zh_CN: 'な形容词', ko: 'な형용사', zh_HK: 'な形容詞', fr: 'Adjectif en -na', es: 'Adjetivo en -na', de: 'na-Adjektiv', id: 'Kata sifat -na', vi: 'Tính từ -na', th: 'คำคุณศัพท์นะ' },
+        '相槌': { en: 'Interjection / Backchannel', zh_TW: '附和語 / 應答', zh_CN: '附和语 / 应答', ko: '맞장구 / 리액션', zh_HK: '附和語 / 應答', fr: 'Interjection', es: 'Interjección', de: 'Reaktion / Interjektion', id: 'Kata seru', vi: 'Từ đệm hội thoại', th: 'คำขานรับ' },
+        '場所': { en: 'Place / Facility', zh_TW: '場所 / 設施', zh_CN: '场所 / 设施', ko: '장소 / 시설', zh_HK: '場所 / 設施', fr: 'Lieu / Installation', es: 'Lugar', de: 'Ort / Einrichtung', id: 'Tempat', vi: 'Địa điểm', th: 'สถานที่' },
+        '代名詞': { en: 'Pronoun / Family', zh_TW: '代名詞 / 家族', zh_CN: '代名词 / 家族', ko: '대명사 / 가족', zh_HK: '代名詞 / 家族', fr: 'Pronom / Famille', es: 'Pronombre / Familia', de: 'Pronomen / Familie', id: 'Kata ganti / Keluarga', vi: 'Đại từ / Gia đình', th: 'สรรพนาม / ครอบครัว' },
+        '文法': { en: 'Grammar', zh_TW: '文法', zh_CN: '语法', ko: '문법', zh_HK: '語法', fr: 'Grammaire', es: 'Gramática', de: 'Grammatik', id: 'Tata bahasa', vi: 'Ngữ pháp', th: 'ไวยากรณ์' },
+        '原型（辞書形）': { en: 'Dictionary Form', zh_TW: '原形（辭書形）', zh_CN: '原形（辞书形）', ko: '기본형 (사전형)', zh_HK: '原形（辭書形）', fr: 'Forme du dictionnaire', es: 'Forma de diccionario', de: 'Wörterbuchform', id: 'Bentuk kamus', vi: 'Thể từ điển', th: 'รูปพจนานุกรม' },
+        'ます形': { en: 'Masu Form', zh_TW: 'ます形', zh_CN: 'ます形', ko: 'ます형 (정중형)', zh_HK: 'ます形', fr: 'Forme en -masu', es: 'Forma -masu', de: 'Masu-Form', id: 'Bentuk Masu', vi: 'Thể Masu', th: 'รูป Masu' },
+        'て形': { en: 'Te Form', zh_TW: 'て形', zh_CN: 'て形', ko: 'て형 (연결형)', zh_HK: 'て形', fr: 'Forme en -te', es: 'Forma -te', de: 'Te-Form', id: 'Bentuk Te', vi: 'Thể Te', th: 'รูป Te' },
+        'ない形': { en: 'Nai Form', zh_TW: 'ない形', zh_CN: 'ない形', ko: 'ない형 (부정형)', zh_HK: 'ない形', fr: 'Forme en -nai', es: 'Forma -nai', de: 'Nai-Form', id: 'Bentuk Nai', vi: 'Thể Nai', th: 'รูป Nai' },
+        'た形': { en: 'Ta Form', zh_TW: 'た形', zh_CN: 'た形', ko: 'た형 (과거형)', zh_HK: 'た形', fr: 'Forme en -ta', es: 'Forma -ta', de: 'Ta-Form', id: 'Bentuk Ta', vi: 'Thể Ta', th: 'รูป Ta' },
+        'グループ・連語': { en: 'Group & Collocation', zh_TW: '分類與慣用搭配', zh_CN: '分类与惯用搭配', ko: '그룹 및 연어', zh_HK: '分類與慣用搭配', fr: 'Groupe & Collocation', es: 'Grupo y colocación', de: 'Gruppe & Kollokation', id: 'Grup & Kolokasi', vi: 'Nhóm & Cụm từ', th: 'กลุ่มคำและคำร่วม' },
+        '日常会話の重要語彙': { en: 'Essential daily vocabulary', zh_TW: '日常會話重要語彙', zh_CN: '日常会话重要词汇', ko: '일상 회화 중요 어휘', zh_HK: '日常會話重要字詞', fr: 'Vocabulaire essentiel du quotidien', es: 'Vocabulario cotidiano esencial', de: 'Wichtiger Alltagswortschatz', id: 'Kosakata penting sehari-hari', vi: 'Từ vựng giao tiếp thiết yếu', th: 'คำศัพท์สำคัญในชีวิตประจำวัน' }
       };
 
       let formattedRelated = rawRelated;
@@ -11062,7 +11255,11 @@
           let translatedSub = '';
           for (const [jpKey, transMap] of Object.entries(LINGUISTIC_TERMS)) {
             if (line.includes(`【${jpKey}】`) || line.includes(jpKey)) {
-              translatedSub = transMap[currentLang] || transMap.en || '';
+              const nat = transMap[currentLang] || transMap.en || '';
+              const enV = transMap.en || '';
+              translatedSub = (isTeacherModeActive() && currentLang !== 'en' && nat && enV && nat !== enV)
+                ? `${nat} / ${enV}`
+                : nat;
               break;
             }
           }
@@ -13854,6 +14051,7 @@
         applyUiLanguage(currentLang);
         renderCurrentCard();
         renderSidebarContent();
+        loadFlashcardLangPack(currentLang);
         showToast(currentLang === 'ja' ? '母国語を日本語に設定しました' : 'Native language updated');
       });
     }
@@ -13928,10 +14126,16 @@
       isReverseMode = !isReverseMode;
       const reverseLabel = document.getElementById('reverseModeLabel');
       if (reverseLabel) {
+        const langShorts = {
+          en: 'EN', zh_TW: '中文', zh_CN: '中文', zh_HK: '粵語', ko: '한국어',
+          fr: 'FR', es: 'ES', de: 'DE', id: 'ID', vi: 'VI', th: 'TH'
+        };
         if (currentLang === 'ja') {
           reverseLabel.textContent = isReverseMode ? '英 ⇄ 日' : '日 ⇄ 英';
         } else {
-          reverseLabel.textContent = isReverseMode ? 'EN ⇄ JP' : 'JP ⇄ EN';
+          const s = langShorts[currentLang] || 'EN';
+          const tag = (isTeacherModeActive() && currentLang !== 'en') ? `${s}/EN` : s;
+          reverseLabel.textContent = isReverseMode ? `${tag} ⇄ JP` : `JP ⇄ ${tag}`;
         }
       }
       renderCurrentCard();
@@ -15774,7 +15978,7 @@
       }
     }
 
-    // --- 5. 訳文取得用ヘルパー ---
+    // --- 5. 訳文取得用ヘルパー（全11言語パック＋先生モード/非英語生徒は選択言語＋英語両表示） ---
     function formatDictMeaning(d) {
       const enriched = enrichDictEntry(d);
       const mList = (enriched.m || []).map(cleanDefinitionText).filter(Boolean).join(', ');
@@ -15783,15 +15987,29 @@
       const koList = (enriched.ko || []).map(cleanDefinitionText).filter(Boolean).join(', ');
       const frList = (enriched.fr || []).map(cleanDefinitionText).filter(Boolean).join(', ');
 
+      // 11言語パック (database/dict_langs/{lang}.json) から優先取得
+      let sdNative = '';
+      if (currentLang && currentLang !== 'en' && currentLang !== 'ja' && window.SmartDictionary && typeof window.SmartDictionary.getLangMeaningSync === 'function') {
+        try {
+          sdNative = window.SmartDictionary.getLangMeaningSync(d.w || enriched.w, currentLang) || '';
+        } catch (e) {}
+      }
+
+      let nativeText = sdNative;
+      if (!nativeText) {
+        if (currentLang === 'zh_TW' || currentLang === 'zh_HK') nativeText = zhList;
+        else if (currentLang === 'zh_CN') nativeText = zhCnList || zhList;
+        else if (currentLang === 'fr') nativeText = frList;
+        else if (currentLang === 'ko') nativeText = koList;
+      }
+
       let res = mList || '—';
-      if (currentLang === 'zh_TW' || currentLang === 'zh_HK') {
-        res = zhList || mList || '—';
-      } else if (currentLang === 'zh_CN') {
-        res = zhCnList || zhList || mList || '—';
-      } else if (currentLang === 'fr') {
-        res = frList || mList || '—';
-      } else if (currentLang === 'ko') {
-        res = koList || mList || '—';
+      if (currentLang && currentLang !== 'en' && currentLang !== 'ja') {
+        if (nativeText && mList && nativeText !== mList) {
+          res = `${nativeText} (${mList})`;
+        } else {
+          res = nativeText || mList || '—';
+        }
       }
 
       if (d.note) {

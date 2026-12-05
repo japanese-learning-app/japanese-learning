@@ -1,7 +1,7 @@
 {
   "version": "2026-12-06",
-  "min_protected_fixes": 52,
-  "min_regression_checks": 65,
+  "min_protected_fixes": 53,
+  "min_regression_checks": 66,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -316,6 +316,12 @@
       "category": "通常フラッシュカード全7フォルダ・全97単元タイトルのシンプル化＆6言語訳(0..96)完全同期＆2行見切れゼロ表示",
       "requirement": "①js/app.js(およびpublic/js/app.js)のFOLDER_CONFIGS全7フォルダをレベル・範囲が一目で分かるシンプル表記(N5 基本 1–10 / N5 日常 11–20 / N5 会話 21–30 / N5 動詞 31–51 / N5 総復習 52–64 / N4 本編 65–80 / N4 総復習 81–96)へ刷新し、N4フォルダに『初級』と付いていた混乱を解消すること。②MASTER_SECTIONS_CATALOG全97単元(#0〜#96)の混在英語・誤記・長すぎる講師用語(simple phrase / 接続し / 대명사 및家族 / 未習N4名詞 / 【N4カタカナ総仕上げ】等)を廃止してシンプル統一表記へ刷新し、SECTION_TRANSLATIONS全97件(0..96×6言語)のズレ(#77〜#82誤訳・#83〜#96欠落)を100%解消すること。③サイドバーフォルダ・単元一覧を2行レイアウト(1行目:日本語太字＋語数、2行目:言語別サブタイトル)へ改善して『...』見切れを0件にし、js/data.js(既存ID card_0001〜card_2217無傷)・index.html・textbooks.htmlおよび全public/ミラーを完全同期すること",
       "automated_check": "verify_all_regressions.py:G36"
+    },
+    {
+      "id": "FIX-053",
+      "category": "テキスト連動フラッシュカード全11言語パック(es/de/id/vi/th新設＋fr/zh_CN修復)・自然例文＆ルビ精査・先生モード「選択言語＋英語」完全両表示・全2,217例文11言語辞書100%網羅",
+      "requirement": "①テキスト連動フラッシュカード全2,217語(#00〜#96・既存ID card_0001〜card_2217完全保護)に対し、新規5言語パック(database/fc_langs/{es,de,id,vi,th}.json＋manifest.json＋public/同期、各2,217語の意味＋自然例文訳)を新設し、既存フランス語681語の英語未訳漏れ・簡体字640箇所の繁体字混入・台湾/簡体字の広東語混入12箇所を全件修復して全11言語(en/zh_TW/zh_CN/zh_HK/ko/fr/es/de/id/vi/th)を100%完成させること。②不自然な例文21件の刷新・重複例文4件の解消・ルビ誤り10件(card_1452 入(はい)れません＆カタカナルビ9件)・非動詞8語の(te-form)誤付与撤去・会話<br/>220件整形を行い、全2,217例文の未収録語144語を11言語辞書(dictionary_data.js/dict_shards/dict_langs全10ファイル)へ追加して100%網羅すること。③index.html・js/app.js・teacher_dashboard.html(およびpublic/)の全7フォルダ・全97単元・UI・言語選択・辞書ポップアップを全11言語対応し、先生モード(isTeacherModeActive)時はカード表裏・例文訳・サイドバーフォルダ/単元・辞書ポップアップ・文法ラベルすべてで『選択言語＋英語』を両表示すること",
+      "automated_check": "verify_all_regressions.py:G37"
     }
   ]
 }

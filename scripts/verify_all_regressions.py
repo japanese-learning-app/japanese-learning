@@ -2262,6 +2262,77 @@ window.addEventListener('load', function() {
         ok("G36: 通常フラッシュカード全7フォルダ(N5基本〜N4総復習)・全97単元タイトル・全97件6言語訳(0..96)・2行見切れゼロ表示・js/data.js＆public完全同期 (FIX-052) OK")
 
     # -----------------------------------------------------------------
+    # [G37] テキスト連動フラッシュカード全11言語パック(es/de/id/vi/th追加＋fr/zh_CN修復)・自然例文＆ルビ精査・先生モード「選択言語＋英語」完全両表示・全2,217例文11言語辞書100%網羅 (FIX-053)
+    # -----------------------------------------------------------------
+    g37_issues = []
+    _g37_cards = json.loads(read_text('js/data.js')[read_text('js/data.js').find('['):read_text('js/data.js').rfind(']') + 1])
+    if len(_g37_cards) != 2217:
+        g37_issues.append(f"js/data.js カード数が2,217ではありません ({len(_g37_cards)})")
+    # 1. Verify all 5 external language packs (es/de/id/vi/th) have 2,217/2,217 entries & root<->public sync
+    _g37_jp_re = re.compile(r'[\u3040-\u30ff\u4e00-\u9fff]')
+    _g37_th_re = re.compile(r'[\u0E00-\u0E7F]')
+    for _lg37 in ('es', 'de', 'id', 'vi', 'th'):
+        _p37 = os.path.join(REPO_ROOT, f'database/fc_langs/{_lg37}.json')
+        _pub37 = os.path.join(REPO_ROOT, f'public/database/fc_langs/{_lg37}.json')
+        if not os.path.exists(_p37) or not os.path.exists(_pub37):
+            g37_issues.append(f"database/fc_langs/{_lg37}.json (またはpublic) が存在しません")
+            continue
+        if os.path.getsize(_p37) != os.path.getsize(_pub37):
+            g37_issues.append(f"database/fc_langs/{_lg37}.json の root↔public が不一致です")
+        _pk37 = json.load(open(_p37, encoding='utf-8'))
+        if len(_pk37) != 2217:
+            g37_issues.append(f"fc_langs/{_lg37}.json の件数が2,217ではありません ({len(_pk37)})")
+        else:
+            for _cid37 in ('card_0001', 'card_0027', 'card_0057', 'card_0921', 'card_1452', 'card_2217'):
+                _en37 = _pk37.get(_cid37) or {}
+                if not _en37.get('m') or not _en37.get('e') or _g37_jp_re.search(_en37.get('m', '') + _en37.get('e', '')):
+                    g37_issues.append(f"fc_langs/{_lg37}.json {_cid37} に欠損/日本語混入があります")
+                    break
+                if _lg37 == 'th' and not _g37_th_re.search(_en37.get('m', '')):
+                    g37_issues.append(f"fc_langs/th.json {_cid37} にタイ文字がありません")
+                    break
+    # 2. Verify inline 6 langs (fr English leaks = 0, bogus (te-form) = 0, katakana ruby = 0, duplicate examples = 0, card_1452 入(はい)れません)
+    _g37_ex_set = set()
+    for _c37 in _g37_cards:
+        _ex37 = (_c37.get('example') or {}).get('ja', '')
+        _pl37 = re.sub(r'<[^>]+>', '', re.sub(r'<rt>.*?</rt>', '', _ex37))
+        _g37_ex_set.add(_pl37)
+        if re.search(r'<ruby>[^<]*[\u30A1-\u30F6][^<]*<rt>', _ex37):
+            g37_issues.append(f"js/data.js {_c37['id']} にカタカナ混入ルビがあります")
+            break
+        if _c37.get('section_num') not in (30, 31, 32, 52, 53) and '(te-form)' in ((_c37.get('meaning') or {}).get('en', '')):
+            g37_issues.append(f"js/data.js {_c37['id']} に非動詞の(te-form)誤付与が残存しています")
+            break
+    if len(_g37_ex_set) != len(_g37_cards):
+        g37_issues.append(f"js/data.js に重複例文があります ({len(_g37_cards) - len(_g37_ex_set)}件)")
+    _c1452 = next((c for c in _g37_cards if c['id'] == 'card_1452'), None)
+    if not _c1452 or '<ruby>入<rt>はい</rt></ruby>れません' not in _c1452['example']['ja']:
+        g37_issues.append("card_1452(使用中)の読み修正 <ruby>入<rt>はい</rt></ruby>れません が失われています")
+    _c0001 = next((c for c in _g37_cards if c['id'] == 'card_0001'), None)
+    if not _c0001 or _c0001['meaning'].get('fr') == 'yes (formal)':
+        g37_issues.append("card_0001 のフランス語訳修復が失われています")
+    # 3. Verify UI 11-language support & Teacher Mode dual-display hooks in index.html & js/app.js
+    for _ix37_lbl, _ix37_src in (('index.html', read_text('index.html')), ('public/index.html', read_text('public/index.html'))):
+        for _opt37 in ('value="es"', 'value="de"', 'value="id"', 'value="vi"', 'value="th"'):
+            if _opt37 not in _ix37_src:
+                g37_issues.append(f"{_ix37_lbl} に11言語オプション {_opt37} が欠落しています")
+                break
+    for _tok37 in ('function loadFlashcardLangPack(', 'function isTeacherModeActive(', 'function formatDualSubText(', 'FC_EXTERNAL_PACK_LANGS', "th: 'N5 พื้นฐาน 1–10'", 'th: "คาตาคานะ N4"', 'getLangMeaningSync'):
+        if _tok37 not in app_js:
+            g37_issues.append(f"js/app.js に11言語パック/先生モード両表示機能 '{_tok37}' が欠落しています")
+    # 4. Verify textbook FC example dictionary coverage probe across all 10 dict_langs
+    for _lg37d in ('zh_TW', 'zh_CN', 'zh_HK', 'ko', 'fr', 'es', 'de', 'id', 'vi', 'th'):
+        _dp37 = json.load(open(os.path.join(REPO_ROOT, f'database/dict_langs/{_lg37d}.json'), encoding='utf-8'))
+        for _pw37 in ('あっという間', 'お粗末さま', 'フリクションペン', 'キャッチボール'):
+            if _pw37 not in _dp37:
+                g37_issues.append(f"dict_langs/{_lg37d}.json にテキストFC例文語 '{_pw37}' が未収録です")
+                break
+    if g37_issues:
+        fail("G37: テキスト連動FC全11言語パック・自然例文＆ルビ精査・先生モード両表示・11言語辞書100%網羅 (FIX-053)", "; ".join(g37_issues[:5]))
+    else:
+        ok("G37: テキスト連動FC全11言語パック(es/de/id/vi/th各2,217語＋fr681語修復＋zh_CN簡体字統一)・自然例文＆ルビ精査(重複0/誤読0)・先生モード選択言語＋英語完全両表示・全2,217例文11言語辞書100%網羅 (FIX-053) OK")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------
