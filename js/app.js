@@ -33,7 +33,7 @@
   let currentLang = 'en'; // default en, switches automatically per student
   let currentDeckFilter = 'all'; // 'all' (shared) or 'mine' (student specific)
   let currentCategory = 'all';
-  let isReverseMode = false; // false: Front is Japanese, true: Front is Native Language
+  let isReverseMode = true; // true (default): Front is Native Language + English, Back is Japanese; false: Front is Japanese
   let isCardFlipped = false;
   let currentIndex = 0;
   let currentJlptDeckLevel = 'N5'; // Selected JLPT level when playing JLPT deck
@@ -5987,6 +5987,35 @@
   }
 
   // --- Bilingual Translation Formatters (必ず母国語 & 英語) ---
+  // 🛡️ 英語訳フォールバック補完（先生モード＆非英語生徒で「生徒の言語＋英語」を100%表示するため）
+  function getFallbackEnglishMeaning(jpWord) {
+    const cleanW = (jpWord || '').replace(/<[^>]+>/g, '').replace(/[（(][^）)]*[）)]/g, '').trim();
+    if (!cleanW) return '';
+    const isValidEn = (str) => !!(str && typeof str === 'string' && /[A-Za-z]/.test(str) && !/[\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF]/.test(str));
+    try {
+      if (window.SmartDictionary && typeof window.SmartDictionary.lookupLocal === 'function') {
+        const hit = window.SmartDictionary.lookupLocal(cleanW);
+        if (hit) {
+          const m = Array.isArray(hit.m) ? hit.m.slice(0, 2).join(', ') : (hit.en || hit.meaning || '');
+          if (isValidEn(m)) return m;
+        }
+      }
+    } catch (e) {}
+    try {
+      const seedHit = (window.INITIAL_VOCAB_DATA || []).find(c => c && c.word === cleanW && c.meaning && isValidEn(c.meaning.en));
+      if (seedHit) return seedHit.meaning.en;
+    } catch (e) {}
+    try {
+      const dictMatch = (window.DICT_DATA || []).find(d => d && d.w === cleanW) || (window.JLPT_VOCAB_ALL || []).find(d => d && (d.word === cleanW || d.w === cleanW));
+      if (dictMatch) {
+        const m = Array.isArray(dictMatch.m) ? dictMatch.m.slice(0, 2).join(', ')
+          : (Array.isArray(dictMatch.meanings) ? dictMatch.meanings.slice(0, 2).join(', ') : (dictMatch.en || ''));
+        if (isValidEn(m)) return m;
+      }
+    } catch (e) {}
+    return '';
+  }
+
   function getBilingualMeaning(meaningObj, lang, cardWord) {
     if (!meaningObj) return '—';
     const targetLang = lang || currentLang;
@@ -6008,24 +6037,19 @@
     };
     nativeMeaning = cleanDistinction(nativeMeaning);
     enMeaning = cleanDistinction(enMeaning);
+
+    // 日本語が英語欄に誤混入していた場合はクリアして辞書から正規英語訳を補完
+    if (enMeaning && /[\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF]/.test(enMeaning)) {
+      enMeaning = '';
+    }
+    if (!enMeaning && cardWord) {
+      enMeaning = getFallbackEnglishMeaning(cardWord);
+    }
     if (!nativeMeaning) {
       nativeMeaning = enMeaning || cardWord || '';
     }
     if (!enMeaning) {
       enMeaning = cardWord || '';
-    }
-
-    // 英語訳が空の場合、辞書・JLPTマスターから自動補完
-    if (!enMeaning && cardWord) {
-      const cleanW = (cardWord || '').replace(/<[^>]+>/g, '').trim();
-      const dictMatch = (window.DICT_DATA || []).find(d => d.w === cleanW) || (window.JLPT_VOCAB_ALL || []).find(d => d.word === cleanW || d.w === cleanW);
-      if (dictMatch) {
-        if (Array.isArray(dictMatch.m) && dictMatch.m.length) {
-          enMeaning = dictMatch.m.slice(0, 2).join(', ');
-        } else if (Array.isArray(dictMatch.meanings) && dictMatch.meanings.length) {
-          enMeaning = dictMatch.meanings.slice(0, 2).join(', ');
-        }
-      }
     }
 
     // If native meaning is missing or identical to English, attempt fallback dictionary lookup
@@ -6438,7 +6462,7 @@
   // --- Data Loading & Persistence ---
   function initData() {
     // Master data version check to ensure newly added cards & furigana updates are immediately visible
-    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261206_0136';
+    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261206_0145';
     const savedVersion = localStorage.getItem('haku_vocab_version');
 
     // 🛡️ Active Auto-Heal: Purge/clean any cards in localStorage where meaning was polluted with "vs" distinction
@@ -8079,6 +8103,16 @@
         if (vAdm && !vAdm.classList.contains('hidden')) {
           switchView('flashcards');
         }
+      }
+    }
+    const headerTeacherBtn = document.getElementById('userBtn');
+    if (headerTeacherBtn) {
+      if (isTeacher) {
+        headerTeacherBtn.classList.remove('hidden');
+        headerTeacherBtn.classList.add('flex');
+      } else {
+        headerTeacherBtn.classList.add('hidden');
+        headerTeacherBtn.classList.remove('flex');
       }
     }
 
@@ -10826,9 +10860,12 @@
         enMeaning = card.meanings.join(', ');
       }
 
-      // Safeguard: Ensure enMeaning is NEVER Japanese kanji/kana
+      // Safeguard: Ensure enMeaning is NEVER Japanese kanji/kana, and auto-fill from dictionary if missing
       if (enMeaning && /[\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF]/.test(enMeaning)) {
         enMeaning = '';
+      }
+      if (!enMeaning) {
+        enMeaning = getFallbackEnglishMeaning(jpWord);
       }
 
       // If nativeMeaning is missing or identical to English, search fallback dictionary
@@ -10837,8 +10874,7 @@
         if (fallback) nativeMeaning = fallback;
       }
 
-      // 🛡️ 表裏整合ガード: 日本語モード（先生等）や英語モード、または母国語が日本語と同一漢字の場合（料理、旅行等）は、
-      // 表面に必ず英語（enMeaning）を最優先表示して「日本語のまま」になる現象を完全に防止！
+      // 🛡️ 先生モード＆非英語生徒: 常に「英語 (上段サブ) ＋ 生徒の言語 (メイン)」の両方を表示する
       const isNativeIdenticalToJp = nativeMeaning && (nativeMeaning === jpWord || (!/[\uAC00-\uD7AF\u3040-\u309F\u30A0-\u30FF]/.test(nativeMeaning) && nativeMeaning === jpWord));
 
       if (targetLang === 'ja' || targetLang === 'en' || !nativeMeaning || nativeMeaning === enMeaning || isNativeIdenticalToJp) {
@@ -10856,7 +10892,7 @@
           document.getElementById('frontReading').classList.add('hidden');
         }
       } else {
-        // Non-English student with distinct native translation (e.g. Korean 요리, French, etc.):
+        // Non-English student with distinct native translation (e.g. Chinese 我很好, Korean 요리, French, etc.):
         // Show Native language prominently AND English together!
         document.getElementById('frontWord').textContent = nativeMeaning;
         document.getElementById('frontWord').className = 'text-2xl sm:text-3xl font-extrabold text-darkNavyText tracking-tight leading-snug';
@@ -12607,9 +12643,22 @@
     const container = document.getElementById('adminStudentList');
     const targetSelect = document.getElementById('adminTargetStudent');
 
+    // Populate Quick Student Switcher at top of Teacher Dashboard Manager
+    const quickSwitchSelect = document.getElementById('adminQuickSwitchStudent');
+    if (quickSwitchSelect) {
+      const curSid = currentStudent ? currentStudent.id : 'haku';
+      let swHtml = `<option value="haku" ${(curSid === 'haku' || curSid === 'admin') ? 'selected' : ''}>🌸 ハク先生のみ（生徒未選択）</option>`;
+      students.filter(s => s.id !== 'haku' && s.id !== 'admin').forEach(st => {
+        swHtml += `<option value="${st.id}" ${st.id === curSid ? 'selected' : ''}>${st.id}: ${st.name} [${(st.lang || 'en').toUpperCase()}]</option>`;
+      });
+      quickSwitchSelect.innerHTML = swHtml;
+      quickSwitchSelect.value = curSid;
+    }
+
     // Populate Target Student dropdown for adding cards
     if (targetSelect) {
-      const currentSelected = targetSelect.value || 'all';
+      const curSid = (currentStudent && currentStudent.id !== 'haku' && currentStudent.id !== 'admin') ? currentStudent.id : 'all';
+      const currentSelected = (targetSelect.dataset.userPicked === '1' && targetSelect.value) ? targetSelect.value : curSid;
       let optionsHtml = `<option value="all">全員共有デッキ (All Students)</option>`;
       students.filter(s => s.id !== 'haku' && s.id !== 'admin').forEach(st => {
         optionsHtml += `<option value="${st.id}">[${st.id}] ${st.name} (${st.lang})</option>`;
@@ -14439,14 +14488,48 @@
       });
     }
 
-    // Login modal toggles
-    document.getElementById('userBtn').addEventListener('click', () => {
-      if (window.AppAuth && typeof window.AppAuth.openLoginModal === 'function') {
-        window.AppAuth.openLoginModal();
-      } else {
-        document.getElementById('loginModal').classList.remove('hidden');
-      }
-    });
+    // Teacher Dashboard & Student Manager header icon button (先生専用・押すと生徒切替＆マイリスト追加管理画面を開く)
+    const userBtnEl = document.getElementById('userBtn');
+    if (userBtnEl) {
+      userBtnEl.addEventListener('click', () => {
+        const isTeacherNow = (window.AppAuth && typeof window.AppAuth.isTeacher === 'function')
+          ? window.AppAuth.isTeacher()
+          : !!(currentStudent && (currentStudent.id === 'haku' || currentStudent.id === 'admin'));
+        if (isTeacherNow) {
+          const vAdm = document.getElementById('viewAdmin');
+          if (vAdm && !vAdm.classList.contains('hidden')) {
+            switchView('flashcards');
+          } else {
+            switchView('admin');
+          }
+        }
+      });
+    }
+
+    // Teacher Manager: Quick Student Switcher synced with Global Teacher Bar & Target Student
+    const adminQuickSwitchEl = document.getElementById('adminQuickSwitchStudent');
+    if (adminQuickSwitchEl) {
+      adminQuickSwitchEl.addEventListener('change', (e) => {
+        const sid = e.target.value;
+        const targetSel = document.getElementById('adminTargetStudent');
+        if (targetSel) {
+          targetSel.dataset.userPicked = '0';
+          targetSel.value = (sid && sid !== 'haku' && sid !== 'admin') ? sid : 'all';
+        }
+        if (window.AppAuth && typeof window.AppAuth.switchTeacherTargetStudent === 'function') {
+          window.AppAuth.switchTeacherTargetStudent(sid);
+        } else {
+          const found = students.find(s => s.id === sid);
+          if (found) setStudent(found);
+        }
+      });
+    }
+    const adminTargetSelEl = document.getElementById('adminTargetStudent');
+    if (adminTargetSelEl) {
+      adminTargetSelEl.addEventListener('change', () => {
+        adminTargetSelEl.dataset.userPicked = '1';
+      });
+    }
 
     document.getElementById('btnLoginCancel').addEventListener('click', () => {
       document.getElementById('loginModal').classList.add('hidden');

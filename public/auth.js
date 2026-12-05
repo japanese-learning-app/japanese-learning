@@ -794,15 +794,9 @@
       bar.innerHTML = `
         <div style="max-width:1240px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <span style="font-weight:800; background:rgba(255,255,255,0.16); padding:3px 9px; border-radius:999px; font-size:11.5px; white-space:nowrap;">
-              ${previewOn ? '👁️ 生徒目線プレビュー中（先生機能を一時隠しています）' : '🌸 ハク先生ログイン維持中'}
-            </span>
-            <label style="display:inline-flex; align-items:center; gap:6px; font-weight:700; white-space:nowrap;">
-              <span>🎓 授業・確認する生徒：</span>
-              <select id="gtb-student-select" onchange="window.AppAuth.switchTeacherTargetStudent(this.value)" style="background:#FFFFFF; color:#0F172A; border:1.5px solid #7DD3FC; border-radius:8px; padding:3px 8px; font-size:12px; font-weight:800; cursor:pointer; outline:none;">
-                ${optionsHtml}
-              </select>
-            </label>
+            <select id="gtb-student-select" aria-label="生徒を選択" onchange="window.AppAuth.switchTeacherTargetStudent(this.value)" style="background:#FFFFFF; color:#0F172A; border:1.5px solid #7DD3FC; border-radius:8px; padding:3px 10px; font-size:12px; font-weight:800; cursor:pointer; outline:none;">
+              ${optionsHtml}
+            </select>
           </div>
           <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
             ${!previewOn ? `
@@ -810,9 +804,6 @@
                 🌸 先生ダッシュボード${greenPillHtml}
               </a>
             ` : ''}
-            <button type="button" id="gtb-toggle-preview-btn" onclick="window.AppAuth.toggleStudentViewPreview()" style="background:${previewOn ? '#FEF08A' : 'rgba(255,255,255,0.16)'}; color:${previewOn ? '#78350F' : '#FFFFFF'}; border:1px solid ${previewOn ? '#FDE047' : 'rgba(255,255,255,0.35)'}; border-radius:999px; padding:4px 11px; font-size:11.5px; font-weight:800; cursor:pointer; white-space:nowrap;">
-              ${previewOn ? '🌸 1クリックで先生画面に戻る' : '👁️ 生徒目線で見る'}
-            </button>
             ${(!previewOn && !isFlashcardPage) ? `
               <a href="mypage.html?tab=review" id="gtb-lesson-hub-link" style="background:#FDF2F8; color:#9D174D; border:1px solid #FBCFE8; border-radius:999px; padding:4px 10px; font-size:11.5px; font-weight:800; text-decoration:none; white-space:nowrap;">
                 📒 復習・板書
@@ -835,17 +826,27 @@
 
       this.renderGlobalTeacherBar();
 
-      // 1. フラッシュカード用バッジ (headerStudentBadge)
+      // 1. フラッシュカード用バッジ (headerStudentBadge) ＆ 先生ダッシュボード管理ボタン (userBtn)
       const fcBadge = document.getElementById('headerStudentBadge');
       if (fcBadge) {
         if (s) {
           if (isTeacher) {
-            fcBadge.textContent = isTargetStudent ? `🌸先生 ➔ ${s.name}` : 'ハク先生 🌸';
+            fcBadge.textContent = isTargetStudent ? `🌸 ${s.name}` : 'ハク先生 🌸';
           } else {
             fcBadge.textContent = `Student: ${s.name}`;
           }
         } else {
           fcBadge.textContent = 'Student: Guest';
+        }
+      }
+      const fcTeacherBtn = document.getElementById('userBtn');
+      if (fcTeacherBtn && document.getElementById('viewFlashcards')) {
+        if (isTeacher) {
+          fcTeacherBtn.classList.remove('hidden');
+          fcTeacherBtn.classList.add('flex');
+        } else {
+          fcTeacherBtn.classList.add('hidden');
+          fcTeacherBtn.classList.remove('flex');
         }
       }
 

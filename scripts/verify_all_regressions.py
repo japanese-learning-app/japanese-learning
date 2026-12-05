@@ -549,16 +549,18 @@ window.addEventListener('load', function() {
       out.details.noReferrer = !!(refMeta && refMeta.content === 'no-referrer');
       var fw = document.getElementById('frontWord');
       out.details.frontWord = fw ? fw.textContent.trim() : '';
+      // Default is now reverse mode (Native/English front -> Japanese back; FIX-047)
+      // Initial state (non-Japanese front): speaker button MUST be hidden
       var spFront = document.getElementById('btnSpeakFront');
-      out.details.frontSpeakVisibleNormal = !!(spFront && !spFront.classList.contains('hidden'));
+      out.details.frontSpeakHiddenInReverse = !!(spFront && spFront.classList.contains('hidden'));
 
-      // Toggle reverse mode (non-Japanese front) -> speaker button MUST hide
+      // Toggle to Japanese front -> speaker button MUST appear, then toggle back -> MUST hide again
       var revBtn = document.getElementById('btnToggleReverse');
       if (revBtn) {
         revBtn.click();
-        out.details.frontSpeakHiddenInReverse = !!(spFront && spFront.classList.contains('hidden'));
+        out.details.frontSpeakVisibleNormal = !!(spFront && !spFront.classList.contains('hidden'));
         revBtn.click();
-        out.details.frontSpeakRestoredNormal = !!(spFront && !spFront.classList.contains('hidden'));
+        out.details.frontSpeakRestoredNormal = !!(spFront && spFront.classList.contains('hidden'));
       } else {
         out.details.reverseBtnMissing = true;
       }
@@ -580,9 +582,10 @@ window.addEventListener('load', function() {
       if (navMylist) navMylist.click();
       out.details.mylistRendered = !document.getElementById('viewMylist').classList.contains('hidden');
       out.details.r2ManifestCount = (window.R2_TTS_SET && window.R2_TTS_SET.size) ? window.R2_TTS_SET.size : 0;
+      var bwEl = document.getElementById('backWordHeader');
       var frEl = document.getElementById('frontReading');
-      var r2ProbeText = (frEl && frEl.textContent.trim()) ? frEl.textContent.trim().replace(/^[（\(\[【](.*?)[）\)\]】]$/, '$1').split(/[/／・]/)[0].trim() : out.details.frontWord;
-      out.details.r2SampleUrl = (typeof window.getR2OfficialTtsUrl === 'function' && r2ProbeText) ? (window.getR2OfficialTtsUrl(r2ProbeText) || window.getR2OfficialTtsUrl(out.details.frontWord)) : null;
+      var jpProbe = (bwEl && bwEl.textContent.trim()) ? bwEl.textContent.trim() : ((frEl && frEl.textContent.trim()) ? frEl.textContent.trim().replace(/^[（\(\[【](.*?)[）\)\]】]$/, '$1').split(/[/／・]/)[0].trim() : out.details.frontWord);
+      out.details.r2SampleUrl = (typeof window.getR2OfficialTtsUrl === 'function' && jpProbe) ? (window.getR2OfficialTtsUrl(jpProbe) || window.getR2OfficialTtsUrl(out.details.frontWord)) : null;
     } catch (ex) {
       out.errors.push('E2E exception: ' + String(ex));
     }
@@ -2030,6 +2033,27 @@ window.addEventListener('load', function() {
         fail("G30: 全15ステージ・全73レッスン確定カリキュラム＆実FC全83デッキ(#00〜#82)100%連動保護 (FIX-046)", "; ".join(g30_issues[:5]))
     else:
         ok("G30: 全15ステージ(Pre〜Stage 14)・全73レッスン確定カリキュラム＆実FC全83デッキ(#00〜#82)100%連動・全6効率順再編保護 (FIX-046) OK")
+
+    # -----------------------------------------------------------------
+    # [G31] 先生バー極限シンプル化・右上先生ダッシュボード管理画面統合・デフォルト裏面(外国語表面)・先生モード母国語+英語100%保証 (FIX-047)
+    # -----------------------------------------------------------------
+    g31_issues = []
+    _auth_txt31 = read_text('auth.js')
+    for _removed_gtb in ('ハク先生ログイン維持中', '授業・確認する生徒：', 'id="gtb-toggle-preview-btn"'):
+        if _removed_gtb in _auth_txt31:
+            g31_issues.append(f"auth.js の先生バーに廃止済みの冗長UI '{_removed_gtb}' が残存しています")
+    if 'id="userBtn"' not in index_html or 'data-lucide="layout-dashboard"' not in index_html:
+        g31_issues.append("index.html の右上 #userBtn が先生ダッシュボードアイコン(layout-dashboard)になっていません")
+    if 'id="adminQuickSwitchStudent"' not in index_html:
+        g31_issues.append("index.html の先生管理画面(#viewAdmin)に生徒クイック選択(#adminQuickSwitchStudent)が欠落しています")
+    if 'let isReverseMode = true;' not in app_js:
+        g31_issues.append("js/app.js のフラッシュカード初期状態がデフォルト裏面(isReverseMode = true)になっていません")
+    if 'function getFallbackEnglishMeaning(' not in app_js:
+        g31_issues.append("js/app.js に先生モード＆非英語生徒向け英語訳自動補完(getFallbackEnglishMeaning)が欠落しています")
+    if g31_issues:
+        fail("G31: 先生バー簡素化・右上先生管理ボタン統合・デフォルト裏面・母国語+英語100%保証 (FIX-047)", "; ".join(g31_issues[:5]))
+    else:
+        ok("G31: 先生バー極限シンプル化(維持中/ラベル/生徒目線ボタン撤去)・右上先生ダッシュボード管理画面(生徒選択+マイリスト追加統合)・初期裏面デフォルト・母国語+英語100%補完 (FIX-047) OK")
 
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)

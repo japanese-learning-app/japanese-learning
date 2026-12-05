@@ -1,7 +1,7 @@
 {
   "version": "2026-12-06",
-  "min_protected_fixes": 46,
-  "min_regression_checks": 59,
+  "min_protected_fixes": 47,
+  "min_regression_checks": 60,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -280,6 +280,12 @@
       "category": "全15ステージ(Pre〜Stage 14)・全73レッスン確定カリキュラム刷新＆実フラッシュカード全83デッキ(#00〜#82)100%正確連動",
       "requirement": "①textbooks.html(およびpublic同期)を全15ステージ(Pre-Stage＋Stage 1〜6 N5全37課＋Stage 7〜14 N4全36課＝全73レッスン)へ確定刷新し、6大効率再編(①様態〜そう[11-2]と伝聞〜そうだ[12-4]の6課分離、②用途〜のに[11-4]と逆接〜のに×はずだ[12-3]の分離、③〜てみます＆感情原因〜て/でのStage 7-4前倒し、④〜ながら/〜し[7-3]と授受専用Stage 8の独立、⑤受身・使役専用Stage 13と敬語Stage 14の分離、⑥〜んです×〜のでのStage 7-1同時導入)を永久保護すること。②全73レッスンのFC番号をjs/data.jsの実セクション#00〜#82(全83デッキ・1,901語)と100%ズレなく連動させ、app.html(およびpublic)の表記も全73レッスンへ同期すること",
       "automated_check": "verify_all_regressions.py:G30"
+    },
+    {
+      "id": "FIX-047",
+      "category": "先生バー極限シンプル化・右上先生ダッシュボード管理画面統合・初期裏面(外国語表面)デフォルト化・先生モード母国語+英語100%保証",
+      "requirement": "①auth.jsの先生バーから『🌸 ハク先生ログイン維持中』『🎓 授業・確認する生徒：』『👁️ 生徒目線で見る』ボタンを撤去し、生徒選択ドロップダウン＋先生ダッシュボード＋ログアウトのスリム構成にすること。②index.html右上の生徒ログインボタンを廃止し、先生ログイン時のみ表示される先生ダッシュボード管理アイコン(layout-dashboard)へ変更して、1クリックで生徒選択(#adminQuickSwitchStudent)＋生徒マイリスト一括追加管理画面(#viewAdmin)を開けるようにすること（生徒はホームのログインをそのまま引き継ぎ非表示）。③フラッシュカードの初期表示をデフォルト裏面（外国語表面→日本語裏面: isReverseMode=true）にすること。④getFallbackEnglishMeaning()導入とgetBilingualMeaning()修正により、先生モードおよび非英語生徒でカード表面・意味・例文訳に必ず『生徒の言語＋英語』を併記し、関連語・ニュアンス欄は生徒の言語で維持すること",
+      "automated_check": "verify_all_regressions.py:G31"
     }
   ]
 }
