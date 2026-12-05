@@ -2074,7 +2074,7 @@ window.addEventListener('load', function() {
                 g32_issues.append(f"パターンA必須補完語 '{_key_w32}' が js/data.js に存在しません")
     except Exception as _ex32:
         g32_issues.append(f"js/data.js JSON 解析エラー: {_ex32}")
-    for _tok32 in ("title: '初級 52-64'", "title: '初級 65-80'", "title: '初級 81-96'", "num: 96, title: '【N4カタカナ総仕上げ】"):
+    for _tok32 in ("title: 'N5 総復習 52–64'", "title: 'N4 本編 65–80'", "title: 'N4 総復習 81–96'", "num: 96, title: 'N4 カタカナ'"):
         if _tok32 not in app_js:
             g32_issues.append(f"js/app.js に新フォルダ/カタログ定義 '{_tok32}' が欠落しています")
     try:
@@ -2204,6 +2204,62 @@ window.addEventListener('load', function() {
         fail("G35: JLPT N5〜N1全5レベル完全精査＆N5+N4約1,707語網羅＆全例文11言語辞書100%網羅 (FIX-051)", "; ".join(g35_issues[:5]))
     else:
         ok(f"G35: JLPT全5レベル完全精査({_g35_counts}, N5+N4={_n5n4_tot35}語・重複/誤訳/昭和語/ルビ誤り0件・全5カード画面11言語辞書＆R2連動・全11言語パック網羅同期) (FIX-051) OK")
+
+    # -----------------------------------------------------------------
+    # [G36] 通常フラッシュカードのフォルダ・全97単元タイトルのシンプル化＆6言語訳完全同期＆2行見切れゼロ表示 (FIX-052)
+    # -----------------------------------------------------------------
+    g36_issues = []
+    _g36_folder_titles = [
+        "title: 'N5 基本 1–10'",
+        "title: 'N5 日常 11–20'",
+        "title: 'N5 会話 21–30'",
+        "title: 'N5 動詞 31–51'",
+        "title: 'N5 総復習 52–64'",
+        "title: 'N4 本編 65–80'",
+        "title: 'N4 総復習 81–96'",
+    ]
+    _g36_app_pub = read_text('public/js/app.js')
+    if app_js != _g36_app_pub:
+        g36_issues.append("js/app.js と public/js/app.js が不一致です")
+    for _ft36 in _g36_folder_titles:
+        if _ft36 not in app_js:
+            g36_issues.append(f"js/app.js にシンプル化済みフォルダタイトル {_ft36} がありません")
+    for _bad36 in ('simple phrase', 'あいづち/接続し', '대명사 및家族', '未習N4名詞', '【N4カタカナ総仕上げ】', "title: '初級 65-80'", "title: '初級 81-96'"):
+        if _bad36 in app_js:
+            g36_issues.append(f"js/app.js に旧・誤記タイトル '{_bad36}' が残存しています")
+    for _tb36_lbl, _tb36_src in (('textbooks.html', read_text('textbooks.html')), ('public/textbooks.html', read_text('public/textbooks.html'))):
+        if 'FC #01 (simple phrase)' in _tb36_src:
+            g36_issues.append(f"{_tb36_lbl} に旧表記 'FC #01 (simple phrase)' が残存しています")
+    # Verify all 97 SECTION_TRANSLATIONS keys (0..96) exist and #77/#80/#96 match updated units
+    _m_st36 = re.search(r'const SECTION_TRANSLATIONS\s*=\s*\{(.*?)\n  \};', app_js, re.S)
+    if not _m_st36:
+        g36_issues.append("js/app.js に SECTION_TRANSLATIONS が見つかりません")
+    else:
+        _st_body36 = _m_st36.group(1)
+        _st_keys36 = {int(k) for k in re.findall(r'^\s*(\d+)\s*:\s*\{', _st_body36, re.M)}
+        if _st_keys36 != set(range(97)):
+            g36_issues.append(f"SECTION_TRANSLATIONS のキーが 0..96 完全網羅ではありません (欠落: {sorted(set(range(97)) - _st_keys36)[:8]})")
+        for _chk36 in ('0: { en: "Classroom Words"', '1: { en: "Basic Phrases"', '77: { en: "Hearsay & Guessing"', '80: { en: "Keigo (Polite Japanese)"', '96: { en: "N4 Katakana"'):
+            if _chk36 not in _st_body36:
+                g36_issues.append(f"SECTION_TRANSLATIONS に正確な訳 '{_chk36}' がありません")
+    # Verify 2-line folder & unit display in createFolderElement + index.html title
+    if 'folderSubText' not in app_js or 'secSubText' not in app_js:
+        g36_issues.append("js/app.js に2行クリーン表示(folderSubText/secSubText)が欠落しています")
+    for _ix36_lbl, _ix36_src in (('index.html', read_text('index.html')), ('public/index.html', read_text('public/index.html'))):
+        if '<title>フラッシュカード | Japanese Flashcards</title>' not in _ix36_src:
+            g36_issues.append(f"{_ix36_lbl} の <title> が更新されていません")
+    # Verify js/data.js <-> public/js/data.js synced with clean section_title & folder_name
+    _d36 = read_text('js/data.js')
+    _dp36 = read_text('public/js/data.js')
+    if _d36 != _dp36:
+        g36_issues.append("js/data.js と public/js/data.js が不一致です")
+    for _dtok36 in ('"section_title": "授業のことば"', '"section_title": "基本フレーズ"', '"section_title": "N4 カタカナ"', '"folder_name": "N5 基本 1–10"', '"folder_name": "N4 本編 65–80"', '"folder_name": "N4 総復習 81–96"'):
+        if _dtok36 not in _d36:
+            g36_issues.append(f"js/data.js に刷新済みタイトル {_dtok36} が反映されていません")
+    if g36_issues:
+        fail("G36: 通常フラッシュカード全7フォルダ・全97単元タイトルのシンプル化＆6言語訳完全同期＆2行クリーン表示 (FIX-052)", "; ".join(g36_issues[:5]))
+    else:
+        ok("G36: 通常フラッシュカード全7フォルダ(N5基本〜N4総復習)・全97単元タイトル・全97件6言語訳(0..96)・2行見切れゼロ表示・js/data.js＆public完全同期 (FIX-052) OK")
 
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)

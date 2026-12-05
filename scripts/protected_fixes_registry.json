@@ -1,7 +1,7 @@
 {
   "version": "2026-12-06",
-  "min_protected_fixes": 51,
-  "min_regression_checks": 64,
+  "min_protected_fixes": 52,
+  "min_regression_checks": 65,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -310,6 +310,12 @@
       "category": "JLPT N5〜N1全5レベル専用フラッシュカード完全精査・誤訳/重複/昭和語/センシティブ根絶・N5+N4約1,707語完全網羅・レベル別例文＆ルビ精査・全例文単語の11言語辞書100%網羅",
       "requirement": "①JLPT N5(863語)+N4(844語)=計1,707語へ現代・実用重要語を拡充し、N3(1,923語)・N2(3,521語)・N1(3,676語)を含む全5レベル計10,827語の重複・誤訳(せっけん=economy/伯父=grandfather/角すみ=horn/そっと=face of the earth/人前=portion/灰=puckery juice/重なる=main/TODO/vulgar/政治/犯罪/昭和語/当て字/英訳内漢字混入)およびルビ誤り(カタカナ混入・同一かなルビ・一点物/家か/土ど等)を0件に根治すること。②database/jlpt_vocab_all.js・dict_examples_map.js・全5レベルのjlpt_n*_vocab_cards.html(11言語内蔵辞書ポップアップ＆R2優先再生＆正確語数/カテゴリ数)・jlpt_practice.html・index.html・js/app.jsおよび全public/ミラーを完全同期すること。③全5レベル全例文・見出し語の全14,011形態素を内蔵辞書(dictionary_data.js/dict_shards/全10言語パック計11言語)へ100.0%網羅追加し未収録0件を維持すること",
       "automated_check": "verify_all_regressions.py:G35"
+    },
+    {
+      "id": "FIX-052",
+      "category": "通常フラッシュカード全7フォルダ・全97単元タイトルのシンプル化＆6言語訳(0..96)完全同期＆2行見切れゼロ表示",
+      "requirement": "①js/app.js(およびpublic/js/app.js)のFOLDER_CONFIGS全7フォルダをレベル・範囲が一目で分かるシンプル表記(N5 基本 1–10 / N5 日常 11–20 / N5 会話 21–30 / N5 動詞 31–51 / N5 総復習 52–64 / N4 本編 65–80 / N4 総復習 81–96)へ刷新し、N4フォルダに『初級』と付いていた混乱を解消すること。②MASTER_SECTIONS_CATALOG全97単元(#0〜#96)の混在英語・誤記・長すぎる講師用語(simple phrase / 接続し / 대명사 및家族 / 未習N4名詞 / 【N4カタカナ総仕上げ】等)を廃止してシンプル統一表記へ刷新し、SECTION_TRANSLATIONS全97件(0..96×6言語)のズレ(#77〜#82誤訳・#83〜#96欠落)を100%解消すること。③サイドバーフォルダ・単元一覧を2行レイアウト(1行目:日本語太字＋語数、2行目:言語別サブタイトル)へ改善して『...』見切れを0件にし、js/data.js(既存ID card_0001〜card_2217無傷)・index.html・textbooks.htmlおよび全public/ミラーを完全同期すること",
+      "automated_check": "verify_all_regressions.py:G36"
     }
   ]
 }

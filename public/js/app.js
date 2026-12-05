@@ -6462,7 +6462,7 @@
   // --- Data Loading & Persistence ---
   function initData() {
     // Master data version check to ensure newly added cards & furigana updates are immediately visible
-    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261206_0302';
+    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261206_0312';
     const savedVersion = localStorage.getItem('haku_vocab_version');
 
     // 🛡️ Active Auto-Heal: Purge/clean any cards in localStorage where meaning was polluted with "vs" distinction
@@ -7096,210 +7096,210 @@
   const FOLDER_CONFIGS = [
     {
       id: 'folder_1',
-      title: '初級 1-10',
-      desc: '挨拶・身の回り・家族・場所・体・数字',
+      title: 'N5 基本 1–10',
+      desc: 'あいさつ・身の回り・家族・場所・数字',
       range: [1, 10],
-      badge: 'STAGE 1',
+      badge: 'N5 ①',
       trans: {
-        en: 'Beginner 1-10',
-        zh_TW: '初級 1-10',
-        zh_CN: '初级 1-10',
-        ko: '초급 1-10',
-        zh_HK: '初級 1-10',
-        fr: 'Débutant 1-10'
+        en: 'N5 Basics 1–10',
+        zh_TW: 'N5 基礎 1–10',
+        zh_CN: 'N5 基础 1–10',
+        ko: 'N5 기초 1–10',
+        zh_HK: 'N5 基礎 1–10',
+        fr: 'N5 Bases 1–10'
       }
     },
     {
       id: 'folder_2',
-      title: '初級 11-20',
-      desc: '日時・数え方・動詞・食べ物・する動詞',
+      title: 'N5 日常 11–20',
+      desc: '日付・時間・数え方・食べ物・基本動詞',
       range: [11, 20],
-      badge: 'STAGE 2',
+      badge: 'N5 ②',
       trans: {
-        en: 'Beginner 11-20',
-        zh_TW: '初級 11-20',
-        zh_CN: '初级 11-20',
-        ko: '초급 11-20',
-        zh_HK: '初級 11-20',
-        fr: 'Débutant 11-20'
+        en: 'N5 Daily Life 11–20',
+        zh_TW: 'N5 日常 11–20',
+        zh_CN: 'N5 日常 11–20',
+        ko: 'N5 일상 11–20',
+        zh_HK: 'N5 日常 11–20',
+        fr: 'N5 Quotidien 11–20'
       }
     },
     {
       id: 'folder_3',
-      title: '初級 21-30',
-      desc: '会話・形容詞・予定・天気・電車・て形',
+      title: 'N5 会話 21–30',
+      desc: '形容詞・色・天気・お出かけ・て形',
       range: [21, 30],
-      badge: 'STAGE 3',
+      badge: 'N5 ③',
       trans: {
-        en: 'Beginner 21-30',
-        zh_TW: '初級 21-30',
-        zh_CN: '初级 21-30',
-        ko: '초급 21-30',
-        zh_HK: '初級 21-30',
-        fr: 'Débutant 21-30'
+        en: 'N5 Expressions 21–30',
+        zh_TW: 'N5 會話 21–30',
+        zh_CN: 'N5 会话 21–30',
+        ko: 'N5 회화 21–30',
+        zh_HK: 'N5 會話 21–30',
+        fr: 'N5 Expressions 21–30'
       }
     },
     {
       id: 'folder_4',
-      title: '初級 31-51',
-      desc: 'て形応用・動詞4/5・病気・ない形・可能形・た形',
+      title: 'N5 動詞 31–51',
+      desc: 'て形・ない形・可能形・た形・体調',
       range: [31, 51],
-      badge: 'STAGE 4-5',
+      badge: 'N5 ④',
       trans: {
-        en: 'Beginner 31-51',
-        zh_TW: '初級 31-51',
-        zh_CN: '初级 31-51',
-        ko: '초급 31-51',
-        zh_HK: '初級 31-51',
-        fr: 'Débutant 31-51'
+        en: 'N5 Verb Forms 31–51',
+        zh_TW: 'N5 動詞變化 31–51',
+        zh_CN: 'N5 动词变化 31–51',
+        ko: 'N5 동사 활용 31–51',
+        zh_HK: 'N5 動詞變化 31–51',
+        fr: 'N5 Verbes 31–51'
       }
     },
     {
       id: 'folder_5',
-      title: '初級 52-64',
-      desc: 'て形応用・街と移動・JLPT N5完全網羅＆カタカナ特訓',
+      title: 'N5 総復習 52–64',
+      desc: '街・道案内・N5総まとめ・カタカナ',
       range: [52, 64],
-      badge: 'STAGE 6・N5完',
+      badge: 'N5 完',
       trans: {
-        en: 'Beginner 52-64 (Stage 6 & N5 Complete)',
-        zh_TW: '初級 52-64（Stage 6・N5完全制霸）',
-        zh_CN: '初级 52-64（Stage 6・N5完全制霸）',
-        ko: '초급 52-64 (Stage 6·N5 완전 정복)',
-        zh_HK: '初級 52-64（Stage 6・N5完全制霸）',
-        fr: 'Débutant 52-64 (Stage 6 & N5 Complet)'
+        en: 'N5 Review 52–64',
+        zh_TW: 'N5 總複習 52–64',
+        zh_CN: 'N5 总复习 52–64',
+        ko: 'N5 총복습 52–64',
+        zh_HK: 'N5 總複習 52–64',
+        fr: 'N5 Révision 52–64'
       }
     },
     {
       id: 'folder_6',
-      title: '初級 65-80',
-      desc: 'Stage 7〜14 本編連動（感情・授受・自他動詞・条件・様態・意向・伝聞・受身・使役・敬語）',
+      title: 'N4 本編 65–80',
+      desc: '感情・授受・自他動詞・条件・受身・使役・敬語',
       range: [65, 80],
-      badge: 'STAGE 7-14',
+      badge: 'N4 ①',
       trans: {
-        en: 'Intermediate Prep 65-80 (Stages 7-14)',
-        zh_TW: '初中級 65-80（Stage 7-14）',
-        zh_CN: '初中级 65-80（Stage 7-14）',
-        ko: '초중급 65-80 (Stage 7-14)',
-        zh_HK: '初中級 65-80（Stage 7-14）',
-        fr: 'Intermédiaire 65-80 (Stages 7-14)'
+        en: 'N4 Core 65–80',
+        zh_TW: 'N4 主修 65–80',
+        zh_CN: 'N4 主修 65–80',
+        ko: 'N4 핵심 65–80',
+        zh_HK: 'N4 主修 65–80',
+        fr: 'N4 Essentiel 65–80'
       }
     },
     {
       id: 'folder_7',
-      title: '初級 81-96',
-      desc: 'JLPT N4未習語彙・必須動詞/形容詞/副詞・カタカナ完全制覇',
+      title: 'N4 総復習 81–96',
+      desc: 'N4 動詞・形容詞・名詞・副詞・カタカナ',
       range: [81, 96],
-      badge: 'N4完全制覇',
+      badge: 'N4 完',
       trans: {
-        en: 'JLPT N4 Complete Mastery 81-96',
-        zh_TW: 'JLPT N4完全制霸 81-96',
-        zh_CN: 'JLPT N4完全制霸 81-96',
-        ko: 'JLPT N4 완전 정복 81-96',
-        zh_HK: 'JLPT N4完全制霸 81-96',
-        fr: 'Maîtrise Complète JLPT N4 81-96'
+        en: 'N4 Review 81–96',
+        zh_TW: 'N4 總複習 81–96',
+        zh_CN: 'N4 总复习 81–96',
+        ko: 'N4 총복습 81–96',
+        zh_HK: 'N4 總複習 81–96',
+        fr: 'N4 Révision 81–96'
       }
     }
   ];
 
-  // Master Catalog of all 44 curriculum units (0 to 43) to guarantee 100% availability
+  // Master Catalog of all 97 curriculum units (0 to 96) to guarantee 100% availability
   const MASTER_SECTIONS_CATALOG = [
-    { num: 0, title: 'まずは授業で使う単語を覚えよう！', folder_id: 'folder_1' },
-    { num: 1, title: 'simple phrase', folder_id: 'folder_1' },
+    { num: 0, title: '授業のことば', folder_id: 'folder_1' },
+    { num: 1, title: '基本フレーズ', folder_id: 'folder_1' },
     { num: 2, title: '身の回りのもの', folder_id: 'folder_1' },
-    { num: 3, title: '代名詞/家族', folder_id: 'folder_1' },
+    { num: 3, title: '人・家族', folder_id: 'folder_1' },
     { num: 4, title: '場所', folder_id: 'folder_1' },
     { num: 5, title: '動物', folder_id: 'folder_1' },
-    { num: 6, title: '職業/身分', folder_id: 'folder_1' },
-    { num: 7, title: '国/地名', folder_id: 'folder_1' },
-    { num: 8, title: '体の名前', folder_id: 'folder_1' },
-    { num: 9, title: '位置', folder_id: 'folder_1' },
+    { num: 6, title: '仕事・職業', folder_id: 'folder_1' },
+    { num: 7, title: '国・地名', folder_id: 'folder_1' },
+    { num: 8, title: 'からだ', folder_id: 'folder_1' },
+    { num: 9, title: '位置・方向', folder_id: 'folder_1' },
     { num: 10, title: '基本の数字', folder_id: 'folder_1' },
-    { num: 11, title: '日付（月/日）', folder_id: 'folder_2' },
-    { num: 12, title: '時間/時間帯', folder_id: 'folder_2' },
-    { num: 13, title: 'もの/人の数え方', folder_id: 'folder_2' },
-    { num: 14, title: '時間/時制表現', folder_id: 'folder_2' },
-    { num: 15, title: '基本動詞(1)', folder_id: 'folder_2' },
+    { num: 11, title: '日付（月・日）', folder_id: 'folder_2' },
+    { num: 12, title: '時間・時間帯', folder_id: 'folder_2' },
+    { num: 13, title: '数え方', folder_id: 'folder_2' },
+    { num: 14, title: 'いつ・時制', folder_id: 'folder_2' },
+    { num: 15, title: '基本動詞 ①', folder_id: 'folder_2' },
     { num: 16, title: '乗り物', folder_id: 'folder_2' },
-    { num: 17, title: '時間/頻度', folder_id: 'folder_2' },
-    { num: 18, title: '食べ物', folder_id: 'folder_2' },
-    { num: 19, title: '基本動詞(2)', folder_id: 'folder_2' },
-    { num: 20, title: 'する動詞（名詞）', folder_id: 'folder_2' },
-    { num: 21, title: 'あいづち/接続し', folder_id: 'folder_3' },
-    { num: 22, title: 'い形容詞(1)', folder_id: 'folder_3' },
+    { num: 17, title: '頻度・期間', folder_id: 'folder_2' },
+    { num: 18, title: '食べ物・飲み物', folder_id: 'folder_2' },
+    { num: 19, title: '基本動詞 ②', folder_id: 'folder_2' },
+    { num: 20, title: 'する動詞', folder_id: 'folder_2' },
+    { num: 21, title: 'あいづち・接続詞', folder_id: 'folder_3' },
+    { num: 22, title: 'い形容詞 ①', folder_id: 'folder_3' },
     { num: 23, title: 'な形容詞', folder_id: 'folder_3' },
-    { num: 24, title: '色/味', folder_id: 'folder_3' },
-    { num: 25, title: '予定/映画/スポーツ', folder_id: 'folder_3' },
-    { num: 26, title: '季節/天気', folder_id: 'folder_3' },
-    { num: 27, title: '基本動詞(3)', folder_id: 'folder_3' },
-    { num: 28, title: 'お出掛け', folder_id: 'folder_3' },
-    { num: 29, title: '電車', folder_id: 'folder_3' },
-    { num: 30, title: '基本動詞(1) てform', folder_id: 'folder_3' },
-    { num: 31, title: '基本動詞(2) てform', folder_id: 'folder_4' },
-    { num: 32, title: '基本動詞(3) てform', folder_id: 'folder_4' },
-    { num: 33, title: '基本動詞(4)', folder_id: 'folder_4' },
-    { num: 34, title: '基本動詞(5)', folder_id: 'folder_4' },
-    { num: 35, title: 'い形容詞(2)', folder_id: 'folder_4' },
-    { num: 36, title: '病気/症状', folder_id: 'folder_4' },
-    { num: 37, title: '基本動詞 ないform (1)', folder_id: 'folder_4' },
-    { num: 38, title: '基本動詞 ないform (2)', folder_id: 'folder_4' },
-    { num: 39, title: '基本動詞 ないform (3)', folder_id: 'folder_4' },
-    { num: 40, title: '基本動詞 ないform (4)', folder_id: 'folder_4' },
-    { num: 41, title: '基本動詞 ないform (5)', folder_id: 'folder_4' },
-    { num: 42, title: '基本動詞 可能形 (1)', folder_id: 'folder_4' },
-    { num: 43, title: '基本動詞 可能形 (2)', folder_id: 'folder_4' },
-    { num: 44, title: '基本動詞 可能形 (3)', folder_id: 'folder_4' },
-    { num: 45, title: '基本動詞 可能形 (4)', folder_id: 'folder_4' },
-    { num: 46, title: '基本動詞 可能形 (5)', folder_id: 'folder_4' },
-    { num: 47, title: '基本動詞 たform (1)', folder_id: 'folder_4' },
-    { num: 48, title: '基本動詞 たform (2)', folder_id: 'folder_4' },
-    { num: 49, title: '基本動詞 たform (3)', folder_id: 'folder_4' },
-    { num: 50, title: '基本動詞 たform (4)', folder_id: 'folder_4' },
-    { num: 51, title: '基本動詞 たform (5)', folder_id: 'folder_4' },
-    { num: 52, title: '基本動詞(4) てform', folder_id: 'folder_5' },
-    { num: 53, title: '基本動詞(5) てform', folder_id: 'folder_5' },
-    { num: 54, title: 'Stage 6 街・道案内・移動の未習語', folder_id: 'folder_5' },
-    { num: 55, title: '【N5総復習①】指示語（こそあど）・疑問詞・数量', folder_id: 'folder_5' },
-    { num: 56, title: '【N5総復習②】家・部屋・衣類・身の回りの未習N5名詞', folder_id: 'folder_5' },
-    { num: 57, title: '【N5総復習③】自然・趣味・学習・日常の未習N5名詞', folder_id: 'folder_5' },
-    { num: 58, title: '【N5総復習④】未習のN5動詞・形容詞・副詞', folder_id: 'folder_5' },
-    { num: 59, title: '【N5総復習⑤】日常必須名詞（映画・薬・お菓子・電気）', folder_id: 'folder_5' },
-    { num: 60, title: '【N5総復習⑥】時間・頻度・位置・人（毎月・二十歳・一緒・自分）', folder_id: 'folder_5' },
-    { num: 61, title: '【N5総復習⑦】疑問詞・指示語・超頻出会話フレーズ', folder_id: 'folder_5' },
-    { num: 62, title: '【N5総復習⑧】必須動詞・形容詞・副詞（かぶる・はく・かわいい・たくさん）', folder_id: 'folder_5' },
-    { num: 63, title: '【N5カタカナ①】暮らし・衣食・お店（任意・カタカナ特訓）', folder_id: 'folder_5' },
-    { num: 64, title: '【N5カタカナ②】身の回り・学校・単位（任意・カタカナ特訓）', folder_id: 'folder_5' },
-    { num: 65, title: 'Stage 7 生活・送迎・継続・様子の新出語', folder_id: 'folder_6' },
-    { num: 66, title: 'Stage 7 感情・トラブル・災害・原因の新出語', folder_id: 'folder_6' },
-    { num: 67, title: 'Stage 7 確認・試行・サイズ・買い物の新出語', folder_id: 'folder_6' },
-    { num: 68, title: 'Stage 8 授受表現（くださる・いただく・やる）と人間関係・相手の家族', folder_id: 'folder_6' },
-    { num: 69, title: 'Stage 9 自動詞・他動詞ペア完全攻略(1)', folder_id: 'folder_6' },
-    { num: 70, title: 'Stage 9 自動詞・他動詞ペア(2) ＆ 配置・準備', folder_id: 'folder_6' },
-    { num: 71, title: 'Stage 10 基本動詞・形容詞 条件形（〜ば）＆ 条件表現', folder_id: 'folder_6' },
-    { num: 72, title: 'Stage 11 過度・難易・条件（場合）・逆接（のに）の新出語', folder_id: 'folder_6' },
-    { num: 73, title: 'Stage 11 目的・道具・様態（〜そう）の新出語', folder_id: 'folder_6' },
-    { num: 74, title: 'Stage 11 基本動詞 意向形（〜よう）＆ 将来計画', folder_id: 'folder_6' },
-    { num: 75, title: 'Stage 11 目標・習慣・生活管理の新出語', folder_id: 'folder_6' },
-    { num: 76, title: 'Stage 12 天気変化・標識・説明書・手順の新出語', folder_id: 'folder_6' },
-    { num: 77, title: 'Stage 12 局面・確信・伝聞・五感推量の新出語', folder_id: 'folder_6' },
-    { num: 78, title: 'Stage 13 受身形（〜られる）＆ 歴史・社会の新出語', folder_id: 'folder_6' },
-    { num: 79, title: 'Stage 13 使役形・使役受身形・許可求めの新出語', folder_id: 'folder_6' },
-    { num: 80, title: 'Stage 14 尊敬語・謙譲語・丁重語マスター', folder_id: 'folder_6' },
-    { num: 81, title: '【N4総復習①】未習N4動詞(1)（行動・移動・日常）', folder_id: 'folder_7' },
-    { num: 82, title: '【N4総復習②】未習N4動詞(2)（思考・伝達・生活）', folder_id: 'folder_7' },
-    { num: 83, title: '【N4総復習③】未習N4形容詞・性質・状態', folder_id: 'folder_7' },
-    { num: 84, title: '【N4総復習④】未習N4名詞(1)（住居・暮らし・衣食）', folder_id: 'folder_7' },
-    { num: 85, title: '【N4総復習⑤】未習N4名詞(2)（社会・経済・教育・文化）', folder_id: 'folder_7' },
-    { num: 86, title: '【N4総復習⑥】未習N4名詞(3)（自然・地理・場所・医療）', folder_id: 'folder_7' },
-    { num: 87, title: '【N4総復習⑦】未習N4名詞(4)（人間・身体・抽象概念）', folder_id: 'folder_7' },
-    { num: 88, title: '【N4総復習⑧】未習N4副詞・接続詞・カタカナ語総仕上げ', folder_id: 'folder_7' },
-    { num: 89, title: '【N4総復習⑨】お出かけ・暮らし・医療・体調', folder_id: 'folder_7' },
-    { num: 90, title: '【N4総復習⑩】学校・仕事・社会・文化', folder_id: 'folder_7' },
-    { num: 91, title: '【N4総復習⑪】気持ち・人間関係・時間表現', folder_id: 'folder_7' },
-    { num: 92, title: '【N4総復習⑫】数量・位置・身の回り・自然', folder_id: 'folder_7' },
-    { num: 93, title: '【N4総復習⑬】必須N4動詞（日常・人間関係・敬語）', folder_id: 'folder_7' },
-    { num: 94, title: '【N4総復習⑭】必須N4形容詞・な形容詞・頻出副詞①', folder_id: 'folder_7' },
-    { num: 95, title: '【N4総復習⑮】必須N4接続詞・指示語・文法キーワード②', folder_id: 'folder_7' },
-    { num: 96, title: '【N4カタカナ総仕上げ】日常・グルメ・ビジネス外来語（任意特訓）', folder_id: 'folder_7' }
+    { num: 24, title: '色・味', folder_id: 'folder_3' },
+    { num: 25, title: '趣味・スポーツ', folder_id: 'folder_3' },
+    { num: 26, title: '季節・天気', folder_id: 'folder_3' },
+    { num: 27, title: '基本動詞 ③', folder_id: 'folder_3' },
+    { num: 28, title: 'お出かけ', folder_id: 'folder_3' },
+    { num: 29, title: '電車・駅', folder_id: 'folder_3' },
+    { num: 30, title: 'て形 ①', folder_id: 'folder_3' },
+    { num: 31, title: 'て形 ②', folder_id: 'folder_4' },
+    { num: 32, title: 'て形 ③', folder_id: 'folder_4' },
+    { num: 33, title: '基本動詞 ④', folder_id: 'folder_4' },
+    { num: 34, title: '基本動詞 ⑤', folder_id: 'folder_4' },
+    { num: 35, title: 'い形容詞 ②', folder_id: 'folder_4' },
+    { num: 36, title: '病気・体調', folder_id: 'folder_4' },
+    { num: 37, title: 'ない形 ①', folder_id: 'folder_4' },
+    { num: 38, title: 'ない形 ②', folder_id: 'folder_4' },
+    { num: 39, title: 'ない形 ③', folder_id: 'folder_4' },
+    { num: 40, title: 'ない形 ④', folder_id: 'folder_4' },
+    { num: 41, title: 'ない形 ⑤', folder_id: 'folder_4' },
+    { num: 42, title: '可能形 ①', folder_id: 'folder_4' },
+    { num: 43, title: '可能形 ②', folder_id: 'folder_4' },
+    { num: 44, title: '可能形 ③', folder_id: 'folder_4' },
+    { num: 45, title: '可能形 ④', folder_id: 'folder_4' },
+    { num: 46, title: '可能形 ⑤', folder_id: 'folder_4' },
+    { num: 47, title: 'た形 ①', folder_id: 'folder_4' },
+    { num: 48, title: 'た形 ②', folder_id: 'folder_4' },
+    { num: 49, title: 'た形 ③', folder_id: 'folder_4' },
+    { num: 50, title: 'た形 ④', folder_id: 'folder_4' },
+    { num: 51, title: 'た形 ⑤', folder_id: 'folder_4' },
+    { num: 52, title: 'て形 ④', folder_id: 'folder_5' },
+    { num: 53, title: 'て形 ⑤', folder_id: 'folder_5' },
+    { num: 54, title: '街・道案内', folder_id: 'folder_5' },
+    { num: 55, title: 'こそあど・疑問詞', folder_id: 'folder_5' },
+    { num: 56, title: '家・服・身の回り', folder_id: 'folder_5' },
+    { num: 57, title: '自然・学習・趣味', folder_id: 'folder_5' },
+    { num: 58, title: 'N5 動詞・形容詞', folder_id: 'folder_5' },
+    { num: 59, title: 'N5 日常の名詞', folder_id: 'folder_5' },
+    { num: 60, title: 'N5 時間・位置・人', folder_id: 'folder_5' },
+    { num: 61, title: 'N5 会話フレーズ', folder_id: 'folder_5' },
+    { num: 62, title: 'N5 頻出動詞・副詞', folder_id: 'folder_5' },
+    { num: 63, title: 'N5 カタカナ ①', folder_id: 'folder_5' },
+    { num: 64, title: 'N5 カタカナ ②', folder_id: 'folder_5' },
+    { num: 65, title: '生活・送迎・様子', folder_id: 'folder_6' },
+    { num: 66, title: '感情・トラブル', folder_id: 'folder_6' },
+    { num: 67, title: '買い物・サイズ', folder_id: 'folder_6' },
+    { num: 68, title: '授受・相手の家族', folder_id: 'folder_6' },
+    { num: 69, title: '自動詞・他動詞 ①', folder_id: 'folder_6' },
+    { num: 70, title: '自動詞・他動詞 ②', folder_id: 'folder_6' },
+    { num: 71, title: '条件形（〜ば）', folder_id: 'folder_6' },
+    { num: 72, title: '条件・逆接（のに）', folder_id: 'folder_6' },
+    { num: 73, title: '目的・様態（〜そう）', folder_id: 'folder_6' },
+    { num: 74, title: '意向形（〜よう）', folder_id: 'folder_6' },
+    { num: 75, title: '目標・習慣', folder_id: 'folder_6' },
+    { num: 76, title: '天気・手順・標識', folder_id: 'folder_6' },
+    { num: 77, title: '伝聞・推量', folder_id: 'folder_6' },
+    { num: 78, title: '受身形・歴史', folder_id: 'folder_6' },
+    { num: 79, title: '使役形・許可', folder_id: 'folder_6' },
+    { num: 80, title: '敬語（尊敬・謙譲）', folder_id: 'folder_6' },
+    { num: 81, title: 'N4 動詞 ①（行動）', folder_id: 'folder_7' },
+    { num: 82, title: 'N4 動詞 ②（思考）', folder_id: 'folder_7' },
+    { num: 83, title: 'N4 形容詞・状態', folder_id: 'folder_7' },
+    { num: 84, title: 'N4 名詞 ①（暮らし）', folder_id: 'folder_7' },
+    { num: 85, title: 'N4 名詞 ②（社会）', folder_id: 'folder_7' },
+    { num: 86, title: 'N4 名詞 ③（自然）', folder_id: 'folder_7' },
+    { num: 87, title: 'N4 名詞 ④（人・抽象）', folder_id: 'folder_7' },
+    { num: 88, title: 'N4 副詞・接続詞', folder_id: 'folder_7' },
+    { num: 89, title: 'N4 お出かけ・体調', folder_id: 'folder_7' },
+    { num: 90, title: 'N4 学校・仕事', folder_id: 'folder_7' },
+    { num: 91, title: 'N4 気持ち・時間', folder_id: 'folder_7' },
+    { num: 92, title: 'N4 数量・自然', folder_id: 'folder_7' },
+    { num: 93, title: 'N4 動詞 ③（敬語・日常）', folder_id: 'folder_7' },
+    { num: 94, title: 'N4 形容詞・副詞', folder_id: 'folder_7' },
+    { num: 95, title: 'N4 接続・文法語', folder_id: 'folder_7' },
+    { num: 96, title: 'N4 カタカナ', folder_id: 'folder_7' }
   ];
 
   function getCatalogSection(secNum) {
@@ -7316,91 +7316,105 @@
     return { num: n, title: `単元${secNum}` };
   }
 
-  // Multilingual translations for all 44 curriculum unit titles
+  // Multilingual translations for all 97 curriculum unit titles (0 to 96)
   const SECTION_TRANSLATIONS = {
-    0: { en: 'Classroom Phrases', zh_TW: '課堂常用句', zh_CN: '课堂常用句', ko: '수업 필수 표현', zh_HK: '課堂常用句', fr: 'Phrases de classe' },
-    1: { en: 'Simple Phrases', zh_TW: '簡易短句', zh_CN: '简易短句', ko: '간단한 표현', zh_HK: '簡易短句', fr: 'Phrases simples' },
-    2: { en: 'Everyday Objects', zh_TW: '隨身物品', zh_CN: '随身物品', ko: '주변 사물', zh_HK: '隨身物品', fr: 'Objets du quotidien' },
-    3: { en: 'Pronouns & Family', zh_TW: '代名詞與家族', zh_CN: '代名词与家族', ko: '대명사 및家族', zh_HK: '代名詞與家族', fr: 'Pronoms et Famille' },
-    4: { en: 'Places', zh_TW: '場所', zh_CN: '场所', ko: '장소', zh_HK: '場所', fr: 'Lieux' },
-    5: { en: 'Animals', zh_TW: '動物', zh_CN: '动物', ko: '동물', zh_HK: '動物', fr: 'Animaux' },
-    6: { en: 'Occupations & Status', zh_TW: '職業與身分', zh_CN: '职业与身分', ko: '직업 및 신분', zh_HK: '職業與身分', fr: 'Métiers et Statut' },
-    7: { en: 'Countries & Locations', zh_TW: '國家與地名', zh_CN: '国家与地名', ko: '국가 및 지명', zh_HK: '國家與地名', fr: 'Pays et Lieux' },
-    8: { en: 'Body Parts', zh_TW: '身體部位', zh_CN: '身体部位', ko: '신체 부위', zh_HK: '身體部位', fr: 'Parties du corps' },
-    9: { en: 'Positions & Directions', zh_TW: '方位與位置', zh_CN: '方位与位置', ko: '위치 및 방향', zh_HK: '方位與位置', fr: 'Positions' },
-    10: { en: 'Basic Numbers', zh_TW: '基本數字', zh_CN: '基本数字', ko: '기본 숫자', zh_HK: '基本數字', fr: 'Nombres de base' },
-    11: { en: 'Dates (Month / Day)', zh_TW: '日期（月份／日期）', zh_CN: '日期（月份／日期）', ko: '날짜 (월/일)', zh_HK: '日期（月份／日期）', fr: 'Dates (Mois / Jour)' },
-    12: { en: 'Time & Time Periods', zh_TW: '時間與時段', zh_CN: '时间与时段', ko: '시간 및 시간대', zh_HK: '時間與時段', fr: 'Heure et Périodes' },
-    13: { en: 'Counters (Things / People)', zh_TW: '計數詞（物／人）', zh_CN: '计数词（物／人）', ko: '수사 (사물/사람)', zh_HK: '計數詞（物／人）', fr: 'Compteurs' },
-    14: { en: 'Time & Tense Expressions', zh_TW: '時間與時態', zh_CN: '时间与时态', ko: '시간 및 시제 표현', zh_HK: '時間與時態', fr: 'Temps et Expressions temporelles' },
-    15: { en: 'Basic Verbs 1', zh_TW: '基本動詞 1', zh_CN: '基本动词 1', ko: '기본 동사 1', zh_HK: '基本動詞 1', fr: 'Verbes de base 1' },
-    16: { en: 'Vehicles & Transport', zh_TW: '交通工具', zh_CN: '交通工具', ko: '교통수단', zh_HK: '交通工具', fr: 'Transports' },
-    17: { en: 'Time & Frequency', zh_TW: '時間與頻率', zh_CN: '时间与频率', ko: '시간 및 빈도', zh_HK: '時間與頻率', fr: 'Temps et Fréquence' },
-    18: { en: 'Food & Drinks', zh_TW: '食物與飲食', zh_CN: '食物与饮食', ko: '음식', zh_HK: '食物與飲食', fr: 'Nourriture' },
-    19: { en: 'Basic Verbs 2', zh_TW: '基本動詞 2', zh_CN: '基本动词 2', ko: '기본 동사 2', zh_HK: '基本動詞 2', fr: 'Verbes de base 2' },
-    20: { en: 'Suru Verbs (Nouns)', zh_TW: 'Suru動詞（名詞）', zh_CN: 'Suru动词（名词）', ko: 'Suru 동사 (명사)', zh_HK: 'Suru動詞（名詞）', fr: 'Verbes en Suru' },
-    21: { en: 'Fillers & Conjunctions', zh_TW: '隨聲附和與連接詞', zh_CN: '随声附和与连接词', ko: '맞장구 및 접속사', zh_HK: '隨聲附和與連接詞', fr: 'Interjections et Conjonctions' },
-    22: { en: 'I-Adjectives 1', zh_TW: 'い形容詞 1', zh_CN: 'い形容词 1', ko: 'い형용사 1', zh_HK: 'い形容詞 1', fr: 'Adjectifs en -i 1' },
-    23: { en: 'Na-Adjectives', zh_TW: 'な形容詞', zh_CN: 'な形容词', ko: 'な형용사', zh_HK: 'な形容詞', fr: 'Adjectifs en -na' },
-    24: { en: 'Colors & Tastes', zh_TW: '顏色與味道', zh_CN: '颜色与味道', ko: '색상 및 맛', zh_HK: '顏色與味道', fr: 'Couleurs et Goûts' },
-    25: { en: 'Plans, Movies & Sports', zh_TW: '計畫、電影與運動', zh_CN: '计划、电影与运动', ko: '일정, 영화, 스포츠', zh_HK: '計畫、電影與運動', fr: 'Projets, Films et Sports' },
-    26: { en: 'Seasons & Weather', zh_TW: '季節與天氣', zh_CN: '季节与天气', ko: '계절 및 날씨', zh_HK: '季節與天氣', fr: 'Saisons et Météo' },
-    27: { en: 'Basic Verbs 3', zh_TW: '基本動詞 3', zh_CN: '基本动词 3', ko: '기본 동사 3', zh_HK: '基本動詞 3', fr: 'Verbes de base 3' },
-    28: { en: 'Going Out', zh_TW: '外出', zh_CN: '外出', ko: '외출', zh_HK: '外出', fr: 'Sorties' },
-    29: { en: 'Trains & Subways', zh_TW: '電車與鐵路', zh_CN: '电车与铁路', ko: '전철 및 기차', zh_HK: '電車與鐵路', fr: 'Train et Métro' },
-    30: { en: 'Basic Verbs 1 (Te-form)', zh_TW: '基本動詞 1（て形）', zh_CN: '基本动词 1（て形）', ko: '기본 동사 1 (て형)', zh_HK: '基本動詞 1（て形）', fr: 'Verbes de base 1 (forme en te)' },
-    31: { en: 'Basic Verbs 2 (Te-form)', zh_TW: '基本動詞 2（て形）', zh_CN: '基本动词 2（て形）', ko: '기본 동사 2 (て형)', zh_HK: '基本動詞 2（て形）', fr: 'Verbes de base 2 (forme en te)' },
-    32: { en: 'Basic Verbs 3 (Te-form)', zh_TW: '基本動詞 3（て形）', zh_CN: '基本动词 3（て形）', ko: '기본 동사 3 (て형)', zh_HK: '基本動詞 3（て形）', fr: 'Verbes de base 3 (forme en te)' },
-    33: { en: 'Basic Verbs 4', zh_TW: '基本動詞 4', zh_CN: '基本动词 4', ko: '기본 동사 4', zh_HK: '基本動詞 4', fr: 'Verbes de base 4' },
-    34: { en: 'Basic Verbs 5', zh_TW: '基本動詞 5', zh_CN: '基本动词 5', ko: '기본 동사 5', zh_HK: '基本動詞 5', fr: 'Verbes de base 5' },
-    35: { en: 'I-Adjectives 2', zh_TW: 'い形容詞 2', zh_CN: 'い形容词 2', ko: 'い형용사 2', zh_HK: 'い形容詞 2', fr: 'Adjectifs en -i 2' },
-    36: { en: 'Illness & Symptoms', zh_TW: '疾病與症狀', zh_CN: '疾病与症状', ko: '질병 및 증상', zh_HK: '疾病與症狀', fr: 'Maladie et Symptômes' },
-    37: { en: 'Basic Verbs 1 (Nai-form)', zh_TW: '基本動詞 1（ない形）', zh_CN: '基本动词 1（ない形）', ko: '기본 동사 1 (ない형)', zh_HK: '基本動詞 1（ない形）', fr: 'Verbes de base 1 (forme en nai)' },
-    38: { en: 'Basic Verbs 2 (Nai-form)', zh_TW: '基本動詞 2（ない形）', zh_CN: '基本动词 2（ない形）', ko: '기본 동사 2 (ない형)', zh_HK: '基本動詞 2（ない形）', fr: 'Verbes de base 2 (forme en nai)' },
-    39: { en: 'Basic Verbs 3 (Nai-form)', zh_TW: '基本動詞 3（ない形）', zh_CN: '基本动词 3（ない形）', ko: '기본 동사 3 (ない형)', zh_HK: '基本動詞 3（ない形）', fr: 'Verbes de base 3 (forme en nai)' },
-    40: { en: 'Basic Verbs 4 (Nai-form)', zh_TW: '基本動詞 4（ない形）', zh_CN: '基本动词 4（ない形）', ko: '기본 동사 4 (ない형)', zh_HK: '基本動詞 4（ない形）', fr: 'Verbes de base 4 (forme en nai)' },
-    41: { en: 'Basic Verbs 5 (Nai-form)', zh_TW: '基本動詞 5（ない形）', zh_CN: '基本动词 5（ない形）', ko: '기본 동사 5 (ない형)', zh_HK: '基本動詞 5（ない形）', fr: 'Verbes de base 5 (forme en nai)' },
-    42: { en: 'Basic Verbs 1 (Potential)', zh_TW: '基本動詞 1（可能形）', zh_CN: '基本动词 1（可能形）', ko: '기본 동사 1 (가능형)', zh_HK: '基本動詞 1（可能形）', fr: 'Verbes de base 1 (forme potentielle)' },
-    43: { en: 'Basic Verbs 2 (Potential)', zh_TW: '基本動詞 2（可能形）', zh_CN: '基本动词 2（可能形）', ko: '기본 동사 2 (가능형)', zh_HK: '基本動詞 2（可能形）', fr: 'Verbes de base 2 (forme potentielle)' },
-    44: { en: 'Basic Verbs 3 (Potential)', zh_TW: '基本動詞 3（可能形）', zh_CN: '基本动词 3（可能形）', ko: '기본 동사 3 (가능형)', zh_HK: '基本動詞 3（可能形）', fr: 'Verbes de base 3 (forme potentielle)' },
-    45: { en: 'Basic Verbs 4 (Potential)', zh_TW: '基本動詞 4（可能形）', zh_CN: '基本动词 4（可能形）', ko: '기본 동사 4 (가능형)', zh_HK: '基本動詞 4（可能形）', fr: 'Verbes de base 4 (forme potentielle)' },
-    46: { en: 'Basic Verbs 5 (Potential)', zh_TW: '基本動詞 5（可能形）', zh_CN: '基本动词 5（可能形）', ko: '기본 동사 5 (가능형)', zh_HK: '基本動詞 5（可能形）', fr: 'Verbes de base 5 (forme potentielle)' },
-    47: { en: 'Basic Verbs 1 (Ta-form / Past)', zh_TW: '基本動詞 1（た形／過去式）', zh_CN: '基本动词 1（た形／过去式）', ko: '기본 동사 1 (과거/다형)', zh_HK: '基本動詞 1（た形／過去式）', fr: 'Verbes de base 1 (forme en -ta / passé)' },
-    48: { en: 'Basic Verbs 2 (Ta-form / Past)', zh_TW: '基本動詞 2（た形／過去式）', zh_CN: '基本动词 2（た形／过去式）', ko: '기본 동사 2 (과거/다형)', zh_HK: '基本動詞 2（た形／過去式）', fr: 'Verbes de base 2 (forme en -ta / passé)' },
-    49: { en: 'Basic Verbs 3 (Ta-form / Past)', zh_TW: '基本動詞 3（た形／過去式）', zh_CN: '基本动词 3（た形／过去式）', ko: '기본 동사 3 (과거/다형)', zh_HK: '基本動詞 3（た形／過去式）', fr: 'Verbes de base 3 (forme en -ta / passé)' },
-    50: { en: 'Basic Verbs 4 (Ta-form / Past)', zh_TW: '基本動詞 4（た形／過去式）', zh_CN: '基本动词 4（た形／过去式）', ko: '기본 동사 4 (과거/다형)', zh_HK: '基本動詞 4（た形／過去式）', fr: 'Verbes de base 4 (forme en -ta / passé)' },
-    51: { en: 'Basic Verbs 5 (Ta-form / Past)', zh_TW: '基本動詞 5（た形／過去式）', zh_CN: '基本动词 5（た形／过去式）', ko: '기본 동사 5 (과거/다형)', zh_HK: '基本動詞 5（た形／過去式）', fr: 'Verbes de base 5 (forme en -ta / passé)' },
-    52: { en: 'Basic Verbs 4 (Te-form)', zh_TW: '基本動詞 4（て形）', zh_CN: '基本动词 4（て形）', ko: '기본 동사 4 (て형)', zh_HK: '基本動詞 4（て形）', fr: 'Verbes de base 4 (forme en te)' },
-    53: { en: 'Basic Verbs 5 (Te-form)', zh_TW: '基本動詞 5（て形）', zh_CN: '基本动词 5（て形）', ko: '기본 동사 5 (て형)', zh_HK: '基本動詞 5（て形）', fr: 'Verbes de base 5 (forme en te)' },
-    54: { en: 'Stage 6: Town, Directions & Movement', zh_TW: 'Stage 6 街道、問路與移動', zh_CN: 'Stage 6 街道、问路与移动', ko: 'Stage 6 거리·길안내·이동', zh_HK: 'Stage 6 街道、問路與移動', fr: 'Stage 6 : Ville, Directions et Déplacements' },
-    55: { en: 'N5 Review 1: Demonstratives, Interrogatives & Quantities', zh_TW: '【N5總複習①】指示詞、疑問詞與數量', zh_CN: '【N5总复习①】指示词、疑问词与数量', ko: '[N5 총정리①] 지시어·의문사·수량', zh_HK: '【N5總複習①】指示詞、疑問詞與數量', fr: 'Révision N5 1 : Démonstratifs, Interrogatifs et Quantités' },
-    56: { en: 'N5 Review 2: Home, Rooms, Clothes & Everyday Items', zh_TW: '【N5總複習②】家、房間、衣物與隨身物品', zh_CN: '【N5总复习②】家、房间、衣物与随身物品', ko: '[N5 총정리②] 집·방·의류·일상용품', zh_HK: '【N5總複習②】屋企、房間、衣物與隨身物品', fr: 'Révision N5 2 : Maison, Pièces, Vêtements et Objets' },
-    57: { en: 'N5 Review 3: Nature, Hobbies, Study & Daily Life', zh_TW: '【N5總複習③】自然、興趣、學習與日常', zh_CN: '【N5总复习③】自然、兴趣、学习与日常', ko: '[N5 총정리③] 자연·취미·학습·일상', zh_HK: '【N5總複習③】自然、興趣、學習與日常', fr: 'Révision N5 3 : Nature, Loisirs, Études et Quotidien' },
-    58: { en: 'N5 Review 4: Essential N5 Verbs, Adjectives & Adverbs', zh_TW: '【N5總複習④】未習N5動詞、形容詞與副詞', zh_CN: '【N5总复习④】未习N5动词、形容词与副词', ko: '[N5 총정리④] 필수 N5 동사·형용사·부사', zh_HK: '【N5總複習④】未習N5動詞、形容詞與副詞', fr: 'Révision N5 4 : Verbes, Adjectifs et Adverbes N5' },
-    59: { en: 'Stage 7: Daily Living, Pick-up & Appearance', zh_TW: 'Stage 7 生活、接送、持續與外貌', zh_CN: 'Stage 7 生活、接送、持续与外貌', ko: 'Stage 7 생활·마중·지속·모습', zh_HK: 'Stage 7 生活、接送、持續與外貌', fr: 'Stage 7 : Vie quotidienne et Apparence' },
-    60: { en: 'Stage 7: Intransitive & Transitive Pairs (1)', zh_TW: 'Stage 7 自動詞與他動詞配對(1)', zh_CN: 'Stage 7 自动词与他动词配对(1)', ko: 'Stage 7 자동사·타동사 페어(1)', zh_HK: 'Stage 7 自動詞與他動詞配對(1)', fr: 'Stage 7 : Paires Intransitif / Transitif (1)' },
-    61: { en: 'Stage 7: Intransitive & Transitive Pairs (2) & Prep', zh_TW: 'Stage 7 自動詞與他動詞配對(2)及準備', zh_CN: 'Stage 7 自动词与他动词配对(2)及准备', ko: 'Stage 7 자동사·타동사 페어(2) 및 준비', zh_HK: 'Stage 7 自動詞與他動詞配對(2)及準備', fr: 'Stage 7 : Paires Intransitif / Transitif (2) et Préparatifs' },
-    62: { en: 'Stage 8: Volitional Form (-you) & Future Plans', zh_TW: 'Stage 8 基本動詞意向形（〜よう）與未來計畫', zh_CN: 'Stage 8 基本动词意向形（〜よう）与未来计划', ko: 'Stage 8 기본동사 의향형(~よう) 및 장래계획', zh_HK: 'Stage 8 基本動詞意向形（〜よう）與未來計畫', fr: 'Stage 8 : Forme Volitive (-you) et Projets' },
-    63: { en: 'Stage 8: Weather Changes, Signs & Instructions', zh_TW: 'Stage 8 天氣變化、標誌與說明書步驟', zh_CN: 'Stage 8 天气变化、标志与说明书步骤', ko: 'Stage 8 날씨변화·표지판·설명서·절차', zh_HK: 'Stage 8 天氣變化、標誌與說明書步驟', fr: 'Stage 8 : Météo, Panneaux et Instructions' },
-    64: { en: 'Stage 8: Conditional Form (-ba) & Conditionals', zh_TW: 'Stage 8 動詞・形容詞條件形（〜ば）', zh_CN: 'Stage 8 动词・形容词条件形（〜ば）', ko: 'Stage 8 동사·형용사 조건형(~ば)', zh_HK: 'Stage 8 動詞・形容詞條件形（〜ば）', fr: 'Stage 8 : Conditionnel (-ba)' },
-    65: { en: 'Stage 9: Goals, Habits & Lifestyle Management', zh_TW: 'Stage 9 目標、習慣與生活管理', zh_CN: 'Stage 9 目标、习惯与生活管理', ko: 'Stage 9 목표·습관·생활관리', zh_HK: 'Stage 9 目標、習慣與生活管理', fr: 'Stage 9 : Objectifs, Habitudes et Mode de vie' },
-    66: { en: 'Stage 9: Passive Form (-rareru), History & Society', zh_TW: 'Stage 9 受身形（〜られる）與歷史社會', zh_CN: 'Stage 9 被动形（〜られる）与历史社会', ko: 'Stage 9 수동형(~られる) 및 역사·사회', zh_HK: 'Stage 9 被動形（〜られる）與歷史社會', fr: 'Stage 9 : Forme Passive (-rareru), Histoire et Société' },
-    67: { en: 'Stage 10: Emotions, Trouble, Disasters & Causes', zh_TW: 'Stage 10 感情、麻煩、災害與原因', zh_CN: 'Stage 10 感情、麻烦、灾害与原因', ko: 'Stage 10 감정·트러블·재해·원인', zh_HK: 'Stage 10 感情、麻煩、災害與原因', fr: 'Stage 10 : Émotions, Problèmes, Catastrophes et Causes' },
-    68: { en: 'Stage 10: Checking, Trying Out, Sizes & Shopping', zh_TW: 'Stage 10 確認、試穿試用、尺寸與購物', zh_CN: 'Stage 10 确认、试穿试用、尺寸与购物', ko: 'Stage 10 확인·시도·사이즈·쇼핑', zh_HK: 'Stage 10 確認、試身試用、尺碼與購物', fr: 'Stage 10 : Vérification, Essai, Tailles et Achats' },
-    69: { en: 'Stage 10: Giving/Receiving & Family Terms', zh_TW: 'Stage 10 授受表現與人際關係・對方家族', zh_CN: 'Stage 10 授受表现与人际关系・对方家族', ko: 'Stage 10 수수표현 및 인간관계·상대방 가족', zh_HK: 'Stage 10 授受表現與人際關係・對方屋企人', fr: 'Stage 10 : Donner/Recevoir, Relations et Famille d’autrui' },
-    70: { en: 'Stage 11: Purpose, Tools & Appearance (-sou)', zh_TW: 'Stage 11 目的、道具與樣態（〜そう）', zh_CN: 'Stage 11 目的、道具与样态（〜そう）', ko: 'Stage 11 목적·도구·양태(~そう)', zh_HK: 'Stage 11 目的、道具與樣態（〜そう）', fr: 'Stage 11 : But, Outils et Apparence (-sou)' },
-    71: { en: 'Stage 11: Excess (-sugiru), Ease, Cases & Contrast', zh_TW: 'Stage 11 過度、難易、場合與逆接（のに）', zh_CN: 'Stage 11 过度、难易、场合与逆接（のに）', ko: 'Stage 11 과도·난이·경우(場合)·역접(のに)', zh_HK: 'Stage 11 過度、難易、場合與逆接（のに）', fr: 'Stage 11 : Excès, Facilité, Cas et Opposition' },
-    72: { en: 'Stage 12: Timing, Certainty, Hearsay & Evidentials', zh_TW: 'Stage 12 局面、確信（はず）、傳聞與五感推量', zh_CN: 'Stage 12 局面、确信（はず）、传闻与五感推量', ko: 'Stage 12 국면·확신(はず)·전문·오감추량', zh_HK: 'Stage 12 局面、確信（はず）、傳聞與五感推量', fr: 'Stage 12 : Moment, Certitude, Ouï-dire et Apparence' },
-    73: { en: 'Stage 12: Causative, Causative-Passive & Permission', zh_TW: 'Stage 12 使役形、使役受身形與請求許可', zh_CN: 'Stage 12 使役形、使役被动形与请求许可', ko: 'Stage 12 사역형·사역수동형·허가요청', zh_HK: 'Stage 12 使役形、使役被動形與請求許可', fr: 'Stage 12 : Causatif, Causatif-Passif et Permission' },
-    74: { en: 'Stage 12: Honorific, Humble & Polite Keigo Master', zh_TW: 'Stage 12 尊敬語、謙讓語與丁重語大師', zh_CN: 'Stage 12 尊敬语、谦让语与丁重语大师', ko: 'Stage 12 존경어·겸양어·정중어 마스터', zh_HK: 'Stage 12 尊敬語、謙讓語與丁重語大師', fr: 'Stage 12 : Maîtrise du Keigo (Honorifique, Humble, Poli)' },
-    75: { en: 'N4 Review 1: Action, Movement & Daily Verbs', zh_TW: '【N4總複習①】未習N4動詞(1)（行動・移動・日常）', zh_CN: '【N4总复习①】未习N4动词(1)（行动・移动・日常）', ko: '[N4 총정리①] 미습 N4 동사(1) (행동·이동·일상)', zh_HK: '【N4總複習①】未習N4動詞(1)（行動・移動・日常）', fr: 'Révision N4 1 : Verbes d’action et de déplacement' },
-    76: { en: 'N4 Review 2: Thought, Communication & Life Verbs', zh_TW: '【N4總複習②】未習N4動詞(2)（思考・傳達・生活）', zh_CN: '【N4总复习②】未习N4动词(2)（思考・传达・生活）', ko: '[N4 총정리②] 미습 N4 동사(2) (사고·전달·생활)', zh_HK: '【N4總複習②】未習N4動詞(2)（思考・傳達・生活）', fr: 'Révision N4 2 : Verbes de pensée et communication' },
-    77: { en: 'N4 Review 3: Adjectives, Qualities & States', zh_TW: '【N4總複習③】未習N4形容詞、性質與狀態', zh_CN: '【N4总复习③】未习N4形容词、性质与状态', ko: '[N4 총정리③] 미습 N4 형용사·성질·상태', zh_HK: '【N4總複習③】未習N4形容詞、性質與狀態', fr: 'Révision N4 3 : Adjectifs, Qualités et États' },
-    78: { en: 'N4 Review 4: Housing, Living, Food & Clothing Nouns', zh_TW: '【N4總複習④】未習N4名詞(1)（住居・生活・衣食）', zh_CN: '【N4总复习④】未习N4名词(1)（住居・生活・衣食）', ko: '[N4 총정리④] 미습 N4 명사(1) (주거·생활·의식)', zh_HK: '【N4總複習④】未習N4名詞(1)（住居・生活・衣食）', fr: 'Révision N4 4 : Logement, Vie, Nourriture et Vêtements' },
-    79: { en: 'N4 Review 5: Society, Economy, Education & Culture', zh_TW: '【N4總複習⑤】未習N4名詞(2)（社會・經濟・教育・文化）', zh_CN: '【N4总复习⑤】未习N4名词(2)（社会・经济・教育・文化）', ko: '[N4 총정리⑤] 미습 N4 명사(2) (사회·경제·교육·문화)', zh_HK: '【N4總複習⑤】未習N4名詞(2)（社會・經濟・教育・文化）', fr: 'Révision N4 5 : Société, Économie, Éducation et Culture' },
-    80: { en: 'N4 Review 6: Nature, Geography, Places & Medicine', zh_TW: '【N4總複習⑥】未習N4名詞(3)（自然・地理・場所・醫療）', zh_CN: '【N4总复习⑥】未习N4名词(3)（自然・地理・场所・医疗）', ko: '[N4 총정리⑥] 미습 N4 명사(3) (자연·지리·장소·의료)', zh_HK: '【N4總複習⑥】未習N4名詞(3)（自然・地理・場所・醫療）', fr: 'Révision N4 6 : Nature, Géographie, Lieux et Médecine' },
-    81: { en: 'N4 Review 7: People, Body & Abstract Concepts', zh_TW: '【N4總複習⑦】未習N4名詞(4)（人間・身體・抽象概念）', zh_CN: '【N4总复习⑦】未习N4名词(4)（人际・身体・抽象概念）', ko: '[N4 총정리⑦] 미습 N4 명사(4) (인간·신체·추상개념)', zh_HK: '【N4總複習⑦】未習N4名詞(4)（人際・身體・抽象概念）', fr: 'Révision N4 7 : Personnes, Corps et Concepts Abstraits' },
-    82: { en: 'N4 Review 8: Adverbs, Conjunctions & Katakana Words', zh_TW: '【N4總複習⑧】未習N4副詞、連接詞與片假名語', zh_CN: '【N4总复习⑧】未习N4副词、连接词与片假名语', ko: '[N4 총정리⑧] 미습 N4 부사·접속사·가타카나어', zh_HK: '【N4總複習⑧】未習N4副詞、連接詞與片假名語', fr: 'Révision N4 8 : Adverbes, Conjonctions et Mots en Katakana' }
+    0: { en: "Classroom Words", zh_TW: "課堂用語", zh_CN: "课堂用语", ko: "수업 용어", zh_HK: "課堂用語", fr: "Mots de classe" },
+    1: { en: "Basic Phrases", zh_TW: "基本短句", zh_CN: "基本短句", ko: "기본 표현", zh_HK: "基本短句", fr: "Phrases de base" },
+    2: { en: "Everyday Items", zh_TW: "隨身物品", zh_CN: "随身物品", ko: "주변 사물", zh_HK: "隨身物品", fr: "Objets du quotidien" },
+    3: { en: "People & Family", zh_TW: "人物與家人", zh_CN: "人物与家人", ko: "사람·가족", zh_HK: "人物與家人", fr: "Personnes & Famille" },
+    4: { en: "Places", zh_TW: "場所", zh_CN: "场所", ko: "장소", zh_HK: "場所", fr: "Lieux" },
+    5: { en: "Animals", zh_TW: "動物", zh_CN: "动物", ko: "동물", zh_HK: "動物", fr: "Animaux" },
+    6: { en: "Jobs & Roles", zh_TW: "職業與身分", zh_CN: "职业与身份", ko: "직업·신분", zh_HK: "職業與身分", fr: "Métiers" },
+    7: { en: "Countries & Cities", zh_TW: "國家與地名", zh_CN: "国家与地名", ko: "국가·지명", zh_HK: "國家與地名", fr: "Pays & Villes" },
+    8: { en: "Body Parts", zh_TW: "身體部位", zh_CN: "身体部位", ko: "신체 부위", zh_HK: "身體部位", fr: "Corps humain" },
+    9: { en: "Positions", zh_TW: "位置與方向", zh_CN: "位置与方向", ko: "위치·방향", zh_HK: "位置與方向", fr: "Positions" },
+    10: { en: "Numbers", zh_TW: "基本數字", zh_CN: "基本数字", ko: "기본 숫자", zh_HK: "基本數字", fr: "Nombres" },
+    11: { en: "Dates", zh_TW: "日期（月・日）", zh_CN: "日期（月・日）", ko: "날짜 (월·일)", zh_HK: "日期（月・日）", fr: "Dates" },
+    12: { en: "Time of Day", zh_TW: "時間與時段", zh_CN: "时间与时段", ko: "시간·시간대", zh_HK: "時間與時段", fr: "Heures" },
+    13: { en: "Counters", zh_TW: "計數詞", zh_CN: "量词", ko: "세는 단위", zh_HK: "計數詞", fr: "Compteurs" },
+    14: { en: "Time Words", zh_TW: "時間表現", zh_CN: "时间表达", ko: "시간 표현", zh_HK: "時間表現", fr: "Repères temporels" },
+    15: { en: "Basic Verbs 1", zh_TW: "基本動詞 ①", zh_CN: "基本动词 ①", ko: "기본 동사 ①", zh_HK: "基本動詞 ①", fr: "Verbes de base 1" },
+    16: { en: "Transport", zh_TW: "交通工具", zh_CN: "交通工具", ko: "교통수단", zh_HK: "交通工具", fr: "Transports" },
+    17: { en: "Frequency", zh_TW: "頻率與期間", zh_CN: "频率与期间", ko: "빈도·기간", zh_HK: "頻率與期間", fr: "Fréquence" },
+    18: { en: "Food & Drink", zh_TW: "食物與飲料", zh_CN: "食物与饮料", ko: "음식·음료", zh_HK: "食物與飲料", fr: "Alimentation" },
+    19: { en: "Basic Verbs 2", zh_TW: "基本動詞 ②", zh_CN: "基本动词 ②", ko: "기본 동사 ②", zh_HK: "基本動詞 ②", fr: "Verbes de base 2" },
+    20: { en: "Suru Verbs", zh_TW: "する動詞", zh_CN: "する动词", ko: "する 동사", zh_HK: "する動詞", fr: "Verbes en suru" },
+    21: { en: "Fillers & Connectors", zh_TW: "附和語與連接詞", zh_CN: "附和语与连接词", ko: "맞장구·접속사", zh_HK: "附和語與連接詞", fr: "Connecteurs" },
+    22: { en: "I-Adjectives 1", zh_TW: "い形容詞 ①", zh_CN: "い形容词 ①", ko: "い형용사 ①", zh_HK: "い形容詞 ①", fr: "Adjectifs en -i 1" },
+    23: { en: "Na-Adjectives", zh_TW: "な形容詞", zh_CN: "な形容词", ko: "な형용사", zh_HK: "な形容詞", fr: "Adjectifs en -na" },
+    24: { en: "Colors & Tastes", zh_TW: "顏色與味道", zh_CN: "颜色与味道", ko: "색상·맛", zh_HK: "顏色與味道", fr: "Couleurs & Goûts" },
+    25: { en: "Hobbies & Sports", zh_TW: "興趣與運動", zh_CN: "兴趣与运动", ko: "취미·스포츠", zh_HK: "興趣與運動", fr: "Loisirs & Sports" },
+    26: { en: "Seasons & Weather", zh_TW: "季節與天氣", zh_CN: "季节与天气", ko: "계절·날씨", zh_HK: "季節與天氣", fr: "Saisons & Météo" },
+    27: { en: "Basic Verbs 3", zh_TW: "基本動詞 ③", zh_CN: "基本动词 ③", ko: "기본 동사 ③", zh_HK: "基本動詞 ③", fr: "Verbes de base 3" },
+    28: { en: "Going Out", zh_TW: "外出", zh_CN: "外出", ko: "외출", zh_HK: "外出", fr: "Sorties" },
+    29: { en: "Trains & Stations", zh_TW: "電車與車站", zh_CN: "电车与车站", ko: "전철·역", zh_HK: "電車與車站", fr: "Trains & Gares" },
+    30: { en: "Te-form 1", zh_TW: "て形 ①", zh_CN: "て形 ①", ko: "て형 ①", zh_HK: "て形 ①", fr: "Forme en -te 1" },
+    31: { en: "Te-form 2", zh_TW: "て形 ②", zh_CN: "て形 ②", ko: "て형 ②", zh_HK: "て形 ②", fr: "Forme en -te 2" },
+    32: { en: "Te-form 3", zh_TW: "て形 ③", zh_CN: "て形 ③", ko: "て형 ③", zh_HK: "て形 ③", fr: "Forme en -te 3" },
+    33: { en: "Basic Verbs 4", zh_TW: "基本動詞 ④", zh_CN: "基本动词 ④", ko: "기본 동사 ④", zh_HK: "基本動詞 ④", fr: "Verbes de base 4" },
+    34: { en: "Basic Verbs 5", zh_TW: "基本動詞 ⑤", zh_CN: "基本动词 ⑤", ko: "기본 동사 ⑤", zh_HK: "基本動詞 ⑤", fr: "Verbes de base 5" },
+    35: { en: "I-Adjectives 2", zh_TW: "い形容詞 ②", zh_CN: "い形容词 ②", ko: "い형용사 ②", zh_HK: "い形容詞 ②", fr: "Adjectifs en -i 2" },
+    36: { en: "Health & Illness", zh_TW: "疾病與症狀", zh_CN: "疾病与症状", ko: "질병·증상", zh_HK: "疾病與症狀", fr: "Santé & Maladie" },
+    37: { en: "Nai-form 1", zh_TW: "ない形 ①", zh_CN: "ない形 ①", ko: "ない형 ①", zh_HK: "ない形 ①", fr: "Forme en -nai 1" },
+    38: { en: "Nai-form 2", zh_TW: "ない形 ②", zh_CN: "ない形 ②", ko: "ない형 ②", zh_HK: "ない形 ②", fr: "Forme en -nai 2" },
+    39: { en: "Nai-form 3", zh_TW: "ない形 ③", zh_CN: "ない形 ③", ko: "ない형 ③", zh_HK: "ない形 ③", fr: "Forme en -nai 3" },
+    40: { en: "Nai-form 4", zh_TW: "ない形 ④", zh_CN: "ない形 ④", ko: "ない형 ④", zh_HK: "ない形 ④", fr: "Forme en -nai 4" },
+    41: { en: "Nai-form 5", zh_TW: "ない形 ⑤", zh_CN: "ない形 ⑤", ko: "ない형 ⑤", zh_HK: "ない形 ⑤", fr: "Forme en -nai 5" },
+    42: { en: "Potential Form 1", zh_TW: "可能形 ①", zh_CN: "可能形 ①", ko: "가능형 ①", zh_HK: "可能形 ①", fr: "Forme potentielle 1" },
+    43: { en: "Potential Form 2", zh_TW: "可能形 ②", zh_CN: "可能形 ②", ko: "가능형 ②", zh_HK: "可能形 ②", fr: "Forme potentielle 2" },
+    44: { en: "Potential Form 3", zh_TW: "可能形 ③", zh_CN: "可能形 ③", ko: "가능형 ③", zh_HK: "可能形 ③", fr: "Forme potentielle 3" },
+    45: { en: "Potential Form 4", zh_TW: "可能形 ④", zh_CN: "可能形 ④", ko: "가능형 ④", zh_HK: "可能形 ④", fr: "Forme potentielle 4" },
+    46: { en: "Potential Form 5", zh_TW: "可能形 ⑤", zh_CN: "可能形 ⑤", ko: "가능형 ⑤", zh_HK: "可能形 ⑤", fr: "Forme potentielle 5" },
+    47: { en: "Ta-form 1", zh_TW: "た形 ①", zh_CN: "た形 ①", ko: "た형 ①", zh_HK: "た形 ①", fr: "Forme en -ta 1" },
+    48: { en: "Ta-form 2", zh_TW: "た形 ②", zh_CN: "た形 ②", ko: "た형 ②", zh_HK: "た形 ②", fr: "Forme en -ta 2" },
+    49: { en: "Ta-form 3", zh_TW: "た形 ③", zh_CN: "た形 ③", ko: "た형 ③", zh_HK: "た形 ③", fr: "Forme en -ta 3" },
+    50: { en: "Ta-form 4", zh_TW: "た形 ④", zh_CN: "た形 ④", ko: "た형 ④", zh_HK: "た形 ④", fr: "Forme en -ta 4" },
+    51: { en: "Ta-form 5", zh_TW: "た形 ⑤", zh_CN: "た形 ⑤", ko: "た형 ⑤", zh_HK: "た形 ⑤", fr: "Forme en -ta 5" },
+    52: { en: "Te-form 4", zh_TW: "て形 ④", zh_CN: "て形 ④", ko: "て형 ④", zh_HK: "て形 ④", fr: "Forme en -te 4" },
+    53: { en: "Te-form 5", zh_TW: "て形 ⑤", zh_CN: "て形 ⑤", ko: "て형 ⑤", zh_HK: "て形 ⑤", fr: "Forme en -te 5" },
+    54: { en: "Town & Directions", zh_TW: "街道與問路", zh_CN: "街道与问路", ko: "거리·길 안내", zh_HK: "街道與問路", fr: "Ville & Directions" },
+    55: { en: "Demonstratives & Questions", zh_TW: "指示詞與疑問詞", zh_CN: "指示词与疑问词", ko: "지시어·의문사", zh_HK: "指示詞與疑問詞", fr: "Démonstratifs & Questions" },
+    56: { en: "Home & Clothes", zh_TW: "居家與服飾", zh_CN: "居家与服饰", ko: "집·옷·생활용품", zh_HK: "居家與服飾", fr: "Maison & Vêtements" },
+    57: { en: "Nature & Study", zh_TW: "自然與學習", zh_CN: "自然与学习", ko: "자연·학습·취미", zh_HK: "自然與學習", fr: "Nature & Études" },
+    58: { en: "N5 Verbs & Adjectives", zh_TW: "N5 動詞與形容詞", zh_CN: "N5 动词与形容词", ko: "N5 동사·형용사", zh_HK: "N5 動詞與形容詞", fr: "Verbes & Adjectifs N5" },
+    59: { en: "N5 Daily Nouns", zh_TW: "N5 日常名詞", zh_CN: "N5 日常名词", ko: "N5 일상 명사", zh_HK: "N5 日常名詞", fr: "Noms quotidiens N5" },
+    60: { en: "N5 Time & People", zh_TW: "N5 時間與人物", zh_CN: "N5 时间与人物", ko: "N5 시간·위치·사람", zh_HK: "N5 時間與人物", fr: "Temps & Personnes N5" },
+    61: { en: "N5 Useful Phrases", zh_TW: "N5 常用會話", zh_CN: "N5 常用会话", ko: "N5 필수 회화", zh_HK: "N5 常用會話", fr: "Expressions utiles N5" },
+    62: { en: "N5 Core Verbs & Adverbs", zh_TW: "N5 必備動詞與副詞", zh_CN: "N5 必备动词与副词", ko: "N5 필수 동사·부사", zh_HK: "N5 必備動詞與副詞", fr: "Verbes & Adverbes N5" },
+    63: { en: "N5 Katakana 1", zh_TW: "N5 片假名 ①", zh_CN: "N5 片假名 ①", ko: "N5 가타카나 ①", zh_HK: "N5 片假名 ①", fr: "Katakana N5 1" },
+    64: { en: "N5 Katakana 2", zh_TW: "N5 片假名 ②", zh_CN: "N5 片假名 ②", ko: "N5 가타카나 ②", zh_HK: "N5 片假名 ②", fr: "Katakana N5 2" },
+    65: { en: "Daily Life & Actions", zh_TW: "生活與行動", zh_CN: "生活与行动", ko: "생활·일상 동작", zh_HK: "生活與行動", fr: "Vie quotidienne" },
+    66: { en: "Feelings & Trouble", zh_TW: "情緒與突發狀況", zh_CN: "情绪与突发状况", ko: "감정·트러블", zh_HK: "情緒與突發狀況", fr: "Émotions & Problèmes" },
+    67: { en: "Shopping & Sizing", zh_TW: "購物與尺寸", zh_CN: "购物与尺寸", ko: "쇼핑·사이즈", zh_HK: "購物與尺寸", fr: "Achats & Tailles" },
+    68: { en: "Giving, Receiving & Family", zh_TW: "授受表現與家人", zh_CN: "授受表达与家人", ko: "수수 표현·가족", zh_HK: "授受表現與家人", fr: "Donner, Recevoir & Famille" },
+    69: { en: "Transitive & Intransitive 1", zh_TW: "自動詞與他動詞 ①", zh_CN: "自动词与他动词 ①", ko: "자동사·타동사 ①", zh_HK: "自動詞與他動詞 ①", fr: "Verbes transitifs/intransitifs 1" },
+    70: { en: "Transitive & Intransitive 2", zh_TW: "自動詞與他動詞 ②", zh_CN: "自动词与他动词 ②", ko: "자동사·타동사 ②", zh_HK: "自動詞與他動詞 ②", fr: "Verbes transitifs/intransitifs 2" },
+    71: { en: "Conditional (-ba)", zh_TW: "條件形（〜ば）", zh_CN: "条件形（〜ば）", ko: "조건형 (〜ば)", zh_HK: "條件形（〜ば）", fr: "Conditionnel (-ba)" },
+    72: { en: "Conditions & Contrast", zh_TW: "條件與逆接", zh_CN: "条件与转折", ko: "조건·역접 (のに)", zh_HK: "條件與逆接", fr: "Conditions & Contraste" },
+    73: { en: "Purpose & Appearance", zh_TW: "目的與樣態（〜そう）", zh_CN: "目的与样态（〜そう）", ko: "목적·양태 (〜そう)", zh_HK: "目的與樣態（〜そう）", fr: "But & Apparence" },
+    74: { en: "Volitional (-you)", zh_TW: "意向形（〜よう）", zh_CN: "意向形（〜よう）", ko: "의향형 (〜よう)", zh_HK: "意向形（〜よう）", fr: "Forme volitive (-you)" },
+    75: { en: "Goals & Habits", zh_TW: "目標與習慣", zh_CN: "目标与习惯", ko: "목표·습관", zh_HK: "目標與習慣", fr: "Objectifs & Habitudes" },
+    76: { en: "Weather & Signs", zh_TW: "天氣與標誌步驟", zh_CN: "天气与标志步骤", ko: "날씨·절차·표지", zh_HK: "天氣與標誌步驟", fr: "Météo & Panneaux" },
+    77: { en: "Hearsay & Guessing", zh_TW: "傳聞與推量", zh_CN: "传闻与推测", ko: "전문·추량", zh_HK: "傳聞與推量", fr: "Ouï-dire & Supposition" },
+    78: { en: "Passive Form & History", zh_TW: "被動形與歷史", zh_CN: "被动形与历史", ko: "수동형·역사", zh_HK: "被動形與歷史", fr: "Passif & Histoire" },
+    79: { en: "Causative & Permission", zh_TW: "使役形與許可", zh_CN: "使役形与许可", ko: "사역형·허가", zh_HK: "使役形與許可", fr: "Causatif & Permission" },
+    80: { en: "Keigo (Polite Japanese)", zh_TW: "敬語（尊敬・謙讓）", zh_CN: "敬语（尊敬・谦让）", ko: "경어 (존경·겸양)", zh_HK: "敬語（尊敬・謙讓）", fr: "Keigo (Politesse)" },
+    81: { en: "N4 Verbs 1 (Actions)", zh_TW: "N4 動詞 ①（行動）", zh_CN: "N4 动词 ①（行动）", ko: "N4 동사 ① (행동)", zh_HK: "N4 動詞 ①（行動）", fr: "Verbes N4 1 (Actions)" },
+    82: { en: "N4 Verbs 2 (Thinking)", zh_TW: "N4 動詞 ②（思考）", zh_CN: "N4 动词 ②（思考）", ko: "N4 동사 ② (사고)", zh_HK: "N4 動詞 ②（思考）", fr: "Verbes N4 2 (Pensée)" },
+    83: { en: "N4 Adjectives", zh_TW: "N4 形容詞與狀態", zh_CN: "N4 形容词与状态", ko: "N4 형용사·상태", zh_HK: "N4 形容詞與狀態", fr: "Adjectifs N4" },
+    84: { en: "N4 Nouns 1 (Living)", zh_TW: "N4 名詞 ①（生活）", zh_CN: "N4 名词 ①（生活）", ko: "N4 명사 ① (생활)", zh_HK: "N4 名詞 ①（生活）", fr: "Noms N4 1 (Vie)" },
+    85: { en: "N4 Nouns 2 (Society)", zh_TW: "N4 名詞 ②（社會）", zh_CN: "N4 名词 ②（社会）", ko: "N4 명사 ② (사회)", zh_HK: "N4 名詞 ②（社會）", fr: "Noms N4 2 (Société)" },
+    86: { en: "N4 Nouns 3 (Nature)", zh_TW: "N4 名詞 ③（自然）", zh_CN: "N4 名词 ③（自然）", ko: "N4 명사 ③ (자연)", zh_HK: "N4 名詞 ③（自然）", fr: "Noms N4 3 (Nature)" },
+    87: { en: "N4 Nouns 4 (People)", zh_TW: "N4 名詞 ④（人物・抽象）", zh_CN: "N4 名词 ④（人物・抽象）", ko: "N4 명사 ④ (사람·추상)", zh_HK: "N4 名詞 ④（人物・抽象）", fr: "Noms N4 4 (Personnes)" },
+    88: { en: "N4 Adverbs & Connectors", zh_TW: "N4 副詞與連接詞", zh_CN: "N4 副词与连接词", ko: "N4 부사·접속사", zh_HK: "N4 副詞與連接詞", fr: "Adverbes & Connecteurs N4" },
+    89: { en: "N4 Outings & Health", zh_TW: "N4 外出與健康", zh_CN: "N4 外出与健康", ko: "N4 외출·건강", zh_HK: "N4 外出與健康", fr: "Sorties & Santé N4" },
+    90: { en: "N4 School & Work", zh_TW: "N4 學校與工作", zh_CN: "N4 学校与工作", ko: "N4 학교·직장", zh_HK: "N4 學校與工作", fr: "École & Travail N4" },
+    91: { en: "N4 Feelings & Time", zh_TW: "N4 心情與時間", zh_CN: "N4 心情与时间", ko: "N4 감정·시간", zh_HK: "N4 心情與時間", fr: "Émotions & Temps N4" },
+    92: { en: "N4 Quantities & Nature", zh_TW: "N4 數量與自然", zh_CN: "N4 数量与自然", ko: "N4 수량·자연", zh_HK: "N4 數量與自然", fr: "Quantités & Nature N4" },
+    93: { en: "N4 Verbs 3 (Daily & Keigo)", zh_TW: "N4 動詞 ③（敬語・日常）", zh_CN: "N4 动词 ③（敬语・日常）", ko: "N4 동사 ③ (경어·일상)", zh_HK: "N4 動詞 ③（敬語・日常）", fr: "Verbes N4 3 (Politesse)" },
+    94: { en: "N4 Adjectives & Adverbs", zh_TW: "N4 形容詞與副詞", zh_CN: "N4 形容词与副词", ko: "N4 형용사·부사", zh_HK: "N4 形容詞與副詞", fr: "Adjectifs & Adverbes N4" },
+    95: { en: "N4 Grammar Words", zh_TW: "N4 連接與文法詞", zh_CN: "N4 连接与语法词", ko: "N4 접속·문법어", zh_HK: "N4 連接與文法詞", fr: "Mots de grammaire N4" },
+    96: { en: "N4 Katakana", zh_TW: "N4 片假名", zh_CN: "N4 片假名", ko: "N4 가타카나", zh_HK: "N4 片假名", fr: "Katakana N4" }
   };
 
   // Helper to format bilingual title: 日本語 (各言語訳)
@@ -7443,15 +7457,21 @@
       const folderWrapper = document.createElement('div');
       folderWrapper.className = 'border border-softBorder rounded-2xl bg-white shadow-2xs overflow-hidden transition-all shrink-0';
 
-      // Folder Header
+      // Folder Header (2-line clean layout: Japanese title + count on line 1, localized subtitle on line 2)
+      const folderSubText = (currentLang && currentLang !== 'ja' && fc.trans)
+        ? (fc.trans[currentLang] || fc.trans.en || '')
+        : (fc.desc || '');
       const headerDiv = document.createElement('div');
-      headerDiv.className = 'px-3 py-2.5 bg-slate-50/80 hover:bg-lightBlueBg/40 cursor-pointer flex items-center justify-between transition select-none';
+      headerDiv.className = 'px-3 py-2.5 bg-slate-50/80 hover:bg-lightBlueBg/40 cursor-pointer flex items-center justify-between gap-1.5 transition select-none';
       headerDiv.innerHTML = `
-        <div class="flex items-center space-x-2 truncate pr-2">
+        <div class="flex items-center space-x-2 min-w-0 flex-1 pr-1">
           <i data-lucide="${isExpanded ? 'folder-open' : 'folder'}" class="w-4 h-4 text-deepNavy shrink-0"></i>
-          <div class="truncate">
-            <span class="text-xs font-bold text-darkNavyText truncate">${bilingualFolderTitle}</span>
-            <span class="text-[10px] text-slate-400 font-medium ml-1">(${folderCards.length}語)</span>
+          <div class="min-w-0 flex-1 leading-tight">
+            <div class="flex items-baseline gap-1.5 flex-wrap">
+              <span class="text-xs font-extrabold text-darkNavyText">${fc.title}</span>
+              <span class="text-[10px] text-slate-400 font-semibold shrink-0">${folderCards.length}語</span>
+            </div>
+            ${folderSubText && folderSubText !== fc.title ? `<div class="text-[10px] text-slate-500 font-medium truncate mt-0.5">${folderSubText}</div>` : ''}
           </div>
         </div>
         <div class="flex items-center space-x-1 shrink-0">
@@ -7520,11 +7540,18 @@
               : 'text-slate-700 hover:bg-slate-50 font-medium'
           }`;
 
+          const secTransMap = SECTION_TRANSLATIONS[secNum];
+          const secSubText = (currentLang && currentLang !== 'ja' && secTransMap)
+            ? (secTransMap[currentLang] || secTransMap.en || '')
+            : '';
           unitItem.innerHTML = `
-            <div class="flex items-center space-x-2 truncate pr-2">
-              <span class="w-1.5 h-1.5 rounded-full ${isCurrentActive ? 'bg-deepNavy' : 'bg-slate-300 group-hover:bg-coralPink'}"></span>
-              <span class="text-[11px] font-bold text-slate-400 w-4 text-center">${numDisplay}</span>
-              <span class="truncate text-[11px]">${bilingualTitle}</span>
+            <div class="flex items-center space-x-2 min-w-0 flex-1 pr-2">
+              <span class="w-1.5 h-1.5 rounded-full shrink-0 ${isCurrentActive ? 'bg-deepNavy' : 'bg-slate-300 group-hover:bg-coralPink'}"></span>
+              <span class="text-[11px] font-bold text-slate-400 w-4 text-center shrink-0">${numDisplay}</span>
+              <div class="min-w-0 flex-1 leading-tight">
+                <div class="text-[11.5px] font-bold truncate">${rawSecTitle}</div>
+                ${secSubText && secSubText !== rawSecTitle ? `<div class="text-[10px] text-slate-400 font-medium truncate">${secSubText}</div>` : ''}
+              </div>
             </div>
             <div class="flex items-center space-x-1 shrink-0">
               <span class="text-[9px] px-1.5 py-0.2 rounded-full font-bold ${isCurrentActive ? 'bg-deepNavy text-white' : 'bg-slate-100 text-slate-500'}">${count}語</span>
@@ -10019,14 +10046,22 @@
     const folderWrapper = document.createElement('div');
     folderWrapper.className = 'border border-softBorder rounded-2xl bg-white shadow-2xs overflow-hidden transition-all shrink-0';
 
-    // Header row: [Folder icon] [初級 1-10 (262語)] ... [Play] [Check/Test] [Chevron]
+    // Clean 2-line folder header: Line 1 = crisp Japanese title + count; Line 2 = localized subtitle (zero '...' truncation)
+    const folderSubText = (currentLang && currentLang !== 'ja' && fc.trans)
+      ? (fc.trans[currentLang] || fc.trans.en || '')
+      : (fc.desc || '');
     const headerDiv = document.createElement('div');
-    headerDiv.className = 'px-2.5 lg:px-3.5 py-2.5 lg:py-3 hover:bg-slate-50 cursor-pointer flex items-center justify-between gap-1 select-none transition';
+    headerDiv.className = 'px-2.5 lg:px-3.5 py-2 lg:py-2.5 hover:bg-slate-50 cursor-pointer flex items-center justify-between gap-1.5 select-none transition';
     headerDiv.innerHTML = `
-      <div class="flex items-center space-x-1.5 lg:space-x-2 min-w-0 flex-1">
+      <div class="flex items-center space-x-2 min-w-0 flex-1">
         <i data-lucide="${isExpanded ? 'folder-open' : 'folder'}" class="w-4 h-4 lg:w-5 lg:h-5 text-deepNavy shrink-0"></i>
-        <span class="text-xs lg:text-sm font-bold text-darkNavyText truncate">${bilingualFolderTitle}</span>
-        <span class="text-[11px] lg:text-xs text-slate-400 font-medium shrink-0">(${folderCards.length}語)</span>
+        <div class="min-w-0 flex-1 leading-tight">
+          <div class="flex items-baseline gap-1.5 flex-wrap">
+            <span class="text-xs lg:text-[13.5px] font-extrabold text-darkNavyText">${fc.title}</span>
+            <span class="text-[10.5px] text-slate-400 font-semibold shrink-0">${folderCards.length}語</span>
+          </div>
+          ${folderSubText && folderSubText !== fc.title ? `<div class="text-[10px] lg:text-[11px] text-slate-500 font-medium truncate mt-0.5">${folderSubText}</div>` : ''}
+        </div>
       </div>
       <div class="flex items-center space-x-0.5 lg:space-x-1.5 shrink-0">
         <button class="btn-overview-play p-1 text-deepNavy hover:bg-slate-100 rounded-lg transition" title="このフォルダの全単語を学習">
@@ -10090,16 +10125,23 @@
 
         const isCurrentActive = (Number(currentSection) === Number(secNum) && currentFolder === fc.id);
 
+        const secTransMap = SECTION_TRANSLATIONS[secNum];
+        const secSubText = (currentLang && currentLang !== 'ja' && secTransMap)
+          ? (secTransMap[currentLang] || secTransMap.en || '')
+          : '';
         const unitItem = document.createElement('div');
-        unitItem.className = `group flex items-center justify-between px-3 py-2 rounded-xl cursor-pointer transition text-xs ${
+        unitItem.className = `group flex items-center justify-between px-2.5 py-2 rounded-xl cursor-pointer transition text-xs ${
           isCurrentActive
             ? 'bg-lightBlueBg/80 border-2 border-deepNavy text-deepNavy font-bold shadow-xs'
             : 'bg-white border border-slate-200/80 hover:border-deepNavy hover:bg-blue-50/30 text-slate-800'
         }`;
         unitItem.innerHTML = `
-          <div class="flex items-center space-x-2 truncate pr-2">
+          <div class="flex items-center space-x-2 min-w-0 flex-1 pr-2">
             <span class="w-5 h-5 rounded-md ${isCurrentActive ? 'bg-deepNavy text-white' : 'bg-slate-100 text-slate-700'} font-bold text-[10px] flex items-center justify-center shrink-0">${numDisplay}</span>
-            <span class="truncate font-semibold text-xs">${bilingualTitle}</span>
+            <div class="min-w-0 flex-1 leading-tight">
+              <div class="font-bold text-xs truncate">${rawSecTitle}</div>
+              ${secSubText && secSubText !== rawSecTitle ? `<div class="text-[10px] text-slate-500 font-medium truncate mt-0.5">${secSubText}</div>` : ''}
+            </div>
           </div>
           <div class="flex items-center space-x-1 shrink-0 text-slate-400">
             <span class="text-[10px] px-1.5 py-0.5 rounded font-medium ${isCurrentActive ? 'bg-deepNavy text-white' : 'bg-slate-100 text-slate-600'}">${secCards.length}語</span>
@@ -10227,12 +10269,19 @@
       const secCards = vocabList.filter(c => Number(c.section_num) === Number(secNum));
       const numDisplay = secNum === 0 ? '★' : `${secNum}`;
 
+      const secTransMap = SECTION_TRANSLATIONS[secNum];
+      const secSubText = (currentLang && currentLang !== 'ja' && secTransMap)
+        ? (secTransMap[currentLang] || secTransMap.en || '')
+        : '';
       const unitBtn = document.createElement('button');
       unitBtn.className = 'w-full p-2.5 rounded-xl border border-slate-200 bg-white hover:border-rose-300 hover:bg-rose-50/50 flex items-center justify-between text-left transition text-xs font-semibold text-slate-800 shadow-2xs';
       unitBtn.innerHTML = `
-        <div class="flex items-center space-x-2 truncate pr-2">
+        <div class="flex items-center space-x-2 min-w-0 flex-1 pr-2">
           <span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center font-bold text-[11px] shrink-0">${numDisplay}</span>
-          <span class="truncate">${bilingualTitle}</span>
+          <div class="min-w-0 flex-1 leading-tight">
+            <div class="font-bold text-xs truncate">${rawSecTitle}</div>
+            ${secSubText && secSubText !== rawSecTitle ? `<div class="text-[10px] text-slate-500 font-medium truncate mt-0.5">${secSubText}</div>` : ''}
+          </div>
         </div>
         <div class="flex items-center space-x-1 text-slate-400 shrink-0">
           <span class="text-[10px] bg-slate-100 px-1.5 py-0.5 rounded">${secCards.length}語</span>
@@ -10284,8 +10333,11 @@
     currentNavLevel = 'study';
 
     const fc = FOLDER_CONFIGS.find(f => f.id === currentFolder);
-    document.getElementById('activeStudySectionName').textContent = fc ? `${fc.title} (全単元)` : 'フォルダ全体';
-    document.getElementById('activeStudyFolderName').textContent = '全単語';
+    const isJa = currentLang === 'ja';
+    document.getElementById('activeStudySectionName').textContent = fc
+      ? `${getBilingualFolderTitle(fc, currentLang)} (${isJa ? '全単元' : 'All Units'})`
+      : (isJa ? 'フォルダ全体' : 'All Units');
+    document.getElementById('activeStudyFolderName').textContent = isJa ? '全単語' : 'All Words';
 
     document.getElementById('folderOverviewPanel').classList.add('hidden');
     document.getElementById('unitListPanel').classList.add('hidden');
