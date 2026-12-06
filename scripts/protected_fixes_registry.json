@@ -1,7 +1,7 @@
 {
   "version": "2026-12-06",
-  "min_protected_fixes": 58,
-  "min_regression_checks": 71,
+  "min_protected_fixes": 59,
+  "min_regression_checks": 72,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -352,6 +352,12 @@
       "category": "テキスト直接書き込みペン全面描画修復（300×150px置換要素バグ根治・スクロール追従・単一パス蛍光ペン）＆生徒別・課別・Step別100%完全分離＆app.html直接赤ペンisTeacher()修復",
       "requirement": "①01_Stage1/Stage1-Lesson1〜6.htmlの#page-pen-canvasを.lesson-pane-inner内へ絶対配置(width:100%; height:100%; z-index:35)して300x150px左上固定バグを根治し、テキスト全範囲描画・スクロール完全追従・ヘッダーおよび横並び板書への非干渉・単点クリック＆単一パス蛍光ペン・筆圧0ペン対応・リサイズ無劣化ベクトル再描画を実現すること。②書き込みデータはクラウド(Firestore)およびテキスト本体へ一切保存せず他生徒端末への表示を物理的に0%とし、同一端末上でもロール×生徒ID×課ファイル×Step番号(teacher_for_{id} / teacher_only / student_{id} / guest_ephemeral非永続)で100%完全分離し、生徒切替・ロール切替(AppAuth.onAuthStateChanged/storage)時にキャンバスとUndo/Redo履歴・横並び板書を即時クリア切替し安心バッジ(#pen-scope-badge)を表示すること。③app.html(およびpublic/app.html・📱_日本語学習アプリ.html)のsyncLvPerStudentContext()の未定義isTeacherLoggedIn()バグをAppAuth.isTeacher()へ修正し、直接赤ペンのpressure===0ブロック撤去・6層ワープ遮断・生徒別分離を100%稼働させること",
       "automated_check": "verify_all_regressions.py:G42 (Static + Live Chrome E2E full isolation test)"
+    },
+    {
+      "id": "FIX-059",
+      "category": "通常FCの括弧バグ完全根治＆フランス語17件修復・JLPT N5〜N1全10,827語(意味＋自然なニュアンス例文訳)×全11言語パック完備＆先生モード(生徒言語＋英語)全画面統一",
+      "requirement": "①js/app.js(およびpublic/js/app.js)のgetBilingualMeaning()における英語重複判定の括弧誤検知(/\\([A-Za-z\\s,/-]+\\)/)を廃止し厳密一致(_nmLow.includes)へ修正することで、es/fr/de/id/vi等の括弧注記付き単語(sí (formal)/oui (poli)/ya (sopan)等)でも日→外裏面・クイズ・マイリスト・検索すべてで確実に(英語)を併記すること。②js/data.js(およびpublic/js/data.js)のフランス語欄に残っていた英語フレーズ17件(card_0003およびて形動詞card_0705〜0770)を自然なフランス語へ修復すること。③JLPT N5(863語)・N4(844語)・N3(1,923語)・N2(3,521語)・N1(3,676語)の全10,827語×10非英語言語(zh_TW/zh_CN/zh_HK/ko/fr/es/de/id/vi/th＋英語＝全11言語)の自然なニュアンス意味＆例文訳パック50本(database/jlpt_langs/{n5..n1}/{lang}.json＋manifest.json＋public/完全同期、計108,270件・空訳/かな混入/漢字混入/非タイ文字0件)を完備すること。④jlpt_n5〜n1_vocab_cards.html全5画面(+public/)に11言語切替(#jlptLangSelect)・生徒言語自動連動・先生モード(生徒言語＋英語)の表/裏/例文/方向ピル/検索/復習リスト対応を実装し、index.htmlのJLPTタブ・詳細モーダル・JLPTデッキも全11言語＋先生モード両表示へ完全連動すること",
+      "automated_check": "verify_all_regressions.py:G43"
     }
   ]
 }

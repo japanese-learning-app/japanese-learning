@@ -253,37 +253,53 @@
           <i data-lucide="arrow-left" class="w-4 h-4"></i>
           <span class="hidden sm:inline">演習ポータル</span>
         </a>
-        <a href="jlpt_n3_vocab_quiz.html" class="px-2.5 py-1.5 rounded-xl bg-white/25 hover:bg-white/35 text-white transition flex items-center gap-1 text-xs font-bold border border-white/40 shadow-xs" title="文字・語彙穴埋め演習道場（全500問）へ">
+        <a href="jlpt_n3_vocab_quiz.html" class="px-2.5 py-1.5 rounded-xl bg-white/25 hover:bg-white/35 text-white transition flex items-center gap-1 text-xs font-bold border border-white/40 shadow-xs whitespace-nowrap shrink-0" title="文字・語彙穴埋め演習道場（全500問）へ">
           <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
           <span>穴埋め演習 (500問) 📝</span>
         </a>
         <div>
           <div class="flex items-center gap-2">
             <span class="text-xs font-black px-2 py-0.5 rounded-full bg-white/20 text-white border border-white/30">N3</span>
-            <h1 class="text-sm sm:text-base font-extrabold text-white">文字・語彙 マスター フラッシュカード</h1>
+            <h1 class="text-sm sm:text-[15px] font-extrabold text-white whitespace-nowrap">文字・語彙 マスター フラッシュカード</h1>
           </div>
           <p class="text-[10px] sm:text-xs text-white/80 font-medium">全1,923語・全5カテゴリ</p>
         </div>
       </div>
 
       <!-- Right: Toggles (Direction, Furigana, Mobile Drawer Trigger) -->
-      <div class="flex items-center space-x-2 sm:space-x-2.5">
-        <button type="button" class="unified-student-badge flex items-center gap-1.5 bg-white/20 hover:bg-white/30 border border-white/30 px-2.5 sm:px-3 py-1 rounded-full text-white text-[11px] font-extrabold transition shadow-xs cursor-pointer active:scale-95" onclick="window.AppAuth ? window.AppAuth.openUserMenu() : null" title="生徒ログイン・切替">
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" class="unified-student-badge flex items-center gap-1 bg-white/20 hover:bg-white/30 border border-white/30 px-2.5 py-1 rounded-full text-white text-[11px] font-extrabold transition shadow-xs cursor-pointer active:scale-95 whitespace-nowrap shrink-0" onclick="window.AppAuth ? window.AppAuth.openUserMenu() : null" title="生徒ログイン・切替">
           <span>🔑</span>
           <span>ログイン</span>
         </button>
-        <a href="index.html" class="hidden sm:flex items-center gap-1 bg-white/20 hover:bg-white/30 border border-white/30 px-2.5 py-1 rounded-full text-white text-[11px] font-extrabold transition shadow-xs" title="単語帳フラッシュカードを開く">
+        <a href="index.html" class="hidden lg:flex items-center gap-1 bg-white/20 hover:bg-white/30 border border-white/30 px-2.5 py-1 rounded-full text-white text-[11px] font-extrabold transition shadow-xs whitespace-nowrap shrink-0" title="単語帳フラッシュカードを開く">
           <span>🎴 単語帳</span>
         </a>
 
+        <!-- 11-Language Selector (auto-synced with logged-in student & Teacher Mode dual English) -->
+        <select id="jlptLangSelect" onchange="changeJlptDisplayLang(this.value)" title="表示言語 (11言語対応 / 先生モードは選択言語＋英語両表示)" class="bg-white/20 hover:bg-white/30 border border-white/30 text-white text-[11px] font-extrabold rounded-full px-2 py-1 focus:outline-none cursor-pointer max-w-[118px]">
+          <option value="en" class="text-slate-800">🌐 EN</option>
+          <option value="zh_TW" class="text-slate-800">繁體中文</option>
+          <option value="zh_CN" class="text-slate-800">简体中文</option>
+          <option value="zh_HK" class="text-slate-800">廣東話</option>
+          <option value="ko" class="text-slate-800">한국어</option>
+          <option value="fr" class="text-slate-800">Français</option>
+          <option value="es" class="text-slate-800">Español</option>
+          <option value="de" class="text-slate-800">Deutsch</option>
+          <option value="id" class="text-slate-800">Indonesia</option>
+          <option value="vi" class="text-slate-800">Tiếng Việt</option>
+          <option value="th" class="text-slate-800">ภาษาไทย</option>
+          <option value="ja" class="text-slate-800">日本語</option>
+        </select>
+
         <!-- Study Direction Switcher (日→英 / 英→日) -->
-        <button id="btnStudyDirectionHeader" onclick="toggleStudyDirection()" class="flex items-center gap-1.5 bg-white/20 hover:bg-white/30 border border-white/30 px-2.5 sm:px-3 py-1 rounded-full text-white text-[11px] font-extrabold transition shadow-xs cursor-pointer active:scale-95" title="出題の向きを切り替え（日→英 / 英→日）">
+        <button id="btnStudyDirectionHeader" onclick="toggleStudyDirection()" class="flex items-center gap-1 bg-white/20 hover:bg-white/30 border border-white/30 px-2.5 py-1 rounded-full text-white text-[11px] font-extrabold transition shadow-xs cursor-pointer active:scale-95 whitespace-nowrap shrink-0" title="出題の向きを切り替え（日→英 / 英→日）">
           <i data-lucide="arrow-left-right" class="w-3.5 h-3.5"></i>
           <span id="studyDirectionHeaderLabel">日 ➔ 英</span>
         </button>
 
         <!-- Furigana Toggle -->
-        <div class="flex items-center space-x-1.5 bg-white/15 border border-white/25 px-2.5 py-1 rounded-full text-white">
+        <div class="flex items-center space-x-1.5 bg-white/15 border border-white/25 px-2 py-1 rounded-full text-white whitespace-nowrap shrink-0">
           <span class="text-[11px] font-bold">ルビ</span>
           <div id="furiganaTogglePill" class="toggle-pill-track active" onclick="toggleFurigana()" title="ふりがな ON/OFF">
             <div class="toggle-pill-thumb"></div>
@@ -480,7 +496,7 @@
 
             <!-- Front Center Content -->
             <div class="my-auto text-center px-4 py-6">
-              <span id="frontPromptLabel" class="text-[11px] font-extrabold text-deepNavy uppercase tracking-wider block mb-2 hidden">英語の意味 (English)</span>
+              <span id="frontPromptLabel" class="text-sm font-bold text-slate-500 tracking-normal block mb-1.5 hidden">英語の意味 (English)</span>
               <h2 id="frontWord" class="text-4xl sm:text-6xl font-extrabold text-darkNavyText tracking-tight leading-relaxed font-jp select-text">穴</h2>
               <p id="frontHint" class="text-xs text-slate-400 mt-4">タップして意味・例文を確認 ⟳</p>
             </div>
@@ -676,6 +692,133 @@
     let isFlipped = false;
     let isFuriganaOn = localStorage.getItem('jlpt_furigana_on') !== '0';
     let studyDirection = localStorage.getItem('jlpt_n3_card_direction') || 'ja-to-en'; // 'ja-to-en' or 'en-to-ja'
+    const JLPT_LEVEL_KEY = 'n3';
+    const JLPT_LANG_SHORTS = {
+      en: '英', zh_TW: '繁中', zh_CN: '简中', zh_HK: '粵語', ko: '한국어',
+      fr: 'FR', es: 'ES', de: 'DE', id: 'ID', vi: 'VI', th: 'TH', ja: '日'
+    };
+    const jlptPackCache = Object.create(null);
+    const jlptPackLoading = Object.create(null);
+
+    function detectInitialJlptLang() {
+      try {
+        if (window.AppAuth && typeof window.AppAuth.getCurrentStudent === 'function') {
+          const st = window.AppAuth.getCurrentStudent();
+          if (st && st.lang && JLPT_LANG_SHORTS[st.lang]) return st.lang;
+        }
+        const saved = localStorage.getItem('haku_dict_display_lang');
+        if (saved && JLPT_LANG_SHORTS[saved]) return saved;
+      } catch (e) {}
+      return 'en';
+    }
+    let currentJlptLang = detectInitialJlptLang();
+
+    function isTeacherModeActive() {
+      try {
+        if (window.AppAuth && typeof window.AppAuth.isTeacher === 'function' && window.AppAuth.isTeacher()) return true;
+        if (localStorage.getItem('haku_teacher_session') === 'true' && localStorage.getItem('haku_teacher_student_view_mode') !== 'true') return true;
+      } catch (e) {}
+      return false;
+    }
+
+    function loadJlptLangPack(lang) {
+      const lg = lang || currentJlptLang;
+      try {
+        if (window.SmartDictionary) {
+          if (typeof window.SmartDictionary.setDisplayLang === 'function') window.SmartDictionary.setDisplayLang(lg);
+          if (lg && lg !== 'en' && lg !== 'ja' && typeof window.SmartDictionary.loadLanguagePack === 'function') {
+            window.SmartDictionary.loadLanguagePack(lg).catch(() => {});
+          }
+        }
+      } catch (e) {}
+      if (!lg || lg === 'en' || lg === 'ja') return Promise.resolve(null);
+      if (jlptPackCache[lg]) return Promise.resolve(jlptPackCache[lg]);
+      if (jlptPackLoading[lg]) return jlptPackLoading[lg];
+      const p = fetch(`database/jlpt_langs/${JLPT_LEVEL_KEY}/${lg}.json?v=20261206`)
+        .then(r => (r.ok ? r.json() : null))
+        .then(pack => {
+          if (pack && typeof pack === 'object') {
+            jlptPackCache[lg] = pack;
+            if (currentJlptLang === lg && typeof renderCard === 'function') {
+              renderCard();
+            }
+          }
+          delete jlptPackLoading[lg];
+          return pack;
+        })
+        .catch(() => { delete jlptPackLoading[lg]; return null; });
+      jlptPackLoading[lg] = p;
+      return p;
+    }
+
+    function getJlptNativeMeaning(item, lang) {
+      const lg = lang || currentJlptLang;
+      if (!item || !lg || lg === 'en' || lg === 'ja') return '';
+      const pack = jlptPackCache[lg];
+      if (pack) {
+        const entry = pack[item.id] || pack[item.word];
+        if (entry && entry.m) return String(entry.m).trim();
+      }
+      try {
+        if (window.SmartDictionary && typeof window.SmartDictionary.getLangMeaningSync === 'function') {
+          const hit = window.SmartDictionary.getLangMeaningSync(item.word, lg);
+          if (hit) return String(hit).trim();
+        }
+      } catch (e) {}
+      return '';
+    }
+
+    function getJlptNativeExample(item, lang) {
+      const lg = lang || currentJlptLang;
+      if (!item || !lg || lg === 'en' || lg === 'ja') return '';
+      const pack = jlptPackCache[lg];
+      if (pack) {
+        const entry = pack[item.id] || pack[item.word];
+        if (entry && entry.e) return String(entry.e).trim();
+      }
+      return '';
+    }
+
+    function getJlptDisplayMeaningPair(item) {
+      const enM = String((item && item.meaning) || '').trim();
+      if (currentJlptLang === 'en' || currentJlptLang === 'ja') return { primary: enM, enSub: '' };
+      const natM = getJlptNativeMeaning(item, currentJlptLang);
+      if (natM && enM && natM.toLowerCase() !== enM.toLowerCase()) {
+        return { primary: natM, enSub: enM };
+      }
+      return { primary: natM || enM, enSub: '' };
+    }
+
+    function getJlptDisplayMeaningString(item) {
+      const p = getJlptDisplayMeaningPair(item);
+      if (p.primary && p.enSub) return `${p.primary} (${p.enSub})`;
+      return p.primary || p.enSub || '';
+    }
+
+    function getJlptDirectionLabels() {
+      const s = JLPT_LANG_SHORTS[currentJlptLang] || '英';
+      const foreignTag = (isTeacherModeActive() && currentJlptLang !== 'en' && currentJlptLang !== 'ja')
+        ? `${s}/英`
+        : s;
+      return {
+        jaToForeign: `日 ➔ ${foreignTag}`,
+        foreignToJa: `${foreignTag} ➔ 日`,
+        foreignTag
+      };
+    }
+
+    window.changeJlptDisplayLang = function(lang) {
+      if (!lang || !JLPT_LANG_SHORTS[lang]) return;
+      currentJlptLang = lang;
+      const sel = document.getElementById('jlptLangSelect');
+      if (sel && sel.value !== lang) sel.value = lang;
+      if (typeof updateDirectionUI === 'function') updateDirectionUI();
+      renderCard();
+      return loadJlptLangPack(lang);
+    };
+    window.__setJlptLang = window.changeJlptDisplayLang;
+    window.__loadJlptLangPack = loadJlptLangPack;
+    window.__isTeacherModeActive = isTeacherModeActive;
 
     // Test Mode State
     let testState = {
@@ -724,11 +867,12 @@
 
     function updateDirectionUI() {
       const isEnToJa = (studyDirection === 'en-to-ja');
+      const _dl = getJlptDirectionLabels();
       if (studyDirectionHeaderLabel) {
-        studyDirectionHeaderLabel.textContent = isEnToJa ? '英 ➔ 日' : '日 ➔ 英';
+        studyDirectionHeaderLabel.textContent = isEnToJa ? _dl.foreignToJa : _dl.jaToForeign;
       }
       if (directionPillText) {
-        directionPillText.textContent = isEnToJa ? '英語 ➔ 日本語' : '日本語 ➔ 英語';
+        directionPillText.textContent = isEnToJa ? _dl.foreignToJa : _dl.jaToForeign;
       }
       if (btnDirectionPill) {
         if (isEnToJa) {
@@ -827,7 +971,20 @@
       currentCatId = catId;
       currentUnitIdx = 0;
       updateActiveCategoryHeader();
-      renderSidebar();
+      (function initJlptLangSync() {
+      const sel = document.getElementById('jlptLangSelect');
+      currentJlptLang = detectInitialJlptLang();
+      if (sel) sel.value = currentJlptLang;
+      loadJlptLangPack(currentJlptLang);
+      window.addEventListener('storage', (ev) => {
+        if (ev && (ev.key === 'haku_current_student_id' || ev.key === 'haku_teacher_session' || ev.key === 'haku_dict_display_lang')) {
+          const nextL = detectInitialJlptLang();
+          if (nextL !== currentJlptLang) window.changeJlptDisplayLang(nextL);
+          else renderCard();
+        }
+      });
+    })();
+    renderSidebar();
       renderUnitPills();
       buildActiveDeck();
     }
@@ -1077,14 +1234,16 @@
       if (studyDirection === 'en-to-ja') {
         // FRONT: English Meaning
         frontCatBadge.textContent = item.cat_short || item.cat_name;
-        if (frontModeIndicator) frontModeIndicator.textContent = '英 ➔ 日';
+        const _dl = getJlptDirectionLabels();
+        const _mp = getJlptDisplayMeaningPair(item);
+        if (frontModeIndicator) frontModeIndicator.textContent = _dl.foreignToJa;
         if (frontPromptLabel) {
           frontPromptLabel.classList.remove('hidden');
-          frontPromptLabel.textContent = '英語 (Meaning)';
+          frontPromptLabel.textContent = _mp.enSub ? `(${_mp.enSub})` : 'Meaning';
         }
         frontWord.className = 'text-2xl sm:text-4xl font-extrabold text-deepNavy tracking-tight leading-snug font-sans select-text px-2';
-        frontWord.textContent = item.meaning || '';
-        if (frontHint) frontHint.textContent = 'この英語の日本語は？（タップして確認）⟳';
+        frontWord.textContent = _mp.primary || item.meaning || '';
+        if (frontHint) frontHint.textContent = 'この意味の日本語は？（タップして確認）⟳';
         if (btnFrontSpeak) btnFrontSpeak.classList.add('hidden');
 
         // BACK: Japanese Answer
@@ -1103,7 +1262,7 @@
       } else {
         // FRONT: Japanese Word (Default ja-to-en)
         frontCatBadge.textContent = item.cat_short || item.cat_name;
-        if (frontModeIndicator) frontModeIndicator.textContent = '日 ➔ 英';
+        if (frontModeIndicator) frontModeIndicator.textContent = getJlptDirectionLabels().jaToForeign;
         if (frontPromptLabel) frontPromptLabel.classList.add('hidden');
         frontWord.className = 'text-4xl sm:text-6xl font-extrabold text-darkNavyText tracking-tight leading-relaxed font-jp select-text';
         frontWord.innerHTML = item.ruby || item.word;
@@ -1117,11 +1276,22 @@
         const romajiText = getCardRomaji(item, item.word, cleanReading);
         backReadingHeader.textContent = romajiText ? `（${romajiText}）` : '';
         if (backMeaningLabel) backMeaningLabel.textContent = '意味・解説 (Meaning)';
-        backMeaning.textContent = item.meaning || '';
+        const _mpBack = getJlptDisplayMeaningPair(item);
+        if (_mpBack.primary && _mpBack.enSub) {
+          backMeaning.innerHTML = `<span>${_mpBack.primary.replace(/</g,'&lt;')}</span> <span class="text-sm font-semibold text-slate-500">(${_mpBack.enSub.replace(/</g,'&lt;')})</span>`;
+        } else {
+          backMeaning.textContent = _mpBack.primary || item.meaning || '';
+        }
       }
 
       backExampleJa.innerHTML = item.ex_ja || '';
-      backExampleEn.textContent = item.ex_en || '';
+      const _natEx = getJlptNativeExample(item, currentJlptLang);
+      const _enEx = item.ex_en || '';
+      if (currentJlptLang !== 'en' && currentJlptLang !== 'ja' && _natEx && _enEx && _natEx.toLowerCase() !== _enEx.toLowerCase()) {
+        backExampleEn.innerHTML = `<span class="text-slate-700 font-semibold">${_natEx.replace(/</g,'&lt;')}</span> <span class="text-slate-400 font-normal">(${_enEx.replace(/</g,'&lt;')})</span>`;
+      } else {
+        backExampleEn.textContent = _natEx || _enEx;
+      }
 
       // Progress
       if (testState.active) {
@@ -1373,7 +1543,7 @@
                 <div class="min-w-0 pr-2">
                   <span class="font-extrabold text-slate-800 font-jp">${item.word}</span>
                   ${item.reading && item.reading !== item.word ? `<span class="text-slate-400 text-[10px] ml-1 font-jp">(${item.reading})</span>` : ''}
-                  <span class="text-slate-600 text-[11px] block truncate">${item.meaning || ''}</span>
+                  <span class="text-slate-600 text-[11px] block truncate">${getJlptDisplayMeaningString(item)}</span>
                 </div>
                 <button onclick="toggleStarFromList('${item.word.replace(/'/g, "\\'")}', this)" class="p-1.5 rounded-lg border border-slate-200 bg-white text-slate-300 hover:text-amber-500 transition shrink-0 ${isStarred ? 'text-amber-500 fill-amber-500' : ''}" title="マイリストに追加">
                   <i data-lucide="star" class="w-3.5 h-3.5 ${isStarred ? 'fill-amber-500' : ''}"></i>
@@ -1674,10 +1844,11 @@
         buildActiveDeck();
         return;
       }
-      currentDeck = allWords.filter(w => 
-        w.word.toLowerCase().includes(q) || 
-        w.reading.toLowerCase().includes(q) || 
-        w.meaning.toLowerCase().includes(q)
+      currentDeck = allWords.filter(w =>
+        w.word.toLowerCase().includes(q) ||
+        w.reading.toLowerCase().includes(q) ||
+        w.meaning.toLowerCase().includes(q) ||
+        getJlptDisplayMeaningString(w).toLowerCase().includes(q)
       );
       currentIndex = 0;
       renderCard();

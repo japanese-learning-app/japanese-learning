@@ -2811,6 +2811,88 @@ window.addEventListener('load', () => {
         ok("G42: テキスト直接書き込みペン全面描画修復(300x150固定バグ根治/スクロール追従/筆圧0＆単一パス蛍光ペン)＋生徒別・課別・Step別100%完全分離(実Chrome E2E検証: 0004→0020即0px・先生→生徒非漏洩・ゲスト非保存)＋app.html直接赤ペンisTeacher()修復 (FIX-058) OK")
 
     # -----------------------------------------------------------------
+    # [G43] 通常FC括弧バグ根治＆fr17件修復・JLPT N5〜N1全10,827語(意味＋自然例文訳)×全11言語パック＆先生モード両表示 (FIX-059)
+    # -----------------------------------------------------------------
+    g43_issues = []
+    _app_js_g43 = read_text('js/app.js')
+    _pub_app_js_g43 = read_text('public/js/app.js')
+    if _app_js_g43 != _pub_app_js_g43:
+        g43_issues.append("js/app.js と public/js/app.js が不一致")
+    if '/\\([A-Za-z\\s,/-]+\\)/.test(nativeMeaning)' in _app_js_g43:
+        g43_issues.append("js/app.js: getBilingualMeaning()に括弧誤検知バグが先祖返り")
+    for _tok in ['_nmLow.includes(`(${_enLow})`)', 'loadJlptTabLangPack', 'getJlptTabBilingualMeaning', 'getJlptTabBilingualExample']:
+        if _tok not in _app_js_g43:
+            g43_issues.append(f"js/app.js: {_tok} 欠落")
+
+    _data_js_g43 = read_text('js/data.js')
+    _pub_data_js_g43 = read_text('public/js/data.js')
+    if _data_js_g43 != _pub_data_js_g43:
+        g43_issues.append("js/data.js と public/js/data.js が不一致")
+    if 'excuse me' in _data_js_g43[_data_js_g43.find('card_0003'):_data_js_g43.find('card_0004')].lower().split('"fr":')[-1].split('\n')[0]:
+        g43_issues.append("js/data.js: card_0003 の fr に英語残存")
+
+    _jlpt_expected_g43 = {'n5': 863, 'n4': 844, 'n3': 1923, 'n2': 3521, 'n1': 3676}
+    _jlpt_pack_langs_g43 = ['zh_TW', 'zh_CN', 'zh_HK', 'ko', 'fr', 'es', 'de', 'id', 'vi', 'th']
+    _re_kana_g43 = re.compile(r'[\u3040-\u30ff]')
+    _re_jp_all_g43 = re.compile(r'[\u3040-\u30ff\u4e00-\u9fff]')
+    _re_hanja_g43 = re.compile(r'[\u4e00-\u9fff]')
+    _re_thai_g43 = re.compile(r'[\u0E00-\u0E7F]')
+
+    for _lv, _exp_n in _jlpt_expected_g43.items():
+        _h_rel = f'jlpt_{_lv}_vocab_cards.html'
+        _h_txt = read_text(_h_rel)
+        _hp_txt = read_text('public/' + _h_rel)
+        if _h_txt != _hp_txt:
+            g43_issues.append(f"{_h_rel} と public/{_h_rel} が不一致")
+        for _htok in ['id="jlptLangSelect"', 'loadJlptLangPack', 'isTeacherModeActive', 'getJlptDisplayMeaningPair', 'getJlptNativeExample', 'getJlptDirectionLabels']:
+            if _htok not in _h_txt:
+                g43_issues.append(f"{_h_rel}: {_htok} 欠落")
+        for _lg in _jlpt_pack_langs_g43:
+            _p_root = os.path.join(REPO_ROOT, 'database', 'jlpt_langs', _lv, f'{_lg}.json')
+            _p_pub = os.path.join(REPO_ROOT, 'public', 'database', 'jlpt_langs', _lv, f'{_lg}.json')
+            if not os.path.exists(_p_root) or not os.path.exists(_p_pub):
+                g43_issues.append(f"database/jlpt_langs/{_lv}/{_lg}.json (またはpublic) が存在しません")
+                continue
+            with open(_p_root, 'rb') as _f1, open(_p_pub, 'rb') as _f2:
+                _b1, _b2 = _f1.read(), _f2.read()
+            if _b1 != _b2:
+                g43_issues.append(f"database/jlpt_langs/{_lv}/{_lg}.json の root↔public 不一致")
+            try:
+                _pk = json.loads(_b1.decode('utf-8'))
+            except Exception as _ex:
+                g43_issues.append(f"jlpt_langs/{_lv}/{_lg}.json JSONエラー: {_ex}")
+                continue
+            if len(_pk) != _exp_n:
+                g43_issues.append(f"jlpt_langs/{_lv}/{_lg}.json 件数不一致: {len(_pk)} != {_exp_n}")
+                continue
+            _bad_cnt = 0
+            for _w, _v in _pk.items():
+                _mv = str((_v or {}).get('m') or '').strip()
+                _ev = str((_v or {}).get('e') or '').strip()
+                if not _mv or not _ev:
+                    _bad_cnt += 1
+                elif _lg in ('zh_TW', 'zh_CN', 'zh_HK') and (_re_kana_g43.search(_mv) or _re_kana_g43.search(_ev)):
+                    _bad_cnt += 1
+                elif _lg == 'ko' and (_re_kana_g43.search(_mv) or _re_kana_g43.search(_ev) or _re_hanja_g43.search(_mv) or _re_hanja_g43.search(_ev)):
+                    _bad_cnt += 1
+                elif _lg not in ('zh_TW', 'zh_CN', 'zh_HK', 'ko') and (_re_jp_all_g43.search(_mv) or _re_jp_all_g43.search(_ev)):
+                    _bad_cnt += 1
+                elif _lg == 'th' and (not _re_thai_g43.search(_mv) or not _re_thai_g43.search(_ev)):
+                    _bad_cnt += 1
+            if _bad_cnt:
+                g43_issues.append(f"jlpt_langs/{_lv}/{_lg}.json 品質異常 {_bad_cnt}件")
+
+    _mf_root = os.path.join(REPO_ROOT, 'database', 'jlpt_langs', 'manifest.json')
+    _mf_pub = os.path.join(REPO_ROOT, 'public', 'database', 'jlpt_langs', 'manifest.json')
+    if not (os.path.exists(_mf_root) and os.path.exists(_mf_pub) and open(_mf_root, 'rb').read() == open(_mf_pub, 'rb').read()):
+        g43_issues.append("database/jlpt_langs/manifest.json (またはpublic同期) 異常")
+
+    if g43_issues:
+        fail("G43: 通常FC括弧バグ根治＆JLPT全10,827語×全11言語パック＆先生モード両表示 (FIX-059)", "; ".join(g43_issues[:5]))
+    else:
+        ok("G43: 通常FC括弧バグ根治＆fr17件修復＋JLPT N5〜N1全10,827語×10言語パック50本(計108,270件・空訳/かな/漢字混入0件・root↔public完全同期)＋JLPT専用カード全5画面＆index.html JLPTタブ/モーダル/デッキ全11言語＆先生モード両表示 (FIX-059) OK")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

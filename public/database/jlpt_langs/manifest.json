@@ -1,0 +1,94 @@
+{
+  "levels": {
+    "n5": {
+      "cards": 863,
+      "packs": [
+        "zh_TW",
+        "zh_CN",
+        "zh_HK",
+        "ko",
+        "fr",
+        "es",
+        "de",
+        "id",
+        "vi",
+        "th"
+      ]
+    },
+    "n4": {
+      "cards": 844,
+      "packs": [
+        "zh_TW",
+        "zh_CN",
+        "zh_HK",
+        "ko",
+        "fr",
+        "es",
+        "de",
+        "id",
+        "vi",
+        "th"
+      ]
+    },
+    "n3": {
+      "cards": 1923,
+      "packs": [
+        "zh_TW",
+        "zh_CN",
+        "zh_HK",
+        "ko",
+        "fr",
+        "es",
+        "de",
+        "id",
+        "vi",
+        "th"
+      ]
+    },
+    "n2": {
+      "cards": 3521,
+      "packs": [
+        "zh_TW",
+        "zh_CN",
+        "zh_HK",
+        "ko",
+        "fr",
+        "es",
+        "de",
+        "id",
+        "vi",
+        "th"
+      ]
+    },
+    "n1": {
+      "cards": 3676,
+      "packs": [
+        "zh_TW",
+        "zh_CN",
+        "zh_HK",
+        "ko",
+        "fr",
+        "es",
+        "de",
+        "id",
+        "vi",
+        "th"
+      ]
+    }
+  },
+  "languages": [
+    "en",
+    "zh_TW",
+    "zh_CN",
+    "zh_HK",
+    "ko",
+    "fr",
+    "es",
+    "de",
+    "id",
+    "vi",
+    "th"
+  ],
+  "total_cards": 10827,
+  "total_packs": 50
+}

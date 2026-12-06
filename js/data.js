@@ -72,7 +72,7 @@ window.INITIAL_VOCAB_DATA = [
       "zh_CN": "很高兴认识你",
       "ko": "처음 뵙겠습니다",
       "zh_HK": "很高興認識你",
-      "fr": "Nice to meet you (forme en te)"
+      "fr": "Enchanté(e) / Ravi(e) de faire votre connaissance"
     },
     "example": {
       "ja": "はじめまして、<ruby>高橋<rt>たかはし</rt></ruby>です。よろしくお<ruby>願<rt>ねが</rt></ruby>いします。<br/>はじめまして、<ruby>田中<rt>たなか</rt></ruby>です。こちらこそよろしくお<ruby>願<rt>ねが</rt></ruby>いします。",
@@ -22915,7 +22915,7 @@ window.INITIAL_VOCAB_DATA = [
       "zh_CN": "起床（て形）",
       "ko": "일어나다 (て형) (~て형 / 부탁 또는 연속동작)",
       "zh_HK": "起床（て形）",
-      "fr": "to wake up / to get up (forme en te) (forme en ~te / demande ou enchaînement)"
+      "fr": "to wake up / to get up (forme en -te)"
     },
     "example": {
       "ja": "<ruby>明日<rt>あした</rt></ruby>は<ruby>朝<rt>あさ</rt></ruby>6<ruby>時<rt>じ</rt></ruby>に<ruby>起<rt>お</rt></ruby>きてください。",
@@ -22944,7 +22944,7 @@ window.INITIAL_VOCAB_DATA = [
       "zh_CN": "读书（て形）",
       "ko": "공부하다 (て형) (~て형 / 부탁 또는 연속동작)",
       "zh_HK": "讀書（て形）",
-      "fr": "to study (forme en te) (forme en ~te / demande ou enchaînement)"
+      "fr": "to study (forme en -te)"
     },
     "example": {
       "ja": "<ruby>図書館<rt>としょかん</rt></ruby>で<ruby>集中<rt>しゅうちゅう</rt></ruby>して<ruby>勉強<rt>べんきょう</rt></ruby>をしてから、<ruby>友達<rt>ともだち</rt></ruby>とお<ruby>茶<rt>ちゃ</rt></ruby>を<ruby>飲<rt>の</rt></ruby>みに<ruby>行<rt>い</rt></ruby>きました。",
@@ -22973,7 +22973,7 @@ window.INITIAL_VOCAB_DATA = [
       "zh_CN": "去（て形）",
       "ko": "가다 (て형) (~て형 / 부탁 또는 연속동작)",
       "zh_HK": "去（て形）",
-      "fr": "to go (forme en te) (forme en ~te / demande ou enchaînement)"
+      "fr": "aller (forme en -te)"
     },
     "example": {
       "ja": "<ruby>駅<rt>えき</rt></ruby>へ<ruby>行<rt>い</rt></ruby>って、<ruby>新幹線<rt>しんかんせん</rt></ruby>の<ruby>切符<rt>きっぷ</rt></ruby>を<ruby>買<rt>か</rt></ruby>います。",
@@ -23002,7 +23002,7 @@ window.INITIAL_VOCAB_DATA = [
       "zh_CN": "回去（て形）",
       "ko": "돌아가다 / 집에 가다 (て형) (~て형 / 부탁 또는 연속동작)",
       "zh_HK": "回去（て形）",
-      "fr": "to return / to go home (forme en te) (forme en ~te / demande ou enchaînement)"
+      "fr": "rentrer / retourner (forme en -te)"
     },
     "example": {
       "ja": "<ruby>家<rt>いえ</rt></ruby>へ<ruby>帰<rt>かえ</rt></ruby>って、<ruby>晩<rt>ばん</rt></ruby>ご<ruby>飯<rt>はん</rt></ruby>を<ruby>食<rt>た</rt></ruby>べます。",
@@ -23031,7 +23031,7 @@ window.INITIAL_VOCAB_DATA = [
       "zh_CN": "来（て形）",
       "ko": "오다 (て형) (~て형 / 부탁 또는 연속동작)",
       "zh_HK": "來（て形）",
-      "fr": "to come (forme en te) (forme en ~te / demande ou enchaînement)"
+      "fr": "venir (forme en -te)"
     },
     "example": {
       "ja": "すみません、ちょっとこちらへ<ruby>来<rt>き</rt></ruby>てください。",
@@ -23060,7 +23060,7 @@ window.INITIAL_VOCAB_DATA = [
       "zh_CN": "吃（て形）",
       "ko": "먹다 (て형) (~て형 / 부탁 또는 연속동작)",
       "zh_HK": "吃（て形）",
-      "fr": "to eat (forme en te) (forme en ~te / demande ou enchaînement)"
+      "fr": "manger (forme en -te)"
     },
     "example": {
       "ja": "どうぞたくさん<ruby>食<rt>た</rt></ruby>べてくださいね。",
@@ -23089,7 +23089,7 @@ window.INITIAL_VOCAB_DATA = [
       "zh_CN": "喝（て形）",
       "ko": "마시다 (て형) (~て형 / 부탁 또는 연속동작)",
       "zh_HK": "喝（て形）",
-      "fr": "to drink (forme en te) (forme en ~te / demande ou enchaînement)"
+      "fr": "boire (forme en -te)"
     },
     "example": {
       "ja": "<ruby>食後<rt>しょくご</rt></ruby>にこの<ruby>薬<rt>くすり</rt></ruby>を<ruby>飲<rt>の</rt></ruby>んで、<ruby>早<rt>はや</rt></ruby>く<ruby>寝<rt>ね</rt></ruby>てください。",
@@ -23118,7 +23118,7 @@ window.INITIAL_VOCAB_DATA = [
       "zh_CN": "睡觉（て形）",
       "ko": "자다 (て형) (~て형 / 부탁 또는 연속동작)",
       "zh_HK": "睡覺（て形）",
-      "fr": "to sleep / to go to bed (forme en te) (forme en ~te / demande ou enchaînement)"
+      "fr": "dormir / se coucher (forme en -te)"
     },
     "example": {
       "ja": "<ruby>明日<rt>あした</rt></ruby>は<ruby>早<rt>はや</rt></ruby>いですから、<ruby>今夜<rt>こんや</rt></ruby>は<ruby>早<rt>はや</rt></ruby>く<ruby>寝<rt>ね</rt></ruby>てください。",
@@ -23147,7 +23147,7 @@ window.INITIAL_VOCAB_DATA = [
       "zh_CN": "看（て形）",
       "ko": "보다 (て형) (~て형 / 부탁 또는 연속동작)",
       "zh_HK": "看（て形）",
-      "fr": "to look / to watch / to see (forme en te) (forme en ~te / demande ou enchaînement)"
+      "fr": "regarder / voir (forme en -te)"
     },
     "example": {
       "ja": "このきれいな<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>見<rt>み</rt></ruby>てください。",
@@ -23176,7 +23176,7 @@ window.INITIAL_VOCAB_DATA = [
       "zh_CN": "问（て形）",
       "ko": "묻다 / 듣다 (て형) (~て형 / 부탁 또는 연속동작)",
       "zh_HK": "問（て形）",
-      "fr": "to ask / to hear (forme en te) (forme en ~te / demande ou enchaînement)"
+      "fr": "écouter / demander (forme en -te)"
     },
     "example": {
       "ja": "まずこの<ruby>音声<rt>おんせい</rt></ruby>の<ruby>会話<rt>かいわ</rt></ruby>をよく<ruby>聞<rt>き</rt></ruby>いてください。",
@@ -23205,7 +23205,7 @@ window.INITIAL_VOCAB_DATA = [
       "zh_CN": "听（て形）",
       "ko": "듣다 (て형) (~て형 / 부탁 또는 연속동작)",
       "zh_HK": "聽（て形）",
-      "fr": "to listen (forme en te) (forme en ~te / demande ou enchaînement)"
+      "fr": "to listen (forme en -te)"
     },
     "example": {
       "ja": "<ruby>毎朝<rt>まいあさ</rt></ruby>、<ruby>好<rt>す</rt></ruby>きな<ruby>音楽<rt>おんがく</rt></ruby>を<ruby>聴<rt>き</rt></ruby>いています。",
@@ -23234,7 +23234,7 @@ window.INITIAL_VOCAB_DATA = [
       "zh_CN": "读（て形）",
       "ko": "읽다 (て형) (~て형 / 부탁 또는 연속동작)",
       "zh_HK": "讀（て形）",
-      "fr": "to read (forme en te) (forme en ~te / demande ou enchaînement)"
+      "fr": "lire (forme en -te)"
     },
     "example": {
       "ja": "<ruby>次<rt>つぎ</rt></ruby>のページの<ruby>文<rt>ぶん</rt></ruby>を<ruby>声<rt>こえ</rt></ruby>に<ruby>出<rt>だ</rt></ruby>して<ruby>読<rt>よ</rt></ruby>んでください。",
@@ -23263,7 +23263,7 @@ window.INITIAL_VOCAB_DATA = [
       "zh_CN": "说话（て形）",
       "ko": "말하다 / 이야기하다 (て형) (~て형 / 부탁 또는 연속동작)",
       "zh_HK": "說話（て形）",
-      "fr": "to speak / to talk (forme en te) (forme en ~te / demande ou enchaînement)"
+      "fr": "parler / discuter (forme en -te)"
     },
     "example": {
       "ja": "すみません、もう<ruby>少<rt>すこ</rt></ruby>しゆっくり<ruby>話<rt>はな</rt></ruby>してください。",
@@ -23321,7 +23321,7 @@ window.INITIAL_VOCAB_DATA = [
       "zh_CN": "买（て形）",
       "ko": "사다 (て형) (~て형 / 부탁 또는 연속동작)",
       "zh_HK": "買（て形）",
-      "fr": "to buy / to purchase (forme en te) (forme en ~te / demande ou enchaînement)"
+      "fr": "to buy / to purchase (forme en -te)"
     },
     "example": {
       "ja": "<ruby>帰<rt>かえ</rt></ruby>りにスーパーで<ruby>牛乳<rt>ぎゅうにゅう</rt></ruby>とパンを<ruby>買<rt>か</rt></ruby>ってください。",
@@ -23350,7 +23350,7 @@ window.INITIAL_VOCAB_DATA = [
       "zh_CN": "做（て形）",
       "ko": "하다 (て형) (~て형 / 부탁 또는 연속동작)",
       "zh_HK": "做（て形）",
-      "fr": "to do (forme en te) (forme en ~te / demande ou enchaînement)"
+      "fr": "to do (forme en -te)"
     },
     "example": {
       "ja": "<ruby>毎日<rt>まいにち</rt></ruby><ruby>日本語<rt>にほんご</rt></ruby>の<ruby>復習<rt>ふくしゅう</rt></ruby>をしてください。",
@@ -23408,7 +23408,7 @@ window.INITIAL_VOCAB_DATA = [
       "zh_CN": "结束（て形）",
       "ko": "끝나다 (て형) (~て형 / 부탁 또는 연속동작)",
       "zh_HK": "結束（て形）",
-      "fr": "to end / to finish (forme en te) (forme en ~te / demande ou enchaînement)"
+      "fr": "to end / to finish (forme en -te)"
     },
     "example": {
       "ja": "<ruby>仕事<rt>しごと</rt></ruby>が<ruby>終<rt>お</rt></ruby>わってから、<ruby>友達<rt>ともだち</rt></ruby>とご<ruby>飯<rt>はん</rt></ruby>を<ruby>食<rt>た</rt></ruby>べます。",
@@ -23437,7 +23437,7 @@ window.INITIAL_VOCAB_DATA = [
       "zh_CN": "工作（て形）",
       "ko": "일하다 (て형) (~て형 / 부탁 또는 연속동작)",
       "zh_HK": "工作（て形）",
-      "fr": "to work (forme en te) (forme en ~te / demande ou enchaînement)"
+      "fr": "to work (forme en -te)"
     },
     "example": {
       "ja": "<ruby>姉<rt>あね</rt></ruby>は<ruby>東京<rt>とうきょう</rt></ruby>の<ruby>大<rt>おお</rt></ruby>きい<ruby>会社<rt>かいしゃ</rt></ruby>で<ruby>働<rt>はたら</rt></ruby>いています。",
@@ -23611,7 +23611,7 @@ window.INITIAL_VOCAB_DATA = [
       "zh_CN": "休息（て形）",
       "ko": "쉬다 (て형) (~て형 / 부탁 또는 연속동작)",
       "zh_HK": "休息（て形）",
-      "fr": "to rest (forme en te) (forme en ~te / demande ou enchaînement)"
+      "fr": "to rest (forme en -te)"
     },
     "example": {
       "ja": "<ruby>疲<rt>つか</rt></ruby>れたときは、<ruby>家<rt>いえ</rt></ruby>でゆっくり<ruby>休<rt>やす</rt></ruby>んでください。",
@@ -23669,7 +23669,7 @@ window.INITIAL_VOCAB_DATA = [
       "zh_CN": "出去（て形）",
       "ko": "나가다 / 나갑니다 (て형) (~て형 / 부탁 또는 연속동작)",
       "zh_HK": "出去（て形）",
-      "fr": "to leave / to go out (forme en te) (forme en ~te / demande ou enchaînement)"
+      "fr": "sortir / quitter (forme en -te)"
     },
     "example": {
       "ja": "<ruby>駅<rt>えき</rt></ruby>を<ruby>出<rt>で</rt></ruby>て、<ruby>右<rt>みぎ</rt></ruby>へ<ruby>曲<rt>ま</rt></ruby>がってください。",
@@ -23698,7 +23698,7 @@ window.INITIAL_VOCAB_DATA = [
       "zh_CN": "进去（て形）",
       "ko": "들어가다 / 들어갑니다 (て형) (~て형 / 부탁 또는 연속동작)",
       "zh_HK": "進去（て形）",
-      "fr": "to enter (forme en te) (forme en ~te / demande ou enchaînement)"
+      "fr": "to enter (forme en -te)"
     },
     "example": {
       "ja": "どうぞ<ruby>部屋<rt>へや</rt></ruby>に<ruby>入<rt>はい</rt></ruby>って、ソファーに<ruby>座<rt>すわ</rt></ruby>ってください。<br/>お<ruby>茶<rt>ちゃ</rt></ruby>を<ruby>淹<rt>い</rt></ruby>れますね。",
@@ -23785,7 +23785,7 @@ window.INITIAL_VOCAB_DATA = [
       "zh_CN": "走路（て形）",
       "ko": "걷다 / 걷습니다 (て형) (~て형 / 부탁 또는 연속동작)",
       "zh_HK": "走路（て形）",
-      "fr": "to walk (forme en te) (forme en ~te / demande ou enchaînement)"
+      "fr": "to walk (forme en -te)"
     },
     "example": {
       "ja": "<ruby>毎日<rt>まいにち</rt></ruby>、うちから<ruby>駅<rt>えき</rt></ruby>まで<ruby>歩<rt>ある</rt></ruby>いて<ruby>行<rt>い</rt></ruby>きます。",
@@ -23872,7 +23872,7 @@ window.INITIAL_VOCAB_DATA = [
       "zh_CN": "洗（て形）",
       "ko": "씻다 / 씻습니다 (て형) (~て형 / 부탁 또는 연속동작)",
       "zh_HK": "洗（て形）",
-      "fr": "to wash (forme en te) (forme en ~te / demande ou enchaînement)"
+      "fr": "to wash (forme en -te)"
     },
     "example": {
       "ja": "ご<ruby>飯<rt>はん</rt></ruby>を<ruby>食<rt>た</rt></ruby>べる<ruby>前<rt>まえ</rt></ruby>に、<ruby>手<rt>て</rt></ruby>を<ruby>洗<rt>あら</rt></ruby>ってください。",
@@ -23988,7 +23988,7 @@ window.INITIAL_VOCAB_DATA = [
       "zh_CN": "关上（て形）",
       "ko": "닫다 / 닫습니다 (て형) (~て형 / 부탁 또는 연속동작)",
       "zh_HK": "關上（て形）",
-      "fr": "to close (forme en te) (forme en ~te / demande ou enchaînement)"
+      "fr": "to close (forme en -te)"
     },
     "example": {
       "ja": "<ruby>寒<rt>さむ</rt></ruby>いから、<ruby>窓<rt>まど</rt></ruby>を<ruby>閉<rt>し</rt></ruby>めてください。",
@@ -24017,7 +24017,7 @@ window.INITIAL_VOCAB_DATA = [
       "zh_CN": "使用（て形）",
       "ko": "사용하다 / 사용합니다 (て형) (~て형 / 부탁 또는 연속동작)",
       "zh_HK": "使用（て形）",
-      "fr": "to use (forme en te) (forme en ~te / demande ou enchaînement)"
+      "fr": "to use (forme en -te)"
     },
     "example": {
       "ja": "この<ruby>辞書<rt>じしょ</rt></ruby>を<ruby>使<rt>つか</rt></ruby>って、<ruby>漢字<rt>かんじ</rt></ruby>を<ruby>勉強<rt>べんきょう</rt></ruby>します。",
@@ -24046,7 +24046,7 @@ window.INITIAL_VOCAB_DATA = [
       "zh_CN": "做（て形）",
       "ko": "만들다 / 만듭니다 (て형) (~て형 / 부탁 또는 연속동작)",
       "zh_HK": "做（て形）",
-      "fr": "to make (forme en te) (forme en ~te / demande ou enchaînement)"
+      "fr": "to make (forme en -te)"
     },
     "example": {
       "ja": "<ruby>晩<rt>ばん</rt></ruby>ご<ruby>飯<rt>はん</rt></ruby>にカレーを<ruby>作<rt>つく</rt></ruby>って、<ruby>家族<rt>かぞく</rt></ruby>と<ruby>食<rt>た</rt></ruby>べました。",
@@ -24104,7 +24104,7 @@ window.INITIAL_VOCAB_DATA = [
       "zh_CN": "写（て形）",
       "ko": "쓰다 / 씁니다 (て형) (~て형 / 부탁 또는 연속동작)",
       "zh_HK": "寫（て形）",
-      "fr": "to write (forme en te) (forme en ~te / demande ou enchaînement)"
+      "fr": "écrire (forme en -te)"
     },
     "example": {
       "ja": "ここに<ruby>名前<rt>なまえ</rt></ruby>と<ruby>電話番号<rt>でんわばんごう</rt></ruby>を<ruby>書<rt>か</rt></ruby>いてください。",
@@ -24133,7 +24133,7 @@ window.INITIAL_VOCAB_DATA = [
       "zh_CN": "回答（て形）",
       "ko": "대답하다 / 대답합니다 (て형) (~て형 / 부탁 또는 연속동작)",
       "zh_HK": "回答（て形）",
-      "fr": "to answer (forme en te) (forme en ~te / demande ou enchaînement)"
+      "fr": "to answer (forme en -te)"
     },
     "example": {
       "ja": "<ruby>先生<rt>せんせい</rt></ruby>の<ruby>質問<rt>しつもん</rt></ruby>に、<ruby>日本語<rt>にほんご</rt></ruby>で<ruby>答<rt>こた</rt></ruby>えてください。",
@@ -24162,7 +24162,7 @@ window.INITIAL_VOCAB_DATA = [
       "zh_CN": "教（て形）",
       "ko": "가르치다 / 가르칩니다 (て형) (~て형 / 부탁 또는 연속동작)",
       "zh_HK": "教（て形）",
-      "fr": "to teach / to tell (forme en te) (forme en ~te / demande ou enchaînement)"
+      "fr": "to teach / to tell (forme en -te)"
     },
     "example": {
       "ja": "すみません、<ruby>田中<rt>たなか</rt></ruby>さんの<ruby>電話番号<rt>でんわばんごう</rt></ruby>を<ruby>教<rt>おし</rt></ruby>えてください。",
@@ -24249,7 +24249,7 @@ window.INITIAL_VOCAB_DATA = [
       "zh_CN": "等（て形）",
       "ko": "기다리다 / 기다립니다 (て형) (~て형 / 부탁 또는 연속동작)",
       "zh_HK": "等（て形）",
-      "fr": "to wait (forme en te) (forme en ~te / demande ou enchaînement)"
+      "fr": "to wait (forme en -te)"
     },
     "example": {
       "ja": "すぐ<ruby>行<rt>い</rt></ruby>きますから、そこで<ruby>少<rt>すこ</rt></ruby>し<ruby>待<rt>ま</rt></ruby>ってください。",
@@ -24278,7 +24278,7 @@ window.INITIAL_VOCAB_DATA = [
       "zh_CN": "觉得（て形）",
       "ko": "생각하다 / 생각합니다 (て형) (~て형 / 부탁 또는 연속동작)",
       "zh_HK": "覺得（て形）",
-      "fr": "to think / to feel (forme en te) (forme en ~te / demande ou enchaînement)"
+      "fr": "to think / to feel (forme en -te)"
     },
     "example": {
       "ja": "<ruby>日本語<rt>にほんご</rt></ruby>の<ruby>勉強<rt>べんきょう</rt></ruby>は<ruby>楽<rt>たの</rt></ruby>しいと<ruby>思<rt>おも</rt></ruby>っています。",
@@ -24394,7 +24394,7 @@ window.INITIAL_VOCAB_DATA = [
       "zh_CN": "游水（て形）",
       "ko": "游泳 (て형) (~て형 / 부탁 또는 연속동작)",
       "zh_HK": "游水（て形）",
-      "fr": "to swim (forme en te) (forme en ~te / demande ou enchaînement)"
+      "fr": "to swim (forme en -te)"
     },
     "example": {
       "ja": "ホテルのプールで<ruby>泳<rt>およ</rt></ruby>いで、とてもリフレッシュできました。",
@@ -24423,7 +24423,7 @@ window.INITIAL_VOCAB_DATA = [
       "zh_CN": "攰（て形）",
       "ko": "疲累 (て형) (~て형 / 부탁 또는 연속동작)",
       "zh_HK": "攰（て形）",
-      "fr": "to get tired (forme en te) (forme en ~te / demande ou enchaînement)"
+      "fr": "to get tired (forme en -te)"
     },
     "example": {
       "ja": "<ruby>今日<rt>きょう</rt></ruby>はたくさん<ruby>歩<rt>ある</rt></ruby>いて<ruby>疲<rt>つか</rt></ruby>れたので、<ruby>早<rt>はや</rt></ruby>く<ruby>休<rt>やす</rt></ruby>みます。",
@@ -24452,7 +24452,7 @@ window.INITIAL_VOCAB_DATA = [
       "zh_CN": "出门（て形）",
       "ko": "出門 (て형)",
       "zh_HK": "出門（て形）",
-      "fr": "to go out (forme en te)"
+      "fr": "sortir / partir en sortie (forme en -te)"
     },
     "example": {
       "ja": "A: 「<ruby>行<rt>い</rt></ruby>ってきます！」<br/>B: 「<ruby>気<rt>き</rt></ruby>をつけて<ruby>出掛<rt>でか</rt></ruby>けてきてね。」",
@@ -24510,7 +24510,7 @@ window.INITIAL_VOCAB_DATA = [
       "zh_CN": "关（て形）",
       "ko": "關（電器） (て형) (~て형 / 부탁 또는 연속동작)",
       "zh_HK": "關（て形）",
-      "fr": "to turn off (forme en te) (forme en ~te / demande ou enchaînement)"
+      "fr": "to turn off (forme en -te)"
     },
     "example": {
       "ja": "<ruby>部屋<rt>へや</rt></ruby>を<ruby>出<rt>で</rt></ruby>る<ruby>前<rt>まえ</rt></ruby>に、<ruby>電気<rt>でんき</rt></ruby>を<ruby>消<rt>け</rt></ruby>してください。",
@@ -24539,7 +24539,7 @@ window.INITIAL_VOCAB_DATA = [
       "zh_CN": "快点（て形）",
       "ko": "趕快 (て형) (~て형 / 부탁 또는 연속동작)",
       "zh_HK": "快點（て形）",
-      "fr": "to hurry (forme en te) (forme en ~te / demande ou enchaînement)"
+      "fr": "to hurry (forme en -te)"
     },
     "example": {
       "ja": "<ruby>時間<rt>じかん</rt></ruby>がないから、<ruby>急<rt>いそ</rt></ruby>いで<ruby>駅<rt>えき</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きます。",
@@ -24568,7 +24568,7 @@ window.INITIAL_VOCAB_DATA = [
       "zh_CN": "等（て形）",
       "ko": "等 (て형) (~て형 / 부탁 또는 연속동작)",
       "zh_HK": "等（て形）",
-      "fr": "to wait (forme en te) (forme en ~te / demande ou enchaînement)"
+      "fr": "to wait (forme en -te)"
     },
     "example": {
       "ja": "すぐに<ruby>戻<rt>もど</rt></ruby>ってきますので、こちらのベンチに<ruby>座<rt>すわ</rt></ruby>って<ruby>少<rt>すこ</rt></ruby>し<ruby>待<rt>ま</rt></ruby>っていてください。",
@@ -24655,7 +24655,7 @@ window.INITIAL_VOCAB_DATA = [
       "zh_CN": "帮手（て形）",
       "ko": "幫忙 (て형) (~て형 / 부탁 또는 연속동작)",
       "zh_HK": "幫手（て形）",
-      "fr": "to help (forme en te) (forme en ~te / demande ou enchaînement)"
+      "fr": "to help (forme en -te)"
     },
     "example": {
       "ja": "<ruby>荷物<rt>にもつ</rt></ruby>が<ruby>重<rt>おも</rt></ruby>いので、<ruby>少<rt>すこ</rt></ruby>し<ruby>手伝<rt>てつだ</rt></ruby>ってください。",
@@ -24713,7 +24713,7 @@ window.INITIAL_VOCAB_DATA = [
       "zh_CN": "说话（て形）",
       "ko": "說話 (て형) (~て형 / 부탁 또는 연속동작)",
       "zh_HK": "講嘢（て形）",
-      "fr": "to talk / to speak (forme en te) (forme en ~te / demande ou enchaînement)"
+      "fr": "parler / discuter (forme en -te)"
     },
     "example": {
       "ja": "<ruby>日本語<rt>にほんご</rt></ruby>のリスニングがまだ<ruby>苦手<rt>にがて</rt></ruby>なので、もう<ruby>少<rt>すこ</rt></ruby>しゆっくりはっきりと<ruby>話<rt>はな</rt></ruby>していただけますか？",
@@ -24771,7 +24771,7 @@ window.INITIAL_VOCAB_DATA = [
       "zh_CN": "给……看（て形）",
       "ko": "給...看 (て형) (~て형 / 부탁 또는 연속동작)",
       "zh_HK": "畀...睇（て形）",
-      "fr": "to show (forme en te) (forme en ~te / demande ou enchaînement)"
+      "fr": "to show (forme en -te)"
     },
     "example": {
       "ja": "すみません、その<ruby>黒<rt>くろ</rt></ruby>い<ruby>鞄<rt>かばん</rt></ruby>を<ruby>見<rt>み</rt></ruby>せてください。",
@@ -24800,7 +24800,7 @@ window.INITIAL_VOCAB_DATA = [
       "zh_CN": "教（て形）",
       "ko": "教 (て형) (~て형 / 부탁 또는 연속동작)",
       "zh_HK": "教（て形）",
-      "fr": "to teach / to tell (forme en te) (forme en ~te / demande ou enchaînement)"
+      "fr": "to teach / to tell (forme en -te)"
     },
     "example": {
       "ja": "すみません、この<ruby>漢字<rt>かんじ</rt></ruby>の<ruby>読<rt>よ</rt></ruby>み<ruby>方<rt>かた</rt></ruby>と<ruby>意味<rt>いみ</rt></ruby>を<ruby>教<rt>おし</rt></ruby>えていただけませんか？",
@@ -24829,7 +24829,7 @@ window.INITIAL_VOCAB_DATA = [
       "zh_CN": "进入（て形）",
       "ko": "進去 (て형) (~て형 / 부탁 또는 연속동작)",
       "zh_HK": "進入（て形）",
-      "fr": "to enter / to go in (forme en te) (forme en ~te / demande ou enchaînement)"
+      "fr": "entrer (forme en -te)"
     },
     "example": {
       "ja": "<ruby>外<rt>そと</rt></ruby>はとても<ruby>寒<rt>さむ</rt></ruby>いので、どうぞ<ruby>暖<rt>あたた</rt></ruby>かい<ruby>部屋<rt>へや</rt></ruby>に<ruby>入<rt>はい</rt></ruby>ってお<ruby>待<rt>ま</rt></ruby>ちください。",
@@ -24858,7 +24858,7 @@ window.INITIAL_VOCAB_DATA = [
       "zh_CN": "出去（て形）",
       "ko": "出去 (て형) (~て형 / 부탁 또는 연속동작)",
       "zh_HK": "出去（て形）",
-      "fr": "to exit / to go out (forme en te) (forme en ~te / demande ou enchaînement)"
+      "fr": "sortir (forme en -te)"
     },
     "example": {
       "ja": "<ruby>部屋<rt>へや</rt></ruby>を<ruby>出<rt>で</rt></ruby>て、<ruby>駅<rt>えき</rt></ruby>へ<ruby>向<rt>む</rt></ruby>かってください。",
@@ -24887,7 +24887,7 @@ window.INITIAL_VOCAB_DATA = [
       "zh_CN": "落雨（て形）",
       "ko": "下雨 (て형) (~て형 / 부탁 또는 연속동작)",
       "zh_HK": "落雨（て形）",
-      "fr": "to fall (forme en te) (forme en ~te / demande ou enchaînement)"
+      "fr": "to fall (forme en -te)"
     },
     "example": {
       "ja": "<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>って、<ruby>道<rt>みち</rt></ruby>がぬれています。",
