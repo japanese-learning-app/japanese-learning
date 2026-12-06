@@ -2074,7 +2074,7 @@ window.addEventListener('load', function() {
                 g32_issues.append(f"パターンA必須補完語 '{_key_w32}' が js/data.js に存在しません")
     except Exception as _ex32:
         g32_issues.append(f"js/data.js JSON 解析エラー: {_ex32}")
-    for _tok32 in ("title: 'N5 総復習 52–64'", "title: 'N4 本編 65–80'", "title: 'N4 総復習 81–96'", "num: 96, title: 'N4 カタカナ'"):
+    for _tok32 in ("title: 'N5 総復習 54–64'", "title: 'N4 本編 65–80'", "title: 'N4 総復習 81–96'", "num: 96, title: 'N4 カタカナ'"):
         if _tok32 not in app_js:
             g32_issues.append(f"js/app.js に新フォルダ/カタログ定義 '{_tok32}' が欠落しています")
     try:
@@ -2212,9 +2212,9 @@ window.addEventListener('load', function() {
     _g36_folder_titles = [
         "title: 'N5 基本 1–10'",
         "title: 'N5 日常 11–20'",
-        "title: 'N5 会話 21–30'",
-        "title: 'N5 動詞 31–51'",
-        "title: 'N5 総復習 52–64'",
+        "title: 'N5 表現・動詞 21–33'",
+        "title: 'N5 動詞活用 34–53'",
+        "title: 'N5 総復習 54–64'",
         "title: 'N4 本編 65–80'",
         "title: 'N4 総復習 81–96'",
     ]
@@ -2300,7 +2300,7 @@ window.addEventListener('load', function() {
         if re.search(r'<ruby>[^<]*[\u30A1-\u30F6][^<]*<rt>', _ex37):
             g37_issues.append(f"js/data.js {_c37['id']} にカタカナ混入ルビがあります")
             break
-        if _c37.get('section_num') not in (30, 31, 32, 52, 53) and '(te-form)' in ((_c37.get('meaning') or {}).get('en', '')):
+        if _c37.get('section_num') not in (34, 35, 36, 37, 38) and '(te-form)' in ((_c37.get('meaning') or {}).get('en', '')):
             g37_issues.append(f"js/data.js {_c37['id']} に非動詞の(te-form)誤付与が残存しています")
             break
     if len(_g37_ex_set) != len(_g37_cards):
@@ -2396,6 +2396,46 @@ window.addEventListener('load', function() {
         fail("G38: 全FC(2,217語)＋JLPT全5レベル(10,827語)の100%公式Neural2 R2配信＆再生修復＆旧音声完全削除 (FIX-054)", "; ".join(g38_issues[:5]))
     else:
         ok(f"G38: 全テキスト連動FC(2,217語)＋JLPT N5〜N1(10,827語)の公式Google Cloud TTS(Neural2) R2配信100%完備(計{len(_h38):,}件)・JLPT 5画面FNV-1a再生修復・旧R2孤児88件＆ローカル音声0件完全掃除 (FIX-054) OK")
+
+    # -----------------------------------------------------------------
+    # [G39] N5フラッシュカード(#00〜#53)の体系的昇順＆連続ブロック完全再編（基本動詞①〜⑤・形容詞・からだ/体調・動詞活用20単元連続化＆textbooks.html完全連動＆CD現代化） (FIX-055)
+    # -----------------------------------------------------------------
+    g39_issues = []
+    _g39_expected_order = [
+        (18, '基本動詞 ①'), (19, '基本動詞 ②'), (20, 'する動詞'),
+        (21, 'い形容詞 ①'), (22, 'い形容詞 ②'), (23, 'な形容詞'),
+        (29, 'からだ'), (30, '病気・体調'),
+        (31, '基本動詞 ③'), (32, '基本動詞 ④'), (33, '基本動詞 ⑤'),
+        (34, 'て形 ①'), (35, 'て形 ②'), (36, 'て形 ③'), (37, 'て形 ④'), (38, 'て形 ⑤'),
+        (39, 'ない形 ①'), (40, 'ない形 ②'), (41, 'ない形 ③'), (42, 'ない形 ④'), (43, 'ない形 ⑤'),
+        (44, 'た形 ①'), (45, 'た形 ②'), (46, 'た形 ③'), (47, 'た形 ④'), (48, 'た形 ⑤'),
+        (49, '可能形 ①'), (50, '可能形 ②'), (51, '可能形 ③'), (52, '可能形 ④'), (53, '可能形 ⑤'),
+    ]
+    for _sn39, _ttl39 in _g39_expected_order:
+        if f"{{ num: {_sn39}, title: '{_ttl39}'" not in app_js:
+            g39_issues.append(f"js/app.js カタログ #{_sn39} が '{_ttl39}' になっていません")
+            break
+    # Verify js/data.js cards match new contiguous section_nums & card_0712 modernized (no CD)
+    _sec_titles39 = {}
+    for _c39 in _g37_cards:
+        _sec_titles39.setdefault(_c39['section_num'], _c39.get('section_title'))
+    for _sn39, _ttl39 in _g39_expected_order:
+        if _sec_titles39.get(_sn39) != _ttl39:
+            g39_issues.append(f"js/data.js section_num={_sn39} のタイトルが '{_ttl39}' と不一致 ({_sec_titles39.get(_sn39)})")
+            break
+    _c0712 = next((c for c in _g37_cards if c['id'] == 'card_0712'), None)
+    if not _c0712 or 'CD' in ((_c0712.get('example') or {}).get('ja', '')) or '音声' not in ((_c0712.get('example') or {}).get('ja', '')):
+        g39_issues.append("card_0712 の CD ➔ 音声 現代化が失われています")
+    # Verify textbooks.html (+ public/) synced with new ascending N5 FC badges
+    for _tb39_l, _tb39_s in (('textbooks.html', read_text('textbooks.html')), ('public/textbooks.html', read_text('public/textbooks.html'))):
+        for _tk39 in ('"fc": "FC #02–#08"', '"fc": "FC #34–#36 (て形 ①〜③)"', '"fc": "FC #29–#30 (からだ・病気/体調)"', '"fc": "FC #44–#46 (た形 ①〜③)"', '"fc": "FC #49–#53 (可能形 ①〜⑤)"'):
+            if _tk39 not in _tb39_s:
+                g39_issues.append(f"{_tb39_l} に新昇順FC連動 {_tk39} が反映されていません")
+                break
+    if g39_issues:
+        fail("G39: N5フラッシュカード(#00〜#53)体系的昇順・連続ブロック完全再編＆textbooks.html連動＆CD現代化 (FIX-055)", "; ".join(g39_issues[:5]))
+    else:
+        ok("G39: N5フラッシュカード(#00〜#53)学びやすい完全連続ブロック化（基本動詞①②＋する動詞 #18–20 / 形容詞 #21–23 / からだ・体調 #29–30 / 基本動詞③〜⑤ #31–33 / 純粋動詞活用20単元 て形#34–38→ない形#39–43→た形#44–48→可能形#49–53）＆textbooks連動＆CD現代化 (FIX-055) OK")
 
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)

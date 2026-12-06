@@ -1,7 +1,7 @@
 {
   "version": "2026-12-06",
-  "min_protected_fixes": 54,
-  "min_regression_checks": 67,
+  "min_protected_fixes": 55,
+  "min_regression_checks": 68,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -328,6 +328,12 @@
       "category": "テキスト連動FC(2,217語)＋JLPT N5〜N1(10,827語)の100%公式Google Cloud TTS(Neural2) R2配信＆JLPT 5画面R2再生バグ修正＆不要な古いR2/ローカル音声の完全削除",
       "requirement": "①テキスト連動フラッシュカードの刷新例文35件(962文字)およびJLPT N5〜N1全5レベル(10,827語の単語読み＋全例文＝16,657件・377,797文字)をすべて公式Google Cloud TTS(ja-JP-Neural2-B)で生成しCloudflare R2(japanse-audio)へ公開して未収録0件(100%公式Neural2配信・計25,714件)を維持すること。②jlpt_n5〜n1_vocab_cards.html(およびpublic/ミラー)のR2参照変数バグ(存在しないR2_TTS_MANIFEST参照)を修正し、window.R2_TTS_SET＋64bit FNV-1aハッシュ＋window.R2_AUDIO_BASE_URLで確実に公式Neural2 MP3が再生されること。③scripts/r2_client.pyにS3 DELETE/LISTを実装し、書き換え前の旧例文など完全未使用のR2孤児MP3(88件)とローカル旧比較音声(samples/audio/・audio_comparison_player.html)を削除してリポジトリ内ローカル音声ファイル0件を永久維持すること",
       "automated_check": "verify_all_regressions.py:G38"
+    },
+    {
+      "id": "FIX-055",
+      "category": "N5フラッシュカード(#00〜#53)の学びやすい体系的昇順＆連続ブロック完全再編（基本動詞③〜⑤・て形①〜⑤・ない形・た形・可能形の分断解消＆textbooks.html完全連動＆CD現代化）",
+      "requirement": "①飛び飛びだったN5フラッシュカード(#00〜#53)を既存カードID(card_0001〜card_2217)無傷のまま完全に整理し、基本動詞①②＋する動詞(#18–#20)、い形容詞①②・な形容詞(#21–#23)、からだ・病気/体調(#29–#30)、基本動詞③④⑤(#31–#33)、そしてFolder 4『N5 動詞活用 34–53』を純粋な動詞活用20単元(て形①〜⑤ #34–#38 ➔ ない形①〜⑤ #39–#43 ➔ た形①〜⑤ #44–#48 ➔ 可能形①〜⑤ #49–#53、Stage 6の学習順どおりた形を可能形より先に配置)へ完全連続化すること。②js/data.js・js/app.js(全7フォルダ・全97単元・11言語訳)・textbooks.html(Stage 1〜6のFC連動番号)および全public/ミラーを完全同期し、通常FC最後の昭和語表現card_0712(CD➔音声)も11言語＆公式R2 Neural2音声(旧CD MP3削除)まで現代化すること",
+      "automated_check": "verify_all_regressions.py:G39"
     }
   ]
 }
