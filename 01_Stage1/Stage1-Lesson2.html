@@ -682,8 +682,16 @@
   .wb-faq-list { margin-top: 12px; padding: 11px 13px; background: #FFFDF2; border: 1px solid #DFD9B5; border-radius: 10px; font-size: 0.78rem; color: #334155; }
   .wb-faq-list li { margin-left: 16px; margin-top: 4px; }
 
-  #page-pen-canvas { position: fixed; inset: 0; z-index: 55; pointer-events: none; touch-action: none; }
+  .lesson-pane-inner { position: relative; min-height: 100%; width: 100%; }
+  #page-pen-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 35; pointer-events: none; touch-action: none; display: block; }
   body.pen-active #page-pen-canvas { pointer-events: auto; cursor: crosshair; }
+  .pen-scope-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 0.69rem; font-weight: 800; color: #005864;
+    background: #EBF8F5; border: 1px solid #A8DDD2; border-radius: 999px;
+    padding: 3px 9px; white-space: nowrap; max-width: 170px;
+    overflow: hidden; text-overflow: ellipsis;
+  }
   .pen-floating-bar {
     position: fixed; bottom: 20px; right: 20px; z-index: 75;
     background: rgba(255, 255, 255, 0.97); color: #132A2E;
@@ -803,6 +811,7 @@
     .hero-h1 { font-size: 1.38rem; }
     .step-roadmap { grid-template-columns: repeat(5, minmax(112px, 1fr)); overflow-x: auto; -webkit-overflow-scrolling: touch; }
     .pen-floating-bar { left: 10px; right: 10px; bottom: 12px; justify-content: center; }
+    .pen-scope-badge { max-width: 135px; font-size: 0.65rem; }
   }
   @media screen and (max-width: 820px) {
     .lesson-hero { grid-template-columns: 1fr; padding: 20px; }
@@ -851,6 +860,7 @@
 
 <div class="workspace-shell">
 <div class="lesson-pane">
+<div class="lesson-pane-inner" id="lesson-pane-inner">
 <main class="container">
   <!-- SLIDE 1 -->
   <div class="pdf-slide">
@@ -1201,6 +1211,8 @@
     <div id="pager-next"></div>
   </nav>
 </main>
+<canvas id="page-pen-canvas"></canvas>
+</div>
 </div>
 
 <!-- 画面分割・新デザイン板書ボード（テキストを隠さない＋絵文字ゼロ＋3枚目風色アイコン＋3設定デフォルトON内蔵） -->
@@ -1308,8 +1320,7 @@
 </aside>
 </div>
 
-<!-- テキスト直接書き込みペン（確定：パレット1・黄色と黒なしの4色＋C2色アイコン＋Undo/Redo・太さ切替） -->
-<canvas id="page-pen-canvas"></canvas>
+<!-- テキスト直接書き込みペン（確定：パレット1・黄色と黒なしの4色＋C2色アイコン＋Undo/Redo・太さ切替・生徒別完全分離） -->
 <div class="pen-floating-bar">
   <button class="wb-color-btn active" onclick="setPenTool('pen','#D64F72',this)" title="Rose Pink">
     <svg width="20" height="20" viewBox="0 0 32 32" fill="none"><path d="M5 24.5 C12 22.5, 22.5 13.5, 23 7.8 C23.3 5.2, 20.6 4.4, 18.2 6.6 C14.5 10, 10.8 18.8, 12.6 22.8 C14.2 26.2, 21.8 25.8, 25.8 21.6 C27.2 20, 26.4 18.2, 24.5 19" stroke="#D64F72" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -1342,6 +1353,7 @@
   <button class="wb-ico-btn" onclick="clearPagePen()" title="Clear All" aria-label="Clear">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
   </button>
+  <span id="pen-scope-badge" class="pen-scope-badge" title="この書き込みは現在の生徒・課・ステップ専用に分離されており、他の生徒のテキストには一切表示されません">🔒 この画面のみ</span>
   <button class="wb-ico-btn" onclick="togglePagePen()" title="Back to Scroll" aria-label="Done">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
   </button>
@@ -1416,10 +1428,16 @@ function tr(obj, lang) {
   return obj[lang] || obj.en || obj.ja || '';
 }
 
+let curStep = 1;
 function showStep(n) {
-  document.querySelectorAll('.step-node').forEach(b => b.classList.toggle('active', Number(b.dataset.step) === n));
-  document.querySelectorAll('.step-panel').forEach(p => p.classList.toggle('active', Number(p.dataset.stepPanel) === n));
+  const prevStep = curStep;
+  curStep = Number(n) || 1;
+  document.querySelectorAll('.step-node').forEach(b => b.classList.toggle('active', Number(b.dataset.step) === curStep));
+  document.querySelectorAll('.step-panel').forEach(p => p.classList.toggle('active', Number(p.dataset.stepPanel) === curStep));
   window.scrollTo({ top: 0, behavior: 'smooth' });
+  const pane = document.querySelector('.lesson-pane');
+  if (pane) pane.scrollTop = 0;
+  if (typeof onPagePenStepChange === 'function') onPagePenStepChange(prevStep, curStep);
 }
 
 function toggleFurigana(forceOff) {
@@ -1751,108 +1769,567 @@ function initWbCanvas() {
   window.addEventListener('blur', () => endStroke());
 }
 
-/* ===== テキスト直接書き込みペン（確定：パレット1の4色［黄・黒なし］＋Undo/Redo・太さ切替） ===== */
+/* ===== テキスト直接書き込みペン（確定：パレット1の4色［黄・黒なし］＋Undo/Redo・太さ切替・生徒別/課別/Step別100%完全分離） ===== */
+const PAGE_PEN_STORAGE_PREFIX = 'haku_stage_pen_v1__';
 let penTool = 'pen', penColor = '#D64F72', penSize = 3.5, penReady = false;
 let penUndoStack = [], penRedoStack = [];
+let penStrokes = [];
+let penActiveScopeKey = '';
+let penDpr = 1;
+let penLastPenTs = 0;
+let penResizeObs = null;
+const penMemoryStore = {};
+const penHistoryByScopeStep = {};
+const penBaseCvs = document.createElement('canvas');
+const penBaseCtx = penBaseCvs.getContext('2d');
+let wbActiveScopeKey = '';
+const wbStateByScope = {};
+
+function getPagePenScopeInfo() {
+  const auth = window.AppAuth;
+  let isTeacher = false;
+  let st = null;
+  if (auth && typeof auth.isTeacher === 'function') {
+    isTeacher = !!auth.isTeacher();
+    st = (typeof auth.getCurrentStudent === 'function') ? auth.getCurrentStudent() : (auth.currentStudent || null);
+  } else {
+    try {
+      const hasT = localStorage.getItem('haku_teacher_session') === 'true';
+      const preview = localStorage.getItem('haku_teacher_student_view_mode') === 'true';
+      const sid = localStorage.getItem('haku_current_student_id') || '';
+      isTeacher = (hasT && !preview) || (sid === 'haku' || sid === 'admin');
+      if (sid && sid !== 'guest') st = { id: sid, name: sid };
+    } catch (_) {}
+  }
+  const sid = (st && st.id && st.id !== 'haku' && st.id !== 'admin' && st.id !== 'guest') ? String(st.id) : '';
+  const sname = (st && st.name) ? String(st.name) : sid;
+  if (isTeacher) {
+    if (sid) return { key: 'teacher_for_' + sid, persist: true, label: '🔒 ' + sname + '(' + sid + ')専用', studentId: sid, isTeacher: true };
+    return { key: 'teacher_only', persist: true, label: '🔒 先生専用', studentId: '', isTeacher: true };
+  }
+  if (sid) return { key: 'student_' + sid, persist: true, label: '🔒 ' + sname + '(' + sid + ')専用', studentId: sid, isTeacher: false };
+  return { key: 'guest_ephemeral', persist: false, label: '🔒 この画面のみ', studentId: '', isTeacher: false };
+}
+
+function getPagePenStorageKey(scopeKey) {
+  const lessonFile = (typeof LESSON_DATA !== 'undefined' && LESSON_DATA && LESSON_DATA.file) ? LESSON_DATA.file : (location.pathname.split('/').pop() || 'lesson');
+  return PAGE_PEN_STORAGE_PREFIX + scopeKey + '__' + lessonFile;
+}
+
+function clonePenStrokes(arr) {
+  if (!Array.isArray(arr)) return [];
+  return arr.map(s => ({
+    tool: s.tool,
+    color: s.color,
+    size: s.size,
+    refW: s.refW,
+    pts: Array.isArray(s.pts) ? s.pts.map(p => [p[0], p[1]]) : []
+  }));
+}
+
+function getPagePenOrigin() {
+  const inner = document.getElementById('lesson-pane-inner');
+  const main = document.querySelector('.lesson-pane main.container');
+  if (!inner || !main) return { ox: 0, oy: 0, mainW: 1040 };
+  const ir = inner.getBoundingClientRect();
+  const mr = main.getBoundingClientRect();
+  return {
+    ox: mr.left - ir.left,
+    oy: mr.top - ir.top,
+    mainW: Math.max(240, mr.width || main.clientWidth || 1040)
+  };
+}
+
+function loadPenScopeSteps(scopeInfo) {
+  if (!scopeInfo || !scopeInfo.key) return {};
+  if (penMemoryStore[scopeInfo.key]) return penMemoryStore[scopeInfo.key];
+  const empty = {};
+  if (!scopeInfo.persist) {
+    penMemoryStore[scopeInfo.key] = empty;
+    return empty;
+  }
+  try {
+    const raw = localStorage.getItem(getPagePenStorageKey(scopeInfo.key));
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.steps && typeof parsed.steps === 'object') {
+        penMemoryStore[scopeInfo.key] = parsed.steps;
+        return parsed.steps;
+      }
+    }
+  } catch (_) {}
+  penMemoryStore[scopeInfo.key] = empty;
+  return empty;
+}
+
+function pruneOldPagePenStorage(keepKey) {
+  try {
+    const items = [];
+    let totalLen = 0;
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k || !k.startsWith(PAGE_PEN_STORAGE_PREFIX)) continue;
+      const v = localStorage.getItem(k) || '';
+      totalLen += v.length;
+      let ts = 0;
+      try { ts = Number(JSON.parse(v).updatedAt) || 0; } catch (_) {}
+      items.push({ k, ts, len: v.length });
+    }
+    if (totalLen <= 320000) return;
+    items.sort((a, b) => a.ts - b.ts);
+    for (const it of items) {
+      if (totalLen <= 220000) break;
+      if (it.k === keepKey) continue;
+      localStorage.removeItem(it.k);
+      totalLen -= it.len;
+    }
+  } catch (_) {}
+}
+
+function savePenScopeData(scopeInfo) {
+  const info = scopeInfo || getPagePenScopeInfo();
+  if (!info || !info.key) return;
+  const stepsObj = penMemoryStore[info.key] || (penMemoryStore[info.key] = {});
+  stepsObj[String(curStep)] = clonePenStrokes(penStrokes);
+  if (!info.persist) return;
+  const storageKey = getPagePenStorageKey(info.key);
+  const hasAny = Object.keys(stepsObj).some(k => Array.isArray(stepsObj[k]) && stepsObj[k].length > 0);
+  try {
+    if (!hasAny) {
+      localStorage.removeItem(storageKey);
+      return;
+    }
+    const payloadObj = { v: 1, scope: info.key, updatedAt: Date.now(), steps: stepsObj };
+    let serialized = JSON.stringify(payloadObj);
+    // 1課90KB上限で軽量保護（localStorage圧迫防止）
+    while (serialized.length > 90000 && Array.isArray(stepsObj[String(curStep)]) && stepsObj[String(curStep)].length > 1) {
+      stepsObj[String(curStep)].shift();
+      serialized = JSON.stringify(payloadObj);
+    }
+    try {
+      localStorage.setItem(storageKey, serialized);
+    } catch (_) {
+      pruneOldPagePenStorage(storageKey);
+      try { localStorage.setItem(storageKey, serialized); } catch (_e2) {}
+    }
+    pruneOldPagePenStorage(storageKey);
+  } catch (_) {}
+}
+
+function updatePenScopeBadge(info) {
+  const badge = document.getElementById('pen-scope-badge');
+  if (!badge) return;
+  const sc = info || getPagePenScopeInfo();
+  badge.textContent = sc.label;
+  badge.title = sc.label + ' — この書き込みは現在の生徒・課・ステップ専用に分離されており、他の生徒のテキストには一切表示されません';
+}
+
 function updatePenHistBtns() {
   const u = document.getElementById('pen-undo-btn'), r = document.getElementById('pen-redo-btn');
   if (u) u.disabled = penUndoStack.length === 0;
   if (r) r.disabled = penRedoStack.length === 0;
 }
+
 function pushPenSnap() {
-  const c = document.getElementById('page-pen-canvas');
-  if (!c || !c.width) return;
-  if (penUndoStack.length >= 25) penUndoStack.shift();
-  penUndoStack.push(c.toDataURL('image/png'));
+  if (penUndoStack.length >= 40) penUndoStack.shift();
+  penUndoStack.push(clonePenStrokes(penStrokes));
   penRedoStack = [];
   updatePenHistBtns();
 }
+
+function renderPenStroke(ctx, st, ox, oy, mainW) {
+  if (!st || !Array.isArray(st.pts) || st.pts.length === 0) return;
+  const sx = (st.refW && mainW) ? (mainW / st.refW) : 1;
+  const pts = st.pts;
+  const px = (i) => ox + pts[i][0] * sx;
+  const py = (i) => oy + pts[i][1];
+  ctx.save();
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  let width = Number(st.size) || 3.5;
+  if (st.tool === 'eraser') {
+    ctx.globalCompositeOperation = 'destination-out';
+    width = width * 6;
+    ctx.strokeStyle = 'rgba(0,0,0,1)';
+    ctx.fillStyle = 'rgba(0,0,0,1)';
+  } else if (st.tool === 'hl') {
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = 0.34;
+    width = width * 5;
+    ctx.strokeStyle = st.color || '#F9A8D4';
+    ctx.fillStyle = st.color || '#F9A8D4';
+  } else {
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.strokeStyle = st.color || '#D64F72';
+    ctx.fillStyle = st.color || '#D64F72';
+  }
+  ctx.lineWidth = width;
+  ctx.beginPath();
+  if (pts.length === 1) {
+    ctx.arc(px(0), py(0), Math.max(1.2, width * 0.5), 0, Math.PI * 2);
+    ctx.fill();
+  } else if (pts.length === 2) {
+    ctx.moveTo(px(0), py(0));
+    ctx.lineTo(px(1), py(1));
+    ctx.stroke();
+  } else {
+    ctx.moveTo(px(0), py(0));
+    for (let i = 1; i < pts.length - 1; i++) {
+      const mx = (px(i) + px(i + 1)) * 0.5;
+      const my = (py(i) + py(i + 1)) * 0.5;
+      ctx.quadraticCurveTo(px(i), py(i), mx, my);
+    }
+    ctx.lineTo(px(pts.length - 1), py(pts.length - 1));
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function rebuildPenBaseCache() {
+  const c = document.getElementById('page-pen-canvas');
+  if (!c || !c.width || !c.height) return;
+  if (penBaseCvs.width !== c.width || penBaseCvs.height !== c.height) {
+    penBaseCvs.width = c.width;
+    penBaseCvs.height = c.height;
+  }
+  penBaseCtx.setTransform(1, 0, 0, 1, 0, 0);
+  penBaseCtx.clearRect(0, 0, penBaseCvs.width, penBaseCvs.height);
+  penBaseCtx.setTransform(penDpr, 0, 0, penDpr, 0, 0);
+  const { ox, oy, mainW } = getPagePenOrigin();
+  for (let i = 0; i < penStrokes.length; i++) {
+    renderPenStroke(penBaseCtx, penStrokes[i], ox, oy, mainW);
+  }
+}
+
+function redrawPagePenCanvas(liveStroke) {
+  const c = document.getElementById('page-pen-canvas');
+  if (!c || !c.width || !c.height) return;
+  const ctx = c.getContext('2d');
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, c.width, c.height);
+  if (penBaseCvs.width === c.width && penBaseCvs.height === c.height) {
+    ctx.drawImage(penBaseCvs, 0, 0);
+  }
+  if (liveStroke && liveStroke.pts && liveStroke.pts.length) {
+    ctx.setTransform(penDpr, 0, 0, penDpr, 0, 0);
+    const { ox, oy, mainW } = getPagePenOrigin();
+    renderPenStroke(ctx, liveStroke, ox, oy, mainW);
+  }
+}
+
+function resizePagePenCanvas() {
+  const c = document.getElementById('page-pen-canvas');
+  const inner = document.getElementById('lesson-pane-inner');
+  if (!c || !inner) return;
+  const r = inner.getBoundingClientRect();
+  const cssW = Math.max(1, Math.round(Math.max(r.width, inner.clientWidth || 0)));
+  const cssH = Math.max(1, Math.round(Math.max(r.height, inner.scrollHeight || 0)));
+  let dpr = Math.min(window.devicePixelRatio || 1, 2);
+  if (cssW * cssH * dpr * dpr > 12000000) {
+    dpr = Math.max(1, Math.sqrt(12000000 / Math.max(1, cssW * cssH)));
+  }
+  const targetW = Math.max(1, Math.round(cssW * dpr));
+  const targetH = Math.max(1, Math.round(cssH * dpr));
+  penDpr = dpr;
+  if (c.width !== targetW || c.height !== targetH) {
+    c.width = targetW;
+    c.height = targetH;
+  }
+  rebuildPenBaseCache();
+  redrawPagePenCanvas();
+}
+
+function syncWbStudentIsolation() {
+  const info = getPagePenScopeInfo();
+  const auth = window.AppAuth;
+  const sel = document.getElementById('wb-student-sel');
+  if (sel && auth && typeof auth.getStudents === 'function') {
+    const students = auth.getStudents().filter(s => s && s.id && s.id !== 'haku' && s.id !== 'admin');
+    if (students.length > 0) {
+      const prev = sel.value;
+      sel.innerHTML = students.map(s => `<option value="${escHwHtml(s.id)}">${escHwHtml(s.name)} (${escHwHtml(s.id)})</option>`).join('');
+      if (info.studentId && students.some(s => s.id === info.studentId)) sel.value = info.studentId;
+      else if (prev && students.some(s => s.id === prev)) sel.value = prev;
+    }
+  }
+  if (wbActiveScopeKey && wbActiveScopeKey !== info.key) {
+    const wc = document.getElementById('wb-canvas');
+    if (wc && wc.width > 0) {
+      wbPages[wbPageIdx] = wc.toDataURL('image/png');
+    }
+    wbStateByScope[wbActiveScopeKey] = {
+      pages: wbPages.slice(),
+      pageIdx: wbPageIdx,
+      undo: wbUndoStack.slice(),
+      redo: wbRedoStack.slice()
+    };
+    const nextState = wbStateByScope[info.key];
+    if (nextState) {
+      wbPages = nextState.pages.slice();
+      wbPageIdx = nextState.pageIdx || 0;
+      wbUndoStack = nextState.undo.slice();
+      wbRedoStack = nextState.redo.slice();
+    } else {
+      wbPages = [null];
+      wbPageIdx = 0;
+      wbUndoStack = [];
+      wbRedoStack = [];
+    }
+    if (wc && wc.width > 0) restoreDataUrl(wc, wbPages[wbPageIdx]);
+    updateWbHistBtns();
+    renderWbPagesBar();
+  }
+  wbActiveScopeKey = info.key;
+}
+
+function syncPagePenScope() {
+  const nextInfo = getPagePenScopeInfo();
+  updatePenScopeBadge(nextInfo);
+  syncWbStudentIsolation();
+  const prevKey = penActiveScopeKey;
+  if (prevKey && prevKey !== nextInfo.key) {
+    penHistoryByScopeStep[prevKey + '::step' + curStep] = {
+      undo: penUndoStack.slice(),
+      redo: penRedoStack.slice()
+    };
+    const prevSteps = penMemoryStore[prevKey] || (penMemoryStore[prevKey] = {});
+    prevSteps[String(curStep)] = clonePenStrokes(penStrokes);
+  }
+  penActiveScopeKey = nextInfo.key;
+  const stepsObj = loadPenScopeSteps(nextInfo);
+  penStrokes = clonePenStrokes(stepsObj[String(curStep)] || []);
+  const hist = penHistoryByScopeStep[nextInfo.key + '::step' + curStep];
+  penUndoStack = hist ? hist.undo.slice() : [];
+  penRedoStack = hist ? hist.redo.slice() : [];
+  updatePenHistBtns();
+  resizePagePenCanvas();
+}
+
+function onPagePenStepChange(prevStep, nextStep) {
+  const info = getPagePenScopeInfo();
+  if (!penActiveScopeKey) penActiveScopeKey = info.key;
+  const prevHistKey = penActiveScopeKey + '::step' + prevStep;
+  penHistoryByScopeStep[prevHistKey] = {
+    undo: penUndoStack.slice(),
+    redo: penRedoStack.slice()
+  };
+  const stepsObj = loadPenScopeSteps(info);
+  stepsObj[String(prevStep)] = clonePenStrokes(penStrokes);
+  penStrokes = clonePenStrokes(stepsObj[String(nextStep)] || []);
+  const nextHist = penHistoryByScopeStep[penActiveScopeKey + '::step' + nextStep];
+  penUndoStack = nextHist ? nextHist.undo.slice() : [];
+  penRedoStack = nextHist ? nextHist.redo.slice() : [];
+  updatePenHistBtns();
+  rebuildPenBaseCache();
+  redrawPagePenCanvas();
+  requestAnimationFrame(() => resizePagePenCanvas());
+}
+
 function penUndo() {
-  const c = document.getElementById('page-pen-canvas');
-  if (!c || !penUndoStack.length) return;
-  penRedoStack.push(c.toDataURL('image/png'));
-  restoreDataUrl(c, penUndoStack.pop());
+  if (!penUndoStack.length) return;
+  penRedoStack.push(clonePenStrokes(penStrokes));
+  penStrokes = penUndoStack.pop();
+  rebuildPenBaseCache();
+  redrawPagePenCanvas();
+  savePenScopeData();
   updatePenHistBtns();
 }
+
 function penRedo() {
-  const c = document.getElementById('page-pen-canvas');
-  if (!c || !penRedoStack.length) return;
-  penUndoStack.push(c.toDataURL('image/png'));
-  restoreDataUrl(c, penRedoStack.pop());
+  if (!penRedoStack.length) return;
+  penUndoStack.push(clonePenStrokes(penStrokes));
+  penStrokes = penRedoStack.pop();
+  rebuildPenBaseCache();
+  redrawPagePenCanvas();
+  savePenScopeData();
   updatePenHistBtns();
 }
+
 function setPenTool(tool, color, el) {
   penTool = tool;
   if (color) penColor = color;
   document.querySelectorAll('.pen-floating-bar .wb-color-btn, .pen-floating-bar .wb-ico-btn').forEach(b => b.classList.remove('active'));
   if (el) el.classList.add('active');
 }
+
 function clearPagePen() {
-  const c = document.getElementById('page-pen-canvas');
-  if (!c) return;
+  if (!penStrokes.length) {
+    const c = document.getElementById('page-pen-canvas');
+    if (c) { c.getContext('2d').clearRect(0, 0, c.width, c.height); }
+    return;
+  }
   pushPenSnap();
-  c.getContext('2d').clearRect(0, 0, c.width, c.height);
+  penStrokes = [];
+  rebuildPenBaseCache();
+  redrawPagePenCanvas();
+  savePenScopeData();
 }
+
 function initPagePenCanvas() {
   const c = document.getElementById('page-pen-canvas');
   if (!c) return;
-  const resize = () => { const r = c.getBoundingClientRect(); if (r.width && r.height) { c.width = r.width; c.height = r.height; } };
-  resize(); window.addEventListener('resize', resize);
-  const ctx = c.getContext('2d');
+  if (penReady) {
+    resizePagePenCanvas();
+    return;
+  }
+  penReady = true;
+  syncPagePenScope();
+  window.addEventListener('resize', resizePagePenCanvas);
+  const inner = document.getElementById('lesson-pane-inner');
+  if (inner && typeof ResizeObserver === 'function' && !penResizeObs) {
+    penResizeObs = new ResizeObserver(() => resizePagePenCanvas());
+    penResizeObs.observe(inner);
+  }
   c.addEventListener('contextmenu', e => e.preventDefault());
-  let down = false, prev = null, activePid = null;
+
+  let down = false, penPendingContact = false, pendingStart = null;
+  let prev = null, activePid = null, liveStroke = null, sawPenAnalog = false;
+
+  const isLowHoverPagePen = (e) => {
+    if (!wbCfg.firm || e.pointerType !== 'pen') return false;
+    const p = typeof e.pressure === 'number' ? e.pressure : 0;
+    return (p > 0 && p !== 0.5 && p < 0.025);
+  };
+
+  const getRelPt = (ev, rect, origin) => {
+    const cx = ev.clientX - rect.left;
+    const cy = ev.clientY - rect.top;
+    return [Math.round((cx - origin.ox) * 10) / 10, Math.round((cy - origin.oy) * 10) / 10];
+  };
+
   const endPen = (e) => {
     if (e && activePid !== null && e.pointerId !== undefined && e.pointerId !== activePid) return;
-    down = false; prev = null; activePid = null;
+    if (down && liveStroke && liveStroke.pts.length > 0) {
+      penStrokes.push(liveStroke);
+      rebuildPenBaseCache();
+      redrawPagePenCanvas();
+      savePenScopeData();
+    }
+    down = false;
+    penPendingContact = false;
+    pendingStart = null;
+    prev = null;
+    activePid = null;
+    liveStroke = null;
+    sawPenAnalog = false;
   };
-  c.addEventListener('pointerdown', e => {
-    if (e.button !== 0 && e.button !== 5) return;
+
+  const startPenStroke = (e, rect, origin) => {
+    penPendingContact = false;
+    pendingStart = null;
     pushPenSnap();
-    down = true; activePid = e.pointerId;
-    try { c.setPointerCapture(e.pointerId); } catch(_) {}
+    down = true;
+    activePid = e.pointerId;
+    sawPenAnalog = (e.pointerType === 'pen' && typeof e.pressure === 'number' && e.pressure > 0.05 && e.pressure !== 0.5);
+    const pt = getRelPt(e, rect, origin);
+    const effTool = (e.button === 5 || (e.buttons & 32) === 32) ? 'eraser' : penTool;
+    liveStroke = {
+      tool: effTool,
+      color: penColor,
+      size: Number(penSize) || 3.5,
+      refW: origin.mainW,
+      pts: [pt]
+    };
+    prev = [e.clientX - rect.left, e.clientY - rect.top];
+    redrawPagePenCanvas(liveStroke);
+  };
+
+  c.addEventListener('pointerdown', e => {
+    if (!document.body.classList.contains('pen-active')) return;
+    if (e.pointerType === 'pen') penLastPenTs = Date.now();
+    // ペンタブ使用直後(700ms以内)のみ手のひら・トラックパッド誤反応を遮断（マウス単体・タブレット指描きは阻害しない）
+    if (wbCfg.palm && (Date.now() - penLastPenTs < 700) && (e.pointerType === 'touch' || e.pointerType === 'mouse')) return;
+    if (e.button !== 0 && e.button !== 5) return;
+    e.preventDefault();
+    resizePagePenCanvas();
     const r = c.getBoundingClientRect();
-    prev = [e.clientX - r.left, e.clientY - r.top];
+    const origin = getPagePenOrigin();
+    activePid = e.pointerId;
+    try { c.setPointerCapture(e.pointerId); } catch(_) {}
+    if (isLowHoverPagePen(e)) {
+      penPendingContact = true;
+      pendingStart = [e.clientX - r.left, e.clientY - r.top];
+      return;
+    }
+    startPenStroke(e, r, origin);
   });
+
   c.addEventListener('pointermove', e => {
-    if (!down || !prev) return;
+    if (e.pointerType === 'pen') penLastPenTs = Date.now();
+    if (!down && !penPendingContact) return;
     if (activePid !== null && e.pointerId !== activePid) return;
     if (typeof e.buttons === 'number' && (e.buttons & 1) === 0 && (e.buttons & 32) === 0) { endPen(e); return; }
     const r = c.getBoundingClientRect();
+    const origin = getPagePenOrigin();
+    if (penPendingContact && !down) {
+      const cx = e.clientX - r.left, cy = e.clientY - r.top;
+      const moved = pendingStart ? Math.hypot(cx - pendingStart[0], cy - pendingStart[1]) : 0;
+      if (!isLowHoverPagePen(e) || ((e.buttons & 1) && moved >= 3)) {
+        startPenStroke(e, r, origin);
+      }
+      return;
+    }
+    if (!down || !prev || !liveStroke) return;
+    if (e.pointerType === 'pen' && typeof e.pressure === 'number') {
+      if (e.pressure > 0.05 && e.pressure !== 0.5) sawPenAnalog = true;
+      if (sawPenAnalog && e.pressure < 0.008) { endPen(e); return; }
+    }
+    e.preventDefault();
     const _ce = (typeof e.getCoalescedEvents === 'function') ? e.getCoalescedEvents() : null;
     const evs = (_ce && _ce.length) ? _ce : [e];
+    let added = false;
     for (const ev of evs) {
       if (typeof ev.buttons === 'number' && (ev.buttons & 1) === 0 && (ev.buttons & 32) === 0) { endPen(ev); return; }
       const cur = [ev.clientX - r.left, ev.clientY - r.top];
       const dx = cur[0] - prev[0], dy = cur[1] - prev[1];
+      if (dx * dx + dy * dy < 0.4) continue;
       if (dx * dx + dy * dy > 14400) { endPen(ev); return; }
-      ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-      if (penTool === 'eraser') { ctx.globalCompositeOperation = 'destination-out'; ctx.lineWidth = penSize * 6; }
-      else if (penTool === 'hl') { ctx.globalAlpha = 0.28; ctx.strokeStyle = penColor; ctx.lineWidth = penSize * 5; }
-      else { ctx.strokeStyle = penColor; ctx.lineWidth = penSize; }
-      ctx.beginPath(); ctx.moveTo(prev[0], prev[1]); ctx.lineTo(cur[0], cur[1]); ctx.stroke();
-      ctx.restore();
+      liveStroke.pts.push(getRelPt(ev, r, origin));
       prev = cur;
+      added = true;
     }
+    if (added) redrawPagePenCanvas(liveStroke);
   });
+
   c.addEventListener('pointerup', endPen);
   c.addEventListener('pointercancel', endPen);
   c.addEventListener('lostpointercapture', endPen);
   window.addEventListener('pointerup', endPen);
   window.addEventListener('blur', () => endPen());
+
+  window.addEventListener('keydown', (ke) => {
+    if (!document.body.classList.contains('pen-active')) return;
+    const tag = (ke.target && ke.target.tagName) ? ke.target.tagName.toUpperCase() : '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if ((ke.metaKey || ke.ctrlKey) && ke.key.toLowerCase() === 'z') {
+      ke.preventDefault();
+      if (ke.shiftKey) penRedo();
+      else penUndo();
+    } else if ((ke.metaKey || ke.ctrlKey) && ke.key.toLowerCase() === 'y') {
+      ke.preventDefault();
+      penRedo();
+    }
+  });
 }
+
 function toggleWhiteboard() {
   const open = document.body.classList.toggle('wb-open');
   if (!open) document.body.classList.remove('wb-max');
   document.getElementById('btn-whiteboard').classList.toggle('active', open);
   if (open) {
-    if (!wbReady) { setTimeout(() => { initWbCanvas(); wbReady = true; }, 80); }
-    else { setTimeout(resizeWbCanvas, 80); }
+    if (!wbReady) { setTimeout(() => { initWbCanvas(); wbReady = true; syncWbStudentIsolation(); }, 80); }
+    else { setTimeout(() => { resizeWbCanvas(); syncWbStudentIsolation(); }, 80); }
   }
+  setTimeout(resizePagePenCanvas, 100);
 }
 function togglePagePen() {
   const on = document.body.classList.toggle('pen-active');
   document.getElementById('btn-page-pen').classList.toggle('active', on);
-  if (on && !penReady) { initPagePenCanvas(); penReady = true; }
+  if (!penReady) initPagePenCanvas();
+  if (on) {
+    syncPagePenScope();
+    requestAnimationFrame(resizePagePenCanvas);
+  }
 }
 
 function withParams(url) {
@@ -2144,9 +2621,22 @@ function submitTeacherHomeworkFeedback() {
   const msg = document.getElementById('hw-status-msg');
   if (msg) msg.textContent = '🌸 確認済み＆コメント保存しました！';
 }
-window.addEventListener('haku-auth-synced', renderLessonHomeworkBox);
+window.addEventListener('haku-auth-synced', () => {
+  renderLessonHomeworkBox();
+  syncPagePenScope();
+});
 window.addEventListener('storage', (ev) => {
-  if (ev && ev.key && ev.key.startsWith('haku_student_homework_')) renderLessonHomeworkBox();
+  if (!ev || !ev.key) return;
+  if (ev.key.startsWith('haku_student_homework_')) renderLessonHomeworkBox();
+  if (ev.key === 'haku_current_student_id' || ev.key === 'haku_teacher_session' || ev.key === 'haku_teacher_student_view_mode' || ev.key === 'haku_auth_sync_ts') {
+    if (window.AppAuth && typeof window.AppAuth.syncSessionFromStorage === 'function') window.AppAuth.syncSessionFromStorage();
+    renderLessonHomeworkBox();
+    syncPagePenScope();
+  }
+});
+window.addEventListener('pageshow', () => { if (penReady) syncPagePenScope(); });
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && penReady) syncPagePenScope();
 });
 
 initUI();
@@ -2157,8 +2647,15 @@ if (window.self !== window.top) { document.body.classList.add('in-iframe'); }
 const initStepParam = Number(urlParams.get('step'));
 if (initStepParam >= 1 && initStepParam <= 5) { showStep(initStepParam); }
 window.addEventListener('load', () => {
+  initPagePenCanvas();
+  if (window.AppAuth && typeof window.AppAuth.onAuthStateChanged === 'function') {
+    window.AppAuth.onAuthStateChanged(() => {
+      renderLessonHomeworkBox();
+      syncPagePenScope();
+    });
+  }
   renderLessonHomeworkBox();
-  setTimeout(renderLessonHomeworkBox, 350);
+  setTimeout(() => { renderLessonHomeworkBox(); syncPagePenScope(); }, 350);
   if (urlParams.get('hw') === '1') {
     showStep(5);
     setTimeout(() => {

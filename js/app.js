@@ -6048,7 +6048,79 @@
     return p;
   }
 
+  const jlptTabPackCache = Object.create(null);   // `${lv}_${lang}` -> { word -> {m, e}, id -> {m, e} }
+  const jlptTabPackLoading = Object.create(null);
+
+  function loadJlptTabLangPack(level, lang) {
+    const lv = String(level || currentJlptLevel || 'N5').toLowerCase();
+    const lg = lang || currentLang;
+    if (!lg || lg === 'en' || lg === 'ja') return Promise.resolve(null);
+    const key = `${lv}_${lg}`;
+    if (jlptTabPackCache[key]) return Promise.resolve(jlptTabPackCache[key]);
+    if (jlptTabPackLoading[key]) return jlptTabPackLoading[key];
+    const ver = encodeURIComponent(typeof CURRENT_DATA_VERSION !== 'undefined' ? CURRENT_DATA_VERSION : 'v1');
+    const p = fetch(`database/jlpt_langs/${lv}/${lg}.json?v=${ver}`)
+      .then(r => (r.ok ? r.json() : null))
+      .then(pack => {
+        if (pack && typeof pack === 'object') {
+          jlptTabPackCache[key] = pack;
+          const vJlpt = document.getElementById('viewJlpt');
+          if (vJlpt && !vJlpt.classList.contains('hidden') && typeof renderJlptPage === 'function') {
+            renderJlptPage();
+          }
+          if (typeof currentDeckFilter !== 'undefined' && currentDeckFilter === 'jlpt' && typeof updateActiveDeck === 'function') {
+            updateActiveDeck(true);
+          }
+        }
+        delete jlptTabPackLoading[key];
+        return pack;
+      })
+      .catch(() => { delete jlptTabPackLoading[key]; return null; });
+    jlptTabPackLoading[key] = p;
+    return p;
+  }
+
+  function getJlptTabBilingualMeaning(w, lang) {
+    const lg = lang || currentLang;
+    const enText = (w.meanings || []).slice(0, 3).join(', ');
+    if (!lg || lg === 'en' || lg === 'ja') return enText;
+    const lv = String(w.level || currentJlptLevel || 'N5').toLowerCase();
+    const pack = jlptTabPackCache[`${lv}_${lg}`];
+    let nat = '';
+    if (pack) {
+      const hit = (w.id && pack[w.id]) || (w.word && pack[w.word]);
+      if (hit && hit.m) nat = hit.m;
+    }
+    if (!nat && window.SmartDictionary && typeof window.SmartDictionary.getLangMeaningSync === 'function') {
+      try { nat = window.SmartDictionary.getLangMeaningSync(w.word, lg) || ''; } catch (e) {}
+    }
+    if (!pack) loadJlptTabLangPack(lv, lg);
+    if (nat && enText && nat.trim().toLowerCase() !== enText.trim().toLowerCase()) {
+      return `${nat} (${enText})`;
+    }
+    return nat || enText;
+  }
+
+  function getJlptTabBilingualExample(w, ex, lang) {
+    const lg = lang || currentLang;
+    const enEx = (ex && ex.en) || '';
+    if (!lg || lg === 'en' || lg === 'ja') return enEx;
+    const lv = String((w && w.level) || currentJlptLevel || 'N5').toLowerCase();
+    const pack = jlptTabPackCache[`${lv}_${lg}`];
+    let natEx = '';
+    if (pack && w) {
+      const hit = (w.id && pack[w.id]) || (w.word && pack[w.word]);
+      if (hit && hit.e) natEx = hit.e;
+    }
+    if (!pack) loadJlptTabLangPack(lv, lg);
+    if (natEx && enEx && natEx.trim().toLowerCase() !== enEx.trim().toLowerCase()) {
+      return `${escapeHtml(natEx)} <span class="text-slate-400 font-normal">(${escapeHtml(enEx)})</span>`;
+    }
+    return escapeHtml(natEx || enEx || '');
+  }
+
   window.__loadFcLangPack = loadFlashcardLangPack;
+  window.__loadJlptTabLangPack = loadJlptTabLangPack;
   window.__isTeacherModeActive = isTeacherModeActive;
 
   // Helper to find a student's native translation when card meaning is English-only
@@ -6176,10 +6248,12 @@
     // For foreign language learners (zh_TW, ko, fr, zh_HK, zh_CN, etc.)
     // 必ず母国語と英語を併記！(すでに括弧英語が含まれている場合は二重付与を防ぐ)
     if (nativeMeaning) {
-      if (/\([A-Za-z\s,/-]+\)/.test(nativeMeaning)) {
+      const _nmLow = nativeMeaning.trim().toLowerCase();
+      const _enLow = (enMeaning || '').trim().toLowerCase();
+      if (_enLow && _nmLow.includes(`(${_enLow})`)) {
         return nativeMeaning;
       }
-      if (enMeaning && nativeMeaning !== enMeaning) {
+      if (enMeaning && _nmLow !== _enLow) {
         return `${nativeMeaning} (${enMeaning})`;
       }
     }
@@ -6232,6 +6306,9 @@
   function applyUiLanguage(lang) {
     const isJa = (lang === 'ja');
     loadFlashcardLangPack(lang);
+    if (lang && lang !== 'en' && lang !== 'ja') {
+      loadJlptTabLangPack(currentJlptLevel || 'N5', lang);
+    }
 
     // 1. Top Header & Search
     const searchPlaceholders = {
@@ -6600,7 +6677,7 @@
   // --- Data Loading & Persistence ---
   function initData() {
     // Master data version check to ensure newly added cards & furigana updates are immediately visible
-    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261206_1641';
+    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261206_1906';
     const savedVersion = localStorage.getItem('haku_vocab_version');
 
     // 🛡️ Active Auto-Heal: Purge/clean any cards in localStorage where meaning was polluted with "vs" distinction
@@ -10615,11 +10692,23 @@
       const jlptVocabDb = window.JLPT_VOCAB || (typeof JLPT_VOCAB !== 'undefined' ? (window.JLPT_VOCAB = JLPT_VOCAB) : null);
       const jlptList = (jlptVocabDb && jlptVocabDb[lvl]) || [];
       const dictMap = window.DICT_EXAMPLES_MAP || {};
+      const _lg = currentLang || 'en';
+      const _lvKey = `${String(lvl).toLowerCase()}_${_lg}`;
+      const _jlptPack = (_lg !== 'en' && _lg !== 'ja') ? jlptTabPackCache[_lvKey] : null;
+      if (_lg !== 'en' && _lg !== 'ja' && !_jlptPack) loadJlptTabLangPack(lvl, _lg);
       activeDeck = jlptList.map((entry, idx) => {
         const dictEx = dictMap[entry.word] || (entry.reading && dictMap[entry.reading]);
         const ex = (entry.examples && entry.examples[0]) ? entry.examples[0] : (dictEx || null);
         const fallbackDlg = getNaturalDefaultDialogue(entry.word, entry.reading || entry.k);
         const meaningText = (entry.meanings || []).join(', ') || '—';
+        const _hit = _jlptPack && _jlptPack[entry.word];
+        const _mObj = { en: meaningText, ja: entry.word };
+        if (_hit && _hit.m && _lg !== 'en' && _lg !== 'ja') _mObj[_lg] = _hit.m;
+        const _exObj = {
+          ja: ex ? ex.ja : fallbackDlg.ja,
+          en: ex ? (ex.en || '') : fallbackDlg.en
+        };
+        if (_hit && _hit.e && _lg !== 'en' && _lg !== 'ja') _exObj[_lg] = _hit.e;
         return {
           id: `jlpt_${entry.level || lvl}_${idx}_${entry.word}`,
           word: entry.word,
@@ -10627,19 +10716,8 @@
           category: `JLPT ${entry.level || lvl}`,
           section_title: `JLPT ${entry.level || lvl} 単語`,
           folder_id: `jlpt_${lvl}`,
-          meaning: {
-            en: meaningText,
-            ja: entry.word,
-            zh_TW: meaningText,
-            zh_CN: meaningText,
-            ko: meaningText,
-            zh_HK: meaningText,
-            fr: meaningText
-          },
-          example: {
-            ja: ex ? ex.ja : fallbackDlg.ja,
-            en: ex ? (ex.en || '') : fallbackDlg.en
-          },
+          meaning: _mObj,
+          example: _exObj,
           related: `【JLPT】${entry.level || lvl} / 【行】${entry.row || '—'}`,
           isJlpt: true
         };
@@ -17031,6 +17109,9 @@
 
   function switchJlptLevel(level) {
     currentJlptLevel = level;
+    if (currentLang && currentLang !== 'en' && currentLang !== 'ja') {
+      loadJlptTabLangPack(level, currentLang);
+    }
     currentJlptRow = 'all';
     currentJlptPage = 1;
 
@@ -17197,7 +17278,7 @@
 
   function buildJlptCardHtml(w, globalIdx) {
     const reading = (w.reading && w.reading !== w.word) ? w.reading : (w.k || '');
-    const meaningsText = (w.meanings || []).slice(0, 3).join(', ');
+    const meaningsText = getJlptTabBilingualMeaning(w, currentLang);
     const isSaved = isJlptWordInMylist(w.word);
 
     return `
@@ -17224,7 +17305,7 @@
 
   function buildJlptListItemHtml(w, globalIdx) {
     const reading = (w.reading && w.reading !== w.word) ? w.reading : (w.k || '');
-    const meaningsText = (w.meanings || []).slice(0, 2).join(', ');
+    const meaningsText = getJlptTabBilingualMeaning(w, currentLang);
     const isSaved = isJlptWordInMylist(w.word);
 
     return `
@@ -17348,9 +17429,14 @@
     document.getElementById('jlptModalReading').textContent = (w.reading && w.reading !== w.word) ? w.reading : (w.k || '');
 
     const meaningsList = document.getElementById('jlptModalMeanings');
-    meaningsList.innerHTML = (w.meanings || []).map((m, i) =>
-      `<div class="flex items-start space-x-2"><span class="w-4 h-4 rounded-full bg-slate-100 text-[10px] font-black text-slate-600 flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span><span>${escapeHtml(m)}</span></div>`
-    ).join('');
+    const _modalBiling = getJlptTabBilingualMeaning(w, currentLang);
+    if (currentLang && currentLang !== 'en' && currentLang !== 'ja' && _modalBiling) {
+      meaningsList.innerHTML = `<div class="flex items-start space-x-2"><span class="w-4 h-4 rounded-full bg-slate-100 text-[10px] font-black text-slate-600 flex items-center justify-center shrink-0 mt-0.5">1</span><span class="font-bold text-slate-800">${escapeHtml(_modalBiling)}</span></div>`;
+    } else {
+      meaningsList.innerHTML = (w.meanings || []).map((m, i) =>
+        `<div class="flex items-start space-x-2"><span class="w-4 h-4 rounded-full bg-slate-100 text-[10px] font-black text-slate-600 flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span><span>${escapeHtml(m)}</span></div>`
+      ).join('');
+    }
 
     const exSec = document.getElementById('jlptModalExamplesSection');
     const exList = document.getElementById('jlptModalExamplesList');
@@ -17366,7 +17452,7 @@
     if (examples.length > 0) {
       exSec.style.display = 'block';
       exList.innerHTML = examples.map((ex, exIdx) => {
-        const trans = getBilingualExampleTrans(ex, currentLang) || ex.en || '';
+        const trans = getJlptTabBilingualExample(w, ex, currentLang) || getBilingualExampleTrans(ex, currentLang) || ex.en || '';
         const jaHtml = formatRubyHtml(ex.ja);
         return `
         <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100 space-y-1">

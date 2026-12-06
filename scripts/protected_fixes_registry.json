@@ -1,7 +1,7 @@
 {
   "version": "2026-12-06",
-  "min_protected_fixes": 57,
-  "min_regression_checks": 70,
+  "min_protected_fixes": 58,
+  "min_regression_checks": 71,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -346,6 +346,12 @@
       "category": "JLPT N2文法テキスト全195項目マスター版完全執筆・JLPT実戦練習センター＆マイページのクリーンDB(全5,807問)完全移行・旧不要DB4件完全削除",
       "requirement": "①database/jlpt_n2_grammar_details.js(およびpublic/ミラー)の旧テンプレート191項目＋半完成3項目(#86/#100/#121)をすべて#1「あげく」水準の完全手書きマスター版へ刷新し、全195項目すべてに正確な接続・コアニュアンス・英語直訳の落とし穴・誤用/正解対比カード3枚・類義文法使い分け表3行・100%正確な<ruby>ふりがなを完備してテンプレート語・禁止絵文字・ルビ漏れを0件にすること。②jlpt_n2_grammar_textbook.htmlのブックマーク例文欠落バグ(grammarQuestionsMap.get(gid))・検索時フォルダ未展開・#gidディープリンク・正解例文/使い分け表の音声再生ボタンを整備すること。③jlpt_practice.htmlおよびmypage.htmlを旧jlpt_questions_data.jsから完全脱却させ、全件精査済みN5〜N1クリーンDB計5,807問(文法3,175問＋語彙2,632問)へ一本化し、NaN/空欄？/表記ルビネタバレ/解答前英訳ネタバレ/語彙数ズレ/Past Exam表記を解消し、未使用DB読込(約11MB)を削減してmypage.htmlは保存問題時のみ遅延読込すること。④廃止済み旧ファイル4件(database/jlpt_questions_data.js・public/database/jlpt_questions_data.js・database/jlpt_n2_vocab_quiz_data.json・database/n2_clean_meanings.json)を完全削除し、root↔public完全同期を維持すること",
       "automated_check": "verify_all_regressions.py:G41"
+    },
+    {
+      "id": "FIX-058",
+      "category": "テキスト直接書き込みペン全面描画修復（300×150px置換要素バグ根治・スクロール追従・単一パス蛍光ペン）＆生徒別・課別・Step別100%完全分離＆app.html直接赤ペンisTeacher()修復",
+      "requirement": "①01_Stage1/Stage1-Lesson1〜6.htmlの#page-pen-canvasを.lesson-pane-inner内へ絶対配置(width:100%; height:100%; z-index:35)して300x150px左上固定バグを根治し、テキスト全範囲描画・スクロール完全追従・ヘッダーおよび横並び板書への非干渉・単点クリック＆単一パス蛍光ペン・筆圧0ペン対応・リサイズ無劣化ベクトル再描画を実現すること。②書き込みデータはクラウド(Firestore)およびテキスト本体へ一切保存せず他生徒端末への表示を物理的に0%とし、同一端末上でもロール×生徒ID×課ファイル×Step番号(teacher_for_{id} / teacher_only / student_{id} / guest_ephemeral非永続)で100%完全分離し、生徒切替・ロール切替(AppAuth.onAuthStateChanged/storage)時にキャンバスとUndo/Redo履歴・横並び板書を即時クリア切替し安心バッジ(#pen-scope-badge)を表示すること。③app.html(およびpublic/app.html・📱_日本語学習アプリ.html)のsyncLvPerStudentContext()の未定義isTeacherLoggedIn()バグをAppAuth.isTeacher()へ修正し、直接赤ペンのpressure===0ブロック撤去・6層ワープ遮断・生徒別分離を100%稼働させること",
+      "automated_check": "verify_all_regressions.py:G42 (Static + Live Chrome E2E full isolation test)"
     }
   ]
 }

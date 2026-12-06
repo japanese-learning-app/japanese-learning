@@ -2666,6 +2666,151 @@ window.addEventListener('load', function() {
         ok("G41: N2文法テキスト全195項目(100%手書きマスター版・誤用/正解対比各3・類義表各3・全漢字ルビ100%・テンプレート/禁止絵文字0件)＋JLPT実戦練習センター(全5,807問クリーンDB移行・NaN/ネタバレ修正・約11MB軽量化)＋マイページ遅延読込＋旧不要ファイル4件完全削除＆root↔public完全同期 (FIX-057) OK")
 
     # -----------------------------------------------------------------
+    # [G42] テキスト直接書き込みペン全面描画修復(300x150置換要素バグ根治・スクロール追従・Step別/生徒別100%完全分離)＆app.html直接赤ペン修正(isTeacher()＆pressure=0対応) (FIX-058)
+    # -----------------------------------------------------------------
+    g42_issues = []
+    for _sn42 in range(1, 7):
+        _st42 = read_text(f'01_Stage1/Stage1-Lesson{_sn42}.html')
+        if '#page-pen-canvas { position: fixed; inset: 0;' in _st42:
+            g42_issues.append(f"01_Stage1/Stage1-Lesson{_sn42}.html に旧300x150固定バグCSS(position: fixed; inset: 0;)が残存しています")
+        for _req42 in (
+            'class="lesson-pane-inner" id="lesson-pane-inner"',
+            '#page-pen-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%;',
+            'PAGE_PEN_STORAGE_PREFIX',
+            'function getPagePenScopeInfo()',
+            'function syncPagePenScope()',
+            'function onPagePenStepChange(',
+            'function syncWbStudentIsolation()',
+            'teacher_for_',
+            'student_',
+            'guest_ephemeral',
+            'id="pen-scope-badge"',
+            'AppAuth.onAuthStateChanged',
+        ):
+            if _req42 not in _st42:
+                g42_issues.append(f"01_Stage1/Stage1-Lesson{_sn42}.html に直接ペン修復/生徒別分離 '{_req42}' が欠落しています")
+        if 'firestore.googleapis.com' in _st42:
+            g42_issues.append(f"01_Stage1/Stage1-Lesson{_sn42}.html に直接ペンからクラウド送信する記述が混入しています")
+
+    _app42 = read_text('app.html')
+    _pub_app42 = read_text('public/app.html')
+    if _app42 != _pub_app42:
+        g42_issues.append("app.html と public/app.html が不一致です")
+    if "typeof window.AppAuth.isTeacher === 'function' && window.AppAuth.isTeacher()" not in _app42:
+        g42_issues.append("app.html の syncLvPerStudentContext() が window.AppAuth.isTeacher() を呼んでいません")
+    if "return (p === 0 || (p > 0 && p !== 0.5 && p < 0.10));" in _app42:
+        g42_issues.append("app.html の直接赤ペン isLowHover に pressure===0 ブロックバグが残存しています")
+    for _req_a42 in ('p > 0 && p !== 0.5 && p < 0.025', 'cvs.onlostpointercapture = stop', 'Date.now() - lastPenAt < 700'):
+        if _req_a42 not in _app42:
+            g42_issues.append(f"app.html の直接赤ペン保護 '{_req_a42}' が欠落しています")
+
+    # 実Google Chrome E2E: Stage1直接ペン全面描画・筆圧0対応・Step別分離・生徒0004→0020即時クリア・先生→生徒0004非漏洩・ゲスト非保存を実測検証
+    if os.path.exists(CHROME_BIN) and not g42_issues:
+        _g42_inject = """<script>
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const out = { ok: false };
+    try {
+      const nonZero = () => {
+        const c = document.getElementById('page-pen-canvas');
+        const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+        let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 0) n++;
+        return n;
+      };
+      const drawStroke = (x1, y1, x2, y2, ptype, pressure) => {
+        const target = document.elementFromPoint(x1, y1);
+        if (!target) return null;
+        target.dispatchEvent(new PointerEvent('pointerdown', { clientX: x1, clientY: y1, button: 0, buttons: 1, pointerId: 9, pointerType: ptype, pressure, bubbles: true }));
+        for (let i = 1; i <= 4; i++) {
+          const t = i / 4;
+          target.dispatchEvent(new PointerEvent('pointermove', { clientX: x1 + (x2-x1)*t, clientY: y1 + (y2-y1)*t, button: 0, buttons: 1, pointerId: 9, pointerType: ptype, pressure, bubbles: true }));
+        }
+        target.dispatchEvent(new PointerEvent('pointerup', { clientX: x2, clientY: y2, button: 0, buttons: 0, pointerId: 9, pointerType: ptype, pressure: 0, bubbles: true }));
+        return target.id || target.tagName;
+      };
+      localStorage.clear();
+      if (window.AppAuth && window.AppAuth.syncSessionFromStorage) window.AppAuth.syncSessionFromStorage();
+      syncPagePenScope();
+      togglePagePen();
+      const c = document.getElementById('page-pen-canvas');
+      const r = c.getBoundingClientRect();
+      out.w = Math.round(r.width); out.h = Math.round(r.height);
+      out.headerOk = document.elementFromPoint(100, 20)?.id !== 'page-pen-canvas';
+      out.centerOk = document.elementFromPoint(500, 400)?.id === 'page-pen-canvas';
+      drawStroke(500, 400, 620, 460, 'pen', 0);
+      out.guestPx = nonZero();
+      out.guestPersisted = Object.keys(localStorage).filter(k => k.startsWith('haku_stage_pen_v1__')).length;
+      penUndo(); out.undoPx = nonZero();
+      penRedo(); out.redoPx = nonZero();
+      localStorage.setItem('haku_teacher_session', 'true');
+      localStorage.setItem('haku_teacher_student_view_mode', 'false');
+      localStorage.setItem('haku_current_student_id', '0004');
+      window.AppAuth.syncSessionFromStorage();
+      out.t0004CleanStart = nonZero();
+      drawStroke(480, 380, 600, 420, 'pen', 0.4);
+      out.t0004Step1 = nonZero();
+      showStep(2); out.t0004Step2 = nonZero();
+      showStep(1); out.t0004Step1Back = nonZero();
+      window.AppAuth.switchTeacherTargetStudent('0020');
+      out.t0020Clean = nonZero();
+      out.t0020UndoDisabled = document.getElementById('pen-undo-btn').disabled;
+      localStorage.setItem('haku_teacher_session', 'false');
+      localStorage.setItem('haku_current_student_id', '0004');
+      window.AppAuth.syncSessionFromStorage();
+      out.s0004NoLeak = nonZero();
+      out.ok = true;
+    } catch (e) { out.err = String(e); }
+    const d = document.createElement('div'); d.id = '__g42_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+  }, 450);
+});
+</script></body>"""
+        class _G42Handler(http.server.SimpleHTTPRequestHandler):
+            def __init__(self, *a, **kw): super().__init__(*a, directory=REPO_ROOT, **kw)
+            def log_message(self, *a): pass
+            def do_GET(self):
+                if self.path.split('?')[0] == '/01_Stage1/Stage1-Lesson1.html':
+                    _raw = read_text('01_Stage1/Stage1-Lesson1.html').replace('</body>', _g42_inject, 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_raw))); self.end_headers(); self.wfile.write(_raw); return
+                super().do_GET()
+        _srv42 = socketserver.TCPServer(('127.0.0.1', 0), _G42Handler)
+        _port42 = _srv42.server_address[1]
+        threading.Thread(target=_srv42.serve_forever, daemon=True).start()
+        try:
+            with tempfile.TemporaryDirectory(prefix='chrome_g42_') as _pd42:
+                _res42 = subprocess.run(
+                    [CHROME_BIN, '--headless=new', '--window-size=1280,800', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                     f'--user-data-dir={_pd42}',
+                     '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
+                     '--virtual-time-budget=3500', '--dump-dom', f'http://127.0.0.1:{_port42}/01_Stage1/Stage1-Lesson1.html?__e2e_test=1'],
+                    capture_output=True, text=True, timeout=25
+                )
+            _m42 = re.search(r'<div id="__g42_res__">([\s\S]*?)</div>', _res42.stdout)
+            if not _m42:
+                g42_issues.append("実Chrome E2E(G42): テスト結果マーカーが取得できませんでした")
+            else:
+                _r42 = json.loads(_m42.group(1))
+                if not _r42.get('ok'):
+                    g42_issues.append(f"実Chrome E2E(G42) 例外: {_r42.get('err')}")
+                else:
+                    if _r42.get('w', 0) < 800 or _r42.get('h', 0) < 800:
+                        g42_issues.append(f"実Chrome E2E: キャンバスサイズが縮小しています ({_r42.get('w')}x{_r42.get('h')})")
+                    if not _r42.get('headerOk') or not _r42.get('centerOk'):
+                        g42_issues.append(f"実Chrome E2E: ヒット判定異常 (headerOk={_r42.get('headerOk')}, centerOk={_r42.get('centerOk')})")
+                    if _r42.get('guestPx', 0) <= 0 or _r42.get('guestPersisted', 1) != 0 or _r42.get('undoPx', 1) != 0 or _r42.get('redoPx', 0) <= 0:
+                        g42_issues.append(f"実Chrome E2E: 描画/Undo/Redo/ゲスト非保存異常 ({_r42})")
+                    if _r42.get('t0004CleanStart', 1) != 0 or _r42.get('t0004Step1', 0) <= 0 or _r42.get('t0004Step2', 1) != 0 or _r42.get('t0004Step1Back', 0) <= 0:
+                        g42_issues.append(f"実Chrome E2E: Step別分離異常 ({_r42})")
+                    if _r42.get('t0020Clean', 1) != 0 or not _r42.get('t0020UndoDisabled') or _r42.get('s0004NoLeak', 1) != 0:
+                        g42_issues.append(f"実Chrome E2E: 生徒別完全分離違反(他生徒/生徒画面へ漏洩) ({_r42})")
+        finally:
+            _srv42.shutdown()
+
+    if g42_issues:
+        fail("G42: テキスト直接書き込みペン全面描画修復＆生徒別・課別・Step別100%完全分離 (FIX-058)", "; ".join(g42_issues[:5]))
+    else:
+        ok("G42: テキスト直接書き込みペン全面描画修復(300x150固定バグ根治/スクロール追従/筆圧0＆単一パス蛍光ペン)＋生徒別・課別・Step別100%完全分離(実Chrome E2E検証: 0004→0020即0px・先生→生徒非漏洩・ゲスト非保存)＋app.html直接赤ペンisTeacher()修復 (FIX-058) OK")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

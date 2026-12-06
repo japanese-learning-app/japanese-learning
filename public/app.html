@@ -5183,15 +5183,15 @@ rt {
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
-<script src="database/class_vocab_data.js?v=20261206_1641"></script>
-<script src="database/jlpt_vocab_all.js?v=20261206_1641" async fetchpriority="low"></script>
-<script src="database/modern_slang_data.js?v=20261206_1641"></script>
-<script src="database/dictionary_data.js?v=20261206_1641" async fetchpriority="low"></script>
-<script src="js/smart_dictionary.js?v=20261206_1641"></script>
-<script src="js/data.js?v=20261206_1641"></script>
-<script src="auth.js?v=20261206_1641"></script>
-<script src="user_progress.js?v=20261206_1641"></script>
-<script src="js/lesson_hub.js?v=20261206_1641"></script>
+<script src="database/class_vocab_data.js?v=20261206_1906"></script>
+<script src="database/jlpt_vocab_all.js?v=20261206_1906" async fetchpriority="low"></script>
+<script src="database/modern_slang_data.js?v=20261206_1906"></script>
+<script src="database/dictionary_data.js?v=20261206_1906" async fetchpriority="low"></script>
+<script src="js/smart_dictionary.js?v=20261206_1906"></script>
+<script src="js/data.js?v=20261206_1906"></script>
+<script src="auth.js?v=20261206_1906"></script>
+<script src="user_progress.js?v=20261206_1906"></script>
+<script src="js/lesson_hub.js?v=20261206_1906"></script>
 
 <script src="database/kanji_practice_sheets_data.js"></script>
 <script src="database/kanji_writing_quiz_data.js"></script>
@@ -7928,7 +7928,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     if (nextLessonFile !== undefined) {
       _lvCurrentLessonFile = String(nextLessonFile || '');
     }
-    const isTeacher = !!(window.AppAuth && typeof window.AppAuth.isTeacherLoggedIn === 'function' && window.AppAuth.isTeacherLoggedIn());
+    const isTeacher = !!(window.AppAuth && ((typeof window.AppAuth.isTeacher === 'function' && window.AppAuth.isTeacher()) || (typeof window.AppAuth.isTeacherLoggedIn === 'function' && window.AppAuth.isTeacherLoggedIn())));
     const cvs = document.getElementById('lesson-viewer-overlay-canvas');
     const bar = document.getElementById('lesson-viewer-overlay-bar');
     const penBtn = document.getElementById('lesson-viewer-overlay-pen-btn');
@@ -8268,6 +8268,8 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     const strokeBaseCtx = strokeBaseCvs.getContext('2d');
     let drawing = false;
     let pendingContact = false;
+    let pendingStart = null;
+    let sawAnalogPressure = false;
     let activePid = null;
     let tempErase = false;
     let lastPenAt = 0;
@@ -8322,15 +8324,15 @@ Advice: Explanation in ${targetLangName} why it is corrected.
         return false;
       }
       if (localStorage.getItem('haku_wb_palm_guard') === 'false') return false;
-      if (e.pointerType === 'touch') return true;
-      if (e.pointerType === 'mouse' && (Date.now() - lastPenAt < 4000)) return true;
+      if (Date.now() - lastPenAt < 700 && (e.pointerType === 'touch' || e.pointerType === 'mouse')) return true;
       return false;
     };
 
     const isLowHover = (ev) => {
       if (localStorage.getItem('haku_wb_firm_contact') === 'false' || ev.pointerType !== 'pen') return false;
       const p = typeof ev.pressure === 'number' ? ev.pressure : 0;
-      return (p === 0 || (p > 0 && p !== 0.5 && p < 0.10));
+      // pressure===0や固定0.5環境は絶対にブロックせず、極微弱な空中かすり(0 < p < 0.025)のみ待機
+      return (p > 0 && p !== 0.5 && p < 0.025);
     };
 
     const getPt = (e) => {
@@ -8373,8 +8375,10 @@ Advice: Explanation in ${targetLangName} why it is corrected.
 
     const startStroke = (ev) => {
       pendingContact = false;
+      pendingStart = null;
       pushLvOverlayUndoSnapshot();
       drawing = true;
+      sawAnalogPressure = (ev.pointerType === 'pen' && typeof ev.pressure === 'number' && ev.pressure > 0.05 && ev.pressure !== 0.5);
       const pt = getPt(ev);
       smooth = { ...pt };
       lastMid = { ...pt };
@@ -8419,6 +8423,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       updateOvHover(e);
       if (isLowHover(e)) {
         pendingContact = true;
+        pendingStart = getPt(e);
         drawing = false;
         return;
       }
@@ -8428,66 +8433,84 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     cvs.onpointermove = (e) => {
       if (e.pointerType === 'pen') lastPenAt = Date.now();
       if (!shouldIgnore(e)) updateOvHover(e);
+      if ((drawing || pendingContact) && (activePid === null || e.pointerId === activePid) && typeof e.buttons === 'number' && (e.buttons & 1) === 0 && (e.buttons & 32) === 0) {
+        stop(e);
+        return;
+      }
       if (pendingContact && (activePid === null || e.pointerId === activePid)) {
         if (shouldIgnore(e)) return;
         e.preventDefault();
-        if (!isLowHover(e)) startStroke(e);
+        const curPt = getPt(e);
+        const moved = pendingStart ? Math.hypot(curPt.x - pendingStart.x, curPt.y - pendingStart.y) : 0;
+        if (!isLowHover(e) || ((e.buttons & 1) && moved >= 3)) startStroke(e);
         if (!drawing) return;
       }
       if (!drawing || !_lvOverlayActive) return;
       if (activePid !== null && e.pointerId !== activePid) return;
       if (shouldIgnore(e)) return;
-      if (localStorage.getItem('haku_wb_firm_contact') !== 'false' && e.pointerType === 'pen' && typeof e.pressure === 'number' && e.pressure > 0 && e.pressure !== 0.5 && e.pressure < 0.03) {
-        stop(e);
-        return;
+      if (e.pointerType === 'pen' && typeof e.pressure === 'number') {
+        if (e.pressure > 0.05 && e.pressure !== 0.5) sawAnalogPressure = true;
+        if (sawAnalogPressure && e.pressure < 0.008) {
+          stop(e);
+          return;
+        }
       }
       e.preventDefault();
-      const raw = getPt(e);
-      const dx = raw.x - smooth.x;
-      const dy = raw.y - smooth.y;
-      if ((dx * dx + dy * dy) < 0.35) return;
-      const nextSmooth = {
-        x: smooth.x + dx * 0.56,
-        y: smooth.y + dy * 0.56,
-        p: smooth.p * 0.35 + raw.p * 0.65
-      };
-      const mid = {
-        x: (smooth.x + nextSmooth.x) * 0.5,
-        y: (smooth.y + nextSmooth.y) * 0.5,
-        p: (smooth.p + nextSmooth.p) * 0.5
-      };
-      const effTool = tempErase ? 'eraser' : _lvOverlayTool;
-      if (effTool === 'highlighter') {
-        if (e.shiftKey && hlPts.length > 0) {
-          hlPts = [hlPts[0], raw];
+      const _ce = (typeof e.getCoalescedEvents === 'function') ? e.getCoalescedEvents() : null;
+      const evs = (_ce && _ce.length) ? _ce : [e];
+      for (const ev of evs) {
+        if (typeof ev.buttons === 'number' && (ev.buttons & 1) === 0 && (ev.buttons & 32) === 0) { stop(ev); return; }
+        const raw = getPt(ev);
+        const dx = raw.x - smooth.x;
+        const dy = raw.y - smooth.y;
+        const distSq = dx * dx + dy * dy;
+        if (distSq < 0.35) continue;
+        if (distSq > 14400) { stop(ev); return; }
+        const nextSmooth = {
+          x: smooth.x + dx * 0.56,
+          y: smooth.y + dy * 0.56,
+          p: smooth.p * 0.35 + raw.p * 0.65
+        };
+        const mid = {
+          x: (smooth.x + nextSmooth.x) * 0.5,
+          y: (smooth.y + nextSmooth.y) * 0.5,
+          p: (smooth.p + nextSmooth.p) * 0.5
+        };
+        const effTool = tempErase ? 'eraser' : _lvOverlayTool;
+        if (effTool === 'highlighter') {
+          if (e.shiftKey && hlPts.length > 0) {
+            hlPts = [hlPts[0], raw];
+          } else {
+            hlPts.push(nextSmooth);
+          }
+          renderHighlighterPath(hlPts);
         } else {
-          hlPts.push(nextSmooth);
+          ctx.save();
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          if (effTool === 'eraser') {
+            ctx.globalCompositeOperation = 'destination-out';
+            ctx.lineWidth = 24;
+          } else {
+            ctx.globalCompositeOperation = 'source-over';
+            ctx.strokeStyle = _lvOverlayColor;
+            ctx.lineWidth = Math.max(1.8, _lvOverlaySize * (0.5 + mid.p));
+          }
+          ctx.beginPath();
+          ctx.moveTo(lastMid.x, lastMid.y);
+          ctx.quadraticCurveTo(smooth.x, smooth.y, mid.x, mid.y);
+          ctx.stroke();
+          ctx.restore();
         }
-        renderHighlighterPath(hlPts);
-      } else {
-        ctx.save();
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
-        if (effTool === 'eraser') {
-          ctx.globalCompositeOperation = 'destination-out';
-          ctx.lineWidth = 24;
-        } else {
-          ctx.globalCompositeOperation = 'source-over';
-          ctx.strokeStyle = _lvOverlayColor;
-          ctx.lineWidth = Math.max(1.8, _lvOverlaySize * (0.5 + mid.p));
-        }
-        ctx.beginPath();
-        ctx.moveTo(lastMid.x, lastMid.y);
-        ctx.quadraticCurveTo(smooth.x, smooth.y, mid.x, mid.y);
-        ctx.stroke();
-        ctx.restore();
+        lastMid = mid;
+        smooth = nextSmooth;
       }
-      lastMid = mid;
-      smooth = nextSmooth;
     };
     const stop = (e) => {
       if (e && activePid !== null && e.pointerId !== undefined && e.pointerId !== activePid) return;
       pendingContact = false;
+      pendingStart = null;
+      sawAnalogPressure = false;
       drawing = false;
       activePid = null;
       tempErase = false;
@@ -8497,6 +8520,9 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     };
     cvs.onpointerup = stop;
     cvs.onpointercancel = stop;
+    cvs.onlostpointercapture = stop;
+    window.addEventListener('pointerup', stop);
+    window.addEventListener('blur', () => stop());
     cvs.onpointerleave = () => { if (hoverRing) hoverRing.style.display = 'none'; };
 
     window.addEventListener('keydown', (ke) => {
@@ -17150,6 +17176,12 @@ Advice: Explanation in ${targetLangName} why it is corrected.
         syncLvPerStudentContext();
       });
     }
+    window.addEventListener('storage', (ev) => {
+      if (ev && (ev.key === 'haku_current_student_id' || ev.key === 'haku_teacher_session' || ev.key === 'haku_teacher_student_view_mode' || ev.key === 'haku_auth_sync_ts')) {
+        if (window.AppAuth && typeof window.AppAuth.syncSessionFromStorage === 'function') window.AppAuth.syncSessionFromStorage();
+        syncLvPerStudentContext();
+      }
+    });
   });
 
   // キーボード操作対応
