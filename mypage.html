@@ -1332,17 +1332,16 @@
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
-<script src="database/r2_tts_manifest.js?v=20261206_1613"></script>
-<script src="js/google_tts_engine.js?v=20261206_1613"></script>
-<script src="database/class_vocab_data.js?v=20261206_1613"></script>
-<script src="database/jlpt_vocab_all.js?v=20261206_1613" async fetchpriority="low"></script>
-<script src="database/modern_slang_data.js?v=20261206_1613"></script>
-<script src="database/dictionary_data.js?v=20261206_1613" async fetchpriority="low"></script>
-<script src="js/smart_dictionary.js?v=20261206_1613"></script>
-<script src="js/data.js?v=20261206_1613"></script>
-<script src="auth.js?v=20261206_1613"></script>
-<script src="user_progress.js?v=20261206_1613"></script>
-<script src="database/jlpt_questions_data.js" async fetchpriority="low"></script>
+<script src="database/r2_tts_manifest.js?v=20261206_1641"></script>
+<script src="js/google_tts_engine.js?v=20261206_1641"></script>
+<script src="database/class_vocab_data.js?v=20261206_1641"></script>
+<script src="database/jlpt_vocab_all.js?v=20261206_1641" async fetchpriority="low"></script>
+<script src="database/modern_slang_data.js?v=20261206_1641"></script>
+<script src="database/dictionary_data.js?v=20261206_1641" async fetchpriority="low"></script>
+<script src="js/smart_dictionary.js?v=20261206_1641"></script>
+<script src="js/data.js?v=20261206_1641"></script>
+<script src="auth.js?v=20261206_1641"></script>
+<script src="user_progress.js?v=20261206_1641"></script>
 
 <script>
   // STAGES METADATA
@@ -1663,33 +1662,74 @@
       return;
     }
 
-    qIds.forEach(qid => {
-      let found = null;
-      if (window.JLPT_QUESTIONS_DATA) {
-        for (let lvl in window.JLPT_QUESTIONS_DATA) {
-          const d = window.JLPT_QUESTIONS_DATA[lvl];
-          for (let q of (d.vocabulary || []).concat(d.grammar_reading || [])) {
-            if (q.id === qid) { found = q; break; }
-          }
-          if (found) break;
-        }
-      }
+    const loadScriptOnce = (src) => new Promise((resolve) => {
+      if (document.querySelector(`script[src="${src}"]`)) return resolve();
+      const s = document.createElement('script');
+      s.src = src;
+      s.onload = resolve;
+      s.onerror = resolve;
+      document.head.appendChild(s);
+    });
 
-      if (found) {
-        const item = document.createElement('div');
-        item.style.cssText = 'background:white; border:1.5px solid var(--border-soft); border-radius:14px; padding:16px 20px; display:flex; justify-content:space-between; align-items:center; gap:14px;';
-        item.innerHTML = `
-          <div>
-            <div style="font-size:0.75rem; font-weight:800; color:var(--kobe-blue); margin-bottom:4px;">${found.level || 'JLPT'} · ${found.categoryJa || '問題'}</div>
-            <div style="font-size:0.95rem; font-weight:700; color:var(--text-main);">${found.question.replace(/<[^>]+>/g, '')}</div>
-          </div>
-          <div style="display:flex; gap:8px; flex-shrink:0;">
-            <a href="jlpt_practice.html" style="background:var(--kobe-blue); color:white; padding:6px 14px; border-radius:8px; font-size:0.8rem; font-weight:700; text-decoration:none;">解く</a>
-          </div>
-        `;
-        container.appendChild(item);
+    const neededScripts = new Set();
+    qIds.forEach(rawId => {
+      const idStr = String(rawId);
+      const m = idStr.match(/^(n[1-5])-([gv])-/i);
+      if (m) {
+        const lv = m[1].toLowerCase();
+        const kind = m[2].toLowerCase() === 'g' ? 'grammar_quiz_data' : 'vocab_quiz_data';
+        neededScripts.add(`database/jlpt_${lv}_${kind}.js`);
+      } else if (/^\d+$/.test(idStr)) {
+        neededScripts.add('database/jlpt_n2_grammar_quiz_data.js');
       }
     });
+
+    const renderResolvedJlptList = () => {
+      container.innerHTML = '';
+      qIds.forEach(rawId => {
+        const idStr = String(rawId);
+        let found = null;
+        let foundLevel = 'JLPT';
+        let foundCat = '問題';
+        const m = idStr.match(/^(n[1-5])-([gv])-0*(\d+)$/i);
+        if (m) {
+          const L = m[1].toUpperCase();
+          const numId = parseInt(m[3], 10);
+          const src = m[2].toLowerCase() === 'g'
+            ? (window[`JLPT_${L}_GRAMMAR_QUIZ_DATA`] || window[`JLPT_${L}_QUIZ_DATA`] || [])
+            : (window[`JLPT_${L}_VOCAB_QUIZ_DATA`] || []);
+          found = src.find(q => Number(q.id) === numId);
+          foundLevel = L;
+          foundCat = found ? (found.grammar ? `文法 #${found.grammar_id}` : (found.category || '文字・語彙')) : '問題';
+        } else if (/^\d+$/.test(idStr)) {
+          const src = window.JLPT_N2_GRAMMAR_QUIZ_DATA || window.JLPT_N2_QUIZ_DATA || [];
+          found = src.find(q => Number(q.id) === parseInt(idStr, 10));
+          foundLevel = 'N2';
+          foundCat = found ? (found.grammar ? `文法 #${found.grammar_id}` : '文法') : '問題';
+        }
+        if (found) {
+          const item = document.createElement('div');
+          item.style.cssText = 'background:white; border:1.5px solid var(--border-soft); border-radius:14px; padding:16px 20px; display:flex; justify-content:space-between; align-items:center; gap:14px;';
+          const qPlain = (found.sentence_jp || found.question || '').replace(/<[^>]+>/g, '');
+          item.innerHTML = `
+            <div>
+              <div style="font-size:0.75rem; font-weight:800; color:var(--kobe-blue); margin-bottom:4px;">${foundLevel} · ${foundCat}</div>
+              <div style="font-size:0.95rem; font-weight:700; color:var(--text-main);">${qPlain}</div>
+            </div>
+            <div style="display:flex; gap:8px; flex-shrink:0;">
+              <a href="jlpt_practice.html" style="background:var(--kobe-blue); color:white; padding:6px 14px; border-radius:8px; font-size:0.8rem; font-weight:700; text-decoration:none;">解く</a>
+            </div>
+          `;
+          container.appendChild(item);
+        }
+      });
+    };
+
+    if (neededScripts.size > 0) {
+      Promise.all(Array.from(neededScripts).map(loadScriptOnce)).then(renderResolvedJlptList);
+    } else {
+      renderResolvedJlptList();
+    }
   }
 
   window.addEventListener('DOMContentLoaded', () => {
@@ -1714,7 +1754,7 @@
     syncMypageUI();
   });
 </script>
-<script src="js/lesson_hub.js?v=20261206_1613"></script>
+<script src="js/lesson_hub.js?v=20261206_1641"></script>
 
 </body>
 </html>

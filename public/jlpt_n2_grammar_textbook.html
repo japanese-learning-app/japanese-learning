@@ -972,7 +972,33 @@
       container.innerHTML = '';
       let currentGroup = '';
 
+      const tabStar = document.getElementById('tab-star');
+      const tabDone = document.getElementById('tab-done');
+      if (tabStar) tabStar.textContent = userBookmarks.size ? `⭐ 復習 (${userBookmarks.size})` : '⭐ 復習';
+      if (tabDone) tabDone.textContent = userMastered.size ? `✓ 読了 (${userMastered.size})` : '✓ 読了';
+
+      let totalRenderedItems = 0;
+
       UNITS_DATA.forEach(unit => {
+        const filteredGids = unit.gids.filter(gid => {
+          const g = grammarMap.get(gid);
+          if (!g) return false;
+          if (currentFilter === 'star' && !userBookmarks.has(gid)) return false;
+          if (currentFilter === 'done' && !userMastered.has(gid)) return false;
+          if (searchQuery) {
+            const q = searchQuery.toLowerCase().replace(/^#/, '');
+            const mId = String(gid) === q;
+            const mName = g.name.toLowerCase().includes(q);
+            const mRead = (g.reading || '').toLowerCase().includes(q);
+            const mMean = (g.meaning_en || '').toLowerCase().includes(q);
+            if (!mId && !mName && !mRead && !mMean) return false;
+          }
+          return true;
+        });
+
+        if (filteredGids.length === 0 && (currentFilter !== 'all' || searchQuery)) return;
+        totalRenderedItems += filteredGids.length;
+
         if (unit.group !== currentGroup) {
           currentGroup = unit.group;
           const groupHead = document.createElement('div');
@@ -981,26 +1007,10 @@
           container.appendChild(groupHead);
         }
 
-        const filteredGids = unit.gids.filter(gid => {
-          const g = grammarMap.get(gid);
-          if (!g) return false;
-          if (currentFilter === 'star' && !userBookmarks.has(gid)) return false;
-          if (currentFilter === 'done' && !userMastered.has(gid)) return false;
-          if (searchQuery) {
-            const q = searchQuery.toLowerCase();
-            const mName = g.name.toLowerCase().includes(q);
-            const mRead = (g.reading || '').toLowerCase().includes(q);
-            const mMean = (g.meaning_en || '').toLowerCase().includes(q);
-            if (!mName && !mRead && !mMean) return false;
-          }
-          return true;
-        });
-
-        if (filteredGids.length === 0 && (currentFilter !== 'all' || searchQuery)) return;
-
         const isCurrentInUnit = unit.gids.includes(currentGid);
+        const shouldExpand = isCurrentInUnit || Boolean(searchQuery) || currentFilter !== 'all';
         const card = document.createElement('div');
-        card.className = `cat-unit-card ${isCurrentInUnit ? 'expanded' : ''}`;
+        card.className = `cat-unit-card ${shouldExpand ? 'expanded' : ''}`;
 
         const head = document.createElement('div');
         head.className = 'cat-unit-header';
@@ -1038,12 +1048,29 @@
         card.appendChild(list);
         container.appendChild(card);
       });
+
+      if (totalRenderedItems === 0) {
+        const emptyEl = document.createElement('div');
+        emptyEl.style.cssText = 'padding:24px 14px; text-align:center; color:var(--text-muted); font-size:13px;';
+        emptyEl.textContent = currentFilter === 'star'
+          ? '⭐ 復習に保存した文法はまだありません。'
+          : currentFilter === 'done'
+            ? '✓ 読了した文法はまだありません。'
+            : '一致するN2文法が見つかりませんでした。';
+        container.appendChild(emptyEl);
+      }
     }
 
     function selectGrammar(gid) {
-      currentGid = gid;
+      const parsed = Math.max(1, Math.min(195, Number(gid) || 1));
+      currentGid = parsed;
+      try {
+        if (history && history.replaceState) {
+          history.replaceState(null, '', '#gid=' + parsed);
+        }
+      } catch (e) {}
       renderSidebar();
-      renderLessonContent(gid);
+      renderLessonContent(parsed);
       updateStickyNav();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -1075,7 +1102,8 @@
       } else {
         userBookmarks.add(gid);
         if (window.UserProgress && g && g.name) {
-          const firstQ = (g.questions && g.questions[0]) ? g.questions[0] : null;
+          const qListForSave = grammarQuestionsMap.get(gid) || [];
+          const firstQ = qListForSave[0] || null;
           window.UserProgress.addSavedVocab({
             id: 'jlpt_saved_' + encodeURIComponent(g.name),
             word: g.name,
@@ -1111,20 +1139,33 @@
       const isDone = userMastered.has(gid);
       const qList = (grammarQuestionsMap.get(gid) || []).slice(0, 4);
 
+      // Helper to extract safe plain Japanese for TTS button
+      const toPlainTts = (htmlStr) => String(htmlStr || '')
+        .replace(/<rt[^>]*>[\s\S]*?<\/rt>/gi, '')
+        .replace(/<[^>]+>/g, '')
+        .replace(/['"\\]/g, '')
+        .trim();
+
       // Contrast Cards
       let contrastHtml = '';
       if (d.contrast && d.contrast.length) {
         contrastHtml = `
           <div class="contrast-cards-wrap">
-            ${d.contrast.map(c => `
+            ${d.contrast.map(c => {
+              const ttsClean = c.type === 'correct' ? toPlainTts(c.sentence) : '';
+              return `
               <div class="contrast-card">
                 <div class="contrast-header">
                   <span class="contrast-badge ${c.type}">${c.label}</span>
                   <span class="contrast-reason">💡 ${c.reason_ja || ''} / ${c.reason_en || ''}</span>
                 </div>
-                <div class="contrast-sentence">${c.sentence}</div>
+                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:10px;">
+                  <div class="contrast-sentence">${c.sentence}</div>
+                  ${ttsClean ? `<button type="button" class="tts-btn" onclick="speakJapaneseText('${ttsClean}')" title="音声再生">🔊</button>` : ''}
+                </div>
               </div>
-            `).join('')}
+            `;
+            }).join('')}
           </div>
         `;
       }
@@ -1144,7 +1185,9 @@
                 </tr>
               </thead>
               <tbody>
-                ${d.comparison.map(row => `
+                ${d.comparison.map(row => {
+                  const rowTts = toPlainTts(row.example);
+                  return `
                   <tr>
                     <td>
                       <strong>${row.form}</strong><br>
@@ -1155,9 +1198,15 @@
                       ${row.nuance_ja || ''}<br>
                       <small style="color:var(--text-secondary);">${row.nuance_en || ''}</small>
                     </td>
-                    <td style="font-size:13px;">${row.example || ''}</td>
+                    <td style="font-size:13px;">
+                      <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
+                        <span>${row.example || ''}</span>
+                        ${rowTts ? `<button type="button" class="tts-btn" style="width:28px;height:28px;font-size:13px;" onclick="speakJapaneseText('${rowTts}')" title="音声再生">🔊</button>` : ''}
+                      </div>
+                    </td>
                   </tr>
-                `).join('')}
+                `;
+                }).join('')}
               </tbody>
             </table>
           </div>
@@ -1294,8 +1343,16 @@
     };
 
     window.addEventListener('DOMContentLoaded', () => {
-      renderSidebar();
-      selectGrammar(1);
+      let initialGid = 1;
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const qId = parseInt(params.get('id') || '', 10);
+        const hMatch = (window.location.hash || '').match(/(?:gid=)?(\d+)/);
+        const hId = hMatch ? parseInt(hMatch[1], 10) : NaN;
+        if (qId >= 1 && qId <= 195) initialGid = qId;
+        else if (hId >= 1 && hId <= 195) initialGid = hId;
+      } catch (e) {}
+      selectGrammar(initialGid);
     });
   </script>
 

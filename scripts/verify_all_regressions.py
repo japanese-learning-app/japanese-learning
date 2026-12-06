@@ -1769,7 +1769,7 @@ window.addEventListener('load', function() {
     g22_issues = []
     _g22_targets = [
         ('app.html', ['database/dictionary_data.js', 'database/jlpt_vocab_all.js', 'database/kanji_daily_quiz_dataset.js']),
-        ('mypage.html', ['database/dictionary_data.js', 'database/jlpt_vocab_all.js', 'database/jlpt_questions_data.js']),
+        ('mypage.html', ['database/dictionary_data.js', 'database/jlpt_vocab_all.js']),
         ('jlpt_n1_grammar_textbook.html', ['database/dictionary_data.js']),
         ('jlpt_n2_grammar_textbook.html', ['database/dictionary_data.js']),
         ('jlpt_n3_grammar_textbook.html', ['database/dictionary_data.js']),
@@ -2458,7 +2458,7 @@ window.addEventListener('load', function() {
         'database/jlpt_n5_grammar_details.js',
         'database/jlpt_n4_grammar_details.js',
         'database/jlpt_n3_grammar_details.js',
-        'database/jlpt_questions_data.js',
+        'database/jlpt_n2_grammar_details.js',
     ]
     for _sf40 in _g40_sync_files:
         if read_text(_sf40) != read_text(f'public/{_sf40}'):
@@ -2579,14 +2579,91 @@ window.addEventListener('load', function() {
     _gq1_487 = next(q for q in _gq1_40 if q['id'] == 487)
     if '取るに足らない問題ではない' in _gq1_222['sentence_jp'] or '完美' in _gq1_487['sentence_en']:
         g40_issues.append("grammar_quiz_n1 #222/#487 修正が失われています")
-    _pq40 = _load_db40('database/jlpt_questions_data.js')
-    _pq5_84 = next(q for q in _pq40['n5']['grammar_reading'] if q['id'] == 'n5-g-0084')
-    if '技術的な革新' in json.dumps(_pq5_84, ensure_ascii=False):
-        g40_issues.append("jlpt_questions_data.js n5-g-0084 のN1問題混入修正が失われています")
+    if os.path.exists(os.path.join(REPO_ROOT, 'database/jlpt_questions_data.js')):
+        g40_issues.append("廃止済み旧DB database/jlpt_questions_data.js が復活しています")
     if g40_issues:
         fail("G40: JLPT全5レベル模擬試験50回分・聴解・語彙/文法クイズ・テキスト・総合演習全件精査＆213件修正保護 (FIX-056)", "; ".join(g40_issues[:5]))
     else:
-        ok("G40: JLPT全5レベル(N5〜N1)模擬試験50回分(★250問全整合・誤答10件＆VG/RL30件修正)・聴解13件(n4_lis_q7等)・語彙クイズ78件(下線/ネタバレ0・辛くてて0・現存げんぞん等)・文法クイズ24件・テキスト69件・総合演習致命バグ修正＆root↔public完全同期 (FIX-056) OK")
+        ok("G40: JLPT全5レベル(N5〜N1)模擬試験50回分(★250問全整合・誤答10件＆VG/RL30件修正)・聴解13件(n4_lis_q7等)・語彙クイズ78件(下線/ネタバレ0・辛くてて0・現存げんぞん等)・文法クイズ24件・テキスト69件・旧DB完全廃止＆root↔public完全同期 (FIX-056) OK")
+
+    # -----------------------------------------------------------------
+    # [G41] N2文法テキスト全195項目マスター版完成・JLPT実戦練習センター&マイページのクリーンDB完全移行・旧不要DB4件完全削除保護 (FIX-057)
+    # -----------------------------------------------------------------
+    g41_issues = []
+    # 1. Verify obsolete legacy files stay permanently deleted
+    for _obsolete41 in (
+        'database/jlpt_questions_data.js',
+        'public/database/jlpt_questions_data.js',
+        'database/jlpt_n2_vocab_quiz_data.json',
+        'database/n2_clean_meanings.json',
+    ):
+        if os.path.exists(os.path.join(REPO_ROOT, _obsolete41)):
+            g41_issues.append(f"削除済みの旧ファイル {_obsolete41} が残存しています")
+    # 2. Verify root <-> public byte-identical sync for upgraded files
+    for _sync41 in (
+        'database/jlpt_n2_grammar_details.js',
+        'jlpt_n2_grammar_textbook.html',
+        'jlpt_practice.html',
+        'mypage.html',
+    ):
+        if read_text(_sync41) != read_text(f'public/{_sync41}'):
+            g41_issues.append(f"{_sync41} と public/{_sync41} が不一致です")
+    # 3. Verify all 195 N2 grammar textbook detail entries are 100% handcrafted, ruby-complete, 0 boilerplate, 0 forbidden emojis
+    _n2d41 = _load_db40('database/jlpt_n2_grammar_details.js')
+    if len(_n2d41) != 195 or set(_n2d41.keys()) != {str(i) for i in range(1, 196)}:
+        g41_issues.append(f"N2文法テキスト項目数異常 ({len(_n2d41)} != 195)")
+    else:
+        _kanji41 = re.compile(r'[\u4e00-\u9fff]')
+        _bad_rt41 = re.compile(r'[\u4e00-\u9fff\u30a0-\u30ff]')
+        for _i41 in range(1, 196):
+            _sid41 = str(_i41)
+            _e41 = _n2d41[_sid41]
+            if len(_e41.get('contrast', [])) != 3 or len(_e41.get('comparison', [])) != 3:
+                g41_issues.append(f"N2文法 #{_sid41} のcontrast/comparison件数が3件ではありません")
+                break
+            if any(r.get('badge_type') not in ('bad', 'both', 'neutral') for r in _e41['comparison']):
+                g41_issues.append(f"N2文法 #{_sid41} に無効なbadge_typeがあります")
+                break
+            _blob41 = json.dumps(_e41, ensure_ascii=False)
+            for _bp41 in ('文脈の判断を誤って', '話者の意図・接続形式が自然に', '本項目の中心的ニュアンス', '適切な用例', '❌', '⭕', '⚪'):
+                if _bp41 in _blob41:
+                    g41_issues.append(f"N2文法 #{_sid41} に禁止語/テンプレート({_bp41})が残存しています")
+                    break
+            if g41_issues:
+                break
+            for _s41 in [c.get('sentence', '') for c in _e41['contrast']] + [r.get('example', '') for r in _e41['comparison']]:
+                if _s41.count('<ruby>') != _s41.count('</ruby>') or _s41.count('<rt>') != _s41.count('</rt>'):
+                    g41_issues.append(f"N2文法 #{_sid41} に壊れた<ruby>タグがあります")
+                    break
+                _st41 = re.sub(r'<[^>]+>', '', re.sub(r'<ruby>[^<]*<rt>[^<]*</rt></ruby>', '', _s41))
+                if _kanji41.search(_st41):
+                    g41_issues.append(f"N2文法 #{_sid41} にルビ漏れ漢字があります")
+                    break
+                if any(_bad_rt41.search(m.group(1)) for m in re.finditer(r'<rt>([^<]*)</rt>', _s41)):
+                    g41_issues.append(f"N2文法 #{_sid41} の<rt>内に漢字/カタカナが混入しています")
+                    break
+            if g41_issues:
+                break
+    # 4. Verify jlpt_practice.html, mypage.html, jlpt_n2_grammar_textbook.html upgrades
+    _prac41 = read_text('jlpt_practice.html')
+    _mp41 = read_text('mypage.html')
+    _n2tb41 = read_text('jlpt_n2_grammar_textbook.html')
+    for _fn41, _txt41 in (('jlpt_practice.html', _prac41), ('mypage.html', _mp41)):
+        if 'jlpt_questions_data.js' in _txt41 or 'JLPT_QUESTIONS_DATA' in _txt41:
+            g41_issues.append(f"{_fn41} に旧 jlpt_questions_data.js 参照が残存しています")
+    for _tok41 in ('getCleanPracticePools', 'getQuestionUid', '全5,807問', '10,827', 'isHyouki', '3521', '3676'):
+        if _tok41 not in _prac41:
+            g41_issues.append(f"jlpt_practice.html に改修仕様 '{_tok41}' が欠落しています")
+    if 'Past Exam' in _prac41:
+        g41_issues.append("jlpt_practice.html に不要な 'Past Exam' 表記が残存しています")
+    if 'jlpt_n2_vocab_full_data.js' in _prac41:
+        g41_issues.append("jlpt_practice.html に未使用の重い vocab_full_data.js 読込が残存しています")
+    if 'grammarQuestionsMap.get(gid)' not in _n2tb41 or 'shouldExpand' not in _n2tb41 or '#gid=' not in _n2tb41:
+        g41_issues.append("jlpt_n2_grammar_textbook.html のブックマーク例文保存/検索自動展開/ディープリンク修正が欠落しています")
+    if g41_issues:
+        fail("G41: N2文法テキスト全195項目マスター版＆実戦練習センター・マイページクリーンDB完全移行＆旧DB4件削除 (FIX-057)", "; ".join(g41_issues[:5]))
+    else:
+        ok("G41: N2文法テキスト全195項目(100%手書きマスター版・誤用/正解対比各3・類義表各3・全漢字ルビ100%・テンプレート/禁止絵文字0件)＋JLPT実戦練習センター(全5,807問クリーンDB移行・NaN/ネタバレ修正・約11MB軽量化)＋マイページ遅延読込＋旧不要ファイル4件完全削除＆root↔public完全同期 (FIX-057) OK")
 
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
