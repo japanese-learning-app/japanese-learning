@@ -2220,7 +2220,7 @@ window.JLPT_N5_VOCAB_QUIZ_DATA = [
     "category": "漢字読み",
     "target_word": "病気",
     "question": "弟は病気で学校を休みました。",
-    "question_ruby": "<ruby>弟<rt>おとうと</rt></ruby>は<ruby>病気<rt>びょうき</rt></ruby>で<ruby>学校<rt>がっこう</rt></ruby>を<ruby>休<rt>やす</rt></ruby>みました。",
+    "question_ruby": "<ruby>弟<rt>おとうと</rt></ruby>は<u>病気</u>で<ruby>学校<rt>がっこう</rt></ruby>を<ruby>休<rt>やす</rt></ruby>みました。",
     "choices": [
       "ひょうき",
       "びょうき",
@@ -3111,7 +3111,7 @@ window.JLPT_N5_VOCAB_QUIZ_DATA = [
     "category": "漢字読み",
     "target_word": "親切",
     "question": "この町の人はとても親切でした。",
-    "question_ruby": "この<ruby>町<rt>まち</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>はとても<ruby>親切<rt>しんせつ</rt></ruby>でした。",
+    "question_ruby": "この<ruby>町<rt>まち</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>はとても<u>親切</u>でした。",
     "choices": [
       "しんぜつ",
       "しんせつ",
@@ -5514,7 +5514,7 @@ window.JLPT_N5_VOCAB_QUIZ_DATA = [
     "category": "漢字表記",
     "target_word": "つよい",
     "question": "今日は 風が とても つよいです。",
-    "question_ruby": "<ruby>今日<rt>きょう</rt></ruby>は <ruby>風<rt>かぜ</rt></ruby>が とても つよいです。",
+    "question_ruby": "<ruby>今日<rt>きょう</rt></ruby>は <ruby>風<rt>かぜ</rt></ruby>が とても <u>つよい</u>です。",
     "choices": [
       "張い",
       "弱い",
@@ -6097,7 +6097,7 @@ window.JLPT_N5_VOCAB_QUIZ_DATA = [
     "answer": 2,
     "correct_text": "起きて",
     "meaning_en": "get up (te-form of 起きる)",
-    "explanation": "「ベッドから起きて」が自然です。「寝て」は「ベッドで寝て」なら使えますが、「ベッドから」とは合いません。",
+    "explanation": "「朝起きて、すぐに顔を洗います」が自然です。「寝て」「着いて」「乗って」は朝顔を洗う流れと合いません。",
     "target_word_reading": "",
     "correct_text_reading": "おきて",
     "correct_text_ruby": "<ruby>起<rt>お</rt></ruby>きて"
@@ -6367,7 +6367,7 @@ window.JLPT_N5_VOCAB_QUIZ_DATA = [
     "answer": 3,
     "correct_text": "待ちました",
     "meaning_en": "waited",
-    "explanation": "人が来るのをそのままの場所でいるのは「待つ」です。",
+    "explanation": "人が来るまでその場所でじっと待っていることを「待つ」と言います。",
     "target_word_reading": "",
     "correct_text_reading": "まちました",
     "correct_text_ruby": "<ruby>待<rt>ま</rt></ruby>ちました"
@@ -6998,8 +6998,8 @@ window.JLPT_N5_VOCAB_QUIZ_DATA = [
     "source": "実戦オリジナル問題",
     "category": "文脈規定",
     "target_word": "",
-    "question": "このカレーは（　　　）て、水をたくさん飲みました。",
-    "question_ruby": "このカレーは（　　　）て、<ruby>水<rt>みず</rt></ruby>をたくさん<ruby>飲<rt>の</rt></ruby>みました。",
+    "question": "このカレーは（　　　）、水をたくさん飲みました。",
+    "question_ruby": "このカレーは（　　　）、<ruby>水<rt>みず</rt></ruby>をたくさん<ruby>飲<rt>の</rt></ruby>みました。",
     "choices": [
       "低くて",
       "甘くて",
@@ -7025,8 +7025,8 @@ window.JLPT_N5_VOCAB_QUIZ_DATA = [
     "source": "実戦オリジナル問題",
     "category": "文脈規定",
     "target_word": "",
-    "question": "このケーキは（　　　）て、おいしいです。",
-    "question_ruby": "このケーキは（　　　）て、おいしいです。",
+    "question": "このケーキは（　　　）、おいしいです。",
+    "question_ruby": "このケーキは（　　　）、おいしいです。",
     "choices": [
       "狭くて",
       "重くて",
@@ -7241,8 +7241,8 @@ window.JLPT_N5_VOCAB_QUIZ_DATA = [
     "source": "実戦オリジナル問題",
     "category": "文脈規定",
     "target_word": "",
-    "question": "今日は仕事が（　　　）て、昼ごはんを食べる時間がありませんでした。",
-    "question_ruby": "<ruby>今日<rt>きょう</rt></ruby>は<ruby>仕事<rt>しごと</rt></ruby>が（　　　）て、<ruby>昼<rt>ひる</rt></ruby>ごはんを<ruby>食<rt>た</rt></ruby>べる<ruby>時間<rt>じかん</rt></ruby>がありませんでした。",
+    "question": "今日は仕事が（　　　）、昼ごはんを食べる時間がありませんでした。",
+    "question_ruby": "<ruby>今日<rt>きょう</rt></ruby>は<ruby>仕事<rt>しごと</rt></ruby>が（　　　）、<ruby>昼<rt>ひる</rt></ruby>ごはんを<ruby>食<rt>た</rt></ruby>べる<ruby>時間<rt>じかん</rt></ruby>がありませんでした。",
     "choices": [
       "忙しくて",
       "低くて",
@@ -7268,8 +7268,8 @@ window.JLPT_N5_VOCAB_QUIZ_DATA = [
     "source": "実戦オリジナル問題",
     "category": "文脈規定",
     "target_word": "",
-    "question": "この問題は（　　　）て、わかりません。",
-    "question_ruby": "この<ruby>問題<rt>もんだい</rt></ruby>は（　　　）て、わかりません。",
+    "question": "この問題は（　　　）、わかりません。",
+    "question_ruby": "この<ruby>問題<rt>もんだい</rt></ruby>は（　　　）、わかりません。",
     "choices": [
       "涼しくて",
       "易しくて",
@@ -9067,7 +9067,7 @@ window.JLPT_N5_VOCAB_QUIZ_DATA = [
     "answer": 2,
     "correct_text": "図書館はうるさくないです。",
     "meaning_en": "quiet",
-    "explanation": "「静か」は音が少ないことです。「音が大きい」は反対の意味です。",
+    "explanation": "「静か」は音が少なく落ち着いた様子です。「うるさい」は反対の意味なので、「うるさくない」が同じ意味になります。",
     "target_word_reading": "しずか",
     "correct_text_reading": "としょかんはおとがすくないです。",
     "correct_text_ruby": "<ruby>図書館<rt>としょかん</rt></ruby>はうるさくないです。"
@@ -9998,21 +9998,21 @@ window.JLPT_N5_VOCAB_QUIZ_DATA = [
     "question": "【教える】の 使い方が いちばん 正しい文は どれですか。",
     "question_ruby": "【教える】の <ruby>使<rt>つか</rt></ruby>い<ruby>方<rt>かた</rt></ruby>が いちばん <ruby>正<rt>ただ</rt></ruby>しい<ruby>文<rt>ぶん</rt></ruby>は どれですか。",
     "choices": [
-      "知らない人に道を聞かれたので、駅への行き方を貸しました。",
-      "知らない人に道を聞かれたので、駅への行き方を借りました。",
-      "知らない人に道を聞かれたので、駅への行き方を習いました。",
+      "きのう図書館で新しい本を教えました。",
+      "駅までタクシーを教えました。",
+      "毎日朝ごはんにパンを教えます。",
       "知らない人に道を聞かれたので、駅への行き方を教えました。"
     ],
     "choices_ruby": [
-      "<ruby>知<rt>し</rt></ruby>らない<ruby>人<rt>ひと</rt></ruby>に<ruby>道<rt>みち</rt></ruby>を<ruby>聞<rt>き</rt></ruby>かれたので、<ruby>駅<rt>えき</rt></ruby>への<ruby>行<rt>い</rt></ruby>き<ruby>方<rt>かた</rt></ruby>を<ruby>貸<rt>か</rt></ruby>しました。",
-      "<ruby>知<rt>し</rt></ruby>らない<ruby>人<rt>ひと</rt></ruby>に<ruby>道<rt>みち</rt></ruby>を<ruby>聞<rt>き</rt></ruby>かれたので、<ruby>駅<rt>えき</rt></ruby>への<ruby>行<rt>い</rt></ruby>き<ruby>方<rt>かた</rt></ruby>を<ruby>借<rt>か</rt></ruby>りました。",
-      "<ruby>知<rt>し</rt></ruby>らない<ruby>人<rt>ひと</rt></ruby>に<ruby>道<rt>みち</rt></ruby>を<ruby>聞<rt>き</rt></ruby>かれたので、<ruby>駅<rt>えき</rt></ruby>への<ruby>行<rt>い</rt></ruby>き<ruby>方<rt>かた</rt></ruby>を<ruby>習<rt>なら</rt></ruby>いました。",
+      "きのう<ruby>図書館<rt>としょかん</rt></ruby>で<ruby>新<rt>あたら</rt></ruby>しい<ruby>本<rt>ほん</rt></ruby>を<ruby>教<rt>おし</rt></ruby>えました。",
+      "<ruby>駅<rt>えき</rt></ruby>までタクシーを<ruby>教<rt>おし</rt></ruby>えました。",
+      "<ruby>毎日<rt>まいにち</rt></ruby><ruby>朝<rt>あさ</rt></ruby>ごはんにパンを<ruby>教<rt>おし</rt></ruby>えます。",
       "<ruby>知<rt>し</rt></ruby>らない<ruby>人<rt>ひと</rt></ruby>に<ruby>道<rt>みち</rt></ruby>を<ruby>聞<rt>き</rt></ruby>かれたので、<ruby>駅<rt>えき</rt></ruby>への<ruby>行<rt>い</rt></ruby>き<ruby>方<rt>かた</rt></ruby>を<ruby>教<rt>おし</rt></ruby>えました。"
     ],
     "answer": 3,
     "correct_text": "知らない人に道を聞かれたので、駅への行き方を教えました。",
     "meaning_en": "to teach; to tell",
-    "explanation": "「教える」は、知っていることを相手に伝えるときに使います。「習う」は教えてもらう側の言葉です。",
+    "explanation": "「教える」は、知っている情報ややり方を相手に伝えるときに使います（道・行き方・電話番号などを教える）。",
     "target_word_reading": "おしえる",
     "correct_text_reading": "おしえる",
     "correct_text_ruby": "<ruby>知<rt>し</rt></ruby>らない<ruby>人<rt>ひと</rt></ruby>に<ruby>道<rt>みち</rt></ruby>を<ruby>聞<rt>き</rt></ruby>かれたので、<ruby>駅<rt>えき</rt></ruby>への<ruby>行<rt>い</rt></ruby>き<ruby>方<rt>かた</rt></ruby>を<ruby>教<rt>おし</rt></ruby>えました。"

@@ -6636,10 +6636,10 @@ window.JLPT_N1_GRAMMAR_QUIZ_DATA = [
     "reading": "にたる",
     "meaning_en": "worthy of; sufficient for",
     "similar": "〜に値する / 〜するだけの価値がある / 〜に堪える",
-    "sentence_jp": "そんな小さな失敗は誰にでもあることだから、いちいち取るに足らない問題ではない。",
-    "sentence_furigana": "そんなちいさなしっぱいはだれにでもあることだから、いちいちとるにたらないもんだいではない。",
+    "sentence_jp": "そんな小さな失敗は誰にでもあることだから、取るに足らない問題だ。",
+    "sentence_furigana": "そんなちいさなしっぱいはだれにでもあることだから、とるにたらないもんだいだ。",
     "sentence_en": "Such a small mistake can happen to anyone, so it is a trivial matter not worth making a fuss over.",
-    "question": "そんな小さな失敗は誰にでもあることだから、いちいち（　　　）問題ではない。",
+    "question": "そんな小さな失敗は誰にでもあることだから、（　　　）問題だ。",
     "choices": [
       "取るに忍びない",
       "取るにほかならない",
@@ -6649,8 +6649,8 @@ window.JLPT_N1_GRAMMAR_QUIZ_DATA = [
     "answer": 3,
     "correct_text": "取るに足らない",
     "notes": "「<ruby>取<rt>と</rt></ruby>るに<ruby>足<rt>た</rt></ruby>らない（<ruby>取<rt>と</rt></ruby>るに<ruby>足<rt>た</rt></ruby>りない）」は「<ruby>取<rt>と</rt></ruby>り<ruby>上<rt>あ</rt></ruby>げて<ruby>問題<rt>もんだい</rt></ruby>にするほどの<ruby>価値<rt>かち</rt></ruby>がない、<ruby>些細<rt>ささい</rt></ruby>だ」という<ruby>重要<rt>じゅうよう</rt></ruby><ruby>慣用<rt>かんよう</rt></ruby><ruby>句<rt>く</rt></ruby>です。",
-    "question_ruby": "そんな<ruby>小<rt>ちい</rt></ruby>さな<ruby>失敗<rt>しっぱい</rt></ruby>は<ruby>誰<rt>だれ</rt></ruby>にでもあることだから、いちいち（　　　）<ruby>問題<rt>もんだい</rt></ruby>ではない。",
-    "sentence_jp_ruby": "そんな<ruby>小<rt>ちい</rt></ruby>さな<ruby>失敗<rt>しっぱい</rt></ruby>は<ruby>誰<rt>だれ</rt></ruby>にでもあることだから、いちいち<ruby>取<rt>と</rt></ruby>るに<ruby>足<rt>た</rt></ruby>らない<ruby>問題<rt>もんだい</rt></ruby>ではない。",
+    "question_ruby": "そんな<ruby>小<rt>ちい</rt></ruby>さな<ruby>失敗<rt>しっぱい</rt></ruby>は<ruby>誰<rt>だれ</rt></ruby>にでもあることだから、（　　　）<ruby>問題<rt>もんだい</rt></ruby>だ。",
+    "sentence_jp_ruby": "そんな<ruby>小<rt>ちい</rt></ruby>さな<ruby>失敗<rt>しっぱい</rt></ruby>は<ruby>誰<rt>だれ</rt></ruby>にでもあることだから、<ruby>取<rt>と</rt></ruby>るに<ruby>足<rt>た</rt></ruby>らない<ruby>問題<rt>もんだい</rt></ruby>だ。",
     "choices_ruby": [
       "<ruby>取<rt>と</rt></ruby>るに<ruby>忍<rt>しの</rt></ruby>びない",
       "<ruby>取<rt>と</rt></ruby>るにほかならない",
@@ -14588,7 +14588,7 @@ window.JLPT_N1_GRAMMAR_QUIZ_DATA = [
     "similar": "〜にしても / 〜にしたって / 〜にしてみれば",
     "sentence_jp": "経験豊富な医師にしたところで、すべての症例に対して即座に完璧な答えを出せるわけではない。",
     "sentence_furigana": "けいけんほうふないしにしたところで、すべてのしょうれいにたいしてそくざにかんぺきなこたえをだせるわけではない。",
-    "sentence_en": "Even for an experienced physician, it is not the case that they can immediately give a完美 answer to every single clinical case.",
+    "sentence_en": "Even for an experienced physician, it is not the case that they can immediately give a perfect answer to every single clinical case.",
     "question": "経験豊富な医師（　　　）、すべての症例に対して即座に完璧な答えを出せるわけではない。",
     "choices": [
       "にまつわる",

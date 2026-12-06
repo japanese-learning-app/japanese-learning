@@ -1059,7 +1059,7 @@ window.JLPT_N4_VOCAB_QUIZ_DATA = [
     "category": "漢字読み",
     "target_word": "工業",
     "question": "この町は昔から自動車工業が盛んです。",
-    "question_ruby": "この<ruby>町<rt>まち</rt></ruby>は<ruby>昔<rt>むかし</rt></ruby>から<ruby>自動車<rt>じどうしゃ</rt></ruby><ruby>工業<rt>こうぎょう</rt></ruby>が<ruby>盛<rt>さか</rt></ruby>んです。",
+    "question_ruby": "この<ruby>町<rt>まち</rt></ruby>は<ruby>昔<rt>むかし</rt></ruby>から<ruby>自動車<rt>じどうしゃ</rt></ruby><u>工業</u>が<ruby>盛<rt>さか</rt></ruby>んです。",
     "choices": [
       "こうきょう",
       "こぎょう",
@@ -1140,7 +1140,7 @@ window.JLPT_N4_VOCAB_QUIZ_DATA = [
     "category": "漢字読み",
     "target_word": "交通",
     "question": "駅前は交通が便利で、とても住みやすいです。",
-    "question_ruby": "<ruby>駅前<rt>えきまえ</rt></ruby>は<ruby>交通<rt>こうつう</rt></ruby>が<ruby>便利<rt>べんり</rt></ruby>で、とても<ruby>住<rt>す</rt></ruby>みやすいです。",
+    "question_ruby": "<ruby>駅前<rt>えきまえ</rt></ruby>は<u>交通</u>が<ruby>便利<rt>べんり</rt></ruby>で、とても<ruby>住<rt>す</rt></ruby>みやすいです。",
     "choices": [
       "こつう",
       "こうつう",
@@ -2245,9 +2245,9 @@ window.JLPT_N4_VOCAB_QUIZ_DATA = [
     "id": 84,
     "source": "JLPT N4 実戦オリジナル問題",
     "category": "漢字読み",
-    "target_word": "泥棒",
+    "target_word": "道具",
     "question": "料理に使う道具をきれいに洗いました。",
-    "question_ruby": "<ruby>料理<rt>りょうり</rt></ruby>に<ruby>使<rt>つか</rt></ruby>う<ruby>道具<rt>どうぐ</rt></ruby>をきれいに<ruby>洗<rt>あら</rt></ruby>いました。",
+    "question_ruby": "<ruby>料理<rt>りょうり</rt></ruby>に<ruby>使<rt>つか</rt></ruby>う<u>道具</u>をきれいに<ruby>洗<rt>あら</rt></ruby>いました。",
     "choices": [
       "どうく",
       "どうぐ",
@@ -2262,9 +2262,9 @@ window.JLPT_N4_VOCAB_QUIZ_DATA = [
     ],
     "answer": 1,
     "correct_text": "どうぐ",
-    "meaning_en": "thief; burglar",
-    "explanation": "「泥棒」は「どろぼう」と読みます。",
-    "target_word_reading": "どろぼう",
+    "meaning_en": "tool; utensil",
+    "explanation": "「道具」は「どうぐ」と読みます。",
+    "target_word_reading": "どうぐ",
     "correct_text_reading": "どろぼう",
     "correct_text_ruby": "どうぐ"
   },
@@ -2679,7 +2679,7 @@ window.JLPT_N4_VOCAB_QUIZ_DATA = [
     "category": "漢字読み",
     "target_word": "忘れ物",
     "question": "電車に傘を忘れてしまったので、駅へ忘れ物を取りに行きました。",
-    "question_ruby": "<ruby>電車<rt>でんしゃ</rt></ruby>に<ruby>傘<rt>かさ</rt></ruby>を<ruby>忘<rt>わす</rt></ruby>れてしまったので、<ruby>駅<rt>えき</rt></ruby>へ<ruby>忘れ物<rt>わすれもの</rt></ruby>を<ruby>取<rt>と</rt></ruby>りに<ruby>行<rt>い</rt></ruby>きました。",
+    "question_ruby": "<ruby>電車<rt>でんしゃ</rt></ruby>に<ruby>傘<rt>かさ</rt></ruby>を<ruby>忘<rt>わす</rt></ruby>れてしまったので、<ruby>駅<rt>えき</rt></ruby>へ<u>忘れ物</u>を<ruby>取<rt>と</rt></ruby>りに<ruby>行<rt>い</rt></ruby>きました。",
     "choices": [
       "わすれぶつ",
       "わすもの",
@@ -3840,7 +3840,7 @@ window.JLPT_N4_VOCAB_QUIZ_DATA = [
     "category": "漢字表記",
     "target_word": "おくりました",
     "question": "郵便局から 実家に 荷物を おくりました。",
-    "question_ruby": "<ruby>郵便<rt>ゆうびん</rt></ruby><ruby>局<rt>きょく</rt></ruby>から <ruby>実家<rt>じっか</rt></ruby>に <ruby>荷物<rt>にもつ</rt></ruby>を おくりました。",
+    "question_ruby": "<ruby>郵便<rt>ゆうびん</rt></ruby><ruby>局<rt>きょく</rt></ruby>から <ruby>実家<rt>じっか</rt></ruby>に <ruby>荷物<rt>にもつ</rt></ruby>を <u>おくりました</u>。",
     "choices": [
       "渡しました",
       "届けました",
@@ -4326,7 +4326,7 @@ window.JLPT_N4_VOCAB_QUIZ_DATA = [
     "category": "漢字表記",
     "target_word": "さわらないで",
     "question": "美術館の 展示品には さわらないで ください。",
-    "question_ruby": "<ruby>美術館<rt>びじゅつかん</rt></ruby>の <ruby>展示<rt>てんじ</rt></ruby><ruby>品<rt>ひん</rt></ruby>には さわらないで ください。",
+    "question_ruby": "<ruby>美術館<rt>びじゅつかん</rt></ruby>の <ruby>展示<rt>てんじ</rt></ruby><ruby>品<rt>ひん</rt></ruby>には <u>さわらないで</u> ください。",
     "choices": [
       "触らないで",
       "乗らないで",
@@ -7798,7 +7798,7 @@ window.JLPT_N4_VOCAB_QUIZ_DATA = [
     "answer": 1,
     "correct_text": "ふつう",
     "meaning_en": "usually; mostly",
-    "explanation": "「たいてい」は「ほとんどいつも」という意味で、「いつも」と最も近いです。",
+    "explanation": "「たいてい」は「ほとんどいつも・ふつうは」という意味で、「ふつう」と最も近いです。",
     "target_word_reading": "たいてい",
     "correct_text_reading": "いつも",
     "correct_text_ruby": "ふつう"
@@ -8214,7 +8214,7 @@ window.JLPT_N4_VOCAB_QUIZ_DATA = [
     "category": "類義語",
     "target_word": "都合",
     "question": "明日のつごうを教えてください。",
-    "question_ruby": "<ruby>明日<rt>あした</rt></ruby>のつごうを<ruby>教<rt>おし</rt></ruby>えてください。",
+    "question_ruby": "<ruby>明日<rt>あした</rt></ruby>の<u>つごう</u>を<ruby>教<rt>おし</rt></ruby>えてください。",
     "choices": [
       "予定",
       "天気",
@@ -8230,7 +8230,7 @@ window.JLPT_N4_VOCAB_QUIZ_DATA = [
     "answer": 0,
     "correct_text": "予定",
     "meaning_en": "schedule; convenience",
-    "explanation": "「都合が悪い」は他の用事や「予定」があって時間が合わないという意味です。",
+    "explanation": "「明日のつごう（都合）」は、明日のスケジュールや「予定」という意味です。",
     "target_word_reading": "つごう",
     "correct_text_reading": "よてい",
     "correct_text_ruby": "<ruby>予定<rt>よてい</rt></ruby>"
@@ -8619,7 +8619,7 @@ window.JLPT_N4_VOCAB_QUIZ_DATA = [
     "category": "類義語",
     "target_word": "ちょうど",
     "question": "駅に着いたら、時計はちょうど12時でした。",
-    "question_ruby": "<ruby>駅<rt>えき</rt></ruby>に<ruby>着<rt>つ</rt></ruby>いたら、<ruby>時計<rt>とけい</rt></ruby>はちょうど12<ruby>時<rt>じ</rt></ruby>でした。",
+    "question_ruby": "<ruby>駅<rt>えき</rt></ruby>に<ruby>着<rt>つ</rt></ruby>いたら、<ruby>時計<rt>とけい</rt></ruby>は<u>ちょうど</u>12<ruby>時<rt>じ</rt></ruby>でした。",
     "choices": [
       "ぴったり",
       "ずいぶん",
@@ -8635,7 +8635,7 @@ window.JLPT_N4_VOCAB_QUIZ_DATA = [
     "answer": 0,
     "correct_text": "ぴったり",
     "meaning_en": "just right; exact",
-    "explanation": "サイズが「ちょうどいい」は「ぴったり合う」と同じ意味です。",
+    "explanation": "「ちょうど12時」は、少しのずれもなく「ぴったり12時」と同じ意味です。",
     "target_word_reading": "ちょうど",
     "correct_text_reading": "ぴったり",
     "correct_text_ruby": "ぴったり"
@@ -8646,7 +8646,7 @@ window.JLPT_N4_VOCAB_QUIZ_DATA = [
     "category": "類義語",
     "target_word": "開く",
     "question": "来月から駅の近くでパン屋をひらくつもりです。",
-    "question_ruby": "<ruby>来月<rt>らいげつ</rt></ruby>から<ruby>駅<rt>えき</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くでパン<ruby>屋<rt>や</rt></ruby>をひらくつもりです。",
+    "question_ruby": "<ruby>来月<rt>らいげつ</rt></ruby>から<ruby>駅<rt>えき</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くでパン<ruby>屋<rt>や</rt></ruby>を<u>ひらく</u>つもりです。",
     "choices": [
       "閉める",
       "休む",
@@ -8662,7 +8662,7 @@ window.JLPT_N4_VOCAB_QUIZ_DATA = [
     "answer": 3,
     "correct_text": "始める",
     "meaning_en": "to open (a store)",
-    "explanation": "新しい店が「開く（ひらく）」は営業が「始まる（オープンする）」という意味です。",
+    "explanation": "新しい店を「ひらく（開く）」は、店を新しく「始める（オープンする）」という意味です。",
     "target_word_reading": "ひらく",
     "correct_text_reading": "はじまる",
     "correct_text_ruby": "<ruby>始<rt>はじ</rt></ruby>める"
@@ -8673,7 +8673,7 @@ window.JLPT_N4_VOCAB_QUIZ_DATA = [
     "category": "類義語",
     "target_word": "特別",
     "question": "今日はとくべつな日です。",
-    "question_ruby": "<ruby>今日<rt>きょう</rt></ruby>はとくべつな<ruby>日<rt>ひ</rt></ruby>です。",
+    "question_ruby": "<ruby>今日<rt>きょう</rt></ruby>は<u>とくべつな</u><ruby>日<rt>ひ</rt></ruby>です。",
     "choices": [
       "ふつうの",
       "つまらない",
@@ -8689,7 +8689,7 @@ window.JLPT_N4_VOCAB_QUIZ_DATA = [
     "answer": 2,
     "correct_text": "いつもと違う",
     "meaning_en": "special; particular",
-    "explanation": "「特別な用事」は普段と違う「大事な用事」と言い換えられます。",
+    "explanation": "「とくべつな日（特別な日）」は、普段とは異なる「いつもと違う日」と言い換えられます。",
     "target_word_reading": "とくべつ",
     "correct_text_reading": "だいじな",
     "correct_text_ruby": "いつもと<ruby>違<rt>ちが</rt></ruby>う"
@@ -8727,7 +8727,7 @@ window.JLPT_N4_VOCAB_QUIZ_DATA = [
     "category": "類義語",
     "target_word": "皆",
     "question": "久しぶりに家族みんなで食事をしました。",
-    "question_ruby": "<ruby>久<rt>ひさ</rt></ruby>しぶりに<ruby>家族<rt>かぞく</rt></ruby>みんなで<ruby>食事<rt>しょくじ</rt></ruby>をしました。",
+    "question_ruby": "<ruby>久<rt>ひさ</rt></ruby>しぶりに<ruby>家族<rt>かぞく</rt></ruby><u>みんなで</u><ruby>食事<rt>しょくじ</rt></ruby>をしました。",
     "choices": [
       "一人",
       "半分",

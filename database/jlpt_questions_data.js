@@ -552,7 +552,7 @@ window.JLPT_QUESTIONS_DATA = {
           "おとと"
         ],
         "correct": 2,
-        "explanation": "「一昨日」の正しい読み方は【おととい】です。（意味：）",
+        "explanation": "「一昨日」の正しい読み方は【おととい】です。",
         "translationEn": "Two days ago the wind blew.",
         "id": "n5-v-0031",
         "level": "N5",
@@ -586,7 +586,7 @@ window.JLPT_QUESTIONS_DATA = {
           "帽子"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【切符】（きっぷ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【切符】（きっぷ）です。",
         "translationEn": "Do you have money for a ticket?",
         "id": "n5-v-0033",
         "level": "N5",
@@ -603,7 +603,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ほしえ"
         ],
         "correct": 1,
-        "explanation": "「欲しい」の正しい読み方は【ほしい】です。（意味：）",
+        "explanation": "「欲しい」の正しい読み方は【ほしい】です。",
         "translationEn": "I want some water.",
         "id": "n5-v-0034",
         "level": "N5",
@@ -637,7 +637,7 @@ window.JLPT_QUESTIONS_DATA = {
           "弟"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【弟】（おとうと：）です。",
+        "explanation": "文脈から最も自然で適切な語は【弟】（おとうと）です。",
         "translationEn": "What's your younger brother's name?",
         "id": "n5-v-0036",
         "level": "N5",
@@ -654,7 +654,7 @@ window.JLPT_QUESTIONS_DATA = {
           "たう"
         ],
         "correct": 0,
-        "explanation": "「歌う」の正しい読み方は【うたう】です。（意味：）",
+        "explanation": "「歌う」の正しい読み方は【うたう】です。",
         "translationEn": "I sing now.",
         "id": "n5-v-0037",
         "level": "N5",
@@ -688,7 +688,7 @@ window.JLPT_QUESTIONS_DATA = {
           "古い"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【休む】（やすむ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【休む】（やすむ）です。",
         "translationEn": "I take a break while working.",
         "id": "n5-v-0039",
         "level": "N5",
@@ -705,7 +705,7 @@ window.JLPT_QUESTIONS_DATA = {
           "おおきい"
         ],
         "correct": 3,
-        "explanation": "「大きい」の正しい読み方は【おおきい】です。（意味：）",
+        "explanation": "「大きい」の正しい読み方は【おおきい】です。",
         "translationEn": "He has a loud voice.",
         "id": "n5-v-0040",
         "level": "N5",
@@ -739,7 +739,7 @@ window.JLPT_QUESTIONS_DATA = {
           "今週"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【車】（くるま：）です。",
+        "explanation": "文脈から最も自然で適切な語は【車】（くるま）です。",
         "translationEn": "Get into the car.",
         "id": "n5-v-0042",
         "level": "N5",
@@ -756,7 +756,7 @@ window.JLPT_QUESTIONS_DATA = {
           "おした"
         ],
         "correct": 2,
-        "explanation": "「明日」の正しい読み方は【あした】です。（意味：）",
+        "explanation": "「明日」の正しい読み方は【あした】です。",
         "translationEn": "Can you come tomorrow?",
         "id": "n5-v-0043",
         "level": "N5",
@@ -790,7 +790,7 @@ window.JLPT_QUESTIONS_DATA = {
           "練習"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【食べ物】（たべもの：）です。",
+        "explanation": "文脈から最も自然で適切な語は【食べ物】（たべもの）です。",
         "translationEn": "What's your favorite food?",
         "id": "n5-v-0045",
         "level": "N5",
@@ -858,7 +858,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ながえ"
         ],
         "correct": 0,
-        "explanation": "「長い」の正しい読み方は【ながい】です。（意味：）",
+        "explanation": "「長い」の正しい読み方は【ながい】です。",
         "translationEn": "Life is good.",
         "id": "n5-v-0049",
         "level": "N5",
@@ -892,7 +892,7 @@ window.JLPT_QUESTIONS_DATA = {
           "古い"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【結構】（けっこう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【結構】（けっこう）です。",
         "translationEn": "It's so exciting.",
         "id": "n5-v-0051",
         "level": "N5",
@@ -909,7 +909,7 @@ window.JLPT_QUESTIONS_DATA = {
           "こんしゅう"
         ],
         "correct": 3,
-        "explanation": "「今週」の正しい読み方は【こんしゅう】です。（意味：）",
+        "explanation": "「今週」の正しい読み方は【こんしゅう】です。",
         "translationEn": "Are you free this weekend?",
         "id": "n5-v-0052",
         "level": "N5",
@@ -943,7 +943,7 @@ window.JLPT_QUESTIONS_DATA = {
           "飲み物"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【授業】（じゅぎょう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【授業】（じゅぎょう）です。",
         "translationEn": "They are in class.",
         "id": "n5-v-0054",
         "level": "N5",
@@ -960,7 +960,7 @@ window.JLPT_QUESTIONS_DATA = {
           "まえしゅう"
         ],
         "correct": 2,
-        "explanation": "「毎週」の正しい読み方は【まいしゅう】です。（意味：）",
+        "explanation": "「毎週」の正しい読み方は【まいしゅう】です。",
         "translationEn": "Every week he goes fishing.",
         "id": "n5-v-0055",
         "level": "N5",
@@ -994,7 +994,7 @@ window.JLPT_QUESTIONS_DATA = {
           "来週"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【厚い】（あつい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【厚い】（あつい）です。",
         "translationEn": "The book is thick.",
         "id": "n5-v-0057",
         "level": "N5",
@@ -1011,7 +1011,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ことじ"
         ],
         "correct": 1,
-        "explanation": "「今年」の正しい読み方は【ことし】です。（意味：）",
+        "explanation": "「今年」の正しい読み方は【ことし】です。",
         "translationEn": "Spring is late this year.",
         "id": "n5-v-0058",
         "level": "N5",
@@ -1045,7 +1045,7 @@ window.JLPT_QUESTIONS_DATA = {
           "早い"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【早い】（はやい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【早い】（はやい）です。",
         "translationEn": "He moves quickly.",
         "id": "n5-v-0060",
         "level": "N5",
@@ -1062,7 +1062,7 @@ window.JLPT_QUESTIONS_DATA = {
           "つぐえ"
         ],
         "correct": 0,
-        "explanation": "「机」の正しい読み方は【つくえ】です。（意味：）",
+        "explanation": "「机」の正しい読み方は【つくえ】です。",
         "translationEn": "My desk is old.",
         "id": "n5-v-0061",
         "level": "N5",
@@ -1096,7 +1096,7 @@ window.JLPT_QUESTIONS_DATA = {
           "公園"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【飲み物】（のみもの：）です。",
+        "explanation": "文脈から最も自然で適切な語は【飲み物】（のみもの）です。",
         "translationEn": "Give me something to drink.",
         "id": "n5-v-0063",
         "level": "N5",
@@ -1113,7 +1113,7 @@ window.JLPT_QUESTIONS_DATA = {
           "きんようび"
         ],
         "correct": 3,
-        "explanation": "「金曜日」の正しい読み方は【きんようび】です。（意味：）",
+        "explanation": "「金曜日」の正しい読み方は【きんようび】です。",
         "translationEn": "Thank God it's Friday!",
         "id": "n5-v-0064",
         "level": "N5",
@@ -1147,7 +1147,7 @@ window.JLPT_QUESTIONS_DATA = {
           "時計"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【女】（おんな：）です。",
+        "explanation": "文脈から最も自然で適切な語は【女】（おんな）です。",
         "translationEn": "She walks.",
         "id": "n5-v-0066",
         "level": "N5",
@@ -1164,7 +1164,7 @@ window.JLPT_QUESTIONS_DATA = {
           "とげい"
         ],
         "correct": 2,
-        "explanation": "「時計」の正しい読み方は【とけい】です。（意味：）",
+        "explanation": "「時計」の正しい読み方は【とけい】です。",
         "translationEn": "Are you wearing a watch?",
         "id": "n5-v-0067",
         "level": "N5",
@@ -1198,7 +1198,7 @@ window.JLPT_QUESTIONS_DATA = {
           "着く"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【六】（ろく：）です。",
+        "explanation": "文脈から最も自然で適切な語は【六】（ろく）です。",
         "translationEn": "It is never too late to learn.",
         "id": "n5-v-0069",
         "level": "N5",
@@ -1215,7 +1215,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ちさい"
         ],
         "correct": 1,
-        "explanation": "「小さい」の正しい読み方は【ちいさい】です。（意味：）",
+        "explanation": "「小さい」の正しい読み方は【ちいさい】です。",
         "translationEn": "This book is small.",
         "id": "n5-v-0070",
         "level": "N5",
@@ -1249,7 +1249,7 @@ window.JLPT_QUESTIONS_DATA = {
           "公園"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【公園】（こうえん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【公園】（こうえん）です。",
         "translationEn": "I walk to the park.",
         "id": "n5-v-0072",
         "level": "N5",
@@ -1266,7 +1266,7 @@ window.JLPT_QUESTIONS_DATA = {
           "びょき"
         ],
         "correct": 0,
-        "explanation": "「病気」の正しい読み方は【びょうき】です。（意味：）",
+        "explanation": "「病気」の正しい読み方は【びょうき】です。",
         "translationEn": "I will battle with illness.",
         "id": "n5-v-0073",
         "level": "N5",
@@ -1317,7 +1317,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ともだち"
         ],
         "correct": 3,
-        "explanation": "「友達」の正しい読み方は【ともだち】です。（意味：）",
+        "explanation": "「友達」の正しい読み方は【ともだち】です。",
         "translationEn": "Are you friends?",
         "id": "n5-v-0076",
         "level": "N5",
@@ -1351,7 +1351,7 @@ window.JLPT_QUESTIONS_DATA = {
           "十日"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【服】（ふく：）です。",
+        "explanation": "文脈から最も自然で適切な語は【服】（ふく）です。",
         "translationEn": "Let me have a cigarette.",
         "id": "n5-v-0078",
         "level": "N5",
@@ -1368,7 +1368,7 @@ window.JLPT_QUESTIONS_DATA = {
           "はがぎ"
         ],
         "correct": 2,
-        "explanation": "「葉書」の正しい読み方は【はがき】です。（意味：）",
+        "explanation": "「葉書」の正しい読み方は【はがき】です。",
         "translationEn": "Send me a postcard.",
         "id": "n5-v-0079",
         "level": "N5",
@@ -1402,7 +1402,7 @@ window.JLPT_QUESTIONS_DATA = {
           "元気"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【お菓子】（おかし：）です。",
+        "explanation": "文脈から最も自然で適切な語は【お菓子】（おかし）です。",
         "translationEn": "Buy me a snack.",
         "id": "n5-v-0081",
         "level": "N5",
@@ -1419,7 +1419,7 @@ window.JLPT_QUESTIONS_DATA = {
           "うじろ"
         ],
         "correct": 1,
-        "explanation": "「後ろ」の正しい読み方は【うしろ】です。（意味：）",
+        "explanation": "「後ろ」の正しい読み方は【うしろ】です。",
         "translationEn": "Look back!",
         "id": "n5-v-0082",
         "level": "N5",
@@ -1453,7 +1453,7 @@ window.JLPT_QUESTIONS_DATA = {
           "十"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【十】（じゅう とお：）です。",
+        "explanation": "文脈から最も自然で適切な語は【十】（じゅう とお）です。",
         "translationEn": "Scant difference.",
         "id": "n5-v-0084",
         "level": "N5",
@@ -1470,7 +1470,7 @@ window.JLPT_QUESTIONS_DATA = {
           "こさてん"
         ],
         "correct": 0,
-        "explanation": "「交差点」の正しい読み方は【こうさてん】です。（意味：）",
+        "explanation": "「交差点」の正しい読み方は【こうさてん】です。",
         "translationEn": "There was an accident at the intersection.",
         "id": "n5-v-0085",
         "level": "N5",
@@ -1504,7 +1504,7 @@ window.JLPT_QUESTIONS_DATA = {
           "お手洗い"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【鉛筆】（えんぴつ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【鉛筆】（えんぴつ）です。",
         "translationEn": "This is a pencil.",
         "id": "n5-v-0087",
         "level": "N5",
@@ -1521,7 +1521,7 @@ window.JLPT_QUESTIONS_DATA = {
           "せんげつ"
         ],
         "correct": 3,
-        "explanation": "「先月」の正しい読み方は【せんげつ】です。（意味：）",
+        "explanation": "「先月」の正しい読み方は【せんげつ】です。",
         "translationEn": "The meeting was last month.",
         "id": "n5-v-0088",
         "level": "N5",
@@ -1555,7 +1555,7 @@ window.JLPT_QUESTIONS_DATA = {
           "出る"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【男】（おとこ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【男】（おとこ）です。",
         "translationEn": "Be a man.",
         "id": "n5-v-0090",
         "level": "N5",
@@ -1572,7 +1572,7 @@ window.JLPT_QUESTIONS_DATA = {
           "とあか"
         ],
         "correct": 2,
-        "explanation": "「十日」の正しい読み方は【とおか】です。（意味：）",
+        "explanation": "「十日」の正しい読み方は【とおか】です。",
         "translationEn": "Tomorrow is Tuesday, the tenth of October.",
         "id": "n5-v-0091",
         "level": "N5",
@@ -1606,7 +1606,7 @@ window.JLPT_QUESTIONS_DATA = {
           "今日"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【洗う】（あらう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【洗う】（あらう）です。",
         "translationEn": "Blood will have blood.",
         "id": "n5-v-0093",
         "level": "N5",
@@ -1657,7 +1657,7 @@ window.JLPT_QUESTIONS_DATA = {
           "六日"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【六日】（むいか：）です。",
+        "explanation": "文脈から最も自然で適切な語は【六日】（むいか）です。",
         "translationEn": "Tom only looked after the stray for 6 days.",
         "id": "n5-v-0096",
         "level": "N5",
@@ -1674,7 +1674,7 @@ window.JLPT_QUESTIONS_DATA = {
           "おてあら"
         ],
         "correct": 0,
-        "explanation": "「お手洗い」の正しい読み方は【おてあらい】です。（意味：）",
+        "explanation": "「お手洗い」の正しい読み方は【おてあらい】です。",
         "translationEn": "Where is the bathroom?",
         "id": "n5-v-0097",
         "level": "N5",
@@ -1708,7 +1708,7 @@ window.JLPT_QUESTIONS_DATA = {
           "渡る"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【泳ぐ】（およぐ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【泳ぐ】（およぐ）です。",
         "translationEn": "He is afraid of swimming.",
         "id": "n5-v-0099",
         "level": "N5",
@@ -1725,7 +1725,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ひとつき"
         ],
         "correct": 3,
-        "explanation": "「一月」の正しい読み方は【ひとつき】です。（意味：）",
+        "explanation": "「一月」の正しい読み方は【ひとつき】です。",
         "translationEn": "I met him in January.",
         "id": "n5-v-0100",
         "level": "N5",
@@ -1759,7 +1759,7 @@ window.JLPT_QUESTIONS_DATA = {
           "八日"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【今日】（きょう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【今日】（きょう）です。",
         "translationEn": "It's hot today.",
         "id": "n5-v-0102",
         "level": "N5",
@@ -1776,7 +1776,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ふたづ"
         ],
         "correct": 2,
-        "explanation": "「二つ」の正しい読み方は【ふたつ】です。（意味：）",
+        "explanation": "「二つ」の正しい読み方は【ふたつ】です。",
         "translationEn": "Do not fold!",
         "id": "n5-v-0103",
         "level": "N5",
@@ -1810,7 +1810,7 @@ window.JLPT_QUESTIONS_DATA = {
           "有名"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【置く】（おく：）です。",
+        "explanation": "文脈から最も自然で適切な語は【置く】（おく）です。",
         "translationEn": "Don't put your things in the passage.",
         "id": "n5-v-0105",
         "level": "N5",
@@ -1827,7 +1827,7 @@ window.JLPT_QUESTIONS_DATA = {
           "こんげづ"
         ],
         "correct": 1,
-        "explanation": "「今月」の正しい読み方は【こんげつ】です。（意味：）",
+        "explanation": "「今月」の正しい読み方は【こんげつ】です。",
         "translationEn": "Money's tight for me this month.",
         "id": "n5-v-0106",
         "level": "N5",
@@ -1861,7 +1861,7 @@ window.JLPT_QUESTIONS_DATA = {
           "春"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【春】（はる：）です。",
+        "explanation": "文脈から最も自然で適切な語は【春】（はる）です。",
         "translationEn": "Spring is here.",
         "id": "n5-v-0108",
         "level": "N5",
@@ -1878,7 +1878,7 @@ window.JLPT_QUESTIONS_DATA = {
           "よおか"
         ],
         "correct": 0,
-        "explanation": "「八日」の正しい読み方は【ようか】です。（意味：）",
+        "explanation": "「八日」の正しい読み方は【ようか】です。",
         "translationEn": "August 8th is Beard Day in Japan.",
         "id": "n5-v-0109",
         "level": "N5",
@@ -1912,7 +1912,7 @@ window.JLPT_QUESTIONS_DATA = {
           "起きる"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【休み】（やすみ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【休み】（やすみ）です。",
         "translationEn": "Have a good vacation.",
         "id": "n5-v-0111",
         "level": "N5",
@@ -1929,7 +1929,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ちがう"
         ],
         "correct": 3,
-        "explanation": "「違う」の正しい読み方は【ちがう】です。（意味：）",
+        "explanation": "「違う」の正しい読み方は【ちがう】です。",
         "translationEn": "I said no.",
         "id": "n5-v-0112",
         "level": "N5",
@@ -1963,7 +1963,7 @@ window.JLPT_QUESTIONS_DATA = {
           "果物"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【警官】（けいかん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【警官】（けいかん）です。",
         "translationEn": "I'm a policeman.",
         "id": "n5-v-0114",
         "level": "N5",
@@ -1980,7 +1980,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ぱんごはん"
         ],
         "correct": 2,
-        "explanation": "「晩御飯」の正しい読み方は【ばんごはん】です。（意味：）",
+        "explanation": "「晩御飯」の正しい読み方は【ばんごはん】です。",
         "translationEn": "Mother is busy cooking the dinner.",
         "id": "n5-v-0115",
         "level": "N5",
@@ -2014,7 +2014,7 @@ window.JLPT_QUESTIONS_DATA = {
           "鳴く"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【洋服】（ようふく：）です。",
+        "explanation": "文脈から最も自然で適切な語は【洋服】（ようふく）です。",
         "translationEn": "Let's get you dressed.",
         "id": "n5-v-0117",
         "level": "N5",
@@ -2031,7 +2031,7 @@ window.JLPT_QUESTIONS_DATA = {
           "みつつ"
         ],
         "correct": 1,
-        "explanation": "「三つ」の正しい読み方は【みっつ】です。（意味：）",
+        "explanation": "「三つ」の正しい読み方は【みっつ】です。",
         "translationEn": "The child is father to the man.",
         "id": "n5-v-0118",
         "level": "N5",
@@ -2065,7 +2065,7 @@ window.JLPT_QUESTIONS_DATA = {
           "飲む"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【飲む】（のむ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【飲む】（のむ）です。",
         "translationEn": "Do you want to drink some beer?",
         "id": "n5-v-0120",
         "level": "N5",
@@ -2082,7 +2082,7 @@ window.JLPT_QUESTIONS_DATA = {
           "つめたえ"
         ],
         "correct": 0,
-        "explanation": "「冷たい」の正しい読み方は【つめたい】です。（意味：）",
+        "explanation": "「冷たい」の正しい読み方は【つめたい】です。",
         "translationEn": "That's a bit cold.",
         "id": "n5-v-0121",
         "level": "N5",
@@ -2116,7 +2116,7 @@ window.JLPT_QUESTIONS_DATA = {
           "書く"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【涼しい】（すずしい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【涼しい】（すずしい）です。",
         "translationEn": "Autumn is cool.",
         "id": "n5-v-0123",
         "level": "N5",
@@ -2133,7 +2133,7 @@ window.JLPT_QUESTIONS_DATA = {
           "いっしょ"
         ],
         "correct": 3,
-        "explanation": "「一緒」の正しい読み方は【いっしょ】です。（意味：）",
+        "explanation": "「一緒」の正しい読み方は【いっしょ】です。",
         "translationEn": "Come with me.",
         "id": "n5-v-0124",
         "level": "N5",
@@ -2167,7 +2167,7 @@ window.JLPT_QUESTIONS_DATA = {
           "使う"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【鳴く】（なく：）です。",
+        "explanation": "文脈から最も自然で適切な語は【鳴く】（なく）です。",
         "translationEn": "What sound does a sheep make?",
         "id": "n5-v-0126",
         "level": "N5",
@@ -2184,7 +2184,7 @@ window.JLPT_QUESTIONS_DATA = {
           "けこん"
         ],
         "correct": 2,
-        "explanation": "「結婚」の正しい読み方は【けっこん】です。（意味：）",
+        "explanation": "「結婚」の正しい読み方は【けっこん】です。",
         "translationEn": "Let's get married.",
         "id": "n5-v-0127",
         "level": "N5",
@@ -2218,7 +2218,7 @@ window.JLPT_QUESTIONS_DATA = {
           "高い"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【歩く】（あるく：）です。",
+        "explanation": "文脈から最も自然で適切な語は【歩く】（あるく）です。",
         "translationEn": "She walks.",
         "id": "n5-v-0129",
         "level": "N5",
@@ -2235,7 +2235,7 @@ window.JLPT_QUESTIONS_DATA = {
           "もんだえ"
         ],
         "correct": 1,
-        "explanation": "「問題」の正しい読み方は【もんだい】です。（意味：）",
+        "explanation": "「問題」の正しい読み方は【もんだい】です。",
         "translationEn": "No problem!",
         "id": "n5-v-0130",
         "level": "N5",
@@ -2269,7 +2269,7 @@ window.JLPT_QUESTIONS_DATA = {
           "生まれる"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【生まれる】（うまれる：）です。",
+        "explanation": "文脈から最も自然で適切な語は【生まれる】（うまれる）です。",
         "translationEn": "She is going to have a baby.",
         "id": "n5-v-0132",
         "level": "N5",
@@ -2286,7 +2286,7 @@ window.JLPT_QUESTIONS_DATA = {
           "しょくど"
         ],
         "correct": 0,
-        "explanation": "「食堂」の正しい読み方は【しょくどう】です。（意味：）",
+        "explanation": "「食堂」の正しい読み方は【しょくどう】です。",
         "translationEn": "Where is the cafeteria?",
         "id": "n5-v-0133",
         "level": "N5",
@@ -2320,7 +2320,7 @@ window.JLPT_QUESTIONS_DATA = {
           "映画館"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【書く】（かく：）です。",
+        "explanation": "文脈から最も自然で適切な語は【書く】（かく）です。",
         "translationEn": "There is no paper to write on.",
         "id": "n5-v-0135",
         "level": "N5",
@@ -2337,7 +2337,7 @@ window.JLPT_QUESTIONS_DATA = {
           "かいだん"
         ],
         "correct": 3,
-        "explanation": "「階段」の正しい読み方は【かいだん】です。（意味：）",
+        "explanation": "「階段」の正しい読み方は【かいだん】です。",
         "translationEn": "There are stairs.",
         "id": "n5-v-0136",
         "level": "N5",
@@ -2371,7 +2371,7 @@ window.JLPT_QUESTIONS_DATA = {
           "細い"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【村】（むら：）です。",
+        "explanation": "文脈から最も自然で適切な語は【村】（むら）です。",
         "translationEn": "There are not many amusements in the village.",
         "id": "n5-v-0138",
         "level": "N5",
@@ -2388,7 +2388,7 @@ window.JLPT_QUESTIONS_DATA = {
           "たか"
         ],
         "correct": 2,
-        "explanation": "「高い」の正しい読み方は【たかい】です。（意味：）",
+        "explanation": "「高い」の正しい読み方は【たかい】です。",
         "translationEn": "It's expensive though.",
         "id": "n5-v-0139",
         "level": "N5",
@@ -2422,7 +2422,7 @@ window.JLPT_QUESTIONS_DATA = {
           "楽しい"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【今朝】（けさ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【今朝】（けさ）です。",
         "translationEn": "Did you see the rainbow this morning?",
         "id": "n5-v-0141",
         "level": "N5",
@@ -2439,7 +2439,7 @@ window.JLPT_QUESTIONS_DATA = {
           "わかえ"
         ],
         "correct": 1,
-        "explanation": "「若い」の正しい読み方は【わかい】です。（意味：）",
+        "explanation": "「若い」の正しい読み方は【わかい】です。",
         "translationEn": "He is still young.",
         "id": "n5-v-0142",
         "level": "N5",
@@ -2473,7 +2473,7 @@ window.JLPT_QUESTIONS_DATA = {
           "作文"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【作文】（さくぶん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【作文】（さくぶん）です。",
         "translationEn": "She is excellent in composition.",
         "id": "n5-v-0144",
         "level": "N5",
@@ -2490,7 +2490,7 @@ window.JLPT_QUESTIONS_DATA = {
           "えいかかん"
         ],
         "correct": 0,
-        "explanation": "「映画館」の正しい読み方は【えいがかん】です。（意味：）",
+        "explanation": "「映画館」の正しい読み方は【えいがかん】です。",
         "translationEn": "I was at a movie theater.",
         "id": "n5-v-0145",
         "level": "N5",
@@ -2524,7 +2524,7 @@ window.JLPT_QUESTIONS_DATA = {
           "木曜日"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【物】（もの：）です。",
+        "explanation": "文脈から最も自然で適切な語は【物】（もの）です。",
         "translationEn": "Do you have everything?",
         "id": "n5-v-0147",
         "level": "N5",
@@ -2541,7 +2541,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ほそい"
         ],
         "correct": 3,
-        "explanation": "「細い」の正しい読み方は【ほそい】です。（意味：）",
+        "explanation": "「細い」の正しい読み方は【ほそい】です。",
         "translationEn": "I'm so lonely.",
         "id": "n5-v-0148",
         "level": "N5",
@@ -2575,7 +2575,7 @@ window.JLPT_QUESTIONS_DATA = {
           "押す"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【呼ぶ】（よぶ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【呼ぶ】（よぶ）です。",
         "translationEn": "Birds of a feather flock together.",
         "id": "n5-v-0150",
         "level": "N5",
@@ -2592,7 +2592,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ぷたにく"
         ],
         "correct": 2,
-        "explanation": "「豚肉」の正しい読み方は【ぶたにく】です。（意味：）",
+        "explanation": "「豚肉」の正しい読み方は【ぶたにく】です。",
         "translationEn": "Pork doesn't agree with me.",
         "id": "n5-v-0151",
         "level": "N5",
@@ -2626,7 +2626,7 @@ window.JLPT_QUESTIONS_DATA = {
           "七日"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【外国人】（がいこくじん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【外国人】（がいこくじん）です。",
         "translationEn": "Foreign people intrigue me.",
         "id": "n5-v-0153",
         "level": "N5",
@@ -2643,7 +2643,7 @@ window.JLPT_QUESTIONS_DATA = {
           "さどう"
         ],
         "correct": 1,
-        "explanation": "「砂糖」の正しい読み方は【さとう】です。（意味：）",
+        "explanation": "「砂糖」の正しい読み方は【さとう】です。",
         "translationEn": "We have no sugar.",
         "id": "n5-v-0154",
         "level": "N5",
@@ -2677,7 +2677,7 @@ window.JLPT_QUESTIONS_DATA = {
           "隣"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【隣】（となり：）です。",
+        "explanation": "文脈から最も自然で適切な語は【隣】（となり）です。",
         "translationEn": "Come sit next to me.",
         "id": "n5-v-0156",
         "level": "N5",
@@ -2694,7 +2694,7 @@ window.JLPT_QUESTIONS_DATA = {
           "もくよおび"
         ],
         "correct": 0,
-        "explanation": "「木曜日」の正しい読み方は【もくようび】です。（意味：）",
+        "explanation": "「木曜日」の正しい読み方は【もくようび】です。",
         "translationEn": "Today is Thursday.",
         "id": "n5-v-0157",
         "level": "N5",
@@ -2728,7 +2728,7 @@ window.JLPT_QUESTIONS_DATA = {
           "入る"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【曇り】（くもり：）です。",
+        "explanation": "文脈から最も自然で適切な語は【曇り】（くもり）です。",
         "translationEn": "It's a cloudy day.",
         "id": "n5-v-0159",
         "level": "N5",
@@ -2745,7 +2745,7 @@ window.JLPT_QUESTIONS_DATA = {
           "どようび"
         ],
         "correct": 3,
-        "explanation": "「土曜日」の正しい読み方は【どようび】です。（意味：）",
+        "explanation": "「土曜日」の正しい読み方は【どようび】です。",
         "translationEn": "It is Saturday.",
         "id": "n5-v-0160",
         "level": "N5",
@@ -2779,7 +2779,7 @@ window.JLPT_QUESTIONS_DATA = {
           "辞書"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【七日】（なのか：）です。",
+        "explanation": "文脈から最も自然で適切な語は【七日】（なのか）です。",
         "translationEn": "There are seven days in a week.",
         "id": "n5-v-0162",
         "level": "N5",
@@ -2796,7 +2796,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ぢかい"
         ],
         "correct": 2,
-        "explanation": "「近い」の正しい読み方は【ちかい】です。（意味：）",
+        "explanation": "「近い」の正しい読み方は【ちかい】です。",
         "translationEn": "The day of decision is at hand.",
         "id": "n5-v-0163",
         "level": "N5",
@@ -2830,7 +2830,7 @@ window.JLPT_QUESTIONS_DATA = {
           "近く"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【働く】（はたらく：）です。",
+        "explanation": "文脈から最も自然で適切な語は【働く】（はたらく）です。",
         "translationEn": "We have no alternative but to work.",
         "id": "n5-v-0165",
         "level": "N5",
@@ -2847,7 +2847,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ばいる"
         ],
         "correct": 1,
-        "explanation": "「入る」の正しい読み方は【はいる】です。（意味：）",
+        "explanation": "「入る」の正しい読み方は【はいる】です。",
         "translationEn": "Keep off the grass!",
         "id": "n5-v-0166",
         "level": "N5",
@@ -2881,7 +2881,7 @@ window.JLPT_QUESTIONS_DATA = {
           "辞書"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【辞書】（じしょ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【辞書】（じしょ）です。",
         "translationEn": "Do you have a dictionary?",
         "id": "n5-v-0168",
         "level": "N5",
@@ -2898,7 +2898,7 @@ window.JLPT_QUESTIONS_DATA = {
           "がえこく"
         ],
         "correct": 0,
-        "explanation": "「外国」の正しい読み方は【がいこく】です。（意味：）",
+        "explanation": "「外国」の正しい読み方は【がいこく】です。",
         "translationEn": "Do you plan to go overseas?",
         "id": "n5-v-0169",
         "level": "N5",
@@ -2932,7 +2932,7 @@ window.JLPT_QUESTIONS_DATA = {
           "一日"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【横】（よこ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【横】（よこ）です。",
         "translationEn": "Sit beside me.",
         "id": "n5-v-0171",
         "level": "N5",
@@ -2949,7 +2949,7 @@ window.JLPT_QUESTIONS_DATA = {
           "いつか"
         ],
         "correct": 3,
-        "explanation": "「五日」の正しい読み方は【いつか】です。（意味：）",
+        "explanation": "「五日」の正しい読み方は【いつか】です。",
         "translationEn": "Give me five days.",
         "id": "n5-v-0172",
         "level": "N5",
@@ -2983,7 +2983,7 @@ window.JLPT_QUESTIONS_DATA = {
           "弱い"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【左】（ひだり：）です。",
+        "explanation": "文脈から最も自然で適切な語は【左】（ひだり）です。",
         "translationEn": "Are you a lefty?",
         "id": "n5-v-0174",
         "level": "N5",
@@ -3000,7 +3000,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ちがく"
         ],
         "correct": 2,
-        "explanation": "「近く」の正しい読み方は【ちかく】です。（意味：）",
+        "explanation": "「近く」の正しい読み方は【ちかく】です。",
         "translationEn": "It is close to seven o'clock.",
         "id": "n5-v-0175",
         "level": "N5",
@@ -3034,7 +3034,7 @@ window.JLPT_QUESTIONS_DATA = {
           "弱い"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【七つ】（ななつ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【七つ】（ななつ）です。",
         "translationEn": "One, two, three, four, five, six, seven, eight, nine, ten.",
         "id": "n5-v-0177",
         "level": "N5",
@@ -3051,7 +3051,7 @@ window.JLPT_QUESTIONS_DATA = {
           "みじがい"
         ],
         "correct": 1,
-        "explanation": "「短い」の正しい読み方は【みじかい】です。（意味：）",
+        "explanation": "「短い」の正しい読み方は【みじかい】です。",
         "translationEn": "Life is short.",
         "id": "n5-v-0178",
         "level": "N5",
@@ -3085,7 +3085,7 @@ window.JLPT_QUESTIONS_DATA = {
           "座る"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【座る】（すわる：）です。",
+        "explanation": "文脈から最も自然で適切な語は【座る】（すわる）です。",
         "translationEn": "Don't sit on it.",
         "id": "n5-v-0180",
         "level": "N5",
@@ -3102,7 +3102,7 @@ window.JLPT_QUESTIONS_DATA = {
           "きだない"
         ],
         "correct": 0,
-        "explanation": "「汚い」の正しい読み方は【きたない】です。（意味：）",
+        "explanation": "「汚い」の正しい読み方は【きたない】です。",
         "translationEn": "It's a dirty trick.",
         "id": "n5-v-0181",
         "level": "N5",
@@ -3136,7 +3136,7 @@ window.JLPT_QUESTIONS_DATA = {
           "黒い"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【七】（しち / なな：）です。",
+        "explanation": "文脈から最も自然で適切な語は【七】（しち / なな）です。",
         "translationEn": "Fall seven times. Stand up eight.",
         "id": "n5-v-0183",
         "level": "N5",
@@ -3153,7 +3153,7 @@ window.JLPT_QUESTIONS_DATA = {
           "あつい"
         ],
         "correct": 3,
-        "explanation": "「熱い」の正しい読み方は【あつい】です。（意味：）",
+        "explanation": "「熱い」の正しい読み方は【あつい】です。",
         "translationEn": "The eggs are still hot.",
         "id": "n5-v-0184",
         "level": "N5",
@@ -3187,7 +3187,7 @@ window.JLPT_QUESTIONS_DATA = {
           "半分"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【一日】（いちにち：）です。",
+        "explanation": "文脈から最も自然で適切な語は【一日】（いちにち）です。",
         "translationEn": "Have a nice day.",
         "id": "n5-v-0186",
         "level": "N5",
@@ -3204,7 +3204,7 @@ window.JLPT_QUESTIONS_DATA = {
           "すこじ"
         ],
         "correct": 2,
-        "explanation": "「少し」の正しい読み方は【すこし】です。（意味：）",
+        "explanation": "「少し」の正しい読み方は【すこし】です。",
         "translationEn": "I'm a bit tired.",
         "id": "n5-v-0187",
         "level": "N5",
@@ -3238,7 +3238,7 @@ window.JLPT_QUESTIONS_DATA = {
           "煩い"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【売る】（うる：）です。",
+        "explanation": "文脈から最も自然で適切な語は【売る】（うる）です。",
         "translationEn": "He sells fruit.",
         "id": "n5-v-0189",
         "level": "N5",
@@ -3255,7 +3255,7 @@ window.JLPT_QUESTIONS_DATA = {
           "よっづ"
         ],
         "correct": 1,
-        "explanation": "「四つ」の正しい読み方は【よっつ】です。（意味：）",
+        "explanation": "「四つ」の正しい読み方は【よっつ】です。",
         "translationEn": "Look! A four-leafed clover!",
         "id": "n5-v-0190",
         "level": "N5",
@@ -3289,7 +3289,7 @@ window.JLPT_QUESTIONS_DATA = {
           "夕方"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【夕方】（ゆうがた：）です。",
+        "explanation": "文脈から最も自然で適切な語は【夕方】（ゆうがた）です。",
         "translationEn": "It's five in the evening.",
         "id": "n5-v-0192",
         "level": "N5",
@@ -3340,7 +3340,7 @@ window.JLPT_QUESTIONS_DATA = {
           "図書館"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【駅】（えき：）です。",
+        "explanation": "文脈から最も自然で適切な語は【駅】（えき）です。",
         "translationEn": "I'm at Tokyo Station now.",
         "id": "n5-v-0195",
         "level": "N5",
@@ -3357,7 +3357,7 @@ window.JLPT_QUESTIONS_DATA = {
           "じどうしゃ"
         ],
         "correct": 3,
-        "explanation": "「自動車」の正しい読み方は【じどうしゃ】です。（意味：）",
+        "explanation": "「自動車」の正しい読み方は【じどうしゃ】です。",
         "translationEn": "The car made a turn to the left.",
         "id": "n5-v-0196",
         "level": "N5",
@@ -3408,7 +3408,7 @@ window.JLPT_QUESTIONS_DATA = {
           "むこお"
         ],
         "correct": 2,
-        "explanation": "「向こう」の正しい読み方は【むこう】です。（意味：）",
+        "explanation": "「向こう」の正しい読み方は【むこう】です。",
         "translationEn": "Get away!",
         "id": "n5-v-0199",
         "level": "N5",
@@ -3442,7 +3442,7 @@ window.JLPT_QUESTIONS_DATA = {
           "毎年"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【三日】（みっか：）です。",
+        "explanation": "文脈から最も自然で適切な語は【三日】（みっか）です。",
         "translationEn": "The ticket holds good for three days.",
         "id": "n5-v-0201",
         "level": "N5",
@@ -3459,7 +3459,7 @@ window.JLPT_QUESTIONS_DATA = {
           "どしょかん"
         ],
         "correct": 1,
-        "explanation": "「図書館」の正しい読み方は【としょかん】です。（意味：）",
+        "explanation": "「図書館」の正しい読み方は【としょかん】です。",
         "translationEn": "See you tomorrow at the library.",
         "id": "n5-v-0202",
         "level": "N5",
@@ -3493,7 +3493,7 @@ window.JLPT_QUESTIONS_DATA = {
           "日曜日"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【日曜日】（にちようび：）です。",
+        "explanation": "文脈から最も自然で適切な語は【日曜日】（にちようび）です。",
         "translationEn": "Are you free on Sunday?",
         "id": "n5-v-0204",
         "level": "N5",
@@ -3510,7 +3510,7 @@ window.JLPT_QUESTIONS_DATA = {
           "してんしゃ"
         ],
         "correct": 0,
-        "explanation": "「自転車」の正しい読み方は【じてんしゃ】です。（意味：）",
+        "explanation": "「自転車」の正しい読み方は【じてんしゃ】です。",
         "translationEn": "I have a bike.",
         "id": "n5-v-0205",
         "level": "N5",
@@ -3544,7 +3544,7 @@ window.JLPT_QUESTIONS_DATA = {
           "子供"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【難しい】（むずかしい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【難しい】（むずかしい）です。",
         "translationEn": "He is hard to please.",
         "id": "n5-v-0207",
         "level": "N5",
@@ -3561,7 +3561,7 @@ window.JLPT_QUESTIONS_DATA = {
           "おんがく"
         ],
         "correct": 3,
-        "explanation": "「音楽」の正しい読み方は【おんがく】です。（意味：）",
+        "explanation": "「音楽」の正しい読み方は【おんがく】です。",
         "translationEn": "Are you fond of music?",
         "id": "n5-v-0208",
         "level": "N5",
@@ -3595,7 +3595,7 @@ window.JLPT_QUESTIONS_DATA = {
           "意味"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【赤】（あか：）です。",
+        "explanation": "文脈から最も自然で適切な語は【赤】（あか）です。",
         "translationEn": "Circle in red pencil.",
         "id": "n5-v-0210",
         "level": "N5",
@@ -3612,7 +3612,7 @@ window.JLPT_QUESTIONS_DATA = {
           "おぞい"
         ],
         "correct": 2,
-        "explanation": "「遅い」の正しい読み方は【おそい】です。（意味：）",
+        "explanation": "「遅い」の正しい読み方は【おそい】です。",
         "translationEn": "Tom's late.",
         "id": "n5-v-0211",
         "level": "N5",
@@ -3646,7 +3646,7 @@ window.JLPT_QUESTIONS_DATA = {
           "多い"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【大好き】（だいすき：）です。",
+        "explanation": "文脈から最も自然で適切な語は【大好き】（だいすき）です。",
         "translationEn": "I really like him!",
         "id": "n5-v-0213",
         "level": "N5",
@@ -3663,7 +3663,7 @@ window.JLPT_QUESTIONS_DATA = {
           "きのお"
         ],
         "correct": 1,
-        "explanation": "「昨日」の正しい読み方は【きのう】です。（意味：）",
+        "explanation": "「昨日」の正しい読み方は【きのう】です。",
         "translationEn": "Did you swim yesterday?",
         "id": "n5-v-0214",
         "level": "N5",
@@ -3697,7 +3697,7 @@ window.JLPT_QUESTIONS_DATA = {
           "電話"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【電話】（でんわ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【電話】（でんわ）です。",
         "translationEn": "I'm talking on the phone.",
         "id": "n5-v-0216",
         "level": "N5",
@@ -3714,7 +3714,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ぎゅうにぐ"
         ],
         "correct": 0,
-        "explanation": "「牛肉」の正しい読み方は【ぎゅうにく】です。（意味：）",
+        "explanation": "「牛肉」の正しい読み方は【ぎゅうにく】です。",
         "translationEn": "Beef is expensive.",
         "id": "n5-v-0217",
         "level": "N5",
@@ -3748,7 +3748,7 @@ window.JLPT_QUESTIONS_DATA = {
           "待つ"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【多い】（おおい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【多い】（おおい）です。",
         "translationEn": "I have many doubts.",
         "id": "n5-v-0219",
         "level": "N5",
@@ -3765,7 +3765,7 @@ window.JLPT_QUESTIONS_DATA = {
           "まいあさ"
         ],
         "correct": 3,
-        "explanation": "「毎朝」の正しい読み方は【まいあさ】です。（意味：）",
+        "explanation": "「毎朝」の正しい読み方は【まいあさ】です。",
         "translationEn": "My father takes a walk every morning.",
         "id": "n5-v-0220",
         "level": "N5",
@@ -3799,7 +3799,7 @@ window.JLPT_QUESTIONS_DATA = {
           "お姉さん"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【来る】（くる：）です。",
+        "explanation": "文脈から最も自然で適切な語は【来る】（くる）です。",
         "translationEn": "There comes our teacher.",
         "id": "n5-v-0222",
         "level": "N5",
@@ -3816,7 +3816,7 @@ window.JLPT_QUESTIONS_DATA = {
           "らいけつ"
         ],
         "correct": 2,
-        "explanation": "「来月」の正しい読み方は【らいげつ】です。（意味：）",
+        "explanation": "「来月」の正しい読み方は【らいげつ】です。",
         "translationEn": "The month after next is December.",
         "id": "n5-v-0223",
         "level": "N5",
@@ -3850,7 +3850,7 @@ window.JLPT_QUESTIONS_DATA = {
           "買う"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【冬】（ふゆ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【冬】（ふゆ）です。",
         "translationEn": "I feel more tired in the wintertime.",
         "id": "n5-v-0225",
         "level": "N5",
@@ -3867,7 +3867,7 @@ window.JLPT_QUESTIONS_DATA = {
           "かえもの"
         ],
         "correct": 1,
-        "explanation": "「買い物」の正しい読み方は【かいもの】です。（意味：）",
+        "explanation": "「買い物」の正しい読み方は【かいもの】です。",
         "translationEn": "I love shopping!",
         "id": "n5-v-0226",
         "level": "N5",
@@ -3901,7 +3901,7 @@ window.JLPT_QUESTIONS_DATA = {
           "待つ"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【待つ】（まつ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【待つ】（まつ）です。",
         "translationEn": "I can only wait.",
         "id": "n5-v-0228",
         "level": "N5",
@@ -3918,7 +3918,7 @@ window.JLPT_QUESTIONS_DATA = {
           "しゃ"
         ],
         "correct": 0,
-        "explanation": "「医者」の正しい読み方は【いしゃ】です。（意味：）",
+        "explanation": "「医者」の正しい読み方は【いしゃ】です。",
         "translationEn": "He is a doctor.",
         "id": "n5-v-0229",
         "level": "N5",
@@ -3952,7 +3952,7 @@ window.JLPT_QUESTIONS_DATA = {
           "言葉"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【同じ】（おなじ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【同じ】（おなじ）です。",
         "translationEn": "I agree.",
         "id": "n5-v-0231",
         "level": "N5",
@@ -3969,7 +3969,7 @@ window.JLPT_QUESTIONS_DATA = {
           "せまい"
         ],
         "correct": 3,
-        "explanation": "「狭い」の正しい読み方は【せまい】です。（意味：）",
+        "explanation": "「狭い」の正しい読み方は【せまい】です。",
         "translationEn": "It's a small room.",
         "id": "n5-v-0232",
         "level": "N5",
@@ -4020,7 +4020,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ぢいさな"
         ],
         "correct": 2,
-        "explanation": "「小さな」の正しい読み方は【ちいさな】です。（意味：）",
+        "explanation": "「小さな」の正しい読み方は【ちいさな】です。",
         "translationEn": "It's a small room.",
         "id": "n5-v-0235",
         "level": "N5",
@@ -4054,7 +4054,7 @@ window.JLPT_QUESTIONS_DATA = {
           "上着"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【お父さん】（おとうさん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【お父さん】（おとうさん）です。",
         "translationEn": "Where's your father?",
         "id": "n5-v-0237",
         "level": "N5",
@@ -4071,7 +4071,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ぴょういん"
         ],
         "correct": 1,
-        "explanation": "「病院」の正しい読み方は【びょういん】です。（意味：）",
+        "explanation": "「病院」の正しい読み方は【びょういん】です。",
         "translationEn": "This is a hospital.",
         "id": "n5-v-0238",
         "level": "N5",
@@ -4105,7 +4105,7 @@ window.JLPT_QUESTIONS_DATA = {
           "電車"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【電車】（でんしゃ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【電車】（でんしゃ）です。",
         "translationEn": "Here comes the train.",
         "id": "n5-v-0240",
         "level": "N5",
@@ -4122,7 +4122,7 @@ window.JLPT_QUESTIONS_DATA = {
           "こどば"
         ],
         "correct": 0,
-        "explanation": "「言葉」の正しい読み方は【ことば】です。（意味：）",
+        "explanation": "「言葉」の正しい読み方は【ことば】です。",
         "translationEn": "I was at a loss for words.",
         "id": "n5-v-0241",
         "level": "N5",
@@ -4156,7 +4156,7 @@ window.JLPT_QUESTIONS_DATA = {
           "天気"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【五つ】（いつつ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【五つ】（いつつ）です。",
         "translationEn": "She divided the cake into five pieces.",
         "id": "n5-v-0243",
         "level": "N5",
@@ -4173,7 +4173,7 @@ window.JLPT_QUESTIONS_DATA = {
           "でかける"
         ],
         "correct": 3,
-        "explanation": "「出かける」の正しい読み方は【でかける】です。（意味：）",
+        "explanation": "「出かける」の正しい読み方は【でかける】です。",
         "translationEn": "Are you going out?",
         "id": "n5-v-0244",
         "level": "N5",
@@ -4207,7 +4207,7 @@ window.JLPT_QUESTIONS_DATA = {
           "薄い"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【所】（ところ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【所】（ところ）です。",
         "translationEn": "Just right here?",
         "id": "n5-v-0246",
         "level": "N5",
@@ -4224,7 +4224,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ぜんたく"
         ],
         "correct": 2,
-        "explanation": "「洗濯」の正しい読み方は【せんたく】です。（意味：）",
+        "explanation": "「洗濯」の正しい読み方は【せんたく】です。",
         "translationEn": "When the cat is away, the mice will play.",
         "id": "n5-v-0247",
         "level": "N5",
@@ -4258,7 +4258,7 @@ window.JLPT_QUESTIONS_DATA = {
           "差す"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【遊ぶ】（あそぶ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【遊ぶ】（あそぶ）です。",
         "translationEn": "Don't play here.",
         "id": "n5-v-0249",
         "level": "N5",
@@ -4275,7 +4275,7 @@ window.JLPT_QUESTIONS_DATA = {
           "まばん"
         ],
         "correct": 1,
-        "explanation": "「毎晩」の正しい読み方は【まいばん】です。（意味：）",
+        "explanation": "「毎晩」の正しい読み方は【まいばん】です。",
         "translationEn": "I'll give you a ring every night.",
         "id": "n5-v-0250",
         "level": "N5",
@@ -4309,7 +4309,7 @@ window.JLPT_QUESTIONS_DATA = {
           "青い"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【青い】（あおい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【青い】（あおい）です。",
         "translationEn": "You look pale.",
         "id": "n5-v-0252",
         "level": "N5",
@@ -4326,7 +4326,7 @@ window.JLPT_QUESTIONS_DATA = {
           "べんきょうずる"
         ],
         "correct": 0,
-        "explanation": "「勉強」の正しい読み方は【べんきょうする】です。（意味：）",
+        "explanation": "「勉強」の正しい読み方は【べんきょうする】です。",
         "translationEn": "Don't study.",
         "id": "n5-v-0253",
         "level": "N5",
@@ -4360,7 +4360,7 @@ window.JLPT_QUESTIONS_DATA = {
           "皆さん"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【薄い】（うすい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【薄い】（うすい）です。",
         "translationEn": "He is always in the background.",
         "id": "n5-v-0255",
         "level": "N5",
@@ -4377,7 +4377,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ゆうびんきょく"
         ],
         "correct": 3,
-        "explanation": "「郵便局」の正しい読み方は【ゆうびんきょく】です。（意味：）",
+        "explanation": "「郵便局」の正しい読み方は【ゆうびんきょく】です。",
         "translationEn": "Are you going to the post office?",
         "id": "n5-v-0256",
         "level": "N5",
@@ -4411,7 +4411,7 @@ window.JLPT_QUESTIONS_DATA = {
           "映画"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【紙】（かみ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【紙】（かみ）です。",
         "translationEn": "I need some paper.",
         "id": "n5-v-0258",
         "level": "N5",
@@ -4428,7 +4428,7 @@ window.JLPT_QUESTIONS_DATA = {
           "かえず"
         ],
         "correct": 2,
-        "explanation": "「返す」の正しい読み方は【かえす】です。（意味：）",
+        "explanation": "「返す」の正しい読み方は【かえす】です。",
         "translationEn": "History repeats itself.",
         "id": "n5-v-0259",
         "level": "N5",
@@ -4462,7 +4462,7 @@ window.JLPT_QUESTIONS_DATA = {
           "白い"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【大勢】（おおぜい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【大勢】（おおぜい）です。",
         "translationEn": "We're filled to the rafters.",
         "id": "n5-v-0261",
         "level": "N5",
@@ -4513,7 +4513,7 @@ window.JLPT_QUESTIONS_DATA = {
           "二日"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【二日】（ふつか：）です。",
+        "explanation": "文脈から最も自然で適切な語は【二日】（ふつか）です。",
         "translationEn": "I have a hangover.",
         "id": "n5-v-0264",
         "level": "N5",
@@ -4530,7 +4530,7 @@ window.JLPT_QUESTIONS_DATA = {
           "さむ"
         ],
         "correct": 0,
-        "explanation": "「寒い」の正しい読み方は【さむい】です。（意味：）",
+        "explanation": "「寒い」の正しい読み方は【さむい】です。",
         "translationEn": "It's chilly.",
         "id": "n5-v-0265",
         "level": "N5",
@@ -4564,7 +4564,7 @@ window.JLPT_QUESTIONS_DATA = {
           "宿題"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【映画】（えいが：）です。",
+        "explanation": "文脈から最も自然で適切な語は【映画】（えいが）です。",
         "translationEn": "You're going to a movie?",
         "id": "n5-v-0267",
         "level": "N5",
@@ -4581,7 +4581,7 @@ window.JLPT_QUESTIONS_DATA = {
           "しろい"
         ],
         "correct": 3,
-        "explanation": "「白い」の正しい読み方は【しろい】です。（意味：）",
+        "explanation": "「白い」の正しい読み方は【しろい】です。",
         "translationEn": "Is it white?",
         "id": "n5-v-0268",
         "level": "N5",
@@ -4615,7 +4615,7 @@ window.JLPT_QUESTIONS_DATA = {
           "取る"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【一昨年】（おととし：）です。",
+        "explanation": "文脈から最も自然で適切な語は【一昨年】（おととし）です。",
         "translationEn": "I climbed this mountain the year before last.",
         "id": "n5-v-0270",
         "level": "N5",
@@ -4632,7 +4632,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ざっじ"
         ],
         "correct": 2,
-        "explanation": "「雑誌」の正しい読み方は【ざっし】です。（意味：）",
+        "explanation": "「雑誌」の正しい読み方は【ざっし】です。",
         "translationEn": "Give me some kind of magazines, will you?",
         "id": "n5-v-0271",
         "level": "N5",
@@ -4666,7 +4666,7 @@ window.JLPT_QUESTIONS_DATA = {
           "お風呂"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【毎日】（まいにち：）です。",
+        "explanation": "文脈から最も自然で適切な語は【毎日】（まいにち）です。",
         "translationEn": "I live an ordinary life.",
         "id": "n5-v-0273",
         "level": "N5",
@@ -4683,7 +4683,7 @@ window.JLPT_QUESTIONS_DATA = {
           "でくち"
         ],
         "correct": 1,
-        "explanation": "「出口」の正しい読み方は【でぐち】です。（意味：）",
+        "explanation": "「出口」の正しい読み方は【でぐち】です。",
         "translationEn": "Let's find the exit.",
         "id": "n5-v-0274",
         "level": "N5",
@@ -4717,7 +4717,7 @@ window.JLPT_QUESTIONS_DATA = {
           "宿題"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【宿題】（しゅくだい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【宿題】（しゅくだい）です。",
         "translationEn": "Did you do your homework?",
         "id": "n5-v-0276",
         "level": "N5",
@@ -4734,7 +4734,7 @@ window.JLPT_QUESTIONS_DATA = {
           "すくなえ"
         ],
         "correct": 0,
-        "explanation": "「少ない」の正しい読み方は【すくない】です。（意味：）",
+        "explanation": "「少ない」の正しい読み方は【すくない】です。",
         "translationEn": "5 is less than 8.",
         "id": "n5-v-0277",
         "level": "N5",
@@ -4768,7 +4768,7 @@ window.JLPT_QUESTIONS_DATA = {
           "靴下"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【北】（きた：）です。",
+        "explanation": "文脈から最も自然で適切な語は【北】（きた）です。",
         "translationEn": "Look, it's the North Star.",
         "id": "n5-v-0279",
         "level": "N5",
@@ -4785,7 +4785,7 @@ window.JLPT_QUESTIONS_DATA = {
           "こうちゃ"
         ],
         "correct": 3,
-        "explanation": "「紅茶」の正しい読み方は【こうちゃ】です。（意味：）",
+        "explanation": "「紅茶」の正しい読み方は【こうちゃ】です。",
         "translationEn": "How about some tea?",
         "id": "n5-v-0280",
         "level": "N5",
@@ -4819,7 +4819,7 @@ window.JLPT_QUESTIONS_DATA = {
           "便利"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【お風呂】（おふろ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【お風呂】（おふろ）です。",
         "translationEn": "Do you want a bath?",
         "id": "n5-v-0282",
         "level": "N5",
@@ -4836,7 +4836,7 @@ window.JLPT_QUESTIONS_DATA = {
           "やさ"
         ],
         "correct": 2,
-        "explanation": "「野菜」の正しい読み方は【やさい】です。（意味：）",
+        "explanation": "「野菜」の正しい読み方は【やさい】です。",
         "translationEn": "The eggplant is a vegetable.",
         "id": "n5-v-0283",
         "level": "N5",
@@ -4870,7 +4870,7 @@ window.JLPT_QUESTIONS_DATA = {
           "重い"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【仕事】（しごと：）です。",
+        "explanation": "文脈から最も自然で適切な語は【仕事】（しごと）です。",
         "translationEn": "I am working.",
         "id": "n5-v-0285",
         "level": "N5",
@@ -4887,7 +4887,7 @@ window.JLPT_QUESTIONS_DATA = {
           "たいがく"
         ],
         "correct": 1,
-        "explanation": "「大学」の正しい読み方は【だいがく】です。（意味：）",
+        "explanation": "「大学」の正しい読み方は【だいがく】です。",
         "translationEn": "I am a university student.",
         "id": "n5-v-0286",
         "level": "N5",
@@ -4921,7 +4921,7 @@ window.JLPT_QUESTIONS_DATA = {
           "見せる"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【見せる】（みせる：）です。",
+        "explanation": "文脈から最も自然で適切な語は【見せる】（みせる）です。",
         "translationEn": "Don't show them your hand.",
         "id": "n5-v-0288",
         "level": "N5",
@@ -4938,7 +4938,7 @@ window.JLPT_QUESTIONS_DATA = {
           "くづした"
         ],
         "correct": 0,
-        "explanation": "「靴下」の正しい読み方は【くつした】です。（意味：）",
+        "explanation": "「靴下」の正しい読み方は【くつした】です。",
         "translationEn": "Your socks stink.",
         "id": "n5-v-0289",
         "level": "N5",
@@ -4972,7 +4972,7 @@ window.JLPT_QUESTIONS_DATA = {
           "話す"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【甘い】（あまい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【甘い】（あまい）です。",
         "translationEn": "Is that sweet?",
         "id": "n5-v-0291",
         "level": "N5",
@@ -4989,7 +4989,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ひろい"
         ],
         "correct": 3,
-        "explanation": "「広い」の正しい読み方は【ひろい】です。（意味：）",
+        "explanation": "「広い」の正しい読み方は【ひろい】です。",
         "translationEn": "The world is vast.",
         "id": "n5-v-0292",
         "level": "N5",
@@ -5023,7 +5023,7 @@ window.JLPT_QUESTIONS_DATA = {
           "立つ"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【お弁当】（おべんとう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【お弁当】（おべんとう）です。",
         "translationEn": "Make it a normal packed lunch, OK?",
         "id": "n5-v-0294",
         "level": "N5",
@@ -5040,7 +5040,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ちかでつ"
         ],
         "correct": 2,
-        "explanation": "「地下鉄」の正しい読み方は【ちかてつ】です。（意味：）",
+        "explanation": "「地下鉄」の正しい読み方は【ちかてつ】です。",
         "translationEn": "Let's take the subway.",
         "id": "n5-v-0295",
         "level": "N5",
@@ -5074,7 +5074,7 @@ window.JLPT_QUESTIONS_DATA = {
           "行く"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【教室】（きょうしつ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【教室】（きょうしつ）です。",
         "translationEn": "He is in the classroom.",
         "id": "n5-v-0297",
         "level": "N5",
@@ -5091,7 +5091,7 @@ window.JLPT_QUESTIONS_DATA = {
           "きろ"
         ],
         "correct": 1,
-        "explanation": "「黄色」の正しい読み方は【きいろ】です。（意味：）",
+        "explanation": "「黄色」の正しい読み方は【きいろ】です。",
         "translationEn": "Flowers are yellow.",
         "id": "n5-v-0298",
         "level": "N5",
@@ -5125,7 +5125,7 @@ window.JLPT_QUESTIONS_DATA = {
           "八つ"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【八つ】（やっつ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【八つ】（やっつ）です。",
         "translationEn": "She is eight.",
         "id": "n5-v-0300",
         "level": "N5",
@@ -5142,7 +5142,7 @@ window.JLPT_QUESTIONS_DATA = {
           "せんじゅう"
         ],
         "correct": 0,
-        "explanation": "「先週」の正しい読み方は【せんしゅう】です。（意味：）",
+        "explanation": "「先週」の正しい読み方は【せんしゅう】です。",
         "translationEn": "It was last week.",
         "id": "n5-v-0301",
         "level": "N5",
@@ -5176,7 +5176,7 @@ window.JLPT_QUESTIONS_DATA = {
           "書く"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【話す】（はなす：）です。",
+        "explanation": "文脈から最も自然で適切な語は【話す】（はなす）です。",
         "translationEn": "I'll phone you.",
         "id": "n5-v-0303",
         "level": "N5",
@@ -5193,7 +5193,7 @@ window.JLPT_QUESTIONS_DATA = {
           "きょうだい"
         ],
         "correct": 3,
-        "explanation": "「兄弟」の正しい読み方は【きょうだい】です。（意味：）",
+        "explanation": "「兄弟」の正しい読み方は【きょうだい】です。",
         "translationEn": "Do you have any brothers?",
         "id": "n5-v-0304",
         "level": "N5",
@@ -5227,7 +5227,7 @@ window.JLPT_QUESTIONS_DATA = {
           "書く"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【立つ】（たつ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【立つ】（たつ）です。",
         "translationEn": "Bamboo stands out in the woods.",
         "id": "n5-v-0306",
         "level": "N5",
@@ -5244,7 +5244,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ぎゅにゅう"
         ],
         "correct": 2,
-        "explanation": "「牛乳」の正しい読み方は【ぎゅうにゅう】です。（意味：）",
+        "explanation": "「牛乳」の正しい読み方は【ぎゅうにゅう】です。",
         "translationEn": "The milk has gone bad.",
         "id": "n5-v-0307",
         "level": "N5",
@@ -5278,7 +5278,7 @@ window.JLPT_QUESTIONS_DATA = {
           "机"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【白】（しろ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【白】（しろ）です。",
         "translationEn": "It's abundantly clear.",
         "id": "n5-v-0309",
         "level": "N5",
@@ -5295,7 +5295,7 @@ window.JLPT_QUESTIONS_DATA = {
           "かて"
         ],
         "correct": 1,
-        "explanation": "「家庭」の正しい読み方は【かてい】です。（意味：）",
+        "explanation": "「家庭」の正しい読み方は【かてい】です。",
         "translationEn": "I have peace at home.",
         "id": "n5-v-0310",
         "level": "N5",
@@ -5329,7 +5329,7 @@ window.JLPT_QUESTIONS_DATA = {
           "速い"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【速い】（はやい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【速い】（はやい）です。",
         "translationEn": "The car is fast.",
         "id": "n5-v-0312",
         "level": "N5",
@@ -5346,7 +5346,7 @@ window.JLPT_QUESTIONS_DATA = {
           "いそがじい"
         ],
         "correct": 0,
-        "explanation": "「忙しい」の正しい読み方は【いそがしい】です。（意味：）",
+        "explanation": "「忙しい」の正しい読み方は【いそがしい】です。",
         "translationEn": "I'm busy.",
         "id": "n5-v-0313",
         "level": "N5",
@@ -5380,7 +5380,7 @@ window.JLPT_QUESTIONS_DATA = {
           "会社"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【走る】（はしる：）です。",
+        "explanation": "文脈から最も自然で適切な語は【走る】（はしる）です。",
         "translationEn": "He is a fast runner.",
         "id": "n5-v-0315",
         "level": "N5",
@@ -5397,7 +5397,7 @@ window.JLPT_QUESTIONS_DATA = {
           "いたい"
         ],
         "correct": 3,
-        "explanation": "「痛い」の正しい読み方は【いたい】です。（意味：）",
+        "explanation": "「痛い」の正しい読み方は【いたい】です。",
         "translationEn": "I have a headache.",
         "id": "n5-v-0316",
         "level": "N5",
@@ -5431,7 +5431,7 @@ window.JLPT_QUESTIONS_DATA = {
           "死ぬ"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【妹】（いもうと：）です。",
+        "explanation": "文脈から最も自然で適切な語は【妹】（いもうと）です。",
         "translationEn": "My sister is pretty.",
         "id": "n5-v-0318",
         "level": "N5",
@@ -5448,7 +5448,7 @@ window.JLPT_QUESTIONS_DATA = {
           "かる"
         ],
         "correct": 2,
-        "explanation": "「軽い」の正しい読み方は【かるい】です。（意味：）",
+        "explanation": "「軽い」の正しい読み方は【かるい】です。",
         "translationEn": "It's only a slight cold.",
         "id": "n5-v-0319",
         "level": "N5",
@@ -5482,7 +5482,7 @@ window.JLPT_QUESTIONS_DATA = {
           "降る"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【鳥】（とり：）です。",
+        "explanation": "文脈から最も自然で適切な語は【鳥】（とり）です。",
         "translationEn": "Birds lay eggs.",
         "id": "n5-v-0321",
         "level": "N5",
@@ -5499,7 +5499,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ぎんこ"
         ],
         "correct": 1,
-        "explanation": "「銀行」の正しい読み方は【ぎんこう】です。（意味：）",
+        "explanation": "「銀行」の正しい読み方は【ぎんこう】です。",
         "translationEn": "He is a bank clerk.",
         "id": "n5-v-0322",
         "level": "N5",
@@ -5533,7 +5533,7 @@ window.JLPT_QUESTIONS_DATA = {
           "安い"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【安い】（やすい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【安い】（やすい）です。",
         "translationEn": "Fish is cheap today.",
         "id": "n5-v-0324",
         "level": "N5",
@@ -5550,7 +5550,7 @@ window.JLPT_QUESTIONS_DATA = {
           "かしゃ"
         ],
         "correct": 0,
-        "explanation": "「会社」の正しい読み方は【かいしゃ】です。（意味：）",
+        "explanation": "「会社」の正しい読み方は【かいしゃ】です。",
         "translationEn": "I'm an office worker.",
         "id": "n5-v-0325",
         "level": "N5",
@@ -5601,7 +5601,7 @@ window.JLPT_QUESTIONS_DATA = {
           "おしえる"
         ],
         "correct": 3,
-        "explanation": "「教える」の正しい読み方は【おしえる】です。（意味：）",
+        "explanation": "「教える」の正しい読み方は【おしえる】です。",
         "translationEn": "Don't tell him.",
         "id": "n5-v-0328",
         "level": "N5",
@@ -5635,7 +5635,7 @@ window.JLPT_QUESTIONS_DATA = {
           "入口"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【降る】（ふる：）です。",
+        "explanation": "文脈から最も自然で適切な語は【降る】（ふる）です。",
         "translationEn": "Do you think that it'll rain?",
         "id": "n5-v-0330",
         "level": "N5",
@@ -5652,7 +5652,7 @@ window.JLPT_QUESTIONS_DATA = {
           "だえどころ"
         ],
         "correct": 2,
-        "explanation": "「台所」の正しい読み方は【だいどころ】です。（意味：）",
+        "explanation": "「台所」の正しい読み方は【だいどころ】です。",
         "translationEn": "Where's the kitchen?",
         "id": "n5-v-0331",
         "level": "N5",
@@ -5686,7 +5686,7 @@ window.JLPT_QUESTIONS_DATA = {
           "学生"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【西】（にし：）です。",
+        "explanation": "文脈から最も自然で適切な語は【西】（にし）です。",
         "translationEn": "The sun sets in the west.",
         "id": "n5-v-0333",
         "level": "N5",
@@ -5703,7 +5703,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ひかし"
         ],
         "correct": 1,
-        "explanation": "「東」の正しい読み方は【ひがし】です。（意味：）",
+        "explanation": "「東」の正しい読み方は【ひがし】です。",
         "translationEn": "I'm at Tokyo Station now.",
         "id": "n5-v-0334",
         "level": "N5",
@@ -5737,7 +5737,7 @@ window.JLPT_QUESTIONS_DATA = {
           "もう一度"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【もう一度】（もういちど：）です。",
+        "explanation": "文脈から最も自然で適切な語は【もう一度】（もういちど）です。",
         "translationEn": "Do it again!",
         "id": "n5-v-0336",
         "level": "N5",
@@ -5754,7 +5754,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ゆうばん"
         ],
         "correct": 0,
-        "explanation": "「夕飯」の正しい読み方は【ゆうはん】です。（意味：）",
+        "explanation": "「夕飯」の正しい読み方は【ゆうはん】です。",
         "translationEn": "Right now, I'm eating dinner.",
         "id": "n5-v-0337",
         "level": "N5",
@@ -5788,7 +5788,7 @@ window.JLPT_QUESTIONS_DATA = {
           "吸う"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【下】（した：）です。",
+        "explanation": "文脈から最も自然で適切な語は【下】（した）です。",
         "translationEn": "Please come.",
         "id": "n5-v-0339",
         "level": "N5",
@@ -5805,7 +5805,7 @@ window.JLPT_QUESTIONS_DATA = {
           "いりぐち"
         ],
         "correct": 3,
-        "explanation": "「入口」の正しい読み方は【いりぐち】です。（意味：）",
+        "explanation": "「入口」の正しい読み方は【いりぐち】です。",
         "translationEn": "He stood by the entrance.",
         "id": "n5-v-0340",
         "level": "N5",
@@ -5839,7 +5839,7 @@ window.JLPT_QUESTIONS_DATA = {
           "覚える"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【学生】（がくせい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【学生】（がくせい）です。",
         "translationEn": "I am a university student.",
         "id": "n5-v-0342",
         "level": "N5",
@@ -5856,7 +5856,7 @@ window.JLPT_QUESTIONS_DATA = {
           "びくい"
         ],
         "correct": 2,
-        "explanation": "「低い」の正しい読み方は【ひくい】です。（意味：）",
+        "explanation": "「低い」の正しい読み方は【ひくい】です。",
         "translationEn": "Tom has a low-pitched voice.",
         "id": "n5-v-0343",
         "level": "N5",
@@ -5890,7 +5890,7 @@ window.JLPT_QUESTIONS_DATA = {
           "字引"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【言う】（いう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【言う】（いう）です。",
         "translationEn": "Don't make me laugh.",
         "id": "n5-v-0345",
         "level": "N5",
@@ -5907,7 +5907,7 @@ window.JLPT_QUESTIONS_DATA = {
           "おおぎな"
         ],
         "correct": 1,
-        "explanation": "「大きな」の正しい読み方は【おおきな】です。（意味：）",
+        "explanation": "「大きな」の正しい読み方は【おおきな】です。",
         "translationEn": "It's a big dog.",
         "id": "n5-v-0346",
         "level": "N5",
@@ -5941,7 +5941,7 @@ window.JLPT_QUESTIONS_DATA = {
           "両親"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【両親】（りょうしん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【両親】（りょうしん）です。",
         "translationEn": "My parents got divorced.",
         "id": "n5-v-0348",
         "level": "N5",
@@ -5958,7 +5958,7 @@ window.JLPT_QUESTIONS_DATA = {
           "あたたか"
         ],
         "correct": 0,
-        "explanation": "「暖かい」の正しい読み方は【あたたかい】です。（意味：）",
+        "explanation": "「暖かい」の正しい読み方は【あたたかい】です。",
         "translationEn": "I have plenty of money with me.",
         "id": "n5-v-0349",
         "level": "N5",
@@ -5992,7 +5992,7 @@ window.JLPT_QUESTIONS_DATA = {
           "大切"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【時々】（ときどき：）です。",
+        "explanation": "文脈から最も自然で適切な語は【時々】（ときどき）です。",
         "translationEn": "Sometimes he can be a strange guy.",
         "id": "n5-v-0351",
         "level": "N5",
@@ -6009,7 +6009,7 @@ window.JLPT_QUESTIONS_DATA = {
           "きっさてん"
         ],
         "correct": 3,
-        "explanation": "「喫茶店」の正しい読み方は【きっさてん】です。（意味：）",
+        "explanation": "「喫茶店」の正しい読み方は【きっさてん】です。",
         "translationEn": "Do you want to go to a coffee shop?",
         "id": "n5-v-0352",
         "level": "N5",
@@ -6043,7 +6043,7 @@ window.JLPT_QUESTIONS_DATA = {
           "二人"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【姉】（あね：）です。",
+        "explanation": "文脈から最も自然で適切な語は【姉】（あね）です。",
         "translationEn": "I don't have an older sister.",
         "id": "n5-v-0354",
         "level": "N5",
@@ -6060,7 +6060,7 @@ window.JLPT_QUESTIONS_DATA = {
           "じぴき"
         ],
         "correct": 2,
-        "explanation": "「字引」の正しい読み方は【じびき】です。（意味：）",
+        "explanation": "「字引」の正しい読み方は【じびき】です。",
         "translationEn": "She is, so to speak, a walking dictionary.",
         "id": "n5-v-0355",
         "level": "N5",
@@ -6094,7 +6094,7 @@ window.JLPT_QUESTIONS_DATA = {
           "文章"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【背】（せ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【背】（せ）です。",
         "translationEn": "I am round shouldered.",
         "id": "n5-v-0357",
         "level": "N5",
@@ -6111,7 +6111,7 @@ window.JLPT_QUESTIONS_DATA = {
           "こばん"
         ],
         "correct": 1,
-        "explanation": "「交番」の正しい読み方は【こうばん】です。（意味：）",
+        "explanation": "「交番」の正しい読み方は【こうばん】です。",
         "translationEn": "A police station is close at hand.",
         "id": "n5-v-0358",
         "level": "N5",
@@ -6145,7 +6145,7 @@ window.JLPT_QUESTIONS_DATA = {
           "家"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【家】（いえ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【家】（いえ）です。",
         "translationEn": "He is a painter.",
         "id": "n5-v-0360",
         "level": "N5",
@@ -6162,7 +6162,7 @@ window.JLPT_QUESTIONS_DATA = {
           "あさごばん"
         ],
         "correct": 0,
-        "explanation": "「朝御飯」の正しい読み方は【あさごはん】です。（意味：）",
+        "explanation": "「朝御飯」の正しい読み方は【あさごはん】です。",
         "translationEn": "Breakfast is ready.",
         "id": "n5-v-0361",
         "level": "N5",
@@ -6196,7 +6196,7 @@ window.JLPT_QUESTIONS_DATA = {
           "乗る"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【頼む】（たのむ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【頼む】（たのむ）です。",
         "translationEn": "I'll order it later.",
         "id": "n5-v-0363",
         "level": "N5",
@@ -6213,7 +6213,7 @@ window.JLPT_QUESTIONS_DATA = {
           "たいせつ"
         ],
         "correct": 3,
-        "explanation": "「大切」の正しい読み方は【たいせつ】です。（意味：）",
+        "explanation": "「大切」の正しい読み方は【たいせつ】です。",
         "translationEn": "I'll treasure it.",
         "id": "n5-v-0364",
         "level": "N5",
@@ -6247,7 +6247,7 @@ window.JLPT_QUESTIONS_DATA = {
           "乗る"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【二人】（ふたり：）です。",
+        "explanation": "文脈から最も自然で適切な語は【二人】（ふたり）です。",
         "translationEn": "They got married.",
         "id": "n5-v-0366",
         "level": "N5",
@@ -6264,7 +6264,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ぞうじする"
         ],
         "correct": 2,
-        "explanation": "「掃除」の正しい読み方は【そうじする】です。（意味：）",
+        "explanation": "「掃除」の正しい読み方は【そうじする】です。",
         "translationEn": "It's time for spring cleaning.",
         "id": "n5-v-0367",
         "level": "N5",
@@ -6298,7 +6298,7 @@ window.JLPT_QUESTIONS_DATA = {
           "名前"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【魚】（さかな：）です。",
+        "explanation": "文脈から最も自然で適切な語は【魚】（さかな）です。",
         "translationEn": "I eat fish.",
         "id": "n5-v-0369",
         "level": "N5",
@@ -6315,7 +6315,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ぷんしょう"
         ],
         "correct": 1,
-        "explanation": "「文章」の正しい読み方は【ぶんしょう】です。（意味：）",
+        "explanation": "「文章」の正しい読み方は【ぶんしょう】です。",
         "translationEn": "He is a good writer.",
         "id": "n5-v-0370",
         "level": "N5",
@@ -6728,19 +6728,19 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "sentence_construction",
         "categoryJa": "文の組み立て",
         "categoryEn": "Sentence Construction",
-        "question": "明日　雨が　＿＿　＿＿　＿★＿　＿＿　行きません。",
+        "question": "明日　雨が　＿＿　＿＿　＿★＿　＿＿　休みます。",
         "options": [
           "降ったら",
-          "どこへも",
           "山へ",
-          "は"
+          "出かけず",
+          "家で"
         ],
-        "correct": 1,
-        "orderExplanation": "正しい語順：降ったら(1) 山へ(3) は(4) ★どこへも(2) 行きません。★に入るのは「どこへも」です。",
-        "explanation": "「降ったら山へはどこへも行きません」。",
+        "correct": 2,
+        "orderExplanation": "正しい語順：降ったら(1) 山へ(2) ★出かけず(3) 家で(4) 休みます。★に入るのは「出かけず」です。",
+        "explanation": "「明日雨が降ったら、山へ出かけず家で休みます。」が自然な語順です。",
         "translationEn": "If it rains tomorrow, I won't go anywhere to the mountains.",
         "level": "N5",
-        "question_ruby": "<ruby>明日<rt>あした</rt></ruby>　<ruby>雨<rt>あめ</rt></ruby>が　＿＿　＿＿　＿★＿　＿＿　<ruby>行<rt>い</rt></ruby>きません。"
+        "question_ruby": "<ruby>明日<rt>あした</rt></ruby>　<ruby>雨<rt>あめ</rt></ruby>が　＿＿　＿＿　＿★＿　＿＿　<ruby>休<rt>やす</rt></ruby>みます。"
       },
       {
         "id": "n5-g-0023",
@@ -7357,7 +7357,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【図書館の利用案内】\nこの図書館は、月曜日から金曜日まで開いています。時間は朝9時から夕方5時までです。土曜日と日曜日は休みです。本は1人5冊まで借りることができます。借りた本は2週間以内に返してください。",
-        "question": "問題：この　お店は　何時から　開きますか。",
+        "question": "問題：この　図書館は　何時から　開きますか。",
         "options": [
           "10時です。",
           "11時です。",
@@ -7369,7 +7369,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n5-g-0057",
         "level": "N5",
-        "question_ruby": "<ruby>問題<rt>もんだい</rt></ruby>：この　お<ruby>店<rt>みせ</rt></ruby>は<ruby>何時<rt>なんじ</rt></ruby>から　<ruby>開<rt>ひら</rt></ruby>きますか。"
+        "question_ruby": "<ruby>問題<rt>もんだい</rt></ruby>：この　<ruby>図書館<rt>としょかん</rt></ruby>は　<ruby>何時<rt>なんじ</rt></ruby>から　<ruby>開<rt>あ</rt></ruby>きますか。"
       },
       {
         "category": "grammar_form",
@@ -7834,19 +7834,19 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【留学生パーティのお知らせ】\n来週の金曜日、午後6時から留学生センターでパーティーを開きます。会費は無料です。世界各国の料理や飲み物を用意しています。友達を誘ってぜひ参加してください。",
-        "question": "文章中の問題に対して、どのような対策が有効と述べられているか。",
+        "question": "問題：この パーティーの 会費は いくらですか。",
         "options": [
-          "直ちに対策を諦め、自然な推移を見守ること。",
-          "個人の努力のみに依存し、制度的な支援を排すること。",
-          "すべての活動を停止し、以前の生活様式に逆戻りすること。",
-          "技術的な革新と個人の意識改革を両輪として進めること。"
+          "500円です。",
+          "1,000円です。",
+          "2,000円です。",
+          "無料（0円）です。"
         ],
         "correct": 3,
-        "explanation": "文章全体の趣旨および論理構成から、正解は【3】です。技術的な革新と個人の意識改革を両輪として進めること。",
-        "translationEn": "Reading comprehension: Correct answer is option 3.",
+        "explanation": "お知らせに「会費は無料です。」と書いてあるため、正解は「無料（0円）です。」です。",
+        "translationEn": "How much is the participation fee for this party?",
         "id": "n5-g-0084",
         "level": "N5",
-        "question_ruby": "<ruby>文章<rt>ぶんしょう</rt></ruby><ruby>中<rt>ちゅう</rt></ruby>の<ruby>問題<rt>もんだい</rt></ruby>に<ruby>対<rt>たい</rt></ruby>して、どのような<ruby>対策<rt>たいさく</rt></ruby>が<ruby>有効<rt>ゆうこう</rt></ruby>と<ruby>述<rt>の</rt></ruby>べられているか。"
+        "question_ruby": "<ruby>問題<rt>もんだい</rt></ruby>：この パーティーの <ruby>会費<rt>かいひ</rt></ruby>は いくらですか。"
       },
       {
         "category": "grammar_form",
@@ -9675,7 +9675,7 @@ window.JLPT_QUESTIONS_DATA = {
           "やくそぐ"
         ],
         "correct": 2,
-        "explanation": "「約束」の正しい読み方は【やくそく】です。（意味：）",
+        "explanation": "「約束」の正しい読み方は【やくそく】です。",
         "translationEn": "I give you my word.",
         "id": "n4-v-0031",
         "level": "N4",
@@ -9709,7 +9709,7 @@ window.JLPT_QUESTIONS_DATA = {
           "変える"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【明日】（あす：）です。",
+        "explanation": "文脈から最も自然で適切な語は【明日】（あす）です。",
         "translationEn": "Can you come tomorrow?",
         "id": "n4-v-0033",
         "level": "N4",
@@ -9726,7 +9726,7 @@ window.JLPT_QUESTIONS_DATA = {
           "どっきゅう"
         ],
         "correct": 1,
-        "explanation": "「特急」の正しい読み方は【とっきゅう】です。（意味：）",
+        "explanation": "「特急」の正しい読み方は【とっきゅう】です。",
         "translationEn": "What's the track for the limited express?",
         "id": "n4-v-0034",
         "level": "N4",
@@ -9760,7 +9760,7 @@ window.JLPT_QUESTIONS_DATA = {
           "以内"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【以内】（いない：）です。",
+        "explanation": "文脈から最も自然で適切な語は【以内】（いない）です。",
         "translationEn": "Maximum length: 200 words.",
         "id": "n4-v-0036",
         "level": "N4",
@@ -9777,7 +9777,7 @@ window.JLPT_QUESTIONS_DATA = {
           "くうぎ"
         ],
         "correct": 0,
-        "explanation": "「空気」の正しい読み方は【くうき】です。（意味：）",
+        "explanation": "「空気」の正しい読み方は【くうき】です。",
         "translationEn": "Unable to sense the situation.",
         "id": "n4-v-0037",
         "level": "N4",
@@ -9811,7 +9811,7 @@ window.JLPT_QUESTIONS_DATA = {
           "背中"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【気持ち】（きもち：）です。",
+        "explanation": "文脈から最も自然で適切な語は【気持ち】（きもち）です。",
         "translationEn": "Gross!",
         "id": "n4-v-0039",
         "level": "N4",
@@ -9828,7 +9828,7 @@ window.JLPT_QUESTIONS_DATA = {
           "うりば"
         ],
         "correct": 3,
-        "explanation": "「売り場」の正しい読み方は【うりば】です。（意味：）",
+        "explanation": "「売り場」の正しい読み方は【うりば】です。",
         "translationEn": "Where is the ticket window?",
         "id": "n4-v-0040",
         "level": "N4",
@@ -9879,7 +9879,7 @@ window.JLPT_QUESTIONS_DATA = {
           "がたち"
         ],
         "correct": 2,
-        "explanation": "「形」の正しい読み方は【かたち】です。（意味：）",
+        "explanation": "「形」の正しい読み方は【かたち】です。",
         "translationEn": "That doll is scary.",
         "id": "n4-v-0043",
         "level": "N4",
@@ -9913,7 +9913,7 @@ window.JLPT_QUESTIONS_DATA = {
           "盗む"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【泳ぎ方】（およぎかた：）です。",
+        "explanation": "文脈から最も自然で適切な語は【泳ぎ方】（およぎかた）です。",
         "translationEn": "He learned how to swim.",
         "id": "n4-v-0045",
         "level": "N4",
@@ -9930,7 +9930,7 @@ window.JLPT_QUESTIONS_DATA = {
           "きる"
         ],
         "correct": 1,
-        "explanation": "「生きる」の正しい読み方は【いきる】です。（意味：）",
+        "explanation": "「生きる」の正しい読み方は【いきる】です。",
         "translationEn": "Living is dangerous.",
         "id": "n4-v-0046",
         "level": "N4",
@@ -9964,7 +9964,7 @@ window.JLPT_QUESTIONS_DATA = {
           "逃げる"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【逃げる】（にげる：）です。",
+        "explanation": "文脈から最も自然で適切な語は【逃げる】（にげる）です。",
         "translationEn": "Yielding is sometimes the best way of succeeding.",
         "id": "n4-v-0048",
         "level": "N4",
@@ -9981,7 +9981,7 @@ window.JLPT_QUESTIONS_DATA = {
           "どうく"
         ],
         "correct": 0,
-        "explanation": "「道具」の正しい読み方は【どうぐ】です。（意味：）",
+        "explanation": "「道具」の正しい読み方は【どうぐ】です。",
         "translationEn": "Don't handle these tools roughly.",
         "id": "n4-v-0049",
         "level": "N4",
@@ -10015,7 +10015,7 @@ window.JLPT_QUESTIONS_DATA = {
           "知らせる"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【試合】（しあい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【試合】（しあい）です。",
         "translationEn": "Did you watch the game?",
         "id": "n4-v-0051",
         "level": "N4",
@@ -10032,7 +10032,7 @@ window.JLPT_QUESTIONS_DATA = {
           "きこえる"
         ],
         "correct": 3,
-        "explanation": "「聞こえる」の正しい読み方は【きこえる】です。（意味：）",
+        "explanation": "「聞こえる」の正しい読み方は【きこえる】です。",
         "translationEn": "Do you hear any sound?",
         "id": "n4-v-0052",
         "level": "N4",
@@ -10066,7 +10066,7 @@ window.JLPT_QUESTIONS_DATA = {
           "押し入れ"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【返事】（へんじ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【返事】（へんじ）です。",
         "translationEn": "There is no reply.",
         "id": "n4-v-0054",
         "level": "N4",
@@ -10083,7 +10083,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ひきたす"
         ],
         "correct": 2,
-        "explanation": "「引き出す」の正しい読み方は【ひきだす】です。（意味：）",
+        "explanation": "「引き出す」の正しい読み方は【ひきだす】です。",
         "translationEn": "We derive further pleasure from our study.",
         "id": "n4-v-0055",
         "level": "N4",
@@ -10117,7 +10117,7 @@ window.JLPT_QUESTIONS_DATA = {
           "彼ら"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【確か】（たしか：）です。",
+        "explanation": "文脈から最も自然で適切な語は【確か】（たしか）です。",
         "translationEn": "Are you crazy?",
         "id": "n4-v-0057",
         "level": "N4",
@@ -10134,7 +10134,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ぶんかく"
         ],
         "correct": 1,
-        "explanation": "「文学」の正しい読み方は【ぶんがく】です。（意味：）",
+        "explanation": "「文学」の正しい読み方は【ぶんがく】です。",
         "translationEn": "He is a man of letters.",
         "id": "n4-v-0058",
         "level": "N4",
@@ -10168,7 +10168,7 @@ window.JLPT_QUESTIONS_DATA = {
           "承知"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【承知】（しょうちする：）です。",
+        "explanation": "文脈から最も自然で適切な語は【承知】（しょうちする）です。",
         "translationEn": "All right.",
         "id": "n4-v-0060",
         "level": "N4",
@@ -10185,7 +10185,7 @@ window.JLPT_QUESTIONS_DATA = {
           "きゅうごう"
         ],
         "correct": 0,
-        "explanation": "「急行」の正しい読み方は【きゅうこう】です。（意味：）",
+        "explanation": "「急行」の正しい読み方は【きゅうこう】です。",
         "translationEn": "Is this an express?",
         "id": "n4-v-0061",
         "level": "N4",
@@ -10219,7 +10219,7 @@ window.JLPT_QUESTIONS_DATA = {
           "非常に"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【押し入れ】（おしいれ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【押し入れ】（おしいれ）です。",
         "translationEn": "Tom locked his sister in the closet.",
         "id": "n4-v-0063",
         "level": "N4",
@@ -10236,7 +10236,7 @@ window.JLPT_QUESTIONS_DATA = {
           "おとす"
         ],
         "correct": 3,
-        "explanation": "「落す」の正しい読み方は【おとす】です。（意味：）",
+        "explanation": "「落す」の正しい読み方は【おとす】です。",
         "translationEn": "Don't drop that cup.",
         "id": "n4-v-0064",
         "level": "N4",
@@ -10270,7 +10270,7 @@ window.JLPT_QUESTIONS_DATA = {
           "以下"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【彼ら】（かれら：）です。",
+        "explanation": "文脈から最も自然で適切な語は【彼ら】（かれら）です。",
         "translationEn": "They're green.",
         "id": "n4-v-0066",
         "level": "N4",
@@ -10321,7 +10321,7 @@ window.JLPT_QUESTIONS_DATA = {
           "喜ぶ"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【塗る】（ぬる：）です。",
+        "explanation": "文脈から最も自然で適切な語は【塗る】（ぬる）です。",
         "translationEn": "We're going to paint the wall.",
         "id": "n4-v-0069",
         "level": "N4",
@@ -10338,7 +10338,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ふつお"
         ],
         "correct": 1,
-        "explanation": "「普通」の正しい読み方は【ふつう】です。（意味：）",
+        "explanation": "「普通」の正しい読み方は【ふつう】です。",
         "translationEn": "I have normal eyesight.",
         "id": "n4-v-0070",
         "level": "N4",
@@ -10372,7 +10372,7 @@ window.JLPT_QUESTIONS_DATA = {
           "予定"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【予定】（よてい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【予定】（よてい）です。",
         "translationEn": "What's next on the schedule?",
         "id": "n4-v-0072",
         "level": "N4",
@@ -10389,7 +10389,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ひしょうに"
         ],
         "correct": 0,
-        "explanation": "「非常に」の正しい読み方は【ひじょうに】です。（意味：）",
+        "explanation": "「非常に」の正しい読み方は【ひじょうに】です。",
         "translationEn": "He is a very decent fellow.",
         "id": "n4-v-0073",
         "level": "N4",
@@ -10423,7 +10423,7 @@ window.JLPT_QUESTIONS_DATA = {
           "暮れる"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【最後】（さいご：）です。",
+        "explanation": "文脈から最も自然で適切な語は【最後】（さいご）です。",
         "translationEn": "That's the last straw!",
         "id": "n4-v-0075",
         "level": "N4",
@@ -10440,7 +10440,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ていねい"
         ],
         "correct": 3,
-        "explanation": "「丁寧」の正しい読み方は【ていねい】です。（意味：）",
+        "explanation": "「丁寧」の正しい読み方は【ていねい】です。",
         "translationEn": "He is polite to a fault.",
         "id": "n4-v-0076",
         "level": "N4",
@@ -10474,7 +10474,7 @@ window.JLPT_QUESTIONS_DATA = {
           "失敗"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【砂】（すな：）です。",
+        "explanation": "文脈から最も自然で適切な語は【砂】（すな）です。",
         "translationEn": "We have no sugar.",
         "id": "n4-v-0078",
         "level": "N4",
@@ -10491,7 +10491,7 @@ window.JLPT_QUESTIONS_DATA = {
           "こうきょう"
         ],
         "correct": 2,
-        "explanation": "「工業」の正しい読み方は【こうぎょう】です。（意味：）",
+        "explanation": "「工業」の正しい読み方は【こうぎょう】です。",
         "translationEn": "It's an industrial city.",
         "id": "n4-v-0079",
         "level": "N4",
@@ -10525,7 +10525,7 @@ window.JLPT_QUESTIONS_DATA = {
           "受ける"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【残る】（のこる：）です。",
+        "explanation": "文脈から最も自然で適切な語は【残る】（のこる）です。",
         "translationEn": "This song is catchy.",
         "id": "n4-v-0081",
         "level": "N4",
@@ -10576,7 +10576,7 @@ window.JLPT_QUESTIONS_DATA = {
           "眠い"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【眠い】（ねむい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【眠い】（ねむい）です。",
         "translationEn": "Are you sleepy?",
         "id": "n4-v-0084",
         "level": "N4",
@@ -10593,7 +10593,7 @@ window.JLPT_QUESTIONS_DATA = {
           "しぱい"
         ],
         "correct": 0,
-        "explanation": "「失敗」の正しい読み方は【しっぱい】です。（意味：）",
+        "explanation": "「失敗」の正しい読み方は【しっぱい】です。",
         "translationEn": "You will fail.",
         "id": "n4-v-0085",
         "level": "N4",
@@ -10627,7 +10627,7 @@ window.JLPT_QUESTIONS_DATA = {
           "屋上"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【複雑】（ふくざつ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【複雑】（ふくざつ）です。",
         "translationEn": "It's complicated as hell.",
         "id": "n4-v-0087",
         "level": "N4",
@@ -10678,7 +10678,7 @@ window.JLPT_QUESTIONS_DATA = {
           "お祭り"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【大事】（だいじ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【大事】（だいじ）です。",
         "translationEn": "Is it important?",
         "id": "n4-v-0090",
         "level": "N4",
@@ -10695,7 +10695,7 @@ window.JLPT_QUESTIONS_DATA = {
           "だえぶ"
         ],
         "correct": 2,
-        "explanation": "「大分」の正しい読み方は【だいぶ】です。（意味：）",
+        "explanation": "「大分」の正しい読み方は【だいぶ】です。",
         "translationEn": "It's fairly warm today.",
         "id": "n4-v-0091",
         "level": "N4",
@@ -10729,7 +10729,7 @@ window.JLPT_QUESTIONS_DATA = {
           "意見"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【怖い】（こわい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【怖い】（こわい）です。",
         "translationEn": "Are you still scared?",
         "id": "n4-v-0093",
         "level": "N4",
@@ -10746,7 +10746,7 @@ window.JLPT_QUESTIONS_DATA = {
           "あえだ"
         ],
         "correct": 1,
-        "explanation": "「間」の正しい読み方は【あいだ】です。（意味：）",
+        "explanation": "「間」の正しい読み方は【あいだ】です。",
         "translationEn": "Room for rent.",
         "id": "n4-v-0094",
         "level": "N4",
@@ -10780,7 +10780,7 @@ window.JLPT_QUESTIONS_DATA = {
           "一度"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【一度】（いちど：）です。",
+        "explanation": "文脈から最も自然で適切な語は【一度】（いちど）です。",
         "translationEn": "We are coming at once.",
         "id": "n4-v-0096",
         "level": "N4",
@@ -10797,7 +10797,7 @@ window.JLPT_QUESTIONS_DATA = {
           "おくじょ"
         ],
         "correct": 0,
-        "explanation": "「屋上」の正しい読み方は【おくじょう】です。（意味：）",
+        "explanation": "「屋上」の正しい読み方は【おくじょう】です。",
         "translationEn": "A cat is walking on the roof.",
         "id": "n4-v-0097",
         "level": "N4",
@@ -10831,7 +10831,7 @@ window.JLPT_QUESTIONS_DATA = {
           "場合"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【遠く】（とおく：）です。",
+        "explanation": "文脈から最も自然で適切な語は【遠く】（とおく）です。",
         "translationEn": "Are you guys far away?",
         "id": "n4-v-0099",
         "level": "N4",
@@ -10848,7 +10848,7 @@ window.JLPT_QUESTIONS_DATA = {
           "せいじ"
         ],
         "correct": 3,
-        "explanation": "「政治」の正しい読み方は【せいじ】です。（意味：）",
+        "explanation": "「政治」の正しい読み方は【せいじ】です。",
         "translationEn": "He is every bit a politician.",
         "id": "n4-v-0100",
         "level": "N4",
@@ -10882,7 +10882,7 @@ window.JLPT_QUESTIONS_DATA = {
           "経済"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【意見】（いけん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【意見】（いけん）です。",
         "translationEn": "I agree with you.",
         "id": "n4-v-0102",
         "level": "N4",
@@ -10899,7 +10899,7 @@ window.JLPT_QUESTIONS_DATA = {
           "たんぼう"
         ],
         "correct": 2,
-        "explanation": "「暖房」の正しい読み方は【だんぼう】です。（意味：）",
+        "explanation": "「暖房」の正しい読み方は【だんぼう】です。",
         "translationEn": "Did you turn off the heater?",
         "id": "n4-v-0103",
         "level": "N4",
@@ -10933,7 +10933,7 @@ window.JLPT_QUESTIONS_DATA = {
           "悲しい"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【場合】（ばあい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【場合】（ばあい）です。",
         "translationEn": "They are the extreme cases.",
         "id": "n4-v-0105",
         "level": "N4",
@@ -10984,7 +10984,7 @@ window.JLPT_QUESTIONS_DATA = {
           "最初"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【最初】（さいしょ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【最初】（さいしょ）です。",
         "translationEn": "He was the first to come.",
         "id": "n4-v-0108",
         "level": "N4",
@@ -11001,7 +11001,7 @@ window.JLPT_QUESTIONS_DATA = {
           "けえざい"
         ],
         "correct": 0,
-        "explanation": "「経済」の正しい読み方は【けいざい】です。（意味：）",
+        "explanation": "「経済」の正しい読み方は【けいざい】です。",
         "translationEn": "He is an expert in economics.",
         "id": "n4-v-0109",
         "level": "N4",
@@ -11035,7 +11035,7 @@ window.JLPT_QUESTIONS_DATA = {
           "特別"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【合う】（あう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【合う】（あう）です。",
         "translationEn": "You look good in black.",
         "id": "n4-v-0111",
         "level": "N4",
@@ -11052,7 +11052,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ふかい"
         ],
         "correct": 3,
-        "explanation": "「深い」の正しい読み方は【ふかい】です。（意味：）",
+        "explanation": "「深い」の正しい読み方は【ふかい】です。",
         "translationEn": "This lake is deep.",
         "id": "n4-v-0112",
         "level": "N4",
@@ -11086,7 +11086,7 @@ window.JLPT_QUESTIONS_DATA = {
           "考える"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【食事】（しょくじする：）です。",
+        "explanation": "文脈から最も自然で適切な語は【食事】（しょくじする）です。",
         "translationEn": "Dinner's ready.",
         "id": "n4-v-0114",
         "level": "N4",
@@ -11137,7 +11137,7 @@ window.JLPT_QUESTIONS_DATA = {
           "包む"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【悲しい】（かなしい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【悲しい】（かなしい）です。",
         "translationEn": "I'm sad.",
         "id": "n4-v-0117",
         "level": "N4",
@@ -11154,7 +11154,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ごたえ"
         ],
         "correct": 1,
-        "explanation": "「答」の正しい読み方は【こたえ】です。（意味：）",
+        "explanation": "「答」の正しい読み方は【こたえ】です。",
         "translationEn": "How many questions did you answer?",
         "id": "n4-v-0118",
         "level": "N4",
@@ -11188,7 +11188,7 @@ window.JLPT_QUESTIONS_DATA = {
           "回る"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【回る】（まわる：）です。",
+        "explanation": "文脈から最も自然で適切な語は【回る】（まわる）です。",
         "translationEn": "Bees are flying around.",
         "id": "n4-v-0120",
         "level": "N4",
@@ -11205,7 +11205,7 @@ window.JLPT_QUESTIONS_DATA = {
           "おどろぐ"
         ],
         "correct": 0,
-        "explanation": "「驚く」の正しい読み方は【おどろく】です。（意味：）",
+        "explanation": "「驚く」の正しい読み方は【おどろく】です。",
         "translationEn": "She is certain to be surprised.",
         "id": "n4-v-0121",
         "level": "N4",
@@ -11239,7 +11239,7 @@ window.JLPT_QUESTIONS_DATA = {
           "過ぎる"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【席】（せき：）です。",
+        "explanation": "文脈から最も自然で適切な語は【席】（せき）です。",
         "translationEn": "I will join it!",
         "id": "n4-v-0123",
         "level": "N4",
@@ -11256,7 +11256,7 @@ window.JLPT_QUESTIONS_DATA = {
           "とくべつ"
         ],
         "correct": 3,
-        "explanation": "「特別」の正しい読み方は【とくべつ】です。（意味：）",
+        "explanation": "「特別」の正しい読み方は【とくべつ】です。",
         "translationEn": "You're special.",
         "id": "n4-v-0124",
         "level": "N4",
@@ -11290,7 +11290,7 @@ window.JLPT_QUESTIONS_DATA = {
           "降り出す"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【連絡】（れんらく：）です。",
+        "explanation": "文脈から最も自然で適切な語は【連絡】（れんらく）です。",
         "translationEn": "Keep in touch.",
         "id": "n4-v-0126",
         "level": "N4",
@@ -11307,7 +11307,7 @@ window.JLPT_QUESTIONS_DATA = {
           "かな"
         ],
         "correct": 2,
-        "explanation": "「家内」の正しい読み方は【かない】です。（意味：）",
+        "explanation": "「家内」の正しい読み方は【かない】です。",
         "translationEn": "My wife is a doctor.",
         "id": "n4-v-0127",
         "level": "N4",
@@ -11341,7 +11341,7 @@ window.JLPT_QUESTIONS_DATA = {
           "貿易"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【包む】（つつむ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【包む】（つつむ）です。",
         "translationEn": "You don't have to wrap it up.",
         "id": "n4-v-0129",
         "level": "N4",
@@ -11358,7 +11358,7 @@ window.JLPT_QUESTIONS_DATA = {
           "しんぷんしゃ"
         ],
         "correct": 1,
-        "explanation": "「新聞社」の正しい読み方は【しんぶんしゃ】です。（意味：）",
+        "explanation": "「新聞社」の正しい読み方は【しんぶんしゃ】です。",
         "translationEn": "Which newspaper do you work for?",
         "id": "n4-v-0130",
         "level": "N4",
@@ -11392,7 +11392,7 @@ window.JLPT_QUESTIONS_DATA = {
           "島"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【島】（しま：）です。",
+        "explanation": "文脈から最も自然で適切な語は【島】（しま）です。",
         "translationEn": "Japan is an island country.",
         "id": "n4-v-0132",
         "level": "N4",
@@ -11409,7 +11409,7 @@ window.JLPT_QUESTIONS_DATA = {
           "そつぎょお"
         ],
         "correct": 0,
-        "explanation": "「卒業」の正しい読み方は【そつぎょう】です。（意味：）",
+        "explanation": "「卒業」の正しい読み方は【そつぎょう】です。",
         "translationEn": "I graduated from the school.",
         "id": "n4-v-0133",
         "level": "N4",
@@ -11460,7 +11460,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ふりだす"
         ],
         "correct": 3,
-        "explanation": "「降り出す」の正しい読み方は【ふりだす】です。（意味：）",
+        "explanation": "「降り出す」の正しい読み方は【ふりだす】です。",
         "translationEn": "It will begin snowing before long.",
         "id": "n4-v-0136",
         "level": "N4",
@@ -11494,7 +11494,7 @@ window.JLPT_QUESTIONS_DATA = {
           "上る"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【発音】（はつおん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【発音】（はつおん）です。",
         "translationEn": "You have good pronunciation.",
         "id": "n4-v-0138",
         "level": "N4",
@@ -11511,7 +11511,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ぽうえき"
         ],
         "correct": 2,
-        "explanation": "「貿易」の正しい読み方は【ぼうえき】です。（意味：）",
+        "explanation": "「貿易」の正しい読み方は【ぼうえき】です。",
         "translationEn": "Trade increased the country's wealth.",
         "id": "n4-v-0139",
         "level": "N4",
@@ -11545,7 +11545,7 @@ window.JLPT_QUESTIONS_DATA = {
           "柔らかい"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【大学生】（だいがくせい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【大学生】（だいがくせい）です。",
         "translationEn": "I am a university student.",
         "id": "n4-v-0141",
         "level": "N4",
@@ -11562,7 +11562,7 @@ window.JLPT_QUESTIONS_DATA = {
           "きじゅつ"
         ],
         "correct": 1,
-        "explanation": "「技術」の正しい読み方は【ぎじゅつ】です。（意味：）",
+        "explanation": "「技術」の正しい読み方は【ぎじゅつ】です。",
         "translationEn": "It seems to be a stupid piece of technology.",
         "id": "n4-v-0142",
         "level": "N4",
@@ -11596,7 +11596,7 @@ window.JLPT_QUESTIONS_DATA = {
           "手伝う"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【手伝う】（てつだう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【手伝う】（てつだう）です。",
         "translationEn": "I'll help.",
         "id": "n4-v-0144",
         "level": "N4",
@@ -11647,7 +11647,7 @@ window.JLPT_QUESTIONS_DATA = {
           "予約"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【住所】（じゅうしょ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【住所】（じゅうしょ）です。",
         "translationEn": "Here's the address.",
         "id": "n4-v-0147",
         "level": "N4",
@@ -11664,7 +11664,7 @@ window.JLPT_QUESTIONS_DATA = {
           "でんぽう"
         ],
         "correct": 3,
-        "explanation": "「電報」の正しい読み方は【でんぽう】です。（意味：）",
+        "explanation": "「電報」の正しい読み方は【でんぽう】です。",
         "translationEn": "Send the telegram at once.",
         "id": "n4-v-0148",
         "level": "N4",
@@ -11698,7 +11698,7 @@ window.JLPT_QUESTIONS_DATA = {
           "小説"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【退院】（たいいんする：）です。",
+        "explanation": "文脈から最も自然で適切な語は【退院】（たいいんする）です。",
         "translationEn": "The patient was discharged from hospital.",
         "id": "n4-v-0150",
         "level": "N4",
@@ -11715,7 +11715,7 @@ window.JLPT_QUESTIONS_DATA = {
           "しゃぢょう"
         ],
         "correct": 2,
-        "explanation": "「社長」の正しい読み方は【しゃちょう】です。（意味：）",
+        "explanation": "「社長」の正しい読み方は【しゃちょう】です。",
         "translationEn": "The president is out now.",
         "id": "n4-v-0151",
         "level": "N4",
@@ -11749,7 +11749,7 @@ window.JLPT_QUESTIONS_DATA = {
           "漫画"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【倒れる】（たおれる：）です。",
+        "explanation": "文脈から最も自然で適切な語は【倒れる】（たおれる）です。",
         "translationEn": "A house divided against itself can't stand.",
         "id": "n4-v-0153",
         "level": "N4",
@@ -11766,7 +11766,7 @@ window.JLPT_QUESTIONS_DATA = {
           "やわらがい"
         ],
         "correct": 1,
-        "explanation": "「柔らかい」の正しい読み方は【やわらかい】です。（意味：）",
+        "explanation": "「柔らかい」の正しい読み方は【やわらかい】です。",
         "translationEn": "Your body is soft.",
         "id": "n4-v-0154",
         "level": "N4",
@@ -11800,7 +11800,7 @@ window.JLPT_QUESTIONS_DATA = {
           "為"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【為】（ため：）です。",
+        "explanation": "文脈から最も自然で適切な語は【為】（ため）です。",
         "translationEn": "That's just a cheap publicity stunt.",
         "id": "n4-v-0156",
         "level": "N4",
@@ -11817,7 +11817,7 @@ window.JLPT_QUESTIONS_DATA = {
           "しょうら"
         ],
         "correct": 0,
-        "explanation": "「将来」の正しい読み方は【しょうらい】です。（意味：）",
+        "explanation": "「将来」の正しい読み方は【しょうらい】です。",
         "translationEn": "Prepare yourself for the future.",
         "id": "n4-v-0157",
         "level": "N4",
@@ -11851,7 +11851,7 @@ window.JLPT_QUESTIONS_DATA = {
           "焼ける"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【取り替える】（とりかえる：）です。",
+        "explanation": "文脈から最も自然で適切な語は【取り替える】（とりかえる）です。",
         "translationEn": "I've decided to replace the shutters.",
         "id": "n4-v-0159",
         "level": "N4",
@@ -11868,7 +11868,7 @@ window.JLPT_QUESTIONS_DATA = {
           "しょうせつ"
         ],
         "correct": 3,
-        "explanation": "「小説」の正しい読み方は【しょうせつ】です。（意味：）",
+        "explanation": "「小説」の正しい読み方は【しょうせつ】です。",
         "translationEn": "I'll be a novelist.",
         "id": "n4-v-0160",
         "level": "N4",
@@ -11902,7 +11902,7 @@ window.JLPT_QUESTIONS_DATA = {
           "送る"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【寂しい】（さびしい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【寂しい】（さびしい）です。",
         "translationEn": "I also miss him.",
         "id": "n4-v-0162",
         "level": "N4",
@@ -11919,7 +11919,7 @@ window.JLPT_QUESTIONS_DATA = {
           "てぷくろ"
         ],
         "correct": 2,
-        "explanation": "「手袋」の正しい読み方は【てぶくろ】です。（意味：）",
+        "explanation": "「手袋」の正しい読み方は【てぶくろ】です。",
         "translationEn": "Are you wearing gloves?",
         "id": "n4-v-0163",
         "level": "N4",
@@ -11953,7 +11953,7 @@ window.JLPT_QUESTIONS_DATA = {
           "近所"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【急】（きゅう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【急】（きゅう）です。",
         "translationEn": "More haste, less speed.",
         "id": "n4-v-0165",
         "level": "N4",
@@ -11970,7 +11970,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ぜつめい"
         ],
         "correct": 1,
-        "explanation": "「説明」の正しい読み方は【せつめい】です。（意味：）",
+        "explanation": "「説明」の正しい読み方は【せつめい】です。",
         "translationEn": "Let me try to explain.",
         "id": "n4-v-0166",
         "level": "N4",
@@ -12004,7 +12004,7 @@ window.JLPT_QUESTIONS_DATA = {
           "研究"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【研究】（けんきゅう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【研究】（けんきゅう）です。",
         "translationEn": "His study absorbs him.",
         "id": "n4-v-0168",
         "level": "N4",
@@ -12021,7 +12021,7 @@ window.JLPT_QUESTIONS_DATA = {
           "こうしょう"
         ],
         "correct": 0,
-        "explanation": "「工場」の正しい読み方は【こうじょう】です。（意味：）",
+        "explanation": "「工場」の正しい読み方は【こうじょう】です。",
         "translationEn": "They labored in the factories.",
         "id": "n4-v-0169",
         "level": "N4",
@@ -12055,7 +12055,7 @@ window.JLPT_QUESTIONS_DATA = {
           "拝見"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【送る】（おくる：）です。",
+        "explanation": "文脈から最も自然で適切な語は【送る】（おくる）です。",
         "translationEn": "Who are they for?",
         "id": "n4-v-0171",
         "level": "N4",
@@ -12072,7 +12072,7 @@ window.JLPT_QUESTIONS_DATA = {
           "おもう"
         ],
         "correct": 3,
-        "explanation": "「思う」の正しい読み方は【おもう】です。（意味：）",
+        "explanation": "「思う」の正しい読み方は【おもう】です。",
         "translationEn": "Guess who?",
         "id": "n4-v-0172",
         "level": "N4",
@@ -12106,7 +12106,7 @@ window.JLPT_QUESTIONS_DATA = {
           "お嬢さん"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【近所】（きんじょ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【近所】（きんじょ）です。",
         "translationEn": "He's my neighbour.",
         "id": "n4-v-0174",
         "level": "N4",
@@ -12157,7 +12157,7 @@ window.JLPT_QUESTIONS_DATA = {
           "事故"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【妻】（つま：）です。",
+        "explanation": "文脈から最も自然で適切な語は【妻】（つま）です。",
         "translationEn": "I'm afraid of my wife.",
         "id": "n4-v-0177",
         "level": "N4",
@@ -12208,7 +12208,7 @@ window.JLPT_QUESTIONS_DATA = {
           "美しい"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【美しい】（うつくしい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【美しい】（うつくしい）です。",
         "translationEn": "I'm beautiful.",
         "id": "n4-v-0180",
         "level": "N4",
@@ -12225,7 +12225,7 @@ window.JLPT_QUESTIONS_DATA = {
           "える"
         ],
         "correct": 0,
-        "explanation": "「植える」の正しい読み方は【うえる】です。（意味：）",
+        "explanation": "「植える」の正しい読み方は【うえる】です。",
         "translationEn": "Spring is the time to plant trees.",
         "id": "n4-v-0181",
         "level": "N4",
@@ -12259,7 +12259,7 @@ window.JLPT_QUESTIONS_DATA = {
           "比べる"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【拝見】（はいけんする：）です。",
+        "explanation": "文脈から最も自然で適切な語は【拝見】（はいけんする）です。",
         "translationEn": "May I see your boarding pass, please?",
         "id": "n4-v-0183",
         "level": "N4",
@@ -12276,7 +12276,7 @@ window.JLPT_QUESTIONS_DATA = {
           "きょうそう"
         ],
         "correct": 3,
-        "explanation": "「競争」の正しい読み方は【きょうそう】です。（意味：）",
+        "explanation": "「競争」の正しい読み方は【きょうそう】です。",
         "translationEn": "I had a race with him.",
         "id": "n4-v-0184",
         "level": "N4",
@@ -12310,7 +12310,7 @@ window.JLPT_QUESTIONS_DATA = {
           "運転手"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【お嬢さん】（おじょうさん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【お嬢さん】（おじょうさん）です。",
         "translationEn": "What's your daughter's name?",
         "id": "n4-v-0186",
         "level": "N4",
@@ -12327,7 +12327,7 @@ window.JLPT_QUESTIONS_DATA = {
           "はえしゃ"
         ],
         "correct": 2,
-        "explanation": "「歯医者」の正しい読み方は【はいしゃ】です。（意味：）",
+        "explanation": "「歯医者」の正しい読み方は【はいしゃ】です。",
         "translationEn": "He went to the dentist.",
         "id": "n4-v-0187",
         "level": "N4",
@@ -12361,7 +12361,7 @@ window.JLPT_QUESTIONS_DATA = {
           "相談"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【社会】（しゃかい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【社会】（しゃかい）です。",
         "translationEn": "Violence is the cancer of our society.",
         "id": "n4-v-0189",
         "level": "N4",
@@ -12378,7 +12378,7 @@ window.JLPT_QUESTIONS_DATA = {
           "たふう"
         ],
         "correct": 1,
-        "explanation": "「台風」の正しい読み方は【たいふう】です。（意味：）",
+        "explanation": "「台風」の正しい読み方は【たいふう】です。",
         "translationEn": "The typhoon is gone.",
         "id": "n4-v-0190",
         "level": "N4",
@@ -12412,7 +12412,7 @@ window.JLPT_QUESTIONS_DATA = {
           "水道"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【水道】（すいどう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【水道】（すいどう）です。",
         "translationEn": "The water pipe burst.",
         "id": "n4-v-0192",
         "level": "N4",
@@ -12429,7 +12429,7 @@ window.JLPT_QUESTIONS_DATA = {
           "おつと"
         ],
         "correct": 0,
-        "explanation": "「夫」の正しい読み方は【おっと】です。（意味：）",
+        "explanation": "「夫」の正しい読み方は【おっと】です。",
         "translationEn": "Are you going to be OK?",
         "id": "n4-v-0193",
         "level": "N4",
@@ -12463,7 +12463,7 @@ window.JLPT_QUESTIONS_DATA = {
           "以外"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【裏】（うら：）です。",
+        "explanation": "文脈から最も自然で適切な語は【裏】（うら）です。",
         "translationEn": "He turned traitor.",
         "id": "n4-v-0195",
         "level": "N4",
@@ -12480,7 +12480,7 @@ window.JLPT_QUESTIONS_DATA = {
           "うんてんしゅ"
         ],
         "correct": 3,
-        "explanation": "「運転手」の正しい読み方は【うんてんしゅ】です。（意味：）",
+        "explanation": "「運転手」の正しい読み方は【うんてんしゅ】です。",
         "translationEn": "He is a bus driver.",
         "id": "n4-v-0196",
         "level": "N4",
@@ -12514,7 +12514,7 @@ window.JLPT_QUESTIONS_DATA = {
           "海岸"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【帰り】（かえり：）です。",
+        "explanation": "文脈から最も自然で適切な語は【帰り】（かえり）です。",
         "translationEn": "Go home.",
         "id": "n4-v-0198",
         "level": "N4",
@@ -12531,7 +12531,7 @@ window.JLPT_QUESTIONS_DATA = {
           "まにあお"
         ],
         "correct": 2,
-        "explanation": "「間に合う」の正しい読み方は【まにあう】です。（意味：）",
+        "explanation": "「間に合う」の正しい読み方は【まにあう】です。",
         "translationEn": "I can still make it.",
         "id": "n4-v-0199",
         "level": "N4",
@@ -12565,7 +12565,7 @@ window.JLPT_QUESTIONS_DATA = {
           "冷える"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【動物園】（どうぶつえん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【動物園】（どうぶつえん）です。",
         "translationEn": "Let's go to the zoo.",
         "id": "n4-v-0201",
         "level": "N4",
@@ -12582,7 +12582,7 @@ window.JLPT_QUESTIONS_DATA = {
           "たどえば"
         ],
         "correct": 1,
-        "explanation": "「例えば」の正しい読み方は【たとえば】です。（意味：）",
+        "explanation": "「例えば」の正しい読み方は【たとえば】です。",
         "translationEn": "For example, this is a pen.",
         "id": "n4-v-0202",
         "level": "N4",
@@ -12616,7 +12616,7 @@ window.JLPT_QUESTIONS_DATA = {
           "残念"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【残念】（ざんねん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【残念】（ざんねん）です。",
         "translationEn": "That's too bad.",
         "id": "n4-v-0204",
         "level": "N4",
@@ -12633,7 +12633,7 @@ window.JLPT_QUESTIONS_DATA = {
           "かえがん"
         ],
         "correct": 0,
-        "explanation": "「海岸」の正しい読み方は【かいがん】です。（意味：）",
+        "explanation": "「海岸」の正しい読み方は【かいがん】です。",
         "translationEn": "They went to the beach.",
         "id": "n4-v-0205",
         "level": "N4",
@@ -12661,13 +12661,13 @@ window.JLPT_QUESTIONS_DATA = {
         "categoryJa": "語彙・文脈規定",
         "question": "世間は（　　）。",
         "options": [
-          "泥棒",
+          "荷物",
           "木綿",
           "厳しい",
           "心配"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【厳しい】（きびしい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【厳しい】（きびしい）です。",
         "translationEn": "The world is harsh.",
         "id": "n4-v-0207",
         "level": "N4",
@@ -12684,7 +12684,7 @@ window.JLPT_QUESTIONS_DATA = {
           "さんぎょう"
         ],
         "correct": 3,
-        "explanation": "「産業」の正しい読み方は【さんぎょう】です。（意味：）",
+        "explanation": "「産業」の正しい読み方は【さんぎょう】です。",
         "translationEn": "Japan is an industrial country.",
         "id": "n4-v-0208",
         "level": "N4",
@@ -12696,7 +12696,7 @@ window.JLPT_QUESTIONS_DATA = {
         "question": "そんなに<u>さわぐ</u>な。",
         "options": [
           "騒ぐ",
-          "泥棒",
+          "荷物",
           "木綿",
           "人口"
         ],
@@ -12735,7 +12735,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ぎょうみ"
         ],
         "correct": 2,
-        "explanation": "「興味」の正しい読み方は【きょうみ】です。（意味：）",
+        "explanation": "「興味」の正しい読み方は【きょうみ】です。",
         "translationEn": "I'm not interested.",
         "id": "n4-v-0211",
         "level": "N4",
@@ -12769,7 +12769,7 @@ window.JLPT_QUESTIONS_DATA = {
           "自由"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【高校生】（こうこうせい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【高校生】（こうこうせい）です。",
         "translationEn": "Are you a high school student?",
         "id": "n4-v-0213",
         "level": "N4",
@@ -12786,7 +12786,7 @@ window.JLPT_QUESTIONS_DATA = {
           "じんごう"
         ],
         "correct": 1,
-        "explanation": "「人口」の正しい読み方は【じんこう】です。（意味：）",
+        "explanation": "「人口」の正しい読み方は【じんこう】です。",
         "translationEn": "The city has a large population.",
         "id": "n4-v-0214",
         "level": "N4",
@@ -12820,7 +12820,7 @@ window.JLPT_QUESTIONS_DATA = {
           "木綿"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【木綿】（もめん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【木綿】（もめん）です。",
         "translationEn": "This blouse is cotton.",
         "id": "n4-v-0216",
         "level": "N4",
@@ -12829,19 +12829,19 @@ window.JLPT_QUESTIONS_DATA = {
       {
         "category": "kanji_reading",
         "categoryJa": "漢字の読み",
-        "question": "出かける ときは、泥棒に 気をつけて 窓の かぎを かけましょう。",
+        "question": "料理に 使う <u>道具</u>を きれいに 洗いました。",
         "options": [
-          "どろぼう",
-          "どろぼお",
-          "とろぼう",
-          "どろぽう"
+          "どうぐ",
+          "どうく",
+          "とうぐ",
+          "どぐ"
         ],
         "correct": 0,
-        "explanation": "「泥棒」の正しい読み方は【どろぼう】です。（意味：）",
-        "translationEn": "He is a thief.",
+        "explanation": "「道具」の正しい読み方は【どうぐ】です。",
+        "translationEn": "I cleanly washed the utensils used for cooking.",
         "id": "n4-v-0217",
         "level": "N4",
-        "question_ruby": "<ruby>出<rt>で</rt></ruby>かける ときは、<ruby>泥棒<rt>どろぼう</rt></ruby>に <ruby>気<rt>き</rt></ruby>をつけて <ruby>窓<rt>まど</rt></ruby>の かぎを かけましょう。"
+        "question_ruby": "<ruby>料理<rt>りょうり</rt></ruby>に <ruby>使<rt>つか</rt></ruby>う <u>道具</u>を きれいに <ruby>洗<rt>あら</rt></ruby>いました。"
       },
       {
         "category": "kanji_writing",
@@ -12871,7 +12871,7 @@ window.JLPT_QUESTIONS_DATA = {
           "科学"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【注意】（ちゅうい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【注意】（ちゅうい）です。",
         "translationEn": "Beware of the dog!",
         "id": "n4-v-0219",
         "level": "N4",
@@ -12888,7 +12888,7 @@ window.JLPT_QUESTIONS_DATA = {
           "こうどう"
         ],
         "correct": 3,
-        "explanation": "「講堂」の正しい読み方は【こうどう】です。（意味：）",
+        "explanation": "「講堂」の正しい読み方は【こうどう】です。",
         "translationEn": "The teacher assembled the students in the hall.",
         "id": "n4-v-0220",
         "level": "N4",
@@ -12922,7 +12922,7 @@ window.JLPT_QUESTIONS_DATA = {
           "高校"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【動く】（うごく：）です。",
+        "explanation": "文脈から最も自然で適切な語は【動く】（うごく）です。",
         "translationEn": "That sounds very tempting.",
         "id": "n4-v-0222",
         "level": "N4",
@@ -12939,7 +12939,7 @@ window.JLPT_QUESTIONS_DATA = {
           "じゆ"
         ],
         "correct": 2,
-        "explanation": "「自由」の正しい読み方は【じゆう】です。（意味：）",
+        "explanation": "「自由」の正しい読み方は【じゆう】です。",
         "translationEn": "You're a free man.",
         "id": "n4-v-0223",
         "level": "N4",
@@ -12973,7 +12973,7 @@ window.JLPT_QUESTIONS_DATA = {
           "遊び"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【見物】（けんぶつ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【見物】（けんぶつ）です。",
         "translationEn": "Shall we go sightseeing around town?",
         "id": "n4-v-0225",
         "level": "N4",
@@ -12990,7 +12990,7 @@ window.JLPT_QUESTIONS_DATA = {
           "おつす"
         ],
         "correct": 1,
-        "explanation": "「写す」の正しい読み方は【うつす】です。（意味：）",
+        "explanation": "「写す」の正しい読み方は【うつす】です。",
         "translationEn": "She will copy her friend's notebook.",
         "id": "n4-v-0226",
         "level": "N4",
@@ -13024,7 +13024,7 @@ window.JLPT_QUESTIONS_DATA = {
           "景色"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【景色】（けしき：）です。",
+        "explanation": "文脈から最も自然で適切な語は【景色】（けしき）です。",
         "translationEn": "The view is breathtaking.",
         "id": "n4-v-0228",
         "level": "N4",
@@ -13041,7 +13041,7 @@ window.JLPT_QUESTIONS_DATA = {
           "かがぐ"
         ],
         "correct": 0,
-        "explanation": "「科学」の正しい読み方は【かがく】です。（意味：）",
+        "explanation": "「科学」の正しい読み方は【かがく】です。",
         "translationEn": "He is a scientist.",
         "id": "n4-v-0229",
         "level": "N4",
@@ -13075,7 +13075,7 @@ window.JLPT_QUESTIONS_DATA = {
           "数学"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【雲】（くも：）です。",
+        "explanation": "文脈から最も自然で適切な語は【雲】（くも）です。",
         "translationEn": "What colour is the cloud?",
         "id": "n4-v-0231",
         "level": "N4",
@@ -13092,7 +13092,7 @@ window.JLPT_QUESTIONS_DATA = {
           "こうこう"
         ],
         "correct": 3,
-        "explanation": "「高校」の正しい読み方は【こうこう】です。（意味：）",
+        "explanation": "「高校」の正しい読み方は【こうこう】です。",
         "translationEn": "Are you a high school student?",
         "id": "n4-v-0232",
         "level": "N4",
@@ -13126,7 +13126,7 @@ window.JLPT_QUESTIONS_DATA = {
           "必要"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【笑う】（わらう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【笑う】（わらう）です。",
         "translationEn": "Tom smiles.",
         "id": "n4-v-0234",
         "level": "N4",
@@ -13143,7 +13143,7 @@ window.JLPT_QUESTIONS_DATA = {
           "あそぴ"
         ],
         "correct": 2,
-        "explanation": "「遊び」の正しい読み方は【あそび】です。（意味：）",
+        "explanation": "「遊び」の正しい読み方は【あそび】です。",
         "translationEn": "Let's play.",
         "id": "n4-v-0235",
         "level": "N4",
@@ -13177,7 +13177,7 @@ window.JLPT_QUESTIONS_DATA = {
           "集める"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【森】（もり：）です。",
+        "explanation": "文脈から最も自然で適切な語は【森】（もり）です。",
         "translationEn": "He lost his way in the woods.",
         "id": "n4-v-0237",
         "level": "N4",
@@ -13194,7 +13194,7 @@ window.JLPT_QUESTIONS_DATA = {
           "すええい"
         ],
         "correct": 1,
-        "explanation": "「水泳」の正しい読み方は【すいえい】です。（意味：）",
+        "explanation": "「水泳」の正しい読み方は【すいえい】です。",
         "translationEn": "Are you fond of swimming?",
         "id": "n4-v-0238",
         "level": "N4",
@@ -13228,7 +13228,7 @@ window.JLPT_QUESTIONS_DATA = {
           "数学"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【数学】（すうがく：）です。",
+        "explanation": "文脈から最も自然で適切な語は【数学】（すうがく）です。",
         "translationEn": "Mathematics is difficult.",
         "id": "n4-v-0240",
         "level": "N4",
@@ -13245,7 +13245,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ひつよお"
         ],
         "correct": 0,
-        "explanation": "「必要」の正しい読み方は【ひつよう】です。（意味：）",
+        "explanation": "「必要」の正しい読み方は【ひつよう】です。",
         "translationEn": "I need you.",
         "id": "n4-v-0241",
         "level": "N4",
@@ -13279,7 +13279,7 @@ window.JLPT_QUESTIONS_DATA = {
           "向かう"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【以上】（いじょう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【以上】（いじょう）です。",
         "translationEn": "Is that all?",
         "id": "n4-v-0243",
         "level": "N4",
@@ -13296,7 +13296,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ほうそうする"
         ],
         "correct": 3,
-        "explanation": "「放送」の正しい読み方は【ほうそうする】です。（意味：）",
+        "explanation": "「放送」の正しい読み方は【ほうそうする】です。",
         "translationEn": "Currently on air!",
         "id": "n4-v-0244",
         "level": "N4",
@@ -13330,7 +13330,7 @@ window.JLPT_QUESTIONS_DATA = {
           "小鳥"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【美術館】（びじゅつかん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【美術館】（びじゅつかん）です。",
         "translationEn": "We went to the museum.",
         "id": "n4-v-0246",
         "level": "N4",
@@ -13347,7 +13347,7 @@ window.JLPT_QUESTIONS_DATA = {
           "じょくりょうひん"
         ],
         "correct": 2,
-        "explanation": "「食料品」の正しい読み方は【しょくりょうひん】です。（意味：）",
+        "explanation": "「食料品」の正しい読み方は【しょくりょうひん】です。",
         "translationEn": "I need to buy some groceries.",
         "id": "n4-v-0247",
         "level": "N4",
@@ -13381,7 +13381,7 @@ window.JLPT_QUESTIONS_DATA = {
           "運ぶ"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【小学校】（しょうがっこう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【小学校】（しょうがっこう）です。",
         "translationEn": "Do you go to an elementary school?",
         "id": "n4-v-0249",
         "level": "N4",
@@ -13432,7 +13432,7 @@ window.JLPT_QUESTIONS_DATA = {
           "会話"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【会話】（かいわ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【会話】（かいわ）です。",
         "translationEn": "Why don't you join in the conversation?",
         "id": "n4-v-0252",
         "level": "N4",
@@ -13449,7 +13449,7 @@ window.JLPT_QUESTIONS_DATA = {
           "むかお"
         ],
         "correct": 0,
-        "explanation": "「向かう」の正しい読み方は【むかう】です。（意味：）",
+        "explanation": "「向かう」の正しい読み方は【むかう】です。",
         "translationEn": "She rides to the black sabbath.",
         "id": "n4-v-0253",
         "level": "N4",
@@ -13483,7 +13483,7 @@ window.JLPT_QUESTIONS_DATA = {
           "課長"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【下りる】（おりる：）です。",
+        "explanation": "文脈から最も自然で適切な語は【下りる】（おりる）です。",
         "translationEn": "I have trouble walking down stairs.",
         "id": "n4-v-0255",
         "level": "N4",
@@ -13534,7 +13534,7 @@ window.JLPT_QUESTIONS_DATA = {
           "召し上がる"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【会議室】（かいぎしつ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【会議室】（かいぎしつ）です。",
         "translationEn": "Where is the meeting room?",
         "id": "n4-v-0258",
         "level": "N4",
@@ -13551,7 +13551,7 @@ window.JLPT_QUESTIONS_DATA = {
           "はこぷ"
         ],
         "correct": 2,
-        "explanation": "「運ぶ」の正しい読み方は【はこぶ】です。（意味：）",
+        "explanation": "「運ぶ」の正しい読み方は【はこぶ】です。",
         "translationEn": "The wind carries seeds for great distances.",
         "id": "n4-v-0259",
         "level": "N4",
@@ -13585,7 +13585,7 @@ window.JLPT_QUESTIONS_DATA = {
           "消しゴム"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【首】（くび：）です。",
+        "explanation": "文脈から最も自然で適切な語は【首】（くび）です。",
         "translationEn": "You're fired.",
         "id": "n4-v-0261",
         "level": "N4",
@@ -13602,7 +13602,7 @@ window.JLPT_QUESTIONS_DATA = {
           "よじゅう"
         ],
         "correct": 1,
-        "explanation": "「予習」の正しい読み方は【よしゅう】です。（意味：）",
+        "explanation": "「予習」の正しい読み方は【よしゅう】です。",
         "translationEn": "He prepared his lessons.",
         "id": "n4-v-0262",
         "level": "N4",
@@ -13636,7 +13636,7 @@ window.JLPT_QUESTIONS_DATA = {
           "慣れる"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【慣れる】（なれる：）です。",
+        "explanation": "文脈から最も自然で適切な語は【慣れる】（なれる）です。",
         "translationEn": "You'll get used to it in no time.",
         "id": "n4-v-0264",
         "level": "N4",
@@ -13687,7 +13687,7 @@ window.JLPT_QUESTIONS_DATA = {
           "機会"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【治る】（なおる：）です。",
+        "explanation": "文脈から最も自然で適切な語は【治る】（なおる）です。",
         "translationEn": "I hope you'll recover quickly.",
         "id": "n4-v-0267",
         "level": "N4",
@@ -13704,7 +13704,7 @@ window.JLPT_QUESTIONS_DATA = {
           "めしあがる"
         ],
         "correct": 3,
-        "explanation": "「召し上がる」の正しい読み方は【めしあがる】です。（意味：）",
+        "explanation": "「召し上がる」の正しい読み方は【めしあがる】です。",
         "translationEn": "Step right up, gents, and say what you'll have.",
         "id": "n4-v-0268",
         "level": "N4",
@@ -13738,7 +13738,7 @@ window.JLPT_QUESTIONS_DATA = {
           "調べる"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【隅】（すみ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【隅】（すみ）です。",
         "translationEn": "Put it in the corner.",
         "id": "n4-v-0270",
         "level": "N4",
@@ -13755,7 +13755,7 @@ window.JLPT_QUESTIONS_DATA = {
           "もうしあける"
         ],
         "correct": 2,
-        "explanation": "「申し上げる」の正しい読み方は【もうしあげる】です。（意味：）",
+        "explanation": "「申し上げる」の正しい読み方は【もうしあげる】です。",
         "translationEn": "I had no desire to say anything against you.",
         "id": "n4-v-0271",
         "level": "N4",
@@ -13789,7 +13789,7 @@ window.JLPT_QUESTIONS_DATA = {
           "参る"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【飛行場】（ひこうじょう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【飛行場】（ひこうじょう）です。",
         "translationEn": "Can I pick my ticket up at the airport?",
         "id": "n4-v-0273",
         "level": "N4",
@@ -13806,7 +13806,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ぢゅうしゃ"
         ],
         "correct": 1,
-        "explanation": "「注射」の正しい読み方は【ちゅうしゃ】です。（意味：）",
+        "explanation": "「注射」の正しい読み方は【ちゅうしゃ】です。",
         "translationEn": "I'll give you a shot.",
         "id": "n4-v-0274",
         "level": "N4",
@@ -13840,7 +13840,7 @@ window.JLPT_QUESTIONS_DATA = {
           "負ける"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【負ける】（まける：）です。",
+        "explanation": "文脈から最も自然で適切な語は【負ける】（まける）です。",
         "translationEn": "When you lose, you actually win.",
         "id": "n4-v-0276",
         "level": "N4",
@@ -13857,7 +13857,7 @@ window.JLPT_QUESTIONS_DATA = {
           "じんせつ"
         ],
         "correct": 0,
-        "explanation": "「親切」の正しい読み方は【しんせつ】です。（意味：）",
+        "explanation": "「親切」の正しい読み方は【しんせつ】です。",
         "translationEn": "She is kind.",
         "id": "n4-v-0277",
         "level": "N4",
@@ -13891,7 +13891,7 @@ window.JLPT_QUESTIONS_DATA = {
           "役に立つ"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【調べる】（しらべる：）です。",
+        "explanation": "文脈から最も自然で適切な語は【調べる】（しらべる）です。",
         "translationEn": "I'll look up the vocabulary in the dictionary.",
         "id": "n4-v-0279",
         "level": "N4",
@@ -13908,7 +13908,7 @@ window.JLPT_QUESTIONS_DATA = {
           "だんせい"
         ],
         "correct": 3,
-        "explanation": "「男性」の正しい読み方は【だんせい】です。（意味：）",
+        "explanation": "「男性」の正しい読み方は【だんせい】です。",
         "translationEn": "Ladies before gentlemen.",
         "id": "n4-v-0280",
         "level": "N4",
@@ -13942,7 +13942,7 @@ window.JLPT_QUESTIONS_DATA = {
           "柔道"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【市民】（しみん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【市民】（しみん）です。",
         "translationEn": "I am a citizen of Sapporo.",
         "id": "n4-v-0282",
         "level": "N4",
@@ -13993,7 +13993,7 @@ window.JLPT_QUESTIONS_DATA = {
           "必ず"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【国際】（こくさい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【国際】（こくさい）です。",
         "translationEn": "Do we need a universal language?",
         "id": "n4-v-0285",
         "level": "N4",
@@ -14010,7 +14010,7 @@ window.JLPT_QUESTIONS_DATA = {
           "しかだ"
         ],
         "correct": 1,
-        "explanation": "「仕方」の正しい読み方は【しかた】です。（意味：）",
+        "explanation": "「仕方」の正しい読み方は【しかた】です。",
         "translationEn": "It can't be helped.",
         "id": "n4-v-0286",
         "level": "N4",
@@ -14044,7 +14044,7 @@ window.JLPT_QUESTIONS_DATA = {
           "危険"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【危険】（きけん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【危険】（きけん）です。",
         "translationEn": "Fire is dangerous.",
         "id": "n4-v-0288",
         "level": "N4",
@@ -14061,7 +14061,7 @@ window.JLPT_QUESTIONS_DATA = {
           "やくにだつ"
         ],
         "correct": 0,
-        "explanation": "「役に立つ」の正しい読み方は【やくにたつ】です。（意味：）",
+        "explanation": "「役に立つ」の正しい読み方は【やくにたつ】です。",
         "translationEn": "That ought to help.",
         "id": "n4-v-0289",
         "level": "N4",
@@ -14095,7 +14095,7 @@ window.JLPT_QUESTIONS_DATA = {
           "優しい"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【柔道】（じゅうどう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【柔道】（じゅうどう）です。",
         "translationEn": "I'm practising judo.",
         "id": "n4-v-0291",
         "level": "N4",
@@ -14112,7 +14112,7 @@ window.JLPT_QUESTIONS_DATA = {
           "こまかい"
         ],
         "correct": 3,
-        "explanation": "「細かい」の正しい読み方は【こまかい】です。（意味：）",
+        "explanation": "「細かい」の正しい読み方は【こまかい】です。",
         "translationEn": "I'm fussy.",
         "id": "n4-v-0292",
         "level": "N4",
@@ -14146,7 +14146,7 @@ window.JLPT_QUESTIONS_DATA = {
           "鳴る"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【必ず】（かならず：）です。",
+        "explanation": "文脈から最も自然で適切な語は【必ず】（かならず）です。",
         "translationEn": "I'll do it by all means.",
         "id": "n4-v-0294",
         "level": "N4",
@@ -14163,7 +14163,7 @@ window.JLPT_QUESTIONS_DATA = {
           "がんけい"
         ],
         "correct": 2,
-        "explanation": "「関係」の正しい読み方は【かんけい】です。（意味：）",
+        "explanation": "「関係」の正しい読み方は【かんけい】です。",
         "translationEn": "It is nothing to me.",
         "id": "n4-v-0295",
         "level": "N4",
@@ -14197,7 +14197,7 @@ window.JLPT_QUESTIONS_DATA = {
           "季節"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【珍しい】（めずらしい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【珍しい】（めずらしい）です。",
         "translationEn": "It's an unusual name.",
         "id": "n4-v-0297",
         "level": "N4",
@@ -14214,7 +14214,7 @@ window.JLPT_QUESTIONS_DATA = {
           "やさし"
         ],
         "correct": 1,
-        "explanation": "「優しい」の正しい読み方は【やさしい】です。（意味：）",
+        "explanation": "「優しい」の正しい読み方は【やさしい】です。",
         "translationEn": "He is kind.",
         "id": "n4-v-0298",
         "level": "N4",
@@ -14248,7 +14248,7 @@ window.JLPT_QUESTIONS_DATA = {
           "漬ける"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【漬ける】（つける：）です。",
+        "explanation": "文脈から最も自然で適切な語は【漬ける】（つける）です。",
         "translationEn": "If you're worried about your socks smelling, dipping them in citric acid solution might do the trick.",
         "id": "n4-v-0300",
         "level": "N4",
@@ -14265,7 +14265,7 @@ window.JLPT_QUESTIONS_DATA = {
           "にんぎょお"
         ],
         "correct": 0,
-        "explanation": "「人形」の正しい読み方は【にんぎょう】です。（意味：）",
+        "explanation": "「人形」の正しい読み方は【にんぎょう】です。",
         "translationEn": "That doll is scary.",
         "id": "n4-v-0301",
         "level": "N4",
@@ -14299,7 +14299,7 @@ window.JLPT_QUESTIONS_DATA = {
           "移る"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【品物】（しなもの：）です。",
+        "explanation": "文脈から最も自然で適切な語は【品物】（しなもの）です。",
         "translationEn": "This article is cheap.",
         "id": "n4-v-0303",
         "level": "N4",
@@ -14316,7 +14316,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ねぼう"
         ],
         "correct": 3,
-        "explanation": "「寝坊」の正しい読み方は【ねぼう】です。（意味：）",
+        "explanation": "「寝坊」の正しい読み方は【ねぼう】です。",
         "translationEn": "I overslept.",
         "id": "n4-v-0304",
         "level": "N4",
@@ -14350,7 +14350,7 @@ window.JLPT_QUESTIONS_DATA = {
           "払う"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【田舎】（いなか：）です。",
+        "explanation": "文脈から最も自然で適切な語は【田舎】（いなか）です。",
         "translationEn": "I grew up in the countryside.",
         "id": "n4-v-0306",
         "level": "N4",
@@ -14367,7 +14367,7 @@ window.JLPT_QUESTIONS_DATA = {
           "きせづ"
         ],
         "correct": 2,
-        "explanation": "「季節」の正しい読み方は【きせつ】です。（意味：）",
+        "explanation": "「季節」の正しい読み方は【きせつ】です。",
         "translationEn": "Spring is a delightful season.",
         "id": "n4-v-0307",
         "level": "N4",
@@ -14401,7 +14401,7 @@ window.JLPT_QUESTIONS_DATA = {
           "先輩"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【都合】（つごう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【都合】（つごう）です。",
         "translationEn": "For personal reasons.",
         "id": "n4-v-0309",
         "level": "N4",
@@ -14418,7 +14418,7 @@ window.JLPT_QUESTIONS_DATA = {
           "さがず"
         ],
         "correct": 1,
-        "explanation": "「探す」の正しい読み方は【さがす】です。（意味：）",
+        "explanation": "「探す」の正しい読み方は【さがす】です。",
         "translationEn": "I'll find another job.",
         "id": "n4-v-0310",
         "level": "N4",
@@ -14452,7 +14452,7 @@ window.JLPT_QUESTIONS_DATA = {
           "終わり"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【終わり】（おわり：）です。",
+        "explanation": "文脈から最も自然で適切な語は【終わり】（おわり）です。",
         "translationEn": "It never ends.",
         "id": "n4-v-0312",
         "level": "N4",
@@ -14469,7 +14469,7 @@ window.JLPT_QUESTIONS_DATA = {
           "つる"
         ],
         "correct": 0,
-        "explanation": "「移る」の正しい読み方は【うつる】です。（意味：）",
+        "explanation": "「移る」の正しい読み方は【うつる】です。",
         "translationEn": "Enthusiasm is contagious.",
         "id": "n4-v-0313",
         "level": "N4",
@@ -14503,7 +14503,7 @@ window.JLPT_QUESTIONS_DATA = {
           "伝える"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【払う】（はらう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【払う】（はらう）です。",
         "translationEn": "I'll pay today.",
         "id": "n4-v-0315",
         "level": "N4",
@@ -14520,7 +14520,7 @@ window.JLPT_QUESTIONS_DATA = {
           "てきとう"
         ],
         "correct": 3,
-        "explanation": "「適当」の正しい読み方は【てきとう】です。（意味：）",
+        "explanation": "「適当」の正しい読み方は【てきとう】です。",
         "translationEn": "Let's just wing it.",
         "id": "n4-v-0316",
         "level": "N4",
@@ -14554,7 +14554,7 @@ window.JLPT_QUESTIONS_DATA = {
           "入学"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【通う】（かよう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【通う】（かよう）です。",
         "translationEn": "I go to school on foot.",
         "id": "n4-v-0318",
         "level": "N4",
@@ -14571,7 +14571,7 @@ window.JLPT_QUESTIONS_DATA = {
           "わりおい"
         ],
         "correct": 2,
-        "explanation": "「割合」の正しい読み方は【わりあい】です。（意味：）",
+        "explanation": "「割合」の正しい読み方は【わりあい】です。",
         "translationEn": "They walked at the rate of three miles an hour.",
         "id": "n4-v-0319",
         "level": "N4",
@@ -14605,7 +14605,7 @@ window.JLPT_QUESTIONS_DATA = {
           "両方"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【利用】（りよう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【利用】（りよう）です。",
         "translationEn": "Do you recycle?",
         "id": "n4-v-0321",
         "level": "N4",
@@ -14622,7 +14622,7 @@ window.JLPT_QUESTIONS_DATA = {
           "だいだい"
         ],
         "correct": 1,
-        "explanation": "「大体」の正しい読み方は【だいたい】です。（意味：）",
+        "explanation": "「大体」の正しい読み方は【だいたい】です。",
         "translationEn": "That is almost correct.",
         "id": "n4-v-0322",
         "level": "N4",
@@ -14656,7 +14656,7 @@ window.JLPT_QUESTIONS_DATA = {
           "伝える"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【伝える】（つたえる：）です。",
+        "explanation": "文脈から最も自然で適切な語は【伝える】（つたえる）です。",
         "translationEn": "Iron transmits heat well.",
         "id": "n4-v-0324",
         "level": "N4",
@@ -14673,7 +14673,7 @@ window.JLPT_QUESTIONS_DATA = {
           "とどげる"
         ],
         "correct": 0,
-        "explanation": "「届ける」の正しい読み方は【とどける】です。（意味：）",
+        "explanation": "「届ける」の正しい読み方は【とどける】です。",
         "translationEn": "I was asked to deliver this.",
         "id": "n4-v-0325",
         "level": "N4",
@@ -14707,7 +14707,7 @@ window.JLPT_QUESTIONS_DATA = {
           "途中"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【会場】（かいじょう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【会場】（かいじょう）です。",
         "translationEn": "We sat at the back of the hall.",
         "id": "n4-v-0327",
         "level": "N4",
@@ -14724,7 +14724,7 @@ window.JLPT_QUESTIONS_DATA = {
           "にゅうがくする"
         ],
         "correct": 3,
-        "explanation": "「入学」の正しい読み方は【にゅうがくする】です。（意味：）",
+        "explanation": "「入学」の正しい読み方は【にゅうがくする】です。",
         "translationEn": "He bought his way into college.",
         "id": "n4-v-0328",
         "level": "N4",
@@ -14758,7 +14758,7 @@ window.JLPT_QUESTIONS_DATA = {
           "規則"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【具合】（ぐあい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【具合】（ぐあい）です。",
         "translationEn": "Are you feeling under the weather?",
         "id": "n4-v-0330",
         "level": "N4",
@@ -14775,7 +14775,7 @@ window.JLPT_QUESTIONS_DATA = {
           "りょほう"
         ],
         "correct": 2,
-        "explanation": "「両方」の正しい読み方は【りょうほう】です。（意味：）",
+        "explanation": "「両方」の正しい読み方は【りょうほう】です。",
         "translationEn": "I like both of them.",
         "id": "n4-v-0331",
         "level": "N4",
@@ -14809,7 +14809,7 @@ window.JLPT_QUESTIONS_DATA = {
           "警察"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【空く】（あく：）です。",
+        "explanation": "文脈から最も自然で適切な語は【空く】（あく）です。",
         "translationEn": "I will be free in ten minutes.",
         "id": "n4-v-0333",
         "level": "N4",
@@ -14826,7 +14826,7 @@ window.JLPT_QUESTIONS_DATA = {
           "はんだい"
         ],
         "correct": 1,
-        "explanation": "「反対」の正しい読み方は【はんたい】です。（意味：）",
+        "explanation": "「反対」の正しい読み方は【はんたい】です。",
         "translationEn": "The noes have it.",
         "id": "n4-v-0334",
         "level": "N4",
@@ -14860,7 +14860,7 @@ window.JLPT_QUESTIONS_DATA = {
           "途中"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【途中】（とちゅう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【途中】（とちゅう）です。",
         "translationEn": "Are you on your way home?",
         "id": "n4-v-0336",
         "level": "N4",
@@ -14877,7 +14877,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ひっごす"
         ],
         "correct": 0,
-        "explanation": "「引っ越す」の正しい読み方は【ひっこす】です。（意味：）",
+        "explanation": "「引っ越す」の正しい読み方は【ひっこす】です。",
         "translationEn": "Are we moving?",
         "id": "n4-v-0337",
         "level": "N4",
@@ -14911,7 +14911,7 @@ window.JLPT_QUESTIONS_DATA = {
           "部長"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【光る】（ひかる：）です。",
+        "explanation": "文脈から最も自然で適切な語は【光る】（ひかる）です。",
         "translationEn": "A sickle that gets used shines.",
         "id": "n4-v-0339",
         "level": "N4",
@@ -14928,7 +14928,7 @@ window.JLPT_QUESTIONS_DATA = {
           "けんきゅうしつ"
         ],
         "correct": 3,
-        "explanation": "「研究室」の正しい読み方は【けんきゅうしつ】です。（意味：）",
+        "explanation": "「研究室」の正しい読み方は【けんきゅうしつ】です。",
         "translationEn": "Go back to the lab.",
         "id": "n4-v-0340",
         "level": "N4",
@@ -14962,7 +14962,7 @@ window.JLPT_QUESTIONS_DATA = {
           "別れる"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【招待】（しょうたいする：）です。",
+        "explanation": "文脈から最も自然で適切な語は【招待】（しょうたいする）です。",
         "translationEn": "Were you invited?",
         "id": "n4-v-0342",
         "level": "N4",
@@ -14979,7 +14979,7 @@ window.JLPT_QUESTIONS_DATA = {
           "けえさつ"
         ],
         "correct": 2,
-        "explanation": "「警察」の正しい読み方は【けいさつ】です。（意味：）",
+        "explanation": "「警察」の正しい読み方は【けいさつ】です。",
         "translationEn": "Call the police!",
         "id": "n4-v-0343",
         "level": "N4",
@@ -15013,7 +15013,7 @@ window.JLPT_QUESTIONS_DATA = {
           "怒る"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【安心】（あんしん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【安心】（あんしん）です。",
         "translationEn": "I feel relieved.",
         "id": "n4-v-0345",
         "level": "N4",
@@ -15030,7 +15030,7 @@ window.JLPT_QUESTIONS_DATA = {
           "そだでる"
         ],
         "correct": 1,
-        "explanation": "「育てる」の正しい読み方は【そだてる】です。（意味：）",
+        "explanation": "「育てる」の正しい読み方は【そだてる】です。",
         "translationEn": "Reading develops the mind.",
         "id": "n4-v-0346",
         "level": "N4",
@@ -15064,7 +15064,7 @@ window.JLPT_QUESTIONS_DATA = {
           "中学校"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【中学校】（ちゅうがっこう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【中学校】（ちゅうがっこう）です。",
         "translationEn": "He entered junior high school.",
         "id": "n4-v-0348",
         "level": "N4",
@@ -15081,7 +15081,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ぶちょ"
         ],
         "correct": 0,
-        "explanation": "「部長」の正しい読み方は【ぶちょう】です。（意味：）",
+        "explanation": "「部長」の正しい読み方は【ぶちょう】です。",
         "translationEn": "He is the manager of the marketing department.",
         "id": "n4-v-0349",
         "level": "N4",
@@ -15115,7 +15115,7 @@ window.JLPT_QUESTIONS_DATA = {
           "駐車場"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【時代】（じだい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【時代】（じだい）です。",
         "translationEn": "His clothes are out of fashion.",
         "id": "n4-v-0351",
         "level": "N4",
@@ -15132,7 +15132,7 @@ window.JLPT_QUESTIONS_DATA = {
           "てんきよほう"
         ],
         "correct": 3,
-        "explanation": "「天気予報」の正しい読み方は【てんきよほう】です。（意味：）",
+        "explanation": "「天気予報」の正しい読み方は【てんきよほう】です。",
         "translationEn": "The weather forecast was right.",
         "id": "n4-v-0352",
         "level": "N4",
@@ -15166,7 +15166,7 @@ window.JLPT_QUESTIONS_DATA = {
           "勝つ"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【噛む】（かむ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【噛む】（かむ）です。",
         "translationEn": "A cornered rat will bite a cat.",
         "id": "n4-v-0354",
         "level": "N4",
@@ -15183,7 +15183,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ほうりづ"
         ],
         "correct": 2,
-        "explanation": "「法律」の正しい読み方は【ほうりつ】です。（意味：）",
+        "explanation": "「法律」の正しい読み方は【ほうりつ】です。",
         "translationEn": "It's the law.",
         "id": "n4-v-0355",
         "level": "N4",
@@ -15217,7 +15217,7 @@ window.JLPT_QUESTIONS_DATA = {
           "女性"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【翻訳】（ほんやく：）です。",
+        "explanation": "文脈から最も自然で適切な語は【翻訳】（ほんやく）です。",
         "translationEn": "Translated!",
         "id": "n4-v-0357",
         "level": "N4",
@@ -15234,7 +15234,7 @@ window.JLPT_QUESTIONS_DATA = {
           "びろう"
         ],
         "correct": 1,
-        "explanation": "「拾う」の正しい読み方は【ひろう】です。（意味：）",
+        "explanation": "「拾う」の正しい読み方は【ひろう】です。",
         "translationEn": "I'm going to pick Tom up.",
         "id": "n4-v-0358",
         "level": "N4",
@@ -15268,7 +15268,7 @@ window.JLPT_QUESTIONS_DATA = {
           "店員"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【店員】（てんいん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【店員】（てんいん）です。",
         "translationEn": "He handed the salesclerk the money.",
         "id": "n4-v-0360",
         "level": "N4",
@@ -15285,7 +15285,7 @@ window.JLPT_QUESTIONS_DATA = {
           "じょせ"
         ],
         "correct": 0,
-        "explanation": "「女性」の正しい読み方は【じょせい】です。（意味：）",
+        "explanation": "「女性」の正しい読み方は【じょせい】です。",
         "translationEn": "She is a fox.",
         "id": "n4-v-0361",
         "level": "N4",
@@ -15319,7 +15319,7 @@ window.JLPT_QUESTIONS_DATA = {
           "行う"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【西洋】（せいよう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【西洋】（せいよう）です。",
         "translationEn": "He likes Western culture.",
         "id": "n4-v-0363",
         "level": "N4",
@@ -15336,7 +15336,7 @@ window.JLPT_QUESTIONS_DATA = {
           "こうちょう"
         ],
         "correct": 3,
-        "explanation": "「校長」の正しい読み方は【こうちょう】です。（意味：）",
+        "explanation": "「校長」の正しい読み方は【こうちょう】です。",
         "translationEn": "He dislikes the principal.",
         "id": "n4-v-0364",
         "level": "N4",
@@ -15807,7 +15807,7 @@ window.JLPT_QUESTIONS_DATA = {
         "categoryJa": "短文読解",
         "categoryEn": "Short Reading",
         "passage": "【マンションの掲示板】\nエレベーター点検のお知らせ\n日時：10月15日（水）午前10時〜午後1時\n上記の時間中はエレベーターを使用することができません。大変ご不便をおかけしますが、階段をご利用くださいますようお願いいたします。なお、停電ではありませんので、お部屋の電気や水道は通常通りお使いいただけます。",
-        "question": "次の文章を読んで、質問に答えなさい。\\n\\n【お知らせ】明日、午前10時から午後1時まで、建物の電気の点検を行います。点検の間、エレベーターは使えません。階段を使ってください。なお、部屋の電気はいつもどおり使えます。\\n\\n問題：点検の時間中について、正しいものはどれですか。",
+        "question": "次の文章を読んで、質問に答えなさい。\n\n【お知らせ】明日、午前10時から午後1時まで、建物の電気の点検を行います。点検の間、エレベーターは使えません。階段を使ってください。なお、部屋の電気はいつもどおり使えます。\n\n問題：点検の時間中について、正しいものはどれですか。",
         "options": [
           "部屋の電気は使えますが、エレベーターは使えません。",
           "エレベーターも部屋の電気も使えません。",
@@ -15818,7 +15818,7 @@ window.JLPT_QUESTIONS_DATA = {
         "explanation": "「停電ではありませんので、お部屋の電気や水道は通常通りお使いいただけます」「エレベーターを使用することができません」より。",
         "translationEn": "You can use room electricity, but cannot use the elevator.",
         "level": "N4",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n【お知らせ】<ruby>明日<rt>あした</rt></ruby>、<ruby>午前<rt>ごぜん</rt></ruby>10<ruby>時<rt>じ</rt></ruby>から<ruby>午後<rt>ごご</rt></ruby>1<ruby>時<rt>じ</rt></ruby>まで、<ruby>建物<rt>たてもの</rt></ruby>の<ruby>電気<rt>でんき</rt></ruby>の<ruby>点検<rt>てんけん</rt></ruby>を<ruby>行<rt>おこな</rt></ruby>います。<ruby>点検<rt>てんけん</rt></ruby>の<ruby>間<rt>ま</rt></ruby>、エレベーターは<ruby>使<rt>つか</rt></ruby>えません。<ruby>階段<rt>かいだん</rt></ruby>を<ruby>使<rt>つか</rt></ruby>ってください。なお、<ruby>部屋<rt>へや</rt></ruby>の<ruby>電気<rt>でんき</rt></ruby>はいつもどおり<ruby>使<rt>つか</rt></ruby>えます。\\n\\n<ruby>問題<rt>もんだい</rt></ruby>：<ruby>点検<rt>てんけん</rt></ruby>の<ruby>時間<rt>じかん</rt></ruby><ruby>中<rt>ちゅう</rt></ruby>について、<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\n\n【お知らせ】<ruby>明日<rt>あした</rt></ruby>、<ruby>午前<rt>ごぜん</rt></ruby>10<ruby>時<rt>じ</rt></ruby>から<ruby>午後<rt>ごご</rt></ruby>1<ruby>時<rt>じ</rt></ruby>まで、<ruby>建物<rt>たてもの</rt></ruby>の<ruby>電気<rt>でんき</rt></ruby>の<ruby>点検<rt>てんけん</rt></ruby>を<ruby>行<rt>おこな</rt></ruby>います。<ruby>点検<rt>てんけん</rt></ruby>の<ruby>間<rt>ま</rt></ruby>、エレベーターは<ruby>使<rt>つか</rt></ruby>えません。<ruby>階段<rt>かいだん</rt></ruby>を<ruby>使<rt>つか</rt></ruby>ってください。なお、<ruby>部屋<rt>へや</rt></ruby>の<ruby>電気<rt>でんき</rt></ruby>はいつもどおり<ruby>使<rt>つか</rt></ruby>えます。\n\n<ruby>問題<rt>もんだい</rt></ruby>：<ruby>点検<rt>てんけん</rt></ruby>の<ruby>時間<rt>じかん</rt></ruby><ruby>中<rt>ちゅう</rt></ruby>について、<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。"
       },
       {
         "id": "n4-g-0026",
@@ -15826,7 +15826,7 @@ window.JLPT_QUESTIONS_DATA = {
         "categoryJa": "短文読解",
         "categoryEn": "Short Reading",
         "passage": "【ごみの出し方ルール】\n燃えるごみ：火曜日・金曜日の朝8時までに出してください。\nペットボトル・缶：水曜日の朝8時までに出してください。\n粗大ごみ（大きな家具や自転車など）：事前に電話で申し込んでから、有料シールを貼って指定の場所に出してください。",
-        "question": "次の文章を読んで、質問に答えなさい。\\n\\n【ごみ出しのルール】燃えるごみは火曜日の朝8時まで、ペットボトルは水曜日の朝8時までに出してください。古くなった自転車などの大きなごみは、そのまま出すことはできません。出す前に電話で申し込んで、コンビニで買ったシールを貼ってから出してください。\\n\\n問題：古くなった自転車を捨てたいときはどうしますか。",
+        "question": "次の文章を読んで、質問に答えなさい。\n\n【ごみ出しのルール】燃えるごみは火曜日の朝8時まで、ペットボトルは水曜日の朝8時までに出してください。古くなった自転車などの大きなごみは、そのまま出すことはできません。出す前に電話で申し込んで、コンビニで買ったシールを貼ってから出してください。\n\n問題：古くなった自転車を捨てたいときはどうしますか。",
         "options": [
           "火曜日の朝8時に燃えるごみと一緒に出す。",
           "事前に電話で申し込んで、シールを貼って出す。",
@@ -15837,7 +15837,7 @@ window.JLPT_QUESTIONS_DATA = {
         "explanation": "粗大ごみ（自転車など）は事前に電話で申し込んで有料シールを貼って出す必要があります。",
         "translationEn": "Apply by phone in advance and put a paid sticker on it.",
         "level": "N4",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n【ごみ出しのルール】<ruby>燃<rt>も</rt></ruby>えるごみは<ruby>火曜日<rt>かようび</rt></ruby>の<ruby>朝<rt>あさ</rt></ruby>8<ruby>時<rt>じ</rt></ruby>まで、ペットボトルは<ruby>水曜日<rt>すいようび</rt></ruby>の<ruby>朝<rt>あさ</rt></ruby>8<ruby>時<rt>じ</rt></ruby>までに<ruby>出<rt>だ</rt></ruby>してください。<ruby>古<rt>ふる</rt></ruby>くなった<ruby>自転車<rt>じてんしゃ</rt></ruby>などの<ruby>大<rt>おお</rt></ruby>きなごみは、そのまま<ruby>出<rt>だ</rt></ruby>すことはできません。<ruby>出<rt>だ</rt></ruby>す<ruby>前<rt>まえ</rt></ruby>に<ruby>電話<rt>でんわ</rt></ruby>で<ruby>申し込<rt>もうしこ</rt></ruby>んで、コンビニで<ruby>買<rt>か</rt></ruby>ったシールを<ruby>貼<rt>は</rt></ruby>ってから<ruby>出<rt>だ</rt></ruby>してください。\\n\\n<ruby>問題<rt>もんだい</rt></ruby>：<ruby>古<rt>ふる</rt></ruby>くなった<ruby>自転車<rt>じてんしゃ</rt></ruby>を<ruby>捨<rt>す</rt></ruby>てたいときはどうしますか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\n\n【ごみ出しのルール】<ruby>燃<rt>も</rt></ruby>えるごみは<ruby>火曜日<rt>かようび</rt></ruby>の<ruby>朝<rt>あさ</rt></ruby>8<ruby>時<rt>じ</rt></ruby>まで、ペットボトルは<ruby>水曜日<rt>すいようび</rt></ruby>の<ruby>朝<rt>あさ</rt></ruby>8<ruby>時<rt>じ</rt></ruby>までに<ruby>出<rt>だ</rt></ruby>してください。<ruby>古<rt>ふる</rt></ruby>くなった<ruby>自転車<rt>じてんしゃ</rt></ruby>などの<ruby>大<rt>おお</rt></ruby>きなごみは、そのまま<ruby>出<rt>だ</rt></ruby>すことはできません。<ruby>出<rt>だ</rt></ruby>す<ruby>前<rt>まえ</rt></ruby>に<ruby>電話<rt>でんわ</rt></ruby>で<ruby>申し込<rt>もうしこ</rt></ruby>んで、コンビニで<ruby>買<rt>か</rt></ruby>ったシールを<ruby>貼<rt>は</rt></ruby>ってから<ruby>出<rt>だ</rt></ruby>してください。\n\n<ruby>問題<rt>もんだい</rt></ruby>：<ruby>古<rt>ふる</rt></ruby>くなった<ruby>自転車<rt>じてんしゃ</rt></ruby>を<ruby>捨<rt>す</rt></ruby>てたいときはどうしますか。"
       },
       {
         "id": "n4-g-0027",
@@ -15845,7 +15845,7 @@ window.JLPT_QUESTIONS_DATA = {
         "categoryJa": "短文読解",
         "categoryEn": "Short Reading",
         "passage": "【スピーチ大会の案内】\n留学生による日本語スピーチ大会を開催します。\n日時：12月5日（土）13:30〜16:30\n場所：市民文化ホール大ホール\n入場無料・予約不要です。どなたでもご自由にご覧いただけます。発表者の応援にぜひお越しください。",
-        "question": "次の文章を読んで、質問に答えなさい。\\n\\n【留学生スピーチ大会のお知らせ】今度の土曜日、市民会館で留学生スピーチ大会が開かれます。入場料は無料です。予約やチケットはいりませんので、見たい方は当日そのまま会場へお越しください。留学生でない方も見ることができます。\\n\\n問題：この大会を見に行きたい人はどうすればいいですか。",
+        "question": "次の文章を読んで、質問に答えなさい。\n\n【留学生スピーチ大会のお知らせ】今度の土曜日、市民会館で留学生スピーチ大会が開かれます。入場料は無料です。予約やチケットはいりませんので、見たい方は当日そのまま会場へお越しください。留学生でない方も見ることができます。\n\n問題：この大会を見に行きたい人はどうすればいいですか。",
         "options": [
           "入場料を払う必要がある。",
           "事前に電話でチケットを買う必要がある。",
@@ -15856,7 +15856,7 @@ window.JLPT_QUESTIONS_DATA = {
         "explanation": "「入場無料・予約不要です。どなたでもご自由にご覧いただけます」とあります。",
         "translationEn": "No reservation needed, just go directly to the hall on the day.",
         "level": "N4",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n【留学生スピーチ大会のお知らせ】<ruby>今度<rt>こんど</rt></ruby>の<ruby>土曜日<rt>どようび</rt></ruby>、<ruby>市民<rt>しみん</rt></ruby><ruby>会館<rt>かいかん</rt></ruby>で<ruby>留学生<rt>りゅうがくせい</rt></ruby>スピーチ<ruby>大会<rt>たいかい</rt></ruby>が<ruby>開<rt>ひら</rt></ruby>かれます。<ruby>入場<rt>にゅうじょう</rt></ruby><ruby>料<rt>りょう</rt></ruby>は<ruby>無料<rt>むりょう</rt></ruby>です。<ruby>予約<rt>よやく</rt></ruby>やチケットはいりませんので、<ruby>見<rt>み</rt></ruby>たい<ruby>方<rt>かた</rt></ruby>は<ruby>当日<rt>とうじつ</rt></ruby>そのまま<ruby>会場<rt>かいじょう</rt></ruby>へお<ruby>越<rt>こ</rt></ruby>しください。<ruby>留学生<rt>りゅうがくせい</rt></ruby>でない<ruby>方<rt>かた</rt></ruby>も<ruby>見<rt>み</rt></ruby>ることができます。\\n\\n<ruby>問題<rt>もんだい</rt></ruby>：この<ruby>大会<rt>たいかい</rt></ruby>を<ruby>見<rt>み</rt></ruby>に<ruby>行<rt>い</rt></ruby>きたい<ruby>人<rt>ひと</rt></ruby>はどうすればいいですか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\n\n【留学生スピーチ大会のお知らせ】<ruby>今度<rt>こんど</rt></ruby>の<ruby>土曜日<rt>どようび</rt></ruby>、<ruby>市民<rt>しみん</rt></ruby><ruby>会館<rt>かいかん</rt></ruby>で<ruby>留学生<rt>りゅうがくせい</rt></ruby>スピーチ<ruby>大会<rt>たいかい</rt></ruby>が<ruby>開<rt>ひら</rt></ruby>かれます。<ruby>入場<rt>にゅうじょう</rt></ruby><ruby>料<rt>りょう</rt></ruby>は<ruby>無料<rt>むりょう</rt></ruby>です。<ruby>予約<rt>よやく</rt></ruby>やチケットはいりませんので、<ruby>見<rt>み</rt></ruby>たい<ruby>方<rt>かた</rt></ruby>は<ruby>当日<rt>とうじつ</rt></ruby>そのまま<ruby>会場<rt>かいじょう</rt></ruby>へお<ruby>越<rt>こ</rt></ruby>しください。<ruby>留学生<rt>りゅうがくせい</rt></ruby>でない<ruby>方<rt>かた</rt></ruby>も<ruby>見<rt>み</rt></ruby>ることができます。\n\n<ruby>問題<rt>もんだい</rt></ruby>：この<ruby>大会<rt>たいかい</rt></ruby>を<ruby>見<rt>み</rt></ruby>に<ruby>行<rt>い</rt></ruby>きたい<ruby>人<rt>ひと</rt></ruby>はどうすればいいですか。"
       },
       {
         "id": "n4-g-0028",
@@ -15864,7 +15864,7 @@ window.JLPT_QUESTIONS_DATA = {
         "categoryJa": "短文読解",
         "categoryEn": "Short Reading",
         "passage": "母へ\n京都に着きました！新幹線の中でお弁当を食べました。今から金閣寺へ向かいます。京都は少し寒いですが、紅葉がとても綺麗です。お土産に美味しいお菓子を買って帰りますね。日曜日の夕方に帰る予定です。\nケンより",
-        "question": "次のメールを読んで、質問に答えなさい。\\n\\n「お母さん、今、新幹線で京都に着いたよ。新幹線の中でお弁当を食べたから、おなかいっぱい！これからバスに乗って、金閣寺を見に行くところだよ。お土産は夕方、駅で買うつもり。」（ケン）\\n\\n問題：ケンさんは今どこにいて、何をしますか。",
+        "question": "次のメールを読んで、質問に答えなさい。\n\n「お母さん、今、新幹線で京都に着いたよ。新幹線の中でお弁当を食べたから、おなかいっぱい！これからバスに乗って、金閣寺を見に行くところだよ。お土産は夕方、駅で買うつもり。」（ケン）\n\n問題：ケンさんは今どこにいて、何をしますか。",
         "options": [
           "お土産を買い終わったところ。",
           "東京の家でお弁当を食べているところ。",
@@ -15875,7 +15875,7 @@ window.JLPT_QUESTIONS_DATA = {
         "explanation": "「京都に着きました！…今から金閣寺へ向かいます」とあります。",
         "translationEn": "Arrived in Kyoto and now heading to Kinkaku-ji.",
         "level": "N4",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>のメールを<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n「お<ruby>母<rt>かあ</rt></ruby>さん、<ruby>今<rt>いま</rt></ruby>、<ruby>新幹線<rt>しんかんせん</rt></ruby>で<ruby>京都<rt>きょうと</rt></ruby>に<ruby>着<rt>つ</rt></ruby>いたよ。<ruby>新幹線<rt>しんかんせん</rt></ruby>の<ruby>中<rt>なか</rt></ruby>でお<ruby>弁当<rt>べんとう</rt></ruby>を<ruby>食<rt>た</rt></ruby>べたから、おなかいっぱい！これからバスに<ruby>乗<rt>の</rt></ruby>って、<ruby>金閣寺<rt>きんかくじ</rt></ruby>を<ruby>見<rt>み</rt></ruby>に<ruby>行<rt>い</rt></ruby>くところだよ。お<ruby>土産<rt>みやげ</rt></ruby>は<ruby>夕方<rt>ゆうがた</rt></ruby>、<ruby>駅<rt>えき</rt></ruby>で<ruby>買<rt>か</rt></ruby>うつもり。」（ケン）\\n\\n<ruby>問題<rt>もんだい</rt></ruby>：ケンさんは<ruby>今<rt>いま</rt></ruby>どこにいて、<ruby>何<rt>なに</rt></ruby>をしますか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>のメールを<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\n\n「お<ruby>母<rt>かあ</rt></ruby>さん、<ruby>今<rt>いま</rt></ruby>、<ruby>新幹線<rt>しんかんせん</rt></ruby>で<ruby>京都<rt>きょうと</rt></ruby>に<ruby>着<rt>つ</rt></ruby>いたよ。<ruby>新幹線<rt>しんかんせん</rt></ruby>の<ruby>中<rt>なか</rt></ruby>でお<ruby>弁当<rt>べんとう</rt></ruby>を<ruby>食<rt>た</rt></ruby>べたから、おなかいっぱい！これからバスに<ruby>乗<rt>の</rt></ruby>って、<ruby>金閣寺<rt>きんかくじ</rt></ruby>を<ruby>見<rt>み</rt></ruby>に<ruby>行<rt>い</rt></ruby>くところだよ。お<ruby>土産<rt>みやげ</rt></ruby>は<ruby>夕方<rt>ゆうがた</rt></ruby>、<ruby>駅<rt>えき</rt></ruby>で<ruby>買<rt>か</rt></ruby>うつもり。」（ケン）\n\n<ruby>問題<rt>もんだい</rt></ruby>：ケンさんは<ruby>今<rt>いま</rt></ruby>どこにいて、<ruby>何<rt>なに</rt></ruby>をしますか。"
       },
       {
         "id": "n4-g-0029",
@@ -15883,7 +15883,7 @@ window.JLPT_QUESTIONS_DATA = {
         "categoryJa": "短文読解",
         "categoryEn": "Short Reading",
         "passage": "【アルバイト募集】\nカフェ「ひだまり」でホールスタッフを募集しています。\n時給：1,100円（土日は＋100円）\n時間：週2日、1日4時間からOK\n交通費全額支給。制服貸与。美味しいまかない付きです。未経験者歓迎、親切に教えます。",
-        "question": "次の文章を読んで、質問に答えなさい。\\n\\n【パン屋さん アルバイト募集】週2日から働けます。経験がなくてもだいじょうぶです。時給は平日1,000円、土曜日と日曜日は1,200円です。交通費も出ますし、おいしいまかない（食事）もあります。\\n\\n問題：このアルバイトの条件として正しいものはどれですか。",
+        "question": "次の文章を読んで、質問に答えなさい。\n\n【パン屋さん アルバイト募集】週2日から働けます。経験がなくてもだいじょうぶです。時給は平日1,000円、土曜日と日曜日は1,200円です。交通費も出ますし、おいしいまかない（食事）もあります。\n\n問題：このアルバイトの条件として正しいものはどれですか。",
         "options": [
           "土日は時給が1,200円になり、まかないもある。",
           "経験者しか応募できない。",
@@ -15894,7 +15894,7 @@ window.JLPT_QUESTIONS_DATA = {
         "explanation": "平日1,100円＋土日100円＝1,200円、まかない付きです。",
         "translationEn": "Hourly wage is 1200 yen on weekends, with staff meals included.",
         "level": "N4",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n【パン屋さん アルバイト募集】<ruby>週<rt>しゅう</rt></ruby>2<ruby>日<rt>にち</rt></ruby>から<ruby>働<rt>はたら</rt></ruby>けます。<ruby>経験<rt>けいけん</rt></ruby>がなくてもだいじょうぶです。<ruby>時給<rt>じきゅう</rt></ruby>は<ruby>平日<rt>へいじつ</rt></ruby>1,000<ruby>円<rt>えん</rt></ruby>、<ruby>土曜日<rt>どようび</rt></ruby>と<ruby>日曜日<rt>にちようび</rt></ruby>は1,200<ruby>円<rt>えん</rt></ruby>です。<ruby>交通<rt>こうつう</rt></ruby><ruby>費<rt>ひ</rt></ruby>も<ruby>出<rt>で</rt></ruby>ますし、おいしいまかない（<ruby>食事<rt>しょくじ</rt></ruby>）もあります。\\n\\n<ruby>問題<rt>もんだい</rt></ruby>：このアルバイトの<ruby>条件<rt>じょうけん</rt></ruby>として<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\n\n【パン屋さん アルバイト募集】<ruby>週<rt>しゅう</rt></ruby>2<ruby>日<rt>にち</rt></ruby>から<ruby>働<rt>はたら</rt></ruby>けます。<ruby>経験<rt>けいけん</rt></ruby>がなくてもだいじょうぶです。<ruby>時給<rt>じきゅう</rt></ruby>は<ruby>平日<rt>へいじつ</rt></ruby>1,000<ruby>円<rt>えん</rt></ruby>、<ruby>土曜日<rt>どようび</rt></ruby>と<ruby>日曜日<rt>にちようび</rt></ruby>は1,200<ruby>円<rt>えん</rt></ruby>です。<ruby>交通<rt>こうつう</rt></ruby><ruby>費<rt>ひ</rt></ruby>も<ruby>出<rt>で</rt></ruby>ますし、おいしいまかない（<ruby>食事<rt>しょくじ</rt></ruby>）もあります。\n\n<ruby>問題<rt>もんだい</rt></ruby>：このアルバイトの<ruby>条件<rt>じょうけん</rt></ruby>として<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。"
       },
       {
         "id": "n4-g-0030",
@@ -15902,7 +15902,7 @@ window.JLPT_QUESTIONS_DATA = {
         "categoryJa": "短文読解",
         "categoryEn": "Short Reading",
         "passage": "最近はスマートフォンで手軽に買い物ができます。店に行かなくても欲しいものが翌日には家に届くので、とても便利です。しかし、画面を見るだけで簡単に注文できてしまうため、必要のないものまで買ってしまう人が増えているそうです。便利さの裏にある注意点も忘れてはいけません。",
-        "question": "次の文章を読んで、質問に答えなさい。\\n\\n最近はスマートフォンでいつでも買い物ができて、注文した荷物も次の日に届くので、とても便利です。でも、店に行かずに買えるので、あまり必要のない物まで買いすぎてしまうことがあるため、気をつけなければなりません。\\n\\n問題：筆者が言いたい注意点は何ですか。",
+        "question": "次の文章を読んで、質問に答えなさい。\n\n最近はスマートフォンでいつでも買い物ができて、注文した荷物も次の日に届くので、とても便利です。でも、店に行かずに買えるので、あまり必要のない物まで買いすぎてしまうことがあるため、気をつけなければなりません。\n\n問題：筆者が言いたい注意点は何ですか。",
         "options": [
           "荷物が届くのに時間がかかりすぎること。",
           "便利すぎて、いらない物まで買いすぎてしまうこと。",
@@ -15913,7 +15913,7 @@ window.JLPT_QUESTIONS_DATA = {
         "explanation": "「必要のないものまで買ってしまう人が増えているそうです。便利さの裏にある注意点」と合致します。",
         "translationEn": "Because it is so convenient, people tend to buy unnecessary things.",
         "level": "N4",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n<ruby>最近<rt>さいきん</rt></ruby>はスマートフォンでいつでも<ruby>買い物<rt>かいもの</rt></ruby>ができて、<ruby>注文<rt>ちゅうもん</rt></ruby>した<ruby>荷物<rt>にもつ</rt></ruby>も<ruby>次<rt>つぎ</rt></ruby>の<ruby>日<rt>ひ</rt></ruby>に<ruby>届<rt>とど</rt></ruby>くので、とても<ruby>便利<rt>べんり</rt></ruby>です。でも、<ruby>店<rt>みせ</rt></ruby>に<ruby>行<rt>い</rt></ruby>かずに<ruby>買<rt>か</rt></ruby>えるので、あまり<ruby>必要<rt>ひつよう</rt></ruby>のない<ruby>物<rt>もの</rt></ruby>まで<ruby>買<rt>か</rt></ruby>いすぎてしまうことがあるため、<ruby>気<rt>き</rt></ruby>をつけなければなりません。\\n\\n<ruby>問題<rt>もんだい</rt></ruby>：<ruby>筆者<rt>ひっしゃ</rt></ruby>が<ruby>言<rt>い</rt></ruby>いたい<ruby>注意<rt>ちゅうい</rt></ruby><ruby>点<rt>てん</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\n\n<ruby>最近<rt>さいきん</rt></ruby>はスマートフォンでいつでも<ruby>買い物<rt>かいもの</rt></ruby>ができて、<ruby>注文<rt>ちゅうもん</rt></ruby>した<ruby>荷物<rt>にもつ</rt></ruby>も<ruby>次<rt>つぎ</rt></ruby>の<ruby>日<rt>ひ</rt></ruby>に<ruby>届<rt>とど</rt></ruby>くので、とても<ruby>便利<rt>べんり</rt></ruby>です。でも、<ruby>店<rt>みせ</rt></ruby>に<ruby>行<rt>い</rt></ruby>かずに<ruby>買<rt>か</rt></ruby>えるので、あまり<ruby>必要<rt>ひつよう</rt></ruby>のない<ruby>物<rt>もの</rt></ruby>まで<ruby>買<rt>か</rt></ruby>いすぎてしまうことがあるため、<ruby>気<rt>き</rt></ruby>をつけなければなりません。\n\n<ruby>問題<rt>もんだい</rt></ruby>：<ruby>筆者<rt>ひっしゃ</rt></ruby>が<ruby>言<rt>い</rt></ruby>いたい<ruby>注意<rt>ちゅうい</rt></ruby><ruby>点<rt>てん</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか。"
       },
       {
         "category": "grammar_form",
@@ -15954,7 +15954,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【ゴミの分別について】\nアパートのゴミ収集日についてお知らせします。燃えるゴミは火曜日と金曜日の朝8時までに出してください。ペットボトルと缶は水曜日です。粗大ゴミは事前の予約が必要ですので、管理事務所まで連絡してください。",
-        "question": "次の案内を読んで、質問に答えなさい。\\n\\n【桜公園への行き方】駅から桜公園までは、歩くと30分くらいかかります。駅の前から15分ごとにバスが出ていて、公園の入り口まで10分で着きますから、バスに乗るのが一番便利です。\\n\\n問題：桜公園へ行くには、どの方法が一番便利ですか。",
+        "question": "次の案内を読んで、質問に答えなさい。\n\n【桜公園への行き方】駅から桜公園までは、歩くと30分くらいかかります。駅の前から15分ごとにバスが出ていて、公園の入り口まで10分で着きますから、バスに乗るのが一番便利です。\n\n問題：桜公園へ行くには、どの方法が一番便利ですか。",
         "options": [
           "駅の前でバスに乗ること。",
           "歩いて30分かかること。",
@@ -15966,7 +15966,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n4-g-0033",
         "level": "N4",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>案内<rt>あんない</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n【桜公園への行き方】<ruby>駅<rt>えき</rt></ruby>から<ruby>桜<rt>さくら</rt></ruby><ruby>公園<rt>こうえん</rt></ruby>までは、<ruby>歩<rt>ある</rt></ruby>くと30<ruby>分<rt>ふん</rt></ruby>くらいかかります。<ruby>駅<rt>えき</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>から15<ruby>分<rt>ふん</rt></ruby>ごとにバスが<ruby>出<rt>で</rt></ruby>ていて、<ruby>公園<rt>こうえん</rt></ruby>の<ruby>入り口<rt>いりぐち</rt></ruby>まで10<ruby>分<rt>ふん</rt></ruby>で<ruby>着<rt>つ</rt></ruby>きますから、バスに<ruby>乗<rt>の</rt></ruby>るのが<ruby>一番<rt>いちばん</rt></ruby><ruby>便利<rt>べんり</rt></ruby>です。\\n\\n<ruby>問題<rt>もんだい</rt></ruby>：<ruby>桜<rt>さくら</rt></ruby><ruby>公園<rt>こうえん</rt></ruby>へ<ruby>行<rt>い</rt></ruby>くには、どの<ruby>方法<rt>ほうほう</rt></ruby>が<ruby>一番<rt>いちばん</rt></ruby><ruby>便利<rt>べんり</rt></ruby>ですか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>案内<rt>あんない</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\n\n【桜公園への行き方】<ruby>駅<rt>えき</rt></ruby>から<ruby>桜<rt>さくら</rt></ruby><ruby>公園<rt>こうえん</rt></ruby>までは、<ruby>歩<rt>ある</rt></ruby>くと30<ruby>分<rt>ふん</rt></ruby>くらいかかります。<ruby>駅<rt>えき</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>から15<ruby>分<rt>ふん</rt></ruby>ごとにバスが<ruby>出<rt>で</rt></ruby>ていて、<ruby>公園<rt>こうえん</rt></ruby>の<ruby>入り口<rt>いりぐち</rt></ruby>まで10<ruby>分<rt>ふん</rt></ruby>で<ruby>着<rt>つ</rt></ruby>きますから、バスに<ruby>乗<rt>の</rt></ruby>るのが<ruby>一番<rt>いちばん</rt></ruby><ruby>便利<rt>べんり</rt></ruby>です。\n\n<ruby>問題<rt>もんだい</rt></ruby>：<ruby>桜<rt>さくら</rt></ruby><ruby>公園<rt>こうえん</rt></ruby>へ<ruby>行<rt>い</rt></ruby>くには、どの<ruby>方法<rt>ほうほう</rt></ruby>が<ruby>一番<rt>いちばん</rt></ruby><ruby>便利<rt>べんり</rt></ruby>ですか。"
       },
       {
         "category": "grammar_form",
@@ -16007,7 +16007,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【健康診断のお知らせ】\n全社員を対象とした春の定期健康診断を実施します。日程は4月15日（水）午前9時〜12時です。前日の夜9時以降は飲食を控えてください。当日は問診票と保険証を忘れずに持参してください。",
-        "question": "次のメモを読んで、質問に答えなさい。\\n\\n【図書館のお知らせ】この図書館は毎日朝9時から夜8時まで開いています。土曜日と日曜日も開いています。毎週水曜日が休みです。\\n\\n問題：図書館が休みの日はいつですか。",
+        "question": "次のメモを読んで、質問に答えなさい。\n\n【図書館のお知らせ】この図書館は毎日朝9時から夜8時まで開いています。土曜日と日曜日も開いています。毎週水曜日が休みです。\n\n問題：図書館が休みの日はいつですか。",
         "options": [
           "水曜日と日曜日です。",
           "月曜日と火曜日です。",
@@ -16019,7 +16019,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n4-g-0036",
         "level": "N4",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>のメモを<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n【図書館のお知らせ】この<ruby>図書館<rt>としょかん</rt></ruby>は<ruby>毎日<rt>まいにち</rt></ruby><ruby>朝<rt>あさ</rt></ruby>9<ruby>時<rt>じ</rt></ruby>から<ruby>夜<rt>よる</rt></ruby>8<ruby>時<rt>じ</rt></ruby>まで<ruby>開<rt>ひら</rt></ruby>いています。<ruby>土曜日<rt>どようび</rt></ruby>と<ruby>日曜日<rt>にちようび</rt></ruby>も<ruby>開<rt>ひら</rt></ruby>いています。<ruby>毎週<rt>まいしゅう</rt></ruby><ruby>水曜日<rt>すいようび</rt></ruby>が<ruby>休<rt>やす</rt></ruby>みです。\\n\\n<ruby>問題<rt>もんだい</rt></ruby>：<ruby>図書館<rt>としょかん</rt></ruby>が<ruby>休<rt>やす</rt></ruby>みの<ruby>日<rt>ひ</rt></ruby>はいつですか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>のメモを<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\n\n【図書館のお知らせ】この<ruby>図書館<rt>としょかん</rt></ruby>は<ruby>毎日<rt>まいにち</rt></ruby><ruby>朝<rt>あさ</rt></ruby>9<ruby>時<rt>じ</rt></ruby>から<ruby>夜<rt>よる</rt></ruby>8<ruby>時<rt>じ</rt></ruby>まで<ruby>開<rt>ひら</rt></ruby>いています。<ruby>土曜日<rt>どようび</rt></ruby>と<ruby>日曜日<rt>にちようび</rt></ruby>も<ruby>開<rt>ひら</rt></ruby>いています。<ruby>毎週<rt>まいしゅう</rt></ruby><ruby>水曜日<rt>すいようび</rt></ruby>が<ruby>休<rt>やす</rt></ruby>みです。\n\n<ruby>問題<rt>もんだい</rt></ruby>：<ruby>図書館<rt>としょかん</rt></ruby>が<ruby>休<rt>やす</rt></ruby>みの<ruby>日<rt>ひ</rt></ruby>はいつですか。"
       },
       {
         "category": "grammar_form",
@@ -16060,7 +16060,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【電車の運転見合わせ】\n大雨の影響により、中央線は全線で運転を見合わせております。復旧作業を行っておりますが、運転再開の見込みは午後3時頃となる予定です。お急ぎの方は地下鉄各線への振替輸送をご利用ください。",
-        "question": "次のメールを読んで、質問に答えなさい。\\n\\n「田中さん、今週の木曜日にみんなで映画を見に行く予定でしたが、天気予報で強い雨が降ると言っていたので、金曜日に変えたいと思います。いいですか。」（リー）\\n\\n問題：映画を見に行く日はいつになりましたか。",
+        "question": "次のメールを読んで、質問に答えなさい。\n\n「田中さん、今週の木曜日にみんなで映画を見に行く予定でしたが、天気予報で強い雨が降ると言っていたので、金曜日に変えたいと思います。いいですか。」（リー）\n\n問題：映画を見に行く日はいつになりましたか。",
         "options": [
           "木曜日です。",
           "火曜日です。",
@@ -16072,7 +16072,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n4-g-0039",
         "level": "N4",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>のメールを<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n「<ruby>田中<rt>たなか</rt></ruby>さん、<ruby>今週<rt>こんしゅう</rt></ruby>の<ruby>木曜日<rt>もくようび</rt></ruby>にみんなで<ruby>映画<rt>えいが</rt></ruby>を<ruby>見<rt>み</rt></ruby>に<ruby>行<rt>い</rt></ruby>く<ruby>予定<rt>よてい</rt></ruby>でしたが、<ruby>天気<rt>てんき</rt></ruby><ruby>予報<rt>よほう</rt></ruby>で<ruby>強<rt>つよ</rt></ruby>い<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>ると<ruby>言<rt>い</rt></ruby>っていたので、<ruby>金曜日<rt>きんようび</rt></ruby>に<ruby>変<rt>か</rt></ruby>えたいと<ruby>思<rt>おも</rt></ruby>います。いいですか。」（リー）\\n\\n<ruby>問題<rt>もんだい</rt></ruby>：<ruby>映画<rt>えいが</rt></ruby>を<ruby>見<rt>み</rt></ruby>に<ruby>行<rt>い</rt></ruby>く<ruby>日<rt>ひ</rt></ruby>はいつになりましたか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>のメールを<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\n\n「<ruby>田中<rt>たなか</rt></ruby>さん、<ruby>今週<rt>こんしゅう</rt></ruby>の<ruby>木曜日<rt>もくようび</rt></ruby>にみんなで<ruby>映画<rt>えいが</rt></ruby>を<ruby>見<rt>み</rt></ruby>に<ruby>行<rt>い</rt></ruby>く<ruby>予定<rt>よてい</rt></ruby>でしたが、<ruby>天気<rt>てんき</rt></ruby><ruby>予報<rt>よほう</rt></ruby>で<ruby>強<rt>つよ</rt></ruby>い<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>ると<ruby>言<rt>い</rt></ruby>っていたので、<ruby>金曜日<rt>きんようび</rt></ruby>に<ruby>変<rt>か</rt></ruby>えたいと<ruby>思<rt>おも</rt></ruby>います。いいですか。」（リー）\n\n<ruby>問題<rt>もんだい</rt></ruby>：<ruby>映画<rt>えいが</rt></ruby>を<ruby>見<rt>み</rt></ruby>に<ruby>行<rt>い</rt></ruby>く<ruby>日<rt>ひ</rt></ruby>はいつになりましたか。"
       },
       {
         "category": "grammar_form",
@@ -16113,7 +16113,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【アルバイト募集】\n駅直結のカフェでホールスタッフを募集しています。週3日、1日4時間から勤務可能です。未経験者や留学生の方も歓迎します。交通費は全額支給、おいしいまかないも付きます。",
-        "question": "次の説明を読んで、質問に答えなさい。\\n\\n【薬の飲み方】この薬は1日3回、朝と昼と夜のご飯を食べたあとで1つずつ飲んでください。おなかがすいているときに飲んではいけません。\\n\\n問題：この薬はいつ飲みますか。",
+        "question": "次の説明を読んで、質問に答えなさい。\n\n【薬の飲み方】この薬は1日3回、朝と昼と夜のご飯を食べたあとで1つずつ飲んでください。おなかがすいているときに飲んではいけません。\n\n問題：この薬はいつ飲みますか。",
         "options": [
           "毎日朝8時に飲む。",
           "毎日ご飯を食べたあとで飲む。",
@@ -16125,7 +16125,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n4-g-0042",
         "level": "N4",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>説明<rt>せつめい</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n【薬の飲み方】この<ruby>薬<rt>くすり</rt></ruby>は1<ruby>日<rt>にち</rt></ruby>3<ruby>回<rt>かい</rt></ruby>、<ruby>朝<rt>あさ</rt></ruby>と<ruby>昼<rt>ひる</rt></ruby>と<ruby>夜<rt>よる</rt></ruby>のご<ruby>飯<rt>はん</rt></ruby>を<ruby>食<rt>た</rt></ruby>べたあとで1つずつ<ruby>飲<rt>の</rt></ruby>んでください。おなかがすいているときに<ruby>飲<rt>の</rt></ruby>んではいけません。\\n\\n<ruby>問題<rt>もんだい</rt></ruby>：この<ruby>薬<rt>くすり</rt></ruby>はいつ<ruby>飲<rt>の</rt></ruby>みますか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>説明<rt>せつめい</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\n\n【薬の飲み方】この<ruby>薬<rt>くすり</rt></ruby>は1<ruby>日<rt>にち</rt></ruby>3<ruby>回<rt>かい</rt></ruby>、<ruby>朝<rt>あさ</rt></ruby>と<ruby>昼<rt>ひる</rt></ruby>と<ruby>夜<rt>よる</rt></ruby>のご<ruby>飯<rt>はん</rt></ruby>を<ruby>食<rt>た</rt></ruby>べたあとで1つずつ<ruby>飲<rt>の</rt></ruby>んでください。おなかがすいているときに<ruby>飲<rt>の</rt></ruby>んではいけません。\n\n<ruby>問題<rt>もんだい</rt></ruby>：この<ruby>薬<rt>くすり</rt></ruby>はいつ<ruby>飲<rt>の</rt></ruby>みますか。"
       },
       {
         "category": "grammar_form",
@@ -16166,7 +16166,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【ゴミの分別について】\nアパートのゴミ収集日についてお知らせします。燃えるゴミは火曜日と金曜日の朝8時までに出してください。ペットボトルと缶は水曜日です。粗大ゴミは事前の予約が必要ですので、管理事務所まで連絡してください。",
-        "question": "次の日記を読んで、質問に答えなさい。\\n\\n「来週の土曜日、クラスの友達とみんなでお別れパーティーをします。私はおいしいチョコレートケーキを作って持っていくことにしました。みんな喜んでくれるとうれしいです。」\\n\\n問題：「私」がパーティーのためにすることは何ですか。",
+        "question": "次の日記を読んで、質問に答えなさい。\n\n「来週の土曜日、クラスの友達とみんなでお別れパーティーをします。私はおいしいチョコレートケーキを作って持っていくことにしました。みんな喜んでくれるとうれしいです。」\n\n問題：「私」がパーティーのためにすることは何ですか。",
         "options": [
           "教室でケーキを作ること。",
           "公園でお花見をすること。",
@@ -16178,7 +16178,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n4-g-0045",
         "level": "N4",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>日記<rt>にっき</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n「<ruby>来週<rt>らいしゅう</rt></ruby>の<ruby>土曜日<rt>どようび</rt></ruby>、クラスの<ruby>友達<rt>ともだち</rt></ruby>とみんなでお<ruby>別<rt>わか</rt></ruby>れパーティーをします。<ruby>私<rt>わたし</rt></ruby>はおいしいチョコレートケーキを<ruby>作<rt>つく</rt></ruby>って<ruby>持<rt>も</rt></ruby>っていくことにしました。みんな<ruby>喜<rt>よろこ</rt></ruby>んでくれるとうれしいです。」\\n\\n<ruby>問題<rt>もんだい</rt></ruby>：「<ruby>私<rt>わたし</rt></ruby>」がパーティーのためにすることは<ruby>何<rt>なん</rt></ruby>ですか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>日記<rt>にっき</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\n\n「<ruby>来週<rt>らいしゅう</rt></ruby>の<ruby>土曜日<rt>どようび</rt></ruby>、クラスの<ruby>友達<rt>ともだち</rt></ruby>とみんなでお<ruby>別<rt>わか</rt></ruby>れパーティーをします。<ruby>私<rt>わたし</rt></ruby>はおいしいチョコレートケーキを<ruby>作<rt>つく</rt></ruby>って<ruby>持<rt>も</rt></ruby>っていくことにしました。みんな<ruby>喜<rt>よろこ</rt></ruby>んでくれるとうれしいです。」\n\n<ruby>問題<rt>もんだい</rt></ruby>：「<ruby>私<rt>わたし</rt></ruby>」がパーティーのためにすることは<ruby>何<rt>なん</rt></ruby>ですか。"
       },
       {
         "category": "grammar_form",
@@ -16219,7 +16219,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【健康診断のお知らせ】\n全社員を対象とした春の定期健康診断を実施します。日程は4月15日（水）午前9時〜12時です。前日の夜9時以降は飲食を控えてください。当日は問診票と保険証を忘れずに持参してください。",
-        "question": "次の会話メモを読んで、質問に答えなさい。\\n\\n「山田さん、今日のお昼ごはんはどこで食べますか。駅の北口に新しいパン屋ができましたが、とても混んでいるそうです。私は南口にあるおいしいカレー屋へ行くつもりですが、一緒にどうですか。」\\n\\n問題：話している人はどこで昼ごはんを食べたいですか。",
+        "question": "次の会話メモを読んで、質問に答えなさい。\n\n「山田さん、今日のお昼ごはんはどこで食べますか。駅の北口に新しいパン屋ができましたが、とても混んでいるそうです。私は南口にあるおいしいカレー屋へ行くつもりですが、一緒にどうですか。」\n\n問題：話している人はどこで昼ごはんを食べたいですか。",
         "options": [
           "駅の北口にできた新しいパン屋。",
           "会社の中の食堂。",
@@ -16231,7 +16231,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n4-g-0048",
         "level": "N4",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>会話<rt>かいわ</rt></ruby>メモを<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n「<ruby>山田<rt>やまだ</rt></ruby>さん、<ruby>今日<rt>きょう</rt></ruby>のお<ruby>昼<rt>ひる</rt></ruby>ごはんはどこで<ruby>食<rt>た</rt></ruby>べますか。<ruby>駅<rt>えき</rt></ruby>の<ruby>北口<rt>きたぐち</rt></ruby>に<ruby>新<rt>あたら</rt></ruby>しいパン<ruby>屋<rt>や</rt></ruby>ができましたが、とても<ruby>混<rt>こ</rt></ruby>んでいるそうです。<ruby>私<rt>わたし</rt></ruby>は<ruby>南口<rt>みなみぐち</rt></ruby>にあるおいしいカレー<ruby>屋<rt>や</rt></ruby>へ<ruby>行<rt>い</rt></ruby>くつもりですが、<ruby>一緒<rt>いっしょ</rt></ruby>にどうですか。」\\n\\n<ruby>問題<rt>もんだい</rt></ruby>：<ruby>話<rt>はな</rt></ruby>している<ruby>人<rt>ひと</rt></ruby>はどこで<ruby>昼<rt>ひる</rt></ruby>ごはんを<ruby>食<rt>た</rt></ruby>べたいですか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>会話<rt>かいわ</rt></ruby>メモを<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\n\n「<ruby>山田<rt>やまだ</rt></ruby>さん、<ruby>今日<rt>きょう</rt></ruby>のお<ruby>昼<rt>ひる</rt></ruby>ごはんはどこで<ruby>食<rt>た</rt></ruby>べますか。<ruby>駅<rt>えき</rt></ruby>の<ruby>北口<rt>きたぐち</rt></ruby>に<ruby>新<rt>あたら</rt></ruby>しいパン<ruby>屋<rt>や</rt></ruby>ができましたが、とても<ruby>混<rt>こ</rt></ruby>んでいるそうです。<ruby>私<rt>わたし</rt></ruby>は<ruby>南口<rt>みなみぐち</rt></ruby>にあるおいしいカレー<ruby>屋<rt>や</rt></ruby>へ<ruby>行<rt>い</rt></ruby>くつもりですが、<ruby>一緒<rt>いっしょ</rt></ruby>にどうですか。」\n\n<ruby>問題<rt>もんだい</rt></ruby>：<ruby>話<rt>はな</rt></ruby>している<ruby>人<rt>ひと</rt></ruby>はどこで<ruby>昼<rt>ひる</rt></ruby>ごはんを<ruby>食<rt>た</rt></ruby>べたいですか。"
       },
       {
         "category": "grammar_form",
@@ -16272,7 +16272,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【電車の運転見合わせ】\n大雨の影響により、中央線は全線で運転を見合わせております。復旧作業を行っておりますが、運転再開の見込みは午後3時頃となる予定です。お急ぎの方は地下鉄各線への振替輸送をご利用ください。",
-        "question": "次の案内を読んで、質問に答えなさい。\\n\\n【日本語教室のお知らせ】今週の土曜日、午後2時から市民センターで日本語教室があります。先週は火曜日にありましたが、今週から土曜日に変わりました。ノートとペンを持ってきてください。\\n\\n問題：今週の日本語教室はいつありますか。",
+        "question": "次の案内を読んで、質問に答えなさい。\n\n【日本語教室のお知らせ】今週の土曜日、午後2時から市民センターで日本語教室があります。先週は火曜日にありましたが、今週から土曜日に変わりました。ノートとペンを持ってきてください。\n\n問題：今週の日本語教室はいつありますか。",
         "options": [
           "今週の金曜日です。",
           "来週の火曜日です。",
@@ -16284,7 +16284,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n4-g-0051",
         "level": "N4",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>案内<rt>あんない</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n【日本語教室のお知らせ】<ruby>今週<rt>こんしゅう</rt></ruby>の<ruby>土曜日<rt>どようび</rt></ruby>、<ruby>午後<rt>ごご</rt></ruby>2<ruby>時<rt>じ</rt></ruby>から<ruby>市民<rt>しみん</rt></ruby>センターで<ruby>日本語<rt>にほんご</rt></ruby><ruby>教室<rt>きょうしつ</rt></ruby>があります。<ruby>先週<rt>せんしゅう</rt></ruby>は<ruby>火曜日<rt>かようび</rt></ruby>にありましたが、<ruby>今週<rt>こんしゅう</rt></ruby>から<ruby>土曜日<rt>どようび</rt></ruby>に<ruby>変<rt>か</rt></ruby>わりました。ノートとペンを<ruby>持<rt>も</rt></ruby>ってきてください。\\n\\n<ruby>問題<rt>もんだい</rt></ruby>：<ruby>今週<rt>こんしゅう</rt></ruby>の<ruby>日本語<rt>にほんご</rt></ruby><ruby>教室<rt>きょうしつ</rt></ruby>はいつありますか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>案内<rt>あんない</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\n\n【日本語教室のお知らせ】<ruby>今週<rt>こんしゅう</rt></ruby>の<ruby>土曜日<rt>どようび</rt></ruby>、<ruby>午後<rt>ごご</rt></ruby>2<ruby>時<rt>じ</rt></ruby>から<ruby>市民<rt>しみん</rt></ruby>センターで<ruby>日本語<rt>にほんご</rt></ruby><ruby>教室<rt>きょうしつ</rt></ruby>があります。<ruby>先週<rt>せんしゅう</rt></ruby>は<ruby>火曜日<rt>かようび</rt></ruby>にありましたが、<ruby>今週<rt>こんしゅう</rt></ruby>から<ruby>土曜日<rt>どようび</rt></ruby>に<ruby>変<rt>か</rt></ruby>わりました。ノートとペンを<ruby>持<rt>も</rt></ruby>ってきてください。\n\n<ruby>問題<rt>もんだい</rt></ruby>：<ruby>今週<rt>こんしゅう</rt></ruby>の<ruby>日本語<rt>にほんご</rt></ruby><ruby>教室<rt>きょうしつ</rt></ruby>はいつありますか。"
       },
       {
         "category": "grammar_form",
@@ -16325,7 +16325,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【アルバイト募集】\n駅直結のカフェでホールスタッフを募集しています。週3日、1日4時間から勤務可能です。未経験者や留学生の方も歓迎します。交通費は全額支給、おいしいまかないも付きます。",
-        "question": "次の文章を読んで、質問に答えなさい。\\n\\n「今朝はいい天気だったので、傘を持たずに家を出ました。ところが、夕方学校を出ると、急に雨が降ってきました。しかたがないので、近くのコンビニで傘を買って帰りました。」\\n\\n問題：「私」はどうして傘を買いましたか（＝帰り道でどうしましたか）。",
+        "question": "次の文章を読んで、質問に答えなさい。\n\n「今朝はいい天気だったので、傘を持たずに家を出ました。ところが、夕方学校を出ると、急に雨が降ってきました。しかたがないので、近くのコンビニで傘を買って帰りました。」\n\n問題：「私」はどうして傘を買いましたか（＝帰り道でどうしましたか）。",
         "options": [
           "傘を持って出かけたこと。",
           "傘を買ってから帰ったこと。",
@@ -16337,7 +16337,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n4-g-0054",
         "level": "N4",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n「<ruby>今朝<rt>けさ</rt></ruby>はいい<ruby>天気<rt>てんき</rt></ruby>だったので、<ruby>傘<rt>かさ</rt></ruby>を<ruby>持<rt>も</rt></ruby>たずに<ruby>家<rt>いえ</rt></ruby>を<ruby>出<rt>で</rt></ruby>ました。ところが、<ruby>夕方<rt>ゆうがた</rt></ruby><ruby>学校<rt>がっこう</rt></ruby>を<ruby>出<rt>で</rt></ruby>ると、<ruby>急<rt>きゅう</rt></ruby>に<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>ってきました。しかたがないので、<ruby>近<rt>ちか</rt></ruby>くのコンビニで<ruby>傘<rt>かさ</rt></ruby>を<ruby>買<rt>か</rt></ruby>って<ruby>帰<rt>かえ</rt></ruby>りました。」\\n\\n<ruby>問題<rt>もんだい</rt></ruby>：「<ruby>私<rt>わたし</rt></ruby>」はどうして<ruby>傘<rt>かさ</rt></ruby>を<ruby>買<rt>か</rt></ruby>いましたか（＝<ruby>帰り道<rt>かえりみち</rt></ruby>でどうしましたか）。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\n\n「<ruby>今朝<rt>けさ</rt></ruby>はいい<ruby>天気<rt>てんき</rt></ruby>だったので、<ruby>傘<rt>かさ</rt></ruby>を<ruby>持<rt>も</rt></ruby>たずに<ruby>家<rt>いえ</rt></ruby>を<ruby>出<rt>で</rt></ruby>ました。ところが、<ruby>夕方<rt>ゆうがた</rt></ruby><ruby>学校<rt>がっこう</rt></ruby>を<ruby>出<rt>で</rt></ruby>ると、<ruby>急<rt>きゅう</rt></ruby>に<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>ってきました。しかたがないので、<ruby>近<rt>ちか</rt></ruby>くのコンビニで<ruby>傘<rt>かさ</rt></ruby>を<ruby>買<rt>か</rt></ruby>って<ruby>帰<rt>かえ</rt></ruby>りました。」\n\n<ruby>問題<rt>もんだい</rt></ruby>：「<ruby>私<rt>わたし</rt></ruby>」はどうして<ruby>傘<rt>かさ</rt></ruby>を<ruby>買<rt>か</rt></ruby>いましたか（＝<ruby>帰り道<rt>かえりみち</rt></ruby>でどうしましたか）。"
       },
       {
         "category": "grammar_form",
@@ -16378,7 +16378,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【ゴミの分別について】\nアパートのゴミ収集日についてお知らせします。燃えるゴミは火曜日と金曜日の朝8時までに出してください。ペットボトルと缶は水曜日です。粗大ゴミは事前の予約が必要ですので、管理事務所まで連絡してください。",
-        "question": "次の求人案内を読んで、質問に答えなさい。\\n\\n【レストラン 店員募集】学生（高校生・大学生）を募集しています。週2日から3日働ける方、大歓迎です。料理の経験はなくても大丈夫です。時給は1,100円です。\\n\\n問題：この案内について、正しいものはどれですか。",
+        "question": "次の求人案内を読んで、質問に答えなさい。\n\n【レストラン 店員募集】学生（高校生・大学生）を募集しています。週2日から3日働ける方、大歓迎です。料理の経験はなくても大丈夫です。時給は1,100円です。\n\n問題：この案内について、正しいものはどれですか。",
         "options": [
           "料理の経験がない人は応募できない。",
           "週5日働かなければならない。",
@@ -16390,7 +16390,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n4-g-0057",
         "level": "N4",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>求人<rt>きゅうじん</rt></ruby><ruby>案内<rt>あんない</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n【レストラン 店員募集】<ruby>学生<rt>がくせい</rt></ruby>（<ruby>高校生<rt>こうこうせい</rt></ruby>・<ruby>大学生<rt>だいがくせい</rt></ruby>）を<ruby>募集<rt>ぼしゅう</rt></ruby>しています。<ruby>週<rt>しゅう</rt></ruby>2<ruby>日<rt>にち</rt></ruby>から3<ruby>日<rt>にち</rt></ruby><ruby>働<rt>はたら</rt></ruby>ける<ruby>方<rt>かた</rt></ruby>、<ruby>大<rt>だい</rt></ruby><ruby>歓迎<rt>かんげい</rt></ruby>です。<ruby>料理<rt>りょうり</rt></ruby>の<ruby>経験<rt>けいけん</rt></ruby>はなくても<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>です。<ruby>時給<rt>じきゅう</rt></ruby>は1,100<ruby>円<rt>えん</rt></ruby>です。\\n\\n<ruby>問題<rt>もんだい</rt></ruby>：この<ruby>案内<rt>あんない</rt></ruby>について、<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>求人<rt>きゅうじん</rt></ruby><ruby>案内<rt>あんない</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\n\n【レストラン 店員募集】<ruby>学生<rt>がくせい</rt></ruby>（<ruby>高校生<rt>こうこうせい</rt></ruby>・<ruby>大学生<rt>だいがくせい</rt></ruby>）を<ruby>募集<rt>ぼしゅう</rt></ruby>しています。<ruby>週<rt>しゅう</rt></ruby>2<ruby>日<rt>にち</rt></ruby>から3<ruby>日<rt>にち</rt></ruby><ruby>働<rt>はたら</rt></ruby>ける<ruby>方<rt>かた</rt></ruby>、<ruby>大<rt>だい</rt></ruby><ruby>歓迎<rt>かんげい</rt></ruby>です。<ruby>料理<rt>りょうり</rt></ruby>の<ruby>経験<rt>けいけん</rt></ruby>はなくても<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>です。<ruby>時給<rt>じきゅう</rt></ruby>は1,100<ruby>円<rt>えん</rt></ruby>です。\n\n<ruby>問題<rt>もんだい</rt></ruby>：この<ruby>案内<rt>あんない</rt></ruby>について、<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。"
       },
       {
         "category": "grammar_form",
@@ -16431,7 +16431,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【健康診断のお知らせ】\n全社員を対象とした春の定期健康診断を実施します。日程は4月15日（水）午前9時〜12時です。前日の夜9時以降は飲食を控えてください。当日は問診票と保険証を忘れずに持参してください。",
-        "question": "次のメモを読んで、質問に答えなさい。\\n\\n「昨日、友達と映画を見に行きました。映画は午後2時に始まって、3時30分に終わりました。そのあと、1時間くらい喫茶店で話してから帰りました。」\\n\\n問題：友達と喫茶店でどのくらい話しましたか。",
+        "question": "次のメモを読んで、質問に答えなさい。\n\n「昨日、友達と映画を見に行きました。映画は午後2時に始まって、3時30分に終わりました。そのあと、1時間くらい喫茶店で話してから帰りました。」\n\n問題：友達と喫茶店でどのくらい話しましたか。",
         "options": [
           "1時間30分です。",
           "30分です。",
@@ -16443,7 +16443,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n4-g-0060",
         "level": "N4",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>のメモを<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n「<ruby>昨日<rt>きのう</rt></ruby>、<ruby>友達<rt>ともだち</rt></ruby>と<ruby>映画<rt>えいが</rt></ruby>を<ruby>見<rt>み</rt></ruby>に<ruby>行<rt>い</rt></ruby>きました。<ruby>映画<rt>えいが</rt></ruby>は<ruby>午後<rt>ごご</rt></ruby>2<ruby>時<rt>じ</rt></ruby>に<ruby>始<rt>はじ</rt></ruby>まって、3<ruby>時<rt>じ</rt></ruby>30<ruby>分<rt>ふん</rt></ruby>に<ruby>終<rt>お</rt></ruby>わりました。そのあと、1<ruby>時間<rt>じかん</rt></ruby>くらい<ruby>喫茶店<rt>きっさてん</rt></ruby>で<ruby>話<rt>はな</rt></ruby>してから<ruby>帰<rt>かえ</rt></ruby>りました。」\\n\\n<ruby>問題<rt>もんだい</rt></ruby>：<ruby>友達<rt>ともだち</rt></ruby>と<ruby>喫茶店<rt>きっさてん</rt></ruby>でどのくらい<ruby>話<rt>はな</rt></ruby>しましたか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>のメモを<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\n\n「<ruby>昨日<rt>きのう</rt></ruby>、<ruby>友達<rt>ともだち</rt></ruby>と<ruby>映画<rt>えいが</rt></ruby>を<ruby>見<rt>み</rt></ruby>に<ruby>行<rt>い</rt></ruby>きました。<ruby>映画<rt>えいが</rt></ruby>は<ruby>午後<rt>ごご</rt></ruby>2<ruby>時<rt>じ</rt></ruby>に<ruby>始<rt>はじ</rt></ruby>まって、3<ruby>時<rt>じ</rt></ruby>30<ruby>分<rt>ふん</rt></ruby>に<ruby>終<rt>お</rt></ruby>わりました。そのあと、1<ruby>時間<rt>じかん</rt></ruby>くらい<ruby>喫茶店<rt>きっさてん</rt></ruby>で<ruby>話<rt>はな</rt></ruby>してから<ruby>帰<rt>かえ</rt></ruby>りました。」\n\n<ruby>問題<rt>もんだい</rt></ruby>：<ruby>友達<rt>ともだち</rt></ruby>と<ruby>喫茶店<rt>きっさてん</rt></ruby>でどのくらい<ruby>話<rt>はな</rt></ruby>しましたか。"
       },
       {
         "category": "grammar_form",
@@ -16484,7 +16484,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【電車の運転見合わせ】\n大雨の影響により、中央線は全線で運転を見合わせております。復旧作業を行っておりますが、運転再開の見込みは午後3時頃となる予定です。お急ぎの方は地下鉄各線への振替輸送をご利用ください。",
-        "question": "次の文章を読んで、質問に答えなさい。\\n\\n「今日はとても天気がいいです。いつもは電車やバスで会社から帰りますが、今日は少し運動したいので、駅まで歩かずに家まで歩いて帰ろうと思います。」\\n\\n問題：今日はどうやって家へ帰りますか。",
+        "question": "次の文章を読んで、質問に答えなさい。\n\n「今日はとても天気がいいです。いつもは電車やバスで会社から帰りますが、今日は少し運動したいので、駅まで歩かずに家まで歩いて帰ろうと思います。」\n\n問題：今日はどうやって家へ帰りますか。",
         "options": [
           "電車に乗って帰ること。",
           "バスに乗って帰ること。",
@@ -16496,7 +16496,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n4-g-0063",
         "level": "N4",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n「<ruby>今日<rt>きょう</rt></ruby>はとても<ruby>天気<rt>てんき</rt></ruby>がいいです。いつもは<ruby>電車<rt>でんしゃ</rt></ruby>やバスで<ruby>会社<rt>かいしゃ</rt></ruby>から<ruby>帰<rt>かえ</rt></ruby>りますが、<ruby>今日<rt>きょう</rt></ruby>は<ruby>少<rt>すこ</rt></ruby>し<ruby>運動<rt>うんどう</rt></ruby>したいので、<ruby>駅<rt>えき</rt></ruby>まで<ruby>歩<rt>ある</rt></ruby>かずに<ruby>家<rt>いえ</rt></ruby>まで<ruby>歩<rt>ある</rt></ruby>いて<ruby>帰<rt>かえ</rt></ruby>ろうと<ruby>思<rt>おも</rt></ruby>います。」\\n\\n<ruby>問題<rt>もんだい</rt></ruby>：<ruby>今日<rt>きょう</rt></ruby>はどうやって<ruby>家<rt>いえ</rt></ruby>へ<ruby>帰<rt>かえ</rt></ruby>りますか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\n\n「<ruby>今日<rt>きょう</rt></ruby>はとても<ruby>天気<rt>てんき</rt></ruby>がいいです。いつもは<ruby>電車<rt>でんしゃ</rt></ruby>やバスで<ruby>会社<rt>かいしゃ</rt></ruby>から<ruby>帰<rt>かえ</rt></ruby>りますが、<ruby>今日<rt>きょう</rt></ruby>は<ruby>少<rt>すこ</rt></ruby>し<ruby>運動<rt>うんどう</rt></ruby>したいので、<ruby>駅<rt>えき</rt></ruby>まで<ruby>歩<rt>ある</rt></ruby>かずに<ruby>家<rt>いえ</rt></ruby>まで<ruby>歩<rt>ある</rt></ruby>いて<ruby>帰<rt>かえ</rt></ruby>ろうと<ruby>思<rt>おも</rt></ruby>います。」\n\n<ruby>問題<rt>もんだい</rt></ruby>：<ruby>今日<rt>きょう</rt></ruby>はどうやって<ruby>家<rt>いえ</rt></ruby>へ<ruby>帰<rt>かえ</rt></ruby>りますか。"
       },
       {
         "category": "grammar_form",
@@ -16537,7 +16537,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【アルバイト募集】\n駅直結のカフェでホールスタッフを募集しています。週3日、1日4時間から勤務可能です。未経験者や留学生の方も歓迎します。交通費は全額支給、おいしいまかないも付きます。",
-        "question": "次の文章を読んで、質問に答えなさい。\\n\\n「私は去年の4月に日本へ来ました。今は日本語学校で毎日勉強しています。来年の春に学校を卒業したら、日本の大学に入って経営を勉強したいと思っています。」\\n\\n問題：「私」の将来の目標は何ですか。",
+        "question": "次の文章を読んで、質問に答えなさい。\n\n「私は去年の4月に日本へ来ました。今は日本語学校で毎日勉強しています。来年の春に学校を卒業したら、日本の大学に入って経営を勉強したいと思っています。」\n\n問題：「私」の将来の目標は何ですか。",
         "options": [
           "自分の国へ帰ること。",
           "日本の会社で働くこと。",
@@ -16549,7 +16549,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n4-g-0066",
         "level": "N4",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n「<ruby>私<rt>わたし</rt></ruby>は<ruby>去年<rt>きょねん</rt></ruby>の4<ruby>月<rt>つき</rt></ruby>に<ruby>日本<rt>にほん</rt></ruby>へ<ruby>来<rt>き</rt></ruby>ました。<ruby>今<rt>いま</rt></ruby>は<ruby>日本語<rt>にほんご</rt></ruby><ruby>学校<rt>がっこう</rt></ruby>で<ruby>毎日<rt>まいにち</rt></ruby><ruby>勉強<rt>べんきょう</rt></ruby>しています。<ruby>来年<rt>らいねん</rt></ruby>の<ruby>春<rt>はる</rt></ruby>に<ruby>学校<rt>がっこう</rt></ruby>を<ruby>卒業<rt>そつぎょう</rt></ruby>したら、<ruby>日本<rt>にほん</rt></ruby>の<ruby>大学<rt>だいがく</rt></ruby>に<ruby>入<rt>はい</rt></ruby>って<ruby>経営<rt>けいえい</rt></ruby>を<ruby>勉強<rt>べんきょう</rt></ruby>したいと<ruby>思<rt>おも</rt></ruby>っています。」\\n\\n<ruby>問題<rt>もんだい</rt></ruby>：「<ruby>私<rt>わたし</rt></ruby>」の<ruby>将来<rt>しょうらい</rt></ruby>の<ruby>目標<rt>もくひょう</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\n\n「<ruby>私<rt>わたし</rt></ruby>は<ruby>去年<rt>きょねん</rt></ruby>の4<ruby>月<rt>つき</rt></ruby>に<ruby>日本<rt>にほん</rt></ruby>へ<ruby>来<rt>き</rt></ruby>ました。<ruby>今<rt>いま</rt></ruby>は<ruby>日本語<rt>にほんご</rt></ruby><ruby>学校<rt>がっこう</rt></ruby>で<ruby>毎日<rt>まいにち</rt></ruby><ruby>勉強<rt>べんきょう</rt></ruby>しています。<ruby>来年<rt>らいねん</rt></ruby>の<ruby>春<rt>はる</rt></ruby>に<ruby>学校<rt>がっこう</rt></ruby>を<ruby>卒業<rt>そつぎょう</rt></ruby>したら、<ruby>日本<rt>にほん</rt></ruby>の<ruby>大学<rt>だいがく</rt></ruby>に<ruby>入<rt>はい</rt></ruby>って<ruby>経営<rt>けいえい</rt></ruby>を<ruby>勉強<rt>べんきょう</rt></ruby>したいと<ruby>思<rt>おも</rt></ruby>っています。」\n\n<ruby>問題<rt>もんだい</rt></ruby>：「<ruby>私<rt>わたし</rt></ruby>」の<ruby>将来<rt>しょうらい</rt></ruby>の<ruby>目標<rt>もくひょう</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか。"
       },
       {
         "category": "grammar_form",
@@ -16590,7 +16590,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【ゴミの分別について】\nアパートのゴミ収集日についてお知らせします。燃えるゴミは火曜日と金曜日の朝8時までに出してください。ペットボトルと缶は水曜日です。粗大ゴミは事前の予約が必要ですので、管理事務所まで連絡してください。",
-        "question": "次の文章を読んで、質問に答えなさい。\\n\\n「昨日、数学のテストが返ってきました。毎日一生懸命勉強したのに、思っていたより点が悪くて、とても残念でした。次はもっと頑張ろうと思います。」\\n\\n問題：「私」はなぜ残念だと思いましたか。",
+        "question": "次の文章を読んで、質問に答えなさい。\n\n「昨日、数学のテストが返ってきました。毎日一生懸命勉強したのに、思っていたより点が悪くて、とても残念でした。次はもっと頑張ろうと思います。」\n\n問題：「私」はなぜ残念だと思いましたか。",
         "options": [
           "テストの結果が悪かったから。",
           "友達とけんかをしたから。",
@@ -16602,7 +16602,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n4-g-0069",
         "level": "N4",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n「<ruby>昨日<rt>きのう</rt></ruby>、<ruby>数学<rt>すうがく</rt></ruby>のテストが<ruby>返<rt>かえ</rt></ruby>ってきました。<ruby>毎日<rt>まいにち</rt></ruby><ruby>一生懸命<rt>いっしょうけんめい</rt></ruby><ruby>勉強<rt>べんきょう</rt></ruby>したのに、<ruby>思<rt>おも</rt></ruby>っていたより<ruby>点<rt>てん</rt></ruby>が<ruby>悪<rt>わる</rt></ruby>くて、とても<ruby>残念<rt>ざんねん</rt></ruby>でした。<ruby>次<rt>つぎ</rt></ruby>はもっと<ruby>頑張<rt>がんば</rt></ruby>ろうと<ruby>思<rt>おも</rt></ruby>います。」\\n\\n<ruby>問題<rt>もんだい</rt></ruby>：「<ruby>私<rt>わたし</rt></ruby>」はなぜ<ruby>残念<rt>ざんねん</rt></ruby>だと<ruby>思<rt>おも</rt></ruby>いましたか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\n\n「<ruby>昨日<rt>きのう</rt></ruby>、<ruby>数学<rt>すうがく</rt></ruby>のテストが<ruby>返<rt>かえ</rt></ruby>ってきました。<ruby>毎日<rt>まいにち</rt></ruby><ruby>一生懸命<rt>いっしょうけんめい</rt></ruby><ruby>勉強<rt>べんきょう</rt></ruby>したのに、<ruby>思<rt>おも</rt></ruby>っていたより<ruby>点<rt>てん</rt></ruby>が<ruby>悪<rt>わる</rt></ruby>くて、とても<ruby>残念<rt>ざんねん</rt></ruby>でした。<ruby>次<rt>つぎ</rt></ruby>はもっと<ruby>頑張<rt>がんば</rt></ruby>ろうと<ruby>思<rt>おも</rt></ruby>います。」\n\n<ruby>問題<rt>もんだい</rt></ruby>：「<ruby>私<rt>わたし</rt></ruby>」はなぜ<ruby>残念<rt>ざんねん</rt></ruby>だと<ruby>思<rt>おも</rt></ruby>いましたか。"
       },
       {
         "category": "grammar_form",
@@ -16643,7 +16643,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【健康診断のお知らせ】\n全社員を対象とした春の定期健康診断を実施します。日程は4月15日（水）午前9時〜12時です。前日の夜9時以降は飲食を控えてください。当日は問診票と保険証を忘れずに持参してください。",
-        "question": "次の文章を読んで、質問に答えなさい。\\n\\n「私のクラスには学生が15人います。そのうち、10人が中国から来た学生で、5人がベトナムから来た学生です。みんなとても仲がいいです。」\\n\\n問題：クラスに学生は全部で何人いますか。",
+        "question": "次の文章を読んで、質問に答えなさい。\n\n「私のクラスには学生が15人います。そのうち、10人が中国から来た学生で、5人がベトナムから来た学生です。みんなとても仲がいいです。」\n\n問題：クラスに学生は全部で何人いますか。",
         "options": [
           "10人です。",
           "5人です。",
@@ -16655,7 +16655,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n4-g-0072",
         "level": "N4",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n「<ruby>私<rt>わたし</rt></ruby>のクラスには<ruby>学生<rt>がくせい</rt></ruby>が15<ruby>人<rt>にん</rt></ruby>います。そのうち、10<ruby>人<rt>にん</rt></ruby>が<ruby>中国<rt>ちゅうごく</rt></ruby>から<ruby>来<rt>き</rt></ruby>た<ruby>学生<rt>がくせい</rt></ruby>で、5<ruby>人<rt>にん</rt></ruby>がベトナムから<ruby>来<rt>き</rt></ruby>た<ruby>学生<rt>がくせい</rt></ruby>です。みんなとても<ruby>仲<rt>なか</rt></ruby>がいいです。」\\n\\n<ruby>問題<rt>もんだい</rt></ruby>：クラスに<ruby>学生<rt>がくせい</rt></ruby>は<ruby>全部<rt>ぜんぶ</rt></ruby>で<ruby>何人<rt>なんにん</rt></ruby>いますか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\n\n「<ruby>私<rt>わたし</rt></ruby>のクラスには<ruby>学生<rt>がくせい</rt></ruby>が15<ruby>人<rt>にん</rt></ruby>います。そのうち、10<ruby>人<rt>にん</rt></ruby>が<ruby>中国<rt>ちゅうごく</rt></ruby>から<ruby>来<rt>き</rt></ruby>た<ruby>学生<rt>がくせい</rt></ruby>で、5<ruby>人<rt>にん</rt></ruby>がベトナムから<ruby>来<rt>き</rt></ruby>た<ruby>学生<rt>がくせい</rt></ruby>です。みんなとても<ruby>仲<rt>なか</rt></ruby>がいいです。」\n\n<ruby>問題<rt>もんだい</rt></ruby>：クラスに<ruby>学生<rt>がくせい</rt></ruby>は<ruby>全部<rt>ぜんぶ</rt></ruby>で<ruby>何人<rt>なんにん</rt></ruby>いますか。"
       },
       {
         "category": "grammar_form",
@@ -16696,7 +16696,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【電車の運転見合わせ】\n大雨の影響により、中央線は全線で運転を見合わせております。復旧作業を行っておりますが、運転再開の見込みは午後3時頃となる予定です。お急ぎの方は地下鉄各線への振替輸送をご利用ください。",
-        "question": "次のメモを読んで、質問に答えなさい。\\n\\n「今日のサッカーの練習は午後3時に始まります。いつもは午後5時に終わりますが、今日は雨のため、いつもより1時間早く終わることになりました。」\\n\\n問題：今日のサッカーの練習は何時に終わりますか。",
+        "question": "次のメモを読んで、質問に答えなさい。\n\n「今日のサッカーの練習は午後3時に始まります。いつもは午後5時に終わりますが、今日は雨のため、いつもより1時間早く終わることになりました。」\n\n問題：今日のサッカーの練習は何時に終わりますか。",
         "options": [
           "4時30分です。",
           "3時30分です。",
@@ -16708,7 +16708,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n4-g-0075",
         "level": "N4",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>のメモを<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n「<ruby>今日<rt>きょう</rt></ruby>のサッカーの<ruby>練習<rt>れんしゅう</rt></ruby>は<ruby>午後<rt>ごご</rt></ruby>3<ruby>時<rt>じ</rt></ruby>に<ruby>始<rt>はじ</rt></ruby>まります。いつもは<ruby>午後<rt>ごご</rt></ruby>5<ruby>時<rt>じ</rt></ruby>に<ruby>終<rt>お</rt></ruby>わりますが、<ruby>今日<rt>きょう</rt></ruby>は<ruby>雨<rt>あめ</rt></ruby>のため、いつもより1<ruby>時間<rt>じかん</rt></ruby><ruby>早<rt>はや</rt></ruby>く<ruby>終<rt>お</rt></ruby>わることになりました。」\\n\\n<ruby>問題<rt>もんだい</rt></ruby>：<ruby>今日<rt>きょう</rt></ruby>のサッカーの<ruby>練習<rt>れんしゅう</rt></ruby>は<ruby>何時<rt>なんじ</rt></ruby>に<ruby>終<rt>お</rt></ruby>わりますか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>のメモを<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\n\n「<ruby>今日<rt>きょう</rt></ruby>のサッカーの<ruby>練習<rt>れんしゅう</rt></ruby>は<ruby>午後<rt>ごご</rt></ruby>3<ruby>時<rt>じ</rt></ruby>に<ruby>始<rt>はじ</rt></ruby>まります。いつもは<ruby>午後<rt>ごご</rt></ruby>5<ruby>時<rt>じ</rt></ruby>に<ruby>終<rt>お</rt></ruby>わりますが、<ruby>今日<rt>きょう</rt></ruby>は<ruby>雨<rt>あめ</rt></ruby>のため、いつもより1<ruby>時間<rt>じかん</rt></ruby><ruby>早<rt>はや</rt></ruby>く<ruby>終<rt>お</rt></ruby>わることになりました。」\n\n<ruby>問題<rt>もんだい</rt></ruby>：<ruby>今日<rt>きょう</rt></ruby>のサッカーの<ruby>練習<rt>れんしゅう</rt></ruby>は<ruby>何時<rt>なんじ</rt></ruby>に<ruby>終<rt>お</rt></ruby>わりますか。"
       },
       {
         "category": "grammar_form",
@@ -16749,7 +16749,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【アルバイト募集】\n駅直結のカフェでホールスタッフを募集しています。週3日、1日4時間から勤務可能です。未経験者や留学生の方も歓迎します。交通費は全額支給、おいしいまかないも付きます。",
-        "question": "次の文章を読んで、質問に答えなさい。\\n\\n「日本語の本を読んでいるとき、読めない漢字があったらどうしますか。私はいつも、スマートフォンのカメラでその漢字の写真を撮って調べています。とても速くて便利です。」\\n\\n問題：「私」は分からない漢字があったとき、どうしますか。",
+        "question": "次の文章を読んで、質問に答えなさい。\n\n「日本語の本を読んでいるとき、読めない漢字があったらどうしますか。私はいつも、スマートフォンのカメラでその漢字の写真を撮って調べています。とても速くて便利です。」\n\n問題：「私」は分からない漢字があったとき、どうしますか。",
         "options": [
           "パソコンを使います。",
           "スマホで写真を撮って調べます。",
@@ -16761,7 +16761,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n4-g-0078",
         "level": "N4",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n「<ruby>日本語<rt>にほんご</rt></ruby>の<ruby>本<rt>ほん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んでいるとき、<ruby>読<rt>よ</rt></ruby>めない<ruby>漢字<rt>かんじ</rt></ruby>があったらどうしますか。<ruby>私<rt>わたし</rt></ruby>はいつも、スマートフォンのカメラでその<ruby>漢字<rt>かんじ</rt></ruby>の<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>撮<rt>と</rt></ruby>って<ruby>調<rt>しら</rt></ruby>べています。とても<ruby>速<rt>はや</rt></ruby>くて<ruby>便利<rt>べんり</rt></ruby>です。」\\n\\n<ruby>問題<rt>もんだい</rt></ruby>：「<ruby>私<rt>わたし</rt></ruby>」は<ruby>分<rt>わ</rt></ruby>からない<ruby>漢字<rt>かんじ</rt></ruby>があったとき、どうしますか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\n\n「<ruby>日本語<rt>にほんご</rt></ruby>の<ruby>本<rt>ほん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んでいるとき、<ruby>読<rt>よ</rt></ruby>めない<ruby>漢字<rt>かんじ</rt></ruby>があったらどうしますか。<ruby>私<rt>わたし</rt></ruby>はいつも、スマートフォンのカメラでその<ruby>漢字<rt>かんじ</rt></ruby>の<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>撮<rt>と</rt></ruby>って<ruby>調<rt>しら</rt></ruby>べています。とても<ruby>速<rt>はや</rt></ruby>くて<ruby>便利<rt>べんり</rt></ruby>です。」\n\n<ruby>問題<rt>もんだい</rt></ruby>：「<ruby>私<rt>わたし</rt></ruby>」は<ruby>分<rt>わ</rt></ruby>からない<ruby>漢字<rt>かんじ</rt></ruby>があったとき、どうしますか。"
       },
       {
         "category": "grammar_form",
@@ -16802,7 +16802,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【ゴミの分別について】\nアパートのゴミ収集日についてお知らせします。燃えるゴミは火曜日と金曜日の朝8時までに出してください。ペットボトルと缶は水曜日です。粗大ゴミは事前の予約が必要ですので、管理事務所まで連絡してください。",
-        "question": "次の文章を読んで、質問に答えなさい。\\n\\n「私は一年の中で夏が一番好きです。海で泳ぐのが大好きで、毎年夏になると友達と海へ行くからです。今年も来月行く予定です。」\\n\\n問題：「私」はなぜ夏が一番好きですか。",
+        "question": "次の文章を読んで、質問に答えなさい。\n\n「私は一年の中で夏が一番好きです。海で泳ぐのが大好きで、毎年夏になると友達と海へ行くからです。今年も来月行く予定です。」\n\n問題：「私」はなぜ夏が一番好きですか。",
         "options": [
           "夏はいつも海へ泳ぎに行くから。",
           "海の近くに住んでいるから。",
@@ -16814,7 +16814,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n4-g-0081",
         "level": "N4",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n「<ruby>私<rt>わたし</rt></ruby>は<ruby>一<rt>いち</rt></ruby><ruby>年<rt>ねん</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で<ruby>夏<rt>なつ</rt></ruby>が<ruby>一番<rt>いちばん</rt></ruby><ruby>好<rt>す</rt></ruby>きです。<ruby>海<rt>うみ</rt></ruby>で<ruby>泳<rt>およ</rt></ruby>ぐのが<ruby>大好<rt>だいす</rt></ruby>きで、<ruby>毎年<rt>まいとし</rt></ruby><ruby>夏<rt>なつ</rt></ruby>になると<ruby>友達<rt>ともだち</rt></ruby>と<ruby>海<rt>うみ</rt></ruby>へ<ruby>行<rt>い</rt></ruby>くからです。<ruby>今年<rt>ことし</rt></ruby>も<ruby>来月<rt>らいげつ</rt></ruby><ruby>行<rt>い</rt></ruby>く<ruby>予定<rt>よてい</rt></ruby>です。」\\n\\n<ruby>問題<rt>もんだい</rt></ruby>：「<ruby>私<rt>わたし</rt></ruby>」はなぜ<ruby>夏<rt>なつ</rt></ruby>が<ruby>一番<rt>いちばん</rt></ruby><ruby>好<rt>す</rt></ruby>きですか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\n\n「<ruby>私<rt>わたし</rt></ruby>は<ruby>一<rt>いち</rt></ruby><ruby>年<rt>ねん</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で<ruby>夏<rt>なつ</rt></ruby>が<ruby>一番<rt>いちばん</rt></ruby><ruby>好<rt>す</rt></ruby>きです。<ruby>海<rt>うみ</rt></ruby>で<ruby>泳<rt>およ</rt></ruby>ぐのが<ruby>大好<rt>だいす</rt></ruby>きで、<ruby>毎年<rt>まいとし</rt></ruby><ruby>夏<rt>なつ</rt></ruby>になると<ruby>友達<rt>ともだち</rt></ruby>と<ruby>海<rt>うみ</rt></ruby>へ<ruby>行<rt>い</rt></ruby>くからです。<ruby>今年<rt>ことし</rt></ruby>も<ruby>来月<rt>らいげつ</rt></ruby><ruby>行<rt>い</rt></ruby>く<ruby>予定<rt>よてい</rt></ruby>です。」\n\n<ruby>問題<rt>もんだい</rt></ruby>：「<ruby>私<rt>わたし</rt></ruby>」はなぜ<ruby>夏<rt>なつ</rt></ruby>が<ruby>一番<rt>いちばん</rt></ruby><ruby>好<rt>す</rt></ruby>きですか。"
       },
       {
         "category": "grammar_form",
@@ -16855,7 +16855,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【健康診断のお知らせ】\n全社員を対象とした春の定期健康診断を実施します。日程は4月15日（水）午前9時〜12時です。前日の夜9時以降は飲食を控えてください。当日は問診票と保険証を忘れずに持参してください。",
-        "question": "次の文章を読んで、質問に答えなさい。\\n\\n「先週、家族で京都へ旅行に行きました。ホテルではなく、京都の古い旅館に泊まりました。部屋からきれいな庭が見えて、とてもいい思い出になりました。」\\n\\n問題：家族はどこに泊まりましたか。",
+        "question": "次の文章を読んで、質問に答えなさい。\n\n「先週、家族で京都へ旅行に行きました。ホテルではなく、京都の古い旅館に泊まりました。部屋からきれいな庭が見えて、とてもいい思い出になりました。」\n\n問題：家族はどこに泊まりましたか。",
         "options": [
           "東京の友人の家です。",
           "大阪の旅館です。",
@@ -16867,7 +16867,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n4-g-0084",
         "level": "N4",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n「<ruby>先週<rt>せんしゅう</rt></ruby>、<ruby>家族<rt>かぞく</rt></ruby>で<ruby>京都<rt>きょうと</rt></ruby>へ<ruby>旅行<rt>りょこう</rt></ruby>に<ruby>行<rt>い</rt></ruby>きました。ホテルではなく、<ruby>京都<rt>きょうと</rt></ruby>の<ruby>古<rt>ふる</rt></ruby>い<ruby>旅館<rt>りょかん</rt></ruby>に<ruby>泊<rt>と</rt></ruby>まりました。<ruby>部屋<rt>へや</rt></ruby>からきれいな<ruby>庭<rt>にわ</rt></ruby>が<ruby>見<rt>み</rt></ruby>えて、とてもいい<ruby>思い出<rt>おもいで</rt></ruby>になりました。」\\n\\n<ruby>問題<rt>もんだい</rt></ruby>：<ruby>家族<rt>かぞく</rt></ruby>はどこに<ruby>泊<rt>と</rt></ruby>まりましたか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\n\n「<ruby>先週<rt>せんしゅう</rt></ruby>、<ruby>家族<rt>かぞく</rt></ruby>で<ruby>京都<rt>きょうと</rt></ruby>へ<ruby>旅行<rt>りょこう</rt></ruby>に<ruby>行<rt>い</rt></ruby>きました。ホテルではなく、<ruby>京都<rt>きょうと</rt></ruby>の<ruby>古<rt>ふる</rt></ruby>い<ruby>旅館<rt>りょかん</rt></ruby>に<ruby>泊<rt>と</rt></ruby>まりました。<ruby>部屋<rt>へや</rt></ruby>からきれいな<ruby>庭<rt>にわ</rt></ruby>が<ruby>見<rt>み</rt></ruby>えて、とてもいい<ruby>思い出<rt>おもいで</rt></ruby>になりました。」\n\n<ruby>問題<rt>もんだい</rt></ruby>：<ruby>家族<rt>かぞく</rt></ruby>はどこに<ruby>泊<rt>と</rt></ruby>まりましたか。"
       },
       {
         "category": "grammar_form",
@@ -16908,7 +16908,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【電車の運転見合わせ】\n大雨の影響により、中央線は全線で運転を見合わせております。復旧作業を行っておりますが、運転再開の見込みは午後3時頃となる予定です。お急ぎの方は地下鉄各線への振替輸送をご利用ください。",
-        "question": "次の文章を読んで、質問に答えなさい。\\n\\n「私は半年前から英語の勉強を始めました。最初は全然話せませんでしたが、毎日15分ずつ練習を続けたので、今では簡単な会話が少しできるようになりました。」\\n\\n問題：「私」の英語について、正しいものはどれですか。",
+        "question": "次の文章を読んで、質問に答えなさい。\n\n「私は半年前から英語の勉強を始めました。最初は全然話せませんでしたが、毎日15分ずつ練習を続けたので、今では簡単な会話が少しできるようになりました。」\n\n問題：「私」の英語について、正しいものはどれですか。",
         "options": [
           "毎日練習しても話せるようにならなかった。",
           "話すことはできるが、聞くことができない。",
@@ -16920,7 +16920,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n4-g-0087",
         "level": "N4",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n「<ruby>私<rt>わたし</rt></ruby>は<ruby>半年<rt>はんとし</rt></ruby><ruby>前<rt>まえ</rt></ruby>から<ruby>英語<rt>えいご</rt></ruby>の<ruby>勉強<rt>べんきょう</rt></ruby>を<ruby>始<rt>はじ</rt></ruby>めました。<ruby>最初<rt>さいしょ</rt></ruby>は<ruby>全然<rt>ぜんぜん</rt></ruby><ruby>話<rt>はな</rt></ruby>せませんでしたが、<ruby>毎日<rt>まいにち</rt></ruby>15<ruby>分<rt>ふん</rt></ruby>ずつ<ruby>練習<rt>れんしゅう</rt></ruby>を<ruby>続<rt>つづ</rt></ruby>けたので、<ruby>今<rt>いま</rt></ruby>では<ruby>簡単<rt>かんたん</rt></ruby>な<ruby>会話<rt>かいわ</rt></ruby>が<ruby>少<rt>すこ</rt></ruby>しできるようになりました。」\\n\\n<ruby>問題<rt>もんだい</rt></ruby>：「<ruby>私<rt>わたし</rt></ruby>」の<ruby>英語<rt>えいご</rt></ruby>について、<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\n\n「<ruby>私<rt>わたし</rt></ruby>は<ruby>半年<rt>はんとし</rt></ruby><ruby>前<rt>まえ</rt></ruby>から<ruby>英語<rt>えいご</rt></ruby>の<ruby>勉強<rt>べんきょう</rt></ruby>を<ruby>始<rt>はじ</rt></ruby>めました。<ruby>最初<rt>さいしょ</rt></ruby>は<ruby>全然<rt>ぜんぜん</rt></ruby><ruby>話<rt>はな</rt></ruby>せませんでしたが、<ruby>毎日<rt>まいにち</rt></ruby>15<ruby>分<rt>ふん</rt></ruby>ずつ<ruby>練習<rt>れんしゅう</rt></ruby>を<ruby>続<rt>つづ</rt></ruby>けたので、<ruby>今<rt>いま</rt></ruby>では<ruby>簡単<rt>かんたん</rt></ruby>な<ruby>会話<rt>かいわ</rt></ruby>が<ruby>少<rt>すこ</rt></ruby>しできるようになりました。」\n\n<ruby>問題<rt>もんだい</rt></ruby>：「<ruby>私<rt>わたし</rt></ruby>」の<ruby>英語<rt>えいご</rt></ruby>について、<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。"
       },
       {
         "category": "grammar_form",
@@ -16961,7 +16961,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【アルバイト募集】\n駅直結のカフェでホールスタッフを募集しています。週3日、1日4時間から勤務可能です。未経験者や留学生の方も歓迎します。交通費は全額支給、おいしいまかないも付きます。",
-        "question": "次の文章を読んで、質問に答えなさい。\\n\\n「おじいさんの家には広い庭があります。おじいさんはその庭でトマトやナスを育てています。先月、おじいさんが送ってくれた野菜はとても甘くておいしかったです。」\\n\\n問題：おじいさんが送ってくれたのは何ですか。",
+        "question": "次の文章を読んで、質問に答えなさい。\n\n「おじいさんの家には広い庭があります。おじいさんはその庭でトマトやナスを育てています。先月、おじいさんが送ってくれた野菜はとても甘くておいしかったです。」\n\n問題：おじいさんが送ってくれたのは何ですか。",
         "options": [
           "スーパーで買った肉や魚です。",
           "家で育てたトマトやナスです。",
@@ -16973,7 +16973,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n4-g-0090",
         "level": "N4",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n「おじいさんの<ruby>家<rt>いえ</rt></ruby>には<ruby>広<rt>ひろ</rt></ruby>い<ruby>庭<rt>にわ</rt></ruby>があります。おじいさんはその<ruby>庭<rt>にわ</rt></ruby>でトマトやナスを<ruby>育<rt>そだ</rt></ruby>てています。<ruby>先月<rt>せんげつ</rt></ruby>、おじいさんが<ruby>送<rt>おく</rt></ruby>ってくれた<ruby>野菜<rt>やさい</rt></ruby>はとても<ruby>甘<rt>あま</rt></ruby>くておいしかったです。」\\n\\n<ruby>問題<rt>もんだい</rt></ruby>：おじいさんが<ruby>送<rt>おく</rt></ruby>ってくれたのは<ruby>何<rt>なん</rt></ruby>ですか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\n\n「おじいさんの<ruby>家<rt>いえ</rt></ruby>には<ruby>広<rt>ひろ</rt></ruby>い<ruby>庭<rt>にわ</rt></ruby>があります。おじいさんはその<ruby>庭<rt>にわ</rt></ruby>でトマトやナスを<ruby>育<rt>そだ</rt></ruby>てています。<ruby>先月<rt>せんげつ</rt></ruby>、おじいさんが<ruby>送<rt>おく</rt></ruby>ってくれた<ruby>野菜<rt>やさい</rt></ruby>はとても<ruby>甘<rt>あま</rt></ruby>くておいしかったです。」\n\n<ruby>問題<rt>もんだい</rt></ruby>：おじいさんが<ruby>送<rt>おく</rt></ruby>ってくれたのは<ruby>何<rt>なん</rt></ruby>ですか。"
       },
       {
         "category": "grammar_form",
@@ -17014,7 +17014,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【ゴミの分別について】\nアパートのゴミ収集日についてお知らせします。燃えるゴミは火曜日と金曜日の朝8時までに出してください。ペットボトルと缶は水曜日です。粗大ゴミは事前の予約が必要ですので、管理事務所まで連絡してください。",
-        "question": "次のメモを読んで、質問に答えなさい。\\n\\n「明日は朝9時から大事な会議があります。朝の電車はとても混むかもしれないので、いつもより30分早く家を出るつもりです。」\\n\\n問題：明日、「私」はどうしますか。",
+        "question": "次のメモを読んで、質問に答えなさい。\n\n「明日は朝9時から大事な会議があります。朝の電車はとても混むかもしれないので、いつもより30分早く家を出るつもりです。」\n\n問題：明日、「私」はどうしますか。",
         "options": [
           "いつもより30分早く家を出ること。",
           "電車に乗らずにタクシーを使うこと。",
@@ -17026,7 +17026,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n4-g-0093",
         "level": "N4",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>のメモを<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n「<ruby>明日<rt>あした</rt></ruby>は<ruby>朝<rt>あさ</rt></ruby>9<ruby>時<rt>じ</rt></ruby>から<ruby>大事<rt>だいじ</rt></ruby>な<ruby>会議<rt>かいぎ</rt></ruby>があります。<ruby>朝<rt>あさ</rt></ruby>の<ruby>電車<rt>でんしゃ</rt></ruby>はとても<ruby>混<rt>こ</rt></ruby>むかもしれないので、いつもより30<ruby>分<rt>ふん</rt></ruby><ruby>早<rt>はや</rt></ruby>く<ruby>家<rt>いえ</rt></ruby>を<ruby>出<rt>で</rt></ruby>るつもりです。」\\n\\n<ruby>問題<rt>もんだい</rt></ruby>：<ruby>明日<rt>あした</rt></ruby>、「<ruby>私<rt>わたし</rt></ruby>」はどうしますか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>のメモを<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\n\n「<ruby>明日<rt>あした</rt></ruby>は<ruby>朝<rt>あさ</rt></ruby>9<ruby>時<rt>じ</rt></ruby>から<ruby>大事<rt>だいじ</rt></ruby>な<ruby>会議<rt>かいぎ</rt></ruby>があります。<ruby>朝<rt>あさ</rt></ruby>の<ruby>電車<rt>でんしゃ</rt></ruby>はとても<ruby>混<rt>こ</rt></ruby>むかもしれないので、いつもより30<ruby>分<rt>ふん</rt></ruby><ruby>早<rt>はや</rt></ruby>く<ruby>家<rt>いえ</rt></ruby>を<ruby>出<rt>で</rt></ruby>るつもりです。」\n\n<ruby>問題<rt>もんだい</rt></ruby>：<ruby>明日<rt>あした</rt></ruby>、「<ruby>私<rt>わたし</rt></ruby>」はどうしますか。"
       },
       {
         "category": "grammar_form",
@@ -17067,7 +17067,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【健康診断のお知らせ】\n全社員を対象とした春の定期健康診断を実施します。日程は4月15日（水）午前9時〜12時です。前日の夜9時以降は飲食を控えてください。当日は問診票と保険証を忘れずに持参してください。",
-        "question": "次のメールを読んで、質問に答えなさい。\\n\\n「さきさん、今度の土曜日はひまですか。午後は図書館で宿題をしなければなりませんが、午前中は時間があります。よかったら一緒にデパートへ買い物に行きませんか。」（ユナ）\\n\\n問題：ユナさんは土曜日の午前中に何をしたいですか。",
+        "question": "次のメールを読んで、質問に答えなさい。\n\n「さきさん、今度の土曜日はひまですか。午後は図書館で宿題をしなければなりませんが、午前中は時間があります。よかったら一緒にデパートへ買い物に行きませんか。」（ユナ）\n\n問題：ユナさんは土曜日の午前中に何をしたいですか。",
         "options": [
           "1人で公園を散歩する。",
           "家でテレビを見て寝る。",
@@ -17079,7 +17079,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n4-g-0096",
         "level": "N4",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>のメールを<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n「さきさん、<ruby>今度<rt>こんど</rt></ruby>の<ruby>土曜日<rt>どようび</rt></ruby>はひまですか。<ruby>午後<rt>ごご</rt></ruby>は<ruby>図書館<rt>としょかん</rt></ruby>で<ruby>宿題<rt>しゅくだい</rt></ruby>をしなければなりませんが、<ruby>午前<rt>ごぜん</rt></ruby><ruby>中<rt>ちゅう</rt></ruby>は<ruby>時間<rt>じかん</rt></ruby>があります。よかったら<ruby>一緒<rt>いっしょ</rt></ruby>にデパートへ<ruby>買い物<rt>かいもの</rt></ruby>に<ruby>行<rt>い</rt></ruby>きませんか。」（ユナ）\\n\\n<ruby>問題<rt>もんだい</rt></ruby>：ユナさんは<ruby>土曜日<rt>どようび</rt></ruby>の<ruby>午前<rt>ごぜん</rt></ruby><ruby>中<rt>ちゅう</rt></ruby>に<ruby>何<rt>なに</rt></ruby>をしたいですか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>のメールを<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\n\n「さきさん、<ruby>今度<rt>こんど</rt></ruby>の<ruby>土曜日<rt>どようび</rt></ruby>はひまですか。<ruby>午後<rt>ごご</rt></ruby>は<ruby>図書館<rt>としょかん</rt></ruby>で<ruby>宿題<rt>しゅくだい</rt></ruby>をしなければなりませんが、<ruby>午前<rt>ごぜん</rt></ruby><ruby>中<rt>ちゅう</rt></ruby>は<ruby>時間<rt>じかん</rt></ruby>があります。よかったら<ruby>一緒<rt>いっしょ</rt></ruby>にデパートへ<ruby>買い物<rt>かいもの</rt></ruby>に<ruby>行<rt>い</rt></ruby>きませんか。」（ユナ）\n\n<ruby>問題<rt>もんだい</rt></ruby>：ユナさんは<ruby>土曜日<rt>どようび</rt></ruby>の<ruby>午前<rt>ごぜん</rt></ruby><ruby>中<rt>ちゅう</rt></ruby>に<ruby>何<rt>なに</rt></ruby>をしたいですか。"
       },
       {
         "category": "grammar_form",
@@ -17120,7 +17120,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【電車の運転見合わせ】\n大雨の影響により、中央線は全線で運転を見合わせております。復旧作業を行っておりますが、運転再開の見込みは午後3時頃となる予定です。お急ぎの方は地下鉄各線への振替輸送をご利用ください。",
-        "question": "次の文章を読んで、質問に答えなさい。\\n\\n「私は中学生のとき、テニスをしていました。高校に入ってからは、友達に誘われて卓球を始めました。今では卓球が一番楽しいです。」\\n\\n問題：「私」が今しているスポーツは何ですか。",
+        "question": "次の文章を読んで、質問に答えなさい。\n\n「私は中学生のとき、テニスをしていました。高校に入ってからは、友達に誘われて卓球を始めました。今では卓球が一番楽しいです。」\n\n問題：「私」が今しているスポーツは何ですか。",
         "options": [
           "水泳です。",
           "テニスです。",
@@ -17132,7 +17132,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n4-g-0099",
         "level": "N4",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n「<ruby>私<rt>わたし</rt></ruby>は<ruby>中学生<rt>ちゅうがくせい</rt></ruby>のとき、テニスをしていました。<ruby>高校<rt>こうこう</rt></ruby>に<ruby>入<rt>はい</rt></ruby>ってからは、<ruby>友達<rt>ともだち</rt></ruby>に<ruby>誘<rt>さそ</rt></ruby>われて<ruby>卓球<rt>たっきゅう</rt></ruby>を<ruby>始<rt>はじ</rt></ruby>めました。<ruby>今<rt>いま</rt></ruby>では<ruby>卓球<rt>たっきゅう</rt></ruby>が<ruby>一番<rt>いちばん</rt></ruby><ruby>楽<rt>たの</rt></ruby>しいです。」\\n\\n<ruby>問題<rt>もんだい</rt></ruby>：「<ruby>私<rt>わたし</rt></ruby>」が<ruby>今<rt>いま</rt></ruby>しているスポーツは<ruby>何<rt>なん</rt></ruby>ですか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\n\n「<ruby>私<rt>わたし</rt></ruby>は<ruby>中学生<rt>ちゅうがくせい</rt></ruby>のとき、テニスをしていました。<ruby>高校<rt>こうこう</rt></ruby>に<ruby>入<rt>はい</rt></ruby>ってからは、<ruby>友達<rt>ともだち</rt></ruby>に<ruby>誘<rt>さそ</rt></ruby>われて<ruby>卓球<rt>たっきゅう</rt></ruby>を<ruby>始<rt>はじ</rt></ruby>めました。<ruby>今<rt>いま</rt></ruby>では<ruby>卓球<rt>たっきゅう</rt></ruby>が<ruby>一番<rt>いちばん</rt></ruby><ruby>楽<rt>たの</rt></ruby>しいです。」\n\n<ruby>問題<rt>もんだい</rt></ruby>：「<ruby>私<rt>わたし</rt></ruby>」が<ruby>今<rt>いま</rt></ruby>しているスポーツは<ruby>何<rt>なん</rt></ruby>ですか。"
       },
       {
         "category": "grammar_form",
@@ -17173,7 +17173,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【アルバイト募集】\n駅直結のカフェでホールスタッフを募集しています。週3日、1日4時間から勤務可能です。未経験者や留学生の方も歓迎します。交通費は全額支給、おいしいまかないも付きます。",
-        "question": "次の文章を読んで、質問に答えなさい。\\n\\n「私の家から会社まで、電車に乗る時間は20分ですが、家から駅まで10分歩きます。全部で30分かかります。」\\n\\n問題：家から会社まで全部で何分かかりますか。",
+        "question": "次の文章を読んで、質問に答えなさい。\n\n「私の家から会社まで、電車に乗る時間は20分ですが、家から駅まで10分歩きます。全部で30分かかります。」\n\n問題：家から会社まで全部で何分かかりますか。",
         "options": [
           "2時間です。",
           "30分です。",
@@ -17185,7 +17185,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n4-g-0102",
         "level": "N4",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n「<ruby>私<rt>わたし</rt></ruby>の<ruby>家<rt>いえ</rt></ruby>から<ruby>会社<rt>かいしゃ</rt></ruby>まで、<ruby>電車<rt>でんしゃ</rt></ruby>に<ruby>乗<rt>の</rt></ruby>る<ruby>時間<rt>じかん</rt></ruby>は20<ruby>分<rt>ふん</rt></ruby>ですが、<ruby>家<rt>いえ</rt></ruby>から<ruby>駅<rt>えき</rt></ruby>まで10<ruby>分<rt>ふん</rt></ruby><ruby>歩<rt>ある</rt></ruby>きます。<ruby>全部<rt>ぜんぶ</rt></ruby>で30<ruby>分<rt>ふん</rt></ruby>かかります。」\\n\\n<ruby>問題<rt>もんだい</rt></ruby>：<ruby>家<rt>いえ</rt></ruby>から<ruby>会社<rt>かいしゃ</rt></ruby>まで<ruby>全部<rt>ぜんぶ</rt></ruby>で<ruby>何分<rt>なんぷん</rt></ruby>かかりますか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\n\n「<ruby>私<rt>わたし</rt></ruby>の<ruby>家<rt>いえ</rt></ruby>から<ruby>会社<rt>かいしゃ</rt></ruby>まで、<ruby>電車<rt>でんしゃ</rt></ruby>に<ruby>乗<rt>の</rt></ruby>る<ruby>時間<rt>じかん</rt></ruby>は20<ruby>分<rt>ふん</rt></ruby>ですが、<ruby>家<rt>いえ</rt></ruby>から<ruby>駅<rt>えき</rt></ruby>まで10<ruby>分<rt>ふん</rt></ruby><ruby>歩<rt>ある</rt></ruby>きます。<ruby>全部<rt>ぜんぶ</rt></ruby>で30<ruby>分<rt>ふん</rt></ruby>かかります。」\n\n<ruby>問題<rt>もんだい</rt></ruby>：<ruby>家<rt>いえ</rt></ruby>から<ruby>会社<rt>かいしゃ</rt></ruby>まで<ruby>全部<rt>ぜんぶ</rt></ruby>で<ruby>何分<rt>なんぷん</rt></ruby>かかりますか。"
       },
       {
         "category": "grammar_form",
@@ -17226,7 +17226,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【ゴミの分別について】\nアパートのゴミ収集日についてお知らせします。燃えるゴミは火曜日と金曜日の朝8時までに出してください。ペットボトルと缶は水曜日です。粗大ゴミは事前の予約が必要ですので、管理事務所まで連絡してください。",
-        "question": "次の文章を読んで、質問に答えなさい。\\n\\n「ケンさんは日本の料理が大好きです。先週、料理の本を買って、うちで初めてカレーを作りました。今度はおすしの作り方も覚えたいと言っています。」\\n\\n問題：ケンさんがこれから覚えたいと思っていることは何ですか。",
+        "question": "次の文章を読んで、質問に答えなさい。\n\n「ケンさんは日本の料理が大好きです。先週、料理の本を買って、うちで初めてカレーを作りました。今度はおすしの作り方も覚えたいと言っています。」\n\n問題：ケンさんがこれから覚えたいと思っていることは何ですか。",
         "options": [
           "日本の料理の作り方です。",
           "日本のお寺や神社です。",
@@ -17238,7 +17238,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n4-g-0105",
         "level": "N4",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n「ケンさんは<ruby>日本<rt>にほん</rt></ruby>の<ruby>料理<rt>りょうり</rt></ruby>が<ruby>大好<rt>だいす</rt></ruby>きです。<ruby>先週<rt>せんしゅう</rt></ruby>、<ruby>料理<rt>りょうり</rt></ruby>の<ruby>本<rt>ほん</rt></ruby>を<ruby>買<rt>か</rt></ruby>って、うちで<ruby>初<rt>はじ</rt></ruby>めてカレーを<ruby>作<rt>つく</rt></ruby>りました。<ruby>今度<rt>こんど</rt></ruby>はおすしの<ruby>作り方<rt>つくりかた</rt></ruby>も<ruby>覚<rt>おぼ</rt></ruby>えたいと<ruby>言<rt>い</rt></ruby>っています。」\\n\\n<ruby>問題<rt>もんだい</rt></ruby>：ケンさんがこれから<ruby>覚<rt>おぼ</rt></ruby>えたいと<ruby>思<rt>おも</rt></ruby>っていることは<ruby>何<rt>なん</rt></ruby>ですか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\n\n「ケンさんは<ruby>日本<rt>にほん</rt></ruby>の<ruby>料理<rt>りょうり</rt></ruby>が<ruby>大好<rt>だいす</rt></ruby>きです。<ruby>先週<rt>せんしゅう</rt></ruby>、<ruby>料理<rt>りょうり</rt></ruby>の<ruby>本<rt>ほん</rt></ruby>を<ruby>買<rt>か</rt></ruby>って、うちで<ruby>初<rt>はじ</rt></ruby>めてカレーを<ruby>作<rt>つく</rt></ruby>りました。<ruby>今度<rt>こんど</rt></ruby>はおすしの<ruby>作り方<rt>つくりかた</rt></ruby>も<ruby>覚<rt>おぼ</rt></ruby>えたいと<ruby>言<rt>い</rt></ruby>っています。」\n\n<ruby>問題<rt>もんだい</rt></ruby>：ケンさんがこれから<ruby>覚<rt>おぼ</rt></ruby>えたいと<ruby>思<rt>おも</rt></ruby>っていることは<ruby>何<rt>なん</rt></ruby>ですか。"
       },
       {
         "category": "grammar_form",
@@ -17279,7 +17279,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【健康診断のお知らせ】\n全社員を対象とした春の定期健康診断を実施します。日程は4月15日（水）午前9時〜12時です。前日の夜9時以降は飲食を控えてください。当日は問診票と保険証を忘れずに持参してください。",
-        "question": "次の案内を読んで、質問に答えなさい。\\n\\n【デパートの案内】1階は花と菓子の売り場、2階は服の売り場、3階は本と音楽の売り場、4階はレストランと喫茶店です。\\n\\n問題：コーヒーを飲みたいときは、何階へ行けばいいですか。",
+        "question": "次の案内を読んで、質問に答えなさい。\n\n【デパートの案内】1階は花と菓子の売り場、2階は服の売り場、3階は本と音楽の売り場、4階はレストランと喫茶店です。\n\n問題：コーヒーを飲みたいときは、何階へ行けばいいですか。",
         "options": [
           "1階です。",
           "2階です。",
@@ -17291,7 +17291,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n4-g-0108",
         "level": "N4",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>案内<rt>あんない</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n【デパートの案内】1<ruby>階<rt>かい</rt></ruby>は<ruby>花<rt>はな</rt></ruby>と<ruby>菓子<rt>かし</rt></ruby>の<ruby>売り場<rt>うりば</rt></ruby>、2<ruby>階<rt>かい</rt></ruby>は<ruby>服<rt>ふく</rt></ruby>の<ruby>売り場<rt>うりば</rt></ruby>、3<ruby>階<rt>かい</rt></ruby>は<ruby>本<rt>ほん</rt></ruby>と<ruby>音楽<rt>おんがく</rt></ruby>の<ruby>売り場<rt>うりば</rt></ruby>、4<ruby>階<rt>かい</rt></ruby>はレストランと<ruby>喫茶店<rt>きっさてん</rt></ruby>です。\\n\\n<ruby>問題<rt>もんだい</rt></ruby>：コーヒーを<ruby>飲<rt>の</rt></ruby>みたいときは、<ruby>何階<rt>なんがい</rt></ruby>へ<ruby>行<rt>い</rt></ruby>けばいいですか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>案内<rt>あんない</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\n\n【デパートの案内】1<ruby>階<rt>かい</rt></ruby>は<ruby>花<rt>はな</rt></ruby>と<ruby>菓子<rt>かし</rt></ruby>の<ruby>売り場<rt>うりば</rt></ruby>、2<ruby>階<rt>かい</rt></ruby>は<ruby>服<rt>ふく</rt></ruby>の<ruby>売り場<rt>うりば</rt></ruby>、3<ruby>階<rt>かい</rt></ruby>は<ruby>本<rt>ほん</rt></ruby>と<ruby>音楽<rt>おんがく</rt></ruby>の<ruby>売り場<rt>うりば</rt></ruby>、4<ruby>階<rt>かい</rt></ruby>はレストランと<ruby>喫茶店<rt>きっさてん</rt></ruby>です。\n\n<ruby>問題<rt>もんだい</rt></ruby>：コーヒーを<ruby>飲<rt>の</rt></ruby>みたいときは、<ruby>何階<rt>なんがい</rt></ruby>へ<ruby>行<rt>い</rt></ruby>けばいいですか。"
       },
       {
         "category": "grammar_form",
@@ -17332,7 +17332,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【電車の運転見合わせ】\n大雨の影響により、中央線は全線で運転を見合わせております。復旧作業を行っておりますが、運転再開の見込みは午後3時頃となる予定です。お急ぎの方は地下鉄各線への振替輸送をご利用ください。",
-        "question": "次のメモを読んで、質問に答えなさい。\\n\\n「さっき駅からここまで歩いてきたんですが、途中で新しいカメラをなくしてしまいました。最後に写真を撮ったのは公園のベンチに座ったときなので、きっとそこに置いたまま忘れたのだと思います。」\\n\\n問題：カメラを忘れたと思われる場所はどこですか。",
+        "question": "次のメモを読んで、質問に答えなさい。\n\n「さっき駅からここまで歩いてきたんですが、途中で新しいカメラをなくしてしまいました。最後に写真を撮ったのは公園のベンチに座ったときなので、きっとそこに置いたまま忘れたのだと思います。」\n\n問題：カメラを忘れたと思われる場所はどこですか。",
         "options": [
           "木の下です。",
           "駅の売店です。",
@@ -17344,7 +17344,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n4-g-0111",
         "level": "N4",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>のメモを<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n「さっき<ruby>駅<rt>えき</rt></ruby>からここまで<ruby>歩<rt>ある</rt></ruby>いてきたんですが、<ruby>途中<rt>とちゅう</rt></ruby>で<ruby>新<rt>あたら</rt></ruby>しいカメラをなくしてしまいました。<ruby>最後<rt>さいご</rt></ruby>に<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>撮<rt>と</rt></ruby>ったのは<ruby>公園<rt>こうえん</rt></ruby>のベンチに<ruby>座<rt>すわ</rt></ruby>ったときなので、きっとそこに<ruby>置<rt>お</rt></ruby>いたまま<ruby>忘<rt>わす</rt></ruby>れたのだと<ruby>思<rt>おも</rt></ruby>います。」\\n\\n<ruby>問題<rt>もんだい</rt></ruby>：カメラを<ruby>忘<rt>わす</rt></ruby>れたと<ruby>思<rt>おも</rt></ruby>われる<ruby>場所<rt>ばしょ</rt></ruby>はどこですか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>のメモを<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\n\n「さっき<ruby>駅<rt>えき</rt></ruby>からここまで<ruby>歩<rt>ある</rt></ruby>いてきたんですが、<ruby>途中<rt>とちゅう</rt></ruby>で<ruby>新<rt>あたら</rt></ruby>しいカメラをなくしてしまいました。<ruby>最後<rt>さいご</rt></ruby>に<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>撮<rt>と</rt></ruby>ったのは<ruby>公園<rt>こうえん</rt></ruby>のベンチに<ruby>座<rt>すわ</rt></ruby>ったときなので、きっとそこに<ruby>置<rt>お</rt></ruby>いたまま<ruby>忘<rt>わす</rt></ruby>れたのだと<ruby>思<rt>おも</rt></ruby>います。」\n\n<ruby>問題<rt>もんだい</rt></ruby>：カメラを<ruby>忘<rt>わす</rt></ruby>れたと<ruby>思<rt>おも</rt></ruby>われる<ruby>場所<rt>ばしょ</rt></ruby>はどこですか。"
       },
       {
         "category": "grammar_form",
@@ -17385,7 +17385,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【アルバイト募集】\n駅直結のカフェでホールスタッフを募集しています。週3日、1日4時間から勤務可能です。未経験者や留学生の方も歓迎します。交通費は全額支給、おいしいまかないも付きます。",
-        "question": "次の文章を読んで、質問に答えなさい。\\n\\n「私は朝、目が覚めたあと、いつも好きな音楽を聞きながらコーヒーを飲みます。これが私の一番リラックスできる時間です。」\\n\\n問題：「私」が一番リラックスできるのはどんなときですか。",
+        "question": "次の文章を読んで、質問に答えなさい。\n\n「私は朝、目が覚めたあと、いつも好きな音楽を聞きながらコーヒーを飲みます。これが私の一番リラックスできる時間です。」\n\n問題：「私」が一番リラックスできるのはどんなときですか。",
         "options": [
           "1人で部屋にいることです。",
           "大きい音で音楽を聞くことです。",
@@ -17397,7 +17397,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n4-g-0114",
         "level": "N4",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n「<ruby>私<rt>わたし</rt></ruby>は<ruby>朝<rt>あさ</rt></ruby>、<ruby>目<rt>め</rt></ruby>が<ruby>覚<rt>さ</rt></ruby>めたあと、いつも<ruby>好<rt>す</rt></ruby>きな<ruby>音楽<rt>おんがく</rt></ruby>を<ruby>聞<rt>き</rt></ruby>きながらコーヒーを<ruby>飲<rt>の</rt></ruby>みます。これが<ruby>私<rt>わたし</rt></ruby>の<ruby>一番<rt>いちばん</rt></ruby>リラックスできる<ruby>時間<rt>じかん</rt></ruby>です。」\\n\\n<ruby>問題<rt>もんだい</rt></ruby>：「<ruby>私<rt>わたし</rt></ruby>」が<ruby>一番<rt>いちばん</rt></ruby>リラックスできるのはどんなときですか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\n\n「<ruby>私<rt>わたし</rt></ruby>は<ruby>朝<rt>あさ</rt></ruby>、<ruby>目<rt>め</rt></ruby>が<ruby>覚<rt>さ</rt></ruby>めたあと、いつも<ruby>好<rt>す</rt></ruby>きな<ruby>音楽<rt>おんがく</rt></ruby>を<ruby>聞<rt>き</rt></ruby>きながらコーヒーを<ruby>飲<rt>の</rt></ruby>みます。これが<ruby>私<rt>わたし</rt></ruby>の<ruby>一番<rt>いちばん</rt></ruby>リラックスできる<ruby>時間<rt>じかん</rt></ruby>です。」\n\n<ruby>問題<rt>もんだい</rt></ruby>：「<ruby>私<rt>わたし</rt></ruby>」が<ruby>一番<rt>いちばん</rt></ruby>リラックスできるのはどんなときですか。"
       },
       {
         "category": "grammar_form",
@@ -17438,7 +17438,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【ゴミの分別について】\nアパートのゴミ収集日についてお知らせします。燃えるゴミは火曜日と金曜日の朝8時までに出してください。ペットボトルと缶は水曜日です。粗大ゴミは事前の予約が必要ですので、管理事務所まで連絡してください。",
-        "question": "次の文章を読んで、質問に答えなさい。\\n\\n「天気予報によると、今日の午後は雨が強くなるそうです。いつもは自転車で駅まで行きますが、今日はぬれたくないのでバスで行くことにしました。」\\n\\n問題：今日はどうやって駅へ行きますか。",
+        "question": "次の文章を読んで、質問に答えなさい。\n\n「天気予報によると、今日の午後は雨が強くなるそうです。いつもは自転車で駅まで行きますが、今日はぬれたくないのでバスで行くことにしました。」\n\n問題：今日はどうやって駅へ行きますか。",
         "options": [
           "自転車で駅へ行くこと。",
           "天気予報を見ること。",
@@ -17450,7 +17450,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n4-g-0117",
         "level": "N4",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n「<ruby>天気<rt>てんき</rt></ruby><ruby>予報<rt>よほう</rt></ruby>によると、<ruby>今日<rt>きょう</rt></ruby>の<ruby>午後<rt>ごご</rt></ruby>は<ruby>雨<rt>あめ</rt></ruby>が<ruby>強<rt>つよ</rt></ruby>くなるそうです。いつもは<ruby>自転車<rt>じてんしゃ</rt></ruby>で<ruby>駅<rt>えき</rt></ruby>まで<ruby>行<rt>い</rt></ruby>きますが、<ruby>今日<rt>きょう</rt></ruby>はぬれたくないのでバスで<ruby>行<rt>い</rt></ruby>くことにしました。」\\n\\n<ruby>問題<rt>もんだい</rt></ruby>：<ruby>今日<rt>きょう</rt></ruby>はどうやって<ruby>駅<rt>えき</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きますか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\n\n「<ruby>天気<rt>てんき</rt></ruby><ruby>予報<rt>よほう</rt></ruby>によると、<ruby>今日<rt>きょう</rt></ruby>の<ruby>午後<rt>ごご</rt></ruby>は<ruby>雨<rt>あめ</rt></ruby>が<ruby>強<rt>つよ</rt></ruby>くなるそうです。いつもは<ruby>自転車<rt>じてんしゃ</rt></ruby>で<ruby>駅<rt>えき</rt></ruby>まで<ruby>行<rt>い</rt></ruby>きますが、<ruby>今日<rt>きょう</rt></ruby>はぬれたくないのでバスで<ruby>行<rt>い</rt></ruby>くことにしました。」\n\n<ruby>問題<rt>もんだい</rt></ruby>：<ruby>今日<rt>きょう</rt></ruby>はどうやって<ruby>駅<rt>えき</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きますか。"
       },
       {
         "category": "grammar_form",
@@ -17491,7 +17491,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【健康診断のお知らせ】\n全社員を対象とした春の定期健康診断を実施します。日程は4月15日（水）午前9時〜12時です。前日の夜9時以降は飲食を控えてください。当日は問診票と保険証を忘れずに持参してください。",
-        "question": "次の手紙を読んで、質問に答えなさい。\\n\\n「兄さんへ。5月3日から5日まで旅行に行くので、その間、犬の世話を頼みます。6日の朝には家に戻ります。」（健太）\\n\\n問題：健太さんが旅行から帰ってくるのはいつですか。",
+        "question": "次の手紙を読んで、質問に答えなさい。\n\n「兄さんへ。5月3日から5日まで旅行に行くので、その間、犬の世話を頼みます。6日の朝には家に戻ります。」（健太）\n\n問題：健太さんが旅行から帰ってくるのはいつですか。",
         "options": [
           "5月3日です。",
           "5月4日です。",
@@ -17503,7 +17503,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n4-g-0120",
         "level": "N4",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>手紙<rt>てがみ</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n「<ruby>兄<rt>にい</rt></ruby>さんへ。5<ruby>月<rt>つき</rt></ruby>3<ruby>日<rt>にち</rt></ruby>から5<ruby>日<rt>にち</rt></ruby>まで<ruby>旅行<rt>りょこう</rt></ruby>に<ruby>行<rt>い</rt></ruby>くので、その<ruby>間<rt>かん</rt></ruby>、<ruby>犬<rt>いぬ</rt></ruby>の<ruby>世話<rt>せわ</rt></ruby>を<ruby>頼<rt>たの</rt></ruby>みます。6<ruby>日<rt>にち</rt></ruby>の<ruby>朝<rt>あさ</rt></ruby>には<ruby>家<rt>いえ</rt></ruby>に<ruby>戻<rt>もど</rt></ruby>ります。」（<ruby>健太<rt>けんた</rt></ruby>）\\n\\n<ruby>問題<rt>もんだい</rt></ruby>：<ruby>健太<rt>けんた</rt></ruby>さんが<ruby>旅行<rt>りょこう</rt></ruby>から<ruby>帰<rt>かえ</rt></ruby>ってくるのはいつですか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>手紙<rt>てがみ</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\n\n「<ruby>兄<rt>にい</rt></ruby>さんへ。5<ruby>月<rt>つき</rt></ruby>3<ruby>日<rt>にち</rt></ruby>から5<ruby>日<rt>にち</rt></ruby>まで<ruby>旅行<rt>りょこう</rt></ruby>に<ruby>行<rt>い</rt></ruby>くので、その<ruby>間<rt>かん</rt></ruby>、<ruby>犬<rt>いぬ</rt></ruby>の<ruby>世話<rt>せわ</rt></ruby>を<ruby>頼<rt>たの</rt></ruby>みます。6<ruby>日<rt>にち</rt></ruby>の<ruby>朝<rt>あさ</rt></ruby>には<ruby>家<rt>いえ</rt></ruby>に<ruby>戻<rt>もど</rt></ruby>ります。」（<ruby>健太<rt>けんた</rt></ruby>）\n\n<ruby>問題<rt>もんだい</rt></ruby>：<ruby>健太<rt>けんた</rt></ruby>さんが<ruby>旅行<rt>りょこう</rt></ruby>から<ruby>帰<rt>かえ</rt></ruby>ってくるのはいつですか。"
       },
       {
         "category": "grammar_form",
@@ -17544,7 +17544,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【電車の運転見合わせ】\n大雨の影響により、中央線は全線で運転を見合わせております。復旧作業を行っておりますが、運転再開の見込みは午後3時頃となる予定です。お急ぎの方は地下鉄各線への振替輸送をご利用ください。",
-        "question": "次のメモを読んで、質問に答えなさい。\\n\\n「この美術館の入場料は、大人が1,000円、中学生と高校生が500円です。小学生以下は無料です。」\\n\\n問題：大学生（20歳）が1人で入る場合、いくら払いますか。",
+        "question": "次のメモを読んで、質問に答えなさい。\n\n「この美術館の入場料は、大人が1,000円、中学生と高校生が500円です。小学生以下は無料です。」\n\n問題：大学生（20歳）が1人で入る場合、いくら払いますか。",
         "options": [
           "2,000円です。",
           "1,500円です。",
@@ -17556,7 +17556,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n4-g-0123",
         "level": "N4",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>のメモを<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n「この<ruby>美術館<rt>びじゅつかん</rt></ruby>の<ruby>入場<rt>にゅうじょう</rt></ruby><ruby>料<rt>りょう</rt></ruby>は、<ruby>大人<rt>おとな</rt></ruby>が1,000<ruby>円<rt>えん</rt></ruby>、<ruby>中学生<rt>ちゅうがくせい</rt></ruby>と<ruby>高校生<rt>こうこうせい</rt></ruby>が500<ruby>円<rt>えん</rt></ruby>です。<ruby>小学生<rt>しょうがくせい</rt></ruby><ruby>以下<rt>いか</rt></ruby>は<ruby>無料<rt>むりょう</rt></ruby>です。」\\n\\n<ruby>問題<rt>もんだい</rt></ruby>：<ruby>大学生<rt>だいがくせい</rt></ruby>（20<ruby>歳<rt>さい</rt></ruby>）が1<ruby>人<rt>にん</rt></ruby>で<ruby>入<rt>はい</rt></ruby>る<ruby>場合<rt>ばあい</rt></ruby>、いくら<ruby>払<rt>はら</rt></ruby>いますか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>のメモを<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\n\n「この<ruby>美術館<rt>びじゅつかん</rt></ruby>の<ruby>入場<rt>にゅうじょう</rt></ruby><ruby>料<rt>りょう</rt></ruby>は、<ruby>大人<rt>おとな</rt></ruby>が1,000<ruby>円<rt>えん</rt></ruby>、<ruby>中学生<rt>ちゅうがくせい</rt></ruby>と<ruby>高校生<rt>こうこうせい</rt></ruby>が500<ruby>円<rt>えん</rt></ruby>です。<ruby>小学生<rt>しょうがくせい</rt></ruby><ruby>以下<rt>いか</rt></ruby>は<ruby>無料<rt>むりょう</rt></ruby>です。」\n\n<ruby>問題<rt>もんだい</rt></ruby>：<ruby>大学生<rt>だいがくせい</rt></ruby>（20<ruby>歳<rt>さい</rt></ruby>）が1<ruby>人<rt>にん</rt></ruby>で<ruby>入<rt>はい</rt></ruby>る<ruby>場合<rt>ばあい</rt></ruby>、いくら<ruby>払<rt>はら</rt></ruby>いますか。"
       },
       {
         "category": "grammar_form",
@@ -17597,7 +17597,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【アルバイト募集】\n駅直結のカフェでホールスタッフを募集しています。週3日、1日4時間から勤務可能です。未経験者や留学生の方も歓迎します。交通費は全額支給、おいしいまかないも付きます。",
-        "question": "次の文章を読んで、質問に答えなさい。\\n\\n「私はパンが大好きです。近所のパン屋さんは月曜日から土曜日まで毎日開いていて、日曜日だけお休みです。」\\n\\n問題：パン屋さんの休みの日はいつですか。",
+        "question": "次の文章を読んで、質問に答えなさい。\n\n「私はパンが大好きです。近所のパン屋さんは月曜日から土曜日まで毎日開いていて、日曜日だけお休みです。」\n\n問題：パン屋さんの休みの日はいつですか。",
         "options": [
           "毎週土曜日です。",
           "毎週日曜日です。",
@@ -17609,7 +17609,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n4-g-0126",
         "level": "N4",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n「<ruby>私<rt>わたし</rt></ruby>はパンが<ruby>大好<rt>だいす</rt></ruby>きです。<ruby>近所<rt>きんじょ</rt></ruby>のパン<ruby>屋<rt>や</rt></ruby>さんは<ruby>月曜日<rt>げつようび</rt></ruby>から<ruby>土曜日<rt>どようび</rt></ruby>まで<ruby>毎日<rt>まいにち</rt></ruby><ruby>開<rt>ひら</rt></ruby>いていて、<ruby>日曜日<rt>にちようび</rt></ruby>だけお<ruby>休<rt>やす</rt></ruby>みです。」\\n\\n<ruby>問題<rt>もんだい</rt></ruby>：パン<ruby>屋<rt>や</rt></ruby>さんの<ruby>休<rt>やす</rt></ruby>みの<ruby>日<rt>ひ</rt></ruby>はいつですか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\n\n「<ruby>私<rt>わたし</rt></ruby>はパンが<ruby>大好<rt>だいす</rt></ruby>きです。<ruby>近所<rt>きんじょ</rt></ruby>のパン<ruby>屋<rt>や</rt></ruby>さんは<ruby>月曜日<rt>げつようび</rt></ruby>から<ruby>土曜日<rt>どようび</rt></ruby>まで<ruby>毎日<rt>まいにち</rt></ruby><ruby>開<rt>ひら</rt></ruby>いていて、<ruby>日曜日<rt>にちようび</rt></ruby>だけお<ruby>休<rt>やす</rt></ruby>みです。」\n\n<ruby>問題<rt>もんだい</rt></ruby>：パン<ruby>屋<rt>や</rt></ruby>さんの<ruby>休<rt>やす</rt></ruby>みの<ruby>日<rt>ひ</rt></ruby>はいつですか。"
       },
       {
         "category": "grammar_form",
@@ -17650,7 +17650,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【ゴミの分別について】\nアパートのゴミ収集日についてお知らせします。燃えるゴミは火曜日と金曜日の朝8時までに出してください。ペットボトルと缶は水曜日です。粗大ゴミは事前の予約が必要ですので、管理事務所まで連絡してください。",
-        "question": "次の文章を読んで、質問に答えなさい。\\n\\n「冬の寒い日に、家へ帰って温かいお風呂に入ると、体の疲れがとれてとても気持ちがいいです。私にとって一番の楽しみです。」\\n\\n問題：「私」の一番の楽しみは何ですか。",
+        "question": "次の文章を読んで、質問に答えなさい。\n\n「冬の寒い日に、家へ帰って温かいお風呂に入ると、体の疲れがとれてとても気持ちがいいです。私にとって一番の楽しみです。」\n\n問題：「私」の一番の楽しみは何ですか。",
         "options": [
           "寒い冬の日にお風呂に入ること。",
           "暑い日に冷たい水を飲むこと。",
@@ -17662,7 +17662,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n4-g-0129",
         "level": "N4",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n「<ruby>冬<rt>ふゆ</rt></ruby>の<ruby>寒<rt>さむ</rt></ruby>い<ruby>日<rt>ひ</rt></ruby>に、<ruby>家<rt>いえ</rt></ruby>へ<ruby>帰<rt>かえ</rt></ruby>って<ruby>温<rt>あたた</rt></ruby>かいお<ruby>風呂<rt>ふろ</rt></ruby>に<ruby>入<rt>はい</rt></ruby>ると、<ruby>体<rt>からだ</rt></ruby>の<ruby>疲<rt>つか</rt></ruby>れがとれてとても<ruby>気持<rt>きも</rt></ruby>ちがいいです。<ruby>私<rt>わたし</rt></ruby>にとって<ruby>一番<rt>いちばん</rt></ruby>の<ruby>楽<rt>たの</rt></ruby>しみです。」\\n\\n<ruby>問題<rt>もんだい</rt></ruby>：「<ruby>私<rt>わたし</rt></ruby>」の<ruby>一番<rt>いちばん</rt></ruby>の<ruby>楽<rt>たの</rt></ruby>しみは<ruby>何<rt>なん</rt></ruby>ですか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\n\n「<ruby>冬<rt>ふゆ</rt></ruby>の<ruby>寒<rt>さむ</rt></ruby>い<ruby>日<rt>ひ</rt></ruby>に、<ruby>家<rt>いえ</rt></ruby>へ<ruby>帰<rt>かえ</rt></ruby>って<ruby>温<rt>あたた</rt></ruby>かいお<ruby>風呂<rt>ふろ</rt></ruby>に<ruby>入<rt>はい</rt></ruby>ると、<ruby>体<rt>からだ</rt></ruby>の<ruby>疲<rt>つか</rt></ruby>れがとれてとても<ruby>気持<rt>きも</rt></ruby>ちがいいです。<ruby>私<rt>わたし</rt></ruby>にとって<ruby>一番<rt>いちばん</rt></ruby>の<ruby>楽<rt>たの</rt></ruby>しみです。」\n\n<ruby>問題<rt>もんだい</rt></ruby>：「<ruby>私<rt>わたし</rt></ruby>」の<ruby>一番<rt>いちばん</rt></ruby>の<ruby>楽<rt>たの</rt></ruby>しみは<ruby>何<rt>なん</rt></ruby>ですか。"
       },
       {
         "category": "grammar_form",
@@ -17703,7 +17703,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【健康診断のお知らせ】\n全社員を対象とした春の定期健康診断を実施します。日程は4月15日（水）午前9時〜12時です。前日の夜9時以降は飲食を控えてください。当日は問診票と保険証を忘れずに持参してください。",
-        "question": "次の文章を読んで、質問に答えなさい。\\n\\n「最近少し太ってきたので、健康のために先週から毎日30分歩くことにしました。甘いお菓子もあまり食べないように気をつけています。」\\n\\n問題：健康のために始めたことは何ですか。",
+        "question": "次の文章を読んで、質問に答えなさい。\n\n「最近少し太ってきたので、健康のために先週から毎日30分歩くことにしました。甘いお菓子もあまり食べないように気をつけています。」\n\n問題：健康のために始めたことは何ですか。",
         "options": [
           "毎日30分歩くこと。",
           "甘いお菓子を食べること。",
@@ -17715,7 +17715,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n4-g-0132",
         "level": "N4",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n「<ruby>最近<rt>さいきん</rt></ruby><ruby>少<rt>すこ</rt></ruby>し<ruby>太<rt>ふと</rt></ruby>ってきたので、<ruby>健康<rt>けんこう</rt></ruby>のために<ruby>先週<rt>せんしゅう</rt></ruby>から<ruby>毎日<rt>まいにち</rt></ruby>30<ruby>分<rt>ふん</rt></ruby><ruby>歩<rt>ある</rt></ruby>くことにしました。<ruby>甘<rt>あま</rt></ruby>いお<ruby>菓子<rt>かし</rt></ruby>もあまり<ruby>食<rt>た</rt></ruby>べないように<ruby>気<rt>き</rt></ruby>をつけています。」\\n\\n<ruby>問題<rt>もんだい</rt></ruby>：<ruby>健康<rt>けんこう</rt></ruby>のために<ruby>始<rt>はじ</rt></ruby>めたことは<ruby>何<rt>なん</rt></ruby>ですか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\n\n「<ruby>最近<rt>さいきん</rt></ruby><ruby>少<rt>すこ</rt></ruby>し<ruby>太<rt>ふと</rt></ruby>ってきたので、<ruby>健康<rt>けんこう</rt></ruby>のために<ruby>先週<rt>せんしゅう</rt></ruby>から<ruby>毎日<rt>まいにち</rt></ruby>30<ruby>分<rt>ふん</rt></ruby><ruby>歩<rt>ある</rt></ruby>くことにしました。<ruby>甘<rt>あま</rt></ruby>いお<ruby>菓子<rt>かし</rt></ruby>もあまり<ruby>食<rt>た</rt></ruby>べないように<ruby>気<rt>き</rt></ruby>をつけています。」\n\n<ruby>問題<rt>もんだい</rt></ruby>：<ruby>健康<rt>けんこう</rt></ruby>のために<ruby>始<rt>はじ</rt></ruby>めたことは<ruby>何<rt>なん</rt></ruby>ですか。"
       },
       {
         "category": "grammar_form",
@@ -17756,7 +17756,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【電車の運転見合わせ】\n大雨の影響により、中央線は全線で運転を見合わせております。復旧作業を行っておりますが、運転再開の見込みは午後3時頃となる予定です。お急ぎの方は地下鉄各線への振替輸送をご利用ください。",
-        "question": "次の会話メモを読んで、質問に答えなさい。\\n\\n「お店で赤いセーターと青いシャツを見ました。セーターはとても高かったので買いませんでしたが、青いシャツは安くてきれいだったので買いました。」\\n\\n問題：「私」は何を買いましたか。",
+        "question": "次の会話メモを読んで、質問に答えなさい。\n\n「お店で赤いセーターと青いシャツを見ました。セーターはとても高かったので買いませんでしたが、青いシャツは安くてきれいだったので買いました。」\n\n問題：「私」は何を買いましたか。",
         "options": [
           "赤いセーターです。",
           "白いシャツです。",
@@ -17768,7 +17768,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n4-g-0135",
         "level": "N4",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>会話<rt>かいわ</rt></ruby>メモを<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n「お<ruby>店<rt>みせ</rt></ruby>で<ruby>赤<rt>あか</rt></ruby>いセーターと<ruby>青<rt>あお</rt></ruby>いシャツを<ruby>見<rt>み</rt></ruby>ました。セーターはとても<ruby>高<rt>たか</rt></ruby>かったので<ruby>買<rt>か</rt></ruby>いませんでしたが、<ruby>青<rt>あお</rt></ruby>いシャツは<ruby>安<rt>やす</rt></ruby>くてきれいだったので<ruby>買<rt>か</rt></ruby>いました。」\\n\\n<ruby>問題<rt>もんだい</rt></ruby>：「<ruby>私<rt>わたし</rt></ruby>」は<ruby>何<rt>なに</rt></ruby>を<ruby>買<rt>か</rt></ruby>いましたか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>会話<rt>かいわ</rt></ruby>メモを<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\n\n「お<ruby>店<rt>みせ</rt></ruby>で<ruby>赤<rt>あか</rt></ruby>いセーターと<ruby>青<rt>あお</rt></ruby>いシャツを<ruby>見<rt>み</rt></ruby>ました。セーターはとても<ruby>高<rt>たか</rt></ruby>かったので<ruby>買<rt>か</rt></ruby>いませんでしたが、<ruby>青<rt>あお</rt></ruby>いシャツは<ruby>安<rt>やす</rt></ruby>くてきれいだったので<ruby>買<rt>か</rt></ruby>いました。」\n\n<ruby>問題<rt>もんだい</rt></ruby>：「<ruby>私<rt>わたし</rt></ruby>」は<ruby>何<rt>なに</rt></ruby>を<ruby>買<rt>か</rt></ruby>いましたか。"
       },
       {
         "category": "grammar_form",
@@ -17809,7 +17809,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【アルバイト募集】\n駅直結のカフェでホールスタッフを募集しています。週3日、1日4時間から勤務可能です。未経験者や留学生の方も歓迎します。交通費は全額支給、おいしいまかないも付きます。",
-        "question": "次の文章を読んで、質問に答えなさい。\\n\\n「私は日本語をもっと上手に話せるようになるために、日本のラジオを毎日聞いています。最初は難しかったですが、少しずつ分かる言葉が増えてきました。」\\n\\n問題：「私」はどうして日本のラジオを聞いていますか。",
+        "question": "次の文章を読んで、質問に答えなさい。\n\n「私は日本語をもっと上手に話せるようになるために、日本のラジオを毎日聞いています。最初は難しかったですが、少しずつ分かる言葉が増えてきました。」\n\n問題：「私」はどうして日本のラジオを聞いていますか。",
         "options": [
           "夏に海へ行くため。",
           "日本語の勉強のため。",
@@ -17821,7 +17821,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n4-g-0138",
         "level": "N4",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n「<ruby>私<rt>わたし</rt></ruby>は<ruby>日本語<rt>にほんご</rt></ruby>をもっと<ruby>上手<rt>じょうず</rt></ruby>に<ruby>話<rt>はな</rt></ruby>せるようになるために、<ruby>日本<rt>にほん</rt></ruby>のラジオを<ruby>毎日<rt>まいにち</rt></ruby><ruby>聞<rt>き</rt></ruby>いています。<ruby>最初<rt>さいしょ</rt></ruby>は<ruby>難<rt>むずか</rt></ruby>しかったですが、<ruby>少<rt>すこ</rt></ruby>しずつ<ruby>分<rt>わ</rt></ruby>かる<ruby>言葉<rt>ことば</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>えてきました。」\\n\\n<ruby>問題<rt>もんだい</rt></ruby>：「<ruby>私<rt>わたし</rt></ruby>」はどうして<ruby>日本<rt>にほん</rt></ruby>のラジオを<ruby>聞<rt>き</rt></ruby>いていますか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\n\n「<ruby>私<rt>わたし</rt></ruby>は<ruby>日本語<rt>にほんご</rt></ruby>をもっと<ruby>上手<rt>じょうず</rt></ruby>に<ruby>話<rt>はな</rt></ruby>せるようになるために、<ruby>日本<rt>にほん</rt></ruby>のラジオを<ruby>毎日<rt>まいにち</rt></ruby><ruby>聞<rt>き</rt></ruby>いています。<ruby>最初<rt>さいしょ</rt></ruby>は<ruby>難<rt>むずか</rt></ruby>しかったですが、<ruby>少<rt>すこ</rt></ruby>しずつ<ruby>分<rt>わ</rt></ruby>かる<ruby>言葉<rt>ことば</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>えてきました。」\n\n<ruby>問題<rt>もんだい</rt></ruby>：「<ruby>私<rt>わたし</rt></ruby>」はどうして<ruby>日本<rt>にほん</rt></ruby>のラジオを<ruby>聞<rt>き</rt></ruby>いていますか。"
       },
       {
         "category": "grammar_form",
@@ -17861,8 +17861,8 @@ window.JLPT_QUESTIONS_DATA = {
       {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
-        "passage": "【ゴミの分別について】\nアパートのゴミ収集日についてお知らせします。燃えるゴミは火曜日と金曜日の朝8時までに出してください。ペットボトルと缶は水曜日です。粗大ゴミは事前の予約が必要ですので、管理事務所まで連絡してください。",
-        "question": "次の案内を読んで、質問に答えなさい。\\n\\n【病院の年末年始の休み】この病院は12月29日から1月3日まで休みです。12月28日まではいつもどおり開いています。1月4日からまた開きます。\\n\\n問題：12月で病院が開いている最後の日はいつですか。",
+        "passage": "",
+        "question": "次の案内を読んで、質問に答えなさい。\n\n【病院の年末年始の休み】この病院は12月29日から1月3日まで休みです。12月28日まではいつもどおり開いています。1月4日からまた開きます。\n\n問題：12月で病院が開いている最後の日はいつですか。",
         "options": [
           "12月28日です。",
           "12月29日です。",
@@ -17874,7 +17874,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n4-g-0141",
         "level": "N4",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>案内<rt>あんない</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n【病院の年末年始の休み】この<ruby>病院<rt>びょういん</rt></ruby>は12<ruby>月<rt>つき</rt></ruby>29<ruby>日<rt>にち</rt></ruby>から1<ruby>月<rt>つき</rt></ruby>3<ruby>日<rt>にち</rt></ruby>まで<ruby>休<rt>やす</rt></ruby>みです。12<ruby>月<rt>つき</rt></ruby>28<ruby>日<rt>にち</rt></ruby>まではいつもどおり<ruby>開<rt>ひら</rt></ruby>いています。1<ruby>月<rt>つき</rt></ruby>4<ruby>日<rt>にち</rt></ruby>からまた<ruby>開<rt>ひら</rt></ruby>きます。\\n\\n<ruby>問題<rt>もんだい</rt></ruby>：12<ruby>月<rt>つき</rt></ruby>で<ruby>病院<rt>びょういん</rt></ruby>が<ruby>開<rt>ひら</rt></ruby>いている<ruby>最後<rt>さいご</rt></ruby>の<ruby>日<rt>ひ</rt></ruby>はいつですか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>案内<rt>あんない</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\n\n【病院の年末年始の休み】この<ruby>病院<rt>びょういん</rt></ruby>は12<ruby>月<rt>つき</rt></ruby>29<ruby>日<rt>にち</rt></ruby>から1<ruby>月<rt>つき</rt></ruby>3<ruby>日<rt>にち</rt></ruby>まで<ruby>休<rt>やす</rt></ruby>みです。12<ruby>月<rt>つき</rt></ruby>28<ruby>日<rt>にち</rt></ruby>まではいつもどおり<ruby>開<rt>ひら</rt></ruby>いています。1<ruby>月<rt>つき</rt></ruby>4<ruby>日<rt>にち</rt></ruby>からまた<ruby>開<rt>あ</rt></ruby>きます。\n\n<ruby>問題<rt>もんだい</rt></ruby>：12<ruby>月<rt>つき</rt></ruby>で<ruby>病院<rt>びょういん</rt></ruby>が<ruby>開<rt>ひら</rt></ruby>いている<ruby>最後<rt>さいご</rt></ruby>の<ruby>日<rt>ひ</rt></ruby>はいつですか。"
       },
       {
         "category": "grammar_form",
@@ -17915,7 +17915,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【健康診断のお知らせ】\n全社員を対象とした春の定期健康診断を実施します。日程は4月15日（水）午前9時〜12時です。前日の夜9時以降は飲食を控えてください。当日は問診票と保険証を忘れずに持参してください。",
-        "question": "次のメモを読んで、質問に答えなさい。\\n\\n「引っ越しの荷物がたくさんあります。テレビや机は大きくてとても重いので、1人では運ぶことができません。明日の朝、友達に手伝ってもらう予定です。」\\n\\n問題：なぜ友達に手伝ってもらいますか。",
+        "question": "次のメモを読んで、質問に答えなさい。\n\n「引っ越しの荷物がたくさんあります。テレビや机は大きくてとても重いので、1人では運ぶことができません。明日の朝、友達に手伝ってもらう予定です。」\n\n問題：なぜ友達に手伝ってもらいますか。",
         "options": [
           "雨が降っているから。",
           "駅が遠いから。",
@@ -17927,7 +17927,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n4-g-0144",
         "level": "N4",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>のメモを<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n「<ruby>引っ越<rt>ひっこ</rt></ruby>しの<ruby>荷物<rt>にもつ</rt></ruby>がたくさんあります。テレビや<ruby>机<rt>つくえ</rt></ruby>は<ruby>大<rt>おお</rt></ruby>きくてとても<ruby>重<rt>おも</rt></ruby>いので、1<ruby>人<rt>にん</rt></ruby>では<ruby>運<rt>はこ</rt></ruby>ぶことができません。<ruby>明日<rt>あした</rt></ruby>の<ruby>朝<rt>あさ</rt></ruby>、<ruby>友達<rt>ともだち</rt></ruby>に<ruby>手伝<rt>てつだ</rt></ruby>ってもらう<ruby>予定<rt>よてい</rt></ruby>です。」\\n\\n<ruby>問題<rt>もんだい</rt></ruby>：なぜ<ruby>友達<rt>ともだち</rt></ruby>に<ruby>手伝<rt>てつだ</rt></ruby>ってもらいますか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>のメモを<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\n\n「<ruby>引っ越<rt>ひっこ</rt></ruby>しの<ruby>荷物<rt>にもつ</rt></ruby>がたくさんあります。テレビや<ruby>机<rt>つくえ</rt></ruby>は<ruby>大<rt>おお</rt></ruby>きくてとても<ruby>重<rt>おも</rt></ruby>いので、1<ruby>人<rt>にん</rt></ruby>では<ruby>運<rt>はこ</rt></ruby>ぶことができません。<ruby>明日<rt>あした</rt></ruby>の<ruby>朝<rt>あさ</rt></ruby>、<ruby>友達<rt>ともだち</rt></ruby>に<ruby>手伝<rt>てつだ</rt></ruby>ってもらう<ruby>予定<rt>よてい</rt></ruby>です。」\n\n<ruby>問題<rt>もんだい</rt></ruby>：なぜ<ruby>友達<rt>ともだち</rt></ruby>に<ruby>手伝<rt>てつだ</rt></ruby>ってもらいますか。"
       },
       {
         "category": "grammar_form",
@@ -17968,7 +17968,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【電車の運転見合わせ】\n大雨の影響により、中央線は全線で運転を見合わせております。復旧作業を行っておりますが、運転再開の見込みは午後3時頃となる予定です。お急ぎの方は地下鉄各線への振替輸送をご利用ください。",
-        "question": "次の日記を読んで、質問に答えなさい。\\n\\n「今年の冬休みは実家に帰って、家族みんなでゆっくり過ごしました。おいしい料理を食べたり、久しぶりに家族で写真を撮ったりして、とても楽しかったです。」\\n\\n問題：冬休みに何をして楽しみましたか。",
+        "question": "次の日記を読んで、質問に答えなさい。\n\n「今年の冬休みは実家に帰って、家族みんなでゆっくり過ごしました。おいしい料理を食べたり、久しぶりに家族で写真を撮ったりして、とても楽しかったです。」\n\n問題：冬休みに何をして楽しみましたか。",
         "options": [
           "朝ごはんを食べないで寝たこと。",
           "友達と映画を見に行ったこと。",
@@ -17980,7 +17980,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n4-g-0147",
         "level": "N4",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>日記<rt>にっき</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n「<ruby>今年<rt>ことし</rt></ruby>の<ruby>冬休<rt>ふゆやす</rt></ruby>みは<ruby>実家<rt>じっか</rt></ruby>に<ruby>帰<rt>かえ</rt></ruby>って、<ruby>家族<rt>かぞく</rt></ruby>みんなでゆっくり<ruby>過<rt>す</rt></ruby>ごしました。おいしい<ruby>料理<rt>りょうり</rt></ruby>を<ruby>食<rt>た</rt></ruby>べたり、<ruby>久<rt>ひさ</rt></ruby>しぶりに<ruby>家族<rt>かぞく</rt></ruby>で<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>撮<rt>と</rt></ruby>ったりして、とても<ruby>楽<rt>たの</rt></ruby>しかったです。」\\n\\n<ruby>問題<rt>もんだい</rt></ruby>：<ruby>冬休<rt>ふゆやす</rt></ruby>みに<ruby>何<rt>なに</rt></ruby>をして<ruby>楽<rt>たの</rt></ruby>しみましたか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>日記<rt>にっき</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。\n\n「<ruby>今年<rt>ことし</rt></ruby>の<ruby>冬休<rt>ふゆやす</rt></ruby>みは<ruby>実家<rt>じっか</rt></ruby>に<ruby>帰<rt>かえ</rt></ruby>って、<ruby>家族<rt>かぞく</rt></ruby>みんなでゆっくり<ruby>過<rt>す</rt></ruby>ごしました。おいしい<ruby>料理<rt>りょうり</rt></ruby>を<ruby>食<rt>た</rt></ruby>べたり、<ruby>久<rt>ひさ</rt></ruby>しぶりに<ruby>家族<rt>かぞく</rt></ruby>で<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>撮<rt>と</rt></ruby>ったりして、とても<ruby>楽<rt>たの</rt></ruby>しかったです。」\n\n<ruby>問題<rt>もんだい</rt></ruby>：<ruby>冬休<rt>ふゆやす</rt></ruby>みに<ruby>何<rt>なに</rt></ruby>をして<ruby>楽<rt>たの</rt></ruby>しみましたか。"
       },
       {
         "category": "grammar_form",
@@ -18572,7 +18572,7 @@ window.JLPT_QUESTIONS_DATA = {
           "とおひょう"
         ],
         "correct": 2,
-        "explanation": "「投票」の正しい読み方は【とうひょう】です。（意味：）",
+        "explanation": "「投票」の正しい読み方は【とうひょう】です。",
         "translationEn": "Are you going to vote?",
         "id": "n3-v-0031",
         "level": "N3",
@@ -18606,7 +18606,7 @@ window.JLPT_QUESTIONS_DATA = {
           "目的"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【抜く】（ぬく：）です。",
+        "explanation": "文脈から最も自然で適切な語は【抜く】（ぬく）です。",
         "translationEn": "Are you going to remove the nerve?",
         "id": "n3-v-0033",
         "level": "N3",
@@ -18623,7 +18623,7 @@ window.JLPT_QUESTIONS_DATA = {
           "じしゅつ"
         ],
         "correct": 1,
-        "explanation": "「支出」の正しい読み方は【ししゅつ】です。（意味：）",
+        "explanation": "「支出」の正しい読み方は【ししゅつ】です。",
         "translationEn": "He calculated the expenses.",
         "id": "n3-v-0034",
         "level": "N3",
@@ -18657,7 +18657,7 @@ window.JLPT_QUESTIONS_DATA = {
           "感情"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【感情】（かんじょう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【感情】（かんじょう）です。",
         "translationEn": "He subdued his passions.",
         "id": "n3-v-0036",
         "level": "N3",
@@ -18674,7 +18674,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ごうこく"
         ],
         "correct": 0,
-        "explanation": "「広告」の正しい読み方は【こうこく】です。（意味：）",
+        "explanation": "「広告」の正しい読み方は【こうこく】です。",
         "translationEn": "Could you not include ads?",
         "id": "n3-v-0037",
         "level": "N3",
@@ -18725,7 +18725,7 @@ window.JLPT_QUESTIONS_DATA = {
           "かしこい"
         ],
         "correct": 3,
-        "explanation": "「賢い」の正しい読み方は【かしこい】です。（意味：）",
+        "explanation": "「賢い」の正しい読み方は【かしこい】です。",
         "translationEn": "Tom is smart.",
         "id": "n3-v-0040",
         "level": "N3",
@@ -18759,7 +18759,7 @@ window.JLPT_QUESTIONS_DATA = {
           "注意"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【一致】（いっち：）です。",
+        "explanation": "文脈から最も自然で適切な語は【一致】（いっち）です。",
         "translationEn": "Extremes meet.",
         "id": "n3-v-0042",
         "level": "N3",
@@ -18776,7 +18776,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ほうぜき"
         ],
         "correct": 2,
-        "explanation": "「宝石」の正しい読み方は【ほうせき】です。（意味：）",
+        "explanation": "「宝石」の正しい読み方は【ほうせき】です。",
         "translationEn": "We paid customs on jewels.",
         "id": "n3-v-0043",
         "level": "N3",
@@ -18810,7 +18810,7 @@ window.JLPT_QUESTIONS_DATA = {
           "自動"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【再び】（ふたたび：）です。",
+        "explanation": "文脈から最も自然で適切な語は【再び】（ふたたび）です。",
         "translationEn": "I saw her again.",
         "id": "n3-v-0045",
         "level": "N3",
@@ -18827,7 +18827,7 @@ window.JLPT_QUESTIONS_DATA = {
           "もぐてき"
         ],
         "correct": 1,
-        "explanation": "「目的」の正しい読み方は【もくてき】です。（意味：）",
+        "explanation": "「目的」の正しい読み方は【もくてき】です。",
         "translationEn": "What's the purpose of your visit?",
         "id": "n3-v-0046",
         "level": "N3",
@@ -18861,7 +18861,7 @@ window.JLPT_QUESTIONS_DATA = {
           "迷子"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【迷子】（まいご：）です。",
+        "explanation": "文脈から最も自然で適切な語は【迷子】（まいご）です。",
         "translationEn": "It's easy to get lost.",
         "id": "n3-v-0048",
         "level": "N3",
@@ -18878,7 +18878,7 @@ window.JLPT_QUESTIONS_DATA = {
           "どくじん"
         ],
         "correct": 0,
-        "explanation": "「独身」の正しい読み方は【どくしん】です。（意味：）",
+        "explanation": "「独身」の正しい読み方は【どくしん】です。",
         "translationEn": "Are you single?",
         "id": "n3-v-0049",
         "level": "N3",
@@ -18912,7 +18912,7 @@ window.JLPT_QUESTIONS_DATA = {
           "専攻"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【度】（たび：）です。",
+        "explanation": "文脈から最も自然で適切な語は【度】（たび）です。",
         "translationEn": "You can only go so far.",
         "id": "n3-v-0051",
         "level": "N3",
@@ -18929,7 +18929,7 @@ window.JLPT_QUESTIONS_DATA = {
           "かっこう"
         ],
         "correct": 3,
-        "explanation": "「格好」の正しい読み方は【かっこう】です。（意味：）",
+        "explanation": "「格好」の正しい読み方は【かっこう】です。",
         "translationEn": "Come off it!",
         "id": "n3-v-0052",
         "level": "N3",
@@ -18963,7 +18963,7 @@ window.JLPT_QUESTIONS_DATA = {
           "姉妹"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【船】（ふね：）です。",
+        "explanation": "文脈から最も自然で適切な語は【船】（ふね）です。",
         "translationEn": "Abandon ship!",
         "id": "n3-v-0054",
         "level": "N3",
@@ -18980,7 +18980,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ますぐ"
         ],
         "correct": 2,
-        "explanation": "「真っ直ぐ」の正しい読み方は【まっすぐ】です。（意味：）",
+        "explanation": "「真っ直ぐ」の正しい読み方は【まっすぐ】です。",
         "translationEn": "Go straight ahead.",
         "id": "n3-v-0055",
         "level": "N3",
@@ -19014,7 +19014,7 @@ window.JLPT_QUESTIONS_DATA = {
           "直に"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【自動】（じどう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【自動】（じどう）です。",
         "translationEn": "The doors open automatically.",
         "id": "n3-v-0057",
         "level": "N3",
@@ -19031,7 +19031,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ごうそく"
         ],
         "correct": 1,
-        "explanation": "「高速」の正しい読み方は【こうそく】です。（意味：）",
+        "explanation": "「高速」の正しい読み方は【こうそく】です。",
         "translationEn": "The motorway is snarled up.",
         "id": "n3-v-0058",
         "level": "N3",
@@ -19065,7 +19065,7 @@ window.JLPT_QUESTIONS_DATA = {
           "強力"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【強力】（きょうりょく：）です。",
+        "explanation": "文脈から最も自然で適切な語は【強力】（きょうりょく）です。",
         "translationEn": "They made more powerful arms.",
         "id": "n3-v-0060",
         "level": "N3",
@@ -19082,7 +19082,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ぜんこう"
         ],
         "correct": 0,
-        "explanation": "「専攻」の正しい読み方は【せんこう】です。（意味：）",
+        "explanation": "「専攻」の正しい読み方は【せんこう】です。",
         "translationEn": "What's your major?",
         "id": "n3-v-0061",
         "level": "N3",
@@ -19116,7 +19116,7 @@ window.JLPT_QUESTIONS_DATA = {
           "就職"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【友】（とも：）です。",
+        "explanation": "文脈から最も自然で適切な語は【友】（とも）です。",
         "translationEn": "Are you friends?",
         "id": "n3-v-0063",
         "level": "N3",
@@ -19133,7 +19133,7 @@ window.JLPT_QUESTIONS_DATA = {
           "きらう"
         ],
         "correct": 3,
-        "explanation": "「嫌う」の正しい読み方は【きらう】です。（意味：）",
+        "explanation": "「嫌う」の正しい読み方は【きらう】です。",
         "translationEn": "He hates himself.",
         "id": "n3-v-0064",
         "level": "N3",
@@ -19167,7 +19167,7 @@ window.JLPT_QUESTIONS_DATA = {
           "付ける"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【姉妹】（しまい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【姉妹】（しまい）です。",
         "translationEn": "Do you have any sisters?",
         "id": "n3-v-0066",
         "level": "N3",
@@ -19184,7 +19184,7 @@ window.JLPT_QUESTIONS_DATA = {
           "たいじょう"
         ],
         "correct": 2,
-        "explanation": "「対象」の正しい読み方は【たいしょう】です。（意味：）",
+        "explanation": "「対象」の正しい読み方は【たいしょう】です。",
         "translationEn": "Import goods are subject to high taxes.",
         "id": "n3-v-0067",
         "level": "N3",
@@ -19235,7 +19235,7 @@ window.JLPT_QUESTIONS_DATA = {
           "しゅしょく"
         ],
         "correct": 1,
-        "explanation": "「就職」の正しい読み方は【しゅうしょく】です。（意味：）",
+        "explanation": "「就職」の正しい読み方は【しゅうしょく】です。",
         "translationEn": "The company has unofficially decided to employ me.",
         "id": "n3-v-0070",
         "level": "N3",
@@ -19269,7 +19269,7 @@ window.JLPT_QUESTIONS_DATA = {
           "恐怖"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【恐怖】（きょうふ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【恐怖】（きょうふ）です。",
         "translationEn": "I felt afraid.",
         "id": "n3-v-0072",
         "level": "N3",
@@ -19286,7 +19286,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ぢしき"
         ],
         "correct": 0,
-        "explanation": "「知識」の正しい読み方は【ちしき】です。（意味：）",
+        "explanation": "「知識」の正しい読み方は【ちしき】です。",
         "translationEn": "Knowledge is power.",
         "id": "n3-v-0073",
         "level": "N3",
@@ -19337,7 +19337,7 @@ window.JLPT_QUESTIONS_DATA = {
           "こっかい"
         ],
         "correct": 3,
-        "explanation": "「国会」の正しい読み方は【こっかい】です。（意味：）",
+        "explanation": "「国会」の正しい読み方は【こっかい】です。",
         "translationEn": "The Diet is now in session.",
         "id": "n3-v-0076",
         "level": "N3",
@@ -19371,7 +19371,7 @@ window.JLPT_QUESTIONS_DATA = {
           "描く"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【裸】（はだか：）です。",
+        "explanation": "文脈から最も自然で適切な語は【裸】（はだか）です。",
         "translationEn": "The king is naked!",
         "id": "n3-v-0078",
         "level": "N3",
@@ -19388,7 +19388,7 @@ window.JLPT_QUESTIONS_DATA = {
           "まちがえ"
         ],
         "correct": 2,
-        "explanation": "「間違い」の正しい読み方は【まちがい】です。（意味：）",
+        "explanation": "「間違い」の正しい読み方は【まちがい】です。",
         "translationEn": "I'm absolutely sure!",
         "id": "n3-v-0079",
         "level": "N3",
@@ -19422,7 +19422,7 @@ window.JLPT_QUESTIONS_DATA = {
           "組合"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【面】（めん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【面】（めん）です。",
         "translationEn": "It's so exciting.",
         "id": "n3-v-0081",
         "level": "N3",
@@ -19439,7 +19439,7 @@ window.JLPT_QUESTIONS_DATA = {
           "こけん"
         ],
         "correct": 1,
-        "explanation": "「貢献」の正しい読み方は【こうけん】です。（意味：）",
+        "explanation": "「貢献」の正しい読み方は【こうけん】です。",
         "translationEn": "I want to contribute more.",
         "id": "n3-v-0082",
         "level": "N3",
@@ -19473,7 +19473,7 @@ window.JLPT_QUESTIONS_DATA = {
           "解決"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【解決】（かいけつ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【解決】（かいけつ）です。",
         "translationEn": "The settlement is a matter of time.",
         "id": "n3-v-0084",
         "level": "N3",
@@ -19490,7 +19490,7 @@ window.JLPT_QUESTIONS_DATA = {
           "たあす"
         ],
         "correct": 0,
-        "explanation": "「倒す」の正しい読み方は【たおす】です。（意味：）",
+        "explanation": "「倒す」の正しい読み方は【たおす】です。",
         "translationEn": "Don't put the cart before the horse.",
         "id": "n3-v-0085",
         "level": "N3",
@@ -19524,7 +19524,7 @@ window.JLPT_QUESTIONS_DATA = {
           "配達"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【自身】（じしん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【自身】（じしん）です。",
         "translationEn": "Know thyself.",
         "id": "n3-v-0087",
         "level": "N3",
@@ -19541,7 +19541,7 @@ window.JLPT_QUESTIONS_DATA = {
           "えいよう"
         ],
         "correct": 3,
-        "explanation": "「栄養」の正しい読み方は【えいよう】です。（意味：）",
+        "explanation": "「栄養」の正しい読み方は【えいよう】です。",
         "translationEn": "It's inexpensive but very nutritious.",
         "id": "n3-v-0088",
         "level": "N3",
@@ -19575,7 +19575,7 @@ window.JLPT_QUESTIONS_DATA = {
           "発車"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【市場】（いちば：）です。",
+        "explanation": "文脈から最も自然で適切な語は【市場】（いちば）です。",
         "translationEn": "I will go to the market.",
         "id": "n3-v-0090",
         "level": "N3",
@@ -19592,7 +19592,7 @@ window.JLPT_QUESTIONS_DATA = {
           "いがく"
         ],
         "correct": 2,
-        "explanation": "「描く」の正しい読み方は【えがく】です。（意味：）",
+        "explanation": "「描く」の正しい読み方は【えがく】です。",
         "translationEn": "Do you like painting?",
         "id": "n3-v-0091",
         "level": "N3",
@@ -19626,7 +19626,7 @@ window.JLPT_QUESTIONS_DATA = {
           "現状"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【組合】（くみあい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【組合】（くみあい）です。",
         "translationEn": "The labor union called a strike.",
         "id": "n3-v-0093",
         "level": "N3",
@@ -19643,7 +19643,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ぎにゅう"
         ],
         "correct": 1,
-        "explanation": "「記入」の正しい読み方は【きにゅう】です。（意味：）",
+        "explanation": "「記入」の正しい読み方は【きにゅう】です。",
         "translationEn": "The clerk made an entry in his ledger.",
         "id": "n3-v-0094",
         "level": "N3",
@@ -19694,7 +19694,7 @@ window.JLPT_QUESTIONS_DATA = {
           "はいだつ"
         ],
         "correct": 0,
-        "explanation": "「配達」の正しい読み方は【はいたつ】です。（意味：）",
+        "explanation": "「配達」の正しい読み方は【はいたつ】です。",
         "translationEn": "Do you charge for delivery?",
         "id": "n3-v-0097",
         "level": "N3",
@@ -19728,7 +19728,7 @@ window.JLPT_QUESTIONS_DATA = {
           "疑問"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【発車】（はっしゃ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【発車】（はっしゃ）です。",
         "translationEn": "Which is the departure platform?",
         "id": "n3-v-0099",
         "level": "N3",
@@ -19745,7 +19745,7 @@ window.JLPT_QUESTIONS_DATA = {
           "げんじょう"
         ],
         "correct": 3,
-        "explanation": "「現状」の正しい読み方は【げんじょう】です。（意味：）",
+        "explanation": "「現状」の正しい読み方は【げんじょう】です。",
         "translationEn": "He deeply deplored the situation.",
         "id": "n3-v-0100",
         "level": "N3",
@@ -19779,7 +19779,7 @@ window.JLPT_QUESTIONS_DATA = {
           "理想"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【無視】（むし：）です。",
+        "explanation": "文脈から最も自然で適切な語は【無視】（むし）です。",
         "translationEn": "I ignored it.",
         "id": "n3-v-0102",
         "level": "N3",
@@ -19796,7 +19796,7 @@ window.JLPT_QUESTIONS_DATA = {
           "どよお"
         ],
         "correct": 2,
-        "explanation": "「土曜」の正しい読み方は【どよう】です。（意味：）",
+        "explanation": "「土曜」の正しい読み方は【どよう】です。",
         "translationEn": "It is Saturday.",
         "id": "n3-v-0103",
         "level": "N3",
@@ -19830,7 +19830,7 @@ window.JLPT_QUESTIONS_DATA = {
           "握る"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【微妙】（びみょう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【微妙】（びみょう）です。",
         "translationEn": "It's kind of iffy, don't you think?",
         "id": "n3-v-0105",
         "level": "N3",
@@ -19847,7 +19847,7 @@ window.JLPT_QUESTIONS_DATA = {
           "はぴょう"
         ],
         "correct": 1,
-        "explanation": "「発表」の正しい読み方は【はっぴょう】です。（意味：）",
+        "explanation": "「発表」の正しい読み方は【はっぴょう】です。",
         "translationEn": "They have announced their engagement.",
         "id": "n3-v-0106",
         "level": "N3",
@@ -19881,7 +19881,7 @@ window.JLPT_QUESTIONS_DATA = {
           "建築"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【建築】（けんちく：）です。",
+        "explanation": "文脈から最も自然で適切な語は【建築】（けんちく）です。",
         "translationEn": "Building materials are expensive now.",
         "id": "n3-v-0108",
         "level": "N3",
@@ -19898,7 +19898,7 @@ window.JLPT_QUESTIONS_DATA = {
           "とぴだす"
         ],
         "correct": 0,
-        "explanation": "「飛び出す」の正しい読み方は【とびだす】です。（意味：）",
+        "explanation": "「飛び出す」の正しい読み方は【とびだす】です。",
         "translationEn": "Bored waiting or rushing off at full speed.",
         "id": "n3-v-0109",
         "level": "N3",
@@ -19949,7 +19949,7 @@ window.JLPT_QUESTIONS_DATA = {
           "りそう"
         ],
         "correct": 3,
-        "explanation": "「理想」の正しい読み方は【りそう】です。（意味：）",
+        "explanation": "「理想」の正しい読み方は【りそう】です。",
         "translationEn": "He is my Mr Right.",
         "id": "n3-v-0112",
         "level": "N3",
@@ -20034,7 +20034,7 @@ window.JLPT_QUESTIONS_DATA = {
           "相続"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【苦手】（にがて：）です。",
+        "explanation": "文脈から最も自然で適切な語は【苦手】（にがて）です。",
         "translationEn": "I'm afraid of cats.",
         "id": "n3-v-0117",
         "level": "N3",
@@ -20051,7 +20051,7 @@ window.JLPT_QUESTIONS_DATA = {
           "のりょく"
         ],
         "correct": 1,
-        "explanation": "「能力」の正しい読み方は【のうりょく】です。（意味：）",
+        "explanation": "「能力」の正しい読み方は【のうりょく】です。",
         "translationEn": "Ability alone is not enough.",
         "id": "n3-v-0118",
         "level": "N3",
@@ -20085,7 +20085,7 @@ window.JLPT_QUESTIONS_DATA = {
           "夕べ"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【夕べ】（ゆうべ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【夕べ】（ゆうべ）です。",
         "translationEn": "It snowed a good deal last night.",
         "id": "n3-v-0120",
         "level": "N3",
@@ -20102,7 +20102,7 @@ window.JLPT_QUESTIONS_DATA = {
           "えんたい"
         ],
         "correct": 0,
-        "explanation": "「引退」の正しい読み方は【いんたい】です。（意味：）",
+        "explanation": "「引退」の正しい読み方は【いんたい】です。",
         "translationEn": "I've retired.",
         "id": "n3-v-0121",
         "level": "N3",
@@ -20136,7 +20136,7 @@ window.JLPT_QUESTIONS_DATA = {
           "輸入"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【記者】（きしゃ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【記者】（きしゃ）です。",
         "translationEn": "I am a journalist.",
         "id": "n3-v-0123",
         "level": "N3",
@@ -20153,7 +20153,7 @@ window.JLPT_QUESTIONS_DATA = {
           "うごかす"
         ],
         "correct": 3,
-        "explanation": "「動かす」の正しい読み方は【うごかす】です。（意味：）",
+        "explanation": "「動かす」の正しい読み方は【うごかす】です。",
         "translationEn": "Faith can move mountains.",
         "id": "n3-v-0124",
         "level": "N3",
@@ -20187,7 +20187,7 @@ window.JLPT_QUESTIONS_DATA = {
           "署名"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【刺激】（しげき：）です。",
+        "explanation": "文脈から最も自然で適切な語は【刺激】（しげき）です。",
         "translationEn": "Light is the stimulus that causes a flower to open.",
         "id": "n3-v-0126",
         "level": "N3",
@@ -20204,7 +20204,7 @@ window.JLPT_QUESTIONS_DATA = {
           "きょおかしょ"
         ],
         "correct": 2,
-        "explanation": "「教科書」の正しい読み方は【きょうかしょ】です。（意味：）",
+        "explanation": "「教科書」の正しい読み方は【きょうかしょ】です。",
         "translationEn": "Textbooks are expensive.",
         "id": "n3-v-0127",
         "level": "N3",
@@ -20238,7 +20238,7 @@ window.JLPT_QUESTIONS_DATA = {
           "人種"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【発見】（はっけん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【発見】（はっけん）です。",
         "translationEn": "I've made a discovery.",
         "id": "n3-v-0129",
         "level": "N3",
@@ -20255,7 +20255,7 @@ window.JLPT_QUESTIONS_DATA = {
           "きょおちょう"
         ],
         "correct": 1,
-        "explanation": "「強調」の正しい読み方は【きょうちょう】です。（意味：）",
+        "explanation": "「強調」の正しい読み方は【きょうちょう】です。",
         "translationEn": "I stressed the point.",
         "id": "n3-v-0130",
         "level": "N3",
@@ -20289,7 +20289,7 @@ window.JLPT_QUESTIONS_DATA = {
           "製品"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【製品】（せいひん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【製品】（せいひん）です。",
         "translationEn": "I was disappointed with the new product.",
         "id": "n3-v-0132",
         "level": "N3",
@@ -20306,7 +20306,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ちょうざ"
         ],
         "correct": 0,
-        "explanation": "「調査」の正しい読み方は【ちょうさ】です。（意味：）",
+        "explanation": "「調査」の正しい読み方は【ちょうさ】です。",
         "translationEn": "What's a census?",
         "id": "n3-v-0133",
         "level": "N3",
@@ -20340,7 +20340,7 @@ window.JLPT_QUESTIONS_DATA = {
           "候補"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【輸入】（ゆにゅう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【輸入】（ゆにゅう）です。",
         "translationEn": "Imported cars are in strong demand.",
         "id": "n3-v-0135",
         "level": "N3",
@@ -20357,7 +20357,7 @@ window.JLPT_QUESTIONS_DATA = {
           "しょめい"
         ],
         "correct": 3,
-        "explanation": "「署名」の正しい読み方は【しょめい】です。（意味：）",
+        "explanation": "「署名」の正しい読み方は【しょめい】です。",
         "translationEn": "I attached my signature to the document.",
         "id": "n3-v-0136",
         "level": "N3",
@@ -20391,7 +20391,7 @@ window.JLPT_QUESTIONS_DATA = {
           "候補"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【処理】（しょり：）です。",
+        "explanation": "文脈から最も自然で適切な語は【処理】（しょり）です。",
         "translationEn": "We will take care of this for you.",
         "id": "n3-v-0138",
         "level": "N3",
@@ -20408,7 +20408,7 @@ window.JLPT_QUESTIONS_DATA = {
           "くろ"
         ],
         "correct": 2,
-        "explanation": "「苦労」の正しい読み方は【くろう】です。（意味：）",
+        "explanation": "「苦労」の正しい読み方は【くろう】です。",
         "translationEn": "You'll have a hard time.",
         "id": "n3-v-0139",
         "level": "N3",
@@ -20442,7 +20442,7 @@ window.JLPT_QUESTIONS_DATA = {
           "太陽"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【宜しい】（よろしい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【宜しい】（よろしい）です。",
         "translationEn": "Can I open the window?",
         "id": "n3-v-0141",
         "level": "N3",
@@ -20459,7 +20459,7 @@ window.JLPT_QUESTIONS_DATA = {
           "おいづく"
         ],
         "correct": 1,
-        "explanation": "「追い付く」の正しい読み方は【おいつく】です。（意味：）",
+        "explanation": "「追い付く」の正しい読み方は【おいつく】です。",
         "translationEn": "I'll catch up with you soon.",
         "id": "n3-v-0142",
         "level": "N3",
@@ -20493,7 +20493,7 @@ window.JLPT_QUESTIONS_DATA = {
           "大会"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【大会】（たいかい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【大会】（たいかい）です。",
         "translationEn": "The party convention was put off.",
         "id": "n3-v-0144",
         "level": "N3",
@@ -20510,7 +20510,7 @@ window.JLPT_QUESTIONS_DATA = {
           "けしょお"
         ],
         "correct": 0,
-        "explanation": "「化粧」の正しい読み方は【けしょう】です。（意味：）",
+        "explanation": "「化粧」の正しい読み方は【けしょう】です。",
         "translationEn": "Are you wearing makeup?",
         "id": "n3-v-0145",
         "level": "N3",
@@ -20544,7 +20544,7 @@ window.JLPT_QUESTIONS_DATA = {
           "就く"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【候補】（こうほ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【候補】（こうほ）です。",
         "translationEn": "He stood for an election.",
         "id": "n3-v-0147",
         "level": "N3",
@@ -20561,7 +20561,7 @@ window.JLPT_QUESTIONS_DATA = {
           "りょうきん"
         ],
         "correct": 3,
-        "explanation": "「料金」の正しい読み方は【りょうきん】です。（意味：）",
+        "explanation": "「料金」の正しい読み方は【りょうきん】です。",
         "translationEn": "What's the round-trip fare?",
         "id": "n3-v-0148",
         "level": "N3",
@@ -20595,7 +20595,7 @@ window.JLPT_QUESTIONS_DATA = {
           "独立"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【太陽】（たいよう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【太陽】（たいよう）です。",
         "translationEn": "I like the sun.",
         "id": "n3-v-0150",
         "level": "N3",
@@ -20612,7 +20612,7 @@ window.JLPT_QUESTIONS_DATA = {
           "そおおん"
         ],
         "correct": 2,
-        "explanation": "「騒音」の正しい読み方は【そうおん】です。（意味：）",
+        "explanation": "「騒音」の正しい読み方は【そうおん】です。",
         "translationEn": "He heard the noise.",
         "id": "n3-v-0151",
         "level": "N3",
@@ -20646,7 +20646,7 @@ window.JLPT_QUESTIONS_DATA = {
           "使用"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【心配】（しんぱい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【心配】（しんぱい）です。",
         "translationEn": "Don't worry about it!",
         "id": "n3-v-0153",
         "level": "N3",
@@ -20663,7 +20663,7 @@ window.JLPT_QUESTIONS_DATA = {
           "じゅしょう"
         ],
         "correct": 1,
-        "explanation": "「首相」の正しい読み方は【しゅしょう】です。（意味：）",
+        "explanation": "「首相」の正しい読み方は【しゅしょう】です。",
         "translationEn": "The Prime Minister will go on the air tomorrow.",
         "id": "n3-v-0154",
         "level": "N3",
@@ -20697,7 +20697,7 @@ window.JLPT_QUESTIONS_DATA = {
           "変更"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【変更】（へんこう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【変更】（へんこう）です。",
         "translationEn": "I changed the sentence.",
         "id": "n3-v-0156",
         "level": "N3",
@@ -20714,7 +20714,7 @@ window.JLPT_QUESTIONS_DATA = {
           "えきおい"
         ],
         "correct": 0,
-        "explanation": "「勢い」の正しい読み方は【いきおい】です。（意味：）",
+        "explanation": "「勢い」の正しい読み方は【いきおい】です。",
         "translationEn": "The typhoon gathered strength.",
         "id": "n3-v-0157",
         "level": "N3",
@@ -20765,7 +20765,7 @@ window.JLPT_QUESTIONS_DATA = {
           "あいじょう"
         ],
         "correct": 3,
-        "explanation": "「愛情」の正しい読み方は【あいじょう】です。（意味：）",
+        "explanation": "「愛情」の正しい読み方は【あいじょう】です。",
         "translationEn": "Burn with desire.",
         "id": "n3-v-0160",
         "level": "N3",
@@ -20799,7 +20799,7 @@ window.JLPT_QUESTIONS_DATA = {
           "救助"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【数字】（すうじ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【数字】（すうじ）です。",
         "translationEn": "It's a three-digit number.",
         "id": "n3-v-0162",
         "level": "N3",
@@ -20816,7 +20816,7 @@ window.JLPT_QUESTIONS_DATA = {
           "じよう"
         ],
         "correct": 2,
-        "explanation": "「使用」の正しい読み方は【しよう】です。（意味：）",
+        "explanation": "「使用」の正しい読み方は【しよう】です。",
         "translationEn": "The fitting room is being used now.",
         "id": "n3-v-0163",
         "level": "N3",
@@ -20867,7 +20867,7 @@ window.JLPT_QUESTIONS_DATA = {
           "じっごう"
         ],
         "correct": 1,
-        "explanation": "「実行」の正しい読み方は【じっこう】です。（意味：）",
+        "explanation": "「実行」の正しい読み方は【じっこう】です。",
         "translationEn": "He carried out the plan.",
         "id": "n3-v-0166",
         "level": "N3",
@@ -20918,7 +20918,7 @@ window.JLPT_QUESTIONS_DATA = {
           "せんじづ"
         ],
         "correct": 0,
-        "explanation": "「先日」の正しい読み方は【せんじつ】です。（意味：）",
+        "explanation": "「先日」の正しい読み方は【せんじつ】です。",
         "translationEn": "I met him the other day.",
         "id": "n3-v-0169",
         "level": "N3",
@@ -20969,7 +20969,7 @@ window.JLPT_QUESTIONS_DATA = {
           "つづき"
         ],
         "correct": 3,
-        "explanation": "「続き」の正しい読み方は【つづき】です。（意味：）",
+        "explanation": "「続き」の正しい読み方は【つづき】です。",
         "translationEn": "When it rains, it pours.",
         "id": "n3-v-0172",
         "level": "N3",
@@ -21003,7 +21003,7 @@ window.JLPT_QUESTIONS_DATA = {
           "組む"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【救助】（きゅうじょ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【救助】（きゅうじょ）です。",
         "translationEn": "The whole crew was saved.",
         "id": "n3-v-0174",
         "level": "N3",
@@ -21020,7 +21020,7 @@ window.JLPT_QUESTIONS_DATA = {
           "たいり"
         ],
         "correct": 2,
-        "explanation": "「代理」の正しい読み方は【だいり】です。（意味：）",
+        "explanation": "「代理」の正しい読み方は【だいり】です。",
         "translationEn": "He substituted for his father.",
         "id": "n3-v-0175",
         "level": "N3",
@@ -21054,7 +21054,7 @@ window.JLPT_QUESTIONS_DATA = {
           "他人"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【邪魔】（じゃま：）です。",
+        "explanation": "文脈から最も自然で適切な語は【邪魔】（じゃま）です。",
         "translationEn": "It is in the way.",
         "id": "n3-v-0177",
         "level": "N3",
@@ -21071,7 +21071,7 @@ window.JLPT_QUESTIONS_DATA = {
           "こつせつ"
         ],
         "correct": 1,
-        "explanation": "「骨折」の正しい読み方は【こっせつ】です。（意味：）",
+        "explanation": "「骨折」の正しい読み方は【こっせつ】です。",
         "translationEn": "No bone was broken.",
         "id": "n3-v-0178",
         "level": "N3",
@@ -21105,7 +21105,7 @@ window.JLPT_QUESTIONS_DATA = {
           "理解"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【理解】（りかい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【理解】（りかい）です。",
         "translationEn": "I can understand it.",
         "id": "n3-v-0180",
         "level": "N3",
@@ -21122,7 +21122,7 @@ window.JLPT_QUESTIONS_DATA = {
           "じゅっぱつ"
         ],
         "correct": 0,
-        "explanation": "「出発」の正しい読み方は【しゅっぱつ】です。（意味：）",
+        "explanation": "「出発」の正しい読み方は【しゅっぱつ】です。",
         "translationEn": "Let's start early, shall we?",
         "id": "n3-v-0181",
         "level": "N3",
@@ -21156,7 +21156,7 @@ window.JLPT_QUESTIONS_DATA = {
           "受け取る"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【成功】（せいこう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【成功】（せいこう）です。",
         "translationEn": "He made it.",
         "id": "n3-v-0183",
         "level": "N3",
@@ -21173,7 +21173,7 @@ window.JLPT_QUESTIONS_DATA = {
           "であい"
         ],
         "correct": 3,
-        "explanation": "「出会い」の正しい読み方は【であい】です。（意味：）",
+        "explanation": "「出会い」の正しい読み方は【であい】です。",
         "translationEn": "I began a meeting with her.",
         "id": "n3-v-0184",
         "level": "N3",
@@ -21207,7 +21207,7 @@ window.JLPT_QUESTIONS_DATA = {
           "伸ばす"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【費用】（ひよう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【費用】（ひよう）です。",
         "translationEn": "It's a matter of cost.",
         "id": "n3-v-0186",
         "level": "N3",
@@ -21224,7 +21224,7 @@ window.JLPT_QUESTIONS_DATA = {
           "せんだく"
         ],
         "correct": 2,
-        "explanation": "「選択」の正しい読み方は【せんたく】です。（意味：）",
+        "explanation": "「選択」の正しい読み方は【せんたく】です。",
         "translationEn": "Tom made his choice.",
         "id": "n3-v-0187",
         "level": "N3",
@@ -21258,7 +21258,7 @@ window.JLPT_QUESTIONS_DATA = {
           "現場"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【共同】（きょうどう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【共同】（きょうどう）です。",
         "translationEn": "Everybody's business is nobody's business.",
         "id": "n3-v-0189",
         "level": "N3",
@@ -21275,7 +21275,7 @@ window.JLPT_QUESTIONS_DATA = {
           "つおがく"
         ],
         "correct": 1,
-        "explanation": "「通学」の正しい読み方は【つうがく】です。（意味：）",
+        "explanation": "「通学」の正しい読み方は【つうがく】です。",
         "translationEn": "He goes to school on foot.",
         "id": "n3-v-0190",
         "level": "N3",
@@ -21309,7 +21309,7 @@ window.JLPT_QUESTIONS_DATA = {
           "受け取る"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【受け取る】（うけとる：）です。",
+        "explanation": "文脈から最も自然で適切な語は【受け取る】（うけとる）です。",
         "translationEn": "Don't take it seriously.",
         "id": "n3-v-0192",
         "level": "N3",
@@ -21326,7 +21326,7 @@ window.JLPT_QUESTIONS_DATA = {
           "およぽす"
         ],
         "correct": 0,
-        "explanation": "「及ぼす」の正しい読み方は【およぼす】です。（意味：）",
+        "explanation": "「及ぼす」の正しい読み方は【およぼす】です。",
         "translationEn": "It will do harm to us.",
         "id": "n3-v-0193",
         "level": "N3",
@@ -21360,7 +21360,7 @@ window.JLPT_QUESTIONS_DATA = {
           "穏やか"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【伸ばす】（のばす：）です。",
+        "explanation": "文脈から最も自然で適切な語は【伸ばす】（のばす）です。",
         "translationEn": "We worked hard so as to increase our sales.",
         "id": "n3-v-0195",
         "level": "N3",
@@ -21377,7 +21377,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ひてい"
         ],
         "correct": 3,
-        "explanation": "「否定」の正しい読み方は【ひてい】です。（意味：）",
+        "explanation": "「否定」の正しい読み方は【ひてい】です。",
         "translationEn": "I don't deny it.",
         "id": "n3-v-0196",
         "level": "N3",
@@ -21411,7 +21411,7 @@ window.JLPT_QUESTIONS_DATA = {
           "生まれ"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【連想】（れんそう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【連想】（れんそう）です。",
         "translationEn": "Green is associated with grass.",
         "id": "n3-v-0198",
         "level": "N3",
@@ -21428,7 +21428,7 @@ window.JLPT_QUESTIONS_DATA = {
           "けっぜき"
         ],
         "correct": 2,
-        "explanation": "「欠席」の正しい読み方は【けっせき】です。（意味：）",
+        "explanation": "「欠席」の正しい読み方は【けっせき】です。",
         "translationEn": "I absented myself from the meeting.",
         "id": "n3-v-0199",
         "level": "N3",
@@ -21462,7 +21462,7 @@ window.JLPT_QUESTIONS_DATA = {
           "幸運"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【全体】（ぜんたい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【全体】（ぜんたい）です。",
         "translationEn": "The entire town was under water.",
         "id": "n3-v-0201",
         "level": "N3",
@@ -21479,7 +21479,7 @@ window.JLPT_QUESTIONS_DATA = {
           "いつか"
         ],
         "correct": 1,
-        "explanation": "「一家」の正しい読み方は【いっか】です。（意味：）",
+        "explanation": "「一家」の正しい読み方は【いっか】です。",
         "translationEn": "Next week a family will move in.",
         "id": "n3-v-0202",
         "level": "N3",
@@ -21513,7 +21513,7 @@ window.JLPT_QUESTIONS_DATA = {
           "更に"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【更に】（さらに：）です。",
+        "explanation": "文脈から最も自然で適切な語は【更に】（さらに）です。",
         "translationEn": "Do you have any further questions?",
         "id": "n3-v-0204",
         "level": "N3",
@@ -21530,7 +21530,7 @@ window.JLPT_QUESTIONS_DATA = {
           "おたやか"
         ],
         "correct": 0,
-        "explanation": "「穏やか」の正しい読み方は【おだやか】です。（意味：）",
+        "explanation": "「穏やか」の正しい読み方は【おだやか】です。",
         "translationEn": "The sea was calm.",
         "id": "n3-v-0205",
         "level": "N3",
@@ -21564,7 +21564,7 @@ window.JLPT_QUESTIONS_DATA = {
           "徹夜"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【育つ】（そだつ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【育つ】（そだつ）です。",
         "translationEn": "Plants are nourished by earth.",
         "id": "n3-v-0207",
         "level": "N3",
@@ -21581,7 +21581,7 @@ window.JLPT_QUESTIONS_DATA = {
           "きんよう"
         ],
         "correct": 3,
-        "explanation": "「金曜」の正しい読み方は【きんよう】です。（意味：）",
+        "explanation": "「金曜」の正しい読み方は【きんよう】です。",
         "translationEn": "How about Friday?",
         "id": "n3-v-0208",
         "level": "N3",
@@ -21615,7 +21615,7 @@ window.JLPT_QUESTIONS_DATA = {
           "下す"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【作法】（さほう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【作法】（さほう）です。",
         "translationEn": "He has rough manners.",
         "id": "n3-v-0210",
         "level": "N3",
@@ -21632,7 +21632,7 @@ window.JLPT_QUESTIONS_DATA = {
           "こぐばん"
         ],
         "correct": 2,
-        "explanation": "「黒板」の正しい読み方は【こくばん】です。（意味：）",
+        "explanation": "「黒板」の正しい読み方は【こくばん】です。",
         "translationEn": "Look at the blackboard.",
         "id": "n3-v-0211",
         "level": "N3",
@@ -21666,7 +21666,7 @@ window.JLPT_QUESTIONS_DATA = {
           "印象"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【向ける】（むける：）です。",
+        "explanation": "文脈から最も自然で適切な語は【向ける】（むける）です。",
         "translationEn": "Don't point your gun at me.",
         "id": "n3-v-0213",
         "level": "N3",
@@ -21683,7 +21683,7 @@ window.JLPT_QUESTIONS_DATA = {
           "どかい"
         ],
         "correct": 1,
-        "explanation": "「都会」の正しい読み方は【とかい】です。（意味：）",
+        "explanation": "「都会」の正しい読み方は【とかい】です。",
         "translationEn": "I live in the city.",
         "id": "n3-v-0214",
         "level": "N3",
@@ -21734,7 +21734,7 @@ window.JLPT_QUESTIONS_DATA = {
           "だきん"
         ],
         "correct": 0,
-        "explanation": "「代金」の正しい読み方は【だいきん】です。（意味：）",
+        "explanation": "「代金」の正しい読み方は【だいきん】です。",
         "translationEn": "Did you pay for those shoes?",
         "id": "n3-v-0217",
         "level": "N3",
@@ -21768,7 +21768,7 @@ window.JLPT_QUESTIONS_DATA = {
           "節約"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【旗】（はた：）です。",
+        "explanation": "文脈から最も自然で適切な語は【旗】（はた）です。",
         "translationEn": "He put up a flag.",
         "id": "n3-v-0219",
         "level": "N3",
@@ -21785,7 +21785,7 @@ window.JLPT_QUESTIONS_DATA = {
           "さいしゅう"
         ],
         "correct": 3,
-        "explanation": "「最終」の正しい読み方は【さいしゅう】です。（意味：）",
+        "explanation": "「最終」の正しい読み方は【さいしゅう】です。",
         "translationEn": "This decision is final.",
         "id": "n3-v-0220",
         "level": "N3",
@@ -21819,7 +21819,7 @@ window.JLPT_QUESTIONS_DATA = {
           "笑い"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【印象】（いんしょう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【印象】（いんしょう）です。",
         "translationEn": "First impressions matter.",
         "id": "n3-v-0222",
         "level": "N3",
@@ -21836,7 +21836,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ぞおか"
         ],
         "correct": 2,
-        "explanation": "「増加」の正しい読み方は【ぞうか】です。（意味：）",
+        "explanation": "「増加」の正しい読み方は【ぞうか】です。",
         "translationEn": "Crime is on the increase.",
         "id": "n3-v-0223",
         "level": "N3",
@@ -21870,7 +21870,7 @@ window.JLPT_QUESTIONS_DATA = {
           "移動"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【役】（やく：）です。",
+        "explanation": "文脈から最も自然で適切な語は【役】（やく）です。",
         "translationEn": "I'm in jail.",
         "id": "n3-v-0225",
         "level": "N3",
@@ -21887,7 +21887,7 @@ window.JLPT_QUESTIONS_DATA = {
           "きたぐ"
         ],
         "correct": 1,
-        "explanation": "「帰宅」の正しい読み方は【きたく】です。（意味：）",
+        "explanation": "「帰宅」の正しい読み方は【きたく】です。",
         "translationEn": "Go home quickly.",
         "id": "n3-v-0226",
         "level": "N3",
@@ -21921,7 +21921,7 @@ window.JLPT_QUESTIONS_DATA = {
           "幸い"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【幸い】（さいわい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【幸い】（さいわい）です。",
         "translationEn": "Fortunately, the weather was good.",
         "id": "n3-v-0228",
         "level": "N3",
@@ -21938,7 +21938,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ろおどう"
         ],
         "correct": 0,
-        "explanation": "「労働」の正しい読み方は【ろうどう】です。（意味：）",
+        "explanation": "「労働」の正しい読み方は【ろうどう】です。",
         "translationEn": "He is cut out for hard work.",
         "id": "n3-v-0229",
         "level": "N3",
@@ -21972,7 +21972,7 @@ window.JLPT_QUESTIONS_DATA = {
           "自然"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【皆】（みんな：）です。",
+        "explanation": "文脈から最も自然で適切な語は【皆】（みんな）です。",
         "translationEn": "Everybody laughed.",
         "id": "n3-v-0231",
         "level": "N3",
@@ -21989,7 +21989,7 @@ window.JLPT_QUESTIONS_DATA = {
           "せつやく"
         ],
         "correct": 3,
-        "explanation": "「節約」の正しい読み方は【せつやく】です。（意味：）",
+        "explanation": "「節約」の正しい読み方は【せつやく】です。",
         "translationEn": "I want to save money.",
         "id": "n3-v-0232",
         "level": "N3",
@@ -22023,7 +22023,7 @@ window.JLPT_QUESTIONS_DATA = {
           "母親"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【笑い】（わらい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【笑い】（わらい）です。",
         "translationEn": "Laughter is infectious.",
         "id": "n3-v-0234",
         "level": "N3",
@@ -22040,7 +22040,7 @@ window.JLPT_QUESTIONS_DATA = {
           "いど"
         ],
         "correct": 2,
-        "explanation": "「移動」の正しい読み方は【いどう】です。（意味：）",
+        "explanation": "「移動」の正しい読み方は【いどう】です。",
         "translationEn": "He moved the desk to the right.",
         "id": "n3-v-0235",
         "level": "N3",
@@ -22091,7 +22091,7 @@ window.JLPT_QUESTIONS_DATA = {
           "こがく"
         ],
         "correct": 1,
-        "explanation": "「語学」の正しい読み方は【ごがく】です。（意味：）",
+        "explanation": "「語学」の正しい読み方は【ごがく】です。",
         "translationEn": "I'm good at languages.",
         "id": "n3-v-0238",
         "level": "N3",
@@ -22125,7 +22125,7 @@ window.JLPT_QUESTIONS_DATA = {
           "狂う"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【狂う】（くるう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【狂う】（くるう）です。",
         "translationEn": "A miss is as good as a mile.",
         "id": "n3-v-0240",
         "level": "N3",
@@ -22142,7 +22142,7 @@ window.JLPT_QUESTIONS_DATA = {
           "けえい"
         ],
         "correct": 0,
-        "explanation": "「経営」の正しい読み方は【けいえい】です。（意味：）",
+        "explanation": "「経営」の正しい読み方は【けいえい】です。",
         "translationEn": "It's a family business.",
         "id": "n3-v-0241",
         "level": "N3",
@@ -22176,7 +22176,7 @@ window.JLPT_QUESTIONS_DATA = {
           "頂上"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【行動】（こうどう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【行動】（こうどう）です。",
         "translationEn": "He is a man of action.",
         "id": "n3-v-0243",
         "level": "N3",
@@ -22193,7 +22193,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ははおや"
         ],
         "correct": 3,
-        "explanation": "「母親」の正しい読み方は【ははおや】です。（意味：）",
+        "explanation": "「母親」の正しい読み方は【ははおや】です。",
         "translationEn": "I'm a mother.",
         "id": "n3-v-0244",
         "level": "N3",
@@ -22227,7 +22227,7 @@ window.JLPT_QUESTIONS_DATA = {
           "一種"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【食欲】（しょくよく：）です。",
+        "explanation": "文脈から最も自然で適切な語は【食欲】（しょくよく）です。",
         "translationEn": "He has a good appetite.",
         "id": "n3-v-0246",
         "level": "N3",
@@ -22244,7 +22244,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ゆか"
         ],
         "correct": 2,
-        "explanation": "「愉快」の正しい読み方は【ゆかい】です。（意味：）",
+        "explanation": "「愉快」の正しい読み方は【ゆかい】です。",
         "translationEn": "We're not amused.",
         "id": "n3-v-0247",
         "level": "N3",
@@ -22278,7 +22278,7 @@ window.JLPT_QUESTIONS_DATA = {
           "活気"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【居眠り】（いねむり：）です。",
+        "explanation": "文脈から最も自然で適切な語は【居眠り】（いねむり）です。",
         "translationEn": "He dozed off.",
         "id": "n3-v-0249",
         "level": "N3",
@@ -22295,7 +22295,7 @@ window.JLPT_QUESTIONS_DATA = {
           "こうせえ"
         ],
         "correct": 1,
-        "explanation": "「構成」の正しい読み方は【こうせい】です。（意味：）",
+        "explanation": "「構成」の正しい読み方は【こうせい】です。",
         "translationEn": "This novel consists of three parts.",
         "id": "n3-v-0250",
         "level": "N3",
@@ -22329,7 +22329,7 @@ window.JLPT_QUESTIONS_DATA = {
           "発行"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【発行】（はっこう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【発行】（はっこう）です。",
         "translationEn": "She went to apply for a replacement.",
         "id": "n3-v-0252",
         "level": "N3",
@@ -22346,7 +22346,7 @@ window.JLPT_QUESTIONS_DATA = {
           "たぢあがる"
         ],
         "correct": 0,
-        "explanation": "「立ち上がる」の正しい読み方は【たちあがる】です。（意味：）",
+        "explanation": "「立ち上がる」の正しい読み方は【たちあがる】です。",
         "translationEn": "Help me up.",
         "id": "n3-v-0253",
         "level": "N3",
@@ -22380,7 +22380,7 @@ window.JLPT_QUESTIONS_DATA = {
           "老人"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【物価】（ぶっか：）です。",
+        "explanation": "文脈から最も自然で適切な語は【物価】（ぶっか）です。",
         "translationEn": "The price rose.",
         "id": "n3-v-0255",
         "level": "N3",
@@ -22397,7 +22397,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ひょうばん"
         ],
         "correct": 3,
-        "explanation": "「評判」の正しい読み方は【ひょうばん】です。（意味：）",
+        "explanation": "「評判」の正しい読み方は【ひょうばん】です。",
         "translationEn": "He has a good reputation.",
         "id": "n3-v-0256",
         "level": "N3",
@@ -22431,7 +22431,7 @@ window.JLPT_QUESTIONS_DATA = {
           "老人"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【事】（こと：）です。",
+        "explanation": "文脈から最も自然で適切な語は【事】（こと）です。",
         "translationEn": "It's a difficult matter.",
         "id": "n3-v-0258",
         "level": "N3",
@@ -22448,7 +22448,7 @@ window.JLPT_QUESTIONS_DATA = {
           "いしゅ"
         ],
         "correct": 2,
-        "explanation": "「一種」の正しい読み方は【いっしゅ】です。（意味：）",
+        "explanation": "「一種」の正しい読み方は【いっしゅ】です。",
         "translationEn": "This is a condition caused by aging.",
         "id": "n3-v-0259",
         "level": "N3",
@@ -22482,7 +22482,7 @@ window.JLPT_QUESTIONS_DATA = {
           "一方"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【記録】（きろく：）です。",
+        "explanation": "文脈から最も自然で適切な語は【記録】（きろく）です。",
         "translationEn": "He has broken the record.",
         "id": "n3-v-0261",
         "level": "N3",
@@ -22499,7 +22499,7 @@ window.JLPT_QUESTIONS_DATA = {
           "かっぎ"
         ],
         "correct": 1,
-        "explanation": "「活気」の正しい読み方は【かっき】です。（意味：）",
+        "explanation": "「活気」の正しい読み方は【かっき】です。",
         "translationEn": "This town isn't lively.",
         "id": "n3-v-0262",
         "level": "N3",
@@ -22533,7 +22533,7 @@ window.JLPT_QUESTIONS_DATA = {
           "深刻"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【深刻】（しんこく：）です。",
+        "explanation": "文脈から最も自然で適切な語は【深刻】（しんこく）です。",
         "translationEn": "It is a serious problem.",
         "id": "n3-v-0264",
         "level": "N3",
@@ -22550,7 +22550,7 @@ window.JLPT_QUESTIONS_DATA = {
           "しょめい"
         ],
         "correct": 0,
-        "explanation": "「証明」の正しい読み方は【しょうめい】です。（意味：）",
+        "explanation": "「証明」の正しい読み方は【しょうめい】です。",
         "translationEn": "Can you prove it?",
         "id": "n3-v-0265",
         "level": "N3",
@@ -22601,7 +22601,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ろうじん"
         ],
         "correct": 3,
-        "explanation": "「老人」の正しい読み方は【ろうじん】です。（意味：）",
+        "explanation": "「老人」の正しい読み方は【ろうじん】です。",
         "translationEn": "The old man was run over by a car.",
         "id": "n3-v-0268",
         "level": "N3",
@@ -22652,7 +22652,7 @@ window.JLPT_QUESTIONS_DATA = {
           "じんぶづ"
         ],
         "correct": 2,
-        "explanation": "「人物」の正しい読み方は【じんぶつ】です。（意味：）",
+        "explanation": "「人物」の正しい読み方は【じんぶつ】です。",
         "translationEn": "He is a person of importance.",
         "id": "n3-v-0271",
         "level": "N3",
@@ -22686,7 +22686,7 @@ window.JLPT_QUESTIONS_DATA = {
           "解釈"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【一方】（いっぽう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【一方】（いっぽう）です。",
         "translationEn": "Prices go on rising.",
         "id": "n3-v-0273",
         "level": "N3",
@@ -22703,7 +22703,7 @@ window.JLPT_QUESTIONS_DATA = {
           "きの"
         ],
         "correct": 1,
-        "explanation": "「機能」の正しい読み方は【きのう】です。（意味：）",
+        "explanation": "「機能」の正しい読み方は【きのう】です。",
         "translationEn": "These are fully functional.",
         "id": "n3-v-0274",
         "level": "N3",
@@ -22731,13 +22731,13 @@ window.JLPT_QUESTIONS_DATA = {
         "categoryJa": "語彙・文脈規定",
         "question": "円高（　　）は大問題です。",
         "options": [
-          "自殺",
+          "計画",
           "入学",
           "思い出",
           "克服"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【克服】（こくふく：）です。",
+        "explanation": "文脈から最も自然で適切な語は【克服】（こくふく）です。",
         "translationEn": "How to overcome the high value of the yen is a big problem.",
         "id": "n3-v-0276",
         "level": "N3",
@@ -22754,7 +22754,7 @@ window.JLPT_QUESTIONS_DATA = {
           "いんよ"
         ],
         "correct": 0,
-        "explanation": "「引用」の正しい読み方は【いんよう】です。（意味：）",
+        "explanation": "「引用」の正しい読み方は【いんよう】です。",
         "translationEn": "Where is that quote from?",
         "id": "n3-v-0277",
         "level": "N3",
@@ -22805,7 +22805,7 @@ window.JLPT_QUESTIONS_DATA = {
           "じょうとう"
         ],
         "correct": 3,
-        "explanation": "「上等」の正しい読み方は【じょうとう】です。（意味：）",
+        "explanation": "「上等」の正しい読み方は【じょうとう】です。",
         "translationEn": "Bring it on!",
         "id": "n3-v-0280",
         "level": "N3",
@@ -22839,7 +22839,7 @@ window.JLPT_QUESTIONS_DATA = {
           "国境"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【区別】（くべつ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【区別】（くべつ）です。",
         "translationEn": "He cannot tell right from wrong.",
         "id": "n3-v-0282",
         "level": "N3",
@@ -22856,7 +22856,7 @@ window.JLPT_QUESTIONS_DATA = {
           "えりょう"
         ],
         "correct": 2,
-        "explanation": "「医療」の正しい読み方は【いりょう】です。（意味：）",
+        "explanation": "「医療」の正しい読み方は【いりょう】です。",
         "translationEn": "Can I use my medical insurance?",
         "id": "n3-v-0283",
         "level": "N3",
@@ -22890,7 +22890,7 @@ window.JLPT_QUESTIONS_DATA = {
           "心臓"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【予算】（よさん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【予算】（よさん）です。",
         "translationEn": "The budget passed the Upper House.",
         "id": "n3-v-0285",
         "level": "N3",
@@ -22941,7 +22941,7 @@ window.JLPT_QUESTIONS_DATA = {
           "入学"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【入学】（にゅうがく：）です。",
+        "explanation": "文脈から最も自然で適切な語は【入学】（にゅうがく）です。",
         "translationEn": "He bought his way into college.",
         "id": "n3-v-0288",
         "level": "N3",
@@ -22958,7 +22958,7 @@ window.JLPT_QUESTIONS_DATA = {
           "だじん"
         ],
         "correct": 0,
-        "explanation": "「大臣」の正しい読み方は【だいじん】です。（意味：）",
+        "explanation": "「大臣」の正しい読み方は【だいじん】です。",
         "translationEn": "He resigned from the Cabinet.",
         "id": "n3-v-0289",
         "level": "N3",
@@ -22992,7 +22992,7 @@ window.JLPT_QUESTIONS_DATA = {
           "腐る"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【加える】（くわえる：）です。",
+        "explanation": "文脈から最も自然で適切な語は【加える】（くわえる）です。",
         "translationEn": "He makes necessary changes.",
         "id": "n3-v-0291",
         "level": "N3",
@@ -23009,7 +23009,7 @@ window.JLPT_QUESTIONS_DATA = {
           "こっきょう"
         ],
         "correct": 3,
-        "explanation": "「国境」の正しい読み方は【こっきょう】です。（意味：）",
+        "explanation": "「国境」の正しい読み方は【こっきょう】です。",
         "translationEn": "Music is universal.",
         "id": "n3-v-0292",
         "level": "N3",
@@ -23043,7 +23043,7 @@ window.JLPT_QUESTIONS_DATA = {
           "話し合う"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【給料】（きゅうりょう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【給料】（きゅうりょう）です。",
         "translationEn": "What is your salary?",
         "id": "n3-v-0294",
         "level": "N3",
@@ -23060,7 +23060,7 @@ window.JLPT_QUESTIONS_DATA = {
           "たる"
         ],
         "correct": 2,
-        "explanation": "「至る」の正しい読み方は【いたる】です。（意味：）",
+        "explanation": "「至る」の正しい読み方は【いたる】です。",
         "translationEn": "This road goes to the park.",
         "id": "n3-v-0295",
         "level": "N3",
@@ -23094,7 +23094,7 @@ window.JLPT_QUESTIONS_DATA = {
           "命じる"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【注文】（ちゅうもん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【注文】（ちゅうもん）です。",
         "translationEn": "Did you order a book?",
         "id": "n3-v-0297",
         "level": "N3",
@@ -23111,7 +23111,7 @@ window.JLPT_QUESTIONS_DATA = {
           "よてん"
         ],
         "correct": 1,
-        "explanation": "「要点」の正しい読み方は【ようてん】です。（意味：）",
+        "explanation": "「要点」の正しい読み方は【ようてん】です。",
         "translationEn": "I made an abstract of a book.",
         "id": "n3-v-0298",
         "level": "N3",
@@ -23145,7 +23145,7 @@ window.JLPT_QUESTIONS_DATA = {
           "覚悟"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【覚悟】（かくご：）です。",
+        "explanation": "文脈から最も自然で適切な語は【覚悟】（かくご）です。",
         "translationEn": "Do or die.",
         "id": "n3-v-0300",
         "level": "N3",
@@ -23162,7 +23162,7 @@ window.JLPT_QUESTIONS_DATA = {
           "はなしあお"
         ],
         "correct": 0,
-        "explanation": "「話し合う」の正しい読み方は【はなしあう】です。（意味：）",
+        "explanation": "「話し合う」の正しい読み方は【はなしあう】です。",
         "translationEn": "I'll talk to Tom tomorrow.",
         "id": "n3-v-0301",
         "level": "N3",
@@ -23196,7 +23196,7 @@ window.JLPT_QUESTIONS_DATA = {
           "運転"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【発明】（はつめい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【発明】（はつめい）です。",
         "translationEn": "Necessity is the mother of invention.",
         "id": "n3-v-0303",
         "level": "N3",
@@ -23213,7 +23213,7 @@ window.JLPT_QUESTIONS_DATA = {
           "めいじる"
         ],
         "correct": 3,
-        "explanation": "「命じる」の正しい読み方は【めいじる】です。（意味：）",
+        "explanation": "「命じる」の正しい読み方は【めいじる】です。",
         "translationEn": "I order you to turn right.",
         "id": "n3-v-0304",
         "level": "N3",
@@ -23247,7 +23247,7 @@ window.JLPT_QUESTIONS_DATA = {
           "職業"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【読書】（どくしょ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【読書】（どくしょ）です。",
         "translationEn": "I went on reading.",
         "id": "n3-v-0306",
         "level": "N3",
@@ -23264,7 +23264,7 @@ window.JLPT_QUESTIONS_DATA = {
           "すぺて"
         ],
         "correct": 2,
-        "explanation": "「全て」の正しい読み方は【すべて】です。（意味：）",
+        "explanation": "「全て」の正しい読み方は【すべて】です。",
         "translationEn": "Every tide has its ebb.",
         "id": "n3-v-0307",
         "level": "N3",
@@ -23315,7 +23315,7 @@ window.JLPT_QUESTIONS_DATA = {
           "こんか"
         ],
         "correct": 1,
-        "explanation": "「今回」の正しい読み方は【こんかい】です。（意味：）",
+        "explanation": "「今回」の正しい読み方は【こんかい】です。",
         "translationEn": "I won't do it this time.",
         "id": "n3-v-0310",
         "level": "N3",
@@ -23349,7 +23349,7 @@ window.JLPT_QUESTIONS_DATA = {
           "痛み"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【痛み】（いたみ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【痛み】（いたみ）です。",
         "translationEn": "My heart's aching.",
         "id": "n3-v-0312",
         "level": "N3",
@@ -23366,7 +23366,7 @@ window.JLPT_QUESTIONS_DATA = {
           "んてん"
         ],
         "correct": 0,
-        "explanation": "「運転」の正しい読み方は【うんてん】です。（意味：）",
+        "explanation": "「運転」の正しい読み方は【うんてん】です。",
         "translationEn": "I can drive.",
         "id": "n3-v-0313",
         "level": "N3",
@@ -23400,7 +23400,7 @@ window.JLPT_QUESTIONS_DATA = {
           "不幸"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【神】（かみ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【神】（かみ）です。",
         "translationEn": "God is gay.",
         "id": "n3-v-0315",
         "level": "N3",
@@ -23417,7 +23417,7 @@ window.JLPT_QUESTIONS_DATA = {
           "しょくぎょう"
         ],
         "correct": 3,
-        "explanation": "「職業」の正しい読み方は【しょくぎょう】です。（意味：）",
+        "explanation": "「職業」の正しい読み方は【しょくぎょう】です。",
         "translationEn": "He is a doctor by profession.",
         "id": "n3-v-0316",
         "level": "N3",
@@ -23451,7 +23451,7 @@ window.JLPT_QUESTIONS_DATA = {
           "必死"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【生地】（きじ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【生地】（きじ）です。",
         "translationEn": "Knead the dough.",
         "id": "n3-v-0318",
         "level": "N3",
@@ -23468,7 +23468,7 @@ window.JLPT_QUESTIONS_DATA = {
           "きょぎ"
         ],
         "correct": 2,
-        "explanation": "「競技」の正しい読み方は【きょうぎ】です。（意味：）",
+        "explanation": "「競技」の正しい読み方は【きょうぎ】です。",
         "translationEn": "They participated in the team games.",
         "id": "n3-v-0319",
         "level": "N3",
@@ -23502,7 +23502,7 @@ window.JLPT_QUESTIONS_DATA = {
           "詳しい"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【近頃】（ちかごろ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【近頃】（ちかごろ）です。",
         "translationEn": "Beef is expensive nowadays.",
         "id": "n3-v-0321",
         "level": "N3",
@@ -23519,7 +23519,7 @@ window.JLPT_QUESTIONS_DATA = {
           "きた"
         ],
         "correct": 1,
-        "explanation": "「期待」の正しい読み方は【きたい】です。（意味：）",
+        "explanation": "「期待」の正しい読み方は【きたい】です。",
         "translationEn": "Don't hold your breath.",
         "id": "n3-v-0322",
         "level": "N3",
@@ -23570,7 +23570,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ふこ"
         ],
         "correct": 0,
-        "explanation": "「不幸」の正しい読み方は【ふこう】です。（意味：）",
+        "explanation": "「不幸」の正しい読み方は【ふこう】です。",
         "translationEn": "Misery loves company.",
         "id": "n3-v-0325",
         "level": "N3",
@@ -23604,7 +23604,7 @@ window.JLPT_QUESTIONS_DATA = {
           "予測"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【通過】（つうか：）です。",
+        "explanation": "文脈から最も自然で適切な語は【通過】（つうか）です。",
         "translationEn": "The car passed through a gate.",
         "id": "n3-v-0327",
         "level": "N3",
@@ -23621,7 +23621,7 @@ window.JLPT_QUESTIONS_DATA = {
           "じょうたい"
         ],
         "correct": 3,
-        "explanation": "「状態」の正しい読み方は【じょうたい】です。（意味：）",
+        "explanation": "「状態」の正しい読み方は【じょうたい】です。",
         "translationEn": "It's in peak condition.",
         "id": "n3-v-0328",
         "level": "N3",
@@ -23655,7 +23655,7 @@ window.JLPT_QUESTIONS_DATA = {
           "恐れる"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【必死】（ひっし：）です。",
+        "explanation": "文脈から最も自然で適切な語は【必死】（ひっし）です。",
         "translationEn": "He ran for his life.",
         "id": "n3-v-0330",
         "level": "N3",
@@ -23672,7 +23672,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ぶせぐ"
         ],
         "correct": 2,
-        "explanation": "「防ぐ」の正しい読み方は【ふせぐ】です。（意味：）",
+        "explanation": "「防ぐ」の正しい読み方は【ふせぐ】です。",
         "translationEn": "Salt preserves fish from spoilage.",
         "id": "n3-v-0331",
         "level": "N3",
@@ -23706,7 +23706,7 @@ window.JLPT_QUESTIONS_DATA = {
           "直接"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【単に】（たんに：）です。",
+        "explanation": "文脈から最も自然で適切な語は【単に】（たんに）です。",
         "translationEn": "It was easy to fix.",
         "id": "n3-v-0333",
         "level": "N3",
@@ -23723,7 +23723,7 @@ window.JLPT_QUESTIONS_DATA = {
           "こくこ"
         ],
         "correct": 1,
-        "explanation": "「国語」の正しい読み方は【こくご】です。（意味：）",
+        "explanation": "「国語」の正しい読み方は【こくご】です。",
         "translationEn": "I speak five languages.",
         "id": "n3-v-0334",
         "level": "N3",
@@ -23757,7 +23757,7 @@ window.JLPT_QUESTIONS_DATA = {
           "方向"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【方向】（ほうこう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【方向】（ほうこう）です。",
         "translationEn": "He has no sense of direction.",
         "id": "n3-v-0336",
         "level": "N3",
@@ -23774,7 +23774,7 @@ window.JLPT_QUESTIONS_DATA = {
           "よおす"
         ],
         "correct": 0,
-        "explanation": "「様子」の正しい読み方は【ようす】です。（意味：）",
+        "explanation": "「様子」の正しい読み方は【ようす】です。",
         "translationEn": "Go check on things.",
         "id": "n3-v-0337",
         "level": "N3",
@@ -23808,7 +23808,7 @@ window.JLPT_QUESTIONS_DATA = {
           "現れる"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【逆らう】（さからう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【逆らう】（さからう）です。",
         "translationEn": "Don't oppose him.",
         "id": "n3-v-0339",
         "level": "N3",
@@ -23825,7 +23825,7 @@ window.JLPT_QUESTIONS_DATA = {
           "しょうねん"
         ],
         "correct": 3,
-        "explanation": "「少年」の正しい読み方は【しょうねん】です。（意味：）",
+        "explanation": "「少年」の正しい読み方は【しょうねん】です。",
         "translationEn": "I am a boy.",
         "id": "n3-v-0340",
         "level": "N3",
@@ -23859,7 +23859,7 @@ window.JLPT_QUESTIONS_DATA = {
           "先ず"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【質】（しつ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【質】（しつ）です。",
         "translationEn": "Good question!",
         "id": "n3-v-0342",
         "level": "N3",
@@ -23876,7 +23876,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ぢょくせつ"
         ],
         "correct": 2,
-        "explanation": "「直接」の正しい読み方は【ちょくせつ】です。（意味：）",
+        "explanation": "「直接」の正しい読み方は【ちょくせつ】です。",
         "translationEn": "Tell Tom in person.",
         "id": "n3-v-0343",
         "level": "N3",
@@ -23910,7 +23910,7 @@ window.JLPT_QUESTIONS_DATA = {
           "大部分"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【好み】（このみ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【好み】（このみ）です。",
         "translationEn": "It's a question of personal taste.",
         "id": "n3-v-0345",
         "level": "N3",
@@ -23927,7 +23927,7 @@ window.JLPT_QUESTIONS_DATA = {
           "おおお"
         ],
         "correct": 1,
-        "explanation": "「覆う」の正しい読み方は【おおう】です。（意味：）",
+        "explanation": "「覆う」の正しい読み方は【おおう】です。",
         "translationEn": "Riches cover a multitude of woes.",
         "id": "n3-v-0346",
         "level": "N3",
@@ -23961,7 +23961,7 @@ window.JLPT_QUESTIONS_DATA = {
           "直ちに"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【直ちに】（ただちに：）です。",
+        "explanation": "文脈から最も自然で適切な語は【直ちに】（ただちに）です。",
         "translationEn": "Let it be done at once.",
         "id": "n3-v-0348",
         "level": "N3",
@@ -23978,7 +23978,7 @@ window.JLPT_QUESTIONS_DATA = {
           "だいへん"
         ],
         "correct": 0,
-        "explanation": "「大変」の正しい読み方は【たいへん】です。（意味：）",
+        "explanation": "「大変」の正しい読み方は【たいへん】です。",
         "translationEn": "I'm exhausted.",
         "id": "n3-v-0349",
         "level": "N3",
@@ -24012,7 +24012,7 @@ window.JLPT_QUESTIONS_DATA = {
           "事務"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【印刷】（いんさつ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【印刷】（いんさつ）です。",
         "translationEn": "I'll print it quickly.",
         "id": "n3-v-0351",
         "level": "N3",
@@ -24029,7 +24029,7 @@ window.JLPT_QUESTIONS_DATA = {
           "じゅうだい"
         ],
         "correct": 3,
-        "explanation": "「重大」の正しい読み方は【じゅうだい】です。（意味：）",
+        "explanation": "「重大」の正しい読み方は【じゅうだい】です。",
         "translationEn": "Marriage is a serious matter.",
         "id": "n3-v-0352",
         "level": "N3",
@@ -24063,7 +24063,7 @@ window.JLPT_QUESTIONS_DATA = {
           "納得"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【先ず】（まず：）です。",
+        "explanation": "文脈から最も自然で適切な語は【先ず】（まず）です。",
         "translationEn": "In the first place, we have to decide on the name.",
         "id": "n3-v-0354",
         "level": "N3",
@@ -24080,7 +24080,7 @@ window.JLPT_QUESTIONS_DATA = {
           "だぶぶん"
         ],
         "correct": 2,
-        "explanation": "「大部分」の正しい読み方は【だいぶぶん】です。（意味：）",
+        "explanation": "「大部分」の正しい読み方は【だいぶぶん】です。",
         "translationEn": "The responsibility was in large part mine.",
         "id": "n3-v-0355",
         "level": "N3",
@@ -24114,7 +24114,7 @@ window.JLPT_QUESTIONS_DATA = {
           "通り"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【居間】（いま：）です。",
+        "explanation": "文脈から最も自然で適切な語は【居間】（いま）です。",
         "translationEn": "Did you turn off the living room light?",
         "id": "n3-v-0357",
         "level": "N3",
@@ -24131,7 +24131,7 @@ window.JLPT_QUESTIONS_DATA = {
           "もちおげる"
         ],
         "correct": 1,
-        "explanation": "「持ち上げる」の正しい読み方は【もちあげる】です。（意味：）",
+        "explanation": "「持ち上げる」の正しい読み方は【もちあげる】です。",
         "translationEn": "Help me lift the package.",
         "id": "n3-v-0358",
         "level": "N3",
@@ -24165,7 +24165,7 @@ window.JLPT_QUESTIONS_DATA = {
           "異常"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【異常】（いじょう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【異常】（いじょう）です。",
         "translationEn": "Is everything all right?",
         "id": "n3-v-0360",
         "level": "N3",
@@ -24182,7 +24182,7 @@ window.JLPT_QUESTIONS_DATA = {
           "そうし"
         ],
         "correct": 0,
-        "explanation": "「掃除」の正しい読み方は【そうじ】です。（意味：）",
+        "explanation": "「掃除」の正しい読み方は【そうじ】です。",
         "translationEn": "It's time for spring cleaning.",
         "id": "n3-v-0361",
         "level": "N3",
@@ -24216,7 +24216,7 @@ window.JLPT_QUESTIONS_DATA = {
           "勘定"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【現在】（げんざい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【現在】（げんざい）です。",
         "translationEn": "What time is it now?",
         "id": "n3-v-0363",
         "level": "N3",
@@ -24233,7 +24233,7 @@ window.JLPT_QUESTIONS_DATA = {
           "じつは"
         ],
         "correct": 3,
-        "explanation": "「実は」の正しい読み方は【じつは】です。（意味：）",
+        "explanation": "「実は」の正しい読み方は【じつは】です。",
         "translationEn": "To tell you the truth, I'm bored.",
         "id": "n3-v-0364",
         "level": "N3",
@@ -24267,7 +24267,7 @@ window.JLPT_QUESTIONS_DATA = {
           "王様"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【癖】（くせ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【癖】（くせ）です。",
         "translationEn": "It has become habit.",
         "id": "n3-v-0366",
         "level": "N3",
@@ -24284,7 +24284,7 @@ window.JLPT_QUESTIONS_DATA = {
           "じじょお"
         ],
         "correct": 2,
-        "explanation": "「事情」の正しい読み方は【じじょう】です。（意味：）",
+        "explanation": "「事情」の正しい読み方は【じじょう】です。",
         "translationEn": "This is the case.",
         "id": "n3-v-0367",
         "level": "N3",
@@ -24318,7 +24318,7 @@ window.JLPT_QUESTIONS_DATA = {
           "予期"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【議論】（ぎろん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【議論】（ぎろん）です。",
         "translationEn": "Discussions are ongoing.",
         "id": "n3-v-0369",
         "level": "N3",
@@ -24335,7 +24335,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ゆき"
         ],
         "correct": 1,
-        "explanation": "「勇気」の正しい読み方は【ゆうき】です。（意味：）",
+        "explanation": "「勇気」の正しい読み方は【ゆうき】です。",
         "translationEn": "Be brave.",
         "id": "n3-v-0370",
         "level": "N3",
@@ -24369,7 +24369,7 @@ window.JLPT_QUESTIONS_DATA = {
           "外交"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【外交】（がいこう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【外交】（がいこう）です。",
         "translationEn": "Those words are mere diplomatic niceties.",
         "id": "n3-v-0372",
         "level": "N3",
@@ -24386,7 +24386,7 @@ window.JLPT_QUESTIONS_DATA = {
           "じどう"
         ],
         "correct": 0,
-        "explanation": "「指導」の正しい読み方は【しどう】です。（意味：）",
+        "explanation": "「指導」の正しい読み方は【しどう】です。",
         "translationEn": "He has a capacity for leadership.",
         "id": "n3-v-0373",
         "level": "N3",
@@ -24420,7 +24420,7 @@ window.JLPT_QUESTIONS_DATA = {
           "引っ張る"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【勘定】（かんじょう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【勘定】（かんじょう）です。",
         "translationEn": "Business is business.",
         "id": "n3-v-0375",
         "level": "N3",
@@ -24437,7 +24437,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ぐんたい"
         ],
         "correct": 3,
-        "explanation": "「軍隊」の正しい読み方は【ぐんたい】です。（意味：）",
+        "explanation": "「軍隊」の正しい読み方は【ぐんたい】です。",
         "translationEn": "He's in military service.",
         "id": "n3-v-0376",
         "level": "N3",
@@ -24471,7 +24471,7 @@ window.JLPT_QUESTIONS_DATA = {
           "恐ろしい"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【王様】（おうさま：）です。",
+        "explanation": "文脈から最も自然で適切な語は【王様】（おうさま）です。",
         "translationEn": "The king is naked!",
         "id": "n3-v-0378",
         "level": "N3",
@@ -24488,7 +24488,7 @@ window.JLPT_QUESTIONS_DATA = {
           "いとご"
         ],
         "correct": 2,
-        "explanation": "「従兄弟」の正しい読み方は【いとこ】です。（意味：）",
+        "explanation": "「従兄弟」の正しい読み方は【いとこ】です。",
         "translationEn": "I have three cousins.",
         "id": "n3-v-0379",
         "level": "N3",
@@ -24522,7 +24522,7 @@ window.JLPT_QUESTIONS_DATA = {
           "効果"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【地方】（ちほう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【地方】（ちほう）です。",
         "translationEn": "She is a local government officer.",
         "id": "n3-v-0381",
         "level": "N3",
@@ -24539,7 +24539,7 @@ window.JLPT_QUESTIONS_DATA = {
           "よぼう"
         ],
         "correct": 1,
-        "explanation": "「予報」の正しい読み方は【よほう】です。（意味：）",
+        "explanation": "「予報」の正しい読み方は【よほう】です。",
         "translationEn": "It snowed as was forecast.",
         "id": "n3-v-0382",
         "level": "N3",
@@ -24573,7 +24573,7 @@ window.JLPT_QUESTIONS_DATA = {
           "横切る"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【横切る】（よこぎる：）です。",
+        "explanation": "文脈から最も自然で適切な語は【横切る】（よこぎる）です。",
         "translationEn": "Don't cross the road.",
         "id": "n3-v-0384",
         "level": "N3",
@@ -24590,7 +24590,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ひつぱる"
         ],
         "correct": 0,
-        "explanation": "「引っ張る」の正しい読み方は【ひっぱる】です。（意味：）",
+        "explanation": "「引っ張る」の正しい読み方は【ひっぱる】です。",
         "translationEn": "We're going to pull it.",
         "id": "n3-v-0385",
         "level": "N3",
@@ -24624,7 +24624,7 @@ window.JLPT_QUESTIONS_DATA = {
           "実現"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【済ませる】（すませる：）です。",
+        "explanation": "文脈から最も自然で適切な語は【済ませる】（すませる）です。",
         "translationEn": "Can you do without an English dictionary?",
         "id": "n3-v-0387",
         "level": "N3",
@@ -24641,7 +24641,7 @@ window.JLPT_QUESTIONS_DATA = {
           "おそろしい"
         ],
         "correct": 3,
-        "explanation": "「恐ろしい」の正しい読み方は【おそろしい】です。（意味：）",
+        "explanation": "「恐ろしい」の正しい読み方は【おそろしい】です。",
         "translationEn": "Oh, how awful!",
         "id": "n3-v-0388",
         "level": "N3",
@@ -24675,7 +24675,7 @@ window.JLPT_QUESTIONS_DATA = {
           "夢中"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【効果】（こうか：）です。",
+        "explanation": "文脈から最も自然で適切な語は【効果】（こうか）です。",
         "translationEn": "The effect is the same.",
         "id": "n3-v-0390",
         "level": "N3",
@@ -24692,7 +24692,7 @@ window.JLPT_QUESTIONS_DATA = {
           "かがえる"
         ],
         "correct": 2,
-        "explanation": "「抱える」の正しい読み方は【かかえる】です。（意味：）",
+        "explanation": "「抱える」の正しい読み方は【かかえる】です。",
         "translationEn": "That adds a new dimension to our problem.",
         "id": "n3-v-0391",
         "level": "N3",
@@ -24726,7 +24726,7 @@ window.JLPT_QUESTIONS_DATA = {
           "酸素"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【残り】（のこり：）です。",
+        "explanation": "文脈から最も自然で適切な語は【残り】（のこり）です。",
         "translationEn": "Keep the rest for yourself.",
         "id": "n3-v-0393",
         "level": "N3",
@@ -24743,7 +24743,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ちょうぎ"
         ],
         "correct": 1,
-        "explanation": "「長期」の正しい読み方は【ちょうき】です。（意味：）",
+        "explanation": "「長期」の正しい読み方は【ちょうき】です。",
         "translationEn": "Deposits on long-term leases.",
         "id": "n3-v-0394",
         "level": "N3",
@@ -24754,7 +24754,7 @@ window.JLPT_QUESTIONS_DATA = {
         "categoryJa": "漢字の表記",
         "question": "夢が<u>じつげん</u>した。",
         "options": [
-          "犯人",
+          "発見",
           "集中",
           "実現",
           "夢中"
@@ -24777,7 +24777,7 @@ window.JLPT_QUESTIONS_DATA = {
           "衛星"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【衛星】（えいせい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【衛星】（えいせい）です。",
         "translationEn": "The moon is the Earth's satellite.",
         "id": "n3-v-0396",
         "level": "N3",
@@ -24794,7 +24794,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ねっじん"
         ],
         "correct": 0,
-        "explanation": "「熱心」の正しい読み方は【ねっしん】です。（意味：）",
+        "explanation": "「熱心」の正しい読み方は【ねっしん】です。",
         "translationEn": "You really study hard!",
         "id": "n3-v-0397",
         "level": "N3",
@@ -24828,7 +24828,7 @@ window.JLPT_QUESTIONS_DATA = {
           "論じる"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【占める】（しめる：）です。",
+        "explanation": "文脈から最も自然で適切な語は【占める】（しめる）です。",
         "translationEn": "A third party makes off with the profits.",
         "id": "n3-v-0399",
         "level": "N3",
@@ -24879,7 +24879,7 @@ window.JLPT_QUESTIONS_DATA = {
           "失望"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【夢中】（むちゅう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【夢中】（むちゅう）です。",
         "translationEn": "I'm crazy about him!",
         "id": "n3-v-0402",
         "level": "N3",
@@ -24896,7 +24896,7 @@ window.JLPT_QUESTIONS_DATA = {
           "はたげ"
         ],
         "correct": 2,
-        "explanation": "「畑」の正しい読み方は【はたけ】です。（意味：）",
+        "explanation": "「畑」の正しい読み方は【はたけ】です。",
         "translationEn": "He has had a long teaching career.",
         "id": "n3-v-0403",
         "level": "N3",
@@ -24930,7 +24930,7 @@ window.JLPT_QUESTIONS_DATA = {
           "急速"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【怠ける】（なまける：）です。",
+        "explanation": "文脈から最も自然で適切な語は【怠ける】（なまける）です。",
         "translationEn": "He is inclined to be lazy.",
         "id": "n3-v-0405",
         "level": "N3",
@@ -24947,7 +24947,7 @@ window.JLPT_QUESTIONS_DATA = {
           "えええん"
         ],
         "correct": 1,
-        "explanation": "「永遠」の正しい読み方は【えいえん】です。（意味：）",
+        "explanation": "「永遠」の正しい読み方は【えいえん】です。",
         "translationEn": "I'll love you forever.",
         "id": "n3-v-0406",
         "level": "N3",
@@ -24981,7 +24981,7 @@ window.JLPT_QUESTIONS_DATA = {
           "奪う"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【奪う】（うばう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【奪う】（うばう）です。",
         "translationEn": "Machinery robs work of creative interest.",
         "id": "n3-v-0408",
         "level": "N3",
@@ -24998,7 +24998,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ひひょお"
         ],
         "correct": 0,
-        "explanation": "「批評」の正しい読み方は【ひひょう】です。（意味：）",
+        "explanation": "「批評」の正しい読み方は【ひひょう】です。",
         "translationEn": "He criticizes a book recently published.",
         "id": "n3-v-0409",
         "level": "N3",
@@ -25032,7 +25032,7 @@ window.JLPT_QUESTIONS_DATA = {
           "貧しい"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【人類】（じんるい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【人類】（じんるい）です。",
         "translationEn": "Half the species are woman.",
         "id": "n3-v-0411",
         "level": "N3",
@@ -25049,7 +25049,7 @@ window.JLPT_QUESTIONS_DATA = {
           "たいら"
         ],
         "correct": 3,
-        "explanation": "「平ら」の正しい読み方は【たいら】です。（意味：）",
+        "explanation": "「平ら」の正しい読み方は【たいら】です。",
         "translationEn": "Please relax your sitting position and feel free to stretch your legs.",
         "id": "n3-v-0412",
         "level": "N3",
@@ -25083,7 +25083,7 @@ window.JLPT_QUESTIONS_DATA = {
           "適度"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【一言】（ひとこと：）です。",
+        "explanation": "文脈から最も自然で適切な語は【一言】（ひとこと）です。",
         "translationEn": "Let me say.",
         "id": "n3-v-0414",
         "level": "N3",
@@ -25100,7 +25100,7 @@ window.JLPT_QUESTIONS_DATA = {
           "じばい"
         ],
         "correct": 2,
-        "explanation": "「芝居」の正しい読み方は【しばい】です。（意味：）",
+        "explanation": "「芝居」の正しい読み方は【しばい】です。",
         "translationEn": "His play was a hit.",
         "id": "n3-v-0415",
         "level": "N3",
@@ -25134,7 +25134,7 @@ window.JLPT_QUESTIONS_DATA = {
           "税金"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【代表】（だいひょう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【代表】（だいひょう）です。",
         "translationEn": "He was constituted representative of the party.",
         "id": "n3-v-0417",
         "level": "N3",
@@ -25151,7 +25151,7 @@ window.JLPT_QUESTIONS_DATA = {
           "がいぜん"
         ],
         "correct": 1,
-        "explanation": "「改善」の正しい読み方は【かいぜん】です。（意味：）",
+        "explanation": "「改善」の正しい読み方は【かいぜん】です。",
         "translationEn": "The situation is still capable of improvement.",
         "id": "n3-v-0418",
         "level": "N3",
@@ -25185,7 +25185,7 @@ window.JLPT_QUESTIONS_DATA = {
           "一般"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【一般】（いっぱん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【一般】（いっぱん）です。",
         "translationEn": "It's common knowledge.",
         "id": "n3-v-0420",
         "level": "N3",
@@ -25202,7 +25202,7 @@ window.JLPT_QUESTIONS_DATA = {
           "びょお"
         ],
         "correct": 0,
-        "explanation": "「秒」の正しい読み方は【びょう】です。（意味：）",
+        "explanation": "「秒」の正しい読み方は【びょう】です。",
         "translationEn": "A minute has sixty seconds.",
         "id": "n3-v-0421",
         "level": "N3",
@@ -25236,7 +25236,7 @@ window.JLPT_QUESTIONS_DATA = {
           "家事"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【無し】（なし：）です。",
+        "explanation": "文脈から最も自然で適切な語は【無し】（なし）です。",
         "translationEn": "Have you forgotten anything?",
         "id": "n3-v-0423",
         "level": "N3",
@@ -25253,7 +25253,7 @@ window.JLPT_QUESTIONS_DATA = {
           "はずす"
         ],
         "correct": 3,
-        "explanation": "「外す」の正しい読み方は【はずす】です。（意味：）",
+        "explanation": "「外す」の正しい読み方は【はずす】です。",
         "translationEn": "This is strictly between us.",
         "id": "n3-v-0424",
         "level": "N3",
@@ -25287,7 +25287,7 @@ window.JLPT_QUESTIONS_DATA = {
           "人混み"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【駐車】（ちゅうしゃ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【駐車】（ちゅうしゃ）です。",
         "translationEn": "Is there a car park?",
         "id": "n3-v-0426",
         "level": "N3",
@@ -25304,7 +25304,7 @@ window.JLPT_QUESTIONS_DATA = {
           "てきと"
         ],
         "correct": 2,
-        "explanation": "「適度」の正しい読み方は【てきど】です。（意味：）",
+        "explanation": "「適度」の正しい読み方は【てきど】です。",
         "translationEn": "Moderate exercise will do you good.",
         "id": "n3-v-0427",
         "level": "N3",
@@ -25338,7 +25338,7 @@ window.JLPT_QUESTIONS_DATA = {
           "経由"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【表面】（ひょうめん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【表面】（ひょうめん）です。",
         "translationEn": "He stood on the surface of the moon.",
         "id": "n3-v-0429",
         "level": "N3",
@@ -25355,7 +25355,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ぜえきん"
         ],
         "correct": 1,
-        "explanation": "「税金」の正しい読み方は【ぜいきん】です。（意味：）",
+        "explanation": "「税金」の正しい読み方は【ぜいきん】です。",
         "translationEn": "Taxation is based on income.",
         "id": "n3-v-0430",
         "level": "N3",
@@ -25389,7 +25389,7 @@ window.JLPT_QUESTIONS_DATA = {
           "個人"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【個人】（こじん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【個人】（こじん）です。",
         "translationEn": "Society consists of individuals.",
         "id": "n3-v-0432",
         "level": "N3",
@@ -25406,7 +25406,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ぎちょ"
         ],
         "correct": 0,
-        "explanation": "「議長」の正しい読み方は【ぎちょう】です。（意味：）",
+        "explanation": "「議長」の正しい読み方は【ぎちょう】です。",
         "translationEn": "He acted as chairman.",
         "id": "n3-v-0433",
         "level": "N3",
@@ -25440,7 +25440,7 @@ window.JLPT_QUESTIONS_DATA = {
           "暮らし"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【人混み】（ひとごみ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【人混み】（ひとごみ）です。",
         "translationEn": "I met him in the crowd.",
         "id": "n3-v-0435",
         "level": "N3",
@@ -25457,7 +25457,7 @@ window.JLPT_QUESTIONS_DATA = {
           "とおりすぎる"
         ],
         "correct": 3,
-        "explanation": "「通り過ぎる」の正しい読み方は【とおりすぎる】です。（意味：）",
+        "explanation": "「通り過ぎる」の正しい読み方は【とおりすぎる】です。",
         "translationEn": "She didn't pass me without speaking to me.",
         "id": "n3-v-0436",
         "level": "N3",
@@ -25491,7 +25491,7 @@ window.JLPT_QUESTIONS_DATA = {
           "登山"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【経由】（けいゆ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【経由】（けいゆ）です。",
         "translationEn": "Where does it stop over?",
         "id": "n3-v-0438",
         "level": "N3",
@@ -25508,7 +25508,7 @@ window.JLPT_QUESTIONS_DATA = {
           "がくじゃ"
         ],
         "correct": 2,
-        "explanation": "「学者」の正しい読み方は【がくしゃ】です。（意味：）",
+        "explanation": "「学者」の正しい読み方は【がくしゃ】です。",
         "translationEn": "He is a physicist.",
         "id": "n3-v-0439",
         "level": "N3",
@@ -25542,7 +25542,7 @@ window.JLPT_QUESTIONS_DATA = {
           "収める"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【暮らし】（くらし：）です。",
+        "explanation": "文脈から最も自然で適切な語は【暮らし】（くらし）です。",
         "translationEn": "It looks like a nice place to live.",
         "id": "n3-v-0441",
         "level": "N3",
@@ -25559,7 +25559,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ごしょう"
         ],
         "correct": 1,
-        "explanation": "「故障」の正しい読み方は【こしょう】です。（意味：）",
+        "explanation": "「故障」の正しい読み方は【こしょう】です。",
         "translationEn": "My TV has broken down.",
         "id": "n3-v-0442",
         "level": "N3",
@@ -25593,7 +25593,7 @@ window.JLPT_QUESTIONS_DATA = {
           "書物"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【書物】（しょもつ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【書物】（しょもつ）です。",
         "translationEn": "Books add to the pleasures of life.",
         "id": "n3-v-0444",
         "level": "N3",
@@ -25610,7 +25610,7 @@ window.JLPT_QUESTIONS_DATA = {
           "しんちょお"
         ],
         "correct": 0,
-        "explanation": "「慎重」の正しい読み方は【しんちょう】です。（意味：）",
+        "explanation": "「慎重」の正しい読み方は【しんちょう】です。",
         "translationEn": "He is a careful player.",
         "id": "n3-v-0445",
         "level": "N3",
@@ -25644,7 +25644,7 @@ window.JLPT_QUESTIONS_DATA = {
           "検討"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【参考】（さんこう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【参考】（さんこう）です。",
         "translationEn": "For your information.",
         "id": "n3-v-0447",
         "level": "N3",
@@ -25661,7 +25661,7 @@ window.JLPT_QUESTIONS_DATA = {
           "けいき"
         ],
         "correct": 3,
-        "explanation": "「景気」の正しい読み方は【けいき】です。（意味：）",
+        "explanation": "「景気」の正しい読み方は【けいき】です。",
         "translationEn": "How goes it?",
         "id": "n3-v-0448",
         "level": "N3",
@@ -25695,7 +25695,7 @@ window.JLPT_QUESTIONS_DATA = {
           "奨学金"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【悲劇】（ひげき：）です。",
+        "explanation": "文脈から最も自然で適切な語は【悲劇】（ひげき）です。",
         "translationEn": "Tragedy fell over the town.",
         "id": "n3-v-0450",
         "level": "N3",
@@ -25712,7 +25712,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ぎんちょう"
         ],
         "correct": 2,
-        "explanation": "「緊張」の正しい読み方は【きんちょう】です。（意味：）",
+        "explanation": "「緊張」の正しい読み方は【きんちょう】です。",
         "translationEn": "Are you nervous?",
         "id": "n3-v-0451",
         "level": "N3",
@@ -25746,7 +25746,7 @@ window.JLPT_QUESTIONS_DATA = {
           "穀物"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【幾つ】（いくつ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【幾つ】（いくつ）です。",
         "translationEn": "How old are you?",
         "id": "n3-v-0453",
         "level": "N3",
@@ -25763,7 +25763,7 @@ window.JLPT_QUESTIONS_DATA = {
           "じゅんちょお"
         ],
         "correct": 1,
-        "explanation": "「順調」の正しい読み方は【じゅんちょう】です。（意味：）",
+        "explanation": "「順調」の正しい読み方は【じゅんちょう】です。",
         "translationEn": "Everything is all right.",
         "id": "n3-v-0454",
         "level": "N3",
@@ -25797,7 +25797,7 @@ window.JLPT_QUESTIONS_DATA = {
           "議員"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【議員】（ぎいん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【議員】（ぎいん）です。",
         "translationEn": "He is in the House.",
         "id": "n3-v-0456",
         "level": "N3",
@@ -25814,7 +25814,7 @@ window.JLPT_QUESTIONS_DATA = {
           "げんとう"
         ],
         "correct": 0,
-        "explanation": "「検討」の正しい読み方は【けんとう】です。（意味：）",
+        "explanation": "「検討」の正しい読み方は【けんとう】です。",
         "translationEn": "That's under consideration.",
         "id": "n3-v-0457",
         "level": "N3",
@@ -25848,7 +25848,7 @@ window.JLPT_QUESTIONS_DATA = {
           "依頼"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【上達】（じょうたつ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【上達】（じょうたつ）です。",
         "translationEn": "Your English has really improved.",
         "id": "n3-v-0459",
         "level": "N3",
@@ -25865,7 +25865,7 @@ window.JLPT_QUESTIONS_DATA = {
           "しょうひ"
         ],
         "correct": 3,
-        "explanation": "「消費」の正しい読み方は【しょうひ】です。（意味：）",
+        "explanation": "「消費」の正しい読み方は【しょうひ】です。",
         "translationEn": "The price includes the consumption tax.",
         "id": "n3-v-0460",
         "level": "N3",
@@ -25899,7 +25899,7 @@ window.JLPT_QUESTIONS_DATA = {
           "大家"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【適用】（てきよう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【適用】（てきよう）です。",
         "translationEn": "This method is of wide application.",
         "id": "n3-v-0462",
         "level": "N3",
@@ -25916,7 +25916,7 @@ window.JLPT_QUESTIONS_DATA = {
           "しょうがぐきん"
         ],
         "correct": 2,
-        "explanation": "「奨学金」の正しい読み方は【しょうがくきん】です。（意味：）",
+        "explanation": "「奨学金」の正しい読み方は【しょうがくきん】です。",
         "translationEn": "I got a grant for my tuition.",
         "id": "n3-v-0463",
         "level": "N3",
@@ -25950,7 +25950,7 @@ window.JLPT_QUESTIONS_DATA = {
           "資源"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【穀物】（こくもつ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【穀物】（こくもつ）です。",
         "translationEn": "He deals in grain.",
         "id": "n3-v-0465",
         "level": "N3",
@@ -25967,7 +25967,7 @@ window.JLPT_QUESTIONS_DATA = {
           "えわば"
         ],
         "correct": 1,
-        "explanation": "「言わば」の正しい読み方は【いわば】です。（意味：）",
+        "explanation": "「言わば」の正しい読み方は【いわば】です。",
         "translationEn": "That old man is, so to speak, a walking dictionary.",
         "id": "n3-v-0466",
         "level": "N3",
@@ -26001,7 +26001,7 @@ window.JLPT_QUESTIONS_DATA = {
           "警告"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【警告】（けいこく：）です。",
+        "explanation": "文脈から最も自然で適切な語は【警告】（けいこく）です。",
         "translationEn": "Thank you for your warning.",
         "id": "n3-v-0468",
         "level": "N3",
@@ -26018,7 +26018,7 @@ window.JLPT_QUESTIONS_DATA = {
           "しょるえ"
         ],
         "correct": 0,
-        "explanation": "「書類」の正しい読み方は【しょるい】です。（意味：）",
+        "explanation": "「書類」の正しい読み方は【しょるい】です。",
         "translationEn": "I attached my signature to the document.",
         "id": "n3-v-0469",
         "level": "N3",
@@ -26052,7 +26052,7 @@ window.JLPT_QUESTIONS_DATA = {
           "相手"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【溺れる】（おぼれる：）です。",
+        "explanation": "文脈から最も自然で適切な語は【溺れる】（おぼれる）です。",
         "translationEn": "Drowning men clutch at straws.",
         "id": "n3-v-0471",
         "level": "N3",
@@ -26069,7 +26069,7 @@ window.JLPT_QUESTIONS_DATA = {
           "いらい"
         ],
         "correct": 3,
-        "explanation": "「依頼」の正しい読み方は【いらい】です。（意味：）",
+        "explanation": "「依頼」の正しい読み方は【いらい】です。",
         "translationEn": "She turned down my request.",
         "id": "n3-v-0472",
         "level": "N3",
@@ -26103,7 +26103,7 @@ window.JLPT_QUESTIONS_DATA = {
           "信仰"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【手伝い】（てつだい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【手伝い】（てつだい）です。",
         "translationEn": "We'll help you.",
         "id": "n3-v-0474",
         "level": "N3",
@@ -26120,7 +26120,7 @@ window.JLPT_QUESTIONS_DATA = {
           "がいてき"
         ],
         "correct": 2,
-        "explanation": "「快適」の正しい読み方は【かいてき】です。（意味：）",
+        "explanation": "「快適」の正しい読み方は【かいてき】です。",
         "translationEn": "I really enjoy the climate.",
         "id": "n3-v-0475",
         "level": "N3",
@@ -26154,7 +26154,7 @@ window.JLPT_QUESTIONS_DATA = {
           "無事"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【順番】（じゅんばん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【順番】（じゅんばん）です。",
         "translationEn": "At last, my turn came.",
         "id": "n3-v-0477",
         "level": "N3",
@@ -26171,7 +26171,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ちゅ"
         ],
         "correct": 1,
-        "explanation": "「中」の正しい読み方は【ちゅう】です。（意味：）",
+        "explanation": "「中」の正しい読み方は【ちゅう】です。",
         "translationEn": "I'm talking on the phone.",
         "id": "n3-v-0478",
         "level": "N3",
@@ -26205,7 +26205,7 @@ window.JLPT_QUESTIONS_DATA = {
           "跡"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【跡】（あと：）です。",
+        "explanation": "文脈から最も自然で適切な語は【跡】（あと）です。",
         "translationEn": "I found some footprints.",
         "id": "n3-v-0480",
         "level": "N3",
@@ -26222,7 +26222,7 @@ window.JLPT_QUESTIONS_DATA = {
           "つばざ"
         ],
         "correct": 0,
-        "explanation": "「翼」の正しい読み方は【つばさ】です。（意味：）",
+        "explanation": "「翼」の正しい読み方は【つばさ】です。",
         "translationEn": "Birds fly with their wings.",
         "id": "n3-v-0481",
         "level": "N3",
@@ -26256,7 +26256,7 @@ window.JLPT_QUESTIONS_DATA = {
           "閉じる"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【安定】（あんてい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【安定】（あんてい）です。",
         "translationEn": "This tooth is wobbly.",
         "id": "n3-v-0483",
         "level": "N3",
@@ -26273,7 +26273,7 @@ window.JLPT_QUESTIONS_DATA = {
           "どうよう"
         ],
         "correct": 3,
-        "explanation": "「同様」の正しい読み方は【どうよう】です。（意味：）",
+        "explanation": "「同様」の正しい読み方は【どうよう】です。",
         "translationEn": "This car is as good as new.",
         "id": "n3-v-0484",
         "level": "N3",
@@ -26307,7 +26307,7 @@ window.JLPT_QUESTIONS_DATA = {
           "よろしく"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【行儀】（ぎょうぎ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【行儀】（ぎょうぎ）です。",
         "translationEn": "Behave yourself.",
         "id": "n3-v-0486",
         "level": "N3",
@@ -26324,7 +26324,7 @@ window.JLPT_QUESTIONS_DATA = {
           "とうし"
         ],
         "correct": 2,
-        "explanation": "「動詞」の正しい読み方は【どうし】です。（意味：）",
+        "explanation": "「動詞」の正しい読み方は【どうし】です。",
         "translationEn": "It's a transitive verb.",
         "id": "n3-v-0487",
         "level": "N3",
@@ -26358,7 +26358,7 @@ window.JLPT_QUESTIONS_DATA = {
           "屋根"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【莫大】（ばくだい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【莫大】（ばくだい）です。",
         "translationEn": "He accumulated a large fortune.",
         "id": "n3-v-0489",
         "level": "N3",
@@ -26375,7 +26375,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ちゅおこ"
         ],
         "correct": 1,
-        "explanation": "「中古」の正しい読み方は【ちゅうこ】です。（意味：）",
+        "explanation": "「中古」の正しい読み方は【ちゅうこ】です。",
         "translationEn": "My car is a used one.",
         "id": "n3-v-0490",
         "level": "N3",
@@ -26426,7 +26426,7 @@ window.JLPT_QUESTIONS_DATA = {
           "せちょう"
         ],
         "correct": 0,
-        "explanation": "「成長」の正しい読み方は【せいちょう】です。（意味：）",
+        "explanation": "「成長」の正しい読み方は【せいちょう】です。",
         "translationEn": "Children grow very quickly.",
         "id": "n3-v-0493",
         "level": "N3",
@@ -26460,7 +26460,7 @@ window.JLPT_QUESTIONS_DATA = {
           "心理"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【閉じる】（とじる：）です。",
+        "explanation": "文脈から最も自然で適切な語は【閉じる】（とじる）です。",
         "translationEn": "The story ends with his death.",
         "id": "n3-v-0495",
         "level": "N3",
@@ -26477,7 +26477,7 @@ window.JLPT_QUESTIONS_DATA = {
           "わだい"
         ],
         "correct": 3,
-        "explanation": "「話題」の正しい読み方は【わだい】です。（意味：）",
+        "explanation": "「話題」の正しい読み方は【わだい】です。",
         "translationEn": "Let's change the topic.",
         "id": "n3-v-0496",
         "level": "N3",
@@ -26511,7 +26511,7 @@ window.JLPT_QUESTIONS_DATA = {
           "男子"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【図】（ず：）です。",
+        "explanation": "文脈から最も自然で適切な語は【図】（ず）です。",
         "translationEn": "Is that it?",
         "id": "n3-v-0498",
         "level": "N3",
@@ -26528,7 +26528,7 @@ window.JLPT_QUESTIONS_DATA = {
           "したかう"
         ],
         "correct": 2,
-        "explanation": "「従う」の正しい読み方は【したがう】です。（意味：）",
+        "explanation": "「従う」の正しい読み方は【したがう】です。",
         "translationEn": "The child followeth the womb.",
         "id": "n3-v-0499",
         "level": "N3",
@@ -28365,7 +28365,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【コミュニケーションの多様化】\nリモートワークの定着により、テキストチャットやビデオ通話を用いたコミュニケーションが日常となった。対面とは異なり感情が伝わりにくい側面があるため、丁寧な表現やリアクションを心がけることが円滑な協働に不可欠である。",
-        "question": "次の文章を読んで、後の問いに答えなさい。\\n\\n最近は、買い物に行くときに自分のバッグを持っていく人が増えました。店のプラスチックの袋を使わないことで、ごみを減らすことができるからです。私も先週から、小さくて軽いバッグをいつもかばんの中に入れています。最初は忘れることもありましたが、今ではすっかり慣れました。\\n\\n問い：この人は先週から何をしていますか。",
+        "question": "次の文章を読んで、後の問いに答えなさい。\n\n最近は、買い物に行くときに自分のバッグを持っていく人が増えました。店のプラスチックの袋を使わないことで、ごみを減らすことができるからです。私も先週から、小さくて軽いバッグをいつもかばんの中に入れています。最初は忘れることもありましたが、今ではすっかり慣れました。\n\n問い：この人は先週から何をしていますか。",
         "options": [
           "店で新しいかばんを買うこと",
           "買い物用のバッグを持ち歩くこと",
@@ -28377,7 +28377,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n3-g-0102",
         "level": "N3",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n<ruby>最近<rt>さいきん</rt></ruby>は、<ruby>買い物<rt>かいもの</rt></ruby>に<ruby>行<rt>い</rt></ruby>くときに<ruby>自分<rt>じぶん</rt></ruby>のバッグを<ruby>持<rt>も</rt></ruby>っていく<ruby>人<rt>ひと</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>えました。<ruby>店<rt>みせ</rt></ruby>のプラスチックの<ruby>袋<rt>ふくろ</rt></ruby>を<ruby>使<rt>つか</rt></ruby>わないことで、ごみを<ruby>減<rt>へ</rt></ruby>らすことができるからです。<ruby>私<rt>わたし</rt></ruby>も<ruby>先週<rt>せんしゅう</rt></ruby>から、<ruby>小<rt>ちい</rt></ruby>さくて<ruby>軽<rt>かる</rt></ruby>いバッグをいつもかばんの<ruby>中<rt>なか</rt></ruby>に<ruby>入<rt>い</rt></ruby>れています。<ruby>最初<rt>さいしょ</rt></ruby>は<ruby>忘<rt>わす</rt></ruby>れることもありましたが、<ruby>今<rt>いま</rt></ruby>ではすっかり<ruby>慣<rt>な</rt></ruby>れました。\\n\\n<ruby>問<rt>と</rt></ruby>い：この<ruby>人<rt>ひと</rt></ruby>は<ruby>先週<rt>せんしゅう</rt></ruby>から<ruby>何<rt>なに</rt></ruby>をしていますか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\n\n<ruby>最近<rt>さいきん</rt></ruby>は、<ruby>買い物<rt>かいもの</rt></ruby>に<ruby>行<rt>い</rt></ruby>くときに<ruby>自分<rt>じぶん</rt></ruby>のバッグを<ruby>持<rt>も</rt></ruby>っていく<ruby>人<rt>ひと</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>えました。<ruby>店<rt>みせ</rt></ruby>のプラスチックの<ruby>袋<rt>ふくろ</rt></ruby>を<ruby>使<rt>つか</rt></ruby>わないことで、ごみを<ruby>減<rt>へ</rt></ruby>らすことができるからです。<ruby>私<rt>わたし</rt></ruby>も<ruby>先週<rt>せんしゅう</rt></ruby>から、<ruby>小<rt>ちい</rt></ruby>さくて<ruby>軽<rt>かる</rt></ruby>いバッグをいつもかばんの<ruby>中<rt>なか</rt></ruby>に<ruby>入<rt>い</rt></ruby>れています。<ruby>最初<rt>さいしょ</rt></ruby>は<ruby>忘<rt>わす</rt></ruby>れることもありましたが、<ruby>今<rt>いま</rt></ruby>ではすっかり<ruby>慣<rt>な</rt></ruby>れました。\n\n<ruby>問<rt>と</rt></ruby>い：この<ruby>人<rt>ひと</rt></ruby>は<ruby>先週<rt>せんしゅう</rt></ruby>から<ruby>何<rt>なに</rt></ruby>をしていますか。"
       },
       {
         "category": "grammar_form",
@@ -28418,7 +28418,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【自然エネルギーの普及】\n近年、地球温暖化対策として太陽光や風力などの再生可能エネルギーの導入が進んでいる。初期コストの高さや天候に左右されるといった課題はあるものの、蓄電池技術の向上により安定供給への道が開かれつつある。",
-        "question": "次の文章を読んで、後の問いに答えなさい。\\n\\n私は先月から、毎朝三十分ほど近所を歩くようにしています。始めたばかりのころは、朝早く起きるのが少し大変でした。しかし、一週間ほど続けると、朝の涼しい空気の中で歩くのがとても気持ちよく感じられるようになりました。今では、一日の仕事や勉強に集中しやすくなった気がします。\\n\\n問い：この人は、朝歩くことを続けてどうなりましたか。",
+        "question": "次の文章を読んで、後の問いに答えなさい。\n\n私は先月から、毎朝三十分ほど近所を歩くようにしています。始めたばかりのころは、朝早く起きるのが少し大変でした。しかし、一週間ほど続けると、朝の涼しい空気の中で歩くのがとても気持ちよく感じられるようになりました。今では、一日の仕事や勉強に集中しやすくなった気がします。\n\n問い：この人は、朝歩くことを続けてどうなりましたか。",
         "options": [
           "仕事や勉強に集中しやすくなった。",
           "朝早く起きるのがさらに大変になった。",
@@ -28430,7 +28430,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n3-g-0105",
         "level": "N3",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n<ruby>私<rt>わたし</rt></ruby>は<ruby>先月<rt>せんげつ</rt></ruby>から、<ruby>毎朝<rt>まいあさ</rt></ruby><ruby>三十分<rt>さんじゅっぷん</rt></ruby>ほど<ruby>近所<rt>きんじょ</rt></ruby>を<ruby>歩<rt>ある</rt></ruby>くようにしています。<ruby>始<rt>はじ</rt></ruby>めたばかりのころは、<ruby>朝<rt>あさ</rt></ruby><ruby>早<rt>はや</rt></ruby>く<ruby>起<rt>お</rt></ruby>きるのが<ruby>少<rt>すこ</rt></ruby>し<ruby>大変<rt>たいへん</rt></ruby>でした。しかし、<ruby>一週間<rt>いっしゅうかん</rt></ruby>ほど<ruby>続<rt>つづ</rt></ruby>けると、<ruby>朝<rt>あさ</rt></ruby>の<ruby>涼<rt>すず</rt></ruby>しい<ruby>空気<rt>くうき</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で<ruby>歩<rt>ある</rt></ruby>くのがとても<ruby>気持<rt>きも</rt></ruby>ちよく<ruby>感<rt>かん</rt></ruby>じられるようになりました。<ruby>今<rt>いま</rt></ruby>では、<ruby>一日<rt>いちにち</rt></ruby>の<ruby>仕事<rt>しごと</rt></ruby>や<ruby>勉強<rt>べんきょう</rt></ruby>に<ruby>集中<rt>しゅうちゅう</rt></ruby>しやすくなった<ruby>気<rt>き</rt></ruby>がします。\\n\\n<ruby>問<rt>と</rt></ruby>い：この<ruby>人<rt>ひと</rt></ruby>は、<ruby>朝<rt>あさ</rt></ruby><ruby>歩<rt>ある</rt></ruby>くことを<ruby>続<rt>つづ</rt></ruby>けてどうなりましたか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\n\n<ruby>私<rt>わたし</rt></ruby>は<ruby>先月<rt>せんげつ</rt></ruby>から、<ruby>毎朝<rt>まいあさ</rt></ruby><ruby>三十分<rt>さんじゅっぷん</rt></ruby>ほど<ruby>近所<rt>きんじょ</rt></ruby>を<ruby>歩<rt>ある</rt></ruby>くようにしています。<ruby>始<rt>はじ</rt></ruby>めたばかりのころは、<ruby>朝<rt>あさ</rt></ruby><ruby>早<rt>はや</rt></ruby>く<ruby>起<rt>お</rt></ruby>きるのが<ruby>少<rt>すこ</rt></ruby>し<ruby>大変<rt>たいへん</rt></ruby>でした。しかし、<ruby>一週間<rt>いっしゅうかん</rt></ruby>ほど<ruby>続<rt>つづ</rt></ruby>けると、<ruby>朝<rt>あさ</rt></ruby>の<ruby>涼<rt>すず</rt></ruby>しい<ruby>空気<rt>くうき</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で<ruby>歩<rt>ある</rt></ruby>くのがとても<ruby>気持<rt>きも</rt></ruby>ちよく<ruby>感<rt>かん</rt></ruby>じられるようになりました。<ruby>今<rt>いま</rt></ruby>では、<ruby>一日<rt>いちにち</rt></ruby>の<ruby>仕事<rt>しごと</rt></ruby>や<ruby>勉強<rt>べんきょう</rt></ruby>に<ruby>集中<rt>しゅうちゅう</rt></ruby>しやすくなった<ruby>気<rt>き</rt></ruby>がします。\n\n<ruby>問<rt>と</rt></ruby>い：この<ruby>人<rt>ひと</rt></ruby>は、<ruby>朝<rt>あさ</rt></ruby><ruby>歩<rt>ある</rt></ruby>くことを<ruby>続<rt>つづ</rt></ruby>けてどうなりましたか。"
       },
       {
         "category": "grammar_form",
@@ -28471,7 +28471,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【現代人の睡眠事情】\nスマートフォンやパソコンの普及に伴い、夜遅くまで画面を見続ける人が増え、慢性的な睡眠不足が社会問題となっている。ブルーライトは脳を覚醒させるため、就寝前1時間はデジタル機器から離れることが推奨されている。",
-        "question": "次の文章を読んで、後の問いに答えなさい。\\n\\n駅前の中央図書館では、来月から二階の会議室を自習室として使うことができるようになります。これまでテストの時期になると、一階の席がすぐいっぱいになってしまい、座れない学生が多くいました。二階の部屋には四十人ほど座れるので、より多くの人が静かな場所で勉強できるようになります。\\n\\n問い：なぜ来月から二階の会議室を自習室にしますか。",
+        "question": "次の文章を読んで、後の問いに答えなさい。\n\n駅前の中央図書館では、来月から二階の会議室を自習室として使うことができるようになります。これまでテストの時期になると、一階の席がすぐいっぱいになってしまい、座れない学生が多くいました。二階の部屋には四十人ほど座れるので、より多くの人が静かな場所で勉強できるようになります。\n\n問い：なぜ来月から二階の会議室を自習室にしますか。",
         "options": [
           "一階の部屋が古くなって使えないから",
           "会議を開く人が少なくなったから",
@@ -28483,7 +28483,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n3-g-0108",
         "level": "N3",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n<ruby>駅前<rt>えきまえ</rt></ruby>の<ruby>中央<rt>ちゅうおう</rt></ruby><ruby>図書館<rt>としょかん</rt></ruby>では、<ruby>来月<rt>らいげつ</rt></ruby>から<ruby>二<rt>に</rt></ruby><ruby>階<rt>かい</rt></ruby>の<ruby>会議<rt>かいぎ</rt></ruby><ruby>室<rt>しつ</rt></ruby>を<ruby>自習<rt>じしゅう</rt></ruby><ruby>室<rt>しつ</rt></ruby>として<ruby>使<rt>つか</rt></ruby>うことができるようになります。これまでテストの<ruby>時期<rt>じき</rt></ruby>になると、<ruby>一階<rt>いっかい</rt></ruby>の<ruby>席<rt>せき</rt></ruby>がすぐいっぱいになってしまい、<ruby>座<rt>すわ</rt></ruby>れない<ruby>学生<rt>がくせい</rt></ruby>が<ruby>多<rt>おお</rt></ruby>くいました。<ruby>二<rt>に</rt></ruby><ruby>階<rt>かい</rt></ruby>の<ruby>部屋<rt>へや</rt></ruby>には<ruby>四<rt>よん</rt></ruby><ruby>十<rt>じゅう</rt></ruby><ruby>人<rt>にん</rt></ruby>ほど<ruby>座<rt>すわ</rt></ruby>れるので、より<ruby>多<rt>おお</rt></ruby>くの<ruby>人<rt>ひと</rt></ruby>が<ruby>静<rt>しず</rt></ruby>かな<ruby>場所<rt>ばしょ</rt></ruby>で<ruby>勉強<rt>べんきょう</rt></ruby>できるようになります。\\n\\n<ruby>問<rt>と</rt></ruby>い：なぜ<ruby>来月<rt>らいげつ</rt></ruby>から<ruby>二<rt>に</rt></ruby><ruby>階<rt>かい</rt></ruby>の<ruby>会議<rt>かいぎ</rt></ruby><ruby>室<rt>しつ</rt></ruby>を<ruby>自習<rt>じしゅう</rt></ruby><ruby>室<rt>しつ</rt></ruby>にしますか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\n\n<ruby>駅前<rt>えきまえ</rt></ruby>の<ruby>中央<rt>ちゅうおう</rt></ruby><ruby>図書館<rt>としょかん</rt></ruby>では、<ruby>来月<rt>らいげつ</rt></ruby>から<ruby>二<rt>に</rt></ruby><ruby>階<rt>かい</rt></ruby>の<ruby>会議<rt>かいぎ</rt></ruby><ruby>室<rt>しつ</rt></ruby>を<ruby>自習<rt>じしゅう</rt></ruby><ruby>室<rt>しつ</rt></ruby>として<ruby>使<rt>つか</rt></ruby>うことができるようになります。これまでテストの<ruby>時期<rt>じき</rt></ruby>になると、<ruby>一階<rt>いっかい</rt></ruby>の<ruby>席<rt>せき</rt></ruby>がすぐいっぱいになってしまい、<ruby>座<rt>すわ</rt></ruby>れない<ruby>学生<rt>がくせい</rt></ruby>が<ruby>多<rt>おお</rt></ruby>くいました。<ruby>二<rt>に</rt></ruby><ruby>階<rt>かい</rt></ruby>の<ruby>部屋<rt>へや</rt></ruby>には<ruby>四<rt>よん</rt></ruby><ruby>十<rt>じゅう</rt></ruby><ruby>人<rt>にん</rt></ruby>ほど<ruby>座<rt>すわ</rt></ruby>れるので、より<ruby>多<rt>おお</rt></ruby>くの<ruby>人<rt>ひと</rt></ruby>が<ruby>静<rt>しず</rt></ruby>かな<ruby>場所<rt>ばしょ</rt></ruby>で<ruby>勉強<rt>べんきょう</rt></ruby>できるようになります。\n\n<ruby>問<rt>と</rt></ruby>い：なぜ<ruby>来月<rt>らいげつ</rt></ruby>から<ruby>二<rt>に</rt></ruby><ruby>階<rt>かい</rt></ruby>の<ruby>会議<rt>かいぎ</rt></ruby><ruby>室<rt>しつ</rt></ruby>を<ruby>自習<rt>じしゅう</rt></ruby><ruby>室<rt>しつ</rt></ruby>にしますか。"
       },
       {
         "category": "grammar_form",
@@ -28524,7 +28524,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【伝統工芸の新たな挑戦】\n少子高齢化や生活様式の変化により需要が減少していた伝統工芸品が、海外市場や若者向けデザインを取り入れることで息を吹き返している。伝統の職人技を守りつつ、現代のニーズに合わせた製品開発が実を結んでいる。",
-        "question": "次の文章を読んで、後の問いに答えなさい。\\n\\n最近はスマートフォンで本を読む人が増えましたが、私はやはり紙の本が好きです。紙の本には、ページをめくる楽しみや、今どのくらい読んだかが目で見てすぐ分かるよさがあります。また、大切なところに鉛筆で線を引くこともできます。寝る前に画面を見なくてすむのも、私にとってはうれしい点です。\\n\\n問い：この人が紙の本を好きな理由として、文章に合っているものはどれですか。",
+        "question": "次の文章を読んで、後の問いに答えなさい。\n\n最近はスマートフォンで本を読む人が増えましたが、私はやはり紙の本が好きです。紙の本には、ページをめくる楽しみや、今どのくらい読んだかが目で見てすぐ分かるよさがあります。また、大切なところに鉛筆で線を引くこともできます。寝る前に画面を見なくてすむのも、私にとってはうれしい点です。\n\n問い：この人が紙の本を好きな理由として、文章に合っているものはどれですか。",
         "options": [
           "スマートフォンより軽いから",
           "どこでも安く買えるから",
@@ -28536,7 +28536,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n3-g-0111",
         "level": "N3",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n<ruby>最近<rt>さいきん</rt></ruby>はスマートフォンで<ruby>本<rt>ほん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>む<ruby>人<rt>ひと</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>えましたが、<ruby>私<rt>わたし</rt></ruby>はやはり<ruby>紙<rt>かみ</rt></ruby>の<ruby>本<rt>ほん</rt></ruby>が<ruby>好<rt>す</rt></ruby>きです。<ruby>紙<rt>かみ</rt></ruby>の<ruby>本<rt>ほん</rt></ruby>には、ページをめくる<ruby>楽<rt>たの</rt></ruby>しみや、<ruby>今<rt>いま</rt></ruby>どのくらい<ruby>読<rt>よ</rt></ruby>んだかが<ruby>目<rt>め</rt></ruby>で<ruby>見<rt>み</rt></ruby>てすぐ<ruby>分<rt>わ</rt></ruby>かるよさがあります。また、<ruby>大切<rt>たいせつ</rt></ruby>なところに<ruby>鉛筆<rt>えんぴつ</rt></ruby>で<ruby>線<rt>せん</rt></ruby>を<ruby>引<rt>ひ</rt></ruby>くこともできます。<ruby>寝<rt>ね</rt></ruby>る<ruby>前<rt>まえ</rt></ruby>に<ruby>画面<rt>がめん</rt></ruby>を<ruby>見<rt>み</rt></ruby>なくてすむのも、<ruby>私<rt>わたし</rt></ruby>にとってはうれしい<ruby>点<rt>てん</rt></ruby>です。\\n\\n<ruby>問<rt>と</rt></ruby>い：この<ruby>人<rt>ひと</rt></ruby>が<ruby>紙<rt>かみ</rt></ruby>の<ruby>本<rt>ほん</rt></ruby>を<ruby>好<rt>す</rt></ruby>きな<ruby>理由<rt>りゆう</rt></ruby>として、<ruby>文章<rt>ぶんしょう</rt></ruby>に<ruby>合<rt>あ</rt></ruby>っているものはどれですか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\n\n<ruby>最近<rt>さいきん</rt></ruby>はスマートフォンで<ruby>本<rt>ほん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>む<ruby>人<rt>ひと</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>えましたが、<ruby>私<rt>わたし</rt></ruby>はやはり<ruby>紙<rt>かみ</rt></ruby>の<ruby>本<rt>ほん</rt></ruby>が<ruby>好<rt>す</rt></ruby>きです。<ruby>紙<rt>かみ</rt></ruby>の<ruby>本<rt>ほん</rt></ruby>には、ページをめくる<ruby>楽<rt>たの</rt></ruby>しみや、<ruby>今<rt>いま</rt></ruby>どのくらい<ruby>読<rt>よ</rt></ruby>んだかが<ruby>目<rt>め</rt></ruby>で<ruby>見<rt>み</rt></ruby>てすぐ<ruby>分<rt>わ</rt></ruby>かるよさがあります。また、<ruby>大切<rt>たいせつ</rt></ruby>なところに<ruby>鉛筆<rt>えんぴつ</rt></ruby>で<ruby>線<rt>せん</rt></ruby>を<ruby>引<rt>ひ</rt></ruby>くこともできます。<ruby>寝<rt>ね</rt></ruby>る<ruby>前<rt>まえ</rt></ruby>に<ruby>画面<rt>がめん</rt></ruby>を<ruby>見<rt>み</rt></ruby>なくてすむのも、<ruby>私<rt>わたし</rt></ruby>にとってはうれしい<ruby>点<rt>てん</rt></ruby>です。\n\n<ruby>問<rt>と</rt></ruby>い：この<ruby>人<rt>ひと</rt></ruby>が<ruby>紙<rt>かみ</rt></ruby>の<ruby>本<rt>ほん</rt></ruby>を<ruby>好<rt>す</rt></ruby>きな<ruby>理由<rt>りゆう</rt></ruby>として、<ruby>文章<rt>ぶんしょう</rt></ruby>に<ruby>合<rt>あ</rt></ruby>っているものはどれですか。"
       },
       {
         "category": "grammar_form",
@@ -28577,7 +28577,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【コミュニケーションの多様化】\nリモートワークの定着により、テキストチャットやビデオ通話を用いたコミュニケーションが日常となった。対面とは異なり感情が伝わりにくい側面があるため、丁寧な表現やリアクションを心がけることが円滑な協働に不可欠である。",
-        "question": "次の文章を読んで、後の問いに答えなさい。\\n\\n料理を作るとき、季節の野菜を選ぶとよいと言われます。その季節にとれる野菜は、ほかの時期のものより味がよく、値段も安いことが多いからです。また、栄養もたくさん含まれています。先週、近所の八百屋で春キャベツを買ってサラダを作ったら、とても甘くておいしかったです。\\n\\n問い：季節の野菜を選ぶよい点として、書かれていないものはどれですか。",
+        "question": "次の文章を読んで、後の問いに答えなさい。\n\n料理を作るとき、季節の野菜を選ぶとよいと言われます。その季節にとれる野菜は、ほかの時期のものより味がよく、値段も安いことが多いからです。また、栄養もたくさん含まれています。先週、近所の八百屋で春キャベツを買ってサラダを作ったら、とても甘くておいしかったです。\n\n問い：季節の野菜を選ぶよい点として、書かれていないものはどれですか。",
         "options": [
           "味がよいこと",
           "料理の時間が短いこと",
@@ -28589,7 +28589,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n3-g-0114",
         "level": "N3",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n<ruby>料理<rt>りょうり</rt></ruby>を<ruby>作<rt>つく</rt></ruby>るとき、<ruby>季節<rt>きせつ</rt></ruby>の<ruby>野菜<rt>やさい</rt></ruby>を<ruby>選<rt>えら</rt></ruby>ぶとよいと<ruby>言<rt>い</rt></ruby>われます。その<ruby>季節<rt>きせつ</rt></ruby>にとれる<ruby>野菜<rt>やさい</rt></ruby>は、ほかの<ruby>時期<rt>じき</rt></ruby>のものより<ruby>味<rt>あじ</rt></ruby>がよく、<ruby>値段<rt>ねだん</rt></ruby>も<ruby>安<rt>やす</rt></ruby>いことが<ruby>多<rt>おお</rt></ruby>いからです。また、<ruby>栄養<rt>えいよう</rt></ruby>もたくさん<ruby>含<rt>ふく</rt></ruby>まれています。<ruby>先週<rt>せんしゅう</rt></ruby>、<ruby>近所<rt>きんじょ</rt></ruby>の<ruby>八百屋<rt>やおや</rt></ruby>で<ruby>春<rt>はる</rt></ruby>キャベツを<ruby>買<rt>か</rt></ruby>ってサラダを<ruby>作<rt>つく</rt></ruby>ったら、とても<ruby>甘<rt>あま</rt></ruby>くておいしかったです。\\n\\n<ruby>問<rt>と</rt></ruby>い：<ruby>季節<rt>きせつ</rt></ruby>の<ruby>野菜<rt>やさい</rt></ruby>を<ruby>選<rt>えら</rt></ruby>ぶよい<ruby>点<rt>てん</rt></ruby>として、<ruby>書<rt>か</rt></ruby>かれていないものはどれですか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\n\n<ruby>料理<rt>りょうり</rt></ruby>を<ruby>作<rt>つく</rt></ruby>るとき、<ruby>季節<rt>きせつ</rt></ruby>の<ruby>野菜<rt>やさい</rt></ruby>を<ruby>選<rt>えら</rt></ruby>ぶとよいと<ruby>言<rt>い</rt></ruby>われます。その<ruby>季節<rt>きせつ</rt></ruby>にとれる<ruby>野菜<rt>やさい</rt></ruby>は、ほかの<ruby>時期<rt>じき</rt></ruby>のものより<ruby>味<rt>あじ</rt></ruby>がよく、<ruby>値段<rt>ねだん</rt></ruby>も<ruby>安<rt>やす</rt></ruby>いことが<ruby>多<rt>おお</rt></ruby>いからです。また、<ruby>栄養<rt>えいよう</rt></ruby>もたくさん<ruby>含<rt>ふく</rt></ruby>まれています。<ruby>先週<rt>せんしゅう</rt></ruby>、<ruby>近所<rt>きんじょ</rt></ruby>の<ruby>八百屋<rt>やおや</rt></ruby>で<ruby>春<rt>はる</rt></ruby>キャベツを<ruby>買<rt>か</rt></ruby>ってサラダを<ruby>作<rt>つく</rt></ruby>ったら、とても<ruby>甘<rt>あま</rt></ruby>くておいしかったです。\n\n<ruby>問<rt>と</rt></ruby>い：<ruby>季節<rt>きせつ</rt></ruby>の<ruby>野菜<rt>やさい</rt></ruby>を<ruby>選<rt>えら</rt></ruby>ぶよい<ruby>点<rt>てん</rt></ruby>として、<ruby>書<rt>か</rt></ruby>かれていないものはどれですか。"
       },
       {
         "category": "grammar_form",
@@ -28630,7 +28630,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【自然エネルギーの普及】\n近年、地球温暖化対策として太陽光や風力などの再生可能エネルギーの導入が進んでいる。初期コストの高さや天候に左右されるといった課題はあるものの、蓄電池技術の向上により安定供給への道が開かれつつある。",
-        "question": "次の文章を読んで、後の問いに答えなさい。\\n\\n先週末、町の公園で開かれた国際交流のイベントに参加しました。会場では、いろいろな国の料理を食べたり、伝統的な音楽を聴いたりすることができました。私はベトナムから来た留学生と話して、現地の学校生活について教えてもらいました。外国の文化を身近に感じることができて、とても楽しい一日でした。\\n\\n問い：この人はイベントで何をしましたか。",
+        "question": "次の文章を読んで、後の問いに答えなさい。\n\n先週末、町の公園で開かれた国際交流のイベントに参加しました。会場では、いろいろな国の料理を食べたり、伝統的な音楽を聴いたりすることができました。私はベトナムから来た留学生と話して、現地の学校生活について教えてもらいました。外国の文化を身近に感じることができて、とても楽しい一日でした。\n\n問い：この人はイベントで何をしましたか。",
         "options": [
           "留学生から外国の学校について聞いた。",
           "自分の国の料理を作って売った。",
@@ -28642,7 +28642,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n3-g-0117",
         "level": "N3",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n<ruby>先<rt>さき</rt></ruby><ruby>週末<rt>しゅうまつ</rt></ruby>、<ruby>町<rt>まち</rt></ruby>の<ruby>公園<rt>こうえん</rt></ruby>で<ruby>開<rt>ひら</rt></ruby>かれた<ruby>国際<rt>こくさい</rt></ruby><ruby>交流<rt>こうりゅう</rt></ruby>のイベントに<ruby>参加<rt>さんか</rt></ruby>しました。<ruby>会場<rt>かいじょう</rt></ruby>では、いろいろな<ruby>国<rt>くに</rt></ruby>の<ruby>料理<rt>りょうり</rt></ruby>を<ruby>食<rt>た</rt></ruby>べたり、<ruby>伝統<rt>でんとう</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>音楽<rt>おんがく</rt></ruby>を<ruby>聴<rt>き</rt></ruby>いたりすることができました。<ruby>私<rt>わたし</rt></ruby>はベトナムから<ruby>来<rt>き</rt></ruby>た<ruby>留学生<rt>りゅうがくせい</rt></ruby>と<ruby>話<rt>はな</rt></ruby>して、<ruby>現地<rt>げんち</rt></ruby>の<ruby>学校<rt>がっこう</rt></ruby><ruby>生活<rt>せいかつ</rt></ruby>について<ruby>教<rt>おし</rt></ruby>えてもらいました。<ruby>外国<rt>がいこく</rt></ruby>の<ruby>文化<rt>ぶんか</rt></ruby>を<ruby>身近<rt>みぢか</rt></ruby>に<ruby>感<rt>かん</rt></ruby>じることができて、とても<ruby>楽<rt>たの</rt></ruby>しい<ruby>一日<rt>いちにち</rt></ruby>でした。\\n\\n<ruby>問<rt>と</rt></ruby>い：この<ruby>人<rt>ひと</rt></ruby>はイベントで<ruby>何<rt>なに</rt></ruby>をしましたか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\n\n<ruby>先<rt>さき</rt></ruby><ruby>週末<rt>しゅうまつ</rt></ruby>、<ruby>町<rt>まち</rt></ruby>の<ruby>公園<rt>こうえん</rt></ruby>で<ruby>開<rt>ひら</rt></ruby>かれた<ruby>国際<rt>こくさい</rt></ruby><ruby>交流<rt>こうりゅう</rt></ruby>のイベントに<ruby>参加<rt>さんか</rt></ruby>しました。<ruby>会場<rt>かいじょう</rt></ruby>では、いろいろな<ruby>国<rt>くに</rt></ruby>の<ruby>料理<rt>りょうり</rt></ruby>を<ruby>食<rt>た</rt></ruby>べたり、<ruby>伝統<rt>でんとう</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>音楽<rt>おんがく</rt></ruby>を<ruby>聴<rt>き</rt></ruby>いたりすることができました。<ruby>私<rt>わたし</rt></ruby>はベトナムから<ruby>来<rt>き</rt></ruby>た<ruby>留学生<rt>りゅうがくせい</rt></ruby>と<ruby>話<rt>はな</rt></ruby>して、<ruby>現地<rt>げんち</rt></ruby>の<ruby>学校<rt>がっこう</rt></ruby><ruby>生活<rt>せいかつ</rt></ruby>について<ruby>教<rt>おし</rt></ruby>えてもらいました。<ruby>外国<rt>がいこく</rt></ruby>の<ruby>文化<rt>ぶんか</rt></ruby>を<ruby>身近<rt>みぢか</rt></ruby>に<ruby>感<rt>かん</rt></ruby>じることができて、とても<ruby>楽<rt>たの</rt></ruby>しい<ruby>一日<rt>いちにち</rt></ruby>でした。\n\n<ruby>問<rt>と</rt></ruby>い：この<ruby>人<rt>ひと</rt></ruby>はイベントで<ruby>何<rt>なに</rt></ruby>をしましたか。"
       },
       {
         "category": "grammar_form",
@@ -28683,7 +28683,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【現代人の睡眠事情】\nスマートフォンやパソコンの普及に伴い、夜遅くまで画面を見続ける人が増え、慢性的な睡眠不足が社会問題となっている。ブルーライトは脳を覚醒させるため、就寝前1時間はデジタル機器から離れることが推奨されている。",
-        "question": "次の文章を読んで、後の問いに答えなさい。\\n\\n長い時間続けて勉強すると、頭が疲れてなかなか覚えられなくなることがあります。そんなときは、無理をして続けるより、一度短い休みをとるほうが効果的です。例えば、五十分勉強したら十分だけ席を立って、お茶を飲んだり窓の外を見たりします。そうすると気持ちが新しくなり、次の勉強もよく進むようになります。\\n\\n問い：長く勉強していて疲れたとき、どうするとよいと書いてありますか。",
+        "question": "次の文章を読んで、後の問いに答えなさい。\n\n長い時間続けて勉強すると、頭が疲れてなかなか覚えられなくなることがあります。そんなときは、無理をして続けるより、一度短い休みをとるほうが効果的です。例えば、五十分勉強したら十分だけ席を立って、お茶を飲んだり窓の外を見たりします。そうすると気持ちが新しくなり、次の勉強もよく進むようになります。\n\n問い：長く勉強していて疲れたとき、どうするとよいと書いてありますか。",
         "options": [
           "同じ問題を何度も読み直す。",
           "時間を決めずに夜遅くまで続ける。",
@@ -28695,7 +28695,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n3-g-0120",
         "level": "N3",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n<ruby>長<rt>なが</rt></ruby>い<ruby>時間<rt>じかん</rt></ruby><ruby>続<rt>つづ</rt></ruby>けて<ruby>勉強<rt>べんきょう</rt></ruby>すると、<ruby>頭<rt>あたま</rt></ruby>が<ruby>疲<rt>つか</rt></ruby>れてなかなか<ruby>覚<rt>おぼ</rt></ruby>えられなくなることがあります。そんなときは、<ruby>無理<rt>むり</rt></ruby>をして<ruby>続<rt>つづ</rt></ruby>けるより、<ruby>一度<rt>いちど</rt></ruby><ruby>短<rt>みじか</rt></ruby>い<ruby>休<rt>やす</rt></ruby>みをとるほうが<ruby>効果<rt>こうか</rt></ruby><ruby>的<rt>てき</rt></ruby>です。<ruby>例<rt>たと</rt></ruby>えば、<ruby>五<rt>ご</rt></ruby><ruby>十分<rt>じゅうぶん</rt></ruby><ruby>勉強<rt>べんきょう</rt></ruby>したら<ruby>十分<rt>じゅうぶん</rt></ruby>だけ<ruby>席<rt>せき</rt></ruby>を<ruby>立<rt>た</rt></ruby>って、お<ruby>茶<rt>ちゃ</rt></ruby>を<ruby>飲<rt>の</rt></ruby>んだり<ruby>窓<rt>まど</rt></ruby>の<ruby>外<rt>そと</rt></ruby>を<ruby>見<rt>み</rt></ruby>たりします。そうすると<ruby>気持<rt>きも</rt></ruby>ちが<ruby>新<rt>あたら</rt></ruby>しくなり、<ruby>次<rt>つぎ</rt></ruby>の<ruby>勉強<rt>べんきょう</rt></ruby>もよく<ruby>進<rt>すす</rt></ruby>むようになります。\\n\\n<ruby>問<rt>と</rt></ruby>い：<ruby>長<rt>なが</rt></ruby>く<ruby>勉強<rt>べんきょう</rt></ruby>していて<ruby>疲<rt>つか</rt></ruby>れたとき、どうするとよいと<ruby>書<rt>か</rt></ruby>いてありますか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\n\n<ruby>長<rt>なが</rt></ruby>い<ruby>時間<rt>じかん</rt></ruby><ruby>続<rt>つづ</rt></ruby>けて<ruby>勉強<rt>べんきょう</rt></ruby>すると、<ruby>頭<rt>あたま</rt></ruby>が<ruby>疲<rt>つか</rt></ruby>れてなかなか<ruby>覚<rt>おぼ</rt></ruby>えられなくなることがあります。そんなときは、<ruby>無理<rt>むり</rt></ruby>をして<ruby>続<rt>つづ</rt></ruby>けるより、<ruby>一度<rt>いちど</rt></ruby><ruby>短<rt>みじか</rt></ruby>い<ruby>休<rt>やす</rt></ruby>みをとるほうが<ruby>効果<rt>こうか</rt></ruby><ruby>的<rt>てき</rt></ruby>です。<ruby>例<rt>たと</rt></ruby>えば、<ruby>五<rt>ご</rt></ruby><ruby>十分<rt>じゅうぶん</rt></ruby><ruby>勉強<rt>べんきょう</rt></ruby>したら<ruby>十分<rt>じゅうぶん</rt></ruby>だけ<ruby>席<rt>せき</rt></ruby>を<ruby>立<rt>た</rt></ruby>って、お<ruby>茶<rt>ちゃ</rt></ruby>を<ruby>飲<rt>の</rt></ruby>んだり<ruby>窓<rt>まど</rt></ruby>の<ruby>外<rt>そと</rt></ruby>を<ruby>見<rt>み</rt></ruby>たりします。そうすると<ruby>気持<rt>きも</rt></ruby>ちが<ruby>新<rt>あたら</rt></ruby>しくなり、<ruby>次<rt>つぎ</rt></ruby>の<ruby>勉強<rt>べんきょう</rt></ruby>もよく<ruby>進<rt>すす</rt></ruby>むようになります。\n\n<ruby>問<rt>と</rt></ruby>い：<ruby>長<rt>なが</rt></ruby>く<ruby>勉強<rt>べんきょう</rt></ruby>していて<ruby>疲<rt>つか</rt></ruby>れたとき、どうするとよいと<ruby>書<rt>か</rt></ruby>いてありますか。"
       },
       {
         "category": "grammar_form",
@@ -28736,7 +28736,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【伝統工芸の新たな挑戦】\n少子高齢化や生活様式の変化により需要が減少していた伝統工芸品が、海外市場や若者向けデザインを取り入れることで息を吹き返している。伝統の職人技を守りつつ、現代のニーズに合わせた製品開発が実を結んでいる。",
-        "question": "次の文章を読んで、後の問いに答えなさい。\\n\\n私は子どものころ、おばあちゃんに手紙を書くのが好きでした。最近はメールやメッセージアプリで簡単に連絡できるので、手紙を書く機会はずいぶん減りました。でも、先週久しぶりに母の誕生日に手書きのカードを送ったら、「とてもうれしかった」と電話がありました。時間がかかっても、手で書いた文字には特別な温かさがあると思いました。\\n\\n問い：手紙やカードについて、この人はどう思っていますか。",
+        "question": "次の文章を読んで、後の問いに答えなさい。\n\n私は子どものころ、おばあちゃんに手紙を書くのが好きでした。最近はメールやメッセージアプリで簡単に連絡できるので、手紙を書く機会はずいぶん減りました。でも、先週久しぶりに母の誕生日に手書きのカードを送ったら、「とてもうれしかった」と電話がありました。時間がかかっても、手で書いた文字には特別な温かさがあると思いました。\n\n問い：手紙やカードについて、この人はどう思っていますか。",
         "options": [
           "メールより速く届いて便利だ。",
           "書くのが面倒なのでもう送りたくない。",
@@ -28748,7 +28748,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n3-g-0123",
         "level": "N3",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n<ruby>私<rt>わたし</rt></ruby>は<ruby>子<rt>こ</rt></ruby>どものころ、おばあちゃんに<ruby>手紙<rt>てがみ</rt></ruby>を<ruby>書<rt>か</rt></ruby>くのが<ruby>好<rt>す</rt></ruby>きでした。<ruby>最近<rt>さいきん</rt></ruby>はメールやメッセージアプリで<ruby>簡単<rt>かんたん</rt></ruby>に<ruby>連絡<rt>れんらく</rt></ruby>できるので、<ruby>手紙<rt>てがみ</rt></ruby>を<ruby>書<rt>か</rt></ruby>く<ruby>機会<rt>きかい</rt></ruby>はずいぶん<ruby>減<rt>へ</rt></ruby>りました。でも、<ruby>先週<rt>せんしゅう</rt></ruby><ruby>久<rt>ひさ</rt></ruby>しぶりに<ruby>母<rt>はは</rt></ruby>の<ruby>誕生<rt>たんじょう</rt></ruby><ruby>日<rt>び</rt></ruby>に<ruby>手書<rt>てが</rt></ruby>きのカードを<ruby>送<rt>おく</rt></ruby>ったら、「とてもうれしかった」と<ruby>電話<rt>でんわ</rt></ruby>がありました。<ruby>時間<rt>じかん</rt></ruby>がかかっても、<ruby>手<rt>て</rt></ruby>で<ruby>書<rt>か</rt></ruby>いた<ruby>文字<rt>もじ</rt></ruby>には<ruby>特別<rt>とくべつ</rt></ruby>な<ruby>温<rt>あたた</rt></ruby>かさがあると<ruby>思<rt>おも</rt></ruby>いました。\\n\\n<ruby>問<rt>と</rt></ruby>い：<ruby>手紙<rt>てがみ</rt></ruby>やカードについて、この<ruby>人<rt>ひと</rt></ruby>はどう<ruby>思<rt>おも</rt></ruby>っていますか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\n\n<ruby>私<rt>わたし</rt></ruby>は<ruby>子<rt>こ</rt></ruby>どものころ、おばあちゃんに<ruby>手紙<rt>てがみ</rt></ruby>を<ruby>書<rt>か</rt></ruby>くのが<ruby>好<rt>す</rt></ruby>きでした。<ruby>最近<rt>さいきん</rt></ruby>はメールやメッセージアプリで<ruby>簡単<rt>かんたん</rt></ruby>に<ruby>連絡<rt>れんらく</rt></ruby>できるので、<ruby>手紙<rt>てがみ</rt></ruby>を<ruby>書<rt>か</rt></ruby>く<ruby>機会<rt>きかい</rt></ruby>はずいぶん<ruby>減<rt>へ</rt></ruby>りました。でも、<ruby>先週<rt>せんしゅう</rt></ruby><ruby>久<rt>ひさ</rt></ruby>しぶりに<ruby>母<rt>はは</rt></ruby>の<ruby>誕生<rt>たんじょう</rt></ruby><ruby>日<rt>び</rt></ruby>に<ruby>手書<rt>てが</rt></ruby>きのカードを<ruby>送<rt>おく</rt></ruby>ったら、「とてもうれしかった」と<ruby>電話<rt>でんわ</rt></ruby>がありました。<ruby>時間<rt>じかん</rt></ruby>がかかっても、<ruby>手<rt>て</rt></ruby>で<ruby>書<rt>か</rt></ruby>いた<ruby>文字<rt>もじ</rt></ruby>には<ruby>特別<rt>とくべつ</rt></ruby>な<ruby>温<rt>あたた</rt></ruby>かさがあると<ruby>思<rt>おも</rt></ruby>いました。\n\n<ruby>問<rt>と</rt></ruby>い：<ruby>手紙<rt>てがみ</rt></ruby>やカードについて、この<ruby>人<rt>ひと</rt></ruby>はどう<ruby>思<rt>おも</rt></ruby>っていますか。"
       },
       {
         "category": "grammar_form",
@@ -28789,7 +28789,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【コミュニケーションの多様化】\nリモートワークの定着により、テキストチャットやビデオ通話を用いたコミュニケーションが日常となった。対面とは異なり感情が伝わりにくい側面があるため、丁寧な表現やリアクションを心がけることが円滑な協働に不可欠である。",
-        "question": "次の文章を読んで、後の問いに答えなさい。\\n\\n私の家では、去年からベランダでトマトを育てています。最初は水やりを忘れないか心配でしたが、毎日朝に水を与える習慣がつきました。夏になると、赤い実がたくさんなって、家族みんなで食べることができました。自分で育てた野菜は、お店で買うものよりもずっとおいしく感じられます。\\n\\n問い：この人はトマトを育ててどう感じましたか。",
+        "question": "次の文章を読んで、後の問いに答えなさい。\n\n私の家では、去年からベランダでトマトを育てています。最初は水やりを忘れないか心配でしたが、毎日朝に水を与える習慣がつきました。夏になると、赤い実がたくさんなって、家族みんなで食べることができました。自分で育てた野菜は、お店で買うものよりもずっとおいしく感じられます。\n\n問い：この人はトマトを育ててどう感じましたか。",
         "options": [
           "毎日水をやるのが難しすぎた。",
           "店で買うよりおいしく感じられた。",
@@ -28801,7 +28801,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n3-g-0126",
         "level": "N3",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n<ruby>私<rt>わたし</rt></ruby>の<ruby>家<rt>いえ</rt></ruby>では、<ruby>去年<rt>きょねん</rt></ruby>からベランダでトマトを<ruby>育<rt>そだ</rt></ruby>てています。<ruby>最初<rt>さいしょ</rt></ruby>は<ruby>水<rt>みず</rt></ruby>やりを<ruby>忘<rt>わす</rt></ruby>れないか<ruby>心配<rt>しんぱい</rt></ruby>でしたが、<ruby>毎日<rt>まいにち</rt></ruby><ruby>朝<rt>あさ</rt></ruby>に<ruby>水<rt>みず</rt></ruby>を<ruby>与<rt>あた</rt></ruby>える<ruby>習慣<rt>しゅうかん</rt></ruby>がつきました。<ruby>夏<rt>なつ</rt></ruby>になると、<ruby>赤<rt>あか</rt></ruby>い<ruby>実<rt>み</rt></ruby>がたくさんなって、<ruby>家族<rt>かぞく</rt></ruby>みんなで<ruby>食<rt>た</rt></ruby>べることができました。<ruby>自分<rt>じぶん</rt></ruby>で<ruby>育<rt>そだ</rt></ruby>てた<ruby>野菜<rt>やさい</rt></ruby>は、お<ruby>店<rt>みせ</rt></ruby>で<ruby>買<rt>か</rt></ruby>うものよりもずっとおいしく<ruby>感<rt>かん</rt></ruby>じられます。\\n\\n<ruby>問<rt>と</rt></ruby>い：この<ruby>人<rt>ひと</rt></ruby>はトマトを<ruby>育<rt>そだ</rt></ruby>ててどう<ruby>感<rt>かん</rt></ruby>じましたか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\n\n<ruby>私<rt>わたし</rt></ruby>の<ruby>家<rt>いえ</rt></ruby>では、<ruby>去年<rt>きょねん</rt></ruby>からベランダでトマトを<ruby>育<rt>そだ</rt></ruby>てています。<ruby>最初<rt>さいしょ</rt></ruby>は<ruby>水<rt>みず</rt></ruby>やりを<ruby>忘<rt>わす</rt></ruby>れないか<ruby>心配<rt>しんぱい</rt></ruby>でしたが、<ruby>毎日<rt>まいにち</rt></ruby><ruby>朝<rt>あさ</rt></ruby>に<ruby>水<rt>みず</rt></ruby>を<ruby>与<rt>あた</rt></ruby>える<ruby>習慣<rt>しゅうかん</rt></ruby>がつきました。<ruby>夏<rt>なつ</rt></ruby>になると、<ruby>赤<rt>あか</rt></ruby>い<ruby>実<rt>み</rt></ruby>がたくさんなって、<ruby>家族<rt>かぞく</rt></ruby>みんなで<ruby>食<rt>た</rt></ruby>べることができました。<ruby>自分<rt>じぶん</rt></ruby>で<ruby>育<rt>そだ</rt></ruby>てた<ruby>野菜<rt>やさい</rt></ruby>は、お<ruby>店<rt>みせ</rt></ruby>で<ruby>買<rt>か</rt></ruby>うものよりもずっとおいしく<ruby>感<rt>かん</rt></ruby>じられます。\n\n<ruby>問<rt>と</rt></ruby>い：この<ruby>人<rt>ひと</rt></ruby>はトマトを<ruby>育<rt>そだ</rt></ruby>ててどう<ruby>感<rt>かん</rt></ruby>じましたか。"
       },
       {
         "category": "grammar_form",
@@ -28842,7 +28842,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【自然エネルギーの普及】\n近年、地球温暖化対策として太陽光や風力などの再生可能エネルギーの導入が進んでいる。初期コストの高さや天候に左右されるといった課題はあるものの、蓄電池技術の向上により安定供給への道が開かれつつある。",
-        "question": "次の文章を読んで、後の問いに答えなさい。\\n\\n外国語を上手に話せるようになるためには、単語や文法を覚えるだけでなく、実際に声に出して練習することが大切です。頭の中で文を作ることができても、口を動かして練習しないと、会話のときにすぐ言葉が出てこないからです。毎日五分でもいいので、教科書を声に出して読む練習を続けると効果があります。\\n\\n問い：会話ですぐ言葉が出てくるようにするために、何が大切だと述べられていますか。",
+        "question": "次の文章を読んで、後の問いに答えなさい。\n\n外国語を上手に話せるようになるためには、単語や文法を覚えるだけでなく、実際に声に出して練習することが大切です。頭の中で文を作ることができても、口を動かして練習しないと、会話のときにすぐ言葉が出てこないからです。毎日五分でもいいので、教科書を声に出して読む練習を続けると効果があります。\n\n問い：会話ですぐ言葉が出てくるようにするために、何が大切だと述べられていますか。",
         "options": [
           "毎日少しでも声に出して練習すること",
           "難しい文法の本だけをたくさん読むこと",
@@ -28854,7 +28854,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n3-g-0129",
         "level": "N3",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n<ruby>外国<rt>がいこく</rt></ruby><ruby>語<rt>ご</rt></ruby>を<ruby>上手<rt>じょうず</rt></ruby>に<ruby>話<rt>はな</rt></ruby>せるようになるためには、<ruby>単語<rt>たんご</rt></ruby>や<ruby>文法<rt>ぶんぽう</rt></ruby>を<ruby>覚<rt>おぼ</rt></ruby>えるだけでなく、<ruby>実際<rt>じっさい</rt></ruby>に<ruby>声<rt>こえ</rt></ruby>に<ruby>出<rt>だ</rt></ruby>して<ruby>練習<rt>れんしゅう</rt></ruby>することが<ruby>大切<rt>たいせつ</rt></ruby>です。<ruby>頭<rt>あたま</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で<ruby>文<rt>ぶん</rt></ruby>を<ruby>作<rt>つく</rt></ruby>ることができても、<ruby>口<rt>くち</rt></ruby>を<ruby>動<rt>うご</rt></ruby>かして<ruby>練習<rt>れんしゅう</rt></ruby>しないと、<ruby>会話<rt>かいわ</rt></ruby>のときにすぐ<ruby>言葉<rt>ことば</rt></ruby>が<ruby>出<rt>で</rt></ruby>てこないからです。<ruby>毎日<rt>まいにち</rt></ruby><ruby>五<rt>ご</rt></ruby><ruby>分<rt>ふん</rt></ruby>でもいいので、<ruby>教科書<rt>きょうかしょ</rt></ruby>を<ruby>声<rt>こえ</rt></ruby>に<ruby>出<rt>だ</rt></ruby>して<ruby>読<rt>よ</rt></ruby>む<ruby>練習<rt>れんしゅう</rt></ruby>を<ruby>続<rt>つづ</rt></ruby>けると<ruby>効果<rt>こうか</rt></ruby>があります。\\n\\n<ruby>問<rt>と</rt></ruby>い：<ruby>会話<rt>かいわ</rt></ruby>ですぐ<ruby>言葉<rt>ことば</rt></ruby>が<ruby>出<rt>で</rt></ruby>てくるようにするために、<ruby>何<rt>なに</rt></ruby>が<ruby>大切<rt>たいせつ</rt></ruby>だと<ruby>述<rt>の</rt></ruby>べられていますか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\n\n<ruby>外国<rt>がいこく</rt></ruby><ruby>語<rt>ご</rt></ruby>を<ruby>上手<rt>じょうず</rt></ruby>に<ruby>話<rt>はな</rt></ruby>せるようになるためには、<ruby>単語<rt>たんご</rt></ruby>や<ruby>文法<rt>ぶんぽう</rt></ruby>を<ruby>覚<rt>おぼ</rt></ruby>えるだけでなく、<ruby>実際<rt>じっさい</rt></ruby>に<ruby>声<rt>こえ</rt></ruby>に<ruby>出<rt>だ</rt></ruby>して<ruby>練習<rt>れんしゅう</rt></ruby>することが<ruby>大切<rt>たいせつ</rt></ruby>です。<ruby>頭<rt>あたま</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で<ruby>文<rt>ぶん</rt></ruby>を<ruby>作<rt>つく</rt></ruby>ることができても、<ruby>口<rt>くち</rt></ruby>を<ruby>動<rt>うご</rt></ruby>かして<ruby>練習<rt>れんしゅう</rt></ruby>しないと、<ruby>会話<rt>かいわ</rt></ruby>のときにすぐ<ruby>言葉<rt>ことば</rt></ruby>が<ruby>出<rt>で</rt></ruby>てこないからです。<ruby>毎日<rt>まいにち</rt></ruby><ruby>五<rt>ご</rt></ruby><ruby>分<rt>ふん</rt></ruby>でもいいので、<ruby>教科書<rt>きょうかしょ</rt></ruby>を<ruby>声<rt>こえ</rt></ruby>に<ruby>出<rt>だ</rt></ruby>して<ruby>読<rt>よ</rt></ruby>む<ruby>練習<rt>れんしゅう</rt></ruby>を<ruby>続<rt>つづ</rt></ruby>けると<ruby>効果<rt>こうか</rt></ruby>があります。\n\n<ruby>問<rt>と</rt></ruby>い：<ruby>会話<rt>かいわ</rt></ruby>ですぐ<ruby>言葉<rt>ことば</rt></ruby>が<ruby>出<rt>で</rt></ruby>てくるようにするために、<ruby>何<rt>なに</rt></ruby>が<ruby>大切<rt>たいせつ</rt></ruby>だと<ruby>述<rt>の</rt></ruby>べられていますか。"
       },
       {
         "category": "grammar_form",
@@ -28895,7 +28895,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【現代人の睡眠事情】\nスマートフォンやパソコンの普及に伴い、夜遅くまで画面を見続ける人が増え、慢性的な睡眠不足が社会問題となっている。ブルーライトは脳を覚醒させるため、就寝前1時間はデジタル機器から離れることが推奨されている。",
-        "question": "次の文章を読んで、後の問いに答えなさい。\\n\\n駅前の商店街では、今月から毎週土曜日の午後に地元の新鮮な野菜や果物を売る市場が開かれています。生産者の人たちと直接話しながら買い物ができるので、おいしい食べ方や保存の方法を聞くこともできます。子どもからお年寄りまで多くの人が集まり、町が以前よりにぎやかになりました。\\n\\n問い：この市場のよいところとして書かれているものはどれですか。",
+        "question": "次の文章を読んで、後の問いに答えなさい。\n\n駅前の商店街では、今月から毎週土曜日の午後に地元の新鮮な野菜や果物を売る市場が開かれています。生産者の人たちと直接話しながら買い物ができるので、おいしい食べ方や保存の方法を聞くこともできます。子どもからお年寄りまで多くの人が集まり、町が以前よりにぎやかになりました。\n\n問い：この市場のよいところとして書かれているものはどれですか。",
         "options": [
           "夜遅くまで毎日開いていること",
           "すべての商品が半額で買えること",
@@ -28907,7 +28907,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n3-g-0132",
         "level": "N3",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n<ruby>駅前<rt>えきまえ</rt></ruby>の<ruby>商店<rt>しょうてん</rt></ruby><ruby>街<rt>がい</rt></ruby>では、<ruby>今月<rt>こんげつ</rt></ruby>から<ruby>毎週<rt>まいしゅう</rt></ruby><ruby>土曜日<rt>どようび</rt></ruby>の<ruby>午後<rt>ごご</rt></ruby>に<ruby>地元<rt>じもと</rt></ruby>の<ruby>新鮮<rt>しんせん</rt></ruby>な<ruby>野菜<rt>やさい</rt></ruby>や<ruby>果物<rt>くだもの</rt></ruby>を<ruby>売<rt>う</rt></ruby>る<ruby>市場<rt>しじょう</rt></ruby>が<ruby>開<rt>ひら</rt></ruby>かれています。<ruby>生産<rt>せいさん</rt></ruby><ruby>者<rt>しゃ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>たちと<ruby>直接<rt>ちょくせつ</rt></ruby><ruby>話<rt>はな</rt></ruby>しながら<ruby>買い物<rt>かいもの</rt></ruby>ができるので、おいしい<ruby>食<rt>た</rt></ruby>べ<ruby>方<rt>かた</rt></ruby>や<ruby>保存<rt>ほぞん</rt></ruby>の<ruby>方法<rt>ほうほう</rt></ruby>を<ruby>聞<rt>き</rt></ruby>くこともできます。<ruby>子<rt>こ</rt></ruby>どもからお<ruby>年寄<rt>としよ</rt></ruby>りまで<ruby>多<rt>おお</rt></ruby>くの<ruby>人<rt>ひと</rt></ruby>が<ruby>集<rt>あつ</rt></ruby>まり、<ruby>町<rt>まち</rt></ruby>が<ruby>以前<rt>いぜん</rt></ruby>よりにぎやかになりました。\\n\\n<ruby>問<rt>と</rt></ruby>い：この<ruby>市場<rt>しじょう</rt></ruby>のよいところとして<ruby>書<rt>か</rt></ruby>かれているものはどれですか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\n\n<ruby>駅前<rt>えきまえ</rt></ruby>の<ruby>商店<rt>しょうてん</rt></ruby><ruby>街<rt>がい</rt></ruby>では、<ruby>今月<rt>こんげつ</rt></ruby>から<ruby>毎週<rt>まいしゅう</rt></ruby><ruby>土曜日<rt>どようび</rt></ruby>の<ruby>午後<rt>ごご</rt></ruby>に<ruby>地元<rt>じもと</rt></ruby>の<ruby>新鮮<rt>しんせん</rt></ruby>な<ruby>野菜<rt>やさい</rt></ruby>や<ruby>果物<rt>くだもの</rt></ruby>を<ruby>売<rt>う</rt></ruby>る<ruby>市場<rt>しじょう</rt></ruby>が<ruby>開<rt>ひら</rt></ruby>かれています。<ruby>生産<rt>せいさん</rt></ruby><ruby>者<rt>しゃ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>たちと<ruby>直接<rt>ちょくせつ</rt></ruby><ruby>話<rt>はな</rt></ruby>しながら<ruby>買い物<rt>かいもの</rt></ruby>ができるので、おいしい<ruby>食<rt>た</rt></ruby>べ<ruby>方<rt>かた</rt></ruby>や<ruby>保存<rt>ほぞん</rt></ruby>の<ruby>方法<rt>ほうほう</rt></ruby>を<ruby>聞<rt>き</rt></ruby>くこともできます。<ruby>子<rt>こ</rt></ruby>どもからお<ruby>年寄<rt>としよ</rt></ruby>りまで<ruby>多<rt>おお</rt></ruby>くの<ruby>人<rt>ひと</rt></ruby>が<ruby>集<rt>あつ</rt></ruby>まり、<ruby>町<rt>まち</rt></ruby>が<ruby>以前<rt>いぜん</rt></ruby>よりにぎやかになりました。\n\n<ruby>問<rt>と</rt></ruby>い：この<ruby>市場<rt>しじょう</rt></ruby>のよいところとして<ruby>書<rt>か</rt></ruby>かれているものはどれですか。"
       },
       {
         "category": "grammar_form",
@@ -28948,7 +28948,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【伝統工芸の新たな挑戦】\n少子高齢化や生活様式の変化により需要が減少していた伝統工芸品が、海外市場や若者向けデザインを取り入れることで息を吹き返している。伝統の職人技を守りつつ、現代のニーズに合わせた製品開発が実を結んでいる。",
-        "question": "次の文章を読んで、後の問いに答えなさい。\\n\\n私は先月からギターの練習を始めました。最初は指が痛くてきれいな音が出ませんでしたが、あきらめずに少しずつ練習を続けました。昨日、初めて簡単な曲を最後まで弾くことができて、とてもうれしかったです。これからはもっと練習して、友だちの前でも弾けるようになりたいです。\\n\\n問い：この人のこれからの目標は何ですか。",
+        "question": "次の文章を読んで、後の問いに答えなさい。\n\n私は先月からギターの練習を始めました。最初は指が痛くてきれいな音が出ませんでしたが、あきらめずに少しずつ練習を続けました。昨日、初めて簡単な曲を最後まで弾くことができて、とてもうれしかったです。これからはもっと練習して、友だちの前でも弾けるようになりたいです。\n\n問い：この人のこれからの目標は何ですか。",
         "options": [
           "新しいギターをもう一本買うこと",
           "自分で曲を作ってみること",
@@ -28960,7 +28960,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n3-g-0135",
         "level": "N3",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n<ruby>私<rt>わたし</rt></ruby>は<ruby>先月<rt>せんげつ</rt></ruby>からギターの<ruby>練習<rt>れんしゅう</rt></ruby>を<ruby>始<rt>はじ</rt></ruby>めました。<ruby>最初<rt>さいしょ</rt></ruby>は<ruby>指<rt>ゆび</rt></ruby>が<ruby>痛<rt>いた</rt></ruby>くてきれいな<ruby>音<rt>おと</rt></ruby>が<ruby>出<rt>で</rt></ruby>ませんでしたが、あきらめずに<ruby>少<rt>すこ</rt></ruby>しずつ<ruby>練習<rt>れんしゅう</rt></ruby>を<ruby>続<rt>つづ</rt></ruby>けました。<ruby>昨日<rt>きのう</rt></ruby>、<ruby>初<rt>はじ</rt></ruby>めて<ruby>簡単<rt>かんたん</rt></ruby>な<ruby>曲<rt>きょく</rt></ruby>を<ruby>最後<rt>さいご</rt></ruby>まで<ruby>弾<rt>ひ</rt></ruby>くことができて、とてもうれしかったです。これからはもっと<ruby>練習<rt>れんしゅう</rt></ruby>して、<ruby>友<rt>とも</rt></ruby>だちの<ruby>前<rt>まえ</rt></ruby>でも<ruby>弾<rt>はじ</rt></ruby>けるようになりたいです。\\n\\n<ruby>問<rt>と</rt></ruby>い：この<ruby>人<rt>ひと</rt></ruby>のこれからの<ruby>目標<rt>もくひょう</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\n\n<ruby>私<rt>わたし</rt></ruby>は<ruby>先月<rt>せんげつ</rt></ruby>からギターの<ruby>練習<rt>れんしゅう</rt></ruby>を<ruby>始<rt>はじ</rt></ruby>めました。<ruby>最初<rt>さいしょ</rt></ruby>は<ruby>指<rt>ゆび</rt></ruby>が<ruby>痛<rt>いた</rt></ruby>くてきれいな<ruby>音<rt>おと</rt></ruby>が<ruby>出<rt>で</rt></ruby>ませんでしたが、あきらめずに<ruby>少<rt>すこ</rt></ruby>しずつ<ruby>練習<rt>れんしゅう</rt></ruby>を<ruby>続<rt>つづ</rt></ruby>けました。<ruby>昨日<rt>きのう</rt></ruby>、<ruby>初<rt>はじ</rt></ruby>めて<ruby>簡単<rt>かんたん</rt></ruby>な<ruby>曲<rt>きょく</rt></ruby>を<ruby>最後<rt>さいご</rt></ruby>まで<ruby>弾<rt>ひ</rt></ruby>くことができて、とてもうれしかったです。これからはもっと<ruby>練習<rt>れんしゅう</rt></ruby>して、<ruby>友<rt>とも</rt></ruby>だちの<ruby>前<rt>まえ</rt></ruby>でも<ruby>弾<rt>はじ</rt></ruby>けるようになりたいです。\n\n<ruby>問<rt>と</rt></ruby>い：この<ruby>人<rt>ひと</rt></ruby>のこれからの<ruby>目標<rt>もくひょう</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか。"
       },
       {
         "category": "grammar_form",
@@ -29552,7 +29552,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ぢゅうじゅん"
         ],
         "correct": 2,
-        "explanation": "「中旬」の正しい読み方は【ちゅうじゅん】です。（意味：）",
+        "explanation": "「中旬」の正しい読み方は【ちゅうじゅん】です。",
         "translationEn": "I'm expecting my baby in the middle of January.",
         "id": "n2-v-0031",
         "level": "N2",
@@ -29586,7 +29586,7 @@ window.JLPT_QUESTIONS_DATA = {
           "玄関"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【小指】（こゆび：）です。",
+        "explanation": "文脈から最も自然で適切な語は【小指】（こゆび）です。",
         "translationEn": "My little finger is swollen.",
         "id": "n2-v-0033",
         "level": "N2",
@@ -29603,7 +29603,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ぽうや"
         ],
         "correct": 1,
-        "explanation": "「坊や」の正しい読み方は【ぼうや】です。（意味：）",
+        "explanation": "「坊や」の正しい読み方は【ぼうや】です。",
         "translationEn": "Where is your mother, boy?",
         "id": "n2-v-0034",
         "level": "N2",
@@ -29617,7 +29617,7 @@ window.JLPT_QUESTIONS_DATA = {
           "発つ",
           "着々",
           "広場",
-          "政党"
+          "会場"
         ],
         "correct": 2,
         "explanation": "ひらがな「ひろば」に該当する正しい漢字は【広場】です。",
@@ -29637,7 +29637,7 @@ window.JLPT_QUESTIONS_DATA = {
           "茂る"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【茂る】（しげる：）です。",
+        "explanation": "文脈から最も自然で適切な語は【茂る】（しげる）です。",
         "translationEn": "The young leaves are lush.",
         "id": "n2-v-0036",
         "level": "N2",
@@ -29654,7 +29654,7 @@ window.JLPT_QUESTIONS_DATA = {
           "かんぢょう"
         ],
         "correct": 0,
-        "explanation": "「官庁」の正しい読み方は【かんちょう】です。（意味：）",
+        "explanation": "「官庁」の正しい読み方は【かんちょう】です。",
         "translationEn": "He has a good position in a government office.",
         "id": "n2-v-0037",
         "level": "N2",
@@ -29688,7 +29688,7 @@ window.JLPT_QUESTIONS_DATA = {
           "映す"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【惜しい】（おしい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【惜しい】（おしい）です。",
         "translationEn": "Life is dear to everybody.",
         "id": "n2-v-0039",
         "level": "N2",
@@ -29705,7 +29705,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ていいん"
         ],
         "correct": 3,
-        "explanation": "「定員」の正しい読み方は【ていいん】です。（意味：）",
+        "explanation": "「定員」の正しい読み方は【ていいん】です。",
         "translationEn": "This elevator's capacity is ten people.",
         "id": "n2-v-0040",
         "level": "N2",
@@ -29731,19 +29731,19 @@ window.JLPT_QUESTIONS_DATA = {
       {
         "category": "vocabulary",
         "categoryJa": "語彙・文脈規定",
-        "question": "彼らは（　　）を組織した。",
+        "question": "彼らは地域のボランティア（　　）を組織した。",
         "options": [
-          "神様",
-          "政党",
           "会館",
-          "正面"
+          "団体",
+          "正面",
+          "階段"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【政党】（せいとう：）です。",
-        "translationEn": "They organized a political party.",
+        "explanation": "文脈から最も自然で適切な語は【団体】（だんたい）です。",
+        "translationEn": "They organized a local volunteer group.",
         "id": "n2-v-0042",
         "level": "N2",
-        "question_ruby": "<ruby>彼<rt>かれ</rt></ruby>らは（　　）を<ruby>組織<rt>そしき</rt></ruby>した。"
+        "question_ruby": "<ruby>彼<rt>かれ</rt></ruby>らは<ruby>地域<rt>ちいき</rt></ruby>のボランティア（　　）を<ruby>組織<rt>そしき</rt></ruby>した。"
       },
       {
         "category": "kanji_reading",
@@ -29756,7 +29756,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ちゃぐちゃく"
         ],
         "correct": 2,
-        "explanation": "「着々」の正しい読み方は【ちゃくちゃく】です。（意味：）",
+        "explanation": "「着々」の正しい読み方は【ちゃくちゃく】です。",
         "translationEn": "The work is progressing steadily.",
         "id": "n2-v-0043",
         "level": "N2",
@@ -29790,7 +29790,7 @@ window.JLPT_QUESTIONS_DATA = {
           "冷やす"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【商社】（しょうしゃ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【商社】（しょうしゃ）です。",
         "translationEn": "I work for a trading company.",
         "id": "n2-v-0045",
         "level": "N2",
@@ -29807,7 +29807,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ぜいしょ"
         ],
         "correct": 1,
-        "explanation": "「清書」の正しい読み方は【せいしょ】です。（意味：）",
+        "explanation": "「清書」の正しい読み方は【せいしょ】です。",
         "translationEn": "Mayuko made a fair copy of the draft.",
         "id": "n2-v-0046",
         "level": "N2",
@@ -29841,7 +29841,7 @@ window.JLPT_QUESTIONS_DATA = {
           "重量"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【重量】（じゅうりょう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【重量】（じゅうりょう）です。",
         "translationEn": "I haven't weighed myself recently.",
         "id": "n2-v-0048",
         "level": "N2",
@@ -29858,7 +29858,7 @@ window.JLPT_QUESTIONS_DATA = {
           "うづす"
         ],
         "correct": 0,
-        "explanation": "「映す」の正しい読み方は【うつす】です。（意味：）",
+        "explanation": "「映す」の正しい読み方は【うつす】です。",
         "translationEn": "A garden is the reflection of the gardener.",
         "id": "n2-v-0049",
         "level": "N2",
@@ -29892,7 +29892,7 @@ window.JLPT_QUESTIONS_DATA = {
           "感想"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【会館】（かいかん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【会館】（かいかん）です。",
         "translationEn": "The student hall is for benefit of the students.",
         "id": "n2-v-0051",
         "level": "N2",
@@ -29909,7 +29909,7 @@ window.JLPT_QUESTIONS_DATA = {
           "しょうめん"
         ],
         "correct": 3,
-        "explanation": "「正面」の正しい読み方は【しょうめん】です。（意味：）",
+        "explanation": "「正面」の正しい読み方は【しょうめん】です。",
         "translationEn": "The two cars crashed head-on.",
         "id": "n2-v-0052",
         "level": "N2",
@@ -29943,7 +29943,7 @@ window.JLPT_QUESTIONS_DATA = {
           "信ずる"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【冷やす】（ひやす：）です。",
+        "explanation": "文脈から最も自然で適切な語は【冷やす】（ひやす）です。",
         "translationEn": "Apples are sweeter when cold.",
         "id": "n2-v-0054",
         "level": "N2",
@@ -29960,7 +29960,7 @@ window.JLPT_QUESTIONS_DATA = {
           "しょうぎん"
         ],
         "correct": 2,
-        "explanation": "「賞金」の正しい読み方は【しょうきん】です。（意味：）",
+        "explanation": "「賞金」の正しい読み方は【しょうきん】です。",
         "translationEn": "He deposited the prize money in the bank.",
         "id": "n2-v-0055",
         "level": "N2",
@@ -29994,7 +29994,7 @@ window.JLPT_QUESTIONS_DATA = {
           "線路"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【派手】（はで：）です。",
+        "explanation": "文脈から最も自然で適切な語は【派手】（はで）です。",
         "translationEn": "It's too loud.",
         "id": "n2-v-0057",
         "level": "N2",
@@ -30011,7 +30011,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ぎょきょう"
         ],
         "correct": 1,
-        "explanation": "「漁業」の正しい読み方は【ぎょぎょう】です。（意味：）",
+        "explanation": "「漁業」の正しい読み方は【ぎょぎょう】です。",
         "translationEn": "The economy of the island is dependent on the fishing industry.",
         "id": "n2-v-0058",
         "level": "N2",
@@ -30045,7 +30045,7 @@ window.JLPT_QUESTIONS_DATA = {
           "領事"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【領事】（りょうじ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【領事】（りょうじ）です。",
         "translationEn": "I work at the consulate.",
         "id": "n2-v-0060",
         "level": "N2",
@@ -30062,7 +30062,7 @@ window.JLPT_QUESTIONS_DATA = {
           "しょせぎ"
         ],
         "correct": 0,
-        "explanation": "「書籍」の正しい読み方は【しょせき】です。（意味：）",
+        "explanation": "「書籍」の正しい読み方は【しょせき】です。",
         "translationEn": "This book is really old.",
         "id": "n2-v-0061",
         "level": "N2",
@@ -30096,7 +30096,7 @@ window.JLPT_QUESTIONS_DATA = {
           "動作"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【花嫁】（はなよめ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【花嫁】（はなよめ）です。",
         "translationEn": "The bride suddenly laughed.",
         "id": "n2-v-0063",
         "level": "N2",
@@ -30113,7 +30113,7 @@ window.JLPT_QUESTIONS_DATA = {
           "かんそう"
         ],
         "correct": 3,
-        "explanation": "「感想」の正しい読み方は【かんそう】です。（意味：）",
+        "explanation": "「感想」の正しい読み方は【かんそう】です。",
         "translationEn": "What do you think of it?",
         "id": "n2-v-0064",
         "level": "N2",
@@ -30147,7 +30147,7 @@ window.JLPT_QUESTIONS_DATA = {
           "満点"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【信ずる】（しんずる：）です。",
+        "explanation": "文脈から最も自然で適切な語は【信ずる】（しんずる）です。",
         "translationEn": "Seeing is believing.",
         "id": "n2-v-0066",
         "level": "N2",
@@ -30164,7 +30164,7 @@ window.JLPT_QUESTIONS_DATA = {
           "てきあがり"
         ],
         "correct": 2,
-        "explanation": "「出来上がり」の正しい読み方は【できあがり】です。（意味：）",
+        "explanation": "「出来上がり」の正しい読み方は【できあがり】です。",
         "translationEn": "The plans have been drawn up.",
         "id": "n2-v-0067",
         "level": "N2",
@@ -30198,7 +30198,7 @@ window.JLPT_QUESTIONS_DATA = {
           "臨時"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【線路】（せんろ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【線路】（せんろ）です。",
         "translationEn": "I cross the rail tracks every morning.",
         "id": "n2-v-0069",
         "level": "N2",
@@ -30215,7 +30215,7 @@ window.JLPT_QUESTIONS_DATA = {
           "けっさぐ"
         ],
         "correct": 1,
-        "explanation": "「傑作」の正しい読み方は【けっさく】です。（意味：）",
+        "explanation": "「傑作」の正しい読み方は【けっさく】です。",
         "translationEn": "This is a masterpiece.",
         "id": "n2-v-0070",
         "level": "N2",
@@ -30266,7 +30266,7 @@ window.JLPT_QUESTIONS_DATA = {
           "じつれ"
         ],
         "correct": 0,
-        "explanation": "「実例」の正しい読み方は【じつれい】です。（意味：）",
+        "explanation": "「実例」の正しい読み方は【じつれい】です。",
         "translationEn": "Example is better than precept.",
         "id": "n2-v-0073",
         "level": "N2",
@@ -30300,7 +30300,7 @@ window.JLPT_QUESTIONS_DATA = {
           "朗らか"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【動作】（どうさ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【動作】（どうさ）です。",
         "translationEn": "He is slow in action.",
         "id": "n2-v-0075",
         "level": "N2",
@@ -30317,7 +30317,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ふけつ"
         ],
         "correct": 3,
-        "explanation": "「不潔」の正しい読み方は【ふけつ】です。（意味：）",
+        "explanation": "「不潔」の正しい読み方は【ふけつ】です。",
         "translationEn": "Tom's filthy.",
         "id": "n2-v-0076",
         "level": "N2",
@@ -30351,7 +30351,7 @@ window.JLPT_QUESTIONS_DATA = {
           "突っ込む"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【匂う】（におう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【匂う】（におう）です。",
         "translationEn": "When spring sets in, the flowers smell sweet.",
         "id": "n2-v-0078",
         "level": "N2",
@@ -30368,7 +30368,7 @@ window.JLPT_QUESTIONS_DATA = {
           "けば"
         ],
         "correct": 2,
-        "explanation": "「競馬」の正しい読み方は【けいば】です。（意味：）",
+        "explanation": "「競馬」の正しい読み方は【けいば】です。",
         "translationEn": "He watched the horse racing through his binoculars.",
         "id": "n2-v-0079",
         "level": "N2",
@@ -30402,7 +30402,7 @@ window.JLPT_QUESTIONS_DATA = {
           "編集"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【付近】（ふきん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【付近】（ふきん）です。",
         "translationEn": "You can't park around here.",
         "id": "n2-v-0081",
         "level": "N2",
@@ -30419,7 +30419,7 @@ window.JLPT_QUESTIONS_DATA = {
           "かすいよく"
         ],
         "correct": 1,
-        "explanation": "「海水浴」の正しい読み方は【かいすいよく】です。（意味：）",
+        "explanation": "「海水浴」の正しい読み方は【かいすいよく】です。",
         "translationEn": "I went swimming in the ocean.",
         "id": "n2-v-0082",
         "level": "N2",
@@ -30453,7 +30453,7 @@ window.JLPT_QUESTIONS_DATA = {
           "恩恵"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【恩恵】（おんけい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【恩恵】（おんけい）です。",
         "translationEn": "It is beneath my dignity to ask a favor.",
         "id": "n2-v-0084",
         "level": "N2",
@@ -30470,7 +30470,7 @@ window.JLPT_QUESTIONS_DATA = {
           "たどえる"
         ],
         "correct": 0,
-        "explanation": "「例える」の正しい読み方は【たとえる】です。（意味：）",
+        "explanation": "「例える」の正しい読み方は【たとえる】です。",
         "translationEn": "Reading a book can be compared to making a journey.",
         "id": "n2-v-0085",
         "level": "N2",
@@ -30504,7 +30504,7 @@ window.JLPT_QUESTIONS_DATA = {
           "総理大臣"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【朗らか】（ほがらか：）です。",
+        "explanation": "文脈から最も自然で適切な語は【朗らか】（ほがらか）です。",
         "translationEn": "He is always cheerful.",
         "id": "n2-v-0087",
         "level": "N2",
@@ -30521,7 +30521,7 @@ window.JLPT_QUESTIONS_DATA = {
           "おうよう"
         ],
         "correct": 3,
-        "explanation": "「応用」の正しい読み方は【おうよう】です。（意味：）",
+        "explanation": "「応用」の正しい読み方は【おうよう】です。",
         "translationEn": "Today's pure mathematics is tomorrow's applied mathematics.",
         "id": "n2-v-0088",
         "level": "N2",
@@ -30555,7 +30555,7 @@ window.JLPT_QUESTIONS_DATA = {
           "掘る"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【突っ込む】（つっこむ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【突っ込む】（つっこむ）です。",
         "translationEn": "Don't pry into the affairs of others.",
         "id": "n2-v-0090",
         "level": "N2",
@@ -30572,7 +30572,7 @@ window.JLPT_QUESTIONS_DATA = {
           "とげこむ"
         ],
         "correct": 2,
-        "explanation": "「溶け込む」の正しい読み方は【とけこむ】です。（意味：）",
+        "explanation": "「溶け込む」の正しい読み方は【とけこむ】です。",
         "translationEn": "The sky seemed to blend with the sea.",
         "id": "n2-v-0091",
         "level": "N2",
@@ -30606,7 +30606,7 @@ window.JLPT_QUESTIONS_DATA = {
           "原始"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【夜行】（やこう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【夜行】（やこう）です。",
         "translationEn": "Cats are active at night.",
         "id": "n2-v-0093",
         "level": "N2",
@@ -30623,7 +30623,7 @@ window.JLPT_QUESTIONS_DATA = {
           "こうじゃ"
         ],
         "correct": 1,
-        "explanation": "「校舎」の正しい読み方は【こうしゃ】です。（意味：）",
+        "explanation": "「校舎」の正しい読み方は【こうしゃ】です。",
         "translationEn": "The schoolhouse was burnt to ashes.",
         "id": "n2-v-0094",
         "level": "N2",
@@ -30657,7 +30657,7 @@ window.JLPT_QUESTIONS_DATA = {
           "随筆"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【随筆】（ずいひつ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【随筆】（ずいひつ）です。",
         "translationEn": "She set about writing the essay.",
         "id": "n2-v-0096",
         "level": "N2",
@@ -30674,7 +30674,7 @@ window.JLPT_QUESTIONS_DATA = {
           "もうげる"
         ],
         "correct": 0,
-        "explanation": "「儲ける」の正しい読み方は【もうける】です。（意味：）",
+        "explanation": "「儲ける」の正しい読み方は【もうける】です。",
         "translationEn": "A penny saved is a penny earned.",
         "id": "n2-v-0097",
         "level": "N2",
@@ -30708,7 +30708,7 @@ window.JLPT_QUESTIONS_DATA = {
           "円周"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【総理大臣】（そうりだいじん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【総理大臣】（そうりだいじん）です。",
         "translationEn": "The Prime Minister has resigned.",
         "id": "n2-v-0099",
         "level": "N2",
@@ -30725,7 +30725,7 @@ window.JLPT_QUESTIONS_DATA = {
           "つうろ"
         ],
         "correct": 3,
-        "explanation": "「通路」の正しい読み方は【つうろ】です。（意味：）",
+        "explanation": "「通路」の正しい読み方は【つうろ】です。",
         "translationEn": "They're in aisle two.",
         "id": "n2-v-0100",
         "level": "N2",
@@ -30759,7 +30759,7 @@ window.JLPT_QUESTIONS_DATA = {
           "兵隊"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【掘る】（ほる：）です。",
+        "explanation": "文脈から最も自然で適切な語は【掘る】（ほる）です。",
         "translationEn": "Badgers dig deep holes.",
         "id": "n2-v-0102",
         "level": "N2",
@@ -30776,7 +30776,7 @@ window.JLPT_QUESTIONS_DATA = {
           "こせい"
         ],
         "correct": 2,
-        "explanation": "「公正」の正しい読み方は【こうせい】です。（意味：）",
+        "explanation": "「公正」の正しい読み方は【こうせい】です。",
         "translationEn": "He acted fairly towards me.",
         "id": "n2-v-0103",
         "level": "N2",
@@ -30810,7 +30810,7 @@ window.JLPT_QUESTIONS_DATA = {
           "草履"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【原始】（げんし：）です。",
+        "explanation": "文脈から最も自然で適切な語は【原始】（げんし）です。",
         "translationEn": "The primitive man was frightened at the sign of the beast.",
         "id": "n2-v-0105",
         "level": "N2",
@@ -30827,7 +30827,7 @@ window.JLPT_QUESTIONS_DATA = {
           "える"
         ],
         "correct": 1,
-        "explanation": "「飢える」の正しい読み方は【うえる】です。（意味：）",
+        "explanation": "「飢える」の正しい読み方は【うえる】です。",
         "translationEn": "Stealing is preferable to starving.",
         "id": "n2-v-0106",
         "level": "N2",
@@ -30861,7 +30861,7 @@ window.JLPT_QUESTIONS_DATA = {
           "狙う"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【狙う】（ねらう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【狙う】（ねらう）です。",
         "translationEn": "If you’re going to aim for something, aim for the University of Tokyo.",
         "id": "n2-v-0108",
         "level": "N2",
@@ -30878,7 +30878,7 @@ window.JLPT_QUESTIONS_DATA = {
           "がてい"
         ],
         "correct": 0,
-        "explanation": "「課程」の正しい読み方は【かてい】です。（意味：）",
+        "explanation": "「課程」の正しい読み方は【かてい】です。",
         "translationEn": "I completed the whole high school curriculum.",
         "id": "n2-v-0109",
         "level": "N2",
@@ -30912,7 +30912,7 @@ window.JLPT_QUESTIONS_DATA = {
           "作製"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【円周】（えんしゅう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【円周】（えんしゅう）です。",
         "translationEn": "Is it possible to determine the diameter from the circumference?",
         "id": "n2-v-0111",
         "level": "N2",
@@ -30929,7 +30929,7 @@ window.JLPT_QUESTIONS_DATA = {
           "へいたい"
         ],
         "correct": 3,
-        "explanation": "「兵隊」の正しい読み方は【へいたい】です。（意味：）",
+        "explanation": "「兵隊」の正しい読み方は【へいたい】です。",
         "translationEn": "The soldiers were guarding the bridge.",
         "id": "n2-v-0112",
         "level": "N2",
@@ -30963,7 +30963,7 @@ window.JLPT_QUESTIONS_DATA = {
           "対策"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【用途】（ようと：）です。",
+        "explanation": "文脈から最も自然で適切な語は【用途】（ようと）です。",
         "translationEn": "I'm not sure what it's used for.",
         "id": "n2-v-0114",
         "level": "N2",
@@ -30980,7 +30980,7 @@ window.JLPT_QUESTIONS_DATA = {
           "せぎどう"
         ],
         "correct": 2,
-        "explanation": "「赤道」の正しい読み方は【せきどう】です。（意味：）",
+        "explanation": "「赤道」の正しい読み方は【せきどう】です。",
         "translationEn": "The ship will cross the equator tonight.",
         "id": "n2-v-0115",
         "level": "N2",
@@ -31014,7 +31014,7 @@ window.JLPT_QUESTIONS_DATA = {
           "森林"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【憧れる】（あこがれる：）です。",
+        "explanation": "文脈から最も自然で適切な語は【憧れる】（あこがれる）です。",
         "translationEn": "All art constantly aspires towards the condition of music.",
         "id": "n2-v-0117",
         "level": "N2",
@@ -31031,7 +31031,7 @@ window.JLPT_QUESTIONS_DATA = {
           "にくらし"
         ],
         "correct": 1,
-        "explanation": "「憎らしい」の正しい読み方は【にくらしい】です。（意味：）",
+        "explanation": "「憎らしい」の正しい読み方は【にくらしい】です。",
         "translationEn": "That man is an odious person!",
         "id": "n2-v-0118",
         "level": "N2",
@@ -31065,7 +31065,7 @@ window.JLPT_QUESTIONS_DATA = {
           "小遣い"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【小遣い】（こづかい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【小遣い】（こづかい）です。",
         "translationEn": "I am short of pocket money.",
         "id": "n2-v-0120",
         "level": "N2",
@@ -31082,7 +31082,7 @@ window.JLPT_QUESTIONS_DATA = {
           "だいせい"
         ],
         "correct": 0,
-        "explanation": "「体制」の正しい読み方は【たいせい】です。（意味：）",
+        "explanation": "「体制」の正しい読み方は【たいせい】です。",
         "translationEn": "The soldiers were on the alert.",
         "id": "n2-v-0121",
         "level": "N2",
@@ -31116,7 +31116,7 @@ window.JLPT_QUESTIONS_DATA = {
           "出来上がる"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【作製】（さくせい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【作製】（さくせい）です。",
         "translationEn": "It takes about two days to make a duplicate key.",
         "id": "n2-v-0123",
         "level": "N2",
@@ -31133,7 +31133,7 @@ window.JLPT_QUESTIONS_DATA = {
           "かけつ"
         ],
         "correct": 3,
-        "explanation": "「可決」の正しい読み方は【かけつ】です。（意味：）",
+        "explanation": "「可決」の正しい読み方は【かけつ】です。",
         "translationEn": "The motion was carried by acclamation.",
         "id": "n2-v-0124",
         "level": "N2",
@@ -31167,7 +31167,7 @@ window.JLPT_QUESTIONS_DATA = {
           "影"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【錆】（さび：）です。",
+        "explanation": "文脈から最も自然で適切な語は【錆】（さび）です。",
         "translationEn": "Too much rest is rust.",
         "id": "n2-v-0126",
         "level": "N2",
@@ -31184,7 +31184,7 @@ window.JLPT_QUESTIONS_DATA = {
           "たえさく"
         ],
         "correct": 2,
-        "explanation": "「対策」の正しい読み方は【たいさく】です。（意味：）",
+        "explanation": "「対策」の正しい読み方は【たいさく】です。",
         "translationEn": "There was a discussion on the measures.",
         "id": "n2-v-0127",
         "level": "N2",
@@ -31218,7 +31218,7 @@ window.JLPT_QUESTIONS_DATA = {
           "役所"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【的確】（てきかく：）です。",
+        "explanation": "文脈から最も自然で適切な語は【的確】（てきかく）です。",
         "translationEn": "His answer is to the point.",
         "id": "n2-v-0129",
         "level": "N2",
@@ -31235,7 +31235,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ちらかず"
         ],
         "correct": 1,
-        "explanation": "「散らかす」の正しい読み方は【ちらかす】です。（意味：）",
+        "explanation": "「散らかす」の正しい読み方は【ちらかす】です。",
         "translationEn": "Don't scatter your things about.",
         "id": "n2-v-0130",
         "level": "N2",
@@ -31286,7 +31286,7 @@ window.JLPT_QUESTIONS_DATA = {
           "いげばな"
         ],
         "correct": 0,
-        "explanation": "「生け花」の正しい読み方は【いけばな】です。（意味：）",
+        "explanation": "「生け花」の正しい読み方は【いけばな】です。",
         "translationEn": "My mother teaches flower arranging.",
         "id": "n2-v-0133",
         "level": "N2",
@@ -31320,7 +31320,7 @@ window.JLPT_QUESTIONS_DATA = {
           "観念"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【役目】（やくめ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【役目】（やくめ）です。",
         "translationEn": "I wonder if my role is also at an end.",
         "id": "n2-v-0135",
         "level": "N2",
@@ -31337,7 +31337,7 @@ window.JLPT_QUESTIONS_DATA = {
           "いちりゅう"
         ],
         "correct": 3,
-        "explanation": "「一流」の正しい読み方は【いちりゅう】です。（意味：）",
+        "explanation": "「一流」の正しい読み方は【いちりゅう】です。",
         "translationEn": "That's a class act.",
         "id": "n2-v-0136",
         "level": "N2",
@@ -31371,7 +31371,7 @@ window.JLPT_QUESTIONS_DATA = {
           "身分"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【電柱】（でんちゅう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【電柱】（でんちゅう）です。",
         "translationEn": "The engineer climbed the telephone pole.",
         "id": "n2-v-0138",
         "level": "N2",
@@ -31388,7 +31388,7 @@ window.JLPT_QUESTIONS_DATA = {
           "おつる"
         ],
         "correct": 2,
-        "explanation": "「映る」の正しい読み方は【うつる】です。（意味：）",
+        "explanation": "「映る」の正しい読み方は【うつる】です。",
         "translationEn": "Mary looked at herself in the mirror.",
         "id": "n2-v-0139",
         "level": "N2",
@@ -31422,7 +31422,7 @@ window.JLPT_QUESTIONS_DATA = {
           "幼児"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【役所】（やくしょ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【役所】（やくしょ）です。",
         "translationEn": "That must be the city hall.",
         "id": "n2-v-0141",
         "level": "N2",
@@ -31439,7 +31439,7 @@ window.JLPT_QUESTIONS_DATA = {
           "かた"
         ],
         "correct": 1,
-        "explanation": "「堅い」の正しい読み方は【かたい】です。（意味：）",
+        "explanation": "「堅い」の正しい読み方は【かたい】です。",
         "translationEn": "He is a tight-lipped man.",
         "id": "n2-v-0142",
         "level": "N2",
@@ -31473,7 +31473,7 @@ window.JLPT_QUESTIONS_DATA = {
           "四捨五入"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【四捨五入】（ししゃごにゅう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【四捨五入】（ししゃごにゅう）です。",
         "translationEn": "Count as one fractions of half a yen and over, but ignore those of less.",
         "id": "n2-v-0144",
         "level": "N2",
@@ -31490,7 +31490,7 @@ window.JLPT_QUESTIONS_DATA = {
           "こうぜき"
         ],
         "correct": 0,
-        "explanation": "「功績」の正しい読み方は【こうせき】です。（意味：）",
+        "explanation": "「功績」の正しい読み方は【こうせき】です。",
         "translationEn": "His services were appreciated.",
         "id": "n2-v-0145",
         "level": "N2",
@@ -31524,7 +31524,7 @@ window.JLPT_QUESTIONS_DATA = {
           "薬品"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【観念】（かんねん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【観念】（かんねん）です。",
         "translationEn": "He has no sense of economy.",
         "id": "n2-v-0147",
         "level": "N2",
@@ -31541,7 +31541,7 @@ window.JLPT_QUESTIONS_DATA = {
           "こういん"
         ],
         "correct": 3,
-        "explanation": "「工員」の正しい読み方は【こういん】です。（意味：）",
+        "explanation": "「工員」の正しい読み方は【こういん】です。",
         "translationEn": "He hired some new workers.",
         "id": "n2-v-0148",
         "level": "N2",
@@ -31575,7 +31575,7 @@ window.JLPT_QUESTIONS_DATA = {
           "英語"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【理科】（りか：）です。",
+        "explanation": "文脈から最も自然で適切な語は【理科】（りか）です。",
         "translationEn": "We're studying physical science.",
         "id": "n2-v-0150",
         "level": "N2",
@@ -31592,7 +31592,7 @@ window.JLPT_QUESTIONS_DATA = {
           "よおじ"
         ],
         "correct": 2,
-        "explanation": "「幼児」の正しい読み方は【ようじ】です。（意味：）",
+        "explanation": "「幼児」の正しい読み方は【ようじ】です。",
         "translationEn": "Tom is a little kid.",
         "id": "n2-v-0151",
         "level": "N2",
@@ -31626,7 +31626,7 @@ window.JLPT_QUESTIONS_DATA = {
           "日帰り"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【入れ物】（いれもの：）です。",
+        "explanation": "文脈から最も自然で適切な語は【入れ物】（いれもの）です。",
         "translationEn": "Could you hand me that glass container there?",
         "id": "n2-v-0153",
         "level": "N2",
@@ -31643,7 +31643,7 @@ window.JLPT_QUESTIONS_DATA = {
           "さぶとん"
         ],
         "correct": 1,
-        "explanation": "「座布団」の正しい読み方は【ざぶとん】です。（意味：）",
+        "explanation": "「座布団」の正しい読み方は【ざぶとん】です。",
         "translationEn": "Please air the zabuton.",
         "id": "n2-v-0154",
         "level": "N2",
@@ -31677,7 +31677,7 @@ window.JLPT_QUESTIONS_DATA = {
           "西暦"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【西暦】（せいれき：）です。",
+        "explanation": "文脈から最も自然で適切な語は【西暦】（せいれき）です。",
         "translationEn": "The 10th year of Showa is 1935 in the Western calendar.",
         "id": "n2-v-0156",
         "level": "N2",
@@ -31694,7 +31694,7 @@ window.JLPT_QUESTIONS_DATA = {
           "かごう"
         ],
         "correct": 0,
-        "explanation": "「下降」の正しい読み方は【かこう】です。（意味：）",
+        "explanation": "「下降」の正しい読み方は【かこう】です。",
         "translationEn": "His popularity is falling.",
         "id": "n2-v-0157",
         "level": "N2",
@@ -31728,7 +31728,7 @@ window.JLPT_QUESTIONS_DATA = {
           "運ぶ"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【縛る】（しばる：）です。",
+        "explanation": "文脈から最も自然で適切な語は【縛る】（しばる）です。",
         "translationEn": "He grits his teeth and forces back his growing fear.",
         "id": "n2-v-0159",
         "level": "N2",
@@ -31745,7 +31745,7 @@ window.JLPT_QUESTIONS_DATA = {
           "たいこ"
         ],
         "correct": 3,
-        "explanation": "「太鼓」の正しい読み方は【たいこ】です。（意味：）",
+        "explanation": "「太鼓」の正しい読み方は【たいこ】です。",
         "translationEn": "I hear the drum.",
         "id": "n2-v-0160",
         "level": "N2",
@@ -31779,7 +31779,7 @@ window.JLPT_QUESTIONS_DATA = {
           "連泊"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【日帰り】（ひがえり：）です。",
+        "explanation": "文脈から最も自然で適切な語は【日帰り】（ひがえり）です。",
         "translationEn": "Father is coming home tomorrow.",
         "id": "n2-v-0162",
         "level": "N2",
@@ -31796,7 +31796,7 @@ window.JLPT_QUESTIONS_DATA = {
           "れてん"
         ],
         "correct": 2,
-        "explanation": "「零点」の正しい読み方は【れいてん】です。（意味：）",
+        "explanation": "「零点」の正しい読み方は【れいてん】です。",
         "translationEn": "This means nil.",
         "id": "n2-v-0163",
         "level": "N2",
@@ -31830,7 +31830,7 @@ window.JLPT_QUESTIONS_DATA = {
           "繋がり"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【代名詞】（だいめいし：）です。",
+        "explanation": "文脈から最も自然で適切な語は【代名詞】（だいめいし）です。",
         "translationEn": "The name Cleopatra has become a byword for a beautiful woman.",
         "id": "n2-v-0165",
         "level": "N2",
@@ -31847,7 +31847,7 @@ window.JLPT_QUESTIONS_DATA = {
           "がけざん"
         ],
         "correct": 1,
-        "explanation": "「掛け算」の正しい読み方は【かけざん】です。（意味：）",
+        "explanation": "「掛け算」の正しい読み方は【かけざん】です。",
         "translationEn": "The children are learning the multiplication tables by heart.",
         "id": "n2-v-0166",
         "level": "N2",
@@ -31881,7 +31881,7 @@ window.JLPT_QUESTIONS_DATA = {
           "改めて"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【改めて】（あらためて：）です。",
+        "explanation": "文脈から最も自然で適切な語は【改めて】（あらためて）です。",
         "translationEn": "Once again, sorry.",
         "id": "n2-v-0168",
         "level": "N2",
@@ -31898,7 +31898,7 @@ window.JLPT_QUESTIONS_DATA = {
           "れゆき"
         ],
         "correct": 0,
-        "explanation": "「売行き」の正しい読み方は【うれゆき】です。（意味：）",
+        "explanation": "「売行き」の正しい読み方は【うれゆき】です。",
         "translationEn": "Her books sell pretty well.",
         "id": "n2-v-0169",
         "level": "N2",
@@ -31932,7 +31932,7 @@ window.JLPT_QUESTIONS_DATA = {
           "縮む"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【群れ】（むれ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【群れ】（むれ）です。",
         "translationEn": "A swarm of mosquitoes followed him.",
         "id": "n2-v-0171",
         "level": "N2",
@@ -31949,7 +31949,7 @@ window.JLPT_QUESTIONS_DATA = {
           "みかづき"
         ],
         "correct": 3,
-        "explanation": "「三日月」の正しい読み方は【みかづき】です。（意味：）",
+        "explanation": "「三日月」の正しい読み方は【みかづき】です。",
         "translationEn": "I am stepping on the crescent moon with my feet.",
         "id": "n2-v-0172",
         "level": "N2",
@@ -31983,7 +31983,7 @@ window.JLPT_QUESTIONS_DATA = {
           "税関"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【繋がり】（つながり：）です。",
+        "explanation": "文脈から最も自然で適切な語は【繋がり】（つながり）です。",
         "translationEn": "Even if I try to connect to the internet, I can't connect.",
         "id": "n2-v-0174",
         "level": "N2",
@@ -32000,7 +32000,7 @@ window.JLPT_QUESTIONS_DATA = {
           "はっぎ"
         ],
         "correct": 2,
-        "explanation": "「発揮」の正しい読み方は【はっき】です。（意味：）",
+        "explanation": "「発揮」の正しい読み方は【はっき】です。",
         "translationEn": "She displayed her talents.",
         "id": "n2-v-0175",
         "level": "N2",
@@ -32034,7 +32034,7 @@ window.JLPT_QUESTIONS_DATA = {
           "隔てる"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【地帯】（ちたい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【地帯】（ちたい）です。",
         "translationEn": "The coast was warned against a tsunami.",
         "id": "n2-v-0177",
         "level": "N2",
@@ -32051,7 +32051,7 @@ window.JLPT_QUESTIONS_DATA = {
           "くやじい"
         ],
         "correct": 1,
-        "explanation": "「悔しい」の正しい読み方は【くやしい】です。（意味：）",
+        "explanation": "「悔しい」の正しい読み方は【くやしい】です。",
         "translationEn": "Nothing is more disappointing than to lose in the finals.",
         "id": "n2-v-0178",
         "level": "N2",
@@ -32085,7 +32085,7 @@ window.JLPT_QUESTIONS_DATA = {
           "主役"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【主役】（しゅやく：）です。",
+        "explanation": "文脈から最も自然で適切な語は【主役】（しゅやく）です。",
         "translationEn": "My sister played the leading character.",
         "id": "n2-v-0180",
         "level": "N2",
@@ -32102,7 +32102,7 @@ window.JLPT_QUESTIONS_DATA = {
           "びっしゃ"
         ],
         "correct": 0,
-        "explanation": "「筆者」の正しい読み方は【ひっしゃ】です。（意味：）",
+        "explanation": "「筆者」の正しい読み方は【ひっしゃ】です。",
         "translationEn": "The present writer doesn't like such a tendency.",
         "id": "n2-v-0181",
         "level": "N2",
@@ -32136,7 +32136,7 @@ window.JLPT_QUESTIONS_DATA = {
           "吹雪"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【縮む】（ちぢむ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【縮む】（ちぢむ）です。",
         "translationEn": "I felt as if my life had been shortened.",
         "id": "n2-v-0183",
         "level": "N2",
@@ -32153,7 +32153,7 @@ window.JLPT_QUESTIONS_DATA = {
           "つうきん"
         ],
         "correct": 3,
-        "explanation": "「通勤」の正しい読み方は【つうきん】です。（意味：）",
+        "explanation": "「通勤」の正しい読み方は【つうきん】です。",
         "translationEn": "Every day, I take the train to work.",
         "id": "n2-v-0184",
         "level": "N2",
@@ -32187,7 +32187,7 @@ window.JLPT_QUESTIONS_DATA = {
           "学会"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【税関】（ぜいかん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【税関】（ぜいかん）です。",
         "translationEn": "Where is the Customs Service?",
         "id": "n2-v-0186",
         "level": "N2",
@@ -32204,7 +32204,7 @@ window.JLPT_QUESTIONS_DATA = {
           "しょじ"
         ],
         "correct": 2,
-        "explanation": "「障子」の正しい読み方は【しょうじ】です。（意味：）",
+        "explanation": "「障子」の正しい読み方は【しょうじ】です。",
         "translationEn": "Walls have ears, shouji have eyes.",
         "id": "n2-v-0187",
         "level": "N2",
@@ -32238,7 +32238,7 @@ window.JLPT_QUESTIONS_DATA = {
           "容積"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【隔てる】（へだてる：）です。",
+        "explanation": "文脈から最も自然で適切な語は【隔てる】（へだてる）です。",
         "translationEn": "What is it that separates this from the sea?",
         "id": "n2-v-0189",
         "level": "N2",
@@ -32255,7 +32255,7 @@ window.JLPT_QUESTIONS_DATA = {
           "がんそう"
         ],
         "correct": 1,
-        "explanation": "「乾燥」の正しい読み方は【かんそう】です。（意味：）",
+        "explanation": "「乾燥」の正しい読み方は【かんそう】です。",
         "translationEn": "I have dry skin.",
         "id": "n2-v-0190",
         "level": "N2",
@@ -32289,7 +32289,7 @@ window.JLPT_QUESTIONS_DATA = {
           "持参"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【持参】（じさん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【持参】（じさん）です。",
         "translationEn": "I think I'll brown bag it this week.",
         "id": "n2-v-0192",
         "level": "N2",
@@ -32306,7 +32306,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ぶぶき"
         ],
         "correct": 0,
-        "explanation": "「吹雪」の正しい読み方は【ふぶき】です。（意味：）",
+        "explanation": "「吹雪」の正しい読み方は【ふぶき】です。",
         "translationEn": "The snowstorm held on.",
         "id": "n2-v-0193",
         "level": "N2",
@@ -32340,7 +32340,7 @@ window.JLPT_QUESTIONS_DATA = {
           "送り仮名"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【弱点】（じゃくてん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【弱点】（じゃくてん）です。",
         "translationEn": "Every man has his weak points.",
         "id": "n2-v-0195",
         "level": "N2",
@@ -32357,7 +32357,7 @@ window.JLPT_QUESTIONS_DATA = {
           "がっきゅう"
         ],
         "correct": 3,
-        "explanation": "「学級」の正しい読み方は【がっきゅう】です。（意味：）",
+        "explanation": "「学級」の正しい読み方は【がっきゅう】です。",
         "translationEn": "He is in charge of the class.",
         "id": "n2-v-0196",
         "level": "N2",
@@ -32391,7 +32391,7 @@ window.JLPT_QUESTIONS_DATA = {
           "近付ける"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【直前】（ちょくぜん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【直前】（ちょくぜん）です。",
         "translationEn": "I always get nervous just before a match.",
         "id": "n2-v-0198",
         "level": "N2",
@@ -32408,7 +32408,7 @@ window.JLPT_QUESTIONS_DATA = {
           "かつりょぐ"
         ],
         "correct": 2,
-        "explanation": "「活力」の正しい読み方は【かつりょく】です。（意味：）",
+        "explanation": "「活力」の正しい読み方は【かつりょく】です。",
         "translationEn": "He is always full of vigor.",
         "id": "n2-v-0199",
         "level": "N2",
@@ -32442,7 +32442,7 @@ window.JLPT_QUESTIONS_DATA = {
           "薬局"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【水蒸気】（すいじょうき：）です。",
+        "explanation": "文脈から最も自然で適切な語は【水蒸気】（すいじょうき）です。",
         "translationEn": "Heat turns water into steam.",
         "id": "n2-v-0201",
         "level": "N2",
@@ -32459,7 +32459,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ぢしつ"
         ],
         "correct": 1,
-        "explanation": "「地質」の正しい読み方は【ちしつ】です。（意味：）",
+        "explanation": "「地質」の正しい読み方は【ちしつ】です。",
         "translationEn": "Tom majored in geology.",
         "id": "n2-v-0202",
         "level": "N2",
@@ -32493,7 +32493,7 @@ window.JLPT_QUESTIONS_DATA = {
           "公表"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【公表】（こうひょう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【公表】（こうひょう）です。",
         "translationEn": "His death was made known to the public.",
         "id": "n2-v-0204",
         "level": "N2",
@@ -32510,7 +32510,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ばいく"
         ],
         "correct": 0,
-        "explanation": "「俳句」の正しい読み方は【はいく】です。（意味：）",
+        "explanation": "「俳句」の正しい読み方は【はいく】です。",
         "translationEn": "Haiku are closely related to the seasons of the year.",
         "id": "n2-v-0205",
         "level": "N2",
@@ -32544,7 +32544,7 @@ window.JLPT_QUESTIONS_DATA = {
           "熱する"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【送り仮名】（おくりがな：）です。",
+        "explanation": "文脈から最も自然で適切な語は【送り仮名】（おくりがな）です。",
         "translationEn": "The okurigana on this kanji is wrong.",
         "id": "n2-v-0207",
         "level": "N2",
@@ -32561,7 +32561,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ちゅうせい"
         ],
         "correct": 3,
-        "explanation": "「中世」の正しい読み方は【ちゅうせい】です。（意味：）",
+        "explanation": "「中世」の正しい読み方は【ちゅうせい】です。",
         "translationEn": "I specialize in medieval history.",
         "id": "n2-v-0208",
         "level": "N2",
@@ -32595,7 +32595,7 @@ window.JLPT_QUESTIONS_DATA = {
           "貸し出し"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【電流】（でんりゅう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【電流】（でんりゅう）です。",
         "translationEn": "An electric current can generate magnetism.",
         "id": "n2-v-0210",
         "level": "N2",
@@ -32612,7 +32612,7 @@ window.JLPT_QUESTIONS_DATA = {
           "やっぎょく"
         ],
         "correct": 2,
-        "explanation": "「薬局」の正しい読み方は【やっきょく】です。（意味：）",
+        "explanation": "「薬局」の正しい読み方は【やっきょく】です。",
         "translationEn": "I go to the pharmacy and buy medicine.",
         "id": "n2-v-0211",
         "level": "N2",
@@ -32646,7 +32646,7 @@ window.JLPT_QUESTIONS_DATA = {
           "定規"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【海洋】（かいよう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【海洋】（かいよう）です。",
         "translationEn": "There are four oceans in the world.",
         "id": "n2-v-0213",
         "level": "N2",
@@ -32663,7 +32663,7 @@ window.JLPT_QUESTIONS_DATA = {
           "さいそぐ"
         ],
         "correct": 1,
-        "explanation": "「催促」の正しい読み方は【さいそく】です。（意味：）",
+        "explanation": "「催促」の正しい読み方は【さいそく】です。",
         "translationEn": "No way, is this really a debt collection call?",
         "id": "n2-v-0214",
         "level": "N2",
@@ -32697,7 +32697,7 @@ window.JLPT_QUESTIONS_DATA = {
           "移転"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【移転】（いてん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【移転】（いてん）です。",
         "translationEn": "Where are you moving to?",
         "id": "n2-v-0216",
         "level": "N2",
@@ -32714,7 +32714,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ねする"
         ],
         "correct": 0,
-        "explanation": "「熱する」の正しい読み方は【ねっする】です。（意味：）",
+        "explanation": "「熱する」の正しい読み方は【ねっする】です。",
         "translationEn": "Water will boil if heated enough.",
         "id": "n2-v-0217",
         "level": "N2",
@@ -32748,7 +32748,7 @@ window.JLPT_QUESTIONS_DATA = {
           "法則"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【名作】（めいさく：）です。",
+        "explanation": "文脈から最も自然で適切な語は【名作】（めいさく）です。",
         "translationEn": "This film is indeed an enduring masterpiece.",
         "id": "n2-v-0219",
         "level": "N2",
@@ -32765,7 +32765,7 @@ window.JLPT_QUESTIONS_DATA = {
           "いくじ"
         ],
         "correct": 3,
-        "explanation": "「育児」の正しい読み方は【いくじ】です。（意味：）",
+        "explanation": "「育児」の正しい読み方は【いくじ】です。",
         "translationEn": "Only a handful of men want to take childcare leave.",
         "id": "n2-v-0220",
         "level": "N2",
@@ -32799,7 +32799,7 @@ window.JLPT_QUESTIONS_DATA = {
           "和英"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【湿気】（しっけ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【湿気】（しっけ）です。",
         "translationEn": "I can't stand humidity.",
         "id": "n2-v-0222",
         "level": "N2",
@@ -32816,7 +32816,7 @@ window.JLPT_QUESTIONS_DATA = {
           "うずぐらい"
         ],
         "correct": 2,
-        "explanation": "「薄暗い」の正しい読み方は【うすぐらい】です。（意味：）",
+        "explanation": "「薄暗い」の正しい読み方は【うすぐらい】です。",
         "translationEn": "I saw his face in the dim light.",
         "id": "n2-v-0223",
         "level": "N2",
@@ -32850,7 +32850,7 @@ window.JLPT_QUESTIONS_DATA = {
           "満員"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【体積】（たいせき：）です。",
+        "explanation": "文脈から最も自然で適切な語は【体積】（たいせき）です。",
         "translationEn": "To calculate the volume, multiply the length by the width by the depth.",
         "id": "n2-v-0225",
         "level": "N2",
@@ -32867,7 +32867,7 @@ window.JLPT_QUESTIONS_DATA = {
           "せちょう"
         ],
         "correct": 1,
-        "explanation": "「生長」の正しい読み方は【せいちょう】です。（意味：）",
+        "explanation": "「生長」の正しい読み方は【せいちょう】です。",
         "translationEn": "Plant growth and productivity react sharply to a complex combination of temperature and moisture.",
         "id": "n2-v-0226",
         "level": "N2",
@@ -32901,7 +32901,7 @@ window.JLPT_QUESTIONS_DATA = {
           "法則"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【法則】（ほうそく：）です。",
+        "explanation": "文脈から最も自然で適切な語は【法則】（ほうそく）です。",
         "translationEn": "You can't go against the laws of nature.",
         "id": "n2-v-0228",
         "level": "N2",
@@ -32918,7 +32918,7 @@ window.JLPT_QUESTIONS_DATA = {
           "しゅぐしょう"
         ],
         "correct": 0,
-        "explanation": "「縮小」の正しい読み方は【しゅくしょう】です。（意味：）",
+        "explanation": "「縮小」の正しい読み方は【しゅくしょう】です。",
         "translationEn": "I'm going to make reduced copies.",
         "id": "n2-v-0229",
         "level": "N2",
@@ -32952,7 +32952,7 @@ window.JLPT_QUESTIONS_DATA = {
           "名所"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【和英】（わえい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【和英】（わえい）です。",
         "translationEn": "I need a Japanese-English dictionary.",
         "id": "n2-v-0231",
         "level": "N2",
@@ -32969,7 +32969,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ちょくつう"
         ],
         "correct": 3,
-        "explanation": "「直通」の正しい読み方は【ちょくつう】です。（意味：）",
+        "explanation": "「直通」の正しい読み方は【ちょくつう】です。",
         "translationEn": "Can I dial directly?",
         "id": "n2-v-0232",
         "level": "N2",
@@ -33003,7 +33003,7 @@ window.JLPT_QUESTIONS_DATA = {
           "足跡"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【遠足】（えんそく：）です。",
+        "explanation": "文脈から最も自然で適切な語は【遠足】（えんそく）です。",
         "translationEn": "The trip isn't over until you get back home.",
         "id": "n2-v-0234",
         "level": "N2",
@@ -33020,7 +33020,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ちょくぜん"
         ],
         "correct": 2,
-        "explanation": "「直線」の正しい読み方は【ちょくせん】です。（意味：）",
+        "explanation": "「直線」の正しい読み方は【ちょくせん】です。",
         "translationEn": "Draw a straight line.",
         "id": "n2-v-0235",
         "level": "N2",
@@ -33054,7 +33054,7 @@ window.JLPT_QUESTIONS_DATA = {
           "吐き気"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【満員】（まんいん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【満員】（まんいん）です。",
         "translationEn": "The bus was filled to capacity.",
         "id": "n2-v-0237",
         "level": "N2",
@@ -33071,7 +33071,7 @@ window.JLPT_QUESTIONS_DATA = {
           "すじ"
         ],
         "correct": 1,
-        "explanation": "「炊事」の正しい読み方は【すいじ】です。（意味：）",
+        "explanation": "「炊事」の正しい読み方は【すいじ】です。",
         "translationEn": "I'm all thumbs in the kitchen.",
         "id": "n2-v-0238",
         "level": "N2",
@@ -33105,7 +33105,7 @@ window.JLPT_QUESTIONS_DATA = {
           "名字"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【名字】（みょうじ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【名字】（みょうじ）です。",
         "translationEn": "Watanabe is my family name.",
         "id": "n2-v-0240",
         "level": "N2",
@@ -33122,7 +33122,7 @@ window.JLPT_QUESTIONS_DATA = {
           "そうぞうじい"
         ],
         "correct": 0,
-        "explanation": "「騒々しい」の正しい読み方は【そうぞうしい】です。（意味：）",
+        "explanation": "「騒々しい」の正しい読み方は【そうぞうしい】です。",
         "translationEn": "That street is very noisy.",
         "id": "n2-v-0241",
         "level": "N2",
@@ -33156,7 +33156,7 @@ window.JLPT_QUESTIONS_DATA = {
           "苦情"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【名所】（めいしょ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【名所】（めいしょ）です。",
         "translationEn": "I'm seeing all the sights.",
         "id": "n2-v-0243",
         "level": "N2",
@@ -33173,7 +33173,7 @@ window.JLPT_QUESTIONS_DATA = {
           "そっちょく"
         ],
         "correct": 3,
-        "explanation": "「卒直」の正しい読み方は【そっちょく】です。（意味：）",
+        "explanation": "「卒直」の正しい読み方は【そっちょく】です。",
         "translationEn": "Well, let's talk turkey.",
         "id": "n2-v-0244",
         "level": "N2",
@@ -33207,7 +33207,7 @@ window.JLPT_QUESTIONS_DATA = {
           "補う"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【足跡】（あしあと：）です。",
+        "explanation": "文脈から最も自然で適切な語は【足跡】（あしあと）です。",
         "translationEn": "I found some footprints.",
         "id": "n2-v-0246",
         "level": "N2",
@@ -33224,7 +33224,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ひき"
         ],
         "correct": 2,
-        "explanation": "「筆記」の正しい読み方は【ひっき】です。（意味：）",
+        "explanation": "「筆記」の正しい読み方は【ひっき】です。",
         "translationEn": "Pens and pencils are examples of writing tools.",
         "id": "n2-v-0247",
         "level": "N2",
@@ -33258,7 +33258,7 @@ window.JLPT_QUESTIONS_DATA = {
           "食塩"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【碗】（わん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【碗】（わん）です。",
         "translationEn": "The cup has a crack.",
         "id": "n2-v-0249",
         "level": "N2",
@@ -33275,7 +33275,7 @@ window.JLPT_QUESTIONS_DATA = {
           "こしかげる"
         ],
         "correct": 1,
-        "explanation": "「腰掛ける」の正しい読み方は【こしかける】です。（意味：）",
+        "explanation": "「腰掛ける」の正しい読み方は【こしかける】です。",
         "translationEn": "Heaving a great sigh I plunk my bread on the table and flump onto the chair.",
         "id": "n2-v-0250",
         "level": "N2",
@@ -33309,7 +33309,7 @@ window.JLPT_QUESTIONS_DATA = {
           "原理"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【原理】（げんり：）です。",
+        "explanation": "文脈から最も自然で適切な語は【原理】（げんり）です。",
         "translationEn": "He figured out a principle.",
         "id": "n2-v-0252",
         "level": "N2",
@@ -33326,7 +33326,7 @@ window.JLPT_QUESTIONS_DATA = {
           "よけ"
         ],
         "correct": 0,
-        "explanation": "「余計」の正しい読み方は【よけい】です。（意味：）",
+        "explanation": "「余計」の正しい読み方は【よけい】です。",
         "translationEn": "Go about your business.",
         "id": "n2-v-0253",
         "level": "N2",
@@ -33360,7 +33360,7 @@ window.JLPT_QUESTIONS_DATA = {
           "乱暴"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【苦情】（くじょう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【苦情】（くじょう）です。",
         "translationEn": "Don't quarrel with your bread and butter.",
         "id": "n2-v-0255",
         "level": "N2",
@@ -33377,7 +33377,7 @@ window.JLPT_QUESTIONS_DATA = {
           "しょうすう"
         ],
         "correct": 3,
-        "explanation": "「小数」の正しい読み方は【しょうすう】です。（意味：）",
+        "explanation": "「小数」の正しい読み方は【しょうすう】です。",
         "translationEn": "Convert the following fractions to decimals.",
         "id": "n2-v-0256",
         "level": "N2",
@@ -33411,7 +33411,7 @@ window.JLPT_QUESTIONS_DATA = {
           "構造"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【刺身】（さしみ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【刺身】（さしみ）です。",
         "translationEn": "I can't stand raw fish.",
         "id": "n2-v-0258",
         "level": "N2",
@@ -33428,7 +33428,7 @@ window.JLPT_QUESTIONS_DATA = {
           "おぎなお"
         ],
         "correct": 2,
-        "explanation": "「補う」の正しい読み方は【おぎなう】です。（意味：）",
+        "explanation": "「補う」の正しい読み方は【おぎなう】です。",
         "translationEn": "Her genius makes up for her lack of experience.",
         "id": "n2-v-0259",
         "level": "N2",
@@ -33462,7 +33462,7 @@ window.JLPT_QUESTIONS_DATA = {
           "物差し"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【判事】（はんじ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【判事】（はんじ）です。",
         "translationEn": "The judge laughed in spite of himself.",
         "id": "n2-v-0261",
         "level": "N2",
@@ -33479,7 +33479,7 @@ window.JLPT_QUESTIONS_DATA = {
           "じょくえん"
         ],
         "correct": 1,
-        "explanation": "「食塩」の正しい読み方は【しょくえん】です。（意味：）",
+        "explanation": "「食塩」の正しい読み方は【しょくえん】です。",
         "translationEn": "May I trouble you for the salt?",
         "id": "n2-v-0262",
         "level": "N2",
@@ -33513,7 +33513,7 @@ window.JLPT_QUESTIONS_DATA = {
           "停止"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【停止】（ていし：）です。",
+        "explanation": "文脈から最も自然で適切な語は【停止】（ていし）です。",
         "translationEn": "The train came to a smooth stop.",
         "id": "n2-v-0264",
         "level": "N2",
@@ -33530,7 +33530,7 @@ window.JLPT_QUESTIONS_DATA = {
           "さきぼど"
         ],
         "correct": 0,
-        "explanation": "「先程」の正しい読み方は【さきほど】です。（意味：）",
+        "explanation": "「先程」の正しい読み方は【さきほど】です。",
         "translationEn": "He came back home a while ago.",
         "id": "n2-v-0265",
         "level": "N2",
@@ -33564,7 +33564,7 @@ window.JLPT_QUESTIONS_DATA = {
           "一通り"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【乱暴】（らんぼう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【乱暴】（らんぼう）です。",
         "translationEn": "Don't handle the tools roughly.",
         "id": "n2-v-0267",
         "level": "N2",
@@ -33581,7 +33581,7 @@ window.JLPT_QUESTIONS_DATA = {
           "さっそく"
         ],
         "correct": 3,
-        "explanation": "「早速」の正しい読み方は【さっそく】です。（意味：）",
+        "explanation": "「早速」の正しい読み方は【さっそく】です。",
         "translationEn": "I can not give you an immediate answer.",
         "id": "n2-v-0268",
         "level": "N2",
@@ -33615,7 +33615,7 @@ window.JLPT_QUESTIONS_DATA = {
           "酸性"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【頼もしい】（たのもしい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【頼もしい】（たのもしい）です。",
         "translationEn": "He is a man to be depended on.",
         "id": "n2-v-0270",
         "level": "N2",
@@ -33632,7 +33632,7 @@ window.JLPT_QUESTIONS_DATA = {
           "がくべつ"
         ],
         "correct": 2,
-        "explanation": "「格別」の正しい読み方は【かくべつ】です。（意味：）",
+        "explanation": "「格別」の正しい読み方は【かくべつ】です。",
         "translationEn": "Nothing beats a cold beer in the summer.",
         "id": "n2-v-0271",
         "level": "N2",
@@ -33666,7 +33666,7 @@ window.JLPT_QUESTIONS_DATA = {
           "内科"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【振舞う】（ふるまう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【振舞う】（ふるまう）です。",
         "translationEn": "He behaves in a very strange fashion.",
         "id": "n2-v-0273",
         "level": "N2",
@@ -33683,7 +33683,7 @@ window.JLPT_QUESTIONS_DATA = {
           "たくわいる"
         ],
         "correct": 1,
-        "explanation": "「蓄える」の正しい読み方は【たくわえる】です。（意味：）",
+        "explanation": "「蓄える」の正しい読み方は【たくわえる】です。",
         "translationEn": "Farmers store vegetables for the winter.",
         "id": "n2-v-0274",
         "level": "N2",
@@ -33717,7 +33717,7 @@ window.JLPT_QUESTIONS_DATA = {
           "塊"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【塊】（かたまり：）です。",
+        "explanation": "文脈から最も自然で適切な語は【塊】（かたまり）です。",
         "translationEn": "It's another ball of wax.",
         "id": "n2-v-0276",
         "level": "N2",
@@ -33734,7 +33734,7 @@ window.JLPT_QUESTIONS_DATA = {
           "づきひ"
         ],
         "correct": 0,
-        "explanation": "「月日」の正しい読み方は【つきひ】です。（意味：）",
+        "explanation": "「月日」の正しい読み方は【つきひ】です。",
         "translationEn": "What is your date of birth?",
         "id": "n2-v-0277",
         "level": "N2",
@@ -33768,7 +33768,7 @@ window.JLPT_QUESTIONS_DATA = {
           "投書"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【綱】（つな：）です。",
+        "explanation": "文脈から最も自然で適切な語は【綱】（つな）です。",
         "translationEn": "The rope broke under the strain.",
         "id": "n2-v-0279",
         "level": "N2",
@@ -33785,7 +33785,7 @@ window.JLPT_QUESTIONS_DATA = {
           "さんせい"
         ],
         "correct": 3,
-        "explanation": "「酸性」の正しい読み方は【さんせい】です。（意味：）",
+        "explanation": "「酸性」の正しい読み方は【さんせい】です。",
         "translationEn": "Acid soil is neutralised by ash.",
         "id": "n2-v-0280",
         "level": "N2",
@@ -33819,7 +33819,7 @@ window.JLPT_QUESTIONS_DATA = {
           "分数"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【酢】（す：）です。",
+        "explanation": "文脈から最も自然で適切な語は【酢】（す）です。",
         "translationEn": "I don't like vinegar.",
         "id": "n2-v-0282",
         "level": "N2",
@@ -33836,7 +33836,7 @@ window.JLPT_QUESTIONS_DATA = {
           "すひょう"
         ],
         "correct": 2,
-        "explanation": "「図表」の正しい読み方は【ずひょう】です。（意味：）",
+        "explanation": "「図表」の正しい読み方は【ずひょう】です。",
         "translationEn": "A glance at Chart 2 will reveal that some of these trade cycles are very short-lived.",
         "id": "n2-v-0283",
         "level": "N2",
@@ -33870,7 +33870,7 @@ window.JLPT_QUESTIONS_DATA = {
           "逃がす"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【断定】（だんてい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【断定】（だんてい）です。",
         "translationEn": "The fire that broke out last night was judged to be caused by arson.",
         "id": "n2-v-0285",
         "level": "N2",
@@ -33887,7 +33887,7 @@ window.JLPT_QUESTIONS_DATA = {
           "みにくえ"
         ],
         "correct": 1,
-        "explanation": "「醜い」の正しい読み方は【みにくい】です。（意味：）",
+        "explanation": "「醜い」の正しい読み方は【みにくい】です。",
         "translationEn": "Do you think I'm ugly?",
         "id": "n2-v-0286",
         "level": "N2",
@@ -33921,7 +33921,7 @@ window.JLPT_QUESTIONS_DATA = {
           "先端"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【先端】（せんたん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【先端】（せんたん）です。",
         "translationEn": "She is on the cutting edge.",
         "id": "n2-v-0288",
         "level": "N2",
@@ -33938,7 +33938,7 @@ window.JLPT_QUESTIONS_DATA = {
           "こげい"
         ],
         "correct": 0,
-        "explanation": "「工芸」の正しい読み方は【こうげい】です。（意味：）",
+        "explanation": "「工芸」の正しい読み方は【こうげい】です。",
         "translationEn": "He teaches arts and crafts in a school.",
         "id": "n2-v-0289",
         "level": "N2",
@@ -33972,7 +33972,7 @@ window.JLPT_QUESTIONS_DATA = {
           "又は"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【夫妻】（ふさい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【夫妻】（ふさい）です。",
         "translationEn": "The couple put their house on the market.",
         "id": "n2-v-0291",
         "level": "N2",
@@ -33989,7 +33989,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ひょうじゅん"
         ],
         "correct": 3,
-        "explanation": "「標準」の正しい読み方は【ひょうじゅん】です。（意味：）",
+        "explanation": "「標準」の正しい読み方は【ひょうじゅん】です。",
         "translationEn": "It's standard policy.",
         "id": "n2-v-0292",
         "level": "N2",
@@ -34023,7 +34023,7 @@ window.JLPT_QUESTIONS_DATA = {
           "絞る"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【足る】（たる：）です。",
+        "explanation": "文脈から最も自然で適切な語は【足る】（たる）です。",
         "translationEn": "Is there enough food to go around?",
         "id": "n2-v-0294",
         "level": "N2",
@@ -34040,7 +34040,7 @@ window.JLPT_QUESTIONS_DATA = {
           "すえてき"
         ],
         "correct": 2,
-        "explanation": "「水滴」の正しい読み方は【すいてき】です。（意味：）",
+        "explanation": "「水滴」の正しい読み方は【すいてき】です。",
         "translationEn": "If your windows are not airtight, moisture will seep in.",
         "id": "n2-v-0295",
         "level": "N2",
@@ -34074,7 +34074,7 @@ window.JLPT_QUESTIONS_DATA = {
           "省略"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【複数】（ふくすう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【複数】（ふくすう）です。",
         "translationEn": "The company is violating multiple labor laws.",
         "id": "n2-v-0297",
         "level": "N2",
@@ -34091,7 +34091,7 @@ window.JLPT_QUESTIONS_DATA = {
           "じゃぐぢ"
         ],
         "correct": 1,
-        "explanation": "「蛇口」の正しい読み方は【じゃぐち】です。（意味：）",
+        "explanation": "「蛇口」の正しい読み方は【じゃぐち】です。",
         "translationEn": "The faucet is leaking.",
         "id": "n2-v-0298",
         "level": "N2",
@@ -34125,7 +34125,7 @@ window.JLPT_QUESTIONS_DATA = {
           "隙間"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【隙間】（すきま：）です。",
+        "explanation": "文脈から最も自然で適切な語は【隙間】（すきま）です。",
         "translationEn": "The man peeped through a hole in the wall.",
         "id": "n2-v-0300",
         "level": "N2",
@@ -34176,7 +34176,7 @@ window.JLPT_QUESTIONS_DATA = {
           "輸血"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【宛名】（あてな：）です。",
+        "explanation": "文脈から最も自然で適切な語は【宛名】（あてな）です。",
         "translationEn": "This is my business address.",
         "id": "n2-v-0303",
         "level": "N2",
@@ -34193,7 +34193,7 @@ window.JLPT_QUESTIONS_DATA = {
           "おんなのひと"
         ],
         "correct": 3,
-        "explanation": "「女の人」の正しい読み方は【おんなのひと】です。（意味：）",
+        "explanation": "「女の人」の正しい読み方は【おんなのひと】です。",
         "translationEn": "The woman is beautiful.",
         "id": "n2-v-0304",
         "level": "N2",
@@ -34227,7 +34227,7 @@ window.JLPT_QUESTIONS_DATA = {
           "図鑑"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【回り道】（まわりみち：）です。",
+        "explanation": "文脈から最も自然で適切な語は【回り道】（まわりみち）です。",
         "translationEn": "They came round about.",
         "id": "n2-v-0306",
         "level": "N2",
@@ -34244,7 +34244,7 @@ window.JLPT_QUESTIONS_DATA = {
           "しょりゃく"
         ],
         "correct": 2,
-        "explanation": "「省略」の正しい読み方は【しょうりゃく】です。（意味：）",
+        "explanation": "「省略」の正しい読み方は【しょうりゃく】です。",
         "translationEn": "You can omit the last chapter of the book.",
         "id": "n2-v-0307",
         "level": "N2",
@@ -34278,7 +34278,7 @@ window.JLPT_QUESTIONS_DATA = {
           "王女"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【宴会】（えんかい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【宴会】（えんかい）です。",
         "translationEn": "The banquet was in full swing.",
         "id": "n2-v-0309",
         "level": "N2",
@@ -34295,7 +34295,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ようやぐ"
         ],
         "correct": 1,
-        "explanation": "「漸く」の正しい読み方は【ようやく】です。（意味：）",
+        "explanation": "「漸く」の正しい読み方は【ようやく】です。",
         "translationEn": "I finally woke up.",
         "id": "n2-v-0310",
         "level": "N2",
@@ -34329,7 +34329,7 @@ window.JLPT_QUESTIONS_DATA = {
           "取り消す"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【取り消す】（とりけす：）です。",
+        "explanation": "文脈から最も自然で適切な語は【取り消す】（とりけす）です。",
         "translationEn": "I'm sorry. I take back my words.",
         "id": "n2-v-0312",
         "level": "N2",
@@ -34346,7 +34346,7 @@ window.JLPT_QUESTIONS_DATA = {
           "しょど"
         ],
         "correct": 0,
-        "explanation": "「書道」の正しい読み方は【しょどう】です。（意味：）",
+        "explanation": "「書道」の正しい読み方は【しょどう】です。",
         "translationEn": "Are you good at calligraphy?",
         "id": "n2-v-0313",
         "level": "N2",
@@ -34380,7 +34380,7 @@ window.JLPT_QUESTIONS_DATA = {
           "睡眠"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【輸血】（ゆけつ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【輸血】（ゆけつ）です。",
         "translationEn": "A blood transfusion is necessary.",
         "id": "n2-v-0315",
         "level": "N2",
@@ -34397,7 +34397,7 @@ window.JLPT_QUESTIONS_DATA = {
           "つきあたり"
         ],
         "correct": 3,
-        "explanation": "「突き当たり」の正しい読み方は【つきあたり】です。（意味：）",
+        "explanation": "「突き当たり」の正しい読み方は【つきあたり】です。",
         "translationEn": "There is a post office at the end of the street.",
         "id": "n2-v-0316",
         "level": "N2",
@@ -34431,7 +34431,7 @@ window.JLPT_QUESTIONS_DATA = {
           "一昨日"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【感激】（かんげき：）です。",
+        "explanation": "文脈から最も自然で適切な語は【感激】（かんげき）です。",
         "translationEn": "Tom will be thrilled.",
         "id": "n2-v-0318",
         "level": "N2",
@@ -34448,7 +34448,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ししゅう"
         ],
         "correct": 2,
-        "explanation": "「始終」の正しい読み方は【しじゅう】です。（意味：）",
+        "explanation": "「始終」の正しい読み方は【しじゅう】です。",
         "translationEn": "Give me chapter and verse.",
         "id": "n2-v-0319",
         "level": "N2",
@@ -34482,7 +34482,7 @@ window.JLPT_QUESTIONS_DATA = {
           "童話"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【編む】（あむ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【編む】（あむ）です。",
         "translationEn": "She learned the craft of basket weaving from her grandmother.",
         "id": "n2-v-0321",
         "level": "N2",
@@ -34499,7 +34499,7 @@ window.JLPT_QUESTIONS_DATA = {
           "おじょ"
         ],
         "correct": 1,
-        "explanation": "「王女」の正しい読み方は【おうじょ】です。（意味：）",
+        "explanation": "「王女」の正しい読み方は【おうじょ】です。",
         "translationEn": "A king's daughter is a princess.",
         "id": "n2-v-0322",
         "level": "N2",
@@ -34533,7 +34533,7 @@ window.JLPT_QUESTIONS_DATA = {
           "免税"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【免税】（めんぜい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【免税】（めんぜい）です。",
         "translationEn": "Can I buy things here duty-free?",
         "id": "n2-v-0324",
         "level": "N2",
@@ -34550,7 +34550,7 @@ window.JLPT_QUESTIONS_DATA = {
           "はづばい"
         ],
         "correct": 0,
-        "explanation": "「発売」の正しい読み方は【はつばい】です。（意味：）",
+        "explanation": "「発売」の正しい読み方は【はつばい】です。",
         "translationEn": "The new product is on sale.",
         "id": "n2-v-0325",
         "level": "N2",
@@ -34601,7 +34601,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ぐうすう"
         ],
         "correct": 3,
-        "explanation": "「偶数」の正しい読み方は【ぐうすう】です。（意味：）",
+        "explanation": "「偶数」の正しい読み方は【ぐうすう】です。",
         "translationEn": "Twelve is an even number.",
         "id": "n2-v-0328",
         "level": "N2",
@@ -34635,7 +34635,7 @@ window.JLPT_QUESTIONS_DATA = {
           "扇風機"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【開通】（かいつう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【開通】（かいつう）です。",
         "translationEn": "The bridge is open to traffic.",
         "id": "n2-v-0330",
         "level": "N2",
@@ -34652,7 +34652,7 @@ window.JLPT_QUESTIONS_DATA = {
           "いっさぐじつ"
         ],
         "correct": 2,
-        "explanation": "「一昨日」の正しい読み方は【いっさくじつ】です。（意味：）",
+        "explanation": "「一昨日」の正しい読み方は【いっさくじつ】です。",
         "translationEn": "Two days ago the wind blew.",
         "id": "n2-v-0331",
         "level": "N2",
@@ -34686,7 +34686,7 @@ window.JLPT_QUESTIONS_DATA = {
           "書留"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【保健】（ほけん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【保健】（ほけん）です。",
         "translationEn": "You had better go to the infirmary.",
         "id": "n2-v-0333",
         "level": "N2",
@@ -34703,7 +34703,7 @@ window.JLPT_QUESTIONS_DATA = {
           "とうわ"
         ],
         "correct": 1,
-        "explanation": "「童話」の正しい読み方は【どうわ】です。（意味：）",
+        "explanation": "「童話」の正しい読み方は【どうわ】です。",
         "translationEn": "He wrote this fairy tale by himself.",
         "id": "n2-v-0334",
         "level": "N2",
@@ -34737,7 +34737,7 @@ window.JLPT_QUESTIONS_DATA = {
           "解説"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【解説】（かいせつ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【解説】（かいせつ）です。",
         "translationEn": "Who is the match commentator?",
         "id": "n2-v-0336",
         "level": "N2",
@@ -34754,7 +34754,7 @@ window.JLPT_QUESTIONS_DATA = {
           "はんええ"
         ],
         "correct": 0,
-        "explanation": "「反映」の正しい読み方は【はんえい】です。（意味：）",
+        "explanation": "「反映」の正しい読み方は【はんえい】です。",
         "translationEn": "The newspaper reflects public opinion.",
         "id": "n2-v-0337",
         "level": "N2",
@@ -34788,7 +34788,7 @@ window.JLPT_QUESTIONS_DATA = {
           "木材"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【大小】（だいしょう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【大小】（だいしょう）です。",
         "translationEn": "Watch out for big and small stones on the road!",
         "id": "n2-v-0339",
         "level": "N2",
@@ -34805,7 +34805,7 @@ window.JLPT_QUESTIONS_DATA = {
           "しょうてん"
         ],
         "correct": 3,
-        "explanation": "「焦点」の正しい読み方は【しょうてん】です。（意味：）",
+        "explanation": "「焦点」の正しい読み方は【しょうてん】です。",
         "translationEn": "Her face is in focus.",
         "id": "n2-v-0340",
         "level": "N2",
@@ -34839,7 +34839,7 @@ window.JLPT_QUESTIONS_DATA = {
           "植木"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【煮える】（にえる：）です。",
+        "explanation": "文脈から最も自然で適切な語は【煮える】（にえる）です。",
         "translationEn": "Onions cook more quickly than potatoes.",
         "id": "n2-v-0342",
         "level": "N2",
@@ -34856,7 +34856,7 @@ window.JLPT_QUESTIONS_DATA = {
           "じせき"
         ],
         "correct": 2,
-        "explanation": "「実績」の正しい読み方は【じっせき】です。（意味：）",
+        "explanation": "「実績」の正しい読み方は【じっせき】です。",
         "translationEn": "He was given a gold medal for his achievements.",
         "id": "n2-v-0343",
         "level": "N2",
@@ -34890,7 +34890,7 @@ window.JLPT_QUESTIONS_DATA = {
           "通気性"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【日当たり】（ひあたり：）です。",
+        "explanation": "文脈から最も自然で適切な語は【日当たり】（ひあたり）です。",
         "translationEn": "This room doesn't get a lot of sun.",
         "id": "n2-v-0345",
         "level": "N2",
@@ -34907,7 +34907,7 @@ window.JLPT_QUESTIONS_DATA = {
           "めいじ"
         ],
         "correct": 1,
-        "explanation": "「名刺」の正しい読み方は【めいし】です。（意味：）",
+        "explanation": "「名刺」の正しい読み方は【めいし】です。",
         "translationEn": "Do you have a business card?",
         "id": "n2-v-0346",
         "level": "N2",
@@ -34941,7 +34941,7 @@ window.JLPT_QUESTIONS_DATA = {
           "直後"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【直後】（ちょくご：）です。",
+        "explanation": "文脈から最も自然で適切な語は【直後】（ちょくご）です。",
         "translationEn": "He was released from prison immediately after the war.",
         "id": "n2-v-0348",
         "level": "N2",
@@ -34958,7 +34958,7 @@ window.JLPT_QUESTIONS_DATA = {
           "じょきゅう"
         ],
         "correct": 0,
-        "explanation": "「初級」の正しい読み方は【しょきゅう】です。（意味：）",
+        "explanation": "「初級」の正しい読み方は【しょきゅう】です。",
         "translationEn": "This is a beginner's textbook.",
         "id": "n2-v-0349",
         "level": "N2",
@@ -34992,7 +34992,7 @@ window.JLPT_QUESTIONS_DATA = {
           "妥当"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【機関車】（きかんしゃ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【機関車】（きかんしゃ）です。",
         "translationEn": "Steam trains were replaced by electric trains.",
         "id": "n2-v-0351",
         "level": "N2",
@@ -35009,7 +35009,7 @@ window.JLPT_QUESTIONS_DATA = {
           "うえき"
         ],
         "correct": 3,
-        "explanation": "「植木」の正しい読み方は【うえき】です。（意味：）",
+        "explanation": "「植木」の正しい読み方は【うえき】です。",
         "translationEn": "I like a garden tree.",
         "id": "n2-v-0352",
         "level": "N2",
@@ -35043,7 +35043,7 @@ window.JLPT_QUESTIONS_DATA = {
           "街角"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【揚げる】（あげる：）です。",
+        "explanation": "文脈から最も自然で適切な語は【揚げる】（あげる）です。",
         "translationEn": "Hoist your sail when the wind is fair.",
         "id": "n2-v-0354",
         "level": "N2",
@@ -35060,7 +35060,7 @@ window.JLPT_QUESTIONS_DATA = {
           "かいとお"
         ],
         "correct": 2,
-        "explanation": "「回答」の正しい読み方は【かいとう】です。（意味：）",
+        "explanation": "「回答」の正しい読み方は【かいとう】です。",
         "translationEn": "I could answer all the questions.",
         "id": "n2-v-0355",
         "level": "N2",
@@ -35094,7 +35094,7 @@ window.JLPT_QUESTIONS_DATA = {
           "過程"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【電波】（でんぱ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【電波】（でんぱ）です。",
         "translationEn": "The connection is kind of bad here.",
         "id": "n2-v-0357",
         "level": "N2",
@@ -35111,7 +35111,7 @@ window.JLPT_QUESTIONS_DATA = {
           "おんちゅお"
         ],
         "correct": 1,
-        "explanation": "「御中」の正しい読み方は【おんちゅう】です。（意味：）",
+        "explanation": "「御中」の正しい読み方は【おんちゅう】です。",
         "translationEn": "The gift-giving custom dies hard.",
         "id": "n2-v-0358",
         "level": "N2",
@@ -35145,7 +35145,7 @@ window.JLPT_QUESTIONS_DATA = {
           "真っ黒"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【真っ黒】（まっくろ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【真っ黒】（まっくろ）です。",
         "translationEn": "The fish is burnt black.",
         "id": "n2-v-0360",
         "level": "N2",
@@ -35162,7 +35162,7 @@ window.JLPT_QUESTIONS_DATA = {
           "たとう"
         ],
         "correct": 0,
-        "explanation": "「妥当」の正しい読み方は【だとう】です。（意味：）",
+        "explanation": "「妥当」の正しい読み方は【だとう】です。",
         "translationEn": "That's a fair price.",
         "id": "n2-v-0361",
         "level": "N2",
@@ -35196,7 +35196,7 @@ window.JLPT_QUESTIONS_DATA = {
           "船便"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【助かる】（たすかる：）です。",
+        "explanation": "文脈から最も自然で適切な語は【助かる】（たすかる）です。",
         "translationEn": "That will save me a lot of trouble.",
         "id": "n2-v-0363",
         "level": "N2",
@@ -35213,7 +35213,7 @@ window.JLPT_QUESTIONS_DATA = {
           "かいほう"
         ],
         "correct": 3,
-        "explanation": "「開放」の正しい読み方は【かいほう】です。（意味：）",
+        "explanation": "「開放」の正しい読み方は【かいほう】です。",
         "translationEn": "There are many careers open to women.",
         "id": "n2-v-0364",
         "level": "N2",
@@ -35247,7 +35247,7 @@ window.JLPT_QUESTIONS_DATA = {
           "縮める"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【過程】（かてい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【過程】（かてい）です。",
         "translationEn": "The process is important.",
         "id": "n2-v-0366",
         "level": "N2",
@@ -35298,7 +35298,7 @@ window.JLPT_QUESTIONS_DATA = {
           "炊く"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【杉】（すぎ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【杉】（すぎ）です。",
         "translationEn": "I like Kenshin Uesugi.",
         "id": "n2-v-0369",
         "level": "N2",
@@ -35315,7 +35315,7 @@ window.JLPT_QUESTIONS_DATA = {
           "おらやましい"
         ],
         "correct": 1,
-        "explanation": "「羨ましい」の正しい読み方は【うらやましい】です。（意味：）",
+        "explanation": "「羨ましい」の正しい読み方は【うらやましい】です。",
         "translationEn": "I'm jealous.",
         "id": "n2-v-0370",
         "level": "N2",
@@ -35349,7 +35349,7 @@ window.JLPT_QUESTIONS_DATA = {
           "期限"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【期限】（きげん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【期限】（きげん）です。",
         "translationEn": "The deadline is drawing near.",
         "id": "n2-v-0372",
         "level": "N2",
@@ -35366,7 +35366,7 @@ window.JLPT_QUESTIONS_DATA = {
           "げつきゅう"
         ],
         "correct": 0,
-        "explanation": "「月給」の正しい読み方は【げっきゅう】です。（意味：）",
+        "explanation": "「月給」の正しい読み方は【げっきゅう】です。",
         "translationEn": "I get paid every month.",
         "id": "n2-v-0373",
         "level": "N2",
@@ -35400,7 +35400,7 @@ window.JLPT_QUESTIONS_DATA = {
           "失恋"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【縮める】（ちぢめる：）です。",
+        "explanation": "文脈から最も自然で適切な語は【縮める】（ちぢめる）です。",
         "translationEn": "Living life in the fast lane is like burning the candle at both ends.",
         "id": "n2-v-0375",
         "level": "N2",
@@ -35417,7 +35417,7 @@ window.JLPT_QUESTIONS_DATA = {
           "かぜい"
         ],
         "correct": 3,
-        "explanation": "「課税」の正しい読み方は【かぜい】です。（意味：）",
+        "explanation": "「課税」の正しい読み方は【かぜい】です。",
         "translationEn": "Do you have anything to declare?",
         "id": "n2-v-0376",
         "level": "N2",
@@ -35451,7 +35451,7 @@ window.JLPT_QUESTIONS_DATA = {
           "敷地"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【照る】（てる：）です。",
+        "explanation": "文脈から最も自然で適切な語は【照る】（てる）です。",
         "translationEn": "Make hay while the sun shines.",
         "id": "n2-v-0378",
         "level": "N2",
@@ -35468,7 +35468,7 @@ window.JLPT_QUESTIONS_DATA = {
           "じゅんしょう"
         ],
         "correct": 2,
-        "explanation": "「純情」の正しい読み方は【じゅんじょう】です。（意味：）",
+        "explanation": "「純情」の正しい読み方は【じゅんじょう】です。",
         "translationEn": "I'm surprised that you're so naïve.",
         "id": "n2-v-0379",
         "level": "N2",
@@ -35502,7 +35502,7 @@ window.JLPT_QUESTIONS_DATA = {
           "口紅"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【目立つ】（めだつ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【目立つ】（めだつ）です。",
         "translationEn": "Bamboo stands out in the woods.",
         "id": "n2-v-0381",
         "level": "N2",
@@ -35519,7 +35519,7 @@ window.JLPT_QUESTIONS_DATA = {
           "しゃせづ"
         ],
         "correct": 1,
-        "explanation": "「社説」の正しい読み方は【しゃせつ】です。（意味：）",
+        "explanation": "「社説」の正しい読み方は【しゃせつ】です。",
         "translationEn": "I read it in today's edition.",
         "id": "n2-v-0382",
         "level": "N2",
@@ -35553,7 +35553,7 @@ window.JLPT_QUESTIONS_DATA = {
           "失恋"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【失恋】（しつれん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【失恋】（しつれん）です。",
         "translationEn": "The young man was disappointed in love.",
         "id": "n2-v-0384",
         "level": "N2",
@@ -35570,7 +35570,7 @@ window.JLPT_QUESTIONS_DATA = {
           "でえり"
         ],
         "correct": 0,
-        "explanation": "「出入り」の正しい読み方は【でいり】です。（意味：）",
+        "explanation": "「出入り」の正しい読み方は【でいり】です。",
         "translationEn": "He was accustomed to frequenting my house.",
         "id": "n2-v-0385",
         "level": "N2",
@@ -35604,7 +35604,7 @@ window.JLPT_QUESTIONS_DATA = {
           "仮名遣い"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【敷地】（しきち：）です。",
+        "explanation": "文脈から最も自然で適切な語は【敷地】（しきち）です。",
         "translationEn": "The school grounds extend as far as this fence.",
         "id": "n2-v-0387",
         "level": "N2",
@@ -35621,7 +35621,7 @@ window.JLPT_QUESTIONS_DATA = {
           "したまち"
         ],
         "correct": 3,
-        "explanation": "「下町」の正しい読み方は【したまち】です。（意味：）",
+        "explanation": "「下町」の正しい読み方は【したまち】です。",
         "translationEn": "This is a company town.",
         "id": "n2-v-0388",
         "level": "N2",
@@ -35655,7 +35655,7 @@ window.JLPT_QUESTIONS_DATA = {
           "妨げる"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【地下水】（ちかすい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【地下水】（ちかすい）です。",
         "translationEn": "Some vineyards still choose to irrigate using underground water sources.",
         "id": "n2-v-0390",
         "level": "N2",
@@ -35672,7 +35672,7 @@ window.JLPT_QUESTIONS_DATA = {
           "じょおしゃ"
         ],
         "correct": 2,
-        "explanation": "「乗車」の正しい読み方は【じょうしゃ】です。（意味：）",
+        "explanation": "「乗車」の正しい読み方は【じょうしゃ】です。",
         "translationEn": "All aboard!",
         "id": "n2-v-0391",
         "level": "N2",
@@ -35723,7 +35723,7 @@ window.JLPT_QUESTIONS_DATA = {
           "くちぺに"
         ],
         "correct": 1,
-        "explanation": "「口紅」の正しい読み方は【くちべに】です。（意味：）",
+        "explanation": "「口紅」の正しい読み方は【くちべに】です。",
         "translationEn": "Are you wearing lipstick?",
         "id": "n2-v-0394",
         "level": "N2",
@@ -35757,7 +35757,7 @@ window.JLPT_QUESTIONS_DATA = {
           "治める"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【治める】（おさめる：）です。",
+        "explanation": "文脈から最も自然で適切な語は【治める】（おさめる）です。",
         "translationEn": "He can't run his own family, let alone a nation!",
         "id": "n2-v-0396",
         "level": "N2",
@@ -35774,7 +35774,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ほうぞう"
         ],
         "correct": 0,
-        "explanation": "「包装」の正しい読み方は【ほうそう】です。（意味：）",
+        "explanation": "「包装」の正しい読み方は【ほうそう】です。",
         "translationEn": "Food packaging reduces spoilage.",
         "id": "n2-v-0397",
         "level": "N2",
@@ -35808,7 +35808,7 @@ window.JLPT_QUESTIONS_DATA = {
           "御覧"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【欄】（らん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【欄】（らん）です。",
         "translationEn": "Fill in the blanks.",
         "id": "n2-v-0399",
         "level": "N2",
@@ -35825,7 +35825,7 @@ window.JLPT_QUESTIONS_DATA = {
           "とうげ"
         ],
         "correct": 3,
-        "explanation": "「峠」の正しい読み方は【とうげ】です。（意味：）",
+        "explanation": "「峠」の正しい読み方は【とうげ】です。",
         "translationEn": "The boom has peaked out.",
         "id": "n2-v-0400",
         "level": "N2",
@@ -35859,7 +35859,7 @@ window.JLPT_QUESTIONS_DATA = {
           "上級"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【妨げる】（さまたげる：）です。",
+        "explanation": "文脈から最も自然で適切な語は【妨げる】（さまたげる）です。",
         "translationEn": "Examinations interfere with the real purpose of education.",
         "id": "n2-v-0402",
         "level": "N2",
@@ -35876,7 +35876,7 @@ window.JLPT_QUESTIONS_DATA = {
           "じょうみ"
         ],
         "correct": 2,
-        "explanation": "「正味」の正しい読み方は【しょうみ】です。（意味：）",
+        "explanation": "「正味」の正しい読み方は【しょうみ】です。",
         "translationEn": "The net weight of this jam is 200 grams.",
         "id": "n2-v-0403",
         "level": "N2",
@@ -35910,7 +35910,7 @@ window.JLPT_QUESTIONS_DATA = {
           "上級"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【索引】（さくいん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【索引】（さくいん）です。",
         "translationEn": "Is there an index to the book?",
         "id": "n2-v-0405",
         "level": "N2",
@@ -35927,7 +35927,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ぎしぎ"
         ],
         "correct": 1,
-        "explanation": "「儀式」の正しい読み方は【ぎしき】です。（意味：）",
+        "explanation": "「儀式」の正しい読み方は【ぎしき】です。",
         "translationEn": "The ceremony will take place tomorrow.",
         "id": "n2-v-0406",
         "level": "N2",
@@ -35961,7 +35961,7 @@ window.JLPT_QUESTIONS_DATA = {
           "見掛け"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【見掛け】（みかけ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【見掛け】（みかけ）です。",
         "translationEn": "Men are not always what they seem to be.",
         "id": "n2-v-0408",
         "level": "N2",
@@ -35978,7 +35978,7 @@ window.JLPT_QUESTIONS_DATA = {
           "あんかい"
         ],
         "correct": 0,
-        "explanation": "「案外」の正しい読み方は【あんがい】です。（意味：）",
+        "explanation": "「案外」の正しい読み方は【あんがい】です。",
         "translationEn": "This book is surprisingly easy to read, isn't it?",
         "id": "n2-v-0409",
         "level": "N2",
@@ -36012,7 +36012,7 @@ window.JLPT_QUESTIONS_DATA = {
           "攻める"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【上級】（じょうきゅう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【上級】（じょうきゅう）です。",
         "translationEn": "Tom is a pretty good snowboarder.",
         "id": "n2-v-0411",
         "level": "N2",
@@ -36029,7 +36029,7 @@ window.JLPT_QUESTIONS_DATA = {
           "たんすい"
         ],
         "correct": 3,
-        "explanation": "「淡水」の正しい読み方は【たんすい】です。（意味：）",
+        "explanation": "「淡水」の正しい読み方は【たんすい】です。",
         "translationEn": "Salmon lay their eggs in fresh water.",
         "id": "n2-v-0412",
         "level": "N2",
@@ -36063,7 +36063,7 @@ window.JLPT_QUESTIONS_DATA = {
           "一斉"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【速達】（そくたつ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【速達】（そくたつ）です。",
         "translationEn": "Please send it by special delivery.",
         "id": "n2-v-0414",
         "level": "N2",
@@ -36080,7 +36080,7 @@ window.JLPT_QUESTIONS_DATA = {
           "てか"
         ],
         "correct": 2,
-        "explanation": "「定価」の正しい読み方は【ていか】です。（意味：）",
+        "explanation": "「定価」の正しい読み方は【ていか】です。",
         "translationEn": "We'll allow a 5 percent discount off list prices.",
         "id": "n2-v-0415",
         "level": "N2",
@@ -36114,7 +36114,7 @@ window.JLPT_QUESTIONS_DATA = {
           "安易"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【回転】（かいてん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【回転】（かいてん）です。",
         "translationEn": "My sister is quick-thinking.",
         "id": "n2-v-0417",
         "level": "N2",
@@ -36131,7 +36131,7 @@ window.JLPT_QUESTIONS_DATA = {
           "かいほ"
         ],
         "correct": 1,
-        "explanation": "「解放」の正しい読み方は【かいほう】です。（意味：）",
+        "explanation": "「解放」の正しい読み方は【かいほう】です。",
         "translationEn": "Untie the dog.",
         "id": "n2-v-0418",
         "level": "N2",
@@ -36165,7 +36165,7 @@ window.JLPT_QUESTIONS_DATA = {
           "産地"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【産地】（さんち：）です。",
+        "explanation": "文脈から最も自然で適切な語は【産地】（さんち）です。",
         "translationEn": "The region is a production center for tea leaves.",
         "id": "n2-v-0420",
         "level": "N2",
@@ -36182,7 +36182,7 @@ window.JLPT_QUESTIONS_DATA = {
           "じょうどく"
         ],
         "correct": 0,
-        "explanation": "「消毒」の正しい読み方は【しょうどく】です。（意味：）",
+        "explanation": "「消毒」の正しい読み方は【しょうどく】です。",
         "translationEn": "Boil the milk bottles.",
         "id": "n2-v-0421",
         "level": "N2",
@@ -36216,7 +36216,7 @@ window.JLPT_QUESTIONS_DATA = {
           "警備"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【攻める】（せめる：）です。",
+        "explanation": "文脈から最も自然で適切な語は【攻める】（せめる）です。",
         "translationEn": "He enlightened me on how I should attack the subject.",
         "id": "n2-v-0423",
         "level": "N2",
@@ -36233,7 +36233,7 @@ window.JLPT_QUESTIONS_DATA = {
           "じそく"
         ],
         "correct": 3,
-        "explanation": "「時速」の正しい読み方は【じそく】です。（意味：）",
+        "explanation": "「時速」の正しい読み方は【じそく】です。",
         "translationEn": "The car ran at 40 miles an hour.",
         "id": "n2-v-0424",
         "level": "N2",
@@ -36267,7 +36267,7 @@ window.JLPT_QUESTIONS_DATA = {
           "先頭"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【掻く】（かく：）です。",
+        "explanation": "文脈から最も自然で適切な語は【掻く】（かく）です。",
         "translationEn": "He has the habit of scratching his head.",
         "id": "n2-v-0426",
         "level": "N2",
@@ -36284,7 +36284,7 @@ window.JLPT_QUESTIONS_DATA = {
           "いせい"
         ],
         "correct": 2,
-        "explanation": "「一斉」の正しい読み方は【いっせい】です。（意味：）",
+        "explanation": "「一斉」の正しい読み方は【いっせい】です。",
         "translationEn": "People started to run all at once.",
         "id": "n2-v-0427",
         "level": "N2",
@@ -36318,7 +36318,7 @@ window.JLPT_QUESTIONS_DATA = {
           "気圧"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【学力】（がくりょく：）です。",
+        "explanation": "文脈から最も自然で適切な語は【学力】（がくりょく）です。",
         "translationEn": "She is looking for a job where she can make use of her foreign language ability.",
         "id": "n2-v-0429",
         "level": "N2",
@@ -36335,7 +36335,7 @@ window.JLPT_QUESTIONS_DATA = {
           "あんえ"
         ],
         "correct": 1,
-        "explanation": "「安易」の正しい読み方は【あんい】です。（意味：）",
+        "explanation": "「安易」の正しい読み方は【あんい】です。",
         "translationEn": "He lured her with trinkets.",
         "id": "n2-v-0430",
         "level": "N2",
@@ -36369,7 +36369,7 @@ window.JLPT_QUESTIONS_DATA = {
           "勝負"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【勝負】（しょうぶ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【勝負】（しょうぶ）です。",
         "translationEn": "It doesn't matter whether you win or not.",
         "id": "n2-v-0432",
         "level": "N2",
@@ -36386,7 +36386,7 @@ window.JLPT_QUESTIONS_DATA = {
           "じかく"
         ],
         "correct": 0,
-        "explanation": "「四角」の正しい読み方は【しかく】です。（意味：）",
+        "explanation": "「四角」の正しい読み方は【しかく】です。",
         "translationEn": "The shape of a box is usually square.",
         "id": "n2-v-0433",
         "level": "N2",
@@ -36420,7 +36420,7 @@ window.JLPT_QUESTIONS_DATA = {
           "発射"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【実力】（じつりょく：）です。",
+        "explanation": "文脈から最も自然で適切な語は【実力】（じつりょく）です。",
         "translationEn": "Luck favours those who show merit.",
         "id": "n2-v-0435",
         "level": "N2",
@@ -36437,7 +36437,7 @@ window.JLPT_QUESTIONS_DATA = {
           "しゅうぜん"
         ],
         "correct": 3,
-        "explanation": "「修繕」の正しい読み方は【しゅうぜん】です。（意味：）",
+        "explanation": "「修繕」の正しい読み方は【しゅうぜん】です。",
         "translationEn": "Your shoes want mending.",
         "id": "n2-v-0436",
         "level": "N2",
@@ -36471,7 +36471,7 @@ window.JLPT_QUESTIONS_DATA = {
           "循環"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【羽根】（はね：）です。",
+        "explanation": "文脈から最も自然で適切な語は【羽根】（はね）です。",
         "translationEn": "Let's shred your wings into small pieces and throw them away.",
         "id": "n2-v-0438",
         "level": "N2",
@@ -36488,7 +36488,7 @@ window.JLPT_QUESTIONS_DATA = {
           "しおから"
         ],
         "correct": 2,
-        "explanation": "「塩辛い」の正しい読み方は【しおからい】です。（意味：）",
+        "explanation": "「塩辛い」の正しい読み方は【しおからい】です。",
         "translationEn": "This water is a little salty.",
         "id": "n2-v-0439",
         "level": "N2",
@@ -36522,7 +36522,7 @@ window.JLPT_QUESTIONS_DATA = {
           "欲張り"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【気圧】（きあつ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【気圧】（きあつ）です。",
         "translationEn": "The atmospheric pressure is high.",
         "id": "n2-v-0441",
         "level": "N2",
@@ -36539,7 +36539,7 @@ window.JLPT_QUESTIONS_DATA = {
           "おしさん"
         ],
         "correct": 1,
-        "explanation": "「伯父さん」の正しい読み方は【おじさん】です。（意味：）",
+        "explanation": "「伯父さん」の正しい読み方は【おじさん】です。",
         "translationEn": "I was hired by my uncle.",
         "id": "n2-v-0442",
         "level": "N2",
@@ -36573,7 +36573,7 @@ window.JLPT_QUESTIONS_DATA = {
           "夕日"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【夕日】（ゆうひ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【夕日】（ゆうひ）です。",
         "translationEn": "Look at the setting sun.",
         "id": "n2-v-0444",
         "level": "N2",
@@ -36590,7 +36590,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ばっしゃ"
         ],
         "correct": 0,
-        "explanation": "「発射」の正しい読み方は【はっしゃ】です。（意味：）",
+        "explanation": "「発射」の正しい読み方は【はっしゃ】です。",
         "translationEn": "They launched a rocket.",
         "id": "n2-v-0445",
         "level": "N2",
@@ -36624,7 +36624,7 @@ window.JLPT_QUESTIONS_DATA = {
           "早口"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【循環】（じゅんかん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【循環】（じゅんかん）です。",
         "translationEn": "The cycle of blood is not regular.",
         "id": "n2-v-0447",
         "level": "N2",
@@ -36641,7 +36641,7 @@ window.JLPT_QUESTIONS_DATA = {
           "とくしゅ"
         ],
         "correct": 3,
-        "explanation": "「特殊」の正しい読み方は【とくしゅ】です。（意味：）",
+        "explanation": "「特殊」の正しい読み方は【とくしゅ】です。",
         "translationEn": "I work in a special unit.",
         "id": "n2-v-0448",
         "level": "N2",
@@ -36675,7 +36675,7 @@ window.JLPT_QUESTIONS_DATA = {
           "交替"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【謙虚】（けんきょ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【謙虚】（けんきょ）です。",
         "translationEn": "Modesty is a virtue.",
         "id": "n2-v-0450",
         "level": "N2",
@@ -36692,7 +36692,7 @@ window.JLPT_QUESTIONS_DATA = {
           "とくじょく"
         ],
         "correct": 2,
-        "explanation": "「特色」の正しい読み方は【とくしょく】です。（意味：）",
+        "explanation": "「特色」の正しい読み方は【とくしょく】です。",
         "translationEn": "A humid climate is characteristic of the peninsula.",
         "id": "n2-v-0451",
         "level": "N2",
@@ -36726,7 +36726,7 @@ window.JLPT_QUESTIONS_DATA = {
           "蛍光灯"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【実感】（じっかん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【実感】（じっかん）です。",
         "translationEn": "I feel alive.",
         "id": "n2-v-0453",
         "level": "N2",
@@ -36743,7 +36743,7 @@ window.JLPT_QUESTIONS_DATA = {
           "がてい"
         ],
         "correct": 1,
-        "explanation": "「仮定」の正しい読み方は【かてい】です。（意味：）",
+        "explanation": "「仮定」の正しい読み方は【かてい】です。",
         "translationEn": "Imagine that you have a wife.",
         "id": "n2-v-0454",
         "level": "N2",
@@ -36777,7 +36777,7 @@ window.JLPT_QUESTIONS_DATA = {
           "過半数"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【過半数】（かはんすう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【過半数】（かはんすう）です。",
         "translationEn": "They commanded a majority in the Diet.",
         "id": "n2-v-0456",
         "level": "N2",
@@ -36794,7 +36794,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ひぎょう"
         ],
         "correct": 0,
-        "explanation": "「卑怯」の正しい読み方は【ひきょう】です。（意味：）",
+        "explanation": "「卑怯」の正しい読み方は【ひきょう】です。",
         "translationEn": "Cowards are scoundrels.",
         "id": "n2-v-0457",
         "level": "N2",
@@ -36828,7 +36828,7 @@ window.JLPT_QUESTIONS_DATA = {
           "水曜"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【換気】（かんき：）です。",
+        "explanation": "文脈から最も自然で適切な語は【換気】（かんき）です。",
         "translationEn": "Let some fresh air in.",
         "id": "n2-v-0459",
         "level": "N2",
@@ -36845,7 +36845,7 @@ window.JLPT_QUESTIONS_DATA = {
           "あじわう"
         ],
         "correct": 3,
-        "explanation": "「味わう」の正しい読み方は【あじわう】です。（意味：）",
+        "explanation": "「味わう」の正しい読み方は【あじわう】です。",
         "translationEn": "As I hear the birds chirp away in the background, I take a sip of my freshly-brewed coffee.",
         "id": "n2-v-0460",
         "level": "N2",
@@ -36879,7 +36879,7 @@ window.JLPT_QUESTIONS_DATA = {
           "裁縫"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【気配】（けはい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【気配】（けはい）です。",
         "translationEn": "It feels like fall.",
         "id": "n2-v-0462",
         "level": "N2",
@@ -36896,7 +36896,7 @@ window.JLPT_QUESTIONS_DATA = {
           "こおたい"
         ],
         "correct": 2,
-        "explanation": "「交替」の正しい読み方は【こうたい】です。（意味：）",
+        "explanation": "「交替」の正しい読み方は【こうたい】です。",
         "translationEn": "We took turns driving.",
         "id": "n2-v-0463",
         "level": "N2",
@@ -36930,7 +36930,7 @@ window.JLPT_QUESTIONS_DATA = {
           "自衛"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【鉢】（はち：）です。",
+        "explanation": "文脈から最も自然で適切な語は【鉢】（はち）です。",
         "translationEn": "He formed the clay into a bowl.",
         "id": "n2-v-0465",
         "level": "N2",
@@ -36947,7 +36947,7 @@ window.JLPT_QUESTIONS_DATA = {
           "そうざく"
         ],
         "correct": 1,
-        "explanation": "「創作」の正しい読み方は【そうさく】です。（意味：）",
+        "explanation": "「創作」の正しい読み方は【そうさく】です。",
         "translationEn": "I think she made up that story.",
         "id": "n2-v-0466",
         "level": "N2",
@@ -36981,7 +36981,7 @@ window.JLPT_QUESTIONS_DATA = {
           "嫌がる"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【嫌がる】（いやがる：）です。",
+        "explanation": "文脈から最も自然で適切な語は【嫌がる】（いやがる）です。",
         "translationEn": "Cats dislike being wet.",
         "id": "n2-v-0468",
         "level": "N2",
@@ -36998,7 +36998,7 @@ window.JLPT_QUESTIONS_DATA = {
           "こんだで"
         ],
         "correct": 0,
-        "explanation": "「献立」の正しい読み方は【こんだて】です。（意味：）",
+        "explanation": "「献立」の正しい読み方は【こんだて】です。",
         "translationEn": "It is difficult planning meals for so many people.",
         "id": "n2-v-0469",
         "level": "N2",
@@ -37032,7 +37032,7 @@ window.JLPT_QUESTIONS_DATA = {
           "覗く"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【題名】（だいめい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【題名】（だいめい）です。",
         "translationEn": "I don't remember the title of that movie.",
         "id": "n2-v-0471",
         "level": "N2",
@@ -37049,7 +37049,7 @@ window.JLPT_QUESTIONS_DATA = {
           "かよう"
         ],
         "correct": 3,
-        "explanation": "「歌謡」の正しい読み方は【かよう】です。（意味：）",
+        "explanation": "「歌謡」の正しい読み方は【かよう】です。",
         "translationEn": "Nowadays you no longer hear popular songs that can be sung by men and women of all ages.",
         "id": "n2-v-0472",
         "level": "N2",
@@ -37083,7 +37083,7 @@ window.JLPT_QUESTIONS_DATA = {
           "年度"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【落第】（らくだい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【落第】（らくだい）です。",
         "translationEn": "I will be a repeater!",
         "id": "n2-v-0474",
         "level": "N2",
@@ -37100,7 +37100,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ちょおてん"
         ],
         "correct": 2,
-        "explanation": "「頂点」の正しい読み方は【ちょうてん】です。（意味：）",
+        "explanation": "「頂点」の正しい読み方は【ちょうてん】です。",
         "translationEn": "Automobile production has peaked out.",
         "id": "n2-v-0475",
         "level": "N2",
@@ -37134,7 +37134,7 @@ window.JLPT_QUESTIONS_DATA = {
           "消極的"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【漁師】（りょうし：）です。",
+        "explanation": "文脈から最も自然で適切な語は【漁師】（りょうし）です。",
         "translationEn": "We're fishermen.",
         "id": "n2-v-0477",
         "level": "N2",
@@ -37151,7 +37151,7 @@ window.JLPT_QUESTIONS_DATA = {
           "しえい"
         ],
         "correct": 1,
-        "explanation": "「自衛」の正しい読み方は【じえい】です。（意味：）",
+        "explanation": "「自衛」の正しい読み方は【じえい】です。",
         "translationEn": "The Self Defense Forces were sent to Iraq.",
         "id": "n2-v-0478",
         "level": "N2",
@@ -37185,7 +37185,7 @@ window.JLPT_QUESTIONS_DATA = {
           "叔父さん"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【叔父さん】（おじさん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【叔父さん】（おじさん）です。",
         "translationEn": "This picture is of my uncle.",
         "id": "n2-v-0480",
         "level": "N2",
@@ -37202,7 +37202,7 @@ window.JLPT_QUESTIONS_DATA = {
           "しんくお"
         ],
         "correct": 0,
-        "explanation": "「真空」の正しい読み方は【しんくう】です。（意味：）",
+        "explanation": "「真空」の正しい読み方は【しんくう】です。",
         "translationEn": "Nature abhors a vacuum.",
         "id": "n2-v-0481",
         "level": "N2",
@@ -37236,7 +37236,7 @@ window.JLPT_QUESTIONS_DATA = {
           "雨戸"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【再来月】（さらいげつ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【再来月】（さらいげつ）です。",
         "translationEn": "The month after next is December.",
         "id": "n2-v-0483",
         "level": "N2",
@@ -37253,7 +37253,7 @@ window.JLPT_QUESTIONS_DATA = {
           "はなしちゅう"
         ],
         "correct": 3,
-        "explanation": "「話中」の正しい読み方は【はなしちゅう】です。（意味：）",
+        "explanation": "「話中」の正しい読み方は【はなしちゅう】です。",
         "translationEn": "I'm talking on the phone.",
         "id": "n2-v-0484",
         "level": "N2",
@@ -37287,7 +37287,7 @@ window.JLPT_QUESTIONS_DATA = {
           "真っ青"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【年度】（ねんど：）です。",
+        "explanation": "文脈から最も自然で適切な語は【年度】（ねんど）です。",
         "translationEn": "I'm teaching English next school year.",
         "id": "n2-v-0486",
         "level": "N2",
@@ -37304,7 +37304,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ぎをつける"
         ],
         "correct": 2,
-        "explanation": "「気を付ける」の正しい読み方は【きをつける】です。（意味：）",
+        "explanation": "「気を付ける」の正しい読み方は【きをつける】です。",
         "translationEn": "Watch out for that man.",
         "id": "n2-v-0487",
         "level": "N2",
@@ -37338,7 +37338,7 @@ window.JLPT_QUESTIONS_DATA = {
           "受け取り"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【消極的】（しょうきょくてき：）です。",
+        "explanation": "文脈から最も自然で適切な語は【消極的】（しょうきょくてき）です。",
         "translationEn": "He has a passive character.",
         "id": "n2-v-0489",
         "level": "N2",
@@ -37355,7 +37355,7 @@ window.JLPT_QUESTIONS_DATA = {
           "あまいり"
         ],
         "correct": 1,
-        "explanation": "「お参り」の正しい読み方は【おまいり】です。（意味：）",
+        "explanation": "「お参り」の正しい読み方は【おまいり】です。",
         "translationEn": "On New Year's Day, many people visit neighborhood shrines.",
         "id": "n2-v-0490",
         "level": "N2",
@@ -37364,7 +37364,7 @@ window.JLPT_QUESTIONS_DATA = {
       {
         "category": "kanji_writing",
         "categoryJa": "漢字の表記",
-        "question": "ＮＨＫは<u>こうきょう</u>放送です。",
+        "question": "その放送局は<u>こうきょう</u>放送です。",
         "options": [
           "加速",
           "記号",
@@ -37373,10 +37373,10 @@ window.JLPT_QUESTIONS_DATA = {
         ],
         "correct": 2,
         "explanation": "ひらがな「こうきょう」に該当する正しい漢字は【公共】です。",
-        "translationEn": "NHK is a public broadcaster.",
+        "translationEn": "That station is a public broadcaster.",
         "id": "n2-v-0491",
         "level": "N2",
-        "question_ruby": "ＮＨＫは<u>こうきょう</u><ruby>放送<rt>ほうそう</rt></ruby>です。"
+        "question_ruby": "その<ruby>放送<rt>ほうそう</rt></ruby><ruby>局<rt>きょく</rt></ruby>は<u>こうきょう</u><ruby>放送<rt>ほうそう</rt></ruby>です。"
       },
       {
         "category": "vocabulary",
@@ -37389,7 +37389,7 @@ window.JLPT_QUESTIONS_DATA = {
           "紫"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【紫】（むらさき：）です。",
+        "explanation": "文脈から最も自然で適切な語は【紫】（むらさき）です。",
         "translationEn": "I want to eat purple potatoes.",
         "id": "n2-v-0492",
         "level": "N2",
@@ -37406,7 +37406,7 @@ window.JLPT_QUESTIONS_DATA = {
           "すききら"
         ],
         "correct": 0,
-        "explanation": "「好き嫌い」の正しい読み方は【すききらい】です。（意味：）",
+        "explanation": "「好き嫌い」の正しい読み方は【すききらい】です。",
         "translationEn": "Tom isn't a fussy eater.",
         "id": "n2-v-0493",
         "level": "N2",
@@ -37440,7 +37440,7 @@ window.JLPT_QUESTIONS_DATA = {
           "広さ"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【新幹線】（しんかんせん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【新幹線】（しんかんせん）です。",
         "translationEn": "How fast the new Shinkansen goes!",
         "id": "n2-v-0495",
         "level": "N2",
@@ -37457,7 +37457,7 @@ window.JLPT_QUESTIONS_DATA = {
           "かそく"
         ],
         "correct": 3,
-        "explanation": "「加速」の正しい読み方は【かそく】です。（意味：）",
+        "explanation": "「加速」の正しい読み方は【かそく】です。",
         "translationEn": "The train gathered speed.",
         "id": "n2-v-0496",
         "level": "N2",
@@ -37491,7 +37491,7 @@ window.JLPT_QUESTIONS_DATA = {
           "拡充"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【記号】（きごう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【記号】（きごう）です。",
         "translationEn": "Can you read phonetic signs?",
         "id": "n2-v-0498",
         "level": "N2",
@@ -37508,7 +37508,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ぶんすい"
         ],
         "correct": 2,
-        "explanation": "「噴水」の正しい読み方は【ふんすい】です。（意味：）",
+        "explanation": "「噴水」の正しい読み方は【ふんすい】です。",
         "translationEn": "There is a fountain in front of the station.",
         "id": "n2-v-0499",
         "level": "N2",
@@ -37866,14 +37866,14 @@ window.JLPT_QUESTIONS_DATA = {
         "categoryEn": "Sentence Construction",
         "question": "多忙を口実に、＿＿　＿＿　＿★＿　＿＿　ならない。",
         "options": [
-          "勉強を",
           "日々の",
-          "怠っては",
-          "決して"
+          "勉強を",
+          "決して",
+          "怠っては"
         ],
-        "correct": 0,
-        "orderExplanation": "正しい語順：日々の(2) 勉強を(1) ★怠っては(3) 決して(4) ならない。★に入るのは「怠っては」です。",
-        "explanation": "文脈に最も適する正解は「勉強を」です。",
+        "correct": 2,
+        "orderExplanation": "正しい語順：日々の(1) 勉強を(2) ★決して(3) 怠っては(4) ならない。★に入るのは「決して」です。",
+        "explanation": "「多忙を口実に、日々の勉強を決して怠ってはならない。」が正しい語順です。",
         "translationEn": "One must not neglect daily study using busyness as a pretext.",
         "level": "N2",
         "question_ruby": "<ruby>多忙<rt>たぼう</rt></ruby>を<ruby>口実<rt>こうじつ</rt></ruby>に、＿＿　＿＿　＿★＿　＿＿　ならない。"
@@ -37947,9 +37947,9 @@ window.JLPT_QUESTIONS_DATA = {
           "挑戦を",
           "新たな"
         ],
-        "correct": 3,
-        "orderExplanation": "正しい語順：あまり、(1) ★新しい挑戦を(2) 躊躇しては(3) 決して(4) いけない。★に入るのは「新しい挑戦を」です。",
-        "explanation": "文脈に最も適する正解は「新たな」です。",
+        "correct": 2,
+        "orderExplanation": "正しい語順：あまり、(1) 新たな(4) ★挑戦を(3) 躊躇しては(2) いけない。★に入るのは「挑戦を」です。",
+        "explanation": "「失敗を恐れるあまり、新たな挑戦を躊躇してはいけない。」が正しい語順です。",
         "translationEn": "Out of excessive fear of failure, one must never hesitate to take on new challenges.",
         "level": "N2",
         "question_ruby": "<ruby>失敗<rt>しっぱい</rt></ruby>を<ruby>恐<rt>おそ</rt></ruby>れる　＿＿　＿＿　＿★＿　＿＿　いけない。"
@@ -40726,7 +40726,7 @@ window.JLPT_QUESTIONS_DATA = {
           "かこ"
         ],
         "correct": 2,
-        "explanation": "「加工」の正しい読み方は【かこう】です。（意味：）",
+        "explanation": "「加工」の正しい読み方は【かこう】です。",
         "translationEn": "Milk is made into butter.",
         "id": "n1-v-0031",
         "level": "N1",
@@ -40760,7 +40760,7 @@ window.JLPT_QUESTIONS_DATA = {
           "磁器"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【日夜】（にちや：）です。",
+        "explanation": "文脈から最も自然で適切な語は【日夜】（にちや）です。",
         "translationEn": "I watch TV every evening.",
         "id": "n1-v-0033",
         "level": "N1",
@@ -40811,7 +40811,7 @@ window.JLPT_QUESTIONS_DATA = {
           "書き取り"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【書き取り】（かきとり：）です。",
+        "explanation": "文脈から最も自然で適切な語は【書き取り】（かきとり）です。",
         "translationEn": "We have a kanji dictation test today.",
         "id": "n1-v-0036",
         "level": "N1",
@@ -40862,7 +40862,7 @@ window.JLPT_QUESTIONS_DATA = {
           "現われ"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【心情】（しんじょう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【心情】（しんじょう）です。",
         "translationEn": "He expressed his feelings frankly.",
         "id": "n1-v-0039",
         "level": "N1",
@@ -40879,7 +40879,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ふんしゅつ"
         ],
         "correct": 3,
-        "explanation": "「噴出」の正しい読み方は【ふんしゅつ】です。（意味：）",
+        "explanation": "「噴出」の正しい読み方は【ふんしゅつ】です。",
         "translationEn": "The geyser sends up a column of hot water every two hours.",
         "id": "n1-v-0040",
         "level": "N1",
@@ -40913,7 +40913,7 @@ window.JLPT_QUESTIONS_DATA = {
           "河川"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【携帯】（けいたい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【携帯】（けいたい）です。",
         "translationEn": "I got a new cellphone.",
         "id": "n1-v-0042",
         "level": "N1",
@@ -40964,7 +40964,7 @@ window.JLPT_QUESTIONS_DATA = {
           "賛成"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【意向】（いこう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【意向】（いこう）です。",
         "translationEn": "Don't go against his wishes.",
         "id": "n1-v-0045",
         "level": "N1",
@@ -40981,7 +40981,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ないそう"
         ],
         "correct": 1,
-        "explanation": "「内臓」の正しい読み方は【ないぞう】です。（意味：）",
+        "explanation": "「内臓」の正しい読み方は【ないぞう】です。",
         "translationEn": "The stomach is one of the internal organs.",
         "id": "n1-v-0046",
         "level": "N1",
@@ -41015,7 +41015,7 @@ window.JLPT_QUESTIONS_DATA = {
           "極楽"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【極楽】（ごくらく：）です。",
+        "explanation": "文脈から最も自然で適切な語は【極楽】（ごくらく）です。",
         "translationEn": "Heaven and hell exist in the hearts of man.",
         "id": "n1-v-0048",
         "level": "N1",
@@ -41032,7 +41032,7 @@ window.JLPT_QUESTIONS_DATA = {
           "がっへい"
         ],
         "correct": 0,
-        "explanation": "「合併」の正しい読み方は【がっぺい】です。（意味：）",
+        "explanation": "「合併」の正しい読み方は【がっぺい】です。",
         "translationEn": "The two companies plan to unite.",
         "id": "n1-v-0049",
         "level": "N1",
@@ -41083,7 +41083,7 @@ window.JLPT_QUESTIONS_DATA = {
           "うわて"
         ],
         "correct": 3,
-        "explanation": "「上手」の正しい読み方は【うわて】です。（意味：）",
+        "explanation": "「上手」の正しい読み方は【うわて】です。",
         "translationEn": "You seem to breeze through everything in life.",
         "id": "n1-v-0052",
         "level": "N1",
@@ -41168,7 +41168,7 @@ window.JLPT_QUESTIONS_DATA = {
           "見通し"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【伝言】（つてごと：）です。",
+        "explanation": "文脈から最も自然で適切な語は【伝言】（つてごと）です。",
         "translationEn": "Is there a message?",
         "id": "n1-v-0057",
         "level": "N1",
@@ -41185,7 +41185,7 @@ window.JLPT_QUESTIONS_DATA = {
           "うんぞう"
         ],
         "correct": 1,
-        "explanation": "「運送」の正しい読み方は【うんそう】です。（意味：）",
+        "explanation": "「運送」の正しい読み方は【うんそう】です。",
         "translationEn": "They said the package that was supposed to be delivered today will now arrive tomorrow or later because of problems during shipping.",
         "id": "n1-v-0058",
         "level": "N1",
@@ -41219,7 +41219,7 @@ window.JLPT_QUESTIONS_DATA = {
           "資産"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【資産】（しさん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【資産】（しさん）です。",
         "translationEn": "He is a man of wealth.",
         "id": "n1-v-0060",
         "level": "N1",
@@ -41236,7 +41236,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ざばく"
         ],
         "correct": 0,
-        "explanation": "「裁く」の正しい読み方は【さばく】です。（意味：）",
+        "explanation": "「裁く」の正しい読み方は【さばく】です。",
         "translationEn": "Who is going to try this case?",
         "id": "n1-v-0061",
         "level": "N1",
@@ -41270,7 +41270,7 @@ window.JLPT_QUESTIONS_DATA = {
           "巧み"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【打開】（だかい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【打開】（だかい）です。",
         "translationEn": "In the first place we must find a way out of this.",
         "id": "n1-v-0063",
         "level": "N1",
@@ -41321,7 +41321,7 @@ window.JLPT_QUESTIONS_DATA = {
           "華やか"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【家出】（いえで：）です。",
+        "explanation": "文脈から最も自然で適切な語は【家出】（いえで）です。",
         "translationEn": "He ran away from home.",
         "id": "n1-v-0066",
         "level": "N1",
@@ -41338,7 +41338,7 @@ window.JLPT_QUESTIONS_DATA = {
           "こうた"
         ],
         "correct": 2,
-        "explanation": "「後退」の正しい読み方は【こうたい】です。（意味：）",
+        "explanation": "「後退」の正しい読み方は【こうたい】です。",
         "translationEn": "The economy has entered a recession.",
         "id": "n1-v-0067",
         "level": "N1",
@@ -41372,7 +41372,7 @@ window.JLPT_QUESTIONS_DATA = {
           "強制"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【養う】（やしなう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【養う】（やしなう）です。",
         "translationEn": "It is up to you to support him.",
         "id": "n1-v-0069",
         "level": "N1",
@@ -41389,7 +41389,7 @@ window.JLPT_QUESTIONS_DATA = {
           "みとおじ"
         ],
         "correct": 1,
-        "explanation": "「見通し」の正しい読み方は【みとおし】です。（意味：）",
+        "explanation": "「見通し」の正しい読み方は【みとおし】です。",
         "translationEn": "The outlook was negative.",
         "id": "n1-v-0070",
         "level": "N1",
@@ -41423,7 +41423,7 @@ window.JLPT_QUESTIONS_DATA = {
           "提供"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【提供】（ていきょう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【提供】（ていきょう）です。",
         "translationEn": "We offer great prices.",
         "id": "n1-v-0072",
         "level": "N1",
@@ -41440,7 +41440,7 @@ window.JLPT_QUESTIONS_DATA = {
           "せつじづ"
         ],
         "correct": 0,
-        "explanation": "「切実」の正しい読み方は【せつじつ】です。（意味：）",
+        "explanation": "「切実」の正しい読み方は【せつじつ】です。",
         "translationEn": "Being fat is a serious problem for me.",
         "id": "n1-v-0073",
         "level": "N1",
@@ -41474,7 +41474,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ご苦労様"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【戦力】（せんりょく：）です。",
+        "explanation": "文脈から最も自然で適切な語は【戦力】（せんりょく）です。",
         "translationEn": "Because Lee was injured, the strength of the Stars has greatly diminished.",
         "id": "n1-v-0075",
         "level": "N1",
@@ -41491,7 +41491,7 @@ window.JLPT_QUESTIONS_DATA = {
           "すいしん"
         ],
         "correct": 3,
-        "explanation": "「推進」の正しい読み方は【すいしん】です。（意味：）",
+        "explanation": "「推進」の正しい読み方は【すいしん】です。",
         "translationEn": "Lobbyists for the bill funneled bribes into a campaign fund.",
         "id": "n1-v-0076",
         "level": "N1",
@@ -41525,7 +41525,7 @@ window.JLPT_QUESTIONS_DATA = {
           "全快"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【強制】（きょうせい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【強制】（きょうせい）です。",
         "translationEn": "She forced me to go out with her.",
         "id": "n1-v-0078",
         "level": "N1",
@@ -41576,7 +41576,7 @@ window.JLPT_QUESTIONS_DATA = {
           "総会"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【歩み】（あゆみ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【歩み】（あゆみ）です。",
         "translationEn": "He walked up to her.",
         "id": "n1-v-0081",
         "level": "N1",
@@ -41627,7 +41627,7 @@ window.JLPT_QUESTIONS_DATA = {
           "原則"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【原則】（げんそく：）です。",
+        "explanation": "文脈から最も自然で適切な語は【原則】（げんそく）です。",
         "translationEn": "As a rule, we don't allow smoking.",
         "id": "n1-v-0084",
         "level": "N1",
@@ -41644,7 +41644,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ふおど"
         ],
         "correct": 0,
-        "explanation": "「風土」の正しい読み方は【ふうど】です。（意味：）",
+        "explanation": "「風土」の正しい読み方は【ふうど】です。",
         "translationEn": "It is the particular environment that has shaped the Japanese mentality.",
         "id": "n1-v-0085",
         "level": "N1",
@@ -41678,7 +41678,7 @@ window.JLPT_QUESTIONS_DATA = {
           "救い"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【全快】（ぜんかい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【全快】（ぜんかい）です。",
         "translationEn": "I hope you will be completely cured.",
         "id": "n1-v-0087",
         "level": "N1",
@@ -41695,7 +41695,7 @@ window.JLPT_QUESTIONS_DATA = {
           "さいかい"
         ],
         "correct": 3,
-        "explanation": "「再会」の正しい読み方は【さいかい】です。（意味：）",
+        "explanation": "「再会」の正しい読み方は【さいかい】です。",
         "translationEn": "It will not be long before we meet again.",
         "id": "n1-v-0088",
         "level": "N1",
@@ -41780,7 +41780,7 @@ window.JLPT_QUESTIONS_DATA = {
           "辿る"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【総会】（そうかい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【総会】（そうかい）です。",
         "translationEn": "The shareholders meeting was held.",
         "id": "n1-v-0093",
         "level": "N1",
@@ -41797,7 +41797,7 @@ window.JLPT_QUESTIONS_DATA = {
           "どうぶう"
         ],
         "correct": 1,
-        "explanation": "「同封」の正しい読み方は【どうふう】です。（意味：）",
+        "explanation": "「同封」の正しい読み方は【どうふう】です。",
         "translationEn": "All orders must be accompanied with cash.",
         "id": "n1-v-0094",
         "level": "N1",
@@ -41831,7 +41831,7 @@ window.JLPT_QUESTIONS_DATA = {
           "救い"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【救い】（すくい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【救い】（すくい）です。",
         "translationEn": "He's beyond help.",
         "id": "n1-v-0096",
         "level": "N1",
@@ -41848,7 +41848,7 @@ window.JLPT_QUESTIONS_DATA = {
           "しゅんきゅう"
         ],
         "correct": 0,
-        "explanation": "「準急」の正しい読み方は【じゅんきゅう】です。（意味：）",
+        "explanation": "「準急」の正しい読み方は【じゅんきゅう】です。",
         "translationEn": "I went to Tokyo Station by the local express.",
         "id": "n1-v-0097",
         "level": "N1",
@@ -41882,7 +41882,7 @@ window.JLPT_QUESTIONS_DATA = {
           "作用"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【貯蓄】（ちょちく：）です。",
+        "explanation": "文脈から最も自然で適切な語は【貯蓄】（ちょちく）です。",
         "translationEn": "Keep something for a rainy day.",
         "id": "n1-v-0099",
         "level": "N1",
@@ -41933,7 +41933,7 @@ window.JLPT_QUESTIONS_DATA = {
           "待望"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【辿る】（たどる：）です。",
+        "explanation": "文脈から最も自然で適切な語は【辿る】（たどる）です。",
         "translationEn": "The call was traceable to an address in south Detroit.",
         "id": "n1-v-0102",
         "level": "N1",
@@ -41950,7 +41950,7 @@ window.JLPT_QUESTIONS_DATA = {
           "はち"
         ],
         "correct": 2,
-        "explanation": "「配置」の正しい読み方は【はいち】です。（意味：）",
+        "explanation": "「配置」の正しい読み方は【はいち】です。",
         "translationEn": "Everyone, get in position.",
         "id": "n1-v-0103",
         "level": "N1",
@@ -41984,7 +41984,7 @@ window.JLPT_QUESTIONS_DATA = {
           "装飾"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【進路】（しんろ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【進路】（しんろ）です。",
         "translationEn": "The ship changed its course.",
         "id": "n1-v-0105",
         "level": "N1",
@@ -42001,7 +42001,7 @@ window.JLPT_QUESTIONS_DATA = {
           "めさましい"
         ],
         "correct": 1,
-        "explanation": "「目覚しい」の正しい読み方は【めざましい】です。（意味：）",
+        "explanation": "「目覚しい」の正しい読み方は【めざましい】です。",
         "translationEn": "It's amazing that he won the championship at the age of nineteen.",
         "id": "n1-v-0106",
         "level": "N1",
@@ -42035,7 +42035,7 @@ window.JLPT_QUESTIONS_DATA = {
           "街道"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【街道】（かいどう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【街道】（かいどう）です。",
         "translationEn": "The road tends to the south at the next village.",
         "id": "n1-v-0108",
         "level": "N1",
@@ -42052,7 +42052,7 @@ window.JLPT_QUESTIONS_DATA = {
           "てちか"
         ],
         "correct": 0,
-        "explanation": "「手近」の正しい読み方は【てぢか】です。（意味：）",
+        "explanation": "「手近」の正しい読み方は【てぢか】です。",
         "translationEn": "I always keep a dictionary close at hand.",
         "id": "n1-v-0109",
         "level": "N1",
@@ -42086,7 +42086,7 @@ window.JLPT_QUESTIONS_DATA = {
           "尻尾"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【待望】（たいぼう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【待望】（たいぼう）です。",
         "translationEn": "To our regret, we were obliged to call off the game, which we had been looking forward to.",
         "id": "n1-v-0111",
         "level": "N1",
@@ -42103,7 +42103,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ほうしゅう"
         ],
         "correct": 3,
-        "explanation": "「報酬」の正しい読み方は【ほうしゅう】です。（意味：）",
+        "explanation": "「報酬」の正しい読み方は【ほうしゅう】です。",
         "translationEn": "This is more than I have earned.",
         "id": "n1-v-0112",
         "level": "N1",
@@ -42154,7 +42154,7 @@ window.JLPT_QUESTIONS_DATA = {
           "そしょく"
         ],
         "correct": 2,
-        "explanation": "「装飾」の正しい読み方は【そうしょく】です。（意味：）",
+        "explanation": "「装飾」の正しい読み方は【そうしょく】です。",
         "translationEn": "He studied interior decoration.",
         "id": "n1-v-0115",
         "level": "N1",
@@ -42188,7 +42188,7 @@ window.JLPT_QUESTIONS_DATA = {
           "取り寄せ"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【参照】（さんしょう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【参照】（さんしょう）です。",
         "translationEn": "See above.",
         "id": "n1-v-0117",
         "level": "N1",
@@ -42239,7 +42239,7 @@ window.JLPT_QUESTIONS_DATA = {
           "強気"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【強気】（ごうぎ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【強気】（ごうぎ）です。",
         "translationEn": "He comes on strong.",
         "id": "n1-v-0120",
         "level": "N1",
@@ -42256,7 +42256,7 @@ window.JLPT_QUESTIONS_DATA = {
           "あしこむ"
         ],
         "correct": 0,
-        "explanation": "「押し込む」の正しい読み方は【おしこむ】です。（意味：）",
+        "explanation": "「押し込む」の正しい読み方は【おしこむ】です。",
         "translationEn": "He was still strong enough to press a switch.",
         "id": "n1-v-0121",
         "level": "N1",
@@ -42290,7 +42290,7 @@ window.JLPT_QUESTIONS_DATA = {
           "以て"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【尻尾】（しっぽ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【尻尾】（しっぽ）です。",
         "translationEn": "A cow has a long tail.",
         "id": "n1-v-0123",
         "level": "N1",
@@ -42307,7 +42307,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ていたく"
         ],
         "correct": 3,
-        "explanation": "「邸宅」の正しい読み方は【ていたく】です。（意味：）",
+        "explanation": "「邸宅」の正しい読み方は【ていたく】です。",
         "translationEn": "They live in a mansion.",
         "id": "n1-v-0124",
         "level": "N1",
@@ -42341,7 +42341,7 @@ window.JLPT_QUESTIONS_DATA = {
           "旦那"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【目方】（めかた：）です。",
+        "explanation": "文脈から最も自然で適切な語は【目方】（めかた）です。",
         "translationEn": "Salt is sold by weight.",
         "id": "n1-v-0126",
         "level": "N1",
@@ -42358,7 +42358,7 @@ window.JLPT_QUESTIONS_DATA = {
           "しゅしゅう"
         ],
         "correct": 2,
-        "explanation": "「収集」の正しい読み方は【しゅうしゅう】です。（意味：）",
+        "explanation": "「収集」の正しい読み方は【しゅうしゅう】です。",
         "translationEn": "Gathering information is one of the essentials of travel.",
         "id": "n1-v-0127",
         "level": "N1",
@@ -42392,7 +42392,7 @@ window.JLPT_QUESTIONS_DATA = {
           "夜中"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【取り寄せる】（とりよせる：）です。",
+        "explanation": "文脈から最も自然で適切な語は【取り寄せる】（とりよせる）です。",
         "translationEn": "Have them send you an application form over the Internet.",
         "id": "n1-v-0129",
         "level": "N1",
@@ -42409,7 +42409,7 @@ window.JLPT_QUESTIONS_DATA = {
           "なやまし"
         ],
         "correct": 1,
-        "explanation": "「悩ましい」の正しい読み方は【なやましい】です。（意味：）",
+        "explanation": "「悩ましい」の正しい読み方は【なやましい】です。",
         "translationEn": "She looked at me seductively.",
         "id": "n1-v-0130",
         "level": "N1",
@@ -42443,7 +42443,7 @@ window.JLPT_QUESTIONS_DATA = {
           "潤う"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【潤う】（うるおう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【潤う】（うるおう）です。",
         "translationEn": "Try this cream. It's so moisturizing.",
         "id": "n1-v-0132",
         "level": "N1",
@@ -42494,7 +42494,7 @@ window.JLPT_QUESTIONS_DATA = {
           "若干"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【吹奏】（すいそう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【吹奏】（すいそう）です。",
         "translationEn": "He belongs to the brass band.",
         "id": "n1-v-0135",
         "level": "N1",
@@ -42511,7 +42511,7 @@ window.JLPT_QUESTIONS_DATA = {
           "もって"
         ],
         "correct": 3,
-        "explanation": "「以て」の正しい読み方は【もって】です。（意味：）",
+        "explanation": "「以て」の正しい読み方は【もって】です。",
         "translationEn": "Diamond cuts diamond.",
         "id": "n1-v-0136",
         "level": "N1",
@@ -42545,7 +42545,7 @@ window.JLPT_QUESTIONS_DATA = {
           "増し"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【良好】（りょうこう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【良好】（りょうこう）です。",
         "translationEn": "I'm feeling fine now.",
         "id": "n1-v-0138",
         "level": "N1",
@@ -42562,7 +42562,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ちょへん"
         ],
         "correct": 2,
-        "explanation": "「長編」の正しい読み方は【ちょうへん】です。（意味：）",
+        "explanation": "「長編」の正しい読み方は【ちょうへん】です。",
         "translationEn": "Tom is reading a long novel.",
         "id": "n1-v-0139",
         "level": "N1",
@@ -42647,7 +42647,7 @@ window.JLPT_QUESTIONS_DATA = {
           "若干"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【若干】（じゃっかん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【若干】（じゃっかん）です。",
         "translationEn": "Several gardeners look after the azaleas in the park.",
         "id": "n1-v-0144",
         "level": "N1",
@@ -42664,7 +42664,7 @@ window.JLPT_QUESTIONS_DATA = {
           "こころかけ"
         ],
         "correct": 0,
-        "explanation": "「心掛け」の正しい読み方は【こころがけ】です。（意味：）",
+        "explanation": "「心掛け」の正しい読み方は【こころがけ】です。",
         "translationEn": "Try to live within your means.",
         "id": "n1-v-0145",
         "level": "N1",
@@ -42715,7 +42715,7 @@ window.JLPT_QUESTIONS_DATA = {
           "かくさん"
         ],
         "correct": 3,
-        "explanation": "「拡散」の正しい読み方は【かくさん】です。（意味：）",
+        "explanation": "「拡散」の正しい読み方は【かくさん】です。",
         "translationEn": "The speed of the spread of AIDS is horrifyingly fast.",
         "id": "n1-v-0148",
         "level": "N1",
@@ -42749,7 +42749,7 @@ window.JLPT_QUESTIONS_DATA = {
           "化ける"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【適応】（てきおう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【適応】（てきおう）です。",
         "translationEn": "Can you adapt yourself to the new job?",
         "id": "n1-v-0150",
         "level": "N1",
@@ -42766,7 +42766,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ごうぜん"
         ],
         "correct": 2,
-        "explanation": "「公然」の正しい読み方は【こうぜん】です。（意味：）",
+        "explanation": "「公然」の正しい読み方は【こうぜん】です。",
         "translationEn": "He insulted me in public.",
         "id": "n1-v-0151",
         "level": "N1",
@@ -42800,7 +42800,7 @@ window.JLPT_QUESTIONS_DATA = {
           "妨害"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【役場】（やくば：）です。",
+        "explanation": "文脈から最も自然で適切な語は【役場】（やくば）です。",
         "translationEn": "This is the Town Hall.",
         "id": "n1-v-0153",
         "level": "N1",
@@ -42851,7 +42851,7 @@ window.JLPT_QUESTIONS_DATA = {
           "荒らす"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【荒らす】（あらす：）です。",
+        "explanation": "文脈から最も自然で適切な語は【荒らす】（あらす）です。",
         "translationEn": "I just don't understand what goes through the minds of people who troll forums.",
         "id": "n1-v-0156",
         "level": "N1",
@@ -42919,7 +42919,7 @@ window.JLPT_QUESTIONS_DATA = {
           "あつりょく"
         ],
         "correct": 3,
-        "explanation": "「圧力」の正しい読み方は【あつりょく】です。（意味：）",
+        "explanation": "「圧力」の正しい読み方は【あつりょく】です。",
         "translationEn": "He yielded to pressure.",
         "id": "n1-v-0160",
         "level": "N1",
@@ -42970,7 +42970,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ぼおがい"
         ],
         "correct": 2,
-        "explanation": "「妨害」の正しい読み方は【ぼうがい】です。（意味：）",
+        "explanation": "「妨害」の正しい読み方は【ぼうがい】です。",
         "translationEn": "He invades the privacy of others.",
         "id": "n1-v-0163",
         "level": "N1",
@@ -43004,7 +43004,7 @@ window.JLPT_QUESTIONS_DATA = {
           "給う"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【完璧】（かんぺき：）です。",
+        "explanation": "文脈から最も自然で適切な語は【完璧】（かんぺき）です。",
         "translationEn": "Have you completed your homework?",
         "id": "n1-v-0165",
         "level": "N1",
@@ -43021,7 +43021,7 @@ window.JLPT_QUESTIONS_DATA = {
           "さっか"
         ],
         "correct": 1,
-        "explanation": "「雑貨」の正しい読み方は【ざっか】です。（意味：）",
+        "explanation": "「雑貨」の正しい読み方は【ざっか】です。",
         "translationEn": "Her father has a general store.",
         "id": "n1-v-0166",
         "level": "N1",
@@ -43055,7 +43055,7 @@ window.JLPT_QUESTIONS_DATA = {
           "効率"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【効率】（こうりつ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【効率】（こうりつ）です。",
         "translationEn": "You should study in an efficient manner.",
         "id": "n1-v-0168",
         "level": "N1",
@@ -43072,7 +43072,7 @@ window.JLPT_QUESTIONS_DATA = {
           "けっがん"
         ],
         "correct": 0,
-        "explanation": "「血管」の正しい読み方は【けっかん】です。（意味：）",
+        "explanation": "「血管」の正しい読み方は【けっかん】です。",
         "translationEn": "Blood flows through blood vessels.",
         "id": "n1-v-0169",
         "level": "N1",
@@ -43123,7 +43123,7 @@ window.JLPT_QUESTIONS_DATA = {
           "たまう"
         ],
         "correct": 3,
-        "explanation": "「給う」の正しい読み方は【たまう】です。（意味：）",
+        "explanation": "「給う」の正しい読み方は【たまう】です。",
         "translationEn": "God gave us the power to love.",
         "id": "n1-v-0172",
         "level": "N1",
@@ -43157,7 +43157,7 @@ window.JLPT_QUESTIONS_DATA = {
           "出演"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【到達】（とうたつ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【到達】（とうたつ）です。",
         "translationEn": "The two came to the same conclusion.",
         "id": "n1-v-0174",
         "level": "N1",
@@ -43174,7 +43174,7 @@ window.JLPT_QUESTIONS_DATA = {
           "うめぼじ"
         ],
         "correct": 2,
-        "explanation": "「梅干」の正しい読み方は【うめぼし】です。（意味：）",
+        "explanation": "「梅干」の正しい読み方は【うめぼし】です。",
         "translationEn": "This umeboshi tastes really salty.",
         "id": "n1-v-0175",
         "level": "N1",
@@ -43208,7 +43208,7 @@ window.JLPT_QUESTIONS_DATA = {
           "閉鎖"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【容易い】（たやすい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【容易い】（たやすい）です。",
         "translationEn": "It isn't easy.",
         "id": "n1-v-0177",
         "level": "N1",
@@ -43259,7 +43259,7 @@ window.JLPT_QUESTIONS_DATA = {
           "投入"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【投入】（とうにゅう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【投入】（とうにゅう）です。",
         "translationEn": "The enemy flung fresh troops into the battle.",
         "id": "n1-v-0180",
         "level": "N1",
@@ -43310,7 +43310,7 @@ window.JLPT_QUESTIONS_DATA = {
           "生臭い"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【出演】（しゅつえん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【出演】（しゅつえん）です。",
         "translationEn": "Who's in it?",
         "id": "n1-v-0183",
         "level": "N1",
@@ -43327,7 +43327,7 @@ window.JLPT_QUESTIONS_DATA = {
           "しんこく"
         ],
         "correct": 3,
-        "explanation": "「申告」の正しい読み方は【しんこく】です。（意味：）",
+        "explanation": "「申告」の正しい読み方は【しんこく】です。",
         "translationEn": "Do you have anything to declare?",
         "id": "n1-v-0184",
         "level": "N1",
@@ -43378,7 +43378,7 @@ window.JLPT_QUESTIONS_DATA = {
           "べいさ"
         ],
         "correct": 2,
-        "explanation": "「閉鎖」の正しい読み方は【へいさ】です。（意味：）",
+        "explanation": "「閉鎖」の正しい読み方は【へいさ】です。",
         "translationEn": "The road is closed.",
         "id": "n1-v-0187",
         "level": "N1",
@@ -43412,7 +43412,7 @@ window.JLPT_QUESTIONS_DATA = {
           "昇進"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【気流】（きりゅう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【気流】（きりゅう）です。",
         "translationEn": "We had a rough flight because of turbulence.",
         "id": "n1-v-0189",
         "level": "N1",
@@ -43429,7 +43429,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ばいしょお"
         ],
         "correct": 1,
-        "explanation": "「賠償」の正しい読み方は【ばいしょう】です。（意味：）",
+        "explanation": "「賠償」の正しい読み方は【ばいしょう】です。",
         "translationEn": "The compensation is going to be a heck of a lot of money.",
         "id": "n1-v-0190",
         "level": "N1",
@@ -43463,7 +43463,7 @@ window.JLPT_QUESTIONS_DATA = {
           "生臭い"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【生臭い】（なまぐさい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【生臭い】（なまぐさい）です。",
         "translationEn": "The chopping board smells fishy.",
         "id": "n1-v-0192",
         "level": "N1",
@@ -43480,7 +43480,7 @@ window.JLPT_QUESTIONS_DATA = {
           "じゅうよう"
         ],
         "correct": 0,
-        "explanation": "「収容」の正しい読み方は【しゅうよう】です。（意味：）",
+        "explanation": "「収容」の正しい読み方は【しゅうよう】です。",
         "translationEn": "I escaped from the detention center.",
         "id": "n1-v-0193",
         "level": "N1",
@@ -43514,7 +43514,7 @@ window.JLPT_QUESTIONS_DATA = {
           "明くる"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【法案】（ほうあん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【法案】（ほうあん）です。",
         "translationEn": "The bill passed both Houses.",
         "id": "n1-v-0195",
         "level": "N1",
@@ -43531,7 +43531,7 @@ window.JLPT_QUESTIONS_DATA = {
           "そうりつ"
         ],
         "correct": 3,
-        "explanation": "「創立」の正しい読み方は【そうりつ】です。（意味：）",
+        "explanation": "「創立」の正しい読み方は【そうりつ】です。",
         "translationEn": "He set up the school.",
         "id": "n1-v-0196",
         "level": "N1",
@@ -43582,7 +43582,7 @@ window.JLPT_QUESTIONS_DATA = {
           "しょしん"
         ],
         "correct": 2,
-        "explanation": "「昇進」の正しい読み方は【しょうしん】です。（意味：）",
+        "explanation": "「昇進」の正しい読み方は【しょうしん】です。",
         "translationEn": "She was promoted.",
         "id": "n1-v-0199",
         "level": "N1",
@@ -43616,7 +43616,7 @@ window.JLPT_QUESTIONS_DATA = {
           "同級"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【商人】（あきうど：）です。",
+        "explanation": "文脈から最も自然で適切な語は【商人】（あきうど）です。",
         "translationEn": "He is a famous merchant.",
         "id": "n1-v-0201",
         "level": "N1",
@@ -43633,7 +43633,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ぎじつ"
         ],
         "correct": 1,
-        "explanation": "「期日」の正しい読み方は【きじつ】です。（意味：）",
+        "explanation": "「期日」の正しい読み方は【きじつ】です。",
         "translationEn": "We need to make inquiries about the date of the examination.",
         "id": "n1-v-0202",
         "level": "N1",
@@ -43659,7 +43659,7 @@ window.JLPT_QUESTIONS_DATA = {
       {
         "category": "vocabulary",
         "categoryJa": "語彙・文脈規定",
-        "question": "清廉潔白できこえた彼が、汚職なんかに手を（　　）わけない。",
+        "question": "誠実な人柄で知られる彼が、そんな不正に手を（　　）わけがない。",
         "options": [
           "勧め",
           "介抱",
@@ -43667,11 +43667,11 @@ window.JLPT_QUESTIONS_DATA = {
           "染める"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【染める】（そめる：）です。",
-        "translationEn": "He has a reputation as being straight as an arrow. He'd never get involved in corruption.",
+        "explanation": "文脈から最も自然で適切な語は【染める】（そめる）です。",
+        "translationEn": "Known for his sincere character, there is no way he would get involved in such dishonesty.",
         "id": "n1-v-0204",
         "level": "N1",
-        "question_ruby": "<ruby>清廉<rt>せいれん</rt></ruby><ruby>潔白<rt>けっぱく</rt></ruby>できこえた<ruby>彼<rt>かれ</rt></ruby>が、<ruby>汚職<rt>おしょく</rt></ruby>なんかに<ruby>手<rt>て</rt></ruby>を（　　）わけない。"
+        "question_ruby": "<ruby>誠実<rt>せいじつ</rt></ruby>な<ruby>人柄<rt>ひとがら</rt></ruby>で<ruby>知<rt>し</rt></ruby>られる<ruby>彼<rt>かれ</rt></ruby>が、そんな<ruby>不正<rt>ふせい</rt></ruby>に<ruby>手<rt>て</rt></ruby>を（　　）わけがない。"
       },
       {
         "category": "kanji_reading",
@@ -43684,7 +43684,7 @@ window.JLPT_QUESTIONS_DATA = {
           "すせん"
         ],
         "correct": 0,
-        "explanation": "「水洗」の正しい読み方は【すいせん】です。（意味：）",
+        "explanation": "「水洗」の正しい読み方は【すいせん】です。",
         "translationEn": "Is this dress washable?",
         "id": "n1-v-0205",
         "level": "N1",
@@ -43718,7 +43718,7 @@ window.JLPT_QUESTIONS_DATA = {
           "同情"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【辟易】（へきえき：）です。",
+        "explanation": "文脈から最も自然で適切な語は【辟易】（へきえき）です。",
         "translationEn": "He's fed up with socializing.",
         "id": "n1-v-0207",
         "level": "N1",
@@ -43769,7 +43769,7 @@ window.JLPT_QUESTIONS_DATA = {
           "脂肪"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【関税】（かんぜい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【関税】（かんぜい）です。",
         "translationEn": "We paid customs on jewels.",
         "id": "n1-v-0210",
         "level": "N1",
@@ -43786,7 +43786,7 @@ window.JLPT_QUESTIONS_DATA = {
           "たいたん"
         ],
         "correct": 2,
-        "explanation": "「対談」の正しい読み方は【たいだん】です。（意味：）",
+        "explanation": "「対談」の正しい読み方は【たいだん】です。",
         "translationEn": "We held a pleasant conversation with the old man.",
         "id": "n1-v-0211",
         "level": "N1",
@@ -43820,7 +43820,7 @@ window.JLPT_QUESTIONS_DATA = {
           "規模"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【介抱】（かいほう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【介抱】（かいほう）です。",
         "translationEn": "Mother Theresa devoutly cared for old people.",
         "id": "n1-v-0213",
         "level": "N1",
@@ -43837,7 +43837,7 @@ window.JLPT_QUESTIONS_DATA = {
           "そうしん"
         ],
         "correct": 1,
-        "explanation": "「増進」の正しい読み方は【ぞうしん】です。（意味：）",
+        "explanation": "「増進」の正しい読み方は【ぞうしん】です。",
         "translationEn": "Good health is conducive to happiness.",
         "id": "n1-v-0214",
         "level": "N1",
@@ -43888,7 +43888,7 @@ window.JLPT_QUESTIONS_DATA = {
           "げんぞお"
         ],
         "correct": 0,
-        "explanation": "「現像」の正しい読み方は【げんぞう】です。（意味：）",
+        "explanation": "「現像」の正しい読み方は【げんぞう】です。",
         "translationEn": "This film develops fast.",
         "id": "n1-v-0217",
         "level": "N1",
@@ -43922,7 +43922,7 @@ window.JLPT_QUESTIONS_DATA = {
           "規模"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【脂肪】（しぼう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【脂肪】（しぼう）です。",
         "translationEn": "Low-fat milk for me.",
         "id": "n1-v-0219",
         "level": "N1",
@@ -43939,7 +43939,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ふこく"
         ],
         "correct": 3,
-        "explanation": "「布告」の正しい読み方は【ふこく】です。（意味：）",
+        "explanation": "「布告」の正しい読み方は【ふこく】です。",
         "translationEn": "The reason for declaring war is not certain.",
         "id": "n1-v-0220",
         "level": "N1",
@@ -43973,7 +43973,7 @@ window.JLPT_QUESTIONS_DATA = {
           "繁栄"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【規模】（きぼ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【規模】（きぼ）です。",
         "translationEn": "Large-scale road construction began.",
         "id": "n1-v-0222",
         "level": "N1",
@@ -43990,7 +43990,7 @@ window.JLPT_QUESTIONS_DATA = {
           "だよう"
         ],
         "correct": 2,
-        "explanation": "「多様」の正しい読み方は【たよう】です。（意味：）",
+        "explanation": "「多様」の正しい読み方は【たよう】です。",
         "translationEn": "We talked about a variety of topics.",
         "id": "n1-v-0223",
         "level": "N1",
@@ -44024,7 +44024,7 @@ window.JLPT_QUESTIONS_DATA = {
           "無言"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【堪える】（こたえる：）です。",
+        "explanation": "文脈から最も自然で適切な語は【堪える】（こたえる）です。",
         "translationEn": "He's quite able at his job.",
         "id": "n1-v-0225",
         "level": "N1",
@@ -44041,7 +44041,7 @@ window.JLPT_QUESTIONS_DATA = {
           "じこお"
         ],
         "correct": 1,
-        "explanation": "「事項」の正しい読み方は【じこう】です。（意味：）",
+        "explanation": "「事項」の正しい読み方は【じこう】です。",
         "translationEn": "That's the number one priority.",
         "id": "n1-v-0226",
         "level": "N1",
@@ -44075,7 +44075,7 @@ window.JLPT_QUESTIONS_DATA = {
           "司る"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【司る】（つかさどる：）です。",
+        "explanation": "文脈から最も自然で適切な語は【司る】（つかさどる）です。",
         "translationEn": "The mayor administers the affairs of the city.",
         "id": "n1-v-0228",
         "level": "N1",
@@ -44092,7 +44092,7 @@ window.JLPT_QUESTIONS_DATA = {
           "べんしょお"
         ],
         "correct": 0,
-        "explanation": "「弁償」の正しい読み方は【べんしょう】です。（意味：）",
+        "explanation": "「弁償」の正しい読み方は【べんしょう】です。",
         "translationEn": "I'd like to replace it.",
         "id": "n1-v-0229",
         "level": "N1",
@@ -44126,7 +44126,7 @@ window.JLPT_QUESTIONS_DATA = {
           "浴室"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【甘い】（うまい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【甘い】（うまい）です。",
         "translationEn": "Is that sweet?",
         "id": "n1-v-0231",
         "level": "N1",
@@ -44177,7 +44177,7 @@ window.JLPT_QUESTIONS_DATA = {
           "構え"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【堪らない】（たまらない：）です。",
+        "explanation": "文脈から最も自然で適切な語は【堪らない】（たまらない）です。",
         "translationEn": "My son really likes slugs. He says they're sticky and slippery, and he finds that fascinating.",
         "id": "n1-v-0234",
         "level": "N1",
@@ -44194,7 +44194,7 @@ window.JLPT_QUESTIONS_DATA = {
           "さんぎえん"
         ],
         "correct": 2,
-        "explanation": "「参議院」の正しい読み方は【さんぎいん】です。（意味：）",
+        "explanation": "「参議院」の正しい読み方は【さんぎいん】です。",
         "translationEn": "The house of councillors election opens this week.",
         "id": "n1-v-0235",
         "level": "N1",
@@ -44228,7 +44228,7 @@ window.JLPT_QUESTIONS_DATA = {
           "点検"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【無駄遣い】（むだづかい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【無駄遣い】（むだづかい）です。",
         "translationEn": "Don't waste your money.",
         "id": "n1-v-0237",
         "level": "N1",
@@ -44245,7 +44245,7 @@ window.JLPT_QUESTIONS_DATA = {
           "じがい"
         ],
         "correct": 1,
-        "explanation": "「市街」の正しい読み方は【しがい】です。（意味：）",
+        "explanation": "「市街」の正しい読み方は【しがい】です。",
         "translationEn": "The subway is faster than the streetcar.",
         "id": "n1-v-0238",
         "level": "N1",
@@ -44279,7 +44279,7 @@ window.JLPT_QUESTIONS_DATA = {
           "手芸"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【手芸】（しゅげい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【手芸】（しゅげい）です。",
         "translationEn": "I took an art class last year.",
         "id": "n1-v-0240",
         "level": "N1",
@@ -44296,7 +44296,7 @@ window.JLPT_QUESTIONS_DATA = {
           "あかし"
         ],
         "correct": 0,
-        "explanation": "「赤字」の正しい読み方は【あかじ】です。（意味：）",
+        "explanation": "「赤字」の正しい読み方は【あかじ】です。",
         "translationEn": "The business is in the red.",
         "id": "n1-v-0241",
         "level": "N1",
@@ -44330,7 +44330,7 @@ window.JLPT_QUESTIONS_DATA = {
           "梯子"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【売り出し】（うりだし：）です。",
+        "explanation": "文脈から最も自然で適切な語は【売り出し】（うりだし）です。",
         "translationEn": "Grand opening sale.",
         "id": "n1-v-0243",
         "level": "N1",
@@ -44347,7 +44347,7 @@ window.JLPT_QUESTIONS_DATA = {
           "よくしつ"
         ],
         "correct": 3,
-        "explanation": "「浴室」の正しい読み方は【よくしつ】です。（意味：）",
+        "explanation": "「浴室」の正しい読み方は【よくしつ】です。",
         "translationEn": "This is the bathroom.",
         "id": "n1-v-0244",
         "level": "N1",
@@ -44432,7 +44432,7 @@ window.JLPT_QUESTIONS_DATA = {
           "鮮やか"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【構え】（かまえ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【構え】（かまえ）です。",
         "translationEn": "He has a store on the main road.",
         "id": "n1-v-0249",
         "level": "N1",
@@ -44449,7 +44449,7 @@ window.JLPT_QUESTIONS_DATA = {
           "きかさる"
         ],
         "correct": 1,
-        "explanation": "「着飾る」の正しい読み方は【きかざる】です。（意味：）",
+        "explanation": "「着飾る」の正しい読み方は【きかざる】です。",
         "translationEn": "Americans, in general, don't like to dress up.",
         "id": "n1-v-0250",
         "level": "N1",
@@ -44483,7 +44483,7 @@ window.JLPT_QUESTIONS_DATA = {
           "紛争"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【紛争】（ふんそう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【紛争】（ふんそう）です。",
         "translationEn": "They brought the trouble to an end.",
         "id": "n1-v-0252",
         "level": "N1",
@@ -44500,7 +44500,7 @@ window.JLPT_QUESTIONS_DATA = {
           "こきって"
         ],
         "correct": 0,
-        "explanation": "「小切手」の正しい読み方は【こぎって】です。（意味：）",
+        "explanation": "「小切手」の正しい読み方は【こぎって】です。",
         "translationEn": "I will pay for it by check.",
         "id": "n1-v-0253",
         "level": "N1",
@@ -44534,7 +44534,7 @@ window.JLPT_QUESTIONS_DATA = {
           "概説"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【梯子】（ていし：）です。",
+        "explanation": "文脈から最も自然で適切な語は【梯子】（ていし）です。",
         "translationEn": "I've found the rope ladder.",
         "id": "n1-v-0255",
         "level": "N1",
@@ -44551,7 +44551,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ちゅうこく"
         ],
         "correct": 3,
-        "explanation": "「忠告」の正しい読み方は【ちゅうこく】です。（意味：）",
+        "explanation": "「忠告」の正しい読み方は【ちゅうこく】です。",
         "translationEn": "Don't make light of his advice.",
         "id": "n1-v-0256",
         "level": "N1",
@@ -44585,7 +44585,7 @@ window.JLPT_QUESTIONS_DATA = {
           "返る"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【他意】（たい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【他意】（たい）です。",
         "translationEn": "I was just drawing pictures, I had no further intention.",
         "id": "n1-v-0258",
         "level": "N1",
@@ -44602,7 +44602,7 @@ window.JLPT_QUESTIONS_DATA = {
           "おざやか"
         ],
         "correct": 2,
-        "explanation": "「鮮やか」の正しい読み方は【あざやか】です。（意味：）",
+        "explanation": "「鮮やか」の正しい読み方は【あざやか】です。",
         "translationEn": "The garden is bright with flowers.",
         "id": "n1-v-0259",
         "level": "N1",
@@ -44636,7 +44636,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ご無沙汰"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【争い】（あらそい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【争い】（あらそい）です。",
         "translationEn": "Competition for the position is very intense.",
         "id": "n1-v-0261",
         "level": "N1",
@@ -44653,7 +44653,7 @@ window.JLPT_QUESTIONS_DATA = {
           "たえひ"
         ],
         "correct": 1,
-        "explanation": "「対比」の正しい読み方は【たいひ】です。（意味：）",
+        "explanation": "「対比」の正しい読み方は【たいひ】です。",
         "translationEn": "The contrast between the sky and the mountain is striking.",
         "id": "n1-v-0262",
         "level": "N1",
@@ -44704,7 +44704,7 @@ window.JLPT_QUESTIONS_DATA = {
           "あかす"
         ],
         "correct": 0,
-        "explanation": "「犯す」の正しい読み方は【おかす】です。（意味：）",
+        "explanation": "「犯す」の正しい読み方は【おかす】です。",
         "translationEn": "People who break the law are punished.",
         "id": "n1-v-0265",
         "level": "N1",
@@ -44806,7 +44806,7 @@ window.JLPT_QUESTIONS_DATA = {
           "かいしゅお"
         ],
         "correct": 2,
-        "explanation": "「改修」の正しい読み方は【かいしゅう】です。（意味：）",
+        "explanation": "「改修」の正しい読み方は【かいしゅう】です。",
         "translationEn": "The bug has been fixed.",
         "id": "n1-v-0271",
         "level": "N1",
@@ -44840,7 +44840,7 @@ window.JLPT_QUESTIONS_DATA = {
           "激励"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【比率】（ひりつ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【比率】（ひりつ）です。",
         "translationEn": "Only Japan has an older demographic than Italy among advanced countries.",
         "id": "n1-v-0273",
         "level": "N1",
@@ -44857,7 +44857,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ごぶざた"
         ],
         "correct": 1,
-        "explanation": "「ご無沙汰」の正しい読み方は【ごぶさた】です。（意味：）",
+        "explanation": "「ご無沙汰」の正しい読み方は【ごぶさた】です。",
         "translationEn": "It's been a while. How are you?",
         "id": "n1-v-0274",
         "level": "N1",
@@ -44908,7 +44908,7 @@ window.JLPT_QUESTIONS_DATA = {
           "あだい"
         ],
         "correct": 0,
-        "explanation": "「値」の正しい読み方は【あたい】です。（意味：）",
+        "explanation": "「値」の正しい読み方は【あたい】です。",
         "translationEn": "Did you ask the price?",
         "id": "n1-v-0277",
         "level": "N1",
@@ -44942,7 +44942,7 @@ window.JLPT_QUESTIONS_DATA = {
           "導く"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【古代】（こだい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【古代】（こだい）です。",
         "translationEn": "This is an ancient law.",
         "id": "n1-v-0279",
         "level": "N1",
@@ -44959,7 +44959,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ちょう"
         ],
         "correct": 3,
-        "explanation": "「腸」の正しい読み方は【ちょう】です。（意味：）",
+        "explanation": "「腸」の正しい読み方は【ちょう】です。",
         "translationEn": "I gave him an enema.",
         "id": "n1-v-0280",
         "level": "N1",
@@ -44993,7 +44993,7 @@ window.JLPT_QUESTIONS_DATA = {
           "権限"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【外相】（がいしょう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【外相】（がいしょう）です。",
         "translationEn": "Has the Foreign Secretary arrived yet?",
         "id": "n1-v-0282",
         "level": "N1",
@@ -45010,7 +45010,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ふんどう"
         ],
         "correct": 2,
-        "explanation": "「奮闘」の正しい読み方は【ふんとう】です。（意味：）",
+        "explanation": "「奮闘」の正しい読み方は【ふんとう】です。",
         "translationEn": "She struggles for her living.",
         "id": "n1-v-0283",
         "level": "N1",
@@ -45044,7 +45044,7 @@ window.JLPT_QUESTIONS_DATA = {
           "修飾"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【薄弱】（はくじゃく：）です。",
+        "explanation": "文脈から最も自然で適切な語は【薄弱】（はくじゃく）です。",
         "translationEn": "He's a weak-willed man.",
         "id": "n1-v-0285",
         "level": "N1",
@@ -45061,7 +45061,7 @@ window.JLPT_QUESTIONS_DATA = {
           "こぐさん"
         ],
         "correct": 1,
-        "explanation": "「国産」の正しい読み方は【こくさん】です。（意味：）",
+        "explanation": "「国産」の正しい読み方は【こくさん】です。",
         "translationEn": "The government is promoting the use of home products.",
         "id": "n1-v-0286",
         "level": "N1",
@@ -45095,7 +45095,7 @@ window.JLPT_QUESTIONS_DATA = {
           "十字路"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【十字路】（じゅうじろ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【十字路】（じゅうじろ）です。",
         "translationEn": "The accident happened at a crossroads.",
         "id": "n1-v-0288",
         "level": "N1",
@@ -45112,7 +45112,7 @@ window.JLPT_QUESTIONS_DATA = {
           "がんしゅう"
         ],
         "correct": 0,
-        "explanation": "「慣習」の正しい読み方は【かんしゅう】です。（意味：）",
+        "explanation": "「慣習」の正しい読み方は【かんしゅう】です。",
         "translationEn": "This is a custom peculiar to Japan.",
         "id": "n1-v-0289",
         "level": "N1",
@@ -45146,7 +45146,7 @@ window.JLPT_QUESTIONS_DATA = {
           "融資"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【描写】（びょうしゃ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【描写】（びょうしゃ）です。",
         "translationEn": "He vividly depicted the confusion following the earthquake.",
         "id": "n1-v-0291",
         "level": "N1",
@@ -45163,7 +45163,7 @@ window.JLPT_QUESTIONS_DATA = {
           "にんじょう"
         ],
         "correct": 3,
-        "explanation": "「人情」の正しい読み方は【にんじょう】です。（意味：）",
+        "explanation": "「人情」の正しい読み方は【にんじょう】です。",
         "translationEn": "Tom has a deep sense of duty and humanity.",
         "id": "n1-v-0292",
         "level": "N1",
@@ -45197,7 +45197,7 @@ window.JLPT_QUESTIONS_DATA = {
           "早める"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【原油】（げんゆ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【原油】（げんゆ）です。",
         "translationEn": "The price of oil went down.",
         "id": "n1-v-0294",
         "level": "N1",
@@ -45214,7 +45214,7 @@ window.JLPT_QUESTIONS_DATA = {
           "しぞく"
         ],
         "correct": 2,
-        "explanation": "「子息」の正しい読み方は【しそく】です。（意味：）",
+        "explanation": "「子息」の正しい読み方は【しそく】です。",
         "translationEn": "Please accept our heartiest congratulations on the marriage of your son.",
         "id": "n1-v-0295",
         "level": "N1",
@@ -45248,7 +45248,7 @@ window.JLPT_QUESTIONS_DATA = {
           "早める"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【辞退】（じたい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【辞退】（じたい）です。",
         "translationEn": "I have to decline.",
         "id": "n1-v-0297",
         "level": "N1",
@@ -45299,7 +45299,7 @@ window.JLPT_QUESTIONS_DATA = {
           "濫用"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【濫用】（らんよう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【濫用】（らんよう）です。",
         "translationEn": "Kenneth Starr abused his power again and took away my right to get on-line.",
         "id": "n1-v-0300",
         "level": "N1",
@@ -45316,7 +45316,7 @@ window.JLPT_QUESTIONS_DATA = {
           "だめらう"
         ],
         "correct": 0,
-        "explanation": "「躊躇う」の正しい読み方は【ためらう】です。（意味：）",
+        "explanation": "「躊躇う」の正しい読み方は【ためらう】です。",
         "translationEn": "He who hesitates is lost.",
         "id": "n1-v-0301",
         "level": "N1",
@@ -45367,7 +45367,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ゆうし"
         ],
         "correct": 3,
-        "explanation": "「融資」の正しい読み方は【ゆうし】です。（意味：）",
+        "explanation": "「融資」の正しい読み方は【ゆうし】です。",
         "translationEn": "The bank accommodated the company with a loan.",
         "id": "n1-v-0304",
         "level": "N1",
@@ -45401,7 +45401,7 @@ window.JLPT_QUESTIONS_DATA = {
           "滑稽"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【実質】（じっしつ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【実質】（じっしつ）です。",
         "translationEn": "His suggestion was, effectively, an order.",
         "id": "n1-v-0306",
         "level": "N1",
@@ -45418,7 +45418,7 @@ window.JLPT_QUESTIONS_DATA = {
           "しゅけつ"
         ],
         "correct": 2,
-        "explanation": "「出血」の正しい読み方は【しゅっけつ】です。（意味：）",
+        "explanation": "「出血」の正しい読み方は【しゅっけつ】です。",
         "translationEn": "Do you have any bleeding?",
         "id": "n1-v-0307",
         "level": "N1",
@@ -45452,7 +45452,7 @@ window.JLPT_QUESTIONS_DATA = {
           "進行"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【論理】（ろんり：）です。",
+        "explanation": "文脈から最も自然で適切な語は【論理】（ろんり）です。",
         "translationEn": "Tom is illogical.",
         "id": "n1-v-0309",
         "level": "N1",
@@ -45469,7 +45469,7 @@ window.JLPT_QUESTIONS_DATA = {
           "かきゅう"
         ],
         "correct": 1,
-        "explanation": "「階級」の正しい読み方は【かいきゅう】です。（意味：）",
+        "explanation": "「階級」の正しい読み方は【かいきゅう】です。",
         "translationEn": "He comes from the middle class.",
         "id": "n1-v-0310",
         "level": "N1",
@@ -45520,7 +45520,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ごいする"
         ],
         "correct": 0,
-        "explanation": "「恋する」の正しい読み方は【こいする】です。（意味：）",
+        "explanation": "「恋する」の正しい読み方は【こいする】です。",
         "translationEn": "You are too young to be in love.",
         "id": "n1-v-0313",
         "level": "N1",
@@ -45554,7 +45554,7 @@ window.JLPT_QUESTIONS_DATA = {
           "使用人"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【眩しい】（まぶしい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【眩しい】（まぶしい）です。",
         "translationEn": "As I lay down to sleep, the ceiling lights were unexpectedly bright.",
         "id": "n1-v-0315",
         "level": "N1",
@@ -45571,7 +45571,7 @@ window.JLPT_QUESTIONS_DATA = {
           "しんせい"
         ],
         "correct": 3,
-        "explanation": "「神聖」の正しい読み方は【しんせい】です。（意味：）",
+        "explanation": "「神聖」の正しい読み方は【しんせい】です。",
         "translationEn": "Church is a sacred place.",
         "id": "n1-v-0316",
         "level": "N1",
@@ -45605,7 +45605,7 @@ window.JLPT_QUESTIONS_DATA = {
           "安静"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【滑稽】（こっけい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【滑稽】（こっけい）です。",
         "translationEn": "That will be funny.",
         "id": "n1-v-0318",
         "level": "N1",
@@ -45656,7 +45656,7 @@ window.JLPT_QUESTIONS_DATA = {
           "教習"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【進行】（しんこう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【進行】（しんこう）です。",
         "translationEn": "The war is still going on.",
         "id": "n1-v-0321",
         "level": "N1",
@@ -45673,7 +45673,7 @@ window.JLPT_QUESTIONS_DATA = {
           "じいて"
         ],
         "correct": 1,
-        "explanation": "「強いて」の正しい読み方は【しいて】です。（意味：）",
+        "explanation": "「強いて」の正しい読み方は【しいて】です。",
         "translationEn": "I don't know if you'd call it a hobby, but to stretch it a little, you could say music appreciation is my hobby.",
         "id": "n1-v-0322",
         "level": "N1",
@@ -45707,7 +45707,7 @@ window.JLPT_QUESTIONS_DATA = {
           "収まる"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【収まる】（おさまる：）です。",
+        "explanation": "文脈から最も自然で適切な語は【収まる】（おさまる）です。",
         "translationEn": "There's no end in sight.",
         "id": "n1-v-0324",
         "level": "N1",
@@ -45724,7 +45724,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ぜいいく"
         ],
         "correct": 0,
-        "explanation": "「生育」の正しい読み方は【せいいく】です。（意味：）",
+        "explanation": "「生育」の正しい読み方は【せいいく】です。",
         "translationEn": "Does the amount of rain affect the growth of crops?",
         "id": "n1-v-0325",
         "level": "N1",
@@ -45758,7 +45758,7 @@ window.JLPT_QUESTIONS_DATA = {
           "上がり"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【強める】（つよめる：）です。",
+        "explanation": "文脈から最も自然で適切な語は【強める】（つよめる）です。",
         "translationEn": "Grooming in primates increases group cohesion.",
         "id": "n1-v-0327",
         "level": "N1",
@@ -45775,7 +45775,7 @@ window.JLPT_QUESTIONS_DATA = {
           "さむらい"
         ],
         "correct": 3,
-        "explanation": "「侍」の正しい読み方は【さむらい】です。（意味：）",
+        "explanation": "「侍」の正しい読み方は【さむらい】です。",
         "translationEn": "I live by the way of the samurai.",
         "id": "n1-v-0328",
         "level": "N1",
@@ -45809,7 +45809,7 @@ window.JLPT_QUESTIONS_DATA = {
           "手掛かり"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【志】（こころざし：）です。",
+        "explanation": "文脈から最も自然で適切な語は【志】（こころざし）です。",
         "translationEn": "Channel your fighting spirit!",
         "id": "n1-v-0330",
         "level": "N1",
@@ -45826,7 +45826,7 @@ window.JLPT_QUESTIONS_DATA = {
           "がんけつ"
         ],
         "correct": 2,
-        "explanation": "「簡潔」の正しい読み方は【かんけつ】です。（意味：）",
+        "explanation": "「簡潔」の正しい読み方は【かんけつ】です。",
         "translationEn": "Brevity is the soul of wit.",
         "id": "n1-v-0331",
         "level": "N1",
@@ -45860,7 +45860,7 @@ window.JLPT_QUESTIONS_DATA = {
           "手掛かり"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【鉄片】（てっぺん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【鉄片】（てっぺん）です。",
         "translationEn": "The train was derailed by a piece of iron on the track.",
         "id": "n1-v-0333",
         "level": "N1",
@@ -45877,7 +45877,7 @@ window.JLPT_QUESTIONS_DATA = {
           "きょうじゅう"
         ],
         "correct": 1,
-        "explanation": "「教習」の正しい読み方は【きょうしゅう】です。（意味：）",
+        "explanation": "「教習」の正しい読み方は【きょうしゅう】です。",
         "translationEn": "I go to a driving school.",
         "id": "n1-v-0334",
         "level": "N1",
@@ -45928,7 +45928,7 @@ window.JLPT_QUESTIONS_DATA = {
           "おんえい"
         ],
         "correct": 0,
-        "explanation": "「運営」の正しい読み方は【うんえい】です。（意味：）",
+        "explanation": "「運営」の正しい読み方は【うんえい】です。",
         "translationEn": "This hospital is run by the city.",
         "id": "n1-v-0337",
         "level": "N1",
@@ -45962,7 +45962,7 @@ window.JLPT_QUESTIONS_DATA = {
           "地主"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【利点】（りてん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【利点】（りてん）です。",
         "translationEn": "Youth has its advantages.",
         "id": "n1-v-0339",
         "level": "N1",
@@ -45979,7 +45979,7 @@ window.JLPT_QUESTIONS_DATA = {
           "じそんしん"
         ],
         "correct": 3,
-        "explanation": "「自尊心」の正しい読み方は【じそんしん】です。（意味：）",
+        "explanation": "「自尊心」の正しい読み方は【じそんしん】です。",
         "translationEn": "It's pride that drives her.",
         "id": "n1-v-0340",
         "level": "N1",
@@ -46030,7 +46030,7 @@ window.JLPT_QUESTIONS_DATA = {
           "たどりつぐ"
         ],
         "correct": 2,
-        "explanation": "「辿り着く」の正しい読み方は【たどりつく】です。（意味：）",
+        "explanation": "「辿り着く」の正しい読み方は【たどりつく】です。",
         "translationEn": "The steep path is the sole access to the border.",
         "id": "n1-v-0343",
         "level": "N1",
@@ -46064,7 +46064,7 @@ window.JLPT_QUESTIONS_DATA = {
           "麻酔"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【固体】（こたい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【固体】（こたい）です。",
         "translationEn": "Water becomes solid when it freezes.",
         "id": "n1-v-0345",
         "level": "N1",
@@ -46081,7 +46081,7 @@ window.JLPT_QUESTIONS_DATA = {
           "うんめ"
         ],
         "correct": 1,
-        "explanation": "「運命」の正しい読み方は【うんめい】です。（意味：）",
+        "explanation": "「運命」の正しい読み方は【うんめい】です。",
         "translationEn": "Do you believe in fate?",
         "id": "n1-v-0346",
         "level": "N1",
@@ -46132,7 +46132,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ごうさく"
         ],
         "correct": 0,
-        "explanation": "「工作」の正しい読み方は【こうさく】です。（意味：）",
+        "explanation": "「工作」の正しい読み方は【こうさく】です。",
         "translationEn": "He has skill in handwork.",
         "id": "n1-v-0349",
         "level": "N1",
@@ -46166,7 +46166,7 @@ window.JLPT_QUESTIONS_DATA = {
           "出入り口"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【追い込む】（おいこむ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【追い込む】（おいこむ）です。",
         "translationEn": "Comfort can spoil you. Once in a while, it can do you good to corner yourself.",
         "id": "n1-v-0351",
         "level": "N1",
@@ -46183,7 +46183,7 @@ window.JLPT_QUESTIONS_DATA = {
           "くろうと"
         ],
         "correct": 3,
-        "explanation": "「玄人」の正しい読み方は【くろうと】です。（意味：）",
+        "explanation": "「玄人」の正しい読み方は【くろうと】です。",
         "translationEn": "He is almost professional.",
         "id": "n1-v-0352",
         "level": "N1",
@@ -46217,7 +46217,7 @@ window.JLPT_QUESTIONS_DATA = {
           "辞職"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【卑しい】（いやしい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【卑しい】（いやしい）です。",
         "translationEn": "He behaved in a cheap manner.",
         "id": "n1-v-0354",
         "level": "N1",
@@ -46268,7 +46268,7 @@ window.JLPT_QUESTIONS_DATA = {
           "岩石"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【夕暮れ】（ゆうぐれ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【夕暮れ】（ゆうぐれ）です。",
         "translationEn": "Evening was closing in on the valley.",
         "id": "n1-v-0357",
         "level": "N1",
@@ -46285,7 +46285,7 @@ window.JLPT_QUESTIONS_DATA = {
           "そたち"
         ],
         "correct": 1,
-        "explanation": "「育ち」の正しい読み方は【そだち】です。（意味：）",
+        "explanation": "「育ち」の正しい読み方は【そだち】です。",
         "translationEn": "I grew up in the countryside.",
         "id": "n1-v-0358",
         "level": "N1",
@@ -46319,7 +46319,7 @@ window.JLPT_QUESTIONS_DATA = {
           "怠慢"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【怠慢】（たいまん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【怠慢】（たいまん）です。",
         "translationEn": "He was negligent of his duties.",
         "id": "n1-v-0360",
         "level": "N1",
@@ -46336,7 +46336,7 @@ window.JLPT_QUESTIONS_DATA = {
           "でえりぐち"
         ],
         "correct": 0,
-        "explanation": "「出入り口」の正しい読み方は【でいりぐち】です。（意味：）",
+        "explanation": "「出入り口」の正しい読み方は【でいりぐち】です。",
         "translationEn": "The gate was left open.",
         "id": "n1-v-0361",
         "level": "N1",
@@ -46370,7 +46370,7 @@ window.JLPT_QUESTIONS_DATA = {
           "通りかかる"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【原点】（げんてん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【原点】（げんてん）です。",
         "translationEn": "Consider a circle of radius 2 centered at the origin. Find its points of intersection with the line y = x - 1.",
         "id": "n1-v-0363",
         "level": "N1",
@@ -46387,7 +46387,7 @@ window.JLPT_QUESTIONS_DATA = {
           "さんがく"
         ],
         "correct": 3,
-        "explanation": "「山岳」の正しい読み方は【さんがく】です。（意味：）",
+        "explanation": "「山岳」の正しい読み方は【さんがく】です。",
         "translationEn": "The mountain rescue team is on call 24 hours a day.",
         "id": "n1-v-0364",
         "level": "N1",
@@ -46421,7 +46421,7 @@ window.JLPT_QUESTIONS_DATA = {
           "夜行"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【辞職】（じしょく：）です。",
+        "explanation": "文脈から最も自然で適切な語は【辞職】（じしょく）です。",
         "translationEn": "I quit.",
         "id": "n1-v-0366",
         "level": "N1",
@@ -46438,7 +46438,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ともなお"
         ],
         "correct": 2,
-        "explanation": "「伴う」の正しい読み方は【ともなう】です。（意味：）",
+        "explanation": "「伴う」の正しい読み方は【ともなう】です。",
         "translationEn": "Power carries responsibility with it.",
         "id": "n1-v-0367",
         "level": "N1",
@@ -46489,7 +46489,7 @@ window.JLPT_QUESTIONS_DATA = {
           "がんせぎ"
         ],
         "correct": 1,
-        "explanation": "「岩石」の正しい読み方は【がんせき】です。（意味：）",
+        "explanation": "「岩石」の正しい読み方は【がんせき】です。",
         "translationEn": "We call these slabs of the solid-rock layer 'plates'.",
         "id": "n1-v-0370",
         "level": "N1",
@@ -46523,7 +46523,7 @@ window.JLPT_QUESTIONS_DATA = {
           "過多"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【過多】（かた：）です。",
+        "explanation": "文脈から最も自然で適切な語は【過多】（かた）です。",
         "translationEn": "Tomatoes are good for people who suffer stomach pain from excess stomach acid when their stomach is empty.",
         "id": "n1-v-0372",
         "level": "N1",
@@ -46540,7 +46540,7 @@ window.JLPT_QUESTIONS_DATA = {
           "じたごころ"
         ],
         "correct": 0,
-        "explanation": "「下心」の正しい読み方は【したごころ】です。（意味：）",
+        "explanation": "「下心」の正しい読み方は【したごころ】です。",
         "translationEn": "He has designs on that girl.",
         "id": "n1-v-0373",
         "level": "N1",
@@ -46574,7 +46574,7 @@ window.JLPT_QUESTIONS_DATA = {
           "助け"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【浮力】（ふりょく：）です。",
+        "explanation": "文脈から最も自然で適切な語は【浮力】（ふりょく）です。",
         "translationEn": "Salt water is more buoyant than fresh water.",
         "id": "n1-v-0375",
         "level": "N1",
@@ -46642,7 +46642,7 @@ window.JLPT_QUESTIONS_DATA = {
           "そうそう"
         ],
         "correct": 2,
-        "explanation": "「創造」の正しい読み方は【そうぞう】です。（意味：）",
+        "explanation": "「創造」の正しい読み方は【そうぞう】です。",
         "translationEn": "Creationism is pseudoscience.",
         "id": "n1-v-0379",
         "level": "N1",
@@ -46676,7 +46676,7 @@ window.JLPT_QUESTIONS_DATA = {
           "上回る"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【祈り】（いのり：）です。",
+        "explanation": "文脈から最も自然で適切な語は【祈り】（いのり）です。",
         "translationEn": "I wish you the best of luck.",
         "id": "n1-v-0381",
         "level": "N1",
@@ -46693,7 +46693,7 @@ window.JLPT_QUESTIONS_DATA = {
           "だいけん"
         ],
         "correct": 1,
-        "explanation": "「体験」の正しい読み方は【たいけん】です。（意味：）",
+        "explanation": "「体験」の正しい読み方は【たいけん】です。",
         "translationEn": "I experienced horse riding.",
         "id": "n1-v-0382",
         "level": "N1",
@@ -46727,7 +46727,7 @@ window.JLPT_QUESTIONS_DATA = {
           "奇数"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【奇数】（きすう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【奇数】（きすう）です。",
         "translationEn": "One and three are odd numbers.",
         "id": "n1-v-0384",
         "level": "N1",
@@ -46744,7 +46744,7 @@ window.JLPT_QUESTIONS_DATA = {
           "おどず"
         ],
         "correct": 0,
-        "explanation": "「脅す」の正しい読み方は【おどす】です。（意味：）",
+        "explanation": "「脅す」の正しい読み方は【おどす】です。",
         "translationEn": "They did not like the way he threatened his opponents.",
         "id": "n1-v-0385",
         "level": "N1",
@@ -46795,7 +46795,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ちゅうせん"
         ],
         "correct": 3,
-        "explanation": "「抽選」の正しい読み方は【ちゅうせん】です。（意味：）",
+        "explanation": "「抽選」の正しい読み方は【ちゅうせん】です。",
         "translationEn": "A draw is held for those who have participated in our survey. Every month, thirty people will be chosen at random and presented with a gift voucher to the value of 10,000 Yen.",
         "id": "n1-v-0388",
         "level": "N1",
@@ -46829,7 +46829,7 @@ window.JLPT_QUESTIONS_DATA = {
           "反感"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【助言】（じょげん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【助言】（じょげん）です。",
         "translationEn": "I need advice.",
         "id": "n1-v-0390",
         "level": "N1",
@@ -46846,7 +46846,7 @@ window.JLPT_QUESTIONS_DATA = {
           "じがく"
         ],
         "correct": 2,
-        "explanation": "「自覚」の正しい読み方は【じかく】です。（意味：）",
+        "explanation": "「自覚」の正しい読み方は【じかく】です。",
         "translationEn": "It's scary how little consideration she gives to being a woman.",
         "id": "n1-v-0391",
         "level": "N1",
@@ -46897,7 +46897,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ふりょ"
         ],
         "correct": 1,
-        "explanation": "「不良」の正しい読み方は【ふりょう】です。（意味：）",
+        "explanation": "「不良」の正しい読み方は【ふりょう】です。",
         "translationEn": "I have gas indigestion.",
         "id": "n1-v-0394",
         "level": "N1",
@@ -46931,7 +46931,7 @@ window.JLPT_QUESTIONS_DATA = {
           "敢えて"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【敢えて】（あえて：）です。",
+        "explanation": "文脈から最も自然で適切な語は【敢えて】（あえて）です。",
         "translationEn": "I took risks.",
         "id": "n1-v-0396",
         "level": "N1",
@@ -46948,7 +46948,7 @@ window.JLPT_QUESTIONS_DATA = {
           "おてん"
         ],
         "correct": 0,
-        "explanation": "「雨天」の正しい読み方は【うてん】です。（意味：）",
+        "explanation": "「雨天」の正しい読み方は【うてん】です。",
         "translationEn": "I don't like rainy weather.",
         "id": "n1-v-0397",
         "level": "N1",
@@ -46982,7 +46982,7 @@ window.JLPT_QUESTIONS_DATA = {
           "有力"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【晴天】（せいてん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【晴天】（せいてん）です。",
         "translationEn": "Today is a sunny day.",
         "id": "n1-v-0399",
         "level": "N1",
@@ -46999,7 +46999,7 @@ window.JLPT_QUESTIONS_DATA = {
           "たいして"
         ],
         "correct": 3,
-        "explanation": "「対して」の正しい読み方は【たいして】です。（意味：）",
+        "explanation": "「対して」の正しい読み方は【たいして】です。",
         "translationEn": "He is generous to his opponents.",
         "id": "n1-v-0400",
         "level": "N1",
@@ -47033,7 +47033,7 @@ window.JLPT_QUESTIONS_DATA = {
           "旅客"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【警部】（けいぶ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【警部】（けいぶ）です。",
         "translationEn": "Inspector, try to keep a lid on the situation until we can get more police down there.",
         "id": "n1-v-0402",
         "level": "N1",
@@ -47050,7 +47050,7 @@ window.JLPT_QUESTIONS_DATA = {
           "どぐしゃ"
         ],
         "correct": 2,
-        "explanation": "「読者」の正しい読み方は【どくしゃ】です。（意味：）",
+        "explanation": "「読者」の正しい読み方は【どくしゃ】です。",
         "translationEn": "This paper has a large circulation.",
         "id": "n1-v-0403",
         "level": "N1",
@@ -47084,7 +47084,7 @@ window.JLPT_QUESTIONS_DATA = {
           "演習"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【同い年】（おないどし：）です。",
+        "explanation": "文脈から最も自然で適切な語は【同い年】（おないどし）です。",
         "translationEn": "I am the same age.",
         "id": "n1-v-0405",
         "level": "N1",
@@ -47101,7 +47101,7 @@ window.JLPT_QUESTIONS_DATA = {
           "がざぐるま"
         ],
         "correct": 1,
-        "explanation": "「風車」の正しい読み方は【かざぐるま】です。（意味：）",
+        "explanation": "「風車」の正しい読み方は【かざぐるま】です。",
         "translationEn": "Go where you will in Holland, you will see windmills.",
         "id": "n1-v-0406",
         "level": "N1",
@@ -47135,7 +47135,7 @@ window.JLPT_QUESTIONS_DATA = {
           "有力"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【有力】（ゆうりょく：）です。",
+        "explanation": "文脈から最も自然で適切な語は【有力】（ゆうりょく）です。",
         "translationEn": "He is an influence in politics.",
         "id": "n1-v-0408",
         "level": "N1",
@@ -47152,7 +47152,7 @@ window.JLPT_QUESTIONS_DATA = {
           "けんよお"
         ],
         "correct": 0,
-        "explanation": "「兼用」の正しい読み方は【けんよう】です。（意味：）",
+        "explanation": "「兼用」の正しい読み方は【けんよう】です。",
         "translationEn": "I also use this study for receiving guests.",
         "id": "n1-v-0409",
         "level": "N1",
@@ -47186,7 +47186,7 @@ window.JLPT_QUESTIONS_DATA = {
           "出品"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【旅客】（りょかく：）です。",
+        "explanation": "文脈から最も自然で適切な語は【旅客】（りょかく）です。",
         "translationEn": "They went on board a liner.",
         "id": "n1-v-0411",
         "level": "N1",
@@ -47203,7 +47203,7 @@ window.JLPT_QUESTIONS_DATA = {
           "がくれき"
         ],
         "correct": 3,
-        "explanation": "「学歴」の正しい読み方は【がくれき】です。（意味：）",
+        "explanation": "「学歴」の正しい読み方は【がくれき】です。",
         "translationEn": "He boasts of his education.",
         "id": "n1-v-0412",
         "level": "N1",
@@ -47237,7 +47237,7 @@ window.JLPT_QUESTIONS_DATA = {
           "中立"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【本格】（ほんかく：）です。",
+        "explanation": "文脈から最も自然で適切な語は【本格】（ほんかく）です。",
         "translationEn": "It began to rain in earnest.",
         "id": "n1-v-0414",
         "level": "N1",
@@ -47254,7 +47254,7 @@ window.JLPT_QUESTIONS_DATA = {
           "しんしゅづ"
         ],
         "correct": 2,
-        "explanation": "「進出」の正しい読み方は【しんしゅつ】です。（意味：）",
+        "explanation": "「進出」の正しい読み方は【しんしゅつ】です。",
         "translationEn": "We advanced to the finals.",
         "id": "n1-v-0415",
         "level": "N1",
@@ -47288,7 +47288,7 @@ window.JLPT_QUESTIONS_DATA = {
           "盛る"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【自信】（じしん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【自信】（じしん）です。",
         "translationEn": "He is overconfident.",
         "id": "n1-v-0417",
         "level": "N1",
@@ -47305,7 +47305,7 @@ window.JLPT_QUESTIONS_DATA = {
           "えんしゅお"
         ],
         "correct": 1,
-        "explanation": "「演習」の正しい読み方は【えんしゅう】です。（意味：）",
+        "explanation": "「演習」の正しい読み方は【えんしゅう】です。",
         "translationEn": "Tomorrow there will be no normal lessons, in view of the athletic meet rehearsal.",
         "id": "n1-v-0418",
         "level": "N1",
@@ -47339,7 +47339,7 @@ window.JLPT_QUESTIONS_DATA = {
           "呼び止める"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【呼び止める】（よびとめる：）です。",
+        "explanation": "文脈から最も自然で適切な語は【呼び止める】（よびとめる）です。",
         "translationEn": "I hailed a taxi.",
         "id": "n1-v-0420",
         "level": "N1",
@@ -47356,7 +47356,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ごべつ"
         ],
         "correct": 0,
-        "explanation": "「個別」の正しい読み方は【こべつ】です。（意味：）",
+        "explanation": "「個別」の正しい読み方は【こべつ】です。",
         "translationEn": "Every situation requires individual analysis.",
         "id": "n1-v-0421",
         "level": "N1",
@@ -47390,7 +47390,7 @@ window.JLPT_QUESTIONS_DATA = {
           "鈍る"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【出品】（しゅっぴん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【出品】（しゅっぴん）です。",
         "translationEn": "Tom got prizes for all the pictures he sent to the exhibition.",
         "id": "n1-v-0423",
         "level": "N1",
@@ -47407,7 +47407,7 @@ window.JLPT_QUESTIONS_DATA = {
           "きんきゅう"
         ],
         "correct": 3,
-        "explanation": "「緊急」の正しい読み方は【きんきゅう】です。（意味：）",
+        "explanation": "「緊急」の正しい読み方は【きんきゅう】です。",
         "translationEn": "It's an emergency!",
         "id": "n1-v-0424",
         "level": "N1",
@@ -47458,7 +47458,7 @@ window.JLPT_QUESTIONS_DATA = {
           "そおば"
         ],
         "correct": 2,
-        "explanation": "「相場」の正しい読み方は【そうば】です。（意味：）",
+        "explanation": "「相場」の正しい読み方は【そうば】です。",
         "translationEn": "It's a bearish market now.",
         "id": "n1-v-0427",
         "level": "N1",
@@ -47492,7 +47492,7 @@ window.JLPT_QUESTIONS_DATA = {
           "放出"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【盛る】（さかる：）です。",
+        "explanation": "文脈から最も自然で適切な語は【盛る】（さかる）です。",
         "translationEn": "Which plate should I serve sashimi on?",
         "id": "n1-v-0429",
         "level": "N1",
@@ -47509,7 +47509,7 @@ window.JLPT_QUESTIONS_DATA = {
           "じつじょ"
         ],
         "correct": 1,
-        "explanation": "「実情」の正しい読み方は【じつじょう】です。（意味：）",
+        "explanation": "「実情」の正しい読み方は【じつじょう】です。",
         "translationEn": "I will tell you exactly how the matter stands.",
         "id": "n1-v-0430",
         "level": "N1",
@@ -47543,7 +47543,7 @@ window.JLPT_QUESTIONS_DATA = {
           "照合"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【照合】（しょうごう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【照合】（しょうごう）です。",
         "translationEn": "We made a check of the student' records.",
         "id": "n1-v-0432",
         "level": "N1",
@@ -47560,7 +47560,7 @@ window.JLPT_QUESTIONS_DATA = {
           "けんさく"
         ],
         "correct": 0,
-        "explanation": "「原作」の正しい読み方は【げんさく】です。（意味：）",
+        "explanation": "「原作」の正しい読み方は【げんさく】です。",
         "translationEn": "The drama differs from the original story.",
         "id": "n1-v-0433",
         "level": "N1",
@@ -47594,7 +47594,7 @@ window.JLPT_QUESTIONS_DATA = {
           "軍艦"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【堤防】（ていぼう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【堤防】（ていぼう）です。",
         "translationEn": "The water ran over the banks.",
         "id": "n1-v-0435",
         "level": "N1",
@@ -47611,7 +47611,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ぜひとも"
         ],
         "correct": 3,
-        "explanation": "「是非とも」の正しい読み方は【ぜひとも】です。（意味：）",
+        "explanation": "「是非とも」の正しい読み方は【ぜひとも】です。",
         "translationEn": "I've got to see it.",
         "id": "n1-v-0436",
         "level": "N1",
@@ -47645,7 +47645,7 @@ window.JLPT_QUESTIONS_DATA = {
           "年寄り"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【融通】（ゆうずう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【融通】（ゆうずう）です。",
         "translationEn": "I accommodated my friend with money.",
         "id": "n1-v-0438",
         "level": "N1",
@@ -47662,7 +47662,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ほしゅつ"
         ],
         "correct": 2,
-        "explanation": "「放出」の正しい読み方は【ほうしゅつ】です。（意味：）",
+        "explanation": "「放出」の正しい読み方は【ほうしゅつ】です。",
         "translationEn": "Plants give off oxygen as they make food.",
         "id": "n1-v-0439",
         "level": "N1",
@@ -47696,7 +47696,7 @@ window.JLPT_QUESTIONS_DATA = {
           "各々"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【採決】（さいけつ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【採決】（さいけつ）です。",
         "translationEn": "They took a vote on the motion.",
         "id": "n1-v-0441",
         "level": "N1",
@@ -47747,7 +47747,7 @@ window.JLPT_QUESTIONS_DATA = {
           "深める"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【深める】（ふかめる：）です。",
+        "explanation": "文脈から最も自然で適切な語は【深める】（ふかめる）です。",
         "translationEn": "Time, which strengthens friendship, weakens love.",
         "id": "n1-v-0444",
         "level": "N1",
@@ -47764,7 +47764,7 @@ window.JLPT_QUESTIONS_DATA = {
           "いぐた"
         ],
         "correct": 0,
-        "explanation": "「幾多」の正しい読み方は【いくた】です。（意味：）",
+        "explanation": "「幾多」の正しい読み方は【いくた】です。",
         "translationEn": "We have to cope with hosts of difficulties.",
         "id": "n1-v-0445",
         "level": "N1",
@@ -47849,7 +47849,7 @@ window.JLPT_QUESTIONS_DATA = {
           "品質"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【不明】（ふめい：）です。",
+        "explanation": "文脈から最も自然で適切な語は【不明】（ふめい）です。",
         "translationEn": "The boat is lost.",
         "id": "n1-v-0450",
         "level": "N1",
@@ -47866,7 +47866,7 @@ window.JLPT_QUESTIONS_DATA = {
           "せんりょう"
         ],
         "correct": 2,
-        "explanation": "「善良」の正しい読み方は【ぜんりょう】です。（意味：）",
+        "explanation": "「善良」の正しい読み方は【ぜんりょう】です。",
         "translationEn": "You are a good student.",
         "id": "n1-v-0451",
         "level": "N1",
@@ -47900,7 +47900,7 @@ window.JLPT_QUESTIONS_DATA = {
           "主食"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【免除】（めんじょ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【免除】（めんじょ）です。",
         "translationEn": "We will exempt you from attending.",
         "id": "n1-v-0453",
         "level": "N1",
@@ -47917,7 +47917,7 @@ window.JLPT_QUESTIONS_DATA = {
           "けつたん"
         ],
         "correct": 1,
-        "explanation": "「決断」の正しい読み方は【けつだん】です。（意味：）",
+        "explanation": "「決断」の正しい読み方は【けつだん】です。",
         "translationEn": "The day of decision is at hand.",
         "id": "n1-v-0454",
         "level": "N1",
@@ -47951,7 +47951,7 @@ window.JLPT_QUESTIONS_DATA = {
           "消去"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【消去】（しょうきょ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【消去】（しょうきょ）です。",
         "translationEn": "Remove the lower-most background layer.",
         "id": "n1-v-0456",
         "level": "N1",
@@ -47968,7 +47968,7 @@ window.JLPT_QUESTIONS_DATA = {
           "もしくば"
         ],
         "correct": 0,
-        "explanation": "「若しくは」の正しい読み方は【もしくは】です。（意味：）",
+        "explanation": "「若しくは」の正しい読み方は【もしくは】です。",
         "translationEn": "If you have any questions, please contact us by phone or email.",
         "id": "n1-v-0457",
         "level": "N1",
@@ -48002,7 +48002,7 @@ window.JLPT_QUESTIONS_DATA = {
           "賭ける"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【気兼ね】（きがね：）です。",
+        "explanation": "文脈から最も自然で適切な語は【気兼ね】（きがね）です。",
         "translationEn": "Feel free to share your thoughts.",
         "id": "n1-v-0459",
         "level": "N1",
@@ -48070,7 +48070,7 @@ window.JLPT_QUESTIONS_DATA = {
           "ひんじつ"
         ],
         "correct": 2,
-        "explanation": "「品質」の正しい読み方は【ひんしつ】です。（意味：）",
+        "explanation": "「品質」の正しい読み方は【ひんしつ】です。",
         "translationEn": "It’s nice quality.",
         "id": "n1-v-0463",
         "level": "N1",
@@ -48104,7 +48104,7 @@ window.JLPT_QUESTIONS_DATA = {
           "憧れ"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【選挙】（せんきょ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【選挙】（せんきょ）です。",
         "translationEn": "There is an election today.",
         "id": "n1-v-0465",
         "level": "N1",
@@ -48121,7 +48121,7 @@ window.JLPT_QUESTIONS_DATA = {
           "じゅしょく"
         ],
         "correct": 1,
-        "explanation": "「主食」の正しい読み方は【しゅしょく】です。（意味：）",
+        "explanation": "「主食」の正しい読み方は【しゅしょく】です。",
         "translationEn": "The main diet in Japan is rice.",
         "id": "n1-v-0466",
         "level": "N1",
@@ -48155,7 +48155,7 @@ window.JLPT_QUESTIONS_DATA = {
           "産婦人科"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【産婦人科】（さんふじんか：）です。",
+        "explanation": "文脈から最も自然で適切な語は【産婦人科】（さんふじんか）です。",
         "translationEn": "Recently, shortages of obstetrics and gynecology specialists have become a problem.",
         "id": "n1-v-0468",
         "level": "N1",
@@ -48172,7 +48172,7 @@ window.JLPT_QUESTIONS_DATA = {
           "じょおえん"
         ],
         "correct": 0,
-        "explanation": "「上演」の正しい読み方は【じょうえん】です。（意味：）",
+        "explanation": "「上演」の正しい読み方は【じょうえん】です。",
         "translationEn": "The drama was presented last month.",
         "id": "n1-v-0469",
         "level": "N1",
@@ -48206,7 +48206,7 @@ window.JLPT_QUESTIONS_DATA = {
           "剥ぐ"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【顎】（あご：）です。",
+        "explanation": "文脈から最も自然で適切な語は【顎】（あご）です。",
         "translationEn": "His chin is defined.",
         "id": "n1-v-0471",
         "level": "N1",
@@ -48223,7 +48223,7 @@ window.JLPT_QUESTIONS_DATA = {
           "びじゅつ"
         ],
         "correct": 3,
-        "explanation": "「美術」の正しい読み方は【びじゅつ】です。（意味：）",
+        "explanation": "「美術」の正しい読み方は【びじゅつ】です。",
         "translationEn": "Are you interested in modern art?",
         "id": "n1-v-0472",
         "level": "N1",
@@ -48257,7 +48257,7 @@ window.JLPT_QUESTIONS_DATA = {
           "軌道"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【用法】（ようほう：）です。",
+        "explanation": "文脈から最も自然で適切な語は【用法】（ようほう）です。",
         "translationEn": "The distinction in usage between the two words is clear.",
         "id": "n1-v-0474",
         "level": "N1",
@@ -48274,7 +48274,7 @@ window.JLPT_QUESTIONS_DATA = {
           "つおじょう"
         ],
         "correct": 2,
-        "explanation": "「通常」の正しい読み方は【つうじょう】です。（意味：）",
+        "explanation": "「通常」の正しい読み方は【つうじょう】です。",
         "translationEn": "We will include the usual acknowledgments.",
         "id": "n1-v-0475",
         "level": "N1",
@@ -48308,7 +48308,7 @@ window.JLPT_QUESTIONS_DATA = {
           "間柄"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【洒落】（しゃらく：）です。",
+        "explanation": "文脈から最も自然で適切な語は【洒落】（しゃらく）です。",
         "translationEn": "This is a pun.",
         "id": "n1-v-0477",
         "level": "N1",
@@ -48325,7 +48325,7 @@ window.JLPT_QUESTIONS_DATA = {
           "くびがざり"
         ],
         "correct": 1,
-        "explanation": "「首飾り」の正しい読み方は【くびかざり】です。（意味：）",
+        "explanation": "「首飾り」の正しい読み方は【くびかざり】です。",
         "translationEn": "She is wearing an expensive necklace.",
         "id": "n1-v-0478",
         "level": "N1",
@@ -48359,7 +48359,7 @@ window.JLPT_QUESTIONS_DATA = {
           "用件"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【用件】（ようけん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【用件】（ようけん）です。",
         "translationEn": "Are you being waited on?",
         "id": "n1-v-0480",
         "level": "N1",
@@ -48376,7 +48376,7 @@ window.JLPT_QUESTIONS_DATA = {
           "きど"
         ],
         "correct": 0,
-        "explanation": "「軌道」の正しい読み方は【きどう】です。（意味：）",
+        "explanation": "「軌道」の正しい読み方は【きどう】です。",
         "translationEn": "The satellite is now in orbit.",
         "id": "n1-v-0481",
         "level": "N1",
@@ -48461,7 +48461,7 @@ window.JLPT_QUESTIONS_DATA = {
           "軽減"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【接ぐ】（つぐ：）です。",
+        "explanation": "文脈から最も自然で適切な語は【接ぐ】（つぐ）です。",
         "translationEn": "Select the graft point after imagining how the branches will extend and fruit grow.",
         "id": "n1-v-0486",
         "level": "N1",
@@ -48478,7 +48478,7 @@ window.JLPT_QUESTIONS_DATA = {
           "あいたがら"
         ],
         "correct": 2,
-        "explanation": "「間柄」の正しい読み方は【あいだがら】です。（意味：）",
+        "explanation": "「間柄」の正しい読み方は【あいだがら】です。",
         "translationEn": "How are you related?",
         "id": "n1-v-0487",
         "level": "N1",
@@ -48512,7 +48512,7 @@ window.JLPT_QUESTIONS_DATA = {
           "出くわす"
         ],
         "correct": 0,
-        "explanation": "文脈から最も自然で適切な語は【派遣】（はけん：）です。",
+        "explanation": "文脈から最も自然で適切な語は【派遣】（はけん）です。",
         "translationEn": "She is a temp.",
         "id": "n1-v-0489",
         "level": "N1",
@@ -48563,7 +48563,7 @@ window.JLPT_QUESTIONS_DATA = {
           "獣"
         ],
         "correct": 3,
-        "explanation": "文脈から最も自然で適切な語は【獣】（けだもの：）です。",
+        "explanation": "文脈から最も自然で適切な語は【獣】（けだもの）です。",
         "translationEn": "I'm afraid of wild animals.",
         "id": "n1-v-0492",
         "level": "N1",
@@ -48580,7 +48580,7 @@ window.JLPT_QUESTIONS_DATA = {
           "しさづ"
         ],
         "correct": 0,
-        "explanation": "「視察」の正しい読み方は【しさつ】です。（意味：）",
+        "explanation": "「視察」の正しい読み方は【しさつ】です。",
         "translationEn": "I joined the study tour.",
         "id": "n1-v-0493",
         "level": "N1",
@@ -48614,7 +48614,7 @@ window.JLPT_QUESTIONS_DATA = {
           "代わる"
         ],
         "correct": 2,
-        "explanation": "文脈から最も自然で適切な語は【揺さぶる】（ゆさぶる：）です。",
+        "explanation": "文脈から最も自然で適切な語は【揺さぶる】（ゆさぶる）です。",
         "translationEn": "Love songs move me.",
         "id": "n1-v-0495",
         "level": "N1",
@@ -48631,7 +48631,7 @@ window.JLPT_QUESTIONS_DATA = {
           "けいげん"
         ],
         "correct": 3,
-        "explanation": "「軽減」の正しい読み方は【けいげん】です。（意味：）",
+        "explanation": "「軽減」の正しい読み方は【けいげん】です。",
         "translationEn": "Yoga can help lower stress.",
         "id": "n1-v-0496",
         "level": "N1",
@@ -48665,7 +48665,7 @@ window.JLPT_QUESTIONS_DATA = {
           "傾斜"
         ],
         "correct": 1,
-        "explanation": "文脈から最も自然で適切な語は【退職】（たいしょく：）です。",
+        "explanation": "文脈から最も自然で適切な語は【退職】（たいしょく）です。",
         "translationEn": "Tom resigned.",
         "id": "n1-v-0498",
         "level": "N1",
@@ -48682,7 +48682,7 @@ window.JLPT_QUESTIONS_DATA = {
           "おであげ"
         ],
         "correct": 2,
-        "explanation": "「お手上げ」の正しい読み方は【おてあげ】です。（意味：）",
+        "explanation": "「お手上げ」の正しい読み方は【おてあげ】です。",
         "translationEn": "I'm at a complete loss!",
         "id": "n1-v-0499",
         "level": "N1",
@@ -49153,7 +49153,7 @@ window.JLPT_QUESTIONS_DATA = {
         "categoryJa": "短文読解",
         "categoryEn": "Short Reading",
         "passage": "科学の進歩がもたらす最大の恩恵は、未解決の謎を解き明かすことそのものよりも、未知の領域がどれほど広大であるかを私たちに自覚させる点にある。一つの問いに答えが出た瞬間、そこから新たな十の問いが派生する。無知を自覚することこそが知的好奇心の原動力であり、真の学問的態度と言えよう。",
-        "question": "次の文章を読んで、後の問いに答えなさい。\\n\\n科学が進歩するにつれて、かつて未知であった自然現象の多くが解明されてきた。しかし、ある疑問に答えが見つかるたびに、その先にはさらに複雑で深い新たな謎が姿を現す。したがって、科学の発展の真の意義は、単に知識を蓄積して生活を便利にすることだけではない。むしろ、私たちがどれほど多くのことをまだ知らないかという自覚を促し、尽きることのない探究心をかき立て続ける点にあると言えよう。\\n\\n問：筆者が考える科学の進歩の本質的な意義は何か。",
+        "question": "次の文章を読んで、後の問いに答えなさい。\n\n科学が進歩するにつれて、かつて未知であった自然現象の多くが解明されてきた。しかし、ある疑問に答えが見つかるたびに、その先にはさらに複雑で深い新たな謎が姿を現す。したがって、科学の発展の真の意義は、単に知識を蓄積して生活を便利にすることだけではない。むしろ、私たちがどれほど多くのことをまだ知らないかという自覚を促し、尽きることのない探究心をかき立て続ける点にあると言えよう。\n\n問：筆者が考える科学の進歩の本質的な意義は何か。",
         "options": [
           "私たちが自らの無知を自覚し、さらなる探究心を促されること。",
           "全ての謎を完全に解明して生活を便利にすること。",
@@ -49164,7 +49164,7 @@ window.JLPT_QUESTIONS_DATA = {
         "explanation": "「未知の領域がどれほど広大であるかを自覚させる点にある」「無知を自覚することこそが知的好奇心の原動力」と合致。",
         "translationEn": "Awakening awareness of our own ignorance and spurring further inquiry.",
         "level": "N1",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n<ruby>科学<rt>かがく</rt></ruby>が<ruby>進歩<rt>しんぽ</rt></ruby>するにつれて、かつて<ruby>未知<rt>みち</rt></ruby>であった<ruby>自然<rt>しぜん</rt></ruby><ruby>現象<rt>げんしょう</rt></ruby>の<ruby>多<rt>おお</rt></ruby>くが<ruby>解明<rt>かいめい</rt></ruby>されてきた。しかし、ある<ruby>疑問<rt>ぎもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えが<ruby>見<rt>み</rt></ruby>つかるたびに、その<ruby>先<rt>さき</rt></ruby>にはさらに<ruby>複雑<rt>ふくざつ</rt></ruby>で<ruby>深<rt>ふか</rt></ruby>い<ruby>新<rt>あら</rt></ruby>たな<ruby>謎<rt>なぞ</rt></ruby>が<ruby>姿<rt>すがた</rt></ruby>を<ruby>現<rt>あらわ</rt></ruby>す。したがって、<ruby>科学<rt>かがく</rt></ruby>の<ruby>発展<rt>はってん</rt></ruby>の<ruby>真<rt>しん</rt></ruby>の<ruby>意義<rt>いぎ</rt></ruby>は、<ruby>単<rt>たん</rt></ruby>に<ruby>知識<rt>ちしき</rt></ruby>を<ruby>蓄積<rt>ちくせき</rt></ruby>して<ruby>生活<rt>せいかつ</rt></ruby>を<ruby>便利<rt>べんり</rt></ruby>にすることだけではない。むしろ、<ruby>私<rt>わたし</rt></ruby>たちがどれほど<ruby>多<rt>おお</rt></ruby>くのことをまだ<ruby>知<rt>し</rt></ruby>らないかという<ruby>自覚<rt>じかく</rt></ruby>を<ruby>促<rt>うなが</rt></ruby>し、<ruby>尽<rt>つ</rt></ruby>きることのない<ruby>探究<rt>たんきゅう</rt></ruby><ruby>心<rt>しん</rt></ruby>をかき<ruby>立<rt>た</rt></ruby>て<ruby>続<rt>つづ</rt></ruby>ける<ruby>点<rt>てん</rt></ruby>にあると<ruby>言<rt>い</rt></ruby>えよう。\\n\\n<ruby>問<rt>とい</rt></ruby>：<ruby>筆者<rt>ひっしゃ</rt></ruby>が<ruby>考<rt>かんが</rt></ruby>える<ruby>科学<rt>かがく</rt></ruby>の<ruby>進歩<rt>しんぽ</rt></ruby>の<ruby>本質<rt>ほんしつ</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>意義<rt>いぎ</rt></ruby>は<ruby>何<rt>なに</rt></ruby>か。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\n\n<ruby>科学<rt>かがく</rt></ruby>が<ruby>進歩<rt>しんぽ</rt></ruby>するにつれて、かつて<ruby>未知<rt>みち</rt></ruby>であった<ruby>自然<rt>しぜん</rt></ruby><ruby>現象<rt>げんしょう</rt></ruby>の<ruby>多<rt>おお</rt></ruby>くが<ruby>解明<rt>かいめい</rt></ruby>されてきた。しかし、ある<ruby>疑問<rt>ぎもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えが<ruby>見<rt>み</rt></ruby>つかるたびに、その<ruby>先<rt>さき</rt></ruby>にはさらに<ruby>複雑<rt>ふくざつ</rt></ruby>で<ruby>深<rt>ふか</rt></ruby>い<ruby>新<rt>あら</rt></ruby>たな<ruby>謎<rt>なぞ</rt></ruby>が<ruby>姿<rt>すがた</rt></ruby>を<ruby>現<rt>あらわ</rt></ruby>す。したがって、<ruby>科学<rt>かがく</rt></ruby>の<ruby>発展<rt>はってん</rt></ruby>の<ruby>真<rt>しん</rt></ruby>の<ruby>意義<rt>いぎ</rt></ruby>は、<ruby>単<rt>たん</rt></ruby>に<ruby>知識<rt>ちしき</rt></ruby>を<ruby>蓄積<rt>ちくせき</rt></ruby>して<ruby>生活<rt>せいかつ</rt></ruby>を<ruby>便利<rt>べんり</rt></ruby>にすることだけではない。むしろ、<ruby>私<rt>わたし</rt></ruby>たちがどれほど<ruby>多<rt>おお</rt></ruby>くのことをまだ<ruby>知<rt>し</rt></ruby>らないかという<ruby>自覚<rt>じかく</rt></ruby>を<ruby>促<rt>うなが</rt></ruby>し、<ruby>尽<rt>つ</rt></ruby>きることのない<ruby>探究<rt>たんきゅう</rt></ruby><ruby>心<rt>しん</rt></ruby>をかき<ruby>立<rt>た</rt></ruby>て<ruby>続<rt>つづ</rt></ruby>ける<ruby>点<rt>てん</rt></ruby>にあると<ruby>言<rt>い</rt></ruby>えよう。\n\n<ruby>問<rt>とい</rt></ruby>：<ruby>筆者<rt>ひっしゃ</rt></ruby>が<ruby>考<rt>かんが</rt></ruby>える<ruby>科学<rt>かがく</rt></ruby>の<ruby>進歩<rt>しんぽ</rt></ruby>の<ruby>本質<rt>ほんしつ</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>意義<rt>いぎ</rt></ruby>は<ruby>何<rt>なに</rt></ruby>か。"
       },
       {
         "id": "n1-g-0026",
@@ -49172,7 +49172,7 @@ window.JLPT_QUESTIONS_DATA = {
         "categoryJa": "短文読解",
         "categoryEn": "Short Reading",
         "passage": "芸術作品の価値は、作者が込めた意図を鑑賞者が正しく読み解くことだけに存するのではない。時代や文化を越えて作品と対峙した鑑賞者が、自らの経験や内面を投影し、作者すら予期しなかった新たな意味を生成していく過程にこそ、芸術の真の生命が宿る。解釈の開かれこそが、名作が不朽たり得る所以である。",
-        "question": "次の文章を読んで、後の問いに答えなさい。\\n\\n優れた芸術作品には、作者が当初意図した以上の広がりが宿っている。時代背景や専門知識を学ぶことも大切だが、それだけで作品の価値が決まるわけではない。鑑賞する一人ひとりが自らの人生経験や感性を重ね合わせ、そこに新しい意味や問いを発見していく開かれた対話のプロセスこそが、芸術を時代を超えて生かし続ける原動力なのである。\\n\\n問：筆者が考える芸術作品の価値について正しいものはどれか。",
+        "question": "次の文章を読んで、後の問いに答えなさい。\n\n優れた芸術作品には、作者が当初意図した以上の広がりが宿っている。時代背景や専門知識を学ぶことも大切だが、それだけで作品の価値が決まるわけではない。鑑賞する一人ひとりが自らの人生経験や感性を重ね合わせ、そこに新しい意味や問いを発見していく開かれた対話のプロセスこそが、芸術を時代を超えて生かし続ける原動力なのである。\n\n問：筆者が考える芸術作品の価値について正しいものはどれか。",
         "options": [
           "作者が定めた唯一の正解の意味を忠実にトレースすることにある。",
           "鑑賞者が独自の経験を重ねて新たな意味を見出す開かれたプロセスにある。",
@@ -49183,7 +49183,7 @@ window.JLPT_QUESTIONS_DATA = {
         "explanation": "「自らの経験や内面を投影し、新たな意味を生成していく過程にこそ、芸術の真の生命が宿る」と一致。",
         "translationEn": "In the open process where viewers project their experiences to generate new meaning.",
         "level": "N1",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n<ruby>優<rt>すぐ</rt></ruby>れた<ruby>芸術<rt>げいじゅつ</rt></ruby><ruby>作品<rt>さくひん</rt></ruby>には、<ruby>作者<rt>さくしゃ</rt></ruby>が<ruby>当初<rt>とうしょ</rt></ruby><ruby>意図<rt>いと</rt></ruby>した<ruby>以上<rt>いじょう</rt></ruby>の<ruby>広<rt>ひろ</rt></ruby>がりが<ruby>宿<rt>やど</rt></ruby>っている。<ruby>時代<rt>じだい</rt></ruby><ruby>背景<rt>はいけい</rt></ruby>や<ruby>専門<rt>せんもん</rt></ruby><ruby>知識<rt>ちしき</rt></ruby>を<ruby>学<rt>まな</rt></ruby>ぶことも<ruby>大切<rt>たいせつ</rt></ruby>だが、それだけで<ruby>作品<rt>さくひん</rt></ruby>の<ruby>価値<rt>かち</rt></ruby>が<ruby>決<rt>き</rt></ruby>まるわけではない。<ruby>鑑賞<rt>かんしょう</rt></ruby>する<ruby>一人<rt>ひとり</rt></ruby>ひとりが<ruby>自<rt>みずか</rt></ruby>らの<ruby>人生<rt>じんせい</rt></ruby><ruby>経験<rt>けいけん</rt></ruby>や<ruby>感性<rt>かんせい</rt></ruby>を<ruby>重ね合<rt>かさねあ</rt></ruby>わせ、そこに<ruby>新<rt>あたら</rt></ruby>しい<ruby>意味<rt>いみ</rt></ruby>や<ruby>問<rt>と</rt></ruby>いを<ruby>発見<rt>はっけん</rt></ruby>していく<ruby>開<rt>ひら</rt></ruby>かれた<ruby>対話<rt>たいわ</rt></ruby>のプロセスこそが、<ruby>芸術<rt>げいじゅつ</rt></ruby>を<ruby>時代<rt>じだい</rt></ruby>を<ruby>超<rt>こ</rt></ruby>えて<ruby>生<rt>い</rt></ruby>かし<ruby>続<rt>つづ</rt></ruby>ける<ruby>原動力<rt>げんどうりょく</rt></ruby>なのである。\\n\\n<ruby>問<rt>とい</rt></ruby>：<ruby>筆者<rt>ひっしゃ</rt></ruby>が<ruby>考<rt>かんが</rt></ruby>える<ruby>芸術<rt>げいじゅつ</rt></ruby><ruby>作品<rt>さくひん</rt></ruby>の<ruby>価値<rt>かち</rt></ruby>について<ruby>正<rt>ただ</rt></ruby>しいものはどれか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\n\n<ruby>優<rt>すぐ</rt></ruby>れた<ruby>芸術<rt>げいじゅつ</rt></ruby><ruby>作品<rt>さくひん</rt></ruby>には、<ruby>作者<rt>さくしゃ</rt></ruby>が<ruby>当初<rt>とうしょ</rt></ruby><ruby>意図<rt>いと</rt></ruby>した<ruby>以上<rt>いじょう</rt></ruby>の<ruby>広<rt>ひろ</rt></ruby>がりが<ruby>宿<rt>やど</rt></ruby>っている。<ruby>時代<rt>じだい</rt></ruby><ruby>背景<rt>はいけい</rt></ruby>や<ruby>専門<rt>せんもん</rt></ruby><ruby>知識<rt>ちしき</rt></ruby>を<ruby>学<rt>まな</rt></ruby>ぶことも<ruby>大切<rt>たいせつ</rt></ruby>だが、それだけで<ruby>作品<rt>さくひん</rt></ruby>の<ruby>価値<rt>かち</rt></ruby>が<ruby>決<rt>き</rt></ruby>まるわけではない。<ruby>鑑賞<rt>かんしょう</rt></ruby>する<ruby>一人<rt>ひとり</rt></ruby>ひとりが<ruby>自<rt>みずか</rt></ruby>らの<ruby>人生<rt>じんせい</rt></ruby><ruby>経験<rt>けいけん</rt></ruby>や<ruby>感性<rt>かんせい</rt></ruby>を<ruby>重ね合<rt>かさねあ</rt></ruby>わせ、そこに<ruby>新<rt>あたら</rt></ruby>しい<ruby>意味<rt>いみ</rt></ruby>や<ruby>問<rt>と</rt></ruby>いを<ruby>発見<rt>はっけん</rt></ruby>していく<ruby>開<rt>ひら</rt></ruby>かれた<ruby>対話<rt>たいわ</rt></ruby>のプロセスこそが、<ruby>芸術<rt>げいじゅつ</rt></ruby>を<ruby>時代<rt>じだい</rt></ruby>を<ruby>超<rt>こ</rt></ruby>えて<ruby>生<rt>い</rt></ruby>かし<ruby>続<rt>つづ</rt></ruby>ける<ruby>原動力<rt>げんどうりょく</rt></ruby>なのである。\n\n<ruby>問<rt>とい</rt></ruby>：<ruby>筆者<rt>ひっしゃ</rt></ruby>が<ruby>考<rt>かんが</rt></ruby>える<ruby>芸術<rt>げいじゅつ</rt></ruby><ruby>作品<rt>さくひん</rt></ruby>の<ruby>価値<rt>かち</rt></ruby>について<ruby>正<rt>ただ</rt></ruby>しいものはどれか。"
       },
       {
         "id": "n1-g-0027",
@@ -49191,7 +49191,7 @@ window.JLPT_QUESTIONS_DATA = {
         "categoryJa": "短文読解",
         "categoryEn": "Short Reading",
         "passage": "人工知能（AI）が高度な推論や創造性を模倣する時代において、人間の役割を「AIに代替されない作業」に限定する議論には疑問がある。重要なのは、AIの算出結果を単に受け入れるのではなく、その倫理的妥当性や社会的影響を深く吟味し、最終的な責任を引き受ける人間の主体性である。技術の主導権を手放さない判断力こそが問われている。",
-        "question": "次の文章を読んで、後の問いに答えなさい。\\n\\n人工知能が膨大なデータを瞬時に処理し、的確な予測を示す時代が到来した。だが、どれほど高度な分析が可能になっても、技術そのものが価値判断の責任を負うことはできない。人間に求められるのは、計算速度で機械と競うことではなく、提示された答えが社会や倫理の観点から妥当であるかを吟味し、最終的な決断の責任を引き受ける主体性にほかならない。\\n\\n問：AI時代における人間の役割について、筆者はどう主張しているか。",
+        "question": "次の文章を読んで、後の問いに答えなさい。\n\n人工知能が膨大なデータを瞬時に処理し、的確な予測を示す時代が到来した。だが、どれほど高度な分析が可能になっても、技術そのものが価値判断の責任を負うことはできない。人間に求められるのは、計算速度で機械と競うことではなく、提示された答えが社会や倫理の観点から妥当であるかを吟味し、最終的な決断の責任を引き受ける主体性にほかならない。\n\n問：AI時代における人間の役割について、筆者はどう主張しているか。",
         "options": [
           "AIにすべての意思決定を任せて人間の判断を放棄すること。",
           "AIの判断には一切従わず、すべての作業を手作業で行うこと。",
@@ -49202,7 +49202,7 @@ window.JLPT_QUESTIONS_DATA = {
         "explanation": "「倫理的妥当性や社会的影響を深く吟味し、最終的な責任を引き受ける人間の主体性」と一致。",
         "translationEn": "Retaining agency to scrutinize ethical validity and assume responsibility for decisions.",
         "level": "N1",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n<ruby>人工<rt>じんこう</rt></ruby><ruby>知能<rt>ちのう</rt></ruby>が<ruby>膨大<rt>ぼうだい</rt></ruby>なデータを<ruby>瞬時<rt>しゅんじ</rt></ruby>に<ruby>処理<rt>しょり</rt></ruby>し、<ruby>的確<rt>てきかく</rt></ruby>な<ruby>予測<rt>よそく</rt></ruby>を<ruby>示<rt>しめ</rt></ruby>す<ruby>時代<rt>じだい</rt></ruby>が<ruby>到来<rt>とうらい</rt></ruby>した。だが、どれほど<ruby>高度<rt>こうど</rt></ruby>な<ruby>分析<rt>ぶんせき</rt></ruby>が<ruby>可能<rt>かのう</rt></ruby>になっても、<ruby>技術<rt>ぎじゅつ</rt></ruby>そのものが<ruby>価値<rt>かち</rt></ruby><ruby>判断<rt>はんだん</rt></ruby>の<ruby>責任<rt>せきにん</rt></ruby>を<ruby>負<rt>お</rt></ruby>うことはできない。<ruby>人間<rt>にんげん</rt></ruby>に<ruby>求<rt>もと</rt></ruby>められるのは、<ruby>計算<rt>けいさん</rt></ruby><ruby>速度<rt>そくど</rt></ruby>で<ruby>機械<rt>きかい</rt></ruby>と<ruby>競<rt>きそ</rt></ruby>うことではなく、<ruby>提示<rt>ていじ</rt></ruby>された<ruby>答<rt>こた</rt></ruby>えが<ruby>社会<rt>しゃかい</rt></ruby>や<ruby>倫理<rt>りんり</rt></ruby>の<ruby>観点<rt>かんてん</rt></ruby>から<ruby>妥当<rt>だとう</rt></ruby>であるかを<ruby>吟味<rt>ぎんみ</rt></ruby>し、<ruby>最終<rt>さいしゅう</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>決断<rt>けつだん</rt></ruby>の<ruby>責任<rt>せきにん</rt></ruby>を<ruby>引き受<rt>ひきう</rt></ruby>ける<ruby>主体性<rt>しゅたいせい</rt></ruby>にほかならない。\\n\\n<ruby>問<rt>とい</rt></ruby>：AI<ruby>時代<rt>じだい</rt></ruby>における<ruby>人間<rt>にんげん</rt></ruby>の<ruby>役割<rt>やくわり</rt></ruby>について、<ruby>筆者<rt>ひっしゃ</rt></ruby>はどう<ruby>主張<rt>しゅちょう</rt></ruby>しているか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\n\n<ruby>人工<rt>じんこう</rt></ruby><ruby>知能<rt>ちのう</rt></ruby>が<ruby>膨大<rt>ぼうだい</rt></ruby>なデータを<ruby>瞬時<rt>しゅんじ</rt></ruby>に<ruby>処理<rt>しょり</rt></ruby>し、<ruby>的確<rt>てきかく</rt></ruby>な<ruby>予測<rt>よそく</rt></ruby>を<ruby>示<rt>しめ</rt></ruby>す<ruby>時代<rt>じだい</rt></ruby>が<ruby>到来<rt>とうらい</rt></ruby>した。だが、どれほど<ruby>高度<rt>こうど</rt></ruby>な<ruby>分析<rt>ぶんせき</rt></ruby>が<ruby>可能<rt>かのう</rt></ruby>になっても、<ruby>技術<rt>ぎじゅつ</rt></ruby>そのものが<ruby>価値<rt>かち</rt></ruby><ruby>判断<rt>はんだん</rt></ruby>の<ruby>責任<rt>せきにん</rt></ruby>を<ruby>負<rt>お</rt></ruby>うことはできない。<ruby>人間<rt>にんげん</rt></ruby>に<ruby>求<rt>もと</rt></ruby>められるのは、<ruby>計算<rt>けいさん</rt></ruby><ruby>速度<rt>そくど</rt></ruby>で<ruby>機械<rt>きかい</rt></ruby>と<ruby>競<rt>きそ</rt></ruby>うことではなく、<ruby>提示<rt>ていじ</rt></ruby>された<ruby>答<rt>こた</rt></ruby>えが<ruby>社会<rt>しゃかい</rt></ruby>や<ruby>倫理<rt>りんり</rt></ruby>の<ruby>観点<rt>かんてん</rt></ruby>から<ruby>妥当<rt>だとう</rt></ruby>であるかを<ruby>吟味<rt>ぎんみ</rt></ruby>し、<ruby>最終<rt>さいしゅう</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>決断<rt>けつだん</rt></ruby>の<ruby>責任<rt>せきにん</rt></ruby>を<ruby>引き受<rt>ひきう</rt></ruby>ける<ruby>主体性<rt>しゅたいせい</rt></ruby>にほかならない。\n\n<ruby>問<rt>とい</rt></ruby>：AI<ruby>時代<rt>じだい</rt></ruby>における<ruby>人間<rt>にんげん</rt></ruby>の<ruby>役割<rt>やくわり</rt></ruby>について、<ruby>筆者<rt>ひっしゃ</rt></ruby>はどう<ruby>主張<rt>しゅちょう</rt></ruby>しているか。"
       },
       {
         "id": "n1-g-0028",
@@ -49210,7 +49210,7 @@ window.JLPT_QUESTIONS_DATA = {
         "categoryJa": "短文読解",
         "categoryEn": "Short Reading",
         "passage": "都市の街角に見られる多言語の看板や案内表示は、単なる利便性の提供にとどまらず、その地域が多様な文化的出自を持つ人々をいかに包摂しているかを示す象徴的な言語景観である。少数派の言語を公的な空間に可視化することは、彼らの存在と尊厳を社会的に承認する第一歩であり、共生社会の成熟度を測る指標となる。",
-        "question": "次の文章を読んで、後の問いに答えなさい。\\n\\n駅や公共施設で見かける多言語の案内表示は、単に訪問者の利便性を高めるための実用的な工夫にとどまらない。異なる言語を話す人々がこの街で共に暮らしているという事実を可視化し、多様な背景を持つ人々の存在と尊厳を社会全体で認め合う姿勢の表れでもある。つまり、それは誰もが安心して暮らせる共生社会の成熟度を映し出す指標と言えるだろう。\\n\\n問：多言語表示の意義について筆者はどう述べているか。",
+        "question": "次の文章を読んで、後の問いに答えなさい。\n\n駅や公共施設で見かける多言語の案内表示は、単に訪問者の利便性を高めるための実用的な工夫にとどまらない。異なる言語を話す人々がこの街で共に暮らしているという事実を可視化し、多様な背景を持つ人々の存在と尊厳を社会全体で認め合う姿勢の表れでもある。つまり、それは誰もが安心して暮らせる共生社会の成熟度を映し出す指標と言えるだろう。\n\n問：多言語表示の意義について筆者はどう述べているか。",
         "options": [
           "外国人だけが利用できる施設であることを明示すること。",
           "観光客の消費を増やすための経済的手段にすぎない。",
@@ -49221,7 +49221,7 @@ window.JLPT_QUESTIONS_DATA = {
         "explanation": "「彼らの存在と尊厳を社会的に承認する第一歩であり、共生社会の成熟度を測る指標」と合致。",
         "translationEn": "It socially acknowledges minorities' dignity and serves as an index of an inclusive society.",
         "level": "N1",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n<ruby>駅<rt>えき</rt></ruby>や<ruby>公共<rt>こうきょう</rt></ruby><ruby>施設<rt>しせつ</rt></ruby>で<ruby>見<rt>み</rt></ruby>かける<ruby>多言<rt>たげん</rt></ruby><ruby>語<rt>ご</rt></ruby>の<ruby>案内<rt>あんない</rt></ruby><ruby>表示<rt>ひょうじ</rt></ruby>は、<ruby>単<rt>たん</rt></ruby>に<ruby>訪問<rt>ほうもん</rt></ruby><ruby>者<rt>しゃ</rt></ruby>の<ruby>利便<rt>りべん</rt></ruby><ruby>性<rt>せい</rt></ruby>を<ruby>高<rt>たか</rt></ruby>めるための<ruby>実用<rt>じつよう</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>工夫<rt>くふう</rt></ruby>にとどまらない。<ruby>異<rt>こと</rt></ruby>なる<ruby>言語<rt>げんご</rt></ruby>を<ruby>話<rt>はな</rt></ruby>す<ruby>人々<rt>ひとびと</rt></ruby>がこの<ruby>街<rt>まち</rt></ruby>で<ruby>共<rt>とも</rt></ruby>に<ruby>暮<rt>く</rt></ruby>らしているという<ruby>事実<rt>じじつ</rt></ruby>を<ruby>可視<rt>かし</rt></ruby><ruby>化<rt>か</rt></ruby>し、<ruby>多様<rt>たよう</rt></ruby>な<ruby>背景<rt>はいけい</rt></ruby>を<ruby>持<rt>も</rt></ruby>つ<ruby>人々<rt>ひとびと</rt></ruby>の<ruby>存在<rt>そんざい</rt></ruby>と<ruby>尊厳<rt>そんげん</rt></ruby>を<ruby>社会<rt>しゃかい</rt></ruby><ruby>全体<rt>ぜんたい</rt></ruby>で<ruby>認<rt>みと</rt></ruby>め<ruby>合<rt>あ</rt></ruby>う<ruby>姿勢<rt>しせい</rt></ruby>の<ruby>表<rt>あらわ</rt></ruby>れでもある。つまり、それは<ruby>誰<rt>だれ</rt></ruby>もが<ruby>安心<rt>あんしん</rt></ruby>して<ruby>暮<rt>く</rt></ruby>らせる<ruby>共生<rt>きょうせい</rt></ruby><ruby>社会<rt>しゃかい</rt></ruby>の<ruby>成熟<rt>せいじゅく</rt></ruby><ruby>度<rt>ど</rt></ruby>を<ruby>映し出<rt>うつしだ</rt></ruby>す<ruby>指標<rt>しひょう</rt></ruby>と<ruby>言<rt>い</rt></ruby>えるだろう。\\n\\n<ruby>問<rt>とい</rt></ruby>：<ruby>多<rt>た</rt></ruby><ruby>言語<rt>げんご</rt></ruby><ruby>表示<rt>ひょうじ</rt></ruby>の<ruby>意義<rt>いぎ</rt></ruby>について<ruby>筆者<rt>ひっしゃ</rt></ruby>はどう<ruby>述<rt>の</rt></ruby>べているか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\n\n<ruby>駅<rt>えき</rt></ruby>や<ruby>公共<rt>こうきょう</rt></ruby><ruby>施設<rt>しせつ</rt></ruby>で<ruby>見<rt>み</rt></ruby>かける<ruby>多言<rt>たげん</rt></ruby><ruby>語<rt>ご</rt></ruby>の<ruby>案内<rt>あんない</rt></ruby><ruby>表示<rt>ひょうじ</rt></ruby>は、<ruby>単<rt>たん</rt></ruby>に<ruby>訪問<rt>ほうもん</rt></ruby><ruby>者<rt>しゃ</rt></ruby>の<ruby>利便<rt>りべん</rt></ruby><ruby>性<rt>せい</rt></ruby>を<ruby>高<rt>たか</rt></ruby>めるための<ruby>実用<rt>じつよう</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>工夫<rt>くふう</rt></ruby>にとどまらない。<ruby>異<rt>こと</rt></ruby>なる<ruby>言語<rt>げんご</rt></ruby>を<ruby>話<rt>はな</rt></ruby>す<ruby>人々<rt>ひとびと</rt></ruby>がこの<ruby>街<rt>まち</rt></ruby>で<ruby>共<rt>とも</rt></ruby>に<ruby>暮<rt>く</rt></ruby>らしているという<ruby>事実<rt>じじつ</rt></ruby>を<ruby>可視<rt>かし</rt></ruby><ruby>化<rt>か</rt></ruby>し、<ruby>多様<rt>たよう</rt></ruby>な<ruby>背景<rt>はいけい</rt></ruby>を<ruby>持<rt>も</rt></ruby>つ<ruby>人々<rt>ひとびと</rt></ruby>の<ruby>存在<rt>そんざい</rt></ruby>と<ruby>尊厳<rt>そんげん</rt></ruby>を<ruby>社会<rt>しゃかい</rt></ruby><ruby>全体<rt>ぜんたい</rt></ruby>で<ruby>認<rt>みと</rt></ruby>め<ruby>合<rt>あ</rt></ruby>う<ruby>姿勢<rt>しせい</rt></ruby>の<ruby>表<rt>あらわ</rt></ruby>れでもある。つまり、それは<ruby>誰<rt>だれ</rt></ruby>もが<ruby>安心<rt>あんしん</rt></ruby>して<ruby>暮<rt>く</rt></ruby>らせる<ruby>共生<rt>きょうせい</rt></ruby><ruby>社会<rt>しゃかい</rt></ruby>の<ruby>成熟<rt>せいじゅく</rt></ruby><ruby>度<rt>ど</rt></ruby>を<ruby>映し出<rt>うつしだ</rt></ruby>す<ruby>指標<rt>しひょう</rt></ruby>と<ruby>言<rt>い</rt></ruby>えるだろう。\n\n<ruby>問<rt>とい</rt></ruby>：<ruby>多<rt>た</rt></ruby><ruby>言語<rt>げんご</rt></ruby><ruby>表示<rt>ひょうじ</rt></ruby>の<ruby>意義<rt>いぎ</rt></ruby>について<ruby>筆者<rt>ひっしゃ</rt></ruby>はどう<ruby>述<rt>の</rt></ruby>べているか。"
       },
       {
         "id": "n1-g-0029",
@@ -49229,7 +49229,7 @@ window.JLPT_QUESTIONS_DATA = {
         "categoryJa": "中文読解",
         "categoryEn": "Medium Reading",
         "passage": "行き過ぎた市場至上主義の反省として、共有財（コモンズ）の再評価が進んでいる。自然資源や知識、地域のケア労働など、市場取引の対象とせずコミュニティで共同管理されてきた領域を、利潤追求の論理で侵食した結果、格差の拡大と環境破壊が加速した。今求められているのは、私的所有と公的統制の二項対立を越え、市民が協働して生活の基盤を分かち合い、守り育てる新しいコモンズの創出である。経済の豊かさを測る尺度を、GDPから持続可能な共生の基盤へと転換すべき時に来ている。",
-        "question": "次の文章を読んで、後の問いに答えなさい。\\n\\n地域の森林や水資源、あるいは知識や文化といった共有財を、市場の論理や行政の管理だけに委ねてしまうと、効率偏重や画一化を招きかねない。いま注目されている新しい「コモンズ」の試みは、そうした既存の枠組みを越えて、利用者である市民自身が対話と協働によって共有資源を守り育てていく点に意義がある。それこそが、次の世代へ引き継げる持続可能な共生基盤となるのである。\\n\\n問：筆者が提唱する新しいコモンズの意義は何か。",
+        "question": "次の文章を読んで、後の問いに答えなさい。\n\n地域の森林や水資源、あるいは知識や文化といった共有財を、市場の論理や行政の管理だけに委ねてしまうと、効率偏重や画一化を招きかねない。いま注目されている新しい「コモンズ」の試みは、そうした既存の枠組みを越えて、利用者である市民自身が対話と協働によって共有資源を守り育てていく点に意義がある。それこそが、次の世代へ引き継げる持続可能な共生基盤となるのである。\n\n問：筆者が提唱する新しいコモンズの意義は何か。",
         "options": [
           "市場と国家の枠組みを越え、市民が協働して共有財を守り育てる持続可能な共生基盤を作ること。",
           "すべての私有財産を廃止して国家が完全に管理すること。",
@@ -49240,7 +49240,7 @@ window.JLPT_QUESTIONS_DATA = {
         "explanation": "「市民が協働して生活の基盤を分かち合い、守り育てる新しいコモンズの創出」「持続可能な共生の基盤へと転換」と合致します。",
         "translationEn": "Creating a sustainable shared foundation where citizens collaborate to care for common goods beyond market and state.",
         "level": "N1",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n<ruby>地域<rt>ちいき</rt></ruby>の<ruby>森林<rt>しんりん</rt></ruby>や<ruby>水<rt>みず</rt></ruby><ruby>資源<rt>しげん</rt></ruby>、あるいは<ruby>知識<rt>ちしき</rt></ruby>や<ruby>文化<rt>ぶんか</rt></ruby>といった<ruby>共有<rt>きょうゆう</rt></ruby><ruby>財<rt>ざい</rt></ruby>を、<ruby>市場<rt>しじょう</rt></ruby>の<ruby>論理<rt>ろんり</rt></ruby>や<ruby>行政<rt>ぎょうせい</rt></ruby>の<ruby>管理<rt>かんり</rt></ruby>だけに<ruby>委<rt>ゆだ</rt></ruby>ねてしまうと、<ruby>効率<rt>こうりつ</rt></ruby><ruby>偏重<rt>へんちょう</rt></ruby>や<ruby>画一<rt>かくいつ</rt></ruby><ruby>化<rt>か</rt></ruby>を<ruby>招<rt>まね</rt></ruby>きかねない。いま<ruby>注目<rt>ちゅうもく</rt></ruby>されている<ruby>新<rt>あたら</rt></ruby>しい「コモンズ」の<ruby>試<rt>こころ</rt></ruby>みは、そうした<ruby>既存<rt>きそん</rt></ruby>の<ruby>枠組<rt>わくぐ</rt></ruby>みを<ruby>越<rt>こ</rt></ruby>えて、<ruby>利用<rt>りよう</rt></ruby><ruby>者<rt>しゃ</rt></ruby>である<ruby>市民<rt>しみん</rt></ruby><ruby>自身<rt>じしん</rt></ruby>が<ruby>対話<rt>たいわ</rt></ruby>と<ruby>協<rt>きょう</rt></ruby><ruby>働<rt>はたら</rt></ruby>によって<ruby>共有<rt>きょうゆう</rt></ruby><ruby>資源<rt>しげん</rt></ruby>を<ruby>守<rt>まも</rt></ruby>り<ruby>育<rt>そだ</rt></ruby>てていく<ruby>点<rt>てん</rt></ruby>に<ruby>意義<rt>いぎ</rt></ruby>がある。それこそが、<ruby>次<rt>つぎ</rt></ruby>の<ruby>世代<rt>せだい</rt></ruby>へ<ruby>引き継<rt>ひきつ</rt></ruby>げる<ruby>持続<rt>じぞく</rt></ruby><ruby>可能<rt>かのう</rt></ruby>な<ruby>共生<rt>きょうせい</rt></ruby><ruby>基盤<rt>きばん</rt></ruby>となるのである。\\n\\n<ruby>問<rt>とい</rt></ruby>：<ruby>筆者<rt>ひっしゃ</rt></ruby>が<ruby>提唱<rt>ていしょう</rt></ruby>する<ruby>新<rt>あたら</rt></ruby>しいコモンズの<ruby>意義<rt>いぎ</rt></ruby>は<ruby>何<rt>なに</rt></ruby>か。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\n\n<ruby>地域<rt>ちいき</rt></ruby>の<ruby>森林<rt>しんりん</rt></ruby>や<ruby>水<rt>みず</rt></ruby><ruby>資源<rt>しげん</rt></ruby>、あるいは<ruby>知識<rt>ちしき</rt></ruby>や<ruby>文化<rt>ぶんか</rt></ruby>といった<ruby>共有<rt>きょうゆう</rt></ruby><ruby>財<rt>ざい</rt></ruby>を、<ruby>市場<rt>しじょう</rt></ruby>の<ruby>論理<rt>ろんり</rt></ruby>や<ruby>行政<rt>ぎょうせい</rt></ruby>の<ruby>管理<rt>かんり</rt></ruby>だけに<ruby>委<rt>ゆだ</rt></ruby>ねてしまうと、<ruby>効率<rt>こうりつ</rt></ruby><ruby>偏重<rt>へんちょう</rt></ruby>や<ruby>画一<rt>かくいつ</rt></ruby><ruby>化<rt>か</rt></ruby>を<ruby>招<rt>まね</rt></ruby>きかねない。いま<ruby>注目<rt>ちゅうもく</rt></ruby>されている<ruby>新<rt>あたら</rt></ruby>しい「コモンズ」の<ruby>試<rt>こころ</rt></ruby>みは、そうした<ruby>既存<rt>きそん</rt></ruby>の<ruby>枠組<rt>わくぐ</rt></ruby>みを<ruby>越<rt>こ</rt></ruby>えて、<ruby>利用<rt>りよう</rt></ruby><ruby>者<rt>しゃ</rt></ruby>である<ruby>市民<rt>しみん</rt></ruby><ruby>自身<rt>じしん</rt></ruby>が<ruby>対話<rt>たいわ</rt></ruby>と<ruby>協<rt>きょう</rt></ruby><ruby>働<rt>はたら</rt></ruby>によって<ruby>共有<rt>きょうゆう</rt></ruby><ruby>資源<rt>しげん</rt></ruby>を<ruby>守<rt>まも</rt></ruby>り<ruby>育<rt>そだ</rt></ruby>てていく<ruby>点<rt>てん</rt></ruby>に<ruby>意義<rt>いぎ</rt></ruby>がある。それこそが、<ruby>次<rt>つぎ</rt></ruby>の<ruby>世代<rt>せだい</rt></ruby>へ<ruby>引き継<rt>ひきつ</rt></ruby>げる<ruby>持続<rt>じぞく</rt></ruby><ruby>可能<rt>かのう</rt></ruby>な<ruby>共生<rt>きょうせい</rt></ruby><ruby>基盤<rt>きばん</rt></ruby>となるのである。\n\n<ruby>問<rt>とい</rt></ruby>：<ruby>筆者<rt>ひっしゃ</rt></ruby>が<ruby>提唱<rt>ていしょう</rt></ruby>する<ruby>新<rt>あたら</rt></ruby>しいコモンズの<ruby>意義<rt>いぎ</rt></ruby>は<ruby>何<rt>なに</rt></ruby>か。"
       },
       {
         "id": "n1-g-0030",
@@ -49248,7 +49248,7 @@ window.JLPT_QUESTIONS_DATA = {
         "categoryJa": "中文読解",
         "categoryEn": "Medium Reading",
         "passage": "歴史を学ぶことの真の意義は、過去の事実を固定化された単一の物語として受容することではなく、同じ出来事であっても立場や視点によって多様な解釈が成り立ち得ることを知る点にある。一つの歴史観を絶対視する偏狭さを脱し、他者の記憶や痛みに想像力を及ぼすことによって、私たちは異なる共同体間の対話の足がかりを得ることができる。過去をめぐる対話は、過去の清算のためではなく、より寛容で平和な未来を共に構想するためにこそ開かれるべき営みなのである。",
-        "question": "次の文章を読んで、後の問いに答えなさい。\\n\\n歴史を学ぶことは、単なる出来事の年表や人物名を暗記する作業ではない。同じ出来事であっても、立場や時代が異なれば見え方や意味合いは大きく変わる。多様な視点から過去を捉え直し、異なる境遇を生きた人々の思いや記憶に寄り添うことで、私たちは互いの違いを認め合う想像力を養い、より寛容な未来を築く土台を作ることができる。\\n\\n問：筆者が考える歴史を学ぶ目的として最も適切なものはどれか。",
+        "question": "次の文章を読んで、後の問いに答えなさい。\n\n歴史を学ぶことは、単なる出来事の年表や人物名を暗記する作業ではない。同じ出来事であっても、立場や時代が異なれば見え方や意味合いは大きく変わる。多様な視点から過去を捉え直し、異なる境遇を生きた人々の思いや記憶に寄り添うことで、私たちは互いの違いを認め合う想像力を養い、より寛容な未来を築く土台を作ることができる。\n\n問：筆者が考える歴史を学ぶ目的として最も適切なものはどれか。",
         "options": [
           "過去の事実の年号と人名を正確に記憶してテストで高得点を取ること。",
           "多様な立場からの解釈を理解し、他者の記憶に共感することで寛容な未来を築くこと。",
@@ -49259,7 +49259,7 @@ window.JLPT_QUESTIONS_DATA = {
         "explanation": "「他者の記憶や痛みに想像力を及ぼすことによって…より寛容で平和な未来を共に構想するため」と合致。",
         "translationEn": "Understanding multiple interpretations and empathizing with others' memories to build a tolerant future.",
         "level": "N1",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n<ruby>歴史<rt>れきし</rt></ruby>を<ruby>学<rt>まな</rt></ruby>ぶことは、<ruby>単<rt>たん</rt></ruby>なる<ruby>出来事<rt>できごと</rt></ruby>の<ruby>年表<rt>ねんぴょう</rt></ruby>や<ruby>人物<rt>じんぶつ</rt></ruby><ruby>名<rt>めい</rt></ruby>を<ruby>暗記<rt>あんき</rt></ruby>する<ruby>作業<rt>さぎょう</rt></ruby>ではない。<ruby>同<rt>おな</rt></ruby>じ<ruby>出来事<rt>できごと</rt></ruby>であっても、<ruby>立場<rt>たちば</rt></ruby>や<ruby>時代<rt>じだい</rt></ruby>が<ruby>異<rt>こと</rt></ruby>なれば<ruby>見<rt>み</rt></ruby>え<ruby>方<rt>かた</rt></ruby>や<ruby>意味合<rt>いみあ</rt></ruby>いは<ruby>大<rt>おお</rt></ruby>きく<ruby>変<rt>か</rt></ruby>わる。<ruby>多様<rt>たよう</rt></ruby>な<ruby>視点<rt>してん</rt></ruby>から<ruby>過去<rt>かこ</rt></ruby>を<ruby>捉<rt>とら</rt></ruby>え<ruby>直<rt>なお</rt></ruby>し、<ruby>異<rt>こと</rt></ruby>なる<ruby>境遇<rt>きょうぐう</rt></ruby>を<ruby>生<rt>い</rt></ruby>きた<ruby>人々<rt>ひとびと</rt></ruby>の<ruby>思<rt>おも</rt></ruby>いや<ruby>記憶<rt>きおく</rt></ruby>に<ruby>寄り添<rt>よりそ</rt></ruby>うことで、<ruby>私<rt>わたし</rt></ruby>たちは<ruby>互<rt>たが</rt></ruby>いの<ruby>違<rt>ちが</rt></ruby>いを<ruby>認<rt>みと</rt></ruby>め<ruby>合<rt>あ</rt></ruby>う<ruby>想像<rt>そうぞう</rt></ruby><ruby>力<rt>りょく</rt></ruby>を<ruby>養<rt>やしな</rt></ruby>い、より<ruby>寛容<rt>かんよう</rt></ruby>な<ruby>未来<rt>みらい</rt></ruby>を<ruby>築<rt>きず</rt></ruby>く<ruby>土台<rt>どだい</rt></ruby>を<ruby>作<rt>つく</rt></ruby>ることができる。\\n\\n<ruby>問<rt>とい</rt></ruby>：<ruby>筆者<rt>ひっしゃ</rt></ruby>が<ruby>考<rt>かんが</rt></ruby>える<ruby>歴史<rt>れきし</rt></ruby>を<ruby>学<rt>まな</rt></ruby>ぶ<ruby>目的<rt>もくてき</rt></ruby>として<ruby>最<rt>もっと</rt></ruby>も<ruby>適切<rt>てきせつ</rt></ruby>なものはどれか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\n\n<ruby>歴史<rt>れきし</rt></ruby>を<ruby>学<rt>まな</rt></ruby>ぶことは、<ruby>単<rt>たん</rt></ruby>なる<ruby>出来事<rt>できごと</rt></ruby>の<ruby>年表<rt>ねんぴょう</rt></ruby>や<ruby>人物<rt>じんぶつ</rt></ruby><ruby>名<rt>めい</rt></ruby>を<ruby>暗記<rt>あんき</rt></ruby>する<ruby>作業<rt>さぎょう</rt></ruby>ではない。<ruby>同<rt>おな</rt></ruby>じ<ruby>出来事<rt>できごと</rt></ruby>であっても、<ruby>立場<rt>たちば</rt></ruby>や<ruby>時代<rt>じだい</rt></ruby>が<ruby>異<rt>こと</rt></ruby>なれば<ruby>見<rt>み</rt></ruby>え<ruby>方<rt>かた</rt></ruby>や<ruby>意味合<rt>いみあ</rt></ruby>いは<ruby>大<rt>おお</rt></ruby>きく<ruby>変<rt>か</rt></ruby>わる。<ruby>多様<rt>たよう</rt></ruby>な<ruby>視点<rt>してん</rt></ruby>から<ruby>過去<rt>かこ</rt></ruby>を<ruby>捉<rt>とら</rt></ruby>え<ruby>直<rt>なお</rt></ruby>し、<ruby>異<rt>こと</rt></ruby>なる<ruby>境遇<rt>きょうぐう</rt></ruby>を<ruby>生<rt>い</rt></ruby>きた<ruby>人々<rt>ひとびと</rt></ruby>の<ruby>思<rt>おも</rt></ruby>いや<ruby>記憶<rt>きおく</rt></ruby>に<ruby>寄り添<rt>よりそ</rt></ruby>うことで、<ruby>私<rt>わたし</rt></ruby>たちは<ruby>互<rt>たが</rt></ruby>いの<ruby>違<rt>ちが</rt></ruby>いを<ruby>認<rt>みと</rt></ruby>め<ruby>合<rt>あ</rt></ruby>う<ruby>想像<rt>そうぞう</rt></ruby><ruby>力<rt>りょく</rt></ruby>を<ruby>養<rt>やしな</rt></ruby>い、より<ruby>寛容<rt>かんよう</rt></ruby>な<ruby>未来<rt>みらい</rt></ruby>を<ruby>築<rt>きず</rt></ruby>く<ruby>土台<rt>どだい</rt></ruby>を<ruby>作<rt>つく</rt></ruby>ることができる。\n\n<ruby>問<rt>とい</rt></ruby>：<ruby>筆者<rt>ひっしゃ</rt></ruby>が<ruby>考<rt>かんが</rt></ruby>える<ruby>歴史<rt>れきし</rt></ruby>を<ruby>学<rt>まな</rt></ruby>ぶ<ruby>目的<rt>もくてき</rt></ruby>として<ruby>最<rt>もっと</rt></ruby>も<ruby>適切<rt>てきせつ</rt></ruby>なものはどれか。"
       },
       {
         "category": "grammar_form",
@@ -49300,7 +49300,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【言語と認識の相対性】\n我々が思考する際、母語が持つ概念の枠組みに無意識のうちに規定されているという説は古くから議論されてきた。色彩の分類や時間の空間的把握において、言語間の相違が世界認識の差異を生み出す契機となることは極めて示唆的である。",
-        "question": "次の文章を読んで、後の問いに答えなさい。\\n\\n省エネルギー社会の実現に向けて、高効率な家電や再生可能エネルギーの技術開発が目覚ましい進展を見せている。しかし、どれほど優れた仕組みが整っても、使う側の意識が伴わなければ十分な効果は期待できない。反対に、個人の節制や工夫だけに頼り切るやり方にも限界がある。技術面の革新と、私たち一人ひとりの行動や意識の変化を両輪として進めてこそ、確かな成果につながるのだ。\\n\\n問：文章中の問題に対して、どのような対策が有効と述べられているか。",
+        "question": "次の文章を読んで、後の問いに答えなさい。\n\n省エネルギー社会の実現に向けて、高効率な家電や再生可能エネルギーの技術開発が目覚ましい進展を見せている。しかし、どれほど優れた仕組みが整っても、使う側の意識が伴わなければ十分な効果は期待できない。反対に、個人の節制や工夫だけに頼り切るやり方にも限界がある。技術面の革新と、私たち一人ひとりの行動や意識の変化を両輪として進めてこそ、確かな成果につながるのだ。\n\n問：文章中の問題に対して、どのような対策が有効と述べられているか。",
         "options": [
           "技術的な革新と個人の意識改革を両輪として進めること。",
           "個人の努力のみに依存し、制度的な支援を排すること。",
@@ -49308,11 +49308,11 @@ window.JLPT_QUESTIONS_DATA = {
           "すべての活動を停止し、以前の生活様式に逆戻りすること。"
         ],
         "correct": 0,
-        "explanation": "文章全体の趣旨および論理構成から、正解は【3】です。技術的な革新と個人の意識改革を両輪として進めること。",
+        "explanation": "文章全体の趣旨および論理構成から、正解は「技術的な革新と個人の意識改革を両輪として進めること。」です。",
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n1-g-0033",
         "level": "N1",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n<ruby>省<rt>しょう</rt></ruby>エネルギー<ruby>社会<rt>しゃかい</rt></ruby>の<ruby>実現<rt>じつげん</rt></ruby>に<ruby>向<rt>む</rt></ruby>けて、<ruby>高<rt>こう</rt></ruby><ruby>効率<rt>こうりつ</rt></ruby>な<ruby>家電<rt>かでん</rt></ruby>や<ruby>再生<rt>さいせい</rt></ruby><ruby>可能<rt>かのう</rt></ruby>エネルギーの<ruby>技術<rt>ぎじゅつ</rt></ruby><ruby>開発<rt>かいはつ</rt></ruby>が<ruby>目覚<rt>めざ</rt></ruby>ましい<ruby>進展<rt>しんてん</rt></ruby>を<ruby>見<rt>み</rt></ruby>せている。しかし、どれほど<ruby>優<rt>すぐ</rt></ruby>れた<ruby>仕組<rt>しく</rt></ruby>みが<ruby>整<rt>ととの</rt></ruby>っても、<ruby>使<rt>つか</rt></ruby>う<ruby>側<rt>がわ</rt></ruby>の<ruby>意識<rt>いしき</rt></ruby>が<ruby>伴<rt>ともな</rt></ruby>わなければ<ruby>十分<rt>じゅうぶん</rt></ruby>な<ruby>効果<rt>こうか</rt></ruby>は<ruby>期待<rt>きたい</rt></ruby>できない。<ruby>反対<rt>はんたい</rt></ruby>に、<ruby>個人<rt>こじん</rt></ruby>の<ruby>節制<rt>せっせい</rt></ruby>や<ruby>工夫<rt>くふう</rt></ruby>だけに<ruby>頼<rt>たよ</rt></ruby>り<ruby>切<rt>き</rt></ruby>るやり<ruby>方<rt>かた</rt></ruby>にも<ruby>限界<rt>げんかい</rt></ruby>がある。<ruby>技術<rt>ぎじゅつ</rt></ruby><ruby>面<rt>めん</rt></ruby>の<ruby>革新<rt>かくしん</rt></ruby>と、<ruby>私<rt>わたし</rt></ruby>たち<ruby>一人<rt>ひとり</rt></ruby>ひとりの<ruby>行動<rt>こうどう</rt></ruby>や<ruby>意識<rt>いしき</rt></ruby>の<ruby>変化<rt>へんか</rt></ruby>を<ruby>両輪<rt>りょうりん</rt></ruby>として<ruby>進<rt>すす</rt></ruby>めてこそ、<ruby>確<rt>たし</rt></ruby>かな<ruby>成果<rt>せいか</rt></ruby>につながるのだ。\\n\\n<ruby>問<rt>とい</rt></ruby>：<ruby>文章<rt>ぶんしょう</rt></ruby><ruby>中<rt>ちゅう</rt></ruby>の<ruby>問題<rt>もんだい</rt></ruby>に<ruby>対<rt>たい</rt></ruby>して、どのような<ruby>対策<rt>たいさく</rt></ruby>が<ruby>有効<rt>ゆうこう</rt></ruby>と<ruby>述<rt>の</rt></ruby>べられているか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\n\n<ruby>省<rt>しょう</rt></ruby>エネルギー<ruby>社会<rt>しゃかい</rt></ruby>の<ruby>実現<rt>じつげん</rt></ruby>に<ruby>向<rt>む</rt></ruby>けて、<ruby>高<rt>こう</rt></ruby><ruby>効率<rt>こうりつ</rt></ruby>な<ruby>家電<rt>かでん</rt></ruby>や<ruby>再生<rt>さいせい</rt></ruby><ruby>可能<rt>かのう</rt></ruby>エネルギーの<ruby>技術<rt>ぎじゅつ</rt></ruby><ruby>開発<rt>かいはつ</rt></ruby>が<ruby>目覚<rt>めざ</rt></ruby>ましい<ruby>進展<rt>しんてん</rt></ruby>を<ruby>見<rt>み</rt></ruby>せている。しかし、どれほど<ruby>優<rt>すぐ</rt></ruby>れた<ruby>仕組<rt>しく</rt></ruby>みが<ruby>整<rt>ととの</rt></ruby>っても、<ruby>使<rt>つか</rt></ruby>う<ruby>側<rt>がわ</rt></ruby>の<ruby>意識<rt>いしき</rt></ruby>が<ruby>伴<rt>ともな</rt></ruby>わなければ<ruby>十分<rt>じゅうぶん</rt></ruby>な<ruby>効果<rt>こうか</rt></ruby>は<ruby>期待<rt>きたい</rt></ruby>できない。<ruby>反対<rt>はんたい</rt></ruby>に、<ruby>個人<rt>こじん</rt></ruby>の<ruby>節制<rt>せっせい</rt></ruby>や<ruby>工夫<rt>くふう</rt></ruby>だけに<ruby>頼<rt>たよ</rt></ruby>り<ruby>切<rt>き</rt></ruby>るやり<ruby>方<rt>かた</rt></ruby>にも<ruby>限界<rt>げんかい</rt></ruby>がある。<ruby>技術<rt>ぎじゅつ</rt></ruby><ruby>面<rt>めん</rt></ruby>の<ruby>革新<rt>かくしん</rt></ruby>と、<ruby>私<rt>わたし</rt></ruby>たち<ruby>一人<rt>ひとり</rt></ruby>ひとりの<ruby>行動<rt>こうどう</rt></ruby>や<ruby>意識<rt>いしき</rt></ruby>の<ruby>変化<rt>へんか</rt></ruby>を<ruby>両輪<rt>りょうりん</rt></ruby>として<ruby>進<rt>すす</rt></ruby>めてこそ、<ruby>確<rt>たし</rt></ruby>かな<ruby>成果<rt>せいか</rt></ruby>につながるのだ。\n\n<ruby>問<rt>とい</rt></ruby>：<ruby>文章<rt>ぶんしょう</rt></ruby><ruby>中<rt>ちゅう</rt></ruby>の<ruby>問題<rt>もんだい</rt></ruby>に<ruby>対<rt>たい</rt></ruby>して、どのような<ruby>対策<rt>たいさく</rt></ruby>が<ruby>有効<rt>ゆうこう</rt></ruby>と<ruby>述<rt>の</rt></ruby>べられているか。"
       },
       {
         "category": "grammar_form",
@@ -49353,7 +49353,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【科学技術倫理の現代的課題】\n遺伝子編集や自律型兵器など、科学技術の飛躍的進歩は倫理的判断を置き去りにする速度で進行している。科学の探求が常に善であるという素朴な前提を問い直し、人類社会全体の不可逆的な変容に対する先行的規制の枠組みを構築することが急務である。",
-        "question": "次の文章を読んで、後の問いに答えなさい。\\n\\nデジタル技術の普及により、誰もが手軽に情報を発信し受け取れるようになった一方で、情報の真偽を見極める難しさも増している。この課題に対処するには、個人任せの注意喚起だけでは不十分である。学校や地域で情報を批判的に読み解く力を育む教育を充実させると同時に、誰もが安心して利用できる情報環境の整備を並行して進めることが欠かせない。\\n\\n問：文章中の課題に対して、筆者はどのような対策が必要だと述べているか。",
+        "question": "次の文章を読んで、後の問いに答えなさい。\n\nデジタル技術の普及により、誰もが手軽に情報を発信し受け取れるようになった一方で、情報の真偽を見極める難しさも増している。この課題に対処するには、個人任せの注意喚起だけでは不十分である。学校や地域で情報を批判的に読み解く力を育む教育を充実させると同時に、誰もが安心して利用できる情報環境の整備を並行して進めることが欠かせない。\n\n問：文章中の課題に対して、筆者はどのような対策が必要だと述べているか。",
         "options": [
           "情報機器の使用を法律で全面的に禁止すること。",
           "個人の自己責任のみに任せ、教育を行わないこと。",
@@ -49365,7 +49365,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n1-g-0036",
         "level": "N1",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\nデジタル<ruby>技術<rt>ぎじゅつ</rt></ruby>の<ruby>普及<rt>ふきゅう</rt></ruby>により、<ruby>誰<rt>だれ</rt></ruby>もが<ruby>手軽<rt>てがる</rt></ruby>に<ruby>情報<rt>じょうほう</rt></ruby>を<ruby>発信<rt>はっしん</rt></ruby>し<ruby>受け取<rt>うけと</rt></ruby>れるようになった<ruby>一方<rt>いっぽう</rt></ruby>で、<ruby>情報<rt>じょうほう</rt></ruby>の<ruby>真偽<rt>しんぎ</rt></ruby>を<ruby>見極<rt>みきわ</rt></ruby>める<ruby>難<rt>むずか</rt></ruby>しさも<ruby>増<rt>ま</rt></ruby>している。この<ruby>課題<rt>かだい</rt></ruby>に<ruby>対処<rt>たいしょ</rt></ruby>するには、<ruby>個<rt>こ</rt></ruby><ruby>人任<rt>ひとまか</rt></ruby>せの<ruby>注意<rt>ちゅうい</rt></ruby><ruby>喚起<rt>かんき</rt></ruby>だけでは<ruby>不<rt>ふ</rt></ruby><ruby>十分<rt>じゅうぶん</rt></ruby>である。<ruby>学校<rt>がっこう</rt></ruby>や<ruby>地域<rt>ちいき</rt></ruby>で<ruby>情報<rt>じょうほう</rt></ruby>を<ruby>批判<rt>ひはん</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>読み解<rt>よみと</rt></ruby>く<ruby>力<rt>ちから</rt></ruby>を<ruby>育<rt>はぐく</rt></ruby>む<ruby>教育<rt>きょういく</rt></ruby>を<ruby>充実<rt>じゅうじつ</rt></ruby>させると<ruby>同時<rt>どうじ</rt></ruby>に、<ruby>誰<rt>だれ</rt></ruby>もが<ruby>安心<rt>あんしん</rt></ruby>して<ruby>利用<rt>りよう</rt></ruby>できる<ruby>情報<rt>じょうほう</rt></ruby><ruby>環境<rt>かんきょう</rt></ruby>の<ruby>整備<rt>せいび</rt></ruby>を<ruby>並行<rt>へいこう</rt></ruby>して<ruby>進<rt>すす</rt></ruby>めることが<ruby>欠<rt>か</rt></ruby>かせない。\\n\\n<ruby>問<rt>とい</rt></ruby>：<ruby>文章<rt>ぶんしょう</rt></ruby><ruby>中<rt>ちゅう</rt></ruby>の<ruby>課題<rt>かだい</rt></ruby>に<ruby>対<rt>たい</rt></ruby>して、<ruby>筆者<rt>ひっしゃ</rt></ruby>はどのような<ruby>対策<rt>たいさく</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>だと<ruby>述<rt>の</rt></ruby>べているか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\n\nデジタル<ruby>技術<rt>ぎじゅつ</rt></ruby>の<ruby>普及<rt>ふきゅう</rt></ruby>により、<ruby>誰<rt>だれ</rt></ruby>もが<ruby>手軽<rt>てがる</rt></ruby>に<ruby>情報<rt>じょうほう</rt></ruby>を<ruby>発信<rt>はっしん</rt></ruby>し<ruby>受け取<rt>うけと</rt></ruby>れるようになった<ruby>一方<rt>いっぽう</rt></ruby>で、<ruby>情報<rt>じょうほう</rt></ruby>の<ruby>真偽<rt>しんぎ</rt></ruby>を<ruby>見極<rt>みきわ</rt></ruby>める<ruby>難<rt>むずか</rt></ruby>しさも<ruby>増<rt>ま</rt></ruby>している。この<ruby>課題<rt>かだい</rt></ruby>に<ruby>対処<rt>たいしょ</rt></ruby>するには、<ruby>個<rt>こ</rt></ruby><ruby>人任<rt>ひとまか</rt></ruby>せの<ruby>注意<rt>ちゅうい</rt></ruby><ruby>喚起<rt>かんき</rt></ruby>だけでは<ruby>不<rt>ふ</rt></ruby><ruby>十分<rt>じゅうぶん</rt></ruby>である。<ruby>学校<rt>がっこう</rt></ruby>や<ruby>地域<rt>ちいき</rt></ruby>で<ruby>情報<rt>じょうほう</rt></ruby>を<ruby>批判<rt>ひはん</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>読み解<rt>よみと</rt></ruby>く<ruby>力<rt>ちから</rt></ruby>を<ruby>育<rt>はぐく</rt></ruby>む<ruby>教育<rt>きょういく</rt></ruby>を<ruby>充実<rt>じゅうじつ</rt></ruby>させると<ruby>同時<rt>どうじ</rt></ruby>に、<ruby>誰<rt>だれ</rt></ruby>もが<ruby>安心<rt>あんしん</rt></ruby>して<ruby>利用<rt>りよう</rt></ruby>できる<ruby>情報<rt>じょうほう</rt></ruby><ruby>環境<rt>かんきょう</rt></ruby>の<ruby>整備<rt>せいび</rt></ruby>を<ruby>並行<rt>へいこう</rt></ruby>して<ruby>進<rt>すす</rt></ruby>めることが<ruby>欠<rt>か</rt></ruby>かせない。\n\n<ruby>問<rt>とい</rt></ruby>：<ruby>文章<rt>ぶんしょう</rt></ruby><ruby>中<rt>ちゅう</rt></ruby>の<ruby>課題<rt>かだい</rt></ruby>に<ruby>対<rt>たい</rt></ruby>して、<ruby>筆者<rt>ひっしゃ</rt></ruby>はどのような<ruby>対策<rt>たいさく</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>だと<ruby>述<rt>の</rt></ruby>べているか。"
       },
       {
         "category": "grammar_form",
@@ -49406,7 +49406,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【古典文学の普遍的価値】\n時代や文化を超えて読み継がれる古典は、その時代の特殊性を超えた人間の本質的な葛藤や美意識を内包している。目先の効率性や実用性が重視されがちな現代において、古典に立ち返ることは自己の思索を深める貴重な契機となり得る。",
-        "question": "次の文章を読んで、後の問いに答えなさい。\\n\\n人口減少が進む地域では、公共交通機関の維持が年々難しくなり、買い物や通院に不便を感じる住民が増えている。この問題を解決するには、自治体による乗合バスなどの新たな移動手段の整備が重要だが、行政の施策だけではきめ細かな対応に限界もある。住民同士が互いに助け合う地域の見守りや送迎の仕組みを組み合わせることで、誰もが安心して暮らし続けられる環境が整っていく。\\n\\n問：地域社会の課題に対して、どのような取り組みが有効と述べられているか。",
+        "question": "次の文章を読んで、後の問いに答えなさい。\n\n人口減少が進む地域では、公共交通機関の維持が年々難しくなり、買い物や通院に不便を感じる住民が増えている。この問題を解決するには、自治体による乗合バスなどの新たな移動手段の整備が重要だが、行政の施策だけではきめ細かな対応に限界もある。住民同士が互いに助け合う地域の見守りや送迎の仕組みを組み合わせることで、誰もが安心して暮らし続けられる環境が整っていく。\n\n問：地域社会の課題に対して、どのような取り組みが有効と述べられているか。",
         "options": [
           "高齢者の移動を制限して自宅に留まらせること。",
           "交通網をすべて廃止し、自家用車のみに統一すること。",
@@ -49418,7 +49418,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n1-g-0039",
         "level": "N1",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n<ruby>人口<rt>じんこう</rt></ruby><ruby>減少<rt>げんしょう</rt></ruby>が<ruby>進<rt>すす</rt></ruby>む<ruby>地域<rt>ちいき</rt></ruby>では、<ruby>公共<rt>こうきょう</rt></ruby><ruby>交通<rt>こうつう</rt></ruby><ruby>機関<rt>きかん</rt></ruby>の<ruby>維持<rt>いじ</rt></ruby>が<ruby>年々<rt>ねんねん</rt></ruby><ruby>難<rt>むずか</rt></ruby>しくなり、<ruby>買い物<rt>かいもの</rt></ruby>や<ruby>通院<rt>つういん</rt></ruby>に<ruby>不便<rt>ふべん</rt></ruby>を<ruby>感<rt>かん</rt></ruby>じる<ruby>住民<rt>じゅうみん</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>えている。この<ruby>問題<rt>もんだい</rt></ruby>を<ruby>解決<rt>かいけつ</rt></ruby>するには、<ruby>自治体<rt>じちたい</rt></ruby>による<ruby>乗合<rt>のりあい</rt></ruby>バスなどの<ruby>新<rt>あら</rt></ruby>たな<ruby>移動<rt>いどう</rt></ruby><ruby>手段<rt>しゅだん</rt></ruby>の<ruby>整備<rt>せいび</rt></ruby>が<ruby>重要<rt>じゅうよう</rt></ruby>だが、<ruby>行政<rt>ぎょうせい</rt></ruby>の<ruby>施策<rt>しさく</rt></ruby>だけではきめ<ruby>細<rt>こま</rt></ruby>かな<ruby>対応<rt>たいおう</rt></ruby>に<ruby>限界<rt>げんかい</rt></ruby>もある。<ruby>住民<rt>じゅうみん</rt></ruby><ruby>同士<rt>どうし</rt></ruby>が<ruby>互<rt>たが</rt></ruby>いに<ruby>助け合<rt>たすけあ</rt></ruby>う<ruby>地域<rt>ちいき</rt></ruby>の<ruby>見守<rt>みまも</rt></ruby>りや<ruby>送迎<rt>そうげい</rt></ruby>の<ruby>仕組<rt>しく</rt></ruby>みを<ruby>組み合<rt>くみあ</rt></ruby>わせることで、<ruby>誰<rt>だれ</rt></ruby>もが<ruby>安心<rt>あんしん</rt></ruby>して<ruby>暮<rt>く</rt></ruby>らし<ruby>続<rt>つづ</rt></ruby>けられる<ruby>環境<rt>かんきょう</rt></ruby>が<ruby>整<rt>ととの</rt></ruby>っていく。\\n\\n<ruby>問<rt>とい</rt></ruby>：<ruby>地域<rt>ちいき</rt></ruby><ruby>社会<rt>しゃかい</rt></ruby>の<ruby>課題<rt>かだい</rt></ruby>に<ruby>対<rt>たい</rt></ruby>して、どのような<ruby>取り組<rt>とりく</rt></ruby>みが<ruby>有効<rt>ゆうこう</rt></ruby>と<ruby>述<rt>の</rt></ruby>べられているか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\n\n<ruby>人口<rt>じんこう</rt></ruby><ruby>減少<rt>げんしょう</rt></ruby>が<ruby>進<rt>すす</rt></ruby>む<ruby>地域<rt>ちいき</rt></ruby>では、<ruby>公共<rt>こうきょう</rt></ruby><ruby>交通<rt>こうつう</rt></ruby><ruby>機関<rt>きかん</rt></ruby>の<ruby>維持<rt>いじ</rt></ruby>が<ruby>年々<rt>ねんねん</rt></ruby><ruby>難<rt>むずか</rt></ruby>しくなり、<ruby>買い物<rt>かいもの</rt></ruby>や<ruby>通院<rt>つういん</rt></ruby>に<ruby>不便<rt>ふべん</rt></ruby>を<ruby>感<rt>かん</rt></ruby>じる<ruby>住民<rt>じゅうみん</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>えている。この<ruby>問題<rt>もんだい</rt></ruby>を<ruby>解決<rt>かいけつ</rt></ruby>するには、<ruby>自治体<rt>じちたい</rt></ruby>による<ruby>乗合<rt>のりあい</rt></ruby>バスなどの<ruby>新<rt>あら</rt></ruby>たな<ruby>移動<rt>いどう</rt></ruby><ruby>手段<rt>しゅだん</rt></ruby>の<ruby>整備<rt>せいび</rt></ruby>が<ruby>重要<rt>じゅうよう</rt></ruby>だが、<ruby>行政<rt>ぎょうせい</rt></ruby>の<ruby>施策<rt>しさく</rt></ruby>だけではきめ<ruby>細<rt>こま</rt></ruby>かな<ruby>対応<rt>たいおう</rt></ruby>に<ruby>限界<rt>げんかい</rt></ruby>もある。<ruby>住民<rt>じゅうみん</rt></ruby><ruby>同士<rt>どうし</rt></ruby>が<ruby>互<rt>たが</rt></ruby>いに<ruby>助け合<rt>たすけあ</rt></ruby>う<ruby>地域<rt>ちいき</rt></ruby>の<ruby>見守<rt>みまも</rt></ruby>りや<ruby>送迎<rt>そうげい</rt></ruby>の<ruby>仕組<rt>しく</rt></ruby>みを<ruby>組み合<rt>くみあ</rt></ruby>わせることで、<ruby>誰<rt>だれ</rt></ruby>もが<ruby>安心<rt>あんしん</rt></ruby>して<ruby>暮<rt>く</rt></ruby>らし<ruby>続<rt>つづ</rt></ruby>けられる<ruby>環境<rt>かんきょう</rt></ruby>が<ruby>整<rt>ととの</rt></ruby>っていく。\n\n<ruby>問<rt>とい</rt></ruby>：<ruby>地域<rt>ちいき</rt></ruby><ruby>社会<rt>しゃかい</rt></ruby>の<ruby>課題<rt>かだい</rt></ruby>に<ruby>対<rt>たい</rt></ruby>して、どのような<ruby>取り組<rt>とりく</rt></ruby>みが<ruby>有効<rt>ゆうこう</rt></ruby>と<ruby>述<rt>の</rt></ruby>べられているか。"
       },
       {
         "category": "grammar_form",
@@ -49459,7 +49459,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【情報空間における主客の反転】\nアルゴリズムによる最適化が進んだ情報空間では、利用者が情報を主体的に選別しているようでいて、実際には提示される情報によって思考や行動が規定されている。フィルターバブルの中で確証バイアスが増幅される構図は、民主主義の根幹を揺るがしかねない。",
-        "question": "次の文章を読んで、後の問いに答えなさい。\\n\\nプラスチックごみの削減は、現代社会が直面する喫緊の課題である。消費者がマイバッグを持参したり分別を徹底したりする取り組みは確実に広がってきたが、それだけで根本的な解決に至るわけではない。製造段階から再利用しやすい素材や包装へと設計を見直す企業の努力と、消費者の循環型ライフスタイルへの意識転換が連動してこそ、持続可能な社会が実現する。\\n\\n問：ごみ削減の課題に対して、どのような対策が有効と述べられているか。",
+        "question": "次の文章を読んで、後の問いに答えなさい。\n\nプラスチックごみの削減は、現代社会が直面する喫緊の課題である。消費者がマイバッグを持参したり分別を徹底したりする取り組みは確実に広がってきたが、それだけで根本的な解決に至るわけではない。製造段階から再利用しやすい素材や包装へと設計を見直す企業の努力と、消費者の循環型ライフスタイルへの意識転換が連動してこそ、持続可能な社会が実現する。\n\n問：ごみ削減の課題に対して、どのような対策が有効と述べられているか。",
         "options": [
           "廃棄物をすべて国外へ搬出して処理すること。",
           "製品設計の段階からの削減と、消費者のリユース・リサイクル行動を連動させること。",
@@ -49471,7 +49471,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n1-g-0042",
         "level": "N1",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\nプラスチックごみの<ruby>削減<rt>さくげん</rt></ruby>は、<ruby>現代<rt>げんだい</rt></ruby><ruby>社会<rt>しゃかい</rt></ruby>が<ruby>直面<rt>ちょくめん</rt></ruby>する<ruby>喫緊<rt>きっきん</rt></ruby>の<ruby>課題<rt>かだい</rt></ruby>である。<ruby>消費<rt>しょうひ</rt></ruby><ruby>者<rt>しゃ</rt></ruby>がマイバッグを<ruby>持参<rt>じさん</rt></ruby>したり<ruby>分別<rt>ふんべつ</rt></ruby>を<ruby>徹底<rt>てってい</rt></ruby>したりする<ruby>取り組<rt>とりく</rt></ruby>みは<ruby>確実<rt>かくじつ</rt></ruby>に<ruby>広<rt>ひろ</rt></ruby>がってきたが、それだけで<ruby>根本<rt>こんぽん</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>解決<rt>かいけつ</rt></ruby>に<ruby>至<rt>いた</rt></ruby>るわけではない。<ruby>製造<rt>せいぞう</rt></ruby><ruby>段階<rt>だんかい</rt></ruby>から<ruby>再<rt>さい</rt></ruby><ruby>利用<rt>りよう</rt></ruby>しやすい<ruby>素材<rt>そざい</rt></ruby>や<ruby>包装<rt>ほうそう</rt></ruby>へと<ruby>設計<rt>せっけい</rt></ruby>を<ruby>見直<rt>みなお</rt></ruby>す<ruby>企業<rt>きぎょう</rt></ruby>の<ruby>努力<rt>どりょく</rt></ruby>と、<ruby>消費<rt>しょうひ</rt></ruby><ruby>者<rt>しゃ</rt></ruby>の<ruby>循環<rt>じゅんかん</rt></ruby><ruby>型<rt>がた</rt></ruby>ライフスタイルへの<ruby>意識<rt>いしき</rt></ruby><ruby>転換<rt>てんかん</rt></ruby>が<ruby>連動<rt>れんどう</rt></ruby>してこそ、<ruby>持続<rt>じぞく</rt></ruby><ruby>可能<rt>かのう</rt></ruby>な<ruby>社会<rt>しゃかい</rt></ruby>が<ruby>実現<rt>じつげん</rt></ruby>する。\\n\\n<ruby>問<rt>とい</rt></ruby>：ごみ<ruby>削減<rt>さくげん</rt></ruby>の<ruby>課題<rt>かだい</rt></ruby>に<ruby>対<rt>たい</rt></ruby>して、どのような<ruby>対策<rt>たいさく</rt></ruby>が<ruby>有効<rt>ゆうこう</rt></ruby>と<ruby>述<rt>の</rt></ruby>べられているか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\n\nプラスチックごみの<ruby>削減<rt>さくげん</rt></ruby>は、<ruby>現代<rt>げんだい</rt></ruby><ruby>社会<rt>しゃかい</rt></ruby>が<ruby>直面<rt>ちょくめん</rt></ruby>する<ruby>喫緊<rt>きっきん</rt></ruby>の<ruby>課題<rt>かだい</rt></ruby>である。<ruby>消費<rt>しょうひ</rt></ruby><ruby>者<rt>しゃ</rt></ruby>がマイバッグを<ruby>持参<rt>じさん</rt></ruby>したり<ruby>分別<rt>ふんべつ</rt></ruby>を<ruby>徹底<rt>てってい</rt></ruby>したりする<ruby>取り組<rt>とりく</rt></ruby>みは<ruby>確実<rt>かくじつ</rt></ruby>に<ruby>広<rt>ひろ</rt></ruby>がってきたが、それだけで<ruby>根本<rt>こんぽん</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>解決<rt>かいけつ</rt></ruby>に<ruby>至<rt>いた</rt></ruby>るわけではない。<ruby>製造<rt>せいぞう</rt></ruby><ruby>段階<rt>だんかい</rt></ruby>から<ruby>再<rt>さい</rt></ruby><ruby>利用<rt>りよう</rt></ruby>しやすい<ruby>素材<rt>そざい</rt></ruby>や<ruby>包装<rt>ほうそう</rt></ruby>へと<ruby>設計<rt>せっけい</rt></ruby>を<ruby>見直<rt>みなお</rt></ruby>す<ruby>企業<rt>きぎょう</rt></ruby>の<ruby>努力<rt>どりょく</rt></ruby>と、<ruby>消費<rt>しょうひ</rt></ruby><ruby>者<rt>しゃ</rt></ruby>の<ruby>循環<rt>じゅんかん</rt></ruby><ruby>型<rt>がた</rt></ruby>ライフスタイルへの<ruby>意識<rt>いしき</rt></ruby><ruby>転換<rt>てんかん</rt></ruby>が<ruby>連動<rt>れんどう</rt></ruby>してこそ、<ruby>持続<rt>じぞく</rt></ruby><ruby>可能<rt>かのう</rt></ruby>な<ruby>社会<rt>しゃかい</rt></ruby>が<ruby>実現<rt>じつげん</rt></ruby>する。\n\n<ruby>問<rt>とい</rt></ruby>：ごみ<ruby>削減<rt>さくげん</rt></ruby>の<ruby>課題<rt>かだい</rt></ruby>に<ruby>対<rt>たい</rt></ruby>して、どのような<ruby>対策<rt>たいさく</rt></ruby>が<ruby>有効<rt>ゆうこう</rt></ruby>と<ruby>述<rt>の</rt></ruby>べられているか。"
       },
       {
         "category": "grammar_form",
@@ -49512,7 +49512,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【言語と認識の相対性】\n我々が思考する際、母語が持つ概念の枠組みに無意識のうちに規定されているという説は古くから議論されてきた。色彩の分類や時間の空間的把握において、言語間の相違が世界認識の差異を生み出す契機となることは極めて示唆的である。",
-        "question": "次の文章を読んで、後の問いに答えなさい。\\n\\n仕事と私生活の調和を図るためには、企業側が柔軟な勤務制度を導入し、業務の効率化を進めることが不可欠である。しかし、どれほど制度が整えられても、働く側が従来の長時間労働を美徳とする価値観にとらわれたままでは、制度は十分に活用されない。組織の仕組みの改善と、従業員一人ひとりが自らの働き方を主体的に見直す姿勢の双方が必要なのである。\\n\\n問：仕事と私生活の調和のために、どのような取り組みが有効と述べられているか。",
+        "question": "次の文章を読んで、後の問いに答えなさい。\n\n仕事と私生活の調和を図るためには、企業側が柔軟な勤務制度を導入し、業務の効率化を進めることが不可欠である。しかし、どれほど制度が整えられても、働く側が従来の長時間労働を美徳とする価値観にとらわれたままでは、制度は十分に活用されない。組織の仕組みの改善と、従業員一人ひとりが自らの働き方を主体的に見直す姿勢の双方が必要なのである。\n\n問：仕事と私生活の調和のために、どのような取り組みが有効と述べられているか。",
         "options": [
           "企業の働き方改革と、従業員一人ひとりの柔軟なキャリア意識の両面を見直すこと。",
           "労働時間を一律に延長して生産量を増やすこと。",
@@ -49524,7 +49524,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n1-g-0045",
         "level": "N1",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n<ruby>仕事<rt>しごと</rt></ruby>と<ruby>私生活<rt>しせいかつ</rt></ruby>の<ruby>調和<rt>ちょうわ</rt></ruby>を<ruby>図<rt>はか</rt></ruby>るためには、<ruby>企業<rt>きぎょう</rt></ruby><ruby>側<rt>がわ</rt></ruby>が<ruby>柔軟<rt>じゅうなん</rt></ruby>な<ruby>勤務<rt>きんむ</rt></ruby><ruby>制度<rt>せいど</rt></ruby>を<ruby>導入<rt>どうにゅう</rt></ruby>し、<ruby>業務<rt>ぎょうむ</rt></ruby>の<ruby>効率<rt>こうりつ</rt></ruby><ruby>化<rt>か</rt></ruby>を<ruby>進<rt>すす</rt></ruby>めることが<ruby>不可欠<rt>ふかけつ</rt></ruby>である。しかし、どれほど<ruby>制度<rt>せいど</rt></ruby>が<ruby>整<rt>ととの</rt></ruby>えられても、<ruby>働<rt>はたら</rt></ruby>く<ruby>側<rt>がわ</rt></ruby>が<ruby>従来<rt>じゅうらい</rt></ruby>の<ruby>長時間<rt>ちょうじかん</rt></ruby><ruby>労働<rt>ろうどう</rt></ruby>を<ruby>美徳<rt>びとく</rt></ruby>とする<ruby>価値<rt>かち</rt></ruby><ruby>観<rt>かん</rt></ruby>にとらわれたままでは、<ruby>制度<rt>せいど</rt></ruby>は<ruby>十分<rt>じゅうぶん</rt></ruby>に<ruby>活用<rt>かつよう</rt></ruby>されない。<ruby>組織<rt>そしき</rt></ruby>の<ruby>仕組<rt>しく</rt></ruby>みの<ruby>改善<rt>かいぜん</rt></ruby>と、<ruby>従業<rt>じゅうぎょう</rt></ruby><ruby>員<rt>いん</rt></ruby><ruby>一人<rt>ひとり</rt></ruby>ひとりが<ruby>自<rt>みずか</rt></ruby>らの<ruby>働<rt>はたら</rt></ruby>き<ruby>方<rt>かた</rt></ruby>を<ruby>主体<rt>しゅたい</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>見直<rt>みなお</rt></ruby>す<ruby>姿勢<rt>しせい</rt></ruby>の<ruby>双方<rt>そうほう</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>なのである。\\n\\n<ruby>問<rt>とい</rt></ruby>：<ruby>仕事<rt>しごと</rt></ruby>と<ruby>私生活<rt>しせいかつ</rt></ruby>の<ruby>調和<rt>ちょうわ</rt></ruby>のために、どのような<ruby>取り組<rt>とりく</rt></ruby>みが<ruby>有効<rt>ゆうこう</rt></ruby>と<ruby>述<rt>の</rt></ruby>べられているか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\n\n<ruby>仕事<rt>しごと</rt></ruby>と<ruby>私生活<rt>しせいかつ</rt></ruby>の<ruby>調和<rt>ちょうわ</rt></ruby>を<ruby>図<rt>はか</rt></ruby>るためには、<ruby>企業<rt>きぎょう</rt></ruby><ruby>側<rt>がわ</rt></ruby>が<ruby>柔軟<rt>じゅうなん</rt></ruby>な<ruby>勤務<rt>きんむ</rt></ruby><ruby>制度<rt>せいど</rt></ruby>を<ruby>導入<rt>どうにゅう</rt></ruby>し、<ruby>業務<rt>ぎょうむ</rt></ruby>の<ruby>効率<rt>こうりつ</rt></ruby><ruby>化<rt>か</rt></ruby>を<ruby>進<rt>すす</rt></ruby>めることが<ruby>不可欠<rt>ふかけつ</rt></ruby>である。しかし、どれほど<ruby>制度<rt>せいど</rt></ruby>が<ruby>整<rt>ととの</rt></ruby>えられても、<ruby>働<rt>はたら</rt></ruby>く<ruby>側<rt>がわ</rt></ruby>が<ruby>従来<rt>じゅうらい</rt></ruby>の<ruby>長時間<rt>ちょうじかん</rt></ruby><ruby>労働<rt>ろうどう</rt></ruby>を<ruby>美徳<rt>びとく</rt></ruby>とする<ruby>価値<rt>かち</rt></ruby><ruby>観<rt>かん</rt></ruby>にとらわれたままでは、<ruby>制度<rt>せいど</rt></ruby>は<ruby>十分<rt>じゅうぶん</rt></ruby>に<ruby>活用<rt>かつよう</rt></ruby>されない。<ruby>組織<rt>そしき</rt></ruby>の<ruby>仕組<rt>しく</rt></ruby>みの<ruby>改善<rt>かいぜん</rt></ruby>と、<ruby>従業<rt>じゅうぎょう</rt></ruby><ruby>員<rt>いん</rt></ruby><ruby>一人<rt>ひとり</rt></ruby>ひとりが<ruby>自<rt>みずか</rt></ruby>らの<ruby>働<rt>はたら</rt></ruby>き<ruby>方<rt>かた</rt></ruby>を<ruby>主体<rt>しゅたい</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>見直<rt>みなお</rt></ruby>す<ruby>姿勢<rt>しせい</rt></ruby>の<ruby>双方<rt>そうほう</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>なのである。\n\n<ruby>問<rt>とい</rt></ruby>：<ruby>仕事<rt>しごと</rt></ruby>と<ruby>私生活<rt>しせいかつ</rt></ruby>の<ruby>調和<rt>ちょうわ</rt></ruby>のために、どのような<ruby>取り組<rt>とりく</rt></ruby>みが<ruby>有効<rt>ゆうこう</rt></ruby>と<ruby>述<rt>の</rt></ruby>べられているか。"
       },
       {
         "category": "grammar_form",
@@ -49565,7 +49565,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【科学技術倫理の現代的課題】\n遺伝子編集や自律型兵器など、科学技術の飛躍的進歩は倫理的判断を置き去りにする速度で進行している。科学の探求が常に善であるという素朴な前提を問い直し、人類社会全体の不可逆的な変容に対する先行的規制の枠組みを構築することが急務である。",
-        "question": "次の文章を読んで、後の問いに答えなさい。\\n\\n国内の農業を持続可能にするためには、担い手の高齢化や人手不足を補うスマート農業の導入など、生産現場の効率化が重要な鍵を握っている。同時に、消費者が食料の安定供給や地域の風土を守る価値に関心を寄せ、地元で採れた農産物を積極的に選ぶことも大きな支えとなる。生産側の工夫と消費者側の理解・行動が両立してこそ、豊かな食文化が未来へ引き継がれていく。\\n\\n問：持続可能な農業を実現するために、何が重要と述べられているか。",
+        "question": "次の文章を読んで、後の問いに答えなさい。\n\n国内の農業を持続可能にするためには、担い手の高齢化や人手不足を補うスマート農業の導入など、生産現場の効率化が重要な鍵を握っている。同時に、消費者が食料の安定供給や地域の風土を守る価値に関心を寄せ、地元で採れた農産物を積極的に選ぶことも大きな支えとなる。生産側の工夫と消費者側の理解・行動が両立してこそ、豊かな食文化が未来へ引き継がれていく。\n\n問：持続可能な農業を実現するために、何が重要と述べられているか。",
         "options": [
           "すべての食品を輸入に頼り、国内生産を縮小すること。",
           "価格の安さだけを基準に食材を選ぶこと。",
@@ -49577,7 +49577,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n1-g-0048",
         "level": "N1",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n<ruby>国内<rt>こくない</rt></ruby>の<ruby>農業<rt>のうぎょう</rt></ruby>を<ruby>持続<rt>じぞく</rt></ruby><ruby>可能<rt>かのう</rt></ruby>にするためには、<ruby>担い手<rt>にないて</rt></ruby>の<ruby>高齢<rt>こうれい</rt></ruby><ruby>化<rt>か</rt></ruby>や<ruby>人手不足<rt>ひとでぶそく</rt></ruby>を<ruby>補<rt>おぎな</rt></ruby>うスマート<ruby>農業<rt>のうぎょう</rt></ruby>の<ruby>導入<rt>どうにゅう</rt></ruby>など、<ruby>生産<rt>せいさん</rt></ruby><ruby>現場<rt>げんば</rt></ruby>の<ruby>効率<rt>こうりつ</rt></ruby><ruby>化<rt>か</rt></ruby>が<ruby>重要<rt>じゅうよう</rt></ruby>な<ruby>鍵<rt>かぎ</rt></ruby>を<ruby>握<rt>にぎ</rt></ruby>っている。<ruby>同時<rt>どうじ</rt></ruby>に、<ruby>消費<rt>しょうひ</rt></ruby><ruby>者<rt>しゃ</rt></ruby>が<ruby>食料<rt>しょくりょう</rt></ruby>の<ruby>安定<rt>あんてい</rt></ruby><ruby>供給<rt>きょうきゅう</rt></ruby>や<ruby>地域<rt>ちいき</rt></ruby>の<ruby>風土<rt>ふうど</rt></ruby>を<ruby>守<rt>まも</rt></ruby>る<ruby>価値<rt>かち</rt></ruby>に<ruby>関心<rt>かんしん</rt></ruby>を<ruby>寄<rt>よ</rt></ruby>せ、<ruby>地元<rt>じもと</rt></ruby>で<ruby>採<rt>と</rt></ruby>れた<ruby>農産物<rt>のうさんぶつ</rt></ruby>を<ruby>積極<rt>せっきょく</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>選<rt>えら</rt></ruby>ぶことも<ruby>大<rt>おお</rt></ruby>きな<ruby>支<rt>ささ</rt></ruby>えとなる。<ruby>生産<rt>せいさん</rt></ruby><ruby>側<rt>がわ</rt></ruby>の<ruby>工夫<rt>くふう</rt></ruby>と<ruby>消費<rt>しょうひ</rt></ruby><ruby>者<rt>しゃ</rt></ruby><ruby>側<rt>がわ</rt></ruby>の<ruby>理解<rt>りかい</rt></ruby>・<ruby>行動<rt>こうどう</rt></ruby>が<ruby>両立<rt>りょうりつ</rt></ruby>してこそ、<ruby>豊<rt>ゆた</rt></ruby>かな<ruby>食<rt>しょく</rt></ruby><ruby>文化<rt>ぶんか</rt></ruby>が<ruby>未来<rt>みらい</rt></ruby>へ<ruby>引き継<rt>ひきつ</rt></ruby>がれていく。\\n\\n<ruby>問<rt>とい</rt></ruby>：<ruby>持続<rt>じぞく</rt></ruby><ruby>可能<rt>かのう</rt></ruby>な<ruby>農業<rt>のうぎょう</rt></ruby>を<ruby>実現<rt>じつげん</rt></ruby>するために、<ruby>何<rt>なに</rt></ruby>が<ruby>重要<rt>じゅうよう</rt></ruby>と<ruby>述<rt>の</rt></ruby>べられているか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\n\n<ruby>国内<rt>こくない</rt></ruby>の<ruby>農業<rt>のうぎょう</rt></ruby>を<ruby>持続<rt>じぞく</rt></ruby><ruby>可能<rt>かのう</rt></ruby>にするためには、<ruby>担い手<rt>にないて</rt></ruby>の<ruby>高齢<rt>こうれい</rt></ruby><ruby>化<rt>か</rt></ruby>や<ruby>人手不足<rt>ひとでぶそく</rt></ruby>を<ruby>補<rt>おぎな</rt></ruby>うスマート<ruby>農業<rt>のうぎょう</rt></ruby>の<ruby>導入<rt>どうにゅう</rt></ruby>など、<ruby>生産<rt>せいさん</rt></ruby><ruby>現場<rt>げんば</rt></ruby>の<ruby>効率<rt>こうりつ</rt></ruby><ruby>化<rt>か</rt></ruby>が<ruby>重要<rt>じゅうよう</rt></ruby>な<ruby>鍵<rt>かぎ</rt></ruby>を<ruby>握<rt>にぎ</rt></ruby>っている。<ruby>同時<rt>どうじ</rt></ruby>に、<ruby>消費<rt>しょうひ</rt></ruby><ruby>者<rt>しゃ</rt></ruby>が<ruby>食料<rt>しょくりょう</rt></ruby>の<ruby>安定<rt>あんてい</rt></ruby><ruby>供給<rt>きょうきゅう</rt></ruby>や<ruby>地域<rt>ちいき</rt></ruby>の<ruby>風土<rt>ふうど</rt></ruby>を<ruby>守<rt>まも</rt></ruby>る<ruby>価値<rt>かち</rt></ruby>に<ruby>関心<rt>かんしん</rt></ruby>を<ruby>寄<rt>よ</rt></ruby>せ、<ruby>地元<rt>じもと</rt></ruby>で<ruby>採<rt>と</rt></ruby>れた<ruby>農産物<rt>のうさんぶつ</rt></ruby>を<ruby>積極<rt>せっきょく</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>選<rt>えら</rt></ruby>ぶことも<ruby>大<rt>おお</rt></ruby>きな<ruby>支<rt>ささ</rt></ruby>えとなる。<ruby>生産<rt>せいさん</rt></ruby><ruby>側<rt>がわ</rt></ruby>の<ruby>工夫<rt>くふう</rt></ruby>と<ruby>消費<rt>しょうひ</rt></ruby><ruby>者<rt>しゃ</rt></ruby><ruby>側<rt>がわ</rt></ruby>の<ruby>理解<rt>りかい</rt></ruby>・<ruby>行動<rt>こうどう</rt></ruby>が<ruby>両立<rt>りょうりつ</rt></ruby>してこそ、<ruby>豊<rt>ゆた</rt></ruby>かな<ruby>食<rt>しょく</rt></ruby><ruby>文化<rt>ぶんか</rt></ruby>が<ruby>未来<rt>みらい</rt></ruby>へ<ruby>引き継<rt>ひきつ</rt></ruby>がれていく。\n\n<ruby>問<rt>とい</rt></ruby>：<ruby>持続<rt>じぞく</rt></ruby><ruby>可能<rt>かのう</rt></ruby>な<ruby>農業<rt>のうぎょう</rt></ruby>を<ruby>実現<rt>じつげん</rt></ruby>するために、<ruby>何<rt>なに</rt></ruby>が<ruby>重要<rt>じゅうよう</rt></ruby>と<ruby>述<rt>の</rt></ruby>べられているか。"
       },
       {
         "category": "grammar_form",
@@ -49618,7 +49618,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【古典文学の普遍的価値】\n時代や文化を超えて読み継がれる古典は、その時代の特殊性を超えた人間の本質的な葛藤や美意識を内包している。目先の効率性や実用性が重視されがちな現代において、古典に立ち返ることは自己の思索を深める貴重な契機となり得る。",
-        "question": "次の文章を読んで、後の問いに答えなさい。\\n\\n歴史ある街並みを次世代へ残す際、建物を昔のまま凍結保存するだけでは、実際に住む人々の生活が不便になり、地域の活力が失われてしまう恐れがある。一方で、利便性のみを優先して次々と建て替えれば、街固有の趣は失われる。伝統的な景観の保存と、耐震性や快適性といった現代的な機能の向上を調和させる工夫こそが、生きた街づくりにつながる。\\n\\n問：歴史ある街並みを維持するために、どのような方策が有効と述べられているか。",
+        "question": "次の文章を読んで、後の問いに答えなさい。\n\n歴史ある街並みを次世代へ残す際、建物を昔のまま凍結保存するだけでは、実際に住む人々の生活が不便になり、地域の活力が失われてしまう恐れがある。一方で、利便性のみを優先して次々と建て替えれば、街固有の趣は失われる。伝統的な景観の保存と、耐震性や快適性といった現代的な機能の向上を調和させる工夫こそが、生きた街づくりにつながる。\n\n問：歴史ある街並みを維持するために、どのような方策が有効と述べられているか。",
         "options": [
           "都市開発を全面的に停止して空き地を増やすこと。",
           "歴史的建造物をすべて取り壊して高層ビルに建て替えること。",
@@ -49630,7 +49630,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n1-g-0051",
         "level": "N1",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n<ruby>歴史<rt>れきし</rt></ruby>ある<ruby>街並<rt>まちな</rt></ruby>みを<ruby>次世代<rt>じせだい</rt></ruby>へ<ruby>残<rt>のこ</rt></ruby>す<ruby>際<rt>さい</rt></ruby>、<ruby>建物<rt>たてもの</rt></ruby>を<ruby>昔<rt>むかし</rt></ruby>のまま<ruby>凍結<rt>とうけつ</rt></ruby><ruby>保存<rt>ほぞん</rt></ruby>するだけでは、<ruby>実際<rt>じっさい</rt></ruby>に<ruby>住<rt>す</rt></ruby>む<ruby>人々<rt>ひとびと</rt></ruby>の<ruby>生活<rt>せいかつ</rt></ruby>が<ruby>不便<rt>ふべん</rt></ruby>になり、<ruby>地域<rt>ちいき</rt></ruby>の<ruby>活力<rt>かつりょく</rt></ruby>が<ruby>失<rt>うしな</rt></ruby>われてしまう<ruby>恐<rt>おそ</rt></ruby>れがある。<ruby>一方<rt>いっぽう</rt></ruby>で、<ruby>利便<rt>りべん</rt></ruby><ruby>性<rt>せい</rt></ruby>のみを<ruby>優先<rt>ゆうせん</rt></ruby>して<ruby>次々<rt>つぎつぎ</rt></ruby>と<ruby>建て替<rt>たてか</rt></ruby>えれば、<ruby>街<rt>まち</rt></ruby><ruby>固有<rt>こゆう</rt></ruby>の<ruby>趣<rt>おもむき</rt></ruby>は<ruby>失<rt>うしな</rt></ruby>われる。<ruby>伝統<rt>でんとう</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>景観<rt>けいかん</rt></ruby>の<ruby>保存<rt>ほぞん</rt></ruby>と、<ruby>耐震<rt>たいしん</rt></ruby><ruby>性<rt>せい</rt></ruby>や<ruby>快適<rt>かいてき</rt></ruby><ruby>性<rt>せい</rt></ruby>といった<ruby>現代<rt>げんだい</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>機能<rt>きのう</rt></ruby>の<ruby>向上<rt>こうじょう</rt></ruby>を<ruby>調和<rt>ちょうわ</rt></ruby>させる<ruby>工夫<rt>くふう</rt></ruby>こそが、<ruby>生<rt>い</rt></ruby>きた<ruby>街<rt>まち</rt></ruby>づくりにつながる。\\n\\n<ruby>問<rt>とい</rt></ruby>：<ruby>歴史<rt>れきし</rt></ruby>ある<ruby>街並<rt>まちな</rt></ruby>みを<ruby>維持<rt>いじ</rt></ruby>するために、どのような<ruby>方策<rt>ほうさく</rt></ruby>が<ruby>有効<rt>ゆうこう</rt></ruby>と<ruby>述<rt>の</rt></ruby>べられているか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\n\n<ruby>歴史<rt>れきし</rt></ruby>ある<ruby>街並<rt>まちな</rt></ruby>みを<ruby>次世代<rt>じせだい</rt></ruby>へ<ruby>残<rt>のこ</rt></ruby>す<ruby>際<rt>さい</rt></ruby>、<ruby>建物<rt>たてもの</rt></ruby>を<ruby>昔<rt>むかし</rt></ruby>のまま<ruby>凍結<rt>とうけつ</rt></ruby><ruby>保存<rt>ほぞん</rt></ruby>するだけでは、<ruby>実際<rt>じっさい</rt></ruby>に<ruby>住<rt>す</rt></ruby>む<ruby>人々<rt>ひとびと</rt></ruby>の<ruby>生活<rt>せいかつ</rt></ruby>が<ruby>不便<rt>ふべん</rt></ruby>になり、<ruby>地域<rt>ちいき</rt></ruby>の<ruby>活力<rt>かつりょく</rt></ruby>が<ruby>失<rt>うしな</rt></ruby>われてしまう<ruby>恐<rt>おそ</rt></ruby>れがある。<ruby>一方<rt>いっぽう</rt></ruby>で、<ruby>利便<rt>りべん</rt></ruby><ruby>性<rt>せい</rt></ruby>のみを<ruby>優先<rt>ゆうせん</rt></ruby>して<ruby>次々<rt>つぎつぎ</rt></ruby>と<ruby>建て替<rt>たてか</rt></ruby>えれば、<ruby>街<rt>まち</rt></ruby><ruby>固有<rt>こゆう</rt></ruby>の<ruby>趣<rt>おもむき</rt></ruby>は<ruby>失<rt>うしな</rt></ruby>われる。<ruby>伝統<rt>でんとう</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>景観<rt>けいかん</rt></ruby>の<ruby>保存<rt>ほぞん</rt></ruby>と、<ruby>耐震<rt>たいしん</rt></ruby><ruby>性<rt>せい</rt></ruby>や<ruby>快適<rt>かいてき</rt></ruby><ruby>性<rt>せい</rt></ruby>といった<ruby>現代<rt>げんだい</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>機能<rt>きのう</rt></ruby>の<ruby>向上<rt>こうじょう</rt></ruby>を<ruby>調和<rt>ちょうわ</rt></ruby>させる<ruby>工夫<rt>くふう</rt></ruby>こそが、<ruby>生<rt>い</rt></ruby>きた<ruby>街<rt>まち</rt></ruby>づくりにつながる。\n\n<ruby>問<rt>とい</rt></ruby>：<ruby>歴史<rt>れきし</rt></ruby>ある<ruby>街並<rt>まちな</rt></ruby>みを<ruby>維持<rt>いじ</rt></ruby>するために、どのような<ruby>方策<rt>ほうさく</rt></ruby>が<ruby>有効<rt>ゆうこう</rt></ruby>と<ruby>述<rt>の</rt></ruby>べられているか。"
       },
       {
         "category": "grammar_form",
@@ -49671,7 +49671,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【情報空間における主客の反転】\nアルゴリズムによる最適化が進んだ情報空間では、利用者が情報を主体的に選別しているようでいて、実際には提示される情報によって思考や行動が規定されている。フィルターバブルの中で確証バイアスが増幅される構図は、民主主義の根幹を揺るがしかねない。",
-        "question": "次の文章を読んで、後の問いに答えなさい。\\n\\n誰もが健やかに年齢を重ねられる社会を築くには、病気になった後の治療を担う医療体制の充実が欠かせない。それと同時に、日頃から適度な運動やバランスの取れた食事を心がけ、生活習慣病を未然に防ぐ予防への意識を社会全体に根付かせることも重要である。治療体制の強化と予防意識の定着を合わせて進めることで、健康寿命の延伸が期待できる。\\n\\n問：健やかな長寿社会を築くために、どのような対策が重要と述べられているか。",
+        "question": "次の文章を読んで、後の問いに答えなさい。\n\n誰もが健やかに年齢を重ねられる社会を築くには、病気になった後の治療を担う医療体制の充実が欠かせない。それと同時に、日頃から適度な運動やバランスの取れた食事を心がけ、生活習慣病を未然に防ぐ予防への意識を社会全体に根付かせることも重要である。治療体制の強化と予防意識の定着を合わせて進めることで、健康寿命の延伸が期待できる。\n\n問：健やかな長寿社会を築くために、どのような対策が重要と述べられているか。",
         "options": [
           "健康診断の結果を気にせず、運動習慣を避けること。",
           "医療体制の充実と、日常生活における予防意識の定着を合わせて進めること。",
@@ -49683,7 +49683,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n1-g-0054",
         "level": "N1",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n<ruby>誰<rt>だれ</rt></ruby>もが<ruby>健<rt>すこ</rt></ruby>やかに<ruby>年齢<rt>ねんれい</rt></ruby>を<ruby>重<rt>かさ</rt></ruby>ねられる<ruby>社会<rt>しゃかい</rt></ruby>を<ruby>築<rt>きず</rt></ruby>くには、<ruby>病気<rt>びょうき</rt></ruby>になった<ruby>後<rt>のち</rt></ruby>の<ruby>治療<rt>ちりょう</rt></ruby>を<ruby>担<rt>にな</rt></ruby>う<ruby>医療<rt>いりょう</rt></ruby><ruby>体制<rt>たいせい</rt></ruby>の<ruby>充実<rt>じゅうじつ</rt></ruby>が<ruby>欠<rt>か</rt></ruby>かせない。それと<ruby>同時<rt>どうじ</rt></ruby>に、<ruby>日頃<rt>ひごろ</rt></ruby>から<ruby>適度<rt>てきど</rt></ruby>な<ruby>運動<rt>うんどう</rt></ruby>やバランスの<ruby>取<rt>と</rt></ruby>れた<ruby>食事<rt>しょくじ</rt></ruby>を<ruby>心<rt>こころ</rt></ruby>がけ、<ruby>生活<rt>せいかつ</rt></ruby><ruby>習慣<rt>しゅうかん</rt></ruby><ruby>病<rt>びょう</rt></ruby>を<ruby>未然<rt>みぜん</rt></ruby>に<ruby>防<rt>ふせ</rt></ruby>ぐ<ruby>予防<rt>よぼう</rt></ruby>への<ruby>意識<rt>いしき</rt></ruby>を<ruby>社会<rt>しゃかい</rt></ruby><ruby>全体<rt>ぜんたい</rt></ruby>に<ruby>根付<rt>ねつ</rt></ruby>かせることも<ruby>重要<rt>じゅうよう</rt></ruby>である。<ruby>治療<rt>ちりょう</rt></ruby><ruby>体制<rt>たいせい</rt></ruby>の<ruby>強化<rt>きょうか</rt></ruby>と<ruby>予防<rt>よぼう</rt></ruby><ruby>意識<rt>いしき</rt></ruby>の<ruby>定着<rt>ていちゃく</rt></ruby>を<ruby>合<rt>あ</rt></ruby>わせて<ruby>進<rt>すす</rt></ruby>めることで、<ruby>健康<rt>けんこう</rt></ruby><ruby>寿命<rt>じゅみょう</rt></ruby>の<ruby>延伸<rt>えんしん</rt></ruby>が<ruby>期待<rt>きたい</rt></ruby>できる。\\n\\n<ruby>問<rt>とい</rt></ruby>：<ruby>健<rt>すこ</rt></ruby>やかな<ruby>長寿<rt>ちょうじゅ</rt></ruby><ruby>社会<rt>しゃかい</rt></ruby>を<ruby>築<rt>きず</rt></ruby>くために、どのような<ruby>対策<rt>たいさく</rt></ruby>が<ruby>重要<rt>じゅうよう</rt></ruby>と<ruby>述<rt>の</rt></ruby>べられているか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\n\n<ruby>誰<rt>だれ</rt></ruby>もが<ruby>健<rt>すこ</rt></ruby>やかに<ruby>年齢<rt>ねんれい</rt></ruby>を<ruby>重<rt>かさ</rt></ruby>ねられる<ruby>社会<rt>しゃかい</rt></ruby>を<ruby>築<rt>きず</rt></ruby>くには、<ruby>病気<rt>びょうき</rt></ruby>になった<ruby>後<rt>のち</rt></ruby>の<ruby>治療<rt>ちりょう</rt></ruby>を<ruby>担<rt>にな</rt></ruby>う<ruby>医療<rt>いりょう</rt></ruby><ruby>体制<rt>たいせい</rt></ruby>の<ruby>充実<rt>じゅうじつ</rt></ruby>が<ruby>欠<rt>か</rt></ruby>かせない。それと<ruby>同時<rt>どうじ</rt></ruby>に、<ruby>日頃<rt>ひごろ</rt></ruby>から<ruby>適度<rt>てきど</rt></ruby>な<ruby>運動<rt>うんどう</rt></ruby>やバランスの<ruby>取<rt>と</rt></ruby>れた<ruby>食事<rt>しょくじ</rt></ruby>を<ruby>心<rt>こころ</rt></ruby>がけ、<ruby>生活<rt>せいかつ</rt></ruby><ruby>習慣<rt>しゅうかん</rt></ruby><ruby>病<rt>びょう</rt></ruby>を<ruby>未然<rt>みぜん</rt></ruby>に<ruby>防<rt>ふせ</rt></ruby>ぐ<ruby>予防<rt>よぼう</rt></ruby>への<ruby>意識<rt>いしき</rt></ruby>を<ruby>社会<rt>しゃかい</rt></ruby><ruby>全体<rt>ぜんたい</rt></ruby>に<ruby>根付<rt>ねつ</rt></ruby>かせることも<ruby>重要<rt>じゅうよう</rt></ruby>である。<ruby>治療<rt>ちりょう</rt></ruby><ruby>体制<rt>たいせい</rt></ruby>の<ruby>強化<rt>きょうか</rt></ruby>と<ruby>予防<rt>よぼう</rt></ruby><ruby>意識<rt>いしき</rt></ruby>の<ruby>定着<rt>ていちゃく</rt></ruby>を<ruby>合<rt>あ</rt></ruby>わせて<ruby>進<rt>すす</rt></ruby>めることで、<ruby>健康<rt>けんこう</rt></ruby><ruby>寿命<rt>じゅみょう</rt></ruby>の<ruby>延伸<rt>えんしん</rt></ruby>が<ruby>期待<rt>きたい</rt></ruby>できる。\n\n<ruby>問<rt>とい</rt></ruby>：<ruby>健<rt>すこ</rt></ruby>やかな<ruby>長寿<rt>ちょうじゅ</rt></ruby><ruby>社会<rt>しゃかい</rt></ruby>を<ruby>築<rt>きず</rt></ruby>くために、どのような<ruby>対策<rt>たいさく</rt></ruby>が<ruby>重要<rt>じゅうよう</rt></ruby>と<ruby>述<rt>の</rt></ruby>べられているか。"
       },
       {
         "category": "grammar_form",
@@ -49724,7 +49724,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【言語と認識の相対性】\n我々が思考する際、母語が持つ概念の枠組みに無意識のうちに規定されているという説は古くから議論されてきた。色彩の分類や時間の空間的把握において、言語間の相違が世界認識の差異を生み出す契機となることは極めて示唆的である。",
-        "question": "次の文章を読んで、後の問いに答えなさい。\\n\\n自然災害による被害を最小限に抑えるためには、堤防の整備や建物の耐震化といったハード面の対策を強化することが基本となる。しかし、どれほど強固な施設を造っても、想定を超える事態は起こり得る。だからこそ、住民一人ひとりがハザードマップを確認し、避難訓練に参加して日頃から行動の基準を共有しておくなど、ソフト面の備えを高めることが不可欠なのである。\\n\\n問：自然災害への備えとして、どのような対策が有効と述べられているか。",
+        "question": "次の文章を読んで、後の問いに答えなさい。\n\n自然災害による被害を最小限に抑えるためには、堤防の整備や建物の耐震化といったハード面の対策を強化することが基本となる。しかし、どれほど強固な施設を造っても、想定を超える事態は起こり得る。だからこそ、住民一人ひとりがハザードマップを確認し、避難訓練に参加して日頃から行動の基準を共有しておくなど、ソフト面の備えを高めることが不可欠なのである。\n\n問：自然災害への備えとして、どのような対策が有効と述べられているか。",
         "options": [
           "防災設備の強化と、住民が日頃から避難行動を確認しておく意識の両面を高めること。",
           "災害の発生を予測するのは不可能なため、事前の準備を省略すること。",
@@ -49736,7 +49736,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n1-g-0057",
         "level": "N1",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n<ruby>自然<rt>しぜん</rt></ruby><ruby>災害<rt>さいがい</rt></ruby>による<ruby>被害<rt>ひがい</rt></ruby>を<ruby>最小限<rt>さいしょうげん</rt></ruby>に<ruby>抑<rt>おさ</rt></ruby>えるためには、<ruby>堤防<rt>ていぼう</rt></ruby>の<ruby>整備<rt>せいび</rt></ruby>や<ruby>建物<rt>たてもの</rt></ruby>の<ruby>耐震<rt>たいしん</rt></ruby><ruby>化<rt>か</rt></ruby>といったハード<ruby>面<rt>めん</rt></ruby>の<ruby>対策<rt>たいさく</rt></ruby>を<ruby>強化<rt>きょうか</rt></ruby>することが<ruby>基本<rt>きほん</rt></ruby>となる。しかし、どれほど<ruby>強固<rt>きょうこ</rt></ruby>な<ruby>施設<rt>しせつ</rt></ruby>を<ruby>造<rt>つく</rt></ruby>っても、<ruby>想定<rt>そうてい</rt></ruby>を<ruby>超<rt>こ</rt></ruby>える<ruby>事態<rt>じたい</rt></ruby>は<ruby>起<rt>お</rt></ruby>こり<ruby>得<rt>え</rt></ruby>る。だからこそ、<ruby>住民<rt>じゅうみん</rt></ruby><ruby>一人<rt>ひとり</rt></ruby>ひとりがハザードマップを<ruby>確認<rt>かくにん</rt></ruby>し、<ruby>避難<rt>ひなん</rt></ruby><ruby>訓練<rt>くんれん</rt></ruby>に<ruby>参加<rt>さんか</rt></ruby>して<ruby>日頃<rt>ひごろ</rt></ruby>から<ruby>行動<rt>こうどう</rt></ruby>の<ruby>基準<rt>きじゅん</rt></ruby>を<ruby>共有<rt>きょうゆう</rt></ruby>しておくなど、ソフト<ruby>面<rt>めん</rt></ruby>の<ruby>備<rt>そな</rt></ruby>えを<ruby>高<rt>たか</rt></ruby>めることが<ruby>不可欠<rt>ふかけつ</rt></ruby>なのである。\\n\\n<ruby>問<rt>とい</rt></ruby>：<ruby>自然<rt>しぜん</rt></ruby><ruby>災害<rt>さいがい</rt></ruby>への<ruby>備<rt>そな</rt></ruby>えとして、どのような<ruby>対策<rt>たいさく</rt></ruby>が<ruby>有効<rt>ゆうこう</rt></ruby>と<ruby>述<rt>の</rt></ruby>べられているか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\n\n<ruby>自然<rt>しぜん</rt></ruby><ruby>災害<rt>さいがい</rt></ruby>による<ruby>被害<rt>ひがい</rt></ruby>を<ruby>最小限<rt>さいしょうげん</rt></ruby>に<ruby>抑<rt>おさ</rt></ruby>えるためには、<ruby>堤防<rt>ていぼう</rt></ruby>の<ruby>整備<rt>せいび</rt></ruby>や<ruby>建物<rt>たてもの</rt></ruby>の<ruby>耐震<rt>たいしん</rt></ruby><ruby>化<rt>か</rt></ruby>といったハード<ruby>面<rt>めん</rt></ruby>の<ruby>対策<rt>たいさく</rt></ruby>を<ruby>強化<rt>きょうか</rt></ruby>することが<ruby>基本<rt>きほん</rt></ruby>となる。しかし、どれほど<ruby>強固<rt>きょうこ</rt></ruby>な<ruby>施設<rt>しせつ</rt></ruby>を<ruby>造<rt>つく</rt></ruby>っても、<ruby>想定<rt>そうてい</rt></ruby>を<ruby>超<rt>こ</rt></ruby>える<ruby>事態<rt>じたい</rt></ruby>は<ruby>起<rt>お</rt></ruby>こり<ruby>得<rt>え</rt></ruby>る。だからこそ、<ruby>住民<rt>じゅうみん</rt></ruby><ruby>一人<rt>ひとり</rt></ruby>ひとりがハザードマップを<ruby>確認<rt>かくにん</rt></ruby>し、<ruby>避難<rt>ひなん</rt></ruby><ruby>訓練<rt>くんれん</rt></ruby>に<ruby>参加<rt>さんか</rt></ruby>して<ruby>日頃<rt>ひごろ</rt></ruby>から<ruby>行動<rt>こうどう</rt></ruby>の<ruby>基準<rt>きじゅん</rt></ruby>を<ruby>共有<rt>きょうゆう</rt></ruby>しておくなど、ソフト<ruby>面<rt>めん</rt></ruby>の<ruby>備<rt>そな</rt></ruby>えを<ruby>高<rt>たか</rt></ruby>めることが<ruby>不可欠<rt>ふかけつ</rt></ruby>なのである。\n\n<ruby>問<rt>とい</rt></ruby>：<ruby>自然<rt>しぜん</rt></ruby><ruby>災害<rt>さいがい</rt></ruby>への<ruby>備<rt>そな</rt></ruby>えとして、どのような<ruby>対策<rt>たいさく</rt></ruby>が<ruby>有効<rt>ゆうこう</rt></ruby>と<ruby>述<rt>の</rt></ruby>べられているか。"
       },
       {
         "category": "grammar_form",
@@ -49777,7 +49777,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【科学技術倫理の現代的課題】\n遺伝子編集や自律型兵器など、科学技術の飛躍的進歩は倫理的判断を置き去りにする速度で進行している。科学の探求が常に善であるという素朴な前提を問い直し、人類社会全体の不可逆的な変容に対する先行的規制の枠組みを構築することが急務である。",
-        "question": "次の文章を読んで、後の問いに答えなさい。\\n\\n紙の本を手に取ってページをめくる時間には、電子書籍には代えがたい豊かさがある。一方で、いつでもどこでも手軽に作品に触れられるデジタル媒体が、読書の間口を広げていることも事実である。地域の図書館や書店が人と本が出会う温かな場を守りつつ、新しい技術の利点も取り入れて多様な読書体験を提供していくことが、読書文化のさらなる発展につながる。\\n\\n問：読書文化を発展させるために、どのような方法が有効と述べられているか。",
+        "question": "次の文章を読んで、後の問いに答えなさい。\n\n紙の本を手に取ってページをめくる時間には、電子書籍には代えがたい豊かさがある。一方で、いつでもどこでも手軽に作品に触れられるデジタル媒体が、読書の間口を広げていることも事実である。地域の図書館や書店が人と本が出会う温かな場を守りつつ、新しい技術の利点も取り入れて多様な読書体験を提供していくことが、読書文化のさらなる発展につながる。\n\n問：読書文化を発展させるために、どのような方法が有効と述べられているか。",
         "options": [
           "従来の印刷技術のみを守り、電子書籍を一切認めないこと。",
           "公共図書館を閉鎖し、書店の数だけを増やすこと。",
@@ -49789,7 +49789,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n1-g-0060",
         "level": "N1",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n<ruby>紙<rt>し</rt></ruby>の<ruby>本<rt>ほん</rt></ruby>を<ruby>手<rt>て</rt></ruby>に<ruby>取<rt>と</rt></ruby>ってページをめくる<ruby>時間<rt>じかん</rt></ruby>には、<ruby>電子<rt>でんし</rt></ruby><ruby>書籍<rt>しょせき</rt></ruby>には<ruby>代<rt>か</rt></ruby>えがたい<ruby>豊<rt>ゆた</rt></ruby>かさがある。<ruby>一方<rt>いっぽう</rt></ruby>で、いつでもどこでも<ruby>手軽<rt>てがる</rt></ruby>に<ruby>作品<rt>さくひん</rt></ruby>に<ruby>触<rt>ふ</rt></ruby>れられるデジタル<ruby>媒体<rt>ばいたい</rt></ruby>が、<ruby>読書<rt>どくしょ</rt></ruby>の<ruby>間口<rt>まぐち</rt></ruby>を<ruby>広<rt>ひろ</rt></ruby>げていることも<ruby>事実<rt>じじつ</rt></ruby>である。<ruby>地域<rt>ちいき</rt></ruby>の<ruby>図書館<rt>としょかん</rt></ruby>や<ruby>書店<rt>しょてん</rt></ruby>が<ruby>人<rt>ひと</rt></ruby>と<ruby>本<rt>ほん</rt></ruby>が<ruby>出会<rt>であ</rt></ruby>う<ruby>温<rt>あたた</rt></ruby>かな<ruby>場<rt>ば</rt></ruby>を<ruby>守<rt>まも</rt></ruby>りつつ、<ruby>新<rt>あたら</rt></ruby>しい<ruby>技術<rt>ぎじゅつ</rt></ruby>の<ruby>利点<rt>りてん</rt></ruby>も<ruby>取り入<rt>とりい</rt></ruby>れて<ruby>多様<rt>たよう</rt></ruby>な<ruby>読書<rt>どくしょ</rt></ruby><ruby>体験<rt>たいけん</rt></ruby>を<ruby>提供<rt>ていきょう</rt></ruby>していくことが、<ruby>読書<rt>どくしょ</rt></ruby><ruby>文化<rt>ぶんか</rt></ruby>のさらなる<ruby>発展<rt>はってん</rt></ruby>につながる。\\n\\n<ruby>問<rt>とい</rt></ruby>：<ruby>読書<rt>どくしょ</rt></ruby><ruby>文化<rt>ぶんか</rt></ruby>を<ruby>発展<rt>はってん</rt></ruby>させるために、どのような<ruby>方法<rt>ほうほう</rt></ruby>が<ruby>有効<rt>ゆうこう</rt></ruby>と<ruby>述<rt>の</rt></ruby>べられているか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\n\n<ruby>紙<rt>し</rt></ruby>の<ruby>本<rt>ほん</rt></ruby>を<ruby>手<rt>て</rt></ruby>に<ruby>取<rt>と</rt></ruby>ってページをめくる<ruby>時間<rt>じかん</rt></ruby>には、<ruby>電子<rt>でんし</rt></ruby><ruby>書籍<rt>しょせき</rt></ruby>には<ruby>代<rt>か</rt></ruby>えがたい<ruby>豊<rt>ゆた</rt></ruby>かさがある。<ruby>一方<rt>いっぽう</rt></ruby>で、いつでもどこでも<ruby>手軽<rt>てがる</rt></ruby>に<ruby>作品<rt>さくひん</rt></ruby>に<ruby>触<rt>ふ</rt></ruby>れられるデジタル<ruby>媒体<rt>ばいたい</rt></ruby>が、<ruby>読書<rt>どくしょ</rt></ruby>の<ruby>間口<rt>まぐち</rt></ruby>を<ruby>広<rt>ひろ</rt></ruby>げていることも<ruby>事実<rt>じじつ</rt></ruby>である。<ruby>地域<rt>ちいき</rt></ruby>の<ruby>図書館<rt>としょかん</rt></ruby>や<ruby>書店<rt>しょてん</rt></ruby>が<ruby>人<rt>ひと</rt></ruby>と<ruby>本<rt>ほん</rt></ruby>が<ruby>出会<rt>であ</rt></ruby>う<ruby>温<rt>あたた</rt></ruby>かな<ruby>場<rt>ば</rt></ruby>を<ruby>守<rt>まも</rt></ruby>りつつ、<ruby>新<rt>あたら</rt></ruby>しい<ruby>技術<rt>ぎじゅつ</rt></ruby>の<ruby>利点<rt>りてん</rt></ruby>も<ruby>取り入<rt>とりい</rt></ruby>れて<ruby>多様<rt>たよう</rt></ruby>な<ruby>読書<rt>どくしょ</rt></ruby><ruby>体験<rt>たいけん</rt></ruby>を<ruby>提供<rt>ていきょう</rt></ruby>していくことが、<ruby>読書<rt>どくしょ</rt></ruby><ruby>文化<rt>ぶんか</rt></ruby>のさらなる<ruby>発展<rt>はってん</rt></ruby>につながる。\n\n<ruby>問<rt>とい</rt></ruby>：<ruby>読書<rt>どくしょ</rt></ruby><ruby>文化<rt>ぶんか</rt></ruby>を<ruby>発展<rt>はってん</rt></ruby>させるために、どのような<ruby>方法<rt>ほうほう</rt></ruby>が<ruby>有効<rt>ゆうこう</rt></ruby>と<ruby>述<rt>の</rt></ruby>べられているか。"
       },
       {
         "category": "grammar_form",
@@ -49830,7 +49830,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【古典文学の普遍的価値】\n時代や文化を超えて読み継がれる古典は、その時代の特殊性を超えた人間の本質的な葛藤や美意識を内包している。目先の効率性や実用性が重視されがちな現代において、古典に立ち返ることは自己の思索を深める貴重な契機となり得る。",
-        "question": "次の文章を読んで、後の問いに答えなさい。\\n\\nオンライン会議やチャットツールの普及によって、離れた場所にいる仲間とも迅速に業務を進められるようになった。しかし、効率的な情報伝達が増えた反面、相手の細かな表情やちょっとした雑談から生まれる信頼関係は築きにくくなっている。便利なツールの利点を生かしながらも、意識的に対話や対面交流の機会を設けることが、チームの結束を保つ上で重要である。\\n\\n問：現代の職場におけるコミュニケーションについて、どのような工夫が有効と述べられているか。",
+        "question": "次の文章を読んで、後の問いに答えなさい。\n\nオンライン会議やチャットツールの普及によって、離れた場所にいる仲間とも迅速に業務を進められるようになった。しかし、効率的な情報伝達が増えた反面、相手の細かな表情やちょっとした雑談から生まれる信頼関係は築きにくくなっている。便利なツールの利点を生かしながらも、意識的に対話や対面交流の機会を設けることが、チームの結束を保つ上で重要である。\n\n問：現代の職場におけるコミュニケーションについて、どのような工夫が有効と述べられているか。",
         "options": [
           "オンライン会議を廃止し、すべてのやり取りを対面に戻すこと。",
           "文字情報だけで連絡を取り合い、表情や声による対話を避けること。",
@@ -49842,7 +49842,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n1-g-0063",
         "level": "N1",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\nオンライン<ruby>会議<rt>かいぎ</rt></ruby>やチャットツールの<ruby>普及<rt>ふきゅう</rt></ruby>によって、<ruby>離<rt>はな</rt></ruby>れた<ruby>場所<rt>ばしょ</rt></ruby>にいる<ruby>仲間<rt>なかま</rt></ruby>とも<ruby>迅速<rt>じんそく</rt></ruby>に<ruby>業務<rt>ぎょうむ</rt></ruby>を<ruby>進<rt>すす</rt></ruby>められるようになった。しかし、<ruby>効率<rt>こうりつ</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>情報<rt>じょうほう</rt></ruby><ruby>伝達<rt>でんたつ</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>えた<ruby>反面<rt>はんめん</rt></ruby>、<ruby>相手<rt>あいて</rt></ruby>の<ruby>細<rt>こま</rt></ruby>かな<ruby>表情<rt>ひょうじょう</rt></ruby>やちょっとした<ruby>雑談<rt>ざつだん</rt></ruby>から<ruby>生<rt>う</rt></ruby>まれる<ruby>信頼<rt>しんらい</rt></ruby><ruby>関係<rt>かんけい</rt></ruby>は<ruby>築<rt>きず</rt></ruby>きにくくなっている。<ruby>便利<rt>べんり</rt></ruby>なツールの<ruby>利点<rt>りてん</rt></ruby>を<ruby>生<rt>い</rt></ruby>かしながらも、<ruby>意識<rt>いしき</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>対話<rt>たいわ</rt></ruby>や<ruby>対面<rt>たいめん</rt></ruby><ruby>交流<rt>こうりゅう</rt></ruby>の<ruby>機会<rt>きかい</rt></ruby>を<ruby>設<rt>もう</rt></ruby>けることが、チームの<ruby>結束<rt>けっそく</rt></ruby>を<ruby>保<rt>たも</rt></ruby>つ<ruby>上<rt>うえ</rt></ruby>で<ruby>重要<rt>じゅうよう</rt></ruby>である。\\n\\n<ruby>問<rt>とい</rt></ruby>：<ruby>現代<rt>げんだい</rt></ruby>の<ruby>職場<rt>しょくば</rt></ruby>におけるコミュニケーションについて、どのような<ruby>工夫<rt>くふう</rt></ruby>が<ruby>有効<rt>ゆうこう</rt></ruby>と<ruby>述<rt>の</rt></ruby>べられているか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\n\nオンライン<ruby>会議<rt>かいぎ</rt></ruby>やチャットツールの<ruby>普及<rt>ふきゅう</rt></ruby>によって、<ruby>離<rt>はな</rt></ruby>れた<ruby>場所<rt>ばしょ</rt></ruby>にいる<ruby>仲間<rt>なかま</rt></ruby>とも<ruby>迅速<rt>じんそく</rt></ruby>に<ruby>業務<rt>ぎょうむ</rt></ruby>を<ruby>進<rt>すす</rt></ruby>められるようになった。しかし、<ruby>効率<rt>こうりつ</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>情報<rt>じょうほう</rt></ruby><ruby>伝達<rt>でんたつ</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>えた<ruby>反面<rt>はんめん</rt></ruby>、<ruby>相手<rt>あいて</rt></ruby>の<ruby>細<rt>こま</rt></ruby>かな<ruby>表情<rt>ひょうじょう</rt></ruby>やちょっとした<ruby>雑談<rt>ざつだん</rt></ruby>から<ruby>生<rt>う</rt></ruby>まれる<ruby>信頼<rt>しんらい</rt></ruby><ruby>関係<rt>かんけい</rt></ruby>は<ruby>築<rt>きず</rt></ruby>きにくくなっている。<ruby>便利<rt>べんり</rt></ruby>なツールの<ruby>利点<rt>りてん</rt></ruby>を<ruby>生<rt>い</rt></ruby>かしながらも、<ruby>意識<rt>いしき</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>対話<rt>たいわ</rt></ruby>や<ruby>対面<rt>たいめん</rt></ruby><ruby>交流<rt>こうりゅう</rt></ruby>の<ruby>機会<rt>きかい</rt></ruby>を<ruby>設<rt>もう</rt></ruby>けることが、チームの<ruby>結束<rt>けっそく</rt></ruby>を<ruby>保<rt>たも</rt></ruby>つ<ruby>上<rt>うえ</rt></ruby>で<ruby>重要<rt>じゅうよう</rt></ruby>である。\n\n<ruby>問<rt>とい</rt></ruby>：<ruby>現代<rt>げんだい</rt></ruby>の<ruby>職場<rt>しょくば</rt></ruby>におけるコミュニケーションについて、どのような<ruby>工夫<rt>くふう</rt></ruby>が<ruby>有効<rt>ゆうこう</rt></ruby>と<ruby>述<rt>の</rt></ruby>べられているか。"
       },
       {
         "category": "grammar_form",
@@ -49883,7 +49883,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【情報空間における主客の反転】\nアルゴリズムによる最適化が進んだ情報空間では、利用者が情報を主体的に選別しているようでいて、実際には提示される情報によって思考や行動が規定されている。フィルターバブルの中で確証バイアスが増幅される構図は、民主主義の根幹を揺るがしかねない。",
-        "question": "次の文章を読んで、後の問いに答えなさい。\\n\\n豊かな感性を育む上で、音楽や美術などの芸術文化に親しむ経験は大きな役割を果たす。そのためには、質の高い文化施設やホールを整備するだけでなく、地域の学校や公民館などで子どもたちが気軽に表現活動に参加できる機会を増やすことが大切だ。場の整備と日常的な体験機会の充実を両立させることで、文化の裾野が広がっていく。\\n\\n問：芸術文化を広めるために、どのような取り組みが重要と述べられているか。",
+        "question": "次の文章を読んで、後の問いに答えなさい。\n\n豊かな感性を育む上で、音楽や美術などの芸術文化に親しむ経験は大きな役割を果たす。そのためには、質の高い文化施設やホールを整備するだけでなく、地域の学校や公民館などで子どもたちが気軽に表現活動に参加できる機会を増やすことが大切だ。場の整備と日常的な体験機会の充実を両立させることで、文化の裾野が広がっていく。\n\n問：芸術文化を広めるために、どのような取り組みが重要と述べられているか。",
         "options": [
           "音楽鑑賞の料金を引き上げ、限られた人だけに公開すること。",
           "文化施設の環境整備と、子どもたちが身近に芸術に触れられる体験機会の充実を図ること。",
@@ -49895,7 +49895,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n1-g-0066",
         "level": "N1",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n<ruby>豊<rt>ゆた</rt></ruby>かな<ruby>感性<rt>かんせい</rt></ruby>を<ruby>育<rt>はぐく</rt></ruby>む<ruby>上<rt>うえ</rt></ruby>で、<ruby>音楽<rt>おんがく</rt></ruby>や<ruby>美術<rt>びじゅつ</rt></ruby>などの<ruby>芸術<rt>げいじゅつ</rt></ruby><ruby>文化<rt>ぶんか</rt></ruby>に<ruby>親<rt>した</rt></ruby>しむ<ruby>経験<rt>けいけん</rt></ruby>は<ruby>大<rt>おお</rt></ruby>きな<ruby>役割<rt>やくわり</rt></ruby>を<ruby>果<rt>は</rt></ruby>たす。そのためには、<ruby>質<rt>しつ</rt></ruby>の<ruby>高<rt>たか</rt></ruby>い<ruby>文化<rt>ぶんか</rt></ruby><ruby>施設<rt>しせつ</rt></ruby>やホールを<ruby>整備<rt>せいび</rt></ruby>するだけでなく、<ruby>地域<rt>ちいき</rt></ruby>の<ruby>学校<rt>がっこう</rt></ruby>や<ruby>公民館<rt>こうみんかん</rt></ruby>などで<ruby>子<rt>こ</rt></ruby>どもたちが<ruby>気軽<rt>きがる</rt></ruby>に<ruby>表現<rt>ひょうげん</rt></ruby><ruby>活動<rt>かつどう</rt></ruby>に<ruby>参加<rt>さんか</rt></ruby>できる<ruby>機会<rt>きかい</rt></ruby>を<ruby>増<rt>ふ</rt></ruby>やすことが<ruby>大切<rt>たいせつ</rt></ruby>だ。<ruby>場<rt>ば</rt></ruby>の<ruby>整備<rt>せいび</rt></ruby>と<ruby>日常<rt>にちじょう</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>体験<rt>たいけん</rt></ruby><ruby>機会<rt>きかい</rt></ruby>の<ruby>充実<rt>じゅうじつ</rt></ruby>を<ruby>両立<rt>りょうりつ</rt></ruby>させることで、<ruby>文化<rt>ぶんか</rt></ruby>の<ruby>裾野<rt>すその</rt></ruby>が<ruby>広<rt>ひろ</rt></ruby>がっていく。\\n\\n<ruby>問<rt>とい</rt></ruby>：<ruby>芸術<rt>げいじゅつ</rt></ruby><ruby>文化<rt>ぶんか</rt></ruby>を<ruby>広<rt>ひろ</rt></ruby>めるために、どのような<ruby>取り組<rt>とりく</rt></ruby>みが<ruby>重要<rt>じゅうよう</rt></ruby>と<ruby>述<rt>の</rt></ruby>べられているか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\n\n<ruby>豊<rt>ゆた</rt></ruby>かな<ruby>感性<rt>かんせい</rt></ruby>を<ruby>育<rt>はぐく</rt></ruby>む<ruby>上<rt>うえ</rt></ruby>で、<ruby>音楽<rt>おんがく</rt></ruby>や<ruby>美術<rt>びじゅつ</rt></ruby>などの<ruby>芸術<rt>げいじゅつ</rt></ruby><ruby>文化<rt>ぶんか</rt></ruby>に<ruby>親<rt>した</rt></ruby>しむ<ruby>経験<rt>けいけん</rt></ruby>は<ruby>大<rt>おお</rt></ruby>きな<ruby>役割<rt>やくわり</rt></ruby>を<ruby>果<rt>は</rt></ruby>たす。そのためには、<ruby>質<rt>しつ</rt></ruby>の<ruby>高<rt>たか</rt></ruby>い<ruby>文化<rt>ぶんか</rt></ruby><ruby>施設<rt>しせつ</rt></ruby>やホールを<ruby>整備<rt>せいび</rt></ruby>するだけでなく、<ruby>地域<rt>ちいき</rt></ruby>の<ruby>学校<rt>がっこう</rt></ruby>や<ruby>公民館<rt>こうみんかん</rt></ruby>などで<ruby>子<rt>こ</rt></ruby>どもたちが<ruby>気軽<rt>きがる</rt></ruby>に<ruby>表現<rt>ひょうげん</rt></ruby><ruby>活動<rt>かつどう</rt></ruby>に<ruby>参加<rt>さんか</rt></ruby>できる<ruby>機会<rt>きかい</rt></ruby>を<ruby>増<rt>ふ</rt></ruby>やすことが<ruby>大切<rt>たいせつ</rt></ruby>だ。<ruby>場<rt>ば</rt></ruby>の<ruby>整備<rt>せいび</rt></ruby>と<ruby>日常<rt>にちじょう</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>体験<rt>たいけん</rt></ruby><ruby>機会<rt>きかい</rt></ruby>の<ruby>充実<rt>じゅうじつ</rt></ruby>を<ruby>両立<rt>りょうりつ</rt></ruby>させることで、<ruby>文化<rt>ぶんか</rt></ruby>の<ruby>裾野<rt>すその</rt></ruby>が<ruby>広<rt>ひろ</rt></ruby>がっていく。\n\n<ruby>問<rt>とい</rt></ruby>：<ruby>芸術<rt>げいじゅつ</rt></ruby><ruby>文化<rt>ぶんか</rt></ruby>を<ruby>広<rt>ひろ</rt></ruby>めるために、どのような<ruby>取り組<rt>とりく</rt></ruby>みが<ruby>重要<rt>じゅうよう</rt></ruby>と<ruby>述<rt>の</rt></ruby>べられているか。"
       },
       {
         "category": "grammar_form",
@@ -49936,7 +49936,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【言語と認識の相対性】\n我々が思考する際、母語が持つ概念の枠組みに無意識のうちに規定されているという説は古くから議論されてきた。色彩の分類や時間の空間的把握において、言語間の相違が世界認識の差異を生み出す契機となることは極めて示唆的である。",
-        "question": "次の文章を読んで、後の問いに答えなさい。\\n\\n生命科学や医療技術の進歩は、これまで治療が困難だった病気に新たな希望をもたらしている。一方で、技術が社会にもたらす影響が大きいからこそ、安全性や倫理面への配慮もこれまで以上に求められる。科学的な検証を重ねて技術を高める努力とともに、専門家と市民が共に意義や課題を話し合う場を広げることが、健全な発展には不可欠である。\\n\\n問：先端技術の発展にあたり、どのような姿勢が重要と述べられているか。",
+        "question": "次の文章を読んで、後の問いに答えなさい。\n\n生命科学や医療技術の進歩は、これまで治療が困難だった病気に新たな希望をもたらしている。一方で、技術が社会にもたらす影響が大きいからこそ、安全性や倫理面への配慮もこれまで以上に求められる。科学的な検証を重ねて技術を高める努力とともに、専門家と市民が共に意義や課題を話し合う場を広げることが、健全な発展には不可欠である。\n\n問：先端技術の発展にあたり、どのような姿勢が重要と述べられているか。",
         "options": [
           "科学的な検証に基づく技術開発と、社会全体での倫理的議論を深めること。",
           "新しい技術の実用化を無期限に停止すること。",
@@ -49948,7 +49948,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n1-g-0069",
         "level": "N1",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n<ruby>生命<rt>せいめい</rt></ruby><ruby>科学<rt>かがく</rt></ruby>や<ruby>医療<rt>いりょう</rt></ruby><ruby>技術<rt>ぎじゅつ</rt></ruby>の<ruby>進歩<rt>しんぽ</rt></ruby>は、これまで<ruby>治療<rt>ちりょう</rt></ruby>が<ruby>困難<rt>こんなん</rt></ruby>だった<ruby>病気<rt>びょうき</rt></ruby>に<ruby>新<rt>あら</rt></ruby>たな<ruby>希望<rt>きぼう</rt></ruby>をもたらしている。<ruby>一方<rt>いっぽう</rt></ruby>で、<ruby>技術<rt>ぎじゅつ</rt></ruby>が<ruby>社会<rt>しゃかい</rt></ruby>にもたらす<ruby>影響<rt>えいきょう</rt></ruby>が<ruby>大<rt>おお</rt></ruby>きいからこそ、<ruby>安全<rt>あんぜん</rt></ruby><ruby>性<rt>せい</rt></ruby>や<ruby>倫理<rt>りんり</rt></ruby><ruby>面<rt>めん</rt></ruby>への<ruby>配慮<rt>はいりょ</rt></ruby>もこれまで<ruby>以上<rt>いじょう</rt></ruby>に<ruby>求<rt>もと</rt></ruby>められる。<ruby>科学<rt>かがく</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>検証<rt>けんしょう</rt></ruby>を<ruby>重<rt>かさ</rt></ruby>ねて<ruby>技術<rt>ぎじゅつ</rt></ruby>を<ruby>高<rt>たか</rt></ruby>める<ruby>努力<rt>どりょく</rt></ruby>とともに、<ruby>専門<rt>せんもん</rt></ruby><ruby>家<rt>か</rt></ruby>と<ruby>市民<rt>しみん</rt></ruby>が<ruby>共<rt>とも</rt></ruby>に<ruby>意義<rt>いぎ</rt></ruby>や<ruby>課題<rt>かだい</rt></ruby>を<ruby>話し合<rt>はなしあ</rt></ruby>う<ruby>場<rt>ば</rt></ruby>を<ruby>広<rt>ひろ</rt></ruby>げることが、<ruby>健全<rt>けんぜん</rt></ruby>な<ruby>発展<rt>はってん</rt></ruby>には<ruby>不可欠<rt>ふかけつ</rt></ruby>である。\\n\\n<ruby>問<rt>とい</rt></ruby>：<ruby>先端<rt>せんたん</rt></ruby><ruby>技術<rt>ぎじゅつ</rt></ruby>の<ruby>発展<rt>はってん</rt></ruby>にあたり、どのような<ruby>姿勢<rt>しせい</rt></ruby>が<ruby>重要<rt>じゅうよう</rt></ruby>と<ruby>述<rt>の</rt></ruby>べられているか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\n\n<ruby>生命<rt>せいめい</rt></ruby><ruby>科学<rt>かがく</rt></ruby>や<ruby>医療<rt>いりょう</rt></ruby><ruby>技術<rt>ぎじゅつ</rt></ruby>の<ruby>進歩<rt>しんぽ</rt></ruby>は、これまで<ruby>治療<rt>ちりょう</rt></ruby>が<ruby>困難<rt>こんなん</rt></ruby>だった<ruby>病気<rt>びょうき</rt></ruby>に<ruby>新<rt>あら</rt></ruby>たな<ruby>希望<rt>きぼう</rt></ruby>をもたらしている。<ruby>一方<rt>いっぽう</rt></ruby>で、<ruby>技術<rt>ぎじゅつ</rt></ruby>が<ruby>社会<rt>しゃかい</rt></ruby>にもたらす<ruby>影響<rt>えいきょう</rt></ruby>が<ruby>大<rt>おお</rt></ruby>きいからこそ、<ruby>安全<rt>あんぜん</rt></ruby><ruby>性<rt>せい</rt></ruby>や<ruby>倫理<rt>りんり</rt></ruby><ruby>面<rt>めん</rt></ruby>への<ruby>配慮<rt>はいりょ</rt></ruby>もこれまで<ruby>以上<rt>いじょう</rt></ruby>に<ruby>求<rt>もと</rt></ruby>められる。<ruby>科学<rt>かがく</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>検証<rt>けんしょう</rt></ruby>を<ruby>重<rt>かさ</rt></ruby>ねて<ruby>技術<rt>ぎじゅつ</rt></ruby>を<ruby>高<rt>たか</rt></ruby>める<ruby>努力<rt>どりょく</rt></ruby>とともに、<ruby>専門<rt>せんもん</rt></ruby><ruby>家<rt>か</rt></ruby>と<ruby>市民<rt>しみん</rt></ruby>が<ruby>共<rt>とも</rt></ruby>に<ruby>意義<rt>いぎ</rt></ruby>や<ruby>課題<rt>かだい</rt></ruby>を<ruby>話し合<rt>はなしあ</rt></ruby>う<ruby>場<rt>ば</rt></ruby>を<ruby>広<rt>ひろ</rt></ruby>げることが、<ruby>健全<rt>けんぜん</rt></ruby>な<ruby>発展<rt>はってん</rt></ruby>には<ruby>不可欠<rt>ふかけつ</rt></ruby>である。\n\n<ruby>問<rt>とい</rt></ruby>：<ruby>先端<rt>せんたん</rt></ruby><ruby>技術<rt>ぎじゅつ</rt></ruby>の<ruby>発展<rt>はってん</rt></ruby>にあたり、どのような<ruby>姿勢<rt>しせい</rt></ruby>が<ruby>重要<rt>じゅうよう</rt></ruby>と<ruby>述<rt>の</rt></ruby>べられているか。"
       },
       {
         "category": "grammar_form",
@@ -49989,7 +49989,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【科学技術倫理の現代的課題】\n遺伝子編集や自律型兵器など、科学技術の飛躍的進歩は倫理的判断を置き去りにする速度で進行している。科学の探求が常に善であるという素朴な前提を問い直し、人類社会全体の不可逆的な変容に対する先行的規制の枠組みを構築することが急務である。",
-        "question": "次の文章を読んで、後の問いに答えなさい。\\n\\n観光による地域の活性化は歓迎すべきことだが、過度な混雑やマナーの問題が生じれば、そこに暮らす人々の平穏な生活が損なわれてしまう。大切なのは、住民が自分たちの地域の文化や暮らしに誇りを持ち続けられる環境を守りつつ、訪れる人にも地域の魅力や配慮すべきルールを丁寧に伝えることである。双方にとって心地よい持続可能な観光の仕組みづくりが求められている。\\n\\n問：地域の観光を活性化させるために、何が重要と述べられているか。",
+        "question": "次の文章を読んで、後の問いに答えなさい。\n\n観光による地域の活性化は歓迎すべきことだが、過度な混雑やマナーの問題が生じれば、そこに暮らす人々の平穏な生活が損なわれてしまう。大切なのは、住民が自分たちの地域の文化や暮らしに誇りを持ち続けられる環境を守りつつ、訪れる人にも地域の魅力や配慮すべきルールを丁寧に伝えることである。双方にとって心地よい持続可能な観光の仕組みづくりが求められている。\n\n問：地域の観光を活性化させるために、何が重要と述べられているか。",
         "options": [
           "観光客を誘致するため、地域の伝統行事をすべて廃止すること。",
           "地域の歴史を記した資料を非公開にすること。",
@@ -50001,7 +50001,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n1-g-0072",
         "level": "N1",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n<ruby>観光<rt>かんこう</rt></ruby>による<ruby>地域<rt>ちいき</rt></ruby>の<ruby>活性<rt>かっせい</rt></ruby><ruby>化<rt>か</rt></ruby>は<ruby>歓迎<rt>かんげい</rt></ruby>すべきことだが、<ruby>過度<rt>かど</rt></ruby>な<ruby>混雑<rt>こんざつ</rt></ruby>やマナーの<ruby>問題<rt>もんだい</rt></ruby>が<ruby>生<rt>しょう</rt></ruby>じれば、そこに<ruby>暮<rt>く</rt></ruby>らす<ruby>人々<rt>ひとびと</rt></ruby>の<ruby>平穏<rt>へいおん</rt></ruby>な<ruby>生活<rt>せいかつ</rt></ruby>が<ruby>損<rt>そこ</rt></ruby>なわれてしまう。<ruby>大切<rt>たいせつ</rt></ruby>なのは、<ruby>住民<rt>じゅうみん</rt></ruby>が<ruby>自分<rt>じぶん</rt></ruby>たちの<ruby>地域<rt>ちいき</rt></ruby>の<ruby>文化<rt>ぶんか</rt></ruby>や<ruby>暮<rt>く</rt></ruby>らしに<ruby>誇<rt>ほこ</rt></ruby>りを<ruby>持<rt>も</rt></ruby>ち<ruby>続<rt>つづ</rt></ruby>けられる<ruby>環境<rt>かんきょう</rt></ruby>を<ruby>守<rt>まも</rt></ruby>りつつ、<ruby>訪<rt>おとず</rt></ruby>れる<ruby>人<rt>ひと</rt></ruby>にも<ruby>地域<rt>ちいき</rt></ruby>の<ruby>魅力<rt>みりょく</rt></ruby>や<ruby>配慮<rt>はいりょ</rt></ruby>すべきルールを<ruby>丁寧<rt>ていねい</rt></ruby>に<ruby>伝<rt>つた</rt></ruby>えることである。<ruby>双方<rt>そうほう</rt></ruby>にとって<ruby>心地<rt>ここち</rt></ruby>よい<ruby>持続<rt>じぞく</rt></ruby><ruby>可能<rt>かのう</rt></ruby>な<ruby>観光<rt>かんこう</rt></ruby>の<ruby>仕組<rt>しく</rt></ruby>みづくりが<ruby>求<rt>もと</rt></ruby>められている。\\n\\n<ruby>問<rt>とい</rt></ruby>：<ruby>地域<rt>ちいき</rt></ruby>の<ruby>観光<rt>かんこう</rt></ruby>を<ruby>活性<rt>かっせい</rt></ruby><ruby>化<rt>か</rt></ruby>させるために、<ruby>何<rt>なに</rt></ruby>が<ruby>重要<rt>じゅうよう</rt></ruby>と<ruby>述<rt>の</rt></ruby>べられているか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\n\n<ruby>観光<rt>かんこう</rt></ruby>による<ruby>地域<rt>ちいき</rt></ruby>の<ruby>活性<rt>かっせい</rt></ruby><ruby>化<rt>か</rt></ruby>は<ruby>歓迎<rt>かんげい</rt></ruby>すべきことだが、<ruby>過度<rt>かど</rt></ruby>な<ruby>混雑<rt>こんざつ</rt></ruby>やマナーの<ruby>問題<rt>もんだい</rt></ruby>が<ruby>生<rt>しょう</rt></ruby>じれば、そこに<ruby>暮<rt>く</rt></ruby>らす<ruby>人々<rt>ひとびと</rt></ruby>の<ruby>平穏<rt>へいおん</rt></ruby>な<ruby>生活<rt>せいかつ</rt></ruby>が<ruby>損<rt>そこ</rt></ruby>なわれてしまう。<ruby>大切<rt>たいせつ</rt></ruby>なのは、<ruby>住民<rt>じゅうみん</rt></ruby>が<ruby>自分<rt>じぶん</rt></ruby>たちの<ruby>地域<rt>ちいき</rt></ruby>の<ruby>文化<rt>ぶんか</rt></ruby>や<ruby>暮<rt>く</rt></ruby>らしに<ruby>誇<rt>ほこ</rt></ruby>りを<ruby>持<rt>も</rt></ruby>ち<ruby>続<rt>つづ</rt></ruby>けられる<ruby>環境<rt>かんきょう</rt></ruby>を<ruby>守<rt>まも</rt></ruby>りつつ、<ruby>訪<rt>おとず</rt></ruby>れる<ruby>人<rt>ひと</rt></ruby>にも<ruby>地域<rt>ちいき</rt></ruby>の<ruby>魅力<rt>みりょく</rt></ruby>や<ruby>配慮<rt>はいりょ</rt></ruby>すべきルールを<ruby>丁寧<rt>ていねい</rt></ruby>に<ruby>伝<rt>つた</rt></ruby>えることである。<ruby>双方<rt>そうほう</rt></ruby>にとって<ruby>心地<rt>ここち</rt></ruby>よい<ruby>持続<rt>じぞく</rt></ruby><ruby>可能<rt>かのう</rt></ruby>な<ruby>観光<rt>かんこう</rt></ruby>の<ruby>仕組<rt>しく</rt></ruby>みづくりが<ruby>求<rt>もと</rt></ruby>められている。\n\n<ruby>問<rt>とい</rt></ruby>：<ruby>地域<rt>ちいき</rt></ruby>の<ruby>観光<rt>かんこう</rt></ruby>を<ruby>活性<rt>かっせい</rt></ruby><ruby>化<rt>か</rt></ruby>させるために、<ruby>何<rt>なに</rt></ruby>が<ruby>重要<rt>じゅうよう</rt></ruby>と<ruby>述<rt>の</rt></ruby>べられているか。"
       },
       {
         "category": "grammar_form",
@@ -50042,7 +50042,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【古典文学の普遍的価値】\n時代や文化を超えて読み継がれる古典は、その時代の特殊性を超えた人間の本質的な葛藤や美意識を内包している。目先の効率性や実用性が重視されがちな現代において、古典に立ち返ることは自己の思索を深める貴重な契機となり得る。",
-        "question": "次の文章を読んで、後の問いに答えなさい。\\n\\n都市部の公園では、事故を防ぐために安全基準が厳格化され、結果として画一的な遊具ばかりが増えているという指摘がある。もちろん安全への配慮は最優先事項だが、子どもが遊びの中で創意工夫を凝らし、小さな挑戦から学ぶ経験も大切だ。危険を取り除いた環境づくりと、子どもたちが自由に発想を広げられる余白を残すことの両立が求められている。\\n\\n問：子どもの遊び場づくりについて、筆者は何が重要と述べているか。",
+        "question": "次の文章を読んで、後の問いに答えなさい。\n\n都市部の公園では、事故を防ぐために安全基準が厳格化され、結果として画一的な遊具ばかりが増えているという指摘がある。もちろん安全への配慮は最優先事項だが、子どもが遊びの中で創意工夫を凝らし、小さな挑戦から学ぶ経験も大切だ。危険を取り除いた環境づくりと、子どもたちが自由に発想を広げられる余白を残すことの両立が求められている。\n\n問：子どもの遊び場づくりについて、筆者は何が重要と述べているか。",
         "options": [
           "子どもたちの意見を聞かずに大人だけで遊び場を決めること。",
           "安全を優先し、公園からすべての遊具を撤去すること。",
@@ -50054,7 +50054,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n1-g-0075",
         "level": "N1",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n<ruby>都市<rt>とし</rt></ruby><ruby>部<rt>ぶ</rt></ruby>の<ruby>公園<rt>こうえん</rt></ruby>では、<ruby>事故<rt>じこ</rt></ruby>を<ruby>防<rt>ふせ</rt></ruby>ぐために<ruby>安全<rt>あんぜん</rt></ruby><ruby>基準<rt>きじゅん</rt></ruby>が<ruby>厳格<rt>げんかく</rt></ruby><ruby>化<rt>か</rt></ruby>され、<ruby>結果<rt>けっか</rt></ruby>として<ruby>画一<rt>かくいつ</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>遊具<rt>ゆうぐ</rt></ruby>ばかりが<ruby>増<rt>ふ</rt></ruby>えているという<ruby>指摘<rt>してき</rt></ruby>がある。もちろん<ruby>安全<rt>あんぜん</rt></ruby>への<ruby>配慮<rt>はいりょ</rt></ruby>は<ruby>最<rt>さい</rt></ruby><ruby>優先<rt>ゆうせん</rt></ruby><ruby>事項<rt>じこう</rt></ruby>だが、<ruby>子<rt>こ</rt></ruby>どもが<ruby>遊<rt>あそ</rt></ruby>びの<ruby>中<rt>なか</rt></ruby>で<ruby>創意<rt>そうい</rt></ruby><ruby>工夫<rt>くふう</rt></ruby>を<ruby>凝<rt>こ</rt></ruby>らし、<ruby>小<rt>ちい</rt></ruby>さな<ruby>挑戦<rt>ちょうせん</rt></ruby>から<ruby>学<rt>まな</rt></ruby>ぶ<ruby>経験<rt>けいけん</rt></ruby>も<ruby>大切<rt>たいせつ</rt></ruby>だ。<ruby>危険<rt>きけん</rt></ruby>を<ruby>取り除<rt>とりのぞ</rt></ruby>いた<ruby>環境<rt>かんきょう</rt></ruby>づくりと、<ruby>子<rt>こ</rt></ruby>どもたちが<ruby>自由<rt>じゆう</rt></ruby>に<ruby>発想<rt>はっそう</rt></ruby>を<ruby>広<rt>ひろ</rt></ruby>げられる<ruby>余白<rt>よはく</rt></ruby>を<ruby>残<rt>のこ</rt></ruby>すことの<ruby>両立<rt>りょうりつ</rt></ruby>が<ruby>求<rt>もと</rt></ruby>められている。\\n\\n<ruby>問<rt>とい</rt></ruby>：<ruby>子<rt>こ</rt></ruby>どもの<ruby>遊び場<rt>あそびば</rt></ruby>づくりについて、<ruby>筆者<rt>ひっしゃ</rt></ruby>は<ruby>何<rt>なに</rt></ruby>が<ruby>重要<rt>じゅうよう</rt></ruby>と<ruby>述<rt>の</rt></ruby>べているか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\n\n<ruby>都市<rt>とし</rt></ruby><ruby>部<rt>ぶ</rt></ruby>の<ruby>公園<rt>こうえん</rt></ruby>では、<ruby>事故<rt>じこ</rt></ruby>を<ruby>防<rt>ふせ</rt></ruby>ぐために<ruby>安全<rt>あんぜん</rt></ruby><ruby>基準<rt>きじゅん</rt></ruby>が<ruby>厳格<rt>げんかく</rt></ruby><ruby>化<rt>か</rt></ruby>され、<ruby>結果<rt>けっか</rt></ruby>として<ruby>画一<rt>かくいつ</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>遊具<rt>ゆうぐ</rt></ruby>ばかりが<ruby>増<rt>ふ</rt></ruby>えているという<ruby>指摘<rt>してき</rt></ruby>がある。もちろん<ruby>安全<rt>あんぜん</rt></ruby>への<ruby>配慮<rt>はいりょ</rt></ruby>は<ruby>最<rt>さい</rt></ruby><ruby>優先<rt>ゆうせん</rt></ruby><ruby>事項<rt>じこう</rt></ruby>だが、<ruby>子<rt>こ</rt></ruby>どもが<ruby>遊<rt>あそ</rt></ruby>びの<ruby>中<rt>なか</rt></ruby>で<ruby>創意<rt>そうい</rt></ruby><ruby>工夫<rt>くふう</rt></ruby>を<ruby>凝<rt>こ</rt></ruby>らし、<ruby>小<rt>ちい</rt></ruby>さな<ruby>挑戦<rt>ちょうせん</rt></ruby>から<ruby>学<rt>まな</rt></ruby>ぶ<ruby>経験<rt>けいけん</rt></ruby>も<ruby>大切<rt>たいせつ</rt></ruby>だ。<ruby>危険<rt>きけん</rt></ruby>を<ruby>取り除<rt>とりのぞ</rt></ruby>いた<ruby>環境<rt>かんきょう</rt></ruby>づくりと、<ruby>子<rt>こ</rt></ruby>どもたちが<ruby>自由<rt>じゆう</rt></ruby>に<ruby>発想<rt>はっそう</rt></ruby>を<ruby>広<rt>ひろ</rt></ruby>げられる<ruby>余白<rt>よはく</rt></ruby>を<ruby>残<rt>のこ</rt></ruby>すことの<ruby>両立<rt>りょうりつ</rt></ruby>が<ruby>求<rt>もと</rt></ruby>められている。\n\n<ruby>問<rt>とい</rt></ruby>：<ruby>子<rt>こ</rt></ruby>どもの<ruby>遊び場<rt>あそびば</rt></ruby>づくりについて、<ruby>筆者<rt>ひっしゃ</rt></ruby>は<ruby>何<rt>なに</rt></ruby>が<ruby>重要<rt>じゅうよう</rt></ruby>と<ruby>述<rt>の</rt></ruby>べているか。"
       },
       {
         "category": "grammar_form",
@@ -50095,7 +50095,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【情報空間における主客の反転】\nアルゴリズムによる最適化が進んだ情報空間では、利用者が情報を主体的に選別しているようでいて、実際には提示される情報によって思考や行動が規定されている。フィルターバブルの中で確証バイアスが増幅される構図は、民主主義の根幹を揺るがしかねない。",
-        "question": "次の文章を読んで、後の問いに答えなさい。\\n\\n翻訳技術の精度が飛躍的に高まり、異なる言語を話す人々同士でも手軽に意思疎通ができるようになった。これは国際交流にとって大きな前進である。しかし、言葉の背後にある文化や相手の感情の機微までを深く理解するには、やはり自らの言葉で学ぼうとする姿勢が欠かせない。便利な道具を活用しつつ、異文化への理解を深める努力を続けることが大切だ。\\n\\n問：翻訳技術が発展した時代において、どのような姿勢が有効と述べられているか。",
+        "question": "次の文章を読んで、後の問いに答えなさい。\n\n翻訳技術の精度が飛躍的に高まり、異なる言語を話す人々同士でも手軽に意思疎通ができるようになった。これは国際交流にとって大きな前進である。しかし、言葉の背後にある文化や相手の感情の機微までを深く理解するには、やはり自らの言葉で学ぼうとする姿勢が欠かせない。便利な道具を活用しつつ、異文化への理解を深める努力を続けることが大切だ。\n\n問：翻訳技術が発展した時代において、どのような姿勢が有効と述べられているか。",
         "options": [
           "すべての翻訳作業を廃止し、単一言語のみを使用すること。",
           "機械翻訳の利便性を活用しつつ、文化的背景や微妙なニュアンスを学ぶ姿勢を持ち続けること。",
@@ -50107,7 +50107,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n1-g-0078",
         "level": "N1",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n<ruby>翻訳<rt>ほんやく</rt></ruby><ruby>技術<rt>ぎじゅつ</rt></ruby>の<ruby>精度<rt>せいど</rt></ruby>が<ruby>飛躍<rt>ひやく</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>高<rt>たか</rt></ruby>まり、<ruby>異<rt>こと</rt></ruby>なる<ruby>言語<rt>げんご</rt></ruby>を<ruby>話<rt>はな</rt></ruby>す<ruby>人々<rt>ひとびと</rt></ruby><ruby>同士<rt>どうし</rt></ruby>でも<ruby>手軽<rt>てがる</rt></ruby>に<ruby>意思<rt>いし</rt></ruby><ruby>疎通<rt>そつう</rt></ruby>ができるようになった。これは<ruby>国際<rt>こくさい</rt></ruby><ruby>交流<rt>こうりゅう</rt></ruby>にとって<ruby>大<rt>おお</rt></ruby>きな<ruby>前進<rt>ぜんしん</rt></ruby>である。しかし、<ruby>言葉<rt>ことば</rt></ruby>の<ruby>背後<rt>はいご</rt></ruby>にある<ruby>文化<rt>ぶんか</rt></ruby>や<ruby>相手<rt>あいて</rt></ruby>の<ruby>感情<rt>かんじょう</rt></ruby>の<ruby>機微<rt>きび</rt></ruby>までを<ruby>深<rt>ふか</rt></ruby>く<ruby>理解<rt>りかい</rt></ruby>するには、やはり<ruby>自<rt>みずか</rt></ruby>らの<ruby>言葉<rt>ことば</rt></ruby>で<ruby>学<rt>まな</rt></ruby>ぼうとする<ruby>姿勢<rt>しせい</rt></ruby>が<ruby>欠<rt>か</rt></ruby>かせない。<ruby>便利<rt>べんり</rt></ruby>な<ruby>道具<rt>どうぐ</rt></ruby>を<ruby>活用<rt>かつよう</rt></ruby>しつつ、<ruby>異<rt>い</rt></ruby><ruby>文化<rt>ぶんか</rt></ruby>への<ruby>理解<rt>りかい</rt></ruby>を<ruby>深<rt>ふか</rt></ruby>める<ruby>努力<rt>どりょく</rt></ruby>を<ruby>続<rt>つづ</rt></ruby>けることが<ruby>大切<rt>たいせつ</rt></ruby>だ。\\n\\n<ruby>問<rt>とい</rt></ruby>：<ruby>翻訳<rt>ほんやく</rt></ruby><ruby>技術<rt>ぎじゅつ</rt></ruby>が<ruby>発展<rt>はってん</rt></ruby>した<ruby>時代<rt>じだい</rt></ruby>において、どのような<ruby>姿勢<rt>しせい</rt></ruby>が<ruby>有効<rt>ゆうこう</rt></ruby>と<ruby>述<rt>の</rt></ruby>べられているか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\n\n<ruby>翻訳<rt>ほんやく</rt></ruby><ruby>技術<rt>ぎじゅつ</rt></ruby>の<ruby>精度<rt>せいど</rt></ruby>が<ruby>飛躍<rt>ひやく</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>高<rt>たか</rt></ruby>まり、<ruby>異<rt>こと</rt></ruby>なる<ruby>言語<rt>げんご</rt></ruby>を<ruby>話<rt>はな</rt></ruby>す<ruby>人々<rt>ひとびと</rt></ruby><ruby>同士<rt>どうし</rt></ruby>でも<ruby>手軽<rt>てがる</rt></ruby>に<ruby>意思<rt>いし</rt></ruby><ruby>疎通<rt>そつう</rt></ruby>ができるようになった。これは<ruby>国際<rt>こくさい</rt></ruby><ruby>交流<rt>こうりゅう</rt></ruby>にとって<ruby>大<rt>おお</rt></ruby>きな<ruby>前進<rt>ぜんしん</rt></ruby>である。しかし、<ruby>言葉<rt>ことば</rt></ruby>の<ruby>背後<rt>はいご</rt></ruby>にある<ruby>文化<rt>ぶんか</rt></ruby>や<ruby>相手<rt>あいて</rt></ruby>の<ruby>感情<rt>かんじょう</rt></ruby>の<ruby>機微<rt>きび</rt></ruby>までを<ruby>深<rt>ふか</rt></ruby>く<ruby>理解<rt>りかい</rt></ruby>するには、やはり<ruby>自<rt>みずか</rt></ruby>らの<ruby>言葉<rt>ことば</rt></ruby>で<ruby>学<rt>まな</rt></ruby>ぼうとする<ruby>姿勢<rt>しせい</rt></ruby>が<ruby>欠<rt>か</rt></ruby>かせない。<ruby>便利<rt>べんり</rt></ruby>な<ruby>道具<rt>どうぐ</rt></ruby>を<ruby>活用<rt>かつよう</rt></ruby>しつつ、<ruby>異<rt>い</rt></ruby><ruby>文化<rt>ぶんか</rt></ruby>への<ruby>理解<rt>りかい</rt></ruby>を<ruby>深<rt>ふか</rt></ruby>める<ruby>努力<rt>どりょく</rt></ruby>を<ruby>続<rt>つづ</rt></ruby>けることが<ruby>大切<rt>たいせつ</rt></ruby>だ。\n\n<ruby>問<rt>とい</rt></ruby>：<ruby>翻訳<rt>ほんやく</rt></ruby><ruby>技術<rt>ぎじゅつ</rt></ruby>が<ruby>発展<rt>はってん</rt></ruby>した<ruby>時代<rt>じだい</rt></ruby>において、どのような<ruby>姿勢<rt>しせい</rt></ruby>が<ruby>有効<rt>ゆうこう</rt></ruby>と<ruby>述<rt>の</rt></ruby>べられているか。"
       },
       {
         "category": "grammar_form",
@@ -50148,7 +50148,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【言語と認識の相対性】\n我々が思考する際、母語が持つ概念の枠組みに無意識のうちに規定されているという説は古くから議論されてきた。色彩の分類や時間の空間的把握において、言語間の相違が世界認識の差異を生み出す契機となることは極めて示唆的である。",
-        "question": "次の文章を読んで、後の問いに答えなさい。\\n\\n私たちが日々手にする製品がどのように作られ、どこから運ばれてきたのかを意識することは、環境保護の第一歩となる。企業が製造工程での環境負荷を減らす取り組みを進めることはもちろん重要だが、それを後押しするのは消費者の選択にほかならない。生産者の誠実な努力と、消費者が商品の背景に目を向ける意識の両方が揃ってこそ、社会全体が変わっていく。\\n\\n問：環境保護を進める上で、何が有効と述べられているか。",
+        "question": "次の文章を読んで、後の問いに答えなさい。\n\n私たちが日々手にする製品がどのように作られ、どこから運ばれてきたのかを意識することは、環境保護の第一歩となる。企業が製造工程での環境負荷を減らす取り組みを進めることはもちろん重要だが、それを後押しするのは消費者の選択にほかならない。生産者の誠実な努力と、消費者が商品の背景に目を向ける意識の両方が揃ってこそ、社会全体が変わっていく。\n\n問：環境保護を進める上で、何が有効と述べられているか。",
         "options": [
           "自然環境への負荷を減らす企業活動と、消費者が背景に関心を持って製品を選ぶ行動の両方を進めること。",
           "環境保全を理由にすべての生産活動を停止すること。",
@@ -50160,7 +50160,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n1-g-0081",
         "level": "N1",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n<ruby>私<rt>わたし</rt></ruby>たちが<ruby>日々<rt>ひび</rt></ruby><ruby>手<rt>て</rt></ruby>にする<ruby>製品<rt>せいひん</rt></ruby>がどのように<ruby>作<rt>つく</rt></ruby>られ、どこから<ruby>運<rt>はこ</rt></ruby>ばれてきたのかを<ruby>意識<rt>いしき</rt></ruby>することは、<ruby>環境<rt>かんきょう</rt></ruby><ruby>保護<rt>ほご</rt></ruby>の<ruby>第<rt>だい</rt></ruby><ruby>一歩<rt>いっぽ</rt></ruby>となる。<ruby>企業<rt>きぎょう</rt></ruby>が<ruby>製造<rt>せいぞう</rt></ruby><ruby>工程<rt>こうてい</rt></ruby>での<ruby>環境<rt>かんきょう</rt></ruby><ruby>負荷<rt>ふか</rt></ruby>を<ruby>減<rt>へ</rt></ruby>らす<ruby>取り組<rt>とりく</rt></ruby>みを<ruby>進<rt>すす</rt></ruby>めることはもちろん<ruby>重要<rt>じゅうよう</rt></ruby>だが、それを<ruby>後押<rt>あとお</rt></ruby>しするのは<ruby>消費<rt>しょうひ</rt></ruby><ruby>者<rt>しゃ</rt></ruby>の<ruby>選択<rt>せんたく</rt></ruby>にほかならない。<ruby>生産<rt>せいさん</rt></ruby><ruby>者<rt>しゃ</rt></ruby>の<ruby>誠実<rt>せいじつ</rt></ruby>な<ruby>努力<rt>どりょく</rt></ruby>と、<ruby>消費<rt>しょうひ</rt></ruby><ruby>者<rt>しゃ</rt></ruby>が<ruby>商品<rt>しょうひん</rt></ruby>の<ruby>背景<rt>はいけい</rt></ruby>に<ruby>目<rt>め</rt></ruby>を<ruby>向<rt>む</rt></ruby>ける<ruby>意識<rt>いしき</rt></ruby>の<ruby>両方<rt>りょうほう</rt></ruby>が<ruby>揃<rt>そろ</rt></ruby>ってこそ、<ruby>社会<rt>しゃかい</rt></ruby><ruby>全体<rt>ぜんたい</rt></ruby>が<ruby>変<rt>か</rt></ruby>わっていく。\\n\\n<ruby>問<rt>とい</rt></ruby>：<ruby>環境<rt>かんきょう</rt></ruby><ruby>保護<rt>ほご</rt></ruby>を<ruby>進<rt>すす</rt></ruby>める<ruby>上<rt>うえ</rt></ruby>で、<ruby>何<rt>なに</rt></ruby>が<ruby>有効<rt>ゆうこう</rt></ruby>と<ruby>述<rt>の</rt></ruby>べられているか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\n\n<ruby>私<rt>わたし</rt></ruby>たちが<ruby>日々<rt>ひび</rt></ruby><ruby>手<rt>て</rt></ruby>にする<ruby>製品<rt>せいひん</rt></ruby>がどのように<ruby>作<rt>つく</rt></ruby>られ、どこから<ruby>運<rt>はこ</rt></ruby>ばれてきたのかを<ruby>意識<rt>いしき</rt></ruby>することは、<ruby>環境<rt>かんきょう</rt></ruby><ruby>保護<rt>ほご</rt></ruby>の<ruby>第<rt>だい</rt></ruby><ruby>一歩<rt>いっぽ</rt></ruby>となる。<ruby>企業<rt>きぎょう</rt></ruby>が<ruby>製造<rt>せいぞう</rt></ruby><ruby>工程<rt>こうてい</rt></ruby>での<ruby>環境<rt>かんきょう</rt></ruby><ruby>負荷<rt>ふか</rt></ruby>を<ruby>減<rt>へ</rt></ruby>らす<ruby>取り組<rt>とりく</rt></ruby>みを<ruby>進<rt>すす</rt></ruby>めることはもちろん<ruby>重要<rt>じゅうよう</rt></ruby>だが、それを<ruby>後押<rt>あとお</rt></ruby>しするのは<ruby>消費<rt>しょうひ</rt></ruby><ruby>者<rt>しゃ</rt></ruby>の<ruby>選択<rt>せんたく</rt></ruby>にほかならない。<ruby>生産<rt>せいさん</rt></ruby><ruby>者<rt>しゃ</rt></ruby>の<ruby>誠実<rt>せいじつ</rt></ruby>な<ruby>努力<rt>どりょく</rt></ruby>と、<ruby>消費<rt>しょうひ</rt></ruby><ruby>者<rt>しゃ</rt></ruby>が<ruby>商品<rt>しょうひん</rt></ruby>の<ruby>背景<rt>はいけい</rt></ruby>に<ruby>目<rt>め</rt></ruby>を<ruby>向<rt>む</rt></ruby>ける<ruby>意識<rt>いしき</rt></ruby>の<ruby>両方<rt>りょうほう</rt></ruby>が<ruby>揃<rt>そろ</rt></ruby>ってこそ、<ruby>社会<rt>しゃかい</rt></ruby><ruby>全体<rt>ぜんたい</rt></ruby>が<ruby>変<rt>か</rt></ruby>わっていく。\n\n<ruby>問<rt>とい</rt></ruby>：<ruby>環境<rt>かんきょう</rt></ruby><ruby>保護<rt>ほご</rt></ruby>を<ruby>進<rt>すす</rt></ruby>める<ruby>上<rt>うえ</rt></ruby>で、<ruby>何<rt>なに</rt></ruby>が<ruby>有効<rt>ゆうこう</rt></ruby>と<ruby>述<rt>の</rt></ruby>べられているか。"
       },
       {
         "category": "grammar_form",
@@ -50201,7 +50201,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【科学技術倫理の現代的課題】\n遺伝子編集や自律型兵器など、科学技術の飛躍的進歩は倫理的判断を置き去りにする速度で進行している。科学の探求が常に善であるという素朴な前提を問い直し、人類社会全体の不可逆的な変容に対する先行的規制の枠組みを構築することが急務である。",
-        "question": "次の文章を読んで、後の問いに答えなさい。\\n\\n変化の激しいこれからの社会では、与えられた課題を正確に解く力だけでなく、自ら問いを立てて解決策を探る力が重視されている。だからといって、基礎的な知識の習得が不要になるわけではない。確かな基礎知識という土台があってこそ、自由な発想や議論が深まる。知識の習得と仲間との探究活動の両立を図ることが、これからの学びに求められている。\\n\\n問：これからの教育において、どのような学びが重要と述べられているか。",
+        "question": "次の文章を読んで、後の問いに答えなさい。\n\n変化の激しいこれからの社会では、与えられた課題を正確に解く力だけでなく、自ら問いを立てて解決策を探る力が重視されている。だからといって、基礎的な知識の習得が不要になるわけではない。確かな基礎知識という土台があってこそ、自由な発想や議論が深まる。知識の習得と仲間との探究活動の両立を図ることが、これからの学びに求められている。\n\n問：これからの教育において、どのような学びが重要と述べられているか。",
         "options": [
           "知識の詰め込みだけを行い、実践的な活動を一切省くこと。",
           "教科書を廃止し、試験も完全に撤廃すること。",
@@ -50213,7 +50213,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n1-g-0084",
         "level": "N1",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n<ruby>変化<rt>へんか</rt></ruby>の<ruby>激<rt>はげ</rt></ruby>しいこれからの<ruby>社会<rt>しゃかい</rt></ruby>では、<ruby>与<rt>あた</rt></ruby>えられた<ruby>課題<rt>かだい</rt></ruby>を<ruby>正確<rt>せいかく</rt></ruby>に<ruby>解<rt>と</rt></ruby>く<ruby>力<rt>ちから</rt></ruby>だけでなく、<ruby>自<rt>みずか</rt></ruby>ら<ruby>問<rt>と</rt></ruby>いを<ruby>立<rt>た</rt></ruby>てて<ruby>解決<rt>かいけつ</rt></ruby><ruby>策<rt>さく</rt></ruby>を<ruby>探<rt>さぐ</rt></ruby>る<ruby>力<rt>ちから</rt></ruby>が<ruby>重視<rt>じゅうし</rt></ruby>されている。だからといって、<ruby>基礎<rt>きそ</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>知識<rt>ちしき</rt></ruby>の<ruby>習得<rt>しゅうとく</rt></ruby>が<ruby>不要<rt>ふよう</rt></ruby>になるわけではない。<ruby>確<rt>たし</rt></ruby>かな<ruby>基礎<rt>きそ</rt></ruby><ruby>知識<rt>ちしき</rt></ruby>という<ruby>土台<rt>どだい</rt></ruby>があってこそ、<ruby>自由<rt>じゆう</rt></ruby>な<ruby>発想<rt>はっそう</rt></ruby>や<ruby>議論<rt>ぎろん</rt></ruby>が<ruby>深<rt>ふか</rt></ruby>まる。<ruby>知識<rt>ちしき</rt></ruby>の<ruby>習得<rt>しゅうとく</rt></ruby>と<ruby>仲間<rt>なかま</rt></ruby>との<ruby>探究<rt>たんきゅう</rt></ruby><ruby>活動<rt>かつどう</rt></ruby>の<ruby>両立<rt>りょうりつ</rt></ruby>を<ruby>図<rt>はか</rt></ruby>ることが、これからの<ruby>学<rt>まな</rt></ruby>びに<ruby>求<rt>もと</rt></ruby>められている。\\n\\n<ruby>問<rt>とい</rt></ruby>：これからの<ruby>教育<rt>きょういく</rt></ruby>において、どのような<ruby>学<rt>まな</rt></ruby>びが<ruby>重要<rt>じゅうよう</rt></ruby>と<ruby>述<rt>の</rt></ruby>べられているか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\n\n<ruby>変化<rt>へんか</rt></ruby>の<ruby>激<rt>はげ</rt></ruby>しいこれからの<ruby>社会<rt>しゃかい</rt></ruby>では、<ruby>与<rt>あた</rt></ruby>えられた<ruby>課題<rt>かだい</rt></ruby>を<ruby>正確<rt>せいかく</rt></ruby>に<ruby>解<rt>と</rt></ruby>く<ruby>力<rt>ちから</rt></ruby>だけでなく、<ruby>自<rt>みずか</rt></ruby>ら<ruby>問<rt>と</rt></ruby>いを<ruby>立<rt>た</rt></ruby>てて<ruby>解決<rt>かいけつ</rt></ruby><ruby>策<rt>さく</rt></ruby>を<ruby>探<rt>さぐ</rt></ruby>る<ruby>力<rt>ちから</rt></ruby>が<ruby>重視<rt>じゅうし</rt></ruby>されている。だからといって、<ruby>基礎<rt>きそ</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>知識<rt>ちしき</rt></ruby>の<ruby>習得<rt>しゅうとく</rt></ruby>が<ruby>不要<rt>ふよう</rt></ruby>になるわけではない。<ruby>確<rt>たし</rt></ruby>かな<ruby>基礎<rt>きそ</rt></ruby><ruby>知識<rt>ちしき</rt></ruby>という<ruby>土台<rt>どだい</rt></ruby>があってこそ、<ruby>自由<rt>じゆう</rt></ruby>な<ruby>発想<rt>はっそう</rt></ruby>や<ruby>議論<rt>ぎろん</rt></ruby>が<ruby>深<rt>ふか</rt></ruby>まる。<ruby>知識<rt>ちしき</rt></ruby>の<ruby>習得<rt>しゅうとく</rt></ruby>と<ruby>仲間<rt>なかま</rt></ruby>との<ruby>探究<rt>たんきゅう</rt></ruby><ruby>活動<rt>かつどう</rt></ruby>の<ruby>両立<rt>りょうりつ</rt></ruby>を<ruby>図<rt>はか</rt></ruby>ることが、これからの<ruby>学<rt>まな</rt></ruby>びに<ruby>求<rt>もと</rt></ruby>められている。\n\n<ruby>問<rt>とい</rt></ruby>：これからの<ruby>教育<rt>きょういく</rt></ruby>において、どのような<ruby>学<rt>まな</rt></ruby>びが<ruby>重要<rt>じゅうよう</rt></ruby>と<ruby>述<rt>の</rt></ruby>べられているか。"
       },
       {
         "category": "grammar_form",
@@ -50254,7 +50254,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【古典文学の普遍的価値】\n時代や文化を超えて読み継がれる古典は、その時代の特殊性を超えた人間の本質的な葛藤や美意識を内包している。目先の効率性や実用性が重視されがちな現代において、古典に立ち返ることは自己の思索を深める貴重な契機となり得る。",
-        "question": "次の文章を読んで、後の問いに答えなさい。\\n\\n各地に伝わる伝統工芸品には、長年にわたり磨かれてきた職人の技と美意識が息づいている。しかし、生活様式の変化とともに需要が減少している分野も少なくない。伝統の技を次の世代へつなぐためには、受け継がれてきた本質的な技法を大切に守りつつ、現代の暮らしに自然に溶け込む新たなデザインや用途を提案していく柔軟な姿勢が欠かせない。\\n\\n問：伝統工芸を次世代へ継承するために、何が有効と述べられているか。",
+        "question": "次の文章を読んで、後の問いに答えなさい。\n\n各地に伝わる伝統工芸品には、長年にわたり磨かれてきた職人の技と美意識が息づいている。しかし、生活様式の変化とともに需要が減少している分野も少なくない。伝統の技を次の世代へつなぐためには、受け継がれてきた本質的な技法を大切に守りつつ、現代の暮らしに自然に溶け込む新たなデザインや用途を提案していく柔軟な姿勢が欠かせない。\n\n問：伝統工芸を次世代へ継承するために、何が有効と述べられているか。",
         "options": [
           "伝統工芸の技術を秘密にして後継者を育てないこと。",
           "すべての工程を機械化し、手仕事をなくすこと。",
@@ -50266,7 +50266,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n1-g-0087",
         "level": "N1",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n<ruby>各地<rt>かくち</rt></ruby>に<ruby>伝<rt>つた</rt></ruby>わる<ruby>伝統<rt>でんとう</rt></ruby><ruby>工芸<rt>こうげい</rt></ruby><ruby>品<rt>ひん</rt></ruby>には、<ruby>長年<rt>ながねん</rt></ruby>にわたり<ruby>磨<rt>みが</rt></ruby>かれてきた<ruby>職人<rt>しょくにん</rt></ruby>の<ruby>技<rt>わざ</rt></ruby>と<ruby>美意識<rt>びいしき</rt></ruby>が<ruby>息<rt>いき</rt></ruby>づいている。しかし、<ruby>生活<rt>せいかつ</rt></ruby><ruby>様式<rt>ようしき</rt></ruby>の<ruby>変化<rt>へんか</rt></ruby>とともに<ruby>需要<rt>じゅよう</rt></ruby>が<ruby>減少<rt>げんしょう</rt></ruby>している<ruby>分野<rt>ぶんや</rt></ruby>も<ruby>少<rt>すく</rt></ruby>なくない。<ruby>伝統<rt>でんとう</rt></ruby>の<ruby>技<rt>わざ</rt></ruby>を<ruby>次<rt>つぎ</rt></ruby>の<ruby>世代<rt>せだい</rt></ruby>へつなぐためには、<ruby>受け継<rt>うけつ</rt></ruby>がれてきた<ruby>本質<rt>ほんしつ</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>技法<rt>ぎほう</rt></ruby>を<ruby>大切<rt>たいせつ</rt></ruby>に<ruby>守<rt>まも</rt></ruby>りつつ、<ruby>現代<rt>げんだい</rt></ruby>の<ruby>暮<rt>く</rt></ruby>らしに<ruby>自然<rt>しぜん</rt></ruby>に<ruby>溶け込<rt>とけこ</rt></ruby>む<ruby>新<rt>あら</rt></ruby>たなデザインや<ruby>用途<rt>ようと</rt></ruby>を<ruby>提案<rt>ていあん</rt></ruby>していく<ruby>柔軟<rt>じゅうなん</rt></ruby>な<ruby>姿勢<rt>しせい</rt></ruby>が<ruby>欠<rt>か</rt></ruby>かせない。\\n\\n<ruby>問<rt>とい</rt></ruby>：<ruby>伝統<rt>でんとう</rt></ruby><ruby>工芸<rt>こうげい</rt></ruby>を<ruby>次世代<rt>じせだい</rt></ruby>へ<ruby>継承<rt>けいしょう</rt></ruby>するために、<ruby>何<rt>なに</rt></ruby>が<ruby>有効<rt>ゆうこう</rt></ruby>と<ruby>述<rt>の</rt></ruby>べられているか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\n\n<ruby>各地<rt>かくち</rt></ruby>に<ruby>伝<rt>つた</rt></ruby>わる<ruby>伝統<rt>でんとう</rt></ruby><ruby>工芸<rt>こうげい</rt></ruby><ruby>品<rt>ひん</rt></ruby>には、<ruby>長年<rt>ながねん</rt></ruby>にわたり<ruby>磨<rt>みが</rt></ruby>かれてきた<ruby>職人<rt>しょくにん</rt></ruby>の<ruby>技<rt>わざ</rt></ruby>と<ruby>美意識<rt>びいしき</rt></ruby>が<ruby>息<rt>いき</rt></ruby>づいている。しかし、<ruby>生活<rt>せいかつ</rt></ruby><ruby>様式<rt>ようしき</rt></ruby>の<ruby>変化<rt>へんか</rt></ruby>とともに<ruby>需要<rt>じゅよう</rt></ruby>が<ruby>減少<rt>げんしょう</rt></ruby>している<ruby>分野<rt>ぶんや</rt></ruby>も<ruby>少<rt>すく</rt></ruby>なくない。<ruby>伝統<rt>でんとう</rt></ruby>の<ruby>技<rt>わざ</rt></ruby>を<ruby>次<rt>つぎ</rt></ruby>の<ruby>世代<rt>せだい</rt></ruby>へつなぐためには、<ruby>受け継<rt>うけつ</rt></ruby>がれてきた<ruby>本質<rt>ほんしつ</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>技法<rt>ぎほう</rt></ruby>を<ruby>大切<rt>たいせつ</rt></ruby>に<ruby>守<rt>まも</rt></ruby>りつつ、<ruby>現代<rt>げんだい</rt></ruby>の<ruby>暮<rt>く</rt></ruby>らしに<ruby>自然<rt>しぜん</rt></ruby>に<ruby>溶け込<rt>とけこ</rt></ruby>む<ruby>新<rt>あら</rt></ruby>たなデザインや<ruby>用途<rt>ようと</rt></ruby>を<ruby>提案<rt>ていあん</rt></ruby>していく<ruby>柔軟<rt>じゅうなん</rt></ruby>な<ruby>姿勢<rt>しせい</rt></ruby>が<ruby>欠<rt>か</rt></ruby>かせない。\n\n<ruby>問<rt>とい</rt></ruby>：<ruby>伝統<rt>でんとう</rt></ruby><ruby>工芸<rt>こうげい</rt></ruby>を<ruby>次世代<rt>じせだい</rt></ruby>へ<ruby>継承<rt>けいしょう</rt></ruby>するために、<ruby>何<rt>なに</rt></ruby>が<ruby>有効<rt>ゆうこう</rt></ruby>と<ruby>述<rt>の</rt></ruby>べられているか。"
       },
       {
         "category": "grammar_form",
@@ -50307,7 +50307,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【情報空間における主客の反転】\nアルゴリズムによる最適化が進んだ情報空間では、利用者が情報を主体的に選別しているようでいて、実際には提示される情報によって思考や行動が規定されている。フィルターバブルの中で確証バイアスが増幅される構図は、民主主義の根幹を揺るがしかねない。",
-        "question": "次の文章を読んで、後の問いに答えなさい。\\n\\n人生百年時代と言われる現代において、年齢を重ねても生きがいを持って暮らせる地域づくりが課題となっている。経験豊かなシニア世代がこれまで培ってきた知識や技能を社会で生かせる仕組みを整えるとともに、子どもや若者など世代を超えて気軽に交流できる居場所を増やすことが、地域全体の温かな活力を生み出す鍵となるだろう。\\n\\n問：これからの地域づくりについて、どのような取り組みが有効と述べられているか。",
+        "question": "次の文章を読んで、後の問いに答えなさい。\n\n人生百年時代と言われる現代において、年齢を重ねても生きがいを持って暮らせる地域づくりが課題となっている。経験豊かなシニア世代がこれまで培ってきた知識や技能を社会で生かせる仕組みを整えるとともに、子どもや若者など世代を超えて気軽に交流できる居場所を増やすことが、地域全体の温かな活力を生み出す鍵となるだろう。\n\n問：これからの地域づくりについて、どのような取り組みが有効と述べられているか。",
         "options": [
           "高齢者の社会参加を制限し、家庭内だけで過ごしてもらうこと。",
           "世代を超えた交流の場づくりと、経験を生かせる社会参加の仕組みを整えること。",
@@ -50319,7 +50319,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n1-g-0090",
         "level": "N1",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n<ruby>人生<rt>じんせい</rt></ruby><ruby>百<rt>ひゃく</rt></ruby><ruby>年<rt>ねん</rt></ruby><ruby>時代<rt>じだい</rt></ruby>と<ruby>言<rt>い</rt></ruby>われる<ruby>現代<rt>げんだい</rt></ruby>において、<ruby>年齢<rt>ねんれい</rt></ruby>を<ruby>重<rt>かさ</rt></ruby>ねても<ruby>生<rt>い</rt></ruby>きがいを<ruby>持<rt>も</rt></ruby>って<ruby>暮<rt>く</rt></ruby>らせる<ruby>地域<rt>ちいき</rt></ruby>づくりが<ruby>課題<rt>かだい</rt></ruby>となっている。<ruby>経験<rt>けいけん</rt></ruby><ruby>豊<rt>ゆた</rt></ruby>かなシニア<ruby>世代<rt>せだい</rt></ruby>がこれまで<ruby>培<rt>つちか</rt></ruby>ってきた<ruby>知識<rt>ちしき</rt></ruby>や<ruby>技能<rt>ぎのう</rt></ruby>を<ruby>社会<rt>しゃかい</rt></ruby>で<ruby>生<rt>い</rt></ruby>かせる<ruby>仕組<rt>しく</rt></ruby>みを<ruby>整<rt>ととの</rt></ruby>えるとともに、<ruby>子<rt>こ</rt></ruby>どもや<ruby>若者<rt>わかもの</rt></ruby>など<ruby>世代<rt>せだい</rt></ruby>を<ruby>超<rt>こ</rt></ruby>えて<ruby>気軽<rt>きがる</rt></ruby>に<ruby>交流<rt>こうりゅう</rt></ruby>できる<ruby>居場所<rt>いばしょ</rt></ruby>を<ruby>増<rt>ふ</rt></ruby>やすことが、<ruby>地域<rt>ちいき</rt></ruby><ruby>全体<rt>ぜんたい</rt></ruby>の<ruby>温<rt>あたた</rt></ruby>かな<ruby>活力<rt>かつりょく</rt></ruby>を<ruby>生み出<rt>うみだ</rt></ruby>す<ruby>鍵<rt>かぎ</rt></ruby>となるだろう。\\n\\n<ruby>問<rt>とい</rt></ruby>：これからの<ruby>地域<rt>ちいき</rt></ruby>づくりについて、どのような<ruby>取り組<rt>とりく</rt></ruby>みが<ruby>有効<rt>ゆうこう</rt></ruby>と<ruby>述<rt>の</rt></ruby>べられているか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\n\n<ruby>人生<rt>じんせい</rt></ruby><ruby>百<rt>ひゃく</rt></ruby><ruby>年<rt>ねん</rt></ruby><ruby>時代<rt>じだい</rt></ruby>と<ruby>言<rt>い</rt></ruby>われる<ruby>現代<rt>げんだい</rt></ruby>において、<ruby>年齢<rt>ねんれい</rt></ruby>を<ruby>重<rt>かさ</rt></ruby>ねても<ruby>生<rt>い</rt></ruby>きがいを<ruby>持<rt>も</rt></ruby>って<ruby>暮<rt>く</rt></ruby>らせる<ruby>地域<rt>ちいき</rt></ruby>づくりが<ruby>課題<rt>かだい</rt></ruby>となっている。<ruby>経験<rt>けいけん</rt></ruby><ruby>豊<rt>ゆた</rt></ruby>かなシニア<ruby>世代<rt>せだい</rt></ruby>がこれまで<ruby>培<rt>つちか</rt></ruby>ってきた<ruby>知識<rt>ちしき</rt></ruby>や<ruby>技能<rt>ぎのう</rt></ruby>を<ruby>社会<rt>しゃかい</rt></ruby>で<ruby>生<rt>い</rt></ruby>かせる<ruby>仕組<rt>しく</rt></ruby>みを<ruby>整<rt>ととの</rt></ruby>えるとともに、<ruby>子<rt>こ</rt></ruby>どもや<ruby>若者<rt>わかもの</rt></ruby>など<ruby>世代<rt>せだい</rt></ruby>を<ruby>超<rt>こ</rt></ruby>えて<ruby>気軽<rt>きがる</rt></ruby>に<ruby>交流<rt>こうりゅう</rt></ruby>できる<ruby>居場所<rt>いばしょ</rt></ruby>を<ruby>増<rt>ふ</rt></ruby>やすことが、<ruby>地域<rt>ちいき</rt></ruby><ruby>全体<rt>ぜんたい</rt></ruby>の<ruby>温<rt>あたた</rt></ruby>かな<ruby>活力<rt>かつりょく</rt></ruby>を<ruby>生み出<rt>うみだ</rt></ruby>す<ruby>鍵<rt>かぎ</rt></ruby>となるだろう。\n\n<ruby>問<rt>とい</rt></ruby>：これからの<ruby>地域<rt>ちいき</rt></ruby>づくりについて、どのような<ruby>取り組<rt>とりく</rt></ruby>みが<ruby>有効<rt>ゆうこう</rt></ruby>と<ruby>述<rt>の</rt></ruby>べられているか。"
       },
       {
         "category": "grammar_form",
@@ -50360,7 +50360,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【言語と認識の相対性】\n我々が思考する際、母語が持つ概念の枠組みに無意識のうちに規定されているという説は古くから議論されてきた。色彩の分類や時間の空間的把握において、言語間の相違が世界認識の差異を生み出す契機となることは極めて示唆的である。",
-        "question": "次の文章を読んで、後の問いに答えなさい。\\n\\n商品企画やまちづくりの現場では、客観的なデータ分析によってニーズを正確に把握することが成功の土台となる。しかし、数字だけを追いかけていては、人々の心を動かす魅力的な提案は生まれにくい。データに基づく冷静な分析力と、使う人の喜びや悩みを思い描く温かな共感力の双方を大切にすることで、本当に価値ある企画が形になる。\\n\\n問：魅力ある企画を生み出すために、何が重要と述べられているか。",
+        "question": "次の文章を読んで、後の問いに答えなさい。\n\n商品企画やまちづくりの現場では、客観的なデータ分析によってニーズを正確に把握することが成功の土台となる。しかし、数字だけを追いかけていては、人々の心を動かす魅力的な提案は生まれにくい。データに基づく冷静な分析力と、使う人の喜びや悩みを思い描く温かな共感力の双方を大切にすることで、本当に価値ある企画が形になる。\n\n問：魅力ある企画を生み出すために、何が重要と述べられているか。",
         "options": [
           "データに基づく分析力と、人々の心に響く共感力の双方を大切にすること。",
           "数値化できる情報だけを採用し、現場の声を無視すること。",
@@ -50372,7 +50372,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n1-g-0093",
         "level": "N1",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n<ruby>商品<rt>しょうひん</rt></ruby><ruby>企画<rt>きかく</rt></ruby>やまちづくりの<ruby>現場<rt>げんば</rt></ruby>では、<ruby>客観<rt>きゃっかん</rt></ruby><ruby>的<rt>てき</rt></ruby>なデータ<ruby>分析<rt>ぶんせき</rt></ruby>によってニーズを<ruby>正確<rt>せいかく</rt></ruby>に<ruby>把握<rt>はあく</rt></ruby>することが<ruby>成功<rt>せいこう</rt></ruby>の<ruby>土台<rt>どだい</rt></ruby>となる。しかし、<ruby>数字<rt>すうじ</rt></ruby>だけを<ruby>追<rt>お</rt></ruby>いかけていては、<ruby>人々<rt>ひとびと</rt></ruby>の<ruby>心<rt>こころ</rt></ruby>を<ruby>動<rt>うご</rt></ruby>かす<ruby>魅力<rt>みりょく</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>提案<rt>ていあん</rt></ruby>は<ruby>生<rt>う</rt></ruby>まれにくい。データに<ruby>基<rt>もと</rt></ruby>づく<ruby>冷静<rt>れいせい</rt></ruby>な<ruby>分析<rt>ぶんせき</rt></ruby><ruby>力<rt>りょく</rt></ruby>と、<ruby>使<rt>つか</rt></ruby>う<ruby>人<rt>ひと</rt></ruby>の<ruby>喜<rt>よろこ</rt></ruby>びや<ruby>悩<rt>なや</rt></ruby>みを<ruby>思い描<rt>おもいえが</rt></ruby>く<ruby>温<rt>あたた</rt></ruby>かな<ruby>共感<rt>きょうかん</rt></ruby><ruby>力<rt>りょく</rt></ruby>の<ruby>双方<rt>そうほう</rt></ruby>を<ruby>大切<rt>たいせつ</rt></ruby>にすることで、<ruby>本当<rt>ほんとう</rt></ruby>に<ruby>価値<rt>かち</rt></ruby>ある<ruby>企画<rt>きかく</rt></ruby>が<ruby>形<rt>かたち</rt></ruby>になる。\\n\\n<ruby>問<rt>とい</rt></ruby>：<ruby>魅力<rt>みりょく</rt></ruby>ある<ruby>企画<rt>きかく</rt></ruby>を<ruby>生み出<rt>うみだ</rt></ruby>すために、<ruby>何<rt>なに</rt></ruby>が<ruby>重要<rt>じゅうよう</rt></ruby>と<ruby>述<rt>の</rt></ruby>べられているか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\n\n<ruby>商品<rt>しょうひん</rt></ruby><ruby>企画<rt>きかく</rt></ruby>やまちづくりの<ruby>現場<rt>げんば</rt></ruby>では、<ruby>客観<rt>きゃっかん</rt></ruby><ruby>的<rt>てき</rt></ruby>なデータ<ruby>分析<rt>ぶんせき</rt></ruby>によってニーズを<ruby>正確<rt>せいかく</rt></ruby>に<ruby>把握<rt>はあく</rt></ruby>することが<ruby>成功<rt>せいこう</rt></ruby>の<ruby>土台<rt>どだい</rt></ruby>となる。しかし、<ruby>数字<rt>すうじ</rt></ruby>だけを<ruby>追<rt>お</rt></ruby>いかけていては、<ruby>人々<rt>ひとびと</rt></ruby>の<ruby>心<rt>こころ</rt></ruby>を<ruby>動<rt>うご</rt></ruby>かす<ruby>魅力<rt>みりょく</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>提案<rt>ていあん</rt></ruby>は<ruby>生<rt>う</rt></ruby>まれにくい。データに<ruby>基<rt>もと</rt></ruby>づく<ruby>冷静<rt>れいせい</rt></ruby>な<ruby>分析<rt>ぶんせき</rt></ruby><ruby>力<rt>りょく</rt></ruby>と、<ruby>使<rt>つか</rt></ruby>う<ruby>人<rt>ひと</rt></ruby>の<ruby>喜<rt>よろこ</rt></ruby>びや<ruby>悩<rt>なや</rt></ruby>みを<ruby>思い描<rt>おもいえが</rt></ruby>く<ruby>温<rt>あたた</rt></ruby>かな<ruby>共感<rt>きょうかん</rt></ruby><ruby>力<rt>りょく</rt></ruby>の<ruby>双方<rt>そうほう</rt></ruby>を<ruby>大切<rt>たいせつ</rt></ruby>にすることで、<ruby>本当<rt>ほんとう</rt></ruby>に<ruby>価値<rt>かち</rt></ruby>ある<ruby>企画<rt>きかく</rt></ruby>が<ruby>形<rt>かたち</rt></ruby>になる。\n\n<ruby>問<rt>とい</rt></ruby>：<ruby>魅力<rt>みりょく</rt></ruby>ある<ruby>企画<rt>きかく</rt></ruby>を<ruby>生み出<rt>うみだ</rt></ruby>すために、<ruby>何<rt>なに</rt></ruby>が<ruby>重要<rt>じゅうよう</rt></ruby>と<ruby>述<rt>の</rt></ruby>べられているか。"
       },
       {
         "category": "grammar_form",
@@ -50413,7 +50413,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【科学技術倫理の現代的課題】\n遺伝子編集や自律型兵器など、科学技術の飛躍的進歩は倫理的判断を置き去りにする速度で進行している。科学の探求が常に善であるという素朴な前提を問い直し、人類社会全体の不可逆的な変容に対する先行的規制の枠組みを構築することが急務である。",
-        "question": "次の文章を読んで、後の問いに答えなさい。\\n\\nスポーツは競技として記録を競うだけでなく、心身の健康を保ち、地域の仲間とのつながりを深める大切な機会でもある。多くの人が生涯にわたって運動に親しむためには、歩道や公園など身近な運動環境を整えるとともに、年齢や体力に関わらず誰もが楽しく参加できるイベントや教室の仕組みを広げることが効果的である。\\n\\n問：誰もが運動に親しめる社会を作るために、何が有効と述べられているか。",
+        "question": "次の文章を読んで、後の問いに答えなさい。\n\nスポーツは競技として記録を競うだけでなく、心身の健康を保ち、地域の仲間とのつながりを深める大切な機会でもある。多くの人が生涯にわたって運動に親しむためには、歩道や公園など身近な運動環境を整えるとともに、年齢や体力に関わらず誰もが楽しく参加できるイベントや教室の仕組みを広げることが効果的である。\n\n問：誰もが運動に親しめる社会を作るために、何が有効と述べられているか。",
         "options": [
           "スポーツの競技成績だけを追求し、楽しむ心を軽視すること。",
           "運動施設を有料会員のみに限定すること。",
@@ -50425,7 +50425,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n1-g-0096",
         "level": "N1",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\nスポーツは<ruby>競技<rt>きょうぎ</rt></ruby>として<ruby>記録<rt>きろく</rt></ruby>を<ruby>競<rt>きそ</rt></ruby>うだけでなく、<ruby>心身<rt>しんしん</rt></ruby>の<ruby>健康<rt>けんこう</rt></ruby>を<ruby>保<rt>たも</rt></ruby>ち、<ruby>地域<rt>ちいき</rt></ruby>の<ruby>仲間<rt>なかま</rt></ruby>とのつながりを<ruby>深<rt>ふか</rt></ruby>める<ruby>大切<rt>たいせつ</rt></ruby>な<ruby>機会<rt>きかい</rt></ruby>でもある。<ruby>多<rt>おお</rt></ruby>くの<ruby>人<rt>ひと</rt></ruby>が<ruby>生涯<rt>しょうがい</rt></ruby>にわたって<ruby>運動<rt>うんどう</rt></ruby>に<ruby>親<rt>した</rt></ruby>しむためには、<ruby>歩道<rt>ほどう</rt></ruby>や<ruby>公園<rt>こうえん</rt></ruby>など<ruby>身近<rt>みぢか</rt></ruby>な<ruby>運動<rt>うんどう</rt></ruby><ruby>環境<rt>かんきょう</rt></ruby>を<ruby>整<rt>ととの</rt></ruby>えるとともに、<ruby>年齢<rt>ねんれい</rt></ruby>や<ruby>体力<rt>たいりょく</rt></ruby>に<ruby>関<rt>かか</rt></ruby>わらず<ruby>誰<rt>だれ</rt></ruby>もが<ruby>楽<rt>たの</rt></ruby>しく<ruby>参加<rt>さんか</rt></ruby>できるイベントや<ruby>教室<rt>きょうしつ</rt></ruby>の<ruby>仕組<rt>しく</rt></ruby>みを<ruby>広<rt>ひろ</rt></ruby>げることが<ruby>効果<rt>こうか</rt></ruby><ruby>的<rt>てき</rt></ruby>である。\\n\\n<ruby>問<rt>とい</rt></ruby>：<ruby>誰<rt>だれ</rt></ruby>もが<ruby>運動<rt>うんどう</rt></ruby>に<ruby>親<rt>した</rt></ruby>しめる<ruby>社会<rt>しゃかい</rt></ruby>を<ruby>作<rt>つく</rt></ruby>るために、<ruby>何<rt>なに</rt></ruby>が<ruby>有効<rt>ゆうこう</rt></ruby>と<ruby>述<rt>の</rt></ruby>べられているか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\n\nスポーツは<ruby>競技<rt>きょうぎ</rt></ruby>として<ruby>記録<rt>きろく</rt></ruby>を<ruby>競<rt>きそ</rt></ruby>うだけでなく、<ruby>心身<rt>しんしん</rt></ruby>の<ruby>健康<rt>けんこう</rt></ruby>を<ruby>保<rt>たも</rt></ruby>ち、<ruby>地域<rt>ちいき</rt></ruby>の<ruby>仲間<rt>なかま</rt></ruby>とのつながりを<ruby>深<rt>ふか</rt></ruby>める<ruby>大切<rt>たいせつ</rt></ruby>な<ruby>機会<rt>きかい</rt></ruby>でもある。<ruby>多<rt>おお</rt></ruby>くの<ruby>人<rt>ひと</rt></ruby>が<ruby>生涯<rt>しょうがい</rt></ruby>にわたって<ruby>運動<rt>うんどう</rt></ruby>に<ruby>親<rt>した</rt></ruby>しむためには、<ruby>歩道<rt>ほどう</rt></ruby>や<ruby>公園<rt>こうえん</rt></ruby>など<ruby>身近<rt>みぢか</rt></ruby>な<ruby>運動<rt>うんどう</rt></ruby><ruby>環境<rt>かんきょう</rt></ruby>を<ruby>整<rt>ととの</rt></ruby>えるとともに、<ruby>年齢<rt>ねんれい</rt></ruby>や<ruby>体力<rt>たいりょく</rt></ruby>に<ruby>関<rt>かか</rt></ruby>わらず<ruby>誰<rt>だれ</rt></ruby>もが<ruby>楽<rt>たの</rt></ruby>しく<ruby>参加<rt>さんか</rt></ruby>できるイベントや<ruby>教室<rt>きょうしつ</rt></ruby>の<ruby>仕組<rt>しく</rt></ruby>みを<ruby>広<rt>ひろ</rt></ruby>げることが<ruby>効果<rt>こうか</rt></ruby><ruby>的<rt>てき</rt></ruby>である。\n\n<ruby>問<rt>とい</rt></ruby>：<ruby>誰<rt>だれ</rt></ruby>もが<ruby>運動<rt>うんどう</rt></ruby>に<ruby>親<rt>した</rt></ruby>しめる<ruby>社会<rt>しゃかい</rt></ruby>を<ruby>作<rt>つく</rt></ruby>るために、<ruby>何<rt>なに</rt></ruby>が<ruby>有効<rt>ゆうこう</rt></ruby>と<ruby>述<rt>の</rt></ruby>べられているか。"
       },
       {
         "category": "grammar_form",
@@ -50466,7 +50466,7 @@ window.JLPT_QUESTIONS_DATA = {
         "category": "reading_comprehension",
         "categoryJa": "読解演習",
         "passage": "【古典文学の普遍的価値】\n時代や文化を超えて読み継がれる古典は、その時代の特殊性を超えた人間の本質的な葛藤や美意識を内包している。目先の効率性や実用性が重視されがちな現代において、古典に立ち返ることは自己の思索を深める貴重な契機となり得る。",
-        "question": "次の文章を読んで、後の問いに答えなさい。\\n\\n日本の四季折々の伝統行事には、自然の恵みへの感謝や家族の健康を願う先人の知恵が込められている。しかし、忙しい現代社会において、昔ながらの形式をすべてそのまま維持するのは難しい場合も多い。行事の根底にある意味や想いを大切に受け継ぎながら、現代の暮らしに合わせて無理なく楽しめる形へと工夫していくことが、文化を未来へつなぐ鍵となる。\\n\\n問：現代において伝統行事を継承するために、どのような姿勢が有効と述べられているか。",
+        "question": "次の文章を読んで、後の問いに答えなさい。\n\n日本の四季折々の伝統行事には、自然の恵みへの感謝や家族の健康を願う先人の知恵が込められている。しかし、忙しい現代社会において、昔ながらの形式をすべてそのまま維持するのは難しい場合も多い。行事の根底にある意味や想いを大切に受け継ぎながら、現代の暮らしに合わせて無理なく楽しめる形へと工夫していくことが、文化を未来へつなぐ鍵となる。\n\n問：現代において伝統行事を継承するために、どのような姿勢が有効と述べられているか。",
         "options": [
           "季節の行事をすべて廃止し、効率的な生活のみを目指すこと。",
           "古い習慣をそのまま強制し、現代の事情を考慮しないこと。",
@@ -50478,7 +50478,7 @@ window.JLPT_QUESTIONS_DATA = {
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n1-g-0099",
         "level": "N1",
-        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\\n\\n<ruby>日本<rt>にほん</rt></ruby>の<ruby>四季<rt>しき</rt></ruby><ruby>折々<rt>おりおり</rt></ruby>の<ruby>伝統<rt>でんとう</rt></ruby><ruby>行事<rt>ぎょうじ</rt></ruby>には、<ruby>自然<rt>しぜん</rt></ruby>の<ruby>恵<rt>めぐ</rt></ruby>みへの<ruby>感謝<rt>かんしゃ</rt></ruby>や<ruby>家族<rt>かぞく</rt></ruby>の<ruby>健康<rt>けんこう</rt></ruby>を<ruby>願<rt>ねが</rt></ruby>う<ruby>先人<rt>せんじん</rt></ruby>の<ruby>知恵<rt>ちえ</rt></ruby>が<ruby>込<rt>こ</rt></ruby>められている。しかし、<ruby>忙<rt>いそが</rt></ruby>しい<ruby>現代<rt>げんだい</rt></ruby><ruby>社会<rt>しゃかい</rt></ruby>において、<ruby>昔<rt>むかし</rt></ruby>ながらの<ruby>形式<rt>けいしき</rt></ruby>をすべてそのまま<ruby>維持<rt>いじ</rt></ruby>するのは<ruby>難<rt>むずか</rt></ruby>しい<ruby>場合<rt>ばあい</rt></ruby>も<ruby>多<rt>おお</rt></ruby>い。<ruby>行事<rt>ぎょうじ</rt></ruby>の<ruby>根底<rt>こんてい</rt></ruby>にある<ruby>意味<rt>いみ</rt></ruby>や<ruby>想<rt>おも</rt></ruby>いを<ruby>大切<rt>たいせつ</rt></ruby>に<ruby>受け継<rt>うけつ</rt></ruby>ぎながら、<ruby>現代<rt>げんだい</rt></ruby>の<ruby>暮<rt>く</rt></ruby>らしに<ruby>合<rt>あ</rt></ruby>わせて<ruby>無理<rt>むり</rt></ruby>なく<ruby>楽<rt>たの</rt></ruby>しめる<ruby>形<rt>かたち</rt></ruby>へと<ruby>工夫<rt>くふう</rt></ruby>していくことが、<ruby>文化<rt>ぶんか</rt></ruby>を<ruby>未来<rt>みらい</rt></ruby>へつなぐ<ruby>鍵<rt>かぎ</rt></ruby>となる。\\n\\n<ruby>問<rt>とい</rt></ruby>：<ruby>現代<rt>げんだい</rt></ruby>において<ruby>伝統<rt>でんとう</rt></ruby><ruby>行事<rt>ぎょうじ</rt></ruby>を<ruby>継承<rt>けいしょう</rt></ruby>するために、どのような<ruby>姿勢<rt>しせい</rt></ruby>が<ruby>有効<rt>ゆうこう</rt></ruby>と<ruby>述<rt>の</rt></ruby>べられているか。"
+        "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>後<rt>ご</rt></ruby>の<ruby>問<rt>と</rt></ruby>いに<ruby>答<rt>こた</rt></ruby>えなさい。\n\n<ruby>日本<rt>にほん</rt></ruby>の<ruby>四季<rt>しき</rt></ruby><ruby>折々<rt>おりおり</rt></ruby>の<ruby>伝統<rt>でんとう</rt></ruby><ruby>行事<rt>ぎょうじ</rt></ruby>には、<ruby>自然<rt>しぜん</rt></ruby>の<ruby>恵<rt>めぐ</rt></ruby>みへの<ruby>感謝<rt>かんしゃ</rt></ruby>や<ruby>家族<rt>かぞく</rt></ruby>の<ruby>健康<rt>けんこう</rt></ruby>を<ruby>願<rt>ねが</rt></ruby>う<ruby>先人<rt>せんじん</rt></ruby>の<ruby>知恵<rt>ちえ</rt></ruby>が<ruby>込<rt>こ</rt></ruby>められている。しかし、<ruby>忙<rt>いそが</rt></ruby>しい<ruby>現代<rt>げんだい</rt></ruby><ruby>社会<rt>しゃかい</rt></ruby>において、<ruby>昔<rt>むかし</rt></ruby>ながらの<ruby>形式<rt>けいしき</rt></ruby>をすべてそのまま<ruby>維持<rt>いじ</rt></ruby>するのは<ruby>難<rt>むずか</rt></ruby>しい<ruby>場合<rt>ばあい</rt></ruby>も<ruby>多<rt>おお</rt></ruby>い。<ruby>行事<rt>ぎょうじ</rt></ruby>の<ruby>根底<rt>こんてい</rt></ruby>にある<ruby>意味<rt>いみ</rt></ruby>や<ruby>想<rt>おも</rt></ruby>いを<ruby>大切<rt>たいせつ</rt></ruby>に<ruby>受け継<rt>うけつ</rt></ruby>ぎながら、<ruby>現代<rt>げんだい</rt></ruby>の<ruby>暮<rt>く</rt></ruby>らしに<ruby>合<rt>あ</rt></ruby>わせて<ruby>無理<rt>むり</rt></ruby>なく<ruby>楽<rt>たの</rt></ruby>しめる<ruby>形<rt>かたち</rt></ruby>へと<ruby>工夫<rt>くふう</rt></ruby>していくことが、<ruby>文化<rt>ぶんか</rt></ruby>を<ruby>未来<rt>みらい</rt></ruby>へつなぐ<ruby>鍵<rt>かぎ</rt></ruby>となる。\n\n<ruby>問<rt>とい</rt></ruby>：<ruby>現代<rt>げんだい</rt></ruby>において<ruby>伝統<rt>でんとう</rt></ruby><ruby>行事<rt>ぎょうじ</rt></ruby>を<ruby>継承<rt>けいしょう</rt></ruby>するために、どのような<ruby>姿勢<rt>しせい</rt></ruby>が<ruby>有効<rt>ゆうこう</rt></ruby>と<ruby>述<rt>の</rt></ruby>べられているか。"
       },
       {
         "category": "grammar_form",
@@ -50527,7 +50527,7 @@ window.JLPT_QUESTIONS_DATA = {
           "すべての活動を停止し、以前の生活様式に逆戻りすること。"
         ],
         "correct": 1,
-        "explanation": "文章全体の趣旨および論理構成から、正解は【3】です。技術的な革新と個人の意識改革を両輪として進めること。",
+        "explanation": "文章全体の趣旨および論理構成から、正解は「技術的な革新と個人の意識改革を両輪として進めること。」です。",
         "translationEn": "Reading comprehension: Correct answer is option 3.",
         "id": "n1-g-0102",
         "level": "N1",

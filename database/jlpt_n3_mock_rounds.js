@@ -300,8 +300,8 @@ window.JLPT_N3_MOCK_ROUNDS = {
         "subsectionId": "s1_m1",
         "category": "漢字読み",
         "qNum": 5,
-        "title": "困っている友人に暖かい言葉を<u>掛け</u>た。",
-        "titleRuby": "<ruby>困<rt>こま</rt></ruby>っている<ruby>友人<rt>ゆうじん</rt></ruby>に<ruby>暖<rt>あたた</rt></ruby>かい<ruby>言葉<rt>ことば</rt></ruby>を<u><ruby>掛<rt>か</rt></ruby>け</u>た。",
+        "title": "困っている友人に温かい言葉を<u>掛け</u>た。",
+        "titleRuby": "<ruby>困<rt>こま</rt></ruby>っている<ruby>友人<rt>ゆうじん</rt></ruby>に<ruby>温<rt>あたた</rt></ruby>かい<ruby>言葉<rt>ことば</rt></ruby>を<u><ruby>掛<rt>か</rt></ruby>け</u>た。",
         "options": [
           "かけ",
           "がけ",
@@ -1308,8 +1308,8 @@ window.JLPT_N3_MOCK_ROUNDS = {
         "subsectionId": "s2_m1",
         "category": "文法形式の判断",
         "qNum": 47,
-        "title": "冬になると空気が乾燥して、のどが痛くなり（<span class='jlpt-underline-blank'></span>）ので気をつけています。",
-        "titleRuby": "<ruby>冬<rt>ふゆ</rt></ruby>になると<ruby>空気<rt>くうき</rt></ruby>が<ruby>乾燥<rt>かんそう</rt></ruby>して、のどが<ruby>痛<rt>いた</rt></ruby>くなり（<span class='jlpt-underline-blank'></span>）ので<ruby>気<rt>き</rt></ruby>をつけています。",
+        "title": "冬になると空気が乾燥して、のどが痛くなり（<span class='jlpt-underline-blank'></span>）から気をつけています。",
+        "titleRuby": "<ruby>冬<rt>ふゆ</rt></ruby>になると<ruby>空気<rt>くうき</rt></ruby>が<ruby>乾燥<rt>かんそう</rt></ruby>して、のどが<ruby>痛<rt>いた</rt></ruby>くなり（<span class='jlpt-underline-blank'></span>）から<ruby>気<rt>き</rt></ruby>をつけています。",
         "options": [
           "っぽい",
           "かけだ",
@@ -1473,7 +1473,7 @@ window.JLPT_N3_MOCK_ROUNDS = {
         ],
         "correctIndex": 2,
         "weight": 2.0,
-        "explanation": "正しい語順は「健康を維持するためには、【栄養のバランスが】【とれた食事だけでなく】【十分な睡眠も】【毎日の生活に】欠かせません。」です。★（2番目）に入るのは「とれた食事だけでなく」です。"
+        "explanation": "正しい語順は「健康を維持するためには、【栄養のバランスが】【とれた食事だけでなく】【十分な睡眠を】【とることも】欠かせません。」です。★（2番目）に入るのは「とれた食事だけでなく」です。"
       },
       {
         "id": 54,
@@ -2122,8 +2122,8 @@ window.JLPT_N3_MOCK_ROUNDS = {
         "audioUrl": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/mock_n3/n3_m01_q77.mp3",
         "title": "女の人は 先輩の 結婚祝いに なにを 贈る ことに しましたか。",
         "titleRuby": "<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は <ruby>先輩<rt>せんぱい</rt></ruby>の <ruby>結婚<rt>けっこん</rt></ruby><ruby>祝<rt>いわ</rt></ruby>いに なにを <ruby>贈<rt>おく</rt></ruby>る ことに しましたか。",
-        "script": "女の人：ねえ、来月 結婚する 渡辺先輩への お祝い、なにが いいかな。コーヒーメーカーに しようかと 思って いるんだけど。\n男の人：コーヒーメーカーは もう ほかの グループの 人たちが 贈るって 聞いたよ。\n女の人：え、そうなんだ。じゃあ、ペアの ワイングラスか、少しいい バスタオルの セットは どうかな。\n男の人：グラスは 割れる ことも あるし、毎日 つかえる タオルの セットの ほうが 喜ばれるんじゃ ないかな。\n女の人：そうだね。じゃあ、デパートで タオルの セットを 選んで くるよ。。",
-        "scriptRuby": "<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：ねえ、<ruby>来月<rt>らいげつ</rt></ruby> <ruby>結婚<rt>けっこん</rt></ruby>する <ruby>渡辺<rt>わたなべ</rt></ruby><ruby>先輩<rt>せんぱい</rt></ruby>への お<ruby>祝<rt>いわ</rt></ruby>い、なにが いいかな。コーヒーメーカーに しようかと <ruby>思<rt>おも</rt></ruby>って いるんだけど。\n<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：コーヒーメーカーは もう ほかの グループの <ruby>人<rt>ひと</rt></ruby>たちが <ruby>贈<rt>おく</rt></ruby>るって <ruby>聞<rt>き</rt></ruby>いたよ。\n<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：え、そうなんだ。じゃあ、ペアの ワイングラスか、<ruby>少<rt>すこ</rt></ruby>しいい バスタオルの セットは どうかな。\n<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：グラスは <ruby>割<rt>わ</rt></ruby>れる ことも あるし、<ruby>毎日<rt>まいにち</rt></ruby> つかえる タオルの セットの ほうが <ruby>喜<rt>よろこ</rt></ruby>ばれるんじゃ ないかな。\n<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：そうだね。じゃあ、デパートで タオルの セットを <ruby>選<rt>えら</rt></ruby>んで くるよ。。",
+        "script": "女の人：ねえ、来月 結婚する 渡辺先輩への お祝い、なにが いいかな。コーヒーメーカーに しようかと 思って いるんだけど。\n男の人：コーヒーメーカーは もう ほかの グループの 人たちが 贈るって 聞いたよ。\n女の人：え、そうなんだ。じゃあ、ペアの ワイングラスか、少しいい バスタオルの セットは どうかな。\n男の人：グラスは 割れる ことも あるし、毎日 つかえる タオルの セットの ほうが 喜ばれるんじゃ ないかな。\n女の人：そうだね。じゃあ、デパートで タオルの セットを 選んで くるよ。",
+        "scriptRuby": "<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：ねえ、<ruby>来月<rt>らいげつ</rt></ruby> <ruby>結婚<rt>けっこん</rt></ruby>する <ruby>渡辺<rt>わたなべ</rt></ruby><ruby>先輩<rt>せんぱい</rt></ruby>への お<ruby>祝<rt>いわ</rt></ruby>い、なにが いいかな。コーヒーメーカーに しようかと <ruby>思<rt>おも</rt></ruby>って いるんだけど。\n<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：コーヒーメーカーは もう ほかの グループの <ruby>人<rt>ひと</rt></ruby>たちが <ruby>贈<rt>おく</rt></ruby>るって <ruby>聞<rt>き</rt></ruby>いたよ。\n<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：え、そうなんだ。じゃあ、ペアの ワイングラスか、<ruby>少<rt>すこ</rt></ruby>しいい バスタオルの セットは どうかな。\n<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：グラスは <ruby>割<rt>わ</rt></ruby>れる ことも あるし、<ruby>毎日<rt>まいにち</rt></ruby> つかえる タオルの セットの ほうが <ruby>喜<rt>よろこ</rt></ruby>ばれるんじゃ ないかな。\n<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：そうだね。じゃあ、デパートで タオルの セットを <ruby>選<rt>えら</rt></ruby>んで くるよ。",
         "options": [
           "コーヒーメーカー",
           "ペアの ワイングラス",
@@ -4289,7 +4289,7 @@ window.JLPT_N3_MOCK_ROUNDS = {
         ],
         "correctIndex": 1,
         "weight": 2.0,
-        "explanation": "正しい語順は「せっかく早起きして有名なパン屋へ行ったのに、【ちょうど】【私の前の人で】【一番人気のパンが】【売り切れてしまい】がっかりした。」です。★（2番目）に入るのは「私の前の人で」です。"
+        "explanation": "正しい語順は「せっかく早起きして有名なパン屋へ行ったのに、【私の】【目の前で】【売り切れて】【しまい】がっかりした。」です。★（2番目）に入るのは「目の前で」です。"
       },
       {
         "id": 53,
@@ -4950,7 +4950,7 @@ window.JLPT_N3_MOCK_ROUNDS = {
         ],
         "correctIndex": 1,
         "weight": 2.2,
-        "explanation": "「2日目に残る観光船が、前日までにインターネットで予約しないと乗れないみたいなんだ…代わりに予約しておいてもらえる？」と頼まれています。"
+        "explanation": "「2日目に乗る観光船が、前日までにインターネットで予約しないと乗れないみたいなんだ…代わりに予約しておいてもらえる？」と頼まれています。"
       },
       {
         "id": 77,
@@ -5435,7 +5435,7 @@ window.JLPT_N3_MOCK_ROUNDS = {
         ],
         "correctIndex": 1,
         "weight": 2.2,
-        "explanation": "自分が先生から借りている本を引き続き借りたいときは「お借りしている本ですが、もう1週間お借りしたままでもよろしいでしょうか」と言います。"
+        "explanation": "自分が先生から借りている本を引き続き借りたいときは「お借りしている本ですが、もう1週間お借りしていてもよろしいでしょうか」と言います。"
       },
       {
         "id": 94,
@@ -7105,7 +7105,7 @@ window.JLPT_N3_MOCK_ROUNDS = {
         ],
         "correctIndex": 1,
         "weight": 2.0,
-        "explanation": "正しい語順は「私の祖母は８０歳を過ぎていますが、【若い人に】【負けない】【くらい】【毎日】元気です。」です。★（2番目）に入るのは「負けない」です。"
+        "explanation": "正しい語順は「私の祖母は８０歳を過ぎていますが、【若い人】【にも】【負けない】【くらい】元気です。」です。★（2番目）に入るのは「にも」です。"
       },
       {
         "id": 52,
@@ -8276,7 +8276,7 @@ window.JLPT_N3_MOCK_ROUNDS = {
         ],
         "correctIndex": 1,
         "weight": 2.2,
-        "explanation": "自分が先生から借りている本を引き続き借りたいときは「お借りしている本ですが、もう1週間お借りしたままでもよろしいでしょうか」と言います。"
+        "explanation": "自分が先生から借りている本を引き続き借りたいときは「お借りしている本ですが、もう1週間お借りしていてもよろしいでしょうか」と言います。"
       },
       {
         "id": 94,
@@ -9831,8 +9831,8 @@ window.JLPT_N3_MOCK_ROUNDS = {
         "subsectionId": "s2_m1",
         "category": "文法形式の判断",
         "qNum": 47,
-        "title": "さっき昼ごはんをおなかいっぱい食べたので、もう一口も食べ（<span class='jlpt-underline-blank'></span>）。",
-        "titleRuby": "さっき<ruby>昼<rt>ひる</rt></ruby>ごはんをおなかいっぱい<ruby>食<rt>た</rt></ruby>べたので、もう<ruby>一口<rt>ひとくち</rt></ruby>も<ruby>食<rt>た</rt></ruby>べ（<span class='jlpt-underline-blank'></span>）。",
+        "title": "おなかいっぱいなのに、まだこんなに料理が残っていてとても食べ（<span class='jlpt-underline-blank'></span>）。",
+        "titleRuby": "おなかいっぱいなのに、まだこんなに<ruby>料理<rt>りょうり</rt></ruby>が<ruby>残<rt>のこ</rt></ruby>っていてとても<ruby>食<rt>た</rt></ruby>べ（<span class='jlpt-underline-blank'></span>）。",
         "options": [
           "かけない",
           "っぱなしだ",
@@ -9847,7 +9847,7 @@ window.JLPT_N3_MOCK_ROUNDS = {
         ],
         "correctIndex": 3,
         "weight": 1.5,
-        "explanation": "量が多すぎて最後まで全部食べることができないという意味では「動詞ます形語幹＋きれない」が一般的ですが、ここでは「もうこれ以上食べることができない」という限界を表す文脈として「残りのデザートを全部食べきれない」など「きれない」が使われます。"
+        "explanation": "量が多すぎて最後まで全部食べることができないことを表すときは「動詞ます形語幹＋きれない（食べきれない）」を使います。"
       },
       {
         "id": 48,
@@ -9896,7 +9896,7 @@ window.JLPT_N3_MOCK_ROUNDS = {
         ],
         "correctIndex": 1,
         "weight": 2.0,
-        "explanation": "正しい語順は「この小説は【小学生でも】【楽しく】【読める】【ように】書かれています。」です。★（4番目）に入るのは「ように」です。"
+        "explanation": "正しい語順は「この小説は【小学生でも】【最後まで】【読める】【ように】書かれています。」です。★（4番目）に入るのは「ように」です。"
       },
       {
         "id": 50,
@@ -9971,7 +9971,7 @@ window.JLPT_N3_MOCK_ROUNDS = {
         ],
         "correctIndex": 0,
         "weight": 2.0,
-        "explanation": "正しい語順は「母が作ってくれたお弁当は、【冷めていても】【びっくりする】【くらい】【味がしみていて】おいしかった。」です。★（1番目）に入るのは「冷めていても」です。"
+        "explanation": "正しい語順は「母が作ってくれたお弁当は、【冷めていても】【おかわり】【したく】【なるほど】おいしかった。」です。★（1番目）に入るのは「冷めていても」です。"
       },
       {
         "id": 53,
@@ -10632,7 +10632,7 @@ window.JLPT_N3_MOCK_ROUNDS = {
         ],
         "correctIndex": 3,
         "weight": 2.2,
-        "explanation": "「2日目に残る観光船が、前日までにインターネットで予約しないと乗れないみたいなんだ…代わりに予約しておいてもらえる？」と頼まれています。"
+        "explanation": "「2日目に乗る観光船が、前日までにインターネットで予約しないと乗れないみたいなんだ…代わりに予約しておいてもらえる？」と頼まれています。"
       },
       {
         "id": 77,
@@ -10645,8 +10645,8 @@ window.JLPT_N3_MOCK_ROUNDS = {
         "audioUrl": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/mock_n3/n3_m01_q77.mp3",
         "title": "女の人は 先輩の 結婚祝いに なにを 贈る ことに しましたか。",
         "titleRuby": "<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は <ruby>先輩<rt>せんぱい</rt></ruby>の <ruby>結婚<rt>けっこん</rt></ruby><ruby>祝<rt>いわ</rt></ruby>いに なにを <ruby>贈<rt>おく</rt></ruby>る ことに しましたか。",
-        "script": "女の人：ねえ、来月 結婚する 渡辺先輩への お祝い、なにが いいかな。コーヒーメーカーに しようかと 思って いるんだけど。\n男の人：コーヒーメーカーは もう ほかの グループの 人たちが 贈るって 聞いたよ。\n女の人：え、そうなんだ。じゃあ、ペアの ワイングラスか、少しいい バスタオルの セットは どうかな。\n男の人：グラスは 割れる ことも あるし、毎日 つかえる タオルの セットの ほうが 喜ばれるんじゃ ないかな。\n女の人：そうだね。じゃあ、デパートで タオルの セットを 選んで くるよ。。",
-        "scriptRuby": "<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：ねえ、<ruby>来月<rt>らいげつ</rt></ruby> <ruby>結婚<rt>けっこん</rt></ruby>する <ruby>渡辺<rt>わたなべ</rt></ruby><ruby>先輩<rt>せんぱい</rt></ruby>への お<ruby>祝<rt>いわ</rt></ruby>い、なにが いいかな。コーヒーメーカーに しようかと <ruby>思<rt>おも</rt></ruby>って いるんだけど。\n<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：コーヒーメーカーは もう ほかの グループの <ruby>人<rt>ひと</rt></ruby>たちが <ruby>贈<rt>おく</rt></ruby>るって <ruby>聞<rt>き</rt></ruby>いたよ。\n<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：え、そうなんだ。じゃあ、ペアの ワイングラスか、<ruby>少<rt>すこ</rt></ruby>しいい バスタオルの セットは どうかな。\n<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：グラスは <ruby>割<rt>わ</rt></ruby>れる ことも あるし、<ruby>毎日<rt>まいにち</rt></ruby> つかえる タオルの セットの ほうが <ruby>喜<rt>よろこ</rt></ruby>ばれるんじゃ ないかな。\n<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：そうだね。じゃあ、デパートで タオルの セットを <ruby>選<rt>えら</rt></ruby>んで くるよ。。",
+        "script": "女の人：ねえ、来月 結婚する 渡辺先輩への お祝い、なにが いいかな。コーヒーメーカーに しようかと 思って いるんだけど。\n男の人：コーヒーメーカーは もう ほかの グループの 人たちが 贈るって 聞いたよ。\n女の人：え、そうなんだ。じゃあ、ペアの ワイングラスか、少しいい バスタオルの セットは どうかな。\n男の人：グラスは 割れる ことも あるし、毎日 つかえる タオルの セットの ほうが 喜ばれるんじゃ ないかな。\n女の人：そうだね。じゃあ、デパートで タオルの セットを 選んで くるよ。",
+        "scriptRuby": "<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：ねえ、<ruby>来月<rt>らいげつ</rt></ruby> <ruby>結婚<rt>けっこん</rt></ruby>する <ruby>渡辺<rt>わたなべ</rt></ruby><ruby>先輩<rt>せんぱい</rt></ruby>への お<ruby>祝<rt>いわ</rt></ruby>い、なにが いいかな。コーヒーメーカーに しようかと <ruby>思<rt>おも</rt></ruby>って いるんだけど。\n<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：コーヒーメーカーは もう ほかの グループの <ruby>人<rt>ひと</rt></ruby>たちが <ruby>贈<rt>おく</rt></ruby>るって <ruby>聞<rt>き</rt></ruby>いたよ。\n<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：え、そうなんだ。じゃあ、ペアの ワイングラスか、<ruby>少<rt>すこ</rt></ruby>しいい バスタオルの セットは どうかな。\n<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：グラスは <ruby>割<rt>わ</rt></ruby>れる ことも あるし、<ruby>毎日<rt>まいにち</rt></ruby> つかえる タオルの セットの ほうが <ruby>喜<rt>よろこ</rt></ruby>ばれるんじゃ ないかな。\n<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：そうだね。じゃあ、デパートで タオルの セットを <ruby>選<rt>えら</rt></ruby>んで くるよ。",
         "options": [
           "ペアの ワイングラス",
           "バスタオルの セット",
@@ -12827,13 +12827,13 @@ window.JLPT_N3_MOCK_ROUNDS = {
           "あまり",
           "先週から",
           "良くなかったため",
-          "毎晩走るように"
+          "毎晩走ることを"
         ],
         "optionsRuby": [
           "あまり",
           "<ruby>先週<rt>せんしゅう</rt></ruby>から",
           "<ruby>良<rt>よ</rt></ruby>くなかったため",
-          "<ruby>毎晩<rt>まいばん</rt></ruby><ruby>走<rt>はし</rt></ruby>るように"
+          "<ruby>毎晩<rt>まいばん</rt></ruby><ruby>走<rt>はし</rt></ruby>ることを"
         ],
         "correctIndex": 2,
         "weight": 2.0,
@@ -13958,7 +13958,7 @@ window.JLPT_N3_MOCK_ROUNDS = {
         ],
         "correctIndex": 1,
         "weight": 2.2,
-        "explanation": "自分が先生から借りている本を引き続き借りたいときは「お借りしている本ですが、もう1週間お借りしたままでもよろしいでしょうか」と言います。"
+        "explanation": "自分が先生から借りている本を引き続き借りたいときは「お借りしている本ですが、もう1週間お借りしていてもよろしいでしょうか」と言います。"
       },
       {
         "id": 94,
@@ -15587,8 +15587,8 @@ window.JLPT_N3_MOCK_ROUNDS = {
         "category": "文の組み立て",
         "qNum": 50,
         "star_pos": 3,
-        "title": "母は忙しくても、 <span class='jlpt-underline-blank'></span> <span class='jlpt-underline-blank'></span> <span class='jlpt-underline-blank' style='text-align:center;font-weight:900;color:#127285;'>★</span> <span class='jlpt-underline-blank'></span> 作ってくれた。",
-        "titleRuby": "<ruby>母<rt>はは</rt></ruby>は<ruby>忙<rt>いそが</rt></ruby>しくても、 <span class='jlpt-underline-blank'></span> <span class='jlpt-underline-blank'></span> <span class='jlpt-underline-blank' style='text-align:center;font-weight:900;color:#127285;'>★</span> <span class='jlpt-underline-blank'></span> <ruby>作<rt>つく</rt></ruby>ってくれた。",
+        "title": "母は忙しくても、 <span class='jlpt-underline-blank'></span> <span class='jlpt-underline-blank'></span> <span class='jlpt-underline-blank' style='text-align:center;font-weight:900;color:#127285;'>★</span> <span class='jlpt-underline-blank'></span> お弁当を作ってくれた。",
+        "titleRuby": "<ruby>母<rt>はは</rt></ruby>は<ruby>忙<rt>いそが</rt></ruby>しくても、 <span class='jlpt-underline-blank'></span> <span class='jlpt-underline-blank'></span> <span class='jlpt-underline-blank' style='text-align:center;font-weight:900;color:#127285;'>★</span> <span class='jlpt-underline-blank'></span> お<ruby>弁当<rt>べんとう</rt></ruby>を<ruby>作<rt>つく</rt></ruby>ってくれた。",
         "options": [
           "朝早く起きて",
           "私が高校を",
@@ -15603,7 +15603,7 @@ window.JLPT_N3_MOCK_ROUNDS = {
         ],
         "correctIndex": 0,
         "weight": 2.0,
-        "explanation": "正しい語順は「母は忙しくても、【私が高校を】【卒業するまで】【毎朝欠かさず】【お弁当を】作ってくれた。」です。★（3番目）に入るのは「毎朝欠かさず」です。"
+        "explanation": "正しい語順は「母は忙しくても、【私が高校を】【卒業する日まで】【朝早く起きて】【栄養たっぷりの】お弁当を作ってくれた。」です。★（3番目）に入るのは「朝早く起きて」です。"
       },
       {
         "id": 51,
@@ -16314,7 +16314,7 @@ window.JLPT_N3_MOCK_ROUNDS = {
         ],
         "correctIndex": 1,
         "weight": 2.2,
-        "explanation": "「2日目に残る観光船が、前日までにインターネットで予約しないと乗れないみたいなんだ…代わりに予約しておいてもらえる？」と頼まれています。"
+        "explanation": "「2日目に乗る観光船が、前日までにインターネットで予約しないと乗れないみたいなんだ…代わりに予約しておいてもらえる？」と頼まれています。"
       },
       {
         "id": 77,
@@ -16327,8 +16327,8 @@ window.JLPT_N3_MOCK_ROUNDS = {
         "audioUrl": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/mock_n3/n3_m01_q77.mp3",
         "title": "女の人は 先輩の 結婚祝いに なにを 贈る ことに しましたか。",
         "titleRuby": "<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は <ruby>先輩<rt>せんぱい</rt></ruby>の <ruby>結婚<rt>けっこん</rt></ruby><ruby>祝<rt>いわ</rt></ruby>いに なにを <ruby>贈<rt>おく</rt></ruby>る ことに しましたか。",
-        "script": "女の人：ねえ、来月 結婚する 渡辺先輩への お祝い、なにが いいかな。コーヒーメーカーに しようかと 思って いるんだけど。\n男の人：コーヒーメーカーは もう ほかの グループの 人たちが 贈るって 聞いたよ。\n女の人：え、そうなんだ。じゃあ、ペアの ワイングラスか、少しいい バスタオルの セットは どうかな。\n男の人：グラスは 割れる ことも あるし、毎日 つかえる タオルの セットの ほうが 喜ばれるんじゃ ないかな。\n女の人：そうだね。じゃあ、デパートで タオルの セットを 選んで くるよ。。",
-        "scriptRuby": "<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：ねえ、<ruby>来月<rt>らいげつ</rt></ruby> <ruby>結婚<rt>けっこん</rt></ruby>する <ruby>渡辺<rt>わたなべ</rt></ruby><ruby>先輩<rt>せんぱい</rt></ruby>への お<ruby>祝<rt>いわ</rt></ruby>い、なにが いいかな。コーヒーメーカーに しようかと <ruby>思<rt>おも</rt></ruby>って いるんだけど。\n<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：コーヒーメーカーは もう ほかの グループの <ruby>人<rt>ひと</rt></ruby>たちが <ruby>贈<rt>おく</rt></ruby>るって <ruby>聞<rt>き</rt></ruby>いたよ。\n<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：え、そうなんだ。じゃあ、ペアの ワイングラスか、<ruby>少<rt>すこ</rt></ruby>しいい バスタオルの セットは どうかな。\n<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：グラスは <ruby>割<rt>わ</rt></ruby>れる ことも あるし、<ruby>毎日<rt>まいにち</rt></ruby> つかえる タオルの セットの ほうが <ruby>喜<rt>よろこ</rt></ruby>ばれるんじゃ ないかな。\n<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：そうだね。じゃあ、デパートで タオルの セットを <ruby>選<rt>えら</rt></ruby>んで くるよ。。",
+        "script": "女の人：ねえ、来月 結婚する 渡辺先輩への お祝い、なにが いいかな。コーヒーメーカーに しようかと 思って いるんだけど。\n男の人：コーヒーメーカーは もう ほかの グループの 人たちが 贈るって 聞いたよ。\n女の人：え、そうなんだ。じゃあ、ペアの ワイングラスか、少しいい バスタオルの セットは どうかな。\n男の人：グラスは 割れる ことも あるし、毎日 つかえる タオルの セットの ほうが 喜ばれるんじゃ ないかな。\n女の人：そうだね。じゃあ、デパートで タオルの セットを 選んで くるよ。",
+        "scriptRuby": "<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：ねえ、<ruby>来月<rt>らいげつ</rt></ruby> <ruby>結婚<rt>けっこん</rt></ruby>する <ruby>渡辺<rt>わたなべ</rt></ruby><ruby>先輩<rt>せんぱい</rt></ruby>への お<ruby>祝<rt>いわ</rt></ruby>い、なにが いいかな。コーヒーメーカーに しようかと <ruby>思<rt>おも</rt></ruby>って いるんだけど。\n<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：コーヒーメーカーは もう ほかの グループの <ruby>人<rt>ひと</rt></ruby>たちが <ruby>贈<rt>おく</rt></ruby>るって <ruby>聞<rt>き</rt></ruby>いたよ。\n<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：え、そうなんだ。じゃあ、ペアの ワイングラスか、<ruby>少<rt>すこ</rt></ruby>しいい バスタオルの セットは どうかな。\n<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：グラスは <ruby>割<rt>わ</rt></ruby>れる ことも あるし、<ruby>毎日<rt>まいにち</rt></ruby> つかえる タオルの セットの ほうが <ruby>喜<rt>よろこ</rt></ruby>ばれるんじゃ ないかな。\n<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：そうだね。じゃあ、デパートで タオルの セットを <ruby>選<rt>えら</rt></ruby>んで くるよ。",
         "options": [
           "お皿の セット",
           "コーヒーメーカー",
@@ -19640,7 +19640,7 @@ window.JLPT_N3_MOCK_ROUNDS = {
         ],
         "correctIndex": 1,
         "weight": 2.2,
-        "explanation": "自分が先生から借りている本を引き続き借りたいときは「お借りしている本ですが、もう1週間お借りしたままでもよろしいでしょうか」と言います。"
+        "explanation": "自分が先生から借りている本を引き続き借りたいときは「お借りしている本ですが、もう1週間お借りしていてもよろしいでしょうか」と言います。"
       },
       {
         "id": 94,
@@ -21996,7 +21996,7 @@ window.JLPT_N3_MOCK_ROUNDS = {
         ],
         "correctIndex": 3,
         "weight": 2.2,
-        "explanation": "「2日目に残る観光船が、前日までにインターネットで予約しないと乗れないみたいなんだ…代わりに予約しておいてもらえる？」と頼まれています。"
+        "explanation": "「2日目に乗る観光船が、前日までにインターネットで予約しないと乗れないみたいなんだ…代わりに予約しておいてもらえる？」と頼まれています。"
       },
       {
         "id": 77,
@@ -22009,8 +22009,8 @@ window.JLPT_N3_MOCK_ROUNDS = {
         "audioUrl": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/mock_n3/n3_m01_q77.mp3",
         "title": "女の人は 先輩の 結婚祝いに なにを 贈る ことに しましたか。",
         "titleRuby": "<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は <ruby>先輩<rt>せんぱい</rt></ruby>の <ruby>結婚<rt>けっこん</rt></ruby><ruby>祝<rt>いわ</rt></ruby>いに なにを <ruby>贈<rt>おく</rt></ruby>る ことに しましたか。",
-        "script": "女の人：ねえ、来月 結婚する 渡辺先輩への お祝い、なにが いいかな。コーヒーメーカーに しようかと 思って いるんだけど。\n男の人：コーヒーメーカーは もう ほかの グループの 人たちが 贈るって 聞いたよ。\n女の人：え、そうなんだ。じゃあ、ペアの ワイングラスか、少しいい バスタオルの セットは どうかな。\n男の人：グラスは 割れる ことも あるし、毎日 つかえる タオルの セットの ほうが 喜ばれるんじゃ ないかな。\n女の人：そうだね。じゃあ、デパートで タオルの セットを 選んで くるよ。。",
-        "scriptRuby": "<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：ねえ、<ruby>来月<rt>らいげつ</rt></ruby> <ruby>結婚<rt>けっこん</rt></ruby>する <ruby>渡辺<rt>わたなべ</rt></ruby><ruby>先輩<rt>せんぱい</rt></ruby>への お<ruby>祝<rt>いわ</rt></ruby>い、なにが いいかな。コーヒーメーカーに しようかと <ruby>思<rt>おも</rt></ruby>って いるんだけど。\n<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：コーヒーメーカーは もう ほかの グループの <ruby>人<rt>ひと</rt></ruby>たちが <ruby>贈<rt>おく</rt></ruby>るって <ruby>聞<rt>き</rt></ruby>いたよ。\n<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：え、そうなんだ。じゃあ、ペアの ワイングラスか、<ruby>少<rt>すこ</rt></ruby>しいい バスタオルの セットは どうかな。\n<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：グラスは <ruby>割<rt>わ</rt></ruby>れる ことも あるし、<ruby>毎日<rt>まいにち</rt></ruby> つかえる タオルの セットの ほうが <ruby>喜<rt>よろこ</rt></ruby>ばれるんじゃ ないかな。\n<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：そうだね。じゃあ、デパートで タオルの セットを <ruby>選<rt>えら</rt></ruby>んで くるよ。。",
+        "script": "女の人：ねえ、来月 結婚する 渡辺先輩への お祝い、なにが いいかな。コーヒーメーカーに しようかと 思って いるんだけど。\n男の人：コーヒーメーカーは もう ほかの グループの 人たちが 贈るって 聞いたよ。\n女の人：え、そうなんだ。じゃあ、ペアの ワイングラスか、少しいい バスタオルの セットは どうかな。\n男の人：グラスは 割れる ことも あるし、毎日 つかえる タオルの セットの ほうが 喜ばれるんじゃ ないかな。\n女の人：そうだね。じゃあ、デパートで タオルの セットを 選んで くるよ。",
+        "scriptRuby": "<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：ねえ、<ruby>来月<rt>らいげつ</rt></ruby> <ruby>結婚<rt>けっこん</rt></ruby>する <ruby>渡辺<rt>わたなべ</rt></ruby><ruby>先輩<rt>せんぱい</rt></ruby>への お<ruby>祝<rt>いわ</rt></ruby>い、なにが いいかな。コーヒーメーカーに しようかと <ruby>思<rt>おも</rt></ruby>って いるんだけど。\n<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：コーヒーメーカーは もう ほかの グループの <ruby>人<rt>ひと</rt></ruby>たちが <ruby>贈<rt>おく</rt></ruby>るって <ruby>聞<rt>き</rt></ruby>いたよ。\n<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：え、そうなんだ。じゃあ、ペアの ワイングラスか、<ruby>少<rt>すこ</rt></ruby>しいい バスタオルの セットは どうかな。\n<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：グラスは <ruby>割<rt>わ</rt></ruby>れる ことも あるし、<ruby>毎日<rt>まいにち</rt></ruby> つかえる タオルの セットの ほうが <ruby>喜<rt>よろこ</rt></ruby>ばれるんじゃ ないかな。\n<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：そうだね。じゃあ、デパートで タオルの セットを <ruby>選<rt>えら</rt></ruby>んで くるよ。",
         "options": [
           "ペアの ワイングラス",
           "バスタオルの セット",
@@ -23772,8 +23772,8 @@ window.JLPT_N3_MOCK_ROUNDS = {
         "subsectionId": "s2_m1",
         "category": "文法形式の判断",
         "qNum": 36,
-        "title": "この橋は強風が吹いたとき（<span class='jlpt-underline-blank'></span>）、安全のため通行止めになることがあります。",
-        "titleRuby": "この<ruby>橋<rt>はし</rt></ruby>は<ruby>強風<rt>きょうふう</rt></ruby>が<ruby>吹<rt>ふ</rt></ruby>いたとき（<span class='jlpt-underline-blank'></span>）、<ruby>安全<rt>あんぜん</rt></ruby>のため<ruby>通行止<rt>つうこうど</rt></ruby>めになることがあります。",
+        "title": "この橋は強風が吹いた場合（<span class='jlpt-underline-blank'></span>）、安全のため通行止めになります。",
+        "titleRuby": "この<ruby>橋<rt>はし</rt></ruby>は<ruby>強風<rt>きょうふう</rt></ruby>が<ruby>吹<rt>ふ</rt></ruby>いた<ruby>場合<rt>ばあい</rt></ruby>（<span class='jlpt-underline-blank'></span>）、<ruby>安全<rt>あんぜん</rt></ruby>のため<ruby>通行止<rt>つうこうど</rt></ruby>めになります。",
         "options": [
           "につれて",
           "によって",
@@ -23786,9 +23786,9 @@ window.JLPT_N3_MOCK_ROUNDS = {
           "について",
           "にかぎって"
         ],
-        "correctIndex": 1,
+        "correctIndex": 3,
         "weight": 1.5,
-        "explanation": "限定された特別な条件のときだけそうなる、あるいは「〜に限って」を表すほか、ここでは「強風が吹いたときに限って（限定）」として使われます。"
+        "explanation": "「〜に限って（にかぎって）」は、ある特定の条件・場合に限定してそうなることを表します。ここでは「強風が吹いた場合に限って通行止めになる」という限定条件を表しています。"
       },
       {
         "id": 37,
@@ -25322,7 +25322,7 @@ window.JLPT_N3_MOCK_ROUNDS = {
         ],
         "correctIndex": 1,
         "weight": 2.2,
-        "explanation": "自分が先生から借りている本を引き続き借りたいときは「お借りしている本ですが、もう1週間お借りしたままでもよろしいでしょうか」と言います。"
+        "explanation": "自分が先生から借りている本を引き続き借りたいときは「お借りしている本ですが、もう1週間お借りしていてもよろしいでしょうか」と言います。"
       },
       {
         "id": 94,
@@ -27678,7 +27678,7 @@ window.JLPT_N3_MOCK_ROUNDS = {
         ],
         "correctIndex": 1,
         "weight": 2.2,
-        "explanation": "「2日目に残る観光船が、前日までにインターネットで予約しないと乗れないみたいなんだ…代わりに予約しておいてもらえる？」と頼まれています。"
+        "explanation": "「2日目に乗る観光船が、前日までにインターネットで予約しないと乗れないみたいなんだ…代わりに予約しておいてもらえる？」と頼まれています。"
       },
       {
         "id": 77,
@@ -27691,8 +27691,8 @@ window.JLPT_N3_MOCK_ROUNDS = {
         "audioUrl": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/mock_n3/n3_m01_q77.mp3",
         "title": "女の人は 先輩の 結婚祝いに なにを 贈る ことに しましたか。",
         "titleRuby": "<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は <ruby>先輩<rt>せんぱい</rt></ruby>の <ruby>結婚<rt>けっこん</rt></ruby><ruby>祝<rt>いわ</rt></ruby>いに なにを <ruby>贈<rt>おく</rt></ruby>る ことに しましたか。",
-        "script": "女の人：ねえ、来月 結婚する 渡辺先輩への お祝い、なにが いいかな。コーヒーメーカーに しようかと 思って いるんだけど。\n男の人：コーヒーメーカーは もう ほかの グループの 人たちが 贈るって 聞いたよ。\n女の人：え、そうなんだ。じゃあ、ペアの ワイングラスか、少しいい バスタオルの セットは どうかな。\n男の人：グラスは 割れる ことも あるし、毎日 つかえる タオルの セットの ほうが 喜ばれるんじゃ ないかな。\n女の人：そうだね。じゃあ、デパートで タオルの セットを 選んで くるよ。。",
-        "scriptRuby": "<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：ねえ、<ruby>来月<rt>らいげつ</rt></ruby> <ruby>結婚<rt>けっこん</rt></ruby>する <ruby>渡辺<rt>わたなべ</rt></ruby><ruby>先輩<rt>せんぱい</rt></ruby>への お<ruby>祝<rt>いわ</rt></ruby>い、なにが いいかな。コーヒーメーカーに しようかと <ruby>思<rt>おも</rt></ruby>って いるんだけど。\n<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：コーヒーメーカーは もう ほかの グループの <ruby>人<rt>ひと</rt></ruby>たちが <ruby>贈<rt>おく</rt></ruby>るって <ruby>聞<rt>き</rt></ruby>いたよ。\n<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：え、そうなんだ。じゃあ、ペアの ワイングラスか、<ruby>少<rt>すこ</rt></ruby>しいい バスタオルの セットは どうかな。\n<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：グラスは <ruby>割<rt>わ</rt></ruby>れる ことも あるし、<ruby>毎日<rt>まいにち</rt></ruby> つかえる タオルの セットの ほうが <ruby>喜<rt>よろこ</rt></ruby>ばれるんじゃ ないかな。\n<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：そうだね。じゃあ、デパートで タオルの セットを <ruby>選<rt>えら</rt></ruby>んで くるよ。。",
+        "script": "女の人：ねえ、来月 結婚する 渡辺先輩への お祝い、なにが いいかな。コーヒーメーカーに しようかと 思って いるんだけど。\n男の人：コーヒーメーカーは もう ほかの グループの 人たちが 贈るって 聞いたよ。\n女の人：え、そうなんだ。じゃあ、ペアの ワイングラスか、少しいい バスタオルの セットは どうかな。\n男の人：グラスは 割れる ことも あるし、毎日 つかえる タオルの セットの ほうが 喜ばれるんじゃ ないかな。\n女の人：そうだね。じゃあ、デパートで タオルの セットを 選んで くるよ。",
+        "scriptRuby": "<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：ねえ、<ruby>来月<rt>らいげつ</rt></ruby> <ruby>結婚<rt>けっこん</rt></ruby>する <ruby>渡辺<rt>わたなべ</rt></ruby><ruby>先輩<rt>せんぱい</rt></ruby>への お<ruby>祝<rt>いわ</rt></ruby>い、なにが いいかな。コーヒーメーカーに しようかと <ruby>思<rt>おも</rt></ruby>って いるんだけど。\n<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：コーヒーメーカーは もう ほかの グループの <ruby>人<rt>ひと</rt></ruby>たちが <ruby>贈<rt>おく</rt></ruby>るって <ruby>聞<rt>き</rt></ruby>いたよ。\n<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：え、そうなんだ。じゃあ、ペアの ワイングラスか、<ruby>少<rt>すこ</rt></ruby>しいい バスタオルの セットは どうかな。\n<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：グラスは <ruby>割<rt>わ</rt></ruby>れる ことも あるし、<ruby>毎日<rt>まいにち</rt></ruby> つかえる タオルの セットの ほうが <ruby>喜<rt>よろこ</rt></ruby>ばれるんじゃ ないかな。\n<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：そうだね。じゃあ、デパートで タオルの セットを <ruby>選<rt>えら</rt></ruby>んで くるよ。",
         "options": [
           "お皿の セット",
           "コーヒーメーカー",

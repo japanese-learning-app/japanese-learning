@@ -3128,7 +3128,7 @@ window.JLPT_N3_GRAMMAR_QUIZ_DATA = [
     "similar": "たびに、おきに",
     "sentence_jp": "オリンピックは4年ごとに世界各地で開催される平和の祭典だ。",
     "sentence_furigana": "オリンピックは4ねんごとにせかいかくちでかいさいされるへいわのさいてんだ。",
-    "sentence_en": "Do not take this medicine every 30 minutes; please take it 3 times after meals at designated times.",
+    "sentence_en": "The Olympics are a festival of peace held around the world every four years.",
     "question": "オリンピックは4年（　　　）に世界各地で開催される平和の祭典だ。",
     "choices": [
       "ぶり",
@@ -16218,7 +16218,7 @@ window.JLPT_N3_GRAMMAR_QUIZ_DATA = [
     ],
     "answer": 3,
     "correct_text": "途中",
-    "notes": "<ruby>動詞<rt>どうし</rt></ruby><ruby>辞書形<rt>じしょけい</rt></ruby>・<ruby>名詞<rt>めいし</rt></ruby>の＋<ruby>途中<rt>とちゅう</rt></ruby>でで<ruby>移動<rt>いどう</rt></ruby>や<ruby>動作<rt>どうさ</rt></ruby>の<ruby>進行<rt>しんこう</rt></ruby>の<ruby>途上<rt>とじょう</rt></ruby>であることを<ruby>表<rt>あらわ</rt></ruby>します。",
+    "notes": "<ruby>動詞<rt>どうし</rt></ruby><ruby>辞書形<rt>じしょけい</rt></ruby>・<ruby>名詞<rt>めいし</rt></ruby>の＋「<ruby>途中<rt>とちゅう</rt></ruby>で」で<ruby>移動<rt>いどう</rt></ruby>や<ruby>動作<rt>どうさ</rt></ruby>の<ruby>進行<rt>しんこう</rt></ruby>の<ruby>途上<rt>とじょう</rt></ruby>であることを<ruby>表<rt>あらわ</rt></ruby>します。",
     "question_ruby": "<ruby>会社<rt>かいしゃ</rt></ruby>へ<ruby>向<rt>む</rt></ruby>かう（　　　）で<ruby>財布<rt>さいふ</rt></ruby>を<ruby>忘<rt>わす</rt></ruby>れたことに<ruby>気<rt>き</rt></ruby>づき、<ruby>慌<rt>あわ</rt></ruby>てて<ruby>家<rt>いえ</rt></ruby>に<ruby>戻<rt>もど</rt></ruby>った。",
     "sentence_jp_ruby": "<ruby>会社<rt>かいしゃ</rt></ruby>へ<ruby>向<rt>む</rt></ruby>かう<ruby>途中<rt>とちゅう</rt></ruby>で<ruby>財布<rt>さいふ</rt></ruby>を<ruby>忘<rt>わす</rt></ruby>れたことに<ruby>気<rt>き</rt></ruby>づき、<ruby>慌<rt>あわ</rt></ruby>てて<ruby>家<rt>いえ</rt></ruby>に<ruby>戻<rt>もど</rt></ruby>った。",
     "choices_ruby": [
@@ -18371,7 +18371,7 @@ window.JLPT_N3_GRAMMAR_QUIZ_DATA = [
     "sentence_en": "On your way to the post office to ship a package, could you also buy a drink at the convenience store?",
     "question": "郵便局へ荷物を出しに行く（　　　）に、コンビニで飲み物も買ってきてほしい。",
     "choices": [
-      "途中",
+      "わりに",
       "最中",
       "ついで",
       "とおり"
@@ -18382,7 +18382,7 @@ window.JLPT_N3_GRAMMAR_QUIZ_DATA = [
     "question_ruby": "<ruby>郵便<rt>ゆうびん</rt></ruby><ruby>局<rt>きょく</rt></ruby>へ<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>出<rt>だ</rt></ruby>しに<ruby>行<rt>い</rt></ruby>く（　　　）に、コンビニで<ruby>飲み物<rt>のみもの</rt></ruby>も<ruby>買<rt>か</rt></ruby>ってきてほしい。",
     "sentence_jp_ruby": "<ruby>郵便<rt>ゆうびん</rt></ruby><ruby>局<rt>きょく</rt></ruby>へ<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>出<rt>だ</rt></ruby>しに<ruby>行<rt>い</rt></ruby>くついでに、コンビニで<ruby>飲み物<rt>のみもの</rt></ruby>も<ruby>買<rt>か</rt></ruby>ってきてほしい。",
     "choices_ruby": [
-      "<ruby>途中<rt>とちゅう</rt></ruby>",
+      "わりに",
       "<ruby>最中<rt>さいちゅう</rt></ruby>",
       "ついで",
       "とおり"
@@ -19218,7 +19218,7 @@ window.JLPT_N3_GRAMMAR_QUIZ_DATA = [
     ],
     "answer": 1,
     "correct_text": "上",
-    "notes": "<ruby>動詞<rt>どうし</rt></ruby>た<ruby>形<rt>けい</rt></ruby>＋<ruby>上<rt>うえ</rt></ruby>でで、まず<ruby>前提<rt>ぜんてい</rt></ruby>となる<ruby>動作<rt>どうさ</rt></ruby>を<ruby>終<rt>お</rt></ruby>えた<ruby>後<rt>あと</rt></ruby>で<ruby>次<rt>つぎ</rt></ruby>の<ruby>行動<rt>こうどう</rt></ruby>に<ruby>移<rt>うつ</rt></ruby>る<ruby>順序<rt>じゅんじょ</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>します。",
+    "notes": "<ruby>動詞<rt>どうし</rt></ruby>た<ruby>形<rt>けい</rt></ruby>＋「<ruby>上<rt>うえ</rt></ruby>で」で、まず<ruby>前提<rt>ぜんてい</rt></ruby>となる<ruby>動作<rt>どうさ</rt></ruby>を<ruby>終<rt>お</rt></ruby>えた<ruby>後<rt>あと</rt></ruby>で<ruby>次<rt>つぎ</rt></ruby>の<ruby>行動<rt>こうどう</rt></ruby>に<ruby>移<rt>うつ</rt></ruby>る<ruby>順序<rt>じゅんじょ</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>します。",
     "question_ruby": "<ruby>両親<rt>りょうしん</rt></ruby>や<ruby>学校<rt>がっこう</rt></ruby>の<ruby>先生<rt>せんせい</rt></ruby>と<ruby>十分<rt>じゅうぶん</rt></ruby>に<ruby>相談<rt>そうだん</rt></ruby>した（　　　）で、<ruby>今後<rt>こんご</rt></ruby>の<ruby>進路<rt>しんろ</rt></ruby>を<ruby>最終<rt>さいしゅう</rt></ruby><ruby>決定<rt>けってい</rt></ruby>したい。",
     "sentence_jp_ruby": "<ruby>両親<rt>りょうしん</rt></ruby>や<ruby>学校<rt>がっこう</rt></ruby>の<ruby>先生<rt>せんせい</rt></ruby>と<ruby>十分<rt>じゅうぶん</rt></ruby>に<ruby>相談<rt>そうだん</rt></ruby>した<ruby>上<rt>うえ</rt></ruby>で、<ruby>今後<rt>こんご</rt></ruby>の<ruby>進路<rt>しんろ</rt></ruby>を<ruby>最終<rt>さいしゅう</rt></ruby><ruby>決定<rt>けってい</rt></ruby>したい。",
     "choices_ruby": [

@@ -24086,7 +24086,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
     "answer": 0,
     "correct_text": "手品のトリックを暴くために、何度も映像を見返して研究した。",
     "meaning_en": "Through years of investigation, they finally succeeded in uncovering the hidden truth of history.",
-    "explanation": "「暴く（あばく）」は「秘密や悪事など、隠されていたものを明るみに出す」という意味。「政治家の不正を暴く」が最も自然で正しい用法です。",
+    "explanation": "「暴く（あばく）」は「隠されていた秘密や仕組みなどを明るみに出す」という意味。「手品のトリックを暴くために、何度も映像を見返して研究した。」が最も自然で正しい用法です。",
     "kanji_info": [
       {
         "kanji": "暴",
@@ -24113,7 +24113,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
       }
     ],
     "nuance_diff": "「暴く（あばく）」は、隠されていた悪事、秘密、陰謀などを突き止めて白日の下に晒すことです（「不正を暴く」「正体を暴く」）。単に新しい事実を見つける（発見する）や、解明する（解明する）よりも、隠蔽された不正を摘発する強い批判的ニュアンスを含みます。",
-    "english_pitfall": "英語の \"expose\", \"uncover\", \"reveal (scandal/crime)\" に相当します。警察やジャーナリストが隠蔽された汚職や犯罪を公に暴き出す場面で使われます。",
+    "english_pitfall": "英語の \"expose\", \"uncover\", \"reveal (scandal/crime)\" に相当します。隠されていた秘密や手品のトリックなどを公に明らかにする場面で使われます。",
     "target_word_reading": "あばく",
     "correct_text_reading": "せいじかのふせいをあばくために、しょうこをあつめているところだ。",
     "correct_text_ruby": "<ruby>手品<rt>てじな</rt></ruby>のトリックを<ruby>暴<rt>あば</rt></ruby>くために、<ruby>何<rt>なん</rt></ruby><ruby>度<rt>ど</rt></ruby>も<ruby>映像<rt>えいぞう</rt></ruby>を<ruby>見返<rt>みかえ</rt></ruby>して<ruby>研究<rt>けんきゅう</rt></ruby>した。"
@@ -24372,7 +24372,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
     "answer": 1,
     "correct_text": "この方法が一番良いと言い切ることはできませんが、試してみる価値はあります。",
     "meaning_en": "I cannot state definitively that this method is absolutely right, but it is worth trying.",
-    "explanation": "「言い切る（いいきる）」は「自信を持って断定して言う」という意味。「絶対に彼だと言い切ることはできませんが」が最も自然で正しい用法です。",
+    "explanation": "「言い切る（いいきる）」は「自信を持って断定して言う」という意味。「この方法が一番良いと言い切ることはできませんが、試してみる価値はあります。」が最も自然で正しい用法です。",
     "kanji_info": [
       {
         "kanji": "言",
@@ -25797,7 +25797,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
     "answer": 0,
     "correct_text": "今回の調査で、睡眠と健康の深い関係が明らかになった。",
     "meaning_en": "Through a thorough investigation, the cause of the machine's malfunction became clear.",
-    "explanation": "「明らか（あきらか）」は「はっきりしていて疑う余地がない様子」という意味。「〜姿が明らかになった」が最も自然で正しい用法です。",
+    "explanation": "「明らか（あきらか）」は「はっきりしていて疑う余地がない様子」という意味。「今回の調査で、睡眠と健康の深い関係が明らかになった。」が最も自然で正しい用法です。",
     "kanji_info": [
       {
         "kanji": "明",
@@ -27930,17 +27930,17 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
       {
         "term": "捕まえる",
         "reading": "つかまえる",
-        "meaning": "to seize"
+        "meaning": "to catch; to hold"
       },
       {
         "term": "捕まる",
         "reading": "つかまる",
-        "meaning": "to be caught; to be arrested"
+        "meaning": "to be caught; to hold onto"
       },
       {
-        "term": "逮捕",
-        "reading": "たいほ",
-        "meaning": "arrest; apprehension"
+        "term": "見つける",
+        "reading": "みつける",
+        "meaning": "to find; to discover"
       }
     ],
     "target_word_reading": "つかまった",
@@ -29936,7 +29936,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
     "answer": 2,
     "correct_text": "をぬきに",
     "meaning_en": "| would never have succeeded without my family's support.",
-    "explanation": "【似た文法とのニュアンスの違い】\n名詞＋「をぬきにしては〜ない」は、「もし〜がなかったら、決して成立しない・不可能だ」と、その存在の不可欠さを高く評価する表現です（「家族の協力をぬきに私の成功はなかった」）。\n\n【英語直訳とのズレ・注意点】\n英語の \"without / if not for\" にあたります。「〜を抜きにしては語れない（cannot talk about... without...）」のように後件に否定文が呼応します。",
+    "explanation": "【似た文法とのニュアンスの違い】\n名詞＋「をぬきに（して）」は、「〜は省いて・〜は別にして」という意味を表します（「お世辞をぬきに言って、彼の料理は本当においしい」）。なお後件に否定が続く「〜をぬきにしては〜ない」は「〜なしでは成り立たない」という別用法になります。\n\n【英語直訳とのズレ・注意点】\n英語の \"leaving aside / without flattery\" にあたります。「お世辞抜きで言うと」とほぼ同じニュアンスです。",
     "kanji_info": [],
     "similar": [
       {
@@ -30607,19 +30607,19 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
     ],
     "similar": [
       {
-        "term": "盗む",
-        "reading": "ぬすむ",
-        "meaning": "to steal"
+        "term": "失くす",
+        "reading": "なくす",
+        "meaning": "to lose"
       },
       {
-        "term": "強盗",
-        "reading": "ごうとう",
-        "meaning": "robbery; burglary"
+        "term": "見失う",
+        "reading": "みうしなう",
+        "meaning": "to lose sight of"
       },
       {
-        "term": "盗難",
-        "reading": "とうなん",
-        "meaning": "theft; robbery"
+        "term": "取り違える",
+        "reading": "とりちがえる",
+        "meaning": "to mistake one thing for another"
       }
     ],
     "target_word_reading": "ぬすまれた",
@@ -32663,7 +32663,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
     "answer": 1,
     "correct_text": "をめぐって",
     "meaning_en": "Phones rang continuously with people calling to complain about the governor's",
-    "explanation": "【似た文法とのニュアンスの違い】\n名詞＋「をめぐって」は、ある発言、事件、遺産、利権などの争点を中心として、複数の当事者や世論の間で対立・抗議・議論が巻き起こることを表します（「知事の発言をめぐって市役所に抗議の電話が鳴り続けた」）。\n\n【英語直訳とのズレ・注意点】\n英語の \"concerning / over / surrounding (a controversy)\" にあたります。単なる「について（about）」と違い、周囲に激しい波紋や賛否両論が生じている渦中のニュアンスです。",
+    "explanation": "【似た文法とのニュアンスの違い】\n名詞＋「をめぐって」は、ある計画や議題などを中心として、複数の関係者の間でさまざまな意見や議論が交わされることを表します（「新しい公園の計画をめぐって、地域の会議でさまざまな意見が出された」）。単なる「について（about）」より、多角的な賛否や議論が起きているニュアンスです。\n\n【英語直訳とのズレ・注意点】\n英語の \"concerning / over / regarding (a debate/plan)\" にあたります。",
     "kanji_info": [],
     "similar": [
       {
@@ -33965,7 +33965,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
     "answer": 2,
     "correct_text": "にかけては",
     "meaning_en": "school.",
-    "explanation": "【似た文法とのニュアンスの違い】\n名詞＋「にかけては」は、「その特定の専門分野・能力に関して言えば、誰にも負けない・一番だ」と優れた腕前を誇る表現です（「頭の良さにかけては学年で一番だ」）。「〜について」よりも優劣・自負のニュアンスが強くなります。\n\n【英語直訳とのズレ・注意点】\n英語の \"when it comes to / in terms of (skill/talent)\" にあたります。「この分野なら負けない」というピンポイントの得意分野を強調します。",
+    "explanation": "【似た文法とのニュアンスの違い】\n名詞＋「にかけては」は、「その特定の分野・能力に関して言えば、誰にも負けない・一番だ」と優れた腕前を評価する表現です（「記憶力の良さにかけてはクラスで一番だ」）。「〜について」よりも優劣・強みのニュアンスが強くなります。\n\n【英語直訳とのズレ・注意点】\n英語の \"when it comes to / in terms of (skill/talent)\" にあたります。",
     "kanji_info": [
       {
         "kanji": "頭",
@@ -34455,7 +34455,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
     "answer": 2,
     "correct_text": "にかけては",
     "meaning_en": "She is the best when it comes to shopping around for good deals.",
-    "explanation": "【似た文法とのニュアンスの違い】\n「買い物を上手にすることにかけては、彼に勝てる者はいない」のように、「その技術・スキル・得意分野においては右に出る者がいない」という無敵の評価を述べる構文です。\n\n【英語直訳とのズレ・注意点】\n英語の \"when it comes to / unmatched in\" にあたります。ショッピングの達人ぶりを称賛する典型的な文法です。",
+    "explanation": "【似た文法とのニュアンスの違い】\n「美味しいお店を見つけることにかけては、彼に勝てる者はいない」のように、「その得意分野においては右に出る者がいない」という高い評価を述べる構文です。\n\n【英語直訳とのズレ・注意点】\n英語の \"when it comes to / unmatched in\" にあたります。グルメ探しの達人ぶりを称賛する典型的な用法です。",
     "kanji_info": [],
     "similar": [
       {
@@ -34757,7 +34757,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
     "answer": 0,
     "correct_text": "をもとに",
     "meaning_en": "This drama is based on a true story.",
-    "explanation": "【似た文法とのニュアンスの違い】\n「実際にあった話にもとづいて制作されました」のように、史実や実話を土台にして小説・映画が創作されたことを表す定型句です（Based on a true story）。\n\n【英語直訳とのズレ・注意点】\n英語の \"based on a true story\" に完全対応する表現です。「〜をもとに」とも言い換え可能です。",
+    "explanation": "【似た文法とのニュアンスの違い】\n「実際にあった話をもとに制作されました」のように、実話や事実を材料・土台にして作品や計画が作られたことを表す定型表現です（「〜にもとづいて」と言い換えることもできます）。\n\n【英語直訳とのズレ・注意点】\n英語の \"based on a true story\" に完全対応する表現です。",
     "kanji_info": [],
     "similar": [
       {
@@ -35471,7 +35471,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
     "answer": 0,
     "correct_text": "のあげく",
     "meaning_en": "After a lot of debate and hesitation, I decided to work instead of going on to the",
-    "explanation": "【似た文法とのニュアンスの違い】\n動詞た形＋「あげく（に）」は、長時間の苦労、悩み、揉め事などを散々重ねた末に、残念ながら良くない結果や疲弊した結論に終わることを表します（「さんざん迷ったあげく就職することにした」）。「〜末に（良い結果にも使える）」と違い、疲弊感・マイナスニュアンスを含みます。\n\n【英語直訳とのズレ・注意点】\n英語の \"after all that (trouble), ended up...\" に相当します。悩み抜いた末の妥協や諦めを含んだ結末を描写します。",
+    "explanation": "【似た文法とのニュアンスの違い】\n動詞た形／名詞の＋「あげく（に）」は、長時間の苦労や話し合いなどを重ねた末に、期待に反する結果や疲弊した結論に終わることを表します（「長い議論のあげく、今回の計画は見直すことになった」）。「〜末に（良い結果にも使える）」と違い、残念さや徒労感を含みます。\n\n【英語直訳とのズレ・注意点】\n英語の \"after all that (discussion), ended up...\" に相当します。",
     "kanji_info": [],
     "similar": [
       {
@@ -35983,7 +35983,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
     "answer": 1,
     "correct_text": "お教えし",
     "meaning_en": "We are unable to divulge personal information about our customers.",
-    "explanation": "【似た文法とのニュアンスの違い】\n動詞ます形語幹＋「かねます」は、立場、規約、倫理などの制約があるため、「〜したくてもご要望に応じることができません」と丁寧に断るビジネス・接客のクッション敬語です（「個人情報はお答えしかねます」）。「できない」と直接断るのを避ける日本的な配慮表現です。\n\n【英語直訳とのズレ・注意点】\n英語の \"we are unable to / cannot possibly (due to policy)\" に相当します。角を立てずにきっぱりと断る大人のビジネス日本語です。",
+    "explanation": "【似た文法とのニュアンスの違い】\n動詞ます形語幹＋「かねます」は、立場や規約などの制約があるため、「〜したくてもご要望に応じることができません」と丁寧に断るビジネス・接客のクッション敬語です（「お客様の個人情報はお教えしかねます」）。\n\n【英語直訳とのズレ・注意点】\n英語の \"we are unable to / cannot possibly (due to policy)\" に相当します。",
     "kanji_info": [
       {
         "kanji": "教",
@@ -36292,7 +36292,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
     "answer": 3,
     "correct_text": "のあまり",
     "meaning_en": "She was so terrified that her hair suddenly turned white.",
-    "explanation": "【似た文法とのニュアンスの違い】\n感情名詞＋の「あまり」は、その感情や緊張が極限まで高まりすぎた結果、普通では考えられない極端な心身の変化や行動を起こしてしまうことを表します（「恐怖のあまり髪が真っ白になった」）。\n\n【英語直訳とのズレ・注意点】\n英語の \"so... that... / out of excessive (fear)\" にあたります。感情のメーターが振り切れて身体に異常が生じるほどの凄まじさを表します。",
+    "explanation": "【似た文法とのニュアンスの違い】\n感情名詞＋「のあまり」は、その感情が極限まで高まった結果、思わず涙が出るなどの強い反応や行動を起こしてしまうことを表します（「彼女は喜びのあまり、涙を流した」）。\n\n【英語直訳とのズレ・注意点】\n英語の \"so... that... / out of excessive joy\" にあたります。感情が抑えきれずに表に出る様子を表します。",
     "kanji_info": [],
     "similar": [
       {
@@ -36626,7 +36626,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
     "answer": 1,
     "correct_text": "せざるをえない",
     "meaning_en": "Ihave no choice but to do it because it is my job.",
-    "explanation": "【似た文法とのニュアンスの違い】\n動詞ない形（ざる）＋「を得ない」は、「本当は気が進まない・やりたくないが、組織の規律や状況から考えて、そうする以外に道がない」という不本意な選択を余儀なくされることを表します（「従わざるを得ない」）。\n\n【英語直訳とのズレ・注意点】\n英語の \"have no choice but to obey / cannot help but follow\" に直結します。本音では抵抗感がありつつも従うサラリーマンの悲哀を含みます。",
+    "explanation": "【似た文法とのニュアンスの違い】\n動詞ない形（ざる）＋「を得ない」（「する」は「せざるをえない」）は、「本当は気が進まないが、立場や状況から考えてそうする以外に道がない」という不本意な選択を表します。\n\n【英語直訳とのズレ・注意点】\n英語の \"have no choice but to do / cannot help but do\" に直結します。",
     "kanji_info": [
       {
         "kanji": "得",
@@ -38944,7 +38944,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
     "answer": 0,
     "correct_text": "しあおう",
     "meaning_en": "Let us discuss the issue freely.",
-    "explanation": "【似た文法とのニュアンスの違い】\n動詞意向形＋「ではないか」は、「さあ、みんなで一緒に大いに〜しよう！」と力強く周囲に行動を呼びかけ、アピールする演説・提言の文体です（「大いに議論しようではないか」）。単なる誘い（〜しましょう）よりも情熱的です。\n\n【英語直訳とのズレ・注意点】\n英語の \"let us (debate vigorously)! / why don't we all...!\" にあたります。演説や社内会議で全体の士気を鼓舞するリーダーシップの呼びかけです。",
+    "explanation": "【似た文法とのニュアンスの違い】\n動詞意向形＋「ではないか」は、「さあ、みんなで一緒に〜しよう！」と力強く周囲に行動を呼びかける表現です（「大いに議論しあおうではないか」）。単なる誘い（〜しましょう）よりも情熱的です。\n\n【英語直訳とのズレ・注意点】\n英語の \"let us (discuss vigorously together)! / why don't we all...!\" にあたります。",
     "kanji_info": [],
     "similar": [
       {
@@ -41348,8 +41348,8 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
     "source": "JLPT N2 実戦オリジナル問題集",
     "category": "文法形式の判断",
     "target_word": "にかかわるものだ",
-    "question": "このプロジェクトの成否は、会社の今後の評価に（　　　）と、全員が真剣に取り組んでいる。",
-    "question_ruby": "このプロジェクトの<ruby>成否<rt>せいひ</rt></ruby>は、<ruby>会社<rt>かいしゃ</rt></ruby>の<ruby>今後<rt>こんご</rt></ruby>の<ruby>評価<rt>ひょうか</rt></ruby>に（　　　）と、<ruby>全員<rt>ぜんいん</rt></ruby>が<ruby>真剣<rt>しんけん</rt></ruby>に<ruby>取り組<rt>とりく</rt></ruby>んでいる。",
+    "question": "このプロジェクトの成否は、会社の今後の評価（　　　）と、全員が真剣に取り組んでいる。",
+    "question_ruby": "このプロジェクトの<ruby>成否<rt>せいひ</rt></ruby>は、<ruby>会社<rt>かいしゃ</rt></ruby>の<ruby>今後<rt>こんご</rt></ruby>の<ruby>評価<rt>ひょうか</rt></ruby>（　　　）と、<ruby>全員<rt>ぜんいん</rt></ruby>が<ruby>真剣<rt>しんけん</rt></ruby>に<ruby>取り組<rt>とりく</rt></ruby>んでいる。",
     "choices": [
       "といったところだ",
       "ではあるまいし",
@@ -41365,7 +41365,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
     "answer": 2,
     "correct_text": "にかかわるものだ",
     "meaning_en": "The minister's remark was criticized for putting a stain on the party's reputation.",
-    "explanation": "【似た文法とのニュアンスの違い】\n名詞＋「にかかわる」は、「その事柄が、命、名誉、信用、存続といった最も根本的で失ってはならない重要事項に重大な影響や危機を及ぼす」ことを表します（「党の信用にかかわる」）。単なる「関係がある」より遥かに深刻です。\n\n【英語直訳とのズレ・注意点】\n英語の \"affect / jeopardize / put at stake (one's credibility)\" にあたります。組織の根幹を揺るがす危機感を表明します。",
+    "explanation": "【似た文法とのニュアンスの違い】\n名詞＋「にかかわる」は、「その事柄が、評価・信用・存続といった極めて重要な事項に大きな影響を及ぼす」ことを表します（「会社の今後の評価にかかわるものだ」）。単なる「関係がある」よりはるかに重大です。\n\n【英語直訳とのズレ・注意点】\n英語の \"affect / have a major bearing on (the company's future reputation)\" にあたります。",
     "kanji_info": [],
     "similar": [
       {
@@ -44699,7 +44699,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
     "answer": 2,
     "correct_text": "ならないものだろうか",
     "meaning_en": "I have a terrible headache. No medicine helps. | wonder if there is nothing I can do.",
-    "explanation": "【似た文法とのニュアンスの違い】\n動詞ない形＋「ものだろうか」は、「実現が極めて困難であることは百も承知だが、どうか奇跡的に何とかなってくれないだろうか」と心底から切実に救済や改善を懇願する独白です（「偏頭痛が何とかならないものだろうか」）。\n\n【英語直訳とのズレ・注意点】\n英語の \"isn't there any way to...? / if only something could be done about...\" にあたります。耐えがたい頭痛に苦しむ切羽詰まった心の叫びです。",
+    "explanation": "【似た文法とのニュアンスの違い】\n動詞ない形＋「ものだろうか」は、「実現は難しそうだが、何とか改善してほしい」と切実に願う気持ちを表します（「何とか（ならないものだろうか）」）。\n\n【英語直訳とのズレ・注意点】\n英語の \"isn't there any way to...? / if only something could be done about...\" にあたります。",
     "kanji_info": [],
     "similar": [
       {
@@ -46403,19 +46403,19 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
     ],
     "similar": [
       {
-        "term": "泥棒",
-        "reading": "どろぼう",
-        "meaning": "thief"
+        "term": "麺棒",
+        "reading": "めんぼう",
+        "meaning": "rolling pin"
       },
       {
         "term": "鉄棒",
-        "reading": "かなぼう",
-        "meaning": "iron rod; crowbar"
+        "reading": "てつぼう",
+        "meaning": "horizontal bar; iron bar"
       },
       {
-        "term": "ぶっきら棒",
-        "reading": "ぶっきらぼう",
-        "meaning": "curt; blunt"
+        "term": "相棒",
+        "reading": "あいぼう",
+        "meaning": "partner; buddy"
       }
     ],
     "target_word_reading": "ぼう",

@@ -2438,6 +2438,157 @@ window.addEventListener('load', function() {
         ok("G39: N5フラッシュカード(#00〜#53)学びやすい完全連続ブロック化（基本動詞①②＋する動詞 #18–20 / 形容詞 #21–23 / からだ・体調 #29–30 / 基本動詞③〜⑤ #31–33 / 純粋動詞活用20単元 て形#34–38→ない形#39–43→た形#44–48→可能形#49–53）＆textbooks連動＆CD現代化 (FIX-055) OK")
 
     # -----------------------------------------------------------------
+    # [G40] JLPT全5レベル(N5〜N1)模擬試験50回分・聴解・語彙クイズ・文法クイズ・文法テキスト・総合演習の全件精査＆213件一括修正永久保護 (FIX-056)
+    # -----------------------------------------------------------------
+    g40_issues = []
+    from itertools import permutations as _perms40
+    def _load_db40(rel):
+        _t = read_text(rel)
+        _m = re.search(r'=\s*([\[\{])', _t)
+        return json.JSONDecoder().raw_decode(_t, _m.start(1))[0]
+    def _plain40(s):
+        s = re.sub(r'<rt[^>]*>.*?</rt>', '', str(s or ''), flags=re.S | re.I)
+        return re.sub(r'<[^>]+>', '', s)
+    # 1. Verify root <-> public sync for all modified JLPT DB files
+    _g40_sync_files = [
+        f'database/jlpt_{_lv}_{_kind}.js'
+        for _lv in ('n5', 'n4', 'n3', 'n2', 'n1')
+        for _kind in ('mock_rounds', 'mock_data', 'listening_data', 'vocab_quiz_data', 'grammar_quiz_data')
+    ] + [
+        'database/jlpt_n5_grammar_details.js',
+        'database/jlpt_n4_grammar_details.js',
+        'database/jlpt_n3_grammar_details.js',
+        'database/jlpt_questions_data.js',
+    ]
+    for _sf40 in _g40_sync_files:
+        if read_text(_sf40) != read_text(f'public/{_sf40}'):
+            g40_issues.append(f"{_sf40} と public/{_sf40} が不一致です")
+            break
+    # 2. Verify ALL 250 Mock Exam ★ star-ordering questions across N5-N1 (R1-R10) + mock_data == R1
+    _star_total40 = 0
+    for _lv40 in ('n5', 'n4', 'n3', 'n2', 'n1'):
+        _mr40 = _load_db40(f'database/jlpt_{_lv40}_mock_rounds.js')
+        _r1_40 = _load_db40(f'database/jlpt_{_lv40}_mock_data.js')
+        if _r1_40 != _mr40['1']:
+            g40_issues.append(f"jlpt_{_lv40}_mock_data.js が mock_rounds['1'] と不一致です")
+        for _rn40, _rd40 in _mr40.items():
+            for _q40 in _rd40.get('questions', []):
+                if _q40.get('category') != '文の組み立て':
+                    continue
+                _star_total40 += 1
+                _tt40 = re.sub(r'<span[^>]*>[^<]*★[^<]*</span>', ' [S] ', _q40['title'])
+                _tt40 = re.sub(r'<span[^>]*jlpt-underline-blank[^>]*>.*?</span>', ' [B] ', _tt40)
+                _toks40 = re.findall(r'\[B\]|\[S\]', _plain40(_tt40.replace('★', ' [S] ')))
+                _opts40 = [_plain40(o).strip() for o in _q40['options']]
+                _ans40 = _q40['correctIndex']
+                _exp40 = _plain40(_q40.get('explanation', ''))
+                if len(_toks40) != 4 or _toks40.count('[S]') != 1:
+                    g40_issues.append(f"mock_{_lv40} R{_rn40}:Q{_q40['qNum']} ★スロット異常")
+                    break
+                _sidx40 = _toks40.index('[S]')
+                _qmatch40 = False
+                for _qs40 in re.findall(r'「([^」]{5,})」', _exp40):
+                    _qns40 = re.sub(r'[\s　・/／→★【】（）()]', '', _qs40)
+                    _ms40 = [_p for _p in _perms40(range(4)) if ''.join(re.sub(r'[\s　]', '', _opts40[i]) for i in _p) in _qns40]
+                    if _ms40:
+                        _qmatch40 = True
+                        if not any(_p[_sidx40] == _ans40 for _p in _ms40):
+                            g40_issues.append(f"mock_{_lv40} R{_rn40}:Q{_q40['qNum']} ★正解インデックス矛盾")
+                        break
+                if not _qmatch40:
+                    g40_issues.append(f"mock_{_lv40} R{_rn40}:Q{_q40['qNum']} ★解説語順と選択肢不一致")
+                    break
+        # Spot-check critical mock VG/RL fixes
+        if _lv40 == 'n5':
+            _q = next(x for x in _mr40['1']['questions'] if x['qNum'] == 1)
+            if '2「かわ（川）」' not in _q['explanation']:
+                g40_issues.append("mock_n5 R1:Q1 解説番号修正が失われています")
+        elif _lv40 == 'n4':
+            _q = next(x for x in _mr40['10']['questions'] if x['qNum'] == 28)
+            if _q['options'][_q['correctIndex']] != 'きっと':
+                g40_issues.append("mock_n4 R10:Q28 正解 'きっと' 修正が失われています")
+        elif _lv40 == 'n3':
+            _q = next(x for x in _mr40['9']['questions'] if x['qNum'] == 36)
+            if _q['options'][_q['correctIndex']] != 'にかぎって':
+                g40_issues.append("mock_n3 R9:Q36 正解 'にかぎって' 修正が失われています")
+        elif _lv40 == 'n2':
+            _q = next(x for x in _mr40['2']['questions'] if x['qNum'] == 36)
+            if _q['options'][_q['correctIndex']] != 'くさそうな':
+                g40_issues.append("mock_n2 R2:Q36 正解 'くさそうな' 修正が失われています")
+        elif _lv40 == 'n1':
+            _q = next(x for x in _mr40['8']['questions'] if x['qNum'] == 4)
+            if '※選択肢は重複しないよう整理します' in _q['explanation']:
+                g40_issues.append("mock_n1 R8:Q4 制作メモが残存しています")
+    if _star_total40 != 250:
+        g40_issues.append(f"模擬試験★問題数が250ではありません ({_star_total40})")
+    # 3. Verify Listening Drills critical fixes (n4_lis_q7, n2 lis_q29, n1 q21/22/23/27)
+    _l4_40 = _load_db40('database/jlpt_n4_listening_data.js')
+    _l4q7 = next(q for q in _l4_40['questions'] if q['id'] == 'n4_lis_q7')
+    if _l4q7['answer'] != 3 or '新聞紙' not in _plain40(_l4q7['choices'][3]) or 'トング' in json.dumps(_l4q7['choices'], ensure_ascii=False):
+        g40_issues.append("listening_n4 n4_lis_q7 の選択肢・正解修正が失われています")
+    _l2_40 = _load_db40('database/jlpt_n2_listening_data.js')
+    _l2q29 = next(q for q in _l2_40['questions'] if q['id'] == 'lis_q29')
+    if 'Choice 3 is correct.' not in _l2q29['explanation']['en'] or '3<ruby>番<rt>ばん</rt></ruby>の<ruby>選択肢<rt>せんたくし</rt></ruby>' not in _l2q29['explanation']['ja']:
+        g40_issues.append("listening_n2 lis_q29 解説選択肢番号修正が失われています")
+    _l1_40 = _load_db40('database/jlpt_n1_listening_data.js')
+    _l1_raw40 = json.dumps(_l1_40, ensure_ascii=False)
+    for _bad_l1 in ('<ruby>選択肢<rt>せんたくし</rt></ruby>3は<ruby>逆接<rt>ぎゃくせつ</rt></ruby>', '<ruby>選択肢<rt>せんたくし</rt></ruby>1は<ruby>主客<rt>しゅきゃく</rt></ruby>', '<ruby>選択肢<rt>せんたくし</rt></ruby>3は<ruby>成功<rt>せいこう</rt></ruby>', '<ruby>選択肢<rt>せんたくし</rt></ruby>3は<ruby>意味<rt>いみ</rt></ruby>が<ruby>正反対<rt>せいはんたい</rt></ruby>'):
+        if _bad_l1 in _l1_raw40:
+            g40_issues.append("listening_n1 解説の逆転選択肢番号が再発しています")
+            break
+    # 4. Verify Vocab Quizzes N5-N1 (0 missing underline/spoiler + key bug fixes)
+    for _lv40 in ('n5', 'n4', 'n3', 'n2', 'n1'):
+        _vq40 = _load_db40(f'database/jlpt_{_lv40}_vocab_quiz_data.js')
+        for _q40 in _vq40:
+            _cat40 = _q40.get('category', '')
+            if any(_k in _cat40 for _k in ('読み', '表記', '言い換え', '類義')):
+                if '<u>' not in _q40.get('question_ruby', '') and '【' not in _q40.get('question_ruby', '') and '<u>' not in _q40.get('question', '') and '【' not in _q40.get('question', ''):
+                    g40_issues.append(f"vocab_quiz_{_lv40} #{_q40['id']} 下線欠落")
+                    break
+                if '読み' in _cat40 and _q40.get('target_word') and f"<ruby>{_q40['target_word']}<rt>" in _q40.get('question_ruby', ''):
+                    g40_issues.append(f"vocab_quiz_{_lv40} #{_q40['id']} 漢字読みルビネタバレ")
+                    break
+        if _lv40 == 'n5':
+            if any('（　　　）て、' in q['question'] for q in _vq40 if q['id'] in (260, 261, 269, 270)):
+                g40_issues.append("vocab_quiz_n5 二重て(辛くてて等)が再発しています")
+        elif _lv40 == 'n4':
+            _q84 = next(q for q in _vq40 if q['id'] == 84)
+            if _q84['target_word'] != '道具' or '泥棒' in _q84['explanation']:
+                g40_issues.append("vocab_quiz_n4 #84 泥棒→道具修正が失われています")
+        elif _lv40 == 'n3':
+            _q192 = next(q for q in _vq40 if q['id'] == 192)
+            if _q192['correct_text'] != '慰めた':
+                g40_issues.append("vocab_quiz_n3 #192 タ形修正(慰めた)が失われています")
+        elif _lv40 == 'n2':
+            _q405 = next(q for q in _vq40 if q['id'] == 405)
+            _q715 = next(q for q in _vq40 if q['id'] == 715)
+            if '汚職' in json.dumps(_q405, ensure_ascii=False) or '政治家' in _q405['explanation'] or '評価に（' in _q715['question']:
+                g40_issues.append("vocab_quiz_n2 #405/#715 修正が失われています")
+        elif _lv40 == 'n1':
+            _q130 = next(q for q in _vq40 if q['id'] == 130)
+            _q139 = next(q for q in _vq40 if q['id'] == 139)
+            if _q130['correct_text'] != 'げんぞん' or '抑える' in _q139['explanation']:
+                g40_issues.append("vocab_quiz_n1 #130(げんぞん)/#139(収める)修正が失われています")
+    # 5. Verify Grammar Quizzes & Practice critical fixes
+    _gq2_40 = _load_db40('database/jlpt_n2_grammar_quiz_data.js')
+    _gq2_1207 = next(q for q in _gq2_40 if q['id'] == 1207)
+    if _gq2_1207['correct_text'] != 'でまで':
+        g40_issues.append("grammar_quiz_n2 #1207 組んでまで修正が失われています")
+    _gq1_40 = _load_db40('database/jlpt_n1_grammar_quiz_data.js')
+    _gq1_222 = next(q for q in _gq1_40 if q['id'] == 222)
+    _gq1_487 = next(q for q in _gq1_40 if q['id'] == 487)
+    if '取るに足らない問題ではない' in _gq1_222['sentence_jp'] or '完美' in _gq1_487['sentence_en']:
+        g40_issues.append("grammar_quiz_n1 #222/#487 修正が失われています")
+    _pq40 = _load_db40('database/jlpt_questions_data.js')
+    _pq5_84 = next(q for q in _pq40['n5']['grammar_reading'] if q['id'] == 'n5-g-0084')
+    if '技術的な革新' in json.dumps(_pq5_84, ensure_ascii=False):
+        g40_issues.append("jlpt_questions_data.js n5-g-0084 のN1問題混入修正が失われています")
+    if g40_issues:
+        fail("G40: JLPT全5レベル模擬試験50回分・聴解・語彙/文法クイズ・テキスト・総合演習全件精査＆213件修正保護 (FIX-056)", "; ".join(g40_issues[:5]))
+    else:
+        ok("G40: JLPT全5レベル(N5〜N1)模擬試験50回分(★250問全整合・誤答10件＆VG/RL30件修正)・聴解13件(n4_lis_q7等)・語彙クイズ78件(下線/ネタバレ0・辛くてて0・現存げんぞん等)・文法クイズ24件・テキスト69件・総合演習致命バグ修正＆root↔public完全同期 (FIX-056) OK")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

@@ -192,7 +192,7 @@ window.JLPT_N5_MOCK_DATA = {
       ],
       "correctIndex": 0,
       "weight": 1.0,
-      "explanation": "「山」の正しい読み方は「やま」です。1「かわ（川）」、3「うみ（海）」、4「もり（森）」です。"
+      "explanation": "「山」の正しい読み方は「やま」です。2「かわ（川）」、3「うみ（海）」、4「もり（森）」です。"
     },
     {
       "id": 2,
@@ -971,16 +971,16 @@ window.JLPT_N5_MOCK_DATA = {
       "title": "私の 姉は <u>びょういんの 先生</u>です。",
       "titleRuby": "<ruby>私<rt>わたし</rt></ruby>の <ruby>姉<rt>あね</rt></ruby>は <u>びょういんの <ruby>先生<rt>せんせい</rt></ruby></u>です。",
       "options": [
-        "田中さんは がくせいです。",
-        "田中さんは かしゅです。",
-        "田中さんは ぎんこういんです。",
-        "田中さんは いしゃです。"
+        "私の 姉は がくせいです。",
+        "私の 姉は かしゅです。",
+        "私の 姉は ぎんこういんです。",
+        "私の 姉は いしゃです。"
       ],
       "optionsRuby": [
-        "<ruby>田中<rt>たなか</rt></ruby>さんは がくせいです。",
-        "<ruby>田中<rt>たなか</rt></ruby>さんは かしゅです。",
-        "<ruby>田中<rt>たなか</rt></ruby>さんは ぎんこういんです。",
-        "<ruby>田中<rt>たなか</rt></ruby>さんは いしゃです。"
+        "<ruby>私<rt>わたし</rt></ruby>の <ruby>姉<rt>あね</rt></ruby>は がくせいです。",
+        "<ruby>私<rt>わたし</rt></ruby>の <ruby>姉<rt>あね</rt></ruby>は かしゅです。",
+        "<ruby>私<rt>わたし</rt></ruby>の <ruby>姉<rt>あね</rt></ruby>は ぎんこういんです。",
+        "<ruby>私<rt>わたし</rt></ruby>の <ruby>姉<rt>あね</rt></ruby>は いしゃです。"
       ],
       "correctIndex": 3,
       "weight": 1.0,
@@ -1492,7 +1492,7 @@ window.JLPT_N5_MOCK_DATA = {
       ],
       "correctIndex": 2,
       "weight": 2.0,
-      "explanation": "正しい語順は「あしたは 友だち と 電車 で 行きます」です。4番目の★に入るのは「で」です。"
+      "explanation": "正しい語順は「あしたは 友だち の うち へ 行きます」です。4番目の★に入るのは「へ」です。"
     },
     {
       "id": 56,

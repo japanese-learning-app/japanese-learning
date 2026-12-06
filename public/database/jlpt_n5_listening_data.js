@@ -884,7 +884,7 @@ window.JLPT_N5_LISTENING_DATA = {
         "ko": "정답은 2번입니다. 처음 만나는 사람에게는 「はじめまして。どうぞよろしくおねがいします」라고 말합니다."
       },
       "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n5_q34.mp3",
-      "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>34<ruby>問<rt>もん</rt></ruby>。はじめて <ruby>会<rt>あ</rt></ruby>う <ruby>人<rt>ひと</rt></ruby>に <ruby>会<rt>あ</rt></ruby>いました。<ruby>何<rt>なん</rt></ruby>と <ruby>言<rt>い</rt></ruby>いますか。</p><p><span class=\"font-bold text-[#1995AD]\">1<ruby>番<rt>ばん</rt></ruby>：</span>ありがとうございました。</p><p><span class=\"font-bold text-[#1995AD]\">2<ruby>番<rt>ばん</rt></ruby>：</span>はじめまして。どうぞ よろしく おねがいします。</p><p><span class=\"font-bold text-[#1995AD]\">3<ruby>番<rt>ばん</rt></ruby>：</span>おひさしぶりです。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。はじめて <ruby>会<rt>あ</rt></ruby>う <ruby>人<rt>ひと</rt></ruby>に <ruby>会<rt>あ</rt></ruby>いました。<ruby>何<rt>なん</rt></ruby>と <ruby>言<rt>い</rt></ruby>いますか。</p></div>"
+      "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>34<ruby>問<rt>もん</rt></ruby>。はじめて <ruby>会<rt>あ</rt></ruby>う <ruby>人<rt>ひと</rt></ruby>に、あいさつを します。<ruby>何<rt>なん</rt></ruby>と <ruby>言<rt>い</rt></ruby>いますか。</p><p><span class=\"font-bold text-[#1995AD]\">1<ruby>番<rt>ばん</rt></ruby>：</span>ありがとうございました。</p><p><span class=\"font-bold text-[#1995AD]\">2<ruby>番<rt>ばん</rt></ruby>：</span>はじめまして。どうぞ よろしく おねがいします。</p><p><span class=\"font-bold text-[#1995AD]\">3<ruby>番<rt>ばん</rt></ruby>：</span>おひさしぶりです。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>。はじめて <ruby>会<rt>あ</rt></ruby>う <ruby>人<rt>ひと</rt></ruby>に、あいさつを します。<ruby>何<rt>なん</rt></ruby>と <ruby>言<rt>い</rt></ruby>いますか。</p></div>"
     },
     {
       "id": "n5_lis_q35",
@@ -1173,7 +1173,7 @@ window.JLPT_N5_LISTENING_DATA = {
       "speech_audio_text": "だいよんじゅうろくもん。友達と 公園で 会う 約束を しました。じゅっぷん おくれて 着きました。友達に なんと 言いますか。\n\nいちばん、ごちそうさまでした。\n\nにばん、いってらっしゃい。\n\nさんばん、おまたせしました。\n\n質問。友達と 公園で 会う 約束を しました。じゅっぷん おくれて 着きました。友達に なんと 言いますか。",
       "choices": [
         "ごちそうさまでした。",
-        "いってきます。",
+        "いってらっしゃい。",
         "おまたせしました。"
       ],
       "answer": 2,

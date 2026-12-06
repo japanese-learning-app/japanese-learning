@@ -653,7 +653,7 @@ window.JLPT_N3_VOCAB_QUIZ_DATA = [
     "category": "漢字読み",
     "target_word": "就職",
     "question": "兄はコンピューターの会社への就職が決まった。",
-    "question_ruby": "<ruby>兄<rt>あに</rt></ruby>はコンピューターの<ruby>会社<rt>かいしゃ</rt></ruby>への<ruby>就職<rt>しゅうしょく</rt></ruby>が<ruby>決<rt>き</rt></ruby>まった。",
+    "question_ruby": "<ruby>兄<rt>あに</rt></ruby>はコンピューターの<ruby>会社<rt>かいしゃ</rt></ruby>への<u>就職</u>が<ruby>決<rt>き</rt></ruby>まった。",
     "choices": [
       "じゅうしょく",
       "しゅうじょく",
@@ -977,7 +977,7 @@ window.JLPT_N3_VOCAB_QUIZ_DATA = [
     "category": "漢字読み",
     "target_word": "換気",
     "question": "毎朝、窓を開けて部屋を換気するようにしている。",
-    "question_ruby": "<ruby>毎朝<rt>まいあさ</rt></ruby>、<ruby>窓<rt>まど</rt></ruby>を<ruby>開<rt>あ</rt></ruby>けて<ruby>部屋<rt>へや</rt></ruby>を<ruby>換気<rt>かんき</rt></ruby>するようにしている。",
+    "question_ruby": "<ruby>毎朝<rt>まいあさ</rt></ruby>、<ruby>窓<rt>まど</rt></ruby>を<ruby>開<rt>あ</rt></ruby>けて<ruby>部屋<rt>へや</rt></ruby>を<u>換気</u>するようにしている。",
     "choices": [
       "へんき",
       "がんき",
@@ -1301,7 +1301,7 @@ window.JLPT_N3_VOCAB_QUIZ_DATA = [
     "category": "漢字読み",
     "target_word": "訓練",
     "question": "救助隊員は災害に備えて毎日訓練を重ねている。",
-    "question_ruby": "<ruby>救助<rt>きゅうじょ</rt></ruby><ruby>隊員<rt>たいいん</rt></ruby>は<ruby>災害<rt>さいがい</rt></ruby>に<ruby>備<rt>そな</rt></ruby>えて<ruby>毎日<rt>まいにち</rt></ruby><ruby>訓練<rt>くんれん</rt></ruby>を<ruby>重<rt>かさ</rt></ruby>ねている。",
+    "question_ruby": "<ruby>救助<rt>きゅうじょ</rt></ruby><ruby>隊員<rt>たいいん</rt></ruby>は<ruby>災害<rt>さいがい</rt></ruby>に<ruby>備<rt>そな</rt></ruby>えて<ruby>毎日<rt>まいにち</rt></ruby><u>訓練</u>を<ruby>重<rt>かさ</rt></ruby>ねている。",
     "choices": [
       "くんれん",
       "くれん",
@@ -2165,7 +2165,7 @@ window.JLPT_N3_VOCAB_QUIZ_DATA = [
     "category": "漢字読み",
     "target_word": "貯金",
     "question": "毎月少しずつ貯金して、海外旅行に行くつもりだ。",
-    "question_ruby": "<ruby>毎月<rt>まいつき</rt></ruby><ruby>少<rt>すこ</rt></ruby>しずつ<ruby>貯金<rt>ちょきん</rt></ruby>して、<ruby>海外<rt>かいがい</rt></ruby><ruby>旅行<rt>りょこう</rt></ruby>に<ruby>行<rt>い</rt></ruby>くつもりだ。",
+    "question_ruby": "<ruby>毎月<rt>まいつき</rt></ruby><ruby>少<rt>すこ</rt></ruby>しずつ<u>貯金</u>して、<ruby>海外<rt>かいがい</rt></ruby><ruby>旅行<rt>りょこう</rt></ruby>に<ruby>行<rt>い</rt></ruby>くつもりだ。",
     "choices": [
       "ちょきん",
       "とっきん",
@@ -2273,7 +2273,7 @@ window.JLPT_N3_VOCAB_QUIZ_DATA = [
     "category": "漢字読み",
     "target_word": "場面",
     "question": "この小説の感動的な場面を何度も読み返した。",
-    "question_ruby": "この<ruby>小説<rt>しょうせつ</rt></ruby>の<ruby>感動<rt>かんどう</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>場面<rt>ばめん</rt></ruby>を<ruby>何<rt>なん</rt></ruby><ruby>度<rt>ど</rt></ruby>も<ruby>読み返<rt>よみかえ</rt></ruby>した。",
+    "question_ruby": "この<ruby>小説<rt>しょうせつ</rt></ruby>の<ruby>感動<rt>かんどう</rt></ruby><ruby>的<rt>てき</rt></ruby>な<u>場面</u>を<ruby>何<rt>なん</rt></ruby><ruby>度<rt>ど</rt></ruby>も<ruby>読み返<rt>よみかえ</rt></ruby>した。",
     "choices": [
       "じょうめん",
       "はめん",
@@ -2489,7 +2489,7 @@ window.JLPT_N3_VOCAB_QUIZ_DATA = [
     "category": "漢字読み",
     "target_word": "満足",
     "question": "テストの結果が良くてとても満足している。",
-    "question_ruby": "テストの<ruby>結果<rt>けっか</rt></ruby>が<ruby>良<rt>よ</rt></ruby>くてとても<ruby>満足<rt>まんぞく</rt></ruby>している。",
+    "question_ruby": "テストの<ruby>結果<rt>けっか</rt></ruby>が<ruby>良<rt>よ</rt></ruby>くてとても<u>満足</u>している。",
     "choices": [
       "まんぞく",
       "まぞく",
@@ -3083,7 +3083,7 @@ window.JLPT_N3_VOCAB_QUIZ_DATA = [
     "category": "漢字読み",
     "target_word": "鈍く",
     "question": "包丁を長く使っているので、切れ味が鈍くなっている。",
-    "question_ruby": "<ruby>包丁<rt>ほうちょう</rt></ruby>を<ruby>長<rt>なが</rt></ruby>く<ruby>使<rt>つか</rt></ruby>っているので、<ruby>切れ味<rt>きれあじ</rt></ruby>が<ruby>鈍<rt>にぶ</rt></ruby>くなっている。",
+    "question_ruby": "<ruby>包丁<rt>ほうちょう</rt></ruby>を<ruby>長<rt>なが</rt></ruby>く<ruby>使<rt>つか</rt></ruby>っているので、<ruby>切れ味<rt>きれあじ</rt></ruby>が<u>鈍く</u>なっている。",
     "choices": [
       "じゅんく",
       "にぶく",
@@ -3110,7 +3110,7 @@ window.JLPT_N3_VOCAB_QUIZ_DATA = [
     "category": "漢字読み",
     "target_word": "鋭くて",
     "question": "職人が丁寧に研いだこの包丁は、刃がとても鋭くてよく切れる。",
-    "question_ruby": "<ruby>職人<rt>しょくにん</rt></ruby>が<ruby>丁寧<rt>ていねい</rt></ruby>に<ruby>研<rt>みが</rt></ruby>いだこの<ruby>包丁<rt>ほうちょう</rt></ruby>は、<ruby>刃<rt>は</rt></ruby>がとても<ruby>鋭<rt>するど</rt></ruby>くてよく<ruby>切<rt>き</rt></ruby>れる。",
+    "question_ruby": "<ruby>職人<rt>しょくにん</rt></ruby>が<ruby>丁寧<rt>ていねい</rt></ruby>に<ruby>研<rt>と</rt></ruby>いだこの<ruby>包丁<rt>ほうちょう</rt></ruby>は、<ruby>刃<rt>は</rt></ruby>がとても<u>鋭くて</u>よく<ruby>切<rt>き</rt></ruby>れる。",
     "choices": [
       "えいどくて",
       "にぶくて",
@@ -3758,7 +3758,7 @@ window.JLPT_N3_VOCAB_QUIZ_DATA = [
     "category": "漢字読み",
     "target_word": "観測",
     "question": "毎日の天気を観測して、ノートに記録をつけた。",
-    "question_ruby": "<ruby>毎日<rt>まいにち</rt></ruby>の<ruby>天気<rt>てんき</rt></ruby>を<ruby>観測<rt>かんそく</rt></ruby>して、ノートに<ruby>記録<rt>きろく</rt></ruby>をつけた。",
+    "question_ruby": "<ruby>毎日<rt>まいにち</rt></ruby>の<ruby>天気<rt>てんき</rt></ruby>を<u>観測</u>して、ノートに<ruby>記録<rt>きろく</rt></ruby>をつけた。",
     "choices": [
       "がんそく",
       "けんそく",
@@ -4109,7 +4109,7 @@ window.JLPT_N3_VOCAB_QUIZ_DATA = [
     "category": "表記",
     "target_word": "おさめた",
     "question": "大学で心理学を熱心におさめた。",
-    "question_ruby": "<ruby>大学<rt>だいがく</rt></ruby>で<ruby>心理<rt>しんり</rt></ruby><ruby>学<rt>がく</rt></ruby>を<ruby>熱心<rt>ねっしん</rt></ruby>におさめた。",
+    "question_ruby": "<ruby>大学<rt>だいがく</rt></ruby>で<ruby>心理<rt>しんり</rt></ruby><ruby>学<rt>がく</rt></ruby>を<ruby>熱心<rt>ねっしん</rt></ruby>に<u>おさめた</u>。",
     "choices": [
       "収めた",
       "納めた",
@@ -4379,7 +4379,7 @@ window.JLPT_N3_VOCAB_QUIZ_DATA = [
     "category": "表記",
     "target_word": "とけはじめた",
     "question": "フライパンの上でバターが少しずつとけはじめた。",
-    "question_ruby": "フライパンの<ruby>上<rt>うえ</rt></ruby>でバターが<ruby>少<rt>すこ</rt></ruby>しずつとけはじめた。",
+    "question_ruby": "フライパンの<ruby>上<rt>うえ</rt></ruby>でバターが<ruby>少<rt>すこ</rt></ruby>しずつ<u>とけはじめた</u>。",
     "choices": [
       "抜け始めた",
       "溶け始めた",
@@ -5000,7 +5000,7 @@ window.JLPT_N3_VOCAB_QUIZ_DATA = [
     "category": "表記",
     "target_word": "ととのえた",
     "question": "旅行の前に必要な準備をととのえた。",
-    "question_ruby": "<ruby>旅行<rt>りょこう</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>に<ruby>必要<rt>ひつよう</rt></ruby>な<ruby>準備<rt>じゅんび</rt></ruby>をととのえた。",
+    "question_ruby": "<ruby>旅行<rt>りょこう</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>に<ruby>必要<rt>ひつよう</rt></ruby>な<ruby>準備<rt>じゅんび</rt></ruby>を<u>ととのえた</u>。",
     "choices": [
       "整えた",
       "備えた",
@@ -5164,24 +5164,24 @@ window.JLPT_N3_VOCAB_QUIZ_DATA = [
     "question": "落ち込んでいる友達を温かい言葉でなぐさめた。",
     "question_ruby": "<ruby>落<rt>お</rt></ruby>ち<ruby>込<rt>こ</rt></ruby>んでいる<ruby>友達<rt>ともだち</rt></ruby>を<ruby>温<rt>あたた</rt></ruby>かい<ruby>言葉<rt>ことば</rt></ruby>で<u>なぐさめた</u>。",
     "choices": [
-      "勧めて",
-      "慰めて",
-      "戒めて",
-      "褒めて"
+      "勧めた",
+      "慰めた",
+      "戒めた",
+      "褒めた"
     ],
     "choices_ruby": [
-      "勧めて",
-      "慰めて",
-      "戒めて",
-      "褒めて"
+      "勧めた",
+      "慰めた",
+      "戒めた",
+      "褒めた"
     ],
     "answer": 1,
-    "correct_text": "慰めて",
+    "correct_text": "慰めた",
     "meaning_en": "comforted; consoled",
     "explanation": "悲しみや苦しみを和らげるように元気づけることは「慰める（なぐさめる）」と書きます。",
     "target_word_reading": "なぐさめた",
     "correct_text_reading": "なぐさめた",
-    "correct_text_ruby": "慰めて"
+    "correct_text_ruby": "<ruby>慰<rt>なぐさ</rt></ruby>めた"
   },
   {
     "id": 193,
@@ -5648,7 +5648,7 @@ window.JLPT_N3_VOCAB_QUIZ_DATA = [
     "category": "表記",
     "target_word": "あさい",
     "question": "この川は水があさいので子供でも歩いて渡れる。",
-    "question_ruby": "この<ruby>川<rt>かわ</rt></ruby>は<ruby>水<rt>みず</rt></ruby>があさいので<ruby>子供<rt>こども</rt></ruby>でも<ruby>歩<rt>ある</rt></ruby>いて<ruby>渡<rt>わた</rt></ruby>れる。",
+    "question_ruby": "この<ruby>川<rt>かわ</rt></ruby>は<ruby>水<rt>みず</rt></ruby>が<u>あさい</u>ので<ruby>子供<rt>こども</rt></ruby>でも<ruby>歩<rt>ある</rt></ruby>いて<ruby>渡<rt>わた</rt></ruby>れる。",
     "choices": [
       "低い",
       "深い",
@@ -6296,7 +6296,7 @@ window.JLPT_N3_VOCAB_QUIZ_DATA = [
     "category": "表記",
     "target_word": "こな",
     "question": "うどんを作るために、水とこなをよく混ぜた。",
-    "question_ruby": "うどんを<ruby>作<rt>つく</rt></ruby>るために、<ruby>水<rt>みず</rt></ruby>とこなをよく<ruby>混<rt>ま</rt></ruby>ぜた。",
+    "question_ruby": "うどんを<ruby>作<rt>つく</rt></ruby>るために、<ruby>水<rt>みず</rt></ruby>と<u>こな</u>をよく<ruby>混<rt>ま</rt></ruby>ぜた。",
     "choices": [
       "砂",
       "米",
@@ -6323,7 +6323,7 @@ window.JLPT_N3_VOCAB_QUIZ_DATA = [
     "category": "表記",
     "target_word": "つぶ",
     "question": "お米を一つぶも残さずにきれいに食べた。",
-    "question_ruby": "お<ruby>米<rt>こめ</rt></ruby>を<ruby>一<rt>いち</rt></ruby>つぶも<ruby>残<rt>のこ</rt></ruby>さずにきれいに<ruby>食<rt>た</rt></ruby>べた。",
+    "question_ruby": "お<ruby>米<rt>こめ</rt></ruby>を<ruby>一<rt>いち</rt></ruby><u>つぶ</u>も<ruby>残<rt>のこ</rt></ruby>さずにきれいに<ruby>食<rt>た</rt></ruby>べた。",
     "choices": [
       "粉",
       "粒",
@@ -6404,7 +6404,7 @@ window.JLPT_N3_VOCAB_QUIZ_DATA = [
     "category": "表記",
     "target_word": "なわ",
     "question": "荷物が落ちないように、太いなわでしっかり縛った。",
-    "question_ruby": "<ruby>荷物<rt>にもつ</rt></ruby>が<ruby>落<rt>お</rt></ruby>ちないように、<ruby>太<rt>ふと</rt></ruby>いなわでしっかり<ruby>縛<rt>しば</rt></ruby>った。",
+    "question_ruby": "<ruby>荷物<rt>にもつ</rt></ruby>が<ruby>落<rt>お</rt></ruby>ちないように、<ruby>太<rt>ふと</rt></ruby>い<u>なわ</u>でしっかり<ruby>縛<rt>しば</rt></ruby>った。",
     "choices": [
       "布",
       "縄",
@@ -10751,7 +10751,7 @@ window.JLPT_N3_VOCAB_QUIZ_DATA = [
     "category": "類義語",
     "target_word": "まとめる",
     "question": "話し合いの結果、みんなの意見をまとめることにした。",
-    "question_ruby": "<ruby>話し合<rt>はなしあ</rt></ruby>いの<ruby>結果<rt>けっか</rt></ruby>、みんなの<ruby>意見<rt>いけん</rt></ruby>をまとめることにした。",
+    "question_ruby": "<ruby>話し合<rt>はなしあ</rt></ruby>いの<ruby>結果<rt>けっか</rt></ruby>、みんなの<ruby>意見<rt>いけん</rt></ruby>を<u>まとめる</u>ことにした。",
     "choices": [
       "中止にする",
       "一つにする",

@@ -1568,10 +1568,10 @@ window.JLPT_N4_GRAMMAR_QUIZ_DATA = [
     "reading": "ことになる",
     "meaning_en": "it has been decided that ~; it turns out that ~",
     "similar": "ことにする、ようになる、予定だ",
-    "sentence_jp": "来月から、会社の新しい事務所で働くことになりました。",
-    "sentence_furigana": "らいげつから、かいしゃのあたらしいじむしょではたらくことになりました。",
-    "sentence_en": "It has been decided that I will work at the company's new office starting next month.",
-    "question": "来月から、会社の新しい事務所で（　　　）。",
+    "sentence_jp": "会社の命令で、来月から新しい事務所で働くことになりました。",
+    "sentence_furigana": "かいしゃのめいれいで、らいげつからあたらしいじむしょではたらくことになりました。",
+    "sentence_en": "By company order, it has been decided that I will work at the new office starting next month.",
+    "question": "会社の命令で、来月から新しい事務所で（　　　）。",
     "choices": [
       "働いてなりました",
       "働くことになりました",
@@ -1581,8 +1581,8 @@ window.JLPT_N4_GRAMMAR_QUIZ_DATA = [
     "answer": 1,
     "correct_text": "働くことになりました",
     "notes": "<ruby>会社<rt>かいしゃ</rt></ruby>での<ruby>配置<rt>はいち</rt></ruby>や<ruby>事務所<rt>じむしょ</rt></ruby>の<ruby>移動<rt>いどう</rt></ruby>は<ruby>組織<rt>そしき</rt></ruby>の<ruby>決定<rt>けってい</rt></ruby>なので、「<ruby>働<rt>はたら</rt></ruby>くことになりました」を<ruby>使<rt>つか</rt></ruby>います。 / Company assignments are organizational decisions: 働くことになりました.",
-    "question_ruby": "<ruby>来月<rt>らいげつ</rt></ruby>から、<ruby>会社<rt>かいしゃ</rt></ruby>の<ruby>新<rt>あたら</rt></ruby>しい<ruby>事務所<rt>じむしょ</rt></ruby>で（　　　）。",
-    "sentence_jp_ruby": "<ruby>来月<rt>らいげつ</rt></ruby>から、<ruby>会社<rt>かいしゃ</rt></ruby>の<ruby>新<rt>あたら</rt></ruby>しい<ruby>事務所<rt>じむしょ</rt></ruby>で<ruby>働<rt>はたら</rt></ruby>くことになりました。",
+    "question_ruby": "<ruby>会社<rt>かいしゃ</rt></ruby>の<ruby>命令<rt>めいれい</rt></ruby>で、<ruby>来月<rt>らいげつ</rt></ruby>から<ruby>新<rt>あたら</rt></ruby>しい<ruby>事務所<rt>じむしょ</rt></ruby>で（　　　）。",
+    "sentence_jp_ruby": "<ruby>会社<rt>かいしゃ</rt></ruby>の<ruby>命令<rt>めいれい</rt></ruby>で、<ruby>来月<rt>らいげつ</rt></ruby>から<ruby>新<rt>あたら</rt></ruby>しい<ruby>事務所<rt>じむしょ</rt></ruby>で<ruby>働<rt>はたら</rt></ruby>くことになりました。",
     "choices_ruby": [
       "<ruby>働<rt>はたら</rt></ruby>いてなりました",
       "<ruby>働<rt>はたら</rt></ruby>くことになりました",
@@ -1928,10 +1928,10 @@ window.JLPT_N4_GRAMMAR_QUIZ_DATA = [
     "reading": "ておく",
     "meaning_en": "do ~ in advance (as preparation); leave ~ as is",
     "similar": "てある、てしまう、てみる",
-    "sentence_jp": "午後から友達が遊びに来るので、お菓子とジュースを買っておきます。",
-    "sentence_furigana": "ごごからともだちがあそびにくるので、おかしとジュースをかっておきます。",
-    "sentence_en": "Since my friends are coming over this afternoon, I will buy snacks and juice in advance.",
-    "question": "午後から友達が遊びに来るので、お菓子とジュースを（　　　）。",
+    "sentence_jp": "午後から友達が遊びに来るので、これからお菓子とジュースを買っておきます。",
+    "sentence_furigana": "ごごからともだちがあそびにくるので、これからおかしとじゅーすをかっておきます。",
+    "sentence_en": "Since my friends are coming over this afternoon, I will buy snacks and juice in advance from now.",
+    "question": "午後から友達が遊びに来るので、これからお菓子とジュースを（　　　）。",
     "choices": [
       "買ってあります",
       "買うおきます",
@@ -1941,8 +1941,8 @@ window.JLPT_N4_GRAMMAR_QUIZ_DATA = [
     "answer": 2,
     "correct_text": "買っておきます",
     "notes": "<ruby>友達<rt>ともだち</rt></ruby>が<ruby>来<rt>く</rt></ruby>る<ruby>前<rt>まえ</rt></ruby>の『<ruby>事前<rt>じぜん</rt></ruby><ruby>準備<rt>じゅんび</rt></ruby>の<ruby>動作<rt>どうさ</rt></ruby>』なので、「<ruby>買<rt>か</rt></ruby>っておきます」が<ruby>正解<rt>せいかい</rt></ruby>です。<ruby>目的<rt>もくてき</rt></ruby><ruby>語<rt>ご</rt></ruby>の<ruby>助詞<rt>じょし</rt></ruby>が「を」なので「<ruby>買<rt>か</rt></ruby>ってあります」よりも<ruby>自然<rt>しぜん</rt></ruby>です。 / Buying snacks beforehand as preparation takes 買っておきます.",
-    "question_ruby": "<ruby>午後<rt>ごご</rt></ruby>から<ruby>友達<rt>ともだち</rt></ruby>が<ruby>遊<rt>あそ</rt></ruby>びに<ruby>来<rt>く</rt></ruby>るので、お<ruby>菓子<rt>かし</rt></ruby>とジュースを（　　　）。",
-    "sentence_jp_ruby": "<ruby>午後<rt>ごご</rt></ruby>から<ruby>友達<rt>ともだち</rt></ruby>が<ruby>遊<rt>あそ</rt></ruby>びに<ruby>来<rt>く</rt></ruby>るので、お<ruby>菓子<rt>かし</rt></ruby>とジュースを<ruby>買<rt>か</rt></ruby>っておきます。",
+    "question_ruby": "<ruby>午後<rt>ごご</rt></ruby>から<ruby>友達<rt>ともだち</rt></ruby>が<ruby>遊<rt>あそ</rt></ruby>びに<ruby>来<rt>く</rt></ruby>るので、これからお<ruby>菓子<rt>かし</rt></ruby>とジュースを（　　　）。",
+    "sentence_jp_ruby": "<ruby>午後<rt>ごご</rt></ruby>から<ruby>友達<rt>ともだち</rt></ruby>が<ruby>遊<rt>あそ</rt></ruby>びに<ruby>来<rt>く</rt></ruby>るので、これからお<ruby>菓子<rt>かし</rt></ruby>とジュースを<ruby>買<rt>か</rt></ruby>っておきます。",
     "choices_ruby": [
       "<ruby>買<rt>か</rt></ruby>ってあります",
       "<ruby>買<rt>か</rt></ruby>うおきます",
@@ -2503,7 +2503,7 @@ window.JLPT_N4_GRAMMAR_QUIZ_DATA = [
     "sentence_en": "Since it has started getting dark outside, let's go home early.",
     "question": "外がだんだん（　　　）ので、早く家に帰りましょう。",
     "choices": [
-      "暗くなってきます",
+      "暗くなってきただ",
       "暗いだった",
       "暗くなってきた",
       "暗くなってきたな"
@@ -2514,7 +2514,7 @@ window.JLPT_N4_GRAMMAR_QUIZ_DATA = [
     "question_ruby": "<ruby>外<rt>そと</rt></ruby>がだんだん（　　　）ので、<ruby>早<rt>はや</rt></ruby>く<ruby>家<rt>いえ</rt></ruby>に<ruby>帰<rt>かえ</rt></ruby>りましょう。",
     "sentence_jp_ruby": "<ruby>外<rt>そと</rt></ruby>がだんだん<ruby>暗<rt>くら</rt></ruby>くなってきたので、<ruby>早<rt>はや</rt></ruby>く<ruby>家<rt>いえ</rt></ruby>に<ruby>帰<rt>かえ</rt></ruby>りましょう。",
     "choices_ruby": [
-      "<ruby>暗<rt>くら</rt></ruby>くなってきます",
+      "<ruby>暗<rt>くら</rt></ruby>くなってきただ",
       "<ruby>暗<rt>くら</rt></ruby>いだった",
       "<ruby>暗<rt>くら</rt></ruby>くなってきた",
       "<ruby>暗<rt>くら</rt></ruby>くなってきたな"
@@ -3733,7 +3733,7 @@ window.JLPT_N4_GRAMMAR_QUIZ_DATA = [
     "sentence_en": "Our cat wants to go outside and keeps meowing in front of the door.",
     "question": "うちの猫は外へ（　　　）、ドアの前でずっと鳴いています。",
     "choices": [
-      "出たくて",
+      "出たいで",
       "出たがって",
       "出ほしくて",
       "出たそうで"
@@ -3744,7 +3744,7 @@ window.JLPT_N4_GRAMMAR_QUIZ_DATA = [
     "question_ruby": "うちの<ruby>猫<rt>ねこ</rt></ruby>は<ruby>外<rt>そと</rt></ruby>へ（　　　）、ドアの<ruby>前<rt>まえ</rt></ruby>でずっと<ruby>鳴<rt>な</rt></ruby>いています。",
     "sentence_jp_ruby": "うちの<ruby>猫<rt>ねこ</rt></ruby>は<ruby>外<rt>そと</rt></ruby>へ<ruby>出<rt>で</rt></ruby>たがって、ドアの<ruby>前<rt>まえ</rt></ruby>でずっと<ruby>鳴<rt>な</rt></ruby>いています。",
     "choices_ruby": [
-      "<ruby>出<rt>で</rt></ruby>たくて",
+      "<ruby>出<rt>で</rt></ruby>たいで",
       "<ruby>出<rt>で</rt></ruby>たがって",
       "<ruby>出<rt>で</rt></ruby>ほしくて",
       "<ruby>出<rt>で</rt></ruby>たそうで"
@@ -5294,7 +5294,7 @@ window.JLPT_N4_GRAMMAR_QUIZ_DATA = [
     "question": "今すぐタクシーに（　　　）、会議の時間に間に合いますよ。",
     "choices": [
       "乗りに",
-      "乗るなら",
+      "乗るば",
       "乗れば",
       "乗ればで"
     ],
@@ -5305,7 +5305,7 @@ window.JLPT_N4_GRAMMAR_QUIZ_DATA = [
     "sentence_jp_ruby": "<ruby>今<rt>いま</rt></ruby>すぐタクシーに<ruby>乗<rt>の</rt></ruby>れば、<ruby>会議<rt>かいぎ</rt></ruby>の<ruby>時間<rt>じかん</rt></ruby>に<ruby>間<rt>ま</rt></ruby>に<ruby>合<rt>あ</rt></ruby>いますよ。",
     "choices_ruby": [
       "<ruby>乗<rt>の</rt></ruby>りに",
-      "<ruby>乗<rt>の</rt></ruby>るなら",
+      "<ruby>乗<rt>の</rt></ruby>るば",
       "<ruby>乗<rt>の</rt></ruby>れば",
       "<ruby>乗<rt>の</rt></ruby>ればで"
     ],
@@ -7208,10 +7208,10 @@ window.JLPT_N4_GRAMMAR_QUIZ_DATA = [
     "reading": "させてくれる",
     "meaning_en": "let me do ~ / kindly allow to do ~",
     "similar": "させる、てもらう、てくれる",
-    "sentence_jp": "とても大事なことなので、家族と相談してから決めさせてください。",
-    "sentence_furigana": "とてもだいじなことなので、かぞくとそうだんしてからきめさせてください。",
-    "sentence_en": "Because it is a very important matter, please let me decide after consulting with my family.",
-    "question": "とても大事なことなので、家族と相談してから（　　　）ください。",
+    "sentence_jp": "私にも少し時間をください。とても大事なことなので、家族と相談してから決めさせてください。",
+    "sentence_furigana": "わたしにもすこしじかんをください。とてもだいじなことなので、かぞくとそうだんしてからきめさせてください。",
+    "sentence_en": "Please give me a little time too. Because it is a very important matter, please let me decide after consulting with my family.",
+    "question": "私にも少し時間をください。とても大事なことなので、家族と相談してから（　　　）ください。",
     "choices": [
       "決めさせて",
       "決められて",
@@ -7221,8 +7221,8 @@ window.JLPT_N4_GRAMMAR_QUIZ_DATA = [
     "answer": 0,
     "correct_text": "決めさせて",
     "notes": "<ruby>相談<rt>そうだん</rt></ruby>して<ruby>決<rt>き</rt></ruby>めるのは「<ruby>私<rt>わたし</rt></ruby>」なので、「<ruby>私<rt>わたし</rt></ruby>が<ruby>決<rt>き</rt></ruby>めるのを<ruby>待<rt>ま</rt></ruby>って<ruby>許<rt>ゆる</rt></ruby>してください」という<ruby>意味<rt>いみ</rt></ruby>の「<ruby>決<rt>き</rt></ruby>めさせてください」が<ruby>正解<rt>せいかい</rt></ruby>です。「<ruby>決<rt>き</rt></ruby>めてください」だと<ruby>相手<rt>あいて</rt></ruby>に<ruby>決<rt>き</rt></ruby>めてもらう<ruby>意味<rt>いみ</rt></ruby>になります。 / Since 'I' am the one who will consult my family and decide, use 決めさせてください ('please let me decide').",
-    "question_ruby": "とても<ruby>大事<rt>だいじ</rt></ruby>なことなので、<ruby>家族<rt>かぞく</rt></ruby>と<ruby>相談<rt>そうだん</rt></ruby>してから（　　　）ください。",
-    "sentence_jp_ruby": "とても<ruby>大事<rt>だいじ</rt></ruby>なことなので、<ruby>家族<rt>かぞく</rt></ruby>と<ruby>相談<rt>そうだん</rt></ruby>してから<ruby>決<rt>き</rt></ruby>めさせてください。",
+    "question_ruby": "<ruby>私<rt>わたし</rt></ruby>にも<ruby>少<rt>すこ</rt></ruby>し<ruby>時間<rt>じかん</rt></ruby>をください。とても<ruby>大事<rt>だいじ</rt></ruby>なことなので、<ruby>家族<rt>かぞく</rt></ruby>と<ruby>相談<rt>そうだん</rt></ruby>してから（　　　）ください。",
+    "sentence_jp_ruby": "<ruby>私<rt>わたし</rt></ruby>にも<ruby>少<rt>すこ</rt></ruby>し<ruby>時間<rt>じかん</rt></ruby>をください。とても<ruby>大事<rt>だいじ</rt></ruby>なことなので、<ruby>家族<rt>かぞく</rt></ruby>と<ruby>相談<rt>そうだん</rt></ruby>してから<ruby>決<rt>き</rt></ruby>めさせてください。",
     "choices_ruby": [
       "<ruby>決<rt>き</rt></ruby>めさせて",
       "<ruby>決<rt>き</rt></ruby>められて",

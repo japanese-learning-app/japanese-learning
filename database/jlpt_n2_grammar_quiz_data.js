@@ -22789,8 +22789,8 @@ window.JLPT_N2_GRAMMAR_QUIZ_DATA = [
     "answer": 1,
     "correct_text": "に向かって",
     "notes": "",
-    "question_ruby": "<ruby>学生<rt>がくせい</rt></ruby>たちは<ruby>黑<rt>くろ</rt></ruby><ruby>板<rt>いた</rt></ruby>【　　】<ruby>座っ<rt>すわっ</rt></ruby>ている。",
-    "sentence_jp_ruby": "<ruby>学生<rt>がくせい</rt></ruby>たちは<ruby>黑<rt>くろ</rt></ruby><ruby>板<rt>いた</rt></ruby>に<ruby>向<rt>む</rt></ruby>かって<ruby>座っ<rt>すわっ</rt></ruby>ている。",
+    "question_ruby": "<ruby>学生<rt>がくせい</rt></ruby>たちは<ruby>黒<rt>くろ</rt></ruby><ruby>板<rt>いた</rt></ruby>【　　】<ruby>座っ<rt>すわっ</rt></ruby>ている。",
+    "sentence_jp_ruby": "<ruby>学生<rt>がくせい</rt></ruby>たちは<ruby>黒<rt>くろ</rt></ruby><ruby>板<rt>いた</rt></ruby>に<ruby>向<rt>む</rt></ruby>かって<ruby>座っ<rt>すわっ</rt></ruby>ている。",
     "choices_ruby": [
       "だけのことはある",
       "に<ruby>向<rt>む</rt></ruby>かって",
@@ -25838,7 +25838,7 @@ window.JLPT_N2_GRAMMAR_QUIZ_DATA = [
     "similar": "にわたり、を通じて、の長きにわたり、全体に及んで、広範囲に、全期間を通じて",
     "sentence_jp": "雨が2週間にわたって降り続いた。",
     "sentence_furigana": "あめが2しゅうかんにわたっておりつづいた。",
-    "sentence_en": "The rain continued throughout the entire week.",
+    "sentence_en": "The rain continued for two weeks.",
     "question": "雨が2週間【　　】降り続いた。",
     "choices": [
       "にわたって",
@@ -26408,7 +26408,7 @@ window.JLPT_N2_GRAMMAR_QUIZ_DATA = [
     "similar": "で、において、にて、場所で、手段として、公の場で",
     "sentence_jp": "最後のシーンは京都のお寺にて撮影されたそうです。",
     "sentence_furigana": "さいごのシーンはきょうとのおてらにてさつえいされたそうです。",
-    "sentence_en": "The last scene will be shot at a temple in Tokyo.",
+    "sentence_en": "I heard the last scene was shot at a temple in Kyoto.",
     "question": "最後のシーンは京都のお寺【　　】撮影されたそうです。",
     "choices": [
       "に越したことはない",
@@ -26888,7 +26888,7 @@ window.JLPT_N2_GRAMMAR_QUIZ_DATA = [
     "similar": "の指導のもとで、の下に、の庇護のもと、の支配下で、の条件のもと",
     "sentence_jp": "彼は有名なデザイナーの下で、4年間勉強してきたそうだ。",
     "sentence_furigana": "かれはゆうめいなデザイナーのもとで、4ねんかんべんきょうしてきたそうだ。",
-    "sentence_en": "He has apparently been studying for three years under a famous designer.",
+    "sentence_en": "He has apparently been studying for four years under a famous designer.",
     "question": "彼は有名なデザイナー【　　】、4年間勉強してきたそうだ。",
     "choices": [
       "の下で",
@@ -28004,7 +28004,7 @@ window.JLPT_N2_GRAMMAR_QUIZ_DATA = [
       "から見ると",
       "抜いた",
       "かと思ったら",
-      "抜く"
+      "かけない"
     ],
     "answer": 1,
     "correct_text": "抜いた",
@@ -28015,7 +28015,7 @@ window.JLPT_N2_GRAMMAR_QUIZ_DATA = [
       "から<ruby>見<rt>み</rt></ruby>ると",
       "<ruby>抜<rt>ぬ</rt></ruby>いた",
       "かと<ruby>思<rt>おも</rt></ruby>ったら",
-      "<ruby>抜<rt>ぬ</rt></ruby>く"
+      "かけない"
     ],
     "correct_text_ruby": "<ruby>抜<rt>ぬ</rt></ruby>いた"
   },
@@ -29501,7 +29501,7 @@ window.JLPT_N2_GRAMMAR_QUIZ_DATA = [
     "sentence_en": "That dictionary is useful and in addition it is not expensive.",
     "question": "あの辞書は役に立つし、【　　】高くない。",
     "choices": [
-      "ちっとも",
+      "かねない",
       "おまけに",
       "よりほかない",
       "つつ"
@@ -29512,7 +29512,7 @@ window.JLPT_N2_GRAMMAR_QUIZ_DATA = [
     "question_ruby": "あの<ruby>辞書<rt>じしょ</rt></ruby>は<ruby>役に立つ<rt>やくにたつ</rt></ruby>し、【　　】<ruby>高く<rt>たかく</rt></ruby>ない。",
     "sentence_jp_ruby": "あの<ruby>辞書<rt>じしょ</rt></ruby>は<ruby>役に立つ<rt>やくにたつ</rt></ruby>し、おまけに<ruby>高く<rt>たかく</rt></ruby>ない。",
     "choices_ruby": [
-      "ちっとも",
+      "かねない",
       "おまけに",
       "よりほかない",
       "つつ"
@@ -34418,7 +34418,7 @@ window.JLPT_N2_GRAMMAR_QUIZ_DATA = [
     "similar": "せめて、すくなくとも、最低でも、少なくとも、少なめに見積もっても",
     "sentence_jp": "彼は少なくとも1日に11時間働いた。",
     "sentence_furigana": "かれはすくなくとも1にちに11じかんはたらいた。",
-    "sentence_en": "He worked for at least 8 hours a day.",
+    "sentence_en": "He worked for at least 11 hours a day.",
     "question": "彼は【　　】1日に11時間働いた。",
     "choices": [
       "でしかない",
@@ -36192,22 +36192,22 @@ window.JLPT_N2_GRAMMAR_QUIZ_DATA = [
     "question": "無理なローンを組ん【　　】、高級車を買うつもりはない。",
     "choices": [
       "恐れがある",
-      "てまで",
+      "でまで",
       "中を",
       "かと思ったら"
     ],
     "answer": 1,
-    "correct_text": "てまで",
+    "correct_text": "でまで",
     "notes": "",
     "question_ruby": "<ruby>無理<rt>むり</rt></ruby>なローンを<ruby>組ん<rt>くん</rt></ruby>【　　】、<ruby>高級車<rt>こうきゅうしゃ</rt></ruby>を<ruby>買う<rt>かう</rt></ruby>つもりはない。",
     "sentence_jp_ruby": "<ruby>無理<rt>むり</rt></ruby>なローンを<ruby>組ん<rt>くん</rt></ruby>でまで、<ruby>高級車<rt>こうきゅうしゃ</rt></ruby>を<ruby>買う<rt>かう</rt></ruby>つもりはない。",
     "choices_ruby": [
       "<ruby>恐<rt>おそ</rt></ruby>れがある",
-      "てまで",
+      "でまで",
       "<ruby>中<rt>なか</rt></ruby>を",
       "かと<ruby>思<rt>おも</rt></ruby>ったら"
     ],
-    "correct_text_ruby": "てまで"
+    "correct_text_ruby": "でまで"
   },
   {
     "id": 1208,
@@ -39368,7 +39368,7 @@ window.JLPT_N2_GRAMMAR_QUIZ_DATA = [
     "similar": "とは限らない、というものではない、わけではない、必ずしも～ない",
     "sentence_jp": "お金があれば幸せだというものでもない。",
     "sentence_furigana": "おかねがあればしあわせだというものでもない。",
-    "sentence_en": "Just by having no money is no guarantee that you will be happy.",
+    "sentence_en": "Just having money is no guarantee that you will be happy.",
     "question": "お金があれば幸せだ【　　】。",
     "choices": [
       "たまえ",
@@ -42338,7 +42338,7 @@ window.JLPT_N2_GRAMMAR_QUIZ_DATA = [
     "similar": "は別として、はさておき、はともかく、は問題にせず、ひとまず置いて",
     "sentence_jp": "漢字を読むことはともかく、書くことは苦手だ。",
     "sentence_furigana": "かんじをよむことはともかく、かくことはにがてだ。",
-    "sentence_en": "I can't even write kanji, let alone read it.",
+    "sentence_en": "Setting aside reading kanji, I'm bad at writing it.",
     "question": "漢字を読むこと【　　】、書くことは苦手だ。",
     "choices": [
       "に沿って",
@@ -42698,7 +42698,7 @@ window.JLPT_N2_GRAMMAR_QUIZ_DATA = [
     "similar": "すこしだけ、わずかに、ほんの、かろうじて、ぎりぎり、ごく少量",
     "sentence_jp": "私の会社の社員の数は4年前と比べると、わずかに減った。",
     "sentence_furigana": "わたしのかいしゃのしゃいんのかずは4ねんまえとくらべると、わずかにへった。",
-    "sentence_en": "The number of employees in my company has decreased slightly compared to that of three years ago.",
+    "sentence_en": "The number of employees in my company has decreased slightly compared to that of four years ago.",
     "question": "私の会社の社員の数は4年前と比べると、【　　】減った。",
     "choices": [
       "にすぎない",
@@ -43508,7 +43508,7 @@ window.JLPT_N2_GRAMMAR_QUIZ_DATA = [
     "similar": "より、から、～を起点として、～以降、～の時点から",
     "sentence_jp": "授業は10月1日より開始です。",
     "sentence_furigana": "じゅぎょうは10がつ1にちよりかいしです。",
-    "sentence_en": "Classes start from the 1st of April.",
+    "sentence_en": "Classes start from October 1st.",
     "question": "授業は10月1日【　　】開始です。",
     "choices": [
       "よほど",

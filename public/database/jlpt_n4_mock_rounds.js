@@ -1476,9 +1476,9 @@ window.JLPT_N4_MOCK_ROUNDS = {
           "いただいても",
           "<ruby>荷物<rt>にもつ</rt></ruby>を"
         ],
-        "correctIndex": 3,
+        "correctIndex": 0,
         "weight": 2.0,
-        "explanation": "正しい語順は「すみませんが、ここに【荷物を】【少しの間】【置かせて】【いただいても】よろしいでしょうか。」です。★（1番目）に入るのは「荷物を」です。"
+        "explanation": "正しい語順は「すみませんが、ここに【私の】【荷物を】【置かせて】【いただいても】よろしいでしょうか。」です。★（1番目）に入るのは「私の」です。"
       },
       {
         "id": 55,
@@ -1544,13 +1544,13 @@ window.JLPT_N4_MOCK_ROUNDS = {
         "options": [
           "ありませんでした",
           "ありません",
-          "なかったです",
+          "いませんでした",
           "ないでした"
         ],
         "optionsRuby": [
           "ありませんでした",
           "ありません",
-          "なかったです",
+          "いませんでした",
           "ないでした"
         ],
         "correctIndex": 0,
@@ -4140,8 +4140,8 @@ window.JLPT_N4_MOCK_ROUNDS = {
         "category": "文の組み立て",
         "qNum": 53,
         "star_pos": 1,
-        "title": "来週の旅行に <span class='jlpt-underline-blank' style='text-align:center;font-weight:900;color:#127285;'>★</span> <span class='jlpt-underline-blank'></span> <span class='jlpt-underline-blank'></span> <span class='jlpt-underline-blank'></span> まだ決まっていません。",
-        "titleRuby": "<ruby>来週<rt>らいしゅう</rt></ruby>の<ruby>旅行<rt>りょこう</rt></ruby>に <span class='jlpt-underline-blank' style='text-align:center;font-weight:900;color:#127285;'>★</span> <span class='jlpt-underline-blank'></span> <span class='jlpt-underline-blank'></span> <span class='jlpt-underline-blank'></span> まだ<ruby>決<rt>き</rt></ruby>まっていません。",
+        "title": "来週の旅行に <span class='jlpt-underline-blank' style='text-align:center;font-weight:900;color:#127285;'>★</span> <span class='jlpt-underline-blank'></span> <span class='jlpt-underline-blank'></span> <span class='jlpt-underline-blank'></span> 決まっていません。",
+        "titleRuby": "<ruby>来週<rt>らいしゅう</rt></ruby>の<ruby>旅行<rt>りょこう</rt></ruby>に <span class='jlpt-underline-blank' style='text-align:center;font-weight:900;color:#127285;'>★</span> <span class='jlpt-underline-blank'></span> <span class='jlpt-underline-blank'></span> <span class='jlpt-underline-blank'></span> <ruby>決<rt>き</rt></ruby>まっていません。",
         "options": [
           "行くのか",
           "まだ",
@@ -4156,7 +4156,7 @@ window.JLPT_N4_MOCK_ROUNDS = {
         ],
         "correctIndex": 3,
         "weight": 2.0,
-        "explanation": "正しい語順は「来週の旅行に【誰が】【行くか】【詳しいことは】【何も】まだ決まっていません。」です。★（1番目）に入るのは「誰が」です。"
+        "explanation": "正しい語順は「来週の旅行に【誰が】【行くのか】【まだ】【はっきり】決まっていません。」です。★（1番目）に入るのは「誰が」です。"
       },
       {
         "id": 54,
@@ -4832,8 +4832,8 @@ window.JLPT_N4_MOCK_ROUNDS = {
         "audioUrl": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/mock_n4/n4_m02_q78.mp3",
         "title": "男の人は これから まず なにを しますか。",
         "titleRuby": "<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は これから まず なにを しますか。",
-        "script": "男の人：すみません、あしたの 朝 ７時に チェックアウトしたいんですが、朝ごはんは 何時から 食べられますか。\n女の人：レストランは 朝 ６時半から あいて おりますので、お召し上がり いただけます。\n男の人：よかった。じゃあ、荷物を 空港へ 送りたいんですが、あしたの 朝でも 間に合いますか。\n女の人：空港への 宅配便は 今夜の ９時までに フロントへ お持ち いただく 必要が ございます。\n男の人：そうなんですか。いま ８時だから、すぐ 部屋に 戻って 荷物を まとめて 持って きます。。",
-        "scriptRuby": "<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：すみません、あしたの <ruby>朝<rt>あさ</rt></ruby> ７<ruby>時<rt>じ</rt></ruby>に チェックアウトしたいんですが、<ruby>朝<rt>あさ</rt></ruby>ごはんは<ruby>何時<rt>なんじ</rt></ruby>から <ruby>食<rt>た</rt></ruby>べられますか。\n<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：レストランは <ruby>朝<rt>あさ</rt></ruby> ６<ruby>時半<rt>じはん</rt></ruby>から あいて おりますので、お<ruby>召し上<rt>めしあ</rt></ruby>がり いただけます。\n<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：よかった。じゃあ、<ruby>荷物<rt>にもつ</rt></ruby>を <ruby>空港<rt>くうこう</rt></ruby>へ <ruby>送<rt>おく</rt></ruby>りたいんですが、あしたの <ruby>朝<rt>あさ</rt></ruby>でも <ruby>間に合<rt>まにあ</rt></ruby>いますか。\n<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：<ruby>空港<rt>くうこう</rt></ruby>への <ruby>宅配<rt>たくはい</rt></ruby><ruby>便<rt>びん</rt></ruby>は <ruby>今夜<rt>こんや</rt></ruby>の ９<ruby>時<rt>じ</rt></ruby>までに フロントへ お<ruby>持<rt>も</rt></ruby>ち いただく <ruby>必要<rt>ひつよう</rt></ruby>が ございます。\n<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：そうなんですか。いま ８<ruby>時<rt>じ</rt></ruby>だから、すぐ <ruby>部屋<rt>へや</rt></ruby>に <ruby>戻<rt>もど</rt></ruby>って <ruby>荷物<rt>にもつ</rt></ruby>を まとめて <ruby>持<rt>も</rt></ruby>って きます。。",
+        "script": "男の人：すみません、あしたの 朝 ７時に チェックアウトしたいんですが、朝ごはんは 何時から 食べられますか。\n女の人：レストランは 朝 ６時半から あいて おりますので、お召し上がり いただけます。\n男の人：よかった。じゃあ、荷物を 空港へ 送りたいんですが、あしたの 朝でも 間に合いますか。\n女の人：空港への 宅配便は 今夜の ９時までに フロントへ お持ち いただく 必要が ございます。\n男の人：そうなんですか。いま ８時だから、すぐ 部屋に 戻って 荷物を まとめて 持って きます。",
+        "scriptRuby": "<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：すみません、あしたの <ruby>朝<rt>あさ</rt></ruby> ７<ruby>時<rt>じ</rt></ruby>に チェックアウトしたいんですが、<ruby>朝<rt>あさ</rt></ruby>ごはんは<ruby>何時<rt>なんじ</rt></ruby>から <ruby>食<rt>た</rt></ruby>べられますか。\n<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：レストランは <ruby>朝<rt>あさ</rt></ruby> ６<ruby>時半<rt>じはん</rt></ruby>から あいて おりますので、お<ruby>召し上<rt>めしあ</rt></ruby>がり いただけます。\n<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：よかった。じゃあ、<ruby>荷物<rt>にもつ</rt></ruby>を <ruby>空港<rt>くうこう</rt></ruby>へ <ruby>送<rt>おく</rt></ruby>りたいんですが、あしたの <ruby>朝<rt>あさ</rt></ruby>でも <ruby>間に合<rt>まにあ</rt></ruby>いますか。\n<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：<ruby>空港<rt>くうこう</rt></ruby>への <ruby>宅配<rt>たくはい</rt></ruby><ruby>便<rt>びん</rt></ruby>は <ruby>今夜<rt>こんや</rt></ruby>の ９<ruby>時<rt>じ</rt></ruby>までに フロントへ お<ruby>持<rt>も</rt></ruby>ち いただく <ruby>必要<rt>ひつよう</rt></ruby>が ございます。\n<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：そうなんですか。いま ８<ruby>時<rt>じ</rt></ruby>だから、すぐ <ruby>部屋<rt>へや</rt></ruby>に <ruby>戻<rt>もど</rt></ruby>って <ruby>荷物<rt>にもつ</rt></ruby>を まとめて <ruby>持<rt>も</rt></ruby>って きます。",
         "options": [
           "レストランへ 朝ごはんを 食べに 行く",
           "部屋で 荷物を まとめて フロントへ 持って くる",
@@ -6288,23 +6288,23 @@ window.JLPT_N4_MOCK_ROUNDS = {
         "subsectionId": "s1_m4",
         "category": "言い換え類義",
         "qNum": 30,
-        "title": "ここで 靴を <u>ぬいで</u> ください。",
-        "titleRuby": "ここで <ruby>靴<rt>くつ</rt></ruby>を <u>ぬいで</u> ください。",
+        "title": "ここで 帽子を <u>ぬいで</u> ください。",
+        "titleRuby": "ここで <ruby>帽子<rt>ぼうし</rt></ruby>を <u>ぬいで</u> ください。",
         "options": [
-          "はいて",
+          "かぶって",
           "とって",
           "みがいて",
           "そろえて"
         ],
         "optionsRuby": [
-          "はいて",
+          "かぶって",
           "とって",
           "みがいて",
           "そろえて"
         ],
         "correctIndex": 1,
         "weight": 1.0,
-        "explanation": "身につけている靴や服を「ぬぐ（脱ぐ）」は「外す・とる」という意味です。"
+        "explanation": "身につけている帽子などを「ぬぐ（脱ぐ）」は「外す・とる（帽子をとる）」と言い換えることができます。"
       },
       {
         "id": 31,
@@ -6809,7 +6809,7 @@ window.JLPT_N4_MOCK_ROUNDS = {
         ],
         "correctIndex": 2,
         "weight": 2.0,
-        "explanation": "正しい語順は「あの有名な美術館は、【予約を】【しておかなければ】【チケットを】【買っても】入れないそうです。」です。★（2番目）に入るのは「しておかなければ」です。"
+        "explanation": "正しい語順は「あの有名な美術館は、【予約を】【しておかなければ】【ならない】【ので、簡単には】入れないそうです。」です。★（2番目）に入るのは「しておかなければ」です。"
       },
       {
         "id": 52,
@@ -10238,8 +10238,8 @@ window.JLPT_N4_MOCK_ROUNDS = {
         "audioUrl": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/mock_n4/n4_m02_q78.mp3",
         "title": "男の人は これから まず なにを しますか。",
         "titleRuby": "<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は これから まず なにを しますか。",
-        "script": "男の人：すみません、あしたの 朝 ７時に チェックアウトしたいんですが、朝ごはんは 何時から 食べられますか。\n女の人：レストランは 朝 ６時半から あいて おりますので、お食事いただけますよ。\n男の人：よかった。じゃあ、荷物を 空港へ 送りたいんですが、あしたの 朝でも 間に合いますか。\n女の人：空港への 宅配便は 今夜の ９時までに フロントへ お持ち いただく 必要が ございます。\n男の人：そうなんですか。いま ８時だから、すぐ 部屋に 戻って 荷物を まとめて 持って きます。。",
-        "scriptRuby": "<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：すみません、あしたの <ruby>朝<rt>あさ</rt></ruby> ７<ruby>時<rt>じ</rt></ruby>に チェックアウトしたいんですが、<ruby>朝<rt>あさ</rt></ruby>ごはんは<ruby>何時<rt>なんじ</rt></ruby>から <ruby>食<rt>た</rt></ruby>べられますか。\n<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：レストランは <ruby>朝<rt>あさ</rt></ruby> ６<ruby>時半<rt>じはん</rt></ruby>から あいて おりますので、お<ruby>食事<rt>しょくじ</rt></ruby>いただけますよ。\n<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：よかった。じゃあ、<ruby>荷物<rt>にもつ</rt></ruby>を <ruby>空港<rt>くうこう</rt></ruby>へ <ruby>送<rt>おく</rt></ruby>りたいんですが、あしたの <ruby>朝<rt>あさ</rt></ruby>でも <ruby>間に合<rt>まにあ</rt></ruby>いますか。\n<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：<ruby>空港<rt>くうこう</rt></ruby>への <ruby>宅配<rt>たくはい</rt></ruby><ruby>便<rt>びん</rt></ruby>は <ruby>今夜<rt>こんや</rt></ruby>の ９<ruby>時<rt>じ</rt></ruby>までに フロントへ お<ruby>持<rt>も</rt></ruby>ち いただく <ruby>必要<rt>ひつよう</rt></ruby>が ございます。\n<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：そうなんですか。いま ８<ruby>時<rt>じ</rt></ruby>だから、すぐ <ruby>部屋<rt>へや</rt></ruby>に <ruby>戻<rt>もど</rt></ruby>って <ruby>荷物<rt>にもつ</rt></ruby>を まとめて <ruby>持<rt>も</rt></ruby>って きます。。",
+        "script": "男の人：すみません、あしたの 朝 ７時に チェックアウトしたいんですが、朝ごはんは 何時から 食べられますか。\n女の人：レストランは 朝 ６時半から あいて おりますので、お食事いただけますよ。\n男の人：よかった。じゃあ、荷物を 空港へ 送りたいんですが、あしたの 朝でも 間に合いますか。\n女の人：空港への 宅配便は 今夜の ９時までに フロントへ お持ち いただく 必要が ございます。\n男の人：そうなんですか。いま ８時だから、すぐ 部屋に 戻って 荷物を まとめて 持って きます。",
+        "scriptRuby": "<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：すみません、あしたの <ruby>朝<rt>あさ</rt></ruby> ７<ruby>時<rt>じ</rt></ruby>に チェックアウトしたいんですが、<ruby>朝<rt>あさ</rt></ruby>ごはんは<ruby>何時<rt>なんじ</rt></ruby>から <ruby>食<rt>た</rt></ruby>べられますか。\n<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：レストランは <ruby>朝<rt>あさ</rt></ruby> ６<ruby>時半<rt>じはん</rt></ruby>から あいて おりますので、お<ruby>食事<rt>しょくじ</rt></ruby>いただけますよ。\n<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：よかった。じゃあ、<ruby>荷物<rt>にもつ</rt></ruby>を <ruby>空港<rt>くうこう</rt></ruby>へ <ruby>送<rt>おく</rt></ruby>りたいんですが、あしたの <ruby>朝<rt>あさ</rt></ruby>でも <ruby>間に合<rt>まにあ</rt></ruby>いますか。\n<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：<ruby>空港<rt>くうこう</rt></ruby>への <ruby>宅配<rt>たくはい</rt></ruby><ruby>便<rt>びん</rt></ruby>は <ruby>今夜<rt>こんや</rt></ruby>の ９<ruby>時<rt>じ</rt></ruby>までに フロントへ お<ruby>持<rt>も</rt></ruby>ち いただく <ruby>必要<rt>ひつよう</rt></ruby>が ございます。\n<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：そうなんですか。いま ８<ruby>時<rt>じ</rt></ruby>だから、すぐ <ruby>部屋<rt>へや</rt></ruby>に <ruby>戻<rt>もど</rt></ruby>って <ruby>荷物<rt>にもつ</rt></ruby>を まとめて <ruby>持<rt>も</rt></ruby>って きます。",
         "options": [
           "空港へ バスで 向かう",
           "今すぐ チェックアウトする",
@@ -11910,8 +11910,8 @@ window.JLPT_N4_MOCK_ROUNDS = {
         "subsectionId": "s2_m1",
         "category": "文法形式の判断",
         "qNum": 39,
-        "title": "あの人はいつもカメラを持っていますね。きっと写真を撮るのが好きな（<span class='jlpt-underline-blank'></span>）違いありません。",
-        "titleRuby": "あの<ruby>人<rt>ひと</rt></ruby>はいつもカメラを<ruby>持<rt>も</rt></ruby>っていますね。きっと<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>撮<rt>と</rt></ruby>るのが<ruby>好<rt>す</rt></ruby>きな（<span class='jlpt-underline-blank'></span>）<ruby>違<rt>ちが</rt></ruby>いありません。",
+        "title": "あの人はいつもカメラを持っていますね。きっと写真を撮るのが好き（<span class='jlpt-underline-blank'></span>）違いありません。",
+        "titleRuby": "あの<ruby>人<rt>ひと</rt></ruby>はいつもカメラを<ruby>持<rt>も</rt></ruby>っていますね。きっと<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>撮<rt>と</rt></ruby>るのが<ruby>好<rt>す</rt></ruby>き（<span class='jlpt-underline-blank'></span>）<ruby>違<rt>ちが</rt></ruby>いありません。",
         "options": [
           "で",
           "と",
@@ -12315,7 +12315,7 @@ window.JLPT_N4_MOCK_ROUNDS = {
         ],
         "correctIndex": 0,
         "weight": 2.0,
-        "explanation": "正しい語順は「先生がおっしゃったことは【後で】【忘れないように】【全部】【ノートに】メモしておきました。」です。★（2番目）に入るのは「忘れないように」です。"
+        "explanation": "正しい語順は「先生がおっしゃったことは【一つも】【忘れないように】【自分の】【ノートに】メモしておきました。」です。★（2番目）に入るのは「忘れないように」です。"
       },
       {
         "id": 56,
@@ -15644,8 +15644,8 @@ window.JLPT_N4_MOCK_ROUNDS = {
         "audioUrl": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/mock_n4/n4_m02_q78.mp3",
         "title": "男の人は これから まず なにを しますか。",
         "titleRuby": "<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は これから まず なにを しますか。",
-        "script": "男の人：すみません、あしたの 朝 ７時に チェックアウトしたいんですが、朝ごはんは 何時から 食べられますか。\n女の人：レストランは 朝 ６時半から あいて おりますので、お召し上がり いただけます。\n男の人：よかった。じゃあ、荷物を 空港へ 送りたいんですが、あしたの 朝でも 間に合いますか。\n女の人：空港への 宅配便は 今夜の ９時までに フロントへ お持ち いただく 必要が ございます。\n男の人：そうなんですか。いま ８時だから、すぐ 部屋に 戻って 荷物を まとめて 持って きます。。",
-        "scriptRuby": "<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：すみません、あしたの <ruby>朝<rt>あさ</rt></ruby> ７<ruby>時<rt>じ</rt></ruby>に チェックアウトしたいんですが、<ruby>朝<rt>あさ</rt></ruby>ごはんは<ruby>何時<rt>なんじ</rt></ruby>から <ruby>食<rt>た</rt></ruby>べられますか。\n<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：レストランは <ruby>朝<rt>あさ</rt></ruby> ６<ruby>時半<rt>じはん</rt></ruby>から あいて おりますので、お<ruby>召し上<rt>めしあ</rt></ruby>がり いただけます。\n<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：よかった。じゃあ、<ruby>荷物<rt>にもつ</rt></ruby>を <ruby>空港<rt>くうこう</rt></ruby>へ <ruby>送<rt>おく</rt></ruby>りたいんですが、あしたの <ruby>朝<rt>あさ</rt></ruby>でも <ruby>間に合<rt>まにあ</rt></ruby>いますか。\n<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：<ruby>空港<rt>くうこう</rt></ruby>への <ruby>宅配<rt>たくはい</rt></ruby><ruby>便<rt>びん</rt></ruby>は <ruby>今夜<rt>こんや</rt></ruby>の ９<ruby>時<rt>じ</rt></ruby>までに フロントへ お<ruby>持<rt>も</rt></ruby>ち いただく <ruby>必要<rt>ひつよう</rt></ruby>が ございます。\n<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：そうなんですか。いま ８<ruby>時<rt>じ</rt></ruby>だから、すぐ <ruby>部屋<rt>へや</rt></ruby>に <ruby>戻<rt>もど</rt></ruby>って <ruby>荷物<rt>にもつ</rt></ruby>を まとめて <ruby>持<rt>も</rt></ruby>って きます。。",
+        "script": "男の人：すみません、あしたの 朝 ７時に チェックアウトしたいんですが、朝ごはんは 何時から 食べられますか。\n女の人：レストランは 朝 ６時半から あいて おりますので、お召し上がり いただけます。\n男の人：よかった。じゃあ、荷物を 空港へ 送りたいんですが、あしたの 朝でも 間に合いますか。\n女の人：空港への 宅配便は 今夜の ９時までに フロントへ お持ち いただく 必要が ございます。\n男の人：そうなんですか。いま ８時だから、すぐ 部屋に 戻って 荷物を まとめて 持って きます。",
+        "scriptRuby": "<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：すみません、あしたの <ruby>朝<rt>あさ</rt></ruby> ７<ruby>時<rt>じ</rt></ruby>に チェックアウトしたいんですが、<ruby>朝<rt>あさ</rt></ruby>ごはんは<ruby>何時<rt>なんじ</rt></ruby>から <ruby>食<rt>た</rt></ruby>べられますか。\n<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：レストランは <ruby>朝<rt>あさ</rt></ruby> ６<ruby>時半<rt>じはん</rt></ruby>から あいて おりますので、お<ruby>召し上<rt>めしあ</rt></ruby>がり いただけます。\n<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：よかった。じゃあ、<ruby>荷物<rt>にもつ</rt></ruby>を <ruby>空港<rt>くうこう</rt></ruby>へ <ruby>送<rt>おく</rt></ruby>りたいんですが、あしたの <ruby>朝<rt>あさ</rt></ruby>でも <ruby>間に合<rt>まにあ</rt></ruby>いますか。\n<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：<ruby>空港<rt>くうこう</rt></ruby>への <ruby>宅配<rt>たくはい</rt></ruby><ruby>便<rt>びん</rt></ruby>は <ruby>今夜<rt>こんや</rt></ruby>の ９<ruby>時<rt>じ</rt></ruby>までに フロントへ お<ruby>持<rt>も</rt></ruby>ち いただく <ruby>必要<rt>ひつよう</rt></ruby>が ございます。\n<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：そうなんですか。いま ８<ruby>時<rt>じ</rt></ruby>だから、すぐ <ruby>部屋<rt>へや</rt></ruby>に <ruby>戻<rt>もど</rt></ruby>って <ruby>荷物<rt>にもつ</rt></ruby>を まとめて <ruby>持<rt>も</rt></ruby>って きます。",
         "options": [
           "レストランへ 朝ごはんを 食べに 行く",
           "部屋で 荷物を まとめて フロントへ 持って くる",
@@ -17644,9 +17644,9 @@ window.JLPT_N4_MOCK_ROUNDS = {
           "<ruby>見<rt>み</rt></ruby>て",
           "<ruby>始<rt>はじ</rt></ruby>まるか"
         ],
-        "correctIndex": 1,
+        "correctIndex": 3,
         "weight": 2.0,
-        "explanation": "正しい語順は「明日の会議が【何時から】【始まるか】【もう一度】【スケジュールを】確認しておいてください。」です。★（2番目）に入るのは「始まるか」です。"
+        "explanation": "正しい語順は「明日の会議が【何時から】【始まるか】【スケジュールを】【見て】確認しておいてください。」です。★（2番目）に入るのは「始まるか」です。"
       },
       {
         "id": 53,
@@ -17669,7 +17669,7 @@ window.JLPT_N4_MOCK_ROUNDS = {
           "チケットが",
           "<ruby>全部<rt>ぜんぶ</rt></ruby>"
         ],
-        "correctIndex": 3,
+        "correctIndex": 0,
         "weight": 2.0,
         "explanation": "正しい語順は「せっかく映画館まで【行ったのに】【チケットが】【全部】【売り切れていて】見られませんでした。」です。★（4番目）に入るのは「売り切れていて」です。"
       },
@@ -17694,9 +17694,9 @@ window.JLPT_N4_MOCK_ROUNDS = {
           "お<ruby>弁当<rt>べんとう</rt></ruby>を",
           "<ruby>持<rt>も</rt></ruby>って<ruby>行<rt>い</rt></ruby>くように"
         ],
-        "correctIndex": 2,
+        "correctIndex": 0,
         "weight": 2.0,
-        "explanation": "正しい語順は「日本へ来てから【自分で】【毎日】【お弁当を】【作るように】なりました。」です。★（1番目）に入るのは「自分で」です。"
+        "explanation": "正しい語順は「日本へ来てから【自分で】【作った】【お弁当を】【持って行くように】なりました。」です。★（1番目）に入るのは「自分で」です。"
       },
       {
         "id": 55,
@@ -19683,8 +19683,8 @@ window.JLPT_N4_MOCK_ROUNDS = {
         "subsectionId": "s1_m3",
         "category": "文脈規定",
         "qNum": 25,
-        "title": "荷物を 入れる ために、じょうぶな （<span class='jlpt-underline-blank'></span>）の 箱を さがして います。",
-        "titleRuby": "<ruby>荷物<rt>にもつ</rt></ruby>を <ruby>入<rt>い</rt></ruby>れる ために、じょうぶな （<span class='jlpt-underline-blank'></span>）の <ruby>箱<rt>はこ</rt></ruby>を さがして います。",
+        "title": "荷物を 入れる ために、じょうぶな （<span class='jlpt-underline-blank'></span>） 箱を さがして います。",
+        "titleRuby": "<ruby>荷物<rt>にもつ</rt></ruby>を <ruby>入<rt>い</rt></ruby>れる ために、じょうぶな （<span class='jlpt-underline-blank'></span>） <ruby>箱<rt>はこ</rt></ruby>を さがして います。",
         "options": [
           "太い",
           "厚い",
@@ -20322,7 +20322,7 @@ window.JLPT_N4_MOCK_ROUNDS = {
           "きれいに",
           "<ruby>見<rt>み</rt></ruby>えるので"
         ],
-        "correctIndex": 2,
+        "correctIndex": 3,
         "weight": 2.0,
         "explanation": "正しい語順は「あの新しいホテルは、【部屋から】【海が】【きれいに】【見えるので】人気があるそうです。」です。★（4番目）に入るのは「見えるので」です。"
       },
@@ -20372,7 +20372,7 @@ window.JLPT_N4_MOCK_ROUNDS = {
           "ならないから",
           "もう"
         ],
-        "correctIndex": 2,
+        "correctIndex": 1,
         "weight": 2.0,
         "explanation": "正しい語順は「明日の朝は【早く】【起きなければ】【ならないから】【もう】寝ることにします。」です。★（2番目）に入るのは「起きなければ」です。"
       },
@@ -20397,9 +20397,9 @@ window.JLPT_N4_MOCK_ROUNDS = {
           "<ruby>席<rt>せき</rt></ruby>の",
           "<ruby>人<rt>ひと</rt></ruby>に"
         ],
-        "correctIndex": 2,
+        "correctIndex": 0,
         "weight": 2.0,
-        "explanation": "正しい語順は「わからない言葉が【あったら】【遠慮しないで】【いつでも】【先生に】聞いてください。」です。★（1番目）に入るのは「あったら」です。"
+        "explanation": "正しい語順は「わからない言葉が【あったら】【隣の】【席の】【人に】聞いてください。」です。★（1番目）に入るのは「あったら」です。"
       },
       {
         "id": 55,
@@ -20422,7 +20422,7 @@ window.JLPT_N4_MOCK_ROUNDS = {
           "とても",
           "<ruby>買<rt>か</rt></ruby>ってもらった"
         ],
-        "correctIndex": 1,
+        "correctIndex": 3,
         "weight": 2.0,
         "explanation": "正しい語順は「弟は誕生日に【父から】【買ってもらった】【腕時計を】【とても】大切に使っています。」です。★（2番目）に入るのは「買ってもらった」です。"
       },
@@ -21050,8 +21050,8 @@ window.JLPT_N4_MOCK_ROUNDS = {
         "audioUrl": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/mock_n4/n4_m02_q78.mp3",
         "title": "男の人は これから まず なにを しますか。",
         "titleRuby": "<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は これから まず なにを しますか。",
-        "script": "男の人：すみません、あしたの 朝 ７時に チェックアウトしたいんですが、朝ごはんは 何時から 食べられますか。\n女の人：レストランは 朝 ６時半から あいて おりますので、お食事いただけますよ。\n男の人：よかった。じゃあ、荷物を 空港へ 送りたいんですが、あしたの 朝でも 間に合いますか。\n女の人：空港への 宅配便は 今夜の ９時までに フロントへ お持ち いただく 必要が ございます。\n男の人：そうなんですか。いま ８時だから、すぐ 部屋に 戻って 荷物を まとめて 持って きます。。",
-        "scriptRuby": "<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：すみません、あしたの <ruby>朝<rt>あさ</rt></ruby> ７<ruby>時<rt>じ</rt></ruby>に チェックアウトしたいんですが、<ruby>朝<rt>あさ</rt></ruby>ごはんは<ruby>何時<rt>なんじ</rt></ruby>から <ruby>食<rt>た</rt></ruby>べられますか。\n<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：レストランは <ruby>朝<rt>あさ</rt></ruby> ６<ruby>時半<rt>じはん</rt></ruby>から あいて おりますので、お<ruby>食事<rt>しょくじ</rt></ruby>いただけますよ。\n<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：よかった。じゃあ、<ruby>荷物<rt>にもつ</rt></ruby>を <ruby>空港<rt>くうこう</rt></ruby>へ <ruby>送<rt>おく</rt></ruby>りたいんですが、あしたの <ruby>朝<rt>あさ</rt></ruby>でも <ruby>間に合<rt>まにあ</rt></ruby>いますか。\n<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：<ruby>空港<rt>くうこう</rt></ruby>への <ruby>宅配<rt>たくはい</rt></ruby><ruby>便<rt>びん</rt></ruby>は <ruby>今夜<rt>こんや</rt></ruby>の ９<ruby>時<rt>じ</rt></ruby>までに フロントへ お<ruby>持<rt>も</rt></ruby>ち いただく <ruby>必要<rt>ひつよう</rt></ruby>が ございます。\n<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：そうなんですか。いま ８<ruby>時<rt>じ</rt></ruby>だから、すぐ <ruby>部屋<rt>へや</rt></ruby>に <ruby>戻<rt>もど</rt></ruby>って <ruby>荷物<rt>にもつ</rt></ruby>を まとめて <ruby>持<rt>も</rt></ruby>って きます。。",
+        "script": "男の人：すみません、あしたの 朝 ７時に チェックアウトしたいんですが、朝ごはんは 何時から 食べられますか。\n女の人：レストランは 朝 ６時半から あいて おりますので、お食事いただけますよ。\n男の人：よかった。じゃあ、荷物を 空港へ 送りたいんですが、あしたの 朝でも 間に合いますか。\n女の人：空港への 宅配便は 今夜の ９時までに フロントへ お持ち いただく 必要が ございます。\n男の人：そうなんですか。いま ８時だから、すぐ 部屋に 戻って 荷物を まとめて 持って きます。",
+        "scriptRuby": "<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：すみません、あしたの <ruby>朝<rt>あさ</rt></ruby> ７<ruby>時<rt>じ</rt></ruby>に チェックアウトしたいんですが、<ruby>朝<rt>あさ</rt></ruby>ごはんは<ruby>何時<rt>なんじ</rt></ruby>から <ruby>食<rt>た</rt></ruby>べられますか。\n<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：レストランは <ruby>朝<rt>あさ</rt></ruby> ６<ruby>時半<rt>じはん</rt></ruby>から あいて おりますので、お<ruby>食事<rt>しょくじ</rt></ruby>いただけますよ。\n<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：よかった。じゃあ、<ruby>荷物<rt>にもつ</rt></ruby>を <ruby>空港<rt>くうこう</rt></ruby>へ <ruby>送<rt>おく</rt></ruby>りたいんですが、あしたの <ruby>朝<rt>あさ</rt></ruby>でも <ruby>間に合<rt>まにあ</rt></ruby>いますか。\n<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：<ruby>空港<rt>くうこう</rt></ruby>への <ruby>宅配<rt>たくはい</rt></ruby><ruby>便<rt>びん</rt></ruby>は <ruby>今夜<rt>こんや</rt></ruby>の ９<ruby>時<rt>じ</rt></ruby>までに フロントへ お<ruby>持<rt>も</rt></ruby>ち いただく <ruby>必要<rt>ひつよう</rt></ruby>が ございます。\n<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：そうなんですか。いま ８<ruby>時<rt>じ</rt></ruby>だから、すぐ <ruby>部屋<rt>へや</rt></ruby>に <ruby>戻<rt>もど</rt></ruby>って <ruby>荷物<rt>にもつ</rt></ruby>を まとめて <ruby>持<rt>も</rt></ruby>って きます。",
         "options": [
           "空港へ バスで 向かう",
           "今すぐ チェックアウトする",
@@ -23027,7 +23027,7 @@ window.JLPT_N4_MOCK_ROUNDS = {
         ],
         "correctIndex": 0,
         "weight": 2.0,
-        "explanation": "正しい語順は「昨日の夜は疲れていて、【テレビを】【つけた】【まま】【ソファーで】眠ってしまいました。」です。★（3番目）に入るのは「まま」です。"
+        "explanation": "正しい語順は「きのうは疲れていたので、【テレビを】【つけた】【まま】【ぐっすり】寝てしまいました。」です。★（3番目）に入るのは「まま」です。"
       },
       {
         "id": 52,
@@ -23091,16 +23091,16 @@ window.JLPT_N4_MOCK_ROUNDS = {
         "options": [
           "１５分",
           "早く",
-          "教室へ来て",
+          "教室へ",
           "いつもより"
         ],
         "optionsRuby": [
           "１５<ruby>分<rt>ふん</rt></ruby>",
           "<ruby>早<rt>はや</rt></ruby>く",
-          "<ruby>教室<rt>きょうしつ</rt></ruby>へ<ruby>来<rt>き</rt></ruby>て",
+          "<ruby>教室<rt>きょうしつ</rt></ruby>へ",
           "いつもより"
         ],
-        "correctIndex": 1,
+        "correctIndex": 3,
         "weight": 2.0,
         "explanation": "正しい語順は「来週のテストの日は、【いつもより】【１５分】【早く】【教室へ】来てください。」です。★（1番目）に入るのは「いつもより」です。"
       },
@@ -25166,13 +25166,13 @@ window.JLPT_N4_MOCK_ROUNDS = {
         "options": [
           "まだ",
           "さっき",
-          "そろそろ",
+          "きっと",
           "やっと"
         ],
         "optionsRuby": [
           "まだ",
           "さっき",
-          "そろそろ",
+          "きっと",
           "やっと"
         ],
         "correctIndex": 2,
@@ -25489,7 +25489,7 @@ window.JLPT_N4_MOCK_ROUNDS = {
         ],
         "correctIndex": 3,
         "weight": 1.5,
-        "explanation": "見た目から「暖かそうだ」と様態を表すときは、い形容詞の語幹＋「そうですね（暖かさそうですね）」を使います。"
+        "explanation": "見た目から「暖かそうだ」と様態を表すときは、い形容詞の語幹＋「そうですね（暖かそうですね）」を使います。"
       },
       {
         "id": 42,
@@ -25805,7 +25805,7 @@ window.JLPT_N4_MOCK_ROUNDS = {
         ],
         "correctIndex": 0,
         "weight": 2.0,
-        "explanation": "正しい語順は「日本へ留学する【ために】【１年前から】【日本語の】【会話の】勉強を始めました。」です。★（4番目）に入るのは「会話の」です。"
+        "explanation": "正しい語順は「日本の大学に入る【ために】【１年前から】【少しずつ】【日本語の】勉強を続けています。」です。★（4番目）に入るのは「日本語の」です。"
       },
       {
         "id": 55,
@@ -26456,8 +26456,8 @@ window.JLPT_N4_MOCK_ROUNDS = {
         "audioUrl": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/mock_n4/n4_m02_q78.mp3",
         "title": "男の人は これから まず なにを しますか。",
         "titleRuby": "<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は これから まず なにを しますか。",
-        "script": "男の人：すみません、あしたの 朝 ７時に チェックアウトしたいんですが、朝ごはんは 何時から 食べられますか。\n女の人：レストランは 朝 ６時半から あいて おりますので、お召し上がり いただけます。\n男の人：よかった。じゃあ、荷物を 空港へ 送りたいんですが、あしたの 朝でも 間に合いますか。\n女の人：空港への 宅配便は 今夜の ９時までに フロントへ お持ち いただく 必要が ございます。\n男の人：そうなんですか。いま ８時だから、すぐ 部屋に 戻って 荷物を まとめて 持って きます。。",
-        "scriptRuby": "<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：すみません、あしたの <ruby>朝<rt>あさ</rt></ruby> ７<ruby>時<rt>じ</rt></ruby>に チェックアウトしたいんですが、<ruby>朝<rt>あさ</rt></ruby>ごはんは<ruby>何時<rt>なんじ</rt></ruby>から <ruby>食<rt>た</rt></ruby>べられますか。\n<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：レストランは <ruby>朝<rt>あさ</rt></ruby> ６<ruby>時半<rt>じはん</rt></ruby>から あいて おりますので、お<ruby>召し上<rt>めしあ</rt></ruby>がり いただけます。\n<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：よかった。じゃあ、<ruby>荷物<rt>にもつ</rt></ruby>を <ruby>空港<rt>くうこう</rt></ruby>へ <ruby>送<rt>おく</rt></ruby>りたいんですが、あしたの <ruby>朝<rt>あさ</rt></ruby>でも <ruby>間に合<rt>まにあ</rt></ruby>いますか。\n<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：<ruby>空港<rt>くうこう</rt></ruby>への <ruby>宅配<rt>たくはい</rt></ruby><ruby>便<rt>びん</rt></ruby>は <ruby>今夜<rt>こんや</rt></ruby>の ９<ruby>時<rt>じ</rt></ruby>までに フロントへ お<ruby>持<rt>も</rt></ruby>ち いただく <ruby>必要<rt>ひつよう</rt></ruby>が ございます。\n<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：そうなんですか。いま ８<ruby>時<rt>じ</rt></ruby>だから、すぐ <ruby>部屋<rt>へや</rt></ruby>に <ruby>戻<rt>もど</rt></ruby>って <ruby>荷物<rt>にもつ</rt></ruby>を まとめて <ruby>持<rt>も</rt></ruby>って きます。。",
+        "script": "男の人：すみません、あしたの 朝 ７時に チェックアウトしたいんですが、朝ごはんは 何時から 食べられますか。\n女の人：レストランは 朝 ６時半から あいて おりますので、お召し上がり いただけます。\n男の人：よかった。じゃあ、荷物を 空港へ 送りたいんですが、あしたの 朝でも 間に合いますか。\n女の人：空港への 宅配便は 今夜の ９時までに フロントへ お持ち いただく 必要が ございます。\n男の人：そうなんですか。いま ８時だから、すぐ 部屋に 戻って 荷物を まとめて 持って きます。",
+        "scriptRuby": "<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：すみません、あしたの <ruby>朝<rt>あさ</rt></ruby> ７<ruby>時<rt>じ</rt></ruby>に チェックアウトしたいんですが、<ruby>朝<rt>あさ</rt></ruby>ごはんは<ruby>何時<rt>なんじ</rt></ruby>から <ruby>食<rt>た</rt></ruby>べられますか。\n<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：レストランは <ruby>朝<rt>あさ</rt></ruby> ６<ruby>時半<rt>じはん</rt></ruby>から あいて おりますので、お<ruby>召し上<rt>めしあ</rt></ruby>がり いただけます。\n<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：よかった。じゃあ、<ruby>荷物<rt>にもつ</rt></ruby>を <ruby>空港<rt>くうこう</rt></ruby>へ <ruby>送<rt>おく</rt></ruby>りたいんですが、あしたの <ruby>朝<rt>あさ</rt></ruby>でも <ruby>間に合<rt>まにあ</rt></ruby>いますか。\n<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：<ruby>空港<rt>くうこう</rt></ruby>への <ruby>宅配<rt>たくはい</rt></ruby><ruby>便<rt>びん</rt></ruby>は <ruby>今夜<rt>こんや</rt></ruby>の ９<ruby>時<rt>じ</rt></ruby>までに フロントへ お<ruby>持<rt>も</rt></ruby>ち いただく <ruby>必要<rt>ひつよう</rt></ruby>が ございます。\n<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：そうなんですか。いま ８<ruby>時<rt>じ</rt></ruby>だから、すぐ <ruby>部屋<rt>へや</rt></ruby>に <ruby>戻<rt>もど</rt></ruby>って <ruby>荷物<rt>にもつ</rt></ruby>を まとめて <ruby>持<rt>も</rt></ruby>って きます。",
         "options": [
           "レストランへ 朝ごはんを 食べに 行く",
           "部屋で 荷物を まとめて フロントへ 持って くる",

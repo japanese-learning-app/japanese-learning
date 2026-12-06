@@ -3665,7 +3665,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "「<ruby>向<rt>む</rt></ruby>け」は「<ruby>名詞<rt>めいし</rt></ruby>＋<ruby>向<rt>む</rt></ruby>けだ／<ruby>向<rt>む</rt></ruby>けに／<ruby>向<rt>む</rt></ruby>けの＋<ruby>名詞<rt>めいし</rt></ruby>」の<ruby>形<rt>かたち</rt></ruby>で<ruby>使<rt>つか</rt></ruby>い、<ruby>後<rt>うし</rt></ruby>ろに<ruby>理由<rt>りゆう</rt></ruby>の「から」を<ruby>直接<rt>ちょくせつ</rt></ruby><ruby>続<rt>つづ</rt></ruby>ける<ruby>場合<rt>ばあい</rt></ruby>は「<ruby>若者<rt>わかもの</rt></ruby><ruby>向<rt>む</rt></ruby>けだから」とする<ruby>必要<rt>ひつよう</rt></ruby>があります。",
         "reason_en": "\"向け\" functions like a noun or na-adjective stem; to attach the reason particle から, だ/だから must be used (若者向けだから).",
-        "sentence": "× このデザインは<ruby>若者<rt>わかもの</rt></ruby><u><ruby>向<rt>む</rt></ruby>け</u>から、お<ruby>年寄<rt>としよ</rt></ruby>りには<ruby>使<rt>つか</rt></ruby>いにくい。"
+        "sentence": "このデザインは<ruby>若者<rt>わかもの</rt></ruby><u><ruby>向<rt>む</rt></ruby>け</u>から、お<ruby>年寄<rt>としよ</rt></ruby>りには<ruby>使<rt>つか</rt></ruby>いにくい。"
       },
       {
         "type": "correct",
@@ -3726,7 +3726,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "<ruby>対象<rt>たいしょう</rt></ruby>に<ruby>合<rt>あ</rt></ruby>わせて<ruby>意図<rt>いと</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>作<rt>つく</rt></ruby>る<ruby>場合<rt>ばあい</rt></ruby>は「<ruby>子<rt>こ</rt></ruby>ども<ruby>向<rt>む</rt></ruby>けに」を<ruby>使<rt>つか</rt></ruby>い、そもそも<ruby>辛<rt>から</rt></ruby>いカレーは<ruby>子<rt>こ</rt></ruby>どもに<ruby>適<rt>てき</rt></ruby>していないため「<ruby>向<rt>む</rt></ruby>き」も<ruby>不自然<rt>ふしぜん</rt></ruby>です。",
         "reason_en": "Use 向けに when something is intentionally prepared for a target group; 向き describes inherent suitability.",
-        "sentence": "× この<ruby>辛<rt>から</rt></ruby>いカレーは<ruby>小<rt>ちい</rt></ruby>さな<ruby>子<rt>こ</rt></ruby>ども<u><ruby>向<rt>む</rt></ruby>き</u>に<ruby>特別<rt>とくべつ</rt></ruby>に<ruby>調理<rt>ちょうり</rt></ruby>しました。"
+        "sentence": "この<ruby>辛<rt>から</rt></ruby>いカレーは<ruby>小<rt>ちい</rt></ruby>さな<ruby>子<rt>こ</rt></ruby>ども<u><ruby>向<rt>む</rt></ruby>き</u>に<ruby>特別<rt>とくべつ</rt></ruby>に<ruby>調理<rt>ちょうり</rt></ruby>しました。"
       },
       {
         "type": "correct",
@@ -3787,7 +3787,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "「AよりむしろB」は「AというよりはBと<ruby>表現<rt>ひょうげん</rt></ruby>する<ruby>方<rt>ほう</rt></ruby>が<ruby>適切<rt>てきせつ</rt></ruby>だ」と<ruby>比較<rt>ひかく</rt></ruby>して<ruby>言<rt>い</rt></ruby>い<ruby>換<rt>か</rt></ruby>える<ruby>表現<rt>ひょうげん</rt></ruby>であり、<ruby>単<rt>たん</rt></ruby>なる<ruby>期待<rt>きたい</rt></ruby><ruby>外<rt>はず</rt></ruby>れの<ruby>否定<rt>ひてい</rt></ruby>には<ruby>使<rt>つか</rt></ruby>いません。",
         "reason_en": "むしろ is used to choose a more accurate description or preferable alternative (\"rather B than A\"), not simple negation of expectations.",
-        "sentence": "× <ruby>昨日<rt>きのう</rt></ruby>の<ruby>映画<rt>えいが</rt></ruby>は<ruby>期待<rt>きたい</rt></ruby>していたより、<u>むしろ</u>とても<ruby>面白<rt>おもしろ</rt></ruby>くなかった。"
+        "sentence": "<ruby>昨日<rt>きのう</rt></ruby>の<ruby>映画<rt>えいが</rt></ruby>は<ruby>期待<rt>きたい</rt></ruby>していたより、<u>むしろ</u>とても<ruby>面白<rt>おもしろ</rt></ruby>くなかった。"
       },
       {
         "type": "correct",
@@ -3848,7 +3848,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "<ruby>単<rt>たん</rt></ruby>なる<ruby>同時<rt>どうじ</rt></ruby><ruby>進行<rt>しんこう</rt></ruby>（〜しながら）の<ruby>意味<rt>いみ</rt></ruby>で「ながらも」を<ruby>使<rt>つか</rt></ruby>うことはできません。「ながらも」は<ruby>逆接<rt>ぎゃくせつ</rt></ruby>（〜であるにもかかわらず）を<ruby>表<rt>あらわ</rt></ruby>します。",
         "reason_en": "ながらも expresses contrast (\"although / despite\"), not simultaneous actions (\"while listening to music\"). Use ながら for simultaneous actions.",
-        "sentence": "× <ruby>音楽<rt>おんがく</rt></ruby>を<u><ruby>聞<rt>き</rt></ruby>きながらも</u>、<ruby>楽<rt>たの</rt></ruby>しく<ruby>晩<rt>ばん</rt></ruby>ご<ruby>飯<rt>はん</rt></ruby>の<ruby>支度<rt>したく</rt></ruby>をした。"
+        "sentence": "<ruby>音楽<rt>おんがく</rt></ruby>を<u><ruby>聞<rt>き</rt></ruby>きながらも</u>、<ruby>楽<rt>たの</rt></ruby>しく<ruby>晩<rt>ばん</rt></ruby>ご<ruby>飯<rt>はん</rt></ruby>の<ruby>支度<rt>したく</rt></ruby>をした。"
       },
       {
         "type": "correct",
@@ -3909,7 +3909,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "「ないことはない」は「<ruby>条件<rt>じょうけん</rt></ruby><ruby>次第<rt>しだい</rt></ruby>では<ruby>不可能<rt>ふかのう</rt></ruby>ではない」という<ruby>控<rt>ひか</rt></ruby>えめな<ruby>肯定<rt>こうてい</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>すため、「<ruby>必<rt>かなら</rt></ruby>ず<ruby>読<rt>よ</rt></ruby>む」と<ruby>相手<rt>あいて</rt></ruby>を<ruby>安心<rt>あんしん</rt></ruby>させる<ruby>文脈<rt>ぶんみゃく</rt></ruby>には<ruby>合<rt>あ</rt></ruby>いません。",
         "reason_en": "ないことはない is a reserved double negative (\"not impossible / can do if needed\"), so it sounds unnatural when promising firmly to reassure someone.",
-        "sentence": "× <ruby>明日<rt>あした</rt></ruby>までにこの<ruby>分厚<rt>ぶあつ</rt></ruby>い<ruby>本<rt>ほん</rt></ruby>を<ruby>全部<rt>ぜんぶ</rt></ruby><ruby>読<rt>よ</rt></ruby>ま<u>ないことはない</u>から、<ruby>安心<rt>あんしん</rt></ruby>してください。"
+        "sentence": "<ruby>明日<rt>あした</rt></ruby>までにこの<ruby>分厚<rt>ぶあつ</rt></ruby>い<ruby>本<rt>ほん</rt></ruby>を<ruby>全部<rt>ぜんぶ</rt></ruby><ruby>読<rt>よ</rt></ruby>ま<u>ないことはない</u>から、<ruby>安心<rt>あんしん</rt></ruby>してください。"
       },
       {
         "type": "correct",
@@ -3970,7 +3970,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "「〜ないと」はくだけた<ruby>日常<rt>にちじょう</rt></ruby><ruby>会話<rt>かいわ</rt></ruby>の<ruby>表現<rt>ひょうげん</rt></ruby>なので、お<ruby>客様<rt>きゃくさま</rt></ruby>や<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>に<ruby>対<rt>たい</rt></ruby>してそのまま<ruby>使<rt>つか</rt></ruby>うと<ruby>失礼<rt>しつれい</rt></ruby>になります。",
         "reason_en": "〜ないと is casual spoken shorthand for 〜ないといけない; using it directly to customers or superiors sounds abrupt and impolite.",
-        "sentence": "× お<ruby>客様<rt>きゃくさま</rt></ruby>、こちらの<ruby>書類<rt>しょるい</rt></ruby>にご<ruby>署名<rt>しょめい</rt></ruby>いただか<u>ないと</u>。"
+        "sentence": "お<ruby>客様<rt>きゃくさま</rt></ruby>、こちらの<ruby>書類<rt>しょるい</rt></ruby>にご<ruby>署名<rt>しょめい</rt></ruby>いただか<u>ないと</u>。"
       },
       {
         "type": "correct",
@@ -4031,7 +4031,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "<ruby>肯定<rt>こうてい</rt></ruby><ruby>文<rt>ぶん</rt></ruby>の「なかなか〜だ」は「<ruby>予想<rt>よそう</rt></ruby>していたよりは<ruby>良<rt>よ</rt></ruby>い」という<ruby>上<rt>うえ</rt></ruby>から<ruby>評価<rt>ひょうか</rt></ruby>するニュアンスを<ruby>含<rt>ふく</rt></ruby>むため、<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>を<ruby>褒<rt>ほ</rt></ruby>めるときに<ruby>使<rt>つか</rt></ruby>うと<ruby>失礼<rt>しつれい</rt></ruby>になります。",
         "reason_en": "In affirmative sentences, なかなか implies \"better than I expected,\" which sounds patronizing when praising a superior.",
-        "sentence": "× <ruby>先生<rt>せんせい</rt></ruby>が<ruby>作<rt>つく</rt></ruby>られたお<ruby>料理<rt>りょうり</rt></ruby>は、<u>なかなか</u><ruby>美味<rt>おい</rt></ruby>しいですね。"
+        "sentence": "<ruby>先生<rt>せんせい</rt></ruby>が<ruby>作<rt>つく</rt></ruby>られたお<ruby>料理<rt>りょうり</rt></ruby>は、<u>なかなか</u><ruby>美味<rt>おい</rt></ruby>しいですね。"
       },
       {
         "type": "correct",
@@ -4092,7 +4092,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "「なんか」は<ruby>対象<rt>たいしょう</rt></ruby>を<ruby>軽<rt>かる</rt></ruby>く<ruby>見<rt>み</rt></ruby>たり<ruby>価値<rt>かち</rt></ruby>が<ruby>低<rt>ひく</rt></ruby>いものとして<ruby>扱<rt>あつか</rt></ruby>ったりする<ruby>響<rt>ひび</rt></ruby>きがあるため、<ruby>自社<rt>じしゃ</rt></ruby>の<ruby>商品<rt>しょうひん</rt></ruby>を<ruby>顧客<rt>こきゃく</rt></ruby>に<ruby>勧<rt>すす</rt></ruby>める<ruby>丁寧<rt>ていねい</rt></ruby>な<ruby>場面<rt>ばめん</rt></ruby>には<ruby>適<rt>てき</rt></ruby>しません。",
         "reason_en": "なんか carries a casual, dismissive, or self-deprecating nuance, making it inappropriate when formally recommending a product to customers.",
-        "sentence": "× <ruby>当社<rt>とうしゃ</rt></ruby>の<ruby>新<rt>しん</rt></ruby><ruby>製品<rt>せいひん</rt></ruby><u>なんか</u>、ぜひ<ruby>一度<rt>いちど</rt></ruby>お<ruby>試<rt>ため</rt></ruby>しになってみてください。"
+        "sentence": "<ruby>当社<rt>とうしゃ</rt></ruby>の<ruby>新<rt>しん</rt></ruby><ruby>製品<rt>せいひん</rt></ruby><u>なんか</u>、ぜひ<ruby>一度<rt>いちど</rt></ruby>お<ruby>試<rt>ため</rt></ruby>しになってみてください。"
       },
       {
         "type": "correct",
@@ -4153,7 +4153,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "「〜<ruby>直<rt>なお</rt></ruby>す」は「<ruby>結果<rt>けっか</rt></ruby>が<ruby>不十分<rt>ふじゅうぶん</rt></ruby>だったので、より<ruby>良<rt>よ</rt></ruby>くするために<ruby>同<rt>おな</rt></ruby>じ<ruby>動作<rt>どうさ</rt></ruby>をやり<ruby>直<rt>なお</rt></ruby>す」という<ruby>意味<rt>いみ</rt></ruby>なので、<ruby>単<rt>たん</rt></ruby>に<ruby>残<rt>のこ</rt></ruby>りをもう<ruby>一度<rt>いちど</rt></ruby><ruby>食<rt>た</rt></ruby>べる<ruby>場合<rt>ばあい</rt></ruby>には<ruby>使<rt>つか</rt></ruby>いません。",
         "reason_en": "〜直す means redoing an action to correct a flaw or improve the result, not simply repeating a routine action like eating leftovers.",
-        "sentence": "× <ruby>昨日<rt>きのう</rt></ruby>の<ruby>夜<rt>よる</rt></ruby>に<ruby>食<rt>た</rt></ruby>べたカレーを、<ruby>今日<rt>きょう</rt></ruby>の<ruby>昼<rt>ひる</rt></ruby>にもう<ruby>一度<rt>いちど</rt></ruby><ruby>食<rt>た</rt></ruby>べ<u><ruby>直<rt>なお</rt></ruby>した</u>。"
+        "sentence": "<ruby>昨日<rt>きのう</rt></ruby>の<ruby>夜<rt>よる</rt></ruby>に<ruby>食<rt>た</rt></ruby>べたカレーを、<ruby>今日<rt>きょう</rt></ruby>の<ruby>昼<rt>ひる</rt></ruby>にもう<ruby>一度<rt>いちど</rt></ruby><ruby>食<rt>た</rt></ruby>べ<u><ruby>直<rt>なお</rt></ruby>した</u>。"
       },
       {
         "type": "correct",
@@ -4214,7 +4214,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "「〜てはいけない」という<ruby>厳格<rt>げんかく</rt></ruby>な<ruby>禁止<rt>きんし</rt></ruby>ルールに<ruby>対<rt>たい</rt></ruby>して、「できれば〜してほしい」という<ruby>努力<rt>どりょく</rt></ruby><ruby>目標<rt>もくひょう</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す「なるべく」は<ruby>使<rt>つか</rt></ruby>えません。",
         "reason_en": "なるべく expresses a desirable effort (\"as much as possible\"), so it cannot modify a strict prohibition (\"must not\").",
-        "sentence": "× この<ruby>図書館<rt>としょかん</rt></ruby>の<ruby>本<rt>ほん</rt></ruby>は、<u>なるべく</u><ruby>館<rt>かん</rt></ruby><ruby>外<rt>がい</rt></ruby>へ<ruby>持<rt>も</rt></ruby>ち<ruby>出<rt>だ</rt></ruby>してはいけません。"
+        "sentence": "この<ruby>図書館<rt>としょかん</rt></ruby>の<ruby>本<rt>ほん</rt></ruby>は、<u>なるべく</u><ruby>館<rt>かん</rt></ruby><ruby>外<rt>がい</rt></ruby>へ<ruby>持<rt>も</rt></ruby>ち<ruby>出<rt>だ</rt></ruby>してはいけません。"
       },
       {
         "type": "correct",
@@ -4275,7 +4275,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "「なぜなら」は<ruby>先<rt>さき</rt></ruby>に<ruby>結論<rt>けつろん</rt></ruby>を<ruby>述<rt>の</rt></ruby>べた<ruby>後<rt>あと</rt></ruby>、<ruby>次<rt>つぎ</rt></ruby>の<ruby>文<rt>ぶん</rt></ruby>の<ruby>文頭<rt>ぶんとう</rt></ruby>で「なぜなら〜からだ」と<ruby>理由<rt>りゆう</rt></ruby>を<ruby>補足<rt>ほそく</rt></ruby>する<ruby>接続詞<rt>せつぞくし</rt></ruby>であり、1<ruby>文<rt>ぶん</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で<ruby>先<rt>さき</rt></ruby>に<ruby>理由<rt>りゆう</rt></ruby>を<ruby>述<rt>の</rt></ruby>べる<ruby>時<rt>とき</rt></ruby>には<ruby>使<rt>つか</rt></ruby>いません。",
         "reason_en": "なぜなら must start an explanatory sentence AFTER the conclusion has been stated, pairing with 〜からだ at the end.",
-        "sentence": "× <u>なぜなら</u><ruby>雨<rt>あめ</rt></ruby>が<ruby>激<rt>はげ</rt></ruby>しく<ruby>降<rt>ふ</rt></ruby>ってきたから、<ruby>今日<rt>きょう</rt></ruby>の<ruby>試合<rt>しあい</rt></ruby>は<ruby>中止<rt>ちゅうし</rt></ruby>になった。"
+        "sentence": "<u>なぜなら</u><ruby>雨<rt>あめ</rt></ruby>が<ruby>激<rt>はげ</rt></ruby>しく<ruby>降<rt>ふ</rt></ruby>ってきたから、<ruby>今日<rt>きょう</rt></ruby>の<ruby>試合<rt>しあい</rt></ruby>は<ruby>中止<rt>ちゅうし</rt></ruby>になった。"
       },
       {
         "type": "correct",
@@ -4336,7 +4336,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "「〜んだって」は<ruby>親<rt>した</rt></ruby>しい<ruby>友人<rt>ゆうじん</rt></ruby>や<ruby>家族<rt>かぞく</rt></ruby>の<ruby>間<rt>あいだ</rt></ruby>で<ruby>使<rt>つか</rt></ruby>う<ruby>非常<rt>ひじょう</rt></ruby>にカジュアルな<ruby>伝聞<rt>でんぶん</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>なので、<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>に<ruby>対<rt>たい</rt></ruby>して<ruby>使<rt>つか</rt></ruby>うのは<ruby>不適切<rt>ふてきせつ</rt></ruby>です。",
         "reason_en": "〜んだって is a very casual hearsay ending used among close friends or family; it should not be used when speaking to superiors.",
-        "sentence": "× <ruby>社長<rt>しゃちょう</rt></ruby>、<ruby>来月<rt>らいげつ</rt></ruby>から<ruby>営業<rt>えいぎょう</rt></ruby><ruby>部<rt>ぶ</rt></ruby>の<ruby>体制<rt>たいせい</rt></ruby>が<ruby>新<rt>あたら</rt></ruby>しく<ruby>変<rt>か</rt></ruby>わる<u>んだって</u>。"
+        "sentence": "<ruby>社長<rt>しゃちょう</rt></ruby>、<ruby>来月<rt>らいげつ</rt></ruby>から<ruby>営業<rt>えいぎょう</rt></ruby><ruby>部<rt>ぶ</rt></ruby>の<ruby>体制<rt>たいせい</rt></ruby>が<ruby>新<rt>あたら</rt></ruby>しく<ruby>変<rt>か</rt></ruby>わる<u>んだって</u>。"
       },
       {
         "type": "correct",
@@ -4397,7 +4397,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "<ruby>自分<rt>じぶん</rt></ruby>の<ruby>名前<rt>なまえ</rt></ruby>のような<ruby>最初<rt>さいしょ</rt></ruby>から100%<ruby>確定<rt>かくてい</rt></ruby>している<ruby>事実<rt>じじつ</rt></ruby>には、<ruby>推測<rt>すいそく</rt></ruby>・<ruby>確信<rt>かくしん</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す「に<ruby>違<rt>ちが</rt></ruby>いない」は<ruby>使<rt>つか</rt></ruby>いません。",
         "reason_en": "に違いない expresses a strong deduction or conviction based on evidence (\"must be\"), so it cannot be used for self-evident facts like one's own name.",
-        "sentence": "× <ruby>私<rt>わたし</rt></ruby>の<ruby>名前<rt>なまえ</rt></ruby>は<ruby>田中<rt>たなか</rt></ruby><u>に<ruby>違<rt>ちが</rt></ruby>いない</u>です。どうぞよろしくお<ruby>願<rt>ねが</rt></ruby>いします。"
+        "sentence": "<ruby>私<rt>わたし</rt></ruby>の<ruby>名前<rt>なまえ</rt></ruby>は<ruby>田中<rt>たなか</rt></ruby><u>に<ruby>違<rt>ちが</rt></ruby>いない</u>です。どうぞよろしくお<ruby>願<rt>ねが</rt></ruby>いします。"
       },
       {
         "type": "correct",
@@ -4458,7 +4458,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "<ruby>単<rt>たん</rt></ruby>なる<ruby>二つ<rt>ふたつ</rt></ruby>の<ruby>事柄<rt>ことがら</rt></ruby>の<ruby>対比<rt>たいひ</rt></ruby>には「に<ruby>対<rt>たい</rt></ruby>して」を<ruby>使<rt>つか</rt></ruby>います。「に<ruby>反<rt>はん</rt></ruby>して」は<ruby>予想<rt>よそう</rt></ruby>・<ruby>期待<rt>きたい</rt></ruby>・<ruby>規則<rt>きそく</rt></ruby>などに<ruby>背<rt>そむ</rt></ruby>く<ruby>場合<rt>ばあい</rt></ruby>に<ruby>限<rt>かぎ</rt></ruby>られます。",
         "reason_en": "Use に対して for contrasting two parallel subjects (brother vs younger brother); に反して means \"contrary to expectations/rules.\"",
-        "sentence": "× <ruby>兄<rt>あに</rt></ruby>はスポーツが<ruby>得意<rt>とくい</rt></ruby>なの<u>に<ruby>反<rt>はん</rt></ruby>して</u>、<ruby>弟<rt>おとうと</rt></ruby>は<ruby>読書<rt>どくしょ</rt></ruby>や<ruby>絵<rt>え</rt></ruby>を<ruby>描<rt>えが</rt></ruby>くのが<ruby>好<rt>す</rt></ruby>きだ。"
+        "sentence": "<ruby>兄<rt>あに</rt></ruby>はスポーツが<ruby>得意<rt>とくい</rt></ruby>なの<u>に<ruby>反<rt>はん</rt></ruby>して</u>、<ruby>弟<rt>おとうと</rt></ruby>は<ruby>読書<rt>どくしょ</rt></ruby>や<ruby>絵<rt>え</rt></ruby>を<ruby>描<rt>えが</rt></ruby>くのが<ruby>好<rt>す</rt></ruby>きだ。"
       },
       {
         "type": "correct",
@@ -4519,7 +4519,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "<ruby>分野<rt>ぶんや</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す「〜にかけては」は「その<ruby>分野<rt>ぶんや</rt></ruby>では<ruby>誰<rt>だれ</rt></ruby>にも<ruby>負<rt>ま</rt></ruby>けないほど<ruby>優<rt>すぐ</rt></ruby>れている」という<ruby>自信<rt>じしん</rt></ruby>や<ruby>高<rt>たか</rt></ruby>い<ruby>評価<rt>ひょうか</rt></ruby>に<ruby>使<rt>つか</rt></ruby>い、<ruby>不得意<rt>ふとくい</rt></ruby>なことには<ruby>使<rt>つか</rt></ruby>いません。",
         "reason_en": "〜にかけては expresses pride or exceptional skill in a field, so it cannot be used with negative competence (\"cannot do at all\").",
-        "sentence": "× <ruby>私<rt>わたし</rt></ruby>は<ruby>料理<rt>りょうり</rt></ruby>が<ruby>下手<rt>へた</rt></ruby>で、<ruby>特<rt>とく</rt></ruby>に<ruby>魚<rt>さかな</rt></ruby>をさばくこと<u>にかけては</u><ruby>全然<rt>ぜんぜん</rt></ruby>できません。"
+        "sentence": "<ruby>私<rt>わたし</rt></ruby>は<ruby>料理<rt>りょうり</rt></ruby>が<ruby>下手<rt>へた</rt></ruby>で、<ruby>特<rt>とく</rt></ruby>に<ruby>魚<rt>さかな</rt></ruby>をさばくこと<u>にかけては</u><ruby>全然<rt>ぜんぜん</rt></ruby>できません。"
       },
       {
         "type": "correct",
@@ -4580,7 +4580,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "<ruby>後<rt>うし</rt></ruby>ろの<ruby>名詞<rt>めいし</rt></ruby>を<ruby>修飾<rt>しゅうしょく</rt></ruby>するときは「〜に<ruby>関<rt>かん</rt></ruby>する＋<ruby>名詞<rt>めいし</rt></ruby>」と<ruby>直接<rt>ちょくせつ</rt></ruby>つなげ、<ruby>読点<rt>とうてん</rt></ruby>（、）で<ruby>切<rt>き</rt></ruby>る<ruby>場合<rt>ばあい</rt></ruby>は「〜に<ruby>関<rt>かん</rt></ruby>して、」とする<ruby>必要<rt>ひつよう</rt></ruby>があります。",
         "reason_en": "に関する directly modifies a following noun (修学旅行に関する詳しいしおり); use に関して when functioning adverbially before a comma.",
-        "sentence": "× <ruby>来週<rt>らいしゅう</rt></ruby>の<ruby>修学旅行<rt>しゅうがくりょこう</rt></ruby><u>に<ruby>関<rt>かん</rt></ruby>する</u>、<ruby>詳<rt>くわ</rt></ruby>しいしおりが<ruby>先生<rt>せんせい</rt></ruby>から<ruby>配<rt>くば</rt></ruby>られた。"
+        "sentence": "<ruby>来週<rt>らいしゅう</rt></ruby>の<ruby>修学旅行<rt>しゅうがくりょこう</rt></ruby><u>に<ruby>関<rt>かん</rt></ruby>する</u>、<ruby>詳<rt>くわ</rt></ruby>しいしおりが<ruby>先生<rt>せんせい</rt></ruby>から<ruby>配<rt>くば</rt></ruby>られた。"
       },
       {
         "type": "correct",
@@ -4641,7 +4641,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "<ruby>物<rt>もの</rt></ruby>の<ruby>代用<rt>だいよう</rt></ruby>には<ruby>通常<rt>つうじょう</rt></ruby>「の<ruby>代<rt>か</rt></ruby>わりに」を<ruby>使<rt>つか</rt></ruby>い、「にかわって」は<ruby>主<rt>おも</rt></ruby>に<ruby>人<rt>ひと</rt></ruby>の<ruby>役目<rt>やくめ</rt></ruby>の<ruby>代行<rt>だいこう</rt></ruby>や、「<ruby>従来<rt>じゅうらい</rt></ruby>の<ruby>手段<rt>しゅだん</rt></ruby>にかわって<ruby>新<rt>あたら</rt></ruby>しい<ruby>手段<rt>しゅだん</rt></ruby>が<ruby>普及<rt>ふきゅう</rt></ruby>する」といった<ruby>大<rt>おお</rt></ruby>きな<ruby>交代<rt>こうたい</rt></ruby>に<ruby>使<rt>つか</rt></ruby>います。",
         "reason_en": "For simple everyday ingredient substitutions, の代わりに is natural; にかわって is used for acting on someone's behalf or major replacements.",
-        "sentence": "× <ruby>今日<rt>きょう</rt></ruby>は<ruby>牛乳<rt>ぎゅうにゅう</rt></ruby>がなかったので、<ruby>牛乳<rt>ぎゅうにゅう</rt></ruby><u>にかわって</u><ruby>豆乳<rt>とうにゅう</rt></ruby>を<ruby>使<rt>つか</rt></ruby>ってシチューを<ruby>作<rt>つく</rt></ruby>った。"
+        "sentence": "<ruby>今日<rt>きょう</rt></ruby>は<ruby>牛乳<rt>ぎゅうにゅう</rt></ruby>がなかったので、<ruby>牛乳<rt>ぎゅうにゅう</rt></ruby><u>にかわって</u><ruby>豆乳<rt>とうにゅう</rt></ruby>を<ruby>使<rt>つか</rt></ruby>ってシチューを<ruby>作<rt>つく</rt></ruby>った。"
       },
       {
         "type": "correct",
@@ -4702,7 +4702,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "「に<ruby>比<rt>くら</rt></ruby>べて」は<ruby>二つ<rt>ふたつ</rt></ruby>のものを<ruby>比較<rt>ひかく</rt></ruby>して「<ruby>違<rt>ちが</rt></ruby>い・<ruby>差<rt>さ</rt></ruby>がある」ことを<ruby>述<rt>の</rt></ruby>べる<ruby>表現<rt>ひょうげん</rt></ruby>なので、「<ruby>同<rt>おな</rt></ruby>じくらいだ」という<ruby>文末<rt>ぶんまつ</rt></ruby>とは<ruby>合<rt>あ</rt></ruby>いません。",
         "reason_en": "に比べて highlights a difference in degree between two things, so it does not pair with \"about the same\" (同じくらい).",
-        "sentence": "× <ruby>今年<rt>ことし</rt></ruby>の<ruby>冬<rt>ふゆ</rt></ruby>は<ruby>去年<rt>きょねん</rt></ruby>の<ruby>冬<rt>ふゆ</rt></ruby><u>に<ruby>比<rt>くら</rt></ruby>べて</u>、<ruby>同<rt>おな</rt></ruby>じくらい<ruby>寒<rt>さむ</rt></ruby>い。"
+        "sentence": "<ruby>今年<rt>ことし</rt></ruby>の<ruby>冬<rt>ふゆ</rt></ruby>は<ruby>去年<rt>きょねん</rt></ruby>の<ruby>冬<rt>ふゆ</rt></ruby><u>に<ruby>比<rt>くら</rt></ruby>べて</u>、<ruby>同<rt>おな</rt></ruby>じくらい<ruby>寒<rt>さむ</rt></ruby>い。"
       },
       {
         "type": "correct",
@@ -4763,7 +4763,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "<ruby>動詞<rt>どうし</rt></ruby>を<ruby>前<rt>まえ</rt></ruby>に<ruby>置<rt>お</rt></ruby>く<ruby>場合<rt>ばあい</rt></ruby>は「<ruby>自転車<rt>じてんしゃ</rt></ruby>に<ruby>乗<rt>の</rt></ruby>るのに<ruby>慣<rt>な</rt></ruby>れた」のように<ruby>形式<rt>けいしき</rt></ruby><ruby>名詞<rt>めいし</rt></ruby>「の」や「こと」を<ruby>挟<rt>はさ</rt></ruby>む<ruby>必要<rt>ひつよう</rt></ruby>があります。",
         "reason_en": "に慣れる attaches to a noun; to attach a verb phrase, nominalize it first with の or こと (乗るのに慣れた).",
-        "sentence": "× <ruby>毎日<rt>まいにち</rt></ruby><ruby>練習<rt>れんしゅう</rt></ruby>したおかげで、やっと<ruby>自転車<rt>じてんしゃ</rt></ruby>を<ruby>乗<rt>の</rt></ruby>る<u>に<ruby>慣<rt>な</rt></ruby>れた</u>。"
+        "sentence": "<ruby>毎日<rt>まいにち</rt></ruby><ruby>練習<rt>れんしゅう</rt></ruby>したおかげで、やっと<ruby>自転車<rt>じてんしゃ</rt></ruby>を<ruby>乗<rt>の</rt></ruby>る<u>に<ruby>慣<rt>な</rt></ruby>れた</u>。"
       },
       {
         "type": "correct",
@@ -4824,7 +4824,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "「において」は<ruby>公的<rt>こうてき</rt></ruby>な<ruby>行事<rt>ぎょうじ</rt></ruby>や<ruby>論文<rt>ろんぶん</rt></ruby>などで<ruby>使<rt>つか</rt></ruby>われる<ruby>硬<rt>かた</rt></ruby>い<ruby>書<rt>か</rt></ruby>き<ruby>言葉<rt>ことば</rt></ruby>であり、<ruby>日常<rt>にちじょう</rt></ruby>の<ruby>個人<rt>こじん</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>行動<rt>こうどう</rt></ruby>の<ruby>場所<rt>ばしょ</rt></ruby>には<ruby>使<rt>つか</rt></ruby>いません（「<ruby>図書館<rt>としょかん</rt></ruby>で」が<ruby>自然<rt>しぜん</rt></ruby>です）。",
         "reason_en": "において is a formal written expression used for official events, eras, or abstract domains, not everyday personal activities.",
-        "sentence": "× <ruby>昨日<rt>きのう</rt></ruby>の<ruby>放課後<rt>ほうかご</rt></ruby>、<ruby>学校<rt>がっこう</rt></ruby>の<ruby>図書館<rt>としょかん</rt></ruby><u>において</u><ruby>友人<rt>ゆうじん</rt></ruby>と<ruby>宿題<rt>しゅくだい</rt></ruby>をした。"
+        "sentence": "<ruby>昨日<rt>きのう</rt></ruby>の<ruby>放課後<rt>ほうかご</rt></ruby>、<ruby>学校<rt>がっこう</rt></ruby>の<ruby>図書館<rt>としょかん</rt></ruby><u>において</u><ruby>友人<rt>ゆうじん</rt></ruby>と<ruby>宿題<rt>しゅくだい</rt></ruby>をした。"
       },
       {
         "type": "correct",
@@ -4885,7 +4885,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "「にしたがって」は<ruby>徐々<rt>じょじょ</rt></ruby>に<ruby>進行<rt>しんこう</rt></ruby>する<ruby>二つ<rt>ふたつ</rt></ruby>の<ruby>変化<rt>へんか</rt></ruby>が<ruby>比例<rt>ひれい</rt></ruby>して<ruby>進<rt>すす</rt></ruby>むことを<ruby>表<rt>あらわ</rt></ruby>すため、<ruby>瞬間<rt>しゅんかん</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>動作<rt>どうさ</rt></ruby>の<ruby>連続<rt>れんぞく</rt></ruby>には<ruby>使<rt>つか</rt></ruby>えません。",
         "reason_en": "にしたがって describes two gradual changes progressing in parallel, so it cannot be used for instantaneous sequential actions.",
-        "sentence": "× <ruby>駅<rt>えき</rt></ruby>に<ruby>着<rt>つ</rt></ruby>く<u>にしたがって</u>、すぐに<ruby>改札<rt>かいさつ</rt></ruby>を<ruby>出<rt>で</rt></ruby>てバス<ruby>停<rt>てい</rt></ruby>へ<ruby>向<rt>む</rt></ruby>かった。"
+        "sentence": "<ruby>駅<rt>えき</rt></ruby>に<ruby>着<rt>つ</rt></ruby>く<u>にしたがって</u>、すぐに<ruby>改札<rt>かいさつ</rt></ruby>を<ruby>出<rt>で</rt></ruby>てバス<ruby>停<rt>てい</rt></ruby>へ<ruby>向<rt>む</rt></ruby>かった。"
       },
       {
         "type": "correct",
@@ -4946,7 +4946,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "「にしても」は「たとえ〜だとしても」という<ruby>仮定<rt>かてい</rt></ruby>・<ruby>譲歩<rt>じょうほ</rt></ruby>の<ruby>逆接<rt>ぎゃくせつ</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>すため、<ruby>順当<rt>じゅんとう</rt></ruby>な<ruby>結果<rt>けっか</rt></ruby>をつなぐ<ruby>順接<rt>じゅんせつ</rt></ruby>の<ruby>文<rt>ぶん</rt></ruby>には<ruby>使<rt>つか</rt></ruby>えません。",
         "reason_en": "にしても introduces a concession (\"even if / granting that\"), so it cannot be used for a straightforward cause-and-effect statement.",
-        "sentence": "× <ruby>毎日<rt>まいにち</rt></ruby>しっかり<ruby>運動<rt>うんどう</rt></ruby>する<u>にしても</u>、<ruby>健康<rt>けんこう</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>体<rt>からだ</rt></ruby>を<ruby>作<rt>つく</rt></ruby>ることができる。"
+        "sentence": "<ruby>毎日<rt>まいにち</rt></ruby>しっかり<ruby>運動<rt>うんどう</rt></ruby>する<u>にしても</u>、<ruby>健康<rt>けんこう</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>体<rt>からだ</rt></ruby>を<ruby>作<rt>つく</rt></ruby>ることができる。"
       },
       {
         "type": "correct",
@@ -5007,7 +5007,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "「にしては」は<ruby>基準<rt>きじゅん</rt></ruby>から<ruby>予想<rt>よそう</rt></ruby>される<ruby>内容<rt>ないよう</rt></ruby>と<ruby>実際<rt>じっさい</rt></ruby>が<ruby>食<rt>く</rt></ruby>い<ruby>違<rt>ちが</rt></ruby>うとき（<ruby>意外<rt>いがい</rt></ruby><ruby>性<rt>せい</rt></ruby>）に<ruby>使<rt>つか</rt></ruby>うため、「ベテランが<ruby>見事<rt>みごと</rt></ruby>な<ruby>作品<rt>さくひん</rt></ruby>を<ruby>作<rt>つく</rt></ruby>る」という<ruby>当然<rt>とうぜん</rt></ruby>の<ruby>結果<rt>けっか</rt></ruby>には<ruby>使<rt>つか</rt></ruby>えません。",
         "reason_en": "にしては expresses surprise that reality contradicts the expected standard (\"considering that...\"), so it cannot be used when the outcome matches expectations.",
-        "sentence": "× <ruby>彼<rt>かれ</rt></ruby>はベテランの<ruby>職人<rt>しょくにん</rt></ruby><u>にしては</u>、いつも<ruby>通<rt>とお</rt></ruby>り<ruby>見事<rt>みごと</rt></ruby>な<ruby>家具<rt>かぐ</rt></ruby>を<ruby>作<rt>つく</rt></ruby>った。"
+        "sentence": "<ruby>彼<rt>かれ</rt></ruby>はベテランの<ruby>職人<rt>しょくにん</rt></ruby><u>にしては</u>、いつも<ruby>通<rt>とお</rt></ruby>り<ruby>見事<rt>みごと</rt></ruby>な<ruby>家具<rt>かぐ</rt></ruby>を<ruby>作<rt>つく</rt></ruby>った。"
       },
       {
         "type": "correct",
@@ -5068,7 +5068,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "<ruby>調査<rt>ちょうさ</rt></ruby>や<ruby>思考<rt>しこう</rt></ruby>のテーマ（「〜について」）を<ruby>表<rt>あらわ</rt></ruby>す<ruby>場合<rt>ばあい</rt></ruby>に「に<ruby>対<rt>たい</rt></ruby>して」を<ruby>使<rt>つか</rt></ruby>うのは<ruby>誤<rt>あやま</rt></ruby>りです。「に<ruby>対<rt>たい</rt></ruby>して」は<ruby>対象<rt>たいしょう</rt></ruby>への<ruby>働<rt>はたら</rt></ruby>きかけや<ruby>対比<rt>たいひ</rt></ruby>に<ruby>使<rt>つか</rt></ruby>います。",
         "reason_en": "Use について for the topic of research or writing (\"about environmental issues\"); に対して means \"towards/against\" or \"in contrast to.\"",
-        "sentence": "× <ruby>環境<rt>かんきょう</rt></ruby><ruby>問題<rt>もんだい</rt></ruby><u>に<ruby>対<rt>たい</rt></ruby>して</u>、<ruby>図書館<rt>としょかん</rt></ruby>で<ruby>資料<rt>しりょう</rt></ruby>を<ruby>集<rt>あつ</rt></ruby>めてレポートを<ruby>書<rt>か</rt></ruby>いた。"
+        "sentence": "<ruby>環境<rt>かんきょう</rt></ruby><ruby>問題<rt>もんだい</rt></ruby><u>に<ruby>対<rt>たい</rt></ruby>して</u>、<ruby>図書館<rt>としょかん</rt></ruby>で<ruby>資料<rt>しりょう</rt></ruby>を<ruby>集<rt>あつ</rt></ruby>めてレポートを<ruby>書<rt>か</rt></ruby>いた。"
       },
       {
         "type": "correct",
@@ -5129,7 +5129,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "「にとって」の<ruby>後<rt>うし</rt></ruby>ろには「<ruby>大切<rt>たいせつ</rt></ruby>だ・<ruby>難<rt>むずか</rt></ruby>しい・<ruby>必要<rt>ひつよう</rt></ruby>だ」などの<ruby>評価<rt>ひょうか</rt></ruby>や<ruby>判断<rt>はんだん</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す<ruby>述語<rt>じゅつご</rt></ruby>が<ruby>来<rt>く</rt></ruby>る<ruby>必要<rt>ひつよう</rt></ruby>があり、<ruby>意志<rt>いし</rt></ruby>や<ruby>行動<rt>こうどう</rt></ruby>の<ruby>文<rt>ぶん</rt></ruby>には<ruby>使<rt>つか</rt></ruby>えません。",
         "reason_en": "にとって marks the standpoint from which an evaluation or judgment is made (大切だ, 難しい), so it cannot be used with action or intention predicates.",
-        "sentence": "× <ruby>私<rt>わたし</rt></ruby><u>にとって</u>、<ruby>来年<rt>らいねん</rt></ruby>から<ruby>海外<rt>かいがい</rt></ruby>の<ruby>大学院<rt>だいがくいん</rt></ruby>へ<ruby>留学<rt>りゅうがく</rt></ruby>するつもりだ。"
+        "sentence": "<ruby>私<rt>わたし</rt></ruby><u>にとって</u>、<ruby>来年<rt>らいねん</rt></ruby>から<ruby>海外<rt>かいがい</rt></ruby>の<ruby>大学院<rt>だいがくいん</rt></ruby>へ<ruby>留学<rt>りゅうがく</rt></ruby>するつもりだ。"
       },
       {
         "type": "correct",
@@ -5181,7 +5181,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "<ruby>文<rt>ぶん</rt></ruby>の<ruby>主題<rt>しゅだい</rt></ruby>としてその<ruby>人<rt>ひと</rt></ruby><ruby>自身<rt>じしん</rt></ruby>の<ruby>性質<rt>せいしつ</rt></ruby>をそのまま<ruby>述<rt>の</rt></ruby>べる<ruby>場合<rt>ばあい</rt></ruby>は「<ruby>田中<rt>たなか</rt></ruby><ruby>先生<rt>せんせい</rt></ruby>は」とし、「について」は「〜について<ruby>話<rt>はな</rt></ruby>す／<ruby>調<rt>しら</rt></ruby>べる／<ruby>考<rt>かんが</rt></ruby>える」のように<ruby>言語<rt>げんご</rt></ruby>・<ruby>思考<rt>しこう</rt></ruby><ruby>活動<rt>かつどう</rt></ruby>の<ruby>動詞<rt>どうし</rt></ruby>と<ruby>共<rt>とも</rt></ruby>に<ruby>使<rt>つか</rt></ruby>います。",
         "reason_en": "について marks the topic of verbs like speaking, thinking, or researching; do not use については simply in place of the topic particle は with adjective/noun predicates.",
-        "sentence": "× <ruby>田中<rt>たなか</rt></ruby><ruby>先生<rt>せんせい</rt></ruby><u>について</u>は、とても<ruby>優<rt>やさ</rt></ruby>しくて<ruby>説明<rt>せつめい</rt></ruby>が<ruby>分<rt>わ</rt></ruby>かりやすい<ruby>方<rt>かた</rt></ruby>です。"
+        "sentence": "<ruby>田中<rt>たなか</rt></ruby><ruby>先生<rt>せんせい</rt></ruby><u>について</u>は、とても<ruby>優<rt>やさ</rt></ruby>しくて<ruby>説明<rt>せつめい</rt></ruby>が<ruby>分<rt>わ</rt></ruby>かりやすい<ruby>方<rt>かた</rt></ruby>です。"
       },
       {
         "type": "correct",
@@ -5242,7 +5242,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "「<ruby>規則<rt>きそく</rt></ruby>や<ruby>指示<rt>しじ</rt></ruby>に<ruby>従<rt>したが</rt></ruby>う」という<ruby>意味<rt>いみ</rt></ruby>で「につれて」を<ruby>使<rt>つか</rt></ruby>うことはできません（その<ruby>場合<rt>ばあい</rt></ruby>は「にしたがって」を<ruby>使<rt>つか</rt></ruby>います）。「につれて」は<ruby>比例<rt>ひれい</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>変化<rt>へんか</rt></ruby>にのみ<ruby>使<rt>つか</rt></ruby>います。",
         "reason_en": "につれて only means proportionate change (\"as X changes, Y changes\"); it cannot mean \"obeying instructions\" (use にしたがって for that).",
-        "sentence": "× <ruby>先生<rt>せんせい</rt></ruby>の<ruby>指示<rt>しじ</rt></ruby><u>につれて</u>、<ruby>生徒<rt>せいと</rt></ruby>たちは<ruby>順番<rt>じゅんばん</rt></ruby>に<ruby>体育館<rt>たいいくかん</rt></ruby>へ<ruby>移動<rt>いどう</rt></ruby>した。"
+        "sentence": "<ruby>先生<rt>せんせい</rt></ruby>の<ruby>指示<rt>しじ</rt></ruby><u>につれて</u>、<ruby>生徒<rt>せいと</rt></ruby>たちは<ruby>順番<rt>じゅんばん</rt></ruby>に<ruby>体育館<rt>たいいくかん</rt></ruby>へ<ruby>移動<rt>いどう</rt></ruby>した。"
       },
       {
         "type": "correct",
@@ -5303,7 +5303,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "<ruby>目的<rt>もくてき</rt></ruby>の「〜には」の<ruby>後<rt>うし</rt></ruby>ろには「〜が<ruby>必要<rt>ひつよう</rt></ruby>だ／〜しなければならない／〜がいい」などの<ruby>必要<rt>ひつよう</rt></ruby><ruby>条件<rt>じょうけん</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す<ruby>表現<rt>ひょうげん</rt></ruby>が<ruby>来<rt>く</rt></ruby>る<ruby>必要<rt>ひつよう</rt></ruby>があり、<ruby>過去<rt>かこ</rt></ruby>の<ruby>完了<rt>かんりょう</rt></ruby><ruby>動作<rt>どうさ</rt></ruby>は<ruby>置<rt>お</rt></ruby>けません。",
         "reason_en": "When には means \"in order to,\" the main clause must express a requirement or advice (〜が必要だ, 〜方がいい), not a past completed action.",
-        "sentence": "× <ruby>健康<rt>けんこう</rt></ruby>を<ruby>維持<rt>いじ</rt></ruby>する<u>には</u>、<ruby>昨夜<rt>さくや</rt></ruby>からウォーキングを<ruby>始<rt>はじ</rt></ruby>めた。"
+        "sentence": "<ruby>健康<rt>けんこう</rt></ruby>を<ruby>維持<rt>いじ</rt></ruby>する<u>には</u>、<ruby>昨夜<rt>さくや</rt></ruby>からウォーキングを<ruby>始<rt>はじ</rt></ruby>めた。"
       },
       {
         "type": "correct",
@@ -5364,7 +5364,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "「によると」を<ruby>使<rt>つか</rt></ruby>った<ruby>文<rt>ぶん</rt></ruby>の<ruby>文末<rt>ぶんまつ</rt></ruby>は「〜そうだ」「〜ということだ」「〜らしい」などの<ruby>伝聞<rt>でんぶん</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>で<ruby>結<rt>むす</rt></ruby>ぶ<ruby>必要<rt>ひつよう</rt></ruby>があり、<ruby>断定<rt>だんてい</rt></ruby><ruby>形<rt>がた</rt></ruby>で<ruby>終<rt>お</rt></ruby>わるのは<ruby>不自然<rt>ふしぜん</rt></ruby>です。",
         "reason_en": "A sentence starting with 〜によると (\"according to\") requires a hearsay ending such as 〜そうだ, 〜らしい, or 〜ということだ.",
-        "sentence": "× <ruby>今朝<rt>けさ</rt></ruby>の<ruby>新聞<rt>しんぶん</rt></ruby><ruby>記事<rt>きじ</rt></ruby><u>によると</u>、<ruby>来月<rt>らいげつ</rt></ruby>から<ruby>電気<rt>でんき</rt></ruby><ruby>代<rt>だい</rt></ruby>が<ruby>値上<rt>ねあ</rt></ruby>げされる。"
+        "sentence": "<ruby>今朝<rt>けさ</rt></ruby>の<ruby>新聞<rt>しんぶん</rt></ruby><ruby>記事<rt>きじ</rt></ruby><u>によると</u>、<ruby>来月<rt>らいげつ</rt></ruby>から<ruby>電気<rt>でんき</rt></ruby><ruby>代<rt>だい</rt></ruby>が<ruby>値上<rt>ねあ</rt></ruby>げされる。"
       },
       {
         "type": "correct",
@@ -5425,7 +5425,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "「によって」は<ruby>公的<rt>こうてき</rt></ruby>な<ruby>事象<rt>じしょう</rt></ruby>や<ruby>大<rt>おお</rt></ruby>きな<ruby>被害<rt>ひがい</rt></ruby>の<ruby>原因<rt>げんいん</rt></ruby>には<ruby>使<rt>つか</rt></ruby>いますが、<ruby>日常<rt>にちじょう</rt></ruby>の<ruby>身近<rt>みぢか</rt></ruby>な<ruby>出来事<rt>できごと</rt></ruby>の<ruby>原因<rt>げんいん</rt></ruby>には「<ruby>強<rt>つよ</rt></ruby>い<ruby>風<rt>かぜ</rt></ruby>で」「<ruby>強<rt>つよ</rt></ruby>い<ruby>風<rt>かぜ</rt></ruby>のせいで」を<ruby>使<rt>つか</rt></ruby>う<ruby>方<rt>ほう</rt></ruby>が<ruby>自然<rt>しぜん</rt></ruby>です。",
         "reason_en": "によって is somewhat formal for causes and fits large-scale or official events; for small everyday occurrences, で or のせいで is much more natural.",
-        "sentence": "× <ruby>昨日<rt>きのう</rt></ruby>の<ruby>夜<rt>よる</rt></ruby>、<ruby>強<rt>つよ</rt></ruby>い<ruby>風<rt>かぜ</rt></ruby><u>によって</u><ruby>庭<rt>にわ</rt></ruby>の<ruby>植木鉢<rt>うえきばち</rt></ruby>が<ruby>一つ<rt>ひとつ</rt></ruby><ruby>倒<rt>たお</rt></ruby>れた。"
+        "sentence": "<ruby>昨日<rt>きのう</rt></ruby>の<ruby>夜<rt>よる</rt></ruby>、<ruby>強<rt>つよ</rt></ruby>い<ruby>風<rt>かぜ</rt></ruby><u>によって</u><ruby>庭<rt>にわ</rt></ruby>の<ruby>植木鉢<rt>うえきばち</rt></ruby>が<ruby>一つ<rt>ひとつ</rt></ruby><ruby>倒<rt>たお</rt></ruby>れた。"
       },
       {
         "type": "correct",
@@ -5486,7 +5486,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "「のでしょうか」は<ruby>理由<rt>りゆう</rt></ruby>や<ruby>事情<rt>じじょう</rt></ruby>を<ruby>尋<rt>たず</rt></ruby>ねたり<ruby>自問自答<rt>じもんじとう</rt></ruby>したりする<ruby>表現<rt>ひょうげん</rt></ruby>なので、<ruby>先生<rt>せんせい</rt></ruby>がすぐ<ruby>答<rt>こた</rt></ruby>えられる<ruby>単純<rt>たんじゅん</rt></ruby>な<ruby>事実<rt>じじつ</rt></ruby>の<ruby>確認<rt>かくにん</rt></ruby>には「<ruby>何<rt>なん</rt></ruby>ページからですか」や「<ruby>始<rt>はじ</rt></ruby>まりますか」の<ruby>方<rt>ほう</rt></ruby>が<ruby>自然<rt>しぜん</rt></ruby>です。",
         "reason_en": "のでしょうか asks for an explanation or wonders aloud; for direct factual questions to someone who knows the answer, 〜ますか is more natural.",
-        "sentence": "× <ruby>先生<rt>せんせい</rt></ruby>、<ruby>今日<rt>きょう</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ページから<ruby>始<rt>はじ</rt></ruby>める<u>のでしょうか</u>。"
+        "sentence": "<ruby>先生<rt>せんせい</rt></ruby>、<ruby>今日<rt>きょう</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ページから<ruby>始<rt>はじ</rt></ruby>める<u>のでしょうか</u>。"
       },
       {
         "type": "correct",
@@ -5547,7 +5547,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "「を<ruby>中心<rt>ちゅうしん</rt></ruby>に」は「それを<ruby>軸<rt>じく</rt></ruby>として<ruby>周<rt>まわ</rt></ruby>りに<ruby>広<rt>ひろ</rt></ruby>がる<ruby>複数<rt>ふくすう</rt></ruby>の<ruby>事柄<rt>ことがら</rt></ruby>を<ruby>扱<rt>あつか</rt></ruby>う（<ruby>予算<rt>よさん</rt></ruby>を<ruby>中心<rt>ちゅうしん</rt></ruby>に<ruby>話<rt>はな</rt></ruby>し<ruby>合<rt>あ</rt></ruby>う<ruby>等<rt>とう</rt></ruby>）」ときに<ruby>使<rt>つか</rt></ruby>い、<ruby>単一<rt>たんいつ</rt></ruby>の<ruby>対象<rt>たいしょう</rt></ruby>を「<ruby>決定<rt>けってい</rt></ruby>した」という<ruby>動詞<rt>どうし</rt></ruby>の<ruby>目的<rt>もくてき</rt></ruby><ruby>語<rt>ご</rt></ruby>にはできません。",
         "reason_en": "を中心に requires an action that spans a range around a core (discuss, gather, develop), not a single-point action like \"decided the budget.\"",
-        "sentence": "× <ruby>昨日<rt>きのう</rt></ruby>の<ruby>会議<rt>かいぎ</rt></ruby>では、<ruby>来期<rt>らいき</rt></ruby>の<ruby>予算<rt>よさん</rt></ruby><u>を<ruby>中心<rt>ちゅうしん</rt></ruby>に</u><ruby>決定<rt>けってい</rt></ruby>した。"
+        "sentence": "<ruby>昨日<rt>きのう</rt></ruby>の<ruby>会議<rt>かいぎ</rt></ruby>では、<ruby>来期<rt>らいき</rt></ruby>の<ruby>予算<rt>よさん</rt></ruby><u>を<ruby>中心<rt>ちゅうしん</rt></ruby>に</u><ruby>決定<rt>けってい</rt></ruby>した。"
       },
       {
         "type": "correct",
@@ -5608,7 +5608,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "「をはじめ」は「<ruby>代表<rt>だいひょう</rt></ruby><ruby>例<rt>れい</rt></ruby>を<ruby>挙<rt>あ</rt></ruby>げて、<ruby>他<rt>ほか</rt></ruby>にも<ruby>同様<rt>どうよう</rt></ruby>のものがたくさんある」ことを<ruby>示<rt>しめ</rt></ruby>すため、<ruby>単<rt>たん</rt></ruby>に<ruby>家族<rt>かぞく</rt></ruby>の<ruby>人数<rt>にんずう</rt></ruby>を<ruby>数<rt>かぞ</rt></ruby>えるような<ruby>文<rt>ぶん</rt></ruby>には<ruby>不自然<rt>ふしぜん</rt></ruby>です。",
         "reason_en": "をはじめ introduces a primary representative example followed by many similar items; it is unnatural when simply stating a headcount.",
-        "sentence": "× <ruby>私<rt>わたし</rt></ruby>の<ruby>家族<rt>かぞく</rt></ruby>は、<ruby>父<rt>ちち</rt></ruby><u>をはじめ</u><ruby>全部<rt>ぜんぶ</rt></ruby>で4<ruby>人<rt>にん</rt></ruby>います。"
+        "sentence": "<ruby>私<rt>わたし</rt></ruby>の<ruby>家族<rt>かぞく</rt></ruby>は、<ruby>父<rt>ちち</rt></ruby><u>をはじめ</u><ruby>全部<rt>ぜんぶ</rt></ruby>で4<ruby>人<rt>にん</rt></ruby>います。"
       },
       {
         "type": "correct",
@@ -5669,7 +5669,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "「おかげで」は<ruby>良<rt>よ</rt></ruby>い<ruby>結果<rt>けっか</rt></ruby>への<ruby>感謝<rt>かんしゃ</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す<ruby>表現<rt>ひょうげん</rt></ruby>なので、<ruby>遅刻<rt>ちこく</rt></ruby>のような<ruby>悪<rt>わる</rt></ruby>い<ruby>結果<rt>けっか</rt></ruby>の<ruby>原因<rt>げんいん</rt></ruby>には「せいで」を<ruby>使<rt>つか</rt></ruby>います（<ruby>皮肉<rt>ひにく</rt></ruby>を<ruby>除<rt>のぞ</rt></ruby>き<ruby>通常<rt>つうじょう</rt></ruby>の<ruby>文<rt>ぶん</rt></ruby>では<ruby>誤用<rt>ごよう</rt></ruby>になります）。",
         "reason_en": "おかげで is used for positive outcomes (\"thanks to\"); for negative outcomes like being late, use せいで.",
-        "sentence": "× <ruby>今朝<rt>けさ</rt></ruby>は<ruby>目覚<rt>めざ</rt></ruby>まし<ruby>時計<rt>とけい</rt></ruby>が<ruby>鳴<rt>な</rt></ruby>らなかった<u>おかげで</u>、<ruby>大事<rt>だいじ</rt></ruby>な<ruby>面接<rt>めんせつ</rt></ruby>に<ruby>遅刻<rt>ちこく</rt></ruby>してしまった。"
+        "sentence": "<ruby>今朝<rt>けさ</rt></ruby>は<ruby>目覚<rt>めざ</rt></ruby>まし<ruby>時計<rt>とけい</rt></ruby>が<ruby>鳴<rt>な</rt></ruby>らなかった<u>おかげで</u>、<ruby>大事<rt>だいじ</rt></ruby>な<ruby>面接<rt>めんせつ</rt></ruby>に<ruby>遅刻<rt>ちこく</rt></ruby>してしまった。"
       },
       {
         "type": "correct",
@@ -5730,7 +5730,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "「を<ruby>込<rt>こ</rt></ruby>めて」は<ruby>感謝<rt>かんしゃ</rt></ruby>・<ruby>愛<rt>あい</rt></ruby>・<ruby>祈<rt>いの</rt></ruby>りなどの「<ruby>気持<rt>きも</rt></ruby>ちや<ruby>力<rt>ちから</rt></ruby>」を<ruby>注<rt>そそ</rt></ruby>ぎ<ruby>込<rt>こ</rt></ruby>むときに<ruby>使<rt>つか</rt></ruby>い、<ruby>物理<rt>ぶつり</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>中<rt>なか</rt></ruby>に<ruby>入<rt>はい</rt></ruby>れる<ruby>場合<rt>ばあい</rt></ruby>には「<ruby>詰<rt>つ</rt></ruby>めてある」「<ruby>入<rt>い</rt></ruby>れてある」を<ruby>使<rt>つか</rt></ruby>います。",
         "reason_en": "を込めて is used for abstract feelings or effort (love, gratitude, prayer), not for physically packing clothes into a suitcase.",
-        "sentence": "× このスーツケースには、1<ruby>週間<rt>しゅうかん</rt></ruby><ruby>分<rt>ぶん</rt></ruby>の<ruby>着替<rt>きが</rt></ruby>えと<ruby>洗面<rt>せんめん</rt></ruby><ruby>用具<rt>ようぐ</rt></ruby><u>を<ruby>込<rt>こ</rt></ruby>めて</u>ある。"
+        "sentence": "このスーツケースには、1<ruby>週間<rt>しゅうかん</rt></ruby><ruby>分<rt>ぶん</rt></ruby>の<ruby>着替<rt>きが</rt></ruby>えと<ruby>洗面<rt>せんめん</rt></ruby><ruby>用具<rt>ようぐ</rt></ruby><u>を<ruby>込<rt>こ</rt></ruby>めて</u>ある。"
       },
       {
         "type": "correct",
@@ -5791,7 +5791,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "<ruby>期間<rt>きかん</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す「を<ruby>通<rt>つう</rt></ruby>じて」は「<ruby>一年<rt>いちねん</rt></ruby>を<ruby>通<rt>つう</rt></ruby>じて」「<ruby>生涯<rt>しょうがい</rt></ruby>を<ruby>通<rt>つう</rt></ruby>じて」のようにあるまとまった<ruby>全<rt>ぜん</rt></ruby><ruby>期間<rt>きかん</rt></ruby>にわたる<ruby>定常<rt>ていじょう</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>状態<rt>じょうたい</rt></ruby>に<ruby>使<rt>つか</rt></ruby>い、<ruby>一時<rt>いちじ</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>数<rt>すう</rt></ruby><ruby>時間<rt>じかん</rt></ruby>の<ruby>動作<rt>どうさ</rt></ruby>には<ruby>使<rt>つか</rt></ruby>いません。",
         "reason_en": "When expressing duration, を通じて is used for an entire span of time like \"throughout the year\" or \"throughout one's life,\" not a brief three-hour study session.",
-        "sentence": "× <ruby>昨日<rt>きのう</rt></ruby>の<ruby>午後<rt>ごご</rt></ruby>は、3<ruby>時間<rt>じかん</rt></ruby><u>を<ruby>通<rt>つう</rt></ruby>じて</u>ずっと<ruby>図書館<rt>としょかん</rt></ruby>で<ruby>勉強<rt>べんきょう</rt></ruby>していた。"
+        "sentence": "<ruby>昨日<rt>きのう</rt></ruby>の<ruby>午後<rt>ごご</rt></ruby>は、3<ruby>時間<rt>じかん</rt></ruby><u>を<ruby>通<rt>つう</rt></ruby>じて</u>ずっと<ruby>図書館<rt>としょかん</rt></ruby>で<ruby>勉強<rt>べんきょう</rt></ruby>していた。"
       },
       {
         "type": "correct",
@@ -5852,7 +5852,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "「っぱなし」は<ruby>名詞<rt>めいし</rt></ruby><ruby>扱<rt>あつか</rt></ruby>いの<ruby>形<rt>かたち</rt></ruby>（「<ruby>走<rt>はし</rt></ruby>りっぱなしだ」「<ruby>開<rt>あ</rt></ruby>けっぱなしにする」）で<ruby>使<rt>つか</rt></ruby>い、また<ruby>本来<rt>ほんらい</rt></ruby>すべき<ruby>後始末<rt>あとしまつ</rt></ruby>をせず<ruby>放置<rt>ほうち</rt></ruby>するマイナスの<ruby>状況<rt>じょうきょう</rt></ruby>に<ruby>使<rt>つか</rt></ruby>います。",
         "reason_en": "っぱなし behaves like a noun (〜っぱなしだ / 〜っぱなしにする) and carries a negative nuance of leaving something unattended or continuing excessively.",
-        "sentence": "× <ruby>彼<rt>かれ</rt></ruby>は<ruby>健康<rt>けんこう</rt></ruby>のために、<ruby>毎朝<rt>まいあさ</rt></ruby>30<ruby>分<rt>ぷん</rt></ruby><ruby>間<rt>かん</rt></ruby><ruby>走<rt>はし</rt></ruby>り<u>っぱなし</u>ている。"
+        "sentence": "<ruby>彼<rt>かれ</rt></ruby>は<ruby>健康<rt>けんこう</rt></ruby>のために、<ruby>毎朝<rt>まいあさ</rt></ruby>30<ruby>分<rt>ぷん</rt></ruby><ruby>間<rt>かん</rt></ruby><ruby>走<rt>はし</rt></ruby>り<u>っぱなし</u>ている。"
       },
       {
         "type": "correct",
@@ -5913,7 +5913,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "<ruby>目<rt>め</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>の<ruby>兆候<rt>ちょうこう</rt></ruby>から「<ruby>今<rt>いま</rt></ruby>にも〜しそうだ」と<ruby>直前<rt>ちょくぜん</rt></ruby>の<ruby>変化<rt>へんか</rt></ruby>を<ruby>予測<rt>よそく</rt></ruby>するときは「<ruby>降<rt>お</rt></ruby>りそうだ」を<ruby>使<rt>つか</rt></ruby>い、<ruby>性質<rt>せいしつ</rt></ruby>や<ruby>傾向<rt>けいこう</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す「っぽい」は<ruby>使<rt>つか</rt></ruby>えません。",
         "reason_en": "Use 降りそうだ for imminent weather changes (\"looks like it will rain\"); っぽい describes inherent traits, tendencies, or visual resemblance.",
-        "sentence": "× <ruby>外<rt>そと</rt></ruby>の<ruby>空<rt>そら</rt></ruby>が<ruby>暗<rt>くら</rt></ruby>くなってきたから、もうすぐ<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>り<u>っぽい</u>ね。"
+        "sentence": "<ruby>外<rt>そと</rt></ruby>の<ruby>空<rt>そら</rt></ruby>が<ruby>暗<rt>くら</rt></ruby>くなってきたから、もうすぐ<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>り<u>っぽい</u>ね。"
       },
       {
         "type": "correct",
@@ -5974,7 +5974,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "「〜さえ…ば」は<ruby>仮定<rt>かてい</rt></ruby><ruby>条件<rt>じょうけん</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>すため、すでに<ruby>終<rt>お</rt></ruby>わった<ruby>過去<rt>かこ</rt></ruby>の<ruby>事実<rt>じじつ</rt></ruby>（「<ruby>楽<rt>たの</rt></ruby>しかった」）をそのまま<ruby>後<rt>うし</rt></ruby>ろに<ruby>続<rt>つづ</rt></ruby>けることはできません。",
         "reason_en": "さえ〜ば sets up a hypothetical or general condition (\"as long as\"), so it cannot be followed by a simple past factual statement.",
-        "sentence": "× <ruby>天気<rt>てんき</rt></ruby><u>さえよければ</u>、<ruby>先月<rt>せんげつ</rt></ruby>のハイキングはとても<ruby>楽<rt>たの</rt></ruby>しかった。"
+        "sentence": "<ruby>天気<rt>てんき</rt></ruby><u>さえよければ</u>、<ruby>先月<rt>せんげつ</rt></ruby>のハイキングはとても<ruby>楽<rt>たの</rt></ruby>しかった。"
       },
       {
         "type": "correct",
@@ -6035,7 +6035,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "「さえ」は「<ruby>当然<rt>とうぜん</rt></ruby><ruby>来<rt>く</rt></ruby>るはずの<ruby>人<rt>ひと</rt></ruby>まで<ruby>来<rt>こ</rt></ruby>なかった」や「<ruby>普段<rt>ふだん</rt></ruby><ruby>来<rt>こ</rt></ruby>ない<ruby>人<rt>ひと</rt></ruby>まで<ruby>来<rt>き</rt></ruby>た」という<ruby>極端<rt>きょくたん</rt></ruby>な<ruby>例<rt>れい</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>すため、<ruby>当然<rt>とうぜん</rt></ruby><ruby>来<rt>き</rt></ruby>てくれる<ruby>親友<rt>しんゆう</rt></ruby>への<ruby>素直<rt>すなお</rt></ruby>な<ruby>喜<rt>よろこ</rt></ruby>びには<ruby>不自然<rt>ふしぜん</rt></ruby>です。",
         "reason_en": "さえ highlights an extreme or unexpected case (\"even\"); using it for a close friend whom you naturally expected to come sounds awkward.",
-        "sentence": "× <ruby>昨日<rt>きのう</rt></ruby>のパーティーには、<ruby>親友<rt>しんゆう</rt></ruby>の<ruby>田中<rt>たなか</rt></ruby>さん<u>さえ</u><ruby>来<rt>き</rt></ruby>てくれて<ruby>嬉<rt>うれ</rt></ruby>しかった。"
+        "sentence": "<ruby>昨日<rt>きのう</rt></ruby>のパーティーには、<ruby>親友<rt>しんゆう</rt></ruby>の<ruby>田中<rt>たなか</rt></ruby>さん<u>さえ</u><ruby>来<rt>き</rt></ruby>てくれて<ruby>嬉<rt>うれ</rt></ruby>しかった。"
       },
       {
         "type": "correct",
@@ -6096,7 +6096,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "「<ruby>最中<rt>さいちゅう</rt></ruby>に」は「ちょうどその<ruby>動作<rt>どうさ</rt></ruby>が<ruby>盛<rt>も</rt></ruby>り<ruby>上<rt>あ</rt></ruby>がっている<ruby>時<rt>とき</rt></ruby>に、<ruby>突然<rt>とつぜん</rt></ruby><ruby>邪魔<rt>じゃま</rt></ruby>や<ruby>予想<rt>よそう</rt></ruby><ruby>外<rt>がい</rt></ruby>の<ruby>出来事<rt>できごと</rt></ruby>が<ruby>起<rt>お</rt></ruby>きる」<ruby>場面<rt>ばめん</rt></ruby>に<ruby>使<rt>つか</rt></ruby>うため、<ruby>数<rt>すう</rt></ruby><ruby>ヶ月<rt>かげつ</rt></ruby>〜<ruby>数<rt>すう</rt></ruby><ruby>年<rt>ねん</rt></ruby>の<ruby>期間<rt>きかん</rt></ruby>や<ruby>意図<rt>いと</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>行動<rt>こうどう</rt></ruby>には<ruby>使<rt>つか</rt></ruby>いません。",
         "reason_en": "最中に is used when an unexpected interruption occurs right at the peak of an action, not for long periods like studying abroad or planned activities.",
-        "sentence": "× <ruby>日本<rt>にほん</rt></ruby>に<ruby>留学<rt>りゅうがく</rt></ruby>している<u><ruby>最中<rt>さいちゅう</rt></ruby>に</u>、いろいろな<ruby>観光<rt>かんこう</rt></ruby><ruby>地<rt>ち</rt></ruby>を<ruby>旅行<rt>りょこう</rt></ruby>して<ruby>回<rt>まわ</rt></ruby>った。"
+        "sentence": "<ruby>日本<rt>にほん</rt></ruby>に<ruby>留学<rt>りゅうがく</rt></ruby>している<u><ruby>最中<rt>さいちゅう</rt></ruby>に</u>、いろいろな<ruby>観光<rt>かんこう</rt></ruby><ruby>地<rt>ち</rt></ruby>を<ruby>旅行<rt>りょこう</rt></ruby>して<ruby>回<rt>まわ</rt></ruby>った。"
       },
       {
         "type": "correct",
@@ -6157,7 +6157,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "「<ruby>際<rt>きわ</rt></ruby>に」は<ruby>案内<rt>あんない</rt></ruby><ruby>文<rt>ぶん</rt></ruby>やビジネスなどで<ruby>使<rt>つか</rt></ruby>われる<ruby>硬<rt>かた</rt></ruby>い<ruby>表現<rt>ひょうげん</rt></ruby>であり、<ruby>日常<rt>にちじょう</rt></ruby>の<ruby>個人<rt>こじん</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>出来事<rt>できごと</rt></ruby>（「<ruby>掃除<rt>そうじ</rt></ruby>をしていたら<ruby>鍵<rt>かぎ</rt></ruby>を<ruby>見<rt>み</rt></ruby>つけた」）には「ときに」を<ruby>使<rt>つか</rt></ruby>うのが<ruby>自然<rt>しぜん</rt></ruby>です。",
         "reason_en": "際に is a formal expression suited for official notices and business contexts; in casual personal narratives, ときに is much more natural.",
-        "sentence": "× <ruby>昨日<rt>きのう</rt></ruby>、<ruby>部屋<rt>へや</rt></ruby>の<ruby>掃除<rt>そうじ</rt></ruby>をする<u><ruby>際<rt>さい</rt></ruby>に</u>、なくしたと<ruby>思<rt>おも</rt></ruby>っていた<ruby>鍵<rt>かぎ</rt></ruby>を<ruby>見<rt>み</rt></ruby>つけた。"
+        "sentence": "<ruby>昨日<rt>きのう</rt></ruby>、<ruby>部屋<rt>へや</rt></ruby>の<ruby>掃除<rt>そうじ</rt></ruby>をする<u><ruby>際<rt>さい</rt></ruby>に</u>、なくしたと<ruby>思<rt>おも</rt></ruby>っていた<ruby>鍵<rt>かぎ</rt></ruby>を<ruby>見<rt>み</rt></ruby>つけた。"
       },
       {
         "type": "correct",
@@ -6218,7 +6218,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "「さらに」は<ruby>同<rt>おな</rt></ruby>じ<ruby>方向<rt>ほうこう</rt></ruby>の<ruby>事柄<rt>ことがら</rt></ruby>を<ruby>付<rt>つ</rt></ruby>け<ruby>加<rt>くわ</rt></ruby>えたり<ruby>程度<rt>ていど</rt></ruby>を<ruby>強<rt>つよ</rt></ruby>めたりする<ruby>副詞<rt>ふくし</rt></ruby>・<ruby>接続詞<rt>せつぞくし</rt></ruby>なので、「<ruby>難<rt>むずか</rt></ruby>しかったが、あきらめずに<ruby>解<rt>と</rt></ruby>いた」という<ruby>逆接<rt>ぎゃくせつ</rt></ruby>の<ruby>文脈<rt>ぶんみゃく</rt></ruby>には<ruby>使<rt>つか</rt></ruby>えません。",
         "reason_en": "さらに adds information in the same direction (\"furthermore / even more\"); it cannot connect contrasting clauses.",
-        "sentence": "× <ruby>昨日<rt>きのう</rt></ruby>のテストは<ruby>難<rt>むずか</rt></ruby>しかったが、<u>さらに</u><ruby>最後<rt>さいご</rt></ruby>まであきらめずに<ruby>解<rt>と</rt></ruby>いた。"
+        "sentence": "<ruby>昨日<rt>きのう</rt></ruby>のテストは<ruby>難<rt>むずか</rt></ruby>しかったが、<u>さらに</u><ruby>最後<rt>さいご</rt></ruby>まであきらめずに<ruby>解<rt>と</rt></ruby>いた。"
       },
       {
         "type": "correct",
@@ -6279,7 +6279,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "「さて」は<ruby>話題<rt>わだい</rt></ruby>を<ruby>切<rt>き</rt></ruby>り<ruby>替<rt>か</rt></ruby>えたり「さて、どうしようか」と<ruby>次<rt>つぎ</rt></ruby>の<ruby>行動<rt>こうどう</rt></ruby>へ<ruby>移<rt>うつ</rt></ruby>ったりするときに<ruby>使<rt>つか</rt></ruby>い、<ruby>原因<rt>げんいん</rt></ruby>と<ruby>結果<rt>けっか</rt></ruby>をそのまま<ruby>繋<rt>つな</rt></ruby>ぐ<ruby>文<rt>ぶん</rt></ruby>には<ruby>使<rt>つか</rt></ruby>えません。",
         "reason_en": "さて marks a transition to a new topic or next stage of action (\"Well then, now...\"), not a cause-and-effect sequence.",
-        "sentence": "× <ruby>雨<rt>あめ</rt></ruby>が<ruby>急<rt>きゅう</rt></ruby>に<ruby>降<rt>ふ</rt></ruby>ってきた。<u>さて</u>、<ruby>傘<rt>かさ</rt></ruby>を<ruby>持<rt>も</rt></ruby>っていなかったので<ruby>濡<rt>ぬ</rt></ruby>れてしまった。"
+        "sentence": "<ruby>雨<rt>あめ</rt></ruby>が<ruby>急<rt>きゅう</rt></ruby>に<ruby>降<rt>ふ</rt></ruby>ってきた。<u>さて</u>、<ruby>傘<rt>かさ</rt></ruby>を<ruby>持<rt>も</rt></ruby>っていなかったので<ruby>濡<rt>ぬ</rt></ruby>れてしまった。"
       },
       {
         "type": "correct",
@@ -6340,7 +6340,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "「せいで」は<ruby>悪<rt>わる</rt></ruby>い<ruby>結果<rt>けっか</rt></ruby>に<ruby>対<rt>たい</rt></ruby>する<ruby>原因<rt>げんいん</rt></ruby>・<ruby>非難<rt>ひなん</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>すため、「<ruby>合格<rt>ごうかく</rt></ruby>できた」という<ruby>喜<rt>よろこ</rt></ruby>ばしい<ruby>結果<rt>けっか</rt></ruby>には「おかげで」を<ruby>使<rt>つか</rt></ruby>わなければなりません。",
         "reason_en": "せいで attributes blame for an undesirable result; for positive results like passing an exam, use おかげで.",
-        "sentence": "× <ruby>家族<rt>かぞく</rt></ruby>が<ruby>毎日<rt>まいにち</rt></ruby><ruby>励<rt>はげ</rt></ruby>ましてくれた<u>せいで</u>、<ruby>厳<rt>きび</rt></ruby>しい<ruby>試験<rt>しけん</rt></ruby>に<ruby>合格<rt>ごうかく</rt></ruby>することができた。"
+        "sentence": "<ruby>家族<rt>かぞく</rt></ruby>が<ruby>毎日<rt>まいにち</rt></ruby><ruby>励<rt>はげ</rt></ruby>ましてくれた<u>せいで</u>、<ruby>厳<rt>きび</rt></ruby>しい<ruby>試験<rt>しけん</rt></ruby>に<ruby>合格<rt>ごうかく</rt></ruby>することができた。"
       },
       {
         "type": "correct",
@@ -6401,7 +6401,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "「せいぜい」は「<ruby>多<rt>おお</rt></ruby>く<ruby>見積<rt>みつ</rt></ruby>もってもその<ruby>程度<rt>ていど</rt></ruby>で、<ruby>大<rt>たい</rt></ruby>したことはない」と<ruby>上限<rt>じょうげん</rt></ruby>を<ruby>低<rt>ひく</rt></ruby>く<ruby>抑<rt>おさ</rt></ruby>える<ruby>副詞<rt>ふくし</rt></ruby>なので、「<ruby>大<rt>だい</rt></ruby><ruby>盛況<rt>せいきょう</rt></ruby>となった」という<ruby>多<rt>おお</rt></ruby>さを<ruby>強調<rt>きょうちょう</rt></ruby>する<ruby>文<rt>ぶん</rt></ruby>とは<ruby>矛盾<rt>むじゅん</rt></ruby>します。",
         "reason_en": "せいぜい emphasizes that a quantity is small even at its maximum (\"at most / no more than\"), so it clashes with \"a huge turnout.\"",
-        "sentence": "× <ruby>会場<rt>かいじょう</rt></ruby>には<u>せいぜい</u>500<ruby>人<rt>にん</rt></ruby>もの<ruby>観客<rt>かんきゃく</rt></ruby>が<ruby>集<rt>あつ</rt></ruby>まり、<ruby>大<rt>だい</rt></ruby><ruby>盛況<rt>せいきょう</rt></ruby>となった。"
+        "sentence": "<ruby>会場<rt>かいじょう</rt></ruby>には<u>せいぜい</u>500<ruby>人<rt>にん</rt></ruby>もの<ruby>観客<rt>かんきゃく</rt></ruby>が<ruby>集<rt>あつ</rt></ruby>まり、<ruby>大<rt>だい</rt></ruby><ruby>盛況<rt>せいきょう</rt></ruby>となった。"
       },
       {
         "type": "correct",
@@ -6462,7 +6462,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "「しばらく」は<ruby>具体<rt>ぐたい</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>長<rt>なが</rt></ruby>い<ruby>年数<rt>ねんすう</rt></ruby>（「30<ruby>年間<rt>ねんかん</rt></ruby>」）を<ruby>直接<rt>ちょくせつ</rt></ruby><ruby>修飾<rt>しゅうしょく</rt></ruby>することはできず、<ruby>漠然<rt>ばくぜん</rt></ruby>とした「<ruby>少<rt>すこ</rt></ruby>しの<ruby>間<rt>あいだ</rt></ruby>〜<ruby>当面<rt>とうめん</rt></ruby>の<ruby>間<rt>あいだ</rt></ruby>」を<ruby>表<rt>あらわ</rt></ruby>します。",
         "reason_en": "しばらく refers to an indefinite period (\"for a while\") and cannot directly modify a specific long number of years like 30年間.",
-        "sentence": "× <ruby>彼<rt>かれ</rt></ruby>とは<ruby>小学校<rt>しょうがっこう</rt></ruby>を<ruby>卒業<rt>そつぎょう</rt></ruby>してから、<u>しばらく</u>30<ruby>年間<rt>ねんかん</rt></ruby><ruby>一度<rt>いちど</rt></ruby>も<ruby>会<rt>あ</rt></ruby>っていない。"
+        "sentence": "<ruby>彼<rt>かれ</rt></ruby>とは<ruby>小学校<rt>しょうがっこう</rt></ruby>を<ruby>卒業<rt>そつぎょう</rt></ruby>してから、<u>しばらく</u>30<ruby>年間<rt>ねんかん</rt></ruby><ruby>一度<rt>いちど</rt></ruby>も<ruby>会<rt>あ</rt></ruby>っていない。"
       },
       {
         "type": "correct",
@@ -6523,7 +6523,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "「しかない」は「<ruby>他<rt>ほか</rt></ruby>に<ruby>方法<rt>ほうほう</rt></ruby>や<ruby>選択肢<rt>せんたくし</rt></ruby>がなくて、やむを<ruby>得<rt>え</rt></ruby>ずそうする」という<ruby>状況<rt>じょうきょう</rt></ruby>で<ruby>使<rt>つか</rt></ruby>うため、<ruby>自由<rt>じゆう</rt></ruby>に<ruby>何<rt>なん</rt></ruby>でも<ruby>作<rt>つく</rt></ruby>れる<ruby>場面<rt>ばめん</rt></ruby>には<ruby>合<rt>あ</rt></ruby>いません。",
         "reason_en": "しかない implies having no other alternative (\"have no choice but to\"), so it does not fit when plenty of options are available.",
-        "sentence": "× <ruby>冷蔵庫<rt>れいぞうこ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>にまだ<ruby>野菜<rt>やさい</rt></ruby>も<ruby>肉<rt>にく</rt></ruby>もたっぷりあるから、<ruby>今日<rt>きょう</rt></ruby>はカレーを<ruby>作<rt>つく</rt></ruby>る<u>しかない</u>ね。"
+        "sentence": "<ruby>冷蔵庫<rt>れいぞうこ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>にまだ<ruby>野菜<rt>やさい</rt></ruby>も<ruby>肉<rt>にく</rt></ruby>もたっぷりあるから、<ruby>今日<rt>きょう</rt></ruby>はカレーを<ruby>作<rt>つく</rt></ruby>る<u>しかない</u>ね。"
       },
       {
         "type": "correct",
@@ -6584,7 +6584,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "<ruby>原因<rt>げんいん</rt></ruby>・<ruby>結果<rt>けっか</rt></ruby>をつなぐ「そのために」の<ruby>後<rt>うし</rt></ruby>ろには<ruby>客観<rt>きゃっかん</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>結果<rt>けっか</rt></ruby>の<ruby>事実<rt>じじつ</rt></ruby>が<ruby>来<rt>く</rt></ruby>るため、<ruby>命令<rt>めいれい</rt></ruby>や<ruby>依頼<rt>いらい</rt></ruby>（「<ruby>寝<rt>ね</rt></ruby>なさい」「〜してください」）を<ruby>続<rt>つづ</rt></ruby>けることはできません。",
         "reason_en": "When そのために means \"consequently / because of that,\" the following clause must state an objective result, not a command or request.",
-        "sentence": "× <ruby>明日<rt>あした</rt></ruby>は<ruby>朝<rt>あさ</rt></ruby><ruby>早<rt>はや</rt></ruby>くから<ruby>遠足<rt>えんそく</rt></ruby>がある。<u>そのために</u>、<ruby>今夜<rt>こんや</rt></ruby>は<ruby>早<rt>はや</rt></ruby>く<ruby>寝<rt>ね</rt></ruby>なさい。"
+        "sentence": "<ruby>明日<rt>あした</rt></ruby>は<ruby>朝<rt>あさ</rt></ruby><ruby>早<rt>はや</rt></ruby>くから<ruby>遠足<rt>えんそく</rt></ruby>がある。<u>そのために</u>、<ruby>今夜<rt>こんや</rt></ruby>は<ruby>早<rt>はや</rt></ruby>く<ruby>寝<rt>ね</rt></ruby>なさい。"
       },
       {
         "type": "correct",
@@ -6645,7 +6645,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "「それとも」は「Aですか、それともBですか」と<ruby>二つ<rt>ふたつ</rt></ruby>の<ruby>選択肢<rt>せんたくし</rt></ruby>からどちらか<ruby>一方<rt>いっぽう</rt></ruby>を<ruby>選<rt>えら</rt></ruby>ぶ<ruby>疑問<rt>ぎもん</rt></ruby><ruby>文<rt>ぶん</rt></ruby>で<ruby>使<rt>つか</rt></ruby>うため、「<ruby>両方<rt>りょうほう</rt></ruby>したい」という<ruby>並列<rt>へいれつ</rt></ruby>の<ruby>肯定<rt>こうてい</rt></ruby><ruby>文<rt>ぶん</rt></ruby>には<ruby>使<rt>つか</rt></ruby>えません。",
         "reason_en": "それとも connects two alternatives in an interrogative choice (\"A, or B?\"), not two things you want to do together in a statement.",
-        "sentence": "× <ruby>週末<rt>しゅうまつ</rt></ruby>は<ruby>映画<rt>えいが</rt></ruby>を<ruby>見<rt>み</rt></ruby>に<ruby>行<rt>い</rt></ruby>きたいし、<u>それとも</u><ruby>美術館<rt>びじゅつかん</rt></ruby>へも<ruby>行<rt>い</rt></ruby>きたい。"
+        "sentence": "<ruby>週末<rt>しゅうまつ</rt></ruby>は<ruby>映画<rt>えいが</rt></ruby>を<ruby>見<rt>み</rt></ruby>に<ruby>行<rt>い</rt></ruby>きたいし、<u>それとも</u><ruby>美術館<rt>びじゅつかん</rt></ruby>へも<ruby>行<rt>い</rt></ruby>きたい。"
       },
       {
         "type": "correct",
@@ -6706,7 +6706,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "「そうもない」は「<ruby>実現<rt>じつげん</rt></ruby>する<ruby>可能<rt>かのう</rt></ruby><ruby>性<rt>せい</rt></ruby>が<ruby>全<rt>まった</rt></ruby>くない」という<ruby>否定<rt>ひてい</rt></ruby>の<ruby>推量<rt>すいりょう</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>すため、<ruby>甘<rt>あま</rt></ruby>いものが<ruby>大好<rt>だいす</rt></ruby>きな<ruby>人<rt>ひと</rt></ruby>がケーキを<ruby>食<rt>た</rt></ruby>べる<ruby>文脈<rt>ぶんみゃく</rt></ruby>とは<ruby>逆<rt>ぎゃく</rt></ruby>になります。",
         "reason_en": "そうもない means \"very unlikely to / shows no sign of,\" which contradicts the premise that he loves sweets.",
-        "sentence": "× <ruby>彼<rt>かれ</rt></ruby>は<ruby>甘<rt>あま</rt></ruby>いものが<ruby>大好<rt>だいす</rt></ruby>きだから、このケーキを<ruby>食<rt>た</rt></ruby>べ<u>そうもない</u>。"
+        "sentence": "<ruby>彼<rt>かれ</rt></ruby>は<ruby>甘<rt>あま</rt></ruby>いものが<ruby>大好<rt>だいす</rt></ruby>きだから、このケーキを<ruby>食<rt>た</rt></ruby>べ<u>そうもない</u>。"
       },
       {
         "type": "correct",
@@ -6767,7 +6767,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "「すでに」は<ruby>過去<rt>かこ</rt></ruby>や<ruby>現在<rt>げんざい</rt></ruby>の<ruby>時点<rt>じてん</rt></ruby>において「もう<ruby>完了<rt>かんりょう</rt></ruby>している」という<ruby>事実<rt>じじつ</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>すため、これから<ruby>先<rt>さき</rt></ruby>の<ruby>単純<rt>たんじゅん</rt></ruby>な<ruby>予定<rt>よてい</rt></ruby>（「<ruby>来週<rt>らいしゅう</rt></ruby><ruby>届<rt>とど</rt></ruby>く<ruby>予定<rt>よてい</rt></ruby>だ」）には<ruby>使<rt>つか</rt></ruby>えません。",
         "reason_en": "すでに states that something has already been completed prior to a reference point, so it does not fit a simple future schedule.",
-        "sentence": "× <ruby>来週<rt>らいしゅう</rt></ruby>の<ruby>金曜日<rt>きんようび</rt></ruby>には、<ruby>新<rt>あたら</rt></ruby>しいパスポートが<u>すでに</u><ruby>届<rt>とど</rt></ruby>く<ruby>予定<rt>よてい</rt></ruby>だ。"
+        "sentence": "<ruby>来週<rt>らいしゅう</rt></ruby>の<ruby>金曜日<rt>きんようび</rt></ruby>には、<ruby>新<rt>あたら</rt></ruby>しいパスポートが<u>すでに</u><ruby>届<rt>とど</rt></ruby>く<ruby>予定<rt>よてい</rt></ruby>だ。"
       },
       {
         "type": "correct",
@@ -6828,7 +6828,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "「すなわち」は「A＝B（Aは<ruby>言<rt>い</rt></ruby>い<ruby>換<rt>か</rt></ruby>えればBと<ruby>同<rt>おな</rt></ruby>じことだ）」と<ruby>定義<rt>ていぎ</rt></ruby>や<ruby>換言<rt>かんげん</rt></ruby>を<ruby>行<rt>おこな</rt></ruby>う<ruby>接続詞<rt>せつぞくし</rt></ruby>であり、<ruby>単<rt>たん</rt></ruby>なる<ruby>天候<rt>てんこう</rt></ruby>からの<ruby>推測<rt>すいそく</rt></ruby>には<ruby>使<rt>つか</rt></ruby>いません。",
         "reason_en": "すなわち means \"namely / in other words\" to equate two expressions (A = B), not to make a casual weather prediction.",
-        "sentence": "× <ruby>今日<rt>きょう</rt></ruby>は<ruby>天気<rt>てんき</rt></ruby>がとても<ruby>良<rt>よ</rt></ruby>い。<u>すなわち</u>、<ruby>洗濯物<rt>せんたくもの</rt></ruby>がよく<ruby>乾<rt>かわ</rt></ruby>くだろう。"
+        "sentence": "<ruby>今日<rt>きょう</rt></ruby>は<ruby>天気<rt>てんき</rt></ruby>がとても<ruby>良<rt>よ</rt></ruby>い。<u>すなわち</u>、<ruby>洗濯物<rt>せんたくもの</rt></ruby>がよく<ruby>乾<rt>かわ</rt></ruby>くだろう。"
       },
       {
         "type": "correct",
@@ -6889,7 +6889,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "「<ruby>数量<rt>すうりょう</rt></ruby>＋は」は「<ruby>少<rt>すく</rt></ruby>なく<ruby>見積<rt>みつ</rt></ruby>もってもそれ<ruby>以上<rt>いじょう</rt></ruby>になる」という<ruby>肯定<rt>こうてい</rt></ruby>の<ruby>下限<rt>かげん</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>すため、<ruby>否定<rt>ひてい</rt></ruby><ruby>形<rt>がた</rt></ruby>（「しなかった」）と<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>使<rt>つか</rt></ruby>うことはできません。",
         "reason_en": "Quantity + は emphasizes a minimum estimate (\"at least\"), so it must be used with an affirmative predicate, not a negative one.",
-        "sentence": "× このカバンはとても<ruby>安<rt>やす</rt></ruby>くて、1000<ruby>円<rt>えん</rt></ruby><u>は</u>しなかった。"
+        "sentence": "このカバンはとても<ruby>安<rt>やす</rt></ruby>くて、1000<ruby>円<rt>えん</rt></ruby><u>は</u>しなかった。"
       },
       {
         "type": "correct",
@@ -6950,7 +6950,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "<ruby>毎日<rt>まいにち</rt></ruby><ruby>当<rt>あ</rt></ruby>たり<ruby>前<rt>まえ</rt></ruby>に<ruby>繰<rt>く</rt></ruby>り<ruby>返<rt>かえ</rt></ruby>される<ruby>日常<rt>にちじょう</rt></ruby>のルーティンには「たびに」は<ruby>不自然<rt>ふしぜん</rt></ruby>で、ある<ruby>出来事<rt>できごと</rt></ruby>や<ruby>機会<rt>きかい</rt></ruby>があるごとに<ruby>印象<rt>いんしょう</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>変化<rt>へんか</rt></ruby>や<ruby>感情<rt>かんじょう</rt></ruby>が<ruby>起<rt>お</rt></ruby>きる<ruby>場面<rt>ばめん</rt></ruby>に<ruby>使<rt>つか</rt></ruby>います。",
         "reason_en": "たびに is used when an occasion triggers a notable reaction, memory, or change each time it happens, rather than mundane daily clock routines.",
-        "sentence": "× <ruby>毎朝<rt>まいあさ</rt></ruby>7<ruby>時<rt>じ</rt></ruby>になる<u>たびに</u>、<ruby>目覚<rt>めざ</rt></ruby>まし<ruby>時計<rt>とけい</rt></ruby>を<ruby>止<rt>と</rt></ruby>めて<ruby>布団<rt>ふとん</rt></ruby>から<ruby>出<rt>で</rt></ruby>る。"
+        "sentence": "<ruby>毎朝<rt>まいあさ</rt></ruby>7<ruby>時<rt>じ</rt></ruby>になる<u>たびに</u>、<ruby>目覚<rt>めざ</rt></ruby>まし<ruby>時計<rt>とけい</rt></ruby>を<ruby>止<rt>と</rt></ruby>めて<ruby>布団<rt>ふとん</rt></ruby>から<ruby>出<rt>で</rt></ruby>る。"
       },
       {
         "type": "correct",
@@ -7011,7 +7011,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "<ruby>可能<rt>かのう</rt></ruby><ruby>動詞<rt>どうし</rt></ruby>（「<ruby>話<rt>はな</rt></ruby>せる」）や<ruby>無<rt>む</rt></ruby><ruby>意志<rt>いし</rt></ruby><ruby>動詞<rt>どうし</rt></ruby>の<ruby>後<rt>あと</rt></ruby>には<ruby>目的<rt>もくてき</rt></ruby>の「ために」は<ruby>使<rt>つか</rt></ruby>えず、「<ruby>話<rt>はな</rt></ruby>せるように」とする<ruby>必要<rt>ひつよう</rt></ruby>があります（「<ruby>話<rt>はな</rt></ruby>すために」なら<ruby>意志<rt>いし</rt></ruby><ruby>動詞<rt>どうし</rt></ruby>なので<ruby>使<rt>つか</rt></ruby>えます）。",
         "reason_en": "For purpose, ために attaches to volitional verbs (話すために); with potential or non-volitional verbs (話せる, 分かる), use ように instead.",
-        "sentence": "× <ruby>日本語<rt>にほんご</rt></ruby>が<ruby>話<rt>はな</rt></ruby>せる<u>ために</u>、<ruby>毎日<rt>まいにち</rt></ruby><ruby>欠<rt>か</rt></ruby>かさず<ruby>単語<rt>たんご</rt></ruby>と<ruby>文法<rt>ぶんぽう</rt></ruby>の<ruby>練習<rt>れんしゅう</rt></ruby>をしている。"
+        "sentence": "<ruby>日本語<rt>にほんご</rt></ruby>が<ruby>話<rt>はな</rt></ruby>せる<u>ために</u>、<ruby>毎日<rt>まいにち</rt></ruby><ruby>欠<rt>か</rt></ruby>かさず<ruby>単語<rt>たんご</rt></ruby>と<ruby>文法<rt>ぶんぽう</rt></ruby>の<ruby>練習<rt>れんしゅう</rt></ruby>をしている。"
       },
       {
         "type": "correct",
@@ -7072,7 +7072,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "「〜たものだ」は<ruby>遠<rt>とお</rt></ruby>い<ruby>過去<rt>かこ</rt></ruby>に<ruby>習慣<rt>しゅうかん</rt></ruby>として<ruby>繰<rt>く</rt></ruby>り<ruby>返<rt>かえ</rt></ruby>していたことを<ruby>懐<rt>なつ</rt></ruby>かしむ<ruby>表現<rt>ひょうげん</rt></ruby>なので、「<ruby>昨日<rt>きのう</rt></ruby>」の1<ruby>回<rt>かい</rt></ruby>きりの<ruby>出来事<rt>できごと</rt></ruby>には<ruby>使<rt>つか</rt></ruby>えません。",
         "reason_en": "〜たものだ expresses nostalgic recollection of a repeated habit in the distant past (\"used to do\"), so it cannot be used for a single event yesterday.",
-        "sentence": "× <ruby>昨日<rt>きのう</rt></ruby>の<ruby>放課後<rt>ほうかご</rt></ruby>は、<ruby>久<rt>ひさ</rt></ruby>しぶりに<ruby>友人<rt>ゆうじん</rt></ruby>と<ruby>公園<rt>こうえん</rt></ruby>でテニスをし<u>たものだ</u>。"
+        "sentence": "<ruby>昨日<rt>きのう</rt></ruby>の<ruby>放課後<rt>ほうかご</rt></ruby>は、<ruby>久<rt>ひさ</rt></ruby>しぶりに<ruby>友人<rt>ゆうじん</rt></ruby>と<ruby>公園<rt>こうえん</rt></ruby>でテニスをし<u>たものだ</u>。"
       },
       {
         "type": "correct",
@@ -7133,7 +7133,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "「<ruby>確<rt>たし</rt></ruby>かに」は「<ruby>確<rt>たし</rt></ruby>かにその<ruby>通<rt>とお</rt></ruby>りだが〜」という<ruby>譲歩<rt>じょうほ</rt></ruby>や「<ruby>確<rt>たし</rt></ruby>かに<ruby>受<rt>う</rt></ruby>け<ruby>取<rt>と</rt></ruby>りました」という<ruby>完了<rt>かんりょう</rt></ruby><ruby>確認<rt>かくにん</rt></ruby>に<ruby>使<rt>つか</rt></ruby>い、「〜かどうか（<ruby>不<rt>ふ</rt></ruby><ruby>確実<rt>かくじつ</rt></ruby>なこと）」を<ruby>尋<rt>たず</rt></ruby>ねる<ruby>文<rt>ぶん</rt></ruby>には<ruby>使<rt>つか</rt></ruby>えません。",
         "reason_en": "確かに means \"certainly / indeed\" (admitting a fact or confirming completion); it cannot modify asking \"whether or not\" something uncertain will happen.",
-        "sentence": "× <ruby>明日<rt>あした</rt></ruby>のイベントに、<ruby>田中<rt>たなか</rt></ruby>さんが<ruby>来<rt>く</rt></ruby>るかどうか<u><ruby>確<rt>たし</rt></ruby>かに</u><ruby>聞<rt>き</rt></ruby>いてみてください。"
+        "sentence": "<ruby>明日<rt>あした</rt></ruby>のイベントに、<ruby>田中<rt>たなか</rt></ruby>さんが<ruby>来<rt>く</rt></ruby>るかどうか<u><ruby>確<rt>たし</rt></ruby>かに</u><ruby>聞<rt>き</rt></ruby>いてみてください。"
       },
       {
         "type": "correct",
@@ -7194,7 +7194,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "「〜たて」は「<ruby>焼<rt>や</rt></ruby>きたて」「<ruby>塗<rt>ぬ</rt></ruby>りたて」のように<ruby>動作<rt>どうさ</rt></ruby>が<ruby>完了<rt>かんりょう</rt></ruby>した<ruby>直後<rt>ちょくご</rt></ruby>の<ruby>新鮮<rt>しんせん</rt></ruby>な<ruby>状態<rt>じょうたい</rt></ruby>が<ruby>残<rt>のこ</rt></ruby>っていることに<ruby>使<rt>つか</rt></ruby>い、「<ruby>異動<rt>いどう</rt></ruby>する」「<ruby>到着<rt>とうちゃく</rt></ruby>する」のような<ruby>動詞<rt>どうし</rt></ruby>にはつきません。",
         "reason_en": "〜たて attaches to a limited set of verbs (焼く, 炊く, 塗る, 摘む, 入学する) to highlight freshness right after completion, not verbs like 異動する.",
-        "sentence": "× <ruby>先週<rt>せんしゅう</rt></ruby>の<ruby>月曜日<rt>げつようび</rt></ruby>にこの<ruby>部署<rt>ぶしょ</rt></ruby>へ<ruby>異動<rt>いどう</rt></ruby>し<u>たて</u>の<ruby>佐藤<rt>さとう</rt></ruby>と<ruby>申<rt>もう</rt></ruby>します。"
+        "sentence": "<ruby>先週<rt>せんしゅう</rt></ruby>の<ruby>月曜日<rt>げつようび</rt></ruby>にこの<ruby>部署<rt>ぶしょ</rt></ruby>へ<ruby>異動<rt>いどう</rt></ruby>し<u>たて</u>の<ruby>佐藤<rt>さとう</rt></ruby>と<ruby>申<rt>もう</rt></ruby>します。"
       },
       {
         "type": "correct",
@@ -7255,7 +7255,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "「<ruby>例<rt>たと</rt></ruby>えば」は<ruby>抽象<rt>ちゅうしょう</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>話<rt>はなし</rt></ruby>や<ruby>広<rt>ひろ</rt></ruby>いカテゴリーに<ruby>対<rt>たい</rt></ruby>して<ruby>具体<rt>ぐたい</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>例<rt>れい</rt></ruby>を<ruby>挙<rt>あ</rt></ruby>げるときに<ruby>使<rt>つか</rt></ruby>い、すでに<ruby>特定<rt>とくてい</rt></ruby>された「りんご」の<ruby>習慣<rt>しゅうかん</rt></ruby>を<ruby>説明<rt>せつめい</rt></ruby>する<ruby>文<rt>ぶん</rt></ruby>には<ruby>使<rt>つか</rt></ruby>えません。",
         "reason_en": "例えば introduces specific examples of a broader category; it cannot be used when merely adding a detail about an already specific item.",
-        "sentence": "× <ruby>私<rt>わたし</rt></ruby>は<ruby>果物<rt>くだもの</rt></ruby>の<ruby>中<rt>なか</rt></ruby>でりんごが<ruby>一番<rt>いちばん</rt></ruby><ruby>好<rt>す</rt></ruby>きだ。<u><ruby>例<rt>たと</rt></ruby>えば</u>、<ruby>毎日<rt>まいにち</rt></ruby>1<ruby>個<rt>こ</rt></ruby>は<ruby>必<rt>かなら</rt></ruby>ず<ruby>食<rt>た</rt></ruby>べている。"
+        "sentence": "<ruby>私<rt>わたし</rt></ruby>は<ruby>果物<rt>くだもの</rt></ruby>の<ruby>中<rt>なか</rt></ruby>でりんごが<ruby>一番<rt>いちばん</rt></ruby><ruby>好<rt>す</rt></ruby>きだ。<u><ruby>例<rt>たと</rt></ruby>えば</u>、<ruby>毎日<rt>まいにち</rt></ruby>1<ruby>個<rt>こ</rt></ruby>は<ruby>必<rt>かなら</rt></ruby>ず<ruby>食<rt>た</rt></ruby>べている。"
       },
       {
         "type": "correct",
@@ -7316,7 +7316,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "「たとえ〜ても」は「<ruby>仮<rt>かり</rt></ruby>に〜だとしても」という<ruby>仮定<rt>かてい</rt></ruby>の<ruby>条件<rt>じょうけん</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>すため、すでに<ruby>起<rt>お</rt></ruby>きた<ruby>過去<rt>かこ</rt></ruby>の<ruby>確定<rt>かくてい</rt></ruby><ruby>事実<rt>じじつ</rt></ruby>（「<ruby>昨日<rt>きのう</rt></ruby><ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>ったのに」）には「〜のに」「〜ても（たとえ<ruby>無<rt>な</rt></ruby>し）」を<ruby>使<rt>つか</rt></ruby>います。",
         "reason_en": "たとえ〜ても expresses a hypothetical concession (\"even if\"), so たとえ cannot be used for an actual past event that already happened.",
-        "sentence": "× <u>たとえ</u><ruby>昨日<rt>きのう</rt></ruby><ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>っても、<ruby>私<rt>わたし</rt></ruby>たちは<ruby>予定<rt>よてい</rt></ruby><ruby>通<rt>どお</rt></ruby>りサッカーの<ruby>練習<rt>れんしゅう</rt></ruby>をした。"
+        "sentence": "<u>たとえ</u><ruby>昨日<rt>きのう</rt></ruby><ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>っても、<ruby>私<rt>わたし</rt></ruby>たちは<ruby>予定<rt>よてい</rt></ruby><ruby>通<rt>どお</rt></ruby>りサッカーの<ruby>練習<rt>れんしゅう</rt></ruby>をした。"
       },
       {
         "type": "correct",
@@ -8221,7 +8221,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
     "formula": "<ruby>普通形<rt>ふつうけい</rt></ruby>（<ruby>各<rt>かく</rt></ruby><ruby>品詞<rt>ひんし</rt></ruby>） ＋ <strong><ruby>途中<rt>とちゅう</rt></ruby>で</strong>",
     "notes_ja": "<ruby>動詞<rt>どうし</rt></ruby><ruby>辞書形<rt>じしょけい</rt></ruby>、ナイ<ruby>形<rt>けい</rt></ruby>、タ<ruby>形<rt>けい</rt></ruby>、または<ruby>名詞<rt>めいし</rt></ruby>・<ruby>形容詞<rt>けいようし</rt></ruby>の<ruby>基本<rt>きほん</rt></ruby><ruby>接続<rt>せつぞく</rt></ruby><ruby>形式<rt>けいしき</rt></ruby>に<ruby>従<rt>したが</rt></ruby>って<ruby>接続<rt>せつぞく</rt></ruby>します。",
     "notes_en": "* Connects according to standard JLPT N3 rules (dictionary form, plain form, or noun collocations).",
-    "nuance_ja": "「<ruby>途中<rt>とちゅう</rt></ruby>で」は、<strong>『on the way; in the middle of』</strong>を<ruby>表<rt>あらわ</rt></ruby>すN3（<ruby>中級<rt>ちゅうきゅう</rt></ruby>）の<ruby>極<rt>きわ</rt></ruby>めて<ruby>重要<rt>じゅうよう</rt></ruby>な<ruby>文法<rt>ぶんぽう</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>です。 <ruby>動詞<rt>どうし</rt></ruby><ruby>辞書形<rt>じしょけい</rt></ruby>・<ruby>名詞<rt>めいし</rt></ruby>の＋<ruby>途中<rt>とちゅう</rt></ruby>でで<ruby>移動<rt>いどう</rt></ruby>や<ruby>動作<rt>どうさ</rt></ruby>の<ruby>進行<rt>しんこう</rt></ruby>の<ruby>途上<rt>とじょう</rt></ruby>であることを<ruby>表<rt>あらわ</rt></ruby>します。 <ruby>文脈<rt>ぶんみゃく</rt></ruby>における<ruby>話<rt>はな</rt></ruby>し<ruby>手<rt>て</rt></ruby>の<ruby>心情<rt>しんじょう</rt></ruby>、<ruby>事態<rt>じたい</rt></ruby>の<ruby>評価<rt>ひょうか</rt></ruby>、ニュアンスのトーン（<ruby>客観<rt>きゃっかん</rt></ruby><ruby>的<rt>てき</rt></ruby><ruby>事実<rt>じじつ</rt></ruby>・<ruby>主観<rt>しゅかん</rt></ruby><ruby>的<rt>てき</rt></ruby><ruby>判断<rt>はんだん</rt></ruby>・<ruby>感情<rt>かんじょう</rt></ruby>の<ruby>強調<rt>きょうちょう</rt></ruby>など）を<ruby>的確<rt>てきかく</rt></ruby>に<ruby>把握<rt>はあく</rt></ruby>して<ruby>自然<rt>しぜん</rt></ruby>な<ruby>日本語<rt>にほんご</rt></ruby>で<ruby>使<rt>つか</rt></ruby>い<ruby>分<rt>わ</rt></ruby>けることが<ruby>求<rt>もと</rt></ruby>められます。",
+    "nuance_ja": "「<ruby>途中<rt>とちゅう</rt></ruby>で」は、<strong>『on the way; in the middle of』</strong>を<ruby>表<rt>あらわ</rt></ruby>すN3（<ruby>中級<rt>ちゅうきゅう</rt></ruby>）の<ruby>極<rt>きわ</rt></ruby>めて<ruby>重要<rt>じゅうよう</rt></ruby>な<ruby>文法<rt>ぶんぽう</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>です。 <ruby>動詞<rt>どうし</rt></ruby><ruby>辞書形<rt>じしょけい</rt></ruby>・<ruby>名詞<rt>めいし</rt></ruby>の＋「<ruby>途中<rt>とちゅう</rt></ruby>で」で<ruby>移動<rt>いどう</rt></ruby>や<ruby>動作<rt>どうさ</rt></ruby>の<ruby>進行<rt>しんこう</rt></ruby>の<ruby>途上<rt>とじょう</rt></ruby>であることを<ruby>表<rt>あらわ</rt></ruby>します。 <ruby>文脈<rt>ぶんみゃく</rt></ruby>における<ruby>話<rt>はな</rt></ruby>し<ruby>手<rt>て</rt></ruby>の<ruby>心情<rt>しんじょう</rt></ruby>、<ruby>事態<rt>じたい</rt></ruby>の<ruby>評価<rt>ひょうか</rt></ruby>、ニュアンスのトーン（<ruby>客観<rt>きゃっかん</rt></ruby><ruby>的<rt>てき</rt></ruby><ruby>事実<rt>じじつ</rt></ruby>・<ruby>主観<rt>しゅかん</rt></ruby><ruby>的<rt>てき</rt></ruby><ruby>判断<rt>はんだん</rt></ruby>・<ruby>感情<rt>かんじょう</rt></ruby>の<ruby>強調<rt>きょうちょう</rt></ruby>など）を<ruby>的確<rt>てきかく</rt></ruby>に<ruby>把握<rt>はあく</rt></ruby>して<ruby>自然<rt>しぜん</rt></ruby>な<ruby>日本語<rt>にほんご</rt></ruby>で<ruby>使<rt>つか</rt></ruby>い<ruby>分<rt>わ</rt></ruby>けることが<ruby>求<rt>もと</rt></ruby>められます。",
     "nuance_en": "'途中で' represents: <strong>on the way; in the middle of</strong>. It is an essential JLPT N3 intermediate pattern used to express specific speaker stances, modal judgments, and emotional colorings with natural fluency.",
     "trap_ja": "<ruby>英語<rt>えいご</rt></ruby>の<ruby>語義<rt>ごぎ</rt></ruby> <strong>\"on the way; in the middle of\"</strong> を<ruby>表層<rt>ひょうそう</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>直訳<rt>ちょくやく</rt></ruby>してそのまま<ruby>日本語<rt>にほんご</rt></ruby>に<ruby>当<rt>あ</rt></ruby>てはめると、<ruby>文脈<rt>ぶんみゃく</rt></ruby>の<ruby>敬意<rt>けいい</rt></ruby>や<ruby>制限<rt>せいげん</rt></ruby>（ポジティブ／ネガティブ<ruby>限定<rt>げんてい</rt></ruby>、<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>への<ruby>使用<rt>しよう</rt></ruby><ruby>可否<rt>かひ</rt></ruby>など）を<ruby>無視<rt>むし</rt></ruby>した<ruby>不自然<rt>ふしぜん</rt></ruby>な<ruby>文<rt>ぶん</rt></ruby>になりがちです。<ruby>助詞<rt>じょし</rt></ruby>の<ruby>選択<rt>せんたく</rt></ruby>や<ruby>前後<rt>ぜんご</rt></ruby>の<ruby>修飾<rt>しゅうしょく</rt></ruby><ruby>関係<rt>かんけい</rt></ruby>を<ruby>必<rt>かなら</rt></ruby>ず<ruby>確認<rt>かくにん</rt></ruby>しましょう。",
     "trap_en": "Literal translation of \"on the way; in the middle of\" without considering Japanese grammatical constraints frequently leads to awkward phrasing. Be mindful of polarity (positive vs negative constraints) and formal register.",
@@ -9746,7 +9746,7 @@ window.JLPT_N3_GRAMMAR_DETAILS = {
     "formula": "<ruby>普通形<rt>ふつうけい</rt></ruby>（<ruby>各<rt>かく</rt></ruby><ruby>品詞<rt>ひんし</rt></ruby>） ＋ <strong><ruby>上<rt>うえ</rt></ruby>で</strong>",
     "notes_ja": "<ruby>動詞<rt>どうし</rt></ruby><ruby>辞書形<rt>じしょけい</rt></ruby>、ナイ<ruby>形<rt>けい</rt></ruby>、タ<ruby>形<rt>けい</rt></ruby>、または<ruby>名詞<rt>めいし</rt></ruby>・<ruby>形容詞<rt>けいようし</rt></ruby>の<ruby>基本<rt>きほん</rt></ruby><ruby>接続<rt>せつぞく</rt></ruby><ruby>形式<rt>けいしき</rt></ruby>に<ruby>従<rt>したが</rt></ruby>って<ruby>接続<rt>せつぞく</rt></ruby>します。",
     "notes_en": "* Connects according to standard JLPT N3 rules (dictionary form, plain form, or noun collocations).",
-    "nuance_ja": "「<ruby>上<rt>うえ</rt></ruby>で」は、<strong>『upon; after doing; when considering』</strong>を<ruby>表<rt>あらわ</rt></ruby>すN3（<ruby>中級<rt>ちゅうきゅう</rt></ruby>）の<ruby>極<rt>きわ</rt></ruby>めて<ruby>重要<rt>じゅうよう</rt></ruby>な<ruby>文法<rt>ぶんぽう</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>です。 <ruby>動詞<rt>どうし</rt></ruby>た<ruby>形<rt>けい</rt></ruby>＋<ruby>上<rt>うえ</rt></ruby>でで、まず<ruby>前提<rt>ぜんてい</rt></ruby>となる<ruby>動作<rt>どうさ</rt></ruby>を<ruby>終<rt>お</rt></ruby>えた<ruby>後<rt>あと</rt></ruby>で<ruby>次<rt>つぎ</rt></ruby>の<ruby>行動<rt>こうどう</rt></ruby>に<ruby>移<rt>うつ</rt></ruby>る<ruby>順序<rt>じゅんじょ</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>します。 <ruby>文脈<rt>ぶんみゃく</rt></ruby>における<ruby>話<rt>はな</rt></ruby>し<ruby>手<rt>て</rt></ruby>の<ruby>心情<rt>しんじょう</rt></ruby>、<ruby>事態<rt>じたい</rt></ruby>の<ruby>評価<rt>ひょうか</rt></ruby>、ニュアンスのトーン（<ruby>客観<rt>きゃっかん</rt></ruby><ruby>的<rt>てき</rt></ruby><ruby>事実<rt>じじつ</rt></ruby>・<ruby>主観<rt>しゅかん</rt></ruby><ruby>的<rt>てき</rt></ruby><ruby>判断<rt>はんだん</rt></ruby>・<ruby>感情<rt>かんじょう</rt></ruby>の<ruby>強調<rt>きょうちょう</rt></ruby>など）を<ruby>的確<rt>てきかく</rt></ruby>に<ruby>把握<rt>はあく</rt></ruby>して<ruby>自然<rt>しぜん</rt></ruby>な<ruby>日本語<rt>にほんご</rt></ruby>で<ruby>使<rt>つか</rt></ruby>い<ruby>分<rt>わ</rt></ruby>けることが<ruby>求<rt>もと</rt></ruby>められます。",
+    "nuance_ja": "「<ruby>上<rt>うえ</rt></ruby>で」は、<strong>『upon; after doing; when considering』</strong>を<ruby>表<rt>あらわ</rt></ruby>すN3（<ruby>中級<rt>ちゅうきゅう</rt></ruby>）の<ruby>極<rt>きわ</rt></ruby>めて<ruby>重要<rt>じゅうよう</rt></ruby>な<ruby>文法<rt>ぶんぽう</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>です。 <ruby>動詞<rt>どうし</rt></ruby>た<ruby>形<rt>けい</rt></ruby>＋「<ruby>上<rt>うえ</rt></ruby>で」で、まず<ruby>前提<rt>ぜんてい</rt></ruby>となる<ruby>動作<rt>どうさ</rt></ruby>を<ruby>終<rt>お</rt></ruby>えた<ruby>後<rt>あと</rt></ruby>で<ruby>次<rt>つぎ</rt></ruby>の<ruby>行動<rt>こうどう</rt></ruby>に<ruby>移<rt>うつ</rt></ruby>る<ruby>順序<rt>じゅんじょ</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>します。 <ruby>文脈<rt>ぶんみゃく</rt></ruby>における<ruby>話<rt>はな</rt></ruby>し<ruby>手<rt>て</rt></ruby>の<ruby>心情<rt>しんじょう</rt></ruby>、<ruby>事態<rt>じたい</rt></ruby>の<ruby>評価<rt>ひょうか</rt></ruby>、ニュアンスのトーン（<ruby>客観<rt>きゃっかん</rt></ruby><ruby>的<rt>てき</rt></ruby><ruby>事実<rt>じじつ</rt></ruby>・<ruby>主観<rt>しゅかん</rt></ruby><ruby>的<rt>てき</rt></ruby><ruby>判断<rt>はんだん</rt></ruby>・<ruby>感情<rt>かんじょう</rt></ruby>の<ruby>強調<rt>きょうちょう</rt></ruby>など）を<ruby>的確<rt>てきかく</rt></ruby>に<ruby>把握<rt>はあく</rt></ruby>して<ruby>自然<rt>しぜん</rt></ruby>な<ruby>日本語<rt>にほんご</rt></ruby>で<ruby>使<rt>つか</rt></ruby>い<ruby>分<rt>わ</rt></ruby>けることが<ruby>求<rt>もと</rt></ruby>められます。",
     "nuance_en": "'上で' represents: <strong>upon; after doing; when considering</strong>. It is an essential JLPT N3 intermediate pattern used to express specific speaker stances, modal judgments, and emotional colorings with natural fluency.",
     "trap_ja": "<ruby>英語<rt>えいご</rt></ruby>の<ruby>語義<rt>ごぎ</rt></ruby> <strong>\"upon; after doing; when considering\"</strong> を<ruby>表層<rt>ひょうそう</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>直訳<rt>ちょくやく</rt></ruby>してそのまま<ruby>日本語<rt>にほんご</rt></ruby>に<ruby>当<rt>あ</rt></ruby>てはめると、<ruby>文脈<rt>ぶんみゃく</rt></ruby>の<ruby>敬意<rt>けいい</rt></ruby>や<ruby>制限<rt>せいげん</rt></ruby>（ポジティブ／ネガティブ<ruby>限定<rt>げんてい</rt></ruby>、<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>への<ruby>使用<rt>しよう</rt></ruby><ruby>可否<rt>かひ</rt></ruby>など）を<ruby>無視<rt>むし</rt></ruby>した<ruby>不自然<rt>ふしぜん</rt></ruby>な<ruby>文<rt>ぶん</rt></ruby>になりがちです。<ruby>助詞<rt>じょし</rt></ruby>の<ruby>選択<rt>せんたく</rt></ruby>や<ruby>前後<rt>ぜんご</rt></ruby>の<ruby>修飾<rt>しゅうしょく</rt></ruby><ruby>関係<rt>かんけい</rt></ruby>を<ruby>必<rt>かなら</rt></ruby>ず<ruby>確認<rt>かくにん</rt></ruby>しましょう。",
     "trap_en": "Literal translation of \"upon; after doing; when considering\" without considering Japanese grammatical constraints frequently leads to awkward phrasing. Be mindful of polarity (positive vs negative constraints) and formal register.",

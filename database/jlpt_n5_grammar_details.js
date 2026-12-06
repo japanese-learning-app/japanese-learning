@@ -1112,21 +1112,21 @@ window.JLPT_N5_GRAMMAR_DETAILS = {
         "label": "誤用 (Incorrect)",
         "reason_ja": "<ruby>二つ<rt>ふたつ</rt></ruby>を<ruby>比<rt>くら</rt></ruby>べるときの<ruby>質問<rt>しつもん</rt></ruby>は「どちらが」です。「だれが」は<ruby>人<rt>ひと</rt></ruby>を<ruby>聞<rt>き</rt></ruby>く<ruby>言葉<rt>ことば</rt></ruby>なので、<ruby>飲<rt>の</rt></ruby>み<ruby>物<rt>もの</rt></ruby>を<ruby>比<rt>くら</rt></ruby>べる<ruby>文<rt>ぶん</rt></ruby>に<ruby>合<rt>あ</rt></ruby>いません。",
         "reason_en": "For comparing two, ask どちら. だれ asks about people and does not fit drinks.",
-        "sentence": "<ruby>紅茶<rt>こうちゃ</rt></ruby>と<ruby>コーヒー<rt>こーひー</rt></ruby>と、だれが<ruby>好<rt>す</rt></ruby>きですか。"
+        "sentence": "<ruby>紅茶<rt>こうちゃ</rt></ruby>とコーヒーと、だれが<ruby>好<rt>す</rt></ruby>きですか。"
       },
       {
         "type": "correct",
         "label": "正解 (Correct)",
         "reason_ja": "<ruby>二つ<rt>ふたつ</rt></ruby>のうちどちらかを<ruby>聞<rt>き</rt></ruby>くので「どちらが」です。",
         "reason_en": "Asking which of two: どちらが.",
-        "sentence": "<ruby>紅茶<rt>こうちゃ</rt></ruby>と<ruby>コーヒー<rt>こーひー</rt></ruby>と、どちらが<ruby>好<rt>す</rt></ruby>きですか。"
+        "sentence": "<ruby>紅茶<rt>こうちゃ</rt></ruby>とコーヒーと、どちらが<ruby>好<rt>す</rt></ruby>きですか。"
       },
       {
         "type": "correct",
         "label": "正解 (Correct)",
         "reason_ja": "<ruby>答<rt>こた</rt></ruby>えるときは、<ruby>選<rt>えら</rt></ruby>んだほうに「のほうが」を<ruby>付<rt>つ</rt></ruby>けます。",
         "reason_en": "In the answer, put のほうが after the one you choose.",
-        "sentence": "<ruby>紅茶<rt>こうちゃ</rt></ruby>より<ruby>コーヒー<rt>こーひー</rt></ruby>のほうが<ruby>好<rt>す</rt></ruby>きです。"
+        "sentence": "<ruby>紅茶<rt>こうちゃ</rt></ruby>よりコーヒーのほうが<ruby>好<rt>す</rt></ruby>きです。"
       }
     ],
     "comparison": [
@@ -2564,7 +2564,7 @@ window.JLPT_N5_GRAMMAR_DETAILS = {
   },
   "43": {
     "formula": "<strong>N</strong> から <strong>N</strong> まで ／ <strong><ruby>人<rt>ひと</rt></ruby></strong>から もらう ／ <strong><ruby>文<rt>ぶん</rt></ruby></strong> から、〜",
-    "notes_ja": "①<ruby>時間<rt>じかん</rt></ruby>・<ruby>場所<rt>ばしょ</rt></ruby>の<ruby>範囲<rt>はんい</rt></ruby>：<ruby>仕事<rt>しごと</rt></ruby>は<ruby>九時<rt>くじ</rt></ruby>から<ruby>五時<rt>ごじ</rt></ruby>までです／<ruby>家<rt>うち</rt></ruby>から<ruby>会社<rt>かいしゃ</rt></ruby>まで<ruby>電車<rt>でんしゃ</rt></ruby>で<ruby>四十分<rt>よんじゅっぷん</rt></ruby>かかります。<br>②<ruby>出<rt>で</rt></ruby>どころ：<ruby>友達<rt>ともだち</rt></ruby>から<ruby>おみやげ<rt>おみやげ</rt></ruby>をもらいました（「に」でもよい）。<br>③<ruby>理由<rt>りゆう</rt></ruby>：<ruby>寒<rt>さむ</rt></ruby>いですから、<ruby>窓<rt>まど</rt></ruby>を<ruby>閉<rt>し</rt></ruby>めてください。（<ruby>普通<rt>ふつう</rt></ruby><ruby>形<rt>がた</rt></ruby>＋から／<ruby>丁寧<rt>ていねい</rt></ruby><ruby>形<rt>がた</rt></ruby>＋から）<br>④まで：<ruby>昼<rt>ひる</rt></ruby>まで<ruby>寝<rt>ね</rt></ruby>ました／<ruby>駅<rt>えき</rt></ruby>まで<ruby>歩<rt>ある</rt></ruby>きます。",
+    "notes_ja": "①<ruby>時間<rt>じかん</rt></ruby>・<ruby>場所<rt>ばしょ</rt></ruby>の<ruby>範囲<rt>はんい</rt></ruby>：<ruby>仕事<rt>しごと</rt></ruby>は<ruby>九時<rt>くじ</rt></ruby>から<ruby>五時<rt>ごじ</rt></ruby>までです／<ruby>家<rt>うち</rt></ruby>から<ruby>会社<rt>かいしゃ</rt></ruby>まで<ruby>電車<rt>でんしゃ</rt></ruby>で<ruby>四十分<rt>よんじゅっぷん</rt></ruby>かかります。<br>②<ruby>出<rt>で</rt></ruby>どころ：<ruby>友達<rt>ともだち</rt></ruby>からおみやげをもらいました（「に」でもよい）。<br>③<ruby>理由<rt>りゆう</rt></ruby>：<ruby>寒<rt>さむ</rt></ruby>いですから、<ruby>窓<rt>まど</rt></ruby>を<ruby>閉<rt>し</rt></ruby>めてください。（<ruby>普通<rt>ふつう</rt></ruby><ruby>形<rt>がた</rt></ruby>＋から／<ruby>丁寧<rt>ていねい</rt></ruby><ruby>形<rt>がた</rt></ruby>＋から）<br>④まで：<ruby>昼<rt>ひる</rt></ruby>まで<ruby>寝<rt>ね</rt></ruby>ました／<ruby>駅<rt>えき</rt></ruby>まで<ruby>歩<rt>ある</rt></ruby>きます。",
     "notes_en": "① Range of time or place: <ruby>九時<rt>くじ</rt></ruby>から<ruby>五時<rt>ごじ</rt></ruby>まで, <ruby>家<rt>いえ</rt></ruby>から<ruby>会社<rt>かいしゃ</rt></ruby>まで. ② Source: <ruby>友達<rt>ともだち</rt></ruby>からおみやげをもらいました (に also works). ③ Reason: <ruby>寒<rt>さむ</rt></ruby>いですから、<ruby>窓<rt>まど</rt></ruby>を<ruby>閉<rt>し</rt></ruby>めてください. ④ まで = until / as far as: <ruby>昼<rt>ひる</rt></ruby>まで<ruby>寝<rt>ね</rt></ruby>ました, <ruby>駅<rt>えき</rt></ruby>まで<ruby>歩<rt>ある</rt></ruby>きます.",
     "nuance_ja": "「から」は<strong><ruby>出発<rt>しゅっぱつ</rt></ruby><ruby>点<rt>てん</rt></ruby>・<ruby>原因<rt>げんいん</rt></ruby></strong>、「まで」は<strong><ruby>終<rt>お</rt></ruby>わりの<ruby>点<rt>てん</rt></ruby></strong>です。「から」が<ruby>理由<rt>りゆう</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>すときは、<strong>あとの<ruby>文<rt>ぶん</rt></ruby>が<ruby>結果<rt>けっか</rt></ruby>・<ruby>依頼<rt>いらい</rt></ruby>・<ruby>意志<rt>いし</rt></ruby></strong>になります。「まで」は「その<ruby>点<rt>てん</rt></ruby>まで<ruby>続<rt>つづ</rt></ruby>く」ことを<ruby>言<rt>い</rt></ruby>い、「その<ruby>点<rt>てん</rt></ruby>までに<ruby>終<rt>お</rt></ruby>える」は「までに」です。",
     "nuance_en": "から = starting point or cause; まで = end point. A reason-から is followed by the result, request or intention. まで means “continues up to”, while “by then” is までに.",

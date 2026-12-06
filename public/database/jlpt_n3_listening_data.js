@@ -621,12 +621,12 @@ window.JLPT_N3_LISTENING_DATA = {
       ],
       "answer": 1,
       "explanation": {
-        "ja": "<ruby>正解<rt>せいかい</rt></ruby>は2<ruby>番<rt>ばん</rt></ruby>です。<ruby>相手<rt>あいて</rt></ruby>の<ruby>物<rt>もの</rt></ruby>を<ruby>借<rt>か</rt></ruby>りる<ruby>許可<rt>きょか</rt></ruby>を<ruby>丁寧<rt>ていねい</rt></ruby>に<ruby>求<rt>もと</rt></ruby>める<ruby>表現<rt>ひょうげん</rt></ruby>は「〜させてくださいませんか」です。「ペンを<ruby>使<rt>つか</rt></ruby>わせてくださいませんか」が<ruby>正解<rt>せいかい</rt></ruby>です。",
-        "en": "The correct answer is Choice 2. \"Pen o tsukawasete kudasaimasen ka\" (Would you please allow me to use your pen?) is the polite request for permission. Choice 2 is correct.",
-        "zh": "正確答案是選項2。向長輩前輩禮貌請求借用物品時，應使用「ペンを使わせてくださいませんか」（能否讓我用一下您的筆？），因此選項2正確。",
-        "ko": "정답은 2번입니다. 상대방의 물건을 빌려 쓰고자 정중히 허가를 구할 때는 \"ペンを使わせてくださいませんか(펜을 좀 쓰게 해주시지 않겠습니까?)\"가 맞으므로 2번이 정답입니다."
+        "ja": "<ruby>正解<rt>せいかい</rt></ruby>は2<ruby>番<rt>ばん</rt></ruby>です。<ruby>先輩<rt>せんぱい</rt></ruby>など<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>に<ruby>物<rt>もの</rt></ruby>を<ruby>借<rt>か</rt></ruby>りたいときは、<ruby>丁寧<rt>ていねい</rt></ruby>に<ruby>依頼<rt>いらい</rt></ruby>する「〜ていただけませんか」を<ruby>使<rt>つか</rt></ruby>います。「ペンを<ruby>貸<rt>か</rt></ruby>していただけませんか」が<ruby>正解<rt>せいかい</rt></ruby>です。",
+        "en": "The correct answer is Choice 2. \"Pen o kashite itadakemasen ka\" (Could you please lend me your pen?) is the polite way to ask a senior to borrow something. Choice 2 is correct.",
+        "zh": "正確答案是選項2。向前輩禮貌請求借用物品時，應使用「ペンを貸していただけませんか」（可以借我一下您的筆嗎？），因此選項2正確。",
+        "ko": "정답은 2번입니다. 선배에게 물건을 정중히 빌릴 때는 \"ペンを貸していただけませんか(펜을 좀 빌려주시지 않겠습니까?)\"가 맞으므로 2번이 정답입니다."
       },
-      "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>17<ruby>問<rt>もん</rt></ruby>。<ruby>会議<rt>かいぎ</rt></ruby><ruby>中<rt>ちゅう</rt></ruby>、<ruby>先輩<rt>せんぱい</rt></ruby>のペンを<ruby>借<rt>か</rt></ruby>りたいです。<ruby>何<rt>なん</rt></ruby>と<ruby>言<rt>い</rt></ruby>いますか。</p><p><span class=\"font-bold text-[#1995AD]\">1<ruby>番<rt>ばん</rt></ruby>：</span>ペンを<ruby>貸<rt>か</rt></ruby>してあげますよ。</p><p><span class=\"font-bold text-[#1995AD]\">2<ruby>番<rt>ばん</rt></ruby>：</span>ペンを<ruby>使<rt>つか</rt></ruby>わせてくださいませんか。</p><p><span class=\"font-bold text-[#1995AD]\">3<ruby>番<rt>ばん</rt></ruby>：</span>ペンを<ruby>使<rt>つか</rt></ruby>ってよろしいです。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>：<ruby>会議<rt>かいぎ</rt></ruby><ruby>中<rt>ちゅう</rt></ruby>、<ruby>先輩<rt>せんぱい</rt></ruby>のペンを<ruby>借<rt>か</rt></ruby>りたいです。<ruby>何<rt>なん</rt></ruby>と<ruby>言<rt>い</rt></ruby>いますか。</p></div>"
+      "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>17<ruby>問<rt>もん</rt></ruby>。<ruby>会議<rt>かいぎ</rt></ruby><ruby>中<rt>ちゅう</rt></ruby>、<ruby>先輩<rt>せんぱい</rt></ruby>のペンを<ruby>借<rt>か</rt></ruby>りたいです。<ruby>何<rt>なん</rt></ruby>と<ruby>言<rt>い</rt></ruby>いますか。</p><p><span class=\"font-bold text-[#1995AD]\">1<ruby>番<rt>ばん</rt></ruby>：</span>ペンを<ruby>貸<rt>か</rt></ruby>してあげますよ。</p><p><span class=\"font-bold text-[#1995AD]\">2<ruby>番<rt>ばん</rt></ruby>：</span>ペンを<ruby>貸<rt>か</rt></ruby>していただけませんか。</p><p><span class=\"font-bold text-[#1995AD]\">3<ruby>番<rt>ばん</rt></ruby>：</span>ペンを<ruby>使<rt>つか</rt></ruby>ってよろしいです。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>：<ruby>会議<rt>かいぎ</rt></ruby><ruby>中<rt>ちゅう</rt></ruby>、<ruby>先輩<rt>せんぱい</rt></ruby>のペンを<ruby>借<rt>か</rt></ruby>りたいです。<ruby>何<rt>なん</rt></ruby>と<ruby>言<rt>い</rt></ruby>いますか。</p></div>"
     },
     {
       "id": "n3_lis_q18",
@@ -720,12 +720,12 @@ window.JLPT_N3_LISTENING_DATA = {
       ],
       "answer": 0,
       "explanation": {
-        "ja": "<ruby>正解<rt>せいかい</rt></ruby>は1<ruby>番<rt>ばん</rt></ruby>です。「<ruby>今度<rt>こんど</rt></ruby>の<ruby>土曜日<rt>どようび</rt></ruby>、<ruby>一緒<rt>いっしょ</rt></ruby>にハイキングに<ruby>行<rt>い</rt></ruby>かない？」という<ruby>誘<rt>さそ</rt></ruby>いに<ruby>対<rt>たい</rt></ruby>し、<ruby>快<rt>こころよ</rt></ruby>く<ruby>応<rt>おう</rt></ruby>じる「ええ、ぜひ<ruby>喜<rt>よろこ</rt></ruby>んで！（<ruby>選択肢<rt>せんたくし</rt></ruby>1）」が<ruby>最<rt>もっと</rt></ruby>も<ruby>自然<rt>しぜん</rt></ruby>です。<ruby>選択肢<rt>せんたくし</rt></ruby>2・3は<ruby>未来<rt>みらい</rt></ruby>の<ruby>誘<rt>さそ</rt></ruby>いに<ruby>対<rt>たい</rt></ruby>して<ruby>過去<rt>かこ</rt></ruby>の<ruby>話<rt>はなし</rt></ruby>をしているため<ruby>不自然<rt>ふしぜん</rt></ruby>です。",
+        "ja": "<ruby>正解<rt>せいかい</rt></ruby>は1<ruby>番<rt>ばん</rt></ruby>です。「<ruby>今度<rt>こんど</rt></ruby>の<ruby>土曜日<rt>どようび</rt></ruby>、<ruby>一緒<rt>いっしょ</rt></ruby>にハイキングに<ruby>行<rt>い</rt></ruby>かない？」という<ruby>誘<rt>さそ</rt></ruby>いに<ruby>対<rt>たい</rt></ruby>し、<ruby>快<rt>こころよ</rt></ruby>く<ruby>応<rt>おう</rt></ruby>じる「ええ、ぜひ！（<ruby>選択肢<rt>せんたくし</rt></ruby>1）」が<ruby>最<rt>もっと</rt></ruby>も<ruby>自然<rt>しぜん</rt></ruby>です。<ruby>選択肢<rt>せんたくし</rt></ruby>2・3は<ruby>未来<rt>みらい</rt></ruby>の<ruby>誘<rt>さそ</rt></ruby>いに<ruby>対<rt>たい</rt></ruby>して<ruby>過去<rt>かこ</rt></ruby>の<ruby>話<rt>はなし</rt></ruby>をしているため<ruby>不自然<rt>ふしぜん</rt></ruby>です。",
         "en": "The correct answer is Choice 1. Accepting an invitation to go hiking this Saturday with enthusiasm (\"Yes, I'd love to!\", Choice 1) is natural. Choices 2 and 3 inappropriately refer to the past.",
         "zh": "正確答案是選項1。面對週六一起去健行的邀約，欣然答應的選項1「好啊，非常樂意！」最為合適。選項2與3回答了過去的事情，時態不符。",
         "ko": "정답은 1번입니다. 이번 주 토요일 하이킹 제안에 기꺼이 응하는 1번이 가장 자연스럽습니다. 2번과 3번은 미래의 제안에 과거 이야기로 답하고 있어 부자연스럽습니다."
       },
-      "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>20<ruby>問<rt>もん</rt></ruby>。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>「<ruby>山田<rt>やまだ</rt></ruby>さん、<ruby>今度<rt>こんど</rt></ruby>の<ruby>土曜日<rt>どようび</rt></ruby>、<ruby>一緒<rt>いっしょ</rt></ruby>にハイキングに<ruby>行<rt>い</rt></ruby>かない？」</p><p><span class=\"font-bold text-[#1995AD]\">1<ruby>番<rt>ばん</rt></ruby>：</span>ええ、ぜひ<ruby>喜<rt>よろこ</rt></ruby>んで！</p><p><span class=\"font-bold text-[#1995AD]\">2<ruby>番<rt>ばん</rt></ruby>：</span>ええ、<ruby>先週<rt>せんしゅう</rt></ruby>のハイキングは<ruby>楽<rt>たの</rt></ruby>しかったですね。</p><p><span class=\"font-bold text-[#1995AD]\">3<ruby>番<rt>ばん</rt></ruby>：</span>はい、<ruby>土曜日<rt>どようび</rt></ruby>からずっと<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>っていましたよ。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>：<ruby>発話<rt>はつわ</rt></ruby>を<ruby>聞<rt>き</rt></ruby>いて、<ruby>最<rt>もっと</rt></ruby>も<ruby>適<rt>てき</rt></ruby>した<ruby>返答<rt>へんとう</rt></ruby>を<ruby>選<rt>えら</rt></ruby>んでください。</p></div>"
+      "script_html": "<div class=\"space-y-2 text-sm leading-relaxed\"><p class=\"text-xs font-bold text-slate-400 mb-1\"><ruby>第<rt>だい</rt></ruby>20<ruby>問<rt>もん</rt></ruby>。</p><p><span class=\"font-bold text-[#1995AD]\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>：</span>「<ruby>山田<rt>やまだ</rt></ruby>さん、<ruby>今度<rt>こんど</rt></ruby>の<ruby>土曜日<rt>どようび</rt></ruby>、<ruby>一緒<rt>いっしょ</rt></ruby>にハイキングに<ruby>行<rt>い</rt></ruby>かない？」</p><p><span class=\"font-bold text-[#1995AD]\">1<ruby>番<rt>ばん</rt></ruby>：</span>ええ、ぜひ！</p><p><span class=\"font-bold text-[#1995AD]\">2<ruby>番<rt>ばん</rt></ruby>：</span>ええ、<ruby>先週<rt>せんしゅう</rt></ruby>のハイキングは<ruby>楽<rt>たの</rt></ruby>しかったですね。</p><p><span class=\"font-bold text-[#1995AD]\">3<ruby>番<rt>ばん</rt></ruby>：</span>はい、<ruby>土曜日<rt>どようび</rt></ruby>からずっと<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>っていましたよ。</p><p class=\"text-xs font-bold text-[#B8596E] mt-2\"><ruby>質問<rt>しつもん</rt></ruby>：<ruby>発話<rt>はつわ</rt></ruby>を<ruby>聞<rt>き</rt></ruby>いて、<ruby>最<rt>もっと</rt></ruby>も<ruby>適<rt>てき</rt></ruby>した<ruby>返答<rt>へんとう</rt></ruby>を<ruby>選<rt>えら</rt></ruby>んでください。</p></div>"
     },
     {
       "id": "n3_lis_q21",
@@ -743,8 +743,8 @@ window.JLPT_N3_LISTENING_DATA = {
       "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n3_q21.mp3",
       "choices": [
         "いいえ、<ruby>傘<rt>かさ</rt></ruby>は<ruby>持<rt>も</rt></ruby>っていませんよ。",
-        "<ruby>本当<rt>ほんとう</rt></ruby>だ、<ruby>私<rt>わたし</rt></ruby>のです！わざわざありがとうございます。",
-        "ええ、とても<ruby>素敵<rt>すてき</rt></ruby>な<ruby>傘<rt>かさ</rt></ruby>ですね。"
+        "<ruby>本当<rt>ほんとう</rt></ruby>だ、<ruby>私<rt>わたし</rt></ruby>のです！<ruby>親切<rt>しんせつ</rt></ruby>にありがとうございます。",
+        "はい、<ruby>傘<rt>かさ</rt></ruby>を<ruby>忘<rt>わす</rt></ruby>れて<ruby>帰<rt>かえ</rt></ruby>るところでした。"
       ],
       "choices_ruby": [
         "いいえ、<ruby>傘<rt>かさ</rt></ruby>は<ruby>持<rt>も</rt></ruby>っていませんよ。",

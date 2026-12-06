@@ -256,10 +256,10 @@ window.JLPT_N4_LISTENING_DATA = {
       "speech_audio_text": "だいななもん。アパートで引っ越しの手伝いに来た男の人と女の人が話しています。男の人はこのあと、まずなにをしますか。\n\n手伝いに来たよ！なにから始めようか？\n\nありがとう、助かるわ。本や小物はもうダンボールに詰めたから、台所のお皿を割れないように新聞紙で包んでほしいの。\n\nわかった。ダンボールを車に運ぶのはあとでいい？\n\nええ、荷物が全部まとまってから一気に車へ運びましょう。お皿を包む新聞紙は流しの下にあるから使ってね。\n\nよし、じゃあお皿を包むね。\n\n質問。男の人はこのあと、まずなにをしますか。",
       "audio_file": "https://pub-95dd142a51f242c2916c8214162da494.r2.dev/audio/listening/n4_q7.mp3",
       "choices": [
-        "トングとトレーを<ruby>消毒<rt>しょうどく</rt></ruby>して<ruby>入り口<rt>いりぐち</rt></ruby>に<ruby>補充<rt>ほじゅう</rt></ruby>する。",
-        "カレーパンの<ruby>生地<rt>きじ</rt></ruby>をこねる。",
-        "レジでお<ruby>金<rt>かね</rt></ruby>の<ruby>計算<rt>けいさん</rt></ruby>をする。",
-        "<ruby>外<rt>そと</rt></ruby>の<ruby>看板<rt>かんばん</rt></ruby>を<ruby>片付<rt>かたづ</rt></ruby>ける。"
+        "<ruby>本<rt>ほん</rt></ruby>や<ruby>小物<rt>こもの</rt></ruby>をダンボールに<ruby>詰<rt>つ</rt></ruby>める。",
+        "ダンボールを<ruby>車<rt>くるま</rt></ruby>に<ruby>運<rt>はこ</rt></ruby>ぶ。",
+        "<ruby>流<rt>なが</rt></ruby>しの<ruby>下<rt>した</rt></ruby>を<ruby>掃除<rt>そうじ</rt></ruby>する。",
+        "<ruby>台所<rt>だいどころ</rt></ruby>のお<ruby>皿<rt>さら</rt></ruby>を<ruby>新聞紙<rt>しんぶんし</rt></ruby>で<ruby>包<rt>つつ</rt></ruby>む。"
       ],
       "choices_ruby": [
         "トングとトレーを<ruby>消毒<rt>しょうどく</rt></ruby>して<ruby>入り口<rt>いりぐち</rt></ruby>に<ruby>補充<rt>ほじゅう</rt></ruby>する。",
@@ -267,7 +267,7 @@ window.JLPT_N4_LISTENING_DATA = {
         "レジでお<ruby>金<rt>かね</rt></ruby>の<ruby>計算<rt>けいさん</rt></ruby>をする。",
         "<ruby>外<rt>そと</rt></ruby>の<ruby>看板<rt>かんばん</rt></ruby>を<ruby>片付<rt>かたづ</rt></ruby>ける。"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": {
         "ja": "<ruby>正解<rt>せいかい</rt></ruby>は4<ruby>番<rt>ばん</rt></ruby>です。<ruby>本<rt>ほん</rt></ruby>や<ruby>小物<rt>こもの</rt></ruby>はすでに<ruby>箱詰<rt>はこづ</rt></ruby>めが<ruby>終<rt>お</rt></ruby>わっており、<ruby>車<rt>くるま</rt></ruby>への<ruby>運搬<rt>うんぱん</rt></ruby>は<ruby>後<rt>あと</rt></ruby>で<ruby>行<rt>おこな</rt></ruby>うことになったため、<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>はまず「<ruby>台所<rt>だいどころ</rt></ruby>のお<ruby>皿<rt>さら</rt></ruby>を<ruby>割<rt>わ</rt></ruby>れないように<ruby>新聞紙<rt>しんぶんし</rt></ruby>で<ruby>包<rt>つつ</rt></ruby>む」<ruby>作業<rt>さぎょう</rt></ruby>をします。",
         "en": "The correct answer is Choice 4. Books and small items are already packed and moving boxes to the car will be done later, so the man will wrap the kitchen plates in newspaper first.",

@@ -1573,7 +1573,7 @@ window.JLPT_N1_VOCAB_QUIZ_DATA = [
     "category": "漢字読み",
     "target_word": "赴任",
     "question": "彼は来月から海外の支社へ赴任することになり、着々と準備を進めている。",
-    "question_ruby": "<ruby>彼<rt>かれ</rt></ruby>は<ruby>来月<rt>らいげつ</rt></ruby>から<ruby>海外<rt>かいがい</rt></ruby>の<ruby>支社<rt>ししゃ</rt></ruby>へ<ruby>赴任<rt>ふにん</rt></ruby>することになり、<ruby>着々<rt>ちゃくちゃく</rt></ruby>と<ruby>準備<rt>じゅんび</rt></ruby>を<ruby>進<rt>すす</rt></ruby>めている。",
+    "question_ruby": "<ruby>彼<rt>かれ</rt></ruby>は<ruby>来月<rt>らいげつ</rt></ruby>から<ruby>海外<rt>かいがい</rt></ruby>の<ruby>支社<rt>ししゃ</rt></ruby>へ<u>赴任</u>することになり、<ruby>着々<rt>ちゃくちゃく</rt></ruby>と<ruby>準備<rt>じゅんび</rt></ruby>を<ruby>進<rt>すす</rt></ruby>めている。",
     "choices": [
       "ぷにん",
       "ふじん",
@@ -2032,7 +2032,7 @@ window.JLPT_N1_VOCAB_QUIZ_DATA = [
     "category": "漢字読み",
     "target_word": "着手",
     "question": "市は長年の懸案だった駅前広場の再開発事業についに着手した。",
-    "question_ruby": "<ruby>市<rt>し</rt></ruby>は<ruby>長年<rt>ながねん</rt></ruby>の<ruby>懸案<rt>けんあん</rt></ruby>だった<ruby>駅前<rt>えきまえ</rt></ruby><ruby>広場<rt>ひろば</rt></ruby>の<ruby>再<rt>さい</rt></ruby><ruby>開発<rt>かいはつ</rt></ruby><ruby>事業<rt>じぎょう</rt></ruby>についに<ruby>着手<rt>ちゃくしゅ</rt></ruby>した。",
+    "question_ruby": "<ruby>市<rt>し</rt></ruby>は<ruby>長年<rt>ながねん</rt></ruby>の<ruby>懸案<rt>けんあん</rt></ruby>だった<ruby>駅前<rt>えきまえ</rt></ruby><ruby>広場<rt>ひろば</rt></ruby>の<ruby>再<rt>さい</rt></ruby><ruby>開発<rt>かいはつ</rt></ruby><ruby>事業<rt>じぎょう</rt></ruby>についに<u>着手</u>した。",
     "choices": [
       "ちゃくしゅ",
       "ちゃっしゅ",
@@ -2790,13 +2790,13 @@ window.JLPT_N1_VOCAB_QUIZ_DATA = [
     "question": "議論の本筋から外れた枝葉の事柄に時間を費やすべきではない。",
     "question_ruby": "<ruby>議論<rt>ぎろん</rt></ruby>の<ruby>本筋<rt>ほんすじ</rt></ruby>から<ruby>外<rt>はず</rt></ruby>れた<u>枝葉</u>の<ruby>事柄<rt>ことがら</rt></ruby>に<ruby>時間<rt>じかん</rt></ruby>を<ruby>費<rt>つい</rt></ruby>やすべきではない。",
     "choices": [
-      "えだは",
+      "えは",
       "しは",
       "しよう",
       "じよう"
     ],
     "choices_ruby": [
-      "えだは",
+      "えは",
       "しは",
       "しよう",
       "じよう"
@@ -2804,7 +2804,7 @@ window.JLPT_N1_VOCAB_QUIZ_DATA = [
     "answer": 2,
     "correct_text": "しよう",
     "meaning_en": "We should not spend time on minor, peripheral matters that stray from the main thread of the discussion.",
-    "explanation": "「枝葉（しよう・えだは）」は、物事の本質ではない細かい部分のことを指します。",
+    "explanation": "「枝葉（しよう）」は、物事の本質ではない細かい部分のことを指します（訓読みでは「えだは」とも読みますが、漢語表現「枝葉末節」などでは音読み「しよう」が使われます）。",
     "target_word_reading": "しよう",
     "correct_text_reading": "しよう",
     "correct_text_ruby": "しよう"
@@ -3112,7 +3112,7 @@ window.JLPT_N1_VOCAB_QUIZ_DATA = [
     "category": "漢字読み",
     "target_word": "甚大",
     "question": "この画期的な発見が当時の学界に与えた影響は甚大であった。",
-    "question_ruby": "この<ruby>画期的<rt>かっきてき</rt></ruby>な<ruby>発見<rt>はっけん</rt></ruby>が<ruby>当時<rt>とうじ</rt></ruby>の<ruby>学界<rt>がっかい</rt></ruby>に<ruby>与<rt>あた</rt></ruby>えた<ruby>影響<rt>えいきょう</rt></ruby>は<ruby>甚大<rt>じんだい</rt></ruby>であった。",
+    "question_ruby": "この<ruby>画期的<rt>かっきてき</rt></ruby>な<ruby>発見<rt>はっけん</rt></ruby>が<ruby>当時<rt>とうじ</rt></ruby>の<ruby>学界<rt>がっかい</rt></ruby>に<ruby>与<rt>あた</rt></ruby>えた<ruby>影響<rt>えいきょう</rt></ruby>は<u>甚大</u>であった。",
     "choices": [
       "しんだい",
       "じんたい",
@@ -3276,13 +3276,13 @@ window.JLPT_N1_VOCAB_QUIZ_DATA = [
     "question": "わずかな手がかりから事件の真相を導き出すとは、実に慧眼だ。",
     "question_ruby": "わずかな<ruby>手<rt>て</rt></ruby>がかりから<ruby>事件<rt>じけん</rt></ruby>の<ruby>真相<rt>しんそう</rt></ruby>を<ruby>導<rt>みちび</rt></ruby>き<ruby>出<rt>だ</rt></ruby>すとは、<ruby>実<rt>じつ</rt></ruby>に<u>慧眼</u>だ。",
     "choices": [
-      "えがん",
+      "けいめ",
       "すいがん",
       "けいがん",
       "けいげん"
     ],
     "choices_ruby": [
-      "えがん",
+      "けいめ",
       "すいがん",
       "けいがん",
       "けいげん"
@@ -3290,7 +3290,7 @@ window.JLPT_N1_VOCAB_QUIZ_DATA = [
     "answer": 2,
     "correct_text": "けいがん",
     "meaning_en": "To deduce the truth of the matter from such slight clues shows truly discerning insight.",
-    "explanation": "「慧眼（けいがん・えがん）」は、物事の本質を鋭く見抜くすぐれた眼力のことです。",
+    "explanation": "「慧眼（けいがん）」は、物事の本質を鋭く見抜くすぐれた眼力のことです。",
     "target_word_reading": "けいがん",
     "correct_text_reading": "けいがん",
     "correct_text_ruby": "けいがん"
@@ -3494,22 +3494,22 @@ window.JLPT_N1_VOCAB_QUIZ_DATA = [
     "choices": [
       "げぞん",
       "げんぞう",
-      "げんそん",
+      "げんぞん",
       "けんそん"
     ],
     "choices_ruby": [
       "げぞん",
       "げんぞう",
-      "げんそん",
+      "げんぞん",
       "けんそん"
     ],
     "answer": 2,
-    "correct_text": "げんそん",
+    "correct_text": "げんぞん",
     "meaning_en": "A mural painted hundreds of years ago still exists today with its vivid colors intact.",
-    "explanation": "「現存（げんそん）」は、昔から伝わって現在も実際に残っていることです。",
-    "target_word_reading": "げんそん",
-    "correct_text_reading": "げんそん",
-    "correct_text_ruby": "げんそん"
+    "explanation": "「現存（げんぞん）」は、昔から伝わって現在も実際に残っていることです。",
+    "target_word_reading": "げんぞん",
+    "correct_text_reading": "げんぞん",
+    "correct_text_ruby": "げんぞん"
   },
   {
     "id": 131,
@@ -3544,7 +3544,7 @@ window.JLPT_N1_VOCAB_QUIZ_DATA = [
     "category": "漢字読み",
     "target_word": "蘇生",
     "question": "一時は枯れかけていた庭の桜の木が、樹木医の手厚い手当てを受けて見事に蘇生した。",
-    "question_ruby": "<ruby>一時<rt>いちじ</rt></ruby>は<ruby>枯<rt>か</rt></ruby>れかけていた<ruby>庭<rt>にわ</rt></ruby>の<ruby>桜<rt>さくら</rt></ruby>の<ruby>木<rt>き</rt></ruby>が、<ruby>樹木<rt>じゅもく</rt></ruby><ruby>医<rt>い</rt></ruby>の<ruby>手厚<rt>てあつ</rt></ruby>い<ruby>手当<rt>てあ</rt></ruby>てを<ruby>受<rt>う</rt></ruby>けて<ruby>見事<rt>みごと</rt></ruby>に<ruby>蘇生<rt>そせい</rt></ruby>した。",
+    "question_ruby": "<ruby>一時<rt>いちじ</rt></ruby>は<ruby>枯<rt>か</rt></ruby>れかけていた<ruby>庭<rt>にわ</rt></ruby>の<ruby>桜<rt>さくら</rt></ruby>の<ruby>木<rt>き</rt></ruby>が、<ruby>樹木<rt>じゅもく</rt></ruby><ruby>医<rt>い</rt></ruby>の<ruby>手厚<rt>てあつ</rt></ruby>い<ruby>手当<rt>てあ</rt></ruby>てを<ruby>受<rt>う</rt></ruby>けて<ruby>見事<rt>みごと</rt></ruby>に<u>蘇生</u>した。",
     "choices": [
       "よみがえり",
       "そせい",
@@ -3733,7 +3733,7 @@ window.JLPT_N1_VOCAB_QUIZ_DATA = [
     "category": "表記",
     "target_word": "おさめて",
     "question": "旅先で出会った美しい山の風景を写真におさめて、帰ってから家族に見せた。",
-    "question_ruby": "<ruby>旅先<rt>たびさき</rt></ruby>で<ruby>出会<rt>であ</rt></ruby>った<ruby>美<rt>うつく</rt></ruby>しい<ruby>山<rt>やま</rt></ruby>の<ruby>風景<rt>ふうけい</rt></ruby>を<ruby>写真<rt>しゃしん</rt></ruby>におさめて、<ruby>帰<rt>かえ</rt></ruby>ってから<ruby>家族<rt>かぞく</rt></ruby>に<ruby>見<rt>み</rt></ruby>せた。",
+    "question_ruby": "<ruby>旅先<rt>たびさき</rt></ruby>で<ruby>出会<rt>であ</rt></ruby>った<ruby>美<rt>うつく</rt></ruby>しい<ruby>山<rt>やま</rt></ruby>の<ruby>風景<rt>ふうけい</rt></ruby>を<ruby>写真<rt>しゃしん</rt></ruby>に<u>おさめて</u>、<ruby>帰<rt>かえ</rt></ruby>ってから<ruby>家族<rt>かぞく</rt></ruby>に<ruby>見<rt>み</rt></ruby>せた。",
     "choices": [
       "収めて",
       "納めて",
@@ -3749,7 +3749,7 @@ window.JLPT_N1_VOCAB_QUIZ_DATA = [
     "answer": 0,
     "correct_text": "収めて",
     "meaning_en": "Managing to suppress the severe pain with medicine, he stayed on stage until the very end.",
-    "explanation": "痛みや感情、増加などを食い止めて静めるときは「抑える（おさえる）」と書きます。",
+    "explanation": "風景や物などを写真・器・箱などの中に入れ込むときは「収める（おさめる）」と書きます。",
     "target_word_reading": "おさめて",
     "correct_text_reading": "おさめて",
     "correct_text_ruby": "<ruby>収<rt>おさ</rt></ruby>めて"
@@ -3976,7 +3976,7 @@ window.JLPT_N1_VOCAB_QUIZ_DATA = [
     "category": "表記",
     "target_word": "しんさ",
     "question": "選考委員に選ばれ、応募された数百点の作品を一つずつしんさした。",
-    "question_ruby": "<ruby>選考<rt>せんこう</rt></ruby><ruby>委員<rt>いいん</rt></ruby>に<ruby>選<rt>えら</rt></ruby>ばれ、<ruby>応募<rt>おうぼ</rt></ruby>された<ruby>数<rt>すう</rt></ruby><ruby>百<rt>ひゃく</rt></ruby><ruby>点<rt>てん</rt></ruby>の<ruby>作品<rt>さくひん</rt></ruby>を<ruby>一<rt>ひと</rt></ruby>つずつしんさした。",
+    "question_ruby": "<ruby>選考<rt>せんこう</rt></ruby><ruby>委員<rt>いいん</rt></ruby>に<ruby>選<rt>えら</rt></ruby>ばれ、<ruby>応募<rt>おうぼ</rt></ruby>された<ruby>数<rt>すう</rt></ruby><ruby>百<rt>ひゃく</rt></ruby><ruby>点<rt>てん</rt></ruby>の<ruby>作品<rt>さくひん</rt></ruby>を<ruby>一<rt>ひと</rt></ruby>つずつ<u>しんさ</u>した。",
     "choices": [
       "信査",
       "診査",
@@ -6217,7 +6217,7 @@ window.JLPT_N1_VOCAB_QUIZ_DATA = [
     "category": "表記",
     "target_word": "はいれつ",
     "question": "このアプリでは、よく使う機能から順にメニューの項目が分かりやすくはいれつされている。",
-    "question_ruby": "このアプリでは、よく<ruby>使<rt>つか</rt></ruby>う<ruby>機能<rt>きのう</rt></ruby>から<ruby>順<rt>じゅん</rt></ruby>にメニューの<ruby>項目<rt>こうもく</rt></ruby>が<ruby>分<rt>わ</rt></ruby>かりやすくはいれつされている。",
+    "question_ruby": "このアプリでは、よく<ruby>使<rt>つか</rt></ruby>う<ruby>機能<rt>きのう</rt></ruby>から<ruby>順<rt>じゅん</rt></ruby>にメニューの<ruby>項目<rt>こうもく</rt></ruby>が<ruby>分<rt>わ</rt></ruby>かりやすく<u>はいれつ</u>されている。",
     "choices": [
       "配列",
       "配例",
@@ -6541,7 +6541,7 @@ window.JLPT_N1_VOCAB_QUIZ_DATA = [
     "category": "表記",
     "target_word": "ふきゅう",
     "question": "熱意あふれる職人たちは、伝統の祭りを成功させるため不眠ふきゅうの努力を重ねた。",
-    "question_ruby": "<ruby>熱意<rt>ねつい</rt></ruby>あふれる<ruby>職人<rt>しょくにん</rt></ruby>たちは、<ruby>伝統<rt>でんとう</rt></ruby>の<ruby>祭<rt>まつ</rt></ruby>りを<ruby>成功<rt>せいこう</rt></ruby>させるため<ruby>不眠<rt>ふみん</rt></ruby>ふきゅうの<ruby>努力<rt>どりょく</rt></ruby>を<ruby>重<rt>かさ</rt></ruby>ねた。",
+    "question_ruby": "<ruby>熱意<rt>ねつい</rt></ruby>あふれる<ruby>職人<rt>しょくにん</rt></ruby>たちは、<ruby>伝統<rt>でんとう</rt></ruby>の<ruby>祭<rt>まつ</rt></ruby>りを<ruby>成功<rt>せいこう</rt></ruby>させるため<ruby>不眠<rt>ふみん</rt></ruby><u>ふきゅう</u>の<ruby>努力<rt>どりょく</rt></ruby>を<ruby>重<rt>かさ</rt></ruby>ねた。",
     "choices": [
       "不休",
       "普及",
@@ -6919,7 +6919,7 @@ window.JLPT_N1_VOCAB_QUIZ_DATA = [
     "category": "表記",
     "target_word": "はいち",
     "question": "新しい工場では、製品の組み立てから検査までの各工程に最新のロボットがはいちされている。",
-    "question_ruby": "<ruby>新<rt>あたら</rt></ruby>しい<ruby>工場<rt>こうじょう</rt></ruby>では、<ruby>製品<rt>せいひん</rt></ruby>の<ruby>組み立<rt>くみた</rt></ruby>てから<ruby>検査<rt>けんさ</rt></ruby>までの<ruby>各<rt>かく</rt></ruby><ruby>工程<rt>こうてい</rt></ruby>に<ruby>最新<rt>さいしん</rt></ruby>のロボットがはいちされている。",
+    "question_ruby": "<ruby>新<rt>あたら</rt></ruby>しい<ruby>工場<rt>こうじょう</rt></ruby>では、<ruby>製品<rt>せいひん</rt></ruby>の<ruby>組み立<rt>くみた</rt></ruby>てから<ruby>検査<rt>けんさ</rt></ruby>までの<ruby>各<rt>かく</rt></ruby><ruby>工程<rt>こうてい</rt></ruby>に<ruby>最新<rt>さいしん</rt></ruby>のロボットが<u>はいち</u>されている。",
     "choices": [
       "拝置",
       "背置",
@@ -6973,7 +6973,7 @@ window.JLPT_N1_VOCAB_QUIZ_DATA = [
     "category": "表記",
     "target_word": "はいじょ",
     "question": "客観的なデータをもとに判断し、個人の先入観をはいじょして公平な評価を行った。",
-    "question_ruby": "<ruby>客観<rt>きゃっかん</rt></ruby><ruby>的<rt>てき</rt></ruby>なデータをもとに<ruby>判断<rt>はんだん</rt></ruby>し、<ruby>個人<rt>こじん</rt></ruby>の<ruby>先入観<rt>せんにゅうかん</rt></ruby>をはいじょして<ruby>公平<rt>こうへい</rt></ruby>な<ruby>評価<rt>ひょうか</rt></ruby>を<ruby>行<rt>おこな</rt></ruby>った。",
+    "question_ruby": "<ruby>客観<rt>きゃっかん</rt></ruby><ruby>的<rt>てき</rt></ruby>なデータをもとに<ruby>判断<rt>はんだん</rt></ruby>し、<ruby>個人<rt>こじん</rt></ruby>の<ruby>先入観<rt>せんにゅうかん</rt></ruby>を<u>はいじょ</u>して<ruby>公平<rt>こうへい</rt></ruby>な<ruby>評価<rt>ひょうか</rt></ruby>を<ruby>行<rt>おこな</rt></ruby>った。",
     "choices": [
       "拝除",
       "排除",
@@ -10591,7 +10591,7 @@ window.JLPT_N1_VOCAB_QUIZ_DATA = [
     "category": "類義語",
     "target_word": "明るみに出た",
     "question": "今回の調査で、これまで関係者の間だけで伏せられていた過去の事実が明るみに出た。",
-    "question_ruby": "<ruby>今回<rt>こんかい</rt></ruby>の<ruby>調査<rt>ちょうさ</rt></ruby>で、これまで<ruby>関係<rt>かんけい</rt></ruby><ruby>者<rt>しゃ</rt></ruby>の<ruby>間<rt>ま</rt></ruby>だけで<ruby>伏<rt>ふ</rt></ruby>せられていた<ruby>過去<rt>かこ</rt></ruby>の<ruby>事実<rt>じじつ</rt></ruby>が<ruby>明<rt>あか</rt></ruby>るみに<ruby>出<rt>で</rt></ruby>た。",
+    "question_ruby": "<ruby>今回<rt>こんかい</rt></ruby>の<ruby>調査<rt>ちょうさ</rt></ruby>で、これまで<ruby>関係<rt>かんけい</rt></ruby><ruby>者<rt>しゃ</rt></ruby>の<ruby>間<rt>ま</rt></ruby>だけで<ruby>伏<rt>ふ</rt></ruby>せられていた<ruby>過去<rt>かこ</rt></ruby>の<ruby>事実<rt>じじつ</rt></ruby>が<u>明るみに出た</u>。",
     "choices": [
       "停滞した",
       "判明した",
@@ -10724,9 +10724,9 @@ window.JLPT_N1_VOCAB_QUIZ_DATA = [
     "id": 398,
     "source": "JLPT N1 実戦オリジナル問題",
     "category": "類義語",
-    "target_word": "すぐり",
+    "target_word": "選りすぐり",
     "question": "新商品の開発に向けて、各部門から選りすぐりの精鋭が集められた。",
-    "question_ruby": "<ruby>新<rt>しん</rt></ruby><ruby>商品<rt>しょうひん</rt></ruby>の<ruby>開発<rt>かいはつ</rt></ruby>に<ruby>向<rt>む</rt></ruby>けて、<ruby>各<rt>かく</rt></ruby><ruby>部門<rt>ぶもん</rt></ruby>から<ruby>選<rt>え</rt></ruby>りすぐりの<ruby>精鋭<rt>せいえい</rt></ruby>が<ruby>集<rt>あつ</rt></ruby>められた。",
+    "question_ruby": "<ruby>新<rt>しん</rt></ruby><ruby>商品<rt>しょうひん</rt></ruby>の<ruby>開発<rt>かいはつ</rt></ruby>に<ruby>向<rt>む</rt></ruby>けて、<ruby>各<rt>かく</rt></ruby><ruby>部門<rt>ぶもん</rt></ruby>から<u>選りすぐり</u>の<ruby>精鋭<rt>せいえい</rt></ruby>が<ruby>集<rt>あつ</rt></ruby>められた。",
     "choices": [
       "選び抜かれた",
       "順番に選ばれた",
@@ -10742,8 +10742,8 @@ window.JLPT_N1_VOCAB_QUIZ_DATA = [
     "answer": 0,
     "correct_text": "選び抜かれた",
     "meaning_en": "For the development of the new product, elite members were selected and gathered from each department.",
-    "explanation": "「すぐる（選る）」は、多くのものの中から優れたものを「選び抜く」ことです。",
-    "target_word_reading": "すぐり",
+    "explanation": "「選りすぐり（えりすぐり・よりすぐり）」は、多くのものの中から特に優れたものを「選び抜いたもの・選び抜かれたこと」を意味します。",
+    "target_word_reading": "えりすぐり",
     "correct_text_reading": "えらびぬいて",
     "correct_text_ruby": "<ruby>選<rt>えら</rt></ruby>び<ruby>抜<rt>ぬ</rt></ruby>かれた"
   },
@@ -11050,7 +11050,7 @@ window.JLPT_N1_VOCAB_QUIZ_DATA = [
     "category": "類義語",
     "target_word": "示唆している",
     "question": "監督はインタビューの中で、次回作ではまったく新しい表現に挑戦することを示唆している。",
-    "question_ruby": "<ruby>監督<rt>かんとく</rt></ruby>はインタビューの<ruby>中<rt>なか</rt></ruby>で、<ruby>次回<rt>じかい</rt></ruby><ruby>作<rt>さく</rt></ruby>ではまったく<ruby>新<rt>あたら</rt></ruby>しい<ruby>表現<rt>ひょうげん</rt></ruby>に<ruby>挑戦<rt>ちょうせん</rt></ruby>することを<ruby>示唆<rt>しさ</rt></ruby>している。",
+    "question_ruby": "<ruby>監督<rt>かんとく</rt></ruby>はインタビューの<ruby>中<rt>なか</rt></ruby>で、<ruby>次回<rt>じかい</rt></ruby><ruby>作<rt>さく</rt></ruby>ではまったく<ruby>新<rt>あたら</rt></ruby>しい<ruby>表現<rt>ひょうげん</rt></ruby>に<ruby>挑戦<rt>ちょうせん</rt></ruby>することを<u>示唆している</u>。",
     "choices": [
       "ほのめかしている",
       "証明している",
