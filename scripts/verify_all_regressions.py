@@ -2179,7 +2179,7 @@ window.addEventListener('load', function() {
                 _g35_n5n4_sets[_lv35] = _seen35
         # Verify vocab card HTML has SmartDictionary popup + R2 priority + accurate count
         _ch35 = read_text(f'jlpt_{_lv35}_vocab_cards.html')
-        for _req35 in ('js/smart_dictionary.js', 'id="tb-selection-toolbar"', 'R2_TTS_MANIFEST'):
+        for _req35 in ('js/smart_dictionary.js', 'id="tb-selection-toolbar"', 'R2_TTS_SET'):
             if _req35 not in _ch35:
                 g35_issues.append(f"jlpt_{_lv35}_vocab_cards.html に '{_req35}' が欠落しています")
     _n5n4_tot35 = _g35_counts.get('N5', 0) + _g35_counts.get('N4', 0)
@@ -2331,6 +2331,71 @@ window.addEventListener('load', function() {
         fail("G37: テキスト連動FC全11言語パック・自然例文＆ルビ精査・先生モード両表示・11言語辞書100%網羅 (FIX-053)", "; ".join(g37_issues[:5]))
     else:
         ok("G37: テキスト連動FC全11言語パック(es/de/id/vi/th各2,217語＋fr681語修復＋zh_CN簡体字統一)・自然例文＆ルビ精査(重複0/誤読0)・先生モード選択言語＋英語完全両表示・全2,217例文11言語辞書100%網羅 (FIX-053) OK")
+
+    # -----------------------------------------------------------------
+    # [G38] テキスト連動FC(全2,217語)＋JLPT N5〜N1(全10,827語)の100%公式Neural2 R2音声化＆JLPT 5画面FNV-1a再生修復＆旧音声完全削除 (FIX-054)
+    # -----------------------------------------------------------------
+    g38_issues = []
+    _r2_pub38 = os.path.join(REPO_ROOT, 'public/database/r2_tts_manifest.js')
+    _r2_root38 = os.path.join(REPO_ROOT, 'database/r2_tts_manifest.js')
+    if read_text('database/r2_tts_manifest.js') != read_text('public/database/r2_tts_manifest.js'):
+        g38_issues.append("database/r2_tts_manifest.js と public/database/r2_tts_manifest.js が不一致です")
+    _m38 = json.load(open(os.path.join(REPO_ROOT, 'database/r2_tts_manifest.json'), encoding='utf-8'))
+    _h38 = set(_m38.get('hashes', []))
+    if len(_h38) < 25700:
+        g38_issues.append(f"R2公式Neural2マニフェスト件数が不足しています ({len(_h38)} < 25700)")
+    # Verify 0 local MP3/WAV/AIFF anywhere in repo (old samples/audio cleaned)
+    _local_audio38 = []
+    for _r38, _d38, _fs38 in os.walk(REPO_ROOT):
+        if '/.git' in _r38 or _r38.endswith('/.git'):
+            continue
+        for _fn38 in _fs38:
+            if _fn38.lower().endswith(('.mp3', '.wav', '.aiff', '.m4a')):
+                _local_audio38.append(os.path.relpath(os.path.join(_r38, _fn38), REPO_ROOT))
+    if _local_audio38:
+        g38_issues.append(f"リポジトリ内にローカル音声ファイルが残存しています: {_local_audio38[:5]}")
+    # Verify all 5 JLPT vocab card HTMLs use real FNV-1a R2_TTS_SET lookup (0 broken R2_TTS_MANIFEST)
+    for _lv38 in ('n5', 'n4', 'n3', 'n2', 'n1'):
+        _jh38 = read_text(f'jlpt_{_lv38}_vocab_cards.html')
+        _jph38 = read_text(f'public/jlpt_{_lv38}_vocab_cards.html')
+        if _jh38 != _jph38:
+            g38_issues.append(f"jlpt_{_lv38}_vocab_cards.html の root↔public が不一致です")
+        if 'R2_TTS_MANIFEST' in _jh38:
+            g38_issues.append(f"jlpt_{_lv38}_vocab_cards.html に旧バグ参照 R2_TTS_MANIFEST が残存しています")
+        for _tok38 in ('window.R2_TTS_SET', '0xcbf29ce484222325n', 'window.R2_AUDIO_BASE_URL'):
+            if _tok38 not in _jh38:
+                g38_issues.append(f"jlpt_{_lv38}_vocab_cards.html に正規R2再生ロジック '{_tok38}' が欠落しています")
+                break
+    # Verify 100% R2 coverage of all 2,217 textbook FC examples + all 10,827 JLPT N5-N1 words & examples
+    sys.path.insert(0, os.path.join(REPO_ROOT, 'scripts'))
+    from publish_tts_to_r2 import clean_japanese_for_tts as _cl38, compute_r2_tts_hash as _ch38
+    _fc_miss38 = 0
+    for _c38 in _g37_cards:
+        _ex38 = _cl38((_c38.get('example') or {}).get('ja', ''))
+        if _ex38 and len(_ex38) <= 500 and _ch38(_ex38) not in _h38:
+            _fc_miss38 += 1
+    if _fc_miss38 > 0:
+        g38_issues.append(f"テキスト連動FC例文でR2未収録が {_fc_miss38} 件あります")
+    _jlpt_miss38 = 0
+    for _lv38 in ('n5', 'n4', 'n3', 'n2', 'n1'):
+        _jt38 = read_text(f'database/jlpt_{_lv38}_vocab_full_data.js')
+        _ja38 = json.loads(re.search(r'window\.JLPT_\w+_VOCAB_DATA\s*=\s*(\[.*\]);?\s*$', _jt38, re.S).group(1))
+        for _jc38 in _ja38:
+            _b38 = str(_jc38.get('reading') or _jc38.get('word') or '').strip()
+            _wc38 = re.sub(r'（する）|\(する\)', '', _b38)
+            _wc38 = re.sub(r'<rt>[\s\S]*?</rt>', '', _wc38, flags=re.I)
+            _wc38 = _cl38(re.sub(r'<[^>]+>', '', _wc38).split('/')[0].strip())
+            if _wc38 and len(_wc38) <= 500 and _ch38(_wc38) not in _h38:
+                _jlpt_miss38 += 1
+            _ec38 = _cl38(_jc38.get('ex_ja', ''))
+            if _ec38 and len(_ec38) <= 500 and _ch38(_ec38) not in _h38:
+                _jlpt_miss38 += 1
+    if _jlpt_miss38 > 0:
+        g38_issues.append(f"JLPT N5〜N1単語・例文でR2未収録が {_jlpt_miss38} 件あります")
+    if g38_issues:
+        fail("G38: 全FC(2,217語)＋JLPT全5レベル(10,827語)の100%公式Neural2 R2配信＆再生修復＆旧音声完全削除 (FIX-054)", "; ".join(g38_issues[:5]))
+    else:
+        ok(f"G38: 全テキスト連動FC(2,217語)＋JLPT N5〜N1(10,827語)の公式Google Cloud TTS(Neural2) R2配信100%完備(計{len(_h38):,}件)・JLPT 5画面FNV-1a再生修復・旧R2孤児88件＆ローカル音声0件完全掃除 (FIX-054) OK")
 
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)

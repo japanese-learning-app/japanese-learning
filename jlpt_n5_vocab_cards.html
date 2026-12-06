@@ -1562,16 +1562,39 @@
       }
 
       // Google TTS API 呼び出し (最大200文字前後に制限されるため、長文はWeb Speech APIと自動ハイブリッド)
-      // Check Cloudflare R2 official Neural2 static audio first (instant, 0 API cost)
+      // Check Cloudflare R2 official Neural2 static audio first (instant, 0 API cost, FNV-1a hash lookup via window.R2_TTS_SET)
       try {
-        if (lang === 'ja' && window.R2_TTS_MANIFEST && window.R2_TTS_MANIFEST[clean] && window.R2_TTS_BASE_URL) {
-          const _r2Url = window.R2_TTS_BASE_URL.replace(/\/+$/, '') + '/' + window.R2_TTS_MANIFEST[clean];
-          const _r2Audio = new Audio(_r2Url);
-          globalGoogleAudioInstance = _r2Audio;
-          _r2Audio.onerror = () => { fallbackSpeechSynthesis(clean, 'ja'); };
-          const _pR2 = _r2Audio.play();
-          if (_pR2 !== undefined) _pR2.catch(() => fallbackSpeechSynthesis(clean, 'ja'));
-          return;
+        if (lang === 'ja' && window.R2_TTS_SET && window.R2_TTS_SET.size > 0) {
+          const _r2Clean = String(clean || '')
+            .replace(/<rt[^>]*>[\s\S]*?<\/rt>/gi, '')
+            .replace(/<rp[^>]*>[\s\S]*?<\/rp>/gi, '')
+            .replace(/<br\s*\/?>/gi, '。')
+            .replace(/<[^>]+>/g, '')
+            .replace(/[。]+/g, '。')
+            .replace(/\s+/g, ' ')
+            .trim();
+          const _norm = _r2Clean.replace(/[「」『』"'（）\(\)【】［］\[\]\s]+/g, '').trim();
+          if (_norm) {
+            const _bytes = new TextEncoder().encode(_norm);
+            let _h = 0xcbf29ce484222325n;
+            const _prime = 0x100000001b3n;
+            const _mask = 0xffffffffffffffffn;
+            for (let _bi = 0; _bi < _bytes.length; _bi++) {
+              _h ^= BigInt(_bytes[_bi]);
+              _h = (_h * _prime) & _mask;
+            }
+            const _hashKey = _h.toString(16).padStart(16, '0') + '_' + _bytes.length.toString(16);
+            if (window.R2_TTS_SET.has(_hashKey)) {
+              const _base = String(window.R2_AUDIO_BASE_URL || 'https://pub-95dd142a51f242c2916c8214162da494.r2.dev').replace(/\/+$/, '');
+              const _r2Url = `${_base}/tts/${_hashKey}.mp3`;
+              const _r2Audio = new Audio(_r2Url);
+              globalGoogleAudioInstance = _r2Audio;
+              _r2Audio.onerror = () => { fallbackSpeechSynthesis(clean, 'ja'); };
+              const _pR2 = _r2Audio.play();
+              if (_pR2 !== undefined) _pR2.catch(() => fallbackSpeechSynthesis(clean, 'ja'));
+              return;
+            }
+          }
         }
       } catch(_e) {}
       // 160文字以内のチャンクに分割して100% Google TTSで連続再生（長文でも機械音声へ落とさない）

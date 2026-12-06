@@ -1,7 +1,7 @@
 {
   "version": "2026-12-06",
-  "min_protected_fixes": 53,
-  "min_regression_checks": 66,
+  "min_protected_fixes": 54,
+  "min_regression_checks": 67,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -322,6 +322,12 @@
       "category": "テキスト連動フラッシュカード全11言語パック(es/de/id/vi/th新設＋fr/zh_CN修復)・自然例文＆ルビ精査・先生モード「選択言語＋英語」完全両表示・全2,217例文11言語辞書100%網羅",
       "requirement": "①テキスト連動フラッシュカード全2,217語(#00〜#96・既存ID card_0001〜card_2217完全保護)に対し、新規5言語パック(database/fc_langs/{es,de,id,vi,th}.json＋manifest.json＋public/同期、各2,217語の意味＋自然例文訳)を新設し、既存フランス語681語の英語未訳漏れ・簡体字640箇所の繁体字混入・台湾/簡体字の広東語混入12箇所を全件修復して全11言語(en/zh_TW/zh_CN/zh_HK/ko/fr/es/de/id/vi/th)を100%完成させること。②不自然な例文21件の刷新・重複例文4件の解消・ルビ誤り10件(card_1452 入(はい)れません＆カタカナルビ9件)・非動詞8語の(te-form)誤付与撤去・会話<br/>220件整形を行い、全2,217例文の未収録語144語を11言語辞書(dictionary_data.js/dict_shards/dict_langs全10ファイル)へ追加して100%網羅すること。③index.html・js/app.js・teacher_dashboard.html(およびpublic/)の全7フォルダ・全97単元・UI・言語選択・辞書ポップアップを全11言語対応し、先生モード(isTeacherModeActive)時はカード表裏・例文訳・サイドバーフォルダ/単元・辞書ポップアップ・文法ラベルすべてで『選択言語＋英語』を両表示すること",
       "automated_check": "verify_all_regressions.py:G37"
+    },
+    {
+      "id": "FIX-054",
+      "category": "テキスト連動FC(2,217語)＋JLPT N5〜N1(10,827語)の100%公式Google Cloud TTS(Neural2) R2配信＆JLPT 5画面R2再生バグ修正＆不要な古いR2/ローカル音声の完全削除",
+      "requirement": "①テキスト連動フラッシュカードの刷新例文35件(962文字)およびJLPT N5〜N1全5レベル(10,827語の単語読み＋全例文＝16,657件・377,797文字)をすべて公式Google Cloud TTS(ja-JP-Neural2-B)で生成しCloudflare R2(japanse-audio)へ公開して未収録0件(100%公式Neural2配信・計25,714件)を維持すること。②jlpt_n5〜n1_vocab_cards.html(およびpublic/ミラー)のR2参照変数バグ(存在しないR2_TTS_MANIFEST参照)を修正し、window.R2_TTS_SET＋64bit FNV-1aハッシュ＋window.R2_AUDIO_BASE_URLで確実に公式Neural2 MP3が再生されること。③scripts/r2_client.pyにS3 DELETE/LISTを実装し、書き換え前の旧例文など完全未使用のR2孤児MP3(88件)とローカル旧比較音声(samples/audio/・audio_comparison_player.html)を削除してリポジトリ内ローカル音声ファイル0件を永久維持すること",
+      "automated_check": "verify_all_regressions.py:G38"
     }
   ]
 }
