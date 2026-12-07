@@ -4320,7 +4320,7 @@ function assignLessonFromIndex(lid) {
   const { stage, lesson } = found;
   const isStage1 = /^01_Stage1\/Stage1-Lesson(\d+)\.html$/.test(lesson.file);
   const hwId = isStage1 ? ('hw_textbook_' + lesson.file.split('/').pop().replace('.html', '')) : ('hw_textbook_' + lid);
-  const jumpUrl = lesson.file + (isStage1 ? '?step=5&hw=1' : '');
+  const jumpUrl = lesson.file + (isStage1 ? '?step=6&hw=1' : '');
   auth.assignTextbookHomework(st.id, {
     id: hwId,
     lessonId: lid,

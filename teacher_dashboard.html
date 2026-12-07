@@ -1473,9 +1473,21 @@
             if (Array.isArray(hwList)) {
               hwList.forEach(hw => {
                 if (hw && hw.completed && !hw.teacherChecked) {
-                  const ansPreview = hw.studentAnswer
-                    ? '✍️ ' + hw.studentAnswer.slice(0, 75) + (hw.studentAnswer.length > 75 ? '…' : '')
-                    : (hw.photoDataUrl ? '📷 手書きノートの写真が提出されています' : (hw.score ? `スコア: ${hw.score}` : '提出済み'));
+                  const _hwParts = [];
+                  if (hw.quizScore !== null && hw.quizScore !== undefined && hw.quizTotal) {
+                    _hwParts.push(`📝 クイズ ${hw.quizScore}/${hw.quizTotal}`);
+                  } else if (hw.score) {
+                    _hwParts.push(`📝 スコア ${hw.score}`);
+                  }
+                  if (hw.studentAnswer) {
+                    _hwParts.push('✍️ ' + hw.studentAnswer.slice(0, 65) + (hw.studentAnswer.length > 65 ? '…' : ''));
+                  } else if (hw.photoDataUrl) {
+                    _hwParts.push('📷 手書きノート写真');
+                  }
+                  if (hw.readAloudDone) {
+                    _hwParts.push('🔊 音読OK');
+                  }
+                  const ansPreview = _hwParts.length ? _hwParts.join(' ｜ ') : '提出済み';
                   items.push({
                     kind: 'homework',
                     student,

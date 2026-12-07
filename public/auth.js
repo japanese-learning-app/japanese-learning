@@ -820,7 +820,13 @@
         teacherChecked: false,
         teacherCheckedAt: null,
         studentAnswer: String(hwInfo.studentAnswer || ''),
-        photoDataUrl: String(hwInfo.photoDataUrl !== undefined ? hwInfo.photoDataUrl : (prev.photoDataUrl || ''))
+        photoDataUrl: String(hwInfo.photoDataUrl !== undefined ? hwInfo.photoDataUrl : (prev.photoDataUrl || '')),
+        quizScore: (hwInfo.quizScore !== undefined) ? hwInfo.quizScore : (prev.quizScore !== undefined ? prev.quizScore : null),
+        quizTotal: (hwInfo.quizTotal !== undefined) ? hwInfo.quizTotal : (prev.quizTotal !== undefined ? prev.quizTotal : 0),
+        quizAnswers: (hwInfo.quizAnswers !== undefined) ? hwInfo.quizAnswers : (prev.quizAnswers || null),
+        quizWrongSummary: Array.isArray(hwInfo.quizWrongSummary) ? hwInfo.quizWrongSummary : (Array.isArray(prev.quizWrongSummary) ? prev.quizWrongSummary : []),
+        readAloudDone: (hwInfo.readAloudDone !== undefined) ? !!hwInfo.readAloudDone : !!prev.readAloudDone,
+        score: (hwInfo.score !== undefined) ? String(hwInfo.score) : (prev.score || '')
       };
       if (idx >= 0) list[idx] = nextObj;
       else list.unshift(nextObj);

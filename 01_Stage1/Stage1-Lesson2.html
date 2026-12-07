@@ -238,37 +238,155 @@
     background: var(--hero-dark);
     color: #FFFFFF;
   }
-  /* 生徒・先生連動 宿題提出カード（Step 5 末尾・ログイン生徒＆先生モード表示） */
+  .step-roadmap.has-hw-step {
+    grid-template-columns: repeat(6, 1fr);
+  }
   .hw-submit-card {
-    margin-top: 20px;
-    background: linear-gradient(180deg, #F8FCFD 0%, #FFFFFF 100%);
-    border: 1.5px solid #B7DCE3;
-    border-left: 5px solid var(--teal-main);
-    border-radius: 16px;
-    padding: 20px 22px;
-    box-shadow: 0 4px 14px rgba(0, 71, 81, 0.06);
+    margin-top: 4px;
+    background: #FFFFFF;
+    border: none;
+    border-radius: 14px;
+    padding: 4px 2px 6px;
+    box-shadow: none;
   }
   .hw-submit-card.hw-pulse { animation: hwPulseRing 1.3s ease; }
   @keyframes hwPulseRing {
-    0% { box-shadow: 0 0 0 0 rgba(0, 128, 138, 0.45); }
+    0% { box-shadow: 0 0 0 0 rgba(0, 128, 138, 0.42); }
     60% { box-shadow: 0 0 0 10px rgba(0, 128, 138, 0); }
-    100% { box-shadow: 0 4px 14px rgba(0, 71, 81, 0.06); }
+    100% { box-shadow: none; }
   }
-  .hw-head-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
-  .hw-title { font-size: 1rem; font-weight: 800; color: var(--hero-dark); display: flex; align-items: center; gap: 8px; }
-  .hw-pill { display: inline-flex; align-items: center; gap: 5px; font-size: 0.73rem; font-weight: 800; padding: 4px 11px; border-radius: 999px; }
+  .hw-head-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+  .hw-title { font-size: 1.02rem; font-weight: 800; color: var(--hero-dark); display: flex; align-items: center; gap: 8px; }
+  .hw-pill { display: inline-flex; align-items: center; gap: 5px; font-size: 0.74rem; font-weight: 800; padding: 4px 12px; border-radius: 999px; }
   .hw-pill.assigned { background: #FFF4C2; color: #7A5600; border: 1px solid #DEC96F; }
   .hw-pill.submitted { background: #DCFCE7; color: #065F46; border: 1px solid #86EFAC; }
   .hw-pill.checked { background: #E0F2FE; color: #075985; border: 1px solid #7DD3FC; }
-  .hw-prompt-box { background: #FFFFFF; border: 1px solid #D5E8EC; border-radius: 10px; padding: 11px 14px; font-size: 0.88rem; color: var(--text-dark); line-height: 1.6; margin-bottom: 12px; }
+  .hw-teacher-bar { background: #F0F6FA; border: 1px dashed #9EC5D0; border-radius: 12px; padding: 11px 14px; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 0.82rem; color: var(--hero-dark); font-weight: 700; }
+  .hw-part-card {
+    background: linear-gradient(180deg, #F9FDFD 0%, #FFFFFF 100%);
+    border: 1.5px solid #CFE5EA;
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+  }
+  .hw-part-card.is-try {
+    background: linear-gradient(180deg, #FFFDF5 0%, #FFFFFF 100%);
+    border-color: #EBDFA9;
+  }
+  .hw-part-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  .hw-part-title-wrap { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+  .hw-part-badge { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.03em; }
+  .hw-part-badge.basic { background: var(--hero-dark); color: #FFFFFF; }
+  .hw-part-badge.try { background: #FFF4C2; color: #7A5600; border: 1px solid #E5CF74; }
+  .hw-part-title { font-size: 0.98rem; font-weight: 800; color: var(--hero-dark); }
+  .hw-part-sub { font-size: 0.8rem; color: var(--text-sub); margin-bottom: 12px; line-height: 1.55; }
+  .hw-quiz-list { display: flex; flex-direction: column; gap: 12px; }
+  .hw-quiz-item { background: #FFFFFF; border: 1px solid #D8EAEF; border-radius: 12px; padding: 13px 15px; }
+  .hw-quiz-item.is-correct { border-color: #6EE7B7; background: #F4FDF8; }
+  .hw-quiz-item.is-wrong { border-color: #FCA5A5; background: #FFF7F7; }
+  .hw-q-head { font-size: 0.94rem; font-weight: 700; color: var(--text-dark); line-height: 1.65; margin-bottom: 4px; font-family: "Klee One", "Noto Sans JP", sans-serif; }
+  .hw-q-num { display: inline-block; font-family: "Nunito", "Noto Sans JP", sans-serif; font-size: 0.72rem; font-weight: 800; color: var(--teal-dark); background: #E6F4F6; border-radius: 6px; padding: 1px 7px; margin-right: 7px; vertical-align: 1px; }
+  .hw-q-hint { font-size: 0.78rem; color: var(--text-sub); margin-bottom: 9px; }
+  .hw-opt-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .hw-opt-btn {
+    border: 1.5px solid #C6DFE5;
+    background: #FFFFFF;
+    color: var(--hero-dark);
+    border-radius: 10px;
+    padding: 7px 15px;
+    font-family: "Klee One", "Noto Sans JP", sans-serif;
+    font-size: 0.94rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .hw-opt-btn:hover { background: #EEF8FA; border-color: var(--teal-main); }
+  .hw-opt-btn.selected { background: var(--hero-dark); color: #FFFFFF; border-color: var(--hero-dark); }
+  .hw-opt-btn.is-right-ans { background: #DCFCE7; color: #065F46; border-color: #34D399; }
+  .hw-opt-btn.is-wrong-pick { background: #FEE2E2; color: #991B1B; border-color: #F87171; }
+  .hw-order-slot {
+    min-height: 44px;
+    border: 1.5px dashed #9EC5D0;
+    border-radius: 10px;
+    background: #F8FCFD;
+    padding: 7px 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 9px;
+  }
+  .hw-order-placeholder { font-size: 0.8rem; color: var(--text-sub); }
+  .hw-order-chip {
+    border: 1.5px solid #B7DCE3;
+    background: #FFFFFF;
+    color: var(--hero-dark);
+    border-radius: 9px;
+    padding: 6px 12px;
+    font-family: "Klee One", "Noto Sans JP", sans-serif;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.14s;
+  }
+  .hw-order-chip:hover { border-color: var(--teal-main); background: #EDF8FA; }
+  .hw-order-chip.in-slot { background: #E3F3F6; border-color: var(--teal-main); }
+  .hw-order-chip.used { opacity: 0.35; cursor: default; pointer-events: none; }
+  .hw-q-fb { margin-top: 9px; font-size: 0.82rem; font-weight: 700; line-height: 1.55; padding: 7px 11px; border-radius: 8px; }
+  .hw-q-fb.ok { background: #DCFCE7; color: #065F46; }
+  .hw-q-fb.ng { background: #FEE2E2; color: #991B1B; }
+  .hw-quiz-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 13px; }
+  .hw-score-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px; font-size: 0.84rem; font-weight: 800; background: #E6F4F6; color: var(--hero-dark); }
+  .hw-score-pill.perfect { background: #DCFCE7; color: #065F46; }
+  .hw-guide-wrap { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; align-items: center; }
+  .hw-guide-label { font-size: 0.75rem; font-weight: 800; color: #7A5600; }
+  .hw-guide-chip {
+    border: 1px solid #E5CF74;
+    background: #FFFDF0;
+    color: #5C4300;
+    border-radius: 999px;
+    padding: 4px 11px;
+    font-family: "Klee One", "Noto Sans JP", sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.14s;
+  }
+  .hw-guide-chip:hover { background: #FFF4C2; }
+  .hw-prompt-box { background: #FFFFFF; border: 1px solid #EBDFA9; border-radius: 10px; padding: 10px 13px; font-size: 0.86rem; color: var(--text-dark); line-height: 1.6; margin-bottom: 10px; }
   .hw-textarea { width: 100%; min-height: 92px; border: 1.5px solid #C4DFE6; border-radius: 10px; padding: 11px 13px; font-family: "Klee One", "Noto Sans JP", sans-serif; font-size: 0.96rem; line-height: 1.7; color: var(--text-dark); resize: vertical; background: #FFFFFF; }
   .hw-textarea:focus { outline: none; border-color: var(--teal-main); box-shadow: 0 0 0 3px rgba(0, 128, 138, 0.14); }
-  .hw-actions-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
-  .hw-btn-primary { display: inline-flex; align-items: center; gap: 7px; background: var(--hero-dark); color: #FFFFFF; border: none; border-radius: 999px; padding: 9px 20px; font-family: inherit; font-size: 0.84rem; font-weight: 800; cursor: pointer; transition: 0.16s; }
+  .hw-aloud-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+  .hw-aloud-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #FFFFFF; border: 1px solid #EFE5BA; border-radius: 10px; padding: 9px 12px; }
+  .hw-aloud-jp { font-family: "Klee One", "Noto Sans JP", sans-serif; font-size: 0.95rem; font-weight: 700; color: var(--text-dark); line-height: 1.6; }
+  .hw-aloud-en { font-size: 0.77rem; color: var(--text-sub); margin-top: 2px; }
+  .hw-aloud-check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #FFFFFF;
+    border: 1.5px solid #E5CF74;
+    border-radius: 11px;
+    padding: 11px 14px;
+    cursor: pointer;
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--hero-dark);
+    transition: 0.15s;
+  }
+  .hw-aloud-check.checked { background: #DCFCE7; border-color: #34D399; color: #065F46; }
+  .hw-aloud-check input { width: 18px; height: 18px; accent-color: #059669; cursor: pointer; }
+  .hw-submit-footer {
+    background: #F4FAFB;
+    border: 1.5px solid #B7DCE3;
+    border-radius: 14px;
+    padding: 15px 18px;
+  }
+  .hw-actions-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .hw-btn-primary { display: inline-flex; align-items: center; gap: 7px; background: var(--hero-dark); color: #FFFFFF; border: none; border-radius: 999px; padding: 10px 22px; font-family: inherit; font-size: 0.86rem; font-weight: 800; cursor: pointer; transition: 0.16s; }
   .hw-btn-primary:hover { background: var(--teal-main); transform: translateY(-1px); }
-  .hw-btn-sub { display: inline-flex; align-items: center; gap: 6px; background: #FFFFFF; color: var(--hero-dark); border: 1.5px solid #B7DCE3; border-radius: 999px; padding: 7px 14px; font-family: inherit; font-size: 0.78rem; font-weight: 800; cursor: pointer; }
+  .hw-btn-sub { display: inline-flex; align-items: center; gap: 6px; background: #FFFFFF; color: var(--hero-dark); border: 1.5px solid #B7DCE3; border-radius: 999px; padding: 7px 14px; font-family: inherit; font-size: 0.79rem; font-weight: 800; cursor: pointer; }
   .hw-btn-sub:hover { background: var(--mint-bg); border-color: var(--teal-main); }
-  .hw-teacher-bar { background: #F0F6FA; border: 1px dashed #9EC5D0; border-radius: 10px; padding: 10px 13px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 0.8rem; color: var(--hero-dark); font-weight: 700; }
   .hw-reply-box { margin-top: 12px; background: #FFFDF2; border: 1px solid #EAD78A; border-left: 4px solid #D97706; border-radius: 10px; padding: 10px 14px; font-size: 0.86rem; color: #4A3500; }
   .hw-photo-preview { max-width: 240px; max-height: 180px; border-radius: 8px; border: 1px solid #C4DFE6; margin-top: 8px; display: block; }
   .sn-meta { min-width: 0; }
@@ -471,6 +589,7 @@
   body.wb-open .hero-h1 { font-size: 1.46rem; }
   body.wb-open .hero-illust-frame img { max-height: 210px; object-fit: contain; background: #FFF9EE; }
   body.wb-open .step-roadmap { grid-template-columns: repeat(5, minmax(112px, 1fr)); overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  body.wb-open .step-roadmap.has-hw-step { grid-template-columns: repeat(6, minmax(112px, 1fr)); }
   body.wb-open .step-node { padding: 9px 8px; gap: 6px; }
   body.wb-open .sn-num { width: 22px; height: 22px; font-size: 0.72rem; }
   body.wb-open .sn-kicker { font-size: 0.58rem; }
@@ -810,6 +929,7 @@
     .lesson-hero { padding: 16px; gap: 16px; }
     .hero-h1 { font-size: 1.38rem; }
     .step-roadmap { grid-template-columns: repeat(5, minmax(112px, 1fr)); overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .step-roadmap.has-hw-step { grid-template-columns: repeat(6, minmax(112px, 1fr)); }
     .pen-floating-bar { left: 10px; right: 10px; bottom: 12px; justify-content: center; }
     .pen-scope-badge { max-width: 135px; font-size: 0.65rem; }
   }
@@ -906,6 +1026,10 @@
         <button class="step-node" data-step="5" onclick="showStep(5)">
           <span class="sn-num">5</span>
           <span class="sn-meta"><span class="sn-kicker">Step 5</span><span id="tab-5" class="sn-label"></span></span>
+        </button>
+        <button class="step-node" id="step-node-6" data-step="6" onclick="showStep(6)" style="display:none;">
+          <span class="sn-num">6</span>
+          <span class="sn-meta"><span class="sn-kicker">Step 6</span><span id="tab-6" class="sn-label">Homework</span></span>
         </button>
       </nav>
 
@@ -1197,9 +1321,17 @@
                 <a id="ui-fc-btn" class="cta-btn print-hide" href="../index.html"></a>
               </div>
             </div>
-            <!-- 先生と授業している生徒向け：宿題提出＆先生通知カード -->
-            <div id="lesson-hw-card" class="hw-submit-card print-hide" style="display:none;"></div>
           </div>
+        </div>
+      </section>
+
+      <section id="panel-6" class="step-panel print-hide" data-step-panel="6">
+        <div class="section-card">
+          <div class="sec-head">
+            <h2 class="sec-title"><span class="sec-badge">STEP 6</span><span id="ui-sec6">Homework (Quick Quiz &amp; Try!)</span></h2>
+          </div>
+          <!-- 先生と授業している生徒向け：STEP 6 宿題（Part A/B/C）＆先生通知カード -->
+          <div id="lesson-hw-card" class="hw-submit-card print-hide" style="display:none;"></div>
         </div>
       </section>
     </div>
@@ -1405,7 +1537,7 @@
 
 <script>
 const R2_BASE = 'https://pub-95dd142a51f242c2916c8214162da494.r2.dev';
-const UI_ALL = {"en": {"back": "← Index", "furiOn": "Furigana: ON", "furiOff": "Furigana: OFF", "estPrefix": "Est. {d} min", "fcPrefix": "Flashcards: ", "goalHead": "Lesson Goal", "tabs": ["Grammar & Visuals", "Examples & Audio", "Speaking Drill", "Talk About You", "Real Japan Chat"], "sec1": "Grammar Formulas & Visual Guide", "pitfallHead": "Common Mistakes vs Natural Japanese", "ngBadge": "✕ Mistake", "okBadge": "✓ Natural", "sec2": "Key Examples (Tap to listen)", "sec3": "Instant Speaking Drill (Say it aloud, then tap!)", "drillDesc": "Look at the English first and say it out loud in Japanese. Tap any card to reveal the answer and hear native Google Neural2 audio!", "showAll": "Show All Answers", "hideAll": "Hide All", "tapHint": "Tap to see the Japanese answer", "sec4": "Talk About Yourself! (Speaking Interview)", "pDesc": "Synced with your lifestyle profile — practice answering realistic questions about your own life!", "personas": {"student": "Student", "worker": "Working Adult", "life": "Daily Life", "travel": "Travel & Culture"}, "sec5": "Real Conversation in Japan!", "maskOn": "Hide Japanese to practice", "maskOff": "Show Japanese", "listen": "Listen", "sitKicker": "Linked Situation Practice (Coming Soon)", "sitBtn": "Practice This Situation →", "fcKicker": "Flashcards for This Lesson", "fcDesc": "Review the exact homework words used in this lesson with native audio and 3D flashcards.", "fcBtn": "Open Flashcards →", "prevBtn": "← Previous (Lesson {n})", "nextBtn": "Next Lesson (Lesson {n}) →", "idxBtn": "Back to Index", "doneBtn": "Stage 1 Complete! Back to Index", "okConfirm": "Got it!"}};
+const UI_ALL = {"en": {"back": "← Index", "furiOn": "Furigana: ON", "furiOff": "Furigana: OFF", "estPrefix": "Est. {d} min", "fcPrefix": "Flashcards: ", "goalHead": "Lesson Goal", "tabs": ["Grammar & Visuals", "Examples & Audio", "Speaking Drill", "Talk About You", "Real Japan Chat", "Homework"], "sec1": "Grammar Formulas & Visual Guide", "pitfallHead": "Common Mistakes vs Natural Japanese", "ngBadge": "✕ Mistake", "okBadge": "✓ Natural", "sec2": "Key Examples (Tap to listen)", "sec3": "Instant Speaking Drill (Say it aloud, then tap!)", "drillDesc": "Look at the English first and say it out loud in Japanese. Tap any card to reveal the answer and hear native Google Neural2 audio!", "showAll": "Show All Answers", "hideAll": "Hide All", "tapHint": "Tap to see the Japanese answer", "sec4": "Talk About Yourself! (Speaking Interview)", "pDesc": "Synced with your lifestyle profile — practice answering realistic questions about your own life!", "personas": {"student": "Student", "worker": "Working Adult", "life": "Daily Life", "travel": "Travel & Culture"}, "sec5": "Real Conversation in Japan!", "maskOn": "Hide Japanese to practice", "maskOff": "Show Japanese", "listen": "Listen", "sitKicker": "Linked Situation Practice (Coming Soon)", "sitBtn": "Practice This Situation →", "fcKicker": "Flashcards for This Lesson", "fcDesc": "Review the exact homework words used in this lesson with native audio and 3D flashcards.", "fcBtn": "Open Flashcards →", "prevBtn": "← Previous (Lesson {n})", "nextBtn": "Next Lesson (Lesson {n}) →", "idxBtn": "Back to Index", "doneBtn": "Stage 1 Complete! Back to Index", "okConfirm": "Got it!"}};
 const LESSON_DATA = {"num": 2, "file": "Stage1-Lesson2.html", "next": "Stage1-Lesson3.html", "prev": "Stage1-Lesson1.html", "fc": "Family, Pronouns & Jobs", "title_jp": "わたしの <ruby>父<rt>ちち</rt></ruby>も <ruby>銀行員<rt>ぎんこういん</rt></ruby>です", "subtitle": {"en": "Particles の (Possession) & も (Also) + Family Terms"}, "title_plain": "Stage 1 - Lesson 2: わたしの父も銀行員です", "illust": "../images/stage1_dialogue.jpg", "illust_caption": {"en": "Talking happily about each other's school, workplace, and family."}, "goal": {"en": "Use 'no' (of/'s) and 'mo' (also/too) with your Flashcard family & job words to talk about your family and affiliation."}, "formulas": [{"tag": {"en": "Connector の (of / 's)"}, "blocks": ["[ A ]", "の", "[ B ]"], "hi": [1], "note": {"en": "'no' connects two nouns. The second noun (B) is always the main item! (watashi no chichi = my father)"}}, {"tag": {"en": "Also / Too (も)"}, "blocks": ["[ A ]", "も", "[ B ]", "です。"], "hi": [1], "note": {"en": "Replace 'wa' completely with 'mo' to mean 'also / too'. Never stack 'wa mo' together!"}}], "diagram_head": {"en": "At a Glance: My Family vs Someone Else's Family"}, "diagram_html": "\n      <div class=\"vd-two-col\">\n        <div class=\"vd-box-mint\">\n          <div class=\"vd-box-title\">My Family</div>\n          <div class=\"vd-pair-list\">\n            <span><strong><ruby>父<rt>ちち</rt></ruby></strong> <small>(dad)</small></span>\n            <span><strong><ruby>母<rt>はは</rt></ruby></strong> <small>(mom)</small></span>\n            <span><strong><ruby>兄<rt>あに</rt></ruby></strong> <small>(older bro)</small></span>\n            <span><strong><ruby>姉<rt>あね</rt></ruby></strong> <small>(older sis)</small></span>\n            <span><strong><ruby>弟<rt>おとうと</rt></ruby></strong> <small>(younger bro)</small></span>\n            <span><strong><ruby>妹<rt>いもうと</rt></ruby></strong> <small>(younger sis)</small></span>\n          </div>\n        </div>\n        <div class=\"vd-box-cyan\">\n          <div class=\"vd-box-title\">Someone's Family</div>\n          <div class=\"vd-pair-list\">\n            <span><strong>お<ruby>父<rt>とう</rt></ruby>さん</strong></span>\n            <span><strong>お<ruby>母<rt>かあ</rt></ruby>さん</strong></span>\n            <span><strong>お<ruby>兄<rt>にい</rt></ruby>さん</strong></span>\n            <span><strong>お<ruby>姉<rt>ねえ</rt></ruby>さん</strong></span>\n            <span><strong><ruby>弟<rt>おとうと</rt></ruby>さん</strong></span>\n            <span><strong><ruby>妹<rt>いもうと</rt></ruby>さん</strong></span>\n          </div>\n        </div>\n      </div>\n    ", "pitfalls": [{"wrong": "<ruby>鈴木<rt>すずき</rt></ruby>さん <span class='err-mark'>はも</span> <ruby>会社員<rt>かいしゃいん</rt></ruby>です。", "right": "<ruby>鈴木<rt>すずき</rt></ruby>さん<strong>も</strong> <ruby>会社員<rt>かいしゃいん</rt></ruby>です。", "reason": {"en": "'mo' replaces 'wa' completely — never stack 'wa' and 'mo' together."}}, {"wrong": "わたしの <span class='err-mark'>お<ruby>父<rt>とう</rt></ruby>さん</span> は <ruby>先生<rt>せんせい</rt></ruby>です。", "right": "わたしの <strong><ruby>父<rt>ちち</rt></ruby></strong>は <ruby>先生<rt>せんせい</rt></ruby>です。", "reason": {"en": "When introducing your own family to others, use humble forms like 'chichi / haha / ani / ane'."}}], "examples": [{"jp": "わたしは <ruby>東京<rt>とうきょう</rt></ruby><ruby>大学<rt>だいがく</rt></ruby><strong>の</strong> <ruby>学生<rt>がくせい</rt></ruby>です。", "tr": {"en": "I am a student at Tokyo University."}}, {"jp": "<ruby>田中<rt>たなか</rt></ruby>さんは さくら<ruby>病院<rt>びょういん</rt></ruby><strong>の</strong> <ruby>医者<rt>いしゃ</rt></ruby>です。", "tr": {"en": "Tanaka is a doctor at Sakura Hospital."}}, {"jp": "わたしの <ruby>父<rt>ちち</rt></ruby>は <ruby>銀行員<rt>ぎんこういん</rt></ruby>です。<ruby>母<rt>はは</rt></ruby><strong>も</strong> <ruby>銀行員<rt>ぎんこういん</rt></ruby>です。", "tr": {"en": "My father is a bank employee. My mother is also a bank employee."}}, {"jp": "<ruby>鈴木<rt>すずき</rt></ruby>さんの お<ruby>兄<rt>にい</rt></ruby>さん<strong>も</strong> <ruby>公務員<rt>こうむいん</rt></ruby>ですか？", "tr": {"en": "Is your older brother also a civil servant, Suzuki?"}}], "drills": [{"prompt": {"en": "My father is a company employee."}, "ans": "わたしの <ruby>父<rt>ちち</rt></ruby>は <ruby>会社員<rt>かいしゃいん</rt></ruby>です。"}, {"prompt": {"en": "My mother is also a company employee."}, "ans": "わたしの <ruby>母<rt>はは</rt></ruby>も <ruby>会社員<rt>かいしゃいん</rt></ruby>です。"}, {"prompt": {"en": "Suzuki is a student of a Japanese language school."}, "ans": "<ruby>鈴木<rt>すずき</rt></ruby>さんは <ruby>日本語<rt>にほんご</rt></ruby><ruby>学校<rt>がっこう</rt></ruby>の <ruby>学生<rt>がくせい</rt></ruby>です。"}, {"prompt": {"en": "Are you also an international student?"}, "ans": "あなたも <ruby>留学生<rt>りゅうがくせい</rt></ruby>ですか？"}, {"prompt": {"en": "My older sister is a nurse."}, "ans": "わたしの <ruby>姉<rt>あね</rt></ruby>は <ruby>看護師<rt>かんごし</rt></ruby>です。"}, {"prompt": {"en": "Is your younger brother also a university student?"}, "ans": "<ruby>弟<rt>おとうと</rt></ruby>さんも <ruby>大学生<rt>だいがくせい</rt></ruby>ですか？"}], "personas": {"student": ["どこの <ruby>学校<rt>がっこう</rt></ruby>の <ruby>学生<rt>がくせい</rt></ruby>ですか？", "お<ruby>兄<rt>にい</rt></ruby>さんや お<ruby>姉<rt>ねえ</rt></ruby>さんも <ruby>学生<rt>がくせい</rt></ruby>ですか？", "お<ruby>父<rt>とう</rt></ruby>さんの お<ruby>仕事<rt>しごと</rt></ruby>は <ruby>何<rt>なん</rt></ruby>ですか？", "お<ruby>母<rt>かあ</rt></ruby>さんも <ruby>会社員<rt>かいしゃいん</rt></ruby>ですか？ <ruby>先生<rt>せんせい</rt></ruby>ですか？"], "worker": ["<ruby>銀行員<rt>ぎんこういん</rt></ruby>ですか？ <ruby>公務員<rt>こうむいん</rt></ruby>ですか？ <ruby>会社員<rt>かいしゃいん</rt></ruby>ですか？", "お<ruby>父<rt>とう</rt></ruby>さんの お<ruby>仕事<rt>しごと</rt></ruby>は <ruby>何<rt>なん</rt></ruby>ですか？", "ご<ruby>両親<rt>りょうしん</rt></ruby>も <ruby>会社員<rt>かいしゃいん</rt></ruby>ですか？", "<ruby>弟<rt>おとうと</rt></ruby>さんや <ruby>妹<rt>いもうと</rt></ruby>さんも <ruby>会社員<rt>かいしゃいん</rt></ruby>ですか？"], "life": ["ご<ruby>家族<rt>かぞく</rt></ruby>は <ruby>会社員<rt>かいしゃいん</rt></ruby>ですか？ <ruby>先生<rt>せんせい</rt></ruby>ですか？", "ご<ruby>両親<rt>りょうしん</rt></ruby>の お<ruby>仕事<rt>しごと</rt></ruby>は <ruby>何<rt>なん</rt></ruby>ですか？", "いとこも <ruby>日本語<rt>にほんご</rt></ruby>の <ruby>学生<rt>がくせい</rt></ruby>ですか？", "お<ruby>兄<rt>にい</rt></ruby>さんや お<ruby>姉<rt>ねえ</rt></ruby>さんの お<ruby>仕事<rt>しごと</rt></ruby>は <ruby>何<rt>なん</rt></ruby>ですか？"], "travel": ["お<ruby>兄<rt>にい</rt></ruby>さんや お<ruby>姉<rt>ねえ</rt></ruby>さんも <ruby>留学生<rt>りゅうがくせい</rt></ruby>ですか？", "ご<ruby>両親<rt>りょうしん</rt></ruby>も <ruby>日本語<rt>にほんご</rt></ruby>の <ruby>学生<rt>がくせい</rt></ruby>ですか？", "それは お<ruby>父<rt>とう</rt></ruby>さんの <ruby>時計<rt>とけい</rt></ruby>ですか？", "いとこも <ruby>東京<rt>とうきょう</rt></ruby>の <ruby>学校<rt>がっこう</rt></ruby>の <ruby>学生<rt>がくせい</rt></ruby>ですか？"]}, "japan_scene": {"badge": {"en": "Scene: Chatting About Family & Work with a Friend"}, "lines": [{"spk": "田中", "cls": "spk-tanaka", "jp": "<ruby>鈴木<rt>すずき</rt></ruby>さんの お<ruby>兄<rt>にい</rt></ruby>さんの お<ruby>仕事<rt>しごと</rt></ruby>は <ruby>何<rt>なん</rt></ruby>ですか？", "tr": {"en": "What is your older brother's job, Suzuki?"}}, {"spk": "鈴木", "cls": "spk-suzuki", "jp": "わたしの <ruby>兄<rt>あに</rt></ruby>は <ruby>看護師<rt>かんごし</rt></ruby>です。<ruby>病院<rt>びょういん</rt></ruby>の <ruby>看護師<rt>かんごし</rt></ruby>です。", "tr": {"en": "My older brother is a nurse. He is a hospital nurse."}}, {"spk": "田中", "cls": "spk-tanaka", "jp": "そうですか！お<ruby>父<rt>とう</rt></ruby>さんも <ruby>病院<rt>びょういん</rt></ruby>の <ruby>医者<rt>いしゃ</rt></ruby>ですか？", "tr": {"en": "I see! Is your father also a doctor at a hospital?"}}, {"spk": "鈴木", "cls": "spk-suzuki", "jp": "いいえ、<ruby>父<rt>ちち</rt></ruby>は <ruby>銀行員<rt>ぎんこういん</rt></ruby>です。<ruby>母<rt>はは</rt></ruby>は <ruby>高校<rt>こうこう</rt></ruby>の <ruby>先生<rt>せんせい</rt></ruby>です。", "tr": {"en": "No, my father is a bank employee. My mother is a high school teacher."}}], "situation_name": {"en": "Situation 02: Talking About Family & Work"}, "situation_desc": {"en": "Practice sharing about your family, school, and workplace naturally in conversation (coming soon)."}}, "personas_speak": {"student": ["どこの学校の学生ですか？", "お兄さんやお姉さんも学生ですか？", "お父さんのお仕事はなんですか？", "お母さんも会社員ですか？先生ですか？"], "worker": ["銀行員ですか？公務員ですか？会社員ですか？", "お父さんのお仕事はなんですか？", "ご両親も会社員ですか？", "弟さんや妹さんも会社員ですか？"], "life": ["ご家族は会社員ですか？先生ですか？", "ご両親のお仕事はなんですか？", "いとこも日本語の学生ですか？", "お兄さんやお姉さんのお仕事はなんですか？"], "travel": ["お兄さんやお姉さんも留学生ですか？", "ご両親も日本語の学生ですか？", "それはお父さんの時計ですか？", "いとこも東京の学校の学生ですか？"]}};
 const R2_AUDIO_MAP = {"どこの学校の学生ですか？": "b047303fb6b742fd_24", "お兄さんやお姉さんも学生ですか？": "1e35f136d15dc89f_30", "お父さんのお仕事はなんですか？": "7f7a7ca5d84678fa_2d", "お母さんも会社員ですか？先生ですか？": "3d505737dcb54a0f_36", "銀行員ですか？公務員ですか？会社員ですか？": "6c6a9365029331cb_3f", "ご両親も会社員ですか？": "f90fcb66b34da8fa_21", "弟さんや妹さんも会社員ですか？": "52cca0979ad467da_2d", "ご家族は会社員ですか？先生ですか？": "c32afdab03e0710b_33", "ご両親のお仕事はなんですか？": "4f84a6826c11f5a5_2a", "いとこも日本語の学生ですか？": "ba2ce8140b626202_2a", "お兄さんやお姉さんのお仕事はなんですか？": "d45a64aaf06856aa_3c", "お兄さんやお姉さんも留学生ですか？": "d7e80a85eabe7290_33", "ご両親も日本語の学生ですか？": "95e85cf4062d7c6e_2a", "それはお父さんの時計ですか？": "01668a7723c893fc_2a", "いとこも東京の学校の学生ですか？": "b761f66f9ffdc87d_30", "わたしは東京大学の学生です。": "185de111939532e1_2a", "田中さんはさくら病院の医者です。": "455dc11795f52b80_30", "わたしの父は銀行員です。母も銀行員です。": "24f268b968e88c18_3c", "鈴木さんのお兄さんも公務員ですか？": "72e629c81e9a9f62_33", "わたしの父は会社員です。": "f32a4d6378b565b8_24", "わたしの母も会社員です。": "9e393b984eb7f8d3_24", "鈴木さんは日本語学校の学生です。": "4965dda2a4e02dca_30", "あなたも留学生ですか？": "0aa23e7408365af9_21", "わたしの姉は看護師です。": "14646fddbcd6ea16_24", "弟さんも大学生ですか？": "56e08b8ba96bfe94_21", "鈴木さんのお兄さんのお仕事はなんですか？": "60037f524d0a5989_3c", "わたしの兄は看護師です。病院の看護師です。": "231e020d58b71a99_3f", "そうですか！お父さんも病院の医者ですか？": "f4918f7809ae4957_3c", "いいえ、父は銀行員です。母は高校の先生です。": "26edfa2d111fb406_42"};
 const SPK_I18N = { "田中": "Tanaka", "鈴木": "Suzuki", "店員": "Staff" };
@@ -1431,7 +1563,11 @@ function tr(obj, lang) {
 let curStep = 1;
 function showStep(n) {
   const prevStep = curStep;
-  curStep = Number(n) || 1;
+  let nextStep = Number(n) || 1;
+  if (nextStep === 6 && typeof isHomeworkUnlocked === 'function' && !isHomeworkUnlocked()) {
+    nextStep = 1;
+  }
+  curStep = nextStep;
   document.querySelectorAll('.step-node').forEach(b => b.classList.toggle('active', Number(b.dataset.step) === curStep));
   document.querySelectorAll('.step-panel').forEach(p => p.classList.toggle('active', Number(p.dataset.stepPanel) === curStep));
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2349,7 +2485,7 @@ function initUI() {
   document.getElementById('ui-goal-main').textContent = tr(LESSON_DATA.goal, 'en');
   document.getElementById('ui-illust-cap').textContent = tr(LESSON_DATA.illust_caption, 'en');
 
-  for (let i = 1; i <= 5; i++) document.getElementById('tab-' + i).textContent = u.tabs[i - 1];
+  for (let i = 1; i <= 6; i++) { const el = document.getElementById('tab-' + i); if (el && u.tabs[i - 1]) el.textContent = u.tabs[i - 1]; }
   document.getElementById('ui-sec1').textContent = u.sec1;
   document.getElementById('ui-vd-head').textContent = tr(LESSON_DATA.diagram_head, 'en');
   document.getElementById('ui-pitfall-head').textContent = u.pitfallHead;
@@ -2429,51 +2565,488 @@ function openFcModal() {
 }
 function closeModals() { document.querySelectorAll('.modal-bg').forEach(m => m.classList.remove('open')); }
 
-/* ===== 先生と授業している生徒向け：テキスト連動・宿題出題＆提出＆先生🟢通知エンジン ===== */
-const STAGE1_HW_PROMPTS = {
-  1: { ja: '自分の名前・職業・出身国（または友達の紹介）を「〜は〜です / じゃありません」で3文書いて提出しよう！', en: 'Write 3 sentences introducing your name, job, and country using 〜は〜です / じゃありません.' },
-  2: { ja: '家族や友達の職業・所属を「の・も」を使って3文書いて提出しよう！（例：わたしの父は銀行員です。母も銀行員です。）', en: 'Write 3 sentences about your family or friends using の and も.' },
-  3: { ja: '机の上やかばんの中のモノを「これ・それ・あれ / この・その・あの」で3文書いて提出しよう！', en: 'Write 3 sentences about items on your desk or in your bag using これ/それ/あれ or この/その/あの.' },
-  4: { ja: '好きな場所やお店について「ここ・そこ・あそこ / どこ」を使って3文書いて提出しよう！', en: 'Write 3 sentences about your favorite places or shops using ここ/そこ/あそこ and どこ.' },
-  5: { ja: '自分の町にある場所や、家族・ペットのことを「〜に〜があります / います」で3文書いて提出しよう！', en: 'Write 3 sentences about your town, family, or pets using 〜に〜があります / います.' },
-  6: { ja: '部屋の中や駅の周りを、位置の言葉（上・下・中・隣・間など）を使って3文書いて提出しよう！', en: 'Write 3 sentences describing your room or neighborhood using position words (上・下・中・隣・間).' }
+/* ===== 先生と授業している生徒向け：STEP 6 Homework（Part A自動採点 / Part B・Cトライしよう！）＆先生🟢通知エンジン ===== */
+const STAGE1_HW_PACKS = {
+  1: {
+    promptJa: '自分の名前・職業・出身国（または友達の紹介）を「〜は〜です / じゃありません」で書いてみよう！（1文だけでもOK！）',
+    promptEn: 'Try writing 1–3 sentences about your name, job, or country using 〜は〜です / じゃありません. Even 1 sentence is great!',
+    guides: [
+      'わたしは [名前] です。[職業] です。',
+      'わたしは 学生じゃありません。[職業] です。',
+      '[友達]さんは [国]人 です。'
+    ],
+    quiz: [
+      {
+        type: 'choice',
+        qHtml: 'わたし（　）<ruby>会社員<rt>かいしゃいん</rt></ruby>です。',
+        hintEn: 'I am a company employee.',
+        options: ['は', 'の', 'を'],
+        answer: 'は',
+        exp: 'トピック（主語）を表す助詞は「は」を使います。'
+      },
+      {
+        type: 'choice',
+        qHtml: '<ruby>田中<rt>たなか</rt></ruby>さんは<ruby>学生<rt>がくせい</rt></ruby>ですか？ — いいえ、<ruby>学生<rt>がくせい</rt></ruby>（　）。',
+        hintEn: 'No, I am not a student.',
+        options: ['です', 'じゃありません', 'ですか'],
+        answer: 'じゃありません',
+        exp: '「いいえ」の後ろの否定は「〜じゃありません」です。'
+      },
+      {
+        type: 'choice',
+        qHtml: '<ruby>鈴木<rt>すずき</rt></ruby>さんは（　）ですか？ — はい、<ruby>看護師<rt>かんごし</rt></ruby>です。',
+        hintEn: 'Is Suzuki-san a nurse? — Yes, a nurse.',
+        options: ['だれ', '看護師', 'どこ'],
+        answer: '看護師',
+        exp: '「はい、看護師です」と答えているので、職業を確認する質問です。'
+      },
+      {
+        type: 'order',
+        qHtml: '語順を並べ替えよう！',
+        hintEn: 'I am not a teacher.',
+        chips: ['先生', 'わたしは', 'じゃありません。'],
+        answer: ['わたしは', '先生', 'じゃありません。'],
+        exp: '日本語は「わたしは ＋ 先生 ＋ じゃありません。」の語順です。'
+      }
+    ]
+  },
+  2: {
+    promptJa: '家族や友達の職業・所属を「の・も」を使って書いてみよう！（1文だけでもOK！）',
+    promptEn: 'Try writing 1–3 sentences about your family or friends using の and も. Even 1 sentence is great!',
+    guides: [
+      'わたしの 父は [職業] です。',
+      'わたしの 母も [職業] です。',
+      'わたしは [会社/学校] の [職業/学生] です。'
+    ],
+    quiz: [
+      {
+        type: 'choice',
+        qHtml: 'わたしの<ruby>父<rt>ちち</rt></ruby>は<ruby>銀行員<rt>ぎんこういん</rt></ruby>です。<ruby>母<rt>はは</rt></ruby>（　）<ruby>銀行員<rt>ぎんこういん</rt></ruby>です。',
+        hintEn: 'My father is a banker. My mother is also a banker.',
+        options: ['の', 'も', 'は'],
+        answer: 'も',
+        exp: '「〜も同じく（also）」は「は」の代わりに「も」を使います。'
+      },
+      {
+        type: 'choice',
+        qHtml: 'わたしは さくら<ruby>病院<rt>びょういん</rt></ruby>（　）<ruby>看護師<rt>かんごし</rt></ruby>です。',
+        hintEn: 'I am a nurse at Sakura Hospital.',
+        options: ['の', 'も', 'か'],
+        answer: 'の',
+        exp: '所属は「場所・機関 ＋ の ＋ 職業（さくら病院の看護師）」で表します。'
+      },
+      {
+        type: 'choice',
+        qHtml: '（<ruby>相手<rt>あいて</rt></ruby>の<ruby>家族<rt>かぞく</rt></ruby>に聞くとき）<ruby>鈴木<rt>すずき</rt></ruby>さんの（　）は<ruby>先生<rt>せんせい</rt></ruby>ですか？',
+        hintEn: 'Is Suzuki-san’s father a teacher?',
+        options: ['父', 'お父さん', '母'],
+        answer: 'お父さん',
+        exp: '相手の家族には丁寧な呼び方「お父さん」を使います。'
+      },
+      {
+        type: 'order',
+        qHtml: '語順を並べ替えよう！',
+        hintEn: 'My older brother is a university student.',
+        chips: ['兄は', 'です。', 'わたしの', '大学生'],
+        answer: ['わたしの', '兄は', '大学生', 'です。'],
+        exp: '「わたしの ＋ 兄は ＋ 大学生 ＋ です。」の順番です。'
+      }
+    ]
+  },
+  3: {
+    promptJa: '机の上やかばんの中のモノを「これ・それ・あれ / この・その・あの」で書いてみよう！（1文だけでもOK！）',
+    promptEn: 'Try writing 1–3 sentences about items on your desk or in your bag using これ/それ/あれ or この/その/あの.',
+    guides: [
+      'これは わたしの [モノ] です。',
+      'この [モノ] は [国] のです。',
+      'あの [モノ] は [人] のですか？'
+    ],
+    quiz: [
+      {
+        type: 'choice',
+        qHtml: '（自分の手元にあるモノを指して）（　）はわたしの<ruby>手帳<rt>てちょう</rt></ruby>です。',
+        hintEn: 'This is my notebook.',
+        options: ['これ', 'それ', 'あれ'],
+        answer: 'これ',
+        exp: '話し手（自分）の近くにあるモノは「これ」を使います。'
+      },
+      {
+        type: 'choice',
+        qHtml: '（　）かばんは<ruby>田中<rt>たなか</rt></ruby>さんのです。',
+        hintEn: 'This bag is Tanaka-san’s.',
+        options: ['これ', 'この', 'ここ'],
+        answer: 'この',
+        exp: '後ろに名詞（かばん）が続くときは「この・その・あの」を使います。'
+      },
+      {
+        type: 'choice',
+        qHtml: 'それは（　）ですか？ — にほんのかさです。',
+        hintEn: 'What is that? — It is a Japanese umbrella.',
+        options: ['なん', 'だれ', 'どこ'],
+        answer: 'なん',
+        exp: 'モノが何か聞くときは「なんですか？」を使います。'
+      },
+      {
+        type: 'order',
+        qHtml: '語順を並べ替えよう！',
+        hintEn: 'That umbrella over there is mine.',
+        chips: ['わたしの', 'かさは', 'あの', 'です。'],
+        answer: ['あの', 'かさは', 'わたしの', 'です。'],
+        exp: '「あの ＋ かさは ＋ わたしの ＋ です。」の順番です。'
+      }
+    ]
+  },
+  4: {
+    promptJa: '好きな場所やお店について「ここ・そこ・あそこ / どこ」を使って書いてみよう！（1文だけでもOK！）',
+    promptEn: 'Try writing 1–3 sentences about places or shops using ここ/そこ/あそこ and どこ.',
+    guides: [
+      '[場所] は あそこです。',
+      'すみません、[場所] は どこですか？',
+      '[お店] は [階/ちか] です。'
+    ],
+    quiz: [
+      {
+        type: 'choice',
+        qHtml: 'すみません、トイレは（　）ですか？ — あそこです。',
+        hintEn: 'Excuse me, where is the restroom?',
+        options: ['なに', 'だれ', 'どこ'],
+        answer: 'どこ',
+        exp: '場所をたずねるときは疑問詞「どこ」を使います。'
+      },
+      {
+        type: 'choice',
+        qHtml: '（<ruby>相手<rt>あいて</rt></ruby>のすぐ近くを指して）くつのうりばは（　）です。',
+        hintEn: 'The shoe department is right there (near you).',
+        options: ['ここ', 'そこ', 'あそこ'],
+        answer: 'そこ',
+        exp: '聞き手（相手）の近くにある場所は「そこ」を使います。'
+      },
+      {
+        type: 'choice',
+        qHtml: '（丁寧な案内）エレベーターは（　）です。',
+        hintEn: 'The elevator is over there (polite).',
+        options: ['あちら', 'あれ', 'あの'],
+        answer: 'あちら',
+        exp: 'お店などの丁寧な案内では「あそこ → あちら」を使います。'
+      },
+      {
+        type: 'order',
+        qHtml: '語順を並べ替えよう！',
+        hintEn: 'Where is the shoe department?',
+        chips: ['どこ', 'うりばは', 'くつの', 'ですか？'],
+        answer: ['くつの', 'うりばは', 'どこ', 'ですか？'],
+        exp: '「くつの ＋ うりばは ＋ どこ ＋ ですか？」の語順です。'
+      }
+    ]
+  },
+  5: {
+    promptJa: '自分の町にある場所や、家族・ペットのことを「〜に〜があります / います」で書いてみよう！（1文だけでもOK！）',
+    promptEn: 'Try writing 1–3 sentences about your town, family, or pets using 〜に〜があります / います.',
+    guides: [
+      'わたしの町に [場所] が あります。',
+      'わたしは [家族/ペット] が います。',
+      'この町に [場所A] や [場所B] が あります。'
+    ],
+    quiz: [
+      {
+        type: 'choice',
+        qHtml: 'この<ruby>町<rt>まち</rt></ruby>にスーパーが（　）。',
+        hintEn: 'There is a supermarket in this town.',
+        options: ['あります', 'います', 'です'],
+        answer: 'あります',
+        exp: '建物やモノ（動かないもの）の存在は「あります」を使います。'
+      },
+      {
+        type: 'choice',
+        qHtml: 'わたしは<ruby>姉<rt>あね</rt></ruby>がひとり（　）。',
+        hintEn: 'I have one older sister.',
+        options: ['あります', 'います', 'じゃありません'],
+        answer: 'います',
+        exp: '人や動物（生き物）の存在には「います」を使います。'
+      },
+      {
+        type: 'choice',
+        qHtml: 'この<ruby>町<rt>まち</rt></ruby>には<ruby>公園<rt>こうえん</rt></ruby>（　）<ruby>図書館<rt>としょかん</rt></ruby>があります。',
+        hintEn: 'There are places like a park and a library in this town.',
+        options: ['を', 'や', 'は'],
+        answer: 'や',
+        exp: '例をいくつか挙げるときは「〜や〜（and so on）」を使います。'
+      },
+      {
+        type: 'order',
+        qHtml: '語順を並べ替えよう！',
+        hintEn: 'There is a bank and a post office over there.',
+        chips: ['郵便局が', 'あそこに', 'あります。', '銀行と'],
+        answer: ['あそこに', '銀行と', '郵便局が', 'あります。'],
+        exp: '「（場所）に ＋ （モノ）が ＋ あります。」の語順です。'
+      }
+    ]
+  },
+  6: {
+    promptJa: '部屋の中や駅の周りを、位置の言葉（上・下・中・隣・間など）を使って書いてみよう！（1文だけでもOK！）',
+    promptEn: 'Try writing 1–3 sentences describing your room or neighborhood using position words (上・下・中・隣・間).',
+    guides: [
+      '[場所] は [駅] の となりに あります。',
+      '[モノ] は つくえの うえに あります。',
+      '[場所] は [A] と [B] の あいだに あります。'
+    ],
+    quiz: [
+      {
+        type: 'choice',
+        qHtml: '<ruby>図書館<rt>としょかん</rt></ruby>は<ruby>駅<rt>えき</rt></ruby>の（　）にあります。',
+        hintEn: 'The library is next to the station.',
+        options: ['となり', 'なか', 'うえ'],
+        answer: 'となり',
+        exp: '「next to」は「となり」です。'
+      },
+      {
+        type: 'choice',
+        qHtml: '<ruby>郵便局<rt>ゆうびんきょく</rt></ruby>は<ruby>銀行<rt>ぎんこう</rt></ruby>（　）スーパーのあいだにあります。',
+        hintEn: 'The post office is between the bank and the supermarket.',
+        options: ['の', 'と', 'に'],
+        answer: 'と',
+        exp: '「A と B のあいだ」は「と」でつなぎます。'
+      },
+      {
+        type: 'choice',
+        qHtml: 'つくえのうえにパソコンが（　）。',
+        hintEn: 'There is a computer on the desk.',
+        options: ['います', 'あります', 'です'],
+        answer: 'あります',
+        exp: 'パソコンはモノなので「あります」を使います。'
+      },
+      {
+        type: 'order',
+        qHtml: '語順を並べ替えよう！',
+        hintEn: 'The cat is under the table.',
+        chips: ['ねこが', 'テーブルの', 'います。', 'したに'],
+        answer: ['テーブルの', 'したに', 'ねこが', 'います。'],
+        exp: '「テーブルの ＋ したに ＋ ねこが ＋ います。」（動物なので「います」）です。'
+      }
+    ]
+  }
 };
+
 let hwDraftPhotoDataUrl = '';
-function getLessonHwMeta() {
-  const num = Number(LESSON_DATA.num || 1);
-  const p = STAGE1_HW_PROMPTS[num] || STAGE1_HW_PROMPTS[1];
-  return {
-    id: 'hw_textbook_Stage1-Lesson' + num,
-    lessonId: '1-' + num,
-    lessonUrl: '01_Stage1/Stage1-Lesson' + num + '.html?step=5&hw=1',
-    title: 'Stage 1 - Lesson ' + num + ' 宿題：' + tr(LESSON_DATA.subtitle, 'ja'),
-    prompt: p.ja,
-    promptEn: p.en
-  };
-}
-function escHwHtml(s) {
-  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-}
-function renderLessonHomeworkBox() {
-  const box = document.getElementById('lesson-hw-card');
-  if (!box) return;
+let hwActiveStudentKey = '';
+let hwState = {
+  selections: {},
+  orderSlots: {},
+  checked: false,
+  score: null,
+  wrongSummary: [],
+  draftText: '',
+  readAloudDone: false
+};
+let hwAloudSequenceTimer = null;
+
+function isHomeworkUnlocked() {
   const auth = window.AppAuth;
-  if (!auth) { box.style.display = 'none'; return; }
+  if (!auth) return false;
   const isTeacher = typeof auth.isTeacher === 'function' && auth.isTeacher();
   const st = auth.currentStudent || null;
   const sid = (st && st.id && st.id !== 'haku' && st.id !== 'admin') ? String(st.id) : '';
-  // 未ログイン一般閲覧者には非表示（授業生徒または先生モードのみ表示）
-  if (!isTeacher && !sid) { box.style.display = 'none'; return; }
+  return !!(isTeacher || sid);
+}
+
+function syncStep6Visibility() {
+  const unlocked = isHomeworkUnlocked();
+  const node6 = document.getElementById('step-node-6');
+  const roadmap = document.querySelector('.step-roadmap');
+  if (node6) node6.style.display = unlocked ? '' : 'none';
+  if (roadmap) roadmap.classList.toggle('has-hw-step', unlocked);
+  if (!unlocked && curStep === 6) {
+    showStep(1);
+  }
+}
+
+function getLessonHwPack() {
+  const num = Number(LESSON_DATA.num || 1);
+  return STAGE1_HW_PACKS[num] || STAGE1_HW_PACKS[1];
+}
+
+function getLessonHwMeta() {
+  const num = Number(LESSON_DATA.num || 1);
+  const pack = getLessonHwPack();
+  return {
+    id: 'hw_textbook_Stage1-Lesson' + num,
+    lessonId: '1-' + num,
+    lessonUrl: '01_Stage1/Stage1-Lesson' + num + '.html?step=6&hw=1',
+    title: 'Stage 1 - Lesson ' + num + ' 宿題：' + tr(LESSON_DATA.subtitle, 'ja'),
+    prompt: pack.promptJa,
+    promptEn: pack.promptEn
+  };
+}
+
+function escHwHtml(s) {
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function getStep5AloudLines() {
+  const rows = document.querySelectorAll('#japan-chat-lines .chat-row');
+  const list = [];
+  rows.forEach(r => {
+    const jpEl = r.querySelector('.chat-jp');
+    const enEl = r.querySelector('.trans-line');
+    const btn = r.querySelector('.audio-btn');
+    const speak = btn ? (btn.dataset.speak || '') : '';
+    if (jpEl && speak) {
+      list.push({ jpHtml: jpEl.innerHTML, en: enEl ? enEl.textContent : '', speak });
+    }
+  });
+  return list;
+}
+
+function hydrateHwStateFromRecord(studentKey, rec) {
+  if (hwActiveStudentKey === studentKey) return;
+  hwActiveStudentKey = studentKey;
+  hwDraftPhotoDataUrl = '';
+  const savedAns = (rec && rec.quizAnswers && typeof rec.quizAnswers === 'object') ? rec.quizAnswers : null;
+  hwState = {
+    selections: (savedAns && savedAns.selections) ? { ...savedAns.selections } : {},
+    orderSlots: (savedAns && savedAns.orderSlots) ? JSON.parse(JSON.stringify(savedAns.orderSlots)) : {},
+    checked: !!(rec && rec.quizScore !== null && rec.quizScore !== undefined),
+    score: (rec && rec.quizScore !== null && rec.quizScore !== undefined) ? Number(rec.quizScore) : null,
+    wrongSummary: (rec && Array.isArray(rec.quizWrongSummary)) ? rec.quizWrongSummary.slice() : [],
+    draftText: (rec && rec.studentAnswer) ? String(rec.studentAnswer) : '',
+    readAloudDone: !!(rec && rec.readAloudDone)
+  };
+}
+
+function preserveHwDraftText() {
+  const ta = document.getElementById('hw-student-answer');
+  if (ta) hwState.draftText = ta.value;
+}
+
+function selectHwChoice(qIdx, val) {
+  preserveHwDraftText();
+  hwState.selections[qIdx] = val;
+  hwState.checked = false;
+  renderLessonHomeworkBox();
+}
+
+function pickHwOrderChip(qIdx, chipIdx) {
+  preserveHwDraftText();
+  const arr = Array.isArray(hwState.orderSlots[qIdx]) ? hwState.orderSlots[qIdx].slice() : [];
+  if (arr.includes(chipIdx)) return;
+  arr.push(chipIdx);
+  hwState.orderSlots[qIdx] = arr;
+  hwState.checked = false;
+  renderLessonHomeworkBox();
+}
+
+function removeHwOrderChip(qIdx, slotPos) {
+  preserveHwDraftText();
+  const arr = Array.isArray(hwState.orderSlots[qIdx]) ? hwState.orderSlots[qIdx].slice() : [];
+  arr.splice(slotPos, 1);
+  hwState.orderSlots[qIdx] = arr;
+  hwState.checked = false;
+  renderLessonHomeworkBox();
+}
+
+function resetHwOrderQuestion(qIdx) {
+  preserveHwDraftText();
+  hwState.orderSlots[qIdx] = [];
+  hwState.checked = false;
+  renderLessonHomeworkBox();
+}
+
+function gradeHwQuiz(silent) {
+  preserveHwDraftText();
+  const pack = getLessonHwPack();
+  let score = 0;
+  const wrongSummary = [];
+  pack.quiz.forEach((q, idx) => {
+    if (q.type === 'choice') {
+      const picked = hwState.selections[idx] || '';
+      if (picked === q.answer) score++;
+      else wrongSummary.push('Q' + (idx + 1) + ': ' + q.answer);
+    } else if (q.type === 'order') {
+      const idxs = Array.isArray(hwState.orderSlots[idx]) ? hwState.orderSlots[idx] : [];
+      const built = idxs.map(ci => q.chips[ci]).join('');
+      const target = q.answer.join('');
+      if (built === target) score++;
+      else wrongSummary.push('Q' + (idx + 1) + ': ' + target);
+    }
+  });
+  hwState.checked = true;
+  hwState.score = score;
+  hwState.wrongSummary = wrongSummary;
+  if (!silent) renderLessonHomeworkBox();
+  return { score, total: pack.quiz.length, wrongSummary };
+}
+
+function hasAnyHwQuizAttempt() {
+  const pack = getLessonHwPack();
+  return pack.quiz.some((q, idx) => {
+    if (q.type === 'choice') return !!hwState.selections[idx];
+    if (q.type === 'order') return Array.isArray(hwState.orderSlots[idx]) && hwState.orderSlots[idx].length > 0;
+    return false;
+  });
+}
+
+function insertHwGuideTemplate(text) {
+  const ta = document.getElementById('hw-student-answer');
+  if (!ta) return;
+  const cur = ta.value.trim();
+  ta.value = cur ? (cur + '\n' + text) : text;
+  hwState.draftText = ta.value;
+  ta.focus();
+}
+
+function toggleHwReadAloud(checked) {
+  preserveHwDraftText();
+  hwState.readAloudDone = !!checked;
+  renderLessonHomeworkBox();
+}
+
+function playAllHwAloudLines() {
+  const lines = getStep5AloudLines();
+  if (!lines.length) return;
+  if (hwAloudSequenceTimer) { clearTimeout(hwAloudSequenceTimer); hwAloudSequenceTimer = null; }
+  let i = 0;
+  function playNext() {
+    if (i >= lines.length) return;
+    const text = lines[i].speak;
+    const hash = R2_AUDIO_MAP[text];
+    if (currentAudio) { try { currentAudio.pause(); currentAudio.currentTime = 0; } catch(e) {} }
+    if (hash) {
+      const audio = new Audio(R2_BASE + '/tts/' + hash + '.mp3');
+      currentAudio = audio;
+      audio.onended = () => { i++; hwAloudSequenceTimer = setTimeout(playNext, 420); };
+      audio.onerror = () => { i++; hwAloudSequenceTimer = setTimeout(playNext, 300); };
+      audio.play().catch(() => {});
+    } else {
+      playOfficialTts(text);
+    }
+  }
+  playNext();
+}
+
+function renderLessonHomeworkBox() {
+  syncStep6Visibility();
+  const box = document.getElementById('lesson-hw-card');
+  if (!box) return;
+  const auth = window.AppAuth;
+  if (!auth || !isHomeworkUnlocked()) {
+    box.style.display = 'none';
+    return;
+  }
+  const isTeacher = typeof auth.isTeacher === 'function' && auth.isTeacher();
+  const st = auth.currentStudent || null;
+  const sid = (st && st.id && st.id !== 'haku' && st.id !== 'admin') ? String(st.id) : '';
   box.style.display = 'block';
 
   const meta = getLessonHwMeta();
+  const pack = getLessonHwPack();
   const hwSummary = sid && typeof auth.getCurrentHomeworkForStudent === 'function'
     ? auth.getCurrentHomeworkForStudent(sid) : { allList: [] };
   const rec = (hwSummary.allList || []).find(h => h && h.id === meta.id) || null;
+  hydrateHwStateFromRecord((sid || 'teacher_none') + ':' + meta.id + ':' + (rec ? (rec.updatedAt || '') : ''), rec);
+
   const isAssignedCurrent = !!(rec && !rec.completed && rec.isCurrentHomework);
   const isSubmitted = !!(rec && rec.completed);
   const isChecked = !!(rec && rec.completed && rec.teacherChecked);
-  const savedAnswer = (rec && rec.studentAnswer) ? rec.studentAnswer : '';
   const savedPhoto = hwDraftPhotoDataUrl || (rec && rec.photoDataUrl ? rec.photoDataUrl : '');
 
   let pillHtml = '';
@@ -2484,11 +3057,14 @@ function renderLessonHomeworkBox() {
   let teacherBarHtml = '';
   if (isTeacher) {
     if (!sid) {
-      teacherBarHtml = `<div class="hw-teacher-bar"><span>👩‍🏫 上の先生バーから生徒を選ぶと、この課を「今回の宿題」に設定＆提出確認できます。</span></div>`;
+      teacherBarHtml = `<div class="hw-teacher-bar"><span>👩‍🏫 生徒を選択すると、この課を「今回の宿題」に設定＆提出確認できます。</span></div>`;
     } else {
+      const scoreTag = (rec && rec.quizScore !== null && rec.quizScore !== undefined && rec.quizTotal)
+        ? ` ｜ Part A: <strong>${rec.quizScore}/${rec.quizTotal}</strong>` : '';
+      const aloudTag = (rec && rec.readAloudDone) ? ' ｜ Part C: <strong>音読OK</strong>' : '';
       teacherBarHtml = `
         <div class="hw-teacher-bar">
-          <span>👩‍🏫 対象生徒：<strong>${escHwHtml(st.name)} (${escHwHtml(sid)})</strong></span>
+          <span>👩‍🏫 対象生徒：<strong>${escHwHtml(st.name)} (${escHwHtml(sid)})</strong>${scoreTag}${aloudTag}</span>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button type="button" id="btn-assign-this-hw" class="hw-btn-sub" onclick="assignThisLessonHomework()">
               ${isAssignedCurrent ? '✅ 今回の宿題に設定中' : '📌 この課を「今回の宿題」に設定'}
@@ -2498,12 +3074,102 @@ function renderLessonHomeworkBox() {
     }
   }
 
+  // Part A: Quick Quiz (4 questions)
+  const quizItemsHtml = pack.quiz.map((q, idx) => {
+    let itemCls = 'hw-quiz-item';
+    let fbHtml = '';
+    let bodyHtml = '';
+    if (q.type === 'choice') {
+      const picked = hwState.selections[idx] || '';
+      const isOk = hwState.checked && picked === q.answer;
+      const isNg = hwState.checked && picked !== q.answer;
+      if (isOk) itemCls += ' is-correct';
+      if (isNg) itemCls += ' is-wrong';
+      bodyHtml = `<div class="hw-opt-row">` + q.options.map(opt => {
+        let cls = 'hw-opt-btn';
+        if (picked === opt) cls += ' selected';
+        if (hwState.checked && opt === q.answer) cls += ' is-right-ans';
+        else if (hwState.checked && picked === opt && opt !== q.answer) cls += ' is-wrong-pick';
+        const safeOpt = opt.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        return `<button type="button" class="${cls}" onclick="selectHwChoice(${idx}, '${safeOpt}')">${escHwHtml(opt)}</button>`;
+      }).join('') + `</div>`;
+      if (hwState.checked) {
+        fbHtml = isOk
+          ? `<div class="hw-q-fb ok">✓ 正解！ ${escHwHtml(q.exp)}</div>`
+          : `<div class="hw-q-fb ng">✕ 正解は「${escHwHtml(q.answer)}」です。${escHwHtml(q.exp)}</div>`;
+      }
+    } else if (q.type === 'order') {
+      const slotIdxs = Array.isArray(hwState.orderSlots[idx]) ? hwState.orderSlots[idx] : [];
+      const built = slotIdxs.map(ci => q.chips[ci]).join('');
+      const target = q.answer.join('');
+      const isOk = hwState.checked && built === target;
+      const isNg = hwState.checked && built !== target;
+      if (isOk) itemCls += ' is-correct';
+      if (isNg) itemCls += ' is-wrong';
+      const slotChipsHtml = slotIdxs.length
+        ? slotIdxs.map((ci, pos) => `<button type="button" class="hw-order-chip in-slot" onclick="removeHwOrderChip(${idx}, ${pos})" title="Tap to remove">${escHwHtml(q.chips[ci])}</button>`).join('')
+        : `<span class="hw-order-placeholder">下の単語をタップして並べよう / Tap words below to build the sentence</span>`;
+      const bankChipsHtml = q.chips.map((ch, ci) => {
+        const used = slotIdxs.includes(ci);
+        return `<button type="button" class="hw-order-chip${used ? ' used' : ''}" onclick="pickHwOrderChip(${idx}, ${ci})">${escHwHtml(ch)}</button>`;
+      }).join('');
+      bodyHtml = `
+        <div class="hw-order-slot">${slotChipsHtml}</div>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+          <div class="hw-opt-row">${bankChipsHtml}</div>
+          ${slotIdxs.length ? `<button type="button" class="hw-btn-sub" style="padding:5px 11px; font-size:0.74rem;" onclick="resetHwOrderQuestion(${idx})">やり直す / Reset</button>` : ''}
+        </div>`;
+      if (hwState.checked) {
+        fbHtml = isOk
+          ? `<div class="hw-q-fb ok">✓ 正解！「${escHwHtml(target)}」 ${escHwHtml(q.exp)}</div>`
+          : `<div class="hw-q-fb ng">✕ 正解：「${escHwHtml(target)}」 ${escHwHtml(q.exp)}</div>`;
+      }
+    }
+    return `
+      <div class="${itemCls}">
+        <div class="hw-q-head"><span class="hw-q-num">Q${idx + 1}</span>${q.qHtml}</div>
+        <div class="hw-q-hint">${escHwHtml(q.hintEn)}</div>
+        ${bodyHtml}
+        ${fbHtml}
+      </div>`;
+  }).join('');
+
+  const scorePillHtml = hwState.checked
+    ? `<span class="hw-score-pill${hwState.score === pack.quiz.length ? ' perfect' : ''}">
+        ${hwState.score === pack.quiz.length ? '🎉' : '📊'} スコア：${hwState.score} / ${pack.quiz.length}${hwState.score === pack.quiz.length ? ' 満点！' : ''}
+       </span>`
+    : `<span style="font-size:0.78rem; color:var(--text-sub); font-weight:700;">4問すべて選んだら「答え合わせ」をタップ！</span>`;
+
+  // Part B: Guides
+  const guideChipsHtml = (pack.guides || []).map(g => {
+    const safeG = g.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    return `<button type="button" class="hw-guide-chip" onclick="insertHwGuideTemplate('${safeG}')">+ ${escHwHtml(g)}</button>`;
+  }).join('');
+
+  // Part C: Read Aloud lines (from Step 5 R2 Neural2 audio)
+  const aloudLines = getStep5AloudLines();
+  const aloudRowsHtml = aloudLines.map(ln => {
+    const safeSpk = ln.speak.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    return `
+      <div class="hw-aloud-row">
+        <div>
+          <div class="hw-aloud-jp">${ln.jpHtml}</div>
+          <div class="hw-aloud-en">${escHwHtml(ln.en)}</div>
+        </div>
+        <button type="button" class="audio-btn" onclick="playOfficialTts('${safeSpk}', this)">Listen</button>
+      </div>`;
+  }).join('');
+
   let teacherReplyArea = '';
   if (isTeacher && sid && isSubmitted) {
+    const wrongNote = (rec && Array.isArray(rec.quizWrongSummary) && rec.quizWrongSummary.length)
+      ? `<div style="margin-bottom:8px; font-size:0.78rem; color:#991B1B; background:#FFF5F5; border:1px solid #FECACA; border-radius:8px; padding:7px 10px;"><strong>復習ポイント（Part A 誤答）：</strong>${escHwHtml(rec.quizWrongSummary.join(' / '))}</div>`
+      : '';
     teacherReplyArea = `
-      <div style="margin-top:12px; padding-top:12px; border-top:1px dashed #C4DFE6;">
-        <div style="font-size:0.78rem; font-weight:800; color:var(--hero-dark); margin-bottom:6px;">🌸 先生からのひとことコメント（保存すると確認済みになり🟢が消えます）</div>
-        <textarea id="hw-teacher-comment-input" class="hw-textarea" style="min-height:62px;" placeholder="例：とても自然な日本語で書けました！🌸">${escHwHtml(rec.teacherComment || '')}</textarea>
+      <div style="margin-top:14px; padding-top:14px; border-top:1px dashed #C4DFE6;">
+        ${wrongNote}
+        <div style="font-size:0.8rem; font-weight:800; color:var(--hero-dark); margin-bottom:6px;">🌸 先生からのひとことコメント（保存すると確認済みになり🟢が消えます）</div>
+        <textarea id="hw-teacher-comment-input" class="hw-textarea" style="min-height:66px;" placeholder="例：Part A満点＆とても自然な日本語で書けました！🌸">${escHwHtml(rec.teacherComment || '')}</textarea>
         <div style="margin-top:8px; display:flex; justify-content:flex-end;">
           <button type="button" class="hw-btn-primary" onclick="submitTeacherHomeworkFeedback()">🌸 返信して確認済みにする</button>
         </div>
@@ -2516,36 +3182,91 @@ function renderLessonHomeworkBox() {
 
   box.innerHTML = `
     <div class="hw-head-row">
-      <div class="hw-title">📝 Homework Submission（宿題を提出する）</div>
+      <div class="hw-title">📝 Stage 1 - Lesson ${Number(LESSON_DATA.num || 1)} Homework</div>
       ${pillHtml}
     </div>
     ${teacherBarHtml}
-    <div class="hw-prompt-box">
-      <div style="font-weight:800; color:var(--hero-dark);">${escHwHtml(meta.prompt)}</div>
-      <div style="font-size:0.8rem; color:var(--text-sub); margin-top:3px;">${escHwHtml(meta.promptEn)}</div>
-    </div>
-    ${sid ? `
-      <textarea id="hw-student-answer" class="hw-textarea" placeholder="ここに日本語で宿題を書いてみましょう... / Write your homework in Japanese here...">${escHwHtml(savedAnswer)}</textarea>
-      ${savedPhoto ? `<img src="${savedPhoto}" alt="Homework notebook photo" class="hw-photo-preview">` : ''}
-      <div class="hw-actions-row">
-        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-          <label class="hw-btn-sub" style="margin:0;">
-            📷 ノート写真を添付
-            <input type="file" accept="image/*" style="display:none;" onchange="handleLessonHwPhoto(this)">
-          </label>
-          ${savedPhoto ? `<button type="button" class="hw-btn-sub" onclick="hwDraftPhotoDataUrl=''; clearLessonHwPhoto();">写真を外す</button>` : ''}
+
+    <!-- Part A: Basic Quick Quiz -->
+    <div class="hw-part-card" id="hw-part-a">
+      <div class="hw-part-head">
+        <div class="hw-part-title-wrap">
+          <span class="hw-part-badge basic">Part A · BASIC / まずここから</span>
+          <span class="hw-part-title">サクッと確認クイズ（4問・自動採点）</span>
         </div>
-        <button type="button" id="btn-submit-lesson-hw" class="hw-btn-primary" onclick="submitThisLessonHomework()">
-          📩 ${isSubmitted ? '宿題を再提出する / Update' : '先生に宿題を提出する / Submit'}
-        </button>
       </div>
-      <div id="hw-status-msg" style="margin-top:8px; font-size:0.8rem; font-weight:700; color:#065F46;"></div>
-      ${feedbackDisplay}
-      ${teacherReplyArea}
+      <div class="hw-part-sub">まずは1〜2分でできる4問にチャレンジ！答え合わせの結果はそのまま先生にも届きます。 / Quick 4-question check with instant scoring.</div>
+      <div class="hw-quiz-list">${quizItemsHtml}</div>
+      <div class="hw-quiz-bar">
+        ${scorePillHtml}
+        <button type="button" id="btn-check-hw-quiz" class="hw-btn-sub" onclick="gradeHwQuiz(false)">✓ 答え合わせする / Check Answers</button>
+      </div>
+    </div>
+
+    <!-- Part B: Try Writing! -->
+    <div class="hw-part-card is-try" id="hw-part-b">
+      <div class="hw-part-head">
+        <div class="hw-part-title-wrap">
+          <span class="hw-part-badge try">Part B · トライしよう！ / Try!</span>
+          <span class="hw-part-title">自分の文を書いてみよう（Try Writing!）</span>
+        </div>
+      </div>
+      <div class="hw-prompt-box">
+        <div style="font-weight:800; color:var(--hero-dark);">${escHwHtml(meta.prompt)}</div>
+        <div style="font-size:0.79rem; color:var(--text-sub); margin-top:3px;">${escHwHtml(meta.promptEn)}</div>
+      </div>
+      <div class="hw-guide-wrap">
+        <span class="hw-guide-label">💡 ガイド（タップで入力欄へ）：</span>
+        ${guideChipsHtml}
+      </div>
+      <textarea id="hw-student-answer" class="hw-textarea" oninput="hwState.draftText=this.value" placeholder="できる範囲でOK！1文から書いてみましょう... / Optional: write 1–3 sentences in Japanese...">${escHwHtml(hwState.draftText)}</textarea>
+      ${savedPhoto ? `<img src="${savedPhoto}" alt="Homework notebook photo" class="hw-photo-preview">` : ''}
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:9px;">
+        <label class="hw-btn-sub" style="margin:0;">
+          📷 ノート写真を添付
+          <input type="file" accept="image/*" style="display:none;" onchange="handleLessonHwPhoto(this)">
+        </label>
+        ${savedPhoto ? `<button type="button" class="hw-btn-sub" onclick="hwDraftPhotoDataUrl=''; clearLessonHwPhoto();">写真を外す</button>` : ''}
+      </div>
+    </div>
+
+    <!-- Part C: Try Reading Aloud! -->
+    <div class="hw-part-card is-try" id="hw-part-c">
+      <div class="hw-part-head">
+        <div class="hw-part-title-wrap">
+          <span class="hw-part-badge try">Part C · トライしよう！ / Try!</span>
+          <span class="hw-part-title">音読チャレンジ（Try Reading Aloud!）</span>
+        </div>
+        <button type="button" class="hw-btn-sub" onclick="playAllHwAloudLines()">▶ まとめて聞く / Play All</button>
+      </div>
+      <div class="hw-part-sub">余裕があれば、STEP 5 の会話を声に出して3回読んでみよう！ / Optional: listen and read the conversation aloud 3 times.</div>
+      <div class="hw-aloud-list">${aloudRowsHtml}</div>
+      <label class="hw-aloud-check${hwState.readAloudDone ? ' checked' : ''}">
+        <input type="checkbox" id="hw-read-aloud-check" ${hwState.readAloudDone ? 'checked' : ''} onchange="toggleHwReadAloud(this.checked)">
+        <span>3回声に出して読みました！ / I read it aloud 3 times!</span>
+      </label>
+    </div>
+
+    ${sid ? `
+      <div class="hw-submit-footer">
+        <div class="hw-actions-row">
+          <div style="font-size:0.8rem; color:var(--text-sub); font-weight:700;">
+            Part A だけでも提出OK！Part B・C はできたらトライしよう ✨
+          </div>
+          <button type="button" id="btn-submit-lesson-hw" class="hw-btn-primary" onclick="submitThisLessonHomework()">
+            📩 ${isSubmitted ? '宿題を再提出する / Update' : '先生に宿題を提出する / Submit'}
+          </button>
+        </div>
+        <div id="hw-status-msg" style="margin-top:8px; font-size:0.82rem; font-weight:700; color:#065F46;"></div>
+        ${feedbackDisplay}
+        ${teacherReplyArea}
+      </div>
     ` : ''}
   `;
 }
+
 function handleLessonHwPhoto(input) {
+  preserveHwDraftText();
   const f = input && input.files && input.files[0];
   if (!f) return;
   const reader = new FileReader();
@@ -2565,7 +3286,9 @@ function handleLessonHwPhoto(input) {
   };
   reader.readAsDataURL(f);
 }
+
 function clearLessonHwPhoto() {
+  preserveHwDraftText();
   const auth = window.AppAuth;
   const st = auth && auth.currentStudent;
   if (st && st.id) {
@@ -2579,6 +3302,7 @@ function clearLessonHwPhoto() {
   }
   renderLessonHomeworkBox();
 }
+
 function assignThisLessonHomework() {
   const auth = window.AppAuth;
   const st = auth && auth.currentStudent;
@@ -2587,28 +3311,55 @@ function assignThisLessonHomework() {
   auth.assignTextbookHomework(st.id, meta);
   renderLessonHomeworkBox();
   const msg = document.getElementById('hw-status-msg');
-  if (msg) msg.textContent = '📌 ' + st.name + ' さんの「今回の宿題」に設定しました！（生徒のホーム＆目次から1タップで飛べます）';
+  if (msg) msg.textContent = '📌 ' + st.name + ' さんの「今回の宿題」に設定しました！（生徒のホーム＆目次から1タップで STEP 6 へ飛べます）';
 }
+
 function submitThisLessonHomework() {
   const auth = window.AppAuth;
   const st = auth && auth.currentStudent;
   if (!auth || !st || !st.id || st.id === 'haku' || st.id === 'admin') return;
-  const ta = document.getElementById('hw-student-answer');
-  const ans = ta ? ta.value.trim() : '';
+  preserveHwDraftText();
+  const ans = (hwState.draftText || '').trim();
   const meta = getLessonHwMeta();
+  const pack = getLessonHwPack();
   const prev = (auth.getCurrentHomeworkForStudent(st.id).allList || []).find(h => h && h.id === meta.id);
   const photo = hwDraftPhotoDataUrl || (prev && prev.photoDataUrl) || '';
-  if (!ans && !photo) {
+  const hasQuiz = hasAnyHwQuizAttempt();
+  if (hasQuiz && !hwState.checked) {
+    gradeHwQuiz(true);
+  }
+  if (!hasQuiz && !ans && !photo && !hwState.readAloudDone) {
     const msg = document.getElementById('hw-status-msg');
-    if (msg) { msg.style.color = '#B91C1C'; msg.textContent = '⚠️ 日本語の文章を入力するか、ノート写真を添付してください。'; }
+    if (msg) {
+      msg.style.color = '#B91C1C';
+      msg.textContent = '⚠️ まずは Part A のクイズを解くか、Part B（作文/写真）・Part C（音読）に取り組んでから提出しましょう！';
+    }
     return;
   }
-  auth.submitTextbookHomework(st.id, { ...meta, studentAnswer: ans, photoDataUrl: photo });
+  const quizScore = hasQuiz ? Number(hwState.score || 0) : null;
+  const quizTotal = hasQuiz ? pack.quiz.length : 0;
+  auth.submitTextbookHomework(st.id, {
+    ...meta,
+    studentAnswer: ans,
+    photoDataUrl: photo,
+    quizScore,
+    quizTotal,
+    quizAnswers: { selections: { ...hwState.selections }, orderSlots: JSON.parse(JSON.stringify(hwState.orderSlots)) },
+    quizWrongSummary: hwState.wrongSummary.slice(),
+    readAloudDone: !!hwState.readAloudDone,
+    score: hasQuiz ? (quizScore + '/' + quizTotal) : ''
+  });
   hwDraftPhotoDataUrl = '';
+  hwActiveStudentKey = '';
   renderLessonHomeworkBox();
   const msg = document.getElementById('hw-status-msg');
-  if (msg) { msg.style.color = '#065F46'; msg.textContent = '✅ 先生へ提出しました！先生の画面に🟢通知が届きます。'; }
+  if (msg) {
+    msg.style.color = '#065F46';
+    const scoreTxt = hasQuiz ? `（Part A: ${quizScore}/${quizTotal}）` : '';
+    msg.textContent = '✅ 先生へ提出しました！' + scoreTxt + ' 先生の画面に🟢通知が届きます。';
+  }
 }
+
 function submitTeacherHomeworkFeedback() {
   const auth = window.AppAuth;
   const st = auth && auth.currentStudent;
@@ -2617,6 +3368,7 @@ function submitTeacherHomeworkFeedback() {
   const cmt = ta ? ta.value.trim() : '';
   const meta = getLessonHwMeta();
   auth.replyTextbookHomework(st.id, meta.id, cmt);
+  hwActiveStudentKey = '';
   renderLessonHomeworkBox();
   const msg = document.getElementById('hw-status-msg');
   if (msg) msg.textContent = '🌸 確認済み＆コメント保存しました！';
@@ -2655,15 +3407,26 @@ window.addEventListener('load', () => {
     });
   }
   renderLessonHomeworkBox();
-  setTimeout(() => { renderLessonHomeworkBox(); syncPagePenScope(); }, 350);
+  if ((initStepParam === 6 || urlParams.get('hw') === '1') && isHomeworkUnlocked()) {
+    showStep(6);
+  }
+  setTimeout(() => {
+    renderLessonHomeworkBox();
+    if ((initStepParam === 6 || urlParams.get('hw') === '1') && isHomeworkUnlocked() && curStep !== 6) {
+      showStep(6);
+    }
+    syncPagePenScope();
+  }, 350);
   if (urlParams.get('hw') === '1') {
-    showStep(5);
     setTimeout(() => {
       renderLessonHomeworkBox();
-      const card = document.getElementById('lesson-hw-card');
-      if (card && card.style.display !== 'none') {
-        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        card.classList.add('hw-pulse');
+      if (isHomeworkUnlocked()) {
+        showStep(6);
+        const card = document.getElementById('lesson-hw-card');
+        if (card && card.style.display !== 'none') {
+          card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          card.classList.add('hw-pulse');
+        }
       }
     }, 260);
   }

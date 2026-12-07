@@ -3420,6 +3420,139 @@ window.addEventListener('load', () => {
         ok("G59: auth.js(+public/auth.js)ログイン画面をホーム統一インディゴネイビー(#283655)・控えめ角丸(12px)・細線SVG・説明文＆絵文字ゼロのシンプル「ID / パスワード」へ統一確認 OK (FIX-075)")
 
     # -----------------------------------------------------------------
+    # [G60] Stage 1 全6課 STEP 6 Homework（Part A自動採点4問 / Part B・Cトライしよう！）＋ログイン生徒＆先生限定表示(案2)＆実Chrome E2E (FIX-076)
+    # -----------------------------------------------------------------
+    g60_issues = []
+    for _sn60 in range(1, 7):
+        _st60 = read_text(f'01_Stage1/Stage1-Lesson{_sn60}.html')
+        for _req60 in (
+            'id="step-node-6"',
+            'id="panel-6"',
+            'STAGE1_HW_PACKS',
+            'isHomeworkUnlocked',
+            'syncStep6Visibility',
+            'gradeHwQuiz',
+            'playAllHwAloudLines',
+            'Part A · BASIC',
+            'Part B · トライしよう！',
+            'Part C · トライしよう！',
+            '?step=6&hw=1',
+        ):
+            if _req60 not in _st60:
+                g60_issues.append(f"01_Stage1/Stage1-Lesson{_sn60}.html に STEP 6 宿題必須要素 '{_req60}' が欠落しています")
+        if '?step=5&hw=1' in _st60:
+            g60_issues.append(f"01_Stage1/Stage1-Lesson{_sn60}.html に旧ジャンプURL '?step=5&hw=1' が残存しています")
+    for _lbl60, _r60, _p60 in (
+        ('auth.js', read_text('auth.js'), read_text('public/auth.js')),
+        ('textbooks.html', read_text('textbooks.html'), read_text('public/textbooks.html')),
+        ('teacher_dashboard.html', read_text('teacher_dashboard.html'), read_text('public/teacher_dashboard.html')),
+    ):
+        if _r60 != _p60:
+            g60_issues.append(f"{_lbl60} と public/{_lbl60} が不一致です")
+    if 'quizScore:' not in read_text('auth.js') or 'readAloudDone:' not in read_text('auth.js'):
+        g60_issues.append("auth.js の submitTextbookHomework に Part A/C 結果保存フィールドが欠落しています")
+    if '?step=6&hw=1' not in read_text('textbooks.html'):
+        g60_issues.append("textbooks.html の Stage 1 宿題ジャンプURLが ?step=6&hw=1 になっていません")
+
+    # 実Google Chrome E2E: 未ログイン時は STEP 6 完全非表示(案2) ＆ ログイン生徒時は STEP 6 表示→Part A(4問)自動採点4/4→提出成功を確認
+    if os.path.exists(CHROME_BIN) and not g60_issues:
+        _g60_inject = """<script>
+window.__g60Errs = [];
+window.addEventListener('error', (e) => window.__g60Errs.push(String(e.message || e)));
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const out = { ok: false, errs: window.__g60Errs };
+    try {
+      // 1) ゲスト(未ログイン)チェック: ?step=6 指定でも非表示＆STEP 1ガード
+      const n6 = document.getElementById('step-node-6');
+      const rm = document.querySelector('.step-roadmap');
+      out.guestTab6Hidden = !!(n6 && getComputedStyle(n6).display === 'none');
+      out.guestNoHasHwClass = !!(rm && !rm.classList.contains('has-hw-step'));
+      showStep(6);
+      out.guestStepGuard = (curStep !== 6);
+
+      // 2) 生徒ログイン(0020)シミュレーション → STEP 6 表示＆Part A/B/C動作＆提出検証
+      localStorage.setItem('haku_current_student_id', '0020');
+      if (window.AppAuth && typeof window.AppAuth.syncSessionFromStorage === 'function') {
+        window.AppAuth.syncSessionFromStorage();
+      }
+      renderLessonHomeworkBox();
+      out.studentTab6Visible = !!(n6 && getComputedStyle(n6).display !== 'none');
+      out.studentHasHwClass = !!(rm && rm.classList.contains('has-hw-step'));
+      showStep(6);
+      out.studentStepIs6 = (curStep === 6);
+      out.hasPartA = !!document.getElementById('hw-part-a');
+      out.hasPartB = !!document.getElementById('hw-part-b');
+      out.hasPartC = !!document.getElementById('hw-part-c');
+
+      // Part A 全4問を正解して自動採点
+      selectHwChoice(0, 'は');
+      selectHwChoice(1, 'じゃありません');
+      selectHwChoice(2, '看護師');
+      pickHwOrderChip(3, 1);
+      pickHwOrderChip(3, 0);
+      pickHwOrderChip(3, 2);
+      gradeHwQuiz(false);
+      out.quizScore = hwState.score;
+
+      // Part C チェック＋提出実行
+      toggleHwReadAloud(true);
+      submitThisLessonHomework();
+      const savedList = JSON.parse(localStorage.getItem('haku_student_homework_0020') || '[]');
+      const savedRec = savedList.find(x => x && x.id === 'hw_textbook_Stage1-Lesson1');
+      out.savedCompleted = !!(savedRec && savedRec.completed);
+      out.savedQuizScore = savedRec ? savedRec.quizScore : null;
+      out.savedQuizTotal = savedRec ? savedRec.quizTotal : null;
+      out.savedReadAloud = !!(savedRec && savedRec.readAloudDone);
+      out.ok = true;
+    } catch (e) { out.errs.push(String(e)); }
+    const d = document.createElement('div'); d.id = '__g60_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+  }, 500);
+});
+</script></body>"""
+        class _G60Handler(http.server.SimpleHTTPRequestHandler):
+            def __init__(self, *a, **kw): super().__init__(*a, directory=REPO_ROOT, **kw)
+            def log_message(self, *a): pass
+            def do_GET(self):
+                if self.path.split('?')[0] == '/01_Stage1/Stage1-Lesson1.html':
+                    _raw = read_text('01_Stage1/Stage1-Lesson1.html').replace('</body>', _g60_inject, 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_raw))); self.end_headers(); self.wfile.write(_raw); return
+                super().do_GET()
+        _srv60 = socketserver.TCPServer(('127.0.0.1', 0), _G60Handler)
+        _port60 = _srv60.server_address[1]
+        threading.Thread(target=_srv60.serve_forever, daemon=True).start()
+        try:
+            with tempfile.TemporaryDirectory(prefix='chrome_g60_') as _pd60:
+                _res60 = subprocess.run(
+                    [CHROME_BIN, '--headless=new', '--window-size=1280,800', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                     f'--user-data-dir={_pd60}',
+                     '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
+                     '--virtual-time-budget=3500', '--dump-dom', f'http://127.0.0.1:{_port60}/01_Stage1/Stage1-Lesson1.html?step=6'],
+                    capture_output=True, text=True, timeout=25
+                )
+            _m60 = re.search(r'<div id="__g60_res__">([\s\S]*?)</div>', _res60.stdout)
+            if not _m60:
+                g60_issues.append("実Chrome E2E(G60): テスト結果マーカーが取得できませんでした")
+            else:
+                import html as _html60
+                _r60e = json.loads(_html60.unescape(_m60.group(1)))
+                if not _r60e.get('ok') or _r60e.get('errs'):
+                    g60_issues.append(f"実Chrome E2E(G60) JSエラー: {_r60e.get('errs')}")
+                if not (_r60e.get('guestTab6Hidden') and _r60e.get('guestNoHasHwClass') and _r60e.get('guestStepGuard')):
+                    g60_issues.append(f"実Chrome E2E(G60): 未ログイン時の STEP 6 非表示/ガード違反 ({_r60e})")
+                if not (_r60e.get('studentTab6Visible') and _r60e.get('studentHasHwClass') and _r60e.get('studentStepIs6') and _r60e.get('hasPartA') and _r60e.get('hasPartB') and _r60e.get('hasPartC')):
+                    g60_issues.append(f"実Chrome E2E(G60): 生徒ログイン時の STEP 6 Part A/B/C 表示異常 ({_r60e})")
+                if _r60e.get('quizScore') != 4 or not _r60e.get('savedCompleted') or _r60e.get('savedQuizScore') != 4 or _r60e.get('savedQuizTotal') != 4 or not _r60e.get('savedReadAloud'):
+                    g60_issues.append(f"実Chrome E2E(G60): Part A 自動採点/提出保存異常 ({_r60e})")
+        finally:
+            _srv60.shutdown()
+
+    if g60_issues:
+        fail("G60: Stage 1全6課 STEP 6 Homework（Part A自動採点・Part B/Cトライしよう！）＋ログイン限定表示(案2)＆実Chrome E2E (FIX-076)", "; ".join(g60_issues[:5]))
+    else:
+        ok("G60: Stage 1全6課 STEP 6 Homework(Part A自動採点4問・Part B作文トライ・Part C音読トライ)＆未ログイン完全非表示(案2)・生徒ログイン時表示＆4/4採点提出(実Chrome E2E)＋auth/textbooks/teacher_dashboard連動＆public完全同期 OK (FIX-076)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------
