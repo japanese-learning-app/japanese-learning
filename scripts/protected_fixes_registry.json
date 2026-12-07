@@ -1,7 +1,7 @@
 {
   "version": "2026-12-07",
-  "min_protected_fixes": 60,
-  "min_regression_checks": 73,
+  "min_protected_fixes": 61,
+  "min_regression_checks": 74,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -364,6 +364,12 @@
       "category": "JLPT実戦練習センター(jlpt_practice.html) design-preview1調刷新＆勉強・練習別➔案3(色D×配置A・N1〜N5パステル5色＋丸矢印)＆重複チップバー撤去",
       "requirement": "①jlpt_practice.html(およびpublic/jlpt_practice.html)をdesign-preview1の確定カラー(Pattern 2: Indigo #283655 / Blueberry #4D648D / Overcast #F1F1F2 / Soft Yellow #FFF4C2)＆丸角検索バー＋インディゴリボン(次期JLPTカウントダウン付き)へ刷新すること。②従来のレベル別トップを『勉強・練習から選ぶ』(1.覚える: 文法テキスト・単語FC / 2.練習する: 語彙穴埋め・文法穴埋め・読解・聴解 / 3.実力を試す: 実戦模擬試験)デフォルトへ変更し、タップでN1〜N5レベル選択画面が開く構成にすること(レベルから選ぶ切替・全35教材導線・検索・マイリスト・ログイン・問題演習エンジンは100%保持)。③開いたN1〜N5選択画面には重複する横並び学習法チップバーを置かず、案3(色D×配置A: N1ローズ#FCEFF2/#C15970・N2コーラル#FDF1ED/#E3795F・N3ティール#EAF7F5/#0E877D・N4オーシャン#EBF6F9/#18869C・N5ネイビー#EEF2F8/#43587Dのパステル5色タイル＋濃色N1〜N5タイポ＋右下グラデーション丸矢印→＋前回マーク＋進捗ライン)を実装すること",
       "automated_check": "verify_all_regressions.py:G44"
+    },
+    {
+      "id": "FIX-061",
+      "category": "JLPTトップ画面をdesign-preview1準拠の極限シンプル1行カード構成へ統一＆「瞬間スピーキング（準備中）」追加",
+      "requirement": "①jlpt_practice.html(およびpublic/jlpt_practice.html)のJLPTトップ画面をdesign-preview1と同一の極限シンプル構成(白角丸カウントダウンカード・[勉強方法から選ぶ/レベルから選ぶ]切替・説明文と件数ピルのない1行カード[アイコン+タイトル+›]・覚える[フラッシュカード/文法]・練習する[穴埋め問題(語彙)/穴埋め問題(文法)/読解/聴解/瞬間スピーキング(準備中・クリック不可)]・実力を試す[模擬試験・太枠])へ統一すること。②各カードを開いた先のN1〜N5選択画面のみ案3(色D×配置A・パステル5色＋丸矢印)を維持すること",
+      "automated_check": "verify_all_regressions.py:G45"
     }
   ]
 }

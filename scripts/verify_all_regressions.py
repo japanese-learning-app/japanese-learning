@@ -2906,7 +2906,7 @@ window.addEventListener('load', () => {
         'class="jlpt-ribbon-bar"',
         'id="jlpt-hub-stage"',
         "let jlptHubMode = 'method';",
-        '勉強・練習から選ぶ',
+        '勉強方法から選ぶ',
         'レベルから選ぶ',
         'JLPT_LEVEL_PALETTE',
         'JLPT_METHODS_META',
@@ -2932,6 +2932,35 @@ window.addEventListener('load', () => {
         fail("G44: JLPT実戦練習センター design-preview1調刷新＆勉強・練習別➔案3(色D×配置A・N1〜N5パステル5色) (FIX-060)", "; ".join(g44_issues[:5]))
     else:
         ok("G44: JLPT実戦練習センター(jlpt_practice.html + public/) design-preview1(Indigo#283655/Overcast#F1F1F2)刷新＋勉強・練習別デフォルト➔案3(色D×配置A・N1〜N5指定5色パステル＆丸矢印・重複チップバーなし)＋全35教材導線保持 (FIX-060) OK")
+
+    # -----------------------------------------------------------------
+    # [G45] JLPTトップ画面 design-preview1準拠の極限シンプル1行カード構成＆「瞬間スピーキング（準備中）」＆白カウントダウンカード (FIX-061)
+    # -----------------------------------------------------------------
+    g45_issues = []
+    for _tok45 in (
+        'id="jlpt-countdown-label"',
+        "title: 'フラッシュカード'",
+        "title: '文法'",
+        "title: '穴埋め問題（語彙）'",
+        "title: '穴埋め問題（文法）'",
+        "title: '読解'",
+        "title: '聴解'",
+        "title: '瞬間スピーキング'",
+        'comingSoon: true',
+        'class="jlpt-coming-badge"',
+        "title: '模擬試験'",
+        "title: '覚える'",
+        "title: '練習する'",
+        "title: '実力を試す'",
+    ):
+        if _tok45 not in _jp44_root:
+            g45_issues.append(f"jlpt_practice.html に極限シンプル仕様 '{_tok45}' が欠落しています")
+    if 'jlpt-method-desc' in _jp44_root or 'jlpt-method-pill' in _jp44_root:
+        g45_issues.append("jlpt_practice.html のトップカードに不要な説明文/件数ピルが残存しています")
+    if g45_issues:
+        fail("G45: JLPTトップ画面 design-preview1極限シンプル1行カード＆瞬間スピーキング準備中 (FIX-061)", "; ".join(g45_issues[:5]))
+    else:
+        ok("G45: JLPTトップ画面 design-preview1完全準拠（白カウントダウンカード・勉強方法から選ぶ・極限シンプル1行カード・瞬間スピーキング準備中・開いた先のみ案3 N1〜N5パステル5色） (FIX-061) OK")
 
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)

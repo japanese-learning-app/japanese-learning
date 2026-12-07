@@ -169,16 +169,13 @@
     border-color: #1E1F26;
     color: #FFFFFF;
   }
-  /* Indigo Sub-Ribbon with JLPT Countdown (design-preview1) */
+  /* White Rounded JLPT Countdown Card (exact match to design-preview1) */
   .jlpt-ribbon-bar {
-    background: #283655;
-    color: #FFFFFF;
-    font-size: 0.78rem;
-  }
-  .jlpt-ribbon-inner {
-    max-width: 1080px;
-    margin: 0 auto;
-    padding: 8px 20px;
+    background: #FFFFFF;
+    border: 1px solid #D9DFEA;
+    border-radius: 16px;
+    padding: 13px 18px;
+    margin-bottom: 16px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -188,31 +185,38 @@
   .jlpt-ribbon-left {
     display: flex;
     align-items: center;
-    gap: 8px;
-    font-weight: 700;
+    gap: 10px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: #1E1F26;
   }
   .jlpt-ribbon-pill {
-    background: rgba(255, 255, 255, 0.18);
+    background: #283655;
     color: #FFFFFF;
-    font-size: 0.68rem;
+    font-size: 0.66rem;
     font-weight: 800;
-    padding: 2px 8px;
+    padding: 3px 8px;
     border-radius: 6px;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.05em;
   }
   .jlpt-ribbon-countdown {
     display: inline-flex;
     align-items: baseline;
     gap: 5px;
     font-size: 0.76rem;
-    color: rgba(255, 255, 255, 0.9);
-    font-weight: 600;
+    color: #6E7B91;
+    font-weight: 700;
   }
   .jlpt-ribbon-days {
-    font-size: 0.98rem;
+    font-size: 1.28rem;
     font-weight: 900;
-    color: #FFF4C2;
+    color: #1E1F26;
     letter-spacing: -0.02em;
+  }
+  .jlpt-ribbon-unit {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #4D648D;
   }
 
   /* ---- Main Container ---- */
@@ -358,11 +362,11 @@
     font-weight: 800;
   }
 
-  /* ---- Study-Method Grouped Grid (勉強・練習別メニュー) ---- */
+  /* ---- Study-Method Grouped Grid (design-preview1 極限シンプル1行カード) ---- */
   .jlpt-groups-wrap {
     display: flex;
     flex-direction: column;
-    gap: 22px;
+    gap: 24px;
     animation: jlptFadeUp 0.2s ease-out;
   }
   .jlpt-group-block {
@@ -371,33 +375,13 @@
     gap: 10px;
   }
   .jlpt-group-heading {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 0 2px;
+    padding: 0 4px;
   }
   .jlpt-group-title {
-    font-size: 0.86rem;
-    font-weight: 800;
-    color: #283655;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    letter-spacing: 0.01em;
-  }
-  .jlpt-group-title::before {
-    content: "";
-    width: 4px;
-    height: 15px;
-    border-radius: 999px;
-    background: #283655;
-    display: inline-block;
-  }
-  .jlpt-group-hint {
-    font-size: 0.74rem;
+    font-size: 0.78rem;
+    font-weight: 700;
     color: #6E7B91;
-    font-weight: 600;
+    letter-spacing: 0.02em;
   }
   .jlpt-method-grid {
     display: grid;
@@ -410,7 +394,7 @@
   .jlpt-method-card {
     background: #FFFFFF;
     border: 1px solid #D9DFEA;
-    border-radius: 12px;
+    border-radius: 16px;
     padding: 18px 20px;
     display: flex;
     align-items: center;
@@ -422,86 +406,64 @@
     cursor: pointer;
     width: 100%;
     font-family: inherit;
-    transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
   }
   .jlpt-method-card:hover {
-    transform: translateY(-2px);
     border-color: #283655;
-    box-shadow: 0 8px 18px rgba(40, 54, 85, 0.09);
+    box-shadow: 0 4px 12px rgba(40, 54, 85, 0.06);
   }
   .jlpt-method-card.is-exam {
     border: 2px solid #283655;
   }
+  .jlpt-method-card.is-coming-soon {
+    opacity: 0.72;
+    cursor: default;
+    pointer-events: none;
+    user-select: none;
+  }
   .jlpt-method-left {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     gap: 14px;
     min-width: 0;
     flex: 1;
   }
   .jlpt-method-icon {
-    width: 44px;
-    height: 44px;
-    border-radius: 11px;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
     background: #E5EFFC;
-    border: 1px solid #D9DFEA;
     color: #283655;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
   }
-  .jlpt-method-body {
-    min-width: 0;
-    flex: 1;
-  }
-  .jlpt-method-title-row {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 4px;
-  }
   .jlpt-method-name {
-    font-size: 0.98rem;
+    font-size: 0.96rem;
     font-weight: 800;
     color: #1E1F26;
     letter-spacing: -0.01em;
   }
-  .jlpt-method-pill {
+  .jlpt-method-chevron {
+    color: #6E7B91;
+    font-size: 1.05rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+  .jlpt-coming-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: 6px;
     background: #E5EFFC;
     color: #4D648D;
-    border: 1px solid #D9DFEA;
-    font-size: 0.7rem;
+    border: 1px solid #C5D6EE;
+    font-size: 0.68rem;
     font-weight: 800;
-    padding: 2px 8px;
-    border-radius: 6px;
     white-space: nowrap;
-  }
-  .jlpt-method-desc {
-    font-size: 0.78rem;
-    color: #6E7B91;
-    line-height: 1.48;
-  }
-  .jlpt-method-chevron {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    background: #F5F7FA;
-    border: 1px solid #D9DFEA;
-    color: #283655;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1rem;
-    font-weight: 800;
     flex-shrink: 0;
-    transition: background-color 0.15s ease, color 0.15s ease;
-  }
-  .jlpt-method-card:hover .jlpt-method-chevron {
-    background: #283655;
-    border-color: #283655;
-    color: #FFFFFF;
   }
 
   /* ---- 案3：色D（パステル5色）× 配置A（ミニマルタイル・エアリーサークル矢印） ---- */
@@ -810,7 +772,7 @@
   }
   @media (max-width: 640px) {
     .header-inner { padding: 10px 14px; }
-    .jlpt-ribbon-inner { padding: 7px 14px; }
+    .jlpt-ribbon-bar { padding: 11px 14px; }
     main { padding: 14px 12px 48px; }
     .dp-panel { padding: 16px 14px; }
     .jlpt-method-grid { grid-template-columns: 1fr; }
@@ -2357,19 +2319,6 @@
       </a>
     </div>
   </div>
-  <div class="jlpt-ribbon-bar">
-    <div class="jlpt-ribbon-inner">
-      <div class="jlpt-ribbon-left">
-        <span class="jlpt-ribbon-pill">JLPT</span>
-        <span>勉強・練習メニューを選んでレベルへ進めます（N1〜N5 全レベル公開中）</span>
-      </div>
-      <div class="jlpt-ribbon-countdown" id="jlpt-ribbon-countdown">
-        <span>次の本試験まであと</span>
-        <span class="jlpt-ribbon-days" id="jlpt-countdown-days">--</span>
-        <span>日</span>
-      </div>
-    </div>
-  </div>
 </header>
 
 <main>
@@ -2403,23 +2352,25 @@
   </div>
 
 
-  <!-- Sections View: 勉強・練習別（デフォルト） ➔ 開くと案3（色D×配置A）N1〜N5レベル選択が出現 -->
+  <!-- Sections View: design-preview1 極限シンプル 勉強方法から選ぶ ➔ 案3（色D×配置A）N1〜N5 -->
   <div id="sections-view">
+    <!-- Countdown Card (design-preview1 exact white card) -->
+    <div class="jlpt-ribbon-bar">
+      <div class="jlpt-ribbon-left">
+        <span class="jlpt-ribbon-pill">JLPT</span>
+        <span id="jlpt-countdown-label">次の JLPT 本試験まで</span>
+      </div>
+      <div class="jlpt-ribbon-countdown" id="jlpt-ribbon-countdown">
+        <span>あと</span>
+        <span class="jlpt-ribbon-days" id="jlpt-countdown-days">--</span>
+        <span class="jlpt-ribbon-unit">日</span>
+      </div>
+    </div>
+
     <div class="jlpt-top-bar">
       <div class="jlpt-mode-switcher" role="tablist" aria-label="表示切替">
-        <button type="button" id="btn-mode-method" class="jlpt-mode-btn active" onclick="setJlptHubMode('method')">勉強・練習から選ぶ</button>
+        <button type="button" id="btn-mode-method" class="jlpt-mode-btn active" onclick="setJlptHubMode('method')">勉強方法から選ぶ</button>
         <button type="button" id="btn-mode-level" class="jlpt-mode-btn" onclick="setJlptHubMode('level')">レベルから選ぶ</button>
-      </div>
-      <div class="jlpt-quick-tools">
-        <button type="button" class="jlpt-quick-btn" onclick="openMyListModal()">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-          <span>マイリスト</span>
-          <span class="jlpt-quick-cnt" id="top-mylist-cnt">0</span>
-        </button>
-        <a href="jlpt_vocab.html" class="jlpt-quick-btn">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
-          <span>五十音順 単語帳（10,827語）</span>
-        </a>
       </div>
     </div>
 
@@ -3079,31 +3030,31 @@
 
   const JLPT_METHODS_META = [
     {
-      id: 'grammar_tb',
-      group: 'learn',
-      title: '文法マスターテキスト',
-      total: '全612文法',
-      desc: '意味・機能別ユニット解説、似た文法の使い分け表、音声つき例文＆ミニ演習',
-      icon: 'book',
-      getCount: (info) => `${info.grammarPoints} 文法`,
-      getUrl: (info) => info.grammarTextbookUrl
-    },
-    {
       id: 'vocab_fc',
       group: 'learn',
-      title: '単語フラッシュカード',
+      title: 'フラッシュカード',
       total: '全10,827語',
-      desc: '3D両面カード・全11言語対応・ふりがな切替・ネイティブ音声つきで効率暗記',
+      desc: '3D両面カード・全11言語対応・ネイティブ音声つき',
       icon: 'cards',
       getCount: (info) => `${info.vocabCount.toLocaleString()} 語`,
       getUrl: (info) => info.vocabCardsUrl
     },
     {
+      id: 'grammar_tb',
+      group: 'learn',
+      title: '文法',
+      total: '全612文法',
+      desc: '意味・機能別ユニット解説＆似た文法の使い分け表',
+      icon: 'book',
+      getCount: (info) => `${info.grammarPoints} 文法`,
+      getUrl: (info) => info.grammarTextbookUrl
+    },
+    {
       id: 'vocab_quiz',
       group: 'practice',
-      title: '語彙 穴埋め演習',
+      title: '穴埋め問題（語彙）',
       total: '全2,632問',
-      desc: '漢字読み・表記・文脈規定・言い換えを4択穴埋め＆詳しい解説で徹底特訓',
+      desc: '漢字読み・表記・文脈規定・言い換えを4択穴埋めで特訓',
       icon: 'blank',
       getCount: (info) => `${info.vocabQuizCount.toLocaleString()} 問`,
       getUrl: (info) => info.vocabQuizUrl
@@ -3111,9 +3062,9 @@
     {
       id: 'grammar_quiz',
       group: 'practice',
-      title: '文法 穴埋め演習',
+      title: '穴埋め問題（文法）',
       total: '全3,175問',
-      desc: '全レベルの文法形式を10問〜全問まで4択演習・ふりがな＆英語対訳つき',
+      desc: '全レベルの文法形式を10問〜全問まで4択演習',
       icon: 'check',
       getCount: (info) => `${info.grammarQuestions.toLocaleString()} 問`,
       getUrl: (info) => info.grammarQuizUrl
@@ -3121,9 +3072,9 @@
     {
       id: 'reading',
       group: 'practice',
-      title: '読解 実戦演習',
+      title: '読解',
       total: '全123問',
-      desc: '短文・中文・長文・統合・情報検索まで根拠ハイライト＆4言語詳細解説つき',
+      desc: '短文・中文・長文・情報検索・根拠ハイライト＆4言語解説',
       icon: 'reading',
       getCount: (info) => `${info.readingQuestions || 21} 問`,
       getUrl: (info) => info.readingUrl
@@ -3131,35 +3082,47 @@
     {
       id: 'listening',
       group: 'practice',
-      title: '聴解 実戦演習',
+      title: '聴解',
       total: '全182問',
-      desc: 'ネイティブ音声ファースト設計・会話スクリプト事後開示＆場面イラスト対応',
+      desc: 'ネイティブ音声ファースト設計＆スクリプト事後開示',
       icon: 'ear',
       getCount: (info) => `${info.listeningQuestions || 31} 問`,
       getUrl: (info) => info.listeningUrl
     },
     {
+      id: 'instant_speaking',
+      group: 'practice',
+      title: '瞬間スピーキング',
+      total: '準備中',
+      desc: '母国語からパッと日本語で発話する瞬発トレーニング',
+      icon: 'zap',
+      comingSoon: true,
+      getCount: () => '準備中',
+      getUrl: () => '#'
+    },
+    {
       id: 'mock',
       group: 'exam',
-      title: '実戦模擬試験（各レベル10回分）',
+      title: '模擬試験',
       total: 'N1〜N5 全50回',
-      desc: '本番の試験時間＆問題構成を忠実に再現。尺度得点算出＆合否ライン自動判定',
+      desc: '本番の試験時間＆問題構成・尺度得点＆合否自動判定',
       icon: 'exam',
       getCount: (info) => `全10回・各${info.mockQuestions || 106}問`,
       getUrl: (info) => info.mockUrl
     }
   ];
 
-  function jlptHubIcon(name, size = 20) {
-    const s = `width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"`;
+  function jlptHubIcon(name, size = 19) {
+    const s = `width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"`;
     const map = {
-      book: `<svg ${s}><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`,
       cards: `<svg ${s}><rect x="3" y="6" width="15" height="13" rx="2"/><path d="M7 6V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-1"/></svg>`,
-      blank: `<svg ${s}><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>`,
-      check: `<svg ${s}><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>`,
-      reading: `<svg ${s}><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>`,
+      book: `<svg ${s}><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`,
+      blank: `<svg ${s}><rect x="3" y="5" width="18" height="14" rx="2"/><line x1="7" y1="15" x2="17" y2="15"/></svg>`,
+      check: `<svg ${s}><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 12l2 2 4-4"/></svg>`,
+      reading: `<svg ${s}><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`,
       ear: `<svg ${s}><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>`,
-      exam: `<svg ${s}><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>`,
+      zap: `<svg ${s}><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
+      exam: `<svg ${s}><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>`,
       back: `<svg ${s}><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>`
     };
     return map[name] || map.book;
@@ -3193,6 +3156,7 @@
 
   function updateJlptCountdown() {
     const el = document.getElementById('jlpt-countdown-days');
+    const lbl = document.getElementById('jlpt-countdown-label');
     if (!el) return;
     const now = new Date();
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -3207,6 +3171,9 @@
     ];
     const nextDate = candidates.find(d => d >= today) || candidates[candidates.length - 1];
     el.textContent = String(Math.max(0, Math.round((nextDate - today) / 86400000)));
+    if (lbl) {
+      lbl.textContent = `次の JLPT 本試験（${nextDate.getFullYear()}年${nextDate.getMonth() + 1}月${nextDate.getDate()}日）まで`;
+    }
   }
 
   function setJlptHubMode(mode) {
@@ -3274,9 +3241,9 @@
   function renderGroupedMethodsHtml(specificLevelKey) {
     const info = specificLevelKey ? LEVEL_INFO[specificLevelKey] : null;
     const groups = [
-      { key: 'learn',    title: '1. 覚える（インプット）',       hint: 'テキストとカードで知識を定着' },
-      { key: 'practice', title: '2. 練習する（実戦ドリル）',     hint: '穴埋め・読解・聴解で得点力アップ' },
-      { key: 'exam',     title: '3. 実力を試す（実戦模擬試験）', hint: '本番時間＆尺度得点で合否判定' }
+      { key: 'learn',    title: '覚える' },
+      { key: 'practice', title: '練習する' },
+      { key: 'exam',     title: '実力を試す' }
     ];
 
     return `
@@ -3287,24 +3254,20 @@
             <section class="jlpt-group-block">
               <div class="jlpt-group-heading">
                 <h2 class="jlpt-group-title">${g.title}</h2>
-                <span class="jlpt-group-hint">${g.hint}</span>
               </div>
               <div class="jlpt-method-grid ${g.key === 'exam' ? 'single-col' : ''}">
                 ${items.map(m => {
-                  const pillText = info ? m.getCount(info) : m.total;
+                  const isCS = !!m.comingSoon;
                   const cardInner = `
                     <div class="jlpt-method-left">
-                      <span class="jlpt-method-icon">${jlptHubIcon(m.icon, 20)}</span>
-                      <div class="jlpt-method-body">
-                        <div class="jlpt-method-title-row">
-                          <span class="jlpt-method-name">${m.title}</span>
-                          <span class="jlpt-method-pill">${pillText}</span>
-                        </div>
-                        <div class="jlpt-method-desc">${m.desc}</div>
-                      </div>
+                      <span class="jlpt-method-icon">${jlptHubIcon(m.icon, 19)}</span>
+                      <span class="jlpt-method-name">${m.title}</span>
                     </div>
-                    <span class="jlpt-method-chevron">›</span>
+                    ${isCS ? `<span class="jlpt-coming-badge">準備中</span>` : `<span class="jlpt-method-chevron">›</span>`}
                   `;
+                  if (isCS) {
+                    return `<div aria-disabled="true" class="jlpt-method-card is-coming-soon">${cardInner}</div>`;
+                  }
                   if (info) {
                     return `<a href="${m.getUrl(info)}" onclick="recordLastJlptLevel('${specificLevelKey}')" class="jlpt-method-card ${g.key === 'exam' ? 'is-exam' : ''}">${cardInner}</a>`;
                   }
