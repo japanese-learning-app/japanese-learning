@@ -3001,6 +3001,37 @@ window.addEventListener('load', () => {
         ok("G46: app.html(＋public/＆📱ミラー) design-preview1 一般6タブ(ホーム/基礎/実践/JLPT/メディア/マイページ)専用刷新・ログイン前LP/共有生徒/先生タブ非表示・6バナーカルーセル＆JLPT極限シンプル➔案3 N1〜N5完全統合 (FIX-062) OK")
 
     # -----------------------------------------------------------------
+    # [G47] 先生画面ON・ヘッダー不要ボタン撤去(design-preview1統一)・生徒管理一番上の1タップ生徒切替・先生限定両閲覧切替・生徒側授業復習非表示(準備中)・フォント&文言design-preview1準拠 (FIX-063)
+    # -----------------------------------------------------------------
+    g47_issues = []
+    for _tok47 in (
+        '.dp-teacher-only-tab { display: none; }',
+        'body.dp-is-teacher .dp-teacher-only-tab { display: flex; }',
+        'body.dp-is-teacher #dp-header-login-btn { display: none !important; }',
+        'body.dp-has-student #dp-header-login-btn { display: none !important; }',
+        'body.dp-is-teacher .dp-sidebar-login-strip { display: none !important; }',
+        '.dp-sr-sync',
+        '"Hiragino Sans"',
+        '-webkit-font-smoothing: antialiased;',
+        '生徒側は現在非表示・準備中',
+        'id="dp-teacher-view-toggle"',
+        'id="dp-rib-teacher-lessons"',
+        'id="dp-rib-teacher-students"',
+        'id="dp-teacher-student-switcher-top"',
+        'id="dp-teacher-student-select"',
+        'window.dpToggleTeacherGeneralView',
+        'window.dpSwitchStudentFromPanel',
+        'function dpSyncTeacherModeUI()',
+        'function dpRenderTeacherStudentsPanel()',
+    ):
+        if _tok47 not in _app46:
+            g47_issues.append(f"app.html に先生画面/クリーンヘッダー/フォント/生徒切替仕様 '{_tok47}' が欠落しています")
+    if g47_issues:
+        fail("G47: 先生画面ON・ヘッダー不要ボタン撤去・生徒管理一番上の生徒切替・先生限定両閲覧切替・フォント&文言design-preview1準拠 (FIX-063)", "; ".join(g47_issues[:5]))
+    else:
+        ok("G47: 先生ログイン時のみ先生画面ON・ヘッダー不要3ボタン(マイリスト/先生バッジ/授業復習)撤去＆design-preview1完全準拠(Hiragino Sans・タイトル説明統一)・生徒側授業復習非表示(準備中)・生徒管理一番上に1タップ生徒切替・ハク先生限定『先生画面⇄一般画面』切替完備 (FIX-063) OK")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

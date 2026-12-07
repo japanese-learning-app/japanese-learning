@@ -2209,7 +2209,111 @@ rt {
     max-width: 100% !important;
     border-left: none;
   }
-  @media (max-width: 900px) {
+  /* Teacher-Only Student Switcher & View Toggle Styles */
+.dp-teacher-only-tab { display: none; }
+body.dp-is-teacher .dp-teacher-only-tab { display: flex; }
+body.dp-is-teacher #dp-header-login-btn { display: none !important; }
+body.dp-has-student #dp-header-login-btn { display: none !important; }
+body.dp-is-teacher .dp-sidebar-login-strip { display: none !important; }
+body.dp-is-teacher .dp-general-only-block { display: none !important; }
+.dp-view-toggle-btn {
+  display: none;
+  align-items: center;
+  gap: 5px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 9999px;
+  border: 1px solid #D9DFEA;
+  background: #F5F7FA;
+  color: #283655;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+.dp-view-toggle-btn:hover { border-color: #283655; background: #E5EFFC; }
+.dp-view-toggle-btn.is-preview-return {
+  background: #FFF4C2;
+  border-color: #DEC96F;
+  color: #1E1F26;
+}
+.dp-view-toggle-btn.is-preview-return:hover { background: #F7E59A; }
+
+.dp-student-switch-bar {
+  background: #FFFFFF;
+  border: 2px solid #283655;
+  padding: 18px 20px;
+  margin-bottom: 18px;
+}
+.dp-student-select {
+  padding: 9px 14px;
+  border-radius: 8px;
+  border: 1.5px solid #283655;
+  background: #FFFFFF;
+  color: #1E1F26;
+  font-size: 0.88rem;
+  font-weight: 700;
+  font-family: inherit;
+  min-width: 240px;
+  cursor: pointer;
+  outline: none;
+}
+.dp-student-chip-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+.dp-student-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: 1px solid #D9DFEA;
+  background: #F5F7FA;
+  color: #1E1F26;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.14s ease;
+}
+.dp-student-chip:hover { border-color: #283655; background: #E5EFFC; }
+.dp-student-chip.is-selected {
+  background: #283655;
+  border-color: #283655;
+  color: #FFFFFF;
+}
+.dp-student-chip-id {
+  font-size: 0.66rem;
+  opacity: 0.75;
+  font-weight: 700;
+}
+.dp-student-sub-dot {
+  background: #10B981;
+  color: #FFFFFF;
+  font-size: 0.62rem;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 9999px;
+}
+.dp-teacher-home-strip {
+  display: none;
+  background: #283655;
+  color: #FFFFFF;
+  padding: 12px 18px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+}
+body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
+
+@media (max-width: 900px) {
     .lesson-viewer-body { flex-direction: column; }
     .lesson-viewer-wb-dock {
       width: 100%;
@@ -3487,30 +3591,53 @@ rt {
    (Pattern 2: Indigo #283655 / Blueberry #4D648D / Periwinkle #D0E1F9 / Overcast #F1F1F2 / Soft Yellow #FFF4C2)
    + Hybrid Shape + 6-Banner Center Peek Carousel + JLPT Pattern 3 (D×A Pastel N1-N5)
    ========================================================================= */
+body.dp-general-mode,
+body.dp-general-mode .dp-header,
+body.dp-general-mode .dp-stage,
+body.dp-general-mode .dp-mob-bottom-nav,
+body.dp-general-mode .dp-header button,
+body.dp-general-mode .dp-header input,
+body.dp-general-mode .dp-stage button,
+body.dp-general-mode .dp-stage input,
+body.dp-general-mode .dp-stage select {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif !important;
+}
 body.dp-general-mode {
   background-color: #F1F1F2 !important;
   color: #1E1F26 !important;
-  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Inter", "Yu Gothic", "Noto Sans JP", sans-serif !important;
+  font-size: 14px;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.dp-sr-sync {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  pointer-events: none;
 }
 
-/* Header */
+/* Header (design-preview1 exact clean chrome: Logo + Search Pill + Lang + ? + Gear) */
 .dp-header {
   position: sticky;
   top: 0;
   z-index: 90;
   background: #FFFFFF;
   border-bottom: 1px solid #D9DFEA;
-  box-shadow: 0 1px 4px rgba(30, 31, 38, 0.04);
+  box-shadow: 0 1px 2px rgba(30, 31, 38, 0.03);
 }
 .dp-hdr-main {
-  max-width: 1120px;
+  max-width: 1152px;
   margin: 0 auto;
-  padding: 10px 20px;
+  height: 64px;
+  padding: 0 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 20px;
 }
 .dp-brand {
   display: inline-flex;
@@ -3518,15 +3645,15 @@ body.dp-general-mode {
   gap: 8px;
   color: #1E1F26;
   text-decoration: none;
-  font-size: 1.08rem;
-  font-weight: 800;
+  font-size: 1.125rem;
+  font-weight: 700;
   letter-spacing: -0.02em;
   flex-shrink: 0;
 }
 .dp-brand svg { color: #283655; }
 .dp-search-form {
   flex: 1;
-  max-width: 560px;
+  max-width: 576px;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -3542,26 +3669,26 @@ body.dp-general-mode {
   border: none;
   outline: none;
   background: transparent;
-  font-size: 0.86rem;
+  font-size: 0.875rem;
+  font-weight: 400;
   color: #1E1F26;
-  font-family: inherit;
 }
-.dp-search-form input::placeholder { color: #6E7B91; }
+.dp-search-form input::placeholder { color: #71717A; }
 .dp-search-icons {
   display: flex;
   align-items: center;
   gap: 2px;
-  padding-left: 8px;
+  padding-left: 6px;
   border-left: 1px solid #E4E4E7;
   flex-shrink: 0;
 }
 .dp-cs-icon-btn {
-  width: 30px;
-  height: 30px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   border: none;
   background: transparent;
-  color: #6E7B91;
+  color: #71717A;
   opacity: 0.35;
   cursor: default;
   pointer-events: none;
@@ -3574,12 +3701,11 @@ body.dp-general-mode {
   color: #FFFFFF;
   border: none;
   border-radius: 9999px;
-  padding: 7px 15px;
-  font-size: 0.76rem;
-  font-weight: 800;
+  padding: 6px 14px;
+  font-size: 0.75rem;
+  font-weight: 700;
   cursor: pointer;
   flex-shrink: 0;
-  font-family: inherit;
   transition: background-color 0.15s ease;
 }
 .dp-search-submit:hover { background: #1E1F26; }
@@ -3594,38 +3720,38 @@ body.dp-general-mode {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  height: 38px;
+  gap: 6px;
+  height: 40px;
   padding: 0 12px;
   border-radius: 8px;
   border: 1px solid #D9DFEA;
   background: #FFFFFF;
-  color: #283655;
-  font-size: 0.76rem;
-  font-weight: 700;
+  color: #3F3F46;
+  font-size: 0.75rem;
+  font-weight: 600;
   cursor: pointer;
   text-decoration: none;
-  font-family: inherit;
   white-space: nowrap;
   transition: all 0.15s ease;
 }
-.dp-util-btn:hover { background: #F5F7FA; border-color: #283655; }
+.dp-util-btn:hover { background: #F5F7FA; border-color: #283655; color: #1E1F26; }
 .dp-circle-btn {
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   border: 1px solid #D9DFEA;
   background: #FFFFFF;
-  color: #283655;
+  color: #1E1F26;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   text-decoration: none;
-  font-weight: 800;
-  font-size: 0.85rem;
+  font-weight: 700;
+  font-size: 0.875rem;
   transition: all 0.15s ease;
 }
+.dp-circle-btn.is-help { border: 2px solid #3F3F46; }
 .dp-circle-btn:hover { background: #283655; color: #FFFFFF; border-color: #283655; }
 .dp-mob-menu-btn {
   display: none;
@@ -3647,13 +3773,13 @@ body.dp-general-mode {
   color: #FFFFFF;
 }
 .dp-ribbon-inner {
-  max-width: 1120px;
+  max-width: 1152px;
   margin: 0 auto;
-  padding: 7px 16px;
+  padding: 8px 24px;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 14px;
   overflow-x: auto;
 }
 .dp-ribbon-inner::-webkit-scrollbar { display: none; }
@@ -3663,15 +3789,16 @@ body.dp-general-mode {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  min-width: 78px;
-  padding: 7px 14px;
+  gap: 6px;
+  min-width: 74px;
+  padding: 8px 16px;
   border-radius: 8px;
   border: none;
   background: transparent;
   color: #FFFFFF;
-  font-size: 0.76rem;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.25;
   cursor: pointer;
   font-family: inherit;
   transition: background-color 0.15s ease;
@@ -3726,8 +3853,8 @@ body.dp-general-mode {
   background: #E5EFFC;
   color: #4D648D;
   border: 1px solid #D9DFEA;
-  font-size: 0.68rem;
-  font-weight: 800;
+  font-size: 11px;
+  font-weight: 700;
   white-space: nowrap;
 }
 .dp-cs-badge {
@@ -3738,8 +3865,8 @@ body.dp-general-mode {
   background: #E5EFFC;
   color: #4D648D;
   border: 1px solid #C5D6EE;
-  font-size: 0.68rem;
-  font-weight: 800;
+  font-size: 10px;
+  font-weight: 700;
   white-space: nowrap;
   flex-shrink: 0;
 }
@@ -3756,7 +3883,7 @@ body.dp-general-mode {
   border-radius: 8px;
   padding: 9px 18px;
   font-size: 0.8rem;
-  font-weight: 800;
+  font-weight: 700;
   cursor: pointer;
   text-decoration: none;
   display: inline-flex;
@@ -3774,7 +3901,7 @@ body.dp-general-mode {
   border-radius: 8px;
   padding: 9px 16px;
   font-size: 0.8rem;
-  font-weight: 800;
+  font-weight: 700;
   cursor: pointer;
   text-decoration: none;
   display: inline-flex;
@@ -3826,7 +3953,7 @@ body.dp-general-mode {
   justify-content: center;
   flex-shrink: 0;
 }
-.dp-conv-title { font-size: 0.88rem; font-weight: 800; color: #1E1F26; }
+.dp-conv-title { font-size: 0.88rem; font-weight: 700; color: #1E1F26; }
 .dp-conv-input-wrap {
   flex: 1;
   min-width: 220px;
@@ -3948,12 +4075,12 @@ body.dp-general-mode {
 .dp-cat-card {
   background: #FFFFFF;
   border: 1px solid #D9DFEA;
-  border-radius: 14px;
-  padding: 22px;
+  border-radius: 16px;
+  padding: 24px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 14px;
+  gap: 16px;
   text-align: left;
   text-decoration: none;
   color: inherit;
@@ -3972,7 +4099,7 @@ body.dp-general-mode {
   justify-content: space-between;
   gap: 12px;
 }
-.dp-cat-head-left { display: flex; align-items: center; gap: 13px; min-width: 0; }
+.dp-cat-head-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
 .dp-cat-icon {
   width: 44px;
   height: 44px;
@@ -3985,8 +4112,8 @@ body.dp-general-mode {
   flex-shrink: 0;
 }
 .dp-cat-card.is-primary .dp-cat-icon { background: #283655; color: #FFFFFF; }
-.dp-cat-title { font-size: 1rem; font-weight: 800; color: #1E1F26; line-height: 1.3; }
-.dp-cat-sub { font-size: 0.72rem; font-weight: 700; color: #6E7B91; margin-top: 2px; }
+.dp-cat-title { font-size: 1rem; font-weight: 700; color: #1E1F26; line-height: 1.35; }
+.dp-cat-sub { font-size: 0.6875rem; font-weight: 600; color: #6E7B91; margin-top: 2px; }
 .dp-cat-arrow {
   width: 32px;
   height: 32px;
@@ -3996,16 +4123,16 @@ body.dp-general-mode {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.82rem;
-  font-weight: 800;
+  font-size: 0.75rem;
+  font-weight: 700;
   flex-shrink: 0;
   transition: all 0.15s ease;
 }
 .dp-cat-card:hover .dp-cat-arrow { background: #283655; color: #FFFFFF; }
-.dp-cat-desc { font-size: 0.79rem; color: #4D648D; line-height: 1.6; }
+.dp-cat-desc { font-size: 0.75rem; font-weight: 400; color: #4D648D; line-height: 1.625; }
 .dp-cat-foot {
   padding-top: 12px;
-  border-top: 1px solid #EEF2F7;
+  border-top: 1px solid #F4F4F5;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -4014,9 +4141,9 @@ body.dp-general-mode {
 .dp-cat-active-pill {
   background: #283655;
   color: #FFFFFF;
-  font-size: 0.68rem;
-  font-weight: 800;
-  padding: 3px 10px;
+  font-size: 0.625rem;
+  font-weight: 700;
+  padding: 4px 10px;
   border-radius: 9999px;
 }
 
@@ -4171,7 +4298,7 @@ body.dp-general-mode {
   font-family: inherit;
   padding: 2px 0;
 }
-.dp-mob-tab.is-active { color: #283655; font-weight: 800; }
+.dp-mob-tab.is-active { color: #283655; font-weight: 700; }
 .dp-mob-tab-pill {
   display: inline-flex;
   align-items: center;
@@ -4180,6 +4307,110 @@ body.dp-general-mode {
   border-radius: 9999px;
 }
 .dp-mob-tab.is-active .dp-mob-tab-pill { background: #D0E1F9; }
+
+/* Teacher-Only Student Switcher & View Toggle Styles */
+.dp-teacher-only-tab { display: none; }
+body.dp-is-teacher .dp-teacher-only-tab { display: flex; }
+body.dp-is-teacher #dp-header-login-btn { display: none !important; }
+body.dp-has-student #dp-header-login-btn { display: none !important; }
+body.dp-is-teacher .dp-sidebar-login-strip { display: none !important; }
+body.dp-is-teacher .dp-general-only-block { display: none !important; }
+.dp-view-toggle-btn {
+  display: none;
+  align-items: center;
+  gap: 5px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 9999px;
+  border: 1px solid #D9DFEA;
+  background: #F5F7FA;
+  color: #283655;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+.dp-view-toggle-btn:hover { border-color: #283655; background: #E5EFFC; }
+.dp-view-toggle-btn.is-preview-return {
+  background: #FFF4C2;
+  border-color: #DEC96F;
+  color: #1E1F26;
+}
+.dp-view-toggle-btn.is-preview-return:hover { background: #F7E59A; }
+
+.dp-student-switch-bar {
+  background: #FFFFFF;
+  border: 2px solid #283655;
+  padding: 18px 20px;
+  margin-bottom: 18px;
+}
+.dp-student-select {
+  padding: 9px 14px;
+  border-radius: 8px;
+  border: 1.5px solid #283655;
+  background: #FFFFFF;
+  color: #1E1F26;
+  font-size: 0.88rem;
+  font-weight: 700;
+  font-family: inherit;
+  min-width: 240px;
+  cursor: pointer;
+  outline: none;
+}
+.dp-student-chip-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+.dp-student-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: 1px solid #D9DFEA;
+  background: #F5F7FA;
+  color: #1E1F26;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.14s ease;
+}
+.dp-student-chip:hover { border-color: #283655; background: #E5EFFC; }
+.dp-student-chip.is-selected {
+  background: #283655;
+  border-color: #283655;
+  color: #FFFFFF;
+}
+.dp-student-chip-id {
+  font-size: 0.66rem;
+  opacity: 0.75;
+  font-weight: 700;
+}
+.dp-student-sub-dot {
+  background: #10B981;
+  color: #FFFFFF;
+  font-size: 0.62rem;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 9999px;
+}
+.dp-teacher-home-strip {
+  display: none;
+  background: #283655;
+  color: #FFFFFF;
+  padding: 12px 18px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+}
+body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
 
 @media (max-width: 900px) {
   .dp-dxa-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -4213,7 +4444,7 @@ body.dp-general-mode {
     <button class="sidebar-close-btn" onclick="closeSidebar()">✕</button>
   </div>
 
-  <div style="padding:12px 18px; background:#EEF7FB; border-bottom:1px solid #BDE0F2; display:flex; align-items:center; justify-content:space-between;">
+  <div class="dp-sidebar-login-strip" style="padding:12px 18px; background:#EEF7FB; border-bottom:1px solid #BDE0F2; display:flex; align-items:center; justify-content:space-between;">
     <div class="unified-student-badge" style="cursor:pointer; display:inline-flex; align-items:center; gap:6px;" onclick="window.AppAuth ? window.AppAuth.openUserMenu() : null">
       <span>🔑</span> <span style="font-weight:700; font-size:0.88rem;">ログイン</span>
     </div>
@@ -4394,29 +4625,34 @@ body.dp-general-mode {
     </form>
 
     <div class="dp-hdr-right">
+      <!-- リアルタイム件数同期ミラー（ヘッダーに余計なボタンを出さず、マイページ/E2Eと完全同期） -->
+      <span id="header-saved-count" class="dp-sr-sync">0</span>
+      <span id="header-user-name" class="dp-sr-sync">マイページ</span>
+
       <button type="button" class="dp-util-btn dp-util-hide-mob" onclick="dpToggleLang()">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
         <span data-dp-i18n="langLabel">日本語</span>
       </button>
-      <button type="button" class="dp-util-btn" onclick="openModal('mylist')" title="マイリストを開く">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-        <span id="header-saved-count" style="background:#283655; color:#FFFFFF; font-size:0.7rem; padding:1px 6px; border-radius:999px; font-weight:800;">0</span>
+
+      <!-- ハク先生専用：先生画面 ⇄ 一般画面 1クリック切替（一般ユーザー・生徒には完全非表示） -->
+      <button type="button" id="dp-teacher-view-toggle" class="dp-view-toggle-btn" onclick="dpToggleTeacherGeneralView()" title="先生本人だけ「先生画面」と「一般画面」を切り替えられます">
+        <span id="dp-teacher-view-toggle-lbl">一般画面を見る</span>
       </button>
-      <button type="button" class="dp-util-btn unified-student-badge" onclick="window.AppAuth ? window.AppAuth.openUserMenu() : null" title="アカウント切替・ログイン">
-        <span>🔑</span>
-        <span id="header-user-name">ログイン</span>
+
+      <!-- 未ログイン時のみ表示する静かなログインボタン（ログイン後は非表示にしてヘッダーをdesign-preview1と完全一致に！） -->
+      <button type="button" id="dp-header-login-btn" class="dp-util-btn" onclick="window.AppAuth ? window.AppAuth.openLoginModal() : null" title="ログイン">
+        <span>ログイン</span>
       </button>
-      <!-- Hidden strictly for general users/students (preserved for Teacher E2E parity when teacher session is active) -->
-      <a href="mypage.html?tab=review" id="portal-header-lesson-hub" data-teacher-display="inline-flex" class="dp-util-btn teacher-only-lesson-hub" style="display:none;">
-        <span>📒</span><span>授業復習</span>
-      </a>
+
+      <!-- design-preview1 同一の ? 使い方ガイド & 設定アイコン -->
+      <button type="button" class="dp-circle-btn is-help dp-util-hide-mob" onclick="openModal('notice')" title="使い方ガイド・お知らせ">?</button>
       <a href="mypage.html" class="dp-circle-btn dp-util-hide-mob" id="top-user-chip" title="設定・マイページ">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
       </a>
     </div>
   </div>
 
-  <!-- 6-Tab Indigo Ribbon (General Mode ONLY: ホーム / 基礎 / 実践 / JLPT / メディア / マイページ) -->
+  <!-- Indigo Category Ribbon (一般: 6タブ / 先生ログイン時のみ「授業」「生徒管理」タブ自動ON) -->
   <nav class="dp-ribbon-wrap" aria-label="メインカテゴリ">
     <div class="dp-ribbon-inner">
       <button type="button" class="dp-rib-btn is-active" id="dp-rib-home" onclick="dpOpenHub('home')">
@@ -4439,6 +4675,15 @@ body.dp-general-mode {
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><line x1="10" y1="8" x2="18" y2="8"/><line x1="10" y1="13" x2="18" y2="13"/></svg>
         <span data-dp-i18n="tabMedia">メディア</span>
       </button>
+      <!-- 先生ログイン中のみ表示：授業・生徒管理タブ（一般＆生徒には完全非表示） -->
+      <button type="button" class="dp-rib-btn dp-teacher-only-tab" id="dp-rib-teacher-lessons" onclick="dpOpenHub('teacher_lessons')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        <span>授業</span>
+      </button>
+      <button type="button" class="dp-rib-btn dp-teacher-only-tab" id="dp-rib-teacher-students" onclick="dpOpenHub('teacher_students')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>生徒管理</span>
+      </button>
       <button type="button" class="dp-rib-btn" id="dp-rib-mypage" onclick="dpOpenHub('mypage')">
         <span class="dp-rib-avatar">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
@@ -4459,7 +4704,16 @@ body.dp-general-mode {
   <section id="dp-panel-home" class="dp-tab-panel is-active">
     <div class="dp-stack">
 
-      <!-- BLOCK 1: これ、日本語で何と言う？（3段階敬語変換・ライブ稼働） -->
+      <!-- 先生ログイン中のみ表示：現在の対象生徒＆1タップ生徒管理ジャンプバー -->
+      <div class="dp-teacher-home-strip">
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <span style="background:#FFF4C2; color:#1E1F26; padding:2px 9px; border-radius:9999px; font-size:0.68rem; font-weight:900;">先生モード</span>
+          <span id="dp-teacher-home-target-text" style="font-weight:800;">対象生徒：未選択</span>
+        </div>
+        <button type="button" onclick="dpOpenHub('teacher_students')" style="background:#FFFFFF; color:#283655; border:none; border-radius:8px; padding:6px 13px; font-size:0.76rem; font-weight:800; cursor:pointer; font-family:inherit;">生徒切り替え・生徒管理を開く →</button>
+      </div>
+
+      <!-- BLOCK 1: これ、日本語で何と言う？（design-preview1 1行スッキリ構成・ライブ稼働） -->
       <div class="dp-box-strong dp-conv-box">
         <div class="dp-conv-row">
           <div class="dp-conv-title-wrap">
@@ -4469,16 +4723,9 @@ body.dp-general-mode {
             <span class="dp-conv-title" data-dp-i18n="home3Title">これ、日本語で何と言う？</span>
           </div>
           <div class="dp-conv-input-wrap">
-            <input type="text" id="quick-search-input" class="dp-conv-input" placeholder="例：Thank you, 고마워, 谢谢, 唔該, 5分遅れます..." onkeydown="if(event.key==='Enter') executeQuickSearch()">
+            <input type="text" id="quick-search-input" class="dp-conv-input" placeholder="例：I'll be 5 minutes late. / ちょっと遅れます" onkeydown="if(event.key==='Enter') executeQuickSearch()">
             <button type="button" class="dp-btn-navy" onclick="executeQuickSearch()" data-dp-i18n="home3Btn">言い換える</button>
           </div>
-        </div>
-        <div class="dp-conv-tags">
-          <span>おすすめ：</span>
-          <span class="dp-conv-chip" onclick="quickSearchTag('Thank you')">Thank you</span>
-          <span class="dp-conv-chip" onclick="quickSearchTag('고마워')">고마워</span>
-          <span class="dp-conv-chip" onclick="quickSearchTag('谢谢')">谢谢</span>
-          <span class="dp-conv-chip" onclick="quickSearchTag('唔該')">唔該</span>
         </div>
         <div id="quick-search-results" class="quick-search-results" style="display:none; margin-top:12px;"></div>
       </div>
@@ -4517,8 +4764,8 @@ body.dp-general-mode {
         <a href="textbooks.html" class="dp-box-strong dp-resume-card" style="padding:20px 22px; display:flex; align-items:center; justify-content:space-between; gap:14px; text-decoration:none; color:inherit;">
           <div style="min-width:0;">
             <span class="dp-tag-pill" style="margin-bottom:8px;">前回の続きから</span>
-            <div style="font-size:1.02rem; font-weight:800; color:#1E1F26;">テキスト（Pre〜Stage 14・全78レッスン）</div>
-            <div style="font-size:0.78rem; color:#4D648D; margin-top:4px;">フラッシュカード連動・ネイティブ音声つきですぐ再開できます</div>
+            <div style="font-size:1rem; font-weight:700; color:#1E1F26;">テキスト Stage 1〜14</div>
+            <div style="font-size:0.75rem; color:#4D648D; margin-top:4px;">前回のレッスンからすぐ再開できます</div>
           </div>
           <span class="dp-accent-play">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
@@ -4526,11 +4773,11 @@ body.dp-general-mode {
         </a>
       </div>
 
-      <!-- BLOCK 4: 先生と会話練習（一般ユーザー向け） -->
-      <div class="dp-box" style="padding:16px 20px; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;">
+      <!-- BLOCK 4: 先生と実際に話してみよう（一般ユーザー向け：先生モード中は非表示） -->
+      <div class="dp-box dp-general-only-block" style="padding:16px 20px; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;">
         <div>
-          <div style="font-size:0.9rem; font-weight:800; color:#1E1F26;" data-dp-i18n="homeTutorTitle">日本語の先生と会話練習しませんか？</div>
-          <div style="font-size:0.74rem; color:#4D648D; margin-top:2px;" data-dp-i18n="homeTutorSub">アプリで学んだ表現を、マンツーマンのオンライン授業ですぐに実践できます。</div>
+          <div style="font-size:0.875rem; font-weight:700; color:#1E1F26;" data-dp-i18n="homeTutorTitle">先生と実際に話してみよう</div>
+          <div style="font-size:0.72rem; color:#4D648D; margin-top:2px;" data-dp-i18n="homeTutorSub">覚えた表現を、プロの日本語教師とマンツーマンレッスンで実践できます。</div>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <a href="https://tw.amazingtalker.com/" target="_blank" rel="noopener noreferrer" class="dp-btn-navy" style="border-radius:9999px;">AmazingTalker →</a>
@@ -4566,7 +4813,7 @@ body.dp-general-mode {
     </div>
   </section>
 
-  <!-- ================= TAB 2: 基礎 ================= -->
+  <!-- ================= TAB 2: 基礎（design-preview1 完全準拠の文言＆レイアウト） ================= -->
   <section id="dp-panel-basics" class="dp-tab-panel">
     <div class="dp-grid-2">
       <!-- 1. テキスト -->
@@ -4575,20 +4822,19 @@ body.dp-general-mode {
           <div class="dp-cat-top">
             <div class="dp-cat-head-left">
               <span class="dp-cat-icon">
-                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
               </span>
               <div>
                 <div class="dp-cat-title">テキスト</div>
-                <div class="dp-cat-sub">Pre〜Stage 14（全78レッスン）</div>
+                <div class="dp-cat-sub">段階的に学ぶ文法と会話</div>
               </div>
             </div>
             <span class="dp-cat-arrow">→</span>
           </div>
-          <div class="dp-cat-desc">ゼロから段階的に学べる体系的カリキュラム。フラッシュカード100%連動・ネイティブ音声・A4横PDF対応。</div>
+          <div class="dp-cat-desc">ゼロから段階的に学べる全12ステージ。豊富な例文と音声つきで、一歩ずつ着実に定着します</div>
         </div>
         <div class="dp-cat-foot">
-          <span class="dp-cat-active-pill">全78レッスン公開中</span>
-          <span style="font-size:0.74rem; font-weight:700; color:#4D648D;">テキストを開く →</span>
+          <span class="dp-cat-active-pill">Pre〜Stage 14（全78レッスン）</span>
         </div>
       </div>
 
@@ -4598,20 +4844,19 @@ body.dp-general-mode {
           <div class="dp-cat-top">
             <div class="dp-cat-head-left">
               <span class="dp-cat-icon">
-                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="6" width="15" height="13" rx="2"/><path d="M7 6V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-1"/></svg>
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><rect x="3" y="6" width="15" height="13" rx="2"/><path d="M7 6V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-1"/></svg>
               </span>
               <div>
                 <div class="dp-cat-title">フラッシュカード</div>
-                <div class="dp-cat-sub">初級 全14ステージ連動（2,217語）</div>
+                <div class="dp-cat-sub">音声つき単語・動詞活用</div>
               </div>
             </div>
             <span class="dp-cat-arrow">→</span>
           </div>
-          <div class="dp-cat-desc">テキスト完全連動・全97単元（2,217語）＋JLPT単語を網羅。3D両面フリップ・ふりがな切替・全単語ネイティブ音声つき。</div>
+          <div class="dp-cat-desc">テキストと連動した単語帳や動詞の活用を、ネイティブ音声を聞きながらリズムよく暗記できます</div>
         </div>
         <div class="dp-cat-foot">
-          <span class="dp-tag-pill">全11言語＆音声つき</span>
-          <span style="font-size:0.74rem; font-weight:700; color:#4D648D;">カードを開く →</span>
+          <span class="dp-tag-pill">初級 全14ステージ連動（2,217語）</span>
         </div>
       </a>
 
@@ -4621,7 +4866,7 @@ body.dp-general-mode {
           <div class="dp-cat-top">
             <div class="dp-cat-head-left">
               <span class="dp-cat-icon">
-                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
               </span>
               <div>
                 <div class="dp-cat-title">ライティング</div>
@@ -4630,7 +4875,7 @@ body.dp-general-mode {
             </div>
             <span class="dp-cat-arrow">→</span>
           </div>
-          <div class="dp-cat-desc">ひらがな・カタカナ・漢字の筆順アニメーション付きなぞり書き練習、読み書きドリル、そのまま印刷できるPDFシート。</div>
+          <div class="dp-cat-desc">ひらがな・カタカナ・漢字の正しい書き順を、画面でなぞりながら楽しく習得。印刷用シート付き</div>
         </div>
       </div>
 
@@ -4640,7 +4885,7 @@ body.dp-general-mode {
           <div class="dp-cat-top">
             <div class="dp-cat-head-left">
               <span class="dp-cat-icon">
-                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
               </span>
               <div>
                 <div class="dp-cat-title">苦手克服</div>
@@ -4649,13 +4894,13 @@ body.dp-general-mode {
             </div>
             <span class="dp-cat-arrow">→</span>
           </div>
-          <div class="dp-cat-desc">曖昧さゼロの助詞徹底攻略（は・が・に・で・を）、間違えやすい動詞の活用、オノマトペ図鑑を自分のペースで習得。</div>
+          <div class="dp-cat-desc">「は・が」などの助詞や動詞の活用、オノマトペまで。つまずきやすいポイントを集中強化できます</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ================= TAB 3: 実践 ================= -->
+  <!-- ================= TAB 3: 実践（design-preview1 完全準拠の文言＆レイアウト） ================= -->
   <section id="dp-panel-practice" class="dp-tab-panel">
     <div class="dp-grid-2">
       <!-- 1. AIと会話特訓 -->
@@ -4664,7 +4909,7 @@ body.dp-general-mode {
           <div class="dp-cat-top">
             <div class="dp-cat-head-left">
               <span class="dp-cat-icon">
-                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16.5 8.5a3.5 3.5 0 0 1 0 5"/><path d="M19.5 6a7 7 0 0 1 0 10"/></svg>
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16.5 8.5a3.5 3.5 0 0 1 0 5"/><path d="M19.5 6a7 7 0 0 1 0 10"/></svg>
               </span>
               <div>
                 <div class="dp-cat-title">AIと会話特訓</div>
@@ -4673,11 +4918,10 @@ body.dp-general-mode {
             </div>
             <span class="dp-cat-arrow">→</span>
           </div>
-          <div class="dp-cat-desc">カフェ・旅行・仕事などのリアルな場面をAIとロールプレイ。自然な日本語への添削や単語タップ辞書にも対応。</div>
+          <div class="dp-cat-desc">カフェや旅行先などの身近な場面をAIとロールプレイ。言いたい表現を「丁寧・ふつう・カジュアル」で聞き比べられます</div>
         </div>
         <div class="dp-cat-foot">
           <span class="dp-cat-active-pill">人気機能</span>
-          <span style="font-size:0.74rem; font-weight:700; color:#4D648D;">会話を始める →</span>
         </div>
       </div>
 
@@ -4687,7 +4931,7 @@ body.dp-general-mode {
           <div class="dp-cat-top">
             <div class="dp-cat-head-left">
               <span class="dp-cat-icon">
-                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
               </span>
               <div>
                 <div class="dp-cat-title">瞬間スピーキング</div>
@@ -4696,7 +4940,7 @@ body.dp-general-mode {
             </div>
             <span class="dp-cs-badge">準備中</span>
           </div>
-          <div class="dp-cat-desc">母国語を見てすぐ日本語で発話し、タップで答えとネイティブ音声を確認する瞬発スピーキング練習。</div>
+          <div class="dp-cat-desc">母国語を見てパッと日本語を口に出す発話トレーニング。答えを隠して声に出し、タップですぐ音声つきで確認できます</div>
         </div>
       </div>
 
@@ -4706,7 +4950,7 @@ body.dp-general-mode {
           <div class="dp-cat-top">
             <div class="dp-cat-head-left">
               <span class="dp-cat-icon">
-                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
               </span>
               <div>
                 <div class="dp-cat-title">シチュエーション別日本語</div>
@@ -4715,7 +4959,7 @@ body.dp-general-mode {
             </div>
             <span class="dp-cs-badge">準備中</span>
           </div>
-          <div class="dp-cat-desc">レストラン・買い物・ホテル・病院・ビジネスなど、そのまま使えるフレーズを場面別に学ぶコース。</div>
+          <div class="dp-cat-desc">旅行・カフェ・買い物・暮らし・仕事まで身近な場面ごとに、定番フレーズを覚えてそのままAIと実践練習できます</div>
         </div>
       </div>
 
@@ -4725,7 +4969,7 @@ body.dp-general-mode {
           <div class="dp-cat-top">
             <div class="dp-cat-head-left">
               <span class="dp-cat-icon">
-                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
               </span>
               <div>
                 <div class="dp-cat-title">ビジネス敬語</div>
@@ -4734,7 +4978,7 @@ body.dp-general-mode {
             </div>
             <span class="dp-cat-arrow">→</span>
           </div>
-          <div class="dp-cat-desc">変換カード（351表現）➔ 紛らわしい4択 ➔ 場面別発話＆件名から作るビジネスメール実践道場。</div>
+          <div class="dp-cat-desc">職場で迷わない敬語の基本から、目上の人への自然な言い換え・ビジネスメールの書き方まで実践的に学べます</div>
         </div>
       </a>
 
@@ -4744,7 +4988,7 @@ body.dp-general-mode {
           <div class="dp-cat-top">
             <div class="dp-cat-head-left">
               <span class="dp-cat-icon">
-                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
               </span>
               <div>
                 <div class="dp-cat-title">AI日記添削</div>
@@ -4753,7 +4997,7 @@ body.dp-general-mode {
             </div>
             <span class="dp-cat-arrow">→</span>
           </div>
-          <div class="dp-cat-desc">今日のできごとや想いを自由に書くと、AIがより自然な言い回しや文法アドバイスを即座に提案します。</div>
+          <div class="dp-cat-desc">今日あったことを自由に日本語で書いてみよう。ネイティブらしい自然な言い回しにやさしく添削します</div>
         </div>
       </div>
     </div>
@@ -4764,7 +5008,7 @@ body.dp-general-mode {
     <div id="dp-jlpt-stage"></div>
   </section>
 
-  <!-- ================= TAB 5: メディア ================= -->
+  <!-- ================= TAB 5: メディア（design-preview1 完全準拠の文言＆レイアウト） ================= -->
   <section id="dp-panel-media" class="dp-tab-panel">
     <div class="dp-grid-2">
       <!-- 1. ニュースで学ぶ日本語（既存モーダル稼働） -->
@@ -4773,16 +5017,16 @@ body.dp-general-mode {
           <div class="dp-cat-top">
             <div class="dp-cat-head-left">
               <span class="dp-cat-icon">
-                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><line x1="10" y1="8" x2="18" y2="8"/><line x1="10" y1="13" x2="18" y2="13"/></svg>
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><line x1="10" y1="8" x2="18" y2="8"/><line x1="10" y1="13" x2="18" y2="13"/></svg>
               </span>
               <div>
                 <div class="dp-cat-title">ニュースで学ぶ日本語</div>
-                <div class="dp-cat-sub">やさしい日本語ニュースと音声</div>
+                <div class="dp-cat-sub">やさしい日本語ニュースとクイズ</div>
               </div>
             </div>
             <span class="dp-cat-arrow">→</span>
           </div>
-          <div class="dp-cat-desc">日本の身近な話題をレベル別に読めるニュース教材。1分シャドーイング音声と動画連動で生きた日本語を習得。</div>
+          <div class="dp-cat-desc">日本の身近な話題をやさしい日本語で毎日更新。音読音声つきでリスニング力も自然と伸びます</div>
         </div>
       </div>
 
@@ -4792,7 +5036,7 @@ body.dp-general-mode {
           <div class="dp-cat-top">
             <div class="dp-cat-head-left">
               <span class="dp-cat-icon">
-                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
               </span>
               <div>
                 <div class="dp-cat-title">今週のお題＆アンケート</div>
@@ -4801,7 +5045,7 @@ body.dp-general-mode {
             </div>
             <span class="dp-cs-badge">準備中</span>
           </div>
-          <div class="dp-cat-desc">週1回の選択式アンケート投票＆日本語1行投稿。毎週の結果発表を見ながら楽しく続けられます。</div>
+          <div class="dp-cat-desc">週1回の選択式アンケート投票＆日本語1行投稿。毎週の結果発表を見ながら世界中の学習者と楽しく続けられます</div>
         </div>
       </div>
 
@@ -4811,7 +5055,7 @@ body.dp-general-mode {
           <div class="dp-cat-top">
             <div class="dp-cat-head-left">
               <span class="dp-cat-icon">
-                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><polygon points="5 3 19 12 5 21 5 3"/></svg>
               </span>
               <div>
                 <div class="dp-cat-title">YouTube 動画</div>
@@ -4820,7 +5064,7 @@ body.dp-general-mode {
             </div>
             <span class="dp-cs-badge">準備中</span>
           </div>
-          <div class="dp-cat-desc">スキマ時間に1分で観られる表現解説やシャドーイング動画で、生きたイントネーションを体感できます。</div>
+          <div class="dp-cat-desc">スキマ時間に1分で観られる表現解説やシャドーイング動画で、生きたイントネーションを体感できます</div>
         </div>
       </div>
 
@@ -4830,7 +5074,7 @@ body.dp-general-mode {
           <div class="dp-cat-top">
             <div class="dp-cat-head-left">
               <span class="dp-cat-icon">
-                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
               </span>
               <div>
                 <div class="dp-cat-title">ブログ・コラム</div>
@@ -4839,65 +5083,138 @@ body.dp-general-mode {
             </div>
             <span class="dp-cs-badge">準備中</span>
           </div>
-          <div class="dp-cat-desc">教科書には載っていない表現の使い分けや日本の暮らし・文化を、読みもの感覚で楽しく解説。</div>
+          <div class="dp-cat-desc">教科書には載っていないニュアンスの違いや日本の暮らし・文化を、読みもの感覚で楽しく解説</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ================= TAB 6: マイページ ================= -->
+  <!-- ================= TAB 6 (先生専用): 授業（生徒からは完全非表示・準備中ステータス付き） ================= -->
+  <section id="dp-panel-teacher_lessons" class="dp-tab-panel">
+    <div class="dp-stack">
+      <div class="dp-box" style="padding:16px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+        <div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span style="font-size:0.95rem; font-weight:700; color:#1E1F26;">授業（対象生徒：<span id="dp-lessons-target-name">未選択</span>）</span>
+            <span class="dp-cs-badge">生徒側は現在非表示・準備中</span>
+          </div>
+          <div style="font-size:0.74rem; color:#6E7B91; margin-top:3px;">対象生徒の切り替えは「生徒管理」タブの一番上からログアウト不要で行えます</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <!-- 先生専用復習リンク（生徒・未ログイン・一般プレビュー中は display:none 厳守） -->
+          <a href="mypage.html?tab=review" id="portal-header-lesson-hub" data-teacher-display="inline-flex" class="dp-btn-outline teacher-only-lesson-hub" style="display:none; padding:7px 13px; font-size:0.75rem;">授業復習・宿題を開く →</a>
+          <button type="button" class="dp-btn-navy" style="padding:7px 14px; font-size:0.75rem;" onclick="dpOpenHub('teacher_students')">生徒を切り替える</button>
+        </div>
+      </div>
+
+      <!-- チャット（準備中 — design-preview1 準拠） -->
+      <div aria-disabled="true" class="dp-box dp-coming-soon" style="padding:16px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px;">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span class="dp-cat-icon" style="width:36px; height:36px; border-radius:10px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+          <div>
+            <div style="font-size:0.88rem; font-weight:700; color:#1E1F26;">生徒とのチャット</div>
+            <div style="font-size:0.74rem; color:#6E7B91;">メッセージ履歴・返信機能</div>
+          </div>
+        </div>
+        <span class="dp-cs-badge">準備中</span>
+      </div>
+
+      <div class="dp-grid-3">
+        <a href="mypage.html?tab=homework" class="dp-cat-card">
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div class="dp-cat-top">
+              <span class="dp-cat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+              <span class="dp-cat-arrow">→</span>
+            </div>
+            <div class="dp-cat-title">今回の宿題</div>
+            <div class="dp-cat-desc">先生から届いた課題を確認して、そのままアプリから提出できます</div>
+          </div>
+        </a>
+        <a href="mypage.html?tab=review" class="dp-cat-card is-primary">
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div class="dp-cat-top">
+              <span class="dp-cat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+              <span class="dp-cat-arrow">→</span>
+            </div>
+            <div class="dp-cat-title">授業の復習・共有ノート</div>
+            <div class="dp-cat-desc">前回のレッスンで出てきた単語や先生からのまとめを、いつでも見返せます</div>
+          </div>
+        </a>
+        <a href="mypage.html?studio=1" class="dp-cat-card">
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div class="dp-cat-top">
+              <span class="dp-cat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
+              <span class="dp-cat-arrow">→</span>
+            </div>
+            <div class="dp-cat-title">板書アルバム</div>
+            <div class="dp-cat-desc">授業中に先生が書いたホワイトボードを日付ごとに自動保存。復習にすぐ振り返れます</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 7 (先生専用): 生徒管理（一番上に1タップ生徒切り替え！） ================= -->
+  <section id="dp-panel-teacher_students" class="dp-tab-panel">
+    <div id="dp-teacher-students-stage"></div>
+  </section>
+
+  <!-- ================= TAB 6: マイページ（design-preview1 完全準拠の文言＆レイアウト） ================= -->
   <section id="dp-panel-mypage" class="dp-tab-panel">
     <div class="dp-stack">
       <div class="dp-grid-2">
         <!-- 1. マイリスト（リアルタイム同期 #hero-saved-vocab） -->
-        <div role="button" tabindex="0" class="dp-box-strong" onclick="openModal('mylist')" style="padding:22px; display:flex; align-items:flex-start; gap:14px; cursor:pointer;">
-          <span class="dp-cat-icon" style="background:#283655; color:#FFFFFF;">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        <div role="button" tabindex="0" class="dp-box-strong" onclick="openModal('mylist')" style="padding:24px; display:flex; align-items:flex-start; gap:16px; cursor:pointer;">
+          <span class="dp-cat-icon" style="background:#E5EFFC; color:#283655;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
           </span>
           <div style="flex:1; min-width:0;">
             <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-              <span style="font-size:1rem; font-weight:800; color:#1E1F26;">マイリスト</span>
-              <span style="font-size:0.9rem; font-weight:900; color:#283655;"><span id="hero-saved-vocab">0</span> 語</span>
+              <span style="font-size:1rem; font-weight:700; color:#1E1F26;">マイリスト</span>
+              <span style="font-size:0.78rem; font-weight:700; color:#4D648D;"><span id="hero-saved-vocab">0</span></span>
             </div>
-            <p style="font-size:0.78rem; color:#4D648D; margin-top:5px; line-height:1.5;">保存した単語や表現をまとめて復習・テストできます。</p>
+            <p style="font-size:0.75rem; color:#4D648D; margin-top:6px; line-height:1.55;">テキストやニュースで保存した単語・フレーズをまとめて管理。自分だけの確認テストも作れます。</p>
           </div>
         </div>
 
         <!-- 2. スマート復習（準備中） -->
-        <div aria-disabled="true" class="dp-box dp-coming-soon" style="padding:22px; display:flex; align-items:flex-start; gap:14px;">
+        <div aria-disabled="true" class="dp-box dp-coming-soon" style="padding:24px; display:flex; align-items:flex-start; gap:16px;">
           <span class="dp-cat-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
           </span>
           <div style="flex:1; min-width:0;">
             <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-              <span style="font-size:1rem; font-weight:800; color:#1E1F26;">スマート復習</span>
+              <span style="font-size:1rem; font-weight:700; color:#1E1F26;">スマート復習</span>
               <span class="dp-cs-badge">準備中</span>
             </div>
-            <p style="font-size:0.78rem; color:#4D648D; margin-top:5px; line-height:1.5;">忘れる直前に自動で出題して、1日3分で記憶を定着。</p>
+            <p style="font-size:0.75rem; color:#4D648D; margin-top:6px; line-height:1.55;">記憶が薄れるベストなタイミングで自動出題。1日3分の復習でしっかり定着させます。</p>
           </div>
         </div>
       </div>
 
-      <!-- 3. 学習進捗・履歴パネル（既存リアルタイム進捗IDと連動） -->
-      <div class="dp-box" style="padding:22px;">
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding-bottom:14px; border-bottom:1px solid #EEF2F7; margin-bottom:16px;">
+      <!-- 3. 学習の進捗・履歴パネル（既存リアルタイム進捗IDと連動） -->
+      <div class="dp-box" style="padding:24px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding-bottom:14px; border-bottom:1px solid #D9DFEA; margin-bottom:16px;">
           <div>
-            <div style="font-size:1rem; font-weight:800; color:#1E1F26;">学習進捗・履歴</div>
-            <div style="font-size:0.78rem; color:#4D648D; margin-top:3px;">
+            <div style="font-size:1rem; font-weight:700; color:#1E1F26;">学習の進捗・履歴</div>
+            <div style="font-size:0.75rem; color:#4D648D; margin-top:4px;">
               完了レッスン：<strong id="hero-completed-lessons" style="color:#1E1F26;">0 / 78</strong>
               <span style="margin:0 8px; color:#D9DFEA;">／</span>
-              ポイント：<strong id="header-points-display" style="color:#1E1F26;">120 pt</strong>
+              保有ポイント：<strong id="header-points-display" style="color:#1E1F26;">120 pt</strong>
             </div>
           </div>
-          <a href="mypage.html" class="dp-btn-navy">詳しいマイページを開く →</a>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="dp-btn-outline" style="padding:7px 13px; font-size:0.75rem;" onclick="window.AppAuth ? window.AppAuth.openUserMenu() : null">アカウント設定・切替</button>
+            <a href="mypage.html" class="dp-btn-navy" style="padding:7px 14px; font-size:0.75rem;">詳しいマイページを開く →</a>
+          </div>
         </div>
 
         <div style="display:flex; flex-direction:column; gap:8px;">
-          <div style="display:flex; justify-content:space-between; font-size:0.78rem; font-weight:700; color:#4D648D;">
+          <div style="display:flex; justify-content:space-between; font-size:0.75rem; font-weight:700; color:#4D648D;">
             <span>全体進捗</span>
             <span id="main-progress-text" style="color:#1E1F26;">0 / 78 レッスン完了 (0%)</span>
           </div>
-          <div style="height:10px; border-radius:9999px; background:#D0E1F9; overflow:hidden;">
+          <div style="height:8px; border-radius:9999px; background:#D0E1F9; overflow:hidden;">
             <div id="main-progress-bar" style="height:100%; width:0%; background:#283655; border-radius:9999px; transition:width 0.3s ease;"></div>
           </div>
         </div>
@@ -4924,6 +5241,10 @@ body.dp-general-mode {
   <button type="button" class="dp-mob-tab" id="dp-mob-jlpt" onclick="dpOpenHub('jlpt')">
     <span class="dp-mob-tab-pill"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 12l2 2 4-4"/></svg></span>
     <span data-dp-i18n="tabJlpt">JLPT</span>
+  </button>
+  <button type="button" class="dp-mob-tab dp-teacher-only-tab" id="dp-mob-teacher_students" onclick="dpOpenHub('teacher_students')">
+    <span class="dp-mob-tab-pill"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></span>
+    <span>生徒管理</span>
   </button>
   <button type="button" class="dp-mob-tab" id="dp-mob-mypage" onclick="dpOpenHub('mypage')">
     <span class="dp-mob-tab-pill"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span>
@@ -6156,15 +6477,15 @@ body.dp-general-mode {
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
-<script src="database/class_vocab_data.js?v=20261207_2117"></script>
-<script src="database/jlpt_vocab_all.js?v=20261207_2117" async fetchpriority="low"></script>
-<script src="database/modern_slang_data.js?v=20261207_2117"></script>
-<script src="database/dictionary_data.js?v=20261207_2117" async fetchpriority="low"></script>
-<script src="js/smart_dictionary.js?v=20261207_2117"></script>
-<script src="js/data.js?v=20261207_2117"></script>
-<script src="auth.js?v=20261207_2117"></script>
-<script src="user_progress.js?v=20261207_2117"></script>
-<script src="js/lesson_hub.js?v=20261207_2117"></script>
+<script src="database/class_vocab_data.js?v=20261207_2344"></script>
+<script src="database/jlpt_vocab_all.js?v=20261207_2344" async fetchpriority="low"></script>
+<script src="database/modern_slang_data.js?v=20261207_2344"></script>
+<script src="database/dictionary_data.js?v=20261207_2344" async fetchpriority="low"></script>
+<script src="js/smart_dictionary.js?v=20261207_2344"></script>
+<script src="js/data.js?v=20261207_2344"></script>
+<script src="auth.js?v=20261207_2344"></script>
+<script src="user_progress.js?v=20261207_2344"></script>
+<script src="js/lesson_hub.js?v=20261207_2344"></script>
 
 <script src="database/kanji_practice_sheets_data.js"></script>
 <script src="database/kanji_writing_quiz_data.js"></script>
@@ -18282,13 +18603,16 @@ Advice: Explanation in ${targetLangName} why it is corrected.
   };
 
   window.dpOpenHub = function(hub) {
-    const valid = ['home', 'basics', 'practice', 'jlpt', 'media', 'mypage'];
+    const valid = ['home', 'basics', 'practice', 'jlpt', 'media', 'teacher_lessons', 'teacher_students', 'mypage'];
+    const isTeacherActive = !!(window.AppAuth && typeof window.AppAuth.isTeacher === 'function' && window.AppAuth.isTeacher());
+    if ((hub === 'teacher_lessons' || hub === 'teacher_students') && !isTeacherActive) hub = 'home';
     if (!valid.includes(hub)) hub = 'home';
     dpCurrentHub = hub;
     valid.forEach(k => {
       const panel = document.getElementById('dp-panel-' + k);
       if (panel) panel.classList.toggle('is-active', k === hub);
-      const rib = document.getElementById('dp-rib-' + k);
+      const ribId = k === 'teacher_lessons' ? 'dp-rib-teacher-lessons' : (k === 'teacher_students' ? 'dp-rib-teacher-students' : 'dp-rib-' + k);
+      const rib = document.getElementById(ribId);
       if (rib) rib.classList.toggle('is-active', k === hub);
       const mob = document.getElementById('dp-mob-' + k);
       if (mob) mob.classList.toggle('is-active', k === hub);
@@ -18301,8 +18625,174 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     if (hub === 'jlpt') {
       dpRenderJlptStage();
     }
+    if (hub === 'teacher_students') {
+      dpRenderTeacherStudentsPanel();
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+
+  /* ---- ハク先生専用：先生画面 ⇄ 一般画面 切替 ＆ 生徒管理一番上の生徒切り替え ---- */
+  window.dpToggleTeacherGeneralView = function() {
+    if (!window.AppAuth || !window.AppAuth.hasTeacherSession || !window.AppAuth.hasTeacherSession()) return;
+    window.AppAuth.toggleStudentViewPreview();
+    dpSyncTeacherModeUI();
+  };
+
+  window.dpSwitchStudentFromPanel = function(studentId) {
+    if (!window.AppAuth || !window.AppAuth.switchTeacherTargetStudent) return;
+    window.AppAuth.switchTeacherTargetStudent(studentId);
+    dpSyncTeacherModeUI();
+    if (dpCurrentHub === 'teacher_students') dpRenderTeacherStudentsPanel();
+  };
+
+  window.dpTeacherLogout = function() {
+    if (window.AppAuth && typeof window.AppAuth.promptLogout === 'function') {
+      window.AppAuth.promptLogout();
+    }
+  };
+
+  function dpEscapeHtml(s) {
+    return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function dpRenderTeacherStudentsPanel() {
+    const stage = document.getElementById('dp-teacher-students-stage');
+    if (!stage || !window.AppAuth || !window.AppAuth.isTeacher || !window.AppAuth.isTeacher()) return;
+
+    const allStudents = (typeof window.AppAuth.getStudents === 'function' ? window.AppAuth.getStudents() : [])
+      .filter(s => s && s.id && s.id !== 'haku' && s.id !== 'admin');
+    const cur = window.AppAuth.getCurrentStudent ? window.AppAuth.getCurrentStudent() : null;
+    const curId = cur ? String(cur.id) : 'haku';
+    const isTarget = cur && curId !== 'haku' && curId !== 'admin';
+
+    const langLabels = { en: 'English', ko: '한국어', zh_TW: '繁體中文', zh_CN: '简体中文', zh_HK: '粵語', fr: 'Français', es: 'Español', de: 'Deutsch', id: 'Indonesia', vi: 'Tiếng Việt', th: 'ไทย' };
+
+    stage.innerHTML = `
+      <!-- 一番上：ログアウト不要・1タップ生徒切り替えカード -->
+      <div class="dp-student-switch-bar" id="dp-teacher-student-switcher-top">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; padding-bottom:12px; border-bottom:1px solid #EEF2F7;">
+          <div>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span style="background:#283655; color:#FFFFFF; font-size:0.68rem; font-weight:800; padding:2px 9px; border-radius:6px;">生徒切り替え</span>
+              <span style="font-size:1rem; font-weight:800; color:#1E1F26;">ログアウト不要で全画面の生徒を切り替え</span>
+            </div>
+            <div style="font-size:0.76rem; color:#6E7B91; margin-top:3px;">
+              現在選択中：<strong style="color:#1E1F26;">${isTarget ? `${dpEscapeHtml(cur.name)} さん (ID: ${dpEscapeHtml(cur.id)}・${langLabels[cur.lang] || cur.lang || 'EN'})` : 'ハク先生（生徒未選択）'}</strong>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="dp-btn-outline" style="padding:7px 12px; font-size:0.75rem;" onclick="dpToggleTeacherGeneralView()">👁 一般画面を見る</button>
+            <button type="button" class="dp-btn-outline" style="padding:7px 12px; font-size:0.75rem; color:#B91C1C; border-color:#FECACA;" onclick="dpTeacherLogout()">先生ログアウト</button>
+          </div>
+        </div>
+
+        <!-- ドロップダウン即切替 ＋ クイックアクション -->
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:14px;">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <label for="dp-teacher-student-select" style="font-size:0.8rem; font-weight:800; color:#283655;">生徒を選択：</label>
+            <select id="dp-teacher-student-select" class="dp-student-select" onchange="dpSwitchStudentFromPanel(this.value)">
+              <option value="haku" ${!isTarget ? 'selected' : ''}>ハク先生（生徒未選択）</option>
+              ${allStudents.map(s => {
+                const sub = window.AppAuth.getStudentSubmissionSummary ? window.AppAuth.getStudentSubmissionSummary(s.id) : null;
+                const badge = sub && sub.greenCount > 0 ? ` [提出${sub.greenCount}件]` : '';
+                return `<option value="${dpEscapeHtml(s.id)}" ${curId === String(s.id) ? 'selected' : ''}>${dpEscapeHtml(s.name)} (${dpEscapeHtml(s.id)} / ${langLabels[s.lang] || s.lang || 'EN'})${badge}</option>`;
+              }).join('')}
+            </select>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <a href="textbooks.html" class="dp-btn-outline" style="padding:7px 12px; font-size:0.76rem;">テキスト →</a>
+            <a href="index.html" class="dp-btn-outline" style="padding:7px 12px; font-size:0.76rem;">カード →</a>
+            <a href="mypage.html?tab=review" class="dp-btn-outline" style="padding:7px 12px; font-size:0.76rem;">復習・板書 →</a>
+            <a href="teacher_dashboard.html" class="dp-btn-navy" style="padding:7px 14px; font-size:0.76rem;">先生ダッシュボード →</a>
+          </div>
+        </div>
+
+        <!-- 1クリック生徒チップ一覧 -->
+        <div class="dp-student-chip-grid">
+          <button type="button" class="dp-student-chip ${!isTarget ? 'is-selected' : ''}" onclick="dpSwitchStudentFromPanel('haku')">
+            <span>ハク先生</span>
+          </button>
+          ${allStudents.map(s => {
+            const sub = window.AppAuth.getStudentSubmissionSummary ? window.AppAuth.getStudentSubmissionSummary(s.id) : null;
+            const cnt = sub ? sub.greenCount : 0;
+            return `
+              <button type="button" class="dp-student-chip ${curId === String(s.id) ? 'is-selected' : ''}" onclick="dpSwitchStudentFromPanel('${dpEscapeHtml(s.id)}')">
+                <span>${dpEscapeHtml(s.name)}</span>
+                <span class="dp-student-chip-id">${dpEscapeHtml(s.id)}</span>
+                ${cnt > 0 ? `<span class="dp-student-sub-dot">${cnt}</span>` : ''}
+              </button>`;
+          }).join('')}
+        </div>
+      </div>
+
+      <!-- 生徒一覧詳細カード（タップで即切り替え） -->
+      <div class="dp-box" style="padding:18px 20px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+          <div>
+            <div style="font-size:0.96rem; font-weight:800; color:#1E1F26;">生徒一覧（全 ${allStudents.length} 名）</div>
+            <div style="font-size:0.74rem; color:#6E7B91;">生徒をクリックすると即座に対象生徒へ切り替わります</div>
+          </div>
+          <a href="teacher_dashboard.html" class="dp-btn-outline" style="padding:6px 12px; font-size:0.75rem;">提出物・進捗メモを一括管理 →</a>
+        </div>
+        <div class="dp-grid-3">
+          ${allStudents.map(s => {
+            const note = window.AppAuth.getTeacherStudentNote ? window.AppAuth.getTeacherStudentNote(s.id) : null;
+            const sub = window.AppAuth.getStudentSubmissionSummary ? window.AppAuth.getStudentSubmissionSummary(s.id) : null;
+            const isSel = curId === String(s.id);
+            return `
+              <div role="button" tabindex="0" onclick="dpSwitchStudentFromPanel('${dpEscapeHtml(s.id)}')" style="cursor:pointer; padding:13px 15px; border-radius:10px; border:${isSel ? '2px solid #283655' : '1px solid #D9DFEA'}; background:${isSel ? '#E5EFFC' : '#FFFFFF'}; display:flex; flex-direction:column; gap:6px; transition:all 0.14s ease;">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
+                  <span style="font-size:0.88rem; font-weight:800; color:#1E1F26;">${dpEscapeHtml(s.name)}</span>
+                  <span style="font-size:0.68rem; font-weight:800; color:#4D648D; background:#F5F7FA; padding:1px 7px; border-radius:6px; border:1px solid #D9DFEA;">ID: ${dpEscapeHtml(s.id)}</span>
+                </div>
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; font-size:0.72rem; color:#6E7B91;">
+                  <span>${langLabels[s.lang] || s.lang || 'English'}${note && note.stage ? ' · ' + dpEscapeHtml(note.stage) : ''}</span>
+                  ${sub && sub.greenCount > 0 ? `<span class="dp-student-sub-dot">提出 ${sub.greenCount}件</span>` : (isSel ? '<span style="color:#283655; font-weight:800;">選択中</span>' : '')}
+                </div>
+              </div>`;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  function dpSyncTeacherModeUI() {
+    const auth = window.AppAuth;
+    const hasTeacher = !!(auth && typeof auth.hasTeacherSession === 'function' && auth.hasTeacherSession());
+    const isTeacherActive = !!(auth && typeof auth.isTeacher === 'function' && auth.isTeacher());
+    const isPreviewingGeneral = hasTeacher && !isTeacherActive;
+    const hasLoggedInStudent = !!(auth && typeof auth.isLoggedIn === 'function' && auth.isLoggedIn());
+
+    document.body.classList.toggle('dp-is-teacher', isTeacherActive);
+    document.body.classList.toggle('dp-has-student', hasLoggedInStudent);
+
+    const toggleBtn = document.getElementById('dp-teacher-view-toggle');
+    const toggleLbl = document.getElementById('dp-teacher-view-toggle-lbl');
+    if (toggleBtn && toggleLbl) {
+      if (hasTeacher) {
+        toggleBtn.style.display = 'inline-flex';
+        toggleBtn.classList.toggle('is-preview-return', isPreviewingGeneral);
+        toggleLbl.textContent = isPreviewingGeneral ? '🌸 先生画面に戻る' : '👁 一般画面を見る';
+      } else {
+        toggleBtn.style.display = 'none';
+      }
+    }
+
+    const cur = auth && auth.getCurrentStudent ? auth.getCurrentStudent() : null;
+    const isTarget = !!(cur && cur.id && cur.id !== 'haku' && cur.id !== 'admin');
+    const targetTxt = isTarget ? `${cur.name} さん (ID: ${cur.id})` : '未選択（ハク先生）';
+    const homeTargetEl = document.getElementById('dp-teacher-home-target-text');
+    if (homeTargetEl) homeTargetEl.textContent = '対象生徒：' + targetTxt;
+    const lesTargetEl = document.getElementById('dp-lessons-target-name');
+    if (lesTargetEl) lesTargetEl.textContent = targetTxt;
+
+    // 一般画面プレビューへ切り替えたとき、先生専用タブを開いていたらホームへ戻す
+    if (!isTeacherActive && (dpCurrentHub === 'teacher_lessons' || dpCurrentHub === 'teacher_students')) {
+      dpOpenHub('home');
+    } else if (isTeacherActive && dpCurrentHub === 'teacher_students') {
+      dpRenderTeacherStudentsPanel();
+    }
+  }
 
   /* ---- 6-Banner Center-Mode Infinite Peek Carousel (design-preview1) ---- */
   const DP_HOME_SLIDES = [
@@ -18627,6 +19117,16 @@ Advice: Explanation in ${targetLangName} why it is corrected.
   document.addEventListener('DOMContentLoaded', () => {
     dpInitHomeCarousel();
     dpRenderJlptStage();
+    dpSyncTeacherModeUI();
+    if (window.AppAuth && typeof window.AppAuth.onAuthStateChanged === 'function') {
+      window.AppAuth.onAuthStateChanged(() => { dpSyncTeacherModeUI(); });
+    }
+    window.addEventListener('haku-auth-synced', dpSyncTeacherModeUI);
+    window.addEventListener('storage', (ev) => {
+      if (ev && (ev.key === 'haku_current_student_id' || ev.key === 'haku_teacher_session' || ev.key === 'haku_teacher_student_view_mode' || ev.key === 'haku_auth_sync_ts')) {
+        dpSyncTeacherModeUI();
+      }
+    });
   });
 })();
 </script>
