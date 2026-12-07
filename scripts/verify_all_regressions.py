@@ -3553,6 +3553,123 @@ window.addEventListener('load', () => {
         ok("G60: Stage 1全6課 STEP 6 Homework(Part A自動採点4問・Part B作文トライ・Part C音読トライ)＆未ログイン完全非表示(案2)・生徒ログイン時表示＆4/4採点提出(実Chrome E2E)＋auth/textbooks/teacher_dashboard連動＆public完全同期 OK (FIX-076)")
 
     # -----------------------------------------------------------------
+    # [G61] 初級Ⅰ(N5)全39課(Pre-Stage〜Stage 6)完全新デザイン化・未作成(Soon)ゼロ化・STEP 6 Homework(案2)＆公式R2 Neural2音声完備＋実Chrome E2E (FIX-077)
+    # -----------------------------------------------------------------
+    g61_issues = []
+    _n5_expected_files = [
+        '00_Pre-Stage/PreStage_BasicRules.html', '00_Pre-Stage/PreStage-Lesson2.html', '00_Pre-Stage/PreStage-Lesson3.html',
+        '01_Stage1/Stage1-Lesson1.html', '01_Stage1/Stage1-Lesson2.html', '01_Stage1/Stage1-Lesson3.html',
+        '01_Stage1/Stage1-Lesson4.html', '01_Stage1/Stage1-Lesson5.html', '01_Stage1/Stage1-Lesson6.html',
+        '02_Stage2/Stage2-Lesson1.html', '02_Stage2/Stage2-Lesson2.html', '02_Stage2/Stage2-Lesson3.html',
+        '02_Stage2/Stage2-Lesson4.html', '02_Stage2/Stage2-Lesson5.html', '02_Stage2/Stage2-Lesson6.html',
+        '03_Stage3/Stage3-Lesson1.html', '03_Stage3/Stage3-Lesson2.html', '03_Stage3/Stage3-Lesson3.html',
+        '03_Stage3/Stage3-Lesson4.html', '03_Stage3/Stage3-Lesson5.html', '03_Stage3/Stage3-Lesson6.html',
+        '04_Stage4/Stage4-Lesson1.html', '04_Stage4/Stage4-Lesson2.html', '04_Stage4/Stage4-Lesson3.html',
+        '04_Stage4/Stage4-Lesson4.html', '04_Stage4/Stage4-Lesson5.html',
+        '05_Stage5/Stage5-Lesson1.html', '05_Stage5/Stage5-Lesson2.html', '05_Stage5/Stage5-Lesson3.html',
+        '05_Stage5/Stage5-Lesson4.html', '05_Stage5/Stage5-Lesson5.html',
+        '06_Stage6/Stage6-Lesson1.html', '06_Stage6/Stage6-Lesson2.html', '06_Stage6/Stage6-Lesson3.html',
+        '06_Stage6/Stage6-Lesson4.html', '06_Stage6/Stage6-Lesson5.html', '06_Stage6/Stage6-Lesson6.html',
+        '06_Stage6/Stage6-Lesson7.html', '06_Stage6/Stage6-Lesson8.html',
+    ]
+    for _nf61 in _n5_expected_files:
+        if not os.path.exists(os.path.join(REPO_ROOT, _nf61)):
+            g61_issues.append(f"N5新デザイン教材 '{_nf61}' が存在しません")
+            continue
+        _txt61 = read_text(_nf61)
+        for _tok61 in ('Klee One', 'id="step-node-6"', 'id="panel-6"', 'isHomeworkUnlocked', 'Part A · BASIC', 'Part B · トライしよう！', 'Part C · トライしよう！', 'R2_AUDIO_MAP'):
+            if _tok61 not in _txt61:
+                g61_issues.append(f"{_nf61} に必須要素 '{_tok61}' が欠落しています")
+                break
+    # textbooks.html 全78レッスンで未作成(file=null/None)ゼロ＆リンク切れゼロを確認
+    _tb61_r = read_text('textbooks.html')
+    _tb61_p = read_text('public/textbooks.html')
+    if _tb61_r != _tb61_p:
+        g61_issues.append("textbooks.html と public/textbooks.html が不一致です")
+    _m61_st = re.search(r'const STAGES = (\[[\s\S]*?\n\]);', _tb61_r)
+    if not _m61_st:
+        g61_issues.append("textbooks.html から STAGES JSON を抽出できません")
+    else:
+        _st61_list = json.loads(_m61_st.group(1))
+        _soon61 = [l.get('id') for s in _st61_list for l in s.get('lessons', []) if not l.get('file')]
+        _miss61 = [l.get('file') for s in _st61_list for l in s.get('lessons', []) if l.get('file') and not os.path.exists(os.path.join(REPO_ROOT, l['file']))]
+        if _soon61:
+            g61_issues.append(f"textbooks.html に未作成(Soon)レッスンが残存: {_soon61[:5]}")
+        if _miss61:
+            g61_issues.append(f"textbooks.html に存在しないファイルリンクあり: {_miss61[:5]}")
+
+    # 実Google Chrome E2E: 新規作成した Stage2-Lesson1.html でゲストSTEP 6非表示＆生徒ログインSTEP 6表示＋自動採点4/4確認
+    if os.path.exists(CHROME_BIN) and not g61_issues:
+        _g61_inject = """<script>
+window.__g61Errs = [];
+window.addEventListener('error', (e) => window.__g61Errs.push(String(e.message || e)));
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const out = { ok: false, errs: window.__g61Errs };
+    try {
+      const n6 = document.getElementById('step-node-6');
+      out.guestHidden = !!(n6 && getComputedStyle(n6).display === 'none');
+      localStorage.setItem('haku_current_student_id', '0020');
+      if (window.AppAuth && typeof window.AppAuth.syncSessionFromStorage === 'function') window.AppAuth.syncSessionFromStorage();
+      renderLessonHomeworkBox();
+      out.studentVisible = !!(n6 && getComputedStyle(n6).display !== 'none');
+      showStep(6);
+      out.stepIs6 = (curStep === 6);
+      selectHwChoice(0, 'さんびゃくえん');
+      selectHwChoice(1, 'はたち');
+      selectHwChoice(2, 'いくら');
+      pickHwOrderChip(3, 1);
+      pickHwOrderChip(3, 3);
+      pickHwOrderChip(3, 0);
+      pickHwOrderChip(3, 2);
+      gradeHwQuiz(false);
+      out.score = hwState.score;
+      out.audioCount = Object.keys(R2_AUDIO_MAP || {}).length;
+      out.ok = true;
+    } catch (e) { out.errs.push(String(e)); }
+    const d = document.createElement('div'); d.id = '__g61_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+  }, 500);
+});
+</script></body>"""
+        class _G61Handler(http.server.SimpleHTTPRequestHandler):
+            def __init__(self, *a, **kw): super().__init__(*a, directory=REPO_ROOT, **kw)
+            def log_message(self, *a): pass
+            def do_GET(self):
+                if self.path.split('?')[0] == '/02_Stage2/Stage2-Lesson1.html':
+                    _raw = read_text('02_Stage2/Stage2-Lesson1.html').replace('</body>', _g61_inject, 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_raw))); self.end_headers(); self.wfile.write(_raw); return
+                super().do_GET()
+        _srv61 = socketserver.TCPServer(('127.0.0.1', 0), _G61Handler)
+        _port61 = _srv61.server_address[1]
+        threading.Thread(target=_srv61.serve_forever, daemon=True).start()
+        try:
+            with tempfile.TemporaryDirectory(prefix='chrome_g61_') as _pd61:
+                _res61 = subprocess.run(
+                    [CHROME_BIN, '--headless=new', '--window-size=1280,800', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                     f'--user-data-dir={_pd61}',
+                     '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
+                     '--virtual-time-budget=3500', '--dump-dom', f'http://127.0.0.1:{_port61}/02_Stage2/Stage2-Lesson1.html'],
+                    capture_output=True, text=True, timeout=25
+                )
+            _m61 = re.search(r'<div id="__g61_res__">([\s\S]*?)</div>', _res61.stdout)
+            if not _m61:
+                g61_issues.append("実Chrome E2E(G61): テスト結果マーカーが取得できませんでした")
+            else:
+                import html as _html61
+                _r61e = json.loads(_html61.unescape(_m61.group(1)))
+                if not _r61e.get('ok') or _r61e.get('errs'):
+                    g61_issues.append(f"実Chrome E2E(G61) JSエラー: {_r61e.get('errs')}")
+                if not (_r61e.get('guestHidden') and _r61e.get('studentVisible') and _r61e.get('stepIs6') and _r61e.get('score') == 4 and _r61e.get('audioCount', 0) >= 20):
+                    g61_issues.append(f"実Chrome E2E(G61): Stage2-Lesson1検証異常 ({_r61e})")
+        finally:
+            _srv61.shutdown()
+
+    if g61_issues:
+        fail("G61: 初級Ⅰ(N5)全39課新デザイン完全化・Soonゼロ・STEP 6宿題＆R2公式音声完備＋実Chrome E2E (FIX-077)", "; ".join(g61_issues[:5]))
+    else:
+        ok("G61: 初級Ⅰ(N5)全39課(Pre-Stage〜Stage 6)100%新デザイン化・未作成(Soon)0件・リンク切れ0件・全課STEP 6 Homework(案2ログイン限定)＆R2公式Neural2音声完備＋実Chrome E2E(Stage2-Lesson1 4/4採点) OK (FIX-077)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

@@ -1,7 +1,7 @@
 {
   "version": "2026-12-08",
-  "min_protected_fixes": 76,
-  "min_regression_checks": 89,
+  "min_protected_fixes": 77,
+  "min_regression_checks": 90,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -460,6 +460,12 @@
       "category": "Stage 1 全6課 STEP 6 Homework 新設（Part A自動採点4問・Part B作文トライ・Part C音読トライ）＆ログイン生徒・先生限定表示（案2）",
       "requirement": "①01_Stage1/Stage1-Lesson1〜6.htmlの全6課にSTEP 6(Homework)タブ(#step-node-6)および専用パネル(#panel-6 / print-hide)を新設し、未ログインの一般閲覧者にはSTEP 6タブごと完全非表示(?step=6直打ちもSTEP 1へガード＝案2)とし、ログイン生徒または先生モード時のみ6ステップ表示へ切り替えること。②STEP 6内を Part A(基本チェック4問・選択3問+並べ替え1問・自動採点)、Part B(トライしよう！ガイドチップ付き自由作文＆写真添付)、Part C(トライしよう！STEP 5公式R2音声付き3回音読チェック)の3部構成とし、Part Aのみでも提出可能とすること。③auth.js/textbooks.html/teacher_dashboard.html(+public/ミラー)を?step=6&hw=1およびPart Aスコア・Part C音読状態の保存/提出トレイ表示へ連動させること",
       "automated_check": "verify_all_regressions.py:G60"
+    },
+    {
+      "id": "FIX-077",
+      "category": "初級Ⅰ(N5)全39課(Pre-Stage〜Stage 6)100%新デザイン完全化・未作成(Soon)ゼロ化・全課STEP 6 Homework(案2)＆公式R2 Neural2音声一括配信",
+      "requirement": "Pre-Stage(L1〜L3)・Stage 2(L1〜L6)・Stage 3(L1〜L6)・Stage 4(L1〜L5)・Stage 5(L1〜L5)・Stage 6(L1〜L8)の残り全33課をStage 1完全準拠の新デザイン(Klee One・STEP 1〜5・STEP 6 Homework Part A/B/C［未ログイン完全非表示＝案2］・Split 2B白板＆ペン・A4横PDF最適化・公式R2 Neural2音声)で作成・刷新し、textbooks.html(+public/)の未作成(Soon)レッスンを0件・リンク切れ0件にすること（N4仮リンクはlessons/旧版へ安全退避）",
+      "automated_check": "verify_all_regressions.py:G61"
     }
   ]
 }

@@ -1,0 +1,3174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stage 5 - Lesson 4: 頭が痛いです（体調・病院・薬局）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Klee+One:wght@400;600&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --header-bg: #005864;
+    --header-line: #6BD4DE;
+    --hero-dark: #004751;
+    --teal-deep: #004D47;
+    --teal-dark: #005864;
+    --teal-mid: #008698;
+    --teal-main: #00947A;
+    --teal-orient: #006897;
+    --teal-nattier: #007396;
+    --teal-soft: #7ACBC1;
+    --wakatake: #65B887;
+    --pill-bg: #D9F2F5;
+    --mint-bg: #EBF8F5;
+    --cyan-bg: #E4F4F9;
+    --cream-bg: #FFFDF2;
+    --cream-border: #DFD9B5;
+    --yellow-marker: #FDE047;
+    --gray-bg: #F1F2F4;
+    --gray-border: #B9C4C9;
+    --gray-badge: #64748B;
+    --text-dark: #132A2E;
+    --text-sub: #3B595F;
+    --border-light: #C4DFE6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { overflow-x: hidden; }
+  body {
+    font-family: 'Inter', "Yu Gothic", YuGothic, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+    background: #F2F9F8;
+    color: var(--text-dark);
+    line-height: 1.72;
+    padding-bottom: 80px;
+  }
+  /* 確定フォント F1: Klee One（教科書×鉛筆の温かみある日本語書体） */
+  .hero-h1, .f-block, .ex-jp, .ans-jp, .pq-text, .chat-jp, .pf-wrong, .pf-right,
+  .vd-box, .vd-card, .vd-pos-item {
+    font-family: 'Klee One', 'Noto Sans JP', sans-serif;
+    font-weight: 600;
+  }
+  ruby { ruby-align: center; -webkit-ruby-position: over; }
+  ruby rt { font-family: 'Klee One', 'Noto Sans JP', sans-serif; font-size: 0.54em; color: var(--teal-nattier); font-weight: 600; letter-spacing: -0.02em; }
+  body.hide-furigana rt, body.hide-furigana rp { display: none !important; }
+
+  header {
+    background: var(--header-bg);
+    border-bottom: 2px solid var(--header-line);
+    color: #FFFFFF;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 2px 10px rgba(0, 56, 66, 0.16);
+  }
+  .header-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 9px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: nowrap;
+  }
+  .h-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; overflow: hidden; }
+  .btn-back {
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(181, 226, 232, 0.6);
+    color: #FFFFFF;
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .btn-back:hover { background: #FFFFFF; color: var(--teal-dark); }
+  .badge-stage {
+    background: var(--teal-main);
+    border: 1.5px solid var(--teal-soft);
+    color: #FFFFFF;
+    font-size: 0.73rem;
+    font-weight: 800;
+    padding: 3px 11px;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .h-title { font-size: 0.94rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .h-controls { display: flex; align-items: center; gap: 7px; flex-wrap: nowrap; flex-shrink: 0; }
+  .ctrl-btn {
+    background: rgba(255,255,255,0.16);
+    color: #FFFFFF;
+    border: 1px solid rgba(181, 226, 232, 0.55);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-family: inherit;
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .ctrl-btn:hover, .ctrl-btn.active { background: #FFFFFF; color: var(--teal-dark); }
+
+  /* ヘッダー専用シンプルアイコンボタン（確定：板書B5 × ペンP1） */
+  .icon-tool-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    background: rgba(255,255,255,0.14);
+    color: #FFFFFF;
+    border: 1.5px solid rgba(181, 226, 232, 0.65);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.16s;
+  }
+  .icon-tool-btn:hover { background: rgba(255,255,255,0.26); }
+  .icon-tool-btn.active { background: #FFFFFF; color: var(--hero-dark); border-color: #FFFFFF; box-shadow: 0 2px 8px rgba(0,0,0,0.18); }
+
+  /* スマホ限定：タブレットまたはPC推奨バナー */
+  .mobile-rec-banner {
+    display: none;
+    background: #FFF4C2;
+    border-bottom: 1.5px solid #DEC96F;
+    color: #1E1F26;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  .mrb-inner { padding: 9px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .mrb-left { display: flex; align-items: center; gap: 8px; line-height: 1.4; }
+  .mrb-close { background: rgba(30,31,38,0.08); border: none; color: #1E1F26; border-radius: 999px; width: 24px; height: 24px; font-weight: 800; cursor: pointer; flex-shrink: 0; }
+
+  .container { max-width: 1040px; margin: 24px auto 0; padding: 0 20px; }
+
+  .lesson-hero {
+    background: #FFFFFF;
+    border: 1.5px solid #BFE0E6;
+    border-top: 7px solid var(--hero-dark);
+    border-radius: 20px;
+    padding: 28px 30px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 24px rgba(0, 71, 81, 0.08);
+    display: grid;
+    grid-template-columns: 1.12fr 1fr;
+    gap: 28px;
+    align-items: center;
+  }
+  .hero-kicker { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .kicker-pill {
+    background: var(--cyan-bg);
+    border: 1px solid #9CD8E2;
+    color: var(--teal-orient);
+    font-size: 0.74rem;
+    font-weight: 800;
+    padding: 3px 11px;
+    border-radius: 999px;
+  }
+  .kicker-pill.main { background: var(--hero-dark); border-color: var(--hero-dark); color: #FFFFFF; }
+  .hero-h1 { font-size: 1.7rem; font-weight: 800; color: var(--hero-dark); line-height: 1.38; margin-bottom: 8px; }
+  .hero-sub { font-size: 0.94rem; font-weight: 700; color: var(--teal-orient); margin-bottom: 14px; }
+  .hero-goal {
+    background: var(--cream-bg);
+    border: 1px solid var(--cream-border);
+    border-left: 5px solid var(--teal-main);
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 0.88rem;
+    color: var(--text-dark);
+  }
+  .hero-illust-frame { background: #FFFDF8; border: 2px solid #D3E7EA; border-radius: 16px; padding: 10px; text-align: center; }
+  .hero-illust-frame img { width: 100%; border-radius: 12px; display: block; }
+  .illust-cap { margin-top: 8px; font-size: 0.8rem; color: var(--text-sub); font-weight: 600; }
+
+  /* 完全オリジナル・連結ロードマップ型 5ステップレール（浮遊ピルタブと完全差別化！） */
+  .step-roadmap {
+    background: #FFFFFF;
+    border: 1.5px solid #C4DFE6;
+    border-radius: 14px;
+    padding: 10px 14px;
+    margin-bottom: 20px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    position: relative;
+    box-shadow: 0 4px 14px rgba(0, 71, 81, 0.05);
+  }
+  .step-node {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+    border-radius: 10px 10px 0 0;
+    padding: 9px 10px;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.16s;
+  }
+  .step-node:hover { background: #F4FBF9; }
+  .step-node:focus { outline: none; }
+  .step-node:focus-visible { box-shadow: inset 0 0 0 2px var(--teal-main); }
+  .step-node.active {
+    background: var(--mint-bg);
+    border-bottom-color: var(--teal-main);
+  }
+  .sn-num {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #E6F2F4;
+    color: var(--teal-dark);
+    font-size: 0.78rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: 0.16s;
+  }
+  .step-node.active .sn-num {
+    background: var(--hero-dark);
+    color: #FFFFFF;
+  }
+  .step-roadmap.has-hw-step {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .hw-submit-card {
+    margin-top: 4px;
+    background: #FFFFFF;
+    border: none;
+    border-radius: 14px;
+    padding: 4px 2px 6px;
+    box-shadow: none;
+  }
+  .hw-submit-card.hw-pulse { animation: hwPulseRing 1.3s ease; }
+  @keyframes hwPulseRing {
+    0% { box-shadow: 0 0 0 0 rgba(0, 128, 138, 0.42); }
+    60% { box-shadow: 0 0 0 10px rgba(0, 128, 138, 0); }
+    100% { box-shadow: none; }
+  }
+  .hw-head-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+  .hw-title { font-size: 1.02rem; font-weight: 800; color: var(--hero-dark); display: flex; align-items: center; gap: 8px; }
+  .hw-pill { display: inline-flex; align-items: center; gap: 5px; font-size: 0.74rem; font-weight: 800; padding: 4px 12px; border-radius: 999px; }
+  .hw-pill.assigned { background: #FFF4C2; color: #7A5600; border: 1px solid #DEC96F; }
+  .hw-pill.submitted { background: #DCFCE7; color: #065F46; border: 1px solid #86EFAC; }
+  .hw-pill.checked { background: #E0F2FE; color: #075985; border: 1px solid #7DD3FC; }
+  .hw-teacher-bar { background: #F0F6FA; border: 1px dashed #9EC5D0; border-radius: 12px; padding: 11px 14px; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 0.82rem; color: var(--hero-dark); font-weight: 700; }
+  .hw-part-card {
+    background: linear-gradient(180deg, #F9FDFD 0%, #FFFFFF 100%);
+    border: 1.5px solid #CFE5EA;
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+  }
+  .hw-part-card.is-try {
+    background: linear-gradient(180deg, #FFFDF5 0%, #FFFFFF 100%);
+    border-color: #EBDFA9;
+  }
+  .hw-part-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  .hw-part-title-wrap { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+  .hw-part-badge { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.03em; }
+  .hw-part-badge.basic { background: var(--hero-dark); color: #FFFFFF; }
+  .hw-part-badge.try { background: #FFF4C2; color: #7A5600; border: 1px solid #E5CF74; }
+  .hw-part-title { font-size: 0.98rem; font-weight: 800; color: var(--hero-dark); }
+  .hw-part-sub { font-size: 0.8rem; color: var(--text-sub); margin-bottom: 12px; line-height: 1.55; }
+  .hw-quiz-list { display: flex; flex-direction: column; gap: 12px; }
+  .hw-quiz-item { background: #FFFFFF; border: 1px solid #D8EAEF; border-radius: 12px; padding: 13px 15px; }
+  .hw-quiz-item.is-correct { border-color: #6EE7B7; background: #F4FDF8; }
+  .hw-quiz-item.is-wrong { border-color: #FCA5A5; background: #FFF7F7; }
+  .hw-q-head { font-size: 0.94rem; font-weight: 700; color: var(--text-dark); line-height: 1.65; margin-bottom: 4px; font-family: "Klee One", "Noto Sans JP", sans-serif; }
+  .hw-q-num { display: inline-block; font-family: "Nunito", "Noto Sans JP", sans-serif; font-size: 0.72rem; font-weight: 800; color: var(--teal-dark); background: #E6F4F6; border-radius: 6px; padding: 1px 7px; margin-right: 7px; vertical-align: 1px; }
+  .hw-q-hint { font-size: 0.78rem; color: var(--text-sub); margin-bottom: 9px; }
+  .hw-opt-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .hw-opt-btn {
+    border: 1.5px solid #C6DFE5;
+    background: #FFFFFF;
+    color: var(--hero-dark);
+    border-radius: 10px;
+    padding: 7px 15px;
+    font-family: "Klee One", "Noto Sans JP", sans-serif;
+    font-size: 0.94rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .hw-opt-btn:hover { background: #EEF8FA; border-color: var(--teal-main); }
+  .hw-opt-btn.selected { background: var(--hero-dark); color: #FFFFFF; border-color: var(--hero-dark); }
+  .hw-opt-btn.is-right-ans { background: #DCFCE7; color: #065F46; border-color: #34D399; }
+  .hw-opt-btn.is-wrong-pick { background: #FEE2E2; color: #991B1B; border-color: #F87171; }
+  .hw-order-slot {
+    min-height: 44px;
+    border: 1.5px dashed #9EC5D0;
+    border-radius: 10px;
+    background: #F8FCFD;
+    padding: 7px 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 9px;
+  }
+  .hw-order-placeholder { font-size: 0.8rem; color: var(--text-sub); }
+  .hw-order-chip {
+    border: 1.5px solid #B7DCE3;
+    background: #FFFFFF;
+    color: var(--hero-dark);
+    border-radius: 9px;
+    padding: 6px 12px;
+    font-family: "Klee One", "Noto Sans JP", sans-serif;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.14s;
+  }
+  .hw-order-chip:hover { border-color: var(--teal-main); background: #EDF8FA; }
+  .hw-order-chip.in-slot { background: #E3F3F6; border-color: var(--teal-main); }
+  .hw-order-chip.used { opacity: 0.35; cursor: default; pointer-events: none; }
+  .hw-q-fb { margin-top: 9px; font-size: 0.82rem; font-weight: 700; line-height: 1.55; padding: 7px 11px; border-radius: 8px; }
+  .hw-q-fb.ok { background: #DCFCE7; color: #065F46; }
+  .hw-q-fb.ng { background: #FEE2E2; color: #991B1B; }
+  .hw-quiz-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 13px; }
+  .hw-score-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px; font-size: 0.84rem; font-weight: 800; background: #E6F4F6; color: var(--hero-dark); }
+  .hw-score-pill.perfect { background: #DCFCE7; color: #065F46; }
+  .hw-guide-wrap { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; align-items: center; }
+  .hw-guide-label { font-size: 0.75rem; font-weight: 800; color: #7A5600; }
+  .hw-guide-chip {
+    border: 1px solid #E5CF74;
+    background: #FFFDF0;
+    color: #5C4300;
+    border-radius: 999px;
+    padding: 4px 11px;
+    font-family: "Klee One", "Noto Sans JP", sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.14s;
+  }
+  .hw-guide-chip:hover { background: #FFF4C2; }
+  .hw-prompt-box { background: #FFFFFF; border: 1px solid #EBDFA9; border-radius: 10px; padding: 10px 13px; font-size: 0.86rem; color: var(--text-dark); line-height: 1.6; margin-bottom: 10px; }
+  .hw-textarea { width: 100%; min-height: 92px; border: 1.5px solid #C4DFE6; border-radius: 10px; padding: 11px 13px; font-family: "Klee One", "Noto Sans JP", sans-serif; font-size: 0.96rem; line-height: 1.7; color: var(--text-dark); resize: vertical; background: #FFFFFF; }
+  .hw-textarea:focus { outline: none; border-color: var(--teal-main); box-shadow: 0 0 0 3px rgba(0, 128, 138, 0.14); }
+  .hw-aloud-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+  .hw-aloud-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #FFFFFF; border: 1px solid #EFE5BA; border-radius: 10px; padding: 9px 12px; }
+  .hw-aloud-jp { font-family: "Klee One", "Noto Sans JP", sans-serif; font-size: 0.95rem; font-weight: 700; color: var(--text-dark); line-height: 1.6; }
+  .hw-aloud-en { font-size: 0.77rem; color: var(--text-sub); margin-top: 2px; }
+  .hw-aloud-check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #FFFFFF;
+    border: 1.5px solid #E5CF74;
+    border-radius: 11px;
+    padding: 11px 14px;
+    cursor: pointer;
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--hero-dark);
+    transition: 0.15s;
+  }
+  .hw-aloud-check.checked { background: #DCFCE7; border-color: #34D399; color: #065F46; }
+  .hw-aloud-check input { width: 18px; height: 18px; accent-color: #059669; cursor: pointer; }
+  .hw-submit-footer {
+    background: #F4FAFB;
+    border: 1.5px solid #B7DCE3;
+    border-radius: 14px;
+    padding: 15px 18px;
+  }
+  .hw-actions-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .hw-btn-primary { display: inline-flex; align-items: center; gap: 7px; background: var(--hero-dark); color: #FFFFFF; border: none; border-radius: 999px; padding: 10px 22px; font-family: inherit; font-size: 0.86rem; font-weight: 800; cursor: pointer; transition: 0.16s; }
+  .hw-btn-primary:hover { background: var(--teal-main); transform: translateY(-1px); }
+  .hw-btn-sub { display: inline-flex; align-items: center; gap: 6px; background: #FFFFFF; color: var(--hero-dark); border: 1.5px solid #B7DCE3; border-radius: 999px; padding: 7px 14px; font-family: inherit; font-size: 0.79rem; font-weight: 800; cursor: pointer; }
+  .hw-btn-sub:hover { background: var(--mint-bg); border-color: var(--teal-main); }
+  .hw-reply-box { margin-top: 12px; background: #FFFDF2; border: 1px solid #EAD78A; border-left: 4px solid #D97706; border-radius: 10px; padding: 10px 14px; font-size: 0.86rem; color: #4A3500; }
+  .hw-photo-preview { max-width: 240px; max-height: 180px; border-radius: 8px; border: 1px solid #C4DFE6; margin-top: 8px; display: block; }
+  .sn-meta { min-width: 0; }
+  .sn-kicker { display: block; font-size: 0.64rem; font-weight: 800; color: var(--text-sub); letter-spacing: 0.05em; text-transform: uppercase; }
+  .sn-label { display: block; font-size: 0.8rem; font-weight: 800; color: var(--text-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .step-node.active .sn-kicker { color: var(--teal-main); }
+  .step-node.active .sn-label { color: var(--hero-dark); }
+
+  .step-panel { display: none; }
+  .step-panel.active { display: block; }
+  .section-card {
+    background: #FFFFFF;
+    border: 1.5px solid #C8E2E8;
+    border-radius: 20px;
+    padding: 28px 32px;
+    margin-bottom: 22px;
+    box-shadow: 0 6px 20px rgba(0, 71, 81, 0.05);
+  }
+  .sec-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #E2F1F3;
+  }
+  .sec-title { display: flex; align-items: center; gap: 10px; font-size: 1.18rem; font-weight: 800; color: var(--hero-dark); }
+  .sec-badge { background: var(--teal-orient); color: #FFFFFF; font-size: 0.72rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; letter-spacing: 0.04em; }
+
+  .formula-card {
+    background: var(--mint-bg);
+    border: 1.5px solid #A8DDD2;
+    border-left: 6px solid var(--teal-main);
+    border-radius: 16px;
+    padding: 20px 22px;
+    margin-bottom: 16px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .formula-tag { display: inline-block; background: var(--hero-dark); color: #FFFFFF; font-size: 0.73rem; font-weight: 800; padding: 3px 12px; border-radius: 999px; margin-bottom: 12px; }
+  .formula-blocks { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .f-block { background: #FFFFFF; border: 2px solid #9AD3C8; border-radius: 12px; padding: 8px 16px; font-size: 1.06rem; font-weight: 800; color: var(--hero-dark); }
+  .f-block.hi { background: #FFFFFF; border-color: var(--teal-main); color: var(--teal-deep); box-shadow: 0 3px 8px rgba(0, 148, 122, 0.16); }
+  .f-block.hi span { background: linear-gradient(transparent 52%, var(--yellow-marker) 52%); padding: 0 4px; }
+  .formula-note { font-size: 0.92rem; color: var(--text-dark); font-weight: 500; }
+  .trans-line { font-size: 0.85rem; color: var(--text-sub); margin-top: 4px; }
+
+  .visual-diagram-card {
+    background: var(--cream-bg);
+    border: 2px solid var(--cream-border);
+    border-top: 5px solid var(--teal-orient);
+    border-radius: 16px;
+    padding: 22px 24px;
+    margin: 0 0 18px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .vd-head { font-size: 0.94rem; font-weight: 800; color: var(--teal-orient); margin-bottom: 14px; }
+  .vd-row { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px; }
+  .vd-chip { border: 2px solid var(--teal-soft); background: #FFFFFF; border-radius: 14px; padding: 10px 18px; text-align: center; }
+  .vd-small { display: block; font-size: 0.7rem; font-weight: 700; color: var(--teal-mid); }
+  .vd-particle { background: var(--hero-dark); color: #FFFFFF; font-size: 1.04rem; font-weight: 800; padding: 10px 16px; border-radius: 999px; }
+  .vd-end { display: flex; flex-direction: column; gap: 6px; }
+  .vd-pill-ok { background: var(--mint-bg); border: 1.5px solid var(--teal-main); color: var(--teal-deep); font-size: 0.82rem; font-weight: 800; padding: 4px 12px; border-radius: 999px; }
+  .vd-pill-ng { background: var(--gray-bg); border: 1.5px solid var(--gray-border); color: #374151; font-size: 0.82rem; font-weight: 800; padding: 4px 12px; border-radius: 999px; }
+  .vd-pill-q { background: var(--cyan-bg); border: 1.5px solid #9CD8E2; color: var(--teal-orient); font-size: 0.82rem; font-weight: 800; padding: 4px 12px; border-radius: 999px; }
+  .vd-two-col { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .vd-three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .vd-box-mint { background: #FFFFFF; border: 1.5px solid var(--teal-soft); border-top: 4px solid var(--teal-main); border-radius: 14px; padding: 16px; }
+  .vd-box-cyan { background: #FFFFFF; border: 1.5px solid #9CD8E2; border-top: 4px solid var(--teal-orient); border-radius: 14px; padding: 16px; }
+  .vd-box-title { font-size: 0.86rem; font-weight: 800; color: var(--hero-dark); margin-bottom: 8px; }
+  .vd-pair-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; font-size: 0.86rem; }
+  .vd-zone { background: #FFFFFF; border: 1.5px solid var(--border-light); border-radius: 14px; padding: 14px; text-align: center; }
+  .vd-zone-tag { display: inline-block; background: var(--cyan-bg); color: var(--teal-orient); font-size: 0.74rem; font-weight: 800; padding: 2px 10px; border-radius: 999px; margin-bottom: 8px; }
+  .vd-zone-big { font-size: 1.04rem; font-weight: 800; color: var(--hero-dark); margin-bottom: 6px; }
+  .vd-zone-ex { font-size: 0.82rem; color: var(--text-sub); }
+  .vd-pos-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .vd-pos-item { background: #FFFFFF; border: 1.5px solid var(--teal-soft); border-radius: 12px; padding: 10px 6px; text-align: center; }
+  .vd-pos-item strong { display: block; font-size: 1.12rem; color: var(--hero-dark); }
+  .vd-pos-item span { font-size: 0.73rem; color: var(--text-sub); font-weight: 600; }
+
+  .pitfall-grid { display: grid; gap: 14px; margin-top: 12px; }
+  .pitfall-card { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; border: 1.5px solid var(--border-light); border-radius: 14px; padding: 14px 16px; background: #FFFFFF; break-inside: avoid; page-break-inside: avoid; }
+  .pf-wrong { background: var(--gray-bg); border: 1.5px solid var(--gray-border); border-radius: 10px; padding: 10px 14px; font-size: 0.94rem; color: #374151; }
+  .pf-right { background: var(--mint-bg); border: 1.5px solid var(--wakatake); border-radius: 10px; padding: 10px 14px; font-size: 0.94rem; color: var(--teal-deep); }
+  .pf-right strong { background: linear-gradient(transparent 50%, var(--yellow-marker) 50%); padding: 0 3px; }
+  .err-mark { background: #E2E8F0; border-bottom: 2px dashed var(--gray-badge); padding: 0 4px; border-radius: 3px; }
+  .pf-reason { grid-column: 1 / -1; font-size: 0.85rem; color: var(--text-sub); padding-top: 2px; }
+  .b-ng { display: inline-block; background: var(--gray-badge); color: #fff; font-size: 0.71rem; font-weight: 800; padding: 2px 9px; border-radius: 999px; margin-right: 6px; }
+  .b-ok { display: inline-block; background: var(--teal-main); color: #fff; font-size: 0.71rem; font-weight: 800; padding: 2px 9px; border-radius: 999px; margin-right: 6px; }
+
+  .example-list { display: grid; gap: 14px; }
+  .example-item { display: flex; align-items: flex-start; gap: 14px; background: #F7FCFB; border: 1.5px solid var(--teal-soft); border-left: 5px solid var(--teal-orient); border-radius: 14px; padding: 16px 18px; break-inside: avoid; page-break-inside: avoid; }
+  .ex-num { width: 28px; height: 28px; border-radius: 50%; background: var(--teal-orient); color: #FFFFFF; font-size: 0.82rem; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+  .ex-jp { font-size: 1.14rem; font-weight: 700; color: var(--text-dark); }
+  .ex-jp strong { background: linear-gradient(transparent 52%, var(--yellow-marker) 52%); padding: 0 3px; }
+  .audio-btn { margin-left: auto; background: #FFFFFF; border: 1.5px solid var(--teal-orient); color: var(--teal-orient); border-radius: 999px; padding: 5px 13px; font-family: inherit; font-size: 0.76rem; font-weight: 800; cursor: pointer; flex-shrink: 0; }
+  .audio-btn:hover, .audio-btn.playing { background: var(--teal-orient); color: #FFFFFF; }
+
+  .drill-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .drill-card { background: #FFFFFF; border: 1.5px solid #BFE0E6; border-top: 4px solid var(--teal-mid); border-radius: 14px; padding: 16px 18px; cursor: pointer; transition: 0.16s; break-inside: avoid; page-break-inside: avoid; }
+  .drill-card:hover { border-color: var(--teal-orient); box-shadow: 0 5px 14px rgba(0, 88, 100, 0.1); }
+  .drill-q { font-size: 0.96rem; font-weight: 700; color: var(--hero-dark); margin-bottom: 10px; }
+  .drill-ans { display: none; background: var(--mint-bg); border-left: 4px solid var(--teal-main); border-radius: 8px; padding: 10px 12px; font-size: 1.04rem; font-weight: 700; color: var(--teal-deep); align-items: center; justify-content: space-between; gap: 8px; }
+  .drill-card.revealed .drill-ans { display: flex; }
+  .drill-hint { font-size: 0.78rem; color: var(--teal-orient); font-weight: 700; }
+  .drill-card.revealed .drill-hint { display: none; }
+  .drill-write-line { display: none; border-bottom: 1.5px dashed #8BBFA3; height: 28px; margin-top: 6px; }
+
+  .persona-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .p-btn { background: var(--cyan-bg); border: 1.5px solid #9CD8E2; color: var(--teal-orient); border-radius: 999px; padding: 7px 16px; font-family: inherit; font-size: 0.82rem; font-weight: 800; cursor: pointer; }
+  .p-btn.active { background: var(--hero-dark); border-color: var(--hero-dark); color: #FFFFFF; }
+  .persona-q-list { display: grid; gap: 12px; }
+  .pq-card { background: #FFFFFF; border: 1.5px solid var(--teal-soft); border-left: 5px solid var(--teal-main); border-radius: 14px; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; break-inside: avoid; page-break-inside: avoid; }
+  .pq-text { font-size: 1.06rem; font-weight: 700; color: var(--text-dark); }
+
+  .japan-card { background: var(--cyan-bg); border: 2px solid #9CD8E2; border-radius: 18px; padding: 22px 24px; margin-bottom: 20px; break-inside: avoid; page-break-inside: avoid; }
+  .japan-badge { display: inline-block; background: var(--hero-dark); color: #FFFFFF; font-size: 0.78rem; font-weight: 800; padding: 5px 14px; border-radius: 999px; margin-bottom: 16px; }
+  .chat-row { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; break-inside: avoid; page-break-inside: avoid; }
+  .chat-row:last-child { margin-bottom: 0; }
+  .spk-badge { min-width: 64px; text-align: center; padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; flex-shrink: 0; margin-top: 4px; }
+  .spk-tanaka { background: #FFFFFF; color: #006897; border: 1.5px solid #006897; }
+  .spk-suzuki { background: #FFFFFF; color: #00947A; border: 1.5px solid #00947A; }
+  .spk-staff { background: var(--hero-dark); color: #FFFFFF; border: 1.5px solid var(--hero-dark); }
+  .chat-bubble { flex: 1; background: #FFFFFF; border: 1.5px solid #BFE0E6; border-radius: 14px; padding: 12px 16px; }
+  .chat-jp { font-size: 1.08rem; font-weight: 700; color: var(--text-dark); }
+  .chat-jp strong { background: linear-gradient(transparent 52%, var(--yellow-marker) 52%); padding: 0 3px; }
+  .chat-row.masked .chat-jp { filter: blur(6px); cursor: pointer; }
+  .chat-row.masked .chat-jp:hover { filter: none; }
+
+  .next-actions-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px; break-inside: avoid; page-break-inside: avoid; }
+  .cta-card { background: var(--cream-bg); border: 2px solid var(--cream-border); border-top: 5px solid var(--teal-main); border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+  .cta-card.sit-card { background: #FFFFFF; border-color: #9CD8E2; border-top-color: var(--teal-orient); }
+  .cta-kicker { font-size: 0.74rem; font-weight: 800; color: var(--teal-orient); }
+  .cta-title { font-size: 1rem; font-weight: 800; color: var(--hero-dark); }
+  .cta-desc { font-size: 0.83rem; color: var(--text-sub); }
+  .cta-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: var(--teal-main); color: #FFFFFF; border: none; border-radius: 999px; padding: 9px 16px; font-family: inherit; font-size: 0.82rem; font-weight: 800; cursor: pointer; text-decoration: none; }
+  .cta-card.sit-card .cta-btn { background: var(--teal-orient); }
+  .cta-btn:hover { opacity: 0.9; }
+
+  .pager { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 26px; flex-wrap: wrap; }
+  .pager-btn { background: #FFFFFF; border: 1.5px solid var(--teal-orient); color: var(--teal-orient); border-radius: 999px; padding: 10px 20px; font-size: 0.85rem; font-weight: 800; text-decoration: none; }
+  .pager-btn.primary { background: var(--hero-dark); border-color: var(--hero-dark); color: #FFFFFF; }
+
+  .modal-bg { position: fixed; inset: 0; background: rgba(0,48,56,0.38); z-index: 90; display: none; align-items: center; justify-content: center; padding: 20px; }
+  .modal-bg.open { display: flex; }
+  .modal-box { background: #FFFFFF; border: 2px solid var(--teal-orient); border-radius: 18px; max-width: 480px; width: 100%; padding: 24px; box-shadow: 0 18px 40px rgba(0,48,56,0.22); }
+
+  /* 「あ」ふりがなアイコンボタン内部 */
+  .kana-a {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.98rem;
+    font-weight: 800;
+    line-height: 1;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .kana-dot {
+    width: 13px;
+    height: 2px;
+    border-radius: 99px;
+    background: currentColor;
+    opacity: 0.65;
+    margin-bottom: 1.5px;
+    transition: 0.15s;
+  }
+  .icon-tool-btn:not(.active) .kana-a { opacity: 0.72; }
+  .icon-tool-btn:not(.active) .kana-dot { opacity: 0; }
+
+  /* 画面分割ワークスペース（板書を開いてもテキストを絶対に隠さない！） */
+  .workspace-shell { display: block; width: 100%; }
+  .lesson-pane { width: 100%; min-width: 0; }
+  .wb-split-pane { display: none; }
+
+  body.wb-open { overflow: hidden; padding-bottom: 0; }
+  body.wb-open .header-inner { max-width: 100%; }
+  body.wb-open .workspace-shell {
+    display: flex;
+    width: 100%;
+    height: calc(100vh - 58px);
+    overflow: hidden;
+  }
+  body.wb-open .lesson-pane {
+    flex: 0 0 50%;
+    min-width: 0;
+    height: 100%;
+    overflow-y: auto;
+    padding-bottom: 64px;
+    background: #F2F9F8;
+  }
+  body.wb-open .lesson-pane .container {
+    max-width: 100%;
+    margin: 16px auto 0;
+    padding: 0 18px;
+  }
+  body.wb-open .lesson-hero { grid-template-columns: 1fr; padding: 18px 20px; gap: 14px; }
+  body.wb-open .hero-h1 { font-size: 1.46rem; }
+  body.wb-open .hero-illust-frame img { max-height: 210px; object-fit: contain; background: #FFF9EE; }
+  body.wb-open .step-roadmap { grid-template-columns: repeat(5, minmax(112px, 1fr)); overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  body.wb-open .step-roadmap.has-hw-step { grid-template-columns: repeat(6, minmax(112px, 1fr)); }
+  body.wb-open .step-node { padding: 9px 8px; gap: 6px; }
+  body.wb-open .sn-num { width: 22px; height: 22px; font-size: 0.72rem; }
+  body.wb-open .sn-kicker { font-size: 0.58rem; }
+  body.wb-open .sn-label { font-size: 0.72rem; white-space: nowrap; }
+  body.wb-open .section-card { padding: 20px 18px; }
+  body.wb-open .drill-grid, body.wb-open .pitfall-card, body.wb-open .next-actions-grid { grid-template-columns: 1fr; }
+
+  body.wb-open .wb-split-pane {
+    display: flex;
+    flex: 0 0 50%;
+    min-width: 380px;
+    max-width: none;
+    height: 100%;
+    flex-direction: column;
+    background: #FFFFFF;
+    border-left: 2px solid #B6DCE3;
+    box-shadow: -6px 0 22px rgba(0, 58, 68, 0.08);
+    position: relative;
+    z-index: 40;
+  }
+  body.wb-open.wb-max .lesson-pane { display: none; }
+  body.wb-open.wb-max .wb-split-pane { flex: 1 1 100%; max-width: 100%; border-left: none; }
+
+  .wb-head {
+    background: var(--hero-dark);
+    color: #FFFFFF;
+    padding: 9px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .wb-head-left { display: flex; align-items: center; gap: 8px; font-size: 0.84rem; font-weight: 800; }
+  .wb-brush-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(181, 226, 232, 0.55);
+    color: #E0F7FA;
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-family: inherit;
+    font-size: 0.71rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .wb-brush-pill.pencil-on { background: #FFF4C2; color: #132A2E; border-color: #FFF4C2; }
+  .wb-head-actions { display: flex; align-items: center; gap: 6px; }
+  .wb-head-icon {
+    width: 30px; height: 30px; border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(255,255,255,0.12);
+    color: #FFFFFF;
+    display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: 0.15s;
+  }
+  .wb-head-icon:hover { background: rgba(255,255,255,0.25); }
+
+  /* クリーン・ミニマル板書ツールバー（絵文字ゼロ・3枚目風色アイコン・3設定は裏でデフォルトON） */
+  .wb-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+    padding: 7px 10px;
+    background: #F6FAFB;
+    border-bottom: 1px solid #D8EAEE;
+  }
+  .wb-sep { width: 1px; height: 22px; background: #D0E3E8; margin: 0 3px; flex-shrink: 0; }
+  .wb-color-btn {
+    width: 32px; height: 32px; border-radius: 8px;
+    border: 1.5px solid transparent;
+    background: transparent;
+    display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: 0.14s;
+  }
+  .wb-color-btn:hover { background: #E9F4F6; }
+  .wb-color-btn.active { background: #FFFFFF; border-color: var(--teal-mid); box-shadow: 0 2px 6px rgba(0,134,152,0.18); }
+
+  .wb-ico-btn {
+    width: 30px; height: 30px; border-radius: 8px;
+    border: 1px solid #D0E3E8;
+    background: #FFFFFF;
+    color: #24464D;
+    display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: 0.14s;
+  }
+  .wb-ico-btn:hover { background: #EBF8F5; border-color: var(--teal-mid); color: var(--hero-dark); }
+  .wb-ico-btn.active { background: var(--hero-dark); border-color: var(--hero-dark); color: #FFFFFF; }
+  .wb-ico-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+  .wb-faq-mini {
+    margin-left: auto;
+    width: 26px; height: 26px; border-radius: 999px;
+    border: 1px solid #BFD8DF;
+    background: #FFFFFF;
+    color: #3B595F;
+    display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: 0.14s;
+  }
+  .wb-faq-mini:hover { background: #EBF8F5; color: var(--hero-dark); border-color: var(--teal-mid); }
+
+  .wb-sel {
+    height: 30px;
+    border: 1px solid #D0E3E8;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: #132A2E;
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0 6px;
+    cursor: pointer;
+  }
+
+  .wb-pages-bar {
+    display: flex; align-items: center; gap: 6px;
+    padding: 6px 12px;
+    background: #FFFFFF;
+    border-bottom: 1px solid #E5F0F2;
+    overflow-x: auto;
+  }
+  .wb-page-tab {
+    border: 1px solid #C4DFE6;
+    background: #F7FCFB;
+    color: #24464D;
+    border-radius: 999px;
+    padding: 3px 11px;
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .wb-page-tab.active { background: var(--hero-dark); border-color: var(--hero-dark); color: #FFFFFF; }
+  .wb-page-add {
+    border: 1px dashed #7ACBC1;
+    background: #FFFFFF;
+    color: var(--teal-mid);
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .wb-page-add:hover { background: var(--mint-bg); }
+
+  .wb-canvas-wrap { flex: 1; position: relative; background: #FFFDF8; overflow: hidden; }
+  .wb-canvas-wrap[data-bg="lined"] {
+    background-image: linear-gradient(to bottom, transparent 35px, #E8EEF2 36px);
+    background-size: 100% 36px;
+  }
+  .wb-canvas-wrap[data-bg="plain"] { background-image: none; }
+  .wb-canvas-wrap[data-bg="grid"] {
+    background-image: linear-gradient(to right, #EAF1F4 1px, transparent 1px), linear-gradient(to bottom, #EAF1F4 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  .wb-canvas-wrap[data-bg="kanji"] {
+    background-image:
+      linear-gradient(to right, #C9DFE4 1.5px, transparent 1.5px),
+      linear-gradient(to bottom, #C9DFE4 1.5px, transparent 1.5px),
+      linear-gradient(to right, transparent 49.5%, #E8F1F3 49.5%, #E8F1F3 50.5%, transparent 50.5%),
+      linear-gradient(to bottom, transparent 49.5%, #E8F1F3 49.5%, #E8F1F3 50.5%, transparent 50.5%);
+    background-size: 72px 72px;
+  }
+  #wb-canvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+  .wb-pen-hover-ring {
+    position: absolute;
+    pointer-events: none;
+    border-radius: 50%;
+    border: 1.5px solid #008698;
+    background: rgba(0, 134, 152, 0.14);
+    transform: translate(-50%, -50%);
+    display: none;
+    z-index: 12;
+  }
+
+  .wb-footer {
+    padding: 8px 12px;
+    background: #F6FAFB;
+    border-top: 1px solid #D8EAEE;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .wb-student-group { display: flex; align-items: center; gap: 6px; font-size: 0.74rem; font-weight: 700; color: #3B595F; }
+  .wb-save-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--teal-orient); color: #FFFFFF;
+    border: none; border-radius: 999px;
+    padding: 6px 14px; font-family: inherit; font-size: 0.75rem; font-weight: 800;
+    cursor: pointer; transition: 0.15s;
+  }
+  .wb-save-btn:hover { background: var(--hero-dark); }
+
+  /* FAQ ＆ ペンタブ裏設定モーダル（デフォルトON 3項目をここに格納） */
+  .wb-set-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 9px 12px; background: #F7FCFB; border: 1px solid #D8EAEE; border-radius: 10px;
+    margin-bottom: 8px; font-size: 0.82rem;
+  }
+  .wb-set-title { font-weight: 800; color: var(--hero-dark); }
+  .wb-set-sub { font-size: 0.73rem; color: var(--text-sub); }
+  .wb-faq-list { margin-top: 12px; padding: 11px 13px; background: #FFFDF2; border: 1px solid #DFD9B5; border-radius: 10px; font-size: 0.78rem; color: #334155; }
+  .wb-faq-list li { margin-left: 16px; margin-top: 4px; }
+
+  .lesson-pane-inner { position: relative; min-height: 100%; width: 100%; }
+  #page-pen-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 35; pointer-events: none; touch-action: none; display: block; }
+  body.pen-active #page-pen-canvas { pointer-events: auto; cursor: crosshair; }
+  .pen-scope-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 0.69rem; font-weight: 800; color: #005864;
+    background: #EBF8F5; border: 1px solid #A8DDD2; border-radius: 999px;
+    padding: 3px 9px; white-space: nowrap; max-width: 170px;
+    overflow: hidden; text-overflow: ellipsis;
+  }
+  .pen-floating-bar {
+    position: fixed; bottom: 20px; right: 20px; z-index: 75;
+    background: rgba(255, 255, 255, 0.97); color: #132A2E;
+    padding: 6px 12px; border-radius: 14px;
+    display: none; align-items: center; gap: 5px; flex-wrap: wrap;
+    box-shadow: 0 10px 28px rgba(0, 48, 56, 0.20);
+    border: 1.5px solid #B6DCE3;
+    backdrop-filter: blur(8px);
+    font-size: 0.76rem; font-weight: 800;
+  }
+  body.pen-active .pen-floating-bar { display: flex; }
+  .pen-floating-bar .wb-color-btn { background: transparent; }
+  .pen-floating-bar .wb-color-btn:hover { background: #EBF8F5; }
+  .pen-floating-bar .wb-color-btn.active { background: #EBF8F5; border-color: var(--teal-mid); box-shadow: 0 2px 6px rgba(0,134,152,0.18); }
+  .pen-floating-bar .wb-ico-btn { background: #FFFFFF; border-color: #D0E3E8; color: #24464D; }
+  .pen-floating-bar .wb-ico-btn.active { background: var(--hero-dark); border-color: var(--hero-dark); color: #FFFFFF; }
+  .pen-floating-bar .wb-sep { background: #D0E3E8; }
+
+  .pdf-slide, .pdf-slide-inner { display: contents; }
+
+  /* PDF印刷完全最適化（A4横ランドスケープ・4ページ完全ど真ん中スライド配置！） */
+  .print-persona-pill { display: none; }
+  @page { size: A4 landscape; margin: 0mm !important; }
+  @media print {
+    html, body { background: #FFFFFF !important; margin: 0 !important; padding: 0 !important; width: 297mm !important; font-size: 13px !important; line-height: 1.5 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    header, .mobile-rec-banner, .step-roadmap, .audio-btn, .pager, .persona-tabs, .print-hide, .modal-bg, .wb-split-pane, #page-pen-canvas, .pen-floating-bar { display: none !important; }
+    .workspace-shell, .lesson-pane { display: block !important; height: auto !important; overflow: visible !important; padding: 0 !important; width: 297mm !important; }
+    .print-persona-pill { display: inline-block !important; background: var(--hero-dark) !important; color: #FFFFFF !important; font-size: 0.76rem !important; font-weight: 800 !important; padding: 3px 12px !important; border-radius: 999px !important; margin-bottom: 8px !important; }
+    .container { max-width: 100% !important; width: 297mm !important; margin: 0 !important; padding: 0 !important; }
+    .pdf-slide {
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: center !important;
+      align-items: center !important;
+      width: 297mm !important;
+      height: 209mm !important;
+      padding: 9mm 14mm !important;
+      box-sizing: border-box !important;
+      break-after: page !important;
+      page-break-after: always !important;
+      overflow: hidden !important;
+    }
+    .pdf-slide:last-of-type { break-after: auto !important; page-break-after: auto !important; }
+    .pdf-slide-inner { display: block !important; width: 100% !important; max-width: 269mm !important; }
+    .step-panel { display: block !important; }
+    .lesson-hero { grid-template-columns: 1.35fr 0.85fr !important; gap: 18px !important; padding: 12px 18px !important; margin-bottom: 12px !important; box-shadow: none !important; break-inside: avoid !important; }
+    .hero-h1 { font-size: 1.36rem !important; margin-bottom: 3px !important; }
+    .hero-sub { font-size: 0.84rem !important; margin-bottom: 7px !important; }
+    .hero-goal { padding: 7px 12px !important; font-size: 0.8rem !important; }
+    .hero-illust-frame { padding: 6px !important; }
+    .hero-illust-frame img { max-height: 152px !important; width: 100% !important; object-fit: cover !important; }
+    .illust-cap { font-size: 0.7rem !important; margin-top: 4px !important; }
+    .section-card { padding: 14px 18px !important; margin-bottom: 12px !important; box-shadow: none !important; }
+    .pdf-slide-inner > section:last-child .section-card { margin-bottom: 0 !important; }
+    .sec-head { margin-bottom: 10px !important; padding-bottom: 7px !important; break-after: avoid !important; }
+    .formula-card { padding: 10px 15px !important; margin-bottom: 8px !important; }
+    .formula-card:last-child { margin-bottom: 0 !important; }
+    .formula-blocks { gap: 7px !important; margin-bottom: 5px !important; }
+    .f-block { padding: 4px 10px !important; font-size: 0.92rem !important; }
+    .formula-note { font-size: 0.84rem !important; }
+    .visual-diagram-card { padding: 12px 16px !important; margin: 0 0 10px !important; }
+    .pitfall-grid { gap: 8px !important; margin-top: 6px !important; }
+    .pitfall-card { padding: 9px 13px !important; gap: 8px !important; }
+    .pf-wrong, .pf-right { padding: 6px 10px !important; font-size: 0.88rem !important; }
+    .pf-reason { font-size: 0.79rem !important; }
+    .example-list { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; }
+    .example-item { padding: 10px 13px !important; }
+    .ex-jp { font-size: 0.98rem !important; }
+    .drill-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 9px !important; }
+    .drill-card { padding: 9px 12px !important; }
+    .drill-q { font-size: 0.86rem !important; margin-bottom: 6px !important; }
+    .drill-ans { padding: 6px 9px !important; font-size: 0.88rem !important; }
+    .persona-q-list { grid-template-columns: repeat(2, 1fr) !important; gap: 9px !important; }
+    .pq-card { padding: 9px 13px !important; }
+    .pq-text { font-size: 0.94rem !important; }
+    .step5-layout { display: grid !important; grid-template-columns: 1.48fr 0.82fr !important; gap: 16px !important; align-items: start !important; }
+    .japan-card { padding: 16px 18px !important; margin-bottom: 0 !important; }
+    .chat-row { margin-bottom: 11px !important; }
+    .chat-bubble { padding: 10px 14px !important; }
+    .chat-jp { font-size: 1rem !important; }
+    .next-actions-grid { grid-template-columns: 1fr !important; gap: 14px !important; margin-top: 0 !important; }
+    .cta-card { padding: 16px 18px !important; }
+    .formula-card, .visual-diagram-card, .pitfall-card, .example-item, .drill-card, .pq-card, .japan-card, .chat-row, .next-actions-grid { break-inside: avoid !important; page-break-inside: avoid !important; }
+    body.print-with-answers .drill-ans { display: flex !important; }
+    body.print-with-answers .drill-hint { display: none !important; }
+  }
+
+  @media screen and (max-width: 860px) {
+    body.wb-open .workspace-shell { flex-direction: column; height: calc(100vh - 54px); }
+    body.wb-open .lesson-pane { flex: 0 0 48%; width: 100%; height: 48%; padding-bottom: 24px; }
+    body.wb-open .wb-split-pane {
+      flex: 0 0 52%;
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      height: 52%;
+      border-left: none;
+      border-top: 2px solid #B6DCE3;
+      box-shadow: 0 -6px 20px rgba(0, 58, 68, 0.1);
+    }
+    body.wb-open.wb-max .wb-split-pane { flex: 1 1 100%; height: 100%; border-top: none; }
+  }
+  @media screen and (max-width: 767px) {
+    .mobile-rec-banner:not(.dismissed) { display: block; }
+    body.wb-open .mobile-rec-banner { display: none !important; }
+    body.wb-open .workspace-shell { height: calc(100vh - 48px); }
+    .header-inner { padding: 7px 10px; gap: 6px; }
+    .h-left { gap: 6px; }
+    .btn-back { padding: 4px 9px; font-size: 0.72rem; }
+    .badge-stage { padding: 3px 8px; font-size: 0.67rem; }
+    .h-title { display: none; }
+    .h-controls { gap: 5px; }
+    .icon-tool-btn { width: 32px; height: 32px; }
+    .kana-a { font-size: 0.9rem; }
+    .container { padding: 0 12px; }
+    .lesson-hero { padding: 16px; gap: 16px; }
+    .hero-h1 { font-size: 1.38rem; }
+    .step-roadmap { grid-template-columns: repeat(5, minmax(112px, 1fr)); overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .step-roadmap.has-hw-step { grid-template-columns: repeat(6, minmax(112px, 1fr)); }
+    .pen-floating-bar { left: 10px; right: 10px; bottom: 12px; justify-content: center; }
+    .pen-scope-badge { max-width: 135px; font-size: 0.65rem; }
+  }
+  @media screen and (max-width: 820px) {
+    .lesson-hero { grid-template-columns: 1fr; padding: 20px; }
+    .section-card { padding: 20px 18px; }
+    .vd-two-col, .vd-three-col, .pitfall-card, .drill-grid, .next-actions-grid { grid-template-columns: 1fr; }
+    .vd-pos-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  body.in-iframe header, body.in-iframe .mobile-rec-banner { display: none !important; }
+  body.in-iframe .container { margin-top: 14px; }
+
+</style>
+</head>
+<body class="print-with-answers">
+
+<div id="mobile-rec-banner" class="mobile-rec-banner">
+  <div class="mrb-inner">
+    <div class="mrb-left">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+      <span>Tip: For comfortable reading &amp; whiteboard writing, we recommend using a tablet or PC.</span>
+    </div>
+    <button class="mrb-close" onclick="document.getElementById('mobile-rec-banner').classList.add('dismissed')" aria-label="Close">✕</button>
+  </div>
+</div>
+
+<header>
+  <div class="header-inner">
+    <div class="h-left">
+      <a id="ui-back" class="btn-back" href="../textbooks.html">← Index</a>
+      <span class="badge-stage">STAGE 5 - LESSON 4</span>
+      <span id="ui-h-sub" class="h-title"></span>
+    </div>
+    <!-- 確定デザイン：ふりがな「あ」アイコン ＋ 板書B5（北欧ミニマル・ボード）＋ ペンP1（定番ライン付きペン） -->
+    <div class="h-controls">
+      <button id="btn-furi" class="icon-tool-btn active" onclick="toggleFurigana()" title="Furigana: ON" aria-label="Furigana ON/OFF">
+        <span class="kana-a"><span class="kana-dot"></span>あ</span>
+      </button>
+      <button id="btn-whiteboard" class="icon-tool-btn" onclick="toggleWhiteboard()" title="Split Whiteboard" aria-label="Split Whiteboard">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="12.5" rx="2.5"/><path d="M12 16v4.5"/><path d="M8.5 20.5h7"/><path d="M7.5 8.5h4"/><path d="M7.5 12h8"/></svg>
+      </button>
+      <button id="btn-page-pen" class="icon-tool-btn" onclick="togglePagePen()" title="Annotate Pen" aria-label="Annotate Pen">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="workspace-shell">
+<div class="lesson-pane">
+<div class="lesson-pane-inner" id="lesson-pane-inner">
+<main class="container">
+  <!-- SLIDE 1 -->
+  <div class="pdf-slide">
+    <div class="pdf-slide-inner">
+      <section class="lesson-hero">
+        <div>
+          <div class="hero-kicker">
+            <span class="kicker-pill main">Stage 5 - Lesson 4</span>
+            <span id="ui-est" class="kicker-pill">Est. 50 min</span>
+            <span id="ui-fc-pill" class="kicker-pill"></span>
+          </div>
+          <h1 class="hero-h1"><ruby>頭<rt>あたま</rt></ruby>が <ruby>痛<rt>いた</rt></ruby>いです（<ruby>体調<rt>たいちょう</rt></ruby>・<ruby>病院<rt>びょういん</rt></ruby>・<ruby>薬局<rt>やっきょく</rt></ruby>）</h1>
+          <div id="ui-hero-sub" class="hero-sub"></div>
+          <div class="hero-goal">
+            <div id="ui-goal-head" style="font-weight:800; color:var(--teal-orient); margin-bottom:3px;">Lesson Goal</div>
+            <div id="ui-goal-main" style="font-weight:600;"></div>
+          </div>
+        </div>
+        <div class="hero-illust-frame">
+          <img src="../images/stage5_lesson1_dialogue.jpg" alt="Stage 5 - Lesson 4 Illustration">
+          <div id="ui-illust-cap" class="illust-cap"></div>
+        </div>
+      </section>
+
+      <!-- 完全オリジナル：連結ロードマップ型 5ステップレール -->
+      <nav class="step-roadmap" aria-label="Lesson Roadmap">
+        <button class="step-node active" data-step="1" onclick="showStep(1)">
+          <span class="sn-num">1</span>
+          <span class="sn-meta"><span class="sn-kicker">Step 1</span><span id="tab-1" class="sn-label"></span></span>
+        </button>
+        <button class="step-node" data-step="2" onclick="showStep(2)">
+          <span class="sn-num">2</span>
+          <span class="sn-meta"><span class="sn-kicker">Step 2</span><span id="tab-2" class="sn-label"></span></span>
+        </button>
+        <button class="step-node" data-step="3" onclick="showStep(3)">
+          <span class="sn-num">3</span>
+          <span class="sn-meta"><span class="sn-kicker">Step 3</span><span id="tab-3" class="sn-label"></span></span>
+        </button>
+        <button class="step-node" data-step="4" onclick="showStep(4)">
+          <span class="sn-num">4</span>
+          <span class="sn-meta"><span class="sn-kicker">Step 4</span><span id="tab-4" class="sn-label"></span></span>
+        </button>
+        <button class="step-node" data-step="5" onclick="showStep(5)">
+          <span class="sn-num">5</span>
+          <span class="sn-meta"><span class="sn-kicker">Step 5</span><span id="tab-5" class="sn-label"></span></span>
+        </button>
+        <button class="step-node" id="step-node-6" data-step="6" onclick="showStep(6)" style="display:none;">
+          <span class="sn-num">6</span>
+          <span class="sn-meta"><span class="sn-kicker">Step 6</span><span id="tab-6" class="sn-label">Homework</span></span>
+        </button>
+      </nav>
+
+      <section id="panel-1a" class="step-panel active" data-step-panel="1">
+        <div class="section-card">
+          <div class="sec-head">
+            <h2 class="sec-title"><span class="sec-badge">STEP 1</span><span id="ui-sec1"></span></h2>
+          </div>
+          
+        
+        <div class="formula-card">
+          <div class="formula-tag">① Describing Pain (〜が 痛いです)</div>
+          <div class="formula-blocks"><span class="f-block hi">[ Body Part ] が</span><span class="f-block hi"><ruby>痛<rt>いた</rt></ruby>いです。</span></div>
+          <div class="formula-note">頭が 痛いです (headache) / のどが 痛いです (sore throat) / おなかが 痛いです (stomachache)!</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-tag">② Common Cold Symptoms</div>
+          <div class="formula-blocks"><span class="f-block hi"><ruby>熱<rt>ねつ</rt></ruby>が あります (fever)</span><span class="f-block hi">せきが <ruby>出<rt>で</rt></ruby>ます (cough)</span><span class="f-block hi">かぜを ひきました (caught a cold)</span></div>
+          <div class="formula-note">Remember: fever uses あります, cough/runny nose uses 出ます (comes out)!</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-tag">③ Asking the Doctor / Pharmacist</div>
+          <div class="formula-blocks"><span class="f-block hi">お<ruby>風呂<rt>ふろ</rt></ruby>に <ruby>入<rt>はい</rt></ruby>っても いいですか？</span><span class="f-block hi">1<ruby>日<rt>にち</rt></ruby> 3<ruby>回<rt>かい</rt></ruby> <ruby>薬<rt>くすり</rt></ruby>を <ruby>飲<rt>の</rt></ruby>まなければなりませんか？</span></div>
+          <div class="formula-note">Put Stage 5 L1–L3 straight into real-world practice at a clinic or drugstore!</div>
+        </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- SLIDE 2 -->
+  <div class="pdf-slide">
+    <div class="pdf-slide-inner">
+      <section id="panel-1b" class="step-panel active" data-step-panel="1">
+        <div class="section-card">
+          <div class="pitfall-wrap">
+            <div class="visual-diagram-card">
+              <div id="ui-vd-head" class="vd-head"></div>
+              
+      <div class="vd-row">
+        <div class="vd-chip"><span class="vd-small">Topic</span><strong>わたし</strong></div>
+        <div class="vd-particle">は <small>(wa)</small></div>
+        <div class="vd-chip"><span class="vd-small">Noun (Job)</span><strong><ruby>会社員<rt>かいしゃいん</rt></ruby></strong></div>
+        <div class="vd-end">
+          <span class="vd-pill-ok">✓ です</span>
+          <span class="vd-pill-ng">− じゃありません</span>
+          <span class="vd-pill-q">? ですか？</span>
+        </div>
+      </div>
+    
+            </div>
+            <div style="margin-top:14px;">
+              <div id="ui-pitfall-head" style="font-size:0.96rem; font-weight:800; color:var(--hero-dark); margin-bottom:8px;"></div>
+              <div class="pitfall-grid">
+        <div class="pitfall-card">
+          <div class="pf-wrong"><span class="pf-badge ng">✕ Mistake</span><span>頭 <span class='err-mark'>を</span> 痛いです。</span></div>
+          <div class="pf-right"><span class="pf-badge ok">✓ Natural</span><span>頭 <strong>が</strong> 痛いです。</span></div>
+          <div class="pf-reason">Always use が with body part + 痛いです / 熱があります / せきが出ます!</div>
+        </div>
+        <div class="pitfall-card">
+          <div class="pf-wrong"><span class="pf-badge ng">✕ Mistake</span><span>薬を <span class='err-mark'>食べます</span>。</span></div>
+          <div class="pf-right"><span class="pf-badge ok">✓ Natural</span><span>薬を <strong>飲みます</strong>。</span></div>
+          <div class="pf-reason">In Japanese, you always &#x27;drink&#x27; (飲みます) medicine—even pills and tablets!</div>
+        </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="panel-2" class="step-panel" data-step-panel="2">
+        <div class="section-card">
+          <div class="sec-head">
+            <h2 class="sec-title"><span class="sec-badge">STEP 2</span><span id="ui-sec2"></span></h2>
+          </div>
+          <div class="example-list">
+        <div class="example-item">
+          <span class="ex-num">1</span>
+          <div style="flex:1;">
+            <div class="ex-jp">きのうから <ruby>頭<rt>あたま</rt></ruby>と のどが <ruby>痛<rt>いた</rt></ruby>いです。</div>
+            <div class="trans-line">Since yesterday, I have had a headache and a sore throat.</div>
+          </div>
+          <button class="audio-btn" data-speak="きのうから頭とのどが痛いです。" onclick="playOfficialTts(this.dataset.speak, this)">Listen</button>
+        </div>
+        <div class="example-item">
+          <span class="ex-num">2</span>
+          <div style="flex:1;">
+            <div class="ex-jp">すこし <ruby>熱<rt>ねつ</rt></ruby>が あります。かぜを ひきました。</div>
+            <div class="trans-line">I have a slight fever. I caught a cold.</div>
+          </div>
+          <button class="audio-btn" data-speak="すこし熱があります。かぜをひきました。" onclick="playOfficialTts(this.dataset.speak, this)">Listen</button>
+        </div>
+        <div class="example-item">
+          <span class="ex-num">3</span>
+          <div style="flex:1;">
+            <div class="ex-jp"><ruby>先生<rt>せんせい</rt></ruby>、きょう お<ruby>風呂<rt>ふろ</rt></ruby>に <ruby>入<rt>はい</rt></ruby>っても いいですか？ — きょうは <ruby>入<rt>はい</rt></ruby>らないでくださいね。</div>
+            <div class="trans-line">Doctor, may I take a bath today? — Please don&#x27;t take one today.</div>
+          </div>
+          <button class="audio-btn" data-speak="先生、きょうお風呂に入ってもいいですか？きょうは入らないでくださいね。" onclick="playOfficialTts(this.dataset.speak, this)">Listen</button>
+        </div>
+        <div class="example-item">
+          <span class="ex-num">4</span>
+          <div style="flex:1;">
+            <div class="ex-jp">この <ruby>薬<rt>くすり</rt></ruby>を 1<ruby>日<rt>にち</rt></ruby> 3<ruby>回<rt>かい</rt></ruby>、<ruby>食後<rt>しょくご</rt></ruby>に <ruby>飲<rt>の</rt></ruby>んでください。お<ruby>大事<rt>だいじ</rt></ruby>に！</div>
+            <div class="trans-line">Please take this medicine 3 times a day after meals. Get well soon!</div>
+          </div>
+          <button class="audio-btn" data-speak="この薬を一日三回、食後に飲んでください。お大事に！" onclick="playOfficialTts(this.dataset.speak, this)">Listen</button>
+        </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- SLIDE 3 -->
+  <div class="pdf-slide">
+    <div class="pdf-slide-inner">
+      <section id="panel-3" class="step-panel" data-step-panel="3">
+        <div class="section-card">
+          <div class="sec-head">
+            <h2 class="sec-title"><span class="sec-badge">STEP 3</span><span id="ui-sec3"></span></h2>
+            <div class="print-hide" style="display:flex; gap:8px;">
+              <button id="ui-show-all" class="audio-btn" onclick="revealAllDrills(true)"></button>
+              <button id="ui-hide-all" class="audio-btn" onclick="revealAllDrills(false)"></button>
+            </div>
+          </div>
+          <p id="ui-drill-desc" style="font-size:0.86rem; color:var(--text-sub); margin-bottom:14px;"></p>
+          <div class="drill-grid">
+        <div class="drill-card" onclick="this.classList.toggle('revealed')">
+          <div class="drill-q">Q1. I have a headache.</div>
+          <div class="drill-hint">Tap to see the Japanese answer</div>
+          <div class="drill-write-line"></div>
+          <div class="drill-ans">
+            <span class="ans-jp"><ruby>頭<rt>あたま</rt></ruby>が <ruby>痛<rt>いた</rt></ruby>いです。</span>
+            <button class="audio-btn" data-speak="頭が痛いです。" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)">Listen</button>
+          </div>
+        </div>
+        <div class="drill-card" onclick="this.classList.toggle('revealed')">
+          <div class="drill-q">Q2. I have a stomachache.</div>
+          <div class="drill-hint">Tap to see the Japanese answer</div>
+          <div class="drill-write-line"></div>
+          <div class="drill-ans">
+            <span class="ans-jp">おなかが <ruby>痛<rt>いた</rt></ruby>いです。</span>
+            <button class="audio-btn" data-speak="おなかが痛いです。" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)">Listen</button>
+          </div>
+        </div>
+        <div class="drill-card" onclick="this.classList.toggle('revealed')">
+          <div class="drill-q">Q3. I have a fever.</div>
+          <div class="drill-hint">Tap to see the Japanese answer</div>
+          <div class="drill-write-line"></div>
+          <div class="drill-ans">
+            <span class="ans-jp"><ruby>熱<rt>ねつ</rt></ruby>が あります。</span>
+            <button class="audio-btn" data-speak="熱があります。" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)">Listen</button>
+          </div>
+        </div>
+        <div class="drill-card" onclick="this.classList.toggle('revealed')">
+          <div class="drill-q">Q4. I have a cough.</div>
+          <div class="drill-hint">Tap to see the Japanese answer</div>
+          <div class="drill-write-line"></div>
+          <div class="drill-ans">
+            <span class="ans-jp">せきが <ruby>出<rt>で</rt></ruby>ます。</span>
+            <button class="audio-btn" data-speak="せきが出ます。" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)">Listen</button>
+          </div>
+        </div>
+        <div class="drill-card" onclick="this.classList.toggle('revealed')">
+          <div class="drill-q">Q5. May I take this medicine?</div>
+          <div class="drill-hint">Tap to see the Japanese answer</div>
+          <div class="drill-write-line"></div>
+          <div class="drill-ans">
+            <span class="ans-jp">この <ruby>薬<rt>くすり</rt></ruby>を <ruby>飲<rt>の</rt></ruby>んでも いいですか？</span>
+            <button class="audio-btn" data-speak="この薬を飲んでもいいですか？" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)">Listen</button>
+          </div>
+        </div>
+        <div class="drill-card" onclick="this.classList.toggle('revealed')">
+          <div class="drill-q">Q6. Take care / Get well soon!</div>
+          <div class="drill-hint">Tap to see the Japanese answer</div>
+          <div class="drill-write-line"></div>
+          <div class="drill-ans">
+            <span class="ans-jp">お<ruby>大事<rt>だいじ</rt></ruby>に！</span>
+            <button class="audio-btn" data-speak="お大事に！" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)">Listen</button>
+          </div>
+        </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="panel-4" class="step-panel" data-step-panel="4">
+        <div class="section-card">
+          <div class="sec-head">
+            <h2 class="sec-title"><span class="sec-badge">STEP 4</span><span id="ui-sec4"></span></h2>
+          </div>
+          <p id="ui-p-desc" style="font-size:0.86rem; color:var(--text-sub); margin-bottom:12px;"></p>
+          <div class="persona-tabs">
+            <button id="p-student" class="p-btn active" data-p="student" onclick="setPersona('student')"></button>
+            <button id="p-worker" class="p-btn" data-p="worker" onclick="setPersona('worker')"></button>
+            <button id="p-life" class="p-btn" data-p="life" onclick="setPersona('life')"></button>
+            <button id="p-travel" class="p-btn" data-p="travel" onclick="setPersona('travel')"></button>
+          </div>
+          <div id="print-persona-pill" class="print-persona-pill"></div>
+          <div id="persona-q-list" class="persona-q-list"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- SLIDE 4 -->
+  <div class="pdf-slide">
+    <div class="pdf-slide-inner">
+      <section id="panel-5" class="step-panel" data-step-panel="5">
+        <div class="section-card">
+          <div class="sec-head">
+            <h2 class="sec-title"><span class="sec-badge">STEP 5</span><span id="ui-sec5"></span></h2>
+            <button id="btn-mask-chat" class="audio-btn print-hide" onclick="toggleChatMask()"></button>
+          </div>
+          <div class="step5-layout">
+            <div class="japan-card">
+              <div id="ui-japan-badge" class="japan-badge"></div>
+              <div id="japan-chat-lines">
+        <div class="chat-row">
+          <span class="spk-badge spk-staff" data-spk="医者">医者</span>
+          <div class="chat-bubble">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+              <div class="chat-jp">どうしましたか？</div>
+              <button class="audio-btn" data-speak="どうしましたか？" onclick="playOfficialTts(this.dataset.speak, this)">Listen</button>
+            </div>
+            <div class="trans-line">What&#x27;s the matter?</div>
+          </div>
+        </div>
+        <div class="chat-row">
+          <span class="spk-badge spk-tanaka" data-spk="田中">田中</span>
+          <div class="chat-bubble">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+              <div class="chat-jp">きのうから のどが <ruby>痛<rt>いた</rt></ruby>くて、すこし <ruby>熱<rt>ねつ</rt></ruby>も あります。</div>
+              <button class="audio-btn" data-speak="きのうからのどが痛くて、すこし熱もあります。" onclick="playOfficialTts(this.dataset.speak, this)">Listen</button>
+            </div>
+            <div class="trans-line">Since yesterday my throat has hurt, and I have a slight fever too.</div>
+          </div>
+        </div>
+        <div class="chat-row">
+          <span class="spk-badge spk-staff" data-spk="医者">医者</span>
+          <div class="chat-bubble">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+              <div class="chat-jp">かぜですね。この <ruby>薬<rt>くすり</rt></ruby>を <ruby>飲<rt>の</rt></ruby>んで、ゆっくり <ruby>休<rt>やす</rt></ruby>んでください。</div>
+              <button class="audio-btn" data-speak="かぜですね。この薬を飲んで、ゆっくり休んでください。" onclick="playOfficialTts(this.dataset.speak, this)">Listen</button>
+            </div>
+            <div class="trans-line">It&#x27;s a cold. Please take this medicine and rest well.</div>
+          </div>
+        </div>
+        <div class="chat-row">
+          <span class="spk-badge spk-tanaka" data-spk="田中">田中</span>
+          <div class="chat-bubble">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+              <div class="chat-jp">わかりました。きょう お<ruby>風呂<rt>ふろ</rt></ruby>に <ruby>入<rt>はい</rt></ruby>っても いいですか？ — いいえ、きょうは <ruby>入<rt>はい</rt></ruby>らないでくださいね。お<ruby>大事<rt>だいじ</rt></ruby>に！</div>
+              <button class="audio-btn" data-speak="わかりました。きょうお風呂に入ってもいいですか？いいえ、きょうは入らないでくださいね。お大事に！" onclick="playOfficialTts(this.dataset.speak, this)">Listen</button>
+            </div>
+            <div class="trans-line">Got it. May I take a bath today? — No, please don&#x27;t today. Get well soon!</div>
+          </div>
+        </div>
+              </div>
+            </div>
+
+            <div class="next-actions-grid">
+              <div class="cta-card sit-card">
+                <div>
+                  <div id="ui-sit-kicker" class="cta-kicker"></div>
+                  <div id="ui-sit-name" class="cta-title"></div>
+                  <div id="ui-sit-desc" class="cta-desc"></div>
+                </div>
+                <button id="ui-sit-btn" class="cta-btn print-hide" onclick="openSitModal()"></button>
+              </div>
+              <div class="cta-card">
+                <div>
+                  <div id="ui-fc-kicker" class="cta-kicker"></div>
+                  <div class="cta-title">#32–#33 Body Parts &amp; Health/Symptoms</div>
+                  <div id="ui-fc-desc" class="cta-desc"></div>
+                </div>
+                <a id="ui-fc-btn" class="cta-btn print-hide" href="../index.html?section=32"></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="panel-6" class="step-panel print-hide" data-step-panel="6">
+        <div class="section-card">
+          <div class="sec-head">
+            <h2 class="sec-title"><span class="sec-badge">STEP 6</span><span id="ui-sec6">Homework (Quick Quiz &amp; Try!)</span></h2>
+          </div>
+          <!-- 先生と授業している生徒向け：STEP 6 宿題（Part A/B/C）＆先生通知カード -->
+          <div id="lesson-hw-card" class="hw-submit-card print-hide" style="display:none;"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <nav class="pager">
+    <div id="pager-prev"></div>
+    <a id="ui-idx-btn" class="pager-btn" href="../textbooks.html"></a>
+    <div id="pager-next"></div>
+  </nav>
+</main>
+<canvas id="page-pen-canvas"></canvas>
+</div>
+</div>
+
+<!-- 画面分割・新デザイン板書ボード（テキストを隠さない＋絵文字ゼロ＋3枚目風色アイコン＋3設定デフォルトON内蔵） -->
+<aside id="wb-panel" class="wb-split-pane" aria-label="Split Whiteboard">
+  <div class="wb-head">
+    <div class="wb-head-left">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="12.5" rx="2.5"/><path d="M12 16v4.5"/><path d="M8.5 20.5h7"/></svg>
+      <span>Whiteboard</span>
+      <button id="wb-brush-toggle" class="wb-brush-pill pencil-on" onclick="toggleWbPencilMode()" title="Switch between 2B Pencil texture and Smooth Pen">2B Pencil</button>
+    </div>
+    <div class="wb-head-actions">
+      <button class="wb-head-icon" id="wb-max-btn" onclick="toggleWbMaximize()" title="Maximize / Split" aria-label="Maximize">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+      </button>
+      <button class="wb-head-icon" onclick="toggleWhiteboard()" title="Close Whiteboard" aria-label="Close">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- 1段スッキリ・クリーンツールバー（絵文字なし・色文字なし・3設定は裏で常にON） -->
+  <div class="wb-toolbar">
+    <!-- 3枚目風 筆記体ストローク色アイコン（ペン4色） -->
+    <button class="wb-color-btn active" data-wb-tool="pen" onclick="setWbTool('pen','#2B343B',this)" title="Graphite Black">
+      <svg width="22" height="22" viewBox="0 0 32 32" fill="none"><path d="M5 24.5 C12 22.5, 22.5 13.5, 23 7.8 C23.3 5.2, 20.6 4.4, 18.2 6.6 C14.5 10, 10.8 18.8, 12.6 22.8 C14.2 26.2, 21.8 25.8, 25.8 21.6 C27.2 20, 26.4 18.2, 24.5 19" stroke="#2B343B" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="wb-color-btn" data-wb-tool="pen" onclick="setWbTool('pen','#D64F72',this)" title="Rose Red">
+      <svg width="22" height="22" viewBox="0 0 32 32" fill="none"><path d="M5 24.5 C12 22.5, 22.5 13.5, 23 7.8 C23.3 5.2, 20.6 4.4, 18.2 6.6 C14.5 10, 10.8 18.8, 12.6 22.8 C14.2 26.2, 21.8 25.8, 25.8 21.6 C27.2 20, 26.4 18.2, 24.5 19" stroke="#D64F72" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="wb-color-btn" data-wb-tool="pen" onclick="setWbTool('pen','#2E6F9E',this)" title="Slate Blue">
+      <svg width="22" height="22" viewBox="0 0 32 32" fill="none"><path d="M5 24.5 C12 22.5, 22.5 13.5, 23 7.8 C23.3 5.2, 20.6 4.4, 18.2 6.6 C14.5 10, 10.8 18.8, 12.6 22.8 C14.2 26.2, 21.8 25.8, 25.8 21.6 C27.2 20, 26.4 18.2, 24.5 19" stroke="#2E6F9E" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="wb-color-btn" data-wb-tool="pen" onclick="setWbTool('pen','#1E8A68',this)" title="Forest Green">
+      <svg width="22" height="22" viewBox="0 0 32 32" fill="none"><path d="M5 24.5 C12 22.5, 22.5 13.5, 23 7.8 C23.3 5.2, 20.6 4.4, 18.2 6.6 C14.5 10, 10.8 18.8, 12.6 22.8 C14.2 26.2, 21.8 25.8, 25.8 21.6 C27.2 20, 26.4 18.2, 24.5 19" stroke="#1E8A68" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <span class="wb-sep"></span>
+    <!-- 蛍光マーカー2色（斜めハイライト帯） -->
+    <button class="wb-color-btn" data-wb-tool="hl" onclick="setWbTool('hl','#FDE047',this)" title="Yellow Highlighter">
+      <svg width="22" height="22" viewBox="0 0 32 32" fill="none"><path d="M6 22 L24 8" stroke="#FACC15" stroke-opacity="0.62" stroke-width="8.5" stroke-linecap="round"/><path d="M7.5 23.5 L25.5 9.5" stroke="#EAB308" stroke-opacity="0.9" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <button class="wb-color-btn" data-wb-tool="hl" onclick="setWbTool('hl','#F9A8D4',this)" title="Pink Highlighter">
+      <svg width="22" height="22" viewBox="0 0 32 32" fill="none"><path d="M6 22 L24 8" stroke="#F472B6" stroke-opacity="0.58" stroke-width="8.5" stroke-linecap="round"/><path d="M7.5 23.5 L25.5 9.5" stroke="#EC4899" stroke-opacity="0.88" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <span class="wb-sep"></span>
+    <!-- クリーンSVG機能アイコン群（消しゴム・テキスト入力・太さ・罫線・戻る・進む・全消去） -->
+    <button class="wb-ico-btn" data-wb-tool="eraser" onclick="setWbTool('eraser','',this)" title="Eraser" aria-label="Eraser">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>
+    </button>
+    <button class="wb-ico-btn" data-wb-tool="text" onclick="setWbTool('text','',this)" title="Add Text (Klee One)" aria-label="Text">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+    </button>
+    <select class="wb-sel" onchange="wbSize=Number(this.value)" title="Stroke Width" aria-label="Stroke Width">
+      <option value="2.0">細</option>
+      <option value="3.2" selected>標準</option>
+      <option value="5.4">太</option>
+    </select>
+    <select class="wb-sel" onchange="document.getElementById('wb-canvas-wrap').dataset.bg=this.value" title="Paper Style" aria-label="Paper Style">
+      <option value="lined" selected>横罫</option>
+      <option value="plain">白紙</option>
+      <option value="grid">方眼</option>
+      <option value="kanji">漢字マス</option>
+    </select>
+    <span class="wb-sep"></span>
+    <button class="wb-ico-btn" id="wb-undo-btn" onclick="wbUndo()" disabled title="Undo" aria-label="Undo">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+    </button>
+    <button class="wb-ico-btn" id="wb-redo-btn" onclick="wbRedo()" disabled title="Redo" aria-label="Redo">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3L21 13"/></svg>
+    </button>
+    <button class="wb-ico-btn" onclick="wbClear()" title="Clear Page" aria-label="Clear Page">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+    </button>
+    <!-- 小さなFAQ＆裏設定アイコン（しっかり接地・美文字・誤反応防止を格納） -->
+    <button class="wb-faq-mini" onclick="openWbSettingsModal()" title="Settings &amp; Pen Tablet FAQ" aria-label="Settings and FAQ">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    </button>
+  </div>
+
+  <!-- ページ切替ストリップ -->
+  <div class="wb-pages-bar" id="wb-pages-bar">
+    <button class="wb-page-tab active" onclick="switchWbPage(0)">Board 1</button>
+    <button class="wb-page-add" onclick="addWbPage()">+ Add Page</button>
+  </div>
+
+  <div class="wb-canvas-wrap" id="wb-canvas-wrap" data-bg="lined">
+    <canvas id="wb-canvas"></canvas>
+    <div id="wb-pen-hover-ring" class="wb-pen-hover-ring"></div>
+  </div>
+
+  <!-- 下部：生徒別保存バー -->
+  <div class="wb-footer">
+    <div class="wb-student-group">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <select class="wb-sel" id="wb-student-sel" aria-label="Student">
+        <option value="0004">はな (0004)</option>
+        <option value="0020">Colin (0020)</option>
+        <option value="0012">Midori (0012)</option>
+      </select>
+    </div>
+    <button class="wb-save-btn" id="wb-save-btn" onclick="saveWbPreview()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+      <span>Save Board</span>
+    </button>
+  </div>
+</aside>
+</div>
+
+<!-- テキスト直接書き込みペン（確定：パレット1・黄色と黒なしの4色＋C2色アイコン＋Undo/Redo・太さ切替・生徒別完全分離） -->
+<div class="pen-floating-bar">
+  <button class="wb-color-btn active" onclick="setPenTool('pen','#D64F72',this)" title="Rose Pink">
+    <svg width="20" height="20" viewBox="0 0 32 32" fill="none"><path d="M5 24.5 C12 22.5, 22.5 13.5, 23 7.8 C23.3 5.2, 20.6 4.4, 18.2 6.6 C14.5 10, 10.8 18.8, 12.6 22.8 C14.2 26.2, 21.8 25.8, 25.8 21.6 C27.2 20, 26.4 18.2, 24.5 19" stroke="#D64F72" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="wb-color-btn" onclick="setPenTool('pen','#2E6F9E',this)" title="Slate Blue">
+    <svg width="20" height="20" viewBox="0 0 32 32" fill="none"><path d="M5 24.5 C12 22.5, 22.5 13.5, 23 7.8 C23.3 5.2, 20.6 4.4, 18.2 6.6 C14.5 10, 10.8 18.8, 12.6 22.8 C14.2 26.2, 21.8 25.8, 25.8 21.6 C27.2 20, 26.4 18.2, 24.5 19" stroke="#2E6F9E" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <span class="wb-sep"></span>
+  <button class="wb-color-btn" onclick="setPenTool('hl','#F9A8D4',this)" title="Mild Pink Highlighter">
+    <svg width="20" height="20" viewBox="0 0 32 32" fill="none"><path d="M6 22 L24 8" stroke="#F9A8D4" stroke-opacity="0.78" stroke-width="8.5" stroke-linecap="round"/><path d="M7.5 23.5 L25.5 9.5" stroke="#EC4899" stroke-opacity="0.88" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <button class="wb-color-btn" onclick="setPenTool('hl','#7DD3FC',this)" title="Mild Sky Highlighter">
+    <svg width="20" height="20" viewBox="0 0 32 32" fill="none"><path d="M6 22 L24 8" stroke="#7DD3FC" stroke-opacity="0.78" stroke-width="8.5" stroke-linecap="round"/><path d="M7.5 23.5 L25.5 9.5" stroke="#0284C7" stroke-opacity="0.85" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <span class="wb-sep"></span>
+  <select class="wb-sel" onchange="penSize=Number(this.value)" title="Stroke Width" aria-label="Pen Width">
+    <option value="2.2">細</option>
+    <option value="3.5" selected>標準</option>
+    <option value="5.8">太</option>
+  </select>
+  <button class="wb-ico-btn" onclick="setPenTool('eraser','',this)" title="Eraser" aria-label="Eraser">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/></svg>
+  </button>
+  <button class="wb-ico-btn" id="pen-undo-btn" onclick="penUndo()" disabled title="Undo" aria-label="Undo">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+  </button>
+  <button class="wb-ico-btn" id="pen-redo-btn" onclick="penRedo()" disabled title="Redo" aria-label="Redo">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3L21 13"/></svg>
+  </button>
+  <button class="wb-ico-btn" onclick="clearPagePen()" title="Clear All" aria-label="Clear">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+  </button>
+  <span id="pen-scope-badge" class="pen-scope-badge" title="この書き込みは現在の生徒・課・ステップ専用に分離されており、他の生徒のテキストには一切表示されません">🔒 この画面のみ</span>
+  <button class="wb-ico-btn" onclick="togglePagePen()" title="Back to Scroll" aria-label="Done">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+</div>
+
+<!-- 小さなFAQ＆設定モーダル（デフォルトON 3機能＋ペンタブFAQ） -->
+<div id="wb-settings-modal" class="modal-bg" onclick="if(event.target===this) closeModals()">
+  <div class="modal-box" style="max-width:460px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <h3 style="color:var(--hero-dark); font-size:1.02rem;">Whiteboard Settings &amp; Pen Tablet FAQ</h3>
+      <button class="wb-ico-btn" onclick="closeModals()" aria-label="Close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <p style="font-size:0.78rem; color:var(--text-sub); margin-bottom:10px;">以下3機能は標準で常にONになっています（必要な場合のみ調整できます）。</p>
+    <label class="wb-set-row">
+      <div><div class="wb-set-title">しっかり接地（書き始めズレ防止）</div><div class="wb-set-sub">ペン先の空中微弱反応をカット（標準ON）</div></div>
+      <input type="checkbox" id="opt-firm" checked onchange="wbCfg.firm=this.checked">
+    </label>
+    <label class="wb-set-row">
+      <div><div class="wb-set-title">美文字補正（ベジェ滑らか補間）</div><div class="wb-set-sub">手ブレを抑えて自然な文字に（標準ON）</div></div>
+      <input type="checkbox" id="opt-smooth" checked onchange="wbCfg.smooth=this.checked">
+    </label>
+    <label class="wb-set-row">
+      <div><div class="wb-set-title">誤反応防止（手のひら＆トラックパッド遮断）</div><div class="wb-set-sub">ペン入力中の誤タッチを自動ブロック（標準ON）</div></div>
+      <input type="checkbox" id="opt-palm" checked onchange="wbCfg.palm=this.checked">
+    </label>
+    <label class="wb-set-row">
+      <div><div class="wb-set-title">2B 鉛筆タッチ（紙目グレイン表現）</div><div class="wb-set-sub">OFFにすると滑らかなデジタルペンになります</div></div>
+      <input type="checkbox" id="opt-pencil" checked onchange="wbCfg.pencil=this.checked; syncBrushBadge();">
+    </label>
+    <div class="wb-faq-list">
+      <strong>ペンタブを「右半分の板書だけ」に反応させる設定（XPPen 等）</strong>
+      <ul>
+        <li><strong>方法A（一番おすすめ・板書専用化）：</strong>XPPenドライバ ➔ <code>作業エリア</code> ➔ <code>画面</code> ➔ <strong>「カスタム」</strong>で画面の<strong>右半分（50%〜100%）</strong>だけを囲んで保存！本アプリの板書は右50%きっちり固定なので、板タブ全体が板書ボードだけに1:1でピタッと対応します。</li>
+        <li><strong>方法B（画面全体もペンで操作したい時）：</strong>ドライバのペン設定で<strong>「マウスモード」</strong>をONにすると、板タブの左上を触っても画面左上に飛びません。</li>
+        <li><strong>強く押しても反応しにくい時：</strong>ドライバの「筆圧設定」を<strong>デフォルト（リセット）</strong>へ戻してください（本アプリ側の筆圧判定も極小しきい値0.025＆自動復帰対応済みです）。</li>
+      </ul>
+    </div>
+    <button class="cta-btn" style="width:100%; margin-top:14px;" onclick="closeModals()">Close</button>
+  </div>
+</div>
+
+<div id="link-modal" class="modal-bg" onclick="if(event.target===this) closeModals()">
+  <div class="modal-box">
+    <h3 id="lm-title" style="color:var(--hero-dark); margin-bottom:8px;"></h3>
+    <p id="lm-desc" style="font-size:0.86rem; color:var(--text-sub); margin-bottom:18px;"></p>
+    <button id="ui-ok-confirm" class="cta-btn" style="width:100%;" onclick="closeModals()"></button>
+  </div>
+</div>
+
+<script>
+const R2_BASE = 'https://pub-95dd142a51f242c2916c8214162da494.r2.dev';
+const UI_ALL = {"en": {"back": "← Index", "furiOn": "Furigana: ON", "furiOff": "Furigana: OFF", "estPrefix": "Est. {d} min", "fcPrefix": "Flashcards: ", "goalHead": "Lesson Goal", "tabs": ["Grammar & Visuals", "Examples & Audio", "Speaking Drill", "Talk About You", "Real Japan Chat", "Homework"], "sec1": "Grammar Formulas & Visual Guide", "pitfallHead": "Common Mistakes vs Natural Japanese", "ngBadge": "✕ Mistake", "okBadge": "✓ Natural", "sec2": "Key Examples (Tap to listen)", "sec3": "Instant Speaking Drill (Say it aloud, then tap!)", "drillDesc": "Look at the English first and say it out loud in Japanese. Tap any card to reveal the answer and hear native Google Neural2 audio!", "showAll": "Show All Answers", "hideAll": "Hide All", "tapHint": "Tap to see the Japanese answer", "sec4": "Talk About Yourself! (Speaking Interview)", "pDesc": "Synced with your lifestyle profile — practice answering realistic questions about your own life!", "personas": {"student": "Student", "worker": "Working Adult", "life": "Daily Life", "travel": "Travel & Culture"}, "sec5": "Real Conversation in Japan!", "maskOn": "Hide Japanese to practice", "maskOff": "Show Japanese", "listen": "Listen", "sitKicker": "Linked Situation Practice (Coming Soon)", "sitBtn": "Practice This Situation →", "fcKicker": "Flashcards for This Lesson", "fcDesc": "Review the exact homework words used in this lesson with native audio and 3D flashcards.", "fcBtn": "Open Flashcards →", "prevBtn": "← Previous (Lesson {n})", "nextBtn": "Next Lesson (Lesson {n}) →", "idxBtn": "Back to Index", "doneBtn": "Stage 5 Complete! Back to Index", "okConfirm": "Got it!"}};
+const LESSON_DATA = {"num": 4, "stage_code": "Stage 5", "lesson_id": "5-4", "hw_id": "hw_textbook_Stage5-Lesson4", "rel_url": "05_Stage5/Stage5-Lesson4.html", "file": "Stage5-Lesson4.html", "next": "Stage5-Lesson5.html", "prev": "Stage5-Lesson3.html", "fc": "#32–#33 Body Parts & Health/Symptoms", "title_jp": "<ruby>頭<rt>あたま</rt></ruby>が <ruby>痛<rt>いた</rt></ruby>いです（<ruby>体調<rt>たいちょう</rt></ruby>・<ruby>病院<rt>びょういん</rt></ruby>・<ruby>薬局<rt>やっきょく</rt></ruby>）", "subtitle": {"ja": "体・病気の症状 × 許可・義務の実践（病院・薬局）", "en": "Health & Symptoms at a Pharmacy / Clinic"}, "title_plain": "Stage 5 - Lesson 4: 頭が痛いです（体調・病院・薬局）", "illust": "../images/stage5_lesson1_dialogue.jpg", "illust_caption": {"en": "Explain your symptoms clearly at a Japanese clinic or pharmacy and understand the doctor's advice!"}, "goal": {"en": "Describe body aches and cold symptoms (〜が痛いです / 熱があります) and ask/follow care instructions (〜てもいい / 〜なければなりません)."}, "diagram_head": {"en": "At a Glance: Must-Know Health & Pharmacy Phrases"}, "personas": {"student": ["<ruby>体調<rt>たいちょう</rt></ruby>が <ruby>悪<rt>わる</rt></ruby>いとき、よく どこが <ruby>痛<rt>いた</rt></ruby>くなりますか？", "かぜを ひいたとき、いつも 何を しますか？", "<ruby>友達<rt>ともだち</rt></ruby>が かぜのとき、「お<ruby>大事<rt>だいじ</rt></ruby>に！」と <ruby>言<rt>い</rt></ruby>ってみましょう。"], "worker": ["パソコンを <ruby>長<rt>なが</rt></ruby>く <ruby>使<rt>つか</rt></ruby>うと、<ruby>目<rt>め</rt></ruby>や <ruby>肩<rt>かた</rt></ruby>が <ruby>痛<rt>いた</rt></ruby>くなりますか？", "<ruby>熱<rt>ねつ</rt></ruby>が あるとき、お<ruby>仕事<rt>しごと</rt></ruby>を <ruby>休<rt>やす</rt></ruby>みますか？", "<ruby>健康<rt>けんこう</rt></ruby>の ために 何か していますか？"], "life": ["<ruby>最近<rt>さいきん</rt></ruby> よく <ruby>眠<rt>ねむ</rt></ruby>れていますか？<ruby>元気<rt>げんき</rt></ruby>ですか？", "<ruby>頭<rt>あたま</rt></ruby>が <ruby>痛<rt>いた</rt></ruby>いとき、すぐ <ruby>薬<rt>くすり</rt></ruby>を <ruby>飲<rt>の</rt></ruby>みますか？", "<ruby>家<rt>いえ</rt></ruby>の <ruby>近<rt>ちか</rt></ruby>くに <ruby>薬局<rt>やっきょく</rt></ruby>や <ruby>病院<rt>びょういん</rt></ruby>が ありますか？"], "travel": ["<ruby>薬局<rt>やっきょく</rt></ruby>で「のどが <ruby>痛<rt>いた</rt></ruby>いです。<ruby>薬<rt>くすり</rt></ruby>が ありますか？」と <ruby>聞<rt>き</rt></ruby>いてみましょう！", "<ruby>病院<rt>びょういん</rt></ruby>で「きのうから <ruby>熱<rt>ねつ</rt></ruby>が あります」と <ruby>言<rt>い</rt></ruby>ってみましょう。", "「<ruby>今日<rt>きょう</rt></ruby>は お<ruby>酒<rt>さけ</rt></ruby>を <ruby>飲<rt>の</rt></ruby>んでは いけません」の意味が わかりますか？"]}, "personas_speak": {"student": ["体調が悪いとき、よくどこが痛くなりますか？", "かぜをひいたとき、いつも何をしますか？", "友達がかぜのとき、お大事に！と言ってみましょう。"], "worker": ["パソコンを長く使うと、目や肩が痛くなりますか？", "熱があるとき、お仕事を休みますか？", "健康のために何かしていますか？"], "life": ["最近よく眠れていますか？元気ですか？", "頭が痛いとき、すぐ薬を飲みますか？", "家の近くに薬局や病院がありますか？"], "travel": ["薬局でのどが痛いです。薬がありますか？と聞いてみましょう！", "病院できのうから熱があります、と言ってみましょう。", "今日はお酒を飲んではいけません、の意味がわかりますか？"]}, "japan_scene": {"badge": {"en": "Scene: At a Japanese Clinic / Pharmacy"}, "situation_name": {"en": "Explaining Cold Symptoms & Getting Medicine"}, "situation_desc": {"en": "Tell the doctor/pharmacist your symptoms and ask care questions using Stage 5 grammar."}}};
+const R2_AUDIO_MAP = {"きのうから頭とのどが痛いです。": "133674288e114c76_2d", "すこし熱があります。かぜをひきました。": "e49f877b0ecdda2b_39", "先生、きょうお風呂に入ってもいいですか？きょうは入らないでくださいね。": "33c75219feafa388_69", "この薬を一日三回、食後に飲んでください。お大事に！": "67f16f613f4d0f79_4b", "頭が痛いです。": "6c20e2cef7d23007_15", "おなかが痛いです。": "e8d70353b2cddd1a_1b", "熱があります。": "937c75c20ef5a936_15", "せきが出ます。": "af7206dcb9004ed9_15", "この薬を飲んでもいいですか？": "9869ac1f4e2f9246_2a", "お大事に！": "ad09b1488892fed1_f", "体調が悪いとき、よくどこが痛くなりますか？": "f8a81bdfcb6f5ef0_3f", "かぜをひいたとき、いつも何をしますか？": "a74980d0d0dacf94_39", "友達がかぜのとき、お大事に！と言ってみましょう。": "d7ba725bea69d7a4_48", "パソコンを長く使うと、目や肩が痛くなりますか？": "b4e078ab85f76ab1_45", "熱があるとき、お仕事を休みますか？": "f0596b4ea0d75f1c_33", "健康のために何かしていますか？": "2fbba941347f17a4_2d", "最近よく眠れていますか？元気ですか？": "7df9d8e5801b5ade_36", "頭が痛いとき、すぐ薬を飲みますか？": "5cc4cc45d8cbc650_33", "家の近くに薬局や病院がありますか？": "5dbf5d14b3a850d1_33", "薬局でのどが痛いです。薬がありますか？と聞いてみましょう！": "655f9537f5574c0d_57", "病院できのうから熱があります、と言ってみましょう。": "7469ef85d682e92b_4b", "今日はお酒を飲んではいけません、の意味がわかりますか？": "197f1e88f91bd4ec_51", "どうしましたか？": "c5dc9528b396b1f6_18", "きのうからのどが痛くて、すこし熱もあります。": "8dc1dfd6f5eeba77_42", "かぜですね。この薬を飲んで、ゆっくり休んでください。": "153530686a06b63a_4e", "わかりました。きょうお風呂に入ってもいいですか？いいえ、きょうは入らないでくださいね。お大事に！": "2eceed5e75e0513d_90"};
+const SPK_I18N = { "田中": "Tanaka", "鈴木": "Suzuki", "店員": "Staff", "先生": "Teacher", "佐藤": "Sato", "中村": "Nakamura", "医者": "Doctor" };
+
+const urlParams = new URLSearchParams(window.location.search);
+const urlPersona = urlParams.get('persona');
+const urlDur = urlParams.get('dur');
+const savedPersona = (function(){ try { return localStorage.getItem('jp_preview_persona'); } catch(e){ return null; } })();
+const savedDur = (function(){ try { return localStorage.getItem('jp_preview_dur'); } catch(e){ return null; } })();
+const VALID_PERSONAS = ['student', 'worker', 'life', 'travel'];
+let curLang = 'en';
+let curPersona = VALID_PERSONAS.includes(urlPersona) ? urlPersona : (VALID_PERSONAS.includes(savedPersona) ? savedPersona : 'student');
+let curDur = (urlDur === '25' || urlDur === '50') ? Number(urlDur) : ((savedDur === '25' || savedDur === '50') ? Number(savedDur) : 50);
+let chatMasked = false;
+let currentAudio = null;
+
+function tr(obj, lang) {
+  if (!obj) return '';
+  if (typeof obj === 'string') return obj;
+  return obj[lang] || obj.en || obj.ja || '';
+}
+
+let curStep = 1;
+function showStep(n) {
+  const prevStep = curStep;
+  let nextStep = Number(n) || 1;
+  if (nextStep === 6 && typeof isHomeworkUnlocked === 'function' && !isHomeworkUnlocked()) {
+    nextStep = 1;
+  }
+  curStep = nextStep;
+  document.querySelectorAll('.step-node').forEach(b => b.classList.toggle('active', Number(b.dataset.step) === curStep));
+  document.querySelectorAll('.step-panel').forEach(p => p.classList.toggle('active', Number(p.dataset.stepPanel) === curStep));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  const pane = document.querySelector('.lesson-pane');
+  if (pane) pane.scrollTop = 0;
+  if (typeof onPagePenStepChange === 'function') onPagePenStepChange(prevStep, curStep);
+}
+
+function toggleFurigana(forceOff) {
+  const off = (typeof forceOff === 'boolean') ? (document.body.classList.toggle('hide-furigana', forceOff), forceOff) : document.body.classList.toggle('hide-furigana');
+  const u = UI_ALL.en;
+  const btn = document.getElementById('btn-furi');
+  btn.title = off ? u.furiOff : u.furiOn;
+  btn.setAttribute('aria-label', btn.title);
+  btn.classList.toggle('active', !off);
+}
+
+/* 公式 Google Cloud TTS (ja-JP-Neural2-B) ＠ Cloudflare R2 再生エンジン */
+function playOfficialTts(speakText, btnEl) {
+  if (!speakText) return;
+  if (currentAudio) { try { currentAudio.pause(); currentAudio.currentTime = 0; } catch(e) {} }
+  document.querySelectorAll('.audio-btn.playing').forEach(b => b.classList.remove('playing'));
+  const hash = R2_AUDIO_MAP[speakText];
+  if (hash) {
+    const url = R2_BASE + '/tts/' + hash + '.mp3';
+    const audio = new Audio(url);
+    currentAudio = audio;
+    if (btnEl) btnEl.classList.add('playing');
+    audio.onended = () => { if (btnEl) btnEl.classList.remove('playing'); };
+    audio.onerror = () => {
+      if (btnEl) btnEl.classList.remove('playing');
+      fallbackGoogleOnline(speakText);
+    };
+    audio.play().catch(() => {
+      if (btnEl) btnEl.classList.remove('playing');
+      fallbackGoogleOnline(speakText);
+    });
+    return;
+  }
+  fallbackGoogleOnline(speakText);
+}
+
+function fallbackGoogleOnline(speakText) {
+  try {
+    const url = 'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ja&q=' + encodeURIComponent(speakText);
+    const a = new Audio(url);
+    currentAudio = a;
+    a.play().catch(() => {});
+  } catch(e) {}
+}
+
+/* ===== 画面分割・新板書エンジン（鉛筆タッチ＋美文字＋誤反応防止＋複数ページ＋Undo/Redo） ===== */
+const wbCfg = { firm: true, smooth: true, palm: true, pencil: true };
+let wbTool = 'pen', wbColor = '#2B343B', wbSize = 3.2;
+let wbPages = [null], wbPageIdx = 0;
+let wbUndoStack = [], wbRedoStack = [];
+let wbReady = false, lastPenTs = 0;
+
+function hexRgb(hex) {
+  const m = (hex || '#2B343B').replace('#','');
+  return { r: parseInt(m.slice(0,2),16), g: parseInt(m.slice(2,4),16), b: parseInt(m.slice(4,6),16) };
+}
+function drawPencilSeg(ctx, x0, y0, x1, y1, color, size) {
+  const rgb = hexRgb(color);
+  const dist = Math.hypot(x1 - x0, y1 - y0);
+  const steps = Math.max(1, Math.ceil(dist * 1.4));
+  const rad = Math.max(1.2, size * 0.62);
+  ctx.save();
+  ctx.strokeStyle = `rgba(${rgb.r},${rgb.g},${rgb.b},0.46)`;
+  ctx.lineWidth = Math.max(1.1, size * 0.52);
+  ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps;
+    const cx = x0 + (x1 - x0) * t, cy = y0 + (y1 - y0) * t;
+    for (let g = 0; g < 7; g++) {
+      const px = cx + (Math.random() - 0.5) * 2 * rad;
+      const py = cy + (Math.random() - 0.5) * 2 * rad;
+      const tooth = (Math.sin(px * 1.9) * Math.cos(py * 1.9) + 1) * 0.5;
+      if (tooth < 0.22) continue;
+      ctx.fillStyle = `rgba(${rgb.r},${rgb.g},${rgb.b},${(0.22 * (0.45 + 0.55 * tooth)).toFixed(3)})`;
+      ctx.fillRect(px, py, 1.15, 1.15);
+    }
+  }
+  ctx.restore();
+}
+function syncBrushBadge() {
+  const b = document.getElementById('wb-brush-toggle');
+  if (!b) return;
+  b.textContent = wbCfg.pencil ? '2B Pencil' : 'Smooth Pen';
+  b.classList.toggle('pencil-on', wbCfg.pencil);
+  const opt = document.getElementById('opt-pencil');
+  if (opt) opt.checked = wbCfg.pencil;
+}
+function toggleWbPencilMode() { wbCfg.pencil = !wbCfg.pencil; syncBrushBadge(); }
+function openWbSettingsModal() { document.getElementById('wb-settings-modal').classList.add('open'); }
+function toggleWbMaximize() { document.body.classList.toggle('wb-max'); setTimeout(resizeWbCanvas, 80); }
+function setWbTool(tool, color, el) {
+  wbTool = tool;
+  if (color) wbColor = color;
+  document.querySelectorAll('.wb-toolbar .wb-color-btn, .wb-toolbar .wb-ico-btn[data-wb-tool]').forEach(b => b.classList.remove('active'));
+  if (el) el.classList.add('active');
+}
+function updateWbHistBtns() {
+  const u = document.getElementById('wb-undo-btn'), r = document.getElementById('wb-redo-btn');
+  if (u) u.disabled = wbUndoStack.length === 0;
+  if (r) r.disabled = wbRedoStack.length === 0;
+}
+function pushWbSnap() {
+  const c = document.getElementById('wb-canvas');
+  if (!c || !c.width) return;
+  if (wbUndoStack.length >= 25) wbUndoStack.shift();
+  wbUndoStack.push(c.toDataURL('image/png'));
+  wbRedoStack = [];
+  updateWbHistBtns();
+}
+function restoreDataUrl(c, url) {
+  const ctx = c.getContext('2d');
+  ctx.clearRect(0, 0, c.width, c.height);
+  if (!url) return;
+  const img = new Image();
+  img.onload = () => ctx.drawImage(img, 0, 0, c.width, c.height);
+  img.src = url;
+}
+function wbUndo() {
+  const c = document.getElementById('wb-canvas');
+  if (!c || !wbUndoStack.length) return;
+  wbRedoStack.push(c.toDataURL('image/png'));
+  restoreDataUrl(c, wbUndoStack.pop());
+  updateWbHistBtns();
+}
+function wbRedo() {
+  const c = document.getElementById('wb-canvas');
+  if (!c || !wbRedoStack.length) return;
+  wbUndoStack.push(c.toDataURL('image/png'));
+  restoreDataUrl(c, wbRedoStack.pop());
+  updateWbHistBtns();
+}
+function wbClear() {
+  const c = document.getElementById('wb-canvas');
+  if (!c) return;
+  pushWbSnap();
+  c.getContext('2d').clearRect(0, 0, c.width, c.height);
+}
+function renderWbPagesBar() {
+  const bar = document.getElementById('wb-pages-bar');
+  if (!bar) return;
+  bar.innerHTML = wbPages.map((_, i) =>
+    `<button class="wb-page-tab ${i===wbPageIdx?'active':''}" onclick="switchWbPage(${i})">Board ${i+1}</button>`
+  ).join('') + `<button class="wb-page-add" onclick="addWbPage()">+ Add Page</button>`;
+}
+function switchWbPage(idx) {
+  const c = document.getElementById('wb-canvas');
+  if (!c || idx === wbPageIdx) return;
+  wbPages[wbPageIdx] = c.toDataURL('image/png');
+  wbPageIdx = idx;
+  wbUndoStack = []; wbRedoStack = []; updateWbHistBtns();
+  restoreDataUrl(c, wbPages[idx]);
+  renderWbPagesBar();
+}
+function addWbPage() {
+  const c = document.getElementById('wb-canvas');
+  if (!c) return;
+  wbPages[wbPageIdx] = c.toDataURL('image/png');
+  wbPages.push(null);
+  wbPageIdx = wbPages.length - 1;
+  wbUndoStack = []; wbRedoStack = []; updateWbHistBtns();
+  c.getContext('2d').clearRect(0, 0, c.width, c.height);
+  renderWbPagesBar();
+}
+function saveWbPreview() {
+  const sel = document.getElementById('wb-student-sel');
+  const btn = document.getElementById('wb-save-btn');
+  const orig = btn.innerHTML;
+  btn.textContent = 'Saved ✓ (' + (sel ? sel.options[sel.selectedIndex].text : '') + ')';
+  setTimeout(() => { btn.innerHTML = orig; }, 1800);
+}
+function resizeWbCanvas() {
+  const c = document.getElementById('wb-canvas');
+  if (!c) return;
+  const r = c.getBoundingClientRect();
+  if (!r.width || !r.height) return;
+  const snap = c.width > 0 ? c.toDataURL('image/png') : null;
+  c.width = Math.round(r.width); c.height = Math.round(r.height);
+  if (snap) restoreDataUrl(c, snap);
+}
+function initWbCanvas() {
+  const c = document.getElementById('wb-canvas');
+  if (!c) return;
+  const ring = document.getElementById('wb-pen-hover-ring');
+  resizeWbCanvas();
+  window.addEventListener('resize', resizeWbCanvas);
+  const ctx = c.getContext('2d');
+  c.addEventListener('contextmenu', e => e.preventDefault());
+  let drawing = false, pendingContact = false, pendingStart = null;
+  let activePid = null, sawAnalogPressure = false;
+  let lastPt = null, smoothPt = null, midPt = null;
+
+  const updateHover = (e) => {
+    if (!ring) return;
+    const r = c.getBoundingClientRect();
+    const x = e.clientX - r.left, y = e.clientY - r.top;
+    const sz = wbTool === 'eraser' ? Math.max(18, wbSize * 6) : wbTool === 'hl' ? Math.max(16, wbSize * 4.5) : Math.max(10, wbSize * 3.2);
+    ring.style.display = 'block';
+    ring.style.left = x + 'px'; ring.style.top = y + 'px';
+    ring.style.width = sz + 'px'; ring.style.height = sz + 'px';
+  };
+  const isLowHoverPen = (e) => {
+    if (!wbCfg.firm || e.pointerType !== 'pen') return false;
+    const p = typeof e.pressure === 'number' ? e.pressure : 0;
+    // pressure===0や固定0.5環境は絶対にブロックせず、極微弱な空中かすり(0 < p < 0.025)のみ待機
+    return (p > 0 && p !== 0.5 && p < 0.025);
+  };
+  const endStroke = (e) => {
+    if (e && activePid !== null && e.pointerId !== undefined && e.pointerId !== activePid) return;
+    drawing = false;
+    pendingContact = false;
+    pendingStart = null;
+    activePid = null;
+    sawAnalogPressure = false;
+    lastPt = null; smoothPt = null; midPt = null;
+  };
+  const startStroke = (e, x, y) => {
+    pendingContact = false; pendingStart = null;
+    pushWbSnap();
+    drawing = true;
+    activePid = e.pointerId;
+    sawAnalogPressure = (e.pointerType === 'pen' && typeof e.pressure === 'number' && e.pressure > 0.05 && e.pressure !== 0.5);
+    try { c.setPointerCapture(e.pointerId); } catch(_) {}
+    lastPt = [x, y]; smoothPt = [x, y]; midPt = [x, y];
+    if (wbTool === 'pen' && wbCfg.pencil) {
+      drawPencilSeg(ctx, x, y, x + 0.5, y + 0.5, wbColor, wbSize);
+    }
+  };
+  const drawCurveStep = (x, y) => {
+    const dx = x - smoothPt[0], dy = y - smoothPt[1];
+    const distSq = dx * dx + dy * dy;
+    if (distSq < 0.35) return true;
+    // 1フレーム120px超ワープはペン離脱・再着地とみなして空中直線接続を完全遮断！
+    if (distSq > 14400) { endStroke(); return false; }
+    const alpha = wbCfg.smooth ? 0.56 : 1.0;
+    const nextSmooth = [smoothPt[0] + dx * alpha, smoothPt[1] + dy * alpha];
+    const nextMid = [(smoothPt[0] + nextSmooth[0]) * 0.5, (smoothPt[1] + nextSmooth[1]) * 0.5];
+    if (wbTool === 'eraser') {
+      ctx.save(); ctx.globalCompositeOperation = 'destination-out';
+      ctx.lineWidth = wbSize * 6; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(midPt[0], midPt[1]); ctx.quadraticCurveTo(smoothPt[0], smoothPt[1], nextMid[0], nextMid[1]); ctx.stroke();
+      ctx.restore();
+    } else if (wbTool === 'hl') {
+      ctx.save(); ctx.globalAlpha = 0.24; ctx.strokeStyle = wbColor;
+      ctx.lineWidth = wbSize * 5.2; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.beginPath(); ctx.moveTo(midPt[0], midPt[1]); ctx.quadraticCurveTo(smoothPt[0], smoothPt[1], nextMid[0], nextMid[1]); ctx.stroke();
+      ctx.restore();
+    } else if (wbCfg.pencil) {
+      // ベジェ中点分割で滑らかな2B鉛筆描画
+      const qx = 0.25 * midPt[0] + 0.5 * smoothPt[0] + 0.25 * nextMid[0];
+      const qy = 0.25 * midPt[1] + 0.5 * smoothPt[1] + 0.25 * nextMid[1];
+      drawPencilSeg(ctx, midPt[0], midPt[1], qx, qy, wbColor, wbSize);
+      drawPencilSeg(ctx, qx, qy, nextMid[0], nextMid[1], wbColor, wbSize);
+    } else {
+      ctx.save(); ctx.strokeStyle = wbColor; ctx.lineWidth = wbSize; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.beginPath(); ctx.moveTo(midPt[0], midPt[1]);
+      if (wbCfg.smooth) ctx.quadraticCurveTo(smoothPt[0], smoothPt[1], nextMid[0], nextMid[1]);
+      else ctx.lineTo(x, y);
+      ctx.stroke(); ctx.restore();
+    }
+    lastPt = [x, y]; smoothPt = nextSmooth; midPt = nextMid;
+    return true;
+  };
+
+  c.addEventListener('pointerleave', () => { if (ring) ring.style.display = 'none'; });
+  c.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'pen') lastPenTs = Date.now();
+    if (wbCfg.palm && (e.pointerType === 'touch' || (e.pointerType === 'mouse' && Date.now() - lastPenTs < 700))) return;
+    if (e.button !== 0 && e.button !== 5) return;
+    updateHover(e);
+    const r = c.getBoundingClientRect();
+    const x = e.clientX - r.left, y = e.clientY - r.top;
+    if (wbTool === 'text') {
+      const txt = prompt('Enter text for whiteboard:');
+      if (txt) {
+        pushWbSnap();
+        ctx.save();
+        ctx.font = '600 22px "Klee One", "Noto Sans JP", sans-serif';
+        ctx.fillStyle = wbColor;
+        ctx.fillText(txt, x, y);
+        ctx.restore();
+      }
+      return;
+    }
+    if (isLowHoverPen(e)) {
+      pendingContact = true;
+      activePid = e.pointerId;
+      pendingStart = [x, y];
+      try { c.setPointerCapture(e.pointerId); } catch(_) {}
+      return;
+    }
+    startStroke(e, x, y);
+  });
+  c.addEventListener('pointermove', e => {
+    if (e.pointerType === 'pen') lastPenTs = Date.now();
+    updateHover(e);
+    if (activePid !== null && e.pointerId !== activePid) return;
+    // ペン先が離れた瞬間(buttons===0)はpointerup取りこぼしでも即座に描画終了（空中直線ワープ完全遮断！）
+    if ((drawing || pendingContact) && typeof e.buttons === 'number' && (e.buttons & 1) === 0 && (e.buttons & 32) === 0) {
+      endStroke(e);
+      return;
+    }
+    const r = c.getBoundingClientRect();
+    if (pendingContact && !drawing) {
+      const x = e.clientX - r.left, y = e.clientY - r.top;
+      const moved = pendingStart ? Math.hypot(x - pendingStart[0], y - pendingStart[1]) : 0;
+      if (!isLowHoverPen(e) || ((e.buttons & 1) && moved >= 3)) {
+        startStroke(e, x, y);
+      }
+      return;
+    }
+    if (!drawing || !lastPt) return;
+    if (e.pointerType === 'pen' && typeof e.pressure === 'number') {
+      if (e.pressure > 0.05 && e.pressure !== 0.5) sawAnalogPressure = true;
+      if (sawAnalogPressure && e.pressure < 0.008) { endStroke(e); return; }
+    }
+    const _ce = (typeof e.getCoalescedEvents === 'function') ? e.getCoalescedEvents() : null;
+    const evs = (_ce && _ce.length) ? _ce : [e];
+    for (const ev of evs) {
+      if (typeof ev.buttons === 'number' && (ev.buttons & 1) === 0 && (ev.buttons & 32) === 0) { endStroke(ev); return; }
+      const x = ev.clientX - r.left, y = ev.clientY - r.top;
+      if (!drawCurveStep(x, y)) return;
+    }
+  });
+  c.addEventListener('pointerup', endStroke);
+  c.addEventListener('pointercancel', endStroke);
+  c.addEventListener('lostpointercapture', endStroke);
+  window.addEventListener('pointerup', endStroke);
+  window.addEventListener('blur', () => endStroke());
+}
+
+/* ===== テキスト直接書き込みペン（確定：パレット1の4色［黄・黒なし］＋Undo/Redo・太さ切替・生徒別/課別/Step別100%完全分離） ===== */
+const PAGE_PEN_STORAGE_PREFIX = 'haku_stage_pen_v1__';
+let penTool = 'pen', penColor = '#D64F72', penSize = 3.5, penReady = false;
+let penUndoStack = [], penRedoStack = [];
+let penStrokes = [];
+let penActiveScopeKey = '';
+let penDpr = 1;
+let penLastPenTs = 0;
+let penResizeObs = null;
+const penMemoryStore = {};
+const penHistoryByScopeStep = {};
+const penBaseCvs = document.createElement('canvas');
+const penBaseCtx = penBaseCvs.getContext('2d');
+let wbActiveScopeKey = '';
+const wbStateByScope = {};
+
+function getPagePenScopeInfo() {
+  const auth = window.AppAuth;
+  let isTeacher = false;
+  let st = null;
+  if (auth && typeof auth.isTeacher === 'function') {
+    isTeacher = !!auth.isTeacher();
+    st = (typeof auth.getCurrentStudent === 'function') ? auth.getCurrentStudent() : (auth.currentStudent || null);
+  } else {
+    try {
+      const hasT = localStorage.getItem('haku_teacher_session') === 'true';
+      const preview = localStorage.getItem('haku_teacher_student_view_mode') === 'true';
+      const sid = localStorage.getItem('haku_current_student_id') || '';
+      isTeacher = (hasT && !preview) || (sid === 'haku' || sid === 'admin');
+      if (sid && sid !== 'guest') st = { id: sid, name: sid };
+    } catch (_) {}
+  }
+  const sid = (st && st.id && st.id !== 'haku' && st.id !== 'admin' && st.id !== 'guest') ? String(st.id) : '';
+  const sname = (st && st.name) ? String(st.name) : sid;
+  if (isTeacher) {
+    if (sid) return { key: 'teacher_for_' + sid, persist: true, label: '🔒 ' + sname + '(' + sid + ')専用', studentId: sid, isTeacher: true };
+    return { key: 'teacher_only', persist: true, label: '🔒 先生専用', studentId: '', isTeacher: true };
+  }
+  if (sid) return { key: 'student_' + sid, persist: true, label: '🔒 ' + sname + '(' + sid + ')専用', studentId: sid, isTeacher: false };
+  return { key: 'guest_ephemeral', persist: false, label: '🔒 この画面のみ', studentId: '', isTeacher: false };
+}
+
+function getPagePenStorageKey(scopeKey) {
+  const lessonFile = (typeof LESSON_DATA !== 'undefined' && LESSON_DATA && LESSON_DATA.file) ? LESSON_DATA.file : (location.pathname.split('/').pop() || 'lesson');
+  return PAGE_PEN_STORAGE_PREFIX + scopeKey + '__' + lessonFile;
+}
+
+function clonePenStrokes(arr) {
+  if (!Array.isArray(arr)) return [];
+  return arr.map(s => ({
+    tool: s.tool,
+    color: s.color,
+    size: s.size,
+    refW: s.refW,
+    pts: Array.isArray(s.pts) ? s.pts.map(p => [p[0], p[1]]) : []
+  }));
+}
+
+function getPagePenOrigin() {
+  const inner = document.getElementById('lesson-pane-inner');
+  const main = document.querySelector('.lesson-pane main.container');
+  if (!inner || !main) return { ox: 0, oy: 0, mainW: 1040 };
+  const ir = inner.getBoundingClientRect();
+  const mr = main.getBoundingClientRect();
+  return {
+    ox: mr.left - ir.left,
+    oy: mr.top - ir.top,
+    mainW: Math.max(240, mr.width || main.clientWidth || 1040)
+  };
+}
+
+function loadPenScopeSteps(scopeInfo) {
+  if (!scopeInfo || !scopeInfo.key) return {};
+  if (penMemoryStore[scopeInfo.key]) return penMemoryStore[scopeInfo.key];
+  const empty = {};
+  if (!scopeInfo.persist) {
+    penMemoryStore[scopeInfo.key] = empty;
+    return empty;
+  }
+  try {
+    const raw = localStorage.getItem(getPagePenStorageKey(scopeInfo.key));
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.steps && typeof parsed.steps === 'object') {
+        penMemoryStore[scopeInfo.key] = parsed.steps;
+        return parsed.steps;
+      }
+    }
+  } catch (_) {}
+  penMemoryStore[scopeInfo.key] = empty;
+  return empty;
+}
+
+function pruneOldPagePenStorage(keepKey) {
+  try {
+    const items = [];
+    let totalLen = 0;
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k || !k.startsWith(PAGE_PEN_STORAGE_PREFIX)) continue;
+      const v = localStorage.getItem(k) || '';
+      totalLen += v.length;
+      let ts = 0;
+      try { ts = Number(JSON.parse(v).updatedAt) || 0; } catch (_) {}
+      items.push({ k, ts, len: v.length });
+    }
+    if (totalLen <= 320000) return;
+    items.sort((a, b) => a.ts - b.ts);
+    for (const it of items) {
+      if (totalLen <= 220000) break;
+      if (it.k === keepKey) continue;
+      localStorage.removeItem(it.k);
+      totalLen -= it.len;
+    }
+  } catch (_) {}
+}
+
+function savePenScopeData(scopeInfo) {
+  const info = scopeInfo || getPagePenScopeInfo();
+  if (!info || !info.key) return;
+  const stepsObj = penMemoryStore[info.key] || (penMemoryStore[info.key] = {});
+  stepsObj[String(curStep)] = clonePenStrokes(penStrokes);
+  if (!info.persist) return;
+  const storageKey = getPagePenStorageKey(info.key);
+  const hasAny = Object.keys(stepsObj).some(k => Array.isArray(stepsObj[k]) && stepsObj[k].length > 0);
+  try {
+    if (!hasAny) {
+      localStorage.removeItem(storageKey);
+      return;
+    }
+    const payloadObj = { v: 1, scope: info.key, updatedAt: Date.now(), steps: stepsObj };
+    let serialized = JSON.stringify(payloadObj);
+    // 1課90KB上限で軽量保護（localStorage圧迫防止）
+    while (serialized.length > 90000 && Array.isArray(stepsObj[String(curStep)]) && stepsObj[String(curStep)].length > 1) {
+      stepsObj[String(curStep)].shift();
+      serialized = JSON.stringify(payloadObj);
+    }
+    try {
+      localStorage.setItem(storageKey, serialized);
+    } catch (_) {
+      pruneOldPagePenStorage(storageKey);
+      try { localStorage.setItem(storageKey, serialized); } catch (_e2) {}
+    }
+    pruneOldPagePenStorage(storageKey);
+  } catch (_) {}
+}
+
+function updatePenScopeBadge(info) {
+  const badge = document.getElementById('pen-scope-badge');
+  if (!badge) return;
+  const sc = info || getPagePenScopeInfo();
+  badge.textContent = sc.label;
+  badge.title = sc.label + ' — この書き込みは現在の生徒・課・ステップ専用に分離されており、他の生徒のテキストには一切表示されません';
+}
+
+function updatePenHistBtns() {
+  const u = document.getElementById('pen-undo-btn'), r = document.getElementById('pen-redo-btn');
+  if (u) u.disabled = penUndoStack.length === 0;
+  if (r) r.disabled = penRedoStack.length === 0;
+}
+
+function pushPenSnap() {
+  if (penUndoStack.length >= 40) penUndoStack.shift();
+  penUndoStack.push(clonePenStrokes(penStrokes));
+  penRedoStack = [];
+  updatePenHistBtns();
+}
+
+function renderPenStroke(ctx, st, ox, oy, mainW) {
+  if (!st || !Array.isArray(st.pts) || st.pts.length === 0) return;
+  const sx = (st.refW && mainW) ? (mainW / st.refW) : 1;
+  const pts = st.pts;
+  const px = (i) => ox + pts[i][0] * sx;
+  const py = (i) => oy + pts[i][1];
+  ctx.save();
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  let width = Number(st.size) || 3.5;
+  if (st.tool === 'eraser') {
+    ctx.globalCompositeOperation = 'destination-out';
+    width = width * 6;
+    ctx.strokeStyle = 'rgba(0,0,0,1)';
+    ctx.fillStyle = 'rgba(0,0,0,1)';
+  } else if (st.tool === 'hl') {
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = 0.34;
+    width = width * 5;
+    ctx.strokeStyle = st.color || '#F9A8D4';
+    ctx.fillStyle = st.color || '#F9A8D4';
+  } else {
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.strokeStyle = st.color || '#D64F72';
+    ctx.fillStyle = st.color || '#D64F72';
+  }
+  ctx.lineWidth = width;
+  ctx.beginPath();
+  if (pts.length === 1) {
+    ctx.arc(px(0), py(0), Math.max(1.2, width * 0.5), 0, Math.PI * 2);
+    ctx.fill();
+  } else if (pts.length === 2) {
+    ctx.moveTo(px(0), py(0));
+    ctx.lineTo(px(1), py(1));
+    ctx.stroke();
+  } else {
+    ctx.moveTo(px(0), py(0));
+    for (let i = 1; i < pts.length - 1; i++) {
+      const mx = (px(i) + px(i + 1)) * 0.5;
+      const my = (py(i) + py(i + 1)) * 0.5;
+      ctx.quadraticCurveTo(px(i), py(i), mx, my);
+    }
+    ctx.lineTo(px(pts.length - 1), py(pts.length - 1));
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function rebuildPenBaseCache() {
+  const c = document.getElementById('page-pen-canvas');
+  if (!c || !c.width || !c.height) return;
+  if (penBaseCvs.width !== c.width || penBaseCvs.height !== c.height) {
+    penBaseCvs.width = c.width;
+    penBaseCvs.height = c.height;
+  }
+  penBaseCtx.setTransform(1, 0, 0, 1, 0, 0);
+  penBaseCtx.clearRect(0, 0, penBaseCvs.width, penBaseCvs.height);
+  penBaseCtx.setTransform(penDpr, 0, 0, penDpr, 0, 0);
+  const { ox, oy, mainW } = getPagePenOrigin();
+  for (let i = 0; i < penStrokes.length; i++) {
+    renderPenStroke(penBaseCtx, penStrokes[i], ox, oy, mainW);
+  }
+}
+
+function redrawPagePenCanvas(liveStroke) {
+  const c = document.getElementById('page-pen-canvas');
+  if (!c || !c.width || !c.height) return;
+  const ctx = c.getContext('2d');
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, c.width, c.height);
+  if (penBaseCvs.width === c.width && penBaseCvs.height === c.height) {
+    ctx.drawImage(penBaseCvs, 0, 0);
+  }
+  if (liveStroke && liveStroke.pts && liveStroke.pts.length) {
+    ctx.setTransform(penDpr, 0, 0, penDpr, 0, 0);
+    const { ox, oy, mainW } = getPagePenOrigin();
+    renderPenStroke(ctx, liveStroke, ox, oy, mainW);
+  }
+}
+
+function resizePagePenCanvas() {
+  const c = document.getElementById('page-pen-canvas');
+  const inner = document.getElementById('lesson-pane-inner');
+  if (!c || !inner) return;
+  const r = inner.getBoundingClientRect();
+  const cssW = Math.max(1, Math.round(Math.max(r.width, inner.clientWidth || 0)));
+  const cssH = Math.max(1, Math.round(Math.max(r.height, inner.scrollHeight || 0)));
+  let dpr = Math.min(window.devicePixelRatio || 1, 2);
+  if (cssW * cssH * dpr * dpr > 12000000) {
+    dpr = Math.max(1, Math.sqrt(12000000 / Math.max(1, cssW * cssH)));
+  }
+  const targetW = Math.max(1, Math.round(cssW * dpr));
+  const targetH = Math.max(1, Math.round(cssH * dpr));
+  penDpr = dpr;
+  if (c.width !== targetW || c.height !== targetH) {
+    c.width = targetW;
+    c.height = targetH;
+  }
+  rebuildPenBaseCache();
+  redrawPagePenCanvas();
+}
+
+function syncWbStudentIsolation() {
+  const info = getPagePenScopeInfo();
+  const auth = window.AppAuth;
+  const sel = document.getElementById('wb-student-sel');
+  if (sel && auth && typeof auth.getStudents === 'function') {
+    const students = auth.getStudents().filter(s => s && s.id && s.id !== 'haku' && s.id !== 'admin');
+    if (students.length > 0) {
+      const prev = sel.value;
+      sel.innerHTML = students.map(s => `<option value="${escHwHtml(s.id)}">${escHwHtml(s.name)} (${escHwHtml(s.id)})</option>`).join('');
+      if (info.studentId && students.some(s => s.id === info.studentId)) sel.value = info.studentId;
+      else if (prev && students.some(s => s.id === prev)) sel.value = prev;
+    }
+  }
+  if (wbActiveScopeKey && wbActiveScopeKey !== info.key) {
+    const wc = document.getElementById('wb-canvas');
+    if (wc && wc.width > 0) {
+      wbPages[wbPageIdx] = wc.toDataURL('image/png');
+    }
+    wbStateByScope[wbActiveScopeKey] = {
+      pages: wbPages.slice(),
+      pageIdx: wbPageIdx,
+      undo: wbUndoStack.slice(),
+      redo: wbRedoStack.slice()
+    };
+    const nextState = wbStateByScope[info.key];
+    if (nextState) {
+      wbPages = nextState.pages.slice();
+      wbPageIdx = nextState.pageIdx || 0;
+      wbUndoStack = nextState.undo.slice();
+      wbRedoStack = nextState.redo.slice();
+    } else {
+      wbPages = [null];
+      wbPageIdx = 0;
+      wbUndoStack = [];
+      wbRedoStack = [];
+    }
+    if (wc && wc.width > 0) restoreDataUrl(wc, wbPages[wbPageIdx]);
+    updateWbHistBtns();
+    renderWbPagesBar();
+  }
+  wbActiveScopeKey = info.key;
+}
+
+function syncPagePenScope() {
+  const nextInfo = getPagePenScopeInfo();
+  updatePenScopeBadge(nextInfo);
+  syncWbStudentIsolation();
+  const prevKey = penActiveScopeKey;
+  if (prevKey && prevKey !== nextInfo.key) {
+    penHistoryByScopeStep[prevKey + '::step' + curStep] = {
+      undo: penUndoStack.slice(),
+      redo: penRedoStack.slice()
+    };
+    const prevSteps = penMemoryStore[prevKey] || (penMemoryStore[prevKey] = {});
+    prevSteps[String(curStep)] = clonePenStrokes(penStrokes);
+  }
+  penActiveScopeKey = nextInfo.key;
+  const stepsObj = loadPenScopeSteps(nextInfo);
+  penStrokes = clonePenStrokes(stepsObj[String(curStep)] || []);
+  const hist = penHistoryByScopeStep[nextInfo.key + '::step' + curStep];
+  penUndoStack = hist ? hist.undo.slice() : [];
+  penRedoStack = hist ? hist.redo.slice() : [];
+  updatePenHistBtns();
+  resizePagePenCanvas();
+}
+
+function onPagePenStepChange(prevStep, nextStep) {
+  const info = getPagePenScopeInfo();
+  if (!penActiveScopeKey) penActiveScopeKey = info.key;
+  const prevHistKey = penActiveScopeKey + '::step' + prevStep;
+  penHistoryByScopeStep[prevHistKey] = {
+    undo: penUndoStack.slice(),
+    redo: penRedoStack.slice()
+  };
+  const stepsObj = loadPenScopeSteps(info);
+  stepsObj[String(prevStep)] = clonePenStrokes(penStrokes);
+  penStrokes = clonePenStrokes(stepsObj[String(nextStep)] || []);
+  const nextHist = penHistoryByScopeStep[penActiveScopeKey + '::step' + nextStep];
+  penUndoStack = nextHist ? nextHist.undo.slice() : [];
+  penRedoStack = nextHist ? nextHist.redo.slice() : [];
+  updatePenHistBtns();
+  rebuildPenBaseCache();
+  redrawPagePenCanvas();
+  requestAnimationFrame(() => resizePagePenCanvas());
+}
+
+function penUndo() {
+  if (!penUndoStack.length) return;
+  penRedoStack.push(clonePenStrokes(penStrokes));
+  penStrokes = penUndoStack.pop();
+  rebuildPenBaseCache();
+  redrawPagePenCanvas();
+  savePenScopeData();
+  updatePenHistBtns();
+}
+
+function penRedo() {
+  if (!penRedoStack.length) return;
+  penUndoStack.push(clonePenStrokes(penStrokes));
+  penStrokes = penRedoStack.pop();
+  rebuildPenBaseCache();
+  redrawPagePenCanvas();
+  savePenScopeData();
+  updatePenHistBtns();
+}
+
+function setPenTool(tool, color, el) {
+  penTool = tool;
+  if (color) penColor = color;
+  document.querySelectorAll('.pen-floating-bar .wb-color-btn, .pen-floating-bar .wb-ico-btn').forEach(b => b.classList.remove('active'));
+  if (el) el.classList.add('active');
+}
+
+function clearPagePen() {
+  if (!penStrokes.length) {
+    const c = document.getElementById('page-pen-canvas');
+    if (c) { c.getContext('2d').clearRect(0, 0, c.width, c.height); }
+    return;
+  }
+  pushPenSnap();
+  penStrokes = [];
+  rebuildPenBaseCache();
+  redrawPagePenCanvas();
+  savePenScopeData();
+}
+
+function initPagePenCanvas() {
+  const c = document.getElementById('page-pen-canvas');
+  if (!c) return;
+  if (penReady) {
+    resizePagePenCanvas();
+    return;
+  }
+  penReady = true;
+  syncPagePenScope();
+  window.addEventListener('resize', resizePagePenCanvas);
+  const inner = document.getElementById('lesson-pane-inner');
+  if (inner && typeof ResizeObserver === 'function' && !penResizeObs) {
+    penResizeObs = new ResizeObserver(() => resizePagePenCanvas());
+    penResizeObs.observe(inner);
+  }
+  c.addEventListener('contextmenu', e => e.preventDefault());
+
+  let down = false, penPendingContact = false, pendingStart = null;
+  let prev = null, activePid = null, liveStroke = null, sawPenAnalog = false;
+
+  const isLowHoverPagePen = (e) => {
+    if (!wbCfg.firm || e.pointerType !== 'pen') return false;
+    const p = typeof e.pressure === 'number' ? e.pressure : 0;
+    return (p > 0 && p !== 0.5 && p < 0.025);
+  };
+
+  const getRelPt = (ev, rect, origin) => {
+    const cx = ev.clientX - rect.left;
+    const cy = ev.clientY - rect.top;
+    return [Math.round((cx - origin.ox) * 10) / 10, Math.round((cy - origin.oy) * 10) / 10];
+  };
+
+  const endPen = (e) => {
+    if (e && activePid !== null && e.pointerId !== undefined && e.pointerId !== activePid) return;
+    if (down && liveStroke && liveStroke.pts.length > 0) {
+      penStrokes.push(liveStroke);
+      rebuildPenBaseCache();
+      redrawPagePenCanvas();
+      savePenScopeData();
+    }
+    down = false;
+    penPendingContact = false;
+    pendingStart = null;
+    prev = null;
+    activePid = null;
+    liveStroke = null;
+    sawPenAnalog = false;
+  };
+
+  const startPenStroke = (e, rect, origin) => {
+    penPendingContact = false;
+    pendingStart = null;
+    pushPenSnap();
+    down = true;
+    activePid = e.pointerId;
+    sawPenAnalog = (e.pointerType === 'pen' && typeof e.pressure === 'number' && e.pressure > 0.05 && e.pressure !== 0.5);
+    const pt = getRelPt(e, rect, origin);
+    const effTool = (e.button === 5 || (e.buttons & 32) === 32) ? 'eraser' : penTool;
+    liveStroke = {
+      tool: effTool,
+      color: penColor,
+      size: Number(penSize) || 3.5,
+      refW: origin.mainW,
+      pts: [pt]
+    };
+    prev = [e.clientX - rect.left, e.clientY - rect.top];
+    redrawPagePenCanvas(liveStroke);
+  };
+
+  c.addEventListener('pointerdown', e => {
+    if (!document.body.classList.contains('pen-active')) return;
+    if (e.pointerType === 'pen') penLastPenTs = Date.now();
+    // ペンタブ使用直後(700ms以内)のみ手のひら・トラックパッド誤反応を遮断（マウス単体・タブレット指描きは阻害しない）
+    if (wbCfg.palm && (Date.now() - penLastPenTs < 700) && (e.pointerType === 'touch' || e.pointerType === 'mouse')) return;
+    if (e.button !== 0 && e.button !== 5) return;
+    e.preventDefault();
+    resizePagePenCanvas();
+    const r = c.getBoundingClientRect();
+    const origin = getPagePenOrigin();
+    activePid = e.pointerId;
+    try { c.setPointerCapture(e.pointerId); } catch(_) {}
+    if (isLowHoverPagePen(e)) {
+      penPendingContact = true;
+      pendingStart = [e.clientX - r.left, e.clientY - r.top];
+      return;
+    }
+    startPenStroke(e, r, origin);
+  });
+
+  c.addEventListener('pointermove', e => {
+    if (e.pointerType === 'pen') penLastPenTs = Date.now();
+    if (!down && !penPendingContact) return;
+    if (activePid !== null && e.pointerId !== activePid) return;
+    if (typeof e.buttons === 'number' && (e.buttons & 1) === 0 && (e.buttons & 32) === 0) { endPen(e); return; }
+    const r = c.getBoundingClientRect();
+    const origin = getPagePenOrigin();
+    if (penPendingContact && !down) {
+      const cx = e.clientX - r.left, cy = e.clientY - r.top;
+      const moved = pendingStart ? Math.hypot(cx - pendingStart[0], cy - pendingStart[1]) : 0;
+      if (!isLowHoverPagePen(e) || ((e.buttons & 1) && moved >= 3)) {
+        startPenStroke(e, r, origin);
+      }
+      return;
+    }
+    if (!down || !prev || !liveStroke) return;
+    if (e.pointerType === 'pen' && typeof e.pressure === 'number') {
+      if (e.pressure > 0.05 && e.pressure !== 0.5) sawPenAnalog = true;
+      if (sawPenAnalog && e.pressure < 0.008) { endPen(e); return; }
+    }
+    e.preventDefault();
+    const _ce = (typeof e.getCoalescedEvents === 'function') ? e.getCoalescedEvents() : null;
+    const evs = (_ce && _ce.length) ? _ce : [e];
+    let added = false;
+    for (const ev of evs) {
+      if (typeof ev.buttons === 'number' && (ev.buttons & 1) === 0 && (ev.buttons & 32) === 0) { endPen(ev); return; }
+      const cur = [ev.clientX - r.left, ev.clientY - r.top];
+      const dx = cur[0] - prev[0], dy = cur[1] - prev[1];
+      if (dx * dx + dy * dy < 0.4) continue;
+      if (dx * dx + dy * dy > 14400) { endPen(ev); return; }
+      liveStroke.pts.push(getRelPt(ev, r, origin));
+      prev = cur;
+      added = true;
+    }
+    if (added) redrawPagePenCanvas(liveStroke);
+  });
+
+  c.addEventListener('pointerup', endPen);
+  c.addEventListener('pointercancel', endPen);
+  c.addEventListener('lostpointercapture', endPen);
+  window.addEventListener('pointerup', endPen);
+  window.addEventListener('blur', () => endPen());
+
+  window.addEventListener('keydown', (ke) => {
+    if (!document.body.classList.contains('pen-active')) return;
+    const tag = (ke.target && ke.target.tagName) ? ke.target.tagName.toUpperCase() : '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if ((ke.metaKey || ke.ctrlKey) && ke.key.toLowerCase() === 'z') {
+      ke.preventDefault();
+      if (ke.shiftKey) penRedo();
+      else penUndo();
+    } else if ((ke.metaKey || ke.ctrlKey) && ke.key.toLowerCase() === 'y') {
+      ke.preventDefault();
+      penRedo();
+    }
+  });
+}
+
+function toggleWhiteboard() {
+  const open = document.body.classList.toggle('wb-open');
+  if (!open) document.body.classList.remove('wb-max');
+  document.getElementById('btn-whiteboard').classList.toggle('active', open);
+  if (open) {
+    if (!wbReady) { setTimeout(() => { initWbCanvas(); wbReady = true; syncWbStudentIsolation(); }, 80); }
+    else { setTimeout(() => { resizeWbCanvas(); syncWbStudentIsolation(); }, 80); }
+  }
+  setTimeout(resizePagePenCanvas, 100);
+}
+function togglePagePen() {
+  const on = document.body.classList.toggle('pen-active');
+  document.getElementById('btn-page-pen').classList.toggle('active', on);
+  if (!penReady) initPagePenCanvas();
+  if (on) {
+    syncPagePenScope();
+    requestAnimationFrame(resizePagePenCanvas);
+  }
+}
+
+function withParams(url) {
+  return url + '?persona=' + encodeURIComponent(curPersona) + '&dur=' + encodeURIComponent(curDur);
+}
+
+function initUI() {
+  const u = UI_ALL.en;
+  document.getElementById('ui-back').textContent = u.back;
+  document.getElementById('ui-back').href = withParams('../textbooks.html');
+  document.getElementById('ui-h-sub').textContent = tr(LESSON_DATA.subtitle, 'en');
+  document.getElementById('btn-furi').title = u.furiOn;
+  document.getElementById('ui-est').textContent = u.estPrefix.replace('{d}', curDur);
+  document.getElementById('ui-fc-pill').textContent = u.fcPrefix + LESSON_DATA.fc;
+  document.getElementById('ui-hero-sub').textContent = tr(LESSON_DATA.subtitle, 'en');
+  document.getElementById('ui-goal-head').textContent = u.goalHead;
+  document.getElementById('ui-goal-main').textContent = tr(LESSON_DATA.goal, 'en');
+  document.getElementById('ui-illust-cap').textContent = tr(LESSON_DATA.illust_caption, 'en');
+
+  for (let i = 1; i <= 6; i++) { const el = document.getElementById('tab-' + i); if (el && u.tabs[i - 1]) el.textContent = u.tabs[i - 1]; }
+  document.getElementById('ui-sec1').textContent = u.sec1;
+  document.getElementById('ui-vd-head').textContent = tr(LESSON_DATA.diagram_head, 'en');
+  document.getElementById('ui-pitfall-head').textContent = u.pitfallHead;
+  document.getElementById('ui-sec2').textContent = u.sec2;
+  document.getElementById('ui-sec3').textContent = u.sec3;
+  document.getElementById('ui-drill-desc').textContent = u.drillDesc;
+  document.getElementById('ui-show-all').textContent = u.showAll;
+  document.getElementById('ui-hide-all').textContent = u.hideAll;
+  document.getElementById('ui-sec4').textContent = u.sec4;
+  document.getElementById('ui-p-desc').textContent = u.pDesc;
+  ['student','worker','life','travel'].forEach(k => document.getElementById('p-' + k).textContent = u.personas[k]);
+  document.getElementById('ui-sec5').textContent = u.sec5;
+  document.getElementById('btn-mask-chat').textContent = u.maskOn;
+  document.getElementById('ui-japan-badge').textContent = tr(LESSON_DATA.japan_scene.badge, 'en');
+  document.getElementById('ui-sit-kicker').textContent = u.sitKicker;
+  document.getElementById('ui-sit-name').textContent = tr(LESSON_DATA.japan_scene.situation_name, 'en');
+  document.getElementById('ui-sit-desc').textContent = tr(LESSON_DATA.japan_scene.situation_desc, 'en');
+  document.getElementById('ui-sit-btn').textContent = u.sitBtn;
+  document.getElementById('ui-fc-kicker').textContent = u.fcKicker;
+  document.getElementById('ui-fc-desc').textContent = u.fcDesc;
+  document.getElementById('ui-fc-btn').textContent = u.fcBtn;
+  document.getElementById('ui-idx-btn').textContent = u.idxBtn;
+  document.getElementById('ui-idx-btn').href = withParams('../textbooks.html');
+  document.getElementById('pager-prev').innerHTML = LESSON_DATA.prev
+    ? `<a class="pager-btn" href="${withParams(LESSON_DATA.prev)}">${u.prevBtn.replace('{n}', LESSON_DATA.num - 1)}</a>` : '';
+  document.getElementById('pager-next').innerHTML = LESSON_DATA.next
+    ? `<a class="pager-btn primary" href="${withParams(LESSON_DATA.next)}">${u.nextBtn.replace('{n}', LESSON_DATA.num + 1)}</a>`
+    : `<a class="pager-btn primary" href="${withParams('../textbooks.html')}">${u.doneBtn}</a>`;
+  document.getElementById('ui-ok-confirm').textContent = u.okConfirm;
+
+  document.querySelectorAll('.spk-badge[data-spk]').forEach(el => {
+    if (SPK_I18N[el.dataset.spk]) el.textContent = SPK_I18N[el.dataset.spk];
+  });
+  setPersona(curPersona);
+}
+
+function setPersona(p) {
+  curPersona = VALID_PERSONAS.includes(p) ? p : 'student';
+  try { localStorage.setItem('jp_preview_persona', curPersona); } catch(e) {}
+  const u = UI_ALL.en;
+  document.querySelectorAll('.p-btn').forEach(b => b.classList.toggle('active', b.dataset.p === curPersona));
+  const pp = document.getElementById('print-persona-pill');
+  if (pp) pp.textContent = u.personas[curPersona] || curPersona;
+  const backEl = document.getElementById('ui-back'); if (backEl) backEl.href = withParams('../textbooks.html');
+  const idxEl = document.getElementById('ui-idx-btn'); if (idxEl) idxEl.href = withParams('../textbooks.html');
+  const prevA = document.querySelector('#pager-prev a'); if (prevA && LESSON_DATA.prev) prevA.href = withParams(LESSON_DATA.prev);
+  const nextA = document.querySelector('#pager-next a'); if (nextA) nextA.href = withParams(LESSON_DATA.next || '../textbooks.html');
+
+  const list = LESSON_DATA.personas[curPersona] || [];
+  const speaks = LESSON_DATA.personas_speak[curPersona] || [];
+  document.getElementById('persona-q-list').innerHTML = list.map((q, i) => `
+    <div class="pq-card">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <span class="ex-num">${i+1}</span>
+        <div class="pq-text">${q}</div>
+      </div>
+      <button class="audio-btn" data-speak="${(speaks[i] || '').replace(/"/g, '&quot;')}" onclick="playOfficialTts(this.dataset.speak, this)">${u.listen}</button>
+    </div>
+  `).join('');
+}
+
+function revealAllDrills(show) { document.querySelectorAll('.drill-card').forEach(c => c.classList.toggle('revealed', show)); }
+function toggleChatMask() {
+  chatMasked = !chatMasked;
+  document.querySelectorAll('#japan-chat-lines .chat-row').forEach(r => r.classList.toggle('masked', chatMasked));
+  document.getElementById('btn-mask-chat').textContent = chatMasked ? UI_ALL.en.maskOff : UI_ALL.en.maskOn;
+}
+function openSitModal() {
+  document.getElementById('lm-title').textContent = tr(LESSON_DATA.japan_scene.situation_name, 'en');
+  document.getElementById('lm-desc').textContent = tr(LESSON_DATA.japan_scene.situation_desc, 'en');
+  document.getElementById('link-modal').classList.add('open');
+}
+function openFcModal() {
+  document.getElementById('lm-title').textContent = UI_ALL.en.fcPrefix + LESSON_DATA.fc;
+  document.getElementById('lm-desc').textContent = UI_ALL.en.fcDesc;
+  document.getElementById('link-modal').classList.add('open');
+}
+function closeModals() { document.querySelectorAll('.modal-bg').forEach(m => m.classList.remove('open')); }
+
+/* ===== 先生と授業している生徒向け：STEP 6 Homework（Part A自動採点 / Part B・Cトライしよう！）＆先生🟢通知エンジン ===== */
+const LESSON_HW_PACK = {"promptJa": "病院や薬局で自分の症状を伝える文や、友達への気遣いフレーズを書いてみよう！（1文からOK！）", "promptEn": "Try writing 1–3 sentences describing symptoms or asking a doctor/pharmacist a question!", "guides": ["きのうから [頭 / のど / おなか]が 痛いです。", "熱が あります。薬を 飲まなければなりません。", "お大事に！きょうは 無理しないでくださいね。"], "quiz": [{"type": "choice", "qHtml": "「I have a sore throat.」を日本語で言うと？", "hintEn": "My throat hurts.", "options": ["のどが 痛いです", "のどを 痛いです", "のどが あります"], "answer": "のどが 痛いです", "exp": "体の部位＋「が 痛いです」で表します。"}, {"type": "choice", "qHtml": "日本語で「薬を（take medicine）」に使う動詞は？", "hintEn": "Which verb is used with 薬 (medicine)?", "options": ["食べます", "飲みます", "吸います"], "answer": "飲みます", "exp": "錠剤や粉薬でも、日本語では必ず「薬を飲みます」と言います。"}, {"type": "choice", "qHtml": "体調が悪い人に贈るやさしい一言「Get well soon!」は？", "hintEn": "Take care / Get well soon!", "options": ["おめでとうございます", "お大事に", "いらっしゃいませ"], "answer": "お大事に", "exp": "病気やケガの人には「お大事に（お大事になさってください）」と言います。"}, {"type": "order", "qHtml": "語順を並べ替えよう！", "hintEn": "I have had a fever since yesterday.", "chips": ["熱が", "きのうから", "あります。"], "answer": ["きのうから", "熱が", "あります。"], "exp": "「きのうから ＋ 熱が ＋ あります。」で病院でもしっかり伝わります。"}]};
+
+let hwDraftPhotoDataUrl = '';
+let hwActiveStudentKey = '';
+let hwState = {
+  selections: {},
+  orderSlots: {},
+  checked: false,
+  score: null,
+  wrongSummary: [],
+  draftText: '',
+  readAloudDone: false
+};
+let hwAloudSequenceTimer = null;
+
+function isHomeworkUnlocked() {
+  const auth = window.AppAuth;
+  if (!auth) return false;
+  const isTeacher = typeof auth.isTeacher === 'function' && auth.isTeacher();
+  const st = auth.currentStudent || null;
+  const sid = (st && st.id && st.id !== 'haku' && st.id !== 'admin') ? String(st.id) : '';
+  return !!(isTeacher || sid);
+}
+
+function syncStep6Visibility() {
+  const unlocked = isHomeworkUnlocked();
+  const node6 = document.getElementById('step-node-6');
+  const roadmap = document.querySelector('.step-roadmap');
+  if (node6) node6.style.display = unlocked ? '' : 'none';
+  if (roadmap) roadmap.classList.toggle('has-hw-step', unlocked);
+  if (!unlocked && curStep === 6) {
+    showStep(1);
+  }
+}
+
+function getLessonHwPack() {
+  return LESSON_HW_PACK;
+}
+
+function getLessonHwMeta() {
+  const num = Number(LESSON_DATA.num || 1);
+  const pack = getLessonHwPack();
+  const stCode = LESSON_DATA.stage_code || 'Stage 1';
+  return {
+    id: LESSON_DATA.hw_id || ('hw_textbook_' + stCode.replace(/\s+/g, '') + '-Lesson' + num),
+    lessonId: LESSON_DATA.lesson_id || ('1-' + num),
+    lessonUrl: (LESSON_DATA.rel_url || ('01_Stage1/Stage1-Lesson' + num + '.html')) + '?step=6&hw=1',
+    title: stCode + ' - Lesson ' + num + ' 宿題：' + tr(LESSON_DATA.subtitle, 'ja'),
+    prompt: pack.promptJa,
+    promptEn: pack.promptEn
+  };
+}
+
+function escHwHtml(s) {
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function getStep5AloudLines() {
+  const rows = document.querySelectorAll('#japan-chat-lines .chat-row');
+  const list = [];
+  rows.forEach(r => {
+    const jpEl = r.querySelector('.chat-jp');
+    const enEl = r.querySelector('.trans-line');
+    const btn = r.querySelector('.audio-btn');
+    const speak = btn ? (btn.dataset.speak || '') : '';
+    if (jpEl && speak) {
+      list.push({ jpHtml: jpEl.innerHTML, en: enEl ? enEl.textContent : '', speak });
+    }
+  });
+  return list;
+}
+
+function hydrateHwStateFromRecord(studentKey, rec) {
+  if (hwActiveStudentKey === studentKey) return;
+  hwActiveStudentKey = studentKey;
+  hwDraftPhotoDataUrl = '';
+  const savedAns = (rec && rec.quizAnswers && typeof rec.quizAnswers === 'object') ? rec.quizAnswers : null;
+  hwState = {
+    selections: (savedAns && savedAns.selections) ? { ...savedAns.selections } : {},
+    orderSlots: (savedAns && savedAns.orderSlots) ? JSON.parse(JSON.stringify(savedAns.orderSlots)) : {},
+    checked: !!(rec && rec.quizScore !== null && rec.quizScore !== undefined),
+    score: (rec && rec.quizScore !== null && rec.quizScore !== undefined) ? Number(rec.quizScore) : null,
+    wrongSummary: (rec && Array.isArray(rec.quizWrongSummary)) ? rec.quizWrongSummary.slice() : [],
+    draftText: (rec && rec.studentAnswer) ? String(rec.studentAnswer) : '',
+    readAloudDone: !!(rec && rec.readAloudDone)
+  };
+}
+
+function preserveHwDraftText() {
+  const ta = document.getElementById('hw-student-answer');
+  if (ta) hwState.draftText = ta.value;
+}
+
+function selectHwChoice(qIdx, val) {
+  preserveHwDraftText();
+  hwState.selections[qIdx] = val;
+  hwState.checked = false;
+  renderLessonHomeworkBox();
+}
+
+function pickHwOrderChip(qIdx, chipIdx) {
+  preserveHwDraftText();
+  const arr = Array.isArray(hwState.orderSlots[qIdx]) ? hwState.orderSlots[qIdx].slice() : [];
+  if (arr.includes(chipIdx)) return;
+  arr.push(chipIdx);
+  hwState.orderSlots[qIdx] = arr;
+  hwState.checked = false;
+  renderLessonHomeworkBox();
+}
+
+function removeHwOrderChip(qIdx, slotPos) {
+  preserveHwDraftText();
+  const arr = Array.isArray(hwState.orderSlots[qIdx]) ? hwState.orderSlots[qIdx].slice() : [];
+  arr.splice(slotPos, 1);
+  hwState.orderSlots[qIdx] = arr;
+  hwState.checked = false;
+  renderLessonHomeworkBox();
+}
+
+function resetHwOrderQuestion(qIdx) {
+  preserveHwDraftText();
+  hwState.orderSlots[qIdx] = [];
+  hwState.checked = false;
+  renderLessonHomeworkBox();
+}
+
+function gradeHwQuiz(silent) {
+  preserveHwDraftText();
+  const pack = getLessonHwPack();
+  let score = 0;
+  const wrongSummary = [];
+  pack.quiz.forEach((q, idx) => {
+    if (q.type === 'choice') {
+      const picked = hwState.selections[idx] || '';
+      if (picked === q.answer) score++;
+      else wrongSummary.push('Q' + (idx + 1) + ': ' + q.answer);
+    } else if (q.type === 'order') {
+      const idxs = Array.isArray(hwState.orderSlots[idx]) ? hwState.orderSlots[idx] : [];
+      const built = idxs.map(ci => q.chips[ci]).join('');
+      const target = q.answer.join('');
+      if (built === target) score++;
+      else wrongSummary.push('Q' + (idx + 1) + ': ' + target);
+    }
+  });
+  hwState.checked = true;
+  hwState.score = score;
+  hwState.wrongSummary = wrongSummary;
+  if (!silent) renderLessonHomeworkBox();
+  return { score, total: pack.quiz.length, wrongSummary };
+}
+
+function hasAnyHwQuizAttempt() {
+  const pack = getLessonHwPack();
+  return pack.quiz.some((q, idx) => {
+    if (q.type === 'choice') return !!hwState.selections[idx];
+    if (q.type === 'order') return Array.isArray(hwState.orderSlots[idx]) && hwState.orderSlots[idx].length > 0;
+    return false;
+  });
+}
+
+function insertHwGuideTemplate(text) {
+  const ta = document.getElementById('hw-student-answer');
+  if (!ta) return;
+  const cur = ta.value.trim();
+  ta.value = cur ? (cur + '\n' + text) : text;
+  hwState.draftText = ta.value;
+  ta.focus();
+}
+
+function toggleHwReadAloud(checked) {
+  preserveHwDraftText();
+  hwState.readAloudDone = !!checked;
+  renderLessonHomeworkBox();
+}
+
+function playAllHwAloudLines() {
+  const lines = getStep5AloudLines();
+  if (!lines.length) return;
+  if (hwAloudSequenceTimer) { clearTimeout(hwAloudSequenceTimer); hwAloudSequenceTimer = null; }
+  let i = 0;
+  function playNext() {
+    if (i >= lines.length) return;
+    const text = lines[i].speak;
+    const hash = R2_AUDIO_MAP[text];
+    if (currentAudio) { try { currentAudio.pause(); currentAudio.currentTime = 0; } catch(e) {} }
+    if (hash) {
+      const audio = new Audio(R2_BASE + '/tts/' + hash + '.mp3');
+      currentAudio = audio;
+      audio.onended = () => { i++; hwAloudSequenceTimer = setTimeout(playNext, 420); };
+      audio.onerror = () => { i++; hwAloudSequenceTimer = setTimeout(playNext, 300); };
+      audio.play().catch(() => {});
+    } else {
+      playOfficialTts(text);
+    }
+  }
+  playNext();
+}
+
+function renderLessonHomeworkBox() {
+  syncStep6Visibility();
+  const box = document.getElementById('lesson-hw-card');
+  if (!box) return;
+  const auth = window.AppAuth;
+  if (!auth || !isHomeworkUnlocked()) {
+    box.style.display = 'none';
+    return;
+  }
+  const isTeacher = typeof auth.isTeacher === 'function' && auth.isTeacher();
+  const st = auth.currentStudent || null;
+  const sid = (st && st.id && st.id !== 'haku' && st.id !== 'admin') ? String(st.id) : '';
+  box.style.display = 'block';
+
+  const meta = getLessonHwMeta();
+  const pack = getLessonHwPack();
+  const hwSummary = sid && typeof auth.getCurrentHomeworkForStudent === 'function'
+    ? auth.getCurrentHomeworkForStudent(sid) : { allList: [] };
+  const rec = (hwSummary.allList || []).find(h => h && h.id === meta.id) || null;
+  hydrateHwStateFromRecord((sid || 'teacher_none') + ':' + meta.id + ':' + (rec ? (rec.updatedAt || '') : ''), rec);
+
+  const isAssignedCurrent = !!(rec && !rec.completed && rec.isCurrentHomework);
+  const isSubmitted = !!(rec && rec.completed);
+  const isChecked = !!(rec && rec.completed && rec.teacherChecked);
+  const savedPhoto = hwDraftPhotoDataUrl || (rec && rec.photoDataUrl ? rec.photoDataUrl : '');
+
+  let pillHtml = '';
+  if (isChecked) pillHtml = '<span class="hw-pill checked">🌸 先生確認済み / Checked by Teacher</span>';
+  else if (isSubmitted) pillHtml = '<span class="hw-pill submitted">✅ 先生へ提出済み（🟢通知送信済み）</span>';
+  else if (isAssignedCurrent) pillHtml = '<span class="hw-pill assigned">📌 今回の宿題（未提出 / Assigned）</span>';
+
+  let teacherBarHtml = '';
+  if (isTeacher) {
+    if (!sid) {
+      teacherBarHtml = `<div class="hw-teacher-bar"><span>👩‍🏫 生徒を選択すると、この課を「今回の宿題」に設定＆提出確認できます。</span></div>`;
+    } else {
+      const scoreTag = (rec && rec.quizScore !== null && rec.quizScore !== undefined && rec.quizTotal)
+        ? ` ｜ Part A: <strong>${rec.quizScore}/${rec.quizTotal}</strong>` : '';
+      const aloudTag = (rec && rec.readAloudDone) ? ' ｜ Part C: <strong>音読OK</strong>' : '';
+      teacherBarHtml = `
+        <div class="hw-teacher-bar">
+          <span>👩‍🏫 対象生徒：<strong>${escHwHtml(st.name)} (${escHwHtml(sid)})</strong>${scoreTag}${aloudTag}</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" id="btn-assign-this-hw" class="hw-btn-sub" onclick="assignThisLessonHomework()">
+              ${isAssignedCurrent ? '✅ 今回の宿題に設定中' : '📌 この課を「今回の宿題」に設定'}
+            </button>
+          </div>
+        </div>`;
+    }
+  }
+
+  // Part A: Quick Quiz (4 questions)
+  const quizItemsHtml = pack.quiz.map((q, idx) => {
+    let itemCls = 'hw-quiz-item';
+    let fbHtml = '';
+    let bodyHtml = '';
+    if (q.type === 'choice') {
+      const picked = hwState.selections[idx] || '';
+      const isOk = hwState.checked && picked === q.answer;
+      const isNg = hwState.checked && picked !== q.answer;
+      if (isOk) itemCls += ' is-correct';
+      if (isNg) itemCls += ' is-wrong';
+      bodyHtml = `<div class="hw-opt-row">` + q.options.map(opt => {
+        let cls = 'hw-opt-btn';
+        if (picked === opt) cls += ' selected';
+        if (hwState.checked && opt === q.answer) cls += ' is-right-ans';
+        else if (hwState.checked && picked === opt && opt !== q.answer) cls += ' is-wrong-pick';
+        const safeOpt = opt.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        return `<button type="button" class="${cls}" onclick="selectHwChoice(${idx}, '${safeOpt}')">${escHwHtml(opt)}</button>`;
+      }).join('') + `</div>`;
+      if (hwState.checked) {
+        fbHtml = isOk
+          ? `<div class="hw-q-fb ok">✓ 正解！ ${escHwHtml(q.exp)}</div>`
+          : `<div class="hw-q-fb ng">✕ 正解は「${escHwHtml(q.answer)}」です。${escHwHtml(q.exp)}</div>`;
+      }
+    } else if (q.type === 'order') {
+      const slotIdxs = Array.isArray(hwState.orderSlots[idx]) ? hwState.orderSlots[idx] : [];
+      const built = slotIdxs.map(ci => q.chips[ci]).join('');
+      const target = q.answer.join('');
+      const isOk = hwState.checked && built === target;
+      const isNg = hwState.checked && built !== target;
+      if (isOk) itemCls += ' is-correct';
+      if (isNg) itemCls += ' is-wrong';
+      const slotChipsHtml = slotIdxs.length
+        ? slotIdxs.map((ci, pos) => `<button type="button" class="hw-order-chip in-slot" onclick="removeHwOrderChip(${idx}, ${pos})" title="Tap to remove">${escHwHtml(q.chips[ci])}</button>`).join('')
+        : `<span class="hw-order-placeholder">下の単語をタップして並べよう / Tap words below to build the sentence</span>`;
+      const bankChipsHtml = q.chips.map((ch, ci) => {
+        const used = slotIdxs.includes(ci);
+        return `<button type="button" class="hw-order-chip${used ? ' used' : ''}" onclick="pickHwOrderChip(${idx}, ${ci})">${escHwHtml(ch)}</button>`;
+      }).join('');
+      bodyHtml = `
+        <div class="hw-order-slot">${slotChipsHtml}</div>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+          <div class="hw-opt-row">${bankChipsHtml}</div>
+          ${slotIdxs.length ? `<button type="button" class="hw-btn-sub" style="padding:5px 11px; font-size:0.74rem;" onclick="resetHwOrderQuestion(${idx})">やり直す / Reset</button>` : ''}
+        </div>`;
+      if (hwState.checked) {
+        fbHtml = isOk
+          ? `<div class="hw-q-fb ok">✓ 正解！「${escHwHtml(target)}」 ${escHwHtml(q.exp)}</div>`
+          : `<div class="hw-q-fb ng">✕ 正解：「${escHwHtml(target)}」 ${escHwHtml(q.exp)}</div>`;
+      }
+    }
+    return `
+      <div class="${itemCls}">
+        <div class="hw-q-head"><span class="hw-q-num">Q${idx + 1}</span>${q.qHtml}</div>
+        <div class="hw-q-hint">${escHwHtml(q.hintEn)}</div>
+        ${bodyHtml}
+        ${fbHtml}
+      </div>`;
+  }).join('');
+
+  const scorePillHtml = hwState.checked
+    ? `<span class="hw-score-pill${hwState.score === pack.quiz.length ? ' perfect' : ''}">
+        ${hwState.score === pack.quiz.length ? '🎉' : '📊'} スコア：${hwState.score} / ${pack.quiz.length}${hwState.score === pack.quiz.length ? ' 満点！' : ''}
+       </span>`
+    : `<span style="font-size:0.78rem; color:var(--text-sub); font-weight:700;">4問すべて選んだら「答え合わせ」をタップ！</span>`;
+
+  // Part B: Guides
+  const guideChipsHtml = (pack.guides || []).map(g => {
+    const safeG = g.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    return `<button type="button" class="hw-guide-chip" onclick="insertHwGuideTemplate('${safeG}')">+ ${escHwHtml(g)}</button>`;
+  }).join('');
+
+  // Part C: Read Aloud lines (from Step 5 R2 Neural2 audio)
+  const aloudLines = getStep5AloudLines();
+  const aloudRowsHtml = aloudLines.map(ln => {
+    const safeSpk = ln.speak.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    return `
+      <div class="hw-aloud-row">
+        <div>
+          <div class="hw-aloud-jp">${ln.jpHtml}</div>
+          <div class="hw-aloud-en">${escHwHtml(ln.en)}</div>
+        </div>
+        <button type="button" class="audio-btn" onclick="playOfficialTts('${safeSpk}', this)">Listen</button>
+      </div>`;
+  }).join('');
+
+  let teacherReplyArea = '';
+  if (isTeacher && sid && isSubmitted) {
+    const wrongNote = (rec && Array.isArray(rec.quizWrongSummary) && rec.quizWrongSummary.length)
+      ? `<div style="margin-bottom:8px; font-size:0.78rem; color:#991B1B; background:#FFF5F5; border:1px solid #FECACA; border-radius:8px; padding:7px 10px;"><strong>復習ポイント（Part A 誤答）：</strong>${escHwHtml(rec.quizWrongSummary.join(' / '))}</div>`
+      : '';
+    teacherReplyArea = `
+      <div style="margin-top:14px; padding-top:14px; border-top:1px dashed #C4DFE6;">
+        ${wrongNote}
+        <div style="font-size:0.8rem; font-weight:800; color:var(--hero-dark); margin-bottom:6px;">🌸 先生からのひとことコメント（保存すると確認済みになり🟢が消えます）</div>
+        <textarea id="hw-teacher-comment-input" class="hw-textarea" style="min-height:66px;" placeholder="例：Part A満点＆とても自然な日本語で書けました！🌸">${escHwHtml(rec.teacherComment || '')}</textarea>
+        <div style="margin-top:8px; display:flex; justify-content:flex-end;">
+          <button type="button" class="hw-btn-primary" onclick="submitTeacherHomeworkFeedback()">🌸 返信して確認済みにする</button>
+        </div>
+      </div>`;
+  }
+
+  const feedbackDisplay = (rec && rec.teacherComment)
+    ? `<div class="hw-reply-box"><strong>🌸 先生からのコメント：</strong><div style="margin-top:4px; white-space:pre-wrap;">${escHwHtml(rec.teacherComment)}</div></div>`
+    : '';
+
+  box.innerHTML = `
+    <div class="hw-head-row">
+      <div class="hw-title">📝 ${escHwHtml(LESSON_DATA.stage_code || "Stage 1")} - Lesson ${Number(LESSON_DATA.num || 1)} Homework</div>
+      ${pillHtml}
+    </div>
+    ${teacherBarHtml}
+
+    <!-- Part A: Basic Quick Quiz -->
+    <div class="hw-part-card" id="hw-part-a">
+      <div class="hw-part-head">
+        <div class="hw-part-title-wrap">
+          <span class="hw-part-badge basic">Part A · BASIC / まずここから</span>
+          <span class="hw-part-title">サクッと確認クイズ（4問・自動採点）</span>
+        </div>
+      </div>
+      <div class="hw-part-sub">まずは1〜2分でできる4問にチャレンジ！答え合わせの結果はそのまま先生にも届きます。 / Quick 4-question check with instant scoring.</div>
+      <div class="hw-quiz-list">${quizItemsHtml}</div>
+      <div class="hw-quiz-bar">
+        ${scorePillHtml}
+        <button type="button" id="btn-check-hw-quiz" class="hw-btn-sub" onclick="gradeHwQuiz(false)">✓ 答え合わせする / Check Answers</button>
+      </div>
+    </div>
+
+    <!-- Part B: Try Writing! -->
+    <div class="hw-part-card is-try" id="hw-part-b">
+      <div class="hw-part-head">
+        <div class="hw-part-title-wrap">
+          <span class="hw-part-badge try">Part B · トライしよう！ / Try!</span>
+          <span class="hw-part-title">自分の文を書いてみよう（Try Writing!）</span>
+        </div>
+      </div>
+      <div class="hw-prompt-box">
+        <div style="font-weight:800; color:var(--hero-dark);">${escHwHtml(meta.prompt)}</div>
+        <div style="font-size:0.79rem; color:var(--text-sub); margin-top:3px;">${escHwHtml(meta.promptEn)}</div>
+      </div>
+      <div class="hw-guide-wrap">
+        <span class="hw-guide-label">💡 ガイド（タップで入力欄へ）：</span>
+        ${guideChipsHtml}
+      </div>
+      <textarea id="hw-student-answer" class="hw-textarea" oninput="hwState.draftText=this.value" placeholder="できる範囲でOK！1文から書いてみましょう... / Optional: write 1–3 sentences in Japanese...">${escHwHtml(hwState.draftText)}</textarea>
+      ${savedPhoto ? `<img src="${savedPhoto}" alt="Homework notebook photo" class="hw-photo-preview">` : ''}
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:9px;">
+        <label class="hw-btn-sub" style="margin:0;">
+          📷 ノート写真を添付
+          <input type="file" accept="image/*" style="display:none;" onchange="handleLessonHwPhoto(this)">
+        </label>
+        ${savedPhoto ? `<button type="button" class="hw-btn-sub" onclick="hwDraftPhotoDataUrl=''; clearLessonHwPhoto();">写真を外す</button>` : ''}
+      </div>
+    </div>
+
+    <!-- Part C: Try Reading Aloud! -->
+    <div class="hw-part-card is-try" id="hw-part-c">
+      <div class="hw-part-head">
+        <div class="hw-part-title-wrap">
+          <span class="hw-part-badge try">Part C · トライしよう！ / Try!</span>
+          <span class="hw-part-title">音読チャレンジ（Try Reading Aloud!）</span>
+        </div>
+        <button type="button" class="hw-btn-sub" onclick="playAllHwAloudLines()">▶ まとめて聞く / Play All</button>
+      </div>
+      <div class="hw-part-sub">余裕があれば、STEP 5 の会話を声に出して3回読んでみよう！ / Optional: listen and read the conversation aloud 3 times.</div>
+      <div class="hw-aloud-list">${aloudRowsHtml}</div>
+      <label class="hw-aloud-check${hwState.readAloudDone ? ' checked' : ''}">
+        <input type="checkbox" id="hw-read-aloud-check" ${hwState.readAloudDone ? 'checked' : ''} onchange="toggleHwReadAloud(this.checked)">
+        <span>3回声に出して読みました！ / I read it aloud 3 times!</span>
+      </label>
+    </div>
+
+    ${sid ? `
+      <div class="hw-submit-footer">
+        <div class="hw-actions-row">
+          <div style="font-size:0.8rem; color:var(--text-sub); font-weight:700;">
+            Part A だけでも提出OK！Part B・C はできたらトライしよう ✨
+          </div>
+          <button type="button" id="btn-submit-lesson-hw" class="hw-btn-primary" onclick="submitThisLessonHomework()">
+            📩 ${isSubmitted ? '宿題を再提出する / Update' : '先生に宿題を提出する / Submit'}
+          </button>
+        </div>
+        <div id="hw-status-msg" style="margin-top:8px; font-size:0.82rem; font-weight:700; color:#065F46;"></div>
+        ${feedbackDisplay}
+        ${teacherReplyArea}
+      </div>
+    ` : ''}
+  `;
+}
+
+function handleLessonHwPhoto(input) {
+  preserveHwDraftText();
+  const f = input && input.files && input.files[0];
+  if (!f) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      const maxW = 760;
+      const scale = img.width > maxW ? (maxW / img.width) : 1;
+      const cv = document.createElement('canvas');
+      cv.width = Math.round(img.width * scale);
+      cv.height = Math.round(img.height * scale);
+      cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+      hwDraftPhotoDataUrl = cv.toDataURL('image/jpeg', 0.72);
+      renderLessonHomeworkBox();
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(f);
+}
+
+function clearLessonHwPhoto() {
+  preserveHwDraftText();
+  const auth = window.AppAuth;
+  const st = auth && auth.currentStudent;
+  if (st && st.id) {
+    const meta = getLessonHwMeta();
+    try {
+      const key = 'haku_student_homework_' + st.id;
+      const arr = JSON.parse(localStorage.getItem(key) || '[]');
+      arr.forEach(h => { if (h && h.id === meta.id) h.photoDataUrl = ''; });
+      localStorage.setItem(key, JSON.stringify(arr));
+    } catch (_) {}
+  }
+  renderLessonHomeworkBox();
+}
+
+function assignThisLessonHomework() {
+  const auth = window.AppAuth;
+  const st = auth && auth.currentStudent;
+  if (!auth || !st || !st.id || st.id === 'haku' || st.id === 'admin') return;
+  const meta = getLessonHwMeta();
+  auth.assignTextbookHomework(st.id, meta);
+  renderLessonHomeworkBox();
+  const msg = document.getElementById('hw-status-msg');
+  if (msg) msg.textContent = '📌 ' + st.name + ' さんの「今回の宿題」に設定しました！（生徒のホーム＆目次から1タップで STEP 6 へ飛べます）';
+}
+
+function submitThisLessonHomework() {
+  const auth = window.AppAuth;
+  const st = auth && auth.currentStudent;
+  if (!auth || !st || !st.id || st.id === 'haku' || st.id === 'admin') return;
+  preserveHwDraftText();
+  const ans = (hwState.draftText || '').trim();
+  const meta = getLessonHwMeta();
+  const pack = getLessonHwPack();
+  const prev = (auth.getCurrentHomeworkForStudent(st.id).allList || []).find(h => h && h.id === meta.id);
+  const photo = hwDraftPhotoDataUrl || (prev && prev.photoDataUrl) || '';
+  const hasQuiz = hasAnyHwQuizAttempt();
+  if (hasQuiz && !hwState.checked) {
+    gradeHwQuiz(true);
+  }
+  if (!hasQuiz && !ans && !photo && !hwState.readAloudDone) {
+    const msg = document.getElementById('hw-status-msg');
+    if (msg) {
+      msg.style.color = '#B91C1C';
+      msg.textContent = '⚠️ まずは Part A のクイズを解くか、Part B（作文/写真）・Part C（音読）に取り組んでから提出しましょう！';
+    }
+    return;
+  }
+  const quizScore = hasQuiz ? Number(hwState.score || 0) : null;
+  const quizTotal = hasQuiz ? pack.quiz.length : 0;
+  auth.submitTextbookHomework(st.id, {
+    ...meta,
+    studentAnswer: ans,
+    photoDataUrl: photo,
+    quizScore,
+    quizTotal,
+    quizAnswers: { selections: { ...hwState.selections }, orderSlots: JSON.parse(JSON.stringify(hwState.orderSlots)) },
+    quizWrongSummary: hwState.wrongSummary.slice(),
+    readAloudDone: !!hwState.readAloudDone,
+    score: hasQuiz ? (quizScore + '/' + quizTotal) : ''
+  });
+  hwDraftPhotoDataUrl = '';
+  hwActiveStudentKey = '';
+  renderLessonHomeworkBox();
+  const msg = document.getElementById('hw-status-msg');
+  if (msg) {
+    msg.style.color = '#065F46';
+    const scoreTxt = hasQuiz ? `（Part A: ${quizScore}/${quizTotal}）` : '';
+    msg.textContent = '✅ 先生へ提出しました！' + scoreTxt + ' 先生の画面に🟢通知が届きます。';
+  }
+}
+
+function submitTeacherHomeworkFeedback() {
+  const auth = window.AppAuth;
+  const st = auth && auth.currentStudent;
+  if (!auth || !st || !st.id) return;
+  const ta = document.getElementById('hw-teacher-comment-input');
+  const cmt = ta ? ta.value.trim() : '';
+  const meta = getLessonHwMeta();
+  auth.replyTextbookHomework(st.id, meta.id, cmt);
+  hwActiveStudentKey = '';
+  renderLessonHomeworkBox();
+  const msg = document.getElementById('hw-status-msg');
+  if (msg) msg.textContent = '🌸 確認済み＆コメント保存しました！';
+}
+window.addEventListener('haku-auth-synced', () => {
+  renderLessonHomeworkBox();
+  syncPagePenScope();
+});
+window.addEventListener('storage', (ev) => {
+  if (!ev || !ev.key) return;
+  if (ev.key.startsWith('haku_student_homework_')) renderLessonHomeworkBox();
+  if (ev.key === 'haku_current_student_id' || ev.key === 'haku_teacher_session' || ev.key === 'haku_teacher_student_view_mode' || ev.key === 'haku_auth_sync_ts') {
+    if (window.AppAuth && typeof window.AppAuth.syncSessionFromStorage === 'function') window.AppAuth.syncSessionFromStorage();
+    renderLessonHomeworkBox();
+    syncPagePenScope();
+  }
+});
+window.addEventListener('pageshow', () => { if (penReady) syncPagePenScope(); });
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && penReady) syncPagePenScope();
+});
+
+initUI();
+
+window.downloadA4LandscapePDF = function() { window.print(); };
+window.applyLanguage = function() {};
+if (window.self !== window.top) { document.body.classList.add('in-iframe'); }
+const initStepParam = Number(urlParams.get('step'));
+if (initStepParam >= 1 && initStepParam <= 5) { showStep(initStepParam); }
+window.addEventListener('load', () => {
+  initPagePenCanvas();
+  if (window.AppAuth && typeof window.AppAuth.onAuthStateChanged === 'function') {
+    window.AppAuth.onAuthStateChanged(() => {
+      renderLessonHomeworkBox();
+      syncPagePenScope();
+    });
+  }
+  renderLessonHomeworkBox();
+  if ((initStepParam === 6 || urlParams.get('hw') === '1') && isHomeworkUnlocked()) {
+    showStep(6);
+  }
+  setTimeout(() => {
+    renderLessonHomeworkBox();
+    if ((initStepParam === 6 || urlParams.get('hw') === '1') && isHomeworkUnlocked() && curStep !== 6) {
+      showStep(6);
+    }
+    syncPagePenScope();
+  }, 350);
+  if (urlParams.get('hw') === '1') {
+    setTimeout(() => {
+      renderLessonHomeworkBox();
+      if (isHomeworkUnlocked()) {
+        showStep(6);
+        const card = document.getElementById('lesson-hw-card');
+        if (card && card.style.display !== 'none') {
+          card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          card.classList.add('hw-pulse');
+        }
+      }
+    }, 260);
+  }
+});
+if (urlParams.get('wb') === '1') {
+  window.addEventListener('load', () => setTimeout(() => toggleWhiteboard(), 120));
+}
+if (urlParams.get('pen') === '1') {
+  window.addEventListener('load', () => setTimeout(() => togglePagePen(), 120));
+}
+if (urlParams.get('print') === '1') {
+  window.addEventListener('load', () => setTimeout(() => window.print(), 350));
+}
+</script>
+<script src="../auth.js"></script>
+<script src="../user_progress.js"></script>
+</body>
+</html>
