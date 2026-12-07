@@ -2893,6 +2893,47 @@ window.addEventListener('load', () => {
         ok("G43: 通常FC括弧バグ根治＆fr17件修復＋JLPT N5〜N1全10,827語×10言語パック50本(計108,270件・空訳/かな/漢字混入0件・root↔public完全同期)＋JLPT専用カード全5画面＆index.html JLPTタブ/モーダル/デッキ全11言語＆先生モード両表示 (FIX-059) OK")
 
     # -----------------------------------------------------------------
+    # [G44] JLPT実戦練習センター(jlpt_practice.html) design-preview1調刷新＆勉強・練習別➔案3(色D×配置A・N1〜N5パステル5色＋丸矢印)＆重複チップバー撤去 (FIX-060)
+    # -----------------------------------------------------------------
+    g44_issues = []
+    _jp44_root = read_text('jlpt_practice.html')
+    _jp44_pub = read_text('public/jlpt_practice.html')
+    if _jp44_root != _jp44_pub:
+        g44_issues.append("jlpt_practice.html と public/jlpt_practice.html が不一致です")
+    for _tok44 in (
+        '--bg-page: #F1F1F2;',
+        '--navy-main: #283655;',
+        'class="jlpt-ribbon-bar"',
+        'id="jlpt-hub-stage"',
+        "let jlptHubMode = 'method';",
+        '勉強・練習から選ぶ',
+        'レベルから選ぶ',
+        'JLPT_LEVEL_PALETTE',
+        'JLPT_METHODS_META',
+        'function renderPattern3LevelCards(',
+        'function openJlptMethod(',
+        '#FCEFF2', '#C15970',
+        '#FDF1ED', '#E3795F',
+        '#EAF7F5', '#0E877D',
+        '#EBF6F9', '#18869C',
+        '#EEF2F8', '#43587D',
+        'class="dxa-grid"',
+        'class="dxa-arrow"',
+        'jlpt_vocab.html',
+    ):
+        if _tok44 not in _jp44_root:
+            g44_issues.append(f"jlpt_practice.html に新デザイン仕様 '{_tok44}' が欠落しています")
+    for _lv44 in ('n1', 'n2', 'n3', 'n4', 'n5'):
+        for _sfx44 in ('grammar_textbook', 'vocab_cards', 'vocab_quiz', 'grammar_quiz', 'reading', 'listening', 'mock'):
+            _u44 = f'jlpt_{_lv44}_{_sfx44}.html'
+            if _u44 not in _jp44_root:
+                g44_issues.append(f"jlpt_practice.html から {_u44} への導線が欠落しています")
+    if g44_issues:
+        fail("G44: JLPT実戦練習センター design-preview1調刷新＆勉強・練習別➔案3(色D×配置A・N1〜N5パステル5色) (FIX-060)", "; ".join(g44_issues[:5]))
+    else:
+        ok("G44: JLPT実戦練習センター(jlpt_practice.html + public/) design-preview1(Indigo#283655/Overcast#F1F1F2)刷新＋勉強・練習別デフォルト➔案3(色D×配置A・N1〜N5指定5色パステル＆丸矢印・重複チップバーなし)＋全35教材導線保持 (FIX-060) OK")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------
