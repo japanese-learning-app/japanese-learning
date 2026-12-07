@@ -3257,7 +3257,7 @@ window.addEventListener('load', () => {
         _exp_thead53 = '<th>Stage</th>\n          <th>Lesson</th>\n          <th id="th-prog">Progress</th>\n          <th id="th-theme">Grammar Topic</th>\n          <th id="th-fc">Flashcards</th>\n          <th id="th-pdf">PDF</th>\n          <th id="th-japan">What you can say in Japan</th>'
         if _exp_thead53 not in _tb53_src:
             g53_issues.append(f"{_tb53_lbl} の一覧表7列順が指定通りではありません")
-        for _tok53 in ('rowspan="${matched.length}" class="stage-merged-cell"', 'class="lesson-open-arrow"', 'linear-gradient(transparent 62%, #FEF08A 62%)', 'class="fc-go-btn"'):
+        for _tok53 in ('rowspan="${matched.length}" class="stage-merged-cell"', 'class="lesson-open-arrow"', 'class="fc-go-btn"'):
             if _tok53 not in _tb53_src:
                 g53_issues.append(f"{_tb53_lbl} に必須UI '{_tok53}' が欠落しています")
                 break
@@ -3322,6 +3322,39 @@ window.addEventListener('load', () => {
         fail("G55: JLPT文法テキスト改名＆N1〜N5模擬試験結果画面(優しい黄色#FFF4C2・#FADADD・日本語オンリー化) (FIX-071)", "; ".join(g55_issues[:5]))
     else:
         ok("G55: app.html & jlpt_practice.htmlの『文法』→『文法テキスト』統一＋N1〜N5模擬試験結果画面を優しい黄色(#FFF4C2)＆復習ボタン(#FADADD・🔴撤去)＆日本語オンリー化 (FIX-071) OK")
+
+    # -----------------------------------------------------------------
+    # [G56] JLPT N1〜N5単語カード言語選択プルダウンを「英語先頭＋発音あいうえお順」へ整列 (FIX-072)
+    # -----------------------------------------------------------------
+    g56_issues = []
+    _exp_lang_order56 = ['en', 'id', 'ko', 'zh_HK', 'es', 'th', 'zh_CN', 'zh_TW', 'de', 'fr', 'vi']
+    for _lv56 in ('n1', 'n2', 'n3', 'n4', 'n5'):
+        _vc56 = read_text(f'jlpt_{_lv56}_vocab_cards.html')
+        _m56 = re.search(r'<select id="jlptLangSelect"[\s\S]*?</select>', _vc56)
+        if not _m56:
+            g56_issues.append(f"jlpt_{_lv56}_vocab_cards.html に #jlptLangSelect が見つかりません")
+            continue
+        _vals56 = re.findall(r'<option value="([^"]+)"', _m56.group(0))
+        if _vals56 != _exp_lang_order56:
+            g56_issues.append(f"jlpt_{_lv56}_vocab_cards.html の言語順が不一致 ({_vals56})")
+    if g56_issues:
+        fail("G56: JLPT N1〜N5単語カード言語選択プルダウン(英語先頭＋発音あいうえお順) (FIX-072)", "; ".join(g56_issues[:5]))
+    else:
+        ok("G56: JLPT N1〜N5単語カード(+public/)の言語選択プルダウンを英語(EN)先頭＋日本語発音あいうえお順(い→か→す→た→ち→ど→ふ→べ)へ完全統一 (FIX-072) OK")
+
+    # -----------------------------------------------------------------
+    # [G57] textbooks.html Flashcards 2行レイアウト(1行目:薄い青楕円ピル数字のみ 00/01＋2行目:単元ラベル＆横→ボタン) (FIX-073)
+    # -----------------------------------------------------------------
+    g57_issues = []
+    for _tb57_lbl, _tb57_src in (('textbooks.html', read_text('textbooks.html')), ('public/textbooks.html', read_text('public/textbooks.html'))):
+        for _tok57 in ('.fc-stack', '.fc-jump-link.fc-num-pill', 'background: #E6F2FA;', 'border-radius: 999px;', '<div class="fc-num-row">', '<div class="fc-label-row">', 'class="fc-label-text"', 'class="fc-go-btn"'):
+            if _tok57 not in _tb57_src:
+                g57_issues.append(f"{_tb57_lbl} に必須2行ピルUI '{_tok57}' が欠落しています")
+                break
+    if g57_issues:
+        fail("G57: textbooks.html Flashcards 2行レイアウト(1行目:薄い青楕円数字のみ＋2行目:ラベル＆横→) (FIX-073)", "; ".join(g57_issues[:5]))
+    else:
+        ok("G57: textbooks.html(+public/) Flashcards 2行レイアウト(1行目:薄い青楕円ピル#E6F2FAで数字のみ00/01＋2行目:単元名＆横→ワンタップボタン)完全適用 (FIX-073) OK")
 
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)

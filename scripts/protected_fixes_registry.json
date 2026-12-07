@@ -1,7 +1,7 @@
 {
   "version": "2026-12-07",
-  "min_protected_fixes": 71,
-  "min_regression_checks": 84,
+  "min_protected_fixes": 73,
+  "min_regression_checks": 86,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -430,6 +430,18 @@
       "category": "JLPT『文法』→『文法テキスト』改名＆N1〜N5模擬試験結果画面（優しい黄色#FFF4C2・復習ボタン#FADADD・🔴撤去・日本語オンリー化）",
       "requirement": "①app.html(＋public/＆📱ミラー)およびjlpt_practice.html(＋public/)のJLPTメニュー内 grammar_tb カード表示名を『文法』から『文法テキスト』へ統一すること。②jlpt_n1〜n5_mock.html(+public/)全5画面の模擬試験結果モーダルにおいて、不合格ヘッダー背景を濃いピンクからホーム画面と同じ優しい黄色(#FFF4C2＋濃色テキスト)へ変更し、『間違えた問題だけ復習する』ボタンを#FADADD背景＋🔴絵文字なしへ変更し、結果画面および復習バー内の英語併記(MOCK EXAM RESULT / FAILED / PASSED / Review Incorrect Only / All Explanations / Bookmarked)をすべて日本語のみのすっきりした表記へ統一すること",
       "automated_check": "verify_all_regressions.py:G55"
+    },
+    {
+      "id": "FIX-072",
+      "category": "JLPT N1〜N5単語カード言語選択プルダウンを「英語先頭＋日本語発音あいうえお順」へ整列",
+      "requirement": "jlpt_n1〜n5_vocab_cards.html(+public/)全5画面の言語選択(#jlptLangSelect)を、英語(EN)を一番上とし、その後を日本語発音のあいうえお順（Indonesia［い］→ 한국어［かんこ］→ 廣東話［かんと］→ Español［す］→ ภาษาไทย［た］→ 简体中文［ちゅうごくご・簡］→ 繁體中文［ちゅうごくご・繁］→ Deutsch［ど］→ Français［ふ］→ Tiếng Việt［べ］）で統一すること",
+      "automated_check": "verify_all_regressions.py:G56"
+    },
+    {
+      "id": "FIX-073",
+      "category": "textbooks.html Flashcards 2行レイアウト刷新（1行目：薄い青の楕円ピルで数字のみ 00/01・2行目：単元ラベル＋横の→ボタン）",
+      "requirement": "textbooks.html(+public/)のFlashcards表示を2行構造(.fc-stack)へ刷新し、1行目に「#」を除いた数字のみ(00, 01等)を薄い青の楕円ピル(.fc-num-pill / background:#E6F2FA / border-radius:999px)で並べ、2行目に単元ラベル(.fc-label-text：授業単語・基本フレーズ等)とすぐ横の→ワンタップ遷移ボタン(.fc-go-btn)を配置すること",
+      "automated_check": "verify_all_regressions.py:G57"
     }
   ]
 }

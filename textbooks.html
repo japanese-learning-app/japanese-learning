@@ -733,33 +733,67 @@
     padding-top: 10px;
     border-top: 1px dashed var(--border-light);
   }
-  .fc-hl-group {
+  .fc-stack {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      vertical-align: top;
+    }
+    .fc-num-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .fc-range {
       display: inline-flex;
       align-items: center;
-      gap: 2px;
-      white-space: nowrap;
+      gap: 3px;
     }
-    .fc-jump-link {
-      display: inline;
-      padding: 0 2px 1px;
-      color: var(--text-dark);
+    .fc-range-sep {
+      color: #94A3B8;
+      font-size: 0.72rem;
       font-weight: 700;
+    }
+    .fc-jump-link.fc-num-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: #E6F2FA;
+      color: #1E4E79;
+      font-size: 0.74rem;
+      font-weight: 800;
+      line-height: 1.45;
       text-decoration: none;
-      background: linear-gradient(transparent 62%, #FEF08A 62%);
-      border-radius: 2px;
-      border: none;
-      transition: background 0.15s;
+      border: 1px solid #CBE3F4;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
       cursor: pointer;
     }
-    .fc-jump-link:hover {
-      background: linear-gradient(transparent 42%, #FDE047 42%);
+    .fc-jump-link.fc-num-pill:hover {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+    .fc-label-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .fc-label-text {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      line-height: 1.4;
     }
     .fc-go-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      margin-left: 3px;
-      margin-right: 3px;
       padding: 0 6px;
       height: 19px;
       border-radius: 999px;
@@ -779,7 +813,7 @@
       border-color: var(--primary);
       transform: translateX(1px);
     }
-    .lc-fc { font-size: 0.76rem; font-weight: 700; color: var(--text-muted); }
+    .lc-fc { display: inline-flex; align-items: flex-start; gap: 6px; font-size: 0.76rem; font-weight: 700; color: var(--text-muted); }
   .lc-actions { display: flex; gap: 8px; flex-wrap: wrap; }
   .btn-sub {
     background: #FFFFFF;
@@ -4137,7 +4171,7 @@ function render() {
       <div>
         <div class="sb-meta">
           <span class="meta-pill">${cur.code} · ${u.lessonsUnit.replace('{n}', cur.lessons.length)}</span>
-          <span class="meta-pill">${u.linkedFc}${renderFcLinksHtml(cur.fc)}</span>
+          <span class="meta-pill">${u.linkedFc}${renderFcLinksHtml(cur.fc, true)}</span>
           ${cur.id === 'Stage 1' ? `<span class="meta-pill accent">${u.readyPill}</span>` : ''}
         </div>
         <div class="sb-title">${tObj(cur.name, state.lang)}</div>
@@ -4187,16 +4221,58 @@ function render() {
   renderCurrentHomeworkBanner();
 }
 
-function renderFcLinksHtml(fcText) {
-  const safe = escChw(String(fcText || '').replace(/^FC\s+/, ''));
-  return safe.replace(/#(\d+)(?:([–\-~〜])#(\d+))?/g, (_, n1Str, sep, n2Str) => {
+function renderFcLinksHtml(fcText, inlineMode) {
+  const raw = String(fcText || '').replace(/^FC\s+/, '').trim();
+  const labels = [];
+  const extraNums = [];
+  const stripped = raw.replace(/[\(（]([^\)）]+)[\)）]/g, (_, inner) => {
+    let txt = inner.trim();
+    const innerNums = txt.match(/#\d+/g);
+    if (innerNums) {
+      innerNums.forEach(t => extraNums.push(t.slice(1)));
+      txt = txt.replace(/[:：]?\s*#\d+/g, '').trim();
+    }
+    if (txt) labels.push(txt);
+    return ' ';
+  });
+
+  const numParts = [];
+  const seenSingles = new Set();
+  let firstSec = null;
+  let firstStr = '';
+
+  const reTok = /#(\d+)(?:([–\-~〜])#(\d+))?/g;
+  let m;
+  while ((m = reTok.exec(stripped)) !== null) {
+    const n1Str = m[1], sep = m[2], n2Str = m[3];
     const n1 = parseInt(n1Str, 10);
+    if (firstSec === null) { firstSec = n1; firstStr = n1Str; }
     if (sep && n2Str) {
       const n2 = parseInt(n2Str, 10);
-      return `<span class="fc-hl-group"><a class="fc-jump-link" href="index.html?section=${n1}" onclick="event.stopPropagation()" title="フラッシュカード #${n1Str} を開く">#${n1Str}</a>${sep}<a class="fc-jump-link" href="index.html?section=${n2}" onclick="event.stopPropagation()" title="フラッシュカード #${n2Str} を開く">#${n2Str}</a><a class="fc-go-btn" href="index.html?section=${n1}" onclick="event.stopPropagation()" title="フラッシュカード #${n1Str} を開く">→</a></span>`;
+      seenSingles.add(n1); seenSingles.add(n2);
+      numParts.push(`<span class="fc-range"><a class="fc-jump-link fc-num-pill" href="index.html?section=${n1}" onclick="event.stopPropagation()" title="フラッシュカード ${n1Str} を開く">${escChw(n1Str)}</a><span class="fc-range-sep">–</span><a class="fc-jump-link fc-num-pill" href="index.html?section=${n2}" onclick="event.stopPropagation()" title="フラッシュカード ${n2Str} を開く">${escChw(n2Str)}</a></span>`);
+    } else {
+      seenSingles.add(n1);
+      numParts.push(`<a class="fc-jump-link fc-num-pill" href="index.html?section=${n1}" onclick="event.stopPropagation()" title="フラッシュカード ${n1Str} を開く">${escChw(n1Str)}</a>`);
     }
-    return `<span class="fc-hl-group"><a class="fc-jump-link" href="index.html?section=${n1}" onclick="event.stopPropagation()" title="フラッシュカード #${n1Str} を開く">#${n1Str}</a><a class="fc-go-btn" href="index.html?section=${n1}" onclick="event.stopPropagation()" title="フラッシュカード #${n1Str} を開く">→</a></span>`;
+  }
+  extraNums.forEach(numStr => {
+    const n = parseInt(numStr, 10);
+    if (!seenSingles.has(n)) {
+      if (firstSec === null) { firstSec = n; firstStr = numStr; }
+      seenSingles.add(n);
+      numParts.push(`<a class="fc-jump-link fc-num-pill" href="index.html?section=${n}" onclick="event.stopPropagation()" title="フラッシュカード ${numStr} を開く">${escChw(numStr)}</a>`);
+    }
   });
+
+  if (firstSec === null) return escChw(raw);
+  const goBtn = `<a class="fc-go-btn" href="index.html?section=${firstSec}" onclick="event.stopPropagation()" title="フラッシュカード ${escChw(firstStr)} を開く" aria-label="フラッシュカード ${escChw(firstStr)} を開く">→</a>`;
+  const labelText = labels.join('・');
+
+  if (inlineMode || !labelText) {
+    return `<span class="fc-num-row" style="display:inline-flex;">${numParts.join('')}${labelText ? `<span class="fc-label-text" style="margin-left:2px;">${escChw(labelText)}</span>` : ''}${goBtn}</span>`;
+  }
+  return `<div class="fc-stack"><div class="fc-num-row">${numParts.join('')}</div><div class="fc-label-row"><span class="fc-label-text">${escChw(labelText)}</span>${goBtn}</div></div>`;
 }
 function escChw(s) {
   return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -4276,7 +4352,7 @@ function renderDrawer(lid) {
   const sI18n = SETTINGS_I18N[state.lang] || SETTINGS_I18N.en;
   const durLabel = sI18n.durUnit.replace('{d}', state.duration);
   const personaTitle = (sI18n.personas[state.persona] || sI18n.personas.student)[0];
-  document.getElementById('d-meta').innerHTML = `${escChw(stage.code)} - ${escChw(lesson.num)} | ${escChw(durLabel)} | ${escChw(u.linkedFc)}${renderFcLinksHtml(lesson.fc)}`;
+  document.getElementById('d-meta').innerHTML = `${escChw(stage.code)} - ${escChw(lesson.num)} | ${escChw(durLabel)} | ${escChw(u.linkedFc)}${renderFcLinksHtml(lesson.fc, true)}`;
   document.getElementById('d-title').textContent = tObj(lesson.title, state.lang);
 
   const tl = state.duration === 25
