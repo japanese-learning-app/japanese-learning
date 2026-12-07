@@ -1,7 +1,7 @@
 {
   "version": "2026-12-07",
-  "min_protected_fixes": 70,
-  "min_regression_checks": 83,
+  "min_protected_fixes": 71,
+  "min_regression_checks": 84,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -424,6 +424,12 @@
       "category": "JLPT文法穴埋め(N1〜N5)ヘッダー＆ツールバーを語彙穴埋めと同一の極限シンプル構成へ統一",
       "requirement": "①jlpt_n1〜n5_grammar_quiz.html(+public/)全5画面のヘッダーからサブタイトル(brand-sub)および不要ボタン群(ログイン/単語帳/語彙穴埋め/語彙カード/JLPTポータル/ホーム等)をすべて撤去し、左上のシンプルな『← 戻る』ボタン(勉強方法モード時はレベル選択へ、レベルモード時は1つ前のカテゴリ選択画面へ戻る)＋タイトルのみに統一すること。②コントロールバーから『← 終了して戻る』や問題番号ジャンプ欄を撤去し、シャッフル(#reshuffleBtn)・ふりがな ON/OFF(#furiganaToggle)・辞書検索(#btnHeaderDict)の3つのシンプルなボタンだけを配置すること",
       "automated_check": "verify_all_regressions.py:G54"
+    },
+    {
+      "id": "FIX-071",
+      "category": "JLPT『文法』→『文法テキスト』改名＆N1〜N5模擬試験結果画面（優しい黄色#FFF4C2・復習ボタン#FADADD・🔴撤去・日本語オンリー化）",
+      "requirement": "①app.html(＋public/＆📱ミラー)およびjlpt_practice.html(＋public/)のJLPTメニュー内 grammar_tb カード表示名を『文法』から『文法テキスト』へ統一すること。②jlpt_n1〜n5_mock.html(+public/)全5画面の模擬試験結果モーダルにおいて、不合格ヘッダー背景を濃いピンクからホーム画面と同じ優しい黄色(#FFF4C2＋濃色テキスト)へ変更し、『間違えた問題だけ復習する』ボタンを#FADADD背景＋🔴絵文字なしへ変更し、結果画面および復習バー内の英語併記(MOCK EXAM RESULT / FAILED / PASSED / Review Incorrect Only / All Explanations / Bookmarked)をすべて日本語のみのすっきりした表記へ統一すること",
+      "automated_check": "verify_all_regressions.py:G55"
     }
   ]
 }

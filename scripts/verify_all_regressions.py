@@ -2943,7 +2943,7 @@ window.addEventListener('load', () => {
     for _tok45 in (
         'id="jlpt-countdown-label"',
         "title: 'フラッシュカード'",
-        "title: '文法'",
+        "title: '文法テキスト'",
         "title: '穴埋め問題（語彙）'",
         "title: '穴埋め問題（文法）'",
         "title: '読解'",
@@ -3292,6 +3292,36 @@ window.addEventListener('load', () => {
         fail("G54: JLPT文法穴埋め(N1〜N5)ヘッダー＆コントロールバー極限シンプル統一 (FIX-070)", "; ".join(g54_issues[:5]))
     else:
         ok("G54: JLPT文法穴埋め(N1〜N5 + public/)ヘッダー極限整理(左上シンプル戻る＆タイトルのみ・サブタイトル/8ボタン全撤去)＋コントロールバーにシャッフル/ふりがなON-OFF/辞書検索のみ配置＆終了ボタン撤去 (FIX-070) OK")
+
+    # -----------------------------------------------------------------
+    # [G55] JLPT「文法」→「文法テキスト」改名＆N1〜N5模擬試験結果画面（優しい黄色#FFF4C2・復習ボタン#FADADD・🔴撤去・日本語オンリー化） (FIX-071)
+    # -----------------------------------------------------------------
+    g55_issues = []
+    if "title: '文法テキスト'" not in _app46:
+        g55_issues.append("app.html の JLPT grammar_tb カード名が '文法テキスト' になっていません")
+    if "title: '文法テキスト'" not in _jp44_root:
+        g55_issues.append("jlpt_practice.html の JLPT grammar_tb カード名が '文法テキスト' になっていません")
+    for _lv55 in ('n1', 'n2', 'n3', 'n4', 'n5'):
+        _mk55 = read_text(f'jlpt_{_lv55}_mock.html')
+        _mk55_pub = read_text(f'public/jlpt_{_lv55}_mock.html')
+        if _mk55 != _mk55_pub:
+            g55_issues.append(f"jlpt_{_lv55}_mock.html と public/ が不一致です")
+        for _req55 in (
+            "headerEl.style.background = '#FFF4C2';",
+            "background: #FADADD;",
+            f"JLPT {_lv55.upper()} 模擬試験 結果",
+            "badgeText.textContent = '不合格';",
+            "<span>間違えた問題だけ復習する</span>",
+        ):
+            if _req55 not in _mk55:
+                g55_issues.append(f"jlpt_{_lv55}_mock.html に '{_req55}' が欠落しています")
+        for _forb55 in ('MOCK EXAM RESULT', '(FAILED)', '(PASSED)', '(Review Incorrect Only)', '(All Explanations)', '🔴 間違えた問題だけ復習'):
+            if _forb55 in _mk55:
+                g55_issues.append(f"jlpt_{_lv55}_mock.html に英語/赤丸表記 '{_forb55}' が残存しています")
+    if g55_issues:
+        fail("G55: JLPT文法テキスト改名＆N1〜N5模擬試験結果画面(優しい黄色#FFF4C2・#FADADD・日本語オンリー化) (FIX-071)", "; ".join(g55_issues[:5]))
+    else:
+        ok("G55: app.html & jlpt_practice.htmlの『文法』→『文法テキスト』統一＋N1〜N5模擬試験結果画面を優しい黄色(#FFF4C2)＆復習ボタン(#FADADD・🔴撤去)＆日本語オンリー化 (FIX-071) OK")
 
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)

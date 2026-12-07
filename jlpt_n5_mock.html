@@ -275,14 +275,14 @@
       </div>
       <div class="flex items-center gap-2">
         <button onclick="setReviewFilter('wrong')" id="filter-btn-wrong" class="text-xs font-bold px-3.5 py-1.5 rounded-xl bg-white border border-[#B8596E] text-[#B8596E] hover:bg-[#FAF1F3] flex items-center gap-1.5 shadow-xs transition">
-          <span>🔴 間違えた問題だけ復習 (Review Incorrect Only)</span>
+          <span>間違えた問題だけ復習</span>
           <span id="wrong-count-badge" class="bg-[#FAF1F3] text-[#B8596E] border border-[#F2D5DB] text-[10px] px-1.5 py-0.5 rounded-full font-mono font-bold">0</span>
         </button>
         <button onclick="setReviewFilter('all')" id="filter-btn-all" class="text-xs font-bold px-3.5 py-1.5 rounded-xl bg-[#1995AD] text-white hover:bg-[#127285] shadow-xs transition">
-          <span>全問解説 (All Explanations)</span>
+          <span>全問解説</span>
         </button>
         <button onclick="setReviewFilter('bookmarked')" id="filter-btn-bookmarked" class="text-xs font-bold px-3.5 py-1.5 rounded-xl bg-white border border-yellow-400 text-yellow-800 hover:bg-yellow-50 flex items-center gap-1 shadow-xs transition">
-          <span>🔖 見直し (Bookmarked)</span>
+          <span>🔖 見直し</span>
           <span id="bookmarked-count-badge" class="bg-yellow-100 text-yellow-800 text-[10px] px-1.5 py-0.5 rounded-full font-mono font-bold">0</span>
         </button>
         <button onclick="openResultModal()" class="text-xs font-bold px-3.5 py-1.5 rounded-xl bg-[#127285] text-white hover:bg-[#0E5B6A] flex items-center gap-1 shadow-xs transition">
@@ -377,24 +377,24 @@
       
       <!-- Result Modal Header -->
       <div id="result-modal-header" class="px-6 py-6 text-white relative transition-colors duration-300" style="background: linear-gradient(135deg, #1995AD, #127285);">
-        <button onclick="closeResultModal()" class="absolute top-3.5 right-3.5 text-white/80 hover:text-white p-1.5 rounded-full hover:bg-white/20 transition z-20">
+        <button id="result-close-btn" onclick="closeResultModal()" class="absolute top-3.5 right-3.5 text-white/80 hover:text-white p-1.5 rounded-full hover:bg-white/20 transition z-20">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
 
         <div class="flex items-center justify-between gap-4 sm:gap-6 py-1 max-w-xl mx-auto pr-2 sm:pr-4">
           <div class="text-left flex-1 min-w-0">
-            <span class="inline-block text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-white/20 mb-1.5">
-              JLPT N5 MOCK EXAM RESULT
+            <span id="result-sub-pill" class="inline-block text-[10px] font-extrabold tracking-widest px-2.5 py-0.5 rounded-full bg-white/20 mb-1.5">
+              JLPT N5 模擬試験 結果
             </span>
             <div id="result-badge-text" class="text-2xl sm:text-3xl md:text-4xl font-black leading-tight tracking-tight">
-              合 格 (PASSED)
+              合格
             </div>
             <p id="result-desc-text" class="text-xs sm:text-sm text-white/95 font-medium mt-1 leading-relaxed">おめでとうございます！合格基準点を突破しました。</p>
           </div>
           <img id="result-poodle-img" src="images/mock_poodle_pass.png" alt="プードル" class="w-20 h-24 sm:w-24 sm:h-28 object-contain drop-shadow-md shrink-0">
         </div>
 
-        <p class="text-[11px] text-white/85 mt-3 font-normal leading-relaxed max-w-xl mx-auto border-t border-white/20 pt-2 text-center">
+        <p id="result-irt-note" class="text-[11px] text-white/85 mt-3 font-normal leading-relaxed max-w-xl mx-auto border-t border-white/20 pt-2 text-center">
           ※JLPT本番では単なる素点計算ではなく、項目応答理論（IRT）に基づく「尺度得点」が用いられます。本システムの得点は、この考え方を参考にした目安（推定値）です。
         </p>
       </div>
@@ -474,11 +474,11 @@
 
       <!-- Result Modal Footer -->
       <div class="px-6 py-4 border-t border-[#E2ECF2] bg-[#F8FAFC] flex flex-wrap items-center justify-between gap-3">
-        <button onclick="closeResultModal(); setReviewFilter('wrong');" class="text-xs md:text-sm font-extrabold px-4 py-2.5 rounded-xl text-white flex items-center gap-1.5 shadow-md hover:opacity-95 transition-all" style="background: linear-gradient(135deg, #B8596E, #CE5A73); box-shadow: 0 4px 14px rgba(184,89,110,0.35);">
-          <span>🔴 間違えた問題だけ復習する (Review Incorrect Only)</span>
+        <button onclick="closeResultModal(); setReviewFilter('wrong');" class="text-xs md:text-sm font-extrabold px-4 py-2.5 rounded-xl flex items-center gap-1.5 shadow-xs hover:brightness-95 transition-all" style="background: #FADADD; color: #7A283B; border: 1px solid #F2B8C0;">
+          <span>間違えた問題だけ復習する</span>
         </button>
         <button onclick="closeResultModal(); setReviewFilter('all');" class="text-xs md:text-sm font-bold px-4 py-2.5 rounded-xl bg-[#1995AD] hover:bg-[#127285] text-white flex items-center gap-1.5 shadow-sm transition">
-          <span>全問解説 (All Explanations)</span>
+          <span>全問解説</span>
         </button>
       </div>
 
@@ -1320,20 +1320,31 @@
       const badgeText = document.getElementById('result-badge-text');
       const descText = document.getElementById('result-desc-text');
       const poodleImg = document.getElementById('result-poodle-img');
+      const closeBtn = document.getElementById('result-close-btn');
+      const subPill = document.getElementById('result-sub-pill');
+      const irtNote = document.getElementById('result-irt-note');
 
       if (isPassed) {
         headerEl.className = 'px-6 py-6 text-white relative transition-colors duration-300';
         headerEl.style.background = 'linear-gradient(135deg, #1995AD, #127285)';
-        badgeText.textContent = '🎉 合 格 (PASSED)';
+        if (closeBtn) closeBtn.className = 'absolute top-3.5 right-3.5 text-white/80 hover:text-white p-1.5 rounded-full hover:bg-white/20 transition z-20';
+        if (subPill) subPill.className = 'inline-block text-[10px] font-extrabold tracking-widest px-2.5 py-0.5 rounded-full bg-white/20 text-white mb-1.5';
+        if (descText) descText.className = 'text-xs sm:text-sm text-white/95 font-medium mt-1 leading-relaxed';
+        if (irtNote) irtNote.className = 'text-[11px] text-white/85 mt-3 font-normal leading-relaxed max-w-xl mx-auto border-t border-white/20 pt-2 text-center';
+        badgeText.textContent = '🎉 合格';
         descText.textContent = `総合得点 ${scaledTotal}点！ 合格点（80点）および各区分の基準点を突破しました。`;
         if (poodleImg) poodleImg.src = 'images/mock_poodle_pass.png';
         try {
           confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
         } catch(e) {}
       } else {
-        headerEl.className = 'px-6 py-6 text-white relative transition-colors duration-300';
-        headerEl.style.background = 'linear-gradient(135deg, #B8596E, #CE5A73)';
-        badgeText.textContent = '不 合 格 (FAILED)';
+        headerEl.className = 'px-6 py-6 text-[#1E1F26] relative transition-colors duration-300 border-b border-[#DEC96F]';
+        headerEl.style.background = '#FFF4C2';
+        if (closeBtn) closeBtn.className = 'absolute top-3.5 right-3.5 text-[#5A4500] hover:text-[#1E1F26] p-1.5 rounded-full hover:bg-black/5 transition z-20';
+        if (subPill) subPill.className = 'inline-block text-[10px] font-extrabold tracking-widest px-2.5 py-0.5 rounded-full bg-white/80 text-[#5A4500] border border-[#DEC96F] mb-1.5';
+        if (descText) descText.className = 'text-xs sm:text-sm text-[#3B4252] font-medium mt-1 leading-relaxed';
+        if (irtNote) irtNote.className = 'text-[11px] text-[#5A6270] mt-3 font-normal leading-relaxed max-w-xl mx-auto border-t border-[#DEC96F]/70 pt-2 text-center';
+        badgeText.textContent = '不合格';
         let reason = `総合得点 ${scaledTotal}点。`;
         if (!benchLRPassed) reason += ' 言語知識・読解が基準点(38点)を下回りました。';
         if (!benchLSPassed) reason += ' 聴解が基準点(19点)を下回りました。';
