@@ -1,7 +1,7 @@
 {
   "version": "2026-12-07",
-  "min_protected_fixes": 69,
-  "min_regression_checks": 82,
+  "min_protected_fixes": 70,
+  "min_regression_checks": 83,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -418,6 +418,12 @@
       "category": "textbooks.html一覧表(78)のStage縦1セル結合・7列再編(Open列削除＆Lesson下→Open)・Flashcards黄色蛍光ペン下線風＋横→ボタン刷新",
       "requirement": "①textbooks.html(+public/)のレッスン一覧表(78)のStage列を各ステージ1セル縦結合(rowspan・上揃え.stage-merged-cell)にして1番上だけ表示し文字重複を解消すること。②表の列順を Stage / Lesson / Progress / Grammar Topic / Flashcards / PDF / What you can say in Japan の7列へ整理し、右端のOpen/Action列を削除してLesson番号の下にシンプルな→ボタン(.lesson-open-arrow)で開けるようにすること。③Flashcards番号の色付きピルを廃止し、番号自体は通常濃い文字＋黄色蛍光ペン下線風(linear-gradient transparent 62%, #FEF08A 62%)にしてすぐ横に→ボタン(.fc-go-btn)で該当単元へワンタップ遷移できるデザインへ統一すること",
       "automated_check": "verify_all_regressions.py:G53"
+    },
+    {
+      "id": "FIX-070",
+      "category": "JLPT文法穴埋め(N1〜N5)ヘッダー＆ツールバーを語彙穴埋めと同一の極限シンプル構成へ統一",
+      "requirement": "①jlpt_n1〜n5_grammar_quiz.html(+public/)全5画面のヘッダーからサブタイトル(brand-sub)および不要ボタン群(ログイン/単語帳/語彙穴埋め/語彙カード/JLPTポータル/ホーム等)をすべて撤去し、左上のシンプルな『← 戻る』ボタン(勉強方法モード時はレベル選択へ、レベルモード時は1つ前のカテゴリ選択画面へ戻る)＋タイトルのみに統一すること。②コントロールバーから『← 終了して戻る』や問題番号ジャンプ欄を撤去し、シャッフル(#reshuffleBtn)・ふりがな ON/OFF(#furiganaToggle)・辞書検索(#btnHeaderDict)の3つのシンプルなボタンだけを配置すること",
+      "automated_check": "verify_all_regressions.py:G54"
     }
   ]
 }

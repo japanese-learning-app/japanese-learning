@@ -3267,6 +3267,33 @@ window.addEventListener('load', () => {
         ok("G53: textbooks.html(+public/)一覧表(78) Stage縦1セル結合(15ステージ・上揃え)＋7列再編(Open列削除＆Lesson下→Open)＋Flashcards黄色蛍光ペン下線風(番号無着色)＆横→ワンタップボタン (FIX-069) OK")
 
     # -----------------------------------------------------------------
+    # [G54] JLPT文法穴埋め(N1〜N5)ヘッダー＆コントロールバーを語彙穴埋めと同一の極限シンプル構成へ統一 (FIX-070)
+    # -----------------------------------------------------------------
+    g54_issues = []
+    for _lv54 in ('n1', 'n2', 'n3', 'n4', 'n5'):
+        _gq54 = read_text(f'jlpt_{_lv54}_grammar_quiz.html')
+        _gq54_pub = read_text(f'public/jlpt_{_lv54}_grammar_quiz.html')
+        if _gq54 != _gq54_pub:
+            g54_issues.append(f"jlpt_{_lv54}_grammar_quiz.html と public/ が不一致です")
+        for _req54 in (
+            'id="jlptBackToLevelBtn"',
+            "goBackToJlptLevelSelect('grammar_quiz')",
+            'id="reshuffleBtn"',
+            'id="furiganaToggle"',
+            'id="btnHeaderDict"',
+            '.control-bar .furigana-toggle',
+        ):
+            if _req54 not in _gq54:
+                g54_issues.append(f"jlpt_{_lv54}_grammar_quiz.html に '{_req54}' が欠落しています")
+        for _forb54 in ('class="brand-sub"', '終了して戻る', 'unified-student-badge', 'JLPTポータル', '🏠 ホーム', '穴埋め4択道場'):
+            if _forb54 in _gq54:
+                g54_issues.append(f"jlpt_{_lv54}_grammar_quiz.html に撤去済み要素 '{_forb54}' が残存しています")
+    if g54_issues:
+        fail("G54: JLPT文法穴埋め(N1〜N5)ヘッダー＆コントロールバー極限シンプル統一 (FIX-070)", "; ".join(g54_issues[:5]))
+    else:
+        ok("G54: JLPT文法穴埋め(N1〜N5 + public/)ヘッダー極限整理(左上シンプル戻る＆タイトルのみ・サブタイトル/8ボタン全撤去)＋コントロールバーにシャッフル/ふりがなON-OFF/辞書検索のみ配置＆終了ボタン撤去 (FIX-070) OK")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

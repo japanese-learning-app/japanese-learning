@@ -184,6 +184,58 @@
   .toggle-label.inactive {
     color: rgba(255, 255, 255, 0.85);
   }
+  /* Unified light-surface toolbar buttons matching vocab_quiz */
+  .action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 20px;
+    border: 1.5px solid var(--primary-blue);
+    background: #FFFFFF;
+    color: var(--primary-blue-dark);
+    font-family: var(--app-font);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-action:hover {
+    background: var(--primary-blue-pale);
+  }
+  .control-bar .furigana-toggle {
+    background: #F1F5F9;
+    border: 1px solid #CBD5E1;
+    padding: 3px 4px;
+    border-radius: 20px;
+  }
+  .control-bar .furigana-toggle:hover {
+    background: #E2E8F0;
+    border-color: var(--primary-blue);
+  }
+  .control-bar .toggle-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 16px;
+  }
+  .control-bar .toggle-label.active {
+    background: var(--primary-blue);
+    color: #FFFFFF;
+    box-shadow: 0 1px 4px rgba(0, 122, 138, 0.25);
+  }
+  .control-bar .toggle-label.inactive {
+    color: #64748B;
+  }
+
 
   .header-btn {
     background: rgba(255, 255, 255, 0.2);
@@ -1352,42 +1404,17 @@
 
 <header class="site-header">
   <div class="header-inner">
-    <div class="brand-area">
-      <div class="brand-en">
+    <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+      <a href="jlpt_practice.html?method=grammar_quiz" id="jlptBackToLevelBtn" onclick="return goBackToJlptLevelSelect('grammar_quiz');" class="header-btn" title="前の画面に戻る">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        <span>戻る</span>
+      </a>
+      <div class="brand-area">
+        <div class="brand-en">
         JLPT Grammar Master
         <span class="badge-n4">N4 レベル</span>
       </div>
-      <div class="brand-sub">全195文法項目・全248問 穴埋め4択道場</div>
-    </div>
-    <div class="header-actions">
-      <!-- 生徒認証バッジ -->
-      <button type="button" class="header-btn unified-student-badge" onclick="window.AppAuth ? window.AppAuth.openUserMenu() : null" style="cursor:pointer;" title="生徒ログイン・切替">
-        <span>🔑</span>
-        <span>ログイン</span>
-      </button>
-      <a href="index.html" class="header-btn" title="単語帳フラッシュカードを開く">
-        🎴 単語帳
-      </a>
-      <!-- ふりがな ON/OFF スイッチ（漢字の真上のルビ制御） -->
-      <div class="furigana-toggle" id="furiganaToggle" title="問題文と選択肢の漢字の上のふりがな（ルビ）を切り替えます">
-        <span class="toggle-label inactive" id="toggleOff">ふりがな OFF</span>
-        <span class="toggle-label active" id="toggleOn">ON</span>
       </div>
-      <button class="header-btn" id="reshuffleBtn" title="全問をもう一度シャッフルして最初から解きます">
-        🎲 再シャッフル
-      </button>
-      <a href="jlpt_n4_vocab_quiz.html" class="header-btn" title="N4語彙穴埋め演習道場（全896問）へ">
-        📝 語彙穴埋め (896問)
-      </a>
-      <a href="jlpt_n4_vocab_cards.html" class="header-btn" title="N4語彙フラッシュカード（全844語）へ">
-        🎴 語彙カード
-      </a>
-      <a href="jlpt_practice.html?method=grammar_quiz" class="header-btn" title="JLPT実戦練習センターへ戻る">
-        📚 JLPTポータル
-      </a>
-      <a href="app.html" class="header-btn" title="アプリの総合トップページ（ホーム）へ戻る">
-        🏠 ホーム
-      </a>
     </div>
   </div>
 </header>
@@ -1409,20 +1436,29 @@
       </div>
     </div>
 
-    <!-- 前回の続きから再開ボタン -->
-    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-      <a href="jlpt_practice.html?method=grammar_quiz" class="header-btn" style="text-decoration:none; padding:6px 14px; border-radius:20px; font-size:12px; font-weight:700;" title="演習を終了してJLPTポータルへ戻る">
-        ← 終了して戻る
-      </a>
+    <div class="action-buttons">
+      <!-- Shuffle Button -->
+      <button class="btn-action" id="reshuffleBtn" title="問題をランダムに並び替えます">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line><line x1="4" y1="4" x2="9" y2="9"></line></svg>
+        <span>シャッフル</span>
+      </button>
+
+      <!-- ふりがな ON/OFF (シャッフルの横) -->
+      <div class="furigana-toggle" id="furiganaToggle" title="漢字の上のふりがなON/OFF">
+        <span class="toggle-label inactive" id="toggleOff">ふりがな OFF</span>
+        <span class="toggle-label active" id="toggleOn">ON</span>
+      </div>
+
+      <!-- 辞書検索 (シャッフルの横) -->
+      <button class="btn-action" id="btnHeaderDict" title="内蔵辞書で単語・文法を検索">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <span>辞書検索</span>
+      </button>
+
+      <!-- 前回の続きから再開ボタン -->
       <button id="btnResume" class="resume-btn" style="display:none;" title="前回の学習の続きから再開します">
         ▶ 前回の続きからする (<span id="resumeQuestionNum">1</span>問目〜)
       </button>
-      <div class="jump-group">
-        <span>第</span>
-        <input type="number" id="jumpInput" class="jump-input" min="1" max="248" value="1">
-        <span>問</span>
-        <button id="jumpBtn" class="jump-btn">移動</button>
-      </div>
     </div>
   </div>
 
@@ -1901,7 +1937,7 @@
   });
 
   // Jump Button
-  jumpBtn.addEventListener('click', () => {
+  if (jumpBtn && jumpInput) jumpBtn.addEventListener('click', () => {
     const val = parseInt(jumpInput.value, 10);
     if (val >= 1 && val <= filteredIndices.length) {
       currentIndex = val - 1;
@@ -1909,7 +1945,7 @@
     }
   });
 
-  jumpInput.addEventListener('keydown', (e) => {
+  if (jumpInput && jumpBtn) jumpInput.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') {
       jumpBtn.click();
     }
@@ -1976,8 +2012,7 @@
     // Meta & badges
     badgeGrammar.textContent = `文法 #${q.grammar_id}`;
     badgeQNum.textContent = `Q. ${String(q.id).padStart(4, '0')}`;
-    jumpInput.value = currentIndex + 1;
-    jumpInput.max = filteredIndices.length;
+    if (jumpInput) { jumpInput.value = currentIndex + 1; jumpInput.max = filteredIndices.length; }
 
     // Bookmarked state
     if (bookmarks.includes(q.id)) {
@@ -2180,6 +2215,11 @@
   }
 
   function openTagActionModal(term) {
+    const _mBox = tagActionModal.querySelector('.modal-meaning-box');
+    const _mSub = tagActionModal.querySelector('.modal-sub-actions');
+    if (_mBox) _mBox.style.display = '';
+    if (btnSaveToMylist) btnSaveToMylist.style.display = '';
+    if (_mSub) _mSub.style.display = '';
     activeModalTerm = term;
     activeModalData = lookupSimilarTerm(term);
 
@@ -2612,6 +2652,25 @@
     if (!activeModalTerm) return;
     openDictPanelOnPage(activeModalTerm);
   });
+
+  const btnHeaderDict = document.getElementById('btnHeaderDict');
+  if (btnHeaderDict) {
+    btnHeaderDict.addEventListener('click', () => {
+      activeModalTerm = '';
+      if (modalTermTitle) modalTermTitle.textContent = '📖 辞書検索';
+      if (modalTermReading) { modalTermReading.textContent = ''; modalTermReading.style.display = 'none'; }
+      const _mBox = tagActionModal.querySelector('.modal-meaning-box');
+      const _mSub = tagActionModal.querySelector('.modal-sub-actions');
+      if (_mBox) _mBox.style.display = 'none';
+      if (btnSaveToMylist) btnSaveToMylist.style.display = 'none';
+      if (_mSub) _mSub.style.display = 'none';
+      if (modalDictPanel) modalDictPanel.style.display = 'block';
+      if (modalDictSearchInput) modalDictSearchInput.value = '';
+      if (modalDictResultContent) modalDictResultContent.innerHTML = '<div style="text-align:center;color:#64748B;font-size:13px;padding:12px;">調べたい日本語・文法表現を入力して検索してください</div>';
+      tagActionModal.classList.add('open');
+      setTimeout(() => { if (modalDictSearchInput) modalDictSearchInput.focus(); }, 60);
+    });
+  }
 
   if (btnModalDictSearch) {
     btnModalDictSearch.addEventListener('click', () => {
