@@ -109,6 +109,43 @@
     text-decoration: none;
     color: var(--text-main);
   }
+  .header-left-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+  .jlpt-top-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 13px;
+    border-radius: 8px;
+    border: 1px solid #D9DFEA;
+    background: #FFFFFF;
+    color: #283655;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: all 0.15s ease;
+  }
+  .jlpt-top-back-btn:hover {
+    background: #F5F7FA;
+    border-color: #283655;
+    color: #1E1F26;
+  }
+  .sr-auth-sync {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    pointer-events: none;
+  }
   .brand-icon {
     width: 36px;
     height: 36px;
@@ -2284,39 +2321,29 @@
 </head>
 <body>
 
-<!-- Header (design-preview1 White Top Bar + Indigo Sub-Ribbon) -->
+<!-- Header (Simple Top-Left Back Button + Clean Title) -->
 <header>
   <div class="header-inner">
-    <a href="app.html" class="brand-box">
-      <div class="brand-icon">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
-      </div>
-      <div class="brand-text">
-        <h1>JLPT 対策センター</h1>
-        <p>日本語能力試験 N1〜N5（全5,807問・全10,827語）</p>
-      </div>
-    </a>
-
-    <div class="header-nav">
-      <!-- Auth Status Box -->
-      <div id="auth-nav-logged-out">
-        <button class="nav-btn" onclick="window.AppAuth.openLoginModal()">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-          生徒ログイン
-        </button>
-      </div>
-      <div id="auth-nav-logged-in" class="auth-user-wrap" style="display:none; cursor:pointer;" onclick="window.AppAuth.openUserMenu()">
-        <span class="user-badge">
-          <span class="user-avatar" id="header-user-avatar">ユ</span>
-          <span id="header-user-name">ユーザー</span>
-        </span>
-        <button class="btn-logout" onclick="event.stopPropagation(); window.AppAuth.promptLogout()">ログアウト</button>
-      </div>
-
-      <a href="app.html" class="nav-btn primary">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
-        ホームに戻る
+    <div class="header-left-group">
+      <button type="button" id="jlpt-top-back-btn" class="jlpt-top-back-btn" onclick="handleJlptTopBack()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        <span id="jlpt-top-back-label">戻る</span>
+      </button>
+      <a href="app.html?tab=jlpt" class="brand-box">
+        <div class="brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+        </div>
+        <div class="brand-text">
+          <h1>JLPT 対策センター</h1>
+          <p>日本語能力試験 N1〜N5（全5,807問・全10,827語）</p>
+        </div>
       </a>
+    </div>
+
+    <!-- Auth sync elements kept hidden for JS compatibility without header clutter -->
+    <div class="sr-auth-sync" aria-hidden="true">
+      <div id="auth-nav-logged-out"></div>
+      <div id="auth-nav-logged-in"><span id="header-user-avatar"></span><span id="header-user-name"></span></div>
     </div>
   </div>
 </header>
@@ -3229,7 +3256,9 @@
           `;
 
           if (methodMeta) {
-            const href = methodMeta.getUrl(info);
+            const baseHref = methodMeta.getUrl(info);
+            const sep = baseHref.includes('?') ? '&' : '?';
+            const href = `${baseHref}${sep}from=jlpt_practice&method=${encodeURIComponent(methodMeta.id)}`;
             return `<a href="${href}" onclick="recordLastJlptLevel('${lv.key}')" class="dxa-card dxa-${lv.key}">${innerHtml}</a>`;
           }
           return `<button type="button" onclick="selectJlptLevel('${lv.key}')" class="dxa-card dxa-${lv.key}">${innerHtml}</button>`;
@@ -3269,7 +3298,10 @@
                     return `<div aria-disabled="true" class="jlpt-method-card is-coming-soon">${cardInner}</div>`;
                   }
                   if (info) {
-                    return `<a href="${m.getUrl(info)}" onclick="recordLastJlptLevel('${specificLevelKey}')" class="jlpt-method-card ${g.key === 'exam' ? 'is-exam' : ''}">${cardInner}</a>`;
+                    const baseHref = m.getUrl(info);
+                    const sep = baseHref.includes('?') ? '&' : '?';
+                    const href = `${baseHref}${sep}from=jlpt_practice&mode=level&level=${encodeURIComponent(specificLevelKey)}`;
+                    return `<a href="${href}" onclick="recordLastJlptLevel('${specificLevelKey}')" class="jlpt-method-card ${g.key === 'exam' ? 'is-exam' : ''}">${cardInner}</a>`;
                   }
                   return `<button type="button" onclick="openJlptMethod('${m.id}')" class="jlpt-method-card ${g.key === 'exam' ? 'is-exam' : ''}">${cardInner}</button>`;
                 }).join('')}
@@ -3279,6 +3311,24 @@
         }).join('')}
       </div>
     `;
+  }
+
+  function handleJlptTopBack() {
+    if (jlptHubMode === 'method' && jlptSelectedMethod) {
+      jlptSelectedMethod = null;
+      try { history.replaceState(null, '', 'jlpt_practice.html'); } catch(e) {}
+      renderJlptHubStage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    if (jlptHubMode === 'level' && jlptSelectedLevel) {
+      jlptSelectedLevel = null;
+      try { history.replaceState(null, '', 'jlpt_practice.html?mode=level'); } catch(e) {}
+      renderJlptHubStage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    window.location.href = 'app.html?tab=jlpt';
   }
 
   function renderJlptHubStage() {
@@ -3317,10 +3367,6 @@
           <div class="dp-panel">
             <div class="dxa-stage-head">
               <div class="dxa-stage-head-left">
-                <button type="button" class="dxa-back-btn" onclick="jlptSelectedMethod=null; renderJlptHubStage();">
-                  ${jlptHubIcon('back', 14)}
-                  <span>戻る</span>
-                </button>
                 <div>
                   <h2 class="dxa-stage-title">${m.title}</h2>
                   <p class="dxa-stage-sub">${m.desc}</p>
@@ -3356,10 +3402,6 @@
       stage.innerHTML = `
         <div class="dxa-level-banner" style="border-left:5px solid ${pal.main};">
           <div style="display:flex; align-items:center; gap:12px;">
-            <button type="button" class="dxa-back-btn" onclick="jlptSelectedLevel=null; renderJlptHubStage();">
-              ${jlptHubIcon('back', 14)}
-              <span>戻る</span>
-            </button>
             <div>
               <div style="font-size:1.05rem; font-weight:900; color:${pal.darkInk};">JLPT ${pal.label}（${pal.jp}）</div>
               <div style="font-size:0.76rem; color:#6E7B91;">${info.desc}</div>
@@ -4833,6 +4875,7 @@
     }
     try {
       const params = new URLSearchParams(window.location.search);
+      const qMode = (params.get('mode') || '').toLowerCase();
       const qLvl = (params.get('level') || '').toLowerCase();
       if (qLvl && LEVEL_INFO[qLvl]) {
         currentLevel = qLvl;
@@ -4840,7 +4883,13 @@
       }
       const qMethod = (params.get('method') || '').toLowerCase();
       if (qMethod && JLPT_METHODS_META.some(m => m.id === qMethod)) {
+        jlptHubMode = 'method';
         jlptSelectedMethod = qMethod;
+      } else if (qMode === 'level') {
+        jlptHubMode = 'level';
+        jlptSelectedLevel = (qLvl && LEVEL_INFO[qLvl]) ? qLvl : null;
+        document.getElementById('mode-btn-method')?.classList.remove('active');
+        document.getElementById('mode-btn-level')?.classList.add('active');
       }
     } catch(e) {}
     updateJlptCountdown();

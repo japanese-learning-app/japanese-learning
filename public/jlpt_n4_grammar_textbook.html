@@ -433,7 +433,7 @@
   <header class="app-header">
     <div class="header-inner">
       <div class="header-left">
-        <a href="jlpt_practice.html" class="header-nav-btn">← 総合道場へ</a>
+        <a href="jlpt_practice.html?method=grammar_tb" class="header-nav-btn">← 総合道場へ</a>
         <div class="header-title-box">
           <h1>📖 JLPT N4 文法マスターテキスト</h1>
           <p>全62項目 完全網羅・理解度ミニ演習付き</p>
@@ -1183,5 +1183,40 @@
 })();
 </script>
 
+
+<!-- Smart Back-to-Level-Selection Navigation Helper (FIX-065) -->
+<script>
+(function(){
+  function computeJlptReturnUrl(defaultMethod) {
+    try {
+      var sp = new URLSearchParams(window.location.search);
+      var from = (sp.get('from') || '').toLowerCase();
+      var method = (sp.get('method') || defaultMethod || '').toLowerCase();
+      var mode = (sp.get('mode') || '').toLowerCase();
+      var level = (sp.get('level') || '').toLowerCase();
+      var ref = (document.referrer || '').toLowerCase();
+      var toApp = (from === 'app') || (!from && ref.indexOf('app.html') !== -1);
+      if (toApp) {
+        if (mode === 'level' && level) return 'app.html?tab=jlpt&mode=level&level=' + encodeURIComponent(level);
+        return method ? ('app.html?tab=jlpt&method=' + encodeURIComponent(method)) : 'app.html?tab=jlpt';
+      }
+      if (mode === 'level' && level) return 'jlpt_practice.html?mode=level&level=' + encodeURIComponent(level);
+      return method ? ('jlpt_practice.html?method=' + encodeURIComponent(method)) : 'jlpt_practice.html';
+    } catch (e) {
+      return defaultMethod ? ('jlpt_practice.html?method=' + encodeURIComponent(defaultMethod)) : 'jlpt_practice.html';
+    }
+  }
+  window.goBackToJlptLevelSelect = function(defaultMethod) {
+    window.location.href = computeJlptReturnUrl(defaultMethod || 'grammar_tb');
+    return false;
+  };
+  document.addEventListener('DOMContentLoaded', function() {
+    var target = computeJlptReturnUrl('grammar_tb');
+    document.querySelectorAll('a[href^="jlpt_practice.html"]').forEach(function(a) {
+      a.setAttribute('href', target);
+    });
+  });
+})();
+</script>
 </body>
 </html>

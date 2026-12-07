@@ -177,7 +177,7 @@
       
       <!-- Left: Logo & Back -->
       <div class="flex items-center gap-3">
-        <a href="jlpt_practice.html" class="flex items-center gap-1.5 text-xs md:text-sm font-bold text-white bg-white/20 hover:bg-white/30 border border-white/30 px-3 py-1.5 rounded-full transition">
+        <a href="jlpt_practice.html?method=mock" class="flex items-center gap-1.5 text-xs md:text-sm font-bold text-white bg-white/20 hover:bg-white/30 border border-white/30 px-3 py-1.5 rounded-full transition">
           <i data-lucide="arrow-left" class="w-4 h-4"></i>
           <span>道場トップ</span>
         </a>
@@ -1390,5 +1390,40 @@
       document.getElementById('result-modal').classList.add('hidden');
     }
   </script>
+
+<!-- Smart Back-to-Level-Selection Navigation Helper (FIX-065) -->
+<script>
+(function(){
+  function computeJlptReturnUrl(defaultMethod) {
+    try {
+      var sp = new URLSearchParams(window.location.search);
+      var from = (sp.get('from') || '').toLowerCase();
+      var method = (sp.get('method') || defaultMethod || '').toLowerCase();
+      var mode = (sp.get('mode') || '').toLowerCase();
+      var level = (sp.get('level') || '').toLowerCase();
+      var ref = (document.referrer || '').toLowerCase();
+      var toApp = (from === 'app') || (!from && ref.indexOf('app.html') !== -1);
+      if (toApp) {
+        if (mode === 'level' && level) return 'app.html?tab=jlpt&mode=level&level=' + encodeURIComponent(level);
+        return method ? ('app.html?tab=jlpt&method=' + encodeURIComponent(method)) : 'app.html?tab=jlpt';
+      }
+      if (mode === 'level' && level) return 'jlpt_practice.html?mode=level&level=' + encodeURIComponent(level);
+      return method ? ('jlpt_practice.html?method=' + encodeURIComponent(method)) : 'jlpt_practice.html';
+    } catch (e) {
+      return defaultMethod ? ('jlpt_practice.html?method=' + encodeURIComponent(defaultMethod)) : 'jlpt_practice.html';
+    }
+  }
+  window.goBackToJlptLevelSelect = function(defaultMethod) {
+    window.location.href = computeJlptReturnUrl(defaultMethod || 'mock');
+    return false;
+  };
+  document.addEventListener('DOMContentLoaded', function() {
+    var target = computeJlptReturnUrl('mock');
+    document.querySelectorAll('a[href^="jlpt_practice.html"]').forEach(function(a) {
+      a.setAttribute('href', target);
+    });
+  });
+})();
+</script>
 </body>
 </html>

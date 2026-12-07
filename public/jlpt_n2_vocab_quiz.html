@@ -1830,7 +1830,7 @@
         ✍️ 文法穴埋め
       </a>
       <!-- Back to Portal -->
-      <a href="jlpt_practice.html" class="header-btn">
+      <a href="jlpt_practice.html?method=vocab_quiz" class="header-btn">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
         <span>演習道場へ戻る</span>
       </a>
@@ -1873,7 +1873,7 @@
       </button>
 
       <!-- Exit Button -->
-      <a href="jlpt_practice.html" class="btn-action" title="演習を終了してポータルへ戻る">
+      <a href="jlpt_practice.html?method=vocab_quiz" class="btn-action" title="演習を終了してポータルへ戻る">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
         <span>終了して戻る</span>
       </a>
@@ -2034,7 +2034,7 @@
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
           <span>🔄 新しくシャッフルしてもう一度解く</span>
         </button>
-        <a href="jlpt_practice.html" class="btn-return-portal">
+        <a href="jlpt_practice.html?method=vocab_quiz" class="btn-return-portal">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
           <span>演習ポータルへ戻る</span>
         </a>
@@ -3939,6 +3939,41 @@
       }
     }, 50);
   }
+</script>
+
+<!-- Smart Back-to-Level-Selection Navigation Helper (FIX-065) -->
+<script>
+(function(){
+  function computeJlptReturnUrl(defaultMethod) {
+    try {
+      var sp = new URLSearchParams(window.location.search);
+      var from = (sp.get('from') || '').toLowerCase();
+      var method = (sp.get('method') || defaultMethod || '').toLowerCase();
+      var mode = (sp.get('mode') || '').toLowerCase();
+      var level = (sp.get('level') || '').toLowerCase();
+      var ref = (document.referrer || '').toLowerCase();
+      var toApp = (from === 'app') || (!from && ref.indexOf('app.html') !== -1);
+      if (toApp) {
+        if (mode === 'level' && level) return 'app.html?tab=jlpt&mode=level&level=' + encodeURIComponent(level);
+        return method ? ('app.html?tab=jlpt&method=' + encodeURIComponent(method)) : 'app.html?tab=jlpt';
+      }
+      if (mode === 'level' && level) return 'jlpt_practice.html?mode=level&level=' + encodeURIComponent(level);
+      return method ? ('jlpt_practice.html?method=' + encodeURIComponent(method)) : 'jlpt_practice.html';
+    } catch (e) {
+      return defaultMethod ? ('jlpt_practice.html?method=' + encodeURIComponent(defaultMethod)) : 'jlpt_practice.html';
+    }
+  }
+  window.goBackToJlptLevelSelect = function(defaultMethod) {
+    window.location.href = computeJlptReturnUrl(defaultMethod || 'vocab_quiz');
+    return false;
+  };
+  document.addEventListener('DOMContentLoaded', function() {
+    var target = computeJlptReturnUrl('vocab_quiz');
+    document.querySelectorAll('a[href^="jlpt_practice.html"]').forEach(function(a) {
+      a.setAttribute('href', target);
+    });
+  });
+})();
 </script>
 </body>
 </html>

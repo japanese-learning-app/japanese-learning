@@ -1,7 +1,7 @@
 {
   "version": "2026-12-07",
-  "min_protected_fixes": 64,
-  "min_regression_checks": 77,
+  "min_protected_fixes": 65,
+  "min_regression_checks": 78,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -388,6 +388,12 @@
       "category": "ホームタブ「準備中」押下不可化＆初期表示・ロゴ遷移を「基礎」タブへ切替",
       "requirement": "app.html(＋public/＆📱ミラー)のPCインディゴリボン(#dp-rib-home)およびモバイル下部バー(#dp-mob-home)のホームタブに『準備中』バッジとdisabled/aria-disabled/pointer-events:noneを設定して押せない状態にし、初期表示タブ・ブランドロゴ遷移・一般画面戻し時のフォールバックをすべて『基礎』(#dp-panel-basics)へ統一すること",
       "automated_check": "verify_all_regressions.py:G48"
+    },
+    {
+      "id": "FIX-065",
+      "category": "JLPT左上シンプル戻る統一・全35教材からレベル選択へ直帰・JLPT単語FC(N1〜N5)ヘッダー整理＆デフォルト英語表＆日→日バグ根治＆言語選択シャッフル横配置",
+      "requirement": "①jlpt_practice.htmlのヘッダー右上ボタン群(ハク先生/ログアウト/ホームに戻る)およびカード内戻るボタンを撤去し、左上にシンプルな『← 戻る』(#jlpt-top-back-btn)を配置すること。②app.htmlのJLPT詳細画面でも戻るボタンをカード外・左上(#dp-jlpt-top-back-btn)へ統一し、URLクエリ(?tab=jlpt&method=...)でレベル選択状態を復元できるようにすること。③JLPT全35教材ページ(N1〜N5×7教材)の戻るボタンがJLPT先頭ではなく直前のレベル選択画面(app.html?tab=jlpt&method=... / jlpt_practice.html?method=...)へ直接戻るようcomputeJlptReturnUrlを実装すること。④jlpt_n1〜n5_vocab_cards.html全5画面のヘッダーをシンプルな左上の戻るボタン＋タイトルのみへ整理し(ルビ切替/穴埋め/ログインバッジ/単語帳/ヘッダー向きボタン撤去)、言語選択(#jlptLangSelect)をシャッフルボタンの横へ移設し、デフォルト出題方向を表=英語(en-to-ja)とし、さらに先生ログイン(lang=ja)時に発生していた『日 ➔ 日』バグを完全根治して『英 ➔ 日』等へ修正すること",
+      "automated_check": "verify_all_regressions.py:G49"
     }
   ]
 }

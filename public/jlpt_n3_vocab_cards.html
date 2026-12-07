@@ -247,15 +247,11 @@
   <header class="text-white sticky top-0 z-40 shadow-sm" style="background: linear-gradient(135deg, #1995AD 0%, #127285 100%);">
     <div class="max-w-6xl mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-3">
       
-      <!-- Left: Back Button & Title -->
-      <div class="flex items-center space-x-2.5">
-        <a href="jlpt_practice.html" class="p-2 rounded-xl bg-white/15 hover:bg-white/25 text-white transition flex items-center gap-1 text-xs font-bold" title="演習道場に戻る">
+      <!-- Left: Simple Top-Left Back Button & Clean Title -->
+      <div class="flex items-center space-x-3 min-w-0">
+        <a href="jlpt_practice.html?method=vocab_fc" id="jlptBackToLevelBtn" onclick="return goBackToJlptLevelSelect('vocab_fc');" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white transition flex items-center gap-1.5 text-xs font-bold whitespace-nowrap shrink-0" title="レベル選択に戻る">
           <i data-lucide="arrow-left" class="w-4 h-4"></i>
-          <span class="hidden sm:inline">演習ポータル</span>
-        </a>
-        <a href="jlpt_n3_vocab_quiz.html" class="px-2.5 py-1.5 rounded-xl bg-white/25 hover:bg-white/35 text-white transition flex items-center gap-1 text-xs font-bold border border-white/40 shadow-xs whitespace-nowrap shrink-0" title="文字・語彙穴埋め演習道場（全500問）へ">
-          <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
-          <span>穴埋め演習 (500問) 📝</span>
+          <span>戻る</span>
         </a>
         <div>
           <div class="flex items-center gap-2">
@@ -266,52 +262,12 @@
         </div>
       </div>
 
-      <!-- Right: Toggles (Direction, Furigana, Mobile Drawer Trigger) -->
+      <!-- Right: Mobile Drawer Trigger ONLY -->
       <div class="flex items-center gap-1.5 shrink-0">
-        <button type="button" class="unified-student-badge flex items-center gap-1 bg-white/20 hover:bg-white/30 border border-white/30 px-2.5 py-1 rounded-full text-white text-[11px] font-extrabold transition shadow-xs cursor-pointer active:scale-95 whitespace-nowrap shrink-0" onclick="window.AppAuth ? window.AppAuth.openUserMenu() : null" title="生徒ログイン・切替">
-          <span>🔑</span>
-          <span>ログイン</span>
-        </button>
-        <a href="index.html" class="hidden lg:flex items-center gap-1 bg-white/20 hover:bg-white/30 border border-white/30 px-2.5 py-1 rounded-full text-white text-[11px] font-extrabold transition shadow-xs whitespace-nowrap shrink-0" title="単語帳フラッシュカードを開く">
-          <span>🎴 単語帳</span>
-        </a>
-
-        <!-- 11-Language Selector (auto-synced with logged-in student & Teacher Mode dual English) -->
-        <select id="jlptLangSelect" onchange="changeJlptDisplayLang(this.value)" title="表示言語 (11言語対応 / 先生モードは選択言語＋英語両表示)" class="bg-white/20 hover:bg-white/30 border border-white/30 text-white text-[11px] font-extrabold rounded-full px-2 py-1 focus:outline-none cursor-pointer max-w-[118px]">
-          <option value="en" class="text-slate-800">🌐 EN</option>
-          <option value="zh_TW" class="text-slate-800">繁體中文</option>
-          <option value="zh_CN" class="text-slate-800">简体中文</option>
-          <option value="zh_HK" class="text-slate-800">廣東話</option>
-          <option value="ko" class="text-slate-800">한국어</option>
-          <option value="fr" class="text-slate-800">Français</option>
-          <option value="es" class="text-slate-800">Español</option>
-          <option value="de" class="text-slate-800">Deutsch</option>
-          <option value="id" class="text-slate-800">Indonesia</option>
-          <option value="vi" class="text-slate-800">Tiếng Việt</option>
-          <option value="th" class="text-slate-800">ภาษาไทย</option>
-          <option value="ja" class="text-slate-800">日本語</option>
-        </select>
-
-        <!-- Study Direction Switcher (日→英 / 英→日) -->
-        <button id="btnStudyDirectionHeader" onclick="toggleStudyDirection()" class="flex items-center gap-1 bg-white/20 hover:bg-white/30 border border-white/30 px-2.5 py-1 rounded-full text-white text-[11px] font-extrabold transition shadow-xs cursor-pointer active:scale-95 whitespace-nowrap shrink-0" title="出題の向きを切り替え（日→英 / 英→日）">
-          <i data-lucide="arrow-left-right" class="w-3.5 h-3.5"></i>
-          <span id="studyDirectionHeaderLabel">日 ➔ 英</span>
-        </button>
-
-        <!-- Furigana Toggle -->
-        <div class="flex items-center space-x-1.5 bg-white/15 border border-white/25 px-2 py-1 rounded-full text-white whitespace-nowrap shrink-0">
-          <span class="text-[11px] font-bold">ルビ</span>
-          <div id="furiganaTogglePill" class="toggle-pill-track active" onclick="toggleFurigana()" title="ふりがな ON/OFF">
-            <div class="toggle-pill-thumb"></div>
-          </div>
-        </div>
-
-        <!-- Mobile Drawer Trigger Button -->
         <button onclick="toggleMobileDrawer()" class="md:hidden p-2 rounded-xl bg-white/20 text-white" title="カテゴリ一覧">
           <i data-lucide="layers" class="w-4 h-4"></i>
         </button>
       </div>
-
     </div>
   </header>
 
@@ -447,7 +403,7 @@
           <!-- Direction Mode Pill Button -->
           <button id="btnDirectionPill" onclick="toggleStudyDirection()" class="px-2.5 py-1 rounded-xl bg-white hover:bg-lightBlueBg border border-deepNavy/30 text-deepNavy font-extrabold text-[11px] sm:text-xs flex items-center gap-1.5 shadow-2xs transition active:scale-95 cursor-pointer" title="出題の向きを切り替え（日本語を見て英語 / 英語を見て日本語）">
             <i data-lucide="repeat" class="w-3.5 h-3.5"></i>
-            <span id="directionPillText">日本語 ➔ 英語</span>
+            <span id="directionPillText">英 ➔ 日</span>
           </button>
           <!-- Star Toggle -->
           <button id="btnStarCurrent" onclick="toggleCurrentWordStar()" title="マイリストに追加 / 削除" class="p-1.5 rounded-full bg-white hover:bg-slate-100 border border-slate-200 text-slate-300 transition shadow-2xs">
@@ -458,6 +414,20 @@
             <i data-lucide="shuffle" class="w-3.5 h-3.5 text-deepNavy"></i>
             <span class="hidden sm:inline">シャッフル</span>
           </button>
+          <!-- 11-Language Selector (シャッフルボタンの横) -->
+          <select id="jlptLangSelect" onchange="changeJlptDisplayLang(this.value)" title="表示言語 (11言語対応 / 先生モードは選択言語＋英語両表示)" class="px-2.5 py-1.5 rounded-full bg-white hover:bg-slate-100 border border-slate-200 text-deepNavy text-[11px] font-bold shadow-2xs focus:outline-none cursor-pointer max-w-[116px]">
+            <option value="en">🌐 EN</option>
+            <option value="zh_TW">繁體中文</option>
+            <option value="zh_CN">简体中文</option>
+            <option value="zh_HK">廣東話</option>
+            <option value="ko">한국어</option>
+            <option value="fr">Français</option>
+            <option value="es">Español</option>
+            <option value="de">Deutsch</option>
+            <option value="id">Indonesia</option>
+            <option value="vi">Tiếng Việt</option>
+            <option value="th">ภาษาไทย</option>
+          </select>
         </div>
       </div>
 
@@ -487,7 +457,7 @@
             <div class="flex items-center justify-between">
               <span id="frontCatBadge" class="text-xs px-2.5 py-0.5 rounded-full font-bold bg-lightBlueBg text-deepNavy">名詞(1文字)</span>
               <div class="flex items-center gap-1.5">
-                <span id="frontModeIndicator" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">日 ➔ 英</span>
+                <span id="frontModeIndicator" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">英 ➔ 日</span>
                 <button id="btnFrontSpeak" onclick="event.stopPropagation(); speakFront()" class="p-2.5 rounded-full bg-deepNavy text-white shadow-sm hover:opacity-90 active:scale-95 transition" title="音声を再生">
                   <i data-lucide="volume-2" class="w-5 h-5"></i>
                 </button>
@@ -691,7 +661,7 @@
     let currentIndex = 0;
     let isFlipped = false;
     let isFuriganaOn = localStorage.getItem('jlpt_furigana_on') !== '0';
-    let studyDirection = localStorage.getItem('jlpt_n3_card_direction') || 'ja-to-en'; // 'ja-to-en' or 'en-to-ja'
+    let studyDirection = localStorage.getItem('jlpt_n3_card_direction_v2') || 'en-to-ja'; // 'en-to-ja' (default: English front) or 'ja-to-en'
     const JLPT_LEVEL_KEY = 'n3';
     const JLPT_LANG_SHORTS = {
       en: '英', zh_TW: '繁中', zh_CN: '简中', zh_HK: '粵語', ko: '한국어',
@@ -704,10 +674,10 @@
       try {
         if (window.AppAuth && typeof window.AppAuth.getCurrentStudent === 'function') {
           const st = window.AppAuth.getCurrentStudent();
-          if (st && st.lang && JLPT_LANG_SHORTS[st.lang]) return st.lang;
+          if (st && st.lang && st.lang !== 'ja' && JLPT_LANG_SHORTS[st.lang]) return st.lang;
         }
         const saved = localStorage.getItem('haku_dict_display_lang');
-        if (saved && JLPT_LANG_SHORTS[saved]) return saved;
+        if (saved && saved !== 'ja' && JLPT_LANG_SHORTS[saved]) return saved;
       } catch (e) {}
       return 'en';
     }
@@ -796,8 +766,9 @@
     }
 
     function getJlptDirectionLabels() {
-      const s = JLPT_LANG_SHORTS[currentJlptLang] || '英';
-      const foreignTag = (isTeacherModeActive() && currentJlptLang !== 'en' && currentJlptLang !== 'ja')
+      const safeLang = (currentJlptLang && currentJlptLang !== 'ja' && JLPT_LANG_SHORTS[currentJlptLang]) ? currentJlptLang : 'en';
+      const s = JLPT_LANG_SHORTS[safeLang] || '英';
+      const foreignTag = (isTeacherModeActive() && safeLang !== 'en')
         ? `${s}/英`
         : s;
       return {
@@ -857,11 +828,11 @@
 
     window.toggleStudyDirection = function() {
       studyDirection = (studyDirection === 'ja-to-en') ? 'en-to-ja' : 'ja-to-en';
-      localStorage.setItem('jlpt_n3_card_direction', studyDirection);
+      localStorage.setItem('jlpt_n3_card_direction_v2', studyDirection);
       updateDirectionUI();
       isFlipped = false;
       renderCard();
-      showToast(studyDirection === 'ja-to-en' ? 'モード：日本語 ➔ 英語（日を見て意味を想起）' : 'モード：英語 ➔ 日本語（英を見て日本語を想起）');
+      const _tl = getJlptDirectionLabels(); showToast(studyDirection === 'ja-to-en' ? ('モード：' + _tl.jaToForeign) : ('モード：' + _tl.foreignToJa));
       if (typeof lucide !== 'undefined') lucide.createIcons();
     };
 
@@ -1672,10 +1643,10 @@
       const pill = document.getElementById('furiganaTogglePill');
       if (isFuriganaOn) {
         document.body.classList.remove('furigana-off');
-        pill.classList.add('active');
+        if (pill) pill.classList.add('active');
       } else {
         document.body.classList.add('furigana-off');
-        pill.classList.remove('active');
+        if (pill) pill.classList.remove('active');
       }
     };
 
@@ -1905,6 +1876,9 @@
     }
 
     // Initialize
+    const _initLangSel = document.getElementById('jlptLangSelect');
+    if (_initLangSel) _initLangSel.value = currentJlptLang;
+    loadJlptLangPack(currentJlptLang);
     updateDirectionUI();
     renderSidebar();
     updateActiveCategoryHeader();
@@ -2020,5 +1994,40 @@
 })();
 </script>
 
+
+<!-- Smart Back-to-Level-Selection Navigation Helper (FIX-065) -->
+<script>
+(function(){
+  function computeJlptReturnUrl(defaultMethod) {
+    try {
+      var sp = new URLSearchParams(window.location.search);
+      var from = (sp.get('from') || '').toLowerCase();
+      var method = (sp.get('method') || defaultMethod || '').toLowerCase();
+      var mode = (sp.get('mode') || '').toLowerCase();
+      var level = (sp.get('level') || '').toLowerCase();
+      var ref = (document.referrer || '').toLowerCase();
+      var toApp = (from === 'app') || (!from && ref.indexOf('app.html') !== -1);
+      if (toApp) {
+        if (mode === 'level' && level) return 'app.html?tab=jlpt&mode=level&level=' + encodeURIComponent(level);
+        return method ? ('app.html?tab=jlpt&method=' + encodeURIComponent(method)) : 'app.html?tab=jlpt';
+      }
+      if (mode === 'level' && level) return 'jlpt_practice.html?mode=level&level=' + encodeURIComponent(level);
+      return method ? ('jlpt_practice.html?method=' + encodeURIComponent(method)) : 'jlpt_practice.html';
+    } catch (e) {
+      return defaultMethod ? ('jlpt_practice.html?method=' + encodeURIComponent(defaultMethod)) : 'jlpt_practice.html';
+    }
+  }
+  window.goBackToJlptLevelSelect = function(defaultMethod) {
+    window.location.href = computeJlptReturnUrl(defaultMethod || 'vocab_fc');
+    return false;
+  };
+  document.addEventListener('DOMContentLoaded', function() {
+    var target = computeJlptReturnUrl('vocab_fc');
+    document.querySelectorAll('a[href^="jlpt_practice.html"]').forEach(function(a) {
+      a.setAttribute('href', target);
+    });
+  });
+})();
+</script>
 </body>
 </html>

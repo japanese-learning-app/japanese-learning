@@ -282,7 +282,7 @@
   <header class="site-header">
     <div class="max-w-7xl mx-auto flex justify-between items-center flex-wrap gap-3">
       <div class="flex items-center gap-3">
-        <a href="jlpt_practice.html?level=n5" class="header-btn" style="text-decoration:none;">
+        <a href="jlpt_practice.html?method=reading" class="header-btn" style="text-decoration:none;">
           <i data-lucide="arrow-left" class="w-4 h-4"></i>
           <span>JLPT対策に戻る</span>
         </a>
@@ -847,5 +847,40 @@
       }, 2500);
     }
   </script>
+
+<!-- Smart Back-to-Level-Selection Navigation Helper (FIX-065) -->
+<script>
+(function(){
+  function computeJlptReturnUrl(defaultMethod) {
+    try {
+      var sp = new URLSearchParams(window.location.search);
+      var from = (sp.get('from') || '').toLowerCase();
+      var method = (sp.get('method') || defaultMethod || '').toLowerCase();
+      var mode = (sp.get('mode') || '').toLowerCase();
+      var level = (sp.get('level') || '').toLowerCase();
+      var ref = (document.referrer || '').toLowerCase();
+      var toApp = (from === 'app') || (!from && ref.indexOf('app.html') !== -1);
+      if (toApp) {
+        if (mode === 'level' && level) return 'app.html?tab=jlpt&mode=level&level=' + encodeURIComponent(level);
+        return method ? ('app.html?tab=jlpt&method=' + encodeURIComponent(method)) : 'app.html?tab=jlpt';
+      }
+      if (mode === 'level' && level) return 'jlpt_practice.html?mode=level&level=' + encodeURIComponent(level);
+      return method ? ('jlpt_practice.html?method=' + encodeURIComponent(method)) : 'jlpt_practice.html';
+    } catch (e) {
+      return defaultMethod ? ('jlpt_practice.html?method=' + encodeURIComponent(defaultMethod)) : 'jlpt_practice.html';
+    }
+  }
+  window.goBackToJlptLevelSelect = function(defaultMethod) {
+    window.location.href = computeJlptReturnUrl(defaultMethod || 'reading');
+    return false;
+  };
+  document.addEventListener('DOMContentLoaded', function() {
+    var target = computeJlptReturnUrl('reading');
+    document.querySelectorAll('a[href^="jlpt_practice.html"]').forEach(function(a) {
+      a.setAttribute('href', target);
+    });
+  });
+})();
+</script>
 </body>
 </html>

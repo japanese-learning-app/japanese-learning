@@ -6520,15 +6520,15 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
-<script src="database/class_vocab_data.js?v=20261207_2349"></script>
-<script src="database/jlpt_vocab_all.js?v=20261207_2349" async fetchpriority="low"></script>
-<script src="database/modern_slang_data.js?v=20261207_2349"></script>
-<script src="database/dictionary_data.js?v=20261207_2349" async fetchpriority="low"></script>
-<script src="js/smart_dictionary.js?v=20261207_2349"></script>
-<script src="js/data.js?v=20261207_2349"></script>
-<script src="auth.js?v=20261207_2349"></script>
-<script src="user_progress.js?v=20261207_2349"></script>
-<script src="js/lesson_hub.js?v=20261207_2349"></script>
+<script src="database/class_vocab_data.js?v=20261208_0010"></script>
+<script src="database/jlpt_vocab_all.js?v=20261208_0010" async fetchpriority="low"></script>
+<script src="database/modern_slang_data.js?v=20261208_0010"></script>
+<script src="database/dictionary_data.js?v=20261208_0010" async fetchpriority="low"></script>
+<script src="js/smart_dictionary.js?v=20261208_0010"></script>
+<script src="js/data.js?v=20261208_0010"></script>
+<script src="auth.js?v=20261208_0010"></script>
+<script src="user_progress.js?v=20261208_0010"></script>
+<script src="js/lesson_hub.js?v=20261208_0010"></script>
 
 <script src="database/kanji_practice_sheets_data.js"></script>
 <script src="database/kanji_writing_quiz_data.js"></script>
@@ -19049,7 +19049,10 @@ Advice: Explanation in ${targetLangName} why it is corrected.
               <div style="height:100%; width:100%; background:${lv.main}; opacity:0.32;"></div>
             </div>`;
           if (methodObj) {
-            return `<a href="${methodObj.url(lv.key)}" onclick="try{localStorage.setItem('jlpt_last_level','${lv.key}');}catch(e){}" class="dp-dxa-card dp-dxa-${lv.key}">${inner}</a>`;
+            const baseUrl = methodObj.url(lv.key);
+            const sep = baseUrl.includes('?') ? '&' : '?';
+            const fullUrl = `${baseUrl}${sep}from=app&method=${encodeURIComponent(methodObj.id)}`;
+            return `<a href="${fullUrl}" onclick="try{localStorage.setItem('jlpt_last_level','${lv.key}');}catch(e){}" class="dp-dxa-card dp-dxa-${lv.key}">${inner}</a>`;
           }
           return `<button type="button" onclick="dpPickJlptLevel('${lv.key}')" class="dp-dxa-card dp-dxa-${lv.key}">${inner}</button>`;
         }).join('')}
@@ -19078,7 +19081,12 @@ Advice: Explanation in ${targetLangName} why it is corrected.
                     </div>
                     ${m.comingSoon ? '<span class="dp-cs-badge">準備中</span>' : '<span style="color:#6E7B91; font-weight:700;">›</span>'}`;
                   if (m.comingSoon) return `<div aria-disabled="true" class="dp-jlpt-1line-card dp-coming-soon">${inner}</div>`;
-                  if (specificLv) return `<a href="${m.url(specificLv)}" onclick="try{localStorage.setItem('jlpt_last_level','${specificLv}');}catch(e){}" class="dp-jlpt-1line-card ${g.key==='exam'?'is-exam':''}">${inner}</a>`;
+                  if (specificLv) {
+                    const baseUrl = m.url(specificLv);
+                    const sep = baseUrl.includes('?') ? '&' : '?';
+                    const fullUrl = `${baseUrl}${sep}from=app&mode=level&level=${encodeURIComponent(specificLv)}`;
+                    return `<a href="${fullUrl}" onclick="try{localStorage.setItem('jlpt_last_level','${specificLv}');}catch(e){}" class="dp-jlpt-1line-card ${g.key==='exam'?'is-exam':''}">${inner}</a>`;
+                  }
                   return `<button type="button" onclick="dpPickJlptMethod('${m.id}')" class="dp-jlpt-1line-card ${g.key==='exam'?'is-exam':''}">${inner}</button>`;
                 }).join('')}
               </div>
@@ -19087,11 +19095,37 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       </div>`;
   }
 
+  window.dpJlptGoBack = function() {
+    if (dpJlptMode === 'method' && dpJlptMethod) {
+      dpJlptMethod = null;
+      try { history.replaceState(null, '', 'app.html?tab=jlpt'); } catch(e) {}
+      dpRenderJlptStage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    if (dpJlptMode === 'level' && dpJlptLevel) {
+      dpJlptLevel = null;
+      try { history.replaceState(null, '', 'app.html?tab=jlpt&mode=level'); } catch(e) {}
+      dpRenderJlptStage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+  };
+
   function dpRenderJlptStage() {
     const el = document.getElementById('dp-jlpt-stage');
     if (!el) return;
     const cd = dpNextJlptCountdown();
-    const head = `
+    const isDrilledDown = (dpJlptMode === 'method' && !!dpJlptMethod) || (dpJlptMode === 'level' && !!dpJlptLevel);
+    const topLeftBack = isDrilledDown
+      ? `<div style="display:flex; align-items:center; justify-content:flex-start; margin-bottom:12px;">
+           <button type="button" id="dp-jlpt-top-back-btn" class="dp-btn-outline" style="padding:7px 14px; font-size:0.8rem;" onclick="dpJlptGoBack()">
+             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+             <span>戻る</span>
+           </button>
+         </div>`
+      : '';
+    const head = topLeftBack + `
       <div class="dp-jlpt-countdown">
         <div style="display:flex; align-items:center; gap:10px; font-size:0.82rem; font-weight:800; color:#1E1F26;">
           <span style="background:#283655; color:#FFFFFF; font-size:0.66rem; font-weight:800; padding:3px 8px; border-radius:6px;">JLPT</span>
@@ -19117,10 +19151,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
         body = `
           <div class="dp-box" style="padding:20px 22px;">
             <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; padding-bottom:14px; margin-bottom:18px; border-bottom:1px solid #D9DFEA;">
-              <div style="display:flex; align-items:center; gap:12px;">
-                <button type="button" class="dp-btn-outline" style="padding:6px 12px; font-size:0.76rem;" onclick="dpJlptMethod=null; dpRenderJlptStage();">← 戻る</button>
-                <span style="font-size:1.05rem; font-weight:800; color:#1E1F26;">${m.title}</span>
-              </div>
+              <span style="font-size:1.05rem; font-weight:700; color:#1E1F26;">${m.title}</span>
               <span class="dp-tag-pill">${m.total}</span>
             </div>
             ${dpRenderJlptPattern3(m)}
@@ -19133,12 +19164,9 @@ Advice: Explanation in ${targetLangName} why it is corrected.
         const pal = DP_JLPT_LEVELS.find(x => x.key === dpJlptLevel);
         body = `
           <div class="dp-box" style="padding:14px 18px; margin-bottom:16px; border-left:5px solid ${pal.main}; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
-            <div style="display:flex; align-items:center; gap:12px;">
-              <button type="button" class="dp-btn-outline" style="padding:6px 12px; font-size:0.76rem;" onclick="dpJlptLevel=null; dpRenderJlptStage();">← 戻る</button>
-              <span style="font-size:1.02rem; font-weight:900; color:${pal.darkInk};">JLPT ${pal.label}（${pal.jp}）</span>
-            </div>
+            <span style="font-size:1.02rem; font-weight:800; color:${pal.darkInk};">JLPT ${pal.label}（${pal.jp}）</span>
             <div style="display:flex; gap:6px;">
-              ${DP_JLPT_LEVELS.map(x => `<button type="button" onclick="dpPickJlptLevel('${x.key}')" style="padding:5px 10px; border-radius:7px; border:1px solid ${x.key===pal.key?x.main:'#D9DFEA'}; background:${x.key===pal.key?x.main:'#F5F7FA'}; color:${x.key===pal.key?'#FFFFFF':'#4D648D'}; font-size:0.74rem; font-weight:800; cursor:pointer;">${x.label}</button>`).join('')}
+              ${DP_JLPT_LEVELS.map(x => `<button type="button" onclick="dpPickJlptLevel('${x.key}')" style="padding:5px 10px; border-radius:7px; border:1px solid ${x.key===pal.key?x.main:'#D9DFEA'}; background:${x.key===pal.key?x.main:'#F5F7FA'}; color:${x.key===pal.key?'#FFFFFF':'#4D648D'}; font-size:0.74rem; font-weight:700; cursor:pointer;">${x.label}</button>`).join('')}
             </div>
           </div>
           ${dpRenderJlptMethodList(pal.key)}`;
@@ -19155,9 +19183,31 @@ Advice: Explanation in ${targetLangName} why it is corrected.
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    dpInitHomeCarousel();
-    dpRenderJlptStage();
     dpSyncTeacherModeUI();
+    try {
+      const sp = new URLSearchParams(window.location.search);
+      const qTab = (sp.get('tab') || '').toLowerCase();
+      const qMethod = (sp.get('method') || '').toLowerCase();
+      const qMode = (sp.get('mode') || '').toLowerCase();
+      const qLevel = (sp.get('level') || '').toLowerCase();
+      if (qMethod && DP_JLPT_METHODS.some(m => m.id === qMethod && !m.comingSoon)) {
+        dpJlptMode = 'method';
+        dpJlptMethod = qMethod;
+        dpJlptLevel = null;
+        dpOpenHub('jlpt');
+      } else if (qTab === 'jlpt' && qMode === 'level') {
+        dpJlptMode = 'level';
+        dpJlptLevel = DP_JLPT_LEVELS.some(l => l.key === qLevel) ? qLevel : null;
+        dpJlptMethod = null;
+        dpOpenHub('jlpt');
+      } else if (qTab && qTab !== 'home') {
+        dpOpenHub(qTab);
+      } else {
+        dpRenderJlptStage();
+      }
+    } catch(e) {
+      dpRenderJlptStage();
+    }
     if (window.AppAuth && typeof window.AppAuth.onAuthStateChanged === 'function') {
       window.AppAuth.onAuthStateChanged(() => { dpSyncTeacherModeUI(); });
     }

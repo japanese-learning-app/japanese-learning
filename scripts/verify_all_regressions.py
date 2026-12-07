@@ -3056,6 +3056,49 @@ window.addEventListener('load', () => {
         ok("G48: ホームタブ(PCリボン＆モバイル下部バー)を『準備中』押下不可(disabled/pointer-events:none)へ統一・初期表示およびロゴクリックを『基礎』タブへ安全切替 (FIX-064) OK")
 
     # -----------------------------------------------------------------
+    # [G49] JLPT左上シンプル戻る統一・全35教材からレベル選択へ戻る導線・JLPT単語カード(N1〜N5)ヘッダー極限整理＆デフォルト英→日＆日→日バグ根治＆言語選択をシャッフル横配置 (FIX-065)
+    # -----------------------------------------------------------------
+    g49_issues = []
+    # 1. jlpt_practice.html: top-left back button, no cluttered right buttons, no in-card dxa-back-btn
+    for _tok49p in ('id="jlpt-top-back-btn"', 'function handleJlptTopBack()', 'from=jlpt_practice&method='):
+        if _tok49p not in _jp44_root:
+            g49_issues.append(f"jlpt_practice.html に '{_tok49p}' が欠落しています")
+    for _forb49p in ('class="dxa-back-btn"', 'ホームに戻る'):
+        if _forb49p in _jp44_root:
+            g49_issues.append(f"jlpt_practice.html に撤去済みボタン '{_forb49p}' が残存しています")
+    # 2. app.html: top-left back button above JLPT drill-down & query restoration
+    for _tok49a in ('id="dp-jlpt-top-back-btn"', 'window.dpJlptGoBack', 'from=app&method='):
+        if _tok49a not in _app46:
+            g49_issues.append(f"app.html に '{_tok49a}' が欠落しています")
+    # 3. All 5 JLPT N1-N5 vocab_cards: clean header (no ruby toggle / no badge / no vocab link), default en-to-ja, no 日→日, lang select next to shuffle
+    for _lv49 in ('n1', 'n2', 'n3', 'n4', 'n5'):
+        _vc49 = read_text(f'jlpt_{_lv49}_vocab_cards.html')
+        for _req49v in (
+            'id="jlptBackToLevelBtn"',
+            f"localStorage.getItem('jlpt_{_lv49}_card_direction_v2') || 'en-to-ja'",
+            "st.lang !== 'ja'",
+            "currentJlptLang !== 'ja'",
+            'id="jlptLangSelect"',
+            'function computeJlptReturnUrl(',
+        ):
+            if _req49v not in _vc49:
+                g49_issues.append(f"jlpt_{_lv49}_vocab_cards.html に '{_req49v}' が欠落しています")
+        for _forb49v in ('id="furiganaTogglePill"', 'id="btnStudyDirectionHeader"', 'unified-student-badge', '<option value="ja"'):
+            if _forb49v in _vc49:
+                g49_issues.append(f"jlpt_{_lv49}_vocab_cards.html に不要ヘッダー/ja選択肢 '{_forb49v}' が残存しています")
+    # 4. All 35 JLPT pages have Smart Back-to-Level-Selection helper
+    for _lv49 in ('n1', 'n2', 'n3', 'n4', 'n5'):
+        for _sfx49 in ('vocab_cards', 'grammar_textbook', 'vocab_quiz', 'grammar_quiz', 'reading', 'listening', 'mock'):
+            _f49 = f'jlpt_{_lv49}_{_sfx49}.html'
+            if 'function computeJlptReturnUrl(' not in read_text(_f49):
+                g49_issues.append(f"{_f49} にレベル選択戻りヘルパー computeJlptReturnUrl が欠落しています")
+                break
+    if g49_issues:
+        fail("G49: JLPT左上戻る統一・全35教材レベル選択戻り・N1〜N5単語FC整理＆デフォルト英→日＆日→日バグ根治 (FIX-065)", "; ".join(g49_issues[:5]))
+    else:
+        ok("G49: JLPT対策センター/app.html左上シンプル戻る統一・全35教材からレベル選択画面へ直帰・N1〜N5単語FCヘッダー極限整理(ルビボタン/不要ボタン撤去)・言語選択シャッフル横配置・デフォルト表=英語(en-to-ja)・日→日バグ完全根治 (FIX-065) OK")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------
