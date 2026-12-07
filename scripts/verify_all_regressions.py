@@ -3357,6 +3357,26 @@ window.addEventListener('load', () => {
         ok("G57: textbooks.html(+public/) Flashcards 2行レイアウト(1行目:薄い青楕円ピル#E6F2FAで数字のみ00/01＋2行目:単元名＆横→ワンタップボタン)完全適用 (FIX-073) OK")
 
     # -----------------------------------------------------------------
+    # [G58] JLPT N1〜N5単語カード言語プルダウン表示ラベル順＆root↔public完全一致保護 (FIX-074)
+    # -----------------------------------------------------------------
+    g58_issues = []
+    _exp_lbl58 = ['🌐 EN', 'Indonesia', '한국어', '廣東話', 'Español', 'ภาษาไทย', '简体中文', '繁體中文', 'Deutsch', 'Français', 'Tiếng Việt']
+    for _lv58 in ('n1', 'n2', 'n3', 'n4', 'n5'):
+        _vc58_r = read_text(f'jlpt_{_lv58}_vocab_cards.html')
+        _vc58_p = read_text(f'public/jlpt_{_lv58}_vocab_cards.html')
+        if _vc58_r != _vc58_p:
+            g58_issues.append(f"jlpt_{_lv58}_vocab_cards.html と public/ が不一致です")
+        _m58 = re.search(r'<select id="jlptLangSelect"[\s\S]*?</select>', _vc58_r)
+        if _m58:
+            _lbls58 = [x.strip() for x in re.findall(r'<option value="[^"]+">([^<]+)</option>', _m58.group(0))]
+            if _lbls58 != _exp_lbl58:
+                g58_issues.append(f"jlpt_{_lv58}_vocab_cards.html の言語ラベル順不一致 ({_lbls58})")
+    if g58_issues:
+        fail("G58: JLPT N1〜N5単語カード言語プルダウン表示ラベル順＆public同期保護 (FIX-074)", "; ".join(g58_issues[:5]))
+    else:
+        ok("G58: JLPT N1〜N5単語カード全5画面(+public/)の言語プルダウン表示ラベル順(🌐 EN先頭＋発音あいうえお順10言語)＆root↔public完全同期確認 OK (FIX-074)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

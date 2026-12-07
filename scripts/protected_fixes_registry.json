@@ -1,7 +1,7 @@
 {
   "version": "2026-12-07",
-  "min_protected_fixes": 73,
-  "min_regression_checks": 86,
+  "min_protected_fixes": 74,
+  "min_regression_checks": 87,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -442,6 +442,12 @@
       "category": "textbooks.html Flashcards 2行レイアウト刷新（1行目：薄い青の楕円ピルで数字のみ 00/01・2行目：単元ラベル＋横の→ボタン）",
       "requirement": "textbooks.html(+public/)のFlashcards表示を2行構造(.fc-stack)へ刷新し、1行目に「#」を除いた数字のみ(00, 01等)を薄い青の楕円ピル(.fc-num-pill / background:#E6F2FA / border-radius:999px)で並べ、2行目に単元ラベル(.fc-label-text：授業単語・基本フレーズ等)とすぐ横の→ワンタップ遷移ボタン(.fc-go-btn)を配置すること",
       "automated_check": "verify_all_regressions.py:G57"
+    },
+    {
+      "id": "FIX-074",
+      "category": "JLPT N1〜N5単語カード言語プルダウン表示ラベル順（英語先頭＋発音あいうえお順）＆root↔public完全同期保護",
+      "requirement": "jlpt_n1〜n5_vocab_cards.html(+public/)全5画面の言語選択プルダウン(#jlptLangSelect)の表示ラベル順が ['🌐 EN', 'Indonesia', '한국어', '廣東話', 'Español', 'ภาษาไทย', '简体中文', '繁體中文', 'Deutsch', 'Français', 'Tiếng Việt'] と100%一致し、root↔publicがバイト単位で完全同期されていることを自動保護すること",
+      "automated_check": "verify_all_regressions.py:G58"
     }
   ]
 }
