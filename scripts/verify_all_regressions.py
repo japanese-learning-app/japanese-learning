@@ -3219,6 +3219,35 @@ window.addEventListener('load', () => {
         ok("G51: N5会話順再編(#16–18基本動詞①②+する動詞→#19頻度・期間→#20–22基本動詞③④⑤→#23あいづち→#24–33形容詞・生活)＋index.html?section=XX全フォルダ自動解決＋textbooks.html FC表記完全撤去＆全#XXワンタップ起動リンク連動 (FIX-067) OK")
 
     # -----------------------------------------------------------------
+    # [G52] JLPT戻り時の一瞬ホームちらつき(FOUC)完全ゼロ化（headプリルートガード・同期即描画・10重DB defer化・replaceState同期・btn-modeタイポ修正） (FIX-068)
+    # -----------------------------------------------------------------
+    g52_issues = []
+    for _tok52a in (
+        'html.dp-pre-route',
+        'function dpBootstrapInitialRoute()',
+        'dpBootstrapInitialRoute();',
+        "history.replaceState(null, '', 'app.html?tab=jlpt&method='",
+    ):
+        if _tok52a not in _app46:
+            g52_issues.append(f"app.html にゼロちらつき直帰仕様 '{_tok52a}' が欠落しています")
+    for _tok52p in (
+        'html.jlpt-pre-route',
+        'function initJlptHubRouteSync()',
+        'initJlptHubRouteSync();',
+        'database/jlpt_n1_grammar_quiz_data.js" defer>',
+        'database/jlpt_n5_vocab_quiz_data.js" defer>',
+        "document.getElementById('btn-mode-level')?.classList.add('active')",
+    ):
+        if _tok52p not in _jp44_root:
+            g52_issues.append(f"jlpt_practice.html にゼロちらつき直帰仕様 '{_tok52p}' が欠落しています")
+    if 'mode-btn-method' in _jp44_root or 'mode-btn-level' in _jp44_root:
+        g52_issues.append("jlpt_practice.html に旧IDタイポ(mode-btn-*)が残存しています")
+    if g52_issues:
+        fail("G52: JLPTレベル選択戻り時の一瞬ホームちらつき完全ゼロ化 (FIX-068)", "; ".join(g52_issues[:5]))
+    else:
+        ok("G52: app.html & jlpt_practice.html JLPTレベル選択戻り時の一瞬ホームちらつき(FOUC)完全ゼロ化（headプリルート隠蔽・同期即描画・重DB10本defer化・history.replaceState同期・btn-modeタイポ修正） (FIX-068) OK")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

@@ -5,6 +5,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>JLPT 実戦練習センター — 日本語能力試験 N5〜N1 対策道場</title>
+<style>
+  html.jlpt-pre-route #sections-view { visibility: hidden !important; }
+</style>
+<script>
+  (function(){
+    try {
+      var sp = new URLSearchParams(window.location.search);
+      if (sp.get('method') || sp.get('mode')) {
+        document.documentElement.classList.add('jlpt-pre-route');
+        setTimeout(function(){ document.documentElement.classList.remove('jlpt-pre-route'); }, 2000);
+      }
+    } catch(e) {}
+  })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -2770,17 +2784,17 @@
 <script src="user_progress.js?v=20261206_1613"></script>
 <script src="database/jlpt_vocab_all.js" async fetchpriority="low"></script>
 <!-- All 5 Levels Clean Audited Grammar Quiz Data (3,175 Qs) -->
-<script src="database/jlpt_n1_grammar_quiz_data.js"></script>
-<script src="database/jlpt_n2_grammar_quiz_data.js"></script>
-<script src="database/jlpt_n3_grammar_quiz_data.js"></script>
-<script src="database/jlpt_n4_grammar_quiz_data.js"></script>
-<script src="database/jlpt_n5_grammar_quiz_data.js"></script>
+<script src="database/jlpt_n1_grammar_quiz_data.js" defer></script>
+<script src="database/jlpt_n2_grammar_quiz_data.js" defer></script>
+<script src="database/jlpt_n3_grammar_quiz_data.js" defer></script>
+<script src="database/jlpt_n4_grammar_quiz_data.js" defer></script>
+<script src="database/jlpt_n5_grammar_quiz_data.js" defer></script>
 <!-- All 5 Levels Clean Audited Vocab Quiz Data (2,632 Qs) -->
-<script src="database/jlpt_n1_vocab_quiz_data.js"></script>
-<script src="database/jlpt_n2_vocab_quiz_data.js"></script>
-<script src="database/jlpt_n3_vocab_quiz_data.js"></script>
-<script src="database/jlpt_n4_vocab_quiz_data.js"></script>
-<script src="database/jlpt_n5_vocab_quiz_data.js"></script>
+<script src="database/jlpt_n1_vocab_quiz_data.js" defer></script>
+<script src="database/jlpt_n2_vocab_quiz_data.js" defer></script>
+<script src="database/jlpt_n3_vocab_quiz_data.js" defer></script>
+<script src="database/jlpt_n4_vocab_quiz_data.js" defer></script>
+<script src="database/jlpt_n5_vocab_quiz_data.js" defer></script>
 <script src="database/jlpt_similar_grammar_dict.js" defer></script>
 <script src="database/jlpt_explanation_translator.js" defer></script>
 <script src="database/jlpt_option_helper.js" defer></script>
@@ -3211,12 +3225,14 @@
     const bl = document.getElementById('btn-mode-level');
     if (bm) bm.classList.toggle('active', mode === 'method');
     if (bl) bl.classList.toggle('active', mode === 'level');
+    try { history.replaceState(null, '', mode === 'level' ? 'jlpt_practice.html?mode=level' : 'jlpt_practice.html'); } catch(e) {}
     renderJlptHubStage();
   }
 
   function openJlptMethod(methodId) {
     jlptHubMode = 'method';
     jlptSelectedMethod = methodId;
+    try { history.replaceState(null, '', 'jlpt_practice.html?method=' + encodeURIComponent(methodId)); } catch(e) {}
     renderJlptHubStage();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -3225,6 +3241,7 @@
     currentLevel = lvl;
     recordLastJlptLevel(lvl);
     jlptSelectedLevel = lvl;
+    try { history.replaceState(null, '', 'jlpt_practice.html?mode=level&level=' + encodeURIComponent(lvl)); } catch(e) {}
     renderJlptHubStage();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -4867,12 +4884,7 @@
     }
   });
 
-  window.addEventListener('DOMContentLoaded', () => {
-    if (window.AppAuth) {
-      window.AppAuth.onAuthStateChanged(user => {
-        updateAuthHeaderUI(user);
-      });
-    }
+  function initJlptHubRouteSync() {
     try {
       const params = new URLSearchParams(window.location.search);
       const qMode = (params.get('mode') || '').toLowerCase();
@@ -4885,15 +4897,30 @@
       if (qMethod && JLPT_METHODS_META.some(m => m.id === qMethod)) {
         jlptHubMode = 'method';
         jlptSelectedMethod = qMethod;
+        document.getElementById('btn-mode-method')?.classList.add('active');
+        document.getElementById('btn-mode-level')?.classList.remove('active');
       } else if (qMode === 'level') {
         jlptHubMode = 'level';
         jlptSelectedLevel = (qLvl && LEVEL_INFO[qLvl]) ? qLvl : null;
-        document.getElementById('mode-btn-method')?.classList.remove('active');
-        document.getElementById('mode-btn-level')?.classList.add('active');
+        document.getElementById('btn-mode-method')?.classList.remove('active');
+        document.getElementById('btn-mode-level')?.classList.add('active');
       }
     } catch(e) {}
     updateJlptCountdown();
     renderJlptHubStage();
+    document.documentElement.classList.remove('jlpt-pre-route');
+  }
+
+  // Render exact route IMMEDIATELY (synchronously before defer DB scripts finish) to prevent ANY flash of JLPT home!
+  initJlptHubRouteSync();
+
+  window.addEventListener('DOMContentLoaded', () => {
+    if (window.AppAuth) {
+      window.AppAuth.onAuthStateChanged(user => {
+        updateAuthHeaderUI(user);
+      });
+    }
+    document.documentElement.classList.remove('jlpt-pre-route');
     updateBanner(); updateCardLinks();
     checkGrammarResumeButton();
     updateLanguagePillButtons();

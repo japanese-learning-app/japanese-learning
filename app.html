@@ -8,6 +8,22 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
+<style>
+  html.dp-pre-route .dp-stage,
+  html.dp-pre-route .dp-ribbon-wrap,
+  html.dp-pre-route .dp-mob-bottom-nav { visibility: hidden !important; }
+</style>
+<script>
+  (function(){
+    try {
+      var sp = new URLSearchParams(window.location.search);
+      if (sp.get('tab') || sp.get('method') || sp.get('mode')) {
+        document.documentElement.classList.add('dp-pre-route');
+        setTimeout(function(){ document.documentElement.classList.remove('dp-pre-route'); }, 2000);
+      }
+    } catch(e) {}
+  })();
+</script>
 <script>
   // ---- 🛡️ Global Crash Protection & Diagnostics ----
   window.addEventListener('error', function(e) {
@@ -5294,6 +5310,26 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
     <span data-dp-i18n="tabMypage">マイページ</span>
   </button>
 </nav>
+<script>
+(function(){
+  try {
+    var sp = new URLSearchParams(window.location.search);
+    var qTab = (sp.get('tab') || '').toLowerCase();
+    var qMethod = (sp.get('method') || '').toLowerCase();
+    var target = qMethod ? 'jlpt' : (qTab && qTab !== 'home' ? qTab : '');
+    if (target) {
+      ['home','basics','practice','jlpt','media','mypage'].forEach(function(k){
+        var p = document.getElementById('dp-panel-' + k);
+        if (p) p.classList.toggle('is-active', k === target);
+        var r = document.getElementById('dp-rib-' + k);
+        if (r) r.classList.toggle('is-active', k === target);
+        var m = document.getElementById('dp-mob-' + k);
+        if (m) m.classList.toggle('is-active', k === target);
+      });
+    }
+  } catch(e) {}
+})();
+</script>
 
 <!-- ================= MODALS ================= -->
 
@@ -6520,15 +6556,15 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
-<script src="database/class_vocab_data.js?v=20261208_0024"></script>
-<script src="database/jlpt_vocab_all.js?v=20261208_0024" async fetchpriority="low"></script>
-<script src="database/modern_slang_data.js?v=20261208_0024"></script>
-<script src="database/dictionary_data.js?v=20261208_0024" async fetchpriority="low"></script>
-<script src="js/smart_dictionary.js?v=20261208_0024"></script>
-<script src="js/data.js?v=20261208_0024"></script>
-<script src="auth.js?v=20261208_0024"></script>
-<script src="user_progress.js?v=20261208_0024"></script>
-<script src="js/lesson_hub.js?v=20261208_0024"></script>
+<script src="database/class_vocab_data.js?v=20261208_0206"></script>
+<script src="database/jlpt_vocab_all.js?v=20261208_0206" async fetchpriority="low"></script>
+<script src="database/modern_slang_data.js?v=20261208_0206"></script>
+<script src="database/dictionary_data.js?v=20261208_0206" async fetchpriority="low"></script>
+<script src="js/smart_dictionary.js?v=20261208_0206"></script>
+<script src="js/data.js?v=20261208_0206"></script>
+<script src="auth.js?v=20261208_0206"></script>
+<script src="user_progress.js?v=20261208_0206"></script>
+<script src="js/lesson_hub.js?v=20261208_0206"></script>
 
 <script src="database/kanji_practice_sheets_data.js"></script>
 <script src="database/kanji_writing_quiz_data.js"></script>
@@ -18664,6 +18700,8 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     dpStopHomeCarousel();
     if (hub === 'jlpt') {
       dpRenderJlptStage();
+    } else if (window.location.search && (window.location.search.includes('method=') || window.location.search.includes('tab=jlpt'))) {
+      try { history.replaceState(null, '', 'app.html'); } catch(e) {}
     }
     if (hub === 'teacher_students') {
       dpRenderTeacherStudentsPanel();
@@ -19022,9 +19060,23 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       label: `${next.getFullYear()}年${next.getMonth() + 1}月${next.getDate()}日`
     };
   }
-  window.dpSetJlptMode = function(mode) { dpJlptMode = mode; dpJlptMethod = null; dpJlptLevel = null; dpRenderJlptStage(); };
-  window.dpPickJlptMethod = function(id) { dpJlptMethod = id; dpRenderJlptStage(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
-  window.dpPickJlptLevel = function(lv) { dpJlptLevel = lv; dpRenderJlptStage(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  window.dpSetJlptMode = function(mode) {
+    dpJlptMode = mode; dpJlptMethod = null; dpJlptLevel = null;
+    try { history.replaceState(null, '', mode === 'level' ? 'app.html?tab=jlpt&mode=level' : 'app.html?tab=jlpt'); } catch(e) {}
+    dpRenderJlptStage();
+  };
+  window.dpPickJlptMethod = function(id) {
+    dpJlptMode = 'method'; dpJlptMethod = id; dpJlptLevel = null;
+    try { history.replaceState(null, '', 'app.html?tab=jlpt&method=' + encodeURIComponent(id)); } catch(e) {}
+    dpRenderJlptStage();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+  window.dpPickJlptLevel = function(lv) {
+    dpJlptMode = 'level'; dpJlptLevel = lv; dpJlptMethod = null;
+    try { history.replaceState(null, '', 'app.html?tab=jlpt&mode=level&level=' + encodeURIComponent(lv)); } catch(e) {}
+    dpRenderJlptStage();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   function dpRenderJlptPattern3(methodObj) {
     let lastLv = '';
@@ -19182,7 +19234,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     el.innerHTML = head + body + footerLinks;
   }
 
-  document.addEventListener('DOMContentLoaded', () => {
+  function dpBootstrapInitialRoute() {
     dpSyncTeacherModeUI();
     try {
       const sp = new URLSearchParams(window.location.search);
@@ -19208,6 +19260,15 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     } catch(e) {
       dpRenderJlptStage();
     }
+    document.documentElement.classList.remove('dp-pre-route');
+  }
+
+  // Run immediately (synchronously before first paint completes) to eliminate ANY flash of Basics/JLPT home!
+  dpBootstrapInitialRoute();
+
+  document.addEventListener('DOMContentLoaded', () => {
+    dpSyncTeacherModeUI();
+    document.documentElement.classList.remove('dp-pre-route');
     if (window.AppAuth && typeof window.AppAuth.onAuthStateChanged === 'function') {
       window.AppAuth.onAuthStateChanged(() => { dpSyncTeacherModeUI(); });
     }

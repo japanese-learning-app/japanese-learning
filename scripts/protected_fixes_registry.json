@@ -1,7 +1,7 @@
 {
   "version": "2026-12-07",
-  "min_protected_fixes": 67,
-  "min_regression_checks": 80,
+  "min_protected_fixes": 68,
+  "min_regression_checks": 81,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -406,6 +406,12 @@
       "category": "N5フラッシュカード会話連動順再編(#16–18基本動詞①②+する→#19頻度・期間→#20–22基本動詞③④⑤→#23あいづち→#24–33形容詞・生活)＆textbooks.html FC表記撤去＆全#XXワンタップ直接起動リンク化",
       "requirement": "①N5フラッシュカード(#11〜#33)を既存カードID(card_0001〜card_2217)無傷のまま会話練習に最適な順（#15食べ物・飲み物 → #16–18基本動詞①②・する動詞 → #19頻度・期間 → #20–22基本動詞③④⑤ → #23あいづち・接続詞［Folder 2: N5 時間・基本動詞 11–23］ → #24–33形容詞・生活［Folder 3: N5 形容詞・生活 24–33］ → #34–53動詞活用20単元）へ再編し、js/data.js・js/app.js(フォルダ定義・カタログ・11言語訳)およびpublic/を完全同期すること。②js/app.jsのURLクエリ?section=XX起動時にfolder_1固定だったバグを修正し、secInfo.folder_idから全7フォルダ・全97単元を1タップで確実に直接起動できるようにすること。③textbooks.html(+public/)の全15ステージ・全78レッスンの番号を完全同期するとともに不要な『FC 』表記を全撤去し、renderFcLinksHtml()と.fc-jump-linkによりステージ帯・レッスンカード・一覧表・詳細ドロワー(生徒/先生両方)のすべての#XXからindex.html?section=XXへ1タップ遷移できる状態を維持すること",
       "automated_check": "verify_all_regressions.py:G51"
+    },
+    {
+      "id": "FIX-068",
+      "category": "JLPTレベル選択戻り時の一瞬ホームちらつき(FOUC)完全ゼロ化（headプリルートガード・同期即描画・重DB10本defer化・URL状態同期）",
+      "requirement": "①app.html(＋public/＆📱ミラー)の<head>にプリルート隠蔽(html.dp-pre-route)と</nav>直後の同期タブ切替およびdpBootstrapInitialRoute()同期即描画を実装し、Firebase読込待ちによる基礎タブ/JLPTホームの一瞬ちらつきを0msに根治すること。②jlpt_practice.html(＋public/)の<head>にプリルート隠蔽(html.jlpt-pre-route)を追加し、重いN1〜N5問題DB10本をdefer化してinitJlptHubRouteSync()を同期即描画させ、btn-mode-method/btn-mode-levelのIDタイポも修正すること。③両画面でmethod/level選択時にhistory.replaceStateでURLを同期し、戻るボタンでもブラウザスワイプ戻りでも一瞬のちらつきなく直接レベル選択画面へ戻る状態を維持すること",
+      "automated_check": "verify_all_regressions.py:G52"
     }
   ]
 }
