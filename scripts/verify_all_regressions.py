@@ -3209,7 +3209,7 @@ window.addEventListener('load', () => {
     for _tb51_lbl, _tb51_src in (('textbooks.html', read_text('textbooks.html')), ('public/textbooks.html', read_text('public/textbooks.html'))):
         if re.search(r'\bFC\s+#\d+', _tb51_src):
             g51_issues.append(f"{_tb51_lbl} に不要な 'FC #XX' 表記が残存しています")
-        for _tok51 in ('function renderFcLinksHtml(', '.fc-jump-link', 'index.html?section=${n}', '"fc": "#09–#23"', '"fc": "#24–#31"', '"fc": "#32–#33, #39–#43"'):
+        for _tok51 in ('function renderFcLinksHtml(', '.fc-jump-link', 'index.html?section=${n1}', '"fc": "#09–#23"', '"fc": "#24–#31"', '"fc": "#32–#33, #39–#43"'):
             if _tok51 not in _tb51_src:
                 g51_issues.append(f"{_tb51_lbl} に必須連動コード/番号 '{_tok51}' が欠落しています")
                 break
@@ -3246,6 +3246,25 @@ window.addEventListener('load', () => {
         fail("G52: JLPTレベル選択戻り時の一瞬ホームちらつき完全ゼロ化 (FIX-068)", "; ".join(g52_issues[:5]))
     else:
         ok("G52: app.html & jlpt_practice.html JLPTレベル選択戻り時の一瞬ホームちらつき(FOUC)完全ゼロ化（headプリルート隠蔽・同期即描画・重DB10本defer化・history.replaceState同期・btn-modeタイポ修正） (FIX-068) OK")
+
+    # -----------------------------------------------------------------
+    # [G53] textbooks.html一覧表(78)のStage縦1セル結合・7列再編・Lesson下→Open・Flashcards黄色蛍光ペン下線風＋横→ボタン (FIX-069)
+    # -----------------------------------------------------------------
+    g53_issues = []
+    for _tb53_lbl, _tb53_src in (('textbooks.html', read_text('textbooks.html')), ('public/textbooks.html', read_text('public/textbooks.html'))):
+        if '<th id="th-act">' in _tb53_src:
+            g53_issues.append(f"{_tb53_lbl} に廃止済みの Action/Open 列が残存しています")
+        _exp_thead53 = '<th>Stage</th>\n          <th>Lesson</th>\n          <th id="th-prog">Progress</th>\n          <th id="th-theme">Grammar Topic</th>\n          <th id="th-fc">Flashcards</th>\n          <th id="th-pdf">PDF</th>\n          <th id="th-japan">What you can say in Japan</th>'
+        if _exp_thead53 not in _tb53_src:
+            g53_issues.append(f"{_tb53_lbl} の一覧表7列順が指定通りではありません")
+        for _tok53 in ('rowspan="${matched.length}" class="stage-merged-cell"', 'class="lesson-open-arrow"', 'linear-gradient(transparent 62%, #FEF08A 62%)', 'class="fc-go-btn"'):
+            if _tok53 not in _tb53_src:
+                g53_issues.append(f"{_tb53_lbl} に必須UI '{_tok53}' が欠落しています")
+                break
+    if g53_issues:
+        fail("G53: textbooks.html一覧表Stage結合・7列再編・Lesson下→Open・Flashcards黄色蛍光ペン下線＋横→ボタン (FIX-069)", "; ".join(g53_issues[:5]))
+    else:
+        ok("G53: textbooks.html(+public/)一覧表(78) Stage縦1セル結合(15ステージ・上揃え)＋7列再編(Open列削除＆Lesson下→Open)＋Flashcards黄色蛍光ペン下線風(番号無着色)＆横→ワンタップボタン (FIX-069) OK")
 
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)

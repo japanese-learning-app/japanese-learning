@@ -1,7 +1,7 @@
 {
   "version": "2026-12-07",
-  "min_protected_fixes": 68,
-  "min_regression_checks": 81,
+  "min_protected_fixes": 69,
+  "min_regression_checks": 82,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -412,6 +412,12 @@
       "category": "JLPTレベル選択戻り時の一瞬ホームちらつき(FOUC)完全ゼロ化（headプリルートガード・同期即描画・重DB10本defer化・URL状態同期）",
       "requirement": "①app.html(＋public/＆📱ミラー)の<head>にプリルート隠蔽(html.dp-pre-route)と</nav>直後の同期タブ切替およびdpBootstrapInitialRoute()同期即描画を実装し、Firebase読込待ちによる基礎タブ/JLPTホームの一瞬ちらつきを0msに根治すること。②jlpt_practice.html(＋public/)の<head>にプリルート隠蔽(html.jlpt-pre-route)を追加し、重いN1〜N5問題DB10本をdefer化してinitJlptHubRouteSync()を同期即描画させ、btn-mode-method/btn-mode-levelのIDタイポも修正すること。③両画面でmethod/level選択時にhistory.replaceStateでURLを同期し、戻るボタンでもブラウザスワイプ戻りでも一瞬のちらつきなく直接レベル選択画面へ戻る状態を維持すること",
       "automated_check": "verify_all_regressions.py:G52"
+    },
+    {
+      "id": "FIX-069",
+      "category": "textbooks.html一覧表(78)のStage縦1セル結合・7列再編(Open列削除＆Lesson下→Open)・Flashcards黄色蛍光ペン下線風＋横→ボタン刷新",
+      "requirement": "①textbooks.html(+public/)のレッスン一覧表(78)のStage列を各ステージ1セル縦結合(rowspan・上揃え.stage-merged-cell)にして1番上だけ表示し文字重複を解消すること。②表の列順を Stage / Lesson / Progress / Grammar Topic / Flashcards / PDF / What you can say in Japan の7列へ整理し、右端のOpen/Action列を削除してLesson番号の下にシンプルな→ボタン(.lesson-open-arrow)で開けるようにすること。③Flashcards番号の色付きピルを廃止し、番号自体は通常濃い文字＋黄色蛍光ペン下線風(linear-gradient transparent 62%, #FEF08A 62%)にしてすぐ横に→ボタン(.fc-go-btn)で該当単元へワンタップ遷移できるデザインへ統一すること",
+      "automated_check": "verify_all_regressions.py:G53"
     }
   ]
 }

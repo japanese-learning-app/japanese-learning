@@ -733,25 +733,51 @@
     padding-top: 10px;
     border-top: 1px dashed var(--border-light);
   }
-  .fc-jump-link {
+  .fc-hl-group {
       display: inline-flex;
       align-items: center;
-      padding: 1px 6px;
-      margin: 0 1px;
-      border-radius: 999px;
-      background: #EBF7F9;
-      color: var(--primary);
-      font-weight: 800;
+      gap: 2px;
+      white-space: nowrap;
+    }
+    .fc-jump-link {
+      display: inline;
+      padding: 0 2px 1px;
+      color: var(--text-dark);
+      font-weight: 700;
       text-decoration: none;
-      border: 1px solid #C6E6EC;
-      transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.12s;
+      background: linear-gradient(transparent 62%, #FEF08A 62%);
+      border-radius: 2px;
+      border: none;
+      transition: background 0.15s;
       cursor: pointer;
     }
     .fc-jump-link:hover {
+      background: linear-gradient(transparent 42%, #FDE047 42%);
+    }
+    .fc-go-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: 3px;
+      margin-right: 3px;
+      padding: 0 6px;
+      height: 19px;
+      border-radius: 999px;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #475569;
+      font-size: 0.72rem;
+      font-weight: 800;
+      line-height: 1;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.12s;
+    }
+    .fc-go-btn:hover {
       background: var(--primary);
       color: #FFFFFF;
       border-color: var(--primary);
-      transform: translateY(-1px);
+      transform: translateX(1px);
     }
     .lc-fc { font-size: 0.76rem; font-weight: 700; color: var(--text-muted); }
   .lc-actions { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -799,6 +825,58 @@
   th, td { padding: 11px 14px; border-bottom: 1px solid var(--border-light); text-align: left; vertical-align: top; }
   th { background: var(--hero-dark); color: #FFFFFF; font-weight: 700; white-space: nowrap; }
   tr:hover td { background: var(--accent-soft); cursor: pointer; }
+  td.stage-merged-cell {
+    white-space: nowrap;
+    font-weight: 800;
+    color: var(--primary);
+    vertical-align: top;
+    background: #FAFBFD;
+    border-right: 1px solid var(--border-light);
+    padding-top: 13px;
+  }
+  tr:hover td.stage-merged-cell { background: #FAFBFD; cursor: default; }
+  tr.stage-group-start td { border-top: 2px solid #D5DDE8; }
+  td.lesson-num-cell { white-space: nowrap; }
+  .lesson-num-label { font-weight: 700; color: var(--text-dark); line-height: 1.3; }
+  .lesson-open-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 5px;
+    padding: 1px 10px;
+    border-radius: 999px;
+    border: 1px solid #CBD5E1;
+    background: #FFFFFF;
+    color: var(--primary);
+    font-size: 0.8rem;
+    font-weight: 800;
+    line-height: 1.35;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.12s;
+  }
+  .lesson-open-arrow:hover {
+    background: var(--primary);
+    color: #FFFFFF;
+    border-color: var(--primary);
+    transform: translateX(2px);
+  }
+  .lesson-open-arrow.is-draft {
+    color: #64748B;
+    border-color: #E2E8F0;
+    background: #F8FAFC;
+  }
+  .lesson-open-arrow.is-draft:hover {
+    background: #475569;
+    color: #FFFFFF;
+    border-color: #475569;
+  }
+  td.fc-table-cell {
+    color: var(--text-dark);
+    font-weight: 500;
+    line-height: 1.65;
+    min-width: 175px;
+  }
 
   /* 右スライド教案ドロワー */
   .backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.36); z-index: 60; display: none; }
@@ -1155,12 +1233,11 @@
         <tr>
           <th>Stage</th>
           <th>Lesson</th>
-          <th id="th-theme">Grammar Topic</th>
           <th id="th-prog">Progress</th>
-          <th id="th-japan">What you can say in Japan</th>
+          <th id="th-theme">Grammar Topic</th>
           <th id="th-fc">Flashcards</th>
           <th id="th-pdf">PDF</th>
-          <th id="th-act">Action</th>
+          <th id="th-japan">What you can say in Japan</th>
         </tr>
       </thead>
       <tbody id="syllabus-tbody"></tbody>
@@ -3966,7 +4043,7 @@ function render() {
   document.getElementById('th-japan').textContent = u.thJapan;
   document.getElementById('th-fc').textContent = u.thFc;
   document.getElementById('th-pdf').textContent = u.thPdf || 'PDF';
-  document.getElementById('th-act').textContent = u.thAct;
+  const _thActEl = document.getElementById('th-act'); if (_thActEl) _thActEl.textContent = u.thAct;
   document.getElementById('ui-drawer-close').textContent = u.close;
 
   const q = (document.getElementById('search-input').value || '').trim().toLowerCase();
@@ -3986,36 +4063,50 @@ function render() {
     document.getElementById('lpb-pct').textContent = pctAll + '%';
 
     let rows = '';
+    let renderedStageCount = 0;
     STAGES.forEach(s => {
-      s.lessons.forEach(l => {
+      const matched = s.lessons.filter(l => {
+        if (!q) return true;
         const hay = `${s.code} ${tObj(s.name,'ja')} ${tObj(s.name,'en')} ${l.num} ${tObj(l.title,'ja')} ${tObj(l.title,'en')} ${tObj(l.japan,'ja')} ${tObj(l.japan,'en')} ${l.fc}`.toLowerCase();
-        if (q && !hay.includes(q)) return;
+        return hay.includes(q);
+      });
+      if (!matched.length) return;
+      const isStageStart = renderedStageCount > 0;
+      renderedStageCount++;
+      matched.forEach((l, lIdx) => {
         const done = isDone(l.id);
         const progCls = done ? 'done' : (l.next ? 'next' : '');
         const progTxt = done ? u.done : (l.next ? u.nextTag : (u.notStarted || 'Not started'));
+        const rowCls = (lIdx === 0 && isStageStart) ? ' class="stage-group-start"' : '';
+        const stageCell = (lIdx === 0)
+          ? `<td rowspan="${matched.length}" class="stage-merged-cell" onclick="event.stopPropagation()">${s.code}</td>`
+          : '';
+        const openArrow = l.file
+          ? `<a class="lesson-open-arrow" href="${lessonHref(l.file)}" onclick="event.stopPropagation()" title="${escChw(u.openLesson)}" aria-label="${escChw(u.openLesson)}">→</a>`
+          : `<button class="lesson-open-arrow is-draft" onclick="event.stopPropagation(); openDrawer('${l.id}')" title="${escChw(u.draftBtn)}" aria-label="${escChw(u.draftBtn)}">→</button>`;
         rows += `
-          <tr onclick="${l.file ? `window.location.href='${lessonHref(l.file)}'` : `openDrawer('${l.id}')`}">
-            <td style="white-space:nowrap; font-weight:800; color:var(--primary);">${s.code}</td>
-            <td style="white-space:nowrap; font-weight:700;">${l.num}</td>
-            <td><strong>${tObj(l.title, state.lang)}</strong></td>
+          <tr${rowCls} onclick="${l.file ? `window.location.href='${lessonHref(l.file)}'` : `openDrawer('${l.id}')`}">
+            ${stageCell}
+            <td class="lesson-num-cell">
+              <div class="lesson-num-label">${l.num}</div>
+              ${openArrow}
+            </td>
             <td style="white-space:nowrap;">
               <button class="prog-btn ${progCls}" onclick="event.stopPropagation(); toggleDone('${l.id}')">${progTxt}</button>
             </td>
-            <td>${tObj(l.japan, state.lang)}</td>
-            <td style="white-space:nowrap; color:var(--primary); font-weight:700;">${renderFcLinksHtml(l.fc)}</td>
+            <td><strong>${tObj(l.title, state.lang)}</strong></td>
+            <td class="fc-table-cell">${renderFcLinksHtml(l.fc)}</td>
             <td style="white-space:nowrap;">
               ${l.file
                 ? `<a class="btn-pdf-dl" href="${lessonHref(l.file, true)}" target="_blank" onclick="event.stopPropagation()">${u.pdfDl || 'PDF ↓'}</a>`
                 : `<span class="pdf-soon">${u.pdfSoon || 'Soon'}</span>`}
             </td>
-            <td style="white-space:nowrap;">
-              ${l.file ? `<a class="btn-open-lesson" href="${lessonHref(l.file)}" onclick="event.stopPropagation()">${u.openLesson}</a>` : `<button class="btn-open-lesson draft" onclick="event.stopPropagation(); openDrawer('${l.id}')">${u.draftBtn}</button>`}
-            </td>
+            <td>${tObj(l.japan, state.lang)}</td>
           </tr>
         `;
       });
     });
-    document.getElementById('syllabus-tbody').innerHTML = rows || '<tr><td colspan="8" style="text-align:center; padding:24px;">No matching lessons found.</td></tr>';
+    document.getElementById('syllabus-tbody').innerHTML = rows || '<tr><td colspan="7" style="text-align:center; padding:24px;">No matching lessons found.</td></tr>';
     return;
   }
 
@@ -4098,9 +4189,13 @@ function render() {
 
 function renderFcLinksHtml(fcText) {
   const safe = escChw(String(fcText || '').replace(/^FC\s+/, ''));
-  return safe.replace(/#(\d+)/g, (_, numStr) => {
-    const n = parseInt(numStr, 10);
-    return `<a class="fc-jump-link" href="index.html?section=${n}" onclick="event.stopPropagation()" title="フラッシュカード #${numStr} を開く">#${numStr}</a>`;
+  return safe.replace(/#(\d+)(?:([–\-~〜])#(\d+))?/g, (_, n1Str, sep, n2Str) => {
+    const n1 = parseInt(n1Str, 10);
+    if (sep && n2Str) {
+      const n2 = parseInt(n2Str, 10);
+      return `<span class="fc-hl-group"><a class="fc-jump-link" href="index.html?section=${n1}" onclick="event.stopPropagation()" title="フラッシュカード #${n1Str} を開く">#${n1Str}</a>${sep}<a class="fc-jump-link" href="index.html?section=${n2}" onclick="event.stopPropagation()" title="フラッシュカード #${n2Str} を開く">#${n2Str}</a><a class="fc-go-btn" href="index.html?section=${n1}" onclick="event.stopPropagation()" title="フラッシュカード #${n1Str} を開く">→</a></span>`;
+    }
+    return `<span class="fc-hl-group"><a class="fc-jump-link" href="index.html?section=${n1}" onclick="event.stopPropagation()" title="フラッシュカード #${n1Str} を開く">#${n1Str}</a><a class="fc-go-btn" href="index.html?section=${n1}" onclick="event.stopPropagation()" title="フラッシュカード #${n1Str} を開く">→</a></span>`;
   });
 }
 function escChw(s) {
@@ -4203,7 +4298,7 @@ function renderDrawer(lid) {
         </div>
         <div style="background:#FFFFFF; border:1px solid var(--border-light); border-radius:8px; padding:10px 12px; font-size:0.88rem; font-weight:600;">${lesson.q[state.persona]}</div>
       </div>
-      <div class="d-card"><div class="d-title">4. 連動フラッシュカード（ワンタップで開く）</div><div style="font-size:0.88rem; font-weight:700; color:var(--primary); line-height:1.9;">${renderFcLinksHtml(lesson.fc)}</div></div>
+      <div class="d-card"><div class="d-title">4. 連動フラッシュカード（ワンタップで開く）</div><div style="font-size:0.88rem; font-weight:700; color:var(--text-dark); line-height:1.9;">${renderFcLinksHtml(lesson.fc)}</div></div>
       <div class="d-card">
         <div class="d-title">5. タイムライン（${state.duration}分版）</div>
         ${tl.map(([m,t]) => `<div class="tl-row"><span class="tl-min">${m}</span><span>${t}</span></div>`).join('')}
@@ -4222,7 +4317,7 @@ function renderDrawer(lid) {
         <button class="btn-sub" onclick="closeDrawer(); openSettings();" style="font-size:0.74rem; padding:4px 10px;">${sI18n.btn} ✎</button>
       </div>
       <div class="d-card"><div class="d-title">${u.keyPattern || 'Key Pattern'}</div><div class="board-pre">${lesson.board}</div></div>
-      <div class="d-card"><div class="d-title">${u.linkedFc}</div><div style="font-size:0.88rem; font-weight:700; color:var(--primary); line-height:1.9;">${renderFcLinksHtml(lesson.fc)}</div></div>
+      <div class="d-card"><div class="d-title">${u.linkedFc}</div><div style="font-size:0.88rem; font-weight:700; color:var(--text-dark); line-height:1.9;">${renderFcLinksHtml(lesson.fc)}</div></div>
     `;
   }
   document.getElementById('drawer-body').innerHTML = body;
