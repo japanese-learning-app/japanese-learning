@@ -2963,6 +2963,44 @@ window.addEventListener('load', () => {
         ok("G45: JLPTトップ画面 design-preview1完全準拠（白カウントダウンカード・勉強方法から選ぶ・極限シンプル1行カード・瞬間スピーキング準備中・開いた先のみ案3 N1〜N5パステル5色） (FIX-061) OK")
 
     # -----------------------------------------------------------------
+    # [G46] app.html 総合ポータルを design-preview1 一般6タブ専用デザインへ刷新（ログイン前LP・共有生徒・先生タブ非表示＋JLPT案3内蔵） (FIX-062)
+    # -----------------------------------------------------------------
+    g46_issues = []
+    _app46 = read_text('app.html')
+    _pub46 = read_text('public/app.html')
+    if _app46 != _pub46:
+        g46_issues.append("app.html と public/app.html が不一致です")
+    for _tok46 in (
+        '<body class="dp-general-mode">',
+        'id="dp-rib-home"',
+        'id="dp-rib-basics"',
+        'id="dp-rib-practice"',
+        'id="dp-rib-jlpt"',
+        'id="dp-rib-media"',
+        'id="dp-rib-mypage"',
+        'id="dp-panel-home"',
+        'id="dp-panel-basics"',
+        'id="dp-panel-practice"',
+        'id="dp-panel-jlpt"',
+        'id="dp-panel-media"',
+        'id="dp-panel-mypage"',
+        'class="dp-mob-bottom-nav"',
+        'DP_HOME_SLIDES',
+        'function dpRenderJlptPattern3(',
+        'class="dp-dxa-grid"',
+        'window.dpOpenHub',
+    ):
+        if _tok46 not in _app46:
+            g46_issues.append(f"app.html に design-preview1 一般6タブ要素 '{_tok46}' が欠落しています")
+    for _forb46 in ('id="view-guest-lp"', 'id="review-switcher"', 'id="dp-rib-lessons"', 'id="dp-rib-students_admin"', 'id="rib-students_admin"'):
+        if _forb46 in _app46:
+            g46_issues.append(f"app.html に非表示指定のログイン前/共有生徒/先生用UI '{_forb46}' が含まれています")
+    if g46_issues:
+        fail("G46: app.html design-preview1 一般6タブ専用デザイン刷新 (FIX-062)", "; ".join(g46_issues[:5]))
+    else:
+        ok("G46: app.html(＋public/＆📱ミラー) design-preview1 一般6タブ(ホーム/基礎/実践/JLPT/メディア/マイページ)専用刷新・ログイン前LP/共有生徒/先生タブ非表示・6バナーカルーセル＆JLPT極限シンプル➔案3 N1〜N5完全統合 (FIX-062) OK")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

@@ -1,7 +1,7 @@
 {
   "version": "2026-12-07",
-  "min_protected_fixes": 61,
-  "min_regression_checks": 74,
+  "min_protected_fixes": 62,
+  "min_regression_checks": 75,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -370,6 +370,12 @@
       "category": "JLPTトップ画面をdesign-preview1準拠の極限シンプル1行カード構成へ統一＆「瞬間スピーキング（準備中）」追加",
       "requirement": "①jlpt_practice.html(およびpublic/jlpt_practice.html)のJLPTトップ画面をdesign-preview1と同一の極限シンプル構成(白角丸カウントダウンカード・[勉強方法から選ぶ/レベルから選ぶ]切替・説明文と件数ピルのない1行カード[アイコン+タイトル+›]・覚える[フラッシュカード/文法]・練習する[穴埋め問題(語彙)/穴埋め問題(文法)/読解/聴解/瞬間スピーキング(準備中・クリック不可)]・実力を試す[模擬試験・太枠])へ統一すること。②各カードを開いた先のN1〜N5選択画面のみ案3(色D×配置A・パステル5色＋丸矢印)を維持すること",
       "automated_check": "verify_all_regressions.py:G45"
+    },
+    {
+      "id": "FIX-062",
+      "category": "app.html 総合ポータルを design-preview1「一般（6タブ）」専用デザインへ全面刷新（ログイン前LP・共有生徒・先生タブ完全非表示＋JLPT案3統合）",
+      "requirement": "①app.html(およびpublic/app.html・📱_日本語学習アプリ.html)をdesign-preview1の確定Pattern 2(Indigo #283655 / Overcast #F1F1F2 / Soft Yellow #FFF4C2)・ミックス角丸・丸角検索バー・インディゴ6タブリボン(ホーム/基礎/実践/JLPT/メディア/マイページ)・モバイル固定ボトム5タブバーへ刷新すること。②ユーザー指示通り『一般だけ』を表示し、ログイン前LP(view-guest-lp)・プレビュー切替バー(review-switcher)・共有生徒向け授業タブ(dp-rib-lessons)・先生向け生徒管理タブ(dp-rib-students_admin)は一切表示しないこと。③既存の全モーダル・実教材リンク・3段階敬語変換・マイリストリアルタイム同期(#header-saved-count/#hero-saved-vocab)・テキスト直接ペン/横並び板書・生徒認証と保護仕様を100%維持し、JLPTタブには極限シンプル1行カード(瞬間スピーキング準備中)➔案3(色D×配置A・N1〜N5パステル5色)を組み込むこと",
+      "automated_check": "verify_all_regressions.py:G46"
     }
   ]
 }

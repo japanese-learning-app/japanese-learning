@@ -2142,42 +2142,67 @@ rt {
     align-items: center;
     gap: 5px;
     flex-wrap: wrap;
-    background: rgba(15, 23, 42, 0.92);
-    color: #FFFFFF;
-    padding: 6px 11px;
+    background: rgba(255, 255, 255, 0.96);
+    color: #132A2E;
+    padding: 5px 10px;
     border-radius: 14px;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+    border: 1.5px solid #B6DCE3;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 8px 22px rgba(0, 48, 56, 0.18);
   }
   .lesson-viewer-overlay-bar button {
-    background: rgba(255, 255, 255, 0.15);
-    color: #FFFFFF;
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    border-radius: 999px;
-    padding: 4px 9px;
+    background: #FFFFFF;
+    color: #24464D;
+    border: 1px solid #D0E3E8;
+    border-radius: 8px;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     font-size: 0.73rem;
     font-weight: 800;
     cursor: pointer;
-    transition: opacity 0.15s, transform 0.1s;
+    transition: opacity 0.15s, background 0.14s, border-color 0.14s;
+  }
+  .lesson-viewer-overlay-bar button:hover {
+    background: #EBF8F5;
+    border-color: #008698;
   }
   .lesson-viewer-overlay-bar button:disabled {
-    opacity: 0.38;
+    opacity: 0.35;
     cursor: not-allowed;
   }
   .lesson-viewer-overlay-bar button.active {
-    background: #FFFFFF;
-    color: #0F172A;
-    box-shadow: 0 0 0 2px #FACC15;
+    background: #EBF8F5;
+    color: #004751;
+    border-color: #008698;
+    box-shadow: 0 2px 6px rgba(0, 134, 152, 0.2);
+  }
+  .lesson-viewer-overlay-bar .lv-ov-done-btn {
+    width: auto;
+    padding: 0 11px;
+    background: #005864;
+    border-color: #005864;
+    color: #FFFFFF;
+    border-radius: 999px;
+    gap: 4px;
+  }
+  .lesson-viewer-overlay-bar .lv-ov-done-btn:hover {
+    background: #004751;
   }
   .lesson-viewer-wb-dock {
-    width: 45%;
-    min-width: 360px;
-    max-width: 680px;
+    width: 50%;
+    min-width: 380px;
+    max-width: none;
     height: 100%;
-    border-left: 3px solid #006E7F;
-    background: #F1F5F9;
+    border-left: 2px solid #B6DCE3;
+    background: #FFFFFF;
     display: none;
     flex-direction: column;
     overflow: hidden;
+    position: relative;
   }
   .lesson-viewer-wb-dock.wb-maximized {
     width: 100% !important;
@@ -2192,23 +2217,95 @@ rt {
       min-width: 0;
       height: 48%;
       border-left: none;
-      border-top: 3px solid #006E7F;
+      border-top: 2px solid #B6DCE3;
     }
   }
   .lv-wb-btn {
     background: #FFFFFF;
-    border: 1.5px solid #CBD5E1;
+    border: 1px solid #D0E3E8;
     border-radius: 8px;
-    padding: 4px 8px;
+    min-width: 30px;
+    height: 30px;
+    padding: 0 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     font-size: 0.74rem;
     font-weight: 800;
-    color: #1E293B;
+    color: #24464D;
     cursor: pointer;
+    transition: 0.14s;
   }
+  .lv-wb-btn:hover { background: #EBF8F5; border-color: #008698; }
   .lv-wb-btn.active {
-    background: #1E5989;
+    background: #004751;
     color: #FFFFFF;
-    border-color: #1E5989;
+    border-color: #004751;
+  }
+  .lv-wb-color-btn {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border-radius: 8px;
+    border: 1.5px solid transparent;
+    background: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.14s;
+  }
+  .lv-wb-color-btn:hover { background: #E9F4F6; }
+  .lv-wb-color-btn.active {
+    background: #FFFFFF;
+    border-color: #008698;
+    box-shadow: 0 2px 6px rgba(0, 134, 152, 0.18);
+  }
+  .lv-wb-sep { width: 1px; height: 20px; background: #D0E3E8; margin: 0 2px; flex-shrink: 0; }
+  .lv-wb-faq-mini {
+    margin-left: auto;
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    border: 1px solid #BFD8DF;
+    background: #FFFFFF;
+    color: #3B595F;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.14s;
+  }
+  .lv-wb-faq-mini:hover { background: #EBF8F5; color: #004751; border-color: #008698; }
+  .lv-wb-settings-popover {
+    display: none;
+    position: absolute;
+    top: 86px;
+    right: 12px;
+    width: 296px;
+    max-width: calc(100% - 24px);
+    background: #FFFFFF;
+    border: 1.5px solid #008698;
+    border-radius: 14px;
+    padding: 12px 14px;
+    box-shadow: 0 14px 32px rgba(0, 48, 56, 0.22);
+    z-index: 45;
+  }
+  .lv-wb-settings-popover.open { display: block; }
+  .lv-wb-pop-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 9px;
+    background: #F7FCFB;
+    border: 1px solid #D8EAEE;
+    border-radius: 8px;
+    margin-bottom: 6px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #132A2E;
+    cursor: pointer;
   }
 
   /* ---- ビジネス敬語マスター スタイル ---- */
@@ -3385,9 +3482,726 @@ rt {
   }
 }
 
+/* =========================================================================
+   DESIGN-PREVIEW1 CONFIRMED DESIGN SYSTEM — GENERAL 6-TAB PORTAL ONLY
+   (Pattern 2: Indigo #283655 / Blueberry #4D648D / Periwinkle #D0E1F9 / Overcast #F1F1F2 / Soft Yellow #FFF4C2)
+   + Hybrid Shape + 6-Banner Center Peek Carousel + JLPT Pattern 3 (D×A Pastel N1-N5)
+   ========================================================================= */
+body.dp-general-mode {
+  background-color: #F1F1F2 !important;
+  color: #1E1F26 !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Inter", "Yu Gothic", "Noto Sans JP", sans-serif !important;
+  overflow-x: hidden;
+}
+
+/* Header */
+.dp-header {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: #FFFFFF;
+  border-bottom: 1px solid #D9DFEA;
+  box-shadow: 0 1px 4px rgba(30, 31, 38, 0.04);
+}
+.dp-hdr-main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.dp-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #1E1F26;
+  text-decoration: none;
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+}
+.dp-brand svg { color: #283655; }
+.dp-search-form {
+  flex: 1;
+  max-width: 560px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 2px solid #283655;
+  border-radius: 9999px;
+  background: #FFFFFF;
+  padding: 4px 6px 4px 14px;
+  min-width: 0;
+}
+.dp-search-form input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 0.86rem;
+  color: #1E1F26;
+  font-family: inherit;
+}
+.dp-search-form input::placeholder { color: #6E7B91; }
+.dp-search-icons {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding-left: 8px;
+  border-left: 1px solid #E4E4E7;
+  flex-shrink: 0;
+}
+.dp-cs-icon-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: #6E7B91;
+  opacity: 0.35;
+  cursor: default;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.dp-search-submit {
+  background: #283655;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 9999px;
+  padding: 7px 15px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+  font-family: inherit;
+  transition: background-color 0.15s ease;
+}
+.dp-search-submit:hover { background: #1E1F26; }
+
+.dp-hdr-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.dp-util-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid #D9DFEA;
+  background: #FFFFFF;
+  color: #283655;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  font-family: inherit;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+.dp-util-btn:hover { background: #F5F7FA; border-color: #283655; }
+.dp-circle-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid #D9DFEA;
+  background: #FFFFFF;
+  color: #283655;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 0.85rem;
+  transition: all 0.15s ease;
+}
+.dp-circle-btn:hover { background: #283655; color: #FFFFFF; border-color: #283655; }
+.dp-mob-menu-btn {
+  display: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: #1E1F26;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.dp-mob-menu-btn:hover { background: #F5F7FA; }
+
+/* Indigo 6-Tab Category Ribbon (General Mode ONLY: ホーム/基礎/実践/JLPT/メディア/マイページ) */
+.dp-ribbon-wrap {
+  background: #283655;
+  color: #FFFFFF;
+}
+.dp-ribbon-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 7px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  overflow-x: auto;
+}
+.dp-ribbon-inner::-webkit-scrollbar { display: none; }
+.dp-rib-btn {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 78px;
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: #FFFFFF;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color 0.15s ease;
+}
+.dp-rib-btn:hover { background: rgba(255, 255, 255, 0.12); }
+.dp-rib-btn.is-active { background: rgba(255, 255, 255, 0.22); }
+.dp-rib-avatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: #1E1F26;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Main Stage */
+.dp-stage {
+  max-width: 1040px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 20px 20px 64px;
+}
+.dp-tab-panel { display: none; animation: dpFadeUp 0.2s ease-out; }
+.dp-tab-panel.is-active { display: block; }
+@keyframes dpFadeUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Hybrid Shape Surfaces (0px outer cards, friendly rounded inner controls) */
+.dp-box {
+  background: #FFFFFF;
+  border: 1px solid #D9DFEA;
+  border-radius: 0;
+}
+.dp-box-strong {
+  background: #FFFFFF;
+  border: 2px solid #283655;
+  border-radius: 0;
+}
+.dp-stack { display: flex; flex-direction: column; gap: 18px; }
+.dp-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.dp-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+
+.dp-tag-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 6px;
+  background: #E5EFFC;
+  color: #4D648D;
+  border: 1px solid #D9DFEA;
+  font-size: 0.68rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.dp-cs-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #E5EFFC;
+  color: #4D648D;
+  border: 1px solid #C5D6EE;
+  font-size: 0.68rem;
+  font-weight: 800;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.dp-coming-soon {
+  opacity: 0.72;
+  cursor: default !important;
+  pointer-events: none !important;
+  user-select: none !important;
+}
+.dp-btn-navy {
+  background: #283655;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 18px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: inherit;
+  transition: background-color 0.15s ease;
+}
+.dp-btn-navy:hover { background: #1E1F26; }
+.dp-btn-outline {
+  background: #FFFFFF;
+  color: #283655;
+  border: 1px solid #D9DFEA;
+  border-radius: 8px;
+  padding: 9px 16px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: inherit;
+  transition: all 0.15s ease;
+}
+.dp-btn-outline:hover { border-color: #283655; background: #F5F7FA; }
+.dp-accent-play {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #FFF4C2;
+  color: #1E1F26;
+  border: 1.5px solid #DEC96F;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(30, 31, 38, 0.08);
+  transition: background-color 0.15s ease;
+}
+.dp-resume-card:hover .dp-accent-play { background: #F7E59A; }
+
+/* Block 1: 3-Level Quick Phrase Converter inside design-preview1 Home */
+.dp-conv-box { padding: 14px 18px; }
+.dp-conv-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.dp-conv-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.dp-conv-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: #283655;
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.dp-conv-title { font-size: 0.88rem; font-weight: 800; color: #1E1F26; }
+.dp-conv-input-wrap {
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.dp-conv-input {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 13px;
+  border-radius: 8px;
+  border: 1px solid #D9DFEA;
+  background: #F5F7FA;
+  color: #1E1F26;
+  font-size: 0.86rem;
+  font-family: inherit;
+  outline: none;
+}
+.dp-conv-input:focus { border-color: #283655; background: #FFFFFF; }
+.dp-conv-tags {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  font-size: 0.72rem;
+  color: #6E7B91;
+}
+.dp-conv-chip {
+  padding: 2px 9px;
+  border-radius: 9999px;
+  background: #F5F7FA;
+  border: 1px solid #D9DFEA;
+  color: #4D648D;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.dp-conv-chip:hover { border-color: #283655; color: #1E1F26; background: #E5EFFC; }
+
+/* Block 2: Center-Mode Infinite Peek 6-Banner Carousel */
+.dp-cc-section { padding: 18px 0 12px; overflow: hidden; }
+.cc-viewport { position: relative; overflow: hidden; width: 100%; }
+.cc-track { display: flex; align-items: stretch; will-change: transform; }
+.cc-track.is-animating { transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1); }
+.cc-slide { flex-shrink: 0; box-sizing: border-box; cursor: pointer; }
+.cc-card {
+  width: 100%;
+  min-height: 214px;
+  border-radius: 0;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 6px 18px rgba(18, 24, 38, 0.14);
+  transition: opacity 0.35s ease;
+}
+.cc-slide.is-side .cc-card { opacity: 0.72; }
+.cc-slide.is-active .cc-card { opacity: 1; }
+.cc-bg-pinstripe::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(-45deg, rgba(255,255,255,0.055) 0px, rgba(255,255,255,0.055) 1px, transparent 1px, transparent 12px);
+  pointer-events: none;
+}
+.cc-bg-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 68% 75% at 15% 10%, rgba(255,255,255,0.20) 0%, transparent 62%), radial-gradient(ellipse 55% 65% at 92% 95%, rgba(0,0,0,0.18) 0%, transparent 60%);
+  pointer-events: none;
+}
+.cc-bg-polygon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(150deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.09) 24%, transparent 24.4%), linear-gradient(25deg, rgba(0,0,0,0.11) 0%, rgba(0,0,0,0.11) 28%, transparent 28.4%), linear-gradient(215deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.06) 18%, transparent 18.4%);
+  pointer-events: none;
+}
+.cc-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 20;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(30, 31, 38, 0.88);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+.cc-arrow:hover { background: #283655; transform: translateY(-50%) scale(1.06); }
+.cc-dots { display: flex; align-items: center; justify-content: center; gap: 4px; margin-top: 8px; }
+.cc-dot-btn {
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+.cc-dot-core { width: 9px; height: 9px; border-radius: 9999px; background: #C5D2E4; transition: all 0.2s ease; display: block; }
+.cc-dot-core.is-active { width: 22px; background: #283655; }
+
+/* Category Cards (基礎 / 実践 / メディア) */
+.dp-cat-card {
+  background: #FFFFFF;
+  border: 1px solid #D9DFEA;
+  border-radius: 14px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  text-align: left;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+}
+.dp-cat-card:hover {
+  border-color: #283655;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(40, 54, 85, 0.08);
+}
+.dp-cat-card.is-primary { border: 2px solid #283655; }
+.dp-cat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.dp-cat-head-left { display: flex; align-items: center; gap: 13px; min-width: 0; }
+.dp-cat-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #E5EFFC;
+  color: #283655;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.dp-cat-card.is-primary .dp-cat-icon { background: #283655; color: #FFFFFF; }
+.dp-cat-title { font-size: 1rem; font-weight: 800; color: #1E1F26; line-height: 1.3; }
+.dp-cat-sub { font-size: 0.72rem; font-weight: 700; color: #6E7B91; margin-top: 2px; }
+.dp-cat-arrow {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #E5EFFC;
+  color: #283655;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.82rem;
+  font-weight: 800;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+.dp-cat-card:hover .dp-cat-arrow { background: #283655; color: #FFFFFF; }
+.dp-cat-desc { font-size: 0.79rem; color: #4D648D; line-height: 1.6; }
+.dp-cat-foot {
+  padding-top: 12px;
+  border-top: 1px solid #EEF2F7;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.dp-cat-active-pill {
+  background: #283655;
+  color: #FFFFFF;
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 9999px;
+}
+
+/* JLPT Tab inside app.html (Exact match to simplified jlpt_practice.html + Pattern 3 D×A!) */
+.dp-jlpt-countdown {
+  background: #FFFFFF;
+  border: 1px solid #D9DFEA;
+  border-radius: 16px;
+  padding: 13px 18px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.dp-jlpt-switcher {
+  display: inline-flex;
+  background: #FFFFFF;
+  border: 1px solid #D9DFEA;
+  border-radius: 10px;
+  padding: 4px;
+  gap: 4px;
+  margin-bottom: 18px;
+}
+.dp-jlpt-mode-btn {
+  border: none;
+  background: transparent;
+  color: #4D648D;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 7px 15px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.dp-jlpt-mode-btn.active { background: #283655; color: #FFFFFF; }
+.dp-jlpt-group-lbl {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #6E7B91;
+  padding-left: 4px;
+  margin-bottom: 8px;
+}
+.dp-jlpt-1line-card {
+  background: #FFFFFF;
+  border: 1px solid #D9DFEA;
+  border-radius: 16px;
+  padding: 17px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-decoration: none;
+  color: #1E1F26;
+  cursor: pointer;
+  width: 100%;
+  font-family: inherit;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.dp-jlpt-1line-card:hover { border-color: #283655; box-shadow: 0 4px 12px rgba(40,54,85,0.06); }
+.dp-jlpt-1line-card.is-exam { border: 2px solid #283655; }
+.dp-jlpt-1line-left { display: flex; align-items: center; gap: 13px; }
+.dp-jlpt-1line-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #E5EFFC;
+  color: #283655;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Pattern 3 (色D × 配置A・エアリーサークル矢印) inside app.html JLPT tab */
+.dp-dxa-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+.dp-dxa-card {
+  position: relative;
+  border-radius: 16px;
+  border-width: 1.5px;
+  border-style: solid;
+  padding: 18px 16px;
+  min-height: 146px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-decoration: none;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  font-family: inherit;
+  transition: transform 0.2s cubic-bezier(0.22,1,0.36,1), box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+.dp-dxa-card:hover { transform: translateY(-4px); }
+.dp-dxa-n1 { background: #FCEFF2; border-color: #EBC0CB; }
+.dp-dxa-n1:hover { border-color: #C15970; background: #FAE5EA; box-shadow: 0 10px 24px rgba(193,89,112,0.16); }
+.dp-dxa-n2 { background: #FDF1ED; border-color: #F4C7B9; }
+.dp-dxa-n2:hover { border-color: #E3795F; background: #FCE7E0; box-shadow: 0 10px 24px rgba(227,121,95,0.16); }
+.dp-dxa-n3 { background: #EAF7F5; border-color: #A7DCD7; }
+.dp-dxa-n3:hover { border-color: #0E877D; background: #DFF2EF; box-shadow: 0 10px 24px rgba(14,135,125,0.15); }
+.dp-dxa-n4 { background: #EBF6F9; border-color: #A9D9E4; }
+.dp-dxa-n4:hover { border-color: #18869C; background: #E0F1F6; box-shadow: 0 10px 24px rgba(24,134,156,0.15); }
+.dp-dxa-n5 { background: #EEF2F8; border-color: #C0CCE0; }
+.dp-dxa-n5:hover { border-color: #43587D; background: #E5ECF5; box-shadow: 0 10px 24px rgba(67,88,125,0.15); }
+.dp-dxa-arrow {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: #FFFFFF;
+  font-size: 0.78rem;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(30,31,38,0.12);
+  transition: transform 0.18s ease;
+}
+.dp-dxa-card:hover .dp-dxa-arrow { transform: translateX(3px); }
+
+/* Mobile Fixed Bottom 5-Tab Bar */
+.dp-mob-bottom-nav {
+  display: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 88;
+  background: #FFFFFF;
+  border-top: 1px solid #D9DFEA;
+  padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -2px 10px rgba(30, 31, 38, 0.06);
+}
+.dp-mob-tab {
+  flex: 1;
+  border: none;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  color: #6E7B91;
+  font-size: 0.64rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  padding: 2px 0;
+}
+.dp-mob-tab.is-active { color: #283655; font-weight: 800; }
+.dp-mob-tab-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 12px;
+  border-radius: 9999px;
+}
+.dp-mob-tab.is-active .dp-mob-tab-pill { background: #D0E1F9; }
+
+@media (max-width: 900px) {
+  .dp-dxa-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+  .dp-hdr-main { padding: 8px 12px; flex-wrap: wrap; gap: 8px; }
+  .dp-mob-menu-btn { display: inline-flex; }
+  .dp-search-form { order: 3; flex: 1 0 100%; max-width: 100%; }
+  .dp-search-icons { display: none; }
+  .dp-ribbon-wrap { display: none; }
+  .dp-mob-bottom-nav { display: flex; }
+  .dp-stage { padding: 12px 12px 86px; }
+  .dp-grid-2, .dp-grid-3 { grid-template-columns: 1fr; }
+  .cc-card { min-height: 152px; }
+  .dp-dxa-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .dp-dxa-card.dp-dxa-n5 { grid-column: 1 / -1; min-height: 112px; }
+  .dp-util-hide-mob { display: none !important; }
+}
+
 </style>
 </head>
-<body>
+<body class="dp-general-mode">
 
 <!-- Sidebar Overlay -->
 <div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
@@ -3443,12 +4257,12 @@ rt {
           </div>
         </li>
         <li>
-          <div class="sidebar-nav-item" onclick="closeSidebar(); openModal('curriculum');">
+          <a href="textbooks.html" class="sidebar-nav-item">
             <span class="sidebar-icon">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
             </span>
             <span>テキスト (Textbooks)</span>
-          </div>
+          </a>
         </li>
         <li>
           <a href="index.html" class="sidebar-nav-item">
@@ -3512,7 +4326,7 @@ rt {
             <span>お知らせ</span>
           </div>
         </li>
-        <li>
+        <li style="display:none;">
           <div class="sidebar-nav-item" onclick="closeSidebar(); openModal('teacher');">
             <span class="sidebar-icon">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
@@ -3549,314 +4363,573 @@ rt {
   </div>
 </aside>
 
-<!-- Header -->
-<header>
-  <div class="top-status-bar">
-    <div class="top-status-inner">
-      <div class="top-left-actions">
-        <button class="menu-toggle-btn" onclick="openSidebar()" title="メニューを開く">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-          メニュー
-        </button>
-        <div class="points-badge">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <span id="header-points-display">120 pt</span>
-        </div>
-      </div>
+<!-- Header (design-preview1 Pattern 2 — General 6-Tab Mode ONLY: No Guest LP / No Shared Student Tab / No Teacher Tab) -->
+<header class="dp-header">
+  <div class="dp-hdr-main">
+    <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+      <button type="button" class="dp-mob-menu-btn" onclick="openSidebar()" aria-label="メニュー">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <a href="#" class="dp-brand" onclick="dpOpenHub('home'); return false;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+        <span data-dp-i18n="appName">日本語アプリ</span>
+      </a>
+    </div>
 
-      <div class="top-right-actions">
-        <button type="button" class="furigana-toggle-btn active" onclick="toggleFurigana()" title="ふりがな（ルビ）の表示・非表示を切り替えます">
-          <span class="furigana-status-dot"></span>
-          <span>🔤</span>
-          <span class="furigana-btn-text">ふりがな ON</span>
+    <form class="dp-search-form" onsubmit="event.preventDefault(); dpHeaderWordSearch(); return false;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#283655" stroke-width="2.1" style="flex-shrink:0;"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="dp-header-search-input" type="search" enterkeyhint="search" placeholder="単語検索（日本語・読み方・英語で検索）" />
+      <div class="dp-search-icons">
+        <button type="button" disabled aria-disabled="true" title="手書き漢字検索（準備中）" class="dp-cs-icon-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
         </button>
-        <button type="button" class="top-user-chip" onclick="openModal('mylist')" style="display:inline-flex; align-items:center; gap:6px; background:#FFFBEB; border:1px solid #FDE68A; color:#B45309; font-weight:700; cursor:pointer;" title="保存した単語・マイリストを開く">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-          <span>マイリスト</span>
-          <span id="header-saved-count" style="background:#F59E0B; color:white; font-size:0.72rem; padding:1px 6px; border-radius:10px; font-weight:800;">0</span>
+        <button type="button" disabled aria-disabled="true" title="カメラ検索（準備中）" class="dp-cs-icon-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
         </button>
-        <a href="index.html" class="top-user-chip btn-header-fc" style="display:inline-flex; align-items:center; gap:6px; background:#EFF6FF; border:1px solid #BFDBFE; color:#1D4ED8; font-weight:700; text-decoration:none; cursor:pointer;" title="単語帳フラッシュカード特訓を開く">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-          <span>フラッシュカード</span>
-        </a>
-        <div class="streak-badge header-streak">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
-          7日連続
-        </div>
-        <button type="button" class="top-user-chip unified-student-badge" onclick="window.AppAuth ? window.AppAuth.openUserMenu() : null" style="display:inline-flex; align-items:center; gap:6px; background:#F8FAFC; border:1px solid #CBD5E1; color:#0F172A; font-weight:700; cursor:pointer;" title="生徒ログイン・切替">
-          <span>🔑</span>
-          <span>ログイン</span>
+        <button type="button" disabled aria-disabled="true" title="音声検索（準備中）" class="dp-cs-icon-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
         </button>
-        <a href="mypage.html?tab=review" id="portal-header-lesson-hub" data-teacher-display="inline-flex" class="top-user-chip teacher-only-lesson-hub" style="display:none; align-items:center; gap:6px; background:#FDF2F8; border:1px solid #FBCFE8; color:#9D174D; font-weight:800; text-decoration:none; cursor:pointer;" title="授業の復習・ペンタブ板書・宿題を開く（現在は先生ログイン中のみ表示・生徒からは非表示）">
-          <span>📒</span>
-          <span>授業復習・宿題</span>
-        </a>
-        <a href="mypage.html" class="top-user-chip btn-header-mypage" id="top-user-chip">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-          <span id="header-user-name">マイページ</span>
-        </a>
       </div>
+      <button type="submit" class="dp-search-submit" data-dp-i18n="btnSearch">検索</button>
+    </form>
+
+    <div class="dp-hdr-right">
+      <button type="button" class="dp-util-btn dp-util-hide-mob" onclick="dpToggleLang()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+        <span data-dp-i18n="langLabel">日本語</span>
+      </button>
+      <button type="button" class="dp-util-btn" onclick="openModal('mylist')" title="マイリストを開く">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        <span id="header-saved-count" style="background:#283655; color:#FFFFFF; font-size:0.7rem; padding:1px 6px; border-radius:999px; font-weight:800;">0</span>
+      </button>
+      <button type="button" class="dp-util-btn unified-student-badge" onclick="window.AppAuth ? window.AppAuth.openUserMenu() : null" title="アカウント切替・ログイン">
+        <span>🔑</span>
+        <span id="header-user-name">ログイン</span>
+      </button>
+      <!-- Hidden strictly for general users/students (preserved for Teacher E2E parity when teacher session is active) -->
+      <a href="mypage.html?tab=review" id="portal-header-lesson-hub" data-teacher-display="inline-flex" class="dp-util-btn teacher-only-lesson-hub" style="display:none;">
+        <span>📒</span><span>授業復習</span>
+      </a>
+      <a href="mypage.html" class="dp-circle-btn dp-util-hide-mob" id="top-user-chip" title="設定・マイページ">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </a>
     </div>
   </div>
 
-  <div class="hero-bar">
-    <div class="hero-left">
-      <div class="hero-title">Japanese Learning App</div>
-      <div class="hero-sub">体系的カリキュラム ＆ 自習連動型 日本語総合学習プラットフォーム (All-in-One Japanese Learning Platform)</div>
+  <!-- 6-Tab Indigo Ribbon (General Mode ONLY: ホーム / 基礎 / 実践 / JLPT / メディア / マイページ) -->
+  <nav class="dp-ribbon-wrap" aria-label="メインカテゴリ">
+    <div class="dp-ribbon-inner">
+      <button type="button" class="dp-rib-btn is-active" id="dp-rib-home" onclick="dpOpenHub('home')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span data-dp-i18n="tabHome">ホーム</span>
+      </button>
+      <button type="button" class="dp-rib-btn" id="dp-rib-basics" onclick="dpOpenHub('basics')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span data-dp-i18n="tabBasics">基礎</span>
+      </button>
+      <button type="button" class="dp-rib-btn" id="dp-rib-practice" onclick="dpOpenHub('practice')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16.5 8.5a3.5 3.5 0 0 1 0 5"/><path d="M19.5 6a7 7 0 0 1 0 10"/></svg>
+        <span data-dp-i18n="tabPractice">実践</span>
+      </button>
+      <button type="button" class="dp-rib-btn" id="dp-rib-jlpt" onclick="dpOpenHub('jlpt')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 12l2 2 4-4"/></svg>
+        <span data-dp-i18n="tabJlpt">JLPT</span>
+      </button>
+      <button type="button" class="dp-rib-btn" id="dp-rib-media" onclick="dpOpenHub('media')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><line x1="10" y1="8" x2="18" y2="8"/><line x1="10" y1="13" x2="18" y2="13"/></svg>
+        <span data-dp-i18n="tabMedia">メディア</span>
+      </button>
+      <button type="button" class="dp-rib-btn" id="dp-rib-mypage" onclick="dpOpenHub('mypage')">
+        <span class="dp-rib-avatar">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+        </span>
+        <span data-dp-i18n="tabMypage">マイページ</span>
+      </button>
     </div>
-    <div class="hero-stats">
-      <div class="stat-card">
-        <div class="stat-num" id="hero-completed-lessons">0 / 60</div>
-        <div class="stat-label">完了レッスン (Lessons)</div>
-      </div>
-      <div class="stat-card" style="cursor:pointer;" onclick="openModal('mylist')" title="マイリストを開く">
-        <div class="stat-num" id="hero-saved-vocab">0</div>
-        <div class="stat-label">マイリスト保存 (My List)</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="progress-strip">
-    <div class="progress-inner">
-      <span class="progress-label">学習完了進捗 (Progress):</span>
-      <div class="progress-track">
-        <div class="progress-fill" id="main-progress-bar" style="width: 0%;"></div>
-      </div>
-      <span class="progress-pct" id="main-progress-text">0 / 60 レッスン完了 (0%)</span>
-    </div>
-  </div>
+  </nav>
 </header>
 
-<!-- Main Container -->
-<div class="container">
+<!-- Main 6-Tab Workspace -->
+<main class="dp-stage">
 
-  <!-- 検索バー: これ日本語でなんという？ (3段階敬語変換 & 単語・文章検索) -->
-  <section class="quick-search-section">
-    <div class="quick-search-header">
-      <div class="quick-search-title-wrap">
-        <div class="quick-search-icon">🔍</div>
+  <!-- 1タップ宿題バナー（未提出宿題があるログイン生徒のみ自動表示・一般ユーザーには非表示） -->
+  <div id="portal-current-hw-banner" style="display:none; margin:0 auto 18px; background:linear-gradient(135deg,#FFFDF2 0%,#FFFFFF 100%); border:2px solid #283655; border-left:6px solid #D97706; padding:14px 20px; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; box-shadow:0 4px 14px rgba(40,54,85,0.08);"></div>
+
+  <!-- ================= TAB 1: ホーム ================= -->
+  <section id="dp-panel-home" class="dp-tab-panel is-active">
+    <div class="dp-stack">
+
+      <!-- BLOCK 1: これ、日本語で何と言う？（3段階敬語変換・ライブ稼働） -->
+      <div class="dp-box-strong dp-conv-box">
+        <div class="dp-conv-row">
+          <div class="dp-conv-title-wrap">
+            <span class="dp-conv-icon">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16.5 8.5a3.5 3.5 0 0 1 0 5"/></svg>
+            </span>
+            <span class="dp-conv-title" data-dp-i18n="home3Title">これ、日本語で何と言う？</span>
+          </div>
+          <div class="dp-conv-input-wrap">
+            <input type="text" id="quick-search-input" class="dp-conv-input" placeholder="例：Thank you, 고마워, 谢谢, 唔該, 5分遅れます..." onkeydown="if(event.key==='Enter') executeQuickSearch()">
+            <button type="button" class="dp-btn-navy" onclick="executeQuickSearch()" data-dp-i18n="home3Btn">言い換える</button>
+          </div>
+        </div>
+        <div class="dp-conv-tags">
+          <span>おすすめ：</span>
+          <span class="dp-conv-chip" onclick="quickSearchTag('Thank you')">Thank you</span>
+          <span class="dp-conv-chip" onclick="quickSearchTag('고마워')">고마워</span>
+          <span class="dp-conv-chip" onclick="quickSearchTag('谢谢')">谢谢</span>
+          <span class="dp-conv-chip" onclick="quickSearchTag('唔該')">唔該</span>
+        </div>
+        <div id="quick-search-results" class="quick-search-results" style="display:none; margin-top:12px;"></div>
+      </div>
+
+      <!-- BLOCK 2: 6バナー・センターピーク自動カルーセル（design-preview1最終確定6バナー） -->
+      <div class="dp-box dp-cc-section" onmouseenter="window._dpCcHover=true" onmouseleave="window._dpCcHover=false">
+        <div id="cc-viewport" class="cc-viewport">
+          <div id="cc-track" class="cc-track"></div>
+          <button type="button" id="cc-prev" onclick="dpMoveHomeSlide(-1)" aria-label="前へ" class="cc-arrow">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <button type="button" id="cc-next" onclick="dpMoveHomeSlide(1)" aria-label="次へ" class="cc-arrow">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+        <div id="cc-dots" class="cc-dots"></div>
+      </div>
+
+      <!-- BLOCK 3: 今週のお題＆アンケート（準備中） ＋ 前回の続きから -->
+      <div class="dp-grid-2">
+        <div class="dp-box" style="padding:18px 20px; opacity:0.82;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px;">
+            <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+              <span class="dp-tag-pill">週1回</span>
+              <span style="font-size:0.88rem; font-weight:800; color:#1E1F26; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">今週のお題：行ってみたい場所は？</span>
+            </div>
+            <span class="dp-cs-badge">準備中</span>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:7px; pointer-events:none; user-select:none;">
+            <div style="padding:8px 12px; border-radius:8px; background:#F5F7FA; border:1px solid #D9DFEA; font-size:0.78rem; font-weight:700; color:#4D648D; display:flex; justify-content:space-between;"><span>京都・大阪（歴史とグルメ）</span><span style="color:#6E7B91;">投票</span></div>
+            <div style="padding:8px 12px; border-radius:8px; background:#F5F7FA; border:1px solid #D9DFEA; font-size:0.78rem; font-weight:700; color:#4D648D; display:flex; justify-content:space-between;"><span>北海道（自然とラーメン）</span><span style="color:#6E7B91;">投票</span></div>
+            <div style="padding:8px 12px; border-radius:8px; background:#F5F7FA; border:1px solid #D9DFEA; font-size:0.78rem; font-weight:700; color:#4D648D; display:flex; justify-content:space-between;"><span>東京（カフェとショッピング）</span><span style="color:#6E7B91;">投票</span></div>
+          </div>
+        </div>
+
+        <a href="textbooks.html" class="dp-box-strong dp-resume-card" style="padding:20px 22px; display:flex; align-items:center; justify-content:space-between; gap:14px; text-decoration:none; color:inherit;">
+          <div style="min-width:0;">
+            <span class="dp-tag-pill" style="margin-bottom:8px;">前回の続きから</span>
+            <div style="font-size:1.02rem; font-weight:800; color:#1E1F26;">テキスト（Pre〜Stage 14・全78レッスン）</div>
+            <div style="font-size:0.78rem; color:#4D648D; margin-top:4px;">フラッシュカード連動・ネイティブ音声つきですぐ再開できます</div>
+          </div>
+          <span class="dp-accent-play">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          </span>
+        </a>
+      </div>
+
+      <!-- BLOCK 4: 先生と会話練習（一般ユーザー向け） -->
+      <div class="dp-box" style="padding:16px 20px; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;">
         <div>
-          <div class="quick-search-title">How do you say this in Japanese? (Phrase & Word AI Converter)</div>
-          <div class="quick-search-subtitle">Enter phrases in English, Korean, Chinese, or Cantonese to instantly get 3 Japanese levels: <strong>Casual, Polite, and Formal Keigo</strong>.</div>
+          <div style="font-size:0.9rem; font-weight:800; color:#1E1F26;" data-dp-i18n="homeTutorTitle">日本語の先生と会話練習しませんか？</div>
+          <div style="font-size:0.74rem; color:#4D648D; margin-top:2px;" data-dp-i18n="homeTutorSub">アプリで学んだ表現を、マンツーマンのオンライン授業ですぐに実践できます。</div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a href="https://tw.amazingtalker.com/" target="_blank" rel="noopener noreferrer" class="dp-btn-navy" style="border-radius:9999px;">AmazingTalker →</a>
+          <a href="https://preply.com/" target="_blank" rel="noopener noreferrer" class="dp-btn-outline" style="border-radius:9999px;">Preply →</a>
         </div>
       </div>
-      <div class="quick-search-quick-tags">
-        <span>Suggested phrases:</span>
-        <span class="quick-tag-chip" onclick="quickSearchTag('Thank you')">Thank you (ありがとう)</span>
-        <span class="quick-tag-chip" onclick="quickSearchTag('고마워')">고마워 (ありがとう)</span>
-        <span class="quick-tag-chip" onclick="quickSearchTag('谢谢')">谢谢 (ありがとう)</span>
-        <span class="quick-tag-chip" onclick="quickSearchTag('唔該')">唔該 (ありがとう)</span>
+
+      <!-- BLOCK 5: おすすめ教材・日本旅行＆学習ツール（PR） -->
+      <div class="dp-box" style="padding:18px 20px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span class="dp-tag-pill">PR</span>
+            <span style="font-size:0.88rem; font-weight:800; color:#1E1F26;">おすすめ教材・日本旅行＆学習ツール</span>
+          </div>
+          <button type="button" onclick="dpOpenHub('media')" style="border:none; background:transparent; color:#4D648D; font-size:0.74rem; font-weight:800; cursor:pointer;">すべて見る →</button>
+        </div>
+        <div class="dp-grid-3">
+          <div style="padding:14px; border-radius:10px; background:#F5F7FA; border:1px solid #D9DFEA;">
+            <div style="font-size:0.82rem; font-weight:800; color:#1E1F26;">JLPT・初級定番テキスト</div>
+            <div style="font-size:0.72rem; color:#4D648D; margin-top:4px; line-height:1.5;">GENKI・TRY!・新完全マスター（Amazon海外対応）</div>
+          </div>
+          <div style="padding:14px; border-radius:10px; background:#F5F7FA; border:1px solid #D9DFEA;">
+            <div style="font-size:0.82rem; font-weight:800; color:#1E1F26;">日本旅行 eSIM・交通ガイド</div>
+            <div style="font-size:0.72rem; color:#4D648D; margin-top:4px; line-height:1.5;">空港受取不要・スマホ1つで即日開通できる通信ガイド</div>
+          </div>
+          <div style="padding:14px; border-radius:10px; background:#F5F7FA; border:1px solid #D9DFEA;">
+            <div style="font-size:0.82rem; font-weight:800; color:#1E1F26;">日本語学習おすすめグッズ</div>
+            <div style="font-size:0.72rem; color:#4D648D; margin-top:4px; line-height:1.5;">漢字ノート・電子辞書・シャドーイング用イヤホン</div>
+          </div>
+        </div>
       </div>
-    </div>
 
-    <div class="quick-search-input-box">
-      <span class="quick-search-input-icon">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      </span>
-      <input type="text" id="quick-search-input" class="quick-search-input" placeholder="Type a phrase or word (e.g. Thank you, 고마워, 谢谢, 唔該, meet, delicious...)" onkeydown="if(event.key==='Enter') executeQuickSearch()">
-      <button class="quick-search-btn" onclick="executeQuickSearch()">Search in Japanese</button>
-    </div>
-
-    <!-- 検索結果表示エリア (3段階レベルカード ＆ 単語ヒット一覧) -->
-    <div id="quick-search-results" class="quick-search-results" style="display:none;">
-      <!-- JavaScriptで動的生成 -->
     </div>
   </section>
 
-  <!-- 学習機能ポータルグリッド -->
-  <div class="portal-grid">
-
-    <!-- 1. ライティング -->
-    <div class="portal-card" onclick="openModal('writing')">
-      <div>
-        <div class="card-top">
-          <div class="card-icon-box icon-green">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+  <!-- ================= TAB 2: 基礎 ================= -->
+  <section id="dp-panel-basics" class="dp-tab-panel">
+    <div class="dp-grid-2">
+      <!-- 1. テキスト -->
+      <div role="button" tabindex="0" class="dp-cat-card is-primary" onclick="window.location.href='textbooks.html'">
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div class="dp-cat-top">
+            <div class="dp-cat-head-left">
+              <span class="dp-cat-icon">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              </span>
+              <div>
+                <div class="dp-cat-title">テキスト</div>
+                <div class="dp-cat-sub">Pre〜Stage 14（全78レッスン）</div>
+              </div>
+            </div>
+            <span class="dp-cat-arrow">→</span>
           </div>
-          <span class="card-badge badge-green">手書き・ドリル</span>
+          <div class="dp-cat-desc">ゼロから段階的に学べる体系的カリキュラム。フラッシュカード100%連動・ネイティブ音声・A4横PDF対応。</div>
         </div>
-        <div class="card-title" style="display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;"><span>ライティング</span><span style="font-size:0.9rem; font-weight:700; color:var(--text-sub);">Writing</span></div>
-        <div class="card-desc">ひらがな・カタカナ・漢字のなぞり書き練習、毎日漢字風の読み書きドリル、印刷用PDF。</div>
-        <div class="card-tags">
-          <span class="card-tag">なぞり書き練習</span>
-          <span class="card-tag">読み・書きドリル</span>
-          <span class="card-tag">レベル別漢字</span>
-          <span class="card-tag">PDFダウンロード</span>
+        <div class="dp-cat-foot">
+          <span class="dp-cat-active-pill">全78レッスン公開中</span>
+          <span style="font-size:0.74rem; font-weight:700; color:#4D648D;">テキストを開く →</span>
         </div>
       </div>
-      <div class="card-action-row">
-        <span>書く練習をする (Start Writing)</span>
-        <span>→</span>
+
+      <!-- 2. フラッシュカード -->
+      <a href="index.html" class="dp-cat-card">
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div class="dp-cat-top">
+            <div class="dp-cat-head-left">
+              <span class="dp-cat-icon">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="6" width="15" height="13" rx="2"/><path d="M7 6V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-1"/></svg>
+              </span>
+              <div>
+                <div class="dp-cat-title">フラッシュカード</div>
+                <div class="dp-cat-sub">初級 全14ステージ連動（2,217語）</div>
+              </div>
+            </div>
+            <span class="dp-cat-arrow">→</span>
+          </div>
+          <div class="dp-cat-desc">テキスト完全連動・全97単元（2,217語）＋JLPT単語を網羅。3D両面フリップ・ふりがな切替・全単語ネイティブ音声つき。</div>
+        </div>
+        <div class="dp-cat-foot">
+          <span class="dp-tag-pill">全11言語＆音声つき</span>
+          <span style="font-size:0.74rem; font-weight:700; color:#4D648D;">カードを開く →</span>
+        </div>
+      </a>
+
+      <!-- 3. ライティング -->
+      <div role="button" tabindex="0" class="dp-cat-card" onclick="openModal('writing')">
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div class="dp-cat-top">
+            <div class="dp-cat-head-left">
+              <span class="dp-cat-icon">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+              </span>
+              <div>
+                <div class="dp-cat-title">ライティング</div>
+                <div class="dp-cat-sub">書いて覚えるかな・漢字</div>
+              </div>
+            </div>
+            <span class="dp-cat-arrow">→</span>
+          </div>
+          <div class="dp-cat-desc">ひらがな・カタカナ・漢字の筆順アニメーション付きなぞり書き練習、読み書きドリル、そのまま印刷できるPDFシート。</div>
+        </div>
+      </div>
+
+      <!-- 4. 苦手克服 -->
+      <div role="button" tabindex="0" class="dp-cat-card" onclick="openModal('weakness')">
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div class="dp-cat-top">
+            <div class="dp-cat-head-left">
+              <span class="dp-cat-icon">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+              </span>
+              <div>
+                <div class="dp-cat-title">苦手克服</div>
+                <div class="dp-cat-sub">つまずきポイントを集中特訓</div>
+              </div>
+            </div>
+            <span class="dp-cat-arrow">→</span>
+          </div>
+          <div class="dp-cat-desc">曖昧さゼロの助詞徹底攻略（は・が・に・で・を）、間違えやすい動詞の活用、オノマトペ図鑑を自分のペースで習得。</div>
+        </div>
       </div>
     </div>
+  </section>
 
-    <!-- 4. テキスト -->
-    <div class="portal-card" onclick="openModal('curriculum')">
-      <div>
-        <div class="card-top">
-          <div class="card-icon-box icon-blue">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+  <!-- ================= TAB 3: 実践 ================= -->
+  <section id="dp-panel-practice" class="dp-tab-panel">
+    <div class="dp-grid-2">
+      <!-- 1. AIと会話特訓 -->
+      <div role="button" tabindex="0" class="dp-cat-card is-primary" onclick="openModal('conversation')">
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div class="dp-cat-top">
+            <div class="dp-cat-head-left">
+              <span class="dp-cat-icon">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16.5 8.5a3.5 3.5 0 0 1 0 5"/><path d="M19.5 6a7 7 0 0 1 0 10"/></svg>
+              </span>
+              <div>
+                <div class="dp-cat-title">AIと会話特訓</div>
+                <div class="dp-cat-sub">AIとロールプレイ会話</div>
+              </div>
+            </div>
+            <span class="dp-cat-arrow">→</span>
           </div>
-          <span class="card-badge badge-blue">全12ステージ（65教材）</span>
+          <div class="dp-cat-desc">カフェ・旅行・仕事などのリアルな場面をAIとロールプレイ。自然な日本語への添削や単語タップ辞書にも対応。</div>
         </div>
-        <div class="card-title" style="display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;"><span>テキスト</span><span style="font-size:0.9rem; font-weight:700; color:var(--text-sub);">Textbooks</span></div>
-        <div class="card-desc">基礎から応用まで完全体系化。全65レッスン教材をワンタップで開いて学習。進捗管理・共有ノート対応。</div>
-        <div class="card-tags">
-          <span class="card-tag">Stage 1〜12体系</span>
-          <span class="card-tag">各課テキスト直通</span>
-          <span class="card-tag">進捗管理</span>
-          <span class="card-tag">先生の共有ノート</span>
+        <div class="dp-cat-foot">
+          <span class="dp-cat-active-pill">人気機能</span>
+          <span style="font-size:0.74rem; font-weight:700; color:#4D648D;">会話を始める →</span>
         </div>
       </div>
-      <div class="card-action-row">
-        <span>テキスト一覧を開く (Open Textbooks)</span>
-        <span>→</span>
+
+      <!-- 2. 瞬間スピーキング（準備中） -->
+      <div aria-disabled="true" class="dp-cat-card dp-coming-soon">
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div class="dp-cat-top">
+            <div class="dp-cat-head-left">
+              <span class="dp-cat-icon">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              </span>
+              <div>
+                <div class="dp-cat-title">瞬間スピーキング</div>
+                <div class="dp-cat-sub">パッと口から出す発話練習</div>
+              </div>
+            </div>
+            <span class="dp-cs-badge">準備中</span>
+          </div>
+          <div class="dp-cat-desc">母国語を見てすぐ日本語で発話し、タップで答えとネイティブ音声を確認する瞬発スピーキング練習。</div>
+        </div>
+      </div>
+
+      <!-- 3. シチュエーション別日本語（準備中） -->
+      <div aria-disabled="true" class="dp-cat-card dp-coming-soon">
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div class="dp-cat-top">
+            <div class="dp-cat-head-left">
+              <span class="dp-cat-icon">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              </span>
+              <div>
+                <div class="dp-cat-title">シチュエーション別日本語</div>
+                <div class="dp-cat-sub">旅行・日常・仕事のリアル場面</div>
+              </div>
+            </div>
+            <span class="dp-cs-badge">準備中</span>
+          </div>
+          <div class="dp-cat-desc">レストラン・買い物・ホテル・病院・ビジネスなど、そのまま使えるフレーズを場面別に学ぶコース。</div>
+        </div>
+      </div>
+
+      <!-- 4. ビジネス敬語 -->
+      <a href="business_keigo.html" class="dp-cat-card">
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div class="dp-cat-top">
+            <div class="dp-cat-head-left">
+              <span class="dp-cat-icon">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+              </span>
+              <div>
+                <div class="dp-cat-title">ビジネス敬語</div>
+                <div class="dp-cat-sub">職場で使える敬語とメール</div>
+              </div>
+            </div>
+            <span class="dp-cat-arrow">→</span>
+          </div>
+          <div class="dp-cat-desc">変換カード（351表現）➔ 紛らわしい4択 ➔ 場面別発話＆件名から作るビジネスメール実践道場。</div>
+        </div>
+      </a>
+
+      <!-- 5. AI日記添削 -->
+      <div role="button" tabindex="0" class="dp-cat-card" onclick="openModal('diary')">
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div class="dp-cat-top">
+            <div class="dp-cat-head-left">
+              <span class="dp-cat-icon">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              </span>
+              <div>
+                <div class="dp-cat-title">AI日記添削</div>
+                <div class="dp-cat-sub">自然な日本語へやさしく添削</div>
+              </div>
+            </div>
+            <span class="dp-cat-arrow">→</span>
+          </div>
+          <div class="dp-cat-desc">今日のできごとや想いを自由に書くと、AIがより自然な言い回しや文法アドバイスを即座に提案します。</div>
+        </div>
       </div>
     </div>
+  </section>
 
-    <!-- 3. フラッシュカード (テキストの右横) -->
-    <div class="portal-card" onclick="window.location.href='index.html'">
-      <div>
-        <div class="card-top">
-          <div class="card-icon-box icon-pink">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+  <!-- ================= TAB 4: JLPT（極限シンプル1行カード ➔ 案3 N1〜N5パステル5色） ================= -->
+  <section id="dp-panel-jlpt" class="dp-tab-panel">
+    <div id="dp-jlpt-stage"></div>
+  </section>
+
+  <!-- ================= TAB 5: メディア ================= -->
+  <section id="dp-panel-media" class="dp-tab-panel">
+    <div class="dp-grid-2">
+      <!-- 1. ニュースで学ぶ日本語（既存モーダル稼働） -->
+      <div role="button" tabindex="0" class="dp-cat-card is-primary" onclick="openModal('news')">
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div class="dp-cat-top">
+            <div class="dp-cat-head-left">
+              <span class="dp-cat-icon">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><line x1="10" y1="8" x2="18" y2="8"/><line x1="10" y1="13" x2="18" y2="13"/></svg>
+              </span>
+              <div>
+                <div class="dp-cat-title">ニュースで学ぶ日本語</div>
+                <div class="dp-cat-sub">やさしい日本語ニュースと音声</div>
+              </div>
+            </div>
+            <span class="dp-cat-arrow">→</span>
           </div>
-          <span class="card-badge badge-pink">初級 全12ステージ連動（1,901語）</span>
-        </div>
-        <div class="card-title" style="display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;"><span>フラッシュカード</span><span style="font-size:0.9rem; font-weight:700; color:var(--text-sub);">Flashcards</span></div>
-        <div class="card-desc">テキスト完全連動・全83単元（1,901語）を完全網羅。3D両面カードフリップ、ふりがな切替、全単語ネイティブ音声、単元別学習・テスト。</div>
-        <div class="card-tags">
-          <span class="card-tag">全12ステージ・1,901語</span>
-          <span class="card-tag">3Dカードフリップ</span>
-          <span class="card-tag">全単語ネイティブ音声</span>
-          <span class="card-tag">単元シャッフル・テスト</span>
+          <div class="dp-cat-desc">日本の身近な話題をレベル別に読めるニュース教材。1分シャドーイング音声と動画連動で生きた日本語を習得。</div>
         </div>
       </div>
-      <div class="card-action-row">
-        <span>フラッシュカードを開く (Open Flashcards)</span>
-        <span>→</span>
+
+      <!-- 2. 今週のお題＆アンケート（準備中） -->
+      <div aria-disabled="true" class="dp-cat-card dp-coming-soon">
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div class="dp-cat-top">
+            <div class="dp-cat-head-left">
+              <span class="dp-cat-icon">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </span>
+              <div>
+                <div class="dp-cat-title">今週のお題＆アンケート</div>
+                <div class="dp-cat-sub">みんなの投票と1行トーク</div>
+              </div>
+            </div>
+            <span class="dp-cs-badge">準備中</span>
+          </div>
+          <div class="dp-cat-desc">週1回の選択式アンケート投票＆日本語1行投稿。毎週の結果発表を見ながら楽しく続けられます。</div>
+        </div>
+      </div>
+
+      <!-- 3. YouTube 動画（準備中） -->
+      <div aria-disabled="true" class="dp-cat-card dp-coming-soon">
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div class="dp-cat-top">
+            <div class="dp-cat-head-left">
+              <span class="dp-cat-icon">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              </span>
+              <div>
+                <div class="dp-cat-title">YouTube 動画</div>
+                <div class="dp-cat-sub">聞き流し・シャドーイング動画</div>
+              </div>
+            </div>
+            <span class="dp-cs-badge">準備中</span>
+          </div>
+          <div class="dp-cat-desc">スキマ時間に1分で観られる表現解説やシャドーイング動画で、生きたイントネーションを体感できます。</div>
+        </div>
+      </div>
+
+      <!-- 4. ブログ・コラム（準備中） -->
+      <div aria-disabled="true" class="dp-cat-card dp-coming-soon">
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div class="dp-cat-top">
+            <div class="dp-cat-head-left">
+              <span class="dp-cat-icon">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+              </span>
+              <div>
+                <div class="dp-cat-title">ブログ・コラム</div>
+                <div class="dp-cat-sub">ニュアンスの違いと日本文化</div>
+              </div>
+            </div>
+            <span class="dp-cs-badge">準備中</span>
+          </div>
+          <div class="dp-cat-desc">教科書には載っていない表現の使い分けや日本の暮らし・文化を、読みもの感覚で楽しく解説。</div>
+        </div>
       </div>
     </div>
+  </section>
 
-    <!-- 4. JLPT -->
-    <div class="portal-card" onclick="openModal('jlpt')">
-      <div>
-        <div class="card-top">
-          <div class="card-icon-box icon-purple">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+  <!-- ================= TAB 6: マイページ ================= -->
+  <section id="dp-panel-mypage" class="dp-tab-panel">
+    <div class="dp-stack">
+      <div class="dp-grid-2">
+        <!-- 1. マイリスト（リアルタイム同期 #hero-saved-vocab） -->
+        <div role="button" tabindex="0" class="dp-box-strong" onclick="openModal('mylist')" style="padding:22px; display:flex; align-items:flex-start; gap:14px; cursor:pointer;">
+          <span class="dp-cat-icon" style="background:#283655; color:#FFFFFF;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          </span>
+          <div style="flex:1; min-width:0;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <span style="font-size:1rem; font-weight:800; color:#1E1F26;">マイリスト</span>
+              <span style="font-size:0.9rem; font-weight:900; color:#283655;"><span id="hero-saved-vocab">0</span> 語</span>
+            </div>
+            <p style="font-size:0.78rem; color:#4D648D; margin-top:5px; line-height:1.5;">保存した単語や表現をまとめて復習・テストできます。</p>
           </div>
-          <span class="card-badge badge-purple">N5〜N1 完全対策</span>
         </div>
-        <div class="card-title" style="display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;"><span>JLPT</span><span style="font-size:0.9rem; font-weight:700; color:var(--text-sub);">JLPT Prep</span></div>
-        <div class="card-desc">厳格校閲・本番準拠の2,960問超。五十音順単語リスト、多言語解説つき実戦練習、模試テスト。</div>
-        <div class="card-tags">
-          <span class="card-tag">単語リスト（8,910語）</span>
-          <span class="card-tag">実戦練習（多言語解説）</span>
-          <span class="card-tag">本番模試</span>
+
+        <!-- 2. スマート復習（準備中） -->
+        <div aria-disabled="true" class="dp-box dp-coming-soon" style="padding:22px; display:flex; align-items:flex-start; gap:14px;">
+          <span class="dp-cat-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          </span>
+          <div style="flex:1; min-width:0;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <span style="font-size:1rem; font-weight:800; color:#1E1F26;">スマート復習</span>
+              <span class="dp-cs-badge">準備中</span>
+            </div>
+            <p style="font-size:0.78rem; color:#4D648D; margin-top:5px; line-height:1.5;">忘れる直前に自動で出題して、1日3分で記憶を定着。</p>
+          </div>
         </div>
       </div>
-      <div class="card-action-row">
-        <span>JLPT対策へ進む (JLPT Practice)</span>
-        <span>→</span>
+
+      <!-- 3. 学習進捗・履歴パネル（既存リアルタイム進捗IDと連動） -->
+      <div class="dp-box" style="padding:22px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding-bottom:14px; border-bottom:1px solid #EEF2F7; margin-bottom:16px;">
+          <div>
+            <div style="font-size:1rem; font-weight:800; color:#1E1F26;">学習進捗・履歴</div>
+            <div style="font-size:0.78rem; color:#4D648D; margin-top:3px;">
+              完了レッスン：<strong id="hero-completed-lessons" style="color:#1E1F26;">0 / 78</strong>
+              <span style="margin:0 8px; color:#D9DFEA;">／</span>
+              ポイント：<strong id="header-points-display" style="color:#1E1F26;">120 pt</strong>
+            </div>
+          </div>
+          <a href="mypage.html" class="dp-btn-navy">詳しいマイページを開く →</a>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <div style="display:flex; justify-content:space-between; font-size:0.78rem; font-weight:700; color:#4D648D;">
+            <span>全体進捗</span>
+            <span id="main-progress-text" style="color:#1E1F26;">0 / 78 レッスン完了 (0%)</span>
+          </div>
+          <div style="height:10px; border-radius:9999px; background:#D0E1F9; overflow:hidden;">
+            <div id="main-progress-bar" style="height:100%; width:0%; background:#283655; border-radius:9999px; transition:width 0.3s ease;"></div>
+          </div>
+        </div>
       </div>
     </div>
+  </section>
 
-    <!-- 6. ビジネス敬語 -->
-    <div class="portal-card" onclick="window.location.href='business_keigo.html'">
-      <div>
-        <div class="card-top">
-          <div class="card-icon-box icon-orange">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-          </div>
-          <span class="card-badge badge-blue">実践ビジネス</span>
-        </div>
-        <div class="card-title" style="display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;"><span>ビジネス敬語 実践道場</span><span style="font-size:0.9rem; font-weight:700; color:var(--text-sub);">Business Keigo</span></div>
-        <div class="card-desc">Step 1 基礎カード(351表現) ➔ Step 2 紛らわしい4択 ➔ Step 3 ヒントなし場面別「何と言う？」＆件名から作るビジネスメール道場。</div>
-        <div class="card-tags">
-          <span class="card-tag">🎴 Step1 変換カード</span>
-          <span class="card-tag">✍️ Step2 4択クイズ</span>
-          <span class="card-tag">🗣️ Step3 場面別発話</span>
-          <span class="card-tag">✉️ 件名からメール作成</span>
-          <span class="card-tag">🔊 Google TTS音声</span>
-        </div>
-      </div>
-      <div class="card-action-row">
-        <span>ビジネス敬語道場を開く (Open Business Keigo)</span>
-        <span>→</span>
-      </div>
-    </div>
+</main>
 
-    <!-- 7. ニュースで学ぶ日本語 -->
-    <div class="portal-card" onclick="openModal('news')">
-      <div>
-        <div class="card-top">
-          <div class="card-icon-box icon-green">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
-          </div>
-          <span class="card-badge badge-green">生きた日本語</span>
-        </div>
-        <div class="card-title" style="display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;"><span>ニュースで学ぶ日本語</span><span style="font-size:0.9rem; font-weight:700; color:var(--text-sub);">Learn with News</span></div>
-        <div class="card-desc">やさしい日本語から本格ニュースまでレベル別配信。1分シャドーイング再生と動画連動。</div>
-        <div class="card-tags">
-          <span class="card-tag">レベル別ニュース</span>
-          <span class="card-tag">1分シャドーイング</span>
-          <span class="card-tag">YouTube動画連動</span>
-        </div>
-      </div>
-      <div class="card-action-row">
-        <span>ニュースを読む・聴く (Read & Listen)</span>
-        <span>→</span>
-      </div>
-    </div>
-
-    <!-- 8. AI日記添削 -->
-    <div class="portal-card" onclick="openModal('diary')">
-      <div>
-        <div class="card-top">
-          <div class="card-icon-box icon-pink">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-          </div>
-          <span class="card-badge badge-pink">作文・表現力</span>
-        </div>
-        <div class="card-title" style="display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;"><span>AI日記添削</span><span style="font-size:0.9rem; font-weight:700; color:var(--text-sub);">AI Diary Correction</span></div>
-        <div class="card-desc">今日のできごとや想いを自由に書くと、AIがより自然な日本語や文法改善案を即座に提案。</div>
-        <div class="card-tags">
-          <span class="card-tag">自由日記添削</span>
-          <span class="card-tag">自然な言い回し</span>
-          <span class="card-tag">文法アドバイス</span>
-        </div>
-      </div>
-      <div class="card-action-row">
-        <span>日記を書いて添削する (Write Diary)</span>
-        <span>→</span>
-      </div>
-    </div>
-
-    <!-- 9. 苦手克服 -->
-    <div class="portal-card" onclick="openModal('weakness')">
-      <div>
-        <div class="card-top">
-          <div class="card-icon-box icon-blue">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          </div>
-          <span class="card-badge badge-blue">弱点集中突破</span>
-        </div>
-        <div class="card-title" style="display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;"><span>苦手克服</span><span style="font-size:0.9rem; font-weight:700; color:var(--text-sub);">Weakness Training</span></div>
-        <div class="card-desc">曖昧さゼロの助詞徹底攻略（は・が・に・で・を）、間違えやすい動詞の活用、オノマトペ図鑑。</div>
-        <div class="card-tags">
-          <span class="card-tag">🔥 助詞徹底攻略（は・が・に・で・を）</span>
-          <span class="card-tag">動詞活用マスター</span>
-          <span class="card-tag">オノマトペ図鑑</span>
-        </div>
-      </div>
-      <div class="card-action-row">
-        <span>弱点を克服する (Start Training)</span>
-        <span>→</span>
-      </div>
-    </div>
-
-  </div>
-</div>
+<!-- Mobile Fixed Bottom 5-Tab Bar (General Mode) -->
+<nav class="dp-mob-bottom-nav" aria-label="モバイルナビ">
+  <button type="button" class="dp-mob-tab is-active" id="dp-mob-home" onclick="dpOpenHub('home')">
+    <span class="dp-mob-tab-pill"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+    <span data-dp-i18n="tabHome">ホーム</span>
+  </button>
+  <button type="button" class="dp-mob-tab" id="dp-mob-basics" onclick="dpOpenHub('basics')">
+    <span class="dp-mob-tab-pill"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+    <span data-dp-i18n="tabBasics">基礎</span>
+  </button>
+  <button type="button" class="dp-mob-tab" id="dp-mob-practice" onclick="dpOpenHub('practice')">
+    <span class="dp-mob-tab-pill"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16.5 8.5a3.5 3.5 0 0 1 0 5"/></svg></span>
+    <span data-dp-i18n="tabPractice">実践</span>
+  </button>
+  <button type="button" class="dp-mob-tab" id="dp-mob-jlpt" onclick="dpOpenHub('jlpt')">
+    <span class="dp-mob-tab-pill"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 12l2 2 4-4"/></svg></span>
+    <span data-dp-i18n="tabJlpt">JLPT</span>
+  </button>
+  <button type="button" class="dp-mob-tab" id="dp-mob-mypage" onclick="dpOpenHub('mypage')">
+    <span class="dp-mob-tab-pill"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span>
+    <span data-dp-i18n="tabMypage">マイページ</span>
+  </button>
+</nav>
 
 <!-- ================= MODALS ================= -->
 
@@ -4338,8 +5411,11 @@ rt {
           受講中のレッスンをクリックすると、文法解説・例文・単語・音声プレイヤー付きのテキスト教材が直接開きます。
         </div>
                 <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a href="textbooks.html" id="curriculum-new-index-link" class="top-user-chip" style="background:#283655; color:white; font-size:0.82rem; border:none; cursor:pointer; font-weight:800; display:inline-flex; align-items:center; gap:4px; text-decoration:none;">
+            新テキスト一覧（全78レッスン）を開く →
+          </a>
           <a href="index.html" id="curriculum-flashcards-link" class="top-user-chip" style="background:#008698; color:white; font-size:0.82rem; border:none; cursor:pointer; font-weight:800; display:inline-flex; align-items:center; gap:4px; text-decoration:none;">
-            🃏 テキスト連動フラッシュカードを開く（1,901語）
+            🃏 テキスト連動フラッシュカードを開く（2,217語）
           </a>
           <button type="button" onclick="openLessonViewer('01_Stage1/Stage1-Lesson1.html', 'Stage 1 Lesson 1: わたしは〜です（自己紹介・肯定・否定・疑問文）')" class="top-user-chip" style="background:var(--kobe-blue); color:white; font-size:0.82rem; border:none; cursor:pointer;">
             Lesson 1テキストを直通で開く →
@@ -4406,85 +5482,159 @@ rt {
         <iframe id="lesson-viewer-iframe" class="lesson-viewer-iframe" src="about:blank" title="Lesson Content"></iframe>
         <canvas id="lesson-viewer-overlay-canvas" class="lesson-viewer-overlay-canvas" width="1200" height="900"></canvas>
         <div id="lesson-viewer-overlay-bar" class="lesson-viewer-overlay-bar">
-          <span id="lv-ov-student-scope-badge" style="font-size:0.70rem; font-weight:800; color:#A7F3D0; background:rgba(16,185,129,0.22); border:1px solid rgba(110,231,183,0.45); padding:2px 8px; border-radius:999px;" title="この書き込みはテキスト本体には上書きされず、他の生徒の画面や別の生徒へ切り替えた画面には一切表示されません">🔒 他生徒には非表示</span>
-          <button type="button" class="lv-ov-tool-btn active" onclick="setLvOverlayTool('pen', '#E11D48', this)">🔴 赤ペン</button>
-          <button type="button" class="lv-ov-tool-btn" onclick="setLvOverlayTool('pen', '#0284C7', this)">🔵 青ペン</button>
-          <button type="button" class="lv-ov-tool-btn" onclick="setLvOverlayTool('pen', '#1E293B', this)">⚫ 黒ペン</button>
-          <button type="button" class="lv-ov-tool-btn" style="border-color:#FDE047;" onclick="setLvOverlayTool('highlighter', '#FACC15', this)" title="文字が透けて読める黄色蛍光マーカー（Shiftを押しながら引くと真っ直ぐな直線になります）">🖍️ 黄マーカー</button>
-          <button type="button" class="lv-ov-tool-btn" style="border-color:#F9A8D4;" onclick="setLvOverlayTool('highlighter', '#F472B6', this)" title="文字が透けて読めるピンク蛍光マーカー">🩷 桃マーカー</button>
-          <button type="button" class="lv-ov-tool-btn" style="border-color:#86EFAC;" onclick="setLvOverlayTool('highlighter', '#4ADE80', this)" title="文字が透けて読める緑蛍光マーカー">🟢 緑マーカー</button>
-          <select onchange="setLvOverlaySize(this.value)" style="padding:3px 6px; border-radius:999px; border:1px solid rgba(255,255,255,0.35); background:rgba(255,255,255,0.16); color:#FFF; font-size:0.72rem; font-weight:800; cursor:pointer;" title="ペン・マーカーの太さ">
-            <option value="2.2" style="color:#0F172A;">細</option>
-            <option value="3.5" selected style="color:#0F172A;">標準</option>
-            <option value="5.8" style="color:#0F172A;">太</option>
+          <span id="lv-ov-student-scope-badge" style="font-size:0.68rem; font-weight:800; color:#005864; background:#EBF8F5; border:1px solid #7ACBC1; padding:2px 8px; border-radius:999px;" title="この書き込みはテキスト本体には上書きされず、他の生徒の画面や別の生徒へ切り替えた画面には一切表示されません">他生徒非表示</span>
+          <!-- 確定パレット1（黄色・黒なし：4色・C2色アイコン） -->
+          <button type="button" class="lv-ov-tool-btn active" onclick="setLvOverlayTool('pen', '#D64F72', this)" title="ローズピンク">
+            <svg width="20" height="20" viewBox="0 0 32 32" fill="none"><path d="M5 24.5 C12 22.5, 22.5 13.5, 23 7.8 C23.3 5.2, 20.6 4.4, 18.2 6.6 C14.5 10, 10.8 18.8, 12.6 22.8 C14.2 26.2, 21.8 25.8, 25.8 21.6 C27.2 20, 26.4 18.2, 24.5 19" stroke="#D64F72" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button type="button" class="lv-ov-tool-btn" onclick="setLvOverlayTool('pen', '#2E6F9E', this)" title="スレートブルー">
+            <svg width="20" height="20" viewBox="0 0 32 32" fill="none"><path d="M5 24.5 C12 22.5, 22.5 13.5, 23 7.8 C23.3 5.2, 20.6 4.4, 18.2 6.6 C14.5 10, 10.8 18.8, 12.6 22.8 C14.2 26.2, 21.8 25.8, 25.8 21.6 C27.2 20, 26.4 18.2, 24.5 19" stroke="#2E6F9E" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <span class="lv-wb-sep"></span>
+          <button type="button" class="lv-ov-tool-btn" onclick="setLvOverlayTool('highlighter', '#F9A8D4', this)" title="マイルド桃蛍光マーカー（文字が透けて読めます）">
+            <svg width="20" height="20" viewBox="0 0 32 32" fill="none"><path d="M6 22 L24 8" stroke="#F9A8D4" stroke-opacity="0.78" stroke-width="8.5" stroke-linecap="round"/><path d="M7.5 23.5 L25.5 9.5" stroke="#EC4899" stroke-opacity="0.88" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+          <button type="button" class="lv-ov-tool-btn" onclick="setLvOverlayTool('highlighter', '#7DD3FC', this)" title="マイルド空蛍光マーカー（文字が透けて読めます）">
+            <svg width="20" height="20" viewBox="0 0 32 32" fill="none"><path d="M6 22 L24 8" stroke="#7DD3FC" stroke-opacity="0.78" stroke-width="8.5" stroke-linecap="round"/><path d="M7.5 23.5 L25.5 9.5" stroke="#0284C7" stroke-opacity="0.85" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+          <span class="lv-wb-sep"></span>
+          <select onchange="setLvOverlaySize(this.value)" style="height:30px; padding:0 6px; border-radius:8px; border:1px solid #D0E3E8; background:#FFFFFF; color:#132A2E; font-size:0.72rem; font-weight:700; cursor:pointer;" title="ペン・マーカーの太さ">
+            <option value="2.2">細</option>
+            <option value="3.5" selected>標準</option>
+            <option value="5.8">太</option>
           </select>
-          <button type="button" class="lv-ov-tool-btn" onclick="setLvOverlayTool('eraser', '', this)">🧹 消しゴム</button>
-          <button type="button" id="lv-ov-undo-btn" onclick="undoLvOverlayCanvas()" disabled title="1つ戻る (Cmd+Z / Ctrl+Z)">↩️ 戻る</button>
-          <button type="button" id="lv-ov-redo-btn" onclick="redoLvOverlayCanvas()" disabled title="1つ進む (Cmd+Shift+Z)">↪️ 進む</button>
-          <button type="button" onclick="clearLvOverlayCanvas()" title="全消去（間違えて押しても『↩️戻る』で復元できます）">🗑️ 全消去</button>
-          <button type="button" style="background:#10B981; border-color:#10B981;" onclick="toggleLessonViewerOverlayPen()">👆 スクロールに戻る</button>
+          <button type="button" class="lv-ov-tool-btn" onclick="setLvOverlayTool('eraser', '', this)" title="消しゴム" aria-label="消しゴム">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>
+          </button>
+          <button type="button" id="lv-ov-undo-btn" onclick="undoLvOverlayCanvas()" disabled title="1つ戻る (Cmd+Z / Ctrl+Z)" aria-label="戻る">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+          </button>
+          <button type="button" id="lv-ov-redo-btn" onclick="redoLvOverlayCanvas()" disabled title="1つ進む (Cmd+Shift+Z)" aria-label="進む">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3L21 13"/></svg>
+          </button>
+          <button type="button" onclick="clearLvOverlayCanvas()" title="全消去（戻るで復元可能）" aria-label="全消去">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+          </button>
+          <button type="button" class="lv-ov-done-btn" onclick="toggleLessonViewerOverlayPen()" title="スクロールに戻る">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            <span>終了</span>
+          </button>
         </div>
       </div>
 
-      <!-- 先生用：テキスト横並びペンタブ黒板ドック -->
+      <!-- 先生用：画面分割ペンタブ板書（新クリーンデザイン・C2色アイコン・2B鉛筆Aデフォルト・3設定は小?設定内） -->
       <div id="lesson-viewer-wb-dock" class="lesson-viewer-wb-dock">
-        <div style="background:#143D5E; color:#FFFFFF; padding:7px 12px; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-          <span style="font-size:0.8rem; font-weight:800;">🎨 授業板書ボード（筆圧対応）</span>
-          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-            <button type="button" id="lv-wb-maximize-btn" onclick="toggleLvSplitWbMaximize()" style="background:#0284C7; border:1px solid #7DD3FC; color:#FFF; border-radius:999px; padding:2px 10px; font-size:0.73rem; font-weight:800; cursor:pointer;" title="黒板を画面いっぱいに広げてペンタブ全体と位置を合わせやすくします">⛶ 黒板を最大化</button>
-            <button type="button" onclick="toggleLessonViewerSplitBoard()" style="background:rgba(255,255,255,0.16); border:1px solid rgba(255,255,255,0.35); color:#FFF; border-radius:999px; padding:2px 10px; font-size:0.74rem; font-weight:800; cursor:pointer;">閉じる ✕</button>
+        <div style="background:#004751; color:#FFFFFF; padding:8px 12px; display:flex; align-items:center; justify-content:space-between; gap:8px;">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="12.5" rx="2.5"/><path d="M12 16v4.5"/><path d="M8.5 20.5h7"/></svg>
+            <span style="font-size:0.82rem; font-weight:800;">授業板書</span>
+            <button type="button" id="lv-wb-pencil-pill" onclick="toggleLvSplitWbPencilMode(!(_lvSplitWbInstance && _lvSplitWbInstance.pencilMode))" style="background:#FFF4C2; color:#132A2E; border:none; border-radius:999px; padding:2px 9px; font-size:0.7rem; font-weight:800; cursor:pointer;" title="2B鉛筆タッチ ⇄ なめらかペン切替">2B 鉛筆</button>
+          </div>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <button type="button" id="lv-wb-maximize-btn" onclick="toggleLvSplitWbMaximize()" style="width:28px; height:28px; display:inline-flex; align-items:center; justify-content:center; background:rgba(255,255,255,0.14); border:1px solid rgba(255,255,255,0.3); color:#FFF; border-radius:8px; cursor:pointer;" title="黒板を最大化 / 横並びに戻す" aria-label="最大化">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            </button>
+            <button type="button" onclick="toggleLessonViewerSplitBoard()" style="width:28px; height:28px; display:inline-flex; align-items:center; justify-content:center; background:rgba(255,255,255,0.14); border:1px solid rgba(255,255,255,0.3); color:#FFF; border-radius:8px; cursor:pointer;" title="板書を閉じる" aria-label="閉じる">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
           </div>
         </div>
-        <div style="padding:8px 10px; background:#E2E8F0; display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
-          <button type="button" class="lv-wb-btn active" onclick="setLvSplitWbTool('pen', '#1E293B', this)">🖊️黒</button>
-          <button type="button" class="lv-wb-btn" onclick="setLvSplitWbTool('pen', '#E11D48', this)">🖊️赤</button>
-          <button type="button" class="lv-wb-btn" onclick="setLvSplitWbTool('pen', '#0284C7', this)">🖊️青</button>
-          <button type="button" class="lv-wb-btn" onclick="setLvSplitWbTool('pen', '#059669', this)">🖊️緑</button>
-          <button type="button" class="lv-wb-btn" onclick="setLvSplitWbTool('highlighter', '#FACC15', this)">🖍️黄蛍光</button>
-          <button type="button" class="lv-wb-btn" onclick="setLvSplitWbTool('highlighter', '#F472B6', this)">🩷桃蛍光</button>
-          <button type="button" class="lv-wb-btn" onclick="setLvSplitWbTool('eraser', '#FFFDF9', this)">🧹消去</button>
-          <select onchange="setLvSplitWbSize(this.value)" style="padding:3px 6px; border-radius:7px; border:1px solid #CBD5E1; font-size:0.74rem; font-weight:700;">
+        <div style="padding:7px 10px; background:#F6FAFB; border-bottom:1px solid #D8EAEE; display:flex; align-items:center; gap:4px; flex-wrap:wrap;">
+          <!-- C2色アイコン：ペン4色（筆記体クルン ℓ） -->
+          <button type="button" class="lv-wb-color-btn active" onclick="setLvSplitWbTool('pen', '#2B343B', this)" title="黒（グラファイト）">
+            <svg width="21" height="21" viewBox="0 0 32 32" fill="none"><path d="M5 24.5 C12 22.5, 22.5 13.5, 23 7.8 C23.3 5.2, 20.6 4.4, 18.2 6.6 C14.5 10, 10.8 18.8, 12.6 22.8 C14.2 26.2, 21.8 25.8, 25.8 21.6 C27.2 20, 26.4 18.2, 24.5 19" stroke="#2B343B" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button type="button" class="lv-wb-color-btn" onclick="setLvSplitWbTool('pen', '#D64F72', this)" title="赤（ローズピンク）">
+            <svg width="21" height="21" viewBox="0 0 32 32" fill="none"><path d="M5 24.5 C12 22.5, 22.5 13.5, 23 7.8 C23.3 5.2, 20.6 4.4, 18.2 6.6 C14.5 10, 10.8 18.8, 12.6 22.8 C14.2 26.2, 21.8 25.8, 25.8 21.6 C27.2 20, 26.4 18.2, 24.5 19" stroke="#D64F72" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button type="button" class="lv-wb-color-btn" onclick="setLvSplitWbTool('pen', '#2E6F9E', this)" title="青（スレートブルー）">
+            <svg width="21" height="21" viewBox="0 0 32 32" fill="none"><path d="M5 24.5 C12 22.5, 22.5 13.5, 23 7.8 C23.3 5.2, 20.6 4.4, 18.2 6.6 C14.5 10, 10.8 18.8, 12.6 22.8 C14.2 26.2, 21.8 25.8, 25.8 21.6 C27.2 20, 26.4 18.2, 24.5 19" stroke="#2E6F9E" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button type="button" class="lv-wb-color-btn" onclick="setLvSplitWbTool('pen', '#1E8A68', this)" title="緑（フォレストグリーン）">
+            <svg width="21" height="21" viewBox="0 0 32 32" fill="none"><path d="M5 24.5 C12 22.5, 22.5 13.5, 23 7.8 C23.3 5.2, 20.6 4.4, 18.2 6.6 C14.5 10, 10.8 18.8, 12.6 22.8 C14.2 26.2, 21.8 25.8, 25.8 21.6 C27.2 20, 26.4 18.2, 24.5 19" stroke="#1E8A68" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <span class="lv-wb-sep"></span>
+          <!-- C2色アイコン：蛍光2色（斜めマーカー帯） -->
+          <button type="button" class="lv-wb-color-btn" onclick="setLvSplitWbTool('highlighter', '#FACC15', this)" title="黄蛍光">
+            <svg width="21" height="21" viewBox="0 0 32 32" fill="none"><path d="M6 22 L24 8" stroke="#FACC15" stroke-opacity="0.64" stroke-width="8.5" stroke-linecap="round"/><path d="M7.5 23.5 L25.5 9.5" stroke="#EAB308" stroke-opacity="0.9" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+          <button type="button" class="lv-wb-color-btn" onclick="setLvSplitWbTool('highlighter', '#F472B6', this)" title="桃蛍光">
+            <svg width="21" height="21" viewBox="0 0 32 32" fill="none"><path d="M6 22 L24 8" stroke="#F472B6" stroke-opacity="0.60" stroke-width="8.5" stroke-linecap="round"/><path d="M7.5 23.5 L25.5 9.5" stroke="#EC4899" stroke-opacity="0.88" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+          <span class="lv-wb-sep"></span>
+          <!-- 統一ラインSVGアイコン群（絵文字ゼロ） -->
+          <button type="button" class="lv-wb-btn" onclick="setLvSplitWbTool('eraser', '#FFFDF9', this)" title="消しゴム" aria-label="消しゴム">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>
+          </button>
+          <button type="button" class="lv-wb-btn" onclick="stampLvSplitWbText()" title="文字入力（Klee One）" aria-label="文字入力">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+          </button>
+          <select onchange="setLvSplitWbSize(this.value)" style="height:30px; padding:0 5px; border-radius:8px; border:1px solid #D0E3E8; background:#FFFFFF; color:#132A2E; font-size:0.72rem; font-weight:700;">
             <option value="2.2">細</option>
             <option value="3.2" selected>標準</option>
             <option value="5.5">太</option>
           </select>
-          <select onchange="setLvSplitWbBg(this.value)" style="padding:3px 6px; border-radius:7px; border:1px solid #CBD5E1; font-size:0.74rem; font-weight:700;">
+          <select onchange="setLvSplitWbBg(this.value)" style="height:30px; padding:0 5px; border-radius:8px; border:1px solid #D0E3E8; background:#FFFFFF; color:#132A2E; font-size:0.72rem; font-weight:700;">
             <option value="lined" selected>横罫</option>
             <option value="plain">白紙</option>
             <option value="grid">方眼</option>
             <option value="kanji">漢字マス</option>
           </select>
-          <button type="button" class="lv-wb-btn" onclick="stampLvSplitWbText()">🔤文字</button>
-          <button type="button" class="lv-wb-btn" onclick="undoLvSplitWb()">↩️</button>
-          <button type="button" class="lv-wb-btn" onclick="redoLvSplitWb()">↪️</button>
-          <button type="button" class="lv-wb-btn" onclick="clearLvSplitWb()">🗑️</button>
-          <label style="display:inline-flex; align-items:center; gap:3px; font-size:0.71rem; font-weight:800; color:#0F172A; background:#E0F2FE; border:1px solid #7DD3FC; padding:2px 7px; border-radius:999px; cursor:pointer;" title="ペン先が浮いている微弱な反応で線が出るのを防ぎ、しっかり接地した瞬間から書き始めます">
-            <input type="checkbox" id="lv-wb-opt-firmcontact" checked onchange="toggleLvSplitWbFirmContact(this.checked)" />
-            <span>🎯しっかり接地</span>
-          </label>
-          <label style="display:inline-flex; align-items:center; gap:3px; font-size:0.71rem; font-weight:800; color:#0F172A; background:#FEF9C3; border:1px solid #FDE047; padding:2px 7px; border-radius:999px; cursor:pointer;" title="板タブの手ブレをなめらかに補正します">
-            <input type="checkbox" id="lv-wb-opt-smoothing" checked onchange="toggleLvSplitWbSmoothing(this.checked)" />
-            <span>✨美文字</span>
-          </label>
-          <label style="display:inline-flex; align-items:center; gap:3px; font-size:0.71rem; font-weight:800; color:#0F172A; background:#ECFDF5; border:1px solid #6EE7B7; padding:2px 7px; border-radius:999px; cursor:pointer;" title="手のひらタッチやMacBookトラックパッドの割り込み誤反応を防ぎます">
-            <input type="checkbox" id="lv-wb-opt-palmguard" checked onchange="toggleLvSplitWbPalmGuard(this.checked)" />
-            <span>✋誤反応防止</span>
-          </label>
-          <button type="button" class="lv-wb-btn" style="background:#EFF6FF; color:#1D4ED8; border-color:#93C5FD;" onclick="if(window.LessonHub && window.LessonHub.openPenTabletFaqModal) window.LessonHub.openPenTabletFaqModal()">❓ペンタブFAQ</button>
+          <span class="lv-wb-sep"></span>
+          <button type="button" class="lv-wb-btn" onclick="undoLvSplitWb()" title="1つ戻る" aria-label="戻る">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+          </button>
+          <button type="button" class="lv-wb-btn" onclick="redoLvSplitWb()" title="1つ進む" aria-label="進む">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3L21 13"/></svg>
+          </button>
+          <button type="button" class="lv-wb-btn" onclick="clearLvSplitWb()" title="このページを全消去" aria-label="全消去">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+          </button>
+          <!-- 小さなFAQ＆設定ボタン（しっかり接地・美文字・誤反応防止・2B鉛筆・ペンタブFAQを格納） -->
+          <button type="button" class="lv-wb-faq-mini" onclick="toggleLvWbSettingsPopover()" title="ペンタブ設定 ＆ FAQ" aria-label="設定とFAQ">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </button>
         </div>
-        <div id="lv-wb-page-pills" style="padding:6px 10px; background:#F8FAFC; border-bottom:1px solid #CBD5E1; display:flex; align-items:center; gap:5px; flex-wrap:wrap;"></div>
-        <div style="flex:1; padding:8px; overflow:auto; display:flex; align-items:center; justify-content:center; background:#E2E8F0;">
-          <div style="width:100%; background:#FFFDF9; border:2px solid #94A3B8; border-radius:10px; overflow:hidden; box-shadow:0 4px 12px rgba(0,0,0,0.08);">
+        <!-- 小さな?アイコンから開く設定＆FAQポップオーバー（3項目はすべてデフォルトON） -->
+        <div id="lv-wb-settings-popover" class="lv-wb-settings-popover">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+            <span style="font-size:0.8rem; font-weight:800; color:#004751;">板書・ペンタブ設定（標準ON）</span>
+            <button type="button" class="lv-wb-btn" style="width:24px; height:24px; min-width:24px;" onclick="toggleLvWbSettingsPopover(false)" aria-label="閉じる">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+          <label class="lv-wb-pop-row" title="ペン先が浮いている微弱な反応で線が出るのを防ぎ、しっかり接地した瞬間から書き始めます">
+            <span>しっかり接地（ズレ防止）</span>
+            <input type="checkbox" id="lv-wb-opt-firmcontact" checked onchange="toggleLvSplitWbFirmContact(this.checked)" />
+          </label>
+          <label class="lv-wb-pop-row" title="板タブの手ブレをなめらかに補正します">
+            <span>美文字補正（手ブレ軽減）</span>
+            <input type="checkbox" id="lv-wb-opt-smoothing" checked onchange="toggleLvSplitWbSmoothing(this.checked)" />
+          </label>
+          <label class="lv-wb-pop-row" title="手のひらタッチやMacBookトラックパッドの割り込み誤反応を防ぎます">
+            <span>誤反応防止（手・トラックパッド）</span>
+            <input type="checkbox" id="lv-wb-opt-palmguard" checked onchange="toggleLvSplitWbPalmGuard(this.checked)" />
+          </label>
+          <label class="lv-wb-pop-row" title="2B鉛筆の紙目グレイン表現をON/OFFします">
+            <span>2B 鉛筆タッチ（紙目質感）</span>
+            <input type="checkbox" id="lv-wb-opt-pencil" checked onchange="toggleLvSplitWbPencilMode(this.checked)" />
+          </label>
+          <button type="button" style="width:100%; margin-top:4px; padding:7px 10px; border-radius:9px; border:1px solid #008698; background:#EBF8F5; color:#004751; font-size:0.75rem; font-weight:800; cursor:pointer;" onclick="toggleLvWbSettingsPopover(false); if(window.LessonHub && window.LessonHub.openPenTabletFaqModal) window.LessonHub.openPenTabletFaqModal()">ペンタブ設定ガイド・FAQを開く</button>
+        </div>
+        <div id="lv-wb-page-pills" style="padding:6px 10px; background:#FFFFFF; border-bottom:1px solid #E5F0F2; display:flex; align-items:center; gap:5px; flex-wrap:wrap;"></div>
+        <div style="flex:1; padding:8px; overflow:auto; display:flex; align-items:center; justify-content:center; background:#F0F6F7;">
+          <div style="width:100%; background:#FFFDF9; border:1.5px solid #C4DFE6; border-radius:10px; overflow:hidden; box-shadow:0 4px 12px rgba(0,48,56,0.06);">
             <canvas id="lesson-viewer-wb-canvas" width="900" height="620" style="width:100%; height:auto; display:block; touch-action:none; cursor:crosshair;"></canvas>
           </div>
         </div>
-        <div style="padding:8px 12px; background:#FFFFFF; border-top:1.5px solid #CBD5E1; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+        <div style="padding:8px 12px; background:#F6FAFB; border-top:1px solid #D8EAEE; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
           <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-            <span style="font-size:0.76rem; font-weight:800; color:#143D5E;">👤 保存先生徒：</span>
-            <select id="lv-wb-student-select" onchange="if(window.AppAuth && window.AppAuth.hasTeacherSession && window.AppAuth.hasTeacherSession()) window.AppAuth.switchTeacherTargetStudent(this.value)" style="padding:5px 8px; border-radius:8px; border:1.5px solid #80BFE0; font-size:0.78rem; font-weight:800; color:#143D5E;"></select>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3B595F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <select id="lv-wb-student-select" onchange="if(window.AppAuth && window.AppAuth.hasTeacherSession && window.AppAuth.hasTeacherSession()) window.AppAuth.switchTeacherTargetStudent(this.value)" style="padding:5px 8px; border-radius:8px; border:1px solid #BFD8DF; background:#FFFFFF; font-size:0.76rem; font-weight:700; color:#132A2E;"></select>
           </div>
-          <button type="button" onclick="saveLessonViewerBoardToStudent()" style="background:#1486AD; color:#FFFFFF; border:none; border-radius:9px; padding:7px 14px; font-size:0.78rem; font-weight:800; cursor:pointer;">
-            💾 この生徒の『今日の板書』へ保存
+          <button type="button" onclick="saveLessonViewerBoardToStudent()" style="display:inline-flex; align-items:center; gap:6px; background:#006897; color:#FFFFFF; border:none; border-radius:999px; padding:6px 14px; font-size:0.76rem; font-weight:800; cursor:pointer;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            <span>今日の板書へ保存</span>
           </button>
         </div>
       </div>
@@ -5006,15 +6156,15 @@ rt {
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
-<script src="database/class_vocab_data.js?v=20261207_1957"></script>
-<script src="database/jlpt_vocab_all.js?v=20261207_1957" async fetchpriority="low"></script>
-<script src="database/modern_slang_data.js?v=20261207_1957"></script>
-<script src="database/dictionary_data.js?v=20261207_1957" async fetchpriority="low"></script>
-<script src="js/smart_dictionary.js?v=20261207_1957"></script>
-<script src="js/data.js?v=20261207_1957"></script>
-<script src="auth.js?v=20261207_1957"></script>
-<script src="user_progress.js?v=20261207_1957"></script>
-<script src="js/lesson_hub.js?v=20261207_1957"></script>
+<script src="database/class_vocab_data.js?v=20261207_2117"></script>
+<script src="database/jlpt_vocab_all.js?v=20261207_2117" async fetchpriority="low"></script>
+<script src="database/modern_slang_data.js?v=20261207_2117"></script>
+<script src="database/dictionary_data.js?v=20261207_2117" async fetchpriority="low"></script>
+<script src="js/smart_dictionary.js?v=20261207_2117"></script>
+<script src="js/data.js?v=20261207_2117"></script>
+<script src="auth.js?v=20261207_2117"></script>
+<script src="user_progress.js?v=20261207_2117"></script>
+<script src="js/lesson_hub.js?v=20261207_2117"></script>
 
 <script src="database/kanji_practice_sheets_data.js"></script>
 <script src="database/kanji_writing_quiz_data.js"></script>
@@ -7095,33 +8245,43 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     {
       num: 1,
       stageCode: "Stage 1",
-      title: "出会い・身の回り・存在表現",
-      sub: "わたしは〜です / これ・それ・あれ / ここ・そこ / あります・います",
-      badge: "Lesson 1〜4",
+      title: "わたし・モノ・場所・存在",
+      sub: "わたしは〜です / の・も・家族 / これ・それ・あれ / ここ・そこ / あります・います / 位置全10語",
+      badge: "Lesson 1〜6",
       lessons: [
         {
-          name: "Lesson 1: 〜は〜です（基本文・所有・否定・疑問・も）",
-          topic: "〜は〜です / 〜の〜（私の・彼の） / 〜じゃありません / 〜ですか / 〜も / 総復習 ｜ 📚 FC: #03・#06・#07",
+          name: "Lesson 1: 〜は〜です / じゃありません / ですか？（名前・職業・国籍）",
+          topic: "会社員・銀行員・医者・看護師・先生・公務員・弁護士 ｜ FC: Jobs, Countries & Basics",
           file: "01_Stage1/Stage1-Lesson1.html"
         },
         {
-          name: "Lesson 2: これ／それ／あれ・〜の（指示詞・物の名前・所有）",
-          topic: "これ・それ・あれ / この・その・あの / 名詞＋の＋名詞 ｜ 📚 FC: #02・#55",
+          name: "Lesson 2: 助詞「の」（所有・所属）・「も」＆ 家族の呼び方",
+          topic: "父・母・兄・姉・弟・妹 / ご両親・いとこ ｜ FC: Family, Pronouns & Jobs",
           file: "01_Stage1/Stage1-Lesson2.html"
         },
         {
-          name: "Lesson 3: ここ／そこ／あそこ（場所・建物・方向・値段）",
-          topic: "ここ・そこ・あそこ / こちら・そちら・あちら / いくらですか ｜ 📚 FC: #04・#10・#55",
+          name: "Lesson 3: モノの指示語：これ・それ・あれ / この・その・あの",
+          topic: "辞書・ノート・手帳・鉛筆・消しゴム・鞄・傘・靴・鍵 ｜ FC: Everyday Items",
           file: "01_Stage1/Stage1-Lesson3.html"
         },
         {
-          name: "Lesson 4: 〜に〜があります／います（存在・所在・はとがの違い）",
-          topic: "人・動物「います」/ モノ・植物「あります」/ 上・下・前・後ろ ｜ 📚 FC: #05・#09・#56",
+          name: "Lesson 4: 場所の指示語：ここ・そこ・あそこ / 疑問詞：なに・だれ・どこ",
+          topic: "トイレ・売り場・地下・受付・会議室・事務所・図書館・スーパー ｜ FC: Places & Countries",
           file: "01_Stage1/Stage1-Lesson4.html"
         },
         {
-          name: "🏆 Stage 1 実戦総復習テスト＆会話演習",
-          topic: "Lesson 1〜4の文法・単語・聞き取り総まとめ ｜ 📚 FC: #00〜#10・#55〜#56",
+          name: "Lesson 5: 存在表現：〜に〜があります・います / 否定 / 〜や〜と（家族含む）",
+          topic: "部屋・机・椅子・犬・猫・鳥・スーパー・銀行・郵便局・公園 ｜ FC: Items, Places, Animals & Family",
+          file: "01_Stage1/Stage1-Lesson5.html"
+        },
+        {
+          name: "Lesson 6: 位置名詞（全10語：上・下・右・左・前・後ろ・中・外・隣・間）＋ まとめ",
+          topic: "全10位置名詞のサンドイッチ公式 ＋ Stage 1 総まとめ ｜ FC: Positions (10), Places & Items",
+          file: "01_Stage1/Stage1-Lesson6.html"
+        },
+        {
+          name: "Stage 1 実戦総復習テスト＆会話演習",
+          topic: "Stage 1 の文法・単語・聞き取り総まとめ",
           file: "01_Stage1/Stage1-総復習.html",
           isReview: true
         }
@@ -7707,7 +8867,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
   let _lvSplitWbInstance = null;
   let _lvOverlayActive = false;
   let _lvOverlayTool = 'pen';
-  let _lvOverlayColor = '#E11D48';
+  let _lvOverlayColor = '#D64F72';
   let _lvOverlaySize = 3.5;
   let _lvOverlayAttached = false;
   let _lvOverlayUndoStack = [];
@@ -7880,9 +9040,37 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       if (smEl) smEl.checked = !!_lvSplitWbInstance.smoothing;
       const pgEl = document.getElementById('lv-wb-opt-palmguard');
       if (pgEl) pgEl.checked = !!_lvSplitWbInstance.palmGuard;
+      const penEl = document.getElementById('lv-wb-opt-pencil');
+      if (penEl) penEl.checked = !!_lvSplitWbInstance.pencilMode;
+      const pill = document.getElementById('lv-wb-pencil-pill');
+      if (pill) {
+        pill.textContent = _lvSplitWbInstance.pencilMode ? '2B 鉛筆' : 'ペン';
+        pill.style.background = _lvSplitWbInstance.pencilMode ? '#FFF4C2' : 'rgba(255,255,255,0.16)';
+        pill.style.color = _lvSplitWbInstance.pencilMode ? '#132A2E' : '#FFFFFF';
+      }
       renderLvWbPagePills();
     }
     populateLvWbStudentSelect();
+  }
+
+  function toggleLvWbSettingsPopover(force) {
+    const pop = document.getElementById('lv-wb-settings-popover');
+    if (!pop) return;
+    const next = (typeof force === 'boolean') ? force : !pop.classList.contains('open');
+    pop.classList.toggle('open', next);
+  }
+
+  function toggleLvSplitWbPencilMode(checked) {
+    if (_lvSplitWbInstance) _lvSplitWbInstance.pencilMode = !!checked;
+    localStorage.setItem('haku_wb_pencil_mode', checked ? 'true' : 'false');
+    const penEl = document.getElementById('lv-wb-opt-pencil');
+    if (penEl) penEl.checked = !!checked;
+    const pill = document.getElementById('lv-wb-pencil-pill');
+    if (pill) {
+      pill.textContent = checked ? '2B 鉛筆' : 'ペン';
+      pill.style.background = checked ? '#FFF4C2' : 'rgba(255,255,255,0.16)';
+      pill.style.color = checked ? '#132A2E' : '#FFFFFF';
+    }
   }
 
   function toggleLvSplitWbFirmContact(checked) {
@@ -7912,13 +9100,14 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     if (!isOpening) {
       dock.classList.remove('wb-maximized');
       if (iframePane) iframePane.style.display = '';
-      if (maxBtn) maxBtn.textContent = '⛶ 黒板を最大化';
+      if (maxBtn) maxBtn.title = '黒板を最大化 / 横並びに戻す';
+      toggleLvWbSettingsPopover(false);
     }
     if (box) box.classList.toggle('split-board-open', isOpening);
     if (btn) btn.classList.toggle('active', isOpening);
     if (isOpening) {
       setTimeout(() => ensureLvSplitWbInitialized(), 30);
-      if (typeof showToast === 'function') showToast('🖊️ テキストの横にペンタブ黒板を開きました！');
+      if (typeof showToast === 'function') showToast('画面分割で板書を開きました');
     }
   }
 
@@ -7929,7 +9118,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     if (!dock) return;
     const isMax = dock.classList.toggle('wb-maximized');
     if (iframePane) iframePane.style.display = isMax ? 'none' : '';
-    if (maxBtn) maxBtn.textContent = isMax ? '📖 横並びに戻す' : '⛶ 黒板を最大化';
+    if (maxBtn) maxBtn.title = isMax ? '横並びに戻す' : '黒板を最大化';
   }
 
   function setLvSplitWbTool(tool, color, btnEl) {
@@ -7937,7 +9126,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     if (!_lvSplitWbInstance) return;
     _lvSplitWbInstance.tool = tool;
     _lvSplitWbInstance.color = color;
-    document.querySelectorAll('#lesson-viewer-wb-dock .lv-wb-btn').forEach(b => {
+    document.querySelectorAll('#lesson-viewer-wb-dock .lv-wb-color-btn, #lesson-viewer-wb-dock .lv-wb-btn').forEach(b => {
       if (b.textContent.indexOf('黒板') < 0 && b.textContent.indexOf('ページ') < 0) b.classList.remove('active');
     });
     if (btnEl) btnEl.classList.add('active');
@@ -16960,6 +18149,12 @@ Advice: Explanation in ${targetLangName} why it is corrected.
         syncLvPerStudentContext();
       });
     }
+    window.addEventListener('storage', (ev) => {
+      if (ev && (ev.key === 'haku_current_student_id' || ev.key === 'haku_teacher_session' || ev.key === 'haku_teacher_student_view_mode' || ev.key === 'haku_auth_sync_ts')) {
+        if (window.AppAuth && typeof window.AppAuth.syncSessionFromStorage === 'function') window.AppAuth.syncSessionFromStorage();
+        syncLvPerStudentContext();
+      }
+    });
   });
 
   // キーボード操作対応
@@ -17003,5 +18198,437 @@ Advice: Explanation in ${targetLangName} why it is corrected.
   <div style="position:absolute; bottom:-6px; left:50%; transform:translateX(-50%); width:0; height:0; border-left:6px solid transparent; border-right:6px solid transparent; border-top:6px solid #0F172A;"></div>
 </div>
 
+<script>
+(function(){
+  function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  window.renderPortalCurrentHomeworkBanner = function() {
+    var el = document.getElementById('portal-current-hw-banner');
+    if (!el) return;
+    var auth = window.AppAuth;
+    var st = auth && auth.currentStudent;
+    var sid = (st && st.id && st.id !== 'haku' && st.id !== 'admin') ? String(st.id) : '';
+    if (!sid || !auth || typeof auth.getCurrentHomeworkForStudent !== 'function') {
+      el.style.display = 'none';
+      return;
+    }
+    var sum = auth.getCurrentHomeworkForStudent(sid);
+    var hw = sum.currentPending;
+    if (!hw) {
+      el.style.display = 'none';
+      return;
+    }
+    var url = hw.lessonUrl || 'mypage.html?tab=homework';
+    var extra = sum.pendingList.length > 1 ? '（ほか未提出 ' + (sum.pendingList.length - 1) + '件）' : '';
+    el.style.display = 'flex';
+    el.innerHTML =
+      '<div style="flex:1; min-width:220px;">' +
+        '<div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">' +
+          '<span style="display:inline-flex; align-items:center; gap:4px; background:#FFF4C2; color:#7A5600; border:1px solid #DEC96F; border-radius:999px; padding:2px 10px; font-size:0.74rem; font-weight:800;">📌 今回の宿題 / Current Homework</span>' +
+          (extra ? '<span style="font-size:0.75rem; font-weight:800; color:#B45309;">' + esc(extra) + '</span>' : '') +
+        '</div>' +
+        '<div style="font-size:1rem; font-weight:800; color:#1E1F26;">' + esc(hw.title) + '</div>' +
+        (hw.prompt ? '<div style="font-size:0.8rem; color:#4A5568; margin-top:2px;">' + esc(hw.prompt) + '</div>' : '') +
+      '</div>' +
+      '<a href="' + esc(url) + '" style="display:inline-flex; align-items:center; gap:6px; background:#283655; color:#FFFFFF; border-radius:999px; padding:10px 18px; font-size:0.84rem; font-weight:800; text-decoration:none; white-space:nowrap;">今すぐ宿題へ飛ぶ →</a>';
+  };
+  window.addEventListener('load', function(){ window.renderPortalCurrentHomeworkBanner(); setTimeout(window.renderPortalCurrentHomeworkBanner, 450); });
+  window.addEventListener('haku-auth-synced', window.renderPortalCurrentHomeworkBanner);
+  window.addEventListener('storage', function(ev){ if (ev && ev.key && ev.key.startsWith('haku_student_homework_')) window.renderPortalCurrentHomeworkBanner(); });
+})();
+</script>
+
+<!-- =========================================================================
+     DESIGN-PREVIEW1 GENERAL 6-TAB CONTROLLER + 6-BANNER CAROUSEL + JLPT PATTERN 3
+     (一般6タブ専用：ログイン前LP・共有生徒・先生タブ非表示)
+     ========================================================================= -->
+<script>
+(function(){
+  const DP_I18N = {
+    ja: {
+      appName: '日本語アプリ', btnSearch: '検索', langLabel: '日本語',
+      tabHome: 'ホーム', tabBasics: '基礎', tabPractice: '実践', tabJlpt: 'JLPT', tabMedia: 'メディア', tabMypage: 'マイページ',
+      home3Title: 'これ、日本語で何と言う？', home3Btn: '言い換える',
+      homeTutorTitle: '日本語の先生と会話練習しませんか？',
+      homeTutorSub: 'アプリで学んだ表現を、マンツーマンのオンライン授業ですぐに実践できます。',
+      searchPh: '単語検索（日本語・読み方・英語で検索）'
+    },
+    en: {
+      appName: 'Japanese App', btnSearch: 'Search', langLabel: 'English',
+      tabHome: 'Home', tabBasics: 'Basics', tabPractice: 'Practice', tabJlpt: 'JLPT', tabMedia: 'Media', tabMypage: 'My Page',
+      home3Title: 'How do you say this in Japanese?', home3Btn: 'Rephrase',
+      homeTutorTitle: 'Practice Speaking with a Teacher',
+      homeTutorSub: 'Try out what you learned in 1-on-1 lessons with a Japanese tutor.',
+      searchPh: 'Search words (Japanese, reading, or English)'
+    }
+  };
+  let dpLang = 'ja';
+  let dpCurrentHub = 'home';
+
+  window.dpHeaderWordSearch = function() {
+    const inp = document.getElementById('dp-header-search-input');
+    const q = inp ? inp.value.trim() : '';
+    window.location.href = q ? ('dictionary.html?q=' + encodeURIComponent(q)) : 'dictionary.html';
+  };
+
+  window.dpToggleLang = function() {
+    dpLang = dpLang === 'ja' ? 'en' : 'ja';
+    document.querySelectorAll('[data-dp-i18n]').forEach(el => {
+      const k = el.getAttribute('data-dp-i18n');
+      if (DP_I18N[dpLang][k]) el.textContent = DP_I18N[dpLang][k];
+    });
+    const hs = document.getElementById('dp-header-search-input');
+    if (hs) hs.placeholder = DP_I18N[dpLang].searchPh;
+    dpInitHomeCarousel();
+  };
+
+  window.dpOpenHub = function(hub) {
+    const valid = ['home', 'basics', 'practice', 'jlpt', 'media', 'mypage'];
+    if (!valid.includes(hub)) hub = 'home';
+    dpCurrentHub = hub;
+    valid.forEach(k => {
+      const panel = document.getElementById('dp-panel-' + k);
+      if (panel) panel.classList.toggle('is-active', k === hub);
+      const rib = document.getElementById('dp-rib-' + k);
+      if (rib) rib.classList.toggle('is-active', k === hub);
+      const mob = document.getElementById('dp-mob-' + k);
+      if (mob) mob.classList.toggle('is-active', k === hub);
+    });
+    if (hub === 'home') {
+      dpInitHomeCarousel();
+    } else {
+      dpStopHomeCarousel();
+    }
+    if (hub === 'jlpt') {
+      dpRenderJlptStage();
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  /* ---- 6-Banner Center-Mode Infinite Peek Carousel (design-preview1) ---- */
+  const DP_HOME_SLIDES = [
+    { key: 'news',    tag: '毎日ニュース', isNew: true,  live: true,  title: 'ニュースで学ぶ日本語（レベル別・1分音声つき）', sub: 'やさしい日本語から本格ニュースまでシャドーイング対応', foot: 'タップして今すぐ読む・聴く →' },
+    { key: 'blog',    tag: 'ブログ・コラム', isNew: true, live: false, title: '「了解しました」vs「承知しました」', sub: '何が違う？ニュアンス徹底比較', foot: '表現の使い分け ｜ 準備中' },
+    { key: 'youtube', tag: 'YouTube 動画', isNew: true,  live: false, title: 'ネイティブが毎日使う自然な相づち 10選', sub: '聞き流し・シャドーイング対応 ｜ 日英字幕つき', foot: 'リアル会話リスニング ｜ 準備中' },
+    { key: 'poll',    tag: '先週のアンケート結果発表', isNew: true, live: false, title: '1位 ラーメン 44% ／ 2位 寿司 31%', sub: '投票 128件 ｜ お題：一番好きな日本の食べ物は？', foot: '毎週月曜に結果発表＆新しいお題を公開 ｜ 準備中' },
+    { key: 'feature', tag: 'おすすめ機能', isNew: false, live: false, title: '待受ウィジェットで単語を毎日1回チェック', sub: 'スマホを開くたびに自動で1語インプット', foot: 'iPhone・Android対応 ｜ 準備中' },
+    { key: 'insta',   tag: 'Instagram',   isNew: true,  live: false, title: '公式Instagramで毎日30秒の日本語リール', sub: '1日30秒で生きた日本語をインプット', foot: '毎日更新中 ｜ 準備中' }
+  ];
+
+  function dpRenderBannerSlide(s) {
+    if (s.key === 'youtube') {
+      return `
+        <div class="cc-card" style="background:linear-gradient(135deg,#283655 0%,#1A2338 100%); color:#FFFFFF;">
+          <div style="flex:1; padding:22px 24px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;">
+            <span style="display:inline-flex; align-items:center; gap:6px; padding:4px 12px; font-size:0.7rem; font-weight:800; background:#E02B36; color:#FFFFFF;">${s.tag}</span>
+            <h2 style="font-size:1.18rem; font-weight:800; line-height:1.35; margin:10px 0 6px;">${s.title}</h2>
+            <div style="width:40px; height:2px; background:#E02B36; margin-bottom:8px;"></div>
+            <p style="font-size:0.76rem; color:#D0E1F9;">${s.sub}</p>
+          </div>
+          <div style="padding:8px 14px; background:#EEF3FA; color:#283655; font-size:0.72rem; font-weight:800; text-align:center;">${s.foot}</div>
+        </div>`;
+    }
+    if (s.key === 'insta') {
+      return `
+        <div class="cc-card" style="padding:1.5px; background:linear-gradient(135deg,#7A2E9E 0%,#CF366C 55%,#E66A43 100%); color:#FFFFFF;">
+          <div style="flex:1; padding:22px 24px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;">
+            <span style="display:inline-flex; align-items:center; gap:6px; padding:4px 12px; font-size:0.7rem; font-weight:800; background:#FFFFFF; color:#9E1F4E;">${s.tag}</span>
+            <p style="font-size:0.74rem; opacity:0.95; margin-top:8px;">${s.sub}</p>
+            <h2 style="font-size:1.18rem; font-weight:800; line-height:1.35; margin-top:5px;">${s.title}</h2>
+          </div>
+          <div style="padding:8px 14px; background:#FFFFFF; color:#9E1F4E; font-size:0.72rem; font-weight:800; text-align:center;">${s.foot}</div>
+        </div>`;
+    }
+    const pals = {
+      news:    { bgCls: 'cc-bg-spotlight', grad: 'linear-gradient(135deg,#169691 0%,#0E6D6B 100%)', bBg: '#FFFFFF', bInk: '#0E6D6B', bar: '#FF9F43', fBg: '#0F7471', fInk: '#F0FAFA' },
+      blog:    { bgCls: 'cc-bg-polygon',   grad: 'linear-gradient(135deg,#209ED1 0%,#14749E 100%)', bBg: '#FFE66D', bInk: '#12364A', bar: '#FFE66D', fBg: '#157BA6', fInk: '#FFFFFF' },
+      poll:    { bgCls: 'cc-bg-pinstripe', grad: 'linear-gradient(135deg,#EA733B 0%,#C95522 100%)', bBg: '#FFE66D', bInk: '#1E1F26', bar: '#FFE66D', fBg: '#C7531F', fInk: '#FFF8F0' },
+      feature: { bgCls: 'cc-bg-pinstripe', grad: 'linear-gradient(135deg,#1B4D6B 0%,#113247 100%)', bBg: '#4ECDC4', bInk: '#0D2A3B', bar: '#4ECDC4', fBg: '#E8F1F6', fInk: '#1B4D6B' }
+    };
+    const pal = pals[s.key] || pals.news;
+    return `
+      <div class="cc-card ${pal.bgCls}" style="background:${pal.grad}; color:#FFFFFF;">
+        <div style="flex:1; padding:22px 24px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; position:relative; z-index:2;">
+          <span style="padding:4px 12px; font-size:0.7rem; font-weight:800; background:${pal.bBg}; color:${pal.bInk};">${s.tag}</span>
+          <h2 style="font-size:1.18rem; font-weight:800; line-height:1.35; margin:10px 0 6px;">${s.title}</h2>
+          <div style="width:40px; height:2px; background:${pal.bar}; margin-bottom:8px;"></div>
+          <p style="font-size:0.76rem; opacity:0.92;">${s.sub}</p>
+        </div>
+        <div style="padding:8px 14px; background:${pal.fBg}; color:${pal.fInk}; font-size:0.72rem; font-weight:800; text-align:center; position:relative; z-index:2;">${s.foot}</div>
+      </div>`;
+  }
+
+  const CC_CLONES = 2;
+  let ccIdx = CC_CLONES, ccBusy = false, ccTimer = null;
+  window._dpCcHover = false;
+
+  function dpStopHomeCarousel() { if (ccTimer) { clearInterval(ccTimer); ccTimer = null; } }
+  function dpCcMetrics() {
+    const vp = document.getElementById('cc-viewport');
+    const vw = vp ? vp.clientWidth : 960;
+    const isSp = vw < 600;
+    const slideW = Math.round(vw * (isSp ? 0.80 : 0.64));
+    const gap = isSp ? 12 : 24;
+    return { vw, slideW, gap, isSp };
+  }
+  function dpPositionCarousel(animate) {
+    const track = document.getElementById('cc-track');
+    if (!track) return;
+    const n = DP_HOME_SLIDES.length;
+    const { vw, slideW, gap, isSp } = dpCcMetrics();
+    track.style.gap = gap + 'px';
+    Array.from(track.children).forEach((el, i) => {
+      el.style.width = slideW + 'px';
+      el.classList.toggle('is-active', i === ccIdx);
+      el.classList.toggle('is-side', i !== ccIdx);
+    });
+    const leftEdge = (vw - slideW) / 2;
+    const arrowPos = Math.max(8, leftEdge - (isSp ? 22 : 52));
+    const prevBtn = document.getElementById('cc-prev');
+    const nextBtn = document.getElementById('cc-next');
+    if (prevBtn && nextBtn) {
+      prevBtn.style.left = arrowPos + 'px';
+      nextBtn.style.right = arrowPos + 'px';
+    }
+    const offset = (vw - slideW) / 2 - ccIdx * (slideW + gap);
+    track.classList.toggle('is-animating', animate);
+    track.style.transform = `translate3d(${offset}px, 0, 0)`;
+    const real = ((ccIdx - CC_CLONES) % n + n) % n;
+    document.querySelectorAll('.dp-cc-dot').forEach((d, i) => d.classList.toggle('is-active', i === real));
+  }
+  window.dpMoveHomeSlide = function(dir) {
+    if (ccBusy) return;
+    ccBusy = true;
+    ccIdx += dir;
+    dpPositionCarousel(true);
+  };
+  window.dpGoHomeReal = function(realIdx) {
+    if (ccBusy) return;
+    ccIdx = CC_CLONES + realIdx;
+    dpPositionCarousel(true);
+  };
+  window.dpClickHomeSlide = function(domIdx, key) {
+    if (domIdx < ccIdx) { dpMoveHomeSlide(-1); return; }
+    if (domIdx > ccIdx) { dpMoveHomeSlide(1); return; }
+    if (key === 'news' && typeof openModal === 'function') openModal('news');
+  };
+  function dpInitHomeCarousel() {
+    dpStopHomeCarousel();
+    const track = document.getElementById('cc-track');
+    const dots = document.getElementById('cc-dots');
+    const vp = document.getElementById('cc-viewport');
+    if (!track || !dots || !vp) return;
+    const n = DP_HOME_SLIDES.length;
+    ccIdx = CC_CLONES;
+    ccBusy = false;
+    const items = [];
+    for (let i = n - CC_CLONES; i < n; i++) items.push(DP_HOME_SLIDES[i]);
+    for (let i = 0; i < n; i++) items.push(DP_HOME_SLIDES[i]);
+    for (let i = 0; i < CC_CLONES; i++) items.push(DP_HOME_SLIDES[i]);
+    track.innerHTML = items.map((s, domIdx) => `<div class="cc-slide" onclick="dpClickHomeSlide(${domIdx},'${s.key}')">${dpRenderBannerSlide(s)}</div>`).join('');
+    dots.innerHTML = DP_HOME_SLIDES.map((_, i) => `<button type="button" class="cc-dot-btn" onclick="dpGoHomeReal(${i})" aria-label="Slide ${i+1}"><span class="cc-dot-core dp-cc-dot"></span></button>`).join('');
+    track.ontransitionend = () => {
+      ccBusy = false;
+      if (ccIdx >= n + CC_CLONES) { ccIdx -= n; dpPositionCarousel(false); }
+      else if (ccIdx < CC_CLONES) { ccIdx += n; dpPositionCarousel(false); }
+    };
+    let tx = 0;
+    vp.ontouchstart = e => { tx = e.touches[0].clientX; };
+    vp.ontouchend = e => { const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 40) dpMoveHomeSlide(dx < 0 ? 1 : -1); };
+    dpPositionCarousel(false);
+    ccTimer = setInterval(() => {
+      if (!window._dpCcHover && !ccBusy && dpCurrentHub === 'home') dpMoveHomeSlide(1);
+    }, 3800);
+  }
+  window.addEventListener('resize', () => { if (dpCurrentHub === 'home') dpPositionCarousel(false); });
+
+  /* ---- JLPT Tab (Exact simplified design-preview1 1-line cards -> Pattern 3 D×A N1-N5) ---- */
+  let dpJlptMode = 'method';
+  let dpJlptMethod = null;
+  let dpJlptLevel = null;
+
+  const DP_JLPT_LEVELS = [
+    { key: 'n1', label: 'N1', jp: '最上級', main: '#C15970', c1: '#B8596E', c2: '#CC5A73', darkInk: '#8C3348', subInk: '#A34D60',
+      counts: { vocab_fc: '3,676 語', grammar_tb: '127 文法', vocab_quiz: '500 問', grammar_quiz: '508 問', reading: '21 問', listening: '35 問', mock: '全10回・各106問' } },
+    { key: 'n2', label: 'N2', jp: '中上級', main: '#E3795F', c1: '#EC886E', c2: '#D76144', darkInk: '#A33E24', subInk: '#B8543B',
+      counts: { vocab_fc: '3,521 語', grammar_tb: '195 文法', vocab_quiz: '896 問', grammar_quiz: '1,507 問', reading: '30 問', listening: '31 問', mock: '全10回・各106問' } },
+    { key: 'n3', label: 'N3', jp: '中級',   main: '#0E877D', c1: '#0F9185', c2: '#0E7970', darkInk: '#0A5E57', subInk: '#24756E',
+      counts: { vocab_fc: '1,923 語', grammar_tb: '182 文法', vocab_quiz: '500 問', grammar_quiz: '728 問', reading: '21 問', listening: '28 問', mock: '全10回・各102問' } },
+    { key: 'n4', label: 'N4', jp: '初級',   main: '#18869C', c1: '#1891A9', c2: '#137588', darkInk: '#0E5A6B', subInk: '#247182',
+      counts: { vocab_fc: '844 語',   grammar_tb: '62 文法',  vocab_quiz: '365 問', grammar_quiz: '248 問', reading: '21 問', listening: '28 問', mock: '全10回・各98問' } },
+    { key: 'n5', label: 'N5', jp: '入門',   main: '#43587D', c1: '#4B6189', c2: '#394A6A', darkInk: '#2D3C57', subInk: '#47597A',
+      counts: { vocab_fc: '863 語',   grammar_tb: '46 文法',  vocab_quiz: '371 問', grammar_quiz: '184 問', reading: '30 問', listening: '60 問', mock: '全10回・各91問' } }
+  ];
+  const DP_JLPT_METHODS = [
+    { id: 'vocab_fc',         group: 'learn',    title: 'フラッシュカード',   total: '全10,827語',  icon: 'cards',   url: lv => `jlpt_${lv}_vocab_cards.html` },
+    { id: 'grammar_tb',       group: 'learn',    title: '文法',               total: '全612文法',   icon: 'book',    url: lv => `jlpt_${lv}_grammar_textbook.html` },
+    { id: 'vocab_quiz',       group: 'practice', title: '穴埋め問題（語彙）', total: '全2,632問',   icon: 'blank',   url: lv => `jlpt_${lv}_vocab_quiz.html` },
+    { id: 'grammar_quiz',     group: 'practice', title: '穴埋め問題（文法）', total: '全3,175問',   icon: 'check',   url: lv => `jlpt_${lv}_grammar_quiz.html` },
+    { id: 'reading',          group: 'practice', title: '読解',               total: '全123問',     icon: 'reading', url: lv => `jlpt_${lv}_reading.html` },
+    { id: 'listening',        group: 'practice', title: '聴解',               total: '全182問',     icon: 'ear',     url: lv => `jlpt_${lv}_listening.html` },
+    { id: 'instant_speaking', group: 'practice', title: '瞬間スピーキング',   total: '準備中',      icon: 'zap',     comingSoon: true, url: () => '#' },
+    { id: 'mock',             group: 'exam',     title: '模擬試験',           total: 'N1〜N5 全50回', icon: 'exam',  url: lv => `jlpt_${lv}_mock.html` }
+  ];
+  function dpJlptIcon(name) {
+    const s = 'width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"';
+    const m = {
+      cards: `<svg ${s}><rect x="3" y="6" width="15" height="13" rx="2"/><path d="M7 6V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-1"/></svg>`,
+      book: `<svg ${s}><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`,
+      blank: `<svg ${s}><rect x="3" y="5" width="18" height="14" rx="2"/><line x1="7" y1="15" x2="17" y2="15"/></svg>`,
+      check: `<svg ${s}><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 12l2 2 4-4"/></svg>`,
+      reading: `<svg ${s}><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`,
+      ear: `<svg ${s}><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>`,
+      zap: `<svg ${s}><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
+      exam: `<svg ${s}><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>`
+    };
+    return m[name] || m.book;
+  }
+  function dpNextJlptCountdown() {
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const firstSun = (y, mIdx) => { const d = new Date(y, mIdx, 1); return new Date(y, mIdx, 1 + ((7 - d.getDay()) % 7)); };
+    const next = [firstSun(today.getFullYear(), 6), firstSun(today.getFullYear(), 11), firstSun(today.getFullYear() + 1, 6)].find(d => d >= today);
+    return {
+      days: Math.max(0, Math.round((next - today) / 86400000)),
+      label: `${next.getFullYear()}年${next.getMonth() + 1}月${next.getDate()}日`
+    };
+  }
+  window.dpSetJlptMode = function(mode) { dpJlptMode = mode; dpJlptMethod = null; dpJlptLevel = null; dpRenderJlptStage(); };
+  window.dpPickJlptMethod = function(id) { dpJlptMethod = id; dpRenderJlptStage(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  window.dpPickJlptLevel = function(lv) { dpJlptLevel = lv; dpRenderJlptStage(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+
+  function dpRenderJlptPattern3(methodObj) {
+    let lastLv = '';
+    try { lastLv = localStorage.getItem('jlpt_last_level') || ''; } catch(e) {}
+    return `
+      <div class="dp-dxa-grid">
+        ${DP_JLPT_LEVELS.map(lv => {
+          const cnt = methodObj ? lv.counts[methodObj.id] : `${lv.counts.grammar_tb}・${lv.counts.vocab_fc}`;
+          const inner = `
+            <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:6px;">
+              <div>
+                <div style="font-size:1.85rem; font-weight:900; line-height:1; letter-spacing:-0.03em; color:${lv.darkInk};">${lv.label}</div>
+                <div style="font-size:0.72rem; font-weight:700; margin-top:6px; color:${lv.subInk};">${lv.jp}</div>
+              </div>
+              ${lastLv === lv.key ? '<span style="background:#FFFFFF; color:#1E1F26; border:1px solid #DEC96F; padding:2px 8px; border-radius:9999px; font-size:0.66rem; font-weight:800;">前回</span>' : ''}
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding-top:16px;">
+              <span style="font-size:0.86rem; font-weight:800; color:${lv.darkInk};">${cnt}</span>
+              <span class="dp-dxa-arrow" style="background:linear-gradient(135deg,${lv.c1},${lv.c2});">→</span>
+            </div>
+            <div style="position:absolute; left:0; right:0; bottom:0; height:4px; background:rgba(255,255,255,0.75);">
+              <div style="height:100%; width:100%; background:${lv.main}; opacity:0.32;"></div>
+            </div>`;
+          if (methodObj) {
+            return `<a href="${methodObj.url(lv.key)}" onclick="try{localStorage.setItem('jlpt_last_level','${lv.key}');}catch(e){}" class="dp-dxa-card dp-dxa-${lv.key}">${inner}</a>`;
+          }
+          return `<button type="button" onclick="dpPickJlptLevel('${lv.key}')" class="dp-dxa-card dp-dxa-${lv.key}">${inner}</button>`;
+        }).join('')}
+      </div>`;
+  }
+
+  function dpRenderJlptMethodList(specificLv) {
+    const groups = [
+      { key: 'learn',    title: '覚える' },
+      { key: 'practice', title: '練習する' },
+      { key: 'exam',     title: '実力を試す' }
+    ];
+    return `
+      <div class="dp-stack" style="gap:22px;">
+        ${groups.map(g => {
+          const items = DP_JLPT_METHODS.filter(x => x.group === g.key);
+          return `
+            <div>
+              <div class="dp-jlpt-group-lbl">${g.title}</div>
+              <div class="${g.key === 'exam' ? '' : 'dp-grid-2'}" style="gap:12px;">
+                ${items.map(m => {
+                  const inner = `
+                    <div class="dp-jlpt-1line-left">
+                      <span class="dp-jlpt-1line-icon">${dpJlptIcon(m.icon)}</span>
+                      <span style="font-size:0.95rem; font-weight:800; color:#1E1F26;">${m.title}</span>
+                    </div>
+                    ${m.comingSoon ? '<span class="dp-cs-badge">準備中</span>' : '<span style="color:#6E7B91; font-weight:700;">›</span>'}`;
+                  if (m.comingSoon) return `<div aria-disabled="true" class="dp-jlpt-1line-card dp-coming-soon">${inner}</div>`;
+                  if (specificLv) return `<a href="${m.url(specificLv)}" onclick="try{localStorage.setItem('jlpt_last_level','${specificLv}');}catch(e){}" class="dp-jlpt-1line-card ${g.key==='exam'?'is-exam':''}">${inner}</a>`;
+                  return `<button type="button" onclick="dpPickJlptMethod('${m.id}')" class="dp-jlpt-1line-card ${g.key==='exam'?'is-exam':''}">${inner}</button>`;
+                }).join('')}
+              </div>
+            </div>`;
+        }).join('')}
+      </div>`;
+  }
+
+  function dpRenderJlptStage() {
+    const el = document.getElementById('dp-jlpt-stage');
+    if (!el) return;
+    const cd = dpNextJlptCountdown();
+    const head = `
+      <div class="dp-jlpt-countdown">
+        <div style="display:flex; align-items:center; gap:10px; font-size:0.82rem; font-weight:800; color:#1E1F26;">
+          <span style="background:#283655; color:#FFFFFF; font-size:0.66rem; font-weight:800; padding:3px 8px; border-radius:6px;">JLPT</span>
+          <span>次の JLPT 本試験（${cd.label}）まで</span>
+        </div>
+        <div style="display:inline-flex; align-items:baseline; gap:5px; font-size:0.76rem; color:#6E7B91; font-weight:700;">
+          <span>あと</span>
+          <span style="font-size:1.25rem; font-weight:900; color:#1E1F26;">${cd.days}</span>
+          <span style="color:#4D648D; font-weight:800;">日</span>
+        </div>
+      </div>
+      <div class="dp-jlpt-switcher">
+        <button type="button" class="dp-jlpt-mode-btn ${dpJlptMode==='method'?'active':''}" onclick="dpSetJlptMode('method')">勉強方法から選ぶ</button>
+        <button type="button" class="dp-jlpt-mode-btn ${dpJlptMode==='level'?'active':''}" onclick="dpSetJlptMode('level')">レベルから選ぶ</button>
+      </div>`;
+
+    let body = '';
+    if (dpJlptMode === 'method') {
+      if (!dpJlptMethod) {
+        body = dpRenderJlptMethodList(null);
+      } else {
+        const m = DP_JLPT_METHODS.find(x => x.id === dpJlptMethod);
+        body = `
+          <div class="dp-box" style="padding:20px 22px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; padding-bottom:14px; margin-bottom:18px; border-bottom:1px solid #D9DFEA;">
+              <div style="display:flex; align-items:center; gap:12px;">
+                <button type="button" class="dp-btn-outline" style="padding:6px 12px; font-size:0.76rem;" onclick="dpJlptMethod=null; dpRenderJlptStage();">← 戻る</button>
+                <span style="font-size:1.05rem; font-weight:800; color:#1E1F26;">${m.title}</span>
+              </div>
+              <span class="dp-tag-pill">${m.total}</span>
+            </div>
+            ${dpRenderJlptPattern3(m)}
+          </div>`;
+      }
+    } else {
+      if (!dpJlptLevel) {
+        body = `<div class="dp-box" style="padding:20px 22px;">${dpRenderJlptPattern3(null)}</div>`;
+      } else {
+        const pal = DP_JLPT_LEVELS.find(x => x.key === dpJlptLevel);
+        body = `
+          <div class="dp-box" style="padding:14px 18px; margin-bottom:16px; border-left:5px solid ${pal.main}; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <button type="button" class="dp-btn-outline" style="padding:6px 12px; font-size:0.76rem;" onclick="dpJlptLevel=null; dpRenderJlptStage();">← 戻る</button>
+              <span style="font-size:1.02rem; font-weight:900; color:${pal.darkInk};">JLPT ${pal.label}（${pal.jp}）</span>
+            </div>
+            <div style="display:flex; gap:6px;">
+              ${DP_JLPT_LEVELS.map(x => `<button type="button" onclick="dpPickJlptLevel('${x.key}')" style="padding:5px 10px; border-radius:7px; border:1px solid ${x.key===pal.key?x.main:'#D9DFEA'}; background:${x.key===pal.key?x.main:'#F5F7FA'}; color:${x.key===pal.key?'#FFFFFF':'#4D648D'}; font-size:0.74rem; font-weight:800; cursor:pointer;">${x.label}</button>`).join('')}
+            </div>
+          </div>
+          ${dpRenderJlptMethodList(pal.key)}`;
+      }
+    }
+
+    const footerLinks = `
+      <div style="margin-top:18px; display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap; font-size:0.78rem;">
+        <a href="jlpt_vocab.html" class="dp-btn-outline" style="padding:7px 14px; font-size:0.76rem;">五十音順 単語帳（全10,827語）→</a>
+        <a href="jlpt_practice.html" class="dp-btn-outline" style="padding:7px 14px; font-size:0.76rem;">JLPT詳細・検索センターを開く →</a>
+      </div>`;
+
+    el.innerHTML = head + body + footerLinks;
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    dpInitHomeCarousel();
+    dpRenderJlptStage();
+  });
+})();
+</script>
 </body>
 </html>
