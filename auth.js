@@ -347,8 +347,8 @@
       const inputId = (studentIdOrName || '').trim();
       const inputPass = (passcode || '').trim();
 
-      if (!inputId) throw new Error('生徒IDまたは名前を入力してください。');
-      if (!inputPass) throw new Error('パスコードを入力してください。');
+      if (!inputId) throw new Error('IDを入力してください。');
+      if (!inputPass) throw new Error('パスワードを入力してください。');
 
       // 先生・管理者チェック (ppooiillkk または ppooii0099)
       const isTeacherAttempt = (!inputId || inputId.toLowerCase() === 'haku' || inputId === 'ハク' || inputId === 'ハク先生' || inputId === '先生' || inputId.toLowerCase() === 'admin' || inputId === '管理者');
@@ -392,7 +392,7 @@
       }
 
       if (!matched) {
-        throw new Error('生徒IDまたはパスコードが正しくありません。');
+        throw new Error('IDまたはパスワードが正しくありません。');
       }
 
       // ★重要：もし既にこの端末で先生がログイン済みなら、生徒IDでログインしても先生の権限(haku_teacher_session)は維持してログアウトさせない！
@@ -457,42 +457,45 @@
     createLoginModalElement() {
       const wrap = document.createElement('div');
       wrap.id = 'unified-auth-modal';
-      wrap.style.cssText = 'position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(15,23,42,0.65); backdrop-filter:blur(4px); z-index:999999; display:none; align-items:center; justify-content:center; padding:16px; font-family:"Inter", "Yu Gothic", sans-serif; box-sizing:border-box;';
+      wrap.style.cssText = 'position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(30,31,38,0.52); backdrop-filter:blur(4px); z-index:999999; display:none; align-items:center; justify-content:center; padding:16px; font-family:"Inter", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; box-sizing:border-box; -webkit-font-smoothing:antialiased;';
       wrap.onclick = (e) => { if (e.target === wrap) this.closeLoginModal(); };
 
       wrap.innerHTML = `
-        <div style="background:white; border-radius:22px; max-width:400px; width:100%; padding:26px 24px; box-shadow:0 20px 45px rgba(0,0,0,0.22); position:relative; box-sizing:border-box;">
-          <button onclick="window.AppAuth.closeLoginModal()" style="position:absolute; top:16px; right:16px; background:#F1F5F9; border:none; width:32px; height:32px; border-radius:50%; font-size:16px; color:#64748B; cursor:pointer; display:flex; align-items:center; justify-content:center;">✕</button>
-          
-          <div style="text-align:center; margin-bottom:20px;">
-            <div style="display:inline-flex; align-items:center; justify-content:center; width:52px; height:52px; background:#EEF7FB; border-radius:16px; font-size:26px; margin-bottom:10px;">🌸</div>
-            <h3 style="margin:0; font-size:1.25rem; font-weight:800; color:#1E293B;">生徒ログイン</h3>
-            <p style="margin:6px 0 0; font-size:0.83rem; color:#64748B;">生徒IDとパスコードでログインすると、フラッシュカード・ポータル・JLPTのマイリストが自動で同期されます。</p>
+        <div style="background:#FFFFFF; border:1px solid #D9DFEA; border-radius:12px; max-width:380px; width:100%; padding:28px 26px 26px; box-shadow:0 18px 40px rgba(30,31,38,0.22); position:relative; box-sizing:border-box;">
+          <button type="button" aria-label="閉じる" onclick="window.AppAuth.closeLoginModal()" style="position:absolute; top:14px; right:14px; background:transparent; border:none; width:32px; height:32px; border-radius:50%; color:#71717A; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background-color 0.15s, color 0.15s;" onmouseover="this.style.background='#F5F7FA';this.style.color='#1E1F26'" onmouseout="this.style.background='transparent';this.style.color='#71717A'">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+
+          <div style="margin-bottom:22px;">
+            <div style="width:32px; height:3px; background:#283655; margin-bottom:12px;"></div>
+            <h3 style="margin:0; font-size:1.18rem; font-weight:700; color:#1E1F26; letter-spacing:-0.01em;">ログイン</h3>
           </div>
 
-          <div id="uauth-current-bar" style="display:none; align-items:center; justify-content:space-between; gap:8px; background:#F1F5F9; border:1px solid #CBD5E1; border-radius:10px; padding:8px 12px; margin-bottom:14px; font-size:0.8rem;">
-            <span id="uauth-current-label" style="font-weight:700; color:#334155;"></span>
-            <button type="button" onclick="window.AppAuth.logout(); window.AppAuth.closeLoginModal();" style="background:#FFFFFF; border:1px solid #CBD5E1; color:#DC2626; font-weight:800; font-size:0.76rem; padding:4px 10px; border-radius:8px; cursor:pointer;">ログアウト</button>
+          <div id="uauth-current-bar" style="display:none; align-items:center; justify-content:space-between; gap:8px; background:#F5F7FA; border:1px solid #D9DFEA; border-radius:8px; padding:8px 12px; margin-bottom:14px; font-size:0.8rem;">
+            <span id="uauth-current-label" style="font-weight:600; color:#1E1F26;"></span>
+            <button type="button" onclick="window.AppAuth.logout(); window.AppAuth.closeLoginModal();" style="background:#FFFFFF; border:1px solid #D9DFEA; color:#B91C1C; font-weight:700; font-size:0.75rem; padding:4px 10px; border-radius:6px; cursor:pointer;">ログアウト</button>
           </div>
 
-          <div id="uauth-err-box" style="display:none; background:#FEF2F2; border:1px solid #FCA5A5; color:#DC2626; border-radius:10px; padding:10px 14px; font-size:0.82rem; font-weight:700; margin-bottom:16px; line-height:1.4;"></div>
+          <div id="uauth-err-box" style="display:none; background:#FEF2F2; border:1px solid #FCA5A5; color:#B91C1C; border-radius:8px; padding:10px 12px; font-size:0.82rem; font-weight:600; margin-bottom:14px; line-height:1.45;"></div>
 
           <form id="uauth-form" onsubmit="event.preventDefault(); window.AppAuth.handleFormSubmit();" style="display:flex; flex-direction:column; gap:14px;">
             <div>
-              <label style="display:block; font-size:0.8rem; font-weight:700; color:#334155; margin-bottom:5px;">生徒ID または 名前</label>
-              <input type="text" id="uauth-id-input" placeholder="例: 0001, 0003, Connor, 두성..." autocomplete="username" style="width:100%; padding:11px 14px; border:1.5px solid #CBD5E1; border-radius:12px; font-size:0.95rem; font-weight:600; color:#0F172A; box-sizing:border-box; outline:none; transition:border 0.2s;" onfocus="this.style.borderColor='#1486AD'" onblur="this.style.borderColor='#CBD5E1'">
+              <label for="uauth-id-input" style="display:block; font-size:0.78rem; font-weight:600; color:#3F3F46; margin-bottom:6px;">ID</label>
+              <input type="text" id="uauth-id-input" placeholder="IDを入力" autocomplete="username" style="width:100%; padding:10px 12px; border:1.5px solid #D9DFEA; border-radius:8px; font-size:0.9rem; font-weight:500; color:#1E1F26; background:#FFFFFF; box-sizing:border-box; outline:none; transition:border-color 0.15s, box-shadow 0.15s;" onfocus="this.style.borderColor='#283655';this.style.boxShadow='0 0 0 3px rgba(40,54,85,0.12)'" onblur="this.style.borderColor='#D9DFEA';this.style.boxShadow='none'">
             </div>
 
             <div>
-              <label style="display:block; font-size:0.8rem; font-weight:700; color:#334155; margin-bottom:5px;">4桁パスコード（または管理者キー）</label>
+              <label for="uauth-pass-input" style="display:block; font-size:0.78rem; font-weight:600; color:#3F3F46; margin-bottom:6px;">パスワード</label>
               <div style="position:relative;">
-                <input type="password" id="uauth-pass-input" placeholder="4桁の数字 (例: 1122, 3344)" autocomplete="current-password" style="width:100%; padding:11px 42px 11px 14px; border:1.5px solid #CBD5E1; border-radius:12px; font-size:0.95rem; font-weight:600; color:#0F172A; box-sizing:border-box; outline:none; transition:border 0.2s;" onfocus="this.style.borderColor='#1486AD'" onblur="this.style.borderColor='#CBD5E1'">
-                <button type="button" onclick="window.AppAuth.togglePassVisibility()" style="position:absolute; right:10px; top:50%; transform:translateY(-50%); background:none; border:none; font-size:16px; cursor:pointer; color:#64748B; padding:4px;">👁️</button>
+                <input type="password" id="uauth-pass-input" placeholder="パスワードを入力" autocomplete="current-password" style="width:100%; padding:10px 40px 10px 12px; border:1.5px solid #D9DFEA; border-radius:8px; font-size:0.9rem; font-weight:500; color:#1E1F26; background:#FFFFFF; box-sizing:border-box; outline:none; transition:border-color 0.15s, box-shadow 0.15s;" onfocus="this.style.borderColor='#283655';this.style.boxShadow='0 0 0 3px rgba(40,54,85,0.12)'" onblur="this.style.borderColor='#D9DFEA';this.style.boxShadow='none'">
+                <button type="button" aria-label="パスワードを表示切替" onclick="window.AppAuth.togglePassVisibility()" style="position:absolute; right:8px; top:50%; transform:translateY(-50%); background:none; border:none; cursor:pointer; color:#71717A; padding:4px; display:inline-flex; align-items:center; justify-content:center;" onmouseover="this.style.color='#283655'" onmouseout="this.style.color='#71717A'">
+                  <svg id="uauth-pass-eye" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
               </div>
             </div>
 
-            <button type="submit" id="uauth-submit-btn" style="margin-top:6px; background:#1486AD; color:white; border:none; padding:12px; border-radius:12px; font-size:0.95rem; font-weight:800; cursor:pointer; transition:background 0.2s; box-shadow:0 4px 12px rgba(20,134,173,0.25);">
-              ログインする
+            <button type="submit" id="uauth-submit-btn" style="margin-top:6px; background:#283655; color:#FFFFFF; border:none; padding:11px 16px; border-radius:8px; font-size:0.9rem; font-weight:700; cursor:pointer; transition:background-color 0.15s;" onmouseover="if(!this.disabled)this.style.background='#1E1F26'" onmouseout="if(!this.disabled)this.style.background='#283655'">
+              ログイン
             </button>
           </form>
         </div>
@@ -502,7 +505,15 @@
 
     togglePassVisibility() {
       const p = document.getElementById('uauth-pass-input');
-      if (p) p.type = (p.type === 'password' ? 'text' : 'password');
+      const eye = document.getElementById('uauth-pass-eye');
+      if (!p) return;
+      const show = (p.type === 'password');
+      p.type = show ? 'text' : 'password';
+      if (eye) {
+        eye.innerHTML = show
+          ? '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/>'
+          : '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>';
+      }
     }
 
     async handleFormSubmit() {
@@ -521,9 +532,9 @@
         const student = await this.login(id, pass);
         this.closeLoginModal();
         if (typeof showToast === 'function') {
-          showToast(`ログインしました: ${student.name} さん 🌸`);
+          showToast(`ログインしました: ${student.name} さん`);
         } else {
-          alert(`ログインしました: ${student.name} さん 🌸`);
+          alert(`ログインしました: ${student.name} さん`);
         }
         // ログイン成功時にページ固有の更新関数があれば呼ぶ
         if (window.UserProgress && typeof window.UserProgress.syncFromCloud === 'function') {
@@ -542,7 +553,7 @@
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
-          submitBtn.textContent = 'ログインする';
+          submitBtn.textContent = 'ログイン';
         }
       }
     }

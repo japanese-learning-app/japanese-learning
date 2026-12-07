@@ -3377,6 +3377,49 @@ window.addEventListener('load', () => {
         ok("G58: JLPT N1〜N5単語カード全5画面(+public/)の言語プルダウン表示ラベル順(🌐 EN先頭＋発音あいうえお順10言語)＆root↔public完全同期確認 OK (FIX-074)")
 
     # -----------------------------------------------------------------
+    # [G59] ログインモーダルをホーム統一インディゴネイビー(#283655)・控えめ角丸(12px)・絵文字＆説明文ゼロのシンプル「ID / パスワード」へ統一 (FIX-075)
+    # -----------------------------------------------------------------
+    g59_issues = []
+    _auth59_r = read_text('auth.js')
+    _auth59_p = read_text('public/auth.js')
+    if _auth59_r != _auth59_p:
+        g59_issues.append("auth.js と public/auth.js が不一致です")
+    _m59 = re.search(r'createLoginModalElement\(\)\s*\{[\s\S]*?return wrap;\s*\}', _auth59_r)
+    if not _m59:
+        g59_issues.append("auth.js に createLoginModalElement() が見つかりません")
+    else:
+        _modal59 = _m59.group(0)
+        for _req59 in (
+            'background:#283655',
+            'border-radius:12px',
+            'border:1px solid #D9DFEA',
+            'color:#1E1F26',
+            '>ログイン<',
+            '>ID</label>',
+            '>パスワード</label>',
+            'id="uauth-pass-eye"',
+            'placeholder="IDを入力"',
+            'placeholder="パスワードを入力"',
+        ):
+            if _req59 not in _modal59:
+                g59_issues.append(f"auth.js ログインモーダルに必須シンプル仕様 '{_req59}' が欠落しています")
+        for _forb59 in (
+            '#1486AD',
+            '生徒ログイン',
+            'フラッシュカード・ポータル・JLPTのマイリストが自動で同期されます',
+            '🌸',
+            '👁️',
+            '4桁パスコード（または管理者キー）',
+            '生徒ID または 名前',
+        ):
+            if _forb59 in _modal59:
+                g59_issues.append(f"auth.js ログインモーダルに撤去済み要素 '{_forb59}' が残存しています")
+    if g59_issues:
+        fail("G59: ログイン画面ホーム統一ネイビー・控えめ角丸(12px)・絵文字＆説明文ゼロのシンプルID/パスワード仕様 (FIX-075)", "; ".join(g59_issues[:5]))
+    else:
+        ok("G59: auth.js(+public/auth.js)ログイン画面をホーム統一インディゴネイビー(#283655)・控えめ角丸(12px)・細線SVG・説明文＆絵文字ゼロのシンプル「ID / パスワード」へ統一確認 OK (FIX-075)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

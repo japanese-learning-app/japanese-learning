@@ -1,7 +1,7 @@
 {
-  "version": "2026-12-07",
-  "min_protected_fixes": 74,
-  "min_regression_checks": 87,
+  "version": "2026-12-08",
+  "min_protected_fixes": 75,
+  "min_regression_checks": 88,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -448,6 +448,12 @@
       "category": "JLPT N1〜N5単語カード言語プルダウン表示ラベル順（英語先頭＋発音あいうえお順）＆root↔public完全同期保護",
       "requirement": "jlpt_n1〜n5_vocab_cards.html(+public/)全5画面の言語選択プルダウン(#jlptLangSelect)の表示ラベル順が ['🌐 EN', 'Indonesia', '한국어', '廣東話', 'Español', 'ภาษาไทย', '简体中文', '繁體中文', 'Deutsch', 'Français', 'Tiếng Việt'] と100%一致し、root↔publicがバイト単位で完全同期されていることを自動保護すること",
       "automated_check": "verify_all_regressions.py:G58"
+    },
+    {
+      "id": "FIX-075",
+      "category": "ログイン画面をホーム統一インディゴネイビー(#283655)・控えめ角丸(12px)・絵文字＆説明文ゼロのシンプル「ID / パスワード」へ刷新",
+      "requirement": "auth.js(+public/auth.js)のログインモーダル(#unified-auth-modal)をホーム画面と同一配色(#283655インディゴネイビー・#1E1F26濃文字・#D9DFEA枠線・白カード・控えめ角丸12px)へ統一し、🌸/👁️絵文字および『生徒IDとパスコードでログインすると〜』説明文・旧水色(#1486AD)を撤去し、細線SVGアイコンと『ログイン』『ID』『パスワード』のシンプル構成を維持すること",
+      "automated_check": "verify_all_regressions.py:G59"
     }
   ]
 }
