@@ -3032,6 +3032,30 @@ window.addEventListener('load', () => {
         ok("G47: 先生ログイン時のみ先生画面ON・ヘッダー不要3ボタン(マイリスト/先生バッジ/授業復習)撤去＆design-preview1完全準拠(Hiragino Sans・タイトル説明統一)・生徒側授業復習非表示(準備中)・生徒管理一番上に1タップ生徒切替・ハク先生限定『先生画面⇄一般画面』切替完備 (FIX-063) OK")
 
     # -----------------------------------------------------------------
+    # [G48] ホームタブ「準備中・押下不可」化＆初期表示タブを「基礎」へ切替 (FIX-064)
+    # -----------------------------------------------------------------
+    g48_issues = []
+    for _tok48 in (
+        '.dp-rib-btn.is-coming-soon',
+        '.dp-rib-cs-pill',
+        'id="dp-rib-home" disabled aria-disabled="true"',
+        'class="dp-rib-btn is-active" id="dp-rib-basics"',
+        '<section id="dp-panel-basics" class="dp-tab-panel is-active">',
+        'id="dp-mob-home" disabled aria-disabled="true"',
+        'class="dp-mob-tab is-active" id="dp-mob-basics"',
+        "let dpCurrentHub = 'basics';",
+        "if (hub === 'home') hub = 'basics';",
+    ):
+        if _tok48 not in _app46:
+            g48_issues.append(f"app.html にホーム準備中・押下不可＆基礎デフォルト仕様 '{_tok48}' が欠落しています")
+    if '<section id="dp-panel-home" class="dp-tab-panel is-active">' in _app46:
+        g48_issues.append("app.html の #dp-panel-home に is-active が残存しています")
+    if g48_issues:
+        fail("G48: ホームタブ準備中・押下不可化＆基礎タブ初期表示 (FIX-064)", "; ".join(g48_issues[:5]))
+    else:
+        ok("G48: ホームタブ(PCリボン＆モバイル下部バー)を『準備中』押下不可(disabled/pointer-events:none)へ統一・初期表示およびロゴクリックを『基礎』タブへ安全切替 (FIX-064) OK")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

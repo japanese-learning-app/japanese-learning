@@ -3805,6 +3805,29 @@ body.dp-general-mode {
 }
 .dp-rib-btn:hover { background: rgba(255, 255, 255, 0.12); }
 .dp-rib-btn.is-active { background: rgba(255, 255, 255, 0.22); }
+.dp-rib-btn.is-coming-soon {
+  position: relative;
+  opacity: 0.48;
+  cursor: default !important;
+  pointer-events: none !important;
+  user-select: none !important;
+}
+.dp-rib-btn.is-coming-soon:hover { background: transparent !important; }
+.dp-rib-cs-pill {
+  position: absolute;
+  top: 2px;
+  right: 3px;
+  padding: 1px 5px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  color: #E5EFFC;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
 .dp-rib-avatar {
   width: 22px;
   height: 22px;
@@ -4299,6 +4322,24 @@ body.dp-general-mode {
   padding: 2px 0;
 }
 .dp-mob-tab.is-active { color: #283655; font-weight: 700; }
+.dp-mob-tab.is-coming-soon {
+  position: relative;
+  opacity: 0.42;
+  cursor: default !important;
+  pointer-events: none !important;
+  user-select: none !important;
+}
+.dp-mob-cs-pill {
+  font-size: 8px;
+  font-weight: 700;
+  color: #4D648D;
+  background: #E5EFFC;
+  border: 1px solid #C5D6EE;
+  border-radius: 9999px;
+  padding: 0 4px;
+  line-height: 1.3;
+  margin-top: 1px;
+}
 .dp-mob-tab-pill {
   display: inline-flex;
   align-items: center;
@@ -4601,7 +4642,7 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
       <button type="button" class="dp-mob-menu-btn" onclick="openSidebar()" aria-label="メニュー">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
       </button>
-      <a href="#" class="dp-brand" onclick="dpOpenHub('home'); return false;">
+      <a href="#" class="dp-brand" onclick="dpOpenHub('basics'); return false;">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
         <span data-dp-i18n="appName">日本語アプリ</span>
       </a>
@@ -4655,11 +4696,12 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
   <!-- Indigo Category Ribbon (一般: 6タブ / 先生ログイン時のみ「授業」「生徒管理」タブ自動ON) -->
   <nav class="dp-ribbon-wrap" aria-label="メインカテゴリ">
     <div class="dp-ribbon-inner">
-      <button type="button" class="dp-rib-btn is-active" id="dp-rib-home" onclick="dpOpenHub('home')">
+      <button type="button" class="dp-rib-btn is-coming-soon" id="dp-rib-home" disabled aria-disabled="true" title="ホーム（準備中）">
+        <span class="dp-rib-cs-pill">準備中</span>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
         <span data-dp-i18n="tabHome">ホーム</span>
       </button>
-      <button type="button" class="dp-rib-btn" id="dp-rib-basics" onclick="dpOpenHub('basics')">
+      <button type="button" class="dp-rib-btn is-active" id="dp-rib-basics" onclick="dpOpenHub('basics')">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
         <span data-dp-i18n="tabBasics">基礎</span>
       </button>
@@ -4700,8 +4742,8 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
   <!-- 1タップ宿題バナー（未提出宿題があるログイン生徒のみ自動表示・一般ユーザーには非表示） -->
   <div id="portal-current-hw-banner" style="display:none; margin:0 auto 18px; background:linear-gradient(135deg,#FFFDF2 0%,#FFFFFF 100%); border:2px solid #283655; border-left:6px solid #D97706; padding:14px 20px; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; box-shadow:0 4px 14px rgba(40,54,85,0.08);"></div>
 
-  <!-- ================= TAB 1: ホーム ================= -->
-  <section id="dp-panel-home" class="dp-tab-panel is-active">
+  <!-- ================= TAB 1: ホーム（現在準備中・押下不可） ================= -->
+  <section id="dp-panel-home" class="dp-tab-panel">
     <div class="dp-stack">
 
       <!-- 先生ログイン中のみ表示：現在の対象生徒＆1タップ生徒管理ジャンプバー -->
@@ -4814,7 +4856,7 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
   </section>
 
   <!-- ================= TAB 2: 基礎（design-preview1 完全準拠の文言＆レイアウト） ================= -->
-  <section id="dp-panel-basics" class="dp-tab-panel">
+  <section id="dp-panel-basics" class="dp-tab-panel is-active">
     <div class="dp-grid-2">
       <!-- 1. テキスト -->
       <div role="button" tabindex="0" class="dp-cat-card is-primary" onclick="window.location.href='textbooks.html'">
@@ -5226,11 +5268,12 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
 
 <!-- Mobile Fixed Bottom 5-Tab Bar (General Mode) -->
 <nav class="dp-mob-bottom-nav" aria-label="モバイルナビ">
-  <button type="button" class="dp-mob-tab is-active" id="dp-mob-home" onclick="dpOpenHub('home')">
+  <button type="button" class="dp-mob-tab is-coming-soon" id="dp-mob-home" disabled aria-disabled="true" title="ホーム（準備中）">
     <span class="dp-mob-tab-pill"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
     <span data-dp-i18n="tabHome">ホーム</span>
+    <span class="dp-mob-cs-pill">準備中</span>
   </button>
-  <button type="button" class="dp-mob-tab" id="dp-mob-basics" onclick="dpOpenHub('basics')">
+  <button type="button" class="dp-mob-tab is-active" id="dp-mob-basics" onclick="dpOpenHub('basics')">
     <span class="dp-mob-tab-pill"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
     <span data-dp-i18n="tabBasics">基礎</span>
   </button>
@@ -6477,15 +6520,15 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
-<script src="database/class_vocab_data.js?v=20261207_2344"></script>
-<script src="database/jlpt_vocab_all.js?v=20261207_2344" async fetchpriority="low"></script>
-<script src="database/modern_slang_data.js?v=20261207_2344"></script>
-<script src="database/dictionary_data.js?v=20261207_2344" async fetchpriority="low"></script>
-<script src="js/smart_dictionary.js?v=20261207_2344"></script>
-<script src="js/data.js?v=20261207_2344"></script>
-<script src="auth.js?v=20261207_2344"></script>
-<script src="user_progress.js?v=20261207_2344"></script>
-<script src="js/lesson_hub.js?v=20261207_2344"></script>
+<script src="database/class_vocab_data.js?v=20261207_2349"></script>
+<script src="database/jlpt_vocab_all.js?v=20261207_2349" async fetchpriority="low"></script>
+<script src="database/modern_slang_data.js?v=20261207_2349"></script>
+<script src="database/dictionary_data.js?v=20261207_2349" async fetchpriority="low"></script>
+<script src="js/smart_dictionary.js?v=20261207_2349"></script>
+<script src="js/data.js?v=20261207_2349"></script>
+<script src="auth.js?v=20261207_2349"></script>
+<script src="user_progress.js?v=20261207_2349"></script>
+<script src="js/lesson_hub.js?v=20261207_2349"></script>
 
 <script src="database/kanji_practice_sheets_data.js"></script>
 <script src="database/kanji_writing_quiz_data.js"></script>
@@ -18583,7 +18626,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     }
   };
   let dpLang = 'ja';
-  let dpCurrentHub = 'home';
+  let dpCurrentHub = 'basics';
 
   window.dpHeaderWordSearch = function() {
     const inp = document.getElementById('dp-header-search-input');
@@ -18603,12 +18646,13 @@ Advice: Explanation in ${targetLangName} why it is corrected.
   };
 
   window.dpOpenHub = function(hub) {
-    const valid = ['home', 'basics', 'practice', 'jlpt', 'media', 'teacher_lessons', 'teacher_students', 'mypage'];
+    const valid = ['basics', 'practice', 'jlpt', 'media', 'teacher_lessons', 'teacher_students', 'mypage'];
     const isTeacherActive = !!(window.AppAuth && typeof window.AppAuth.isTeacher === 'function' && window.AppAuth.isTeacher());
-    if ((hub === 'teacher_lessons' || hub === 'teacher_students') && !isTeacherActive) hub = 'home';
-    if (!valid.includes(hub)) hub = 'home';
+    if (hub === 'home') hub = 'basics';
+    if ((hub === 'teacher_lessons' || hub === 'teacher_students') && !isTeacherActive) hub = 'basics';
+    if (!valid.includes(hub)) hub = 'basics';
     dpCurrentHub = hub;
-    valid.forEach(k => {
+    ['home', ...valid].forEach(k => {
       const panel = document.getElementById('dp-panel-' + k);
       if (panel) panel.classList.toggle('is-active', k === hub);
       const ribId = k === 'teacher_lessons' ? 'dp-rib-teacher-lessons' : (k === 'teacher_students' ? 'dp-rib-teacher-students' : 'dp-rib-' + k);
@@ -18617,11 +18661,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       const mob = document.getElementById('dp-mob-' + k);
       if (mob) mob.classList.toggle('is-active', k === hub);
     });
-    if (hub === 'home') {
-      dpInitHomeCarousel();
-    } else {
-      dpStopHomeCarousel();
-    }
+    dpStopHomeCarousel();
     if (hub === 'jlpt') {
       dpRenderJlptStage();
     }
@@ -18786,9 +18826,9 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     const lesTargetEl = document.getElementById('dp-lessons-target-name');
     if (lesTargetEl) lesTargetEl.textContent = targetTxt;
 
-    // 一般画面プレビューへ切り替えたとき、先生専用タブを開いていたらホームへ戻す
+    // 一般画面プレビューへ切り替えたとき、先生専用タブを開いていたら基礎タブへ戻す（ホームは準備中）
     if (!isTeacherActive && (dpCurrentHub === 'teacher_lessons' || dpCurrentHub === 'teacher_students')) {
-      dpOpenHub('home');
+      dpOpenHub('basics');
     } else if (isTeacherActive && dpCurrentHub === 'teacher_students') {
       dpRenderTeacherStudentsPanel();
     }

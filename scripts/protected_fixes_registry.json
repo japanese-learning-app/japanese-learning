@@ -1,7 +1,7 @@
 {
   "version": "2026-12-07",
-  "min_protected_fixes": 63,
-  "min_regression_checks": 76,
+  "min_protected_fixes": 64,
+  "min_regression_checks": 77,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -382,6 +382,12 @@
       "category": "先生画面ON・ヘッダー不要3ボタン撤去(design-preview1準拠)・生徒管理一番上の1タップ生徒切替・先生限定『先生画面⇄一般画面』切替・生徒側授業復習非表示(準備中)・フォント＆文言完全統一",
       "requirement": "①app.html(＋public/＆📱ミラー)でハク先生ログイン中(AppAuth.isTeacher()===true)のみ先生画面(授業・生徒管理タブ)をONにし、一般ユーザー・生徒には引き続き一般6タブのみ表示して授業復習は生徒から非表示・準備中とすること。②ヘッダー右上から不要な3ボタン(マイリスト件数・先生→生徒バッジ・授業復習ボタン)をすべて撤去し、design-preview1と同一のクリーン構成(言語切替・先生限定画面切替・?・⚙️)へ統一すること(ログイン中生徒/先生はログインボタンも非表示)。③生徒管理タブ(#dp-panel-teacher_students)の一番上(#dp-teacher-student-switcher-top)にドロップダウン(#dp-teacher-student-select)＋全生徒1クリックチップ一覧を配置し、ログアウト不要で対象生徒を即時切替(dpSwitchStudentFromPanel)できるようにすること。④ハク先生本人(AppAuth.hasTeacherSession()===true)だけに見える『👁 一般画面を見る ⇄ 🌸 先生画面に戻る』切替ボタン(#dp-teacher-view-toggle)を実装すること。⑤フォント(Hiragino Sans系＋antialiased・リボン12px/600)と各タブのタイトル・説明文を元のdesign-preview1優先で完全一致させること",
       "automated_check": "verify_all_regressions.py:G47"
+    },
+    {
+      "id": "FIX-064",
+      "category": "ホームタブ「準備中」押下不可化＆初期表示・ロゴ遷移を「基礎」タブへ切替",
+      "requirement": "app.html(＋public/＆📱ミラー)のPCインディゴリボン(#dp-rib-home)およびモバイル下部バー(#dp-mob-home)のホームタブに『準備中』バッジとdisabled/aria-disabled/pointer-events:noneを設定して押せない状態にし、初期表示タブ・ブランドロゴ遷移・一般画面戻し時のフォールバックをすべて『基礎』(#dp-panel-basics)へ統一すること",
+      "automated_check": "verify_all_regressions.py:G48"
     }
   ]
 }
