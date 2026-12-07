@@ -1,7 +1,7 @@
 {
   "version": "2026-12-07",
-  "min_protected_fixes": 65,
-  "min_regression_checks": 78,
+  "min_protected_fixes": 67,
+  "min_regression_checks": 80,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -394,6 +394,18 @@
       "category": "JLPT左上シンプル戻る統一・全35教材からレベル選択へ直帰・JLPT単語FC(N1〜N5)ヘッダー整理＆デフォルト英語表＆日→日バグ根治＆言語選択シャッフル横配置",
       "requirement": "①jlpt_practice.htmlのヘッダー右上ボタン群(ハク先生/ログアウト/ホームに戻る)およびカード内戻るボタンを撤去し、左上にシンプルな『← 戻る』(#jlpt-top-back-btn)を配置すること。②app.htmlのJLPT詳細画面でも戻るボタンをカード外・左上(#dp-jlpt-top-back-btn)へ統一し、URLクエリ(?tab=jlpt&method=...)でレベル選択状態を復元できるようにすること。③JLPT全35教材ページ(N1〜N5×7教材)の戻るボタンがJLPT先頭ではなく直前のレベル選択画面(app.html?tab=jlpt&method=... / jlpt_practice.html?method=...)へ直接戻るようcomputeJlptReturnUrlを実装すること。④jlpt_n1〜n5_vocab_cards.html全5画面のヘッダーをシンプルな左上の戻るボタン＋タイトルのみへ整理し(ルビ切替/穴埋め/ログインバッジ/単語帳/ヘッダー向きボタン撤去)、言語選択(#jlptLangSelect)をシャッフルボタンの横へ移設し、デフォルト出題方向を表=英語(en-to-ja)とし、さらに先生ログイン(lang=ja)時に発生していた『日 ➔ 日』バグを完全根治して『英 ➔ 日』等へ修正すること",
       "automated_check": "verify_all_regressions.py:G49"
+    },
+    {
+      "id": "FIX-066",
+      "category": "JLPT語彙穴埋め(N1〜N5)『結果を見る 🏆』ReferenceError完全修正・ヘッダー整理＆サブタイトル撤去・シャッフル横にふりがなON/OFF＆辞書検索配置＆終了ボタン撤去",
+      "requirement": "①jlpt_n1〜n5_vocab_quiz.html(+public/)全5画面のshowResultView()/hideResultView()で未定義だったcontrolBarをdocument.querySelector('.control-bar')で正しく定義＆null安全化し、『結果を見る 🏆』押下で結果画面とレビューカードが確実に表示されること(実Chrome E2E検証済み)。②ヘッダーから『実戦オリジナル 4択演習道場』等のサブタイトル(brand-sub)および不要ボタン群を撤去し、左上のシンプルな『← 戻る』ボタン(勉強方法モード時はレベル選択へ、レベルモード時は1つ前のカテゴリ選択画面へ戻る)＋タイトルのみに整理すること。③コントロールバーから『← 終了して戻る』を撤去し、シャッフルボタンの横にシンプルな『ふりがな ON/OFF』(#furiganaToggle)と『辞書検索』(#btnHeaderDict)のみを配置すること",
+      "automated_check": "verify_all_regressions.py:G50 (Static + Live Chrome E2E)"
+    },
+    {
+      "id": "FIX-067",
+      "category": "N5フラッシュカード会話連動順再編(#16–18基本動詞①②+する→#19頻度・期間→#20–22基本動詞③④⑤→#23あいづち→#24–33形容詞・生活)＆textbooks.html FC表記撤去＆全#XXワンタップ直接起動リンク化",
+      "requirement": "①N5フラッシュカード(#11〜#33)を既存カードID(card_0001〜card_2217)無傷のまま会話練習に最適な順（#15食べ物・飲み物 → #16–18基本動詞①②・する動詞 → #19頻度・期間 → #20–22基本動詞③④⑤ → #23あいづち・接続詞［Folder 2: N5 時間・基本動詞 11–23］ → #24–33形容詞・生活［Folder 3: N5 形容詞・生活 24–33］ → #34–53動詞活用20単元）へ再編し、js/data.js・js/app.js(フォルダ定義・カタログ・11言語訳)およびpublic/を完全同期すること。②js/app.jsのURLクエリ?section=XX起動時にfolder_1固定だったバグを修正し、secInfo.folder_idから全7フォルダ・全97単元を1タップで確実に直接起動できるようにすること。③textbooks.html(+public/)の全15ステージ・全78レッスンの番号を完全同期するとともに不要な『FC 』表記を全撤去し、renderFcLinksHtml()と.fc-jump-linkによりステージ帯・レッスンカード・一覧表・詳細ドロワー(生徒/先生両方)のすべての#XXからindex.html?section=XXへ1タップ遷移できる状態を維持すること",
+      "automated_check": "verify_all_regressions.py:G51"
     }
   ]
 }

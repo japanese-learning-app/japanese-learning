@@ -2211,8 +2211,8 @@ window.addEventListener('load', function() {
     g36_issues = []
     _g36_folder_titles = [
         "title: 'N5 基本 1–10'",
-        "title: 'N5 日常 11–20'",
-        "title: 'N5 表現・動詞 21–33'",
+        "title: 'N5 時間・基本動詞 11–23'",
+        "title: 'N5 形容詞・生活 24–33'",
         "title: 'N5 動詞活用 34–53'",
         "title: 'N5 総復習 54–64'",
         "title: 'N4 本編 65–80'",
@@ -2402,10 +2402,13 @@ window.addEventListener('load', function() {
     # -----------------------------------------------------------------
     g39_issues = []
     _g39_expected_order = [
-        (18, '基本動詞 ①'), (19, '基本動詞 ②'), (20, 'する動詞'),
-        (21, 'い形容詞 ①'), (22, 'い形容詞 ②'), (23, 'な形容詞'),
-        (29, 'からだ'), (30, '病気・体調'),
-        (31, '基本動詞 ③'), (32, '基本動詞 ④'), (33, '基本動詞 ⑤'),
+        (15, '食べ物・飲み物'),
+        (16, '基本動詞 ①'), (17, '基本動詞 ②'), (18, 'する動詞'),
+        (19, '頻度・期間'),
+        (20, '基本動詞 ③'), (21, '基本動詞 ④'), (22, '基本動詞 ⑤'),
+        (23, 'あいづち・接続詞'),
+        (24, 'い形容詞 ①'), (25, 'い形容詞 ②'), (26, 'な形容詞'),
+        (32, 'からだ'), (33, '病気・体調'),
         (34, 'て形 ①'), (35, 'て形 ②'), (36, 'て形 ③'), (37, 'て形 ④'), (38, 'て形 ⑤'),
         (39, 'ない形 ①'), (40, 'ない形 ②'), (41, 'ない形 ③'), (42, 'ない形 ④'), (43, 'ない形 ⑤'),
         (44, 'た形 ①'), (45, 'た形 ②'), (46, 'た形 ③'), (47, 'た形 ④'), (48, 'た形 ⑤'),
@@ -2428,7 +2431,7 @@ window.addEventListener('load', function() {
         g39_issues.append("card_0712 の CD ➔ 音声 現代化が失われています")
     # Verify textbooks.html (+ public/) synced with new ascending N5 FC badges
     for _tb39_l, _tb39_s in (('textbooks.html', read_text('textbooks.html')), ('public/textbooks.html', read_text('public/textbooks.html'))):
-        for _tk39 in ('"fc": "FC #02–#08"', '"fc": "FC #34–#36 (て形 ①〜③)"', '"fc": "FC #29–#30 (からだ・病気/体調)"', '"fc": "FC #44–#46 (た形 ①〜③)"', '"fc": "FC #49–#53 (可能形 ①〜⑤)"'):
+        for _tk39 in ('"fc": "#02–#08"', '"fc": "#34–#36 (て形 ①〜③)"', '"fc": "#32–#33 (からだ・病気/体調)"', '"fc": "#44–#46 (た形 ①〜③)"', '"fc": "#49–#53 (可能形 ①〜⑤)"'):
             if _tk39 not in _tb39_s:
                 g39_issues.append(f"{_tb39_l} に新昇順FC連動 {_tk39} が反映されていません")
                 break
@@ -3097,6 +3100,123 @@ window.addEventListener('load', () => {
         fail("G49: JLPT左上戻る統一・全35教材レベル選択戻り・N1〜N5単語FC整理＆デフォルト英→日＆日→日バグ根治 (FIX-065)", "; ".join(g49_issues[:5]))
     else:
         ok("G49: JLPT対策センター/app.html左上シンプル戻る統一・全35教材からレベル選択画面へ直帰・N1〜N5単語FCヘッダー極限整理(ルビボタン/不要ボタン撤去)・言語選択シャッフル横配置・デフォルト表=英語(en-to-ja)・日→日バグ完全根治 (FIX-065) OK")
+
+    # -----------------------------------------------------------------
+    # [G50] JLPT語彙穴埋め(N1〜N5)「結果を見る」ReferenceError(controlBar未定義)完全修正＆ヘッダー整理＆シャッフル横にふりがな/辞書配置＆終了ボタン撤去＋実Chrome E2E検証 (FIX-066)
+    # -----------------------------------------------------------------
+    g50_issues = []
+    for _lv50 in ('n1', 'n2', 'n3', 'n4', 'n5'):
+        _vq50 = read_text(f'jlpt_{_lv50}_vocab_quiz.html')
+        _vq50_pub = read_text(f'public/jlpt_{_lv50}_vocab_quiz.html')
+        if _vq50 != _vq50_pub:
+            g50_issues.append(f"jlpt_{_lv50}_vocab_quiz.html と public/ が不一致です")
+        for _req50 in (
+            "const controlBar = document.querySelector('.control-bar');",
+            'id="jlptBackToLevelBtn"',
+            'id="furiganaToggle"',
+            'id="btnHeaderDict"',
+            '.control-bar .furigana-toggle',
+        ):
+            if _req50 not in _vq50:
+                g50_issues.append(f"jlpt_{_lv50}_vocab_quiz.html に '{_req50}' が欠落しています")
+        for _forb50 in ('終了して戻る', 'class="brand-sub"', '実戦オリジナル 4択演習道場', '演習道場へ戻る', 'unified-student-badge'):
+            if _forb50 in _vq50:
+                g50_issues.append(f"jlpt_{_lv50}_vocab_quiz.html に撤去済み要素 '{_forb50}' が残存しています")
+
+    # 実Google Chrome E2E: jlpt_n1_vocab_quiz.html で10問目まで進めて「結果を見る 🏆」クリック → #resultView表示 & JSエラー0件を実測検証
+    if os.path.exists(CHROME_BIN) and not g50_issues:
+        _g50_inject = """<script>
+window.__g50Errs = [];
+window.addEventListener('error', (e) => window.__g50Errs.push(String(e.message || e)));
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const out = { ok: false, errs: window.__g50Errs };
+    try {
+      const btn10 = document.querySelector('.count-btn[data-count="10"]');
+      if (btn10) btn10.click();
+      const nextBtn = document.getElementById('nextBtn');
+      for (let i = 0; i < 9; i++) {
+        const c = document.querySelector('.choice-btn');
+        if (c) c.click();
+        if (nextBtn) nextBtn.click();
+      }
+      const cLast = document.querySelector('.choice-btn');
+      if (cLast) cLast.click();
+      out.btnLabelBeforeClick = nextBtn ? nextBtn.textContent.trim() : '';
+      if (nextBtn) nextBtn.click();
+      const rv = document.getElementById('resultView');
+      out.resultVisible = !!(rv && getComputedStyle(rv).display !== 'none');
+      out.scorePct = (document.getElementById('resultScorePct') || {}).textContent || '';
+      out.reviewCards = document.querySelectorAll('#reviewCardsContainer .rev-card').length;
+      out.backHref = (document.getElementById('jlptBackToLevelBtn') || {}).getAttribute('href') || '';
+      out.ok = true;
+    } catch (e) { out.errs.push(String(e)); }
+    const d = document.createElement('div'); d.id = '__g50_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+  }, 500);
+});
+</script></body>"""
+        class _G50Handler(http.server.SimpleHTTPRequestHandler):
+            def __init__(self, *a, **kw): super().__init__(*a, directory=REPO_ROOT, **kw)
+            def log_message(self, *a): pass
+            def do_GET(self):
+                if self.path.split('?')[0] == '/jlpt_n1_vocab_quiz.html':
+                    _raw = read_text('jlpt_n1_vocab_quiz.html').replace('</body>', _g50_inject, 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_raw))); self.end_headers(); self.wfile.write(_raw); return
+                super().do_GET()
+        _srv50 = socketserver.TCPServer(('127.0.0.1', 0), _G50Handler)
+        _port50 = _srv50.server_address[1]
+        threading.Thread(target=_srv50.serve_forever, daemon=True).start()
+        try:
+            with tempfile.TemporaryDirectory(prefix='chrome_g50_') as _pd50:
+                _res50 = subprocess.run(
+                    [CHROME_BIN, '--headless=new', '--window-size=1280,800', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                     f'--user-data-dir={_pd50}',
+                     '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
+                     '--virtual-time-budget=3500', '--dump-dom', f'http://127.0.0.1:{_port50}/jlpt_n1_vocab_quiz.html?from=app&mode=level&level=n1'],
+                    capture_output=True, text=True, timeout=25
+                )
+            _m50 = re.search(r'<div id="__g50_res__">([\s\S]*?)</div>', _res50.stdout)
+            if not _m50:
+                g50_issues.append("実Chrome E2E(G50): テスト結果マーカーが取得できませんでした")
+            else:
+                import html as _html50
+                _r50 = json.loads(_html50.unescape(_m50.group(1)))
+                if not _r50.get('ok') or _r50.get('errs'):
+                    g50_issues.append(f"実Chrome E2E(G50) JSエラー: {_r50.get('errs')}")
+                if not _r50.get('resultVisible') or _r50.get('reviewCards', 0) != 10:
+                    g50_issues.append(f"実Chrome E2E(G50): 結果を見るクリック後に結果画面/10件レビューが表示されません ({_r50})")
+                if _r50.get('backHref') != 'app.html?tab=jlpt&mode=level&level=n1':
+                    g50_issues.append(f"実Chrome E2E(G50): レベルモード時の戻り先異常 ({_r50.get('backHref')})")
+        finally:
+            _srv50.shutdown()
+
+    if g50_issues:
+        fail("G50: JLPT語彙穴埋め(N1〜N5) 結果を見るバグ修正・ヘッダー/ツールバー整理＆実Chrome E2E (FIX-066)", "; ".join(g50_issues[:5]))
+    else:
+        ok("G50: JLPT語彙穴埋め(N1〜N5)『結果を見る 🏆』controlBar未定義クラッシュ完全修正(実Chrome E2E: 10問完走→結果画面＋10件レビュー表示・JSエラー0件・レベル選択時戻り先=app.html?tab=jlpt&mode=level&level=n1)＋ヘッダー極限整理(左上シンプル戻る＆サブタイトル撤去)＋シャッフル横にふりがなON/OFF＆辞書検索配置＆終了ボタン撤去 (FIX-066) OK")
+
+    # -----------------------------------------------------------------
+    # [G51] N5基本動詞①②+する動詞→頻度・期間→基本動詞③④⑤→あいづち会話順再編＆textbooks.html FC表記削除＆#XXワンタップ直接起動連動 (FIX-067)
+    # -----------------------------------------------------------------
+    g51_issues = []
+    if "currentFolder = 'folder_1';\n      startStudyingSection" in app_js:
+        g51_issues.append("js/app.js: ?section=XX 起動時の currentFolder が folder_1 固定のままです")
+    if "currentFolder = (secInfo && secInfo.folder_id) ? secInfo.folder_id : 'all';" not in app_js:
+        g51_issues.append("js/app.js: ?section=XX 起動時の folder_id 自動解決が欠落しています")
+    for _st51 in ('16: { en: "Basic Verbs 1"', '18: { en: "Suru Verbs"', '19: { en: "Frequency"', '20: { en: "Basic Verbs 3"', '23: { en: "Fillers & Connectors"', '24: { en: "I-Adjectives 1"'):
+        if _st51 not in app_js:
+            g51_issues.append(f"js/app.js SECTION_TRANSLATIONS 未同期: {_st51}")
+    for _tb51_lbl, _tb51_src in (('textbooks.html', read_text('textbooks.html')), ('public/textbooks.html', read_text('public/textbooks.html'))):
+        if re.search(r'\bFC\s+#\d+', _tb51_src):
+            g51_issues.append(f"{_tb51_lbl} に不要な 'FC #XX' 表記が残存しています")
+        for _tok51 in ('function renderFcLinksHtml(', '.fc-jump-link', 'index.html?section=${n}', '"fc": "#09–#23"', '"fc": "#24–#31"', '"fc": "#32–#33, #39–#43"'):
+            if _tok51 not in _tb51_src:
+                g51_issues.append(f"{_tb51_lbl} に必須連動コード/番号 '{_tok51}' が欠落しています")
+                break
+    if g51_issues:
+        fail("G51: N5会話順再編(基本動詞①②+する→頻度→動詞③④⑤→あいづち)＆textbooks.html FC表記削除＆#XXワンタップ連動 (FIX-067)", "; ".join(g51_issues[:5]))
+    else:
+        ok("G51: N5会話順再編(#16–18基本動詞①②+する動詞→#19頻度・期間→#20–22基本動詞③④⑤→#23あいづち→#24–33形容詞・生活)＋index.html?section=XX全フォルダ自動解決＋textbooks.html FC表記完全撤去＆全#XXワンタップ起動リンク連動 (FIX-067) OK")
 
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)

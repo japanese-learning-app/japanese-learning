@@ -6677,7 +6677,7 @@
   // --- Data Loading & Persistence ---
   function initData() {
     // Master data version check to ensure newly added cards & furigana updates are immediately visible
-    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261208_0010';
+    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261208_0024';
     const savedVersion = localStorage.getItem('haku_vocab_version');
 
     // 🛡️ Active Auto-Heal: Purge/clean any cards in localStorage where meaning was polluted with "vs" distinction
@@ -7331,42 +7331,42 @@
     },
     {
       id: 'folder_2',
-      title: 'N5 日常 11–20',
-      desc: '時間・数え方・乗り物・食べ物・基本動詞①②',
-      range: [11, 20],
+      title: 'N5 時間・基本動詞 11–23',
+      desc: '時間・食べ物・基本動詞①〜⑤・頻度・あいづち',
+      range: [11, 23],
       badge: 'N5 ②',
       trans: {
-        en: 'N5 Daily Life 11–20',
-        zh_TW: 'N5 日常 11–20',
-        zh_CN: 'N5 日常 11–20',
-        ko: 'N5 일상 11–20',
-        zh_HK: 'N5 日常 11–20',
-        fr: 'N5 Quotidien 11–20',
-        es: 'N5 Vida diaria 11–20',
-        de: 'N5 Alltag 11–20',
-        id: 'N5 Sehari-hari 11–20',
-        vi: 'N5 Hằng ngày 11–20',
-        th: 'N5 ชีวิตประจำวัน 11–20'
+        en: 'N5 Time & Basic Verbs 11–23',
+        zh_TW: 'N5 時間與基本動詞 11–23',
+        zh_CN: 'N5 时间与基本动词 11–23',
+        ko: 'N5 시간·기본 동사 11–23',
+        zh_HK: 'N5 時間同基本動詞 11–23',
+        fr: 'N5 Temps & Verbes de base 11–23',
+        es: 'N5 Tiempo y Verbos básicos 11–23',
+        de: 'N5 Zeit & Grundverben 11–23',
+        id: 'N5 Waktu & Verba Dasar 11–23',
+        vi: 'N5 Thời gian & Động từ 11–23',
+        th: 'N5 เวลาและคำกริยาพื้นฐาน 11–23'
       }
     },
     {
       id: 'folder_3',
-      title: 'N5 表現・動詞 21–33',
-      desc: '形容詞・色・天気・お出かけ・体調・基本動詞③④⑤',
-      range: [21, 33],
+      title: 'N5 形容詞・生活 24–33',
+      desc: 'い/な形容詞・色・趣味・天気・お出かけ・駅・体調',
+      range: [24, 33],
       badge: 'N5 ③',
       trans: {
-        en: 'N5 Expressions & Verbs 21–33',
-        zh_TW: 'N5 表達與動詞 21–33',
-        zh_CN: 'N5 表达与动词 21–33',
-        ko: 'N5 표현·동사 21–33',
-        zh_HK: 'N5 表達與動詞 21–33',
-        fr: 'N5 Expressions & Verbes 21–33',
-        es: 'N5 Expresiones y Verbos 21–33',
-        de: 'N5 Ausdrücke & Verben 21–33',
-        id: 'N5 Ekspresi & Verba 21–33',
-        vi: 'N5 Biểu đạt & Động từ 21–33',
-        th: 'N5 สำนวนและกริยา 21–33'
+        en: 'N5 Adjectives & Daily Life 24–33',
+        zh_TW: 'N5 形容詞與生活 24–33',
+        zh_CN: 'N5 形容词与生活 24–33',
+        ko: 'N5 형용사·생활 24–33',
+        zh_HK: 'N5 形容詞同生活 24–33',
+        fr: 'N5 Adjectifs & Vie quotidienne 24–33',
+        es: 'N5 Adjetivos y Vida diaria 24–33',
+        de: 'N5 Adjektive & Alltag 24–33',
+        id: 'N5 Kata Sifat & Kehidupan 24–33',
+        vi: 'N5 Tính từ & Đời sống 24–33',
+        th: 'N5 คำคุณศัพท์และชีวิตประจำวัน 24–33'
       }
     },
     {
@@ -7468,25 +7468,25 @@
     { num: 12, title: '数え方', folder_id: 'folder_2' },
     { num: 13, title: 'いつ・時制', folder_id: 'folder_2' },
     { num: 14, title: '乗り物', folder_id: 'folder_2' },
-    { num: 15, title: '頻度・期間', folder_id: 'folder_2' },
-    { num: 16, title: '食べ物・飲み物', folder_id: 'folder_2' },
-    { num: 17, title: 'あいづち・接続詞', folder_id: 'folder_2' },
-    { num: 18, title: '基本動詞 ①', folder_id: 'folder_2' },
-    { num: 19, title: '基本動詞 ②', folder_id: 'folder_2' },
-    { num: 20, title: 'する動詞', folder_id: 'folder_2' },
-    { num: 21, title: 'い形容詞 ①', folder_id: 'folder_3' },
-    { num: 22, title: 'い形容詞 ②', folder_id: 'folder_3' },
-    { num: 23, title: 'な形容詞', folder_id: 'folder_3' },
-    { num: 24, title: '色・味', folder_id: 'folder_3' },
-    { num: 25, title: '趣味・スポーツ', folder_id: 'folder_3' },
-    { num: 26, title: '季節・天気', folder_id: 'folder_3' },
-    { num: 27, title: 'お出かけ', folder_id: 'folder_3' },
-    { num: 28, title: '電車・駅', folder_id: 'folder_3' },
-    { num: 29, title: 'からだ', folder_id: 'folder_3' },
-    { num: 30, title: '病気・体調', folder_id: 'folder_3' },
-    { num: 31, title: '基本動詞 ③', folder_id: 'folder_3' },
-    { num: 32, title: '基本動詞 ④', folder_id: 'folder_3' },
-    { num: 33, title: '基本動詞 ⑤', folder_id: 'folder_3' },
+    { num: 15, title: '食べ物・飲み物', folder_id: 'folder_2' },
+    { num: 16, title: '基本動詞 ①', folder_id: 'folder_2' },
+    { num: 17, title: '基本動詞 ②', folder_id: 'folder_2' },
+    { num: 18, title: 'する動詞', folder_id: 'folder_2' },
+    { num: 19, title: '頻度・期間', folder_id: 'folder_2' },
+    { num: 20, title: '基本動詞 ③', folder_id: 'folder_2' },
+    { num: 21, title: '基本動詞 ④', folder_id: 'folder_2' },
+    { num: 22, title: '基本動詞 ⑤', folder_id: 'folder_2' },
+    { num: 23, title: 'あいづち・接続詞', folder_id: 'folder_2' },
+    { num: 24, title: 'い形容詞 ①', folder_id: 'folder_3' },
+    { num: 25, title: 'い形容詞 ②', folder_id: 'folder_3' },
+    { num: 26, title: 'な形容詞', folder_id: 'folder_3' },
+    { num: 27, title: '色・味', folder_id: 'folder_3' },
+    { num: 28, title: '趣味・スポーツ', folder_id: 'folder_3' },
+    { num: 29, title: '季節・天気', folder_id: 'folder_3' },
+    { num: 30, title: 'お出かけ', folder_id: 'folder_3' },
+    { num: 31, title: '電車・駅', folder_id: 'folder_3' },
+    { num: 32, title: 'からだ', folder_id: 'folder_3' },
+    { num: 33, title: '病気・体調', folder_id: 'folder_3' },
     { num: 34, title: 'て形 ①', folder_id: 'folder_4' },
     { num: 35, title: 'て形 ②', folder_id: 'folder_4' },
     { num: 36, title: 'て形 ③', folder_id: 'folder_4' },
@@ -7583,25 +7583,25 @@
     12: { en: "Counters", zh_TW: "計數詞", zh_CN: "量词", ko: "세는 단위", zh_HK: "計數詞", fr: "Compteurs", es: "Contadores", de: "Zählwörter", id: "Kata Bantu Bilangan", vi: "Cách đếm", th: "ลักษณนามและการนับ" },
     13: { en: "Time Words", zh_TW: "時間表現", zh_CN: "时间表达", ko: "시간 표현", zh_HK: "時間表現", fr: "Repères temporels", es: "Tiempo y adverbios", de: "Zeitangaben", id: "Keterangan Waktu", vi: "Thời gian & Thì", th: "คำบอกเวลา" },
     14: { en: "Transport", zh_TW: "交通工具", zh_CN: "交通工具", ko: "교통수단", zh_HK: "交通工具", fr: "Transports", es: "Transporte", de: "Verkehrsmittel", id: "Transportasi", vi: "Phương tiện giao thông", th: "ยานพาหนะ" },
-    15: { en: "Frequency", zh_TW: "頻率與期間", zh_CN: "频率与期间", ko: "빈도·기간", zh_HK: "頻率與期間", fr: "Fréquence", es: "Frecuencia y duración", de: "Häufigkeit & Dauer", id: "Frekuensi & Durasi", vi: "Tần suất & Thời lượng", th: "ความถี่และระยะเวลา" },
-    16: { en: "Food & Drink", zh_TW: "食物與飲料", zh_CN: "食物与饮料", ko: "음식·음료", zh_HK: "食物與飲料", fr: "Alimentation", es: "Comida y bebida", de: "Essen & Trinken", id: "Makanan & Minuman", vi: "Đồ ăn & Thức uống", th: "อาหารและเครื่องดื่ม" },
-    17: { en: "Fillers & Connectors", zh_TW: "附和語與連接詞", zh_CN: "附和语与连接词", ko: "맞장구·접속사", zh_HK: "附和語與連接詞", fr: "Connecteurs", es: "Muletillas y conectores", de: "Reaktionen & Konjunktionen", id: "Respons & Kata Sambung", vi: "Từ đệm & Liên từ", th: "คำขานรับและคำเชื่อม" },
-    18: { en: "Basic Verbs 1", zh_TW: "基本動詞 ①", zh_CN: "基本动词 ①", ko: "기본 동사 ①", zh_HK: "基本動詞 ①", fr: "Verbes de base 1", es: "Verbos básicos 1", de: "Grundverben 1", id: "Kata Kerja Dasar 1", vi: "Động từ cơ bản 1", th: "คำกริยาพื้นฐาน 1" },
-    19: { en: "Basic Verbs 2", zh_TW: "基本動詞 ②", zh_CN: "基本动词 ②", ko: "기본 동사 ②", zh_HK: "基本動詞 ②", fr: "Verbes de base 2", es: "Verbos básicos 2", de: "Grundverben 2", id: "Kata Kerja Dasar 2", vi: "Động từ cơ bản 2", th: "คำกริยาพื้นฐาน 2" },
-    20: { en: "Suru Verbs", zh_TW: "する動詞", zh_CN: "する动词", ko: "する 동사", zh_HK: "する動詞", fr: "Verbes en suru", es: "Verbos con Suru", de: "Suru-Verben", id: "Kata Kerja Suru", vi: "Động từ nhóm Suru", th: "คำกริยา Suru" },
-    21: { en: "I-Adjectives 1", zh_TW: "い形容詞 ①", zh_CN: "い形容词 ①", ko: "い형용사 ①", zh_HK: "い形容詞 ①", fr: "Adjectifs en -i 1", es: "Adjetivos en -i 1", de: "i-Adjektive 1", id: "Kata Sifat -i 1", vi: "Tính từ đuôi -i 1", th: "คำคุณศัพท์อิ 1" },
-    22: { en: "I-Adjectives 2", zh_TW: "い形容詞 ②", zh_CN: "い形容词 ②", ko: "い형용사 ②", zh_HK: "い形容詞 ②", fr: "Adjectifs en -i 2", es: "Adjetivos en -i 2", de: "i-Adjektive 2", id: "Kata Sifat -i 2", vi: "Tính từ đuôi -i 2", th: "คำคุณศัพท์อิ 2" },
-    23: { en: "Na-Adjectives", zh_TW: "な形容詞", zh_CN: "な形容词", ko: "な형용사", zh_HK: "な形容詞", fr: "Adjectifs en -na", es: "Adjetivos en -na", de: "na-Adjektive", id: "Kata Sifat -na", vi: "Tính từ đuôi -na", th: "คำคุณศัพท์นะ" },
-    24: { en: "Colors & Tastes", zh_TW: "顏色與味道", zh_CN: "颜色与味道", ko: "색상·맛", zh_HK: "顏色與味道", fr: "Couleurs & Goûts", es: "Colores y sabores", de: "Farben & Geschmack", id: "Warna & Rasa", vi: "Màu sắc & Hương vị", th: "สีและรสชาติ" },
-    25: { en: "Hobbies & Sports", zh_TW: "興趣與運動", zh_CN: "兴趣与运动", ko: "취미·스포츠", zh_HK: "興趣與運動", fr: "Loisirs & Sports", es: "Aficiones y deportes", de: "Hobbys & Sport", id: "Hobi & Olahraga", vi: "Sở thích & Thể thao", th: "งานอดิเรกและกีฬา" },
-    26: { en: "Seasons & Weather", zh_TW: "季節與天氣", zh_CN: "季节与天气", ko: "계절·날씨", zh_HK: "季節與天氣", fr: "Saisons & Météo", es: "Estaciones y clima", de: "Jahreszeiten & Wetter", id: "Musim & Cuaca", vi: "Mùa & Thời tiết", th: "ฤดูกาลและอากาศ" },
-    27: { en: "Going Out", zh_TW: "外出", zh_CN: "外出", ko: "외출", zh_HK: "外出", fr: "Sorties", es: "Salir y pasear", de: "Ausgehen", id: "Bepergian", vi: "Đi chơi & Ra ngoài", th: "การออกไปข้างนอก" },
-    28: { en: "Trains & Stations", zh_TW: "電車與車站", zh_CN: "电车与车站", ko: "전철·역", zh_HK: "電車與車站", fr: "Trains & Gares", es: "Trenes y estaciones", de: "Züge & Bahnhöfe", id: "Kereta & Stasiun", vi: "Tàu điện & Nhà ga", th: "รถไฟและสถานี" },
-    29: { en: "Body Parts", zh_TW: "身體部位", zh_CN: "身体部位", ko: "신체 부위", zh_HK: "身體部位", fr: "Corps humain", es: "Partes del cuerpo", de: "Körperteile", id: "Bagian Tubuh", vi: "Bộ phận cơ thể", th: "อวัยวะร่างกาย" },
-    30: { en: "Health & Illness", zh_TW: "疾病與症狀", zh_CN: "疾病与症状", ko: "질병·증상", zh_HK: "疾病與症狀", fr: "Santé & Maladie", es: "Salud y síntomas", de: "Krankheit & Gesundheit", id: "Kesehatan & Gejala", vi: "Bệnh tật & Sức khỏe", th: "อาการป่วยและสุขภาพ" },
-    31: { en: "Basic Verbs 3", zh_TW: "基本動詞 ③", zh_CN: "基本动词 ③", ko: "기본 동사 ③", zh_HK: "基本動詞 ③", fr: "Verbes de base 3", es: "Verbos básicos 3", de: "Grundverben 3", id: "Kata Kerja Dasar 3", vi: "Động từ cơ bản 3", th: "คำกริยาพื้นฐาน 3" },
-    32: { en: "Basic Verbs 4", zh_TW: "基本動詞 ④", zh_CN: "基本动词 ④", ko: "기본 동사 ④", zh_HK: "基本動詞 ④", fr: "Verbes de base 4", es: "Verbos básicos 4", de: "Grundverben 4", id: "Kata Kerja Dasar 4", vi: "Động từ cơ bản 4", th: "คำกริยาพื้นฐาน 4" },
-    33: { en: "Basic Verbs 5", zh_TW: "基本動詞 ⑤", zh_CN: "基本动词 ⑤", ko: "기본 동사 ⑤", zh_HK: "基本動詞 ⑤", fr: "Verbes de base 5", es: "Verbos básicos 5", de: "Grundverben 5", id: "Kata Kerja Dasar 5", vi: "Động từ cơ bản 5", th: "คำกริยาพื้นฐาน 5" },
+    15: { en: "Food & Drink", zh_TW: "食物與飲料", zh_CN: "食物与饮料", ko: "음식·음료", zh_HK: "食物與飲料", fr: "Alimentation", es: "Comida y bebida", de: "Essen & Trinken", id: "Makanan & Minuman", vi: "Đồ ăn & Thức uống", th: "อาหารและเครื่องดื่ม" },
+    16: { en: "Basic Verbs 1", zh_TW: "基本動詞 ①", zh_CN: "基本动词 ①", ko: "기본 동사 ①", zh_HK: "基本動詞 ①", fr: "Verbes de base 1", es: "Verbos básicos 1", de: "Grundverben 1", id: "Kata Kerja Dasar 1", vi: "Động từ cơ bản 1", th: "คำกริยาพื้นฐาน 1" },
+    17: { en: "Basic Verbs 2", zh_TW: "基本動詞 ②", zh_CN: "基本动词 ②", ko: "기본 동사 ②", zh_HK: "基本動詞 ②", fr: "Verbes de base 2", es: "Verbos básicos 2", de: "Grundverben 2", id: "Kata Kerja Dasar 2", vi: "Động từ cơ bản 2", th: "คำกริยาพื้นฐาน 2" },
+    18: { en: "Suru Verbs", zh_TW: "する動詞", zh_CN: "する动词", ko: "する 동사", zh_HK: "する動詞", fr: "Verbes en suru", es: "Verbos con Suru", de: "Suru-Verben", id: "Kata Kerja Suru", vi: "Động từ nhóm Suru", th: "คำกริยา Suru" },
+    19: { en: "Frequency", zh_TW: "頻率與期間", zh_CN: "频率与期间", ko: "빈도·기간", zh_HK: "頻率與期間", fr: "Fréquence", es: "Frecuencia y duración", de: "Häufigkeit & Dauer", id: "Frekuensi & Durasi", vi: "Tần suất & Thời lượng", th: "ความถี่และระยะเวลา" },
+    20: { en: "Basic Verbs 3", zh_TW: "基本動詞 ③", zh_CN: "基本动词 ③", ko: "기본 동사 ③", zh_HK: "基本動詞 ③", fr: "Verbes de base 3", es: "Verbos básicos 3", de: "Grundverben 3", id: "Kata Kerja Dasar 3", vi: "Động từ cơ bản 3", th: "คำกริยาพื้นฐาน 3" },
+    21: { en: "Basic Verbs 4", zh_TW: "基本動詞 ④", zh_CN: "基本动词 ④", ko: "기본 동사 ④", zh_HK: "基本動詞 ④", fr: "Verbes de base 4", es: "Verbos básicos 4", de: "Grundverben 4", id: "Kata Kerja Dasar 4", vi: "Động từ cơ bản 4", th: "คำกริยาพื้นฐาน 4" },
+    22: { en: "Basic Verbs 5", zh_TW: "基本動詞 ⑤", zh_CN: "基本动词 ⑤", ko: "기본 동사 ⑤", zh_HK: "基本動詞 ⑤", fr: "Verbes de base 5", es: "Verbos básicos 5", de: "Grundverben 5", id: "Kata Kerja Dasar 5", vi: "Động từ cơ bản 5", th: "คำกริยาพื้นฐาน 5" },
+    23: { en: "Fillers & Connectors", zh_TW: "附和語與連接詞", zh_CN: "附和语与连接词", ko: "맞장구·접속사", zh_HK: "附和語與連接詞", fr: "Connecteurs", es: "Muletillas y conectores", de: "Reaktionen & Konjunktionen", id: "Respons & Kata Sambung", vi: "Từ đệm & Liên từ", th: "คำขานรับและคำเชื่อม" },
+    24: { en: "I-Adjectives 1", zh_TW: "い形容詞 ①", zh_CN: "い形容词 ①", ko: "い형용사 ①", zh_HK: "い形容詞 ①", fr: "Adjectifs en -i 1", es: "Adjetivos en -i 1", de: "i-Adjektive 1", id: "Kata Sifat -i 1", vi: "Tính từ đuôi -i 1", th: "คำคุณศัพท์อิ 1" },
+    25: { en: "I-Adjectives 2", zh_TW: "い形容詞 ②", zh_CN: "い形容词 ②", ko: "い형용사 ②", zh_HK: "い形容詞 ②", fr: "Adjectifs en -i 2", es: "Adjetivos en -i 2", de: "i-Adjektive 2", id: "Kata Sifat -i 2", vi: "Tính từ đuôi -i 2", th: "คำคุณศัพท์อิ 2" },
+    26: { en: "Na-Adjectives", zh_TW: "な形容詞", zh_CN: "な形容词", ko: "な형용사", zh_HK: "な形容詞", fr: "Adjectifs en -na", es: "Adjetivos en -na", de: "na-Adjektive", id: "Kata Sifat -na", vi: "Tính từ đuôi -na", th: "คำคุณศัพท์นะ" },
+    27: { en: "Colors & Tastes", zh_TW: "顏色與味道", zh_CN: "颜色与味道", ko: "색상·맛", zh_HK: "顏色與味道", fr: "Couleurs & Goûts", es: "Colores y sabores", de: "Farben & Geschmack", id: "Warna & Rasa", vi: "Màu sắc & Hương vị", th: "สีและรสชาติ" },
+    28: { en: "Hobbies & Sports", zh_TW: "興趣與運動", zh_CN: "兴趣与运动", ko: "취미·스포츠", zh_HK: "興趣與運動", fr: "Loisirs & Sports", es: "Aficiones y deportes", de: "Hobbys & Sport", id: "Hobi & Olahraga", vi: "Sở thích & Thể thao", th: "งานอดิเรกและกีฬา" },
+    29: { en: "Seasons & Weather", zh_TW: "季節與天氣", zh_CN: "季节与天气", ko: "계절·날씨", zh_HK: "季節與天氣", fr: "Saisons & Météo", es: "Estaciones y clima", de: "Jahreszeiten & Wetter", id: "Musim & Cuaca", vi: "Mùa & Thời tiết", th: "ฤดูกาลและอากาศ" },
+    30: { en: "Going Out", zh_TW: "外出", zh_CN: "外出", ko: "외출", zh_HK: "外出", fr: "Sorties", es: "Salir y pasear", de: "Ausgehen", id: "Bepergian", vi: "Đi chơi & Ra ngoài", th: "การออกไปข้างนอก" },
+    31: { en: "Trains & Stations", zh_TW: "電車與車站", zh_CN: "电车与车站", ko: "전철·역", zh_HK: "電車與車站", fr: "Trains & Gares", es: "Trenes y estaciones", de: "Züge & Bahnhöfe", id: "Kereta & Stasiun", vi: "Tàu điện & Nhà ga", th: "รถไฟและสถานี" },
+    32: { en: "Body Parts", zh_TW: "身體部位", zh_CN: "身体部位", ko: "신체 부위", zh_HK: "身體部位", fr: "Corps humain", es: "Partes del cuerpo", de: "Körperteile", id: "Bagian Tubuh", vi: "Bộ phận cơ thể", th: "อวัยวะร่างกาย" },
+    33: { en: "Health & Illness", zh_TW: "疾病與症狀", zh_CN: "疾病与症状", ko: "질병·증상", zh_HK: "疾病與症狀", fr: "Santé & Maladie", es: "Salud y síntomas", de: "Krankheit & Gesundheit", id: "Kesehatan & Gejala", vi: "Bệnh tật & Sức khỏe", th: "อาการป่วยและสุขภาพ" },
     34: { en: "Te-form 1", zh_TW: "て形 ①", zh_CN: "て形 ①", ko: "て형 ①", zh_HK: "て形 ①", fr: "Forme en -te 1", es: "Forma Te 1", de: "Te-Form 1", id: "Bentuk Te 1", vi: "Thể Te 1", th: "รูป Te 1" },
     35: { en: "Te-form 2", zh_TW: "て形 ②", zh_CN: "て形 ②", ko: "て형 ②", zh_HK: "て形 ②", fr: "Forme en -te 2", es: "Forma Te 2", de: "Te-Form 2", id: "Bentuk Te 2", vi: "Thể Te 2", th: "รูป Te 2" },
     36: { en: "Te-form 3", zh_TW: "て形 ③", zh_CN: "て形 ③", ko: "て형 ③", zh_HK: "て形 ③", fr: "Forme en -te 3", es: "Forma Te 3", de: "Te-Form 3", id: "Bentuk Te 3", vi: "Thể Te 3", th: "รูป Te 3" },
@@ -17658,10 +17658,13 @@
     }
     if (urlParams.get('section') !== null) {
       const secNum = Number(urlParams.get('section'));
-      const secInfo = getCatalogSection(secNum);
-      const title = secInfo ? secInfo.title : `単元${secNum}`;
-      currentFolder = 'folder_1';
-      startStudyingSection(secNum, title);
+      if (!Number.isNaN(secNum)) {
+        const secInfo = getCatalogSection(secNum);
+        const title = secInfo ? secInfo.title : `単元${secNum}`;
+        currentDeckFilter = 'all';
+        currentFolder = (secInfo && secInfo.folder_id) ? secInfo.folder_id : 'all';
+        startStudyingSection(secNum, title);
+      }
     }
   }
 

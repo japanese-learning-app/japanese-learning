@@ -733,7 +733,27 @@
     padding-top: 10px;
     border-top: 1px dashed var(--border-light);
   }
-  .lc-fc { font-size: 0.76rem; font-weight: 700; color: var(--text-muted); }
+  .fc-jump-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
+      margin: 0 1px;
+      border-radius: 999px;
+      background: #EBF7F9;
+      color: var(--primary);
+      font-weight: 800;
+      text-decoration: none;
+      border: 1px solid #C6E6EC;
+      transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.12s;
+      cursor: pointer;
+    }
+    .fc-jump-link:hover {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+    .lc-fc { font-size: 0.76rem; font-weight: 700; color: var(--text-muted); }
   .lc-actions { display: flex; gap: 8px; flex-wrap: wrap; }
   .btn-sub {
     background: #FFFFFF;
@@ -1216,7 +1236,7 @@ const UI = {
     studentView: '生徒ビュー', teacherView: '先生ビュー（教案）',
     nextBadge: '次のレッスン', planSub: 'YOUR STUDY PLAN · 目安 25〜50分',
     heroTitle: 'Stage 1 - Lesson 5：〜に〜があります・います（存在と家族）',
-    heroSub: '日本に行ったら「この町にスーパーがありますか？」「兄がいます」が話せます！ ｜ フラッシュカード：FC #04–#07 (Items, Places, Animals & Family)',
+    heroSub: '日本に行ったら「この町にスーパーがありますか？」「兄がいます」が話せます！ ｜ フラッシュカード：#04–#07 (Items, Places, Animals & Family)',
     heroBtn: 'このレッスンを開く',
     ltN5: '初級Ⅰ（Pre〜Stage 6 · N5）', ltN4: '初級Ⅱ（Stage 7〜14 · N4）', ltAll: 'レッスン一覧（全78）',
     searchPh: '文法・場面で検索（例：あります）',
@@ -1235,7 +1255,7 @@ const UI = {
     studentView: 'Student View', teacherView: 'Teacher View',
     nextBadge: 'NEXT LESSON', planSub: 'YOUR STUDY PLAN · 25–50 min',
     heroTitle: 'Stage 1 - Lesson 5: 〜に〜があります / います (Existence & Family)',
-    heroSub: 'In Japan, you can ask "Is there a supermarket in this town?" and talk about your family! | Flashcards: FC #04–#07 (Items, Places, Animals & Family)',
+    heroSub: 'In Japan, you can ask "Is there a supermarket in this town?" and talk about your family! | Flashcards: #04–#07 (Items, Places, Animals & Family)',
     heroBtn: 'Open This Lesson',
     ltN5: 'Beginner I (Pre–Stage 6 · N5)', ltN4: 'Beginner II (Stage 7–14 · N4)', ltAll: 'Lesson List (78)',
     searchPh: 'Search grammar or scenes...',
@@ -1254,7 +1274,7 @@ const UI = {
     studentView: '学生视图', teacherView: '教师视图（教案）',
     nextBadge: '下一节课', planSub: '学习计划 · 约25〜50分钟',
     heroTitle: 'Stage 1 - Lesson 5：〜に〜があります・います（存在与家人）',
-    heroSub: '去日本时可以问「附近有便利店吗？」并介绍自己的家人！ ｜ 联动单词卡：FC #04–#07',
+    heroSub: '去日本时可以问「附近有便利店吗？」并介绍自己的家人！ ｜ 联动单词卡：#04–#07',
     heroBtn: '打开本课教材',
     ltN5: '初级Ⅰ（Pre〜Stage 6 · N5）', ltN4: '初级Ⅱ（Stage 7〜14 · N4）', ltAll: '全部大纲一览（78课）',
     searchPh: '搜索语法或场景（如：あります、て形）',
@@ -1270,7 +1290,7 @@ const UI = {
     studentView: '學生視圖', teacherView: '教師視圖（教案）',
     nextBadge: '下一堂課', planSub: '學習計畫 · 約25〜50分鐘',
     heroTitle: 'Stage 1 - Lesson 5：〜に〜があります・います（存在與家人）',
-    heroSub: '去日本時可以問「附近有便利商店嗎？」並介紹自己的家人！ ｜ 連動單字卡：FC #04–#07',
+    heroSub: '去日本時可以問「附近有便利商店嗎？」並介紹自己的家人！ ｜ 連動單字卡：#04–#07',
     heroBtn: '開啟本課教材',
     ltN5: '初級Ⅰ（Pre〜Stage 6 · N5）', ltN4: '初級Ⅱ（Stage 7〜14 · N4）', ltAll: '全部大綱一覽（78單元）',
     searchPh: '搜尋文法或情境（如：あります、て形）',
@@ -1286,7 +1306,7 @@ const UI = {
     studentView: '學生畫面', teacherView: '老師畫面（教案）',
     nextBadge: '下一堂', planSub: '學習計劃 · 約25〜50分鐘',
     heroTitle: 'Stage 1 - Lesson 5：〜に〜があります・います（存在同屋企人）',
-    heroSub: '去日本可以問「附近有冇便利店？」同介紹屋企人！ ｜ 連動生字卡：FC #04–#07',
+    heroSub: '去日本可以問「附近有冇便利店？」同介紹屋企人！ ｜ 連動生字卡：#04–#07',
     heroBtn: '開呢一堂教材',
     ltN5: '初級Ⅰ（Pre〜Stage 6 · N5）', ltN4: '初級Ⅱ（Stage 7〜14 · N4）', ltAll: '全部大綱一覽（78單元）',
     searchPh: '搜尋文法或者情境（例：あります、て形）',
@@ -1302,7 +1322,7 @@ const UI = {
     studentView: '학생 화면', teacherView: '선생님 화면 (교안)',
     nextBadge: '다음 레슨', planSub: '스터디 플랜 · 25~50분',
     heroTitle: 'Stage 1 - Lesson 5: 〜に〜があります・います (존재와 가족)',
-    heroSub: '일본에서 "근처에 편의점이 있나요?", "형이 있어요"라고 말할 수 있습니다! | 단어장: FC #04–#07',
+    heroSub: '일본에서 "근처에 편의점이 있나요?", "형이 있어요"라고 말할 수 있습니다! | 단어장: #04–#07',
     heroBtn: '이 레슨 열기',
     ltN5: '초급Ⅰ (Pre~Stage 6 · N5)', ltN4: '초급Ⅱ (Stage 7~14 · N4)', ltAll: '전체 커리큘럼 (78레슨)',
     searchPh: '문법 또는 상황 검색 (예: arimasu, te-form)',
@@ -1350,7 +1370,7 @@ const STAGES = [
       "cant": "學三種文字、節拍、語序同課堂用語，邊講邊學。",
       "ko": "3가지 문자, 박자, 어순과 교실 표현을 회화와 함께 배웁니다."
     },
-    "fc": "FC #00–#01",
+    "fc": "#00–#01",
     "img": "images/stage1_dialogue.jpg",
     "lessons": [
       {
@@ -1361,7 +1381,7 @@ const STAGES = [
           "ja": "日本語の基本ルール（3文字・1拍・語順）＆ 教室フレーズ",
           "en": "Japanese Basic Rules (3 Scripts, Rhythm, SOV) & Classroom Phrases"
         },
-        "fc": "FC #00–#01 (授業単語・基本フレーズ)",
+        "fc": "#00–#01 (授業単語・基本フレーズ)",
         "done": true,
         "sit": {
           "ja": "日本語学校・初日の挨拶",
@@ -1387,7 +1407,7 @@ const STAGES = [
           "ja": "ひらがな読み入門（清音・濁音・拗音・長音・促音）",
           "en": "Hiragana Reading Basics (Voiced, Combined, Long & Small Tsu)"
         },
-        "fc": "FC #00 (授業単語)",
+        "fc": "#00 (授業単語)",
         "done": true,
         "sit": {
           "ja": "日本の街歩き・看板読み",
@@ -1413,7 +1433,7 @@ const STAGES = [
           "ja": "カタカナ読み入門（外来語・ソ/ン・シ/ツの見分け方）",
           "en": "Katakana Reading Basics (Loanwords & Tricky Pairs)"
         },
-        "fc": "FC #01 (基本フレーズ)",
+        "fc": "#01 (基本フレーズ)",
         "done": true,
         "sit": {
           "ja": "カフェ・レストラン注文",
@@ -1462,7 +1482,7 @@ const STAGES = [
       "cant": "除咗自我介紹同指示詞，仲喺最初期學埋「あります・います（屋企人、間房、街區）」同方位詞！",
       "ko": "자기소개와 지시어에 더해 「あります・います(가족·방·동네)」와 위치 표현까지 Stage 1에서 완성합니다!"
     },
-    "fc": "FC #02–#08",
+    "fc": "#02–#08",
     "img": "images/stage1_dialogue.jpg",
     "lessons": [
       {
@@ -1477,7 +1497,7 @@ const STAGES = [
           "cant": "〜は〜です / じゃありません / ですか？（名・職業・國籍）",
           "ko": "〜は〜です / じゃありません / ですか？ (이름・직업・국적)"
         },
-        "fc": "FC #02–#03 (仕事・国) & #00–#01",
+        "fc": "#02–#03 (仕事・国) & #00–#01",
         "done": true,
         "sit": {
           "ja": "はじめての自己紹介（会社員・看護師など）",
@@ -1504,7 +1524,7 @@ const STAGES = [
           "ja": "助詞「の」（所有・所属）・「も」＆ 家族の呼び方",
           "en": "Particles の (Possession) & も (Also) + Family Terms"
         },
-        "fc": "FC #04, #02 (人/家族・仕事)",
+        "fc": "#04, #02 (人/家族・仕事)",
         "done": true,
         "sit": {
           "ja": "家族と仕事のトーク",
@@ -1531,7 +1551,7 @@ const STAGES = [
           "ja": "モノの指示語：これ・それ・あれ / この・その・あの",
           "en": "Pointing to Things: これ・それ・あれ / この・その・あの"
         },
-        "fc": "FC #05 (身の回りのもの)",
+        "fc": "#05 (身の回りのもの)",
         "done": true,
         "sit": {
           "ja": "お店で手帳・傘・鞄を聞く",
@@ -1558,7 +1578,7 @@ const STAGES = [
           "ja": "場所の指示語：ここ・そこ・あそこ / 疑問詞：なに・だれ・どこ",
           "en": "Places & Questions: ここ・そこ・あそこ / なに・だれ・どこ"
         },
-        "fc": "FC #06, #03 (場所・国)",
+        "fc": "#06, #03 (場所・国)",
         "done": true,
         "sit": {
           "ja": "お店・駅でトイレや売り場を聞く",
@@ -1585,7 +1605,7 @@ const STAGES = [
           "ja": "存在表現：〜に〜があります・います / 否定 / 〜や〜と（家族 I have 含む）",
           "en": "Existence & Family: 〜に〜があります / います & 〜や〜と"
         },
-        "fc": "FC #04–#07 (家族・もの・場所・動物)",
+        "fc": "#04–#07 (家族・もの・場所・動物)",
         "done": false,
         "next": true,
         "sit": {
@@ -1613,7 +1633,7 @@ const STAGES = [
           "ja": "位置名詞（全10語：上・下・右・左・前・後ろ・中・外・隣・間）＋ Stage 1 まとめ",
           "en": "All 10 Position Words + Stage 1 Wrap-Up"
         },
-        "fc": "FC #08 (位置・方向) & #05–#06",
+        "fc": "#08 (位置・方向) & #05–#06",
         "done": false,
         "sit": {
           "ja": "道案内（駅の隣・銀行と郵便局の間）＆部屋紹介",
@@ -1650,7 +1670,7 @@ const STAGES = [
       "ja": "数字・日付・時刻・頻出助数詞を一括マスターしてから、基本動詞ます形4変化と移動・お誘いへスッキリ繋げます。",
       "en": "Master numbers, dates, time, and core counters together, then build natural daily routines with masu-form verbs and invitations."
     },
-    "fc": "FC #09–#20",
+    "fc": "#09–#23",
     "img": "images/stage1_dialogue.jpg",
     "lessons": [
       {
@@ -1660,7 +1680,7 @@ const STAGES = [
           "ja": "数字（1〜1万）・値段「いくらですか」・年齢",
           "en": "Numbers (1–10,000), Prices (いくらですか) & Age"
         },
-        "fc": "FC #09 (基本の数字)",
+        "fc": "#09 (基本の数字)",
         "sit": {
           "ja": "買い物",
           "en": "Shopping"
@@ -1686,7 +1706,7 @@ const STAGES = [
           "ja": "日付（月・日）・曜日・時刻・〜から〜まで",
           "en": "Dates, Days of the Week, Time & 〜から〜まで"
         },
-        "fc": "FC #10–#11 (日付・時間/時間帯)",
+        "fc": "#10–#11 (日付・時間/時間帯)",
         "sit": {
           "ja": "ホテル・営業時間",
           "en": "Business Hours & Reservations"
@@ -1711,7 +1731,7 @@ const STAGES = [
           "ja": "もの・人の数え方（ひとつ〜とお／ひとり〜／頻出助数詞5種）",
           "en": "Counting Things & People (ひとつ〜とお / ひとり〜 / Top 5 Counters)"
         },
-        "fc": "FC #12 (数え方)",
+        "fc": "#12 (数え方)",
         "sit": {
           "ja": "カフェ・レストラン注文",
           "en": "Ordering at Cafes"
@@ -1737,7 +1757,7 @@ const STAGES = [
           "ja": "基本動詞ます形4変化（現在/否定/過去/過去否定）＋ する動詞",
           "en": "Polite Verbs (ます 4 Forms) & する-Verbs"
         },
-        "fc": "FC #13, #18, #20 (時制・基本動詞①・する動詞)",
+        "fc": "#13, #16, #18 (時制・基本動詞①・する動詞)",
         "sit": {
           "ja": "友だちとの雑談",
           "en": "Daily Routine Chat"
@@ -1763,7 +1783,7 @@ const STAGES = [
           "ja": "移動＆行動の助詞（へ・で・を・と・に）＋ 頻度副詞",
           "en": "Action Particles (へ・で・を・と・に) & Frequency Adverbs"
         },
-        "fc": "FC #14–#16, #19 (乗り物・頻度・食べ物・基本動詞②)",
+        "fc": "#14–#15, #17, #19 (乗り物・食べ物・基本動詞②・頻度/期間)",
         "sit": {
           "ja": "電車・移動＆ランチ",
           "en": "Commuting & Dining"
@@ -1789,7 +1809,7 @@ const STAGES = [
           "ja": "お誘い 〜ませんか / 〜ましょう・よ・ね ＋ あいづち＆Stage 2 まとめ",
           "en": "Invitations (〜ませんか / 〜ましょう) & Backchanneling + Wrap-Up"
         },
-        "fc": "FC #17 (あいづち・接続詞) & #16",
+        "fc": "#20–#22, #23 (基本動詞③〜⑤・あいづち/接続詞)",
         "sit": {
           "ja": "友だちとの誘い",
           "en": "Making Weekend Plans"
@@ -1825,7 +1845,7 @@ const STAGES = [
       "ja": "形容詞から好み・比較・理由「〜から」・願望（ほしい/たい）まで一直線！（※丁寧な「〜ので」は接続ルールが同じStage 7-1「〜んです」と合体して暗記コスト半減！）",
       "en": "Express impressions with adjectives, compare options, give reasons with から, and share wishes smoothly."
     },
-    "fc": "FC #21–#28, #31",
+    "fc": "#24–#31",
     "img": "images/stage1_dialogue.jpg",
     "lessons": [
       {
@@ -1836,7 +1856,7 @@ const STAGES = [
           "ja": "い形容詞・な形容詞（現在肯定・否定・名詞修飾）",
           "en": "i-Adjectives & na-Adjectives (Present & Modifying Nouns)"
         },
-        "fc": "FC #21–#24 (い形①②・な形・色/味)",
+        "fc": "#24–#27 (い形①②・な形・色/味)",
         "sit": {
           "ja": "レストラン感想",
           "en": "Food & Town Impressions"
@@ -1862,7 +1882,7 @@ const STAGES = [
           "ja": "形容詞・名詞の過去形 ＆ 〜はどうですか／どうでしたか",
           "en": "Past Tense Adjectives & Asking Impressions (どうでしたか)"
         },
-        "fc": "FC #25–#26 (趣味/スポーツ・季節/天気)",
+        "fc": "#28–#29 (趣味/スポーツ・季節/天気)",
         "sit": {
           "ja": "週末の感想トーク",
           "en": "Weekend Recap"
@@ -1888,7 +1908,7 @@ const STAGES = [
           "ja": "好み・能力 好き・上手・わかる（が）＋ 疑問詞整理",
           "en": "Likes & Skills (好き・上手・わかる + が)"
         },
-        "fc": "FC #25, #21–#23 (趣味・形容詞)",
+        "fc": "#28, #24–#26 (趣味・形容詞)",
         "sit": {
           "ja": "趣味トーク",
           "en": "Hobbies & Tastes"
@@ -1914,7 +1934,7 @@ const STAGES = [
           "ja": "比較と最上級 より / どちらが / 〜の中で一番",
           "en": "Comparisons & Superlatives (より / どちらが / 一番)"
         },
-        "fc": "FC #24, #26 (色/味・季節/天気)",
+        "fc": "#27, #29 (色/味・季節/天気)",
         "sit": {
           "ja": "買い物・比較",
           "en": "Comparing Options"
@@ -1940,7 +1960,7 @@ const STAGES = [
           "ja": "理由「〜から」＆ 形容詞の名詞化「〜の（赤いのをください）」",
           "en": "Giving Reasons (〜から) & \"The Red One\" (〜の)"
         },
-        "fc": "FC #24, #17 (色/味・接続詞)",
+        "fc": "#27, #23 (色/味・接続詞)",
         "sit": {
           "ja": "買い物・理由説明",
           "en": "Shopping & Explaining Why"
@@ -1966,7 +1986,7 @@ const STAGES = [
           "ja": "願望 ほしい・たい・目的移動 〜へ〜に行く ＋ Stage 3 まとめ",
           "en": "Desires (ほしい・たい) & Purpose of Going + Stage 3 Wrap-Up"
         },
-        "fc": "FC #27–#28, #31 (お出かけ・電車・基本動詞③)",
+        "fc": "#30–#31, #20 (お出かけ・電車/駅・基本動詞③)",
         "sit": {
           "ja": "旅行プラン",
           "en": "Travel Wishes & Interview"
@@ -2002,7 +2022,7 @@ const STAGES = [
       "ja": "動詞3グループ＋て形リズム歌から、丁寧な依頼・進行中・連続動作・形容詞接続まで一気につなげます。",
       "en": "Master the 3 verb groups and te-form to make polite requests, describe actions in progress, and connect sentences."
     },
-    "fc": "FC #32–#38",
+    "fc": "#34–#38",
     "img": "images/stage1_dialogue.jpg",
     "lessons": [
       {
@@ -2013,7 +2033,7 @@ const STAGES = [
           "ja": "動詞3グループの見分け方 ＆ て形変換",
           "en": "3 Verb Groups & Te-Form Conversion Song"
         },
-        "fc": "FC #34–#36 (て形 ①〜③)",
+        "fc": "#34–#36 (て形 ①〜③)",
         "sit": {
           "ja": "動詞トレーニング",
           "en": "Core Verb Rhythm"
@@ -2039,7 +2059,7 @@ const STAGES = [
           "ja": "丁寧なおねがい 〜てください ＋ 枕詞",
           "en": "Polite Requests (〜てください) + Soft Openers"
         },
-        "fc": "FC #34, #32 (て形 ①・基本動詞 ④)",
+        "fc": "#34, #21 (て形 ①・基本動詞 ④)",
         "sit": {
           "ja": "道案内・お店でお願い",
           "en": "Making Polite Requests"
@@ -2065,7 +2085,7 @@ const STAGES = [
           "ja": "今の進行 〜ています① ＋ 〜ましょうか ＋ 疑問詞＋か",
           "en": "Ongoing Actions (〜ています) & Offering Help (〜ましょうか)"
         },
-        "fc": "FC #35, #33 (て形 ②・基本動詞 ⑤)",
+        "fc": "#35, #22 (て形 ②・基本動詞 ⑤)",
         "sit": {
           "ja": "今の状況＆親切",
           "en": "Right Now & Offering Help"
@@ -2091,7 +2111,7 @@ const STAGES = [
           "ja": "動作をつなぐ Vて、Vて ＆ Vてから、V2",
           "en": "Chaining Actions (Vて、Vて & Vてから)"
         },
-        "fc": "FC #36–#37 (て形 ③〜④)",
+        "fc": "#36–#37 (て形 ③〜④)",
         "sit": {
           "ja": "1日のルーティン",
           "en": "Storytelling Your Day"
@@ -2116,7 +2136,7 @@ const STAGES = [
           "ja": "形容詞・名詞をつなぐ 〜くて・〜で ＋ Stage 4 まとめ",
           "en": "Joining Adjectives (〜くて・〜で) + Stage 4 Wrap-Up"
         },
-        "fc": "FC #22, #38 (い形容詞 ②・て形 ⑤)",
+        "fc": "#25, #38 (い形容詞 ②・て形 ⑤)",
         "sit": {
           "ja": "お気に入り紹介",
           "en": "Describing Favorite Spots"
@@ -2152,7 +2172,7 @@ const STAGES = [
       "ja": "「許可・禁止」の直後に「ない形・禁止依頼・義務・不要」を接続！体・病気語彙と合体させて実戦力抜群です。",
       "en": "Everything about permission, rules, obligations, and visiting a clinic — unified in one logical Stage."
     },
-    "fc": "FC #29–#30, #39–#43",
+    "fc": "#32–#33, #39–#43",
     "img": "images/stage1_dialogue.jpg",
     "lessons": [
       {
@@ -2163,7 +2183,7 @@ const STAGES = [
           "ja": "許可 〜てもいいですか ＆ 禁止 〜てはいけません",
           "en": "Permission (〜てもいい) & Prohibition (〜てはいけません)"
         },
-        "fc": "FC #32–#33, #37–#38 (基本動詞 ④⑤・て形 ④⑤)",
+        "fc": "#21–#22, #37–#38 (基本動詞 ④⑤・て形 ④⑤)",
         "sit": {
           "ja": "日本のマナー",
           "en": "Japanese Manners"
@@ -2189,7 +2209,7 @@ const STAGES = [
           "ja": "ない形 変換 ＆ 柔らかい禁止依頼 〜ないでください",
           "en": "Nai-Form & Polite \"Please Don't\" (〜ないでください)"
         },
-        "fc": "FC #39–#41 (ない形 ①〜③)",
+        "fc": "#39–#41 (ない形 ①〜③)",
         "sit": {
           "ja": "優しいお願い",
           "en": "Gentle Requests"
@@ -2215,7 +2235,7 @@ const STAGES = [
           "ja": "義務 〜なければなりません ＆ 不要 〜なくてもいいです",
           "en": "Must (〜なければなりません) vs Don't Have To (〜なくてもいい)"
         },
-        "fc": "FC #42–#43 (ない形 ④〜⑤)",
+        "fc": "#42–#43 (ない形 ④〜⑤)",
         "sit": {
           "ja": "仕事・旅行ルール",
           "en": "Work & Travel Rules"
@@ -2240,7 +2260,7 @@ const STAGES = [
           "ja": "体・病気の症状 × 許可・義務の実践（病院・薬局）",
           "en": "Health & Symptoms at a Pharmacy / Clinic"
         },
-        "fc": "FC #29–#30 (からだ・病気/体調)",
+        "fc": "#32–#33 (からだ・病気/体調)",
         "sit": {
           "ja": "病院・薬局",
           "en": "Pharmacy & Clinic"
@@ -2266,7 +2286,7 @@ const STAGES = [
           "ja": "付帯状況 〜ないで（〜せずに）＋ Stage 5 まとめ",
           "en": "\"Without Doing\" (〜ないで) + Stage 5 Wrap-Up"
         },
-        "fc": "FC #39–#43 (ない形 ①〜⑤ 復習)",
+        "fc": "#39–#43 (ない形 ①〜⑤ 復習)",
         "sit": {
           "ja": "カフェ注文",
           "en": "Customizing Orders"
@@ -2302,7 +2322,7 @@ const STAGES = [
       "ja": "た形・趣味・可能動詞・普通形を制覇し、末尾2課の「N5語彙ブースト＆総復習」でN5をほぼ100%完全卒業！（会話重視の生徒は通常6課＋総復習1課でもOK）",
       "en": "Master ta-form, hobbies, potential verbs, and plain form, plus 2 N5 Vocab Boost & Review lessons for near-100% JLPT N5 mastery!"
     },
-    "fc": "FC #44–#64 (N5完全制覇)",
+    "fc": "#44–#64 (N5完全制覇)",
     "img": "images/stage1_dialogue.jpg",
     "lessons": [
       {
@@ -2313,7 +2333,7 @@ const STAGES = [
           "ja": "た形 ＆ 経験 〜たことがあります",
           "en": "Ta-Form & Life Experiences (〜たことがあります)"
         },
-        "fc": "FC #44–#46 (た形 ①〜③)",
+        "fc": "#44–#46 (た形 ①〜③)",
         "sit": {
           "ja": "旅行体験",
           "en": "Travel Experiences"
@@ -2339,7 +2359,7 @@ const STAGES = [
           "ja": "列挙 〜たり〜たりします ＆ 変化 〜くなります／になります",
           "en": "Listing Activities (〜たり〜たり) & Becoming (〜くなる/になる)"
         },
-        "fc": "FC #47–#48 (た形 ④〜⑤) & #22 (い形 ②)",
+        "fc": "#47–#48 (た形 ④〜⑤) & #25 (い形 ②)",
         "sit": {
           "ja": "休日トーク",
           "en": "Weekend Stories"
@@ -2365,7 +2385,7 @@ const STAGES = [
           "ja": "辞書形 ＋ 趣味は〜ことです / 〜ことができます",
           "en": "Dictionary Form, Hobbies (〜こと) & Can Do"
         },
-        "fc": "FC #54 (街・移動) & #57 (自然・趣味・学習)",
+        "fc": "#54 (街・移動) & #57 (自然・趣味・学習)",
         "sit": {
           "ja": "趣味・自己PR",
           "en": "Hobbies & Self-Intro"
@@ -2391,7 +2411,7 @@ const STAGES = [
           "ja": "可能動詞 ＋ 見える・聞こえる ＋ 〜しか〜ない",
           "en": "Potential Verbs, Can See/Hear & \"Only\" (〜しか〜ない)"
         },
-        "fc": "FC #49–#53 (可能形 ①〜⑤)",
+        "fc": "#49–#53 (可能形 ①〜⑤)",
         "sit": {
           "ja": "面接・ホテル",
           "en": "Skills & Hotel Views"
@@ -2417,7 +2437,7 @@ const STAGES = [
           "ja": "行動の前後 〜前に / 〜た後で",
           "en": "Before & After (〜前に / 〜た後で)"
         },
-        "fc": "FC #55–#56 (N5総復習①–②)",
+        "fc": "#55–#56 (N5総復習①–②)",
         "sit": {
           "ja": "手順・予約",
           "en": "Routines & Steps"
@@ -2443,7 +2463,7 @@ const STAGES = [
           "ja": "普通形（タメ口）＋ 〜と思います / と言いました ＋ N5卒業",
           "en": "Plain Form, Opinions (〜と思う) & Quoting (N5 Complete!)"
         },
-        "fc": "FC #57–#58 (N5総復習③–④)",
+        "fc": "#57–#58 (N5総復習③–④)",
         "sit": {
           "ja": "友だち雑談",
           "en": "Casual Chat & Opinions"
@@ -2469,7 +2489,7 @@ const STAGES = [
           "ja": "N5総復習①：日常必須語彙ブースト＆会話総点検",
           "en": "JLPT N5 Review 1: Essential Daily Vocab Boost & Conversation Check"
         },
-        "fc": "FC #59–#60 (任意カタカナ: #63)",
+        "fc": "#59–#60 (任意カタカナ: #63)",
         "sit": {
           "ja": "N5語彙ブースト・日常総復習",
           "en": "N5 Vocab Boost & Daily Check"
@@ -2495,7 +2515,7 @@ const STAGES = [
           "ja": "N5総復習②：疑問詞・動詞・形容詞総仕上げ＆N5卒業チェック！",
           "en": "JLPT N5 Review 2: Final Vocab & N5 Graduation Check!"
         },
-        "fc": "FC #61–#62 (任意カタカナ: #64)",
+        "fc": "#61–#62 (任意カタカナ: #64)",
         "sit": {
           "ja": "N5卒業チェック＆総合会話",
           "en": "N5 Graduation Check"
@@ -2531,7 +2551,7 @@ const STAGES = [
       "ja": "接続ルールが同じ「〜んです×〜ので」を同時習得！さらに会話頻出の「ながら・し」「〜てみます」「感情原因〜て」「か・かどうか」をN4最初に前倒しで完全攻略します。",
       "en": "Pair 〜んです & 〜ので (identical grammar rules!), then boost daily fluency with ながら/し, 〜てみる, emotional causes, and embedded questions."
     },
-    "fc": "FC #65–#67",
+    "fc": "#65–#67",
     "img": "images/stage1_dialogue.jpg",
     "lessons": [
       {
@@ -2542,7 +2562,7 @@ const STAGES = [
           "ja": "事情の「〜んです」＆ 丁寧な理由「〜ので」（接続ルール完全共通！）",
           "en": "Nuanced Context (〜んです) & Polite Reason (〜ので)"
         },
-        "fc": "FC #65 (生活・送迎・継続・様子)",
+        "fc": "#65 (生活・送迎・継続・様子)",
         "sit": {
           "ja": "相談・丁寧な連絡",
           "en": "Explaining Situations Politely"
@@ -2568,7 +2588,7 @@ const STAGES = [
           "ja": "名詞修飾節 ＆ 名詞化「〜のは・〜のが・〜のを」",
           "en": "Noun Modifiers & Nominalizing (〜のは / のが / のを)"
         },
-        "fc": "FC #65 (生活・様子)",
+        "fc": "#65 (生活・様子)",
         "sit": {
           "ja": "価値観トーク",
           "en": "Describing Specific Things"
@@ -2594,7 +2614,7 @@ const STAGES = [
           "ja": "同時進行「〜ながら」＆ 理由の列挙「〜し、〜し」",
           "en": "While Doing (〜ながら) & Multiple Reasons (〜し、〜し)"
         },
-        "fc": "FC #65 (生活・継続・様子)",
+        "fc": "#65 (生活・継続・様子)",
         "sit": {
           "ja": "おすすめ紹介＆日常習慣",
           "en": "Recommending Spots & Multitasking"
@@ -2620,7 +2640,7 @@ const STAGES = [
           "ja": "試行「〜てみます」＆ 感情の原因「〜て・〜で（会えてうれしい）」",
           "en": "Try Doing (〜てみる) & Emotional Causes (〜て/〜で)"
         },
-        "fc": "FC #66–#67 (感情/原因・試行/買い物)",
+        "fc": "#66–#67 (感情/原因・試行/買い物)",
         "sit": {
           "ja": "気持ち＆新しい挑戦",
           "en": "Sharing Feelings & Trying New Things"
@@ -2646,7 +2666,7 @@ const STAGES = [
           "ja": "埋め込み疑問「疑問詞＋か / 〜かどうか」＋ Stage 7 まとめ",
           "en": "Embedded Questions (か / かどうか) + Stage 7 Wrap-Up"
         },
-        "fc": "FC #67 (確認・試行・サイズ・買い物)",
+        "fc": "#67 (確認・試行・サイズ・買い物)",
         "sit": {
           "ja": "試着・お店で確認",
           "en": "Checking Details & Trying On"
@@ -2682,7 +2702,7 @@ const STAGES = [
       "ja": "モノの授受から行動の恩恵、そして一生使える丁寧依頼「〜ていただけませんか」までを授受専用Stageでスッキリ完全攻略！",
       "en": "Master Japanese giving/receiving perspective cleanly in one dedicated Stage — from gifts to heartfelt gratitude and polite requests."
     },
-    "fc": "FC #68",
+    "fc": "#68",
     "img": "images/stage1_dialogue.jpg",
     "lessons": [
       {
@@ -2693,7 +2713,7 @@ const STAGES = [
           "ja": "モノの授受「あげます・もらいます・くれます」",
           "en": "Giving & Receiving Items (あげる・もらう・くれる)"
         },
-        "fc": "FC #68 (授受表現と人間関係)",
+        "fc": "#68 (授受表現と人間関係)",
         "sit": {
           "ja": "プレゼント・お土産",
           "en": "Gifts & Souvenirs"
@@ -2719,7 +2739,7 @@ const STAGES = [
           "ja": "行動の恩恵「〜てあげます・〜てもらいます・〜てくれます」",
           "en": "Doing & Receiving Favors (〜てあげる / もらう / くれる)"
         },
-        "fc": "FC #68 (授受表現と人間関係)",
+        "fc": "#68 (授受表現と人間関係)",
         "sit": {
           "ja": "お礼と感謝の会話",
           "en": "Expressing Warm Gratitude"
@@ -2745,7 +2765,7 @@ const STAGES = [
           "ja": "丁寧な依頼「〜ていただけませんか」＆ 授受ロールプレイまとめ",
           "en": "Very Polite Requests (〜ていただけませんか) + Stage 8 Wrap-Up"
         },
-        "fc": "FC #68 (授受表現と人間関係・相手の家族)",
+        "fc": "#68 (授受表現と人間関係・相手の家族)",
         "sit": {
           "ja": "道案内・お店・職場のお願い",
           "en": "Polite Requests Everywhere"
@@ -2781,7 +2801,7 @@ const STAGES = [
       "ja": "自他動詞＋「ています②・てある・ておく・てしまう・てくる/ていく」の状態＆アクション系ファミリーを一気通貫で完全制覇！",
       "en": "Conquer transitive/intransitive verb pairs and all 5 key te-form aspect patterns together."
     },
-    "fc": "FC #69–#70",
+    "fc": "#69–#70",
     "img": "images/stage1_dialogue.jpg",
     "lessons": [
       {
@@ -2792,7 +2812,7 @@ const STAGES = [
           "ja": "自動詞 vs 他動詞（人がやる「を」vs モノが「が」）",
           "en": "Transitive (を) vs Intransitive (が) Verb Pairs"
         },
-        "fc": "FC #69 (自他動詞ペア1)",
+        "fc": "#69 (自他動詞ペア1)",
         "sit": {
           "ja": "ホテル・故障",
           "en": "Reporting Issues"
@@ -2818,7 +2838,7 @@ const STAGES = [
           "ja": "結果の状態［自動詞］ています②",
           "en": "Resulting States ([Intransitive] ています)"
         },
-        "fc": "FC #69 (自他動詞ペア1)",
+        "fc": "#69 (自他動詞ペア1)",
         "sit": {
           "ja": "状況描写",
           "en": "Describing Scenes"
@@ -2844,7 +2864,7 @@ const STAGES = [
           "ja": "意図的な準備状態［他動詞］てあります",
           "en": "Prepared States ([Transitive] てあります)"
         },
-        "fc": "FC #70 (自他動詞ペア2・配置/準備)",
+        "fc": "#70 (自他動詞ペア2・配置/準備)",
         "sit": {
           "ja": "予約確認",
           "en": "Confirming Bookings"
@@ -2870,7 +2890,7 @@ const STAGES = [
           "ja": "事前準備と放置 〜ておきます",
           "en": "Doing in Advance (〜ておきます)"
         },
-        "fc": "FC #70 (配置・準備)",
+        "fc": "#70 (配置・準備)",
         "sit": {
           "ja": "事前準備",
           "en": "Pre-Trip Prep"
@@ -2896,7 +2916,7 @@ const STAGES = [
           "ja": "完了と後悔 〜てしまいます（〜ちゃった）",
           "en": "Completion & Oops! (〜てしまいます)"
         },
-        "fc": "FC #70, #66 (準備・トラブル)",
+        "fc": "#70, #66 (準備・トラブル)",
         "sit": {
           "ja": "忘れ物・トラブル",
           "en": "Lost Items & Oops Moments"
@@ -2922,7 +2942,7 @@ const STAGES = [
           "ja": "移動と変化 〜てきます / 〜ていきます ＋ Stage 9 まとめ",
           "en": "Go & Come Back / Gradual Change (〜てくる・〜ていく) + Wrap-Up"
         },
-        "fc": "FC #70 (配置・準備・まとめ)",
+        "fc": "#70 (配置・準備・まとめ)",
         "sit": {
           "ja": "ちょっとした外出＆季節の変化",
           "en": "Stepping Out & Changing Seasons"
@@ -2958,7 +2978,7 @@ const STAGES = [
       "ja": "時間・4大条件（と・たら・なら・ば）・逆接「ても」・アドバイスを1つのStageへ完全集約！使い分けが一目で分かります。",
       "en": "All 4 Japanese conditionals (と・たら・なら・ば), \"even if\", and giving advice unified cleanly."
     },
-    "fc": "FC #71",
+    "fc": "#71",
     "img": "images/stage1_dialogue.jpg",
     "lessons": [
       {
@@ -2969,7 +2989,7 @@ const STAGES = [
           "ja": "時と期間 〜とき（辞書形 vs た形）＆ 〜間／間に",
           "en": "When (〜とき) & While (〜間 / 〜間に)"
         },
-        "fc": "FC #71 (条件形・条件表現)",
+        "fc": "#71 (条件形・条件表現)",
         "sit": {
           "ja": "旅行思い出",
           "en": "Travel Stories"
@@ -2995,7 +3015,7 @@ const STAGES = [
           "ja": "必然条件 〜と（道案内・機械・自然）",
           "en": "Automatic Results (〜と: Directions & Nature)"
         },
-        "fc": "FC #71, #54 (条件表現・街/道案内)",
+        "fc": "#71, #54 (条件表現・街/道案内)",
         "sit": {
           "ja": "詳しい道案内",
           "en": "Giving Directions"
@@ -3021,7 +3041,7 @@ const STAGES = [
           "ja": "万能仮定 〜たら ＆ 逆接条件 〜ても",
           "en": "\"If / When\" (〜たら) & \"Even If\" (〜ても)"
         },
-        "fc": "FC #71 (条件形・条件表現)",
+        "fc": "#71 (条件形・条件表現)",
         "sit": {
           "ja": "予定相談",
           "en": "What-If Plans"
@@ -3047,7 +3067,7 @@ const STAGES = [
           "ja": "話題条件 〜なら ＋ 条件形 〜ば（4大条件総整理）",
           "en": "Topic-Based \"If\" (〜なら) & 〜ば (4 Conditionals Summary)"
         },
-        "fc": "FC #71 (条件形・条件表現)",
+        "fc": "#71 (条件形・条件表現)",
         "sit": {
           "ja": "おすすめ提案",
           "en": "Recommendations"
@@ -3073,7 +3093,7 @@ const STAGES = [
           "ja": "相談と助言 〜たらいいですか / たほうがいい ＋ 万一の「〜場合は」",
           "en": "Asking & Giving Advice (〜たほうがいい) + In Case Of (〜場合)"
         },
-        "fc": "FC #71, #72 (条件・万一の「場合」)",
+        "fc": "#71, #72 (条件・万一の「場合」)",
         "sit": {
           "ja": "アドバイス・防災",
           "en": "Travel & Health Advice"
@@ -3109,7 +3129,7 @@ const STAGES = [
       "ja": "ます語幹ファミリー（〜やすい/〜すぎる ➔ 様態〜そう）を先に定着させて「伝聞〜そうだ」との混同を完全防止！後半で意向形・目的・習慣を語ります。",
       "en": "Master masu-stem reviews and \"looks like\" (様態〜そう) well before hearsay (伝聞〜そうだ) to avoid confusion, then talk about future plans and goals."
     },
-    "fc": "FC #72–#75",
+    "fc": "#72–#75",
     "img": "images/stage1_dialogue.jpg",
     "lessons": [
       {
@@ -3120,7 +3140,7 @@ const STAGES = [
           "ja": "使い勝手と過度「〜やすい・〜にくい / 〜すぎる / 〜く・〜にする」",
           "en": "Easy/Hard (〜やすい/にくい), Too Much (〜すぎる) & Make It (〜にする)"
         },
-        "fc": "FC #72 (過度・難易)",
+        "fc": "#72 (過度・難易)",
         "sit": {
           "ja": "買い物レビュー",
           "en": "Shopping & Product Reviews"
@@ -3146,7 +3166,7 @@ const STAGES = [
           "ja": "見た目・直前の「様態 〜そう（おいしそう・降りそう）」＋ 〜かもしれない",
           "en": "\"Looks Like\" (様態〜そう) & Might (〜かもしれない)"
         },
-        "fc": "FC #73 (様態〜そう・目的)",
+        "fc": "#73 (様態〜そう・目的)",
         "sit": {
           "ja": "レストラン・天気実況",
           "en": "Food & Weather Reactions"
@@ -3172,7 +3192,7 @@ const STAGES = [
           "ja": "意向形 ＋ 将来の計画「〜ようと思っています / つもり / 予定」",
           "en": "Volitional Form & Future Plans (〜ようと思う / つもり / 予定)"
         },
-        "fc": "FC #74 (意向形・将来計画)",
+        "fc": "#74 (意向形・将来計画)",
         "sit": {
           "ja": "将来計画",
           "en": "Future Plans"
@@ -3198,7 +3218,7 @@ const STAGES = [
           "ja": "意志目的「〜ために」vs 用途・費用「〜のに」",
           "en": "Purpose (〜ために) vs Use/Cost (〜のに)"
         },
-        "fc": "FC #73 (目的・道具)",
+        "fc": "#73 (目的・道具)",
         "sit": {
           "ja": "面接・便利グッズ紹介",
           "en": "Goals & Useful Tools"
@@ -3224,7 +3244,7 @@ const STAGES = [
           "ja": "目標と習慣「〜ように / 〜ようになる / 〜ようにしています」（可能形復習付き）",
           "en": "Growth (〜ようになる) & Daily Habits (〜ようにしている)"
         },
-        "fc": "FC #75 (目標・習慣・生活管理)",
+        "fc": "#75 (目標・習慣・生活管理)",
         "sit": {
           "ja": "成長トーク",
           "en": "Habits & Progress"
@@ -3260,7 +3280,7 @@ const STAGES = [
       "ja": "過密だった推量系を独立Stage化！様態「〜そう」や用途「〜のに」と距離を空け、「はず×逆接のに」や「伝聞そうだ／ようだ・みたいだ」をスッキリ習得します。",
       "en": "A dedicated, stress-free Stage for signs, timing, expectation + surprise (はず×のに), and hearsay/inference."
     },
-    "fc": "FC #76–#77",
+    "fc": "#76–#77",
     "img": "images/stage1_dialogue.jpg",
     "lessons": [
       {
@@ -3271,7 +3291,7 @@ const STAGES = [
           "ja": "標識と手順「命令形・禁止形 / 〜という意味 / 〜とおりに」",
           "en": "Signs (Imperative/Prohibitive), Meaning & \"Just As\" (〜とおりに)"
         },
-        "fc": "FC #76 (天気変化・標識・説明書・手順)",
+        "fc": "#76 (天気変化・標識・説明書・手順)",
         "sit": {
           "ja": "看板・美容院・レシピ",
           "en": "Street Signs & Salons"
@@ -3297,7 +3317,7 @@ const STAGES = [
           "ja": "タイミングの描写「〜ところだ / 〜たばかりだ」",
           "en": "Exact Timing (〜ところだ) & Just Did (〜たばかりだ)"
         },
-        "fc": "FC #77 (局面・確信・伝聞・五感)",
+        "fc": "#77 (局面・確信・伝聞・五感)",
         "sit": {
           "ja": "待ち合わせ・近況報告",
           "en": "Status Updates"
@@ -3323,7 +3343,7 @@ const STAGES = [
           "ja": "確信「〜はずだ」× 予想外の逆接「〜のに」",
           "en": "Expectation (〜はずだ) × Unexpected Contrast (〜のに)"
         },
-        "fc": "FC #77, #72 (確信・逆接［のに］)",
+        "fc": "#77, #72 (確信・逆接［のに］)",
         "sit": {
           "ja": "期待外れ・確認トラブル",
           "en": "Surprises & Mixed-Up Plans"
@@ -3349,7 +3369,7 @@ const STAGES = [
           "ja": "伝聞「〜そうだ（〜によると）」＋ 根拠推量「〜ようだ / 〜みたいだ / 〜がする」",
           "en": "Hearsay (\"I Heard\" 〜そうだ) & Sensory Inference (ようだ / みたいだ)"
         },
-        "fc": "FC #77 (伝聞・五感推量)",
+        "fc": "#77 (伝聞・五感推量)",
         "sit": {
           "ja": "ニュース・口コミ・五感",
           "en": "Sharing News & Reviews"
@@ -3385,7 +3405,7 @@ const STAGES = [
       "ja": "N4最大の活用ヤマ場「受身・使役」を専用Stageに独立！ゆとりを持って習得し、最後の「〜させていただけませんか」からStage 14の敬語へ完璧に繋げます。",
       "en": "A dedicated Stage for N4's biggest verb forms — Passive, Causative, and Causative-Passive — bridging straight into Keigo!"
     },
-    "fc": "FC #78–#79",
+    "fc": "#78–#79",
     "img": "images/stage1_dialogue.jpg",
     "lessons": [
       {
@@ -3396,7 +3416,7 @@ const STAGES = [
           "ja": "受身形①（直接受身：褒められた ／ 無生物・歴史の「〜によって」）",
           "en": "Passive Voice 1 (Direct Passive & 〜によって)"
         },
-        "fc": "FC #78 (受身形・歴史/社会)",
+        "fc": "#78 (受身形・歴史/社会)",
         "sit": {
           "ja": "仕事の評価・歴史・観光",
           "en": "Praise, Culture & Landmarks"
@@ -3422,7 +3442,7 @@ const STAGES = [
           "ja": "受身形②（日本語ならではの「迷惑の受身」：雨に降られた・踏まれた）",
           "en": "Passive Voice 2 (Suffering / Indirect Passive)"
         },
-        "fc": "FC #78 (受身形・日常トラブル)",
+        "fc": "#78 (受身形・日常トラブル)",
         "sit": {
           "ja": "通勤・日常ハプニング",
           "en": "Everyday Commute Stories"
@@ -3448,7 +3468,7 @@ const STAGES = [
           "ja": "使役形（させる：子どもに野菜を食べさせる / 自由にさせる）",
           "en": "Causative Form (Make / Let Someone Do: 〜させる)"
         },
-        "fc": "FC #79 (使役形)",
+        "fc": "#79 (使役形)",
         "sit": {
           "ja": "子育て・教育・仕事",
           "en": "Parenting, Coaching & Teamwork"
@@ -3474,7 +3494,7 @@ const STAGES = [
           "ja": "使役受身形（待たされた）＆ 最強ビジネス許可「〜させていただけませんか」",
           "en": "Causative-Passive & Ultra-Polite Permission (〜させていただけませんか)"
         },
-        "fc": "FC #79 (使役受身・許可求め)",
+        "fc": "#79 (使役受身・許可求め)",
         "sit": {
           "ja": "職場・試着・休暇申請",
           "en": "Workplace & Polite Requests"
@@ -3510,7 +3530,7 @@ const STAGES = [
       "ja": "尊敬語・謙譲語・丁重語を完全習得し、末尾3課の「N4語彙ブースト＆総復習」で全2,217語・JLPT N4を完全制覇します！",
       "en": "Master honorific & humble Keigo, then complete 3 N4 Vocab Boost & Review lessons to conquer all 2,217 cards and graduate JLPT N4!"
     },
-    "fc": "FC #80–#96 (N4完全制覇)",
+    "fc": "#80–#96 (N4完全制覇)",
     "img": "images/stage1_dialogue.jpg",
     "lessons": [
       {
@@ -3521,7 +3541,7 @@ const STAGES = [
           "ja": "敬語の全体地図 ＆ 授受の敬語（くださる・いただく・差し上げる）",
           "en": "Keigo Map & Polite Giving/Receiving (くださる・いただく)"
         },
-        "fc": "FC #68, #80 (授受敬語・敬語マスター)",
+        "fc": "#68, #80 (授受敬語・敬語マスター)",
         "sit": {
           "ja": "上司・先生へのお礼",
           "en": "Thanking Seniors"
@@ -3547,7 +3567,7 @@ const STAGES = [
           "ja": "尊敬語（いらっしゃる・おっしゃる / お〜になる / お〜ください）",
           "en": "Honorific Language (尊敬語: Raising Others)"
         },
-        "fc": "FC #80 (尊敬語・謙譲語マスター)",
+        "fc": "#80 (尊敬語・謙譲語マスター)",
         "sit": {
           "ja": "来客対応・ホテル",
           "en": "Hospitality & Clients"
@@ -3573,7 +3593,7 @@ const STAGES = [
           "ja": "謙譲語・丁重語（参る・伺う・申す / お〜する / でございます）",
           "en": "Humble Language (謙譲語 & 丁重語: Lowering Self)"
         },
-        "fc": "FC #80 (尊敬語・謙譲語マスター)",
+        "fc": "#80 (尊敬語・謙譲語マスター)",
         "sit": {
           "ja": "電話・メール・自己紹介",
           "en": "Calls, Emails & Introductions"
@@ -3599,7 +3619,7 @@ const STAGES = [
           "ja": "ビジネス＆丁寧コミュニケーション総合ロールプレイ ＋ N4完全卒業！",
           "en": "Real-World Keigo Roleplay & JLPT N4 Graduation!"
         },
-        "fc": "FC #80 (ビジネス＆丁寧会話ロールプレイ)",
+        "fc": "#80 (ビジネス＆丁寧会話ロールプレイ)",
         "sit": {
           "ja": "総合ビジネス＆高級旅館",
           "en": "Full Business & Ryokan Roleplay"
@@ -3625,7 +3645,7 @@ const STAGES = [
           "ja": "N4総復習①：暮らし・仕事・社会・気持ち語彙ブースト",
           "en": "JLPT N4 Review 1: Daily Life, Work, Society & Feelings Vocab Boost"
         },
-        "fc": "FC #81–#84, #89–#91",
+        "fc": "#81–#84, #89–#91",
         "sit": {
           "ja": "N4語彙ブースト①（生活・仕事）",
           "en": "N4 Vocab Boost 1"
@@ -3651,7 +3671,7 @@ const STAGES = [
           "ja": "N4総復習②：必須動詞・形容詞・副詞ブースト＆文法横断ドリル",
           "en": "JLPT N4 Review 2: Verbs, Adjectives, Adverbs & Grammar Cross-Drill"
         },
-        "fc": "FC #85–#88, #92–#95",
+        "fc": "#85–#88, #92–#95",
         "sit": {
           "ja": "N4語彙ブースト②（表現力UP）",
           "en": "N4 Vocab Boost 2"
@@ -3677,7 +3697,7 @@ const STAGES = [
           "ja": "N4完全卒業テスト＆総合実戦ロールプレイ（全2,217語完全制覇！）",
           "en": "JLPT N4 Final Graduation & Comprehensive Roleplay (All 2,217 Cards!)"
         },
-        "fc": "FC #81–#96 (任意カタカナ: #96)",
+        "fc": "#81–#96 (任意カタカナ: #96)",
         "sit": {
           "ja": "N4完全卒業・総合ロールプレイ",
           "en": "N4 Graduation Roleplay"
@@ -3982,7 +4002,7 @@ function render() {
               <button class="prog-btn ${progCls}" onclick="event.stopPropagation(); toggleDone('${l.id}')">${progTxt}</button>
             </td>
             <td>${tObj(l.japan, state.lang)}</td>
-            <td style="white-space:nowrap; color:var(--primary); font-weight:700;">${l.fc}</td>
+            <td style="white-space:nowrap; color:var(--primary); font-weight:700;">${renderFcLinksHtml(l.fc)}</td>
             <td style="white-space:nowrap;">
               ${l.file
                 ? `<a class="btn-pdf-dl" href="${lessonHref(l.file, true)}" target="_blank" onclick="event.stopPropagation()">${u.pdfDl || 'PDF ↓'}</a>`
@@ -4026,7 +4046,7 @@ function render() {
       <div>
         <div class="sb-meta">
           <span class="meta-pill">${cur.code} · ${u.lessonsUnit.replace('{n}', cur.lessons.length)}</span>
-          <span class="meta-pill">${u.linkedFc}${cur.fc}</span>
+          <span class="meta-pill">${u.linkedFc}${renderFcLinksHtml(cur.fc)}</span>
           ${cur.id === 'Stage 1' ? `<span class="meta-pill accent">${u.readyPill}</span>` : ''}
         </div>
         <div class="sb-title">${tObj(cur.name, state.lang)}</div>
@@ -4062,7 +4082,7 @@ function render() {
         </div>
       </div>
       <div class="lc-footer">
-        <span class="lc-fc">${u.linkedFc}${l.fc}</span>
+        <span class="lc-fc">${u.linkedFc}${renderFcLinksHtml(l.fc)}</span>
         <div class="lc-actions">
           ${(_tbIsTeacher && _tbSid && l.file) ? `<button class="btn-assign-hw-mini" onclick="assignLessonFromIndex('${l.id}')">${isThisCurrentHw ? '✅ 今回の宿題' : '📌 宿題に設定'}</button>` : ''}
           <button class="btn-sub" onclick="openDrawer('${l.id}')">${state.role === 'teacher' ? u.teacherBtn : u.previewBtn}</button>
@@ -4076,6 +4096,13 @@ function render() {
   renderCurrentHomeworkBanner();
 }
 
+function renderFcLinksHtml(fcText) {
+  const safe = escChw(String(fcText || '').replace(/^FC\s+/, ''));
+  return safe.replace(/#(\d+)/g, (_, numStr) => {
+    const n = parseInt(numStr, 10);
+    return `<a class="fc-jump-link" href="index.html?section=${n}" onclick="event.stopPropagation()" title="フラッシュカード #${numStr} を開く">#${numStr}</a>`;
+  });
+}
 function escChw(s) {
   return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
@@ -4154,7 +4181,7 @@ function renderDrawer(lid) {
   const sI18n = SETTINGS_I18N[state.lang] || SETTINGS_I18N.en;
   const durLabel = sI18n.durUnit.replace('{d}', state.duration);
   const personaTitle = (sI18n.personas[state.persona] || sI18n.personas.student)[0];
-  document.getElementById('d-meta').textContent = `${stage.code} - ${lesson.num} | ${durLabel} | ${u.linkedFc}${lesson.fc}`;
+  document.getElementById('d-meta').innerHTML = `${escChw(stage.code)} - ${escChw(lesson.num)} | ${escChw(durLabel)} | ${escChw(u.linkedFc)}${renderFcLinksHtml(lesson.fc)}`;
   document.getElementById('d-title').textContent = tObj(lesson.title, state.lang);
 
   const tl = state.duration === 25
@@ -4176,8 +4203,9 @@ function renderDrawer(lid) {
         </div>
         <div style="background:#FFFFFF; border:1px solid var(--border-light); border-radius:8px; padding:10px 12px; font-size:0.88rem; font-weight:600;">${lesson.q[state.persona]}</div>
       </div>
+      <div class="d-card"><div class="d-title">4. 連動フラッシュカード（ワンタップで開く）</div><div style="font-size:0.88rem; font-weight:700; color:var(--primary); line-height:1.9;">${renderFcLinksHtml(lesson.fc)}</div></div>
       <div class="d-card">
-        <div class="d-title">4. タイムライン（${state.duration}分版）</div>
+        <div class="d-title">5. タイムライン（${state.duration}分版）</div>
         ${tl.map(([m,t]) => `<div class="tl-row"><span class="tl-min">${m}</span><span>${t}</span></div>`).join('')}
       </div>
     `;
@@ -4194,7 +4222,7 @@ function renderDrawer(lid) {
         <button class="btn-sub" onclick="closeDrawer(); openSettings();" style="font-size:0.74rem; padding:4px 10px;">${sI18n.btn} ✎</button>
       </div>
       <div class="d-card"><div class="d-title">${u.keyPattern || 'Key Pattern'}</div><div class="board-pre">${lesson.board}</div></div>
-      <div class="d-card"><div class="d-title">${u.linkedFc}</div><div style="font-size:0.88rem; font-weight:700; color:var(--primary);">${lesson.fc}</div></div>
+      <div class="d-card"><div class="d-title">${u.linkedFc}</div><div style="font-size:0.88rem; font-weight:700; color:var(--primary); line-height:1.9;">${renderFcLinksHtml(lesson.fc)}</div></div>
     `;
   }
   document.getElementById('drawer-body').innerHTML = body;
