@@ -1257,7 +1257,7 @@
           </div>
         </div>
         <div class="chat-row">
-          <span class="spk-badge spk-tanaka" data-spk="田中">田中</span>
+          <span class="spk-badge spk-tanaka" data-spk="ハルト">ハルト</span>
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
               <div class="chat-jp">はい、どうぞ！</div>
@@ -1277,7 +1277,7 @@
           </div>
         </div>
         <div class="chat-row">
-          <span class="spk-badge spk-tanaka" data-spk="田中">田中</span>
+          <span class="spk-badge spk-tanaka" data-spk="ハルト">ハルト</span>
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
               <div class="chat-jp">わかりました。すみませんが、Wi-Fiの パスワードも <ruby>教<rt>おし</rt></ruby>えてください。</div>
@@ -1471,7 +1471,7 @@
   <button class="wb-ico-btn" onclick="clearPagePen()" title="Clear All" aria-label="Clear">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
   </button>
-  <span id="pen-scope-badge" class="pen-scope-badge" title="この書き込みは現在の生徒・課・ステップ専用に分離されており、他の生徒のテキストには一切表示されません">🔒 この画面のみ</span>
+  <span id="pen-scope-badge" class="pen-scope-badge" title="この書き込みは現在の生徒・レッスン・ステップ専用に分離されており、他の生徒のテキストには一切表示されません">🔒 この画面のみ</span>
   <button class="wb-ico-btn" onclick="togglePagePen()" title="Back to Scroll" aria-label="Done">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
   </button>
@@ -1526,7 +1526,7 @@ const R2_BASE = 'https://pub-95dd142a51f242c2916c8214162da494.r2.dev';
 const UI_ALL = {"en": {"back": "← Index", "furiOn": "Furigana: ON", "furiOff": "Furigana: OFF", "estPrefix": "Est. {d} min", "fcPrefix": "Flashcards: ", "goalHead": "Lesson Goal", "tabs": ["Grammar & Visuals", "Examples & Audio", "Speaking Drill", "Talk About You", "Real Japan Chat", "Homework"], "sec1": "Grammar Formulas & Visual Guide", "pitfallHead": "Common Mistakes vs Natural Japanese", "ngBadge": "✕ Mistake", "okBadge": "✓ Natural", "sec2": "Key Examples (Tap to listen)", "sec3": "Instant Speaking Drill (Say it aloud, then tap!)", "drillDesc": "Look at the English first and say it out loud in Japanese. Tap any card to reveal the answer and hear native Google Neural2 audio!", "showAll": "Show All Answers", "hideAll": "Hide All", "tapHint": "Tap to see the Japanese answer", "sec4": "Talk About Yourself! (Speaking Interview)", "pDesc": "Synced with your lifestyle profile — practice answering realistic questions about your own life!", "personas": {"student": "Student", "worker": "Working Adult", "life": "Daily Life", "travel": "Travel & Culture"}, "sec5": "Real Conversation in Japan!", "maskOn": "Hide Japanese to practice", "maskOff": "Show Japanese", "listen": "Listen", "sitKicker": "Linked Situation Practice (Coming Soon)", "sitBtn": "Practice This Situation →", "fcKicker": "Flashcards for This Lesson", "fcDesc": "Review the exact homework words used in this lesson with native audio and 3D flashcards.", "fcBtn": "Open Flashcards →", "prevBtn": "← Previous (Lesson {n})", "nextBtn": "Next Lesson (Lesson {n}) →", "idxBtn": "Back to Index", "doneBtn": "Stage 4 Complete! Back to Index", "okConfirm": "Got it!"}};
 const LESSON_DATA = {"num": 2, "stage_code": "Stage 4", "lesson_id": "4-2", "hw_id": "hw_textbook_Stage4-Lesson2", "rel_url": "04_Stage4/Stage4-Lesson2.html", "file": "Stage4-Lesson2.html", "next": "Stage4-Lesson3.html", "prev": "Stage4-Lesson1.html", "fc": "#34, #21 Te-Form ① & Core Verbs ④", "title_jp": "ちょっと <ruby>待<rt>ま</rt></ruby>ってください（〜てください ＋ <ruby>枕詞<rt>まくらことば</rt></ruby>）", "subtitle": {"ja": "丁寧なおねがい 〜てください ＋ 枕詞", "en": "Polite Requests (〜てください) + Soft Openers"}, "title_plain": "Stage 4 - Lesson 2: ちょっと待ってください（〜てください＋枕詞）", "illust": "../images/stage4_dialogue.jpg", "illust_caption": {"en": "Make polite, friendly requests in shops, classrooms, and daily life with 〜てください!"}, "goal": {"en": "Ask someone politely to do something using Vて + ください, softened with natural Japanese cushion phrases."}, "diagram_head": {"en": "At a Glance: Everyday 〜てください Phrases You'll Use Immediately"}, "personas": {"student": ["<ruby>授業<rt>じゅぎょう</rt></ruby>で よく <ruby>使<rt>つか</rt></ruby>う「〜てください」を 2つ <ruby>言<rt>い</rt></ruby>ってみましょう！", "「もう<ruby>一度<rt>いちど</rt></ruby> <ruby>言<rt>い</rt></ruby>ってください」と ていねいに <ruby>言<rt>い</rt></ruby>ってみましょう。", "「この <ruby>漢字<rt>かんじ</rt></ruby>の <ruby>読<rt>よ</rt></ruby>み<ruby>方<rt>かた</rt></ruby>を <ruby>教<rt>おし</rt></ruby>えてください」と <ruby>練習<rt>れんしゅう</rt></ruby>しましょう。"], "worker": ["「すみませんが、<ruby>資料<rt>しりょう</rt></ruby>を <ruby>送<rt>おく</rt></ruby>ってください」と <ruby>言<rt>い</rt></ruby>ってみましょう。", "「ちょっと <ruby>確認<rt>かくにん</rt></ruby>してください」を 声に出してみましょう。", "お<ruby>客<rt>きゃく</rt></ruby>さんに「どうぞ <ruby>座<rt>すわ</rt></ruby>ってください」と <ruby>案内<rt>あんない</rt></ruby>してみましょう。"], "life": ["<ruby>友達<rt>ともだち</rt></ruby>に「おすすめのお店を <ruby>教<rt>おし</rt></ruby>えてください」と <ruby>聞<rt>き</rt></ruby>いてみましょう。", "「ちょっと <ruby>手伝<rt>てつだ</rt></ruby>ってください」と <ruby>頼<rt>たの</rt></ruby>んでみましょう。", "「また <ruby>遊<rt>あそ</rt></ruby>びに <ruby>来<rt>き</rt></ruby>てくださいね！」と <ruby>言<rt>い</rt></ruby>ってみましょう。"], "travel": ["ホテルで「タクシーを <ruby>呼<rt>よ</rt></ruby>んでください」と <ruby>言<rt>い</rt></ruby>ってみましょう！", "「すみませんが、<ruby>写真<rt>しゃしん</rt></ruby>を <ruby>撮<rt>と</rt></ruby>ってください」と <ruby>頼<rt>たの</rt></ruby>んでみましょう。", "「ここで <ruby>止<rt>と</rt></ruby>めてください」は タクシーで <ruby>超<rt>ちょう</rt></ruby><ruby>便利<rt>べんり</rt></ruby>です！"]}, "personas_speak": {"student": ["授業でよく使う、てください、を二つ言ってみましょう！", "もう一度言ってください、とていねいに言ってみましょう。", "この漢字の読み方を教えてください、と練習しましょう。"], "worker": ["すみませんが、資料を送ってください、と言ってみましょう。", "ちょっと確認してください、を声に出してみましょう。", "お客さんにどうぞ座ってください、と案内してみましょう。"], "life": ["友達におすすめのお店を教えてください、と聞いてみましょう。", "ちょっと手伝ってください、と頼んでみましょう。", "また遊びに来てくださいね！と言ってみましょう。"], "travel": ["ホテルでタクシーを呼んでください、と言ってみましょう！", "すみませんが、写真を撮ってください、と頼んでみましょう。", "ここで止めてください、はタクシーで超便利です！"]}, "japan_scene": {"badge": {"en": "Scene: Hotel Check-In in Osaka"}, "situation_name": {"en": "Polite Requests at a Hotel Front Desk"}, "situation_desc": {"en": "Understand staff instructions and make polite requests using すみませんが〜てください."}}};
 const R2_AUDIO_MAP = {"すみませんが、もうすこしゆっくり話してください。": "adea45def04b80a0_48", "ここにお名前と電話番号を書いてください。": "5d7b838289354e08_3c", "どうぞこちらに座ってください。": "db093323a90367af_2d", "すみませんが、写真を一枚撮ってください。": "1709942f41e89a13_3c", "ちょっと待ってください。": "0e1b8630b17cef51_24", "これを読んでください。": "875709fc9cc1671d_21", "メールを教えてください。": "fd52a4cf3fa4ecb3_24", "窓を開けてください。": "8201be08ea6262ea_1e", "パスポートを見せてください。": "02b4275df53c8a83_2a", "また来てくださいね！": "2eb5e79ff075651d_1e", "授業でよく使う、てください、を二つ言ってみましょう！": "dbf1ace817fc9b7c_4e", "もう一度言ってください、とていねいに言ってみましょう。": "1e6a6125569c3628_51", "この漢字の読み方を教えてください、と練習しましょう。": "6951fe94841a8fc6_4e", "すみませんが、資料を送ってください、と言ってみましょう。": "758c6cc1986f7773_54", "ちょっと確認してください、を声に出してみましょう。": "051baa3a53edd804_4b", "お客さんにどうぞ座ってください、と案内してみましょう。": "7c638b336a0cbee3_51", "友達におすすめのお店を教えてください、と聞いてみましょう。": "8e585a719db7883a_57", "ちょっと手伝ってください、と頼んでみましょう。": "c7c61fbfaeb30e86_45", "また遊びに来てくださいね！と言ってみましょう。": "0953f0d7cd3ef4a3_45", "ホテルでタクシーを呼んでください、と言ってみましょう！": "f4f5ae0c272a3c47_51", "すみませんが、写真を撮ってください、と頼んでみましょう。": "8eadb4bc2336e5d5_54", "ここで止めてください、はタクシーで超便利です！": "aa96fbc2d385a549_45", "いらっしゃいませ！パスポートを見せてください。": "3b61f330f031a3f6_45", "はい、どうぞ！": "060d04b8403d35bf_15", "ありがとうございます。ここにお名前を書いてください。": "2f109989c10b9909_4e", "わかりました。すみませんが、ワイファイのパスワードも教えてください。": "b0fe91133fb0e2ce_66"};
-const SPK_I18N = { "田中": "Tanaka", "鈴木": "Suzuki", "店員": "Staff", "先生": "Teacher", "佐藤": "Sato", "中村": "Nakamura", "医者": "Doctor" };
+const SPK_I18N = { "ハルト": "Haruto", "ユイ": "Yui", "リク": "Riku", "メイ": "Mei", "ソウタ": "Sota", "アオイ": "Aoi", "カエデ": "Kaede", "スタッフ": "Staff", "店員": "Staff", "先生": "Teacher", "薬剤師": "Pharmacist", "医師": "Doctor", "医者": "Doctor", "先輩": "Senpai", "部長": "Manager" };
 
 const urlParams = new URLSearchParams(window.location.search);
 const urlPersona = urlParams.get('persona');
@@ -1891,7 +1891,7 @@ function initWbCanvas() {
   window.addEventListener('blur', () => endStroke());
 }
 
-/* ===== テキスト直接書き込みペン（確定：パレット1の4色［黄・黒なし］＋Undo/Redo・太さ切替・生徒別/課別/Step別100%完全分離） ===== */
+/* ===== テキスト直接書き込みペン（確定：パレット1の4色［黄・黒なし］＋Undo/Redo・太さ切替・生徒別/レッスン別/Step別100%完全分離） ===== */
 const PAGE_PEN_STORAGE_PREFIX = 'haku_stage_pen_v1__';
 let penTool = 'pen', penColor = '#D64F72', penSize = 3.5, penReady = false;
 let penUndoStack = [], penRedoStack = [];
@@ -2023,7 +2023,7 @@ function savePenScopeData(scopeInfo) {
     }
     const payloadObj = { v: 1, scope: info.key, updatedAt: Date.now(), steps: stepsObj };
     let serialized = JSON.stringify(payloadObj);
-    // 1課90KB上限で軽量保護（localStorage圧迫防止）
+    // 1レッスン90KB上限で軽量保護（localStorage圧迫防止）
     while (serialized.length > 90000 && Array.isArray(stepsObj[String(curStep)]) && stepsObj[String(curStep)].length > 1) {
       stepsObj[String(curStep)].shift();
       serialized = JSON.stringify(payloadObj);
@@ -2043,7 +2043,7 @@ function updatePenScopeBadge(info) {
   if (!badge) return;
   const sc = info || getPagePenScopeInfo();
   badge.textContent = sc.label;
-  badge.title = sc.label + ' — この書き込みは現在の生徒・課・ステップ専用に分離されており、他の生徒のテキストには一切表示されません';
+  badge.title = sc.label + ' — この書き込みは現在の生徒・レッスン・ステップ専用に分離されており、他の生徒のテキストには一切表示されません';
 }
 
 function updatePenHistBtns() {
@@ -2784,7 +2784,7 @@ function renderLessonHomeworkBox() {
   let teacherBarHtml = '';
   if (isTeacher) {
     if (!sid) {
-      teacherBarHtml = `<div class="hw-teacher-bar"><span>👩‍🏫 生徒を選択すると、この課を「今回の宿題」に設定＆提出確認できます。</span></div>`;
+      teacherBarHtml = `<div class="hw-teacher-bar"><span>👩‍🏫 生徒を選択すると、このレッスンを「今回の宿題」に設定＆提出確認できます。</span></div>`;
     } else {
       const scoreTag = (rec && rec.quizScore !== null && rec.quizScore !== undefined && rec.quizTotal)
         ? ` ｜ Part A: <strong>${rec.quizScore}/${rec.quizTotal}</strong>` : '';
@@ -2794,7 +2794,7 @@ function renderLessonHomeworkBox() {
           <span>👩‍🏫 対象生徒：<strong>${escHwHtml(st.name)} (${escHwHtml(sid)})</strong>${scoreTag}${aloudTag}</span>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button type="button" id="btn-assign-this-hw" class="hw-btn-sub" onclick="assignThisLessonHomework()">
-              ${isAssignedCurrent ? '✅ 今回の宿題に設定中' : '📌 この課を「今回の宿題」に設定'}
+              ${isAssignedCurrent ? '✅ 今回の宿題に設定中' : '📌 このレッスンを「今回の宿題」に設定'}
             </button>
           </div>
         </div>`;

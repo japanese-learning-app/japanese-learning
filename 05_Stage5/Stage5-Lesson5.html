@@ -1247,17 +1247,17 @@
               <div id="ui-japan-badge" class="japan-badge"></div>
               <div id="japan-chat-lines">
         <div class="chat-row">
-          <span class="spk-badge spk-suzuki" data-spk="鈴木">鈴木</span>
+          <span class="spk-badge spk-suzuki" data-spk="ユイ">ユイ</span>
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
-              <div class="chat-jp"><ruby>田中<rt>たなか</rt></ruby>さんは いつも <ruby>砂糖<rt>さとう</rt></ruby>を <ruby>入<rt>い</rt></ruby>れないで コーヒーを <ruby>飲<rt>の</rt></ruby>みますか？</div>
-              <button class="audio-btn" data-speak="田中さんはいつも砂糖を入れないでコーヒーを飲みますか？" onclick="playOfficialTts(this.dataset.speak, this)">Listen</button>
+              <div class="chat-jp">ハルトさんは いつも <ruby>砂糖<rt>さとう</rt></ruby>を <ruby>入<rt>い</rt></ruby>れないで コーヒーを <ruby>飲<rt>の</rt></ruby>みますか？</div>
+              <button class="audio-btn" data-speak="ハルトさんはいつも砂糖を入れないでコーヒーを飲みますか？" onclick="playOfficialTts(this.dataset.speak, this)">Listen</button>
             </div>
-            <div class="trans-line">Tanaka, do you always drink coffee without sugar?</div>
+            <div class="trans-line">Haruto, do you always drink coffee without sugar?</div>
           </div>
         </div>
         <div class="chat-row">
-          <span class="spk-badge spk-tanaka" data-spk="田中">田中</span>
+          <span class="spk-badge spk-tanaka" data-spk="ハルト">ハルト</span>
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
               <div class="chat-jp">はい！ミルクも <ruby>入<rt>い</rt></ruby>れないで、ブラックで <ruby>飲<rt>の</rt></ruby>みますよ。</div>
@@ -1267,7 +1267,7 @@
           </div>
         </div>
         <div class="chat-row">
-          <span class="spk-badge spk-suzuki" data-spk="鈴木">鈴木</span>
+          <span class="spk-badge spk-suzuki" data-spk="ユイ">ユイ</span>
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
               <div class="chat-jp"><ruby>大人<rt>おとな</rt></ruby>ですね！この <ruby>日曜日<rt>にちようび</rt></ruby>は どこかへ <ruby>行<rt>い</rt></ruby>きますか？</div>
@@ -1277,7 +1277,7 @@
           </div>
         </div>
         <div class="chat-row">
-          <span class="spk-badge spk-tanaka" data-spk="田中">田中</span>
+          <span class="spk-badge spk-tanaka" data-spk="ハルト">ハルト</span>
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
               <div class="chat-jp">いいえ、どこにも <ruby>行<rt>い</rt></ruby>かないで、<ruby>家<rt>いえ</rt></ruby>で <ruby>本<rt>ほん</rt></ruby>を <ruby>読<rt>よ</rt></ruby>みます！</div>
@@ -1471,7 +1471,7 @@
   <button class="wb-ico-btn" onclick="clearPagePen()" title="Clear All" aria-label="Clear">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
   </button>
-  <span id="pen-scope-badge" class="pen-scope-badge" title="この書き込みは現在の生徒・課・ステップ専用に分離されており、他の生徒のテキストには一切表示されません">🔒 この画面のみ</span>
+  <span id="pen-scope-badge" class="pen-scope-badge" title="この書き込みは現在の生徒・レッスン・ステップ専用に分離されており、他の生徒のテキストには一切表示されません">🔒 この画面のみ</span>
   <button class="wb-ico-btn" onclick="togglePagePen()" title="Back to Scroll" aria-label="Done">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
   </button>
@@ -1525,8 +1525,8 @@
 const R2_BASE = 'https://pub-95dd142a51f242c2916c8214162da494.r2.dev';
 const UI_ALL = {"en": {"back": "← Index", "furiOn": "Furigana: ON", "furiOff": "Furigana: OFF", "estPrefix": "Est. {d} min", "fcPrefix": "Flashcards: ", "goalHead": "Lesson Goal", "tabs": ["Grammar & Visuals", "Examples & Audio", "Speaking Drill", "Talk About You", "Real Japan Chat", "Homework"], "sec1": "Grammar Formulas & Visual Guide", "pitfallHead": "Common Mistakes vs Natural Japanese", "ngBadge": "✕ Mistake", "okBadge": "✓ Natural", "sec2": "Key Examples (Tap to listen)", "sec3": "Instant Speaking Drill (Say it aloud, then tap!)", "drillDesc": "Look at the English first and say it out loud in Japanese. Tap any card to reveal the answer and hear native Google Neural2 audio!", "showAll": "Show All Answers", "hideAll": "Hide All", "tapHint": "Tap to see the Japanese answer", "sec4": "Talk About Yourself! (Speaking Interview)", "pDesc": "Synced with your lifestyle profile — practice answering realistic questions about your own life!", "personas": {"student": "Student", "worker": "Working Adult", "life": "Daily Life", "travel": "Travel & Culture"}, "sec5": "Real Conversation in Japan!", "maskOn": "Hide Japanese to practice", "maskOff": "Show Japanese", "listen": "Listen", "sitKicker": "Linked Situation Practice (Coming Soon)", "sitBtn": "Practice This Situation →", "fcKicker": "Flashcards for This Lesson", "fcDesc": "Review the exact homework words used in this lesson with native audio and 3D flashcards.", "fcBtn": "Open Flashcards →", "prevBtn": "← Previous (Lesson {n})", "nextBtn": "Next Lesson (Lesson {n}) →", "idxBtn": "Back to Index", "doneBtn": "Stage 5 Complete! Back to Index", "okConfirm": "Got it!"}};
 const LESSON_DATA = {"num": 5, "stage_code": "Stage 5", "lesson_id": "5-5", "hw_id": "hw_textbook_Stage5-Lesson5", "rel_url": "05_Stage5/Stage5-Lesson5.html", "file": "Stage5-Lesson5.html", "next": null, "prev": "Stage5-Lesson4.html", "fc": "#39–#43 Nai-Form Review + Stage 5 Wrap-Up", "title_jp": "<ruby>砂糖<rt>さとう</rt></ruby>を <ruby>入<rt>い</rt></ruby>れないで <ruby>飲<rt>の</rt></ruby>みます（〜ないで ＋ Stage 5 まとめ）", "subtitle": {"ja": "付帯状況 〜ないで（〜せずに）＋ Stage 5 まとめ", "en": "\"Without Doing\" (〜ないで) + Stage 5 Wrap-Up"}, "title_plain": "Stage 5 - Lesson 5: 砂糖を入れないで飲みます（〜ないで＋Stage5まとめ）", "illust": "../images/stage5_lesson3_dialogue.jpg", "illust_caption": {"en": "Say you do something WITHOUT doing another action using Vないで, and wrap up Stage 5!"}, "goal": {"en": "Connect actions with V1ないで、V2 ('do V2 without doing V1') and master all 4 Nai-form patterns together."}, "diagram_head": {"en": "At a Glance: Real-Life 'Without Doing X' Combos"}, "personas": {"student": ["メモを <ruby>見<rt>み</rt></ruby>ないで <ruby>自己紹介<rt>じこしょうかい</rt></ruby>できますか？", "朝ごはんを <ruby>食<rt>た</rt></ruby>べないで <ruby>学校<rt>がっこう</rt></ruby>へ <ruby>行<rt>い</rt></ruby>くことが ありますか？", "コーヒーは ミルクを <ruby>入<rt>い</rt></ruby>れないで <ruby>飲<rt>の</rt></ruby>みますか？"], "worker": ["<ruby>休<rt>やす</rt></ruby>みの <ruby>日<rt>ひ</rt></ruby>は どこにも <ruby>行<rt>い</rt></ruby>かないで、<ruby>家<rt>いえ</rt></ruby>で ゆっくりしたいですか？", "<ruby>急<rt>いそ</rt></ruby>いでいて、かさを <ruby>持<rt>も</rt></ruby>たないで <ruby>出<rt>で</rt></ruby>かけたことが ありますか？", "<ruby>砂糖<rt>さとう</rt></ruby>を <ruby>入<rt>い</rt></ruby>れないで コーヒーを <ruby>飲<rt>の</rt></ruby>みますか？"], "life": ["すしは わさびを つけないで <ruby>食<rt>た</rt></ruby>べますか？", "スマホを <ruby>見<rt>み</rt></ruby>ないで 1<ruby>日<rt>にち</rt></ruby> <ruby>過<rt>す</rt></ruby>ごせますか？", "<ruby>週末<rt>しゅうまつ</rt></ruby>、何もしないで ゆっくり <ruby>休<rt>やす</rt></ruby>みたいですか？"], "travel": ["<ruby>地図<rt>ちず</rt></ruby>を <ruby>見<rt>み</rt></ruby>ないで <ruby>駅<rt>えき</rt></ruby>まで <ruby>歩<rt>ある</rt></ruby>けますか？", "<ruby>翻訳<rt>ほんやく</rt></ruby>アプリを <ruby>使<rt>つか</rt></ruby>わないで <ruby>注文<rt>ちゅうもん</rt></ruby>してみたいですか？", "「わさびを <ruby>入<rt>い</rt></ruby>れないでください」も <ruby>使<rt>つか</rt></ruby>えますね！"]}, "personas_speak": {"student": ["メモを見ないで自己紹介できますか？", "朝ごはんを食べないで学校へ行くことがありますか？", "コーヒーはミルクを入れないで飲みますか？"], "worker": ["休みの日はどこにも行かないで、家でゆっくりしたいですか？", "急いでいて、傘を持たないで出かけたことがありますか？", "砂糖を入れないでコーヒーを飲みますか？"], "life": ["すしはわさびをつけないで食べますか？", "スマホを見ないで一日過ごせますか？", "週末、何もしないでゆっくり休みたいですか？"], "travel": ["地図を見ないで駅まで歩けますか？", "翻訳アプリを使わないで注文してみたいですか？", "わさびを入れないでください、も使えますね！"]}, "japan_scene": {"badge": {"en": "Scene: Ordering Coffee Just the Way You Like"}, "situation_name": {"en": "Sharing Habits & Preferences with 〜ないで"}, "situation_desc": {"en": "Talk naturally about how you take your coffee and how you spend relaxing weekends."}}};
-const R2_AUDIO_MAP = {"わたしはいつも砂糖を入れないでコーヒーを飲みます。": "4a14cbf6c685e33c_4b", "けさ朝ごはんを食べないで会社へ行きました。": "7a65dbf506e7badb_3f", "辞書を見ないでこの本を読みました！": "cc92cd9d114b0b8d_33", "日曜日はどこにも行かないで、家でゆっくり休みました。": "6c46b8c9393d5625_4e", "砂糖を入れないでお茶を飲みます。": "78b3b96667d7356e_30", "傘を持たないで出かけました。": "08adda7fac243eb1_2a", "メモを見ないで話しました。": "31a78de676b31ac5_27", "どこにも行かないで、家にいました。": "19b77d19c80f70a9_33", "わさびをつけないですしを食べました。": "278839eadc718fee_36", "テレビを見ないで寝ました。": "d93541392757c91b_27", "メモを見ないで自己紹介できますか？": "06b93e6b58e313c3_33", "朝ごはんを食べないで学校へ行くことがありますか？": "56022ec34124be4c_48", "コーヒーはミルクを入れないで飲みますか？": "d0e4eeda074f5235_3c", "休みの日はどこにも行かないで、家でゆっくりしたいですか？": "bee75e9b448f6b42_54", "急いでいて、傘を持たないで出かけたことがありますか？": "0c20edb0cb3a36ad_4e", "砂糖を入れないでコーヒーを飲みますか？": "4dc9246f5ab221de_39", "すしはわさびをつけないで食べますか？": "ea2415c0b05d7687_36", "スマホを見ないで一日過ごせますか？": "3ec636f0f82a2bf4_33", "週末、何もしないでゆっくり休みたいですか？": "aead6c1a4a0f7523_3f", "地図を見ないで駅まで歩けますか？": "337404567382304d_30", "翻訳アプリを使わないで注文してみたいですか？": "04763b8ad07ed5c3_42", "わさびを入れないでください、も使えますね！": "3ee134862047142e_3f", "田中さんはいつも砂糖を入れないでコーヒーを飲みますか？": "4c5899da18140ef1_51", "はい！ミルクも入れないで、ブラックで飲みますよ。": "5ae8984fb573b235_48", "大人ですね！この日曜日はどこかへ行きますか？": "c5849a010a753930_42", "いいえ、どこにも行かないで、家で本を読みます！": "6c15ebae4595b81e_45"};
-const SPK_I18N = { "田中": "Tanaka", "鈴木": "Suzuki", "店員": "Staff", "先生": "Teacher", "佐藤": "Sato", "中村": "Nakamura", "医者": "Doctor" };
+const R2_AUDIO_MAP = {"わたしはいつも砂糖を入れないでコーヒーを飲みます。": "4a14cbf6c685e33c_4b", "けさ朝ごはんを食べないで会社へ行きました。": "7a65dbf506e7badb_3f", "辞書を見ないでこの本を読みました！": "cc92cd9d114b0b8d_33", "日曜日はどこにも行かないで、家でゆっくり休みました。": "6c46b8c9393d5625_4e", "砂糖を入れないでお茶を飲みます。": "78b3b96667d7356e_30", "傘を持たないで出かけました。": "08adda7fac243eb1_2a", "メモを見ないで話しました。": "31a78de676b31ac5_27", "どこにも行かないで、家にいました。": "19b77d19c80f70a9_33", "わさびをつけないですしを食べました。": "278839eadc718fee_36", "テレビを見ないで寝ました。": "d93541392757c91b_27", "メモを見ないで自己紹介できますか？": "06b93e6b58e313c3_33", "朝ごはんを食べないで学校へ行くことがありますか？": "56022ec34124be4c_48", "コーヒーはミルクを入れないで飲みますか？": "d0e4eeda074f5235_3c", "休みの日はどこにも行かないで、家でゆっくりしたいですか？": "bee75e9b448f6b42_54", "急いでいて、傘を持たないで出かけたことがありますか？": "0c20edb0cb3a36ad_4e", "砂糖を入れないでコーヒーを飲みますか？": "4dc9246f5ab221de_39", "すしはわさびをつけないで食べますか？": "ea2415c0b05d7687_36", "スマホを見ないで一日過ごせますか？": "3ec636f0f82a2bf4_33", "週末、何もしないでゆっくり休みたいですか？": "aead6c1a4a0f7523_3f", "地図を見ないで駅まで歩けますか？": "337404567382304d_30", "翻訳アプリを使わないで注文してみたいですか？": "04763b8ad07ed5c3_42", "わさびを入れないでください、も使えますね！": "3ee134862047142e_3f", "ハルトさんはいつも砂糖を入れないでコーヒーを飲みますか？": "12a294958d219ec7_54", "はい！ミルクも入れないで、ブラックで飲みますよ。": "5ae8984fb573b235_48", "大人ですね！この日曜日はどこかへ行きますか？": "c5849a010a753930_42", "いいえ、どこにも行かないで、家で本を読みます！": "6c15ebae4595b81e_45"};
+const SPK_I18N = { "ハルト": "Haruto", "ユイ": "Yui", "リク": "Riku", "メイ": "Mei", "ソウタ": "Sota", "アオイ": "Aoi", "カエデ": "Kaede", "スタッフ": "Staff", "店員": "Staff", "先生": "Teacher", "薬剤師": "Pharmacist", "医師": "Doctor", "医者": "Doctor", "先輩": "Senpai", "部長": "Manager" };
 
 const urlParams = new URLSearchParams(window.location.search);
 const urlPersona = urlParams.get('persona');
@@ -1891,7 +1891,7 @@ function initWbCanvas() {
   window.addEventListener('blur', () => endStroke());
 }
 
-/* ===== テキスト直接書き込みペン（確定：パレット1の4色［黄・黒なし］＋Undo/Redo・太さ切替・生徒別/課別/Step別100%完全分離） ===== */
+/* ===== テキスト直接書き込みペン（確定：パレット1の4色［黄・黒なし］＋Undo/Redo・太さ切替・生徒別/レッスン別/Step別100%完全分離） ===== */
 const PAGE_PEN_STORAGE_PREFIX = 'haku_stage_pen_v1__';
 let penTool = 'pen', penColor = '#D64F72', penSize = 3.5, penReady = false;
 let penUndoStack = [], penRedoStack = [];
@@ -2023,7 +2023,7 @@ function savePenScopeData(scopeInfo) {
     }
     const payloadObj = { v: 1, scope: info.key, updatedAt: Date.now(), steps: stepsObj };
     let serialized = JSON.stringify(payloadObj);
-    // 1課90KB上限で軽量保護（localStorage圧迫防止）
+    // 1レッスン90KB上限で軽量保護（localStorage圧迫防止）
     while (serialized.length > 90000 && Array.isArray(stepsObj[String(curStep)]) && stepsObj[String(curStep)].length > 1) {
       stepsObj[String(curStep)].shift();
       serialized = JSON.stringify(payloadObj);
@@ -2043,7 +2043,7 @@ function updatePenScopeBadge(info) {
   if (!badge) return;
   const sc = info || getPagePenScopeInfo();
   badge.textContent = sc.label;
-  badge.title = sc.label + ' — この書き込みは現在の生徒・課・ステップ専用に分離されており、他の生徒のテキストには一切表示されません';
+  badge.title = sc.label + ' — この書き込みは現在の生徒・レッスン・ステップ専用に分離されており、他の生徒のテキストには一切表示されません';
 }
 
 function updatePenHistBtns() {
@@ -2784,7 +2784,7 @@ function renderLessonHomeworkBox() {
   let teacherBarHtml = '';
   if (isTeacher) {
     if (!sid) {
-      teacherBarHtml = `<div class="hw-teacher-bar"><span>👩‍🏫 生徒を選択すると、この課を「今回の宿題」に設定＆提出確認できます。</span></div>`;
+      teacherBarHtml = `<div class="hw-teacher-bar"><span>👩‍🏫 生徒を選択すると、このレッスンを「今回の宿題」に設定＆提出確認できます。</span></div>`;
     } else {
       const scoreTag = (rec && rec.quizScore !== null && rec.quizScore !== undefined && rec.quizTotal)
         ? ` ｜ Part A: <strong>${rec.quizScore}/${rec.quizTotal}</strong>` : '';
@@ -2794,7 +2794,7 @@ function renderLessonHomeworkBox() {
           <span>👩‍🏫 対象生徒：<strong>${escHwHtml(st.name)} (${escHwHtml(sid)})</strong>${scoreTag}${aloudTag}</span>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button type="button" id="btn-assign-this-hw" class="hw-btn-sub" onclick="assignThisLessonHomework()">
-              ${isAssignedCurrent ? '✅ 今回の宿題に設定中' : '📌 この課を「今回の宿題」に設定'}
+              ${isAssignedCurrent ? '✅ 今回の宿題に設定中' : '📌 このレッスンを「今回の宿題」に設定'}
             </button>
           </div>
         </div>`;

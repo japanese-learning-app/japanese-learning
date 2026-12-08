@@ -1247,17 +1247,17 @@
               <div id="ui-japan-badge" class="japan-badge"></div>
               <div id="japan-chat-lines">
         <div class="chat-row">
-          <span class="spk-badge spk-tanaka" data-spk="田中">田中</span>
+          <span class="spk-badge spk-tanaka" data-spk="ハルト">ハルト</span>
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
-              <div class="chat-jp"><ruby>鈴木<rt>すずき</rt></ruby>さん、<ruby>週末<rt>しゅうまつ</rt></ruby> 何を したいですか？</div>
-              <button class="audio-btn" data-speak="鈴木さん、週末何をしたいですか？" onclick="playOfficialTts(this.dataset.speak, this)">Listen</button>
+              <div class="chat-jp">ユイさん、<ruby>週末<rt>しゅうまつ</rt></ruby> 何を したいですか？</div>
+              <button class="audio-btn" data-speak="ユイさん、週末何をしたいですか？" onclick="playOfficialTts(this.dataset.speak, this)">Listen</button>
             </div>
-            <div class="trans-line">Suzuki, what do you want to do this weekend?</div>
+            <div class="trans-line">Yui, what do you want to do this weekend?</div>
           </div>
         </div>
         <div class="chat-row">
-          <span class="spk-badge spk-suzuki" data-spk="鈴木">鈴木</span>
+          <span class="spk-badge spk-suzuki" data-spk="ユイ">ユイ</span>
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
               <div class="chat-jp">おいしい ラーメンが <ruby>食<rt>た</rt></ruby>べたいです！</div>
@@ -1267,7 +1267,7 @@
           </div>
         </div>
         <div class="chat-row">
-          <span class="spk-badge spk-tanaka" data-spk="田中">田中</span>
+          <span class="spk-badge spk-tanaka" data-spk="ハルト">ハルト</span>
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
               <div class="chat-jp">いいですね！じゃあ <ruby>新宿<rt>しんじゅく</rt></ruby>へ ラーメンを <ruby>食<rt>た</rt></ruby>べに <ruby>行<rt>い</rt></ruby>きませんか？</div>
@@ -1277,7 +1277,7 @@
           </div>
         </div>
         <div class="chat-row">
-          <span class="spk-badge spk-suzuki" data-spk="鈴木">鈴木</span>
+          <span class="spk-badge spk-suzuki" data-spk="ユイ">ユイ</span>
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
               <div class="chat-jp">わあ、ぜひ <ruby>行<rt>い</rt></ruby>きましょう！<ruby>本屋<rt>ほんや</rt></ruby>にも <ruby>行<rt>い</rt></ruby>きたいです！</div>
@@ -1471,7 +1471,7 @@
   <button class="wb-ico-btn" onclick="clearPagePen()" title="Clear All" aria-label="Clear">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
   </button>
-  <span id="pen-scope-badge" class="pen-scope-badge" title="この書き込みは現在の生徒・課・ステップ専用に分離されており、他の生徒のテキストには一切表示されません">🔒 この画面のみ</span>
+  <span id="pen-scope-badge" class="pen-scope-badge" title="この書き込みは現在の生徒・レッスン・ステップ専用に分離されており、他の生徒のテキストには一切表示されません">🔒 この画面のみ</span>
   <button class="wb-ico-btn" onclick="togglePagePen()" title="Back to Scroll" aria-label="Done">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
   </button>
@@ -1525,8 +1525,8 @@
 const R2_BASE = 'https://pub-95dd142a51f242c2916c8214162da494.r2.dev';
 const UI_ALL = {"en": {"back": "← Index", "furiOn": "Furigana: ON", "furiOff": "Furigana: OFF", "estPrefix": "Est. {d} min", "fcPrefix": "Flashcards: ", "goalHead": "Lesson Goal", "tabs": ["Grammar & Visuals", "Examples & Audio", "Speaking Drill", "Talk About You", "Real Japan Chat", "Homework"], "sec1": "Grammar Formulas & Visual Guide", "pitfallHead": "Common Mistakes vs Natural Japanese", "ngBadge": "✕ Mistake", "okBadge": "✓ Natural", "sec2": "Key Examples (Tap to listen)", "sec3": "Instant Speaking Drill (Say it aloud, then tap!)", "drillDesc": "Look at the English first and say it out loud in Japanese. Tap any card to reveal the answer and hear native Google Neural2 audio!", "showAll": "Show All Answers", "hideAll": "Hide All", "tapHint": "Tap to see the Japanese answer", "sec4": "Talk About Yourself! (Speaking Interview)", "pDesc": "Synced with your lifestyle profile — practice answering realistic questions about your own life!", "personas": {"student": "Student", "worker": "Working Adult", "life": "Daily Life", "travel": "Travel & Culture"}, "sec5": "Real Conversation in Japan!", "maskOn": "Hide Japanese to practice", "maskOff": "Show Japanese", "listen": "Listen", "sitKicker": "Linked Situation Practice (Coming Soon)", "sitBtn": "Practice This Situation →", "fcKicker": "Flashcards for This Lesson", "fcDesc": "Review the exact homework words used in this lesson with native audio and 3D flashcards.", "fcBtn": "Open Flashcards →", "prevBtn": "← Previous (Lesson {n})", "nextBtn": "Next Lesson (Lesson {n}) →", "idxBtn": "Back to Index", "doneBtn": "Stage 3 Complete! Back to Index", "okConfirm": "Got it!"}};
 const LESSON_DATA = {"num": 6, "stage_code": "Stage 3", "lesson_id": "3-6", "hw_id": "hw_textbook_Stage3-Lesson6", "rel_url": "03_Stage3/Stage3-Lesson6.html", "file": "Stage3-Lesson6.html", "next": null, "prev": "Stage3-Lesson5.html", "fc": "#30–#31, #20 Outings, Trains/Stations & Verbs ③", "title_jp": "<ruby>京都<rt>きょうと</rt></ruby>へ <ruby>行<rt>い</rt></ruby>きたいです（ほしい・たい・<ruby>目的<rt>もくてき</rt></ruby>）", "subtitle": {"ja": "願望 ほしい・たい・目的移動 〜へ〜に行く ＋ Stage 3 まとめ", "en": "Desires (ほしい・たい) & Purpose of Going + Stage 3 Wrap-Up"}, "title_plain": "Stage 3 - Lesson 6: 京都へ行きたいです（ほしい・たい・目的）", "illust": "../images/stage3_dialogue.jpg", "illust_caption": {"en": "Express what you want, what you want to do, and where you're going to do it!"}, "goal": {"en": "Express wanting objects (が ほしい), wanting to do actions (〜たいです), and purpose of movement (〜へ〜に行きます)."}, "diagram_head": {"en": "At a Glance: 3 Ways to Express Goals & Desires"}, "personas": {"student": ["<ruby>今<rt>いま</rt></ruby> <ruby>一番<rt>いちばん</rt></ruby> 何が ほしいですか？", "<ruby>次<rt>つぎ</rt></ruby>の <ruby>休<rt>やす</rt></ruby>みに 何を したいですか？", "よく どこへ <ruby>勉強<rt>べんきょう</rt></ruby>しに <ruby>行<rt>い</rt></ruby>きますか？"], "worker": ["お<ruby>休<rt>やす</rt></ruby>みの <ruby>日<rt>ひ</rt></ruby>に どこへ <ruby>行<rt>い</rt></ruby>きたいですか？", "<ruby>今晩<rt>こんばん</rt></ruby> 何が <ruby>食<rt>た</rt></ruby>べたいですか？", "<ruby>週末<rt>しゅうまつ</rt></ruby> どこかへ <ruby>買<rt>か</rt></ruby>い<ruby>物<rt>もの</rt></ruby>に <ruby>行<rt>い</rt></ruby>きますか？"], "life": ["<ruby>誕生日<rt>たんじょうび</rt></ruby>に 何が ほしいですか？", "<ruby>今<rt>いま</rt></ruby> <ruby>一番<rt>いちばん</rt></ruby> <ruby>会<rt>あ</rt></ruby>いたい <ruby>人<rt>ひと</rt></ruby>は だれですか？", "きのう どこかへ <ruby>出<rt>で</rt></ruby>かけましたか？"], "travel": ["<ruby>日本<rt>にほん</rt></ruby>で 何を したいですか？どこへ <ruby>行<rt>い</rt></ruby>きたいですか？", "<ruby>日本<rt>にほん</rt></ruby>で 何を <ruby>食<rt>た</rt></ruby>べたいですか？", "おみやげを <ruby>買<rt>か</rt></ruby>いに どこへ <ruby>行<rt>い</rt></ruby>きますか？"]}, "personas_speak": {"student": ["今一番何がほしいですか？", "次の休みに何をしたいですか？", "よくどこへ勉強しに行きますか？"], "worker": ["お休みの日にどこへ行きたいですか？", "今晩何が食べたいですか？", "週末どこかへ買い物に行きますか？"], "life": ["誕生日に何がほしいですか？", "今一番会いたい人はだれですか？", "きのうどこかへ出かけましたか？"], "travel": ["日本で何をしたいですか？どこへ行きたいですか？", "日本で何を食べたいですか？", "おみやげを買いにどこへ行きますか？"]}, "japan_scene": {"badge": {"en": "Scene: Planning a Fun Day Out"}, "situation_name": {"en": "Sharing What You Want to Do & Going Out"}, "situation_desc": {"en": "Talk about what you want to eat and where to go together using たい and 〜に行きます."}}};
-const R2_AUDIO_MAP = {"わたしは新しいカメラがほしいです。": "e01ededf71c93482_33", "今年京都へ旅行に行きたいです！": "9ab8a113d47d01c0_2d", "きのう友達と駅へ映画を見に行きました。": "14fce29125e07bba_39", "おなかがいっぱいですから、今は何も食べたくないです。": "86da63d879c01577_4e", "新しいかばんがほしいです。": "bbfee41b62c8a2f4_27", "ラーメンが食べたいです。": "2d8193f42f922d42_24", "日本へ行きたいです。": "707f3d6b1d183a9f_1e", "早く起きたくないです。": "147c94de01865a74_21", "カフェへコーヒーを飲みに行きます。": "470b8e3f1113c8ab_33", "デパートへ買い物に行きました。": "050aa8bcf3d1afd5_2d", "今一番何がほしいですか？": "23b5ee251c0b395f_24", "次の休みに何をしたいですか？": "fa1877f40c9d1e4b_2a", "よくどこへ勉強しに行きますか？": "7d8b880bfacface4_2d", "お休みの日にどこへ行きたいですか？": "84ddc7df11142116_33", "今晩何が食べたいですか？": "5ca263f23b625d34_24", "週末どこかへ買い物に行きますか？": "5515182d090cbbde_30", "誕生日に何がほしいですか？": "791bf5828a31631c_27", "今一番会いたい人はだれですか？": "3d01b204bac2b388_2d", "きのうどこかへ出かけましたか？": "c4727056d3bcf1fa_2d", "日本で何をしたいですか？どこへ行きたいですか？": "9d85db08343dd5be_45", "日本で何を食べたいですか？": "cd725785ec1618b5_27", "おみやげを買いにどこへ行きますか？": "2dcd919e4a85dcfe_33", "鈴木さん、週末何をしたいですか？": "615774bb848d9ff6_30", "おいしいラーメンが食べたいです！": "ea9e5a3f34140d12_30", "いいですね！じゃあ新宿へラーメンを食べに行きませんか？": "2e7cf3753bb7367f_51", "わあ、ぜひ行きましょう！本屋にも行きたいです！": "52bf69f41569d6d8_45"};
-const SPK_I18N = { "田中": "Tanaka", "鈴木": "Suzuki", "店員": "Staff", "先生": "Teacher", "佐藤": "Sato", "中村": "Nakamura", "医者": "Doctor" };
+const R2_AUDIO_MAP = {"わたしは新しいカメラがほしいです。": "e01ededf71c93482_33", "今年京都へ旅行に行きたいです！": "9ab8a113d47d01c0_2d", "きのう友達と駅へ映画を見に行きました。": "14fce29125e07bba_39", "おなかがいっぱいですから、今は何も食べたくないです。": "86da63d879c01577_4e", "新しいかばんがほしいです。": "bbfee41b62c8a2f4_27", "ラーメンが食べたいです。": "2d8193f42f922d42_24", "日本へ行きたいです。": "707f3d6b1d183a9f_1e", "早く起きたくないです。": "147c94de01865a74_21", "カフェへコーヒーを飲みに行きます。": "470b8e3f1113c8ab_33", "デパートへ買い物に行きました。": "050aa8bcf3d1afd5_2d", "今一番何がほしいですか？": "23b5ee251c0b395f_24", "次の休みに何をしたいですか？": "fa1877f40c9d1e4b_2a", "よくどこへ勉強しに行きますか？": "7d8b880bfacface4_2d", "お休みの日にどこへ行きたいですか？": "84ddc7df11142116_33", "今晩何が食べたいですか？": "5ca263f23b625d34_24", "週末どこかへ買い物に行きますか？": "5515182d090cbbde_30", "誕生日に何がほしいですか？": "791bf5828a31631c_27", "今一番会いたい人はだれですか？": "3d01b204bac2b388_2d", "きのうどこかへ出かけましたか？": "c4727056d3bcf1fa_2d", "日本で何をしたいですか？どこへ行きたいですか？": "9d85db08343dd5be_45", "日本で何を食べたいですか？": "cd725785ec1618b5_27", "おみやげを買いにどこへ行きますか？": "2dcd919e4a85dcfe_33", "ユイさん、週末何をしたいですか？": "92dc907b9f00638a_30", "おいしいラーメンが食べたいです！": "ea9e5a3f34140d12_30", "いいですね！じゃあ新宿へラーメンを食べに行きませんか？": "2e7cf3753bb7367f_51", "わあ、ぜひ行きましょう！本屋にも行きたいです！": "52bf69f41569d6d8_45"};
+const SPK_I18N = { "ハルト": "Haruto", "ユイ": "Yui", "リク": "Riku", "メイ": "Mei", "ソウタ": "Sota", "アオイ": "Aoi", "カエデ": "Kaede", "スタッフ": "Staff", "店員": "Staff", "先生": "Teacher", "薬剤師": "Pharmacist", "医師": "Doctor", "医者": "Doctor", "先輩": "Senpai", "部長": "Manager" };
 
 const urlParams = new URLSearchParams(window.location.search);
 const urlPersona = urlParams.get('persona');
@@ -1891,7 +1891,7 @@ function initWbCanvas() {
   window.addEventListener('blur', () => endStroke());
 }
 
-/* ===== テキスト直接書き込みペン（確定：パレット1の4色［黄・黒なし］＋Undo/Redo・太さ切替・生徒別/課別/Step別100%完全分離） ===== */
+/* ===== テキスト直接書き込みペン（確定：パレット1の4色［黄・黒なし］＋Undo/Redo・太さ切替・生徒別/レッスン別/Step別100%完全分離） ===== */
 const PAGE_PEN_STORAGE_PREFIX = 'haku_stage_pen_v1__';
 let penTool = 'pen', penColor = '#D64F72', penSize = 3.5, penReady = false;
 let penUndoStack = [], penRedoStack = [];
@@ -2023,7 +2023,7 @@ function savePenScopeData(scopeInfo) {
     }
     const payloadObj = { v: 1, scope: info.key, updatedAt: Date.now(), steps: stepsObj };
     let serialized = JSON.stringify(payloadObj);
-    // 1課90KB上限で軽量保護（localStorage圧迫防止）
+    // 1レッスン90KB上限で軽量保護（localStorage圧迫防止）
     while (serialized.length > 90000 && Array.isArray(stepsObj[String(curStep)]) && stepsObj[String(curStep)].length > 1) {
       stepsObj[String(curStep)].shift();
       serialized = JSON.stringify(payloadObj);
@@ -2043,7 +2043,7 @@ function updatePenScopeBadge(info) {
   if (!badge) return;
   const sc = info || getPagePenScopeInfo();
   badge.textContent = sc.label;
-  badge.title = sc.label + ' — この書き込みは現在の生徒・課・ステップ専用に分離されており、他の生徒のテキストには一切表示されません';
+  badge.title = sc.label + ' — この書き込みは現在の生徒・レッスン・ステップ専用に分離されており、他の生徒のテキストには一切表示されません';
 }
 
 function updatePenHistBtns() {
@@ -2784,7 +2784,7 @@ function renderLessonHomeworkBox() {
   let teacherBarHtml = '';
   if (isTeacher) {
     if (!sid) {
-      teacherBarHtml = `<div class="hw-teacher-bar"><span>👩‍🏫 生徒を選択すると、この課を「今回の宿題」に設定＆提出確認できます。</span></div>`;
+      teacherBarHtml = `<div class="hw-teacher-bar"><span>👩‍🏫 生徒を選択すると、このレッスンを「今回の宿題」に設定＆提出確認できます。</span></div>`;
     } else {
       const scoreTag = (rec && rec.quizScore !== null && rec.quizScore !== undefined && rec.quizTotal)
         ? ` ｜ Part A: <strong>${rec.quizScore}/${rec.quizTotal}</strong>` : '';
@@ -2794,7 +2794,7 @@ function renderLessonHomeworkBox() {
           <span>👩‍🏫 対象生徒：<strong>${escHwHtml(st.name)} (${escHwHtml(sid)})</strong>${scoreTag}${aloudTag}</span>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button type="button" id="btn-assign-this-hw" class="hw-btn-sub" onclick="assignThisLessonHomework()">
-              ${isAssignedCurrent ? '✅ 今回の宿題に設定中' : '📌 この課を「今回の宿題」に設定'}
+              ${isAssignedCurrent ? '✅ 今回の宿題に設定中' : '📌 このレッスンを「今回の宿題」に設定'}
             </button>
           </div>
         </div>`;

@@ -1247,17 +1247,17 @@
               <div id="ui-japan-badge" class="japan-badge"></div>
               <div id="japan-chat-lines">
         <div class="chat-row">
-          <span class="spk-badge spk-suzuki" data-spk="鈴木">鈴木</span>
+          <span class="spk-badge spk-suzuki" data-spk="ユイ">ユイ</span>
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
-              <div class="chat-jp"><ruby>田中<rt>たなか</rt></ruby>さんは いつも <ruby>何<rt>なに</rt></ruby>で <ruby>会社<rt>かいしゃ</rt></ruby>へ <ruby>行<rt>い</rt></ruby>きますか？</div>
-              <button class="audio-btn" data-speak="田中さんはいつも何で会社へ行きますか？" onclick="playOfficialTts(this.dataset.speak, this)">Listen</button>
+              <div class="chat-jp">ハルトさんは いつも <ruby>何<rt>なに</rt></ruby>で <ruby>会社<rt>かいしゃ</rt></ruby>へ <ruby>行<rt>い</rt></ruby>きますか？</div>
+              <button class="audio-btn" data-speak="ハルトさんはいつも何で会社へ行きますか？" onclick="playOfficialTts(this.dataset.speak, this)">Listen</button>
             </div>
-            <div class="trans-line">Tanaka, how do you usually go to work?</div>
+            <div class="trans-line">Haruto, how do you usually go to work?</div>
           </div>
         </div>
         <div class="chat-row">
-          <span class="spk-badge spk-tanaka" data-spk="田中">田中</span>
+          <span class="spk-badge spk-tanaka" data-spk="ハルト">ハルト</span>
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
               <div class="chat-jp"><ruby>電車<rt>でんしゃ</rt></ruby>で <ruby>行<rt>い</rt></ruby>きます。ときどき <ruby>歩<rt>ある</rt></ruby>いて <ruby>帰<rt>かえ</rt></ruby>りますよ。</div>
@@ -1267,7 +1267,7 @@
           </div>
         </div>
         <div class="chat-row">
-          <span class="spk-badge spk-suzuki" data-spk="鈴木">鈴木</span>
+          <span class="spk-badge spk-suzuki" data-spk="ユイ">ユイ</span>
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
               <div class="chat-jp">いいですね！<ruby>週末<rt>しゅうまつ</rt></ruby>は よく カフェへ <ruby>行<rt>い</rt></ruby>きますか？</div>
@@ -1277,7 +1277,7 @@
           </div>
         </div>
         <div class="chat-row">
-          <span class="spk-badge spk-tanaka" data-spk="田中">田中</span>
+          <span class="spk-badge spk-tanaka" data-spk="ハルト">ハルト</span>
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
               <div class="chat-jp">はい、よく <ruby>友達<rt>ともだち</rt></ruby>と カフェで <ruby>話<rt>はな</rt></ruby>します！</div>
@@ -1471,7 +1471,7 @@
   <button class="wb-ico-btn" onclick="clearPagePen()" title="Clear All" aria-label="Clear">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
   </button>
-  <span id="pen-scope-badge" class="pen-scope-badge" title="この書き込みは現在の生徒・課・ステップ専用に分離されており、他の生徒のテキストには一切表示されません">🔒 この画面のみ</span>
+  <span id="pen-scope-badge" class="pen-scope-badge" title="この書き込みは現在の生徒・レッスン・ステップ専用に分離されており、他の生徒のテキストには一切表示されません">🔒 この画面のみ</span>
   <button class="wb-ico-btn" onclick="togglePagePen()" title="Back to Scroll" aria-label="Done">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
   </button>
@@ -1525,8 +1525,8 @@
 const R2_BASE = 'https://pub-95dd142a51f242c2916c8214162da494.r2.dev';
 const UI_ALL = {"en": {"back": "← Index", "furiOn": "Furigana: ON", "furiOff": "Furigana: OFF", "estPrefix": "Est. {d} min", "fcPrefix": "Flashcards: ", "goalHead": "Lesson Goal", "tabs": ["Grammar & Visuals", "Examples & Audio", "Speaking Drill", "Talk About You", "Real Japan Chat", "Homework"], "sec1": "Grammar Formulas & Visual Guide", "pitfallHead": "Common Mistakes vs Natural Japanese", "ngBadge": "✕ Mistake", "okBadge": "✓ Natural", "sec2": "Key Examples (Tap to listen)", "sec3": "Instant Speaking Drill (Say it aloud, then tap!)", "drillDesc": "Look at the English first and say it out loud in Japanese. Tap any card to reveal the answer and hear native Google Neural2 audio!", "showAll": "Show All Answers", "hideAll": "Hide All", "tapHint": "Tap to see the Japanese answer", "sec4": "Talk About Yourself! (Speaking Interview)", "pDesc": "Synced with your lifestyle profile — practice answering realistic questions about your own life!", "personas": {"student": "Student", "worker": "Working Adult", "life": "Daily Life", "travel": "Travel & Culture"}, "sec5": "Real Conversation in Japan!", "maskOn": "Hide Japanese to practice", "maskOff": "Show Japanese", "listen": "Listen", "sitKicker": "Linked Situation Practice (Coming Soon)", "sitBtn": "Practice This Situation →", "fcKicker": "Flashcards for This Lesson", "fcDesc": "Review the exact homework words used in this lesson with native audio and 3D flashcards.", "fcBtn": "Open Flashcards →", "prevBtn": "← Previous (Lesson {n})", "nextBtn": "Next Lesson (Lesson {n}) →", "idxBtn": "Back to Index", "doneBtn": "Stage 2 Complete! Back to Index", "okConfirm": "Got it!"}};
 const LESSON_DATA = {"num": 5, "stage_code": "Stage 2", "lesson_id": "2-5", "hw_id": "hw_textbook_Stage2-Lesson5", "rel_url": "02_Stage2/Stage2-Lesson5.html", "file": "Stage2-Lesson5.html", "next": "Stage2-Lesson6.html", "prev": "Stage2-Lesson4.html", "fc": "#14–#15, #17, #19 Transport, Food, Verbs ② & Frequency", "title_jp": "<ruby>電車<rt>でんしゃ</rt></ruby>で <ruby>会社<rt>かいしゃ</rt></ruby>へ <ruby>行<rt>い</rt></ruby>きます（<ruby>助詞<rt>じょし</rt></ruby>・<ruby>頻度<rt>ひんど</rt></ruby>）", "subtitle": {"ja": "移動＆行動の助詞（へ・で・を・と・に）＋ 頻度副詞", "en": "Action Particles (へ・で・を・と・に) & Frequency Adverbs"}, "title_plain": "Stage 2 - Lesson 5: 電車で会社へ行きます（助詞・頻度）", "illust": "../images/stage2_dialogue.jpg", "illust_caption": {"en": "Connect time, companions, transport, places, and objects smoothly with the 5 key action particles!"}, "goal": {"en": "Choose the right particle (に / と / で / へ / を) for every verb and add frequency adverbs (いつも・よく・あまり〜ません)."}, "diagram_head": {"en": "At a Glance: The 5 Action Particles Cheat Sheet"}, "personas": {"student": ["<ruby>何<rt>なに</rt></ruby>で <ruby>学校<rt>がっこう</rt></ruby>へ <ruby>行<rt>い</rt></ruby>きますか？", "どこで よく <ruby>勉強<rt>べんきょう</rt></ruby>しますか？", "<ruby>友達<rt>ともだち</rt></ruby>と よく どこへ <ruby>行<rt>い</rt></ruby>きますか？"], "worker": ["<ruby>何<rt>なに</rt></ruby>で <ruby>会社<rt>かいしゃ</rt></ruby>へ <ruby>行<rt>い</rt></ruby>きますか？", "<ruby>昼<rt>ひる</rt></ruby>ごはんは いつも どこで <ruby>食<rt>た</rt></ruby>べますか？", "<ruby>何時<rt>なんじ</rt></ruby>ごろ <ruby>家<rt>いえ</rt></ruby>へ <ruby>帰<rt>かえ</rt></ruby>りますか？"], "life": ["スーパーへ <ruby>何<rt>なに</rt></ruby>で <ruby>行<rt>い</rt></ruby>きますか？", "よく <ruby>音楽<rt>おんがく</rt></ruby>を <ruby>聞<rt>き</rt></ruby>きますか？あまり <ruby>聞<rt>き</rt></ruby>きませんか？", "はしで ごはんを <ruby>食<rt>た</rt></ruby>べますか？"], "travel": ["<ruby>空港<rt>くうこう</rt></ruby>から ホテルまで <ruby>何<rt>なに</rt></ruby>で <ruby>行<rt>い</rt></ruby>きますか？", "<ruby>新幹線<rt>しんかんせん</rt></ruby>で <ruby>京都<rt>きょうと</rt></ruby>へ <ruby>行<rt>い</rt></ruby>きますか？", "だれと <ruby>日本<rt>にほん</rt></ruby>へ <ruby>行<rt>い</rt></ruby>きたいですか？"]}, "personas_speak": {"student": ["何で学校へ行きますか？", "どこでよく勉強しますか？", "友達とよくどこへ行きますか？"], "worker": ["何で会社へ行きますか？", "昼ごはんはいつもどこで食べますか？", "何時ごろ家へ帰りますか？"], "life": ["スーパーへ何で行きますか？", "よく音楽を聞きますか？あまり聞きませんか？", "はしでごはんを食べますか？"], "travel": ["空港からホテルまで何で行きますか？", "新幹線で京都へ行きますか？", "だれと日本へ行きたいですか？"]}, "japan_scene": {"badge": {"en": "Scene: Talking About Commuting & Habits"}, "situation_name": {"en": "Sharing How You Get Around & Daily Habits"}, "situation_desc": {"en": "Chat naturally about transport, favorite cafes, and how often you do things."}}};
-const R2_AUDIO_MAP = {"毎朝八時に電車で会社へ行きます。": "033d094063dd1c88_30", "週末よく友達とカフェでコーヒーを飲みます。": "0aa06332c9c8959d_3f", "わたしはあまりテレビを見ません。": "a3217567ca63ac6c_30", "駅から家まで歩いて帰ります。": "5246d338ca504f37_2a", "バスで学校へ行きます。": "ba555df518191339_21", "レストランで昼ごはんを食べます。": "302f8e62e574cf74_30", "家族と京都へ行きました。": "a9e80e17d5112784_24", "はしでラーメンを食べます。": "868a28d63781dcaa_27", "ときどき家で料理します。": "869cd9ff2dbb3635_24", "ぜんぜんお酒を飲みません。": "03a1cae0e0a06511_27", "何で学校へ行きますか？": "21309d214256a0db_21", "どこでよく勉強しますか？": "8f8cc58fcc92c38c_24", "友達とよくどこへ行きますか？": "7c6e55d9329cfd5a_2a", "何で会社へ行きますか？": "ead9ef43b2213fbb_21", "昼ごはんはいつもどこで食べますか？": "8209cf87a36c86f7_33", "何時ごろ家へ帰りますか？": "3e07f015e0959039_24", "スーパーへ何で行きますか？": "88c19281933462e3_27", "よく音楽を聞きますか？あまり聞きませんか？": "60524264418192ce_3f", "はしでごはんを食べますか？": "f37bacda8a179788_27", "空港からホテルまで何で行きますか？": "0a05007cfbaba57b_33", "新幹線で京都へ行きますか？": "8f796e64af5e3cfa_27", "だれと日本へ行きたいですか？": "1a379cd96da1bb46_2a", "田中さんはいつも何で会社へ行きますか？": "85c818cb98fbb088_39", "電車で行きます。ときどき歩いて帰りますよ。": "2ece747c058ee95a_3f", "いいですね！週末はよくカフェへ行きますか？": "e70e1edb5aac3565_3f", "はい、よく友達とカフェで話します！": "11f560b2283b2479_33"};
-const SPK_I18N = { "田中": "Tanaka", "鈴木": "Suzuki", "店員": "Staff", "先生": "Teacher", "佐藤": "Sato", "中村": "Nakamura", "医者": "Doctor" };
+const R2_AUDIO_MAP = {"毎朝八時に電車で会社へ行きます。": "033d094063dd1c88_30", "週末よく友達とカフェでコーヒーを飲みます。": "0aa06332c9c8959d_3f", "わたしはあまりテレビを見ません。": "a3217567ca63ac6c_30", "駅から家まで歩いて帰ります。": "5246d338ca504f37_2a", "バスで学校へ行きます。": "ba555df518191339_21", "レストランで昼ごはんを食べます。": "302f8e62e574cf74_30", "家族と京都へ行きました。": "a9e80e17d5112784_24", "はしでラーメンを食べます。": "868a28d63781dcaa_27", "ときどき家で料理します。": "869cd9ff2dbb3635_24", "ぜんぜんお酒を飲みません。": "03a1cae0e0a06511_27", "何で学校へ行きますか？": "21309d214256a0db_21", "どこでよく勉強しますか？": "8f8cc58fcc92c38c_24", "友達とよくどこへ行きますか？": "7c6e55d9329cfd5a_2a", "何で会社へ行きますか？": "ead9ef43b2213fbb_21", "昼ごはんはいつもどこで食べますか？": "8209cf87a36c86f7_33", "何時ごろ家へ帰りますか？": "3e07f015e0959039_24", "スーパーへ何で行きますか？": "88c19281933462e3_27", "よく音楽を聞きますか？あまり聞きませんか？": "60524264418192ce_3f", "はしでごはんを食べますか？": "f37bacda8a179788_27", "空港からホテルまで何で行きますか？": "0a05007cfbaba57b_33", "新幹線で京都へ行きますか？": "8f796e64af5e3cfa_27", "だれと日本へ行きたいですか？": "1a379cd96da1bb46_2a", "ハルトさんはいつも何で会社へ行きますか？": "95104213393ca202_3c", "電車で行きます。ときどき歩いて帰りますよ。": "2ece747c058ee95a_3f", "いいですね！週末はよくカフェへ行きますか？": "e70e1edb5aac3565_3f", "はい、よく友達とカフェで話します！": "11f560b2283b2479_33"};
+const SPK_I18N = { "ハルト": "Haruto", "ユイ": "Yui", "リク": "Riku", "メイ": "Mei", "ソウタ": "Sota", "アオイ": "Aoi", "カエデ": "Kaede", "スタッフ": "Staff", "店員": "Staff", "先生": "Teacher", "薬剤師": "Pharmacist", "医師": "Doctor", "医者": "Doctor", "先輩": "Senpai", "部長": "Manager" };
 
 const urlParams = new URLSearchParams(window.location.search);
 const urlPersona = urlParams.get('persona');
@@ -1891,7 +1891,7 @@ function initWbCanvas() {
   window.addEventListener('blur', () => endStroke());
 }
 
-/* ===== テキスト直接書き込みペン（確定：パレット1の4色［黄・黒なし］＋Undo/Redo・太さ切替・生徒別/課別/Step別100%完全分離） ===== */
+/* ===== テキスト直接書き込みペン（確定：パレット1の4色［黄・黒なし］＋Undo/Redo・太さ切替・生徒別/レッスン別/Step別100%完全分離） ===== */
 const PAGE_PEN_STORAGE_PREFIX = 'haku_stage_pen_v1__';
 let penTool = 'pen', penColor = '#D64F72', penSize = 3.5, penReady = false;
 let penUndoStack = [], penRedoStack = [];
@@ -2023,7 +2023,7 @@ function savePenScopeData(scopeInfo) {
     }
     const payloadObj = { v: 1, scope: info.key, updatedAt: Date.now(), steps: stepsObj };
     let serialized = JSON.stringify(payloadObj);
-    // 1課90KB上限で軽量保護（localStorage圧迫防止）
+    // 1レッスン90KB上限で軽量保護（localStorage圧迫防止）
     while (serialized.length > 90000 && Array.isArray(stepsObj[String(curStep)]) && stepsObj[String(curStep)].length > 1) {
       stepsObj[String(curStep)].shift();
       serialized = JSON.stringify(payloadObj);
@@ -2043,7 +2043,7 @@ function updatePenScopeBadge(info) {
   if (!badge) return;
   const sc = info || getPagePenScopeInfo();
   badge.textContent = sc.label;
-  badge.title = sc.label + ' — この書き込みは現在の生徒・課・ステップ専用に分離されており、他の生徒のテキストには一切表示されません';
+  badge.title = sc.label + ' — この書き込みは現在の生徒・レッスン・ステップ専用に分離されており、他の生徒のテキストには一切表示されません';
 }
 
 function updatePenHistBtns() {
@@ -2784,7 +2784,7 @@ function renderLessonHomeworkBox() {
   let teacherBarHtml = '';
   if (isTeacher) {
     if (!sid) {
-      teacherBarHtml = `<div class="hw-teacher-bar"><span>👩‍🏫 生徒を選択すると、この課を「今回の宿題」に設定＆提出確認できます。</span></div>`;
+      teacherBarHtml = `<div class="hw-teacher-bar"><span>👩‍🏫 生徒を選択すると、このレッスンを「今回の宿題」に設定＆提出確認できます。</span></div>`;
     } else {
       const scoreTag = (rec && rec.quizScore !== null && rec.quizScore !== undefined && rec.quizTotal)
         ? ` ｜ Part A: <strong>${rec.quizScore}/${rec.quizTotal}</strong>` : '';
@@ -2794,7 +2794,7 @@ function renderLessonHomeworkBox() {
           <span>👩‍🏫 対象生徒：<strong>${escHwHtml(st.name)} (${escHwHtml(sid)})</strong>${scoreTag}${aloudTag}</span>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button type="button" id="btn-assign-this-hw" class="hw-btn-sub" onclick="assignThisLessonHomework()">
-              ${isAssignedCurrent ? '✅ 今回の宿題に設定中' : '📌 この課を「今回の宿題」に設定'}
+              ${isAssignedCurrent ? '✅ 今回の宿題に設定中' : '📌 このレッスンを「今回の宿題」に設定'}
             </button>
           </div>
         </div>`;

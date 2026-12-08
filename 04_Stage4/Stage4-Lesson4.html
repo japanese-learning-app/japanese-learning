@@ -1247,17 +1247,17 @@
               <div id="ui-japan-badge" class="japan-badge"></div>
               <div id="japan-chat-lines">
         <div class="chat-row">
-          <span class="spk-badge spk-suzuki" data-spk="鈴木">鈴木</span>
+          <span class="spk-badge spk-suzuki" data-spk="ユイ">ユイ</span>
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
-              <div class="chat-jp"><ruby>田中<rt>たなか</rt></ruby>さん、きのうの <ruby>日曜日<rt>にちようび</rt></ruby>は 何を しましたか？</div>
-              <button class="audio-btn" data-speak="田中さん、きのうの日曜日は何をしましたか？" onclick="playOfficialTts(this.dataset.speak, this)">Listen</button>
+              <div class="chat-jp">ハルトさん、きのうの <ruby>日曜日<rt>にちようび</rt></ruby>は 何を しましたか？</div>
+              <button class="audio-btn" data-speak="ハルトさん、きのうの日曜日は何をしましたか？" onclick="playOfficialTts(this.dataset.speak, this)">Listen</button>
             </div>
-            <div class="trans-line">Tanaka, what did you do yesterday (Sunday)?</div>
+            <div class="trans-line">Haruto, what did you do yesterday (Sunday)?</div>
           </div>
         </div>
         <div class="chat-row">
-          <span class="spk-badge spk-tanaka" data-spk="田中">田中</span>
+          <span class="spk-badge spk-tanaka" data-spk="ハルト">ハルト</span>
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
               <div class="chat-jp"><ruby>朝<rt>あさ</rt></ruby> <ruby>公園<rt>こうえん</rt></ruby>を <ruby>散歩<rt>さんぽ</rt></ruby>して、カフェで パンを <ruby>食<rt>た</rt></ruby>べました。</div>
@@ -1267,7 +1267,7 @@
           </div>
         </div>
         <div class="chat-row">
-          <span class="spk-badge spk-suzuki" data-spk="鈴木">鈴木</span>
+          <span class="spk-badge spk-suzuki" data-spk="ユイ">ユイ</span>
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
               <div class="chat-jp">すてきな <ruby>休日<rt>きゅうじつ</rt></ruby>ですね！きょうは <ruby>仕事<rt>しごと</rt></ruby>が <ruby>終<rt>お</rt></ruby>わってから 何を しますか？</div>
@@ -1277,7 +1277,7 @@
           </div>
         </div>
         <div class="chat-row">
-          <span class="spk-badge spk-tanaka" data-spk="田中">田中</span>
+          <span class="spk-badge spk-tanaka" data-spk="ハルト">ハルト</span>
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
               <div class="chat-jp"><ruby>家<rt>いえ</rt></ruby>に <ruby>帰<rt>かえ</rt></ruby>ってから、<ruby>日本語<rt>にほんご</rt></ruby>を <ruby>勉強<rt>べんきょう</rt></ruby>します！</div>
@@ -1471,7 +1471,7 @@
   <button class="wb-ico-btn" onclick="clearPagePen()" title="Clear All" aria-label="Clear">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
   </button>
-  <span id="pen-scope-badge" class="pen-scope-badge" title="この書き込みは現在の生徒・課・ステップ専用に分離されており、他の生徒のテキストには一切表示されません">🔒 この画面のみ</span>
+  <span id="pen-scope-badge" class="pen-scope-badge" title="この書き込みは現在の生徒・レッスン・ステップ専用に分離されており、他の生徒のテキストには一切表示されません">🔒 この画面のみ</span>
   <button class="wb-ico-btn" onclick="togglePagePen()" title="Back to Scroll" aria-label="Done">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
   </button>
@@ -1525,8 +1525,8 @@
 const R2_BASE = 'https://pub-95dd142a51f242c2916c8214162da494.r2.dev';
 const UI_ALL = {"en": {"back": "← Index", "furiOn": "Furigana: ON", "furiOff": "Furigana: OFF", "estPrefix": "Est. {d} min", "fcPrefix": "Flashcards: ", "goalHead": "Lesson Goal", "tabs": ["Grammar & Visuals", "Examples & Audio", "Speaking Drill", "Talk About You", "Real Japan Chat", "Homework"], "sec1": "Grammar Formulas & Visual Guide", "pitfallHead": "Common Mistakes vs Natural Japanese", "ngBadge": "✕ Mistake", "okBadge": "✓ Natural", "sec2": "Key Examples (Tap to listen)", "sec3": "Instant Speaking Drill (Say it aloud, then tap!)", "drillDesc": "Look at the English first and say it out loud in Japanese. Tap any card to reveal the answer and hear native Google Neural2 audio!", "showAll": "Show All Answers", "hideAll": "Hide All", "tapHint": "Tap to see the Japanese answer", "sec4": "Talk About Yourself! (Speaking Interview)", "pDesc": "Synced with your lifestyle profile — practice answering realistic questions about your own life!", "personas": {"student": "Student", "worker": "Working Adult", "life": "Daily Life", "travel": "Travel & Culture"}, "sec5": "Real Conversation in Japan!", "maskOn": "Hide Japanese to practice", "maskOff": "Show Japanese", "listen": "Listen", "sitKicker": "Linked Situation Practice (Coming Soon)", "sitBtn": "Practice This Situation →", "fcKicker": "Flashcards for This Lesson", "fcDesc": "Review the exact homework words used in this lesson with native audio and 3D flashcards.", "fcBtn": "Open Flashcards →", "prevBtn": "← Previous (Lesson {n})", "nextBtn": "Next Lesson (Lesson {n}) →", "idxBtn": "Back to Index", "doneBtn": "Stage 4 Complete! Back to Index", "okConfirm": "Got it!"}};
 const LESSON_DATA = {"num": 4, "stage_code": "Stage 4", "lesson_id": "4-4", "hw_id": "hw_textbook_Stage4-Lesson4", "rel_url": "04_Stage4/Stage4-Lesson4.html", "file": "Stage4-Lesson4.html", "next": "Stage4-Lesson5.html", "prev": "Stage4-Lesson3.html", "fc": "#36–#37 Te-Form Decks ③–④", "title_jp": "<ruby>朝<rt>あさ</rt></ruby>ごはんを <ruby>食<rt>た</rt></ruby>べて、<ruby>会社<rt>かいしゃ</rt></ruby>へ <ruby>行<rt>い</rt></ruby>きます（Vて、Vて・Vてから）", "subtitle": {"ja": "動作をつなぐ Vて、Vて ＆ Vてから、V2", "en": "Chaining Actions (Vて、Vて & Vてから)"}, "title_plain": "Stage 4 - Lesson 4: 朝ごはんを食べて、会社へ行きます（Vて、Vて・Vてから）", "illust": "../images/stage4_dialogue.jpg", "illust_caption": {"en": "Tell stories of your whole day smoothly by chaining actions in order with Vて and Vてから!"}, "goal": {"en": "Connect multiple actions in sequence using V1て、V2て、V3ます and emphasize 'after finishing V1' with V1てから、V2."}, "diagram_head": {"en": "At a Glance: Tell Your Whole Day in ONE Smooth Sentence"}, "personas": {"student": ["<ruby>朝<rt>あさ</rt></ruby> <ruby>起<rt>お</rt></ruby>きてから、何を しますか？", "<ruby>授業<rt>じゅぎょう</rt></ruby>が <ruby>終<rt>お</rt></ruby>わってから、いつも 何を しますか？", "きのう 何をして、何を しましたか？"], "worker": ["<ruby>仕事<rt>しごと</rt></ruby>が <ruby>終<rt>お</rt></ruby>わってから、よく 何を しますか？", "<ruby>家<rt>いえ</rt></ruby>に <ruby>帰<rt>かえ</rt></ruby>ってから、<ruby>寝<rt>ね</rt></ruby>るまで 何を しますか？", "この <ruby>週末<rt>しゅうまつ</rt></ruby> 何をして、どこへ <ruby>行<rt>い</rt></ruby>きますか？"], "life": ["ばんごはんを <ruby>食<rt>た</rt></ruby>べてから、いつも 何を しますか？", "<ruby>日曜日<rt>にちようび</rt></ruby>は いつも どんな 1<ruby>日<rt>にち</rt></ruby>ですか？（Vて、Vて）", "コーヒーを <ruby>飲<rt>の</rt></ruby>んでから、<ruby>勉強<rt>べんきょう</rt></ruby>しますか？"], "travel": ["<ruby>日本<rt>にほん</rt></ruby>に <ruby>着<rt>つ</rt></ruby>いてから、まず 何を したいですか？", "ホテルに <ruby>荷物<rt>にもつ</rt></ruby>を <ruby>置<rt>お</rt></ruby>いてから、どこへ <ruby>行<rt>い</rt></ruby>きますか？", "<ruby>旅行<rt>りょこう</rt></ruby>の 1<ruby>日<rt>にち</rt></ruby>の プランを「Vて、Vて」で <ruby>話<rt>はな</rt></ruby>してみましょう！"]}, "personas_speak": {"student": ["朝起きてから、何をしますか？", "授業が終わってから、いつも何をしますか？", "きのう何をして、何をしましたか？"], "worker": ["仕事が終わってから、よく何をしますか？", "家に帰ってから、寝るまで何をしますか？", "この週末何をして、どこへ行きますか？"], "life": ["ばんごはんを食べてから、いつも何をしますか？", "日曜日はいつもどんな一日ですか？", "コーヒーを飲んでから、勉強しますか？"], "travel": ["日本に着いてから、まず何をしたいですか？", "ホテルに荷物を置いてから、どこへ行きますか？", "旅行の一日のプランを、Vて、Vて、で話してみましょう！"]}, "japan_scene": {"badge": {"en": "Scene: Talking About Weekend Plans"}, "situation_name": {"en": "Sharing Your Day in Sequence"}, "situation_desc": {"en": "Tell a friend what you did yesterday and make plans after work using Vて and Vてから."}}};
-const R2_AUDIO_MAP = {"毎朝七時に起きて、パンを食べて、駅へ行きます。": "7a9632b5253f7be7_45", "きのう買い物をして、カフェでコーヒーを飲みました。": "3dd9921e210a1d75_4b", "手を洗ってから、ごはんを食べます。": "23b7e0c90dd65aa3_33", "仕事が終わってから、一緒にばんごはんを食べませんか？": "83846968f489e4a5_4e", "六時に起きて、走ります。": "d363c604ca4e219b_24", "映画を見て、すしを食べました。": "4983be4bf1488e7f_2d", "歯をみがいてから、寝ます。": "e052119de18980cb_27", "宿題をしてから、ゲームをします。": "4177e598a8db4fd5_30", "京都へ行って、お寺を見て、写真を撮りました。": "747ab3db740ddef1_42", "家に帰ってから、シャワーをあびます。": "2a39556b56f530cc_36", "朝起きてから、何をしますか？": "de2da48d651d40f2_2a", "授業が終わってから、いつも何をしますか？": "9834760828917548_3c", "きのう何をして、何をしましたか？": "be1597ff88f084af_30", "仕事が終わってから、よく何をしますか？": "c152b60f075aaf3c_39", "家に帰ってから、寝るまで何をしますか？": "d92ef0310e712ff6_39", "この週末何をして、どこへ行きますか？": "777e6d5b4911a3b9_36", "ばんごはんを食べてから、いつも何をしますか？": "12d95ef57e746ef5_42", "日曜日はいつもどんな一日ですか？": "c963f7bb929a2a14_30", "コーヒーを飲んでから、勉強しますか？": "de12d5c8bb5a75fa_36", "日本に着いてから、まず何をしたいですか？": "9031e20f14e2ab8d_3c", "ホテルに荷物を置いてから、どこへ行きますか？": "ed8d06e8a1c53083_42", "旅行の一日のプランを、Vて、Vて、で話してみましょう！": "5aaa87af197f44c6_4d", "田中さん、きのうの日曜日は何をしましたか？": "9185fb4b47a121d0_3f", "朝公園を散歩して、カフェでパンを食べました。": "d9a75cd20f03174d_42", "すてきな休日ですね！きょうは仕事が終わってから何をしますか？": "920312c6e4c153ba_5a", "家に帰ってから、日本語を勉強します！": "502ede7e18cbf8c0_36"};
-const SPK_I18N = { "田中": "Tanaka", "鈴木": "Suzuki", "店員": "Staff", "先生": "Teacher", "佐藤": "Sato", "中村": "Nakamura", "医者": "Doctor" };
+const R2_AUDIO_MAP = {"毎朝七時に起きて、パンを食べて、駅へ行きます。": "7a9632b5253f7be7_45", "きのう買い物をして、カフェでコーヒーを飲みました。": "3dd9921e210a1d75_4b", "手を洗ってから、ごはんを食べます。": "23b7e0c90dd65aa3_33", "仕事が終わってから、一緒にばんごはんを食べませんか？": "83846968f489e4a5_4e", "六時に起きて、走ります。": "d363c604ca4e219b_24", "映画を見て、すしを食べました。": "4983be4bf1488e7f_2d", "歯をみがいてから、寝ます。": "e052119de18980cb_27", "宿題をしてから、ゲームをします。": "4177e598a8db4fd5_30", "京都へ行って、お寺を見て、写真を撮りました。": "747ab3db740ddef1_42", "家に帰ってから、シャワーをあびます。": "2a39556b56f530cc_36", "朝起きてから、何をしますか？": "de2da48d651d40f2_2a", "授業が終わってから、いつも何をしますか？": "9834760828917548_3c", "きのう何をして、何をしましたか？": "be1597ff88f084af_30", "仕事が終わってから、よく何をしますか？": "c152b60f075aaf3c_39", "家に帰ってから、寝るまで何をしますか？": "d92ef0310e712ff6_39", "この週末何をして、どこへ行きますか？": "777e6d5b4911a3b9_36", "ばんごはんを食べてから、いつも何をしますか？": "12d95ef57e746ef5_42", "日曜日はいつもどんな一日ですか？": "c963f7bb929a2a14_30", "コーヒーを飲んでから、勉強しますか？": "de12d5c8bb5a75fa_36", "日本に着いてから、まず何をしたいですか？": "9031e20f14e2ab8d_3c", "ホテルに荷物を置いてから、どこへ行きますか？": "ed8d06e8a1c53083_42", "旅行の一日のプランを、Vて、Vて、で話してみましょう！": "5aaa87af197f44c6_4d", "ハルトさん、きのうの日曜日は何をしましたか？": "bd11e7605c0ce11a_42", "朝公園を散歩して、カフェでパンを食べました。": "d9a75cd20f03174d_42", "すてきな休日ですね！きょうは仕事が終わってから何をしますか？": "920312c6e4c153ba_5a", "家に帰ってから、日本語を勉強します！": "502ede7e18cbf8c0_36"};
+const SPK_I18N = { "ハルト": "Haruto", "ユイ": "Yui", "リク": "Riku", "メイ": "Mei", "ソウタ": "Sota", "アオイ": "Aoi", "カエデ": "Kaede", "スタッフ": "Staff", "店員": "Staff", "先生": "Teacher", "薬剤師": "Pharmacist", "医師": "Doctor", "医者": "Doctor", "先輩": "Senpai", "部長": "Manager" };
 
 const urlParams = new URLSearchParams(window.location.search);
 const urlPersona = urlParams.get('persona');
@@ -1891,7 +1891,7 @@ function initWbCanvas() {
   window.addEventListener('blur', () => endStroke());
 }
 
-/* ===== テキスト直接書き込みペン（確定：パレット1の4色［黄・黒なし］＋Undo/Redo・太さ切替・生徒別/課別/Step別100%完全分離） ===== */
+/* ===== テキスト直接書き込みペン（確定：パレット1の4色［黄・黒なし］＋Undo/Redo・太さ切替・生徒別/レッスン別/Step別100%完全分離） ===== */
 const PAGE_PEN_STORAGE_PREFIX = 'haku_stage_pen_v1__';
 let penTool = 'pen', penColor = '#D64F72', penSize = 3.5, penReady = false;
 let penUndoStack = [], penRedoStack = [];
@@ -2023,7 +2023,7 @@ function savePenScopeData(scopeInfo) {
     }
     const payloadObj = { v: 1, scope: info.key, updatedAt: Date.now(), steps: stepsObj };
     let serialized = JSON.stringify(payloadObj);
-    // 1課90KB上限で軽量保護（localStorage圧迫防止）
+    // 1レッスン90KB上限で軽量保護（localStorage圧迫防止）
     while (serialized.length > 90000 && Array.isArray(stepsObj[String(curStep)]) && stepsObj[String(curStep)].length > 1) {
       stepsObj[String(curStep)].shift();
       serialized = JSON.stringify(payloadObj);
@@ -2043,7 +2043,7 @@ function updatePenScopeBadge(info) {
   if (!badge) return;
   const sc = info || getPagePenScopeInfo();
   badge.textContent = sc.label;
-  badge.title = sc.label + ' — この書き込みは現在の生徒・課・ステップ専用に分離されており、他の生徒のテキストには一切表示されません';
+  badge.title = sc.label + ' — この書き込みは現在の生徒・レッスン・ステップ専用に分離されており、他の生徒のテキストには一切表示されません';
 }
 
 function updatePenHistBtns() {
@@ -2784,7 +2784,7 @@ function renderLessonHomeworkBox() {
   let teacherBarHtml = '';
   if (isTeacher) {
     if (!sid) {
-      teacherBarHtml = `<div class="hw-teacher-bar"><span>👩‍🏫 生徒を選択すると、この課を「今回の宿題」に設定＆提出確認できます。</span></div>`;
+      teacherBarHtml = `<div class="hw-teacher-bar"><span>👩‍🏫 生徒を選択すると、このレッスンを「今回の宿題」に設定＆提出確認できます。</span></div>`;
     } else {
       const scoreTag = (rec && rec.quizScore !== null && rec.quizScore !== undefined && rec.quizTotal)
         ? ` ｜ Part A: <strong>${rec.quizScore}/${rec.quizTotal}</strong>` : '';
@@ -2794,7 +2794,7 @@ function renderLessonHomeworkBox() {
           <span>👩‍🏫 対象生徒：<strong>${escHwHtml(st.name)} (${escHwHtml(sid)})</strong>${scoreTag}${aloudTag}</span>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button type="button" id="btn-assign-this-hw" class="hw-btn-sub" onclick="assignThisLessonHomework()">
-              ${isAssignedCurrent ? '✅ 今回の宿題に設定中' : '📌 この課を「今回の宿題」に設定'}
+              ${isAssignedCurrent ? '✅ 今回の宿題に設定中' : '📌 このレッスンを「今回の宿題」に設定'}
             </button>
           </div>
         </div>`;

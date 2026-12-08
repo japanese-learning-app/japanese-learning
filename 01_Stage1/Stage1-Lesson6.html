@@ -1473,7 +1473,7 @@
   <button class="wb-ico-btn" onclick="clearPagePen()" title="Clear All" aria-label="Clear">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
   </button>
-  <span id="pen-scope-badge" class="pen-scope-badge" title="この書き込みは現在の生徒・課・ステップ専用に分離されており、他の生徒のテキストには一切表示されません">🔒 この画面のみ</span>
+  <span id="pen-scope-badge" class="pen-scope-badge" title="この書き込みは現在の生徒・レッスン・ステップ専用に分離されており、他の生徒のテキストには一切表示されません">🔒 この画面のみ</span>
   <button class="wb-ico-btn" onclick="togglePagePen()" title="Back to Scroll" aria-label="Done">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
   </button>
@@ -1893,7 +1893,7 @@ function initWbCanvas() {
   window.addEventListener('blur', () => endStroke());
 }
 
-/* ===== テキスト直接書き込みペン（確定：パレット1の4色［黄・黒なし］＋Undo/Redo・太さ切替・生徒別/課別/Step別100%完全分離） ===== */
+/* ===== テキスト直接書き込みペン（確定：パレット1の4色［黄・黒なし］＋Undo/Redo・太さ切替・生徒別/レッスン別/Step別100%完全分離） ===== */
 const PAGE_PEN_STORAGE_PREFIX = 'haku_stage_pen_v1__';
 let penTool = 'pen', penColor = '#D64F72', penSize = 3.5, penReady = false;
 let penUndoStack = [], penRedoStack = [];
@@ -2025,7 +2025,7 @@ function savePenScopeData(scopeInfo) {
     }
     const payloadObj = { v: 1, scope: info.key, updatedAt: Date.now(), steps: stepsObj };
     let serialized = JSON.stringify(payloadObj);
-    // 1課90KB上限で軽量保護（localStorage圧迫防止）
+    // 1レッスン90KB上限で軽量保護（localStorage圧迫防止）
     while (serialized.length > 90000 && Array.isArray(stepsObj[String(curStep)]) && stepsObj[String(curStep)].length > 1) {
       stepsObj[String(curStep)].shift();
       serialized = JSON.stringify(payloadObj);
@@ -2045,7 +2045,7 @@ function updatePenScopeBadge(info) {
   if (!badge) return;
   const sc = info || getPagePenScopeInfo();
   badge.textContent = sc.label;
-  badge.title = sc.label + ' — この書き込みは現在の生徒・課・ステップ専用に分離されており、他の生徒のテキストには一切表示されません';
+  badge.title = sc.label + ' — この書き込みは現在の生徒・レッスン・ステップ専用に分離されており、他の生徒のテキストには一切表示されません';
 }
 
 function updatePenHistBtns() {
@@ -2617,11 +2617,11 @@ const STAGE1_HW_PACKS = {
       },
       {
         type: 'choice',
-        qHtml: 'わたしは さくら<ruby>病院<rt>びょういん</rt></ruby>（　）<ruby>看護師<rt>かんごし</rt></ruby>です。',
-        hintEn: 'I am a nurse at Sakura Hospital.',
+        qHtml: 'わたしは みどりクリニック（　）<ruby>看護師<rt>かんごし</rt></ruby>です。',
+        hintEn: 'I am a nurse at Midori Clinic.',
         options: ['の', 'も', 'か'],
         answer: 'の',
-        exp: '所属は「場所・機関 ＋ の ＋ 職業（さくら病院の看護師）」で表します。'
+        exp: '所属は「場所・機関 ＋ の ＋ 職業（みどりクリニックの看護師）」で表します。'
       },
       {
         type: 'choice',
@@ -2703,8 +2703,8 @@ const STAGE1_HW_PACKS = {
       },
       {
         type: 'choice',
-        qHtml: '（<ruby>相手<rt>あいて</rt></ruby>のすぐ近くを指して）くつのうりばは（　）です。',
-        hintEn: 'The shoe department is right there (near you).',
+        qHtml: '（<ruby>相手<rt>あいて</rt></ruby>のすぐ近くを指して）セルフレジは（　）です。',
+        hintEn: 'The self-checkout is right there (near you).',
         options: ['ここ', 'そこ', 'あそこ'],
         answer: 'そこ',
         exp: '聞き手（相手）の近くにある場所は「そこ」を使います。'
@@ -2720,10 +2720,10 @@ const STAGE1_HW_PACKS = {
       {
         type: 'order',
         qHtml: '語順を並べ替えよう！',
-        hintEn: 'Where is the shoe department?',
-        chips: ['どこ', 'うりばは', 'くつの', 'ですか？'],
-        answer: ['くつの', 'うりばは', 'どこ', 'ですか？'],
-        exp: '「くつの ＋ うりばは ＋ どこ ＋ ですか？」の語順です。'
+        hintEn: 'Where is the coffee corner?',
+        chips: ['どこ', 'コーナーは', 'コーヒーの', 'ですか？'],
+        answer: ['コーヒーの', 'コーナーは', 'どこ', 'ですか？'],
+        exp: '「コーヒーの ＋ コーナーは ＋ どこ ＋ ですか？」の語順です。'
       }
     ]
   },
@@ -3045,7 +3045,7 @@ function renderLessonHomeworkBox() {
   let teacherBarHtml = '';
   if (isTeacher) {
     if (!sid) {
-      teacherBarHtml = `<div class="hw-teacher-bar"><span>👩‍🏫 生徒を選択すると、この課を「今回の宿題」に設定＆提出確認できます。</span></div>`;
+      teacherBarHtml = `<div class="hw-teacher-bar"><span>👩‍🏫 生徒を選択すると、このレッスンを「今回の宿題」に設定＆提出確認できます。</span></div>`;
     } else {
       const scoreTag = (rec && rec.quizScore !== null && rec.quizScore !== undefined && rec.quizTotal)
         ? ` ｜ Part A: <strong>${rec.quizScore}/${rec.quizTotal}</strong>` : '';
@@ -3055,7 +3055,7 @@ function renderLessonHomeworkBox() {
           <span>👩‍🏫 対象生徒：<strong>${escHwHtml(st.name)} (${escHwHtml(sid)})</strong>${scoreTag}${aloudTag}</span>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button type="button" id="btn-assign-this-hw" class="hw-btn-sub" onclick="assignThisLessonHomework()">
-              ${isAssignedCurrent ? '✅ 今回の宿題に設定中' : '📌 この課を「今回の宿題」に設定'}
+              ${isAssignedCurrent ? '✅ 今回の宿題に設定中' : '📌 このレッスンを「今回の宿題」に設定'}
             </button>
           </div>
         </div>`;

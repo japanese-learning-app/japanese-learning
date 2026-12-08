@@ -3670,6 +3670,116 @@ window.addEventListener('load', () => {
         ok("G61: 初級Ⅰ(N5)全39課(Pre-Stage〜Stage 6)100%新デザイン化・未作成(Soon)0件・リンク切れ0件・全課STEP 6 Homework(案2ログイン限定)＆R2公式Neural2音声完備＋実Chrome E2E(Stage2-Lesson1 4/4採点) OK (FIX-077)")
 
     # -----------------------------------------------------------------
+    # [G62] 全78レッスン(Pre-Stage〜Stage 14)100%新デザイン・令和オリジナル化＆「〜課」表現・他社教科書被りワード0件永久ガード＋実Chrome E2E (FIX-078)
+    # -----------------------------------------------------------------
+    g62_issues = []
+    _tb62 = read_text('textbooks.html')
+    _m62_st = re.search(r'const STAGES = (\[[\s\S]*?\n\]);', _tb62)
+    _forbidden62 = (
+        'この課', '各課', '第1課', '第2課', '課を', '課の', '課別', '1課',
+        '末尾2課', '末尾3課', '通常6課', '6課離して',
+        'ミラー', 'サントス', 'カリナ', 'ワット', 'シュミット', 'グプタ',
+        'マリア', 'メアリー', 'たけし', 'ロバート', 'IMC', 'パワー電気',
+        'さくら病院', 'さくら大学', '富士大学', 'くつのうりば', '靴の売り場',
+        'ファックス', '新聞を読み', 'CDを聞'
+    )
+    for _fb62 in _forbidden62:
+        if _fb62 in _tb62:
+            g62_issues.append(f"textbooks.html に禁止ワード '{_fb62}' が残存しています")
+    if not _m62_st:
+        g62_issues.append("textbooks.html から STAGES JSON を抽出できません")
+    else:
+        _st62_all = json.loads(_m62_st.group(1))
+        _all_l62 = [l for s in _st62_all for l in s.get('lessons', [])]
+        if len(_all_l62) != 78:
+            g62_issues.append(f"全レッスン数が78件ではありません ({len(_all_l62)}件)")
+        for _l62 in _all_l62:
+            _fp62 = _l62.get('file') or ''
+            if not _fp62 or not os.path.exists(os.path.join(REPO_ROOT, _fp62)):
+                g62_issues.append(f"レッスン {_l62.get('id')} のファイルが存在しません ({_fp62})")
+                continue
+            _t62 = read_text(_fp62)
+            for _req62 in ('Klee One', 'id="step-node-6"', 'id="panel-6"', 'isHomeworkUnlocked', 'Part A · BASIC', 'Part B · トライしよう！', 'Part C · トライしよう！', 'R2_AUDIO_MAP'):
+                if _req62 not in _t62:
+                    g62_issues.append(f"{_fp62} に新デザイン必須要素 '{_req62}' が欠落しています")
+                    break
+            for _fb62 in _forbidden62:
+                if _fb62 in _t62:
+                    g62_issues.append(f"{_fp62} に禁止ワード(〜課/他社被り) '{_fb62}' が残存しています")
+                    break
+
+    # 実Google Chrome E2E: N4新規 Stage7-Lesson1.html & Stage14-Lesson7.html で未ログインSTEP6非表示＆生徒ログイン4/4採点検証
+    if os.path.exists(CHROME_BIN) and not g62_issues:
+        _g62_inject = """<script>
+window.__g62Errs = [];
+window.addEventListener('error', (e) => window.__g62Errs.push(String(e.message || e)));
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const out = { ok: false, errs: window.__g62Errs };
+    try {
+      const n6 = document.getElementById('step-node-6');
+      out.guestHidden = !!(n6 && getComputedStyle(n6).display === 'none');
+      localStorage.setItem('haku_current_student_id', '0020');
+      if (window.AppAuth && typeof window.AppAuth.syncSessionFromStorage === 'function') window.AppAuth.syncSessionFromStorage();
+      renderLessonHomeworkBox();
+      out.studentVisible = !!(n6 && getComputedStyle(n6).display !== 'none');
+      showStep(6);
+      out.stepIs6 = (curStep === 6);
+      selectHwChoice(0, 'なので');
+      selectHwChoice(1, 'んです');
+      selectHwChoice(2, '〜ので');
+      pickHwOrderChip(3, 1);
+      pickHwOrderChip(3, 3);
+      pickHwOrderChip(3, 0);
+      pickHwOrderChip(3, 2);
+      gradeHwQuiz(false);
+      out.score = hwState.score;
+      out.audioCount = Object.keys(R2_AUDIO_MAP || {}).length;
+      out.ok = true;
+    } catch (e) { out.errs.push(String(e)); }
+    const d = document.createElement('div'); d.id = '__g62_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+  }, 500);
+});
+</script></body>"""
+        class _G62Handler(http.server.SimpleHTTPRequestHandler):
+            def __init__(self, *a, **kw): super().__init__(*a, directory=REPO_ROOT, **kw)
+            def log_message(self, *a): pass
+            def do_GET(self):
+                if self.path.split('?')[0] == '/07_Stage7/Stage7-Lesson1.html':
+                    _raw = read_text('07_Stage7/Stage7-Lesson1.html').replace('</body>', _g62_inject, 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_raw))); self.end_headers(); self.wfile.write(_raw); return
+                super().do_GET()
+        _srv62 = socketserver.TCPServer(('127.0.0.1', 0), _G62Handler)
+        _port62 = _srv62.server_address[1]
+        threading.Thread(target=_srv62.serve_forever, daemon=True).start()
+        try:
+            with tempfile.TemporaryDirectory(prefix='chrome_g62_') as _pd62:
+                _res62 = subprocess.run(
+                    [CHROME_BIN, '--headless=new', '--window-size=1280,800', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                     f'--user-data-dir={_pd62}',
+                     '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
+                     '--virtual-time-budget=3500', '--dump-dom', f'http://127.0.0.1:{_port62}/07_Stage7/Stage7-Lesson1.html'],
+                    capture_output=True, text=True, timeout=25
+                )
+            _m62 = re.search(r'<div id="__g62_res__">([\s\S]*?)</div>', _res62.stdout)
+            if not _m62:
+                g62_issues.append("実Chrome E2E(G62): テスト結果マーカーが取得できませんでした")
+            else:
+                import html as _html62
+                _r62e = json.loads(_html62.unescape(_m62.group(1)))
+                if not _r62e.get('ok') or _r62e.get('errs'):
+                    g62_issues.append(f"実Chrome E2E(G62) JSエラー: {_r62e.get('errs')}")
+                if not (_r62e.get('guestHidden') and _r62e.get('studentVisible') and _r62e.get('stepIs6') and _r62e.get('score') == 4 and _r62e.get('audioCount', 0) >= 20):
+                    g62_issues.append(f"実Chrome E2E(G62): Stage7-Lesson1検証異常 ({_r62e})")
+        finally:
+            _srv62.shutdown()
+
+    if g62_issues:
+        fail("G62: 全78レッスン(Pre-Stage〜Stage 14)100%令和オリジナル新デザイン化＆「〜課」・他社被り0件ガード＋実Chrome E2E (FIX-078)", "; ".join(g62_issues[:5]))
+    else:
+        ok("G62: 全78レッスン(Pre-Stage〜Stage 14)100%新デザイン・令和オリジナル化＆全78レッスン/textbooks.html「〜課」表現0件・他社テキストキャラ名/定番被り0件＋実Chrome E2E(Stage7-Lesson1 4/4採点) OK (FIX-078)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

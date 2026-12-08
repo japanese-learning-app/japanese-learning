@@ -1277,20 +1277,20 @@
           <span class="spk-badge spk-suzuki" data-spk="鈴木">鈴木</span>
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
-              <div class="chat-jp">ありがとうございます！<ruby>靴<rt>くつ</rt></ruby>の <ruby>売り場<rt>うりば</rt></ruby>も <strong>あそこ</strong>ですか？</div>
-              <button class="audio-btn" data-speak="ありがとうございます！くつのうりばもあそこですか？" onclick="playOfficialTts(this.dataset.speak, this)">Listen</button>
+              <div class="chat-jp">ありがとうございます！スニーカーコーナーも <strong>あそこ</strong>ですか？</div>
+              <button class="audio-btn" data-speak="ありがとうございます！スニーカーコーナーもあそこですか？" onclick="playOfficialTts(this.dataset.speak, this)">Listen</button>
             </div>
-            <div class="trans-line">Thank you! Is the shoe department also over there?</div>
+            <div class="trans-line">Thank you! Is the sneaker corner also over there?</div>
           </div>
         </div>
         <div class="chat-row">
           <span class="spk-badge spk-staff" data-spk="店員">店員</span>
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
-              <div class="chat-jp">いいえ、<ruby>靴<rt>くつ</rt></ruby>の <ruby>売り場<rt>うりば</rt></ruby>は <strong>そこ</strong>です！</div>
-              <button class="audio-btn" data-speak="いいえ、くつのうりばはそこです！" onclick="playOfficialTts(this.dataset.speak, this)">Listen</button>
+              <div class="chat-jp">いいえ、スニーカーコーナーは <strong>そこ</strong>です！</div>
+              <button class="audio-btn" data-speak="いいえ、スニーカーコーナーはそこです！" onclick="playOfficialTts(this.dataset.speak, this)">Listen</button>
             </div>
-            <div class="trans-line">No, the shoe department is right there!</div>
+            <div class="trans-line">No, the sneaker corner is right there!</div>
           </div>
         </div>
               </div>
@@ -1478,7 +1478,7 @@
   <button class="wb-ico-btn" onclick="clearPagePen()" title="Clear All" aria-label="Clear">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
   </button>
-  <span id="pen-scope-badge" class="pen-scope-badge" title="この書き込みは現在の生徒・課・ステップ専用に分離されており、他の生徒のテキストには一切表示されません">🔒 この画面のみ</span>
+  <span id="pen-scope-badge" class="pen-scope-badge" title="この書き込みは現在の生徒・レッスン・ステップ専用に分離されており、他の生徒のテキストには一切表示されません">🔒 この画面のみ</span>
   <button class="wb-ico-btn" onclick="togglePagePen()" title="Back to Scroll" aria-label="Done">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
   </button>
@@ -1531,8 +1531,8 @@
 <script>
 const R2_BASE = 'https://pub-95dd142a51f242c2916c8214162da494.r2.dev';
 const UI_ALL = {"en": {"back": "← Index", "furiOn": "Furigana: ON", "furiOff": "Furigana: OFF", "estPrefix": "Est. {d} min", "fcPrefix": "Flashcards: ", "goalHead": "Lesson Goal", "tabs": ["Grammar & Visuals", "Examples & Audio", "Speaking Drill", "Talk About You", "Real Japan Chat", "Homework"], "sec1": "Grammar Formulas & Visual Guide", "pitfallHead": "Common Mistakes vs Natural Japanese", "ngBadge": "✕ Mistake", "okBadge": "✓ Natural", "sec2": "Key Examples (Tap to listen)", "sec3": "Instant Speaking Drill (Say it aloud, then tap!)", "drillDesc": "Look at the English first and say it out loud in Japanese. Tap any card to reveal the answer and hear native Google Neural2 audio!", "showAll": "Show All Answers", "hideAll": "Hide All", "tapHint": "Tap to see the Japanese answer", "sec4": "Talk About Yourself! (Speaking Interview)", "pDesc": "Synced with your lifestyle profile — practice answering realistic questions about your own life!", "personas": {"student": "Student", "worker": "Working Adult", "life": "Daily Life", "travel": "Travel & Culture"}, "sec5": "Real Conversation in Japan!", "maskOn": "Hide Japanese to practice", "maskOff": "Show Japanese", "listen": "Listen", "sitKicker": "Linked Situation Practice (Coming Soon)", "sitBtn": "Practice This Situation →", "fcKicker": "Flashcards for This Lesson", "fcDesc": "Review the exact homework words used in this lesson with native audio and 3D flashcards.", "fcBtn": "Open Flashcards →", "prevBtn": "← Previous (Lesson {n})", "nextBtn": "Next Lesson (Lesson {n}) →", "idxBtn": "Back to Index", "doneBtn": "Stage 1 Complete! Back to Index", "okConfirm": "Got it!"}};
-const LESSON_DATA = {"num": 4, "file": "Stage1-Lesson4.html", "next": "Stage1-Lesson5.html", "prev": "Stage1-Lesson3.html", "fc": "Places & Countries", "title_jp": "ここは <ruby>受付<rt>うけつけ</rt></ruby>です ／ どこですか？", "subtitle": {"en": "Places & Questions: ここ・そこ・あそこ / なに・だれ・どこ"}, "title_plain": "Stage 1 - Lesson 4: ここは受付です", "illust": "../images/stage1_places_clean.jpg", "illust_caption": {"en": "Where I am (bear) = koko, where you are (rabbit) = soko, the far sunlit doorway = asoko!"}, "goal": {"en": "Ask and answer about your Flashcard places, things, and people using koko/soko/asoko and nan/dare/doko."}, "formulas": [{"tag": {"en": "Pointing to Places"}, "blocks": ["ここ / そこ / あそこ", "は", "[ Place ]", "です。"], "hi": [0], "note": {"en": "Polite versions are kochira / sochira / achira — very common in shops and stations!"}}, {"tag": {"en": "? What / Who / Where"}, "blocks": ["[ A ]", "は", "なん / だれ / どこ", "ですか？"], "hi": [2], "note": {"en": "Keep the word order! Put nan/dare/doko in the exact spot where the answer goes."}}], "diagram_head": {"en": "At a Glance: Put the Question Word in the Answer Slot"}, "diagram_html": "\n      <div class=\"vd-three-col\">\n        <div class=\"vd-zone\">\n          <span class=\"vd-zone-tag\">What (Things)</span>\n          <div class=\"vd-zone-big\"><ruby>何<rt>なん</rt></ruby>ですか？</div>\n          <div class=\"vd-zone-ex\">これは <strong><ruby>何<rt>なん</rt></ruby></strong>ですか？<br>→ <ruby>辞書<rt>じしょ</rt></ruby>です。</div>\n        </div>\n        <div class=\"vd-zone\">\n          <span class=\"vd-zone-tag\">Who (People)</span>\n          <div class=\"vd-zone-big\">だれですか？</div>\n          <div class=\"vd-zone-ex\">あの<ruby>人<rt>ひと</rt></ruby>は <strong>だれ</strong>ですか？<br>→ <ruby>田中<rt>たなか</rt></ruby>さんです。</div>\n        </div>\n        <div class=\"vd-zone\">\n          <span class=\"vd-zone-tag\">Where (Places)</span>\n          <div class=\"vd-zone-big\">どこですか？</div>\n          <div class=\"vd-zone-ex\">トイレは <strong>どこ</strong>ですか？<br>→ あそこです。</div>\n        </div>\n      </div>\n    ", "pitfalls": [{"wrong": "トイレは <span class='err-mark'>あれ</span> です。", "right": "トイレは <strong>あそこ</strong>（あちら）です。", "reason": {"en": "Use koko/soko/asoko for places — kore/sore/are are only for objects."}}, {"wrong": "これは <span class='err-mark'>なに</span> ですか？", "right": "これは <strong><ruby>何<rt>なん</rt></ruby> (nan)</strong> ですか？", "reason": {"en": "Before 'desu' (d/t/n sounds), 何 is pronounced 'nan', not 'nani'."}}], "examples": [{"jp": "<strong>ここ</strong>は <ruby>受付<rt>うけつけ</rt></ruby>です。<strong>あそこ</strong>は <ruby>教室<rt>きょうしつ</rt></ruby>です。", "tr": {"en": "Here is the reception desk. Over there is the classroom."}}, {"jp": "すみません、トイレは <strong>どこ</strong>ですか？ — <strong>あそこ</strong>です。", "tr": {"en": "Excuse me, where is the restroom? — It's over there."}}, {"jp": "あの<ruby>人<rt>ひと</rt></ruby>は <strong>だれ</strong>ですか？ — <ruby>日本語<rt>にほんご</rt></ruby>の <ruby>先生<rt>せんせい</rt></ruby>です。", "tr": {"en": "Who is that person over there? — That's the Japanese teacher."}}, {"jp": "お<ruby>国<rt>くに</rt></ruby>は <strong>どちら</strong>ですか？ — イギリスです。", "tr": {"en": "Where are you from? (polite) — The UK."}}], "drills": [{"prompt": {"en": "Here is my room."}, "ans": "ここは わたしの <ruby>部屋<rt>へや</rt></ruby>です。"}, {"prompt": {"en": "Where is the restroom?"}, "ans": "トイレは どこですか？"}, {"prompt": {"en": "Where is the station? — It's over there."}, "ans": "<ruby>駅<rt>えき</rt></ruby>は どこですか？ — あそこです。"}, {"prompt": {"en": "Who is that person?"}, "ans": "あの<ruby>人<rt>ひと</rt></ruby>は だれですか？"}, {"prompt": {"en": "What is that (near you)?"}, "ans": "それは <ruby>何<rt>なん</rt></ruby>ですか？"}, {"prompt": {"en": "Where is your office?"}, "ans": "あなたの <ruby>事務所<rt>じむしょ</rt></ruby>は どこですか？"}], "personas": {"student": ["あなたの <ruby>大学<rt>だいがく</rt></ruby>や <ruby>学校<rt>がっこう</rt></ruby>は どこですか？", "<ruby>図書館<rt>としょかん</rt></ruby>や <ruby>食堂<rt>しょくどう</rt></ruby>は どこですか？", "ここは あなたの <ruby>部屋<rt>へや</rt></ruby>ですか？ <ruby>教室<rt>きょうしつ</rt></ruby>ですか？", "あの<ruby>人<rt>ひと</rt></ruby>は だれですか？ <ruby>先生<rt>せんせい</rt></ruby>ですか？"], "worker": ["あなたの <ruby>事務所<rt>じむしょ</rt></ruby>は どこですか？", "<ruby>会議室<rt>かいぎしつ</rt></ruby>や <ruby>受付<rt>うけつけ</rt></ruby>は どこですか？", "<ruby>事務所<rt>じむしょ</rt></ruby>の <ruby>駅<rt>えき</rt></ruby>は どこですか？", "お<ruby>国<rt>くに</rt></ruby>は どちらですか？"], "life": ["あなたの <ruby>家<rt>いえ</rt></ruby>は どこですか？", "あなたの <ruby>町<rt>まち</rt></ruby>の スーパーは どこですか？", "<ruby>図書館<rt>としょかん</rt></ruby>や <ruby>映画館<rt>えいがかん</rt></ruby>は どこですか？", "お<ruby>国<rt>くに</rt></ruby>は どちらですか？"], "travel": ["<ruby>東京<rt>とうきょう</rt></ruby>や <ruby>大阪<rt>おおさか</rt></ruby>は <ruby>日本<rt>にほん</rt></ruby>の どこですか？", "<ruby>美術館<rt>びじゅつかん</rt></ruby>や <ruby>遊園地<rt>ゆうえんち</rt></ruby>は どこですか？", "<ruby>駅<rt>えき</rt></ruby>で「すみません、トイレは どこですか？」と <ruby>練習<rt>れんしゅう</rt></ruby>しましょう！", "お<ruby>店<rt>みせ</rt></ruby>で「<ruby>靴<rt>くつ</rt></ruby>の <ruby>売り場<rt>うりば</rt></ruby>は どこですか？」と <ruby>練習<rt>れんしゅう</rt></ruby>しましょう！"]}, "japan_scene": {"badge": {"en": "Scene: Asking for the Restroom & Sales Floor at a Store"}, "lines": [{"spk": "鈴木", "cls": "spk-suzuki", "jp": "すみません、トイレは <strong>どこ</strong>ですか？", "tr": {"en": "Excuse me, where is the restroom?"}}, {"spk": "店員", "cls": "spk-staff", "jp": "トイレは <strong>あちら</strong>です。<ruby>地下<rt>ちか</rt></ruby>です。", "tr": {"en": "The restroom is over that way. It's in the basement."}}, {"spk": "鈴木", "cls": "spk-suzuki", "jp": "ありがとうございます！<ruby>靴<rt>くつ</rt></ruby>の <ruby>売り場<rt>うりば</rt></ruby>も <strong>あそこ</strong>ですか？", "tr": {"en": "Thank you! Is the shoe department also over there?"}}, {"spk": "店員", "cls": "spk-staff", "jp": "いいえ、<ruby>靴<rt>くつ</rt></ruby>の <ruby>売り場<rt>うりば</rt></ruby>は <strong>そこ</strong>です！", "tr": {"en": "No, the shoe department is right there!"}}], "situation_name": {"en": "Situation 03: Asking Where Places Are in Japan"}, "situation_desc": {"en": "Practice asking staff for restrooms, stairs, basement, rooftop, and departments (coming soon)."}}, "personas_speak": {"student": ["あなたの大学や学校はどこですか？", "図書館やしょくどうはどこですか？", "ここはあなたの部屋ですか？教室ですか？", "あのひとはだれですか？先生ですか？"], "worker": ["あなたのじむしょはどこですか？", "かいぎしつやうけつけはどこですか？", "じむしょの駅はどこですか？", "おくにはどちらですか？"], "life": ["あなたのいえはどこですか？", "あなたのまちのスーパーはどこですか？", "図書館や映画館はどこですか？", "おくにはどちらですか？"], "travel": ["東京や大阪はにほんのどこですか？", "美術館や遊園地はどこですか？", "駅で「すみません、トイレはどこですか？」と練習しましょう！", "おみせで「くつのうりばはどこですか？」と練習しましょう！"]}};
-const R2_AUDIO_MAP = {"あなたの大学や学校はどこですか？": "7bc03216763b6466_30", "図書館やしょくどうはどこですか？": "f58438d4197b203c_30", "ここはあなたの部屋ですか？教室ですか？": "ffc7c89bec6b0017_39", "あのひとはだれですか？先生ですか？": "3f71e7c84401f925_33", "あなたのじむしょはどこですか？": "bbf456fd4be2b90c_2d", "かいぎしつやうけつけはどこですか？": "e28efe7733b36f4a_33", "じむしょの駅はどこですか？": "516686b4ef92f164_27", "おくにはどちらですか？": "c41ff191408451f1_21", "あなたのいえはどこですか？": "fdccd98d3edfe686_27", "あなたのまちのスーパーはどこですか？": "a2ae57da81dc3a68_36", "図書館や映画館はどこですか？": "1997e6774c426868_2a", "東京や大阪はにほんのどこですか？": "4cbdc1aeba18c627_30", "美術館や遊園地はどこですか？": "222e361284d12332_2a", "駅で「すみません、トイレはどこですか？」と練習しましょう！": "288e6ec2293e3c6b_51", "おみせで「くつのうりばはどこですか？」と練習しましょう！": "6799fc0f98e6b6b8_4e", "ここはうけつけです。あそこは教室です。": "94edb6402cda9952_39", "すみません、トイレはどこですか？あそこです。": "122247b2de49e32e_42", "あのひとはだれですか？日本語の先生です。": "ea9cdd473fb03567_3c", "おくにはどちらですか？イギリスです。": "661462999c3bfcac_36", "ここはわたしの部屋です。": "9fb27ddae417a894_24", "トイレはどこですか？": "4f2c407a02262bac_1e", "駅はどこですか？あそこです。": "52a5c4456be2d997_2a", "あのひとはだれですか？": "63e27efcbe10a470_21", "それはなんですか？": "2c3f1a3414b423f7_1b", "すみません、トイレはどこですか？": "d92553bcc762826b_30", "トイレはあちらです。ちかです。": "11c8850dff42f5fc_2d", "ありがとうございます！くつのうりばもあそこですか？": "35ddc482148beaed_4b", "いいえ、くつのうりばはそこです！": "7bfdbee43a71d0c6_30"};
+const LESSON_DATA = {"num": 4, "file": "Stage1-Lesson4.html", "next": "Stage1-Lesson5.html", "prev": "Stage1-Lesson3.html", "fc": "Places & Countries", "title_jp": "ここは <ruby>受付<rt>うけつけ</rt></ruby>です ／ どこですか？", "subtitle": {"en": "Places & Questions: ここ・そこ・あそこ / なに・だれ・どこ"}, "title_plain": "Stage 1 - Lesson 4: ここは受付です", "illust": "../images/stage1_places_clean.jpg", "illust_caption": {"en": "Where I am (bear) = koko, where you are (rabbit) = soko, the far sunlit doorway = asoko!"}, "goal": {"en": "Ask and answer about your Flashcard places, things, and people using koko/soko/asoko and nan/dare/doko."}, "formulas": [{"tag": {"en": "Pointing to Places"}, "blocks": ["ここ / そこ / あそこ", "は", "[ Place ]", "です。"], "hi": [0], "note": {"en": "Polite versions are kochira / sochira / achira — very common in shops and stations!"}}, {"tag": {"en": "? What / Who / Where"}, "blocks": ["[ A ]", "は", "なん / だれ / どこ", "ですか？"], "hi": [2], "note": {"en": "Keep the word order! Put nan/dare/doko in the exact spot where the answer goes."}}], "diagram_head": {"en": "At a Glance: Put the Question Word in the Answer Slot"}, "diagram_html": "\n      <div class=\"vd-three-col\">\n        <div class=\"vd-zone\">\n          <span class=\"vd-zone-tag\">What (Things)</span>\n          <div class=\"vd-zone-big\"><ruby>何<rt>なん</rt></ruby>ですか？</div>\n          <div class=\"vd-zone-ex\">これは <strong><ruby>何<rt>なん</rt></ruby></strong>ですか？<br>→ <ruby>辞書<rt>じしょ</rt></ruby>です。</div>\n        </div>\n        <div class=\"vd-zone\">\n          <span class=\"vd-zone-tag\">Who (People)</span>\n          <div class=\"vd-zone-big\">だれですか？</div>\n          <div class=\"vd-zone-ex\">あの<ruby>人<rt>ひと</rt></ruby>は <strong>だれ</strong>ですか？<br>→ <ruby>田中<rt>たなか</rt></ruby>さんです。</div>\n        </div>\n        <div class=\"vd-zone\">\n          <span class=\"vd-zone-tag\">Where (Places)</span>\n          <div class=\"vd-zone-big\">どこですか？</div>\n          <div class=\"vd-zone-ex\">トイレは <strong>どこ</strong>ですか？<br>→ あそこです。</div>\n        </div>\n      </div>\n    ", "pitfalls": [{"wrong": "トイレは <span class='err-mark'>あれ</span> です。", "right": "トイレは <strong>あそこ</strong>（あちら）です。", "reason": {"en": "Use koko/soko/asoko for places — kore/sore/are are only for objects."}}, {"wrong": "これは <span class='err-mark'>なに</span> ですか？", "right": "これは <strong><ruby>何<rt>なん</rt></ruby> (nan)</strong> ですか？", "reason": {"en": "Before 'desu' (d/t/n sounds), 何 is pronounced 'nan', not 'nani'."}}], "examples": [{"jp": "<strong>ここ</strong>は <ruby>受付<rt>うけつけ</rt></ruby>です。<strong>あそこ</strong>は <ruby>教室<rt>きょうしつ</rt></ruby>です。", "tr": {"en": "Here is the reception desk. Over there is the classroom."}}, {"jp": "すみません、トイレは <strong>どこ</strong>ですか？ — <strong>あそこ</strong>です。", "tr": {"en": "Excuse me, where is the restroom? — It's over there."}}, {"jp": "あの<ruby>人<rt>ひと</rt></ruby>は <strong>だれ</strong>ですか？ — <ruby>日本語<rt>にほんご</rt></ruby>の <ruby>先生<rt>せんせい</rt></ruby>です。", "tr": {"en": "Who is that person over there? — That's the Japanese teacher."}}, {"jp": "お<ruby>国<rt>くに</rt></ruby>は <strong>どちら</strong>ですか？ — イギリスです。", "tr": {"en": "Where are you from? (polite) — The UK."}}], "drills": [{"prompt": {"en": "Here is my room."}, "ans": "ここは わたしの <ruby>部屋<rt>へや</rt></ruby>です。"}, {"prompt": {"en": "Where is the restroom?"}, "ans": "トイレは どこですか？"}, {"prompt": {"en": "Where is the station? — It's over there."}, "ans": "<ruby>駅<rt>えき</rt></ruby>は どこですか？ — あそこです。"}, {"prompt": {"en": "Who is that person?"}, "ans": "あの<ruby>人<rt>ひと</rt></ruby>は だれですか？"}, {"prompt": {"en": "What is that (near you)?"}, "ans": "それは <ruby>何<rt>なん</rt></ruby>ですか？"}, {"prompt": {"en": "Where is your office?"}, "ans": "あなたの <ruby>事務所<rt>じむしょ</rt></ruby>は どこですか？"}], "personas": {"student": ["あなたの <ruby>大学<rt>だいがく</rt></ruby>や <ruby>学校<rt>がっこう</rt></ruby>は どこですか？", "<ruby>図書館<rt>としょかん</rt></ruby>や <ruby>食堂<rt>しょくどう</rt></ruby>は どこですか？", "ここは あなたの <ruby>部屋<rt>へや</rt></ruby>ですか？ <ruby>教室<rt>きょうしつ</rt></ruby>ですか？", "あの<ruby>人<rt>ひと</rt></ruby>は だれですか？ <ruby>先生<rt>せんせい</rt></ruby>ですか？"], "worker": ["あなたの <ruby>事務所<rt>じむしょ</rt></ruby>は どこですか？", "<ruby>会議室<rt>かいぎしつ</rt></ruby>や <ruby>受付<rt>うけつけ</rt></ruby>は どこですか？", "<ruby>事務所<rt>じむしょ</rt></ruby>の <ruby>駅<rt>えき</rt></ruby>は どこですか？", "お<ruby>国<rt>くに</rt></ruby>は どちらですか？"], "life": ["あなたの <ruby>家<rt>いえ</rt></ruby>は どこですか？", "あなたの <ruby>町<rt>まち</rt></ruby>の スーパーは どこですか？", "<ruby>図書館<rt>としょかん</rt></ruby>や <ruby>映画館<rt>えいがかん</rt></ruby>は どこですか？", "お<ruby>国<rt>くに</rt></ruby>は どちらですか？"], "travel": ["<ruby>東京<rt>とうきょう</rt></ruby>や <ruby>大阪<rt>おおさか</rt></ruby>は <ruby>日本<rt>にほん</rt></ruby>の どこですか？", "<ruby>美術館<rt>びじゅつかん</rt></ruby>や <ruby>遊園地<rt>ゆうえんち</rt></ruby>は どこですか？", "<ruby>駅<rt>えき</rt></ruby>で「すみません、トイレは どこですか？」と <ruby>練習<rt>れんしゅう</rt></ruby>しましょう！", "お<ruby>店<rt>みせ</rt></ruby>で「スニーカーコーナーは どこですか？」と <ruby>練習<rt>れんしゅう</rt></ruby>しましょう！"]}, "japan_scene": {"badge": {"en": "Scene: Asking for the Restroom & Sales Floor at a Store"}, "lines": [{"spk": "鈴木", "cls": "spk-suzuki", "jp": "すみません、トイレは <strong>どこ</strong>ですか？", "tr": {"en": "Excuse me, where is the restroom?"}}, {"spk": "店員", "cls": "spk-staff", "jp": "トイレは <strong>あちら</strong>です。<ruby>地下<rt>ちか</rt></ruby>です。", "tr": {"en": "The restroom is over that way. It's in the basement."}}, {"spk": "鈴木", "cls": "spk-suzuki", "jp": "ありがとうございます！スニーカーコーナーも <strong>あそこ</strong>ですか？", "tr": {"en": "Thank you! Is the sneaker corner also over there?"}}, {"spk": "店員", "cls": "spk-staff", "jp": "いいえ、スニーカーコーナーは <strong>そこ</strong>です！", "tr": {"en": "No, the sneaker corner is right there!"}}], "situation_name": {"en": "Situation 03: Asking Where Places Are in Japan"}, "situation_desc": {"en": "Practice asking staff for restrooms, stairs, basement, rooftop, and departments (coming soon)."}}, "personas_speak": {"student": ["あなたの大学や学校はどこですか？", "図書館やしょくどうはどこですか？", "ここはあなたの部屋ですか？教室ですか？", "あのひとはだれですか？先生ですか？"], "worker": ["あなたのじむしょはどこですか？", "かいぎしつやうけつけはどこですか？", "じむしょの駅はどこですか？", "おくにはどちらですか？"], "life": ["あなたのいえはどこですか？", "あなたのまちのスーパーはどこですか？", "図書館や映画館はどこですか？", "おくにはどちらですか？"], "travel": ["東京や大阪はにほんのどこですか？", "美術館や遊園地はどこですか？", "駅で「すみません、トイレはどこですか？」と練習しましょう！", "おみせで「スニーカーコーナーはどこですか？」と練習しましょう！"]}};
+const R2_AUDIO_MAP = {"あなたの大学や学校はどこですか？": "7bc03216763b6466_30", "図書館やしょくどうはどこですか？": "f58438d4197b203c_30", "ここはあなたの部屋ですか？教室ですか？": "ffc7c89bec6b0017_39", "あのひとはだれですか？先生ですか？": "3f71e7c84401f925_33", "あなたのじむしょはどこですか？": "bbf456fd4be2b90c_2d", "かいぎしつやうけつけはどこですか？": "e28efe7733b36f4a_33", "じむしょの駅はどこですか？": "516686b4ef92f164_27", "おくにはどちらですか？": "c41ff191408451f1_21", "あなたのいえはどこですか？": "fdccd98d3edfe686_27", "あなたのまちのスーパーはどこですか？": "a2ae57da81dc3a68_36", "図書館や映画館はどこですか？": "1997e6774c426868_2a", "東京や大阪はにほんのどこですか？": "4cbdc1aeba18c627_30", "美術館や遊園地はどこですか？": "222e361284d12332_2a", "駅で「すみません、トイレはどこですか？」と練習しましょう！": "288e6ec2293e3c6b_51", "おみせで「スニーカーコーナーはどこですか？」と練習しましょう！": "c924d59767a53641_57", "ここはうけつけです。あそこは教室です。": "94edb6402cda9952_39", "すみません、トイレはどこですか？あそこです。": "122247b2de49e32e_42", "あのひとはだれですか？日本語の先生です。": "ea9cdd473fb03567_3c", "おくにはどちらですか？イギリスです。": "661462999c3bfcac_36", "ここはわたしの部屋です。": "9fb27ddae417a894_24", "トイレはどこですか？": "4f2c407a02262bac_1e", "駅はどこですか？あそこです。": "52a5c4456be2d997_2a", "あのひとはだれですか？": "63e27efcbe10a470_21", "それはなんですか？": "2c3f1a3414b423f7_1b", "すみません、トイレはどこですか？": "d92553bcc762826b_30", "トイレはあちらです。ちかです。": "11c8850dff42f5fc_2d", "ありがとうございます！スニーカーコーナーもあそこですか？": "394c6ad7283c5e2e_54", "いいえ、スニーカーコーナーはそこです！": "0ab51eae0d8f9255_39"};
 const SPK_I18N = { "田中": "Tanaka", "鈴木": "Suzuki", "店員": "Staff" };
 
 const urlParams = new URLSearchParams(window.location.search);
@@ -1898,7 +1898,7 @@ function initWbCanvas() {
   window.addEventListener('blur', () => endStroke());
 }
 
-/* ===== テキスト直接書き込みペン（確定：パレット1の4色［黄・黒なし］＋Undo/Redo・太さ切替・生徒別/課別/Step別100%完全分離） ===== */
+/* ===== テキスト直接書き込みペン（確定：パレット1の4色［黄・黒なし］＋Undo/Redo・太さ切替・生徒別/レッスン別/Step別100%完全分離） ===== */
 const PAGE_PEN_STORAGE_PREFIX = 'haku_stage_pen_v1__';
 let penTool = 'pen', penColor = '#D64F72', penSize = 3.5, penReady = false;
 let penUndoStack = [], penRedoStack = [];
@@ -2030,7 +2030,7 @@ function savePenScopeData(scopeInfo) {
     }
     const payloadObj = { v: 1, scope: info.key, updatedAt: Date.now(), steps: stepsObj };
     let serialized = JSON.stringify(payloadObj);
-    // 1課90KB上限で軽量保護（localStorage圧迫防止）
+    // 1レッスン90KB上限で軽量保護（localStorage圧迫防止）
     while (serialized.length > 90000 && Array.isArray(stepsObj[String(curStep)]) && stepsObj[String(curStep)].length > 1) {
       stepsObj[String(curStep)].shift();
       serialized = JSON.stringify(payloadObj);
@@ -2050,7 +2050,7 @@ function updatePenScopeBadge(info) {
   if (!badge) return;
   const sc = info || getPagePenScopeInfo();
   badge.textContent = sc.label;
-  badge.title = sc.label + ' — この書き込みは現在の生徒・課・ステップ専用に分離されており、他の生徒のテキストには一切表示されません';
+  badge.title = sc.label + ' — この書き込みは現在の生徒・レッスン・ステップ専用に分離されており、他の生徒のテキストには一切表示されません';
 }
 
 function updatePenHistBtns() {
@@ -2622,11 +2622,11 @@ const STAGE1_HW_PACKS = {
       },
       {
         type: 'choice',
-        qHtml: 'わたしは さくら<ruby>病院<rt>びょういん</rt></ruby>（　）<ruby>看護師<rt>かんごし</rt></ruby>です。',
-        hintEn: 'I am a nurse at Sakura Hospital.',
+        qHtml: 'わたしは みどりクリニック（　）<ruby>看護師<rt>かんごし</rt></ruby>です。',
+        hintEn: 'I am a nurse at Midori Clinic.',
         options: ['の', 'も', 'か'],
         answer: 'の',
-        exp: '所属は「場所・機関 ＋ の ＋ 職業（さくら病院の看護師）」で表します。'
+        exp: '所属は「場所・機関 ＋ の ＋ 職業（みどりクリニックの看護師）」で表します。'
       },
       {
         type: 'choice',
@@ -2708,8 +2708,8 @@ const STAGE1_HW_PACKS = {
       },
       {
         type: 'choice',
-        qHtml: '（<ruby>相手<rt>あいて</rt></ruby>のすぐ近くを指して）くつのうりばは（　）です。',
-        hintEn: 'The shoe department is right there (near you).',
+        qHtml: '（<ruby>相手<rt>あいて</rt></ruby>のすぐ近くを指して）セルフレジは（　）です。',
+        hintEn: 'The self-checkout is right there (near you).',
         options: ['ここ', 'そこ', 'あそこ'],
         answer: 'そこ',
         exp: '聞き手（相手）の近くにある場所は「そこ」を使います。'
@@ -2725,10 +2725,10 @@ const STAGE1_HW_PACKS = {
       {
         type: 'order',
         qHtml: '語順を並べ替えよう！',
-        hintEn: 'Where is the shoe department?',
-        chips: ['どこ', 'うりばは', 'くつの', 'ですか？'],
-        answer: ['くつの', 'うりばは', 'どこ', 'ですか？'],
-        exp: '「くつの ＋ うりばは ＋ どこ ＋ ですか？」の語順です。'
+        hintEn: 'Where is the coffee corner?',
+        chips: ['どこ', 'コーナーは', 'コーヒーの', 'ですか？'],
+        answer: ['コーヒーの', 'コーナーは', 'どこ', 'ですか？'],
+        exp: '「コーヒーの ＋ コーナーは ＋ どこ ＋ ですか？」の語順です。'
       }
     ]
   },
@@ -3050,7 +3050,7 @@ function renderLessonHomeworkBox() {
   let teacherBarHtml = '';
   if (isTeacher) {
     if (!sid) {
-      teacherBarHtml = `<div class="hw-teacher-bar"><span>👩‍🏫 生徒を選択すると、この課を「今回の宿題」に設定＆提出確認できます。</span></div>`;
+      teacherBarHtml = `<div class="hw-teacher-bar"><span>👩‍🏫 生徒を選択すると、このレッスンを「今回の宿題」に設定＆提出確認できます。</span></div>`;
     } else {
       const scoreTag = (rec && rec.quizScore !== null && rec.quizScore !== undefined && rec.quizTotal)
         ? ` ｜ Part A: <strong>${rec.quizScore}/${rec.quizTotal}</strong>` : '';
@@ -3060,7 +3060,7 @@ function renderLessonHomeworkBox() {
           <span>👩‍🏫 対象生徒：<strong>${escHwHtml(st.name)} (${escHwHtml(sid)})</strong>${scoreTag}${aloudTag}</span>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button type="button" id="btn-assign-this-hw" class="hw-btn-sub" onclick="assignThisLessonHomework()">
-              ${isAssignedCurrent ? '✅ 今回の宿題に設定中' : '📌 この課を「今回の宿題」に設定'}
+              ${isAssignedCurrent ? '✅ 今回の宿題に設定中' : '📌 このレッスンを「今回の宿題」に設定'}
             </button>
           </div>
         </div>`;

@@ -1,7 +1,7 @@
 {
   "version": "2026-12-08",
-  "min_protected_fixes": 77,
-  "min_regression_checks": 90,
+  "min_protected_fixes": 78,
+  "min_regression_checks": 91,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -466,6 +466,12 @@
       "category": "初級Ⅰ(N5)全39課(Pre-Stage〜Stage 6)100%新デザイン完全化・未作成(Soon)ゼロ化・全課STEP 6 Homework(案2)＆公式R2 Neural2音声一括配信",
       "requirement": "Pre-Stage(L1〜L3)・Stage 2(L1〜L6)・Stage 3(L1〜L6)・Stage 4(L1〜L5)・Stage 5(L1〜L5)・Stage 6(L1〜L8)の残り全33課をStage 1完全準拠の新デザイン(Klee One・STEP 1〜5・STEP 6 Homework Part A/B/C［未ログイン完全非表示＝案2］・Split 2B白板＆ペン・A4横PDF最適化・公式R2 Neural2音声)で作成・刷新し、textbooks.html(+public/)の未作成(Soon)レッスンを0件・リンク切れ0件にすること（N4仮リンクはlessons/旧版へ安全退避）",
       "automated_check": "verify_all_regressions.py:G61"
+    },
+    {
+      "id": "FIX-078",
+      "category": "全78レッスン(Pre-Stage〜Stage 14)100%新デザイン・令和オリジナル完成＆「〜課」表現・他社テキスト被りワード0件永久ガード",
+      "requirement": "①Stage 7〜Stage 14(N4 全39レッスン)を令和の現代シチュエーション＆完全オリジナルキャラ名(ハルト・ユイ・リク・メイ・ソウタ・アオイ・カエデ)で新デザイン作成し、Pre-Stage〜Stage 14の全78レッスンを100%新デザイン(Klee One・STEP 1〜6 Homework案2・公式R2 Neural2音声)で完成させること。②全78レッスンおよびtextbooks.html(+public/)から『〜課(この課/各課/末尾○課等)』表現と他社テキスト(みんなの日本語・げんき等)のキャラ名・定番コピー表現(さくら病院・くつのうりば等)を完全排除し、再混入を自動ブロックすること",
+      "automated_check": "verify_all_regressions.py:G62"
     }
   ]
 }

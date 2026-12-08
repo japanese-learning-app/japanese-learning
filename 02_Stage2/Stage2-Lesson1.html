@@ -1202,12 +1202,12 @@
           </div>
         </div>
         <div class="drill-card" onclick="this.classList.toggle('revealed')">
-          <div class="drill-q">Q6. How old is Tanaka-san?</div>
+          <div class="drill-q">Q6. How old is Haruto-san?</div>
           <div class="drill-hint">Tap to see the Japanese answer</div>
           <div class="drill-write-line"></div>
           <div class="drill-ans">
-            <span class="ans-jp"><ruby>田中<rt>たなか</rt></ruby>さんは <ruby>何歳<rt>なんさい</rt></ruby>ですか？</span>
-            <button class="audio-btn" data-speak="田中さんは何歳ですか？" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)">Listen</button>
+            <span class="ans-jp">ハルトさんは <ruby>何歳<rt>なんさい</rt></ruby>ですか？</span>
+            <button class="audio-btn" data-speak="ハルトさんは何歳ですか？" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)">Listen</button>
           </div>
         </div>
           </div>
@@ -1247,7 +1247,7 @@
               <div id="ui-japan-badge" class="japan-badge"></div>
               <div id="japan-chat-lines">
         <div class="chat-row">
-          <span class="spk-badge spk-tanaka" data-spk="田中">田中</span>
+          <span class="spk-badge spk-tanaka" data-spk="ハルト">ハルト</span>
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
               <div class="chat-jp">すみません、この <ruby>お茶<rt>おちゃ</rt></ruby>は いくらですか？</div>
@@ -1267,7 +1267,7 @@
           </div>
         </div>
         <div class="chat-row">
-          <span class="spk-badge spk-tanaka" data-spk="田中">田中</span>
+          <span class="spk-badge spk-tanaka" data-spk="ハルト">ハルト</span>
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
               <div class="chat-jp">あの マグカップは いくらですか？</div>
@@ -1471,7 +1471,7 @@
   <button class="wb-ico-btn" onclick="clearPagePen()" title="Clear All" aria-label="Clear">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
   </button>
-  <span id="pen-scope-badge" class="pen-scope-badge" title="この書き込みは現在の生徒・課・ステップ専用に分離されており、他の生徒のテキストには一切表示されません">🔒 この画面のみ</span>
+  <span id="pen-scope-badge" class="pen-scope-badge" title="この書き込みは現在の生徒・レッスン・ステップ専用に分離されており、他の生徒のテキストには一切表示されません">🔒 この画面のみ</span>
   <button class="wb-ico-btn" onclick="togglePagePen()" title="Back to Scroll" aria-label="Done">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
   </button>
@@ -1525,8 +1525,8 @@
 const R2_BASE = 'https://pub-95dd142a51f242c2916c8214162da494.r2.dev';
 const UI_ALL = {"en": {"back": "← Index", "furiOn": "Furigana: ON", "furiOff": "Furigana: OFF", "estPrefix": "Est. {d} min", "fcPrefix": "Flashcards: ", "goalHead": "Lesson Goal", "tabs": ["Grammar & Visuals", "Examples & Audio", "Speaking Drill", "Talk About You", "Real Japan Chat", "Homework"], "sec1": "Grammar Formulas & Visual Guide", "pitfallHead": "Common Mistakes vs Natural Japanese", "ngBadge": "✕ Mistake", "okBadge": "✓ Natural", "sec2": "Key Examples (Tap to listen)", "sec3": "Instant Speaking Drill (Say it aloud, then tap!)", "drillDesc": "Look at the English first and say it out loud in Japanese. Tap any card to reveal the answer and hear native Google Neural2 audio!", "showAll": "Show All Answers", "hideAll": "Hide All", "tapHint": "Tap to see the Japanese answer", "sec4": "Talk About Yourself! (Speaking Interview)", "pDesc": "Synced with your lifestyle profile — practice answering realistic questions about your own life!", "personas": {"student": "Student", "worker": "Working Adult", "life": "Daily Life", "travel": "Travel & Culture"}, "sec5": "Real Conversation in Japan!", "maskOn": "Hide Japanese to practice", "maskOff": "Show Japanese", "listen": "Listen", "sitKicker": "Linked Situation Practice (Coming Soon)", "sitBtn": "Practice This Situation →", "fcKicker": "Flashcards for This Lesson", "fcDesc": "Review the exact homework words used in this lesson with native audio and 3D flashcards.", "fcBtn": "Open Flashcards →", "prevBtn": "← Previous (Lesson {n})", "nextBtn": "Next Lesson (Lesson {n}) →", "idxBtn": "Back to Index", "doneBtn": "Stage 2 Complete! Back to Index", "okConfirm": "Got it!"}};
 const LESSON_DATA = {"num": 1, "stage_code": "Stage 2", "lesson_id": "2-1", "hw_id": "hw_textbook_Stage2-Lesson1", "rel_url": "02_Stage2/Stage2-Lesson1.html", "file": "Stage2-Lesson1.html", "next": "Stage2-Lesson2.html", "prev": null, "fc": "#09 Basic Numbers (1–10,000), Prices & Age", "title_jp": "これは いくらですか？（<ruby>数字<rt>すうじ</rt></ruby>・<ruby>値段<rt>ねだん</rt></ruby>・<ruby>年齢<rt>ねんれい</rt></ruby>）", "subtitle": {"ja": "数字（1〜1万）・値段「いくらですか」・年齢", "en": "Numbers (1–10,000), Prices (いくらですか) & Age"}, "title_plain": "Stage 2 - Lesson 1: これはいくらですか？（数字・値段・年齢）", "illust": "../images/stage2_dialogue.jpg", "illust_caption": {"en": "Shop confidently in Japan by mastering numbers up to 10,000, yen prices, and ages!"}, "goal": {"en": "Count from 1 to 10,000, ask and understand prices with いくらですか, and say ages with 〜歳 (さい)."}, "diagram_head": {"en": "At a Glance: Numbers Building Blocks (1 → 10,000)"}, "personas": {"student": ["その ノートは いくらですか？", "カフェの コーヒーは だいたい いくらですか？", "ご<ruby>兄弟<rt>きょうだい</rt></ruby>は <ruby>何歳<rt>なんさい</rt></ruby>ですか？"], "worker": ["ランチは いつも いくらぐらいですか？", "その かばんは いくらでしたか？", "300<ruby>円<rt>えん</rt></ruby>、600<ruby>円<rt>えん</rt></ruby>、3,000<ruby>円<rt>えん</rt></ruby>を <ruby>日本語<rt>にほんご</rt></ruby>で <ruby>言<rt>い</rt></ruby>ってみましょう！"], "life": ["スーパーの パンは いくらぐらいですか？", "ご<ruby>家族<rt>かぞく</rt></ruby>や ペットは <ruby>何歳<rt>なんさい</rt></ruby>ですか？", "800<ruby>円<rt>えん</rt></ruby>と 8,000<ruby>円<rt>えん</rt></ruby>を <ruby>声<rt>こえ</rt></ruby>に <ruby>出<rt>だ</rt></ruby>してみましょう。"], "travel": ["「すみません、これは いくらですか？」と <ruby>聞<rt>き</rt></ruby>いてみましょう！", "おみやげの お<ruby>菓子<rt>かし</rt></ruby>は いくらぐらいが いいですか？", "10,000<ruby>円<rt>えん</rt></ruby>は <ruby>日本語<rt>にほんご</rt></ruby>で 何と <ruby>言<rt>い</rt></ruby>いますか？"]}, "personas_speak": {"student": ["そのノートはいくらですか？", "カフェのコーヒーはだいたいいくらですか？", "ご兄弟は何歳ですか？"], "worker": ["ランチはいつもいくらぐらいですか？", "そのかばんはいくらでしたか？", "三百円、六百円、三千円を日本語で言ってみましょう！"], "life": ["スーパーのパンはいくらぐらいですか？", "ご家族やペットは何歳ですか？", "八百円と八千円を声に出してみましょう。"], "travel": ["すみません、これはいくらですか？と聞いてみましょう！", "おみやげのお菓子はいくらぐらいがいいですか？", "一万円は日本語で何と言いますか？"]}, "japan_scene": {"badge": {"en": "Scene: Shopping at a Souvenir Shop"}, "situation_name": {"en": "Asking Prices & Paying in Yen"}, "situation_desc": {"en": "Ask how much souvenirs cost and recognize 100s and 1,000s in Japanese."}}};
-const R2_AUDIO_MAP = {"すみません、このコーヒーはいくらですか？三百五十円です。": "15fc5d307a09cec4_54", "あのかばんは六千八百円です。": "33a9d3132954d104_2a", "お姉さんは何歳ですか？二十八歳です。": "7c30be6512721bce_36", "わたしの弟ははたちです。大学生です。": "4b1a3675ede7e285_36", "このかさはいくらですか？": "a4f272c29c5a6ba3_24", "三百円です。": "c5c1c842b2aab6b8_12", "千五百円です。": "8c15b9f9f368a0f6_15", "あのジャケットは八千円です。": "8f96b939aa18fce3_2a", "妹は十歳です。": "c518cce3cf338cc2_15", "田中さんは何歳ですか？": "c2dde020afb316ac_21", "そのノートはいくらですか？": "abbc85c1bdfaa659_27", "カフェのコーヒーはだいたいいくらですか？": "7ccfc243b668319a_3c", "ご兄弟は何歳ですか？": "d1dbfa8880b77473_1e", "ランチはいつもいくらぐらいですか？": "c34ff8b075653582_33", "そのかばんはいくらでしたか？": "dc781a4208f33b1f_2a", "三百円、六百円、三千円を日本語で言ってみましょう！": "59c6af39a08a4ab5_4b", "スーパーのパンはいくらぐらいですか？": "83997e1db741eb03_36", "ご家族やペットは何歳ですか？": "bfb47ef39a9a77ea_2a", "八百円と八千円を声に出してみましょう。": "db4c2a19cf004f7a_39", "すみません、これはいくらですか？と聞いてみましょう！": "5254af64814aa87c_4e", "おみやげのお菓子はいくらぐらいがいいですか？": "dead595c0c5f9512_42", "一万円は日本語で何と言いますか？": "167bc5c560ea2561_30", "すみません、このお茶はいくらですか？": "069f143531375240_36", "それは六百円です。": "ee4aebc8771f749b_1b", "あのマグカップはいくらですか？": "ee6682d46f9b16dd_2d", "あちらは千八百円です。": "dbb9da9eea7e0c15_21"};
-const SPK_I18N = { "田中": "Tanaka", "鈴木": "Suzuki", "店員": "Staff", "先生": "Teacher", "佐藤": "Sato", "中村": "Nakamura", "医者": "Doctor" };
+const R2_AUDIO_MAP = {"すみません、このコーヒーはいくらですか？三百五十円です。": "15fc5d307a09cec4_54", "あのかばんは六千八百円です。": "33a9d3132954d104_2a", "お姉さんは何歳ですか？二十八歳です。": "7c30be6512721bce_36", "わたしの弟ははたちです。大学生です。": "4b1a3675ede7e285_36", "このかさはいくらですか？": "a4f272c29c5a6ba3_24", "三百円です。": "c5c1c842b2aab6b8_12", "千五百円です。": "8c15b9f9f368a0f6_15", "あのジャケットは八千円です。": "8f96b939aa18fce3_2a", "妹は十歳です。": "c518cce3cf338cc2_15", "ハルトさんは何歳ですか？": "aa202d0413f09866_24", "そのノートはいくらですか？": "abbc85c1bdfaa659_27", "カフェのコーヒーはだいたいいくらですか？": "7ccfc243b668319a_3c", "ご兄弟は何歳ですか？": "d1dbfa8880b77473_1e", "ランチはいつもいくらぐらいですか？": "c34ff8b075653582_33", "そのかばんはいくらでしたか？": "dc781a4208f33b1f_2a", "三百円、六百円、三千円を日本語で言ってみましょう！": "59c6af39a08a4ab5_4b", "スーパーのパンはいくらぐらいですか？": "83997e1db741eb03_36", "ご家族やペットは何歳ですか？": "bfb47ef39a9a77ea_2a", "八百円と八千円を声に出してみましょう。": "db4c2a19cf004f7a_39", "すみません、これはいくらですか？と聞いてみましょう！": "5254af64814aa87c_4e", "おみやげのお菓子はいくらぐらいがいいですか？": "dead595c0c5f9512_42", "一万円は日本語で何と言いますか？": "167bc5c560ea2561_30", "すみません、このお茶はいくらですか？": "069f143531375240_36", "それは六百円です。": "ee4aebc8771f749b_1b", "あのマグカップはいくらですか？": "ee6682d46f9b16dd_2d", "あちらは千八百円です。": "dbb9da9eea7e0c15_21"};
+const SPK_I18N = { "ハルト": "Haruto", "ユイ": "Yui", "リク": "Riku", "メイ": "Mei", "ソウタ": "Sota", "アオイ": "Aoi", "カエデ": "Kaede", "スタッフ": "Staff", "店員": "Staff", "先生": "Teacher", "薬剤師": "Pharmacist", "医師": "Doctor", "医者": "Doctor", "先輩": "Senpai", "部長": "Manager" };
 
 const urlParams = new URLSearchParams(window.location.search);
 const urlPersona = urlParams.get('persona');
@@ -1891,7 +1891,7 @@ function initWbCanvas() {
   window.addEventListener('blur', () => endStroke());
 }
 
-/* ===== テキスト直接書き込みペン（確定：パレット1の4色［黄・黒なし］＋Undo/Redo・太さ切替・生徒別/課別/Step別100%完全分離） ===== */
+/* ===== テキスト直接書き込みペン（確定：パレット1の4色［黄・黒なし］＋Undo/Redo・太さ切替・生徒別/レッスン別/Step別100%完全分離） ===== */
 const PAGE_PEN_STORAGE_PREFIX = 'haku_stage_pen_v1__';
 let penTool = 'pen', penColor = '#D64F72', penSize = 3.5, penReady = false;
 let penUndoStack = [], penRedoStack = [];
@@ -2023,7 +2023,7 @@ function savePenScopeData(scopeInfo) {
     }
     const payloadObj = { v: 1, scope: info.key, updatedAt: Date.now(), steps: stepsObj };
     let serialized = JSON.stringify(payloadObj);
-    // 1課90KB上限で軽量保護（localStorage圧迫防止）
+    // 1レッスン90KB上限で軽量保護（localStorage圧迫防止）
     while (serialized.length > 90000 && Array.isArray(stepsObj[String(curStep)]) && stepsObj[String(curStep)].length > 1) {
       stepsObj[String(curStep)].shift();
       serialized = JSON.stringify(payloadObj);
@@ -2043,7 +2043,7 @@ function updatePenScopeBadge(info) {
   if (!badge) return;
   const sc = info || getPagePenScopeInfo();
   badge.textContent = sc.label;
-  badge.title = sc.label + ' — この書き込みは現在の生徒・課・ステップ専用に分離されており、他の生徒のテキストには一切表示されません';
+  badge.title = sc.label + ' — この書き込みは現在の生徒・レッスン・ステップ専用に分離されており、他の生徒のテキストには一切表示されません';
 }
 
 function updatePenHistBtns() {
@@ -2784,7 +2784,7 @@ function renderLessonHomeworkBox() {
   let teacherBarHtml = '';
   if (isTeacher) {
     if (!sid) {
-      teacherBarHtml = `<div class="hw-teacher-bar"><span>👩‍🏫 生徒を選択すると、この課を「今回の宿題」に設定＆提出確認できます。</span></div>`;
+      teacherBarHtml = `<div class="hw-teacher-bar"><span>👩‍🏫 生徒を選択すると、このレッスンを「今回の宿題」に設定＆提出確認できます。</span></div>`;
     } else {
       const scoreTag = (rec && rec.quizScore !== null && rec.quizScore !== undefined && rec.quizTotal)
         ? ` ｜ Part A: <strong>${rec.quizScore}/${rec.quizTotal}</strong>` : '';
@@ -2794,7 +2794,7 @@ function renderLessonHomeworkBox() {
           <span>👩‍🏫 対象生徒：<strong>${escHwHtml(st.name)} (${escHwHtml(sid)})</strong>${scoreTag}${aloudTag}</span>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button type="button" id="btn-assign-this-hw" class="hw-btn-sub" onclick="assignThisLessonHomework()">
-              ${isAssignedCurrent ? '✅ 今回の宿題に設定中' : '📌 この課を「今回の宿題」に設定'}
+              ${isAssignedCurrent ? '✅ 今回の宿題に設定中' : '📌 このレッスンを「今回の宿題」に設定'}
             </button>
           </div>
         </div>`;

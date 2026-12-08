@@ -1247,17 +1247,17 @@
               <div id="ui-japan-badge" class="japan-badge"></div>
               <div id="japan-chat-lines">
         <div class="chat-row">
-          <span class="spk-badge spk-tanaka" data-spk="田中">田中</span>
+          <span class="spk-badge spk-tanaka" data-spk="ハルト">ハルト</span>
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
-              <div class="chat-jp"><ruby>鈴木<rt>すずき</rt></ruby>さんは <ruby>夏<rt>なつ</rt></ruby>と <ruby>冬<rt>ふゆ</rt></ruby>と どちらが <ruby>好<rt>す</rt></ruby>きですか？</div>
-              <button class="audio-btn" data-speak="鈴木さんは夏と冬とどちらが好きですか？" onclick="playOfficialTts(this.dataset.speak, this)">Listen</button>
+              <div class="chat-jp">ユイさんは <ruby>夏<rt>なつ</rt></ruby>と <ruby>冬<rt>ふゆ</rt></ruby>と どちらが <ruby>好<rt>す</rt></ruby>きですか？</div>
+              <button class="audio-btn" data-speak="ユイさんは夏と冬とどちらが好きですか？" onclick="playOfficialTts(this.dataset.speak, this)">Listen</button>
             </div>
-            <div class="trans-line">Suzuki, do you like summer or winter better?</div>
+            <div class="trans-line">Yui, do you like summer or winter better?</div>
           </div>
         </div>
         <div class="chat-row">
-          <span class="spk-badge spk-suzuki" data-spk="鈴木">鈴木</span>
+          <span class="spk-badge spk-suzuki" data-spk="ユイ">ユイ</span>
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
               <div class="chat-jp"><ruby>冬<rt>ふゆ</rt></ruby>のほうが <ruby>好<rt>す</rt></ruby>きです。<ruby>夏<rt>なつ</rt></ruby>は とても <ruby>暑<rt>あつ</rt></ruby>いですからね。</div>
@@ -1267,7 +1267,7 @@
           </div>
         </div>
         <div class="chat-row">
-          <span class="spk-badge spk-tanaka" data-spk="田中">田中</span>
+          <span class="spk-badge spk-tanaka" data-spk="ハルト">ハルト</span>
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
               <div class="chat-jp">そうですね！1<ruby>年<rt>ねん</rt></ruby>の <ruby>中<rt>なか</rt></ruby>で いつが <ruby>一番<rt>いちばん</rt></ruby> <ruby>好<rt>す</rt></ruby>きですか？</div>
@@ -1277,7 +1277,7 @@
           </div>
         </div>
         <div class="chat-row">
-          <span class="spk-badge spk-suzuki" data-spk="鈴木">鈴木</span>
+          <span class="spk-badge spk-suzuki" data-spk="ユイ">ユイ</span>
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
               <div class="chat-jp">やっぱり <ruby>春<rt>はる</rt></ruby>が <ruby>一番<rt>いちばん</rt></ruby> <ruby>好<rt>す</rt></ruby>きです！<ruby>桜<rt>さくら</rt></ruby>が きれいですよ。</div>
@@ -1471,7 +1471,7 @@
   <button class="wb-ico-btn" onclick="clearPagePen()" title="Clear All" aria-label="Clear">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
   </button>
-  <span id="pen-scope-badge" class="pen-scope-badge" title="この書き込みは現在の生徒・課・ステップ専用に分離されており、他の生徒のテキストには一切表示されません">🔒 この画面のみ</span>
+  <span id="pen-scope-badge" class="pen-scope-badge" title="この書き込みは現在の生徒・レッスン・ステップ専用に分離されており、他の生徒のテキストには一切表示されません">🔒 この画面のみ</span>
   <button class="wb-ico-btn" onclick="togglePagePen()" title="Back to Scroll" aria-label="Done">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
   </button>
@@ -1525,8 +1525,8 @@
 const R2_BASE = 'https://pub-95dd142a51f242c2916c8214162da494.r2.dev';
 const UI_ALL = {"en": {"back": "← Index", "furiOn": "Furigana: ON", "furiOff": "Furigana: OFF", "estPrefix": "Est. {d} min", "fcPrefix": "Flashcards: ", "goalHead": "Lesson Goal", "tabs": ["Grammar & Visuals", "Examples & Audio", "Speaking Drill", "Talk About You", "Real Japan Chat", "Homework"], "sec1": "Grammar Formulas & Visual Guide", "pitfallHead": "Common Mistakes vs Natural Japanese", "ngBadge": "✕ Mistake", "okBadge": "✓ Natural", "sec2": "Key Examples (Tap to listen)", "sec3": "Instant Speaking Drill (Say it aloud, then tap!)", "drillDesc": "Look at the English first and say it out loud in Japanese. Tap any card to reveal the answer and hear native Google Neural2 audio!", "showAll": "Show All Answers", "hideAll": "Hide All", "tapHint": "Tap to see the Japanese answer", "sec4": "Talk About Yourself! (Speaking Interview)", "pDesc": "Synced with your lifestyle profile — practice answering realistic questions about your own life!", "personas": {"student": "Student", "worker": "Working Adult", "life": "Daily Life", "travel": "Travel & Culture"}, "sec5": "Real Conversation in Japan!", "maskOn": "Hide Japanese to practice", "maskOff": "Show Japanese", "listen": "Listen", "sitKicker": "Linked Situation Practice (Coming Soon)", "sitBtn": "Practice This Situation →", "fcKicker": "Flashcards for This Lesson", "fcDesc": "Review the exact homework words used in this lesson with native audio and 3D flashcards.", "fcBtn": "Open Flashcards →", "prevBtn": "← Previous (Lesson {n})", "nextBtn": "Next Lesson (Lesson {n}) →", "idxBtn": "Back to Index", "doneBtn": "Stage 3 Complete! Back to Index", "okConfirm": "Got it!"}};
 const LESSON_DATA = {"num": 4, "stage_code": "Stage 3", "lesson_id": "3-4", "hw_id": "hw_textbook_Stage3-Lesson4", "rel_url": "03_Stage3/Stage3-Lesson4.html", "file": "Stage3-Lesson4.html", "next": "Stage3-Lesson5.html", "prev": "Stage3-Lesson3.html", "fc": "#24–#29 Adjectives, Seasons & Comparisons", "title_jp": "コーヒーと お<ruby>茶<rt>ちゃ</rt></ruby>と どちらが <ruby>好<rt>す</rt></ruby>きですか？（<ruby>比較<rt>ひかく</rt></ruby>・<ruby>最上級<rt>さいじょうきゅう</rt></ruby>）", "subtitle": {"ja": "比較と最上級 より / どちらが / 〜の中で一番", "en": "Comparisons & Superlatives (より / どちらが / 一番)"}, "title_plain": "Stage 3 - Lesson 4: コーヒーとお茶とどちらが好きですか？（比較・最上級）", "illust": "../images/stage3_dialogue.jpg", "illust_caption": {"en": "Compare two choices and pick your #1 favorite using より, どちらが, and 一番!"}, "goal": {"en": "Compare two things (AはBより〜 / どちらが〜 / 〜のほうが〜) and express superlatives (〜の中で一番)."}, "diagram_head": {"en": "At a Glance: Comparing 2 Things vs 3+ Things"}, "personas": {"student": ["<ruby>朝<rt>あさ</rt></ruby>と <ruby>夜<rt>よる</rt></ruby>と どちらが <ruby>好<rt>す</rt></ruby>きですか？", "ひらがなと カタカナと どちらのほうが <ruby>難<rt>むずか</rt></ruby>しいですか？", "1<ruby>週間<rt>しゅうかん</rt></ruby>の <ruby>中<rt>なか</rt></ruby>で <ruby>何曜日<rt>なんようび</rt></ruby>が <ruby>一番<rt>いちばん</rt></ruby> <ruby>好<rt>す</rt></ruby>きですか？"], "worker": ["コーヒーと <ruby>紅茶<rt>こうちゃ</rt></ruby>と どちらが <ruby>好<rt>す</rt></ruby>きですか？", "<ruby>車<rt>くるま</rt></ruby>と <ruby>電車<rt>でんしゃ</rt></ruby>と どちらのほうが <ruby>便利<rt>べんり</rt></ruby>ですか？", "お<ruby>休<rt>やす</rt></ruby>みの <ruby>日<rt>ひ</rt></ruby>、何が <ruby>一番<rt>いちばん</rt></ruby> <ruby>楽<rt>たの</rt></ruby>しいですか？"], "life": ["<ruby>海<rt>うみ</rt></ruby>と <ruby>山<rt>やま</rt></ruby>と どちらが <ruby>好<rt>す</rt></ruby>きですか？", "<ruby>果物<rt>くだもの</rt></ruby>の <ruby>中<rt>なか</rt></ruby>で 何が <ruby>一番<rt>いちばん</rt></ruby> <ruby>好<rt>す</rt></ruby>きですか？", "<ruby>季節<rt>きせつ</rt></ruby>の <ruby>中<rt>なか</rt></ruby>で いつが <ruby>一番<rt>いちばん</rt></ruby> <ruby>好<rt>す</rt></ruby>きですか？"], "travel": ["<ruby>東京<rt>とうきょう</rt></ruby>と <ruby>京都<rt>きょうと</rt></ruby>と どちらへ <ruby>行<rt>い</rt></ruby>きたいですか？", "ラーメンと すしと どちらのほうが <ruby>好<rt>す</rt></ruby>きですか？", "<ruby>日本<rt>にほん</rt></ruby>の <ruby>食べ物<rt>たべもの</rt></ruby>の <ruby>中<rt>なか</rt></ruby>で 何が <ruby>一番<rt>いちばん</rt></ruby> <ruby>好<rt>す</rt></ruby>きですか？"]}, "personas_speak": {"student": ["朝と夜とどちらが好きですか？", "ひらがなとカタカナとどちらのほうが難しいですか？", "一週間の中で何曜日が一番好きですか？"], "worker": ["コーヒーと紅茶とどちらが好きですか？", "車と電車とどちらのほうが便利ですか？", "お休みの日、何が一番楽しいですか？"], "life": ["海と山とどちらが好きですか？", "果物の中で何が一番好きですか？", "季節の中でいつが一番好きですか？"], "travel": ["東京と京都とどちらへ行きたいですか？", "ラーメンとすしとどちらのほうが好きですか？", "日本の食べ物の中で何が一番好きですか？"]}, "japan_scene": {"badge": {"en": "Scene: Chatting About Favorite Seasons"}, "situation_name": {"en": "Comparing Preferences & Picking Favorites"}, "situation_desc": {"en": "Compare seasons and foods naturally using どちらが, のほうが, and 一番."}}};
-const R2_AUDIO_MAP = {"新幹線はバスよりずっと速いです。": "7e298f4439e21dad_30", "夏と冬とどちらが好きですか？冬のほうが好きです。": "d9a5df27c0c5f40a_48", "コーヒーとお茶、どちらも大好きです！": "078e63371a0c0636_36", "日本料理の中ですしが一番好きです。": "63aaa38c42aaaaa2_33", "電車はバスより速いです。": "66ebc4aed1012dcf_24", "犬と猫とどちらが好きですか？": "79355e01c1207505_2a", "猫のほうが好きです。": "831a25b9aa6eff5d_1e", "どちらも好きです！": "b82f61408cbb9554_1b", "季節の中でいつが一番好きですか？": "2d6dcd84590f4925_30", "秋が一番好きです。": "81ad4306788fcff5_1b", "朝と夜とどちらが好きですか？": "607d228ac9262f16_2a", "ひらがなとカタカナとどちらのほうが難しいですか？": "8257c807ec740cc3_48", "一週間の中で何曜日が一番好きですか？": "80b14854050dcff7_36", "コーヒーと紅茶とどちらが好きですか？": "480c9d3de0370efa_36", "車と電車とどちらのほうが便利ですか？": "2b3b78dae18fc945_36", "お休みの日、何が一番楽しいですか？": "07b854a527ed26f7_33", "海と山とどちらが好きですか？": "cd002f19d618bbc1_2a", "果物の中で何が一番好きですか？": "12d0019aa3df7d83_2d", "東京と京都とどちらへ行きたいですか？": "11cef3b562cf7e06_36", "ラーメンとすしとどちらのほうが好きですか？": "de0db68e473f7820_3f", "日本の食べ物の中で何が一番好きですか？": "db321fcd62dcb4ed_39", "鈴木さんは夏と冬とどちらが好きですか？": "e591ae4aa1966aba_39", "冬のほうが好きです。夏はとても暑いですからね。": "ba7a4580d06d90c0_45", "そうですね！一年の中でいつが一番好きですか？": "3978c4c5a60176d8_42", "やっぱり春が一番好きです！桜がきれいですよ。": "153b639a1969d849_42"};
-const SPK_I18N = { "田中": "Tanaka", "鈴木": "Suzuki", "店員": "Staff", "先生": "Teacher", "佐藤": "Sato", "中村": "Nakamura", "医者": "Doctor" };
+const R2_AUDIO_MAP = {"新幹線はバスよりずっと速いです。": "7e298f4439e21dad_30", "夏と冬とどちらが好きですか？冬のほうが好きです。": "d9a5df27c0c5f40a_48", "コーヒーとお茶、どちらも大好きです！": "078e63371a0c0636_36", "日本料理の中ですしが一番好きです。": "63aaa38c42aaaaa2_33", "電車はバスより速いです。": "66ebc4aed1012dcf_24", "犬と猫とどちらが好きですか？": "79355e01c1207505_2a", "猫のほうが好きです。": "831a25b9aa6eff5d_1e", "どちらも好きです！": "b82f61408cbb9554_1b", "季節の中でいつが一番好きですか？": "2d6dcd84590f4925_30", "秋が一番好きです。": "81ad4306788fcff5_1b", "朝と夜とどちらが好きですか？": "607d228ac9262f16_2a", "ひらがなとカタカナとどちらのほうが難しいですか？": "8257c807ec740cc3_48", "一週間の中で何曜日が一番好きですか？": "80b14854050dcff7_36", "コーヒーと紅茶とどちらが好きですか？": "480c9d3de0370efa_36", "車と電車とどちらのほうが便利ですか？": "2b3b78dae18fc945_36", "お休みの日、何が一番楽しいですか？": "07b854a527ed26f7_33", "海と山とどちらが好きですか？": "cd002f19d618bbc1_2a", "果物の中で何が一番好きですか？": "12d0019aa3df7d83_2d", "東京と京都とどちらへ行きたいですか？": "11cef3b562cf7e06_36", "ラーメンとすしとどちらのほうが好きですか？": "de0db68e473f7820_3f", "日本の食べ物の中で何が一番好きですか？": "db321fcd62dcb4ed_39", "ユイさんは夏と冬とどちらが好きですか？": "27c9deb238f975c6_39", "冬のほうが好きです。夏はとても暑いですからね。": "ba7a4580d06d90c0_45", "そうですね！一年の中でいつが一番好きですか？": "3978c4c5a60176d8_42", "やっぱり春が一番好きです！桜がきれいですよ。": "153b639a1969d849_42"};
+const SPK_I18N = { "ハルト": "Haruto", "ユイ": "Yui", "リク": "Riku", "メイ": "Mei", "ソウタ": "Sota", "アオイ": "Aoi", "カエデ": "Kaede", "スタッフ": "Staff", "店員": "Staff", "先生": "Teacher", "薬剤師": "Pharmacist", "医師": "Doctor", "医者": "Doctor", "先輩": "Senpai", "部長": "Manager" };
 
 const urlParams = new URLSearchParams(window.location.search);
 const urlPersona = urlParams.get('persona');
@@ -1891,7 +1891,7 @@ function initWbCanvas() {
   window.addEventListener('blur', () => endStroke());
 }
 
-/* ===== テキスト直接書き込みペン（確定：パレット1の4色［黄・黒なし］＋Undo/Redo・太さ切替・生徒別/課別/Step別100%完全分離） ===== */
+/* ===== テキスト直接書き込みペン（確定：パレット1の4色［黄・黒なし］＋Undo/Redo・太さ切替・生徒別/レッスン別/Step別100%完全分離） ===== */
 const PAGE_PEN_STORAGE_PREFIX = 'haku_stage_pen_v1__';
 let penTool = 'pen', penColor = '#D64F72', penSize = 3.5, penReady = false;
 let penUndoStack = [], penRedoStack = [];
@@ -2023,7 +2023,7 @@ function savePenScopeData(scopeInfo) {
     }
     const payloadObj = { v: 1, scope: info.key, updatedAt: Date.now(), steps: stepsObj };
     let serialized = JSON.stringify(payloadObj);
-    // 1課90KB上限で軽量保護（localStorage圧迫防止）
+    // 1レッスン90KB上限で軽量保護（localStorage圧迫防止）
     while (serialized.length > 90000 && Array.isArray(stepsObj[String(curStep)]) && stepsObj[String(curStep)].length > 1) {
       stepsObj[String(curStep)].shift();
       serialized = JSON.stringify(payloadObj);
@@ -2043,7 +2043,7 @@ function updatePenScopeBadge(info) {
   if (!badge) return;
   const sc = info || getPagePenScopeInfo();
   badge.textContent = sc.label;
-  badge.title = sc.label + ' — この書き込みは現在の生徒・課・ステップ専用に分離されており、他の生徒のテキストには一切表示されません';
+  badge.title = sc.label + ' — この書き込みは現在の生徒・レッスン・ステップ専用に分離されており、他の生徒のテキストには一切表示されません';
 }
 
 function updatePenHistBtns() {
@@ -2784,7 +2784,7 @@ function renderLessonHomeworkBox() {
   let teacherBarHtml = '';
   if (isTeacher) {
     if (!sid) {
-      teacherBarHtml = `<div class="hw-teacher-bar"><span>👩‍🏫 生徒を選択すると、この課を「今回の宿題」に設定＆提出確認できます。</span></div>`;
+      teacherBarHtml = `<div class="hw-teacher-bar"><span>👩‍🏫 生徒を選択すると、このレッスンを「今回の宿題」に設定＆提出確認できます。</span></div>`;
     } else {
       const scoreTag = (rec && rec.quizScore !== null && rec.quizScore !== undefined && rec.quizTotal)
         ? ` ｜ Part A: <strong>${rec.quizScore}/${rec.quizTotal}</strong>` : '';
@@ -2794,7 +2794,7 @@ function renderLessonHomeworkBox() {
           <span>👩‍🏫 対象生徒：<strong>${escHwHtml(st.name)} (${escHwHtml(sid)})</strong>${scoreTag}${aloudTag}</span>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button type="button" id="btn-assign-this-hw" class="hw-btn-sub" onclick="assignThisLessonHomework()">
-              ${isAssignedCurrent ? '✅ 今回の宿題に設定中' : '📌 この課を「今回の宿題」に設定'}
+              ${isAssignedCurrent ? '✅ 今回の宿題に設定中' : '📌 このレッスンを「今回の宿題」に設定'}
             </button>
           </div>
         </div>`;
