@@ -472,7 +472,7 @@
 
       <!-- Quick Action: Teacher Dashboard & Student Manager (先生ログイン時のみ表示・生徒はホームのログインを自動引き継ぎ) -->
       <button id="userBtn" class="hidden w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-emerald-400/25 hover:bg-emerald-400/40 border border-emerald-300/60 text-emerald-100 items-center justify-center transition active:scale-95" title="先生ダッシュボード・生徒管理">
-        <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+        <i data-lucide="settings" class="w-4 h-4"></i>
       </button>
     </div>
   </header>
@@ -591,16 +591,30 @@
           </div>
         </div>
 
-        <!-- Unified Compact Progress & Direction Bar (Replaces redundant 3-deck pill & toolbar rows) -->
-        <div class="flex items-center gap-2.5 mb-2 px-1">
-          <span id="cardProgressText" class="text-xs font-extrabold text-darkNavyText tabular-nums shrink-0">1 / 50</span>
-          <div class="flex-1 bg-white/80 rounded-full h-1.5 overflow-hidden shadow-inner border border-softBorder/50">
-            <div id="cardProgressBar" class="bg-gradient-to-r from-deepNavy to-coralPink h-full rounded-full transition-all duration-300" style="width: 0%;"></div>
+        <!-- Compact Direction & Language Bar (1/2310・進捗バー非表示、裏表切り替え＋言語選択プルダウンをスッキリ配置) -->
+        <div class="flex items-center justify-end gap-2 mb-2 px-1">
+          <span id="cardProgressText" class="hidden" aria-hidden="true">1 / 50</span>
+          <div class="hidden" aria-hidden="true">
+            <div id="cardProgressBar" style="width: 0%;"></div>
           </div>
           <button id="btnToggleReverse" class="shrink-0 flex items-center space-x-1 px-2.5 py-1 rounded-full border border-softBorder bg-white text-slate-700 font-bold hover:border-deepNavy transition shadow-2xs text-[11px] active:scale-95" title="表面・裏面の言語を切り替え">
             <i data-lucide="arrow-left-right" class="w-3 h-3 text-deepNavy"></i>
             <span id="reverseModeLabel">英 ⇄ 日</span>
           </button>
+          <select id="cardLangSelect" title="言語選択 (12言語対応)" aria-label="言語選択" class="shrink-0 px-2.5 py-1 rounded-full border border-softBorder bg-white text-slate-700 font-bold hover:border-deepNavy transition shadow-2xs text-[11px] focus:outline-none focus:ring-1 focus:ring-deepNavy cursor-pointer max-w-[132px]">
+            <option value="en">🌐 EN</option>
+            <option value="id">Indonesia</option>
+            <option value="ko">한국어</option>
+            <option value="zh_HK">廣東話</option>
+            <option value="es">Español</option>
+            <option value="th">ภาษาไทย</option>
+            <option value="zh_CN">简体中文</option>
+            <option value="zh_TW">繁體中文</option>
+            <option value="de">Deutsch</option>
+            <option value="ja">日本語</option>
+            <option value="fr">Français</option>
+            <option value="vi">Tiếng Việt</option>
+          </select>
         </div>
 
         <!-- 3D FLIP CARD CONTAINER -->
@@ -1657,19 +1671,19 @@
   <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js" defer></script>
 
   <!-- Core Flashcard Scripts (Parallel high-priority download + ordered execution via defer for instant startup) -->
-  <script src="database/r2_tts_manifest.js?v=20261208_1755" defer fetchpriority="high"></script>
-  <script src="database/modern_slang_data.js?v=20261208_1755" defer fetchpriority="high"></script>
-  <script src="database/class_vocab_data.js?v=20261208_1755" defer fetchpriority="high"></script>
-  <script src="js/data.js?v=20261208_1755" defer fetchpriority="high"></script>
-  <script src="auth.js?v=20261208_1755" defer fetchpriority="high"></script>
-  <script src="user_progress.js?v=20261208_1755" defer fetchpriority="high"></script>
-  <script src="js/smart_dictionary.js?v=20261208_1755" defer fetchpriority="high"></script>
-  <script src="js/app.js?v=20261208_1755" defer fetchpriority="high"></script>
+  <script src="database/r2_tts_manifest.js?v=20261208_1836" defer fetchpriority="high"></script>
+  <script src="database/modern_slang_data.js?v=20261208_1836" defer fetchpriority="high"></script>
+  <script src="database/class_vocab_data.js?v=20261208_1836" defer fetchpriority="high"></script>
+  <script src="js/data.js?v=20261208_1836" defer fetchpriority="high"></script>
+  <script src="auth.js?v=20261208_1836" defer fetchpriority="high"></script>
+  <script src="user_progress.js?v=20261208_1836" defer fetchpriority="high"></script>
+  <script src="js/smart_dictionary.js?v=20261208_1836" defer fetchpriority="high"></script>
+  <script src="js/app.js?v=20261208_1836" defer fetchpriority="high"></script>
 
   <!-- Heavy Auxiliary Databases (~25.7MB total: loaded asynchronously at low priority in background so flashcards open immediately without blocking) -->
-  <script src="database/jlpt_vocab_all.js?v=20261208_1755" async fetchpriority="low" onload="if(typeof window.__onJlptVocabLoaded==='function')window.__onJlptVocabLoaded();"></script>
-  <script src="database/dict_examples_map.js?v=20261208_1755" async fetchpriority="low"></script>
-  <script src="database/dictionary_data.js?v=20261208_1755" async fetchpriority="low"></script>
+  <script src="database/jlpt_vocab_all.js?v=20261208_1836" async fetchpriority="low" onload="if(typeof window.__onJlptVocabLoaded==='function')window.__onJlptVocabLoaded();"></script>
+  <script src="database/dict_examples_map.js?v=20261208_1836" async fetchpriority="low"></script>
+  <script src="database/dictionary_data.js?v=20261208_1836" async fetchpriority="low"></script>
   <script>
     if (window.lucide) {
       lucide.createIcons();

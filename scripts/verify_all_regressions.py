@@ -586,6 +586,27 @@ window.addEventListener('load', function() {
       var frEl = document.getElementById('frontReading');
       var jpProbe = (bwEl && bwEl.textContent.trim()) ? bwEl.textContent.trim() : ((frEl && frEl.textContent.trim()) ? frEl.textContent.trim().replace(/^[（\(\[【](.*?)[）\)\]】]$/, '$1').split(/[/／・]/)[0].trim() : out.details.frontWord);
       out.details.r2SampleUrl = (typeof window.getR2OfficialTtsUrl === 'function' && jpProbe) ? (window.getR2OfficialTtsUrl(jpProbe) || window.getR2OfficialTtsUrl(out.details.frontWord)) : null;
+
+      // G64: Progress counter/bar hidden, inline language selector synced, top-right admin icon is settings
+      var ptEl = document.getElementById('cardProgressText');
+      var pbEl = document.getElementById('cardProgressBar');
+      out.details.progressTextHidden = !!(ptEl && window.getComputedStyle(ptEl).display === 'none');
+      out.details.progressBarHidden = !!(pbEl && pbEl.parentElement && window.getComputedStyle(pbEl.parentElement).display === 'none');
+      var cardLangEl = document.getElementById('cardLangSelect');
+      var drawerLangEl = document.getElementById('drawerLangSelect');
+      out.details.cardLangSelectExists = !!(cardLangEl && cardLangEl.options && cardLangEl.options.length === 12);
+      if (cardLangEl) {
+        var prevLangVal = cardLangEl.value;
+        cardLangEl.value = 'ko';
+        cardLangEl.dispatchEvent(new Event('change', { bubbles: true }));
+        var revLblEl = document.getElementById('reverseModeLabel');
+        out.details.cardLangSyncedKo = !!(drawerLangEl && drawerLangEl.value === 'ko');
+        out.details.cardLangReverseKo = !!(revLblEl && revLblEl.textContent.indexOf('한국어') >= 0);
+        cardLangEl.value = prevLangVal || 'en';
+        cardLangEl.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+      var uBtn = document.getElementById('userBtn');
+      out.details.adminIconIsSettings = !!(uBtn && (uBtn.querySelector('[data-lucide="settings"]') || uBtn.querySelector('svg.lucide-settings')));
     } catch (ex) {
       out.errors.push('E2E exception: ' + String(ex));
     }
@@ -973,6 +994,7 @@ window.addEventListener('load', function() {
         _g9_e2e_di = None
         _g10_e2e_td = None
         _g10_e2e_err = None
+        _g64_idx_details = {}
         try:
             # 1. index.html live browser E2E
             idx_res, idx_err = run_chrome_e2e('index.html')
@@ -980,6 +1002,7 @@ window.addEventListener('load', function() {
                 fail("F1: 実Chromeブラウザ起動・描画テスト (index.html)", idx_err)
             else:
                 d = idx_res.get('details', {})
+                _g64_idx_details = d
                 errs = idx_res.get('errors', [])
                 e2e_probs = []
                 if errs:
@@ -2036,8 +2059,8 @@ window.addEventListener('load', function() {
     for _removed_gtb in ('ハク先生ログイン維持中', '授業・確認する生徒：', 'id="gtb-toggle-preview-btn"'):
         if _removed_gtb in _auth_txt31:
             g31_issues.append(f"auth.js の先生バーに廃止済みの冗長UI '{_removed_gtb}' が残存しています")
-    if 'id="userBtn"' not in index_html or 'data-lucide="layout-dashboard"' not in index_html:
-        g31_issues.append("index.html の右上 #userBtn が先生ダッシュボードアイコン(layout-dashboard)になっていません")
+    if 'id="userBtn"' not in index_html or 'data-lucide="settings"' not in index_html:
+        g31_issues.append("index.html の右上 #userBtn が先生管理歯車アイコン(settings)になっていません")
     if 'id="adminQuickSwitchStudent"' not in index_html:
         g31_issues.append("index.html の先生管理画面(#viewAdmin)に生徒クイック選択(#adminQuickSwitchStudent)が欠落しています")
     if 'let isReverseMode = true;' not in app_js:
@@ -3836,6 +3859,50 @@ window.addEventListener('load', () => {
         fail("G63: 全78レッスン登場人物を日本苗字上位10(佐藤除外9名)＋定番外国人苗字10名へ統一＆みん日被り0件＋全R2音声同期 (FIX-079)", "; ".join(g63_issues[:5]))
     else:
         ok(f"G63: 全78レッスン登場人物統一(日本上位9苗字+定番外国人10苗字すべて登場・みん日/旧キャラ0件・全72レッスンR2マニフェスト100%一致) OK (FIX-079)")
+
+    # -----------------------------------------------------------------
+    # [G64] フラッシュカード進捗表示(1/2310＆進捗バー)非表示・裏表切り替え横の12言語プルダウン追加＆同期・右上管理画面アイコン歯車(settings)変更 (FIX-080)
+    # -----------------------------------------------------------------
+    g64_issues = []
+    _pub_idx64 = read_text('public/index.html')
+    _pub_appjs64 = read_text('public/js/app.js')
+    if index_html != _pub_idx64:
+        g64_issues.append("index.html と public/index.html が不一致です")
+    if app_js != _pub_appjs64:
+        g64_issues.append("js/app.js と public/js/app.js が不一致です")
+    if 'data-lucide="layout-dashboard"' in index_html:
+        g64_issues.append("index.html に旧管理画面アイコン(layout-dashboard)が残存しています")
+    if not re.search(r'id="userBtn"[^>]*>[\s\S]{0,160}data-lucide="settings"', index_html):
+        g64_issues.append("index.html の右上 #userBtn が歯車アイコン(data-lucide=\"settings\")になっていません")
+    if not re.search(r'id="cardProgressText"\s+class="hidden"', index_html):
+        g64_issues.append("index.html の #cardProgressText (1 / 2310) が非表示(class=\"hidden\")になっていません")
+    if not re.search(r'<div\s+class="hidden"[^>]*>\s*<div\s+id="cardProgressBar"', index_html):
+        g64_issues.append("index.html の #cardProgressBar コンテナが非表示(class=\"hidden\")になっていません")
+    _m_lang64 = re.search(r'id="btnToggleReverse"[\s\S]{0,450}<select\s+id="cardLangSelect"[^>]*>([\s\S]*?)</select>', index_html)
+    if not _m_lang64:
+        g64_issues.append("index.html の #btnToggleReverse 横に言語選択プルダウン(#cardLangSelect)がありません")
+    else:
+        _opts64 = re.findall(r'<option\s+value="([^"]+)">', _m_lang64.group(1))
+        _exp_opts64 = ['en', 'id', 'ko', 'zh_HK', 'es', 'th', 'zh_CN', 'zh_TW', 'de', 'ja', 'fr', 'vi']
+        if _opts64 != _exp_opts64:
+            g64_issues.append(f"#cardLangSelect の言語順が不正です (actual={_opts64})")
+    if 'handleFlashcardLanguageChange' not in app_js or "getElementById('cardLangSelect')" not in app_js:
+        g64_issues.append("js/app.js に #cardLangSelect と #drawerLangSelect の双方向同期処理がありません")
+    if '_g64_idx_details' in locals() and _g64_idx_details:
+        if not _g64_idx_details.get('progressTextHidden'):
+            g64_issues.append("実Chrome E2E: #cardProgressText が非表示になっていません")
+        if not _g64_idx_details.get('progressBarHidden'):
+            g64_issues.append("実Chrome E2E: #cardProgressBar が非表示になっていません")
+        if not _g64_idx_details.get('cardLangSelectExists'):
+            g64_issues.append("実Chrome E2E: #cardLangSelect (12言語)が描画されていません")
+        if not _g64_idx_details.get('cardLangSyncedKo') or not _g64_idx_details.get('cardLangReverseKo'):
+            g64_issues.append(f"実Chrome E2E: #cardLangSelect 変更時の同期/裏表ラベル連動に失敗 ({_g64_idx_details})")
+        if not _g64_idx_details.get('adminIconIsSettings'):
+            g64_issues.append("実Chrome E2E: #userBtn のアイコンが settings になっていません")
+    if g64_issues:
+        fail("G64: フラッシュカード1/2310＆進捗バー非表示・裏表横12言語プルダウン追加＆同期・右上管理画面歯車アイコン変更 (FIX-080)", "; ".join(g64_issues[:5]))
+    else:
+        ok("G64: フラッシュカード1/2310＆進捗バー非表示・裏表切り替え横の12言語プルダウン(#cardLangSelect)＆ドロワー完全同期・右上管理画面歯車アイコン(settings)＋実Chrome E2E OK (FIX-080)")
 
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)

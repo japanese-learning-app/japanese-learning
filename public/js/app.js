@@ -6305,6 +6305,10 @@
   // When 'ja' is selected, UI chrome adapts to Japanese. For all other languages, English is preserved.
   function applyUiLanguage(lang) {
     const isJa = (lang === 'ja');
+    const syncDrawerLangSel = document.getElementById('drawerLangSelect');
+    if (syncDrawerLangSel && syncDrawerLangSel.value !== lang) syncDrawerLangSel.value = lang;
+    const syncCardLangSel = document.getElementById('cardLangSelect');
+    if (syncCardLangSel && syncCardLangSel.value !== lang) syncCardLangSel.value = lang;
     loadFlashcardLangPack(lang);
     if (lang && lang !== 'en' && lang !== 'ja') {
       loadJlptTabLangPack(currentJlptLevel || 'N5', lang);
@@ -6677,7 +6681,7 @@
   // --- Data Loading & Persistence ---
   function initData() {
     // Master data version check to ensure newly added cards & furigana updates are immediately visible
-    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261208_1755';
+    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261208_1836';
     const savedVersion = localStorage.getItem('haku_vocab_version');
 
     // 🛡️ Active Auto-Heal: Purge/clean any cards in localStorage where meaning was polluted with "vs" distinction
@@ -8451,6 +8455,8 @@
       currentLang = student.lang || 'en';
       const drawerLangSelect = document.getElementById('drawerLangSelect');
       if (drawerLangSelect) drawerLangSelect.value = currentLang;
+      const cardLangSelect = document.getElementById('cardLangSelect');
+      if (cardLangSelect) cardLangSelect.value = currentLang;
 
       if (!isTeacher && !fromExternalSync) {
         showToast(`Logged in as ${student.name}`);
@@ -11097,7 +11103,8 @@
     cardEl.classList.remove('rotate-y-180');
 
     if (!activeDeck || activeDeck.length === 0) {
-      document.getElementById('cardProgressText').textContent = '0 / 0';
+      const progressTextEl0 = document.getElementById('cardProgressText');
+      if (progressTextEl0) progressTextEl0.textContent = '0 / 0';
       document.getElementById('frontWord').textContent = 'カードがありません';
       document.getElementById('frontReading').textContent = '';
       document.getElementById('frontCategoryBadge').textContent = '空';
@@ -11109,7 +11116,8 @@
     if (currentIndex < 0) currentIndex = 0;
 
     const card = activeDeck[currentIndex];
-    document.getElementById('cardProgressText').textContent = `${currentIndex + 1} / ${activeDeck.length}`;
+    const progressTextEl = document.getElementById('cardProgressText');
+    if (progressTextEl) progressTextEl.textContent = `${currentIndex + 1} / ${activeDeck.length}`;
     const cardProgressBar = document.getElementById('cardProgressBar');
     if (cardProgressBar && activeDeck.length > 0) {
       const pct = Math.round(((currentIndex + 1) / activeDeck.length) * 100);
@@ -14121,17 +14129,25 @@
       });
     }
 
-    // Language selector in Drawer (母国語設定)
+    // Language selectors in Drawer & Card Toolbar (母国語設定 — 両プルダウンを完全同期)
     const drawerLangSelect = document.getElementById('drawerLangSelect');
+    const cardLangSelect = document.getElementById('cardLangSelect');
+    const handleFlashcardLanguageChange = (newLang) => {
+      if (!newLang) return;
+      currentLang = newLang;
+      if (drawerLangSelect && drawerLangSelect.value !== newLang) drawerLangSelect.value = newLang;
+      if (cardLangSelect && cardLangSelect.value !== newLang) cardLangSelect.value = newLang;
+      applyUiLanguage(currentLang);
+      renderCurrentCard();
+      renderSidebarContent();
+      loadFlashcardLangPack(currentLang);
+      showToast(currentLang === 'ja' ? '母国語を日本語に設定しました' : 'Native language updated');
+    };
     if (drawerLangSelect) {
-      drawerLangSelect.addEventListener('change', (e) => {
-        currentLang = e.target.value;
-        applyUiLanguage(currentLang);
-        renderCurrentCard();
-        renderSidebarContent();
-        loadFlashcardLangPack(currentLang);
-        showToast(currentLang === 'ja' ? '母国語を日本語に設定しました' : 'Native language updated');
-      });
+      drawerLangSelect.addEventListener('change', (e) => handleFlashcardLanguageChange(e.target.value));
+    }
+    if (cardLangSelect) {
+      cardLangSelect.addEventListener('change', (e) => handleFlashcardLanguageChange(e.target.value));
     }
 
     // Deck toggle: Shared vs Student Dedicated vs JLPT

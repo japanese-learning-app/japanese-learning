@@ -1,7 +1,7 @@
 {
   "version": "2026-12-08",
-  "min_protected_fixes": 79,
-  "min_regression_checks": 92,
+  "min_protected_fixes": 80,
+  "min_regression_checks": 93,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -478,6 +478,12 @@
       "category": "全78レッスン登場人物を日本苗字ランキング上位10(みん日「佐藤」除外9名)＋世界定番外国人苗字10名(みん日完全非重複)へ統一＆全R2音声同期",
       "requirement": "全78レッスン(00_Pre-Stage〜14_Stage14)の登場人物を日本の苗字多いランキング上位10位のうちみんなの日本語公式登場人物『佐藤』を除く9名(鈴木・高橋・田中・伊藤・渡辺・山本・中村・小林・加藤)と、みんなの日本語・げんき等と一切被らない世界定番外国人苗字10名(ブラウン・テイラー・ウィルソン・デイビス・クラーク・ホワイト・マーティン・ガルシア・パク・リン)へ統一し、みん日登場人物名・旧ファーストネームの残存を0件、かつ全72再生成レッスンのR2_AUDIO_MAP全ハッシュが公式Neural2 R2マニフェストに100%登録済みであることを永久保護すること",
       "automated_check": "verify_all_regressions.py:G63"
+    },
+    {
+      "id": "FIX-080",
+      "category": "フラッシュカード進捗(1/2310＆進捗バー)非表示・裏表切り替え横の12言語プルダウン新設＆同期・右上管理画面アイコン歯車(settings)変更",
+      "requirement": "①index.html(+public/index.html)のフラッシュカード上部の進捗数字(#cardProgressText)および細い進捗バー(#cardProgressBar)を非表示(hidden)にしてスッキリさせること。②裏表切り替えボタン(#btnToggleReverse)のすぐ横に12言語プルダウン(#cardLangSelect：英語先頭＋日本語発音あいうえお順)を新設し、js/app.js(+public/js/app.js)でメニュー内プルダウン(#drawerLangSelect)・カード表示・裏表ラベルと双方向完全同期させること。③右上の先生管理画面ボタン(#userBtn)のアイコンを旧4四角(layout-dashboard)から歯車(settings)へ変更し、実Chrome E2Eで全挙動を保証すること",
+      "automated_check": "verify_all_regressions.py:G64"
     }
   ]
 }
