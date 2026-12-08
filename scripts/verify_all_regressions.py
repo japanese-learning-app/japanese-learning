@@ -4219,6 +4219,26 @@ window.addEventListener('load', () => {
         ok("G74: 全21画面(+public/) テキスト選択ツールバーをB1デザイン(白背景・線アイコンSVG・辞書#283655・翻訳#1995AD・保存#B8596E)へ完全統一＆旧デザイン残存0件 OK (FIX-090)")
 
     # -----------------------------------------------------------------
+    # [G75] JLPT N1〜N5単語FCの案A(通常FC同一デザイン)統一・道場バナー撤去・ランダム実力テスト欄スリム化 (FIX-091)
+    # -----------------------------------------------------------------
+    g75_issues = []
+    for _lv75 in ('n1', 'n2', 'n3', 'n4', 'n5'):
+        _r75 = read_text(f'jlpt_{_lv75}_vocab_cards.html')
+        _p75 = read_text(f'public/jlpt_{_lv75}_vocab_cards.html')
+        if _r75 != _p75:
+            g75_issues.append(f"jlpt_{_lv75}_vocab_cards.html と public/ が不一致です")
+        for _req75 in ("deepNavy: '#283655'", "background-color: #F1F1F2;", "fc-card-front-plan-a", "startRandomTest(10)", "startRandomTest(30)", "startRandomTest(50)"):
+            if _req75 not in _r75:
+                g75_issues.append(f"jlpt_{_lv75}_vocab_cards.html に案A必須要素 '{_req75}' が欠落しています")
+        for _forb75 in ('問道場へ', '実戦穴埋め問題に挑戦する', 'スピード判定', 'background-color: #FAF1F3', 'linear-gradient(135deg, #1995AD'):
+            if _forb75 in _r75:
+                g75_issues.append(f"jlpt_{_lv75}_vocab_cards.html に撤去済み要素 '{_forb75}' が残存しています")
+    if g75_issues:
+        fail("G75: JLPT N1〜N5単語FC 案A統一・道場撤去・テスト欄スリム化 (FIX-091)", "; ".join(g75_issues[:5]))
+    else:
+        ok("G75: JLPT N1〜N5全5画面(+public/) 通常FC同一案A(インディゴ#283655×ペリウィンクル#EEF2F8)統一・道場バナー完全撤去・ランダム実力テスト1行スリム化 OK (FIX-091)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------
