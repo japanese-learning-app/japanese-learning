@@ -1,7 +1,7 @@
 {
   "version": "2026-12-08",
-  "min_protected_fixes": 81,
-  "min_regression_checks": 94,
+  "min_protected_fixes": 82,
+  "min_regression_checks": 95,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -490,6 +490,12 @@
       "category": "app.html 実践タブ＆サイドバーの「AIと会話特訓」を準備中・押下不可化",
       "requirement": "app.html(+public/app.html ＆ 📱_日本語学習アプリ.html)の実践タブ内「AIと会話特訓」カード(#dp-card-ai-conversation)およびサイドバー項目(#sidebar-item-ai-conversation)から openModal('conversation') と「人気機能」ピル・矢印を撤去し、他の準備中カードと同じ dp-coming-soon・aria-disabled=\"true\"・『準備中』バッジ(.dp-cs-badge)・pointer-events:none に統一して押下不可とすること",
       "automated_check": "verify_all_regressions.py:G65"
+    },
+    {
+      "id": "FIX-082",
+      "category": "textbooks.html Flashcards列の数字囲み色撤去＆→ボタンの水色化(#E6F2FA)",
+      "requirement": "textbooks.html(+public/textbooks.html)のFlashcards列において、数字(.fc-jump-link.fc-num-pill)を囲んでいた背景色・枠線を撤去してプレーン表示(background:transparent / border:none)とし、→ボタン(.fc-go-btn)の囲み色を元の水色(background:#E6F2FA / border:1px solid #CBE3F4 / color:#1E4E79)へ変更すること",
+      "automated_check": "verify_all_regressions.py:G66"
     }
   ]
 }

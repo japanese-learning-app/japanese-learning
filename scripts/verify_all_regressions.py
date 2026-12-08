@@ -3942,6 +3942,36 @@ window.addEventListener('load', () => {
         ok("G65: 実践タブ＆サイドバーの「AIと会話特訓」を『準備中』押下不可(dp-coming-soon / aria-disabled / pointer-events:none)へ統一＆public/ミラー同期＋実Chrome E2E OK (FIX-081)")
 
     # -----------------------------------------------------------------
+    # [G66] textbooks.html Flashcards列の数字無枠・背景透明化＆→ボタンを水色ピル(#E6F2FA / #CBE3F4 / #1E4E79)へ変更 (FIX-082)
+    # -----------------------------------------------------------------
+    g66_issues = []
+    _tb66 = read_text('textbooks.html')
+    _pub_tb66 = read_text('public/textbooks.html')
+    if _tb66 != _pub_tb66:
+        g66_issues.append("textbooks.html と public/textbooks.html が不一致です")
+    _m_num66 = re.search(r'\.fc-jump-link\.fc-num-pill\s*\{([^}]*)\}', _tb66)
+    _m_go66 = re.search(r'\.fc-go-btn\s*\{([^}]*)\}', _tb66)
+    if not _m_num66:
+        g66_issues.append("textbooks.html に .fc-jump-link.fc-num-pill CSS定義が見つかりません")
+    else:
+        _num_css = _m_num66.group(1)
+        if 'background: transparent;' not in _num_css or 'border: none;' not in _num_css:
+            g66_issues.append(".fc-jump-link.fc-num-pill が無枠・背景透明(background: transparent; border: none;)になっていません")
+        if '#E6F2FA' in _num_css or '#CBE3F4' in _num_css:
+            g66_issues.append(".fc-jump-link.fc-num-pill に旧水色囲み色が残存しています")
+    if not _m_go66:
+        g66_issues.append("textbooks.html に .fc-go-btn CSS定義が見つかりません")
+    else:
+        _go_css = _m_go66.group(1)
+        for _tok66 in ('background: #E6F2FA;', 'border: 1px solid #CBE3F4;', 'color: #1E4E79;'):
+            if _tok66 not in _go_css:
+                g66_issues.append(f".fc-go-btn に水色スタイル '{_tok66}' が欠落しています")
+    if g66_issues:
+        fail("G66: textbooks.html Flashcards数字無枠透明化＆→ボタン水色ピル化(#E6F2FA) (FIX-082)", "; ".join(g66_issues[:5]))
+    else:
+        ok("G66: textbooks.html(+public/) Flashcards列の数字ピル色撤去(transparent/border:none)＆→ボタンを水色(#E6F2FA/#CBE3F4/#1E4E79)へ変更確認 OK (FIX-082)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

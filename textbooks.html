@@ -744,12 +744,12 @@
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 4px;
+      gap: 8px;
     }
     .fc-range {
       display: inline-flex;
       align-items: center;
-      gap: 3px;
+      gap: 2px;
     }
     .fc-range-sep {
       color: #94A3B8;
@@ -760,23 +760,20 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 28px;
-      padding: 1px 8px;
-      border-radius: 999px;
-      background: #E6F2FA;
+      padding: 0 1px;
+      background: transparent;
       color: #1E4E79;
-      font-size: 0.74rem;
+      font-size: 0.78rem;
       font-weight: 800;
       line-height: 1.45;
       text-decoration: none;
-      border: 1px solid #CBE3F4;
-      transition: background 0.15s, color 0.15s, border-color 0.15s;
+      border: none;
+      transition: color 0.15s;
       cursor: pointer;
     }
     .fc-jump-link.fc-num-pill:hover {
-      background: var(--primary);
-      color: #FFFFFF;
-      border-color: var(--primary);
+      color: var(--primary);
+      text-decoration: underline;
     }
     .fc-label-row {
       display: inline-flex;
@@ -794,13 +791,13 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 0 6px;
-      height: 19px;
+      padding: 0 8px;
+      height: 20px;
       border-radius: 999px;
-      border: 1px solid #CBD5E1;
-      background: #FFFFFF;
-      color: #475569;
-      font-size: 0.72rem;
+      border: 1px solid #CBE3F4;
+      background: #E6F2FA;
+      color: #1E4E79;
+      font-size: 0.74rem;
       font-weight: 800;
       line-height: 1;
       text-decoration: none;
