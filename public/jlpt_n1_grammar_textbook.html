@@ -44,7 +44,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
       font-family: var(--app-font);
-      background-color: var(--sakura-pink-bg);
+      background-color: #F1F1F2;
       color: var(--text-primary);
       line-height: 1.7;
       min-height: 100vh;
@@ -64,50 +64,102 @@
     }
     body.hide-furigana ruby rt { display: none !important; }
 
-    /* Layout */
+    /* Layout (Ultra-Clean Minimal Header matching Plan A Flashcards) */
     .app-header {
       background: #FFFFFF;
-      border-bottom: 1.5px solid var(--sakura-pink-border);
+      border-bottom: 1px solid #D9DFEA;
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 2px 12px rgba(184, 89, 110, 0.04);
+      box-shadow: 0 1px 2px rgba(30, 31, 38, 0.03);
     }
     .header-inner {
       max-width: 1440px;
       margin: 0 auto;
-      padding: 10px 20px;
+      height: 58px;
+      padding: 0 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
     }
-    .header-left { display: flex; align-items: center; gap: 12px; }
+    .header-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
     .header-title-box h1 {
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 800;
-      color: var(--sakura-pink-deep);
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      color: #1E1F26;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .header-title-box p { font-size: 0.75rem; color: var(--text-muted); }
 
     .header-nav-btn {
-      padding: 7px 12px;
+      height: 36px;
+      padding: 0 13px;
       border-radius: 10px;
-      border: 1px solid var(--sakura-pink-border);
-      background: var(--sakura-pink-soft);
-      color: var(--sakura-pink-deep);
+      border: 1px solid #D9DFEA;
+      background: #FFFFFF;
+      color: #1E1F26;
       font-size: 12.5px;
       font-weight: 700;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      transition: all 0.2s;
+      gap: 5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
     }
-    .header-nav-btn:hover { background: #FFFFFF; border-color: var(--sakura-pink-deep); }
+    .header-nav-btn:hover { background: #EEF2F8; border-color: #283655; color: #283655; }
+
+    .furigana-toggle-btn {
+      height: 36px;
+      padding: 0 10px 0 12px;
+      border-radius: 10px;
+      border: 1px solid #D9DFEA;
+      background: #F5F7FA;
+      color: #1E1F26;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+    .furigana-toggle-btn:hover { border-color: #C0CCE0; background: #EEF2F8; }
+    .furigana-switch-track {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      width: 36px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #CBD5E1;
+      transition: background-color 0.2s ease;
+      flex-shrink: 0;
+    }
+    .furigana-toggle-btn.is-on .furigana-switch-track {
+      background: #283655;
+    }
+    .furigana-switch-thumb {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 1px 3px rgba(30, 31, 38, 0.22);
+      transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .furigana-toggle-btn.is-on .furigana-switch-thumb {
+      transform: translateX(16px);
+    }
 
     .main-layout {
       max-width: 1440px;
@@ -336,9 +388,9 @@
     .comp-badge.both { background: #FEF3C7; color: #92400E; }
     .comp-badge.neutral { background: #E0E7FF; color: #3730A3; }
 
-    /* Mini Quizzes (Sakura Pink Box) */
+    /* Mini Quizzes (Clean White Box + Pink Border) */
     .mini-quiz-box {
-      background: var(--sakura-pink-soft);
+      background: #FFFFFF;
       border: 1.5px solid var(--sakura-pink-border);
       border-radius: 18px;
       padding: 24px;
@@ -433,15 +485,16 @@
   <header class="app-header">
     <div class="header-inner">
       <div class="header-left">
-        <a href="jlpt_practice.html?method=grammar_tb" class="header-nav-btn">← 総合道場へ</a>
+        <a href="jlpt_practice.html?method=grammar_tb" class="header-nav-btn">← 戻る</a>
         <div class="header-title-box">
-          <h1>📖 JLPT N1 文法マスターテキスト</h1>
-          <p>全127項目 完全網羅・理解度ミニ演習付き</p>
+          <h1>JLPT N1 文法マスターテキスト</h1>
         </div>
       </div>
-      <div style="display:flex; align-items:center; gap:10px;">
-        <button id="furiganaToggle" class="header-nav-btn" onclick="toggleFurigana()">ふりがな: ON</button>
-        <a href="jlpt_n1_grammar_quiz.html" class="header-nav-btn" style="background:var(--primary-blue); color:white; border-color:var(--primary-blue);">📝 演習道場へ →</a>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <button id="furiganaToggle" type="button" class="furigana-toggle-btn is-on" role="switch" aria-checked="true" onclick="toggleFurigana()">
+          <span>ふりがな</span>
+          <span class="furigana-switch-track"><span class="furigana-switch-thumb"></span></span>
+        </button>
       </div>
     </div>
   </header>
@@ -834,7 +887,11 @@
     function toggleFurigana() {
       document.body.classList.toggle('hide-furigana');
       const isHidden = document.body.classList.contains('hide-furigana');
-      document.getElementById('furiganaToggle').textContent = isHidden ? 'ふりがな: OFF' : 'ふりがな: ON';
+      const btn = document.getElementById('furiganaToggle');
+      if (btn) {
+        btn.classList.toggle('is-on', !isHidden);
+        btn.setAttribute('aria-checked', isHidden ? 'false' : 'true');
+      }
     }
 
     function setFilter(filter) {

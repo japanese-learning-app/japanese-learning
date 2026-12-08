@@ -1,7 +1,7 @@
 {
   "version": "2026-12-09",
-  "min_protected_fixes": 91,
-  "min_regression_checks": 104,
+  "min_protected_fixes": 92,
+  "min_regression_checks": 105,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -550,6 +550,12 @@
       "category": "JLPT N1〜N5単語フラッシュカードを通常FC同一の案A(インディゴ×ペリウィンクル)へ統一・道場バナー撤去・ランダム実力テスト欄スリム化",
       "requirement": "①jlpt_n1〜n5_vocab_cards.html(+public/)の5画面すべてを通常フラッシュカード(index.html)と同一の案Aデザイン(#283655インディゴ/#EEF2F8ペリウィンクル/#F1F1F2背景/白ヘッダー/上部5pxインディゴバー.fc-card-front-plan-a/同一ボトム4ボタン)へ完全統一すること。②不要な「〜問道場へ」誘導バナーを完全撤去すること。③ランダム実力テスト欄(#randomTestBar)からグラデーション・説明文・スピード判定バッジ・絵文字を撤去し、1行のクリーンな白バー([範囲切替]＋10問/30問/50問)へスリム化すること",
       "automated_check": "verify_all_regressions.py:G75"
+    },
+    {
+      "id": "FIX-092",
+      "category": "JLPT N1〜N5文法マスターテキストの背景ピンク除去＆ヘッダー極限シンプル化（戻る・絵文字＆サブ文なしタイトル・シンプルふりがなトグル・演習道場ボタン撤去）",
+      "requirement": "①jlpt_n1〜n5_grammar_textbook.html(+public/)の5画面すべてで、枠線やボタンのピンクを保ちつつページ背景(body)を#F1F1F2・ミニ演習大枠(.mini-quiz-box)の背景を#FFFFFFへ変更し、背景ピンクを除去すること。②ヘッダーを案Aと同一のシンプル白ヘッダー(#FFFFFF / 下線#D9DFEA)にし、左上を『← 戻る』のみ、タイトルを絵文字＆サブタイトルなしの『JLPT N1〜N5 文法マスターテキスト』のみ、右上の『📝 演習道場へ →』ボタンを撤去してシンプルなフラットふりがなトグルスイッチ(.furigana-toggle-btn)のみ配置すること",
+      "automated_check": "verify_all_regressions.py:G76"
     }
   ]
 }

@@ -4239,6 +4239,33 @@ window.addEventListener('load', () => {
         ok("G75: JLPT N1〜N5全5画面(+public/) 通常FC同一案A(インディゴ#283655×ペリウィンクル#EEF2F8)統一・道場バナー完全撤去・ランダム実力テスト1行スリム化 OK (FIX-091)")
 
     # -----------------------------------------------------------------
+    # [G76] JLPT N1〜N5文法マスターテキストの背景ピンク除去＆ヘッダー極限シンプル化 (FIX-092)
+    # -----------------------------------------------------------------
+    g76_issues = []
+    for _lv76 in ('n1', 'n2', 'n3', 'n4', 'n5'):
+        _up76 = _lv76.upper()
+        _r76 = read_text(f'jlpt_{_lv76}_grammar_textbook.html')
+        _p76 = read_text(f'public/jlpt_{_lv76}_grammar_textbook.html')
+        if _r76 != _p76:
+            g76_issues.append(f"jlpt_{_lv76}_grammar_textbook.html と public/ が不一致です")
+        for _req76 in (
+            'background-color: #F1F1F2;',
+            '.mini-quiz-box {\n      background: #FFFFFF;',
+            '>← 戻る</a>',
+            f'<h1>JLPT {_up76} 文法マスターテキスト</h1>',
+            'class="furigana-toggle-btn is-on"',
+        ):
+            if _req76 not in _r76:
+                g76_issues.append(f"jlpt_{_lv76}_grammar_textbook.html に必須要素 '{_req76}' が欠落しています")
+        for _forb76 in ('← 総合道場へ', '📝 演習道場へ', f'📖 JLPT {_up76}', '完全網羅・理解度ミニ演習付き', 'background-color: var(--sakura-pink-bg);'):
+            if _forb76 in _r76:
+                g76_issues.append(f"jlpt_{_lv76}_grammar_textbook.html に撤去済み要素 '{_forb76}' が残存しています")
+    if g76_issues:
+        fail("G76: JLPT N1〜N5文法マスターテキスト 背景ピンク除去＆ヘッダー極限シンプル化 (FIX-092)", "; ".join(g76_issues[:5]))
+    else:
+        ok("G76: JLPT N1〜N5文法マスターテキスト全5画面(+public/) 背景#F1F1F2＆大枠内白化・『← 戻る』・絵文字/サブ文なしタイトル・シンプルふりがなトグル・演習道場ボタン撤去 OK (FIX-092)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------
