@@ -1,7 +1,7 @@
 {
   "version": "2026-12-09",
-  "min_protected_fixes": 93,
-  "min_regression_checks": 106,
+  "min_protected_fixes": 94,
+  "min_regression_checks": 107,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -562,6 +562,12 @@
       "category": "語彙カードの紛らわしい全角ダッシュ区切り(—)を完全解消（もう / すでに・まだ（肯定）・同訓/自他区別19語・辞書/レッスン同期）",
       "requirement": "①js/data.js(+public/)で長音「ー」と紛らわしかった『もう—すでに (mou~sudeni)』を『もう / すでに (mou / sudeni)』へ、『まだ—肯定 (mada~shiteiru)』を『まだ（肯定）(mada)』へ修正すること。②database/class_vocab_data.js(+public/)の19語（早い—時間→早い（時間）・混ざる—自動詞→混ざる（自動詞）等）・database/dictionary_data.js(+public/)・database/dict_examples_map.js(+public/)・lessons/Stage2-Lesson4/Stage3-Lesson4/Stage6-Lesson3.html から見出し語・読み内の『—』『―』区切りを完全0件に維持すること",
       "automated_check": "verify_all_regressions.py:G77"
+    },
+    {
+      "id": "FIX-094",
+      "category": "textbooks.html ステージ帯＆ステージチップ角丸戻し(0px)・Lesson Listデフォルト表示・Lesson List時のNEXT LESSONカード常時表示",
+      "requirement": "①textbooks.html(+public/textbooks.html)でレッスンカード(.lesson-card 16px)とNEXT LESSONカード(.study-hero 16px)の角丸は維持しつつ、ステージ選択チップ(.stage-chip)とステージバナー(.stage-banner)は角のシャープなデザイン(border-radius: 0px)に戻すこと。②初期表示のデフォルトタブを Lesson List (78) (state.level = 'all' / #lt-all.active) にすること。③Lesson List (78) 表示中も最上部の NEXT LESSON カード(#study-hero)を非表示にせず常時表示すること",
+      "automated_check": "verify_all_regressions.py:G78"
     }
   ]
 }

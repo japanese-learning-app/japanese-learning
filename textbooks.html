@@ -169,7 +169,7 @@
     border-radius: 16px;
   }
   body[data-theme="navy"] .stage-banner {
-    border-radius: 16px;
+    border-radius: 0px;
     border: 1px solid #D9DFEA;
     border-left: 5px solid #283655;
   }
@@ -177,8 +177,8 @@
   body[data-theme="navy"] .lesson-card.is-next { border: 2px solid #283655; box-shadow: 0 6px 18px rgba(40, 54, 85, 0.1); }
   body[data-theme="navy"] .btn-hero-cta { border-radius: 999px; box-shadow: 0 2px 8px rgba(30, 31, 38, 0.08); }
   body[data-theme="navy"] .hero-thumb { border: 1.5px solid #D9DFEA; box-shadow: none; border-radius: 10px; }
-  body[data-theme="navy"] .sb-illust { border: 1.5px solid #D9DFEA; box-shadow: none; border-radius: 10px; }
-  body[data-theme="navy"] .stage-chip { border-radius: 10px; }
+  body[data-theme="navy"] .sb-illust { border: 1.5px solid #D9DFEA; box-shadow: none; border-radius: 8px; }
+  body[data-theme="navy"] .stage-chip { border-radius: 0px; }
   body[data-theme="navy"] .stage-chip.active { box-shadow: none; }
   body[data-theme="navy"] .syllabus-table-box { border-radius: 16px; }
   body[data-theme="navy"] .lc-status-next { border: 1px solid #DEC96F; }
@@ -1236,8 +1236,8 @@
 
   <div class="level-tabs-row">
     <div class="level-tabs">
-      <button id="lt-all" class="level-tab" onclick="setLevel('all')"></button>
-      <button id="lt-n5" class="level-tab active" onclick="setLevel('n5')"></button>
+      <button id="lt-all" class="level-tab active" onclick="setLevel('all')"></button>
+      <button id="lt-n5" class="level-tab" onclick="setLevel('n5')"></button>
       <button id="lt-n4" class="level-tab" onclick="setLevel('n4')"></button>
     </div>
     <input id="search-input" class="search-box" type="search" oninput="render()">
@@ -3848,7 +3848,7 @@ let state = {
   lang: (urlLang && UI[urlLang]) ? urlLang : ((savedLang && UI[savedLang]) ? savedLang : 'en'),
   theme: VALID_THEMES.includes(urlTheme) ? urlTheme : 'navy',
   role: 'student',
-  level: urlView === 'all' ? 'all' : 'n5',
+  level: (urlView === 'n5' || urlView === 'n4' || urlView === 'all') ? urlView : 'all',
   selectedStageId: 'Stage 1',
   persona: VALID_PERSONAS.includes(urlPersona) ? urlPersona : (VALID_PERSONAS.includes(savedPersona) ? savedPersona : 'student'),
   duration: (urlDur === '25' || urlDur === '50') ? Number(urlDur) : ((savedDur === '25' || savedDur === '50') ? Number(savedDur) : 50),
@@ -4008,7 +4008,7 @@ function setLang(l) {
 
 function setRole(r) {
   state.role = 'student';
-  document.getElementById('study-hero').classList.toggle('hidden', state.level === 'all');
+  document.getElementById('study-hero').classList.remove('hidden');
   render();
   if (state.activeLesson) renderDrawer(state.activeLesson);
 }
@@ -4018,7 +4018,7 @@ function setLevel(lv) {
   ['n5','n4','all'].forEach(k => document.getElementById('lt-'+k).classList.toggle('active', k === lv));
   if (lv === 'n5' && !STAGES.find(s => s.id === state.selectedStageId && s.level === 'n5')) state.selectedStageId = 'Stage 1';
   if (lv === 'n4' && !STAGES.find(s => s.id === state.selectedStageId && s.level === 'n4')) state.selectedStageId = 'Stage 7';
-  document.getElementById('study-hero').classList.toggle('hidden', state.role === 'teacher' || lv === 'all');
+  document.getElementById('study-hero').classList.toggle('hidden', state.role === 'teacher');
   render();
 }
 
@@ -4070,7 +4070,7 @@ function render() {
   document.getElementById('ui-hero-btn-txt').textContent = u.heroBtn;
   document.getElementById('ui-hero-btn').href = lessonHref('01_Stage1/Stage1-Lesson5.html');
   ['n5','n4','all'].forEach(k => document.getElementById('lt-'+k).classList.toggle('active', k === state.level));
-  document.getElementById('study-hero').classList.toggle('hidden', state.level === 'all');
+  document.getElementById('study-hero').classList.remove('hidden');
   document.getElementById('lt-n5').textContent = u.ltN5;
   document.getElementById('lt-n4').textContent = u.ltN4;
   document.getElementById('lt-all').textContent = u.ltAll;

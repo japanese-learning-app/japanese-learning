@@ -4152,7 +4152,6 @@ window.addEventListener('load', () => {
     for _css73 in (
         'body[data-theme="navy"] .lesson-card { border-radius: 16px; }',
         'body[data-theme="navy"] .syllabus-table-box { border-radius: 16px; }',
-        'body[data-theme="navy"] .stage-chip { border-radius: 10px; }',
     ):
         if _css73 not in _tb73:
             g73_issues.append(f"textbooks.html に角丸CSS '{_css73}' がありません")
@@ -4297,6 +4296,34 @@ window.addEventListener('load', () => {
         fail("G77: 語彙カード・辞書・レッスンの紛らわしいダッシュ区切り(—)完全解消 (FIX-093)", "; ".join(g77_issues[:5]))
     else:
         ok("G77: 語彙カード(js/data.js: もう / すでに・まだ（肯定）・class_vocab_data.js全19語)・辞書・レッスンHTMLの紛らわしいダッシュ区切り(—)0件＆public同期 OK (FIX-093)")
+
+    # -----------------------------------------------------------------
+    # [G78] textbooks.html ステージチップ＆バナー角0px維持・Lesson Listデフォルト表示・List時もNEXT LESSON常時表示 (FIX-094)
+    # -----------------------------------------------------------------
+    g78_issues = []
+    _tb78 = read_text('textbooks.html')
+    _pub_tb78 = read_text('public/textbooks.html')
+    if _tb78 != _pub_tb78:
+        g78_issues.append("textbooks.html と public/textbooks.html が不一致です")
+    for _req78 in (
+        'body[data-theme="navy"] .stage-banner {\n    border-radius: 0px;',
+        'body[data-theme="navy"] .stage-chip { border-radius: 0px; }',
+        'body[data-theme="navy"] .lesson-card { border-radius: 16px; }',
+        '<button id="lt-all" class="level-tab active" onclick="setLevel(\'all\')"></button>',
+        "level: (urlView === 'n5' || urlView === 'n4' || urlView === 'all') ? urlView : 'all',",
+    ):
+        if _req78 not in _tb78:
+            g78_issues.append(f"textbooks.html に必須設定 '{_req78}' が欠落しています")
+    for _forb78 in (
+        "classList.toggle('hidden', state.level === 'all')",
+        "lv === 'all'",
+    ):
+        if _forb78 in _tb78:
+            g78_issues.append(f"textbooks.html に Lesson List 時の NEXT LESSON 非表示コード '{_forb78}' が残存しています")
+    if g78_issues:
+        fail("G78: textbooks.html ステージ角0px・Listデフォルト・NEXT LESSON常時表示 (FIX-094)", "; ".join(g78_issues[:5]))
+    else:
+        ok("G78: textbooks.html(+public/) ステージチップ/バナー角0px・レッスンカード角丸16px・Lesson List(78)デフォルト表示・List時もNEXT LESSON(#study-hero)常時表示 OK (FIX-094)")
 
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
