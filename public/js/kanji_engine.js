@@ -423,6 +423,20 @@
       overlay.className = 'kanji-stroke-modal-overlay';
       overlay.onclick = (e) => { if (e.target === overlay) KanjiEngine.closeStrokeModal(); };
 
+      const isSavedInMylist = (typeof window !== 'undefined' && window.UserProgress && typeof window.UserProgress.isVocabSaved === 'function')
+        ? window.UserProgress.isVocabSaved(char)
+        : false;
+      const kanjiMylistPayload = {
+        word: char,
+        reading: [onStr !== '—' ? onStr : '', kunStr !== '—' ? kunStr : ''].filter(Boolean).join(' / ') || (kObj.romaji || char),
+        meaning: meanStr !== '—' ? meanStr : char,
+        level: lvlBadge,
+        exampleJa: (examples && examples[0] && examples[0].ja) ? examples[0].ja : '',
+        exampleNative: (examples && examples[0] && examples[0].en) ? examples[0].en : '',
+        source: 'writing'
+      };
+      this._currentModalMylistPayload = kanjiMylistPayload;
+
       overlay.innerHTML = `
         <div class="kanji-modal-box">
           <div class="kanji-modal-header">
@@ -433,10 +447,15 @@
                   <span class="kanji-stroke-badge">${strokesCount}画</span>
                   <span style="background:#EEF2F8; color:#283655; font-weight:800; font-size:0.75rem; padding:2px 8px; border-radius:6px; border:1px solid #D9DFEA;">${lvlBadge}</span>
                 </div>
-                <div style="font-size:0.78rem; color:#52627A; max-width:260px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${meanStr}</div>
+                <div style="font-size:0.78rem; color:#52627A; max-width:240px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${meanStr}</div>
               </div>
             </div>
-            <button class="kanji-modal-close-btn" onclick="KanjiEngine.closeStrokeModal()">✕</button>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <button id="kanji-modal-mylist-btn" type="button" onclick="KanjiEngine.toggleModalMylist()" style="background:${isSavedInMylist ? '#283655' : '#EEF2F8'}; color:${isSavedInMylist ? '#FFFFFF' : '#283655'}; border:1px solid ${isSavedInMylist ? '#283655' : '#D9DFEA'}; padding:5px 11px; border-radius:8px; font-size:0.78rem; font-weight:800; cursor:pointer; white-space:nowrap;">
+                ${isSavedInMylist ? '★ マイリスト済' : '☆ マイリスト'}
+              </button>
+              <button class="kanji-modal-close-btn" onclick="KanjiEngine.closeStrokeModal()">✕</button>
+            </div>
           </div>
 
           <div class="kanji-modal-body" style="padding:16px 20px 24px; display:flex; flex-direction:column; gap:16px;">
@@ -544,6 +563,31 @@
         const stage = document.getElementById('kanji-modal-stage');
         if (stage) stage.innerHTML = `<div style="display:flex;align-items:center;justify-content:center;height:100%;font-size:3.5rem;color:#1E1F26;font-family:'Klee One', serif;">${char}</div>`;
       }
+    },
+
+    toggleModalMylist() {
+      const payload = this._currentModalMylistPayload;
+      if (!payload || typeof UserProgress === 'undefined') return;
+      const btn = document.getElementById('kanji-modal-mylist-btn');
+      const already = UserProgress.isVocabSaved ? UserProgress.isVocabSaved(payload.word) : false;
+      if (already) {
+        UserProgress.removeSavedVocab(payload.word);
+        if (btn) {
+          btn.textContent = '☆ マイリスト';
+          btn.style.background = '#EEF2F8';
+          btn.style.color = '#283655';
+          btn.style.borderColor = '#D9DFEA';
+        }
+      } else {
+        UserProgress.addSavedVocab(payload);
+        if (btn) {
+          btn.textContent = '★ マイリスト済';
+          btn.style.background = '#283655';
+          btn.style.color = '#FFFFFF';
+          btn.style.borderColor = '#283655';
+        }
+      }
+      if (typeof updateUnifiedMylistTabCounts === 'function') updateUnifiedMylistTabCounts();
     },
 
     closeStrokeModal() {
@@ -989,7 +1033,7 @@
                   <button onclick="playGoogleTTS('${cleanSent.replace(/'/g, "\\'")}')" title="Google音声で問題文を聞く" style="background:#EEF2F8; border:1px solid #D9DFEA; border-radius:8px; font-size:1rem; cursor:pointer; padding:4px 9px; color:#283655; display:inline-flex; align-items:center;">
                     🔊
                   </button>
-                  <button class="mainichi-bookmark-btn" id="btn-quiz-bookmark" onclick="MainichiKanjiQuiz.toggleBookmark()" title="マイリストに保存">
+                  <button class="mainichi-bookmark-btn ${typeof UserProgress !== 'undefined' && UserProgress.isVocabSaved && UserProgress.isVocabSaved(q.kanji) ? 'saved' : ''}" id="btn-quiz-bookmark" onclick="MainichiKanjiQuiz.toggleBookmark()" title="マイリストに保存 / 解除">
                     🔖
                   </button>
                 </div>
@@ -1180,21 +1224,29 @@
       if (panel) panel.style.display = 'none';
     },
 
+    buildMylistPayload(q) {
+      return {
+        word: q.kanji,
+        reading: q.reading || '',
+        meaning: q.meaning || q.explanation || (q.targetKana ? `${q.targetKana}（${q.reading || ''}）` : q.kanji),
+        level: q.level || this.currentLevel || 'ライティング',
+        exampleJa: q.rubySentence || q.fullSentence || '',
+        exampleNative: q.translation || '',
+        source: 'writing'
+      };
+    },
+
     mark(isCorrect) {
       const questions = this.getCurrentDayQuestions();
       const q = questions[this.currentIndexInDay];
       if (!isCorrect) {
         if (typeof UserProgress !== 'undefined') {
-          UserProgress.toggleSaveVocab({
-            word: q.kanji,
-            reading: q.reading,
-            meaning: `${q.targetKana} -> ${q.meaning}`,
-            level: q.level
-          });
+          UserProgress.addSavedVocab(this.buildMylistPayload(q));
+          if (typeof updateUnifiedMylistTabCounts === 'function') updateUnifiedMylistTabCounts();
           alert(`「${q.kanji}」をマイリスト（復習リスト）に追加しました！`);
         }
       } else {
-        alert("正解！よくできました！🎉");
+        alert("正解！よくできました！");
       }
       this.next();
     },
@@ -1202,13 +1254,18 @@
     toggleBookmark() {
       const questions = this.getCurrentDayQuestions();
       const q = questions[this.currentIndexInDay];
-      if (typeof UserProgress !== 'undefined') {
-        UserProgress.toggleSaveVocab({
-          word: q.kanji,
-          reading: q.reading,
-          meaning: q.meaning,
-          level: q.level
-        });
+      if (!q || typeof UserProgress === 'undefined') return;
+      const btn = document.getElementById('btn-quiz-bookmark');
+      const isSaved = UserProgress.isVocabSaved ? UserProgress.isVocabSaved(q.kanji) : false;
+      if (isSaved) {
+        UserProgress.removeSavedVocab(q.kanji);
+        if (btn) btn.classList.remove('saved');
+        if (typeof updateUnifiedMylistTabCounts === 'function') updateUnifiedMylistTabCounts();
+        alert(`「${q.kanji}」をマイリストから解除しました。`);
+      } else {
+        UserProgress.addSavedVocab(this.buildMylistPayload(q));
+        if (btn) btn.classList.add('saved');
+        if (typeof updateUnifiedMylistTabCounts === 'function') updateUnifiedMylistTabCounts();
         alert(`「${q.kanji}」をマイリストに保存しました！`);
       }
     },

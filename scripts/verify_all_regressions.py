@@ -4438,6 +4438,45 @@ window.addEventListener('load', () => {
         ok("G81: ライティング全面リニューアル（案4 4大ボタンホーム→PC左ナビ/スマホ全画面・『あ』アイコン・ふりがな＆英語表記撤去・Theme A・アニメ②濃紺×ローズ・PDF文字拡大＆五十音2枚組なぞり＋空欄）OK (FIX-097)")
 
     # -----------------------------------------------------------------
+    # [G82] 全画面マイリスト完全統一（通常FC・JLPT N1〜N5単語/読解/聴解・ライティング）(FIX-098)
+    # -----------------------------------------------------------------
+    g82_issues = []
+    _ke82 = read_text('js/kanji_engine.js')
+    for _req82 in ('id="kanji-modal-mylist-btn"', 'toggleModalMylist()', 'buildMylistPayload(q)', 'UserProgress.addSavedVocab(this.buildMylistPayload(q))', "source: 'writing'"):
+        if _req82 not in _ke82:
+            g82_issues.append(f"js/kanji_engine.js に統一マイリスト必須処理({_req82})がありません")
+    if 'UserProgress.toggleSaveVocab(' in _ke82:
+        g82_issues.append("js/kanji_engine.js に誤削除バグの原因となる toggleSaveVocab が残存しています")
+
+    for _lv82 in ('n1', 'n2', 'n3', 'n4', 'n5'):
+        _vc82 = read_text(f'jlpt_{_lv82}_vocab_cards.html')
+        if 'function getUnifiedStarredCards()' not in _vc82 or 'pool = getUnifiedStarredCards();' not in _vc82:
+            g82_issues.append(f"jlpt_{_lv82}_vocab_cards.html が統一マイリスト(getUnifiedStarredCards)を表示していません")
+        if _vc82 != read_text(f'public/jlpt_{_lv82}_vocab_cards.html'):
+            g82_issues.append(f"jlpt_{_lv82}_vocab_cards.html と public/ が不一致です")
+
+        _rd82 = read_text(f'jlpt_{_lv82}_reading.html')
+        if f'jlpt_saved_reading_{_lv82}_' not in _rd82:
+            g82_issues.append(f"jlpt_{_lv82}_reading.html の問題ブックマークが UserProgress 統一マイリストへ同期されていません")
+        if _rd82 != read_text(f'public/jlpt_{_lv82}_reading.html'):
+            g82_issues.append(f"jlpt_{_lv82}_reading.html と public/ が不一致です")
+
+        _ls82 = read_text(f'jlpt_{_lv82}_listening.html')
+        if f'jlpt_saved_listening_{_lv82}_' not in _ls82:
+            g82_issues.append(f"jlpt_{_lv82}_listening.html の問題ブックマークが UserProgress 統一マイリストへ同期されていません")
+        if _ls82 != read_text(f'public/jlpt_{_lv82}_listening.html'):
+            g82_issues.append(f"jlpt_{_lv82}_listening.html と public/ が不一致です")
+
+    _app82 = read_text('app.html')
+    if "const isWritingItem = (i) => i.source === 'writing';" not in _app82:
+        g82_issues.append("app.html 統一マイリストにライティング項目分類(isWritingItem)がありません")
+
+    if g82_issues:
+        fail("G82: 全画面マイリスト完全統一（通常FC・JLPT単語/読解/聴解・ライティング）(FIX-098)", "; ".join(g82_issues[:5]))
+    else:
+        ok("G82: 全画面マイリスト完全統一（ライティング毎日テスト誤削除修正＆漢字リスト★追加・JLPT N1〜N5単語FCの統一マイリスト全件表示・読解/聴解ブックマーク同期・ホーム分類整合）OK (FIX-098)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

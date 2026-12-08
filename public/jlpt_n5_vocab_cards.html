@@ -846,6 +846,7 @@
       isFlipped = false;
       renderCard();
       const _tl = getJlptDirectionLabels(); showToast(studyDirection === 'ja-to-en' ? ('モード：' + _tl.jaToForeign) : ('モード：' + _tl.foreignToJa));
+      updateStarredFilterButtonUI();
       if (typeof lucide !== 'undefined') lucide.createIcons();
     };
 
@@ -1045,12 +1046,37 @@
       selectUnitForCategory(currentCatId, unitIdx);
     }
 
+    // 全画面共通の統一マイリスト（通常FC・全JLPT・ライティング・テキスト保存すべて）をカード一覧へ変換
+    function getUnifiedStarredCards() {
+      const byWord = new Map();
+      allWords.forEach(w => { if (w && w.word && !byWord.has(w.word)) byWord.set(w.word, w); });
+      if (typeof UserProgress !== 'undefined' && typeof UserProgress.getUnifiedMylist === 'function') {
+        const unified = UserProgress.getUnifiedMylist();
+        return unified.map(u => {
+          const matched = byWord.get(u.word);
+          if (matched) return matched;
+          return {
+            word: u.word,
+            reading: u.reading || '',
+            meaning: u.meaning || u.word,
+            ex_ja: u.exampleJa || '',
+            ex_en: u.exampleNative || '',
+            cat_name: u.level || 'マイリスト',
+            cat_short: u.level || 'マイリスト',
+            ruby: u.reading && u.reading !== u.word && /[一-鿿々]/.test(u.word) ? `<ruby>${u.word}<rt>${u.reading}</rt></ruby>` : u.word,
+            source: u.source || 'portal'
+          };
+        });
+      }
+      const starred = getStarredWords();
+      return allWords.filter(w => starred.includes(w.word));
+    }
+
     function updateStarredFilterButtonUI() {
       const btn = document.getElementById('btnFilterStarred');
       const countEl = document.getElementById('headerStarredCount');
-      const starred = getStarredWords();
-      const levelStarredCount = allWords.filter(w => starred.includes(w.word)).length;
-      if (countEl) countEl.textContent = `(${levelStarredCount})`;
+      const unifiedCount = getUnifiedStarredCards().length;
+      if (countEl) countEl.textContent = `(${unifiedCount})`;
       if (btn) {
         if (filterMode === 'starred') {
           btn.className = 'h-8 sm:h-9 px-2.5 sm:px-3 rounded-xl border border-deepNavy bg-deepNavy text-white transition flex items-center gap-1.5 text-xs font-bold whitespace-nowrap cursor-pointer';
@@ -1064,8 +1090,7 @@
     function buildActiveDeck() {
       let pool = [];
       if (filterMode === 'starred') {
-        const starred = getStarredWords();
-        pool = allWords.filter(w => starred.includes(w.word));
+        pool = getUnifiedStarredCards();
       } else {
         pool = allWords.filter(w => w.cat_id === currentCatId);
         if (currentUnitIdx > 0) {
@@ -1706,6 +1731,7 @@
         showToast(`「${item.word}」をマイリストに追加しました`);
       }
 
+      updateStarredFilterButtonUI();
       if (filterMode === 'starred') {
         buildActiveDeck();
       } else {

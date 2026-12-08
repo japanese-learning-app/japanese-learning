@@ -1,7 +1,7 @@
 {
   "version": "2026-12-09",
-  "min_protected_fixes": 97,
-  "min_regression_checks": 110,
+  "min_protected_fixes": 98,
+  "min_regression_checks": 111,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -586,6 +586,12 @@
       "category": "ライティングスタジオ全面リニューアル（案4 4大ボタンホーム→PC左ナビ/スマホ全画面・Theme A濃紺×墨・アニメ②濃紺×ローズ・ふりがなボタン＆英語表記撤去・「あ」アイコン・Klee One維持・JLPT左からN1〜N5・PDF文字拡大＆五十音なぞり＋空欄2枚組対応）",
       "requirement": "①app.html(+public/+📱_日本語学習アプリ.html)の#modal-writingを案4（開くと余計な見出しなしの4大ボタンホーム#writing-home-screen→入るとPC左サイドバー.writing-sidebar/スマホ全画面＋なぞりキャンバス最上部）＆Theme A(#283655濃紺ヘッダー/#F4F6FA背景/#1E1F26墨文字)へ刷新し、ひらがなアイコンを『あ』(.writing-home-icon-kana)、ヘッダーを『ライティング』のみ（英語・ふりがなボタン完全撤去）とすること。②js/kanji_engine.js(+public/)の書き順アニメーションをパターン②（描いている画＝ローズ#E11D48→完了画＝濃紺#283655・番号#43587D・補助線#CBD5E1）へ刷新し、ふりがなボタン撤去＆JLPTを左からN1〜N5順で維持すること。③js/kana_print_sheet_engine.js(+public/)をTheme A枠線・Klee One手書きフォント維持・文字サイズ拡大(.kana-glyph-single 56px/20.5mm)・五十音『なぞり＋空欄（2枚組：あ〜な行/は〜わ行）』標準対応＆1枚一覧切替に刷新すること",
       "automated_check": "verify_all_regressions.py:G81"
+    },
+    {
+      "id": "FIX-098",
+      "category": "全画面マイリスト完全統一（通常FC・JLPT N1〜N5単語/読解/聴解・ライティング毎日テスト/漢字リストの保存＆表示を100%同一マイリストへ統合）",
+      "requirement": "①js/kanji_engine.js(+public/)で毎日書き取りテストの『まちがえた』が誤ってトグル削除しないよう addSavedVocab に修正し、🔖ボタンの保存済み状態(.saved)反映＆追加/解除切替＆例文・source:'writing'付与を実装、さらにJLPT漢字リストの筆順モーダルに統一マイリスト保存ボタン(#kanji-modal-mylist-btn / toggleModalMylist)を追加すること。②jlpt_n1〜n5_vocab_cards.html(+public/)のマイリスト表示(getUnifiedStarredCards)をそのレベル限定ではなくUserProgress.getUnifiedMylist()全件（通常FC・他JLPT・ライティング・テキスト保存すべて）と件数・一覧100%一致させること。③jlpt_n1〜n5_reading.html / jlpt_n1〜n5_listening.html(+public/)の問題ブックマーク(toggleQuestionBookmark / toggleListeningBookmark)もUserProgress.addSavedVocab / removeSavedVocabへ連動同期させること。④app.html(+public/+📱_日本語学習アプリ.html)の統一マイリストでライティング保存バッジ＆カウント/フィルタ完全一致を維持すること",
+      "automated_check": "verify_all_regressions.py:G82"
     }
   ]
 }

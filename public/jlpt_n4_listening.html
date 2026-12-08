@@ -931,14 +931,38 @@
 
     function toggleListeningBookmark(qNum) {
       const btn = document.getElementById(`lbm-${qNum}`);
+      const wordKey = `JLPT N4 聴解 問${qNum}`;
+      const dataObj = window.JLPT_N4_LISTENING_DATA;
+      let targetQ = null;
+      if (dataObj && Array.isArray(dataObj.sections)) {
+        for (const sec of dataObj.sections) {
+          const hit = (sec.questions || []).find(q => q.q_num === qNum);
+          if (hit) { targetQ = hit; break; }
+        }
+      }
       if (listeningBookmarks.has(qNum)) {
         listeningBookmarks.delete(qNum);
         if (btn) btn.classList.remove('text-amber-400', 'fill-amber-400');
+        if (window.UserProgress && typeof window.UserProgress.removeSavedVocab === 'function') {
+          window.UserProgress.removeSavedVocab(wordKey);
+        }
         showListeningToast(`問${qNum} のブックマークを解除しました`);
       } else {
         listeningBookmarks.add(qNum);
         if (btn) btn.classList.add('text-amber-400', 'fill-amber-400');
-        showListeningToast(`問${qNum} をマイリスト（JLPT問題）に保存しました！`);
+        if (window.UserProgress && typeof window.UserProgress.addSavedVocab === 'function') {
+          window.UserProgress.addSavedVocab({
+            id: `jlpt_saved_listening_n4_${qNum}`,
+            word: wordKey,
+            reading: (targetQ && targetQ.situation) || 'N4 聴解',
+            meaning: (targetQ && (targetQ.question_ja || targetQ.situation)) || wordKey,
+            exampleJa: (targetQ && targetQ.explanation && targetQ.explanation.ja) || '',
+            exampleNative: (targetQ && targetQ.explanation && targetQ.explanation.en) || '',
+            level: 'N4聴解',
+            source: 'jlpt'
+          });
+        }
+        showListeningToast(`問${qNum} をマイリストに保存しました！`);
       }
       localStorage.setItem('haku_listening_bookmarks', JSON.stringify([...listeningBookmarks]));
     }

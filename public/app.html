@@ -7349,15 +7349,15 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
-<script src="database/class_vocab_data.js?v=20261209_0148"></script>
-<script src="database/jlpt_vocab_all.js?v=20261209_0148" async fetchpriority="low"></script>
-<script src="database/modern_slang_data.js?v=20261209_0148"></script>
-<script src="database/dictionary_data.js?v=20261209_0148" async fetchpriority="low"></script>
-<script src="js/smart_dictionary.js?v=20261209_0148"></script>
-<script src="js/data.js?v=20261209_0148"></script>
-<script src="auth.js?v=20261209_0148"></script>
-<script src="user_progress.js?v=20261209_0148"></script>
-<script src="js/lesson_hub.js?v=20261209_0148"></script>
+<script src="database/class_vocab_data.js?v=20261209_0204"></script>
+<script src="database/jlpt_vocab_all.js?v=20261209_0204" async fetchpriority="low"></script>
+<script src="database/modern_slang_data.js?v=20261209_0204"></script>
+<script src="database/dictionary_data.js?v=20261209_0204" async fetchpriority="low"></script>
+<script src="js/smart_dictionary.js?v=20261209_0204"></script>
+<script src="js/data.js?v=20261209_0204"></script>
+<script src="auth.js?v=20261209_0204"></script>
+<script src="user_progress.js?v=20261209_0204"></script>
+<script src="js/lesson_hub.js?v=20261209_0204"></script>
 
 <script src="database/kanji_practice_sheets_data.js"></script>
 <script src="database/kanji_writing_quiz_data.js"></script>
@@ -19229,10 +19229,15 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       cachedUnifiedMylist = window.UserProgress.getUnifiedMylist();
     }
     const list = cachedUnifiedMylist || [];
+    const isJlptItem = (i) => i.source === 'jlpt' || (i.level && String(i.level).startsWith('N'));
+    const isWritingItem = (i) => i.source === 'writing';
+    const isFcItem = (i) => !isWritingItem(i) && (i.source === 'flashcard' || i.isFlashcard);
+    const isPhraseOrOther = (i) => i.source === 'portal' || i.source === 'phrase' || i.source === 'textbook' || isWritingItem(i) || (!isFcItem(i) && !isJlptItem(i));
+
     const countAll = list.length;
-    const countFc = list.filter(i => i.source === 'flashcard' || i.isFlashcard).length;
-    const countJlpt = list.filter(i => i.source === 'jlpt' || (i.level && i.level.startsWith('N'))).length;
-    const countPhrase = list.filter(i => i.source === 'portal' || i.source === 'phrase' || i.source === 'textbook' || (!i.isFlashcard && !(i.level && i.level.startsWith('N')))).length;
+    const countFc = list.filter(isFcItem).length;
+    const countJlpt = list.filter(isJlptItem).length;
+    const countPhrase = list.filter(isPhraseOrOther).length;
 
     const elAll = document.getElementById('tab-cnt-all');
     const elFc = document.getElementById('tab-cnt-flashcard');
@@ -19265,13 +19270,16 @@ Advice: Explanation in ${targetLangName} why it is corrected.
 
     let items = cachedUnifiedMylist || [];
 
-    // タブフィルター
+    // タブフィルター（カウント関数と100%同一基準）
+    const isJlptItem = (i) => i.source === 'jlpt' || (i.level && String(i.level).startsWith('N'));
+    const isWritingItem = (i) => i.source === 'writing';
+    const isFcItem = (i) => !isWritingItem(i) && (i.source === 'flashcard' || i.isFlashcard);
     if (currentUnifiedMylistTab === 'flashcard') {
-      items = items.filter(i => i.source === 'flashcard' || i.isFlashcard);
+      items = items.filter(isFcItem);
     } else if (currentUnifiedMylistTab === 'jlpt') {
-      items = items.filter(i => i.source === 'jlpt' || (i.level && i.level.startsWith('N')));
+      items = items.filter(isJlptItem);
     } else if (currentUnifiedMylistTab === 'phrase') {
-      items = items.filter(i => i.source === 'portal' || i.source === 'phrase' || (!i.isFlashcard && !(i.level && i.level.startsWith('N'))));
+      items = items.filter(i => i.source === 'portal' || i.source === 'phrase' || i.source === 'textbook' || isWritingItem(i) || (!isFcItem(i) && !isJlptItem(i)));
     }
 
     // 検索語フィルター
@@ -19303,11 +19311,14 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     }
 
     container.innerHTML = items.map((item, idx) => {
-      const isFc = item.source === 'flashcard' || item.isFlashcard;
-      const isJlpt = item.source === 'jlpt' || (item.level && item.level.startsWith('N'));
-      const badgeText = isFc ? '🎴 フラッシュカード' : (isJlpt ? `🎯 JLPT ${item.level || ''}` : '💬 会話・例文');
-      const badgeBg = isFc ? '#EFF6FF' : (isJlpt ? '#FEF3C7' : '#F0FDF4');
-      const badgeColor = isFc ? '#1D4ED8' : (isJlpt ? '#B45309' : '#15803D');
+      const isWriting = item.source === 'writing';
+      const isJlpt = item.source === 'jlpt' || (item.level && String(item.level).startsWith('N'));
+      const isFc = !isWriting && !isJlpt && (item.source === 'flashcard' || item.isFlashcard);
+      const badgeText = isWriting
+        ? `✍️ ライティング${item.level ? ' · ' + item.level : ''}`
+        : (isJlpt ? `🎯 JLPT ${item.level || ''}` : (isFc ? '🎴 フラッシュカード' : '💬 会話・テキスト'));
+      const badgeBg = isWriting ? '#FFF1F3' : (isJlpt ? '#FEF3C7' : (isFc ? '#EEF2F8' : '#F0FDF4'));
+      const badgeColor = isWriting ? '#E11D48' : (isJlpt ? '#B45309' : (isFc ? '#283655' : '#15803D'));
 
       const cleanSpeechWord = extractCleanTextForSpeech(item.word);
       const cleanSpeechEx = item.exampleJa ? extractCleanTextForSpeech(item.exampleJa) : '';
