@@ -1131,10 +1131,10 @@
         <div class="example-item">
           <span class="ex-num">4</span>
           <div style="flex:1;">
-            <div class="ex-jp">ソウタさんは <ruby>料理<rt>りょうり</rt></ruby>が <ruby>得意<rt>とくい</rt></ruby>なので、おいしくない はずがありませんよ！</div>
-            <div class="trans-line">Sota is great at cooking, so there&#x27;s no way it won&#x27;t be delicious!</div>
+            <div class="ex-jp">ウィルソンさんは <ruby>料理<rt>りょうり</rt></ruby>が <ruby>得意<rt>とくい</rt></ruby>なので、おいしくない はずがありませんよ！</div>
+            <div class="trans-line">Wilson is great at cooking, so there&#x27;s no way it won&#x27;t be delicious!</div>
           </div>
-          <button class="audio-btn" data-speak="ソウタさんは料理が得意なので、おいしくないはずがありませんよ！" onclick="playOfficialTts(this.dataset.speak, this)">Listen</button>
+          <button class="audio-btn" data-speak="ウィルソンさんは料理が得意なので、おいしくないはずがありませんよ！" onclick="playOfficialTts(this.dataset.speak, this)">Listen</button>
         </div>
           </div>
         </div>
@@ -1157,12 +1157,12 @@
           <p id="ui-drill-desc" style="font-size:0.86rem; color:var(--text-sub); margin-bottom:14px;"></p>
           <div class="drill-grid">
         <div class="drill-card" onclick="this.classList.toggle('revealed')">
-          <div class="drill-q">Q1. Haruto should arrive soon.</div>
+          <div class="drill-q">Q1. Lin should arrive soon.</div>
           <div class="drill-hint">Tap to see the Japanese answer</div>
           <div class="drill-write-line"></div>
           <div class="drill-ans">
-            <span class="ans-jp">ハルトさんは もうすぐ <ruby>着<rt>つ</rt></ruby>くはずです。</span>
-            <button class="audio-btn" data-speak="ハルトさんはもうすぐ着くはずです。" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)">Listen</button>
+            <span class="ans-jp">リンさんは もうすぐ <ruby>着<rt>つ</rt></ruby>くはずです。</span>
+            <button class="audio-btn" data-speak="リンさんはもうすぐ着くはずです。" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)">Listen</button>
           </div>
         </div>
         <div class="drill-card" onclick="this.classList.toggle('revealed')">
@@ -1247,7 +1247,7 @@
               <div id="ui-japan-badge" class="japan-badge"></div>
               <div id="japan-chat-lines">
         <div class="chat-row">
-          <span class="spk-badge spk-tanaka" data-spk="ハルト">ハルト</span>
+          <span class="spk-badge spk-tanaka" data-spk="リン">リン</span>
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
               <div class="chat-jp">あれ？きのう <ruby>寝<rt>ね</rt></ruby>る <ruby>前<rt>まえ</rt></ruby>に 充電したはずなのに、イヤホンの <ruby>電池<rt>でんち</rt></ruby>が ゼロだよ！</div>
@@ -1257,7 +1257,7 @@
           </div>
         </div>
         <div class="chat-row">
-          <span class="spk-badge spk-suzuki" data-spk="ユイ">ユイ</span>
+          <span class="spk-badge spk-suzuki" data-spk="山本">山本</span>
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
               <div class="chat-jp">えっ、ほんと？コンセントが <ruby>抜<rt>ぬ</rt></ruby>けていたんじゃない？</div>
@@ -1267,7 +1267,7 @@
           </div>
         </div>
         <div class="chat-row">
-          <span class="spk-badge spk-tanaka" data-spk="ハルト">ハルト</span>
+          <span class="spk-badge spk-tanaka" data-spk="リン">リン</span>
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
               <div class="chat-jp">あー！<ruby>延長<rt>えんちょう</rt></ruby>コードの スイッチを <ruby>消<rt>け</rt></ruby>したままだった！せっかく <ruby>繋<rt>つな</rt></ruby>いだのに…。</div>
@@ -1277,7 +1277,7 @@
           </div>
         </div>
         <div class="chat-row">
-          <span class="spk-badge spk-suzuki" data-spk="ユイ">ユイ</span>
+          <span class="spk-badge spk-suzuki" data-spk="山本">山本</span>
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
               <div class="chat-jp">ドンマイ！高速充電なら 10<ruby>分<rt>ふん</rt></ruby>で たまるはずだから、カフェで 充電しようよ！</div>
@@ -1525,8 +1525,8 @@
 const R2_BASE = 'https://pub-95dd142a51f242c2916c8214162da494.r2.dev';
 const UI_ALL = {"en": {"back": "← Index", "furiOn": "Furigana: ON", "furiOff": "Furigana: OFF", "estPrefix": "Est. {d} min", "fcPrefix": "Flashcards: ", "goalHead": "Lesson Goal", "tabs": ["Grammar & Visuals", "Examples & Audio", "Speaking Drill", "Talk About You", "Real Japan Chat", "Homework"], "sec1": "Grammar Formulas & Visual Guide", "pitfallHead": "Common Mistakes vs Natural Japanese", "ngBadge": "✕ Mistake", "okBadge": "✓ Natural", "sec2": "Key Examples (Tap to listen)", "sec3": "Instant Speaking Drill (Say it aloud, then tap!)", "drillDesc": "Look at the English first and say it out loud in Japanese. Tap any card to reveal the answer and hear native Google Neural2 audio!", "showAll": "Show All Answers", "hideAll": "Hide All", "tapHint": "Tap to see the Japanese answer", "sec4": "Talk About Yourself! (Speaking Interview)", "pDesc": "Synced with your lifestyle profile — practice answering realistic questions about your own life!", "personas": {"student": "Student", "worker": "Working Adult", "life": "Daily Life", "travel": "Travel & Culture"}, "sec5": "Real Conversation in Japan!", "maskOn": "Hide Japanese to practice", "maskOff": "Show Japanese", "listen": "Listen", "sitKicker": "Linked Situation Practice (Coming Soon)", "sitBtn": "Practice This Situation →", "fcKicker": "Flashcards for This Lesson", "fcDesc": "Review the exact homework words used in this lesson with native audio and 3D flashcards.", "fcBtn": "Open Flashcards →", "prevBtn": "← Previous (Lesson {n})", "nextBtn": "Next Lesson (Lesson {n}) →", "idxBtn": "Back to Index", "doneBtn": "Stage 12 Complete! Back to Index", "okConfirm": "Got it!"}};
 const LESSON_DATA = {"num": 3, "stage_code": "Stage 12", "lesson_id": "12-3", "hw_id": "hw_textbook_Stage12-Lesson3", "rel_url": "12_Stage12/Stage12-Lesson3.html", "file": "Stage12-Lesson3.html", "next": "Stage12-Lesson4.html", "prev": "Stage12-Lesson2.html", "fc": "#77, #72 Expectation (〜はずだ) × Contrast (〜のに)", "title_jp": "もう <ruby>届<rt>とど</rt></ruby>くはずなのに！（〜はずだ × 〜のに）", "subtitle": {"ja": "確信「〜はずだ」× 予想外の逆接「〜のに」", "en": "Expectation (〜はずだ) × Unexpected Contrast (〜のに)"}, "title_plain": "Stage 12 - Lesson 3: もう届くはずなのに！（〜はずだ×〜のに）", "illust": "../images/stage12_dialogue.jpg", "illust_caption": {"en": "Express confident logic ('It should be...!' 〜はずだ) and surprise/frustration ('Even though...!' 〜のに)!"}, "goal": {"en": "Express logical expectation with 〜はずです / 〜はずがありません and emotional contrast with 〜のに (and the golden combo 〜はずなのに!)."}, "diagram_head": {"en": "At a Glance: はずだ & のに Emotion-Packed Combos"}, "personas": {"student": ["「せっかく <ruby>勉強<rt>べんきょう</rt></ruby>したのに！」と <ruby>思<rt>おも</rt></ruby>った ことは ありますか？", "もうすぐ N4が <ruby>終<rt>お</rt></ruby>わるので、ずいぶん <ruby>読<rt>よ</rt></ruby>めるように なったはずですね！", "「かばんに <ruby>入<rt>い</rt></ruby>れたはずなのに！」と <ruby>探<rt>さが</rt></ruby>したことが ありますか？"], "worker": ["「メールを <ruby>送<rt>おく</rt></ruby>ったはずなのに、<ruby>届<rt>とど</rt></ruby>いていない！」という 経験は ありますか？", "もうすぐ <ruby>会議<rt>かいぎ</rt></ruby>が <ruby>終<rt>お</rt></ruby>わるはずですか？", "<ruby>締切<rt>しめきり</rt></ruby>が <ruby>近<rt>ちか</rt></ruby>いのに、なかなか <ruby>進<rt>すす</rt></ruby>まないことが ありますか？"], "life": ["「<ruby>天気予報<rt>てんきよほう</rt></ruby>は <ruby>晴<rt>は</rt></ruby>れだったのに <ruby>雨<rt>あめ</rt></ruby>が <ruby>降<rt>ふ</rt></ruby>った！」ことは ありますか？", "アラームを かけたはずなのに <ruby>寝坊<rt>ねぼう</rt></ruby>したことが ありますか？", "きょう 荷物が <ruby>届<rt>とど</rt></ruby>くはずですか？"], "travel": ["「<ruby>営業時間<rt>えいぎょうじかん</rt></ruby>のはずなのに <ruby>閉<rt>し</rt></ruby>まっている！」という ことは ありましたか？", "<ruby>平日<rt>へいじつ</rt></ruby>なのに <ruby>観光地<rt>かんこうち</rt></ruby>が すごく <ruby>混<rt>こ</rt></ruby>んでいたことが ありますか？", "この <ruby>電車<rt>でんしゃ</rt></ruby>は <ruby>渋谷<rt>しぶや</rt></ruby>に <ruby>止<rt>と</rt></ruby>まるはずですよね？"]}, "personas_speak": {"student": ["せっかく勉強したのに！と思ったことはありますか？", "もうすぐN4が終わるので、ずいぶん読めるようになったはずですね！", "かばんに入れたはずなのに！と探したことがありますか？"], "worker": ["メールを送ったはずなのに、届いていない！という経験はありますか？", "もうすぐ会議が終わるはずですか？", "締切が近いのに、なかなか進まないことがありますか？"], "life": ["天気予報は晴れだったのに雨が降った！ことはありますか？", "アラームをかけたはずなのに寝坊したことがありますか？", "きょう荷物が届くはずですか？"], "travel": ["営業時間のはずなのに閉まっている！ということはありましたか？", "平日なのに観光地がすごく混んでいたことがありますか？", "この電車は渋谷に止まるはずですよね？"]}, "japan_scene": {"badge": {"en": "Scene: Mystery of the Missing Bluetooth Connection"}, "situation_name": {"en": "Expressing Surprises & Logical Checks"}, "situation_desc": {"en": "Troubleshoot an unexpected situation naturally using 〜はずです and 〜はずなのに!"}}};
-const R2_AUDIO_MAP = {"アプリで確認したので、きょう荷物が届くはずです。": "79e514712c5187c2_48", "あ、平日の朝なのに、このカフェすごく混んでいますね！": "df6ca8614c0509d1_4e", "きのうちゃんと充電したはずなのに、バッテリーが十パーセントしかない！": "7e34afa027562c33_66", "ソウタさんは料理が得意なので、おいしくないはずがありませんよ！": "3304032a8ba48d4c_5d", "ハルトさんはもうすぐ着くはずです。": "85071bb7a3fa35fc_33", "きょうは休みのはずです。": "9fc5e04a2b97c38f_24", "忘れるはずがありません！": "89de712f25b65baf_24", "夏なのに、きょうは寒いですね。": "6778a03030398f4c_2d", "たくさん勉強したのに、単語を忘れました。": "4d2e8a5f60e52f77_3c", "ファイルを保存したはずなのに、ありません！": "8893293d769a4df9_3f", "せっかく勉強したのに！と思ったことはありますか？": "924068821f64c249_48", "もうすぐN4が終わるので、ずいぶん読めるようになったはずですね！": "4790b03f2a676ecb_5c", "かばんに入れたはずなのに！と探したことがありますか？": "7a3667a64d00e72e_4e", "メールを送ったはずなのに、届いていない！という経験はありますか？": "d96a4969184ea610_60", "もうすぐ会議が終わるはずですか？": "71f5bc489c54130a_30", "締切が近いのに、なかなか進まないことがありますか？": "23ed04d3623350e3_4b", "天気予報は晴れだったのに雨が降った！ことはありますか？": "b1f0b1cf550cf860_51", "アラームをかけたはずなのに寝坊したことがありますか？": "be8b9684e3fdfdde_4e", "きょう荷物が届くはずですか？": "2506e72f2722101e_2a", "営業時間のはずなのに閉まっている！ということはありましたか？": "7bad3015d9b99d2a_5a", "平日なのに観光地がすごく混んでいたことがありますか？": "f4a70171733aecf6_4e", "この電車は渋谷に止まるはずですよね？": "8876e64f0c5f928e_36", "あれ？きのう寝る前に充電したはずなのに、イヤホンの電池がゼロだよ！": "1e9c3353cc85598c_63", "えっ、ほんと？コンセントが抜けていたんじゃない？": "de2a90593b831d2b_48", "あー！延長コードのスイッチを消したままだった！せっかく繋いだのに。": "b76c0320beea2c02_63", "ドンマイ！高速充電なら十分でたまるはずだから、カフェで充電しようよ！": "6a096f4205aae233_66"};
-const SPK_I18N = { "ハルト": "Haruto", "ユイ": "Yui", "リク": "Riku", "メイ": "Mei", "ソウタ": "Sota", "アオイ": "Aoi", "カエデ": "Kaede", "スタッフ": "Staff", "店員": "Staff", "先生": "Teacher", "薬剤師": "Pharmacist", "医師": "Doctor", "医者": "Doctor", "先輩": "Senpai", "部長": "Manager" };
+const R2_AUDIO_MAP = {"アプリで確認したので、きょう荷物が届くはずです。": "79e514712c5187c2_48", "あ、平日の朝なのに、このカフェすごく混んでいますね！": "df6ca8614c0509d1_4e", "きのうちゃんと充電したはずなのに、バッテリーが十パーセントしかない！": "7e34afa027562c33_66", "ウィルソンさんは料理が得意なので、おいしくないはずがありませんよ！": "1bb1aef758010bce_63", "リンさんはもうすぐ着くはずです。": "c71c39b6d59bbab1_30", "きょうは休みのはずです。": "9fc5e04a2b97c38f_24", "忘れるはずがありません！": "89de712f25b65baf_24", "夏なのに、きょうは寒いですね。": "6778a03030398f4c_2d", "たくさん勉強したのに、単語を忘れました。": "4d2e8a5f60e52f77_3c", "ファイルを保存したはずなのに、ありません！": "8893293d769a4df9_3f", "せっかく勉強したのに！と思ったことはありますか？": "924068821f64c249_48", "もうすぐN4が終わるので、ずいぶん読めるようになったはずですね！": "4790b03f2a676ecb_5c", "かばんに入れたはずなのに！と探したことがありますか？": "7a3667a64d00e72e_4e", "メールを送ったはずなのに、届いていない！という経験はありますか？": "d96a4969184ea610_60", "もうすぐ会議が終わるはずですか？": "71f5bc489c54130a_30", "締切が近いのに、なかなか進まないことがありますか？": "23ed04d3623350e3_4b", "天気予報は晴れだったのに雨が降った！ことはありますか？": "b1f0b1cf550cf860_51", "アラームをかけたはずなのに寝坊したことがありますか？": "be8b9684e3fdfdde_4e", "きょう荷物が届くはずですか？": "2506e72f2722101e_2a", "営業時間のはずなのに閉まっている！ということはありましたか？": "7bad3015d9b99d2a_5a", "平日なのに観光地がすごく混んでいたことがありますか？": "f4a70171733aecf6_4e", "この電車は渋谷に止まるはずですよね？": "8876e64f0c5f928e_36", "あれ？きのう寝る前に充電したはずなのに、イヤホンの電池がゼロだよ！": "1e9c3353cc85598c_63", "えっ、ほんと？コンセントが抜けていたんじゃない？": "de2a90593b831d2b_48", "あー！延長コードのスイッチを消したままだった！せっかく繋いだのに。": "b76c0320beea2c02_63", "ドンマイ！高速充電なら十分でたまるはずだから、カフェで充電しようよ！": "6a096f4205aae233_66"};
+const SPK_I18N = {"鈴木": "Suzuki", "高橋": "Takahashi", "田中": "Tanaka", "伊藤": "Ito", "渡辺": "Watanabe", "山本": "Yamamoto", "中村": "Nakamura", "小林": "Kobayashi", "加藤": "Kato", "ブラウン": "Brown", "テイラー": "Taylor", "ウィルソン": "Wilson", "デイビス": "Davis", "クラーク": "Clark", "ホワイト": "White", "マーティン": "Martin", "ガルシア": "Garcia", "パク": "Park", "リン": "Lin", "スタッフ": "Staff", "店員": "Staff", "先生": "Teacher", "薬剤師": "Pharmacist", "医師": "Doctor", "医者": "Doctor", "先輩": "Senpai", "部長": "Manager"};
 
 const urlParams = new URLSearchParams(window.location.search);
 const urlPersona = urlParams.get('persona');

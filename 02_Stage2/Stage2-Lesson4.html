@@ -1247,17 +1247,17 @@
               <div id="ui-japan-badge" class="japan-badge"></div>
               <div id="japan-chat-lines">
         <div class="chat-row">
-          <span class="spk-badge spk-suzuki" data-spk="ユイ">ユイ</span>
+          <span class="spk-badge spk-tanaka" data-spk="中村">中村</span>
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
-              <div class="chat-jp">ハルトさん、きのう 何を しましたか？</div>
-              <button class="audio-btn" data-speak="ハルトさん、きのう何をしましたか？" onclick="playOfficialTts(this.dataset.speak, this)">Listen</button>
+              <div class="chat-jp">マーティンさん、きのう 何を しましたか？</div>
+              <button class="audio-btn" data-speak="マーティンさん、きのう何をしましたか？" onclick="playOfficialTts(this.dataset.speak, this)">Listen</button>
             </div>
-            <div class="trans-line">Haruto, what did you do yesterday?</div>
+            <div class="trans-line">Martin, what did you do yesterday?</div>
           </div>
         </div>
         <div class="chat-row">
-          <span class="spk-badge spk-tanaka" data-spk="ハルト">ハルト</span>
+          <span class="spk-badge spk-suzuki" data-spk="マーティン">マーティン</span>
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
               <div class="chat-jp"><ruby>日本語<rt>にほんご</rt></ruby>を <ruby>勉強<rt>べんきょう</rt></ruby>しました。<ruby>映画<rt>えいが</rt></ruby>も <ruby>見<rt>み</rt></ruby>ましたよ。</div>
@@ -1267,7 +1267,7 @@
           </div>
         </div>
         <div class="chat-row">
-          <span class="spk-badge spk-suzuki" data-spk="ユイ">ユイ</span>
+          <span class="spk-badge spk-tanaka" data-spk="中村">中村</span>
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
               <div class="chat-jp">いいですね！<ruby>運動<rt>うんどう</rt></ruby>も しましたか？</div>
@@ -1277,7 +1277,7 @@
           </div>
         </div>
         <div class="chat-row">
-          <span class="spk-badge spk-tanaka" data-spk="ハルト">ハルト</span>
+          <span class="spk-badge spk-suzuki" data-spk="マーティン">マーティン</span>
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
               <div class="chat-jp">いいえ、きのうは しませんでした。あした <ruby>散歩<rt>さんぽ</rt></ruby>します！</div>
@@ -1525,8 +1525,8 @@
 const R2_BASE = 'https://pub-95dd142a51f242c2916c8214162da494.r2.dev';
 const UI_ALL = {"en": {"back": "← Index", "furiOn": "Furigana: ON", "furiOff": "Furigana: OFF", "estPrefix": "Est. {d} min", "fcPrefix": "Flashcards: ", "goalHead": "Lesson Goal", "tabs": ["Grammar & Visuals", "Examples & Audio", "Speaking Drill", "Talk About You", "Real Japan Chat", "Homework"], "sec1": "Grammar Formulas & Visual Guide", "pitfallHead": "Common Mistakes vs Natural Japanese", "ngBadge": "✕ Mistake", "okBadge": "✓ Natural", "sec2": "Key Examples (Tap to listen)", "sec3": "Instant Speaking Drill (Say it aloud, then tap!)", "drillDesc": "Look at the English first and say it out loud in Japanese. Tap any card to reveal the answer and hear native Google Neural2 audio!", "showAll": "Show All Answers", "hideAll": "Hide All", "tapHint": "Tap to see the Japanese answer", "sec4": "Talk About Yourself! (Speaking Interview)", "pDesc": "Synced with your lifestyle profile — practice answering realistic questions about your own life!", "personas": {"student": "Student", "worker": "Working Adult", "life": "Daily Life", "travel": "Travel & Culture"}, "sec5": "Real Conversation in Japan!", "maskOn": "Hide Japanese to practice", "maskOff": "Show Japanese", "listen": "Listen", "sitKicker": "Linked Situation Practice (Coming Soon)", "sitBtn": "Practice This Situation →", "fcKicker": "Flashcards for This Lesson", "fcDesc": "Review the exact homework words used in this lesson with native audio and 3D flashcards.", "fcBtn": "Open Flashcards →", "prevBtn": "← Previous (Lesson {n})", "nextBtn": "Next Lesson (Lesson {n}) →", "idxBtn": "Back to Index", "doneBtn": "Stage 2 Complete! Back to Index", "okConfirm": "Got it!"}};
 const LESSON_DATA = {"num": 4, "stage_code": "Stage 2", "lesson_id": "2-4", "hw_id": "hw_textbook_Stage2-Lesson4", "rel_url": "02_Stage2/Stage2-Lesson4.html", "file": "Stage2-Lesson4.html", "next": "Stage2-Lesson5.html", "prev": "Stage2-Lesson3.html", "fc": "#13, #16, #18 Time Words, Core Verbs ① & する-Verbs", "title_jp": "<ruby>毎日<rt>まいにち</rt></ruby> <ruby>日本語<rt>にほんご</rt></ruby>を <ruby>勉強<rt>べんきょう</rt></ruby>します（ます<ruby>形<rt>けい</rt></ruby>4<ruby>変化<rt>へんか</rt></ruby>）", "subtitle": {"ja": "基本動詞ます形4変化（現在/否定/過去/過去否定）＋ する動詞", "en": "Polite Verbs (ます 4 Forms) & する-Verbs"}, "title_plain": "Stage 2 - Lesson 4: 毎日日本語を勉強します（ます形4変化）", "illust": "../images/stage2_dialogue.jpg", "illust_caption": {"en": "Talk about your daily routine—what you do, don't do, did, and didn't do—using 4 ます forms!"}, "goal": {"en": "Conjugate any polite verb into all 4 tenses (ます / ません / ました / ませんでした) and use Noun + します verbs."}, "diagram_head": {"en": "At a Glance: The 4-Box Polite Verb Grid (Zero Exceptions!)"}, "personas": {"student": ["<ruby>毎朝<rt>まいあさ</rt></ruby> <ruby>何時<rt>なんじ</rt></ruby>に <ruby>起<rt>お</rt></ruby>きますか？", "きのう 何を <ruby>勉強<rt>べんきょう</rt></ruby>しましたか？", "あした 何を しますか？"], "worker": ["<ruby>毎日<rt>まいにち</rt></ruby> <ruby>何時<rt>なんじ</rt></ruby>ごろ <ruby>寝<rt>ね</rt></ruby>ますか？", "きのう お<ruby>仕事<rt>しごと</rt></ruby>しましたか？", "<ruby>今朝<rt>けさ</rt></ruby> 朝ごはんを <ruby>食<rt>た</rt></ruby>べましたか？"], "life": ["<ruby>週末<rt>しゅうまつ</rt></ruby> よく <ruby>料理<rt>りょうり</rt></ruby>しますか？", "きのう <ruby>散歩<rt>さんぽ</rt></ruby>しましたか？", "あした <ruby>買<rt>か</rt></ruby>い<ruby>物<rt>もの</rt></ruby>しますか？"], "travel": ["きのう 何を <ruby>食<rt>た</rt></ruby>べましたか？", "あした <ruby>写真<rt>しゃしん</rt></ruby>を たくさん <ruby>撮<rt>と</rt></ruby>りますか？", "<ruby>今晩<rt>こんばん</rt></ruby> 何を しますか？"]}, "personas_speak": {"student": ["毎朝何時に起きますか？", "きのう何を勉強しましたか？", "あした何をしますか？"], "worker": ["毎日何時ごろ寝ますか？", "きのうお仕事しましたか？", "今朝朝ごはんを食べましたか？"], "life": ["週末よく料理しますか？", "きのう散歩しましたか？", "あした買い物しますか？"], "travel": ["きのう何を食べましたか？", "あした写真をたくさん撮りますか？", "今晩何をしますか？"]}, "japan_scene": {"badge": {"en": "Scene: Chatting About Yesterday & Tomorrow"}, "situation_name": {"en": "Talking About Your Daily Routine"}, "situation_desc": {"en": "Ask friends what they did yesterday and what they plan to do tomorrow."}}};
-const R2_AUDIO_MAP = {"わたしは毎朝七時に起きます。コーヒーを飲みます。": "28aadd8002291078_48", "きのう日本語を勉強しました。": "cec4fbbfe6165f4c_2a", "きのうお酒を飲みませんでした。": "ab1e861b0b2d7a65_2d", "あした友達と買い物します。": "ad592c695009f915_27", "毎日六時半に起きます。": "d63b62119843bdf2_21", "コーヒーを飲みません。": "37c73721fe569219_21", "きのう映画を見ました。": "50e4fdc6a45f5e21_21", "きのう勉強しませんでした。": "6d7673ee5475e69d_27", "あした料理します。": "0c725206f30c32ea_1b", "よく寝ましたか？": "372222d6717821d3_18", "毎朝何時に起きますか？": "568826560f625f0a_21", "きのう何を勉強しましたか？": "090645da7adefcf8_27", "あした何をしますか？": "50838511d06020a3_1e", "毎日何時ごろ寝ますか？": "ae81450d4cae5a02_21", "きのうお仕事しましたか？": "50a333361a623cbd_24", "今朝朝ごはんを食べましたか？": "1c1f30369e2e9c8d_2a", "週末よく料理しますか？": "9910370aa9ee498f_21", "きのう散歩しましたか？": "af2948b6ab86aff6_21", "あした買い物しますか？": "400ffaef6068f840_21", "きのう何を食べましたか？": "168330ce200d2d4a_24", "あした写真をたくさん撮りますか？": "91cb6981c2700aa2_30", "今晩何をしますか？": "b9f66f8a650ead24_1b", "ハルトさん、きのう何をしましたか？": "0f64439e6269bf6a_33", "日本語を勉強しました。映画も見ましたよ。": "10bbc8cee36602e9_3c", "いいですね！運動もしましたか？": "6d7cd8f73b609e49_2d", "いいえ、きのうはしませんでした。あした散歩します！": "30b636ab9a995e8b_4b"};
-const SPK_I18N = { "ハルト": "Haruto", "ユイ": "Yui", "リク": "Riku", "メイ": "Mei", "ソウタ": "Sota", "アオイ": "Aoi", "カエデ": "Kaede", "スタッフ": "Staff", "店員": "Staff", "先生": "Teacher", "薬剤師": "Pharmacist", "医師": "Doctor", "医者": "Doctor", "先輩": "Senpai", "部長": "Manager" };
+const R2_AUDIO_MAP = {"わたしは毎朝七時に起きます。コーヒーを飲みます。": "28aadd8002291078_48", "きのう日本語を勉強しました。": "cec4fbbfe6165f4c_2a", "きのうお酒を飲みませんでした。": "ab1e861b0b2d7a65_2d", "あした友達と買い物します。": "ad592c695009f915_27", "毎日六時半に起きます。": "d63b62119843bdf2_21", "コーヒーを飲みません。": "37c73721fe569219_21", "きのう映画を見ました。": "50e4fdc6a45f5e21_21", "きのう勉強しませんでした。": "6d7673ee5475e69d_27", "あした料理します。": "0c725206f30c32ea_1b", "よく寝ましたか？": "372222d6717821d3_18", "毎朝何時に起きますか？": "568826560f625f0a_21", "きのう何を勉強しましたか？": "090645da7adefcf8_27", "あした何をしますか？": "50838511d06020a3_1e", "毎日何時ごろ寝ますか？": "ae81450d4cae5a02_21", "きのうお仕事しましたか？": "50a333361a623cbd_24", "今朝朝ごはんを食べましたか？": "1c1f30369e2e9c8d_2a", "週末よく料理しますか？": "9910370aa9ee498f_21", "きのう散歩しましたか？": "af2948b6ab86aff6_21", "あした買い物しますか？": "400ffaef6068f840_21", "きのう何を食べましたか？": "168330ce200d2d4a_24", "あした写真をたくさん撮りますか？": "91cb6981c2700aa2_30", "今晩何をしますか？": "b9f66f8a650ead24_1b", "マーティンさん、きのう何をしましたか？": "bc1afba6632cfad9_39", "日本語を勉強しました。映画も見ましたよ。": "10bbc8cee36602e9_3c", "いいですね！運動もしましたか？": "6d7cd8f73b609e49_2d", "いいえ、きのうはしませんでした。あした散歩します！": "30b636ab9a995e8b_4b"};
+const SPK_I18N = {"鈴木": "Suzuki", "高橋": "Takahashi", "田中": "Tanaka", "伊藤": "Ito", "渡辺": "Watanabe", "山本": "Yamamoto", "中村": "Nakamura", "小林": "Kobayashi", "加藤": "Kato", "ブラウン": "Brown", "テイラー": "Taylor", "ウィルソン": "Wilson", "デイビス": "Davis", "クラーク": "Clark", "ホワイト": "White", "マーティン": "Martin", "ガルシア": "Garcia", "パク": "Park", "リン": "Lin", "スタッフ": "Staff", "店員": "Staff", "先生": "Teacher", "薬剤師": "Pharmacist", "医師": "Doctor", "医者": "Doctor", "先輩": "Senpai", "部長": "Manager"};
 
 const urlParams = new URLSearchParams(window.location.search);
 const urlPersona = urlParams.get('persona');

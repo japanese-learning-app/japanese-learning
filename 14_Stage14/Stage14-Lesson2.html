@@ -1123,10 +1123,10 @@
         <div class="example-item">
           <span class="ex-num">3</span>
           <div style="flex:1;">
-            <div class="ex-jp">カエデさんは もう <ruby>会議室<rt>かいぎしつ</rt></ruby>に いらっしゃいますよ。</div>
-            <div class="trans-line">Kaede is already in the meeting room.</div>
+            <div class="ex-jp">テイラーさんは もう <ruby>会議室<rt>かいぎしつ</rt></ruby>に いらっしゃいますよ。</div>
+            <div class="trans-line">Taylor is already in the meeting room.</div>
           </div>
-          <button class="audio-btn" data-speak="カエデさんはもう会議室にいらっしゃいますよ。" onclick="playOfficialTts(this.dataset.speak, this)">Listen</button>
+          <button class="audio-btn" data-speak="テイラーさんはもう会議室にいらっしゃいますよ。" onclick="playOfficialTts(this.dataset.speak, this)">Listen</button>
         </div>
         <div class="example-item">
           <span class="ex-num">4</span>
@@ -1193,12 +1193,12 @@
           </div>
         </div>
         <div class="drill-card" onclick="this.classList.toggle('revealed')">
-          <div class="drill-q">Q5. What did Kaede say? (尊敬語)</div>
+          <div class="drill-q">Q5. What did Taylor say? (尊敬語)</div>
           <div class="drill-hint">Tap to see the Japanese answer</div>
           <div class="drill-write-line"></div>
           <div class="drill-ans">
-            <span class="ans-jp">カエデさんは 何と おっしゃいましたか？</span>
-            <button class="audio-btn" data-speak="カエデさんは何とおっしゃいましたか？" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)">Listen</button>
+            <span class="ans-jp">テイラーさんは 何と おっしゃいましたか？</span>
+            <button class="audio-btn" data-speak="テイラーさんは何とおっしゃいましたか？" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)">Listen</button>
           </div>
         </div>
         <div class="drill-card" onclick="this.classList.toggle('revealed')">
@@ -1247,7 +1247,7 @@
               <div id="ui-japan-badge" class="japan-badge"></div>
               <div id="japan-chat-lines">
         <div class="chat-row">
-          <span class="spk-badge spk-staff" data-spk="メイ">メイ</span>
+          <span class="spk-badge spk-tanaka" data-spk="鈴木">鈴木</span>
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
               <div class="chat-jp">いらっしゃいませ！メニューは こちらの タブレットを ご<ruby>覧<rt>らん</rt></ruby>ください。</div>
@@ -1257,7 +1257,7 @@
           </div>
         </div>
         <div class="chat-row">
-          <span class="spk-badge spk-suzuki" data-spk="ユイ">ユイ</span>
+          <span class="spk-badge spk-suzuki" data-spk="伊藤">伊藤</span>
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
               <div class="chat-jp">ありがとうございます！<ruby>宇治<rt>うじ</rt></ruby><ruby>抹茶<rt>まっちゃ</rt></ruby>ラテの アイスを 1つ お<ruby>願<rt>ねが</rt></ruby>いします。</div>
@@ -1267,7 +1267,7 @@
           </div>
         </div>
         <div class="chat-row">
-          <span class="spk-badge spk-staff" data-spk="メイ">メイ</span>
+          <span class="spk-badge spk-tanaka" data-spk="鈴木">鈴木</span>
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
               <div class="chat-jp"><ruby>店内<rt>てんない</rt></ruby>で お<ruby>召<rt>め</rt></ruby>し<ruby>上<rt>あ</rt></ruby>がりですか？</div>
@@ -1277,7 +1277,7 @@
           </div>
         </div>
         <div class="chat-row">
-          <span class="spk-badge spk-suzuki" data-spk="ユイ">ユイ</span>
+          <span class="spk-badge spk-suzuki" data-spk="伊藤">伊藤</span>
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
               <div class="chat-jp">はい、<ruby>店内<rt>てんない</rt></ruby>で お<ruby>願<rt>ねが</rt></ruby>いします！ — かしこまりました、お<ruby>席<rt>せき</rt></ruby>で <ruby>少々<rt>しょうしょう</rt></ruby> お<ruby>待<rt>ま</rt></ruby>ちください。</div>
@@ -1525,8 +1525,8 @@
 const R2_BASE = 'https://pub-95dd142a51f242c2916c8214162da494.r2.dev';
 const UI_ALL = {"en": {"back": "← Index", "furiOn": "Furigana: ON", "furiOff": "Furigana: OFF", "estPrefix": "Est. {d} min", "fcPrefix": "Flashcards: ", "goalHead": "Lesson Goal", "tabs": ["Grammar & Visuals", "Examples & Audio", "Speaking Drill", "Talk About You", "Real Japan Chat", "Homework"], "sec1": "Grammar Formulas & Visual Guide", "pitfallHead": "Common Mistakes vs Natural Japanese", "ngBadge": "✕ Mistake", "okBadge": "✓ Natural", "sec2": "Key Examples (Tap to listen)", "sec3": "Instant Speaking Drill (Say it aloud, then tap!)", "drillDesc": "Look at the English first and say it out loud in Japanese. Tap any card to reveal the answer and hear native Google Neural2 audio!", "showAll": "Show All Answers", "hideAll": "Hide All", "tapHint": "Tap to see the Japanese answer", "sec4": "Talk About Yourself! (Speaking Interview)", "pDesc": "Synced with your lifestyle profile — practice answering realistic questions about your own life!", "personas": {"student": "Student", "worker": "Working Adult", "life": "Daily Life", "travel": "Travel & Culture"}, "sec5": "Real Conversation in Japan!", "maskOn": "Hide Japanese to practice", "maskOff": "Show Japanese", "listen": "Listen", "sitKicker": "Linked Situation Practice (Coming Soon)", "sitBtn": "Practice This Situation →", "fcKicker": "Flashcards for This Lesson", "fcDesc": "Review the exact homework words used in this lesson with native audio and 3D flashcards.", "fcBtn": "Open Flashcards →", "prevBtn": "← Previous (Lesson {n})", "nextBtn": "Next Lesson (Lesson {n}) →", "idxBtn": "Back to Index", "doneBtn": "Stage 14 Complete! Back to Index", "okConfirm": "Got it!"}};
 const LESSON_DATA = {"num": 2, "stage_code": "Stage 14", "lesson_id": "14-2", "hw_id": "hw_textbook_Stage14-Lesson2", "rel_url": "14_Stage14/Stage14-Lesson2.html", "file": "Stage14-Lesson2.html", "next": "Stage14-Lesson3.html", "prev": "Stage14-Lesson1.html", "fc": "#80 Honorific Language (尊敬語: Raising Others ↑)", "title_jp": "こちらへ いらっしゃいます・お<ruby>待<rt>ま</rt></ruby>ちください（<ruby>尊敬語<rt>そんけいご</rt></ruby>）", "subtitle": {"ja": "尊敬語（いらっしゃる・おっしゃる / お〜になる / お〜ください）", "en": "Honorific Language (尊敬語: Raising Others)"}, "title_plain": "Stage 14 - Lesson 2: こちらへいらっしゃいます・お待ちください（尊敬語）", "illust": "../images/stage12_dialogue.jpg", "illust_caption": {"en": "Understand staff, announcements, and polite clients effortlessly by mastering Honorifics (尊敬語)!"}, "goal": {"en": "Use special honorific verbs (いらっしゃる・召し上がる・おっしゃる・ご覧になる), おVになる, and polite おVください."}, "diagram_head": {"en": "At a Glance: Real-World 尊敬語 You Hear Every Day in Japan"}, "personas": {"student": ["カフェで「<ruby>店内<rt>てんない</rt></ruby>で お<ruby>召<rt>め</rt></ruby>し<ruby>上<rt>あ</rt></ruby>がりですか？」と <ruby>聞<rt>き</rt></ruby>かれたことが ありますか？", "「いらっしゃいませ」も「いらっしゃる」から <ruby>来<rt>き</rt></ruby>ていますね！", "「<ruby>少々<rt>しょうしょう</rt></ruby> お<ruby>待<rt>ま</rt></ruby>ちください」を <ruby>言<rt>い</rt></ruby>ってみましょう。"], "worker": ["メールで「ご<ruby>確認<rt>かくにん</rt></ruby>ください」「ご<ruby>連絡<rt>れんらく</rt></ruby>ください」は よく <ruby>使<rt>つか</rt></ruby>いますね！", "<ruby>上司<rt>じょうし</rt></ruby>や <ruby>お客様<rt>おきゃくさま</rt></ruby>の 行動を <ruby>尊敬語<rt>そんけいご</rt></ruby>で 1つ <ruby>言<rt>い</rt></ruby>ってみましょう。", "「お<ruby>名前<rt>なまえ</rt></ruby>を <ruby>教<rt>おし</rt></ruby>えていただけますか」と <ruby>合<rt>あ</rt></ruby>わせて <ruby>使<rt>つか</rt></ruby>えますね。"], "life": ["<ruby>日本<rt>にほん</rt></ruby>の <ruby>駅<rt>えき</rt></ruby>や お<ruby>店<rt>みせ</rt></ruby>で よく <ruby>聞<rt>き</rt></ruby>く「お〜ください / ご〜ください」は 何ですか？", "「ご<ruby>自由<rt>じゆう</rt></ruby>に お<ruby>取<rt>と</rt></ruby>りください」の意味が わかりますか？", "「ご<ruby>利用<rt>りよう</rt></ruby>ありがとうございます」は セルフレジでも <ruby>聞<rt>き</rt></ruby>きますね！"], "travel": ["ホテルで「こちらに お<ruby>座<rt>すわ</rt></ruby>りください」と <ruby>案内<rt>あんない</rt></ruby>されたら わかりますね！", "「お<ruby>会計<rt>かいけい</rt></ruby>は こちらで お<ruby>願<rt>ねが</rt></ruby>いします」も <ruby>毎回<rt>まいかい</rt></ruby> <ruby>聞<rt>き</rt></ruby>きます！", "「どうぞ お<ruby>召<rt>め</rt></ruby>し<ruby>上<rt>あ</rt></ruby>がりください」は とても <ruby>気持<rt>きも</rt></ruby>ちいい <ruby>言葉<rt>ことば</rt></ruby>ですね。"]}, "personas_speak": {"student": ["カフェで店内でお召し上がりですか？と聞かれたことがありますか？", "いらっしゃいませもいらっしゃるから来ていますね！", "少々お待ちください、を言ってみましょう。"], "worker": ["メールでご確認ください、ご連絡ください、はよく使いますね！", "上司やお客様の行動を尊敬語で一つ言ってみましょう。", "お名前を教えていただけますか、と合わせて使えますね。"], "life": ["日本の駅やお店でよく聞く、おください、ごください、は何ですか？", "ご自由にお取りください、の意味がわかりますか？", "ご利用ありがとうございます、はセルフレジでも聞きますね！"], "travel": ["ホテルでこちらにお座りください、と案内されたらわかりますね！", "お会計はこちらでお願いします、も毎回聞きます！", "どうぞお召し上がりください、はとても気持ちいい言葉ですね。"]}, "japan_scene": {"badge": {"en": "Scene: Ordering at a Specialty Matcha Bar"}, "situation_name": {"en": "Understanding Staff Honorifics Smoothly"}, "situation_desc": {"en": "Recognize お召し上がり, お待ちください, and ご覧ください in real hospitality Japanese."}}};
-const R2_AUDIO_MAP = {"お飲み物は店内でお召し上がりですか？テイクアウトですか？": "b9b515511afd8d5e_54", "少々お待ちください。すぐご用意いたします。": "b79acec66a356028_3f", "カエデさんはもう会議室にいらっしゃいますよ。": "87bbe3c837a4d072_42", "こちらのQRコードからメニューをご覧ください。": "c77ccaaaedfadf28_41", "少々お待ちください。": "a1142027e619c4cf_1e", "こちらをご覧ください。": "e180208abf725bdc_21", "このメールをご確認ください。": "bee147e01e5d82f6_2a", "先生はいらっしゃいますか？": "83d6417ee224844e_27", "カエデさんは何とおっしゃいましたか？": "00896e9df752d8f2_36", "お気をつけて！": "94f7fdbef3f99d7a_15", "カフェで店内でお召し上がりですか？と聞かれたことがありますか？": "52075954f348de25_5d", "いらっしゃいませもいらっしゃるから来ていますね！": "7a153e9a029eb606_48", "少々お待ちください、を言ってみましょう。": "3d1434d14185b155_3c", "メールでご確認ください、ご連絡ください、はよく使いますね！": "8ed97f62f2dab728_57", "上司やお客様の行動を尊敬語で一つ言ってみましょう。": "3f7dc136c5e222c2_4b", "お名前を教えていただけますか、と合わせて使えますね。": "b36e2db0e128b128_4e", "日本の駅やお店でよく聞く、おください、ごください、は何ですか？": "415a8566f32c8828_5d", "ご自由にお取りください、の意味がわかりますか？": "8e76cc21bb51b2fe_45", "ご利用ありがとうございます、はセルフレジでも聞きますね！": "abe4e20c78851888_54", "ホテルでこちらにお座りください、と案内されたらわかりますね！": "8a40b2a01e0b5144_5a", "お会計はこちらでお願いします、も毎回聞きます！": "b81edd18e383dc50_45", "どうぞお召し上がりください、はとても気持ちいい言葉ですね。": "90deba2944f11bb1_57", "いらっしゃいませ！メニューはこちらのタブレットをご覧ください。": "03382af9413aebe8_5d", "ありがとうございます！宇治抹茶ラテのアイスを一つお願いします。": "a54b6a073b7f96a0_5d", "店内でお召し上がりですか？": "f572cd1a4e2f5e91_27", "はい、店内でお願いします！かしこまりました、お席で少々お待ちください。": "444d5d8b5752bffc_69"};
-const SPK_I18N = { "ハルト": "Haruto", "ユイ": "Yui", "リク": "Riku", "メイ": "Mei", "ソウタ": "Sota", "アオイ": "Aoi", "カエデ": "Kaede", "スタッフ": "Staff", "店員": "Staff", "先生": "Teacher", "薬剤師": "Pharmacist", "医師": "Doctor", "医者": "Doctor", "先輩": "Senpai", "部長": "Manager" };
+const R2_AUDIO_MAP = {"お飲み物は店内でお召し上がりですか？テイクアウトですか？": "b9b515511afd8d5e_54", "少々お待ちください。すぐご用意いたします。": "b79acec66a356028_3f", "テイラーさんはもう会議室にいらっしゃいますよ。": "9275f337d5eab992_45", "こちらのQRコードからメニューをご覧ください。": "c77ccaaaedfadf28_41", "少々お待ちください。": "a1142027e619c4cf_1e", "こちらをご覧ください。": "e180208abf725bdc_21", "このメールをご確認ください。": "bee147e01e5d82f6_2a", "先生はいらっしゃいますか？": "83d6417ee224844e_27", "テイラーさんは何とおっしゃいましたか？": "64ccb8a1f4235a52_39", "お気をつけて！": "94f7fdbef3f99d7a_15", "カフェで店内でお召し上がりですか？と聞かれたことがありますか？": "52075954f348de25_5d", "いらっしゃいませもいらっしゃるから来ていますね！": "7a153e9a029eb606_48", "少々お待ちください、を言ってみましょう。": "3d1434d14185b155_3c", "メールでご確認ください、ご連絡ください、はよく使いますね！": "8ed97f62f2dab728_57", "上司やお客様の行動を尊敬語で一つ言ってみましょう。": "3f7dc136c5e222c2_4b", "お名前を教えていただけますか、と合わせて使えますね。": "b36e2db0e128b128_4e", "日本の駅やお店でよく聞く、おください、ごください、は何ですか？": "415a8566f32c8828_5d", "ご自由にお取りください、の意味がわかりますか？": "8e76cc21bb51b2fe_45", "ご利用ありがとうございます、はセルフレジでも聞きますね！": "abe4e20c78851888_54", "ホテルでこちらにお座りください、と案内されたらわかりますね！": "8a40b2a01e0b5144_5a", "お会計はこちらでお願いします、も毎回聞きます！": "b81edd18e383dc50_45", "どうぞお召し上がりください、はとても気持ちいい言葉ですね。": "90deba2944f11bb1_57", "いらっしゃいませ！メニューはこちらのタブレットをご覧ください。": "03382af9413aebe8_5d", "ありがとうございます！宇治抹茶ラテのアイスを一つお願いします。": "a54b6a073b7f96a0_5d", "店内でお召し上がりですか？": "f572cd1a4e2f5e91_27", "はい、店内でお願いします！かしこまりました、お席で少々お待ちください。": "444d5d8b5752bffc_69"};
+const SPK_I18N = {"鈴木": "Suzuki", "高橋": "Takahashi", "田中": "Tanaka", "伊藤": "Ito", "渡辺": "Watanabe", "山本": "Yamamoto", "中村": "Nakamura", "小林": "Kobayashi", "加藤": "Kato", "ブラウン": "Brown", "テイラー": "Taylor", "ウィルソン": "Wilson", "デイビス": "Davis", "クラーク": "Clark", "ホワイト": "White", "マーティン": "Martin", "ガルシア": "Garcia", "パク": "Park", "リン": "Lin", "スタッフ": "Staff", "店員": "Staff", "先生": "Teacher", "薬剤師": "Pharmacist", "医師": "Doctor", "医者": "Doctor", "先輩": "Senpai", "部長": "Manager"};
 
 const urlParams = new URLSearchParams(window.location.search);
 const urlPersona = urlParams.get('persona');

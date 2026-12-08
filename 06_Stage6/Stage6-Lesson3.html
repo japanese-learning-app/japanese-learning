@@ -1115,10 +1115,10 @@
         <div class="example-item">
           <span class="ex-num">2</span>
           <div style="flex:1;">
-            <div class="ex-jp">ハルトさんは ピアノを ひくことが できます。</div>
-            <div class="trans-line">Haruto can play the piano.</div>
+            <div class="ex-jp">ガルシアさんは ピアノを ひくことが できます。</div>
+            <div class="trans-line">Garcia can play the piano.</div>
           </div>
-          <button class="audio-btn" data-speak="ハルトさんはピアノをひくことができます。" onclick="playOfficialTts(this.dataset.speak, this)">Listen</button>
+          <button class="audio-btn" data-speak="ガルシアさんはピアノをひくことができます。" onclick="playOfficialTts(this.dataset.speak, this)">Listen</button>
         </div>
         <div class="example-item">
           <span class="ex-num">3</span>
@@ -1247,17 +1247,17 @@
               <div id="ui-japan-badge" class="japan-badge"></div>
               <div id="japan-chat-lines">
         <div class="chat-row">
-          <span class="spk-badge spk-suzuki" data-spk="ユイ">ユイ</span>
+          <span class="spk-badge spk-tanaka" data-spk="鈴木">鈴木</span>
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
-              <div class="chat-jp">ハルトさんの <ruby>趣味<rt>しゅみ</rt></ruby>は 何ですか？</div>
-              <button class="audio-btn" data-speak="ハルトさんの趣味は何ですか？" onclick="playOfficialTts(this.dataset.speak, this)">Listen</button>
+              <div class="chat-jp">ガルシアさんの <ruby>趣味<rt>しゅみ</rt></ruby>は 何ですか？</div>
+              <button class="audio-btn" data-speak="ガルシアさんの趣味は何ですか？" onclick="playOfficialTts(this.dataset.speak, this)">Listen</button>
             </div>
-            <div class="trans-line">Haruto, what is your hobby?</div>
+            <div class="trans-line">Garcia, what is your hobby?</div>
           </div>
         </div>
         <div class="chat-row">
-          <span class="spk-badge spk-tanaka" data-spk="ハルト">ハルト</span>
+          <span class="spk-badge spk-suzuki" data-spk="ガルシア">ガルシア</span>
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
               <div class="chat-jp">わたしの <ruby>趣味<rt>しゅみ</rt></ruby>は <ruby>料理<rt>りょうり</rt></ruby>を <ruby>作<rt>つく</rt></ruby>ることです！</div>
@@ -1267,7 +1267,7 @@
           </div>
         </div>
         <div class="chat-row">
-          <span class="spk-badge spk-suzuki" data-spk="ユイ">ユイ</span>
+          <span class="spk-badge spk-tanaka" data-spk="鈴木">鈴木</span>
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
               <div class="chat-jp">すごいですね！<ruby>日本料理<rt>にほんりょうり</rt></ruby>も <ruby>作<rt>つく</rt></ruby>ることが できますか？</div>
@@ -1277,7 +1277,7 @@
           </div>
         </div>
         <div class="chat-row">
-          <span class="spk-badge spk-tanaka" data-spk="ハルト">ハルト</span>
+          <span class="spk-badge spk-suzuki" data-spk="ガルシア">ガルシア</span>
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
               <div class="chat-jp">はい、カレーや みそ<ruby>汁<rt>しる</rt></ruby>を <ruby>作<rt>つく</rt></ruby>ることが できますよ！</div>
@@ -1525,8 +1525,8 @@
 const R2_BASE = 'https://pub-95dd142a51f242c2916c8214162da494.r2.dev';
 const UI_ALL = {"en": {"back": "← Index", "furiOn": "Furigana: ON", "furiOff": "Furigana: OFF", "estPrefix": "Est. {d} min", "fcPrefix": "Flashcards: ", "goalHead": "Lesson Goal", "tabs": ["Grammar & Visuals", "Examples & Audio", "Speaking Drill", "Talk About You", "Real Japan Chat", "Homework"], "sec1": "Grammar Formulas & Visual Guide", "pitfallHead": "Common Mistakes vs Natural Japanese", "ngBadge": "✕ Mistake", "okBadge": "✓ Natural", "sec2": "Key Examples (Tap to listen)", "sec3": "Instant Speaking Drill (Say it aloud, then tap!)", "drillDesc": "Look at the English first and say it out loud in Japanese. Tap any card to reveal the answer and hear native Google Neural2 audio!", "showAll": "Show All Answers", "hideAll": "Hide All", "tapHint": "Tap to see the Japanese answer", "sec4": "Talk About Yourself! (Speaking Interview)", "pDesc": "Synced with your lifestyle profile — practice answering realistic questions about your own life!", "personas": {"student": "Student", "worker": "Working Adult", "life": "Daily Life", "travel": "Travel & Culture"}, "sec5": "Real Conversation in Japan!", "maskOn": "Hide Japanese to practice", "maskOff": "Show Japanese", "listen": "Listen", "sitKicker": "Linked Situation Practice (Coming Soon)", "sitBtn": "Practice This Situation →", "fcKicker": "Flashcards for This Lesson", "fcDesc": "Review the exact homework words used in this lesson with native audio and 3D flashcards.", "fcBtn": "Open Flashcards →", "prevBtn": "← Previous (Lesson {n})", "nextBtn": "Next Lesson (Lesson {n}) →", "idxBtn": "Back to Index", "doneBtn": "Stage 6 Complete! Back to Index", "okConfirm": "Got it!"}};
 const LESSON_DATA = {"num": 3, "stage_code": "Stage 6", "lesson_id": "6-3", "hw_id": "hw_textbook_Stage6-Lesson3", "rel_url": "06_Stage6/Stage6-Lesson3.html", "file": "Stage6-Lesson3.html", "next": "Stage6-Lesson4.html", "prev": "Stage6-Lesson2.html", "fc": "#54 Town/Movement & #57 Nature/Hobbies/Study", "title_jp": "<ruby>趣味<rt>しゅみ</rt></ruby>は <ruby>写真<rt>しゃしん</rt></ruby>を <ruby>撮<rt>と</rt></ruby>ることです（<ruby>辞書形<rt>じしょけい</rt></ruby>・〜ことができる）", "subtitle": {"ja": "辞書形 ＋ 趣味は〜ことです / 〜ことができます", "en": "Dictionary Form, Hobbies (〜こと) & Can Do"}, "title_plain": "Stage 6 - Lesson 3: 趣味は写真を撮ることです（辞書形・〜ことができる）", "illust": "../images/stage6_dialogue.jpg", "illust_caption": {"en": "Unlock the Dictionary Form to talk about your hobbies (〜ことです) and abilities (〜ことができます)!"}, "goal": {"en": "Convert verbs to Dictionary Form (辞書形) and use Vこと (hobbies) and Vことができます (can do)."}, "diagram_head": {"en": "At a Glance: Dictionary Form 3-Group Map"}, "personas": {"student": ["あなたの <ruby>趣味<rt>しゅみ</rt></ruby>は 何ですか？（〜ことです）", "ひらがなと カタカナを <ruby>書<rt>か</rt></ruby>くことが できますか？", "どんな <ruby>料理<rt>りょうり</rt></ruby>を <ruby>作<rt>つく</rt></ruby>ることが できますか？"], "worker": ["お<ruby>休<rt>やす</rt></ruby>みの <ruby>日<rt>ひ</rt></ruby>の <ruby>趣味<rt>しゅみ</rt></ruby>は 何ですか？", "<ruby>車<rt>くるま</rt></ruby>を <ruby>運転<rt>うんてん</rt></ruby>することが できますか？", "あなたの <ruby>仕事<rt>しごと</rt></ruby>は <ruby>家<rt>いえ</rt></ruby>で することが できますか？"], "life": ["ご<ruby>家族<rt>かぞく</rt></ruby>の <ruby>趣味<rt>しゅみ</rt></ruby>は 何ですか？", "<ruby>泳<rt>およ</rt></ruby>ぐことが できますか？<ruby>自転車<rt>じてんしゃ</rt></ruby>に <ruby>乗<rt>の</rt></ruby>ることが できますか？", "はしを <ruby>使<rt>つか</rt></ruby>うことが できますか？"], "travel": ["ホテルで <ruby>荷物<rt>にもつ</rt></ruby>を <ruby>預<rt>あず</rt></ruby>けることが できますか？", "ここで <ruby>写真<rt>しゃしん</rt></ruby>を <ruby>撮<rt>と</rt></ruby>ることが できますか？", "あなたの <ruby>町<rt>まち</rt></ruby>で 何を することが できますか？"]}, "personas_speak": {"student": ["あなたの趣味は何ですか？", "ひらがなとカタカナを書くことができますか？", "どんな料理を作ることができますか？"], "worker": ["お休みの日の趣味は何ですか？", "車を運転することができますか？", "あなたの仕事は家ですることができますか？"], "life": ["ご家族の趣味は何ですか？", "泳ぐことができますか？自転車に乗ることができますか？", "はしを使うことができますか？"], "travel": ["ホテルで荷物を預けることができますか？", "ここで写真を撮ることができますか？", "あなたの町で何をすることができますか？"]}, "japan_scene": {"badge": {"en": "Scene: Talking About Hobbies & Special Skills"}, "situation_name": {"en": "Sharing Hobbies & Abilities"}, "situation_desc": {"en": "Introduce your hobby with 〜ことです and ask about skills with 〜ことができますか."}}};
-const R2_AUDIO_MAP = {"わたしの趣味はカフェで本を読むことです。": "2e8906b38822bf01_3c", "ハルトさんはピアノをひくことができます。": "b13c967f10ab80a3_3c", "すみません、ここでクレジットカードを使うことができますか？": "b6bed5cec7e7854a_57", "わたしは車を運転することができます。": "843d184c6c578c12_36", "趣味は映画を見ることです。": "1b7ef801dcbe22fe_27", "趣味は写真を撮ることです。": "86c12059a2d880c7_27", "ひらがなを読むことができます。": "a0445cac6d262549_2d", "日本料理を作ることができます。": "9a1e5ae61a397f9e_2d", "ここでワイファイを使うことができますか？": "122b773388322672_3c", "わたしは泳ぐことができません。": "40bbb113b59e37a3_2d", "あなたの趣味は何ですか？": "809546a3842f3988_24", "ひらがなとカタカナを書くことができますか？": "802a916431a115ef_3f", "どんな料理を作ることができますか？": "de7ed8823dc97e9d_33", "お休みの日の趣味は何ですか？": "cd841d4b39ae1361_2a", "車を運転することができますか？": "4bde21f9bf35d947_2d", "あなたの仕事は家ですることができますか？": "4d077c8e59387d7e_3c", "ご家族の趣味は何ですか？": "678038c7e68dc490_24", "泳ぐことができますか？自転車に乗ることができますか？": "860de174f8098661_4e", "はしを使うことができますか？": "3728e5da4b629d7d_2a", "ホテルで荷物を預けることができますか？": "2f39852eb86a37eb_39", "ここで写真を撮ることができますか？": "ccf5d37ba0c420da_33", "あなたの町で何をすることができますか？": "8f76e41e118ea2c7_39", "ハルトさんの趣味は何ですか？": "0ecbddfe55de503a_2a", "わたしの趣味は料理を作ることです！": "e9aebfb5851c135f_33", "すごいですね！日本料理も作ることができますか？": "53b2c169e109bf6a_45", "はい、カレーやみそ汁を作ることができますよ！": "182063a2cfaa1614_42"};
-const SPK_I18N = { "ハルト": "Haruto", "ユイ": "Yui", "リク": "Riku", "メイ": "Mei", "ソウタ": "Sota", "アオイ": "Aoi", "カエデ": "Kaede", "スタッフ": "Staff", "店員": "Staff", "先生": "Teacher", "薬剤師": "Pharmacist", "医師": "Doctor", "医者": "Doctor", "先輩": "Senpai", "部長": "Manager" };
+const R2_AUDIO_MAP = {"わたしの趣味はカフェで本を読むことです。": "2e8906b38822bf01_3c", "ガルシアさんはピアノをひくことができます。": "7705043d4c945ef2_3f", "すみません、ここでクレジットカードを使うことができますか？": "b6bed5cec7e7854a_57", "わたしは車を運転することができます。": "843d184c6c578c12_36", "趣味は映画を見ることです。": "1b7ef801dcbe22fe_27", "趣味は写真を撮ることです。": "86c12059a2d880c7_27", "ひらがなを読むことができます。": "a0445cac6d262549_2d", "日本料理を作ることができます。": "9a1e5ae61a397f9e_2d", "ここでワイファイを使うことができますか？": "122b773388322672_3c", "わたしは泳ぐことができません。": "40bbb113b59e37a3_2d", "あなたの趣味は何ですか？": "809546a3842f3988_24", "ひらがなとカタカナを書くことができますか？": "802a916431a115ef_3f", "どんな料理を作ることができますか？": "de7ed8823dc97e9d_33", "お休みの日の趣味は何ですか？": "cd841d4b39ae1361_2a", "車を運転することができますか？": "4bde21f9bf35d947_2d", "あなたの仕事は家ですることができますか？": "4d077c8e59387d7e_3c", "ご家族の趣味は何ですか？": "678038c7e68dc490_24", "泳ぐことができますか？自転車に乗ることができますか？": "860de174f8098661_4e", "はしを使うことができますか？": "3728e5da4b629d7d_2a", "ホテルで荷物を預けることができますか？": "2f39852eb86a37eb_39", "ここで写真を撮ることができますか？": "ccf5d37ba0c420da_33", "あなたの町で何をすることができますか？": "8f76e41e118ea2c7_39", "ガルシアさんの趣味は何ですか？": "e6c57826e81c1d0f_2d", "わたしの趣味は料理を作ることです！": "e9aebfb5851c135f_33", "すごいですね！日本料理も作ることができますか？": "53b2c169e109bf6a_45", "はい、カレーやみそ汁を作ることができますよ！": "182063a2cfaa1614_42"};
+const SPK_I18N = {"鈴木": "Suzuki", "高橋": "Takahashi", "田中": "Tanaka", "伊藤": "Ito", "渡辺": "Watanabe", "山本": "Yamamoto", "中村": "Nakamura", "小林": "Kobayashi", "加藤": "Kato", "ブラウン": "Brown", "テイラー": "Taylor", "ウィルソン": "Wilson", "デイビス": "Davis", "クラーク": "Clark", "ホワイト": "White", "マーティン": "Martin", "ガルシア": "Garcia", "パク": "Park", "リン": "Lin", "スタッフ": "Staff", "店員": "Staff", "先生": "Teacher", "薬剤師": "Pharmacist", "医師": "Doctor", "医者": "Doctor", "先輩": "Senpai", "部長": "Manager"};
 
 const urlParams = new URLSearchParams(window.location.search);
 const urlPersona = urlParams.get('persona');

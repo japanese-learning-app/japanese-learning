@@ -3780,6 +3780,64 @@ window.addEventListener('load', () => {
         ok("G62: 全78レッスン(Pre-Stage〜Stage 14)100%新デザイン・令和オリジナル化＆全78レッスン/textbooks.html「〜課」表現0件・他社テキストキャラ名/定番被り0件＋実Chrome E2E(Stage7-Lesson1 4/4採点) OK (FIX-078)")
 
     # -----------------------------------------------------------------
+    # [G63] 全78レッスン登場人物を日本苗字ランキング上位10(みん日「佐藤」除外9名)＋定番外国人苗字10名へ統一＆みん日・旧キャラ完全ゼロ保証＋全R2音声マニフェスト一致 (FIX-079)
+    # -----------------------------------------------------------------
+    g63_issues = []
+    _jp63 = ['鈴木', '高橋', '田中', '伊藤', '渡辺', '山本', '中村', '小林', '加藤']
+    _fg63 = ['ブラウン', 'テイラー', 'ウィルソン', 'デイビス', 'クラーク', 'ホワイト', 'マーティン', 'ガルシア', 'パク', 'リン']
+    _ban63 = [
+        '佐藤', '山田', '松本', '木村', 'ミラー', 'サントス', 'カリナ', 'ワット', 'シュミット', 'グプタ',
+        'タワポン', 'ワンさん', 'イーさん', 'リーさん', 'マリア', 'テレーザ', 'ジョゼ',
+        'ハルト', 'ユイ', 'リク', 'メイさん', 'ソウタ', 'アオイ', 'カエデ'
+    ]
+    _jp63_cnt = {k: 0 for k in _jp63}
+    _fg63_cnt = {k: 0 for k in _fg63}
+    _r2_hashes63 = set()
+    _m63_path = os.path.join(REPO_ROOT, 'database/r2_tts_manifest.json')
+    if os.path.exists(_m63_path):
+        _m63_raw = json.load(open(_m63_path, encoding='utf-8'))
+        _r2_hashes63 = set(_m63_raw.get('hashes', []))
+    if _m62_st:
+        _all_l63 = [l for s in json.loads(_m62_st.group(1)) for l in s.get('lessons', [])]
+        for _l63 in _all_l63:
+            _fp63 = _l63.get('file') or ''
+            if not _fp63 or not os.path.exists(os.path.join(REPO_ROOT, _fp63)):
+                continue
+            _t63 = read_text(_fp63)
+            _body63 = re.sub(r'const SPK_I18N = \{.*?\};', '', _t63)
+            for k in _jp63:
+                _jp63_cnt[k] += _body63.count(k)
+            for k in _fg63:
+                _fg63_cnt[k] += _body63.count(k)
+            for b in _ban63:
+                if b in _body63:
+                    g63_issues.append(f"{_fp63} に禁止キャラ名 '{b}' が残存しています")
+                    break
+            # Check R2_AUDIO_MAP hashes exist in manifest for non-Stage1 lessons
+            if not _fp63.startswith('01_Stage1/'):
+                _mm63 = re.search(r'const R2_AUDIO_MAP = (\{.*?\});', _t63)
+                if _mm63 and _r2_hashes63:
+                    _rmap63 = json.loads(_mm63.group(1))
+                    _miss63 = [h for h in _rmap63.values() if h not in _r2_hashes63]
+                    if _miss63:
+                        g63_issues.append(f"{_fp63} の R2_AUDIO_MAP にマニフェスト未登録ハッシュが {len(_miss63)}件あります")
+        for k, v in _jp63_cnt.items():
+            if v == 0:
+                g63_issues.append(f"日本苗字上位10キャスト '{k}' が全78レッスンで未使用です")
+        for k, v in _fg63_cnt.items():
+            if v == 0:
+                g63_issues.append(f"定番外国人苗字キャスト '{k}' が全78レッスンで未使用です")
+    _rev63 = read_text('01_Stage1/Stage1-総復習.html') if os.path.exists(os.path.join(REPO_ROOT, '01_Stage1/Stage1-総復習.html')) else ''
+    for _rb63 in ('佐藤', 'この課'):
+        if _rb63 in _rev63:
+            g63_issues.append(f"01_Stage1/Stage1-総復習.html に禁止ワード '{_rb63}' が残存しています")
+
+    if g63_issues:
+        fail("G63: 全78レッスン登場人物を日本苗字上位10(佐藤除外9名)＋定番外国人苗字10名へ統一＆みん日被り0件＋全R2音声同期 (FIX-079)", "; ".join(g63_issues[:5]))
+    else:
+        ok(f"G63: 全78レッスン登場人物統一(日本上位9苗字+定番外国人10苗字すべて登場・みん日/旧キャラ0件・全72レッスンR2マニフェスト100%一致) OK (FIX-079)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

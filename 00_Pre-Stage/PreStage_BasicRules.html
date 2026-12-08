@@ -1247,7 +1247,7 @@
               <div id="ui-japan-badge" class="japan-badge"></div>
               <div id="japan-chat-lines">
         <div class="chat-row">
-          <span class="spk-badge spk-suzuki" data-spk="先生">先生</span>
+          <span class="spk-badge spk-staff" data-spk="先生">先生</span>
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
               <div class="chat-jp">はじめまして！どうぞ よろしく お<ruby>願<rt>ねが</rt></ruby>いします。</div>
@@ -1257,7 +1257,7 @@
           </div>
         </div>
         <div class="chat-row">
-          <span class="spk-badge spk-tanaka" data-spk="ハルト">ハルト</span>
+          <span class="spk-badge spk-tanaka" data-spk="ブラウン">ブラウン</span>
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
               <div class="chat-jp">はじめまして！よろしく お<ruby>願<rt>ねが</rt></ruby>いします。</div>
@@ -1267,7 +1267,7 @@
           </div>
         </div>
         <div class="chat-row">
-          <span class="spk-badge spk-suzuki" data-spk="先生">先生</span>
+          <span class="spk-badge spk-staff" data-spk="先生">先生</span>
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
               <div class="chat-jp">わかりましたか？わからないときは <ruby>言<rt>い</rt></ruby>ってくださいね。</div>
@@ -1277,7 +1277,7 @@
           </div>
         </div>
         <div class="chat-row">
-          <span class="spk-badge spk-tanaka" data-spk="ハルト">ハルト</span>
+          <span class="spk-badge spk-tanaka" data-spk="ブラウン">ブラウン</span>
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
               <div class="chat-jp">はい、わかりました！もう<ruby>一度<rt>いちど</rt></ruby> お<ruby>願<rt>ねが</rt></ruby>いします。</div>
@@ -1526,7 +1526,7 @@ const R2_BASE = 'https://pub-95dd142a51f242c2916c8214162da494.r2.dev';
 const UI_ALL = {"en": {"back": "← Index", "furiOn": "Furigana: ON", "furiOff": "Furigana: OFF", "estPrefix": "Est. {d} min", "fcPrefix": "Flashcards: ", "goalHead": "Lesson Goal", "tabs": ["Grammar & Visuals", "Examples & Audio", "Speaking Drill", "Talk About You", "Real Japan Chat", "Homework"], "sec1": "Grammar Formulas & Visual Guide", "pitfallHead": "Common Mistakes vs Natural Japanese", "ngBadge": "✕ Mistake", "okBadge": "✓ Natural", "sec2": "Key Examples (Tap to listen)", "sec3": "Instant Speaking Drill (Say it aloud, then tap!)", "drillDesc": "Look at the English first and say it out loud in Japanese. Tap any card to reveal the answer and hear native Google Neural2 audio!", "showAll": "Show All Answers", "hideAll": "Hide All", "tapHint": "Tap to see the Japanese answer", "sec4": "Talk About Yourself! (Speaking Interview)", "pDesc": "Synced with your lifestyle profile — practice answering realistic questions about your own life!", "personas": {"student": "Student", "worker": "Working Adult", "life": "Daily Life", "travel": "Travel & Culture"}, "sec5": "Real Conversation in Japan!", "maskOn": "Hide Japanese to practice", "maskOff": "Show Japanese", "listen": "Listen", "sitKicker": "Linked Situation Practice (Coming Soon)", "sitBtn": "Practice This Situation →", "fcKicker": "Flashcards for This Lesson", "fcDesc": "Review the exact homework words used in this lesson with native audio and 3D flashcards.", "fcBtn": "Open Flashcards →", "prevBtn": "← Previous (Lesson {n})", "nextBtn": "Next Lesson (Lesson {n}) →", "idxBtn": "Back to Index", "doneBtn": "Pre-Stage Complete! Back to Index", "okConfirm": "Got it!"}};
 const LESSON_DATA = {"num": 1, "stage_code": "Pre-Stage", "lesson_id": "P-1", "hw_id": "hw_textbook_PreStage_BasicRules", "rel_url": "00_Pre-Stage/PreStage_BasicRules.html", "file": "PreStage_BasicRules.html", "next": "PreStage-Lesson2.html", "prev": null, "fc": "#00–#01 Classroom Words & Essential Phrases", "title_jp": "<ruby>日本語<rt>にほんご</rt></ruby>の <ruby>基本<rt>きほん</rt></ruby>ルール ＆ <ruby>教室<rt>きょうしつ</rt></ruby>フレーズ", "subtitle": {"ja": "日本語の基本ルール（3文字・1拍・語順）＆ 教室フレーズ", "en": "Japanese Basic Rules (3 Scripts, Rhythm, SOV) & Classroom Phrases"}, "title_plain": "Pre-Stage - Lesson 1: 日本語の基本ルール＆教室フレーズ", "illust": "../images/stage0_dialogue.jpg", "illust_caption": {"en": "Welcome to Japanese! Start with rhythm, word order, and helpful classroom phrases."}, "goal": {"en": "Understand the 3 Japanese scripts, 1-beat rhythm, Subject-Object-Verb order, and use essential classroom phrases from Day 1."}, "diagram_head": {"en": "At a Glance: 3 Core Rules of Japanese"}, "personas": {"student": ["はじめまして！<ruby>日本語<rt>にほんご</rt></ruby>の <ruby>勉強<rt>べんきょう</rt></ruby>は はじめてですか？", "もう<ruby>一度<rt>いちど</rt></ruby> お<ruby>願<rt>ねが</rt></ruby>いします、と <ruby>言<rt>い</rt></ruby>ってみましょう！", "ひらがなと カタカナ、どちらを <ruby>知<rt>し</rt></ruby>っていますか？"], "worker": ["はじめまして！お<ruby>仕事<rt>しごと</rt></ruby>で <ruby>日本語<rt>にほんご</rt></ruby>を <ruby>使<rt>つか</rt></ruby>いますか？", "「ちょっと <ruby>待<rt>ま</rt></ruby>ってください」と ゆっくり <ruby>言<rt>い</rt></ruby>ってみましょう。", "「ありがとうございます」と ていねいに <ruby>言<rt>い</rt></ruby>ってみましょう。"], "life": ["こんにちは！<ruby>毎日<rt>まいにち</rt></ruby> すこしずつ <ruby>日本語<rt>にほんご</rt></ruby>を <ruby>練習<rt>れんしゅう</rt></ruby>しましょう。", "「わかりました」と「すみません」を <ruby>声<rt>こえ</rt></ruby>に <ruby>出<rt>だ</rt></ruby>して みましょう。", "<ruby>日本<rt>にほん</rt></ruby>の <ruby>食<rt>た</rt></ruby>べもので 何が <ruby>好<rt>す</rt></ruby>きですか？"], "travel": ["「すみません、もう<ruby>一度<rt>いちど</rt></ruby> お<ruby>願<rt>ねが</rt></ruby>いします」は <ruby>旅行<rt>りょこう</rt></ruby>でも <ruby>便利<rt>べんり</rt></ruby>です！", "「ありがとうございます」を <ruby>笑顔<rt>えがお</rt></ruby>で <ruby>言<rt>い</rt></ruby>ってみましょう。", "<ruby>日本<rt>にほん</rt></ruby>で <ruby>行<rt>い</rt></ruby>きたい <ruby>場所<rt>ばしょ</rt></ruby>は どこですか？"]}, "personas_speak": {"student": ["はじめまして！日本語の勉強ははじめてですか？", "もう一度お願いします、と言ってみましょう！", "ひらがなとカタカナ、どちらを知っていますか？"], "worker": ["はじめまして！お仕事で日本語を使いますか？", "ちょっと待ってください、とゆっくり言ってみましょう。", "ありがとうございます、とていねいに言ってみましょう。"], "life": ["こんにちは！毎日すこしずつ日本語を練習しましょう。", "わかりました、と、すみません、を声に出してみましょう。", "日本の食べ物で何が好きですか？"], "travel": ["すみません、もう一度お願いします、は旅行でも便利です！", "ありがとうございます、を笑顔で言ってみましょう。", "日本で行きたい場所はどこですか？"]}, "japan_scene": {"badge": {"en": "Scene: First Day in Japanese Class"}, "situation_name": {"en": "First Lesson Greetings & Classroom Phrases"}, "situation_desc": {"en": "Greet your teacher smoothly and ask for a repeat politely on Day 1."}}};
 const R2_AUDIO_MAP = {"はじめまして。どうぞよろしくお願いします。": "de9a60fc2bb79787_3f", "すみません、もう一度お願いします。": "9d5940a314f05357_33", "はい、わかりました！ありがとうございます。": "8132147b023e136f_3f", "ちょっと待ってください。もう少しゆっくりお願いします。": "1f64e64a1a6ecbb0_51", "はじめまして！": "17277a560b993431_15", "もう一度お願いします。": "a5f97c5ee4a82e9a_21", "はい、わかりました。": "5de99cade810de3b_1e", "すみません。": "627d5b5c76fde12f_12", "もう少しゆっくりお願いします。": "174dce3cfd61319c_2d", "ありがとうございます。": "f934628a76468bda_21", "はじめまして！日本語の勉強ははじめてですか？": "cee8cc1390160eef_42", "もう一度お願いします、と言ってみましょう！": "93019bf4c2fd10f2_3f", "ひらがなとカタカナ、どちらを知っていますか？": "31f55025a4163ddc_42", "はじめまして！お仕事で日本語を使いますか？": "cfbf444646bb541c_3f", "ちょっと待ってください、とゆっくり言ってみましょう。": "74ffcc4677511e38_4e", "ありがとうございます、とていねいに言ってみましょう。": "5a6fd93cfd4dc601_4e", "こんにちは！毎日すこしずつ日本語を練習しましょう。": "da4a2f6300ec8e47_4b", "わかりました、と、すみません、を声に出してみましょう。": "76eb75262f3b05ca_51", "日本の食べ物で何が好きですか？": "0feb948156eee474_2d", "すみません、もう一度お願いします、は旅行でも便利です！": "0b86ab11cebd7da7_51", "ありがとうございます、を笑顔で言ってみましょう。": "6ef0738af4ca9937_48", "日本で行きたい場所はどこですか？": "d41f9483c52b8da3_30", "はじめまして！どうぞよろしくお願いします。": "bd1df7bb86ad167a_3f", "はじめまして！よろしくお願いします。": "9ef350ec4b0c4db1_36", "わかりましたか？わからないときは言ってくださいね。": "3defcb35228bac24_4b", "はい、わかりました！もう一度お願いします。": "0bcebbeba1e6befb_3f"};
-const SPK_I18N = { "ハルト": "Haruto", "ユイ": "Yui", "リク": "Riku", "メイ": "Mei", "ソウタ": "Sota", "アオイ": "Aoi", "カエデ": "Kaede", "スタッフ": "Staff", "店員": "Staff", "先生": "Teacher", "薬剤師": "Pharmacist", "医師": "Doctor", "医者": "Doctor", "先輩": "Senpai", "部長": "Manager" };
+const SPK_I18N = {"鈴木": "Suzuki", "高橋": "Takahashi", "田中": "Tanaka", "伊藤": "Ito", "渡辺": "Watanabe", "山本": "Yamamoto", "中村": "Nakamura", "小林": "Kobayashi", "加藤": "Kato", "ブラウン": "Brown", "テイラー": "Taylor", "ウィルソン": "Wilson", "デイビス": "Davis", "クラーク": "Clark", "ホワイト": "White", "マーティン": "Martin", "ガルシア": "Garcia", "パク": "Park", "リン": "Lin", "スタッフ": "Staff", "店員": "Staff", "先生": "Teacher", "薬剤師": "Pharmacist", "医師": "Doctor", "医者": "Doctor", "先輩": "Senpai", "部長": "Manager"};
 
 const urlParams = new URLSearchParams(window.location.search);
 const urlPersona = urlParams.get('persona');

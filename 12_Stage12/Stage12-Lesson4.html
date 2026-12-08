@@ -1175,12 +1175,12 @@
           </div>
         </div>
         <div class="drill-card" onclick="this.classList.toggle('revealed')">
-          <div class="drill-q">Q3. I heard Riku is busy this week.</div>
+          <div class="drill-q">Q3. I heard Suzuki is busy this week.</div>
           <div class="drill-hint">Tap to see the Japanese answer</div>
           <div class="drill-write-line"></div>
           <div class="drill-ans">
-            <span class="ans-jp">リクさんは <ruby>今週<rt>こんしゅう</rt></ruby> <ruby>忙<rt>いそが</rt></ruby>しいそうです。</span>
-            <button class="audio-btn" data-speak="リクさんは今週忙しいそうです。" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)">Listen</button>
+            <span class="ans-jp"><ruby>鈴木<rt>すずき</rt></ruby>さんは <ruby>今週<rt>こんしゅう</rt></ruby> <ruby>忙<rt>いそが</rt></ruby>しいそうです。</span>
+            <button class="audio-btn" data-speak="鈴木さんは今週忙しいそうです。" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)">Listen</button>
           </div>
         </div>
         <div class="drill-card" onclick="this.classList.toggle('revealed')">
@@ -1247,7 +1247,7 @@
               <div id="ui-japan-badge" class="japan-badge"></div>
               <div id="japan-chat-lines">
         <div class="chat-row">
-          <span class="spk-badge spk-suzuki" data-spk="ユイ">ユイ</span>
+          <span class="spk-badge spk-tanaka" data-spk="中村">中村</span>
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
               <div class="chat-jp">わあ、どこからか バターの いい <ruby>匂<rt>にお</rt></ruby>いが するね！</div>
@@ -1257,7 +1257,7 @@
           </div>
         </div>
         <div class="chat-row">
-          <span class="spk-badge spk-suzuki" data-spk="アオイ">アオイ</span>
+          <span class="spk-badge spk-suzuki" data-spk="マーティン">マーティン</span>
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
               <div class="chat-jp">あ、<ruby>角<rt>かど</rt></ruby>の パン<ruby>屋<rt>や</rt></ruby>さんだよ！SNSの <ruby>口コミ<rt>くちこみ</rt></ruby>によると、<ruby>塩<rt>しお</rt></ruby>パンが めちゃくちゃ おいしいそうだよ。</div>
@@ -1267,7 +1267,7 @@
           </div>
         </div>
         <div class="chat-row">
-          <span class="spk-badge spk-suzuki" data-spk="ユイ">ユイ</span>
+          <span class="spk-badge spk-tanaka" data-spk="中村">中村</span>
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
               <div class="chat-jp">ほんとだ、すごく <ruby>並<rt>なら</rt></ruby>んでいるね！ちょうど <ruby>焼<rt>や</rt></ruby>き<ruby>上<rt>あ</rt></ruby>がったみたいだよ。</div>
@@ -1277,7 +1277,7 @@
           </div>
         </div>
         <div class="chat-row">
-          <span class="spk-badge spk-suzuki" data-spk="アオイ">アオイ</span>
+          <span class="spk-badge spk-suzuki" data-spk="マーティン">マーティン</span>
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
               <div class="chat-jp">ラッキー！<ruby>天気<rt>てんき</rt></ruby>アプリによると <ruby>午後<rt>ごご</rt></ruby>から 晴れるそうだから、<ruby>公園<rt>こうえん</rt></ruby>で <ruby>食<rt>た</rt></ruby>べようよ！</div>
@@ -1525,8 +1525,8 @@
 const R2_BASE = 'https://pub-95dd142a51f242c2916c8214162da494.r2.dev';
 const UI_ALL = {"en": {"back": "← Index", "furiOn": "Furigana: ON", "furiOff": "Furigana: OFF", "estPrefix": "Est. {d} min", "fcPrefix": "Flashcards: ", "goalHead": "Lesson Goal", "tabs": ["Grammar & Visuals", "Examples & Audio", "Speaking Drill", "Talk About You", "Real Japan Chat", "Homework"], "sec1": "Grammar Formulas & Visual Guide", "pitfallHead": "Common Mistakes vs Natural Japanese", "ngBadge": "✕ Mistake", "okBadge": "✓ Natural", "sec2": "Key Examples (Tap to listen)", "sec3": "Instant Speaking Drill (Say it aloud, then tap!)", "drillDesc": "Look at the English first and say it out loud in Japanese. Tap any card to reveal the answer and hear native Google Neural2 audio!", "showAll": "Show All Answers", "hideAll": "Hide All", "tapHint": "Tap to see the Japanese answer", "sec4": "Talk About Yourself! (Speaking Interview)", "pDesc": "Synced with your lifestyle profile — practice answering realistic questions about your own life!", "personas": {"student": "Student", "worker": "Working Adult", "life": "Daily Life", "travel": "Travel & Culture"}, "sec5": "Real Conversation in Japan!", "maskOn": "Hide Japanese to practice", "maskOff": "Show Japanese", "listen": "Listen", "sitKicker": "Linked Situation Practice (Coming Soon)", "sitBtn": "Practice This Situation →", "fcKicker": "Flashcards for This Lesson", "fcDesc": "Review the exact homework words used in this lesson with native audio and 3D flashcards.", "fcBtn": "Open Flashcards →", "prevBtn": "← Previous (Lesson {n})", "nextBtn": "Next Lesson (Lesson {n}) →", "idxBtn": "Back to Index", "doneBtn": "Stage 12 Complete! Back to Index", "okConfirm": "Got it!"}};
 const LESSON_DATA = {"num": 4, "stage_code": "Stage 12", "lesson_id": "12-4", "hw_id": "hw_textbook_Stage12-Lesson4", "rel_url": "12_Stage12/Stage12-Lesson4.html", "file": "Stage12-Lesson4.html", "next": null, "prev": "Stage12-Lesson3.html", "fc": "#77 Hearsay (〜そうだ) & Sensory Inference (ようだ / みたいだ)", "title_jp": "<ruby>天気予報<rt>てんきよほう</rt></ruby>によると <ruby>晴<rt>は</rt></ruby>れるそうです（<ruby>伝聞<rt>でんぶん</rt></ruby>・<ruby>推量<rt>すいりょう</rt></ruby>・<ruby>五感<rt>ごかん</rt></ruby>）", "subtitle": {"ja": "伝聞「〜そうだ（〜によると）」＋ 根拠推量「〜ようだ / 〜みたいだ / 〜がする」", "en": "Hearsay (\"I Heard\" 〜そうだ) & Sensory Inference (ようだ / みたいだ)"}, "title_plain": "Stage 12 - Lesson 4: 天気予報によると晴れるそうです（伝聞・推量・五感）", "illust": "../images/stage12_dialogue.jpg", "illust_caption": {"en": "Share news you heard (〜そうです), make smart guesses from clues (〜ようです/みたいです), and describe scents & sounds (〜がする)!"}, "goal": {"en": "Distinguish Hearsay [Plain + そうです] from Visual Looks [Stem + そう], and use ようです / みたいです and 〜がします."}, "diagram_head": {"en": "At a Glance: Look-Alike 〜そう Master Comparison!"}, "personas": {"student": ["<ruby>最近<rt>さいきん</rt></ruby> ニュースや SNSで <ruby>聞<rt>き</rt></ruby>いた <ruby>話題<rt>わだい</rt></ruby>を「〜そうです」で <ruby>教<rt>おし</rt></ruby>えてください！", "おいしい においが する お<ruby>店<rt>みせ</rt></ruby>の <ruby>前<rt>まえ</rt></ruby>を <ruby>通<rt>とお</rt></ruby>ると、つい <ruby>入<rt>はい</rt></ruby>りたくなりますか？", "「おいしそう」と「おいしいそうです」の <ruby>違<rt>ちが</rt></ruby>い、もう ばっちりですね！"], "worker": ["<ruby>天気予報<rt>てんきよほう</rt></ruby>によると、あしたの <ruby>天気<rt>てんき</rt></ruby>は どうだそうですか？", "「<ruby>システム<rt></rt></ruby>が <ruby>直<rt>なお</rt></ruby>ったみたいです」など、職場でも よく <ruby>使<rt>つか</rt></ruby>いますか？", "よく <ruby>見<rt>み</rt></ruby>る ニュースアプリや ポッドキャストは ありますか？"], "life": ["どんな <ruby>匂<rt>にお</rt></ruby>い（コーヒー・パン・<ruby>雨<rt>あめ</rt></ruby>など）が <ruby>好<rt>す</rt></ruby>きですか？", "レビューによると <ruby>評判<rt>ひょうばん</rt></ruby>が いい お<ruby>店<rt>みせ</rt></ruby>へ よく <ruby>行<rt>い</rt></ruby>きますか？", "<ruby>外<rt>そと</rt></ruby>から どんな <ruby>音<rt>おと</rt></ruby>が <ruby>聞<rt>き</rt></ruby>こえますか？（〜音がします）"], "travel": ["ガイドブックによると、<ruby>京都<rt>きょうと</rt></ruby>は <ruby>朝早<rt>あさはや</rt></ruby>くが <ruby>空<rt>す</rt></ruby>いているそうですよ！", "「あそこ、すごく <ruby>並<rt>なら</rt></ruby>んでいるから <ruby>人気<rt>にんき</rt></ruby>の お<ruby>店<rt>みせ</rt></ruby>みたいですね」と <ruby>言<rt>い</rt></ruby>ってみましょう！", "<ruby>日本<rt>にほん</rt></ruby>の <ruby>最新<rt>さいしん</rt></ruby>スポットについて 何か <ruby>聞<rt>き</rt></ruby>いたことは ありますか？"]}, "personas_speak": {"student": ["最近ニュースやSNSで聞いた話題を、そうです、で教えてください！", "おいしいにおいがするお店の前を通ると、つい入りたくなりますか？", "おいしそう、と、おいしいそうです、の違い、もうばっちりですね！"], "worker": ["天気予報によると、あしたの天気はどうだそうですか？", "システムが直ったみたいです、など、職場でもよく使いますか？", "よく見るニュースアプリやポッドキャストはありますか？"], "life": ["どんな匂いが好きですか？", "レビューによると評判がいいお店へよく行きますか？", "外からどんな音が聞こえますか？"], "travel": ["ガイドブックによると、京都は朝早くが空いているそうですよ！", "あそこ、すごく並んでいるから人気のお店みたいですね、と言ってみましょう！", "日本の最新スポットについて何か聞いたことはありますか？"]}, "japan_scene": {"badge": {"en": "Scene: Discovering a Popular Bakery Street"}, "situation_name": {"en": "Sharing Reviews & Noticing Clues Around Town"}, "situation_desc": {"en": "Mix によると〜そうです, 〜みたいです, and 〜匂いがします on a foodie walk."}}};
-const R2_AUDIO_MAP = {"天気アプリによると、週末はとても暖かいそうですよ。": "6d5c829d45d1dc4f_4b", "SNSのレビューによると、あの新しいカフェは抹茶プリンが絶品だそうです。": "9639c1b4dded600a_66", "あ、みんな傘をさしているから、外は雨が降っているみたいですよ。": "93a947ca5826e6e3_5d", "わあ、焼きたてのクロワッサンのいい匂いがしますね！": "5f7113a37b83e502_4b", "ニュースによると、あしたは雪が降るそうです。": "16582697c9f49a3f_42", "その映画はとてもおもしろいそうです。": "cb62d7e3a3ab0a72_36", "リクさんは今週忙しいそうです。": "183ccc14ebedaf2c_2d", "部屋にはだれもいないみたいです。": "ee95f4b05e45a957_30", "コーヒーのいい匂いがします！": "a053ff10f38ee60e_2a", "電車がまた動き出したようです。": "c2828788bb4bae3e_2d", "最近ニュースやSNSで聞いた話題を、そうです、で教えてください！": "cbae51fa5dd835b0_5a", "おいしいにおいがするお店の前を通ると、つい入りたくなりますか？": "eec473f7b3661f2a_5d", "おいしそう、と、おいしいそうです、の違い、もうばっちりですね！": "fbe11a00acfa3235_5d", "天気予報によると、あしたの天気はどうだそうですか？": "be25bde484bf220b_4b", "システムが直ったみたいです、など、職場でもよく使いますか？": "8264fff9d1b18a55_57", "よく見るニュースアプリやポッドキャストはありますか？": "6cb61f78f7f18d2f_4e", "どんな匂いが好きですか？": "aef6b904a20737a6_24", "レビューによると評判がいいお店へよく行きますか？": "359f933a97b62396_48", "外からどんな音が聞こえますか？": "38235d8f64118fab_2d", "ガイドブックによると、京都は朝早くが空いているそうですよ！": "fe87caa41b0ec833_57", "あそこ、すごく並んでいるから人気のお店みたいですね、と言ってみましょう！": "2ce979de154b4384_6c", "日本の最新スポットについて何か聞いたことはありますか？": "d42907b5a7a41d20_51", "わあ、どこからかバターのいい匂いがするね！": "866daa545a815eec_3f", "あ、角のパン屋さんだよ！SNSの口コミによると、塩パンがめちゃくちゃおいしいそうだよ。": "a02dede349ab1139_7b", "ほんとだ、すごく並んでいるね！ちょうど焼き上がったみたいだよ。": "0095ed03306faec2_5d", "ラッキー！天気アプリによると午後から晴れるそうだから、公園で食べようよ！": "585fe8fd279abece_6c"};
-const SPK_I18N = { "ハルト": "Haruto", "ユイ": "Yui", "リク": "Riku", "メイ": "Mei", "ソウタ": "Sota", "アオイ": "Aoi", "カエデ": "Kaede", "スタッフ": "Staff", "店員": "Staff", "先生": "Teacher", "薬剤師": "Pharmacist", "医師": "Doctor", "医者": "Doctor", "先輩": "Senpai", "部長": "Manager" };
+const R2_AUDIO_MAP = {"天気アプリによると、週末はとても暖かいそうですよ。": "6d5c829d45d1dc4f_4b", "SNSのレビューによると、あの新しいカフェは抹茶プリンが絶品だそうです。": "9639c1b4dded600a_66", "あ、みんな傘をさしているから、外は雨が降っているみたいですよ。": "93a947ca5826e6e3_5d", "わあ、焼きたてのクロワッサンのいい匂いがしますね！": "5f7113a37b83e502_4b", "ニュースによると、あしたは雪が降るそうです。": "16582697c9f49a3f_42", "その映画はとてもおもしろいそうです。": "cb62d7e3a3ab0a72_36", "鈴木さんは今週忙しいそうです。": "07ab3336e499e833_2d", "部屋にはだれもいないみたいです。": "ee95f4b05e45a957_30", "コーヒーのいい匂いがします！": "a053ff10f38ee60e_2a", "電車がまた動き出したようです。": "c2828788bb4bae3e_2d", "最近ニュースやSNSで聞いた話題を、そうです、で教えてください！": "cbae51fa5dd835b0_5a", "おいしいにおいがするお店の前を通ると、つい入りたくなりますか？": "eec473f7b3661f2a_5d", "おいしそう、と、おいしいそうです、の違い、もうばっちりですね！": "fbe11a00acfa3235_5d", "天気予報によると、あしたの天気はどうだそうですか？": "be25bde484bf220b_4b", "システムが直ったみたいです、など、職場でもよく使いますか？": "8264fff9d1b18a55_57", "よく見るニュースアプリやポッドキャストはありますか？": "6cb61f78f7f18d2f_4e", "どんな匂いが好きですか？": "aef6b904a20737a6_24", "レビューによると評判がいいお店へよく行きますか？": "359f933a97b62396_48", "外からどんな音が聞こえますか？": "38235d8f64118fab_2d", "ガイドブックによると、京都は朝早くが空いているそうですよ！": "fe87caa41b0ec833_57", "あそこ、すごく並んでいるから人気のお店みたいですね、と言ってみましょう！": "2ce979de154b4384_6c", "日本の最新スポットについて何か聞いたことはありますか？": "d42907b5a7a41d20_51", "わあ、どこからかバターのいい匂いがするね！": "866daa545a815eec_3f", "あ、角のパン屋さんだよ！SNSの口コミによると、塩パンがめちゃくちゃおいしいそうだよ。": "a02dede349ab1139_7b", "ほんとだ、すごく並んでいるね！ちょうど焼き上がったみたいだよ。": "0095ed03306faec2_5d", "ラッキー！天気アプリによると午後から晴れるそうだから、公園で食べようよ！": "585fe8fd279abece_6c"};
+const SPK_I18N = {"鈴木": "Suzuki", "高橋": "Takahashi", "田中": "Tanaka", "伊藤": "Ito", "渡辺": "Watanabe", "山本": "Yamamoto", "中村": "Nakamura", "小林": "Kobayashi", "加藤": "Kato", "ブラウン": "Brown", "テイラー": "Taylor", "ウィルソン": "Wilson", "デイビス": "Davis", "クラーク": "Clark", "ホワイト": "White", "マーティン": "Martin", "ガルシア": "Garcia", "パク": "Park", "リン": "Lin", "スタッフ": "Staff", "店員": "Staff", "先生": "Teacher", "薬剤師": "Pharmacist", "医師": "Doctor", "医者": "Doctor", "先輩": "Senpai", "部長": "Manager"};
 
 const urlParams = new URLSearchParams(window.location.search);
 const urlPersona = urlParams.get('persona');

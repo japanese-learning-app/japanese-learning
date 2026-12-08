@@ -1202,12 +1202,12 @@
           </div>
         </div>
         <div class="drill-card" onclick="this.classList.toggle('revealed')">
-          <div class="drill-q">Q6. I&#x27;m scheduled to meet Riku at 6.</div>
+          <div class="drill-q">Q6. I&#x27;m scheduled to meet Ito at 6.</div>
           <div class="drill-hint">Tap to see the Japanese answer</div>
           <div class="drill-write-line"></div>
           <div class="drill-ans">
-            <span class="ans-jp">6<ruby>時<rt>じ</rt></ruby>に リクさんと <ruby>会<rt>あ</rt></ruby>う <ruby>予定<rt>よてい</rt></ruby>です。</span>
-            <button class="audio-btn" data-speak="六時にリクさんと会う予定です。" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)">Listen</button>
+            <span class="ans-jp">6<ruby>時<rt>じ</rt></ruby>に <ruby>伊藤<rt>いとう</rt></ruby>さんと <ruby>会<rt>あ</rt></ruby>う <ruby>予定<rt>よてい</rt></ruby>です。</span>
+            <button class="audio-btn" data-speak="六時に伊藤さんと会う予定です。" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)">Listen</button>
           </div>
         </div>
           </div>
@@ -1247,17 +1247,17 @@
               <div id="ui-japan-badge" class="japan-badge"></div>
               <div id="japan-chat-lines">
         <div class="chat-row">
-          <span class="spk-badge spk-tanaka" data-spk="ハルト">ハルト</span>
+          <span class="spk-badge spk-tanaka" data-spk="クラーク">クラーク</span>
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
-              <div class="chat-jp">アオイさん、<ruby>秋<rt>あき</rt></ruby>の 3<ruby>連休<rt>れんきゅう</rt></ruby>は 何か <ruby>予定<rt>よてい</rt></ruby> あるの？</div>
-              <button class="audio-btn" data-speak="アオイさん、秋の三連休は何か予定あるの？" onclick="playOfficialTts(this.dataset.speak, this)">Listen</button>
+              <div class="chat-jp">ブラウンさん、<ruby>秋<rt>あき</rt></ruby>の 3<ruby>連休<rt>れんきゅう</rt></ruby>は 何か <ruby>予定<rt>よてい</rt></ruby> あるの？</div>
+              <button class="audio-btn" data-speak="ブラウンさん、秋の三連休は何か予定あるの？" onclick="playOfficialTts(this.dataset.speak, this)">Listen</button>
             </div>
-            <div class="trans-line">Aoi, do you have any plans for the 3-day weekend in autumn?</div>
+            <div class="trans-line">Brown, do you have any plans for the 3-day weekend in autumn?</div>
           </div>
         </div>
         <div class="chat-row">
-          <span class="spk-badge spk-suzuki" data-spk="アオイ">アオイ</span>
+          <span class="spk-badge spk-suzuki" data-spk="ブラウン">ブラウン</span>
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
               <div class="chat-jp">うん、<ruby>長野<rt>ながの</rt></ruby>へ <ruby>行<rt>い</rt></ruby>って、Vlogを <ruby>撮<rt>と</rt></ruby>ろうと <ruby>思<rt>おも</rt></ruby>っているんだ！</div>
@@ -1267,7 +1267,7 @@
           </div>
         </div>
         <div class="chat-row">
-          <span class="spk-badge spk-tanaka" data-spk="ハルト">ハルト</span>
+          <span class="spk-badge spk-tanaka" data-spk="クラーク">クラーク</span>
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
               <div class="chat-jp">いいね！ホテルは もう <ruby>決<rt>き</rt></ruby>めたの？</div>
@@ -1277,7 +1277,7 @@
           </div>
         </div>
         <div class="chat-row">
-          <span class="spk-badge spk-suzuki" data-spk="アオイ">アオイ</span>
+          <span class="spk-badge spk-suzuki" data-spk="ブラウン">ブラウン</span>
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
               <div class="chat-jp">きょうの <ruby>夜<rt>よる</rt></ruby> <ruby>予約<rt>よやく</rt></ruby>する つもり！<ruby>新幹線<rt>しんかんせん</rt></ruby>は 朝の 8<ruby>時<rt>じ</rt></ruby>に <ruby>乗<rt>の</rt></ruby>る <ruby>予定<rt>よてい</rt></ruby>だよ。</div>
@@ -1525,8 +1525,8 @@
 const R2_BASE = 'https://pub-95dd142a51f242c2916c8214162da494.r2.dev';
 const UI_ALL = {"en": {"back": "← Index", "furiOn": "Furigana: ON", "furiOff": "Furigana: OFF", "estPrefix": "Est. {d} min", "fcPrefix": "Flashcards: ", "goalHead": "Lesson Goal", "tabs": ["Grammar & Visuals", "Examples & Audio", "Speaking Drill", "Talk About You", "Real Japan Chat", "Homework"], "sec1": "Grammar Formulas & Visual Guide", "pitfallHead": "Common Mistakes vs Natural Japanese", "ngBadge": "✕ Mistake", "okBadge": "✓ Natural", "sec2": "Key Examples (Tap to listen)", "sec3": "Instant Speaking Drill (Say it aloud, then tap!)", "drillDesc": "Look at the English first and say it out loud in Japanese. Tap any card to reveal the answer and hear native Google Neural2 audio!", "showAll": "Show All Answers", "hideAll": "Hide All", "tapHint": "Tap to see the Japanese answer", "sec4": "Talk About Yourself! (Speaking Interview)", "pDesc": "Synced with your lifestyle profile — practice answering realistic questions about your own life!", "personas": {"student": "Student", "worker": "Working Adult", "life": "Daily Life", "travel": "Travel & Culture"}, "sec5": "Real Conversation in Japan!", "maskOn": "Hide Japanese to practice", "maskOff": "Show Japanese", "listen": "Listen", "sitKicker": "Linked Situation Practice (Coming Soon)", "sitBtn": "Practice This Situation →", "fcKicker": "Flashcards for This Lesson", "fcDesc": "Review the exact homework words used in this lesson with native audio and 3D flashcards.", "fcBtn": "Open Flashcards →", "prevBtn": "← Previous (Lesson {n})", "nextBtn": "Next Lesson (Lesson {n}) →", "idxBtn": "Back to Index", "doneBtn": "Stage 11 Complete! Back to Index", "okConfirm": "Got it!"}};
 const LESSON_DATA = {"num": 3, "stage_code": "Stage 11", "lesson_id": "11-3", "hw_id": "hw_textbook_Stage11-Lesson3", "rel_url": "11_Stage11/Stage11-Lesson3.html", "file": "Stage11-Lesson3.html", "next": "Stage11-Lesson4.html", "prev": "Stage11-Lesson2.html", "fc": "#74 Volitional Form & Future Plans", "title_jp": "<ruby>夏<rt>なつ</rt></ruby>に <ruby>移住<rt>いじゅう</rt></ruby>しようと <ruby>思<rt>おも</rt></ruby>っています（<ruby>意向形<rt>いこうけい</rt></ruby>・つもり・<ruby>予定<rt>よてい</rt></ruby>）", "subtitle": {"ja": "意向形 ＋ 将来の計画「〜ようと思っています / つもり / 予定」", "en": "Volitional Form & Future Plans (〜ようと思う / つもり / 予定)"}, "title_plain": "Stage 11 - Lesson 3: 夏に移住しようと思っています（意向形・つもり・予定）", "illust": "../images/stage11_dialogue.jpg", "illust_caption": {"en": "Talk smoothly about your dreams, firm intentions, and fixed schedules using 意向形, つもり, and 予定!"}, "goal": {"en": "Conjugate the Volitional Form (意向形) and express 3 tiers of certainty for future plans (ようと思う / つもり / 予定)."}, "diagram_head": {"en": "At a Glance: Choose Your Plan Certainty Level"}, "personas": {"student": ["<ruby>次<rt>つぎ</rt></ruby>の <ruby>長<rt>なが</rt></ruby>い <ruby>休<rt>やす</rt></ruby>みに 何を しようと <ruby>思<rt>おも</rt></ruby>っていますか？", "<ruby>今年<rt>ことし</rt></ruby> <ruby>絶対<rt>ぜったい</rt></ruby>に やるつもりの ことは 何ですか？", "<ruby>卒業<rt>そつぎょう</rt></ruby>したら、どんな <ruby>進路<rt>しんろ</rt></ruby>に する <ruby>予定<rt>よてい</rt></ruby>ですか？"], "worker": ["これから どんな スキルを <ruby>身<rt>み</rt></ruby>につけようと <ruby>思<rt>おも</rt></ruby>っていますか？", "<ruby>来週<rt>らいしゅう</rt></ruby>の お<ruby>仕事<rt>しごと</rt></ruby>の <ruby>予定<rt>よてい</rt></ruby>は どうですか？", "<ruby>今年<rt>ことし</rt></ruby>の ボーナスで 何か <ruby>買<rt>か</rt></ruby>う つもりですか？"], "life": ["<ruby>今週末<rt>こんしゅうまつ</rt></ruby>、何を しようと <ruby>思<rt>おも</rt></ruby>っていますか？", "もうすぐ <ruby>買<rt>か</rt></ruby>い<ruby>替<rt>か</rt></ruby>えようと <ruby>思<rt>おも</rt></ruby>っているものは ありますか？", "あしたは <ruby>何時<rt>なんじ</rt></ruby>に <ruby>起<rt>お</rt></ruby>きる つもりですか？"], "travel": ["<ruby>次<rt>つぎ</rt></ruby>の <ruby>旅行<rt>りょこう</rt></ruby>は どこへ <ruby>行<rt>い</rt></ruby>こうと <ruby>思<rt>おも</rt></ruby>っていますか？", "<ruby>何日間<rt>なんにちかん</rt></ruby>ぐらい <ruby>滞在<rt>たいざい</rt></ruby>する <ruby>予定<rt>よてい</rt></ruby>ですか？", "<ruby>現地<rt>げんち</rt></ruby>で 何を <ruby>体験<rt>たいけん</rt></ruby>する つもりですか？"]}, "personas_speak": {"student": ["次の長い休みに何をしようと思っていますか？", "今年絶対にやるつもりのことは何ですか？", "卒業したら、どんな進路にする予定ですか？"], "worker": ["これからどんなスキルを身につけようと思っていますか？", "来週のお仕事の予定はどうですか？", "今年のボーナスで何か買うつもりですか？"], "life": ["今週末、何をしようと思っていますか？", "もうすぐ買い替えようと思っているものはありますか？", "あしたは何時に起きるつもりですか？"], "travel": ["次の旅行はどこへ行こうと思っていますか？", "何日間ぐらい滞在する予定ですか？", "現地で何を体験するつもりですか？"]}, "japan_scene": {"badge": {"en": "Scene: Chatting About Future Goals Over Coffee"}, "situation_name": {"en": "Sharing Ideas, Intentions & Fixed Schedules"}, "situation_desc": {"en": "Mix ようと思っています, つもりです, and 予定です naturally when talking about upcoming plans."}}};
-const R2_AUDIO_MAP = {"来月、金沢で一週間ワーケーションをしようと思っています。": "ff4cb0131527fecb_54", "今年こそJLPT N4に合格するつもりです！": "2038cc4133a63229_33", "セールでも、いらないものは買わないつもりです。": "3ad80c701dc22d74_45", "来週の金曜日は夕方から美容院へ行く予定です。": "8f2ac2180d3899c7_42", "行こう！": "98d5b699317b5b5b_c", "ヨガを始めようと思っています。": "e46538ce91e973ad_2d", "新しいパソコンを買おうと思っています。": "ff27d35d3827aace_39", "毎朝勉強するつもりです。": "2a748405a0d85ef8_24", "今夜は夜更かししないつもりです。": "31508bc9f01e8726_30", "六時にリクさんと会う予定です。": "aa5e9be55e6e5399_2d", "次の長い休みに何をしようと思っていますか？": "2bf6b8a8599c7505_3f", "今年絶対にやるつもりのことは何ですか？": "ee47e2793612af8f_39", "卒業したら、どんな進路にする予定ですか？": "0c66012dcad66cf7_3c", "これからどんなスキルを身につけようと思っていますか？": "91c47e3fd509d371_4e", "来週のお仕事の予定はどうですか？": "5f54db4368df6b0a_30", "今年のボーナスで何か買うつもりですか？": "d8838b1479445d90_39", "今週末、何をしようと思っていますか？": "f45148b31b6e315a_36", "もうすぐ買い替えようと思っているものはありますか？": "4f7bf6798fabfecc_4b", "あしたは何時に起きるつもりですか？": "fd096b0236e3b868_33", "次の旅行はどこへ行こうと思っていますか？": "c4b8ee7e9c6aa12e_3c", "何日間ぐらい滞在する予定ですか？": "9571152287d7517a_30", "現地で何を体験するつもりですか？": "745292fd314a3e9a_30", "アオイさん、秋の三連休は何か予定あるの？": "de969db784c24dd5_3c", "うん、長野へ行って、ブイログを撮ろうと思っているんだ！": "befe5752d8869866_51", "いいね！ホテルはもう決めたの？": "3f54c8fa4b10912c_2d", "きょうの夜予約するつもり！新幹線は朝の八時に乗る予定だよ。": "097c53b775ea3278_57"};
-const SPK_I18N = { "ハルト": "Haruto", "ユイ": "Yui", "リク": "Riku", "メイ": "Mei", "ソウタ": "Sota", "アオイ": "Aoi", "カエデ": "Kaede", "スタッフ": "Staff", "店員": "Staff", "先生": "Teacher", "薬剤師": "Pharmacist", "医師": "Doctor", "医者": "Doctor", "先輩": "Senpai", "部長": "Manager" };
+const R2_AUDIO_MAP = {"来月、金沢で一週間ワーケーションをしようと思っています。": "ff4cb0131527fecb_54", "今年こそJLPT N4に合格するつもりです！": "2038cc4133a63229_33", "セールでも、いらないものは買わないつもりです。": "3ad80c701dc22d74_45", "来週の金曜日は夕方から美容院へ行く予定です。": "8f2ac2180d3899c7_42", "行こう！": "98d5b699317b5b5b_c", "ヨガを始めようと思っています。": "e46538ce91e973ad_2d", "新しいパソコンを買おうと思っています。": "ff27d35d3827aace_39", "毎朝勉強するつもりです。": "2a748405a0d85ef8_24", "今夜は夜更かししないつもりです。": "31508bc9f01e8726_30", "六時に伊藤さんと会う予定です。": "323401b9fc6dfb06_2d", "次の長い休みに何をしようと思っていますか？": "2bf6b8a8599c7505_3f", "今年絶対にやるつもりのことは何ですか？": "ee47e2793612af8f_39", "卒業したら、どんな進路にする予定ですか？": "0c66012dcad66cf7_3c", "これからどんなスキルを身につけようと思っていますか？": "91c47e3fd509d371_4e", "来週のお仕事の予定はどうですか？": "5f54db4368df6b0a_30", "今年のボーナスで何か買うつもりですか？": "d8838b1479445d90_39", "今週末、何をしようと思っていますか？": "f45148b31b6e315a_36", "もうすぐ買い替えようと思っているものはありますか？": "4f7bf6798fabfecc_4b", "あしたは何時に起きるつもりですか？": "fd096b0236e3b868_33", "次の旅行はどこへ行こうと思っていますか？": "c4b8ee7e9c6aa12e_3c", "何日間ぐらい滞在する予定ですか？": "9571152287d7517a_30", "現地で何を体験するつもりですか？": "745292fd314a3e9a_30", "ブラウンさん、秋の三連休は何か予定あるの？": "06ee1ef3d9fae48f_3f", "うん、長野へ行って、ブイログを撮ろうと思っているんだ！": "befe5752d8869866_51", "いいね！ホテルはもう決めたの？": "3f54c8fa4b10912c_2d", "きょうの夜予約するつもり！新幹線は朝の八時に乗る予定だよ。": "097c53b775ea3278_57"};
+const SPK_I18N = {"鈴木": "Suzuki", "高橋": "Takahashi", "田中": "Tanaka", "伊藤": "Ito", "渡辺": "Watanabe", "山本": "Yamamoto", "中村": "Nakamura", "小林": "Kobayashi", "加藤": "Kato", "ブラウン": "Brown", "テイラー": "Taylor", "ウィルソン": "Wilson", "デイビス": "Davis", "クラーク": "Clark", "ホワイト": "White", "マーティン": "Martin", "ガルシア": "Garcia", "パク": "Park", "リン": "Lin", "スタッフ": "Staff", "店員": "Staff", "先生": "Teacher", "薬剤師": "Pharmacist", "医師": "Doctor", "医者": "Doctor", "先輩": "Senpai", "部長": "Manager"};
 
 const urlParams = new URLSearchParams(window.location.search);
 const urlPersona = urlParams.get('persona');
