@@ -1,7 +1,7 @@
 {
   "version": "2026-12-09",
-  "min_protected_fixes": 89,
-  "min_regression_checks": 102,
+  "min_protected_fixes": 90,
+  "min_regression_checks": 103,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -538,6 +538,12 @@
       "category": "textbooks.html レッスンカード＆パネル類の角丸化(16px)＆Lesson List(78)タブの最左配置",
       "requirement": "①textbooks.html(+public/textbooks.html)のネイビーテーマにおいて、レッスンカード(.lesson-card)・ステージ帯(.stage-banner)・ヒーロー(.study-hero)・一覧テーブル枠(.syllabus-table-box)を角丸16px(.stage-chipは10px)に統一すること。②上部レベルタブ(.level-tabs)で Lesson List (78) (#lt-all) を一番左(先頭)に配置すること",
       "automated_check": "verify_all_regressions.py:G73"
+    },
+    {
+      "id": "FIX-090",
+      "category": "全画面テキスト選択ツールバー(辞書・翻訳・保存)をB1デザイン(白背景×線アイコンSVG×ネイビー・青・ピンク)へ完全統一",
+      "requirement": "app.html(+public/app.html ＆ 📱_日本語学習アプリ.html) および JLPT N1〜N5 全20画面(grammar_textbook / vocab_cards / reading / listening ＆各public/ミラー)のテキスト選択フローティングツールバー(#tb-selection-toolbar / #chat-selection-toolbar / #selection-toolbar)を、B1デザイン（白背景 rgba(255,255,255,0.98)＋枠線#D9DFEA＋角丸12px・線アイコンSVG・辞書ネイビー#283655・翻訳セルリアン青#1995AD・保存さくらピンク#B8596E）へ統一し、旧黒背景(#0F172A)・原色ボタン(#0284C7/#7C3AED/#10B981)・絵文字ボタンへの先祖返りを永久防止すること",
+      "automated_check": "verify_all_regressions.py:G74"
     }
   ]
 }

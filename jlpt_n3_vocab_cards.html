@@ -25,19 +25,23 @@
             jp: ['"Yu Gothic"', 'YuGothic', '"Hiragino Kaku Gothic ProN"', '"Noto Sans JP"', 'sans-serif']
           },
           colors: {
-            deepNavy: '#1995AD',
-            primaryDark: '#127285',
-            primaryLight: '#43B0C4',
-            lightBlueBg: '#EDF7F9',
+            deepNavy: '#283655',
+            primaryDark: '#1E1F26',
+            primaryLight: '#43587D',
+            indigoMid: '#43587D',
+            pageBg: '#F1F1F2',
+            lightBlueBg: '#EEF2F8',
+            lightBlueHover: '#E5ECF5',
             pointNavy: '#4D648D',
             pointIce: '#D0E1F9',
-            coralPink: '#B8596E',
-            coralPinkHover: '#A04558',
-            softBorder: '#E2ECF2',
+            coralPink: '#283655',
+            coralPinkHover: '#1E1F26',
+            softBorder: '#D9DFEA',
+            pastelBorder: '#C0CCE0',
             cardBg: '#FFFFFF',
-            darkNavyText: '#1F2D3D',
-            sakuraBg: '#FAF1F3',
-            sakuraBorder: '#F2D5DB'
+            darkNavyText: '#1E1F26',
+            sakuraBg: '#F1F1F2',
+            sakuraBorder: '#D9DFEA'
           }
         }
       }
@@ -61,21 +65,27 @@
     rt {
       font-size: 0.62em;
       font-weight: 700;
-      color: #B8596E;
+      color: #43587D;
       line-height: 1;
       user-select: none !important;
       -webkit-user-select: none !important;
     }
     body {
       -webkit-tap-highlight-color: transparent;
-      font-family: 'Inter', "Yu Gothic", YuGothic, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
-      background-color: #FAF1F3;
-      color: #2C3E48;
-      background-image: 
-        radial-gradient(circle at 10% 20%, rgba(232, 164, 178, 0.15) 0%, transparent 40%),
-        radial-gradient(circle at 90% 80%, rgba(70, 130, 151, 0.12) 0%, transparent 40%);
-      background-attachment: fixed;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", 'Inter', "Yu Gothic", YuGothic, "Noto Sans JP", sans-serif;
+      background-color: #F1F1F2;
+      color: #1E1F26;
       -webkit-font-smoothing: antialiased;
+    }
+    .fc-card-front-plan-a::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: #283655;
+      pointer-events: none;
     }
     .jp-font {
       font-family: "Yu Gothic", YuGothic, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
@@ -102,8 +112,8 @@
       border: 1px solid #CBD5E1;
     }
     .toggle-pill-track.active {
-      background: #B8596E;
-      border-color: #A04558;
+      background: #283655;
+      border-color: #283655;
     }
     .toggle-pill-thumb {
       position: absolute;
@@ -149,11 +159,11 @@
       transition: all 0.15s;
     }
     .cat-btn:hover {
-      background: #EDF7F9;
-      color: #1995AD;
+      background: #EEF2F8;
+      color: #283655;
     }
     .cat-btn.active {
-      background: #1995AD;
+      background: #283655;
       color: #FFFFFF;
       font-weight: 700;
     }
@@ -182,12 +192,13 @@
       white-space: nowrap;
     }
     .unit-pill:hover {
-      border-color: #1995AD;
-      color: #1995AD;
+      border-color: #283655;
+      color: #283655;
+      background: #EEF2F8;
     }
     .unit-pill.active {
-      background: #1995AD;
-      border-color: #1995AD;
+      background: #283655;
+      border-color: #283655;
       color: #FFFFFF;
     }
 
@@ -243,28 +254,28 @@
 </head>
 <body class="min-h-screen flex flex-col justify-between">
 
-  <!-- TOP APP NAVIGATION BAR -->
-  <header class="text-white sticky top-0 z-40 shadow-sm" style="background: linear-gradient(135deg, #1995AD 0%, #127285 100%);">
-    <div class="max-w-6xl mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-3">
+  <!-- TOP APP NAVIGATION BAR (Plan A: Home Unified White Header) -->
+  <header class="bg-white text-darkNavyText sticky top-0 z-40 border-b border-softBorder shadow-[0_1px_2px_rgba(30,31,38,0.03)]">
+    <div class="max-w-6xl mx-auto px-3 sm:px-5 h-[56px] sm:h-[62px] flex items-center justify-between gap-3">
       
       <!-- Left: Simple Top-Left Back Button & Clean Title -->
-      <div class="flex items-center space-x-3 min-w-0">
-        <a href="jlpt_practice.html?method=vocab_fc" id="jlptBackToLevelBtn" onclick="return goBackToJlptLevelSelect('vocab_fc');" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white transition flex items-center gap-1.5 text-xs font-bold whitespace-nowrap shrink-0" title="レベル選択に戻る">
+      <div class="flex items-center space-x-2.5 sm:space-x-3 min-w-0">
+        <a href="jlpt_practice.html?method=vocab_fc" id="jlptBackToLevelBtn" onclick="return goBackToJlptLevelSelect('vocab_fc');" class="h-9 px-3 rounded-xl border border-softBorder bg-white hover:border-deepNavy hover:bg-lightBlueBg text-darkNavyText hover:text-deepNavy transition flex items-center gap-1.5 text-xs font-bold whitespace-nowrap shrink-0" style="text-decoration:none;" title="レベル選択に戻る">
           <i data-lucide="arrow-left" class="w-4 h-4"></i>
           <span>戻る</span>
         </a>
-        <div>
+        <div class="min-w-0">
           <div class="flex items-center gap-2">
-            <span class="text-xs font-black px-2 py-0.5 rounded-full bg-white/20 text-white border border-white/30">N3</span>
-            <h1 class="text-sm sm:text-[15px] font-extrabold text-white whitespace-nowrap">文字・語彙 マスター フラッシュカード</h1>
+            <span class="text-xs font-black px-2.5 py-0.5 rounded-full bg-lightBlueBg text-deepNavy border border-pastelBorder shrink-0">N3</span>
+            <h1 class="text-sm sm:text-[15px] font-extrabold text-darkNavyText truncate">文字・語彙 マスター フラッシュカード</h1>
           </div>
-          <p class="text-[10px] sm:text-xs text-white/80 font-medium">全1,923語・全5カテゴリ</p>
+          <p class="text-[10px] sm:text-[11px] text-[#6E7B91] font-semibold truncate">全1,923語・全5カテゴリ</p>
         </div>
       </div>
 
       <!-- Right: Mobile Drawer Trigger ONLY -->
       <div class="flex items-center gap-1.5 shrink-0">
-        <button onclick="toggleMobileDrawer()" class="md:hidden p-2 rounded-xl bg-white/20 text-white" title="カテゴリ一覧">
+        <button onclick="toggleMobileDrawer()" class="md:hidden w-9 h-9 rounded-xl border border-softBorder bg-white hover:border-deepNavy hover:bg-lightBlueBg text-deepNavy flex items-center justify-center transition" title="カテゴリ一覧">
           <i data-lucide="layers" class="w-4 h-4"></i>
         </button>
       </div>
@@ -278,14 +289,14 @@
     <aside id="desktopSidebar" class="hidden md:flex flex-col w-72 lg:w-80 shrink-0 bg-white rounded-2xl border border-softBorder p-3 shadow-xs max-h-[calc(100vh-85px)] overflow-hidden">
       <!-- Search input -->
       <div class="relative mb-2.5">
-        <i data-lucide="search" class="w-3.5 h-3.5 absolute left-3 top-2.5 text-slate-400"></i>
-        <input type="text" id="searchInput" placeholder="単語・読み・意味を検索..." oninput="handleSearch(this.value)" class="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-deepNavy transition">
+        <i data-lucide="search" class="w-3.5 h-3.5 absolute left-3 top-2.5 text-deepNavy"></i>
+        <input type="text" id="searchInput" placeholder="単語・読み・意味を検索..." oninput="handleSearch(this.value)" class="w-full pl-8 pr-3 py-1.5 text-xs rounded-full border-[1.5px] border-deepNavy bg-white text-darkNavyText placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-lightBlueBg transition">
       </div>
 
       <!-- Category Filter Tabs -->
       <div class="flex items-center justify-between pb-1.5 border-b border-slate-100 mb-1">
         <span class="text-xs font-bold text-darkNavyText">カテゴリ選択</span>
-        <button onclick="shuffleActiveDeck()" class="text-[10px] font-bold text-coralPink hover:underline flex items-center gap-1">
+        <button onclick="shuffleActiveDeck()" class="px-2.5 py-1 text-[10px] font-extrabold rounded-full bg-lightBlueBg border border-pastelBorder text-deepNavy hover:bg-deepNavy hover:text-white flex items-center gap-1 transition">
           <i data-lucide="shuffle" class="w-3 h-3"></i>
           <span>シャッフル</span>
         </button>
@@ -324,72 +335,44 @@
         </div>
       </div>
 
-      <!-- RANDOM TEST BAR (10問 / 30問 / 50問 実力テスト) -->
-      <div id="randomTestBar" class="bg-gradient-to-r from-teal-500/10 via-emerald-500/10 to-sky-500/10 rounded-2xl p-2.5 sm:p-3 border border-teal-200/80 shadow-2xs mb-2 transition-all">
+      <!-- RANDOM TEST BAR (Plan A: Slim & Clean 1-Row Control) -->
+      <div id="randomTestBar" class="bg-white rounded-2xl px-3.5 py-2.5 border border-softBorder shadow-[0_2px_8px_rgba(30,31,38,0.03)] mb-2 transition-all">
         <!-- 通常時: テスト開始コントロール -->
         <div id="testStartControls" class="flex items-center justify-between flex-wrap gap-2">
           <div class="flex items-center gap-2">
-            <span class="w-7 h-7 rounded-xl bg-teal-600 text-white flex items-center justify-center shadow-xs shrink-0">
-              <i data-lucide="zap" class="w-4 h-4"></i>
-            </span>
-            <div>
-              <div class="flex items-center gap-1.5">
-                <span class="text-xs font-black text-slate-800">ランダム実力テスト</span>
-                <span class="text-[10px] font-extrabold px-1.5 py-0.2 rounded-md bg-teal-100 text-teal-800">スピード判定</span>
-              </div>
-              <p class="text-[10px] text-slate-500 font-medium">指定問数をランダム抽出してカードで自己判定</p>
+            <span class="text-xs font-extrabold text-darkNavyText">ランダム実力テスト</span>
+            <!-- 範囲切替ピル -->
+            <div class="inline-flex p-0.5 bg-[#F5F7FA] rounded-full border border-softBorder text-[10px] font-bold">
+              <button id="btnScopeAll" onclick="setTestScope('all')" class="px-2.5 py-0.5 rounded-full bg-deepNavy text-white transition cursor-pointer">全1,923語</button>
+              <button id="btnScopeCat" onclick="setTestScope('category')" class="px-2.5 py-0.5 rounded-full text-[#6E7B91] hover:text-deepNavy transition cursor-pointer">このカテゴリ</button>
             </div>
           </div>
 
-          <!-- 出題範囲切替 & 出題数ボタン -->
-          <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
-            <!-- 範囲切替ピル -->
-            <div class="inline-flex p-0.5 bg-white/80 rounded-full border border-teal-200 text-[10px] font-bold">
-              <button id="btnScopeAll" onclick="setTestScope('all')" class="px-2 py-0.5 rounded-full bg-teal-600 text-white transition cursor-pointer">全1,923語</button>
-              <button id="btnScopeCat" onclick="setTestScope('category')" class="px-2 py-0.5 rounded-full text-slate-600 hover:text-teal-700 transition cursor-pointer">このカテゴリ</button>
-            </div>
-
-            <!-- 出題数ボタン 10問 / 30問 / 50問 -->
-            <div class="flex items-center gap-1">
-              <button onclick="startRandomTest(10)" class="px-2.5 sm:px-3 py-1 rounded-full bg-white hover:bg-teal-600 hover:text-white border border-teal-300 text-teal-800 font-extrabold text-xs shadow-xs transition active:scale-95 flex items-center gap-1 cursor-pointer" title="ランダム10問テスト">
-                <i data-lucide="zap" class="w-3 h-3 text-amber-500"></i>
-                <span>10問</span>
-              </button>
-              <button onclick="startRandomTest(30)" class="px-2.5 sm:px-3 py-1 rounded-full bg-white hover:bg-teal-600 hover:text-white border border-teal-300 text-teal-800 font-extrabold text-xs shadow-xs transition active:scale-95 flex items-center gap-1 cursor-pointer" title="ランダム30問テスト">
-                <i data-lucide="flame" class="w-3 h-3 text-orange-500"></i>
-                <span>30問</span>
-              </button>
-              <button onclick="startRandomTest(50)" class="px-2.5 sm:px-3 py-1 rounded-full bg-white hover:bg-teal-600 hover:text-white border border-teal-300 text-teal-800 font-extrabold text-xs shadow-xs transition active:scale-95 flex items-center gap-1 cursor-pointer" title="ランダム50問テスト">
-                <i data-lucide="trophy" class="w-3 h-3 text-rose-500"></i>
-                <span>50問</span>
-              </button>
-            </div>
+          <!-- 出題数ボタン 10問 / 30問 / 50問 -->
+          <div class="flex items-center gap-1.5">
+            <button onclick="startRandomTest(10)" class="px-3 py-1 rounded-full bg-lightBlueBg hover:bg-deepNavy border border-pastelBorder hover:border-deepNavy text-deepNavy hover:text-white font-extrabold text-xs transition active:scale-95 cursor-pointer" title="ランダム10問テスト">10問</button>
+            <button onclick="startRandomTest(30)" class="px-3 py-1 rounded-full bg-lightBlueBg hover:bg-deepNavy border border-pastelBorder hover:border-deepNavy text-deepNavy hover:text-white font-extrabold text-xs transition active:scale-95 cursor-pointer" title="ランダム30問テスト">30問</button>
+            <button onclick="startRandomTest(50)" class="px-3 py-1 rounded-full bg-lightBlueBg hover:bg-deepNavy border border-pastelBorder hover:border-deepNavy text-deepNavy hover:text-white font-extrabold text-xs transition active:scale-95 cursor-pointer" title="ランダム50問テスト">50問</button>
           </div>
         </div>
 
         <!-- テスト実施中の表示バー（アクティブ時） -->
         <div id="testActiveControls" class="hidden flex items-center justify-between flex-wrap gap-2">
-          <div class="flex items-center gap-2">
-            <span class="w-7 h-7 rounded-xl bg-coralPink text-white flex items-center justify-center shadow-xs shrink-0 animate-pulse">
-              <i data-lucide="crosshair" class="w-4 h-4"></i>
-            </span>
+          <div class="flex items-center gap-2.5">
             <div>
-              <div class="flex items-center gap-1.5">
-                <span class="text-xs font-black text-slate-800" id="testModeBannerTitle">🎲 ランダムテスト中 (1 / 10問)</span>
-                <span id="testScoreBadge" class="text-[10px] font-black px-2 py-0.2 rounded-full bg-emerald-100 text-emerald-800">覚えた 0 / 0回答</span>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-extrabold text-darkNavyText" id="testModeBannerTitle">ランダムテスト中 (1 / 10問)</span>
+                <span id="testScoreBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#EAF7F5] border border-[#A7DCD7] text-[#0B6B63]">覚えた 0 / 0回答</span>
               </div>
-              <!-- プログレスバー -->
-              <div class="w-36 sm:w-48 bg-slate-200 rounded-full h-1.5 mt-1 overflow-hidden">
-                <div id="testProgressBar" class="bg-gradient-to-r from-teal-500 to-emerald-500 h-1.5 rounded-full transition-all duration-300" style="width: 10%"></div>
+              <div class="w-40 sm:w-52 bg-lightBlueBg rounded-full h-1.5 mt-1 overflow-hidden">
+                <div id="testProgressBar" class="bg-deepNavy h-1.5 rounded-full transition-all duration-300" style="width: 10%"></div>
               </div>
             </div>
           </div>
 
-          <div class="flex items-center gap-2">
-            <button onclick="abortTest()" class="px-2.5 py-1 rounded-full bg-white/90 hover:bg-rose-50 border border-rose-300 text-rose-600 text-[11px] font-bold shadow-xs transition cursor-pointer">
-              ✕ テスト終了
-            </button>
-          </div>
+          <button onclick="abortTest()" class="px-3 py-1 rounded-full bg-white hover:bg-lightBlueBg border border-softBorder hover:border-deepNavy text-[#4D648D] hover:text-deepNavy text-[11px] font-bold transition cursor-pointer">
+            テスト終了
+          </button>
         </div>
       </div>
 
@@ -401,21 +384,21 @@
         </div>
         <div class="flex items-center space-x-1.5 sm:space-x-2">
           <!-- Direction Mode Pill Button -->
-          <button id="btnDirectionPill" onclick="toggleStudyDirection()" class="px-2.5 py-1 rounded-xl bg-white hover:bg-lightBlueBg border border-deepNavy/30 text-deepNavy font-extrabold text-[11px] sm:text-xs flex items-center gap-1.5 shadow-2xs transition active:scale-95 cursor-pointer" title="出題の向きを切り替え（日本語を見て英語 / 英語を見て日本語）">
+          <button id="btnDirectionPill" onclick="toggleStudyDirection()" class="px-3 py-1.5 rounded-full bg-white hover:bg-lightBlueBg border border-softBorder hover:border-deepNavy text-indigoMid hover:text-deepNavy font-bold text-[11px] flex items-center gap-1.5 transition active:scale-95 cursor-pointer" title="出題の向きを切り替え（日本語を見て英語 / 英語を見て日本語）">
             <i data-lucide="repeat" class="w-3.5 h-3.5"></i>
             <span id="directionPillText">英 ➔ 日</span>
           </button>
           <!-- Star Toggle -->
-          <button id="btnStarCurrent" onclick="toggleCurrentWordStar()" title="マイリストに追加 / 削除" class="p-1.5 rounded-full bg-white hover:bg-slate-100 border border-slate-200 text-slate-300 transition shadow-2xs">
+          <button id="btnStarCurrent" onclick="toggleCurrentWordStar()" title="マイリストに追加 / 削除" class="p-1.5 rounded-full bg-white hover:bg-[#FFF9E0] border border-softBorder text-slate-300 transition">
             <i data-lucide="star" class="w-4 h-4"></i>
           </button>
           <!-- Shuffle Button -->
-          <button onclick="shuffleActiveDeck()" title="並び順をシャッフル" class="p-1.5 rounded-full bg-white hover:bg-slate-100 border border-slate-200 text-slate-600 transition shadow-2xs flex items-center gap-1 text-[11px] font-bold">
+          <button onclick="shuffleActiveDeck()" title="並び順をシャッフル" class="px-2.5 py-1.5 rounded-full bg-white hover:bg-lightBlueBg border border-softBorder hover:border-deepNavy text-indigoMid hover:text-deepNavy transition flex items-center gap-1 text-[11px] font-bold">
             <i data-lucide="shuffle" class="w-3.5 h-3.5 text-deepNavy"></i>
             <span class="hidden sm:inline">シャッフル</span>
           </button>
           <!-- 11-Language Selector (シャッフルボタンの横) -->
-          <select id="jlptLangSelect" onchange="changeJlptDisplayLang(this.value)" title="表示言語 (11言語対応 / 先生モードは選択言語＋英語両表示)" class="px-2.5 py-1.5 rounded-full bg-white hover:bg-slate-100 border border-slate-200 text-deepNavy text-[11px] font-bold shadow-2xs focus:outline-none cursor-pointer max-w-[116px]">
+          <select id="jlptLangSelect" onchange="changeJlptDisplayLang(this.value)" title="表示言語 (11言語対応 / 先生モードは選択言語＋英語両表示)" class="px-2.5 py-1.5 rounded-full bg-white hover:border-deepNavy border border-softBorder text-darkNavyText text-[11px] font-bold focus:outline-none cursor-pointer max-w-[116px]">
             <option value="en">🌐 EN</option>
             <option value="id">Indonesia</option>
             <option value="ko">한국어</option>
@@ -431,18 +414,6 @@
         </div>
       </div>
 
-      <!-- 穴埋め演習道場（全500問）誘導バナー -->
-      <div class="mb-4 p-3 rounded-2xl bg-white border border-lightBlue/30 shadow-xs flex items-center justify-between gap-3">
-        <div class="flex items-center gap-2">
-          <span class="px-2 py-0.5 rounded-lg bg-softTeal text-white font-extrabold text-[10px] tracking-wide shrink-0">演習</span>
-          <span class="text-xs font-bold text-darkNavyText">全500問の実戦穴埋め問題に挑戦する</span>
-        </div>
-        <a href="jlpt_n3_vocab_quiz.html" class="px-3 py-1.5 rounded-xl bg-deepNavy hover:bg-slate-800 text-white font-bold text-xs flex items-center gap-1 shrink-0 transition shadow-xs" style="text-decoration:none;">
-          <span>500問道場へ</span>
-          <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-        </a>
-      </div>
-
       <!-- 3D FLIP FLASHCARD CONTAINER -->
       <div class="perspective-1000 flex-1 min-h-[350px] flex items-center justify-center my-1 cursor-pointer relative select-none" onclick="flipCard()">
         <!-- Swipe Feedback Badges -->
@@ -450,14 +421,14 @@
         <div id="swipeBadgeLearned" class="swipe-badge-learned">覚えた！ ✓</div>
 
         <!-- THE 3D CARD -->
-        <div id="flashcardElement" class="relative w-full h-[370px] rounded-3xl transition-transform duration-500 transform-style-3d shadow-md border-2 border-coralPink bg-white select-none">
+        <div id="flashcardElement" class="relative w-full h-[380px] rounded-2xl transition-transform duration-500 transform-style-3d shadow-[0_8px_28px_rgba(40,54,85,0.08)] bg-white select-none">
           
           <!-- ================= FRONT FACE ================= -->
-          <div id="cardFront" class="absolute inset-0 w-full h-full rounded-3xl p-5 bg-white flex flex-col justify-between backface-hidden">
+          <div id="cardFront" class="fc-card-front-plan-a absolute inset-0 w-full h-full rounded-2xl p-5 pt-6 bg-white border-[1.5px] border-pastelBorder flex flex-col justify-between backface-hidden overflow-hidden">
             <div class="flex items-center justify-between">
-              <span id="frontCatBadge" class="text-xs px-2.5 py-0.5 rounded-full font-bold bg-lightBlueBg text-deepNavy">名詞(1文字)</span>
+              <span id="frontCatBadge" class="text-xs px-3 py-1 rounded-full font-extrabold bg-lightBlueBg border border-pastelBorder text-deepNavy">名詞(1文字)</span>
               <div class="flex items-center gap-1.5">
-                <span id="frontModeIndicator" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">英 ➔ 日</span>
+                <span id="frontModeIndicator" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#F5F7FA] border border-softBorder text-[#6E7B91]">英 ➔ 日</span>
                 <button id="btnFrontSpeak" onclick="event.stopPropagation(); speakFront()" class="p-2.5 rounded-full bg-deepNavy text-white shadow-sm hover:opacity-90 active:scale-95 transition" title="音声を再生">
                   <i data-lucide="volume-2" class="w-5 h-5"></i>
                 </button>
@@ -480,14 +451,14 @@
           </div>
 
           <!-- ================= BACK FACE ================= -->
-          <div id="cardBack" class="absolute inset-0 w-full h-full rounded-3xl p-5 bg-white flex flex-col justify-between rotate-y-180 backface-hidden overflow-y-auto no-scrollbar border-2 border-deepNavy">
+          <div id="cardBack" class="absolute inset-0 w-full h-full rounded-2xl p-5 bg-white flex flex-col justify-between rotate-y-180 backface-hidden overflow-y-auto no-scrollbar border-2 border-deepNavy">
             <div class="flex items-center justify-between pb-1.5 border-b border-slate-100">
               <div id="backHeaderLeft">
-                <span id="backCatBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-lightBlueBg text-deepNavy">名詞(1文字)</span>
+                <span id="backCatBadge" class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-lightBlueBg border border-pastelBorder text-deepNavy">名詞(1文字)</span>
                 <span id="backWordHeader" class="text-sm font-bold text-darkNavyText ml-1.5 font-jp">穴</span>
                 <span id="backReadingHeader" class="text-xs text-slate-400 ml-1 font-jp">（あな）</span>
               </div>
-              <button onclick="event.stopPropagation(); speakWord()" class="p-2 rounded-full bg-slate-100 text-deepNavy hover:bg-slate-200 active:scale-95 transition" title="日本語を発音">
+              <button onclick="event.stopPropagation(); speakWord()" class="p-2 rounded-full bg-lightBlueBg border border-pastelBorder text-deepNavy hover:bg-deepNavy hover:text-white active:scale-95 transition" title="日本語を発音">
                 <i data-lucide="volume-2" class="w-4 h-4"></i>
               </button>
             </div>
@@ -499,13 +470,13 @@
             </div>
 
             <!-- Example Section with Ruby -->
-            <div class="p-3 rounded-2xl bg-lightBlueBg/40 border border-softBorder my-1 text-left select-text" onclick="event.stopPropagation()">
+            <div class="p-3 rounded-2xl bg-lightBlueBg border border-pastelBorder my-1 text-left select-text" onclick="event.stopPropagation()">
               <div class="flex items-center justify-between mb-1">
                 <span class="text-[10px] font-bold text-deepNavy flex items-center space-x-1">
                   <i data-lucide="message-square" class="w-3.5 h-3.5 text-deepNavy"></i>
                   <span>実戦例文 (Example)</span>
                 </span>
-                <button onclick="speakExample()" class="p-1 rounded-full text-deepNavy hover:bg-white/60 active:scale-95 transition" title="例文の音声">
+                <button onclick="speakExample()" class="p-1.5 rounded-full bg-white border border-pastelBorder text-deepNavy hover:bg-deepNavy hover:text-white active:scale-95 transition" title="例文の音声">
                   <i data-lucide="volume-2" class="w-4 h-4"></i>
                 </button>
               </div>
@@ -528,25 +499,25 @@
       <!-- BOTTOM CONTROL BUTTONS -->
       <div class="mt-3 flex items-center justify-between gap-2">
         <!-- Prev Button -->
-        <button id="btnPrev" onclick="prevCard()" class="flex-1 md:flex-none py-3 px-4 rounded-full bg-white border border-softBorder hover:border-deepNavy text-darkNavyText font-bold flex items-center justify-center space-x-1 transition shadow-xs active:scale-95 text-xs sm:text-sm">
+        <button id="btnPrev" onclick="prevCard()" class="flex-1 md:flex-none py-3 px-4 rounded-full bg-white border-[1.5px] border-softBorder hover:border-deepNavy hover:bg-lightBlueBg text-darkNavyText hover:text-deepNavy font-extrabold flex items-center justify-center space-x-1 transition shadow-xs active:scale-95 text-xs sm:text-sm">
           <i data-lucide="chevron-left" class="w-4 h-4"></i>
           <span>前の単語 [←]</span>
         </button>
 
         <!-- もう一度！ (Review Button) -->
-        <button onclick="markCard(false)" class="flex-1 py-3 px-3 rounded-full bg-amber-50 hover:bg-amber-100 border-2 border-amber-400 text-amber-800 font-extrabold flex items-center justify-center space-x-1 transition shadow-xs active:scale-95 text-xs sm:text-sm" title="もう一度復習する [1]">
-          <i data-lucide="rotate-ccw" class="w-4 h-4 text-amber-600"></i>
+        <button onclick="markCard(false)" class="flex-1 py-3 px-3 rounded-full bg-[#FFF8E6] hover:bg-[#FCEFC7] border-[1.5px] border-[#E9D18A] text-[#8A5A00] font-extrabold flex items-center justify-center space-x-1.5 transition active:scale-95 text-xs sm:text-sm" title="もう一度復習する [1]">
+          <i data-lucide="rotate-ccw" class="w-4 h-4 text-[#8A5A00]"></i>
           <span>もう一回！</span>
         </button>
 
         <!-- 覚えた！ (Learned Button) -->
-        <button onclick="markCard(true)" class="flex-1 py-3 px-3 rounded-full bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-500 text-emerald-800 font-extrabold flex items-center justify-center space-x-1 transition shadow-xs active:scale-95 text-xs sm:text-sm" title="覚えた！ [2]">
-          <i data-lucide="check" class="w-4 h-4 text-emerald-600"></i>
+        <button onclick="markCard(true)" class="flex-1 py-3 px-3 rounded-full bg-[#EAF7F5] hover:bg-[#DFF2EF] border-[1.5px] border-[#A7DCD7] text-[#0B6B63] font-extrabold flex items-center justify-center space-x-1.5 transition active:scale-95 text-xs sm:text-sm" title="覚えた！ [2]">
+          <i data-lucide="check" class="w-4 h-4 text-[#0E877D]"></i>
           <span>覚えた！</span>
         </button>
 
         <!-- Next Button -->
-        <button id="btnNext" onclick="nextCard()" class="flex-1 md:flex-none py-3 px-4 rounded-full bg-deepNavy hover:bg-primaryDark text-white font-bold flex items-center justify-center space-x-1 transition shadow-xs active:scale-95 text-xs sm:text-sm">
+        <button id="btnNext" onclick="nextCard()" class="flex-1 md:flex-none py-3 px-4 rounded-full bg-deepNavy hover:bg-primaryDark text-white font-extrabold flex items-center justify-center space-x-1 transition shadow-sm active:scale-95 text-xs sm:text-sm">
           <span>次の単語 [→]</span>
           <i data-lucide="chevron-right" class="w-4 h-4"></i>
         </button>
@@ -574,8 +545,8 @@
     <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-softBorder text-center animate-in fade-in zoom-in duration-200 flex flex-col max-h-[90vh]">
       
       <!-- アイコン & ヘッダー -->
-      <div class="w-14 h-14 mx-auto mb-2.5 rounded-2xl bg-gradient-to-tr from-amber-400 to-amber-200 flex items-center justify-center text-3xl shadow-md shrink-0">
-        🏆
+      <div class="w-12 h-12 mx-auto mb-2.5 rounded-2xl bg-lightBlueBg border border-pastelBorder text-deepNavy flex items-center justify-center shrink-0">
+        <i data-lucide="award" class="w-6 h-6"></i>
       </div>
       <h3 class="text-lg sm:text-xl font-black text-slate-800 mb-0.5">実力テスト完了！</h3>
       <p id="testResultMessage" class="text-xs text-slate-500 mb-3 font-medium">全10問の自己判定が完了しました</p>
@@ -603,7 +574,7 @@
           <span id="resAccuracyRate" class="text-coralPink font-black">80%</span>
         </div>
         <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
-          <div id="resAccuracyBar" class="bg-gradient-to-r from-teal-500 via-emerald-500 to-coralPink h-2.5 rounded-full transition-all duration-500" style="width: 80%"></div>
+          <div id="resAccuracyBar" class="bg-deepNavy h-2.5 rounded-full transition-all duration-500" style="width: 80%"></div>
         </div>
       </div>
 
@@ -615,11 +586,11 @@
       <!-- アクションボタン群 -->
       <div class="flex flex-col gap-2 shrink-0 pt-1 border-t border-slate-100">
         <div class="flex items-center gap-2">
-          <button onclick="retryCurrentTest()" class="flex-1 py-2.5 px-3 rounded-xl bg-teal-600 hover:bg-teal-700 active:scale-95 text-white font-extrabold text-xs transition shadow-xs flex items-center justify-center gap-1.5 cursor-pointer">
+          <button onclick="retryCurrentTest()" class="flex-1 py-2.5 px-3 rounded-xl bg-deepNavy hover:bg-primaryDark active:scale-95 text-white font-extrabold text-xs transition shadow-xs flex items-center justify-center gap-1.5 cursor-pointer">
             <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
             <span>もう一度テスト</span>
           </button>
-          <button id="btnRetryWrongOnly" onclick="retryWrongWordsOnly()" class="flex-1 py-2.5 px-3 rounded-xl bg-amber-500 hover:bg-amber-600 active:scale-95 text-white font-extrabold text-xs transition shadow-xs flex items-center justify-center gap-1.5 cursor-pointer">
+          <button id="btnRetryWrongOnly" onclick="retryWrongWordsOnly()" class="flex-1 py-2.5 px-3 rounded-xl bg-[#FFF8E6] hover:bg-[#FCEFC7] border border-[#E9D18A] !text-[#8A5A00] active:scale-95 text-white font-extrabold text-xs transition shadow-xs flex items-center justify-center gap-1.5 cursor-pointer">
             <i data-lucide="flame" class="w-3.5 h-3.5"></i>
             <span>要復習を再特訓</span>
           </button>
@@ -847,9 +818,9 @@
       }
       if (btnDirectionPill) {
         if (isEnToJa) {
-          btnDirectionPill.className = 'px-2.5 py-1 rounded-xl bg-deepNavy text-white font-extrabold text-[11px] sm:text-xs flex items-center gap-1.5 shadow-2xs transition active:scale-95 cursor-pointer';
+          btnDirectionPill.className = 'px-3 py-1.5 rounded-full bg-deepNavy text-white font-bold text-[11px] flex items-center gap-1.5 transition active:scale-95 cursor-pointer';
         } else {
-          btnDirectionPill.className = 'px-2.5 py-1 rounded-xl bg-white hover:bg-lightBlueBg border border-deepNavy/30 text-deepNavy font-extrabold text-[11px] sm:text-xs flex items-center gap-1.5 shadow-2xs transition active:scale-95 cursor-pointer';
+          btnDirectionPill.className = 'px-3 py-1.5 rounded-full bg-white hover:bg-lightBlueBg border border-softBorder hover:border-deepNavy text-indigoMid hover:text-deepNavy font-bold text-[11px] flex items-center gap-1.5 transition active:scale-95 cursor-pointer';
         }
       }
     }
@@ -1266,7 +1237,7 @@
 
       // Progress
       if (testState.active) {
-        cardProgressText.textContent = `🎲 テスト ${currentIndex + 1} / ${currentDeck.length}`;
+        cardProgressText.textContent = `テスト ${currentIndex + 1} / ${currentDeck.length}`;
         const pct = Math.round(((currentIndex + 1) / currentDeck.length) * 100);
         cardProgressPercent.textContent = `(${pct}%)`;
       } else {
@@ -1361,11 +1332,11 @@
       const btnCat = document.getElementById('btnScopeCat');
       if (btnAll && btnCat) {
         if (scope === 'all') {
-          btnAll.className = 'px-2 py-0.5 rounded-full bg-teal-600 text-white transition cursor-pointer';
-          btnCat.className = 'px-2 py-0.5 rounded-full text-slate-600 hover:text-teal-700 transition cursor-pointer';
+          btnAll.className = 'px-2.5 py-0.5 rounded-full bg-deepNavy text-white transition cursor-pointer';
+          btnCat.className = 'px-2.5 py-0.5 rounded-full text-[#6E7B91] hover:text-deepNavy transition cursor-pointer';
         } else {
-          btnAll.className = 'px-2 py-0.5 rounded-full text-slate-600 hover:text-teal-700 transition cursor-pointer';
-          btnCat.className = 'px-2 py-0.5 rounded-full bg-teal-600 text-white transition cursor-pointer';
+          btnAll.className = 'px-2.5 py-0.5 rounded-full text-[#6E7B91] hover:text-deepNavy transition cursor-pointer';
+          btnCat.className = 'px-2.5 py-0.5 rounded-full bg-deepNavy text-white transition cursor-pointer';
         }
       }
     };
@@ -1412,7 +1383,7 @@
 
       updateTestActiveUI();
       renderCard();
-      showToast(`🎲 ランダム${actualCount}問テストを開始しました！`);
+      showToast(`ランダム${actualCount}問テストを開始しました`);
       if (typeof lucide !== 'undefined') lucide.createIcons();
     };
 
@@ -1425,7 +1396,7 @@
       const answered = testState.answers.filter(a => a !== undefined).length;
       const known = testState.answers.filter(a => a && a.known).length;
 
-      if (title) title.textContent = `🎲 ランダムテスト中 (${currentIndex + 1} / ${testState.totalCount}問)`;
+      if (title) title.textContent = `ランダムテスト中 (${currentIndex + 1} / ${testState.totalCount}問)`;
       if (badge) badge.textContent = `覚えた ${known} / ${answered}回答済`;
       if (pbar) {
         const pct = Math.round(((currentIndex + 1) / testState.totalCount) * 100);
@@ -1591,7 +1562,7 @@
       }
       currentIndex = 0;
       renderCard();
-      showToast('単語をシャッフルしました 🎲');
+      showToast('単語をシャッフルしました');
     };
 
     window.setFilterMode = function(mode) {
@@ -1900,11 +1871,11 @@
 
 
 <!-- SmartDictionary Selection Toolbar & Dict Modal (JLPT Vocab Flashcards — 11 Languages) -->
-<div id="tb-selection-toolbar" style="display:none; position:fixed; z-index:9999; background:#0F172A; color:#fff; border-radius:10px; padding:6px 10px; box-shadow:0 8px 24px rgba(15,23,42,0.45); align-items:center; gap:6px; font-size:12px; border:1px solid #334155;">
-  <span id="tb-sel-preview" style="font-weight:800; color:#38BDF8; max-width:110px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"></span>
-  <button type="button" onclick="event.stopPropagation(); tbHandleDict()" style="background:#0284C7; color:#fff; border:none; padding:5px 10px; border-radius:6px; font-weight:700; cursor:pointer;">🔍 辞書</button>
-  <button type="button" onclick="event.stopPropagation(); tbHandleTranslate()" style="background:#7C3AED; color:#fff; border:none; padding:5px 10px; border-radius:6px; font-weight:700; cursor:pointer;">🌐 翻訳</button>
-  <button type="button" onclick="event.stopPropagation(); tbHandleSave()" style="background:#10B981; color:#fff; border:none; padding:5px 10px; border-radius:6px; font-weight:700; cursor:pointer;">🔖 保存</button>
+<div id="tb-selection-toolbar" style="display:none; position:fixed; z-index:9999; background:rgba(255,255,255,0.98); color:#283655; border-radius:12px; padding:6px 10px; box-shadow:0 6px 20px rgba(40,54,85,0.14); align-items:center; gap:6px; font-size:12px; border:1px solid #D9DFEA;">
+  <span id="tb-sel-preview" style="font-weight:800; color:#283655; max-width:110px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; padding-right:2px;"></span>
+  <button type="button" onclick="event.stopPropagation(); tbHandleDict()" style="background:#283655; border:1px solid #283655; color:#FFFFFF; padding:5.5px 10px; border-radius:8px; font-weight:700; font-size:12px; cursor:pointer; display:inline-flex; align-items:center; gap:4px; line-height:1; white-space:nowrap; transition:background 0.15s;" onmouseover="this.style.background='#1E2840'" onmouseout="this.style.background='#283655'"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span>辞書</span></button>
+  <button type="button" onclick="event.stopPropagation(); tbHandleTranslate()" style="background:#1995AD; border:1px solid #1995AD; color:#FFFFFF; padding:5.5px 10px; border-radius:8px; font-weight:700; font-size:12px; cursor:pointer; display:inline-flex; align-items:center; gap:4px; line-height:1; white-space:nowrap; transition:background 0.15s;" onmouseover="this.style.background='#127285'" onmouseout="this.style.background='#1995AD'"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><circle cx="12" cy="12" r="9"/><path d="M2.5 12h19"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg><span>翻訳</span></button>
+  <button type="button" onclick="event.stopPropagation(); tbHandleSave()" style="background:#B8596E; border:1px solid #B8596E; color:#FFFFFF; padding:5.5px 10px; border-radius:8px; font-weight:700; font-size:12px; cursor:pointer; display:inline-flex; align-items:center; gap:4px; line-height:1; white-space:nowrap; transition:background 0.15s;" onmouseover="this.style.background='#A2485C'" onmouseout="this.style.background='#B8596E'"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span>保存</span></button>
 </div>
 <div id="tb-dict-modal" style="display:none; position:fixed; inset:0; z-index:10000; background:rgba(15,23,42,0.55); align-items:center; justify-content:center; padding:16px;" onclick="if(event.target===this)this.style.display='none'">
   <div style="background:#fff; border-radius:16px; max-width:460px; width:100%; overflow:hidden; box-shadow:0 20px 50px rgba(0,0,0,0.28);">

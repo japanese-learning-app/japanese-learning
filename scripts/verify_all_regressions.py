@@ -1734,8 +1734,8 @@ window.addEventListener('load', function() {
     for _cred_tok19 in ('JMdict / KANJIDIC2', 'KanjiVG', 'Wiktionary', 'KRDICT', 'OpenCC'):
         if _cred_tok19 not in app_html:
             g19_issues.append(f"app.html フッターに必須クレジット '{_cred_tok19}' が欠落")
-    if 'handleToolbarTranslateClick' not in app_html or '🌐 翻訳する' not in app_html:
-        g19_issues.append("app.html の文字選択ツールバーに '🌐 翻訳する' ボタンが欠落")
+    if 'handleToolbarTranslateClick' not in app_html or '翻訳する' not in app_html:
+        g19_issues.append("app.html の文字選択ツールバーに '翻訳する' ボタンが欠落")
     _dict_html19 = read_text('dictionary.html')
     if 'dict-native-lang-select' not in _dict_html19 or 'dict-credits-container' not in _dict_html19:
         g19_issues.append("dictionary.html に11言語セレクターまたはクレジット枠が欠落")
@@ -4167,6 +4167,56 @@ window.addEventListener('load', () => {
         fail("G73: textbooks.html カード角丸化＆Lesson List最左配置 (FIX-089)", "; ".join(g73_issues[:5]))
     else:
         ok("G73: textbooks.html(+public/) レッスンカード＆パネル角丸16px化・Lesson List(78)タブ最左配置(['lt-all','lt-n5','lt-n4']) OK (FIX-089)")
+
+    # -----------------------------------------------------------------
+    # [G74] テキスト選択ツールバー B1デザイン統一（白背景＋線アイコンSVG＋ネイビー#283655・青#1995AD・ピンク#B8596E） (FIX-090)
+    # -----------------------------------------------------------------
+    g74_issues = []
+    _b1_tb_files = (
+        ['app.html']
+        + [f'jlpt_{lv}_grammar_textbook.html' for lv in ('n1', 'n2', 'n3', 'n4', 'n5')]
+        + [f'jlpt_{lv}_vocab_cards.html' for lv in ('n1', 'n2', 'n3', 'n4', 'n5')]
+        + [f'jlpt_{lv}_reading.html' for lv in ('n1', 'n2', 'n3', 'n4', 'n5')]
+        + [f'jlpt_{lv}_listening.html' for lv in ('n1', 'n2', 'n3', 'n4', 'n5')]
+    )
+    for _fn74 in _b1_tb_files:
+        _src74 = read_text(_fn74)
+        _pub74 = read_text(f'public/{_fn74}')
+        if _src74 != _pub74:
+            g74_issues.append(f"{_fn74} と public/{_fn74} が不一致")
+        if _fn74 == 'app.html':
+            _m74 = re.search(r'<div id="chat-selection-toolbar"[\s\S]*?</div>\s*\n\s*<script>', _src74)
+            _blk74 = _m74.group(0) if _m74 else ''
+            _req_cols74 = ('rgba(255,255,255,0.98)', '#283655', '#1995AD', '#B8596E', '<svg')
+        elif _fn74.endswith(('_grammar_textbook.html', '_vocab_cards.html')):
+            _m74 = re.search(r'<div id="tb-selection-toolbar"[\s\S]*?</div>', _src74)
+            _blk74 = _m74.group(0) if _m74 else ''
+            _req_cols74 = ('rgba(255,255,255,0.98)', '#283655', '#1995AD', '#B8596E', '<svg')
+        elif _fn74.endswith('_reading.html'):
+            _m74 = re.search(r'<div id="selection-toolbar"[\s\S]*?</div>', _src74)
+            _blk74 = _m74.group(0) if _m74 else ''
+            _req_cols74 = ('#283655', '#1995AD', '#B8596E', '<svg')
+            if 'background: rgba(255, 255, 255, 0.98);' not in _src74:
+                g74_issues.append(f"{_fn74} の #selection-toolbar 背景が白(B1)ではありません")
+        else:
+            _m74 = re.search(r'<div id="selection-toolbar"[\s\S]*?</div>', _src74)
+            _blk74 = _m74.group(0) if _m74 else ''
+            _req_cols74 = ('#283655', '#B8596E', '<svg')
+            if 'background: rgba(255, 255, 255, 0.98);' not in _src74:
+                g74_issues.append(f"{_fn74} の #selection-toolbar 背景が白(B1)ではありません")
+        if not _blk74:
+            g74_issues.append(f"{_fn74} に選択ツールバー要素が見つかりません")
+            continue
+        for _tok74 in _req_cols74:
+            if _tok74 not in _blk74:
+                g74_issues.append(f"{_fn74} の選択ツールバーに B1必須要素 '{_tok74}' が欠落")
+        for _old74 in ('#0F172A', '#0284C7', '#7C3AED', '#10B981', '🔍 辞書', '🌐 翻訳', '🔖 保存'):
+            if _old74 in _blk74:
+                g74_issues.append(f"{_fn74} の選択ツールバーに旧デザイン '{_old74}' が残存")
+    if g74_issues:
+        fail("G74: テキスト選択ツールバー B1デザイン統一 (FIX-090)", "; ".join(g74_issues[:5]))
+    else:
+        ok("G74: 全21画面(+public/) テキスト選択ツールバーをB1デザイン(白背景・線アイコンSVG・辞書#283655・翻訳#1995AD・保存#B8596E)へ完全統一＆旧デザイン残存0件 OK (FIX-090)")
 
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)

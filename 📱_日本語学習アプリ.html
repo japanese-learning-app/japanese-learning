@@ -1657,48 +1657,66 @@ rt {
     transform: translateY(-1px);
   }
 
-  /* テキスト選択ツールバー */
+  /* テキスト選択ツールバー (B1: 白背景 × 線アイコン × ネイビー・青・ピンク) */
   #chat-selection-toolbar {
     position: fixed;
     z-index: 9999;
     display: none;
-    background: #0F172A;
-    color: white;
-    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.98);
+    color: #283655;
+    border: 1px solid #D9DFEA;
+    border-radius: 12px;
     padding: 6px 10px;
-    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.35);
+    box-shadow: 0 8px 24px rgba(40, 54, 85, 0.14);
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     font-size: 0.8rem;
   }
   .sel-btn-dict {
-    background: #0284C7;
-    color: white;
-    border: none;
-    padding: 5px 10px;
-    border-radius: 6px;
+    background: #283655;
+    color: #FFFFFF;
+    border: 1px solid #283655;
+    padding: 5.5px 10px;
+    border-radius: 8px;
     font-weight: 700;
     font-size: 0.78rem;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
-    gap: 3px;
+    gap: 4px;
+    transition: background 0.15s, transform 0.12s;
   }
-  .sel-btn-dict:hover { background: #0369A1; }
+  .sel-btn-dict:hover { background: #1E2840; }
+  .sel-btn-translate {
+    background: #1995AD;
+    color: #FFFFFF;
+    border: 1px solid #1995AD;
+    padding: 5.5px 10px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.78rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: background 0.15s, transform 0.12s;
+  }
+  .sel-btn-translate:hover { background: #127285; }
   .sel-btn-save {
-    background: #10B981;
-    color: white;
-    border: none;
-    padding: 5px 10px;
-    border-radius: 6px;
+    background: #B8596E;
+    color: #FFFFFF;
+    border: 1px solid #B8596E;
+    padding: 5.5px 10px;
+    border-radius: 8px;
     font-weight: 700;
     font-size: 0.78rem;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
-    gap: 3px;
+    gap: 4px;
+    transition: background 0.15s, transform 0.12s;
   }
-  .sel-btn-save:hover { background: #059669; }
+  .sel-btn-save:hover { background: #A2485C; }
   #chat-dict-modal.open {
     display: flex !important;
     opacity: 1 !important;
@@ -6948,15 +6966,15 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
-<script src="database/class_vocab_data.js?v=20261209_0047"></script>
-<script src="database/jlpt_vocab_all.js?v=20261209_0047" async fetchpriority="low"></script>
-<script src="database/modern_slang_data.js?v=20261209_0047"></script>
-<script src="database/dictionary_data.js?v=20261209_0047" async fetchpriority="low"></script>
-<script src="js/smart_dictionary.js?v=20261209_0047"></script>
-<script src="js/data.js?v=20261209_0047"></script>
-<script src="auth.js?v=20261209_0047"></script>
-<script src="user_progress.js?v=20261209_0047"></script>
-<script src="js/lesson_hub.js?v=20261209_0047"></script>
+<script src="database/class_vocab_data.js?v=20261209_0052"></script>
+<script src="database/jlpt_vocab_all.js?v=20261209_0052" async fetchpriority="low"></script>
+<script src="database/modern_slang_data.js?v=20261209_0052"></script>
+<script src="database/dictionary_data.js?v=20261209_0052" async fetchpriority="low"></script>
+<script src="js/smart_dictionary.js?v=20261209_0052"></script>
+<script src="js/data.js?v=20261209_0052"></script>
+<script src="auth.js?v=20261209_0052"></script>
+<script src="user_progress.js?v=20261209_0052"></script>
+<script src="js/lesson_hub.js?v=20261209_0052"></script>
 
 <script src="database/kanji_practice_sheets_data.js"></script>
 <script src="database/kanji_writing_quiz_data.js"></script>
@@ -18974,20 +18992,21 @@ Advice: Explanation in ${targetLangName} why it is corrected.
 
 </script>
 
-<!-- グローバル単語選択時フローティングツールバー（ビジネス敬語・チャット・フラッシュカード対応） -->
-<div id="chat-selection-toolbar" style="display:none; position:fixed; z-index:100002; background:#0F172A; color:white; border-radius:10px; padding:6px 12px; box-shadow:0 8px 24px rgba(15,23,42,0.5); align-items:center; gap:8px; font-size:0.8rem; border:1px solid #334155; pointer-events:auto; animation:fadeInUp 0.15s ease-out;" onmousedown="event.stopPropagation();" ontouchstart="event.stopPropagation();">
-  <span id="chat-selection-text-preview" style="font-weight:800; max-width:120px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#38BDF8; font-size:0.85rem; padding:0 2px;"></span>
-  <button class="sel-btn-dict" onclick="handleToolbarDictClick()" style="background:#0284C7; color:white; border:none; padding:6px 12px; border-radius:6px; font-weight:700; font-size:0.8rem; cursor:pointer; display:inline-flex; align-items:center; gap:4px; transition:background 0.15s;" onmouseover="this.style.background='#0369A1'" onmouseout="this.style.background='#0284C7'" title="タップして辞書を開く">
-    🔍 辞書で調べる
+<!-- グローバル単語選択時フローティングツールバー（ビジネス敬語・チャット・フラッシュカード対応 / B1白背景×線アイコン） -->
+<div id="chat-selection-toolbar" style="display:none; position:fixed; z-index:100002; background:rgba(255,255,255,0.98); color:#283655; border-radius:12px; padding:6px 10px; box-shadow:0 8px 24px rgba(40,54,85,0.16); align-items:center; gap:6px; font-size:0.8rem; border:1px solid #D9DFEA; pointer-events:auto; animation:fadeInUp 0.15s ease-out;" onmousedown="event.stopPropagation();" ontouchstart="event.stopPropagation();">
+  <span id="chat-selection-text-preview" style="font-weight:800; max-width:120px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#283655; font-size:0.82rem; padding:0 4px 0 2px;"></span>
+  <button class="sel-btn-dict" onclick="handleToolbarDictClick()" style="background:#283655; color:#FFFFFF; border:1px solid #283655; padding:6px 11px; border-radius:8px; font-weight:700; font-size:0.78rem; cursor:pointer; display:inline-flex; align-items:center; gap:5px; transition:background 0.15s;" onmouseover="this.style.background='#1E2840'" onmouseout="this.style.background='#283655'" title="タップして辞書を開く">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span>辞書で調べる</span>
   </button>
-  <button class="sel-btn-translate" onclick="handleToolbarTranslateClick()" style="background:#7C3AED; color:white; border:none; padding:6px 12px; border-radius:6px; font-weight:700; font-size:0.8rem; cursor:pointer; display:inline-flex; align-items:center; gap:4px; transition:background 0.15s;" onmouseover="this.style.background='#6D28D9'" onmouseout="this.style.background='#7C3AED'" title="生徒の母国語でGoogle翻訳を開く">
-    🌐 翻訳する
+  <button class="sel-btn-translate" onclick="handleToolbarTranslateClick()" style="background:#1995AD; color:#FFFFFF; border:1px solid #1995AD; padding:6px 11px; border-radius:8px; font-weight:700; font-size:0.78rem; cursor:pointer; display:inline-flex; align-items:center; gap:5px; transition:background 0.15s;" onmouseover="this.style.background='#127285'" onmouseout="this.style.background='#1995AD'" title="生徒の母国語でGoogle翻訳を開く">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><circle cx="12" cy="12" r="9"/><path d="M2.5 12h19"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg><span>翻訳する</span>
   </button>
-  <button class="sel-btn-save" onclick="handleToolbarSaveClick()" style="background:#10B981; color:white; border:none; padding:6px 12px; border-radius:6px; font-weight:700; font-size:0.8rem; cursor:pointer; display:inline-flex; align-items:center; gap:4px; transition:background 0.15s;" onmouseover="this.style.background='#059669'" onmouseout="this.style.background='#10B981'" title="タップしてマイリスト保存">
-    🔖 マイリスト保存
+  <button class="sel-btn-save" onclick="handleToolbarSaveClick()" style="background:#B8596E; color:#FFFFFF; border:1px solid #B8596E; padding:6px 11px; border-radius:8px; font-weight:700; font-size:0.78rem; cursor:pointer; display:inline-flex; align-items:center; gap:5px; transition:background 0.15s;" onmouseover="this.style.background='#A2485C'" onmouseout="this.style.background='#B8596E'" title="タップしてマイリスト保存">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span>マイリスト保存</span>
   </button>
-  <!-- 吹き出し下三角インジケーター（写真の通り） -->
-  <div style="position:absolute; bottom:-6px; left:50%; transform:translateX(-50%); width:0; height:0; border-left:6px solid transparent; border-right:6px solid transparent; border-top:6px solid #0F172A;"></div>
+  <!-- 吹き出し下三角インジケーター（白＋境界線） -->
+  <div style="position:absolute; bottom:-7px; left:50%; transform:translateX(-50%); width:0; height:0; border-left:7px solid transparent; border-right:7px solid transparent; border-top:7px solid #D9DFEA;"></div>
+  <div style="position:absolute; bottom:-6px; left:50%; transform:translateX(-50%); width:0; height:0; border-left:6px solid transparent; border-right:6px solid transparent; border-top:6px solid #FFFFFF;"></div>
 </div>
 
 <script>
