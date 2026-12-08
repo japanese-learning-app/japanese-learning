@@ -3972,6 +3972,41 @@ window.addEventListener('load', () => {
         ok("G66: textbooks.html(+public/) Flashcards列の数字ピル色撤去(transparent/border:none)＆→ボタンを水色(#E6F2FA/#CBE3F4/#1E4E79)へ変更確認 OK (FIX-082)")
 
     # -----------------------------------------------------------------
+    # [G67] 生徒管理タブへ先生ダッシュボード(宿題提出表示＋次回授業メモ)を新デザイン統合＆生徒詳細画面(mypage.html)の極限クリーン刷新 (FIX-083)
+    # -----------------------------------------------------------------
+    g67_issues = []
+    _app67 = read_text('app.html')
+    _pub_app67 = read_text('public/app.html')
+    _mp67 = read_text('mypage.html')
+    _pub_mp67 = read_text('public/mypage.html')
+    _lh67 = read_text('js/lesson_hub.js')
+    _pub_lh67 = read_text('public/js/lesson_hub.js')
+    if _app67 != _pub_app67:
+        g67_issues.append("app.html と public/app.html が不一致です")
+    if _mp67 != _pub_mp67:
+        g67_issues.append("mypage.html と public/mypage.html が不一致です")
+    if _lh67 != _pub_lh67:
+        g67_issues.append("js/lesson_hub.js と public/js/lesson_hub.js が不一致です")
+    # 1. app.html Student Management unified with Teacher Dashboard (no separate duplicate button, inline hw + memo)
+    for _rm67 in ('先生ダッシュボード →</a>', '提出物・進捗メモを一括管理 →'):
+        if _rm67 in _app67:
+            g67_issues.append(f"app.html の生徒管理タブに統合前の重複ボタン '{_rm67}' が残存しています")
+    for _req67 in ('dpBuildTeacherStudentsGridHtml', 'dpSaveStudentNextMemo', 'dpMarkStudentHwChecked', 'dpOpenStudentDetail', 'data-student-hw-alert', '次回授業メモ'):
+        if _req67 not in _app67:
+            g67_issues.append(f"app.html の生徒管理タブに必須統合要素 '{_req67}' が欠落しています")
+    # 2. mypage.html clean indigo design & emoji/circled-number-free 4 tabs
+    for _rm_mp67 in ('📊 ① 進捗・弱点確認', '⭐ ② マイリスト', '📒 ③ 授業の復習', '📝 ④ 宿題', '生徒マイページ ＆ 授業・宿題ダッシュボード'):
+        if _rm_mp67 in _mp67 or _rm_mp67 in _lh67:
+            g67_issues.append(f"mypage.html / lesson_hub.js に旧ごちゃごちゃ表記 '{_rm_mp67}' が残存しています")
+    for _req_mp67 in ('--navy-main: #283655;', 'id="mypage-back-link"', 'app.html?tab=teacher_students', '← 生徒管理に戻る'):
+        if _req_mp67 not in _mp67:
+            g67_issues.append(f"mypage.html に新デザイン・戻り導線 '{_req_mp67}' が欠落しています")
+    if g67_issues:
+        fail("G67: 生徒管理タブへ宿題提出＆次回授業メモ統合・生徒詳細画面(mypage)新デザイン刷新 (FIX-083)", "; ".join(g67_issues[:5]))
+    else:
+        ok("G67: 生徒管理タブへ先生ダッシュボード(宿題提出表示・確認済＆次回授業メモ自動保存)を新デザイン統合＋生徒詳細画面(mypage.html)をインディゴ統一・絵文字/丸数字ゼロへ刷新＆全ミラー同期 OK (FIX-083)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

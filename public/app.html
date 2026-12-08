@@ -2316,6 +2316,203 @@ body.dp-is-teacher .dp-general-only-block { display: none !important; }
   padding: 1px 5px;
   border-radius: 9999px;
 }
+.dp-stu-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.dp-stu-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.dp-stu-filter-btn {
+  padding: 5px 11px;
+  border-radius: 7px;
+  border: 1px solid #D9DFEA;
+  background: #FFFFFF;
+  color: #4D648D;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.14s ease;
+}
+.dp-stu-filter-btn:hover { border-color: #283655; color: #1E1F26; }
+.dp-stu-filter-btn.is-active {
+  background: #283655;
+  border-color: #283655;
+  color: #FFFFFF;
+}
+.dp-stu-filter-btn.is-green-active {
+  background: #059669;
+  border-color: #059669;
+  color: #FFFFFF;
+}
+.dp-stu-search {
+  padding: 5px 10px;
+  border-radius: 7px;
+  border: 1px solid #D9DFEA;
+  background: #F5F7FA;
+  color: #1E1F26;
+  font-size: 0.76rem;
+  font-family: inherit;
+  width: 155px;
+  outline: none;
+}
+.dp-stu-search:focus { border-color: #283655; background: #FFFFFF; }
+.dp-stu-card {
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid #D9DFEA;
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+.dp-stu-card.is-selected {
+  border: 2px solid #283655;
+  background: #FAFCFF;
+}
+.dp-stu-card.has-hw {
+  border-color: #34D399;
+}
+.dp-stu-card.is-selected.has-hw {
+  border: 2px solid #283655;
+}
+.dp-stu-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.dp-stu-name-btn {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+  min-width: 0;
+}
+.dp-stu-name-btn:hover .dp-stu-name { color: #283655; text-decoration: underline; }
+.dp-stu-name {
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: #1E1F26;
+}
+.dp-stu-id {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #6E7B91;
+}
+.dp-stu-open-btn {
+  padding: 4px 10px;
+  border-radius: 7px;
+  border: 1px solid #D9DFEA;
+  background: #F5F7FA;
+  color: #283655;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.14s ease;
+}
+.dp-stu-open-btn:hover { background: #283655; border-color: #283655; color: #FFFFFF; }
+.dp-stu-hw-box {
+  background: #ECFDF5;
+  border: 1px solid #A7F3D0;
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.dp-stu-hw-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.dp-stu-hw-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #065F46;
+  min-width: 0;
+  flex: 1;
+}
+.dp-stu-hw-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.dp-stu-hw-btn {
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid #6EE7B7;
+  background: #FFFFFF;
+  color: #047857;
+  font-size: 0.69rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  text-decoration: none;
+  transition: all 0.14s ease;
+}
+.dp-stu-hw-btn:hover { background: #059669; border-color: #059669; color: #FFFFFF; }
+.dp-stu-memo-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.dp-stu-memo-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #6E7B91;
+}
+.dp-stu-memo-saved {
+  color: #059669;
+  font-size: 0.68rem;
+  font-weight: 700;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.dp-stu-memo-saved.is-visible { opacity: 1; }
+.dp-stu-memo-input {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 46px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid #D9DFEA;
+  background: #F5F7FA;
+  color: #1E1F26;
+  font-size: 0.78rem;
+  font-family: inherit;
+  line-height: 1.45;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+.dp-stu-memo-input:focus {
+  border-color: #283655;
+  background: #FFFFFF;
+}
 .dp-teacher-home-strip {
   display: none;
   background: #283655;
@@ -4456,6 +4653,203 @@ body.dp-is-teacher .dp-general-only-block { display: none !important; }
   padding: 1px 5px;
   border-radius: 9999px;
 }
+.dp-stu-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.dp-stu-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.dp-stu-filter-btn {
+  padding: 5px 11px;
+  border-radius: 7px;
+  border: 1px solid #D9DFEA;
+  background: #FFFFFF;
+  color: #4D648D;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.14s ease;
+}
+.dp-stu-filter-btn:hover { border-color: #283655; color: #1E1F26; }
+.dp-stu-filter-btn.is-active {
+  background: #283655;
+  border-color: #283655;
+  color: #FFFFFF;
+}
+.dp-stu-filter-btn.is-green-active {
+  background: #059669;
+  border-color: #059669;
+  color: #FFFFFF;
+}
+.dp-stu-search {
+  padding: 5px 10px;
+  border-radius: 7px;
+  border: 1px solid #D9DFEA;
+  background: #F5F7FA;
+  color: #1E1F26;
+  font-size: 0.76rem;
+  font-family: inherit;
+  width: 155px;
+  outline: none;
+}
+.dp-stu-search:focus { border-color: #283655; background: #FFFFFF; }
+.dp-stu-card {
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid #D9DFEA;
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+.dp-stu-card.is-selected {
+  border: 2px solid #283655;
+  background: #FAFCFF;
+}
+.dp-stu-card.has-hw {
+  border-color: #34D399;
+}
+.dp-stu-card.is-selected.has-hw {
+  border: 2px solid #283655;
+}
+.dp-stu-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.dp-stu-name-btn {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+  min-width: 0;
+}
+.dp-stu-name-btn:hover .dp-stu-name { color: #283655; text-decoration: underline; }
+.dp-stu-name {
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: #1E1F26;
+}
+.dp-stu-id {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #6E7B91;
+}
+.dp-stu-open-btn {
+  padding: 4px 10px;
+  border-radius: 7px;
+  border: 1px solid #D9DFEA;
+  background: #F5F7FA;
+  color: #283655;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.14s ease;
+}
+.dp-stu-open-btn:hover { background: #283655; border-color: #283655; color: #FFFFFF; }
+.dp-stu-hw-box {
+  background: #ECFDF5;
+  border: 1px solid #A7F3D0;
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.dp-stu-hw-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.dp-stu-hw-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #065F46;
+  min-width: 0;
+  flex: 1;
+}
+.dp-stu-hw-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.dp-stu-hw-btn {
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid #6EE7B7;
+  background: #FFFFFF;
+  color: #047857;
+  font-size: 0.69rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  text-decoration: none;
+  transition: all 0.14s ease;
+}
+.dp-stu-hw-btn:hover { background: #059669; border-color: #059669; color: #FFFFFF; }
+.dp-stu-memo-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.dp-stu-memo-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #6E7B91;
+}
+.dp-stu-memo-saved {
+  color: #059669;
+  font-size: 0.68rem;
+  font-weight: 700;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.dp-stu-memo-saved.is-visible { opacity: 1; }
+.dp-stu-memo-input {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 46px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid #D9DFEA;
+  background: #F5F7FA;
+  color: #1E1F26;
+  font-size: 0.78rem;
+  font-family: inherit;
+  line-height: 1.45;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+.dp-stu-memo-input:focus {
+  border-color: #283655;
+  background: #FFFFFF;
+}
 .dp-teacher-home-strip {
   display: none;
   background: #283655;
@@ -6554,15 +6948,15 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
-<script src="database/class_vocab_data.js?v=20261208_1846"></script>
-<script src="database/jlpt_vocab_all.js?v=20261208_1846" async fetchpriority="low"></script>
-<script src="database/modern_slang_data.js?v=20261208_1846"></script>
-<script src="database/dictionary_data.js?v=20261208_1846" async fetchpriority="low"></script>
-<script src="js/smart_dictionary.js?v=20261208_1846"></script>
-<script src="js/data.js?v=20261208_1846"></script>
-<script src="auth.js?v=20261208_1846"></script>
-<script src="user_progress.js?v=20261208_1846"></script>
-<script src="js/lesson_hub.js?v=20261208_1846"></script>
+<script src="database/class_vocab_data.js?v=20261208_1856"></script>
+<script src="database/jlpt_vocab_all.js?v=20261208_1856" async fetchpriority="low"></script>
+<script src="database/modern_slang_data.js?v=20261208_1856"></script>
+<script src="database/dictionary_data.js?v=20261208_1856" async fetchpriority="low"></script>
+<script src="js/smart_dictionary.js?v=20261208_1856"></script>
+<script src="js/data.js?v=20261208_1856"></script>
+<script src="auth.js?v=20261208_1856"></script>
+<script src="user_progress.js?v=20261208_1856"></script>
+<script src="js/lesson_hub.js?v=20261208_1856"></script>
 
 <script src="database/kanji_practice_sheets_data.js"></script>
 <script src="database/kanji_writing_quiz_data.js"></script>
@@ -18731,6 +19125,174 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
 
+  let dpStudentFilterMode = 'all';
+  let dpStudentSearchQuery = '';
+  const dpMemoSaveTimers = {};
+
+  window.dpSetStudentFilterMode = function(mode) {
+    dpStudentFilterMode = mode === 'hw' ? 'hw' : 'all';
+    dpRenderTeacherStudentsPanel();
+  };
+
+  window.dpFilterTeacherStudents = function(q) {
+    dpStudentSearchQuery = String(q || '');
+    const grid = document.getElementById('dp-teacher-students-grid');
+    if (grid) {
+      grid.innerHTML = dpBuildTeacherStudentsGridHtml();
+    } else {
+      dpRenderTeacherStudentsPanel();
+    }
+  };
+
+  window.dpOpenStudentDetail = function(studentId, targetTab) {
+    if (window.AppAuth && typeof window.AppAuth.switchTeacherTargetStudent === 'function') {
+      window.AppAuth.switchTeacherTargetStudent(studentId);
+    }
+    const tab = targetTab || 'review';
+    window.location.href = 'mypage.html?tab=' + encodeURIComponent(tab);
+  };
+
+  window.dpSaveStudentNextMemo = function(studentId, val) {
+    if (!window.AppAuth || typeof window.AppAuth.saveTeacherStudentNote !== 'function') return;
+    window.AppAuth.saveTeacherStudentNote(studentId, { memo: val });
+    const tag = document.getElementById('dp-stu-memo-saved-' + studentId);
+    if (tag) {
+      tag.classList.add('is-visible');
+      clearTimeout(dpMemoSaveTimers[studentId]);
+      dpMemoSaveTimers[studentId] = setTimeout(() => tag.classList.remove('is-visible'), 1300);
+    }
+  };
+
+  window.dpMarkStudentHwChecked = function(studentId, hwId) {
+    if (!window.AppAuth || typeof window.AppAuth.markStudentHomeworkChecked !== 'function') return;
+    window.AppAuth.markStudentHomeworkChecked(studentId, hwId || null);
+    dpRenderTeacherStudentsPanel();
+  };
+
+  function dpGetStudentSubmittedItems(studentId) {
+    const items = [];
+    const sid = String(studentId || '');
+    if (!sid) return items;
+    try {
+      const hwList = JSON.parse(localStorage.getItem('haku_student_homework_' + sid) || '[]');
+      if (Array.isArray(hwList)) {
+        hwList.forEach(hw => {
+          if (hw && hw.completed && !hw.teacherChecked) {
+            const parts = [];
+            if (hw.quizScore !== null && hw.quizScore !== undefined && hw.quizTotal) {
+              parts.push(`${hw.quizScore}/${hw.quizTotal}`);
+            } else if (hw.score) {
+              parts.push(String(hw.score));
+            }
+            if (hw.readAloudDone) parts.push('音読済');
+            items.push({
+              kind: 'homework',
+              id: hw.id || '',
+              title: hw.title || '宿題提出',
+              meta: parts.join(' · '),
+              lessonUrl: hw.lessonUrl || ''
+            });
+          }
+        });
+      }
+    } catch (e) {}
+    try {
+      const diaries = JSON.parse(localStorage.getItem('haku_student_diaries_' + sid) || '[]');
+      if (Array.isArray(diaries)) {
+        diaries.forEach(d => {
+          if (d && d.status !== 'reviewed') {
+            items.push({
+              kind: 'diary',
+              id: d.id || '',
+              title: d.mode === 'photo' ? '写真日記の提出' : '日記の提出',
+              meta: d.date || '',
+              lessonUrl: ''
+            });
+          }
+        });
+      }
+    } catch (e) {}
+    return items;
+  }
+
+  function dpBuildTeacherStudentsGridHtml() {
+    if (!window.AppAuth || typeof window.AppAuth.getStudents !== 'function') return '';
+    const allStudents = window.AppAuth.getStudents()
+      .filter(s => s && s.id && s.id !== 'haku' && s.id !== 'admin');
+    const cur = window.AppAuth.getCurrentStudent ? window.AppAuth.getCurrentStudent() : null;
+    const curId = cur ? String(cur.id) : 'haku';
+    const q = dpStudentSearchQuery.trim().toLowerCase();
+
+    const rows = allStudents.map(s => {
+      const sub = window.AppAuth.getStudentSubmissionSummary ? window.AppAuth.getStudentSubmissionSummary(s.id) : null;
+      const hwItems = dpGetStudentSubmittedItems(s.id);
+      const hasHw = !!(sub && sub.hasGreenSubmission) || hwItems.length > 0;
+      const hwCount = Math.max(sub ? sub.greenCount : 0, hwItems.length);
+      return { s, sub, hwItems, hasHw, hwCount };
+    }).filter(r => {
+      if (dpStudentFilterMode === 'hw' && !r.hasHw) return false;
+      if (!q) return true;
+      return `${r.s.name} ${r.s.id}`.toLowerCase().includes(q);
+    }).sort((a, b) => {
+      if (a.hasHw !== b.hasHw) return a.hasHw ? -1 : 1;
+      return String(a.s.id).localeCompare(String(b.s.id));
+    });
+
+    if (rows.length === 0) {
+      return `<div style="grid-column:1 / -1; padding:24px; text-align:center; color:#6E7B91; font-size:0.82rem; font-weight:600; background:#F5F7FA; border-radius:10px; border:1px solid #D9DFEA;">
+        ${dpStudentFilterMode === 'hw' ? '現在、未確認の宿題提出がある生徒はいません' : '一致する生徒が見つかりません'}
+      </div>`;
+    }
+
+    return rows.map(({ s, hwItems, hasHw, hwCount }) => {
+      const sid = String(s.id);
+      const note = window.AppAuth.getTeacherStudentNote ? window.AppAuth.getTeacherStudentNote(sid) : { memo: '' };
+      const isSel = curId === sid;
+      const openTab = hasHw ? 'homework' : 'review';
+
+      const hwBlockHtml = hasHw ? `
+        <div class="dp-stu-hw-box" data-student-hw-alert="${dpEscapeHtml(sid)}">
+          ${hwItems.length > 0 ? hwItems.slice(0, 2).map(it => `
+            <div class="dp-stu-hw-row">
+              <span class="dp-stu-hw-title">${dpEscapeHtml(it.title)}${it.meta ? `（${dpEscapeHtml(it.meta)}）` : ''}</span>
+              <span class="dp-stu-hw-actions">
+                <button type="button" class="dp-stu-hw-btn" onclick="dpOpenStudentDetail('${dpEscapeHtml(sid)}', 'homework')">確認 →</button>
+                ${it.kind === 'homework' ? `<button type="button" class="dp-stu-hw-btn" onclick="dpMarkStudentHwChecked('${dpEscapeHtml(sid)}', '${dpEscapeHtml(it.id)}')">確認済</button>` : ''}
+              </span>
+            </div>
+          `).join('') : `
+            <div class="dp-stu-hw-row">
+              <span class="dp-stu-hw-title">未確認の宿題・日記提出あり（${hwCount}件）</span>
+              <span class="dp-stu-hw-actions">
+                <button type="button" class="dp-stu-hw-btn" onclick="dpOpenStudentDetail('${dpEscapeHtml(sid)}', 'homework')">確認 →</button>
+              </span>
+            </div>
+          `}
+        </div>
+      ` : '';
+
+      return `
+        <div class="dp-stu-card ${isSel ? 'is-selected' : ''} ${hasHw ? 'has-hw' : ''}" data-student-card="${dpEscapeHtml(sid)}">
+          <div class="dp-stu-head">
+            <button type="button" class="dp-stu-name-btn" onclick="dpOpenStudentDetail('${dpEscapeHtml(sid)}', '${openTab}')">
+              <span class="dp-stu-name">${dpEscapeHtml(s.name)}</span>
+              <span class="dp-stu-id">${dpEscapeHtml(sid)}</span>
+              ${hasHw ? `<span class="dp-student-sub-dot">宿題 ${hwCount}件</span>` : ''}
+            </button>
+            <button type="button" class="dp-stu-open-btn" onclick="dpOpenStudentDetail('${dpEscapeHtml(sid)}', '${openTab}')">開く →</button>
+          </div>
+          ${hwBlockHtml}
+          <div class="dp-stu-memo-wrap">
+            <div class="dp-stu-memo-head">
+              <label for="dp-stu-memo-${dpEscapeHtml(sid)}">次回授業メモ</label>
+              <span id="dp-stu-memo-saved-${dpEscapeHtml(sid)}" class="dp-stu-memo-saved">保存しました</span>
+            </div>
+            <textarea id="dp-stu-memo-${dpEscapeHtml(sid)}" class="dp-stu-memo-input" rows="2" placeholder="次回授業メモ..." oninput="dpSaveStudentNextMemo('${dpEscapeHtml(sid)}', this.value)">${dpEscapeHtml(note && note.memo ? note.memo : '')}</textarea>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
   function dpRenderTeacherStudentsPanel() {
     const stage = document.getElementById('dp-teacher-students-stage');
     if (!stage || !window.AppAuth || !window.AppAuth.isTeacher || !window.AppAuth.isTeacher()) return;
@@ -18740,6 +19302,8 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     const cur = window.AppAuth.getCurrentStudent ? window.AppAuth.getCurrentStudent() : null;
     const curId = cur ? String(cur.id) : 'haku';
     const isTarget = cur && curId !== 'haku' && curId !== 'admin';
+    const subAll = (typeof window.AppAuth.getAllSubmissionsSummary === 'function') ? window.AppAuth.getAllSubmissionsSummary() : { studentsWithGreen: [], totalGreenCount: 0 };
+    const hwStudentCount = (subAll.studentsWithGreen || []).length;
 
     const langLabels = { en: 'English', ko: '한국어', zh_TW: '繁體中文', zh_CN: '简体中文', zh_HK: '粵語', fr: 'Français', es: 'Español', de: 'Deutsch', id: 'Indonesia', vi: 'Tiếng Việt', th: 'ไทย' };
 
@@ -18770,7 +19334,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
               <option value="haku" ${!isTarget ? 'selected' : ''}>ハク先生（生徒未選択）</option>
               ${allStudents.map(s => {
                 const sub = window.AppAuth.getStudentSubmissionSummary ? window.AppAuth.getStudentSubmissionSummary(s.id) : null;
-                const badge = sub && sub.greenCount > 0 ? ` [提出${sub.greenCount}件]` : '';
+                const badge = sub && sub.greenCount > 0 ? ` [宿題${sub.greenCount}件]` : '';
                 return `<option value="${dpEscapeHtml(s.id)}" ${curId === String(s.id) ? 'selected' : ''}>${dpEscapeHtml(s.name)} (${dpEscapeHtml(s.id)} / ${langLabels[s.lang] || s.lang || 'EN'})${badge}</option>`;
               }).join('')}
             </select>
@@ -18779,7 +19343,6 @@ Advice: Explanation in ${targetLangName} why it is corrected.
             <a href="textbooks.html" class="dp-btn-outline" style="padding:7px 12px; font-size:0.76rem;">テキスト →</a>
             <a href="index.html" class="dp-btn-outline" style="padding:7px 12px; font-size:0.76rem;">カード →</a>
             <a href="mypage.html?tab=review" class="dp-btn-outline" style="padding:7px 12px; font-size:0.76rem;">復習・板書 →</a>
-            <a href="teacher_dashboard.html" class="dp-btn-navy" style="padding:7px 14px; font-size:0.76rem;">先生ダッシュボード →</a>
           </div>
         </div>
 
@@ -18801,32 +19364,21 @@ Advice: Explanation in ${targetLangName} why it is corrected.
         </div>
       </div>
 
-      <!-- 生徒一覧詳細カード（タップで即切り替え） -->
-      <div class="dp-box" style="padding:18px 20px;">
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
-          <div>
-            <div style="font-size:0.96rem; font-weight:800; color:#1E1F26;">生徒一覧（全 ${allStudents.length} 名）</div>
-            <div style="font-size:0.74rem; color:#6E7B91;">生徒をクリックすると即座に対象生徒へ切り替わります</div>
+      <!-- 生徒一覧（先生ダッシュボード統合：名前の下は「宿題提出」と「次回授業メモ」のみ） -->
+      <div class="dp-box" style="padding:18px 20px;" id="dp-teacher-students-list-box">
+        <div class="dp-stu-toolbar">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span style="font-size:0.96rem; font-weight:800; color:#1E1F26;">生徒一覧（全 ${allStudents.length} 名）</span>
+            ${hwStudentCount > 0 ? `<span class="dp-student-sub-dot" style="font-size:0.7rem; padding:2px 8px;">宿題提出 ${hwStudentCount}名</span>` : ''}
           </div>
-          <a href="teacher_dashboard.html" class="dp-btn-outline" style="padding:6px 12px; font-size:0.75rem;">提出物・進捗メモを一括管理 →</a>
+          <div class="dp-stu-controls">
+            <button type="button" class="dp-stu-filter-btn ${dpStudentFilterMode === 'all' ? 'is-active' : ''}" onclick="dpSetStudentFilterMode('all')">すべて</button>
+            <button type="button" class="dp-stu-filter-btn ${dpStudentFilterMode === 'hw' ? 'is-green-active' : ''}" onclick="dpSetStudentFilterMode('hw')">宿題あり (${hwStudentCount})</button>
+            <input type="search" id="dp-teacher-student-search" class="dp-stu-search" placeholder="名前・IDで検索" value="${dpEscapeHtml(dpStudentSearchQuery)}" oninput="dpFilterTeacherStudents(this.value)">
+          </div>
         </div>
-        <div class="dp-grid-3">
-          ${allStudents.map(s => {
-            const note = window.AppAuth.getTeacherStudentNote ? window.AppAuth.getTeacherStudentNote(s.id) : null;
-            const sub = window.AppAuth.getStudentSubmissionSummary ? window.AppAuth.getStudentSubmissionSummary(s.id) : null;
-            const isSel = curId === String(s.id);
-            return `
-              <div role="button" tabindex="0" onclick="dpSwitchStudentFromPanel('${dpEscapeHtml(s.id)}')" style="cursor:pointer; padding:13px 15px; border-radius:10px; border:${isSel ? '2px solid #283655' : '1px solid #D9DFEA'}; background:${isSel ? '#E5EFFC' : '#FFFFFF'}; display:flex; flex-direction:column; gap:6px; transition:all 0.14s ease;">
-                <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
-                  <span style="font-size:0.88rem; font-weight:800; color:#1E1F26;">${dpEscapeHtml(s.name)}</span>
-                  <span style="font-size:0.68rem; font-weight:800; color:#4D648D; background:#F5F7FA; padding:1px 7px; border-radius:6px; border:1px solid #D9DFEA;">ID: ${dpEscapeHtml(s.id)}</span>
-                </div>
-                <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; font-size:0.72rem; color:#6E7B91;">
-                  <span>${langLabels[s.lang] || s.lang || 'English'}${note && note.stage ? ' · ' + dpEscapeHtml(note.stage) : ''}</span>
-                  ${sub && sub.greenCount > 0 ? `<span class="dp-student-sub-dot">提出 ${sub.greenCount}件</span>` : (isSel ? '<span style="color:#283655; font-weight:800;">選択中</span>' : '')}
-                </div>
-              </div>`;
-          }).join('')}
+        <div id="dp-teacher-students-grid" class="dp-grid-2">
+          ${dpBuildTeacherStudentsGridHtml()}
         </div>
       </div>
     `;
@@ -19272,7 +19824,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     }
     window.addEventListener('haku-auth-synced', dpSyncTeacherModeUI);
     window.addEventListener('storage', (ev) => {
-      if (ev && (ev.key === 'haku_current_student_id' || ev.key === 'haku_teacher_session' || ev.key === 'haku_teacher_student_view_mode' || ev.key === 'haku_auth_sync_ts')) {
+      if (ev && (ev.key === 'haku_current_student_id' || ev.key === 'haku_teacher_session' || ev.key === 'haku_teacher_student_view_mode' || ev.key === 'haku_auth_sync_ts' || ev.key === 'haku_teacher_student_notes' || (ev.key && (ev.key.startsWith('haku_student_homework_') || ev.key.startsWith('haku_student_diaries_'))))) {
         dpSyncTeacherModeUI();
       }
     });

@@ -2314,14 +2314,12 @@
     if (btnPreview) btnPreview.style.display = teacherCanToggle ? 'inline-flex' : 'none';
 
     if (titleEl && subEl) {
-      if (allowed) {
-        titleEl.textContent = '生徒マイページ ＆ 授業・宿題ダッシュボード';
-        subEl.textContent = isRealTeacher()
-          ? '🔒 現在：生徒からは非表示（ハク先生ログイン中のみ③授業の復習・④宿題・黒板を表示中）'
-          : '進捗・弱点 · マイリスト · 授業の復習（板書） · 宿題＆日記';
+      if (isRealTeacher()) {
+        titleEl.textContent = '生徒詳細';
+        subEl.textContent = '';
       } else {
-        titleEl.textContent = 'マイページ — 学習進捗 ＆ マイ単語帳';
-        subEl.textContent = '全12ステージ進捗ロードマップ · 弱点カルテ · 保存したマイ単語帳';
+        titleEl.textContent = 'マイページ';
+        subEl.textContent = '';
       }
     }
 
@@ -2340,12 +2338,10 @@
     const btn = document.getElementById('btn-toggle-teacher-preview');
     if (!btn) return;
     const active = isTeacherModeActive();
-    btn.innerHTML = active
-      ? '🎓 生徒から見える画面に切り替える'
-      : '👩‍🏫 先生モード（ペンタブ板書・復習作成）を開く';
-    btn.style.background = active ? '#FFF8E8' : '#EEF7FB';
-    btn.style.color = active ? '#B45309' : '#1486AD';
-    btn.style.borderColor = active ? '#F0D488' : '#80BFE0';
+    btn.textContent = active ? '閲覧画面に戻す' : '板書・復習を作成';
+    btn.style.background = active ? '#283655' : '#FFFFFF';
+    btn.style.color = active ? '#FFFFFF' : '#283655';
+    btn.style.borderColor = active ? '#283655' : '#D9DFEA';
   }
 
   function renderAllHubViews() {
