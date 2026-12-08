@@ -661,13 +661,27 @@ window.addEventListener('load', function() {
       window.toggleLessonViewerSplitBoard();
     }
     var splitOpened = !!(wbDock && wbDock.style.display === 'flex' && document.getElementById('lesson-viewer-wb-canvas'));
+    var aiConvCard = document.getElementById('dp-card-ai-conversation');
+    var aiConvSide = document.getElementById('sidebar-item-ai-conversation');
+    var aiConvComingSoon = !!(
+      aiConvCard &&
+      aiConvCard.classList.contains('dp-coming-soon') &&
+      aiConvCard.getAttribute('aria-disabled') === 'true' &&
+      !aiConvCard.getAttribute('onclick') &&
+      getComputedStyle(aiConvCard).pointerEvents === 'none' &&
+      aiConvCard.textContent.indexOf('準備中') >= 0 &&
+      aiConvSide &&
+      aiConvSide.classList.contains('dp-coming-soon') &&
+      !aiConvSide.getAttribute('onclick')
+    );
     var out = {
       errors: window.__e2eErrors,
       details: {
         title: document.title,
         hasGoogleTts: typeof window.playGoogleTTS === 'function',
         guestHidden: guestHidden,
-        splitOpened: splitOpened
+        splitOpened: splitOpened,
+        aiConvComingSoon: aiConvComingSoon
       }
     };
     var div = document.createElement('div');
@@ -995,6 +1009,7 @@ window.addEventListener('load', function() {
         _g10_e2e_td = None
         _g10_e2e_err = None
         _g64_idx_details = {}
+        _g65_portal_details = {}
         try:
             # 1. index.html live browser E2E
             idx_res, idx_err = run_chrome_e2e('index.html')
@@ -1047,6 +1062,7 @@ window.addEventListener('load', function() {
                 fail("F3: 実Chromeブラウザ起動・描画テスト (app.html)", ap_err)
             else:
                 ap_d = ap_res.get('details', {})
+                _g65_portal_details = ap_d
                 ap_errs = ap_res.get('errors', [])
                 if ap_errs or not ap_d.get('hasGoogleTts') or not ap_d.get('guestHidden') or not ap_d.get('splitOpened'):
                     fail("F3: 実Chromeブラウザ起動・描画テスト (app.html)", f"errs={ap_errs}, details={ap_d}")
@@ -3903,6 +3919,27 @@ window.addEventListener('load', () => {
         fail("G64: フラッシュカード1/2310＆進捗バー非表示・裏表横12言語プルダウン追加＆同期・右上管理画面歯車アイコン変更 (FIX-080)", "; ".join(g64_issues[:5]))
     else:
         ok("G64: フラッシュカード1/2310＆進捗バー非表示・裏表切り替え横の12言語プルダウン(#cardLangSelect)＆ドロワー完全同期・右上管理画面歯車アイコン(settings)＋実Chrome E2E OK (FIX-080)")
+
+    # -----------------------------------------------------------------
+    # [G65] 「AIと会話特訓」を準備中・押下不可(dp-coming-soon / aria-disabled / 準備中バッジ)へ統一 (FIX-081)
+    # -----------------------------------------------------------------
+    g65_issues = []
+    _pub_app65 = read_text('public/app.html')
+    if app_html != _pub_app65:
+        g65_issues.append("app.html と public/app.html が不一致です")
+    if "openModal('conversation')" in app_html:
+        g65_issues.append("app.html に押下可能な openModal('conversation') が残存しています")
+    if 'id="dp-card-ai-conversation" aria-disabled="true" class="dp-cat-card dp-coming-soon"' not in app_html:
+        g65_issues.append("app.html 実践タブの「AIと会話特訓」カードが dp-coming-soon / aria-disabled になっていません")
+    if 'id="sidebar-item-ai-conversation" class="sidebar-nav-item dp-coming-soon" aria-disabled="true"' not in app_html:
+        g65_issues.append("app.html サイドバーの「AIと会話特訓」項目が dp-coming-soon / aria-disabled になっていません")
+    if '_g65_portal_details' in locals() and _g65_portal_details:
+        if not _g65_portal_details.get('aiConvComingSoon'):
+            g65_issues.append("実Chrome E2E: AIと会話特訓カードまたはサイドバーが準備中・押下不可(pointer-events:none)になっていません")
+    if g65_issues:
+        fail("G65: 「AIと会話特訓」を準備中・押下不可(dp-coming-soon / 準備中バッジ)へ統一 (FIX-081)", "; ".join(g65_issues[:5]))
+    else:
+        ok("G65: 実践タブ＆サイドバーの「AIと会話特訓」を『準備中』押下不可(dp-coming-soon / aria-disabled / pointer-events:none)へ統一＆public/ミラー同期＋実Chrome E2E OK (FIX-081)")
 
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)

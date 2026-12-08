@@ -4529,11 +4529,12 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
           </div>
         </li>
         <li>
-          <div class="sidebar-nav-item" onclick="closeSidebar(); openModal('conversation');">
+          <div id="sidebar-item-ai-conversation" class="sidebar-nav-item dp-coming-soon" aria-disabled="true" title="AIと会話特訓（準備中）">
             <span class="sidebar-icon">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
             </span>
-            <span>AIと会話特訓 (AI Conversation)</span>
+            <span>AIと会話特訓</span>
+            <span class="dp-cs-badge" style="margin-left:auto;">準備中</span>
           </div>
         </li>
         <li>
@@ -4961,8 +4962,8 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
   <!-- ================= TAB 3: 実践（design-preview1 完全準拠の文言＆レイアウト） ================= -->
   <section id="dp-panel-practice" class="dp-tab-panel">
     <div class="dp-grid-2">
-      <!-- 1. AIと会話特訓 -->
-      <div role="button" tabindex="0" class="dp-cat-card is-primary" onclick="openModal('conversation')">
+      <!-- 1. AIと会話特訓（準備中） -->
+      <div id="dp-card-ai-conversation" aria-disabled="true" class="dp-cat-card dp-coming-soon">
         <div style="display:flex; flex-direction:column; gap:12px;">
           <div class="dp-cat-top">
             <div class="dp-cat-head-left">
@@ -4974,12 +4975,9 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
                 <div class="dp-cat-sub">AIとロールプレイ会話</div>
               </div>
             </div>
-            <span class="dp-cat-arrow">→</span>
+            <span class="dp-cs-badge">準備中</span>
           </div>
           <div class="dp-cat-desc">カフェや旅行先などの身近な場面をAIとロールプレイ。言いたい表現を「丁寧・ふつう・カジュアル」で聞き比べられます</div>
-        </div>
-        <div class="dp-cat-foot">
-          <span class="dp-cat-active-pill">人気機能</span>
         </div>
       </div>
 
@@ -6556,15 +6554,15 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
-<script src="database/class_vocab_data.js?v=20261208_1836"></script>
-<script src="database/jlpt_vocab_all.js?v=20261208_1836" async fetchpriority="low"></script>
-<script src="database/modern_slang_data.js?v=20261208_1836"></script>
-<script src="database/dictionary_data.js?v=20261208_1836" async fetchpriority="low"></script>
-<script src="js/smart_dictionary.js?v=20261208_1836"></script>
-<script src="js/data.js?v=20261208_1836"></script>
-<script src="auth.js?v=20261208_1836"></script>
-<script src="user_progress.js?v=20261208_1836"></script>
-<script src="js/lesson_hub.js?v=20261208_1836"></script>
+<script src="database/class_vocab_data.js?v=20261208_1842"></script>
+<script src="database/jlpt_vocab_all.js?v=20261208_1842" async fetchpriority="low"></script>
+<script src="database/modern_slang_data.js?v=20261208_1842"></script>
+<script src="database/dictionary_data.js?v=20261208_1842" async fetchpriority="low"></script>
+<script src="js/smart_dictionary.js?v=20261208_1842"></script>
+<script src="js/data.js?v=20261208_1842"></script>
+<script src="auth.js?v=20261208_1842"></script>
+<script src="user_progress.js?v=20261208_1842"></script>
+<script src="js/lesson_hub.js?v=20261208_1842"></script>
 
 <script src="database/kanji_practice_sheets_data.js"></script>
 <script src="database/kanji_writing_quiz_data.js"></script>
