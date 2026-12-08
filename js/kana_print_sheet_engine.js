@@ -1,7 +1,7 @@
 /**
- * かな・漢字 練習用紙プリント＆A4横PDFダウンロード エンジン
- * A4用紙サイズ（横向き）完全準拠
- * 見本・なぞる・何もなし・テスト × 50音・濁音・拗音・特殊音・全セット一括
+ * かな・漢字 練習用紙プリント＆A4横PDFダウンロード エンジン (Theme A 刷新版)
+ * A4用紙サイズ（横向き）完全準拠・大きめ教科書体文字（Klee One）
+ * 五十音も「なぞり＋空欄（2枚組：あ〜な行 / は〜わ行）」＆「1枚一覧」の両方に対応
  */
 
 (function() {
@@ -130,20 +130,22 @@
 
   function ensureStyles() {
     if (typeof document === "undefined" || !document.head) return;
-    if (document.getElementById("kana-print-engine-styles")) return;
+    const existing = document.getElementById("kana-print-engine-styles");
+    if (existing) existing.remove();
     const style = document.createElement("style");
     style.id = "kana-print-engine-styles";
     style.textContent = `
       .a4-sheet-page {
         width: 100%;
+        min-width: 780px;
         max-width: 880px;
         aspect-ratio: 297 / 210;
         margin: 0 auto 18px auto;
         padding: 16px 20px;
         background: #FFFFFF;
-        box-shadow: 0 4px 18px rgba(0,0,0,0.08);
-        border: 1px solid #E2E8F0;
-        border-radius: 8px;
+        box-shadow: 0 4px 16px rgba(30, 31, 38, 0.06);
+        border: 1px solid #D9DFEA;
+        border-radius: 10px;
         box-sizing: border-box;
         display: flex;
         flex-direction: column;
@@ -165,6 +167,28 @@
       .kana-handwriting-glyph {
         font-family: 'Klee One', 'UD Digi Kyokasho N-R', 'YuKyokasho', cursive, sans-serif !important;
         font-weight: 600;
+        line-height: 1;
+        user-select: none;
+      }
+      .kana-glyph-single {
+        font-size: 56px;
+      }
+      .kana-glyph-combo {
+        font-size: 34px;
+        letter-spacing: -1px;
+      }
+      .kana-pdf-scroll-hint {
+        display: none;
+        font-size: 0.76rem;
+        color: #52627A;
+        font-weight: 700;
+        margin-bottom: 6px;
+        text-align: center;
+      }
+      @media (max-width: 820px) {
+        .kana-pdf-scroll-hint {
+          display: block;
+        }
       }
       @media print {
         @page {
@@ -202,9 +226,16 @@
           margin: 0 auto !important;
           padding: 0 !important;
           width: 277mm !important;
+          min-width: 277mm !important;
           height: 190mm !important;
           max-width: none !important;
           aspect-ratio: auto !important;
+        }
+        .kana-glyph-single {
+          font-size: 20.5mm !important;
+        }
+        .kana-glyph-combo {
+          font-size: 12.5mm !important;
         }
         .no-print {
           display: none !important;
@@ -216,9 +247,10 @@
 
   window.KanaPrintSheetEngine = {
     containerId: "kana-print-studio-container",
-    currentType: "hiragana", // "hiragana" | "katakana"
-    currentSet: "50on",     // "50on" | "dakuon" | "youon" | "tokushu" | "all" | "kanji_grid"
-    currentStyle: "trace",  // "trace" | "model" | "blank" | "test"
+    currentType: "hiragana",  // "hiragana" | "katakana"
+    currentSet: "50on",       // "50on" | "dakuon" | "youon" | "tokushu" | "all" | "kanji_grid"
+    currentStyle: "trace",    // "trace" | "model" | "blank" | "test"
+    current50onLayout: "pair", // "pair" (なぞり＋空欄 2枚組) | "single" (1枚一覧)
 
     init(containerId = "kana-print-studio-container") {
       this.containerId = containerId;
@@ -244,102 +276,101 @@
       this.render();
     },
 
+    set50onLayout(layout) {
+      this.current50onLayout = layout;
+      this.render();
+    },
+
     render() {
       const container = document.getElementById(this.containerId);
       if (!container) return;
 
       const isHira = (this.currentType === "hiragana");
       const isKanaSet = ["50on", "dakuon", "youon", "tokushu", "all"].includes(this.currentSet);
+      const show50onLayoutToggle = (this.currentSet === "50on" || this.currentSet === "all") && this.currentStyle !== "blank";
 
       container.innerHTML = `
-        <div style="display:flex; flex-direction:column; gap:16px;">
-          <!-- 上部コントロールバー（画面上のみ表示、印刷時は完全非表示） -->
-          <div class="no-print" style="background:#F8FAFC; border:1.5px solid #CBD5E1; border-radius:14px; padding:16px 20px; display:flex; flex-direction:column; gap:12px;">
-            <!-- タイトル ＆ アクションボタン -->
-            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; border-bottom:1.5px solid #E2E8F0; padding-bottom:12px;">
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <!-- 上部コントロールパネル (Theme A) -->
+          <div class="no-print" style="background:#FFFFFF; border:1px solid #D9DFEA; border-radius:14px; padding:16px 18px; display:flex; flex-direction:column; gap:12px;">
+            <!-- アクションバー -->
+            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; border-bottom:1px solid #E5EAF2; padding-bottom:12px;">
               <div>
-                <div style="font-weight:800; font-size:1.15rem; color:#1E3A8A; display:flex; align-items:center; gap:8px;">
-                  <span>🖨️</span>
-                  <span>練習用紙プリント ＆ A4横PDFスタジオ</span>
+                <div style="font-weight:800; font-size:1.05rem; color:#1E1F26;">
+                  A4横 練習用紙プリント・PDF
                 </div>
-                <div style="font-size:0.83rem; color:#64748B; margin-top:2px;">
-                  A4用紙横サイズ（297mm × 210mm）完全準拠・正方形マス田字格仕様
+                <div style="font-size:0.8rem; color:#52627A; margin-top:2px;">
+                  手書き教科書体（Klee One）・大きめ文字・正方形田字格
                 </div>
               </div>
 
-              <!-- 右側印刷/ダウンロードボタン -->
               <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                <!-- 1. PDFダウンロードボタン (ユーザー要望最優先) -->
-                <button id="btn-download-pdf" onclick="KanaPrintSheetEngine.downloadPDF()" style="background:#0284C7; color:white; border:none; padding:8px 18px; border-radius:10px; font-weight:800; font-size:0.88rem; cursor:pointer; display:inline-flex; align-items:center; gap:6px; box-shadow:0 2px 6px rgba(2,132,199,0.3); transition:all 0.15s;">
-                  📥 A4横 PDFダウンロード
+                <button id="btn-download-pdf" onclick="KanaPrintSheetEngine.downloadPDF()" style="background:#283655; color:#FFFFFF; border:none; padding:8px 18px; border-radius:9px; font-weight:800; font-size:0.86rem; cursor:pointer; display:inline-flex; align-items:center; gap:6px;">
+                  A4横 PDFダウンロード
                 </button>
-                <!-- 2. A4印刷ボタン -->
-                <button onclick="KanaPrintSheetEngine.printSheet()" style="background:#1E293B; color:white; border:none; padding:8px 16px; border-radius:10px; font-weight:800; font-size:0.88rem; cursor:pointer; display:inline-flex; align-items:center; gap:6px;">
-                  🖨️ A4印刷 / 保存
+                <button onclick="KanaPrintSheetEngine.printSheet()" style="background:#FFFFFF; color:#283655; border:1.5px solid #283655; padding:7px 14px; border-radius:9px; font-weight:800; font-size:0.85rem; cursor:pointer; display:inline-flex; align-items:center; gap:6px;">
+                  A4印刷
                 </button>
-                <!-- 3. HTMLファイル保存 -->
-                <button onclick="KanaPrintSheetEngine.downloadStandaloneHTML()" style="background:white; border:1.5px solid #CBD5E1; color:#334155; padding:8px 14px; border-radius:10px; font-weight:700; font-size:0.85rem; cursor:pointer; display:inline-flex; align-items:center; gap:6px;">
-                  📄 HTMLファイル保存
+                <button onclick="KanaPrintSheetEngine.downloadStandaloneHTML()" style="background:#F8FAFC; border:1px solid #D9DFEA; color:#52627A; padding:7px 12px; border-radius:9px; font-weight:700; font-size:0.82rem; cursor:pointer; display:inline-flex; align-items:center; gap:6px;">
+                  HTML保存
                 </button>
               </div>
             </div>
 
-            <!-- フィルターセレクター 3段組み -->
+            <!-- フィルターセレクター -->
             <div style="display:flex; flex-direction:column; gap:10px;">
-              <!-- 1. 文字種: ひらがな / カタカナ -->
               ${isKanaSet ? `
               <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                <span style="font-size:0.8rem; font-weight:800; color:#475569; min-width:65px;">文字種:</span>
+                <span style="font-size:0.78rem; font-weight:800; color:#52627A; min-width:74px;">文字種</span>
                 <div class="quiz-level-pills">
-                  <button class="quiz-level-pill ${isHira ? "active" : ""}" onclick="KanaPrintSheetEngine.setType('hiragana')">あ ひらがな (Hiragana)</button>
-                  <button class="quiz-level-pill ${!isHira ? "active" : ""}" onclick="KanaPrintSheetEngine.setType('katakana')">ア カタカナ (Katakana)</button>
+                  <button class="quiz-level-pill ${isHira ? "active" : ""}" onclick="KanaPrintSheetEngine.setType('hiragana')">ひらがな</button>
+                  <button class="quiz-level-pill ${!isHira ? "active" : ""}" onclick="KanaPrintSheetEngine.setType('katakana')">カタカナ</button>
                 </div>
               </div>
               ` : ""}
 
-              <!-- 2. 出題セット -->
               <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                <span style="font-size:0.8rem; font-weight:800; color:#475569; min-width:65px;">文字セット:</span>
+                <span style="font-size:0.78rem; font-weight:800; color:#52627A; min-width:74px;">文字セット</span>
                 <div class="quiz-level-pills">
                   <button class="quiz-level-pill ${this.currentSet === "50on" ? "active" : ""}" onclick="KanaPrintSheetEngine.setSet('50on')">五十音 (46字)</button>
-                  <button class="quiz-level-pill ${this.currentSet === "dakuon" ? "active" : ""}" onclick="KanaPrintSheetEngine.setSet('dakuon')">🔔 濁音・半濁音 (25字)</button>
-                  <button class="quiz-level-pill ${this.currentSet === "youon" ? "active" : ""}" onclick="KanaPrintSheetEngine.setSet('youon')">🎋 拗音 (33字)</button>
+                  <button class="quiz-level-pill ${this.currentSet === "dakuon" ? "active" : ""}" onclick="KanaPrintSheetEngine.setSet('dakuon')">濁音・半濁音 (25字)</button>
+                  <button class="quiz-level-pill ${this.currentSet === "youon" ? "active" : ""}" onclick="KanaPrintSheetEngine.setSet('youon')">拗音 (33字)</button>
                   ${!isHira ? `
-                    <button class="quiz-level-pill ${this.currentSet === "tokushu" ? "active" : ""}" onclick="KanaPrintSheetEngine.setSet('tokushu')">🌐 外来語特殊音 (24字)</button>
+                    <button class="quiz-level-pill ${this.currentSet === "tokushu" ? "active" : ""}" onclick="KanaPrintSheetEngine.setSet('tokushu')">外来語特殊音 (24字)</button>
                   ` : ""}
-                  <button class="quiz-level-pill ${this.currentSet === "all" ? "active" : ""}" onclick="KanaPrintSheetEngine.setSet('all')" style="background:${this.currentSet === "all" ? "#1E293B" : "#FFFFFF"}; color:${this.currentSet === "all" ? "#FFFFFF" : "#334155"}; font-weight:800;">
-                    📦 全部まとめて一括印刷 (All Sets)
-                  </button>
-                  <button class="quiz-level-pill ${this.currentSet === "kanji_grid" ? "active" : ""}" onclick="KanaPrintSheetEngine.setSet('kanji_grid')">📝 白紙マス練習用 (たて7段・70マス)</button>
+                  <button class="quiz-level-pill ${this.currentSet === "all" ? "active" : ""}" onclick="KanaPrintSheetEngine.setSet('all')">全部まとめて一括</button>
+                  <button class="quiz-level-pill ${this.currentSet === "kanji_grid" ? "active" : ""}" onclick="KanaPrintSheetEngine.setSet('kanji_grid')">白紙マス (70マス)</button>
                 </div>
               </div>
 
-              <!-- 3. シート種別: 見本 / なぞる / 何もなし / テスト -->
               ${isKanaSet ? `
               <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                <span style="font-size:0.8rem; font-weight:800; color:#475569; min-width:65px;">シート種別:</span>
+                <span style="font-size:0.78rem; font-weight:800; color:#52627A; min-width:74px;">シート種別</span>
                 <div class="quiz-level-pills">
-                  <button class="quiz-level-pill ${this.currentStyle === "trace" ? "active" : ""}" onclick="KanaPrintSheetEngine.setStyle('trace')">
-                    ✍ なぞる（うすい文字＋練習）
-                  </button>
-                  <button class="quiz-level-pill ${this.currentStyle === "model" ? "active" : ""}" onclick="KanaPrintSheetEngine.setStyle('model')">
-                    📖 見本（お手本・濃い文字）
-                  </button>
-                  <button class="quiz-level-pill ${this.currentStyle === "blank" ? "active" : ""}" onclick="KanaPrintSheetEngine.setStyle('blank')">
-                    ⬜ 何もなし（白紙マス自習用・70マス）
-                  </button>
-                  <button class="quiz-level-pill ${this.currentStyle === "test" ? "active" : ""}" onclick="KanaPrintSheetEngine.setStyle('test')">
-                    📝 テスト（ローマ字ヒント・空欄）
-                  </button>
+                  <button class="quiz-level-pill ${this.currentStyle === "trace" ? "active" : ""}" onclick="KanaPrintSheetEngine.setStyle('trace')">なぞり＋空欄練習</button>
+                  <button class="quiz-level-pill ${this.currentStyle === "model" ? "active" : ""}" onclick="KanaPrintSheetEngine.setStyle('model')">見本（濃い文字）</button>
+                  <button class="quiz-level-pill ${this.currentStyle === "test" ? "active" : ""}" onclick="KanaPrintSheetEngine.setStyle('test')">テスト（ローマ字のみ）</button>
+                  <button class="quiz-level-pill ${this.currentStyle === "blank" ? "active" : ""}" onclick="KanaPrintSheetEngine.setStyle('blank')">白紙マス（70マス）</button>
+                </div>
+              </div>
+              ` : ""}
+
+              ${show50onLayoutToggle ? `
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <span style="font-size:0.78rem; font-weight:800; color:#52627A; min-width:74px;">五十音形式</span>
+                <div class="quiz-level-pills">
+                  <button class="quiz-level-pill ${this.current50onLayout === "pair" ? "active" : ""}" onclick="KanaPrintSheetEngine.set50onLayout('pair')">なぞり＋空欄（2枚組：あ〜な行 / は〜わ行）</button>
+                  <button class="quiz-level-pill ${this.current50onLayout === "single" ? "active" : ""}" onclick="KanaPrintSheetEngine.set50onLayout('single')">1枚一覧（50音まとめ）</button>
                 </div>
               </div>
               ` : ""}
             </div>
           </div>
 
-          <!-- プレビュー表示エリア（全画面収容・途切れ完全防止） -->
-          <div id="printable-sheet-wrapper" style="width:100%; box-sizing:border-box; background:#F1F5F9; border-radius:12px; padding:16px 8px; display:flex; justify-content:center;">
-            <div id="printable-sheet-area" style="width:100%; max-width:880px;">
+          <!-- プレビュー表示エリア（スマホでも潰れず横スクロールで大きく確認可能） -->
+          <div class="no-print kana-pdf-scroll-hint">※ プレビューは左右にスワイプして確認できます</div>
+          <div id="printable-sheet-wrapper" style="width:100%; box-sizing:border-box; background:#EEF2F8; border:1px solid #D9DFEA; border-radius:12px; padding:14px 10px; overflow-x:auto; -webkit-overflow-scrolling:touch;">
+            <div id="printable-sheet-area" style="width:100%; min-width:780px; max-width:880px; margin:0 auto;">
               ${this.generateSheetPagesHTML()}
             </div>
           </div>
@@ -348,27 +379,36 @@
     },
 
     generateSheetPagesHTML() {
-      if (this.currentSet === "all") {
-        const pages = ["50on", "dakuon", "youon"];
-        if (this.currentType === "katakana") {
-          pages.push("tokushu");
-        }
-        return pages.map((s, idx) => `
-          <div class="a4-sheet-page ${idx > 0 ? "page-break" : ""}">
-            ${this.renderSingleSheet(s)}
-          </div>
-        `).join("");
-      } else {
+      if (this.currentStyle === "blank" || this.currentSet === "kanji_grid") {
         return `
           <div class="a4-sheet-page">
-            ${this.renderSingleSheet(this.currentSet)}
+            ${this.renderBlank70GridSheet()}
           </div>
         `;
       }
+
+      const expand50on = () => (this.current50onLayout === "pair" ? ["50on_p1", "50on_p2"] : ["50on_single"]);
+
+      let pageList = [];
+      if (this.currentSet === "all") {
+        pageList = [...expand50on(), "dakuon", "youon"];
+        if (this.currentType === "katakana") {
+          pageList.push("tokushu");
+        }
+      } else if (this.currentSet === "50on") {
+        pageList = expand50on();
+      } else {
+        pageList = [this.currentSet];
+      }
+
+      return pageList.map((s, idx) => `
+        <div class="a4-sheet-page ${idx > 0 ? "page-break" : ""}">
+          ${this.renderSingleSheet(s)}
+        </div>
+      `).join("");
     },
 
     renderSingleSheet(setName) {
-      // 1. 何もなし（白紙練習用）または kanji_grid の場合: たて7段×よこ10列 = 70マスの正方形田字格
       if (this.currentStyle === "blank" || setName === "kanji_grid") {
         return this.renderBlank70GridSheet();
       }
@@ -377,68 +417,80 @@
       const scriptLabel = isHira ? "ひらがな" : "カタカナ";
 
       let setLabel = "";
-      let cols = [];
-      let romajiCols = [];
-
-      if (setName === "50on") {
-        setLabel = "五十音表";
-        cols = isHira ? HIRA_50ON : KATA_50ON;
-        romajiCols = ROMAJI_50ON;
-      } else if (setName === "dakuon") {
-        setLabel = "濁音・半濁音";
-        cols = isHira ? HIRA_DAKUON : KATA_DAKUON;
-        romajiCols = ROMAJI_DAKUON;
-      } else if (setName === "youon") {
-        setLabel = "拗音（きゃ・きゅ・きょ…）";
-        cols = isHira ? HIRA_YOUON : KATA_YOUON;
-        romajiCols = ROMAJI_YOUON;
-      } else if (setName === "tokushu") {
-        setLabel = "外来語・特殊音";
-        cols = KATA_TOKUSHU;
-        romajiCols = ROMAJI_TOKUSHU;
-      }
-
-      // Build grid cells with aspect-ratio: 1 / 1
+      let subNote = "";
       let gridHTML = "";
-      if (setName === "50on") {
-        // 10 columns Right to Left, 5 rows Top to Bottom (all square)
+
+      if (setName === "50on_p1" || setName === "50on_p2") {
+        const isP2 = (setName === "50on_p2");
+        const startCol = isP2 ? 5 : 0;
+        const allCols = isHira ? HIRA_50ON : KATA_50ON;
+        const cols = allCols.slice(startCol, startCol + 5);
+        const romajiCols = ROMAJI_50ON.slice(startCol, startCol + 5);
+        setLabel = isP2 ? "五十音（2/2：は〜わ行）" : "五十音（1/2：あ〜な行）";
+        subNote = (this.currentStyle === "test") ? "ローマ字を見て書く" : "右：お手本・なぞり ／ 左：自分で書く";
+
         gridHTML = `
-          <div style="display:grid; grid-template-columns:repeat(10, 1fr); gap:0; border:2px solid #0284C7; background:white; width:100%; box-sizing:border-box;">
-            ${Array.from({ length: 5 }).map((_, r) => {
-              return Array.from({ length: 10 }).map((_, cIdx) => {
-                const colNum = 9 - cIdx; // 9 down to 0 (Right to Left: あ行 is col 0, わ行 is col 9)
-                const char = cols[colNum][r] || "";
-                const romaji = romajiCols[colNum][r] || "";
-                return this.renderCell(char, romaji, isHira);
-              }).join("");
-            }).join("")}
-          </div>
-        `;
-      } else if (setName === "dakuon") {
-        // 5 sounds Right to Left, each paired with a practice square = 10 columns x 5 rows
-        gridHTML = `
-          <div style="display:grid; grid-template-columns:repeat(10, 1fr); gap:0; border:2px solid #0284C7; background:white; width:100%; box-sizing:border-box;">
+          <div style="display:grid; grid-template-columns:repeat(10, 1fr); gap:0; border:2px solid #475569; background:#FFFFFF; width:100%; box-sizing:border-box;">
             ${Array.from({ length: 5 }).map((_, r) => {
               return [4, 3, 2, 1, 0].map(cNum => {
                 const char = cols[cNum][r] || "";
                 const romaji = romajiCols[cNum][r] || "";
-                const targetCell = this.renderCell(char, romaji, isHira);
+                const targetCell = this.renderCell(char, romaji, isHira, false);
+                const practiceCell = char
+                  ? this.renderCell("", "", isHira, true)
+                  : this.renderCell("", "", isHira, false);
+                return practiceCell + targetCell;
+              }).join("");
+            }).join("")}
+          </div>
+        `;
+      } else if (setName === "50on_single" || setName === "50on") {
+        const cols = isHira ? HIRA_50ON : KATA_50ON;
+        const romajiCols = ROMAJI_50ON;
+        setLabel = "五十音一覧";
+        gridHTML = `
+          <div style="display:grid; grid-template-columns:repeat(10, 1fr); gap:0; border:2px solid #475569; background:#FFFFFF; width:100%; box-sizing:border-box;">
+            ${Array.from({ length: 5 }).map((_, r) => {
+              return Array.from({ length: 10 }).map((_, cIdx) => {
+                const colNum = 9 - cIdx;
+                const char = cols[colNum][r] || "";
+                const romaji = romajiCols[colNum][r] || "";
+                return this.renderCell(char, romaji, isHira, false);
+              }).join("");
+            }).join("")}
+          </div>
+        `;
+      } else if (setName === "dakuon") {
+        const cols = isHira ? HIRA_DAKUON : KATA_DAKUON;
+        const romajiCols = ROMAJI_DAKUON;
+        setLabel = "濁音・半濁音";
+        subNote = (this.currentStyle === "test") ? "ローマ字を見て書く" : "右：お手本・なぞり ／ 左：自分で書く";
+        gridHTML = `
+          <div style="display:grid; grid-template-columns:repeat(10, 1fr); gap:0; border:2px solid #475569; background:#FFFFFF; width:100%; box-sizing:border-box;">
+            ${Array.from({ length: 5 }).map((_, r) => {
+              return [4, 3, 2, 1, 0].map(cNum => {
+                const char = cols[cNum][r] || "";
+                const romaji = romajiCols[cNum][r] || "";
+                const targetCell = this.renderCell(char, romaji, isHira, false);
                 const practiceCell = this.renderCell("", "", isHira, true);
-                return practiceCell + targetCell; // Left is practice, Right is model
+                return practiceCell + targetCell;
               }).join("");
             }).join("")}
           </div>
         `;
       } else if (setName === "youon") {
-        // 11 sounds x 6 rows (3 vowels + 3 practice rows)
+        const cols = isHira ? HIRA_YOUON : KATA_YOUON;
+        const romajiCols = ROMAJI_YOUON;
+        setLabel = "拗音（きゃ・きゅ・きょ…）";
+        subNote = (this.currentStyle === "test") ? "ローマ字を見て書く" : "上：お手本・なぞり ／ 下：自分で書く";
         gridHTML = `
-          <div style="display:grid; grid-template-columns:repeat(11, 1fr); gap:0; border:2px solid #0284C7; background:white; width:100%; box-sizing:border-box;">
+          <div style="display:grid; grid-template-columns:repeat(11, 1fr); gap:0; border:2px solid #475569; background:#FFFFFF; width:100%; box-sizing:border-box;">
             ${Array.from({ length: 3 }).map((_, r) => {
               const modelRow = Array.from({ length: 11 }).map((_, cIdx) => {
-                const colNum = 10 - cIdx; // 10 down to 0 (ぴゃ -> きゃ)
+                const colNum = 10 - cIdx;
                 const char = cols[colNum][r] || "";
                 const romaji = romajiCols[colNum][r] || "";
-                return this.renderCell(char, romaji, isHira);
+                return this.renderCell(char, romaji, isHira, false);
               }).join("");
               const practiceRow = Array.from({ length: 11 }).map(() => {
                 return this.renderCell("", "", isHira, true);
@@ -448,14 +500,17 @@
           </div>
         `;
       } else if (setName === "tokushu") {
-        // 6 sounds Right to Left, each paired with a practice square = 12 columns x 4 rows
+        const cols = KATA_TOKUSHU;
+        const romajiCols = ROMAJI_TOKUSHU;
+        setLabel = "外来語・特殊音";
+        subNote = (this.currentStyle === "test") ? "ローマ字を見て書く" : "右：お手本・なぞり ／ 左：自分で書く";
         gridHTML = `
-          <div style="display:grid; grid-template-columns:repeat(12, 1fr); gap:0; border:2px solid #0284C7; background:white; width:100%; box-sizing:border-box;">
+          <div style="display:grid; grid-template-columns:repeat(12, 1fr); gap:0; border:2px solid #475569; background:#FFFFFF; width:100%; box-sizing:border-box;">
             ${Array.from({ length: 4 }).map((_, r) => {
               return [5, 4, 3, 2, 1, 0].map(cNum => {
                 const char = cols[cNum][r] || "";
                 const romaji = romajiCols[cNum][r] || "";
-                const targetCell = this.renderCell(char, romaji, isHira);
+                const targetCell = this.renderCell(char, romaji, isHira, false);
                 const practiceCell = this.renderCell("", "", isHira, true);
                 return practiceCell + targetCell;
               }).join("");
@@ -466,12 +521,12 @@
 
       return `
         <div style="width:100%; box-sizing:border-box;">
-          <!-- 上部タイトル（不要な写真の飾り・日付・名前・補助線バッジを完全撤廃） -->
-          <div style="font-size:1.15rem; font-weight:800; color:#1E293B; margin-bottom:10px; text-align:center; letter-spacing:1px;">
-            ${scriptLabel} ${setLabel}
+          <div style="display:flex; align-items:baseline; justify-content:space-between; margin-bottom:10px; gap:8px;">
+            <div style="font-size:1.15rem; font-weight:800; color:#1E1F26; letter-spacing:0.06em;">
+              ${scriptLabel} ${setLabel}
+            </div>
+            ${subNote ? `<div style="font-size:0.78rem; font-weight:700; color:#64748B;">${subNote}</div>` : ""}
           </div>
-
-          <!-- 正方形マス田字格グリッド本体 -->
           ${gridHTML}
         </div>
       `;
@@ -479,50 +534,48 @@
 
     renderCell(char, romaji, isHira, isBlankPractice = false) {
       if (!char && !isBlankPractice) {
-        // 空白マス（や行・わ行の存在しない音マス）
         return `
-          <div class="tianzige-cell" style="border:1px solid #38BDF8; background:#F8FAFC;">
+          <div class="tianzige-cell" style="border:1px solid #94A3B8; background:#F8FAFC;">
             <div style="position:absolute; inset:0; pointer-events:none;">
-              <div style="position:absolute; top:50%; left:0; right:0; border-top:1px dashed #BAE6FD;"></div>
-              <div style="position:absolute; left:50%; top:0; bottom:0; border-left:1px dashed #BAE6FD;"></div>
+              <div style="position:absolute; top:50%; left:0; right:0; border-top:1px dashed #CBD5E1;"></div>
+              <div style="position:absolute; left:50%; top:0; bottom:0; border-left:1px dashed #CBD5E1;"></div>
             </div>
           </div>
         `;
       }
 
       let charContent = "";
+      const glyphSizeClass = (char && char.length > 1) ? "kana-glyph-combo" : "kana-glyph-single";
+
       if (isBlankPractice || this.currentStyle === "blank") {
         charContent = "";
       } else if (this.currentStyle === "test") {
         charContent = `
-          <div style="position:absolute; top:4px; left:6px; font-size:clamp(0.6rem, 1.2vw, 0.75rem); font-weight:800; color:#0284C7; font-family:'Courier New', monospace;">
-            [ ${romaji} ]
+          <div style="position:absolute; top:4px; left:6px; font-size:0.76rem; font-weight:800; color:#283655; font-family:'Courier New', monospace;">
+            ${romaji}
           </div>
         `;
       } else if (this.currentStyle === "model") {
-        const fontSize = char.length > 1 ? "clamp(1.1rem, 2.2vw, 1.8rem)" : "clamp(1.6rem, 3.5vw, 2.7rem)";
         charContent = `
-          <div class="kana-handwriting-glyph" style="font-size:${fontSize}; font-weight:600; color:#0F172A; font-family:'Klee One', 'UD Digi Kyokasho N-R', 'YuKyokasho', cursive, sans-serif; line-height:1; user-select:none;">
+          <div class="kana-handwriting-glyph ${glyphSizeClass}" style="color:#1E1F26;">
             ${char}
           </div>
-          ${romaji ? `<div style="position:absolute; bottom:2px; right:4px; font-size:clamp(0.55rem, 0.9vw, 0.65rem); color:#64748B; font-weight:700;">${romaji}</div>` : ""}
+          ${romaji ? `<div style="position:absolute; bottom:2px; right:4px; font-size:0.68rem; color:#64748B; font-weight:700;">${romaji}</div>` : ""}
         `;
       } else if (this.currentStyle === "trace") {
-        const fontSize = char.length > 1 ? "clamp(1.1rem, 2.2vw, 1.8rem)" : "clamp(1.6rem, 3.5vw, 2.7rem)";
         charContent = `
-          <div class="kana-handwriting-glyph" style="font-size:${fontSize}; font-weight:600; color:#CBD5E1; font-family:'Klee One', 'UD Digi Kyokasho N-R', 'YuKyokasho', cursive, sans-serif; line-height:1; user-select:none;">
+          <div class="kana-handwriting-glyph ${glyphSizeClass}" style="color:rgba(30, 31, 38, 0.24);">
             ${char}
           </div>
-          ${romaji ? `<div style="position:absolute; bottom:2px; right:4px; font-size:clamp(0.55rem, 0.9vw, 0.65rem); color:#94A3B8; font-weight:700;">${romaji}</div>` : ""}
+          ${romaji ? `<div style="position:absolute; bottom:2px; right:4px; font-size:0.68rem; color:#94A3B8; font-weight:700;">${romaji}</div>` : ""}
         `;
       }
 
       return `
-        <div class="tianzige-cell" style="border:1px solid #38BDF8; background:white;">
-          <!-- 十字補助線 (田字格) -->
+        <div class="tianzige-cell" style="border:1px solid #94A3B8; background:#FFFFFF;">
           <div style="position:absolute; inset:0; pointer-events:none;">
-            <div style="position:absolute; top:50%; left:0; right:0; border-top:1px dashed #BAE6FD;"></div>
-            <div style="position:absolute; left:50%; top:0; bottom:0; border-left:1px dashed #BAE6FD;"></div>
+            <div style="position:absolute; top:50%; left:0; right:0; border-top:1px dashed #CBD5E1;"></div>
+            <div style="position:absolute; left:50%; top:0; bottom:0; border-left:1px dashed #CBD5E1;"></div>
           </div>
           ${charContent}
         </div>
@@ -530,20 +583,22 @@
     },
 
     renderBlank70GridSheet() {
-      // ユーザー要望: 何も書いてない練習用は枠たて6か7にしてバランスよく -> たて7段×よこ10列 = 70マス正方形田字格
       return `
         <div style="width:100%; box-sizing:border-box;">
-          <div style="font-size:1.15rem; font-weight:800; color:#1E293B; margin-bottom:10px; text-align:center; letter-spacing:1px;">
-            練習用紙（マス目・十字補助線入り · 70マス）
+          <div style="display:flex; align-items:baseline; justify-content:space-between; margin-bottom:10px;">
+            <div style="font-size:1.15rem; font-weight:800; color:#1E1F26; letter-spacing:0.06em;">
+              練習用紙（白紙マス・70マス）
+            </div>
+            <div style="font-size:0.78rem; font-weight:700; color:#64748B;">たて7段 × よこ10列</div>
           </div>
 
-          <div style="display:grid; grid-template-columns:repeat(10, 1fr); gap:0; border:2px solid #0284C7; background:white; width:100%; box-sizing:border-box;">
+          <div style="display:grid; grid-template-columns:repeat(10, 1fr); gap:0; border:2px solid #475569; background:#FFFFFF; width:100%; box-sizing:border-box;">
             ${Array.from({ length: 7 }).map(() => {
               return Array.from({ length: 10 }).map(() => `
-                <div class="tianzige-cell" style="border:1px solid #38BDF8; background:white;">
+                <div class="tianzige-cell" style="border:1px solid #94A3B8; background:#FFFFFF;">
                   <div style="position:absolute; inset:0; pointer-events:none;">
-                    <div style="position:absolute; top:50%; left:0; right:0; border-top:1px dashed #BAE6FD;"></div>
-                    <div style="position:absolute; left:50%; top:0; bottom:0; border-left:1px dashed #BAE6FD;"></div>
+                    <div style="position:absolute; top:50%; left:0; right:0; border-top:1px dashed #CBD5E1;"></div>
+                    <div style="position:absolute; left:50%; top:0; bottom:0; border-left:1px dashed #CBD5E1;"></div>
                   </div>
                 </div>
               `).join("");
@@ -553,10 +608,10 @@
       `;
     },
 
-    printSheet() {
+    buildStandaloneDoc(includePrintButton = false) {
       const isHira = (this.currentType === "hiragana");
       const sheetHTML = this.generateSheetPagesHTML();
-      const fullDoc = `<!DOCTYPE html>
+      return `<!DOCTYPE html>
 <html lang="ja">
 <head>
   <meta charset="utf-8">
@@ -569,15 +624,13 @@
       size: A4 landscape;
       margin: 8mm 10mm;
     }
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 0;
+      padding: ${includePrintButton ? "10px" : "0"};
       font-family: 'Noto Sans JP', sans-serif;
       background: #FFFFFF;
-      color: #000000;
+      color: #1E1F26;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
@@ -585,12 +638,16 @@
       width: 277mm;
       height: 190mm;
       box-sizing: border-box;
-      margin: 0 auto;
+      margin: 0 auto ${includePrintButton ? "20px" : "0"} auto;
       page-break-after: always;
       break-after: page;
       display: flex;
       flex-direction: column;
       justify-content: center;
+    }
+    .a4-sheet-page:last-child {
+      page-break-after: auto;
+      break-after: auto;
     }
     .tianzige-cell {
       aspect-ratio: 1 / 1;
@@ -608,13 +665,36 @@
     .kana-handwriting-glyph {
       font-family: 'Klee One', 'UD Digi Kyokasho N-R', 'YuKyokasho', cursive, sans-serif !important;
       font-weight: 600;
+      line-height: 1;
+    }
+    .kana-glyph-single {
+      font-size: 20.5mm !important;
+    }
+    .kana-glyph-combo {
+      font-size: 12.5mm !important;
+      letter-spacing: -0.4mm;
+    }
+    @media print {
+      body { padding: 0; }
+      .no-print { display: none !important; }
     }
   </style>
 </head>
 <body>
+  ${includePrintButton ? `
+  <div class="no-print" style="text-align:center; padding:12px; background:#EEF2F8; border-bottom:1px solid #D9DFEA; margin-bottom:14px;">
+    <button onclick="window.print()" style="background:#283655; color:white; border:none; padding:8px 20px; border-radius:8px; font-weight:800; font-size:0.95rem; cursor:pointer;">
+      A4サイズで印刷する / PDFとして保存
+    </button>
+  </div>
+  ` : ""}
   ${sheetHTML}
 </body>
 </html>`;
+    },
+
+    printSheet() {
+      const fullDoc = this.buildStandaloneDoc(false);
 
       let frame = document.getElementById("kana-print-iframe");
       if (!frame) {
@@ -655,7 +735,6 @@
     },
 
     downloadPDF() {
-      const isHira = (this.currentType === "hiragana");
       const filename = `${this.currentType}_${this.currentSet}_${this.currentStyle}_A4.pdf`;
 
       const runDownload = () => {
@@ -664,14 +743,15 @@
 
         const btn = document.getElementById("btn-download-pdf");
         const origText = btn ? btn.innerHTML : "";
-        if (btn) btn.innerHTML = "⏳ PDF生成中...";
+        if (btn) btn.innerHTML = "PDF生成中...";
 
         const opt = {
           margin: [8, 10, 8, 10],
           filename: filename,
           image: { type: "jpeg", quality: 0.98 },
           html2canvas: { scale: 2, useCORS: true, letterRendering: true, logging: false },
-          jsPDF: { unit: "mm", format: "a4", orientation: "landscape" }
+          jsPDF: { unit: "mm", format: "a4", orientation: "landscape" },
+          pagebreak: { mode: ["css", "legacy"], before: ".page-break" }
         };
 
         const execPdf = () => {
@@ -710,79 +790,8 @@
     },
 
     downloadStandaloneHTML() {
-      const isHira = (this.currentType === "hiragana");
       const filename = `${this.currentType}_${this.currentSet}_${this.currentStyle}_worksheet.html`;
-
-      const sheetHTML = this.generateSheetPagesHTML();
-      const fullDoc = `<!DOCTYPE html>
-<html lang="ja">
-<head>
-  <meta charset="utf-8">
-  <title>${isHira ? "ひらがな" : "カタカナ"} 練習用紙</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
-  <style>
-    @page {
-      size: A4 landscape;
-      margin: 8mm 10mm;
-    }
-    body {
-      margin: 0;
-      padding: 10px;
-      font-family: 'Noto Sans JP', sans-serif;
-      background: #FFFFFF;
-      color: #000000;
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
-    }
-    .a4-sheet-page {
-      width: 277mm;
-      height: 190mm;
-      box-sizing: border-box;
-      margin: 0 auto 20px auto;
-      page-break-after: always;
-      break-after: page;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-    .tianzige-cell {
-      aspect-ratio: 1 / 1;
-      width: 100%;
-      box-sizing: border-box;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .page-break {
-      page-break-before: always;
-      break-before: page;
-    }
-    .kana-handwriting-glyph {
-      font-family: 'Klee One', 'UD Digi Kyokasho N-R', 'YuKyokasho', cursive, sans-serif !important;
-      font-weight: 600;
-    }
-    @media print {
-      body {
-        padding: 0;
-      }
-      .no-print {
-        display: none !important;
-      }
-    }
-  </style>
-</head>
-<body>
-  <div class="no-print" style="text-align:center; padding:12px; background:#EFF6FF; border-bottom:1px solid #BFDBFE; margin-bottom:14px;">
-    <button onclick="window.print()" style="background:#1D4ED8; color:white; border:none; padding:8px 20px; border-radius:8px; font-weight:800; font-size:1rem; cursor:pointer;">
-      🖨️ A4サイズで印刷する / PDFとして保存
-    </button>
-  </div>
-  ${sheetHTML}
-</body>
-</html>`;
+      const fullDoc = this.buildStandaloneDoc(true);
 
       const blob = new Blob([fullDoc], { type: "text/html;charset=utf-8" });
       const url = URL.createObjectURL(blob);

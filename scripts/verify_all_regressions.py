@@ -4388,6 +4388,56 @@ window.addEventListener('load', () => {
         ok("G80: 全78レッスンテキスト Listenボタン→S2丸型パステルスピーカーSVG(.audio-btn.spk-icon-btn)統一＆Stage1-Lesson1 '? ですか？'解消＆Pre-Stage・Stage2〜14全72課の固有図解化 OK (FIX-096)")
 
     # -----------------------------------------------------------------
+    # [G81] ライティングスタジオ全面リニューアル（案4・Theme A・アニメ②・PDF拡大＆五十音2枚組）(FIX-097)
+    # -----------------------------------------------------------------
+    g81_issues = []
+    _app81 = read_text('app.html')
+    _w_start = _app81.find('id="modal-writing"')
+    _w_end = _app81.find('id="modal-curriculum"', _w_start) if _w_start != -1 else -1
+    _w_block = _app81[_w_start:_w_end] if (_w_start != -1 and _w_end != -1) else ''
+    if not _w_block:
+        g81_issues.append("app.html に #modal-writing ブロックが見つかりません")
+    else:
+        if 'id="writing-home-screen"' not in _w_block or 'id="writing-workspace"' not in _w_block:
+            g81_issues.append("#modal-writing に案4のホーム画面(#writing-home-screen)またはワークスペース(#writing-workspace)がありません")
+        if 'class="writing-home-icon writing-home-icon-kana" aria-hidden="true">あ</span>' not in _w_block:
+            g81_issues.append("ひらがな・カタカナのホームボタンアイコンが『あ』になっていません")
+        if 'id="writing-header-title" class="writing-header-title">ライティング</div>' not in _w_block:
+            g81_issues.append("ライティングヘッダーのタイトルが『ライティング』単体になっていません")
+        if 'furigana-toggle-btn' in _w_block:
+            g81_issues.append("#modal-writing 内に不要なふりがなトグルボタンが残存しています")
+        if 'Writing Practice' in _w_block or 'ライティング (Writing)' in _w_block:
+            g81_issues.append("#modal-writing 内に不要な英語タイトルが残存しています")
+        if 'stepKanaSelection(-1)' not in _w_block or 'stepKanaSelection(1)' not in _w_block:
+            g81_issues.append("かな練習ステージの前/次ナビボタン(stepKanaSelection)がありません")
+    if 'showWritingHome()' not in _app81 or '.writing-sidebar' not in _app81:
+        g81_issues.append("app.html に showWritingHome() または PC左サイドバーCSS(.writing-sidebar)が不足しています")
+    if read_text('app.html') != read_text('public/app.html'):
+        g81_issues.append("app.html と public/app.html が不一致です")
+
+    _ke81 = read_text('js/kanji_engine.js')
+    if '"#E11D48"' not in _ke81 or '"#283655"' not in _ke81 or '"#43587D"' not in _ke81:
+        g81_issues.append("js/kanji_engine.js にアニメーション②配色（ローズ#E11D48→濃紺#283655・番号#43587D）が反映されていません")
+    if 'furigana-toggle-btn' in _ke81:
+        g81_issues.append("js/kanji_engine.js に不要なふりがなトグルボタンが残存しています")
+    if _ke81 != read_text('public/js/kanji_engine.js'):
+        g81_issues.append("js/kanji_engine.js と public/js/kanji_engine.js が不一致です")
+
+    _kp81 = read_text('js/kana_print_sheet_engine.js')
+    for _req81 in ('current50onLayout: "pair"', '50on_p1', '50on_p2', 'kana-glyph-single', 'font-size: 56px', '20.5mm', 'kana-handwriting-glyph'):
+        if _req81 not in _kp81:
+            g81_issues.append(f"js/kana_print_sheet_engine.js に必須要素({_req81})がありません")
+    if '#38BDF8' in _kp81:
+        g81_issues.append("js/kana_print_sheet_engine.js に旧水色枠(#38BDF8)が残存しています")
+    if _kp81 != read_text('public/js/kana_print_sheet_engine.js'):
+        g81_issues.append("js/kana_print_sheet_engine.js と public/js/kana_print_sheet_engine.js が不一致です")
+
+    if g81_issues:
+        fail("G81: ライティング全面リニューアル（案4・Theme A・アニメ②・PDF拡大＆五十音2枚組）(FIX-097)", "; ".join(g81_issues[:5]))
+    else:
+        ok("G81: ライティング全面リニューアル（案4 4大ボタンホーム→PC左ナビ/スマホ全画面・『あ』アイコン・ふりがな＆英語表記撤去・Theme A・アニメ②濃紺×ローズ・PDF文字拡大＆五十音2枚組なぞり＋空欄）OK (FIX-097)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

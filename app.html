@@ -57,7 +57,10 @@
     try {
       if (name === 'curriculum' && typeof renderCurriculumModal === 'function') renderCurriculumModal();
       if (name === 'quizlet-homework') { window.location.href = 'index.html'; return; }
-      if (name === 'writing' && typeof switchWritingTab === 'function') switchWritingTab('kana');
+      if (name === 'writing') {
+        if (typeof showWritingHome === 'function') showWritingHome();
+        else if (typeof switchWritingTab === 'function') switchWritingTab('kana');
+      }
       if (name === 'conversation' && typeof initConversationModal === 'function') initConversationModal();
       if (name === 'keigo' && typeof initKeigoModal === 'function') initKeigoModal();
       if (name === 'mylist' && typeof renderUnifiedMylistModal === 'function') renderUnifiedMylistModal();
@@ -91,43 +94,308 @@
 <script src="database/keigo_drill_all_data.js"></script>
 <style>
 /* ============================================================
-   漢字書き取りテスト (写真 media_1789917012981.png 完全再現)
-   ＆ JLPT漢字リスト 筆順モーダル (画像2 完全再現)
+   ライティングスタジオ 全面リニューアルスタイル (Theme A: 濃紺×墨 / アニメ②: 濃紺×ローズ)
+   案4: 4大ボタンホーム → PC左サイドバー / スマホ全画面最適化
    ============================================================ */
 
-/* ---- タブバー ---- */
-.kanji-main-tabs {
+/* ---- モーダル全体（PCワイド・スマホ全画面） ---- */
+#modal-writing {
+  padding: 16px;
+}
+#modal-writing .kanji-main-modal-box {
+  max-width: 1120px !important;
+  width: 96% !important;
+  height: 92vh;
+  max-height: 92vh !important;
+  background: #F4F6FA;
+  border-radius: 16px;
+  border: 1px solid #D9DFEA;
   display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  white-space: nowrap;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(30, 31, 38, 0.22);
 }
 
-.kanji-main-tab-btn {
+/* ---- ヘッダー（シンプル濃紺・英語/ふりがなボタンなし） ---- */
+.writing-studio-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #283655;
+  color: #FFFFFF;
+  padding: 13px 20px;
+  flex-shrink: 0;
+  border-bottom: 1px solid #1E293B;
+}
+.writing-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.writing-header-back-btn {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #FFFFFF;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.84rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+.writing-header-back-btn:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+.writing-header-title {
+  color: #FFFFFF;
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.writing-header-close {
   background: transparent;
   border: none;
-  padding: 9px 18px;
-  border-radius: 12px;
-  font-size: 0.92rem;
-  font-weight: 700;
-  color: #64748B;
+  color: rgba(255, 255, 255, 0.85);
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  font-size: 1.2rem;
   cursor: pointer;
-  white-space: nowrap;
-  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.15s;
 }
-.kanji-main-tab-btn:hover {
-  background: #F1F5F9;
-  color: #0F172A;
-}
-.kanji-main-tab-btn.active {
-  background: #EEF7FB;
-  color: #1486AD;
-  box-shadow: inset 0 0 0 1.5px #80BFE0;
+.writing-header-close:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #FFFFFF;
 }
 
-/* ============================================================
-   1. 漢字書き取りテスト (写真 media_1789917012981.png 完全再現)
-   ============================================================ */
+/* ---- 案4: ライティングホーム画面（4大ボタンのみ・余計な見出しなし） ---- */
+.writing-home-screen {
+  flex: 1;
+  overflow-y: auto;
+  padding: 36px 24px;
+  background: #F4F6FA;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.writing-home-menu-list {
+  width: 100%;
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.writing-home-btn {
+  width: 100%;
+  background: #FFFFFF;
+  border: 1.5px solid #D9DFEA;
+  border-left: 5px solid #283655;
+  border-radius: 12px;
+  padding: 20px 22px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  text-align: left;
+  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s, background 0.15s;
+}
+.writing-home-btn:hover {
+  background: #F8FAFD;
+  border-color: #94A3B8;
+  border-left-color: #E11D48;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(40, 54, 85, 0.08);
+}
+.writing-home-btn-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+.writing-home-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: #EEF2F8;
+  color: #283655;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.writing-home-icon-kana {
+  font-family: 'Klee One', 'UD Digi Kyokasho N-R', 'YuKyokasho', serif;
+  font-size: 1.55rem;
+  font-weight: 600;
+  line-height: 1;
+}
+.writing-home-btn-title {
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: #1E1F26;
+  letter-spacing: 0.02em;
+}
+.writing-home-arrow {
+  color: #52627A;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* ---- 案4: ワークスペース（PC左サイドバー＋右メイン / スマホ全幅） ---- */
+.writing-workspace {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  overflow: hidden;
+  background: #F4F6FA;
+}
+.writing-sidebar {
+  width: 224px;
+  flex-shrink: 0;
+  background: #FFFFFF;
+  border-right: 1px solid #D9DFEA;
+  padding: 14px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-y: auto;
+}
+.kanji-main-tab-btn {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-left: 3px solid transparent;
+  padding: 11px 12px;
+  border-radius: 9px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #52627A;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  transition: all 0.15s;
+}
+.kanji-main-tab-btn:hover {
+  background: #F4F6FA;
+  color: #1E1F26;
+}
+.kanji-main-tab-btn.active {
+  background: #EEF2F8;
+  color: #283655;
+  font-weight: 800;
+  border-left-color: #283655;
+}
+.writing-nav-icon {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.writing-nav-icon-kana {
+  font-family: 'Klee One', 'UD Digi Kyokasho N-R', 'YuKyokasho', serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1;
+}
+.writing-content-body {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  padding: 20px 24px 28px;
+}
+
+/* ---- かな練習レイアウト（PC 2列 / スマホ キャンバス最上部） ---- */
+.kana-studio-card {
+  background: #FFFFFF;
+  border: 1px solid #D9DFEA;
+  border-radius: 14px;
+  padding: 18px 20px;
+}
+.kana-toolbar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #E5EAF2;
+}
+.kana-toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.kana-trace-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 20px;
+  align-items: start;
+}
+.kana-grid-picker-wrap {
+  max-height: 560px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.kana-stage-panel {
+  background: #F8FAFC;
+  border: 1.5px solid #D9DFEA;
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+}
+.kana-stage-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+.kana-step-nav-btn {
+  background: #FFFFFF;
+  border: 1px solid #D9DFEA;
+  color: #283655;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+}
+.kana-step-nav-btn:hover {
+  background: #EEF2F8;
+  border-color: #283655;
+}
+
+/* ---- 共通レベル・セグメントピル（Theme A 濃紺） ---- */
 .quiz-top-level-bar {
   display: flex;
   align-items: center;
@@ -136,57 +404,59 @@
   gap: 10px;
   margin-bottom: 14px;
 }
-
 .quiz-level-pills {
   display: inline-flex;
-  background: #F1F5F9;
-  padding: 4px;
+  background: #EEF2F8;
+  padding: 3px;
   border-radius: 10px;
-  gap: 4px;
+  gap: 3px;
+  flex-wrap: wrap;
+  border: 1px solid #D9DFEA;
 }
-
 .quiz-level-pill {
   background: transparent;
   border: none;
-  padding: 6px 14px;
-  border-radius: 8px;
-  font-size: 0.85rem;
+  padding: 6px 13px;
+  border-radius: 7px;
+  font-size: 0.83rem;
   font-weight: 700;
-  color: #64748B;
+  color: #52627A;
   cursor: pointer;
   transition: all 0.15s;
 }
 .quiz-level-pill:hover {
-  color: #1E293B;
+  color: #1E1F26;
 }
 .quiz-level-pill.active {
-  background: white;
-  color: #1486AD;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  background: #283655;
+  color: #FFFFFF;
+  box-shadow: 0 1px 4px rgba(40, 54, 85, 0.2);
 }
 
 .quiz-counter-text {
   font-size: 0.85rem;
   font-weight: 700;
-  color: #64748B;
+  color: #52627A;
 }
 
-/* 写真上部の青いお知らせバナー (NEW 🔖 を押すと問題を保存できるようになりました) */
+/* ============================================================
+   1. 毎日書き取りテスト (Theme A 濃紺 × 墨 × ローズアクセント)
+   ============================================================ */
 .quiz-notice-banner {
-  background: #F0F7FF;
-  border: 1px solid #BAE6FD;
+  background: #EEF2F8;
+  border: 1px solid #D9DFEA;
   border-radius: 8px;
   padding: 8px 14px;
   display: flex;
   align-items: center;
   gap: 8px;
   font-size: 0.82rem;
-  color: #0369A1;
+  color: #283655;
   margin-bottom: 16px;
 }
 .quiz-notice-badge {
-  background: #0284C7;
-  color: white;
+  background: #283655;
+  color: #FFFFFF;
   font-weight: 800;
   font-size: 0.7rem;
   padding: 2px 6px;
@@ -194,78 +464,73 @@
   letter-spacing: 0.5px;
 }
 
-/* クイズカード */
 .mainichi-quiz-card {
-  background: white;
-  border: 1.5px solid #E2E8F0;
-  border-radius: 16px;
-  padding: 24px;
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+  background: #FFFFFF;
+  border: 1.5px solid #D9DFEA;
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 2px 10px rgba(30, 31, 38, 0.04);
   max-width: 760px;
   margin: 0 auto;
 }
 
-/* 問題文行: 1. 敵をアザムく作戦だ。 */
 .mainichi-question-row {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
+  gap: 10px;
   margin-bottom: 14px;
 }
 
 .mainichi-sentence {
-  font-size: 1.35rem;
+  font-size: 1.3rem;
   font-weight: 600;
-  color: #1E293B;
-  line-height: 1.5;
+  color: #1E1F26;
+  line-height: 1.55;
 }
 
 .mainichi-target-kana {
   font-weight: 800;
-  color: #0F172A;
+  color: #1E1F26;
   text-decoration: underline;
+  text-decoration-color: #E11D48;
   text-underline-offset: 5px;
   text-decoration-thickness: 2.5px;
   padding: 0 2px;
 }
 
-/* 右端のしおりアイコン (写真の右上) */
 .mainichi-bookmark-btn {
   background: none;
   border: none;
   color: #94A3B8;
-  font-size: 1.35rem;
+  font-size: 1.3rem;
   cursor: pointer;
   padding: 0 4px;
   transition: all 0.15s;
 }
 .mainichi-bookmark-btn:hover, .mainichi-bookmark-btn.saved {
-  color: #F59E0B;
+  color: #E11D48;
 }
 
-/* 写真完全一致の丸っこいグレー「解答」ボタン */
 .mainichi-btn-answer {
-  background: #ECEFF1;
+  background: #283655;
   border: none;
-  color: #455A64;
-  font-size: 0.95rem;
+  color: #FFFFFF;
+  font-size: 0.9rem;
   font-weight: 700;
   padding: 9px 26px;
-  border-radius: 24px;
+  border-radius: 10px;
   cursor: pointer;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
   transition: all 0.15s;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
 }
 .mainichi-btn-answer:hover {
-  background: #CFD8DC;
-  color: #263238;
+  background: #1E293B;
 }
 
-/* 白紙の手書き枠 (写真中央の大きなキャンバス) */
 .mainichi-canvas-frame {
-  border: 1.5px solid #CBD5E1;
-  border-radius: 8px;
+  border: 1.5px solid #94A3B8;
+  border-radius: 10px;
   background: #FFFFFF;
   position: relative;
   overflow: hidden;
@@ -274,14 +539,13 @@
 
 .mainichi-canvas {
   width: 100%;
-  height: 260px;
+  height: 250px;
   touch-action: none;
   cursor: crosshair;
   background: #FFFFFF;
   display: block;
 }
 
-/* 写真完全一致のキャンバス下ボタン列 [✕] [↺] [^ 閉じる] */
 .mainichi-canvas-toolbar {
   display: flex;
   align-items: center;
@@ -297,12 +561,12 @@
 
 .mainichi-square-btn {
   background: #F8FAFC;
-  border: 1.5px solid #CBD5E1;
-  color: #475569;
+  border: 1.5px solid #D9DFEA;
+  color: #283655;
   width: 40px;
   height: 40px;
   border-radius: 8px;
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   font-weight: bold;
   display: flex;
   align-items: center;
@@ -311,17 +575,17 @@
   transition: all 0.15s;
 }
 .mainichi-square-btn:hover {
-  background: #E2E8F0;
-  color: #0F172A;
+  background: #EEF2F8;
+  border-color: #94A3B8;
 }
 
 .mainichi-pill-close-btn {
   background: #F8FAFC;
-  border: 1.5px solid #CBD5E1;
-  color: #475569;
-  padding: 8px 16px;
+  border: 1.5px solid #D9DFEA;
+  color: #52627A;
+  padding: 8px 14px;
   border-radius: 8px;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   font-weight: 700;
   cursor: pointer;
   display: inline-flex;
@@ -330,17 +594,16 @@
   transition: all 0.15s;
 }
 .mainichi-pill-close-btn:hover {
-  background: #E2E8F0;
-  color: #0F172A;
+  background: #EEF2F8;
+  color: #1E1F26;
 }
 
-/* 解答展開パネル */
 .mainichi-answer-panel {
   display: none;
-  background: #F0FDF4;
-  border: 1.5px solid #86EFAC;
+  background: #F8FAFC;
+  border: 1.5px solid #C5D2E4;
   border-radius: 12px;
-  padding: 16px 20px;
+  padding: 16px 18px;
   margin-bottom: 18px;
   animation: slideDown 0.2s ease-out;
 }
@@ -356,86 +619,93 @@
 
 .mainichi-ans-kanji {
   font-size: 2.2rem;
-  font-weight: 800;
-  color: #166534;
+  font-weight: 700;
+  color: #1E1F26;
   font-family: "Klee One", serif;
   margin-right: 8px;
 }
 .mainichi-ans-reading {
-  font-size: 1.1rem;
-  color: #15803D;
+  font-size: 1.05rem;
+  color: #283655;
   font-weight: 700;
 }
 
 .mainichi-stroke-modal-btn {
-  background: white;
-  border: 1px solid #86EFAC;
-  color: #166534;
+  background: #FFFFFF;
+  border: 1px solid #C5D2E4;
+  color: #283655;
   padding: 6px 14px;
-  border-radius: 16px;
-  font-size: 0.82rem;
+  border-radius: 8px;
+  font-size: 0.8rem;
   font-weight: 700;
   cursor: pointer;
   transition: all 0.15s;
 }
 .mainichi-stroke-modal-btn:hover {
-  background: #DCFCE7;
+  background: #EEF2F8;
 }
 
 .mainichi-ans-expl {
   font-size: 0.88rem;
-  color: #14532D;
-  line-height: 1.5;
+  color: #334155;
+  line-height: 1.55;
   margin-bottom: 14px;
 }
 
 .mainichi-self-check-bar {
   display: flex;
-  gap: 12px;
+  gap: 10px;
 }
 
 .btn-check-ok {
   flex: 1;
-  background: #16A34A;
-  color: white;
+  background: #283655;
+  color: #FFFFFF;
   border: none;
   padding: 10px;
   border-radius: 8px;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   font-weight: 800;
   cursor: pointer;
+}
+.btn-check-ok:hover {
+  background: #1E293B;
 }
 .btn-check-ng {
   flex: 1;
-  background: #DC2626;
-  color: white;
+  background: #E11D48;
+  color: #FFFFFF;
   border: none;
   padding: 10px;
   border-radius: 8px;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   font-weight: 800;
   cursor: pointer;
 }
+.btn-check-ng:hover {
+  background: #BE123C;
+}
 
-/* 前へ・次へナビゲーション */
 .mainichi-nav-bar {
   display: flex;
   justify-content: space-between;
+  gap: 10px;
 }
 
 .mainichi-nav-btn {
-  background: white;
-  border: 1.5px solid #CBD5E1;
-  color: #334155;
-  padding: 9px 20px;
+  background: #FFFFFF;
+  border: 1.5px solid #D9DFEA;
+  color: #283655;
+  padding: 9px 18px;
   border-radius: 8px;
   font-weight: 700;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   cursor: pointer;
   transition: all 0.15s;
 }
 .mainichi-nav-btn:hover {
-  background: #F1F5F9;
+  background: #EEF2F8;
+  border-color: #94A3B8;
 }
 .mainichi-nav-btn:disabled {
   opacity: 0.4;
@@ -443,7 +713,7 @@
 }
 
 /* ============================================================
-   2. JLPT漢字リスト（レベル別: N5/N4/N3）
+   2. JLPT漢字リスト（N1〜N5 左からN1順・Theme A）
    ============================================================ */
 .kanji-list-toolbar {
   display: flex;
@@ -451,101 +721,101 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 12px;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .kanji-list-search {
-  padding: 9px 16px;
-  border: 1.5px solid #CBD5E1;
+  padding: 8px 14px;
+  border: 1.5px solid #D9DFEA;
   border-radius: 10px;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   width: 240px;
+  background: #FFFFFF;
+  color: #1E1F26;
   outline: none;
 }
 .kanji-list-search:focus {
-  border-color: #1486AD;
+  border-color: #283655;
 }
 
 .kanji-list-notes {
   font-size: 0.82rem;
-  color: #64748B;
+  color: #52627A;
   margin-bottom: 14px;
 }
 
-/* 漢字カードグリッド */
 .kanji-tiles-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(102px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(106px, 1fr));
   gap: 10px;
 }
 
 .kanji-tile-card {
-  background: white;
-  border: 1.5px solid #E2E8F0;
+  background: #FFFFFF;
+  border: 1.5px solid #D9DFEA;
   border-radius: 12px;
-  padding: 8px 6px;
+  padding: 10px 7px 8px;
   text-align: center;
   cursor: pointer;
   position: relative;
-  transition: all 0.18s;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+  transition: all 0.16s;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 }
 .kanji-tile-card:hover {
-  border-color: #1486AD;
+  border-color: #283655;
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(20, 134, 173, 0.15);
+  box-shadow: 0 6px 14px rgba(40, 54, 85, 0.1);
 }
 
 .kanji-tile-char {
-  font-size: 2rem;
-  font-weight: 800;
-  color: #1E3A8A;
+  font-size: 2.05rem;
+  font-weight: 600;
+  color: #1E1F26;
   font-family: "Klee One", serif;
-  line-height: 1.1;
+  line-height: 1.15;
 }
 
 .kanji-tile-strokes {
   font-size: 0.7rem;
-  color: #94A3B8;
+  color: #64748B;
   margin-top: 2px;
 }
 
 .kanji-tile-yomi-box {
-  margin-top: 5px;
+  margin-top: 6px;
   font-size: 0.72rem;
-  line-height: 1.35;
+  line-height: 1.38;
   text-align: left;
   background: #F8FAFC;
-  padding: 4px 5px;
+  padding: 4px 6px;
   border-radius: 6px;
-  border: 1px solid #F1F5F9;
+  border: 1px solid #EEF2F8;
 }
 
 .kanji-badge-on {
   display: inline-block;
   font-size: 0.62rem;
   font-weight: 800;
-  color: #DC2626;
-  background: #FEE2E2;
-  padding: 0 3px;
+  color: #E11D48;
+  background: #FFF1F3;
+  padding: 0 4px;
   border-radius: 3px;
   margin-right: 3px;
-  line-height: 1.2;
+  line-height: 1.25;
 }
 
 .kanji-badge-kun {
   display: inline-block;
   font-size: 0.62rem;
   font-weight: 800;
-  color: #2563EB;
-  background: #DBEAFE;
-  padding: 0 3px;
+  color: #283655;
+  background: #EEF2F8;
+  padding: 0 4px;
   border-radius: 3px;
   margin-right: 3px;
-  line-height: 1.2;
+  line-height: 1.25;
 }
 
 .kanji-yomi-line {
@@ -555,20 +825,20 @@
   font-size: 0.71rem;
 }
 .kanji-yomi-line.on {
-  color: #991B1B;
+  color: #9F1239;
 }
 .kanji-yomi-line.kun {
-  color: #1E40AF;
+  color: #283655;
 }
 
 /* ============================================================
-   3. 筆順モーダル (画像2 完全再現)
+   3. 筆順モーダル (Theme A 濃紺×墨 / アニメ② 濃紺×ローズ)
    ============================================================ */
 .kanji-stroke-modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(15, 23, 42, 0.65);
-  backdrop-filter: blur(6px);
+  background: rgba(30, 31, 38, 0.62);
+  backdrop-filter: blur(5px);
   z-index: 10000;
   display: flex;
   align-items: center;
@@ -578,8 +848,9 @@
 }
 
 .kanji-modal-box {
-  background: white;
-  border-radius: 24px;
+  background: #FFFFFF;
+  border-radius: 18px;
+  border: 1px solid #D9DFEA;
   width: 100%;
   max-width: 520px;
   max-height: 92vh;
@@ -588,11 +859,10 @@
   animation: modalFadeIn 0.2s ease-out;
 }
 
-/* モーダル内 音訓・意味パネル */
 .kanji-detail-info-strip {
   background: #F8FAFC;
-  border: 1.5px solid #E2E8F0;
-  border-radius: 14px;
+  border: 1.5px solid #D9DFEA;
+  border-radius: 12px;
   padding: 10px 14px;
   display: flex;
   flex-direction: column;
@@ -613,29 +883,28 @@
   flex-shrink: 0;
 }
 .kanji-detail-label.on {
-  background: #FEE2E2;
-  color: #DC2626;
+  background: #FFF1F3;
+  color: #E11D48;
 }
 .kanji-detail-label.kun {
-  background: #DBEAFE;
-  color: #2563EB;
+  background: #EEF2F8;
+  color: #283655;
 }
 .kanji-detail-label.mean {
-  background: #FEF3C7;
-  color: #D97706;
+  background: #F1F5F9;
+  color: #475569;
 }
 .kanji-detail-value {
-  color: #1E293B;
+  color: #1E1F26;
   font-weight: 600;
   line-height: 1.4;
   word-break: break-word;
 }
 
-/* モーダル内 レベル別例文セクション */
 .kanji-examples-section {
-  background: #F0F9FF;
-  border: 1.5px solid #BAE6FD;
-  border-radius: 14px;
+  background: #F8FAFC;
+  border: 1.5px solid #D9DFEA;
+  border-radius: 12px;
   padding: 12px 14px;
   display: flex;
   flex-direction: column;
@@ -647,14 +916,13 @@
   justify-content: space-between;
   font-weight: 800;
   font-size: 0.88rem;
-  color: #0369A1;
+  color: #283655;
 }
 .kanji-example-card {
-  background: white;
-  border: 1px solid #E0F2FE;
+  background: #FFFFFF;
+  border: 1px solid #D9DFEA;
   border-radius: 10px;
   padding: 10px 12px;
-  box-shadow: 0 1px 3px rgba(3, 105, 161, 0.05);
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -668,16 +936,16 @@
 .kanji-example-word {
   font-weight: 800;
   font-size: 0.95rem;
-  color: #0F172A;
+  color: #1E1F26;
 }
 .kanji-example-audio-btn {
-  background: #E0F2FE;
-  border: none;
-  color: #0284C7;
+  background: #EEF2F8;
+  border: 1px solid #D9DFEA;
+  color: #283655;
   font-size: 0.78rem;
   font-weight: 700;
   border-radius: 6px;
-  padding: 3px 8px;
+  padding: 3px 9px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -685,22 +953,22 @@
   transition: all 0.15s;
 }
 .kanji-example-audio-btn:hover {
-  background: #BAE6FD;
-  color: #0369A1;
+  background: #283655;
+  color: #FFFFFF;
 }
 .kanji-example-ja {
   font-size: 0.88rem;
-  color: #1E293B;
-  line-height: 1.5;
+  color: #1E1F26;
+  line-height: 1.55;
 }
 .kanji-example-en {
   font-size: 0.78rem;
-  color: #64748B;
+  color: #52627A;
   line-height: 1.4;
 }
 
 @keyframes modalFadeIn {
-  from { opacity: 0; transform: scale(0.95); }
+  from { opacity: 0; transform: scale(0.96); }
   to { opacity: 1; transform: scale(1); }
 }
 
@@ -709,6 +977,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 16px 20px 12px;
+  border-bottom: 1px solid #EEF2F8;
 }
 .kanji-modal-title-group {
   display: flex;
@@ -717,30 +986,34 @@
 }
 .kanji-char-badge {
   font-size: 2.2rem;
-  font-weight: 800;
-  color: #1E3A8A;
+  font-weight: 600;
+  color: #1E1F26;
   font-family: "Klee One", serif;
   line-height: 1;
 }
 .kanji-stroke-badge {
-  background: #FEF3C7;
-  color: #B45309;
-  font-size: 0.85rem;
+  background: #EEF2F8;
+  color: #283655;
+  font-size: 0.82rem;
   font-weight: 800;
-  padding: 3px 10px;
-  border-radius: 10px;
-  border: 1px solid #FDE68A;
+  padding: 2px 9px;
+  border-radius: 6px;
+  border: 1px solid #D9DFEA;
 }
 .kanji-modal-close-btn {
-  background: #F1F5F9;
-  border: none;
+  background: #F4F6FA;
+  border: 1px solid #D9DFEA;
   width: 32px;
   height: 32px;
-  border-radius: 50%;
-  color: #64748B;
+  border-radius: 8px;
+  color: #52627A;
   font-size: 1rem;
   font-weight: bold;
   cursor: pointer;
+}
+.kanji-modal-close-btn:hover {
+  background: #EEF2F8;
+  color: #1E1F26;
 }
 
 .kanji-modal-body {
@@ -755,77 +1028,80 @@
 .kanji-stage-box {
   width: 240px;
   height: 240px;
-  border: 1.5px solid #94A3B8;
+  border: 2px solid #94A3B8;
   border-radius: 14px;
   background: #FFFFFF;
   position: relative;
   overflow: hidden;
 }
 
-/* コントロールバー (▶ もういちど、☐ ゆっくり、☑ ばんごう) */
+/* コントロールバー */
 .kanji-controls-bar {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  font-size: 0.88rem;
+  gap: 10px;
+  font-size: 0.85rem;
   font-weight: 600;
   color: #334155;
   flex-wrap: wrap;
 }
 .kanji-play-btn {
-  background: #3F6FC4;
-  color: white;
+  background: #283655;
+  color: #FFFFFF;
   border: none;
-  padding: 7px 18px;
-  border-radius: 20px;
-  font-size: 0.88rem;
+  padding: 7px 16px;
+  border-radius: 9px;
+  font-size: 0.84rem;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 2px 6px rgba(63, 111, 196, 0.35);
+  transition: background 0.15s;
 }
 .kanji-play-btn:hover {
-  background: #2C4F95;
+  background: #1E293B;
 }
 
 .kanji-btn-trace-mode {
-  background: #EFF6FF;
-  border: 1px solid #BFDBFE;
-  color: #1D4ED8;
+  background: #EEF2F8;
+  border: 1.5px solid #C5D2E4;
+  color: #283655;
   padding: 6px 14px;
-  border-radius: 16px;
+  border-radius: 9px;
   font-size: 0.82rem;
   font-weight: 700;
   cursor: pointer;
+  transition: all 0.15s;
+}
+.kanji-btn-trace-mode:hover {
+  background: #E2E8F0;
 }
 
-/* 1画ごとのコマ送りグリッド (新画赤色ハイライト) */
+/* 1画ごとのコマ送りグリッド (新画ローズ #E11D48 × 既出濃紺 #283655) */
 .kanji-step-grid {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
   justify-content: center;
   max-width: 390px;
-  padding: 10px 0;
-  border-top: 1px solid #E2E8F0;
+  padding: 8px 0 4px;
   width: 100%;
 }
 
 .kanji-step-cell {
   position: relative;
-  width: 44px;
-  height: 44px;
+  width: 46px;
+  height: 46px;
   border: 1px solid #CBD5E1;
-  border-radius: 6px;
-  background: white;
+  border-radius: 7px;
+  background: #FFFFFF;
 }
 .kanji-step-num {
   position: absolute;
   top: 1px;
-  left: 2px;
+  left: 3px;
   font-size: 9px;
-  color: #64748B;
-  font-weight: 700;
+  color: #43587D;
+  font-weight: 800;
   z-index: 2;
 }
 
@@ -845,39 +1121,25 @@
   align-items: flex-start;
 }
 
-@media (max-width: 768px) {
-  .mainichi-quiz-layout {
-    flex-direction: column;
-  }
-}
-
 .mainichi-day-index-sidebar {
-  width: 200px;
+  width: 196px;
   flex-shrink: 0;
   background: #FFFFFF;
-  border: 1.5px solid #E2E8F0;
-  border-radius: 14px;
+  border: 1.5px solid #D9DFEA;
+  border-radius: 12px;
   padding: 12px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.02);
   display: flex;
   flex-direction: column;
   max-height: 560px;
 }
 
-@media (max-width: 768px) {
-  .mainichi-day-index-sidebar {
-    width: 100%;
-    max-height: 140px;
-  }
-}
-
 .mainichi-day-sidebar-title {
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   font-weight: 800;
-  color: #1E3A8A;
+  color: #283655;
   margin-bottom: 10px;
   padding-bottom: 8px;
-  border-bottom: 1.5px solid #E2E8F0;
+  border-bottom: 1px solid #E5EAF2;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -886,61 +1148,49 @@
 .mainichi-day-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
   overflow-y: auto;
   padding-right: 4px;
   flex: 1;
-}
-
-@media (max-width: 768px) {
-  .mainichi-day-list {
-    flex-direction: row;
-    overflow-x: auto;
-    overflow-y: hidden;
-    white-space: nowrap;
-  }
 }
 
 .mainichi-day-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 9px 12px;
-  border-radius: 10px;
-  border: 1.5px solid transparent;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid transparent;
   background: #F8FAFC;
-  color: #475569;
+  color: #52627A;
   font-weight: 700;
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   cursor: pointer;
   transition: all 0.15s;
   text-align: left;
 }
-
 .mainichi-day-item:hover {
-  background: #F1F5F9;
-  color: #0F172A;
+  background: #EEF2F8;
+  color: #1E1F26;
 }
-
 .mainichi-day-item.active {
-  background: #EFF6FF;
-  border-color: #93C5FD;
-  color: #1D4ED8;
-  box-shadow: 0 1px 3px rgba(29, 78, 216, 0.08);
+  background: #EEF2F8;
+  border-color: #283655;
+  color: #283655;
+  font-weight: 800;
 }
 
 .mainichi-day-badge {
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 800;
   background: #E2E8F0;
-  color: #64748B;
+  color: #52627A;
   padding: 2px 7px;
-  border-radius: 12px;
+  border-radius: 10px;
 }
-
 .mainichi-day-item.active .mainichi-day-badge {
-  background: #DBEAFE;
-  color: #1E40AF;
+  background: #283655;
+  color: #FFFFFF;
 }
 
 .mainichi-quiz-main {
@@ -950,38 +1200,124 @@
 
 .mainichi-q-pills {
   display: flex;
-  gap: 6px;
+  gap: 5px;
   flex-wrap: wrap;
   align-items: center;
-  margin-bottom: 12px;
 }
 
 .mainichi-q-pill {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  border: 1.5px solid #E2E8F0;
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  border: 1.5px solid #D9DFEA;
   background: #FFFFFF;
-  color: #64748B;
+  color: #52627A;
   font-weight: 800;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   transition: all 0.15s;
 }
-
 .mainichi-q-pill:hover {
-  border-color: #CBD5E1;
-  color: #0F172A;
+  border-color: #283655;
+  color: #1E1F26;
+}
+.mainichi-q-pill.active {
+  background: #283655;
+  border-color: #283655;
+  color: #FFFFFF;
 }
 
-.mainichi-q-pill.active {
-  background: #1486AD;
-  border-color: #1486AD;
-  color: #FFFFFF;
-  box-shadow: 0 2px 6px rgba(20, 134, 173, 0.25);
+/* ============================================================
+   スマホ版 ＆ タブレット版 完全最適化 (<= 860px / <= 768px)
+   ============================================================ */
+@media (max-width: 860px) {
+  .kana-trace-layout {
+    grid-template-columns: 1fr !important;
+    gap: 14px;
+  }
+  .kana-stage-panel {
+    order: -1;
+    position: static !important;
+  }
+  .kana-grid-picker-wrap {
+    max-height: none !important;
+    overflow-y: visible !important;
+    padding-right: 0 !important;
+  }
+}
+
+@media (max-width: 768px) {
+  #modal-writing {
+    padding: 0 !important;
+  }
+  #modal-writing .kanji-main-modal-box {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    border-radius: 0 !important;
+    border: none !important;
+  }
+  .writing-studio-header {
+    padding: 10px 14px;
+  }
+  .writing-header-title {
+    font-size: 0.98rem;
+  }
+  .writing-home-screen {
+    padding: 20px 14px;
+    align-items: flex-start;
+  }
+  .writing-home-btn {
+    padding: 16px 16px;
+  }
+  .writing-home-btn-title {
+    font-size: 0.98rem;
+  }
+  .writing-sidebar {
+    display: none !important;
+  }
+  .writing-content-body {
+    padding: 14px 12px 24px !important;
+  }
+  .kana-studio-card {
+    padding: 12px !important;
+    border-radius: 12px;
+  }
+  .mainichi-quiz-layout {
+    flex-direction: column;
+  }
+  .mainichi-day-index-sidebar {
+    width: 100%;
+    max-height: none;
+    padding: 10px;
+  }
+  .mainichi-day-list {
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+  }
+  .mainichi-day-item {
+    flex-shrink: 0;
+    gap: 6px;
+  }
+  .mainichi-quiz-card {
+    padding: 14px !important;
+  }
+  .mainichi-sentence {
+    font-size: 1.12rem;
+  }
+  .kanji-list-search {
+    width: 100%;
+  }
+  .kanji-tiles-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
 }
 
 /* 例文のふりがな（ruby・rt）表示調整 */
@@ -992,7 +1328,7 @@ ruby {
 rt {
   font-size: 0.58em;
   font-weight: 600;
-  color: #0284C7;
+  color: #43587D;
   letter-spacing: -0.2px;
   line-height: 1;
 }
@@ -6025,94 +6361,139 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
   </div>
 </div>
 
-<!-- モーダル: ライティング（手書きテスト ＆ 筆順シート） -->
+<!-- モーダル: ライティング（案4: 4大ボタンホーム → PC左サイドバー / スマホ全画面） -->
 <div class="app-modal-overlay" id="modal-writing" onclick="closeModalOnBg(event, 'writing')">
-  <div class="app-modal-box kanji-main-modal-box" style="max-width:960px; width:95%; display:flex; flex-direction:column; max-height:92vh; overflow:hidden;">
-    <!-- 固定ヘッダー（← ホームに戻る ボタン付き！） -->
-    <div class="app-modal-header" style="display:flex; align-items:center; justify-content:space-between; background:linear-gradient(135deg, #1486AD 0%, #0D6380 100%); color:white; padding:12px 18px; flex-shrink:0;">
-      <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
-        <button onclick="closeModal('writing')" style="background:rgba(255,255,255,0.22); border:1.5px solid rgba(255,255,255,0.45); color:white; padding:6px 16px; border-radius:20px; font-weight:800; font-size:0.86rem; cursor:pointer; display:inline-flex; align-items:center; gap:5px; transition:all 0.15s; box-shadow:0 1px 4px rgba(0,0,0,0.1);" onmouseover="this.style.background='rgba(255,255,255,0.35)'" onmouseout="this.style.background='rgba(255,255,255,0.22)'">
-          ← ホームに戻る (Home)
+  <div class="app-modal-box kanji-main-modal-box">
+    <!-- 固定ヘッダー（シンプル濃紺・英語表記＆ふりがなボタンなし） -->
+    <div class="writing-studio-header">
+      <div class="writing-header-left">
+        <button id="writing-header-back-btn" class="writing-header-back-btn" onclick="handleWritingBack()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          <span id="writing-header-back-label">ホーム</span>
         </button>
-        <div class="app-modal-title" style="color:white; font-size:1.15rem; font-weight:800; letter-spacing:0.3px;">✍️ 漢字・文字ライティング (Writing Practice)</div>
-        <button type="button" class="furigana-toggle-btn active" onclick="toggleFurigana()" style="background:rgba(255,255,255,0.22); border:1.5px solid rgba(255,255,255,0.45); color:white; padding:5px 12px; border-radius:20px; font-weight:800; font-size:0.8rem; cursor:pointer; display:inline-flex; align-items:center; gap:5px;" title="ふりがな（ルビ）の表示・非表示を切り替えます">
-          <span class="furigana-status-dot"></span>
-          <span class="furigana-btn-text">ふりがな ON</span>
-        </button>
+        <div id="writing-header-title" class="writing-header-title">ライティング</div>
       </div>
-      <button class="app-modal-close" onclick="closeModal('writing')" style="color:white; font-size:1.3rem; opacity:0.9; cursor:pointer;">✕</button>
+      <button class="writing-header-close" onclick="closeModal('writing')" aria-label="閉じる">✕</button>
     </div>
 
-        <!-- 固定タブバーエリア（スクロールしても絶対に隠れない・めり込まない！） -->
-    <div style="background:#FFFFFF; border-bottom:2px solid #E2ECF2; padding:10px 18px; flex-shrink:0; box-shadow:0 2px 6px rgba(0,0,0,0.03); z-index:10;">
-      <div class="kanji-main-tabs">
-        <button class="kanji-main-tab-btn active" id="tab-btn-writing-kana" onclick="switchWritingTab('kana')">ひらがな・カタカナ (Kana)</button>
-        <button class="kanji-main-tab-btn" id="tab-btn-writing-list" onclick="switchWritingTab('list')">JLPT漢字リスト (Kanji List)</button>
-        <button class="kanji-main-tab-btn" id="tab-btn-writing-quiz" onclick="switchWritingTab('quiz')">毎日書き取りテスト (Daily Quiz)</button>
-        <button class="kanji-main-tab-btn" id="tab-btn-writing-pdf" onclick="switchWritingTab('pdf')">練習用紙プリント (PDF Sheets)</button>
-      </div>
-    </div>
-
-    <!-- スクロール可能なコンテンツボディ -->
-    <div class="app-modal-body" style="padding:18px 20px 24px; overflow-y:auto; flex:1;">
-      <!-- タブ1: 漢字書き取りテスト (写真 media_1789917012981.png 完全再現) -->
-      <div id="writing-tab-quiz" class="writing-tab-panel" style="display:none;">
-        <div class="quiz-top-level-bar">
-          <div class="quiz-level-pills">
-            <button class="quiz-level-pill active" onclick="setWritingQuizLevel('N1', this)">N1</button>
-            <button class="quiz-level-pill" onclick="setWritingQuizLevel('N2', this)">N2</button>
-            <button class="quiz-level-pill" onclick="setWritingQuizLevel('N3', this)">N3</button>
-            <button class="quiz-level-pill" onclick="setWritingQuizLevel('N4', this)">N4</button>
-            <button class="quiz-level-pill" onclick="setWritingQuizLevel('N5', this)">N5</button>
+    <!-- 案4: ライティングホーム画面（4大ボタンのみ・余計な見出しなし） -->
+    <div id="writing-home-screen" class="writing-home-screen">
+      <div class="writing-home-menu-list">
+        <button type="button" class="writing-home-btn" id="writing-home-btn-kana" onclick="switchWritingTab('kana')">
+          <div class="writing-home-btn-left">
+            <span class="writing-home-icon writing-home-icon-kana" aria-hidden="true">あ</span>
+            <span class="writing-home-btn-title">ひらがな・カタカナ</span>
           </div>
-          <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
-            <button type="button" class="furigana-toggle-btn active" onclick="toggleFurigana()" style="padding:4px 10px; font-size:0.78rem; border-radius:8px;" title="ふりがなの表示/非表示を切り替え">
-              <span class="furigana-status-dot"></span>
-              <span class="furigana-btn-text">ふりがな ON</span>
-            </button>
-            <div style="font-size:0.84rem; color:#64748B;">
-              💡 縦のインデックスからDayを選び、白紙に手書きして<strong>「解答」</strong>で自己採点できます。
+          <span class="writing-home-arrow" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </span>
+        </button>
+
+        <button type="button" class="writing-home-btn" id="writing-home-btn-list" onclick="switchWritingTab('list')">
+          <div class="writing-home-btn-left">
+            <span class="writing-home-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            </span>
+            <span class="writing-home-btn-title">JLPT 漢字リスト</span>
+          </div>
+          <span class="writing-home-arrow" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </span>
+        </button>
+
+        <button type="button" class="writing-home-btn" id="writing-home-btn-quiz" onclick="switchWritingTab('quiz')">
+          <div class="writing-home-btn-left">
+            <span class="writing-home-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            </span>
+            <span class="writing-home-btn-title">毎日書き取りテスト</span>
+          </div>
+          <span class="writing-home-arrow" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </span>
+        </button>
+
+        <button type="button" class="writing-home-btn" id="writing-home-btn-pdf" onclick="switchWritingTab('pdf')">
+          <div class="writing-home-btn-left">
+            <span class="writing-home-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            </span>
+            <span class="writing-home-btn-title">練習用紙プリント (PDF)</span>
+          </div>
+          <span class="writing-home-arrow" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 案4: ワークスペース（PC＝左サイドバー切替 / スマホ＝全幅表示） -->
+    <div id="writing-workspace" class="writing-workspace" style="display:none;">
+      <aside class="writing-sidebar" aria-label="ライティングメニュー">
+        <button class="kanji-main-tab-btn active" id="tab-btn-writing-kana" onclick="switchWritingTab('kana')">
+          <span class="writing-nav-icon writing-nav-icon-kana" aria-hidden="true">あ</span>
+          <span>ひらがな・カタカナ</span>
+        </button>
+        <button class="kanji-main-tab-btn" id="tab-btn-writing-list" onclick="switchWritingTab('list')">
+          <span class="writing-nav-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          </span>
+          <span>JLPT 漢字リスト</span>
+        </button>
+        <button class="kanji-main-tab-btn" id="tab-btn-writing-quiz" onclick="switchWritingTab('quiz')">
+          <span class="writing-nav-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          </span>
+          <span>毎日書き取りテスト</span>
+        </button>
+        <button class="kanji-main-tab-btn" id="tab-btn-writing-pdf" onclick="switchWritingTab('pdf')">
+          <span class="writing-nav-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          </span>
+          <span>練習用紙プリント (PDF)</span>
+        </button>
+      </aside>
+
+      <!-- スクロール可能なコンテンツボディ -->
+      <div class="app-modal-body writing-content-body">
+        <!-- タブ: 毎日書き取りテスト（左から N1 → N5） -->
+        <div id="writing-tab-quiz" class="writing-tab-panel" style="display:none;">
+          <div class="quiz-top-level-bar">
+            <div class="quiz-level-pills">
+              <button class="quiz-level-pill active" onclick="setWritingQuizLevel('N1', this)">N1</button>
+              <button class="quiz-level-pill" onclick="setWritingQuizLevel('N2', this)">N2</button>
+              <button class="quiz-level-pill" onclick="setWritingQuizLevel('N3', this)">N3</button>
+              <button class="quiz-level-pill" onclick="setWritingQuizLevel('N4', this)">N4</button>
+              <button class="quiz-level-pill" onclick="setWritingQuizLevel('N5', this)">N5</button>
+            </div>
+            <div style="font-size:0.82rem; color:#52627A;">
+              Dayを選び、白紙に手書きして<strong>「解答」</strong>で自己採点できます。
             </div>
           </div>
+          <div id="mainichi-quiz-card"></div>
         </div>
 
-        <!-- 毎日漢字クイズ描画コンテナ -->
-        <div id="mainichi-quiz-card"></div>
-      </div>
+        <!-- タブ: JLPT漢字リスト (左から N1 → N5) -->
+        <div id="writing-tab-list" class="writing-tab-panel" style="display:none;">
+          <div id="jlpt-kanji-list-container"></div>
+        </div>
 
-      <!-- タブ2: JLPT漢字リスト (レベル別: N5 / N4 / N3 / N2 / N1) -->
-      <div id="writing-tab-list" class="writing-tab-panel" style="display:none;">
-        <div id="jlpt-kanji-list-container"></div>
-      </div>
-
-      <!-- タブ3: かな学習スタジオ（なぞり書き練習 ＆ 書き取りテスト） -->
-            <!-- タブ3: かな学習スタジオ（なぞり書き練習 ＆ 書き取りテスト） -->
-            <!-- タブ1: かな学習スタジオ（なぞり書き練習 ＆ 書き取りテスト） -->
-      <div id="writing-tab-kana" class="writing-tab-panel" style="display:block;">
-        <div style="background:white; border:1.5px solid var(--border-soft); border-radius:16px; padding:20px;">
-          <!-- 上部モード切替: ひらがな（練習 / テスト） カタカナ（練習 / テスト） -->
-          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:16px; border-bottom:1.5px solid #F1F5F9; padding-bottom:12px;">
-            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-              <!-- ひらがな: 練習 / テスト -->
-              <div style="display:inline-flex; align-items:center; gap:4px; background:#F8FAFC; border:1.5px solid #CBD5E1; padding:4px 8px; border-radius:10px;">
-                <span style="font-weight:800; font-size:0.86rem; color:#1E3A8A; margin-right:4px;">ひらがな (Hiragana):</span>
-                <button class="quiz-level-pill active" id="btn-mode-hira-trace" onclick="selectKanaMode('hiragana', 'trace')">練習 (Practice)</button>
-                <button class="quiz-level-pill" id="btn-mode-hira-quiz" onclick="selectKanaMode('hiragana', 'quiz')">テスト (Quiz)</button>
+        <!-- タブ: かな学習スタジオ（なぞり書き練習 ＆ 書き取りテスト） -->
+        <div id="writing-tab-kana" class="writing-tab-panel" style="display:block;">
+          <div class="kana-studio-card">
+            <!-- スッキリ1段コントローラー: [ひらがな | カタカナ] + [なぞり練習 | 書き取りテスト] -->
+            <div class="kana-toolbar-row">
+              <div class="kana-toolbar-group">
+                <div class="quiz-level-pills" role="group" aria-label="文字種">
+                  <button class="quiz-level-pill active" id="btn-kana-script-hira" onclick="selectKanaMode('hiragana', currentKanaSubMode)">ひらがな</button>
+                  <button class="quiz-level-pill" id="btn-kana-script-kata" onclick="selectKanaMode('katakana', currentKanaSubMode)">カタカナ</button>
+                </div>
+                <div class="quiz-level-pills" role="group" aria-label="モード">
+                  <button class="quiz-level-pill active" id="btn-kana-submode-trace" onclick="selectKanaMode(currentKanaType, 'trace')">なぞり練習</button>
+                  <button class="quiz-level-pill" id="btn-kana-submode-quiz" onclick="selectKanaMode(currentKanaType, 'quiz')">書き取りテスト</button>
+                </div>
               </div>
-
-              <!-- カタカナ: 練習 / テスト -->
-              <div style="display:inline-flex; align-items:center; gap:4px; background:#F8FAFC; border:1.5px solid #CBD5E1; padding:4px 8px; border-radius:10px;">
-                <span style="font-weight:800; font-size:0.86rem; color:#1E3A8A; margin-right:4px;">カタカナ (Katakana):</span>
-                <button class="quiz-level-pill" id="btn-mode-kata-trace" onclick="selectKanaMode('katakana', 'trace')">練習 (Practice)</button>
-                <button class="quiz-level-pill" id="btn-mode-kata-quiz" onclick="selectKanaMode('katakana', 'quiz')">テスト (Quiz)</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- サブモード1: なぞり書き練習 パネル -->
-          <div id="kana-panel-trace">
-            <!-- フィルターバー: カテゴリ pills -->
-            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+              <!-- カテゴリフィルター（なぞり練習時のみ表示） -->
               <div class="quiz-level-pills" id="kana-category-pills">
                 <button class="quiz-level-pill active" onclick="setKanaCategory('all', this)">すべて</button>
                 <button class="quiz-level-pill" onclick="setKanaCategory('seion', this)">五十音</button>
@@ -6122,88 +6503,90 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
               </div>
             </div>
 
-            <!-- なぞり書き作業エリア: 左側に文字一覧、右側に書き順アニメーション＆コマ送り＆なぞりキャンバス -->
-            <div style="display:grid; grid-template-columns: minmax(280px, 1fr) minmax(340px, 380px); gap:20px; align-items:start;" id="kana-trace-layout">
-              <!-- 左: かなグリッド (スクロール可能) -->
-              <div id="kana-grid-picker" style="max-height:540px; overflow-y:auto; padding-right:6px;">
-              </div>
+            <!-- サブモード1: なぞり書き練習 パネル -->
+            <div id="kana-panel-trace">
+              <div class="kana-trace-layout" id="kana-trace-layout">
+                <!-- 左(スマホは下): かなグリッド -->
+                <div id="kana-grid-picker" class="kana-grid-picker-wrap"></div>
 
-              <!-- 右: 書き順アニメーション・筆順コマ送り・なぞり書き練習ステージ (写真完全再現) -->
-              <div style="background:#F8FAFC; border:1.5px solid #CBD5E1; border-radius:14px; padding:16px; display:flex; flex-direction:column; gap:12px; position:sticky; top:10px;">
-                <!-- ヘッダー情報: 文字バッジ、読み、画数、発音、全画面モーダルボタン -->
-                <div style="display:flex; align-items:center; justify-content:space-between; width:100%;">
-                  <div style="display:flex; align-items:center; gap:8px;">
-                    <span id="kana-selected-char-badge" style="font-size:1.7rem; font-weight:900; color:#1E3A8A; font-family:'Klee One', cursive, sans-serif; line-height:1;">あ</span>
-                    <span id="kana-current-romaji" style="font-size:0.92rem; font-weight:700; color:var(--kobe-blue);">[ a ]</span>
-                    <span id="kana-current-strokes-badge" style="font-size:0.75rem; font-weight:800; background:#EFF6FF; color:#1D4ED8; padding:2px 7px; border-radius:6px; border:1px solid #BFDBFE;">3画</span>
+                <!-- 右(スマホは最上部): 書き順アニメーション・なぞり書き練習ステージ -->
+                <div class="kana-stage-panel">
+                  <div class="kana-stage-header">
+                    <div style="display:flex; align-items:center; gap:6px;">
+                      <button type="button" class="kana-step-nav-btn" onclick="stepKanaSelection(-1)" title="前の文字">‹</button>
+                      <span id="kana-selected-char-badge" style="font-size:1.8rem; font-weight:600; color:#1E1F26; font-family:'Klee One', cursive, sans-serif; line-height:1;">あ</span>
+                      <span id="kana-current-romaji" style="font-size:0.9rem; font-weight:700; color:#52627A;">[ a ]</span>
+                      <span id="kana-current-strokes-badge" style="font-size:0.74rem; font-weight:800; background:#EEF2F8; color:#283655; padding:2px 8px; border-radius:6px; border:1px solid #D9DFEA;">3画</span>
+                      <button type="button" class="kana-step-nav-btn" onclick="stepKanaSelection(1)" title="次の文字">›</button>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:6px;">
+                      <button onclick="playCurrentKanaAudio()" style="background:#EEF2F8; border:1px solid #D9DFEA; color:#283655; padding:5px 10px; border-radius:8px; font-size:0.8rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:4px;">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                        発音
+                      </button>
+                      <button onclick="openCurrentKanaStrokeModal()" style="background:#FFFFFF; border:1px solid #D9DFEA; color:#52627A; padding:5px 9px; border-radius:8px; font-size:0.78rem; font-weight:700; cursor:pointer;" title="拡大して見る">
+                        拡大
+                      </button>
+                    </div>
                   </div>
-                  <div style="display:flex; align-items:center; gap:6px;">
-                    <button onclick="playCurrentKanaAudio()" style="background:#EFF6FF; border:1px solid #BFDBFE; color:#1D4ED8; padding:4px 10px; border-radius:8px; font-size:0.82rem; font-weight:800; cursor:pointer; display:flex; align-items:center; gap:4px;">
-                      🔊 発音
-                    </button>
-                    <button onclick="openCurrentKanaStrokeModal()" style="background:white; border:1px solid #CBD5E1; color:#475569; padding:4px 8px; border-radius:8px; font-size:0.78rem; font-weight:700; cursor:pointer;" title="全画面で詳しく見る">
-                      🔍 詳細
-                    </button>
+
+                  <!-- 拗音・特殊音 (2文字) の切り替えピル -->
+                  <div id="kana-multichar-selector" style="display:none; gap:6px; margin-bottom:2px; justify-content:center;"></div>
+
+                  <!-- 田字格アニメーション & なぞり書きステージ -->
+                  <div style="display:flex; flex-direction:column; align-items:center; gap:10px;">
+                    <div id="kana-trace-stages-wrap" style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; width:100%;">
+                      <div class="kanji-stage-box" id="kana-trace-stage" style="width:228px; height:228px; border:2px solid #94A3B8; border-radius:12px; background:#FFFFFF; position:relative; overflow:hidden; box-shadow:0 2px 8px rgba(30,31,38,0.04);"></div>
+                      <div class="kanji-stage-box" id="kana-trace-stage-2" style="display:none; width:156px; height:156px; border:2px solid #94A3B8; border-radius:12px; background:#FFFFFF; position:relative; overflow:hidden; box-shadow:0 2px 8px rgba(30,31,38,0.04);"></div>
+                    </div>
+
+                    <div class="kanji-controls-bar" style="width:100%; justify-content:center; gap:8px; flex-wrap:wrap;">
+                      <button class="kanji-play-btn" onclick="replayKanaAnimation()">▶ もういちど</button>
+                      <label style="display:inline-flex; align-items:center; gap:4px; cursor:pointer; font-size:0.8rem; color:#52627A; font-weight:700;">
+                        <input type="checkbox" id="kana-slow-toggle" onchange="replayKanaAnimation()"> ゆっくり
+                      </label>
+                      <label style="display:inline-flex; align-items:center; gap:4px; cursor:pointer; font-size:0.8rem; color:#52627A; font-weight:700;">
+                        <input type="checkbox" id="kana-numbers-toggle" checked onchange="toggleKanaNumbers()"> 番号
+                      </label>
+                      <button class="kanji-btn-trace-mode" id="btn-kana-toggle-trace" onclick="toggleKanaTraceMode()">なぞり練習</button>
+                    </div>
+
+                    <div id="kana-trace-draw-tools" style="display:none; gap:8px; width:100%; justify-content:center;">
+                      <button onclick="clearKanaTraceCanvas()" style="background:#FFFFFF; border:1px solid #D9DFEA; color:#283655; padding:5px 12px; border-radius:8px; font-size:0.78rem; font-weight:700; cursor:pointer;">
+                        全て消去
+                      </button>
+                      <button onclick="undoKanaTraceCanvas()" style="background:#FFFFFF; border:1px solid #D9DFEA; color:#283655; padding:5px 12px; border-radius:8px; font-size:0.78rem; font-weight:700; cursor:pointer;">
+                        1画戻す
+                      </button>
+                    </div>
                   </div>
+
+                  <!-- 筆順コマ送り（新しく書く画＝ローズ #E11D48） -->
+                  <div style="border-top:1px solid #E5EAF2; padding-top:10px; margin-top:2px;">
+                    <div style="font-size:0.78rem; font-weight:800; color:#52627A; margin-bottom:6px; display:flex; align-items:center; gap:6px;">
+                      <span>筆順ステップ</span>
+                      <span style="color:#E11D48; font-weight:800;">● 新しく書く画</span>
+                    </div>
+                    <div class="kanji-step-grid" id="kana-step-grid" style="display:flex; flex-wrap:wrap; gap:6px; max-height:150px; overflow-y:auto; padding:2px; justify-content:center;"></div>
+                  </div>
+
+                  <!-- フォントによる形の違いガイド -->
+                  <div id="kana-font-notice-box" style="width:100%;"></div>
                 </div>
-
-                <!-- 拗音・特殊音 (2文字) の切り替えピル (2文字ある場合のみ表示) -->
-                <div id="kana-multichar-selector" style="display:none; gap:6px; margin-bottom:2px; justify-content:center;"></div>
-
-                <!-- 田字格アニメーション & なぞり書きステージ (1文字なら220x220、2文字なら2マス横並び) -->
-                <div style="display:flex; flex-direction:column; align-items:center; gap:10px;">
-                  <div id="kana-trace-stages-wrap" style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; width:100%;">
-                    <div class="kanji-stage-box" id="kana-trace-stage" style="width:220px; height:220px; border:2px solid #94A3B8; border-radius:12px; background:white; position:relative; overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,0.04);"></div>
-                    <div class="kanji-stage-box" id="kana-trace-stage-2" style="display:none; width:162px; height:162px; border:2px solid #94A3B8; border-radius:12px; background:white; position:relative; overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,0.04);"></div>
-                  </div>
-
-                  <!-- コントロールバー: [▶ もういちど] [ゆっくり] [番号] [✍ なぞり練習] -->
-                  <div class="kanji-controls-bar" style="width:100%; justify-content:center; gap:6px; flex-wrap:wrap;">
-                    <button class="kanji-play-btn" onclick="replayKanaAnimation()">▶ もういちど</button>
-                    <label style="display:inline-flex; align-items:center; gap:4px; cursor:pointer; font-size:0.8rem; color:#475569; font-weight:700;">
-                      <input type="checkbox" id="kana-slow-toggle" onchange="replayKanaAnimation()"> ゆっくり
-                    </label>
-                    <label style="display:inline-flex; align-items:center; gap:4px; cursor:pointer; font-size:0.8rem; color:#475569; font-weight:700;">
-                      <input type="checkbox" id="kana-numbers-toggle" checked onchange="toggleKanaNumbers()"> 番号
-                    </label>
-                    <button class="kanji-btn-trace-mode" id="btn-kana-toggle-trace" onclick="toggleKanaTraceMode()">✍ なぞり練習</button>
-                  </div>
-
-                  <!-- なぞり練習ツールバー [🗑️ 消去] [↺ 1画戻す] (なぞり時のみ表示) -->
-                  <div id="kana-trace-draw-tools" style="display:none; gap:8px; width:100%; justify-content:center;">
-                    <button onclick="clearKanaTraceCanvas()" style="background:white; border:1px solid #CBD5E1; color:#475569; padding:5px 12px; border-radius:8px; font-size:0.78rem; font-weight:700; cursor:pointer;">
-                      🗑️ 全て消去
-                    </button>
-                    <button onclick="undoKanaTraceCanvas()" style="background:white; border:1px solid #CBD5E1; color:#475569; padding:5px 12px; border-radius:8px; font-size:0.78rem; font-weight:700; cursor:pointer;">
-                      ↺ 1画戻す
-                    </button>
-                  </div>
-                </div>
-
-                <!-- 筆順コマ送り（新しく書く画＝赤色） -->
-                <div style="border-top:1px solid #E2E8F0; padding-top:10px; margin-top:2px;">
-                  <div style="font-size:0.8rem; font-weight:800; color:#475569; margin-bottom:8px; display:flex; align-items:center; gap:5px;">
-                    <span>🖌️</span> <span>筆順コマ送り（新しく書く画＝赤色）:</span>
-                  </div>
-                  <div class="kanji-step-grid" id="kana-step-grid" style="display:flex; flex-wrap:wrap; gap:6px; max-height:160px; overflow-y:auto; padding:2px; justify-content:center;"></div>
-                </div>
-
-                <!-- フォントによる形の違いガイド -->
-                <div id="kana-font-notice-box" style="width:100%;"></div>
               </div>
             </div>
-          </div>
 
-          <!-- サブモード2: かな書き取りテスト パネル -->
-          <div id="kana-panel-quiz" style="display:none;">
-            <div id="kana-quiz-container"></div>
+            <!-- サブモード2: かな書き取りテスト パネル -->
+            <div id="kana-panel-quiz" style="display:none;">
+              <div id="kana-quiz-container"></div>
+            </div>
           </div>
         </div>
-      </div>
 
-      <!-- タブ4: 練習プリントPDF -->
-      <div id="writing-tab-pdf" class="writing-tab-panel" style="display:none;">
-        <div id="kana-print-studio-container"></div>
+        <!-- タブ: 練習プリントPDF -->
+        <div id="writing-tab-pdf" class="writing-tab-panel" style="display:none;">
+          <div id="kana-print-studio-container"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -6966,15 +7349,15 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
-<script src="database/class_vocab_data.js?v=20261209_0134"></script>
-<script src="database/jlpt_vocab_all.js?v=20261209_0134" async fetchpriority="low"></script>
-<script src="database/modern_slang_data.js?v=20261209_0134"></script>
-<script src="database/dictionary_data.js?v=20261209_0134" async fetchpriority="low"></script>
-<script src="js/smart_dictionary.js?v=20261209_0134"></script>
-<script src="js/data.js?v=20261209_0134"></script>
-<script src="auth.js?v=20261209_0134"></script>
-<script src="user_progress.js?v=20261209_0134"></script>
-<script src="js/lesson_hub.js?v=20261209_0134"></script>
+<script src="database/class_vocab_data.js?v=20261209_0148"></script>
+<script src="database/jlpt_vocab_all.js?v=20261209_0148" async fetchpriority="low"></script>
+<script src="database/modern_slang_data.js?v=20261209_0148"></script>
+<script src="database/dictionary_data.js?v=20261209_0148" async fetchpriority="low"></script>
+<script src="js/smart_dictionary.js?v=20261209_0148"></script>
+<script src="js/data.js?v=20261209_0148"></script>
+<script src="auth.js?v=20261209_0148"></script>
+<script src="user_progress.js?v=20261209_0148"></script>
+<script src="js/lesson_hub.js?v=20261209_0148"></script>
 
 <script src="database/kanji_practice_sheets_data.js"></script>
 <script src="database/kanji_writing_quiz_data.js"></script>
@@ -7214,7 +7597,10 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
     try {
       if (name === 'curriculum' && typeof renderCurriculumModal === 'function') renderCurriculumModal();
       if (name === 'quizlet-homework') { window.location.href = 'index.html'; return; }
-      if (name === 'writing' && typeof switchWritingTab === 'function') switchWritingTab('kana');
+      if (name === 'writing') {
+        if (typeof showWritingHome === 'function') showWritingHome();
+        else if (typeof switchWritingTab === 'function') switchWritingTab('kana');
+      }
       if (name === 'conversation' && typeof initConversationModal === 'function') initConversationModal();
       if (name === 'keigo' && typeof initKeigoModal === 'function') initKeigoModal();
       if (name === 'mylist' && typeof renderUnifiedMylistModal === 'function') renderUnifiedMylistModal();
@@ -11432,8 +11818,46 @@ Advice: Explanation in ${targetLangName} why it is corrected.
   // ================= 4. 漢字・ライティング コントローラー =================
   let currentWritingQuizLevel = 'N1';
   let currentKanjiListLevel = 'N1';
+  let currentWritingView = 'home'; // 'home' | 'kana' | 'list' | 'quiz' | 'pdf'
+
+  const WRITING_TAB_TITLES = {
+    kana: 'ひらがな・カタカナ',
+    list: 'JLPT 漢字リスト',
+    quiz: '毎日書き取りテスト',
+    pdf:  '練習用紙プリント (PDF)'
+  };
+
+  function showWritingHome() {
+    currentWritingView = 'home';
+    const homeEl = document.getElementById('writing-home-screen');
+    const wsEl = document.getElementById('writing-workspace');
+    const backLbl = document.getElementById('writing-header-back-label');
+    const titleEl = document.getElementById('writing-header-title');
+    if (homeEl) homeEl.style.display = 'flex';
+    if (wsEl) wsEl.style.display = 'none';
+    if (backLbl) backLbl.textContent = 'ホーム';
+    if (titleEl) titleEl.textContent = 'ライティング';
+  }
+
+  function handleWritingBack() {
+    if (currentWritingView !== 'home') {
+      showWritingHome();
+    } else {
+      closeModal('writing');
+    }
+  }
 
   function switchWritingTab(tabName) {
+    currentWritingView = tabName;
+    const homeEl = document.getElementById('writing-home-screen');
+    const wsEl = document.getElementById('writing-workspace');
+    const backLbl = document.getElementById('writing-header-back-label');
+    const titleEl = document.getElementById('writing-header-title');
+    if (homeEl) homeEl.style.display = 'none';
+    if (wsEl) wsEl.style.display = 'flex';
+    if (backLbl) backLbl.textContent = 'ライティングメニュー';
+    if (titleEl) titleEl.textContent = WRITING_TAB_TITLES[tabName] || 'ライティング';
+
     ['kana', 'list', 'quiz', 'pdf'].forEach(t => {
       const btn = document.getElementById('tab-btn-writing-' + t);
       const panel = document.getElementById('writing-tab-' + t);
@@ -11469,7 +11893,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     }
   }
 
-      // ================= 5. ひらがな・カタカナ なぞり書き＆書き取りテスト エンジン =================
+  // ================= 5. ひらがな・カタカナ なぞり書き＆書き取りテスト エンジン =================
   let currentKanaType = 'hiragana';
   let currentKanaCategory = 'all';
   let currentKanaSubMode = 'trace'; // 'trace' | 'quiz'
@@ -11480,10 +11904,13 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     currentKanaType = type;
     currentKanaSubMode = mode;
 
-    document.getElementById('btn-mode-hira-trace')?.classList.toggle('active', type === 'hiragana' && mode === 'trace');
-    document.getElementById('btn-mode-hira-quiz')?.classList.toggle('active', type === 'hiragana' && mode === 'quiz');
-    document.getElementById('btn-mode-kata-trace')?.classList.toggle('active', type === 'katakana' && mode === 'trace');
-    document.getElementById('btn-mode-kata-quiz')?.classList.toggle('active', type === 'katakana' && mode === 'quiz');
+    document.getElementById('btn-kana-script-hira')?.classList.toggle('active', type === 'hiragana');
+    document.getElementById('btn-kana-script-kata')?.classList.toggle('active', type === 'katakana');
+    document.getElementById('btn-kana-submode-trace')?.classList.toggle('active', mode === 'trace');
+    document.getElementById('btn-kana-submode-quiz')?.classList.toggle('active', mode === 'quiz');
+
+    const catPills = document.getElementById('kana-category-pills');
+    if (catPills) catPills.style.display = (mode === 'trace') ? 'inline-flex' : 'none';
 
     const tracePanel = document.getElementById('kana-panel-trace');
     const quizPanel = document.getElementById('kana-panel-quiz');
@@ -11502,6 +11929,21 @@ Advice: Explanation in ${targetLangName} why it is corrected.
         KanaWritingQuiz.setType(type);
       }
     }
+  }
+
+  function stepKanaSelection(delta) {
+    const valid = KANA_ALL_DATA.filter(x => {
+      if (!x.h && !x.k) return false;
+      if (currentKanaType === 'hiragana' && x.cat === 'tokushu') return false;
+      if (currentKanaCategory !== 'all' && x.cat !== currentKanaCategory) return false;
+      return true;
+    });
+    if (!valid.length) return;
+    const curIdx = valid.findIndex(x => ((currentKanaType === 'hiragana') ? x.h : x.k) === currentSelectedKana.char);
+    const nextIdx = (curIdx === -1 ? 0 : (curIdx + delta + valid.length) % valid.length);
+    const item = valid[nextIdx];
+    const ch = (currentKanaType === 'hiragana') ? item.h : item.k;
+    selectKanaForTrace(ch, item.r, false);
   }
 
   const KANA_ALL_DATA = [
@@ -11677,6 +12119,9 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     if (btnTrace) btnTrace.classList.toggle('active', mode === 'trace');
     if (btnQuiz) btnQuiz.classList.toggle('active', mode === 'quiz');
 
+    const catPills = document.getElementById('kana-category-pills');
+    if (catPills) catPills.style.display = (mode === 'trace') ? 'inline-flex' : 'none';
+
     const pTrace = document.getElementById('kana-panel-trace');
     const pQuiz = document.getElementById('kana-panel-quiz');
     if (pTrace) pTrace.style.display = (mode === 'trace') ? 'block' : 'none';
@@ -11734,9 +12179,9 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     const escapedChar = displayChar.replace(/'/g, "\\'");
     const escapedRomaji = item.r.replace(/'/g, "\\'");
     return `
-      <div onclick="selectKanaForTrace('${escapedChar}', '${escapedRomaji}', true)" style="background:${isSelected ? '#EFF6FF' : '#FFFFFF'}; border:1.5px solid ${isSelected ? 'var(--kobe-blue)' : '#E2E8F0'}; border-radius:10px; padding:6px 2px; text-align:center; cursor:pointer; transition:all 0.15s; box-shadow:0 1px 3px rgba(0,0,0,0.02);" title="${item.r}">
-        <div style="font-size:${displayChar.length > 1 ? '1.05rem' : '1.25rem'}; font-weight:600; font-family:'Klee One', cursive, sans-serif; color:${isSelected ? 'var(--kobe-blue)' : '#1E293B'}; line-height:1.2;">${displayChar}</div>
-        <div style="font-size:0.68rem; color:#64748B; margin-top:2px;">${item.r}</div>
+      <div onclick="selectKanaForTrace('${escapedChar}', '${escapedRomaji}', true)" style="background:${isSelected ? '#EEF2F8' : '#FFFFFF'}; border:${isSelected ? '2px solid #283655' : '1px solid #D9DFEA'}; border-radius:10px; padding:7px 2px; text-align:center; cursor:pointer; transition:all 0.15s;" title="${item.r}">
+        <div style="font-size:${displayChar.length > 1 ? '1.08rem' : '1.35rem'}; font-weight:600; font-family:'Klee One', cursive, sans-serif; color:${isSelected ? '#283655' : '#1E1F26'}; line-height:1.2;">${displayChar}</div>
+        <div style="font-size:0.68rem; color:#64748B; margin-top:2px; font-weight:600;">${item.r}</div>
       </div>
     `;
   }
@@ -11762,42 +12207,30 @@ Advice: Explanation in ${targetLangName} why it is corrected.
 
       grid.innerHTML = `
         <div style="display:flex; flex-direction:column; gap:16px;">
-          <!-- 五十音 -->
           <div>
-            <div style="font-weight:800; font-size:0.86rem; color:#1E3A8A; margin-bottom:8px; display:flex; align-items:center; gap:6px;">
-              <span>五十音（46字）</span>
-            </div>
+            <div style="font-weight:800; font-size:0.84rem; color:#283655; margin-bottom:8px;">五十音（46字）</div>
             <div style="display:grid; grid-template-columns:repeat(5, 1fr); gap:6px;">
               ${seionList.map(item => renderKanaCell(item)).join('')}
             </div>
           </div>
 
-          <!-- 濁音・半濁音 -->
           <div>
-            <div style="font-weight:800; font-size:0.86rem; color:#1E3A8A; margin-bottom:8px; display:flex; align-items:center; gap:6px;">
-              <span>🔔</span> <span>濁音・半濁音（25字）</span>
-            </div>
+            <div style="font-weight:800; font-size:0.84rem; color:#283655; margin-bottom:8px;">濁音・半濁音（25字）</div>
             <div style="display:grid; grid-template-columns:repeat(5, 1fr); gap:6px;">
               ${dakuonList.map(item => renderKanaCell(item)).join('')}
             </div>
           </div>
 
-          <!-- 拗音 -->
           <div>
-            <div style="font-weight:800; font-size:0.86rem; color:#1E3A8A; margin-bottom:8px; display:flex; align-items:center; gap:6px;">
-              <span>🎋</span> <span>拗音（33字）</span>
-            </div>
+            <div style="font-weight:800; font-size:0.84rem; color:#283655; margin-bottom:8px;">拗音（33字）</div>
             <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:6px;">
               ${youonList.map(item => renderKanaCell(item)).join('')}
             </div>
           </div>
 
           ${currentKanaType === 'katakana' ? `
-            <!-- カタカナ外来語・特殊音 (1行3つ) -->
             <div>
-              <div style="font-weight:800; font-size:0.86rem; color:#1E3A8A; margin-bottom:8px; display:flex; align-items:center; gap:6px;">
-                <span>🌐</span> <span>外来語・特殊音（24字）</span>
-              </div>
+              <div style="font-weight:800; font-size:0.84rem; color:#283655; margin-bottom:8px;">外来語・特殊音（24字）</div>
               <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:6px;">
                 ${tokushuList.map(item => renderKanaCell(item)).join('')}
               </div>
@@ -11907,7 +12340,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     const stage2 = document.getElementById('kana-trace-stage-2');
 
     if (drawTools) drawTools.style.display = 'none';
-    if (btnTrace) btnTrace.textContent = '✍ なぞり練習';
+    if (btnTrace) btnTrace.textContent = 'なぞり練習';
     if (romajiEl) romajiEl.textContent = `[ ${romaji} ]`;
     if (stage1) stage1.classList.remove('tracing-on');
     if (stage2) stage2.classList.remove('tracing-on');
@@ -11992,7 +12425,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     if (!data) {
       const stage = document.getElementById('kana-trace-stage');
       if (stage) {
-        stage.innerHTML = `<div style="display:flex;align-items:center;justify-content:center;height:100%;font-size:4rem;color:#1E3A8A;font-family:'Klee One', cursive, sans-serif;">${fullChar}</div>`;
+        stage.innerHTML = `<div style="display:flex;align-items:center;justify-content:center;height:100%;font-size:4rem;color:#1E1F26;font-family:'Klee One', cursive, sans-serif;">${fullChar}</div>`;
       }
       if (strokeBadge) strokeBadge.textContent = '1画';
       return;
@@ -12443,25 +12876,25 @@ Advice: Explanation in ${targetLangName} why it is corrected.
           <div style="background:white; border:1.5px solid var(--border-soft); border-radius:16px; padding:20px; box-shadow:0 2px 10px rgba(0,0,0,0.03);">
             <!-- Top info bar: Question number & Score -->
             <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; flex-wrap:wrap; gap:8px;">
-              <div style="font-size:0.92rem; font-weight:800; color:#1E3A8A; display:flex; align-items:center; gap:8px;">
-                <span style="background:#EFF6FF; color:#1D4ED8; padding:2px 8px; border-radius:6px; font-size:0.8rem; border:1px solid #BFDBFE;">Question ${this.currentIndex + 1} / ${this.questions.length}</span>
+              <div style="font-size:0.9rem; font-weight:800; color:#1E1F26; display:flex; align-items:center; gap:8px;">
+                <span style="background:#EEF2F8; color:#283655; padding:2px 9px; border-radius:6px; font-size:0.8rem; border:1px solid #D9DFEA;">Question ${this.currentIndex + 1} / ${this.questions.length}</span>
                 <span>Write in 【${typeLabelEn}】</span>
               </div>
               <div style="display:flex; align-items:center; gap:8px; font-size:0.82rem; font-weight:800;">
-                <span style="color:#16A34A; background:#DCFCE7; padding:2px 8px; border-radius:6px;">⭕ ${correctCount}</span>
-                <span style="color:#DC2626; background:#FEE2E2; padding:2px 8px; border-radius:6px;">❌ ${wrongCount}</span>
+                <span style="color:#283655; background:#EEF2F8; padding:2px 8px; border-radius:6px;">⭕ ${correctCount}</span>
+                <span style="color:#E11D48; background:#FFF1F3; padding:2px 8px; border-radius:6px;">❌ ${wrongCount}</span>
               </div>
             </div>
 
             <!-- Question Prompt Box: Romaji and Listen Button -->
-            <div style="background:#EFF6FF; border:1.5px solid #BFDBFE; border-radius:14px; padding:16px 20px; display:flex; align-items:center; justify-content:space-between; margin-bottom:16px;">
+            <div style="background:#F8FAFC; border:1.5px solid #D9DFEA; border-radius:12px; padding:14px 18px; display:flex; align-items:center; justify-content:space-between; margin-bottom:16px;">
               <div>
-                <div style="font-size:0.78rem; font-weight:800; color:#1E40AF; margin-bottom:2px;">Pronunciation / Romaji:</div>
-                <div style="font-size:2rem; font-weight:900; color:#1D4ED8; font-family:'Courier New', monospace; letter-spacing:1px;">
+                <div style="font-size:0.76rem; font-weight:800; color:#52627A; margin-bottom:2px;">Pronunciation / Romaji:</div>
+                <div style="font-size:2rem; font-weight:900; color:#283655; font-family:'Courier New', monospace; letter-spacing:1px;">
                   [ ${q.romaji} ]
                 </div>
               </div>
-              <button onclick="playGoogleTTS('${q.char}')" title="Listen to pronunciation" style="background:white; border:1.5px solid #93C5FD; color:#1D4ED8; padding:8px 16px; border-radius:10px; font-size:0.95rem; font-weight:800; cursor:pointer; display:inline-flex; align-items:center; gap:6px; box-shadow:0 2px 4px rgba(0,0,0,0.05);" onmouseover="this.style.background='#DBEAFE'" onmouseout="this.style.background='white'">
+              <button onclick="playGoogleTTS('${q.char}')" title="Listen to pronunciation" style="background:#FFFFFF; border:1.5px solid #D9DFEA; color:#283655; padding:8px 16px; border-radius:10px; font-size:0.9rem; font-weight:800; cursor:pointer; display:inline-flex; align-items:center; gap:6px;">
                 🔊 Listen
               </button>
             </div>
@@ -12475,12 +12908,12 @@ Advice: Explanation in ${targetLangName} why it is corrected.
             <div style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap; margin-bottom:12px;">
               ${[...q.char].map((sub, boxIdx) => `
                 <div style="display:flex; flex-direction:column; align-items:center; gap:4px;">
-                  ${q.char.length > 1 ? `<div style="font-size:0.75rem; font-weight:800; color:#475569; background:#F1F5F9; padding:2px 10px; border-radius:8px; border:1px solid #CBD5E1;">${boxIdx + 1}文字目 (Box ${boxIdx + 1})</div>` : ''}
-                  <div style="width:200px; height:200px; border:2px solid #94A3B8; border-radius:12px; background:white; position:relative; overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,0.04);">
+                  ${q.char.length > 1 ? `<div style="font-size:0.75rem; font-weight:800; color:#52627A; background:#EEF2F8; padding:2px 10px; border-radius:8px; border:1px solid #D9DFEA;">${boxIdx + 1}文字目 (Box ${boxIdx + 1})</div>` : ''}
+                  <div style="width:200px; height:200px; border:2px solid #94A3B8; border-radius:12px; background:white; position:relative; overflow:hidden; box-shadow:0 2px 8px rgba(30,31,38,0.04);">
                     <!-- Guidelines -->
                     <div style="position:absolute; inset:0; pointer-events:none;">
-                      <div style="position:absolute; top:50%; left:0; right:0; height:1px; border-top:1px dashed #BAE6FD;"></div>
-                      <div style="position:absolute; left:50%; top:0; bottom:0; width:1px; border-left:1px dashed #BAE6FD;"></div>
+                      <div style="position:absolute; top:50%; left:0; right:0; height:1px; border-top:1px dashed #CBD5E1;"></div>
+                      <div style="position:absolute; left:50%; top:0; bottom:0; width:1px; border-left:1px dashed #CBD5E1;"></div>
                     </div>
                     <!-- Interactive Drawing Canvas -->
                     <canvas id="kana-quiz-canvas-${boxIdx}" style="position:absolute; inset:0; width:100%; height:100%; touch-action:none; cursor:crosshair; z-index:2;"></canvas>
@@ -12507,13 +12940,13 @@ Advice: Explanation in ${targetLangName} why it is corrected.
 
             <!-- Answer Expansion Panel with Automatic Stroke Order Animation -->
             ${this.isAnswerRevealed ? `
-              <div style="background:#F0FDF4; border:2px solid #86EFAC; border-radius:16px; padding:18px 20px; margin-top:16px; animation:fadeIn 0.2s ease;">
+              <div style="background:#F8FAFC; border:1.5px solid #C5D2E4; border-radius:14px; padding:18px 20px; margin-top:16px; animation:fadeIn 0.2s ease;">
                 <!-- Header with Character & Audio -->
-                <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:12px; border-bottom:1px solid #BBF7D0; padding-bottom:10px;">
+                <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:12px; border-bottom:1px solid #D9DFEA; padding-bottom:10px;">
                   <div style="display:flex; align-items:center; gap:10px;">
-                    <span style="font-size:1.8rem; font-weight:600; color:#15803D; font-family:'Klee One', cursive, sans-serif; line-height:1;">${q.char}</span>
-                    <span style="font-size:1.05rem; font-weight:700; color:#166534;">[ ${q.romaji} ]</span>
-                    <button onclick="playGoogleTTS('${q.char}')" title="Listen" style="background:white; border:1px solid #86EFAC; border-radius:8px; font-size:0.95rem; cursor:pointer; padding:3px 10px; color:#15803D;">
+                    <span style="font-size:1.8rem; font-weight:600; color:#1E1F26; font-family:'Klee One', cursive, sans-serif; line-height:1;">${q.char}</span>
+                    <span style="font-size:1.05rem; font-weight:700; color:#283655;">[ ${q.romaji} ]</span>
+                    <button onclick="playGoogleTTS('${q.char}')" title="Listen" style="background:white; border:1px solid #D9DFEA; border-radius:8px; font-size:0.95rem; cursor:pointer; padding:3px 10px; color:#283655;">
                       🔊
                     </button>
                   </div>
@@ -12524,24 +12957,25 @@ Advice: Explanation in ${targetLangName} why it is corrected.
 
                 <!-- Animated Stroke Order Tianzige Stage (1 or 2 boxes side-by-side) -->
                 <div style="display:flex; flex-direction:column; align-items:center; gap:10px; margin: 12px 0 16px;">
-                  <div style="font-size:0.85rem; font-weight:800; color:#15803D; display:flex; align-items:center; gap:6px;">
-                    <span>🖌️</span> <span>Stroke Order Animation (書き順)</span>
+                  <div style="font-size:0.84rem; font-weight:800; color:#283655; display:flex; align-items:center; gap:6px;">
+                    <span>書き順アニメーション</span>
+                    <span style="font-size:0.75rem; color:#E11D48;">● 書いている画</span>
                   </div>
                   <div style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap;">
                     ${[...q.char].map((sub, boxIdx) => `
                       <div style="display:flex; flex-direction:column; align-items:center; gap:4px;">
-                        ${q.char.length > 1 ? `<div style="font-size:0.75rem; font-weight:800; color:#15803D;">${boxIdx + 1}: ${sub}</div>` : ''}
-                        <div class="kanji-stage-box" id="kana-quiz-answer-stage-${boxIdx}" style="width:185px; height:185px; border:2px solid #86EFAC; border-radius:12px; background:white; position:relative; overflow:hidden; box-shadow:0 3px 10px rgba(0,0,0,0.06);">
+                        ${q.char.length > 1 ? `<div style="font-size:0.75rem; font-weight:800; color:#283655;">${boxIdx + 1}: ${sub}</div>` : ''}
+                        <div class="kanji-stage-box" id="kana-quiz-answer-stage-${boxIdx}" style="width:185px; height:185px; border:2px solid #94A3B8; border-radius:12px; background:white; position:relative; overflow:hidden; box-shadow:0 3px 10px rgba(30,31,38,0.06);">
                           <!-- Guidelines -->
                           <div style="position:absolute; inset:0; pointer-events:none;">
-                            <div style="position:absolute; top:50%; left:0; right:0; height:1px; border-top:1px dashed #BAE6FD;"></div>
-                            <div style="position:absolute; left:50%; top:0; bottom:0; width:1px; border-left:1px dashed #BAE6FD;"></div>
+                            <div style="position:absolute; top:50%; left:0; right:0; height:1px; border-top:1px dashed #CBD5E1;"></div>
+                            <div style="position:absolute; left:50%; top:0; bottom:0; width:1px; border-left:1px dashed #CBD5E1;"></div>
                           </div>
                         </div>
                       </div>
                     `).join('')}
                   </div>
-                  <button onclick="KanaWritingQuiz.replayAnswerAnimation()" style="background:white; border:1.5px solid #86EFAC; color:#15803D; padding:6px 16px; border-radius:8px; font-weight:800; font-size:0.84rem; cursor:pointer; display:inline-flex; align-items:center; gap:4px; box-shadow:0 1px 3px rgba(0,0,0,0.04);" title="Replay stroke order animation">
+                  <button onclick="KanaWritingQuiz.replayAnswerAnimation()" style="background:#283655; border:none; color:#FFFFFF; padding:6px 16px; border-radius:8px; font-weight:800; font-size:0.84rem; cursor:pointer; display:inline-flex; align-items:center; gap:4px;" title="Replay stroke order animation">
                     ▶ Replay
                   </button>
                 </div>

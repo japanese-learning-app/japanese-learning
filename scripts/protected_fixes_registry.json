@@ -1,7 +1,7 @@
 {
   "version": "2026-12-09",
-  "min_protected_fixes": 96,
-  "min_regression_checks": 109,
+  "min_protected_fixes": 97,
+  "min_regression_checks": 110,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -580,6 +580,12 @@
       "category": "全78レッスンテキストのListenボタンをS2丸型スピーカーSVG化＆図解「? ですか？」重複解消・全72課のレッスン固有図解再構築",
       "requirement": "①Pre-Stage〜Stage14全78レッスンHTMLにおいて、全音声再生ボタン（例文・ドリル・ペルソナ質問・宿題音読）の『Listen』文字ボタンをS2デザイン（正円36×36px・淡い水色パステル#E4F4F9・枠#9CD8E2・スピーカー線アイコンSVG#006897・再生中#006897塗り＋白アイコン＋音波パルスアニメ .audio-btn.spk-icon-btn）へ統一すること（表示/非表示トグルのテキスト.audio-btnは維持）。②Stage1-Lesson1の『? ですか？』の？重複を『ですか？』へ修正すること。③Pre-Stage(3課)およびStage2〜Stage14(69課)の計72レッスンに残存していたStage1-Lesson1コピペ図解（わたしは会社員）を完全排除し、各レッスン自身の3文型＋具体例文による固有ビジュアル図解(.vd-three-col / .vd-zone)へ置き換えること",
       "automated_check": "verify_all_regressions.py:G80"
+    },
+    {
+      "id": "FIX-097",
+      "category": "ライティングスタジオ全面リニューアル（案4 4大ボタンホーム→PC左ナビ/スマホ全画面・Theme A濃紺×墨・アニメ②濃紺×ローズ・ふりがなボタン＆英語表記撤去・「あ」アイコン・Klee One維持・JLPT左からN1〜N5・PDF文字拡大＆五十音なぞり＋空欄2枚組対応）",
+      "requirement": "①app.html(+public/+📱_日本語学習アプリ.html)の#modal-writingを案4（開くと余計な見出しなしの4大ボタンホーム#writing-home-screen→入るとPC左サイドバー.writing-sidebar/スマホ全画面＋なぞりキャンバス最上部）＆Theme A(#283655濃紺ヘッダー/#F4F6FA背景/#1E1F26墨文字)へ刷新し、ひらがなアイコンを『あ』(.writing-home-icon-kana)、ヘッダーを『ライティング』のみ（英語・ふりがなボタン完全撤去）とすること。②js/kanji_engine.js(+public/)の書き順アニメーションをパターン②（描いている画＝ローズ#E11D48→完了画＝濃紺#283655・番号#43587D・補助線#CBD5E1）へ刷新し、ふりがなボタン撤去＆JLPTを左からN1〜N5順で維持すること。③js/kana_print_sheet_engine.js(+public/)をTheme A枠線・Klee One手書きフォント維持・文字サイズ拡大(.kana-glyph-single 56px/20.5mm)・五十音『なぞり＋空欄（2枚組：あ〜な行/は〜わ行）』標準対応＆1枚一覧切替に刷新すること",
+      "automated_check": "verify_all_regressions.py:G81"
     }
   ]
 }

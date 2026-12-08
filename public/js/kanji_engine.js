@@ -48,7 +48,7 @@
   }
 
   function makeTianGridGuidelines(size) {
-    const g = svgEl("g", { "stroke": "#BAE6FD", "stroke-width": "1", "stroke-dasharray": "4 4" });
+    const g = svgEl("g", { "stroke": "#CBD5E1", "stroke-width": "1", "stroke-dasharray": "4 4" });
     g.appendChild(svgEl("line", { x1: size / 2, y1: 2, x2: size / 2, y2: size - 2 }));
     g.appendChild(svgEl("line", { x1: 2, y1: size / 2, x2: size - 2, y2: size / 2 }));
     return g;
@@ -431,9 +431,9 @@
               <div style="display:flex; flex-direction:column; gap:2px;">
                 <div style="display:flex; align-items:center; gap:6px;">
                   <span class="kanji-stroke-badge">${strokesCount}画</span>
-                  <span style="background:#EFF6FF; color:#1D4ED8; font-weight:800; font-size:0.75rem; padding:2px 8px; border-radius:6px; border:1px solid #BFDBFE;">${lvlBadge}</span>
+                  <span style="background:#EEF2F8; color:#283655; font-weight:800; font-size:0.75rem; padding:2px 8px; border-radius:6px; border:1px solid #D9DFEA;">${lvlBadge}</span>
                 </div>
-                <div style="font-size:0.78rem; color:#64748B; max-width:260px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${meanStr}</div>
+                <div style="font-size:0.78rem; color:#52627A; max-width:260px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${meanStr}</div>
               </div>
             </div>
             <button class="kanji-modal-close-btn" onclick="KanjiEngine.closeStrokeModal()">✕</button>
@@ -442,16 +442,16 @@
           <div class="kanji-modal-body" style="padding:16px 20px 24px; display:flex; flex-direction:column; gap:16px;">
             ${kObj.dailyQuizRef ? `
               <!-- 毎日漢字書き取りテストとの連動案内バナー -->
-              <div style="background:#EFF6FF; border:1.5px solid #93C5FD; border-radius:12px; padding:10px 14px; display:flex; align-items:center; justify-content:space-between; gap:10px; box-shadow:0 1px 3px rgba(0,0,0,0.03);">
-                <div style="font-size:0.82rem; color:#1E40AF;">
-                  <span style="font-weight:800; background:#DBEAFE; color:#1D4ED8; padding:2px 7px; border-radius:5px; margin-right:4px;">📝 テスト連動</span>
-                  毎日漢字書き取りテストで出題中！
-                  <div style="font-size:0.75rem; color:#475569; margin-top:2px;">
-                    出題単語: <span style="font-weight:700; color:#0F172A;">${kObj.dailyQuizRef.word}</span> （${kObj.dailyQuizRef.reading}）
+              <div style="background:#EEF2F8; border:1.5px solid #C5D2E4; border-radius:12px; padding:10px 14px; display:flex; align-items:center; justify-content:space-between; gap:10px;">
+                <div style="font-size:0.82rem; color:#283655;">
+                  <span style="font-weight:800; background:#283655; color:#FFFFFF; padding:2px 7px; border-radius:5px; margin-right:4px;">テスト連動</span>
+                  毎日漢字書き取りテストで出題中
+                  <div style="font-size:0.75rem; color:#52627A; margin-top:2px;">
+                    出題単語: <span style="font-weight:700; color:#1E1F26;">${kObj.dailyQuizRef.word}</span> （${kObj.dailyQuizRef.reading}）
                   </div>
                 </div>
-                <button onclick="KanjiEngine.goToDailyQuiz('${kObj.dailyQuizRef.level}', ${kObj.dailyQuizRef.day}, ${kObj.dailyQuizRef.qIndex})" style="background:#1D4ED8; color:white; border:none; border-radius:8px; padding:7px 12px; font-weight:800; font-size:0.78rem; cursor:pointer; white-space:nowrap; box-shadow:0 2px 4px rgba(29,78,216,0.25);">
-                  書き取りテストへ ▶
+                <button onclick="KanjiEngine.goToDailyQuiz('${kObj.dailyQuizRef.level}', ${kObj.dailyQuizRef.day}, ${kObj.dailyQuizRef.qIndex})" style="background:#283655; color:white; border:none; border-radius:8px; padding:7px 12px; font-weight:800; font-size:0.78rem; cursor:pointer; white-space:nowrap;">
+                  テストへ ▶
                 </button>
               </div>
             ` : ''}
@@ -463,20 +463,21 @@
               <!-- コントロールバー -->
               <div class="kanji-controls-bar">
                 <button class="kanji-play-btn" onclick="KanjiEngine.replayAnimation('${char}')">▶ もういちど</button>
-                <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer; font-size:0.82rem; color:#475569; font-weight:700;">
+                <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer; font-size:0.82rem; color:#52627A; font-weight:700;">
                   <input type="checkbox" id="kanji-slow-toggle" onchange="KanjiEngine.replayAnimation('${char}')"> ゆっくり
                 </label>
-                <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer; font-size:0.82rem; color:#475569; font-weight:700;">
+                <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer; font-size:0.82rem; color:#52627A; font-weight:700;">
                   <input type="checkbox" id="kanji-numbers-toggle" checked onchange="KanjiEngine.toggleNumbers()"> 番号
                 </label>
-                <button class="kanji-btn-trace-mode" id="btn-toggle-trace" onclick="KanjiEngine.toggleTrace('${char}')">✍ なぞり練習</button>
+                <button class="kanji-btn-trace-mode" id="btn-toggle-trace" onclick="KanjiEngine.toggleTrace('${char}')">なぞり練習</button>
               </div>
             </div>
 
-            <!-- 1画ごとのコマ送りグリッド (新画赤色ハイライト) -->
+            <!-- 1画ごとのコマ送りグリッド (新画ローズ #E11D48 × 既出濃紺 #283655) -->
             <div>
-              <div style="font-size:0.78rem; font-weight:700; color:#64748B; margin-bottom:6px; display:flex; align-items:center; gap:4px;">
-                <span>🖌️</span> <span>筆順コマ送り（新しく書く画＝赤色）:</span>
+              <div style="font-size:0.78rem; font-weight:800; color:#52627A; margin-bottom:6px; display:flex; align-items:center; gap:6px;">
+                <span>筆順ステップ</span>
+                <span style="color:#E11D48;">● 新しく書く画</span>
               </div>
               <div class="kanji-step-grid" id="kanji-modal-step-grid"></div>
             </div>
@@ -485,11 +486,11 @@
             <div class="kanji-detail-info-strip">
               <div class="kanji-detail-row">
                 <span class="kanji-detail-label on">音読み</span>
-                <span class="kanji-detail-value" style="color:#DC2626;">${onStr}</span>
+                <span class="kanji-detail-value" style="color:#9F1239;">${onStr}</span>
               </div>
               <div class="kanji-detail-row">
                 <span class="kanji-detail-label kun">訓読み</span>
-                <span class="kanji-detail-value" style="color:#2563EB;">${kunStr}</span>
+                <span class="kanji-detail-value" style="color:#283655;">${kunStr}</span>
               </div>
               <div class="kanji-detail-row">
                 <span class="kanji-detail-label mean">英語の意味</span>
@@ -500,14 +501,8 @@
             <!-- レベルに合わせた例文セクション -->
             <div class="kanji-examples-section">
               <div class="kanji-examples-header">
-                <span style="display:flex; align-items:center; gap:8px;">
-                  <span>📖</span> <span>【${lvl}】の言葉・使い方例文</span>
-                  <button type="button" class="furigana-toggle-btn ${typeof isFuriganaEnabled !== 'undefined' && isFuriganaEnabled ? 'active' : ''}" onclick="toggleFurigana()" style="padding:2px 8px; font-size:0.72rem; border-radius:6px; display:inline-flex; align-items:center; gap:4px; cursor:pointer;" title="ふりがなの表示/非表示を切り替え">
-                    <span class="furigana-status-dot"></span>
-                    <span class="furigana-btn-text">${typeof isFuriganaEnabled !== 'undefined' && isFuriganaEnabled ? 'ふりがな ON' : 'ふりがな OFF'}</span>
-                  </button>
-                </span>
-                <span style="font-size:0.75rem; font-weight:700; color:#0284C7;">${examples.length}件</span>
+                <span>【${lvl}】の言葉・使い方例文</span>
+                <span style="font-size:0.75rem; font-weight:700; color:#52627A;">${examples.length}件</span>
               </div>
               ${examples.map(ex => {
                 const plainJa = (ex.ja || "")
@@ -547,7 +542,7 @@
         this.renderStepGrid(data);
       } else {
         const stage = document.getElementById('kanji-modal-stage');
-        if (stage) stage.innerHTML = `<div style="display:flex;align-items:center;justify-content:center;height:100%;font-size:3.5rem;color:#1E3A8A;font-family:serif;">${char}</div>`;
+        if (stage) stage.innerHTML = `<div style="display:flex;align-items:center;justify-content:center;height:100%;font-size:3.5rem;color:#1E1F26;font-family:'Klee One', serif;">${char}</div>`;
       }
     },
 
@@ -580,7 +575,7 @@
 
       if (isTracing) {
         stage.classList.remove('tracing-on');
-        if (btn && stageId !== 'kana-trace-stage-2') btn.textContent = "✍ なぞり練習";
+        if (btn && stageId !== 'kana-trace-stage-2') btn.textContent = "なぞり練習";
         if (tools && stageId !== 'kana-trace-stage-2') tools.style.display = 'none';
         this.renderStage(data, stageId, isKanaStudio ? 'kana-slow-toggle' : 'kanji-slow-toggle', isKanaStudio ? 'kana-numbers-toggle' : 'kanji-numbers-toggle');
       } else {
@@ -627,7 +622,7 @@
       ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
-      ctx.strokeStyle = '#0F172A';
+      ctx.strokeStyle = '#1E1F26';
       ctx.lineWidth = 6;
 
       canvas._history = [];
@@ -679,7 +674,7 @@
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
-        ctx.strokeStyle = '#0F172A';
+        ctx.strokeStyle = '#1E1F26';
         ctx.lineWidth = 6;
         canvas._history.forEach(stroke => {
           if (stroke.length === 0) return;
@@ -707,13 +702,26 @@
       svg.appendChild(makeTianGridGuidelines(size));
 
       const strokeW = getInkWidth(data.strokesCount);
-      const pathNodes = [];
+      // アニメーション②: うすい下敷きガイド(#E2E8F0)の上に、いま書く画＝ローズ(#E11D48) → 完了画＝濃紺(#283655)
+      const ghostG = svgEl("g", { opacity: "1" });
+      data.paths.forEach((d) => {
+        ghostG.appendChild(svgEl("path", {
+          d: d,
+          fill: "none",
+          stroke: "#E2E8F0",
+          "stroke-width": strokeW,
+          "stroke-linecap": "round",
+          "stroke-linejoin": "round"
+        }));
+      });
+      svg.appendChild(ghostG);
 
+      const pathNodes = [];
       data.paths.forEach((d) => {
         const p = svgEl("path", {
           d: d,
           fill: "none",
-          stroke: "#2563EB",
+          stroke: "#E11D48",
           "stroke-width": strokeW,
           "stroke-linecap": "round",
           "stroke-linejoin": "round"
@@ -727,11 +735,11 @@
         data.nums.forEach(([x, y], i) => {
           const t = svgEl("text", {
             x: x, y: y,
-            fill: "#1E40AF",
+            fill: "#43587D",
             "font-size": "9",
             "font-weight": "bold",
             "font-family": "sans-serif",
-            opacity: "0.85"
+            opacity: "0.9"
           });
           t.textContent = i + 1;
           numG.appendChild(t);
@@ -753,6 +761,7 @@
         const l = p.getTotalLength();
         p.style.strokeDasharray = l;
         p.style.strokeDashoffset = l;
+        p.setAttribute("stroke", "#E11D48");
         return l;
       });
 
@@ -766,12 +775,14 @@
 
         const curPath = paths[currentIdx];
         const curLen = lengths[currentIdx];
+        curPath.setAttribute("stroke", "#E11D48");
         curPath.style.strokeDashoffset = curLen * (1 - progress);
 
         if (progress < 1) {
           this.currentAnimTimers[stageId] = requestAnimationFrame(step);
         } else {
           curPath.style.strokeDashoffset = 0;
+          curPath.setAttribute("stroke", "#283655");
           currentIdx++;
           if (currentIdx < paths.length) {
             startTime = null;
@@ -808,7 +819,7 @@
           svg.appendChild(svgEl("path", {
             d: data.paths[i],
             fill: "none",
-            stroke: isLatest ? "#DC2626" : "#475569",
+            stroke: isLatest ? "#E11D48" : "#283655",
             "stroke-width": isLatest ? strokeW * 1.15 : strokeW,
             "stroke-linecap": "round",
             "stroke-linejoin": "round"
@@ -952,10 +963,10 @@
           <!-- 右側メインクイズエリア -->
           <div class="mainichi-quiz-main">
             <!-- 10問クイックジャンプバー -->
-            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:12px; background:#F8FAFC; padding:8px 14px; border-radius:12px; border:1px solid #E2E8F0;">
+            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:12px; background:#FFFFFF; padding:9px 14px; border-radius:12px; border:1px solid #D9DFEA;">
               <div style="display:flex; align-items:center; gap:8px;">
-                <span style="font-weight:800; font-size:0.95rem; color:#1E3A8A;">【${this.currentLevel}】Day ${this.currentDay}</span>
-                <span style="font-size:0.8rem; color:#64748B;">全${questions.length}問</span>
+                <span style="font-weight:800; font-size:0.94rem; color:#283655;">【${this.currentLevel}】Day ${this.currentDay}</span>
+                <span style="font-size:0.8rem; color:#52627A;">全${questions.length}問</span>
               </div>
               <div class="mainichi-q-pills">
                 ${questions.map((_, i) => `
@@ -966,22 +977,16 @@
               </div>
             </div>
 
-            <!-- 写真完全一致のクイズカード (media_1789917012981.png) -->
+            <!-- クイズカード (Theme A) -->
             <div class="mainichi-quiz-card" style="margin:0; max-width:100%;">
-              <!-- 写真上部のお知らせバナー -->
-              <div class="quiz-notice-banner">
-                <span class="quiz-notice-badge">NEW</span>
-                <span>🔖 を押すと問題をマイリストに保存できるようになりました</span>
-              </div>
-
-              <!-- 問題行: 1. 敵をアザムく作戦だ。 + 🔊 + 🔖 -->
+              <!-- 問題行 -->
               <div class="mainichi-question-row">
                 <div class="mainichi-sentence">
-                  <span style="font-weight:800; color:#1E3A8A; margin-right:4px;">${this.currentIndexInDay + 1}.</span>
+                  <span style="font-weight:800; color:#283655; margin-right:4px;">${this.currentIndexInDay + 1}.</span>
                   <span>${sentenceHtml}</span>
                 </div>
                 <div style="display:flex; align-items:center; gap:8px;">
-                  <button onclick="playGoogleTTS('${cleanSent.replace(/'/g, "\\'")}')" title="Google音声で問題文を聞く" style="background:#EFF6FF; border:1px solid #BFDBFE; border-radius:8px; font-size:1.05rem; cursor:pointer; padding:3px 8px; color:#1D4ED8; display:inline-flex; align-items:center;" onmouseover="this.style.background='#DBEAFE'" onmouseout="this.style.background='#EFF6FF'">
+                  <button onclick="playGoogleTTS('${cleanSent.replace(/'/g, "\\'")}')" title="Google音声で問題文を聞く" style="background:#EEF2F8; border:1px solid #D9DFEA; border-radius:8px; font-size:1rem; cursor:pointer; padding:4px 9px; color:#283655; display:inline-flex; align-items:center;">
                     🔊
                   </button>
                   <button class="mainichi-bookmark-btn" id="btn-quiz-bookmark" onclick="MainichiKanjiQuiz.toggleBookmark()" title="マイリストに保存">
@@ -990,24 +995,24 @@
                 </div>
               </div>
 
-              <!-- 丸っこいグレーの「解答」ボタン (写真完全一致) -->
+              <!-- 解答ボタン -->
               <button class="mainichi-btn-answer" id="mainichi-btn-answer" onclick="MainichiKanjiQuiz.toggleAnswer()">
-                解答
+                解答を見る
               </button>
 
-              <!-- 白紙の手書きキャンバス枠 (写真中央) -->
+              <!-- 白紙の手書きキャンバス枠 -->
               <div class="mainichi-canvas-frame">
                 <canvas class="mainichi-canvas" id="mainichi-writing-canvas"></canvas>
               </div>
 
-              <!-- キャンバス下ツールバー [✕] [↺] [^ 閉じる] (写真完全一致) -->
+              <!-- キャンバス下ツールバー -->
               <div class="mainichi-canvas-toolbar">
                 <div class="mainichi-tools-left">
                   <button class="mainichi-square-btn" title="全て消去" onclick="MainichiKanjiQuiz.clearCanvas()">✕</button>
                   <button class="mainichi-square-btn" title="1画戻す" onclick="MainichiKanjiQuiz.undoCanvas()">↺</button>
                   <button class="mainichi-pill-close-btn" onclick="MainichiKanjiQuiz.hideAnswer()">＾ 閉じる</button>
                 </div>
-                <div style="font-size:0.84rem; font-weight:700; color:#64748B;">
+                <div style="font-size:0.84rem; font-weight:700; color:#52627A;">
                   第 ${this.currentIndexInDay + 1} / ${questions.length} 問
                 </div>
               </div>
@@ -1018,57 +1023,51 @@
                   ◀ 前の問題
                 </button>
                 <button class="mainichi-nav-btn" onclick="MainichiKanjiQuiz.next()">
-                  ${isLastQInDay ? (isLastDay ? '全問達成！🎉' : '次のDay (' + (this.currentDay + 1) + ') へ ▶') : '次の問題 ▶'}
+                  ${isLastQInDay ? (isLastDay ? '全問達成！' : '次のDay (' + (this.currentDay + 1) + ') へ ▶') : '次の問題 ▶'}
                 </button>
               </div>
 
-              <!-- 解答展開パネル (「解答」ボタンを押して自分で開く) -->
+              <!-- 解答展開パネル -->
               <div class="mainichi-answer-panel" id="mainichi-answer-panel" style="margin-top:16px; margin-bottom:0;">
                 <div class="mainichi-answer-head">
                   <div style="display:flex; align-items:center; gap:8px;">
                     <span class="mainichi-ans-kanji">${q.kanji}</span>
                     <span class="mainichi-ans-reading">（${q.reading}）</span>
-                    <button onclick="playGoogleTTS('${cleanWord.replace(/'/g, "\\'")}')" title="単語の音声を聞く" style="background:#EFF6FF; border:1px solid #BFDBFE; border-radius:6px; font-size:0.95rem; cursor:pointer; padding:2px 7px; color:#1D4ED8;">
+                    <button onclick="playGoogleTTS('${cleanWord.replace(/'/g, "\\'")}')" title="単語の音声を聞く" style="background:#EEF2F8; border:1px solid #D9DFEA; border-radius:6px; font-size:0.95rem; cursor:pointer; padding:2px 8px; color:#283655;">
                       🔊
                     </button>
                   </div>
                   <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                     <button class="mainichi-stroke-modal-btn" onclick="KanjiEngine.openStrokeModal('${q.kanji[0]}')">
-                      🔍 筆順・書き順を見る
+                      筆順・書き順を見る
                     </button>
-                    <button class="mainichi-stroke-modal-btn" style="background:#F0FDF4; border-color:#86EFAC; color:#166534;" onclick="KanjiEngine.goToKanjiList('${q.kanji[0]}', '${this.currentLevel}')">
-                      📚 JLPT漢字リストで確認
+                    <button class="mainichi-stroke-modal-btn" onclick="KanjiEngine.goToKanjiList('${q.kanji[0]}', '${this.currentLevel}')">
+                      JLPT漢字リストで確認
                     </button>
                   </div>
                 </div>
                 <div class="mainichi-ans-expl">${q.explanation || ''}</div>
 
-                <!-- 例文（ふりがな付き） ＆ その日本語訳 (ユーザー要望反映) -->
-                <div class="mainichi-example-card" style="background:#FFFFFF; border:1.5px solid #BAE6FD; border-radius:12px; padding:12px 16px; margin:12px 0 14px; box-shadow:0 1px 4px rgba(0,0,0,0.03);">
-                  <div style="font-size:0.8rem; font-weight:800; color:#0284C7; margin-bottom:6px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
-                    <div style="display:flex; align-items:center; gap:8px;">
-                      <span>📖 例文</span>
-                      <button type="button" class="furigana-toggle-btn ${typeof isFuriganaEnabled !== 'undefined' && isFuriganaEnabled ? 'active' : ''}" onclick="toggleFurigana()" style="padding:2px 8px; font-size:0.75rem; border-radius:6px; display:inline-flex; align-items:center; gap:4px; cursor:pointer;" title="ふりがな（ルビ）の表示・非表示を切り替え">
-                        <span class="furigana-status-dot"></span>
-                        <span class="furigana-btn-text">${typeof isFuriganaEnabled !== 'undefined' && isFuriganaEnabled ? 'ふりがな ON' : 'ふりがな OFF'}</span>
-                      </button>
-                    </div>
-                    <button onclick="playGoogleTTS('${(q.fullSentence || cleanSent).replace(/'/g, "\\'")}')" title="例文の音声を再生" style="background:#EFF6FF; border:1px solid #BFDBFE; border-radius:6px; font-size:0.84rem; padding:2px 8px; color:#1D4ED8; cursor:pointer;">
+                <!-- 例文（ふりがな付き） -->
+                <div class="mainichi-example-card" style="background:#FFFFFF; border:1px solid #D9DFEA; border-radius:10px; padding:12px 14px; margin:12px 0 14px;">
+                  <div style="font-size:0.8rem; font-weight:800; color:#283655; margin-bottom:6px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+                    <span>例文</span>
+                    <button onclick="playGoogleTTS('${(q.fullSentence || cleanSent).replace(/'/g, "\\'")}')" title="例文の音声を再生" style="background:#EEF2F8; border:1px solid #D9DFEA; border-radius:6px; font-size:0.82rem; padding:2px 9px; color:#283655; font-weight:700; cursor:pointer;">
                       🔊 例文を聞く
                     </button>
                   </div>
-                  <div style="font-size:1.15rem; font-weight:600; color:#0F172A; line-height:2.0; margin-bottom:6px;">
+                  <div style="font-size:1.12rem; font-weight:600; color:#1E1F26; line-height:2.0; margin-bottom:6px;">
                     ${q.rubySentence || q.fullSentence || cleanSent}
                   </div>
                   ${q.translation ? `
-                    <div style="font-size:0.88rem; color:#475569; border-top:1px dashed #E2E8F0; padding-top:6px; margin-top:4px;">
-                      <span style="font-weight:700; color:#64748B;">訳:</span> ${q.translation}
+                    <div style="font-size:0.86rem; color:#52627A; border-top:1px dashed #D9DFEA; padding-top:6px; margin-top:4px;">
+                      <span style="font-weight:700; color:#52627A;">訳:</span> ${q.translation}
                     </div>
                   ` : ''}
                 </div>
 
                 <div class="mainichi-self-check-bar">
-                  <button class="btn-check-ok" onclick="MainichiKanjiQuiz.mark(true)">⭕ 正解した！</button>
+                  <button class="btn-check-ok" onclick="MainichiKanjiQuiz.mark(true)">⭕ 正解した</button>
                   <button class="btn-check-ng" onclick="MainichiKanjiQuiz.mark(false)">❌ まちがえた（復習に追加）</button>
                 </div>
               </div>
@@ -1311,29 +1310,20 @@
           <input type="text" class="kanji-list-search" placeholder="漢字・よみ・意味で検索..." value="${this.currentSearch}" oninput="KanjiListEngine.onSearch(this.value)">
         </div>
 
-        <!-- 音読み・訓読みの解説ガイド -->
-        <div class="kanji-list-yomi-guide" style="background:#F0FDF4; border:1.5px solid #86EFAC; border-radius:14px; padding:12px 16px; margin-bottom:14px; font-size:0.85rem; color:#166534; line-height:1.6;">
-          <div style="font-weight:800; font-size:0.92rem; margin-bottom:6px; display:flex; align-items:center; gap:6px; color:#15803D;">
-            <span>💡</span> <span>【音読み】と【訓読み】の違い</span>
-          </div>
-          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; margin-bottom:8px;">
-            <div style="background:white; border:1px solid #BBF7D0; border-radius:10px; padding:8px 12px;">
-              <span style="font-weight:800; color:#DC2626; background:#FEE2E2; padding:2px 8px; border-radius:6px; font-size:0.78rem; margin-right:6px;">音（音読み・カタカナ）</span>
-              <div style="font-size:0.8rem; color:#374151; margin-top:4px;">
-                昔の中国の発音に由来する読み方。主に<strong>2文字以上の熟語</strong>で使われます。<br>
-                <span style="color:#6B7280; font-size:0.75rem;">（例: 【日】<strong>ニチ</strong>ようび / <strong>ガク</strong>こう）</span>
-              </div>
+        <!-- 音読み・訓読みの解説ガイド (Theme A) -->
+        <div class="kanji-list-yomi-guide" style="background:#FFFFFF; border:1px solid #D9DFEA; border-radius:12px; padding:12px 14px; margin-bottom:14px; font-size:0.83rem; color:#334155; line-height:1.55;">
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:8px;">
+            <div style="background:#F8FAFC; border:1px solid #EEF2F8; border-radius:8px; padding:8px 10px;">
+              <span style="font-weight:800; color:#E11D48; background:#FFF1F3; padding:2px 7px; border-radius:5px; font-size:0.75rem;">音（音読み・カタカナ）</span>
+              <div style="font-size:0.78rem; color:#52627A; margin-top:4px;">主に2文字以上の熟語で使います（例: <strong>ニチ</strong>ようび / <strong>ガク</strong>こう）</div>
             </div>
-            <div style="background:white; border:1px solid #BBF7D0; border-radius:10px; padding:8px 12px;">
-              <span style="font-weight:800; color:#2563EB; background:#DBEAFE; padding:2px 8px; border-radius:6px; font-size:0.78rem; margin-right:6px;">訓（訓読み・ひらがな）</span>
-              <div style="font-size:0.8rem; color:#374151; margin-top:4px;">
-                漢字の意味を表す日本古来の読み方。<strong>漢字1文字や送り仮名がつく言葉</strong>で使われます。<br>
-                <span style="color:#6B7280; font-size:0.75rem;">（例: 【日】<strong>ひ</strong> / <strong>まな</strong>ぶ）</span>
-              </div>
+            <div style="background:#F8FAFC; border:1px solid #EEF2F8; border-radius:8px; padding:8px 10px;">
+              <span style="font-weight:800; color:#283655; background:#EEF2F8; padding:2px 7px; border-radius:5px; font-size:0.75rem;">訓（訓読み・ひらがな）</span>
+              <div style="font-size:0.78rem; color:#52627A; margin-top:4px;">漢字1文字や送り仮名がつく言葉で使います（例: <strong>ひ</strong> / <strong>まな</strong>ぶ）</div>
             </div>
           </div>
-          <div style="font-size:0.78rem; color:#15803D; display:flex; align-items:center; gap:4px;">
-            <span>✨</span> <span>漢字を押すと、書き順アニメーション・なぞり書き・<strong>レベル別の例文</strong>が見られます！</span>
+          <div style="font-size:0.76rem; color:#52627A; margin-top:7px;">
+            漢字をタップすると、書き順アニメーション（ローズ×濃紺）・なぞり練習・レベル別例文が見られます。
           </div>
         </div>
 
