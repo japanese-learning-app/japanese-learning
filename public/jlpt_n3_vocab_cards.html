@@ -99,35 +99,78 @@
       display: none !important;
     }
 
-    /* 3D Skeuomorphic Toggle Switch (中ピンク & ぷっくり立体感) */
+    /* Toggle Switch (Plan A: Home/FC Unified Pill Switch) */
     .toggle-pill-track {
       position: relative;
-      width: 44px;
-      height: 24px;
-      background: #E2E8F0;
+      width: 38px;
+      height: 22px;
       border-radius: 9999px;
       cursor: pointer;
-      transition: background 0.25s ease;
-      box-shadow: inset 0 2px 4px rgba(0,0,0,0.12);
-      border: 1px solid #CBD5E1;
+      transition: background-color 0.2s ease;
+      flex-shrink: 0;
+      background: #CBD5E1;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.08);
     }
-    .toggle-pill-track.active {
+    .toggle-pill-track.is-on {
       background: #283655;
-      border-color: #283655;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.12);
+    }
+    .toggle-pill-track.is-off {
+      background: #CBD5E1;
     }
     .toggle-pill-thumb {
       position: absolute;
-      top: 2px;
-      left: 2px;
-      width: 18px;
-      height: 18px;
-      background: #FFFFFF;
+      top: 3px;
+      left: 0;
+      width: 16px;
+      height: 16px;
       border-radius: 9999px;
-      transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-      box-shadow: 0 2px 4px rgba(0,0,0,0.25);
+      background: #FFFFFF;
+      box-shadow: 0 1px 3px rgba(30, 31, 38, 0.22);
+      transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     }
-    .toggle-pill-track.active .toggle-pill-thumb {
-      transform: translateX(20px);
+    .toggle-pill-track.is-on .toggle-pill-thumb {
+      transform: translateX(19px);
+    }
+    .toggle-pill-track.is-off .toggle-pill-thumb {
+      transform: translateX(3px);
+    }
+
+    /* Sidebar expandable unit accordion (matching normal flashcards) */
+    .cat-units-list {
+      margin: 4px 0 8px 10px;
+      padding-left: 10px;
+      border-left: 2px solid #D9DFEA;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      max-height: 240px;
+      overflow-y: auto;
+    }
+    .cat-unit-item {
+      width: 100%;
+      text-align: left;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #43587D;
+      background: transparent;
+      transition: all 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+    .cat-unit-item:hover {
+      background: #EEF2F8;
+      color: #283655;
+    }
+    .cat-unit-item.active {
+      background: #EEF2F8;
+      color: #283655;
+      font-weight: 800;
+      box-shadow: inset 0 0 0 1px #C0CCE0;
     }
 
     /* Sidebar category accordion */
@@ -254,28 +297,51 @@
 </head>
 <body class="min-h-screen flex flex-col justify-between">
 
-  <!-- TOP APP NAVIGATION BAR (Plan A: Home Unified White Header) -->
+  <!-- TOP APP NAVIGATION BAR (Plan A: Unified Search + MyList + AutoAudio + Furigana Header) -->
   <header class="bg-white text-darkNavyText sticky top-0 z-40 border-b border-softBorder shadow-[0_1px_2px_rgba(30,31,38,0.03)]">
-    <div class="max-w-6xl mx-auto px-3 sm:px-5 h-[56px] sm:h-[62px] flex items-center justify-between gap-3">
+    <div class="max-w-6xl mx-auto px-2.5 sm:px-5 h-[56px] sm:h-[62px] flex items-center justify-between gap-2 sm:gap-3">
       
-      <!-- Left: Simple Top-Left Back Button & Clean Title -->
-      <div class="flex items-center space-x-2.5 sm:space-x-3 min-w-0">
-        <a href="jlpt_practice.html?method=vocab_fc" id="jlptBackToLevelBtn" onclick="return goBackToJlptLevelSelect('vocab_fc');" class="h-9 px-3 rounded-xl border border-softBorder bg-white hover:border-deepNavy hover:bg-lightBlueBg text-darkNavyText hover:text-deepNavy transition flex items-center gap-1.5 text-xs font-bold whitespace-nowrap shrink-0" style="text-decoration:none;" title="レベル選択に戻る">
+      <!-- Left: Back Button & Level Badge -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <a href="jlpt_practice.html?method=vocab_fc" id="jlptBackToLevelBtn" onclick="return goBackToJlptLevelSelect('vocab_fc');" class="h-8 sm:h-9 px-2.5 sm:px-3 rounded-xl border border-softBorder bg-white hover:border-deepNavy hover:bg-lightBlueBg text-darkNavyText hover:text-deepNavy transition flex items-center gap-1.5 text-xs font-bold whitespace-nowrap shrink-0" style="text-decoration:none;" title="レベル選択に戻る">
           <i data-lucide="arrow-left" class="w-4 h-4"></i>
           <span>戻る</span>
         </a>
-        <div class="min-w-0">
-          <div class="flex items-center gap-2">
-            <span class="text-xs font-black px-2.5 py-0.5 rounded-full bg-lightBlueBg text-deepNavy border border-pastelBorder shrink-0">N3</span>
-            <h1 class="text-sm sm:text-[15px] font-extrabold text-darkNavyText truncate">文字・語彙 マスター フラッシュカード</h1>
-          </div>
-          <p class="text-[10px] sm:text-[11px] text-[#6E7B91] font-semibold truncate">全1,923語・全5カテゴリ</p>
-        </div>
+        <span class="text-xs font-black px-2.5 py-1 rounded-full bg-lightBlueBg text-deepNavy border border-pastelBorder shrink-0">N3</span>
       </div>
 
-      <!-- Right: Mobile Drawer Trigger ONLY -->
-      <div class="flex items-center gap-1.5 shrink-0">
-        <button onclick="toggleMobileDrawer()" class="md:hidden w-9 h-9 rounded-xl border border-softBorder bg-white hover:border-deepNavy hover:bg-lightBlueBg text-deepNavy flex items-center justify-center transition" title="カテゴリ一覧">
+      <!-- Center: Unified Indigo Search Bar (Image 5 style) -->
+      <div class="flex-1 min-w-0 max-w-md relative flex items-center">
+        <i data-lucide="search" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-deepNavy absolute left-2.5 sm:left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+        <input type="text" id="searchInput" placeholder="単語・読み・意味を検索..." oninput="handleSearch(this.value)" class="w-full min-w-0 text-xs sm:text-sm py-1.5 sm:py-2 pl-8 sm:pl-[38px] pr-7 rounded-full border-[1.5px] sm:border-2 border-deepNavy bg-white text-darkNavyText placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-lightBlueBg transition">
+        <button id="btnClearSearch" type="button" onclick="clearSearchInput()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-deepNavy" title="クリア">
+          <i data-lucide="x" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+
+      <!-- Right: Simple マイリスト Button + 自動再生 + ふりがな + Mobile Drawer -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="btnFilterStarred" type="button" onclick="toggleStarredView()" class="h-8 sm:h-9 px-2.5 sm:px-3 rounded-xl border border-softBorder bg-white hover:border-deepNavy hover:bg-lightBlueBg text-darkNavyText hover:text-deepNavy transition flex items-center gap-1.5 text-xs font-bold whitespace-nowrap cursor-pointer" title="マイリストを見る / 全単語に戻る">
+          <i data-lucide="star" class="w-3.5 h-3.5 text-amber-500"></i>
+          <span class="hidden sm:inline">マイリスト</span>
+          <span id="headerStarredCount" class="text-[11px] font-extrabold opacity-75">(0)</span>
+        </button>
+
+        <div id="containerToggleAutoAudio" onclick="toggleAutoAudio()" class="hidden md:flex items-center space-x-2 px-2.5 py-1.5 rounded-xl border border-softBorder bg-[#F5F7FA] hover:border-pastelBorder hover:bg-lightBlueBg cursor-pointer select-none transition" title="自動再生 (ON / OFF)">
+          <span class="text-[11px] font-bold text-darkNavyText tracking-tight">自動再生</span>
+          <div id="btnToggleAutoAudio" class="toggle-pill-track is-off" role="switch" aria-checked="false">
+            <div class="toggle-pill-thumb"></div>
+          </div>
+        </div>
+
+        <div id="containerToggleFurigana" onclick="toggleFurigana()" class="hidden md:flex items-center space-x-2 px-2.5 py-1.5 rounded-xl border border-softBorder bg-[#F5F7FA] hover:border-pastelBorder hover:bg-lightBlueBg cursor-pointer select-none transition" title="ふりがな (ON / OFF)">
+          <span class="text-[11px] font-bold text-darkNavyText tracking-tight">ふりがな</span>
+          <div id="btnToggleFurigana" class="toggle-pill-track is-on" role="switch" aria-checked="true">
+            <div class="toggle-pill-thumb"></div>
+          </div>
+        </div>
+
+        <button onclick="toggleMobileDrawer()" class="md:hidden w-8 h-8 sm:w-9 sm:h-9 rounded-xl border border-softBorder bg-white hover:border-deepNavy hover:bg-lightBlueBg text-deepNavy flex items-center justify-center transition" title="カテゴリ一覧">
           <i data-lucide="layers" class="w-4 h-4"></i>
         </button>
       </div>
@@ -287,12 +353,6 @@
     
     <!-- LEFT COLUMN: CATEGORIES & UNITS SIDEBAR (Desktop) -->
     <aside id="desktopSidebar" class="hidden md:flex flex-col w-72 lg:w-80 shrink-0 bg-white rounded-2xl border border-softBorder p-3 shadow-xs max-h-[calc(100vh-85px)] overflow-hidden">
-      <!-- Search input -->
-      <div class="relative mb-2.5">
-        <i data-lucide="search" class="w-3.5 h-3.5 absolute left-3 top-2.5 text-deepNavy"></i>
-        <input type="text" id="searchInput" placeholder="単語・読み・意味を検索..." oninput="handleSearch(this.value)" class="w-full pl-8 pr-3 py-1.5 text-xs rounded-full border-[1.5px] border-deepNavy bg-white text-darkNavyText placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-lightBlueBg transition">
-      </div>
-
       <!-- Category Filter Tabs -->
       <div class="flex items-center justify-between pb-1.5 border-b border-slate-100 mb-1">
         <span class="text-xs font-bold text-darkNavyText">カテゴリ選択</span>
@@ -311,30 +371,6 @@
     <!-- RIGHT / MAIN COLUMN: FLASHCARD ARENA -->
     <section class="flex-1 w-full min-w-0 flex flex-col justify-between min-h-[560px]">
       
-      <!-- Top Unit Selector & Current Info Bar -->
-      <div class="bg-white rounded-2xl p-3 border border-softBorder shadow-2xs space-y-2 mb-2">
-        <div class="flex items-center justify-between flex-wrap gap-2">
-          <div class="flex items-center gap-2">
-            <span id="currentGroupBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-lightBlueBg text-deepNavy">基礎編</span>
-            <h2 id="currentCategoryTitle" class="text-xs sm:text-sm font-black text-darkNavyText">1. 名詞(1文字) (55語)</h2>
-          </div>
-          
-          <!-- Filter buttons: All / Starred -->
-          <div class="inline-flex p-0.5 bg-slate-100 rounded-full border border-slate-200">
-            <button id="btnFilterAll" onclick="setFilterMode('all')" class="px-2.5 py-0.5 rounded-full bg-deepNavy text-white font-bold text-[11px] transition">全単語</button>
-            <button id="btnFilterStarred" onclick="setFilterMode('starred')" class="px-2.5 py-0.5 rounded-full text-slate-600 font-semibold text-[11px] transition flex items-center gap-1">
-              <i data-lucide="star" class="w-3 h-3 text-amber-500 fill-amber-500"></i>
-              <span>マイリスト</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Unit Pills Scroll Container -->
-        <div class="flex items-center space-x-1.5 overflow-x-auto pb-0.5 no-scrollbar" id="unitPillsContainer">
-          <!-- Populated by JS -->
-        </div>
-      </div>
-
       <!-- RANDOM TEST BAR (Plan A: Slim & Clean 1-Row Control) -->
       <div id="randomTestBar" class="bg-white rounded-2xl px-3.5 py-2.5 border border-softBorder shadow-[0_2px_8px_rgba(30,31,38,0.03)] mb-2 transition-all">
         <!-- 通常時: テスト開始コントロール -->
@@ -388,10 +424,6 @@
             <i data-lucide="repeat" class="w-3.5 h-3.5"></i>
             <span id="directionPillText">英 ➔ 日</span>
           </button>
-          <!-- Star Toggle -->
-          <button id="btnStarCurrent" onclick="toggleCurrentWordStar()" title="マイリストに追加 / 削除" class="p-1.5 rounded-full bg-white hover:bg-[#FFF9E0] border border-softBorder text-slate-300 transition">
-            <i data-lucide="star" class="w-4 h-4"></i>
-          </button>
           <!-- Shuffle Button -->
           <button onclick="shuffleActiveDeck()" title="並び順をシャッフル" class="px-2.5 py-1.5 rounded-full bg-white hover:bg-lightBlueBg border border-softBorder hover:border-deepNavy text-indigoMid hover:text-deepNavy transition flex items-center gap-1 text-[11px] font-bold">
             <i data-lucide="shuffle" class="w-3.5 h-3.5 text-deepNavy"></i>
@@ -427,9 +459,11 @@
           <div id="cardFront" class="fc-card-front-plan-a absolute inset-0 w-full h-full rounded-2xl p-5 pt-6 bg-white border-[1.5px] border-pastelBorder flex flex-col justify-between backface-hidden overflow-hidden">
             <div class="flex items-center justify-between">
               <span id="frontCatBadge" class="text-xs px-3 py-1 rounded-full font-extrabold bg-lightBlueBg border border-pastelBorder text-deepNavy">名詞(1文字)</span>
-              <div class="flex items-center gap-1.5">
-                <span id="frontModeIndicator" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#F5F7FA] border border-softBorder text-[#6E7B91]">英 ➔ 日</span>
-                <button id="btnFrontSpeak" onclick="event.stopPropagation(); speakFront()" class="p-2.5 rounded-full bg-deepNavy text-white shadow-sm hover:opacity-90 active:scale-95 transition" title="音声を再生">
+              <div class="flex items-center gap-2 shrink-0">
+                <button id="btnStarCurrent" type="button" onclick="event.stopPropagation(); toggleCurrentWordStar()" title="マイリストに保存 / 解除" class="p-2 rounded-full bg-[#F5F7FA] hover:bg-[#FFF9E0] border border-softBorder text-slate-300 transition active:scale-95">
+                  <i data-lucide="star" class="w-5 h-5"></i>
+                </button>
+                <button id="btnFrontSpeak" type="button" onclick="event.stopPropagation(); speakFront()" class="p-2.5 rounded-full bg-deepNavy text-white shadow-sm hover:opacity-90 active:scale-95 transition" title="音声を発音">
                   <i data-lucide="volume-2" class="w-5 h-5"></i>
                 </button>
               </div>
@@ -458,9 +492,14 @@
                 <span id="backWordHeader" class="text-sm font-bold text-darkNavyText ml-1.5 font-jp">穴</span>
                 <span id="backReadingHeader" class="text-xs text-slate-400 ml-1 font-jp">（あな）</span>
               </div>
-              <button onclick="event.stopPropagation(); speakWord()" class="p-2 rounded-full bg-lightBlueBg border border-pastelBorder text-deepNavy hover:bg-deepNavy hover:text-white active:scale-95 transition" title="日本語を発音">
-                <i data-lucide="volume-2" class="w-4 h-4"></i>
-              </button>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button id="btnStarBack" type="button" onclick="event.stopPropagation(); toggleCurrentWordStar()" title="マイリストに保存 / 解除" class="p-2 rounded-full bg-[#F5F7FA] hover:bg-[#FFF9E0] border border-softBorder text-slate-300 transition active:scale-95">
+                  <i data-lucide="star" class="w-4 h-4"></i>
+                </button>
+                <button type="button" onclick="event.stopPropagation(); speakWord()" class="p-2 rounded-full bg-lightBlueBg border border-pastelBorder text-deepNavy hover:bg-deepNavy hover:text-white active:scale-95 transition" title="日本語を発音">
+                  <i data-lucide="volume-2" class="w-4 h-4"></i>
+                </button>
+              </div>
             </div>
 
             <!-- Meaning Section -->
@@ -626,8 +665,10 @@
     const allWords = window.JLPT_N3_VOCAB_DATA || [];
 
     let currentCatId = 1;
+    let expandedCatId = 1;
     let currentUnitIdx = 0; // 0 = all, 1 = Unit 1 (1-50), etc.
     let filterMode = 'all'; // 'all' or 'starred'
+    let isAutoAudioOn = localStorage.getItem('jlpt_auto_audio_on') === '1';
     let currentDeck = [];
     let currentIndex = 0;
     let isFlipped = false;
@@ -795,6 +836,7 @@
     const cardProgressText = document.getElementById('cardProgressText');
     const cardProgressPercent = document.getElementById('cardProgressPercent');
     const btnStarCurrent = document.getElementById('btnStarCurrent');
+    const btnStarBack = document.getElementById('btnStarBack');
     const toast = document.getElementById('toast');
 
     window.toggleStudyDirection = function() {
@@ -859,7 +901,44 @@
       setTimeout(() => toast.classList.remove('show'), 2000);
     }
 
-    // Init Sidebar Categories
+    // Init Sidebar Categories (Accordion: clicking a category opens its Units right underneath, like normal flashcards)
+    function buildUnitSubList(catId, isMobile) {
+      const catWords = allWords.filter(w => w.cat_id === catId);
+      const totalWords = catWords.length;
+      const unitSize = 50;
+      const numUnits = Math.ceil(totalWords / unitSize);
+
+      const listEl = document.createElement('div');
+      listEl.className = 'cat-units-list no-scrollbar';
+
+      const allItem = document.createElement('button');
+      allItem.type = 'button';
+      allItem.className = `cat-unit-item ${(filterMode === 'all' && currentCatId === catId && currentUnitIdx === 0) ? 'active' : ''}`;
+      allItem.innerHTML = `<span>全${totalWords}語</span><span class="text-[10px] opacity-60">ALL</span>`;
+      allItem.onclick = () => {
+        selectUnitForCategory(catId, 0);
+        if (isMobile) closeMobileDrawer();
+      };
+      listEl.appendChild(allItem);
+
+      if (numUnits > 1) {
+        for (let i = 1; i <= numUnits; i++) {
+          const start = (i - 1) * unitSize + 1;
+          const end = Math.min(i * unitSize, totalWords);
+          const uBtn = document.createElement('button');
+          uBtn.type = 'button';
+          uBtn.className = `cat-unit-item ${(filterMode === 'all' && currentCatId === catId && currentUnitIdx === i) ? 'active' : ''}`;
+          uBtn.innerHTML = `<span>Unit ${i}</span><span class="text-[10px] opacity-70">${start}〜${end}</span>`;
+          uBtn.onclick = () => {
+            selectUnitForCategory(catId, i);
+            if (isMobile) closeMobileDrawer();
+          };
+          listEl.appendChild(uBtn);
+        }
+      }
+      return listEl;
+    }
+
     function renderSidebar() {
       const container = document.getElementById('categoriesListContainer');
       const mobileContainer = document.getElementById('mobileCategoriesContainer');
@@ -884,23 +963,36 @@
           }
         }
 
+        const isActiveCat = (filterMode === 'all' && cat.id === currentCatId);
+        const isExpanded = (expandedCatId === cat.id);
+
         const btn = document.createElement('button');
-        btn.className = `cat-btn ${cat.id === currentCatId ? 'active' : ''}`;
+        btn.type = 'button';
+        btn.className = `cat-btn ${isActiveCat ? 'active' : ''}`;
         btn.id = `cat-btn-${cat.id}`;
         btn.onclick = () => selectCategory(cat.id);
         btn.innerHTML = `
-          <span>${cat.id}. ${cat.short}</span>
-          <span class="badge">${cat.count}語</span>
+          <span class="flex items-center gap-1.5 min-w-0 truncate">
+            <span class="text-[10px] opacity-70 inline-block w-3 text-center">${isExpanded ? '▾' : '▸'}</span>
+            <span class="truncate">${cat.id}. ${cat.short}</span>
+          </span>
+          <span class="badge shrink-0">${cat.count}語</span>
         `;
         container.appendChild(btn);
+        if (isExpanded) {
+          container.appendChild(buildUnitSubList(cat.id, false));
+        }
 
         if (mobileContainer) {
           const mBtn = btn.cloneNode(true);
+          mBtn.removeAttribute('id');
           mBtn.onclick = () => {
             selectCategory(cat.id);
-            closeMobileDrawer();
           };
           mobileContainer.appendChild(mBtn);
+          if (isExpanded) {
+            mobileContainer.appendChild(buildUnitSubList(cat.id, true));
+          }
         }
       });
     }
@@ -910,91 +1002,83 @@
         if (!confirm('実力テストを中断してカテゴリを切り替えますか？')) return;
         exitTestMode();
       }
+      if (filterMode === 'starred') {
+        filterMode = 'all';
+        updateStarredFilterButtonUI();
+        currentCatId = catId;
+        currentUnitIdx = 0;
+        expandedCatId = catId;
+      } else if (currentCatId === catId) {
+        expandedCatId = (expandedCatId === catId) ? null : catId;
+      } else {
+        currentCatId = catId;
+        currentUnitIdx = 0;
+        expandedCatId = catId;
+      }
+      renderSidebar();
+      buildActiveDeck();
+    }
+
+    function selectUnitForCategory(catId, unitIdx) {
+      if (testState.active) {
+        if (!confirm('実力テストを中断して切り替えますか？')) return;
+        exitTestMode();
+      }
+      filterMode = 'all';
+      updateStarredFilterButtonUI();
       currentCatId = catId;
-      currentUnitIdx = 0;
-      updateActiveCategoryHeader();
-      (function initJlptLangSync() {
-      const sel = document.getElementById('jlptLangSelect');
-      currentJlptLang = detectInitialJlptLang();
-      if (sel) sel.value = currentJlptLang;
-      loadJlptLangPack(currentJlptLang);
-      window.addEventListener('storage', (ev) => {
-        if (ev && (ev.key === 'haku_current_student_id' || ev.key === 'haku_teacher_session' || ev.key === 'haku_dict_display_lang')) {
-          const nextL = detectInitialJlptLang();
-          if (nextL !== currentJlptLang) window.changeJlptDisplayLang(nextL);
-          else renderCard();
-        }
-      });
-    })();
-    renderSidebar();
-      renderUnitPills();
+      expandedCatId = catId;
+      currentUnitIdx = unitIdx;
+      renderSidebar();
       buildActiveDeck();
     }
 
     function updateActiveCategoryHeader() {
-      const cat = categories.find(c => c.id === currentCatId);
-      if (!cat) return;
-      document.getElementById('currentGroupBadge').textContent = cat.group.split(' ')[0];
-      document.getElementById('currentCategoryTitle').textContent = `${cat.id}. ${cat.name} (${cat.count}語)`;
+      // Header category bar removed; active category is highlighted directly in sidebar accordion
     }
 
-    // Unit Pills (Chunking into units of 50 words)
     function renderUnitPills() {
-      const container = document.getElementById('unitPillsContainer');
-      if (!container) return;
-      container.innerHTML = '';
+      // Unit pills moved into expandable sidebar category accordion
+    }
 
-      const catWords = allWords.filter(w => w.cat_id === currentCatId);
-      const totalWords = catWords.length;
-      const unitSize = 50;
-      const numUnits = Math.ceil(totalWords / unitSize);
+    function selectUnit(unitIdx) {
+      selectUnitForCategory(currentCatId, unitIdx);
+    }
 
-      // "All" pill
-      const allPill = document.createElement('button');
-      allPill.className = `unit-pill ${currentUnitIdx === 0 ? 'active' : ''}`;
-      allPill.textContent = `全${totalWords}語`;
-      allPill.onclick = () => selectUnit(0);
-      container.appendChild(allPill);
-
-      if (numUnits > 1) {
-        for (let i = 1; i <= numUnits; i++) {
-          const start = (i - 1) * unitSize + 1;
-          const end = Math.min(i * unitSize, totalWords);
-          const pill = document.createElement('button');
-          pill.className = `unit-pill ${currentUnitIdx === i ? 'active' : ''}`;
-          pill.textContent = `Unit ${i} (${start}〜${end})`;
-          pill.onclick = () => selectUnit(i);
-          container.appendChild(pill);
+    function updateStarredFilterButtonUI() {
+      const btn = document.getElementById('btnFilterStarred');
+      const countEl = document.getElementById('headerStarredCount');
+      const starred = getStarredWords();
+      const levelStarredCount = allWords.filter(w => starred.includes(w.word)).length;
+      if (countEl) countEl.textContent = `(${levelStarredCount})`;
+      if (btn) {
+        if (filterMode === 'starred') {
+          btn.className = 'h-8 sm:h-9 px-2.5 sm:px-3 rounded-xl border border-deepNavy bg-deepNavy text-white transition flex items-center gap-1.5 text-xs font-bold whitespace-nowrap cursor-pointer';
+        } else {
+          btn.className = 'h-8 sm:h-9 px-2.5 sm:px-3 rounded-xl border border-softBorder bg-white hover:border-deepNavy hover:bg-lightBlueBg text-darkNavyText hover:text-deepNavy transition flex items-center gap-1.5 text-xs font-bold whitespace-nowrap cursor-pointer';
         }
       }
     }
 
-    function selectUnit(unitIdx) {
-      currentUnitIdx = unitIdx;
-      renderUnitPills();
-      buildActiveDeck();
-    }
-
     // Build the Active Deck based on category, unit, filter, and search
     function buildActiveDeck() {
-      let pool = allWords.filter(w => w.cat_id === currentCatId);
-
-      // Unit filter
-      if (currentUnitIdx > 0) {
-        const unitSize = 50;
-        const start = (currentUnitIdx - 1) * unitSize;
-        pool = pool.slice(start, start + unitSize);
-      }
-
-      // Starred filter
+      let pool = [];
       if (filterMode === 'starred') {
         const starred = getStarredWords();
-        pool = pool.filter(w => starred.includes(w.word));
+        pool = allWords.filter(w => starred.includes(w.word));
+      } else {
+        pool = allWords.filter(w => w.cat_id === currentCatId);
+        if (currentUnitIdx > 0) {
+          const unitSize = 50;
+          const start = (currentUnitIdx - 1) * unitSize;
+          pool = pool.slice(start, start + unitSize);
+        }
       }
 
       currentDeck = pool;
       currentIndex = 0;
       isFlipped = false;
+      updateStarredFilterButtonUI();
       renderCard();
     }
 
@@ -1246,10 +1330,22 @@
         cardProgressPercent.textContent = `(${pct}%)`;
       }
 
-      // Star button state
-      btnStarCurrent.classList.toggle('text-amber-500', isStarred);
-      btnStarCurrent.classList.toggle('fill-amber-500', isStarred);
-      btnStarCurrent.classList.toggle('text-slate-300', !isStarred);
+      // Star button state (Front & Back synced, matching normal flashcards)
+      [btnStarCurrent, btnStarBack].forEach(b => {
+        if (!b) return;
+        b.classList.toggle('text-amber-500', isStarred);
+        b.classList.toggle('bg-[#FFF9E0]', isStarred);
+        b.classList.toggle('border-[#FCD34D]', isStarred);
+        b.classList.toggle('text-slate-300', !isStarred);
+        b.classList.toggle('bg-[#F5F7FA]', !isStarred);
+        b.classList.toggle('border-softBorder', !isStarred);
+        const svg = b.querySelector('svg');
+        if (svg) svg.setAttribute('fill', isStarred ? '#F59E0B' : 'none');
+      });
+      updateStarredFilterButtonUI();
+      if (isAutoAudioOn && studyDirection === 'ja-to-en') {
+        setTimeout(() => speakWord(), 120);
+      }
     }
 
     // Card interactions
@@ -1258,6 +1354,9 @@
       if (!currentDeck || currentDeck.length === 0) return;
       isFlipped = !isFlipped;
       cardEl.classList.toggle('rotate-y-180', isFlipped);
+      if (isFlipped && isAutoAudioOn && studyDirection === 'en-to-ja') {
+        setTimeout(() => speakWord(), 180);
+      }
     };
 
     window.prevCard = function() {
@@ -1570,10 +1669,14 @@
         if (!confirm('実力テストを中断して切り替えますか？')) return;
         exitTestMode();
       }
-      filterMode = mode;
-      document.getElementById('btnFilterAll').className = `px-2.5 py-0.5 rounded-full ${mode === 'all' ? 'bg-deepNavy text-white' : 'text-slate-600'} font-bold text-[11px] transition`;
-      document.getElementById('btnFilterStarred').className = `px-2.5 py-0.5 rounded-full ${mode === 'starred' ? 'bg-deepNavy text-white' : 'text-slate-600'} font-bold text-[11px] transition flex items-center gap-1`;
+      filterMode = (mode === 'starred') ? 'starred' : 'all';
+      updateStarredFilterButtonUI();
+      renderSidebar();
       buildActiveDeck();
+    };
+
+    window.toggleStarredView = function() {
+      setFilterMode(filterMode === 'starred' ? 'all' : 'starred');
     };
 
     window.toggleCurrentWordStar = function() {
@@ -1600,25 +1703,44 @@
           if (!list.includes(item.word)) list.push(item.word);
           localStorage.setItem(STORAGE_VOCAB_TERMS_KEY, JSON.stringify(list));
         } catch(e) {}
-        showToast(`「${item.word}」をマイリストに追加しました！⭐`);
+        showToast(`「${item.word}」をマイリストに追加しました`);
       }
 
-      renderCard();
+      if (filterMode === 'starred') {
+        buildActiveDeck();
+      } else {
+        renderCard();
+      }
+    };
+
+    function updateHeaderTogglesUI() {
+      const autoEl = document.getElementById('btnToggleAutoAudio');
+      if (autoEl) {
+        autoEl.classList.toggle('is-on', isAutoAudioOn);
+        autoEl.classList.toggle('is-off', !isAutoAudioOn);
+        autoEl.setAttribute('aria-checked', isAutoAudioOn ? 'true' : 'false');
+      }
+      const furiEl = document.getElementById('btnToggleFurigana');
+      if (furiEl) {
+        furiEl.classList.toggle('is-on', isFuriganaOn);
+        furiEl.classList.toggle('is-off', !isFuriganaOn);
+        furiEl.setAttribute('aria-checked', isFuriganaOn ? 'true' : 'false');
+      }
+      document.body.classList.toggle('furigana-off', !isFuriganaOn);
+    }
+
+    window.toggleAutoAudio = function() {
+      isAutoAudioOn = !isAutoAudioOn;
+      localStorage.setItem('jlpt_auto_audio_on', isAutoAudioOn ? '1' : '0');
+      updateHeaderTogglesUI();
+      showToast(isAutoAudioOn ? '自動再生：ON' : '自動再生：OFF');
     };
 
     // Furigana ON/OFF
     window.toggleFurigana = function() {
       isFuriganaOn = !isFuriganaOn;
       localStorage.setItem('jlpt_furigana_on', isFuriganaOn ? '1' : '0');
-      localStorage.setItem('jlpt_furigana_on', isFuriganaOn ? '1' : '0');
-      const pill = document.getElementById('furiganaTogglePill');
-      if (isFuriganaOn) {
-        document.body.classList.remove('furigana-off');
-        if (pill) pill.classList.add('active');
-      } else {
-        document.body.classList.add('furigana-off');
-        if (pill) pill.classList.remove('active');
-      }
+      updateHeaderTogglesUI();
     };
 
     // Speech Audio TTS (Google TTS with Web Speech Fallback)
@@ -1777,11 +1899,19 @@
     }
 
     // Search
+    window.clearSearchInput = function() {
+      const inp = document.getElementById('searchInput');
+      if (inp) inp.value = '';
+      handleSearch('');
+    };
+
     window.handleSearch = function(query) {
+      const clr = document.getElementById('btnClearSearch');
+      if (clr) clr.classList.toggle('hidden', !String(query || '').trim());
       if (testState.active) {
         exitTestMode();
       }
-      const q = query.trim().toLowerCase();
+      const q = String(query || '').trim().toLowerCase();
       if (!q) {
         buildActiveDeck();
         return;
@@ -1851,9 +1981,16 @@
     if (_initLangSel) _initLangSel.value = currentJlptLang;
     loadJlptLangPack(currentJlptLang);
     updateDirectionUI();
+    updateHeaderTogglesUI();
+    updateStarredFilterButtonUI();
     renderSidebar();
-    updateActiveCategoryHeader();
-    renderUnitPills();
+    window.addEventListener('storage', (ev) => {
+      if (ev && (ev.key === 'haku_current_student_id' || ev.key === 'haku_teacher_session' || ev.key === 'haku_dict_display_lang')) {
+        const nextL = detectInitialJlptLang();
+        if (nextL !== currentJlptLang) window.changeJlptDisplayLang(nextL);
+        else renderCard();
+      }
+    });
         if (typeof UserProgress !== 'undefined' && typeof UserProgress.onProgressChanged === 'function') {
       UserProgress.onProgressChanged(() => {
         if (filterMode === 'starred') buildActiveDeck();

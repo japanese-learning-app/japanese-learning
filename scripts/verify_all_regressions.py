@@ -4326,6 +4326,34 @@ window.addEventListener('load', () => {
         ok("G78: textbooks.html(+public/) ステージチップ/バナー角0px・レッスンカード角丸16px・Lesson List(78)デフォルト表示・List時もNEXT LESSON(#study-hero)常時表示 OK (FIX-094)")
 
     # -----------------------------------------------------------------
+    # [G79] JLPT N1〜N5単語FC 上部ユニットバー撤去→サイドバー展開化・カード右上★配置・ヘッダー統一(検索/マイリスト/自動再生/ふりがな) (FIX-095)
+    # -----------------------------------------------------------------
+    g79_issues = []
+    for _lv79 in ('n1', 'n2', 'n3', 'n4', 'n5'):
+        _r79 = read_text(f'jlpt_{_lv79}_vocab_cards.html')
+        _p79 = read_text(f'public/jlpt_{_lv79}_vocab_cards.html')
+        if _r79 != _p79:
+            g79_issues.append(f"jlpt_{_lv79}_vocab_cards.html と public/ が不一致です")
+        for _req79 in (
+            'function buildUnitSubList(',
+            'cat-units-list no-scrollbar',
+            'id="btnFilterStarred" type="button" onclick="toggleStarredView()"',
+            'id="containerToggleAutoAudio"',
+            'id="containerToggleFurigana"',
+            'id="btnStarCurrent" type="button" onclick="event.stopPropagation(); toggleCurrentWordStar()"',
+            'id="btnStarBack" type="button" onclick="event.stopPropagation(); toggleCurrentWordStar()"',
+        ):
+            if _req79 not in _r79:
+                g79_issues.append(f"jlpt_{_lv79}_vocab_cards.html に新レイアウト必須要素 '{_req79}' が欠落しています")
+        for _forb79 in ('id="unitPillsContainer"', 'id="btnFilterAll"', 'id="frontModeIndicator"'):
+            if _forb79 in _r79:
+                g79_issues.append(f"jlpt_{_lv79}_vocab_cards.html に撤去済み要素 '{_forb79}' が残存しています")
+    if g79_issues:
+        fail("G79: JLPT N1〜N5単語FC サイドバーUnit展開・カード右上★・ヘッダー統合 (FIX-095)", "; ".join(g79_issues[:5]))
+    else:
+        ok("G79: JLPT N1〜N5単語FC全5画面(+public/) 上部ユニット帯撤去→左サイドバー展開化・カード表裏右上★配置・ヘッダー統合(検索＋マイリスト＋自動再生＋ふりがな) OK (FIX-095)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

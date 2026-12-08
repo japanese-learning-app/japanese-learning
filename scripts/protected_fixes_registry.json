@@ -1,7 +1,7 @@
 {
   "version": "2026-12-09",
-  "min_protected_fixes": 94,
-  "min_regression_checks": 107,
+  "min_protected_fixes": 95,
+  "min_regression_checks": 108,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -568,6 +568,12 @@
       "category": "textbooks.html ステージ帯＆ステージチップ角丸戻し(0px)・Lesson Listデフォルト表示・Lesson List時のNEXT LESSONカード常時表示",
       "requirement": "①textbooks.html(+public/textbooks.html)でレッスンカード(.lesson-card 16px)とNEXT LESSONカード(.study-hero 16px)の角丸は維持しつつ、ステージ選択チップ(.stage-chip)とステージバナー(.stage-banner)は角のシャープなデザイン(border-radius: 0px)に戻すこと。②初期表示のデフォルトタブを Lesson List (78) (state.level = 'all' / #lt-all.active) にすること。③Lesson List (78) 表示中も最上部の NEXT LESSON カード(#study-hero)を非表示にせず常時表示すること",
       "automated_check": "verify_all_regressions.py:G78"
+    },
+    {
+      "id": "FIX-095",
+      "category": "JLPT N1〜N5単語FC 上部ユニットバー撤去→左サイドバーアコーディオン化・カード右上★配置(表裏)・ヘッダー統合(検索＋マイリスト＋自動再生＋ふりがな)",
+      "requirement": "jlpt_n1〜n5_vocab_cards.html(+public/)の5画面すべてにおいて、①カード上部の旧ユニット/カテゴリ帯(#unitPillsContainer / #btnFilterAll)を撤去し、左サイドバーのカテゴリ選択を押すと配下にUnit一覧(.cat-units-list / buildUnitSubList)が展開する通常FC同一アコーディオン方式にすること。②ツールバーの旧☆ボタンとカード右上の『英➔日』バッジ(#frontModeIndicator)を撤去し、カード表面(#btnStarCurrent)と裏面(#btnStarBack)の右上に通常FC同一のマイリスト追加★ボタンを配置すること。③上部ヘッダーを通常FC同一の検索バー(#searchInput)＋シンプルなマイリスト切替ボタン(#btnFilterStarred / toggleStarredView)＋自動再生トグル(#containerToggleAutoAudio)＋ふりがなトグル(#containerToggleFurigana)へ統一すること",
+      "automated_check": "verify_all_regressions.py:G79"
     }
   ]
 }
