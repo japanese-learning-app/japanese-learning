@@ -4142,6 +4142,33 @@ window.addEventListener('load', () => {
         ok("G72: 生徒0017「ハンウ」→「ハウン」修正(既存localStorage自動移行付)＆mypage.html細線SVG鉛筆ボタン＋インライン名前変更＆全画面同期(renameStudent)＆public同期 OK (FIX-088)")
 
     # -----------------------------------------------------------------
+    # [G73] textbooks.html レッスンカード等角丸化(16px)＆Lesson List(78)タブ最左配置 (FIX-089)
+    # -----------------------------------------------------------------
+    g73_issues = []
+    _tb73 = read_text('textbooks.html')
+    _pub_tb73 = read_text('public/textbooks.html')
+    if _tb73 != _pub_tb73:
+        g73_issues.append("textbooks.html と public/textbooks.html が不一致です")
+    for _css73 in (
+        'body[data-theme="navy"] .lesson-card { border-radius: 16px; }',
+        'body[data-theme="navy"] .syllabus-table-box { border-radius: 16px; }',
+        'body[data-theme="navy"] .stage-chip { border-radius: 10px; }',
+    ):
+        if _css73 not in _tb73:
+            g73_issues.append(f"textbooks.html に角丸CSS '{_css73}' がありません")
+    _m_tabs73 = re.search(r'<div class="level-tabs">([\s\S]*?)</div>', _tb73)
+    if not _m_tabs73:
+        g73_issues.append("textbooks.html に .level-tabs が見つかりません")
+    else:
+        _tab_ids73 = re.findall(r'id="(lt-[^"]+)"', _m_tabs73.group(1))
+        if _tab_ids73 != ['lt-all', 'lt-n5', 'lt-n4']:
+            g73_issues.append(f"textbooks.html の .level-tabs 順序が ['lt-all','lt-n5','lt-n4'] ではありません (actual={_tab_ids73})")
+    if g73_issues:
+        fail("G73: textbooks.html カード角丸化＆Lesson List最左配置 (FIX-089)", "; ".join(g73_issues[:5]))
+    else:
+        ok("G73: textbooks.html(+public/) レッスンカード＆パネル角丸16px化・Lesson List(78)タブ最左配置(['lt-all','lt-n5','lt-n4']) OK (FIX-089)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

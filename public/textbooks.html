@@ -166,21 +166,21 @@
      ============================================================== */
   body[data-theme="navy"] .study-hero {
     border-width: 2px;
-    border-radius: 0px;
+    border-radius: 16px;
   }
   body[data-theme="navy"] .stage-banner {
-    border-radius: 0px;
+    border-radius: 16px;
     border: 1px solid #D9DFEA;
     border-left: 5px solid #283655;
   }
-  body[data-theme="navy"] .lesson-card { border-radius: 0px; }
+  body[data-theme="navy"] .lesson-card { border-radius: 16px; }
   body[data-theme="navy"] .lesson-card.is-next { border: 2px solid #283655; box-shadow: 0 6px 18px rgba(40, 54, 85, 0.1); }
   body[data-theme="navy"] .btn-hero-cta { border-radius: 999px; box-shadow: 0 2px 8px rgba(30, 31, 38, 0.08); }
-  body[data-theme="navy"] .hero-thumb { border: 1.5px solid #D9DFEA; box-shadow: none; border-radius: 8px; }
-  body[data-theme="navy"] .sb-illust { border: 1.5px solid #D9DFEA; box-shadow: none; border-radius: 8px; }
-  body[data-theme="navy"] .stage-chip { border-radius: 0px; }
+  body[data-theme="navy"] .hero-thumb { border: 1.5px solid #D9DFEA; box-shadow: none; border-radius: 10px; }
+  body[data-theme="navy"] .sb-illust { border: 1.5px solid #D9DFEA; box-shadow: none; border-radius: 10px; }
+  body[data-theme="navy"] .stage-chip { border-radius: 10px; }
   body[data-theme="navy"] .stage-chip.active { box-shadow: none; }
-  body[data-theme="navy"] .syllabus-table-box { border-radius: 0px; }
+  body[data-theme="navy"] .syllabus-table-box { border-radius: 16px; }
   body[data-theme="navy"] .lc-status-next { border: 1px solid #DEC96F; }
 
   /* ==============================================================
@@ -1236,9 +1236,9 @@
 
   <div class="level-tabs-row">
     <div class="level-tabs">
+      <button id="lt-all" class="level-tab" onclick="setLevel('all')"></button>
       <button id="lt-n5" class="level-tab active" onclick="setLevel('n5')"></button>
       <button id="lt-n4" class="level-tab" onclick="setLevel('n4')"></button>
-      <button id="lt-all" class="level-tab" onclick="setLevel('all')"></button>
     </div>
     <input id="search-input" class="search-box" type="search" oninput="render()">
   </div>

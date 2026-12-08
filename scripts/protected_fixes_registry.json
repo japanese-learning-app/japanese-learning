@@ -1,7 +1,7 @@
 {
   "version": "2026-12-09",
-  "min_protected_fixes": 88,
-  "min_regression_checks": 101,
+  "min_protected_fixes": 89,
+  "min_regression_checks": 102,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -532,6 +532,12 @@
       "category": "生徒0017「ハンウ」→「ハウン」名称修正＆mypageプロフィール名横の鉛筆アイコン(インライン名前変更)実装",
       "requirement": "①auth.js(+public/auth.js)のDEFAULT_STUDENTSで生徒ID 0017の名称を『ハウン』へ修正し、既存localStorage上の旧名称『ハンウ』も自動で『ハウン』へ移行する処理および全画面同期付きrenameStudent(studentId, newName)を備えること。②mypage.html(+public/mypage.html)のプロフィール名(#prof-name)横に細線SVG鉛筆ボタン(#btn-edit-prof-name)とインライン編集フォーム(#prof-name-edit-wrap / #prof-name-input / saveProfNameEdit)を設置し、クリックでその場から名前変更・全画面即時反映できること",
       "automated_check": "verify_all_regressions.py:G72"
+    },
+    {
+      "id": "FIX-089",
+      "category": "textbooks.html レッスンカード＆パネル類の角丸化(16px)＆Lesson List(78)タブの最左配置",
+      "requirement": "①textbooks.html(+public/textbooks.html)のネイビーテーマにおいて、レッスンカード(.lesson-card)・ステージ帯(.stage-banner)・ヒーロー(.study-hero)・一覧テーブル枠(.syllabus-table-box)を角丸16px(.stage-chipは10px)に統一すること。②上部レベルタブ(.level-tabs)で Lesson List (78) (#lt-all) を一番左(先頭)に配置すること",
+      "automated_check": "verify_all_regressions.py:G73"
     }
   ]
 }
