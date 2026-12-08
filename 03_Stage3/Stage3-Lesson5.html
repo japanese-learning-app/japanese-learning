@@ -487,6 +487,14 @@
   .ex-jp strong { background: linear-gradient(transparent 52%, var(--yellow-marker) 52%); padding: 0 3px; }
   .audio-btn { margin-left: auto; background: #FFFFFF; border: 1.5px solid var(--teal-orient); color: var(--teal-orient); border-radius: 999px; padding: 5px 13px; font-family: inherit; font-size: 0.76rem; font-weight: 800; cursor: pointer; flex-shrink: 0; }
   .audio-btn:hover, .audio-btn.playing { background: var(--teal-orient); color: #FFFFFF; }
+  /* S2: 丸型スピーカー音声ボタン（淡い水色パステル × 線アイコンSVG） */
+  .audio-btn.spk-icon-btn { width: 36px; height: 36px; padding: 0; border-radius: 999px; background: #E4F4F9; border: 1.5px solid #9CD8E2; color: #006897; display: inline-flex; align-items: center; justify-content: center; transition: transform 0.14s ease, background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease; }
+  .audio-btn.spk-icon-btn:hover, .audio-btn.spk-icon-btn.playing { background: #006897; border-color: #006897; color: #FFFFFF; box-shadow: 0 3px 10px rgba(0, 104, 151, 0.26); }
+  .audio-btn.spk-icon-btn:hover { transform: translateY(-1px); }
+  .audio-btn.spk-icon-btn:active { transform: scale(0.95); }
+  @keyframes spkWavePulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+  .audio-btn.spk-icon-btn.playing .wave-outer { animation: spkWavePulse 0.7s infinite; }
+  .audio-btn.spk-icon-btn.playing .wave-inner { animation: spkWavePulse 0.7s 0.2s infinite; }
 
   .drill-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
   .drill-card { background: #FFFFFF; border: 1.5px solid #BFE0E6; border-top: 4px solid var(--teal-mid); border-radius: 14px; padding: 16px 18px; cursor: pointer; transition: 0.16s; break-inside: avoid; page-break-inside: avoid; }
@@ -1069,18 +1077,26 @@
             <div class="visual-diagram-card">
               <div id="ui-vd-head" class="vd-head"></div>
               
-      <div class="vd-row">
-        <div class="vd-chip"><span class="vd-small">Topic</span><strong>わたし</strong></div>
-        <div class="vd-particle">は <small>(wa)</small></div>
-        <div class="vd-chip"><span class="vd-small">Noun (Job)</span><strong><ruby>会社員<rt>かいしゃいん</rt></ruby></strong></div>
-        <div class="vd-end">
-          <span class="vd-pill-ok">✓ です</span>
-          <span class="vd-pill-ng">− じゃありません</span>
-          <span class="vd-pill-q">? ですか？</span>
+      
+      
+      <div class="vd-three-col">
+        <div class="vd-zone">
+          <span class="vd-zone-tag">Giving Reasons (Because)</span>
+          <div class="vd-zone-big" style="font-size:0.94rem; line-height:1.5;">[ Reason ] から、 [ Result ]。</div>
+          <div class="vd-zone-ex" style="margin-top:6px; line-height:1.55;">きょうは <ruby>雨<rt>あめ</rt></ruby>ですから、バスで <ruby>行<rt>い</rt></ruby>きます。<br><span style="font-size:0.74rem; opacity:0.85;">Because it&#x27;s raining today, I&#x27;ll go by bus.</span></div>
+        </div>
+        <div class="vd-zone">
+          <span class="vd-zone-tag">Asking Why</span>
+          <div class="vd-zone-big" style="font-size:0.94rem; line-height:1.5;">どうして [ Question ] ですか？ → [ Reason ] からです。</div>
+          <div class="vd-zone-ex" style="margin-top:6px; line-height:1.55;">どうして <ruby>日本語<rt>にほんご</rt></ruby>を <ruby>勉強<rt>べんきょう</rt></ruby>しますか？ — <ruby>日本<rt>にほん</rt></ruby>へ <ruby>旅行<rt>りょこう</rt></ruby>したいからです。<br><span style="font-size:0.74rem; opacity:0.85;">Why do you study Japanese? — Because I want to travel to Japan.</span></div>
+        </div>
+        <div class="vd-zone">
+          <span class="vd-zone-tag">&#x27;The Red One&#x27; (Adjective + の)</span>
+          <div class="vd-zone-big" style="font-size:0.94rem; line-height:1.5;"><ruby>赤<rt>あか</rt></ruby>い の (red one)<br><ruby>大<rt>おお</rt></ruby>きい の (big one)<br>きれいな の (pretty one)</div>
+          <div class="vd-zone-ex" style="margin-top:6px; line-height:1.55;">すみません、その <ruby>赤<rt>あか</rt></ruby>いのを <ruby>見<rt>み</rt></ruby>せてください。<br><span style="font-size:0.74rem; opacity:0.85;">Excuse me, please show me that red one.</span></div>
         </div>
       </div>
-    
-            </div>
+    </div>
             <div style="margin-top:14px;">
               <div id="ui-pitfall-head" style="font-size:0.96rem; font-weight:800; color:var(--hero-dark); margin-bottom:8px;"></div>
               <div class="pitfall-grid">
@@ -1110,7 +1126,7 @@
             <div class="ex-jp">きょうは <ruby>雨<rt>あめ</rt></ruby>ですから、バスで <ruby>行<rt>い</rt></ruby>きます。</div>
             <div class="trans-line">Because it&#x27;s raining today, I&#x27;ll go by bus.</div>
           </div>
-          <button class="audio-btn" data-speak="きょうは雨ですから、バスで行きます。" onclick="playOfficialTts(this.dataset.speak, this)">Listen</button>
+          <button class="audio-btn spk-icon-btn" data-speak="きょうは雨ですから、バスで行きます。" onclick="playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
         </div>
         <div class="example-item">
           <span class="ex-num">2</span>
@@ -1118,7 +1134,7 @@
             <div class="ex-jp">どうして <ruby>日本語<rt>にほんご</rt></ruby>を <ruby>勉強<rt>べんきょう</rt></ruby>しますか？ — <ruby>日本<rt>にほん</rt></ruby>へ <ruby>旅行<rt>りょこう</rt></ruby>したいからです。</div>
             <div class="trans-line">Why do you study Japanese? — Because I want to travel to Japan.</div>
           </div>
-          <button class="audio-btn" data-speak="どうして日本語を勉強しますか？日本へ旅行したいからです。" onclick="playOfficialTts(this.dataset.speak, this)">Listen</button>
+          <button class="audio-btn spk-icon-btn" data-speak="どうして日本語を勉強しますか？日本へ旅行したいからです。" onclick="playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
         </div>
         <div class="example-item">
           <span class="ex-num">3</span>
@@ -1126,7 +1142,7 @@
             <div class="ex-jp">すみません、その <ruby>赤<rt>あか</rt></ruby>いのを <ruby>見<rt>み</rt></ruby>せてください。</div>
             <div class="trans-line">Excuse me, please show me that red one.</div>
           </div>
-          <button class="audio-btn" data-speak="すみません、その赤いのを見せてください。" onclick="playOfficialTts(this.dataset.speak, this)">Listen</button>
+          <button class="audio-btn spk-icon-btn" data-speak="すみません、その赤いのを見せてください。" onclick="playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
         </div>
         <div class="example-item">
           <span class="ex-num">4</span>
@@ -1134,7 +1150,7 @@
             <div class="ex-jp">もうすこし <ruby>小<rt>ちい</rt></ruby>さいのが ありますか？ — はい、こちらです。</div>
             <div class="trans-line">Do you have a slightly smaller one? — Yes, right here.</div>
           </div>
-          <button class="audio-btn" data-speak="もうすこし小さいのがありますか？はい、こちらです。" onclick="playOfficialTts(this.dataset.speak, this)">Listen</button>
+          <button class="audio-btn spk-icon-btn" data-speak="もうすこし小さいのがありますか？はい、こちらです。" onclick="playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
         </div>
           </div>
         </div>
@@ -1162,7 +1178,7 @@
           <div class="drill-write-line"></div>
           <div class="drill-ans">
             <span class="ans-jp"><ruby>忙<rt>いそが</rt></ruby>しいですから、<ruby>行<rt>い</rt></ruby>きません。</span>
-            <button class="audio-btn" data-speak="忙しいですから、行きません。" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)">Listen</button>
+            <button class="audio-btn spk-icon-btn" data-speak="忙しいですから、行きません。" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
           </div>
         </div>
         <div class="drill-card" onclick="this.classList.toggle('revealed')">
@@ -1171,7 +1187,7 @@
           <div class="drill-write-line"></div>
           <div class="drill-ans">
             <span class="ans-jp">おいしいですから、よく <ruby>食<rt>た</rt></ruby>べます。</span>
-            <button class="audio-btn" data-speak="おいしいですから、よく食べます。" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)">Listen</button>
+            <button class="audio-btn spk-icon-btn" data-speak="おいしいですから、よく食べます。" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
           </div>
         </div>
         <div class="drill-card" onclick="this.classList.toggle('revealed')">
@@ -1180,7 +1196,7 @@
           <div class="drill-write-line"></div>
           <div class="drill-ans">
             <span class="ans-jp"><ruby>時間<rt>じかん</rt></ruby>が ありませんから。</span>
-            <button class="audio-btn" data-speak="時間がありませんから。" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)">Listen</button>
+            <button class="audio-btn spk-icon-btn" data-speak="時間がありませんから。" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
           </div>
         </div>
         <div class="drill-card" onclick="this.classList.toggle('revealed')">
@@ -1189,7 +1205,7 @@
           <div class="drill-write-line"></div>
           <div class="drill-ans">
             <span class="ans-jp"><ruby>青<rt>あお</rt></ruby>いのを ください。</span>
-            <button class="audio-btn" data-speak="青いのをください。" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)">Listen</button>
+            <button class="audio-btn spk-icon-btn" data-speak="青いのをください。" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
           </div>
         </div>
         <div class="drill-card" onclick="this.classList.toggle('revealed')">
@@ -1198,7 +1214,7 @@
           <div class="drill-write-line"></div>
           <div class="drill-ans">
             <span class="ans-jp">もっと <ruby>大<rt>おお</rt></ruby>きいのが ありますか？</span>
-            <button class="audio-btn" data-speak="もっと大きいのがありますか？" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)">Listen</button>
+            <button class="audio-btn spk-icon-btn" data-speak="もっと大きいのがありますか？" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
           </div>
         </div>
         <div class="drill-card" onclick="this.classList.toggle('revealed')">
@@ -1207,7 +1223,7 @@
           <div class="drill-write-line"></div>
           <div class="drill-ans">
             <span class="ans-jp"><ruby>静<rt>しず</rt></ruby>かなのが <ruby>好<rt>す</rt></ruby>きです。</span>
-            <button class="audio-btn" data-speak="静かなのが好きです。" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)">Listen</button>
+            <button class="audio-btn spk-icon-btn" data-speak="静かなのが好きです。" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
           </div>
         </div>
           </div>
@@ -1251,7 +1267,7 @@
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
               <div class="chat-jp">すみません、その <ruby>黒<rt>くろ</rt></ruby>い かばんを <ruby>見<rt>み</rt></ruby>せてください。</div>
-              <button class="audio-btn" data-speak="すみません、その黒いかばんを見せてください。" onclick="playOfficialTts(this.dataset.speak, this)">Listen</button>
+              <button class="audio-btn spk-icon-btn" data-speak="すみません、その黒いかばんを見せてください。" onclick="playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
             </div>
             <div class="trans-line">Excuse me, please show me that black bag.</div>
           </div>
@@ -1261,7 +1277,7 @@
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
               <div class="chat-jp">はい、どうぞ！とても <ruby>軽<rt>かる</rt></ruby>いですよ。</div>
-              <button class="audio-btn" data-speak="はい、どうぞ！とても軽いですよ。" onclick="playOfficialTts(this.dataset.speak, this)">Listen</button>
+              <button class="audio-btn spk-icon-btn" data-speak="はい、どうぞ！とても軽いですよ。" onclick="playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
             </div>
             <div class="trans-line">Here you go! It&#x27;s very light.</div>
           </div>
@@ -1271,7 +1287,7 @@
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
               <div class="chat-jp">わあ、いいですね。もうすこし <ruby>小<rt>ちい</rt></ruby>さいのが ありますか？</div>
-              <button class="audio-btn" data-speak="わあ、いいですね。もうすこし小さいのがありますか？" onclick="playOfficialTts(this.dataset.speak, this)">Listen</button>
+              <button class="audio-btn spk-icon-btn" data-speak="わあ、いいですね。もうすこし小さいのがありますか？" onclick="playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
             </div>
             <div class="trans-line">Wow, nice. Do you have a slightly smaller one?</div>
           </div>
@@ -1281,7 +1297,7 @@
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
               <div class="chat-jp">はい！<ruby>赤<rt>あか</rt></ruby>いのと <ruby>青<rt>あお</rt></ruby>いのがありますよ。<ruby>人気<rt>にんき</rt></ruby>ですから おすすめです！</div>
-              <button class="audio-btn" data-speak="はい！赤いのと青いのがありますよ。人気ですからおすすめです！" onclick="playOfficialTts(this.dataset.speak, this)">Listen</button>
+              <button class="audio-btn spk-icon-btn" data-speak="はい！赤いのと青いのがありますよ。人気ですからおすすめです！" onclick="playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
             </div>
             <div class="trans-line">Yes! We have a red one and a blue one. They&#x27;re popular, so I recommend them!</div>
           </div>
@@ -2528,7 +2544,7 @@ function setPersona(p) {
         <span class="ex-num">${i+1}</span>
         <div class="pq-text">${q}</div>
       </div>
-      <button class="audio-btn" data-speak="${(speaks[i] || '').replace(/"/g, '&quot;')}" onclick="playOfficialTts(this.dataset.speak, this)">${u.listen}</button>
+      <button class="audio-btn spk-icon-btn" data-speak="${(speaks[i] || '').replace(/"/g, '&quot;')}" onclick="playOfficialTts(this.dataset.speak, this)" aria-label="${u.listen}" title="${u.listen}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
     </div>
   `).join('');
 }
@@ -2883,7 +2899,7 @@ function renderLessonHomeworkBox() {
           <div class="hw-aloud-jp">${ln.jpHtml}</div>
           <div class="hw-aloud-en">${escHwHtml(ln.en)}</div>
         </div>
-        <button type="button" class="audio-btn" onclick="playOfficialTts('${safeSpk}', this)">Listen</button>
+        <button type="button" class="audio-btn spk-icon-btn" onclick="playOfficialTts('${safeSpk}', this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
       </div>`;
   }).join('');
 

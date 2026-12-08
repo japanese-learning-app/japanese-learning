@@ -4354,6 +4354,40 @@ window.addEventListener('load', () => {
         ok("G79: JLPT N1〜N5単語FC全5画面(+public/) 上部ユニット帯撤去→左サイドバー展開化・カード表裏右上★配置・ヘッダー統合(検索＋マイリスト＋自動再生＋ふりがな) OK (FIX-095)")
 
     # -----------------------------------------------------------------
+    # [G80] 全78レッスンテキスト Listenボタン→S2丸型スピーカーSVG化＆図解「? ですか？」重複解消・全72課固有図解化 (FIX-096)
+    # -----------------------------------------------------------------
+    g80_issues = []
+    _lesson78_paths = sorted(glob.glob(os.path.join(REPO_ROOT, '[01]*', '*.html')))
+    _active78 = []
+    for _lp80 in _lesson78_paths:
+        _txt80 = open(_lp80, encoding='utf-8').read()
+        if 'const LESSON_DATA' in _txt80 and 'visual-diagram-card' in _txt80:
+            _active78.append((os.path.relpath(_lp80, REPO_ROOT), _txt80))
+    if len(_active78) != 78:
+        g80_issues.append(f"新デザインレッスン数が78件ではありません ({len(_active78)}件)")
+    for _rel80, _txt80 in _active78:
+        if '.audio-btn.spk-icon-btn' not in _txt80 or 'background: #E4F4F9;' not in _txt80:
+            g80_issues.append(f"{_rel80} に S2スピーカーボタンCSS(.audio-btn.spk-icon-btn / #E4F4F9)がありません")
+        if '>Listen</button>' in _txt80 or '>${u.listen}</button>' in _txt80:
+            g80_issues.append(f"{_rel80} に旧テキストの Listen ボタンが残存しています")
+        if 'class="audio-btn spk-icon-btn"' not in _txt80:
+            g80_issues.append(f"{_rel80} に .audio-btn.spk-icon-btn ボタンがありません")
+        if '? ですか？' in _txt80:
+            g80_issues.append(f"{_rel80} に '? ですか？' の記号重複が残存しています")
+        if _rel80 == '01_Stage1/Stage1-Lesson1.html':
+            if '<span class="vd-pill-q">ですか？</span>' not in _txt80:
+                g80_issues.append("Stage1-Lesson1.html の疑問ピルが 'ですか？' に修正されていません")
+        elif not _rel80.startswith('01_Stage1/Stage1-Lesson'):
+            if '<span class="vd-small">Noun (Job)</span>' in _txt80:
+                g80_issues.append(f"{_rel80} に Stage1-Lesson1 の旧コピペ図解(わたしは会社員)が残存しています")
+            if '<div class="vd-three-col">' not in _txt80:
+                g80_issues.append(f"{_rel80} にレッスン固有の .vd-three-col 図解がありません")
+    if g80_issues:
+        fail("G80: 全78レッスン S2スピーカーボタン化＆図解修正 (FIX-096)", "; ".join(g80_issues[:5]))
+    else:
+        ok("G80: 全78レッスンテキスト Listenボタン→S2丸型パステルスピーカーSVG(.audio-btn.spk-icon-btn)統一＆Stage1-Lesson1 '? ですか？'解消＆Pre-Stage・Stage2〜14全72課の固有図解化 OK (FIX-096)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

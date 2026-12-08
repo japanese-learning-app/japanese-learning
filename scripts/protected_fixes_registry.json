@@ -1,7 +1,7 @@
 {
   "version": "2026-12-09",
-  "min_protected_fixes": 95,
-  "min_regression_checks": 108,
+  "min_protected_fixes": 96,
+  "min_regression_checks": 109,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -574,6 +574,12 @@
       "category": "JLPT N1〜N5単語FC 上部ユニットバー撤去→左サイドバーアコーディオン化・カード右上★配置(表裏)・ヘッダー統合(検索＋マイリスト＋自動再生＋ふりがな)",
       "requirement": "jlpt_n1〜n5_vocab_cards.html(+public/)の5画面すべてにおいて、①カード上部の旧ユニット/カテゴリ帯(#unitPillsContainer / #btnFilterAll)を撤去し、左サイドバーのカテゴリ選択を押すと配下にUnit一覧(.cat-units-list / buildUnitSubList)が展開する通常FC同一アコーディオン方式にすること。②ツールバーの旧☆ボタンとカード右上の『英➔日』バッジ(#frontModeIndicator)を撤去し、カード表面(#btnStarCurrent)と裏面(#btnStarBack)の右上に通常FC同一のマイリスト追加★ボタンを配置すること。③上部ヘッダーを通常FC同一の検索バー(#searchInput)＋シンプルなマイリスト切替ボタン(#btnFilterStarred / toggleStarredView)＋自動再生トグル(#containerToggleAutoAudio)＋ふりがなトグル(#containerToggleFurigana)へ統一すること",
       "automated_check": "verify_all_regressions.py:G79"
+    },
+    {
+      "id": "FIX-096",
+      "category": "全78レッスンテキストのListenボタンをS2丸型スピーカーSVG化＆図解「? ですか？」重複解消・全72課のレッスン固有図解再構築",
+      "requirement": "①Pre-Stage〜Stage14全78レッスンHTMLにおいて、全音声再生ボタン（例文・ドリル・ペルソナ質問・宿題音読）の『Listen』文字ボタンをS2デザイン（正円36×36px・淡い水色パステル#E4F4F9・枠#9CD8E2・スピーカー線アイコンSVG#006897・再生中#006897塗り＋白アイコン＋音波パルスアニメ .audio-btn.spk-icon-btn）へ統一すること（表示/非表示トグルのテキスト.audio-btnは維持）。②Stage1-Lesson1の『? ですか？』の？重複を『ですか？』へ修正すること。③Pre-Stage(3課)およびStage2〜Stage14(69課)の計72レッスンに残存していたStage1-Lesson1コピペ図解（わたしは会社員）を完全排除し、各レッスン自身の3文型＋具体例文による固有ビジュアル図解(.vd-three-col / .vd-zone)へ置き換えること",
+      "automated_check": "verify_all_regressions.py:G80"
     }
   ]
 }
