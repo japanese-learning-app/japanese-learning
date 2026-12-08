@@ -6681,7 +6681,7 @@
   // --- Data Loading & Persistence ---
   function initData() {
     // Master data version check to ensure newly added cards & furigana updates are immediately visible
-    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261208_2019';
+    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261209_0004';
     const savedVersion = localStorage.getItem('haku_vocab_version');
 
     // 🛡️ Active Auto-Heal: Purge/clean any cards in localStorage where meaning was polluted with "vs" distinction
@@ -10306,36 +10306,39 @@
     const folderCards = vocabList.filter(c => c.folder_id === fc.id);
     const bilingualFolderTitle = getBilingualFolderTitle(fc, currentLang);
 
-    // Wrapper matching Image 2: rounded-2xl border bg-white
+    // Plan A: JLPT N5 Pastel Periwinkle Folder Card
     const folderWrapper = document.createElement('div');
-    folderWrapper.className = 'border border-softBorder rounded-2xl bg-white shadow-2xs overflow-hidden transition-all shrink-0';
+    folderWrapper.className = `border-[1.5px] rounded-2xl overflow-hidden transition-all shrink-0 ${
+      isExpanded
+        ? 'border-deepNavy bg-lightBlueBg shadow-sm'
+        : 'border-pastelBorder bg-lightBlueBg hover:border-deepNavy hover:bg-lightBlueHover'
+    }`;
 
     // Clean 2-line folder header: Line 1 = crisp Japanese title + count; Line 2 = localized subtitle (Teacher Mode: Native · English)
     const folderSubText = (currentLang && currentLang !== 'ja' && fc.trans)
       ? formatDualSubText(fc.trans[currentLang] || fc.trans.en || '', fc.trans.en || '', currentLang)
       : (fc.desc || '');
     const headerDiv = document.createElement('div');
-    headerDiv.className = 'px-2.5 lg:px-3.5 py-2 lg:py-2.5 hover:bg-slate-50 cursor-pointer flex items-center justify-between gap-1.5 select-none transition';
+    headerDiv.className = 'px-3 lg:px-3.5 py-2.5 lg:py-3 cursor-pointer flex items-center justify-between gap-1.5 select-none transition';
     headerDiv.innerHTML = `
       <div class="flex items-center space-x-2 min-w-0 flex-1">
-        <i data-lucide="${isExpanded ? 'folder-open' : 'folder'}" class="w-4 h-4 lg:w-5 lg:h-5 text-deepNavy shrink-0"></i>
         <div class="min-w-0 flex-1 leading-tight">
-          <div class="flex items-baseline gap-1.5 flex-wrap">
-            <span class="text-xs lg:text-[13.5px] font-extrabold text-darkNavyText">${fc.title}</span>
-            <span class="text-[10.5px] text-slate-400 font-semibold shrink-0">${folderCards.length}語</span>
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="text-xs lg:text-[13.5px] font-extrabold text-deepNavy tracking-tight">${fc.title}</span>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-white/80 text-indigoMid font-extrabold shrink-0">${folderCards.length}語</span>
           </div>
-          ${folderSubText && folderSubText !== fc.title ? `<div class="text-[10px] lg:text-[11px] text-slate-500 font-medium truncate mt-0.5">${folderSubText}</div>` : ''}
+          ${folderSubText && folderSubText !== fc.title ? `<div class="text-[10px] lg:text-[11px] text-[#6E7B91] font-semibold truncate mt-0.5">${folderSubText}</div>` : ''}
         </div>
       </div>
-      <div class="flex items-center space-x-0.5 lg:space-x-1.5 shrink-0">
-        <button class="btn-overview-play p-1 text-deepNavy hover:bg-slate-100 rounded-lg transition" title="このフォルダの全単語を学習">
+      <div class="flex items-center space-x-1 lg:space-x-1.5 shrink-0">
+        <button class="btn-overview-play p-1 text-deepNavy hover:bg-white/80 rounded-lg transition" title="このフォルダの全単語を学習">
           <i data-lucide="play" class="w-3.5 h-3.5 lg:w-4 lg:h-4 fill-deepNavy text-deepNavy"></i>
         </button>
-        <button class="btn-overview-test p-1 text-emerald-600 hover:bg-slate-100 rounded-lg transition" title="このフォルダのテストを開始">
-          <i data-lucide="check-circle-2" class="w-3.5 h-3.5 lg:w-4 lg:h-4 text-emerald-600"></i>
+        <button class="btn-overview-test p-1 text-[#0E877D] hover:bg-white/80 rounded-lg transition" title="このフォルダのテストを開始">
+          <i data-lucide="check-circle-2" class="w-3.5 h-3.5 lg:w-4 lg:h-4 text-[#0E877D]"></i>
         </button>
-        <button class="btn-overview-toggle p-0.5 text-slate-400 hover:text-deepNavy transition" title="${isExpanded ? '閉じる' : '開く'}">
-          <i data-lucide="${isExpanded ? 'chevron-up' : 'chevron-down'}" class="w-4 h-4"></i>
+        <button class="btn-overview-toggle w-6 h-6 rounded-full bg-deepNavy text-white flex items-center justify-center shadow-2xs transition" title="${isExpanded ? '閉じる' : '開く'}">
+          <i data-lucide="${isExpanded ? 'chevron-up' : 'chevron-down'}" class="w-3.5 h-3.5"></i>
         </button>
       </div>
     `;
@@ -10366,10 +10369,10 @@
 
     folderWrapper.appendChild(headerDiv);
 
-    // Collapsible units list inside this folder
+    // Collapsible units list inside this folder (Plan A: Clean White Inner List)
     if (isExpanded) {
       const unitsContainer = document.createElement('div');
-      unitsContainer.className = 'py-1 px-2 space-y-1 border-t border-slate-100 bg-slate-50/50 max-h-[340px] sm:max-h-[400px] overflow-y-auto overscroll-contain units-scroll-container';
+      unitsContainer.className = 'p-2 space-y-1 border-t border-softBorder bg-white max-h-[340px] sm:max-h-[400px] overflow-y-auto overscroll-contain units-scroll-container';
 
       const [minSec, maxSec] = fc.range;
       const secNumsToRender = [];
@@ -10396,19 +10399,19 @@
         const unitItem = document.createElement('div');
         unitItem.className = `group flex items-center justify-between px-2.5 py-2 rounded-xl cursor-pointer transition text-xs ${
           isCurrentActive
-            ? 'bg-lightBlueBg/80 border-2 border-deepNavy text-deepNavy font-bold shadow-xs'
-            : 'bg-white border border-slate-200/80 hover:border-deepNavy hover:bg-blue-50/30 text-slate-800'
+            ? 'bg-lightBlueBg border border-pastelBorder text-deepNavy font-bold'
+            : 'bg-transparent border border-transparent hover:border-softBorder hover:bg-[#F5F7FA] text-darkNavyText'
         }`;
         unitItem.innerHTML = `
           <div class="flex items-center space-x-2 min-w-0 flex-1 pr-2">
-            <span class="w-5 h-5 rounded-md ${isCurrentActive ? 'bg-deepNavy text-white' : 'bg-slate-100 text-slate-700'} font-bold text-[10px] flex items-center justify-center shrink-0">${numDisplay}</span>
+            <span class="w-6 h-6 rounded-lg ${isCurrentActive ? 'bg-deepNavy text-white' : 'bg-[#F5F7FA] text-indigoMid'} font-extrabold text-[11px] flex items-center justify-center shrink-0">${numDisplay}</span>
             <div class="min-w-0 flex-1 leading-tight">
               <div class="font-bold text-xs truncate">${rawSecTitle}</div>
-              ${secSubText && secSubText !== rawSecTitle ? `<div class="text-[10px] text-slate-500 font-medium truncate mt-0.5">${secSubText}</div>` : ''}
+              ${secSubText && secSubText !== rawSecTitle ? `<div class="text-[10px] text-[#6E7B91] font-medium truncate mt-0.5">${secSubText}</div>` : ''}
             </div>
           </div>
-          <div class="flex items-center space-x-1 shrink-0 text-slate-400">
-            <span class="text-[10px] px-1.5 py-0.5 rounded font-medium ${isCurrentActive ? 'bg-deepNavy text-white' : 'bg-slate-100 text-slate-600'}">${secCards.length}語</span>
+          <div class="flex items-center space-x-1 shrink-0 text-[#6E7B91]">
+            <span class="text-[10px] font-bold ${isCurrentActive ? 'text-deepNavy' : 'text-[#6E7B91]'}">${secCards.length}語</span>
             <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-300 group-hover:text-deepNavy transition"></i>
           </div>
         `;
@@ -10433,27 +10436,27 @@
     const isSelected = (currentDeckFilter === 'mine');
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = `w-full p-2.5 rounded-2xl border transition flex items-center justify-between text-left shadow-2xs ${
+    btn.className = `w-full p-2.5 rounded-2xl border-[1.5px] transition flex items-center justify-between text-left ${
       isSelected
-        ? 'bg-amber-50 border-amber-400 ring-1 ring-amber-300'
-        : 'bg-gradient-to-r from-amber-50/80 to-rose-50/70 border-amber-200 hover:border-amber-400'
+        ? 'bg-[#FFF4C2] border-[#283655] shadow-xs'
+        : 'bg-[#FFF8E6] border-[#DEC96F] hover:border-[#283655] hover:bg-[#FFF4C2]'
     }`;
     const title = isJa ? 'あなた専用の単語帳' : 'My Custom Deck';
     const sub = isJa ? '授業で追加された専用カード' : 'Personal lesson vocabulary';
     const countLabel = isJa ? `${myCardsCount}語` : `${myCardsCount}`;
     btn.innerHTML = `
       <div class="flex items-center space-x-2.5 min-w-0">
-        <div class="w-8 h-8 rounded-xl bg-amber-400 text-white flex items-center justify-center shrink-0 shadow-2xs">
+        <div class="w-8 h-8 rounded-xl bg-deepNavy text-[#FFF4C2] flex items-center justify-center shrink-0">
           <i data-lucide="sparkles" class="w-4 h-4"></i>
         </div>
         <div class="min-w-0">
           <div class="text-xs font-extrabold text-darkNavyText truncate">${title}</div>
-          <div class="text-[10px] text-slate-500 truncate">${sub}</div>
+          <div class="text-[10px] text-[#6E7B91] font-semibold truncate">${sub}</div>
         </div>
       </div>
-      <div class="flex items-center space-x-1 shrink-0">
-        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white text-amber-700 border border-amber-200">${countLabel}</span>
-        <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-amber-600"></i>
+      <div class="flex items-center space-x-1.5 shrink-0">
+        <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-white text-deepNavy border border-[#DEC96F]">${countLabel}</span>
+        <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-deepNavy"></i>
       </div>
     `;
     btn.addEventListener('click', () => {
@@ -13818,8 +13821,8 @@
     const navMylist = document.getElementById('navMylist');
     const navJlpt = document.getElementById('navJlpt');
 
-    const inactiveClass = 'flex-1 max-w-[160px] py-1.5 px-1.5 sm:px-2.5 rounded-full border border-softBorder hover:border-deepNavy bg-white text-slate-700 flex items-center justify-center gap-1 transition shrink-0 whitespace-nowrap';
-    const activeClass = 'flex-1 max-w-[160px] py-1.5 px-1.5 sm:px-2.5 rounded-full text-white bg-deepNavy flex items-center justify-center gap-1 transition shadow-xs shrink-0 whitespace-nowrap';
+    const inactiveClass = 'flex-1 max-w-[160px] py-1.5 sm:py-2 px-1.5 sm:px-3 rounded-lg border border-transparent hover:bg-white/10 text-white/80 hover:text-white flex items-center justify-center gap-1 sm:gap-1.5 transition shrink-0 whitespace-nowrap';
+    const activeClass = 'flex-1 max-w-[160px] py-1.5 sm:py-2 px-1.5 sm:px-3 rounded-lg text-white bg-white/20 border border-white/25 flex items-center justify-center gap-1 sm:gap-1.5 transition shrink-0 whitespace-nowrap';
 
     if (navStudy) navStudy.className = (viewName === 'flashcards') ? activeClass : inactiveClass;
     if (navQuiz) navQuiz.className = (viewName === 'quiz' || viewName === 'test') ? activeClass : inactiveClass;
@@ -13927,16 +13930,16 @@
         }
       }
 
-      // スマホ版「あ」ボタンのUI更新（人型アイコンと同じ半透明ホワイト系デザイン）
+      // スマホ版「あ」ボタンのUI更新（Plan A 白ヘッダー対応インディゴ切替）
       const btnMobile = document.getElementById('btnToggleFuriganaMobile');
       const labelMobile = document.getElementById('labelToggleFuriganaMobile');
       if (btnMobile && labelMobile) {
         if (isFuriganaEnabled) {
-          btnMobile.className = 'md:hidden w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/25 hover:bg-white/35 text-white ring-1 ring-white/30 flex items-center justify-center transition active:scale-95';
-          labelMobile.className = 'text-xs sm:text-sm font-black leading-none font-jp text-white';
+          btnMobile.className = 'md:hidden w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-deepNavy hover:bg-deepNavyHover text-white border border-deepNavy flex items-center justify-center transition active:scale-95';
+          labelMobile.className = 'text-xs font-black leading-none font-jp text-white';
         } else {
-          btnMobile.className = 'md:hidden w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/10 hover:bg-white/20 text-white/40 flex items-center justify-center transition active:scale-95';
-          labelMobile.className = 'text-xs sm:text-sm font-bold leading-none font-jp text-white/40 line-through';
+          btnMobile.className = 'md:hidden w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#F5F7FA] hover:bg-lightBlueBg text-slate-400 border border-softBorder flex items-center justify-center transition active:scale-95';
+          labelMobile.className = 'text-xs font-bold leading-none font-jp text-slate-400 line-through';
         }
       }
     }
@@ -13954,15 +13957,15 @@
         }
       }
 
-      // スマホ版「音のマーク」ボタンのUI更新（人型アイコンと同じ半透明ホワイト系デザイン）
+      // スマホ版「音のマーク」ボタンのUI更新（Plan A 白ヘッダー対応インディゴ切替）
       const btnMobile = document.getElementById('btnToggleAutoAudioMobile');
       if (btnMobile) {
         if (isAutoAudioEnabled) {
-          btnMobile.className = 'md:hidden w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/25 hover:bg-white/35 text-white ring-1 ring-white/30 flex items-center justify-center transition active:scale-95';
-          btnMobile.innerHTML = '<i data-lucide="volume-2" class="w-4 h-4 text-white"></i>';
+          btnMobile.className = 'md:hidden w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-deepNavy hover:bg-deepNavyHover text-white border border-deepNavy flex items-center justify-center transition active:scale-95';
+          btnMobile.innerHTML = '<i data-lucide="volume-2" class="w-3.5 h-3.5 text-white"></i>';
         } else {
-          btnMobile.className = 'md:hidden w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/10 hover:bg-white/20 text-white/40 flex items-center justify-center transition active:scale-95';
-          btnMobile.innerHTML = '<i data-lucide="volume-x" class="w-4 h-4 text-white/40"></i>';
+          btnMobile.className = 'md:hidden w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#F5F7FA] hover:bg-lightBlueBg text-slate-400 border border-softBorder flex items-center justify-center transition active:scale-95';
+          btnMobile.innerHTML = '<i data-lucide="volume-x" class="w-3.5 h-3.5 text-slate-400"></i>';
         }
         if (window.lucide) {
           lucide.createIcons({ root: btnMobile });

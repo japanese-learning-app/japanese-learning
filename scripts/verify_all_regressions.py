@@ -4035,6 +4035,39 @@ window.addEventListener('load', () => {
         ok("G68: 生徒詳細(mypage.html)初期表示の黒板スタジオ非表示化＆授業の復習カレンダーデフォルト表示＋実Chrome E2E OK (FIX-084)")
 
     # -----------------------------------------------------------------
+    # [G69] フラッシュカード画面(index.html)の案A（インディゴ×ペリウィンクル）ホーム統一デザイン刷新 (FIX-085)
+    # -----------------------------------------------------------------
+    g69_issues = []
+    _pub_idx69 = read_text('public/index.html')
+    _pub_appjs69 = read_text('public/js/app.js')
+    if index_html != _pub_idx69:
+        g69_issues.append("index.html と public/index.html が不一致です")
+    if app_js != _pub_appjs69:
+        g69_issues.append("js/app.js と public/js/app.js が不一致です")
+    for _req69 in (
+        "deepNavy: '#283655'",
+        "pageBg: '#F1F1F2'",
+        "lightBlueBg: '#EEF2F8'",
+        "pastelBorder: '#C0CCE0'",
+        "indigoMid: '#43587D'",
+        'fc-card-front-plan-a',
+        '<body class="bg-pageBg text-darkNavyText',
+        'w-full bg-deepNavy text-white',
+    ):
+        if _req69 not in index_html:
+            g69_issues.append(f"index.html に案Aデザイン必須トークン '{_req69}' が欠落しています")
+    for _old69 in ("#D5EDF8", "#CE5A73", "bg-lightBlueBg text-slate-800"):
+        if _old69 in index_html:
+            g69_issues.append(f"index.html に旧デザインの色/クラス '{_old69}' が残存しています")
+    for _js69 in ("border-pastelBorder bg-lightBlueBg", "bg-white/20 border border-white/25", "bg-deepNavy hover:bg-deepNavyHover text-white border border-deepNavy"):
+        if _js69 not in app_js:
+            g69_issues.append(f"js/app.js に案A連動クラス '{_js69}' が欠落しています")
+    if g69_issues:
+        fail("G69: フラッシュカード画面(index.html)の案A(インディゴ×ペリウィンクル)ホーム統一刷新 (FIX-085)", "; ".join(g69_issues[:5]))
+    else:
+        ok("G69: フラッシュカード画面(index.html / js/app.js + public/) 案A(インディゴ#283655×ペリウィンクル#EEF2F8)ホーム統一デザイン刷新＆旧水色/ピンク完全排除 OK (FIX-085)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

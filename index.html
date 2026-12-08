@@ -25,13 +25,18 @@
             jp: ['"Yu Gothic"', 'YuGothic', '"Hiragino Kaku Gothic ProN"', '"Noto Sans JP"', 'sans-serif']
           },
           colors: {
-            deepNavy: '#1E557E',      /* Reference top bar / main button */
-            lightBlueBg: '#D5EDF8',   /* Reference light blue background */
-            coralPink: '#CE5A73',     /* Deep rose pink requested by user */
-            coralPinkHover: '#B84A62',
-            softBorder: '#BDE0F2',
+            deepNavy: '#283655',      /* Plan A: Home unified Deep Indigo */
+            deepNavyHover: '#1E1F26', /* Midnight hover */
+            indigoMid: '#43587D',     /* JLPT N5 accent / furigana */
+            pageBg: '#F1F1F2',        /* Home unified Overcast light gray */
+            lightBlueBg: '#EEF2F8',   /* JLPT N5 pastel periwinkle surface */
+            lightBlueHover: '#E5ECF5',/* JLPT N5 pastel hover */
+            coralPink: '#283655',     /* Unified primary indigo accent */
+            coralPinkHover: '#1E1F26',
+            softBorder: '#D9DFEA',    /* Home unified subtle border */
+            pastelBorder: '#C0CCE0',  /* JLPT N5 pastel border */
             cardBg: '#FFFFFF',
-            darkNavyText: '#103956'
+            darkNavyText: '#1E1F26'   /* Home unified Midnight text */
           }
         }
       }
@@ -53,7 +58,7 @@
     rt {
       font-size: 0.72em;
       font-weight: 700;
-      color: #1E557E;
+      color: #43587D;
       line-height: 1.1;
       letter-spacing: 0.02em;
       user-select: none !important;
@@ -63,7 +68,7 @@
     }
     body {
       -webkit-tap-highlight-color: transparent;
-      font-family: 'Inter', "Yu Gothic", YuGothic, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", 'Inter', "Yu Gothic", YuGothic, "Noto Sans JP", sans-serif;
     }
     .jp-font {
       font-family: "Yu Gothic", YuGothic, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
@@ -150,83 +155,61 @@
       background: #94a3b8;
     }
 
-    /* 3D Skeuomorphic Toggle Switch (中ピンク & ぷっくり立体感) */
+    /* Plan A: Modern Flat Toggle Switch (ホーム統一インディゴ) */
     .toggle-pill-track {
       position: relative;
       display: inline-flex;
       align-items: center;
-      width: 58px;
-      height: 26px;
+      width: 38px;
+      height: 22px;
       border-radius: 9999px;
-      border: 2px solid #ffffff;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.25), inset 0 2px 4px rgba(0,0,0,0.25);
+      border: none;
       cursor: pointer;
       user-select: none;
-      transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      transition: background-color 0.2s ease, box-shadow 0.2s ease;
       overflow: hidden;
       flex-shrink: 0;
     }
     .toggle-pill-track.is-on {
-      background: linear-gradient(180deg, #D96982 0%, #CE5A73 50%, #B84A62 100%);
-      box-shadow: 0 2px 6px rgba(206, 90, 115, 0.45), inset 0 2px 4px rgba(0,0,0,0.15);
+      background: #283655;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.12);
     }
     .toggle-pill-track.is-off {
-      background: linear-gradient(180deg, #64748B 0%, #475569 50%, #334155 100%);
-      box-shadow: 0 2px 4px rgba(0,0,0,0.2), inset 0 2px 4px rgba(0,0,0,0.3);
+      background: #CBD5E1;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.08);
     }
     .toggle-pill-thumb {
       position: absolute;
-      top: 1.5px;
-      width: 19px;
-      height: 19px;
+      top: 3px;
+      left: 0;
+      width: 16px;
+      height: 16px;
       border-radius: 9999px;
-      background: radial-gradient(circle at 35% 30%, #ffffff 0%, #f1f5f9 60%, #cbd5e1 100%);
-      box-shadow: 0 2px 4px rgba(0,0,0,0.35), inset 0 1px 1px #ffffff, inset 0 -1px 2px rgba(0,0,0,0.2);
-      transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      background: #FFFFFF;
+      box-shadow: 0 1px 3px rgba(30, 31, 38, 0.22);
+      transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
       z-index: 2;
     }
-    .toggle-pill-thumb::after {
-      content: '';
-      width: 5px;
-      height: 5px;
-      border-radius: 9999px;
-      background: radial-gradient(circle at 35% 30%, #e2e8f0 0%, #94a3b8 100%);
-      box-shadow: inset 0 1px 1px rgba(0,0,0,0.2);
-    }
     .toggle-pill-track.is-on .toggle-pill-thumb {
-      transform: translateX(33px);
+      transform: translateX(19px);
     }
     .toggle-pill-track.is-off .toggle-pill-thumb {
-      transform: translateX(2px);
+      transform: translateX(3px);
     }
     .toggle-pill-text {
+      display: none;
+    }
+
+    /* Plan A: Top Indigo Accent Stripe on Flashcard Front */
+    .fc-card-front-plan-a::before {
+      content: "";
       position: absolute;
-      font-size: 10px;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      line-height: 1;
-      color: #ffffff;
-      text-shadow: 0 1px 2px rgba(0,0,0,0.4);
-      z-index: 1;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: #283655;
       pointer-events: none;
-      transition: opacity 0.2s ease;
-    }
-    .toggle-pill-text-on {
-      left: 7px;
-      opacity: 0;
-    }
-    .toggle-pill-text-off {
-      right: 7px;
-      opacity: 0;
-    }
-    .toggle-pill-track.is-on .toggle-pill-text-on {
-      opacity: 1;
-    }
-    .toggle-pill-track.is-off .toggle-pill-text-off {
-      opacity: 1;
     }
 
     /* レスポンシブヘッダートグル表示制御（端末・回線速度問わず100%確実に適用） */
@@ -403,41 +386,42 @@
     }
   </style>
 </head>
-<body class="bg-lightBlueBg text-slate-800 min-h-screen flex flex-col antialiased select-none">
+<body class="bg-pageBg text-darkNavyText min-h-screen flex flex-col antialiased select-none">
 
-  <!-- Top Navigation Header -->
-  <header class="sticky top-0 z-40 bg-deepNavy text-white px-2.5 sm:px-4 py-2 shadow-sm flex items-center justify-between gap-1.5 sm:gap-3">
+  <!-- Top Navigation Header (Plan A: Home Unified White Header + Indigo Search Pill) -->
+  <header class="sticky top-0 z-40 bg-white text-darkNavyText border-b border-softBorder shadow-[0_1px_2px_rgba(30,31,38,0.03)]">
+    <div class="max-w-5xl mx-auto px-2 sm:px-4 h-[52px] sm:h-[62px] flex items-center justify-between gap-1.5 sm:gap-3">
     <!-- Left Section: Hamburger Menu & Home Button -->
-    <div class="flex items-center space-x-1.5 sm:space-x-2 shrink-0">
-      <button id="btnOpenMenuDrawer" class="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition active:scale-95" title="Menu">
-        <i data-lucide="menu" class="w-5 h-5"></i>
+    <div class="flex items-center space-x-1 sm:space-x-2 shrink-0">
+      <button id="btnOpenMenuDrawer" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl border border-softBorder bg-white hover:border-deepNavy hover:bg-lightBlueBg text-darkNavyText hover:text-deepNavy flex items-center justify-center transition active:scale-95" title="Menu">
+        <i data-lucide="menu" class="w-4 h-4 sm:w-5 sm:h-5"></i>
       </button>
-      <a href="app.html" id="btnHeaderHome" class="px-2 sm:px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold flex items-center space-x-1 transition active:scale-95" style="text-decoration:none;" title="ホームに戻る (Back to Home)">
+      <a href="app.html" id="btnHeaderHome" class="h-8 sm:h-9 px-2 sm:px-3 rounded-xl border border-softBorder bg-white hover:border-deepNavy hover:bg-lightBlueBg text-darkNavyText hover:text-deepNavy text-xs font-bold flex items-center space-x-1.5 transition active:scale-95" style="text-decoration:none;" title="ホームに戻る (Back to Home)">
         <i data-lucide="home" class="w-4 h-4 shrink-0"></i>
         <span id="btnHeaderHomeLabel" class="hidden sm:inline">ホーム</span>
       </a>
-      <span id="headerStudentBadge" class="hidden lg:inline-block text-[10px] text-blue-100 font-medium bg-white/10 px-2 py-0.5 rounded-full">Guest</span>
+      <span id="headerStudentBadge" class="hidden lg:inline-block text-[11px] text-indigoMid font-bold bg-lightBlueBg border border-pastelBorder px-2.5 py-0.5 rounded-full">Guest</span>
     </div>
 
-    <!-- Center Section: Integrated Search Bar -->
+    <!-- Center Section: Integrated Search Bar (Home-style Indigo Pill) -->
     <div class="flex-1 min-w-0 max-w-md relative flex items-center">
-      <input type="text" id="globalTopSearchInput" placeholder="Search words..." class="w-full min-w-0 text-xs sm:text-sm py-1.5 sm:py-2 pl-[34px] sm:pl-[38px] pr-7 sm:pr-8 rounded-full border border-white/20 bg-white/15 focus:bg-white text-white focus:text-slate-800 placeholder-white/70 focus:placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-coralPink shadow-inner transition">
-      <i data-lucide="search" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white/70 absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-      <button id="btnClearTopSearch" class="absolute right-2.5 sm:right-3 top-1/2 -translate-y-1/2 text-white/70 hover:text-white hidden" title="Clear">
+      <input type="text" id="globalTopSearchInput" placeholder="Search words..." class="w-full min-w-0 text-xs sm:text-sm py-1.5 sm:py-2 pl-7 sm:pl-[38px] pr-6 sm:pr-8 rounded-full border-[1.5px] sm:border-2 border-deepNavy bg-white text-darkNavyText placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-lightBlueBg transition">
+      <i data-lucide="search" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-deepNavy absolute left-2.5 sm:left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+      <button id="btnClearTopSearch" class="absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-deepNavy hidden" title="Clear">
         <i data-lucide="x" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
       </button>
 
       <!-- Search Results Floating Dropdown (スマホ画面では全幅で大きく表示し、PCでは検索窓真下に表示) -->
-      <div id="searchDropdownContainer" class="hidden fixed left-2 right-2 sm:left-4 sm:right-4 top-[52px] sm:top-[56px] md:absolute md:left-0 md:right-0 md:top-full mt-1.5 bg-white rounded-2xl border-2 border-softBorder shadow-2xl max-h-[72vh] overflow-y-auto z-50 p-2.5 sm:p-4 space-y-2.5">
+      <div id="searchDropdownContainer" class="hidden fixed left-2 right-2 sm:left-4 sm:right-4 top-[54px] sm:top-[60px] md:absolute md:left-0 md:right-0 md:top-full mt-1.5 bg-white rounded-2xl border-2 border-pastelBorder shadow-2xl max-h-[72vh] overflow-y-auto z-50 p-2.5 sm:p-4 space-y-2.5">
         <!-- Dynamically rendered search results -->
       </div>
     </div>
 
-    <!-- Right Section: Auto Audio, Furigana, Help Guide, User Profile, Admin Lock -->
+    <!-- Right Section: Auto Audio, Furigana, Help Guide, Admin Settings -->
     <div class="flex items-center space-x-1 sm:space-x-2 shrink-0">
       <!-- 【PC版】自動再生 (Auto Audio) Toggle Switch -->
-      <div class="hidden md:flex items-center space-x-1 cursor-pointer select-none" id="containerToggleAutoAudio" title="自動再生 (ON / OFF)">
-        <span class="text-[11px] font-bold text-white tracking-tight hidden sm:inline">自動再生</span>
+      <div class="hidden md:flex items-center space-x-2 px-2.5 py-1.5 rounded-xl border border-softBorder bg-[#F5F7FA] hover:border-pastelBorder hover:bg-lightBlueBg cursor-pointer select-none transition" id="containerToggleAutoAudio" title="自動再生 (ON / OFF)">
+        <span class="text-[11px] font-bold text-darkNavyText tracking-tight hidden sm:inline">自動再生</span>
         <div id="btnToggleAutoAudio" class="toggle-pill-track is-off" role="switch" aria-checked="false">
           <span class="toggle-pill-text toggle-pill-text-on">ON</span>
           <span class="toggle-pill-text toggle-pill-text-off">OFF</span>
@@ -446,8 +430,8 @@
       </div>
 
       <!-- 【PC版】ふりがな (Furigana) Toggle Switch -->
-      <div class="hidden md:flex items-center space-x-1 cursor-pointer select-none" id="containerToggleFurigana" title="ふりがな (ON / OFF)">
-        <span class="text-[11px] font-bold text-white tracking-tight hidden sm:inline">ふりがな</span>
+      <div class="hidden md:flex items-center space-x-2 px-2.5 py-1.5 rounded-xl border border-softBorder bg-[#F5F7FA] hover:border-pastelBorder hover:bg-lightBlueBg cursor-pointer select-none transition" id="containerToggleFurigana" title="ふりがな (ON / OFF)">
+        <span class="text-[11px] font-bold text-darkNavyText tracking-tight hidden sm:inline">ふりがな</span>
         <div id="btnToggleFurigana" class="toggle-pill-track is-on" role="switch" aria-checked="true">
           <span class="toggle-pill-text toggle-pill-text-on">ON</span>
           <span class="toggle-pill-text toggle-pill-text-off">OFF</span>
@@ -455,44 +439,45 @@
         </div>
       </div>
 
-      <!-- 【スマホ版】自動音声ボタン（音のマーク・人型アイコンと同トーン） -->
-      <button id="btnToggleAutoAudioMobile" class="md:hidden w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition active:scale-95" title="自動音声 (ON / OFF)">
-        <i id="iconToggleAutoAudioMobile" data-lucide="volume-x" class="w-4 h-4 text-white/50"></i>
+      <!-- 【スマホ版】自動音声ボタン -->
+      <button id="btnToggleAutoAudioMobile" class="md:hidden w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-softBorder bg-[#F5F7FA] hover:border-deepNavy text-slate-500 flex items-center justify-center transition active:scale-95" title="自動音声 (ON / OFF)">
+        <i id="iconToggleAutoAudioMobile" data-lucide="volume-x" class="w-3.5 h-3.5 text-slate-400"></i>
       </button>
 
-      <!-- 【スマホ版】ふりがなボタン（「あ」・人型アイコンと同トーン） -->
-      <button id="btnToggleFuriganaMobile" class="md:hidden w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition active:scale-95" title="ふりがな (ON / OFF)">
-        <span id="labelToggleFuriganaMobile" class="text-xs font-black leading-none font-jp">あ</span>
+      <!-- 【スマホ版】ふりがなボタン（「あ」） -->
+      <button id="btnToggleFuriganaMobile" class="md:hidden w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-deepNavy bg-deepNavy text-white flex items-center justify-center transition active:scale-95" title="ふりがな (ON / OFF)">
+        <span id="labelToggleFuriganaMobile" class="text-xs font-black leading-none font-jp text-white">あ</span>
       </button>
 
       <!-- ? 使い方ガイド (Help Guide) Button -->
-      <button id="btnHelpGuide" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition active:scale-95" title="使い方ガイド">
+      <button id="btnHelpGuide" class="w-7 h-7 sm:w-9 sm:h-9 rounded-full border-[1.5px] border-indigoMid bg-white hover:bg-deepNavy hover:border-deepNavy text-darkNavyText hover:text-white flex items-center justify-center transition active:scale-95" title="使い方ガイド">
         <span class="text-xs sm:text-sm font-black leading-none">?</span>
       </button>
 
       <!-- Quick Action: Teacher Dashboard & Student Manager (先生ログイン時のみ表示・生徒はホームのログインを自動引き継ぎ) -->
-      <button id="userBtn" class="hidden w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-emerald-400/25 hover:bg-emerald-400/40 border border-emerald-300/60 text-emerald-100 items-center justify-center transition active:scale-95" title="先生ダッシュボード・生徒管理">
+      <button id="userBtn" class="hidden w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-lightBlueBg hover:bg-deepNavy border border-pastelBorder hover:border-deepNavy text-deepNavy hover:text-white items-center justify-center transition active:scale-95" title="先生ダッシュボード・生徒管理">
         <i data-lucide="settings" class="w-4 h-4"></i>
       </button>
     </div>
+    </div>
   </header>
 
-  <!-- Navigation Tabs (Full-bleed bar, 1-line compact on mobile 375px+) -->
-  <div class="w-full bg-white/90 backdrop-blur-sm border-b border-softBorder">
-    <nav class="px-2 sm:px-3 py-1.5 flex justify-center text-[11px] sm:text-xs font-bold text-slate-600 gap-1 sm:gap-2 max-w-4xl mx-auto w-full overflow-x-auto no-scrollbar">
-      <button id="navStudy" class="flex-1 max-w-[160px] py-1.5 px-1.5 sm:px-2.5 rounded-full text-white bg-deepNavy flex items-center justify-center gap-1 transition shadow-xs shrink-0 whitespace-nowrap">
+  <!-- Navigation Tabs (Plan A: Home Unified Deep Indigo Ribbon Bar) -->
+  <div class="w-full bg-deepNavy text-white">
+    <nav class="px-2 sm:px-3 py-1.5 sm:py-2 flex justify-center text-[11px] sm:text-xs font-bold gap-1 sm:gap-2 max-w-4xl mx-auto w-full overflow-x-auto no-scrollbar">
+      <button id="navStudy" class="flex-1 max-w-[160px] py-1.5 sm:py-2 px-1.5 sm:px-3 rounded-lg text-white bg-white/20 border border-white/25 flex items-center justify-center gap-1 sm:gap-1.5 transition shrink-0 whitespace-nowrap">
         <i data-lucide="layers" class="w-3.5 h-3.5 shrink-0"></i>
         <span id="navStudyLabel">カード</span>
       </button>
-      <button id="navQuiz" class="flex-1 max-w-[160px] py-1.5 px-1.5 sm:px-2.5 rounded-full border border-softBorder hover:border-deepNavy bg-white text-slate-700 flex items-center justify-center gap-1 transition shrink-0 whitespace-nowrap">
+      <button id="navQuiz" class="flex-1 max-w-[160px] py-1.5 sm:py-2 px-1.5 sm:px-3 rounded-lg border border-transparent hover:bg-white/10 text-white/80 hover:text-white flex items-center justify-center gap-1 sm:gap-1.5 transition shrink-0 whitespace-nowrap">
         <i data-lucide="help-circle" class="w-3.5 h-3.5 shrink-0"></i>
         <span id="navQuizLabel">テスト</span>
       </button>
-      <button id="navMylist" class="flex-1 max-w-[160px] py-1.5 px-1.5 sm:px-2.5 rounded-full border border-softBorder hover:border-deepNavy bg-white text-slate-700 flex items-center justify-center gap-1 transition shrink-0 whitespace-nowrap">
-        <i data-lucide="star" class="w-3.5 h-3.5 text-coralPink shrink-0"></i>
+      <button id="navMylist" class="flex-1 max-w-[160px] py-1.5 sm:py-2 px-1.5 sm:px-3 rounded-lg border border-transparent hover:bg-white/10 text-white/80 hover:text-white flex items-center justify-center gap-1 sm:gap-1.5 transition shrink-0 whitespace-nowrap">
+        <i data-lucide="star" class="w-3.5 h-3.5 text-[#FFF4C2] shrink-0"></i>
         <span><span id="navMylistLabel">マイリスト</span> (<span id="mylistCountBadge">0</span>)</span>
       </button>
-      <button id="navJlpt" class="flex-1 max-w-[160px] py-1.5 px-1.5 sm:px-2.5 rounded-full border border-softBorder hover:border-deepNavy bg-white text-slate-700 flex items-center justify-center gap-1 transition shrink-0 whitespace-nowrap">
+      <button id="navJlpt" class="flex-1 max-w-[160px] py-1.5 sm:py-2 px-1.5 sm:px-3 rounded-lg border border-transparent hover:bg-white/10 text-white/80 hover:text-white flex items-center justify-center gap-1 sm:gap-1.5 transition shrink-0 whitespace-nowrap">
         <i data-lucide="book-open" class="w-3.5 h-3.5 shrink-0"></i>
         <span id="navJlptLabel">JLPT</span>
       </button>
@@ -507,15 +492,15 @@
 
       <!-- LEFT COLUMN: SIDEBAR FOLDERS & UNITS (Hidden on Mobile, Balanced on Tablet md:, Wider on Desktop lg:) -->
       <aside id="vocabSidebar" class="hidden md:block w-full md:w-[292px] lg:w-80 xl:w-96 shrink-0 space-y-2">
-        <div class="bg-white rounded-2xl p-3 border border-softBorder shadow-sm space-y-2">
-          <div class="flex items-center justify-between pb-1">
-            <span id="folderOverviewTitle" class="text-xs font-bold text-darkNavyText">Select Folder</span>
-            <button id="btnShuffleAll" class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-coralPink text-white hover:bg-coralPinkHover flex items-center space-x-1 transition shadow-xs">
+        <div class="bg-white rounded-2xl p-3.5 border border-softBorder shadow-[0_2px_10px_rgba(30,31,38,0.03)] space-y-2.5">
+          <div class="flex items-center justify-between pb-2 border-b border-softBorder">
+            <span id="folderOverviewTitle" class="text-xs font-extrabold text-darkNavyText">Select Folder</span>
+            <button id="btnShuffleAll" class="px-2.5 py-1 text-[10px] font-extrabold rounded-full bg-lightBlueBg border border-pastelBorder text-deepNavy hover:bg-deepNavy hover:border-deepNavy hover:text-white flex items-center space-x-1 transition">
               <i data-lucide="shuffle" class="w-3 h-3"></i>
               <span id="btnShuffleAllLabel">Shuffle All Units</span>
             </button>
           </div>
-          <div class="flex flex-col space-y-2 max-h-[calc(100vh-180px)] overflow-y-auto pr-1 pb-24" id="folderButtonsContainer">
+          <div class="flex flex-col space-y-2.5 max-h-[calc(100vh-180px)] overflow-y-auto pr-1 pb-24" id="folderButtonsContainer">
             <!-- Dynamically populated vertical accordion folders -->
           </div>
         </div>
@@ -527,22 +512,22 @@
         <!-- Folder / Unit Panels & Active Study Strip -->
         <div class="mb-1.5 space-y-2">
           <!-- LEVEL 1: Folder Card Grid (Mobile only fallback when sidebar is hidden on small screens) -->
-          <div id="folderOverviewPanel" class="md:hidden bg-white rounded-2xl p-3 border border-softBorder shadow-sm space-y-2">
-            <div class="flex items-center justify-between pb-1">
-              <span id="folderOverviewTitleMobile" class="text-xs font-bold text-darkNavyText">Select Folder</span>
-              <button id="btnShuffleAllMobile" class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-coralPink text-white hover:bg-coralPinkHover flex items-center space-x-1 transition shadow-xs">
+          <div id="folderOverviewPanel" class="md:hidden bg-white rounded-2xl p-3.5 border border-softBorder shadow-[0_2px_10px_rgba(30,31,38,0.03)] space-y-2.5">
+            <div class="flex items-center justify-between pb-2 border-b border-softBorder">
+              <span id="folderOverviewTitleMobile" class="text-xs font-extrabold text-darkNavyText">Select Folder</span>
+              <button id="btnShuffleAllMobile" class="px-2.5 py-1 text-[10px] font-extrabold rounded-full bg-lightBlueBg border border-pastelBorder text-deepNavy hover:bg-deepNavy hover:border-deepNavy hover:text-white flex items-center space-x-1 transition">
                 <i data-lucide="shuffle" class="w-3 h-3"></i>
                 <span>Shuffle All Units</span>
               </button>
             </div>
-            <div class="flex flex-col space-y-2 pb-1" id="folderButtonsContainerMobile">
+            <div class="flex flex-col space-y-2.5 pb-1" id="folderButtonsContainerMobile">
               <!-- Dynamically populated vertical accordion folders on mobile -->
             </div>
           </div>
 
           <!-- LEVEL 2: Unit List Panel -->
-          <div id="unitListPanel" class="hidden bg-white rounded-2xl p-3 border border-softBorder shadow-sm space-y-2">
-            <div class="flex items-center justify-between pb-1.5 border-b border-slate-100">
+          <div id="unitListPanel" class="hidden bg-white rounded-2xl p-3.5 border border-softBorder shadow-[0_2px_10px_rgba(30,31,38,0.03)] space-y-2">
+            <div class="flex items-center justify-between pb-1.5 border-b border-softBorder">
               <button id="btnBackToFolders" class="text-xs font-bold text-deepNavy hover:underline flex items-center space-x-1 transition">
                 <i data-lucide="chevron-left" class="w-4 h-4"></i>
                 <span id="btnBackToFoldersLabel">Back to Folders</span>
@@ -552,39 +537,39 @@
             <div class="flex items-center justify-between">
               <p id="unitSelectHint" class="text-[11px] text-slate-500 font-medium">Select a unit to study</p>
               <div class="flex items-center space-x-1">
-                <button id="btnStudyEntireFolder" class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-deepNavy text-white hover:opacity-90 flex items-center space-x-1 shadow-xs transition" title="Study all words in this folder">
+                <button id="btnStudyEntireFolder" class="px-2.5 py-1 text-[10px] font-bold rounded-full bg-deepNavy text-white hover:bg-deepNavyHover flex items-center space-x-1 shadow-xs transition" title="Study all words in this folder">
                   <i data-lucide="play" class="w-3 h-3 fill-white"></i>
                   <span id="btnStudyEntireFolderLabel">Study All</span>
                 </button>
-                <button id="btnTestEntireFolder" class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-emerald-600 text-white hover:bg-emerald-700 flex items-center space-x-1 shadow-xs transition" title="Quiz this folder">
-                  <i data-lucide="check-circle-2" class="w-3 h-3 text-white"></i>
+                <button id="btnTestEntireFolder" class="px-2.5 py-1 text-[10px] font-bold rounded-full bg-[#EAF7F5] border border-[#A7DCD7] text-[#0B6B63] hover:bg-[#DFF2EF] flex items-center space-x-1 transition" title="Quiz this folder">
+                  <i data-lucide="check-circle-2" class="w-3 h-3 text-[#0E877D]"></i>
                   <span id="btnTestEntireFolderLabel">Test</span>
                 </button>
               </div>
             </div>
-            <div id="unitButtonsContainer" class="space-y-1 max-h-[65vh] sm:max-h-[500px] overflow-y-auto pr-1 pb-24">
+            <div id="unitButtonsContainer" class="space-y-1.5 max-h-[65vh] sm:max-h-[500px] overflow-y-auto pr-1 pb-24">
               <!-- Dynamically populated units -->
             </div>
           </div>
 
           <!-- LEVEL 3: Active Card Study Header (Slim 1-row) -->
-          <div id="activeStudyHeader" class="hidden bg-white rounded-2xl px-3 py-1.5 border border-softBorder shadow-2xs flex items-center justify-between gap-2">
+          <div id="activeStudyHeader" class="hidden bg-white rounded-2xl px-3.5 py-2 border border-softBorder shadow-[0_2px_8px_rgba(30,31,38,0.03)] flex items-center justify-between gap-2">
             <div class="flex items-center space-x-2 min-w-0">
-              <button id="btnChangeUnit" class="p-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 transition shrink-0" title="Change Unit">
+              <button id="btnChangeUnit" class="p-1.5 rounded-full bg-[#F5F7FA] hover:bg-lightBlueBg border border-softBorder text-deepNavy transition shrink-0" title="Change Unit">
                 <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
               </button>
               <div class="min-w-0">
-                <span id="activeStudySectionName" class="text-xs font-bold text-darkNavyText block truncate">Unit Name</span>
-                <span id="activeStudyFolderName" class="text-[10px] text-slate-400 font-medium block truncate">Stage</span>
+                <span id="activeStudySectionName" class="text-xs sm:text-sm font-extrabold text-darkNavyText block truncate">Unit Name</span>
+                <span id="activeStudyFolderName" class="text-[10px] text-indigoMid font-semibold block truncate">Stage</span>
               </div>
             </div>
             <div class="flex items-center space-x-1.5 shrink-0">
-              <button id="btnTestCurrent" class="px-2 py-1 text-[10px] font-semibold rounded-full border border-emerald-500 bg-white text-emerald-700 hover:bg-emerald-50 flex items-center space-x-1 transition shadow-2xs" title="Test this unit">
-                <i data-lucide="check-circle-2" class="w-3 h-3 text-emerald-600"></i>
+              <button id="btnTestCurrent" class="px-2.5 py-1 text-[11px] font-bold rounded-full border border-softBorder bg-white text-indigoMid hover:border-deepNavy hover:bg-lightBlueBg hover:text-deepNavy flex items-center space-x-1 transition" title="Test this unit">
+                <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-deepNavy"></i>
                 <span id="btnTestCurrentLabel">テスト</span>
               </button>
-              <button id="btnShuffleCurrent" class="px-2 py-1 text-[10px] font-semibold rounded-full border border-softBorder bg-white text-darkNavyText hover:border-deepNavy flex items-center space-x-1 transition shadow-2xs" title="Shuffle">
-                <i data-lucide="shuffle" class="w-3 h-3 text-deepNavy"></i>
+              <button id="btnShuffleCurrent" class="px-2.5 py-1 text-[11px] font-bold rounded-full border border-softBorder bg-white text-indigoMid hover:border-deepNavy hover:bg-lightBlueBg hover:text-deepNavy flex items-center space-x-1 transition" title="Shuffle">
+                <i data-lucide="shuffle" class="w-3.5 h-3.5 text-deepNavy"></i>
                 <span id="btnShuffleCurrentLabel">シャッフル</span>
               </button>
             </div>
@@ -597,11 +582,11 @@
           <div class="hidden" aria-hidden="true">
             <div id="cardProgressBar" style="width: 0%;"></div>
           </div>
-          <button id="btnToggleReverse" class="shrink-0 flex items-center space-x-1 px-2.5 py-1 rounded-full border border-softBorder bg-white text-slate-700 font-bold hover:border-deepNavy transition shadow-2xs text-[11px] active:scale-95" title="表面・裏面の言語を切り替え">
+          <button id="btnToggleReverse" class="shrink-0 flex items-center space-x-1 px-3 py-1.5 rounded-full border border-softBorder bg-white text-indigoMid font-bold hover:border-deepNavy hover:bg-lightBlueBg hover:text-deepNavy transition text-[11px] active:scale-95" title="表面・裏面の言語を切り替え">
             <i data-lucide="arrow-left-right" class="w-3 h-3 text-deepNavy"></i>
             <span id="reverseModeLabel">英 ⇄ 日</span>
           </button>
-          <select id="cardLangSelect" title="言語選択 (12言語対応)" aria-label="言語選択" class="shrink-0 px-2.5 py-1 rounded-full border border-softBorder bg-white text-slate-700 font-bold hover:border-deepNavy transition shadow-2xs text-[11px] focus:outline-none focus:ring-1 focus:ring-deepNavy cursor-pointer max-w-[132px]">
+          <select id="cardLangSelect" title="言語選択 (12言語対応)" aria-label="言語選択" class="shrink-0 px-3 py-1.5 rounded-full border border-softBorder bg-white text-darkNavyText font-bold hover:border-deepNavy transition text-[11px] focus:outline-none focus:ring-1 focus:ring-deepNavy cursor-pointer max-w-[132px]">
             <option value="en">🌐 EN</option>
             <option value="id">Indonesia</option>
             <option value="ko">한국어</option>
@@ -623,17 +608,17 @@
           <div id="swipeBadgeReview" class="swipe-badge-review">もう一回！ ⟲</div>
           <div id="swipeBadgeLearned" class="swipe-badge-learned">覚えた！ ✓</div>
 
-          <div id="flashcardElement" class="relative w-full h-[370px] rounded-3xl transition-transform duration-500 transform-style-3d shadow-md border-2 border-coralPink bg-white select-none">
+          <div id="flashcardElement" class="relative w-full h-[380px] rounded-2xl transition-transform duration-500 transform-style-3d shadow-[0_8px_28px_rgba(40,54,85,0.08)] bg-white select-none">
 
             <!-- FRONT FACE -->
-            <div id="cardFront" class="absolute inset-0 w-full h-full rounded-3xl p-5 bg-white flex flex-col justify-between backface-hidden">
+            <div id="cardFront" class="fc-card-front-plan-a absolute inset-0 w-full h-full rounded-2xl p-5 pt-6 bg-white border-[1.5px] border-pastelBorder flex flex-col justify-between backface-hidden overflow-hidden">
               <div class="flex items-center justify-between gap-2">
-                <span id="frontCategoryBadge" class="text-xs px-2.5 py-0.5 rounded-full font-bold bg-lightBlueBg text-deepNavy truncate max-w-[60%]">Category</span>
-                <div class="flex items-center space-x-1.5 shrink-0">
-                  <button id="btnStarCurrent" title="マイリストに保存 / 解除" class="p-2 rounded-full bg-slate-50 hover:bg-amber-50 border border-slate-200 text-slate-300 transition active:scale-95">
+                <span id="frontCategoryBadge" class="text-xs px-3 py-1 rounded-full font-extrabold bg-lightBlueBg border border-pastelBorder text-deepNavy truncate max-w-[60%]">Category</span>
+                <div class="flex items-center space-x-2 shrink-0">
+                  <button id="btnStarCurrent" title="マイリストに保存 / 解除" class="p-2 rounded-full bg-[#F5F7FA] hover:bg-[#FFF9E0] border border-softBorder text-slate-300 transition active:scale-95">
                     <i data-lucide="star" class="w-5 h-5"></i>
                   </button>
-                  <button id="btnSpeakFront" class="hidden p-2.5 rounded-full bg-deepNavy text-white shadow-sm hover:opacity-90 active:scale-95 transition" title="Audio">
+                  <button id="btnSpeakFront" class="hidden p-2.5 rounded-full bg-deepNavy hover:bg-deepNavyHover text-white shadow-sm active:scale-95 transition" title="Audio">
                     <i data-lucide="volume-2" class="w-5 h-5"></i>
                   </button>
                 </div>
@@ -641,13 +626,13 @@
 
               <!-- Front Center Content -->
               <div class="my-auto text-center px-2">
-                <p id="frontReading" class="text-base sm:text-lg font-bold text-coralPink tracking-wider mb-1 font-jp min-h-[1.5rem]"></p>
+                <p id="frontReading" class="text-base sm:text-lg font-bold text-indigoMid tracking-wider mb-1.5 font-jp min-h-[1.5rem]"></p>
                 <h2 id="frontWord" class="text-3xl sm:text-4xl font-extrabold text-darkNavyText tracking-tight leading-snug">単語</h2>
-                <p id="frontSubtext" class="text-xs text-slate-400 mt-2">Tap to show answer</p>
+                <p id="frontSubtext" class="text-xs text-[#6E7B91] font-medium mt-2.5">Tap to show answer</p>
               </div>
 
               <div class="text-center">
-                <span class="inline-flex items-center text-[11px] text-slate-400 space-x-1">
+                <span class="inline-flex items-center text-[11px] text-[#6E7B91] font-medium space-x-1">
                   <i data-lucide="rotate-cw" class="w-3 h-3"></i>
                   <span id="frontFlipPrompt">Tap to flip</span>
                 </span>
@@ -655,18 +640,18 @@
             </div>
 
             <!-- BACK FACE -->
-            <div id="cardBack" class="absolute inset-0 w-full h-full rounded-3xl p-5 bg-white flex flex-col justify-between rotate-y-180 backface-hidden overflow-y-auto no-scrollbar border-2 border-deepNavy">
-              <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-slate-100">
+            <div id="cardBack" class="absolute inset-0 w-full h-full rounded-2xl p-5 bg-white flex flex-col justify-between rotate-y-180 backface-hidden overflow-y-auto no-scrollbar border-2 border-deepNavy">
+              <div class="flex items-center justify-between gap-2 pb-2 border-b border-softBorder">
                 <div class="min-w-0 truncate">
-                  <span id="backCategoryBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-lightBlueBg text-deepNavy">Category</span>
-                  <span id="backWordHeader" class="text-sm font-bold text-darkNavyText ml-1">単語</span>
-                  <span id="backReadingHeader" class="text-xs text-slate-400 ml-1">（よみ）</span>
+                  <span id="backCategoryBadge" class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-lightBlueBg border border-pastelBorder text-deepNavy">Category</span>
+                  <span id="backWordHeader" class="text-sm font-extrabold text-darkNavyText ml-1.5">単語</span>
+                  <span id="backReadingHeader" class="text-xs text-indigoMid font-semibold ml-1">（よみ）</span>
                 </div>
                 <div class="flex items-center space-x-1.5 shrink-0">
-                  <button id="btnStarBack" title="マイリストに保存 / 解除" class="p-2 rounded-full bg-slate-50 hover:bg-amber-50 border border-slate-200 text-slate-300 transition active:scale-95">
+                  <button id="btnStarBack" title="マイリストに保存 / 解除" class="p-2 rounded-full bg-[#F5F7FA] hover:bg-[#FFF9E0] border border-softBorder text-slate-300 transition active:scale-95">
                     <i data-lucide="star" class="w-4 h-4"></i>
                   </button>
-                  <button id="btnSpeakBack" class="p-2 rounded-full bg-slate-100 text-deepNavy hover:bg-slate-200 active:scale-95 transition" title="Audio">
+                  <button id="btnSpeakBack" class="p-2 rounded-full bg-lightBlueBg border border-pastelBorder text-deepNavy hover:bg-deepNavy hover:text-white active:scale-95 transition" title="Audio">
                     <i data-lucide="volume-2" class="w-5 h-5"></i>
                   </button>
                 </div>
@@ -674,48 +659,48 @@
 
               <!-- Meaning Section -->
               <div class="my-1.5">
-                <span id="backMeaningLabel" class="text-[10px] font-bold uppercase tracking-wider text-deepNavy block mb-0.5">Meaning / Translation</span>
-                <p id="backMeaning" class="text-lg font-bold text-darkNavyText">Translation</p>
+                <span id="backMeaningLabel" class="text-[10px] font-extrabold uppercase tracking-wider text-[#6E7B91] block mb-0.5">Meaning / Translation</span>
+                <p id="backMeaning" class="text-lg sm:text-xl font-extrabold text-darkNavyText">Translation</p>
               </div>
 
               <!-- Authentic Conversational Example Section with Ruby Furigana -->
-              <div class="p-2.5 rounded-2xl bg-lightBlueBg/40 border border-softBorder my-1">
+              <div class="p-3 rounded-2xl bg-lightBlueBg border border-pastelBorder my-1">
                 <div class="flex items-center justify-between mb-1">
-                  <span class="text-[10px] font-bold text-deepNavy flex items-center space-x-1">
+                  <span class="text-[10px] font-extrabold text-deepNavy flex items-center space-x-1">
                     <i data-lucide="message-square" class="w-3.5 h-3.5 text-deepNavy"></i>
                     <span id="backExampleLabel">Example</span>
                   </span>
-                  <button id="btnSpeakExample" class="p-1 rounded-full text-deepNavy hover:bg-white/60 active:scale-95 transition" title="Play example audio">
-                    <i data-lucide="volume-2" class="w-5 h-5"></i>
+                  <button id="btnSpeakExample" class="p-1.5 rounded-full bg-white border border-pastelBorder text-deepNavy hover:bg-deepNavy hover:text-white active:scale-95 transition" title="Play example audio">
+                    <i data-lucide="volume-2" class="w-4 h-4"></i>
                   </button>
                 </div>
                 <div id="exampleTextContainer" class="select-text">
-                  <p id="backExampleJa" class="text-sm sm:text-base font-semibold text-slate-800 leading-loose whitespace-pre-line mb-1 select-text tracking-wide">日本語の会話</p>
+                  <p id="backExampleJa" class="text-sm sm:text-base font-bold text-darkNavyText leading-loose whitespace-pre-line mb-1 select-text tracking-wide">日本語の会話</p>
                   <!-- 例文内から抽出された単語のクイック辞書ボタンチップ -->
                   <div id="exampleWordChipsContainer" class="mt-2 flex flex-wrap gap-1.5 items-center hidden">
-                    <span class="text-[10px] text-slate-400 font-bold flex items-center space-x-0.5">
+                    <span class="text-[10px] text-indigoMid font-bold flex items-center space-x-0.5">
                       <span>🔍</span>
                       <span id="exampleWordChipsLabel">単語辞書:</span>
                     </span>
                     <div id="exampleWordChipsList" class="flex flex-wrap gap-1"></div>
                   </div>
                 </div>
-                <p id="backExampleTranslation" class="text-xs sm:text-sm text-slate-500 leading-relaxed whitespace-pre-line mt-2 pt-2 border-t border-slate-100">Example dialogue translation</p>
+                <p id="backExampleTranslation" class="text-xs sm:text-sm text-indigoMid leading-relaxed whitespace-pre-line mt-2 pt-2 border-t border-pastelBorder">Example dialogue translation</p>
               </div>
 
               <!-- Related / Conjugation / Variations -->
-              <div id="backRelatedContainer" class="p-2 rounded-xl bg-slate-50 border border-slate-200 my-1">
-                <span class="text-[10px] font-bold text-slate-600 flex items-center space-x-1 mb-0.5">
+              <div id="backRelatedContainer" class="p-2.5 rounded-xl bg-[#F5F7FA] border border-softBorder my-1">
+                <span class="text-[10px] font-extrabold text-indigoMid flex items-center space-x-1 mb-0.5">
                   <i data-lucide="link" class="w-3 h-3 text-deepNavy"></i>
                   <span id="backRelatedLabel">Related / Conjugations</span>
                 </span>
-                <p id="backRelated" class="text-[11px] text-slate-700 leading-relaxed font-medium">
+                <p id="backRelated" class="text-[11px] text-darkNavyText leading-relaxed font-medium">
                   活用形情報
                 </p>
               </div>
 
               <div class="text-center pt-0.5">
-                <span id="backFlipPrompt" class="text-[10px] text-slate-400">Tap to flip back</span>
+                <span id="backFlipPrompt" class="text-[10px] text-[#6E7B91] font-medium">Tap to flip back</span>
               </div>
             </div>
 
@@ -725,25 +710,25 @@
         <!-- Bottom Controls (スマホ: 前へ・次への特大2ボタン / タブレット・PC: 1行揃い4ボタン) -->
         <div class="mt-3 flex items-center justify-between gap-2 sm:gap-2.5">
           <!-- 前へ (Prev) -->
-          <button id="btnPrev" class="flex-1 md:flex-none py-3.5 md:py-2.5 px-4 md:px-3 rounded-full bg-white border-2 md:border border-softBorder hover:border-deepNavy text-darkNavyText font-black md:font-bold flex items-center justify-center space-x-1 transition shadow-sm md:shadow-xs active:scale-95 text-sm md:text-xs shrink-0 whitespace-nowrap" title="前へ (Prev)">
+          <button id="btnPrev" class="flex-1 md:flex-none py-3.5 md:py-2.5 px-4 md:px-4 rounded-full bg-white border-[1.5px] border-softBorder hover:border-deepNavy hover:bg-lightBlueBg text-darkNavyText hover:text-deepNavy font-extrabold flex items-center justify-center space-x-1 transition shadow-xs active:scale-95 text-sm md:text-xs shrink-0 whitespace-nowrap" title="前へ (Prev)">
             <i data-lucide="chevron-left" class="w-5 h-5 md:w-4 md:h-4 stroke-[2.5] shrink-0"></i>
             <span id="btnPrevLabel">前へ</span>
           </button>
 
-          <!-- 【タブレット・PC版専用】もう一度！ (左側: オレンジ系) -->
-          <button id="btnMarkReview" class="hidden md:flex flex-1 py-2.5 px-2.5 rounded-full bg-amber-50 hover:bg-amber-100 border-2 border-amber-400 text-amber-800 font-extrabold items-center justify-center space-x-1 transition shadow-sm active:scale-95 text-xs whitespace-nowrap" title="もう一度復習する">
-            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5 text-amber-600 stroke-[2.5] shrink-0"></i>
+          <!-- 【タブレット・PC版専用】もう一度！ (ソフトバターイエロー系) -->
+          <button id="btnMarkReview" class="hidden md:flex flex-1 py-2.5 px-3 rounded-full bg-[#FFF8E6] hover:bg-[#FCEFC7] border-[1.5px] border-[#E9D18A] text-[#8A5A00] font-extrabold items-center justify-center space-x-1.5 transition active:scale-95 text-xs whitespace-nowrap" title="もう一度復習する">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5 text-[#8A5A00] stroke-[2.5] shrink-0"></i>
             <span id="btnMarkReviewLabel">もう一度</span>
           </button>
 
-          <!-- 【タブレット・PC版専用】覚えた！ (右側: エメラルドグリーン系) -->
-          <button id="btnMarkKnown" class="hidden md:flex flex-1 py-2.5 px-2.5 rounded-full bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-500 text-emerald-800 font-extrabold items-center justify-center space-x-1 transition shadow-sm active:scale-95 text-xs whitespace-nowrap" title="覚えた！">
-            <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600 stroke-[3] shrink-0"></i>
+          <!-- 【タブレット・PC版専用】覚えた！ (JLPT N3 ティールパステル系) -->
+          <button id="btnMarkKnown" class="hidden md:flex flex-1 py-2.5 px-3 rounded-full bg-[#EAF7F5] hover:bg-[#DFF2EF] border-[1.5px] border-[#A7DCD7] text-[#0B6B63] font-extrabold items-center justify-center space-x-1.5 transition active:scale-95 text-xs whitespace-nowrap" title="覚えた！">
+            <i data-lucide="check" class="w-3.5 h-3.5 text-[#0E877D] stroke-[3] shrink-0"></i>
             <span id="btnMarkKnownLabel">覚えた！</span>
           </button>
 
-          <!-- 次へ (Next) -->
-          <button id="btnNext" class="flex-1 md:flex-none py-3.5 md:py-2.5 px-4 md:px-3 rounded-full bg-coralPink hover:bg-coralPinkHover text-white font-black md:font-bold flex items-center justify-center space-x-1 transition shadow-sm md:shadow-xs active:scale-95 text-sm md:text-xs shrink-0 whitespace-nowrap" title="次へ (Next)">
+          <!-- 次へ (Next: Plan A Deep Indigo) -->
+          <button id="btnNext" class="flex-1 md:flex-none py-3.5 md:py-2.5 px-4 md:px-4 rounded-full bg-deepNavy hover:bg-deepNavyHover text-white font-extrabold flex items-center justify-center space-x-1 transition shadow-sm active:scale-95 text-sm md:text-xs shrink-0 whitespace-nowrap" title="次へ (Next)">
             <span id="btnNextLabel">次へ</span>
             <i data-lucide="chevron-right" class="w-5 h-5 md:w-4 md:h-4 stroke-[2.5] shrink-0"></i>
           </button>
@@ -1671,19 +1656,19 @@
   <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js" defer></script>
 
   <!-- Core Flashcard Scripts (Parallel high-priority download + ordered execution via defer for instant startup) -->
-  <script src="database/r2_tts_manifest.js?v=20261208_2019" defer fetchpriority="high"></script>
-  <script src="database/modern_slang_data.js?v=20261208_2019" defer fetchpriority="high"></script>
-  <script src="database/class_vocab_data.js?v=20261208_2019" defer fetchpriority="high"></script>
-  <script src="js/data.js?v=20261208_2019" defer fetchpriority="high"></script>
-  <script src="auth.js?v=20261208_2019" defer fetchpriority="high"></script>
-  <script src="user_progress.js?v=20261208_2019" defer fetchpriority="high"></script>
-  <script src="js/smart_dictionary.js?v=20261208_2019" defer fetchpriority="high"></script>
-  <script src="js/app.js?v=20261208_2019" defer fetchpriority="high"></script>
+  <script src="database/r2_tts_manifest.js?v=20261209_0004" defer fetchpriority="high"></script>
+  <script src="database/modern_slang_data.js?v=20261209_0004" defer fetchpriority="high"></script>
+  <script src="database/class_vocab_data.js?v=20261209_0004" defer fetchpriority="high"></script>
+  <script src="js/data.js?v=20261209_0004" defer fetchpriority="high"></script>
+  <script src="auth.js?v=20261209_0004" defer fetchpriority="high"></script>
+  <script src="user_progress.js?v=20261209_0004" defer fetchpriority="high"></script>
+  <script src="js/smart_dictionary.js?v=20261209_0004" defer fetchpriority="high"></script>
+  <script src="js/app.js?v=20261209_0004" defer fetchpriority="high"></script>
 
   <!-- Heavy Auxiliary Databases (~25.7MB total: loaded asynchronously at low priority in background so flashcards open immediately without blocking) -->
-  <script src="database/jlpt_vocab_all.js?v=20261208_2019" async fetchpriority="low" onload="if(typeof window.__onJlptVocabLoaded==='function')window.__onJlptVocabLoaded();"></script>
-  <script src="database/dict_examples_map.js?v=20261208_2019" async fetchpriority="low"></script>
-  <script src="database/dictionary_data.js?v=20261208_2019" async fetchpriority="low"></script>
+  <script src="database/jlpt_vocab_all.js?v=20261209_0004" async fetchpriority="low" onload="if(typeof window.__onJlptVocabLoaded==='function')window.__onJlptVocabLoaded();"></script>
+  <script src="database/dict_examples_map.js?v=20261209_0004" async fetchpriority="low"></script>
+  <script src="database/dictionary_data.js?v=20261209_0004" async fetchpriority="low"></script>
   <script>
     if (window.lucide) {
       lucide.createIcons();
