@@ -13800,8 +13800,8 @@ window.INITIAL_VOCAB_DATA = [
     "section_title": "頻度・期間",
     "folder_id": "folder_2",
     "folder_name": "N5 時間・基本動詞 11–23",
-    "word": "もう—すでに",
-    "reading": "もう—すでに",
+    "word": "もう / すでに",
+    "reading": "もう / すでに",
     "category": "頻度・期間",
     "meaning": {
       "en": "already",
@@ -13821,7 +13821,7 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "As-tu déjà fini tes devoirs ?<br/>Oui, je les ai déjà terminés."
     },
     "related": "【完了】すでに動作が済んでいることを表します。",
-    "romaji": "mou~sudeni"
+    "romaji": "mou / sudeni"
   },
   {
     "id": "card_0416",
@@ -13829,8 +13829,8 @@ window.INITIAL_VOCAB_DATA = [
     "section_title": "頻度・期間",
     "folder_id": "folder_2",
     "folder_name": "N5 時間・基本動詞 11–23",
-    "word": "まだ—肯定",
-    "reading": "まだ〜している",
+    "word": "まだ（肯定）",
+    "reading": "まだ",
     "category": "頻度・期間",
     "meaning": {
       "en": "still",
@@ -13850,7 +13850,7 @@ window.INITIAL_VOCAB_DATA = [
       "fr": "Je suis encore au travail, alors je te rappellerai plus tard.<br/>D'accord, bon courage pour ton travail."
     },
     "related": "【状態の継続】動作や状態が続いていること",
-    "romaji": "mada~shiteiru"
+    "romaji": "mada"
   },
   {
     "id": "card_0417",

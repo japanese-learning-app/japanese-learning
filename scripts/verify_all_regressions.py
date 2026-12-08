@@ -4266,6 +4266,39 @@ window.addEventListener('load', () => {
         ok("G76: JLPT N1〜N5文法マスターテキスト全5画面(+public/) 背景#F1F1F2＆大枠内白化・『← 戻る』・絵文字/サブ文なしタイトル・シンプルふりがなトグル・演習道場ボタン撤去 OK (FIX-092)")
 
     # -----------------------------------------------------------------
+    # [G77] 語彙カード・辞書・レッスンの紛らわしいダッシュ区切り(—)完全解消（もう / すでに 等） (FIX-093)
+    # -----------------------------------------------------------------
+    g77_issues = []
+    _data77 = read_text('js/data.js')
+    _pdata77 = read_text('public/js/data.js')
+    if _data77 != _pdata77:
+        g77_issues.append("js/data.js と public/js/data.js が不一致です")
+    for _req77 in ('"word": "もう / すでに"', '"reading": "もう / すでに"', '"romaji": "mou / sudeni"', '"word": "まだ（肯定）"'):
+        if _req77 not in _data77:
+            g77_issues.append(f"js/data.js に修正済み表記 {_req77} が見つかりません")
+    for _rel77 in ('js/data.js', 'database/class_vocab_data.js'):
+        _txt77 = read_text(_rel77)
+        if _txt77 != read_text('public/' + _rel77):
+            g77_issues.append(f"{_rel77} と public/{_rel77} が不一致です")
+        _bad77 = re.findall(r'"(?:word|reading)"\s*:\s*"[^"]*[—―][^"]*"', _txt77)
+        if _bad77:
+            g77_issues.append(f"{_rel77} に紛らわしいダッシュ区切り見出し/読みが残存: {_bad77[:3]}")
+    for _rel77d in ('database/dictionary_data.js', 'database/dict_examples_map.js'):
+        _dtxt77 = read_text(_rel77d)
+        if _dtxt77 != read_text('public/' + _rel77d):
+            g77_issues.append(f"{_rel77d} と public/{_rel77d} が不一致です")
+        if 'もう—すでに' in _dtxt77 or '早い—時間' in _dtxt77:
+            g77_issues.append(f"{_rel77d} に旧ダッシュ表記が残存しています")
+    for _lp77 in ('lessons/Stage2-Lesson4.html', 'lessons/Stage3-Lesson4.html', 'lessons/Stage6-Lesson3.html'):
+        _lt77 = read_text(_lp77)
+        if 'もう—すでに' in _lt77 or 'まだ—肯定' in _lt77:
+            g77_issues.append(f"{_lp77} に旧表記 もう—すでに / まだ—肯定 が残存しています")
+    if g77_issues:
+        fail("G77: 語彙カード・辞書・レッスンの紛らわしいダッシュ区切り(—)完全解消 (FIX-093)", "; ".join(g77_issues[:5]))
+    else:
+        ok("G77: 語彙カード(js/data.js: もう / すでに・まだ（肯定）・class_vocab_data.js全19語)・辞書・レッスンHTMLの紛らわしいダッシュ区切り(—)0件＆public同期 OK (FIX-093)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

@@ -1897,7 +1897,7 @@ window.CLASS_VOCAB_DATA = [
   },
   {
     "id": "class_word_0076",
-    "word": "早い—時間",
+    "word": "早い（時間）",
     "reading": "はやい",
     "category": "授業で習った言葉",
     "meaning": {
@@ -1922,7 +1922,7 @@ window.CLASS_VOCAB_DATA = [
   },
   {
     "id": "class_word_0077",
-    "word": "速い—スピード",
+    "word": "速い（スピード）",
     "reading": "はやい",
     "category": "授業で習った言葉",
     "meaning": {
@@ -1948,7 +1948,7 @@ window.CLASS_VOCAB_DATA = [
   },
   {
     "id": "class_word_0078",
-    "word": "遅い—時間",
+    "word": "遅い（時間）",
     "reading": "おそい",
     "category": "授業で習った言葉",
     "meaning": {
@@ -1973,7 +1973,7 @@ window.CLASS_VOCAB_DATA = [
   },
   {
     "id": "class_word_0079",
-    "word": "遅い—スピード",
+    "word": "遅い（スピード）",
     "reading": "おそい",
     "category": "授業で習った言葉",
     "meaning": {
@@ -15000,7 +15000,7 @@ window.CLASS_VOCAB_DATA = [
   },
   {
     "id": "class_word_0594",
-    "word": "混ざる—自動詞",
+    "word": "混ざる（自動詞）",
     "reading": "まざる",
     "category": "授業で習った言葉",
     "meaning": {
@@ -15025,7 +15025,7 @@ window.CLASS_VOCAB_DATA = [
   },
   {
     "id": "class_word_0595",
-    "word": "混ぜる—他動詞",
+    "word": "混ぜる（他動詞）",
     "reading": "まぜる",
     "category": "授業で習った言葉",
     "meaning": {
@@ -15150,7 +15150,7 @@ window.CLASS_VOCAB_DATA = [
   },
   {
     "id": "class_word_0600",
-    "word": "磨く—歯・スキルなど",
+    "word": "磨く（歯・スキルなど）",
     "reading": "みがく",
     "category": "授業で習った言葉",
     "meaning": {
@@ -23276,7 +23276,7 @@ window.CLASS_VOCAB_DATA = [
   },
   {
     "id": "class_word_0919",
-    "word": "飛ばす—スキップする",
+    "word": "飛ばす（スキップする）",
     "reading": "とばす",
     "category": "授業で習った言葉",
     "meaning": {
@@ -23301,7 +23301,7 @@ window.CLASS_VOCAB_DATA = [
   },
   {
     "id": "class_word_0920",
-    "word": "飛ばす—飛行機などを飛ばす",
+    "word": "飛ばす（飛行機などを飛ばす）",
     "reading": "とばす",
     "category": "授業で習った言葉",
     "meaning": {
@@ -24380,7 +24380,7 @@ window.CLASS_VOCAB_DATA = [
   },
   {
     "id": "class_word_0963",
-    "word": "隠す—他動詞",
+    "word": "隠す（他動詞）",
     "reading": "かくす",
     "category": "授業で習った言葉",
     "meaning": {
@@ -24405,7 +24405,7 @@ window.CLASS_VOCAB_DATA = [
   },
   {
     "id": "class_word_0964",
-    "word": "隠れる—自動詞",
+    "word": "隠れる（自動詞）",
     "reading": "かくれる",
     "category": "授業で習った言葉",
     "meaning": {
@@ -35560,7 +35560,7 @@ window.CLASS_VOCAB_DATA = [
   },
   {
     "id": "class_word_1404",
-    "word": "明るい—光",
+    "word": "明るい（光）",
     "reading": "あかるい",
     "category": "授業で習った言葉",
     "meaning": {
@@ -35586,7 +35586,7 @@ window.CLASS_VOCAB_DATA = [
   },
   {
     "id": "class_word_1405",
-    "word": "明るい—性格",
+    "word": "明るい（性格）",
     "reading": "あかるい",
     "category": "授業で習った言葉",
     "meaning": {
@@ -35612,7 +35612,7 @@ window.CLASS_VOCAB_DATA = [
   },
   {
     "id": "class_word_1406",
-    "word": "暗い—光",
+    "word": "暗い（光）",
     "reading": "くらい",
     "category": "授業で習った言葉",
     "meaning": {
@@ -35637,7 +35637,7 @@ window.CLASS_VOCAB_DATA = [
   },
   {
     "id": "class_word_1407",
-    "word": "暗い—性格",
+    "word": "暗い（性格）",
     "reading": "くらい",
     "category": "授業で習った言葉",
     "meaning": {
@@ -36411,7 +36411,7 @@ window.CLASS_VOCAB_DATA = [
   },
   {
     "id": "class_word_1437",
-    "word": "戻る—元の場所へ",
+    "word": "戻る（元の場所へ）",
     "reading": "もどる",
     "category": "授業で習った言葉",
     "meaning": {
@@ -36436,7 +36436,7 @@ window.CLASS_VOCAB_DATA = [
   },
   {
     "id": "class_word_1438",
-    "word": "戻る—こちらへ",
+    "word": "戻る（こちらへ）",
     "reading": "もどる",
     "category": "授業で習った言葉",
     "meaning": {
@@ -36540,7 +36540,7 @@ window.CLASS_VOCAB_DATA = [
   },
   {
     "id": "class_word_1442",
-    "word": "進む—自動詞",
+    "word": "進む（自動詞）",
     "reading": "すすむ",
     "category": "授業で習った言葉",
     "meaning": {
@@ -36565,7 +36565,7 @@ window.CLASS_VOCAB_DATA = [
   },
   {
     "id": "class_word_1443",
-    "word": "進める—他動詞",
+    "word": "進める（他動詞）",
     "reading": "すすめる",
     "category": "授業で習った言葉",
     "meaning": {
