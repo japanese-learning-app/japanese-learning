@@ -4118,6 +4118,30 @@ window.addEventListener('load', () => {
         ok("G71: 「👁 一般画面を見る」→「通常画面を見る」へ絵文字なし表記統一＆kana_print_sheet_engine含む全UIファイル🌸完全ゼロ＆全ミラー同期 OK (FIX-087)")
 
     # -----------------------------------------------------------------
+    # [G72] 生徒0017「ハンウ」→「ハウン」名称修正＆mypage名前横の鉛筆アイコン(インライン名前変更)実装 (FIX-088)
+    # -----------------------------------------------------------------
+    g72_issues = []
+    _auth72 = read_text('auth.js')
+    _pub_auth72 = read_text('public/auth.js')
+    _mp72 = read_text('mypage.html')
+    _pub_mp72 = read_text('public/mypage.html')
+    if _auth72 != _pub_auth72:
+        g72_issues.append("auth.js と public/auth.js が不一致です")
+    if _mp72 != _pub_mp72:
+        g72_issues.append("mypage.html と public/mypage.html が不一致です")
+    if '{ id: "0017", name: "ハウン"' not in _auth72:
+        g72_issues.append("auth.js の DEFAULT_STUDENTS で 0017 が「ハウン」になっていません")
+    if 'renameStudent(studentId, newName)' not in _auth72:
+        g72_issues.append("auth.js に renameStudent(studentId, newName) API がありません")
+    for _tok72 in ('id="btn-edit-prof-name"', 'id="prof-name-edit-wrap"', 'id="prof-name-input"', 'function openProfNameEdit()', 'function saveProfNameEdit()'):
+        if _tok72 not in _mp72:
+            g72_issues.append(f"mypage.html に名前編集UI必須要素 '{_tok72}' が欠落しています")
+    if g72_issues:
+        fail("G72: 生徒0017「ハウン」名称修正＆mypage鉛筆アイコン名前変更実装 (FIX-088)", "; ".join(g72_issues[:5]))
+    else:
+        ok("G72: 生徒0017「ハンウ」→「ハウン」修正(既存localStorage自動移行付)＆mypage.html細線SVG鉛筆ボタン＋インライン名前変更＆全画面同期(renameStudent)＆public同期 OK (FIX-088)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

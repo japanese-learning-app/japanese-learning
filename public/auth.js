@@ -25,7 +25,7 @@
     { id: "0014", name: "Daniel", lang: "en", passcode: "5577" },
     { id: "0015", name: "Stephen", lang: "en", passcode: "6688" },
     { id: "0016", name: "ジウン", lang: "ko", passcode: "7799" },
-    { id: "0017", name: "ハンウ", lang: "ko", passcode: "8800" },
+    { id: "0017", name: "ハウン", lang: "ko", passcode: "8800" },
     { id: "0018", name: "Justin", lang: "en", passcode: "1155" },
     { id: "0019", name: "ミンギ", lang: "ko", passcode: "2266" },
     { id: "0020", name: "Colin", lang: "zh_HK", passcode: "3377" },
@@ -76,7 +76,7 @@
       // 他タブ・戻るボタン(bfcache)・タブ切替でのログイン/生徒切替を100%リアルタイム検知
       if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
         window.addEventListener('storage', (e) => {
-          if (!e || !e.key || e.key === STORAGE_KEY_STUDENT_ID || e.key === STORAGE_KEY_TEACHER_SESSION || e.key === STORAGE_KEY_TEACHER_STUDENT_VIEW || e.key === STORAGE_KEY_AUTH_SYNC_TS) {
+          if (!e || !e.key || e.key === STORAGE_KEY_STUDENT_ID || e.key === STORAGE_KEY_STUDENTS_LIST || e.key === STORAGE_KEY_TEACHER_SESSION || e.key === STORAGE_KEY_TEACHER_STUDENT_VIEW || e.key === STORAGE_KEY_AUTH_SYNC_TS) {
             this.syncSessionFromStorage();
           }
         });
@@ -152,13 +152,63 @@
       if (saved) {
         try {
           const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed) && parsed.length) return parsed;
+          if (Array.isArray(parsed) && parsed.length) {
+            let migrated = false;
+            parsed.forEach(s => {
+              if (s && String(s.id) === '0017' && s.name === 'ハンウ') {
+                s.name = 'ハウン';
+                migrated = true;
+              }
+            });
+            if (migrated) {
+              try { localStorage.setItem(STORAGE_KEY_STUDENTS_LIST, JSON.stringify(parsed)); } catch (e) {}
+            }
+            return parsed;
+          }
         } catch(e) {}
       }
       if (window.INITIAL_STUDENTS && Array.isArray(window.INITIAL_STUDENTS)) {
         return window.INITIAL_STUDENTS;
       }
       return DEFAULT_STUDENTS;
+    }
+
+    renameStudent(studentId, newName) {
+      const sid = String(studentId || '').trim();
+      const trimmed = String(newName || '').trim();
+      if (!sid || !trimmed) return null;
+
+      const list = this.getStudents().map(s => ({ ...s }));
+      let target = list.find(s => String(s.id).toLowerCase() === sid.toLowerCase());
+      if (target) {
+        target.name = trimmed;
+      } else {
+        const def = DEFAULT_STUDENTS.find(s => String(s.id).toLowerCase() === sid.toLowerCase());
+        target = def ? { ...def, name: trimmed } : { id: sid, name: trimmed, lang: 'en', passcode: '' };
+        list.push(target);
+      }
+
+      try {
+        localStorage.setItem(STORAGE_KEY_STUDENTS_LIST, JSON.stringify(list));
+      } catch (e) {}
+      if (Array.isArray(window.INITIAL_STUDENTS)) {
+        const initTarget = window.INITIAL_STUDENTS.find(s => s && String(s.id).toLowerCase() === sid.toLowerCase());
+        if (initTarget) initTarget.name = trimmed;
+      }
+
+      this.refreshCurrentStudent();
+      this.broadcastAuthSync();
+      this.notify();
+      this.updateAllHeaderUI();
+
+      // 本番Firebase接続時のみクラウド側nameも非破壊マージ同期
+      try {
+        if (this.fbDb && !(typeof window !== 'undefined' && window.__E2E_BLOCK_FIRESTORE__)) {
+          this.fbDb.collection('students').doc(sid).set({ name: trimmed }, { merge: true }).catch(() => {});
+        }
+      } catch (e) {}
+
+      return target;
     }
 
     getPasscodeForStudent(studentId) {

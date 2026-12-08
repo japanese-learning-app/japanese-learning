@@ -1,7 +1,7 @@
 {
   "version": "2026-12-09",
-  "min_protected_fixes": 87,
-  "min_regression_checks": 100,
+  "min_protected_fixes": 88,
+  "min_regression_checks": 101,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -526,6 +526,12 @@
       "category": "「👁 一般画面を見る」→「通常画面を見る」表記統一＆全UIファイル残存🌸完全ゼロ化（生徒名横🌸含む）",
       "requirement": "①app.html(+public/app.html ＆ 📱_日本語学習アプリ.html)のヘッダー切替ボタン(#dp-teacher-view-toggle-lbl)・生徒管理タブ内切替ボタン・dpSyncTeacherModeUI()の文言を『👁 一般画面を見る』『一般画面を見る』から絵文字なしの『通常画面を見る』へ統一すること。②js/kana_print_sheet_engine.js(+public/)含む全UI HTML/JSおよび生徒名表示横の🌸を完全0件に維持すること",
       "automated_check": "verify_all_regressions.py:G71"
+    },
+    {
+      "id": "FIX-088",
+      "category": "生徒0017「ハンウ」→「ハウン」名称修正＆mypageプロフィール名横の鉛筆アイコン(インライン名前変更)実装",
+      "requirement": "①auth.js(+public/auth.js)のDEFAULT_STUDENTSで生徒ID 0017の名称を『ハウン』へ修正し、既存localStorage上の旧名称『ハンウ』も自動で『ハウン』へ移行する処理および全画面同期付きrenameStudent(studentId, newName)を備えること。②mypage.html(+public/mypage.html)のプロフィール名(#prof-name)横に細線SVG鉛筆ボタン(#btn-edit-prof-name)とインライン編集フォーム(#prof-name-edit-wrap / #prof-name-input / saveProfNameEdit)を設置し、クリックでその場から名前変更・全画面即時反映できること",
+      "automated_check": "verify_all_regressions.py:G72"
     }
   ]
 }

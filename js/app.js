@@ -6681,7 +6681,7 @@
   // --- Data Loading & Persistence ---
   function initData() {
     // Master data version check to ensure newly added cards & furigana updates are immediately visible
-    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261209_0037';
+    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261209_0042';
     const savedVersion = localStorage.getItem('haku_vocab_version');
 
     // 🛡️ Active Auto-Heal: Purge/clean any cards in localStorage where meaning was polluted with "vs" distinction
@@ -7031,7 +7031,7 @@
         '0014': [539, 639],    // Danielさん (101語)
         '0015': [640, 873],    // Stephenさん (234語)
         '0016': [874, 1144],   // ジウンさん (271語)
-        '0017': [1145, 1213],  // ハンウさん (69語)
+        '0017': [1145, 1213],  // ハウンさん (69語)
         '0018': [1214, 1232],  // Justinさん (19語)
         '0019': [1233, 1314],  // ミンギさん (82語)
         '0020': [1315, 1397],  // Colinさん (83語)
@@ -8633,7 +8633,7 @@
     // 4: Danielさん (0014) -> class_word_0539 ~ class_word_0639 (101 words)
     // 5: Stephenさん (0015) -> class_word_0640 ~ class_word_0873 (234 words)
     // 6: ジウンさん (0016) -> class_word_0874 ~ class_word_1144 (271 words)
-    // 7: ハンウさん (0017) -> class_word_1145 ~ class_word_1213 (69 words)
+    // 7: ハウンさん (0017) -> class_word_1145 ~ class_word_1213 (69 words)
     // 8: Justinさん (0018) -> class_word_1214 ~ class_word_1232 (19 words)
     // 9: ミンギさん (0019) -> class_word_1233 ~ class_word_1314 (82 words)
     // 10: Colinさん (0020) -> class_word_1315 ~ class_word_1397 (83 words)
