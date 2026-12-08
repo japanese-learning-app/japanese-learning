@@ -301,7 +301,7 @@
               <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                 <span style="font-size:0.8rem; font-weight:800; color:#475569; min-width:65px;">文字セット:</span>
                 <div class="quiz-level-pills">
-                  <button class="quiz-level-pill ${this.currentSet === "50on" ? "active" : ""}" onclick="KanaPrintSheetEngine.setSet('50on')">🌸 五十音 (46字)</button>
+                  <button class="quiz-level-pill ${this.currentSet === "50on" ? "active" : ""}" onclick="KanaPrintSheetEngine.setSet('50on')">五十音 (46字)</button>
                   <button class="quiz-level-pill ${this.currentSet === "dakuon" ? "active" : ""}" onclick="KanaPrintSheetEngine.setSet('dakuon')">🔔 濁音・半濁音 (25字)</button>
                   <button class="quiz-level-pill ${this.currentSet === "youon" ? "active" : ""}" onclick="KanaPrintSheetEngine.setSet('youon')">🎋 拗音 (33字)</button>
                   ${!isHira ? `

@@ -5087,8 +5087,8 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
       </button>
 
       <!-- ハク先生専用：先生画面 ⇄ 一般画面 1クリック切替（一般ユーザー・生徒には完全非表示） -->
-      <button type="button" id="dp-teacher-view-toggle" class="dp-view-toggle-btn" onclick="dpToggleTeacherGeneralView()" title="先生本人だけ「先生画面」と「一般画面」を切り替えられます">
-        <span id="dp-teacher-view-toggle-lbl">一般画面を見る</span>
+      <button type="button" id="dp-teacher-view-toggle" class="dp-view-toggle-btn" onclick="dpToggleTeacherGeneralView()" title="先生本人だけ「先生画面」と「通常画面」を切り替えられます">
+        <span id="dp-teacher-view-toggle-lbl">通常画面を見る</span>
       </button>
 
       <!-- 未ログイン時のみ表示する静かなログインボタン（ログイン後は非表示にしてヘッダーをdesign-preview1と完全一致に！） -->
@@ -6948,15 +6948,15 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
-<script src="database/class_vocab_data.js?v=20261209_0033"></script>
-<script src="database/jlpt_vocab_all.js?v=20261209_0033" async fetchpriority="low"></script>
-<script src="database/modern_slang_data.js?v=20261209_0033"></script>
-<script src="database/dictionary_data.js?v=20261209_0033" async fetchpriority="low"></script>
-<script src="js/smart_dictionary.js?v=20261209_0033"></script>
-<script src="js/data.js?v=20261209_0033"></script>
-<script src="auth.js?v=20261209_0033"></script>
-<script src="user_progress.js?v=20261209_0033"></script>
-<script src="js/lesson_hub.js?v=20261209_0033"></script>
+<script src="database/class_vocab_data.js?v=20261209_0037"></script>
+<script src="database/jlpt_vocab_all.js?v=20261209_0037" async fetchpriority="low"></script>
+<script src="database/modern_slang_data.js?v=20261209_0037"></script>
+<script src="database/dictionary_data.js?v=20261209_0037" async fetchpriority="low"></script>
+<script src="js/smart_dictionary.js?v=20261209_0037"></script>
+<script src="js/data.js?v=20261209_0037"></script>
+<script src="auth.js?v=20261209_0037"></script>
+<script src="user_progress.js?v=20261209_0037"></script>
+<script src="js/lesson_hub.js?v=20261209_0037"></script>
 
 <script src="database/kanji_practice_sheets_data.js"></script>
 <script src="database/kanji_writing_quiz_data.js"></script>
@@ -19321,7 +19321,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
             </div>
           </div>
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="dp-btn-outline" style="padding:7px 12px; font-size:0.75rem;" onclick="dpToggleTeacherGeneralView()">👁 一般画面を見る</button>
+            <button type="button" class="dp-btn-outline" style="padding:7px 12px; font-size:0.75rem;" onclick="dpToggleTeacherGeneralView()">通常画面を見る</button>
             <button type="button" class="dp-btn-outline" style="padding:7px 12px; font-size:0.75rem; color:#B91C1C; border-color:#FECACA;" onclick="dpTeacherLogout()">先生ログアウト</button>
           </div>
         </div>
@@ -19400,7 +19400,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       if (hasTeacher) {
         toggleBtn.style.display = 'inline-flex';
         toggleBtn.classList.toggle('is-preview-return', isPreviewingGeneral);
-        toggleLbl.textContent = isPreviewingGeneral ? '先生画面に戻る' : '一般画面を見る';
+        toggleLbl.textContent = isPreviewingGeneral ? '先生画面に戻る' : '通常画面を見る';
       } else {
         toggleBtn.style.display = 'none';
       }

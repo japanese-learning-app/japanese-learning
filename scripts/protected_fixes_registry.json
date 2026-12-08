@@ -1,7 +1,7 @@
 {
   "version": "2026-12-09",
-  "min_protected_fixes": 86,
-  "min_regression_checks": 99,
+  "min_protected_fixes": 87,
+  "min_regression_checks": 100,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -520,6 +520,12 @@
       "category": "全アプリからの🌸(桜絵文字)完全撤去＆ハク先生管理画面(#viewAdmin)の極限スッキリ刷新（登録生徒一覧撤去・絵文字ゼロ・案A統一）",
       "requirement": "①全主要画面・スクリプト(index.html/app.html/teacher_dashboard.html/auth.js/js/app.js/js/lesson_hub.js および各public/ミラー)から『🌸ハク先生』『ハク先生 🌸』『🌸 先生ダッシュボード』等の🌸絵文字を完全撤去すること。②index.htmlのハク先生管理画面(#viewAdmin)から重複していた下部の登録生徒一覧(#adminStudentList)を撤去し、絵文字ゼロ・案Aインディゴ統一のクリーン構成（上部生徒クイック選択・シンプル1行ダッシュボードリンク・2列インポート設定・貼り付けエリア・結果バナー）を維持すること",
       "automated_check": "verify_all_regressions.py:G70"
+    },
+    {
+      "id": "FIX-087",
+      "category": "「👁 一般画面を見る」→「通常画面を見る」表記統一＆全UIファイル残存🌸完全ゼロ化（生徒名横🌸含む）",
+      "requirement": "①app.html(+public/app.html ＆ 📱_日本語学習アプリ.html)のヘッダー切替ボタン(#dp-teacher-view-toggle-lbl)・生徒管理タブ内切替ボタン・dpSyncTeacherModeUI()の文言を『👁 一般画面を見る』『一般画面を見る』から絵文字なしの『通常画面を見る』へ統一すること。②js/kana_print_sheet_engine.js(+public/)含む全UI HTML/JSおよび生徒名表示横の🌸を完全0件に維持すること",
+      "automated_check": "verify_all_regressions.py:G71"
     }
   ]
 }

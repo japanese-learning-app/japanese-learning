@@ -4098,6 +4098,26 @@ window.addEventListener('load', () => {
         ok("G70: 全アプリ12ファイルから🌸完全撤去＆ハク先生管理画面(#viewAdmin)登録生徒一覧撤去・絵文字ゼロ・案A統一＆全ミラー同期 OK (FIX-086)")
 
     # -----------------------------------------------------------------
+    # [G71] 「👁 一般画面を見る」→「通常画面を見る」表記統一＆全UIファイル残存🌸完全ゼロ化 (FIX-087)
+    # -----------------------------------------------------------------
+    g71_issues = []
+    for _app_rel71 in ('app.html', 'public/app.html', '📱_日本語学習アプリ.html'):
+        _ap71 = read_text(_app_rel71)
+        if '一般画面を見る' in _ap71 or '👁 一般画面を見る' in _ap71:
+            g71_issues.append(f"{_app_rel71} に旧表記『一般画面を見る』が残存しています")
+        if '通常画面を見る' not in _ap71:
+            g71_issues.append(f"{_app_rel71} に新表記『通常画面を見る』がありません")
+    for _kp_rel71 in ('js/kana_print_sheet_engine.js', 'public/js/kana_print_sheet_engine.js'):
+        if '🌸' in read_text(_kp_rel71):
+            g71_issues.append(f"{_kp_rel71} に 🌸 絵文字が残存しています")
+    if read_text('js/kana_print_sheet_engine.js') != read_text('public/js/kana_print_sheet_engine.js'):
+        g71_issues.append("js/kana_print_sheet_engine.js と public/ が不一致です")
+    if g71_issues:
+        fail("G71: 「通常画面を見る」表記統一＆全UIファイル残存🌸完全ゼロ化 (FIX-087)", "; ".join(g71_issues[:5]))
+    else:
+        ok("G71: 「👁 一般画面を見る」→「通常画面を見る」へ絵文字なし表記統一＆kana_print_sheet_engine含む全UIファイル🌸完全ゼロ＆全ミラー同期 OK (FIX-087)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------
