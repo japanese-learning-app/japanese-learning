@@ -257,7 +257,7 @@
     if (!isRealTeacher() && !isE2ETestMode()) return false;
     if (previewRoleOverride === 'teacher') return true;
     if (previewRoleOverride === 'student') return false;
-    return isRealTeacher();
+    return false;
   }
 
   const TEST_DEMO_STUDENT_ID = '0022';
@@ -1460,7 +1460,7 @@
   let activeBoardSlideIdx = 0;
   let expandedVocabIdxSet = new Set([0]);
   let reviewSearchQuery = '';
-  let sidebarViewMode = 'list'; // 'list' | 'calendar'
+  let sidebarViewMode = 'calendar'; // 'calendar' (default) | 'list'
   let calendarYear = new Date().getFullYear();
   let calendarMonth = new Date().getMonth() + 1; // 1..12
   let calendarSelectedDate = ''; // 'YYYY-MM-DD'
@@ -1862,11 +1862,11 @@
         <!-- Left / Top: List <-> Calendar Switchable Index -->
         <aside class="lh-date-sidebar">
           <div class="lh-sidebar-mode-switch" role="tablist" aria-label="表示切替">
-            <button type="button" id="lh-btn-mode-list" class="lh-sidebar-mode-btn ${sidebarViewMode === 'list' ? 'active' : ''}" onclick="window.LessonHub.setSidebarViewMode('list')">
-              📋 リスト一覧
-            </button>
             <button type="button" id="lh-btn-mode-calendar" class="lh-sidebar-mode-btn ${sidebarViewMode === 'calendar' ? 'active' : ''}" onclick="window.LessonHub.setSidebarViewMode('calendar')">
               📅 カレンダー
+            </button>
+            <button type="button" id="lh-btn-mode-list" class="lh-sidebar-mode-btn ${sidebarViewMode === 'list' ? 'active' : ''}" onclick="window.LessonHub.setSidebarViewMode('list')">
+              📋 リスト一覧
             </button>
           </div>
           <div class="lh-search-box">
@@ -2083,7 +2083,7 @@
                 </div>
               ` : ''}
 
-              ${isTeacherModeActive() ? `
+              ${(isRealTeacher() || isTeacherModeActive()) ? `
                 <div style="margin-top:10px; padding-top:10px; border-top:1px dashed #CBD5E1; display:flex; gap:8px; flex-wrap:wrap;">
                   ${d.photoDataUrl ? `<button type="button" class="lh-slide-btn" onclick="window.LessonHub.openDiaryInWhiteboard('${d.id}')">🖊️ この写真をペンタブ黒板に読み込んで赤ペン添削する</button>` : ''}
                   <button type="button" class="lh-slide-btn" onclick="window.LessonHub.quickReplyDiary('${d.id}')">💬 添削文＆コメントを入力して返却</button>

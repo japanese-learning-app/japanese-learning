@@ -1,7 +1,7 @@
 {
   "version": "2026-12-08",
-  "min_protected_fixes": 83,
-  "min_regression_checks": 96,
+  "min_protected_fixes": 84,
+  "min_regression_checks": 97,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -502,6 +502,12 @@
       "category": "生徒管理タブへ先生ダッシュボード(宿題提出＋次回授業メモ)を新デザイン統合＆生徒詳細画面(mypage.html)極限クリーン刷新",
       "requirement": "①app.html(+public/app.html ＆ 📱ミラー)の「生徒管理」タブから重複の『先生ダッシュボード →』『提出物・進捗メモを一括管理 →』ボタンを撤去し、今の新しいデザイン(#283655/#D9DFEA/白カード)を崩さず下の生徒一覧へ先生ダッシュボード機能を統合すること。②各生徒カードの名前の下には『宿題・日記を提出している時だけ見える提出表示（確認→・確認済ボタン付）』と『次回授業メモ（saveTeacherStudentNote自動保存で他画面と完全連動）』のみをシンプルに表示し、PINや多数のステータス等のごちゃごちゃ表示を出さないこと。③生徒を開いた先のmypage.html(+public/mypage.html)およびjs/lesson_hub.js(+public/)をホームと同一の#283655インディゴ新デザイン・スリム1行ヘッダー(← 生徒管理に戻る直帰)・コンパクトプロフィール・絵文字＆丸数字①②③④ゼロのクリーンな4タブへ刷新すること",
       "automated_check": "verify_all_regressions.py:G67"
+    },
+    {
+      "id": "FIX-084",
+      "category": "生徒詳細(mypage)黒板スタジオの初期非表示化＆授業の復習カレンダーデフォルト表示",
+      "requirement": "①js/lesson_hub.js(+public/js/lesson_hub.js)において、生徒を開いた際のmypage.html初期表示では黒板スタジオ(#teacher-studio-panel)をデフォルト非表示(isTeacherModeActive初期値false、必要時のみボタン/?studio=1で開く)にし、4タブ(進捗・弱点/マイリスト/授業の復習/宿題)からすぐ使える構成にすること。②授業の復習の左サイドバーを初期表示『カレンダー』(sidebarViewMode='calendar'・カレンダー先頭配置)とし、実Chrome E2Eで初期非表示＆カレンダー初期表示を保証すること",
+      "automated_check": "verify_all_regressions.py:G68"
     }
   ]
 }

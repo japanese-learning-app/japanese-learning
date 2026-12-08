@@ -702,6 +702,9 @@ window.addEventListener('load', function() {
     try {
       out.details.has4Tabs = !!(document.getElementById('tab-btn-progress') && document.getElementById('tab-btn-vocab') && document.getElementById('tab-btn-review') && document.getElementById('tab-btn-homework'));
       out.details.hasLessonHub = !!window.LessonHub;
+      var tsPanel0 = document.getElementById('teacher-studio-panel');
+      out.details.studioHiddenByDefault = !!(tsPanel0 && getComputedStyle(tsPanel0).display === 'none');
+      out.details.calendarDefaultOnLoad = !!document.getElementById('lh-review-calendar');
       if (window.LessonHub) {
         window.LessonHub.switchReviewSubTab('grammar');
         out.details.grammarRendered = document.getElementById('sec-review').textContent.indexOf('看護師をしています') >= 0;
@@ -1010,6 +1013,7 @@ window.addEventListener('load', function() {
         _g10_e2e_err = None
         _g64_idx_details = {}
         _g65_portal_details = {}
+        _g68_mypage_details = {}
         try:
             # 1. index.html live browser E2E
             idx_res, idx_err = run_chrome_e2e('index.html')
@@ -1075,6 +1079,7 @@ window.addEventListener('load', function() {
                 fail("F4: 実Chromeブラウザ起動・描画テスト (mypage.html)", mp_err)
             else:
                 mp_d = mp_res.get('details', {})
+                _g68_mypage_details = mp_d
                 mp_errs = mp_res.get('errors', [])
                 if (mp_errs or not mp_d.get('has4Tabs') or not mp_d.get('grammarRendered') or
                         not mp_d.get('boardRendered') or not mp_d.get('calendarRendered') or
@@ -4005,6 +4010,29 @@ window.addEventListener('load', () => {
         fail("G67: 生徒管理タブへ宿題提出＆次回授業メモ統合・生徒詳細画面(mypage)新デザイン刷新 (FIX-083)", "; ".join(g67_issues[:5]))
     else:
         ok("G67: 生徒管理タブへ先生ダッシュボード(宿題提出表示・確認済＆次回授業メモ自動保存)を新デザイン統合＋生徒詳細画面(mypage.html)をインディゴ統一・絵文字/丸数字ゼロへ刷新＆全ミラー同期 OK (FIX-083)")
+
+    # -----------------------------------------------------------------
+    # [G68] 生徒詳細(mypage)初期表示の黒板スタジオ非表示化＆授業の復習カレンダーデフォルト表示 (FIX-084)
+    # -----------------------------------------------------------------
+    g68_issues = []
+    _lh68 = read_text('js/lesson_hub.js')
+    _pub_lh68 = read_text('public/js/lesson_hub.js')
+    if _lh68 != _pub_lh68:
+        g68_issues.append("js/lesson_hub.js と public/js/lesson_hub.js が不一致です")
+    if "let sidebarViewMode = 'calendar';" not in _lh68:
+        g68_issues.append("js/lesson_hub.js の授業復習サイドバー初期表示が 'calendar' になっていません")
+    _m_tma68 = re.search(r'function isTeacherModeActive\(\)\s*\{([^}]*)\}', _lh68)
+    if not _m_tma68 or 'return false;' not in _m_tma68.group(1) or 'return isRealTeacher();' in _m_tma68.group(1):
+        g68_issues.append("js/lesson_hub.js の isTeacherModeActive() が初期状態で黒板スタジオを非表示(return false)にしていません")
+    if '_g68_mypage_details' in locals() and _g68_mypage_details:
+        if not _g68_mypage_details.get('studioHiddenByDefault'):
+            g68_issues.append("実Chrome E2E: mypage.html 初期表示で黒板スタジオ(#teacher-studio-panel)が非表示になっていません")
+        if not _g68_mypage_details.get('calendarDefaultOnLoad'):
+            g68_issues.append("実Chrome E2E: mypage.html 授業の復習タブで初期表示がカレンダーになっていません")
+    if g68_issues:
+        fail("G68: 生徒詳細(mypage)黒板デフォルト非表示＆授業の復習カレンダー初期表示 (FIX-084)", "; ".join(g68_issues[:5]))
+    else:
+        ok("G68: 生徒詳細(mypage.html)初期表示の黒板スタジオ非表示化＆授業の復習カレンダーデフォルト表示＋実Chrome E2E OK (FIX-084)")
 
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
