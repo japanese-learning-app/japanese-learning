@@ -205,9 +205,9 @@
         photoDataUrl: '',
         status: 'reviewed',
         teacherCorrectedText: '今日は車の筆記試験が終わって、無事合格しました！実技試験の勉強はまだ始めていないので、少し緊張しています。',
-        teacherComment: '筆記試験合格おめでとうございます🌸！「終わりました。合格しました！」を「終わって、合格しました」とつなぐとさらに自然な大人の日本語になりますよ👏',
+        teacherComment: '筆記試験合格おめでとうございます！「終わりました。合格しました！」を「終わって、合格しました」とつなぐとさらに自然な大人の日本語になりますよ',
         teacherAnnotatedDataUrl: '',
-        stamp: '🌸 たいへんよくできました！'
+        stamp: 'たいへんよくできました'
       }
     ];
   }
@@ -2041,7 +2041,7 @@
               <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
                 <span class="lh-date-pill">📅 ${escapeHtml(d.date)}（${d.mode === 'photo' ? '📷 手書き写真提出' : '⌨️ タイピング提出'}）</span>
                 <span class="lh-hw-status ${d.status === 'reviewed' ? 'done' : 'pending'}">
-                  ${d.status === 'reviewed' ? (escapeHtml(d.stamp || '🌸 先生の赤ペン添削済')) : '⏳ 先生の確認待ち'}
+                  ${d.status === 'reviewed' ? (escapeHtml(d.stamp || '先生の赤ペン添削済')) : '先生の確認待ち'}
                 </span>
               </div>
 
@@ -2234,7 +2234,7 @@
                 <span>✋ 手・誤反応防止</span>
               </label>
               <span id="wb-input-status" style="font-size:0.76rem; color:#1486AD; font-weight:700;">🖊️ ペンタブ・マウス対応（筆圧＆誤反応ガードON）</span>
-              ${activeAnnotatingDiaryId ? `<button type="button" class="lh-primary-btn" style="background:#E11D48;" onclick="window.LessonHub.saveAnnotatedDiaryFromWb()">🌸 赤ペン添削した画像を生徒の日記へ返却する</button>` : ''}
+              ${activeAnnotatingDiaryId ? `<button type="button" class="lh-primary-btn" style="background:#E11D48;" onclick="window.LessonHub.saveAnnotatedDiaryFromWb()">赤ペン添削した画像を生徒の日記へ返却する</button>` : ''}
             </div>
           </div>
 
@@ -2955,13 +2955,13 @@
       mainWhiteboard.saveCurrentPageSnapshot();
       d.teacherAnnotatedDataUrl = mainWhiteboard.pages[mainWhiteboard.currentPageIdx];
       d.status = 'reviewed';
-      const comment = prompt('生徒へのひとことコメント（任意）：', d.teacherComment || '手書きで丁寧に書けていますね🌸 赤ペン部分だけ確認してみてください！');
+      const comment = prompt('生徒へのひとことコメント（任意）：', d.teacherComment || '手書きで丁寧に書けていますね。赤ペン部分だけ確認してみてください！');
       if (comment !== null) d.teacherComment = comment;
-      d.stamp = '🌸 先生の赤ペン添削済！';
+      d.stamp = '先生の赤ペン添削済';
       activeAnnotatingDiaryId = null;
       saveDiaries(stId, diaries);
       renderAllHubViews();
-      showHubToast('🌸 赤ペン添削画像つきで生徒の日記帳へ返却しました！');
+      showHubToast('赤ペン添削画像つきで生徒の日記帳へ返却しました');
     },
 
     quickReplyDiary(diaryId) {
@@ -2969,17 +2969,17 @@
       const diaries = getDiaries(stId);
       const d = diaries.find(x => x.id === diaryId);
       if (!d) return;
-      const corr = prompt('⭕ 自然な日本語（添削後の文）を入力してください：', d.teacherCorrectedText || d.studentText || '');
+      const corr = prompt('自然な日本語（添削後の文）を入力してください：', d.teacherCorrectedText || d.studentText || '');
       if (corr === null) return;
-      const comm = prompt('👩‍🏫 先生からの文法解説・コメントを入力してください：', d.teacherComment || 'よく書けています！さらに自然な言い方を添えました🌸');
+      const comm = prompt('先生からの文法解説・コメントを入力してください：', d.teacherComment || 'よく書けています！さらに自然な言い方を添えました');
       if (comm === null) return;
       d.teacherCorrectedText = corr;
       d.teacherComment = comm;
       d.status = 'reviewed';
-      d.stamp = '🌸 たいへんよくできました！';
+      d.stamp = 'たいへんよくできました';
       saveDiaries(stId, diaries);
       renderAllHubViews();
-      showHubToast('🌸 添削とコメントを生徒の日記帳へ返却しました！');
+      showHubToast('添削とコメントを生徒の日記帳へ返却しました');
     }
   };
 

@@ -1,7 +1,7 @@
 {
   "version": "2026-12-09",
-  "min_protected_fixes": 85,
-  "min_regression_checks": 98,
+  "min_protected_fixes": 86,
+  "min_regression_checks": 99,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -514,6 +514,12 @@
       "category": "フラッシュカード画面(index.html)の案A（インディゴ×ペリウィンクル）ホーム統一デザイン刷新",
       "requirement": "index.html(+public/index.html)およびjs/app.js(+public/js/app.js)のフラッシュカード画面をホーム画面(#283655/#F1F1F2/白ヘッダー＋丸ピル検索)およびJLPT N5パステルブルー(#EEF2F8/#C0CCE0/#43587D)と完全統一した案Aスタイリッシュデザインへ刷新すること。旧水色ベタ背景(#D5EDF8)・旧ローズピンク(#CE5A73)・ぷっくり3Dトグルへの先祖返りを防ぎ、白ヘッダー・ディープインディゴナビリボン・フラットモダンなトグル・JLPT N5パステルフォルダ＆例文ボックス・カード上部インディゴアクセントバー(.fc-card-front-plan-a)・スマホ白ヘッダー対応トグルを永久保護すること",
       "automated_check": "verify_all_regressions.py:G69"
+    },
+    {
+      "id": "FIX-086",
+      "category": "全アプリからの🌸(桜絵文字)完全撤去＆ハク先生管理画面(#viewAdmin)の極限スッキリ刷新（登録生徒一覧撤去・絵文字ゼロ・案A統一）",
+      "requirement": "①全主要画面・スクリプト(index.html/app.html/teacher_dashboard.html/auth.js/js/app.js/js/lesson_hub.js および各public/ミラー)から『🌸ハク先生』『ハク先生 🌸』『🌸 先生ダッシュボード』等の🌸絵文字を完全撤去すること。②index.htmlのハク先生管理画面(#viewAdmin)から重複していた下部の登録生徒一覧(#adminStudentList)を撤去し、絵文字ゼロ・案Aインディゴ統一のクリーン構成（上部生徒クイック選択・シンプル1行ダッシュボードリンク・2列インポート設定・貼り付けエリア・結果バナー）を維持すること",
+      "automated_check": "verify_all_regressions.py:G70"
     }
   ]
 }

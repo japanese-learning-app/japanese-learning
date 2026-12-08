@@ -274,14 +274,14 @@
       this.updateAllHeaderUI();
       if (typeof showToast === 'function' && this.currentStudent) {
         const msg = (nextId === 'haku' || nextId === 'admin')
-          ? '🌸 ハク先生（生徒未選択）表示に切り替えました'
-          : `🎓 全画面の授業対象を「${this.currentStudent.name} さん (${nextId})」に切り替えました！`;
+          ? 'ハク先生（生徒未選択）表示に切り替えました'
+          : `全画面の授業対象を「${this.currentStudent.name} さん (${nextId})」に切り替えました`;
         showToast(msg);
       }
       return this.currentStudent;
     }
 
-    // 先生をログアウトさせずに「👁️ 生徒本人から見える画面」⇄「🌸 先生画面」を1クリック切替
+    // 先生をログアウトさせずに生徒目線プレビューと先生画面を1クリック切替
     toggleStudentViewPreview(forceValue) {
       if (!this.hasTeacherSession()) return false;
       const nextVal = (typeof forceValue === 'boolean') ? forceValue : !this.isStudentPreviewMode();
@@ -291,8 +291,8 @@
       this.updateAllHeaderUI();
       if (typeof showToast === 'function') {
         showToast(nextVal
-          ? '👁️ 生徒目線プレビューに切り替えました（上のバーから1クリックで先生画面に戻れます）'
-          : '🌸 先生モード画面に戻りました！');
+          ? '生徒目線プレビューに切り替えました'
+          : '先生モード画面に戻りました');
       }
       return nextVal;
     }
@@ -922,7 +922,7 @@
       if (fcBadge) {
         if (s) {
           if (isTeacher) {
-            fcBadge.textContent = isTargetStudent ? `🌸 ${s.name}` : 'ハク先生 🌸';
+            fcBadge.textContent = isTargetStudent ? `${s.name}` : 'ハク先生';
           } else {
             fcBadge.textContent = `Student: ${s.name}`;
           }
@@ -946,7 +946,7 @@
       if (portalUserName) {
         if (s) {
           portalUserName.textContent = isTeacher
-            ? (isTargetStudent ? `🌸 ${s.name}` : 'ハク先生 🌸')
+            ? (isTargetStudent ? `${s.name}` : 'ハク先生')
             : `${s.name}`;
         } else {
           portalUserName.textContent = 'マイページ';
@@ -963,8 +963,8 @@
         if (s) {
           jlptLoggedIn.style.display = 'flex';
           jlptLoggedOut.style.display = 'none';
-          if (jlptUserName) jlptUserName.textContent = isTeacher ? (isTargetStudent ? `🌸 ${s.name} さん` : 'ハク先生 🌸') : `${s.name} さん`;
-          if (jlptAvatar) jlptAvatar.textContent = isTeacher ? '🌸' : (s.name || 'ユ').charAt(0);
+          if (jlptUserName) jlptUserName.textContent = isTeacher ? (isTargetStudent ? `${s.name} さん` : 'ハク先生') : `${s.name} さん`;
+          if (jlptAvatar) jlptAvatar.textContent = isTeacher ? '先' : (s.name || 'ユ').charAt(0);
         } else {
           jlptLoggedIn.style.display = 'none';
           jlptLoggedOut.style.display = 'flex';
@@ -978,15 +978,13 @@
             ? (isTargetStudent ? `ハク先生 ➔ ${s.name}` : 'ハク先生')
             : s.name;
           el.innerHTML = `
-            <span style="font-size:14px;">${isTeacher ? '🌸' : '👤'}</span>
             <span style="font-weight:700;">${badgeTitle}</span>
             <span style="font-size:10px; background:rgba(0,0,0,0.08); padding:2px 6px; border-radius:6px; margin-left:2px;">ID: ${s.id}</span>
           `;
-          el.title = hasTeacher ? '上の先生バーから1クリックで生徒切替できます（クリックでログインメニュー）' : 'クリックしてアカウント確認・ログアウト';
+          el.title = hasTeacher ? 'クリックでアカウント確認・ログアウト' : 'クリックしてアカウント確認・ログアウト';
           el.onclick = () => this.openUserMenu();
         } else {
           el.innerHTML = `
-            <span style="font-size:14px;">🔑</span>
             <span style="font-weight:700;">ログイン</span>
           `;
           el.title = '生徒ID・パスコードでログイン';

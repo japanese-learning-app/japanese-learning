@@ -6644,7 +6644,7 @@
           ? window.AppAuth.isTeacher()
           : isDirectTeacher;
         if (isEffectiveTeacher) {
-          headerStudentBadge.textContent = isDirectTeacher ? 'ハク先生 🌸' : `🌸先生 ➔ ${currentStudent.name}`;
+          headerStudentBadge.textContent = isDirectTeacher ? 'ハク先生' : `先生 → ${currentStudent.name}`;
         } else {
           headerStudentBadge.textContent = isJa ? `生徒: ${currentStudent.name}` : `Student: ${currentStudent.name}`;
         }
@@ -6681,7 +6681,7 @@
   // --- Data Loading & Persistence ---
   function initData() {
     // Master data version check to ensure newly added cards & furigana updates are immediately visible
-    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261209_0004';
+    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261209_0033';
     const savedVersion = localStorage.getItem('haku_vocab_version');
 
     // 🛡️ Active Auto-Heal: Purge/clean any cards in localStorage where meaning was polluted with "vs" distinction
@@ -8441,12 +8441,12 @@
       const badgeEl = document.getElementById('headerStudentBadge');
       if (badgeEl) {
         badgeEl.textContent = isTeacher
-          ? (isDirectTeacher ? 'ハク先生 🌸' : `🌸先生 ➔ ${student.name}`)
+          ? (isDirectTeacher ? 'ハク先生' : `先生 → ${student.name}`)
           : `Student: ${student.name}`;
       }
       // Update drawer student display
       if (drawerName) drawerName.textContent = student.name;
-      if (drawerStatus) drawerStatus.textContent = isTeacher ? 'Teacher Mode 🌸' : 'Logged In';
+      if (drawerStatus) drawerStatus.textContent = isTeacher ? 'Teacher Mode' : 'Logged In';
       if (drawerBtnLogin) drawerBtnLogin.textContent = 'Switch ID';
       if (drawerBtnLogout) drawerBtnLogout.classList.remove('hidden');
       if (btnLoginLogout) btnLoginLogout.classList.remove('hidden');
@@ -12999,7 +12999,7 @@
     const quickSwitchSelect = document.getElementById('adminQuickSwitchStudent');
     if (quickSwitchSelect) {
       const curSid = currentStudent ? currentStudent.id : 'haku';
-      let swHtml = `<option value="haku" ${(curSid === 'haku' || curSid === 'admin') ? 'selected' : ''}>🌸 ハク先生のみ（生徒未選択）</option>`;
+      let swHtml = `<option value="haku" ${(curSid === 'haku' || curSid === 'admin') ? 'selected' : ''}>ハク先生のみ（生徒未選択）</option>`;
       students.filter(s => s.id !== 'haku' && s.id !== 'admin').forEach(st => {
         swHtml += `<option value="${st.id}" ${st.id === curSid ? 'selected' : ''}>${st.id}: ${st.name} [${(st.lang || 'en').toUpperCase()}]</option>`;
       });
@@ -13019,9 +13019,6 @@
       targetSelect.value = currentSelected;
     }
 
-    if (!container) return;
-    container.innerHTML = '';
-
     const subAll = (window.AppAuth && typeof window.AppAuth.getAllSubmissionsSummary === 'function')
       ? window.AppAuth.getAllSubmissionsSummary()
       : { totalGreenCount: 0, byStudent: {} };
@@ -13029,12 +13026,15 @@
     const dashGreenBadge = document.getElementById('adminDashboardGreenBadge');
     if (dashGreenBadge) {
       if (subAll.totalGreenCount > 0) {
-        dashGreenBadge.textContent = `🟢 ${subAll.totalGreenCount}件提出あり`;
+        dashGreenBadge.textContent = `${subAll.totalGreenCount}件提出あり`;
         dashGreenBadge.classList.remove('hidden');
       } else {
         dashGreenBadge.classList.add('hidden');
       }
     }
+
+    if (!container) return;
+    container.innerHTML = '';
 
     students.forEach(st => {
       // Don't show admin entries in normal student list or mark specially
@@ -13148,22 +13148,22 @@
 
     banner.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'text-emerald-900', 'bg-rose-50', 'border-rose-300', 'text-rose-900');
     if (isSuccess) {
-      banner.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-900');
+      banner.classList.add('bg-[#EAF7F5]', 'border-[#A7DCD7]', 'text-[#0B6B63]');
       if (icon) {
-        icon.className = 'w-5 h-5 text-emerald-600 shrink-0 mt-0.5';
+        icon.className = 'w-5 h-5 text-[#0E877D] shrink-0 mt-0.5';
         icon.setAttribute('data-lucide', 'check-circle');
       }
       if (titleEl) {
-        titleEl.textContent = title || '✅ 追加できました！';
-        titleEl.className = 'font-extrabold text-sm mb-1 leading-snug text-emerald-900';
+        titleEl.textContent = title || '追加できました';
+        titleEl.className = 'font-extrabold text-sm mb-1 leading-snug text-[#0B6B63]';
       }
       if (textEl) {
         textEl.textContent = message;
-        textEl.className = 'text-xs text-emerald-800 leading-relaxed';
+        textEl.className = 'text-xs text-[#1F645E] leading-relaxed';
       }
       if (chipsEl) {
         if (wordsList && wordsList.length > 0) {
-          chipsEl.innerHTML = wordsList.map(w => `<span class="px-2 py-0.5 bg-emerald-100 border border-emerald-300 text-emerald-900 rounded-lg text-[11px] font-bold shadow-2xs">${escapeHtml(w)}</span>`).join('');
+          chipsEl.innerHTML = wordsList.map(w => `<span class="px-2 py-0.5 bg-white border border-[#A7DCD7] text-[#0B6B63] rounded-lg text-[11px] font-bold">${escapeHtml(w)}</span>`).join('');
           chipsEl.classList.remove('hidden');
         } else {
           chipsEl.classList.add('hidden');
@@ -13171,7 +13171,7 @@
       }
       if (btn) {
         if (studentObj && studentObj.id !== 'all') {
-          btn.textContent = `生徒「${studentObj.name}」の画面で確認 ↗`;
+          btn.textContent = `生徒「${studentObj.name}」の画面で確認 →`;
           btn.onclick = async () => {
             btn.disabled = true;
             btn.textContent = '読込中...';
@@ -13180,12 +13180,12 @@
               switchView('mylist');
             } finally {
               btn.disabled = false;
-              btn.textContent = `生徒「${studentObj.name}」の画面で確認 ↗`;
+              btn.textContent = `生徒「${studentObj.name}」の画面で確認 →`;
             }
           };
           btn.classList.remove('hidden');
         } else {
-          btn.textContent = 'マイリストを確認 ↗';
+          btn.textContent = 'マイリストを確認 →';
           btn.onclick = () => {
             switchView('mylist');
           };
@@ -13199,7 +13199,7 @@
         icon.setAttribute('data-lucide', 'alert-circle');
       }
       if (titleEl) {
-        titleEl.textContent = title || '❌ エラー：追加できませんでした';
+        titleEl.textContent = title || 'エラー：追加できませんでした';
         titleEl.className = 'font-extrabold text-sm mb-1 leading-snug text-rose-900';
       }
       if (textEl) {
@@ -13780,13 +13780,13 @@
 
       const targetName = (target && target !== 'all' && targetStudentObj) ? targetStudentObj.name : '全員共有デッキ';
       if (syncErrors.length > 0) {
-        const warnTitle = `⚠️ 追加完了（一部クラウド同期エラー: ${syncErrors.join(', ')}）`;
+        const warnTitle = `追加完了（一部クラウド同期エラー: ${syncErrors.join(', ')}）`;
         const warnMsg = `生徒「${targetName}」の端末保存は完了しましたが、Firebaseクラウド同期で一部通信エラーが発生しました。通信環境をご確認ください。`;
         showImportBanner(false, warnTitle, warnMsg, addedWords, targetStudentObj);
         showToast(warnTitle);
       } else {
-        const successTitle = `✅ 追加できました！（全${addedCount}件）`;
-        const successMsg = `追加先：生徒「${targetName}」のマイリスト（フォルダ：授業で習った言葉）に正常に反映されました！クラウド同期も完了しました☁️🌸`;
+        const successTitle = `追加できました（全${addedCount}件）`;
+        const successMsg = `追加先：生徒「${targetName}」のマイリスト（授業で習った言葉）へ反映・クラウド同期が完了しました。`;
         showImportBanner(true, successTitle, successMsg, addedWords, targetStudentObj);
         showToast(successTitle);
       }
@@ -13796,8 +13796,8 @@
       }
     } catch (err) {
       console.error('Fatal import error:', err);
-      showImportBanner(false, '❌ エラーが発生しました', err.message || 'インポート中にエラーが発生しました');
-      showToast('❌ エラーが発生しました');
+      showImportBanner(false, 'エラーが発生しました', err.message || 'インポート中にエラーが発生しました');
+      showToast('エラーが発生しました');
     } finally {
       isImporting = false;
       if (btnExecute) {
@@ -13902,7 +13902,7 @@
       drawerBtnOpenAdmin.addEventListener('click', () => {
         if (typeof closeMenuDrawer === 'function') closeMenuDrawer();
         switchView('admin');
-        showToast('ハク先生専用・管理画面を開きました ✨');
+        showToast('ハク先生 管理画面を開きました');
       });
     }
 
@@ -14914,9 +14914,9 @@
           if (typeof closeMenuDrawer === 'function') closeMenuDrawer();
           if (logged && (logged.id === 'haku' || logged.id === 'admin')) {
             switchView('admin');
-            showToast('ハク先生・管理者モードを開きました！🌸');
+            showToast('ハク先生・管理者モードを開きました');
           } else if (logged) {
-            showToast(`ログインしました: ${logged.name} さん 🌸`);
+            showToast(`ログインしました: ${logged.name} さん`);
           }
           return;
         } catch (err) {
@@ -14938,7 +14938,7 @@
         document.getElementById('loginModal').classList.add('hidden');
         if (typeof closeMenuDrawer === 'function') closeMenuDrawer();
         switchView('admin');
-        showToast('ハク先生・管理者モードを開きました！🌸');
+        showToast('ハク先生・管理者モードを開きました');
         return;
       }
 
@@ -16769,15 +16769,12 @@
           <!-- フォルダタグ一覧例 -->
           <div class="grid grid-cols-3 gap-1.5 pt-1">
             <div class="bg-white p-2 rounded-xl border border-slate-200 text-center shadow-2xs">
-              <span class="text-sm block">🌸</span>
               <span class="text-[10px] font-bold text-slate-700">日常会話</span>
             </div>
             <div class="bg-white p-2 rounded-xl border border-slate-200 text-center shadow-2xs">
-              <span class="text-sm block">✈️</span>
               <span class="text-[10px] font-bold text-slate-700">旅行・買い物</span>
             </div>
             <div class="bg-white p-2 rounded-xl border border-slate-200 text-center shadow-2xs">
-              <span class="text-sm block">📝</span>
               <span class="text-[10px] font-bold text-slate-700">苦手な動詞</span>
             </div>
           </div>

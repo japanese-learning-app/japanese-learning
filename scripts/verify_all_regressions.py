@@ -4068,6 +4068,36 @@ window.addEventListener('load', () => {
         ok("G69: フラッシュカード画面(index.html / js/app.js + public/) 案A(インディゴ#283655×ペリウィンクル#EEF2F8)ホーム統一デザイン刷新＆旧水色/ピンク完全排除 OK (FIX-085)")
 
     # -----------------------------------------------------------------
+    # [G70] 全アプリからの🌸絵文字完全撤去＆ハク先生管理画面(#viewAdmin)スッキリ刷新・登録生徒一覧撤去 (FIX-086)
+    # -----------------------------------------------------------------
+    g70_issues = []
+    for _rel70 in (
+        'index.html', 'public/index.html',
+        'app.html', 'public/app.html',
+        'teacher_dashboard.html', 'public/teacher_dashboard.html',
+        'auth.js', 'public/auth.js',
+        'js/app.js', 'public/js/app.js',
+        'js/lesson_hub.js', 'public/js/lesson_hub.js',
+    ):
+        _src70 = read_text(_rel70)
+        if '🌸' in _src70:
+            g70_issues.append(f"{_rel70} に撤去対象の 🌸 絵文字が残存しています")
+    if 'id="adminStudentList"' in index_html or '登録生徒一覧' in index_html:
+        g70_issues.append("index.html の管理画面(#viewAdmin)に撤去対象の登録生徒一覧が残存しています")
+    _m_va70 = re.search(r'id="viewAdmin"[\s\S]*?</main>', index_html)
+    if not _m_va70:
+        g70_issues.append("index.html に #viewAdmin セクションが見つかりません")
+    else:
+        _va70 = _m_va70.group(0)
+        for _forb_em70 in ('🌸', '🟢', '📁', '✅', '❌', '⚠️'):
+            if _forb_em70 in _va70:
+                g70_issues.append(f"index.html の #viewAdmin に絵文字 '{_forb_em70}' が残存しています")
+    if g70_issues:
+        fail("G70: 全アプリからの🌸撤去＆ハク先生管理画面スッキリ刷新・登録生徒一覧撤去 (FIX-086)", "; ".join(g70_issues[:5]))
+    else:
+        ok("G70: 全アプリ12ファイルから🌸完全撤去＆ハク先生管理画面(#viewAdmin)登録生徒一覧撤去・絵文字ゼロ・案A統一＆全ミラー同期 OK (FIX-086)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------
