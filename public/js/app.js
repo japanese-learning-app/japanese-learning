@@ -6414,7 +6414,7 @@
     const backFlipPrompt = document.getElementById('backFlipPrompt');
     if (backFlipPrompt) backFlipPrompt.textContent = isJa ? 'タップして表面に戻る' : 'Tap to flip back';
 
-    // 8. Flashcard Bottom Navigation
+    // 8. Flashcard Bottom Navigation & Mobile Swipe Guide (12-Language Multilingual, English Default)
     const btnPrevLabel = document.getElementById('btnPrevLabel');
     if (btnPrevLabel) btnPrevLabel.textContent = isJa ? '前へ' : 'Prev';
     const btnMarkReviewLabel = document.getElementById('btnMarkReviewLabel');
@@ -6423,6 +6423,134 @@
     if (btnMarkKnownLabel) btnMarkKnownLabel.textContent = isJa ? '覚えた' : 'Learned';
     const btnNextLabel = document.getElementById('btnNextLabel');
     if (btnNextLabel) btnNextLabel.textContent = isJa ? '次へ' : 'Next';
+
+    const SWIPE_UI_I18N = {
+      en: {
+        hint: '← Swipe left for Next · Swipe right for Back →',
+        nextBadge: 'Next →', backBadge: '← Back',
+        title: 'Swipe to Navigate Cards',
+        sub: 'Swipe left or right to switch cards, and use the buttons below to sort them.',
+        leftTitle: '← Swipe left', leftSub: 'Next card',
+        rightTitle: 'Swipe right →', rightSub: 'Previous card',
+        review: 'Review later', learned: 'Learned', ok: 'Got it (Start)'
+      },
+      ja: {
+        hint: '← 左へスワイプで次へ・右へ戻る →',
+        nextBadge: '次へ →', backBadge: '← 戻る',
+        title: 'スワイプでカードを移動',
+        sub: 'カードを左右にスワイプして切り替え、下のボタンで仕分けできます。',
+        leftTitle: '← 左にスワイプ', leftSub: '次のカードへ',
+        rightTitle: '右にスワイプ →', rightSub: '前のカードへ戻る',
+        review: 'あとで復習', learned: '覚えた', ok: 'わかった（はじめる）'
+      },
+      zh_TW: {
+        hint: '← 向左滑動下一個・向右返回 →',
+        nextBadge: '下一個 →', backBadge: '← 返回',
+        title: '左右滑動切換字卡',
+        sub: '左右滑動可切換前後字卡，點選下方按鈕進行分類。',
+        leftTitle: '← 向左滑動', leftSub: '下一張字卡',
+        rightTitle: '向右滑動 →', rightSub: '上一張字卡',
+        review: '稍後複習', learned: '已記住', ok: '知道了（開始）'
+      },
+      zh_HK: {
+        hint: '← 向左掃下一個・向右返去 →',
+        nextBadge: '下一個 →', backBadge: '← 返回',
+        title: '左右掃動切換生字卡',
+        sub: '左右掃動切換前後生字卡，撳下面掣分類。',
+        leftTitle: '← 向左掃', leftSub: '下一張卡',
+        rightTitle: '向右掃 →', rightSub: '上一張卡',
+        review: '遲啲溫習', learned: '已記住', ok: '明白（開始）'
+      },
+      zh_CN: {
+        hint: '← 向左滑动下一个・向右返回 →',
+        nextBadge: '下一个 →', backBadge: '← 返回',
+        title: '左右滑动切换卡片',
+        sub: '左右滑动可切换前后卡片，点击下方按钮进行分类。',
+        leftTitle: '← 向左滑动', leftSub: '下一张卡片',
+        rightTitle: '向右滑动 →', rightSub: '上一张卡片',
+        review: '稍后复习', learned: '已记住', ok: '知道了（开始）'
+      },
+      ko: {
+        hint: '← 왼쪽으로 밀어 다음 · 오른쪽으로 이전 →',
+        nextBadge: '다음 →', backBadge: '← 이전',
+        title: '스와이프로 카드 이동',
+        sub: '카드를 좌우로 밀어 이동하고, 아래 버튼으로 분류하세요.',
+        leftTitle: '← 왼쪽 스와이프', leftSub: '다음 카드',
+        rightTitle: '오른쪽 스와이프 →', rightSub: '이전 카드',
+        review: '나중에 복습', learned: '외웠어요', ok: '확인 (시작)'
+      },
+      fr: {
+        hint: '← Glissez à gauche : Suivant · à droite : Précédent →',
+        nextBadge: 'Suivant →', backBadge: '← Précédent',
+        title: 'Glissez pour naviguer',
+        sub: 'Glissez à gauche ou à droite pour changer de carte, puis triez avec les boutons.',
+        leftTitle: '← Glisser à gauche', leftSub: 'Carte suivante',
+        rightTitle: 'Glisser à droite →', rightSub: 'Carte précédente',
+        review: 'À revoir', learned: 'Appris', ok: 'Compris (Commencer)'
+      },
+      es: {
+        hint: '← Desliza izq.: Siguiente · der.: Anterior →',
+        nextBadge: 'Siguiente →', backBadge: '← Anterior',
+        title: 'Desliza para navegar',
+        sub: 'Desliza a la izquierda o derecha para cambiar de tarjeta y usa los botones abajo.',
+        leftTitle: '← Izquierda', leftSub: 'Siguiente tarjeta',
+        rightTitle: 'Derecha →', rightSub: 'Tarjeta anterior',
+        review: 'Repasar luego', learned: 'Aprendido', ok: 'Entendido (Empezar)'
+      },
+      vi: {
+        hint: '← Vuốt trái: Tiếp theo · Vuốt phải: Quay lại →',
+        nextBadge: 'Tiếp →', backBadge: '← Trước',
+        title: 'Vuốt để chuyển thẻ',
+        sub: 'Vuốt trái hoặc phải để chuyển thẻ, dùng nút bên dưới để phân loại.',
+        leftTitle: '← Vuốt trái', leftSub: 'Thẻ tiếp theo',
+        rightTitle: 'Vuốt phải →', rightSub: 'Thẻ trước',
+        review: 'Ôn lại sau', learned: 'Đã thuộc', ok: 'Đã hiểu (Bắt đầu)'
+      },
+      id: {
+        hint: '← Geser kiri: Berikutnya · Geser kanan: Kembali →',
+        nextBadge: 'Berikutnya →', backBadge: '← Kembali',
+        title: 'Geser untuk Pindah Kartu',
+        sub: 'Geser kiri atau kanan untuk pindah kartu, gunakan tombol di bawah untuk menandai.',
+        leftTitle: '← Geser kiri', leftSub: 'Kartu berikutnya',
+        rightTitle: 'Geser kanan →', rightSub: 'Kartu sebelumnya',
+        review: 'Ulangi nanti', learned: 'Hafal', ok: 'Mengerti (Mulai)'
+      },
+      th: {
+        hint: '← ปัดซ้าย: ถัดไป · ปัดขวา: ก่อนหน้า →',
+        nextBadge: 'ถัดไป →', backBadge: '← ก่อนหน้า',
+        title: 'ปัดเพื่อเลื่อนการ์ด',
+        sub: 'ปัดซ้ายหรือขวาเพื่อเปลี่ยนการ์ด แล้วกดปุ่มด้านล่างเพื่อจัดหมวดหมู่',
+        leftTitle: '← ปัดซ้าย', leftSub: 'การ์ดถัดไป',
+        rightTitle: 'ปัดขวา →', rightSub: 'การ์ดก่อนหน้า',
+        review: 'ทบทวนภายหลัง', learned: 'จำได้แล้ว', ok: 'เข้าใจแล้ว (เริ่ม)'
+      },
+      de: {
+        hint: '← Links wischen: Weiter · Rechts: Zurück →',
+        nextBadge: 'Weiter →', backBadge: '← Zurück',
+        title: 'Wischen zum Blättern',
+        sub: 'Nach links oder rechts wischen zum Wechseln, unten zum Sortieren tippen.',
+        leftTitle: '← Links wischen', leftSub: 'Nächste Karte',
+        rightTitle: 'Rechts wischen →', rightSub: 'Vorherige Karte',
+        review: 'Später üben', learned: 'Gelernt', ok: 'Verstanden (Start)'
+      }
+    };
+    const swUi = SWIPE_UI_I18N[currentLang] || SWIPE_UI_I18N.en;
+    const mobileSwipeHint = document.getElementById('mobileSwipeHint');
+    if (mobileSwipeHint) mobileSwipeHint.textContent = swUi.hint;
+    const swBadgeNext = document.getElementById('swipeBadgeReview');
+    if (swBadgeNext) swBadgeNext.textContent = swUi.nextBadge;
+    const swBadgeBack = document.getElementById('swipeBadgeLearned');
+    if (swBadgeBack) swBadgeBack.textContent = swUi.backBadge;
+    const swSet = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+    swSet('swipeGuideTitle', swUi.title);
+    swSet('swipeGuideSubtitle', swUi.sub);
+    swSet('swipeGuideLeftTitle', swUi.leftTitle);
+    swSet('swipeGuideLeftSub', swUi.leftSub);
+    swSet('swipeGuideRightTitle', swUi.rightTitle);
+    swSet('swipeGuideRightSub', swUi.rightSub);
+    swSet('swipeGuideChipReview', swUi.review);
+    swSet('swipeGuideChipLearned', swUi.learned);
+    swSet('swipeGuideOkBtn', swUi.ok);
 
     // 9. Quiz View
     const quizBadgeTitle = document.getElementById('quizBadgeTitle');
@@ -6681,7 +6809,7 @@
   // --- Data Loading & Persistence ---
   function initData() {
     // Master data version check to ensure newly added cards & furigana updates are immediately visible
-    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261210_0031';
+    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261210_0047';
     const savedVersion = localStorage.getItem('haku_vocab_version');
 
     // 🛡️ Active Auto-Heal: Purge/clean any cards in localStorage where meaning was polluted with "vs" distinction
@@ -8301,7 +8429,7 @@
       }
       if (mainContainer) {
         mainContainer.className = isDesktop
-          ? 'flex-1 w-full max-w-5xl mx-auto p-3 sm:p-4 transition-all'
+          ? 'flex-1 w-full max-w-6xl mx-auto p-3 sm:p-4 transition-all'
           : 'flex-1 w-full max-w-md mx-auto p-3 sm:p-4 transition-all';
       }
 
@@ -8316,24 +8444,33 @@
         }
       }
 
-      // 3. PC-specific bottom buttons: 「もう一度！」「覚えた！」
+      // 3. Plan A & Mobile Option 2: 「あとで復習」「覚えた」は全デバイスで常時表示、左右丸矢印はPC/タブレットのみ、極小ページャー＆スワイプ案内はスマホのみ
       if (btnMarkReview) {
-        if (isDesktop) {
-          btnMarkReview.classList.remove('hidden');
-          btnMarkReview.classList.add('flex');
-        } else {
-          btnMarkReview.classList.add('hidden');
-          btnMarkReview.classList.remove('flex');
-        }
+        btnMarkReview.classList.remove('hidden');
+        btnMarkReview.classList.add('flex');
       }
       if (btnMarkKnown) {
-        if (isDesktop) {
-          btnMarkKnown.classList.remove('hidden');
-          btnMarkKnown.classList.add('flex');
-        } else {
-          btnMarkKnown.classList.add('hidden');
-          btnMarkKnown.classList.remove('flex');
-        }
+        btnMarkKnown.classList.remove('hidden');
+        btnMarkKnown.classList.add('flex');
+      }
+      const btnPrevEl = document.getElementById('btnPrev');
+      const btnNextEl = document.getElementById('btnNext');
+      const mobileCardPager = document.getElementById('mobileCardPager');
+      const mobileSwipeHintEl = document.getElementById('mobileSwipeHint');
+      if (btnPrevEl) {
+        btnPrevEl.classList.toggle('hidden', !isDesktop);
+        btnPrevEl.classList.toggle('flex', isDesktop);
+      }
+      if (btnNextEl) {
+        btnNextEl.classList.toggle('hidden', !isDesktop);
+        btnNextEl.classList.toggle('flex', isDesktop);
+      }
+      if (mobileCardPager) {
+        mobileCardPager.classList.toggle('hidden', isDesktop);
+        mobileCardPager.classList.toggle('flex', !isDesktop);
+      }
+      if (mobileSwipeHintEl) {
+        mobileSwipeHintEl.classList.toggle('hidden', isDesktop);
       }
 
       // 4. Header Audio & Furigana Switches
@@ -11101,13 +11238,17 @@
     const cardEl = document.getElementById('flashcardElement');
     if (!cardEl) return;
 
-    // Reset flip animation
+    // Reset flip animation & scroll position (次のカードを開いたとき裏面のスクロールを常に最上部へリセット)
     isCardFlipped = false;
     cardEl.classList.remove('rotate-y-180');
+    const cardBackEl = document.getElementById('cardBack');
+    if (cardBackEl) cardBackEl.scrollTop = 0;
 
     if (!activeDeck || activeDeck.length === 0) {
       const progressTextEl0 = document.getElementById('cardProgressText');
       if (progressTextEl0) progressTextEl0.textContent = '0 / 0';
+      const mobilePager0 = document.getElementById('mobileCardPagerText');
+      if (mobilePager0) mobilePager0.textContent = '0 / 0';
       document.getElementById('frontWord').textContent = 'カードがありません';
       document.getElementById('frontReading').textContent = '';
       document.getElementById('frontCategoryBadge').textContent = '空';
@@ -11121,6 +11262,8 @@
     const card = activeDeck[currentIndex];
     const progressTextEl = document.getElementById('cardProgressText');
     if (progressTextEl) progressTextEl.textContent = `${currentIndex + 1} / ${activeDeck.length}`;
+    const mobilePagerEl = document.getElementById('mobileCardPagerText');
+    if (mobilePagerEl) mobilePagerEl.textContent = `${currentIndex + 1} / ${activeDeck.length}`;
     const cardProgressBar = document.getElementById('cardProgressBar');
     if (cardProgressBar && activeDeck.length > 0) {
       const pct = Math.round(((currentIndex + 1) / activeDeck.length) * 100);
@@ -11381,6 +11524,8 @@
     if (!cardEl) return;
     isCardFlipped = !isCardFlipped;
     if (isCardFlipped) {
+      const cardBackEl = document.getElementById('cardBack');
+      if (cardBackEl) cardBackEl.scrollTop = 0;
       cardEl.classList.add('rotate-y-180');
       // ★ 音声自動再生: 裏面が表示された瞬間に単語と例文を連続自動再生
       if (isAutoAudioEnabled && activeDeck[currentIndex]) {
@@ -14283,17 +14428,16 @@
       showToast(isJa ? '全単元をシャッフルしました！🔀' : 'Shuffled all curriculum cards! 🔀');
     });
 
-    // Prev / Next Card Controls
-    document.getElementById('btnPrev').addEventListener('click', () => {
+    // Prev / Next Card Controls (PC/Tablet丸矢印 ＋ スマホ極小 ‹ 1/20 › ＆ スワイプ共通)
+    const goPrevCard = () => {
       if (currentIndex > 0) {
         currentIndex--;
         renderCurrentCard();
       } else {
-        showToast('First card');
+        showToast(currentLang === 'ja' ? '最初のカードです' : 'First card');
       }
-    });
-
-    document.getElementById('btnNext').addEventListener('click', () => {
+    };
+    const goNextCard = () => {
       if (currentIndex < activeDeck.length - 1) {
         currentIndex++;
         renderCurrentCard();
@@ -14302,7 +14446,16 @@
         renderCurrentCard();
         showToast(currentLang === 'ja' ? '最初のカードに戻りました 🔄' : 'Back to first card 🔄');
       }
-    });
+    };
+
+    const btnPrevMain = document.getElementById('btnPrev');
+    if (btnPrevMain) btnPrevMain.addEventListener('click', goPrevCard);
+    const btnNextMain = document.getElementById('btnNext');
+    if (btnNextMain) btnNextMain.addEventListener('click', goNextCard);
+    const btnPrevMobile = document.getElementById('btnPrevMobile');
+    if (btnPrevMobile) btnPrevMobile.addEventListener('click', goPrevCard);
+    const btnNextMobile = document.getElementById('btnNextMobile');
+    if (btnNextMobile) btnNextMobile.addEventListener('click', goNextCard);
 
     // Star / Mylist Toggle on current card (Front & Back synced)
     const handleStarCurrentClick = (e) => {
@@ -14485,14 +14638,14 @@
           flashcardEl.style.transition = 'none';
           flashcardEl.style.transform = `translateX(${deltaX}px) rotate(${rotation}deg) rotateY(${baseRotateY}deg)`;
 
-          // バッジの透明度調整 (50px〜120pxでフェードイン)
+          // バッジの透明度調整 (スマホ標準: 左スワイプ=次へ / 右スワイプ=戻る)
           if (deltaX > 25) {
-            // 右スワイプ: 覚えた！
+            // 右スワイプ: 戻る
             const opacity = Math.min(1, (deltaX - 25) / 60);
             if (badgeLearned) badgeLearned.style.opacity = opacity;
             if (badgeReview) badgeReview.style.opacity = '0';
           } else if (deltaX < -25) {
-            // 左スワイプ: もう一回！
+            // 左スワイプ: 次へ
             const opacity = Math.min(1, (Math.abs(deltaX) - 25) / 60);
             if (badgeReview) badgeReview.style.opacity = opacity;
             if (badgeLearned) badgeLearned.style.opacity = '0';
@@ -14509,43 +14662,42 @@
 
         const deltaX = touchCurrentX - touchStartX;
         const deltaY = touchCurrentY - touchStartY;
-        const SWIPE_THRESHOLD = 75; // スワイプ成立とみなす移動距離 (px)
+        const SWIPE_THRESHOLD = 70; // スワイプ成立とみなす移動距離 (px)
         const baseRotateY = isCardFlipped ? 180 : 0;
 
         // バッジリセット
         if (badgeLearned) badgeLearned.style.opacity = '0';
         if (badgeReview) badgeReview.style.opacity = '0';
 
-        // スワイプ成立判定 (横方向が優勢かつ閾値超え)
+        // スワイプ成立判定 (スマホ標準: 左スワイプ=次へ / 右スワイプ=戻る)
         if (Math.abs(deltaX) > SWIPE_THRESHOLD && Math.abs(deltaX) > Math.abs(deltaY)) {
-          // モバイルの音声合成エンジンをアクティブに復帰
           if ('speechSynthesis' in window && window.speechSynthesis.paused) {
             window.speechSynthesis.resume();
           }
-          if (deltaX > 0) {
-            // ★ 右スワイプ: 「覚えた！」
-            flashcardEl.style.transition = 'transform 0.22s cubic-bezier(0.2, 0.8, 0.4, 1), opacity 0.22s ease';
-            flashcardEl.style.transform = `translateX(120%) rotate(25deg) rotateY(${baseRotateY}deg)`;
+          if (deltaX < 0) {
+            // ★ 左スワイプ: 次のカードへ
+            flashcardEl.style.transition = 'transform 0.2s cubic-bezier(0.2, 0.8, 0.4, 1), opacity 0.2s ease';
+            flashcardEl.style.transform = `translateX(-115%) rotate(-12deg) rotateY(${baseRotateY}deg)`;
             flashcardEl.style.opacity = '0';
 
             setTimeout(() => {
               flashcardEl.style.transition = 'none';
-              flashcardEl.style.transform = `rotateY(${baseRotateY}deg)`;
+              flashcardEl.style.transform = '';
               flashcardEl.style.opacity = '1';
-              markCardLearned();
-            }, 220);
+              goNextCard();
+            }, 200);
           } else {
-            // ★ 左スワイプ: 「もう一回！」
-            flashcardEl.style.transition = 'transform 0.22s cubic-bezier(0.2, 0.8, 0.4, 1), opacity 0.22s ease';
-            flashcardEl.style.transform = `translateX(-120%) rotate(-25deg) rotateY(${baseRotateY}deg)`;
+            // ★ 右スワイプ: 前のカードへ戻る
+            flashcardEl.style.transition = 'transform 0.2s cubic-bezier(0.2, 0.8, 0.4, 1), opacity 0.2s ease';
+            flashcardEl.style.transform = `translateX(115%) rotate(12deg) rotateY(${baseRotateY}deg)`;
             flashcardEl.style.opacity = '0';
 
             setTimeout(() => {
               flashcardEl.style.transition = 'none';
-              flashcardEl.style.transform = `rotateY(${baseRotateY}deg)`;
+              flashcardEl.style.transform = '';
               flashcardEl.style.opacity = '1';
-              markCardReview();
-            }, 220);
+              goPrevCard();
+            }, 200);
           }
         } else {
           // スワイプキャンセル: 元の位置にスムーズに戻す
@@ -16601,49 +16753,37 @@
     },
     {
       id: 'swipe_marking',
-      badge: { ja: 'ステップ 2 / 復習管理', en: 'Step 2 / Review & Learn' },
-      title: { ja: '🔄 「覚えた！」と「もう一回」に仕分け', en: 'Sort into "Learned" & "Review"' },
+      badge: { ja: 'ステップ 2 / 移動と仕分け', en: 'Step 2 / Navigate & Sort' },
+      title: { ja: 'スワイプで移動・下ボタンで仕分け', en: 'Swipe to Move · Tap Buttons to Sort' },
       subtitle: {
-        ja: 'カードをめくって学習したら、理解度に合わせて仕分け。スマホ版は左右のスワイプ操作で直感的に仕分けできます！',
-        en: 'After flipping the card, sort it. On smartphones, easily swipe left or right!'
+        ja: 'スマホでは左へスワイプで次へ・右へスワイプで戻り、下の「あとで復習」「覚えた」ボタンで仕分けできます。',
+        en: 'Swipe left for Next, swipe right for Back, and use the buttons below to mark "Review later" or "Learned".'
       },
       diagramHtml: `
-        <div class="rounded-2xl bg-gradient-to-br from-rose-50/50 via-white to-emerald-50/50 border border-slate-200 p-3 shadow-inner space-y-3">
-          <!-- スマホスワイプジェスチャーの図解 -->
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3 shadow-inner space-y-3">
           <div class="relative bg-white rounded-2xl border-2 border-dashed border-slate-300 p-3 text-center shadow-xs overflow-hidden">
-            <div class="text-[11px] font-extrabold text-slate-400 mb-1">📱 スマホ版スワイプ操作</div>
+            <div class="text-[11px] font-extrabold text-slate-400 mb-1.5">Swipe Navigation</div>
             <div class="flex items-center justify-between px-2">
-              <!-- 左スワイプ -->
               <div class="flex flex-col items-center">
-                <span class="text-lg">👈</span>
-                <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-rose-100 text-coralPink border border-rose-200 mt-0.5">左: もう一回！</span>
+                <span class="text-[10px] font-black px-2.5 py-1 rounded-full bg-slate-100 text-deepNavy border border-slate-300">← Left: Next</span>
               </div>
-              <!-- 中央カード -->
               <div class="w-20 py-2 rounded-xl bg-deepNavy text-white text-[11px] font-bold shadow-md">
-                単語カード
+                Card
               </div>
-              <!-- 右スワイプ -->
               <div class="flex flex-col items-center">
-                <span class="text-lg">👉</span>
-                <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 mt-0.5">右: 覚えた！</span>
+                <span class="text-[10px] font-black px-2.5 py-1 rounded-full bg-slate-100 text-deepNavy border border-slate-300">Right: Back →</span>
               </div>
             </div>
           </div>
-          <!-- PC版ボタンの図解 -->
-          <div class="flex items-center justify-center space-x-3 text-xs">
-            <span class="px-3 py-1 rounded-xl bg-white border border-rose-200 text-coralPink font-extrabold shadow-2xs">
-              🔁 もう一度！
-            </span>
-            <span class="text-[10px] text-slate-400 font-bold">PC版はボタンをクリック</span>
-            <span class="px-3 py-1 rounded-xl bg-deepNavy text-white font-extrabold shadow-2xs">
-              ✨ 覚えた！
-            </span>
+          <div class="grid grid-cols-2 gap-2 text-xs text-center">
+            <span class="px-3 py-1.5 rounded-full bg-[#FFFDF2] border border-[#E7DDA8] text-[#7C6A2A] font-extrabold">あとで復習</span>
+            <span class="px-3 py-1.5 rounded-full bg-[#EDF7F9] border border-[#8ECDD9] text-[#0F6B7D] font-extrabold">覚えた</span>
           </div>
         </div>
       `,
       tips: {
-        ja: '💡 仕分けた単語はマイリストの『覚えた！』『もう一度！』フォルダに自動保存されます。',
-        en: '💡 Words are automatically saved to your "Learned" and "Review" folders.'
+        ja: '💡 PC・タブレットではカード左右の矢印（‹ / ›）やキーボードの ← / → キーでも快適に移動できます。',
+        en: '💡 On PC/Tablet, use the side arrows (‹ / ›) or keyboard ← / → keys to navigate.'
       }
     },
     {

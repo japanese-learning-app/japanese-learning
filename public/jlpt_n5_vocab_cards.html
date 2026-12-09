@@ -415,8 +415,14 @@
       <!-- FLASHCARD TOOLBAR: PROGRESS & ACTIONS -->
       <div class="flex items-center justify-between text-xs text-slate-600 font-medium px-1 mb-1">
         <div class="flex items-center gap-2">
-          <span id="cardProgressText" class="font-black text-darkNavyText text-sm">1 / 55</span>
-          <span id="cardProgressPercent" class="text-[11px] text-slate-400 font-semibold">(2%)</span>
+          <!-- スマホ専用: カード上の極小 ‹ 1/20 › ページャー -->
+          <div id="mobileCardPager" class="flex md:hidden items-center gap-1 rounded-full px-1.5 py-0.5 bg-[#F1F5F9] border border-softBorder shrink-0">
+            <button id="btnPrevMobile" type="button" onclick="prevCard()" class="w-6 h-6 rounded-full bg-white text-deepNavy font-extrabold text-sm leading-none flex items-center justify-center active:scale-90 transition shadow-2xs" title="Previous" aria-label="Previous card">‹</button>
+            <span id="mobileCardPagerText" class="text-[11px] font-extrabold text-indigoMid px-1 tabular-nums">1 / 55</span>
+            <button id="btnNextMobile" type="button" onclick="nextCard()" class="w-6 h-6 rounded-full bg-white text-deepNavy font-extrabold text-sm leading-none flex items-center justify-center active:scale-90 transition shadow-2xs" title="Next" aria-label="Next card">›</button>
+          </div>
+          <span id="cardProgressText" class="hidden md:inline font-black text-darkNavyText text-sm">1 / 55</span>
+          <span id="cardProgressPercent" class="hidden md:inline text-[11px] text-slate-400 font-semibold">(2%)</span>
         </div>
         <div class="flex items-center space-x-1.5 sm:space-x-2">
           <!-- Direction Mode Pill Button -->
@@ -446,14 +452,20 @@
         </div>
       </div>
 
-      <!-- 3D FLIP FLASHCARD CONTAINER -->
-      <div class="perspective-1000 flex-1 min-h-[350px] flex items-center justify-center my-1 cursor-pointer relative select-none" onclick="flipCard()">
-        <!-- Swipe Feedback Badges -->
-        <div id="swipeBadgeReview" class="swipe-badge-review">あとで復習</div>
-        <div id="swipeBadgeLearned" class="swipe-badge-learned">覚えた</div>
+      <!-- 3D FLIP FLASHCARD STAGE (PC/Tablet: 左右丸矢印 + 拡大520〜540px枠 / Mobile: 全幅スワイプ対応) -->
+      <div class="flex items-center gap-3 lg:gap-4 my-1">
+        <!-- PC/Tablet Left Circular Arrow (前へ) -->
+        <button id="btnPrev" type="button" onclick="prevCard()" class="hidden md:flex w-11 h-11 lg:w-12 lg:h-12 rounded-full bg-white border-[1.5px] border-softBorder hover:border-deepNavy hover:bg-lightBlueBg text-deepNavy items-center justify-center transition shadow-xs active:scale-95 shrink-0 cursor-pointer" title="Previous [←]" aria-label="Previous card">
+          <i data-lucide="chevron-left" class="w-5 h-5 stroke-[2.5]"></i>
+        </button>
 
-        <!-- THE 3D CARD -->
-        <div id="flashcardElement" class="relative w-full h-[380px] rounded-2xl transition-transform duration-500 transform-style-3d shadow-[0_8px_28px_rgba(40,54,85,0.08)] bg-white select-none">
+        <div class="perspective-1000 flex-1 min-w-0 flex items-center justify-center cursor-pointer relative select-none" onclick="flipCard()">
+          <!-- Swipe Feedback Badges -->
+          <div id="swipeBadgeReview" class="swipe-badge-review">あとで復習</div>
+          <div id="swipeBadgeLearned" class="swipe-badge-learned">覚えた</div>
+
+          <!-- THE 3D CARD -->
+          <div id="flashcardElement" class="relative w-full h-[370px] sm:h-[395px] md:h-[520px] lg:h-[540px] rounded-2xl transition-transform duration-500 transform-style-3d shadow-[0_8px_28px_rgba(40,54,85,0.08)] bg-white select-none">
           
           <!-- ================= FRONT FACE ================= -->
           <div id="cardFront" class="fc-card-front-plan-a absolute inset-0 w-full h-full rounded-2xl p-5 pt-6 bg-white border-[1.5px] border-pastelBorder flex flex-col justify-between backface-hidden overflow-hidden">
@@ -535,30 +547,29 @@
         </div>
       </div>
 
-      <!-- BOTTOM CONTROL BUTTONS -->
-      <div class="mt-3 flex items-center justify-between gap-2">
-        <!-- Prev Button -->
-        <button id="btnPrev" onclick="prevCard()" class="flex-1 md:flex-none py-3 px-4 rounded-full bg-white border-[1.5px] border-softBorder hover:border-deepNavy hover:bg-lightBlueBg text-darkNavyText hover:text-deepNavy font-extrabold flex items-center justify-center space-x-1 transition shadow-xs active:scale-95 text-xs sm:text-sm">
-          <i data-lucide="chevron-left" class="w-4 h-4"></i>
-          <span>前の単語 [←]</span>
+        <!-- PC/Tablet Right Circular Arrow (次へ) -->
+        <button id="btnNext" type="button" onclick="nextCard()" class="hidden md:flex w-11 h-11 lg:w-12 lg:h-12 rounded-full bg-deepNavy hover:bg-primaryDark text-white items-center justify-center transition shadow-sm active:scale-95 shrink-0 cursor-pointer" title="Next [→]" aria-label="Next card">
+          <i data-lucide="chevron-right" class="w-5 h-5 stroke-[2.5]"></i>
         </button>
+      </div>
 
+      <!-- BOTTOM HERO 2 JUDGMENT BUTTONS (All Devices: あとで復習 / 覚えた) -->
+      <div class="mt-3.5 max-w-lg mx-auto w-full grid grid-cols-2 gap-2.5 sm:gap-3">
         <!-- あとで復習 (Y1: バニラクリーム系) -->
-        <button onclick="markCard(false)" class="flex-1 py-3 px-3 rounded-full bg-[#FFFDF2] hover:bg-[#FBF4D4] border-[1.5px] border-[#E7DDA8] text-[#7C6A2A] font-extrabold flex items-center justify-center space-x-1.5 transition active:scale-95 text-xs sm:text-sm" title="あとで復習 [1]">
+        <button type="button" onclick="markCard(false)" class="flex h-12 px-4 rounded-full bg-[#FFFDF2] hover:bg-[#FBF4D4] border-[1.5px] border-[#E7DDA8] text-[#7C6A2A] font-extrabold items-center justify-center transition active:scale-95 text-sm shadow-2xs cursor-pointer" title="あとで復習 [1]">
           <span>あとで復習</span>
         </button>
 
         <!-- 覚えた (案1: ティールブルー系) -->
-        <button onclick="markCard(true)" class="flex-1 py-3 px-3 rounded-full bg-[#EDF7F9] hover:bg-[#D8F0F4] border-[1.5px] border-[#8ECDD9] text-[#0F6B7D] font-extrabold flex items-center justify-center space-x-1.5 transition active:scale-95 text-xs sm:text-sm" title="覚えた [2]">
+        <button type="button" onclick="markCard(true)" class="flex h-12 px-4 rounded-full bg-[#EDF7F9] hover:bg-[#D8F0F4] border-[1.5px] border-[#8ECDD9] text-[#0F6B7D] font-extrabold items-center justify-center transition active:scale-95 text-sm shadow-2xs cursor-pointer" title="覚えた [2]">
           <span>覚えた</span>
         </button>
-
-        <!-- Next Button -->
-        <button id="btnNext" onclick="nextCard()" class="flex-1 md:flex-none py-3 px-4 rounded-full bg-deepNavy hover:bg-primaryDark text-white font-extrabold flex items-center justify-center space-x-1 transition shadow-sm active:scale-95 text-xs sm:text-sm">
-          <span>次の単語 [→]</span>
-          <i data-lucide="chevron-right" class="w-4 h-4"></i>
-        </button>
       </div>
+
+      <!-- Mobile-only Swipe Navigation Hint (英語デフォルト＋他言語切替対応) -->
+      <p id="mobileSwipeHint" class="md:hidden text-center text-[11px] font-semibold text-slate-400 mt-2 select-none">
+        ← Swipe left for Next · Swipe right for Back →
+      </p>
 
     </section>
 
@@ -788,12 +799,31 @@
       };
     }
 
+    const JLPT_SWIPE_HINTS = {
+      en: '← Swipe left for Next · Swipe right for Back →',
+      ja: '← 左へスワイプで次へ・右へ戻る →',
+      zh_TW: '← 向左滑動下一個・向右返回 →',
+      zh_HK: '← 向左掃下一個・向右返去 →',
+      zh_CN: '← 向左滑动下一个・向右返回 →',
+      ko: '← 왼쪽으로 밀어 다음 · 오른쪽으로 이전 →',
+      fr: '← Glissez à gauche : Suivant · à droite : Précédent →',
+      es: '← Desliza izq.: Siguiente · der.: Anterior →',
+      vi: '← Vuốt trái: Tiếp theo · Vuốt phải: Quay lại →',
+      id: '← Geser kiri: Berikutnya · Geser kanan: Kembali →',
+      th: '← ปัดซ้าย: ถัดไป · ปัดขวา: ก่อนหน้า →',
+      de: '← Links wischen: Weiter · Rechts: Zurück →'
+    };
+    function updateJlptSwipeHintUI() {
+      const el = document.getElementById('mobileSwipeHint');
+      if (el) el.textContent = JLPT_SWIPE_HINTS[currentJlptLang] || JLPT_SWIPE_HINTS.en;
+    }
     window.changeJlptDisplayLang = function(lang) {
       if (!lang || !JLPT_LANG_SHORTS[lang]) return;
       currentJlptLang = lang;
       const sel = document.getElementById('jlptLangSelect');
       if (sel && sel.value !== lang) sel.value = lang;
       if (typeof updateDirectionUI === 'function') updateDirectionUI();
+      updateJlptSwipeHintUI();
       renderCard();
       return loadJlptLangPack(lang);
     };
@@ -1267,12 +1297,16 @@
         cardEl.classList.remove('rotate-y-180');
       }
       isFlipped = false;
+      const _cbEl = document.getElementById('cardBack');
+      if (_cbEl) _cbEl.scrollTop = 0;
 
       if (!currentDeck || currentDeck.length === 0) {
         frontCatBadge.textContent = 'なし';
         frontWord.textContent = filterMode === 'starred' ? 'マイリストに単語がありません' : '該当する単語がありません';
         cardProgressText.textContent = '0 / 0';
         cardProgressPercent.textContent = '(0%)';
+        const _mp0 = document.getElementById('mobileCardPagerText');
+        if (_mp0) _mp0.textContent = '0 / 0';
         return;
       }
 
@@ -1343,6 +1377,8 @@
       }
 
       // Progress
+      const _mpEl = document.getElementById('mobileCardPagerText');
+      if (_mpEl) _mpEl.textContent = `${currentIndex + 1} / ${currentDeck.length}`;
       if (testState.active) {
         cardProgressText.textContent = `テスト ${currentIndex + 1} / ${currentDeck.length}`;
         const pct = Math.round(((currentIndex + 1) / currentDeck.length) * 100);
@@ -1352,6 +1388,7 @@
         const pct = Math.round(((currentIndex + 1) / currentDeck.length) * 100);
         cardProgressPercent.textContent = `(${pct}%)`;
       }
+      updateJlptSwipeHintUI();
 
       // Star button state (Front & Back synced, matching normal flashcards)
       [btnStarCurrent, btnStarBack].forEach(b => {
@@ -1376,6 +1413,10 @@
       if (window.getSelection && window.getSelection().toString().trim().length > 0) return;
       if (!currentDeck || currentDeck.length === 0) return;
       isFlipped = !isFlipped;
+      if (isFlipped) {
+        const _cbFlip = document.getElementById('cardBack');
+        if (_cbFlip) _cbFlip.scrollTop = 0;
+      }
       cardEl.classList.toggle('rotate-y-180', isFlipped);
       if (isFlipped && isAutoAudioOn && studyDirection === 'en-to-ja') {
         setTimeout(() => speakWord(), 180);

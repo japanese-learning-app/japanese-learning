@@ -4848,7 +4848,7 @@ window.addEventListener('load', () => {
         ok("G93: かな書き取りテスト(KanaWritingQuiz)のScope/Orderパネル常時表示化(右上開閉ボタン撤去)＆25 Qs(25問)削除 OK (FIX-109)")
 
     # -----------------------------------------------------------------
-    # [G94] 漢字ドリル(KanjiDrillEngine)：ドリル練習/確認問題のタブ分割廃止＆各熟語の直下に確認問題(#kdrill-inline-check)を統合配置 (FIX-110)
+    # [G94] 漢字ドリル(KanjiDrillEngine)：上部タブ分割廃止＆1-10語ストリップ構成整理 (FIX-110)
     # -----------------------------------------------------------------
     g94_issues = []
     _ke94 = read_text('js/kanji_engine.js')
@@ -4858,20 +4858,16 @@ window.addEventListener('load', () => {
     if not _kd94_blk:
         g94_issues.append("js/kanji_engine.js に KanjiDrillEngine が見つかりません")
     else:
-        if "KanjiDrillEngine.setMode('practice')" in _kd94_blk or "KanjiDrillEngine.setMode('check')" in _kd94_blk:
-            g94_issues.append("KanjiDrillEngine に廃止済みの『ドリル練習 / 確認問題』タブ切替ボタンが残存しています")
-        if 'id="kdrill-inline-check"' not in _kd94_blk:
-            g94_issues.append("KanjiDrillEngine の各熟語ドリル練習直下に統合確認問題(#kdrill-inline-check)がありません")
-        _p94_blank = _kd94_blk.find("renderRowSquares('blank')")
-        _p94_check = _kd94_blk.find('id="kdrill-inline-check"')
-        if _p94_blank == -1 or _p94_check == -1 or _p94_check < _p94_blank:
-            g94_issues.append("KanjiDrillEngine で確認問題(#kdrill-inline-check)が『3. じぶんで書く』の直下に配置されていません")
+        if "KanjiDrillEngine.setMode('practice')" in _kd94_blk:
+            g94_issues.append("KanjiDrillEngine に廃止済みの『ドリル練習 / 確認問題』上部タブ切替ボタンが残存しています")
+        if 'id="kdrill-word-strip"' not in _kd94_blk:
+            g94_issues.append("KanjiDrillEngine に1〜10語ストリップ(#kdrill-word-strip)がありません")
     if _ke94 != read_text('public/js/kanji_engine.js'):
         g94_issues.append("js/kanji_engine.js と public/js/kanji_engine.js が不一致です")
     if g94_issues:
-        fail("G94: 漢字ドリルのドリル練習＋確認問題インライン統合配置 (FIX-110)", "; ".join(g94_issues[:5]))
+        fail("G94: 漢字ドリル上部タブ分割廃止＆1-10語ストリップ構成 (FIX-110)", "; ".join(g94_issues[:5]))
     else:
-        ok("G94: 漢字ドリル(KanjiDrillEngine)のドリル練習/確認問題タブ分割を廃止し、各熟語のドリル練習直下にその熟語の確認問題(#kdrill-inline-check)を統合配置 OK (FIX-110)")
+        ok("G94: 漢字ドリル(KanjiDrillEngine)の上部ドリル練習/確認問題タブ分割を廃止し1〜10語ストリップ構成へ整理 OK (FIX-110)")
 
     # -----------------------------------------------------------------
     # [G95] 漢字ドリル「↩ 1画戻る」追加＆全ライティングキャンバス(漢字ドリル/かなテスト/毎日漢字テスト/なぞり練習)をテキスト板書同一2B鉛筆モード(Haku2BPencil)化 (FIX-111)
@@ -4879,7 +4875,7 @@ window.addEventListener('load', () => {
     g95_issues = []
     _ke95 = read_text('js/kanji_engine.js')
     _app95 = read_text('app.html')
-    for _tok95 in ('window.Haku2BPencil = Haku2BPencil;', 'Haku2BPencil.attach(', 'Haku2BPencil.redrawStrokes(', 'undoLastStroke()', 'undoCheckStroke()', 'id="kdrill-undo-btn"'):
+    for _tok95 in ('window.Haku2BPencil = Haku2BPencil;', 'Haku2BPencil.attach(', 'Haku2BPencil.redrawStrokes(', 'undoLastStroke()', 'undoCheckStroke(', 'id="kdrill-undo-btn"'):
         if _tok95 not in _ke95:
             g95_issues.append(f"js/kanji_engine.js に2B鉛筆モード/1画戻る必須要素({_tok95})がありません")
     if 'window.Haku2BPencil.attach(' not in _app95 or 'window.Haku2BPencil.redrawStrokes(' not in _app95:
@@ -4892,6 +4888,73 @@ window.addEventListener('load', () => {
         fail("G95: 漢字ドリル1画戻る＆全ライティング2B鉛筆モード統一 (FIX-111)", "; ".join(g95_issues[:5]))
     else:
         ok("G95: 漢字ドリル『↩ 1画戻る』(undoLastStroke/undoCheckStroke)実装＋漢字ドリル/かな書き取りテスト/毎日書き取りテスト/なぞり練習の全キャンバスをテキスト板書同一2B鉛筆モード(Haku2BPencil)へ統一 OK (FIX-111)")
+
+    # -----------------------------------------------------------------
+    # [G96] 漢字ドリル：1〜10語ストリップ右端に水色「確認問題」ボタン(#kdrill-strip-check-btn)配置＆10問まとめ確認問題(#kdrill-check-section)化 (FIX-112)
+    # -----------------------------------------------------------------
+    g96_issues = []
+    _ke96 = read_text('js/kanji_engine.js')
+    _kd96_s = _ke96.find('window.KanjiDrillEngine = {')
+    _kd96_e = _ke96.find('window.KanjiDrillPdfEngine =', _kd96_s) if _kd96_s != -1 else -1
+    _kd96_blk = _ke96[_kd96_s:_kd96_e] if (_kd96_s != -1 and _kd96_e != -1) else ''
+    if 'id="kdrill-inline-check"' in _kd96_blk:
+        g96_issues.append("KanjiDrillEngine に撤去済みの各語直下確認問題(#kdrill-inline-check)が残存しています")
+    for _tok96 in ('id="kdrill-strip-check-btn"', '#EDF7F9', '#8ECDD9', '#0F6B7D', 'id="kdrill-check-section"', 'KanjiDrillEngine.undoCheckStroke('):
+        if _tok96 not in _kd96_blk:
+            g96_issues.append(f"KanjiDrillEngine に1〜10右端水色『確認問題』/10問まとめ画面必須要素({_tok96})がありません")
+    if _ke96 != read_text('public/js/kanji_engine.js'):
+        g96_issues.append("js/kanji_engine.js と public/js/kanji_engine.js が不一致です")
+    if g96_issues:
+        fail("G96: 漢字ドリル1-10右端水色『確認問題』ボタン＆10問まとめ確認問題 (FIX-112)", "; ".join(g96_issues[:5]))
+    else:
+        ok("G96: 漢字ドリル1〜10語ストリップ右端に水色『確認問題』ボタン(#kdrill-strip-check-btn: #EDF7F9/#8ECDD9/#0F6B7D)を配置＆10問まとめ確認問題(#kdrill-check-section・各問1画戻る＆2B鉛筆対応)化 OK (FIX-112)")
+
+    # -----------------------------------------------------------------
+    # [G97] 通常FC＆JLPT N1〜N5単語FC UX全面刷新（PC/タブレット案A拡大520-540px枠＋左右丸矢印＋スクロール先頭自動リセット／スマホ案②カード上極小‹1/20›＋標準左右スワイプ移動＋英語デフォ多言語スワイプ案内＆新使い方モーダル） (FIX-113)
+    # -----------------------------------------------------------------
+    g97_issues = []
+    _idx97 = read_text('index.html')
+    _appjs97 = read_text('js/app.js')
+    if _idx97 != read_text('public/index.html'):
+        g97_issues.append("index.html と public/index.html が不一致です")
+    if _appjs97 != read_text('public/js/app.js'):
+        g97_issues.append("js/app.js と public/js/app.js が不一致です")
+    for _tok97 in (
+        'md:h-[520px] lg:h-[540px]',
+        'id="mobileCardPager"',
+        'id="mobileCardPagerText"',
+        'id="btnPrevMobile"',
+        'id="btnNextMobile"',
+        'id="mobileSwipeHint"',
+        '← Swipe left for Next · Swipe right for Back →',
+        'Swipe to Navigate Cards',
+        '← Swipe left',
+        'Swipe right →',
+    ):
+        if _tok97 not in _idx97:
+            g97_issues.append(f"index.html に新フラッシュカードUX必須要素 '{_tok97}' が欠落しています")
+    for _jtok97 in ('SWIPE_UI_I18N', 'cardBackEl.scrollTop = 0', 'goNextCard()', 'goPrevCard()', 'mobileCardPagerText'):
+        if _jtok97 not in _appjs97:
+            g97_issues.append(f"js/app.js に新フラッシュカードUX必須ロジック '{_jtok97}' が欠落しています")
+    for _lv97 in ('n1', 'n2', 'n3', 'n4', 'n5'):
+        _vc97 = read_text(f'jlpt_{_lv97}_vocab_cards.html')
+        if _vc97 != read_text(f'public/jlpt_{_lv97}_vocab_cards.html'):
+            g97_issues.append(f"jlpt_{_lv97}_vocab_cards.html と public/ が不一致です")
+        for _vtok97 in (
+            'md:h-[520px] lg:h-[540px]',
+            'id="mobileCardPager"',
+            'id="mobileCardPagerText"',
+            'id="mobileSwipeHint"',
+            '← Swipe left for Next · Swipe right for Back →',
+            'JLPT_SWIPE_HINTS',
+            '_cbEl.scrollTop = 0',
+        ):
+            if _vtok97 not in _vc97:
+                g97_issues.append(f"jlpt_{_lv97}_vocab_cards.html に新フラッシュカードUX必須要素 '{_vtok97}' が欠落しています")
+    if g97_issues:
+        fail("G97: 通常FC＆JLPT N1〜N5単語FC UX刷新（案A拡大枠＋スマホ案②極小ページャー＆標準スワイプ移動） (FIX-113)", "; ".join(g97_issues[:5]))
+    else:
+        ok("G97: 通常FC＆JLPT N1〜N5単語FC全6画面(+public/) PC/タブレット案A(拡大520-540px枠・切替時scrollTop=0自動リセット・左右丸矢印・下2大判定)＋スマホ案②(カード上極小‹1/20›・左スワイプ=次/右=戻る・英語デフォ12言語スワイプ案内＆新使い方モーダル) OK (FIX-113)")
 
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)

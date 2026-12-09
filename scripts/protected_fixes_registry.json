@@ -1,7 +1,7 @@
 {
   "version": "2026-12-09",
-  "min_protected_fixes": 111,
-  "min_regression_checks": 124,
+  "min_protected_fixes": 113,
+  "min_regression_checks": 126,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -670,6 +670,18 @@
       "category": "漢字ドリル「↩ 1画戻る」ボタン追加＆全ライティングキャンバス（漢字ドリル・かなテスト・毎日漢字テスト・なぞり練習）をテキスト板書同一2B鉛筆モードへ統一",
       "requirement": "①js/kanji_engine.js(+public/)にテキスト板書(js/lesson_hub.js)と完全同一アルゴリズム（2Bグラファイト芯#2B343B・紙目グレイン粒子・筆圧対応・指数平滑化＋2次ベジェ中点補間・ワープ遮断）の共通エンジン window.Haku2BPencil を実装し、KanjiDrillEngine・MainichiKanjiQuiz・KanjiEngine.startTrace および app.html(+public/+📱_日本語学習アプリ.html)の KanaWritingQuiz 全キャンバスへ適用すること。②漢字ドリルに『↩ 1画戻る』(undoLastStroke / undoCheckStroke)ボタンを追加し、直前に書いた画だけを1画ずつ正確に取り消せるようにすること",
       "automated_check": "verify_all_regressions.py:G95"
+    },
+    {
+      "id": "FIX-112",
+      "category": "漢字ドリル：1〜10語ストリップ右端に水色「確認問題」ボタン配置＆10問まとめ確認問題画面化",
+      "requirement": "js/kanji_engine.js(+public/)のKanjiDrillEngineにおいて、各熟語練習直下のインライン確認問題を撤去し、1〜10語ストリップ(#kdrill-word-strip)の最後（右端）に水色『確認問題』ボタン(#kdrill-strip-check-btn：#EDF7F9/#8ECDD9/#0F6B7D、選択時#0F6B7D白文字)を配置し、押下で10問まとめ確認問題(#kdrill-check-section・全問2B鉛筆＆各問『↩ 1画戻る』付)へ切り替えられるようにすること",
+      "automated_check": "verify_all_regressions.py:G96"
+    },
+    {
+      "id": "FIX-113",
+      "category": "通常FC＆JLPT N1〜N5単語FC UX全面刷新（PC/タブレット案A拡大枠＋左右丸矢印＋スクロール自動リセット／スマホ案②カード上極小‹1/20›＋標準左右スワイプ移動＋英語デフォ多言語案内＆新使い方モーダル）",
+      "requirement": "①index.html・js/app.js・jlpt_n1〜n5_vocab_cards.html(+public/)のPC・タブレット版カード枠をmd:h-[520px] lg:h-[540px]へ大幅拡大して裏面スクロール不要化するとともに、カード切替時および反転時に#cardBack.scrollTop=0へ自動リセットすること。②PC/タブレットはカード左右に丸矢印(#btnPrev/#btnNext)・直下に「あとで復習」「覚えた」の2大ボタン(案A)を配置すること。③スマホ版はカード上に極小‹1/20›ページャー(#mobileCardPager)、下段に2大ボタン＋英語デフォルト多言語スワイプ案内(#mobileSwipeHint)を配置し、左スワイプ=次へ・右スワイプ=戻る（スマホ標準移動）へ変更し、#swipeGuideModalも英語デフォルト多言語の新デザインへ刷新すること",
+      "automated_check": "verify_all_regressions.py:G97"
     }
   ]
 }
