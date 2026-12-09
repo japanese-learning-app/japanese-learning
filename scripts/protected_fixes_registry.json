@@ -1,7 +1,7 @@
 {
   "version": "2026-12-09",
-  "min_protected_fixes": 108,
-  "min_regression_checks": 121,
+  "min_protected_fixes": 109,
+  "min_regression_checks": 122,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -652,6 +652,12 @@
       "category": "Writing TipsバナーのChart & Stroke Order最上部移設＆START HEREバッジの「あとで復習」同色バニラクリーム統一",
       "requirement": "①app.html(+public/+📱_日本語学習アプリ.html)のWriting Tips: Tome, Hane, Haraiバナー(#writing-home-btn-tips)をライティングホーム(#writing-home-screen)から撤去し、Chart & Stroke Order(#writing-tab-kana)の最上部(.kana-studio-card直前)へ移設（openWritingTipsFrom('kana')で戻る導線維持＆重複するツールバー内ボタン撤去）すること。②css/kanji_style.cssおよびapp.htmlの.writing-tips-start-tag(START HERE)を『あとで復習』ボタンと完全同色の案Y1バニラクリーム(#FFFDF2背景/#7C6A2A文字/#E7DDA8枠線)に統一すること",
       "automated_check": "verify_all_regressions.py:G92"
+    },
+    {
+      "id": "FIX-109",
+      "category": "かな書き取りテスト(KanaWritingQuiz)のScope/Orderパネル常時表示化＆25問(25 Qs)削除",
+      "requirement": "app.html(+public/+📱_日本語学習アプリ.html)のKanaWritingQuizにおいて、①右上開閉ボタン(toggleSettings)およびsettingsOpen折りたたみ分岐を撤去し、Scope/Order設定パネル(#kana-quiz-settings-panel)を画面オープン時から常時表示にすること。②Order欄から『25 Qs』(setMode('extract', 25))を削除し、In Order / Shuffle / 10 Qs / 20 Qs の4択へ整理すること",
+      "automated_check": "verify_all_regressions.py:G93"
     }
   ]
 }

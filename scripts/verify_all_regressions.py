@@ -4822,6 +4822,32 @@ window.addEventListener('load', () => {
         ok("G92: Writing TipsバナーをライティングホームからChart & Stroke Order(#writing-tab-kana)最上部へ移設＋START HEREバッジを『あとで復習』同色バニラクリーム(#FFFDF2/#7C6A2A/#E7DDA8)へ統一 OK (FIX-108)")
 
     # -----------------------------------------------------------------
+    # [G93] かな書き取りテスト(KanaWritingQuiz)：Scope/Order設定パネル常時表示(右上開閉ボタン撤去)＆25問(25 Qs)削除 (FIX-109)
+    # -----------------------------------------------------------------
+    g93_issues = []
+    _app93 = read_text('app.html')
+    _kq93_s = _app93.find('window.KanaWritingQuiz = {')
+    _kq93_blk = _app93[_kq93_s:_kq93_s + 28000] if _kq93_s != -1 else ''
+    if not _kq93_blk:
+        g93_issues.append("app.html に KanaWritingQuiz が見つかりません")
+    else:
+        if 'id="kana-quiz-settings-panel"' not in _kq93_blk:
+            g93_issues.append("KanaWritingQuiz に常時表示の #kana-quiz-settings-panel がありません")
+        if 'onclick="KanaWritingQuiz.toggleSettings()"' in _kq93_blk or '${this.settingsOpen ?' in _kq93_blk:
+            g93_issues.append("KanaWritingQuiz に折りたたみ設定トグル(toggleSettings / settingsOpen分岐)が残存しています")
+        if "setMode('extract', 25)" in _kq93_blk or '>25 Qs<' in _kq93_blk:
+            g93_issues.append("KanaWritingQuiz に削除指定の『25 Qs』(25問)が残存しています")
+        for _opt93 in ("setMode('extract', 10)", "setMode('extract', 20)"):
+            if _opt93 not in _kq93_blk:
+                g93_issues.append(f"KanaWritingQuiz に必須出題オプション({_opt93})が欠落しています")
+    if _app93 != read_text('public/app.html') or _app93 != read_text('📱_日本語学習アプリ.html'):
+        g93_issues.append("app.html と public/app.html または 📱_日本語学習アプリ.html が不一致です")
+    if g93_issues:
+        fail("G93: かな書き取りテストScope/Order常時表示＆25 Qs削除 (FIX-109)", "; ".join(g93_issues[:5]))
+    else:
+        ok("G93: かな書き取りテスト(KanaWritingQuiz)のScope/Orderパネル常時表示化(右上開閉ボタン撤去)＆25 Qs(25問)削除 OK (FIX-109)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------
