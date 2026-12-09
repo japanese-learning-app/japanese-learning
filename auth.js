@@ -43,6 +43,7 @@
   const STORAGE_KEY_STUDENTS_LIST = 'haku_students';
   const STORAGE_KEY_TEACHER_SESSION = 'haku_teacher_session';
   const STORAGE_KEY_TEACHER_STUDENT_VIEW = 'haku_teacher_student_view_mode';
+  const STORAGE_KEY_TEACHER_PREVIEW_MODE = 'haku_teacher_preview_mode';
   const STORAGE_KEY_AUTH_SYNC_TS = 'haku_auth_sync_ts';
 
   // Firebase Config (Flashcardと同一)
@@ -76,7 +77,7 @@
       // 他タブ・戻るボタン(bfcache)・タブ切替でのログイン/生徒切替を100%リアルタイム検知
       if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
         window.addEventListener('storage', (e) => {
-          if (!e || !e.key || e.key === STORAGE_KEY_STUDENT_ID || e.key === STORAGE_KEY_STUDENTS_LIST || e.key === STORAGE_KEY_TEACHER_SESSION || e.key === STORAGE_KEY_TEACHER_STUDENT_VIEW || e.key === STORAGE_KEY_AUTH_SYNC_TS) {
+          if (!e || !e.key || e.key === STORAGE_KEY_STUDENT_ID || e.key === STORAGE_KEY_STUDENTS_LIST || e.key === STORAGE_KEY_TEACHER_SESSION || e.key === STORAGE_KEY_TEACHER_STUDENT_VIEW || e.key === STORAGE_KEY_TEACHER_PREVIEW_MODE || e.key === STORAGE_KEY_AUTH_SYNC_TS) {
             this.syncSessionFromStorage();
           }
         });
@@ -98,13 +99,14 @@
     }
 
     computeSessionSnapshotKey() {
-      let sid = '', ts = '', pv = '';
+      let sid = '', ts = '', pv = '', pm = '';
       try {
         sid = localStorage.getItem(STORAGE_KEY_STUDENT_ID) || '';
         ts = localStorage.getItem(STORAGE_KEY_TEACHER_SESSION) || '';
         pv = localStorage.getItem(STORAGE_KEY_TEACHER_STUDENT_VIEW) || '';
+        pm = localStorage.getItem(STORAGE_KEY_TEACHER_PREVIEW_MODE) || '';
       } catch (e) {}
-      return `${sid}|${ts}|${pv}`;
+      return `${sid}|${ts}|${pv}|${pm}`;
     }
 
     broadcastAuthSync() {
@@ -331,18 +333,56 @@
       return this.currentStudent;
     }
 
+    // 先生専用の4画面プレビューモード取得（先生セッション保持中のみ有効。一般・生徒は常に 'general'）
+    getTeacherPreviewMode() {
+      if (!this.hasTeacherSession()) return 'general';
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_TEACHER_PREVIEW_MODE);
+        if (saved === 'teacher' || saved === 'general' || saved === 'student_after' || saved === 'student_before') {
+          return saved;
+        }
+      } catch (e) {}
+      return this.isStudentPreviewMode() ? 'general' : 'teacher';
+    }
+
+    // 先生専用の4画面プレビュー切替（teacher / student_after / student_before / general）
+    setTeacherPreviewMode(mode) {
+      if (!this.hasTeacherSession()) return 'general';
+      const valid = ['teacher', 'general', 'student_after', 'student_before'];
+      const nextMode = valid.includes(mode) ? mode : 'teacher';
+      const isNonTeacherView = nextMode !== 'teacher';
+      try {
+        localStorage.setItem(STORAGE_KEY_TEACHER_PREVIEW_MODE, nextMode);
+        localStorage.setItem(STORAGE_KEY_TEACHER_STUDENT_VIEW, isNonTeacherView ? 'true' : 'false');
+      } catch (e) {}
+      this.broadcastAuthSync();
+      this.notify();
+      this.updateAllHeaderUI();
+      if (typeof showToast === 'function') {
+        const labels = {
+          teacher: '先生画面に切り替えました',
+          student_after: '生徒画面（ログイン後・編集中）プレビューに切り替えました',
+          student_before: 'ログイン前画面（編集中）プレビューに切り替えました',
+          general: '通常画面（生徒に表示中）に切り替えました'
+        };
+        showToast(labels[nextMode] || '表示モードを切り替えました');
+      }
+      return nextMode;
+    }
+
     // 先生をログアウトさせずに生徒目線プレビューと先生画面を1クリック切替
     toggleStudentViewPreview(forceValue) {
       if (!this.hasTeacherSession()) return false;
       const nextVal = (typeof forceValue === 'boolean') ? forceValue : !this.isStudentPreviewMode();
       localStorage.setItem(STORAGE_KEY_TEACHER_STUDENT_VIEW, nextVal ? 'true' : 'false');
+      localStorage.setItem(STORAGE_KEY_TEACHER_PREVIEW_MODE, nextVal ? 'general' : 'teacher');
       this.broadcastAuthSync();
       this.notify();
       this.updateAllHeaderUI();
       if (typeof showToast === 'function') {
         showToast(nextVal
-          ? '生徒目線プレビューに切り替えました'
-          : '先生モード画面に戻りました');
+          ? '通常画面（生徒に表示中）に切り替えました'
+          : '先生画面に戻りました');
       }
       return nextVal;
     }
@@ -406,6 +446,7 @@
         const teacher = { id: 'haku', name: 'ハク先生', lang: 'ja', passcode: inputPass };
         localStorage.setItem(STORAGE_KEY_TEACHER_SESSION, 'true');
         localStorage.setItem(STORAGE_KEY_TEACHER_STUDENT_VIEW, 'false');
+        localStorage.setItem(STORAGE_KEY_TEACHER_PREVIEW_MODE, 'teacher');
         localStorage.setItem(STORAGE_KEY_STUDENT_ID, teacher.id);
         this.currentStudent = teacher;
         this.ensureCloudAuth('haku', inputPass).catch(() => {});
@@ -459,6 +500,7 @@
       localStorage.removeItem(STORAGE_KEY_STUDENT_ID);
       localStorage.removeItem(STORAGE_KEY_TEACHER_SESSION);
       localStorage.removeItem(STORAGE_KEY_TEACHER_STUDENT_VIEW);
+      localStorage.removeItem(STORAGE_KEY_TEACHER_PREVIEW_MODE);
       this.currentStudent = null;
       if (this.fbAuth && this.fbAuth.currentUser) {
         this.fbAuth.signOut().catch(() => {});

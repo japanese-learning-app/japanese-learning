@@ -2965,7 +2965,150 @@ body.dp-is-teacher .dp-general-only-block { display: none !important; }
 }
 .dp-view-toggle-btn.is-preview-return:hover { background: #F7E59A; }
 
-.dp-student-switch-bar {
+/* Teacher-Only 4-Mode Preview Switcher & Draft Screens (100% hidden from general users & real students) */
+.dp-mode-select {
+  display: none;
+  align-items: center;
+  height: 36px;
+  padding: 0 11px;
+  border-radius: 9999px;
+  border: 1.5px solid #283655;
+  background: #FFFDF2;
+  color: #1E1F26;
+  font-size: 0.74rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  outline: none;
+  max-width: 215px;
+}
+body.dp-has-teacher-session .dp-mode-select { display: inline-flex; }
+.dp-student-draft-only-tab { display: none; }
+body.dp-has-teacher-session.dp-preview-student-after .dp-student-draft-only-tab { display: flex; }
+.dp-draft-home-notice {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 11px 16px;
+  background: #FFFDF2;
+  border: 1px solid #E7DDA8;
+  border-left: 4px solid #283655;
+  border-radius: 10px;
+  font-size: 0.78rem;
+  color: #1E1F26;
+}
+body.dp-has-teacher-session:not(.dp-preview-general):not(.dp-preview-student-before) .dp-draft-home-notice { display: flex; }
+.dp-student-after-only { display: none; }
+body.dp-has-teacher-session.dp-preview-student-after .dp-student-after-only { display: flex; }
+.dp-rib-btn.is-draft-editable,
+.dp-mob-tab.is-draft-editable {
+  opacity: 1 !important;
+  cursor: pointer !important;
+  pointer-events: auto !important;
+}
+.dp-rib-btn.is-draft-editable .dp-rib-cs-pill,
+.dp-mob-tab.is-draft-editable .dp-mob-cs-pill {
+  background: #FFF4C2;
+  color: #1E1F26;
+  border: 1px solid #DEC96F;
+}
+#dp-teacher-draft-banner {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: #FFFDF2;
+  border-bottom: 1.5px solid #E7DDA8;
+  padding: 9px 18px;
+  font-size: 0.78rem;
+  color: #1E1F26;
+}
+body.dp-has-teacher-session.dp-preview-student-after #dp-teacher-draft-banner { display: flex; }
+#dp-draft-prelogin-stage {
+  display: none;
+  min-height: 100vh;
+  background: #F1F1F2;
+  color: #1E1F26;
+}
+body.dp-has-teacher-session.dp-preview-student-before #dp-draft-prelogin-stage { display: block; }
+body.dp-has-teacher-session.dp-preview-student-before .dp-header,
+body.dp-has-teacher-session.dp-preview-student-before .dp-stage,
+body.dp-has-teacher-session.dp-preview-student-before .dp-mob-bottom-nav { display: none !important; }
+.dp-prelogin-topbar {
+  background: #FFFDF2;
+  border-bottom: 1.5px solid #E7DDA8;
+  padding: 9px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+}
+.dp-prelogin-nav {
+  background: #FFFFFF;
+  border-bottom: 1px solid #D9DFEA;
+  padding: 14px 24px;
+}
+.dp-prelogin-nav-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.dp-prelogin-main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 36px 20px 64px;
+}
+.dp-prelogin-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+  gap: 24px;
+  align-items: stretch;
+  margin-bottom: 24px;
+}
+@media (max-width: 840px) {
+  .dp-prelogin-hero { grid-template-columns: 1fr; }
+}
+.dp-prelogin-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 9999px;
+  background: #EEF3FA;
+  color: #283655;
+  font-size: 0.72rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+.dp-prelogin-card {
+  background: #FFFFFF;
+  border: 1px solid #D9DFEA;
+  border-radius: 14px;
+  padding: 26px;
+}
+.dp-prelogin-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid #D9DFEA;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: #1E1F26;
+  background: #FFFFFF;
+  box-sizing: border-box;
+  outline: none;
+  font-family: inherit;
+}
+.dp-prelogin-input:focus {
+  border-color: #283655;
+  box-shadow: 0 0 0 3px rgba(40,54,85,0.12);
+}
   background: #FFFFFF;
   border: 2px solid #283655;
   padding: 18px 20px;
@@ -5302,7 +5445,150 @@ body.dp-is-teacher .dp-general-only-block { display: none !important; }
 }
 .dp-view-toggle-btn.is-preview-return:hover { background: #F7E59A; }
 
-.dp-student-switch-bar {
+/* Teacher-Only 4-Mode Preview Switcher & Draft Screens (100% hidden from general users & real students) */
+.dp-mode-select {
+  display: none;
+  align-items: center;
+  height: 36px;
+  padding: 0 11px;
+  border-radius: 9999px;
+  border: 1.5px solid #283655;
+  background: #FFFDF2;
+  color: #1E1F26;
+  font-size: 0.74rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  outline: none;
+  max-width: 215px;
+}
+body.dp-has-teacher-session .dp-mode-select { display: inline-flex; }
+.dp-student-draft-only-tab { display: none; }
+body.dp-has-teacher-session.dp-preview-student-after .dp-student-draft-only-tab { display: flex; }
+.dp-draft-home-notice {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 11px 16px;
+  background: #FFFDF2;
+  border: 1px solid #E7DDA8;
+  border-left: 4px solid #283655;
+  border-radius: 10px;
+  font-size: 0.78rem;
+  color: #1E1F26;
+}
+body.dp-has-teacher-session:not(.dp-preview-general):not(.dp-preview-student-before) .dp-draft-home-notice { display: flex; }
+.dp-student-after-only { display: none; }
+body.dp-has-teacher-session.dp-preview-student-after .dp-student-after-only { display: flex; }
+.dp-rib-btn.is-draft-editable,
+.dp-mob-tab.is-draft-editable {
+  opacity: 1 !important;
+  cursor: pointer !important;
+  pointer-events: auto !important;
+}
+.dp-rib-btn.is-draft-editable .dp-rib-cs-pill,
+.dp-mob-tab.is-draft-editable .dp-mob-cs-pill {
+  background: #FFF4C2;
+  color: #1E1F26;
+  border: 1px solid #DEC96F;
+}
+#dp-teacher-draft-banner {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: #FFFDF2;
+  border-bottom: 1.5px solid #E7DDA8;
+  padding: 9px 18px;
+  font-size: 0.78rem;
+  color: #1E1F26;
+}
+body.dp-has-teacher-session.dp-preview-student-after #dp-teacher-draft-banner { display: flex; }
+#dp-draft-prelogin-stage {
+  display: none;
+  min-height: 100vh;
+  background: #F1F1F2;
+  color: #1E1F26;
+}
+body.dp-has-teacher-session.dp-preview-student-before #dp-draft-prelogin-stage { display: block; }
+body.dp-has-teacher-session.dp-preview-student-before .dp-header,
+body.dp-has-teacher-session.dp-preview-student-before .dp-stage,
+body.dp-has-teacher-session.dp-preview-student-before .dp-mob-bottom-nav { display: none !important; }
+.dp-prelogin-topbar {
+  background: #FFFDF2;
+  border-bottom: 1.5px solid #E7DDA8;
+  padding: 9px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+}
+.dp-prelogin-nav {
+  background: #FFFFFF;
+  border-bottom: 1px solid #D9DFEA;
+  padding: 14px 24px;
+}
+.dp-prelogin-nav-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.dp-prelogin-main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 36px 20px 64px;
+}
+.dp-prelogin-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+  gap: 24px;
+  align-items: stretch;
+  margin-bottom: 24px;
+}
+@media (max-width: 840px) {
+  .dp-prelogin-hero { grid-template-columns: 1fr; }
+}
+.dp-prelogin-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 9999px;
+  background: #EEF3FA;
+  color: #283655;
+  font-size: 0.72rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+.dp-prelogin-card {
+  background: #FFFFFF;
+  border: 1px solid #D9DFEA;
+  border-radius: 14px;
+  padding: 26px;
+}
+.dp-prelogin-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid #D9DFEA;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: #1E1F26;
+  background: #FFFFFF;
+  box-sizing: border-box;
+  outline: none;
+  font-family: inherit;
+}
+.dp-prelogin-input:focus {
+  border-color: #283655;
+  box-shadow: 0 0 0 3px rgba(40,54,85,0.12);
+}
   background: #FFFFFF;
   border: 2px solid #283655;
   padding: 18px 20px;
@@ -5754,6 +6040,114 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
   </div>
 </aside>
 
+<!-- ハク先生専用：制作中「生徒画面（ログイン後）」プレビュー通知バー（一般・生徒には完全非表示） -->
+<div id="dp-teacher-draft-banner">
+  <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+    <span style="background:#283655; color:#FFFFFF; padding:2px 9px; border-radius:9999px; font-size:0.68rem; font-weight:800;">制作中プレビュー</span>
+    <strong>生徒画面（ログイン後）</strong>
+    <span style="color:#4D648D;">※本物の生徒にはまだ公開されていません（現在は通常画面のみ表示されます）</span>
+  </div>
+  <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+    <button type="button" class="dp-btn-outline" style="padding:5px 11px; font-size:0.74rem;" onclick="dpSetTeacherPreviewMode('student_before')">ログイン前画面を見る</button>
+    <button type="button" class="dp-btn-outline" style="padding:5px 11px; font-size:0.74rem;" onclick="dpSetTeacherPreviewMode('general')">通常画面を確認</button>
+    <button type="button" class="dp-btn-navy" style="padding:5px 12px; font-size:0.74rem;" onclick="dpSetTeacherPreviewMode('teacher')">先生画面に戻る</button>
+  </div>
+</div>
+
+<!-- ハク先生専用：制作中「ログイン前画面」プレビュー（未ログイン・本物の生徒には完全非表示） -->
+<div id="dp-draft-prelogin-stage" aria-label="ログイン前画面（制作中プレビュー）">
+  <div class="dp-prelogin-topbar">
+    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+      <span style="background:#283655; color:#FFFFFF; padding:2px 9px; border-radius:9999px; font-size:0.68rem; font-weight:800;">制作中プレビュー</span>
+      <strong>ログイン前画面（生徒ログイン入口）</strong>
+      <span style="color:#4D648D;">※未ログインの方・生徒にはまだ公開されていません（現在は通常画面のみ表示）</span>
+    </div>
+    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+      <select id="dp-prelogin-mode-select" class="dp-mode-select" style="display:inline-flex;" onchange="dpSetTeacherPreviewMode(this.value)" aria-label="表示画面を切り替え">
+        <option value="teacher">表示：先生画面</option>
+        <option value="student_after">表示：生徒画面（ログイン後・編集中）</option>
+        <option value="student_before" selected>表示：ログイン前画面（編集中）</option>
+        <option value="general">表示：通常画面（生徒に表示中）</option>
+      </select>
+      <button type="button" class="dp-btn-navy" style="padding:6px 13px; font-size:0.75rem;" onclick="dpSetTeacherPreviewMode('teacher')">先生画面に戻る</button>
+    </div>
+  </div>
+
+  <div class="dp-prelogin-nav">
+    <div class="dp-prelogin-nav-inner">
+      <div class="dp-brand" style="cursor:default;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+        <span>日本語アプリ</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <button type="button" class="dp-btn-outline" style="padding:7px 14px; font-size:0.78rem;" onclick="dpSetTeacherPreviewMode('general')">ログインなしで体験</button>
+        <button type="button" class="dp-btn-navy" style="padding:7px 15px; font-size:0.78rem;" onclick="window.AppAuth ? window.AppAuth.openLoginModal() : null">ログイン</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="dp-prelogin-main">
+    <div class="dp-prelogin-hero">
+      <div class="dp-prelogin-card" style="display:flex; flex-direction:column; justify-content:space-between; gap:18px;">
+        <div>
+          <span class="dp-prelogin-pill">JAPANESE LEARNING APP</span>
+          <h1 style="margin:0 0 12px; font-size:1.65rem; font-weight:800; line-height:1.35; color:#1E1F26;">毎日の日本語学習を、<br>シンプルに・続けやすく。</h1>
+          <p style="margin:0 0 18px; font-size:0.88rem; line-height:1.7; color:#4D648D;">テキスト・音声・フラッシュカード・JLPT対策までひとつに。レッスンの復習や自分だけの単語帳もクラウドでいつでも確認できます。</p>
+          <div style="display:flex; flex-direction:column; gap:9px; font-size:0.82rem; color:#1E1F26; font-weight:600;">
+            <div style="display:flex; align-items:center; gap:8px;"><span style="width:7px; height:7px; border-radius:9999px; background:#283655;"></span>Stage 1〜14 テキスト＆ネイティブ音声</div>
+            <div style="display:flex; align-items:center; gap:8px;"><span style="width:7px; height:7px; border-radius:9999px; background:#283655;"></span>JLPT N5〜N1 語彙・文法・読解・聴解・模試</div>
+            <div style="display:flex; align-items:center; gap:8px;"><span style="width:7px; height:7px; border-radius:9999px; background:#283655;"></span>生徒アカウントで単語帳・宿題・復習ノートを自動同期</div>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding-top:8px;">
+          <button type="button" class="dp-btn-outline" style="padding:10px 18px; font-size:0.82rem;" onclick="dpSetTeacherPreviewMode('general')">まずは一般画面を試す →</button>
+          <button type="button" class="dp-btn-outline" style="padding:10px 18px; font-size:0.82rem; background:#FFFDF2; border-color:#E7DDA8;" onclick="dpSetTeacherPreviewMode('student_after')">ログイン後の生徒画面を見る →</button>
+        </div>
+      </div>
+
+      <div class="dp-prelogin-card" style="border-top:4px solid #283655;">
+        <div style="margin-bottom:18px;">
+          <div style="font-size:1.08rem; font-weight:800; color:#1E1F26;">生徒ログイン</div>
+          <div style="font-size:0.76rem; color:#6E7B91; margin-top:4px;">先生から受け取った生徒IDとパスワードを入力してください</div>
+        </div>
+        <div id="dp-prelogin-err" style="display:none; background:#FEF2F2; border:1px solid #FCA5A5; color:#B91C1C; border-radius:8px; padding:9px 11px; font-size:0.78rem; font-weight:600; margin-bottom:12px;"></div>
+        <form onsubmit="event.preventDefault(); dpHandlePreloginDraftSubmit();" style="display:flex; flex-direction:column; gap:13px;">
+          <div>
+            <label for="dp-prelogin-id" style="display:block; font-size:0.76rem; font-weight:700; color:#3F3F46; margin-bottom:5px;">生徒ID</label>
+            <input type="text" id="dp-prelogin-id" class="dp-prelogin-input" placeholder="例：0001" autocomplete="username">
+          </div>
+          <div>
+            <label for="dp-prelogin-pass" style="display:block; font-size:0.76rem; font-weight:700; color:#3F3F46; margin-bottom:5px;">パスワード</label>
+            <input type="password" id="dp-prelogin-pass" class="dp-prelogin-input" placeholder="パスワードを入力" autocomplete="current-password">
+          </div>
+          <button type="submit" class="dp-btn-navy" style="width:100%; justify-content:center; padding:11px 16px; font-size:0.88rem; border-radius:8px; margin-top:4px;">ログインする</button>
+        </form>
+        <div style="margin-top:16px; padding-top:14px; border-top:1px solid #EEF2F7; font-size:0.74rem; color:#6E7B91; line-height:1.6;">
+          アカウントをお持ちでない一般の方も、ログインなしで基礎テキスト・フラッシュカード・JLPT教材をお試しいただけます。
+        </div>
+      </div>
+    </div>
+
+    <div class="dp-grid-3">
+      <div class="dp-prelogin-card" style="padding:18px 20px;">
+        <div style="font-size:0.72rem; font-weight:800; color:#4D648D; margin-bottom:4px;">STEP 1</div>
+        <div style="font-size:0.94rem; font-weight:800; color:#1E1F26; margin-bottom:6px;">基礎からしっかり学ぶ</div>
+        <div style="font-size:0.78rem; color:#4D648D; line-height:1.6;">かな・漢字書き取り、Stage 1〜14のステップ式テキストで基礎力を定着させます。</div>
+      </div>
+      <div class="dp-prelogin-card" style="padding:18px 20px;">
+        <div style="font-size:0.72rem; font-weight:800; color:#4D648D; margin-bottom:4px;">STEP 2</div>
+        <div style="font-size:0.94rem; font-weight:800; color:#1E1F26; margin-bottom:6px;">フラッシュカードで反復</div>
+        <div style="font-size:0.78rem; color:#4D648D; line-height:1.6;">授業で習った単語や保存した表現を、ネイティブ音声つきカードで毎日復習できます。</div>
+      </div>
+      <div class="dp-prelogin-card" style="padding:18px 20px;">
+        <div style="font-size:0.72rem; font-weight:800; color:#4D648D; margin-bottom:4px;">STEP 3</div>
+        <div style="font-size:0.94rem; font-weight:800; color:#1E1F26; margin-bottom:6px;">JLPT・実践会話へ</div>
+        <div style="font-size:0.78rem; color:#4D648D; line-height:1.6;">N5〜N1の全分野対策と敬語・実戦フレーズで、試験合格と自然な会話力を伸ばします。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- Header (design-preview1 Pattern 2 — General 6-Tab Mode ONLY: No Guest LP / No Shared Student Tab / No Teacher Tab) -->
 <header class="dp-header">
   <div class="dp-hdr-main">
@@ -5793,6 +6187,14 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
         <span data-dp-i18n="langLabel">日本語</span>
       </button>
+
+      <!-- ハク先生専用：4画面モード切替（先生画面 / 生徒ログイン後[編集中] / ログイン前[編集中] / 通常画面）※一般・生徒には完全非表示 -->
+      <select id="dp-teacher-mode-select" class="dp-mode-select" onchange="dpSetTeacherPreviewMode(this.value)" title="先生本人だけ制作中の画面と通常画面を切り替えられます" aria-label="先生専用 画面切替">
+        <option value="teacher">表示：先生画面</option>
+        <option value="student_after">表示：生徒画面（ログイン後・編集中）</option>
+        <option value="student_before">表示：ログイン前画面（編集中）</option>
+        <option value="general">表示：通常画面（生徒に表示中）</option>
+      </select>
 
       <!-- ハク先生専用：先生画面 ⇄ 一般画面 1クリック切替（一般ユーザー・生徒には完全非表示） -->
       <button type="button" id="dp-teacher-view-toggle" class="dp-view-toggle-btn" onclick="dpToggleTeacherGeneralView()" title="先生本人だけ「先生画面」と「通常画面」を切り替えられます">
@@ -5845,6 +6247,11 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
         <span>生徒管理</span>
       </button>
+      <!-- ハク先生プレビュー限定：制作中の生徒ログイン後「授業」タブ（本物の生徒・一般には完全非表示） -->
+      <button type="button" class="dp-rib-btn dp-student-draft-only-tab" id="dp-rib-student-lessons-draft" onclick="dpOpenHub('student_lessons_draft')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        <span>授業</span>
+      </button>
       <button type="button" class="dp-rib-btn" id="dp-rib-mypage" onclick="dpOpenHub('mypage')">
         <span class="dp-rib-avatar">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
@@ -5864,6 +6271,24 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
   <!-- ================= TAB 1: ホーム（現在準備中・押下不可） ================= -->
   <section id="dp-panel-home" class="dp-tab-panel">
     <div class="dp-stack">
+
+      <!-- ハク先生限定：ホーム編集中ステータス（生徒・一般にはホームタブ自体が準備中＆押下不可） -->
+      <div class="dp-draft-home-notice">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span style="background:#283655; color:#FFFFFF; padding:2px 8px; border-radius:9999px; font-size:0.68rem; font-weight:800;">先生だけ閲覧中</span>
+          <span><strong>ホーム画面（制作中）</strong> — 生徒・一般の方からは現在「準備中」で開けない状態になっています。</span>
+        </div>
+        <button type="button" class="dp-btn-outline" style="padding:5px 11px; font-size:0.74rem;" onclick="dpSetTeacherPreviewMode('general')">通常画面で非表示を確認</button>
+      </div>
+
+      <!-- 生徒画面（ログイン後・制作中）プレビュー時のみ表示される生徒ウェルカムバー -->
+      <div class="dp-box dp-student-after-only" style="padding:14px 18px; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; border-left:4px solid #283655;">
+        <div>
+          <div style="font-size:0.94rem; font-weight:800; color:#1E1F26;">おかえりなさい、<span id="dp-student-draft-welcome-name">生徒</span>さん</div>
+          <div style="font-size:0.74rem; color:#4D648D; margin-top:2px;">今日の宿題や前回のレッスン復習をここからすぐ開けます（制作中レイアウト）</div>
+        </div>
+        <button type="button" class="dp-btn-navy" style="padding:7px 14px; font-size:0.75rem;" onclick="dpOpenHub('student_lessons_draft')">授業・宿題を見る →</button>
+      </div>
 
       <!-- 先生ログイン中のみ表示：現在の対象生徒＆1タップ生徒管理ジャンプバー -->
       <div class="dp-teacher-home-strip">
@@ -6317,6 +6742,69 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
     <div id="dp-teacher-students-stage"></div>
   </section>
 
+  <!-- ================= TAB 8 (先生プレビュー限定・制作中): 生徒ログイン後の「授業」タブ ================= -->
+  <section id="dp-panel-student_lessons_draft" class="dp-tab-panel">
+    <div class="dp-stack">
+      <div class="dp-box" style="padding:16px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; border-left:4px solid #283655;">
+        <div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span style="font-size:0.98rem; font-weight:800; color:#1E1F26;">マイレッスン（<span id="dp-student-draft-lessons-name">生徒</span>さん）</span>
+            <span class="dp-cs-badge">生徒ログイン後・制作中</span>
+          </div>
+          <div style="font-size:0.74rem; color:#6E7B91; margin-top:3px;">※本物の生徒にはまだ非公開です。ここから生徒向けの授業タブを編集できます。</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="dp-btn-outline" style="padding:7px 13px; font-size:0.75rem;" onclick="dpOpenHub('home')">ホームを見る</button>
+          <button type="button" class="dp-btn-navy" style="padding:7px 14px; font-size:0.75rem;" onclick="dpSetTeacherPreviewMode('teacher')">先生画面に戻る</button>
+        </div>
+      </div>
+
+      <div class="dp-grid-3">
+        <a href="mypage.html?tab=homework" class="dp-cat-card is-primary">
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div class="dp-cat-top">
+              <span class="dp-cat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+              <span class="dp-cat-arrow">→</span>
+            </div>
+            <div class="dp-cat-title">今回の宿題</div>
+            <div class="dp-cat-desc">先生から届いた宿題・音読・作文を確認して、ここからそのまま提出できます。</div>
+          </div>
+        </a>
+        <a href="mypage.html?tab=review" class="dp-cat-card">
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div class="dp-cat-top">
+              <span class="dp-cat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+              <span class="dp-cat-arrow">→</span>
+            </div>
+            <div class="dp-cat-title">授業の復習ノート</div>
+            <div class="dp-cat-desc">レッスンで出てきた単語や自然な言い換えメモを、日付ごとに見返せます。</div>
+          </div>
+        </a>
+        <a href="mypage.html?tab=review" class="dp-cat-card">
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div class="dp-cat-top">
+              <span class="dp-cat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
+              <span class="dp-cat-arrow">→</span>
+            </div>
+            <div class="dp-cat-title">板書アルバム</div>
+            <div class="dp-cat-desc">授業中に書いたホワイトボードの記録をいつでも見返して復習できます。</div>
+          </div>
+        </a>
+      </div>
+
+      <div aria-disabled="true" class="dp-box dp-coming-soon" style="padding:16px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px;">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span class="dp-cat-icon" style="width:36px; height:36px; border-radius:10px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+          <div>
+            <div style="font-size:0.88rem; font-weight:700; color:#1E1F26;">先生への質問・メッセージ</div>
+            <div style="font-size:0.74rem; color:#6E7B91;">レッスン外の質問や連絡機能</div>
+          </div>
+        </div>
+        <span class="dp-cs-badge">準備中</span>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= TAB 6: マイページ（design-preview1 完全準拠の文言＆レイアウト） ================= -->
   <section id="dp-panel-mypage" class="dp-tab-panel">
     <div class="dp-stack">
@@ -6404,6 +6892,10 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
   <button type="button" class="dp-mob-tab dp-teacher-only-tab" id="dp-mob-teacher_students" onclick="dpOpenHub('teacher_students')">
     <span class="dp-mob-tab-pill"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></span>
     <span>生徒管理</span>
+  </button>
+  <button type="button" class="dp-mob-tab dp-student-draft-only-tab" id="dp-mob-student_lessons_draft" onclick="dpOpenHub('student_lessons_draft')">
+    <span class="dp-mob-tab-pill"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
+    <span>授業</span>
   </button>
   <button type="button" class="dp-mob-tab" id="dp-mob-mypage" onclick="dpOpenHub('mypage')">
     <span class="dp-mob-tab-pill"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span>
@@ -7736,23 +8228,23 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
-<script src="database/class_vocab_data.js?v=20261210_0053"></script>
-<script src="database/jlpt_vocab_all.js?v=20261210_0053" async fetchpriority="low"></script>
-<script src="database/modern_slang_data.js?v=20261210_0053"></script>
-<script src="database/dictionary_data.js?v=20261210_0053" async fetchpriority="low"></script>
-<script src="js/smart_dictionary.js?v=20261210_0053"></script>
-<script src="js/data.js?v=20261210_0053"></script>
-<script src="auth.js?v=20261210_0053"></script>
-<script src="user_progress.js?v=20261210_0053"></script>
-<script src="js/lesson_hub.js?v=20261210_0053"></script>
+<script src="database/class_vocab_data.js?v=20261210_0107"></script>
+<script src="database/jlpt_vocab_all.js?v=20261210_0107" async fetchpriority="low"></script>
+<script src="database/modern_slang_data.js?v=20261210_0107"></script>
+<script src="database/dictionary_data.js?v=20261210_0107" async fetchpriority="low"></script>
+<script src="js/smart_dictionary.js?v=20261210_0107"></script>
+<script src="js/data.js?v=20261210_0107"></script>
+<script src="auth.js?v=20261210_0107"></script>
+<script src="user_progress.js?v=20261210_0107"></script>
+<script src="js/lesson_hub.js?v=20261210_0107"></script>
 
-<script src="database/kanji_practice_sheets_data.js?v=20261210_0053"></script>
-<script src="database/kanji_writing_quiz_data.js?v=20261210_0053"></script>
-<script src="database/kanji_daily_quiz_dataset.js?v=20261210_0053" defer onload="if(window._onKanjiDailyDataReady) window._onKanjiDailyDataReady();"></script>
-<script src="database/jlpt_kanji_data.js?v=20261210_0053"></script>
-<script src="js/kanji_engine.js?v=20261210_0053"></script>
+<script src="database/kanji_practice_sheets_data.js?v=20261210_0107"></script>
+<script src="database/kanji_writing_quiz_data.js?v=20261210_0107"></script>
+<script src="database/kanji_daily_quiz_dataset.js?v=20261210_0107" defer onload="if(window._onKanjiDailyDataReady) window._onKanjiDailyDataReady();"></script>
+<script src="database/jlpt_kanji_data.js?v=20261210_0107"></script>
+<script src="js/kanji_engine.js?v=20261210_0107"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" async fetchpriority="low"></script>
-<script src="js/kana_print_sheet_engine.js?v=20261210_0053"></script>
+<script src="js/kana_print_sheet_engine.js?v=20261210_0107"></script>
 
 <script>
 
@@ -20269,23 +20761,99 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     if (typeof window.refreshWritingLanguageUI === 'function') window.refreshWritingLanguageUI();
   };
 
+  /* ---- 公開ロックフラグ（完成して生徒へ公開するまで必ず false 固定） ---- */
+  const DP_STUDENT_PORTAL_RELEASED = false;
+  const DP_PRELOGIN_SCREEN_RELEASED = false;
+  const DP_HOME_TAB_RELEASED = false;
+
+  function dpGetTeacherPreviewMode() {
+    const auth = window.AppAuth;
+    if (!auth || typeof auth.hasTeacherSession !== 'function' || !auth.hasTeacherSession()) {
+      return 'general';
+    }
+    if (typeof auth.getTeacherPreviewMode === 'function') {
+      return auth.getTeacherPreviewMode();
+    }
+    return (typeof auth.isTeacher === 'function' && auth.isTeacher()) ? 'teacher' : 'general';
+  }
+
+  function dpCanOpenDraftHome() {
+    if (DP_HOME_TAB_RELEASED) return true;
+    const auth = window.AppAuth;
+    if (!auth || typeof auth.hasTeacherSession !== 'function' || !auth.hasTeacherSession()) return false;
+    const mode = dpGetTeacherPreviewMode();
+    return mode === 'teacher' || mode === 'student_after';
+  }
+
+  window.dpSetTeacherPreviewMode = function(mode) {
+    const auth = window.AppAuth;
+    if (!auth || typeof auth.hasTeacherSession !== 'function' || !auth.hasTeacherSession()) return;
+    if (typeof auth.setTeacherPreviewMode === 'function') {
+      auth.setTeacherPreviewMode(mode);
+    }
+    dpSyncTeacherModeUI();
+    if (mode === 'student_after' && (dpCurrentHub === 'teacher_lessons' || dpCurrentHub === 'teacher_students')) {
+      dpOpenHub('home');
+    } else if (mode === 'general' && (dpCurrentHub === 'home' || dpCurrentHub === 'teacher_lessons' || dpCurrentHub === 'teacher_students' || dpCurrentHub === 'student_lessons_draft')) {
+      dpOpenHub('basics');
+    } else if (mode === 'teacher' && dpCurrentHub === 'student_lessons_draft') {
+      dpOpenHub('teacher_lessons');
+    }
+  };
+
+  window.dpHandlePreloginDraftSubmit = async function() {
+    const idEl = document.getElementById('dp-prelogin-id');
+    const passEl = document.getElementById('dp-prelogin-pass');
+    const errEl = document.getElementById('dp-prelogin-err');
+    if (errEl) errEl.style.display = 'none';
+    const id = idEl ? idEl.value.trim() : '';
+    const pass = passEl ? passEl.value.trim() : '';
+    if (!window.AppAuth || typeof window.AppAuth.login !== 'function') return;
+    try {
+      await window.AppAuth.login(id, pass);
+      if (passEl) passEl.value = '';
+      if (window.AppAuth.hasTeacherSession && window.AppAuth.hasTeacherSession()) {
+        const isTargetStudent = id.toLowerCase() !== 'haku' && id.toLowerCase() !== 'admin' && id !== 'ハク先生';
+        dpSetTeacherPreviewMode(isTargetStudent ? 'student_after' : 'teacher');
+      }
+    } catch (err) {
+      if (errEl) {
+        errEl.textContent = (err && err.message) ? err.message : 'ログインに失敗しました。';
+        errEl.style.display = 'block';
+      }
+    }
+  };
+
   window.dpOpenHub = function(hub) {
-    const valid = ['basics', 'practice', 'jlpt', 'media', 'teacher_lessons', 'teacher_students', 'mypage'];
+    const valid = ['home', 'basics', 'practice', 'jlpt', 'media', 'teacher_lessons', 'teacher_students', 'student_lessons_draft', 'mypage'];
     const isTeacherActive = !!(window.AppAuth && typeof window.AppAuth.isTeacher === 'function' && window.AppAuth.isTeacher());
-    if (hub === 'home') hub = 'basics';
+    const previewMode = dpGetTeacherPreviewMode();
+    const isStudentAfterPreview = !!(window.AppAuth && typeof window.AppAuth.hasTeacherSession === 'function' && window.AppAuth.hasTeacherSession() && previewMode === 'student_after');
+    if (!dpCanOpenDraftHome()) {
+      if (hub === 'home') hub = 'basics';
+    }
     if ((hub === 'teacher_lessons' || hub === 'teacher_students') && !isTeacherActive) hub = 'basics';
+    if (hub === 'student_lessons_draft' && !isStudentAfterPreview && !DP_STUDENT_PORTAL_RELEASED) hub = 'basics';
     if (!valid.includes(hub)) hub = 'basics';
     dpCurrentHub = hub;
-    ['home', ...valid].forEach(k => {
+    valid.forEach(k => {
       const panel = document.getElementById('dp-panel-' + k);
       if (panel) panel.classList.toggle('is-active', k === hub);
-      const ribId = k === 'teacher_lessons' ? 'dp-rib-teacher-lessons' : (k === 'teacher_students' ? 'dp-rib-teacher-students' : 'dp-rib-' + k);
+      const ribId = k === 'teacher_lessons'
+        ? 'dp-rib-teacher-lessons'
+        : (k === 'teacher_students'
+          ? 'dp-rib-teacher-students'
+          : (k === 'student_lessons_draft' ? 'dp-rib-student-lessons-draft' : 'dp-rib-' + k));
       const rib = document.getElementById(ribId);
       if (rib) rib.classList.toggle('is-active', k === hub);
       const mob = document.getElementById('dp-mob-' + k);
       if (mob) mob.classList.toggle('is-active', k === hub);
     });
-    dpStopHomeCarousel();
+    if (hub === 'home') {
+      dpInitHomeCarousel();
+    } else {
+      dpStopHomeCarousel();
+    }
     if (hub === 'jlpt') {
       dpRenderJlptStage();
     } else if (window.location.search && (window.location.search.includes('method=') || window.location.search.includes('tab=jlpt'))) {
@@ -20300,8 +20868,8 @@ Advice: Explanation in ${targetLangName} why it is corrected.
   /* ---- ハク先生専用：先生画面 ⇄ 一般画面 切替 ＆ 生徒管理一番上の生徒切り替え ---- */
   window.dpToggleTeacherGeneralView = function() {
     if (!window.AppAuth || !window.AppAuth.hasTeacherSession || !window.AppAuth.hasTeacherSession()) return;
-    window.AppAuth.toggleStudentViewPreview();
-    dpSyncTeacherModeUI();
+    const curMode = dpGetTeacherPreviewMode();
+    dpSetTeacherPreviewMode(curMode === 'teacher' ? 'general' : 'teacher');
   };
 
   window.dpSwitchStudentFromPanel = function(studentId) {
@@ -20583,24 +21151,70 @@ Advice: Explanation in ${targetLangName} why it is corrected.
   function dpSyncTeacherModeUI() {
     const auth = window.AppAuth;
     const hasTeacher = !!(auth && typeof auth.hasTeacherSession === 'function' && auth.hasTeacherSession());
-    const isTeacherActive = !!(auth && typeof auth.isTeacher === 'function' && auth.isTeacher());
-    const isPreviewingGeneral = hasTeacher && !isTeacherActive;
+    const mode = hasTeacher ? dpGetTeacherPreviewMode() : 'general';
+    const isTeacherActive = hasTeacher && mode === 'teacher';
+    const isPreviewingStudentAfter = hasTeacher && mode === 'student_after';
+    const isPreviewingStudentBefore = hasTeacher && mode === 'student_before' && !DP_PRELOGIN_SCREEN_RELEASED;
+    const isPreviewingGeneral = hasTeacher && mode === 'general';
     const hasLoggedInStudent = !!(auth && typeof auth.isLoggedIn === 'function' && auth.isLoggedIn());
+    const canOpenHome = dpCanOpenDraftHome();
 
+    document.body.classList.toggle('dp-has-teacher-session', hasTeacher);
     document.body.classList.toggle('dp-is-teacher', isTeacherActive);
     document.body.classList.toggle('dp-has-student', hasLoggedInStudent);
+    document.body.classList.toggle('dp-preview-general', isPreviewingGeneral);
+    document.body.classList.toggle('dp-preview-student-after', isPreviewingStudentAfter);
+    document.body.classList.toggle('dp-preview-student-before', isPreviewingStudentBefore);
+
+    // 先生限定 4モード切替セレクト同期
+    const modeSel = document.getElementById('dp-teacher-mode-select');
+    if (modeSel) {
+      modeSel.style.display = hasTeacher ? 'inline-flex' : 'none';
+      if (hasTeacher) modeSel.value = mode;
+    }
+    const preSel = document.getElementById('dp-prelogin-mode-select');
+    if (preSel && hasTeacher) {
+      preSel.value = mode;
+    }
 
     const toggleBtn = document.getElementById('dp-teacher-view-toggle');
     const toggleLbl = document.getElementById('dp-teacher-view-toggle-lbl');
     if (toggleBtn && toggleLbl) {
       if (hasTeacher) {
         toggleBtn.style.display = 'inline-flex';
-        toggleBtn.classList.toggle('is-preview-return', isPreviewingGeneral);
-        toggleLbl.textContent = isPreviewingGeneral ? '先生画面に戻る' : '通常画面を見る';
+        toggleBtn.classList.toggle('is-preview-return', !isTeacherActive);
+        toggleLbl.textContent = isTeacherActive ? '通常画面を見る' : '先生画面に戻る';
       } else {
         toggleBtn.style.display = 'none';
       }
     }
+
+    // ホームタブの動的ロック制御（未ログイン・本物の生徒・通常画面確認では完全準備中＆押下不可。ハク先生の編集中のみ押下可！）
+    [
+      { btnId: 'dp-rib-home', pillSel: '.dp-rib-cs-pill' },
+      { btnId: 'dp-mob-home', pillSel: '.dp-mob-cs-pill' }
+    ].forEach(({ btnId, pillSel }) => {
+      const btn = document.getElementById(btnId);
+      if (!btn) return;
+      const pill = btn.querySelector(pillSel);
+      if (canOpenHome) {
+        btn.disabled = false;
+        btn.setAttribute('aria-disabled', 'false');
+        btn.classList.remove('is-coming-soon');
+        btn.classList.add('is-draft-editable');
+        btn.title = 'ホーム（制作中・先生のみ閲覧可能）';
+        btn.onclick = () => dpOpenHub('home');
+        if (pill) pill.textContent = '編集中';
+      } else {
+        btn.disabled = true;
+        btn.setAttribute('aria-disabled', 'true');
+        btn.classList.add('is-coming-soon');
+        btn.classList.remove('is-draft-editable');
+        btn.title = 'ホーム（準備中）';
+        btn.onclick = null;
+        if (pill) pill.textContent = '準備中';
+      }
+    });
 
     const cur = auth && auth.getCurrentStudent ? auth.getCurrentStudent() : null;
     const isTarget = !!(cur && cur.id && cur.id !== 'haku' && cur.id !== 'admin');
@@ -20610,8 +21224,18 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     const lesTargetEl = document.getElementById('dp-lessons-target-name');
     if (lesTargetEl) lesTargetEl.textContent = targetTxt;
 
-    // 一般画面プレビューへ切り替えたとき、先生専用タブを開いていたら基礎タブへ戻す（ホームは準備中）
+    const studentPreviewName = isTarget ? cur.name : 'テスト生徒';
+    const stuWelcomeEl = document.getElementById('dp-student-draft-welcome-name');
+    if (stuWelcomeEl) stuWelcomeEl.textContent = studentPreviewName;
+    const stuLessonsEl = document.getElementById('dp-student-draft-lessons-name');
+    if (stuLessonsEl) stuLessonsEl.textContent = studentPreviewName;
+
+    // モードに応じた現在タブの安全なガード遷移
     if (!isTeacherActive && (dpCurrentHub === 'teacher_lessons' || dpCurrentHub === 'teacher_students')) {
+      dpOpenHub('basics');
+    } else if (!isPreviewingStudentAfter && dpCurrentHub === 'student_lessons_draft') {
+      dpOpenHub('basics');
+    } else if (!canOpenHome && dpCurrentHub === 'home') {
       dpOpenHub('basics');
     } else if (isTeacherActive && dpCurrentHub === 'teacher_students') {
       dpRenderTeacherStudentsPanel();
@@ -21029,7 +21653,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     }
     window.addEventListener('haku-auth-synced', dpSyncTeacherModeUI);
     window.addEventListener('storage', (ev) => {
-      if (ev && (ev.key === 'haku_current_student_id' || ev.key === 'haku_teacher_session' || ev.key === 'haku_teacher_student_view_mode' || ev.key === 'haku_auth_sync_ts' || ev.key === 'haku_teacher_student_notes' || (ev.key && (ev.key.startsWith('haku_student_homework_') || ev.key.startsWith('haku_student_diaries_'))))) {
+      if (ev && (ev.key === 'haku_current_student_id' || ev.key === 'haku_teacher_session' || ev.key === 'haku_teacher_student_view_mode' || ev.key === 'haku_teacher_preview_mode' || ev.key === 'haku_auth_sync_ts' || ev.key === 'haku_teacher_student_notes' || (ev.key && (ev.key.startsWith('haku_student_homework_') || ev.key.startsWith('haku_student_diaries_'))))) {
         dpSyncTeacherModeUI();
       }
     });

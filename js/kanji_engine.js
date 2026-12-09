@@ -1926,7 +1926,7 @@
         : this.renderPracticeMode(questions);
 
       this.undoStack = [];
-      container.innerHTML = topBarHtml + wordStripHtml + bodyHtml;
+      container.innerHTML = `<div id="kdrill-shell" style="max-width:740px; width:100%; margin:0 auto;">${topBarHtml}${wordStripHtml}${bodyHtml}</div>`;
 
       requestAnimationFrame(() => {
         container.querySelectorAll('canvas.kdrill-draw-canvas').forEach(cvs => {
@@ -1943,18 +1943,18 @@
     renderWordStrip(questions) {
       const isCheckActive = (this.currentMode === 'check');
       return `
-        <div id="kdrill-word-strip" style="display:flex; gap:6px; overflow-x:auto; padding-bottom:6px; margin-bottom:12px; -webkit-overflow-scrolling:touch; align-items:center;">
+        <div id="kdrill-word-strip" style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; align-items:center;">
           ${questions.map((item, idx) => {
             const w = item.fullWord || item.kanji || '';
             const active = (!isCheckActive && idx === this.currentWordIndex);
             return `
-              <button type="button" onclick="KanjiDrillEngine.setWord(${idx})" style="flex-shrink:0; padding:6px 12px; border-radius:9px; border:1.5px solid ${active ? '#283655' : '#D9DFEA'}; background:${active ? '#283655' : '#FFFFFF'}; color:${active ? '#FFFFFF' : '#1E1F26'}; cursor:pointer; display:inline-flex; align-items:center; gap:5px; transition:all 0.14s;">
+              <button type="button" onclick="KanjiDrillEngine.setWord(${idx})" style="flex-shrink:0; padding:5px 10px; border-radius:9px; border:1.5px solid ${active ? '#283655' : '#D9DFEA'}; background:${active ? '#283655' : '#FFFFFF'}; color:${active ? '#FFFFFF' : '#1E1F26'}; cursor:pointer; display:inline-flex; align-items:center; gap:4px; transition:all 0.14s;">
                 <span style="font-size:0.72rem; font-weight:800; opacity:${active ? '0.85' : '0.55'};">${idx + 1}.</span>
-                <span style="font-family:'Klee One',serif; font-weight:400; font-size:0.96rem;">${escapeHtmlText(w)}</span>
+                <span style="font-family:'Klee One',serif; font-weight:400; font-size:0.94rem;">${escapeHtmlText(w)}</span>
               </button>
             `;
           }).join('')}
-          <button type="button" id="kdrill-strip-check-btn" onclick="KanjiDrillEngine.setMode('check')" style="flex-shrink:0; padding:6px 14px; border-radius:9px; border:1.5px solid ${isCheckActive ? '#0F6B7D' : '#8ECDD9'}; background:${isCheckActive ? '#0F6B7D' : '#EDF7F9'}; color:${isCheckActive ? '#FFFFFF' : '#0F6B7D'}; font-size:0.86rem; font-weight:800; cursor:pointer; display:inline-flex; align-items:center; gap:5px; white-space:nowrap; transition:all 0.14s;">
+          <button type="button" id="kdrill-strip-check-btn" onclick="KanjiDrillEngine.setMode('check')" style="flex-shrink:0; padding:5px 13px; border-radius:9px; border:1.5px solid ${isCheckActive ? '#0F6B7D' : '#8ECDD9'}; background:${isCheckActive ? '#0F6B7D' : '#EDF7F9'}; color:${isCheckActive ? '#FFFFFF' : '#0F6B7D'}; font-size:0.84rem; font-weight:800; cursor:pointer; display:inline-flex; align-items:center; gap:5px; white-space:nowrap; transition:all 0.14s;">
             確認問題
           </button>
         </div>

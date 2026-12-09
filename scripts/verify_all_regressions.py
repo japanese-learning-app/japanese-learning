@@ -4980,6 +4980,173 @@ window.addEventListener('load', () => {
         ok("G98: ライティングホーム漢字2×2配置順（左上:Kanji Drill / 右上:Kanji Drill Sheets (PDF) / 左下:Daily Writing Quiz / 右下:JLPT Kanji List）＆public同期 OK (FIX-114)")
 
     # -----------------------------------------------------------------
+    # [G99] 先生限定4モード切替（先生画面 / 生徒ログイン後[編集中] / ログイン前[編集中] / 通常画面）・ホーム先生限定編集解放・生徒＆一般からの完全非公開ロック (FIX-115)
+    # -----------------------------------------------------------------
+    g99_issues = []
+    _auth99_r = read_text('auth.js')
+    _auth99_p = read_text('public/auth.js')
+    if _auth99_r != _auth99_p:
+        g99_issues.append("auth.js と public/auth.js が不一致です")
+    for _tok99a in (
+        "STORAGE_KEY_TEACHER_PREVIEW_MODE = 'haku_teacher_preview_mode'",
+        'getTeacherPreviewMode()',
+        'setTeacherPreviewMode(mode)',
+    ):
+        if _tok99a not in _auth99_r:
+            g99_issues.append(f"auth.js に '{_tok99a}' が欠落しています")
+    for _app99_rel in ('app.html', 'public/app.html', '📱_日本語学習アプリ.html'):
+        _ap99 = read_text(_app99_rel)
+        for _tok99 in (
+            'const DP_STUDENT_PORTAL_RELEASED = false;',
+            'const DP_PRELOGIN_SCREEN_RELEASED = false;',
+            'const DP_HOME_TAB_RELEASED = false;',
+            'id="dp-teacher-mode-select"',
+            'id="dp-draft-prelogin-stage"',
+            'id="dp-teacher-draft-banner"',
+            'id="dp-rib-student-lessons-draft"',
+            'id="dp-panel-student_lessons_draft"',
+            'class="dp-draft-home-notice"',
+            'window.dpSetTeacherPreviewMode',
+            'function dpCanOpenDraftHome()',
+            'function dpGetTeacherPreviewMode()',
+        ):
+            if _tok99 not in _ap99:
+                g99_issues.append(f"{_app99_rel} に '{_tok99}' が欠落しています")
+        if '🌸' in _ap99:
+            g99_issues.append(f"{_app99_rel} に禁止絵文字🌸が混入しています")
+
+    # 実Google Chrome E2E: 未ログイン＆生徒0020では全制作中UIとホームが完全非表示＆押下不可 / ハク先生のみ4モード切替＆ホーム編集解放
+    if os.path.exists(CHROME_BIN) and not g99_issues:
+        _g99_inject = """<script>
+window.__g99Errs = [];
+window.addEventListener('error', (e) => window.__g99Errs.push(String(e.message || e)));
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const out = { ok: false, errs: window.__g99Errs };
+    try {
+      const vis = (id) => { const el = document.getElementById(id); return !!(el && getComputedStyle(el).display !== 'none'); };
+      const ribHome = document.getElementById('dp-rib-home');
+
+      // 1. 未ログイン（一般）
+      localStorage.clear();
+      if (window.AppAuth) window.AppAuth.syncSessionFromStorage();
+      out.guestHomeDisabled = !!(ribHome && ribHome.disabled);
+      out.guestModeSelHidden = !vis('dp-teacher-mode-select');
+      out.guestPreloginHidden = !vis('dp-draft-prelogin-stage');
+      out.guestStuDraftTabHidden = !vis('dp-rib-student-lessons-draft');
+      dpOpenHub('home');
+      out.guestHomeBlocked = !document.getElementById('dp-panel-home').classList.contains('is-active');
+
+      // 2. 本物の生徒(0020 Colin) — localStorageに制作中モードが入っていても絶対に開かない
+      localStorage.setItem('haku_current_student_id', '0020');
+      localStorage.setItem('haku_teacher_preview_mode', 'student_before');
+      if (window.AppAuth) window.AppAuth.syncSessionFromStorage();
+      out.stuModeLocked = (window.AppAuth && window.AppAuth.getTeacherPreviewMode() === 'general');
+      out.stuHomeDisabled = !!(ribHome && ribHome.disabled);
+      out.stuModeSelHidden = !vis('dp-teacher-mode-select');
+      out.stuPreloginHidden = !vis('dp-draft-prelogin-stage');
+      out.stuDraftTabHidden = !vis('dp-rib-student-lessons-draft');
+      dpOpenHub('home');
+      out.stuHomeBlocked = !document.getElementById('dp-panel-home').classList.contains('is-active');
+
+      // 3. ハク先生ログイン — teacherモードでホーム編集解放
+      localStorage.setItem('haku_teacher_session', 'true');
+      localStorage.setItem('haku_current_student_id', 'haku');
+      localStorage.setItem('haku_teacher_student_view_mode', 'false');
+      localStorage.setItem('haku_teacher_preview_mode', 'teacher');
+      if (window.AppAuth) window.AppAuth.syncSessionFromStorage();
+      out.teacherModeSelVisible = vis('dp-teacher-mode-select');
+      out.teacherHomeEnabled = !!(ribHome && !ribHome.disabled);
+      dpOpenHub('home');
+      out.teacherHomeOpened = document.getElementById('dp-panel-home').classList.contains('is-active');
+
+      // 4. 先生プレビュー：生徒ログイン後（編集中）
+      dpSetTeacherPreviewMode('student_after');
+      out.saBannerVisible = vis('dp-teacher-draft-banner');
+      out.saDraftTabVisible = vis('dp-rib-student-lessons-draft');
+      out.saTeacherTabHidden = !vis('dp-rib-teacher-students');
+      out.saHomeEnabled = !!(ribHome && !ribHome.disabled);
+
+      // 5. 先生プレビュー：ログイン前画面（編集中）
+      dpSetTeacherPreviewMode('student_before');
+      out.sbPreloginVisible = vis('dp-draft-prelogin-stage');
+      out.sbHeaderHidden = (getComputedStyle(document.querySelector('.dp-header')).display === 'none');
+
+      // 6. 先生プレビュー：通常画面（生徒に表示中）
+      dpSetTeacherPreviewMode('general');
+      out.genHomeDisabled = !!(ribHome && ribHome.disabled);
+      out.genPreloginHidden = !vis('dp-draft-prelogin-stage');
+      out.genDraftTabHidden = !vis('dp-rib-student-lessons-draft');
+
+      out.ok = true;
+    } catch (e) { out.errs.push(String(e)); }
+    const d = document.createElement('div'); d.id = '__g99_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+  }, 500);
+});
+</script></body>"""
+        class _G99Handler(http.server.SimpleHTTPRequestHandler):
+            def __init__(self, *a, **kw): super().__init__(*a, directory=REPO_ROOT, **kw)
+            def log_message(self, *a): pass
+            def do_GET(self):
+                if self.path.split('?')[0] == '/app.html':
+                    _raw = read_text('app.html').replace('</body>', _g99_inject, 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_raw))); self.end_headers(); self.wfile.write(_raw); return
+                super().do_GET()
+        _srv99 = socketserver.TCPServer(('127.0.0.1', 0), _G99Handler)
+        _port99 = _srv99.server_address[1]
+        threading.Thread(target=_srv99.serve_forever, daemon=True).start()
+        try:
+            with tempfile.TemporaryDirectory(prefix='chrome_g99_') as _pd99:
+                _res99 = subprocess.run(
+                    [CHROME_BIN, '--headless=new', '--window-size=1280,800', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                     f'--user-data-dir={_pd99}',
+                     '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
+                     '--virtual-time-budget=3500', '--dump-dom', f'http://127.0.0.1:{_port99}/app.html?__e2e_test=1'],
+                    capture_output=True, text=True, timeout=25
+                )
+            _m99 = re.search(r'<div id="__g99_res__">([\s\S]*?)</div>', _res99.stdout)
+            if not _m99:
+                g99_issues.append("実Chrome E2E(G99): テスト結果マーカーが取得できませんでした")
+            else:
+                import html as _html99
+                _r99e = json.loads(_html99.unescape(_m99.group(1)))
+                if not _r99e.get('ok') or _r99e.get('errs'):
+                    g99_issues.append(f"実Chrome E2E(G99) JSエラー: {_r99e.get('errs')}")
+                _req_flags99 = (
+                    'guestHomeDisabled', 'guestModeSelHidden', 'guestPreloginHidden', 'guestStuDraftTabHidden', 'guestHomeBlocked',
+                    'stuModeLocked', 'stuHomeDisabled', 'stuModeSelHidden', 'stuPreloginHidden', 'stuDraftTabHidden', 'stuHomeBlocked',
+                    'teacherModeSelVisible', 'teacherHomeEnabled', 'teacherHomeOpened',
+                    'saBannerVisible', 'saDraftTabVisible', 'saTeacherTabHidden', 'saHomeEnabled',
+                    'sbPreloginVisible', 'sbHeaderHidden',
+                    'genHomeDisabled', 'genPreloginHidden', 'genDraftTabHidden',
+                )
+                _bad99 = [k for k in _req_flags99 if not _r99e.get(k)]
+                if _bad99:
+                    g99_issues.append(f"実Chrome E2E(G99) 検証不合格: {_bad99}")
+        finally:
+            _srv99.shutdown()
+
+    if g99_issues:
+        fail("G99: 先生限定4モード切替・ホーム先生限定編集解放・生徒非公開ロック (FIX-115)", "; ".join(g99_issues[:5]))
+    else:
+        ok("G99: 先生限定4モード切替（先生画面 / 生徒ログイン後[編集中] / ログイン前[編集中] / 通常画面）・ホーム先生限定編集解放・本物の生徒＆未ログインへの完全非公開ロック＋実Chrome E2E OK (FIX-115)")
+
+    # -----------------------------------------------------------------
+    # [G100] Kanji Drill PC版中央寄せコンパクト幅(#kdrill-shell max-width:740px)＆語ストリップ折り返し見やすさ最適化 (FIX-116)
+    # -----------------------------------------------------------------
+    g100_issues = []
+    _ke100 = read_text('js/kanji_engine.js')
+    for _tok100 in ('id="kdrill-shell"', 'max-width:740px; width:100%; margin:0 auto;', 'id="kdrill-word-strip" style="display:flex; flex-wrap:wrap;'):
+        if _tok100 not in _ke100:
+            g100_issues.append(f"js/kanji_engine.js にKanji Drill中央寄せコンパクト幅({_tok100})がありません")
+    if _ke100 != read_text('public/js/kanji_engine.js'):
+        g100_issues.append("js/kanji_engine.js と public/js/kanji_engine.js が不一致です")
+    if g100_issues:
+        fail("G100: Kanji Drill PC版中央寄せコンパクト幅(740px) (FIX-116)", "; ".join(g100_issues[:5]))
+    else:
+        ok("G100: Kanji Drill PC版を中央寄せコンパクト幅(#kdrill-shell max-width:740px・margin:0 auto)＆語ストリップ折り返し表示へ最適化＆public同期 OK (FIX-116)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------
