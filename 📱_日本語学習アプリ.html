@@ -6783,18 +6783,6 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
             <span class="writing-home-section-title">Kanji</span>
           </div>
           <div class="writing-home-grid-2">
-            <button type="button" class="writing-home-btn" id="writing-home-btn-list" onclick="switchWritingTab('list')">
-              <div class="writing-home-btn-left">
-                <span class="writing-home-icon" aria-hidden="true">
-                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-                </span>
-                <span class="writing-home-btn-title">JLPT Kanji List</span>
-              </div>
-              <span class="writing-home-arrow" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-              </span>
-            </button>
-
             <button type="button" class="writing-home-btn" id="writing-home-btn-kanji-drill" onclick="switchWritingTab('kanji_drill')">
               <div class="writing-home-btn-left">
                 <span class="writing-home-icon" aria-hidden="true">
@@ -6825,6 +6813,18 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
                   <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
                 </span>
                 <span class="writing-home-btn-title">Daily Writing Quiz</span>
+              </div>
+              <span class="writing-home-arrow" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </span>
+            </button>
+
+            <button type="button" class="writing-home-btn" id="writing-home-btn-list" onclick="switchWritingTab('list')">
+              <div class="writing-home-btn-left">
+                <span class="writing-home-icon" aria-hidden="true">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                </span>
+                <span class="writing-home-btn-title">JLPT Kanji List</span>
               </div>
               <span class="writing-home-arrow" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -7736,23 +7736,23 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
-<script src="database/class_vocab_data.js?v=20261210_0047"></script>
-<script src="database/jlpt_vocab_all.js?v=20261210_0047" async fetchpriority="low"></script>
-<script src="database/modern_slang_data.js?v=20261210_0047"></script>
-<script src="database/dictionary_data.js?v=20261210_0047" async fetchpriority="low"></script>
-<script src="js/smart_dictionary.js?v=20261210_0047"></script>
-<script src="js/data.js?v=20261210_0047"></script>
-<script src="auth.js?v=20261210_0047"></script>
-<script src="user_progress.js?v=20261210_0047"></script>
-<script src="js/lesson_hub.js?v=20261210_0047"></script>
+<script src="database/class_vocab_data.js?v=20261210_0053"></script>
+<script src="database/jlpt_vocab_all.js?v=20261210_0053" async fetchpriority="low"></script>
+<script src="database/modern_slang_data.js?v=20261210_0053"></script>
+<script src="database/dictionary_data.js?v=20261210_0053" async fetchpriority="low"></script>
+<script src="js/smart_dictionary.js?v=20261210_0053"></script>
+<script src="js/data.js?v=20261210_0053"></script>
+<script src="auth.js?v=20261210_0053"></script>
+<script src="user_progress.js?v=20261210_0053"></script>
+<script src="js/lesson_hub.js?v=20261210_0053"></script>
 
-<script src="database/kanji_practice_sheets_data.js?v=20261210_0047"></script>
-<script src="database/kanji_writing_quiz_data.js?v=20261210_0047"></script>
-<script src="database/kanji_daily_quiz_dataset.js?v=20261210_0047" defer onload="if(window._onKanjiDailyDataReady) window._onKanjiDailyDataReady();"></script>
-<script src="database/jlpt_kanji_data.js?v=20261210_0047"></script>
-<script src="js/kanji_engine.js?v=20261210_0047"></script>
+<script src="database/kanji_practice_sheets_data.js?v=20261210_0053"></script>
+<script src="database/kanji_writing_quiz_data.js?v=20261210_0053"></script>
+<script src="database/kanji_daily_quiz_dataset.js?v=20261210_0053" defer onload="if(window._onKanjiDailyDataReady) window._onKanjiDailyDataReady();"></script>
+<script src="database/jlpt_kanji_data.js?v=20261210_0053"></script>
+<script src="js/kanji_engine.js?v=20261210_0053"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" async fetchpriority="low"></script>
-<script src="js/kana_print_sheet_engine.js?v=20261210_0047"></script>
+<script src="js/kana_print_sheet_engine.js?v=20261210_0053"></script>
 
 <script>
 

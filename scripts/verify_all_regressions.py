@@ -4957,6 +4957,29 @@ window.addEventListener('load', () => {
         ok("G97: 通常FC＆JLPT N1〜N5単語FC全6画面(+public/) PC/タブレット案A(拡大520-540px枠・切替時scrollTop=0自動リセット・左右丸矢印・下2大判定)＋スマホ案②(カード上極小‹1/20›・左スワイプ=次/右=戻る・英語デフォ12言語スワイプ案内＆新使い方モーダル) OK (FIX-113)")
 
     # -----------------------------------------------------------------
+    # [G98] ライティングホーム漢字2×2配置順（左上:Kanji Drill / 右上:Kanji Drill Sheets (PDF) / 左下:Daily Writing Quiz / 右下:JLPT Kanji List） (FIX-114)
+    # -----------------------------------------------------------------
+    g98_issues = []
+    _app98 = read_text('app.html')
+    _g98_s = _app98.find('class="writing-home-grid-2"')
+    _g98_e = _app98.find('id="writing-workspace"', _g98_s) if _g98_s != -1 else -1
+    _g98_blk = _app98[_g98_s:_g98_e] if (_g98_s != -1 and _g98_e != -1) else ''
+    _pos98 = [
+        _g98_blk.find('id="writing-home-btn-kanji-drill"'),
+        _g98_blk.find('id="writing-home-btn-kanji-pdf"'),
+        _g98_blk.find('id="writing-home-btn-quiz"'),
+        _g98_blk.find('id="writing-home-btn-list"'),
+    ]
+    if any(p == -1 for p in _pos98) or not (_pos98[0] < _pos98[1] < _pos98[2] < _pos98[3]):
+        g98_issues.append("app.html ライティングホームの漢字2×2ボタン順が『Kanji Drill → Kanji Drill Sheets (PDF) → Daily Writing Quiz → JLPT Kanji List』になっていません")
+    if _app98 != read_text('public/app.html') or _app98 != read_text('📱_日本語学習アプリ.html'):
+        g98_issues.append("app.html と public/app.html または 📱_日本語学習アプリ.html が不一致です")
+    if g98_issues:
+        fail("G98: ライティングホーム漢字2×2ボタン配置順 (FIX-114)", "; ".join(g98_issues[:5]))
+    else:
+        ok("G98: ライティングホーム漢字2×2配置順（左上:Kanji Drill / 右上:Kanji Drill Sheets (PDF) / 左下:Daily Writing Quiz / 右下:JLPT Kanji List）＆public同期 OK (FIX-114)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------
