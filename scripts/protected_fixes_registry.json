@@ -1,7 +1,7 @@
 {
   "version": "2026-12-09",
-  "min_protected_fixes": 106,
-  "min_regression_checks": 119,
+  "min_protected_fixes": 107,
+  "min_regression_checks": 120,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -640,6 +640,12 @@
       "category": "全画面「あとで復習」ボタンを案Y1バニラクリーム(#FFFDF2/#E7DDA8/#7C6A2A)へ統一（覚えた＝ティールブルー維持）",
       "requirement": "JLPT N1〜N5文法マスターテキスト(jlpt_n1〜n5_grammar_textbook.html + public/)、漢字毎日書き取りテスト(app.html・css/kanji_style.css + public/・📱_日本語学習アプリ.html)、通常フラッシュカード(index.html + public/)、JLPT N1〜N5単語カード(jlpt_n1〜n5_vocab_cards.html + public/)の『あとで復習』ボタン・スワイプバッジ・左タブ配色を、案Y1バニラクリーム（通常 #FFFDF2/#E7DDA8/#7C6A2A、ホバー/ON #FBF4D4/#D3BE6A/#63531C）へ完全統一し、『覚えた』のティールブルー(#EDF7F9/#8ECDD9/#0F6B7D)と調和させること",
       "automated_check": "verify_all_regressions.py:G90"
+    },
+    {
+      "id": "FIX-107",
+      "category": "書き方のポイント全9例示文字(一こた/かけい/あの人)赤丸ポイントマーク付与＆説明文バランス改行(text-wrap:balance)統一",
+      "requirement": "app.html(+public/+📱_日本語学習アプリ.html)とcss/kanji_style.cssにおいて、①書き方のポイントの『とめ(一・こ・た)』『はね(か・け・い)』『はらい(あ・の・人)』全9例示文字に、Klee One 400の実筆画位置に合わせた赤丸SVGマーク(.wtips-ex-mark / renderMarkedExChip)を付与すること。②説明文(.wtips-desc / .dp-cat-desc)に text-wrap: balance; word-break: auto-phrase; および文節の区切りが良い自然な改行を適用し、行末の孤立語や不自然な改行を防止すること",
+      "automated_check": "verify_all_regressions.py:G91"
     }
   ]
 }

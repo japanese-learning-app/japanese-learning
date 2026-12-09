@@ -4771,6 +4771,27 @@ window.addEventListener('load', () => {
         ok("G90: JLPT N1〜N5文法テキスト・漢字テスト・通常FC・JLPT N1〜N5単語FC全画面の『あとで復習』ボタンを案Y1バニラクリーム(#FFFDF2/#E7DDA8/#7C6A2A)へ完全統一＆『覚えた』ティールブルー維持 OK (FIX-106)")
 
     # -----------------------------------------------------------------
+    # [G91] 書き方のポイント：全9例示文字(一こた・かけい・あの人)への赤丸ポイントマーク付与＆説明文バランス改行(text-wrap:balance)統一 (FIX-107)
+    # -----------------------------------------------------------------
+    g91_issues = []
+    _app91 = read_text('app.html')
+    _kc91 = read_text('css/kanji_style.css')
+    for _css91 in ('.wtips-ex-mark', '.wtips-desc', 'text-wrap: balance;'):
+        if _css91 not in _app91 or _css91 not in _kc91:
+            g91_issues.append(f"app.html または css/kanji_style.css にバランス改行/赤丸マークCSS({_css91})が欠落しています")
+    if 'const renderMarkedExChip = (ch, marks) =>' not in _app91:
+        g91_issues.append("app.html に赤丸ポイントマーク描画関数 renderMarkedExChip が欠落しています")
+    for _ex91 in ("renderMarkedExChip('一'", "renderMarkedExChip('こ'", "renderMarkedExChip('た'", "renderMarkedExChip('か'", "renderMarkedExChip('け'", "renderMarkedExChip('い'", "renderMarkedExChip('あ'", "renderMarkedExChip('の'", "renderMarkedExChip('人'"):
+        if _ex91 not in _app91:
+            g91_issues.append(f"app.html のとめ・はね・はらい例示文字マーク({_ex91})が欠落しています")
+    if _app91 != read_text('public/app.html') or _app91 != read_text('📱_日本語学習アプリ.html'):
+        g91_issues.append("app.html と public/app.html または 📱_日本語学習アプリ.html が不一致です")
+    if g91_issues:
+        fail("G91: 書き方のポイント全9例示文字赤丸マーク＆説明文バランス改行統一 (FIX-107)", "; ".join(g91_issues[:5]))
+    else:
+        ok("G91: 書き方のポイント全9例示文字(一こた/かけい/あの人)への赤丸ポイントSVGマーク(wtips-ex-mark)＋説明文バランス改行(text-wrap:balance/文節改行)統一 OK (FIX-107)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

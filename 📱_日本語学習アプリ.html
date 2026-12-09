@@ -1585,16 +1585,29 @@ rt {
   width: 100%;
 }
 .wtips-ex-chip {
+  position: relative;
   background: #F8FAFC;
   border: 1px solid #D9DFEA;
-  border-radius: 9px;
-  width: 44px;
-  height: 44px;
+  border-radius: 10px;
+  width: 52px;
+  height: 52px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.8rem;
+  font-size: 2.05rem;
   color: #1E1F26;
+}
+.wtips-ex-mark {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+.wtips-desc {
+  text-wrap: balance;
+  word-break: auto-phrase;
 }
 .wtips-two-col {
   display: grid;
@@ -5060,7 +5073,7 @@ body.dp-general-mode {
   transition: all 0.15s ease;
 }
 .dp-cat-card:hover .dp-cat-arrow { background: #283655; color: #FFFFFF; }
-.dp-cat-desc { font-size: 0.75rem; font-weight: 400; color: #4D648D; line-height: 1.625; }
+.dp-cat-desc { font-size: 0.75rem; font-weight: 400; color: #4D648D; line-height: 1.625; text-wrap: balance; word-break: auto-phrase; }
 .dp-cat-foot {
   padding-top: 12px;
   border-top: 1px solid #F4F4F5;
@@ -7725,23 +7738,23 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
-<script src="database/class_vocab_data.js?v=20261209_2347"></script>
-<script src="database/jlpt_vocab_all.js?v=20261209_2347" async fetchpriority="low"></script>
-<script src="database/modern_slang_data.js?v=20261209_2347"></script>
-<script src="database/dictionary_data.js?v=20261209_2347" async fetchpriority="low"></script>
-<script src="js/smart_dictionary.js?v=20261209_2347"></script>
-<script src="js/data.js?v=20261209_2347"></script>
-<script src="auth.js?v=20261209_2347"></script>
-<script src="user_progress.js?v=20261209_2347"></script>
-<script src="js/lesson_hub.js?v=20261209_2347"></script>
+<script src="database/class_vocab_data.js?v=20261210_0000"></script>
+<script src="database/jlpt_vocab_all.js?v=20261210_0000" async fetchpriority="low"></script>
+<script src="database/modern_slang_data.js?v=20261210_0000"></script>
+<script src="database/dictionary_data.js?v=20261210_0000" async fetchpriority="low"></script>
+<script src="js/smart_dictionary.js?v=20261210_0000"></script>
+<script src="js/data.js?v=20261210_0000"></script>
+<script src="auth.js?v=20261210_0000"></script>
+<script src="user_progress.js?v=20261210_0000"></script>
+<script src="js/lesson_hub.js?v=20261210_0000"></script>
 
-<script src="database/kanji_practice_sheets_data.js?v=20261209_2347"></script>
-<script src="database/kanji_writing_quiz_data.js?v=20261209_2347"></script>
-<script src="database/kanji_daily_quiz_dataset.js?v=20261209_2347" defer onload="if(window._onKanjiDailyDataReady) window._onKanjiDailyDataReady();"></script>
-<script src="database/jlpt_kanji_data.js?v=20261209_2347"></script>
-<script src="js/kanji_engine.js?v=20261209_2347"></script>
+<script src="database/kanji_practice_sheets_data.js?v=20261210_0000"></script>
+<script src="database/kanji_writing_quiz_data.js?v=20261210_0000"></script>
+<script src="database/kanji_daily_quiz_dataset.js?v=20261210_0000" defer onload="if(window._onKanjiDailyDataReady) window._onKanjiDailyDataReady();"></script>
+<script src="database/jlpt_kanji_data.js?v=20261210_0000"></script>
+<script src="js/kanji_engine.js?v=20261210_0000"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" async fetchpriority="low"></script>
-<script src="js/kana_print_sheet_engine.js?v=20261209_2347"></script>
+<script src="js/kana_print_sheet_engine.js?v=20261210_0000"></script>
 
 <script>
 
@@ -12262,46 +12275,55 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     const t = isJa ? {
       sec1: 'きれいな字になる3つのポイント（とめ・はね・はらい）',
       tomeTag: 'とめる', tomeName: 'とめ（しっかり止める）',
-      tomeDesc: '線の最後でペンをピタッと止めてから離します。',
+      tomeDesc: '線の最後でペンをピタッと<br>止めてから離します。',
       haneTag: 'はねる', haneName: 'はね（小さくはねる）',
-      haneDesc: '一度止まってから、次の画の方向へ軽くはね上げます。',
+      haneDesc: '一度止まってから、<br>次の画へ軽くはね上げます。',
       haraiTag: 'はらう', haraiName: 'はらい（すっと抜く）',
-      haraiDesc: '動かしながら少しずつペンを上げ、先が細くなるように抜きます。',
+      haraiDesc: 'ペンを動かしながら少しずつ上げ、<br>先が細くなるように抜きます。',
       exLbl: '例：',
       sec2: 'マスの中心にバランスよく書く',
       balGood: '○ 中心にバランスよく', balBad: '× 小さい・かたよる',
-      balDesc: 'うすい十字線を目安に、マスの中心にバランスよく書いてみましょう！まわりに少し余白があると綺麗です。',
+      balDesc: 'うすい十字線を目安に、マスの中心に書きましょう！<br>まわりに少し余白があると綺麗に見えます。',
       sec3: '書き順の2つの基本ルール',
       r1T: '上から下へ', r1D: '上の線から順番に下へ書きます。',
       r2T: '左から右へ', r2D: '左の線から右へ向かって書きます。',
       sec4: '手書きと印刷の文字のちがい（迷いやすい3文字）',
       handLbl: '手書き', printLbl: '印刷・PC',
-      pvSa: '手書きは下のカーブを離して書きます（3画）',
-      pvKi: '「さ」と同じく下を離して書きます（4画）',
-      pvRi: 'つなげずに2本のたて線に分けて書きます',
+      pvSa: '手書きは下のカーブを<br>離して書きます（3画）',
+      pvKi: '「さ」と同じく下のカーブを<br>離して書きます（4画）',
+      pvRi: 'つなげずに2本のたて線に<br>分けて書きます',
       tryBtn: 'ひらがな練習をはじめる →'
     } : {
       sec1: '3 Ways to End a Stroke (Tome · Hane · Harai)',
       tomeTag: 'STOP', tomeName: 'Tome (Full Stop)',
-      tomeDesc: 'Press gently and come to a clean, firm stop before lifting your pen.',
+      tomeDesc: 'Press gently and come to a firm stop<br>before lifting your pen.',
       haneTag: 'HOOK', haneName: 'Hane (Flick / Hook)',
-      haneDesc: 'Pause briefly at the bottom, then flick lightly inward toward the next stroke.',
+      haneDesc: 'Pause briefly at the bottom,<br>then flick toward the next stroke.',
       haraiTag: 'SWEEP', haraiName: 'Harai (Sweep / Fade)',
-      haraiDesc: 'Lift your pen smoothly as you move so the line tapers to a thin point.',
+      haraiDesc: 'Lift your pen smoothly as you move<br>so the line tapers to a thin point.',
       exLbl: 'e.g.',
       sec2: 'Balance in the Center of the Box',
       balGood: '○ Centered', balBad: '× Too small / off',
-      balDesc: 'Use the light cross lines to balance the character nicely in the center of the box, leaving a small margin around the edges.',
+      balDesc: 'Use the light cross lines to center each character,<br>leaving a small margin around the edges.',
       sec3: '2 Golden Stroke Order Rules',
       r1T: 'Top to Bottom', r1D: 'Write higher strokes first, moving downward.',
       r2T: 'Left to Right', r2D: 'Start from the left side and move right.',
       sec4: 'Handwritten vs. Printed Shapes (Don\'t get tricked!)',
       handLbl: 'Handwriting', printLbl: 'Print / Font',
-      pvSa: 'Handwriting splits the bottom curve (3 strokes).',
-      pvKi: 'Same as さ: write the bottom curve separately (4 strokes).',
-      pvRi: '2 separate vertical strokes, not one connected loop.',
+      pvSa: 'Bottom curve is split<br>in handwriting (3 strokes).',
+      pvKi: 'Just like さ, the bottom<br>curve is split (4 strokes).',
+      pvRi: 'Written as 2 separate<br>vertical strokes.',
       tryBtn: 'Start Hiragana Practice →'
     };
+
+    const renderMarkedExChip = (ch, marks) => `
+      <span class="wtips-ex-chip writing-brush-char">
+        <span>${ch}</span>
+        <svg class="wtips-ex-mark" viewBox="0 0 100 100" aria-hidden="true">
+          ${marks.map(m => `<circle cx="${m.x}" cy="${m.y}" r="${m.r || 14}" fill="rgba(225,29,72,0.10)" stroke="#E11D48" stroke-width="4.8"/>`).join('')}
+        </svg>
+      </span>
+    `;
 
     container.innerHTML = `
       <div style="display:flex; flex-direction:column; gap:14px;">
@@ -12317,7 +12339,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
           </div>
         </div>
 
-        <!-- 1. とめ・はね・はらい（書道筆シルエットSVG ＋ 書道風フォント Yuji Syuku 例示） -->
+        <!-- 1. とめ・はね・はらい（書道筆シルエットSVG ＋ Klee One 400 赤丸マーク付き例示） -->
         <div class="wtips-thh-grid">
           <!-- とめ (Tome) -->
           <div class="wtips-thh-card">
@@ -12337,12 +12359,12 @@ Advice: Explanation in ${targetLangName} why it is corrected.
                 <text x="89" y="75" text-anchor="middle" font-size="10" font-weight="800" fill="#E11D48">STOP</text>
               </svg>
             </div>
-            <div style="font-size:0.8rem; color:#334155; line-height:1.5;">${t.tomeDesc}</div>
+            <div class="wtips-desc" style="font-size:0.8rem; color:#334155; line-height:1.55;">${t.tomeDesc}</div>
             <div class="wtips-ex-row">
               <span style="font-size:0.72rem; color:#64748B; font-weight:700;">${t.exLbl}</span>
-              <span class="wtips-ex-chip writing-brush-char">一</span>
-              <span class="wtips-ex-chip writing-brush-char">こ</span>
-              <span class="wtips-ex-chip writing-brush-char">た</span>
+              ${renderMarkedExChip('一', [{ x: 75, y: 54, r: 14 }])}
+              ${renderMarkedExChip('こ', [{ x: 67, y: 74, r: 14 }])}
+              ${renderMarkedExChip('た', [{ x: 33, y: 76, r: 12.5 }, { x: 69, y: 75, r: 12.5 }])}
             </div>
           </div>
 
@@ -12364,12 +12386,12 @@ Advice: Explanation in ${targetLangName} why it is corrected.
                 <text x="38" y="84" text-anchor="middle" font-size="10" font-weight="800" fill="#E11D48">FLICK</text>
               </svg>
             </div>
-            <div style="font-size:0.8rem; color:#334155; line-height:1.5;">${t.haneDesc}</div>
+            <div class="wtips-desc" style="font-size:0.8rem; color:#334155; line-height:1.55;">${t.haneDesc}</div>
             <div class="wtips-ex-row">
               <span style="font-size:0.72rem; color:#64748B; font-weight:700;">${t.exLbl}</span>
-              <span class="wtips-ex-chip writing-brush-char">か</span>
-              <span class="wtips-ex-chip writing-brush-char">け</span>
-              <span class="wtips-ex-chip writing-brush-char">い</span>
+              ${renderMarkedExChip('か', [{ x: 40, y: 75, r: 14 }])}
+              ${renderMarkedExChip('け', [{ x: 37, y: 70, r: 14 }])}
+              ${renderMarkedExChip('い', [{ x: 42, y: 69, r: 14 }])}
             </div>
           </div>
 
@@ -12391,12 +12413,12 @@ Advice: Explanation in ${targetLangName} why it is corrected.
                 <text x="74" y="84" text-anchor="middle" font-size="10" font-weight="800" fill="#E11D48">SWEEP</text>
               </svg>
             </div>
-            <div style="font-size:0.8rem; color:#334155; line-height:1.5;">${t.haraiDesc}</div>
+            <div class="wtips-desc" style="font-size:0.8rem; color:#334155; line-height:1.55;">${t.haraiDesc}</div>
             <div class="wtips-ex-row">
               <span style="font-size:0.72rem; color:#64748B; font-weight:700;">${t.exLbl}</span>
-              <span class="wtips-ex-chip writing-brush-char">あ</span>
-              <span class="wtips-ex-chip writing-brush-char">の</span>
-              <span class="wtips-ex-chip writing-brush-char">人</span>
+              ${renderMarkedExChip('あ', [{ x: 52, y: 80, r: 14 }])}
+              ${renderMarkedExChip('の', [{ x: 54, y: 75, r: 14 }])}
+              ${renderMarkedExChip('人', [{ x: 25, y: 79, r: 13 }, { x: 75, y: 78, r: 13 }])}
             </div>
           </div>
         </div>
@@ -12422,7 +12444,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
                 <div style="font-size:0.74rem; font-weight:800; color:#E11D48; text-align:center; margin-top:4px;">${t.balBad}</div>
               </div>
             </div>
-            <div style="font-size:0.8rem; color:#475569; text-align:center; line-height:1.5;">${t.balDesc}</div>
+            <div class="wtips-desc" style="font-size:0.8rem; color:#475569; text-align:center; line-height:1.55;">${t.balDesc}</div>
           </div>
 
           <div class="wtips-card">
@@ -12436,7 +12458,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
                   <span style="font-size:1.35rem; font-weight:900; color:#E11D48; width:24px; text-align:center;">↓</span>
                   <div>
                     <div style="font-weight:800; font-size:0.84rem; color:#1E1F26;">${t.r1T}</div>
-                    <div style="font-size:0.76rem; color:#52627A;">${t.r1D}</div>
+                    <div class="wtips-desc" style="font-size:0.76rem; color:#52627A;">${t.r1D}</div>
                   </div>
                 </div>
                 <div style="display:flex; gap:5px; flex-shrink:0;">
@@ -12450,7 +12472,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
                   <span style="font-size:1.35rem; font-weight:900; color:#283655; width:24px; text-align:center;">→</span>
                   <div>
                     <div style="font-weight:800; font-size:0.84rem; color:#1E1F26;">${t.r2T}</div>
-                    <div style="font-size:0.76rem; color:#52627A;">${t.r2D}</div>
+                    <div class="wtips-desc" style="font-size:0.76rem; color:#52627A;">${t.r2D}</div>
                   </div>
                 </div>
                 <div style="display:flex; gap:5px; flex-shrink:0;">
@@ -12485,7 +12507,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
                     <div style="font-family:'M PLUS 1p','Hiragino Kaku Gothic ProN',sans-serif; font-weight:500; font-size:2.05rem; color:#64748B; line-height:1.15; margin-top:2px;">${item.ch}</div>
                   </div>
                 </div>
-                <div style="font-size:0.75rem; color:#475569; line-height:1.45;">${item.desc}</div>
+                <div class="wtips-desc" style="font-size:0.75rem; color:#475569; line-height:1.5;">${item.desc}</div>
               </div>
             `).join('')}
           </div>
