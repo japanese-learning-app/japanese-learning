@@ -1,7 +1,7 @@
 {
   "version": "2026-12-10",
-  "min_protected_fixes": 116,
-  "min_regression_checks": 129,
+  "min_protected_fixes": 117,
+  "min_regression_checks": 130,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -700,6 +700,12 @@
       "category": "Kanji Drill PC版の中央寄せコンパクト幅(#kdrill-shell max-width:740px)＆1〜10語ストリップ折り返し最適化",
       "requirement": "js/kanji_engine.js(+public/)のKanjiDrillEngine全体を #kdrill-shell (max-width:740px; width:100%; margin:0 auto;) で中央寄せコンパクト幅に整え、PC大画面で確認問題・例文・練習カードの中央に過剰な空白が生じないようにすること。あわせて #kdrill-word-strip を flex-wrap:wrap で折り返し表示し横スクロール不要にすること",
       "automated_check": "verify_all_regressions.py:G100"
+    },
+    {
+      "id": "FIX-117",
+      "category": "ライティングホーム漢字2×2配置順更新（Kanji Drill Sheets (PDF) と Daily Writing Quiz 入替）",
+      "requirement": "app.html(+public/+📱_日本語学習アプリ.html)のライティングホーム(#writing-home-screen)内Kanjiセクション(.writing-home-grid-2)のボタン並び順を、左上: Kanji Drill、右上: Daily Writing Quiz、左下: Kanji Drill Sheets (PDF)、右下: JLPT Kanji List へ配置すること",
+      "automated_check": "verify_all_regressions.py:G101"
     }
   ]
 }

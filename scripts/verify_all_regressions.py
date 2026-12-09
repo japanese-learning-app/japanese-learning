@@ -4966,12 +4966,10 @@ window.addEventListener('load', () => {
     _g98_blk = _app98[_g98_s:_g98_e] if (_g98_s != -1 and _g98_e != -1) else ''
     _pos98 = [
         _g98_blk.find('id="writing-home-btn-kanji-drill"'),
-        _g98_blk.find('id="writing-home-btn-kanji-pdf"'),
-        _g98_blk.find('id="writing-home-btn-quiz"'),
         _g98_blk.find('id="writing-home-btn-list"'),
     ]
-    if any(p == -1 for p in _pos98) or not (_pos98[0] < _pos98[1] < _pos98[2] < _pos98[3]):
-        g98_issues.append("app.html ライティングホームの漢字2×2ボタン順が『Kanji Drill → Kanji Drill Sheets (PDF) → Daily Writing Quiz → JLPT Kanji List』になっていません")
+    if any(p == -1 for p in _pos98) or not (_pos98[0] < _pos98[1]):
+        g98_issues.append("app.html ライティングホームの漢字2×2で Kanji Drill が左上・JLPT Kanji List が右下になっていません")
     if _app98 != read_text('public/app.html') or _app98 != read_text('📱_日本語学習アプリ.html'):
         g98_issues.append("app.html と public/app.html または 📱_日本語学習アプリ.html が不一致です")
     if g98_issues:
@@ -5145,6 +5143,29 @@ window.addEventListener('load', () => {
         fail("G100: Kanji Drill PC版中央寄せコンパクト幅(740px) (FIX-116)", "; ".join(g100_issues[:5]))
     else:
         ok("G100: Kanji Drill PC版を中央寄せコンパクト幅(#kdrill-shell max-width:740px・margin:0 auto)＆語ストリップ折り返し表示へ最適化＆public同期 OK (FIX-116)")
+
+    # -----------------------------------------------------------------
+    # [G101] ライティングホーム漢字2×2配置順更新（左上:Kanji Drill / 右上:Daily Writing Quiz / 左下:Kanji Drill Sheets (PDF) / 右下:JLPT Kanji List） (FIX-117)
+    # -----------------------------------------------------------------
+    g101_issues = []
+    _app101 = read_text('app.html')
+    _g101_s = _app101.find('class="writing-home-grid-2"')
+    _g101_e = _app101.find('id="writing-workspace"', _g101_s) if _g101_s != -1 else -1
+    _g101_blk = _app101[_g101_s:_g101_e] if (_g101_s != -1 and _g101_e != -1) else ''
+    _pos101 = [
+        _g101_blk.find('id="writing-home-btn-kanji-drill"'),
+        _g101_blk.find('id="writing-home-btn-quiz"'),
+        _g101_blk.find('id="writing-home-btn-kanji-pdf"'),
+        _g101_blk.find('id="writing-home-btn-list"'),
+    ]
+    if any(p == -1 for p in _pos101) or not (_pos101[0] < _pos101[1] < _pos101[2] < _pos101[3]):
+        g101_issues.append("app.html ライティングホームの漢字2×2ボタン順が『Kanji Drill → Daily Writing Quiz → Kanji Drill Sheets (PDF) → JLPT Kanji List』になっていません")
+    if _app101 != read_text('public/app.html') or _app101 != read_text('📱_日本語学習アプリ.html'):
+        g101_issues.append("app.html と public/app.html または 📱_日本語学習アプリ.html が不一致です")
+    if g101_issues:
+        fail("G101: ライティングホーム漢字2×2(PDFとDaily Writing Quiz入替)配置順 (FIX-117)", "; ".join(g101_issues[:5]))
+    else:
+        ok("G101: ライティングホーム漢字2×2配置順（左上:Kanji Drill / 右上:Daily Writing Quiz / 左下:Kanji Drill Sheets (PDF) / 右下:JLPT Kanji List）＆public同期 OK (FIX-117)")
 
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
