@@ -1,7 +1,7 @@
 {
   "version": "2026-12-09",
-  "min_protected_fixes": 100,
-  "min_regression_checks": 113,
+  "min_protected_fixes": 101,
+  "min_regression_checks": 114,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -604,6 +604,12 @@
       "category": "かな見本『すべて』撤去(3タブ統一)＆ライティングJSキャッシュバスター付与＆モーダル開閉ちらつき防止",
       "requirement": "①app.html(+public/+📱_日本語学習アプリ.html)の#kana-category-pillsから『すべて』ボタンを撤去し、ひらがな表示時は『五十音 / 濁音・半濁音 / 拗音』の3タブのみ・初期選択を『五十音(seion)』に統一すること。②app.htmlのjs/kanji_engine.js・js/kana_print_sheet_engine.js・関連漢字DBスクリプトタグすべてに ?v= クエリ文字列を付与し、update_cache_busting.py により毎回自動更新させてブラウザ旧キャッシュによる旧PDF画面残存を永久防止すること。③.pdf-slim-btn / .quiz-level-pill から transition: all を排除しモーダル展開時のvisibilityちらつきを防止すること",
       "automated_check": "verify_all_regressions.py:G84"
+    },
+    {
+      "id": "FIX-101",
+      "category": "漢字ドリル/PDFの遅延データ自動再描画対応＆毎日書き取りテスト超シンプル刷新（上部説明文＆1〜10バー撤去・解答パネル見やすく簡潔化）",
+      "requirement": "①app.htmlのdatabase/kanji_daily_quiz_dataset.jsからfetchpriority='low'を外しonload='_onKanjiDailyDataReady()'を付与、js/kanji_engine.jsにregisterDailyDataWaiter/window._onKanjiDailyDataReadyを実装し、漢字ドリル・漢字ドリルPDF・毎日テストがデータ到着前に開かれても自動的に即描画されるようにすること。②app.htmlの#writing-tab-quizから『Dayを選び、白紙に手書きして「解答を見る」で自己採点できます。』の説明文を削除し、js/kanji_engine.jsのMainichiKanjiQuizから上部1〜10クイックジャンプバー(mainichi-q-pills)と謎の『＾ 閉じる』ボタンを削除すること。③毎日書き取りテストの解答ボタンをキャンバス直下に配置し、解答パネルをKlee One 400正解＋案1訳⌄アコーディオン(#mainichi-example-box)＋シンプル2ボタン自己採点(alert廃止)に統一すること",
+      "automated_check": "verify_all_regressions.py:G85"
     }
   ]
 }

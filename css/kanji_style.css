@@ -565,19 +565,39 @@
 
 .mainichi-canvas-frame {
   border: 1.5px solid #94A3B8;
-  border-radius: 10px;
+  border-radius: 12px;
   background: #FFFFFF;
   position: relative;
   overflow: hidden;
   margin-bottom: 10px;
 }
+.mainichi-canvas-frame::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  border-top: 1px dashed #E2E8F0;
+  pointer-events: none;
+}
+.mainichi-canvas-frame::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  border-left: 1px dashed #E2E8F0;
+  pointer-events: none;
+}
 
 .mainichi-canvas {
   width: 100%;
-  height: 250px;
+  height: 220px;
   touch-action: none;
   cursor: crosshair;
-  background: #FFFFFF;
+  background: transparent;
+  position: relative;
+  z-index: 2;
   display: block;
 }
 
@@ -1157,15 +1177,15 @@
 }
 
 .mainichi-day-index-sidebar {
-  width: 196px;
+  width: 156px;
   flex-shrink: 0;
   background: #FFFFFF;
-  border: 1.5px solid #D9DFEA;
+  border: 1px solid #D9DFEA;
   border-radius: 12px;
-  padding: 12px;
+  padding: 12px 10px;
   display: flex;
   flex-direction: column;
-  max-height: 560px;
+  max-height: 540px;
 }
 
 .mainichi-day-sidebar-title {

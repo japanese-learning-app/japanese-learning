@@ -877,9 +877,42 @@
   };
 
   // ============================================================
-  // 2. 毎日漢字スタイル 手書きテスト (写真 media_1789917012981.png 完全再現)
-  //    N5〜N1対応・縦インデックス・まいにち10問ずつ
+  // 2. 毎日漢字スタイル 手書きテスト (シンプル刷新版)
+  //    N1〜N5対応・スリムDay選択・解答を見る＆案1訳⌄アコーディオン
   // ============================================================
+  const _dailyDataWaiters = new Set();
+  let _dailyDataPollTimer = null;
+
+  function registerDailyDataWaiter(fn) {
+    if (typeof fn !== 'function') return;
+    _dailyDataWaiters.add(fn);
+    if (!_dailyDataPollTimer) {
+      let tries = 0;
+      _dailyDataPollTimer = setInterval(() => {
+        tries++;
+        if (window.JLPT_DAILY_KANJI_DATA) {
+          clearInterval(_dailyDataPollTimer);
+          _dailyDataPollTimer = null;
+          if (typeof window._onKanjiDailyDataReady === 'function') {
+            window._onKanjiDailyDataReady();
+          }
+        } else if (tries >= 75) {
+          clearInterval(_dailyDataPollTimer);
+          _dailyDataPollTimer = null;
+        }
+      }, 200);
+    }
+  }
+
+  window._onKanjiDailyDataReady = function() {
+    if (!window.JLPT_DAILY_KANJI_DATA) return;
+    const fns = Array.from(_dailyDataWaiters);
+    _dailyDataWaiters.clear();
+    fns.forEach(fn => {
+      try { fn(); } catch (_) {}
+    });
+  };
+
   window.MainichiKanjiQuiz = {
     currentLevel: 'N1',
     currentDay: 1,
@@ -959,12 +992,12 @@
       const container = document.getElementById(this.containerId);
       if (!container) return;
 
-      const lvlData = this.getLevelData();
       const days = this.getDays();
       const questions = this.getCurrentDayQuestions();
 
       if (days.length === 0 || questions.length === 0) {
-        container.innerHTML = '<div style="padding:40px; text-align:center; color:#64748B;">クイズデータがありません。</div>';
+        container.innerHTML = '<div style="padding:36px; text-align:center; color:#52627A; background:#FFFFFF; border:1px solid #D9DFEA; border-radius:14px;">テストデータを読み込み中です...</div>';
+        registerDailyDataWaiter(() => this.render());
         return;
       }
 
@@ -982,138 +1015,125 @@
       const isLastQInDay = (this.currentIndexInDay === questions.length - 1);
       const isLastDay = (this.currentDay >= days.length);
 
-      // Clean speech text (prefer fullSentence for natural Japanese pronunciation)
       const cleanSent = (q.fullSentence || q.questionSentence.replace(/{|}/g, '')).replace(/[\r\n]+/g, ' ');
       const cleanWord = (q.fullWord || q.kanji || '').replace(/[\r\n]+/g, ' ');
+      const isSaved = (typeof UserProgress !== 'undefined' && UserProgress.isVocabSaved) ? UserProgress.isVocabSaved(q.kanji) : false;
+      const kanjiChars = extractKanjiChars(q.kanji || '');
 
       container.innerHTML = `
         <div class="mainichi-quiz-layout">
-          <!-- 縦インデックス サイドバー (Day 1〜Day 30) -->
+          <!-- スリム縦インデックス (Day 選択) -->
           <div class="mainichi-day-index-sidebar">
             <div class="mainichi-day-sidebar-title">
-              <span>📅 Day 選択</span>
-              <span style="font-size:0.75rem; color:#64748B;">全${days.length}日 (${lvlData ? lvlData.totalQuestions : questions.length}問)</span>
+              <span>Day 選択</span>
+              <span style="font-size:0.72rem; color:#64748B; font-weight:700;">全${days.length}日</span>
             </div>
             <div class="mainichi-day-list" id="mainichi-day-list">
               ${days.map(d => `
-                <button class="mainichi-day-item ${d.day === this.currentDay ? 'active' : ''}" onclick="MainichiKanjiQuiz.setDay(${d.day})">
+                <button type="button" class="mainichi-day-item ${d.day === this.currentDay ? 'active' : ''}" onclick="MainichiKanjiQuiz.setDay(${d.day})">
                   <span>${d.label}</span>
-                  <span class="mainichi-day-badge">${d.count || d.questions.length}問</span>
+                  <span class="mainichi-day-badge">${d.count || d.questions.length}</span>
                 </button>
               `).join('')}
             </div>
           </div>
 
-          <!-- 右側メインクイズエリア -->
+          <!-- 右側 メインカード（シンプル1枚構成） -->
           <div class="mainichi-quiz-main">
-            <!-- 10問クイックジャンプバー -->
-            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:12px; background:#FFFFFF; padding:9px 14px; border-radius:12px; border:1px solid #D9DFEA;">
-              <div style="display:flex; align-items:center; gap:8px;">
-                <span style="font-weight:800; font-size:0.94rem; color:#283655;">【${this.currentLevel}】Day ${this.currentDay}</span>
-                <span style="font-size:0.8rem; color:#52627A;">全${questions.length}問</span>
-              </div>
-              <div class="mainichi-q-pills">
-                ${questions.map((_, i) => `
-                  <button class="mainichi-q-pill ${i === this.currentIndexInDay ? 'active' : ''}" onclick="MainichiKanjiQuiz.setQuestion(${i})" title="第 ${i + 1} 問へ">
-                    ${i + 1}
-                  </button>
-                `).join('')}
-              </div>
-            </div>
-
-            <!-- クイズカード (Theme A) -->
             <div class="mainichi-quiz-card" style="margin:0; max-width:100%;">
               <!-- 問題行 -->
-              <div class="mainichi-question-row">
-                <div class="mainichi-sentence">
-                  <span style="font-weight:800; color:#283655; margin-right:4px;">${this.currentIndexInDay + 1}.</span>
-                  <span>${sentenceHtml}</span>
+              <div class="mainichi-question-row" style="align-items:center; margin-bottom:14px;">
+                <div style="display:flex; align-items:center; gap:10px; min-width:0; flex:1; flex-wrap:wrap;">
+                  <span style="background:#EEF2F8; color:#283655; font-size:0.76rem; font-weight:800; padding:3px 10px; border-radius:999px; flex-shrink:0;">${this.currentIndexInDay + 1} / ${questions.length}</span>
+                  <div class="mainichi-sentence" style="margin:0;">${sentenceHtml}</div>
                 </div>
-                <div style="display:flex; align-items:center; gap:8px;">
-                  <button onclick="playGoogleTTS('${cleanSent.replace(/'/g, "\\'")}')" title="Google音声で問題文を聞く" style="background:#EEF2F8; border:1px solid #D9DFEA; border-radius:8px; font-size:1rem; cursor:pointer; padding:4px 9px; color:#283655; display:inline-flex; align-items:center;">
+                <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+                  <button type="button" onclick="playGoogleTTS('${escapeJsStr(cleanSent)}')" title="問題文を聞く" style="background:#EEF2F8; border:1px solid #D9DFEA; border-radius:8px; font-size:0.9rem; cursor:pointer; padding:5px 10px; color:#283655; font-weight:700;">
                     🔊
                   </button>
-                  <button class="mainichi-bookmark-btn ${typeof UserProgress !== 'undefined' && UserProgress.isVocabSaved && UserProgress.isVocabSaved(q.kanji) ? 'saved' : ''}" id="btn-quiz-bookmark" onclick="MainichiKanjiQuiz.toggleBookmark()" title="マイリストに保存 / 解除">
-                    🔖
+                  <button type="button" class="mainichi-bookmark-btn ${isSaved ? 'saved' : ''}" id="btn-quiz-bookmark" onclick="MainichiKanjiQuiz.toggleBookmark()" title="マイリストに保存 / 解除" style="font-size:0.78rem; font-weight:800; padding:5px 11px; border-radius:8px; border:1.5px solid ${isSaved ? '#F59E0B' : '#D9DFEA'}; background:${isSaved ? '#FEF3C7' : '#FFFFFF'}; color:${isSaved ? '#92400E' : '#283655'}; white-space:nowrap;">
+                    ${isSaved ? '★ 保存済' : '☆ マイリスト'}
                   </button>
                 </div>
               </div>
 
-              <!-- 解答ボタン -->
-              <button class="mainichi-btn-answer" id="mainichi-btn-answer" onclick="MainichiKanjiQuiz.toggleAnswer()">
-                解答を見る
-              </button>
-
-              <!-- 白紙の手書きキャンバス枠 -->
+              <!-- 手書きキャンバス（うっすら十字ガイド付き） -->
               <div class="mainichi-canvas-frame">
                 <canvas class="mainichi-canvas" id="mainichi-writing-canvas"></canvas>
               </div>
 
-              <!-- キャンバス下ツールバー -->
-              <div class="mainichi-canvas-toolbar">
+              <!-- キャンバス直下アクションバー（消去・戻す ／ 解答を見る） -->
+              <div class="mainichi-canvas-toolbar" style="margin-bottom:14px;">
                 <div class="mainichi-tools-left">
-                  <button class="mainichi-square-btn" title="全て消去" onclick="MainichiKanjiQuiz.clearCanvas()">✕</button>
-                  <button class="mainichi-square-btn" title="1画戻す" onclick="MainichiKanjiQuiz.undoCanvas()">↺</button>
-                  <button class="mainichi-pill-close-btn" onclick="MainichiKanjiQuiz.hideAnswer()">＾ 閉じる</button>
+                  <button type="button" onclick="MainichiKanjiQuiz.clearCanvas()" style="background:#F8FAFC; border:1.5px solid #D9DFEA; color:#52627A; padding:7px 13px; border-radius:8px; font-size:0.82rem; font-weight:700; cursor:pointer;">消去</button>
+                  <button type="button" onclick="MainichiKanjiQuiz.undoCanvas()" style="background:#F8FAFC; border:1.5px solid #D9DFEA; color:#52627A; padding:7px 13px; border-radius:8px; font-size:0.82rem; font-weight:700; cursor:pointer;">1画戻す</button>
                 </div>
-                <div style="font-size:0.84rem; font-weight:700; color:#52627A;">
-                  第 ${this.currentIndexInDay + 1} / ${questions.length} 問
-                </div>
-              </div>
-
-              <!-- ナビゲーションバー (前へ・次へ) -->
-              <div class="mainichi-nav-bar">
-                <button class="mainichi-nav-btn" onclick="MainichiKanjiQuiz.prev()" ${isFirstQ ? 'disabled' : ''}>
-                  ◀ 前の問題
-                </button>
-                <button class="mainichi-nav-btn" onclick="MainichiKanjiQuiz.next()">
-                  ${isLastQInDay ? (isLastDay ? '全問達成！' : '次のDay (' + (this.currentDay + 1) + ') へ ▶') : '次の問題 ▶'}
+                <button type="button" class="mainichi-btn-answer" id="mainichi-btn-answer" onclick="MainichiKanjiQuiz.toggleAnswer()" style="margin:0;">
+                  解答を見る
                 </button>
               </div>
 
-              <!-- 解答展開パネル -->
-              <div class="mainichi-answer-panel" id="mainichi-answer-panel" style="margin-top:16px; margin-bottom:0;">
-                <div class="mainichi-answer-head">
-                  <div style="display:flex; align-items:center; gap:8px;">
-                    <span class="mainichi-ans-kanji">${q.kanji}</span>
-                    <span class="mainichi-ans-reading">（${q.reading}）</span>
-                    <button onclick="playGoogleTTS('${cleanWord.replace(/'/g, "\\'")}')" title="単語の音声を聞く" style="background:#EEF2F8; border:1px solid #D9DFEA; border-radius:6px; font-size:0.95rem; cursor:pointer; padding:2px 8px; color:#283655;">
-                      🔊
-                    </button>
+              <!-- 解答展開パネル（初期非表示・シンプル構成） -->
+              <div class="mainichi-answer-panel" id="mainichi-answer-panel" style="margin:0 0 14px 0; padding:16px; background:#F8FAFC; border:1.5px solid #C5D2E4; border-radius:12px;">
+                <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+                  <div style="display:flex; align-items:baseline; flex-wrap:wrap; gap:10px;">
+                    <span class="mainichi-ans-kanji" style="font-size:2.35rem; margin-right:0;">${escapeHtmlText(q.kanji)}</span>
+                    <span style="font-size:0.98rem; font-weight:800; color:#283655;">${escapeHtmlText(cleanWord)}（${escapeHtmlText(q.reading || '')}）</span>
+                    ${q.meaning ? `<span style="font-size:0.84rem; color:#52627A; font-weight:600;">${escapeHtmlText(q.meaning)}</span>` : ''}
                   </div>
-                  <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                    <button class="mainichi-stroke-modal-btn" onclick="KanjiEngine.openStrokeModal('${q.kanji[0]}')">
-                      筆順・書き順を見る
-                    </button>
-                    <button class="mainichi-stroke-modal-btn" onclick="KanjiEngine.goToKanjiList('${q.kanji[0]}', '${this.currentLevel}')">
-                      JLPT漢字リストで確認
-                    </button>
+                  <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                    <button type="button" onclick="playGoogleTTS('${escapeJsStr(cleanWord)}')" title="単語を聞く" style="background:#FFFFFF; border:1px solid #D9DFEA; border-radius:8px; font-size:0.82rem; cursor:pointer; padding:5px 10px; color:#283655; font-weight:700;">🔊</button>
+                    ${kanjiChars.slice(0, 2).map(kc => `
+                      <button type="button" class="mainichi-stroke-modal-btn" onclick="KanjiEngine.openStrokeModal('${escapeJsStr(kc)}')">
+                        「${escapeHtmlText(kc)}」の筆順
+                      </button>
+                    `).join('')}
                   </div>
                 </div>
-                <div class="mainichi-ans-expl">${q.explanation || ''}</div>
 
-                <!-- 例文（ふりがな付き） -->
-                <div class="mainichi-example-card" style="background:#FFFFFF; border:1px solid #D9DFEA; border-radius:10px; padding:12px 14px; margin:12px 0 14px;">
-                  <div style="font-size:0.8rem; font-weight:800; color:#283655; margin-bottom:6px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
-                    <span>例文</span>
-                    <button onclick="playGoogleTTS('${(q.fullSentence || cleanSent).replace(/'/g, "\\'")}')" title="例文の音声を再生" style="background:#EEF2F8; border:1px solid #D9DFEA; border-radius:6px; font-size:0.82rem; padding:2px 9px; color:#283655; font-weight:700; cursor:pointer;">
-                      🔊 例文を聞く
-                    </button>
-                  </div>
-                  <div style="font-size:1.12rem; font-weight:600; color:#1E1F26; line-height:2.0; margin-bottom:6px;">
-                    ${q.rubySentence || q.fullSentence || cleanSent}
+                <!-- 例文（案1: 訳 ⌄ アコーディオン） -->
+                <div class="kdrill-example-box" id="mainichi-example-box" style="margin-bottom:12px; background:#FFFFFF;">
+                  <div class="kdrill-example-row" onclick="document.getElementById('mainichi-example-box')?.classList.toggle('open')">
+                    <div style="display:flex; align-items:center; gap:8px; min-width:0; flex:1; flex-wrap:wrap;">
+                      <span style="background:#EEF2F8; color:#283655; font-size:0.72rem; font-weight:800; padding:2px 8px; border-radius:6px; flex-shrink:0;">例文</span>
+                      <span style="font-size:1.02rem; font-weight:600; color:#1E1F26; line-height:1.9;">${q.rubySentence || escapeHtmlText(cleanSent)}</span>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+                      <button type="button" onclick="event.stopPropagation(); playGoogleTTS('${escapeJsStr(cleanSent)}');" title="例文を聞く" style="background:#F8FAFC; border:1px solid #D9DFEA; color:#283655; border-radius:7px; padding:4px 9px; font-size:0.82rem; cursor:pointer;">🔊</button>
+                      ${q.translation ? `
+                      <button type="button" onclick="event.stopPropagation(); document.getElementById('mainichi-example-box')?.classList.toggle('open');" style="background:#F8FAFC; border:1px solid #D9DFEA; color:#283655; border-radius:999px; padding:4px 10px; font-size:0.75rem; font-weight:800; cursor:pointer; display:inline-flex; align-items:center; gap:4px;">
+                        <span>訳</span>
+                        <svg class="kdrill-example-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                      </button>
+                      ` : ''}
+                    </div>
                   </div>
                   ${q.translation ? `
-                    <div style="font-size:0.86rem; color:#52627A; border-top:1px dashed #D9DFEA; padding-top:6px; margin-top:4px;">
-                      <span style="font-weight:700; color:#52627A;">訳:</span> ${q.translation}
-                    </div>
+                  <div class="kdrill-example-trans">
+                    <span style="font-size:0.72rem; font-weight:800; color:#52627A; background:#EEF2F8; padding:1px 7px; border-radius:5px; flex-shrink:0;">訳</span>
+                    <span style="font-size:0.86rem; color:#334155; font-weight:600; line-height:1.5;">${escapeHtmlText(q.translation)}</span>
+                  </div>
                   ` : ''}
                 </div>
 
+                <!-- 自己採点（シンプル2ボタン） -->
                 <div class="mainichi-self-check-bar">
-                  <button class="btn-check-ok" onclick="MainichiKanjiQuiz.mark(true)">⭕ 正解した</button>
-                  <button class="btn-check-ng" onclick="MainichiKanjiQuiz.mark(false)">❌ まちがえた（復習に追加）</button>
+                  <button type="button" class="btn-check-ok" onclick="MainichiKanjiQuiz.mark(true)">できた（次へ）</button>
+                  <button type="button" class="btn-check-ng" onclick="MainichiKanjiQuiz.mark(false)" style="background:#FFFFFF; color:#E11D48; border:1.5px solid #E11D48;">もういちど（復習に保存）</button>
                 </div>
+              </div>
+
+              <!-- 控えめな前後ナビ -->
+              <div class="mainichi-nav-bar" style="align-items:center; padding-top:4px;">
+                <button type="button" class="mainichi-nav-btn" onclick="MainichiKanjiQuiz.prev()" ${isFirstQ ? 'disabled' : ''}>
+                  ◀ 前の問題
+                </button>
+                <span id="mainichi-toast-msg" style="font-size:0.78rem; font-weight:700; color:#52627A;">
+                  ${this.currentLevel} · Day ${this.currentDay}（${this.currentIndexInDay + 1}/${questions.length}）
+                </span>
+                <button type="button" class="mainichi-nav-btn" onclick="MainichiKanjiQuiz.next()">
+                  ${isLastQInDay ? (isLastDay ? '修了' : 'Day ' + (this.currentDay + 1) + ' へ ▶') : '次の問題 ▶'}
+                </button>
               </div>
             </div>
           </div>
@@ -1129,7 +1149,7 @@
 
       const container = cvs.parentElement;
       const w = container.clientWidth || 600;
-      const h = 260;
+      const h = 220;
 
       cvs.width = w * window.devicePixelRatio;
       cvs.height = h * window.devicePixelRatio;
@@ -1214,14 +1234,18 @@
 
     toggleAnswer() {
       const panel = document.getElementById('mainichi-answer-panel');
+      const btn = document.getElementById('mainichi-btn-answer');
       if (!panel) return;
       const isNone = (panel.style.display === 'none' || !panel.style.display);
       panel.style.display = isNone ? 'block' : 'none';
+      if (btn) btn.textContent = isNone ? '解答を隠す' : '解答を見る';
     },
 
     hideAnswer() {
       const panel = document.getElementById('mainichi-answer-panel');
+      const btn = document.getElementById('mainichi-btn-answer');
       if (panel) panel.style.display = 'none';
+      if (btn) btn.textContent = '解答を見る';
     },
 
     buildMylistPayload(q) {
@@ -1236,17 +1260,19 @@
       };
     },
 
+    showInlineNotice(msg) {
+      const el = document.getElementById('mainichi-toast-msg');
+      if (!el) return;
+      el.textContent = msg;
+      el.style.color = '#283655';
+    },
+
     mark(isCorrect) {
       const questions = this.getCurrentDayQuestions();
       const q = questions[this.currentIndexInDay];
-      if (!isCorrect) {
-        if (typeof UserProgress !== 'undefined') {
-          UserProgress.addSavedVocab(this.buildMylistPayload(q));
-          if (typeof updateUnifiedMylistTabCounts === 'function') updateUnifiedMylistTabCounts();
-          alert(`「${q.kanji}」をマイリスト（復習リスト）に追加しました！`);
-        }
-      } else {
-        alert("正解！よくできました！");
+      if (!isCorrect && q && typeof UserProgress !== 'undefined') {
+        UserProgress.addSavedVocab(this.buildMylistPayload(q));
+        if (typeof updateUnifiedMylistTabCounts === 'function') updateUnifiedMylistTabCounts();
       }
       this.next();
     },
@@ -1259,14 +1285,26 @@
       const isSaved = UserProgress.isVocabSaved ? UserProgress.isVocabSaved(q.kanji) : false;
       if (isSaved) {
         UserProgress.removeSavedVocab(q.kanji);
-        if (btn) btn.classList.remove('saved');
+        if (btn) {
+          btn.classList.remove('saved');
+          btn.textContent = '☆ マイリスト';
+          btn.style.background = '#FFFFFF';
+          btn.style.color = '#283655';
+          btn.style.borderColor = '#D9DFEA';
+        }
         if (typeof updateUnifiedMylistTabCounts === 'function') updateUnifiedMylistTabCounts();
-        alert(`「${q.kanji}」をマイリストから解除しました。`);
+        this.showInlineNotice(`「${q.kanji}」をマイリストから解除しました`);
       } else {
         UserProgress.addSavedVocab(this.buildMylistPayload(q));
-        if (btn) btn.classList.add('saved');
+        if (btn) {
+          btn.classList.add('saved');
+          btn.textContent = '★ 保存済';
+          btn.style.background = '#FEF3C7';
+          btn.style.color = '#92400E';
+          btn.style.borderColor = '#F59E0B';
+        }
         if (typeof updateUnifiedMylistTabCounts === 'function') updateUnifiedMylistTabCounts();
-        alert(`「${q.kanji}」をマイリストに保存しました！`);
+        this.showInlineNotice(`「${q.kanji}」をマイリストに保存しました`);
       }
     },
 
@@ -1706,6 +1744,7 @@
       const questions = this.getCurrentDayQuestions();
       if (!days.length || !questions.length) {
         container.innerHTML = '<div style="padding:36px; text-align:center; color:#52627A; background:#FFFFFF; border:1px solid #D9DFEA; border-radius:14px;">ドリルデータを読み込み中です...</div>';
+        registerDailyDataWaiter(() => this.render());
         return;
       }
 
@@ -2044,6 +2083,19 @@
         page-break-before: always;
         break-before: page;
       }
+      .kana-pdf-scroll-hint {
+        display: none;
+        font-size: 0.76rem;
+        color: #52627A;
+        font-weight: 700;
+        margin-bottom: 6px;
+        text-align: center;
+      }
+      @media (max-width: 820px) {
+        .kana-pdf-scroll-hint {
+          display: block;
+        }
+      }
     `;
     document.head.appendChild(style);
   }
@@ -2100,6 +2152,7 @@
       const days = this.getDays();
       if (!days.length) {
         container.innerHTML = '<div style="padding:36px; text-align:center; color:#52627A; background:#FFFFFF; border:1px solid #D9DFEA; border-radius:14px;">ドリルデータを読み込み中です...</div>';
+        registerDailyDataWaiter(() => this.render());
         return;
       }
       const maxDay = days[days.length - 1].day;

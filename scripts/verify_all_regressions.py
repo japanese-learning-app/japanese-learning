@@ -4579,6 +4579,30 @@ window.addEventListener('load', () => {
         ok("G84: かな見本『すべて』撤去(五十音/濁音・半濁音/拗音の3タブ統一＆デフォルト五十音)＋js/kanji_engine.js＆js/kana_print_sheet_engine.jsキャッシュバスター(?v=)自動更新対応 OK (FIX-100)")
 
     # -----------------------------------------------------------------
+    # [G85] 漢字ドリル/PDF遅延データ自動再描画(_onKanjiDailyDataReady)＆毎日書き取りテスト超シンプル刷新(上部説明文＆1〜10バー撤去・案1訳⌄・解答ボタン適正配置) (FIX-101)
+    # -----------------------------------------------------------------
+    g85_issues = []
+    _app85 = read_text('app.html')
+    if 'Dayを選び、白紙に手書きして' in _app85:
+        g85_issues.append("app.html #writing-tab-quiz に削除指定の説明文『Dayを選び、白紙に手書きして…』が残存しています")
+    if '_onKanjiDailyDataReady' not in _app85:
+        g85_issues.append("app.html の kanji_daily_quiz_dataset.js に自動再描画コールバック(_onKanjiDailyDataReady)がありません")
+    _ke85 = read_text('js/kanji_engine.js')
+    for _tok85 in ('window._onKanjiDailyDataReady', 'registerDailyDataWaiter', 'id="mainichi-example-box"', 'できた（次へ）', 'もういちど（復習に保存）'):
+        if _tok85 not in _ke85:
+            g85_issues.append(f"js/kanji_engine.js に毎日テスト刷新/自動再描画の必須要素({_tok85})がありません")
+    if 'mainichi-q-pills' in _ke85:
+        g85_issues.append("js/kanji_engine.js に削除指定の上部1〜10クイックジャンプバー(mainichi-q-pills)が残存しています")
+    if '＾ 閉じる' in _ke85:
+        g85_issues.append("js/kanji_engine.js に不要な『＾ 閉じる』ボタンが残存しています")
+    if _ke85 != read_text('public/js/kanji_engine.js'):
+        g85_issues.append("js/kanji_engine.js と public/js/kanji_engine.js が不一致です")
+    if g85_issues:
+        fail("G85: 漢字ドリル/PDF自動再描画＆毎日書き取りテストシンプル刷新 (FIX-101)", "; ".join(g85_issues[:5]))
+    else:
+        ok("G85: 漢字ドリル/PDFの遅延データ自動再描画(_onKanjiDailyDataReady)＋毎日書き取りテスト超シンプル刷新（説明文＆上部1〜10バー撤去・キャンバス直下解答ボタン・案1訳⌄アコーディオン・alert廃止）OK (FIX-101)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------
