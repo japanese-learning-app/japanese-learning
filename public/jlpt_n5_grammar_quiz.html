@@ -4,7 +4,7 @@
   <meta name="referrer" content="no-referrer">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JLPT N5 文法穴埋めマスター — 全184問 4択練習道場</title>
+<title>JLPT N5 文法穴埋めマスター — 全360問 4択練習道場</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- 日本語アプリと同一のフォント指定（Inter × 游ゴシック × Noto Sans JP） -->
@@ -1424,7 +1424,7 @@
   <div class="control-bar">
     <div class="filter-group">
       <select id="grammarFilter" class="filter-select">
-        <option value="all">全46文法（全184問）</option>
+        <option value="all">全90文法（全360問）</option>
       </select>
       
       <!-- 演習数選択ピル -->
@@ -1711,7 +1711,7 @@
       shuffledGroups.set(gid, shuffleArray(indices));
     });
 
-    // 文法項目IDリストをシャッフル（全46項目から偏りなく選出）
+    // 文法項目IDリストをシャッフル（全90項目から偏りなく選出）
     const grammarIds = shuffleArray(Array.from(shuffledGroups.keys()));
 
     const pickedIndices = [];
@@ -1734,7 +1734,7 @@
   }
 
   let selectedLimit = 0; // 0 = all
-  // 最初から全184問を完全ランダムシャッフル！
+  // 最初から全360問を完全ランダムシャッフル！
   let filteredIndices = buildBalancedIndices(selectedLimit, 'all');
   let currentIndex = 0;
   let showFurigana = true;

@@ -1,7 +1,7 @@
 {
   "version": "2026-12-10",
-  "min_protected_fixes": 118,
-  "min_regression_checks": 131,
+  "min_protected_fixes": 119,
+  "min_regression_checks": 132,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -712,6 +712,12 @@
       "category": "漢字ドリル確認問題表示時の1〜10語ストリップ漢字ネタバレ防止（ひらがな読み自動切替）",
       "requirement": "js/kanji_engine.js(+public/)のKanjiDrillEngine.renderWordStripにおいて、確認問題モード(isCheckActive)時は1〜10語ボタンの漢字を非表示にしてひらがな読み(item.reading)へ自動切替し、確認問題中の漢字答えネタバレを完全に防止しつつワンタップで各語のドリル練習へ戻れるようにすること",
       "automated_check": "verify_all_regressions.py:G102"
+    },
+    {
+      "id": "FIX-119",
+      "category": "JLPT N5・N4文法テキスト完全拡充（N5:46→90項目/360問, N4:62→130項目/520問・オリジナル機能別章構成）＆語彙穴埋め(+50問ずつ)・読解(+50問ずつ)拡充・著作権重複ゼロ＆全件ルビ/4言語解説検証",
+      "requirement": "①JLPT N5文法テキストを46→90項目(9オリジナル章構成・文法穴埋め184→360問)、N4文法テキストを62→130項目(12オリジナル章構成・文法穴埋め248→520問)へ手元未反映資料＋標準JLPT範囲から100%オリジナル執筆で拡充し、全項目に9大セクション(接続・実践例文・コアニュアンス240字以上・落とし穴・対比3枚・使い分け表3行・ミニ演習4問・類義表現)を完備すること。②N5・N4の語彙穴埋め問題(N5:371→421問, N4:365→415問、5分野各+10問・ネタバレ防止ルビ厳守)および読解問題(N5:30文30問→66文80問, N4:11文21問→41文71問、全問evidence_idハイライト＆日英繁韓4言語解説完備)を各+50問ずつオリジナル拡充し、手元PDFとの例文一致0件・禁止語/絵文字0件・全18ファイルのroot↔public完全同期を維持すること",
+      "automated_check": "verify_all_regressions.py:G103"
     }
   ]
 }

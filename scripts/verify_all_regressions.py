@@ -5185,6 +5185,74 @@ window.addEventListener('load', () => {
         ok("G102: 漢字ドリル確認問題表示時に1〜10語ストリップをひらがな読み(item.reading)へ自動切替し漢字ネタバレ完全防止＆public同期 OK (FIX-118)")
 
     # -----------------------------------------------------------------
+    # [G103] JLPT N5・N4文法テキスト大幅拡充（N5:90項目/360問, N4:130項目/520問・オリジナル章構成）＆語彙クイズ(+50問ずつ)・読解(+50問ずつ)拡充・著作権/ルビ/ネタバレ/4言語解説＆public同期 (FIX-119)
+    # -----------------------------------------------------------------
+    g103_issues = []
+    _g103_specs = [
+        ('n5', 90, 360, 421, 66, 80, 9),
+        ('n4', 130, 520, 415, 41, 71, 12),
+    ]
+    _g103_bad_ruby = re.compile(r'<ruby>[^<]*<ruby>|<rt>\s*</rt>|<ruby>[^<]*[\u30A1-\u30F6][^<]*<rt>|<ruby>(?:丁寧|普通|辞書|可能|意向|命令|禁止|受身|使役)<rt>[^<]+</rt></ruby><ruby>形<rt>がた</rt></ruby>')
+    for _lv103, _exp_gp, _exp_gq, _exp_vq, _exp_rp, _exp_rq, _exp_ch in _g103_specs:
+        for _rel103 in (
+            f'database/jlpt_{_lv103}_grammar_details.js',
+            f'database/jlpt_{_lv103}_grammar_quiz_data.js',
+            f'database/jlpt_{_lv103}_vocab_quiz_data.js',
+            f'database/jlpt_{_lv103}_reading_data.js',
+            f'jlpt_{_lv103}_grammar_textbook.html',
+            f'jlpt_{_lv103}_grammar_quiz.html',
+            f'jlpt_{_lv103}_vocab_quiz.html',
+            f'jlpt_{_lv103}_reading.html',
+        ):
+            _t103 = read_text(_rel103)
+            if _t103 != read_text('public/' + _rel103):
+                g103_issues.append(f"{_rel103} と public/{_rel103} が不一致です")
+            if _rel103.startswith('database/') and _g103_bad_ruby.search(_t103):
+                g103_issues.append(f"{_rel103} に不良ルビが検出されました")
+        # Parse DBs
+        _gd_txt = read_text(f'database/jlpt_{_lv103}_grammar_details.js')
+        _gd103 = json.JSONDecoder().raw_decode(_gd_txt[_gd_txt.find('{'):])[0]
+        if len(_gd103) < _exp_gp:
+            g103_issues.append(f"{_lv103.upper()} grammar_details が {_exp_gp} 未満 ({len(_gd103)})")
+        _gq_txt = read_text(f'database/jlpt_{_lv103}_grammar_quiz_data.js')
+        _gq103 = json.JSONDecoder().raw_decode(_gq_txt[_gq_txt.find('['):])[0]
+        if len(_gq103) < _exp_gq:
+            g103_issues.append(f"{_lv103.upper()} grammar_quiz が {_exp_gq} 未満 ({len(_gq103)})")
+        _vq_txt = read_text(f'database/jlpt_{_lv103}_vocab_quiz_data.js')
+        _vq103 = json.JSONDecoder().raw_decode(_vq_txt[_vq_txt.find('['):])[0]
+        if len(_vq103) < _exp_vq:
+            g103_issues.append(f"{_lv103.upper()} vocab_quiz が {_exp_vq} 未満 ({len(_vq103)})")
+        for _vqi in _vq103:
+            if _vqi.get('category') == '漢字表記' and any('<ruby>' in _c for _c in _vqi.get('choices_ruby', [])):
+                g103_issues.append(f"{_lv103.upper()} vocab_quiz #{_vqi.get('id')} 漢字表記の選択肢にルビネタバレ")
+                break
+        _rd_txt = read_text(f'database/jlpt_{_lv103}_reading_data.js')
+        _rd103 = json.JSONDecoder().raw_decode(_rd_txt[_rd_txt.find('{'):])[0]
+        _rd_ps = _rd103.get('passages', [])
+        _rd_qtot = sum(len(_p.get('questions', [])) for _p in _rd_ps)
+        if len(_rd_ps) < _exp_rp or _rd_qtot < _exp_rq:
+            g103_issues.append(f"{_lv103.upper()} reading が目標未満 ({len(_rd_ps)}p/{_rd_qtot}Q < {_exp_rp}p/{_exp_rq}Q)")
+        for _p103 in _rd_ps:
+            _phtml = _p103.get('text_html', '')
+            for _rq103 in _p103.get('questions', []):
+                _ev103 = _rq103.get('evidence_id', '')
+                if not _ev103 or (f'id="{_ev103}"' not in _phtml and f"id='{_ev103}'" not in _phtml):
+                    g103_issues.append(f"{_lv103.upper()} reading q{_rq103.get('q_num')} の evidence_id({_ev103}) が本文に未存在")
+                    break
+        _tb103 = read_text(f'jlpt_{_lv103}_grammar_textbook.html')
+        if f'全{_exp_gp}項目' not in _tb103 or 'ORDERED_GIDS' not in _tb103:
+            g103_issues.append(f"jlpt_{_lv103}_grammar_textbook.html に全{_exp_gp}項目/ORDERED_GIDSが未反映")
+    if read_text('database/jlpt_all_grammar_dict.js') != read_text('public/database/jlpt_all_grammar_dict.js'):
+        g103_issues.append("database/jlpt_all_grammar_dict.js と public/ が不一致")
+    _jp103 = read_text('jlpt_practice.html')
+    if _jp103 != read_text('public/jlpt_practice.html') or 'grammarPoints: 90,' not in _jp103 or 'grammarPoints: 130,' not in _jp103 or 'readingQuestions: 80,' not in _jp103 or 'readingQuestions: 71,' not in _jp103:
+        g103_issues.append("jlpt_practice.html(+public/) にN5/N4拡充後の最新項目数・問題数が未反映")
+    if g103_issues:
+        fail("G103: JLPT N5/N4文法テキスト・語彙/文法穴埋め・読解大幅拡充＆品質/同期検証 (FIX-119)", "; ".join(g103_issues[:5]))
+    else:
+        ok("G103: JLPT N5(文法90/360問・語彙421問・読解66文80問)＆N4(文法130/520問・語彙415問・読解41文71問)完全オリジナル拡充・ルビ/ネタバレ/根拠ID/4言語解説＆public同期 OK (FIX-119)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

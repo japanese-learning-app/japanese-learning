@@ -4,7 +4,7 @@
   <meta name="referrer" content="no-referrer">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JLPT N4 文字・語彙 穴埋めマスター — 全365問 4択練習道場</title>
+<title>JLPT N4 文字・語彙 穴埋めマスター — 全415問 4択練習道場</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1826,7 +1826,7 @@
       <div class="brand-area">
         <div class="brand-en">
         <span>JLPT N4 文字・語彙 穴埋めマスター</span>
-        <span class="badge-n4">全365問</span>
+        <span class="badge-n4">全415問</span>
       </div>
       </div>
     </div>
@@ -1841,7 +1841,7 @@
     <div class="filter-group">
       <!-- Category Filter Dropdown -->
       <select class="filter-select" id="categoryFilter">
-        <option value="all">全カテゴリー対象（全365問）</option>
+        <option value="all">全カテゴリー対象（全415問）</option>
         <option value="漢字読み">漢字の読み方（漢字読み：100問）</option>
         <option value="漢字表記">漢字の書き方（漢字表記：85問）</option>
         <option value="文脈規定">文脈規定・穴埋め（100問）</option>
@@ -1887,7 +1887,7 @@
   <!-- Progress Bar -->
   <div class="progress-section">
     <div class="progress-info">
-      <span id="progressText">問題 1 / 365</span>
+      <span id="progressText">問題 1 / 415</span>
       <span id="scoreText">正解率: 0% (0 / 0)</span>
     </div>
     <div class="progress-bar-bg">
@@ -2175,7 +2175,7 @@
       return (limit > 0 && shuffled.length > limit) ? shuffled.slice(0, limit) : shuffled;
     }
 
-    // 2. 全問モード（limit <= 0 または limit >= data.length）の場合は全365問を最初から完全シャッフル！
+    // 2. 全問モード（limit <= 0 または limit >= data.length）の場合は全415問を最初から完全シャッフル！
     if (!limit || limit <= 0 || limit >= data.length) {
       return shuffleArray(data.map((_, i) => i));
     }
@@ -2216,7 +2216,7 @@
   }
 
   let selectedLimit = 0; // 0 = all
-  // 最初から全365問を完全ランダムシャッフル！
+  // 最初から全415問を完全ランダムシャッフル！
   let activeIndices = buildBalancedIndices(selectedLimit, 'all');
   let currentIndex = 0;
   let correctCount = 0;

@@ -1,4 +1,4 @@
-// JLPT N5 Vocabulary Quiz Dataset (371 Questions)
+// JLPT N5 Vocabulary Quiz Data (421 Questions across 5 Categories)
 window.JLPT_N5_VOCAB_QUIZ_DATA = [
   {
     "id": 1,
@@ -10016,6 +10016,1355 @@ window.JLPT_N5_VOCAB_QUIZ_DATA = [
     "target_word_reading": "おしえる",
     "correct_text_reading": "おしえる",
     "correct_text_ruby": "<ruby>知<rt>し</rt></ruby>らない<ruby>人<rt>ひと</rt></ruby>に<ruby>道<rt>みち</rt></ruby>を<ruby>聞<rt>き</rt></ruby>かれたので、<ruby>駅<rt>えき</rt></ruby>への<ruby>行<rt>い</rt></ruby>き<ruby>方<rt>かた</rt></ruby>を<ruby>教<rt>おし</rt></ruby>えました。"
+  },
+  {
+    "id": 372,
+    "source": "実戦オリジナル問題",
+    "category": "漢字読み",
+    "target_word": "音楽",
+    "question": "鈴木さんは休みの日に部屋で音楽を聞きます。",
+    "question_ruby": "<ruby>鈴木<rt>すずき</rt></ruby>さんは<ruby>休<rt>やす</rt></ruby>みの<ruby>日<rt>ひ</rt></ruby>に<ruby>部屋<rt>へや</rt></ruby>で<u>音楽</u>を<ruby>聞<rt>き</rt></ruby>きます。",
+    "choices": [
+      "おんらく",
+      "おとがく",
+      "おんがく",
+      "おんかく"
+    ],
+    "choices_ruby": [
+      "おんらく",
+      "おとがく",
+      "おんがく",
+      "おんかく"
+    ],
+    "answer": 2,
+    "correct_text": "おんがく",
+    "meaning_en": "music",
+    "explanation": "「音楽」は音読みで「おんがく」と読みます。「音」は「おと」ではなく「おん」、「楽」は濁って「がく」になるため、「おんらく」「おんかく」は誤りです。",
+    "target_word_reading": "おんがく",
+    "correct_text_reading": "おんがく",
+    "correct_text_ruby": "おんがく"
+  },
+  {
+    "id": 373,
+    "source": "実戦オリジナル問題",
+    "category": "漢字読み",
+    "target_word": "会社員",
+    "question": "高橋さんのお兄さんは東京の会社員です。",
+    "question_ruby": "<ruby>高橋<rt>たかはし</rt></ruby>さんのお<ruby>兄<rt>にい</rt></ruby>さんは<ruby>東京<rt>とうきょう</rt></ruby>の<u>会社員</u>です。",
+    "choices": [
+      "かいしゃいん",
+      "かいしゃにん",
+      "かいさいん",
+      "がいしゃいん"
+    ],
+    "choices_ruby": [
+      "かいしゃいん",
+      "かいしゃにん",
+      "かいさいん",
+      "がいしゃいん"
+    ],
+    "answer": 0,
+    "correct_text": "かいしゃいん",
+    "meaning_en": "company employee / office worker",
+    "explanation": "「会社員」は「かいしゃ（会社）」に人を表す「いん（員）」がついて「かいしゃいん」と読みます。「にん」や「がいしゃ」「かいさ」は誤りです。",
+    "target_word_reading": "かいしゃいん",
+    "correct_text_reading": "かいしゃいん",
+    "correct_text_ruby": "かいしゃいん"
+  },
+  {
+    "id": 374,
+    "source": "実戦オリジナル問題",
+    "category": "漢字読み",
+    "target_word": "自動車",
+    "question": "佐藤さんの家の前に白い自動車が止まっています。",
+    "question_ruby": "<ruby>佐藤<rt>さとう</rt></ruby>さんの<ruby>家<rt>いえ</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>に<ruby>白<rt>しろ</rt></ruby>い<u>自動車</u>が<ruby>止<rt>と</rt></ruby>まっています。",
+    "choices": [
+      "じとうしゃ",
+      "ちどうしゃ",
+      "じどうくるま",
+      "じどうしゃ"
+    ],
+    "choices_ruby": [
+      "じとうしゃ",
+      "ちどうしゃ",
+      "じどうくるま",
+      "じどうしゃ"
+    ],
+    "answer": 3,
+    "correct_text": "じどうしゃ",
+    "meaning_en": "automobile / car",
+    "explanation": "「自動車」はすべて音読みで「じどうしゃ」と読みます。「自」は濁って「じ」、「動」も濁って「どう」、「車」は「くるま」ではなく「しゃ」と読みます。",
+    "target_word_reading": "じどうしゃ",
+    "correct_text_reading": "じどうしゃ",
+    "correct_text_ruby": "じどうしゃ"
+  },
+  {
+    "id": 375,
+    "source": "実戦オリジナル問題",
+    "category": "漢字読み",
+    "target_word": "地下鉄",
+    "question": "雨の日はバスより地下鉄のほうが早いです。",
+    "question_ruby": "<ruby>雨<rt>あめ</rt></ruby>の<ruby>日<rt>ひ</rt></ruby>はバスより<u>地下鉄</u>のほうが<ruby>早<rt>はや</rt></ruby>いです。",
+    "choices": [
+      "じかてつ",
+      "ちかてつ",
+      "ちかでつ",
+      "ちかてっつ"
+    ],
+    "choices_ruby": [
+      "じかてつ",
+      "ちかてつ",
+      "ちかでつ",
+      "ちかてっつ"
+    ],
+    "answer": 1,
+    "correct_text": "ちかてつ",
+    "meaning_en": "subway",
+    "explanation": "「地下鉄」は「ちか（地下）」と「てつ（鉄）」を合わせて「ちかてつ」と読みます。「じか」や「でつ」と濁ったり、小さい「っ」が入ったりしません。",
+    "target_word_reading": "ちかてつ",
+    "correct_text_reading": "ちかてつ",
+    "correct_text_ruby": "ちかてつ"
+  },
+  {
+    "id": 376,
+    "source": "実戦オリジナル問題",
+    "category": "漢字読み",
+    "target_word": "食堂",
+    "question": "昼休みに友達と大学の食堂でカレーを食べました。",
+    "question_ruby": "<ruby>昼休<rt>ひるやす</rt></ruby>みに<ruby>友達<rt>ともだち</rt></ruby>と<ruby>大学<rt>だいがく</rt></ruby>の<u>食堂</u>でカレーを<ruby>食<rt>た</rt></ruby>べました。",
+    "choices": [
+      "しょくとう",
+      "しょうくどう",
+      "しょくどう",
+      "しょくど"
+    ],
+    "choices_ruby": [
+      "しょくとう",
+      "しょうくどう",
+      "しょくどう",
+      "しょくど"
+    ],
+    "answer": 2,
+    "correct_text": "しょくどう",
+    "meaning_en": "cafeteria / dining hall",
+    "explanation": "「食堂」は「しょくどう」と読みます。「食」は短く「しょく」、「堂」は濁って伸ばす「どう」なので、「しょくとう」「しょくど」「しょうくどう」は誤りです。",
+    "target_word_reading": "しょくどう",
+    "correct_text_reading": "しょくどう",
+    "correct_text_ruby": "しょくどう"
+  },
+  {
+    "id": 377,
+    "source": "実戦オリジナル問題",
+    "category": "漢字読み",
+    "target_word": "水曜日",
+    "question": "毎週水曜日に田中さんとテニスをします。",
+    "question_ruby": "<ruby>毎週<rt>まいしゅう</rt></ruby><u>水曜日</u>に<ruby>田中<rt>たなか</rt></ruby>さんとテニスをします。",
+    "choices": [
+      "すいようび",
+      "みずようび",
+      "すいよび",
+      "すようび"
+    ],
+    "choices_ruby": [
+      "すいようび",
+      "みずようび",
+      "すいよび",
+      "すようび"
+    ],
+    "answer": 0,
+    "correct_text": "すいようび",
+    "meaning_en": "Wednesday",
+    "explanation": "「水曜日」は「すいようび」と読みます。「水」は音読みの「すい」を使い、「曜」は「よう」と伸ばすため、「みずようび」や「すいよび」は誤りです。",
+    "target_word_reading": "すいようび",
+    "correct_text_reading": "すいようび",
+    "correct_text_ruby": "すいようび"
+  },
+  {
+    "id": 378,
+    "source": "実戦オリジナル問題",
+    "category": "漢字読み",
+    "target_word": "動物",
+    "question": "ことほさんは小さいころから動物が大好きです。",
+    "question_ruby": "ことほさんは<ruby>小<rt>ちい</rt></ruby>さいころから<u>動物</u>が<ruby>大好<rt>だいす</rt></ruby>きです。",
+    "choices": [
+      "どうもの",
+      "とうぶつ",
+      "どぶつ",
+      "どうぶつ"
+    ],
+    "choices_ruby": [
+      "どうもの",
+      "とうぶつ",
+      "どぶつ",
+      "どうぶつ"
+    ],
+    "answer": 3,
+    "correct_text": "どうぶつ",
+    "meaning_en": "animal",
+    "explanation": "「動物」は音読みで「どうぶつ」と読みます。「動」は濁って伸ばす「どう」、「物」は「もの」ではなく「ぶつ」となるため、「とうぶつ」や「どうもの」は誤りです。",
+    "target_word_reading": "どうぶつ",
+    "correct_text_reading": "どうぶつ",
+    "correct_text_ruby": "どうぶつ"
+  },
+  {
+    "id": 379,
+    "source": "実戦オリジナル問題",
+    "category": "漢字読み",
+    "target_word": "荷物",
+    "question": "旅行の荷物が重いので、駅までタクシーで行きます。",
+    "question_ruby": "<ruby>旅行<rt>りょこう</rt></ruby>の<u>荷物</u>が<ruby>重<rt>おも</rt></ruby>いので、<ruby>駅<rt>えき</rt></ruby>までタクシーで<ruby>行<rt>い</rt></ruby>きます。",
+    "choices": [
+      "にぶつ",
+      "にもつ",
+      "かぶつ",
+      "かもつ"
+    ],
+    "choices_ruby": [
+      "にぶつ",
+      "にもつ",
+      "かぶつ",
+      "かもつ"
+    ],
+    "answer": 1,
+    "correct_text": "にもつ",
+    "meaning_en": "luggage / baggage",
+    "explanation": "「荷物」は「にもつ」と読みます。「荷」は「に」、「物」は「もつ」と読むのが特徴で、「にぶつ」や「かもつ（貨物）」と混同しないように注意しましょう。",
+    "target_word_reading": "にもつ",
+    "correct_text_reading": "にもつ",
+    "correct_text_ruby": "にもつ"
+  },
+  {
+    "id": 380,
+    "source": "実戦オリジナル問題",
+    "category": "漢字読み",
+    "target_word": "先週",
+    "question": "先週の金曜日に中村さんと新しいレストランへ行きました。",
+    "question_ruby": "<u>先週</u>の<ruby>金曜日<rt>きんようび</rt></ruby>に<ruby>中村<rt>なかむら</rt></ruby>さんと<ruby>新<rt>あたら</rt></ruby>しいレストランへ<ruby>行<rt>い</rt></ruby>きました。",
+    "choices": [
+      "せんしゅう",
+      "せんしゅ",
+      "ぜんしゅう",
+      "さきしゅう"
+    ],
+    "choices_ruby": [
+      "せんしゅう",
+      "せんしゅ",
+      "ぜんしゅう",
+      "さきしゅう"
+    ],
+    "answer": 0,
+    "correct_text": "せんしゅう",
+    "meaning_en": "last week",
+    "explanation": "「先週」は「せんしゅう」と読みます。「先」は濁らない「せん」、「週」は伸ばす「しゅう」なので、「ぜんしゅう」「せんしゅ」「さきしゅう」は誤りです。",
+    "target_word_reading": "せんしゅう",
+    "correct_text_reading": "せんしゅう",
+    "correct_text_ruby": "せんしゅう"
+  },
+  {
+    "id": 381,
+    "source": "実戦オリジナル問題",
+    "category": "漢字読み",
+    "target_word": "明後日",
+    "question": "明後日は朝から大切なテストがあります。",
+    "question_ruby": "<u>明後日</u>は<ruby>朝<rt>あさ</rt></ruby>から<ruby>大切<rt>たいせつ</rt></ruby>なテストがあります。",
+    "choices": [
+      "おととい",
+      "あさて",
+      "あさって",
+      "あさひ"
+    ],
+    "choices_ruby": [
+      "おととい",
+      "あさて",
+      "あさって",
+      "あさひ"
+    ],
+    "answer": 2,
+    "correct_text": "あさって",
+    "meaning_en": "the day after tomorrow",
+    "explanation": "「明後日」は特別な読み方で「あさって」と読みます。小さい「っ」が入るため「あさて」は誤りで、「おととい」は「一昨日」、「あさひ」は「朝日」の読みです。",
+    "target_word_reading": "あさって",
+    "correct_text_reading": "あさって",
+    "correct_text_ruby": "あさって"
+  },
+  {
+    "id": 382,
+    "source": "実戦オリジナル問題",
+    "category": "漢字表記",
+    "target_word": "みなみ",
+    "question": "この家のみなみに大きい公園があります。",
+    "question_ruby": "この<ruby>家<rt>いえ</rt></ruby>の<u>みなみ</u>に<ruby>大<rt>おお</rt></ruby>きい<ruby>公園<rt>こうえん</rt></ruby>があります。",
+    "choices": [
+      "幸",
+      "南",
+      "両",
+      "商"
+    ],
+    "choices_ruby": [
+      "幸",
+      "南",
+      "両",
+      "商"
+    ],
+    "answer": 1,
+    "correct_text": "南",
+    "meaning_en": "south",
+    "explanation": "方角の「みなみ」は「南」と書きます。「幸（しあわせ）」「両（りょう）」「商（しょう）」は形が似ていますが、意味も読み方も異なる別の漢字です。",
+    "target_word_reading": "みなみ",
+    "correct_text_reading": "みなみ",
+    "correct_text_ruby": "南"
+  },
+  {
+    "id": 383,
+    "source": "実戦オリジナル問題",
+    "category": "漢字表記",
+    "target_word": "にし",
+    "question": "夕方になると、にしの方の空がオレンジ色になります。",
+    "question_ruby": "<ruby>夕方<rt>ゆうがた</rt></ruby>になると、<u>にし</u>の<ruby>方<rt>ほう</rt></ruby>の<ruby>空<rt>そら</rt></ruby>がオレンジ<ruby>色<rt>しょく</rt></ruby>になります。",
+    "choices": [
+      "四",
+      "両",
+      "酒",
+      "西"
+    ],
+    "choices_ruby": [
+      "四",
+      "両",
+      "酒",
+      "西"
+    ],
+    "answer": 3,
+    "correct_text": "西",
+    "meaning_en": "west",
+    "explanation": "方角の「にし」は「西」と書きます。「四（よん・し）」や「両（りょう）」は四角い形が似ていますが別字で、「酒（さけ）」はさんずいがつく別の漢字です。",
+    "target_word_reading": "にし",
+    "correct_text_reading": "にし",
+    "correct_text_ruby": "西"
+  },
+  {
+    "id": 384,
+    "source": "実戦オリジナル問題",
+    "category": "漢字表記",
+    "target_word": "なつ",
+    "question": "今年のなつは家族みんなで北海道へ旅行に行きます。",
+    "question_ruby": "<ruby>今年<rt>ことし</rt></ruby>の<u>なつ</u>は<ruby>家族<rt>かぞく</rt></ruby>みんなで<ruby>北海道<rt>ほっかいどう</rt></ruby>へ<ruby>旅行<rt>りょこう</rt></ruby>に<ruby>行<rt>い</rt></ruby>きます。",
+    "choices": [
+      "夏",
+      "復",
+      "麦",
+      "変"
+    ],
+    "choices_ruby": [
+      "夏",
+      "復",
+      "麦",
+      "変"
+    ],
+    "answer": 0,
+    "correct_text": "夏",
+    "meaning_en": "summer",
+    "explanation": "季節の「なつ」は「夏」と書きます。「復（ふく）」「麦（むぎ）」「変（へん）」は下の部分の形が似ていますが、いずれも季節を表す漢字ではありません。",
+    "target_word_reading": "なつ",
+    "correct_text_reading": "なつ",
+    "correct_text_ruby": "夏"
+  },
+  {
+    "id": 385,
+    "source": "実戦オリジナル問題",
+    "category": "漢字表記",
+    "target_word": "そと",
+    "question": "雨がやんだので、そとに出て少し歩きましょう。",
+    "question_ruby": "<ruby>雨<rt>あめ</rt></ruby>がやんだので、<u>そと</u>に<ruby>出<rt>で</rt></ruby>て<ruby>少<rt>すこ</rt></ruby>し<ruby>歩<rt>ある</rt></ruby>きましょう。",
+    "choices": [
+      "夕",
+      "名",
+      "外",
+      "多"
+    ],
+    "choices_ruby": [
+      "夕",
+      "名",
+      "外",
+      "多"
+    ],
+    "answer": 2,
+    "correct_text": "外",
+    "meaning_en": "outside",
+    "explanation": "「そと」は「外」と書きます。「夕（ゆう）」「名（な）」「多（おお・た）」はいずれも「夕」の形を含むよく似た漢字ですが、「外」とは意味が異なります。",
+    "target_word_reading": "そと",
+    "correct_text_reading": "そと",
+    "correct_text_ruby": "外"
+  },
+  {
+    "id": 386,
+    "source": "実戦オリジナル問題",
+    "category": "漢字表記",
+    "target_word": "やすみ",
+    "question": "来週の月曜日は学校のやすみなので、図書館へ勉強しに行きます。",
+    "question_ruby": "<ruby>来週<rt>らいしゅう</rt></ruby>の<ruby>月曜日<rt>げつようび</rt></ruby>は<ruby>学校<rt>がっこう</rt></ruby>の<u>やすみ</u>なので、<ruby>図書館<rt>としょかん</rt></ruby>へ<ruby>勉強<rt>べんきょう</rt></ruby>しに<ruby>行<rt>い</rt></ruby>きます。",
+    "choices": [
+      "体み",
+      "休み",
+      "木み",
+      "保み"
+    ],
+    "choices_ruby": [
+      "体み",
+      "休み",
+      "木み",
+      "保み"
+    ],
+    "answer": 1,
+    "correct_text": "休み",
+    "meaning_en": "holiday / day off / rest",
+    "explanation": "「やすみ」は「人が木のかげで休む」形からできた「休み」と書きます。「体（からだ）」「木（き）」「保（たもつ）」は形が似ていますが誤りです。",
+    "target_word_reading": "やすみ",
+    "correct_text_reading": "やすみ",
+    "correct_text_ruby": "休み"
+  },
+  {
+    "id": 387,
+    "source": "実戦オリジナル問題",
+    "category": "漢字表記",
+    "target_word": "やすい",
+    "question": "駅の前のスーパーは野菜がとてもやすいです。",
+    "question_ruby": "<ruby>駅<rt>えき</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>のスーパーは<ruby>野菜<rt>やさい</rt></ruby>がとても<u>やすい</u>です。",
+    "choices": [
+      "字い",
+      "客い",
+      "家い",
+      "安い"
+    ],
+    "choices_ruby": [
+      "字い",
+      "客い",
+      "家い",
+      "安い"
+    ],
+    "answer": 3,
+    "correct_text": "安い",
+    "meaning_en": "cheap / inexpensive",
+    "explanation": "値段が低いことを表す「やすい」は「安い」と書きます。「字」「客」「家」はいずれも同じうかんむりの漢字ですが、「やすい」とは読まないため誤りです。",
+    "target_word_reading": "やすい",
+    "correct_text_reading": "やすい",
+    "correct_text_ruby": "安い"
+  },
+  {
+    "id": 388,
+    "source": "実戦オリジナル問題",
+    "category": "漢字表記",
+    "target_word": "あかい",
+    "question": "ななほさんは今日、あかいセーターを着ています。",
+    "question_ruby": "ななほさんは<ruby>今日<rt>きょう</rt></ruby>、<u>あかい</u>セーターを<ruby>着<rt>き</rt></ruby>ています。",
+    "choices": [
+      "赤い",
+      "走い",
+      "寺い",
+      "売い"
+    ],
+    "choices_ruby": [
+      "赤い",
+      "走い",
+      "寺い",
+      "売い"
+    ],
+    "answer": 0,
+    "correct_text": "赤い",
+    "meaning_en": "red",
+    "explanation": "色の「あかい」は「赤い」と書きます。「走（はしる）」「寺（てら）」「売（うる）」は上の部分が「土」に似ていますが、色を表す漢字ではありません。",
+    "target_word_reading": "あかい",
+    "correct_text_reading": "あかい",
+    "correct_text_ruby": "赤い"
+  },
+  {
+    "id": 389,
+    "source": "実戦オリジナル問題",
+    "category": "漢字表記",
+    "target_word": "かいます",
+    "question": "帰りにパン屋で明日の朝ごはんをかいます。",
+    "question_ruby": "<ruby>帰<rt>かえ</rt></ruby>りにパン<ruby>屋<rt>や</rt></ruby>で<ruby>明日<rt>あした</rt></ruby>の<ruby>朝<rt>あさ</rt></ruby>ごはんを<u>かいます</u>。",
+    "choices": [
+      "売います",
+      "貝います",
+      "買います",
+      "員います"
+    ],
+    "choices_ruby": [
+      "売います",
+      "貝います",
+      "買います",
+      "員います"
+    ],
+    "answer": 2,
+    "correct_text": "買います",
+    "meaning_en": "to buy",
+    "explanation": "お金を払って手に入れる「かいます」は「買います」と書きます。「売（うる）」は反対の意味で、「貝（かい）」「員（いん）」は動詞の「かう」には使いません。",
+    "target_word_reading": "かいます",
+    "correct_text_reading": "かいます",
+    "correct_text_ruby": "買います"
+  },
+  {
+    "id": 390,
+    "source": "実戦オリジナル問題",
+    "category": "漢字表記",
+    "target_word": "よみます",
+    "question": "山本さんは毎晩寝る前に本を少しよみます。",
+    "question_ruby": "<ruby>山本<rt>やまもと</rt></ruby>さんは<ruby>毎晩<rt>まいばん</rt></ruby><ruby>寝<rt>ね</rt></ruby>る<ruby>前<rt>まえ</rt></ruby>に<ruby>本<rt>ほん</rt></ruby>を<ruby>少<rt>すこ</rt></ruby>し<u>よみます</u>。",
+    "choices": [
+      "話みます",
+      "語みます",
+      "言みます",
+      "読みます"
+    ],
+    "choices_ruby": [
+      "話みます",
+      "語みます",
+      "言みます",
+      "読みます"
+    ],
+    "answer": 3,
+    "correct_text": "読みます",
+    "meaning_en": "to read",
+    "explanation": "文字や本を見る「よみます」は「読みます」と書きます。「話（はなす）」「語（かたる）」「言（いう）」は同じごんべんですが、意味が異なるため誤りです。",
+    "target_word_reading": "よみます",
+    "correct_text_reading": "よみます",
+    "correct_text_ruby": "読みます"
+  },
+  {
+    "id": 391,
+    "source": "実戦オリジナル問題",
+    "category": "漢字表記",
+    "target_word": "ききます",
+    "question": "加藤さんは料理をしながらラジオをききます。",
+    "question_ruby": "<ruby>加藤<rt>かとう</rt></ruby>さんは<ruby>料理<rt>りょうり</rt></ruby>をしながらラジオを<u>ききます</u>。",
+    "choices": [
+      "開きます",
+      "聞きます",
+      "閉きます",
+      "間きます"
+    ],
+    "choices_ruby": [
+      "開きます",
+      "聞きます",
+      "閉きます",
+      "間きます"
+    ],
+    "answer": 1,
+    "correct_text": "聞きます",
+    "meaning_en": "to listen / to hear",
+    "explanation": "耳で音をとらえる「ききます」は、もんがまえの中に「耳」がある「聞きます」と書きます。「開（あける）」「閉（しめる）」「間（あいだ）」は誤りです。",
+    "target_word_reading": "ききます",
+    "correct_text_reading": "ききます",
+    "correct_text_ruby": "聞きます"
+  },
+  {
+    "id": 392,
+    "source": "実戦オリジナル問題",
+    "category": "文脈規定",
+    "target_word": "",
+    "question": "日本の家に入るとき、玄関で靴を（　　　）。",
+    "question_ruby": "<ruby>日本<rt>にほん</rt></ruby>の<ruby>家<rt>いえ</rt></ruby>に<ruby>入<rt>はい</rt></ruby>るとき、<ruby>玄関<rt>げんかん</rt></ruby>で<ruby>靴<rt>くつ</rt></ruby>を（　　　）。",
+    "choices": [
+      "脱ぎます",
+      "着ます",
+      "かぶります",
+      "掛けます"
+    ],
+    "choices_ruby": [
+      "<ruby>脱<rt>ぬ</rt></ruby>ぎます",
+      "<ruby>着<rt>き</rt></ruby>ます",
+      "かぶります",
+      "<ruby>掛<rt>か</rt></ruby>けます"
+    ],
+    "answer": 0,
+    "correct_text": "脱ぎます",
+    "meaning_en": "to take off (clothes/shoes)",
+    "explanation": "家に入るときに靴を足から外す動作は「脱ぎます」と言います。「着ます」は上着、「かぶります」は帽子、「掛けます」は眼鏡に使うため文脈に合いません。",
+    "target_word_reading": "",
+    "correct_text_reading": "ぬぎます",
+    "correct_text_ruby": "<ruby>脱<rt>ぬ</rt></ruby>ぎます"
+  },
+  {
+    "id": 393,
+    "source": "実戦オリジナル問題",
+    "category": "文脈規定",
+    "target_word": "",
+    "question": "この道は（　　　）ので、大きい車は通れません。",
+    "question_ruby": "この<ruby>道<rt>みち</rt></ruby>は（　　　）ので、<ruby>大<rt>おお</rt></ruby>きい<ruby>車<rt>くるま</rt></ruby>は<ruby>通<rt>とお</rt></ruby>れません。",
+    "choices": [
+      "軽い",
+      "薄い",
+      "狭い",
+      "弱い"
+    ],
+    "choices_ruby": [
+      "<ruby>軽<rt>かる</rt></ruby>い",
+      "<ruby>薄<rt>うす</rt></ruby>い",
+      "<ruby>狭<rt>せま</rt></ruby>い",
+      "<ruby>弱<rt>よわ</rt></ruby>い"
+    ],
+    "answer": 2,
+    "correct_text": "狭い",
+    "meaning_en": "narrow / cramped",
+    "explanation": "大きい車が通れない理由として、道の幅が足りないことを表す「狭い」が最適です。「軽い」は重さ、「薄い」は厚さや味、「弱い」は力に使うため不自然です。",
+    "target_word_reading": "",
+    "correct_text_reading": "せまい",
+    "correct_text_ruby": "<ruby>狭<rt>せま</rt></ruby>い"
+  },
+  {
+    "id": 394,
+    "source": "実戦オリジナル問題",
+    "category": "文脈規定",
+    "target_word": "",
+    "question": "コンビニで買い物をしましたが、（　　　）を忘れてお金が払えませんでした。",
+    "question_ruby": "コンビニで<ruby>買い物<rt>かいもの</rt></ruby>をしましたが、（　　　）を<ruby>忘<rt>わす</rt></ruby>れてお<ruby>金<rt>かね</rt></ruby>が<ruby>払<rt>はら</rt></ruby>えませんでした。",
+    "choices": [
+      "鉛筆",
+      "財布",
+      "辞書",
+      "帽子"
+    ],
+    "choices_ruby": [
+      "<ruby>鉛筆<rt>えんぴつ</rt></ruby>",
+      "<ruby>財布<rt>さいふ</rt></ruby>",
+      "<ruby>辞書<rt>じしょ</rt></ruby>",
+      "<ruby>帽子<rt>ぼうし</rt></ruby>"
+    ],
+    "answer": 1,
+    "correct_text": "財布",
+    "meaning_en": "wallet / purse",
+    "explanation": "お金を入れて持ち歩くものは「財布」です。財布を忘れたからお金が払えないという流れが自然で、「鉛筆」「辞書」「帽子」は支払いと関係ありません。",
+    "target_word_reading": "",
+    "correct_text_reading": "さいふ",
+    "correct_text_ruby": "<ruby>財布<rt>さいふ</rt></ruby>"
+  },
+  {
+    "id": 395,
+    "source": "実戦オリジナル問題",
+    "category": "文脈規定",
+    "target_word": "",
+    "question": "このコートは私に（　　　）いい大きさです。",
+    "question_ruby": "このコートは<ruby>私<rt>わたし</rt></ruby>に（　　　）いい<ruby>大<rt>おお</rt></ruby>きさです。",
+    "choices": [
+      "たくさん",
+      "ときどき",
+      "だんだん",
+      "ちょうど"
+    ],
+    "choices_ruby": [
+      "たくさん",
+      "ときどき",
+      "だんだん",
+      "ちょうど"
+    ],
+    "answer": 3,
+    "correct_text": "ちょうど",
+    "meaning_en": "just right / exactly",
+    "explanation": "サイズや量がぴったり合っているときは「ちょうどいい」と言います。「たくさん」は量、「ときどき」は頻度、「だんだん」は変化を表すため合いません。",
+    "target_word_reading": "",
+    "correct_text_reading": "ちょうど",
+    "correct_text_ruby": "ちょうど"
+  },
+  {
+    "id": 396,
+    "source": "実戦オリジナル問題",
+    "category": "文脈規定",
+    "target_word": "",
+    "question": "あの橋を（　　　）、右に曲がると郵便局があります。",
+    "question_ruby": "あの<ruby>橋<rt>はし</rt></ruby>を（　　　）、<ruby>右<rt>みぎ</rt></ruby>に<ruby>曲<rt>ま</rt></ruby>がると<ruby>郵便<rt>ゆうびん</rt></ruby><ruby>局<rt>きょく</rt></ruby>があります。",
+    "choices": [
+      "渡って",
+      "登って",
+      "入って",
+      "並んで"
+    ],
+    "choices_ruby": [
+      "<ruby>渡<rt>わた</rt></ruby>って",
+      "<ruby>登<rt>のぼ</rt></ruby>って",
+      "<ruby>入<rt>はい</rt></ruby>って",
+      "<ruby>並<rt>なら</rt></ruby>んで"
+    ],
+    "answer": 0,
+    "correct_text": "渡って",
+    "meaning_en": "to cross (a bridge/street)",
+    "explanation": "橋や道の向こう側へ移動するときは「渡る（渡って）」を使います。「登って」は山や階段、「入って」は建物、「並んで」は列に使うため橋には合いません。",
+    "target_word_reading": "",
+    "correct_text_reading": "わたって",
+    "correct_text_ruby": "<ruby>渡<rt>わた</rt></ruby>って"
+  },
+  {
+    "id": 397,
+    "source": "実戦オリジナル問題",
+    "category": "文脈規定",
+    "target_word": "",
+    "question": "あの橋を（　　　）、右に曲がると図書館があります。",
+    "question_ruby": "あの<ruby>橋<rt>はし</rt></ruby>を（　　　）、<ruby>右<rt>みぎ</rt></ruby>に<ruby>曲<rt>ま</rt></ruby>がると<ruby>図書館<rt>としょかん</rt></ruby>があります。",
+    "choices": [
+      "渡って",
+      "登って",
+      "泳いで",
+      "飛んで"
+    ],
+    "choices_ruby": [
+      "<ruby>渡<rt>わた</rt></ruby>って",
+      "<ruby>登<rt>のぼ</rt></ruby>って",
+      "<ruby>泳<rt>およ</rt></ruby>いで",
+      "<ruby>飛<rt>と</rt></ruby>んで"
+    ],
+    "answer": 0,
+    "correct_text": "渡って",
+    "meaning_en": "cross (te-form of 渡る)",
+    "explanation": "橋や道を向こう側へ行くときは「渡る」を使います。「登る」は山や階段に、「泳ぐ」は水の中に、「飛ぶ」は空に使う動詞なので合いません。",
+    "target_word_reading": "",
+    "correct_text_reading": "わたって",
+    "correct_text_ruby": "<ruby>渡<rt>わた</rt></ruby>って"
+  },
+  {
+    "id": 398,
+    "source": "実戦オリジナル問題",
+    "category": "文脈規定",
+    "target_word": "",
+    "question": "この道は（　　　）ですから、車で通るのは気をつけてください。",
+    "question_ruby": "この<ruby>道<rt>みち</rt></ruby>は（　　　）ですから、<ruby>車<rt>くるま</rt></ruby>で<ruby>通<rt>とお</rt></ruby>るのは<ruby>気<rt>き</rt></ruby>をつけてください。",
+    "choices": [
+      "軽い",
+      "低い",
+      "狭い",
+      "薄い"
+    ],
+    "choices_ruby": [
+      "<ruby>軽<rt>かる</rt></ruby>い",
+      "<ruby>低<rt>ひく</rt></ruby>い",
+      "<ruby>狭<rt>せま</rt></ruby>い",
+      "<ruby>薄<rt>うす</rt></ruby>い"
+    ],
+    "answer": 2,
+    "correct_text": "狭い",
+    "meaning_en": "narrow",
+    "explanation": "道の幅が小さくて通りにくいときは「狭い」を使います。「軽い」は重さ、「低い」は高さ、「薄い」は厚さを表す形容詞なので道の幅には合いません。",
+    "target_word_reading": "",
+    "correct_text_reading": "せまい",
+    "correct_text_ruby": "<ruby>狭<rt>せま</rt></ruby>い"
+  },
+  {
+    "id": 399,
+    "source": "実戦オリジナル問題",
+    "category": "文脈規定",
+    "target_word": "",
+    "question": "買い物をしようと思いましたが、家に（　　　）を忘れてしまいました。",
+    "question_ruby": "<ruby>買い物<rt>かいもの</rt></ruby>をしようと<ruby>思<rt>おも</rt></ruby>いましたが、<ruby>家<rt>いえ</rt></ruby>に（　　　）を<ruby>忘<rt>わす</rt></ruby>れてしまいました。",
+    "choices": [
+      "茶碗",
+      "財布",
+      "はがき",
+      "スリッパ"
+    ],
+    "choices_ruby": [
+      "<ruby>茶碗<rt>ちゃわん</rt></ruby>",
+      "<ruby>財布<rt>さいふ</rt></ruby>",
+      "はがき",
+      "スリッパ"
+    ],
+    "answer": 1,
+    "correct_text": "財布",
+    "meaning_en": "wallet",
+    "explanation": "買い物でお金を払うときに必要なのは「財布」です。「茶碗」は食事用、「はがき」は郵便用、「スリッパ」は室内用なので買い物の文脈に合いません。",
+    "target_word_reading": "",
+    "correct_text_reading": "さいふ",
+    "correct_text_ruby": "<ruby>財布<rt>さいふ</rt></ruby>"
+  },
+  {
+    "id": 400,
+    "source": "実戦オリジナル問題",
+    "category": "文脈規定",
+    "target_word": "",
+    "question": "鈴木さんは普段は家で料理をしますが、忙しい日は（　　　）外で食べます。",
+    "question_ruby": "<ruby>鈴木<rt>すずき</rt></ruby>さんは<ruby>普段<rt>ふだん</rt></ruby>は<ruby>家<rt>いえ</rt></ruby>で<ruby>料理<rt>りょうり</rt></ruby>をしますが、<ruby>忙<rt>いそが</rt></ruby>しい<ruby>日<rt>ひ</rt></ruby>は（　　　）<ruby>外<rt>そと</rt></ruby>で<ruby>食<rt>た</rt></ruby>べます。",
+    "choices": [
+      "ちょうど",
+      "ぜんぜん",
+      "だんだん",
+      "ときどき"
+    ],
+    "choices_ruby": [
+      "ちょうど",
+      "ぜんぜん",
+      "だんだん",
+      "ときどき"
+    ],
+    "answer": 3,
+    "correct_text": "ときどき",
+    "meaning_en": "sometimes",
+    "explanation": "普段は家で食べるが、たまに外食することを表すので「ときどき」が自然です。「ぜんぜん」は否定文、「ちょうど」は時間や量、「だんだん」は変化に使います。",
+    "target_word_reading": "",
+    "correct_text_reading": "ときどき",
+    "correct_text_ruby": "ときどき"
+  },
+  {
+    "id": 401,
+    "source": "実戦オリジナル問題",
+    "category": "文脈規定",
+    "target_word": "",
+    "question": "日本の家に入るときは、玄関で靴を（　　　）。",
+    "question_ruby": "<ruby>日本<rt>にほん</rt></ruby>の<ruby>家<rt>いえ</rt></ruby>に<ruby>入<rt>はい</rt></ruby>るときは、<ruby>玄関<rt>げんかん</rt></ruby>で<ruby>靴<rt>くつ</rt></ruby>を（　　　）。",
+    "choices": [
+      "脱ぎます",
+      "着ます",
+      "かぶります",
+      "締めます"
+    ],
+    "choices_ruby": [
+      "<ruby>脱<rt>ぬ</rt></ruby>ぎます",
+      "<ruby>着<rt>き</rt></ruby>ます",
+      "かぶります",
+      "<ruby>締<rt>し</rt></ruby>めます"
+    ],
+    "answer": 0,
+    "correct_text": "脱ぎます",
+    "meaning_en": "take off (shoes, clothes)",
+    "explanation": "家に入るとき玄関で靴を取る動作は「脱ぎます」です。「着ます」は上着、「かぶります」は帽子、「締めます」はネクタイなど身に着ける動作です。",
+    "target_word_reading": "",
+    "correct_text_reading": "ぬぎます",
+    "correct_text_ruby": "<ruby>脱<rt>ぬ</rt></ruby>ぎます"
+  },
+  {
+    "id": 402,
+    "source": "実戦オリジナル問題",
+    "category": "類義語",
+    "target_word": "おいしい",
+    "question": "ことほさんが作ったケーキは、とてもおいしいです。",
+    "question_ruby": "ことほさんが<ruby>作<rt>つく</rt></ruby>ったケーキは、とても<u>おいしい</u>です。",
+    "choices": [
+      "ことほさんが作ったケーキは、とても甘くないです。",
+      "ことほさんが作ったケーキは、とてもいい味です。",
+      "ことほさんが作ったケーキは、とても高いです。",
+      "ことほさんが作ったケーキは、とても大きいです。"
+    ],
+    "choices_ruby": [
+      "ことほさんが<ruby>作<rt>つく</rt></ruby>ったケーキは、とても<ruby>甘<rt>あま</rt></ruby>くないです。",
+      "ことほさんが<ruby>作<rt>つく</rt></ruby>ったケーキは、とてもいい<ruby>味<rt>あじ</rt></ruby>です。",
+      "ことほさんが<ruby>作<rt>つく</rt></ruby>ったケーキは、とても<ruby>高<rt>たか</rt></ruby>いです。",
+      "ことほさんが<ruby>作<rt>つく</rt></ruby>ったケーキは、とても<ruby>大<rt>おお</rt></ruby>きいです。"
+    ],
+    "answer": 1,
+    "correct_text": "ことほさんが作ったケーキは、とてもいい味です。",
+    "meaning_en": "delicious, tasty",
+    "explanation": "「おいしい」は食べ物の味がよいことを表すので、「いい味です」が同じ意味です。「甘くない」「高い」「大きい」は味のおいしさとは異なります。",
+    "target_word_reading": "おいしい",
+    "correct_text_reading": "ことほさんがつくったケーキは、とてもいいあじです。",
+    "correct_text_ruby": "ことほさんが<ruby>作<rt>つく</rt></ruby>ったケーキは、とてもいい<ruby>味<rt>あじ</rt></ruby>です。"
+  },
+  {
+    "id": 403,
+    "source": "実戦オリジナル問題",
+    "category": "類義語",
+    "target_word": "両親",
+    "question": "私の両親は北海道に住んでいます。",
+    "question_ruby": "<ruby>私<rt>わたし</rt></ruby>の<u>両親</u>は<ruby>北海道<rt>ほっかいどう</rt></ruby>に<ruby>住<rt>す</rt></ruby>んでいます。",
+    "choices": [
+      "私の兄と姉は北海道に住んでいます。",
+      "私の友達は北海道に住んでいます。",
+      "私の父と母は北海道に住んでいます。",
+      "私の祖父と祖母は北海道に住んでいます。"
+    ],
+    "choices_ruby": [
+      "<ruby>私<rt>わたし</rt></ruby>の<ruby>兄<rt>あに</rt></ruby>と<ruby>姉<rt>あね</rt></ruby>は<ruby>北海道<rt>ほっかいどう</rt></ruby>に<ruby>住<rt>す</rt></ruby>んでいます。",
+      "<ruby>私<rt>わたし</rt></ruby>の<ruby>友達<rt>ともだち</rt></ruby>は<ruby>北海道<rt>ほっかいどう</rt></ruby>に<ruby>住<rt>す</rt></ruby>んでいます。",
+      "<ruby>私<rt>わたし</rt></ruby>の<ruby>父<rt>ちち</rt></ruby>と<ruby>母<rt>はは</rt></ruby>は<ruby>北海道<rt>ほっかいどう</rt></ruby>に<ruby>住<rt>す</rt></ruby>んでいます。",
+      "<ruby>私<rt>わたし</rt></ruby>の<ruby>祖父<rt>そふ</rt></ruby>と<ruby>祖母<rt>そぼ</rt></ruby>は<ruby>北海道<rt>ほっかいどう</rt></ruby>に<ruby>住<rt>す</rt></ruby>んでいます。"
+    ],
+    "answer": 2,
+    "correct_text": "私の父と母は北海道に住んでいます。",
+    "meaning_en": "parents (father and mother)",
+    "explanation": "「両親」は「父と母」のことを表します。「兄と姉」は兄弟、「祖父と祖母」は祖父母、「友達」は家族ではないので意味が違います。",
+    "target_word_reading": "りょうしん",
+    "correct_text_reading": "わたしのちちとはははほっかいどうにすんでいます。",
+    "correct_text_ruby": "<ruby>私<rt>わたし</rt></ruby>の<ruby>父<rt>ちち</rt></ruby>と<ruby>母<rt>はは</rt></ruby>は<ruby>北海道<rt>ほっかいどう</rt></ruby>に<ruby>住<rt>す</rt></ruby>んでいます。"
+  },
+  {
+    "id": 404,
+    "source": "実戦オリジナル問題",
+    "category": "類義語",
+    "target_word": "毎年",
+    "question": "中村さんは毎年、京都へ旅行に行きます。",
+    "question_ruby": "<ruby>中村<rt>なかむら</rt></ruby>さんは<u>毎年</u>、<ruby>京都<rt>きょうと</rt></ruby>へ<ruby>旅行<rt>りょこう</rt></ruby>に<ruby>行<rt>い</rt></ruby>きます。",
+    "choices": [
+      "中村さんは去年だけ、京都へ旅行に行きました。",
+      "中村さんはときどき、京都へ旅行に行きます。",
+      "中村さんは来月、京都へ旅行に行きます。",
+      "中村さんはどの年も、京都へ旅行に行きます。"
+    ],
+    "choices_ruby": [
+      "<ruby>中村<rt>なかむら</rt></ruby>さんは<ruby>去年<rt>きょねん</rt></ruby>だけ、<ruby>京都<rt>きょうと</rt></ruby>へ<ruby>旅行<rt>りょこう</rt></ruby>に<ruby>行<rt>い</rt></ruby>きました。",
+      "<ruby>中村<rt>なかむら</rt></ruby>さんはときどき、<ruby>京都<rt>きょうと</rt></ruby>へ<ruby>旅行<rt>りょこう</rt></ruby>に<ruby>行<rt>い</rt></ruby>きます。",
+      "<ruby>中村<rt>なかむら</rt></ruby>さんは<ruby>来月<rt>らいげつ</rt></ruby>、<ruby>京都<rt>きょうと</rt></ruby>へ<ruby>旅行<rt>りょこう</rt></ruby>に<ruby>行<rt>い</rt></ruby>きます。",
+      "<ruby>中村<rt>なかむら</rt></ruby>さんはどの<ruby>年<rt>とし</rt></ruby>も、<ruby>京都<rt>きょうと</rt></ruby>へ<ruby>旅行<rt>りょこう</rt></ruby>に<ruby>行<rt>い</rt></ruby>きます。"
+    ],
+    "answer": 3,
+    "correct_text": "中村さんはどの年も、京都へ旅行に行きます。",
+    "meaning_en": "every year",
+    "explanation": "「毎年」は欠かさずどの年もという意味なので、「どの年も」が同じ意味です。「去年だけ」「ときどき」「来月」は毎年の習慣と合いません。",
+    "target_word_reading": "まいとし",
+    "correct_text_reading": "なかむらさんはどのとしも、きょうとへりょこうにいきます。",
+    "correct_text_ruby": "<ruby>中村<rt>なかむら</rt></ruby>さんはどの<ruby>年<rt>とし</rt></ruby>も、<ruby>京都<rt>きょうと</rt></ruby>へ<ruby>旅行<rt>りょこう</rt></ruby>に<ruby>行<rt>い</rt></ruby>きます。"
+  },
+  {
+    "id": 405,
+    "source": "実戦オリジナル問題",
+    "category": "類義語",
+    "target_word": "古い",
+    "question": "この建物はとても古いです。",
+    "question_ruby": "この<ruby>建物<rt>たてもの</rt></ruby>はとても<u>古い</u>です。",
+    "choices": [
+      "この建物は新しくないです。",
+      "この建物は大きくないです。",
+      "この建物は高くないです。",
+      "この建物は明るくないです。"
+    ],
+    "choices_ruby": [
+      "この<ruby>建物<rt>たてもの</rt></ruby>は<ruby>新<rt>あたら</rt></ruby>しくないです。",
+      "この<ruby>建物<rt>たてもの</rt></ruby>は<ruby>大<rt>おお</rt></ruby>きくないです。",
+      "この<ruby>建物<rt>たてもの</rt></ruby>は<ruby>高<rt>たか</rt></ruby>くないです。",
+      "この<ruby>建物<rt>たてもの</rt></ruby>は<ruby>明<rt>あか</rt></ruby>るくないです。"
+    ],
+    "answer": 0,
+    "correct_text": "この建物は新しくないです。",
+    "meaning_en": "old (for things)",
+    "explanation": "「古い」は時間がたって新しくないことを表すので、「新しくないです」が同じ意味です。「大きくない」「高くない」「明るくない」は別の性質です。",
+    "target_word_reading": "ふるい",
+    "correct_text_reading": "このたてものはあたらしくないです。",
+    "correct_text_ruby": "この<ruby>建物<rt>たてもの</rt></ruby>は<ruby>新<rt>あたら</rt></ruby>しくないです。"
+  },
+  {
+    "id": 406,
+    "source": "実戦オリジナル問題",
+    "category": "類義語",
+    "target_word": "散歩",
+    "question": "朝ごはんのあとで、川の近くを散歩します。",
+    "question_ruby": "<ruby>朝<rt>あさ</rt></ruby>ごはんのあとで、<ruby>川<rt>かわ</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くを<u>散歩</u>します。",
+    "choices": [
+      "朝ごはんのあとで、川の近くを走ります。",
+      "朝ごはんのあとで、川の近くをゆっくり歩きます。",
+      "朝ごはんのあとで、川の近くで泳ぎます。",
+      "朝ごはんのあとで、川の近くで写真をとります。"
+    ],
+    "choices_ruby": [
+      "<ruby>朝<rt>あさ</rt></ruby>ごはんのあとで、<ruby>川<rt>かわ</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くを<ruby>走<rt>はし</rt></ruby>ります。",
+      "<ruby>朝<rt>あさ</rt></ruby>ごはんのあとで、<ruby>川<rt>かわ</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くをゆっくり<ruby>歩<rt>ある</rt></ruby>きます。",
+      "<ruby>朝<rt>あさ</rt></ruby>ごはんのあとで、<ruby>川<rt>かわ</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くで<ruby>泳<rt>およ</rt></ruby>ぎます。",
+      "<ruby>朝<rt>あさ</rt></ruby>ごはんのあとで、<ruby>川<rt>かわ</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くで<ruby>写真<rt>しゃしん</rt></ruby>をとります。"
+    ],
+    "answer": 1,
+    "correct_text": "朝ごはんのあとで、川の近くをゆっくり歩きます。",
+    "meaning_en": "a walk, stroll",
+    "explanation": "「散歩する」は気分転換や運動のためにゆっくり歩くことなので、「ゆっくり歩きます」が正解です。「走る」「泳ぐ」「写真をとる」は別の動作です。",
+    "target_word_reading": "さんぽ",
+    "correct_text_reading": "あさごはんのあとで、かわのちかくをゆっくりあるきます。",
+    "correct_text_ruby": "<ruby>朝<rt>あさ</rt></ruby>ごはんのあとで、<ruby>川<rt>かわ</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くをゆっくり<ruby>歩<rt>ある</rt></ruby>きます。"
+  },
+  {
+    "id": 407,
+    "source": "実戦オリジナル問題",
+    "category": "類義語",
+    "target_word": "もう一度",
+    "question": "すみません、今の言葉をもう一度言ってください。",
+    "question_ruby": "すみません、<ruby>今<rt>いま</rt></ruby>の<ruby>言葉<rt>ことば</rt></ruby>を<u>もう一度</u><ruby>言<rt>い</rt></ruby>ってください。",
+    "choices": [
+      "すみません、今の言葉を大きく言ってください。",
+      "すみません、今の言葉をゆっくり言ってください。",
+      "すみません、今の言葉をもう一回言ってください。",
+      "すみません、今の言葉を早く言ってください。"
+    ],
+    "choices_ruby": [
+      "すみません、<ruby>今<rt>いま</rt></ruby>の<ruby>言葉<rt>ことば</rt></ruby>を<ruby>大<rt>おお</rt></ruby>きく<ruby>言<rt>い</rt></ruby>ってください。",
+      "すみません、<ruby>今<rt>いま</rt></ruby>の<ruby>言葉<rt>ことば</rt></ruby>をゆっくり<ruby>言<rt>い</rt></ruby>ってください。",
+      "すみません、<ruby>今<rt>いま</rt></ruby>の<ruby>言葉<rt>ことば</rt></ruby>をもう<ruby>一<rt>いち</rt></ruby><ruby>回<rt>かい</rt></ruby><ruby>言<rt>い</rt></ruby>ってください。",
+      "すみません、<ruby>今<rt>いま</rt></ruby>の<ruby>言葉<rt>ことば</rt></ruby>を<ruby>早<rt>はや</rt></ruby>く<ruby>言<rt>い</rt></ruby>ってください。"
+    ],
+    "answer": 2,
+    "correct_text": "すみません、今の言葉をもう一回言ってください。",
+    "meaning_en": "once more, again",
+    "explanation": "「もう一度」は「もう一回」と同じ意味で、繰り返しをお願いするときに使います。「大きく」「ゆっくり」「早く」は声の大きさや速さの表現です。",
+    "target_word_reading": "もういちど",
+    "correct_text_reading": "すみません、いまのことばをもういっかいいってください。",
+    "correct_text_ruby": "すみません、<ruby>今<rt>いま</rt></ruby>の<ruby>言葉<rt>ことば</rt></ruby>をもう<ruby>一<rt>いち</rt></ruby><ruby>回<rt>かい</rt></ruby><ruby>言<rt>い</rt></ruby>ってください。"
+  },
+  {
+    "id": 408,
+    "source": "実戦オリジナル問題",
+    "category": "類義語",
+    "target_word": "大好き",
+    "question": "ななほさんは音楽が大好きです。",
+    "question_ruby": "ななほさんは<ruby>音楽<rt>おんがく</rt></ruby>が<u>大好き</u>です。",
+    "choices": [
+      "ななほさんは音楽がとても好きです。",
+      "ななほさんは音楽が少し好きです。",
+      "ななほさんは音楽があまり好きではありません。",
+      "ななほさんは音楽が上手です。"
+    ],
+    "choices_ruby": [
+      "ななほさんは<ruby>音楽<rt>おんがく</rt></ruby>がとても<ruby>好<rt>す</rt></ruby>きです。",
+      "ななほさんは<ruby>音楽<rt>おんがく</rt></ruby>が<ruby>少<rt>すこ</rt></ruby>し<ruby>好<rt>す</rt></ruby>きです。",
+      "ななほさんは<ruby>音楽<rt>おんがく</rt></ruby>があまり<ruby>好<rt>す</rt></ruby>きではありません。",
+      "ななほさんは<ruby>音楽<rt>おんがく</rt></ruby>が<ruby>上手<rt>じょうず</rt></ruby>です。"
+    ],
+    "answer": 0,
+    "correct_text": "ななほさんは音楽がとても好きです。",
+    "meaning_en": "love, like very much",
+    "explanation": "「大好き」は「とても好き」と同じ意味です。「少し好き」「あまり好きではありません」は程度が違い、「上手」は得意という意味なので異なります。",
+    "target_word_reading": "だいすき",
+    "correct_text_reading": "ななほさんはおんがくがとてもすきです。",
+    "correct_text_ruby": "ななほさんは<ruby>音楽<rt>おんがく</rt></ruby>がとても<ruby>好<rt>す</rt></ruby>きです。"
+  },
+  {
+    "id": 409,
+    "source": "実戦オリジナル問題",
+    "category": "類義語",
+    "target_word": "重い",
+    "question": "この荷物は重いです。",
+    "question_ruby": "この<ruby>荷物<rt>にもつ</rt></ruby>は<u>重い</u>です。",
+    "choices": [
+      "この荷物は安くないです。",
+      "この荷物は小さくないです。",
+      "この荷物は古くないです。",
+      "この荷物は軽くないです。"
+    ],
+    "choices_ruby": [
+      "この<ruby>荷物<rt>にもつ</rt></ruby>は<ruby>安<rt>やす</rt></ruby>くないです。",
+      "この<ruby>荷物<rt>にもつ</rt></ruby>は<ruby>小<rt>ちい</rt></ruby>さくないです。",
+      "この<ruby>荷物<rt>にもつ</rt></ruby>は<ruby>古<rt>ふる</rt></ruby>くないです。",
+      "この<ruby>荷物<rt>にもつ</rt></ruby>は<ruby>軽<rt>かる</rt></ruby>くないです。"
+    ],
+    "answer": 3,
+    "correct_text": "この荷物は軽くないです。",
+    "meaning_en": "heavy",
+    "explanation": "「重い」は重さがあって軽くないことを表すので、「軽くないです」が同じ意味です。「安くない」「小さくない」「古くない」は別の特徴を表します。",
+    "target_word_reading": "おもい",
+    "correct_text_reading": "このにもつはかるくないです。",
+    "correct_text_ruby": "この<ruby>荷物<rt>にもつ</rt></ruby>は<ruby>軽<rt>かる</rt></ruby>くないです。"
+  },
+  {
+    "id": 410,
+    "source": "実戦オリジナル問題",
+    "category": "類義語",
+    "target_word": "買い物",
+    "question": "日曜日に駅の近くで買い物をします。",
+    "question_ruby": "<ruby>日曜日<rt>にちようび</rt></ruby>に<ruby>駅<rt>えき</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くで<u>買い物</u>をします。",
+    "choices": [
+      "日曜日に駅の近くでいろいろな物を売ります。",
+      "日曜日に駅の近くでいろいろな物を買います。",
+      "日曜日に駅の近くでいろいろな物を作ります。",
+      "日曜日に駅の近くでいろいろな物を見ます。"
+    ],
+    "choices_ruby": [
+      "<ruby>日曜日<rt>にちようび</rt></ruby>に<ruby>駅<rt>えき</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くでいろいろな<ruby>物<rt>もの</rt></ruby>を<ruby>売<rt>う</rt></ruby>ります。",
+      "<ruby>日曜日<rt>にちようび</rt></ruby>に<ruby>駅<rt>えき</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くでいろいろな<ruby>物<rt>もの</rt></ruby>を<ruby>買<rt>か</rt></ruby>います。",
+      "<ruby>日曜日<rt>にちようび</rt></ruby>に<ruby>駅<rt>えき</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くでいろいろな<ruby>物<rt>もの</rt></ruby>を<ruby>作<rt>つく</rt></ruby>ります。",
+      "<ruby>日曜日<rt>にちようび</rt></ruby>に<ruby>駅<rt>えき</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くでいろいろな<ruby>物<rt>もの</rt></ruby>を<ruby>見<rt>み</rt></ruby>ます。"
+    ],
+    "answer": 1,
+    "correct_text": "日曜日に駅の近くでいろいろな物を買います。",
+    "meaning_en": "shopping",
+    "explanation": "「買い物をする」は店で物を買うことなので、「いろいろな物を買います」が正解です。「売る」「作る」「見る」は買う動作とは異なります。",
+    "target_word_reading": "かいもの",
+    "correct_text_reading": "にちようびにえきのちかくでいろいろなものをかいます。",
+    "correct_text_ruby": "<ruby>日曜日<rt>にちようび</rt></ruby>に<ruby>駅<rt>えき</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くでいろいろな<ruby>物<rt>もの</rt></ruby>を<ruby>買<rt>か</rt></ruby>います。"
+  },
+  {
+    "id": 411,
+    "source": "実戦オリジナル問題",
+    "category": "類義語",
+    "target_word": "先週",
+    "question": "先週、佐藤さんと映画を見ました。",
+    "question_ruby": "<u>先週</u>、<ruby>佐藤<rt>さとう</rt></ruby>さんと<ruby>映画<rt>えいが</rt></ruby>を<ruby>見<rt>み</rt></ruby>ました。",
+    "choices": [
+      "今週の次の週に、佐藤さんと映画を見ました。",
+      "今月の前の月に、佐藤さんと映画を見ました。",
+      "今週の前の週に、佐藤さんと映画を見ました。",
+      "今年の前の年に、佐藤さんと映画を見ました。"
+    ],
+    "choices_ruby": [
+      "<ruby>今週<rt>こんしゅう</rt></ruby>の<ruby>次<rt>つぎ</rt></ruby>の<ruby>週<rt>しゅう</rt></ruby>に、<ruby>佐藤<rt>さとう</rt></ruby>さんと<ruby>映画<rt>えいが</rt></ruby>を<ruby>見<rt>み</rt></ruby>ました。",
+      "<ruby>今月<rt>こんげつ</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>の<ruby>月<rt>つき</rt></ruby>に、<ruby>佐藤<rt>さとう</rt></ruby>さんと<ruby>映画<rt>えいが</rt></ruby>を<ruby>見<rt>み</rt></ruby>ました。",
+      "<ruby>今週<rt>こんしゅう</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>の<ruby>週<rt>しゅう</rt></ruby>に、<ruby>佐藤<rt>さとう</rt></ruby>さんと<ruby>映画<rt>えいが</rt></ruby>を<ruby>見<rt>み</rt></ruby>ました。",
+      "<ruby>今年<rt>ことし</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>の<ruby>年<rt>とし</rt></ruby>に、<ruby>佐藤<rt>さとう</rt></ruby>さんと<ruby>映画<rt>えいが</rt></ruby>を<ruby>見<rt>み</rt></ruby>ました。"
+    ],
+    "answer": 2,
+    "correct_text": "今週の前の週に、佐藤さんと映画を見ました。",
+    "meaning_en": "last week",
+    "explanation": "「先週」は今の週の一つ前なので、「今週の前の週」が同じ意味です。「次の週」は来週、「前の月」は先月、「前の年」は去年を表します。",
+    "target_word_reading": "せんしゅう",
+    "correct_text_reading": "こんしゅうのまえのしゅうに、さとうさんとえいがをみました。",
+    "correct_text_ruby": "<ruby>今週<rt>こんしゅう</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>の<ruby>週<rt>しゅう</rt></ruby>に、<ruby>佐藤<rt>さとう</rt></ruby>さんと<ruby>映画<rt>えいが</rt></ruby>を<ruby>見<rt>み</rt></ruby>ました。"
+  },
+  {
+    "id": 412,
+    "source": "実戦オリジナル問題",
+    "category": "語彙用法",
+    "target_word": "かぶる",
+    "question": "【かぶる】の 使い方が いちばん 正しい文は どれですか。",
+    "question_ruby": "【かぶる】の <ruby>使い方<rt>つかいかた</rt></ruby>が いちばん <ruby>正<rt>ただ</rt></ruby>しい<ruby>文<rt>ぶん</rt></ruby>は どれですか。",
+    "choices": [
+      "外はとても暑いので、白い帽子をかぶります。",
+      "今日は寒いので、厚いコートをかぶりました。",
+      "玄関で新しい運動靴をかぶって出かけます。",
+      "目が悪いので、本を読むときは眼鏡をかぶります。"
+    ],
+    "choices_ruby": [
+      "<ruby>外<rt>そと</rt></ruby>はとても<ruby>暑<rt>あつ</rt></ruby>いので、<ruby>白<rt>しろ</rt></ruby>い<ruby>帽子<rt>ぼうし</rt></ruby>をかぶります。",
+      "<ruby>今日<rt>きょう</rt></ruby>は<ruby>寒<rt>さむ</rt></ruby>いので、<ruby>厚<rt>あつ</rt></ruby>いコートをかぶりました。",
+      "<ruby>玄関<rt>げんかん</rt></ruby>で<ruby>新<rt>あたら</rt></ruby>しい<ruby>運動<rt>うんどう</rt></ruby><ruby>靴<rt>くつ</rt></ruby>をかぶって<ruby>出<rt>で</rt></ruby>かけます。",
+      "<ruby>目<rt>め</rt></ruby>が<ruby>悪<rt>わる</rt></ruby>いので、<ruby>本<rt>ほん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>むときは<ruby>眼鏡<rt>めがね</rt></ruby>をかぶります。"
+    ],
+    "answer": 0,
+    "correct_text": "外はとても暑いので、白い帽子をかぶります。",
+    "meaning_en": "to put on / wear (on the head)",
+    "explanation": "「かぶる」は帽子やヘルメットなど頭にのせるものに使う動詞です。コートは「着る」、靴は「履く」、眼鏡は「かける」を使います。",
+    "target_word_reading": "かぶる",
+    "correct_text_reading": "かぶる",
+    "correct_text_ruby": "<ruby>外<rt>そと</rt></ruby>はとても<ruby>暑<rt>あつ</rt></ruby>いので、<ruby>白<rt>しろ</rt></ruby>い<ruby>帽子<rt>ぼうし</rt></ruby>をかぶります。"
+  },
+  {
+    "id": 413,
+    "source": "実戦オリジナル問題",
+    "category": "語彙用法",
+    "target_word": "履く",
+    "question": "【履く】の 使い方が いちばん 正しい文は どれですか。",
+    "question_ruby": "【履く】の <ruby>使い方<rt>つかいかた</rt></ruby>が いちばん <ruby>正<rt>ただ</rt></ruby>しい<ruby>文<rt>ぶん</rt></ruby>は どれですか。",
+    "choices": [
+      "雨の日なので、青い傘を履いて歩きました。",
+      "新しいシャツを履いて、会社へ行きました。",
+      "朝、走るときは軽い靴を履いて出かけます。",
+      "寒いので、首に長いマフラーを履いています。"
+    ],
+    "choices_ruby": [
+      "<ruby>雨<rt>あめ</rt></ruby>の<ruby>日<rt>ひ</rt></ruby>なので、<ruby>青<rt>あお</rt></ruby>い<ruby>傘<rt>かさ</rt></ruby>を<ruby>履<rt>は</rt></ruby>いて<ruby>歩<rt>ある</rt></ruby>きました。",
+      "<ruby>新<rt>あたら</rt></ruby>しいシャツを<ruby>履<rt>は</rt></ruby>いて、<ruby>会社<rt>かいしゃ</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きました。",
+      "<ruby>朝<rt>あさ</rt></ruby>、<ruby>走<rt>はし</rt></ruby>るときは<ruby>軽<rt>かる</rt></ruby>い<ruby>靴<rt>くつ</rt></ruby>を<ruby>履<rt>は</rt></ruby>いて<ruby>出<rt>で</rt></ruby>かけます。",
+      "<ruby>寒<rt>さむ</rt></ruby>いので、<ruby>首<rt>くび</rt></ruby>に<ruby>長<rt>なが</rt></ruby>いマフラーを<ruby>履<rt>は</rt></ruby>いています。"
+    ],
+    "answer": 2,
+    "correct_text": "朝、走るときは軽い靴を履いて出かけます。",
+    "meaning_en": "to put on / wear (shoes, pants, skirt)",
+    "explanation": "「履く」は靴やズボン、スカートなど足から通すものに使う動詞です。傘は「差す」、シャツは「着る」、マフラーは「巻く」が適切です。",
+    "target_word_reading": "はく",
+    "correct_text_reading": "はく",
+    "correct_text_ruby": "<ruby>朝<rt>あさ</rt></ruby>、<ruby>走<rt>はし</rt></ruby>るときは<ruby>軽<rt>かる</rt></ruby>い<ruby>靴<rt>くつ</rt></ruby>を<ruby>履<rt>は</rt></ruby>いて<ruby>出<rt>で</rt></ruby>かけます。"
+  },
+  {
+    "id": 414,
+    "source": "実戦オリジナル問題",
+    "category": "語彙用法",
+    "target_word": "浴びる",
+    "question": "【浴びる】の 使い方が いちばん 正しい文は どれですか。",
+    "question_ruby": "【浴びる】の <ruby>使い方<rt>つかいかた</rt></ruby>が いちばん <ruby>正<rt>ただ</rt></ruby>しい<ruby>文<rt>ぶん</rt></ruby>は どれですか。",
+    "choices": [
+      "のどが渇いたので、冷たい水を浴びました。",
+      "スポーツをしたあとで、温かいシャワーを浴びました。",
+      "朝ごはんのあとで、きれいな歯を浴びます。",
+      "雨が降っているので、玄関で手を浴びました。"
+    ],
+    "choices_ruby": [
+      "のどが<ruby>渇<rt>かわ</rt></ruby>いたので、<ruby>冷<rt>つめ</rt></ruby>たい<ruby>水<rt>みず</rt></ruby>を<ruby>浴<rt>あ</rt></ruby>びました。",
+      "スポーツをしたあとで、<ruby>温<rt>あたた</rt></ruby>かいシャワーを<ruby>浴<rt>あ</rt></ruby>びました。",
+      "<ruby>朝<rt>あさ</rt></ruby>ごはんのあとで、きれいな<ruby>歯<rt>は</rt></ruby>を<ruby>浴<rt>あ</rt></ruby>びます。",
+      "<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>っているので、<ruby>玄関<rt>げんかん</rt></ruby>で<ruby>手<rt>て</rt></ruby>を<ruby>浴<rt>あ</rt></ruby>びました。"
+    ],
+    "answer": 1,
+    "correct_text": "スポーツをしたあとで、温かいシャワーを浴びました。",
+    "meaning_en": "to take (a shower), pour over oneself",
+    "explanation": "「浴びる」は「シャワーを浴びる」のように水や光を体全体にかけるときに使います。水は「飲む」、歯は「磨く」、手は「洗う」を使います。",
+    "target_word_reading": "あびる",
+    "correct_text_reading": "あびる",
+    "correct_text_ruby": "スポーツをしたあとで、<ruby>温<rt>あたた</rt></ruby>かいシャワーを<ruby>浴<rt>あ</rt></ruby>びました。"
+  },
+  {
+    "id": 415,
+    "source": "実戦オリジナル問題",
+    "category": "語彙用法",
+    "target_word": "弾く",
+    "question": "【弾く】の 使い方が いちばん 正しい文は どれですか。",
+    "question_ruby": "【弾く】の <ruby>使い方<rt>つかいかた</rt></ruby>が いちばん <ruby>正<rt>ただ</rt></ruby>しい<ruby>文<rt>ぶん</rt></ruby>は どれですか。",
+    "choices": [
+      "日曜日の午後に、公園でサッカーを弾きました。",
+      "休みの日は、友達と一緒に映画を弾きます。",
+      "音楽の授業で、みんなで日本の歌を弾きました。",
+      "はるみのさんは、毎日うちでピアノを弾きます。"
+    ],
+    "choices_ruby": [
+      "<ruby>日曜日<rt>にちようび</rt></ruby>の<ruby>午後<rt>ごご</rt></ruby>に、<ruby>公園<rt>こうえん</rt></ruby>でサッカーを<ruby>弾<rt>はじ</rt></ruby>きました。",
+      "<ruby>休<rt>やす</rt></ruby>みの<ruby>日<rt>ひ</rt></ruby>は、<ruby>友達<rt>ともだち</rt></ruby>と<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>映画<rt>えいが</rt></ruby>を<ruby>弾<rt>はじ</rt></ruby>きます。",
+      "<ruby>音楽<rt>おんがく</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>で、みんなで<ruby>日本<rt>にほん</rt></ruby>の<ruby>歌<rt>うた</rt></ruby>を<ruby>弾<rt>はじ</rt></ruby>きました。",
+      "はるみのさんは、<ruby>毎日<rt>まいにち</rt></ruby>うちでピアノを<ruby>弾<rt>はじ</rt></ruby>きます。"
+    ],
+    "answer": 3,
+    "correct_text": "はるみのさんは、毎日うちでピアノを弾きます。",
+    "meaning_en": "to play (piano, guitar, violin)",
+    "explanation": "「弾く」はピアノやギターなど指で音を出す楽器を演奏するときに使います。サッカーは「する」、映画は「見る」、歌は「歌う」が自然です。",
+    "target_word_reading": "ひく",
+    "correct_text_reading": "ひく",
+    "correct_text_ruby": "はるみのさんは、<ruby>毎日<rt>まいにち</rt></ruby>うちでピアノを<ruby>弾<rt>はじ</rt></ruby>きます。"
+  },
+  {
+    "id": 416,
+    "source": "実戦オリジナル問題",
+    "category": "語彙用法",
+    "target_word": "撮る",
+    "question": "【撮る】の 使い方が いちばん 正しい文は どれですか。",
+    "question_ruby": "【撮る】の <ruby>使い方<rt>つかいかた</rt></ruby>が いちばん <ruby>正<rt>ただ</rt></ruby>しい<ruby>文<rt>ぶん</rt></ruby>は どれですか。",
+    "choices": [
+      "図書館で面白い小説を三冊撮りました。",
+      "旅行先で、きれいな山の写真をたくさん撮りました。",
+      "今朝、駅の売店で新聞を一部撮りました。",
+      "ノートに先生の大切な話を撮っています。"
+    ],
+    "choices_ruby": [
+      "<ruby>図書館<rt>としょかん</rt></ruby>で<ruby>面白<rt>おもしろ</rt></ruby>い<ruby>小説<rt>しょうせつ</rt></ruby>を<ruby>三<rt>さん</rt></ruby><ruby>冊<rt>さつ</rt></ruby><ruby>撮<rt>と</rt></ruby>りました。",
+      "<ruby>旅行<rt>りょこう</rt></ruby><ruby>先<rt>さき</rt></ruby>で、きれいな<ruby>山<rt>やま</rt></ruby>の<ruby>写真<rt>しゃしん</rt></ruby>をたくさん<ruby>撮<rt>と</rt></ruby>りました。",
+      "<ruby>今朝<rt>けさ</rt></ruby>、<ruby>駅<rt>えき</rt></ruby>の<ruby>売店<rt>ばいてん</rt></ruby>で<ruby>新聞<rt>しんぶん</rt></ruby>を<ruby>一部<rt>いちぶ</rt></ruby><ruby>撮<rt>と</rt></ruby>りました。",
+      "ノートに<ruby>先生<rt>せんせい</rt></ruby>の<ruby>大切<rt>たいせつ</rt></ruby>な<ruby>話<rt>はなし</rt></ruby>を<ruby>撮<rt>と</rt></ruby>っています。"
+    ],
+    "answer": 1,
+    "correct_text": "旅行先で、きれいな山の写真をたくさん撮りました。",
+    "meaning_en": "to take (a photograph / video)",
+    "explanation": "「撮る」はカメラなどで写真や動画を撮影するときに使う動詞です。本は「借りる」、新聞は「買う」、メモは「書く・取る」を使います。",
+    "target_word_reading": "とる",
+    "correct_text_reading": "とる",
+    "correct_text_ruby": "<ruby>旅行<rt>りょこう</rt></ruby><ruby>先<rt>さき</rt></ruby>で、きれいな<ruby>山<rt>やま</rt></ruby>の<ruby>写真<rt>しゃしん</rt></ruby>をたくさん<ruby>撮<rt>と</rt></ruby>りました。"
+  },
+  {
+    "id": 417,
+    "source": "実戦オリジナル問題",
+    "category": "語彙用法",
+    "target_word": "呼ぶ",
+    "question": "【呼ぶ】の 使い方が いちばん 正しい文は どれですか。",
+    "question_ruby": "【呼ぶ】の <ruby>使い方<rt>つかいかた</rt></ruby>が いちばん <ruby>正<rt>ただ</rt></ruby>しい<ruby>文<rt>ぶん</rt></ruby>は どれですか。",
+    "choices": [
+      "荷物が多いので、電話でタクシーを呼びました。",
+      "スーパーで赤いりんごを三つ呼びました。",
+      "朝、学校へ行く前に自分の顔を呼びました。",
+      "静かな部屋で、日本の小説をゆっくり呼びました。"
+    ],
+    "choices_ruby": [
+      "<ruby>荷物<rt>にもつ</rt></ruby>が<ruby>多<rt>おお</rt></ruby>いので、<ruby>電話<rt>でんわ</rt></ruby>でタクシーを<ruby>呼<rt>よ</rt></ruby>びました。",
+      "スーパーで<ruby>赤<rt>あか</rt></ruby>いりんごを<ruby>三<rt>みっ</rt></ruby>つ<ruby>呼<rt>よ</rt></ruby>びました。",
+      "<ruby>朝<rt>あさ</rt></ruby>、<ruby>学校<rt>がっこう</rt></ruby>へ<ruby>行<rt>い</rt></ruby>く<ruby>前<rt>まえ</rt></ruby>に<ruby>自分<rt>じぶん</rt></ruby>の<ruby>顔<rt>かお</rt></ruby>を<ruby>呼<rt>よ</rt></ruby>びました。",
+      "<ruby>静<rt>しず</rt></ruby>かな<ruby>部屋<rt>へや</rt></ruby>で、<ruby>日本<rt>にほん</rt></ruby>の<ruby>小説<rt>しょうせつ</rt></ruby>をゆっくり<ruby>呼<rt>よ</rt></ruby>びました。"
+    ],
+    "answer": 0,
+    "correct_text": "荷物が多いので、電話でタクシーを呼びました。",
+    "meaning_en": "to call (someone / a taxi)",
+    "explanation": "「呼ぶ」は人やタクシーなどを来てもらうために声をかけたり頼んだりする動詞です。りんごは「買う」、顔は「洗う」、小説は「読む」を使います。",
+    "target_word_reading": "よぶ",
+    "correct_text_reading": "よぶ",
+    "correct_text_ruby": "<ruby>荷物<rt>にもつ</rt></ruby>が<ruby>多<rt>おお</rt></ruby>いので、<ruby>電話<rt>でんわ</rt></ruby>でタクシーを<ruby>呼<rt>よ</rt></ruby>びました。"
+  },
+  {
+    "id": 418,
+    "source": "実戦オリジナル問題",
+    "category": "語彙用法",
+    "target_word": "降りる",
+    "question": "【降りる】の 使い方が いちばん 正しい文は どれですか。",
+    "question_ruby": "【降りる】の <ruby>使い方<rt>つかいかた</rt></ruby>が いちばん <ruby>正<rt>ただ</rt></ruby>しい<ruby>文<rt>ぶん</rt></ruby>は どれですか。",
+    "choices": [
+      "今朝から空から冷たい雨が降りています。",
+      "朝ごはんのあとで、おいしい紅茶を降りました。",
+      "図書館へ行くために、次のバス停でバスを降ります。",
+      "友達の家に入るとき、玄関で靴を降ります。"
+    ],
+    "choices_ruby": [
+      "<ruby>今朝<rt>けさ</rt></ruby>から<ruby>空<rt>そら</rt></ruby>から<ruby>冷<rt>つめ</rt></ruby>たい<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>りています。",
+      "<ruby>朝<rt>あさ</rt></ruby>ごはんのあとで、おいしい<ruby>紅茶<rt>こうちゃ</rt></ruby>を<ruby>降<rt>お</rt></ruby>りました。",
+      "<ruby>図書館<rt>としょかん</rt></ruby>へ<ruby>行<rt>い</rt></ruby>くために、<ruby>次<rt>つぎ</rt></ruby>のバス<ruby>停<rt>てい</rt></ruby>でバスを<ruby>降<rt>お</rt></ruby>ります。",
+      "<ruby>友達<rt>ともだち</rt></ruby>の<ruby>家<rt>いえ</rt></ruby>に<ruby>入<rt>はい</rt></ruby>るとき、<ruby>玄関<rt>げんかん</rt></ruby>で<ruby>靴<rt>くつ</rt></ruby>を<ruby>降<rt>お</rt></ruby>ります。"
+    ],
+    "answer": 2,
+    "correct_text": "図書館へ行くために、次のバス停でバスを降ります。",
+    "meaning_en": "to get off (a bus/train), go down",
+    "explanation": "「降りる（おりる）」はバスや電車から出るときに「〜を降りる」と使います。雨は「降る（ふる）」、紅茶は「飲む」、靴は「脱ぐ」が自然です。",
+    "target_word_reading": "おりる",
+    "correct_text_reading": "おりる",
+    "correct_text_ruby": "<ruby>図書館<rt>としょかん</rt></ruby>へ<ruby>行<rt>い</rt></ruby>くために、<ruby>次<rt>つぎ</rt></ruby>のバス<ruby>停<rt>てい</rt></ruby>でバスを<ruby>降<rt>お</rt></ruby>ります。"
+  },
+  {
+    "id": 419,
+    "source": "実戦オリジナル問題",
+    "category": "語彙用法",
+    "target_word": "冷たい",
+    "question": "【冷たい】の 使い方が いちばん 正しい文は どれですか。",
+    "question_ruby": "【冷たい】の <ruby>使い方<rt>つかいかた</rt></ruby>が いちばん <ruby>正<rt>ただ</rt></ruby>しい<ruby>文<rt>ぶん</rt></ruby>は どれですか。",
+    "choices": [
+      "冬は外がとても冷たいので、厚いコートを着ます。",
+      "冬は暖房をつけないと、この部屋はとても冷たいです。",
+      "きのうより今日のほうが冷たい天気になりました。",
+      "夏は冷蔵庫から出した冷たい麦茶がおいしいです。"
+    ],
+    "choices_ruby": [
+      "<ruby>冬<rt>ふゆ</rt></ruby>は<ruby>外<rt>そと</rt></ruby>がとても<ruby>冷<rt>つめ</rt></ruby>たいので、<ruby>厚<rt>あつ</rt></ruby>いコートを<ruby>着<rt>き</rt></ruby>ます。",
+      "<ruby>冬<rt>ふゆ</rt></ruby>は<ruby>暖房<rt>だんぼう</rt></ruby>をつけないと、この<ruby>部屋<rt>へや</rt></ruby>はとても<ruby>冷<rt>つめ</rt></ruby>たいです。",
+      "きのうより<ruby>今日<rt>きょう</rt></ruby>のほうが<ruby>冷<rt>つめ</rt></ruby>たい<ruby>天気<rt>てんき</rt></ruby>になりました。",
+      "<ruby>夏<rt>なつ</rt></ruby>は<ruby>冷蔵庫<rt>れいぞうこ</rt></ruby>から<ruby>出<rt>だ</rt></ruby>した<ruby>冷<rt>つめ</rt></ruby>たい<ruby>麦茶<rt>むぎちゃ</rt></ruby>がおいしいです。"
+    ],
+    "answer": 3,
+    "correct_text": "夏は冷蔵庫から出した冷たい麦茶がおいしいです。",
+    "meaning_en": "cold (to the touch / drinks, things)",
+    "explanation": "「冷たい」は飲み物や手など触って感じる冷たさに使います。冬の外気や部屋の気温、天気を表すときは「寒い」を使うのが正しいです。",
+    "target_word_reading": "つめたい",
+    "correct_text_reading": "つめたい",
+    "correct_text_ruby": "<ruby>夏<rt>なつ</rt></ruby>は<ruby>冷蔵庫<rt>れいぞうこ</rt></ruby>から<ruby>出<rt>だ</rt></ruby>した<ruby>冷<rt>つめ</rt></ruby>たい<ruby>麦茶<rt>むぎちゃ</rt></ruby>がおいしいです。"
+  },
+  {
+    "id": 420,
+    "source": "実戦オリジナル問題",
+    "category": "語彙用法",
+    "target_word": "あまり",
+    "question": "【あまり】の 使い方が いちばん 正しい文は どれですか。",
+    "question_ruby": "【あまり】の <ruby>使い方<rt>つかいかた</rt></ruby>が いちばん <ruby>正<rt>ただ</rt></ruby>しい<ruby>文<rt>ぶん</rt></ruby>は どれですか。",
+    "choices": [
+      "私は辛い料理があまり食べられません。",
+      "この店は駅から近くて、あまり便利です。",
+      "高橋さんは日本語があまり上手です。",
+      "きのうの映画は、あまり面白かったです。"
+    ],
+    "choices_ruby": [
+      "<ruby>私<rt>わたし</rt></ruby>は<ruby>辛<rt>つら</rt></ruby>い<ruby>料理<rt>りょうり</rt></ruby>があまり<ruby>食<rt>た</rt></ruby>べられません。",
+      "この<ruby>店<rt>みせ</rt></ruby>は<ruby>駅<rt>えき</rt></ruby>から<ruby>近<rt>ちか</rt></ruby>くて、あまり<ruby>便利<rt>べんり</rt></ruby>です。",
+      "<ruby>高橋<rt>たかはし</rt></ruby>さんは<ruby>日本語<rt>にほんご</rt></ruby>があまり<ruby>上手<rt>じょうず</rt></ruby>です。",
+      "きのうの<ruby>映画<rt>えいが</rt></ruby>は、あまり<ruby>面白<rt>おもしろ</rt></ruby>かったです。"
+    ],
+    "answer": 0,
+    "correct_text": "私は辛い料理があまり食べられません。",
+    "meaning_en": "not very, not much (used with negative)",
+    "explanation": "「あまり」は「〜ません」「〜ない」などの否定の表現と一緒に使います。肯定文で程度が高いことを表すときは「とても」を使います。",
+    "target_word_reading": "あまり",
+    "correct_text_reading": "あまり",
+    "correct_text_ruby": "<ruby>私<rt>わたし</rt></ruby>は<ruby>辛<rt>つら</rt></ruby>い<ruby>料理<rt>りょうり</rt></ruby>があまり<ruby>食<rt>た</rt></ruby>べられません。"
+  },
+  {
+    "id": 421,
+    "source": "実戦オリジナル問題",
+    "category": "語彙用法",
+    "target_word": "ゆっくり",
+    "question": "【ゆっくり】の 使い方が いちばん 正しい文は どれですか。",
+    "question_ruby": "【ゆっくり】の <ruby>使い方<rt>つかいかた</rt></ruby>が いちばん <ruby>正<rt>ただ</rt></ruby>しい<ruby>文<rt>ぶん</rt></ruby>は どれですか。",
+    "choices": [
+      "電車に遅れそうなので、駅までゆっくり走りました。",
+      "この図書館の本は、どれもとてもゆっくりです。",
+      "明日のテストは、ゆっくり午前九時に始まります。",
+      "休みの日は、家で温かいお茶を飲んでゆっくり休みます。"
+    ],
+    "choices_ruby": [
+      "<ruby>電車<rt>でんしゃ</rt></ruby>に<ruby>遅<rt>おく</rt></ruby>れそうなので、<ruby>駅<rt>えき</rt></ruby>までゆっくり<ruby>走<rt>はし</rt></ruby>りました。",
+      "この<ruby>図書館<rt>としょかん</rt></ruby>の<ruby>本<rt>ほん</rt></ruby>は、どれもとてもゆっくりです。",
+      "<ruby>明日<rt>あした</rt></ruby>のテストは、ゆっくり<ruby>午前<rt>ごぜん</rt></ruby><ruby>九<rt>きゅう</rt></ruby><ruby>時<rt>じ</rt></ruby>に<ruby>始<rt>はじ</rt></ruby>まります。",
+      "<ruby>休<rt>やす</rt></ruby>みの<ruby>日<rt>ひ</rt></ruby>は、<ruby>家<rt>いえ</rt></ruby>で<ruby>温<rt>あたた</rt></ruby>かいお<ruby>茶<rt>ちゃ</rt></ruby>を<ruby>飲<rt>の</rt></ruby>んでゆっくり<ruby>休<rt>やす</rt></ruby>みます。"
+    ],
+    "answer": 3,
+    "correct_text": "休みの日は、家で温かいお茶を飲んでゆっくり休みます。",
+    "meaning_en": "slowly, leisurely, without rushing",
+    "explanation": "「ゆっくり」は急がずに落ち着いた様子を表す副詞で、「ゆっくり休む・話す」と使います。遅れそうな場面や時刻、本の性質には合いません。",
+    "target_word_reading": "ゆっくり",
+    "correct_text_reading": "ゆっくり",
+    "correct_text_ruby": "<ruby>休<rt>やす</rt></ruby>みの<ruby>日<rt>ひ</rt></ruby>は、<ruby>家<rt>いえ</rt></ruby>で<ruby>温<rt>あたた</rt></ruby>かいお<ruby>茶<rt>ちゃ</rt></ruby>を<ruby>飲<rt>の</rt></ruby>んでゆっくり<ruby>休<rt>やす</rt></ruby>みます。"
   }
 ];
-

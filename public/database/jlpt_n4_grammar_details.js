@@ -1,7 +1,7 @@
-// JLPT N4 Grammar Textbook Details (hand-authored, ruby verified)
+// JLPT N4 Complete Master Grammar Details (All 130 Items)
 window.JLPT_N4_GRAMMAR_DETAILS = {
   "1": {
-    "formula": "<strong><ruby>動詞<rt>どうし</rt></ruby>ない<ruby>形<rt>けい</rt></ruby></strong>（い → <strong>ければならない</strong>）<br><ruby>丁寧<rt>ていねい</rt></ruby><ruby>形<rt>がた</rt></ruby>：<strong>〜なければなりません</strong><br>※「する」→ しなければならない ／ 「<ruby>来<rt>く</rt></ruby>る」→ <ruby>来<rt>こ</rt></ruby>なければならない",
+    "formula": "<strong><ruby>動詞<rt>どうし</rt></ruby>ない<ruby>形<rt>けい</rt></ruby></strong>（い → <strong>ければならない</strong>）<br><ruby>丁寧<rt>ていねい</rt></ruby><ruby>形<rt>けい</rt></ruby>：<strong>〜なければなりません</strong><br>※「する」→ しなければならない ／ 「<ruby>来<rt>く</rt></ruby>る」→ <ruby>来<rt>こ</rt></ruby>なければならない",
     "notes_ja": "<ruby>動詞<rt>どうし</rt></ruby>の「ない<ruby>形<rt>けい</rt></ruby>」の<ruby>最後<rt>さいご</rt></ruby>の「い」を<ruby>取<rt>と</rt></ruby>って、「ければならない（<ruby>丁寧<rt>ていねい</rt></ruby>：ければなりません）」を<ruby>付<rt>つ</rt></ruby>けます。『〜しないといけない』『<ruby>義務<rt>ぎむ</rt></ruby>や<ruby>必要<rt>ひつよう</rt></ruby>があって、ぜひそうする』という<ruby>意味<rt>いみ</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>します。<br><ruby>例<rt>れい</rt></ruby>：<ruby>毎日<rt>まいにち</rt></ruby><ruby>薬<rt>くすり</rt></ruby>を<strong><ruby>飲<rt>の</rt></ruby>まなければなりません</strong>。<br><ruby>会話<rt>かいわ</rt></ruby>では「〜なきゃ（いけない）」「〜ないと」のように<ruby>短<rt>みじか</rt></ruby>く<ruby>言<rt>い</rt></ruby>うことも<ruby>多<rt>おお</rt></ruby>いですが、きちんとした<ruby>会話<rt>かいわ</rt></ruby>や<ruby>文章<rt>ぶんしょう</rt></ruby>では「〜なければなりません」を<ruby>使<rt>つか</rt></ruby>います。",
     "notes_en": "Drop the final い of a verb's ない-form and add ければならない (polite: ければなりません) to express obligation or necessity ('must / have to'). In casual speech it often contracts to 〜なきゃ or 〜ないと, while 〜なければなりません is standard in polite speech and writing.",
     "nuance_ja": "<ruby>規則<rt>きそく</rt></ruby>・<ruby>法律<rt>ほうりつ</rt></ruby>・<ruby>約束<rt>やくそく</rt></ruby>・<ruby>仕事<rt>しごと</rt></ruby>や<ruby>学校<rt>がっこう</rt></ruby>の<ruby>義務<rt>ぎむ</rt></ruby>など、『<ruby>自分<rt>じぶん</rt></ruby>の<ruby>気持<rt>きも</rt></ruby>ちに<ruby>関係<rt>かんけい</rt></ruby>なく、やらなければならないこと』によく<ruby>使<rt>つか</rt></ruby>います。「なくてはならない」とほぼ<ruby>同<rt>おな</rt></ruby>じ<ruby>意味<rt>いみ</rt></ruby>ですが、「なければならない」のほうが<ruby>少<rt>すこ</rt></ruby>し<ruby>硬<rt>かた</rt></ruby>く、<ruby>書<rt>か</rt></ruby>き<ruby>言葉<rt>ことば</rt></ruby>や<ruby>公的<rt>こうてき</rt></ruby>な<ruby>場面<rt>ばめん</rt></ruby>でもよく<ruby>使<rt>つか</rt></ruby>われます。<ruby>否定<rt>ひてい</rt></ruby>の「〜なくてもいい（する<ruby>必要<rt>ひつよう</rt></ruby>がない）」とセットで<ruby>覚<rt>おぼ</rt></ruby>えましょう。",
@@ -62,7 +62,7 @@ window.JLPT_N4_GRAMMAR_DETAILS = {
     ]
   },
   "2": {
-    "formula": "<strong><ruby>動詞<rt>どうし</rt></ruby>ない<ruby>形<rt>けい</rt></ruby></strong>（い → <strong>くてはならない</strong>）<br><ruby>丁寧<rt>ていねい</rt></ruby><ruby>形<rt>がた</rt></ruby>：<strong>〜なくてはなりません</strong> ／ <strong>〜なくてはいけません</strong><br><ruby>会話<rt>かいわ</rt></ruby>の<ruby>短縮<rt>たんしゅく</rt></ruby><ruby>形<rt>がた</rt></ruby>：<strong>〜なくちゃ（いけない）</strong>",
+    "formula": "<strong><ruby>動詞<rt>どうし</rt></ruby>ない<ruby>形<rt>けい</rt></ruby></strong>（い → <strong>くてはならない</strong>）<br><ruby>丁寧<rt>ていねい</rt></ruby><ruby>形<rt>けい</rt></ruby>：<strong>〜なくてはなりません</strong> ／ <strong>〜なくてはいけません</strong><br><ruby>会話<rt>かいわ</rt></ruby>の<ruby>短縮<rt>たんしゅく</rt></ruby><ruby>形<rt>がた</rt></ruby>：<strong>〜なくちゃ（いけない）</strong>",
     "notes_ja": "<ruby>動詞<rt>どうし</rt></ruby>の「ない<ruby>形<rt>けい</rt></ruby>」の<ruby>最後<rt>さいご</rt></ruby>の「い」を「くてはならない（<ruby>丁寧<rt>ていねい</rt></ruby>：くてはなりません）」に<ruby>変<rt>か</rt></ruby>えます。『〜しないと<ruby>困<rt>こま</rt></ruby>る・〜する<ruby>必要<rt>ひつよう</rt></ruby>がある』という<ruby>義務<rt>ぎむ</rt></ruby>や<ruby>必要<rt>ひつよう</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>します。<br><ruby>例<rt>れい</rt></ruby>：もう8<ruby>時<rt>じ</rt></ruby>だから、<strong><ruby>行<rt>い</rt></ruby>かなくてはなりません</strong>。<br><ruby>日常<rt>にちじょう</rt></ruby><ruby>会話<rt>かいわ</rt></ruby>では「〜なくてはいけません」や、さらにくだけた「〜なくちゃ」の<ruby>形<rt>かたち</rt></ruby>もよく<ruby>使<rt>つか</rt></ruby>われます。",
     "notes_en": "Replace the final い of a verb's ない-form with くてはならない (polite: くてはなりません) to express necessity or obligation ('must / have to'). In everyday conversation, 〜なくてはいけません and the casual contraction 〜なくちゃ are very common.",
     "nuance_ja": "「〜なければならない」と<ruby>意味<rt>いみ</rt></ruby>は<ruby>同<rt>おな</rt></ruby>じですが、「〜なくてはならない」は『そうしないと<ruby>良<rt>よ</rt></ruby>くない<ruby>結果<rt>けっか</rt></ruby>になる』という<ruby>気持<rt>きも</rt></ruby>ちが<ruby>少<rt>すこ</rt></ruby>し<ruby>強<rt>つよ</rt></ruby>く、<ruby>日常<rt>にちじょう</rt></ruby>の<ruby>生活<rt>せいかつ</rt></ruby><ruby>習慣<rt>しゅうかん</rt></ruby>や<ruby>身近<rt>みぢか</rt></ruby>な<ruby>予定<rt>よてい</rt></ruby>について<ruby>話<rt>はな</rt></ruby>すときによく<ruby>使<rt>つか</rt></ruby>われます。<ruby>短縮<rt>たんしゅく</rt></ruby><ruby>形<rt>がた</rt></ruby>は「なくては → なくちゃ」「なければ → なきゃ」と<ruby>対応<rt>たいおう</rt></ruby>しています。",
@@ -118,7 +118,7 @@ window.JLPT_N4_GRAMMAR_DETAILS = {
         "badge_type": "both",
         "nuance_ja": "「なくてはならない」とほぼ<ruby>同<rt>おな</rt></ruby>じですが、より<ruby>硬<rt>かた</rt></ruby>い<ruby>文章<rt>ぶんしょう</rt></ruby>にも<ruby>広<rt>ひろ</rt></ruby>く<ruby>使<rt>つか</rt></ruby>われます。",
         "nuance_en": "Nearly identical, used even more widely in formal writing.",
-        "example": "<ruby>規則<rt>きそく</rt></ruby>を<ruby>守<rt>まも</rt></ruby>らなければならない。"
+        "example": "<ruby>図書館<rt>としょかん</rt></ruby>の<ruby>決<rt>き</rt></ruby>まりを<ruby>守<rt>まも</rt></ruby>らなければならない。"
       }
     ]
   },
@@ -187,7 +187,7 @@ window.JLPT_N4_GRAMMAR_DETAILS = {
     "formula": "<strong><ruby>動詞<rt>どうし</rt></ruby>た<ruby>形<rt>けい</rt></ruby></strong> ＋ <strong>ことがある／ことがあります</strong><br><ruby>否定<rt>ひてい</rt></ruby>（<ruby>一度<rt>いちど</rt></ruby>もない）：<strong>〜たことがない／〜たことがありません</strong>",
     "notes_ja": "<ruby>動詞<rt>どうし</rt></ruby>の「た<ruby>形<rt>けい</rt></ruby>」に「ことがある（<ruby>丁寧<rt>ていねい</rt></ruby>：ことがあります）」を<ruby>付<rt>つ</rt></ruby>けると、これまでにその<ruby>経験<rt>けいけん</rt></ruby>があること（『〜した<ruby>経験<rt>けいけん</rt></ruby>がある』）を<ruby>表<rt>あらわ</rt></ruby>します。<br><ruby>例<rt>れい</rt></ruby>：<ruby>私<rt>わたし</rt></ruby>は<ruby>北海道<rt>ほっかいどう</rt></ruby>へ<strong><ruby>行<rt>い</rt></ruby>ったことがあります</strong>。<br><ruby>一度<rt>いちど</rt></ruby>も<ruby>経験<rt>けいけん</rt></ruby>がないときは「〜たことがありません」と<ruby>言<rt>い</rt></ruby>います。「<ruby>一度<rt>いちど</rt></ruby>も〜たことがありません」「<ruby>何回<rt>なんかい</rt></ruby>か〜たことがあります」のような<ruby>言葉<rt>ことば</rt></ruby>とよく<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>使<rt>つか</rt></ruby>います。",
     "notes_en": "Attach ことがある / ことがあります to the た-form of a verb to talk about past life experience ('have done ~ before'). The negative is 〜たことがない / ありません ('have never done ~'), often paired with 一度も ('not even once').",
-    "nuance_ja": "<ruby>過去<rt>かこ</rt></ruby>の『<ruby>経験<rt>けいけん</rt></ruby>』を<ruby>話<rt>はな</rt></ruby>す<ruby>表現<rt>ひょうげん</rt></ruby>なので、「<ruby>昨日<rt>きのう</rt></ruby>」「<ruby>先週<rt>せんしゅう</rt></ruby>」のような<ruby>近<rt>ちか</rt></ruby>い<ruby>過去<rt>かこ</rt></ruby>の<ruby>特定<rt>とくてい</rt></ruby>の<ruby>時点<rt>じてん</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す<ruby>言葉<rt>ことば</rt></ruby>とは<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>使<rt>つか</rt></ruby>いません。<ruby>昨日<rt>きのう</rt></ruby>の<ruby>出来事<rt>できごと</rt></ruby>を<ruby>言<rt>い</rt></ruby>うときは、<ruby>普通<rt>ふつう</rt></ruby>の<ruby>過去<rt>かこ</rt></ruby><ruby>形<rt>がた</rt></ruby>「<ruby>昨日<rt>きのう</rt></ruby>、<ruby>映画<rt>えいが</rt></ruby>を<ruby>見<rt>み</rt></ruby>ました」を<ruby>使<rt>つか</rt></ruby>います。",
+    "nuance_ja": "<ruby>過去<rt>かこ</rt></ruby>の『<ruby>経験<rt>けいけん</rt></ruby>』を<ruby>話<rt>はな</rt></ruby>す<ruby>表現<rt>ひょうげん</rt></ruby>なので、「<ruby>昨日<rt>きのう</rt></ruby>」「<ruby>先週<rt>せんしゅう</rt></ruby>」のような<ruby>近<rt>ちか</rt></ruby>い<ruby>過去<rt>かこ</rt></ruby>の<ruby>特定<rt>とくてい</rt></ruby>の<ruby>時点<rt>じてん</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す<ruby>言葉<rt>ことば</rt></ruby>とは<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>使<rt>つか</rt></ruby>いません。<ruby>昨日<rt>きのう</rt></ruby>の<ruby>出来事<rt>できごと</rt></ruby>を<ruby>言<rt>い</rt></ruby>うときは、<ruby>普通<rt>ふつう</rt></ruby>の<ruby>過去<rt>かこ</rt></ruby><ruby>形<rt>けい</rt></ruby>「<ruby>昨日<rt>きのう</rt></ruby>、<ruby>映画<rt>えいが</rt></ruby>を<ruby>見<rt>み</rt></ruby>ました」を<ruby>使<rt>つか</rt></ruby>います。",
     "nuance_en": "Because it expresses general life experience up to now, it is NOT used with specific recent time words like 昨日 ('yesterday') or 先週 ('last week'). For a single recent event, use the simple past (昨日、映画を見ました).",
     "trap_ja": "①「<ruby>昨日<rt>きのう</rt></ruby>〜たことがある」「<ruby>今朝<rt>けさ</rt></ruby>〜たことがある」とは<ruby>言<rt>い</rt></ruby>いません。×<ruby>昨日<rt>きのう</rt></ruby>お<ruby>寿司<rt>すし</rt></ruby>を<ruby>食<rt>た</rt></ruby>べたことがあります → ○<ruby>昨日<rt>きのう</rt></ruby>お<ruby>寿司<rt>すし</rt></ruby>を<ruby>食<rt>た</rt></ruby>べました<br>②<ruby>辞書<rt>じしょ</rt></ruby><ruby>形<rt>けい</rt></ruby>に「ことがある」を<ruby>付<rt>つ</rt></ruby>けると『<ruby>時々<rt>ときどき</rt></ruby>〜する（<ruby>現在<rt>げんざい</rt></ruby>の<ruby>習慣<rt>しゅうかん</rt></ruby>・たまにあること）』という<ruby>別<rt>べつ</rt></ruby>の<ruby>意味<rt>いみ</rt></ruby>になります。<ruby>経験<rt>けいけん</rt></ruby>は<ruby>必<rt>かなら</rt></ruby>ず「た<ruby>形<rt>けい</rt></ruby>」を<ruby>使<rt>つか</rt></ruby>います。<br>③<ruby>否定<rt>ひてい</rt></ruby>は「〜なかったことがある」ではなく「〜たことがない」が<ruby>基本<rt>きほん</rt></ruby>です。",
     "trap_en": "① Don't pair it with specific recent times like 昨日 or 今朝: ×昨日お寿司を食べたことがあります → ○昨日お寿司を食べました. ② Verb dictionary form + ことがある means 'sometimes happens to do'; experience MUST use the た-form. ③ To say 'have never done', use 〜たことがない (not ×〜なかったことがある).",
@@ -675,7 +675,7 @@ window.JLPT_N4_GRAMMAR_DETAILS = {
     "formula": "<strong><ruby>動詞<rt>どうし</rt></ruby><ruby>辞書<rt>じしょ</rt></ruby><ruby>形<rt>けい</rt></ruby>（<ruby>特<rt>とく</rt></ruby>に<ruby>可能<rt>かのう</rt></ruby><ruby>形<rt>けい</rt></ruby>）</strong> ＋ <strong>ようになる／ようになりました</strong><br><strong><ruby>動詞<rt>どうし</rt></ruby>ない<ruby>形<rt>けい</rt></ruby></strong> ＋ <strong>ようになる／ようになりました</strong>",
     "notes_ja": "<ruby>時間<rt>じかん</rt></ruby>がたって、<strong>『<ruby>前<rt>まえ</rt></ruby>は〜ではなかったが、<ruby>今<rt>いま</rt></ruby>は〜の<ruby>状態<rt>じょうたい</rt></ruby>に<ruby>変<rt>か</rt></ruby>わった』</strong>という<ruby>変化<rt>へんか</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>します。<br>①<strong><ruby>能力<rt>のうりょく</rt></ruby>の<ruby>変化<rt>へんか</rt></ruby>（<ruby>可能<rt>かのう</rt></ruby><ruby>形<rt>けい</rt></ruby>＋ようになる）</strong>：<ruby>前<rt>まえ</rt></ruby>はできなかったことができるようになった。<br><ruby>例<rt>れい</rt></ruby>：やっと<ruby>自転車<rt>じてんしゃ</rt></ruby>に<strong><ruby>乗<rt>の</rt></ruby>れるようになりました</strong>。<br>②<strong><ruby>習慣<rt>しゅうかん</rt></ruby>の<ruby>変化<rt>へんか</rt></ruby>（<ruby>辞書<rt>じしょ</rt></ruby><ruby>形<rt>けい</rt></ruby>／ない<ruby>形<rt>けい</rt></ruby>＋ようになる）</strong>：<ruby>前<rt>まえ</rt></ruby>はしなかったことをするようになった（または、しなくなった）。<br><ruby>例<rt>れい</rt></ruby>：<ruby>日本<rt>にほん</rt></ruby>に<ruby>来<rt>き</rt></ruby>てから、<ruby>納豆<rt>なっとう</rt></ruby>を<strong><ruby>食<rt>た</rt></ruby>べるようになりました</strong>。",
     "notes_en": "Attach ようになる to a verb's dictionary form (especially a potential verb) or ない-form to express a change over time: (1) Change in ability: 'became able to ~' (自転車に乗れるようになりました). (2) Change in habit: 'came to do / stopped doing ~' (納豆を食べるようになりました / 食べなくなりました).",
-    "nuance_ja": "<ruby>練習<rt>れんしゅう</rt></ruby>や<ruby>時間<rt>じかん</rt></ruby>の<ruby>経過<rt>けいか</rt></ruby>によって『だんだん<ruby>状態<rt>じょうたい</rt></ruby>が<ruby>変<rt>か</rt></ruby>わった』ときに<ruby>使<rt>つか</rt></ruby>います。<ruby>変化<rt>へんか</rt></ruby>がすでに<ruby>完了<rt>かんりょう</rt></ruby>して<ruby>今<rt>いま</rt></ruby>の<ruby>状態<rt>じょうたい</rt></ruby>になっていることを<ruby>言<rt>い</rt></ruby>うため、<ruby>文末<rt>ぶんまつ</rt></ruby>は<ruby>過去<rt>かこ</rt></ruby><ruby>形<rt>がた</rt></ruby>の<strong>「〜ようになりました」</strong>になることがとても<ruby>多<rt>おお</rt></ruby>いです。なお、「〜ないようになる」は「〜なくなる（<ruby>例<rt>れい</rt></ruby>：<ruby>痛<rt>いた</rt></ruby>くなくなった／<ruby>行<rt>い</rt></ruby>かなくなった）」と<ruby>言<rt>い</rt></ruby>うことも<ruby>多<rt>おお</rt></ruby>いです。",
+    "nuance_ja": "<ruby>練習<rt>れんしゅう</rt></ruby>や<ruby>時間<rt>じかん</rt></ruby>の<ruby>経過<rt>けいか</rt></ruby>によって『だんだん<ruby>状態<rt>じょうたい</rt></ruby>が<ruby>変<rt>か</rt></ruby>わった』ときに<ruby>使<rt>つか</rt></ruby>います。<ruby>変化<rt>へんか</rt></ruby>がすでに<ruby>完了<rt>かんりょう</rt></ruby>して<ruby>今<rt>いま</rt></ruby>の<ruby>状態<rt>じょうたい</rt></ruby>になっていることを<ruby>言<rt>い</rt></ruby>うため、<ruby>文末<rt>ぶんまつ</rt></ruby>は<ruby>過去<rt>かこ</rt></ruby><ruby>形<rt>けい</rt></ruby>の<strong>「〜ようになりました」</strong>になることがとても<ruby>多<rt>おお</rt></ruby>いです。なお、「〜ないようになる」は「〜なくなる（<ruby>例<rt>れい</rt></ruby>：<ruby>痛<rt>いた</rt></ruby>くなくなった／<ruby>行<rt>い</rt></ruby>かなくなった）」と<ruby>言<rt>い</rt></ruby>うことも<ruby>多<rt>おお</rt></ruby>いです。",
     "nuance_en": "Usually appears in the past tense 〜ようになりました because the change has already taken place and resulted in the current state. Note that 〜ないようになる is also frequently shortened to 〜なくなる (行かなくなった).",
     "trap_ja": "①イ<ruby>形容詞<rt>けいようし</rt></ruby>やナ<ruby>形容詞<rt>けいようし</rt></ruby>・<ruby>名詞<rt>めいし</rt></ruby>の<ruby>変化<rt>へんか</rt></ruby>には「〜ようになる」は<ruby>使<rt>つか</rt></ruby>いません。そのまま「〜くなる／〜になる」を<ruby>使<rt>つか</rt></ruby>います。×<ruby>高<rt>たか</rt></ruby>くなるようになる → ○<ruby>高<rt>たか</rt></ruby>くなる<br>②<ruby>自分<rt>じぶん</rt></ruby>の<ruby>意志<rt>いし</rt></ruby>で<ruby>努力<rt>どりょく</rt></ruby>することは「〜ようにする」、<ruby>状態<rt>じょうたい</rt></ruby>の<ruby>変化<rt>へんか</rt></ruby>は「〜ようになる」です。<br>③ます<ruby>形<rt>けい</rt></ruby>やて<ruby>形<rt>けい</rt></ruby>には<ruby>付<rt>つ</rt></ruby>きません。×<ruby>話<rt>はな</rt></ruby>せますようになった → ○<ruby>話<rt>はな</rt></ruby>せるようになった",
     "trap_en": "① For adjectives and nouns, use 〜くなる / 〜になる directly, NOT ようになる (○暖かくなった, ×暖かいようになった). ② 〜ようにする = conscious effort; 〜ようになる = change in state/ability. ③ Attach to the plain dictionary/potential form, not ます-form.",
@@ -916,7 +916,7 @@ window.JLPT_N4_GRAMMAR_DETAILS = {
     ]
   },
   "16": {
-    "formula": "<strong><ruby>動詞<rt>どうし</rt></ruby>て<ruby>形<rt>けい</rt></ruby></strong> ＋ <strong>しまう／しまいます／しまった／しまいました</strong><br><ruby>会話<rt>かいわ</rt></ruby>の<ruby>短縮<rt>たんしゅく</rt></ruby><ruby>形<rt>がた</rt></ruby>：<strong>〜てしまう → 〜ちゃう</strong> ／ <strong>〜でしまう → 〜じゃう</strong><br>（<ruby>過去<rt>かこ</rt></ruby><ruby>形<rt>がた</rt></ruby>：<strong>〜ちゃった ／ 〜じゃった</strong>）",
+    "formula": "<strong><ruby>動詞<rt>どうし</rt></ruby>て<ruby>形<rt>けい</rt></ruby></strong> ＋ <strong>しまう／しまいます／しまった／しまいました</strong><br><ruby>会話<rt>かいわ</rt></ruby>の<ruby>短縮<rt>たんしゅく</rt></ruby><ruby>形<rt>がた</rt></ruby>：<strong>〜てしまう → 〜ちゃう</strong> ／ <strong>〜でしまう → 〜じゃう</strong><br>（<ruby>過去<rt>かこ</rt></ruby><ruby>形<rt>けい</rt></ruby>：<strong>〜ちゃった ／ 〜じゃった</strong>）",
     "notes_ja": "<ruby>動詞<rt>どうし</rt></ruby>の「て<ruby>形<rt>けい</rt></ruby>」に「しまう」を<ruby>付<rt>つ</rt></ruby>けます。<ruby>大<rt>おお</rt></ruby>きく2つの<ruby>意味<rt>いみ</rt></ruby>があります。<br>①<strong><ruby>完了<rt>かんりょう</rt></ruby>（<ruby>全部<rt>ぜんぶ</rt></ruby>〜し<ruby>終<rt>お</rt></ruby>わる）</strong>：<ruby>最初<rt>さいしょ</rt></ruby>から<ruby>最後<rt>さいご</rt></ruby>まで<ruby>完全<rt>かんぜん</rt></ruby>にやり<ruby>終<rt>お</rt></ruby>えること。<br><ruby>例<rt>れい</rt></ruby>：この<ruby>本<rt>ほん</rt></ruby>は<ruby>面白<rt>おもしろ</rt></ruby>かったので、<ruby>一日<rt>いちにち</rt></ruby>で<ruby>全部<rt>ぜんぶ</rt></ruby><strong><ruby>読<rt>よ</rt></ruby>んでしまいました</strong>。<br>②<strong><ruby>後悔<rt>こうかい</rt></ruby>・<ruby>失敗<rt>しっぱい</rt></ruby>・<ruby>残念<rt>ざんねん</rt></ruby>（うっかり〜した）</strong>：したくなかったのに<ruby>起<rt>お</rt></ruby>こってしまったこと。<br><ruby>例<rt>れい</rt></ruby>：<ruby>電車<rt>でんしゃ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>に<ruby>傘<rt>かさ</rt></ruby>を<strong><ruby>忘<rt>わす</rt></ruby>れてしまいました</strong>。",
     "notes_en": "Attach しまう to the て-form of a verb. It has two main meanings: (1) Complete action ('finish doing ~ completely': 一日で全部読んでしまいました), and (2) Regret or unintended action ('accidentally / regrettably did ~': 傘を忘れてしまいました). In casual speech, 〜てしまう contracts to 〜ちゃう and 〜でしまう contracts to 〜じゃう.",
     "nuance_ja": "<ruby>試験<rt>しけん</rt></ruby>や<ruby>日常<rt>にちじょう</rt></ruby><ruby>会話<rt>かいわ</rt></ruby>で<ruby>特<rt>とく</rt></ruby>に<ruby>多<rt>おお</rt></ruby>いのは②の『あ、やっちゃった！（<ruby>失敗<rt>しっぱい</rt></ruby>・<ruby>残念<rt>ざんねん</rt></ruby>・<ruby>後悔<rt>こうかい</rt></ruby>）』のニュアンスです。<ruby>友達<rt>ともだち</rt></ruby>との<ruby>会話<rt>かいわ</rt></ruby>では「<ruby>忘<rt>わす</rt></ruby>れちゃった」「<ruby>飲<rt>の</rt></ruby>んじゃった」「<ruby>食<rt>た</rt></ruby>べちゃおう」のように<ruby>短縮<rt>たんしゅく</rt></ruby><ruby>形<rt>がた</rt></ruby>（ちゃう／じゃう）が<ruby>非常<rt>ひじょう</rt></ruby>によく<ruby>使<rt>つか</rt></ruby>われます。「しまう」は<ruby>五<rt>ご</rt></ruby><ruby>段<rt>だん</rt></ruby><ruby>動詞<rt>どうし</rt></ruby>（う<ruby>動詞<rt>どうし</rt></ruby>）なので、ない<ruby>形<rt>けい</rt></ruby>は「しまわない」です。",
@@ -978,7 +978,7 @@ window.JLPT_N4_GRAMMAR_DETAILS = {
   },
   "17": {
     "formula": "<strong><ruby>動詞<rt>どうし</rt></ruby>て<ruby>形<rt>けい</rt></ruby></strong> ＋ <strong>おく／おきます／おきました／おいてください</strong><br><ruby>会話<rt>かいわ</rt></ruby>の<ruby>短縮<rt>たんしゅく</rt></ruby><ruby>形<rt>がた</rt></ruby>：<strong>〜ておく → 〜とく</strong> ／ <strong>〜でおく → 〜どく</strong>",
-    "notes_ja": "<ruby>動詞<rt>どうし</rt></ruby>の「て<ruby>形<rt>けい</rt></ruby>」に「おく」を<ruby>付<rt>つ</rt></ruby>けます。<ruby>主<rt>おも</rt></ruby>な<ruby>意味<rt>いみ</rt></ruby>は2つあります。<br>①<strong><ruby>事前<rt>じぜん</rt></ruby>の<ruby>準備<rt>じゅんび</rt></ruby>（<ruby>前<rt>まえ</rt></ruby>もって〜する）</strong>：これからの<ruby>目的<rt>もくてき</rt></ruby>のために、あらかじめ<ruby>準備<rt>じゅんび</rt></ruby>として<ruby>何<rt>なに</rt></ruby>かをしておく。<br><ruby>例<rt>れい</rt></ruby>：<ruby>旅行<rt>りょこう</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>に、ホテルを<strong><ruby>予約<rt>よやく</rt></ruby>しておきます</strong>。<br>②<strong><ruby>放置<rt>ほうち</rt></ruby>・そのままの<ruby>状態<rt>じょうたい</rt></ruby>を<ruby>保<rt>たも</rt></ruby>つ</strong>：しばらくそのままにしておく。<br><ruby>例<rt>れい</rt></ruby>：<ruby>次<rt>つぎ</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>でも<ruby>使<rt>つか</rt></ruby>うので、<ruby>黒板<rt>こくばん</rt></ruby>の<ruby>字<rt>じ</rt></ruby>は<strong><ruby>消<rt>け</rt></ruby>さないでおいてください</strong>（そのままにしておいてください）。",
+    "notes_ja": "<ruby>動詞<rt>どうし</rt></ruby>の「て<ruby>形<rt>けい</rt></ruby>」に「おく」を<ruby>付<rt>つ</rt></ruby>けます。<ruby>主<rt>おも</rt></ruby>な<ruby>意味<rt>いみ</rt></ruby>は2つあります。<br>①<strong><ruby>事前<rt>じぜん</rt></ruby>の<ruby>準備<rt>じゅんび</rt></ruby>（<ruby>前<rt>まえ</rt></ruby>もって〜する）</strong>：これからの<ruby>目的<rt>もくてき</rt></ruby>のために、あらかじめ<ruby>準備<rt>じゅんび</rt></ruby>として<ruby>何<rt>なん</rt></ruby>かをしておく。<br><ruby>例<rt>れい</rt></ruby>：<ruby>旅行<rt>りょこう</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>に、ホテルを<strong><ruby>予約<rt>よやく</rt></ruby>しておきます</strong>。<br>②<strong><ruby>放置<rt>ほうち</rt></ruby>・そのままの<ruby>状態<rt>じょうたい</rt></ruby>を<ruby>保<rt>たも</rt></ruby>つ</strong>：しばらくそのままにしておく。<br><ruby>例<rt>れい</rt></ruby>：<ruby>次<rt>つぎ</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>でも<ruby>使<rt>つか</rt></ruby>うので、<ruby>黒板<rt>こくばん</rt></ruby>の<ruby>字<rt>じ</rt></ruby>は<strong><ruby>消<rt>け</rt></ruby>さないでおいてください</strong>（そのままにしておいてください）。",
     "notes_en": "Attach おく to the て-form of a verb. It has two main uses: (1) Preparation in advance ('do ~ beforehand for future use': ホテルを予約しておきます), and (2) Leaving something in a certain state for the time being (窓を開けておいてください / 消さないでおいてください). In casual speech, 〜ておく contracts to 〜とく and 〜でおく contracts to 〜どく.",
     "nuance_ja": "「〜ておく」は『これからの<ruby>動作<rt>どうさ</rt></ruby>（<ruby>操作<rt>そうさ</rt></ruby>する<ruby>人<rt>ひと</rt></ruby>）』に<ruby>焦点<rt>しょうてん</rt></ruby>があります。<ruby>一方<rt>いっぽう</rt></ruby>、<ruby>誰<rt>だれ</rt></ruby>かが<ruby>準備<rt>じゅんび</rt></ruby>した<strong><ruby>結果<rt>けっか</rt></ruby>の<ruby>今<rt>いま</rt></ruby>の<ruby>状態<rt>じょうたい</rt></ruby></strong>（<ruby>窓<rt>まど</rt></ruby>が<ruby>開<rt>あ</rt></ruby>けてある・<ruby>予約<rt>よやく</rt></ruby>してある）を<ruby>見<rt>み</rt></ruby>たり<ruby>報告<rt>ほうこく</rt></ruby>したりするときは「<strong>〜てある</strong>」を<ruby>使<rt>つか</rt></ruby>います。<ruby>会話<rt>かいわ</rt></ruby>では「<ruby>買<rt>か</rt></ruby>っとくね」「<ruby>読<rt>よ</rt></ruby>んどいて」のように「〜とく／〜どく」と<ruby>発音<rt>はつおん</rt></ruby>されることがとても<ruby>多<rt>おお</rt></ruby>いです。",
     "nuance_en": "〜ておく focuses on the preparatory action itself ('I will do ~ in advance'), whereas 〜てある describes the resulting state after the preparation has been done ('it has been done and is ready').",
@@ -1039,7 +1039,7 @@ window.JLPT_N4_GRAMMAR_DETAILS = {
   },
   "18": {
     "formula": "<strong><ruby>名詞<rt>めいし</rt></ruby> が</strong> ＋ <strong><ruby>他動詞<rt>たどうし</rt></ruby>て<ruby>形<rt>けい</rt></ruby></strong> ＋ <strong>ある／あります</strong><br>（＝<ruby>誰<rt>だれ</rt></ruby>かが<ruby>目的<rt>もくてき</rt></ruby>をもって〜して、<ruby>今<rt>いま</rt></ruby>もその<ruby>状態<rt>じょうたい</rt></ruby>が<ruby>続<rt>つづ</rt></ruby>いている）",
-    "notes_ja": "<strong><ruby>他動詞<rt>たどうし</rt></ruby>（を<ruby>格<rt>かく</rt></ruby>をとる<ruby>動詞<rt>どうし</rt></ruby>）</strong>の「て<ruby>形<rt>けい</rt></ruby>」に「ある（あります）」を<ruby>付<rt>つ</rt></ruby>けます。<br>『<ruby>誰<rt>だれ</rt></ruby>かが<ruby>何<rt>なに</rt></ruby>かの<ruby>目的<rt>もくてき</rt></ruby>でその<ruby>動作<rt>どうさ</rt></ruby>をして、<strong>その<ruby>結果<rt>けっか</rt></ruby>の<ruby>状態<rt>じょうたい</rt></ruby>が<ruby>今<rt>いま</rt></ruby>そこにある</strong>』ことを<ruby>表<rt>あらわ</rt></ruby>します。<br><ruby>目的<rt>もくてき</rt></ruby><ruby>語<rt>ご</rt></ruby>の<ruby>名詞<rt>めいし</rt></ruby>には「を」ではなく<strong>「が」</strong>（または「は」）を<ruby>使<rt>つか</rt></ruby>うのが<ruby>基本<rt>きほん</rt></ruby>です。<br><ruby>例<rt>れい</rt></ruby>：<ruby>壁<rt>かべ</rt></ruby>にポスター<strong>が<ruby>貼<rt>は</rt></ruby>ってあります</strong>。<br><ruby>例<rt>れい</rt></ruby>：ホテルはもう<strong><ruby>予約<rt>よやく</rt></ruby>してあります</strong>から、<ruby>安心<rt>あんしん</rt></ruby>してください（＝もう<ruby>準備<rt>じゅんび</rt></ruby><ruby>済<rt>ず</rt></ruby>みです）。",
+    "notes_ja": "<strong><ruby>他動詞<rt>たどうし</rt></ruby>（を<ruby>格<rt>かく</rt></ruby>をとる<ruby>動詞<rt>どうし</rt></ruby>）</strong>の「て<ruby>形<rt>けい</rt></ruby>」に「ある（あります）」を<ruby>付<rt>つ</rt></ruby>けます。<br>『<ruby>誰<rt>だれ</rt></ruby>かが<ruby>何<rt>なん</rt></ruby>かの<ruby>目的<rt>もくてき</rt></ruby>でその<ruby>動作<rt>どうさ</rt></ruby>をして、<strong>その<ruby>結果<rt>けっか</rt></ruby>の<ruby>状態<rt>じょうたい</rt></ruby>が<ruby>今<rt>いま</rt></ruby>そこにある</strong>』ことを<ruby>表<rt>あらわ</rt></ruby>します。<br><ruby>目的<rt>もくてき</rt></ruby><ruby>語<rt>ご</rt></ruby>の<ruby>名詞<rt>めいし</rt></ruby>には「を」ではなく<strong>「が」</strong>（または「は」）を<ruby>使<rt>つか</rt></ruby>うのが<ruby>基本<rt>きほん</rt></ruby>です。<br><ruby>例<rt>れい</rt></ruby>：<ruby>壁<rt>かべ</rt></ruby>にポスター<strong>が<ruby>貼<rt>は</rt></ruby>ってあります</strong>。<br><ruby>例<rt>れい</rt></ruby>：ホテルはもう<strong><ruby>予約<rt>よやく</rt></ruby>してあります</strong>から、<ruby>安心<rt>あんしん</rt></ruby>してください（＝もう<ruby>準備<rt>じゅんび</rt></ruby><ruby>済<rt>ず</rt></ruby>みです）。",
     "notes_en": "Attach ある / あります to the て-form of a **transitive verb** (他動詞) to describe a state resulting from someone's intentional action ('has been done / is ready'). The object is normally marked with が (or topicalized with は): 壁にポスターが貼ってあります ('A poster has been put up on the wall').",
     "nuance_ja": "「<ruby>窓<rt>まど</rt></ruby>が<ruby>開<rt>あ</rt></ruby>いている（<ruby>自動詞<rt>じどうし</rt></ruby>＋ている）」は、<ruby>風<rt>かぜ</rt></ruby>で<ruby>開<rt>あ</rt></ruby>いたのか<ruby>誰<rt>だれ</rt></ruby>が<ruby>開<rt>あ</rt></ruby>けたのかに<ruby>関係<rt>かんけい</rt></ruby>なく、ただ『<ruby>開<rt>あ</rt></ruby>いている<ruby>状態<rt>じょうたい</rt></ruby>』を<ruby>描写<rt>びょうしゃ</rt></ruby>します。それに<ruby>対<rt>たい</rt></ruby>して「<ruby>窓<rt>まど</rt></ruby>が<ruby>開<rt>あ</rt></ruby>けてある（<ruby>他動詞<rt>たどうし</rt></ruby>＋てある）」は、『<ruby>空気<rt>くうき</rt></ruby>を<ruby>入<rt>い</rt></ruby>れ<ruby>替<rt>か</rt></ruby>えるためなど、<ruby>誰<rt>だれ</rt></ruby>かがわざと<ruby>開<rt>あ</rt></ruby>けた<ruby>結果<rt>けっか</rt></ruby>、<ruby>今<rt>いま</rt></ruby><ruby>開<rt>あ</rt></ruby>いている』という<strong><ruby>人<rt>ひと</rt></ruby>の<ruby>意図<rt>いと</rt></ruby>・<ruby>準備<rt>じゅんび</rt></ruby></strong>が<ruby>感<rt>かん</rt></ruby>じられます。",
     "nuance_en": "Compare 窓が開いている (intransitive + ている: simply 'the window is open') with 窓が開けてある (transitive + てある: 'the window has been opened [by someone on purpose]'). 〜てある also means 'I've already taken care of it' (ホテルは予約してあります).",
@@ -1124,7 +1124,7 @@ window.JLPT_N4_GRAMMAR_DETAILS = {
       {
         "type": "correct",
         "label": "正解 (Correct)",
-        "reason_ja": "イ<ruby>形容詞<rt>けいようし</rt></ruby>の<ruby>過去<rt>かこ</rt></ruby><ruby>形<rt>がた</rt></ruby>＋り で『<ruby>日<rt>ひ</rt></ruby>によって<ruby>暖<rt>あたた</rt></ruby>かさや<ruby>寒<rt>さむ</rt></ruby>さが<ruby>変<rt>か</rt></ruby>わる』ことを<ruby>表<rt>あらわ</rt></ruby>します。",
+        "reason_ja": "イ<ruby>形容詞<rt>けいようし</rt></ruby>の<ruby>過去<rt>かこ</rt></ruby><ruby>形<rt>けい</rt></ruby>＋り で『<ruby>日<rt>ひ</rt></ruby>によって<ruby>暖<rt>あたた</rt></ruby>かさや<ruby>寒<rt>さむ</rt></ruby>さが<ruby>変<rt>か</rt></ruby>わる』ことを<ruby>表<rt>あらわ</rt></ruby>します。",
         "reason_en": "i-adjective かったり〜かったりします shows fluctuating weather.",
         "sentence": "<ruby>最近<rt>さいきん</rt></ruby>は<ruby>暖<rt>あたた</rt></ruby>かかったり、<ruby>寒<rt>さむ</rt></ruby>かったりしますね。"
       }
@@ -1151,7 +1151,7 @@ window.JLPT_N4_GRAMMAR_DETAILS = {
     ]
   },
   "20": {
-    "formula": "<strong><ruby>動詞<rt>どうし</rt></ruby>・イ<ruby>形容詞<rt>けいようし</rt></ruby>［<ruby>普通<rt>ふつう</rt></ruby><ruby>形<rt>けい</rt></ruby>］</strong>＋ <strong>し</strong><br><strong>ナ<ruby>形容詞<rt>けいようし</rt></ruby>・<ruby>名詞<rt>めいし</rt></ruby>［<ruby>普通<rt>ふつう</rt></ruby><ruby>形<rt>けい</rt></ruby>（だ／だった）］</strong>＋ <strong>し</strong>（※<ruby>丁寧<rt>ていねい</rt></ruby><ruby>形<rt>がた</rt></ruby>「です・ます＋し」も<ruby>可<rt>か</rt></ruby>）",
+    "formula": "<strong><ruby>動詞<rt>どうし</rt></ruby>・イ<ruby>形容詞<rt>けいようし</rt></ruby>［<ruby>普通<rt>ふつう</rt></ruby><ruby>形<rt>けい</rt></ruby>］</strong>＋ <strong>し</strong><br><strong>ナ<ruby>形容詞<rt>けいようし</rt></ruby>・<ruby>名詞<rt>めいし</rt></ruby>［<ruby>普通<rt>ふつう</rt></ruby><ruby>形<rt>けい</rt></ruby>（だ／だった）］</strong>＋ <strong>し</strong>（※<ruby>丁寧<rt>ていねい</rt></ruby><ruby>形<rt>けい</rt></ruby>「です・ます＋し」も<ruby>可<rt>か</rt></ruby>）",
     "notes_ja": "２つ<ruby>以上<rt>いじょう</rt></ruby>の<ruby>特徴<rt>とくちょう</rt></ruby>を<ruby>並<rt>なら</rt></ruby>べて<ruby>褒<rt>ほ</rt></ruby>めたり<ruby>説明<rt>せつめい</rt></ruby>したりするときや、<ruby>複数<rt>ふくすう</rt></ruby>の<ruby>理由<rt>りゆう</rt></ruby>を<ruby>挙<rt>あ</rt></ruby>げて『だから〜だ』と<ruby>結論<rt>けつろん</rt></ruby>を<ruby>述<rt>の</rt></ruby>べるときに<ruby>使<rt>つか</rt></ruby>います。<br><ruby>例<rt>れい</rt></ruby>：この<ruby>店<rt>みせ</rt></ruby>は<strong><ruby>安<rt>やす</rt></ruby>いし、おいしいし</strong>、いつも<ruby>人気<rt>にんき</rt></ruby>があります。",
     "notes_en": "Used to stack two or more qualities or reasons leading to a conclusion ('not only A, but also B, so...'). Attaches to the plain form (note that na-adjectives and nouns keep だ before し).",
     "nuance_ja": "「〜し、〜し、それに…」のように、「も」を<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>使<rt>つか</rt></ruby>うと『さらにこんなことも！』という<ruby>追加<rt>ついか</rt></ruby>の<ruby>気持<rt>きも</rt></ruby>ちがよりはっきり<ruby>出<rt>で</rt></ruby>ます。<ruby>理由<rt>りゆう</rt></ruby>が１つだけではなく『ほかにも<ruby>理由<rt>りゆう</rt></ruby>があるけれど』とやんわり<ruby>言<rt>い</rt></ruby>いたいときにも「もう<ruby>遅<rt>おそ</rt></ruby>いし、<ruby>帰<rt>かえ</rt></ruby>ろう」のように１つだけで<ruby>使<rt>つか</rt></ruby>うことができます。",
@@ -1416,7 +1416,7 @@ window.JLPT_N4_GRAMMAR_DETAILS = {
     "notes_en": "Used to report information heard from someone else, the news, or a weather forecast ('I heard that ~'). Always attaches to the plain form (including だ for present affirmative nouns and na-adjectives). Often paired with 〜によると.",
     "nuance_ja": "<ruby>話<rt>はな</rt></ruby>し<ruby>手<rt>て</rt></ruby><ruby>自身<rt>じしん</rt></ruby>の<ruby>意見<rt>いけん</rt></ruby>や<ruby>推測<rt>すいそく</rt></ruby>は<ruby>入<rt>はい</rt></ruby>らず、『<ruby>聞<rt>き</rt></ruby>いたところでは〜だ』と<ruby>情報<rt>じょうほう</rt></ruby>をそのまま<ruby>伝<rt>つた</rt></ruby>える<ruby>表現<rt>ひょうげん</rt></ruby>です。",
     "nuance_en": "Conveys information objectively without adding the speaker's own conjecture.",
-    "trap_ja": "①<ruby>名詞<rt>めいし</rt></ruby>・ナ<ruby>形容詞<rt>けいようし</rt></ruby>の<ruby>現在<rt>げんざい</rt></ruby><ruby>肯定<rt>こうてい</rt></ruby>には<ruby>必<rt>かなら</rt></ruby>ず「<strong>だ</strong>」を<ruby>付<rt>つ</rt></ruby>けます（○<ruby>静<rt>しず</rt></ruby>かだそうです ／ ×<ruby>静<rt>しず</rt></ruby>かそうです←<ruby>様態<rt>ようたい</rt></ruby>になってしまう）。<br>②<ruby>伝聞<rt>でんぶん</rt></ruby>の「そうだ」には<ruby>過去<rt>かこ</rt></ruby><ruby>形<rt>がた</rt></ruby>（×〜そうでした）や<ruby>否定<rt>ひてい</rt></ruby><ruby>形<rt>がた</rt></ruby>（×〜そうではありません）はありません。<ruby>前<rt>まえ</rt></ruby>の<ruby>普通<rt>ふつう</rt></ruby><ruby>形<rt>けい</rt></ruby>の<ruby>方<rt>ほう</rt></ruby>を<ruby>変<rt>か</rt></ruby>えます（<ruby>降<rt>ふ</rt></ruby>らなかったそうです）。",
+    "trap_ja": "①<ruby>名詞<rt>めいし</rt></ruby>・ナ<ruby>形容詞<rt>けいようし</rt></ruby>の<ruby>現在<rt>げんざい</rt></ruby><ruby>肯定<rt>こうてい</rt></ruby>には<ruby>必<rt>かなら</rt></ruby>ず「<strong>だ</strong>」を<ruby>付<rt>つ</rt></ruby>けます（○<ruby>静<rt>しず</rt></ruby>かだそうです ／ ×<ruby>静<rt>しず</rt></ruby>かそうです←<ruby>様態<rt>ようたい</rt></ruby>になってしまう）。<br>②<ruby>伝聞<rt>でんぶん</rt></ruby>の「そうだ」には<ruby>過去<rt>かこ</rt></ruby><ruby>形<rt>けい</rt></ruby>（×〜そうでした）や<ruby>否定<rt>ひてい</rt></ruby><ruby>形<rt>けい</rt></ruby>（×〜そうではありません）はありません。<ruby>前<rt>まえ</rt></ruby>の<ruby>普通<rt>ふつう</rt></ruby><ruby>形<rt>けい</rt></ruby>の<ruby>方<rt>ほう</rt></ruby>を<ruby>変<rt>か</rt></ruby>えます（<ruby>降<rt>ふ</rt></ruby>らなかったそうです）。",
     "trap_en": "① Keep だ after present affirmative nouns and na-adjectives (元気だそうです). ② Hearsay そうだ never conjugates into the past or negative itself; conjugate the preceding plain form instead.",
     "contrast": [
       {
@@ -1501,7 +1501,7 @@ window.JLPT_N4_GRAMMAR_DETAILS = {
         "badge_type": "good",
         "nuance_ja": "うわさや<ruby>周<rt>まわ</rt></ruby>りの<ruby>状況<rt>じょうきょう</rt></ruby>から『どうやら〜のようだ』と<ruby>推測<rt>すいそく</rt></ruby>して<ruby>言<rt>い</rt></ruby>います。<ruby>名詞<rt>めいし</rt></ruby>・ナ<ruby>形容詞<rt>けいようし</rt></ruby>に「だ」は<ruby>付<rt>つ</rt></ruby>きません。",
         "nuance_en": "Inferred from rumors or indirect evidence; drops だ.",
-        "example": "あそこに<ruby>人<rt>ひと</rt></ruby>が<ruby>集<rt>あつ</rt></ruby>まっていますね。<ruby>何<rt>なに</rt></ruby>かイベントがあるらしいです。"
+        "example": "あそこに<ruby>人<rt>ひと</rt></ruby>が<ruby>集<rt>あつ</rt></ruby>まっていますね。<ruby>何<rt>なん</rt></ruby>かイベントがあるらしいです。"
       },
       {
         "form": "<ruby>普通<rt>ふつう</rt></ruby><ruby>形<rt>けい</rt></ruby> ＋ そうだ（<ruby>伝聞<rt>でんぶん</rt></ruby>）",
@@ -1520,7 +1520,7 @@ window.JLPT_N4_GRAMMAR_DETAILS = {
     "notes_en": "Expresses a possibility ('might / maybe', roughly 30–50% certainty). Attaches to plain forms, dropping だ after present affirmative nouns and na-adjectives.",
     "nuance_ja": "「たぶん〜でしょう（70〜80％）」よりも<ruby>確信<rt>かくしん</rt></ruby>が<ruby>低<rt>ひく</rt></ruby>く、『もしかしたらそうなる<ruby>可能<rt>かのう</rt></ruby><ruby>性<rt>せい</rt></ruby>もあるから<ruby>気<rt>き</rt></ruby>をつけよう』という<ruby>場面<rt>ばめん</rt></ruby>でよく<ruby>使<rt>つか</rt></ruby>われます。",
     "nuance_en": "Lower certainty than たぶん〜でしょう; often used when taking precautions ('it might rain, so I'll take an umbrella').",
-    "trap_ja": "①<ruby>名詞<rt>めいし</rt></ruby>・ナ<ruby>形容詞<rt>けいようし</rt></ruby>の<ruby>直後<rt>ちょくご</rt></ruby>に「だ」を<ruby>付<rt>つ</rt></ruby>けません（×<ruby>休<rt>やす</rt></ruby>みだかもしれません → ○<ruby>休<rt>やす</rt></ruby>みかもしれません）。<br>②<ruby>丁寧<rt>ていねい</rt></ruby><ruby>形<rt>がた</rt></ruby>は「かもしれません」、カジュアルな<ruby>会話<rt>かいわ</rt></ruby>では<ruby>短<rt>みじか</rt></ruby>く「かも」とも<ruby>言<rt>い</rt></ruby>います（<ruby>雨<rt>あめ</rt></ruby>かも）。",
+    "trap_ja": "①<ruby>名詞<rt>めいし</rt></ruby>・ナ<ruby>形容詞<rt>けいようし</rt></ruby>の<ruby>直後<rt>ちょくご</rt></ruby>に「だ」を<ruby>付<rt>つ</rt></ruby>けません（×<ruby>休<rt>やす</rt></ruby>みだかもしれません → ○<ruby>休<rt>やす</rt></ruby>みかもしれません）。<br>②<ruby>丁寧<rt>ていねい</rt></ruby><ruby>形<rt>けい</rt></ruby>は「かもしれません」、カジュアルな<ruby>会話<rt>かいわ</rt></ruby>では<ruby>短<rt>みじか</rt></ruby>く「かも」とも<ruby>言<rt>い</rt></ruby>います（<ruby>雨<rt>あめ</rt></ruby>かも）。",
     "trap_en": "① Never put だ before かもしれない: ○休みかもしれません, ×休みだかもしれません. ② Polite form is かもしれません.",
     "contrast": [
       {
@@ -1633,7 +1633,7 @@ window.JLPT_N4_GRAMMAR_DETAILS = {
     "notes_en": "Strongly denies a possibility based on solid grounds ('there is no way that ~ / cannot possibly ~'). Takes the exact same connections as はずだ.",
     "nuance_ja": "「〜ないはずだ（たぶん〜ないだろう）」よりもさらに<ruby>強<rt>つよ</rt></ruby>い<ruby>表現<rt>ひょうげん</rt></ruby>で、『100％そんなことはあり<ruby>得<rt>え</rt></ruby>ない』という<ruby>強<rt>つよ</rt></ruby>い<ruby>確信<rt>かくしん</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>します。",
     "nuance_en": "Stronger than 〜ないはずだ; expresses near-100% conviction that something is impossible.",
-    "trap_ja": "①ナ<ruby>形容詞<rt>けいようし</rt></ruby>は「〜なはずがない」、<ruby>名詞<rt>めいし</rt></ruby>は「〜のはずがない」になります。<br>②<ruby>丁寧<rt>ていねい</rt></ruby><ruby>形<rt>がた</rt></ruby>は「はずがありません」または「はずはないです」と<ruby>言<rt>い</rt></ruby>います。",
+    "trap_ja": "①ナ<ruby>形容詞<rt>けいようし</rt></ruby>は「〜なはずがない」、<ruby>名詞<rt>めいし</rt></ruby>は「〜のはずがない」になります。<br>②<ruby>丁寧<rt>ていねい</rt></ruby><ruby>形<rt>けい</rt></ruby>は「はずがありません」または「はずはないです」と<ruby>言<rt>い</rt></ruby>います。",
     "trap_en": "① Na-adjectives take な and nouns take の before はずがない. ② Polite form is はずがありません.",
     "contrast": [
       {
@@ -1681,7 +1681,7 @@ window.JLPT_N4_GRAMMAR_DETAILS = {
   },
   "30": {
     "formula": "<strong><ruby>動詞<rt>どうし</rt></ruby>［<ruby>辞書<rt>じしょ</rt></ruby><ruby>形<rt>けい</rt></ruby>］</strong>＋ <strong>ために</strong>（<ruby>目的<rt>もくてき</rt></ruby>：〜する<ruby>目的<rt>もくてき</rt></ruby>で）<br><strong><ruby>名詞<rt>めいし</rt></ruby> ＋ の</strong>＋ <strong>ために</strong>（<ruby>目的<rt>もくてき</rt></ruby>・<ruby>利益<rt>りえき</rt></ruby>：〜のために）<br>※<ruby>原因<rt>げんいん</rt></ruby>・<ruby>理由<rt>りゆう</rt></ruby>の<ruby>用法<rt>ようほう</rt></ruby>：<ruby>普通<rt>ふつう</rt></ruby><ruby>形<rt>けい</rt></ruby>（ナ<ruby>形<rt>がた</rt></ruby>な／<ruby>名詞<rt>めいし</rt></ruby>の）＋ ために（〜が<ruby>原因<rt>げんいん</rt></ruby>で）",
-    "notes_ja": "<ruby>主<rt>おも</rt></ruby>に２つの<ruby>意味<rt>いみ</rt></ruby>があります。<br>①<strong><ruby>目的<rt>もくてき</rt></ruby></strong>：<ruby>自分<rt>じぶん</rt></ruby>が<ruby>意志<rt>いし</rt></ruby>をもって<ruby>行<rt>おこな</rt></ruby>う<ruby>目標<rt>もくひょう</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>します（<strong><ruby>将来<rt>しょうらい</rt></ruby>、<ruby>自分<rt>じぶん</rt></ruby>の<ruby>店<rt>みせ</rt></ruby>を<ruby>持<rt>も</rt></ruby>つために</strong><ruby>貯金<rt>ちょきん</rt></ruby>しています／<strong><ruby>家族<rt>かぞく</rt></ruby>のために</strong><ruby>料理<rt>りょうり</rt></ruby>を<ruby>作<rt>つく</rt></ruby>ります）。<br>②<strong><ruby>原因<rt>げんいん</rt></ruby>・<ruby>理由<rt>りゆう</rt></ruby></strong>：<ruby>台風<rt>たいふう</rt></ruby>や<ruby>事故<rt>じこ</rt></ruby>などが<ruby>原因<rt>げんいん</rt></ruby>で<ruby>何<rt>なに</rt></ruby>かが<ruby>起<rt>お</rt></ruby>きたことを<ruby>表<rt>あらわ</rt></ruby>します（<ruby>大雪<rt>おおゆき</rt></ruby>の<strong>ために</strong>、<ruby>電車<rt>でんしゃ</rt></ruby>が<ruby>止<rt>と</rt></ruby>まりました）。",
+    "notes_ja": "<ruby>主<rt>おも</rt></ruby>に２つの<ruby>意味<rt>いみ</rt></ruby>があります。<br>①<strong><ruby>目的<rt>もくてき</rt></ruby></strong>：<ruby>自分<rt>じぶん</rt></ruby>が<ruby>意志<rt>いし</rt></ruby>をもって<ruby>行<rt>おこな</rt></ruby>う<ruby>目標<rt>もくひょう</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>します（<strong><ruby>将来<rt>しょうらい</rt></ruby>、<ruby>自分<rt>じぶん</rt></ruby>の<ruby>店<rt>みせ</rt></ruby>を<ruby>持<rt>も</rt></ruby>つために</strong><ruby>貯金<rt>ちょきん</rt></ruby>しています／<strong><ruby>家族<rt>かぞく</rt></ruby>のために</strong><ruby>料理<rt>りょうり</rt></ruby>を<ruby>作<rt>つく</rt></ruby>ります）。<br>②<strong><ruby>原因<rt>げんいん</rt></ruby>・<ruby>理由<rt>りゆう</rt></ruby></strong>：<ruby>台風<rt>たいふう</rt></ruby>や<ruby>事故<rt>じこ</rt></ruby>などが<ruby>原因<rt>げんいん</rt></ruby>で<ruby>何<rt>なん</rt></ruby>かが<ruby>起<rt>お</rt></ruby>きたことを<ruby>表<rt>あらわ</rt></ruby>します（<ruby>大雪<rt>おおゆき</rt></ruby>の<strong>ために</strong>、<ruby>電車<rt>でんしゃ</rt></ruby>が<ruby>止<rt>と</rt></ruby>まりました）。",
     "notes_en": "Has two main uses: (1) Purpose ('in order to ~ / for the sake of ~'): Verb dictionary form + ために or Noun + の + ために, when the subject intentionally works toward a goal. (2) Cause/Reason ('due to / because of ~'): used in slightly formal contexts (台風のために電車が止まった).",
     "nuance_ja": "<ruby>目的<rt>もくてき</rt></ruby>の「〜ために」は、<ruby>前<rt>まえ</rt></ruby>の<ruby>動詞<rt>どうし</rt></ruby>も<ruby>後<rt>うし</rt></ruby>ろの<ruby>動詞<rt>どうし</rt></ruby>も<strong><ruby>同<rt>おな</rt></ruby>じ<ruby>主語<rt>しゅご</rt></ruby>が<ruby>自分<rt>じぶん</rt></ruby>の<ruby>意志<rt>いし</rt></ruby>で<ruby>行<rt>おこな</rt></ruby>う<ruby>動作<rt>どうさ</rt></ruby>（<ruby>意志<rt>いし</rt></ruby><ruby>動詞<rt>どうし</rt></ruby>）</strong>のときに<ruby>使<rt>つか</rt></ruby>います。<ruby>可能<rt>かのう</rt></ruby><ruby>動詞<rt>どうし</rt></ruby>（<ruby>話<rt>はな</rt></ruby>せる、<ruby>見<rt>み</rt></ruby>える）や<ruby>無<rt>む</rt></ruby><ruby>意志<rt>いし</rt></ruby><ruby>動詞<rt>どうし</rt></ruby>（わかる、<ruby>治<rt>なお</rt></ruby>る、<ruby>忘<rt>わす</rt></ruby>れない）が<ruby>目的<rt>もくてき</rt></ruby>のときは「〜ために」ではなく「<strong>〜ように</strong>」を<ruby>使<rt>つか</rt></ruby>います。",
     "nuance_en": "For purpose, ために requires a volitional verb with the same subject in both clauses. If the goal is a potential verb or non-volitional state (話せる, わかる, 忘れない), use ように instead!",
@@ -2029,9 +2029,9 @@ window.JLPT_N4_GRAMMAR_DETAILS = {
   },
   "36": {
     "formula": "<strong>Ⅰグループ（<ruby>五<rt>ご</rt></ruby><ruby>段<rt>だん</rt></ruby>）</strong>：う<ruby>段<rt>だん</rt></ruby> → <strong>あ<ruby>段<rt>だん</rt></ruby> ＋ せる</strong>（<ruby>行<rt>い</rt></ruby>く→<ruby>行<rt>い</rt></ruby>かせる、<ruby>買<rt>か</rt></ruby>う→<ruby>買<rt>か</rt></ruby>わせる）<br><strong>Ⅱグループ（<ruby>一段<rt>いちだん</rt></ruby>）</strong>：る → <strong>させる</strong>（<ruby>食<rt>た</rt></ruby>べる→<ruby>食<rt>た</rt></ruby>べさせる、<ruby>着<rt>き</rt></ruby>る→<ruby>着<rt>き</rt></ruby>させる）<br><strong>Ⅲグループ</strong>：する → <strong>させる</strong>、<ruby>来<rt>く</rt></ruby>る → <strong><ruby>来<rt>こ</rt></ruby>させる</strong>",
-    "notes_ja": "<ruby>上<rt>うえ</rt></ruby>の<ruby>立場<rt>たちば</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>（<ruby>親<rt>おや</rt></ruby>・<ruby>先生<rt>せんせい</rt></ruby>・<ruby>上司<rt>じょうし</rt></ruby>など）が、<ruby>下<rt>した</rt></ruby>の<ruby>立場<rt>たちば</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>（<ruby>子<rt>こ</rt></ruby>ども・<ruby>生徒<rt>せいと</rt></ruby>・<ruby>部下<rt>ぶか</rt></ruby>など）に<ruby>何<rt>なに</rt></ruby>かをさせるときに<ruby>使<rt>つか</rt></ruby>います。<ruby>意味<rt>いみ</rt></ruby>は<ruby>文脈<rt>ぶんみゃく</rt></ruby>によって2つあります。<br>①<strong><ruby>指示<rt>しじ</rt></ruby>（〜させる）</strong>：やりたくない・<ruby>関係<rt>かんけい</rt></ruby>なく、<ruby>指示<rt>しじ</rt></ruby>してやらせる。<br><ruby>例<rt>れい</rt></ruby>：<ruby>母<rt>はは</rt></ruby>は<ruby>弟<rt>おとうと</rt></ruby>に<ruby>野菜<rt>やさい</rt></ruby>を<strong><ruby>食<rt>た</rt></ruby>べさせました</strong>。<br>②<strong><ruby>許可<rt>きょか</rt></ruby>・<ruby>放任<rt>ほうにん</rt></ruby>（〜させてやる／〜させる）</strong>：<ruby>本人<rt>ほんにん</rt></ruby>がやりたいことを<ruby>許<rt>ゆる</rt></ruby>してやらせる。<br><ruby>例<rt>れい</rt></ruby>：<ruby>両親<rt>りょうしん</rt></ruby>は<ruby>私<rt>わたし</rt></ruby>に<ruby>好<rt>す</rt></ruby>きな<ruby>仕事<rt>しごと</rt></ruby>を<strong>させてくれました</strong>。<br><strong>★<ruby>助詞<rt>じょし</rt></ruby>のルール</strong>：<br>・<ruby>元<rt>もと</rt></ruby>の<ruby>動詞<rt>どうし</rt></ruby>が<strong><ruby>他動詞<rt>たどうし</rt></ruby>（〜をV）</strong>のとき：<ruby>動作<rt>どうさ</rt></ruby>をする<ruby>人<rt>ひと</rt></ruby>は「<strong>に</strong>」（<ruby>子<rt>こ</rt></ruby>ども<strong>に</strong><ruby>部屋<rt>へや</rt></ruby><strong>を</strong><ruby>掃除<rt>そうじ</rt></ruby>させる）<br>・<ruby>元<rt>もと</rt></ruby>の<ruby>動詞<rt>どうし</rt></ruby>が<strong><ruby>自動詞<rt>じどうし</rt></ruby>（〜をを<ruby>使<rt>つか</rt></ruby>わないV）</strong>のとき：<ruby>動作<rt>どうさ</rt></ruby>をする<ruby>人<rt>ひと</rt></ruby>は「<strong>を</strong>」（または<ruby>許可<rt>きょか</rt></ruby>なら「に」）（<ruby>部下<rt>ぶか</rt></ruby><strong>を</strong><ruby>出張<rt>しゅっちょう</rt></ruby>させる／<ruby>娘<rt>むすめ</rt></ruby><strong>を</strong><ruby>留学<rt>りゅうがく</rt></ruby>させる）",
+    "notes_ja": "<ruby>上<rt>うえ</rt></ruby>の<ruby>立場<rt>たちば</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>（<ruby>親<rt>おや</rt></ruby>・<ruby>先生<rt>せんせい</rt></ruby>・<ruby>上司<rt>じょうし</rt></ruby>など）が、<ruby>下<rt>した</rt></ruby>の<ruby>立場<rt>たちば</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>（<ruby>子<rt>こ</rt></ruby>ども・<ruby>生徒<rt>せいと</rt></ruby>・<ruby>部下<rt>ぶか</rt></ruby>など）に<ruby>何<rt>なん</rt></ruby>かをさせるときに<ruby>使<rt>つか</rt></ruby>います。<ruby>意味<rt>いみ</rt></ruby>は<ruby>文脈<rt>ぶんみゃく</rt></ruby>によって2つあります。<br>①<strong><ruby>指示<rt>しじ</rt></ruby>（〜させる）</strong>：やりたくない・<ruby>関係<rt>かんけい</rt></ruby>なく、<ruby>指示<rt>しじ</rt></ruby>してやらせる。<br><ruby>例<rt>れい</rt></ruby>：<ruby>母<rt>はは</rt></ruby>は<ruby>弟<rt>おとうと</rt></ruby>に<ruby>野菜<rt>やさい</rt></ruby>を<strong><ruby>食<rt>た</rt></ruby>べさせました</strong>。<br>②<strong><ruby>許可<rt>きょか</rt></ruby>・<ruby>放任<rt>ほうにん</rt></ruby>（〜させてやる／〜させる）</strong>：<ruby>本人<rt>ほんにん</rt></ruby>がやりたいことを<ruby>許<rt>ゆる</rt></ruby>してやらせる。<br><ruby>例<rt>れい</rt></ruby>：<ruby>両親<rt>りょうしん</rt></ruby>は<ruby>私<rt>わたし</rt></ruby>に<ruby>好<rt>す</rt></ruby>きな<ruby>仕事<rt>しごと</rt></ruby>を<strong>させてくれました</strong>。<br><strong>★<ruby>助詞<rt>じょし</rt></ruby>のルール</strong>：<br>・<ruby>元<rt>もと</rt></ruby>の<ruby>動詞<rt>どうし</rt></ruby>が<strong><ruby>他動詞<rt>たどうし</rt></ruby>（〜をV）</strong>のとき：<ruby>動作<rt>どうさ</rt></ruby>をする<ruby>人<rt>ひと</rt></ruby>は「<strong>に</strong>」（<ruby>子<rt>こ</rt></ruby>ども<strong>に</strong><ruby>部屋<rt>へや</rt></ruby><strong>を</strong><ruby>掃除<rt>そうじ</rt></ruby>させる）<br>・<ruby>元<rt>もと</rt></ruby>の<ruby>動詞<rt>どうし</rt></ruby>が<strong><ruby>自動詞<rt>じどうし</rt></ruby>（〜をを<ruby>使<rt>つか</rt></ruby>わないV）</strong>のとき：<ruby>動作<rt>どうさ</rt></ruby>をする<ruby>人<rt>ひと</rt></ruby>は「<strong>を</strong>」（または<ruby>許可<rt>きょか</rt></ruby>なら「に」）（<ruby>部下<rt>ぶか</rt></ruby><strong>を</strong><ruby>出張<rt>しゅっちょう</rt></ruby>させる／<ruby>娘<rt>むすめ</rt></ruby><strong>を</strong><ruby>留学<rt>りゅうがく</rt></ruby>させる）",
     "notes_en": "Used when someone in a higher position (parent, teacher, boss) makes or lets someone in a lower position do something. It has two meanings depending on context: (1) directive ('make someone do') and (2) permission ('let someone do'). Particle rule: With a transitive verb (which already takes を), the person made to act is marked by に (子どもに野菜を食べさせる). With an intransitive verb, the person is usually marked by を (部下を出張させる).",
-    "nuance_ja": "<ruby>使役<rt>しえき</rt></ruby><ruby>形<rt>けい</rt></ruby>は「<ruby>上<rt>うえ</rt></ruby>から<ruby>下<rt>した</rt></ruby>への<ruby>指示<rt>しじ</rt></ruby>・<ruby>許可<rt>きょか</rt></ruby>」を<ruby>表<rt>あらわ</rt></ruby>すため、<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>に<ruby>対<rt>たい</rt></ruby>して「<ruby>部長<rt>ぶちょう</rt></ruby>を<ruby>行<rt>い</rt></ruby>かせます」「<ruby>先生<rt>せんせい</rt></ruby>に<ruby>座<rt>すわ</rt></ruby>らせます」と<ruby>言<rt>い</rt></ruby>うことは<ruby>絶対<rt>ぜったい</rt></ruby>にできません。<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>に<ruby>何<rt>なに</rt></ruby>かをしてもらうときは「<ruby>部長<rt>ぶちょう</rt></ruby>に<ruby>行<rt>い</rt></ruby>っていただきます」「<ruby>先生<rt>せんせい</rt></ruby>におかけいただきます」のような<ruby>敬語<rt>けいご</rt></ruby>・<ruby>授受<rt>じゅじゅ</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>を<ruby>使<rt>つか</rt></ruby>います。",
+    "nuance_ja": "<ruby>使役<rt>しえき</rt></ruby><ruby>形<rt>けい</rt></ruby>は「<ruby>上<rt>うえ</rt></ruby>から<ruby>下<rt>した</rt></ruby>への<ruby>指示<rt>しじ</rt></ruby>・<ruby>許可<rt>きょか</rt></ruby>」を<ruby>表<rt>あらわ</rt></ruby>すため、<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>に<ruby>対<rt>たい</rt></ruby>して「<ruby>部長<rt>ぶちょう</rt></ruby>を<ruby>行<rt>い</rt></ruby>かせます」「<ruby>先生<rt>せんせい</rt></ruby>に<ruby>座<rt>すわ</rt></ruby>らせます」と<ruby>言<rt>い</rt></ruby>うことは<ruby>絶対<rt>ぜったい</rt></ruby>にできません。<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>に<ruby>何<rt>なん</rt></ruby>かをしてもらうときは「<ruby>部長<rt>ぶちょう</rt></ruby>に<ruby>行<rt>い</rt></ruby>っていただきます」「<ruby>先生<rt>せんせい</rt></ruby>におかけいただきます」のような<ruby>敬語<rt>けいご</rt></ruby>・<ruby>授受<rt>じゅじゅ</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>を<ruby>使<rt>つか</rt></ruby>います。",
     "nuance_en": "Because the causative inherently implies authority over the other person, you can NEVER use it for superiors (×先生に書かせる). To ask or have a superior do something, use てもらう / ていただく.",
     "trap_ja": "①Ⅰグループの「う」で<ruby>終<rt>お</rt></ruby>わる<ruby>動詞<rt>どうし</rt></ruby>は「<strong>わ＋せる</strong>」になります。<ruby>手伝<rt>てつだ</rt></ruby>う→<ruby>手伝<rt>てつだ</rt></ruby><strong>わ</strong>せる、<ruby>洗<rt>あら</rt></ruby>う→<ruby>洗<rt>あら</rt></ruby><strong>わ</strong>せる<br>②1つの<ruby>文<rt>ぶん</rt></ruby>に「を」は2つ<ruby>使<rt>つか</rt></ruby>えません。×<ruby>子<rt>こ</rt></ruby>どもを<ruby>野菜<rt>やさい</rt></ruby>を<ruby>食<rt>た</rt></ruby>べさせる → ○<ruby>子<rt>こ</rt></ruby>ども<strong>に</strong><ruby>野菜<rt>やさい</rt></ruby><strong>を</strong><ruby>食<rt>た</rt></ruby>べさせる<br>③<ruby>自動詞<rt>じどうし</rt></ruby>（<ruby>行<rt>い</rt></ruby>く・<ruby>休<rt>やす</rt></ruby>む・<ruby>笑<rt>わら</rt></ruby>うなど）の<ruby>使役<rt>しえき</rt></ruby>では、<ruby>人<rt>ひと</rt></ruby>を「<strong>を</strong>」で<ruby>表<rt>あらわ</rt></ruby>します（<ruby>生徒<rt>せいと</rt></ruby><strong>を</strong><ruby>帰<rt>かえ</rt></ruby>らせる）。",
     "trap_en": "① Group 1 verbs ending in う become わせる (手伝う → 手伝わせる). ② Never put two を particles in the same clause: ×子どもを野菜を食べさせる → ○子どもに野菜を食べさせる. ③ With intransitive verbs (行く, 帰る, 笑う), mark the person with を (生徒を帰らせる).",
@@ -2273,7 +2273,7 @@ window.JLPT_N4_GRAMMAR_DETAILS = {
   },
   "40": {
     "formula": "<strong><ruby>動詞<rt>どうし</rt></ruby>て<ruby>形<rt>けい</rt></ruby> ＋ あげる</strong>（<ruby>同等<rt>どうとう</rt></ruby>・<ruby>友人<rt>ゆうじん</rt></ruby>・<ruby>家族<rt>かぞく</rt></ruby>に）<br><strong><ruby>動詞<rt>どうし</rt></ruby>て<ruby>形<rt>けい</rt></ruby> ＋ さしあげる</strong>（<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>に・<ruby>謙譲<rt>けんじょう</rt></ruby>）<br><strong><ruby>動詞<rt>どうし</rt></ruby>て<ruby>形<rt>けい</rt></ruby> ＋ やる</strong>（<ruby>弟<rt>おとうと</rt></ruby>・<ruby>妹<rt>いもうと</rt></ruby>・<ruby>子<rt>こ</rt></ruby>ども・ペット・<ruby>植物<rt>しょくぶつ</rt></ruby>に）",
-    "notes_ja": "<ruby>話<rt>はな</rt></ruby>し<ruby>手<rt>て</rt></ruby>（<ruby>私<rt>わたし</rt></ruby>）や<ruby>主語<rt>しゅご</rt></ruby>が、<ruby>相手<rt>あいて</rt></ruby>のために<ruby>親切<rt>しんせつ</rt></ruby>で<ruby>何<rt>なに</rt></ruby>かをしてあげることを<ruby>表<rt>あらわ</rt></ruby>します。<ruby>相手<rt>あいて</rt></ruby>には<ruby>助詞<rt>じょし</rt></ruby>「<strong>に</strong>」を<ruby>付<rt>つ</rt></ruby>けます。<br><ruby>例<rt>れい</rt></ruby>：<ruby>私<rt>わたし</rt></ruby>は<ruby>友<rt>とも</rt></ruby>だち<strong>に</strong><ruby>本<rt>ほん</rt></ruby>を<strong><ruby>貸<rt>か</rt></ruby>してあげました</strong>。<br><ruby>例<rt>れい</rt></ruby>：<ruby>母<rt>はは</rt></ruby>の<ruby>誕生日<rt>たんじょうび</rt></ruby>に、<ruby>晩<rt>ばん</rt></ruby>ごはんを<strong><ruby>作<rt>つく</rt></ruby>ってあげました</strong>。<br><ruby>相手<rt>あいて</rt></ruby>が<ruby>動物<rt>どうぶつ</rt></ruby>・<ruby>植物<rt>しょくぶつ</rt></ruby>・<ruby>小<rt>ちい</rt></ruby>さい<ruby>弟<rt>おとうと</rt></ruby>や<ruby>妹<rt>いもうと</rt></ruby>のときは「<strong>〜てやる</strong>」も<ruby>使<rt>つか</rt></ruby>われます。<br><ruby>例<rt>れい</rt></ruby>：<ruby>毎朝<rt>まいあさ</rt></ruby>、<ruby>庭<rt>にわ</rt></ruby>の<ruby>花<rt>はな</rt></ruby>に<ruby>水<rt>みず</rt></ruby>を<strong>やって</strong>（／<strong>あげて</strong>）います。",
+    "notes_ja": "<ruby>話<rt>はな</rt></ruby>し<ruby>手<rt>て</rt></ruby>（<ruby>私<rt>わたし</rt></ruby>）や<ruby>主語<rt>しゅご</rt></ruby>が、<ruby>相手<rt>あいて</rt></ruby>のために<ruby>親切<rt>しんせつ</rt></ruby>で<ruby>何<rt>なん</rt></ruby>かをしてあげることを<ruby>表<rt>あらわ</rt></ruby>します。<ruby>相手<rt>あいて</rt></ruby>には<ruby>助詞<rt>じょし</rt></ruby>「<strong>に</strong>」を<ruby>付<rt>つ</rt></ruby>けます。<br><ruby>例<rt>れい</rt></ruby>：<ruby>私<rt>わたし</rt></ruby>は<ruby>友<rt>とも</rt></ruby>だち<strong>に</strong><ruby>本<rt>ほん</rt></ruby>を<strong><ruby>貸<rt>か</rt></ruby>してあげました</strong>。<br><ruby>例<rt>れい</rt></ruby>：<ruby>母<rt>はは</rt></ruby>の<ruby>誕生日<rt>たんじょうび</rt></ruby>に、<ruby>晩<rt>ばん</rt></ruby>ごはんを<strong><ruby>作<rt>つく</rt></ruby>ってあげました</strong>。<br><ruby>相手<rt>あいて</rt></ruby>が<ruby>動物<rt>どうぶつ</rt></ruby>・<ruby>植物<rt>しょくぶつ</rt></ruby>・<ruby>小<rt>ちい</rt></ruby>さい<ruby>弟<rt>おとうと</rt></ruby>や<ruby>妹<rt>いもうと</rt></ruby>のときは「<strong>〜てやる</strong>」も<ruby>使<rt>つか</rt></ruby>われます。<br><ruby>例<rt>れい</rt></ruby>：<ruby>毎朝<rt>まいあさ</rt></ruby>、<ruby>庭<rt>にわ</rt></ruby>の<ruby>花<rt>はな</rt></ruby>に<ruby>水<rt>みず</rt></ruby>を<strong>やって</strong>（／<strong>あげて</strong>）います。",
     "notes_en": "Expresses doing an action for someone's benefit. The recipient of the favor is marked with に. Use 〜てあげる for equals, friends, or family; 〜てさしあげる for superiors (though see the nuance trap below); and 〜てやる for pets, plants, or younger siblings.",
     "nuance_ja": "<strong>★<ruby>一番<rt>いちばん</rt></ruby><ruby>大切<rt>たいせつ</rt></ruby>な<ruby>注意<rt>ちゅうい</rt></ruby><ruby>点<rt>てん</rt></ruby></strong>：<br>「〜てあげる」は「あなたのために<ruby>親切<rt>しんせつ</rt></ruby>にしてあげるよ」という<ruby>恩<rt>おん</rt></ruby><ruby>着<rt>き</rt></ruby>せがましい（<ruby>上<rt>うえ</rt></ruby>から<ruby>目線<rt>めせん</rt></ruby>の）<ruby>響<rt>ひび</rt></ruby>きが<ruby>出<rt>で</rt></ruby>やすい<ruby>表現<rt>ひょうげん</rt></ruby>です。そのため、<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>（<ruby>先生<rt>せんせい</rt></ruby>・<ruby>上司<rt>じょうし</rt></ruby>・お<ruby>客<rt>きゃく</rt></ruby>さん）に<ruby>直接<rt>ちょくせつ</rt></ruby>「<ruby>私<rt>わたし</rt></ruby>が<ruby>手伝<rt>てつだ</rt></ruby>ってあげます」「<ruby>教<rt>おし</rt></ruby>えてあげましょうか」と<ruby>言<rt>い</rt></ruby>うと<ruby>大変<rt>たいへん</rt></ruby><ruby>失礼<rt>しつれい</rt></ruby>になります！<br><ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>に<ruby>申<rt>もう</rt></ruby>し<ruby>出<rt>で</rt></ruby>るときは「<strong>お<ruby>手伝<rt>てつだ</rt></ruby>いしましょうか</strong>」「<strong>お<ruby>持<rt>も</rt></ruby>ちしましょうか</strong>」を<ruby>使<rt>つか</rt></ruby>います。",
     "nuance_en": "Crucial etiquette point: Telling someone directly (especially a superior) 「〜てあげます」 or 「〜てあげましょうか」 sounds patronizing, as if you are bragging about doing them a favor. When offering help to a superior or acquaintance, use 「お＋ます形＋しましょうか」 (お手伝いしましょうか) or 「〜ましょうか」 instead!",
@@ -2308,7 +2308,7 @@ window.JLPT_N4_GRAMMAR_DETAILS = {
         "form_en": "do a favor for B",
         "badge": "自分→相手",
         "badge_type": "good",
-        "nuance_ja": "<ruby>私<rt>わたし</rt></ruby>（または<ruby>第三者<rt>だいさんしゃ</rt></ruby>A）がBのために<ruby>何<rt>なに</rt></ruby>かをしてあげるときに<ruby>使<rt>つか</rt></ruby>います（Bに「<ruby>私<rt>わたし</rt></ruby>」は<ruby>来<rt>き</rt></ruby>ません）。",
+        "nuance_ja": "<ruby>私<rt>わたし</rt></ruby>（または<ruby>第三者<rt>だいさんしゃ</rt></ruby>A）がBのために<ruby>何<rt>なん</rt></ruby>かをしてあげるときに<ruby>使<rt>つか</rt></ruby>います（Bに「<ruby>私<rt>わたし</rt></ruby>」は<ruby>来<rt>き</rt></ruby>ません）。",
         "nuance_en": "I (or A) do something for B's benefit (B cannot be 'me').",
         "example": "<ruby>友<rt>とも</rt></ruby>だちに<ruby>空港<rt>くうこう</rt></ruby>までの<ruby>行<rt>い</rt></ruby>き<ruby>方<rt>かた</rt></ruby>を<ruby>調<rt>しら</rt></ruby>べてあげました。"
       },
@@ -2326,7 +2326,7 @@ window.JLPT_N4_GRAMMAR_DETAILS = {
         "form_en": "someone does a favor for me",
         "badge": "相手→自分",
         "badge_type": "neutral",
-        "nuance_ja": "<ruby>相手<rt>あいて</rt></ruby>Aが「<ruby>私<rt>わたし</rt></ruby>（や<ruby>私<rt>わたし</rt></ruby>の<ruby>家族<rt>かぞく</rt></ruby>）」のために<ruby>何<rt>なに</rt></ruby>かをしてくれたときに<ruby>使<rt>つか</rt></ruby>います。",
+        "nuance_ja": "<ruby>相手<rt>あいて</rt></ruby>Aが「<ruby>私<rt>わたし</rt></ruby>（や<ruby>私<rt>わたし</rt></ruby>の<ruby>家族<rt>かぞく</rt></ruby>）」のために<ruby>何<rt>なん</rt></ruby>かをしてくれたときに<ruby>使<rt>つか</rt></ruby>います。",
         "nuance_en": "Used when someone does a favor for me (or my in-group).",
         "example": "<ruby>友<rt>とも</rt></ruby>だちが<ruby>私<rt>わたし</rt></ruby>に<ruby>傘<rt>かさ</rt></ruby>を<ruby>貸<rt>か</rt></ruby>してくれました。"
       }
@@ -2334,7 +2334,7 @@ window.JLPT_N4_GRAMMAR_DETAILS = {
   },
   "41": {
     "formula": "<strong><ruby>動詞<rt>どうし</rt></ruby>て<ruby>形<rt>けい</rt></ruby> ＋ もらう</strong>（<ruby>同等<rt>どうとう</rt></ruby>・<ruby>友人<rt>ゆうじん</rt></ruby>・<ruby>家族<rt>かぞく</rt></ruby>から）<br><strong><ruby>動詞<rt>どうし</rt></ruby>て<ruby>形<rt>けい</rt></ruby> ＋ いただく</strong>（<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>から・<ruby>謙譲<rt>けんじょう</rt></ruby>）<br><ruby>文型<rt>ぶんけい</rt></ruby>：<strong>A（<ruby>私<rt>わたし</rt></ruby>）は B（<ruby>相手<rt>あいて</rt></ruby>）に 〜てもらう／〜ていただく</strong>",
-    "notes_ja": "<ruby>話<rt>はな</rt></ruby>し<ruby>手<rt>て</rt></ruby>（<ruby>私<rt>わたし</rt></ruby>）や<ruby>主語<rt>しゅご</rt></ruby>Aが、<ruby>相手<rt>あいて</rt></ruby>Bに<ruby>頼<rt>たの</rt></ruby>んだりして、<ruby>自分<rt>じぶん</rt></ruby>のために<ruby>何<rt>なに</rt></ruby>かをしてもらい、ありがたいと<ruby>感<rt>かん</rt></ruby>じていることを<ruby>表<rt>あらわ</rt></ruby>します。<br><ruby>動作<rt>どうさ</rt></ruby>をしてくれる<ruby>相手<rt>あいて</rt></ruby>Bには<ruby>助詞<rt>じょし</rt></ruby>「<strong>に</strong>」（または「から」）を<ruby>付<rt>つ</rt></ruby>けます。<br><ruby>例<rt>れい</rt></ruby>：<ruby>私<rt>わたし</rt></ruby>は<ruby>友<rt>とも</rt></ruby>だち<strong>に</strong>パソコンの<ruby>直<rt>なお</rt></ruby>し<ruby>方<rt>かた</rt></ruby>を<strong><ruby>教<rt>おし</rt></ruby>えてもらいました</strong>。<br><ruby>相手<rt>あいて</rt></ruby>が<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>（<ruby>先生<rt>せんせい</rt></ruby>・<ruby>上司<rt>じょうし</rt></ruby>など）のときは、<ruby>謙譲<rt>けんじょう</rt></ruby><ruby>語<rt>ご</rt></ruby>の「<strong>〜ていただく</strong>」を<ruby>使<rt>つか</rt></ruby>います。<br><ruby>例<rt>れい</rt></ruby>：<ruby>私<rt>わたし</rt></ruby>は<ruby>先生<rt>せんせい</rt></ruby><strong>に</strong><ruby>推薦状<rt>すいせんじょう</rt></ruby>を<strong><ruby>書<rt>か</rt></ruby>いていただきました</strong>。<br>また、「<strong>〜てもらえませんか／〜ていただけませんか</strong>」は、とても<ruby>丁寧<rt>ていねい</rt></ruby>な<ruby>依頼<rt>いらい</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>になります。",
+    "notes_ja": "<ruby>話<rt>はな</rt></ruby>し<ruby>手<rt>て</rt></ruby>（<ruby>私<rt>わたし</rt></ruby>）や<ruby>主語<rt>しゅご</rt></ruby>Aが、<ruby>相手<rt>あいて</rt></ruby>Bに<ruby>頼<rt>たの</rt></ruby>んだりして、<ruby>自分<rt>じぶん</rt></ruby>のために<ruby>何<rt>なん</rt></ruby>かをしてもらい、ありがたいと<ruby>感<rt>かん</rt></ruby>じていることを<ruby>表<rt>あらわ</rt></ruby>します。<br><ruby>動作<rt>どうさ</rt></ruby>をしてくれる<ruby>相手<rt>あいて</rt></ruby>Bには<ruby>助詞<rt>じょし</rt></ruby>「<strong>に</strong>」（または「から」）を<ruby>付<rt>つ</rt></ruby>けます。<br><ruby>例<rt>れい</rt></ruby>：<ruby>私<rt>わたし</rt></ruby>は<ruby>友<rt>とも</rt></ruby>だち<strong>に</strong>パソコンの<ruby>直<rt>なお</rt></ruby>し<ruby>方<rt>かた</rt></ruby>を<strong><ruby>教<rt>おし</rt></ruby>えてもらいました</strong>。<br><ruby>相手<rt>あいて</rt></ruby>が<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>（<ruby>先生<rt>せんせい</rt></ruby>・<ruby>上司<rt>じょうし</rt></ruby>など）のときは、<ruby>謙譲<rt>けんじょう</rt></ruby><ruby>語<rt>ご</rt></ruby>の「<strong>〜ていただく</strong>」を<ruby>使<rt>つか</rt></ruby>います。<br><ruby>例<rt>れい</rt></ruby>：<ruby>私<rt>わたし</rt></ruby>は<ruby>先生<rt>せんせい</rt></ruby><strong>に</strong><ruby>推薦状<rt>すいせんじょう</rt></ruby>を<strong><ruby>書<rt>か</rt></ruby>いていただきました</strong>。<br>また、「<strong>〜てもらえませんか／〜ていただけませんか</strong>」は、とても<ruby>丁寧<rt>ていねい</rt></ruby>な<ruby>依頼<rt>いらい</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>になります。",
     "notes_en": "Expresses receiving the benefit of someone doing an action for you (often because you asked them to), with a feeling of gratitude. The person who performs the action is marked by に, while the receiver ('I') is the topic (は). When the doer is a superior, use the humble equivalent 〜ていただく. In the negative question form (〜てもらえませんか / 〜ていただけませんか), it becomes a polite request ('Could I have you do ~?').",
     "nuance_ja": "「<ruby>友達<rt>ともだち</rt></ruby>に<ruby>手伝<rt>てつだ</rt></ruby>ってもらった」と「<ruby>友達<rt>ともだち</rt></ruby>が<ruby>手伝<rt>てつだ</rt></ruby>ってくれた」は<ruby>同<rt>おな</rt></ruby>じ<ruby>事実<rt>じじつ</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>しますが、<ruby>視点<rt>してん</rt></ruby>が<ruby>違<rt>ちが</rt></ruby>います。「〜てもらった」は「<strong><ruby>私<rt>わたし</rt></ruby>が</strong>（<ruby>頼<rt>たの</rt></ruby>んで）<ruby>助<rt>たす</rt></ruby>けてもらった」と<ruby>受<rt>う</rt></ruby>け<ruby>取<rt>と</rt></ruby>る<ruby>側<rt>がわ</rt></ruby>（<ruby>私<rt>わたし</rt></ruby>）が<ruby>主語<rt>しゅご</rt></ruby>になり、「〜てくれた」は「<strong><ruby>友達<rt>ともだち</rt></ruby>が</strong>（<ruby>自分<rt>じぶん</rt></ruby>から<ruby>親切<rt>しんせつ</rt></ruby>に）<ruby>助<rt>たす</rt></ruby>けてくれた」と<ruby>動作<rt>どうさ</rt></ruby><ruby>主<rt>ぬし</rt></ruby>（<ruby>友達<rt>ともだち</rt></ruby>）が<ruby>主語<rt>しゅご</rt></ruby>になります。",
     "nuance_en": "Both 友達に手伝ってもらった and 友達が手伝ってくれた describe the same event, but from different viewpoints: てもらう makes 'I' the topic (often implying I asked for help), whereas てくれる makes the friend the subject (highlighting their voluntary kindness).",
@@ -2395,7 +2395,7 @@ window.JLPT_N4_GRAMMAR_DETAILS = {
   },
   "42": {
     "formula": "<strong><ruby>動詞<rt>どうし</rt></ruby>て<ruby>形<rt>けい</rt></ruby> ＋ くれる</strong>（<ruby>同等<rt>どうとう</rt></ruby>・<ruby>友人<rt>ゆうじん</rt></ruby>・<ruby>家族<rt>かぞく</rt></ruby>が<ruby>私<rt>わたし</rt></ruby>に）<br><strong><ruby>動詞<rt>どうし</rt></ruby>て<ruby>形<rt>けい</rt></ruby> ＋ くださる</strong>（<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>が<ruby>私<rt>わたし</rt></ruby>に・<ruby>尊敬<rt>そんけい</rt></ruby>）<br><ruby>文型<rt>ぶんけい</rt></ruby>：<strong>A（<ruby>相手<rt>あいて</rt></ruby>）が（<ruby>私<rt>わたし</rt></ruby>／うちの<ruby>家族<rt>かぞく</rt></ruby>に）〜てくれる／〜てくださる</strong>",
-    "notes_ja": "<ruby>誰<rt>だれ</rt></ruby>か（A）が、<ruby>話<rt>はな</rt></ruby>し<ruby>手<rt>て</rt></ruby>（<ruby>私<rt>わたし</rt></ruby>）や<ruby>私<rt>わたし</rt></ruby>の<ruby>家族<rt>かぞく</rt></ruby>・<ruby>仲間<rt>なかま</rt></ruby>のために、<ruby>親切<rt>しんせつ</rt></ruby>で<ruby>何<rt>なに</rt></ruby>かをしてくれることを<ruby>表<rt>あらわ</rt></ruby>します。<br><ruby>動作<rt>どうさ</rt></ruby>をする<ruby>人<rt>ひと</rt></ruby>Aが<ruby>主語<rt>しゅご</rt></ruby>になるので、<ruby>助詞<rt>じょし</rt></ruby>は「<strong>が</strong>」（または「は」）を<ruby>使<rt>つか</rt></ruby>います。「<ruby>私<rt>わたし</rt></ruby>に」は<ruby>省略<rt>しょうりゃく</rt></ruby>されることが<ruby>多<rt>おお</rt></ruby>いです。<br><ruby>例<rt>れい</rt></ruby>：<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>ってきたとき、<ruby>田中<rt>たなか</rt></ruby>さん<strong>が</strong><ruby>傘<rt>かさ</rt></ruby>を<strong><ruby>貸<rt>か</rt></ruby>してくれました</strong>。<br><ruby>例<rt>れい</rt></ruby>：<ruby>母<rt>はは</rt></ruby><strong>が</strong>お<ruby>弁当<rt>べんとう</rt></ruby>を<strong><ruby>作<rt>つく</rt></ruby>ってくれました</strong>。<br><ruby>相手<rt>あいて</rt></ruby>が<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>（<ruby>先生<rt>せんせい</rt></ruby>・<ruby>上司<rt>じょうし</rt></ruby>など）のときは、<ruby>尊敬<rt>そんけい</rt></ruby><ruby>語<rt>ご</rt></ruby>の「<strong>〜てくださる</strong>」を<ruby>使<rt>つか</rt></ruby>います。<br><ruby>例<rt>れい</rt></ruby>：<ruby>先生<rt>せんせい</rt></ruby><strong>が</strong><ruby>丁寧<rt>ていねい</rt></ruby>に<strong><ruby>教<rt>おし</rt></ruby>えてくださいました</strong>。",
+    "notes_ja": "<ruby>誰<rt>だれ</rt></ruby>か（A）が、<ruby>話<rt>はな</rt></ruby>し<ruby>手<rt>て</rt></ruby>（<ruby>私<rt>わたし</rt></ruby>）や<ruby>私<rt>わたし</rt></ruby>の<ruby>家族<rt>かぞく</rt></ruby>・<ruby>仲間<rt>なかま</rt></ruby>のために、<ruby>親切<rt>しんせつ</rt></ruby>で<ruby>何<rt>なん</rt></ruby>かをしてくれることを<ruby>表<rt>あらわ</rt></ruby>します。<br><ruby>動作<rt>どうさ</rt></ruby>をする<ruby>人<rt>ひと</rt></ruby>Aが<ruby>主語<rt>しゅご</rt></ruby>になるので、<ruby>助詞<rt>じょし</rt></ruby>は「<strong>が</strong>」（または「は」）を<ruby>使<rt>つか</rt></ruby>います。「<ruby>私<rt>わたし</rt></ruby>に」は<ruby>省略<rt>しょうりゃく</rt></ruby>されることが<ruby>多<rt>おお</rt></ruby>いです。<br><ruby>例<rt>れい</rt></ruby>：<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>ってきたとき、<ruby>田中<rt>たなか</rt></ruby>さん<strong>が</strong><ruby>傘<rt>かさ</rt></ruby>を<strong><ruby>貸<rt>か</rt></ruby>してくれました</strong>。<br><ruby>例<rt>れい</rt></ruby>：<ruby>母<rt>はは</rt></ruby><strong>が</strong>お<ruby>弁当<rt>べんとう</rt></ruby>を<strong><ruby>作<rt>つく</rt></ruby>ってくれました</strong>。<br><ruby>相手<rt>あいて</rt></ruby>が<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>（<ruby>先生<rt>せんせい</rt></ruby>・<ruby>上司<rt>じょうし</rt></ruby>など）のときは、<ruby>尊敬<rt>そんけい</rt></ruby><ruby>語<rt>ご</rt></ruby>の「<strong>〜てくださる</strong>」を<ruby>使<rt>つか</rt></ruby>います。<br><ruby>例<rt>れい</rt></ruby>：<ruby>先生<rt>せんせい</rt></ruby><strong>が</strong><ruby>丁寧<rt>ていねい</rt></ruby>に<strong><ruby>教<rt>おし</rt></ruby>えてくださいました</strong>。",
     "notes_en": "Expresses that someone (the subject, marked with が or は) kindly does something for the speaker ('me') or the speaker's in-group (family, team). 私に is usually omitted because てくれる already implies the benefit comes toward the speaker. When the subject is a superior, use the honorific equivalent 〜てくださる.",
     "nuance_ja": "「〜てくれる」は、<ruby>頼<rt>たの</rt></ruby>んでいなくても<ruby>相手<rt>あいて</rt></ruby>が<ruby>自分<rt>じぶん</rt></ruby>から<ruby>進<rt>すす</rt></ruby>んで<ruby>親切<rt>しんせつ</rt></ruby>にしてくれた<ruby>場面<rt>ばめん</rt></ruby>にぴったりです。また、<ruby>自分<rt>じぶん</rt></ruby>の<ruby>家族<rt>かぞく</rt></ruby>（<ruby>母<rt>はは</rt></ruby>・<ruby>兄<rt>あに</rt></ruby>など）に<ruby>対<rt>たい</rt></ruby>しても「<ruby>母<rt>はは</rt></ruby>が<ruby>作<rt>つく</rt></ruby>ってくれた」と<ruby>感謝<rt>かんしゃ</rt></ruby>を<ruby>込<rt>こ</rt></ruby>めて<ruby>普通<rt>ふつう</rt></ruby>に<ruby>使<rt>つか</rt></ruby>います。<ruby>疑問<rt>ぎもん</rt></ruby><ruby>文<rt>ぶん</rt></ruby>「〜てくれませんか／〜てくださいませんか」にすると、<ruby>相手<rt>あいて</rt></ruby>への<ruby>依頼<rt>いらい</rt></ruby>になります。",
     "nuance_en": "〜てくれる highlights the doer's goodwill and initiative—even when you didn't ask them first. It is also naturally used for your own family members when they do something nice for you (母が作ってくれた). In questions (〜てくれませんか / 〜てくださいませんか), it makes a polite request.",
@@ -2430,7 +2430,7 @@ window.JLPT_N4_GRAMMAR_DETAILS = {
         "form_en": "A does ~ for me (equal/family)",
         "badge": "相手が主語",
         "badge_type": "good",
-        "nuance_ja": "<ruby>友達<rt>ともだち</rt></ruby>や<ruby>家族<rt>かぞく</rt></ruby>Aが、<ruby>私<rt>わたし</rt></ruby>のために<ruby>親切<rt>しんせつ</rt></ruby>に<ruby>何<rt>なに</rt></ruby>かをしてくれたことを<ruby>表<rt>あらわ</rt></ruby>します。",
+        "nuance_ja": "<ruby>友達<rt>ともだち</rt></ruby>や<ruby>家族<rt>かぞく</rt></ruby>Aが、<ruby>私<rt>わたし</rt></ruby>のために<ruby>親切<rt>しんせつ</rt></ruby>に<ruby>何<rt>なん</rt></ruby>かをしてくれたことを<ruby>表<rt>あらわ</rt></ruby>します。",
         "nuance_en": "A friend or family member A kindly does something for me.",
         "example": "<ruby>姉<rt>あね</rt></ruby>がマフラーを<ruby>編<rt>あ</rt></ruby>んでくれました。"
       },
@@ -2456,7 +2456,7 @@ window.JLPT_N4_GRAMMAR_DETAILS = {
   },
   "43": {
     "formula": "<strong><ruby>動詞<rt>どうし</rt></ruby>た<ruby>形<rt>けい</rt></ruby> ＋ ら</strong>（<ruby>行<rt>い</rt></ruby>ったら、<ruby>食<rt>た</rt></ruby>べたら、<ruby>来<rt>き</rt></ruby>たら）<br><strong>イ<ruby>形容詞<rt>けいようし</rt></ruby>（〜い → 〜かったら）</strong>（<ruby>安<rt>やす</rt></ruby>かったら、よかったら）<br><strong>ナ<ruby>形容詞<rt>けいようし</rt></ruby>・<ruby>名詞<rt>めいし</rt></ruby> ＋ だったら</strong>（<ruby>暇<rt>ひま</rt></ruby>だったら、<ruby>雨<rt>あめ</rt></ruby>だったら）<br><strong><ruby>否定<rt>ひてい</rt></ruby>（〜ない → 〜なかったら）</strong>（わからなかったら）",
-    "notes_ja": "すべての<ruby>普通<rt>ふつう</rt></ruby><ruby>形<rt>けい</rt></ruby><ruby>過去<rt>かこ</rt></ruby>（た<ruby>形<rt>けい</rt></ruby>・かった・だった・なかった）に「ら」を<ruby>付<rt>つ</rt></ruby>けるだけで<ruby>作<rt>つく</rt></ruby>れる、<ruby>一番<rt>いちばん</rt></ruby><ruby>使<rt>つか</rt></ruby>いやすい<ruby>条件<rt>じょうけん</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>です。<ruby>大<rt>おお</rt></ruby>きく3つの<ruby>使<rt>つか</rt></ruby>い<ruby>方<rt>かた</rt></ruby>があります。<br>①<strong><ruby>仮定<rt>かてい</rt></ruby><ruby>条件<rt>じょうけん</rt></ruby>（もし〜たら）</strong>：「もしそうなったら、〜する／〜しよう／〜てください」<br><ruby>例<rt>れい</rt></ruby>：もし<ruby>明日<rt>あした</rt></ruby><strong><ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>ったら</strong>、<ruby>試合<rt>しあい</rt></ruby>は<ruby>中止<rt>ちゅうし</rt></ruby>です。<br>②<strong><ruby>確定<rt>かくてい</rt></ruby><ruby>条件<rt>じょうけん</rt></ruby>（〜したあとで／〜したとき）</strong>：<ruby>未来<rt>みらい</rt></ruby>に<ruby>必<rt>かなら</rt></ruby>ず<ruby>起<rt>お</rt></ruby>きることが<ruby>終<rt>お</rt></ruby>わった<ruby>時点<rt>じてん</rt></ruby>で<ruby>次<rt>つぎ</rt></ruby>の<ruby>動作<rt>どうさ</rt></ruby>をする。<br><ruby>例<rt>れい</rt></ruby>：<ruby>駅<rt>えき</rt></ruby>に<strong><ruby>着<rt>つ</rt></ruby>いたら</strong>、すぐに<ruby>電話<rt>でんわ</rt></ruby>してください。<br>③<strong><ruby>発見<rt>はっけん</rt></ruby>・<ruby>偶然<rt>ぐうぜん</rt></ruby>の<ruby>結果<rt>けっか</rt></ruby>（〜してみたら、…だった）</strong>：<ruby>文末<rt>ぶんまつ</rt></ruby>は<ruby>過去<rt>かこ</rt></ruby><ruby>形<rt>がた</rt></ruby>になります。<br><ruby>例<rt>れい</rt></ruby>：<ruby>窓<rt>まど</rt></ruby>を<strong><ruby>開<rt>あ</rt></ruby>けたら</strong>、<ruby>雪<rt>ゆき</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>っていました。",
+    "notes_ja": "すべての<ruby>普通<rt>ふつう</rt></ruby><ruby>形<rt>けい</rt></ruby><ruby>過去<rt>かこ</rt></ruby>（た<ruby>形<rt>けい</rt></ruby>・かった・だった・なかった）に「ら」を<ruby>付<rt>つ</rt></ruby>けるだけで<ruby>作<rt>つく</rt></ruby>れる、<ruby>一番<rt>いちばん</rt></ruby><ruby>使<rt>つか</rt></ruby>いやすい<ruby>条件<rt>じょうけん</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>です。<ruby>大<rt>おお</rt></ruby>きく3つの<ruby>使<rt>つか</rt></ruby>い<ruby>方<rt>かた</rt></ruby>があります。<br>①<strong><ruby>仮定<rt>かてい</rt></ruby><ruby>条件<rt>じょうけん</rt></ruby>（もし〜たら）</strong>：「もしそうなったら、〜する／〜しよう／〜てください」<br><ruby>例<rt>れい</rt></ruby>：もし<ruby>明日<rt>あした</rt></ruby><strong><ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>ったら</strong>、<ruby>試合<rt>しあい</rt></ruby>は<ruby>中止<rt>ちゅうし</rt></ruby>です。<br>②<strong><ruby>確定<rt>かくてい</rt></ruby><ruby>条件<rt>じょうけん</rt></ruby>（〜したあとで／〜したとき）</strong>：<ruby>未来<rt>みらい</rt></ruby>に<ruby>必<rt>かなら</rt></ruby>ず<ruby>起<rt>お</rt></ruby>きることが<ruby>終<rt>お</rt></ruby>わった<ruby>時点<rt>じてん</rt></ruby>で<ruby>次<rt>つぎ</rt></ruby>の<ruby>動作<rt>どうさ</rt></ruby>をする。<br><ruby>例<rt>れい</rt></ruby>：<ruby>駅<rt>えき</rt></ruby>に<strong><ruby>着<rt>つ</rt></ruby>いたら</strong>、すぐに<ruby>電話<rt>でんわ</rt></ruby>してください。<br>③<strong><ruby>発見<rt>はっけん</rt></ruby>・<ruby>偶然<rt>ぐうぜん</rt></ruby>の<ruby>結果<rt>けっか</rt></ruby>（〜してみたら、…だった）</strong>：<ruby>文末<rt>ぶんまつ</rt></ruby>は<ruby>過去<rt>かこ</rt></ruby><ruby>形<rt>けい</rt></ruby>になります。<br><ruby>例<rt>れい</rt></ruby>：<ruby>窓<rt>まど</rt></ruby>を<strong><ruby>開<rt>あ</rt></ruby>けたら</strong>、<ruby>雪<rt>ゆき</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>っていました。",
     "notes_en": "Formed simply by adding ら to any plain past form (た, かった, だった, なかった). It is the most versatile conditional in Japanese, with three main uses: (1) Hypothetical condition ('if ~'): もし安かったら買います; (2) Temporal sequence ('when / once ~ has happened'): 駅に着いたら電話してください; (3) Discovery / unexpected past result ('when I did ~, I found that...'): 窓を開けたら雪が降っていた.",
     "nuance_ja": "「ば」や「と」と<ruby>違<rt>ちが</rt></ruby>い、「たら」の<ruby>後<rt>うし</rt></ruby>ろには<strong><ruby>依頼<rt>いらい</rt></ruby>（〜てください）・<ruby>誘<rt>さそ</rt></ruby>い（〜ましょう）・<ruby>意志<rt>いし</rt></ruby>（〜つもりだ）・<ruby>希望<rt>きぼう</rt></ruby>（〜たい）</strong>など、どんな<ruby>文<rt>ぶん</rt></ruby>でも<ruby>自由<rt>じゆう</rt></ruby>に<ruby>置<rt>お</rt></ruby>くことができます。<ruby>迷<rt>まよ</rt></ruby>ったときに<ruby>会話<rt>かいわ</rt></ruby>で<ruby>一番<rt>いちばん</rt></ruby><ruby>安全<rt>あんぜん</rt></ruby>に<ruby>使<rt>つか</rt></ruby>えるのが「たら」です。",
     "nuance_en": "Unlike ば and と (which restrict commands, requests, and volition in the main clause), たら allows ANY sentence ending—requests (〜てください), invitations (〜ましょう), desires (〜たい), or past discoveries.",
@@ -2519,7 +2519,7 @@ window.JLPT_N4_GRAMMAR_DETAILS = {
     "formula": "<strong><ruby>動詞<rt>どうし</rt></ruby>・イ<ruby>形容詞<rt>けいようし</rt></ruby>の<ruby>普通<rt>ふつう</rt></ruby><ruby>形<rt>けい</rt></ruby> ＋ なら</strong>（<ruby>行<rt>い</rt></ruby>くなら、<ruby>行<rt>い</rt></ruby>ったなら、<ruby>高<rt>たか</rt></ruby>いなら）<br><strong>ナ<ruby>形容詞<rt>けいようし</rt></ruby>・<ruby>名詞<rt>めいし</rt></ruby>（だ → なら）</strong>（<ruby>嫌<rt>いや</rt></ruby>なら、<ruby>学生<rt>がくせい</rt></ruby>なら、<ruby>明日<rt>あした</rt></ruby>なら）",
     "notes_ja": "<ruby>相手<rt>あいて</rt></ruby>が<ruby>言<rt>い</rt></ruby>ったことや、<ruby>目<rt>め</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>の<ruby>状況<rt>じょうきょう</rt></ruby>を<ruby>受<rt>う</rt></ruby>けて、「もしそうなら〜」「〜のことなら…」と<ruby>話題<rt>わだい</rt></ruby>に<ruby>取<rt>と</rt></ruby>り<ruby>上<rt>あ</rt></ruby>げて、<ruby>意見<rt>いけん</rt></ruby>・アドバイス・<ruby>提案<rt>ていあん</rt></ruby>・<ruby>依頼<rt>いらい</rt></ruby>を<ruby>述<rt>の</rt></ruby>べるときに<ruby>使<rt>つか</rt></ruby>います。<br><ruby>例<rt>れい</rt></ruby>：A「<ruby>来週<rt>らいしゅう</rt></ruby>、<ruby>北海道<rt>ほっかいどう</rt></ruby>へ<ruby>行<rt>い</rt></ruby>くんです。」<br>　　B「<ruby>北海道<rt>ほっかいどう</rt></ruby>へ<strong><ruby>行<rt>い</rt></ruby>くなら</strong>、<ruby>厚<rt>あつ</rt></ruby>いコートを<ruby>持<rt>も</rt></ruby>って<ruby>行<rt>い</rt></ruby>った<ruby>方<rt>ほう</rt></ruby>がいいですよ。」<br><ruby>例<rt>れい</rt></ruby>：A「<ruby>田中<rt>たなか</rt></ruby>さんはどこですか。」<br>　　B「<ruby>田中<rt>たなか</rt></ruby>さん<strong>なら</strong>、さっき<ruby>会議室<rt>かいぎしつ</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きましたよ。」",
     "notes_en": "Used to pick up on something the listener just said or a known topic ('If that's the case...', 'Speaking of X...') and follow up with advice, a suggestion, a request, or information. Attach なら directly to verbs and i-adjectives in plain form, and directly to nouns and na-adjective stems (without だ).",
-    "nuance_ja": "<strong>★「たら」と「なら」の<ruby>決定的<rt>けっていてき</rt></ruby>な<ruby>違<rt>ちが</rt></ruby>い（<ruby>時間<rt>じかん</rt></ruby>の<ruby>順番<rt>じゅんばん</rt></ruby>）</strong>：<br>・<ruby>北海道<rt>ほっかいどう</rt></ruby>へ<strong><ruby>行<rt>い</rt></ruby>ったら</strong>、ラーメンを<ruby>食<rt>た</rt></ruby>べてください。（<ruby>北海道<rt>ほっかいどう</rt></ruby>に<strong><ruby>着<rt>つ</rt></ruby>いたあとで</strong><ruby>食<rt>た</rt></ruby>べる）<br>・<ruby>北海道<rt>ほっかいどう</rt></ruby>へ<strong><ruby>行<rt>い</rt></ruby>くなら</strong>、コートを<ruby>買<rt>か</rt></ruby>った<ruby>方<rt>ほう</rt></ruby>がいいですよ。（<ruby>北海道<rt>ほっかいどう</rt></ruby>へ<strong><ruby>行<rt>い</rt></ruby>く<ruby>前<rt>まえ</rt></ruby>に</strong><ruby>買<rt>か</rt></ruby>う）<br>このように、これから<ruby>相手<rt>あいて</rt></ruby>が<ruby>何<rt>なに</rt></ruby>かをする<strong><ruby>前<rt>まえ</rt></ruby></strong>にアドバイスするときは、<ruby>必<rt>かなら</rt></ruby>ず「<ruby>辞書<rt>じしょ</rt></ruby><ruby>形<rt>けい</rt></ruby>＋なら」を<ruby>使<rt>つか</rt></ruby>います。",
+    "nuance_ja": "<strong>★「たら」と「なら」の<ruby>決定的<rt>けっていてき</rt></ruby>な<ruby>違<rt>ちが</rt></ruby>い（<ruby>時間<rt>じかん</rt></ruby>の<ruby>順番<rt>じゅんばん</rt></ruby>）</strong>：<br>・<ruby>北海道<rt>ほっかいどう</rt></ruby>へ<strong><ruby>行<rt>い</rt></ruby>ったら</strong>、ラーメンを<ruby>食<rt>た</rt></ruby>べてください。（<ruby>北海道<rt>ほっかいどう</rt></ruby>に<strong><ruby>着<rt>つ</rt></ruby>いたあとで</strong><ruby>食<rt>た</rt></ruby>べる）<br>・<ruby>北海道<rt>ほっかいどう</rt></ruby>へ<strong><ruby>行<rt>い</rt></ruby>くなら</strong>、コートを<ruby>買<rt>か</rt></ruby>った<ruby>方<rt>ほう</rt></ruby>がいいですよ。（<ruby>北海道<rt>ほっかいどう</rt></ruby>へ<strong><ruby>行<rt>い</rt></ruby>く<ruby>前<rt>まえ</rt></ruby>に</strong><ruby>買<rt>か</rt></ruby>う）<br>このように、これから<ruby>相手<rt>あいて</rt></ruby>が<ruby>何<rt>なん</rt></ruby>かをする<strong><ruby>前<rt>まえ</rt></ruby></strong>にアドバイスするときは、<ruby>必<rt>かなら</rt></ruby>ず「<ruby>辞書<rt>じしょ</rt></ruby><ruby>形<rt>けい</rt></ruby>＋なら」を<ruby>使<rt>つか</rt></ruby>います。",
     "nuance_en": "Key difference between たら and なら (time order): 北海道へ行ったら means 'After you arrive in Hokkaido, do B'. 北海道へ行くなら means 'If you are going to go to Hokkaido, do B (even BEFORE you go, like buying a coat or booking a hotel)'.",
     "trap_ja": "①<ruby>名詞<rt>めいし</rt></ruby>・ナ<ruby>形容詞<rt>けいようし</rt></ruby>には「だ」を<ruby>付<rt>つ</rt></ruby>けずに<ruby>直接<rt>ちょくせつ</rt></ruby>「なら」を<ruby>付<rt>つ</rt></ruby>けます（×<ruby>学生<rt>がくせい</rt></ruby>だなら → ○<strong><ruby>学生<rt>がくせい</rt></ruby>なら</strong>、×<ruby>暇<rt>ひま</rt></ruby>だなら → ○<strong><ruby>暇<rt>ひま</rt></ruby>なら</strong>）。<br>②<ruby>季節<rt>きせつ</rt></ruby>や<ruby>自然<rt>しぜん</rt></ruby>の<ruby>決<rt>き</rt></ruby>まった<ruby>変化<rt>へんか</rt></ruby>には「なら」は<ruby>使<rt>つか</rt></ruby>えません（×<ruby>春<rt>はる</rt></ruby>なら<ruby>暖<rt>あたた</rt></ruby>かくなる → ○<ruby>春<rt>はる</rt></ruby>に<strong>なると／なったら</strong><ruby>暖<rt>あたた</rt></ruby>かくなる）。<br>③これから<ruby>行<rt>い</rt></ruby>く<ruby>前<rt>まえ</rt></ruby>の<ruby>準備<rt>じゅんび</rt></ruby>について<ruby>言<rt>い</rt></ruby>うときは「<ruby>行<rt>い</rt></ruby>ったら」ではなく「<strong><ruby>行<rt>い</rt></ruby>くなら</strong>」です。",
     "trap_en": "① Do NOT put だ before なら with nouns or na-adjectives: ○学生なら, ○静かなら (×学生だなら). ② Do not use なら for natural or inevitable changes (×春なら暖かくなる → ○春になると暖かくなる). ③ When the second action happens BEFORE the first (e.g., booking a ticket before traveling), you must use 辞書形 + なら.",
@@ -2643,7 +2643,7 @@ window.JLPT_N4_GRAMMAR_DETAILS = {
     "notes_en": "Expresses an automatic, natural, or habitual consequence ('Whenever A happens, B inevitably follows'). Used for: (1) nature and seasons (春になると暖かくなる), (2) machine operation and math (このボタンを押すと水が出る), (3) giving directions (角を曲がると駅がある), and (4) personal habits (朝起きるとコーヒーを飲む).",
     "nuance_ja": "<strong>★<ruby>一番<rt>いちばん</rt></ruby><ruby>大事<rt>だいじ</rt></ruby>なルール（<ruby>文末<rt>ぶんまつ</rt></ruby>の<ruby>制限<rt>せいげん</rt></ruby>）</strong>：<br>「と」は「<ruby>自然<rt>しぜん</rt></ruby>・<ruby>自動的<rt>じどうてき</rt></ruby>にそうなること」を<ruby>表<rt>あらわ</rt></ruby>すため、<ruby>後<rt>うし</rt></ruby>ろの<ruby>文<rt>ぶん</rt></ruby>に<strong><ruby>自分<rt>じぶん</rt></ruby>の<ruby>意志<rt>いし</rt></ruby>（〜つもりだ・〜たい）や、<ruby>相手<rt>あいて</rt></ruby>への<ruby>働<rt>はたら</rt></ruby>きかけ（〜てください・〜ましょう・〜ませんか）を<ruby>置<rt>お</rt></ruby>くことは<ruby>絶対<rt>ぜったい</rt></ruby>にできません</strong>。<br><ruby>依頼<rt>いらい</rt></ruby>や<ruby>誘<rt>さそ</rt></ruby>いを<ruby>言<rt>い</rt></ruby>いたいときは「<strong>たら</strong>」を<ruby>使<rt>つか</rt></ruby>います。",
     "nuance_en": "Crucial restriction: Because と expresses an automatic, non-volitional consequence, the main clause can NEVER be a request (〜てください), invitation (〜ましょう), desire (〜たい), or intention (〜つもりだ). Use たら for those!",
-    "trap_ja": "①<ruby>後<rt>うし</rt></ruby>ろに「〜てください」「〜ましょう」「〜たいです」があるときは「と」は<ruby>使<rt>つか</rt></ruby>えません（×<ruby>着<rt>つ</rt></ruby>くと<ruby>電話<rt>でんわ</rt></ruby>してください → ○<ruby>着<rt>つ</rt></ruby>い<strong>たら</strong><ruby>電話<rt>でんわ</rt></ruby>してください）。<br>②「と」の<ruby>前<rt>まえ</rt></ruby>は<ruby>必<rt>かなら</rt></ruby>ず<strong><ruby>現在<rt>げんざい</rt></ruby><ruby>形<rt>がた</rt></ruby>（<ruby>辞書<rt>じしょ</rt></ruby><ruby>形<rt>けい</rt></ruby>・ない<ruby>形<rt>けい</rt></ruby>・〜い・〜だ）</strong>です。<ruby>過去<rt>かこ</rt></ruby><ruby>形<rt>がた</rt></ruby>「〜たと」とは<ruby>言<rt>い</rt></ruby>いません。<br>③<ruby>名詞<rt>めいし</rt></ruby>・ナ<ruby>形容詞<rt>けいようし</rt></ruby>の<ruby>後<rt>うし</rt></ruby>ろは「<strong>だと</strong>」になります（<ruby>雨<rt>あめ</rt></ruby><strong>だと</strong>、<ruby>洗濯物<rt>せんたくもの</rt></ruby>が<ruby>乾<rt>かわ</rt></ruby>きません）。",
+    "trap_ja": "①<ruby>後<rt>うし</rt></ruby>ろに「〜てください」「〜ましょう」「〜たいです」があるときは「と」は<ruby>使<rt>つか</rt></ruby>えません（×<ruby>着<rt>つ</rt></ruby>くと<ruby>電話<rt>でんわ</rt></ruby>してください → ○<ruby>着<rt>つ</rt></ruby>い<strong>たら</strong><ruby>電話<rt>でんわ</rt></ruby>してください）。<br>②「と」の<ruby>前<rt>まえ</rt></ruby>は<ruby>必<rt>かなら</rt></ruby>ず<strong><ruby>現在<rt>げんざい</rt></ruby><ruby>形<rt>がた</rt></ruby>（<ruby>辞書<rt>じしょ</rt></ruby><ruby>形<rt>けい</rt></ruby>・ない<ruby>形<rt>けい</rt></ruby>・〜い・〜だ）</strong>です。<ruby>過去<rt>かこ</rt></ruby><ruby>形<rt>けい</rt></ruby>「〜たと」とは<ruby>言<rt>い</rt></ruby>いません。<br>③<ruby>名詞<rt>めいし</rt></ruby>・ナ<ruby>形容詞<rt>けいようし</rt></ruby>の<ruby>後<rt>うし</rt></ruby>ろは「<strong>だと</strong>」になります（<ruby>雨<rt>あめ</rt></ruby><strong>だと</strong>、<ruby>洗濯物<rt>せんたくもの</rt></ruby>が<ruby>乾<rt>かわ</rt></ruby>きません）。",
     "trap_en": "① Never use と before 〜てください, 〜ましょう, or 〜たい (use たら). ② The verb before と must be in the non-past plain form (never ×行ったと). ③ Nouns and na-adjectives take だと (静かだと).",
     "contrast": [
       {
@@ -2763,7 +2763,7 @@ window.JLPT_N4_GRAMMAR_DETAILS = {
     "formula": "<strong><ruby>動詞<rt>どうし</rt></ruby>ている<ruby>形<rt>かたち</rt></ruby> ＋ あいだ</strong>（<ruby>寝<rt>ね</rt></ruby>ているあいだ、<ruby>待<rt>ま</rt></ruby>っているあいだ）<br><strong>イ<ruby>形容詞<rt>けいようし</rt></ruby>（〜い） ＋ あいだ</strong>（<ruby>若<rt>わか</rt></ruby>いあいだ、<ruby>涼<rt>すず</rt></ruby>しいあいだ）<br><strong>ナ<ruby>形容詞<rt>けいようし</rt></ruby> ＋ な ＋ あいだ</strong>（<ruby>元気<rt>げんき</rt></ruby>なあいだ、<ruby>静<rt>しず</rt></ruby>かなあいだ）<br><strong><ruby>名詞<rt>めいし</rt></ruby> ＋ の ＋ あいだ</strong>（<ruby>夏休<rt>なつやす</rt></ruby>みのあいだ、<ruby>留守<rt>るす</rt></ruby>のあいだ）",
     "notes_ja": "「Aが<ruby>続<rt>つづ</rt></ruby>いている<ruby>期間<rt>きかん</rt></ruby>ずっと、Bの<ruby>状態<rt>じょうたい</rt></ruby>・<ruby>動作<rt>どうさ</rt></ruby>も<ruby>続<rt>つづ</rt></ruby>く」ことを<ruby>表<rt>あらわ</rt></ruby>します（Aの<ruby>長<rt>なが</rt></ruby>さとBの<ruby>長<rt>なが</rt></ruby>さがほぼ<ruby>同<rt>おな</rt></ruby>じです）。<br><ruby>例<rt>れい</rt></ruby>：<ruby>母<rt>はは</rt></ruby>が<ruby>買<rt>か</rt></ruby>い<ruby>物<rt>もの</rt></ruby>を<strong>しているあいだ</strong>、<ruby>私<rt>わたし</rt></ruby>はずっと<ruby>車<rt>くるま</rt></ruby>で<strong><ruby>待<rt>ま</rt></ruby>っていました</strong>。<br><ruby>例<rt>れい</rt></ruby>：<strong><ruby>夏休<rt>なつやす</rt></ruby>みのあいだ</strong>、<ruby>毎日<rt>まいにち</rt></ruby>プールで<strong><ruby>泳<rt>およ</rt></ruby>ぎました</strong>。<br><ruby>後<rt>うし</rt></ruby>ろの<ruby>文<rt>ぶん</rt></ruby>（B）には、「ずっと〜していた」「〜していた」「<ruby>毎日<rt>まいにち</rt></ruby>〜した」のように、<strong><ruby>継続<rt>けいぞく</rt></ruby>する<ruby>動詞<rt>どうし</rt></ruby>や<ruby>状態<rt>じょうたい</rt></ruby></strong>が<ruby>来<rt>き</rt></ruby>ます。",
     "notes_en": "Expresses that throughout the entire time A continues, action or state B also continues concurrently (the duration of A and B match). Because B spans the whole period, the main clause must be a continuous action or state (ずっと待っていた, 寝ていた, 毎日働いた), not a momentary one-off event.",
-    "nuance_ja": "<strong>★「あいだ」と「あいだに」の<ruby>違<rt>ちが</rt></ruby>い</strong>：<br>・<strong>あいだ</strong>：その<ruby>期間<rt>きかん</rt></ruby><strong>ずっと<ruby>続<rt>つづ</rt></ruby>けて</strong><ruby>何<rt>なに</rt></ruby>かをする（<ruby>赤<rt>あか</rt></ruby>ちゃんが<ruby>寝<rt>ね</rt></ruby>ている<strong>あいだ</strong>、ずっと<ruby>本<rt>ほん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んでいた）。<br>・<strong>あいだに</strong>：その<ruby>期間<rt>きかん</rt></ruby>の<strong>どこか1<ruby>点<rt>てん</rt></ruby>で</strong><ruby>何<rt>なに</rt></ruby>かをする／<ruby>起<rt>お</rt></ruby>きる（<ruby>赤<rt>あか</rt></ruby>ちゃんが<ruby>寝<rt>ね</rt></ruby>ている<strong>あいだに</strong>、<ruby>洗濯<rt>せんたく</rt></ruby>を<ruby>終<rt>お</rt></ruby>えた）。",
+    "nuance_ja": "<strong>★「あいだ」と「あいだに」の<ruby>違<rt>ちが</rt></ruby>い</strong>：<br>・<strong>あいだ</strong>：その<ruby>期間<rt>きかん</rt></ruby><strong>ずっと<ruby>続<rt>つづ</rt></ruby>けて</strong><ruby>何<rt>なん</rt></ruby>かをする（<ruby>赤<rt>あか</rt></ruby>ちゃんが<ruby>寝<rt>ね</rt></ruby>ている<strong>あいだ</strong>、ずっと<ruby>本<rt>ほん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んでいた）。<br>・<strong>あいだに</strong>：その<ruby>期間<rt>きかん</rt></ruby>の<strong>どこか1<ruby>点<rt>てん</rt></ruby>で</strong><ruby>何<rt>なん</rt></ruby>かをする／<ruby>起<rt>お</rt></ruby>きる（<ruby>赤<rt>あか</rt></ruby>ちゃんが<ruby>寝<rt>ね</rt></ruby>ている<strong>あいだに</strong>、<ruby>洗濯<rt>せんたく</rt></ruby>を<ruby>終<rt>お</rt></ruby>えた）。",
     "nuance_en": "Key distinction: あいだ means B continues for the WHOLE duration of A (I read a book the whole time the baby slept). あいだに means a single event B happens at SOME POINT within the span of A (While the baby was sleeping, I finished the laundry).",
     "trap_ja": "①<ruby>名詞<rt>めいし</rt></ruby>の<ruby>後<rt>うし</rt></ruby>ろには「<strong>の</strong>」が<ruby>必要<rt>ひつよう</rt></ruby>です（×<ruby>夏休<rt>なつやす</rt></ruby>みあいだ → ○<ruby>夏休<rt>なつやす</rt></ruby>み<strong>の</strong>あいだ）。<br>②<ruby>動詞<rt>どうし</rt></ruby>は<ruby>原則<rt>げんそく</rt></ruby>として「<strong>ている<ruby>形<rt>かたち</rt></ruby></strong>」（または「ない<ruby>形<rt>けい</rt></ruby>」）を<ruby>使<rt>つか</rt></ruby>います（<ruby>待<rt>ま</rt></ruby>っているあいだ）。<br>③<ruby>後<rt>うし</rt></ruby>ろが<ruby>一瞬<rt>いっしゅん</rt></ruby>で<ruby>終<rt>お</rt></ruby>わる<ruby>動作<rt>どうさ</rt></ruby>（<ruby>電気<rt>でんき</rt></ruby>が<ruby>消<rt>き</rt></ruby>えた・<ruby>荷物<rt>にもつ</rt></ruby>が<ruby>届<rt>とど</rt></ruby>いた）のときは「あいだ」ではなく「<strong>あいだに</strong>」を<ruby>使<rt>つか</rt></ruby>います。",
     "trap_en": "① Always put の between a noun and あいだ: 夏休みのあいだ. ② Verbs before あいだ must express a state/duration, typically in the ている form (待っているあいだ). ③ If the main clause is a punctual/single event (a package arrived, someone called), use あいだに, NOT あいだ.",
@@ -3004,7 +3004,7 @@ window.JLPT_N4_GRAMMAR_DETAILS = {
     ]
   },
   "52": {
-    "formula": "<strong><ruby>動詞<rt>どうし</rt></ruby>て<ruby>形<rt>けい</rt></ruby> ＋ くる（／きます・きました）</strong><br>① <strong><ruby>移動<rt>いどう</rt></ruby>（こちらへ<ruby>近<rt>ちか</rt></ruby>づく）</strong>：<ruby>走<rt>はし</rt></ruby>ってくる、<ruby>帰<rt>かえ</rt></ruby>ってくる<br>② <strong><ruby>行<rt>い</rt></ruby>って<ruby>何<rt>なに</rt></ruby>かをして<ruby>戻<rt>もど</rt></ruby>る</strong>：ちょっと<ruby>買<rt>か</rt></ruby>ってくる、<ruby>手<rt>て</rt></ruby>を<ruby>洗<rt>あら</rt></ruby>ってくる<br>③ <strong><ruby>変化<rt>へんか</rt></ruby>の<ruby>始<rt>はじ</rt></ruby>まり（<ruby>出現<rt>しゅつげん</rt></ruby>）</strong>：<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>ってきた、おなかが<ruby>空<rt>す</rt></ruby>いてきた<br>④ <strong><ruby>過去<rt>かこ</rt></ruby>から<ruby>現在<rt>げんざい</rt></ruby>までの<ruby>継続<rt>けいぞく</rt></ruby></strong>：ずっと<ruby>守<rt>まも</rt></ruby>ってきた、10<ruby>年<rt>ねん</rt></ruby><ruby>働<rt>はたら</rt></ruby>いてきた",
+    "formula": "<strong><ruby>動詞<rt>どうし</rt></ruby>て<ruby>形<rt>けい</rt></ruby> ＋ くる（／きます・きました）</strong><br>① <strong><ruby>移動<rt>いどう</rt></ruby>（こちらへ<ruby>近<rt>ちか</rt></ruby>づく）</strong>：<ruby>走<rt>はし</rt></ruby>ってくる、<ruby>帰<rt>かえ</rt></ruby>ってくる<br>② <strong><ruby>行<rt>い</rt></ruby>って<ruby>何<rt>なん</rt></ruby>かをして<ruby>戻<rt>もど</rt></ruby>る</strong>：ちょっと<ruby>買<rt>か</rt></ruby>ってくる、<ruby>手<rt>て</rt></ruby>を<ruby>洗<rt>あら</rt></ruby>ってくる<br>③ <strong><ruby>変化<rt>へんか</rt></ruby>の<ruby>始<rt>はじ</rt></ruby>まり（<ruby>出現<rt>しゅつげん</rt></ruby>）</strong>：<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>ってきた、おなかが<ruby>空<rt>す</rt></ruby>いてきた<br>④ <strong><ruby>過去<rt>かこ</rt></ruby>から<ruby>現在<rt>げんざい</rt></ruby>までの<ruby>継続<rt>けいぞく</rt></ruby></strong>：ずっと<ruby>守<rt>まも</rt></ruby>ってきた、10<ruby>年<rt>ねん</rt></ruby><ruby>働<rt>はたら</rt></ruby>いてきた",
     "notes_ja": "「くる」には、<ruby>話<rt>はな</rt></ruby>し<ruby>手<rt>て</rt></ruby>のいる<ruby>場所<rt>ばしょ</rt></ruby>や<ruby>現在<rt>げんざい</rt></ruby>に<ruby>向<rt>む</rt></ruby>かって<ruby>近<rt>ちか</rt></ruby>づいてくるイメージがあり、4つの<ruby>大切<rt>たいせつ</rt></ruby>な<ruby>使<rt>つか</rt></ruby>い<ruby>方<rt>かた</rt></ruby>があります。<br>①<strong>こちらへ<ruby>近<rt>ちか</rt></ruby>づく<ruby>移動<rt>いどう</rt></ruby></strong>：<ruby>向<rt>む</rt></ruby>こうから<ruby>犬<rt>いぬ</rt></ruby>が<strong><ruby>走<rt>はし</rt></ruby>ってきました</strong>。<br>②<strong>（どこかへ<ruby>行<rt>い</rt></ruby>って）〜してここへ<ruby>戻<rt>もど</rt></ruby>る</strong>：ちょっとコンビニでお<ruby>弁当<rt>べんとう</rt></ruby>を<strong><ruby>買<rt>か</rt></ruby>ってきます</strong>。<br>③<strong><ruby>変化<rt>へんか</rt></ruby>の<ruby>始<rt>はじ</rt></ruby>まり（〜し<ruby>始<rt>はじ</rt></ruby>める・だんだん〜なる）</strong>：あ、<ruby>雨<rt>あめ</rt></ruby>が<strong><ruby>降<rt>ふ</rt></ruby>ってきました</strong>。／だんだん<ruby>暖<rt>あたた</rt></ruby>かく<strong>なってきました</strong>。<br>④<strong><ruby>過去<rt>かこ</rt></ruby>から<ruby>現在<rt>げんざい</rt></ruby>までの<ruby>継続<rt>けいぞく</rt></ruby></strong>：<ruby>私<rt>わたし</rt></ruby>はこれまで<ruby>一生懸命<rt>いっしょうけんめい</rt></ruby><strong><ruby>練習<rt>れんしゅう</rt></ruby>してきました</strong>。",
     "notes_en": "Combines a て-form verb with くる to express movement toward the speaker/present or the emergence of a new state: (1) Approaching the speaker: 犬が走ってきた ('a dog came running toward me'); (2) Going somewhere to do an action and coming back: ちょっと飲み物を買ってきます ('I'll go buy a drink and be right back'); (3) Onset of a change/sensation: 雨が降ってきた ('it started raining'), 眠くなってきた ('I've started getting sleepy'); (4) Continuation from the past up to the present: 今までずっと頑張ってきた ('I've worked hard up to now').",
     "nuance_ja": "<ruby>特<rt>とく</rt></ruby>に<ruby>会話<rt>かいわ</rt></ruby>で<ruby>毎日<rt>まいにち</rt></ruby><ruby>使<rt>つか</rt></ruby>うのが②「ちょっと〜てきます（<ruby>行<rt>い</rt></ruby>ってすぐ<ruby>戻<rt>もど</rt></ruby>ります）」と、③「<ruby>雨<rt>う</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>ってきた／おなかが<ruby>空<rt>す</rt></ruby>いてきた／わかってきた（<ruby>新<rt>あたら</rt></ruby>しい<ruby>状態<rt>じょうたい</rt></ruby>や<ruby>感覚<rt>かんかく</rt></ruby>が<ruby>現<rt>あらわ</rt></ruby>れた）」の<ruby>用法<rt>ようほう</rt></ruby>です。",
@@ -3493,7 +3493,7 @@ window.JLPT_N4_GRAMMAR_DETAILS = {
   },
   "60": {
     "formula": "① <strong><ruby>持<rt>も</rt></ruby>ち<ruby>主<rt>ぬし</rt></ruby>の<ruby>受身<rt>うけみ</rt></ruby></strong>：<strong><ruby>私<rt>わたし</rt></ruby>（<ruby>持<rt>も</rt></ruby>ち<ruby>主<rt>ぬし</rt></ruby>）は ＋ <ruby>相手<rt>あいて</rt></ruby> に ＋ <ruby>自分<rt>じぶん</rt></ruby>の<ruby>物<rt>もの</rt></ruby>／<ruby>体<rt>からだ</rt></ruby> を ＋ <ruby>動詞<rt>どうし</rt></ruby><ruby>受身<rt>うけみ</rt></ruby><ruby>形<rt>けい</rt></ruby></strong><br>　<ruby>例<rt>れい</rt></ruby>：<ruby>私<rt>わたし</rt></ruby>は<ruby>隣<rt>となり</rt></ruby>の<ruby>人<rt>ひと</rt></ruby><strong>に</strong><strong><ruby>足<rt>あし</rt></ruby>を<ruby>踏<rt>ふ</rt></ruby>まれました</strong>。<br>② <strong><ruby>迷惑<rt>めいわく</rt></ruby>の<ruby>受身<rt>うけみ</rt></ruby>（<ruby>自動詞<rt>じどうし</rt></ruby>の<ruby>受身<rt>うけみ</rt></ruby>）</strong>：<strong><ruby>私<rt>わたし</rt></ruby>は ＋ <ruby>人<rt>ひと</rt></ruby>／<ruby>雨<rt>あめ</rt></ruby> に ＋ <ruby>自動詞<rt>じどうし</rt></ruby>の<ruby>受身<rt>うけみ</rt></ruby><ruby>形<rt>けい</rt></ruby></strong><br>　<ruby>例<rt>れい</rt></ruby>：<ruby>私<rt>わたし</rt></ruby>は<ruby>帰<rt>かえ</rt></ruby>り<ruby>道<rt>みち</rt></ruby>で<strong><ruby>雨<rt>あめ</rt></ruby>に<ruby>降<rt>ふ</rt></ruby>られました</strong>。",
-    "notes_ja": "<ruby>日本語<rt>にほんご</rt></ruby>でとてもよく<ruby>使<rt>つか</rt></ruby>われる、<strong><ruby>被害<rt>ひがい</rt></ruby>・<ruby>迷惑<rt>めいわく</rt></ruby>（<ruby>困<rt>こま</rt></ruby>った<ruby>気持<rt>きも</rt></ruby>ち）</strong>を<ruby>表<rt>あらわ</rt></ruby>す2<ruby>種類<rt>しゅるい</rt></ruby>の<ruby>受身<rt>うけみ</rt></ruby>です。<br>①<strong><ruby>持<rt>も</rt></ruby>ち<ruby>主<rt>ぬし</rt></ruby>の<ruby>受身<rt>うけみ</rt></ruby></strong>：<ruby>自分<rt>じぶん</rt></ruby>の<ruby>体<rt>からだ</rt></ruby>の<ruby>一部<rt>いちぶ</rt></ruby>（<ruby>足<rt>あし</rt></ruby>・<ruby>頭<rt>とう</rt></ruby>・<ruby>手<rt>て</rt></ruby>）や、<ruby>自分<rt>じぶん</rt></ruby>の<ruby>持<rt>も</rt></ruby>ち<ruby>物<rt>もの</rt></ruby>（<ruby>靴<rt>くつ</rt></ruby>・カバン・<ruby>日記<rt>にっき</rt></ruby>・ケーキ）に<ruby>何<rt>なに</rt></ruby>かをされて<ruby>困<rt>こま</rt></ruby>ったとき、「<ruby>私<rt>わたし</rt></ruby>の<ruby>足<rt>あし</rt></ruby>が<ruby>踏<rt>ふ</rt></ruby>まれた」ではなく「<strong><ruby>私<rt>わたし</rt></ruby>は</strong><ruby>足<rt>あし</rt></ruby><strong>を</strong><ruby>踏<rt>ふ</rt></ruby>まれた」と<strong><ruby>持<rt>も</rt></ruby>ち<ruby>主<rt>ぬし</rt></ruby>（<ruby>私<rt>わたし</rt></ruby>）を<ruby>主語<rt>しゅご</rt></ruby></strong>にします。<br><ruby>例<rt>れい</rt></ruby>：<ruby>弟<rt>おとうと</rt></ruby><strong>に</strong><ruby>私<rt>わたし</rt></ruby>のプリン<strong>を</strong><strong><ruby>食<rt>た</rt></ruby>べられました</strong>。<br>②<strong><ruby>自動詞<rt>じどうし</rt></ruby>の<ruby>迷惑<rt>めいわく</rt></ruby><ruby>受身<rt>うけみ</rt></ruby></strong>：<ruby>英語<rt>えいご</rt></ruby>にはない<ruby>日本語<rt>にほんご</rt></ruby><ruby>独特<rt>どくとく</rt></ruby>の<ruby>受身<rt>うけみ</rt></ruby>で、「<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>る」「<ruby>赤<rt>あか</rt></ruby>ちゃんが<ruby>泣<rt>な</rt></ruby>く」「<ruby>客<rt>きゃく</rt></ruby>が<ruby>来<rt>く</rt></ruby>る」などの<ruby>自動詞<rt>じどうし</rt></ruby>を<ruby>受身<rt>うけみ</rt></ruby>にして「それで<ruby>私<rt>わたし</rt></ruby>が<ruby>困<rt>こま</rt></ruby>った」ことを<ruby>表<rt>あらわ</rt></ruby>します。<br><ruby>例<rt>れい</rt></ruby>：<ruby>夜中<rt>よなか</rt></ruby>に<ruby>赤<rt>あか</rt></ruby>ちゃん<strong>に</strong><strong><ruby>泣<rt>な</rt></ruby>かれて</strong>、<ruby>眠<rt>ねむ</rt></ruby>れませんでした。",
+    "notes_ja": "<ruby>日本語<rt>にほんご</rt></ruby>でとてもよく<ruby>使<rt>つか</rt></ruby>われる、<strong><ruby>被害<rt>ひがい</rt></ruby>・<ruby>迷惑<rt>めいわく</rt></ruby>（<ruby>困<rt>こま</rt></ruby>った<ruby>気持<rt>きも</rt></ruby>ち）</strong>を<ruby>表<rt>あらわ</rt></ruby>す2<ruby>種類<rt>しゅるい</rt></ruby>の<ruby>受身<rt>うけみ</rt></ruby>です。<br>①<strong><ruby>持<rt>も</rt></ruby>ち<ruby>主<rt>ぬし</rt></ruby>の<ruby>受身<rt>うけみ</rt></ruby></strong>：<ruby>自分<rt>じぶん</rt></ruby>の<ruby>体<rt>からだ</rt></ruby>の<ruby>一部<rt>いちぶ</rt></ruby>（<ruby>足<rt>あし</rt></ruby>・<ruby>頭<rt>とう</rt></ruby>・<ruby>手<rt>て</rt></ruby>）や、<ruby>自分<rt>じぶん</rt></ruby>の<ruby>持<rt>も</rt></ruby>ち<ruby>物<rt>もの</rt></ruby>（<ruby>靴<rt>くつ</rt></ruby>・カバン・<ruby>日記<rt>にっき</rt></ruby>・ケーキ）に<ruby>何<rt>なん</rt></ruby>かをされて<ruby>困<rt>こま</rt></ruby>ったとき、「<ruby>私<rt>わたし</rt></ruby>の<ruby>足<rt>あし</rt></ruby>が<ruby>踏<rt>ふ</rt></ruby>まれた」ではなく「<strong><ruby>私<rt>わたし</rt></ruby>は</strong><ruby>足<rt>あし</rt></ruby><strong>を</strong><ruby>踏<rt>ふ</rt></ruby>まれた」と<strong><ruby>持<rt>も</rt></ruby>ち<ruby>主<rt>ぬし</rt></ruby>（<ruby>私<rt>わたし</rt></ruby>）を<ruby>主語<rt>しゅご</rt></ruby></strong>にします。<br><ruby>例<rt>れい</rt></ruby>：<ruby>弟<rt>おとうと</rt></ruby><strong>に</strong><ruby>私<rt>わたし</rt></ruby>のプリン<strong>を</strong><strong><ruby>食<rt>た</rt></ruby>べられました</strong>。<br>②<strong><ruby>自動詞<rt>じどうし</rt></ruby>の<ruby>迷惑<rt>めいわく</rt></ruby><ruby>受身<rt>うけみ</rt></ruby></strong>：<ruby>英語<rt>えいご</rt></ruby>にはない<ruby>日本語<rt>にほんご</rt></ruby><ruby>独特<rt>どくとく</rt></ruby>の<ruby>受身<rt>うけみ</rt></ruby>で、「<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>る」「<ruby>赤<rt>あか</rt></ruby>ちゃんが<ruby>泣<rt>な</rt></ruby>く」「<ruby>客<rt>きゃく</rt></ruby>が<ruby>来<rt>く</rt></ruby>る」などの<ruby>自動詞<rt>じどうし</rt></ruby>を<ruby>受身<rt>うけみ</rt></ruby>にして「それで<ruby>私<rt>わたし</rt></ruby>が<ruby>困<rt>こま</rt></ruby>った」ことを<ruby>表<rt>あらわ</rt></ruby>します。<br><ruby>例<rt>れい</rt></ruby>：<ruby>夜中<rt>よなか</rt></ruby>に<ruby>赤<rt>あか</rt></ruby>ちゃん<strong>に</strong><strong><ruby>泣<rt>な</rt></ruby>かれて</strong>、<ruby>眠<rt>ねむ</rt></ruby>れませんでした。",
     "notes_en": "Two distinctively Japanese passive patterns that express suffering inconvenience or trouble (adversative passive): (1) Possessor passive: When someone does something to a part of your body or your possession, 'I' (the owner) becomes the topic (は), the doer takes に, and your body part/possession takes を: 私は犬に手をかまれた ('I had my hand bitten by a dog'). (2) Indirect/Intransitive passive: Even intransitive verbs like 降る, 泣く, or 来る can be made passive to show that the speaker was inconvenienced by the event: 雨に降られた ('I got caught in the rain').",
     "nuance_ja": "<ruby>英語<rt>えいご</rt></ruby>などでは「<ruby>私<rt>わたし</rt></ruby>の<ruby>財布<rt>さいふ</rt></ruby>が<ruby>盗<rt>ぬす</rt></ruby>まれた（My wallet was stolen）」と<ruby>物<rt>もの</rt></ruby>を<ruby>主語<rt>しゅご</rt></ruby>にしますが、<ruby>日本語<rt>にほんご</rt></ruby>では「<strong>（<ruby>私<rt>わたし</rt></ruby>は）</strong><ruby>財布<rt>さいふ</rt></ruby><strong>を</strong><ruby>盗<rt>ぬす</rt></ruby>まれた」と<ruby>被害<rt>ひがい</rt></ruby>を<ruby>受<rt>う</rt></ruby>けた<ruby>人<rt>ひと</rt></ruby>を<ruby>主語<rt>しゅご</rt></ruby>にし、<ruby>物<rt>もの</rt></ruby>を「を」で<ruby>表<rt>あらわ</rt></ruby>すのが<ruby>自然<rt>しぜん</rt></ruby>です。",
     "nuance_en": "Whereas English makes the object the subject ('My foot was stepped on', 'My wallet was stolen'), natural Japanese makes the person who suffered the trouble the subject/topic and marks the object with を: （私は）足を踏まれた / 財布を盗まれた.",
@@ -3528,7 +3528,7 @@ window.JLPT_N4_GRAMMAR_DETAILS = {
         "form_en": "possessor passive (have one's N ~ed)",
         "badge": "持ち主の受身",
         "badge_type": "good",
-        "nuance_ja": "<ruby>自分<rt>じぶん</rt></ruby>の<ruby>体<rt>からだ</rt></ruby>や<ruby>持<rt>も</rt></ruby>ち<ruby>物<rt>もの</rt></ruby>（N）がBに<ruby>何<rt>なに</rt></ruby>かされて<ruby>迷惑<rt>めいわく</rt></ruby>を<ruby>受<rt>う</rt></ruby>けたときに<ruby>使<rt>つか</rt></ruby>います。",
+        "nuance_ja": "<ruby>自分<rt>じぶん</rt></ruby>の<ruby>体<rt>からだ</rt></ruby>や<ruby>持<rt>も</rt></ruby>ち<ruby>物<rt>もの</rt></ruby>（N）がBに<ruby>何<rt>なん</rt></ruby>かされて<ruby>迷惑<rt>めいわく</rt></ruby>を<ruby>受<rt>う</rt></ruby>けたときに<ruby>使<rt>つか</rt></ruby>います。",
         "nuance_en": "Used when your body part or possession N is affected by B.",
         "example": "<ruby>冷蔵庫<rt>れいぞうこ</rt></ruby>のケーキを<ruby>妹<rt>いもうと</rt></ruby>に<ruby>食<rt>た</rt></ruby>べられました。"
       },
@@ -3537,7 +3537,7 @@ window.JLPT_N4_GRAMMAR_DETAILS = {
         "form_en": "adversative passive of intransitive verb",
         "badge": "迷惑の受身",
         "badge_type": "both",
-        "nuance_ja": "Bが<ruby>勝手<rt>かって</rt></ruby>に<ruby>何<rt>なに</rt></ruby>かをした（<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>った・<ruby>客<rt>きゃく</rt></ruby>が<ruby>来<rt>き</rt></ruby>た・<ruby>泣<rt>な</rt></ruby>いた）せいで<ruby>自分<rt>じぶん</rt></ruby>が<ruby>困<rt>こま</rt></ruby>ったときに<ruby>使<rt>つか</rt></ruby>います。",
+        "nuance_ja": "Bが<ruby>勝手<rt>かって</rt></ruby>に<ruby>何<rt>なん</rt></ruby>かをした（<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>った・<ruby>客<rt>きゃく</rt></ruby>が<ruby>来<rt>き</rt></ruby>た・<ruby>泣<rt>な</rt></ruby>いた）せいで<ruby>自分<rt>じぶん</rt></ruby>が<ruby>困<rt>こま</rt></ruby>ったときに<ruby>使<rt>つか</rt></ruby>います。",
         "nuance_en": "Used when B's intransitive action (raining, crying, leaving) causes trouble for you.",
         "example": "<ruby>忙<rt>いそが</rt></ruby>しいときに<ruby>友<rt>とも</rt></ruby>だちに<ruby>来<rt>こ</rt></ruby>られて<ruby>困<rt>こま</rt></ruby>りました。"
       },
@@ -3554,7 +3554,7 @@ window.JLPT_N4_GRAMMAR_DETAILS = {
   },
   "61": {
     "formula": "<strong><ruby>動詞<rt>どうし</rt></ruby><ruby>使役<rt>しえき</rt></ruby><ruby>形<rt>けい</rt></ruby>のて<ruby>形<rt>けい</rt></ruby>（〜させて／〜せて） ＋ あげる・もらう・くれる</strong><br>・<strong>〜させてくれる（／くださる）</strong>：（<ruby>相手<rt>あいて</rt></ruby>が<ruby>私<rt>わたし</rt></ruby>に）〜するのを<ruby>許<rt>ゆる</rt></ruby>してくれる<br>・<strong>〜させてもらう（／いただく）</strong>：（<ruby>私<rt>わたし</rt></ruby>が<ruby>相手<rt>あいて</rt></ruby>に<ruby>許<rt>ゆる</rt></ruby>しを<ruby>得<rt>え</rt></ruby>て）〜する<br>・<strong>〜させてあげる</strong>：（<ruby>私<rt>わたし</rt></ruby>が<ruby>相手<rt>あいて</rt></ruby>に）〜するのを<ruby>許<rt>ゆる</rt></ruby>してあげる<br>★<ruby>依頼<rt>いらい</rt></ruby>：<strong>〜させてください／〜させていただけませんか</strong>（<ruby>私<rt>わたし</rt></ruby>に〜することを<ruby>許<rt>ゆる</rt></ruby>してください）",
-    "notes_ja": "<ruby>使役<rt>しえき</rt></ruby><ruby>形<rt>けい</rt></ruby>（〜させる＝やらせる・<ruby>許可<rt>きょか</rt></ruby>する）に「てあげる・てもらう・てくれる」を<ruby>組<rt>く</rt></ruby>み<ruby>合<rt>あ</rt></ruby>わせた、<ruby>日常<rt>にちじょう</rt></ruby><ruby>会話<rt>かいわ</rt></ruby>やビジネスで<ruby>超<rt>ちょう</rt></ruby><ruby>頻出<rt>ひんしゅつ</rt></ruby>の<ruby>表現<rt>ひょうげん</rt></ruby>です。<br>①<strong>〜させてくれる／くださる</strong>：<ruby>周<rt>まわ</rt></ruby>りの<ruby>人<rt>ひと</rt></ruby>が<ruby>私<rt>わたし</rt></ruby>の<ruby>希望<rt>きぼう</rt></ruby>を<ruby>聞<rt>き</rt></ruby>いて、<ruby>自由<rt>じゆう</rt></ruby>にやらせてくれる。<br><ruby>例<rt>れい</rt></ruby>：<ruby>両親<rt>りょうしん</rt></ruby>は<ruby>私<rt>わたし</rt></ruby>に<ruby>好<rt>す</rt></ruby>きな<ruby>楽器<rt>がっき</rt></ruby>を<strong><ruby>習<rt>なら</rt></ruby>わせてくれました</strong>。<br>②<strong>〜させてもらう／いただく</strong>：<ruby>相手<rt>あいて</rt></ruby>の<ruby>許可<rt>きょか</rt></ruby>をもらって、<ruby>自分<rt>じぶん</rt></ruby>が<ruby>何<rt>なに</rt></ruby>かをする。<br><ruby>例<rt>れい</rt></ruby>：<ruby>今日<rt>きょう</rt></ruby>は<ruby>少<rt>すこ</rt></ruby>し<ruby>早<rt>はや</rt></ruby>く<strong><ruby>帰<rt>かえ</rt></ruby>らせていただきます</strong>。<br>③<strong>〜させてください／〜させていただけませんか</strong>：「<ruby>私<rt>わたし</rt></ruby>が〜するのを<ruby>許可<rt>きょか</rt></ruby>してください」という<ruby>丁寧<rt>ていねい</rt></ruby>なお<ruby>願<rt>ねが</rt></ruby>い。<br><ruby>例<rt>れい</rt></ruby>：この<ruby>仕事<rt>しごと</rt></ruby>は、ぜひ<ruby>私<rt>わたし</rt></ruby>に<strong>やらせてください</strong>。",
+    "notes_ja": "<ruby>使役<rt>しえき</rt></ruby><ruby>形<rt>けい</rt></ruby>（〜させる＝やらせる・<ruby>許可<rt>きょか</rt></ruby>する）に「てあげる・てもらう・てくれる」を<ruby>組<rt>く</rt></ruby>み<ruby>合<rt>あ</rt></ruby>わせた、<ruby>日常<rt>にちじょう</rt></ruby><ruby>会話<rt>かいわ</rt></ruby>やビジネスで<ruby>超<rt>ちょう</rt></ruby><ruby>頻出<rt>ひんしゅつ</rt></ruby>の<ruby>表現<rt>ひょうげん</rt></ruby>です。<br>①<strong>〜させてくれる／くださる</strong>：<ruby>周<rt>まわ</rt></ruby>りの<ruby>人<rt>ひと</rt></ruby>が<ruby>私<rt>わたし</rt></ruby>の<ruby>希望<rt>きぼう</rt></ruby>を<ruby>聞<rt>き</rt></ruby>いて、<ruby>自由<rt>じゆう</rt></ruby>にやらせてくれる。<br><ruby>例<rt>れい</rt></ruby>：<ruby>両親<rt>りょうしん</rt></ruby>は<ruby>私<rt>わたし</rt></ruby>に<ruby>好<rt>す</rt></ruby>きな<ruby>楽器<rt>がっき</rt></ruby>を<strong><ruby>習<rt>なら</rt></ruby>わせてくれました</strong>。<br>②<strong>〜させてもらう／いただく</strong>：<ruby>相手<rt>あいて</rt></ruby>の<ruby>許可<rt>きょか</rt></ruby>をもらって、<ruby>自分<rt>じぶん</rt></ruby>が<ruby>何<rt>なん</rt></ruby>かをする。<br><ruby>例<rt>れい</rt></ruby>：<ruby>今日<rt>きょう</rt></ruby>は<ruby>少<rt>すこ</rt></ruby>し<ruby>早<rt>はや</rt></ruby>く<strong><ruby>帰<rt>かえ</rt></ruby>らせていただきます</strong>。<br>③<strong>〜させてください／〜させていただけませんか</strong>：「<ruby>私<rt>わたし</rt></ruby>が〜するのを<ruby>許可<rt>きょか</rt></ruby>してください」という<ruby>丁寧<rt>ていねい</rt></ruby>なお<ruby>願<rt>ねが</rt></ruby>い。<br><ruby>例<rt>れい</rt></ruby>：この<ruby>仕事<rt>しごと</rt></ruby>は、ぜひ<ruby>私<rt>わたし</rt></ruby>に<strong>やらせてください</strong>。",
     "notes_en": "Combines the causative て-form (〜させて / 〜せて) with giving/receiving verbs to express granting or receiving permission: (1) 〜させてくれる / くださる: Someone kindly lets me do what I want (両親が留学させてくれた). (2) 〜させてもらう / いただく: I have someone let me do ~ / I take the liberty of doing ~ (休ませていただきました). (3) 〜させてください / 〜させていただけませんか: 'Please let me do ~ / Could you allow me to do ~?'",
     "nuance_ja": "<strong>★「〜てください」と「〜させてください」の<ruby>違<rt>ちが</rt></ruby>い（<ruby>誰<rt>だれ</rt></ruby>がするか！）</strong>：<br>・<strong><ruby>考<rt>かんが</rt></ruby>えてください</strong> ＝ <strong>あなたが</strong><ruby>考<rt>かんが</rt></ruby>えてください（<ruby>相手<rt>あいて</rt></ruby>への<ruby>依頼<rt>いらい</rt></ruby>）。<br>・<strong><ruby>考<rt>かんが</rt></ruby>えさせてください</strong> ＝ <strong><ruby>私<rt>わたし</rt></ruby>に</strong><ruby>考<rt>かんが</rt></ruby>える<ruby>時間<rt>じかん</rt></ruby>をください・<strong><ruby>私<rt>わたし</rt></ruby>が</strong><ruby>考<rt>かんが</rt></ruby>えるのを<ruby>許<rt>ゆる</rt></ruby>してください（<ruby>許可<rt>きょか</rt></ruby>の<ruby>依頼<rt>いらい</rt></ruby>）。",
     "nuance_en": "Crucial distinction between 〜てください and 〜させてください: 〜てください asks the LISTENER to do the action ('Please do ~'). 〜させてください asks the listener to allow the SPEAKER ('me') to do the action ('Please let me do ~').",
@@ -3589,7 +3589,7 @@ window.JLPT_N4_GRAMMAR_DETAILS = {
         "form_en": "please let me do ~",
         "badge": "自分がする許可",
         "badge_type": "good",
-        "nuance_ja": "<ruby>話<rt>はな</rt></ruby>し<ruby>手<rt>て</rt></ruby>（<ruby>私<rt>わたし</rt></ruby>）が<ruby>何<rt>なに</rt></ruby>かをすることについて、<ruby>相手<rt>あいて</rt></ruby>に<ruby>許可<rt>きょか</rt></ruby>やチャンスを<ruby>求<rt>もと</rt></ruby>めるときに<ruby>使<rt>つか</rt></ruby>います。",
+        "nuance_ja": "<ruby>話<rt>はな</rt></ruby>し<ruby>手<rt>て</rt></ruby>（<ruby>私<rt>わたし</rt></ruby>）が<ruby>何<rt>なん</rt></ruby>かをすることについて、<ruby>相手<rt>あいて</rt></ruby>に<ruby>許可<rt>きょか</rt></ruby>やチャンスを<ruby>求<rt>もと</rt></ruby>めるときに<ruby>使<rt>つか</rt></ruby>います。",
         "nuance_en": "Asks permission for the speaker ('me') to perform the action.",
         "example": "ぜひ<ruby>私<rt>わたし</rt></ruby>にも<ruby>手伝<rt>てつだ</rt></ruby>わせてください。"
       },
@@ -3619,7 +3619,7 @@ window.JLPT_N4_GRAMMAR_DETAILS = {
     "notes_en": "Expresses a concessive condition ('even if ~ / no matter how ~'). Regardless of condition A, the expected consequence does not happen or B holds true anyway. Formed with Verb て-form + も, i-adjective 〜くても, na-adjective/noun + でも, and negative 〜なくても. Often paired with いくら or どんなに ('no matter how much ~').",
     "nuance_ja": "<strong>★「〜ても」と「〜のに」の<ruby>大切<rt>たいせつ</rt></ruby>な<ruby>違<rt>ちが</rt></ruby>い</strong>：<br>・<strong>〜ても</strong>：まだ<ruby>起<rt>お</rt></ruby>きていない<ruby>未来<rt>みらい</rt></ruby>の<ruby>仮定<rt>かてい</rt></ruby>（もし<ruby>明日<rt>あした</rt></ruby><ruby>雨<rt>あめ</rt></ruby>が<strong><ruby>降<rt>ふ</rt></ruby>っても</strong><ruby>行<rt>い</rt></ruby>きます）や、いつでも<ruby>成<rt>な</rt></ruby>り<ruby>立<rt>た</rt></ruby>つ<ruby>一般<rt>いっぱん</rt></ruby><ruby>的<rt>てき</rt></ruby>なこと、<ruby>文末<rt>ぶんまつ</rt></ruby>が<strong><ruby>意志<rt>いし</rt></ruby>・<ruby>依頼<rt>いらい</rt></ruby>・<ruby>推量<rt>すいりょう</rt></ruby></strong>の<ruby>文<rt>ぶん</rt></ruby>に<ruby>使<rt>つか</rt></ruby>えます。<br>・<strong>〜のに</strong>：<strong>すでに<ruby>確定<rt>かくてい</rt></ruby>している<ruby>事実<rt>じじつ</rt></ruby></strong>に<ruby>対<rt>たい</rt></ruby>する<ruby>不満<rt>ふまん</rt></ruby>・<ruby>驚<rt>おどろ</rt></ruby>きにしか<ruby>使<rt>つか</rt></ruby>えず、<ruby>後<rt>うし</rt></ruby>ろに「〜ましょう」「〜てください」「〜たい」は<ruby>置<rt>お</rt></ruby>けません。",
     "nuance_en": "Key difference between 〜ても and 〜のに: 〜ても works for hypothetical future situations ('Even if it rains tomorrow, I'll go') and allows volition, requests (〜てください), and desires (〜たい) in the main clause. 〜のに is strictly for already-established facts and expresses frustration/surprise; it cannot take requests or future intentions.",
-    "trap_ja": "①イ<ruby>形容詞<rt>けいようし</rt></ruby>は「<strong>〜くても</strong>」（<ruby>寒<rt>さむ</rt></ruby>くても）、ナ<ruby>形容詞<rt>けいようし</rt></ruby>と<ruby>名詞<rt>めいし</rt></ruby>は「<strong>〜でも</strong>」（<ruby>嫌<rt>いや</rt></ruby>でも・<ruby>休日<rt>きゅうじつ</rt></ruby>でも）になります。<br>②<ruby>否定<rt>ひてい</rt></ruby><ruby>形<rt>がた</rt></ruby>「〜ない」はイ<ruby>形容詞<rt>けいようし</rt></ruby>と<ruby>同<rt>おな</rt></ruby>じように「<strong>〜なくても</strong>」になります（×<ruby>行<rt>い</rt></ruby>かないでも → ○<strong><ruby>行<rt>い</rt></ruby>かなくても</strong>）。<br>③<ruby>仮定<rt>かてい</rt></ruby>の<ruby>話<rt>はなし</rt></ruby>（「もし<ruby>明日<rt>あした</rt></ruby>〜」「これから〜したい」）には「のに」ではなく<ruby>必<rt>かなら</rt></ruby>ず「<strong>ても</strong>」を<ruby>使<rt>つか</rt></ruby>います。",
+    "trap_ja": "①イ<ruby>形容詞<rt>けいようし</rt></ruby>は「<strong>〜くても</strong>」（<ruby>寒<rt>さむ</rt></ruby>くても）、ナ<ruby>形容詞<rt>けいようし</rt></ruby>と<ruby>名詞<rt>めいし</rt></ruby>は「<strong>〜でも</strong>」（<ruby>嫌<rt>いや</rt></ruby>でも・<ruby>休日<rt>きゅうじつ</rt></ruby>でも）になります。<br>②<ruby>否定<rt>ひてい</rt></ruby><ruby>形<rt>けい</rt></ruby>「〜ない」はイ<ruby>形容詞<rt>けいようし</rt></ruby>と<ruby>同<rt>おな</rt></ruby>じように「<strong>〜なくても</strong>」になります（×<ruby>行<rt>い</rt></ruby>かないでも → ○<strong><ruby>行<rt>い</rt></ruby>かなくても</strong>）。<br>③<ruby>仮定<rt>かてい</rt></ruby>の<ruby>話<rt>はなし</rt></ruby>（「もし<ruby>明日<rt>あした</rt></ruby>〜」「これから〜したい」）には「のに」ではなく<ruby>必<rt>かなら</rt></ruby>ず「<strong>ても</strong>」を<ruby>使<rt>つか</rt></ruby>います。",
     "trap_en": "① i-adjectives take 〜くても (高くても); na-adjectives and nouns take でも (便利でも, 雨でも). ② Negatives conjugate like i-adjectives: 〜ない → 〜なくても (行かなくても). ③ For hypothetical conditions or when the main clause expresses intention/desire (〜たい, 〜つもりだ, 〜てください), use ても, NOT のに.",
     "contrast": [
       {
@@ -3673,6 +3673,4153 @@ window.JLPT_N4_GRAMMAR_DETAILS = {
         "example": "<ruby>明日<rt>あした</rt></ruby><ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>ったら、<ruby>家<rt>いえ</rt></ruby>にいます。"
       }
     ]
+  },
+  "63": {
+    "formula": "Ⅰグループ（<ruby>五<rt>ご</rt></ruby><ruby>段<rt>だん</rt></ruby><ruby>動詞<rt>どうし</rt></ruby>）：う<ruby>段<rt>だん</rt></ruby> ➔ え<ruby>段<rt>だん</rt></ruby>＋<strong>る</strong>（<ruby>例<rt>れい</rt></ruby>：<ruby>書<rt>か</rt></ruby>く➔<ruby>書<rt>か</rt></ruby>ける、<ruby>泳<rt>およ</rt></ruby>ぐ➔<ruby>泳<rt>およ</rt></ruby>げる）<br>Ⅱグループ（<ruby>一段<rt>いちだん</rt></ruby><ruby>動詞<rt>どうし</rt></ruby>）：る ➔<strong>られる</strong>（<ruby>例<rt>れい</rt></ruby>：<ruby>食<rt>た</rt></ruby>べる➔<ruby>食<rt>た</rt></ruby>べられる、<ruby>見<rt>み</rt></ruby>る➔<ruby>見<rt>み</rt></ruby>られる）<br>Ⅲグループ（<ruby>不規則<rt>ふきそく</rt></ruby><ruby>動詞<rt>どうし</rt></ruby>）：する ➔<strong>できる</strong>、<ruby>来<rt>く</rt></ruby>る（くる） ➔<strong><ruby>来<rt>きた</rt></ruby>られる（こられる）</strong>",
+    "notes_ja": "<ruby>可能<rt>かのう</rt></ruby><ruby>形<rt>けい</rt></ruby>はすべてⅡグループ（<ruby>一段<rt>いちだん</rt></ruby><ruby>動詞<rt>どうし</rt></ruby>）と<ruby>同<rt>おな</rt></ruby>じ<ruby>活用<rt>かつよう</rt></ruby>をします（<ruby>例<rt>れい</rt></ruby>：<ruby>書<rt>か</rt></ruby>ける➔<ruby>書<rt>か</rt></ruby>けます／<ruby>書<rt>か</rt></ruby>けない／<ruby>書<rt>か</rt></ruby>けた）。<ruby>対象<rt>たいしょう</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す<ruby>助詞<rt>じょし</rt></ruby>「を」は「が」に<ruby>変<rt>か</rt></ruby>えるのが<ruby>基本<rt>きほん</rt></ruby>です（<ruby>例<rt>れい</rt></ruby>：<ruby>漢字<rt>かんじ</rt></ruby>を<ruby>書<rt>か</rt></ruby>く➔<ruby>漢字<rt>かんじ</rt></ruby>が<ruby>書<rt>か</rt></ruby>ける）。また、「わかる」「ある」「いる」など<ruby>元<rt>もと</rt></ruby>から<ruby>状態<rt>じょうたい</rt></ruby>や<ruby>可能<rt>かのう</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す<ruby>動詞<rt>どうし</rt></ruby>には<ruby>可能<rt>かのう</rt></ruby><ruby>形<rt>けい</rt></ruby>がありません。",
+    "notes_en": "Once conjugated into the potential form, every verb behaves like a Group 2 (ichidan) verb (e.g., kakeru -> kakemasu / kakenai / kaketa). The direct object particle 'o' normally shifts to 'ga' (e.g., kanji o kaku -> kanji ga kakeru). Stative verbs like wakaru, aru, and iru do not have potential forms.",
+    "nuance_ja": "<ruby>可能<rt>かのう</rt></ruby><ruby>形<rt>けい</rt></ruby>には<ruby>大<rt>おお</rt></ruby>きく<ruby>分<rt>わ</rt></ruby>けて<ruby>二<rt>ふた</rt></ruby>つの<ruby>用法<rt>ようほう</rt></ruby>があります。【<ruby>用法<rt>ようほう</rt></ruby>1：<ruby>能力<rt>のうりょく</rt></ruby><ruby>可能<rt>かのう</rt></ruby>】その<ruby>人<rt>ひと</rt></ruby>が<ruby>持<rt>も</rt></ruby>っているスキル・<ruby>体力<rt>たいりょく</rt></ruby>・<ruby>技術<rt>ぎじゅつ</rt></ruby>によって「〜する<ruby>能力<rt>のうりょく</rt></ruby>がある」ことを<ruby>表<rt>あらわ</rt></ruby>します（<ruby>例<rt>れい</rt></ruby>：<ruby>鈴木<rt>すずき</rt></ruby>さんは<ruby>英語<rt>えいご</rt></ruby>が<ruby>話<rt>はな</rt></ruby>せる）。【<ruby>用法<rt>ようほう</rt></ruby>2：<ruby>状況<rt>じょうきょう</rt></ruby><ruby>可能<rt>かのう</rt></ruby>】<ruby>環境<rt>かんきょう</rt></ruby>・<ruby>設備<rt>せつび</rt></ruby>・ルール・<ruby>時間<rt>じかん</rt></ruby>などの<ruby>条件<rt>じょうけん</rt></ruby>がそろっているため「〜することが<ruby>許<rt>ゆる</rt></ruby>される・<ruby>可能<rt>かのう</rt></ruby>だ」という<ruby>状況<rt>じょうきょう</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>します（<ruby>例<rt>れい</rt></ruby>：このカードがあれば、そらみの<ruby>図書館<rt>としょかん</rt></ruby>の<ruby>本<rt>ほん</rt></ruby>が<ruby>借<rt>か</rt></ruby>りられる）。<ruby>書き言葉<rt>かきことば</rt></ruby>や<ruby>丁寧<rt>ていねい</rt></ruby>な<ruby>会話<rt>かいわ</rt></ruby>ではⅡグループに「られる」を<ruby>正<rt>ただ</rt></ruby>しくつけますが、くだけた<ruby>話し言葉<rt>はなしことば</rt></ruby>では「<ruby>食<rt>た</rt></ruby>べれる・<ruby>見<rt>み</rt></ruby>れる」のような「ら<ruby>抜<rt>ぬ</rt></ruby>き<ruby>言葉<rt>ことば</rt></ruby>」も<ruby>耳<rt>みみ</rt></ruby>にします。<ruby>試験<rt>しけん</rt></ruby>や<ruby>仕事<rt>しごと</rt></ruby>では「られる」を<ruby>正確<rt>せいかく</rt></ruby>に<ruby>使<rt>つか</rt></ruby>うことが<ruby>大切<rt>たいせつ</rt></ruby>です。",
+    "nuance_en": "The potential form covers two major meanings. Usage 1 (Ability): expressing a person's skill, talent, or physical capability (e.g., Suzuki can speak English). Usage 2 (Situational possibility): expressing that external conditions, rules, facilities, or time make an action possible (e.g., With this card, you can borrow books at Soramino Library). While shortened 'ra-nuki' forms like tabereru or mireru are common in casual speech, proper 'rareru' forms are expected in formal situations, writing, and exams.",
+    "trap_ja": "<ruby>英語<rt>えいご</rt></ruby>の「can see / can hear」に<ruby>引<rt>ひ</rt></ruby>かれて、「<ruby>見<rt>み</rt></ruby>える／<ruby>聞<rt>き</rt></ruby>こえる」と「<ruby>見<rt>み</rt></ruby>られる／<ruby>聞<rt>き</rt></ruby>ける」を<ruby>混同<rt>こんどう</rt></ruby>する<ruby>誤用<rt>ごよう</rt></ruby>が<ruby>非常<rt>ひじょう</rt></ruby>に<ruby>多<rt>おお</rt></ruby>く<ruby>見<rt>み</rt></ruby>られます。「<ruby>見<rt>み</rt></ruby>える／<ruby>聞<rt>き</rt></ruby>こえる」は<ruby>視界<rt>しかい</rt></ruby>や<ruby>耳<rt>みみ</rt></ruby>に<ruby>自然<rt>しぜん</rt></ruby>に<ruby>入<rt>はい</rt></ruby>ってくる<ruby>自発<rt>じはつ</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>知覚<rt>ちかく</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>し、「<ruby>見<rt>み</rt></ruby>られる／<ruby>聞<rt>き</rt></ruby>ける」は<ruby>自分<rt>じぶん</rt></ruby>の<ruby>意志<rt>いし</rt></ruby>や<ruby>条件<rt>じょうけん</rt></ruby>によって<ruby>視聴<rt>しちょう</rt></ruby>できることを<ruby>表<rt>あらわ</rt></ruby>します。また「わかる」を<ruby>可能<rt>かのう</rt></ruby><ruby>形<rt>けい</rt></ruby>にして「わかれる」とすると「<ruby>別<rt>わか</rt></ruby>れる（<ruby>別離<rt>べつり</rt></ruby>）」という<ruby>意味<rt>いみ</rt></ruby>に<ruby>変<rt>か</rt></ruby>わってしまいます。",
+    "trap_en": "Because English uses 'can see / can hear' for both, learners frequently confuse mieru/kikoeru with mirareru/kikeru. Mieru/kikoeru describe involuntary perception that naturally reaches your eyes or ears, while mirareru/kikeru express intentional viewing/listening enabled by conditions. Also, never turn wakaru into wakareru, which means 'to part ways.'",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「<ruby>窓<rt>まど</rt></ruby>から<ruby>富士山<rt>ふじさん</rt></ruby>が<ruby>自然<rt>しぜん</rt></ruby>に<ruby>見<rt>み</rt></ruby>える」は<ruby>自発<rt>じはつ</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>知覚<rt>ちかく</rt></ruby>なので、<ruby>可能<rt>かのう</rt></ruby><ruby>形<rt>けい</rt></ruby>の「<ruby>見<rt>み</rt></ruby>られる」ではなく「<ruby>見<rt>み</rt></ruby>える」を<ruby>使<rt>つか</rt></ruby>うのが<ruby>自然<rt>しぜん</rt></ruby>です。",
+        "reason_en": "Seeing Mt. Fuji naturally from a window is involuntary perception, so 'mieru' should be used instead of 'mirareru.'",
+        "sentence": "<ruby>晴<rt>は</rt></ruby>れた<ruby>日<rt>ひ</rt></ruby>には、はるみの<ruby>駅<rt>えき</rt></ruby>のホームから<ruby>遠<rt>とお</rt></ruby>くの<ruby>海<rt>うみ</rt></ruby>がきれいに<ruby>見<rt>み</rt></ruby>られます。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「わかる」には<ruby>可能<rt>かのう</rt></ruby><ruby>形<rt>けい</rt></ruby>がありません。<ruby>理解<rt>りかい</rt></ruby>できると<ruby>言<rt>い</rt></ruby>いたいときはそのまま「わかる」を<ruby>使<rt>つか</rt></ruby>います。",
+        "reason_en": "'Wakaru' has no potential form; simply use 'wakaru' to mean 'can understand.'",
+        "sentence": "<ruby>高橋<rt>たかはし</rt></ruby><ruby>先生<rt>せんせい</rt></ruby>の<ruby>説明<rt>せつめい</rt></ruby>はとても<ruby>丁寧<rt>ていねい</rt></ruby>なので、<ruby>難<rt>むずか</rt></ruby>しい<ruby>文法<rt>ぶんぽう</rt></ruby>もすぐわかれました。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "<ruby>条件<rt>じょうけん</rt></ruby>（<ruby>予約<rt>よやく</rt></ruby>すれば）によって<ruby>意図<rt>いと</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>鑑賞<rt>かんしょう</rt></ruby>できる<ruby>状況<rt>じょうきょう</rt></ruby><ruby>可能<rt>かのう</rt></ruby>なので、「<ruby>見<rt>み</rt></ruby>られる」と<ruby>助詞<rt>じょし</rt></ruby>「が」が<ruby>完璧<rt>かんぺき</rt></ruby>に<ruby>機能<rt>きのう</rt></ruby>しています。",
+        "reason_en": "Because intentional viewing is enabled by a condition (making a reservation), 'mirareru' with 'ga' is completely natural.",
+        "sentence": "<ruby>事前<rt>じぜん</rt></ruby>に<ruby>予約<rt>よやく</rt></ruby>をすれば、ことほ<ruby>美術館<rt>びじゅつかん</rt></ruby>の<ruby>特別<rt>とくべつ</rt></ruby><ruby>展示<rt>てんじ</rt></ruby>が<ruby>無料<rt>むりょう</rt></ruby>で<ruby>見<rt>み</rt></ruby>られます。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "<ruby>可能<rt>かのう</rt></ruby><ruby>形<rt>けい</rt></ruby>（〜られる／〜える）",
+        "form_en": "Potential form",
+        "badge": "日常・会話向き",
+        "badge_type": "good",
+        "nuance_ja": "<ruby>日常<rt>にちじょう</rt></ruby><ruby>会話<rt>かいわ</rt></ruby>から<ruby>書き言葉<rt>かきことば</rt></ruby>まで<ruby>最<rt>もっと</rt></ruby>もよく<ruby>使<rt>つか</rt></ruby>われる<ruby>自然<rt>しぜん</rt></ruby>な<ruby>表現<rt>ひょうげん</rt></ruby>。<ruby>能力<rt>のうりょく</rt></ruby><ruby>可能<rt>かのう</rt></ruby>にも<ruby>状況<rt>じょうきょう</rt></ruby><ruby>可能<rt>かのう</rt></ruby>にも<ruby>幅広<rt>はばひろ</rt></ruby>く<ruby>使<rt>つか</rt></ruby>える。",
+        "nuance_en": "The most natural and versatile expression across daily conversation and writing for both ability and situational possibility.",
+        "example": "<ruby>毎日<rt>まいにち</rt></ruby><ruby>練習<rt>れんしゅう</rt></ruby>したので、ようやく<ruby>自転車<rt>じてんしゃ</rt></ruby>に<ruby>乗<rt>の</rt></ruby>れるようになった。"
+      },
+      {
+        "form": "〜ことができる",
+        "form_en": "koto ga dekiru",
+        "badge": "やや硬い・説明的",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>可能<rt>かのう</rt></ruby><ruby>形<rt>けい</rt></ruby>より<ruby>少<rt>すこ</rt></ruby>し<ruby>丁寧<rt>ていねい</rt></ruby>で<ruby>改<rt>あらた</rt></ruby>まった<ruby>響<rt>ひび</rt></ruby>き。<ruby>案内<rt>あんない</rt></ruby><ruby>文<rt>ぶん</rt></ruby>、<ruby>説明<rt>せつめい</rt></ruby><ruby>書<rt>しょ</rt></ruby>、スピーチなどで<ruby>客観<rt>きゃっかん</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>条件<rt>じょうけん</rt></ruby>を<ruby>述<rt>の</rt></ruby>べるときに<ruby>好<rt>この</rt></ruby>まれる。",
+        "nuance_en": "Slightly more formal and explanatory than the potential form; preferred in notices, manuals, and speeches.",
+        "example": "この<ruby>機械<rt>きかい</rt></ruby>では、<ruby>現金<rt>げんきん</rt></ruby>だけでなく<ruby>交通<rt>こうつう</rt></ruby><ruby>系<rt>けい</rt></ruby>カードも<ruby>使<rt>つか</rt></ruby>うことができます。"
+      },
+      {
+        "form": "<ruby>見<rt>み</rt></ruby>える／<ruby>聞<rt>き</rt></ruby>こえる",
+        "form_en": "mieru / kikoeru",
+        "badge": "自発的な知覚",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>見<rt>み</rt></ruby>よう・<ruby>聞<rt>き</rt></ruby>こうとしなくても<ruby>自然<rt>しぜん</rt></ruby>に<ruby>目<rt>め</rt></ruby>や<ruby>耳<rt>みみ</rt></ruby>に<ruby>入<rt>はい</rt></ruby>ってくる<ruby>状態<rt>じょうたい</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す。「を」は<ruby>使<rt>つか</rt></ruby>わず<ruby>必<rt>かなら</rt></ruby>ず「が」をとる。",
+        "nuance_en": "Describes what naturally enters your sight or hearing without deliberate effort; always takes 'ga,' never 'o.'",
+        "example": "<ruby>窓<rt>まど</rt></ruby>を<ruby>開<rt>あ</rt></ruby>けると、ことほ<ruby>公園<rt>こうえん</rt></ruby>から<ruby>子<rt>こ</rt></ruby>どもたちの<ruby>元気<rt>げんき</rt></ruby>な<ruby>声<rt>こえ</rt></ruby>が<ruby>聞<rt>き</rt></ruby>こえる。"
+      }
+    ]
+  },
+  "64": {
+    "formula": "Ⅰグループ（<ruby>五<rt>ご</rt></ruby><ruby>段<rt>だん</rt></ruby><ruby>動詞<rt>どうし</rt></ruby>）：う<ruby>段<rt>だん</rt></ruby> ➔ お<ruby>段<rt>だん</rt></ruby>＋<strong>う</strong>（<ruby>例<rt>れい</rt></ruby>：<ruby>行<rt>い</rt></ruby>く➔<ruby>行<rt>い</rt></ruby>こう、<ruby>飲<rt>の</rt></ruby>む➔<ruby>飲<rt>の</rt></ruby>もう）<br>Ⅱグループ（<ruby>一段<rt>いちだん</rt></ruby><ruby>動詞<rt>どうし</rt></ruby>）：る ➔<strong>よう</strong>（<ruby>例<rt>れい</rt></ruby>：<ruby>食<rt>た</rt></ruby>べる➔<ruby>食<rt>た</rt></ruby>べよう、<ruby>寝<rt>ね</rt></ruby>る➔<ruby>寝<rt>ね</rt></ruby>よう）<br>Ⅲグループ（<ruby>不規則<rt>ふきそく</rt></ruby><ruby>動詞<rt>どうし</rt></ruby>）：する ➔<strong>しよう</strong>、<ruby>来<rt>く</rt></ruby>る（くる） ➔<strong><ruby>来<rt>こ</rt></ruby>よう（こよう）</strong>",
+    "notes_ja": "<ruby>丁寧<rt>ていねい</rt></ruby>な<ruby>誘<rt>さそ</rt></ruby>い<ruby>表現<rt>ひょうげん</rt></ruby>「〜ましょう」の<ruby>普通<rt>ふつう</rt></ruby><ruby>形<rt>けい</rt></ruby>（カジュアルな<ruby>形<rt>かたち</rt></ruby>）です。<ruby>自分<rt>じぶん</rt></ruby>の<ruby>意志<rt>いし</rt></ruby>でコントロールできる「<ruby>意志<rt>いし</rt></ruby><ruby>動詞<rt>どうし</rt></ruby>」にのみ<ruby>接続<rt>せつぞく</rt></ruby>します。「わかる」「ある」「<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>る」などの<ruby>無<rt>む</rt></ruby><ruby>意志<rt>いし</rt></ruby><ruby>動詞<rt>どうし</rt></ruby>には<ruby>原則<rt>げんそく</rt></ruby>として<ruby>使<rt>つか</rt></ruby>いません。<ruby>文末<rt>ぶんまつ</rt></ruby>に「か」をつけて「〜ようか」とすると、<ruby>優<rt>やさ</rt></ruby>しい<ruby>提案<rt>ていあん</rt></ruby>や<ruby>申し出<rt>もうしで</rt></ruby>の<ruby>表現<rt>ひょうげん</rt></ruby>になります。",
+    "notes_en": "This is the plain (casual) equivalent of the polite '~mashou.' It attaches only to volitional verbs that a person can intentionally control, not non-volitional verbs like wakaru, aru, or ame ga furu. Adding 'ka' at the end (~you ka) creates a gentle suggestion or offer.",
+    "nuance_ja": "<ruby>意向<rt>いこう</rt></ruby><ruby>形<rt>けい</rt></ruby>は<ruby>親<rt>した</rt></ruby>しい<ruby>人間<rt>にんげん</rt></ruby><ruby>関係<rt>かんけい</rt></ruby>で<ruby>温<rt>あたた</rt></ruby>かく<ruby>使<rt>つか</rt></ruby>われる<ruby>表現<rt>ひょうげん</rt></ruby>で、<ruby>主<rt>おも</rt></ruby>に<ruby>三<rt>みっ</rt></ruby>つの<ruby>働<rt>はたら</rt></ruby>きがあります。【<ruby>用法<rt>ようほう</rt></ruby>1：<ruby>誘<rt>さそ</rt></ruby>い（Let's ~）】<ruby>友人<rt>ゆうじん</rt></ruby>や<ruby>家族<rt>かぞく</rt></ruby>に「<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>何<rt>なん</rt></ruby>かをしよう」と<ruby>気軽<rt>きがる</rt></ruby>に<ruby>誘<rt>さそ</rt></ruby>います（<ruby>例<rt>れい</rt></ruby>：ななほカフェでお<ruby>茶<rt>ちゃ</rt></ruby>を<ruby>飲<rt>の</rt></ruby>もう！）。【<ruby>用法<rt>ようほう</rt></ruby>2：<ruby>自分<rt>じぶん</rt></ruby>の<ruby>決意<rt>けつい</rt></ruby>・<ruby>独り言<rt>ひとりごと</rt></ruby>】「よし、<ruby>今日<rt>きょう</rt></ruby>から<ruby>毎日<rt>まいにち</rt></ruby><ruby>早起<rt>はやお</rt></ruby>きしよう」のように、<ruby>自分<rt>じぶん</rt></ruby><ruby>自身<rt>じしん</rt></ruby>への<ruby>誓<rt>ちかい</rt></ruby>いやその<ruby>場<rt>ば</rt></ruby>の<ruby>決断<rt>けつだん</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>します。【<ruby>用法<rt>ようほう</rt></ruby>3：<ruby>提案<rt>ていあん</rt></ruby>・<ruby>申し出<rt>もうしで</rt></ruby>（〜ようか）】「<ruby>窓<rt>まど</rt></ruby>を<ruby>開<rt>あ</rt></ruby>けようか？」「そろそろ<ruby>帰<rt>かえ</rt></ruby>ろうか？」のように、<ruby>相手<rt>あいて</rt></ruby>の<ruby>意向<rt>いこう</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>しながら<ruby>優<rt>やさ</rt></ruby>しく<ruby>提案<rt>ていあん</rt></ruby>したり<ruby>手伝<rt>てつだ</rt></ruby>いを<ruby>申し出<rt>もうしで</rt></ruby>たりします。<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>に<ruby>直接<rt>ちょくせつ</rt></ruby>「〜しよう」と<ruby>言<rt>い</rt></ruby>うと<ruby>馴れ馴<rt>なれな</rt></ruby>れしく<ruby>失礼<rt>しつれい</rt></ruby>になるため、<ruby>必<rt>かなら</rt></ruby>ず「〜ましょう」を<ruby>使<rt>つか</rt></ruby>います。",
+    "nuance_en": "The volitional form is warm and informal, serving three main functions. Usage 1 (Invitation): casually inviting friends or family to do something together (Let's get tea at Nanaho Cafe!). Usage 2 (Self-determination/monologue): voicing an on-the-spot decision or resolve to yourself (Okay, I'll wake up early every day!). Usage 3 (Offer/suggestion with 'ka'): gently offering help or checking the other person's preference (Shall I open the window?). Because it is plain style, never use it directly toward superiors—use '~mashou' instead.",
+    "trap_ja": "Ⅱグループ<ruby>動詞<rt>どうし</rt></ruby>の「<ruby>寝<rt>ね</rt></ruby>る」「<ruby>見<rt>み</rt></ruby>る」をⅠグループと<ruby>混同<rt>こんどう</rt></ruby>して「<ruby>寝<rt>ね</rt></ruby>ろう」「<ruby>見<rt>み</rt></ruby>ろう」としてしまう<ruby>活用<rt>かつよう</rt></ruby>ミスが<ruby>定番<rt>ていばん</rt></ruby>の<ruby>落とし穴<rt>おとしあな</rt></ruby>です。また、<ruby>会社<rt>かいしゃ</rt></ruby>の<ruby>上司<rt>じょうし</rt></ruby>や<ruby>先生<rt>せんせい</rt></ruby>に<ruby>向<rt>む</rt></ruby>かって「<ruby>先生<rt>せんせい</rt></ruby>、<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>昼<rt>ひる</rt></ruby>ごはんを<ruby>食<rt>た</rt></ruby>べよう！」と<ruby>言<rt>い</rt></ruby>ってしまうと、ため<ruby>口<rt>ぐち</rt></ruby>になり<ruby>大変<rt>たいへん</rt></ruby><ruby>失礼<rt>しつれい</rt></ruby>にあたります。さらに、<ruby>意向<rt>いこう</rt></ruby><ruby>形<rt>けい</rt></ruby>に<ruby>否定<rt>ひてい</rt></ruby><ruby>形<rt>けい</rt></ruby>はないため「〜しないでおこう」と<ruby>言い換<rt>いいか</rt></ruby>える<ruby>点<rt>てん</rt></ruby>も<ruby>押<rt>お</rt></ruby>さえましょう。",
+    "trap_en": "A classic mistake is conjugating Group 2 verbs like neru or miru as Group 1 (*nerou / *mirou instead of neyou / miyou). Another major pitfall is using the casual volitional form directly to a teacher or boss, which sounds impolite. Also note there is no simple negative volitional at this level; instead use expressions like '~naide okou.'",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「<ruby>寝<rt>ね</rt></ruby>る」はⅡグループ（<ruby>一段<rt>いちだん</rt></ruby><ruby>動詞<rt>どうし</rt></ruby>）なので「る」を<ruby>取<rt>と</rt></ruby>って「よう」をつけます。「<ruby>寝<rt>ね</rt></ruby>ろう」は<ruby>誤<rt>あやま</rt></ruby>った<ruby>活用<rt>かつよう</rt></ruby>です。",
+        "reason_en": "'Neru' is a Group 2 verb, so drop 'ru' and add 'you' (neyou). 'Nerou' is an incorrect conjugation.",
+        "sentence": "<ruby>明日<rt>あした</rt></ruby>は<ruby>早朝<rt>そうちょう</rt></ruby>から<ruby>旅行<rt>りょこう</rt></ruby>だから、<ruby>今夜<rt>こんや</rt></ruby>は<ruby>早<rt>はや</rt></ruby>めに<ruby>寝<rt>ね</rt></ruby>ろう。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "<ruby>目上<rt>めうえ</rt></ruby>の<ruby>先生<rt>せんせい</rt></ruby>に<ruby>対<rt>たい</rt></ruby>して<ruby>普通<rt>ふつう</rt></ruby><ruby>形<rt>けい</rt></ruby>の<ruby>意向<rt>いこう</rt></ruby><ruby>形<rt>けい</rt></ruby>「<ruby>行<rt>い</rt></ruby>こう」を<ruby>直接<rt>ちょくせつ</rt></ruby><ruby>使<rt>つか</rt></ruby>うのは<ruby>失礼<rt>しつれい</rt></ruby>です。「<ruby>行<rt>い</rt></ruby>きませんか」「<ruby>行<rt>い</rt></ruby>きましょう」を<ruby>使<rt>つか</rt></ruby>います。",
+        "reason_en": "Using the casual volitional directly to a teacher is impolite; use '~masen ka' or '~mashou' instead.",
+        "sentence": "<ruby>吉田<rt>よしだ</rt></ruby><ruby>先生<rt>せんせい</rt></ruby>、<ruby>授業<rt>じゅぎょう</rt></ruby>のあとで<ruby>一緒<rt>いっしょ</rt></ruby>にコーヒーを<ruby>飲<rt>の</rt></ruby>もうか。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "<ruby>親<rt>した</rt></ruby>しい<ruby>友人<rt>ゆうじん</rt></ruby>に<ruby>対<rt>たい</rt></ruby>する<ruby>優<rt>やさ</rt></ruby>しい<ruby>申し出<rt>もうしで</rt></ruby>として「<ruby>持<rt>も</rt></ruby>とうか」が<ruby>自然<rt>しぜん</rt></ruby>で<ruby>適切<rt>てきせつ</rt></ruby>な<ruby>距離<rt>きょり</rt></ruby><ruby>感<rt>かん</rt></ruby>で<ruby>使<rt>つか</rt></ruby>われています。",
+        "reason_en": "'Motou ka' is a natural, friendly offer of help directed at a close friend.",
+        "sentence": "そのカバン、<ruby>重<rt>おも</rt></ruby>そうだね。はるみの<ruby>駅<rt>えき</rt></ruby>まで<ruby>僕<rt>ぼく</rt></ruby>が<ruby>半分<rt>はんぶん</rt></ruby><ruby>持<rt>も</rt></ruby>とうか。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "<ruby>意向<rt>いこう</rt></ruby><ruby>形<rt>けい</rt></ruby>（〜よう／〜おう）",
+        "form_en": "Volitional form",
+        "badge": "親しい間柄・独り言",
+        "badge_type": "good",
+        "nuance_ja": "<ruby>家族<rt>かぞく</rt></ruby>・<ruby>友人<rt>ゆうじん</rt></ruby>・<ruby>親<rt>した</rt></ruby>しい<ruby>同僚<rt>どうりょう</rt></ruby>への<ruby>気軽<rt>きがる</rt></ruby>な<ruby>誘<rt>さそ</rt></ruby>いや、<ruby>自分<rt>じぶん</rt></ruby>の<ruby>心<rt>こころ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>の<ruby>決意<rt>けつい</rt></ruby>・<ruby>独り言<rt>ひとりごと</rt></ruby>に<ruby>使<rt>つか</rt></ruby>う<ruby>普通<rt>ふつう</rt></ruby><ruby>形<rt>けい</rt></ruby>。",
+        "nuance_en": "Casual form used for inviting family, friends, or close colleagues, as well as personal resolve and self-talk.",
+        "example": "<ruby>天気<rt>てんき</rt></ruby>がいいから、<ruby>昼休<rt>ひるやす</rt></ruby>みはことほ<ruby>公園<rt>こうえん</rt></ruby>で<ruby>弁当<rt>べんとう</rt></ruby>を<ruby>食<rt>た</rt></ruby>べよう。"
+      },
+      {
+        "form": "〜ましょう",
+        "form_en": "~mashou",
+        "badge": "丁寧な誘い",
+        "badge_type": "good",
+        "nuance_ja": "<ruby>意向<rt>いこう</rt></ruby><ruby>形<rt>けい</rt></ruby>の<ruby>丁寧<rt>ていねい</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>。<ruby>同僚<rt>どうりょう</rt></ruby>・<ruby>知人<rt>ちじん</rt></ruby>・クラスメートや、<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>とも<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>何<rt>なん</rt></ruby>かをするときに<ruby>広<rt>ひろ</rt></ruby>く<ruby>使<rt>つか</rt></ruby>える。",
+        "nuance_en": "Polite counterpart of the volitional form; safe with acquaintances, classmates, colleagues, and group activities.",
+        "example": "そろそろ<ruby>時間<rt>じかん</rt></ruby>ですので、<ruby>次<rt>つぎ</rt></ruby>の<ruby>会議<rt>かいぎ</rt></ruby><ruby>室<rt>しつ</rt></ruby>へ<ruby>移動<rt>いどう</rt></ruby>しましょう。"
+      },
+      {
+        "form": "〜ませんか",
+        "form_en": "~masen ka",
+        "badge": "配慮ある誘い",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>相手<rt>あいて</rt></ruby>の<ruby>都合<rt>つごう</rt></ruby>や<ruby>気持<rt>きも</rt></ruby>ちを<ruby>尊重<rt>そんちょう</rt></ruby>して「よかったらどうですか」と<ruby>尋<rt>たず</rt></ruby>ねる<ruby>丁寧<rt>ていねい</rt></ruby>な<ruby>誘<rt>さそ</rt></ruby>い。<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>にも<ruby>安心<rt>あんしん</rt></ruby>。",
+        "nuance_en": "Considerate polite invitation that leaves room for the listener to decline; ideal for superiors or new acquaintances.",
+        "example": "<ruby>週末<rt>しゅうまつ</rt></ruby>、<ruby>新<rt>あたら</rt></ruby>しくできたななほカフェへ<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>行<rt>い</rt></ruby>きませんか。"
+      }
+    ]
+  },
+  "65": {
+    "formula": "<strong><ruby>動詞<rt>どうし</rt></ruby>の<ruby>意向<rt>いこう</rt></ruby><ruby>形<rt>けい</rt></ruby>（〜よう／〜おう）</strong> ＋ <strong>と<ruby>思<rt>おも</rt></ruby>う／と<ruby>思<rt>おも</rt></ruby>っている</strong><br>（<ruby>丁寧<rt>ていねい</rt></ruby><ruby>形<rt>けい</rt></ruby>：<strong>〜ようと<ruby>思<rt>おも</rt></ruby>います／〜ようと<ruby>思<rt>おも</rt></ruby>っています</strong>）",
+    "notes_ja": "<ruby>動詞<rt>どうし</rt></ruby>の<ruby>意向<rt>いこう</rt></ruby><ruby>形<rt>けい</rt></ruby>に「と<ruby>思<rt>おも</rt></ruby>う」「と<ruby>思<rt>おも</rt></ruby>っている」をつなげて、<ruby>話者<rt>わしゃ</rt></ruby>の<ruby>今後<rt>こんご</rt></ruby>の<ruby>意志<rt>いし</rt></ruby>や<ruby>計画<rt>けいかく</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>します。<ruby>辞書<rt>じしょ</rt></ruby><ruby>形<rt>けい</rt></ruby>に「と<ruby>思<rt>おも</rt></ruby>う」をつけると「〜だろう（<ruby>推量<rt>すいりょう</rt></ruby>）」の<ruby>意味<rt>いみ</rt></ruby>に<ruby>変<rt>か</rt></ruby>わってしまうため<ruby>注意<rt>ちゅうい</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>です。なお、「〜しないでおこうと<ruby>思<rt>おも</rt></ruby>う」「〜のはやめようと<ruby>思<rt>おも</rt></ruby>う」のように<ruby>否定<rt>ひてい</rt></ruby>の<ruby>意向<rt>いこう</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す<ruby>場合<rt>ばあい</rt></ruby>は、<ruby>形<rt>かたち</rt></ruby>を<ruby>工夫<rt>くふう</rt></ruby>して<ruby>表現<rt>ひょうげん</rt></ruby>します。",
+    "notes_en": "Attach 'to omou' or 'to omotte iru' to a verb's volitional form to express intention or plans. Be careful not to use the dictionary form before 'to omou,' as that changes the meaning to a guess or prediction ('I think it will ~'). To express an intention NOT to do something, rephrase with '~naide okou to omou' or '~no wa yameyou to omou.'",
+    "nuance_ja": "「〜ようと<ruby>思<rt>おも</rt></ruby>う」と「〜ようと<ruby>思<rt>おも</rt></ruby>っている」には<ruby>大切<rt>たいせつ</rt></ruby>な<ruby>使い分<rt>つかいわ</rt></ruby>けがあります。【〜ようと<ruby>思<rt>おも</rt></ruby>う】<ruby>今<rt>いま</rt></ruby>その<ruby>場<rt>ば</rt></ruby>で<ruby>思<rt>おも</rt></ruby>いついた<ruby>決断<rt>けつだん</rt></ruby>や、<ruby>話<rt>はな</rt></ruby>しながら<ruby>決<rt>き</rt></ruby>めた<ruby>軽<rt>かる</rt></ruby>い<ruby>意志<rt>いし</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>します（<ruby>例<rt>れい</rt></ruby>：<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>りそうだから、<ruby>傘<rt>かさ</rt></ruby>を<ruby>持<rt>も</rt></ruby>って<ruby>行<rt>い</rt></ruby>こうと<ruby>思<rt>おも</rt></ruby>います）。<ruby>話者<rt>わしゃ</rt></ruby><ruby>本人<rt>ほんにん</rt></ruby>（<ruby>一人称<rt>いちにんしょう</rt></ruby>）の<ruby>気持<rt>きも</rt></ruby>ちにしか<ruby>使<rt>つか</rt></ruby>えません。【〜ようと<ruby>思<rt>おも</rt></ruby>っている】<ruby>以前<rt>いぜん</rt></ruby>からずっと<ruby>心<rt>こころ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で<ruby>温<rt>あたた</rt></ruby>めてきた<ruby>継続<rt>けいぞく</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>計画<rt>けいかく</rt></ruby>・<ruby>希望<rt>きぼう</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>します（<ruby>例<rt>れい</rt></ruby>：<ruby>来年<rt>らいねん</rt></ruby>ははるみの<ruby>大学<rt>だいがく</rt></ruby>へ<ruby>進学<rt>しんがく</rt></ruby>しようと<ruby>思<rt>おも</rt></ruby>っています）。また、<ruby>自分<rt>じぶん</rt></ruby><ruby>以外<rt>いがい</rt></ruby>の<ruby>第三者<rt>だいさんしゃ</rt></ruby>の<ruby>計画<rt>けいかく</rt></ruby>を<ruby>伝<rt>つた</rt></ruby>えるときは「〜ようと<ruby>思<rt>おも</rt></ruby>っているそうだ／らしい」のように<ruby>必<rt>かなら</rt></ruby>ず「<ruby>思<rt>おも</rt></ruby>っている」を<ruby>使<rt>つか</rt></ruby>います。「〜つもりだ」よりも<ruby>控<rt>ひか</rt></ruby>えめで<ruby>柔<rt>やわ</rt></ruby>らかい<ruby>響<rt>ひび</rt></ruby>きがあるため、<ruby>日常<rt>にちじょう</rt></ruby><ruby>会話<rt>かいわ</rt></ruby>や<ruby>職場<rt>しょくば</rt></ruby>でも<ruby>非常<rt>ひじょう</rt></ruby>に<ruby>好<rt>この</rt></ruby>まれる<ruby>表現<rt>ひょうげん</rt></ruby>です。",
+    "nuance_en": "There is a key distinction between the two endings. '~you to omou' expresses a decision formed right on the spot while speaking (e.g., It looks like rain, so I think I'll bring an umbrella) and is restricted to the first person. '~you to omotte iru' expresses an ongoing plan or intention you have been considering for some time (e.g., I've been thinking of entering Harumino University next year), and it is the required form when reporting a third person's plan (with sou da / rashii). Softer and more modest than '~tsumori da,' it is widely preferred in polite conversation.",
+    "trap_ja": "<ruby>英語<rt>えいご</rt></ruby>の「I think I will not go」を<ruby>直訳<rt>ちょくやく</rt></ruby>して「<ruby>行<rt>い</rt></ruby>かないようと<ruby>思<rt>おも</rt></ruby>う」と<ruby>言<rt>い</rt></ruby>う<ruby>誤用<rt>ごよう</rt></ruby>が<ruby>非常<rt>ひじょう</rt></ruby>に<ruby>目立<rt>めだ</rt></ruby>ちますが、<ruby>意向<rt>いこう</rt></ruby><ruby>形<rt>けい</rt></ruby>に「ない」を<ruby>直接<rt>ちょくせつ</rt></ruby>つけることはできません。「<ruby>行<rt>い</rt></ruby>かないつもりだ」「<ruby>行<rt>い</rt></ruby>くのはやめようと<ruby>思<rt>おも</rt></ruby>う」と<ruby>言い換<rt>いいか</rt></ruby>えます。また、<ruby>第三者<rt>だいさんしゃ</rt></ruby>の<ruby>計画<rt>けいかく</rt></ruby>に<ruby>対<rt>たい</rt></ruby>して「<ruby>鈴木<rt>すずき</rt></ruby>さんは<ruby>来月<rt>らいげつ</rt></ruby><ruby>引っ越<rt>ひっこ</rt></ruby>そうと<ruby>思<rt>おも</rt></ruby>う」と<ruby>言<rt>い</rt></ruby>い<ruby>切<rt>き</rt></ruby>るのも<ruby>不自然<rt>ふしぜん</rt></ruby>で、「<ruby>引っ越<rt>ひっこ</rt></ruby>そうと<ruby>思<rt>おも</rt></ruby>っているそうだ」にする<ruby>必要<rt>ひつよう</rt></ruby>があります。",
+    "trap_en": "Translating 'I think I won't go' literally as '*ikanai you to omou' is a very common error—you cannot attach 'you' to a negative verb. Rephrase as 'ikanai tsumori da' or 'iku no wa yameyou to omou.' Also avoid stating a third person's mind directly with 'to omou'; use 'to omotte iru sou da / rashii.'",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「ない<ruby>形<rt>かたち</rt></ruby>＋ようと<ruby>思<rt>おも</rt></ruby>う」という<ruby>接続<rt>せつぞく</rt></ruby>は<ruby>存在<rt>そんざい</rt></ruby>しません。「<ruby>行<rt>い</rt></ruby>かないでおこう」「やめよう」などと<ruby>言い換<rt>いいか</rt></ruby>えます。",
+        "reason_en": "You cannot attach 'you to omou' to a negative verb; use 'yameyou to omou' or 'ikanai tsumori da.'",
+        "sentence": "<ruby>今日<rt>きょう</rt></ruby>は<ruby>少<rt>すこ</rt></ruby>し<ruby>熱<rt>ねつ</rt></ruby>があるので、<ruby>午後<rt>ごご</rt></ruby>の<ruby>練習<rt>れんしゅう</rt></ruby>には<ruby>行<rt>い</rt></ruby>かないようと<ruby>思<rt>おも</rt></ruby>います。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "<ruby>第三者<rt>だいさんしゃ</rt></ruby>（<ruby>小林<rt>こばやし</rt></ruby>さん）の<ruby>継続<rt>けいぞく</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>計画<rt>けいかく</rt></ruby>には「〜ようと<ruby>思<rt>おも</rt></ruby>う」は<ruby>使<rt>つか</rt></ruby>えません。「〜ようと<ruby>思<rt>おも</rt></ruby>っているそうだ」にします。",
+        "reason_en": "You cannot use '~you to omou' for a third person's ongoing plan; use '~you to omotte iru sou da.'",
+        "sentence": "<ruby>小林<rt>こばやし</rt></ruby>さんは<ruby>来年<rt>らいねん</rt></ruby>の<ruby>夏<rt>なつ</rt></ruby>に<ruby>北海道<rt>ほっかいどう</rt></ruby>へ<ruby>旅行<rt>りょこう</rt></ruby>しようと<ruby>思<rt>おも</rt></ruby>います。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "<ruby>以前<rt>いぜん</rt></ruby>から<ruby>温<rt>あたた</rt></ruby>めている<ruby>自分<rt>じぶん</rt></ruby><ruby>自身<rt>じしん</rt></ruby>の<ruby>計画<rt>けいかく</rt></ruby>を、<ruby>控<rt>ひか</rt></ruby>えめで<ruby>自然<rt>しぜん</rt></ruby>な「〜ようと<ruby>思<rt>おも</rt></ruby>っています」で<ruby>上手<rt>じょうず</rt></ruby>に<ruby>表現<rt>ひょうげん</rt></ruby>しています。",
+        "reason_en": "Naturally and modestly expresses an ongoing personal plan using '~you to omotte imasu.'",
+        "sentence": "<ruby>来月<rt>らいげつ</rt></ruby>から<ruby>週<rt>しゅう</rt></ruby>に<ruby>二<rt>に</rt></ruby><ruby>回<rt>かい</rt></ruby>、ことほ<ruby>市民<rt>しみん</rt></ruby>プールで<ruby>泳<rt>およ</rt></ruby>ぐ<ruby>練習<rt>れんしゅう</rt></ruby>を<ruby>始<rt>はじ</rt></ruby>めようと<ruby>思<rt>おも</rt></ruby>っています。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "〜ようと<ruby>思<rt>おも</rt></ruby>う／<ruby>思<rt>おも</rt></ruby>っている",
+        "form_en": "~you to omou / omotte iru",
+        "badge": "柔らか・控えめ",
+        "badge_type": "good",
+        "nuance_ja": "「まだ<ruby>確定<rt>かくてい</rt></ruby>ではないが、そうするつもりで<ruby>考<rt>かんが</rt></ruby>えている」という<ruby>柔<rt>やわ</rt></ruby>らかいニュアンス。<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>にも<ruby>自然<rt>しぜん</rt></ruby>に<ruby>使<rt>つか</rt></ruby>える。",
+        "nuance_en": "Soft and modest tone implying 'I'm thinking of doing ~' without sounding overly rigid; polite even with superiors.",
+        "example": "<ruby>今度<rt>こんど</rt></ruby>の<ruby>連休<rt>れんきゅう</rt></ruby>は、<ruby>実家<rt>じっか</rt></ruby>に<ruby>帰<rt>かえ</rt></ruby>ってゆっくり<ruby>休<rt>やす</rt></ruby>もうと<ruby>思<rt>おも</rt></ruby>っています。"
+      },
+      {
+        "form": "〜つもりだ",
+        "form_en": "~tsumori da",
+        "badge": "強い意志・確定寄り",
+        "badge_type": "neutral",
+        "nuance_ja": "「〜ようと<ruby>思<rt>おも</rt></ruby>っている」より<ruby>決意<rt>けつい</rt></ruby>が<ruby>固<rt>かた</rt></ruby>く<ruby>明確<rt>めいかく</rt></ruby>。<ruby>否定<rt>ひてい</rt></ruby>の「〜ないつもりだ」も<ruby>簡単<rt>かんたん</rt></ruby>に<ruby>作<rt>つく</rt></ruby>れるが、<ruby>少<rt>すこ</rt></ruby>しきっぱりした<ruby>印象<rt>いんしょう</rt></ruby>。",
+        "nuance_en": "Conveys firmer, more settled determination and easily takes negatives (~nai tsumori da), though slightly more assertive.",
+        "example": "<ruby>今夜<rt>こんや</rt></ruby>は<ruby>大事<rt>だいじ</rt></ruby>な<ruby>試験<rt>しけん</rt></ruby>の<ruby>前日<rt>ぜんじつ</rt></ruby>なので、<ruby>夜<rt>よる</rt></ruby><ruby>更<rt>ふ</rt></ruby>かしはしないつもりです。"
+      },
+      {
+        "form": "〜<ruby>予定<rt>よてい</rt></ruby>だ",
+        "form_en": "~yotei da",
+        "badge": "客観的なスケジュール",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>個人<rt>こじん</rt></ruby>の<ruby>気持<rt>きも</rt></ruby>ちではなく、すでに<ruby>決<rt>き</rt></ruby>まっている<ruby>日程<rt>にってい</rt></ruby>・<ruby>確実<rt>かくじつ</rt></ruby>な<ruby>計画<rt>けいかく</rt></ruby>を<ruby>客観<rt>きゃっかん</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>伝<rt>つた</rt></ruby>える<ruby>表現<rt>ひょうげん</rt></ruby>。ビジネスで<ruby>多用<rt>たよう</rt></ruby>される。",
+        "nuance_en": "States an already arranged schedule or plan objectively rather than personal feeling; common in workplace contexts.",
+        "example": "<ruby>新<rt>あたら</rt></ruby>しい<ruby>商品<rt>しょうひん</rt></ruby>の<ruby>説明<rt>せつめい</rt></ruby><ruby>会<rt>かい</rt></ruby>は、<ruby>来週<rt>らいしゅう</rt></ruby>の<ruby>水曜日<rt>すいようび</rt></ruby>に<ruby>開<rt>あ</rt></ruby>く<ruby>予定<rt>よてい</rt></ruby>です。"
+      }
+    ]
+  },
+  "66": {
+    "formula": "<strong>【<ruby>命令<rt>めいれい</rt></ruby><ruby>形<rt>けい</rt></ruby>】</strong>Ⅰグループ：う<ruby>段<rt>だん</rt></ruby> ➔ え<ruby>段<rt>だん</rt></ruby>（<ruby>例<rt>れい</rt></ruby>：<ruby>行<rt>い</rt></ruby>く➔<ruby>行<rt>い</rt></ruby>け、<ruby>止<rt>と</rt></ruby>まる➔<ruby>止<rt>と</rt></ruby>まれ）<br>Ⅱグループ：る ➔ <strong>ろ</strong>（<ruby>例<rt>れい</rt></ruby>：<ruby>見<rt>み</rt></ruby>る➔<ruby>見<rt>み</rt></ruby>ろ、<ruby>食<rt>た</rt></ruby>べる➔<ruby>食<rt>た</rt></ruby>べろ）／ Ⅲグループ：する ➔<strong>しろ</strong>、<ruby>来<rt>く</rt></ruby>る ➔<strong><ruby>来<rt>こ</rt></ruby>い（こい）</strong><br><strong>【<ruby>禁止<rt>きんし</rt></ruby><ruby>形<rt>けい</rt></ruby>】</strong><ruby>全<rt>ぜん</rt></ruby>グループ<ruby>共通<rt>きょうつう</rt></ruby>：<strong><ruby>動詞<rt>どうし</rt></ruby>の<ruby>辞書<rt>じしょ</rt></ruby><ruby>形<rt>けい</rt></ruby> ＋ な</strong>（<ruby>例<rt>れい</rt></ruby>：<ruby>触<rt>さわ</rt></ruby>るな、<ruby>食<rt>た</rt></ruby>べるな、するな、<ruby>来<rt>く</rt></ruby>るな）",
+    "notes_ja": "<ruby>命令<rt>めいれい</rt></ruby><ruby>形<rt>けい</rt></ruby>は「〜しろ！」と<ruby>強<rt>つよ</rt></ruby>く<ruby>命<rt>めい</rt></ruby>じる<ruby>形<rt>かたち</rt></ruby>、<ruby>禁止<rt>きんし</rt></ruby><ruby>形<rt>けい</rt></ruby>は「〜するな！」と<ruby>強<rt>つよ</rt></ruby>く<ruby>禁<rt>きん</rt></ruby>じる<ruby>形<rt>かたち</rt></ruby>です。<ruby>禁止<rt>きんし</rt></ruby><ruby>形<rt>けい</rt></ruby>はグループに<ruby>関係<rt>かんけい</rt></ruby>なく、すべての<ruby>動詞<rt>どうし</rt></ruby>の「<ruby>辞書<rt>じしょ</rt></ruby><ruby>形<rt>けい</rt></ruby>」にそのまま「な」をつけるだけで<ruby>作<rt>つく</rt></ruby>れます。なお、<ruby>可能<rt>かのう</rt></ruby><ruby>動詞<rt>どうし</rt></ruby>や<ruby>無<rt>む</rt></ruby><ruby>意志<rt>いし</rt></ruby><ruby>動詞<rt>どうし</rt></ruby>（わかる・ある<ruby>等<rt>ひとし</rt></ruby>）には<ruby>原則<rt>げんそく</rt></ruby>として<ruby>命令<rt>めいれい</rt></ruby><ruby>形<rt>けい</rt></ruby>・<ruby>禁止<rt>きんし</rt></ruby><ruby>形<rt>けい</rt></ruby>はありません。",
+    "notes_en": "The imperative form gives a direct command ('do it!'), while the prohibitive form gives a direct prohibition ('don't!'). Regardless of verb group, the prohibitive is formed simply by adding 'na' to the dictionary form. Non-volitional and potential verbs generally do not take imperative or prohibitive forms.",
+    "nuance_ja": "<ruby>日本語<rt>にほんご</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で<ruby>最<rt>もっと</rt></ruby>も<ruby>直接的<rt>ちょくせつてき</rt></ruby>で<ruby>強<rt>つよ</rt></ruby>い<ruby>命令<rt>めいれい</rt></ruby>・<ruby>禁止<rt>きんし</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す<ruby>形<rt>かたち</rt></ruby>です。<ruby>普通<rt>ふつう</rt></ruby>の<ruby>日常<rt>にちじょう</rt></ruby><ruby>会話<rt>かいわ</rt></ruby>で<ruby>使<rt>つか</rt></ruby>うと<ruby>乱暴<rt>らんぼう</rt></ruby>・<ruby>攻撃<rt>こうげき</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>響<rt>ひび</rt></ruby>くため、<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>はもちろん、<ruby>普通<rt>ふつう</rt></ruby>の<ruby>友人<rt>ゆうじん</rt></ruby>に<ruby>対<rt>たい</rt></ruby>しても<ruby>滅多<rt>めった</rt></ruby>に<ruby>直接<rt>ちょくせつ</rt></ruby>は<ruby>使<rt>つか</rt></ruby>いません。しかし、<ruby>日本語<rt>にほんご</rt></ruby>の<ruby>生活<rt>せいかつ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>では<ruby>次<rt>つぎ</rt></ruby>の<ruby>四<rt>よっ</rt></ruby>つの<ruby>場面<rt>ばめん</rt></ruby>で<ruby>非常<rt>ひじょう</rt></ruby>に<ruby>多<rt>おお</rt></ruby>く<ruby>目<rt>め</rt></ruby>にし、<ruby>耳<rt>みみ</rt></ruby>にします。【<ruby>場面<rt>ばめん</rt></ruby>1：<ruby>交通<rt>こうつう</rt></ruby><ruby>標識<rt>ひょうしき</rt></ruby>・<ruby>注意<rt>ちゅうい</rt></ruby><ruby>書<rt>が</rt></ruby>き】「<ruby>止<rt>と</rt></ruby>まれ」「<ruby>入<rt>はい</rt></ruby>るな」「<ruby>触<rt>さわ</rt></ruby>るな」のように<ruby>短<rt>みじか</rt></ruby>く<ruby>一目<rt>いちもく</rt></ruby>で<ruby>伝<rt>つた</rt></ruby>えるとき。【<ruby>場面<rt>ばめん</rt></ruby>2：スポーツの<ruby>応援<rt>おうえん</rt></ruby>】「<ruby>頑張<rt>がんば</rt></ruby>れ！」「<ruby>走<rt>はし</rt></ruby>れ！」「<ruby>負<rt>ま</rt></ruby>けるな！」と<ruby>熱<rt>あつ</rt></ruby>いエールを<ruby>送<rt>おく</rt></ruby>るとき。【<ruby>場面<rt>ばめん</rt></ruby>3：<ruby>緊急<rt>きんきゅう</rt></ruby><ruby>時<rt>じ</rt></ruby>・<ruby>危険<rt>きけん</rt></ruby><ruby>回避<rt>かいひ</rt></ruby>】「<ruby>危<rt>あぶ</rt></ruby>ない、<ruby>逃<rt>に</rt></ruby>げろ！」「そこに<ruby>立<rt>た</rt></ruby>つな！」と<ruby>瞬時<rt>しゅんじ</rt></ruby>に<ruby>危険<rt>きけん</rt></ruby>を<ruby>知<rt>し</rt></ruby>らせるとき。【<ruby>場面<rt>ばめん</rt></ruby>4：<ruby>引用<rt>いんよう</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>】「<ruby>医者<rt>いしゃ</rt></ruby>から<ruby>無理<rt>むり</rt></ruby>をするなと<ruby>言<rt>い</rt></ruby>われた」のように<ruby>他人<rt>たにん</rt></ruby>の<ruby>強<rt>つよ</rt></ruby>い<ruby>注意<rt>ちゅうい</rt></ruby>を<ruby>伝<rt>つた</rt></ruby>えるとき。",
+    "nuance_en": "These are the strongest, most blunt command and prohibition forms in Japanese. In ordinary conversation they sound rough or aggressive, so learners should avoid using them directly with most people. However, they are vital to understand and appear everywhere in four authentic contexts: (1) traffic signs and public warnings ('Stop!', 'Do not touch!'), (2) cheering at sports events ('Go for it!', 'Don't give up!'), (3) emergencies ('Watch out, move!'), and (4) quoting instructions ('The doctor told me not to overdo it').",
+    "trap_ja": "<ruby>最大<rt>さいだい</rt></ruby>の<ruby>落とし穴<rt>おとしあな</rt></ruby>は、<ruby>禁止<rt>きんし</rt></ruby><ruby>形<rt>けい</rt></ruby>の<ruby>接続<rt>せつぞく</rt></ruby>を「ない<ruby>形<rt>かたち</rt></ruby>」や「ます<ruby>形<rt>がた</rt></ruby>」と<ruby>混同<rt>こんどう</rt></ruby>することです。<ruby>特<rt>とく</rt></ruby>に「ます<ruby>形<rt>がた</rt></ruby><ruby>語幹<rt>ごかん</rt></ruby>＋な」（<ruby>例<rt>れい</rt></ruby>：<ruby>食<rt>た</rt></ruby>べな、<ruby>見<rt>み</rt></ruby>な、<ruby>触<rt>さわ</rt></ruby>りな）は「〜なさい」のくだけた<ruby>短縮<rt>たんしゅく</rt></ruby><ruby>形<rt>がた</rt></ruby>で、「〜しなさい（<ruby>肯定<rt>こうてい</rt></ruby>の<ruby>命令<rt>めいれい</rt></ruby>）」という<ruby>真<rt>ま</rt></ruby><ruby>逆<rt>ぎゃく</rt></ruby>の<ruby>意味<rt>いみ</rt></ruby>になってしまいます！「<ruby>食<rt>た</rt></ruby>べるな（<ruby>禁止<rt>きんし</rt></ruby>）」と「<ruby>食<rt>た</rt></ruby>べな（<ruby>食<rt>た</rt></ruby>べていいよ・<ruby>食<rt>た</rt></ruby>べなさい）」の<ruby>違<rt>ちが</rt></ruby>いは<ruby>必<rt>かなら</rt></ruby>ず<ruby>区別<rt>くべつ</rt></ruby>してください。",
+    "trap_en": "The biggest trap is attaching 'na' to the masu-stem instead of the dictionary form. 'Masu-stem + na' (e.g., tabena, sawarina) is a casual contraction of '~nasai' and means the EXACT OPPOSITE—an affirmative 'go ahead and do it!' Always distinguish 'taberu na' (Don't eat!) from 'tabena' (Eat!).",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「<ruby>触<rt>さわ</rt></ruby>りな」は「<ruby>触<rt>さわ</rt></ruby>りなさい」の<ruby>短縮<rt>たんしゅく</rt></ruby>で「<ruby>触<rt>さわ</rt></ruby>っていいよ」という<ruby>逆<rt>ぎゃく</rt></ruby>の<ruby>意味<rt>いみ</rt></ruby>になります。<ruby>禁止<rt>きんし</rt></ruby>は<ruby>辞書<rt>じしょ</rt></ruby><ruby>形<rt>けい</rt></ruby>＋な（<ruby>触<rt>さわ</rt></ruby>るな）です。",
+        "reason_en": "'Sawarina' is short for 'sawarinasai' (go ahead and touch it)—the opposite meaning! Prohibition uses dictionary form + na (sawaru na).",
+        "sentence": "<ruby>展示<rt>てんじ</rt></ruby><ruby>品<rt>ひん</rt></ruby>は<ruby>壊<rt>こわ</rt></ruby>れやすいので、<ruby>案内<rt>あんない</rt></ruby><ruby>板<rt>ばん</rt></ruby>に「ガラスに<ruby>触<rt>さわ</rt></ruby>りな」と<ruby>書<rt>か</rt></ruby>いてあった。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "<ruby>禁止<rt>きんし</rt></ruby><ruby>形<rt>けい</rt></ruby>は「ない<ruby>形<rt>かたち</rt></ruby>」ではなく「<ruby>辞書<rt>じしょ</rt></ruby><ruby>形<rt>けい</rt></ruby>＋な」で<ruby>作<rt>つく</rt></ruby>ります。「<ruby>忘<rt>わす</rt></ruby>れないな」は<ruby>文法<rt>ぶんぽう</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>誤<rt>あやま</rt></ruby>りです。",
+        "reason_en": "The prohibitive attaches to the dictionary form, never the nai-form. 'Wasurenai na' is ungrammatical.",
+        "sentence": "<ruby>大事<rt>だいじ</rt></ruby>な<ruby>約束<rt>やくそく</rt></ruby>だから、<ruby>絶対<rt>ぜったい</rt></ruby>に<ruby>忘<rt>わす</rt></ruby>れないなよ。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "<ruby>医師<rt>いし</rt></ruby>からの<ruby>強<rt>つよ</rt></ruby>い<ruby>注意<rt>ちゅうい</rt></ruby>を「〜なと<ruby>言<rt>い</rt></ruby>われた」と<ruby>引用<rt>いんよう</rt></ruby>する<ruby>形<rt>かたち</rt></ruby>で、<ruby>自然<rt>しぜん</rt></ruby>かつ<ruby>正確<rt>せいかく</rt></ruby>に<ruby>禁止<rt>きんし</rt></ruby><ruby>形<rt>けい</rt></ruby>が<ruby>使<rt>つか</rt></ruby>えています。",
+        "reason_en": "Accurately and naturally uses the prohibitive form inside an indirect quote to report a doctor's strict advice.",
+        "sentence": "はるみの<ruby>病院<rt>びょういん</rt></ruby>の<ruby>先生<rt>せんせい</rt></ruby>に「<ruby>今週<rt>こんしゅう</rt></ruby>は<ruby>絶対<rt>ぜったい</rt></ruby>に<ruby>無理<rt>むり</rt></ruby>をするな」と<ruby>言<rt>い</rt></ruby>われた。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "<ruby>命令<rt>めいれい</rt></ruby><ruby>形<rt>けい</rt></ruby>（しろ）・<ruby>禁止<rt>きんし</rt></ruby><ruby>形<rt>けい</rt></ruby>（〜な）",
+        "form_en": "Imperative / Prohibitive",
+        "badge": "標識・応援・緊急時",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>最<rt>もっと</rt></ruby>も<ruby>強<rt>つよ</rt></ruby>く<ruby>短<rt>みじか</rt></ruby>い<ruby>命令<rt>めいれい</rt></ruby>・<ruby>禁止<rt>きんし</rt></ruby>。<ruby>標識<rt>ひょうしき</rt></ruby>、スポーツ<ruby>応援<rt>おうえん</rt></ruby>、<ruby>緊急<rt>きんきゅう</rt></ruby><ruby>時<rt>じ</rt></ruby>、または<ruby>間接<rt>かんせつ</rt></ruby><ruby>引用<rt>いんよう</rt></ruby>で<ruby>使<rt>つか</rt></ruby>う。<ruby>通常<rt>つうじょう</rt></ruby><ruby>会話<rt>かいわ</rt></ruby>ではきつすぎる。",
+        "nuance_en": "Strongest and shortest command/prohibition; used on signs, in sports cheering, emergencies, and quoted speech.",
+        "example": "<ruby>試合<rt>しあい</rt></ruby>の<ruby>最後<rt>さいご</rt></ruby>、<ruby>観客<rt>かんきゃく</rt></ruby><ruby>席<rt>せき</rt></ruby>から「<ruby>最後<rt>さいご</rt></ruby>まであきらめるな！」と<ruby>声援<rt>せいえん</rt></ruby>が<ruby>上<rt>あ</rt></ruby>がった。"
+      },
+      {
+        "form": "〜なさい",
+        "form_en": "~nasai",
+        "badge": "親・教師・試験問題",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>命令<rt>めいれい</rt></ruby><ruby>形<rt>けい</rt></ruby>より<ruby>柔<rt>やわ</rt></ruby>らかいが<ruby>上<rt>うえ</rt></ruby>から<ruby>下<rt>した</rt></ruby>への<ruby>指示<rt>しじ</rt></ruby>。<ruby>親<rt>おや</rt></ruby>が<ruby>子<rt>こ</rt></ruby>どもに、<ruby>教師<rt>きょうし</rt></ruby>が<ruby>生徒<rt>せいと</rt></ruby>に、あるいは<ruby>試験<rt>しけん</rt></ruby>の<ruby>問題<rt>もんだい</rt></ruby><ruby>文<rt>ぶん</rt></ruby>で<ruby>使<rt>つか</rt></ruby>う。",
+        "nuance_en": "Softer than the imperative, yet still strictly top-down; used by parents, teachers, and in exam instructions.",
+        "example": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、あとの<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えなさい。"
+      },
+      {
+        "form": "〜てください／〜ないでください",
+        "form_en": "~te kudasai / ~naide kudasai",
+        "badge": "丁寧な依頼・お願い",
+        "badge_type": "good",
+        "nuance_ja": "<ruby>日常<rt>にちじょう</rt></ruby><ruby>会話<rt>かいわ</rt></ruby>や<ruby>職場<rt>しょくば</rt></ruby>で<ruby>最<rt>もっと</rt></ruby>も<ruby>安全<rt>あんぜん</rt></ruby>に<ruby>使<rt>つか</rt></ruby>える<ruby>丁寧<rt>ていねい</rt></ruby>なお<ruby>願<rt>ねが</rt></ruby>い・<ruby>指示<rt>しじ</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>。<ruby>相手<rt>あいて</rt></ruby>への<ruby>敬意<rt>けいい</rt></ruby>を<ruby>保<rt>たも</rt></ruby>てる。",
+        "nuance_en": "Polite request form that is safe and respectful in daily conversation and workplace interactions.",
+        "example": "ここでは<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>撮<rt>と</rt></ruby>らないでください。"
+      }
+    ]
+  },
+  "67": {
+    "formula": "<strong><ruby>動詞<rt>どうし</rt></ruby>のます<ruby>形<rt>がた</rt></ruby>（<ruby>語幹<rt>ごかん</rt></ruby>）</strong> ＋ <strong>なさい</strong><br>（<ruby>例<rt>れい</rt></ruby>：<ruby>食<rt>た</rt></ruby>べる ➔ <ruby>食<rt>た</rt></ruby>べ<strong>なさい</strong>、<ruby>書<rt>か</rt></ruby>く ➔ <ruby>書<rt>か</rt></ruby>き<strong>なさい</strong>、する ➔ し<strong>なさい</strong>、<ruby>来<rt>く</rt></ruby>る ➔ <ruby>来<rt>き</rt></ruby>（き）<strong>なさい</strong>）",
+    "notes_ja": "<ruby>動詞<rt>どうし</rt></ruby>の「ます<ruby>形<rt>がた</rt></ruby>」から「ます」を<ruby>取<rt>と</rt></ruby>った<ruby>形<rt>かたち</rt></ruby>に「なさい」をつけます。すべてのグループで<ruby>規則<rt>きそく</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>作<rt>つく</rt></ruby>れるため<ruby>接続<rt>せつぞく</rt></ruby><ruby>自体<rt>じたい</rt></ruby>はシンプルです。なお、「〜なさい」には<ruby>直接<rt>ちょくせつ</rt></ruby>の<ruby>否定<rt>ひてい</rt></ruby><ruby>形<rt>けい</rt></ruby>（<ruby>誤用<rt>ごよう</rt></ruby>：「<ruby>食<rt>た</rt></ruby>べないなさい」）がありません。<ruby>禁止<rt>きんし</rt></ruby>を<ruby>丁寧<rt>ていねい</rt></ruby>に<ruby>伝<rt>つた</rt></ruby>えたい<ruby>場合<rt>ばあい</rt></ruby>は「〜てはいけません」「〜のはやめなさい」などを<ruby>使<rt>つか</rt></ruby>います。",
+    "notes_en": "Attach 'nasai' directly to the verb's masu-stem (drop 'masu'). Because this works uniformly across all three verb groups, the form itself is straightforward. However, '~nasai' has no direct negative form (*tabenainasai is invalid); to forbid something politely yet firmly, use '~te wa ikemasen' or '~no wa yamenasai.'",
+    "nuance_ja": "「<ruby>命令<rt>めいれい</rt></ruby><ruby>形<rt>けい</rt></ruby>（<ruby>行<rt>い</rt></ruby>け・しろ）」ほど<ruby>乱暴<rt>らんぼう</rt></ruby>ではなく、<ruby>言葉<rt>ことば</rt></ruby><ruby>遣<rt>づか</rt></ruby>い<ruby>自体<rt>じたい</rt></ruby>は<ruby>丁寧<rt>ていねい</rt></ruby>ですが、<ruby>本質<rt>ほんしつ</rt></ruby>はあくまで「<ruby>目上<rt>めうえ</rt></ruby>の<ruby>立場<rt>たちば</rt></ruby>から<ruby>目下<rt>めした</rt></ruby>の<ruby>相手<rt>あいて</rt></ruby>へ」<ruby>行<rt>おこな</rt></ruby>うはっきりした<ruby>指示<rt>しじ</rt></ruby>・<ruby>命令<rt>めいれい</rt></ruby>です。<ruby>主<rt>おも</rt></ruby>に<ruby>次<rt>つぎ</rt></ruby>の<ruby>三<rt>みっ</rt></ruby>つの<ruby>場面<rt>ばめん</rt></ruby>で<ruby>使<rt>つか</rt></ruby>われます。【<ruby>場面<rt>ばめん</rt></ruby>1：<ruby>親<rt>おや</rt></ruby>から<ruby>子<rt>こ</rt></ruby>どもへ】「<ruby>早<rt>はや</rt></ruby>く<ruby>宿題<rt>しゅくだい</rt></ruby>をしなさい」「<ruby>野菜<rt>やさい</rt></ruby>も<ruby>残<rt>のこ</rt></ruby>さず<ruby>食<rt>た</rt></ruby>べなさい」のようにしつけや<ruby>生活<rt>せいかつ</rt></ruby><ruby>指導<rt>しどう</rt></ruby>を<ruby>行<rt>おこな</rt></ruby>うとき。【<ruby>場面<rt>ばめん</rt></ruby>2：<ruby>教師<rt>きょうし</rt></ruby>から<ruby>生徒<rt>せいと</rt></ruby>へ】「<ruby>静<rt>しず</rt></ruby>かに<ruby>前<rt>まえ</rt></ruby>を<ruby>向<rt>む</rt></ruby>きなさい」のように<ruby>指導<rt>しどう</rt></ruby>するとき。【<ruby>場面<rt>ばめん</rt></ruby>3：<ruby>試験<rt>しけん</rt></ruby>の<ruby>問題<rt>もんだい</rt></ruby><ruby>文<rt>ぶん</rt></ruby>・<ruby>指示<rt>しじ</rt></ruby><ruby>文<rt>ぶん</rt></ruby>】「<ruby>正<rt>ただ</rt></ruby>しい<ruby>答<rt>こた</rt></ruby>えを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい」「<ruby>次<rt>つぎ</rt></ruby>の<ruby>漢字<rt>かんじ</rt></ruby>に<ruby>読<rt>よ</rt></ruby>み<ruby>仮名<rt>かめい</rt></ruby>を<ruby>書<rt>か</rt></ruby>きなさい」のように、テストやワークシートの<ruby>指示<rt>しじ</rt></ruby>を<ruby>書<rt>か</rt></ruby>くときの<ruby>定番<rt>ていばん</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>です。",
+    "nuance_en": "While politer in wording than the raw imperative (ike/shiro), '~nasai' is still unmistakably a firm, top-down command from someone in authority to someone junior. It appears primarily in three situations: (1) parents instructing children ('Finish your homework quickly'), (2) teachers guiding students ('Listen quietly'), and (3) written exam or worksheet instructions ('Choose one correct answer').",
+    "trap_ja": "「なさい」はもともと<ruby>尊敬<rt>そんけい</rt></ruby><ruby>語<rt>ご</rt></ruby>「なさる」から<ruby>生<rt>う</rt></ruby>まれた<ruby>言葉<rt>ことば</rt></ruby>ですが、<ruby>現代<rt>げんだい</rt></ruby><ruby>語<rt>ご</rt></ruby>では「<ruby>上<rt>うえ</rt></ruby>から<ruby>下<rt>した</rt></ruby>への<ruby>命令<rt>めいれい</rt></ruby>」という<ruby>意味<rt>いみ</rt></ruby>しか<ruby>持<rt>も</rt></ruby>ちません。そのため、<ruby>先生<rt>せんせい</rt></ruby>・<ruby>上司<rt>じょうし</rt></ruby>・お<ruby>客<rt>きゃく</rt></ruby>さん・<ruby>年上<rt>としうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>に<ruby>対<rt>たい</rt></ruby>して「<ruby>先生<rt>せんせい</rt></ruby>、ここに<ruby>座<rt>すわ</rt></ruby>りなさい」「<ruby>上司<rt>じょうし</rt></ruby>さん、この<ruby>書類<rt>しょるい</rt></ruby>を<ruby>読<rt>よ</rt></ruby>みなさい」と<ruby>使<rt>つか</rt></ruby>うと、<ruby>大変<rt>たいへん</rt></ruby><ruby>失礼<rt>しつれい</rt></ruby>になってしまいます！<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>には<ruby>必<rt>かなら</rt></ruby>ず「お<ruby>座<rt>すわ</rt></ruby>りください」「<ruby>読<rt>よ</rt></ruby>んでいただけますか」などを<ruby>使<rt>つか</rt></ruby>いましょう。",
+    "trap_en": "Even though 'nasai' historically comes from the honorific verb 'nasaru,' in modern Japanese it functions strictly as a top-down command. Saying 'Sensei, koko ni suwarinasai' to a teacher, boss, or customer is extremely rude! Toward superiors or peers, always use '~te kudasai' or honorific requests like 'o-suwari kudasai.'",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "お<ruby>客様<rt>きゃくさま</rt></ruby>や<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>に<ruby>対<rt>たい</rt></ruby>して「〜なさい」を<ruby>使<rt>つか</rt></ruby>うのは<ruby>大変<rt>たいへん</rt></ruby><ruby>失礼<rt>しつれい</rt></ruby>です。「お<ruby>掛<rt>か</rt></ruby>けください」「お<ruby>座<rt>すわ</rt></ruby>りください」を<ruby>使<rt>つか</rt></ruby>います。",
+        "reason_en": "Using '~nasai' toward a guest or superior is very rude; use 'o-kake kudasai' or 'o-suwari kudasai.'",
+        "sentence": "いらっしゃいませ。あちらの<ruby>席<rt>せき</rt></ruby>が<ruby>空<rt>あ</rt></ruby>いておりますので、どうぞ<ruby>座<rt>すわ</rt></ruby>りなさい。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「〜なさい」に「ない<ruby>形<rt>かたち</rt></ruby>」は<ruby>接続<rt>せつぞく</rt></ruby>できません。<ruby>禁止<rt>きんし</rt></ruby>を<ruby>伝<rt>つた</rt></ruby>えるときは「〜てはいけません」「〜のはやめなさい」を<ruby>使<rt>つか</rt></ruby>います。",
+        "reason_en": "You cannot attach 'nasai' to a negative verb; use '~te wa ikemasen' or '~no wa yamenasai.'",
+        "sentence": "もう<ruby>夜<rt>よる</rt></ruby><ruby>遅<rt>おそ</rt></ruby>いから、これ<ruby>以上<rt>いじょう</rt></ruby>ゲームをしないなさい。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "<ruby>試験<rt>しけん</rt></ruby>の<ruby>問題<rt>もんだい</rt></ruby><ruby>用紙<rt>ようし</rt></ruby>における<ruby>標準<rt>ひょうじゅん</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>指示<rt>しじ</rt></ruby><ruby>文<rt>ぶん</rt></ruby>として、「ます<ruby>形<rt>がた</rt></ruby><ruby>語幹<rt>ごかん</rt></ruby>＋なさい」が<ruby>完璧<rt>かんぺき</rt></ruby>に<ruby>使<rt>つか</rt></ruby>われています。",
+        "reason_en": "Properly uses 'masu-stem + nasai' in its classic role as a clear exam instruction.",
+        "sentence": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>をよく<ruby>読<rt>よ</rt></ruby>んで、<ruby>最<rt>もっと</rt></ruby>も<ruby>適切<rt>てきせつ</rt></ruby>な<ruby>答<rt>こた</rt></ruby>えを<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>びなさい。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "〜なさい",
+        "form_en": "~nasai",
+        "badge": "上から下への指示",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>親<rt>おや</rt></ruby>・<ruby>教師<rt>きょうし</rt></ruby>の<ruby>指導<rt>しどう</rt></ruby>や<ruby>試験<rt>しけん</rt></ruby><ruby>問題<rt>もんだい</rt></ruby>に<ruby>使<rt>つか</rt></ruby>う、<ruby>丁寧<rt>ていねい</rt></ruby>だが<ruby>断定<rt>だんてい</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>命令<rt>めいれい</rt></ruby>。<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>や<ruby>対等<rt>たいとう</rt></ruby>な<ruby>大人<rt>おとな</rt></ruby><ruby>同士<rt>どうし</rt></ruby>には<ruby>使<rt>つか</rt></ruby>えない。",
+        "nuance_en": "Polite yet firm top-down command for parents, teachers, and exam prompts; inappropriate for superiors or equal adults.",
+        "example": "<ruby>明日<rt>あした</rt></ruby>は<ruby>遠足<rt>えんそく</rt></ruby>だから、<ruby>九<rt>きゅう</rt></ruby><ruby>時<rt>じ</rt></ruby>にはもう<ruby>布団<rt>ふとん</rt></ruby>に<ruby>入<rt>はい</rt></ruby>りなさい。"
+      },
+      {
+        "form": "〜てください",
+        "form_en": "~te kudasai",
+        "badge": "丁寧な依頼",
+        "badge_type": "good",
+        "nuance_ja": "<ruby>相手<rt>あいて</rt></ruby>にお<ruby>願<rt>ねが</rt></ruby>い・<ruby>案内<rt>あんない</rt></ruby>をするときの<ruby>基本<rt>きほん</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>。<ruby>同僚<rt>どうりょう</rt></ruby>や<ruby>知人<rt>ちじん</rt></ruby>、<ruby>一般<rt>いっぱん</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>接客<rt>せっきゃく</rt></ruby>・<ruby>案内<rt>あんない</rt></ruby>でも<ruby>広<rt>ひろ</rt></ruby>く<ruby>使<rt>つか</rt></ruby>える。",
+        "nuance_en": "Standard polite request/instruction suitable for colleagues, acquaintances, and general public notices.",
+        "example": "<ruby>受付<rt>うけつけ</rt></ruby>でお<ruby>名前<rt>なまえ</rt></ruby>と<ruby>電話<rt>でんわ</rt></ruby><ruby>番号<rt>ばんごう</rt></ruby>をご<ruby>記入<rt>きにゅう</rt></ruby>ください。"
+      },
+      {
+        "form": "<ruby>命令<rt>めいれい</rt></ruby><ruby>形<rt>けい</rt></ruby>（<ruby>行<rt>い</rt></ruby>け・しろ）",
+        "form_en": "Imperative form",
+        "badge": "強い命令・標識",
+        "badge_type": "bad",
+        "nuance_ja": "「〜なさい」よりもはるかに<ruby>強<rt>つよ</rt></ruby>く<ruby>荒<rt>あら</rt></ruby>い<ruby>響<rt>ひび</rt></ruby>き。<ruby>標識<rt>ひょうしき</rt></ruby>・<ruby>応援<rt>おうえん</rt></ruby>・<ruby>緊急<rt>きんきゅう</rt></ruby><ruby>時<rt>じ</rt></ruby><ruby>以外<rt>いがい</rt></ruby>で<ruby>人<rt>ひと</rt></ruby>に<ruby>向<rt>む</rt></ruby>けると<ruby>喧嘩腰<rt>けんかごし</rt></ruby>に<ruby>聞<rt>き</rt></ruby>こえる。",
+        "nuance_en": "Far harsher and more abrupt than '~nasai'; outside signs, cheering, or emergencies, it sounds confrontational.",
+        "example": "<ruby>危<rt>あぶ</rt></ruby>ない！ボールが<ruby>飛<rt>と</rt></ruby>んでくるから、すぐそこをどけ！"
+      }
+    ]
+  },
+  "68": {
+    "formula": "<strong><ruby>自動詞<rt>じどうし</rt></ruby>（Intransitive）</strong>：モノ・<ruby>事象<rt>じしょう</rt></ruby> ＋<strong>が</strong>＋ <ruby>自動詞<rt>じどうし</rt></ruby>（<ruby>例<rt>れい</rt></ruby>：ドア<strong>が</strong><ruby>開<rt>あ</rt></ruby>く、<ruby>電気<rt>でんき</rt></ruby><strong>が</strong><ruby>消<rt>き</rt></ruby>える）<br><strong><ruby>他動詞<rt>たどうし</rt></ruby>（Transitive）</strong>：<ruby>人<rt>ひと</rt></ruby>（は／が）＋ モノ ＋<strong>を</strong>＋ <ruby>他動詞<rt>たどうし</rt></ruby>（<ruby>例<rt>れい</rt></ruby>：<ruby>私<rt>わたし</rt></ruby><strong>が</strong>ドア<strong>を</strong><ruby>開<rt>あ</rt></ruby>ける、<ruby>電気<rt>でんき</rt></ruby><strong>を</strong><ruby>消<rt>け</rt></ruby>す）",
+    "notes_ja": "<ruby>日本語<rt>にほんご</rt></ruby>には「<ruby>開<rt>あ</rt></ruby>く／<ruby>開<rt>あ</rt></ruby>ける」「<ruby>閉<rt>し</rt></ruby>まる／<ruby>閉<rt>し</rt></ruby>める」「<ruby>消<rt>き</rt></ruby>える／<ruby>消<rt>け</rt></ruby>す」「<ruby>始<rt>はじ</rt></ruby>まる／<ruby>始<rt>はじ</rt></ruby>める」「<ruby>並<rt>なら</rt></ruby>ぶ／<ruby>並<rt>なら</rt></ruby>べる」のように<ruby>対<rt>たい</rt></ruby>になる<ruby>自動詞<rt>じどうし</rt></ruby>・<ruby>他動詞<rt>たどうし</rt></ruby>のペアが<ruby>多数<rt>たすう</rt></ruby>あります。<ruby>語尾<rt>ごび</rt></ruby>が「〜aru（<ruby>閉<rt>し</rt></ruby>まる・<ruby>集<rt>あつ</rt></ruby>まる・<ruby>決<rt>き</rt></ruby>まる）」は<ruby>自動詞<rt>じどうし</rt></ruby>、「〜su（<ruby>消<rt>け</rt></ruby>す・<ruby>出<rt>だ</rt></ruby>す・<ruby>直<rt>なお</rt></ruby>す）」は<ruby>他動詞<rt>たどうし</rt></ruby>になる<ruby>傾向<rt>けいこう</rt></ruby>を<ruby>覚<rt>おぼ</rt></ruby>えておくと<ruby>暗記<rt>あんき</rt></ruby>がとても<ruby>楽<rt>らく</rt></ruby>になります。",
+    "notes_en": "Japanese has many paired intransitive and transitive verbs such as aku/akeru, shimaru/shimeru, kieru/kesu, hajimaru/hajimeru, and narabu/naraberu. Helpful sound patterns make them easier to memorize: verbs ending in '-aru' (shimaru, atsumaru, kimaru) are intransitive, while verbs ending in '-su' (kesu, dasu, naosu) are transitive.",
+    "nuance_ja": "<ruby>自動詞<rt>じどうし</rt></ruby>と<ruby>他動詞<rt>たどうし</rt></ruby>の<ruby>使い分<rt>つかいわ</rt></ruby>けは、<ruby>単<rt>たん</rt></ruby>なる<ruby>助詞<rt>じょし</rt></ruby>（が／を）のルールではなく、「<ruby>話者<rt>わしゃ</rt></ruby>の<ruby>視点<rt>してん</rt></ruby>（フォーカス）」の<ruby>違<rt>ちが</rt></ruby>いです。【<ruby>他動詞<rt>たどうし</rt></ruby>の<ruby>視点<rt>してん</rt></ruby>】「<ruby>誰<rt>だれ</rt></ruby>かが<ruby>意図<rt>いと</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>働<rt>はたら</rt></ruby>きかけて<ruby>動<rt>うご</rt></ruby>かした」という『<ruby>人<rt>ひと</rt></ruby>の<ruby>行為<rt>こうい</rt></ruby>』に<ruby>焦点<rt>しょうてん</rt></ruby>を<ruby>当<rt>あ</rt></ruby>てます（<ruby>例<rt>れい</rt></ruby>：<ruby>田中<rt>たなか</rt></ruby>さんが<ruby>窓<rt>まど</rt></ruby>を<ruby>開<rt>あ</rt></ruby>けた）。【<ruby>自動詞<rt>じどうし</rt></ruby>の<ruby>視点<rt>してん</rt></ruby>】「<ruby>誰<rt>だれ</rt></ruby>がやったか」ではなく『モノ<ruby>自体<rt>じたい</rt></ruby>が<ruby>自然<rt>しぜん</rt></ruby>に<ruby>動<rt>うご</rt></ruby>いた・<ruby>変化<rt>へんか</rt></ruby>した』という<ruby>結果<rt>けっか</rt></ruby>や<ruby>現象<rt>げんしょう</rt></ruby>に<ruby>焦点<rt>しょうてん</rt></ruby>を<ruby>当<rt>あ</rt></ruby>てます（<ruby>例<rt>れい</rt></ruby>：<ruby>風<rt>かぜ</rt></ruby>で<ruby>窓<rt>まど</rt></ruby>が<ruby>開<rt>あ</rt></ruby>いた）。<ruby>日本語<rt>にほんご</rt></ruby>では、たとえ<ruby>自分<rt>じぶん</rt></ruby>がうっかり<ruby>起<rt>お</rt></ruby>こした<ruby>失敗<rt>しっぱい</rt></ruby>でも「あ、コップを<ruby>割<rt>わ</rt></ruby>った」より「あ、コップが<ruby>割<rt>わ</rt></ruby>れちゃった」と<ruby>自動詞<rt>じどうし</rt></ruby>で<ruby>客観<rt>きゃっかん</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>描写<rt>びょうしゃ</rt></ruby>する<ruby>表現<rt>ひょうげん</rt></ruby>がよく<ruby>好<rt>この</rt></ruby>まれます。ペアと<ruby>視点<rt>してん</rt></ruby>をセットで<ruby>体得<rt>たいとく</rt></ruby>することがN4<ruby>突破<rt>とっぱ</rt></ruby>の<ruby>大<rt>おお</rt></ruby>きな<ruby>鍵<rt>かぎ</rt></ruby>になります。",
+    "nuance_en": "Choosing between intransitive and transitive verbs is not just about 'ga' vs. 'o'—it reflects the speaker's focus. Transitive verbs highlight a person's deliberate action on an object (Tanaka opened the window), whereas intransitive verbs focus on the object changing or happening on its own (The window opened in the wind). Notably, even for accidental human mistakes, Japanese speakers often prefer the intransitive verb ('Oh, the cup broke!') to describe the visible result objectively rather than emphasizing deliberate fault.",
+    "trap_ja": "<ruby>英語<rt>えいご</rt></ruby>では open・close・begin・stop・break などが<ruby>同<rt>おな</rt></ruby>じ<ruby>一<rt>ひと</rt></ruby>つの<ruby>動詞<rt>どうし</rt></ruby>で<ruby>自動詞<rt>じどうし</rt></ruby>にも<ruby>他動詞<rt>たどうし</rt></ruby>にもなるため、「<ruby>会議<rt>かいぎ</rt></ruby>を<ruby>始<rt>はじ</rt></ruby>めました（<ruby>主語<rt>しゅご</rt></ruby>が<ruby>会議<rt>かいぎ</rt></ruby>なのに<ruby>他動詞<rt>たどうし</rt></ruby>）」や「ドアを<ruby>開<rt>ひら</rt></ruby>きました（を＋<ruby>自動詞<rt>じどうし</rt></ruby>）」のような<ruby>混同<rt>こんどう</rt></ruby>が<ruby>非常<rt>ひじょう</rt></ruby>に<ruby>多<rt>おお</rt></ruby>く<ruby>起<rt>お</rt></ruby>きます。<ruby>文中<rt>ぶんちゅう</rt></ruby>の<ruby>助詞<rt>じょし</rt></ruby>が「を」なのか「が」なのか、<ruby>主語<rt>しゅご</rt></ruby>が「<ruby>人<rt>ひと</rt></ruby>」なのか「モノ・<ruby>出来事<rt>できごと</rt></ruby>」なのかを<ruby>必<rt>かなら</rt></ruby>ず<ruby>確認<rt>かくにん</rt></ruby>する<ruby>習慣<rt>しゅうかん</rt></ruby>をつけましょう。",
+    "trap_en": "Because single English verbs like open, close, begin, stop, and break work both transitively and intransitively, learners frequently write mismatched sentences like '*kaigi ga hajimemashita' or '*doa o akimashita.' Always check whether the particle is 'o' or 'ga' and whether the subject is a human agent or an object/event.",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "<ruby>目的<rt>もくてき</rt></ruby><ruby>語<rt>ご</rt></ruby>を<ruby>示<rt>しめ</rt></ruby>す「を」が<ruby>使<rt>つか</rt></ruby>われているので、<ruby>自動詞<rt>じどうし</rt></ruby>の「<ruby>開<rt>ひら</rt></ruby>きました」ではなく<ruby>他動詞<rt>たどうし</rt></ruby>の「<ruby>開<rt>あ</rt></ruby>けました」にする<ruby>必要<rt>ひつよう</rt></ruby>があります。",
+        "reason_en": "With the object marker 'o,' you must use the transitive 'akemashita,' not the intransitive 'akimashita.'",
+        "sentence": "<ruby>部屋<rt>へや</rt></ruby>が<ruby>少<rt>すこ</rt></ruby>し<ruby>暑<rt>あつ</rt></ruby>かったので、<ruby>伊藤<rt>いとう</rt></ruby>さんは<ruby>窓<rt>まど</rt></ruby>を<ruby>開<rt>ひら</rt></ruby>きました。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "<ruby>主語<rt>しゅご</rt></ruby>が「コンサート（<ruby>出来事<rt>できごと</rt></ruby>）」なので、<ruby>他動詞<rt>たどうし</rt></ruby>「<ruby>始<rt>はじ</rt></ruby>めます」ではなく<ruby>自動詞<rt>じどうし</rt></ruby>「<ruby>始<rt>はじ</rt></ruby>まります」を<ruby>使<rt>つか</rt></ruby>います。",
+        "reason_en": "Since the subject is an event (the concert), use the intransitive 'hajimarimasu,' not the transitive 'hajimemasu.'",
+        "sentence": "ことほホールのコンサートは、<ruby>夕方<rt>ゆうがた</rt></ruby><ruby>六<rt>ろく</rt></ruby><ruby>時<rt>じ</rt></ruby>から<ruby>始<rt>はじ</rt></ruby>めます。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "「<ruby>風<rt>かぜ</rt></ruby>が<ruby>吹<rt>ふ</rt></ruby>いて」という<ruby>自然<rt>しぜん</rt></ruby><ruby>現象<rt>げんしょう</rt></ruby>の<ruby>結果<rt>けっか</rt></ruby>を「<ruby>窓<rt>まど</rt></ruby>が＋<ruby>自動詞<rt>じどうし</rt></ruby>（<ruby>開<rt>あ</rt></ruby>いた）」で<ruby>正確<rt>せいかく</rt></ruby>に<ruby>表現<rt>ひょうげん</rt></ruby>しています。",
+        "reason_en": "Accurately pairs the subject marker 'ga' with the intransitive verb 'aita' to describe a natural event.",
+        "sentence": "<ruby>急<rt>きゅう</rt></ruby>に<ruby>強<rt>つよ</rt></ruby>い<ruby>風<rt>かぜ</rt></ruby>が<ruby>吹<rt>ふ</rt></ruby>いて、<ruby>二<rt>に</rt></ruby><ruby>階<rt>かい</rt></ruby>の<ruby>窓<rt>まど</rt></ruby>が<ruby>勢<rt>いきお</rt></ruby>いよく<ruby>開<rt>あ</rt></ruby>いた。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "モノが ＋ <ruby>自動詞<rt>じどうし</rt></ruby>",
+        "form_en": "Object + ga + Intransitive",
+        "badge": "自然変化・結果焦点",
+        "badge_type": "good",
+        "nuance_ja": "モノ<ruby>自体<rt>じたい</rt></ruby>の<ruby>変化<rt>へんか</rt></ruby>や<ruby>自然<rt>しぜん</rt></ruby><ruby>現象<rt>げんしょう</rt></ruby>、<ruby>誰<rt>だれ</rt></ruby>がしたかを<ruby>問題<rt>もんだい</rt></ruby>にしない<ruby>客観<rt>きゃっかん</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>出来事<rt>できごと</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す。",
+        "nuance_en": "Focuses on the object's own change, natural events, or objective occurrences without naming an agent.",
+        "example": "<ruby>停電<rt>ていでん</rt></ruby>のせいで、<ruby>廊下<rt>ろうか</rt></ruby>の<ruby>電気<rt>でんき</rt></ruby>が<ruby>急<rt>きゅう</rt></ruby>に<ruby>消<rt>き</rt></ruby>えた。"
+      },
+      {
+        "form": "<ruby>人<rt>ひと</rt></ruby>が モノを ＋ <ruby>他動詞<rt>たどうし</rt></ruby>",
+        "form_en": "Person + Object + o + Transitive",
+        "badge": "人の意志・行為焦点",
+        "badge_type": "good",
+        "nuance_ja": "<ruby>行為<rt>こうい</rt></ruby><ruby>者<rt>しゃ</rt></ruby>（<ruby>人<rt>ひと</rt></ruby>）が<ruby>意志<rt>いし</rt></ruby>を<ruby>持<rt>も</rt></ruby>って<ruby>対象<rt>たいしょう</rt></ruby>に<ruby>働<rt>はたら</rt></ruby>きかけるアクションをはっきり<ruby>表<rt>あらわ</rt></ruby>す。",
+        "nuance_en": "Clearly highlights a human agent acting intentionally upon an object.",
+        "example": "<ruby>最後<rt>さいご</rt></ruby>に<ruby>部屋<rt>へや</rt></ruby>を<ruby>出<rt>で</rt></ruby>る<ruby>人<rt>ひと</rt></ruby>が、<ruby>必<rt>かなら</rt></ruby>ずエアコンと<ruby>電気<rt>でんき</rt></ruby>を<ruby>消<rt>け</rt></ruby>してください。"
+      },
+      {
+        "form": "モノが ＋ <ruby>自動詞<rt>じどうし</rt></ruby>てしまう",
+        "form_en": "Object + ga + Intransitive + te shimau",
+        "badge": "うっかり・残念な結果",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>意図<rt>いと</rt></ruby>せず<ruby>壊<rt>こわ</rt></ruby>れたり<ruby>消<rt>き</rt></ruby>えたりしたとき、<ruby>残念<rt>ざんねん</rt></ruby>な<ruby>気持<rt>きも</rt></ruby>ちや「ついそうなった」というニュアンスを<ruby>添<rt>そ</rt></ruby>える。",
+        "nuance_en": "Adds regret or an unintended nuance when something breaks, disappears, or goes wrong accidentally.",
+        "example": "パソコンの<ruby>電池<rt>でんち</rt></ruby>が<ruby>切<rt>き</rt></ruby>れて、<ruby>書<rt>か</rt></ruby>いていたメモが<ruby>消<rt>き</rt></ruby>えてしまった。"
+      }
+    ]
+  },
+  "69": {
+    "formula": "<strong>モノ ＋ が ＋ <ruby>自動詞<rt>じどうし</rt></ruby>て<ruby>形<rt>かたち</rt></ruby> ＋ いる</strong>（<ruby>目<rt>め</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>の<ruby>客観<rt>きゃっかん</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>結果<rt>けっか</rt></ruby><ruby>状態<rt>じょうたい</rt></ruby>）<br><strong>モノ ＋ が（／を） ＋ <ruby>他動詞<rt>たどうし</rt></ruby>て<ruby>形<rt>かたち</rt></ruby> ＋ ある</strong>（<ruby>誰<rt>だれ</rt></ruby>かが<ruby>目的<rt>もくてき</rt></ruby>を<ruby>持<rt>も</rt></ruby>って<ruby>準備<rt>じゅんび</rt></ruby>した<ruby>状態<rt>じょうたい</rt></ruby>）",
+    "notes_ja": "「〜てある」は<ruby>必<rt>かなら</rt></ruby>ず「<ruby>意志<rt>いし</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>他動詞<rt>たどうし</rt></ruby>」にだけ<ruby>接続<rt>せつぞく</rt></ruby>し、<ruby>自動詞<rt>じどうし</rt></ruby>には<ruby>絶対<rt>ぜったい</rt></ruby>につきません（<ruby>誤用<rt>ごよう</rt></ruby>：<ruby>窓<rt>まど</rt></ruby>が<ruby>開<rt>あ</rt></ruby>いてある）。また、<ruby>他動詞<rt>たどうし</rt></ruby>を<ruby>使<rt>つか</rt></ruby>うにもかかわらず、<ruby>対象<rt>たいしょう</rt></ruby>の<ruby>助詞<rt>じょし</rt></ruby>が「を」から「が」に<ruby>変<rt>か</rt></ruby>わるのが<ruby>特徴<rt>とくちょう</rt></ruby>です（<ruby>例<rt>れい</rt></ruby>：テーブルに<ruby>花<rt>はな</rt></ruby>を<ruby>飾<rt>かざ</rt></ruby>る➔テーブルに<ruby>花<rt>はな</rt></ruby>が<ruby>飾<rt>かざ</rt></ruby>ってある）。<ruby>準備<rt>じゅんび</rt></ruby>の<ruby>動作<rt>どうさ</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す「〜ておく」の<ruby>結果<rt>けっか</rt></ruby>が「〜てある」になります。",
+    "notes_en": "'~te aru' attaches exclusively to volitional transitive verbs and NEVER to intransitive verbs (*mado ga aite aru is ungrammatical). Even though a transitive verb is used, the object particle typically shifts from 'o' to 'ga' (hana o kazaru -> hana ga kazatte aru). '~te aru' expresses the resulting state of preparing with '~te oku.'",
+    "nuance_ja": "どちらも「<ruby>今<rt>いま</rt></ruby>、<ruby>目<rt>め</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>にある<ruby>状態<rt>じょうたい</rt></ruby>」を<ruby>描写<rt>びょうしゃ</rt></ruby>しますが、<ruby>背後<rt>はいご</rt></ruby>に「<ruby>人<rt>ひと</rt></ruby>の<ruby>意図<rt>いと</rt></ruby>や<ruby>目的<rt>もくてき</rt></ruby>」を<ruby>感<rt>かん</rt></ruby>じるかどうかが<ruby>決定的<rt>けっていてき</rt></ruby>に<ruby>違<rt>ちが</rt></ruby>います。【<ruby>自動詞<rt>じどうし</rt></ruby>＋ている】「<ruby>窓<rt>まど</rt></ruby>が<ruby>開<rt>あ</rt></ruby>いている」「<ruby>電気<rt>でんき</rt></ruby>がついている」のように、<ruby>見<rt>み</rt></ruby>たままの<ruby>客観<rt>きゃっかん</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>事実<rt>じじつ</rt></ruby>だけを<ruby>述<rt>の</rt></ruby>べます。<ruby>誰<rt>だれ</rt></ruby>が<ruby>開<rt>あ</rt></ruby>けたのか、<ruby>消<rt>け</rt></ruby>し<ruby>忘<rt>わす</rt></ruby>れたのか、<ruby>風<rt>かぜ</rt></ruby>で<ruby>開<rt>あ</rt></ruby>いたのかは<ruby>問<rt>と</rt></ruby>いません。【<ruby>他動詞<rt>たどうし</rt></ruby>＋てある】「<ruby>窓<rt>まど</rt></ruby>が<ruby>開<rt>あ</rt></ruby>けてある」「<ruby>会議<rt>かいぎ</rt></ruby>の<ruby>資料<rt>しりょう</rt></ruby>が<ruby>並<rt>なら</rt></ruby>べてある」のように、『<ruby>誰<rt>だれ</rt></ruby>かが<ruby>換気<rt>かんき</rt></ruby>や<ruby>会議<rt>かいぎ</rt></ruby>などの<ruby>目的<rt>もくてき</rt></ruby>を<ruby>持<rt>も</rt></ruby>って、わざわざ<ruby>事前<rt>じぜん</rt></ruby>に<ruby>準備<rt>じゅんび</rt></ruby>してくれた』という<ruby>人間<rt>にんげん</rt></ruby>の<ruby>意図<rt>いと</rt></ruby>・<ruby>配慮<rt>はいりょ</rt></ruby>がはっきり<ruby>浮かび上<rt>うかびあ</rt></ruby>がります。そのため、「お<ruby>皿<rt>さら</rt></ruby>が<ruby>割<rt>わ</rt></ruby>れている（<ruby>偶然<rt>ぐうぜん</rt></ruby>・<ruby>失敗<rt>しっぱい</rt></ruby>）」のような<ruby>望<rt>のぞ</rt></ruby>ましくない<ruby>出来事<rt>できごと</rt></ruby>には<ruby>原則<rt>げんそく</rt></ruby>「〜てある」は<ruby>使<rt>つか</rt></ruby>えません。",
+    "nuance_en": "Both structures describe a current visible state, but they differ sharply in whether human intention is felt behind it. 'Intransitive + te iru' (mado ga aite iru) neutrally states what you see right now without implying why or who caused it. 'Transitive + te aru' (mado ga akete aru) clearly signals that someone deliberately did it beforehand for a purpose (such as airing out the room or preparing for guests). Consequently, '~te aru' is generally not used for undesirable accidents like a broken plate.",
+    "trap_ja": "<ruby>英語<rt>えいご</rt></ruby>ではどちらも「The window is open / The light is on」と be<ruby>動詞<rt>どうし</rt></ruby>＋<ruby>形容詞<rt>けいようし</rt></ruby>で<ruby>同<rt>おな</rt></ruby>じ<ruby>訳<rt>わけ</rt></ruby>になるため、<ruby>非常<rt>ひじょう</rt></ruby>に<ruby>混乱<rt>こんらん</rt></ruby>しやすい<ruby>文法<rt>ぶんぽう</rt></ruby>です。<ruby>特<rt>とく</rt></ruby>に「<ruby>自動詞<rt>じどうし</rt></ruby>＋てある（<ruby>誤用<rt>ごよう</rt></ruby>：<ruby>開<rt>あ</rt></ruby>いてある、<ruby>消<rt>き</rt></ruby>えてある、<ruby>割<rt>わ</rt></ruby>れてある）」という<ruby>非<rt>ひ</rt></ruby><ruby>文<rt>ぶん</rt></ruby>を<ruby>作<rt>つく</rt></ruby>る<ruby>誤用<rt>ごよう</rt></ruby>と、<ruby>壊<rt>こわ</rt></ruby>れた・<ruby>汚<rt>よご</rt></ruby>れたなどの<ruby>偶然<rt>ぐうぜん</rt></ruby>の<ruby>事故<rt>じこ</rt></ruby>に「お<ruby>皿<rt>さら</rt></ruby>が<ruby>割<rt>わ</rt></ruby>ってある」と<ruby>誤用<rt>ごよう</rt></ruby>してしまう<ruby>点<rt>てん</rt></ruby>（わざと<ruby>割<rt>わ</rt></ruby>って<ruby>準備<rt>じゅんび</rt></ruby>したような<ruby>変<rt>へん</rt></ruby>な<ruby>意味<rt>いみ</rt></ruby>になる！）に<ruby>注意<rt>ちゅうい</rt></ruby>しましょう。",
+    "trap_en": "Because English translates both as 'The window is open' or 'The light is on,' learners often mix them up. Watch out for two classic traps: combining an intransitive verb with '~te aru' (*aite aru, *kiete aru) and using '~te aru' for accidents (*osara ga watte aru implies someone deliberately broke the plate as preparation!).",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「<ruby>消<rt>き</rt></ruby>える」は<ruby>自動詞<rt>じどうし</rt></ruby>なので「〜てある」は<ruby>接続<rt>せつぞく</rt></ruby>できません。<ruby>見<rt>み</rt></ruby>たままの<ruby>状態<rt>じょうたい</rt></ruby>なら「<ruby>消<rt>き</rt></ruby>えている」を<ruby>使<rt>つか</rt></ruby>います。",
+        "reason_en": "'Kieru' is intransitive and cannot take '~te aru'; use 'kiete iru' to describe the visible state.",
+        "sentence": "もうみんな<ruby>帰<rt>かえ</rt></ruby>ったようで、オフィスの<ruby>電気<rt>でんき</rt></ruby>が<ruby>全部<rt>ぜんぶ</rt></ruby><ruby>消<rt>き</rt></ruby>えてあります。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「<ruby>割<rt>わ</rt></ruby>ってある」だと「<ruby>誰<rt>だれ</rt></ruby>かが<ruby>目的<rt>もくてき</rt></ruby>のためにわざと<ruby>割<rt>わ</rt></ruby>って<ruby>準備<rt>じゅんび</rt></ruby>した」という<ruby>不自然<rt>ふしぜん</rt></ruby>な<ruby>意味<rt>いみ</rt></ruby>になります。<ruby>自動詞<rt>じどうし</rt></ruby>「<ruby>割<rt>わ</rt></ruby>れている」が<ruby>正解<rt>せいかい</rt></ruby>です。",
+        "reason_en": "'Watte aru' bizarrely implies someone broke the cup on purpose as preparation; use the intransitive 'warete iru.'",
+        "sentence": "<ruby>棚<rt>たな</rt></ruby>を<ruby>開<rt>あ</rt></ruby>けたら、お<ruby>気に入<rt>きにい</rt></ruby>りのマグカップが<ruby>一<rt>ひと</rt></ruby>つ<ruby>割<rt>わ</rt></ruby>ってありました。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "<ruby>来客<rt>らいきゃく</rt></ruby>のために<ruby>誰<rt>だれ</rt></ruby>かが<ruby>意図<rt>いと</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>準備<rt>じゅんび</rt></ruby>した<ruby>状態<rt>じょうたい</rt></ruby>なので、「モノが＋<ruby>他動詞<rt>たどうし</rt></ruby>て<ruby>形<rt>かたち</rt></ruby>＋ある（<ruby>冷<rt>ひ</rt></ruby>やしてある）」が<ruby>完璧<rt>かんぺき</rt></ruby>です。",
+        "reason_en": "Perfectly uses 'object + ga + transitive te-form + aru' to describe a drink intentionally chilled in advance for guests.",
+        "sentence": "お<ruby>客<rt>きゃく</rt></ruby>さんが<ruby>来<rt>く</rt></ruby>る<ruby>前<rt>まえ</rt></ruby>に、<ruby>冷蔵庫<rt>れいぞうこ</rt></ruby>に<ruby>冷<rt>つめ</rt></ruby>たいお<ruby>茶<rt>ちゃ</rt></ruby>がちゃんと<ruby>冷<rt>ひ</rt></ruby>やしてあります。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "モノが ＋ <ruby>自動詞<rt>じどうし</rt></ruby>ている",
+        "form_en": "Object + ga + Intransitive + te iru",
+        "badge": "客観的・自然な状態",
+        "badge_type": "good",
+        "nuance_ja": "<ruby>誰<rt>だれ</rt></ruby>の<ruby>意図<rt>いと</rt></ruby>も<ruby>仮定<rt>かてい</rt></ruby>せず、<ruby>今<rt>いま</rt></ruby><ruby>目<rt>め</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>にある<ruby>状態<rt>じょうたい</rt></ruby>をそのまま<ruby>客観<rt>きゃっかん</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>描写<rt>びょうしゃ</rt></ruby>する。<ruby>偶然<rt>ぐうぜん</rt></ruby>や<ruby>失敗<rt>しっぱい</rt></ruby>の<ruby>結果<rt>けっか</rt></ruby>にも<ruby>使<rt>つか</rt></ruby>える。",
+        "nuance_en": "Neutrally describes a visible state without assuming human purpose; also used for accidents or natural outcomes.",
+        "example": "あ、<ruby>強風<rt>きょうふう</rt></ruby>で<ruby>玄関<rt>げんかん</rt></ruby>のドアが<ruby>閉<rt>し</rt></ruby>まっているよ。"
+      },
+      {
+        "form": "モノが ＋ <ruby>他動詞<rt>たどうし</rt></ruby>てある",
+        "form_en": "Object + ga + Transitive + te aru",
+        "badge": "意図的な準備状態",
+        "badge_type": "good",
+        "nuance_ja": "<ruby>誰<rt>だれ</rt></ruby>かが<ruby>特定<rt>とくてい</rt></ruby>の<ruby>目的<rt>もくてき</rt></ruby>のために<ruby>事前<rt>じぜん</rt></ruby>に<ruby>準備<rt>じゅんび</rt></ruby>し、<ruby>今<rt>いま</rt></ruby>その<ruby>状態<rt>じょうたい</rt></ruby>が<ruby>保<rt>たも</rt></ruby>たれていることを<ruby>表<rt>あらわ</rt></ruby>す。<ruby>他動詞<rt>たどうし</rt></ruby><ruby>専用<rt>せんよう</rt></ruby>。",
+        "nuance_en": "Highlights that someone intentionally prepared something for a purpose and it remains in that state; transitive verbs only.",
+        "example": "お<ruby>客<rt>きゃく</rt></ruby>さんがすぐ<ruby>座<rt>すわ</rt></ruby>れるように、リビングに<ruby>椅子<rt>いす</rt></ruby>が<ruby>六<rt>ろく</rt></ruby><ruby>脚<rt>きゃく</rt></ruby><ruby>並<rt>なら</rt></ruby>べてある。"
+      },
+      {
+        "form": "モノを ＋ <ruby>他動詞<rt>たどうし</rt></ruby>ておく",
+        "form_en": "Object + o + Transitive + te oku",
+        "badge": "事前の準備行為",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>状態<rt>じょうたい</rt></ruby>ではなく「あらかじめ<ruby>準備<rt>じゅんび</rt></ruby>する」という『<ruby>動作<rt>どうさ</rt></ruby>・<ruby>行為<rt>こうい</rt></ruby>』そのものに<ruby>焦点<rt>しょうてん</rt></ruby>を<ruby>当<rt>あ</rt></ruby>てる。",
+        "nuance_en": "Focuses on the action of preparing something in advance rather than the resulting state afterward.",
+        "example": "<ruby>会議<rt>かいぎ</rt></ruby>が<ruby>始<rt>はじ</rt></ruby>まる<ruby>前<rt>まえ</rt></ruby>に、<ruby>人数<rt>にんずう</rt></ruby><ruby>分<rt>ぶん</rt></ruby>の<ruby>資料<rt>しりょう</rt></ruby>をテーブルに<ruby>並<rt>なら</rt></ruby>べておきます。"
+      }
+    ]
+  },
+  "70": {
+    "formula": "<strong><ruby>動詞<rt>どうし</rt></ruby>のて<ruby>形<rt>かたち</rt></ruby> ＋ いた</strong>（<ruby>丁寧<rt>ていねい</rt></ruby><ruby>形<rt>けい</rt></ruby>：<strong>〜ていました</strong>）<br><ruby>否<rt>いな</rt></ruby><ruby>定形<rt>ていけい</rt></ruby>：<strong>〜ていなかった</strong>（<ruby>丁寧<rt>ていねい</rt></ruby><ruby>形<rt>けい</rt></ruby>：<strong>〜ていませんでした</strong>）",
+    "notes_ja": "「〜ている」の<ruby>過去<rt>かこ</rt></ruby><ruby>形<rt>かたち</rt></ruby>です。<ruby>動詞<rt>どうし</rt></ruby>の<ruby>種類<rt>しゅるい</rt></ruby>（<ruby>継続<rt>けいぞく</rt></ruby><ruby>動詞<rt>どうし</rt></ruby>か<ruby>瞬間<rt>しゅんかん</rt></ruby><ruby>動詞<rt>どうし</rt></ruby>か）と<ruby>文脈<rt>ぶんみゃく</rt></ruby>によって、「<ruby>過去<rt>かこ</rt></ruby>のある<ruby>時点<rt>じてん</rt></ruby>での<ruby>進行<rt>しんこう</rt></ruby>」「<ruby>過去<rt>かこ</rt></ruby>の<ruby>継続<rt>けいぞく</rt></ruby><ruby>状態<rt>じょうたい</rt></ruby>」「<ruby>過去<rt>かこ</rt></ruby>の<ruby>習慣<rt>しゅうかん</rt></ruby>」「<ruby>過去<rt>かこ</rt></ruby><ruby>時点<rt>じてん</rt></ruby>での<ruby>結果<rt>けっか</rt></ruby><ruby>状態<rt>じょうたい</rt></ruby>」の<ruby>四<rt>よっ</rt></ruby>つの<ruby>意味<rt>いみ</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>します。ただし「<ruby>知<rt>し</rt></ruby>っている」の<ruby>過去<rt>かこ</rt></ruby><ruby>否定<rt>ひてい</rt></ruby>だけは<ruby>例外<rt>れいがい</rt></ruby><ruby>的<rt>てき</rt></ruby>に「<ruby>知<rt>し</rt></ruby>らなかった」（<ruby>誤用<rt>ごよう</rt></ruby>：<ruby>知<rt>し</rt></ruby>っていなかった）を<ruby>使<rt>つか</rt></ruby>うのが<ruby>一般<rt>いっぱん</rt></ruby><ruby>的<rt>てき</rt></ruby>です。",
+    "notes_en": "This is the past tense of '~te iru.' Depending on verb type and context, it expresses a past ongoing action, a past continuous state, a past habit, or a resulting state at a past moment. Note one key exception: the past negative of 'shitte iru' is normally 'shiranakatta,' not '*shitte inakatta.'",
+    "nuance_ja": "「〜ていた」は<ruby>物語<rt>ものがたり</rt></ruby>の<ruby>背景<rt>はいけい</rt></ruby>や<ruby>昔<rt>むかし</rt></ruby>の<ruby>様子<rt>ようす</rt></ruby>を<ruby>生き生<rt>いきい</rt></ruby>きと<ruby>描き出<rt>えがきだ</rt></ruby>す<ruby>大切<rt>たいせつ</rt></ruby>な<ruby>表現<rt>ひょうげん</rt></ruby>で、<ruby>四<rt>よっ</rt></ruby>つの<ruby>用法<rt>ようほう</rt></ruby>を<ruby>押<rt>お</rt></ruby>さえるのがポイントです。【<ruby>用法<rt>ようほう</rt></ruby>1：<ruby>過去<rt>かこ</rt></ruby><ruby>進行<rt>しんこう</rt></ruby>】「<ruby>電話<rt>でんわ</rt></ruby>が<ruby>鳴<rt>な</rt></ruby>ったとき、ちょうど<ruby>料理<rt>りょうり</rt></ruby>を<ruby>作<rt>つく</rt></ruby>っていた」のように、<ruby>過去<rt>かこ</rt></ruby>のある<ruby>瞬間<rt>しゅんかん</rt></ruby>に<ruby>進行<rt>しんこう</rt></ruby><ruby>中<rt>ちゅう</rt></ruby>だった<ruby>動作<rt>どうさ</rt></ruby>。【<ruby>用法<rt>ようほう</rt></ruby>2：<ruby>過去<rt>かこ</rt></ruby>の<ruby>継続<rt>けいぞく</rt></ruby><ruby>状態<rt>じょうたい</rt></ruby>】「<ruby>大学<rt>だいがく</rt></ruby><ruby>時代<rt>じだい</rt></ruby>、はるみの<ruby>市<rt>し</rt></ruby>に<ruby>住<rt>す</rt></ruby>んでいた」のように、<ruby>過去<rt>かこ</rt></ruby>のある<ruby>期間<rt>きかん</rt></ruby>ずっと<ruby>続<rt>つづ</rt></ruby>いていた<ruby>状況<rt>じょうきょう</rt></ruby>や<ruby>職業<rt>しょくぎょう</rt></ruby>。【<ruby>用法<rt>ようほう</rt></ruby>3：<ruby>過去<rt>かこ</rt></ruby>の<ruby>習慣<rt>しゅうかん</rt></ruby>】「<ruby>小学生<rt>しょうがくせい</rt></ruby>のころ、<ruby>毎週<rt>まいしゅう</rt></ruby><ruby>日曜日<rt>にちようび</rt></ruby>に<ruby>祖父<rt>そふ</rt></ruby>と<ruby>将棋<rt>しょうぎ</rt></ruby>を<ruby>指<rt>さ</rt></ruby>していた」のように、<ruby>何<rt>なん</rt></ruby><ruby>度<rt>ど</rt></ruby>も<ruby>繰り返<rt>くりかえ</rt></ruby>していた<ruby>習慣<rt>しゅうかん</rt></ruby>（used to ~）。【<ruby>用法<rt>ようほう</rt></ruby>4：<ruby>過去<rt>かこ</rt></ruby>の<ruby>結果<rt>けっか</rt></ruby><ruby>状態<rt>じょうたい</rt></ruby>】「<ruby>駅<rt>えき</rt></ruby>に<ruby>着<rt>つ</rt></ruby>いたとき、すでに<ruby>電車<rt>でんしゃ</rt></ruby>は<ruby>出<rt>で</rt></ruby>ていた」のように、ある<ruby>過去<rt>かこ</rt></ruby>の<ruby>時点<rt>じてん</rt></ruby>で<ruby>既<rt>すで</rt></ruby>に<ruby>完了<rt>かんりょう</rt></ruby>して<ruby>残<rt>のこ</rt></ruby>っていた<ruby>状態<rt>じょうたい</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>します。",
+    "nuance_en": "'~te ita' vividly paints past scenes and backgrounds through four core usages. (1) Past progressive: an action in progress at a specific past moment (I was cooking when the phone rang). (2) Past ongoing state: a residence, job, or condition that lasted over a past period (I lived in Harumino City during college). (3) Past habit: something done repeatedly in the past (used to play shogi every Sunday). (4) Past resulting state: a state already in effect at a past reference point (The train had already left when I arrived).",
+    "trap_ja": "<ruby>単純<rt>たんじゅん</rt></ruby><ruby>過去<rt>かこ</rt></ruby>「〜た」との<ruby>違<rt>ちが</rt></ruby>いが<ruby>大<rt>おお</rt></ruby>きな<ruby>落とし穴<rt>おとしあな</rt></ruby>です。「<ruby>昨日<rt>きのう</rt></ruby><ruby>八<rt>はち</rt></ruby><ruby>時<rt>じ</rt></ruby>に<ruby>本<rt>ほん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んだ」は<ruby>八<rt>はち</rt></ruby><ruby>時<rt>じ</rt></ruby>から<ruby>読<rt>よ</rt></ruby>み<ruby>始<rt>はじ</rt></ruby>めた<ruby>印象<rt>いんしょう</rt></ruby>になりますが、「<ruby>昨日<rt>きのう</rt></ruby><ruby>八<rt>はち</rt></ruby><ruby>時<rt>じ</rt></ruby>に<ruby>本<rt>ほん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んでいた」はその<ruby>瞬間<rt>しゅんかん</rt></ruby>すでに<ruby>読書<rt>どくしょ</rt></ruby><ruby>中<rt>ちゅう</rt></ruby>だったことを<ruby>表<rt>あらわ</rt></ruby>します。また「<ruby>三<rt>さん</rt></ruby><ruby>年<rt>ねん</rt></ruby><ruby>前<rt>まえ</rt></ruby>までことほ<ruby>商社<rt>しょうしゃ</rt></ruby>で<ruby>働<rt>はたら</rt></ruby>いた」より「<ruby>働<rt>はたら</rt></ruby>いていた」のほうが「<ruby>一定<rt>いってい</rt></ruby><ruby>期間<rt>きかん</rt></ruby><ruby>継続<rt>けいぞく</rt></ruby>して<ruby>勤<rt>つと</rt></ruby>めていた」という<ruby>自然<rt>しぜん</rt></ruby>な<ruby>響<rt>ひび</rt></ruby>きになります。「<ruby>知<rt>し</rt></ruby>らなかった」を「<ruby>知<rt>し</rt></ruby>っていなかった」と<ruby>言<rt>い</rt></ruby>わない<ruby>点<rt>てん</rt></ruby>も<ruby>要注意<rt>ようちゅうい</rt></ruby>です。",
+    "trap_en": "A major pitfall is confusing simple past '~ta' with '~te ita.' 'Hachi-ji ni hon o yonda' sounds like you started reading at 8:00, whereas 'yonde ita' means you were already in the middle of reading at 8:00. Similarly, for past residences, jobs, or habits, '~te ita' sounds far more natural than bare '~ta.' Also remember to say 'shiranakatta' rather than '*shitte inakatta.'",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「<ruby>知<rt>し</rt></ruby>っている」の<ruby>否定<rt>ひてい</rt></ruby>は「<ruby>知<rt>し</rt></ruby>らない」なので、<ruby>過去<rt>かこ</rt></ruby><ruby>否定<rt>ひてい</rt></ruby>も「<ruby>知<rt>し</rt></ruby>っていなかった」ではなく「<ruby>知<rt>し</rt></ruby>らなかった」を<ruby>使<rt>つか</rt></ruby>うのが<ruby>自然<rt>しぜん</rt></ruby>です。",
+        "reason_en": "The negative of 'shitte iru' is 'shiranai,' so the natural past negative is 'shiranakatta,' not 'shitte inakatta.'",
+        "sentence": "<ruby>昨日<rt>きのう</rt></ruby>まで、ななほカフェが<ruby>月曜日<rt>げつようび</rt></ruby><ruby>定休<rt>ていきゅう</rt></ruby>だということを<ruby>知<rt>し</rt></ruby>っていませんでした。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「<ruby>電話<rt>でんわ</rt></ruby>が<ruby>来<rt>き</rt></ruby>たときちょうど」は<ruby>過去<rt>かこ</rt></ruby>のある<ruby>瞬間<rt>しゅんかん</rt></ruby>に<ruby>動作<rt>どうさ</rt></ruby>が<ruby>進行<rt>しんこう</rt></ruby><ruby>中<rt>ちゅう</rt></ruby>だった<ruby>場面<rt>ばめん</rt></ruby>なので、<ruby>単純<rt>たんじゅん</rt></ruby><ruby>過去<rt>かこ</rt></ruby>「<ruby>作<rt>つく</rt></ruby>った」ではなく「<ruby>作<rt>つく</rt></ruby>っていた」にします。",
+        "reason_en": "To show an action already in progress when the phone rang, use past progressive 'tsukutte ita' rather than simple past 'tsukutta.'",
+        "sentence": "<ruby>昨夜<rt>さくや</rt></ruby>、<ruby>中村<rt>なかむら</rt></ruby>さんから<ruby>電話<rt>でんわ</rt></ruby>が<ruby>来<rt>き</rt></ruby>たとき、ちょうど<ruby>台所<rt>だいどころ</rt></ruby>で<ruby>夕飯<rt>ゆうはん</rt></ruby>を<ruby>作<rt>つく</rt></ruby>りました。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "「<ruby>小学生<rt>しょうがくせい</rt></ruby>のころ、<ruby>毎週<rt>まいしゅう</rt></ruby>」という<ruby>過去<rt>かこ</rt></ruby>の<ruby>繰り返<rt>くりかえ</rt></ruby>し<ruby>習慣<rt>しゅうかん</rt></ruby>を「<ruby>通<rt>かよ</rt></ruby>っていた」で<ruby>自然<rt>しぜん</rt></ruby>かつ<ruby>生き生<rt>いきい</rt></ruby>きと<ruby>表現<rt>ひょうげん</rt></ruby>しています。",
+        "reason_en": "Naturally expresses a repeated childhood habit ('used to attend every week') with '~te ita.'",
+        "sentence": "<ruby>小学生<rt>しょうがくせい</rt></ruby>のころは、<ruby>毎週<rt>まいしゅう</rt></ruby><ruby>土曜日<rt>どようび</rt></ruby>に<ruby>近所<rt>きんじょ</rt></ruby>の<ruby>書道<rt>しょどう</rt></ruby><ruby>教室<rt>きょうしつ</rt></ruby>へ<ruby>通<rt>とお</rt></ruby>っていた。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "〜ていた",
+        "form_en": "~te ita",
+        "badge": "進行・状態・習慣",
+        "badge_type": "good",
+        "nuance_ja": "<ruby>過去<rt>かこ</rt></ruby>のある<ruby>時点<rt>じてん</rt></ruby>での<ruby>進行<rt>しんこう</rt></ruby><ruby>中<rt>ちゅう</rt></ruby>、<ruby>一定<rt>いってい</rt></ruby><ruby>期間<rt>きかん</rt></ruby><ruby>続<rt>つづ</rt></ruby>いた<ruby>状態<rt>じょうたい</rt></ruby>や<ruby>習慣<rt>しゅうかん</rt></ruby>、<ruby>過去<rt>かこ</rt></ruby><ruby>時点<rt>じてん</rt></ruby>の<ruby>結果<rt>けっか</rt></ruby><ruby>状態<rt>じょうたい</rt></ruby>を<ruby>幅広<rt>はばひろ</rt></ruby>く<ruby>描写<rt>びょうしゃ</rt></ruby>する。",
+        "nuance_en": "Depicts past ongoing actions, sustained past states/habits, and resulting states at a past reference time.",
+        "example": "<ruby>高校<rt>こうこう</rt></ruby><ruby>時代<rt>じだい</rt></ruby>は、<ruby>毎朝<rt>まいあさ</rt></ruby><ruby>六<rt>ろく</rt></ruby><ruby>時<rt>じ</rt></ruby>に<ruby>起<rt>お</rt></ruby>きてことほ<ruby>公園<rt>こうえん</rt></ruby>を<ruby>走<rt>はし</rt></ruby>っていた。"
+      },
+      {
+        "form": "〜た（<ruby>単純<rt>たんじゅん</rt></ruby><ruby>過去<rt>かこ</rt></ruby>）",
+        "form_en": "~ta (simple past)",
+        "badge": "完了・単発の事実",
+        "badge_type": "neutral",
+        "nuance_ja": "「〜した」という<ruby>一<rt>いち</rt></ruby><ruby>回<rt>かい</rt></ruby><ruby>限<rt>かぎ</rt></ruby>りの<ruby>完了<rt>かんりょう</rt></ruby>した<ruby>出来事<rt>できごと</rt></ruby>や、<ruby>客観<rt>きゃっかん</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>過去<rt>かこ</rt></ruby>の<ruby>事実<rt>じじつ</rt></ruby>をシンプルに<ruby>述<rt>の</rt></ruby>べる。",
+        "nuance_en": "Simply states a single completed event or factual occurrence in the past.",
+        "example": "<ruby>昨日<rt>きのう</rt></ruby>の<ruby>午後<rt>ごご</rt></ruby>、そらみの<ruby>図書館<rt>としょかん</rt></ruby>で<ruby>歴史<rt>れきし</rt></ruby>の<ruby>本<rt>ほん</rt></ruby>を<ruby>二<rt>に</rt></ruby><ruby>冊<rt>さつ</rt></ruby><ruby>借<rt>か</rt></ruby>りた。"
+      },
+      {
+        "form": "〜たことがある",
+        "form_en": "~ta koto ga aru",
+        "badge": "過去の経験の有無",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>継続<rt>けいぞく</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>習慣<rt>しゅうかん</rt></ruby>ではなく、<ruby>人生<rt>じんせい</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で「<ruby>一<rt>いち</rt></ruby><ruby>度<rt>ど</rt></ruby>でも<ruby>経験<rt>けいけん</rt></ruby>したことがあるか」という<ruby>経験<rt>けいけん</rt></ruby>の<ruby>有無<rt>うむ</rt></ruby>に<ruby>焦点<rt>しょうてん</rt></ruby>を<ruby>当<rt>あ</rt></ruby>てる。",
+        "nuance_en": "Focuses on whether you have ever had a certain experience at least once, rather than an ongoing past habit.",
+        "example": "<ruby>大学<rt>だいがく</rt></ruby>のゼミ<ruby>旅行<rt>りょこう</rt></ruby>で、<ruby>一<rt>いち</rt></ruby><ruby>度<rt>ど</rt></ruby>だけ<ruby>北海道<rt>ほっかいどう</rt></ruby>へ<ruby>行<rt>い</rt></ruby>ったことがある。"
+      }
+    ]
+  },
+  "71": {
+    "formula": "<strong><ruby>動詞<rt>どうし</rt></ruby>のて<ruby>形<rt>かたち</rt></ruby> ＋ いる ＋ ところだ</strong>（<ruby>丁寧<rt>ていねい</rt></ruby><ruby>形<rt>けい</rt></ruby>：<strong>〜ているところです</strong>）<br>よく<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>使<rt>つか</rt></ruby>う<ruby>副詞<rt>ふくし</rt></ruby>：<strong><ruby>今<rt>いま</rt></ruby>、ちょうど、まさに、ただいま</strong>",
+    "notes_ja": "<ruby>動詞<rt>どうし</rt></ruby>の「〜ている」<ruby>形<rt>かたち</rt></ruby>に<ruby>名詞<rt>めいし</rt></ruby>の「ところだ」をつなげて、<ruby>動作<rt>どうさ</rt></ruby>がまさに<ruby>今<rt>こん</rt></ruby><ruby>進行<rt>しんこう</rt></ruby><ruby>中<rt>ちゅう</rt></ruby>であることを<ruby>強調<rt>きょうちょう</rt></ruby>します。「ところ」は<ruby>名詞<rt>めいし</rt></ruby><ruby>扱<rt>あつか</rt></ruby>いなので、<ruby>後<rt>うし</rt></ruby>ろに「ので」がつくときは「〜ているところなので」と「な」が<ruby>入<rt>はい</rt></ruby>ります。また、「ある・いる・<ruby>住<rt>す</rt></ruby>む・<ruby>知<rt>し</rt></ruby>っている」のような<ruby>状態<rt>じょうたい</rt></ruby><ruby>動詞<rt>どうし</rt></ruby>や<ruby>長期<rt>ちょうき</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>習慣<rt>しゅうかん</rt></ruby>には<ruby>使<rt>つか</rt></ruby>えません。",
+    "notes_en": "Combines a verb's '~te iru' form with 'tokoro da' to emphasize that an action is actively underway at this very moment. Because 'tokoro' behaves as a noun, 'node' requires 'na' (~te iru tokoro na node). Do not use this pattern with stative verbs (aru, iru, sumu, shitte iru) or long-term habits.",
+    "nuance_ja": "「ところ」は<ruby>時間<rt>じかん</rt></ruby><ruby>軸<rt>じく</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>の「あるピンポイントの<ruby>瞬間<rt>しゅんかん</rt></ruby>」を<ruby>切り取<rt>きりと</rt></ruby>る<ruby>表現<rt>ひょうげん</rt></ruby>です。①「<ruby>辞書<rt>じしょ</rt></ruby><ruby>形<rt>けい</rt></ruby>＋ところだ（<ruby>今<rt>いま</rt></ruby>から<ruby>始<rt>はじ</rt></ruby>める<ruby>直前<rt>ちょくぜん</rt></ruby>）」、②「〜ているところだ（ちょうど<ruby>今<rt>いま</rt></ruby>その<ruby>最中<rt>さいちゅう</rt></ruby>）」、③「〜たところだ（たった<ruby>今<rt>いま</rt></ruby><ruby>終<rt>お</rt></ruby>わった<ruby>直後<rt>ちょくご</rt></ruby>）」の<ruby>三<rt>さん</rt></ruby><ruby>段階<rt>だんかい</rt></ruby>のうち、まさに<ruby>真ん中<rt>まんなか</rt></ruby>の「<ruby>進行<rt>しんこう</rt></ruby><ruby>中<rt>ちゅう</rt></ruby>の<ruby>瞬間<rt>しゅんかん</rt></ruby>」を<ruby>鮮明<rt>せんめい</rt></ruby>に<ruby>示<rt>しめ</rt></ruby>します。<ruby>単<rt>たん</rt></ruby>なる「〜ている」よりも「<ruby>今<rt>いま</rt></ruby>ちょうど<ruby>手<rt>て</rt></ruby>が<ruby>離<rt>はな</rt></ruby>せない」「<ruby>今<rt>いま</rt></ruby>まさに<ruby>進<rt>すす</rt></ruby>めている<ruby>途中<rt>とちゅう</rt></ruby>です」という<ruby>臨場<rt>りんじょう</rt></ruby><ruby>感<rt>かん</rt></ruby>・ライブ<ruby>感<rt>かん</rt></ruby>が<ruby>強<rt>つよ</rt></ruby>く<ruby>出<rt>で</rt></ruby>るため、<ruby>電話<rt>でんわ</rt></ruby>で<ruby>状況<rt>じょうきょう</rt></ruby>を<ruby>伝<rt>つた</rt></ruby>えるときや、<ruby>職場<rt>しょくば</rt></ruby>で「ただいま<ruby>担当<rt>たんとう</rt></ruby><ruby>者<rt>しゃ</rt></ruby>が<ruby>確認<rt>かくにん</rt></ruby>しているところです」と<ruby>丁寧<rt>ていねい</rt></ruby>に<ruby>進行<rt>しんこう</rt></ruby><ruby>状況<rt>じょうきょう</rt></ruby>を<ruby>報告<rt>ほうこく</rt></ruby>するときに<ruby>大変<rt>たいへん</rt></ruby><ruby>重宝<rt>ちょうほう</rt></ruby>します。<ruby>過去<rt>かこ</rt></ruby><ruby>形<rt>けい</rt></ruby>「〜ているところだった」にすると、<ruby>誰<rt>だれ</rt></ruby>かがやって<ruby>来<rt>き</rt></ruby>た<ruby>瞬間<rt>しゅんかん</rt></ruby>の<ruby>進行<rt>しんこう</rt></ruby><ruby>中<rt>ちゅう</rt></ruby>の<ruby>光景<rt>こうけい</rt></ruby>を<ruby>描写<rt>びょうしゃ</rt></ruby>できます。",
+    "nuance_en": "'Tokoro' pinpoints an exact spot on a timeline. In the three-stage system—(1) dictionary form + tokoro da (about to start), (2) ~te iru tokoro da (right in the middle), and (3) ~ta tokoro da (just finished)—this pattern highlights the active midpoint with vivid immediacy. Stronger and more live than plain '~te iru,' it is especially useful on the phone ('I'm right in the middle of cooking') or in workplace updates ('Our staff is checking it right now'). The past form '~te iru tokoro datta' captures an ongoing scene at the moment someone arrived.",
+    "trap_ja": "<ruby>単<rt>たん</rt></ruby>なる「〜ている」と<ruby>同<rt>おな</rt></ruby>じ<ruby>感覚<rt>かんかく</rt></ruby>で、「<ruby>今<rt>いま</rt></ruby>、はるみの<ruby>市<rt>し</rt></ruby>に<ruby>住<rt>す</rt></ruby>んでいるところです」や「<ruby>毎日<rt>まいにち</rt></ruby><ruby>三<rt>さん</rt></ruby><ruby>十<rt>じゅう</rt></ruby><ruby>分<rt>ふん</rt></ruby><ruby>走<rt>はし</rt></ruby>っているところです」のように<ruby>長期<rt>ちょうき</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>状態<rt>じょうたい</rt></ruby>や<ruby>習慣<rt>しゅうかん</rt></ruby>に<ruby>使<rt>つか</rt></ruby>ってしまうのが<ruby>典型<rt>てんけい</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>誤用<rt>ごよう</rt></ruby>です。「〜ているところだ」は、<ruby>始<rt>はじ</rt></ruby>まりと<ruby>終<rt>お</rt></ruby>わりがはっきりした<ruby>一時<rt>いちじ</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>動作<rt>どうさ</rt></ruby>の『<ruby>今<rt>いま</rt></ruby>この<ruby>瞬間<rt>しゅんかん</rt></ruby>』だけに<ruby>使<rt>つか</rt></ruby>います。「〜ところだ（<ruby>直前<rt>ちょくぜん</rt></ruby>）」や「〜たところだ（<ruby>直後<rt>ちょくご</rt></ruby>）」との<ruby>混同<rt>こんどう</rt></ruby>にも<ruby>注意<rt>ちゅうい</rt></ruby>しましょう。",
+    "trap_en": "A classic mistake is treating '~te iru tokoro da' identically to plain '~te iru' and using it for long-term states or habits (*Harumino-shi ni sunde iru tokoro da / *mainichi hashitte iru tokoro da). It works strictly for temporary actions with a clear start and end happening right at this moment. Also keep it distinct from '~ru tokoro da' (about to) and '~ta tokoro da' (just finished).",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「<ruby>住<rt>す</rt></ruby>んでいる」のような<ruby>長期<rt>ちょうき</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>状態<rt>じょうたい</rt></ruby>には「〜ているところだ」を<ruby>使<rt>つか</rt></ruby>えません。<ruby>単<rt>たん</rt></ruby>に「<ruby>住<rt>す</rt></ruby>んでいます」と<ruby>言<rt>い</rt></ruby>います。",
+        "reason_en": "Long-term states like living in a city cannot take '~te iru tokoro da'; simply use 'sunde imasu.'",
+        "sentence": "<ruby>私<rt>わたし</rt></ruby>は<ruby>三<rt>さん</rt></ruby><ruby>年<rt>ねん</rt></ruby><ruby>前<rt>まえ</rt></ruby>から、はるみの<ruby>駅<rt>えき</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くのアパートに<ruby>住<rt>す</rt></ruby>んでいるところです。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「もう<ruby>半分<rt>はんぶん</rt></ruby><ruby>終<rt>お</rt></ruby>わった」なら<ruby>作業<rt>さぎょう</rt></ruby>の<ruby>途中<rt>とちゅう</rt></ruby>なので、<ruby>直前<rt>ちょくぜん</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す「<ruby>書<rt>か</rt></ruby>くところ」ではなく「<ruby>書<rt>か</rt></ruby>いているところ」を<ruby>使<rt>つか</rt></ruby>います。",
+        "reason_en": "If half is already done, the action is in progress, so use 'kaite iru tokoro' instead of 'kaku tokoro' (about to start).",
+        "sentence": "レポートはもう<ruby>半分<rt>はんぶん</rt></ruby><ruby>終<rt>お</rt></ruby>わったよ。<ruby>今<rt>いま</rt></ruby>ちょうど<ruby>結論<rt>けつろん</rt></ruby>を<ruby>書<rt>か</rt></ruby>くところだよ。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "<ruby>今<rt>いま</rt></ruby>まさに<ruby>進行<rt>しんこう</rt></ruby><ruby>中<rt>ちゅう</rt></ruby>でまだ<ruby>結果<rt>けっか</rt></ruby>が<ruby>出<rt>で</rt></ruby>ていない<ruby>状況<rt>じょうきょう</rt></ruby>を、「<ruby>調<rt>しら</rt></ruby>べているところなので」と<ruby>的確<rt>てきかく</rt></ruby>かつ<ruby>丁寧<rt>ていねい</rt></ruby>に<ruby>伝<rt>つた</rt></ruby>えています。",
+        "reason_en": "Accurately and politely conveys an active, unfinished investigation in progress right now.",
+        "sentence": "ただいまチームで<ruby>原因<rt>げんいん</rt></ruby>を<ruby>調<rt>しら</rt></ruby>べているところなので、<ruby>分<rt>わ</rt></ruby>かり<ruby>次第<rt>しだい</rt></ruby>ご<ruby>連絡<rt>れんらく</rt></ruby>いたします。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "〜ているところだ",
+        "form_en": "~te iru tokoro da",
+        "badge": "ちょうど今の最中",
+        "badge_type": "good",
+        "nuance_ja": "<ruby>一時<rt>いちじ</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>動作<rt>どうさ</rt></ruby>が「まさに<ruby>今<rt>こん</rt></ruby><ruby>進行<rt>しんこう</rt></ruby>している<ruby>真っ最中<rt>まっさいちゅう</rt></ruby>だ」という<ruby>臨場<rt>りんじょう</rt></ruby><ruby>感<rt>かん</rt></ruby>を<ruby>強調<rt>きょうちょう</rt></ruby>する。<ruby>進行<rt>しんこう</rt></ruby><ruby>報告<rt>ほうこく</rt></ruby>に<ruby>最適<rt>さいてき</rt></ruby>。",
+        "nuance_en": "Emphasizes that a temporary action is actively underway right at this very moment; ideal for status updates.",
+        "example": "<ruby>今<rt>いま</rt></ruby>、ちょうど<ruby>会議<rt>かいぎ</rt></ruby>の<ruby>資料<rt>しりょう</rt></ruby>を<ruby>印刷<rt>いんさつ</rt></ruby>しているところです。"
+      },
+      {
+        "form": "〜ところだ（<ruby>辞書<rt>じしょ</rt></ruby><ruby>形<rt>けい</rt></ruby>）",
+        "form_en": "Dictionary form + tokoro da",
+        "badge": "これから始まる直前",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>動作<rt>どうさ</rt></ruby>はまだ<ruby>始<rt>はじ</rt></ruby>まっておらず、「<ruby>今<rt>いま</rt></ruby>からまさに<ruby>始<rt>はじ</rt></ruby>めようとする<ruby>直前<rt>ちょくぜん</rt></ruby>」の<ruby>瞬間<rt>しゅんかん</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す。",
+        "nuance_en": "The action has not started yet; pinpoints the moment right before beginning.",
+        "example": "<ruby>今<rt>いま</rt></ruby>ちょうど<ruby>家<rt>いえ</rt></ruby>を<ruby>出<rt>で</rt></ruby>るところだから、<ruby>十分<rt>じゅうぶん</rt></ruby><ruby>後<rt>あと</rt></ruby>に<ruby>駅<rt>えき</rt></ruby>に<ruby>着<rt>つ</rt></ruby>くよ。"
+      },
+      {
+        "form": "〜たところだ",
+        "form_en": "~ta tokoro da",
+        "badge": "たった今終わった直後",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>動作<rt>どうさ</rt></ruby>が「<ruby>数<rt>すう</rt></ruby><ruby>秒<rt>びょう</rt></ruby>〜<ruby>数<rt>すう</rt></ruby><ruby>分<rt>ふん</rt></ruby><ruby>前<rt>まえ</rt></ruby>にちょうど<ruby>完了<rt>かんりょう</rt></ruby>した<ruby>直後<rt>ちょくご</rt></ruby>」であることを<ruby>表<rt>あらわ</rt></ruby>す。",
+        "nuance_en": "Indicates that an action was completed literally seconds or minutes ago.",
+        "example": "たった<ruby>今<rt>いま</rt></ruby>、はるみの<ruby>駅<rt>えき</rt></ruby>に<ruby>着<rt>つ</rt></ruby>いたところです。"
+      }
+    ]
+  },
+  "72": {
+    "formula": "<strong><ruby>動詞<rt>どうし</rt></ruby>のた<ruby>形<rt>かたち</rt></ruby> ＋ ところだ</strong>（<ruby>丁寧<rt>ていねい</rt></ruby><ruby>形<rt>けい</rt></ruby>：<strong>〜たところです</strong>）<br>よく<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>使<rt>つか</rt></ruby>う<ruby>副詞<rt>ふくし</rt></ruby>：<strong><ruby>今<rt>いま</rt></ruby>、たった<ruby>今<rt>いま</rt></ruby>、ちょうど</strong>",
+    "notes_ja": "<ruby>動詞<rt>どうし</rt></ruby>の「た<ruby>形<rt>かたち</rt></ruby>」に「ところだ」をつなげて、<ruby>動作<rt>どうさ</rt></ruby>がつい<ruby>数<rt>すう</rt></ruby><ruby>秒<rt>びょう</rt></ruby>〜<ruby>数<rt>すう</rt></ruby><ruby>分<rt>ふん</rt></ruby><ruby>前<rt>まえ</rt></ruby>に<ruby>完了<rt>かんりょう</rt></ruby>した<ruby>直後<rt>ちょくご</rt></ruby>であることを<ruby>表<rt>あらわ</rt></ruby>します。<ruby>後<rt>うし</rt></ruby>ろに「ので」や「ですが」を<ruby>続<rt>つづ</rt></ruby>ける<ruby>場合<rt>ばあい</rt></ruby>は「〜たところなので」「〜たところですが」となります。また、<ruby>名詞<rt>めいし</rt></ruby><ruby>修飾<rt>しゅうしょく</rt></ruby>の「〜たところの〜」という<ruby>形<rt>かたち</rt></ruby>はあまり<ruby>使<rt>つか</rt></ruby>わず、その<ruby>場合<rt>ばあい</rt></ruby>は「〜たばかりの〜」を<ruby>使<rt>つか</rt></ruby>うのが<ruby>自然<rt>しぜん</rt></ruby>です。",
+    "notes_en": "Attach 'tokoro da' to a verb's ta-form to show that an action finished literally seconds or minutes ago. Before 'node,' use 'na' (~ta tokoro na node). When modifying a noun directly, avoid '*~ta tokoro no N' and use '~ta bakari no N' instead (e.g., yaita bakari no pan).",
+    "nuance_ja": "<ruby>時間<rt>じかん</rt></ruby><ruby>軸<rt>じく</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>で「<ruby>完了<rt>かんりょう</rt></ruby>の<ruby>直後<rt>ちょくご</rt></ruby>（たった<ruby>今<rt>いま</rt></ruby>）」を<ruby>客観<rt>きゃっかん</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>切り取<rt>きりと</rt></ruby>る<ruby>表現<rt>ひょうげん</rt></ruby>です。「たった<ruby>今<rt>いま</rt></ruby>、はるみの<ruby>駅<rt>えき</rt></ruby>に<ruby>着<rt>つ</rt></ruby>いたところです」「<ruby>今<rt>いま</rt></ruby>、おふろから<ruby>出<rt>で</rt></ruby>たところだよ」のように、<ruby>実際<rt>じっさい</rt></ruby>にほんの<ruby>数<rt>すう</rt></ruby><ruby>秒<rt>びょう</rt></ruby>〜<ruby>数<rt>すう</rt></ruby><ruby>分<rt>ふん</rt></ruby><ruby>前<rt>まえ</rt></ruby>に<ruby>終<rt>お</rt></ruby>わったばかりの<ruby>出来事<rt>できごと</rt></ruby>に<ruby>使<rt>つか</rt></ruby>います。<ruby>重要<rt>じゅうよう</rt></ruby>なのは「<ruby>客観<rt>きゃっかん</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>時間<rt>じかん</rt></ruby>の<ruby>短<rt>みじか</rt></ruby>さ」に<ruby>縛<rt>しば</rt></ruby>られる<ruby>点<rt>てん</rt></ruby>です。<ruby>先月<rt>せんげつ</rt></ruby>や<ruby>去年<rt>きょねん</rt></ruby>のように<ruby>実際<rt>じっさい</rt></ruby>に<ruby>長<rt>なが</rt></ruby>い<ruby>時間<rt>じかん</rt></ruby>が<ruby>経<rt>た</rt></ruby>っていることには<ruby>使<rt>つか</rt></ruby>えません。また、<ruby>焼き立<rt>やきた</rt></ruby>てのパンを<ruby>勧<rt>すす</rt></ruby>める「ちょうど<ruby>今<rt>いま</rt></ruby><ruby>焼<rt>や</rt></ruby>き<ruby>上<rt>あ</rt></ruby>がったところなので、<ruby>温<rt>あたた</rt></ruby>かいですよ」や、<ruby>電話<rt>でんわ</rt></ruby>に<ruby>出<rt>で</rt></ruby>た<ruby>直後<rt>ちょくご</rt></ruby>の「<ruby>今<rt>いま</rt></ruby><ruby>帰<rt>かえ</rt></ruby>ってきたところです」など、<ruby>相手<rt>あいて</rt></ruby>とのやり<ruby>取<rt>と</rt></ruby>りで『<ruby>今<rt>いま</rt></ruby>ちょうど<ruby>終<rt>お</rt></ruby>わったタイミングの<ruby>良<rt>よ</rt></ruby>さ・<ruby>新鮮<rt>しんせん</rt></ruby>さ』を<ruby>伝<rt>つた</rt></ruby>えるときにとても<ruby>自然<rt>しぜん</rt></ruby>に<ruby>使<rt>つか</rt></ruby>われます。",
+    "nuance_en": "This pattern objectively captures the moment immediately following completion on a timeline—literally seconds or a few minutes ago ('I just got to Harumino Station right now', 'I just stepped out of the bath'). Because it is tied to objective immediacy, it cannot be used for events from last month or last year. It is wonderfully natural for conveying freshness or timing in conversation, such as offering freshly baked bread ('These just came out of the oven') or answering the phone right after walking through the door.",
+    "trap_ja": "<ruby>最<rt>もっと</rt></ruby>も<ruby>多<rt>おお</rt></ruby>い<ruby>誤用<rt>ごよう</rt></ruby>は、<ruby>似<rt>に</rt></ruby>た<ruby>表現<rt>ひょうげん</rt></ruby>の「〜たばかりだ」との<ruby>混同<rt>こんどう</rt></ruby>です。「〜たばかりだ」は<ruby>話者<rt>わしゃ</rt></ruby>の<ruby>主観<rt>しゅかん</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>感覚<rt>かんかく</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>すため「<ruby>去年<rt>きょねん</rt></ruby>、<ruby>日本<rt>にほん</rt></ruby>に<ruby>来<rt>き</rt></ruby>たばかりです」と1<ruby>年<rt>ねん</rt></ruby><ruby>前<rt>まえ</rt></ruby>のことにも<ruby>使<rt>つか</rt></ruby>えますが、「〜たところだ」は<ruby>客観<rt>きゃっかん</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>数<rt>すう</rt></ruby><ruby>分<rt>ふん</rt></ruby><ruby>以内<rt>いない</rt></ruby>の<ruby>出来事<rt>できごと</rt></ruby><ruby>限定<rt>げんてい</rt></ruby>なので「<ruby>去年<rt>きょねん</rt></ruby>、<ruby>日本<rt>にほん</rt></ruby>に<ruby>来<rt>き</rt></ruby>たところです」は<ruby>完全<rt>かんぜん</rt></ruby>な<ruby>誤用<rt>ごよう</rt></ruby>です！また、<ruby>名詞<rt>めいし</rt></ruby>を<ruby>修飾<rt>しゅうしょく</rt></ruby>する「<ruby>焼<rt>や</rt></ruby>いたところのパン」も<ruby>不自然<rt>ふしぜん</rt></ruby>で「<ruby>焼<rt>や</rt></ruby>いたばかりのパン」にします。",
+    "trap_en": "The most common mistake is confusing '~ta tokoro da' with '~ta bakari da.' Because '~ta bakari da' reflects the speaker's subjective feeling, you can say 'Kyonen Nihon ni kita bakari desu' (even a year ago), whereas '*Kyonen Nihon ni kita tokoro desu' is strictly wrong! Also use '~ta bakari no pan' rather than '*yaita tokoro no pan' to modify a noun.",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「<ruby>先月<rt>せんげつ</rt></ruby>（1か<ruby>月<rt>げつ</rt></ruby><ruby>前<rt>まえ</rt></ruby>）」は<ruby>客観<rt>きゃっかん</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>時間<rt>じかん</rt></ruby>が<ruby>経<rt>た</rt></ruby>っているため「〜たところだ」は<ruby>使<rt>つか</rt></ruby>えません。<ruby>主観<rt>しゅかん</rt></ruby><ruby>的<rt>てき</rt></ruby>な「〜たばかりだ」を<ruby>使<rt>つか</rt></ruby>います。",
+        "reason_en": "'Last month' is not objectively moments ago, so '~ta tokoro da' cannot be used; use subjective '~ta bakari da.'",
+        "sentence": "<ruby>先月<rt>せんげつ</rt></ruby>、ことほ<ruby>商社<rt>しょうしゃ</rt></ruby>に<ruby>入社<rt>にゅうしゃ</rt></ruby>したところなので、まだ<ruby>仕事<rt>しごと</rt></ruby>に<ruby>慣<rt>な</rt></ruby>れていません。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「〜たところの＋<ruby>名詞<rt>めいし</rt></ruby>」という<ruby>名詞<rt>めいし</rt></ruby><ruby>修飾<rt>しゅうしょく</rt></ruby>の<ruby>形<rt>かたち</rt></ruby>は<ruby>不自然<rt>ふしぜん</rt></ruby>です。<ruby>名詞<rt>めいし</rt></ruby>を<ruby>修飾<rt>しゅうしょく</rt></ruby>するときは「〜たばかりの」を<ruby>使<rt>つか</rt></ruby>います。",
+        "reason_en": "'~ta tokoro no + Noun' is unnatural; use '~ta bakari no + Noun' when modifying a noun.",
+        "sentence": "ななほカフェで<ruby>買<rt>か</rt></ruby>ったところのパンは、<ruby>外<rt>そと</rt></ruby>がサクサクでおいしかった。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "「たった<ruby>今<rt>いま</rt></ruby>」という<ruby>数<rt>すう</rt></ruby><ruby>分<rt>ふん</rt></ruby><ruby>以内<rt>いない</rt></ruby>の<ruby>客観<rt>きゃっかん</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>直後<rt>ちょくご</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>しており、「〜たところです」が<ruby>最<rt>もっと</rt></ruby>も<ruby>自然<rt>しぜん</rt></ruby>に<ruby>機能<rt>きのう</rt></ruby>しています。",
+        "reason_en": "Perfectly matches 'tatta ima' (just moments ago) to express objective immediacy right after finishing.",
+        "sentence": "もしもし、たった<ruby>今<rt>いま</rt></ruby>はるみの<ruby>駅<rt>えき</rt></ruby>の<ruby>北口<rt>きたぐち</rt></ruby>に<ruby>着<rt>つ</rt></ruby>いたところです。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "〜たところだ",
+        "form_en": "~ta tokoro da",
+        "badge": "客観的に数秒〜数分前",
+        "badge_type": "good",
+        "nuance_ja": "<ruby>客観<rt>きゃっかん</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>時間<rt>じかん</rt></ruby>として「たった<ruby>今<rt>いま</rt></ruby><ruby>終<rt>お</rt></ruby>わった<ruby>直後<rt>ちょくご</rt></ruby>」のみに<ruby>使<rt>つか</rt></ruby>える。<ruby>名詞<rt>めいし</rt></ruby><ruby>修飾<rt>しゅうしょく</rt></ruby>（〜たところのN）は<ruby>基本<rt>きほん</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>不可<rt>ふか</rt></ruby>。",
+        "nuance_en": "Strictly for actions completed objectively seconds or minutes ago; generally cannot modify a noun directly.",
+        "example": "ちょうど<ruby>今<rt>いま</rt></ruby>、<ruby>昼<rt>ひる</rt></ruby>ごはんを<ruby>食<rt>た</rt></ruby>べ<ruby>終<rt>お</rt></ruby>わったところだからおなかいっぱいだ。"
+      },
+      {
+        "form": "〜たばかりだ",
+        "form_en": "~ta bakari da",
+        "badge": "主観的・数か月前も可",
+        "badge_type": "good",
+        "nuance_ja": "<ruby>話者<rt>わしゃ</rt></ruby>が「まだ<ruby>時間<rt>じかん</rt></ruby>が<ruby>経<rt>た</rt></ruby>っていない」と<ruby>感<rt>かん</rt></ruby>じれば、<ruby>数<rt>すう</rt></ruby><ruby>週間<rt>しゅうかん</rt></ruby><ruby>前<rt>まえ</rt></ruby>や<ruby>数<rt>すう</rt></ruby>か<ruby>月<rt>げつ</rt></ruby><ruby>前<rt>まえ</rt></ruby>のことにも<ruby>使<rt>つか</rt></ruby>える。<ruby>名詞<rt>めいし</rt></ruby><ruby>修飾<rt>しゅうしょく</rt></ruby>も<ruby>可能<rt>かのう</rt></ruby>。",
+        "nuance_en": "Expresses the speaker's subjective feeling of recency, usable even for weeks or months ago; can modify nouns.",
+        "example": "<ruby>去年<rt>きょねん</rt></ruby>の<ruby>春<rt>はる</rt></ruby>に<ruby>引っ越<rt>ひっこ</rt></ruby>したばかりなので、まだ<ruby>近所<rt>きんじょ</rt></ruby>の<ruby>道<rt>みち</rt></ruby>がよく<ruby>分<rt>わ</rt></ruby>からない。"
+      },
+      {
+        "form": "〜ているところだ",
+        "form_en": "~te iru tokoro da",
+        "badge": "進行中（未完了）",
+        "badge_type": "neutral",
+        "nuance_ja": "まだ<ruby>終<rt>お</rt></ruby>わっておらず、ちょうど<ruby>今<rt>いま</rt></ruby>その<ruby>動作<rt>どうさ</rt></ruby>を<ruby>行<rt>おこな</rt></ruby>っている<ruby>最中<rt>さいちゅう</rt></ruby>であることを<ruby>表<rt>あらわ</rt></ruby>す。",
+        "nuance_en": "Indicates the action is not finished yet and is actively in progress right now.",
+        "example": "<ruby>今<rt>いま</rt></ruby>ちょうど<ruby>報告<rt>ほうこく</rt></ruby><ruby>書<rt>しょ</rt></ruby>を<ruby>書<rt>か</rt></ruby>いているところなので、あと<ruby>十<rt>じゅう</rt></ruby><ruby>分<rt>ふん</rt></ruby><ruby>待<rt>ま</rt></ruby>ってください。"
+      }
+    ]
+  },
+  "73": {
+    "formula": "<strong><ruby>動詞<rt>どうし</rt></ruby>のた<ruby>形<rt>かたち</rt></ruby>／ない<ruby>形<rt>かたち</rt></ruby></strong> ＋ <strong>まま</strong>（<ruby>例<rt>れい</rt></ruby>：<ruby>靴<rt>くつ</rt></ruby>を<ruby>履<rt>は</rt></ruby>い<strong>たまま</strong>、<ruby>食<rt>た</rt></ruby>べ<strong>ないまま</strong>）<br><strong>い<ruby>形容詞<rt>けいようし</rt></ruby></strong> ＋ <strong>まま</strong>（<ruby>例<rt>れい</rt></ruby>：<ruby>冷<rt>つめ</rt></ruby>た<strong>いまま</strong>）／ <strong>な<ruby>形容詞<rt>けいようし</rt></ruby>＋な</strong> ＋ <strong>まま</strong>（<ruby>例<rt>れい</rt></ruby>：きれい<strong>なまま</strong>）<br><strong><ruby>名詞<rt>めいし</rt></ruby>＋の</strong> ＋ <strong>まま</strong>（<ruby>例<rt>れい</rt></ruby>：<ruby>子<rt>こ</rt></ruby>ども<strong>のまま</strong>、そ<strong>のまま</strong>）",
+    "notes_ja": "<ruby>動詞<rt>どうし</rt></ruby>に<ruby>接続<rt>せつぞく</rt></ruby>するときは<ruby>必<rt>かなら</rt></ruby>ず「た<ruby>形<rt>かたち</rt></ruby>」または「ない<ruby>形<rt>かたち</rt></ruby>」を<ruby>使<rt>つか</rt></ruby>い、<ruby>辞書<rt>じしょ</rt></ruby><ruby>形<rt>けい</rt></ruby>（<ruby>誤用<rt>ごよう</rt></ruby>：<ruby>開<rt>あ</rt></ruby>けるまま）やて<ruby>形<rt>かたち</rt></ruby>（<ruby>誤用<rt>ごよう</rt></ruby>：<ruby>開<rt>あ</rt></ruby>けてまま）は<ruby>使<rt>つか</rt></ruby>えません。<ruby>名詞<rt>めいし</rt></ruby>には「の」、な<ruby>形容詞<rt>けいようし</rt></ruby>には「な」を<ruby>挟<rt>はさ</rt></ruby>みます。<ruby>文末<rt>ぶんまつ</rt></ruby>で「〜たままです／〜たままだ」と<ruby>述語<rt>じゅつご</rt></ruby>として<ruby>使<rt>つか</rt></ruby>うことも、<ruby>文中<rt>ぶんちゅう</rt></ruby>で「〜たまま（で）〜する」と<ruby>副詞<rt>ふくし</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>使<rt>つか</rt></ruby>うこともできます。",
+    "notes_en": "With verbs, '~mama' must follow the ta-form or nai-form—never the dictionary form (*akeru mama) or te-form (*akete mama). Use 'no' after nouns (mukashi no mama) and 'na' after na-adjectives (kirei na mama). It works both at the end of a sentence (~ta mama desu) and mid-sentence as an adverbial phrase (~ta mama [de] ...).",
+    "nuance_ja": "ある<ruby>状態<rt>じょうたい</rt></ruby>が<ruby>変<rt>か</rt></ruby>わらずにそのまま<ruby>保<rt>たも</rt></ruby>たれていることを<ruby>表<rt>あらわ</rt></ruby>す<ruby>表現<rt>ひょうげん</rt></ruby>で、<ruby>大<rt>おお</rt></ruby>きく<ruby>二<rt>ふた</rt></ruby>つのニュアンスで<ruby>使<rt>つか</rt></ruby>われます。【<ruby>用法<rt>ようほう</rt></ruby>1：<ruby>普通<rt>ふつう</rt></ruby>とは<ruby>違<rt>ちが</rt></ruby>う<ruby>状態<rt>じょうたい</rt></ruby>の<ruby>維持<rt>いじ</rt></ruby>】「<ruby>電気<rt>でんき</rt></ruby>をつけたまま<ruby>寝<rt>ね</rt></ruby>てしまった」「<ruby>靴<rt>くつ</rt></ruby>を<ruby>履<rt>は</rt></ruby>いたまま<ruby>部屋<rt>へや</rt></ruby>に<ruby>上<rt>あ</rt></ruby>がった」のように、『<ruby>普通<rt>ふつう</rt></ruby>ならその<ruby>状態<rt>じょうたい</rt></ruby>を<ruby>変<rt>か</rt></ruby>えてから<ruby>次<rt>つぎ</rt></ruby>の<ruby>動作<rt>どうさ</rt></ruby>をするはずなのに、<ruby>変<rt>か</rt></ruby>えずにそのまま〜してしまった』という<ruby>意外<rt>いがい</rt></ruby><ruby>性<rt>せい</rt></ruby>やうっかり<ruby>感<rt>かん</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>すときに<ruby>頻出<rt>ひんしゅつ</rt></ruby>します。【<ruby>用法<rt>ようほう</rt></ruby>2：<ruby>変化<rt>へんか</rt></ruby>しない<ruby>状態<rt>じょうたい</rt></ruby>の<ruby>客観<rt>きゃっかん</rt></ruby><ruby>描写<rt>びょうしゃ</rt></ruby>・<ruby>良<rt>よ</rt></ruby>い<ruby>維持<rt>いじ</rt></ruby>】「<ruby>十<rt>じゅう</rt></ruby><ruby>年<rt>ねん</rt></ruby><ruby>前<rt>まえ</rt></ruby>のまま<ruby>残<rt>のこ</rt></ruby>っている」「<ruby>新鮮<rt>しんせん</rt></ruby>なままお<ruby>届<rt>とど</rt></ruby>けします」「そのままお<ruby>待<rt>ま</rt></ruby>ちください」のように、<ruby>良<rt>よ</rt></ruby>い<ruby>状態<rt>じょうたい</rt></ruby>や<ruby>元<rt>もと</rt></ruby>の<ruby>状態<rt>じょうたい</rt></ruby>が<ruby>損<rt>そこ</rt></ruby>なわれずに<ruby>保<rt>たも</rt></ruby>たれる<ruby>場面<rt>ばめん</rt></ruby>でも、<ruby>日常<rt>にちじょう</rt></ruby>からビジネス・<ruby>案内<rt>あんない</rt></ruby><ruby>文<rt>ぶん</rt></ruby>まで<ruby>幅広<rt>はばひろ</rt></ruby>く<ruby>上品<rt>じょうひん</rt></ruby>に<ruby>使<rt>つか</rt></ruby>われます。",
+    "nuance_en": "'~mama' indicates that a state remains unchanged while another action occurs or time passes, carrying two main nuances. (1) Unexpected persistence: leaving a state unchanged when one would normally alter it first (falling asleep with the lights still on; entering a room with shoes still on). (2) Neutral or positive preservation: keeping an original or desirable state intact over time ('preserved just as it was ten years ago', 'delivered fresh as is', 'please wait as you are'), making it suitable from casual speech to polite business language.",
+    "trap_ja": "<ruby>英語<rt>えいご</rt></ruby>の「while keeping it open / leaving it on」の<ruby>発想<rt>はっそう</rt></ruby>から、「<ruby>電気<rt>でんき</rt></ruby>をつけているまま<ruby>寝<rt>ね</rt></ruby>た」や「<ruby>窓<rt>まど</rt></ruby>を<ruby>開<rt>あ</rt></ruby>けるまま<ruby>出<rt>で</rt></ruby>かけた」のように『ている<ruby>形<rt>かたち</rt></ruby>』や『<ruby>辞書<rt>じしょ</rt></ruby><ruby>形<rt>けい</rt></ruby>』をつなげてしまう<ruby>誤用<rt>ごよう</rt></ruby>が<ruby>最<rt>もっと</rt></ruby>も<ruby>多<rt>おお</rt></ruby>く<ruby>見<rt>み</rt></ruby>られます。<ruby>動詞<rt>どうし</rt></ruby>の<ruby>肯定<rt>こうてい</rt></ruby>は<ruby>必<rt>かなら</rt></ruby>ず「た<ruby>形<rt>かたち</rt></ruby>（つけたまま・<ruby>開<rt>あ</rt></ruby>けたまま）」に<ruby>統一<rt>とういつ</rt></ruby>しましょう。また「な<ruby>形容詞<rt>けいようし</rt></ruby>＋のまま（<ruby>誤用<rt>ごよう</rt></ruby>：きれいのまま）」という<ruby>助詞<rt>じょし</rt></ruby>ミスにも<ruby>注意<rt>ちゅうい</rt></ruby>してください。",
+    "trap_en": "Influenced by English phrases like 'leaving it on,' learners very frequently attach '~te iru' or the dictionary form (*tsukete iru mama / *akeru mama). For affirmative verbs, always use the ta-form (tsuketa mama / aketa mama). Also remember that na-adjectives take 'na' before 'mama' (kirei na mama), never 'no.'",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「〜ているまま」は<ruby>二<rt>に</rt></ruby><ruby>重<rt>じゅう</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>で<ruby>不自然<rt>ふしぜん</rt></ruby>です。<ruby>動詞<rt>どうし</rt></ruby>の<ruby>肯定<rt>こうてい</rt></ruby>は<ruby>必<rt>かなら</rt></ruby>ず「た<ruby>形<rt>かたち</rt></ruby>＋まま（<ruby>開<rt>あ</rt></ruby>けたまま）」を<ruby>使<rt>つか</rt></ruby>います。",
+        "reason_en": "'~te iru mama' is redundant and unnatural; affirmative verbs always take 'ta-form + mama' (aketa mama).",
+        "sentence": "うっかり<ruby>窓<rt>まど</rt></ruby>を<ruby>開<rt>あ</rt></ruby>けているまま<ruby>外出<rt>がいしゅつ</rt></ruby>してしまった。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「きれい」はな<ruby>形容詞<rt>けいようし</rt></ruby>なので「の」ではなく「な」でつなげます。「きれいなまま」が<ruby>正解<rt>せいかい</rt></ruby>です。",
+        "reason_en": "'Kirei' is a na-adjective, so connect it with 'na' (kirei na mama), not 'no.'",
+        "sentence": "<ruby>借<rt>か</rt></ruby>りた<ruby>本<rt>ほん</rt></ruby>は<ruby>汚<rt>よご</rt></ruby>さないように、きれいのまま<ruby>図書館<rt>としょかん</rt></ruby>へ<ruby>返<rt>かえ</rt></ruby>しました。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "「<ruby>靴<rt>くつ</rt></ruby>を<ruby>履<rt>は</rt></ruby>いたまま（た<ruby>形<rt>かたち</rt></ruby>＋まま）」で、<ruby>通常<rt>つうじょう</rt></ruby>は<ruby>脱<rt>ぬ</rt></ruby>ぐはずの<ruby>状態<rt>じょうたい</rt></ruby>を<ruby>変<rt>か</rt></ruby>えずに<ruby>動作<rt>どうさ</rt></ruby>したことが<ruby>正確<rt>せいかく</rt></ruby>に<ruby>表<rt>あらわ</rt></ruby>れています。",
+        "reason_en": "Accurately uses 'ta-form + mama' (haita mama) to show an action done without changing the expected state.",
+        "sentence": "<ruby>忘れ物<rt>わすれもの</rt></ruby>を<ruby>取<rt>と</rt></ruby>りに、<ruby>靴<rt>くつ</rt></ruby>を<ruby>履<rt>は</rt></ruby>いたまま<ruby>急<rt>いそ</rt></ruby>いで<ruby>玄関<rt>げんかん</rt></ruby>からリビングへ<ruby>戻<rt>もど</rt></ruby>った。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "〜まま",
+        "form_en": "~mama",
+        "badge": "中立・良い状態も可",
+        "badge_type": "good",
+        "nuance_ja": "うっかり<ruby>放置<rt>ほうち</rt></ruby>だけでなく、<ruby>良<rt>よ</rt></ruby>い<ruby>状態<rt>じょうたい</rt></ruby>の<ruby>維持<rt>いじ</rt></ruby>や<ruby>丁寧<rt>ていねい</rt></ruby>な<ruby>案内<rt>あんない</rt></ruby>（「そのままお<ruby>待<rt>ま</rt></ruby>ちください」）まで<ruby>幅広<rt>はばひろ</rt></ruby>く<ruby>使<rt>つか</rt></ruby>える。",
+        "nuance_en": "Versatile and neutral; covers accidental oversights, positive preservation, and polite instructions alike.",
+        "example": "この<ruby>古<rt>ふる</rt></ruby>い<ruby>木造<rt>もくぞう</rt></ruby><ruby>駅舎<rt>えきしゃ</rt></ruby>は、<ruby>五<rt>ご</rt></ruby><ruby>十<rt>じゅう</rt></ruby><ruby>年<rt>ねん</rt></ruby><ruby>前<rt>まえ</rt></ruby>のまま<ruby>大切<rt>たいせつ</rt></ruby>に<ruby>保存<rt>ほぞん</rt></ruby>されている。"
+      },
+      {
+        "form": "〜っぱなし",
+        "form_en": "~ppanashi",
+        "badge": "口語・不満や非難",
+        "badge_type": "bad",
+        "nuance_ja": "「やりっ<ruby>放<rt>ぱな</rt></ruby>しで<ruby>後始末<rt>あとしまつ</rt></ruby>をしない」というだらしない・<ruby>無責任<rt>むせきにん</rt></ruby>なニュアンスが<ruby>強<rt>つよ</rt></ruby>く、<ruby>話し言葉<rt>はなしことば</rt></ruby>で<ruby>批判<rt>ひはん</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>使<rt>つか</rt></ruby>う。",
+        "nuance_en": "Colloquial expression carrying a strong negative/critical nuance of carelessness or failing to clean up afterward.",
+        "example": "またテレビをつけっぱなしで<ruby>出<rt>で</rt></ruby>かけたの？<ruby>電気<rt>でんき</rt></ruby><ruby>代<rt>だい</rt></ruby>がもったいないよ。"
+      },
+      {
+        "form": "〜ないで",
+        "form_en": "~naide",
+        "badge": "〜せずに（手段・付帯）",
+        "badge_type": "neutral",
+        "nuance_ja": "「〜ないまま」と<ruby>意味<rt>いみ</rt></ruby>が<ruby>近<rt>ちか</rt></ruby>いが、「〜ないで」は<ruby>単<rt>たん</rt></ruby>なる『〜せずに』という<ruby>行動<rt>こうどう</rt></ruby>の<ruby>省略<rt>しょうりゃく</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>し、<ruby>状態<rt>じょうたい</rt></ruby><ruby>維持<rt>いじ</rt></ruby>のニュアンスは<ruby>薄<rt>うす</rt></ruby>い。",
+        "nuance_en": "Similar to '~nai mama,' but simply means 'without doing ~' with less focus on an unchanged lingering state.",
+        "example": "<ruby>今日<rt>きょう</rt></ruby>は<ruby>近<rt>ちか</rt></ruby>いから、バスに<ruby>乗<rt>の</rt></ruby>らないで<ruby>駅<rt>えき</rt></ruby>まで<ruby>歩<rt>ある</rt></ruby>いて<ruby>行<rt>い</rt></ruby>こう。"
+      }
+    ]
+  },
+  "74": {
+    "formula": "<ruby>動詞<rt>どうし</rt></ruby>ます<ruby>形<rt>がた</rt></ruby>（<ruby>語幹<rt>ごかん</rt></ruby>）＋<strong>ながら</strong>＋ <ruby>動詞<rt>どうし</rt></ruby>B（<ruby>主動<rt>しゅどう</rt></ruby><ruby>作<rt>さく</rt></ruby>）<br><small>※<ruby>前件<rt>ぜんけん</rt></ruby>Aには「<ruby>働<rt>はたら</rt></ruby>く・<ruby>歩<rt>ある</rt></ruby>く・<ruby>聞<rt>き</rt></ruby>く」など、ある<ruby>程度<rt>ていど</rt></ruby>の<ruby>時間<rt>じかん</rt></ruby><ruby>続<rt>つづ</rt></ruby>く<ruby>継続<rt>けいぞく</rt></ruby><ruby>動詞<rt>どうし</rt></ruby>（けいぞくどうし）を<ruby>使<rt>つか</rt></ruby>う。</small>",
+    "notes_ja": "<ruby>動詞<rt>どうし</rt></ruby>のます<ruby>形<rt>がた</rt></ruby>から「ます」を<ruby>取<rt>と</rt></ruby>った<ruby>形<rt>かたち</rt></ruby>に「ながら」を<ruby>続<rt>つづ</rt></ruby>けます。<ruby>必<rt>かなら</rt></ruby>ず「<ruby>同<rt>おな</rt></ruby>じ<ruby>主語<rt>しゅご</rt></ruby>」がAとBの2つの<ruby>動作<rt>どうさ</rt></ruby>を<ruby>同時<rt>どうじ</rt></ruby>に<ruby>行<rt>おこな</rt></ruby>うときに<ruby>使<rt>つか</rt></ruby>います。<ruby>後半<rt>こうはん</rt></ruby>のBが「メインの<ruby>動作<rt>どうさ</rt></ruby>（<ruby>主動<rt>しゅどう</rt></ruby><ruby>作<rt>さく</rt></ruby>）」、<ruby>前半<rt>ぜんはん</rt></ruby>のAが「<ruby>付随<rt>ふずい</rt></ruby>する<ruby>動作<rt>どうさ</rt></ruby>（<ruby>副<rt>ふく</rt></ruby><ruby>動作<rt>どうさ</rt></ruby>）」になります。N4では「<ruby>音楽<rt>おんがく</rt></ruby>を<ruby>聞<rt>き</rt></ruby>きながら<ruby>勉強<rt>べんきょう</rt></ruby>する」のような<ruby>短<rt>みじか</rt></ruby>い<ruby>同時<rt>どうじ</rt></ruby><ruby>行動<rt>こうどう</rt></ruby>だけでなく、「<ruby>会社<rt>かいしゃ</rt></ruby>で<ruby>働<rt>はたら</rt></ruby>きながら<ruby>大学<rt>だいがく</rt></ruby>に<ruby>通<rt>かよ</rt></ruby>う」のように、<ruby>数<rt>すう</rt></ruby>か<ruby>月<rt>げつ</rt></ruby>〜<ruby>数<rt>すう</rt></ruby><ruby>年<rt>ねん</rt></ruby><ruby>単位<rt>たんい</rt></ruby>の<ruby>並行<rt>へいこう</rt></ruby>した<ruby>生活<rt>せいかつ</rt></ruby>・<ruby>活動<rt>かつどう</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す<ruby>応用<rt>おうよう</rt></ruby><ruby>用法<rt>ようほう</rt></ruby>もしっかり<ruby>押<rt>お</rt></ruby>さえましょう。",
+    "notes_en": "Attach ながら to the verb stem (ます-form without ます). Both actions A and B must be performed by the exact same subject. Action B (the second verb) is always the main action, while A is the secondary or background action. At the N4 level, extend this beyond short simultaneous actions (e.g., studying while listening to music) to long-term parallel activities over months or years, such as going to university while working at a company.",
+    "nuance_ja": "「AしながらBする」の<ruby>核心<rt>かくしん</rt></ruby>は、<ruby>同<rt>おな</rt></ruby>じ<ruby>人<rt>ひと</rt></ruby>が2つの<ruby>継続<rt>けいぞく</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>行動<rt>こうどう</rt></ruby>を<ruby>並行<rt>へいこう</rt></ruby>させ、<ruby>話し手<rt>はなして</rt></ruby>の<ruby>焦点<rt>しょうてん</rt></ruby>はあくまで<ruby>後<rt>うし</rt></ruby>ろの<ruby>主<rt>しゅ</rt></ruby><ruby>動作<rt>どうさ</rt></ruby>Bにあるという<ruby>点<rt>てん</rt></ruby>です。たとえば「テレビを<ruby>見<rt>み</rt></ruby>ながらご<ruby>飯<rt>はん</rt></ruby>を<ruby>食<rt>た</rt></ruby>べる」なら<ruby>食事<rt>しょくじ</rt></ruby>が<ruby>主<rt>しゅ</rt></ruby><ruby>目的<rt>もくてき</rt></ruby>、「ご<ruby>飯<rt>はん</rt></ruby>を<ruby>食<rt>た</rt></ruby>べながらテレビを<ruby>見<rt>み</rt></ruby>る」なら<ruby>視聴<rt>しちょう</rt></ruby>が<ruby>主<rt>しゅ</rt></ruby><ruby>目的<rt>もくてき</rt></ruby>となり、<ruby>語順<rt>ごじゅん</rt></ruby>でニュアンスが<ruby>変<rt>か</rt></ruby>わります。N4の<ruby>応用<rt>おうよう</rt></ruby>では、<ruby>目<rt>め</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>で<ruby>同時<rt>どうじ</rt></ruby>に<ruby>起<rt>お</rt></ruby>きていることだけでなく、「アルバイトをしながら<ruby>資格<rt>しかく</rt></ruby>の<ruby>勉強<rt>べんきょう</rt></ruby>をする」「<ruby>子育<rt>こそだ</rt></ruby>てをしながら<ruby>在宅<rt>ざいたく</rt></ruby>で<ruby>仕事<rt>しごと</rt></ruby>をする」のように、<ruby>同<rt>おな</rt></ruby>じ<ruby>時期<rt>じき</rt></ruby>に2つの<ruby>大<rt>おお</rt></ruby>きな<ruby>取り組<rt>とりく</rt></ruby>みを<ruby>両立<rt>りょうりつ</rt></ruby>している<ruby>状態<rt>じょうたい</rt></ruby>も<ruby>自然<rt>しぜん</rt></ruby>に<ruby>表現<rt>ひょうげん</rt></ruby>できます。<ruby>話し言葉<rt>はなしことば</rt></ruby>・<ruby>書き言葉<rt>かきことば</rt></ruby>のどちらでも<ruby>幅広<rt>はばひろ</rt></ruby>く<ruby>使<rt>つか</rt></ruby>われる<ruby>基本<rt>きほん</rt></ruby>かつ<ruby>実用<rt>じつよう</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>表現<rt>ひょうげん</rt></ruby>です。",
+    "nuance_en": "The core nuance of AながらB is that one person carries out two ongoing activities in parallel, with the speaker's main focus squarely on action B. Swapping the order shifts what is primary: テレビを見ながらご飯を食べる focuses on eating, whereas ご飯を食べながらテレビを見る focuses on watching TV. At the N4 level, ながら also naturally expresses juggling two long-term commitments during the same period of life—such as working part-time while studying for a license, or raising children while working from home. It is versatile across both spoken and written Japanese.",
+    "trap_ja": "<ruby>英語<rt>えいご</rt></ruby>の「while」は<ruby>主語<rt>しゅご</rt></ruby>が<ruby>違<rt>ちが</rt></ruby>っても<ruby>使<rt>つか</rt></ruby>えますが、<ruby>日本語<rt>にほんご</rt></ruby>の「ながら」はAとBの<ruby>主語<rt>しゅご</rt></ruby>が<ruby>同<rt>おな</rt></ruby>じでなければ<ruby>使<rt>つか</rt></ruby>えません。「<ruby>私<rt>わたし</rt></ruby>が<ruby>料理<rt>りょうり</rt></ruby>しながら、<ruby>妹<rt>いもうと</rt></ruby>が<ruby>掃除<rt>そうじ</rt></ruby>した」は<ruby>誤用<rt>ごよう</rt></ruby>で、<ruby>主語<rt>しゅご</rt></ruby>が<ruby>違<rt>ちが</rt></ruby>うときは「〜あいだに」を<ruby>使<rt>つか</rt></ruby>います。また、「<ruby>起<rt>お</rt></ruby>きる」「<ruby>駅<rt>えき</rt></ruby>に<ruby>着<rt>つ</rt></ruby>く」「<ruby>知<rt>し</rt></ruby>る」のような<ruby>一瞬<rt>いっしゅん</rt></ruby>で<ruby>終<rt>お</rt></ruby>わる<ruby>動詞<rt>どうし</rt></ruby>はAに<ruby>置<rt>お</rt></ruby>けません。さらに、<ruby>文<rt>ぶん</rt></ruby>の<ruby>主役<rt>しゅやく</rt></ruby>がAではなくBに<ruby>来<rt>く</rt></ruby>る<ruby>点<rt>てん</rt></ruby>を<ruby>取り違<rt>とりちが</rt></ruby>えると、<ruby>意図<rt>いと</rt></ruby>と<ruby>逆<rt>ぎゃく</rt></ruby>のニュアンスになってしまいます。",
+    "trap_en": "Unlike English 'while', Japanese ながら strictly requires the same subject for both clauses. Saying 私が料理しながら、妹が掃除した is incorrect; use 〜あいだに when the subjects differ. Also, punctual/instantaneous verbs like 起きる (wake up), 着く (arrive), or 知る (come to know) cannot be used before ながら because action A must have duration. Finally, placing the main action in slot A instead of slot B reverses the intended emphasis.",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "AとBの<ruby>主語<rt>しゅご</rt></ruby>が<ruby>異<rt>こと</rt></ruby>なるため「ながら」は<ruby>使<rt>つか</rt></ruby>えない（<ruby>主語<rt>しゅご</rt></ruby>が<ruby>違<rt>ちが</rt></ruby>う<ruby>場合<rt>ばあい</rt></ruby>は「あいだに」を<ruby>使<rt>つか</rt></ruby>う）",
+        "reason_en": "Cannot use ながら when A and B have different subjects (use あいだに instead).",
+        "sentence": "<ruby>田中<rt>たなか</rt></ruby>さんがコーヒーをいれながら、<ruby>鈴木<rt>すずき</rt></ruby>さんはパンを<ruby>焼<rt>や</rt></ruby>いた。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「<ruby>着<rt>つ</rt></ruby>く」は<ruby>一瞬<rt>いっしゅん</rt></ruby>で<ruby>終<rt>お</rt></ruby>わる<ruby>瞬間<rt>しゅんかん</rt></ruby><ruby>動詞<rt>どうし</rt></ruby>のため、<ruby>継続<rt>けいぞく</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>な「ながら」の<ruby>前<rt>まえ</rt></ruby>には<ruby>置<rt>お</rt></ruby>けない",
+        "reason_en": "着く is an instantaneous verb and cannot precede ながら, which requires duration.",
+        "sentence": "はるみの<ruby>駅<rt>えき</rt></ruby>に<ruby>着<rt>つ</rt></ruby>きながら、<ruby>友達<rt>ともだち</rt></ruby>にメッセージを<ruby>送<rt>おく</rt></ruby>った。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "<ruby>同<rt>おな</rt></ruby>じ<ruby>主語<rt>しゅご</rt></ruby>が<ruby>長期間<rt>ちょうきかん</rt></ruby>にわたる2つの<ruby>活動<rt>かつどう</rt></ruby>（<ruby>仕事<rt>しごと</rt></ruby>と<ruby>勉強<rt>べんきょう</rt></ruby>）を<ruby>両立<rt>りょうりつ</rt></ruby>するN4<ruby>応用<rt>おうよう</rt></ruby><ruby>用法<rt>ようほう</rt></ruby>",
+        "reason_en": "Natural N4 usage showing the same subject balancing two long-term activities.",
+        "sentence": "<ruby>佐藤<rt>さとう</rt></ruby>さんはことほ<ruby>商社<rt>しょうしゃ</rt></ruby>で<ruby>働<rt>はたら</rt></ruby>きながら、<ruby>夜<rt>よる</rt></ruby>は<ruby>日本語<rt>にほんご</rt></ruby>の<ruby>勉強<rt>べんきょう</rt></ruby>を<ruby>続<rt>つづ</rt></ruby>けている。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "〜ながら",
+        "form_en": "while doing A, do B",
+        "badge": "同一主語・主動作B",
+        "badge_type": "good",
+        "nuance_ja": "<ruby>同<rt>おな</rt></ruby>じ<ruby>主語<rt>しゅご</rt></ruby>が<ruby>継続<rt>けいぞく</rt></ruby><ruby>動作<rt>どうさ</rt></ruby>Aと<ruby>主<rt>しゅ</rt></ruby><ruby>動作<rt>どうさ</rt></ruby>Bを<ruby>同時<rt>どうじ</rt></ruby>に<ruby>行<rt>おこな</rt></ruby>う。<ruby>短期<rt>たんき</rt></ruby>の<ruby>同時<rt>どうじ</rt></ruby><ruby>行動<rt>こうどう</rt></ruby>にも、<ruby>長期<rt>ちょうき</rt></ruby>の<ruby>両立<rt>りょうりつ</rt></ruby>にも<ruby>使<rt>つか</rt></ruby>える。",
+        "nuance_en": "Same subject performs ongoing action A alongside main action B; works for both short-term and long-term parallel activities.",
+        "example": "<ruby>高橋<rt>たかはし</rt></ruby>さんはアルバイトをしながら、はるみの<ruby>大学<rt>だいがく</rt></ruby>に<ruby>通<rt>かよ</rt></ruby>っている。"
+      },
+      {
+        "form": "〜あいだに",
+        "form_en": "while A (different subjects OK)",
+        "badge": "異主語OK・時間枠",
+        "badge_type": "neutral",
+        "nuance_ja": "Aという<ruby>時間<rt>じかん</rt></ruby><ruby>枠<rt>わく</rt></ruby>の<ruby>中<rt>なか</rt></ruby>でBが<ruby>起<rt>お</rt></ruby>きる。<ruby>主語<rt>しゅご</rt></ruby>が<ruby>違<rt>ちが</rt></ruby>っても<ruby>使<rt>つか</rt></ruby>え、Bは<ruby>一瞬<rt>いっしゅん</rt></ruby>の<ruby>出来事<rt>できごと</rt></ruby>でもよい。",
+        "nuance_en": "B happens within the timeframe of A. Works with different subjects and instantaneous events in B.",
+        "example": "<ruby>母<rt>はは</rt></ruby>が<ruby>夕食<rt>ゆうしょく</rt></ruby>を<ruby>作<rt>つく</rt></ruby>っているあいだに、<ruby>健太<rt>けんた</rt></ruby>はことほ<ruby>公園<rt>こうえん</rt></ruby>で<ruby>犬<rt>いぬ</rt></ruby>と<ruby>遊<rt>あそ</rt></ruby>んだ。"
+      },
+      {
+        "form": "〜ついでに",
+        "form_en": "while at it / taking the opportunity",
+        "badge": "別の用事の機会利用",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>主<rt>しゅ</rt></ruby><ruby>目的<rt>もくてき</rt></ruby>Aを<ruby>行<rt>おこな</rt></ruby>う<ruby>機会<rt>きかい</rt></ruby>を<ruby>利用<rt>りよう</rt></ruby>して、<ruby>軽<rt>かる</rt></ruby>い<ruby>副<rt>ふく</rt></ruby><ruby>目的<rt>もくてき</rt></ruby>Bも<ruby>済<rt>す</rt></ruby>ませる。<ruby>必<rt>かなら</rt></ruby>ずしも<ruby>完全<rt>かんぜん</rt></ruby>に<ruby>同時<rt>どうじ</rt></ruby>ではなく<ruby>前後<rt>ぜんご</rt></ruby>の<ruby>場合<rt>ばあい</rt></ruby>もある。",
+        "nuance_en": "Uses the opportunity of main errand A to also do a minor side task B; not always strictly simultaneous.",
+        "example": "そらみの<ruby>図書館<rt>としょかん</rt></ruby>へ<ruby>本<rt>ほん</rt></ruby>を<ruby>返<rt>かえ</rt></ruby>すついでに、ななほカフェでパンを<ruby>買<rt>か</rt></ruby>った。"
+      }
+    ]
+  },
+  "75": {
+    "formula": "<ruby>動詞<rt>どうし</rt></ruby>ない<ruby>形<rt>かたち</rt></ruby> ＋<strong>で</strong>＋ <ruby>動詞<rt>どうし</rt></ruby>B（<ruby>話し言葉<rt>はなしことば</rt></ruby>）<br><ruby>動詞<rt>どうし</rt></ruby>ない<ruby>形<rt>かたち</rt></ruby>（ないを<ruby>取<rt>と</rt></ruby>る）＋<strong>ずに</strong>＋ <ruby>動詞<rt>どうし</rt></ruby>B（やや<ruby>硬<rt>かた</rt></ruby>め・<ruby>書き言葉<rt>かきことば</rt></ruby>）<br><small>※<ruby>例外<rt>れいがい</rt></ruby>：「する」➔<strong>せずに</strong>／ 「<ruby>来<rt>く</rt></ruby>る」➔<strong><ruby>来<rt>こ</rt></ruby>ずに（こずに）</strong></small>",
+    "notes_ja": "「AないでBする」「AずにBする」は、<ruby>本来<rt>ほんらい</rt></ruby>するはずの<ruby>動作<rt>どうさ</rt></ruby>Aをしない<ruby>状態<rt>じょうたい</rt></ruby>のままでBを<ruby>行<rt>おこな</rt></ruby>うことを<ruby>表<rt>あらわ</rt></ruby>します。「ないで」は<ruby>動詞<rt>どうし</rt></ruby>の「ない<ruby>形<rt>かたち</rt></ruby>＋で」で<ruby>簡単<rt>かんたん</rt></ruby>に<ruby>作<rt>つく</rt></ruby>れますが、「ずに」は「ない」を<ruby>取<rt>と</rt></ruby>って「ずに」を<ruby>付<rt>つ</rt></ruby>け、「する」は<ruby>必<rt>かなら</rt></ruby>ず「せずに」、「<ruby>来<rt>く</rt></ruby>る」は「<ruby>来<rt>こ</rt></ruby>ずに（こずに）」と<ruby>不規則<rt>ふきそく</rt></ruby>に<ruby>変化<rt>へんか</rt></ruby>します。<ruby>会話<rt>かいわ</rt></ruby>では「ないで」が<ruby>自然<rt>しぜん</rt></ruby>で、<ruby>文章<rt>ぶんしょう</rt></ruby>や<ruby>丁寧<rt>ていねい</rt></ruby>な<ruby>報告<rt>ほうこく</rt></ruby>・<ruby>案内<rt>あんない</rt></ruby>では「ずに」がよく<ruby>使<rt>つか</rt></ruby>われます。",
+    "notes_en": "Both AないでB and AずにB mean doing B without doing A, where A is normally expected. Form ないで by adding で to the ない-form. Form ずに by replacing ない with ずに, with two irregular verbs: する becomes せずに and 来る becomes 来ずに (こずに). Use ないで in everyday conversation and ずに in writing, formal announcements, or polished speech.",
+    "nuance_ja": "この<ruby>文法<rt>ぶんぽう</rt></ruby>には<ruby>大<rt>おお</rt></ruby>きく2つの<ruby>使い方<rt>つかいかた</rt></ruby>があります。【<ruby>用法<rt>ようほう</rt></ruby>1：<ruby>付帯<rt>ふたい</rt></ruby><ruby>状況<rt>じょうきょう</rt></ruby>（しないままで）】「<ruby>傘<rt>かさ</rt></ruby>を<ruby>持<rt>も</rt></ruby>たないで<ruby>出<rt>で</rt></ruby>かける」「<ruby>朝<rt>あさ</rt></ruby>ご<ruby>飯<rt>はん</rt></ruby>を<ruby>食<rt>た</rt></ruby>べずに<ruby>仕事<rt>しごと</rt></ruby>へ<ruby>行<rt>い</rt></ruby>く」のように、<ruby>通常<rt>つうじょう</rt></ruby>なら<ruby>行<rt>おこな</rt></ruby>う<ruby>行動<rt>こうどう</rt></ruby>Aを<ruby>省<rt>はぶ</rt></ruby>いた<ruby>状態<rt>じょうたい</rt></ruby>でBをすることを<ruby>表<rt>あらわ</rt></ruby>します。【<ruby>用法<rt>ようほう</rt></ruby>2：<ruby>二者択一<rt>にしゃたくいつ</rt></ruby>（AではなくB）】「バスに<ruby>乗<rt>の</rt></ruby>らないで、<ruby>歩<rt>ある</rt></ruby>いて<ruby>帰<rt>かえ</rt></ruby>った」「<ruby>映画<rt>えいが</rt></ruby>を<ruby>見<rt>み</rt></ruby>に<ruby>行<rt>い</rt></ruby>かずに、<ruby>家<rt>いえ</rt></ruby>でゆっくり<ruby>休<rt>やす</rt></ruby>んだ」のように、Aの<ruby>代<rt>か</rt></ruby>わりにBを<ruby>選<rt>えら</rt></ruby>んだことを<ruby>示<rt>しめ</rt></ruby>します。「ないで」は<ruby>親<rt>した</rt></ruby>しみやすい<ruby>日常<rt>にちじょう</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>であるのに<ruby>対<rt>たい</rt></ruby>し、「ずに」は<ruby>少<rt>すこ</rt></ruby>し<ruby>引き締<rt>ひきし</rt></ruby>まった<ruby>丁寧<rt>ていねい</rt></ruby>な<ruby>響<rt>ひび</rt></ruby>きを<ruby>持<rt>も</rt></ruby>ち、メール・<ruby>掲示<rt>けいじ</rt></ruby>・ニュース・スピーチなどで<ruby>好<rt>この</rt></ruby>まれます。どちらも<ruby>後<rt>うし</rt></ruby>ろに<ruby>意志<rt>いし</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>動作<rt>どうさ</rt></ruby>Bが<ruby>来<rt>く</rt></ruby>るのが<ruby>特徴<rt>とくちょう</rt></ruby>です。",
+    "nuance_en": "This grammar has two main uses. [Use 1: Accompanying state] Doing B without having done an expected action A, as in leaving without an umbrella or going to work without breakfast. [Use 2: Substitution/choice] Choosing B instead of A, as in walking home instead of taking the bus, or relaxing at home instead of going to a movie. While ないで feels warm and conversational, ずに carries a crisp, slightly formal tone preferred in emails, notices, and essays. In both cases, action B is typically a controllable action.",
+    "trap_ja": "<ruby>最大<rt>さいだい</rt></ruby>の<ruby>落とし穴<rt>おとしあな</rt></ruby>は3つあります。<ruby>第<rt>だい</rt></ruby>1に、「する」の「ずに」<ruby>形<rt>かたち</rt></ruby>を「しずに」「すずに」と<ruby>間違<rt>まちが</rt></ruby>えるミスが<ruby>非常<rt>ひじょう</rt></ruby>に<ruby>多<rt>おお</rt></ruby>いため、<ruby>必<rt>かなら</rt></ruby>ず「せずに」と<ruby>覚<rt>おぼ</rt></ruby>えましょう。<ruby>第<rt>だい</rt></ruby>2に、<ruby>原因<rt>げんいん</rt></ruby>・<ruby>理由<rt>りゆう</rt></ruby>の「〜なくて」との<ruby>混同<rt>こんどう</rt></ruby>です。「<ruby>辞書<rt>じしょ</rt></ruby>を<ruby>見<rt>み</rt></ruby>なくて<ruby>読<rt>よ</rt></ruby>んだ」は<ruby>誤<rt>あやま</rt></ruby>りで、<ruby>付帯<rt>ふたい</rt></ruby><ruby>状況<rt>じょうきょう</rt></ruby>は「<ruby>見<rt>み</rt></ruby>ないで／<ruby>見<rt>み</rt></ruby>ずに」にします。<ruby>第<rt>だい</rt></ruby>3に、「〜ずにください」とは<ruby>言<rt>い</rt></ruby>えません。<ruby>丁寧<rt>ていねい</rt></ruby>な<ruby>禁止<rt>きんし</rt></ruby><ruby>依頼<rt>いらい</rt></ruby>には<ruby>必<rt>かなら</rt></ruby>ず「〜ないでください」を<ruby>使<rt>つか</rt></ruby>います。",
+    "trap_en": "There are three major traps. First, learners often misconjugate する as しずに or すずに; it must always be せずに. Second, do not confuse this with 〜なくて (cause/reason): 辞書を見なくて読んだ is incorrect—use 見ないで or 見ずに for 'without looking at a dictionary'. Third, you can never say 〜ずにください; polite negative requests strictly require 〜ないでください.",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「する」に「ずに」を<ruby>付<rt>つ</rt></ruby>けるときは「しずに」ではなく<ruby>不規則<rt>ふきそく</rt></ruby><ruby>変化<rt>へんか</rt></ruby>の「せずに」になる",
+        "reason_en": "する irregularly becomes せずに before ずに, never しずに.",
+        "sentence": "<ruby>健太<rt>けんた</rt></ruby>は<ruby>予約<rt>よやく</rt></ruby>をしずに、レストラン・ことほへ<ruby>行<rt>い</rt></ruby>った。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "<ruby>付帯<rt>ふたい</rt></ruby><ruby>状況<rt>じょうきょう</rt></ruby>（〜しないで）に<ruby>原因<rt>げんいん</rt></ruby>・<ruby>理由<rt>りゆう</rt></ruby>の「なくて」は<ruby>使<rt>つか</rt></ruby>えない",
+        "reason_en": "Cannot use causal なくて to express 'without doing A'; use ないで or ずに.",
+        "sentence": "<ruby>今朝<rt>けさ</rt></ruby>は<ruby>朝<rt>あさ</rt></ruby>ご<ruby>飯<rt>はん</rt></ruby>を<ruby>食<rt>た</rt></ruby>べなくて、はるみの<ruby>駅<rt>えき</rt></ruby>まで<ruby>急<rt>いそ</rt></ruby>いだ。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "「する ➔ せずに」を<ruby>正<rt>まさ</rt></ruby>しく<ruby>使<rt>つか</rt></ruby>い、<ruby>予定<rt>よてい</rt></ruby>していた<ruby>行動<rt>こうどう</rt></ruby>を<ruby>省<rt>はぶ</rt></ruby>いて<ruby>次<rt>つぎ</rt></ruby>の<ruby>行動<rt>こうどう</rt></ruby>をする<ruby>自然<rt>しぜん</rt></ruby>な<ruby>文<rt>ぶん</rt></ruby>",
+        "reason_en": "Correct irregular form せずに expressing doing B without doing A.",
+        "sentence": "<ruby>田中<rt>たなか</rt></ruby>さんは<ruby>休憩<rt>きゅうけい</rt></ruby>せずに、<ruby>夕方<rt>ゆうがた</rt></ruby>までに<ruby>資料<rt>しりょう</rt></ruby>を<ruby>仕上<rt>しあ</rt></ruby>げた。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "〜ないで",
+        "form_en": "without doing A (spoken)",
+        "badge": "口語・日常会話",
+        "badge_type": "good",
+        "nuance_ja": "<ruby>日常<rt>にちじょう</rt></ruby><ruby>会話<rt>かいわ</rt></ruby>で<ruby>最<rt>もっと</rt></ruby>も<ruby>自然<rt>しぜん</rt></ruby>。「〜ないでください」「〜ないでほしい」など<ruby>依頼<rt>いらい</rt></ruby>・<ruby>願望<rt>がんぼう</rt></ruby>にも<ruby>接続<rt>せつぞく</rt></ruby>できる。",
+        "nuance_en": "Most natural in everyday speech; also connects to requests (ないでください) and wishes (ないでほしい).",
+        "example": "<ruby>砂糖<rt>さとう</rt></ruby>を<ruby>入<rt>い</rt></ruby>れないで、コーヒーを<ruby>飲<rt>の</rt></ruby>むのが<ruby>好<rt>す</rt></ruby>きです。"
+      },
+      {
+        "form": "〜ずに",
+        "form_en": "without doing A (formal/written)",
+        "badge": "やや硬め・書き言葉",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>意味<rt>いみ</rt></ruby>は「ないで」とほぼ<ruby>同<rt>おな</rt></ruby>じだが、より<ruby>改<rt>あらた</rt></ruby>まった<ruby>響<rt>ひび</rt></ruby>き。「せずに」「<ruby>来<rt>こ</rt></ruby>ずに」の<ruby>不規則<rt>ふきそく</rt></ruby><ruby>形<rt>がた</rt></ruby>に<ruby>注意<rt>ちゅうい</rt></ruby>。<ruby>後<rt>うし</rt></ruby>ろに「ください」は<ruby>不可<rt>ふか</rt></ruby>。",
+        "nuance_en": "Nearly identical in meaning to ないで but crisper and more formal. Watch irregular せずに and こずに; cannot take ください.",
+        "example": "メモを<ruby>見<rt>み</rt></ruby>ずに、5<ruby>分間<rt>ふんかん</rt></ruby>の<ruby>発表<rt>はっぴょう</rt></ruby>を<ruby>最後<rt>さいご</rt></ruby>までやり<ruby>遂<rt>と</rt></ruby>げた。"
+      },
+      {
+        "form": "〜なくて",
+        "form_en": "because not A (cause/reason)",
+        "badge": "原因・理由専用",
+        "badge_type": "bad",
+        "nuance_ja": "「Aしないことが<ruby>原因<rt>げんいん</rt></ruby>でBになる」という<ruby>理由<rt>りゆう</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す。<ruby>後<rt>うし</rt></ruby>ろには<ruby>感情<rt>かんじょう</rt></ruby>や<ruby>困<rt>こま</rt></ruby>った<ruby>状態<rt>じょうたい</rt></ruby>などの<ruby>無<rt>む</rt></ruby><ruby>意志<rt>いし</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>が<ruby>来<rt>く</rt></ruby>る。",
+        "nuance_en": "Expresses negative cause ('because A did not happen, B resulted'), followed by non-volitional states or feelings.",
+        "example": "<ruby>電車<rt>でんしゃ</rt></ruby>の<ruby>時間<rt>じかん</rt></ruby>がわからなくて、<ruby>駅員<rt>えきいん</rt></ruby>さんに<ruby>聞<rt>き</rt></ruby>いた。"
+      }
+    ]
+  },
+  "76": {
+    "formula": "<ruby>動詞<rt>どうし</rt></ruby>て<ruby>形<rt>かたち</rt></ruby>・ない<ruby>形<rt>かたち</rt></ruby>（<strong>〜なくて</strong>）＋ B（<ruby>感情<rt>かんじょう</rt></ruby>・<ruby>自然<rt>しぜん</rt></ruby><ruby>結果<rt>けっか</rt></ruby>）<br>い<ruby>形容詞<rt>けいようし</rt></ruby>（<strong>〜くて</strong>）／ な<ruby>形容詞<rt>けいようし</rt></ruby>・<ruby>名詞<rt>めいし</rt></ruby> ＋<strong>で</strong> ＋ B<br><small>※<ruby>後<rt>うし</rt></ruby>ろのBには「うれしい・<ruby>安心<rt>あんしん</rt></ruby>した・できない・<ruby>止<rt>と</rt></ruby>まった」など、<ruby>話し手<rt>はなして</rt></ruby>の<ruby>意志<rt>いし</rt></ruby>が<ruby>入<rt>はい</rt></ruby>らない<ruby>文<rt>ぶん</rt></ruby>が<ruby>来<rt>く</rt></ruby>る。</small>",
+    "notes_ja": "<ruby>動詞<rt>どうし</rt></ruby>のて<ruby>形<rt>かたち</rt></ruby>・なくて<ruby>形<rt>かたち</rt></ruby>、い<ruby>形容詞<rt>けいようし</rt></ruby>の「〜くて」、な<ruby>形容詞<rt>けいようし</rt></ruby>・<ruby>名詞<rt>めいし</rt></ruby>の「〜で」を<ruby>使<rt>つか</rt></ruby>って、<ruby>軽<rt>かる</rt></ruby>い<ruby>原因<rt>げんいん</rt></ruby>・<ruby>理由<rt>りゆう</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>します。<ruby>最大<rt>さいだい</rt></ruby>の<ruby>特徴<rt>とくちょう</rt></ruby>は、<ruby>後<rt>うし</rt></ruby>ろの<ruby>文<rt>ぶん</rt></ruby>Bに「うれしい・<ruby>残念<rt>ざんねん</rt></ruby>だ・びっくりした」などの<ruby>感情<rt>かんじょう</rt></ruby>、「<ruby>困<rt>こま</rt></ruby>る・<ruby>遅<rt>おく</rt></ruby>れた・できない」などの<ruby>自然<rt>しぜん</rt></ruby>な<ruby>結果<rt>けっか</rt></ruby>・<ruby>可能<rt>かのう</rt></ruby>の<ruby>否定<rt>ひてい</rt></ruby>が<ruby>来<rt>く</rt></ruby>ることです。<ruby>命令<rt>めいれい</rt></ruby>・<ruby>依頼<rt>いらい</rt></ruby>・<ruby>誘<rt>さそ</rt></ruby>い・<ruby>意志<rt>いし</rt></ruby>（「〜ましょう」「〜てください」「〜つもりだ」など）は<ruby>後<rt>うし</rt></ruby>ろに<ruby>続<rt>つづ</rt></ruby>けられません。",
+    "notes_en": "Use the te-form of verbs (or なくて for negatives), くて for i-adjectives, and で for na-adjectives/nouns to indicate a direct cause or trigger. Crucially, clause B must express a non-volitional reaction—such as an emotion (うれしい, 安心した), an uncontrollable state (困る, 疲れた), a natural result (電車が止まった), or inability (食べられない). Volitional actions, commands, requests, and invitations cannot follow.",
+    "nuance_ja": "「〜て／〜で」は、「〜から」や「〜ので」のように<ruby>論理<rt>ろんり</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>理由<rt>りゆう</rt></ruby>を<ruby>説明<rt>せつめい</rt></ruby>・<ruby>主張<rt>しゅちょう</rt></ruby>するのではなく、「Aがきっかけとなって、ごく<ruby>自然<rt>しぜん</rt></ruby>にBという<ruby>気持<rt>きも</rt></ruby>ちや<ruby>結果<rt>けっか</rt></ruby>が<ruby>生<rt>しょう</rt></ruby>じた」という<ruby>直感<rt>ちょっかん</rt></ruby><ruby>的<rt>てき</rt></ruby>なつながりを<ruby>表<rt>あらわ</rt></ruby>します。たとえば「<ruby>合格<rt>ごうかく</rt></ruby>の<ruby>知<rt>し</rt></ruby>らせを<ruby>聞<rt>き</rt></ruby>いて<ruby>安心<rt>あんしん</rt></ruby>した」「<ruby>風<rt>かぜ</rt></ruby>が<ruby>冷<rt>つめ</rt></ruby>たくて<ruby>手<rt>て</rt></ruby>が<ruby>痛<rt>いた</rt></ruby>い」「<ruby>台風<rt>たいふう</rt></ruby>で<ruby>試合<rt>しあい</rt></ruby>が<ruby>中止<rt>ちゅうし</rt></ruby>になった」のように、AとBがほとんど<ruby>一<rt>ひと</rt></ruby>つの<ruby>流<rt>なが</rt></ruby>れとして<ruby>感<rt>かん</rt></ruby>じられる<ruby>場面<rt>ばめん</rt></ruby>で<ruby>最<rt>もっと</rt></ruby>も<ruby>自然<rt>しぜん</rt></ruby>です。また、お<ruby>礼<rt>れい</rt></ruby>やお<ruby>詫<rt>わ</rt></ruby>びの「<ruby>手伝<rt>てつだ</rt></ruby>ってくれてありがとう」「<ruby>遅<rt>おく</rt></ruby>れてすみません」も、この<ruby>原因<rt>げんいん</rt></ruby>・<ruby>理由<rt>りゆう</rt></ruby>のて<ruby>形<rt>かたち</rt></ruby>から<ruby>生<rt>う</rt></ruby>まれている<ruby>表現<rt>ひょうげん</rt></ruby>です。<ruby>日常<rt>にちじょう</rt></ruby><ruby>会話<rt>かいわ</rt></ruby>でも<ruby>書き言葉<rt>かきことば</rt></ruby>でも<ruby>非常<rt>ひじょう</rt></ruby>に<ruby>頻繁<rt>ひんぱん</rt></ruby>に<ruby>使<rt>つか</rt></ruby>われます。",
+    "nuance_en": "Rather than logically arguing a reason like から or ので, the causal te-form captures an immediate, natural link where A directly triggers feeling or outcome B—as in hearing good news and feeling relieved, cold wind making one's hands hurt, or a typhoon canceling a game. Because A and B feel like one seamless cause-and-effect event, this form is also the backbone of gratitude and apologies like 手伝ってくれてありがとう and 遅れてすみません. It is indispensable in both spoken and written Japanese.",
+    "trap_ja": "<ruby>学習<rt>がくしゅう</rt></ruby><ruby>者<rt>しゃ</rt></ruby>が<ruby>最<rt>もっと</rt></ruby>も<ruby>間違<rt>まちが</rt></ruby>えやすいのは、<ruby>後<rt>うし</rt></ruby>ろの<ruby>文<rt>ぶん</rt></ruby>に<ruby>意志<rt>いし</rt></ruby>や<ruby>依頼<rt>いらい</rt></ruby>を<ruby>置<rt>お</rt></ruby>いてしまう<ruby>点<rt>てん</rt></ruby>です。「<ruby>頭<rt>あたま</rt></ruby>が<ruby>痛<rt>いた</rt></ruby>くて、<ruby>早<rt>はや</rt></ruby>く<ruby>帰<rt>かえ</rt></ruby>ります」「<ruby>寒<rt>さむ</rt></ruby>くて、<ruby>窓<rt>まど</rt></ruby>を<ruby>閉<rt>し</rt></ruby>めてください」は<ruby>不自然<rt>ふしぜん</rt></ruby>で、この<ruby>場合<rt>ばあい</rt></ruby>は<ruby>必<rt>かなら</rt></ruby>ず「〜から」や「〜ので」を<ruby>使<rt>つか</rt></ruby>います。また、<ruby>否定<rt>ひてい</rt></ruby>の<ruby>理由<rt>りゆう</rt></ruby>に「〜ないで」を<ruby>使<rt>つか</rt></ruby>うミスも<ruby>頻出<rt>ひんしゅつ</rt></ruby>します。「<ruby>鍵<rt>かぎ</rt></ruby>が<ruby>見<rt>み</rt></ruby>つからないで<ruby>困<rt>こま</rt></ruby>った」は<ruby>誤用<rt>ごよう</rt></ruby>で、<ruby>必<rt>かなら</rt></ruby>ず「<ruby>見<rt>み</rt></ruby>つからなくて<ruby>困<rt>こま</rt></ruby>った」と「〜なくて」を<ruby>使<rt>つか</rt></ruby>わなければなりません。",
+    "trap_en": "The most common error is putting a volitional action or request in clause B: 頭が痛くて、早く帰ります and 寒くて、窓を閉めてください are unnatural—use から or ので instead. Another frequent mistake is using ないで for negative cause: 鍵が見つからないで困った is wrong; negative causes strictly require なくて (見つからなくて困った).",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "<ruby>後<rt>うし</rt></ruby>ろが「<ruby>閉<rt>し</rt></ruby>めてください（<ruby>依頼<rt>いらい</rt></ruby>）」という<ruby>意志<rt>いし</rt></ruby>・<ruby>働<rt>はたら</rt></ruby>きかけの<ruby>文<rt>ぶん</rt></ruby>なので、て<ruby>形<rt>かたち</rt></ruby><ruby>理由<rt>りゆう</rt></ruby>は<ruby>使<rt>つか</rt></ruby>えない",
+        "reason_en": "Cannot use causal te-form before a request like 閉めてください (use ので or から).",
+        "sentence": "この<ruby>部屋<rt>へや</rt></ruby>は<ruby>寒<rt>さむ</rt></ruby>くて、<ruby>窓<rt>まど</rt></ruby>を<ruby>閉<rt>し</rt></ruby>めてください。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「<ruby>困<rt>こま</rt></ruby>った」の<ruby>原因<rt>げんいん</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す<ruby>否定<rt>ひてい</rt></ruby><ruby>形<rt>けい</rt></ruby>は「ないで」ではなく「なくて」を<ruby>使<rt>つか</rt></ruby>う",
+        "reason_en": "Negative cause before 困った requires なくて, not ないで.",
+        "sentence": "はるみの<ruby>駅<rt>えき</rt></ruby>の<ruby>出口<rt>でぐち</rt></ruby>がわからないで、<ruby>困<rt>こま</rt></ruby>りました。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "<ruby>後<rt>うし</rt></ruby>ろが「<ruby>安心<rt>あんしん</rt></ruby>しました（<ruby>感情<rt>かんじょう</rt></ruby>）」という<ruby>無<rt>む</rt></ruby><ruby>意志<rt>いし</rt></ruby>の<ruby>自然<rt>しぜん</rt></ruby>な<ruby>反応<rt>はんのう</rt></ruby>なので、て<ruby>形<rt>かたち</rt></ruby><ruby>理由<rt>りゆう</rt></ruby>が<ruby>完璧<rt>かんぺき</rt></ruby>に<ruby>合<rt>あ</rt></ruby>う",
+        "reason_en": "Perfect causal te-form because 安心しました is a natural, non-volitional emotional reaction.",
+        "sentence": "<ruby>山本<rt>やまもと</rt></ruby>さんが<ruby>無事<rt>ぶじ</rt></ruby>に<ruby>着<rt>つ</rt></ruby>いたと<ruby>聞<rt>き</rt></ruby>いて、ほっと<ruby>安心<rt>あんしん</rt></ruby>しました。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "〜て／〜で（<ruby>理由<rt>りゆう</rt></ruby>）",
+        "form_en": "te-form cause (natural trigger)",
+        "badge": "感情・自然結果限定",
+        "badge_type": "good",
+        "nuance_ja": "Aをきっかけに<ruby>自然<rt>しぜん</rt></ruby>と<ruby>感情<rt>かんじょう</rt></ruby>や<ruby>結果<rt>けっか</rt></ruby>が<ruby>生<rt>しょう</rt></ruby>じる。<ruby>後<rt>うし</rt></ruby>ろに<ruby>依頼<rt>いらい</rt></ruby>・<ruby>命令<rt>めいれい</rt></ruby>・<ruby>強<rt>つよ</rt></ruby>い<ruby>意志<rt>いし</rt></ruby>は<ruby>置<rt>お</rt></ruby>けない。",
+        "nuance_en": "A naturally triggers emotion or result B. Cannot be followed by requests, commands, or strong volition.",
+        "example": "<ruby>大雪<rt>おおゆき</rt></ruby>で、<ruby>朝<rt>あさ</rt></ruby>の<ruby>電車<rt>でんしゃ</rt></ruby>が30<ruby>分<rt>ふん</rt></ruby>も<ruby>遅<rt>おく</rt></ruby>れた。"
+      },
+      {
+        "form": "〜ので",
+        "form_en": "because / since (objective, polite)",
+        "badge": "客観的・意志文OK",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>客観<rt>きゃっかん</rt></ruby><ruby>的<rt>てき</rt></ruby>で<ruby>柔<rt>やわ</rt></ruby>らかな<ruby>理由<rt>りゆう</rt></ruby><ruby>説明<rt>せつめい</rt></ruby>。<ruby>後<rt>うし</rt></ruby>ろに<ruby>依頼<rt>いらい</rt></ruby>・<ruby>誘<rt>さそ</rt></ruby>い・<ruby>自分<rt>じぶん</rt></ruby>の<ruby>意志<rt>いし</rt></ruby>など<ruby>何<rt>なん</rt></ruby>でも<ruby>続<rt>つづ</rt></ruby>けられる。",
+        "nuance_en": "Objective, soft explanation of reason; works freely before requests, invitations, and volitional actions.",
+        "example": "この<ruby>部屋<rt>へや</rt></ruby>は<ruby>寒<rt>さむ</rt></ruby>いので、<ruby>窓<rt>まど</rt></ruby>を<ruby>閉<rt>し</rt></ruby>めていただけますか。"
+      },
+      {
+        "form": "〜から",
+        "form_en": "because (subjective reason)",
+        "badge": "主観的・意志文OK",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>話し手<rt>はなして</rt></ruby>の<ruby>判断<rt>はんだん</rt></ruby>・<ruby>主張<rt>しゅちょう</rt></ruby>を<ruby>直接<rt>ちょくせつ</rt></ruby><ruby>理由<rt>りゆう</rt></ruby>として<ruby>示<rt>しめ</rt></ruby>す。<ruby>命令<rt>めいれい</rt></ruby>・<ruby>誘<rt>さそ</rt></ruby>い・<ruby>意見<rt>いけん</rt></ruby>の<ruby>根拠<rt>こんきょ</rt></ruby>として<ruby>会話<rt>かいわ</rt></ruby>で<ruby>多用<rt>たよう</rt></ruby>される。",
+        "nuance_en": "Presents the speaker's direct or subjective reason; widely used with suggestions, commands, and opinions.",
+        "example": "もう<ruby>暗<rt>くら</rt></ruby>いから、<ruby>気<rt>き</rt></ruby>をつけて<ruby>帰<rt>かえ</rt></ruby>ってね。"
+      }
+    ]
+  },
+  "77": {
+    "formula": "<ruby>動詞<rt>どうし</rt></ruby>て<ruby>形<rt>かたち</rt></ruby> ／ <ruby>動詞<rt>どうし</rt></ruby>ない<ruby>形<rt>かたち</rt></ruby>（<strong>〜なくて</strong>）＋ <strong>よかった（です）</strong><br>い<ruby>形容詞<rt>けいようし</rt></ruby>（<strong>〜くて</strong>）／ な<ruby>形容詞<rt>けいようし</rt></ruby>・<ruby>名詞<rt>めいし</rt></ruby> ＋<strong>で</strong> ＋ <strong>よかった（です）</strong>",
+    "notes_ja": "<ruby>動詞<rt>どうし</rt></ruby>のて<ruby>形<rt>かたち</rt></ruby>や「〜なくて」、<ruby>形容詞<rt>けいようし</rt></ruby>・<ruby>名詞<rt>めいし</rt></ruby>のて<ruby>形<rt>かたち</rt></ruby>（〜くて／〜で）に「よかった（です）」を<ruby>続<rt>つづ</rt></ruby>け、すでに<ruby>起<rt>お</rt></ruby>きた<ruby>出来事<rt>できごと</rt></ruby>や<ruby>自分<rt>じぶん</rt></ruby>の<ruby>選択<rt>せんたく</rt></ruby>を<ruby>振り返<rt>ふりかえ</rt></ruby>って「〜して<ruby>本当<rt>ほんとう</rt></ruby>に<ruby>良<rt>よ</rt></ruby>かった」「〜にならなくて<ruby>安心<rt>あんしん</rt></ruby>した」という<ruby>喜<rt>よろこ</rt></ruby>びや<ruby>安堵<rt>あんど</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>します。<ruby>丁寧<rt>ていねい</rt></ruby>な<ruby>会話<rt>かいわ</rt></ruby>では「〜てよかったです」、<ruby>親<rt>した</rt></ruby>しい<ruby>間柄<rt>あいだがら</rt></ruby>では「〜てよかった」を<ruby>使<rt>つか</rt></ruby>います。<ruby>事前<rt>じぜん</rt></ruby>の<ruby>準備<rt>じゅんび</rt></ruby>を<ruby>喜<rt>よろこ</rt></ruby>ぶ「〜ておいてよかった」の<ruby>形<rt>かたち</rt></ruby>もよく<ruby>使<rt>つか</rt></ruby>われます。",
+    "notes_en": "Attach よかった(です) to the te-form of a verb (or なくて for negatives), くて for i-adjectives, or で for na-adjectives/nouns. It expresses genuine gladness or relief when looking back on a completed action, choice, or outcome. Use 〜てよかったです in polite speech and 〜てよかった casually. The combined pattern 〜ておいてよかった ('I'm glad I did ~ in advance') is also very common.",
+    "nuance_ja": "「〜てよかった」には、<ruby>大<rt>おお</rt></ruby>きく<ruby>分<rt>わ</rt></ruby>けて2つの<ruby>温<rt>あたた</rt></ruby>かい<ruby>感情<rt>かんじょう</rt></ruby>が<ruby>込<rt>こ</rt></ruby>められます。1つは「<ruby>傘<rt>かさ</rt></ruby>を<ruby>持<rt>も</rt></ruby>ってきてよかった」「<ruby>毎日<rt>まいにち</rt></ruby><ruby>練習<rt>れんしゅう</rt></ruby>してよかった」のように、<ruby>過去<rt>かこ</rt></ruby>の<ruby>自分<rt>じぶん</rt></ruby>の<ruby>判断<rt>はんだん</rt></ruby>や<ruby>努力<rt>どりょく</rt></ruby>が<ruby>良<rt>よ</rt></ruby>い<ruby>結果<rt>けっか</rt></ruby>につながったときの<ruby>満足<rt>まんぞく</rt></ruby><ruby>感<rt>かん</rt></ruby>・<ruby>喜<rt>よろこ</rt></ruby>びです。もう1つは「<ruby>終電<rt>しゅうでん</rt></ruby>に<ruby>間に合<rt>まにあ</rt></ruby>ってよかった」「<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>らなくてよかった」のように、<ruby>心配<rt>しんぱい</rt></ruby>していた<ruby>悪<rt>わる</rt></ruby>いことが<ruby>起<rt>お</rt></ruby>きなかったときのほっとした<ruby>安心<rt>あんしん</rt></ruby><ruby>感<rt>かん</rt></ruby>です。また、「<ruby>日本<rt>にほん</rt></ruby>に<ruby>来<rt>き</rt></ruby>てよかった」「この<ruby>会社<rt>かいしゃ</rt></ruby>に<ruby>入<rt>はい</rt></ruby>ってよかった」のように、これまでの<ruby>経験<rt>けいけん</rt></ruby><ruby>全体<rt>ぜんたい</rt></ruby>を<ruby>肯定<rt>こうてい</rt></ruby>して<ruby>感謝<rt>かんしゃ</rt></ruby>する<ruby>気持<rt>きも</rt></ruby>ちを<ruby>表<rt>あらわ</rt></ruby>すこともできます。<ruby>必<rt>かなら</rt></ruby>ず「すでに<ruby>実現<rt>じつげん</rt></ruby>した<ruby>事実<rt>じじつ</rt></ruby>」に<ruby>対<rt>たい</rt></ruby>して<ruby>使<rt>つか</rt></ruby>う<ruby>点<rt>てん</rt></ruby>がポイントです。",
+    "nuance_en": "〜てよかった conveys two warm emotions: first, satisfaction and gratitude when your past decision or effort paid off (e.g., I'm glad I brought an umbrella / I'm glad I practiced every day); second, heartfelt relief when a feared problem was avoided (e.g., I'm glad I made the last train / I'm glad it didn't rain). It can also affirm a broader life choice, such as 日本に来てよかった. Crucially, it is strictly used for things that have already happened or been confirmed as reality.",
+    "trap_ja": "<ruby>最<rt>もっと</rt></ruby>も<ruby>多<rt>おお</rt></ruby>い<ruby>誤用<rt>ごよう</rt></ruby>は、<ruby>否定<rt>ひてい</rt></ruby>のときに「〜ないでよかった」と<ruby>言<rt>い</rt></ruby>ってしまうことです。「<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>らないでよかった」は<ruby>不自然<rt>ふしぜん</rt></ruby>で、<ruby>必<rt>かなら</rt></ruby>ず<ruby>原因<rt>げんいん</rt></ruby>・<ruby>状態<rt>じょうたい</rt></ruby>の<ruby>否定<rt>ひてい</rt></ruby><ruby>形<rt>けい</rt></ruby>である「〜なくてよかった（<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>らなくてよかった）」を<ruby>使<rt>つか</rt></ruby>います。また、「〜てよかった」はすでに<ruby>起<rt>お</rt></ruby>きた<ruby>事実<rt>じじつ</rt></ruby>にしか<ruby>使<rt>つか</rt></ruby>えないため、「<ruby>明日<rt>あした</rt></ruby><ruby>晴<rt>は</rt></ruby>れてよかった」のように<ruby>未来<rt>みらい</rt></ruby>の<ruby>希望<rt>きぼう</rt></ruby>に<ruby>使<rt>つか</rt></ruby>うのは<ruby>誤<rt>あやま</rt></ruby>りです（<ruby>未来<rt>みらい</rt></ruby>には「<ruby>晴<rt>は</rt></ruby>れるといいですね」を<ruby>使<rt>つか</rt></ruby>います）。さらに「<ruby>行<rt>おこな</rt></ruby>ったよかった」のようにた<ruby>形<rt>かたち</rt></ruby>に<ruby>直接<rt>ちょくせつ</rt></ruby>つなぐミスにも<ruby>注意<rt>ちゅうい</rt></ruby>しましょう。",
+    "trap_en": "The top mistake is using ないで instead of なくて in negative sentences: 雨が降らないでよかった is unnatural; you must say 雨が降らなくてよかった. Second, because 〜てよかった only applies to realized facts, you cannot use it for future hopes like 明日晴れてよかった (use 晴れるといいですね instead). Finally, never attach よかった directly to the ta-form (e.g., 行ったよかった is incorrect).",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "<ruby>否定<rt>ひてい</rt></ruby>で「〜しなくて<ruby>安心<rt>あんしん</rt></ruby>した」と<ruby>言<rt>い</rt></ruby>うときは「ないで」ではなく「なくて」を<ruby>使<rt>つか</rt></ruby>う",
+        "reason_en": "Relief at something not happening requires なくてよかった, never ないでよかった.",
+        "sentence": "<ruby>道<rt>みち</rt></ruby>が<ruby>混<rt>こ</rt></ruby>まないでよかったです。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "まだ<ruby>起<rt>お</rt></ruby>きていない<ruby>未来<rt>みらい</rt></ruby>の<ruby>希望<rt>きぼう</rt></ruby>には「〜てよかった」は<ruby>使<rt>つか</rt></ruby>えない（「〜といいですね」を<ruby>使<rt>つか</rt></ruby>う）",
+        "reason_en": "Cannot use 〜てよかった for future wishes; use 〜といいですね instead.",
+        "sentence": "<ruby>来週<rt>らいしゅう</rt></ruby>の<ruby>旅行<rt>りょこう</rt></ruby>の<ruby>日<rt>ひ</rt></ruby>も、いい<ruby>天気<rt>てんき</rt></ruby>になってよかったです。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "すでに<ruby>実現<rt>じつげん</rt></ruby>した<ruby>行動<rt>こうどう</rt></ruby>（<ruby>事前<rt>じぜん</rt></ruby><ruby>予約<rt>よやく</rt></ruby>）を<ruby>振り返<rt>ふりかえ</rt></ruby>って<ruby>満足<rt>まんぞく</rt></ruby>・<ruby>安心<rt>あんしん</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す<ruby>正<rt>ただ</rt></ruby>しい<ruby>用法<rt>ようほう</rt></ruby>",
+        "reason_en": "Correct use expressing relief and satisfaction over a completed action.",
+        "sentence": "<ruby>人気<rt>にんき</rt></ruby>のお<ruby>店<rt>みせ</rt></ruby>だったので、<ruby>早<rt>はや</rt></ruby>めに<ruby>予約<rt>よやく</rt></ruby>しておいてよかったです。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "〜てよかった",
+        "form_en": "I'm glad that ~ (realized fact)",
+        "badge": "事実への喜び・安堵",
+        "badge_type": "good",
+        "nuance_ja": "<ruby>実際<rt>じっさい</rt></ruby>に<ruby>起<rt>お</rt></ruby>きたことや<ruby>自分<rt>じぶん</rt></ruby>の<ruby>行動<rt>こうどう</rt></ruby>を<ruby>振り返<rt>ふりかえ</rt></ruby>り、「そうなって<ruby>本当<rt>ほんとう</rt></ruby>に<ruby>良<rt>よ</rt></ruby>かった」と<ruby>喜<rt>よろこ</rt></ruby>ぶ・<ruby>安心<rt>あんしん</rt></ruby>する。",
+        "nuance_en": "Expresses happiness or relief looking back at something that actually happened or was done.",
+        "example": "ことほ<ruby>日本語<rt>にほんご</rt></ruby><ruby>学校<rt>がっこう</rt></ruby>で<ruby>素敵<rt>すてき</rt></ruby>な<ruby>友達<rt>ともだち</rt></ruby>ができてよかったです。"
+      },
+      {
+        "form": "〜ばよかった",
+        "form_en": "I wish I had ~ (regret)",
+        "badge": "過去への後悔",
+        "badge_type": "bad",
+        "nuance_ja": "<ruby>実際<rt>じっさい</rt></ruby>にはしなかったことに<ruby>対<rt>たい</rt></ruby>して、「あのとき〜すればよかったのに」と<ruby>後悔<rt>こうかい</rt></ruby>する<ruby>表現<rt>ひょうげん</rt></ruby>。",
+        "nuance_en": "Expresses regret over something you did not actually do ('I should have ~').",
+        "example": "もっと<ruby>早<rt>はや</rt></ruby>くはるみの<ruby>駅<rt>えき</rt></ruby>を<ruby>出<rt>で</rt></ruby>ればよかったです。"
+      },
+      {
+        "form": "〜といいですね",
+        "form_en": "I hope that ~ (future wish)",
+        "badge": "未来・未確定への希望",
+        "badge_type": "neutral",
+        "nuance_ja": "まだ<ruby>起<rt>お</rt></ruby>きていない<ruby>未来<rt>みらい</rt></ruby>のことや<ruby>未<rt>み</rt></ruby><ruby>確定<rt>かくてい</rt></ruby>の<ruby>出来事<rt>できごと</rt></ruby>について、「〜なればいいな」と<ruby>願<rt>ねが</rt></ruby>う。",
+        "nuance_en": "Expresses a hope or wish about a future or not-yet-confirmed event.",
+        "example": "<ruby>明日<rt>あした</rt></ruby>のピクニック、<ruby>晴<rt>は</rt></ruby>れるといいですね。"
+      }
+    ]
+  },
+  "78": {
+    "formula": "<ruby>動詞<rt>どうし</rt></ruby>て<ruby>形<rt>かたち</rt></ruby> ／ <ruby>動詞<rt>どうし</rt></ruby>ない<ruby>形<rt>かたち</rt></ruby>（<strong>〜なくて</strong>）＋ <strong>すみません／すみませんでした／ごめんなさい</strong><br>い<ruby>形容詞<rt>けいようし</rt></ruby>（<strong>〜くて</strong>）／ な<ruby>形容詞<rt>けいようし</rt></ruby>・<ruby>名詞<rt>めいし</rt></ruby> ＋<strong>で</strong> ＋ <strong>すみません／ごめんなさい</strong>",
+    "notes_ja": "お<ruby>詫<rt>わ</rt></ruby>びの<ruby>理由<rt>りゆう</rt></ruby>を「て<ruby>形<rt>かたち</rt></ruby>（<ruby>肯定<rt>こうてい</rt></ruby>）」または「〜なくて（<ruby>否定<rt>ひてい</rt></ruby>）」で<ruby>述<rt>の</rt></ruby>べてから、「すみません（でした）」「ごめんなさい」を<ruby>続<rt>つづ</rt></ruby>けます。すでに<ruby>終<rt>お</rt></ruby>わった<ruby>過去<rt>かこ</rt></ruby>の<ruby>失敗<rt>しっぱい</rt></ruby>には「すみませんでした」、まさに<ruby>今<rt>こん</rt></ruby><ruby>迷惑<rt>めいわく</rt></ruby>をかけていることや<ruby>進行<rt>しんこう</rt></ruby><ruby>中<rt>ちゅう</rt></ruby>の<ruby>用件<rt>ようけん</rt></ruby>には「すみません」を<ruby>使<rt>つか</rt></ruby>うのが<ruby>自然<rt>しぜん</rt></ruby>です。「ごめんなさい」は<ruby>家族<rt>かぞく</rt></ruby>や<ruby>親<rt>した</rt></ruby>しい<ruby>友達<rt>ともだち</rt></ruby><ruby>向<rt>む</rt></ruby>けで、<ruby>職場<rt>しょくば</rt></ruby>や<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>には「すみませんでした」や「<ruby>申し訳<rt>もうしわけ</rt></ruby>ありませんでした」を<ruby>使<rt>つか</rt></ruby>います。",
+    "notes_en": "State the reason for your apology using the te-form (or なくて for negatives, くて for i-adjectives, で for na-adjectives/nouns) followed by すみません(でした) or ごめんなさい. Use すみませんでした for completed past mistakes, and すみません for ongoing or just-happened inconveniences. Reserve ごめんなさい for family and close friends; use すみませんでした or 申し訳ありませんでした with superiors and colleagues.",
+    "nuance_ja": "<ruby>日本語<rt>にほんご</rt></ruby>では<ruby>単<rt>たん</rt></ruby>に「すみません」と<ruby>言<rt>い</rt></ruby>うだけでなく、「<ruby>遅<rt>おく</rt></ruby>れてすみません」「お<ruby>待<rt>ま</rt></ruby>たせしてすみませんでした」「<ruby>返事<rt>へんじ</rt></ruby>が<ruby>遅<rt>おそ</rt></ruby>くなってごめんなさい」のように、<ruby>何<rt>なに</rt></ruby>について<ruby>謝<rt>あやま</rt></ruby>っているのかを「て<ruby>形<rt>かたち</rt></ruby>」で<ruby>明示<rt>めいじ</rt></ruby>すると<ruby>誠意<rt>せいい</rt></ruby>がしっかり<ruby>伝<rt>つた</rt></ruby>わります。<ruby>時制<rt>じせい</rt></ruby>と<ruby>丁寧<rt>ていねい</rt></ruby><ruby>度<rt>ど</rt></ruby>の<ruby>使い分<rt>つかいわ</rt></ruby>けが<ruby>大切<rt>たいせつ</rt></ruby>で、<ruby>親<rt>した</rt></ruby>しい<ruby>間柄<rt>あいだがら</rt></ruby>なら「<ruby>忘<rt>わす</rt></ruby>れてごめんね／ごめんなさい」、<ruby>丁寧<rt>ていねい</rt></ruby>な<ruby>日常<rt>にちじょう</rt></ruby><ruby>会話<rt>かいわ</rt></ruby>や<ruby>同僚<rt>どうりょう</rt></ruby>・<ruby>先生<rt>せんせい</rt></ruby>には「<ruby>遅<rt>おそ</rt></ruby>くなってすみません／すみませんでした」、さらにビジネスや<ruby>取引<rt>とりひき</rt></ruby><ruby>先<rt>さき</rt></ruby>には「ご<ruby>迷惑<rt>めいわく</rt></ruby>をおかけして<ruby>申し訳<rt>もうしわけ</rt></ruby>ありません」と<ruby>段階<rt>だんかい</rt></ruby>が<ruby>上<rt>あ</rt></ruby>がります。<ruby>感謝<rt>かんしゃ</rt></ruby>の「〜てありがとう（ございます）」と<ruby>同<rt>おな</rt></ruby>じ<ruby>文<rt>ぶん</rt></ruby><ruby>構造<rt>こうぞう</rt></ruby>で<ruby>覚<rt>おぼ</rt></ruby>えると<ruby>定着<rt>ていちゃく</rt></ruby>しやすい<ruby>表現<rt>ひょうげん</rt></ruby>です。",
+    "nuance_en": "Specifying what you are apologizing for with the te-form—such as 遅れてすみません or 返事が遅くなってごめんなさい—shows genuine sincerity. Choosing the right register and tense matters: ごめんね / ごめんなさい fits family and close friends; すみません / すみませんでした suits general polite situations, coworkers, and teachers; and 申し訳ありません(でした) is used in formal business settings. Notice that it shares the exact same causal te-form structure as 〜てありがとうございます.",
+    "trap_ja": "<ruby>一番<rt>いちばん</rt></ruby><ruby>多<rt>おお</rt></ruby>いミスは、<ruby>否定<rt>ひてい</rt></ruby>の<ruby>謝罪<rt>しゃざい</rt></ruby>で「〜ないで」を<ruby>使<rt>つか</rt></ruby>ってしまうことです。「<ruby>昨日<rt>きのう</rt></ruby><ruby>連絡<rt>れんらく</rt></ruby>しないで、すみませんでした」は<ruby>誤用<rt>ごよう</rt></ruby>で、<ruby>必<rt>かなら</rt></ruby>ず「<ruby>連絡<rt>れんらく</rt></ruby>しなくてすみませんでした」または「<ruby>連絡<rt>れんらく</rt></ruby>できなくてすみませんでした」にします。また、「<ruby>遅<rt>おく</rt></ruby>れてからすみません」のように「から」を<ruby>余分<rt>よぶん</rt></ruby>に<ruby>入<rt>い</rt></ruby>れる<ruby>誤<rt>あやま</rt></ruby>りや、<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>・<ruby>上司<rt>じょうし</rt></ruby>・お<ruby>客様<rt>きゃくさま</rt></ruby>に<ruby>対<rt>たい</rt></ruby>して「ごめんなさい」を<ruby>使<rt>つか</rt></ruby>って<ruby>子<rt>こ</rt></ruby>どもっぽい<ruby>印象<rt>いんしょう</rt></ruby>を<ruby>与<rt>あた</rt></ruby>えてしまうミスも<ruby>避<rt>さ</rt></ruby>けましょう。",
+    "trap_en": "The most frequent mistake is using ないで in negative apologies: 連絡しないで、すみませんでした is wrong—you must use なくて (連絡しなくて／できなくてすみませんでした). Also avoid adding から after the te-form (遅れてからすみません means 'after being late', not 'for being late'), and never use ごめんなさい to a boss, teacher, or client, as it sounds overly casual or childish.",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「〜しなかったこと」を<ruby>謝<rt>あやま</rt></ruby>るときは「ないで」ではなく<ruby>原因<rt>げんいん</rt></ruby>の「なくて」を<ruby>使<rt>つか</rt></ruby>う",
+        "reason_en": "Apologizing for not doing something requires なくて, not ないで.",
+        "sentence": "<ruby>昨日<rt>きのう</rt></ruby>すぐにお<ruby>返事<rt>へんじ</rt></ruby>しないで、すみませんでした。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "<ruby>上司<rt>じょうし</rt></ruby>や<ruby>取引<rt>とりひき</rt></ruby><ruby>先<rt>さき</rt></ruby>などビジネス・<ruby>目上<rt>めうえ</rt></ruby>の<ruby>相手<rt>あいて</rt></ruby>への<ruby>謝罪<rt>しゃざい</rt></ruby>に「ごめんなさい」は<ruby>不適切<rt>ふてきせつ</rt></ruby>",
+        "reason_en": "ごめんなさい is too casual for a boss or business setting; use すみませんでした or 申し訳ありませんでした.",
+        "sentence": "<ruby>部長<rt>ぶちょう</rt></ruby>、<ruby>会議<rt>かいぎ</rt></ruby>に<ruby>遅<rt>おく</rt></ruby>れてごめんなさい。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "<ruby>過去<rt>かこ</rt></ruby>の<ruby>行為<rt>こうい</rt></ruby>を「て<ruby>形<rt>かたち</rt></ruby>＋すみませんでした」で<ruby>丁寧<rt>ていねい</rt></ruby>に<ruby>謝罪<rt>しゃざい</rt></ruby>する<ruby>自然<rt>しぜん</rt></ruby>で<ruby>適切<rt>てきせつ</rt></ruby>な<ruby>表現<rt>ひょうげん</rt></ruby>",
+        "reason_en": "Natural, polite apology for a completed past inconvenience using て＋すみませんでした.",
+        "sentence": "お<ruby>忙<rt>いそが</rt></ruby>しいところをお<ruby>呼<rt>よ</rt></ruby>びして、すみませんでした。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "〜てすみません（でした）",
+        "form_en": "I'm sorry for ~ (polite)",
+        "badge": "標準・丁寧",
+        "badge_type": "good",
+        "nuance_ja": "<ruby>職場<rt>しょくば</rt></ruby>・<ruby>学校<rt>がっこう</rt></ruby>・<ruby>店<rt>てん</rt></ruby>など<ruby>幅広<rt>はばひろ</rt></ruby>い<ruby>場面<rt>ばめん</rt></ruby>で<ruby>使<rt>つか</rt></ruby>える<ruby>丁寧<rt>ていねい</rt></ruby>な<ruby>謝罪<rt>しゃざい</rt></ruby>。<ruby>過去<rt>かこ</rt></ruby>の<ruby>失敗<rt>しっぱい</rt></ruby>には「すみませんでした」を<ruby>使<rt>つか</rt></ruby>う。",
+        "nuance_en": "Standard polite apology suitable for school, work, and daily life. Use すみませんでした for completed past faults.",
+        "example": "<ruby>約束<rt>やくそく</rt></ruby>の<ruby>時間<rt>じかん</rt></ruby>に<ruby>遅<rt>おく</rt></ruby>れて、<ruby>本当<rt>ほんとう</rt></ruby>にすみませんでした。"
+      },
+      {
+        "form": "〜てごめんなさい",
+        "form_en": "I'm sorry for ~ (casual-polite)",
+        "badge": "親しい間柄向け",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>家族<rt>かぞく</rt></ruby>・<ruby>友人<rt>ゆうじん</rt></ruby>・<ruby>恋人<rt>こいびと</rt></ruby>など<ruby>親<rt>した</rt></ruby>しい<ruby>相手<rt>あいて</rt></ruby>への<ruby>柔<rt>やわ</rt></ruby>らかい<ruby>謝罪<rt>しゃざい</rt></ruby>。<ruby>上司<rt>じょうし</rt></ruby>や<ruby>客<rt>きゃく</rt></ruby>には<ruby>使<rt>つか</rt></ruby>わない。",
+        "nuance_en": "Warm apology for family, friends, and close peers. Avoid with superiors or customers.",
+        "example": "せっかく<ruby>作<rt>つく</rt></ruby>ってくれたのに、<ruby>全部<rt>ぜんぶ</rt></ruby><ruby>食<rt>た</rt></ruby>べられなくてごめんなさい。"
+      },
+      {
+        "form": "〜て<ruby>申し訳<rt>もうしわけ</rt></ruby>ありません",
+        "form_en": "I sincerely apologize for ~ (formal)",
+        "badge": "ビジネス・敬語",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>取引<rt>とりひき</rt></ruby><ruby>先<rt>さき</rt></ruby>・お<ruby>客様<rt>きゃくさま</rt></ruby>・<ruby>上司<rt>じょうし</rt></ruby>に<ruby>対<rt>たい</rt></ruby>して<ruby>深<rt>ふか</rt></ruby>い<ruby>謝意<rt>しゃい</rt></ruby>を<ruby>示<rt>しめ</rt></ruby>すフォーマルな<ruby>表現<rt>ひょうげん</rt></ruby>。",
+        "nuance_en": "Formal, humble apology for clients, customers, and superiors.",
+        "example": "<ruby>書類<rt>しょるい</rt></ruby>の<ruby>送付<rt>そうふ</rt></ruby>が<ruby>遅<rt>おく</rt></ruby>れて、<ruby>大変<rt>たいへん</rt></ruby><ruby>申し訳<rt>もうしわけ</rt></ruby>ありませんでした。"
+      }
+    ]
+  },
+  "79": {
+    "formula": "（<ruby>人<rt>ひと</rt></ruby>）に ＋ <ruby>動詞<rt>どうし</rt></ruby>て<ruby>形<rt>かたち</rt></ruby> ＋<strong>ほしい（です）</strong><br>（<ruby>人<rt>ひと</rt></ruby>）に ＋ <ruby>動詞<rt>どうし</rt></ruby>ない<ruby>形<rt>かたち</rt></ruby> ＋<strong>でほしい（です）</strong>（<ruby>否定<rt>ひてい</rt></ruby>の<ruby>願望<rt>がんぼう</rt></ruby>）<br><small>※<ruby>自然<rt>しぜん</rt></ruby><ruby>現象<rt>げんしょう</rt></ruby>や<ruby>状況<rt>じょうきょう</rt></ruby>への<ruby>願望<rt>がんぼう</rt></ruby>は「（<ruby>主語<rt>しゅご</rt></ruby>）が ＋ て<ruby>形<rt>かたち</rt></ruby> ＋ ほしい」を<ruby>使<rt>つか</rt></ruby>う。</small>",
+    "notes_ja": "<ruby>自分<rt>じぶん</rt></ruby><ruby>以外<rt>いがい</rt></ruby>の<ruby>誰<rt>だれ</rt></ruby>かに「〜してほしい」と<ruby>望<rt>のぞ</rt></ruby>むときは「（<ruby>人<rt>ひと</rt></ruby>）に＋<ruby>動詞<rt>どうし</rt></ruby>て<ruby>形<rt>かたち</rt></ruby>＋ほしい」、してほしくないときは「（<ruby>人<rt>ひと</rt></ruby>）に＋<ruby>動詞<rt>どうし</rt></ruby>ない<ruby>形<rt>かたち</rt></ruby>＋でほしい」を<ruby>使<rt>つか</rt></ruby>います。<ruby>雨<rt>あめ</rt></ruby>や<ruby>天気<rt>てんき</rt></ruby>など<ruby>人<rt>ひと</rt></ruby>が<ruby>主語<rt>しゅご</rt></ruby>でない<ruby>場合<rt>ばあい</rt></ruby>は「<ruby>明日<rt>あした</rt></ruby>は<ruby>晴<rt>は</rt></ruby>れてほしい」のように<ruby>助詞<rt>じょし</rt></ruby>「が」を<ruby>取<rt>と</rt></ruby>ります。<ruby>主語<rt>しゅご</rt></ruby>は<ruby>原則<rt>げんそく</rt></ruby>として<ruby>話し手<rt>はなして</rt></ruby><ruby>自身<rt>じしん</rt></ruby>（<ruby>私<rt>わたし</rt></ruby>）であり、<ruby>三人称<rt>さんにんしょう</rt></ruby>の<ruby>願望<rt>がんぼう</rt></ruby>を<ruby>述<rt>の</rt></ruby>べるときは「〜てほしがっている」に<ruby>変<rt>か</rt></ruby>えます。",
+    "notes_en": "To express wanting someone else to do something, use [person]に + verb te-form + ほしい(です). For wanting someone NOT to do something, use [person]に + verb ない-form + でほしい(です). For non-human subjects like weather or events, use が (e.g., 明日は晴れてほしい). The subject of ほしい is the speaker; for a third person's wish, use 〜てほしがっている.",
+    "nuance_ja": "「〜てほしい」は、<ruby>話し手<rt>はなして</rt></ruby>の<ruby>素直<rt>すなお</rt></ruby>な<ruby>希望<rt>きぼう</rt></ruby>・<ruby>願<rt>ねが</rt></ruby>いを<ruby>伝<rt>つた</rt></ruby>える<ruby>表現<rt>ひょうげん</rt></ruby>です。「もっと<ruby>多<rt>おお</rt></ruby>くの<ruby>人<rt>ひと</rt></ruby>にこの<ruby>本<rt>ほん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んでほしい」「<ruby>家族<rt>かぞく</rt></ruby>にはずっと<ruby>元気<rt>げんき</rt></ruby>でいてほしい」のように、<ruby>温<rt>あたた</rt></ruby>かい<ruby>願<rt>ねが</rt></ruby>いから、「ここは<ruby>静<rt>しず</rt></ruby>かにしてほしい」「<ruby>無理<rt>むり</rt></ruby>はしないでほしい」のような<ruby>柔<rt>やわ</rt></ruby>らかい<ruby>要望<rt>ようぼう</rt></ruby>まで<ruby>広<rt>ひろ</rt></ruby>く<ruby>使<rt>つか</rt></ruby>われます。ただし、<ruby>目<rt>め</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>の<ruby>相手<rt>あいて</rt></ruby>に<ruby>向<rt>む</rt></ruby>かって<ruby>直接<rt>ちょくせつ</rt></ruby>「<ruby>手伝<rt>てつだ</rt></ruby>ってほしいです」と<ruby>言<rt>い</rt></ruby>うと「<ruby>自分<rt>じぶん</rt></ruby>の<ruby>願望<rt>がんぼう</rt></ruby>を<ruby>押<rt>お</rt></ruby>しつけている」<ruby>響<rt>ひび</rt></ruby>きが<ruby>出<rt>で</rt></ruby>やすいため、<ruby>親<rt>した</rt></ruby>しい<ruby>人<rt>ひと</rt></ruby>や<ruby>後輩<rt>こうはい</rt></ruby>・<ruby>子<rt>こ</rt></ruby>どもには<ruby>自然<rt>しぜん</rt></ruby>ですが、<ruby>上司<rt>じょうし</rt></ruby>・<ruby>先生<rt>せんせい</rt></ruby>・<ruby>取引<rt>とりひき</rt></ruby><ruby>先<rt>さき</rt></ruby>に<ruby>直接<rt>ちょくせつ</rt></ruby><ruby>依頼<rt>いらい</rt></ruby>する<ruby>場面<rt>ばめん</rt></ruby>では<ruby>避<rt>さ</rt></ruby>け、「〜ていただきたいのですが」「〜ていただけますか」と<ruby>敬語<rt>けいご</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>に<ruby>言い換<rt>いいか</rt></ruby>えるのが<ruby>大人<rt>おとな</rt></ruby>のマナーです。",
+    "nuance_en": "〜てほしい expresses the speaker's candid wish or hope—ranging from warm hopes (I want my family to stay healthy / I hope many people read this book) to gentle requests (Please don't overwork yourself). However, because it states 'I want you to...' directly, saying it straight to a boss, teacher, or client can sound demanding or presumptuous. While completely natural with friends, family, or juniors, soften direct requests to superiors by using 〜ていただきたいのですが or 〜ていただけますか.",
+    "trap_ja": "<ruby>英語<rt>えいご</rt></ruby>の「want someone to do」に<ruby>引<rt>ひ</rt></ruby>きずられ、「<ruby>田中<rt>たなか</rt></ruby>さんに<ruby>手伝<rt>てつだ</rt></ruby>いたいです」と「〜たい」を<ruby>使<rt>つか</rt></ruby>ってしまう<ruby>誤用<rt>ごよう</rt></ruby>が<ruby>定番<rt>ていばん</rt></ruby>です。「〜たい」は<ruby>自分<rt>じぶん</rt></ruby>の<ruby>行動<rt>こうどう</rt></ruby><ruby>願望<rt>がんぼう</rt></ruby>なので「<ruby>私<rt>わたし</rt></ruby>が<ruby>田中<rt>たなか</rt></ruby>さんを<ruby>手伝<rt>てつだ</rt></ruby>いたい」という<ruby>意味<rt>いみ</rt></ruby>になってしまいます。<ruby>他人<rt>たにん</rt></ruby>の<ruby>行動<rt>こうどう</rt></ruby>を<ruby>望<rt>のぞ</rt></ruby>むなら<ruby>必<rt>かなら</rt></ruby>ず「<ruby>手伝<rt>てつだ</rt></ruby>ってほしいです」にします。また、<ruby>否定<rt>ひてい</rt></ruby><ruby>形<rt>けい</rt></ruby>を「〜なくてほしい」とする<ruby>誤<rt>あやま</rt></ruby>りも<ruby>多<rt>おお</rt></ruby>く、<ruby>動作<rt>どうさ</rt></ruby>をしてほしくないときは<ruby>必<rt>かなら</rt></ruby>ず「〜ないでほしい」を<ruby>使<rt>つか</rt></ruby>う<ruby>点<rt>てん</rt></ruby>に<ruby>注意<rt>ちゅうい</rt></ruby>してください。",
+    "trap_en": "Learners often misuse 〜たい for another person's action: 田中さんに手伝いたいです means 'I want to help Tanaka', NOT 'I want Tanaka to help me'—you must use 手伝ってほしいです. Another common trap is writing 〜なくてほしい for negative wishes; wanting someone not to perform an action strictly takes 〜ないでほしい (e.g., ここで走らないでほしい).",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「〜たい」は<ruby>自分<rt>じぶん</rt></ruby>の<ruby>動作<rt>どうさ</rt></ruby>の<ruby>願望<rt>がんぼう</rt></ruby>。<ruby>相手<rt>あいて</rt></ruby>にしてほしいときは「〜てほしい」を<ruby>使<rt>つか</rt></ruby>う",
+        "reason_en": "〜たい expresses your own desired action; use 〜てほしい when wanting someone else to act.",
+        "sentence": "この<ruby>作文<rt>さくぶん</rt></ruby>を<ruby>先生<rt>せんせい</rt></ruby>にチェックしたいです。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "<ruby>相手<rt>あいて</rt></ruby>に「〜しないでほしい」と<ruby>望<rt>のぞ</rt></ruby>む<ruby>否定<rt>ひてい</rt></ruby><ruby>形<rt>けい</rt></ruby>は「なくてほしい」ではなく「ないでほしい」を<ruby>使<rt>つか</rt></ruby>う",
+        "reason_en": "Negative wish toward an action requires 〜ないでほしい, not 〜なくてほしい.",
+        "sentence": "みんなにまだ<ruby>秘密<rt>ひみつ</rt></ruby>を<ruby>話<rt>はな</rt></ruby>さなくてほしいです。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "<ruby>相手<rt>あいて</rt></ruby>を<ruby>示<rt>しめ</rt></ruby>す<ruby>助詞<rt>じょし</rt></ruby>「に」と「て<ruby>形<rt>かたち</rt></ruby>＋ほしい」を<ruby>正<rt>ただ</rt></ruby>しく<ruby>組み合<rt>くみあ</rt></ruby>わせた<ruby>自然<rt>しぜん</rt></ruby>な<ruby>願望<rt>がんぼう</rt></ruby><ruby>文<rt>ぶん</rt></ruby>",
+        "reason_en": "Natural expression combining に (target person) with て形＋ほしい.",
+        "sentence": "<ruby>新<rt>あたら</rt></ruby>しい<ruby>企画<rt>きかく</rt></ruby>について、<ruby>加藤<rt>かとう</rt></ruby>さんにも<ruby>意見<rt>いけん</rt></ruby>を<ruby>聞<rt>き</rt></ruby>いてほしいんです。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "〜てほしい",
+        "form_en": "want someone to do ~",
+        "badge": "話し手の素直な願望",
+        "badge_type": "good",
+        "nuance_ja": "<ruby>相手<rt>あいて</rt></ruby>への<ruby>個人<rt>こじん</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>願<rt>ねが</rt></ruby>いや<ruby>希望<rt>きぼう</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す。<ruby>直接<rt>ちょくせつ</rt></ruby><ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>に<ruby>依頼<rt>いらい</rt></ruby>としてぶつけるとやや<ruby>押<rt>お</rt></ruby>しつけがましい。",
+        "nuance_en": "Expresses the speaker's personal wish for someone else's action. Can sound pushy if directed straight at a superior.",
+        "example": "せっかく<ruby>日本<rt>にほん</rt></ruby>に<ruby>来<rt>き</rt></ruby>たのだから、いろいろな<ruby>町<rt>まち</rt></ruby>を<ruby>見<rt>み</rt></ruby>てほしい。"
+      },
+      {
+        "form": "〜てもらいたい／〜ていただきたい",
+        "form_en": "would like someone to do ~ (receiving favor)",
+        "badge": "丁寧・ビジネス向け",
+        "badge_type": "neutral",
+        "nuance_ja": "「<ruby>恩恵<rt>おんけい</rt></ruby>を<ruby>受<rt>う</rt></ruby>ける」ニュアンスが<ruby>加<rt>くわ</rt></ruby>わり、<ruby>特<rt>とく</rt></ruby>に「〜ていただきたい」は<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>や<ruby>客<rt>きゃく</rt></ruby>への<ruby>丁寧<rt>ていねい</rt></ruby>な<ruby>要望<rt>ようぼう</rt></ruby>に<ruby>最適<rt>さいてき</rt></ruby>。",
+        "nuance_en": "Adds the nuance of gratefully receiving a favor; 〜ていただきたい is ideal for polite requests to superiors or guests.",
+        "example": "お<ruby>時間<rt>じかん</rt></ruby>のあるときに、こちらの<ruby>資料<rt>しりょう</rt></ruby>をご<ruby>確認<rt>かくにん</rt></ruby>いただきたいです。"
+      },
+      {
+        "form": "〜たい",
+        "form_en": "want to do ~ (self)",
+        "badge": "自分の動作限定",
+        "badge_type": "bad",
+        "nuance_ja": "<ruby>話し手<rt>はなして</rt></ruby><ruby>自身<rt>じしん</rt></ruby>がしたい<ruby>動作<rt>どうさ</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す。<ruby>他人<rt>たにん</rt></ruby>の<ruby>動作<rt>どうさ</rt></ruby>には<ruby>使<rt>つか</rt></ruby>えない。",
+        "nuance_en": "Strictly expresses what the speaker themselves wants to do; cannot be used for someone else's action.",
+        "example": "<ruby>来年<rt>らいねん</rt></ruby>こそ、はるみの<ruby>市<rt>し</rt></ruby>の<ruby>花火<rt>はなび</rt></ruby><ruby>大会<rt>たいかい</rt></ruby>を<ruby>見<rt>み</rt></ruby>に<ruby>行<rt>い</rt></ruby>きたいです。"
+      }
+    ]
+  },
+  "80": {
+    "formula": "<ruby>動詞<rt>どうし</rt></ruby>て<ruby>形<rt>かたち</rt></ruby> ＋<strong>いただけませんか</strong>（とても<ruby>丁寧<rt>ていねい</rt></ruby>：<ruby>目上<rt>めうえ</rt></ruby>・<ruby>客<rt>きゃく</rt></ruby>・<ruby>初対面<rt>しょたいめん</rt></ruby>）<br><ruby>動詞<rt>どうし</rt></ruby>て<ruby>形<rt>かたち</rt></ruby> ＋<strong>もらえませんか</strong>（<ruby>丁寧<rt>ていねい</rt></ruby>：<ruby>同僚<rt>どうりょう</rt></ruby>・<ruby>知人<rt>ちじん</rt></ruby>）<br><ruby>動詞<rt>どうし</rt></ruby>て<ruby>形<rt>かたち</rt></ruby> ＋<strong>くれませんか</strong>（<ruby>普通<rt>ふつう</rt></ruby><ruby>丁寧<rt>ていねい</rt></ruby>：<ruby>親<rt>した</rt></ruby>しい<ruby>人<rt>ひと</rt></ruby>・<ruby>後輩<rt>こうはい</rt></ruby>）",
+    "notes_ja": "<ruby>動詞<rt>どうし</rt></ruby>のて<ruby>形<rt>かたち</rt></ruby>に「いただけませんか」「もらえませんか」「くれませんか」を<ruby>付<rt>つ</rt></ruby>けて、<ruby>相手<rt>あいて</rt></ruby>に<ruby>何<rt>なん</rt></ruby>かをお<ruby>願<rt>ねが</rt></ruby>いする<ruby>依頼<rt>いらい</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>を<ruby>作<rt>つく</rt></ruby>ります。いずれも<ruby>可能<rt>かのう</rt></ruby><ruby>形<rt>けい</rt></ruby>の<ruby>否定<rt>ひてい</rt></ruby><ruby>疑問<rt>ぎもん</rt></ruby>（「〜していただくことはできませんか？」）の<ruby>形<rt>かたち</rt></ruby>をとることで、<ruby>相手<rt>あいて</rt></ruby>が<ruby>断<rt>ことわ</rt></ruby>る<ruby>余地<rt>よち</rt></ruby>を<ruby>残<rt>のこ</rt></ruby>した<ruby>柔<rt>やわ</rt></ruby>らかいお<ruby>願<rt>ねが</rt></ruby>いになります。<ruby>相手<rt>あいて</rt></ruby>との<ruby>関係<rt>かんけい</rt></ruby><ruby>性<rt>せい</rt></ruby>に<ruby>応<rt>おう</rt></ruby>じて<ruby>丁寧<rt>ていねい</rt></ruby>さの<ruby>段階<rt>だんかい</rt></ruby>を<ruby>正<rt>まさ</rt></ruby>しく<ruby>選<rt>えら</rt></ruby>ぶことが、N4<ruby>以上<rt>いじょう</rt></ruby>の<ruby>自然<rt>しぜん</rt></ruby>な<ruby>日本語<rt>にほんご</rt></ruby>ではとても<ruby>重要<rt>じゅうよう</rt></ruby>です。",
+    "notes_en": "Attach いただけませんか, もらえませんか, or くれませんか to a verb's te-form to make polite requests. Because they use negative potential questions ('Couldn't I receive the favor of ~?'), they leave room for the listener to decline and sound far softer than 〜てください. Choosing the right politeness tier for your relationship with the listener is essential at the N4 level and beyond.",
+    "nuance_ja": "「〜てください」は<ruby>指示<rt>しじ</rt></ruby>や<ruby>案内<rt>あんない</rt></ruby>の<ruby>響<rt>ひび</rt></ruby>きが<ruby>強<rt>つよ</rt></ruby>いのに<ruby>対<rt>たい</rt></ruby>し、「〜ていただけませんか／〜てくれませんか」は<ruby>相手<rt>あいて</rt></ruby>の<ruby>都合<rt>つごう</rt></ruby>を<ruby>気遣<rt>きづか</rt></ruby>う<ruby>丁寧<rt>ていねい</rt></ruby>な<ruby>依頼<rt>いらい</rt></ruby>です。<ruby>丁寧<rt>ていねい</rt></ruby><ruby>度<rt>ど</rt></ruby>の<ruby>階段<rt>かいだん</rt></ruby>は、<ruby>低<rt>ひく</rt></ruby>い<ruby>順<rt>じゅん</rt></ruby>に①<ruby>親<rt>した</rt></ruby>しい<ruby>友達<rt>ともだち</rt></ruby>への「〜てくれる？」、②<ruby>同僚<rt>どうりょう</rt></ruby>・<ruby>親<rt>した</rt></ruby>しい<ruby>人<rt>ひと</rt></ruby>への「〜てくれませんか」、③<ruby>知人<rt>ちじん</rt></ruby>・<ruby>少<rt>すこ</rt></ruby>し<ruby>丁寧<rt>ていねい</rt></ruby>な「〜てもらえませんか」、④<ruby>先生<rt>せんせい</rt></ruby>・<ruby>上司<rt>じょうし</rt></ruby>・<ruby>店員<rt>てんいん</rt></ruby>・<ruby>初対面<rt>しょたいめん</rt></ruby>への「〜ていただけませんか」、⑤さらに<ruby>丁重<rt>ていちょう</rt></ruby>なビジネス<ruby>表現<rt>ひょうげん</rt></ruby>「〜ていただけないでしょうか」となります。「いただく／もらう」は「<ruby>私<rt>わたし</rt></ruby>が<ruby>恩恵<rt>おんけい</rt></ruby>を<ruby>受<rt>う</rt></ruby>ける」<ruby>視点<rt>してん</rt></ruby>、「くれる」は「あなたが<ruby>私<rt>わたし</rt></ruby>にしてくれる」<ruby>視点<rt>してん</rt></ruby>で<ruby>成り立<rt>なりた</rt></ruby>っており、<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>には<ruby>必<rt>かなら</rt></ruby>ず「いただく」<ruby>側<rt>がわ</rt></ruby>を<ruby>使<rt>つか</rt></ruby>うのが<ruby>鉄則<rt>てっそく</rt></ruby>です。",
+    "nuance_en": "While 〜てください can sound like an instruction, 〜ていただけませんか and 〜てくれませんか respectfully check the listener's availability. The politeness ladder rises as follows: (1) 〜てくれる？ (close friends), (2) 〜てくれませんか (friendly peers/juniors), (3) 〜てもらえませんか (polite acquaintances/coworkers), (4) 〜ていただけませんか (teachers, bosses, strangers, staff), and (5) 〜ていただけないでしょうか (very formal business). Because いただく/もらう frames the favor from the receiver's humble perspective, always choose いただけませんか with superiors.",
+    "trap_ja": "よくある<ruby>誤用<rt>ごよう</rt></ruby>は3つあります。<ruby>第<rt>だい</rt></ruby>1に、<ruby>授受<rt>じゅじゅ</rt></ruby>の<ruby>向<rt>む</rt></ruby>きを<ruby>間違<rt>まちが</rt></ruby>えて「<ruby>手伝<rt>てつだ</rt></ruby>ってあげませんか」と<ruby>言<rt>い</rt></ruby>ってしまうミスです。「あげる」は<ruby>自分<rt>じぶん</rt></ruby>が<ruby>相手<rt>あいて</rt></ruby>にする<ruby>方向<rt>ほうこう</rt></ruby>なので<ruby>依頼<rt>いらい</rt></ruby>には<ruby>使<rt>つか</rt></ruby>えません。<ruby>第<rt>だい</rt></ruby>2に、<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>に「<ruby>教<rt>おし</rt></ruby>えてくれませんか」と「くれる」を<ruby>使<rt>つか</rt></ruby>ってしまうミスです。<ruby>上司<rt>じょうし</rt></ruby>や<ruby>先生<rt>せんせい</rt></ruby>には<ruby>必<rt>かなら</rt></ruby>ず「<ruby>教<rt>おし</rt></ruby>えていただけませんか」にします。<ruby>第<rt>だい</rt></ruby>3に、<ruby>可能<rt>かのう</rt></ruby><ruby>形<rt>けい</rt></ruby>にし<ruby>忘<rt>わす</rt></ruby>れて「〜ていただきませんか」と<ruby>言<rt>い</rt></ruby>うミスにも<ruby>注意<rt>ちゅうい</rt></ruby>しましょう。",
+    "trap_en": "Watch out for three common traps. First, never mix up the direction of giving with 〜てあげませんか—あげる means 'I do for you', not 'you do for me'. Second, do not use 〜てくれませんか with a boss, professor, or customer; always upgrade to 〜ていただけませんか. Third, be careful not to drop the potential form: 〜ていただきませんか is incorrect—it must be potential いただけませんか.",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「あげる」は<ruby>自分<rt>じぶん</rt></ruby>が<ruby>相手<rt>あいて</rt></ruby>にする<ruby>方向<rt>ほうこう</rt></ruby>なので、<ruby>相手<rt>あいて</rt></ruby>へのお<ruby>願<rt>ねが</rt></ruby>いには<ruby>使<rt>つか</rt></ruby>えない",
+        "reason_en": "あげる means doing something for someone else and cannot be used to ask a favor.",
+        "sentence": "すみません、ここで<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>撮<rt>と</rt></ruby>ってあげませんか。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "<ruby>先生<rt>せんせい</rt></ruby>や<ruby>上司<rt>じょうし</rt></ruby>など<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>に「〜てくれませんか」はカジュアルすぎて<ruby>失礼<rt>しつれい</rt></ruby>にあたる",
+        "reason_en": "〜てくれませんか is too casual for a teacher or superior; use 〜ていただけませんか.",
+        "sentence": "<ruby>先生<rt>せんせい</rt></ruby>、この<ruby>漢字<rt>かんじ</rt></ruby>の<ruby>使い方<rt>つかいかた</rt></ruby>を<ruby>説明<rt>せつめい</rt></ruby>してくれませんか。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "<ruby>目上<rt>めうえ</rt></ruby>の<ruby>相手<rt>あいて</rt></ruby>や<ruby>初対面<rt>しょたいめん</rt></ruby>に<ruby>対<rt>たい</rt></ruby>して<ruby>最<rt>もっと</rt></ruby>も<ruby>自然<rt>しぜん</rt></ruby>で<ruby>丁寧<rt>ていねい</rt></ruby>な<ruby>依頼<rt>いらい</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>「〜ていただけませんか」",
+        "reason_en": "Natural, respectful polite request using 〜ていただけませんか.",
+        "sentence": "すみません、はるみの<ruby>駅<rt>えき</rt></ruby>への<ruby>行<rt>い</rt></ruby>き<ruby>方<rt>かた</rt></ruby>を<ruby>教<rt>おし</rt></ruby>えていただけませんか。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "〜ていただけませんか",
+        "form_en": "Could you kindly ~? (very polite)",
+        "badge": "目上・初対面・敬語",
+        "badge_type": "good",
+        "nuance_ja": "<ruby>先生<rt>せんせい</rt></ruby>・<ruby>上司<rt>じょうし</rt></ruby>・お<ruby>客様<rt>きゃくさま</rt></ruby>・<ruby>知<rt>し</rt></ruby>らない<ruby>人<rt>ひと</rt></ruby>に<ruby>安心<rt>あんしん</rt></ruby>して<ruby>使<rt>つか</rt></ruby>える<ruby>高<rt>たか</rt></ruby>い<ruby>丁寧<rt>ていねい</rt></ruby><ruby>度<rt>ど</rt></ruby>の<ruby>依頼<rt>いらい</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>。",
+        "nuance_en": "High-politeness request safe for teachers, superiors, customers, and strangers.",
+        "example": "お<ruby>忙<rt>いそが</rt></ruby>しいところ<ruby>恐れ入<rt>おそれい</rt></ruby>りますが、この<ruby>書類<rt>しょるい</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>していただけませんか。"
+      },
+      {
+        "form": "〜てくれませんか",
+        "form_en": "Could you ~ for me? (polite-friendly)",
+        "badge": "同僚・親しい人向け",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>同僚<rt>どうりょう</rt></ruby>や<ruby>親<rt>した</rt></ruby>しい<ruby>知人<rt>ちじん</rt></ruby>・<ruby>後輩<rt>こうはい</rt></ruby>に<ruby>頼<rt>たの</rt></ruby>むときに<ruby>自然<rt>しぜん</rt></ruby>。<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>に<ruby>使<rt>つか</rt></ruby>うと<ruby>少<rt>すこ</rt></ruby>しぞんざいに<ruby>聞<rt>き</rt></ruby>こえる。",
+        "nuance_en": "Natural with coworkers, acquaintances, and juniors; sounds slightly blunt to superiors.",
+        "example": "ちょっと<ruby>重<rt>おも</rt></ruby>いから、この<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>運<rt>はこ</rt></ruby>んでくれませんか。"
+      },
+      {
+        "form": "〜てください",
+        "form_en": "Please do ~ (direct instruction)",
+        "badge": "指示・案内寄り",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>丁寧<rt>ていねい</rt></ruby>な<ruby>命令<rt>めいれい</rt></ruby>・<ruby>案内<rt>あんない</rt></ruby>として<ruby>使<rt>つか</rt></ruby>われる。<ruby>頼<rt>たの</rt></ruby>みごとをするときは「〜ていただけませんか」の<ruby>方<rt>ほう</rt></ruby>がずっと<ruby>柔<rt>やわ</rt></ruby>らかい。",
+        "nuance_en": "Often feels like a polite instruction or direction; 〜ていただけませんか is much softer for favors.",
+        "example": "こちらにお<ruby>名前<rt>なまえ</rt></ruby>と<ruby>電話<rt>でんわ</rt></ruby><ruby>番号<rt>ばんごう</rt></ruby>をご<ruby>記入<rt>きにゅう</rt></ruby>ください。"
+      }
+    ]
+  },
+  "81": {
+    "formula": "<ruby>動詞<rt>どうし</rt></ruby>た<ruby>形<rt>かたち</rt></ruby> ＋<strong>らどうですか</strong>（<ruby>丁寧<rt>ていねい</rt></ruby>な<ruby>提案<rt>ていあん</rt></ruby>・<ruby>助言<rt>じょげん</rt></ruby>）<br><ruby>動詞<rt>どうし</rt></ruby>た<ruby>形<rt>かたち</rt></ruby> ＋<strong>らどう？</strong>（<ruby>親<rt>した</rt></ruby>しい<ruby>間柄<rt>あいだがら</rt></ruby>）<br><small>※より<ruby>柔<rt>やわ</rt></ruby>らかく<ruby>勧<rt>すす</rt></ruby>めるときは「〜てみたらどうですか」「〜たらどうでしょうか」を<ruby>使<rt>つか</rt></ruby>う。</small>",
+    "notes_ja": "<ruby>動詞<rt>どうし</rt></ruby>のた<ruby>形<rt>かたち</rt></ruby>に「らどうですか」を<ruby>付<rt>つ</rt></ruby>けて、<ruby>困<rt>こま</rt></ruby>っている<ruby>相手<rt>あいて</rt></ruby>や<ruby>迷<rt>まよ</rt></ruby>っている<ruby>相手<rt>あいて</rt></ruby>に「〜してみたらどうですか？」「〜するのはどう？」とアイデアやアドバイスを<ruby>提案<rt>ていあん</rt></ruby>します。<ruby>最終<rt>さいしゅう</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>判断<rt>はんだん</rt></ruby>は<ruby>相手<rt>あいて</rt></ruby>に<ruby>委<rt>ゆだ</rt></ruby>ねる<ruby>形<rt>かたち</rt></ruby>なので、「〜たほうがいいですよ」よりも<ruby>少<rt>すこ</rt></ruby>し<ruby>軽<rt>かる</rt></ruby>い<ruby>提案<rt>ていあん</rt></ruby>になります。<ruby>親<rt>した</rt></ruby>しい<ruby>相手<rt>あいて</rt></ruby>には「〜たらどう？」、より<ruby>丁寧<rt>ていねい</rt></ruby>で<ruby>控<rt>ひか</rt></ruby>えめに<ruby>言<rt>い</rt></ruby>いたいときは「〜てみたらどうでしょうか」を<ruby>使<rt>つか</rt></ruby>います。",
+    "notes_en": "Attach らどうですか to a verb's ta-form to offer a suggestion or piece of advice ('Why don't you ~? / How about trying ~?') to someone who is unsure or facing a problem. Because it leaves the final decision to the listener, it feels lighter than 〜たほうがいいですよ. Use 〜たらどう？ with close friends, and soften it with 〜てみたらどうでしょうか when being extra polite.",
+    "nuance_ja": "「〜たらどうですか」のコアは、「<ruby>一<rt>ひと</rt></ruby>つの<ruby>解決<rt>かいけつ</rt></ruby><ruby>策<rt>さく</rt></ruby>や<ruby>選択肢<rt>せんたくし</rt></ruby>を<ruby>相手<rt>あいて</rt></ruby>に<ruby>提案<rt>ていあん</rt></ruby>する」という<ruby>姿勢<rt>しせい</rt></ruby>です。たとえば、<ruby>友達<rt>ともだち</rt></ruby>が「<ruby>最近<rt>さいきん</rt></ruby>よく<ruby>眠<rt>ねむ</rt></ruby>れなくて…」と<ruby>悩<rt>なや</rt></ruby>んでいるときに「<ruby>寝<rt>ね</rt></ruby>る<ruby>前<rt>まえ</rt></ruby>に<ruby>温<rt>あたた</rt></ruby>かいお<ruby>茶<rt>ちゃ</rt></ruby>を<ruby>飲<rt>の</rt></ruby>んだらどうですか」と<ruby>勧<rt>すす</rt></ruby>めたり、<ruby>旅行<rt>りょこう</rt></ruby><ruby>先<rt>さき</rt></ruby>を<ruby>迷<rt>まよ</rt></ruby>っている<ruby>同僚<rt>どうりょう</rt></ruby>に「ことほ<ruby>旅館<rt>りょかん</rt></ruby>に<ruby>泊<rt>と</rt></ruby>まってみたらどうですか」と<ruby>提案<rt>ていあん</rt></ruby>したりする<ruby>場面<rt>ばめん</rt></ruby>で<ruby>大変<rt>たいへん</rt></ruby>よく<ruby>使<rt>つか</rt></ruby>われます。ただし、<ruby>言い方<rt>いいかた</rt></ruby>によっては「なぜそうしないの？」という<ruby>少<rt>すこ</rt></ruby>し<ruby>上<rt>うえ</rt></ruby>から<ruby>目線<rt>めせん</rt></ruby>の<ruby>響<rt>ひび</rt></ruby>きになることもあるため、<ruby>上司<rt>じょうし</rt></ruby>・<ruby>先生<rt>せんせい</rt></ruby>・お<ruby>客様<rt>きゃくさま</rt></ruby>など<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>に<ruby>使<rt>つか</rt></ruby>うのは<ruby>避<rt>さ</rt></ruby>け、<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>には「〜てみてはいかがでしょうか」「〜なさってはいかがですか」などの<ruby>敬語<rt>けいご</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>を<ruby>使<rt>つか</rt></ruby>うと<ruby>安心<rt>あんしん</rt></ruby>です。",
+    "nuance_en": "The core nuance of 〜たらどうですか is offering a helpful option or solution for the listener to consider—such as suggesting warm tea before bed to a friend having trouble sleeping, or recommending Kotoho Ryokan to a coworker planning a trip. However, depending on tone, it can occasionally sound slightly directive ('Why don't you just...?'), so avoid using it bluntly toward superiors, teachers, or clients; instead, use softer honorific forms like 〜てみてはいかがでしょうか.",
+    "trap_ja": "よくある<ruby>間違<rt>まちが</rt></ruby>いは3<ruby>点<rt>てん</rt></ruby>あります。まず<ruby>接続<rt>せつぞく</rt></ruby>ミスで、「<ruby>行<rt>い</rt></ruby>くたらどうですか」「<ruby>行<rt>おこな</rt></ruby>ってらどうですか」ではなく<ruby>必<rt>かなら</rt></ruby>ずた<ruby>形<rt>かたち</rt></ruby>＋ら（「<ruby>行<rt>おこな</rt></ruby>ったらどうですか」）にします。<ruby>次<rt>つぎ</rt></ruby>に、<ruby>上司<rt>じょうし</rt></ruby>や<ruby>先生<rt>せんせい</rt></ruby>に<ruby>対<rt>たい</rt></ruby>して「もう<ruby>少<rt>すこ</rt></ruby>し<ruby>休<rt>やす</rt></ruby>んだらどうですか」と<ruby>直接<rt>ちょくせつ</rt></ruby><ruby>言<rt>い</rt></ruby>ってしまい、<ruby>失礼<rt>しつれい</rt></ruby>な<ruby>印象<rt>いんしょう</rt></ruby>を<ruby>与<rt>あた</rt></ruby>えるケースです。<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>には「<ruby>少<rt>すこ</rt></ruby>しお<ruby>休<rt>やす</rt></ruby>みになってはいかがでしょうか」と<ruby>言い換<rt>いいか</rt></ruby>えます。<ruby>最後<rt>さいご</rt></ruby>に、<ruby>自分<rt>じぶん</rt></ruby>がアドバイスを<ruby>求<rt>もと</rt></ruby>める「〜たらいいですか」と<ruby>混同<rt>こんどう</rt></ruby>しないよう<ruby>注意<rt>ちゅうい</rt></ruby>しましょう。",
+    "trap_en": "Avoid three key pitfalls. First, check the conjugation: always use ta-form + ら (行ったらどうですか), never dictionary form (行くたら) or te-form (行ってら). Second, do not use it directly with a boss or teacher, as it can sound like lecturing; use 〜てみてはいかがでしょうか instead. Third, do not confuse 〜たらどうですか (giving advice to someone) with 〜たらいいですか (asking advice for yourself).",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "<ruby>辞書<rt>じしょ</rt></ruby><ruby>形<rt>けい</rt></ruby>に「たら」は<ruby>接続<rt>せつぞく</rt></ruby>できない。<ruby>必<rt>かなら</rt></ruby>ず「た<ruby>形<rt>かたち</rt></ruby>＋ら（<ruby>相談<rt>そうだん</rt></ruby>したら）」にする",
+        "reason_en": "たら cannot follow the dictionary form; always use ta-form + ら (相談したら).",
+        "sentence": "わからないことは、<ruby>林<rt>はやし</rt></ruby><ruby>先生<rt>せんせい</rt></ruby>に<ruby>相談<rt>そうだん</rt></ruby>するたらどうですか。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "<ruby>自分<rt>じぶん</rt></ruby>が<ruby>相手<rt>あいて</rt></ruby>に<ruby>助言<rt>じょげん</rt></ruby>を<ruby>求<rt>もと</rt></ruby>めるときは「〜たらどうですか」ではなく「〜たらいいですか」を<ruby>使<rt>つか</rt></ruby>う",
+        "reason_en": "When asking for advice for yourself, use 〜たらいいですか, not 〜たらどうですか.",
+        "sentence": "はるみの<ruby>駅<rt>えき</rt></ruby>へ<ruby>行<rt>い</rt></ruby>くには、<ruby>何<rt>なん</rt></ruby><ruby>番<rt>ばん</rt></ruby>のバスに<ruby>乗<rt>の</rt></ruby>ったらどうですか。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "<ruby>迷<rt>まよ</rt></ruby>っている<ruby>相手<rt>あいて</rt></ruby>に「〜てみたらどうですか」と<ruby>柔<rt>やわ</rt></ruby>らかく<ruby>提案<rt>ていあん</rt></ruby>する<ruby>自然<rt>しぜん</rt></ruby>な<ruby>助言<rt>じょげん</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>",
+        "reason_en": "Warm, natural suggestion using 〜てみたらどうですか.",
+        "sentence": "のどが<ruby>痛<rt>いた</rt></ruby>いなら、<ruby>早<rt>はや</rt></ruby>めにはるみの<ruby>病院<rt>びょういん</rt></ruby>へ<ruby>行<rt>い</rt></ruby>って<ruby>診<rt>み</rt></ruby>てもらったらどうですか。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "〜たらどうですか",
+        "form_en": "Why don't you ~? (suggestion)",
+        "badge": "軽い提案・アイデア",
+        "badge_type": "good",
+        "nuance_ja": "<ruby>相手<rt>あいて</rt></ruby>への<ruby>具体<rt>ぐたい</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>選択肢<rt>せんたくし</rt></ruby>・アイデアを<ruby>軽<rt>かる</rt></ruby>く<ruby>提案<rt>ていあん</rt></ruby>する。<ruby>同僚<rt>どうりょう</rt></ruby>・<ruby>友人<rt>ゆうじん</rt></ruby>・<ruby>後輩<rt>こうはい</rt></ruby><ruby>向<rt>む</rt></ruby>きで、<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>には<ruby>避<rt>さ</rt></ruby>ける。",
+        "nuance_en": "Offers a light, practical suggestion or option. Best for peers, friends, and juniors; avoid toward superiors.",
+        "example": "せっかくの<ruby>連休<rt>れんきゅう</rt></ruby>なんだから、<ruby>少<rt>すこ</rt></ruby>し<ruby>遠<rt>とお</rt></ruby>くへ<ruby>旅行<rt>りょこう</rt></ruby>に<ruby>行<rt>い</rt></ruby>ったらどうですか。"
+      },
+      {
+        "form": "〜たほうがいいですよ",
+        "form_en": "You had better ~ (stronger advice)",
+        "badge": "強めの忠告・助言",
+        "badge_type": "neutral",
+        "nuance_ja": "「そうする<ruby>方<rt>ほう</rt></ruby>が<ruby>明<rt>あき</rt></ruby>らかに<ruby>望<rt>のぞ</rt></ruby>ましい・しないと<ruby>困<rt>こま</rt></ruby>る」という<ruby>強<rt>つよ</rt></ruby>めのアドバイス。<ruby>相手<rt>あいて</rt></ruby>への<ruby>影響<rt>えいきょう</rt></ruby>が<ruby>大<rt>おお</rt></ruby>きいときに<ruby>使<rt>つか</rt></ruby>う。",
+        "nuance_en": "Stronger advice implying one choice is clearly better or necessary to avoid trouble.",
+        "example": "<ruby>雨<rt>あめ</rt></ruby>が<ruby>強<rt>つよ</rt></ruby>くなってきたから、<ruby>今日<rt>きょう</rt></ruby>は<ruby>早<rt>はや</rt></ruby>めに<ruby>帰<rt>かえ</rt></ruby>ったほうがいいですよ。"
+      },
+      {
+        "form": "〜たらいいですか",
+        "form_en": "What should I ~? (seeking advice)",
+        "badge": "自分からの相談専用",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>相手<rt>あいて</rt></ruby>からアドバイスや<ruby>指示<rt>しじ</rt></ruby>を<ruby>仰<rt>あお</rt></ruby>ぐ<ruby>表現<rt>ひょうげん</rt></ruby>。<ruby>助言<rt>じょげん</rt></ruby>を<ruby>与<rt>あた</rt></ruby>える「〜たらどうですか」とは<ruby>向<rt>む</rt></ruby>きが<ruby>逆<rt>ぎゃく</rt></ruby>。",
+        "nuance_en": "Used to ask someone else for advice or instructions—the opposite direction from 〜たらどうですか.",
+        "example": "<ruby>日本語<rt>にほんご</rt></ruby>のリスニング<ruby>力<rt>りょく</rt></ruby>を<ruby>伸<rt>の</rt></ruby>ばすには、<ruby>毎日<rt>まいにち</rt></ruby><ruby>何<rt>なに</rt></ruby>をしたらいいですか。"
+      }
+    ]
+  },
+  "82": {
+    "formula": "<ruby>疑問<rt>ぎもん</rt></ruby><ruby>詞<rt>ことば</rt></ruby>（どう・<ruby>何<rt>なに</rt></ruby>・どこ・いつ<ruby>等<rt>とう</rt></ruby>）＋ <ruby>動詞<rt>どうし</rt></ruby>た<ruby>形<rt>かたち</rt></ruby> ＋<strong>らいいですか</strong><br><ruby>疑問<rt>ぎもん</rt></ruby><ruby>詞<rt>ことば</rt></ruby> ＋ <ruby>動詞<rt>どうし</rt></ruby>ば<ruby>形<rt>かたち</rt></ruby> ＋<strong>いいですか</strong><br><small>※さらに<ruby>丁寧<rt>ていねい</rt></ruby>な<ruby>相談<rt>そうだん</rt></ruby>：<strong>〜たらいいでしょうか</strong> ／ <strong>〜ばよろしいでしょうか</strong></small>",
+    "notes_ja": "「どうしたらいいですか」「<ruby>何<rt>なに</rt></ruby>を<ruby>買<rt>か</rt></ruby>えばいいですか」のように、<ruby>疑問<rt>ぎもん</rt></ruby><ruby>詞<rt>ことば</rt></ruby>と<ruby>組み合<rt>くみあ</rt></ruby>わせて「どうすべきか」「どれを<ruby>選<rt>えら</rt></ruby>ぶのがよいか」を<ruby>相手<rt>あいて</rt></ruby>に<ruby>相談<rt>そうだん</rt></ruby>したり、<ruby>指示<rt>しじ</rt></ruby>やおすすめを<ruby>尋<rt>たず</rt></ruby>ねたりする<ruby>表現<rt>ひょうげん</rt></ruby>です。<ruby>選択<rt>せんたく</rt></ruby>を<ruby>迷<rt>まよ</rt></ruby>うときは「AとBと、どちらにしたらいいですか」のように<ruby>使<rt>つか</rt></ruby>います。「〜たらいいですか」は<ruby>会話<rt>かいわ</rt></ruby>で<ruby>最<rt>もっと</rt></ruby>も<ruby>自然<rt>しぜん</rt></ruby>で、「〜ばいいですか」は<ruby>少<rt>すこ</rt></ruby>しすっきりした・<ruby>改<rt>あらた</rt></ruby>まった<ruby>響<rt>ひび</rt></ruby>きになります。",
+    "notes_en": "Combine a question word (どう, 何, どこ, いつ, どれ, etc.) with verb ta-form + らいいですか or verb ba-form + いいですか to ask for advice, instructions, or recommendations ('What should I do? / Where should I go?'). When choosing between options, use どちらにしたらいいですか. 〜たらいいですか is very natural in everyday speech, while 〜ばいいですか sounds slightly more concise or formal.",
+    "nuance_ja": "「〜たらいいですか／〜ばいいですか」は、<ruby>相手<rt>あいて</rt></ruby>に<ruby>判断<rt>はんだん</rt></ruby>や<ruby>知恵<rt>ちえ</rt></ruby>を<ruby>借<rt>か</rt></ruby>りるときの<ruby>柔<rt>やわ</rt></ruby>らかく<ruby>礼儀<rt>れいぎ</rt></ruby><ruby>正<rt>ただ</rt></ruby>しい<ruby>相談<rt>そうだん</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>です。<ruby>道<rt>みち</rt></ruby>に<ruby>迷<rt>まよ</rt></ruby>ったときの「はるみの<ruby>駅<rt>えき</rt></ruby>へはどう<ruby>行<rt>い</rt></ruby>ったらいいですか」、<ruby>職場<rt>しょくば</rt></ruby>での「この<ruby>書類<rt>しょるい</rt></ruby>はどこに<ruby>置<rt>お</rt></ruby>けばいいですか」、<ruby>買い物<rt>かいもの</rt></ruby>や<ruby>旅行<rt>りょこう</rt></ruby>での「お<ruby>土産<rt>みやげ</rt></ruby>は<ruby>何<rt>なに</rt></ruby>を<ruby>買<rt>か</rt></ruby>ったらいいでしょうか」など、<ruby>日常<rt>にちじょう</rt></ruby>・<ruby>学校<rt>がっこう</rt></ruby>・<ruby>仕事<rt>しごと</rt></ruby>のあらゆる<ruby>場面<rt>ばめん</rt></ruby>で<ruby>活躍<rt>かつやく</rt></ruby>します。さらに<ruby>相手<rt>あいて</rt></ruby>が<ruby>先生<rt>せんせい</rt></ruby>・<ruby>上司<rt>じょうし</rt></ruby>・<ruby>店員<rt>てんいん</rt></ruby>・<ruby>初対面<rt>しょたいめん</rt></ruby>の<ruby>場合<rt>ばあい</rt></ruby>は、<ruby>文末<rt>ぶんまつ</rt></ruby>を「〜でしょうか」「〜よろしいでしょうか」にするとグッと<ruby>丁寧<rt>ていねい</rt></ruby>で<ruby>好<rt>こう</rt></ruby><ruby>印象<rt>いんしょう</rt></ruby>になります。「〜なければなりませんか（<ruby>義務<rt>ぎむ</rt></ruby>）」と<ruby>違<rt>ちが</rt></ruby>い、あくまで「いちばん<ruby>良<rt>よ</rt></ruby>い<ruby>方法<rt>ほうほう</rt></ruby>・おすすめ」を<ruby>聞<rt>き</rt></ruby>くニュアンスです。",
+    "nuance_en": "〜たらいいですか and 〜ばいいですか are polite, approachable ways to borrow someone's advice, expertise, or directions—whether asking how to get to Harumino Station, where to put documents at work, or what souvenir to buy. Ending with でしょうか or よろしいでしょうか raises the politeness nicely for bosses, teachers, staff, and strangers. Unlike 〜なければなりませんか (strict obligation), this pattern seeks the best or most recommended course of action.",
+    "trap_ja": "<ruby>最<rt>もっと</rt></ruby>も<ruby>多<rt>おお</rt></ruby>いミスは、<ruby>助言<rt>じょげん</rt></ruby>を<ruby>与<rt>あた</rt></ruby>える「〜たらどうですか」と<ruby>混同<rt>こんどう</rt></ruby>して「どう<ruby>行<rt>い</rt></ruby>ったらどうですか」と<ruby>言<rt>い</rt></ruby>ってしまうことです。<ruby>自分<rt>じぶん</rt></ruby>が<ruby>聞<rt>き</rt></ruby>くときは<ruby>必<rt>かなら</rt></ruby>ず「〜たらいいですか／〜ばいいですか」を<ruby>使<rt>つか</rt></ruby>います。また、「ば<ruby>形<rt>がた</rt></ruby>」の<ruby>活用<rt>かつよう</rt></ruby>ミス（<ruby>例<rt>れい</rt></ruby>：「<ruby>買<rt>か</rt></ruby>うばいい」➔ <ruby>正<rt>ただ</rt></ruby>しくは「<ruby>買<rt>か</rt></ruby>えばいい」、「するばいい」➔ <ruby>正<rt>ただ</rt></ruby>しくは「すればいい」）も<ruby>多<rt>おお</rt></ruby>いため<ruby>要注意<rt>ようちゅうい</rt></ruby>です。さらに、<ruby>単<rt>たん</rt></ruby>におすすめを<ruby>聞<rt>き</rt></ruby>きたい<ruby>場面<rt>ばめん</rt></ruby>で「<ruby>食<rt>た</rt></ruby>べなければなりませんか」と<ruby>義務<rt>ぎむ</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>を<ruby>使<rt>つか</rt></ruby>うと<ruby>不自然<rt>ふしぜん</rt></ruby>に<ruby>硬<rt>かた</rt></ruby>くなります。",
+    "trap_en": "The most common error is confusing this with 〜たらどうですか and saying どう行ったらどうですか—when asking for advice yourself, always use 〜たらいいですか or 〜ばいいですか. Also watch ba-form conjugations: 買う becomes 買えば (not 買うば) and する becomes すれば (not するば). Finally, avoid using 〜なければなりませんか when simply asking for a recommendation, as it makes a casual question sound like a rigid rule.",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「〜たらどうですか」は<ruby>相手<rt>あいて</rt></ruby>に<ruby>助言<rt>じょげん</rt></ruby>する<ruby>表現<rt>ひょうげん</rt></ruby>。<ruby>自分<rt>じぶん</rt></ruby>が<ruby>相談<rt>そうだん</rt></ruby>するときは「〜たらいいですか」を<ruby>使<rt>つか</rt></ruby>う",
+        "reason_en": "〜たらどうですか is for giving advice; use 〜たらいいですか when asking for advice.",
+        "sentence": "すみません、この<ruby>切符<rt>きっぷ</rt></ruby>はどこで<ruby>買<rt>か</rt></ruby>ったらどうですか。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「<ruby>書<rt>か</rt></ruby>く」のば<ruby>形<rt>がた</rt></ruby>は「<ruby>書<rt>か</rt></ruby>くば」ではなく「<ruby>書<rt>か</rt></ruby>けば」になる",
+        "reason_en": "The ba-form of 書く is 書けば, never 書くば.",
+        "sentence": "この<ruby>申込<rt>もうしこみ</rt></ruby><ruby>書<rt>しょ</rt></ruby>には、<ruby>何<rt>なに</rt></ruby>を<ruby>書<rt>か</rt></ruby>くばいいですか。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "<ruby>疑問<rt>ぎもん</rt></ruby><ruby>詞<rt>ことば</rt></ruby>「どう」＋「た<ruby>形<rt>かたち</rt></ruby>＋らいいでしょうか」で<ruby>丁寧<rt>ていねい</rt></ruby>に<ruby>指示<rt>しじ</rt></ruby>・<ruby>相談<rt>そうだん</rt></ruby>を<ruby>仰<rt>あお</rt></ruby>ぐ<ruby>完璧<rt>かんぺき</rt></ruby>な<ruby>文<rt>ぶん</rt></ruby>",
+        "reason_en": "Natural, polite request for advice using どう + ta-form + らいいでしょうか.",
+        "sentence": "パソコンの<ruby>調子<rt>ちょうし</rt></ruby>が<ruby>悪<rt>わる</rt></ruby>いのですが、どうしたらいいでしょうか。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "〜たらいいですか",
+        "form_en": "What should I ~? (conversational)",
+        "badge": "口語・親しみやすい",
+        "badge_type": "good",
+        "nuance_ja": "<ruby>日常<rt>にちじょう</rt></ruby><ruby>会話<rt>かいわ</rt></ruby>で<ruby>最<rt>もっと</rt></ruby>もよく<ruby>使<rt>つか</rt></ruby>われる<ruby>相談<rt>そうだん</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>。<ruby>疑問<rt>ぎもん</rt></ruby><ruby>詞<rt>ことば</rt></ruby>や<ruby>二者択一<rt>にしゃたくいつ</rt></ruby>と<ruby>相性<rt>あいしょう</rt></ruby>がよい。",
+        "nuance_en": "Most common conversational form for seeking advice or recommendations.",
+        "example": "ことほデパートへ<ruby>行<rt>い</rt></ruby>くには、どの<ruby>出口<rt>でぐち</rt></ruby>から<ruby>出<rt>で</rt></ruby>たらいいですか。"
+      },
+      {
+        "form": "〜ばいいですか",
+        "form_en": "How should I ~? (concise/formal)",
+        "badge": "すっきり・やや丁寧",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>意味<rt>いみ</rt></ruby>は「〜たらいいですか」とほぼ<ruby>同<rt>おな</rt></ruby>じだが、やや<ruby>簡潔<rt>かんけつ</rt></ruby>で<ruby>知的<rt>ちてき</rt></ruby>な<ruby>印象<rt>いんしょう</rt></ruby>。<ruby>職場<rt>しょくば</rt></ruby>での<ruby>確認<rt>かくにん</rt></ruby>にも<ruby>最適<rt>さいてき</rt></ruby>。",
+        "nuance_en": "Nearly identical in meaning to 〜たらいいですか, with a slightly crisper tone well suited to workplace instructions.",
+        "example": "この<ruby>会議<rt>かいぎ</rt></ruby><ruby>資料<rt>しりょう</rt></ruby>は、<ruby>何<rt>なん</rt></ruby><ruby>部<rt>ぶ</rt></ruby>コピーすればいいでしょうか。"
+      },
+      {
+        "form": "〜なければなりませんか",
+        "form_en": "Must I ~? (obligation)",
+        "badge": "規則・義務の確認",
+        "badge_type": "neutral",
+        "nuance_ja": "おすすめではなく、「ルール<ruby>上<rt>じょう</rt></ruby>どうしてもする<ruby>必要<rt>ひつよう</rt></ruby>があるか」という<ruby>義務<rt>ぎむ</rt></ruby>の<ruby>有無<rt>うむ</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>する<ruby>表現<rt>ひょうげん</rt></ruby>。",
+        "nuance_en": "Checks whether something is strictly mandatory by rule, rather than asking for advice.",
+        "example": "<ruby>図書館<rt>としょかん</rt></ruby>のカードを<ruby>作<rt>つく</rt></ruby>るとき、<ruby>身分<rt>みぶん</rt></ruby><ruby>証明<rt>しょうめい</rt></ruby><ruby>書<rt>しょ</rt></ruby>を<ruby>見<rt>み</rt></ruby>せなければなりませんか。"
+      }
+    ]
+  },
+  "83": {
+    "formula": "<ruby>動詞<rt>どうし</rt></ruby>て<ruby>形<rt>かたち</rt></ruby> ＋<strong>もかまわない／もかまいません</strong>（〜しても<ruby>問題<rt>もんだい</rt></ruby>ない）<br><ruby>動詞<rt>どうし</rt></ruby>ない<ruby>形<rt>かたち</rt></ruby>（〜なく）＋<strong>てもかまわない／てもかまいません</strong>（〜しなくても<ruby>問題<rt>もんだい</rt></ruby>ない）<br>い<ruby>形容詞<rt>けいようし</rt></ruby>（<strong>〜くても</strong>）／ な<ruby>形容詞<rt>けいようし</rt></ruby>・<ruby>名詞<rt>めいし</rt></ruby> ＋<strong>でもかまいません</strong>",
+    "notes_ja": "<ruby>動詞<rt>どうし</rt></ruby>や<ruby>形容詞<rt>けいようし</rt></ruby>の「〜ても／〜なくても／〜でも」に「かまわない（<ruby>丁寧<rt>ていねい</rt></ruby>：かまいません）」を<ruby>続<rt>つづ</rt></ruby>け、「〜しても<ruby>私<rt>わたし</rt></ruby>（こちら）は<ruby>全<rt>まった</rt></ruby>く<ruby>気<rt>き</rt></ruby>にしません・<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>ですよ」という<ruby>丁寧<rt>ていねい</rt></ruby>な<ruby>許可<rt>きょか</rt></ruby>や<ruby>容認<rt>ようにん</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>します。<ruby>否定<rt>ひてい</rt></ruby><ruby>形<rt>けい</rt></ruby>の「〜なくてもかまいません」は「〜しなくても<ruby>問題<rt>もんだい</rt></ruby>ありません（<ruby>無理<rt>むり</rt></ruby>にしなくてよい）」という<ruby>意味<rt>いみ</rt></ruby>になります。<ruby>疑問<rt>ぎもん</rt></ruby><ruby>形<rt>がた</rt></ruby>「〜てもかまいませんか」で<ruby>相手<rt>あいて</rt></ruby>に<ruby>丁寧<rt>ていねい</rt></ruby>な<ruby>許可<rt>きょか</rt></ruby>を<ruby>求<rt>もと</rt></ruby>めることもできます。",
+    "notes_en": "Attach かまわない (polite: かまいません) after ても, なくても, or でも to give polite permission or show no objection ('I don't mind if ~ / It is completely fine even if ~'). The negative pattern 〜なくてもかまいません means 'it's fine even if you don't ~' (no obligation). You can also ask polite permission with 〜てもかまいませんか ('Would you mind if I ~?').",
+    "nuance_ja": "「かまう」には「<ruby>気<rt>き</rt></ruby>にする・<ruby>問題<rt>もんだい</rt></ruby>にする」という<ruby>意味<rt>いみ</rt></ruby>があるため、その<ruby>否定<rt>ひてい</rt></ruby><ruby>形<rt>けい</rt></ruby>「かまわない」は「<ruby>気<rt>き</rt></ruby>にしない＝どうぞご<ruby>自由<rt>じゆう</rt></ruby>に、<ruby>問題<rt>もんだい</rt></ruby>ありません」という<ruby>温<rt>あたた</rt></ruby>かい<ruby>許可<rt>きょか</rt></ruby>・<ruby>容認<rt>ようにん</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>します。「〜てもいいです」よりも<ruby>一<rt>いち</rt></ruby><ruby>段<rt>だん</rt></ruby><ruby>落ち着<rt>おちつ</rt></ruby>いていて<ruby>大人<rt>おとな</rt></ruby>っぽい<ruby>丁寧<rt>ていねい</rt></ruby>さがあり、<ruby>職場<rt>しょくば</rt></ruby>・<ruby>学校<rt>がっこう</rt></ruby>・<ruby>案内<rt>あんない</rt></ruby><ruby>文<rt>ぶん</rt></ruby>などで<ruby>相手<rt>あいて</rt></ruby>を<ruby>気遣<rt>きづか</rt></ruby>うときによく<ruby>使<rt>つか</rt></ruby>われます。たとえば「お<ruby>返事<rt>へんじ</rt></ruby>は<ruby>明日<rt>あした</rt></ruby>になってもかまいません」「お<ruby>名前<rt>なまえ</rt></ruby>は<ruby>書<rt>か</rt></ruby>かなくてもかまいません」のように、<ruby>相手<rt>あいて</rt></ruby>の<ruby>負担<rt>ふたん</rt></ruby>を<ruby>軽<rt>かる</rt></ruby>くして<ruby>安心<rt>あんしん</rt></ruby><ruby>感<rt>かん</rt></ruby>を<ruby>与<rt>あた</rt></ruby>える<ruby>効果<rt>こうか</rt></ruby>があります。また「コーヒーでもお<ruby>茶<rt>ちゃ</rt></ruby>でもかまいません」のように「どちらでも<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>です」と<ruby>譲<rt>ゆず</rt></ruby>る<ruby>場面<rt>ばめん</rt></ruby>でも<ruby>自然<rt>しぜん</rt></ruby>です。",
+    "nuance_en": "Because かまう means 'to mind / to object', its negative かまわない literally means 'I don't mind at all'—conveying gracious permission or acceptance. It feels calmer, more mature, and slightly more formal than 〜てもいいです, making it ideal at work, in schools, and in notices to put others at ease (e.g., 'It's fine even if you reply tomorrow' or 'You don't have to write your name'). It is also great for politely showing flexibility, as in 'Either coffee or tea is fine with me.'",
+    "trap_ja": "<ruby>学習<rt>がくしゅう</rt></ruby><ruby>者<rt>しゃ</rt></ruby>が<ruby>最<rt>もっと</rt></ruby>も<ruby>混乱<rt>こんらん</rt></ruby>しやすいのは、「かまわない／かまいません」が<ruby>否定<rt>ひてい</rt></ruby>の<ruby>形<rt>かたち</rt></ruby>をしているせいで、「〜てはいけません（<ruby>禁止<rt>きんし</rt></ruby>）」と<ruby>正反対<rt>せいはんたい</rt></ruby>の<ruby>意味<rt>いみ</rt></ruby>に<ruby>誤解<rt>ごかい</rt></ruby>してしまうことです。「ここに<ruby>座<rt>すわ</rt></ruby>ってもかまいません」は<ruby>禁止<rt>きんし</rt></ruby>ではなく「<ruby>座<rt>すわ</rt></ruby>って<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>ですよ」という<ruby>許可<rt>きょか</rt></ruby>です。また、<ruby>不要<rt>ふよう</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>すときに「<ruby>書<rt>か</rt></ruby>かないでかまいません」とする<ruby>誤用<rt>ごよう</rt></ruby>も<ruby>多<rt>おお</rt></ruby>く、<ruby>必<rt>かなら</rt></ruby>ず「<ruby>書<rt>か</rt></ruby>かなくてもかまいません」と「〜なくても」の<ruby>形<rt>かたち</rt></ruby>にする<ruby>必要<rt>ひつよう</rt></ruby>があります。",
+    "trap_en": "The biggest trap is misreading the negative ending かまわない / かまいません as a prohibition like 〜てはいけません! Remember: ここに座ってもかまいません means 'I don't mind if you sit here (it's fine)', NOT 'you must not sit here'. Also, never say 〜ないでかまいません for 'you don't have to'; always use 〜なくてもかまいません (e.g., 書かなくてもかまいません).",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「〜しなくてもよい」と<ruby>言<rt>い</rt></ruby>うときは「ないで」ではなく「なくても」を<ruby>使<rt>つか</rt></ruby>う",
+        "reason_en": "To say 'it's fine not to ~', use 〜なくてもかまいません, never 〜ないでかまいません.",
+        "sentence": "アンケートにお<ruby>名前<rt>なまえ</rt></ruby>を<ruby>書<rt>か</rt></ruby>かないでかまいません。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "<ruby>許可<rt>きょか</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>すときは<ruby>必<rt>かなら</rt></ruby>ず<ruby>否定<rt>ひてい</rt></ruby><ruby>形<rt>けい</rt></ruby>「かまいません」を<ruby>使<rt>つか</rt></ruby>う（<ruby>肯定<rt>こうてい</rt></ruby>の「かまいます」は<ruby>誤用<rt>ごよう</rt></ruby>）",
+        "reason_en": "Permission strictly requires negative かまいません ('I don't mind'), not affirmative かまいます.",
+        "sentence": "<ruby>今日<rt>きょう</rt></ruby>は<ruby>少<rt>すこ</rt></ruby>し<ruby>早<rt>はや</rt></ruby>く<ruby>帰<rt>かえ</rt></ruby>ってもかまいますよ。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "<ruby>相手<rt>あいて</rt></ruby>の<ruby>負担<rt>ふたん</rt></ruby>を<ruby>和<rt>やわ</rt></ruby>らげながら「〜しなくても<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>ですよ」と<ruby>丁寧<rt>ていねい</rt></ruby>に<ruby>伝<rt>つた</rt></ruby>える<ruby>自然<rt>しぜん</rt></ruby>な<ruby>表現<rt>ひょうげん</rt></ruby>",
+        "reason_en": "Warm, polite permission relieving pressure using 〜なくてもかまいません.",
+        "sentence": "<ruby>無理<rt>むり</rt></ruby>をせず、わかる<ruby>問題<rt>もんだい</rt></ruby>だけ<ruby>答<rt>こた</rt></ruby>えて、わからないところは<ruby>書<rt>か</rt></ruby>かなくてもかまいません。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "〜てもかまいません",
+        "form_en": "I don't mind if ~ (polite permission)",
+        "badge": "丁寧・大人っぽい許可",
+        "badge_type": "good",
+        "nuance_ja": "「こちらとしては<ruby>全<rt>まった</rt></ruby>く<ruby>問題<rt>もんだい</rt></ruby>ありません」という<ruby>落ち着<rt>おちつ</rt></ruby>いた<ruby>丁寧<rt>ていねい</rt></ruby>な<ruby>許可<rt>きょか</rt></ruby>・<ruby>容認<rt>ようにん</rt></ruby>。<ruby>相手<rt>あいて</rt></ruby>を<ruby>安心<rt>あんしん</rt></ruby>させる<ruby>響<rt>ひび</rt></ruby>き。",
+        "nuance_en": "Calm, polite permission conveying 'I have no problem with it at all', putting the listener at ease.",
+        "example": "メモを<ruby>取<rt>と</rt></ruby>りながらお<ruby>話<rt>はなし</rt></ruby>を<ruby>聞<rt>き</rt></ruby>いてもかまいませんか。"
+      },
+      {
+        "form": "〜てもいいです",
+        "form_en": "may ~ / it's okay to ~ (general)",
+        "badge": "基本的・日常的",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>最<rt>もっと</rt></ruby>も<ruby>一般<rt>いっぱん</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>許可<rt>きょか</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>。<ruby>親<rt>した</rt></ruby>しみやすく<ruby>幅広<rt>はばひろ</rt></ruby>いが、<ruby>少<rt>すこ</rt></ruby>し<ruby>上<rt>うえ</rt></ruby>から<ruby>許可<rt>きょか</rt></ruby>を<ruby>与<rt>あた</rt></ruby>える<ruby>響<rt>ひび</rt></ruby>きが<ruby>出<rt>で</rt></ruby>ることもある。",
+        "nuance_en": "Most basic permission pattern. Versatile, though occasionally sounds slightly like granting permission from above.",
+        "example": "テストが<ruby>終<rt>お</rt></ruby>わった<ruby>人<rt>ひと</rt></ruby>は、<ruby>静<rt>しず</rt></ruby>かに<ruby>教室<rt>きょうしつ</rt></ruby>を<ruby>出<rt>で</rt></ruby>てもいいですよ。"
+      },
+      {
+        "form": "〜てはいけません",
+        "form_en": "must not ~ (prohibition)",
+        "badge": "禁止（意味が正反対）",
+        "badge_type": "bad",
+        "nuance_ja": "<ruby>規則<rt>きそく</rt></ruby>やマナーによる<ruby>禁止<rt>きんし</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す。「かまいません」と<ruby>語尾<rt>ごび</rt></ruby>が<ruby>似<rt>に</rt></ruby>ているが<ruby>意味<rt>いみ</rt></ruby>は<ruby>完全<rt>かんぜん</rt></ruby>に<ruby>逆<rt>ぎゃく</rt></ruby>。",
+        "nuance_en": "Expresses prohibition ('must not'). Despite both ending in ません, the meaning is the exact opposite of かまいません.",
+        "example": "<ruby>展示<rt>てんじ</rt></ruby><ruby>室<rt>しつ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>では、フラッシュを<ruby>使<rt>つか</rt></ruby>って<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>撮<rt>と</rt></ruby>ってはいけません。"
+      }
+    ]
+  },
+  "84": {
+    "formula": "（<ruby>目下<rt>めした</rt></ruby>・<ruby>子<rt>こ</rt></ruby>ども・<ruby>動物<rt>どうぶつ</rt></ruby>・<ruby>植物<rt>しょくぶつ</rt></ruby>）に ＋ <ruby>動詞<rt>どうし</rt></ruby>て<ruby>形<rt>かたち</rt></ruby> ＋<strong>やる</strong><br><small>※<ruby>話し手<rt>はなして</rt></ruby><ruby>側<rt>がわ</rt></ruby>から<ruby>年下<rt>としした</rt></ruby>・ペット・<ruby>植物<rt>しょくぶつ</rt></ruby>へ<ruby>向<rt>む</rt></ruby>かう<ruby>恩恵<rt>おんけい</rt></ruby>の<ruby>行為<rt>こうい</rt></ruby>。<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>や<ruby>対等<rt>たいとう</rt></ruby>な<ruby>知人<rt>ちじん</rt></ruby>には<ruby>絶対<rt>ぜったい</rt></ruby>に<ruby>使<rt>つか</rt></ruby>わない。</small>",
+    "notes_ja": "<ruby>動詞<rt>どうし</rt></ruby>のて<ruby>形<rt>かたち</rt></ruby>に「やる」を<ruby>付<rt>つ</rt></ruby>けて、<ruby>自分<rt>じぶん</rt></ruby>より<ruby>明<rt>あき</rt></ruby>らかに<ruby>年下<rt>としした</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>（<ruby>弟<rt>おとうと</rt></ruby>・<ruby>妹<rt>いもうと</rt></ruby>・<ruby>子<rt>こ</rt></ruby>どもなど）や、ペット・<ruby>花<rt>はな</rt></ruby>・<ruby>木<rt>き</rt></ruby>などの<ruby>動植物<rt>どうしょくぶつ</rt></ruby>のために<ruby>何<rt>なん</rt></ruby>かをしてあげることを<ruby>表<rt>あらわ</rt></ruby>します。「<ruby>花<rt>はな</rt></ruby>に<ruby>水<rt>みず</rt></ruby>をまいてやる」「<ruby>弟<rt>おとうと</rt></ruby>の<ruby>自転車<rt>じてんしゃ</rt></ruby>を<ruby>直<rt>なお</rt></ruby>してやった」のように、<ruby>原則<rt>げんそく</rt></ruby>として<ruby>普通<rt>ふつう</rt></ruby><ruby>体<rt>たい</rt></ruby>（カジュアル）で<ruby>使<rt>つか</rt></ruby>います。<ruby>丁寧<rt>ていねい</rt></ruby><ruby>体<rt>たい</rt></ruby>で「〜てやります」と<ruby>言<rt>い</rt></ruby>うことはあまりなく、<ruby>丁寧<rt>ていねい</rt></ruby>に<ruby>話<rt>はな</rt></ruby>したい<ruby>場面<rt>ばめん</rt></ruby>では「〜てあげます」を<ruby>使<rt>つか</rt></ruby>います。",
+    "notes_en": "Attach やる to a verb's te-form to express doing something for someone clearly younger/junior (such as a younger sibling or child), a pet, or a plant (e.g., watering flowers, fixing a younger brother's bike). It is normally used in plain casual speech. When speaking politely, people rarely use 〜てやります and instead switch to 〜てあげます.",
+    "nuance_ja": "「〜てやる」は<ruby>授受<rt>じゅじゅ</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>「〜てあげる」のカジュアルで<ruby>下向<rt>したむ</rt></ruby>きの<ruby>表現<rt>ひょうげん</rt></ruby>です。<ruby>現代<rt>げんだい</rt></ruby>の<ruby>日本語<rt>にほんご</rt></ruby>では、<ruby>植物<rt>しょくぶつ</rt></ruby>や<ruby>動物<rt>どうぶつ</rt></ruby>に<ruby>対<rt>たい</rt></ruby>して「<ruby>犬<rt>いぬ</rt></ruby>を<ruby>散歩<rt>さんぽ</rt></ruby>に<ruby>連<rt>つ</rt></ruby>れて<ruby>行<rt>い</rt></ruby>ってやる」「<ruby>鉢植<rt>はちう</rt></ruby>えに<ruby>水<rt>みず</rt></ruby>をまいてやる」と<ruby>使<rt>つか</rt></ruby>うのはごく<ruby>自然<rt>しぜん</rt></ruby>で<ruby>中立<rt>ちゅうりつ</rt></ruby><ruby>的<rt>てき</rt></ruby>です（<ruby>最近<rt>さいきん</rt></ruby>は「〜てあげる」も<ruby>増<rt>ふ</rt></ruby>えています）。<ruby>一方<rt>いっぽう</rt></ruby>、<ruby>人<rt>ひと</rt></ruby>に<ruby>対<rt>たい</rt></ruby>して<ruby>使<rt>つか</rt></ruby>う<ruby>場合<rt>ばあい</rt></ruby>は、<ruby>親子<rt>おやこ</rt></ruby>や<ruby>兄弟<rt>きょうだい</rt></ruby>・ごく<ruby>親<rt>した</rt></ruby>しい<ruby>年下<rt>としした</rt></ruby>への<ruby>少<rt>すこ</rt></ruby>しぶっきらぼうで<ruby>親<rt>した</rt></ruby>しみのある<ruby>表現<rt>ひょうげん</rt></ruby>（やや<ruby>男性<rt>だんせい</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>響<rt>ひび</rt></ruby>き）になります。また<ruby>副次的<rt>ふくじてき</rt></ruby>な<ruby>用法<rt>ようほう</rt></ruby>として、「<ruby>次<rt>つぎ</rt></ruby>こそ<ruby>勝<rt>か</rt></ruby>ってやる！」のように「<ruby>強<rt>つよ</rt></ruby>い<ruby>決意<rt>けつい</rt></ruby>・<ruby>意気込<rt>いきご</rt></ruby>み」を<ruby>表<rt>あらわ</rt></ruby>すこともあります（この<ruby>場合<rt>ばあい</rt></ruby>は<ruby>相手<rt>あいて</rt></ruby>への<ruby>恩恵<rt>おんけい</rt></ruby>ではなく<ruby>自分<rt>じぶん</rt></ruby>への<ruby>気合<rt>きあ</rt></ruby>いです）。<ruby>人間<rt>にんげん</rt></ruby><ruby>関係<rt>かんけい</rt></ruby>の<ruby>上下<rt>じょうげ</rt></ruby>を<ruby>明確<rt>めいかく</rt></ruby>に<ruby>映<rt>うつ</rt></ruby>す<ruby>表現<rt>ひょうげん</rt></ruby>なので、<ruby>使<rt>つか</rt></ruby>う<ruby>相手<rt>あいて</rt></ruby>を<ruby>厳選<rt>げんせん</rt></ruby>しましょう。",
+    "nuance_en": "〜てやる is the downward, casual counterpart of 〜てあげる. Toward pets and plants (e.g., walking the dog or watering potted plants), it remains natural and neutral in modern Japanese (though 〜てあげる is also increasingly common). Toward people, it carries a rough, affectionate, slightly masculine tone reserved for one's own children or younger siblings. As a secondary usage, 〜てやる can also express fierce personal determination (e.g., 次こそ合格してやる！ 'I'll definitely pass next time!'). Because it clearly marks status hierarchy, choose your audience with care.",
+    "trap_ja": "<ruby>最<rt>もっと</rt></ruby>も<ruby>危険<rt>きけん</rt></ruby>な<ruby>誤用<rt>ごよう</rt></ruby>は、<ruby>先生<rt>せんせい</rt></ruby>・<ruby>上司<rt>じょうし</rt></ruby>・<ruby>先輩<rt>せんぱい</rt></ruby>・<ruby>同僚<rt>どうりょう</rt></ruby>・あまり<ruby>親<rt>した</rt></ruby>しくない<ruby>知人<rt>ちじん</rt></ruby>に<ruby>対<rt>たい</rt></ruby>して「〜てやる」を<ruby>使<rt>つか</rt></ruby>ってしまうことです。「<ruby>先生<rt>せんせい</rt></ruby>に<ruby>道案内<rt>みちあんない</rt></ruby>をしてやりました」と<ruby>言<rt>い</rt></ruby>うと<ruby>相手<rt>あいて</rt></ruby>をひどく<ruby>見下<rt>みくだ</rt></ruby>した<ruby>大変<rt>たいへん</rt></ruby><ruby>失礼<rt>しつれい</rt></ruby>な<ruby>表現<rt>ひょうげん</rt></ruby>になります。<ruby>対等<rt>たいとう</rt></ruby>な<ruby>友人<rt>ゆうじん</rt></ruby>や<ruby>知人<rt>ちじん</rt></ruby>には「〜てあげる」、<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>には「ご<ruby>案内<rt>あんない</rt></ruby>しました」などの<ruby>謙譲<rt>けんじょう</rt></ruby><ruby>語<rt>ご</rt></ruby>を<ruby>使<rt>つか</rt></ruby>いましょう。また、<ruby>相手<rt>あいて</rt></ruby>が<ruby>自分<rt>じぶん</rt></ruby>にしてくれたことに「〜てやる」を<ruby>使<rt>つか</rt></ruby>う<ruby>方向<rt>ほうこう</rt></ruby>ミス（<ruby>正<rt>まさ</rt></ruby>しくは「〜てくれる」）にも<ruby>注意<rt>ちゅうい</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>です。",
+    "trap_en": "The most dangerous pitfall is using 〜てやる toward a teacher, boss, senior, coworker, or acquaintance—saying 先生に道案内をしてやりました sounds shockingly condescending and rude. Use 〜てあげる for equals and humble forms (like ご案内しました) for superiors. Also never confuse the direction: when someone else does something FOR you, use 〜てくれる, never 〜てやる.",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "<ruby>目上<rt>めうえ</rt></ruby>の<ruby>先生<rt>せんせい</rt></ruby>に<ruby>対<rt>たい</rt></ruby>して「〜てやる」を<ruby>使<rt>つか</rt></ruby>うと<ruby>相手<rt>あいて</rt></ruby>を<ruby>見下<rt>みくだ</rt></ruby>す<ruby>極<rt>きわ</rt></ruby>めて<ruby>失礼<rt>しつれい</rt></ruby>な<ruby>表現<rt>ひょうげん</rt></ruby>になる",
+        "reason_en": "Using 〜てやる toward a teacher is extremely rude and condescending; use humble speech instead.",
+        "sentence": "<ruby>重<rt>おも</rt></ruby>い<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>持<rt>も</rt></ruby>っていた<ruby>林<rt>はやし</rt></ruby><ruby>先生<rt>せんせい</rt></ruby>を<ruby>手伝<rt>てつだ</rt></ruby>ってやりました。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "<ruby>他人<rt>たにん</rt></ruby>が<ruby>自分<rt>じぶん</rt></ruby>にしてくれたことには「やる」ではなく「くれる」を<ruby>使<rt>つか</rt></ruby>う",
+        "reason_en": "When someone else does something for you, use 〜てくれる, not 〜てやる.",
+        "sentence": "<ruby>友達<rt>ともだち</rt></ruby>の<ruby>翔<rt>しょう</rt></ruby>が、はるみの<ruby>駅<rt>えき</rt></ruby>まで<ruby>車<rt>くるま</rt></ruby>で<ruby>送<rt>おく</rt></ruby>ってやった。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "ペットや<ruby>植物<rt>しょくぶつ</rt></ruby>への<ruby>世話<rt>せわ</rt></ruby>を<ruby>自然<rt>しぜん</rt></ruby>なカジュアル<ruby>表現<rt>ひょうげん</rt></ruby>「〜てやる」で<ruby>表<rt>あらわ</rt></ruby>した<ruby>正<rt>ただ</rt></ruby>しい<ruby>文<rt>ぶん</rt></ruby>",
+        "reason_en": "Natural casual use of 〜てやる for caring for a pet or plant.",
+        "sentence": "<ruby>毎朝<rt>まいあさ</rt></ruby>、<ruby>学校<rt>がっこう</rt></ruby>へ<ruby>行<rt>い</rt></ruby>く<ruby>前<rt>まえ</rt></ruby>にベランダの<ruby>花<rt>はな</rt></ruby>に<ruby>水<rt>みず</rt></ruby>をまいてやってから<ruby>出<rt>で</rt></ruby>かける。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "〜てやる",
+        "form_en": "do ~ for younger / pet / plant",
+        "badge": "目下・動植物・口語",
+        "badge_type": "good",
+        "nuance_ja": "<ruby>弟<rt>おとうと</rt></ruby>・<ruby>妹<rt>いもうと</rt></ruby>・<ruby>子<rt>こ</rt></ruby>ども・ペット・<ruby>植物<rt>しょくぶつ</rt></ruby>に<ruby>対<rt>たい</rt></ruby>して<ruby>使<rt>つか</rt></ruby>うカジュアル<ruby>表現<rt>ひょうげん</rt></ruby>。<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>や<ruby>対等<rt>たいとう</rt></ruby>な<ruby>知人<rt>ちじん</rt></ruby>には<ruby>厳禁<rt>げんきん</rt></ruby>。",
+        "nuance_en": "Casual form strictly for younger family members, pets, and plants. Never use toward superiors or acquaintances.",
+        "example": "<ruby>雨<rt>あめ</rt></ruby>で<ruby>外<rt>そと</rt></ruby>に<ruby>出<rt>で</rt></ruby>られないので、<ruby>部屋<rt>へや</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で<ruby>猫<rt>ねこ</rt></ruby>と<ruby>遊<rt>あそ</rt></ruby>んでやった。"
+      },
+      {
+        "form": "〜てあげる",
+        "form_en": "do ~ for someone (standard)",
+        "badge": "標準・対等〜親しい人",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>友人<rt>ゆうじん</rt></ruby>・<ruby>家族<rt>かぞく</rt></ruby>・<ruby>同僚<rt>どうりょう</rt></ruby>・ペットにも<ruby>幅広<rt>はばひろ</rt></ruby>く<ruby>使<rt>つか</rt></ruby>える<ruby>標準<rt>ひょうじゅん</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>表現<rt>ひょうげん</rt></ruby>。ただし<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>に<ruby>直接<rt>ちょくせつ</rt></ruby>「〜てあげます」と<ruby>言<rt>い</rt></ruby>うのは<ruby>避<rt>さ</rt></ruby>ける。",
+        "nuance_en": "Standard form for friends, family, peers, and pets. Still avoid saying it directly to superiors.",
+        "example": "<ruby>妹<rt>いもうと</rt></ruby>の<ruby>誕生<rt>たんじょう</rt></ruby><ruby>日<rt>び</rt></ruby>なので、ななほカフェのケーキを<ruby>買<rt>か</rt></ruby>ってあげた。"
+      },
+      {
+        "form": "〜てくれる",
+        "form_en": "someone does ~ for me",
+        "badge": "相手から自分への恩恵",
+        "badge_type": "neutral",
+        "nuance_ja": "「やる／あげる」と<ruby>恩恵<rt>おんけい</rt></ruby>の<ruby>向<rt>む</rt></ruby>きが<ruby>逆<rt>ぎゃく</rt></ruby>で、<ruby>相手<rt>あいて</rt></ruby>が<ruby>自分<rt>じぶん</rt></ruby>（または<ruby>身内<rt>みうち</rt></ruby>）のために<ruby>何<rt>なん</rt></ruby>かをしてくれることを<ruby>表<rt>あらわ</rt></ruby>す。",
+        "nuance_en": "Opposite direction of やる/あげる: someone else kindly does something for you (or your in-group).",
+        "example": "<ruby>道<rt>みち</rt></ruby>に<ruby>迷<rt>まよ</rt></ruby>っていたら、<ruby>親切<rt>しんせつ</rt></ruby>な<ruby>人<rt>ひと</rt></ruby>がことほ<ruby>公園<rt>こうえん</rt></ruby>まで<ruby>案内<rt>あんない</rt></ruby>してくれた。"
+      }
+    ]
+  },
+  "85": {
+    "formula": "<ruby>動詞<rt>どうし</rt></ruby><ruby>使役<rt>しえき</rt></ruby><ruby>形<rt>けい</rt></ruby>（〜させて）＋<strong>ください</strong><br>【Ⅰグループ】a<ruby>段<rt>だん</rt></ruby>＋<strong>せてください</strong>（<ruby>休<rt>やす</rt></ruby>む→<ruby>休<rt>やす</rt></ruby>ませてください／<ruby>手伝<rt>てつだ</rt></ruby>う→<ruby>手伝<rt>てつだ</rt></ruby>わせてください）<br>【Ⅱグループ】<ruby>語幹<rt>ごかん</rt></ruby>＋<strong>させてください</strong>（<ruby>考<rt>かんが</rt></ruby>える→<ruby>考<rt>かんが</rt></ruby>えさせてください）<br>【Ⅲグループ】する→<strong>させてください</strong>／<ruby>来<rt>く</rt></ruby>る→<strong><ruby>来<rt>きた</rt></ruby>させてください</strong>",
+    "notes_ja": "<ruby>動詞<rt>どうし</rt></ruby>の<ruby>使役<rt>しえき</rt></ruby><ruby>形<rt>けい</rt></ruby>て<ruby>形<rt>かたち</rt></ruby>（〜させて）に「ください」を<ruby>付<rt>つ</rt></ruby>けて、「<ruby>私<rt>わたし</rt></ruby>に〜することを<ruby>許<rt>ゆる</rt></ruby>してください」と<ruby>丁寧<rt>ていねい</rt></ruby>にお<ruby>願<rt>ねが</rt></ruby>いする<ruby>表現<rt>ひょうげん</rt></ruby>です。Ⅰグループの「う」で<ruby>終<rt>お</rt></ruby>わる<ruby>動詞<rt>どうし</rt></ruby>は「あ」ではなく「わ」に<ruby>変<rt>か</rt></ruby>わる<ruby>点<rt>てん</rt></ruby>（<ruby>買<rt>か</rt></ruby>う→<ruby>買<rt>か</rt></ruby>わせて、<ruby>手伝<rt>てつだ</rt></ruby>う→<ruby>手伝<rt>てつだ</rt></ruby>わせて）に<ruby>注意<rt>ちゅうい</rt></ruby>しましょう。<ruby>無<rt>む</rt></ruby><ruby>意志<rt>いし</rt></ruby><ruby>動詞<rt>どうし</rt></ruby>には<ruby>使<rt>つか</rt></ruby>えません。",
+    "notes_en": "Attach ください to the causative て-form of a verb (〜させて) to politely ask for permission to perform an action yourself. For Group 1 verbs ending in う, the stem changes to わ rather than あ (e.g., 買う → 買わせて, 手伝う → 手伝わせて). It cannot be used with non-volitional verbs.",
+    "nuance_ja": "<ruby>直訳<rt>ちょくやく</rt></ruby>すると「<ruby>私<rt>わたし</rt></ruby>に〜させてください」となり、<ruby>相手<rt>あいて</rt></ruby>の<ruby>許可<rt>きょか</rt></ruby>を<ruby>得<rt>え</rt></ruby>て<ruby>自分<rt>じぶん</rt></ruby>がある<ruby>行動<rt>こうどう</rt></ruby>をしたいときに<ruby>使<rt>つか</rt></ruby>う<ruby>丁寧<rt>ていねい</rt></ruby>な<ruby>依頼<rt>いらい</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>です。「〜てもいいですか」よりも<ruby>相手<rt>あいて</rt></ruby>への<ruby>敬意<rt>けいい</rt></ruby>や<ruby>控<rt>ひか</rt></ruby>えめな<ruby>姿勢<rt>しせい</rt></ruby>が<ruby>強<rt>つよ</rt></ruby>く<ruby>表<rt>あらわ</rt></ruby>れるため、<ruby>職場<rt>しょくば</rt></ruby>で<ruby>上司<rt>じょうし</rt></ruby>に<ruby>早退<rt>そうたい</rt></ruby>や<ruby>休暇<rt>きゅうか</rt></ruby>を<ruby>願い出<rt>ねがいで</rt></ruby>るとき、<ruby>取引<rt>とりひき</rt></ruby><ruby>先<rt>さき</rt></ruby>に<ruby>検討<rt>けんとう</rt></ruby><ruby>時間<rt>じかん</rt></ruby>を<ruby>求<rt>もと</rt></ruby>めるとき、また「まずは<ruby>自己<rt>じこ</rt></ruby><ruby>紹介<rt>しょうかい</rt></ruby>をさせてください」のように<ruby>自分<rt>じぶん</rt></ruby>の<ruby>行動<rt>こうどう</rt></ruby>を<ruby>丁寧<rt>ていねい</rt></ruby>に<ruby>切り出<rt>きりだ</rt></ruby>す<ruby>場面<rt>ばめん</rt></ruby>でもよく<ruby>使<rt>つか</rt></ruby>われます。<ruby>自分<rt>じぶん</rt></ruby>の<ruby>強<rt>つよ</rt></ruby>い<ruby>希望<rt>きぼう</rt></ruby>を<ruby>押<rt>お</rt></ruby>しつけず、<ruby>決定<rt>けってい</rt></ruby><ruby>権<rt>けん</rt></ruby>を<ruby>相手<rt>あいて</rt></ruby>に<ruby>委<rt>ゆだ</rt></ruby>ねるやわらかな<ruby>響<rt>ひび</rt></ruby>きがあります。さらに<ruby>丁寧<rt>ていねい</rt></ruby>なビジネス<ruby>場面<rt>ばめん</rt></ruby>では「〜させていただけませんか」を<ruby>使<rt>つか</rt></ruby>うとより<ruby>上品<rt>じょうひん</rt></ruby>になります。",
+    "nuance_en": "Literally 'please allow me to do ~', this polite expression requests the listener's permission for the speaker to carry out an action. Because it shows greater deference and humility than 〜てもいいですか, it is widely used when asking a supervisor for leave, requesting time to consider an offer, or politely introducing one's own action (such as 'Please let me introduce myself'). It conveys a respectful tone that leaves the final decision to the listener. In even more formal business situations, 〜させていただけませんか sounds more refined.",
+    "trap_ja": "<ruby>最<rt>もっと</rt></ruby>も<ruby>多<rt>おお</rt></ruby>い<ruby>誤用<rt>ごよう</rt></ruby>は「〜てください（<ruby>相手<rt>あいて</rt></ruby>への<ruby>依頼<rt>いらい</rt></ruby>）」との<ruby>混同<rt>こんどう</rt></ruby>です。たとえば「<ruby>今日<rt>きょう</rt></ruby>は<ruby>早<rt>はや</rt></ruby>く<ruby>帰<rt>かえ</rt></ruby>って<ruby>休<rt>やす</rt></ruby>んでください」は<ruby>相手<rt>あいて</rt></ruby>に<ruby>休<rt>やす</rt></ruby>むよう<ruby>勧<rt>すす</rt></ruby>める<ruby>文<rt>ぶん</rt></ruby>であり、<ruby>自分<rt>じぶん</rt></ruby>が<ruby>休<rt>やす</rt></ruby>みたいときは<ruby>必<rt>かなら</rt></ruby>ず<ruby>使役<rt>しえき</rt></ruby><ruby>形<rt>けい</rt></ruby>の「<ruby>休<rt>やす</rt></ruby>ませてください」にします。また、<ruby>受身<rt>うけみ</rt></ruby><ruby>形<rt>けい</rt></ruby>と<ruby>混同<rt>こんどう</rt></ruby>して「<ruby>休<rt>やす</rt></ruby>まれてください」としたり、Ⅰグループの「<ruby>手伝<rt>てつだ</rt></ruby>う」を「<ruby>手<rt>て</rt></ruby><ruby>伝<rt>でん</rt></ruby>あせてください」と<ruby>誤<rt>あやま</rt></ruby><ruby>活用<rt>かつよう</rt></ruby>したりするミスもよく<ruby>見<rt>み</rt></ruby>られます。",
+    "trap_en": "The most common mistake is confusing 〜させてください (asking permission for yourself to act) with 〜てください (asking the listener to act). Saying 休んでください tells the listener to rest; to ask to rest yourself, you must use the causative 休ませてください. Learners also mistakenly use the passive form (休まれてください) or misconjugate う-ending verbs as 手伝あせて instead of 手伝わせて.",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「<ruby>休<rt>やす</rt></ruby>んでください」は<ruby>相手<rt>あいて</rt></ruby>に<ruby>休<rt>やす</rt></ruby>むよう<ruby>頼<rt>たの</rt></ruby>む<ruby>表現<rt>ひょうげん</rt></ruby>で、<ruby>自分<rt>じぶん</rt></ruby>が<ruby>休<rt>やす</rt></ruby>みたいときには<ruby>使<rt>つか</rt></ruby>えません。",
+        "reason_en": "休んでください tells the listener to rest, so it cannot be used to ask permission for yourself.",
+        "sentence": "<ruby>部長<rt>ぶちょう</rt></ruby>、<ruby>熱<rt>ねつ</rt></ruby>があるので、<ruby>今日<rt>きょう</rt></ruby>の<ruby>午後<rt>ごご</rt></ruby>は<ruby>仕事<rt>しごと</rt></ruby>を<ruby>休<rt>やす</rt></ruby>んでください。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「う」で<ruby>終<rt>お</rt></ruby>わるⅠグループ<ruby>動詞<rt>どうし</rt></ruby>の<ruby>使役<rt>しえき</rt></ruby><ruby>形<rt>けい</rt></ruby>は「あ」ではなく「わ」になります。",
+        "reason_en": "For Group 1 verbs ending in う, the causative stem takes わ, not あ.",
+        "sentence": "<ruby>荷物<rt>にもつ</rt></ruby>が<ruby>重<rt>おも</rt></ruby>そうですね。<ruby>私<rt>わたし</rt></ruby>にも<ruby>運<rt>はこ</rt></ruby>ぶのを<ruby>手<rt>て</rt></ruby><ruby>伝<rt>でん</rt></ruby>あせてください。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "<ruby>使役<rt>しえき</rt></ruby><ruby>形<rt>けい</rt></ruby>「<ruby>考<rt>かんが</rt></ruby>えさせて」に「ください」を<ruby>付<rt>つ</rt></ruby>け、<ruby>自分<rt>じぶん</rt></ruby>が<ruby>検討<rt>けんとう</rt></ruby>する<ruby>許可<rt>きょか</rt></ruby>を<ruby>丁寧<rt>ていねい</rt></ruby>に<ruby>求<rt>もと</rt></ruby>めています。",
+        "reason_en": "Using the causative て-form 考えさせて + ください politely asks for permission to think it over.",
+        "sentence": "とても<ruby>魅力<rt>みりょく</rt></ruby><ruby>的<rt>てき</rt></ruby>なお<ruby>話<rt>はなし</rt></ruby>ですので、<ruby>一<rt>いち</rt></ruby><ruby>週間<rt>しゅうかん</rt></ruby>ほど<ruby>考<rt>かんが</rt></ruby>えさせてください。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "〜させてください",
+        "form_en": "please let me do ~",
+        "badge": "丁寧な許可依頼",
+        "badge_type": "good",
+        "nuance_ja": "<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>や<ruby>仕事<rt>しごと</rt></ruby><ruby>相手<rt>あいて</rt></ruby>に<ruby>対<rt>たい</rt></ruby>し、<ruby>自分<rt>じぶん</rt></ruby>が<ruby>行動<rt>こうどう</rt></ruby>する<ruby>許可<rt>きょか</rt></ruby>を<ruby>控<rt>ひか</rt></ruby>えめに<ruby>求<rt>もと</rt></ruby>める<ruby>表現<rt>ひょうげん</rt></ruby>。<ruby>決定<rt>けってい</rt></ruby><ruby>権<rt>けん</rt></ruby>を<ruby>相手<rt>あいて</rt></ruby>に<ruby>委<rt>ゆだ</rt></ruby>ねる<ruby>響<rt>ひび</rt></ruby>きがある。",
+        "nuance_en": "Humbly asks a superior or counterpart for permission to act oneself, leaving the decision to the listener.",
+        "example": "<ruby>体調<rt>たいちょう</rt></ruby>が<ruby>悪<rt>わる</rt></ruby>いので、<ruby>今日<rt>きょう</rt></ruby>は<ruby>早<rt>はや</rt></ruby>めに<ruby>帰<rt>かえ</rt></ruby>らせてください。"
+      },
+      {
+        "form": "〜てもいいですか",
+        "form_en": "may I do ~?",
+        "badge": "日常の許可確認",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>日常<rt>にちじょう</rt></ruby><ruby>会話<rt>かいわ</rt></ruby>で<ruby>広<rt>ひろ</rt></ruby>く<ruby>使<rt>つか</rt></ruby>える<ruby>標準<rt>ひょうじゅん</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>許可<rt>きょか</rt></ruby>の<ruby>尋<rt>たず</rt></ruby>ね<ruby>方<rt>かた</rt></ruby>。<ruby>親<rt>した</rt></ruby>しい<ruby>相手<rt>あいて</rt></ruby>や<ruby>軽<rt>かる</rt></ruby>いお<ruby>願<rt>ねが</rt></ruby>いに<ruby>自然<rt>しぜん</rt></ruby>だが、<ruby>改<rt>あらた</rt></ruby>まった<ruby>場<rt>ば</rt></ruby>ではやや<ruby>直接的<rt>ちょくせつてき</rt></ruby>。",
+        "nuance_en": "Standard everyday way to ask permission. Natural for casual or light requests, though slightly direct in formal settings.",
+        "example": "すみません、ここで<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>撮<rt>と</rt></ruby>ってもいいですか。"
+      },
+      {
+        "form": "〜させていただけませんか",
+        "form_en": "would you kindly let me ~?",
+        "badge": "最上級の敬語",
+        "badge_type": "good",
+        "nuance_ja": "「〜させてください」のさらに<ruby>丁寧<rt>ていねい</rt></ruby>な<ruby>謙譲<rt>けんじょう</rt></ruby>・<ruby>疑問<rt>ぎもん</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>。<ruby>取引<rt>とりひき</rt></ruby><ruby>先<rt>さき</rt></ruby>や<ruby>顧客<rt>こきゃく</rt></ruby>、<ruby>重要<rt>じゅうよう</rt></ruby>な<ruby>依頼<rt>いらい</rt></ruby>の<ruby>場面<rt>ばめん</rt></ruby>で<ruby>最<rt>もっと</rt></ruby>も<ruby>好<rt>こう</rt></ruby><ruby>印象<rt>いんしょう</rt></ruby>を<ruby>与<rt>あた</rt></ruby>える。",
+        "nuance_en": "An even more polite humble-question version of 〜させてください, ideal for clients and major formal requests.",
+        "example": "こちらの<ruby>企画<rt>きかく</rt></ruby>について、<ruby>私<rt>わたし</rt></ruby>にも<ruby>意見<rt>いけん</rt></ruby>を<ruby>述<rt>の</rt></ruby>べさせていただけませんか。"
+      }
+    ]
+  },
+  "86": {
+    "formula": "<ruby>動詞<rt>どうし</rt></ruby><ruby>辞書<rt>じしょ</rt></ruby><ruby>形<rt>けい</rt></ruby>／た<ruby>形<rt>かたち</rt></ruby>／ない<ruby>形<rt>かたち</rt></ruby> ＋<strong><ruby>場合<rt>ばあい</rt></ruby>は</strong><br>い<ruby>形容詞<rt>けいようし</rt></ruby> ＋<strong><ruby>場合<rt>ばあい</rt></ruby>は</strong><br>な<ruby>形容詞<rt>けいようし</rt></ruby> ＋<strong>な<ruby>場合<rt>ばあい</rt></ruby>は</strong><br><ruby>名詞<rt>めいし</rt></ruby> ＋<strong>の<ruby>場合<rt>ばあい</rt></ruby>は</strong>",
+    "notes_ja": "<ruby>名詞<rt>めいし</rt></ruby>を<ruby>修飾<rt>しゅうしょく</rt></ruby>する<ruby>形<rt>かたち</rt></ruby>（<ruby>連体<rt>れんたい</rt></ruby><ruby>形<rt>がた</rt></ruby>）で「<ruby>場合<rt>ばあい</rt></ruby>」に<ruby>接続<rt>せつぞく</rt></ruby>し、<ruby>多<rt>おお</rt></ruby>くの<ruby>場合<rt>ばあい</rt></ruby>「〜<ruby>場合<rt>ばあい</rt></ruby>は」「〜<ruby>場合<rt>ばあい</rt></ruby>には」の<ruby>形<rt>かたち</rt></ruby>で<ruby>使<rt>つか</rt></ruby>います。<ruby>動詞<rt>どうし</rt></ruby>は<ruby>未<rt>み</rt></ruby><ruby>実現<rt>じつげん</rt></ruby>の<ruby>予定<rt>よてい</rt></ruby>なら<ruby>辞書<rt>じしょ</rt></ruby><ruby>形<rt>けい</rt></ruby>（<ruby>欠席<rt>けっせき</rt></ruby>する<ruby>場合<rt>ばあい</rt></ruby>は）、<ruby>起<rt>お</rt></ruby>きた<ruby>後<rt>のち</rt></ruby>の<ruby>対処<rt>たいしょ</rt></ruby>ならた<ruby>形<rt>かたち</rt></ruby>（なくしてしまった<ruby>場合<rt>ばあい</rt></ruby>は）を<ruby>使い分<rt>つかいわ</rt></ruby>けます。<ruby>名詞<rt>めいし</rt></ruby>は「の」、な<ruby>形容詞<rt>けいようし</rt></ruby>は「な」が<ruby>必要<rt>ひつよう</rt></ruby>です。",
+    "notes_en": "Connects to 場合 using noun-modifying forms, commonly followed by は or には. Use the verb dictionary form for actions not yet taken (欠席する場合は) and the た-form for situations after something occurs (なくしてしまった場合は). Nouns require の and な-adjectives require な.",
+    "nuance_ja": "「もしそういう<ruby>事態<rt>じたい</rt></ruby>になったら〜する」という<ruby>仮定<rt>かてい</rt></ruby>の<ruby>条件<rt>じょうけん</rt></ruby>を、<ruby>少<rt>すこ</rt></ruby>し<ruby>改<rt>あらた</rt></ruby>まったトーンで<ruby>提示<rt>ていじ</rt></ruby>する<ruby>表現<rt>ひょうげん</rt></ruby>です。お<ruby>店<rt>みせ</rt></ruby>の<ruby>案内<rt>あんない</rt></ruby><ruby>板<rt>ばん</rt></ruby>、<ruby>説明<rt>せつめい</rt></ruby><ruby>書<rt>しょ</rt></ruby>、<ruby>学校<rt>がっこう</rt></ruby>の<ruby>連絡<rt>れんらく</rt></ruby>、<ruby>職場<rt>しょくば</rt></ruby>のマニュアルなど、<ruby>書き言葉<rt>かきことば</rt></ruby>や<ruby>丁寧<rt>ていねい</rt></ruby>な<ruby>話し言葉<rt>はなしことば</rt></ruby>で<ruby>非常<rt>ひじょう</rt></ruby>に<ruby>多<rt>おお</rt></ruby>く<ruby>使<rt>つか</rt></ruby>われます。<ruby>必<rt>かなら</rt></ruby>ず<ruby>起<rt>お</rt></ruby>こることが<ruby>前提<rt>ぜんてい</rt></ruby>の「〜とき」とは<ruby>異<rt>こと</rt></ruby>なり、<ruby>雨天<rt>うてん</rt></ruby>・<ruby>遅刻<rt>ちこく</rt></ruby>・<ruby>紛失<rt>ふんしつ</rt></ruby>・<ruby>故障<rt>こしょう</rt></ruby>といった「<ruby>起<rt>お</rt></ruby>こるかどうかわからない<ruby>万一<rt>まんいち</rt></ruby>のケース」を<ruby>想定<rt>そうてい</rt></ruby>して、その<ruby>際<rt>さい</rt></ruby>のルールや<ruby>対処<rt>たいしょ</rt></ruby><ruby>法<rt>ほう</rt></ruby>を<ruby>客観<rt>きゃっかん</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>伝<rt>つた</rt></ruby>えるのが<ruby>核心<rt>かくしん</rt></ruby>のニュアンスです。また「〜<ruby>場合<rt>ばあい</rt></ruby>には」と「に」を<ruby>加<rt>くわ</rt></ruby>えるとさらにフォーマルな<ruby>印象<rt>いんしょう</rt></ruby>になり、<ruby>日常<rt>にちじょう</rt></ruby>のくだけた<ruby>会話<rt>かいわ</rt></ruby>では「〜たら」に<ruby>言い換<rt>いいか</rt></ruby>えるほうが<ruby>自然<rt>しぜん</rt></ruby>になります。",
+    "nuance_en": "Expresses a hypothetical condition in a polite, formal tone ('in the event that ~'). It is ubiquitous in notices, manuals, school announcements, and workplace guidelines. Unlike 〜とき, which assumes an event will occur or happens routinely, 〜場合は focuses on uncertain or exceptional contingencies—such as rain, lateness, loss, or malfunction—and objectively states the procedure to follow. In casual daily speech, 〜たら usually sounds more natural.",
+    "trap_ja": "<ruby>学習<rt>がくしゅう</rt></ruby><ruby>者<rt>しゃ</rt></ruby>が<ruby>最<rt>もっと</rt></ruby>も<ruby>間違<rt>まちが</rt></ruby>えやすいのは<ruby>接続<rt>せつぞく</rt></ruby>です。<ruby>名詞<rt>めいし</rt></ruby>にそのまま「<ruby>雨<rt>あめ</rt></ruby><ruby>場合<rt>ばあい</rt></ruby>は」としたり、な<ruby>形容詞<rt>けいようし</rt></ruby>に「<ruby>必要<rt>ひつよう</rt></ruby>だ<ruby>場合<rt>ばあい</rt></ruby>は」としたりするミスが<ruby>多発<rt>たはつ</rt></ruby>します（<ruby>正<rt>まさ</rt></ruby>しくは「<ruby>雨<rt>あめ</rt></ruby>の<ruby>場合<rt>ばあい</rt></ruby>は」「<ruby>必要<rt>ひつよう</rt></ruby>な<ruby>場合<rt>ばあい</rt></ruby>は」）。また、「<ruby>朝<rt>あさ</rt></ruby><ruby>起<rt>お</rt></ruby>きた<ruby>場合<rt>ばあい</rt></ruby>は<ruby>歯<rt>は</rt></ruby>を<ruby>磨<rt>みが</rt></ruby>きます」のように<ruby>毎日<rt>まいにち</rt></ruby><ruby>必<rt>かなら</rt></ruby>ず<ruby>起<rt>お</rt></ruby>こる<ruby>当たり前<rt>あたりまえ</rt></ruby>の<ruby>習慣<rt>しゅうかん</rt></ruby>には<ruby>使<rt>つか</rt></ruby>えず、そのような<ruby>場面<rt>ばめん</rt></ruby>では「〜とき」や「〜たら」を<ruby>使<rt>つか</rt></ruby>う<ruby>必要<rt>ひつよう</rt></ruby>があります。",
+    "trap_en": "Connection mistakes are the biggest trap: learners often omit の after nouns (writing 雨場合は instead of 雨の場合は) or attach だ after な-adjectives (必要だ場合は instead of 必要な場合は). Also avoid using 〜場合は for guaranteed daily routines like 'when I wake up in the morning'—use 〜とき or 〜たら instead.",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "<ruby>名詞<rt>めいし</rt></ruby>「<ruby>雨<rt>あめ</rt></ruby>」が「<ruby>場合<rt>ばあい</rt></ruby>」を<ruby>修飾<rt>しゅうしょく</rt></ruby>するときは、<ruby>間<rt>ま</rt></ruby>に「の」が<ruby>必要<rt>ひつよう</rt></ruby>です。",
+        "reason_en": "When a noun like 雨 modifies 場合, the particle の is required between them.",
+        "sentence": "<ruby>雨<rt>あめ</rt></ruby><ruby>場合<rt>ばあい</rt></ruby>は、<ruby>運動会<rt>うんどうかい</rt></ruby>は<ruby>次<rt>つぎ</rt></ruby>の<ruby>日曜日<rt>にちようび</rt></ruby>に<ruby>延期<rt>えんき</rt></ruby>されます。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "<ruby>毎日<rt>まいにち</rt></ruby><ruby>必<rt>かなら</rt></ruby>ず<ruby>起<rt>お</rt></ruby>こる<ruby>習慣<rt>しゅうかん</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>出来事<rt>できごと</rt></ruby>には<ruby>仮定<rt>かてい</rt></ruby>の「<ruby>場合<rt>ばあい</rt></ruby>は」は<ruby>不自然<rt>ふしぜん</rt></ruby>で、「とき」が<ruby>適切<rt>てきせつ</rt></ruby>です。",
+        "reason_en": "Using hypothetical 場合は for an inevitable daily routine is unnatural; とき should be used.",
+        "sentence": "<ruby>毎朝<rt>まいあさ</rt></ruby><ruby>起<rt>お</rt></ruby>きた<ruby>場合<rt>ばあい</rt></ruby>は、まずコップ<ruby>一<rt>いち</rt></ruby><ruby>杯<rt>はい</rt></ruby>の<ruby>水<rt>みず</rt></ruby>を<ruby>飲<rt>の</rt></ruby>みます。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "<ruby>万一<rt>まんいち</rt></ruby>の<ruby>遅刻<rt>ちこく</rt></ruby>という<ruby>仮定<rt>かてい</rt></ruby>の<ruby>事態<rt>じたい</rt></ruby>と<ruby>対処<rt>たいしょ</rt></ruby><ruby>法<rt>ほう</rt></ruby>を、フォーマルな「〜<ruby>場合<rt>ばあい</rt></ruby>は」で<ruby>的確<rt>てきかく</rt></ruby>に<ruby>示<rt>しめ</rt></ruby>しています。",
+        "reason_en": "Accurately presents a hypothetical situation (being late) and the required action using formal 〜場合は.",
+        "sentence": "<ruby>電車<rt>でんしゃ</rt></ruby>の<ruby>遅<rt>おく</rt></ruby>れで<ruby>間に合<rt>まにあ</rt></ruby>わない<ruby>場合<rt>ばあい</rt></ruby>は、<ruby>事務<rt>じむ</rt></ruby><ruby>局<rt>きょく</rt></ruby>までご<ruby>連絡<rt>れんらく</rt></ruby>ください。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "〜<ruby>場合<rt>ばあい</rt></ruby>は",
+        "form_en": "in the case / event of ~",
+        "badge": "フォーマル・仮定",
+        "badge_type": "good",
+        "nuance_ja": "<ruby>万一<rt>まんいち</rt></ruby>の<ruby>事態<rt>じたい</rt></ruby>や<ruby>特定<rt>とくてい</rt></ruby>の<ruby>条件<rt>じょうけん</rt></ruby>を<ruby>想定<rt>そうてい</rt></ruby>し、<ruby>対処<rt>たいしょ</rt></ruby><ruby>法<rt>ほう</rt></ruby>や<ruby>規則<rt>きそく</rt></ruby>を<ruby>丁寧<rt>ていねい</rt></ruby>に<ruby>伝<rt>つた</rt></ruby>える。<ruby>案内<rt>あんない</rt></ruby><ruby>文<rt>ぶん</rt></ruby>・<ruby>説明<rt>せつめい</rt></ruby><ruby>書<rt>しょ</rt></ruby>・ビジネス<ruby>会話<rt>かいわ</rt></ruby>に<ruby>最適<rt>さいてき</rt></ruby>。",
+        "nuance_en": "Assumes a contingency or specific condition to explain rules or procedures politely. Ideal for notices and business.",
+        "example": "<ruby>体調<rt>たいちょう</rt></ruby>がすぐれない<ruby>場合<rt>ばあい</rt></ruby>は、<ruby>無理<rt>むり</rt></ruby>をせず<ruby>休<rt>やす</rt></ruby>んでください。"
+      },
+      {
+        "form": "〜とき（は）",
+        "form_en": "when ~",
+        "badge": "時間・日常全般",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>起<rt>お</rt></ruby>こる<ruby>時点<rt>じてん</rt></ruby>や<ruby>場面<rt>ばめん</rt></ruby>を<ruby>広<rt>ひろ</rt></ruby>く<ruby>表<rt>あらわ</rt></ruby>す。<ruby>必<rt>かなら</rt></ruby>ず<ruby>起<rt>お</rt></ruby>こる<ruby>出来事<rt>できごと</rt></ruby>や<ruby>毎日<rt>まいにち</rt></ruby>の<ruby>習慣<rt>しゅうかん</rt></ruby>にも<ruby>使<rt>つか</rt></ruby>え、<ruby>仮定<rt>かてい</rt></ruby>のニュアンスは<ruby>弱<rt>よわ</rt></ruby>い。",
+        "nuance_en": "Broadly indicates a time or occasion. Works for certain events and daily habits, with weaker hypothetical nuance.",
+        "example": "<ruby>家<rt>いえ</rt></ruby>を<ruby>出<rt>で</rt></ruby>るときは、<ruby>必<rt>かなら</rt></ruby>ず<ruby>鍵<rt>かぎ</rt></ruby>を<ruby>閉<rt>し</rt></ruby>めてください。"
+      },
+      {
+        "form": "〜たら",
+        "form_en": "if / when ~",
+        "badge": "口語・万能条件",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>話し言葉<rt>はなしことば</rt></ruby>で<ruby>最<rt>もっと</rt></ruby>もよく<ruby>使<rt>つか</rt></ruby>われる<ruby>仮定<rt>かてい</rt></ruby>・<ruby>完了<rt>かんりょう</rt></ruby><ruby>条件<rt>じょうけん</rt></ruby>。<ruby>親<rt>した</rt></ruby>しい<ruby>会話<rt>かいわ</rt></ruby>に<ruby>自然<rt>しぜん</rt></ruby>だが、<ruby>掲示板<rt>けいじばん</rt></ruby>や<ruby>規則<rt>きそく</rt></ruby><ruby>文<rt>ぶん</rt></ruby>ではややカジュアル。",
+        "nuance_en": "The most versatile conditional in spoken Japanese. Natural with friends, though less formal in written notices.",
+        "example": "<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>ったら、<ruby>明日<rt>あした</rt></ruby>のハイキングはやめようね。"
+      }
+    ]
+  },
+  "87": {
+    "formula": "<ruby>動詞<rt>どうし</rt></ruby><ruby>辞書<rt>じしょ</rt></ruby><ruby>形<rt>けい</rt></ruby> ＋<strong>のに</strong>＋ <ruby>使<rt>つか</rt></ruby>う／<ruby>便利<rt>べんり</rt></ruby>だ／<ruby>役に立<rt>やくにた</rt></ruby>つ／いい／<ruby>必要<rt>ひつよう</rt></ruby>だ／<ruby>時間<rt>じかん</rt></ruby>がかかる／お<ruby>金<rt>かね</rt></ruby>がかかる",
+    "notes_ja": "<ruby>動詞<rt>どうし</rt></ruby>の<ruby>辞書<rt>じしょ</rt></ruby><ruby>形<rt>けい</rt></ruby>にのみ<ruby>接続<rt>せつぞく</rt></ruby>し、<ruby>後<rt>うし</rt></ruby>ろには「<ruby>使<rt>つか</rt></ruby>う・<ruby>便利<rt>べんり</rt></ruby>だ・いい・<ruby>役に立<rt>やくにた</rt></ruby>つ・<ruby>必要<rt>ひつよう</rt></ruby>だ・（<ruby>時間<rt>じかん</rt></ruby>／お<ruby>金<rt>かね</rt></ruby>が）かかる」など、<ruby>用途<rt>ようと</rt></ruby>・<ruby>評価<rt>ひょうか</rt></ruby>・<ruby>必要<rt>ひつよう</rt></ruby><ruby>条件<rt>じょうけん</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す<ruby>述語<rt>じゅつご</rt></ruby>が<ruby>来<rt>き</rt></ruby>ます。た<ruby>形<rt>かたち</rt></ruby>やない<ruby>形<rt>かたち</rt></ruby>には<ruby>接続<rt>せつぞく</rt></ruby>しません。また<ruby>名詞<rt>めいし</rt></ruby>には「のに」ではなく<ruby>助詞<rt>じょし</rt></ruby>「に」だけを<ruby>付<rt>つ</rt></ruby>けます（<ruby>例<rt>れい</rt></ruby>：<ruby>旅行<rt>りょこう</rt></ruby>に<ruby>便利<rt>べんり</rt></ruby>だ）。",
+    "notes_en": "Attaches strictly to the verb dictionary form and is followed by predicates expressing use, evaluation, or requirement (such as 使う, 便利だ, いい, 役に立つ, 必要だ, or かかる). It does not take た-form or ない-form. With a noun, drop の and use に alone (e.g., 旅行に便利だ).",
+    "nuance_ja": "<ruby>動詞<rt>どうし</rt></ruby>を「の」で<ruby>名詞<rt>めいし</rt></ruby><ruby>化<rt>か</rt></ruby>し、<ruby>目的<rt>もくてき</rt></ruby>・<ruby>用途<rt>ようと</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す<ruby>助詞<rt>じょし</rt></ruby>「に」を<ruby>付<rt>つ</rt></ruby>けた<ruby>構造<rt>こうぞう</rt></ruby>で、「〜という<ruby>行為<rt>こうい</rt></ruby>のために（<ruby>使<rt>つか</rt></ruby>う・<ruby>便利<rt>べんり</rt></ruby>だ・<ruby>必要<rt>ひつよう</rt></ruby>だ・かかる）」という<ruby>意味<rt>いみ</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>します。<ruby>道具<rt>どうぐ</rt></ruby>やサービスの<ruby>使い道<rt>つかいみち</rt></ruby>、ある<ruby>目標<rt>もくひょう</rt></ruby>を<ruby>達成<rt>たっせい</rt></ruby>するための<ruby>必要<rt>ひつよう</rt></ruby><ruby>時間<rt>じかん</rt></ruby>・<ruby>費用<rt>ひよう</rt></ruby>・<ruby>条件<rt>じょうけん</rt></ruby>を<ruby>客観<rt>きゃっかん</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>説明<rt>せつめい</rt></ruby>する<ruby>際<rt>さい</rt></ruby>に<ruby>非常<rt>ひじょう</rt></ruby>に<ruby>便利<rt>べんり</rt></ruby>です。たとえば「このはさみは<ruby>紙<rt>かみ</rt></ruby>を<ruby>切<rt>き</rt></ruby>るのに<ruby>使<rt>つか</rt></ruby>う」「<ruby>駅<rt>えき</rt></ruby>まで<ruby>歩<rt>ある</rt></ruby>くのに10<ruby>分<rt>ふん</rt></ruby>かかる」のように、<ruby>日常<rt>にちじょう</rt></ruby><ruby>会話<rt>かいわ</rt></ruby>からビジネス<ruby>説明<rt>せつめい</rt></ruby>まで<ruby>幅広<rt>はばひろ</rt></ruby>く<ruby>登場<rt>とうじょう</rt></ruby>します。<ruby>逆接<rt>ぎゃくせつ</rt></ruby>の「〜のに（〜したにもかかわらず）」と<ruby>形<rt>かたち</rt></ruby>が<ruby>同<rt>おな</rt></ruby>じですが、<ruby>後<rt>うし</rt></ruby>ろに<ruby>評価<rt>ひょうか</rt></ruby>や<ruby>用途<rt>ようと</rt></ruby>の<ruby>語<rt>かたり</rt></ruby>が<ruby>来<rt>く</rt></ruby>る<ruby>点<rt>てん</rt></ruby>で<ruby>見分<rt>みわ</rt></ruby>けられます。",
+    "nuance_en": "Formed by nominalizing a verb with の and adding the purpose particle に, this pattern means 'for the purpose of doing ~'. It objectively states how a tool or service is used, how convenient it is, or what time, money, or items are required to achieve something (e.g., 'use this for cutting paper', 'takes 10 minutes to walk to the station'). Although identical in form to contrastive 〜のに ('even though'), it is easily distinguished by the functional or evaluative predicate that follows.",
+    "trap_ja": "<ruby>最大<rt>さいだい</rt></ruby>の<ruby>落とし穴<rt>おとしあな</rt></ruby>は、<ruby>後<rt>うし</rt></ruby>ろに<ruby>普通<rt>ふつう</rt></ruby>の<ruby>意志<rt>いし</rt></ruby><ruby>動詞<rt>どうし</rt></ruby>を<ruby>置<rt>お</rt></ruby>いてしまうことです。「<ruby>日本<rt>にほん</rt></ruby>へ<ruby>行<rt>い</rt></ruby>くのに<ruby>貯金<rt>ちょきん</rt></ruby>しています」は<ruby>不自然<rt>ふしぜん</rt></ruby>で、<ruby>具体<rt>ぐたい</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>行動<rt>こうどう</rt></ruby>の<ruby>目的<rt>もくてき</rt></ruby>には「〜ために」を<ruby>使<rt>つか</rt></ruby>う<ruby>必要<rt>ひつよう</rt></ruby>があります（<ruby>正<rt>ただし</rt></ruby>：<ruby>日本<rt>にほん</rt></ruby>へ<ruby>行<rt>い</rt></ruby>くために<ruby>貯金<rt>ちょきん</rt></ruby>しています）。<ruby>一方<rt>いっぽう</rt></ruby>「<ruby>日本<rt>にほん</rt></ruby>へ<ruby>行<rt>い</rt></ruby>くのに20<ruby>万<rt>まん</rt></ruby><ruby>円<rt>えん</rt></ruby>かかります」のように「かかる・<ruby>必要<rt>ひつよう</rt></ruby>だ・<ruby>便利<rt>べんり</rt></ruby>だ」となら「のに」が<ruby>自然<rt>しぜん</rt></ruby>です。また「<ruby>料理<rt>りょうり</rt></ruby>のに<ruby>使<rt>つか</rt></ruby>う」と<ruby>名詞<rt>めいし</rt></ruby>に「の」を<ruby>付<rt>つ</rt></ruby>ける<ruby>誤用<rt>ごよう</rt></ruby>にも<ruby>注意<rt>ちゅうい</rt></ruby>しましょう。",
+    "trap_en": "The biggest pitfall is placing a regular volitional action verb after 〜のに. Saying 日本へ行くのに貯金しています is unnatural—use 〜ために for intentional actions (日本へ行くために貯金しています). Use 〜のに with cost, need, or utility predicates (e.g., かかる, 必要だ, 便利だ). Also avoid adding の after a noun (料理のに使う is wrong; say 料理に使う).",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "<ruby>後<rt>うし</rt></ruby>ろが「<ruby>貯金<rt>ちょきん</rt></ruby>する」という<ruby>意志<rt>いし</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>行動<rt>こうどう</rt></ruby>なので、「のに」ではなく「ために」を<ruby>使<rt>つか</rt></ruby>います。",
+        "reason_en": "Because 貯金する is an intentional action rather than a cost or utility predicate, ために must be used.",
+        "sentence": "<ruby>留学<rt>りゅうがく</rt></ruby>するのに、<ruby>毎月<rt>まいつき</rt></ruby>のアルバイト<ruby>代<rt>だい</rt></ruby>を<ruby>貯金<rt>ちょきん</rt></ruby>しています。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "<ruby>名詞<rt>めいし</rt></ruby>「<ruby>料理<rt>りょうり</rt></ruby>」の<ruby>後<rt>うし</rt></ruby>ろには「のに」は<ruby>付<rt>つ</rt></ruby>けられません。「<ruby>料理<rt>りょうり</rt></ruby>に<ruby>使<rt>つか</rt></ruby>う」か「<ruby>料理<rt>りょうり</rt></ruby>をするのに<ruby>使<rt>つか</rt></ruby>う」にします。",
+        "reason_en": "のに cannot follow a noun directly; use 料理に使う or 料理をするのに使う.",
+        "sentence": "このオリーブオイルは、<ruby>毎日<rt>まいにち</rt></ruby>の<ruby>料理<rt>りょうり</rt></ruby>のに<ruby>使<rt>つか</rt></ruby>っています。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "<ruby>動詞<rt>どうし</rt></ruby><ruby>辞書<rt>じしょ</rt></ruby><ruby>形<rt>けい</rt></ruby>＋「のに」の<ruby>後<rt>うし</rt></ruby>ろに<ruby>評価<rt>ひょうか</rt></ruby>の「<ruby>便利<rt>べんり</rt></ruby>だ」が<ruby>来<rt>き</rt></ruby>ており、<ruby>用途<rt>ようと</rt></ruby>を<ruby>自然<rt>しぜん</rt></ruby>に<ruby>表<rt>あらわ</rt></ruby>しています。",
+        "reason_en": "Verb dictionary form + のに paired with the evaluative 便利だ naturally expresses purpose and utility.",
+        "sentence": "この<ruby>小<rt>ちい</rt></ruby>さなノートは、<ruby>思<rt>おも</rt></ruby>いついたことをメモするのにとても<ruby>便利<rt>べんり</rt></ruby>です。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "〜のに（<ruby>目的<rt>もくてき</rt></ruby>）",
+        "form_en": "for doing ~ (utility/cost)",
+        "badge": "用途・評価・費用",
+        "badge_type": "good",
+        "nuance_ja": "<ruby>動詞<rt>どうし</rt></ruby><ruby>辞書<rt>じしょ</rt></ruby><ruby>形<rt>けい</rt></ruby>のみに<ruby>接続<rt>せつぞく</rt></ruby>。<ruby>後<rt>うし</rt></ruby>ろに「<ruby>使<rt>つか</rt></ruby>う・<ruby>便利<rt>べんり</rt></ruby>だ・<ruby>必要<rt>ひつよう</rt></ruby>だ・かかる・いい」が<ruby>来<rt>き</rt></ruby>て、<ruby>道具<rt>どうぐ</rt></ruby>の<ruby>用途<rt>ようと</rt></ruby>や<ruby>所要<rt>しょよう</rt></ruby><ruby>時間<rt>じかん</rt></ruby>・<ruby>必要<rt>ひつよう</rt></ruby><ruby>条件<rt>じょうけん</rt></ruby>を<ruby>示<rt>しめ</rt></ruby>す。",
+        "nuance_en": "Follows only verb dictionary form; pairs with 使う, 便利だ, 必要だ, かかる, or いい to state utility or requirement.",
+        "example": "<ruby>新<rt>あたら</rt></ruby>しい<ruby>言葉<rt>ことば</rt></ruby>を<ruby>覚<rt>おぼ</rt></ruby>えるのに、フラッシュカードが<ruby>役に立<rt>やくにた</rt></ruby>ちます。"
+      },
+      {
+        "form": "〜ために",
+        "form_en": "in order to ~ (goal)",
+        "badge": "意志的行動の目的",
+        "badge_type": "neutral",
+        "nuance_ja": "「<ruby>動詞<rt>どうし</rt></ruby><ruby>辞書<rt>じしょ</rt></ruby><ruby>形<rt>けい</rt></ruby>／<ruby>名詞<rt>めいし</rt></ruby>＋の」に<ruby>接続<rt>せつぞく</rt></ruby>。<ruby>後<rt>うし</rt></ruby>ろに「<ruby>勉強<rt>べんきょう</rt></ruby>する・<ruby>貯金<rt>ちょきん</rt></ruby>する・<ruby>練習<rt>れんしゅう</rt></ruby>する」など<ruby>話者<rt>わしゃ</rt></ruby>の<ruby>意志<rt>いし</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>行動<rt>こうどう</rt></ruby>が<ruby>来<rt>く</rt></ruby>るときに<ruby>使<rt>つか</rt></ruby>う。",
+        "nuance_en": "Follows verb dictionary form or N+の; used when the main clause is a deliberate action taken to reach a goal.",
+        "example": "<ruby>日本語<rt>にほんご</rt></ruby><ruby>能力<rt>のうりょく</rt></ruby><ruby>試験<rt>しけん</rt></ruby>に<ruby>合格<rt>ごうかく</rt></ruby>するために、<ruby>毎日<rt>まいにち</rt></ruby><ruby>漢字<rt>かんじ</rt></ruby>を<ruby>練習<rt>れんしゅう</rt></ruby>しています。"
+      },
+      {
+        "form": "〜のに（<ruby>逆接<rt>ぎゃくせつ</rt></ruby>）",
+        "form_en": "even though ~ (regret)",
+        "badge": "予想外・不満",
+        "badge_type": "bad",
+        "nuance_ja": "<ruby>普通<rt>ふつう</rt></ruby><ruby>形<rt>けい</rt></ruby>（<ruby>名詞<rt>めいし</rt></ruby>・な<ruby>形容詞<rt>けいようし</rt></ruby>は「な」）に<ruby>接続<rt>せつぞく</rt></ruby>。<ruby>予想<rt>よそう</rt></ruby>に<ruby>反<rt>はん</rt></ruby>する<ruby>結果<rt>けっか</rt></ruby>に<ruby>対<rt>たい</rt></ruby>する<ruby>驚<rt>おどろ</rt></ruby>きや<ruby>不満<rt>ふまん</rt></ruby>・<ruby>残念<rt>ざんねん</rt></ruby>な<ruby>気持<rt>きも</rt></ruby>ちを<ruby>表<rt>あらわ</rt></ruby>す<ruby>全<rt>まった</rt></ruby>く<ruby>別<rt>べつ</rt></ruby>の<ruby>用法<rt>ようほう</rt></ruby>。",
+        "nuance_en": "Follows plain forms (with な for nouns/な-adj). A separate usage expressing surprise, disappointment, or frustration.",
+        "example": "<ruby>一生懸命<rt>いっしょうけんめい</rt></ruby><ruby>練習<rt>れんしゅう</rt></ruby>したのに、<ruby>試合<rt>しあい</rt></ruby>で<ruby>負<rt>ま</rt></ruby>けてしまいました。"
+      }
+    ]
+  },
+  "88": {
+    "formula": "<ruby>動詞<rt>どうし</rt></ruby><ruby>普通<rt>ふつう</rt></ruby><ruby>形<rt>けい</rt></ruby>／い<ruby>形容詞<rt>けいようし</rt></ruby> ＋<strong>のは</strong>＋ 【<ruby>強調<rt>きょうちょう</rt></ruby>したい<ruby>内容<rt>ないよう</rt></ruby>】＋<strong>だ／です</strong><br>な<ruby>形容詞<rt>けいようし</rt></ruby>・<ruby>名詞<rt>めいし</rt></ruby> ＋<strong>なのは</strong>＋ 【<ruby>強調<rt>きょうちょう</rt></ruby>したい<ruby>内容<rt>ないよう</rt></ruby>】＋<strong>だ／です</strong><br>（※<ruby>理由<rt>りゆう</rt></ruby>を<ruby>強調<rt>きょうちょう</rt></ruby>するときは「〜<strong>のは</strong>〜<strong>からだ／からです</strong>」）",
+    "notes_ja": "<ruby>文<rt>ぶん</rt></ruby>の<ruby>一部<rt>いちぶ</rt></ruby>を<ruby>後<rt>うし</rt></ruby>ろに<ruby>動<rt>うご</rt></ruby>かして「〜のは〜だ／です」の<ruby>形<rt>かたち</rt></ruby>にすることで、<ruby>文末<rt>ぶんまつ</rt></ruby>の<ruby>要素<rt>ようそ</rt></ruby>にスポットライトを<ruby>当<rt>あ</rt></ruby>てる<ruby>強調<rt>きょうちょう</rt></ruby><ruby>構文<rt>こうぶん</rt></ruby>です。<ruby>動詞<rt>どうし</rt></ruby>・い<ruby>形容詞<rt>けいようし</rt></ruby>は<ruby>普通<rt>ふつう</rt></ruby><ruby>形<rt>けい</rt></ruby>のまま、な<ruby>形容詞<rt>けいようし</rt></ruby>・<ruby>名詞<rt>めいし</rt></ruby>は「な」を<ruby>挟<rt>はさ</rt></ruby>んで「〜なのは」にします。<ruby>理由<rt>りゆう</rt></ruby>を<ruby>強調<rt>きょうちょう</rt></ruby>する<ruby>場合<rt>ばあい</rt></ruby>は<ruby>必<rt>かなら</rt></ruby>ず<ruby>文末<rt>ぶんまつ</rt></ruby>を「〜からだ／からです」で<ruby>結<rt>むす</rt></ruby>びます。",
+    "notes_en": "A cleft sentence that moves the key element to the end right before だ／です to put it in the spotlight. Attach のは directly to verb plain forms and い-adjectives, and なのは to な-adjectives and nouns. When highlighting a reason, always end the sentence with からだ／からです.",
+    "nuance_ja": "<ruby>話し手<rt>はなして</rt></ruby>と<ruby>聞き手<rt>ききて</rt></ruby>のあいだで<ruby>前提<rt>ぜんてい</rt></ruby>となっている<ruby>情報<rt>じょうほう</rt></ruby>を「〜のは」の<ruby>主題<rt>しゅだい</rt></ruby>として<ruby>先<rt>さき</rt></ruby>に<ruby>置<rt>お</rt></ruby>き、<ruby>本当<rt>ほんとう</rt></ruby>に<ruby>伝<rt>つた</rt></ruby>えたい<ruby>新<rt>あたら</rt></ruby>しい<ruby>情報<rt>じょうほう</rt></ruby>（<ruby>人<rt>ひと</rt></ruby>・<ruby>時<rt>じ</rt></ruby>・<ruby>場所<rt>ばしょ</rt></ruby>・<ruby>物<rt>もの</rt></ruby>・<ruby>理由<rt>りゆう</rt></ruby>など）を<ruby>文末<rt>ぶんまつ</rt></ruby>の「〜だ／です」に<ruby>配置<rt>はいち</rt></ruby>して<ruby>際立<rt>きわだ</rt></ruby>たせる<ruby>構文<rt>こうぶん</rt></ruby>です。たとえば「<ruby>小林<rt>こばやし</rt></ruby>さんは<ruby>字<rt>じ</rt></ruby>が<ruby>一番<rt>いちばん</rt></ruby>きれいです」よりも「<ruby>一番<rt>いちばん</rt></ruby><ruby>字<rt>じ</rt></ruby>がきれいなのは<ruby>小林<rt>こばやし</rt></ruby>さんです」と<ruby>言<rt>い</rt></ruby>うほうが、「<ruby>誰<rt>だれ</rt></ruby>が<ruby>一番<rt>いちばん</rt></ruby>きれいかといえば、まさに<ruby>小林<rt>こばやし</rt></ruby>さんだ」という<ruby>強<rt>つよ</rt></ruby>い<ruby>焦点<rt>しょうてん</rt></ruby>が<ruby>生<rt>う</rt></ruby>まれます。<ruby>会話<rt>かいわ</rt></ruby>で<ruby>相手<rt>あいて</rt></ruby>の<ruby>質問<rt>しつもん</rt></ruby>に<ruby>的<rt>まと</rt></ruby>を<ruby>射<rt>い</rt></ruby>て<ruby>答<rt>こた</rt></ruby>えるとき、スピーチで<ruby>要点<rt>ようてん</rt></ruby>を<ruby>強調<rt>きょうちょう</rt></ruby>するとき、さらに「〜のは〜からだ」の<ruby>形<rt>かたち</rt></ruby>で<ruby>理由<rt>りゆう</rt></ruby>をわかりやすく<ruby>説明<rt>せつめい</rt></ruby>するときにも<ruby>非常<rt>ひじょう</rt></ruby>に<ruby>効果<rt>こうか</rt></ruby><ruby>的<rt>てき</rt></ruby>です。",
+    "nuance_en": "Places shared or presupposed background information first as the topic before のは, then spotlights the new, crucial information (person, time, place, object, or reason) right before だ／です. Compared to a flat sentence, saying 一番字がきれいなのは小林さんです focuses strongly on 'who it is'. It is highly effective when answering questions clearly, emphasizing key points in a presentation, or explaining a reason.",
+    "trap_ja": "<ruby>英語<rt>えいご</rt></ruby>の what / the thing に<ruby>引<rt>ひ</rt></ruby>かれて、<ruby>人<rt>ひと</rt></ruby>や<ruby>時<rt>とき</rt></ruby>・<ruby>理由<rt>りゆう</rt></ruby>を<ruby>指<rt>さ</rt></ruby>す<ruby>場面<rt>ばめん</rt></ruby>で「ことは」を<ruby>使<rt>つか</rt></ruby>ってしまう<ruby>誤用<rt>ごよう</rt></ruby>が<ruby>非常<rt>ひじょう</rt></ruby>に<ruby>多<rt>おお</rt></ruby>く<ruby>見<rt>み</rt></ruby>られます（<ruby>誤<rt>あやま</rt></ruby>：<ruby>一番<rt>いちばん</rt></ruby><ruby>親切<rt>しんせつ</rt></ruby>なことは<ruby>佐藤<rt>さとう</rt></ruby>さんです → <ruby>正<rt>ただし</rt></ruby>：<ruby>一番<rt>いちばん</rt></ruby><ruby>親切<rt>しんせつ</rt></ruby>なのは<ruby>佐藤<rt>さとう</rt></ruby>さんです）。また、な<ruby>形容詞<rt>けいようし</rt></ruby>や<ruby>名詞<rt>めいし</rt></ruby>の<ruby>後<rt>うし</rt></ruby>ろの「な」を<ruby>落<rt>お</rt></ruby>として「<ruby>便利<rt>べんり</rt></ruby>のは」「<ruby>休<rt>やす</rt></ruby>みのは」としたり、<ruby>理由<rt>りゆう</rt></ruby>の<ruby>文末<rt>ぶんまつ</rt></ruby>で「から」を<ruby>忘<rt>わす</rt></ruby>れて「<ruby>遅<rt>おく</rt></ruby>れたのは<ruby>電車<rt>でんしゃ</rt></ruby>が<ruby>止<rt>と</rt></ruby>まったです」と<ruby>書<rt>か</rt></ruby>いてしまうミスにも<ruby>注意<rt>ちゅうい</rt></ruby>しましょう。",
+    "trap_en": "Learners often overuse ことは when focusing on a person, time, place, or reason—for example, saying 一番親切なことは佐藤さんです instead of 一番親切なのは佐藤さんです. Other frequent traps include dropping な after な-adjectives or nouns (便利のは → 便利なのは) and forgetting から at the end of reason clefts (遅れたのは電車が止まったからです).",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "<ruby>強調<rt>きょうちょう</rt></ruby>する<ruby>対象<rt>たいしょう</rt></ruby>が<ruby>人<rt>ひと</rt></ruby>（<ruby>佐藤<rt>さとう</rt></ruby>さん）のとき、「ことは」は<ruby>使<rt>つか</rt></ruby>えません。「のは」を<ruby>使<rt>つか</rt></ruby>います。",
+        "reason_en": "ことは cannot be used when the focused element is a person; のは is required.",
+        "sentence": "この<ruby>職場<rt>しょくば</rt></ruby>で<ruby>一番<rt>いちばん</rt></ruby>パソコンに<ruby>詳<rt>くわ</rt></ruby>しいことは<ruby>佐藤<rt>さとう</rt></ruby>さんです。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "<ruby>理由<rt>りゆう</rt></ruby>を<ruby>強調<rt>きょうちょう</rt></ruby>する<ruby>分裂<rt>ぶんれつ</rt></ruby><ruby>文<rt>ぶん</rt></ruby>では、<ruby>文末<rt>ぶんまつ</rt></ruby>に「からです」が<ruby>必要<rt>ひつよう</rt></ruby>です。",
+        "reason_en": "In a cleft sentence highlighting a reason, the sentence must end with からです.",
+        "sentence": "<ruby>私<rt>わたし</rt></ruby>が<ruby>日本<rt>にほん</rt></ruby>に<ruby>来<rt>き</rt></ruby>たのは、<ruby>建築<rt>けんちく</rt></ruby>を<ruby>勉強<rt>べんきょう</rt></ruby>したいです。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "な<ruby>形容詞<rt>けいようし</rt></ruby>＋「なのは」と<ruby>文末<rt>ぶんまつ</rt></ruby>の「からです」が<ruby>正<rt>ただ</rt></ruby>しく<ruby>呼応<rt>こおう</rt></ruby>し、<ruby>理由<rt>りゆう</rt></ruby>を<ruby>明確<rt>めいかく</rt></ruby>に<ruby>強調<rt>きょうちょう</rt></ruby>しています。",
+        "reason_en": "Properly pairs な-adjective + なのは with からです at the end to clearly emphasize the reason.",
+        "sentence": "このカフェが<ruby>人気<rt>にんき</rt></ruby>なのは、<ruby>焼<rt>や</rt></ruby>きたてのパンがとてもおいしいからです。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "〜のは〜だ",
+        "form_en": "the one/time/reason that ~ is ...",
+        "badge": "人・時・場所・理由に万能",
+        "badge_type": "good",
+        "nuance_ja": "<ruby>人<rt>ひと</rt></ruby>・<ruby>物<rt>もの</rt></ruby>・<ruby>時<rt>じ</rt></ruby>・<ruby>場所<rt>ばしょ</rt></ruby>・<ruby>理由<rt>りゆう</rt></ruby>など<ruby>幅広<rt>はばひろ</rt></ruby>い<ruby>要素<rt>ようそ</rt></ruby>を<ruby>文末<rt>ぶんまつ</rt></ruby>で<ruby>強調<rt>きょうちょう</rt></ruby>できる<ruby>分裂<rt>ぶんれつ</rt></ruby><ruby>文<rt>ぶん</rt></ruby>。<ruby>口語<rt>こうご</rt></ruby>でも<ruby>書き言葉<rt>かきことば</rt></ruby>でも<ruby>自然<rt>しぜん</rt></ruby>に<ruby>使<rt>つか</rt></ruby>える。",
+        "nuance_en": "Versatile cleft focus structure that highlights people, things, times, places, or reasons naturally in speech and writing.",
+        "example": "<ruby>私<rt>わたし</rt></ruby>が<ruby>生<rt>う</rt></ruby>まれたのは、<ruby>雪<rt>ゆき</rt></ruby>の<ruby>多<rt>おお</rt></ruby>い<ruby>東北<rt>とうほく</rt></ruby>の<ruby>町<rt>まち</rt></ruby>です。"
+      },
+      {
+        "form": "〜ことは〜だ",
+        "form_en": "what ~ is ... (abstract matter)",
+        "badge": "抽象的な事柄・内容限定",
+        "badge_type": "neutral",
+        "nuance_ja": "「<ruby>言<rt>い</rt></ruby>いたいこと」「<ruby>大切<rt>たいせつ</rt></ruby>なこと」など<ruby>抽象<rt>ちゅうしょう</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>内容<rt>ないよう</rt></ruby>・<ruby>事項<rt>じこう</rt></ruby>を<ruby>文末<rt>ぶんまつ</rt></ruby>で<ruby>説明<rt>せつめい</rt></ruby>するときに<ruby>使<rt>つか</rt></ruby>う。<ruby>人<rt>ひと</rt></ruby>や<ruby>日時<rt>にちじ</rt></ruby>・<ruby>場所<rt>ばしょ</rt></ruby>には<ruby>使<rt>つか</rt></ruby>えない。",
+        "nuance_en": "Used when defining an abstract matter, action, or point ('what is important is...'). Cannot focus a person, place, or time.",
+        "example": "<ruby>毎日<rt>まいにち</rt></ruby><ruby>続<rt>つづ</rt></ruby>けることは、<ruby>語学<rt>ごがく</rt></ruby>の<ruby>上達<rt>じょうたつ</rt></ruby>に<ruby>一番<rt>いちばん</rt></ruby><ruby>大切<rt>たいせつ</rt></ruby>なことです。"
+      },
+      {
+        "form": "〜のだ／んです",
+        "form_en": "it is that ~ (explanation)",
+        "badge": "文全体の説明・理由",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>特定<rt>とくてい</rt></ruby>の1<ruby>語<rt>ご</rt></ruby>を<ruby>強調<rt>きょうちょう</rt></ruby>するのではなく、<ruby>文<rt>ぶん</rt></ruby><ruby>全体<rt>ぜんたい</rt></ruby>を「<ruby>事情<rt>じじょう</rt></ruby>の<ruby>説明<rt>せつめい</rt></ruby>」「<ruby>理由<rt>りゆう</rt></ruby>の<ruby>補足<rt>ほそく</rt></ruby>」「<ruby>確認<rt>かくにん</rt></ruby>」としてまとめる<ruby>文末<rt>ぶんまつ</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>。",
+        "nuance_en": "Frames the entire sentence as an explanation, background reason, or confirmation rather than spotlighting a single element.",
+        "example": "すみません、<ruby>電車<rt>でんしゃ</rt></ruby>が<ruby>遅<rt>おく</rt></ruby>れて<ruby>間に合<rt>まにあ</rt></ruby>わなかったんです。"
+      }
+    ]
+  },
+  "89": {
+    "formula": "<ruby>普通<rt>ふつう</rt></ruby><ruby>形<rt>けい</rt></ruby>（<ruby>動詞<rt>どうし</rt></ruby>・い<ruby>形容詞<rt>けいようし</rt></ruby>・な<ruby>形容詞<rt>けいようし</rt></ruby>だ・<ruby>名詞<rt>めいし</rt></ruby>だ）＋<strong>ということ</strong><br>（※「〜<strong>ということを</strong><ruby>知<rt>し</rt></ruby>る／<ruby>忘<rt>わす</rt></ruby>れる」「つまり〜<strong>ということだ</strong>」「〜<strong>ということは</strong>〜」）",
+    "notes_ja": "<ruby>一<rt>ひと</rt></ruby>つの<ruby>文<rt>ぶん</rt></ruby>や<ruby>事実<rt>じじつ</rt></ruby>をそのまま<ruby>大<rt>おお</rt></ruby>きな<ruby>名詞<rt>めいし</rt></ruby>のかたまりに<ruby>変<rt>か</rt></ruby>える<ruby>表現<rt>ひょうげん</rt></ruby>です。<ruby>動詞<rt>どうし</rt></ruby>・い<ruby>形容詞<rt>けいようし</rt></ruby>は<ruby>普通<rt>ふつう</rt></ruby><ruby>形<rt>けい</rt></ruby>のまま、な<ruby>形容詞<rt>けいようし</rt></ruby>と<ruby>名詞<rt>めいし</rt></ruby>には<ruby>原則<rt>げんそく</rt></ruby>として「だ」を<ruby>付<rt>つ</rt></ruby>けて<ruby>接続<rt>せつぞく</rt></ruby>します（<ruby>例<rt>れい</rt></ruby>：<ruby>大切<rt>たいせつ</rt></ruby>だということ、<ruby>休<rt>やす</rt></ruby>みだということ）。「〜ということを<ruby>知<rt>し</rt></ruby>る」「〜ということだ（<ruby>意味<rt>いみ</rt></ruby>・<ruby>結論<rt>けつろん</rt></ruby>）」の<ruby>形<rt>かたち</rt></ruby>でよく<ruby>使<rt>つか</rt></ruby>われます。",
+    "notes_en": "Nominalizes an entire clause or statement into a noun phrase. Attach directly to verb plain forms and い-adjectives, and keep だ after な-adjectives and nouns (e.g., 大切だということ, 休みだということ). Frequently used in frames like 〜ということを知る and 〜ということだ ('which means ~').",
+    "nuance_ja": "【<ruby>用法<rt>ようほう</rt></ruby>1：<ruby>事実<rt>じじつ</rt></ruby>・<ruby>情報<rt>じょうほう</rt></ruby>の<ruby>名詞<rt>めいし</rt></ruby><ruby>化<rt>か</rt></ruby>】「〜という<ruby>事実<rt>じじつ</rt></ruby>・<ruby>情報<rt>じょうほう</rt></ruby>」をひとまとまりにして、「<ruby>知<rt>し</rt></ruby>る・<ruby>聞<rt>き</rt></ruby>く・<ruby>忘<rt>わす</rt></ruby>れる・<ruby>気<rt>き</rt></ruby>づく・<ruby>伝<rt>つた</rt></ruby>える」などの<ruby>目的<rt>もくてき</rt></ruby><ruby>語<rt>ご</rt></ruby>や<ruby>主語<rt>しゅご</rt></ruby>にします。<ruby>単<rt>たん</rt></ruby>なる「〜こと」と<ruby>違<rt>ちが</rt></ruby>い、<ruby>引用<rt>いんよう</rt></ruby>の「と」が<ruby>入<rt>はい</rt></ruby>るため、<ruby>話<rt>はなし</rt></ruby>の<ruby>内容<rt>ないよう</rt></ruby>やニュース、<ruby>学<rt>まな</rt></ruby>んだ<ruby>知識<rt>ちしき</rt></ruby>を<ruby>客観<rt>きゃっかん</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>枠<rt>わく</rt></ruby>でくくる<ruby>響<rt>ひび</rt></ruby>きがあります。【<ruby>用法<rt>ようほう</rt></ruby>2：<ruby>内容<rt>ないよう</rt></ruby>の<ruby>言い換<rt>いいか</rt></ruby>え・<ruby>結論<rt>けつろん</rt></ruby>】「つまり〜ということだ」「〜ということは、〜ということですね」の<ruby>形<rt>かたち</rt></ruby>で、<ruby>相手<rt>あいて</rt></ruby>の<ruby>話<rt>はなし</rt></ruby>や<ruby>状況<rt>じょうきょう</rt></ruby>から<ruby>導<rt>みちび</rt></ruby>かれる<ruby>意味<rt>いみ</rt></ruby>や<ruby>結論<rt>けつろん</rt></ruby>をわかりやすく<ruby>言い換<rt>いいか</rt></ruby>えて<ruby>確認<rt>かくにん</rt></ruby>するときに<ruby>使<rt>つか</rt></ruby>います。<ruby>議論<rt>ぎろん</rt></ruby>やビジネス<ruby>会話<rt>かいわ</rt></ruby>で<ruby>論理<rt>ろんり</rt></ruby>を<ruby>整理<rt>せいり</rt></ruby>する<ruby>際<rt>さい</rt></ruby>にも<ruby>不可欠<rt>ふかけつ</rt></ruby>な<ruby>表現<rt>ひょうげん</rt></ruby>です。",
+    "nuance_en": "[Usage 1: Nominalizing a fact or piece of information] Wraps a statement with the quotation particle と so it can serve as the object or subject of verbs like 知る, 聞く, 忘れる, or 伝える. Compared to plain 〜こと, it frames the clause objectively as a reported fact, piece of news, or lesson learned. [Usage 2: Paraphrase & conclusion] Used in patterns like つまり〜ということだ and 〜ということは〜 to rephrase what someone said or draw a logical takeaway, making it essential for confirming understanding in everyday and workplace discussions.",
+    "trap_ja": "な<ruby>形容詞<rt>けいようし</rt></ruby>や<ruby>名詞<rt>めいし</rt></ruby>の<ruby>後<rt>うし</rt></ruby>ろで「だ」の<ruby>代<rt>か</rt></ruby>わりに「な」「の」を<ruby>付<rt>つ</rt></ruby>けてしまうミスが<ruby>非常<rt>ひじょう</rt></ruby>に<ruby>多<rt>おお</rt></ruby>く<ruby>見<rt>み</rt></ruby>られます（<ruby>誤<rt>あやま</rt></ruby>：<ruby>明日<rt>あした</rt></ruby>が<ruby>休<rt>やす</rt></ruby>みないうこと／<ruby>休<rt>やす</rt></ruby>みのということ → <ruby>正<rt>ただし</rt></ruby>：<ruby>明日<rt>あした</rt></ruby>が<ruby>休<rt>やす</rt></ruby>みだということ）。<ruby>引用<rt>いんよう</rt></ruby>の「と」の<ruby>前<rt>まえ</rt></ruby>は<ruby>文<rt>ぶん</rt></ruby>の<ruby>言い切<rt>いいき</rt></ruby>り<ruby>形<rt>がた</rt></ruby>（<ruby>普通<rt>ふつう</rt></ruby><ruby>形<rt>けい</rt></ruby>）になるのが<ruby>原則<rt>げんそく</rt></ruby>です。また、<ruby>丁寧<rt>ていねい</rt></ruby><ruby>体<rt>たい</rt></ruby>の「<ruby>行<rt>い</rt></ruby>きますということ」は<ruby>直接<rt>ちょくせつ</rt></ruby><ruby>引用<rt>いんよう</rt></ruby>でない<ruby>限<rt>かぎ</rt></ruby>り<ruby>不自然<rt>ふしぜん</rt></ruby>なので<ruby>普通<rt>ふつう</rt></ruby><ruby>形<rt>けい</rt></ruby>「<ruby>行<rt>い</rt></ruby>くということ」にしましょう。",
+    "trap_en": "A very common error is placing な or の before ということ after な-adjectives or nouns (e.g., 休みのということ or 親切なということ instead of 休みだということ / 親切だということ). Because と quotes a complete clause, it takes the plain form with だ. Also avoid polite forms like 行きますということ unless directly quoting someone verbatim.",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "<ruby>引用<rt>いんよう</rt></ruby>の「と」の<ruby>前<rt>まえ</rt></ruby>は<ruby>名詞<rt>めいし</rt></ruby>の<ruby>連体<rt>れんたい</rt></ruby><ruby>形<rt>がた</rt></ruby>「の」ではなく、<ruby>普通<rt>ふつう</rt></ruby><ruby>形<rt>けい</rt></ruby>の「だ」を<ruby>使<rt>つか</rt></ruby>います。",
+        "reason_en": "Before the quotation particle と, use plain だ rather than の after a noun.",
+        "sentence": "<ruby>明日<rt>あした</rt></ruby>が<ruby>提出<rt>ていしゅつ</rt></ruby><ruby>日<rt>び</rt></ruby>のということをすっかり<ruby>忘<rt>わす</rt></ruby>れていました。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "な<ruby>形容詞<rt>けいようし</rt></ruby>も「な」ではなく「だ」を<ruby>付<rt>つ</rt></ruby>けて「<ruby>大切<rt>たいせつ</rt></ruby>だということ」にします。",
+        "reason_en": "な-adjectives also take だ (not な) before ということ.",
+        "sentence": "<ruby>今回<rt>こんかい</rt></ruby>の<ruby>経験<rt>けいけん</rt></ruby>を<ruby>通<rt>とお</rt></ruby>して、<ruby>準備<rt>じゅんび</rt></ruby>が<ruby>大切<rt>たいせつ</rt></ruby>なということを<ruby>学<rt>まな</rt></ruby>びました。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "<ruby>名詞<rt>めいし</rt></ruby>＋「だということ」で<ruby>事実<rt>じじつ</rt></ruby>を<ruby>名詞<rt>めいし</rt></ruby><ruby>化<rt>か</rt></ruby>し、「<ruby>忘<rt>わす</rt></ruby>れていた」の<ruby>目的<rt>もくてき</rt></ruby><ruby>語<rt>ご</rt></ruby>に<ruby>正<rt>ただ</rt></ruby>しくつなげています。",
+        "reason_en": "Correctly uses noun + だということ to nominalize the fact as the object of 忘れていました.",
+        "sentence": "<ruby>今日<rt>きょう</rt></ruby>が<ruby>母<rt>はは</rt></ruby>の<ruby>誕生<rt>たんじょう</rt></ruby><ruby>日<rt>び</rt></ruby>だということを、<ruby>朝<rt>あさ</rt></ruby>になって<ruby>思い出<rt>おもいだ</rt></ruby>しました。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "〜ということ",
+        "form_en": "the fact that ~ / means that ~",
+        "badge": "事実・情報・言い換え",
+        "badge_type": "good",
+        "nuance_ja": "<ruby>知識<rt>ちしき</rt></ruby>・ニュース・<ruby>話<rt>はなし</rt></ruby>の<ruby>内容<rt>ないよう</rt></ruby>を<ruby>客観<rt>きゃっかん</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>名詞<rt>めいし</rt></ruby><ruby>化<rt>か</rt></ruby>したり、「つまり〜という<ruby>意味<rt>いみ</rt></ruby>だ」と<ruby>言い換<rt>いいか</rt></ruby>えたりする<ruby>万能<rt>ばんのう</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>。",
+        "nuance_en": "Objectively nominalizes facts, news, or information, and also paraphrases meaning or conclusions ('that means ~').",
+        "example": "<ruby>彼<rt>かれ</rt></ruby>が<ruby>来<rt>こ</rt></ruby>ないということは、<ruby>電車<rt>でんしゃ</rt></ruby>が<ruby>遅<rt>おく</rt></ruby>れているのかもしれません。"
+      },
+      {
+        "form": "〜こと",
+        "form_en": "doing ~ (general nominalizer)",
+        "badge": "行為・一般的な事柄",
+        "badge_type": "neutral",
+        "nuance_ja": "「<ruby>泳<rt>およ</rt></ruby>ぐこと」「<ruby>本<rt>ほん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>むこと」など<ruby>行為<rt>こうい</rt></ruby>や<ruby>習慣<rt>しゅうかん</rt></ruby>を<ruby>名詞<rt>めいし</rt></ruby><ruby>化<rt>か</rt></ruby>する<ruby>基本形<rt>きほんけい</rt></ruby>。<ruby>伝聞<rt>でんぶん</rt></ruby><ruby>情報<rt>じょうほう</rt></ruby>や<ruby>結論<rt>けつろん</rt></ruby>の<ruby>言い換<rt>いいか</rt></ruby>えには<ruby>使<rt>つか</rt></ruby>いにくい。",
+        "nuance_en": "Basic nominalizer for actions, hobbies, or general concepts (e.g., 'swimming'). Less suited for quoting news or paraphrasing.",
+        "example": "<ruby>私<rt>わたし</rt></ruby>の<ruby>趣味<rt>しゅみ</rt></ruby>は、<ruby>休日<rt>きゅうじつ</rt></ruby>に<ruby>美術館<rt>びじゅつかん</rt></ruby>をめぐることです。"
+      },
+      {
+        "form": "〜というのは",
+        "form_en": "as for ~ / what ~ means is",
+        "badge": "言葉の定義・話題説明",
+        "badge_type": "neutral",
+        "nuance_ja": "ある<ruby>単語<rt>たんご</rt></ruby>や<ruby>表現<rt>ひょうげん</rt></ruby>を<ruby>取り上<rt>とりあ</rt></ruby>げて、その<ruby>意味<rt>いみ</rt></ruby>や<ruby>定義<rt>ていぎ</rt></ruby>を<ruby>詳<rt>くわ</rt></ruby>しく<ruby>説明<rt>せつめい</rt></ruby>するときに<ruby>使<rt>つか</rt></ruby>う<ruby>主題<rt>しゅだい</rt></ruby><ruby>提示<rt>ていじ</rt></ruby>パターン。",
+        "nuance_en": "Highlights a specific word or expression as the topic in order to define or explain what it means.",
+        "example": "「おすそわけ」というのは、もらった<ruby>物<rt>もの</rt></ruby>を<ruby>周囲<rt>しゅうい</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>にも<ruby>分<rt>わ</rt></ruby>けることです。"
+      }
+    ]
+  },
+  "90": {
+    "formula": "【<ruby>名称<rt>めいしょう</rt></ruby>】<ruby>名詞<rt>めいし</rt></ruby>（<ruby>名前<rt>なまえ</rt></ruby>）＋<strong>という</strong>＋ <ruby>名詞<rt>めいし</rt></ruby>（<ruby>種類<rt>しゅるい</rt></ruby>）<br>【<ruby>内容<rt>ないよう</rt></ruby>】<ruby>普通<rt>ふつう</rt></ruby><ruby>形<rt>けい</rt></ruby>（<ruby>動詞<rt>どうし</rt></ruby>・い<ruby>形容詞<rt>けいようし</rt></ruby>・な<ruby>形容詞<rt>けいようし</rt></ruby>だ・<ruby>名詞<rt>めいし</rt></ruby>だ）＋<strong>という</strong>＋ <ruby>名詞<rt>めいし</rt></ruby>（<ruby>話<rt>はなし</rt></ruby>・ニュース・<ruby>連絡<rt>れんらく</rt></ruby>・<ruby>予定<rt>よてい</rt></ruby>・<ruby>目標<rt>もくひょう</rt></ruby>など）",
+    "notes_ja": "<ruby>後<rt>うし</rt></ruby>ろの<ruby>名詞<rt>めいし</rt></ruby>を<ruby>修飾<rt>しゅうしょく</rt></ruby>する<ruby>表現<rt>ひょうげん</rt></ruby>で、<ruby>大<rt>おお</rt></ruby>きく2つの<ruby>接続<rt>せつぞく</rt></ruby>があります。<ruby>名前<rt>なまえ</rt></ruby>を<ruby>紹介<rt>しょうかい</rt></ruby>するときは「<ruby>名詞<rt>めいし</rt></ruby>＋という＋<ruby>名詞<rt>めいし</rt></ruby>」（<ruby>例<rt>れい</rt></ruby>：ななほというカフェ）、<ruby>話<rt>はなし</rt></ruby>や<ruby>予定<rt>よてい</rt></ruby>の<ruby>具体<rt>ぐたい</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>内容<rt>ないよう</rt></ruby>を<ruby>説明<rt>せつめい</rt></ruby>するときは「<ruby>普通<rt>ふつう</rt></ruby><ruby>形<rt>けい</rt></ruby>＋という＋<ruby>抽象<rt>ちゅうしょう</rt></ruby><ruby>名詞<rt>めいし</rt></ruby>」（<ruby>例<rt>れい</rt></ruby>：<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>るという<ruby>予報<rt>よほう</rt></ruby>）の<ruby>形<rt>かたち</rt></ruby>を<ruby>使<rt>つか</rt></ruby>います。な<ruby>形容詞<rt>けいようし</rt></ruby>・<ruby>名詞<rt>めいし</rt></ruby>は<ruby>普通<rt>ふつう</rt></ruby><ruby>形<rt>けい</rt></ruby>「だ」を<ruby>伴<rt>ともな</rt></ruby>います。",
+    "notes_en": "Modifies a following noun in two main ways: (1) Name + という + Category Noun (e.g., ななほというカフェ, 'a cafe called Nanaho'), and (2) Plain-form clause + という + Abstract Noun such as 話, ニュース, 連絡, 予定, or 目標 (e.g., 雨が降るという予報).",
+    "nuance_ja": "【<ruby>用法<rt>ようほう</rt></ruby>1：<ruby>名称<rt>めいしょう</rt></ruby>の<ruby>紹介<rt>しょうかい</rt></ruby>（called / named）】<ruby>聞き手<rt>ききて</rt></ruby>がまだ<ruby>知<rt>し</rt></ruby>らない<ruby>可能<rt>かのう</rt></ruby><ruby>性<rt>せい</rt></ruby>のある<ruby>人名<rt>じんめい</rt></ruby>・<ruby>店名<rt>てんめい</rt></ruby>・<ruby>地名<rt>ちめい</rt></ruby>・<ruby>作品<rt>さくひん</rt></ruby><ruby>名<rt>めい</rt></ruby>・<ruby>言葉<rt>ことば</rt></ruby>などを、「〜という<ruby>名前<rt>なまえ</rt></ruby>（<ruby>種類<rt>しゅるい</rt></ruby>）の〇〇」と<ruby>親切<rt>しんせつ</rt></ruby>に<ruby>紹介<rt>しょうかい</rt></ruby>するときに<ruby>使<rt>つか</rt></ruby>います。たとえば「<ruby>吉田<rt>よしだ</rt></ruby>さんという<ruby>方<rt>ほう</rt></ruby>から<ruby>電話<rt>でんわ</rt></ruby>がありました」と<ruby>言<rt>い</rt></ruby>うと、<ruby>相手<rt>あいて</rt></ruby>が<ruby>吉田<rt>よしだ</rt></ruby>さんを<ruby>知<rt>し</rt></ruby>らないかもしれないという<ruby>配慮<rt>はいりょ</rt></ruby>が<ruby>伝<rt>つた</rt></ruby>わります。【<ruby>用法<rt>ようほう</rt></ruby>2：<ruby>内容<rt>ないよう</rt></ruby>の<ruby>同格<rt>どうかく</rt></ruby><ruby>修飾<rt>しゅうしょく</rt></ruby>】「<ruby>連絡<rt>れんらく</rt></ruby>・ニュース・うわさ・<ruby>計画<rt>けいかく</rt></ruby>・<ruby>気持<rt>きも</rt></ruby>ち・<ruby>目標<rt>もくひょう</rt></ruby>」といった<ruby>抽象<rt>ちゅうしょう</rt></ruby><ruby>名詞<rt>めいし</rt></ruby>の<ruby>中身<rt>なかみ</rt></ruby>を<ruby>具体<rt>ぐたい</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>説明<rt>せつめい</rt></ruby>する<ruby>働<rt>はたら</rt></ruby>きです。「<ruby>遅<rt>おく</rt></ruby>れるという<ruby>連絡<rt>れんらく</rt></ruby>」のように、「<ruby>連絡<rt>れんらく</rt></ruby>の<ruby>中身<rt>なかみ</rt></ruby>＝<ruby>遅<rt>おく</rt></ruby>れる」と<ruby>明確<rt>めいかく</rt></ruby>に<ruby>結<rt>むす</rt></ruby>びつけることで、すっきりした<ruby>自然<rt>しぜん</rt></ruby>な<ruby>日本語<rt>にほんご</rt></ruby>になります。",
+    "nuance_en": "[Usage 1: Introducing a name] Politely introduces a person, shop, town, book, or word that the listener may not know yet by pairing its name with its category ('a cafe called Nanaho', 'someone named Yoshida-san'). [Usage 2: Appositive content modifier] Specifies the exact content of an abstract noun such as 連絡 (message), ニュース (news), 予定 (plan), 目標 (goal), or 気持ち (feeling). Connecting the clause and noun with という makes the relationship crisp and natural.",
+    "trap_ja": "<ruby>名称<rt>めいしょう</rt></ruby>を<ruby>紹介<rt>しょうかい</rt></ruby>するときに<ruby>英語<rt>えいご</rt></ruby>の of の<ruby>感覚<rt>かんかく</rt></ruby>で「『ななほ』のカフェ」としたり、<ruby>内容<rt>ないよう</rt></ruby><ruby>修飾<rt>しゅうしょく</rt></ruby>で「という」を<ruby>抜<rt>ぬ</rt></ruby>いて「<ruby>加藤<rt>かとう</rt></ruby>さんが<ruby>遅<rt>おく</rt></ruby>れる<ruby>連絡<rt>れんらく</rt></ruby>がありました」と<ruby>直訳<rt>ちょくやく</rt></ruby>したりする<ruby>誤用<rt>ごよう</rt></ruby>が<ruby>非常<rt>ひじょう</rt></ruby>に<ruby>多<rt>おお</rt></ruby>く<ruby>見<rt>み</rt></ruby>られます。また、<ruby>聞き手<rt>ききて</rt></ruby>が<ruby>当然<rt>とうぜん</rt></ruby><ruby>知<rt>し</rt></ruby>っている<ruby>有名<rt>ゆうめい</rt></ruby>な<ruby>国<rt>くに</rt></ruby>や<ruby>身近<rt>みぢか</rt></ruby>な<ruby>家族<rt>かぞく</rt></ruby>に「<ruby>日本<rt>にほん</rt></ruby>という<ruby>国<rt>くに</rt></ruby>に<ruby>行<rt>い</rt></ruby>きます」「<ruby>田中<rt>たなか</rt></ruby>さん（<ruby>同僚<rt>どうりょう</rt></ruby>）という<ruby>人<rt>ひと</rt></ruby>」と<ruby>付<rt>つ</rt></ruby>けると、よそよそしく<ruby>不自然<rt>ふしぜん</rt></ruby>に<ruby>聞<rt>き</rt></ruby>こえる<ruby>点<rt>てん</rt></ruby>にも<ruby>注意<rt>ちゅうい</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>です。",
+    "trap_en": "Learners frequently substitute の for という when introducing a name (『ななほ』のカフェ) or omit という before abstract content nouns (加藤さんが遅れる連絡がありました instead of 遅れるという連絡). Also avoid using という for people or places the listener obviously knows well (like a close mutual colleague), as it sounds overly distant.",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「<ruby>連絡<rt>れんらく</rt></ruby>」の<ruby>中身<rt>なかみ</rt></ruby>を<ruby>文<rt>ぶん</rt></ruby>で<ruby>説明<rt>せつめい</rt></ruby>するときは、<ruby>間<rt>ま</rt></ruby>に「という」を<ruby>入<rt>い</rt></ruby>れるのが<ruby>自然<rt>しぜん</rt></ruby>です。",
+        "reason_en": "When a clause specifies the content of an abstract noun like 連絡, という is needed to link them.",
+        "sentence": "<ruby>先<rt>さき</rt></ruby>ほど、<ruby>加藤<rt>かとう</rt></ruby>さんから<ruby>電車<rt>でんしゃ</rt></ruby>が<ruby>遅<rt>おく</rt></ruby>れる<ruby>連絡<rt>れんらく</rt></ruby>がありました。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "<ruby>後<rt>うし</rt></ruby>ろの<ruby>名詞<rt>めいし</rt></ruby>「カフェ」を<ruby>修飾<rt>しゅうしょく</rt></ruby>するには、て<ruby>形<rt>かたち</rt></ruby>の「といって」ではなく<ruby>連体<rt>れんたい</rt></ruby><ruby>形<rt>がた</rt></ruby>の「という」を<ruby>使<rt>つか</rt></ruby>います。",
+        "reason_en": "To modify the following noun カフェ, use という rather than the adverbial て-form といって.",
+        "sentence": "はるみの<ruby>駅<rt>えき</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くに『ななほ』といってカフェができました。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "<ruby>聞き手<rt>ききて</rt></ruby>が<ruby>知<rt>し</rt></ruby>らないかもしれない<ruby>店名<rt>てんめい</rt></ruby>と<ruby>種類<rt>しゅるい</rt></ruby>を「〜という」で<ruby>自然<rt>しぜん</rt></ruby>に<ruby>結<rt>むす</rt></ruby>びつけています。",
+        "reason_en": "Naturally links an unfamiliar shop name to its category using 〜という.",
+        "sentence": "はるみの<ruby>駅<rt>えき</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くに『ななほ』というおいしいパン<ruby>屋<rt>や</rt></ruby>さんができました。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "〜という＋<ruby>名詞<rt>めいし</rt></ruby>",
+        "form_en": "called ~ / the fact that ~",
+        "badge": "名称・内容修飾",
+        "badge_type": "good",
+        "nuance_ja": "<ruby>名前<rt>なまえ</rt></ruby>を<ruby>種類<rt>しゅるい</rt></ruby><ruby>名詞<rt>めいし</rt></ruby>に<ruby>結<rt>むす</rt></ruby>ぶ<ruby>用法<rt>ようほう</rt></ruby>と、ニュース・<ruby>連絡<rt>れんらく</rt></ruby>・<ruby>目標<rt>もくひょう</rt></ruby>など<ruby>抽象<rt>ちゅうしょう</rt></ruby><ruby>名詞<rt>めいし</rt></ruby>の<ruby>内容<rt>ないよう</rt></ruby>を<ruby>具体<rt>ぐたい</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>示<rt>しめ</rt></ruby>す<ruby>用法<rt>ようほう</rt></ruby>の<ruby>両方<rt>りょうほう</rt></ruby>に<ruby>広<rt>ひろ</rt></ruby>く<ruby>使<rt>つか</rt></ruby>える。",
+        "nuance_en": "Broadly used both to introduce names with a category noun and to specify the content of abstract nouns like news or plans.",
+        "example": "<ruby>来年<rt>らいねん</rt></ruby>こそ<ruby>試験<rt>しけん</rt></ruby>に<ruby>合格<rt>ごうかく</rt></ruby>したいという<ruby>目標<rt>もくひょう</rt></ruby>を<ruby>立<rt>た</rt></ruby>てました。"
+      },
+      {
+        "form": "〜と<ruby>呼<rt>よ</rt></ruby>ばれる＋<ruby>名詞<rt>めいし</rt></ruby>",
+        "form_en": "known as / called ~",
+        "badge": "別名・愛称・フォーマル",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>世間<rt>せけん</rt></ruby>や<ruby>人々<rt>ひとびと</rt></ruby>からその<ruby>愛称<rt>あいしょう</rt></ruby>・<ruby>通称<rt>つうしょう</rt></ruby>で<ruby>広<rt>ひろ</rt></ruby>く<ruby>呼<rt>よ</rt></ruby>ばれていることを<ruby>表<rt>あらわ</rt></ruby>す。やや<ruby>書き言葉<rt>かきことば</rt></ruby><ruby>寄<rt>よ</rt></ruby>りで、<ruby>単<rt>たん</rt></ruby>なる<ruby>初<rt>はつ</rt></ruby><ruby>見<rt>み</rt></ruby>の<ruby>名前<rt>なまえ</rt></ruby><ruby>紹介<rt>しょうかい</rt></ruby>には<ruby>硬<rt>かた</rt></ruby>い。",
+        "nuance_en": "Indicates a widely known nickname, title, or designation. Slightly literary and too stiff for introducing an ordinary name.",
+        "example": "この<ruby>地域<rt>ちいき</rt></ruby>は「みどりの<ruby>里<rt>さと</rt></ruby>」と<ruby>呼<rt>よ</rt></ruby>ばれる<ruby>美<rt>うつく</rt></ruby>しい<ruby>高原<rt>こうげん</rt></ruby>です。"
+      },
+      {
+        "form": "〜といった＋<ruby>名詞<rt>めいし</rt></ruby>",
+        "form_en": "such as ~ (examples)",
+        "badge": "複数の例示",
+        "badge_type": "neutral",
+        "nuance_ja": "「リンゴやバナナといった<ruby>果物<rt>くだもの</rt></ruby>」のように、<ruby>複数<rt>ふくすう</rt></ruby>の<ruby>具体<rt>ぐたい</rt></ruby><ruby>例<rt>れい</rt></ruby>を<ruby>挙<rt>あ</rt></ruby>げてまとめる<ruby>表現<rt>ひょうげん</rt></ruby>。<ruby>単一<rt>たんいつ</rt></ruby>の<ruby>名称<rt>めいしょう</rt></ruby><ruby>紹介<rt>しょうかい</rt></ruby>には<ruby>使<rt>つか</rt></ruby>わない。",
+        "nuance_en": "Lists one or more representative examples ('fruits such as apples and bananas'). Not used to introduce a single name.",
+        "example": "<ruby>京都<rt>きょうと</rt></ruby>や<ruby>奈良<rt>なら</rt></ruby>といった<ruby>古都<rt>こと</rt></ruby>を<ruby>訪<rt>おとず</rt></ruby>れてみたいです。"
+      }
+    ]
+  },
+  "91": {
+    "formula": "<ruby>普通<rt>ふつう</rt></ruby><ruby>形<rt>けい</rt></ruby>（<ruby>動詞<rt>どうし</rt></ruby>・い<ruby>形容詞<rt>けいようし</rt></ruby>・な<ruby>形容詞<rt>けいようし</rt></ruby>だ・<ruby>名詞<rt>めいし</rt></ruby>だ）＋<strong>と<ruby>言<rt>い</rt></ruby>われている／と<ruby>言<rt>い</rt></ruby>われます</strong><br>（※<ruby>名詞<rt>めいし</rt></ruby>を<ruby>修飾<rt>しゅうしょく</rt></ruby>して「〜<strong>と<ruby>言<rt>い</rt></ruby>われている</strong>＋<ruby>名詞<rt>めいし</rt></ruby>」の<ruby>形<rt>かたち</rt></ruby>でもよく<ruby>使<rt>つか</rt></ruby>う）",
+    "notes_ja": "<ruby>動詞<rt>どうし</rt></ruby>「<ruby>言<rt>い</rt></ruby>う」の<ruby>受身<rt>うけみ</rt></ruby><ruby>進行<rt>しんこう</rt></ruby><ruby>形<rt>がた</rt></ruby>「<ruby>言<rt>い</rt></ruby>われている」を<ruby>使<rt>つか</rt></ruby>い、「<ruby>世間<rt>せけん</rt></ruby><ruby>一般<rt>いっぱん</rt></ruby>で〜と<ruby>広<rt>ひろ</rt></ruby>く<ruby>言<rt>い</rt></ruby>われている」という<ruby>一般<rt>いっぱん</rt></ruby><ruby>伝聞<rt>でんぶん</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>します。<ruby>接続<rt>せつぞく</rt></ruby>は<ruby>普通<rt>ふつう</rt></ruby><ruby>形<rt>けい</rt></ruby>で、な<ruby>形容詞<rt>けいようし</rt></ruby>と<ruby>名詞<rt>めいし</rt></ruby>は<ruby>原則<rt>げんそく</rt></ruby>「だ」を<ruby>付<rt>つ</rt></ruby>けます（<ruby>例<rt>れい</rt></ruby>：<ruby>効果<rt>こうか</rt></ruby><ruby>的<rt>てき</rt></ruby>だと<ruby>言<rt>い</rt></ruby>われている、<ruby>名作<rt>めいさく</rt></ruby>だと<ruby>言<rt>い</rt></ruby>われている）。<ruby>特定<rt>とくてい</rt></ruby>の<ruby>個人<rt>こじん</rt></ruby>を<ruby>主語<rt>しゅご</rt></ruby>にはしません。",
+    "notes_en": "Uses the passive progressive form of 言う (言われている) to express general hearsay ('it is widely said that ~'). Attaches to plain forms, keeping だ after な-adjectives and nouns (e.g., 効果的だと言われている). It does not take a specific individual as the speaker.",
+    "nuance_ja": "「<ruby>誰<rt>だれ</rt></ruby>か<ruby>一<rt>いち</rt></ruby><ruby>人<rt>にん</rt></ruby>の<ruby>意見<rt>いけん</rt></ruby>」ではなく、<ruby>社会<rt>しゃかい</rt></ruby><ruby>全体<rt>ぜんたい</rt></ruby>・<ruby>専門<rt>せんもん</rt></ruby><ruby>家<rt>か</rt></ruby>・<ruby>昔<rt>むかし</rt></ruby>からの<ruby>言い伝<rt>いいつた</rt></ruby>えなど、<ruby>不<rt>ふ</rt></ruby><ruby>特定<rt>とくてい</rt></ruby><ruby>多数<rt>たすう</rt></ruby>の<ruby>人々<rt>ひとびと</rt></ruby>の<ruby>間<rt>ま</rt></ruby>で<ruby>広<rt>ひろ</rt></ruby>く<ruby>信<rt>しん</rt></ruby>じられている<ruby>通説<rt>つうせつ</rt></ruby>・<ruby>常識<rt>じょうしき</rt></ruby>・<ruby>評判<rt>ひょうばん</rt></ruby>を<ruby>客観<rt>きゃっかん</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>述<rt>の</rt></ruby>べる<ruby>表現<rt>ひょうげん</rt></ruby>です。<ruby>健康<rt>けんこう</rt></ruby>や<ruby>生活<rt>せいかつ</rt></ruby>の<ruby>知恵<rt>ちえ</rt></ruby>（「<ruby>朝<rt>あさ</rt></ruby>ごはんを<ruby>食<rt>た</rt></ruby>べると<ruby>集中<rt>しゅうちゅう</rt></ruby><ruby>力<rt>りょく</rt></ruby>が<ruby>高<rt>たか</rt></ruby>まると<ruby>言<rt>い</rt></ruby>われている」）、<ruby>地域<rt>ちいき</rt></ruby>の<ruby>歴史<rt>れきし</rt></ruby>や<ruby>伝説<rt>でんせつ</rt></ruby>（「この<ruby>橋<rt>はし</rt></ruby>は300<ruby>年<rt>ねん</rt></ruby><ruby>前<rt>まえ</rt></ruby>に<ruby>作<rt>つく</rt></ruby>られたと<ruby>言<rt>い</rt></ruby>われている」）、<ruby>名産<rt>めいさん</rt></ruby><ruby>品<rt>ひん</rt></ruby>の<ruby>評判<rt>ひょうばん</rt></ruby>など、ニュース・レポート・<ruby>観光<rt>かんこう</rt></ruby><ruby>案内<rt>あんない</rt></ruby>・<ruby>会話<rt>かいわ</rt></ruby>で<ruby>幅広<rt>はばひろ</rt></ruby>く<ruby>活躍<rt>かつやく</rt></ruby>します。<ruby>話し手<rt>はなして</rt></ruby>が<ruby>自分<rt>じぶん</rt></ruby>の<ruby>断定<rt>だんてい</rt></ruby>を<ruby>避<rt>さ</rt></ruby>けつつ、「<ruby>一般<rt>いっぱん</rt></ruby>にそう<ruby>評価<rt>ひょうか</rt></ruby>されている」と<ruby>説得<rt>せっとく</rt></ruby><ruby>力<rt>りょく</rt></ruby>をもって<ruby>伝<rt>つた</rt></ruby>える<ruby>効果<rt>こうか</rt></ruby>があり、「〜と<ruby>言<rt>い</rt></ruby>われている＋<ruby>名詞<rt>めいし</rt></ruby>」の<ruby>修飾<rt>しゅうしょく</rt></ruby><ruby>形<rt>がた</rt></ruby>も<ruby>非常<rt>ひじょう</rt></ruby>に<ruby>便利<rt>べんり</rt></ruby>です。",
+    "nuance_en": "Objectively reports widely accepted wisdom, expert consensus, local legends, or general reputations held by people in general rather than by one named individual. Frequently used in health advice, travel guides, reports, and everyday conversation ('It is said that eating breakfast improves focus', 'This bridge is said to have been built 300 years ago'). It lends credibility while keeping the speaker's tone neutral and non-assertive.",
+    "trap_ja": "<ruby>最<rt>もっと</rt></ruby>も<ruby>多<rt>おお</rt></ruby>いミスは、<ruby>特定<rt>とくてい</rt></ruby>の<ruby>友人<rt>ゆうじん</rt></ruby>や<ruby>家族<rt>かぞく</rt></ruby>から<ruby>直接<rt>ちょくせつ</rt></ruby><ruby>聞<rt>き</rt></ruby>いた<ruby>話<rt>はなし</rt></ruby>に<ruby>使<rt>つか</rt></ruby>ってしまうことです。「<ruby>鈴木<rt>すずき</rt></ruby>さんが<ruby>明日<rt>あした</rt></ruby>は<ruby>休<rt>やす</rt></ruby>みだと<ruby>言<rt>い</rt></ruby>われている」は<ruby>不自然<rt>ふしぜん</rt></ruby>で、<ruby>個人<rt>こじん</rt></ruby>の<ruby>発言<rt>はつげん</rt></ruby>なら「<ruby>言<rt>い</rt></ruby>っていた」や「<ruby>聞<rt>き</rt></ruby>いた」を<ruby>使<rt>つか</rt></ruby>います。また、<ruby>受身<rt>うけみ</rt></ruby>にし<ruby>忘<rt>わす</rt></ruby>れて「<ruby>朝<rt>あさ</rt></ruby>ごはんは<ruby>体<rt>からだ</rt></ruby>にいいと<ruby>言<rt>い</rt></ruby>っている」とすると「<ruby>誰<rt>だれ</rt></ruby>が<ruby>言<rt>い</rt></ruby>っているのか」が<ruby>欠落<rt>けつらく</rt></ruby>して<ruby>不自然<rt>ふしぜん</rt></ruby>になります。<ruby>直接<rt>ちょくせつ</rt></ruby><ruby>自分<rt>じぶん</rt></ruby>に<ruby>言<rt>い</rt></ruby>われた「〜と<ruby>言<rt>い</rt></ruby>われた」との<ruby>混同<rt>こんどう</rt></ruby>にも<ruby>注意<rt>ちゅうい</rt></ruby>しましょう。",
+    "trap_en": "The most frequent trap is using 〜と言われている for something a single friend told you—for an individual's statement, use と言っていた or と聞いた instead. Conversely, forgetting the passive and saying 朝ごはんは体にいいと言っている sounds odd because no speaker is mentioned. Also distinguish it from 〜と言われた ('someone told me directly').",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "<ruby>特定<rt>とくてい</rt></ruby>の<ruby>友人<rt>ゆうじん</rt></ruby>（<ruby>中村<rt>なかむら</rt></ruby>さん）から<ruby>聞<rt>き</rt></ruby>いた<ruby>予定<rt>よてい</rt></ruby>には<ruby>一般<rt>いっぱん</rt></ruby><ruby>伝聞<rt>でんぶん</rt></ruby>の「と<ruby>言<rt>い</rt></ruby>われている」は<ruby>使<rt>つか</rt></ruby>えません。",
+        "reason_en": "General hearsay と言われている cannot be used for a specific friend's personal schedule.",
+        "sentence": "<ruby>中村<rt>なかむら</rt></ruby>さんは<ruby>今度<rt>こんど</rt></ruby>の<ruby>日曜日<rt>にちようび</rt></ruby>に<ruby>引っ越<rt>ひっこ</rt></ruby>すと<ruby>言<rt>い</rt></ruby>われている。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "<ruby>一般<rt>いっぱん</rt></ruby>の<ruby>通説<rt>つうせつ</rt></ruby>を<ruby>述<rt>の</rt></ruby>べるときは<ruby>能動<rt>のうどう</rt></ruby><ruby>形<rt>がた</rt></ruby>の「<ruby>言<rt>い</rt></ruby>っている」ではなく、<ruby>受身<rt>うけみ</rt></ruby><ruby>形<rt>けい</rt></ruby>の「<ruby>言<rt>い</rt></ruby>われている」にします。",
+        "reason_en": "For general beliefs with no specific speaker, use passive 言われている rather than active 言っている.",
+        "sentence": "<ruby>十分<rt>じゅうぶん</rt></ruby>な<ruby>睡眠<rt>すいみん</rt></ruby>をとることは<ruby>記憶<rt>きおく</rt></ruby><ruby>力<rt>りょく</rt></ruby>に<ruby>良<rt>よ</rt></ruby>いと<ruby>言<rt>い</rt></ruby>っている。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "<ruby>世間<rt>せけん</rt></ruby>で<ruby>広<rt>ひろ</rt></ruby>く<ruby>知<rt>し</rt></ruby>られている<ruby>健康<rt>けんこう</rt></ruby>の<ruby>通説<rt>つうせつ</rt></ruby>を、<ruby>客観<rt>きゃっかん</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>受身<rt>うけみ</rt></ruby><ruby>進行<rt>しんこう</rt></ruby><ruby>形<rt>がた</rt></ruby>「と<ruby>言<rt>い</rt></ruby>われている」で<ruby>表<rt>あらわ</rt></ruby>しています。",
+        "reason_en": "Properly expresses widely held health wisdom using the objective passive progressive と言われている.",
+        "sentence": "<ruby>毎日<rt>まいにち</rt></ruby><ruby>二<rt>に</rt></ruby><ruby>十<rt>じゅう</rt></ruby><ruby>分<rt>ふん</rt></ruby>ほど<ruby>歩<rt>ある</rt></ruby>くと、<ruby>健康<rt>けんこう</rt></ruby>の<ruby>維持<rt>いじ</rt></ruby>に<ruby>役立<rt>やくだ</rt></ruby>つと<ruby>言<rt>い</rt></ruby>われている。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "〜と<ruby>言<rt>い</rt></ruby>われている",
+        "form_en": "it is generally said that ~",
+        "badge": "通説・一般論",
+        "badge_type": "good",
+        "nuance_ja": "<ruby>社会<rt>しゃかい</rt></ruby><ruby>全体<rt>ぜんたい</rt></ruby>や<ruby>昔<rt>むかし</rt></ruby>からの<ruby>言い伝<rt>いいつた</rt></ruby>えなど、<ruby>広<rt>ひろ</rt></ruby>く<ruby>一般<rt>いっぱん</rt></ruby>に<ruby>信<rt>しん</rt></ruby>じられている<ruby>知識<rt>ちしき</rt></ruby>・<ruby>評判<rt>ひょうばん</rt></ruby>を<ruby>客観<rt>きゃっかん</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>伝<rt>つた</rt></ruby>える。<ruby>特定<rt>とくてい</rt></ruby>の<ruby>個人<rt>こじん</rt></ruby>には<ruby>使<rt>つか</rt></ruby>わない。",
+        "nuance_en": "Objectively conveys widely held beliefs, folk wisdom, or reputations without naming a specific speaker.",
+        "example": "この<ruby>土地<rt>とち</rt></ruby>の<ruby>温泉<rt>おんせん</rt></ruby>は<ruby>肌<rt>はだ</rt></ruby>にとても<ruby>良<rt>よ</rt></ruby>いと<ruby>言<rt>い</rt></ruby>われている。"
+      },
+      {
+        "form": "〜と<ruby>言<rt>い</rt></ruby>っていた",
+        "form_en": "(someone) said that ~",
+        "badge": "特定の個人の発言",
+        "badge_type": "neutral",
+        "nuance_ja": "「<ruby>田中<rt>たなか</rt></ruby>さんが〜と<ruby>言<rt>い</rt></ruby>っていた」のように、<ruby>特定<rt>とくてい</rt></ruby>の<ruby>人物<rt>じんぶつ</rt></ruby>が<ruby>実際<rt>じっさい</rt></ruby>に<ruby>口<rt>くち</rt></ruby>にした<ruby>言葉<rt>ことば</rt></ruby>や<ruby>予定<rt>よてい</rt></ruby>を<ruby>伝<rt>つた</rt></ruby>えるときに<ruby>使<rt>つか</rt></ruby>う。",
+        "nuance_en": "Reports what a specific named person actually said or mentioned.",
+        "example": "<ruby>田中<rt>たなか</rt></ruby>さんは<ruby>来週<rt>らいしゅう</rt></ruby>から<ruby>新<rt>あたら</rt></ruby>しい<ruby>部署<rt>ぶしょ</rt></ruby>に<ruby>移<rt>うつ</rt></ruby>ると<ruby>言<rt>い</rt></ruby>っていた。"
+      },
+      {
+        "form": "〜そうだ（<ruby>伝聞<rt>でんぶん</rt></ruby>）",
+        "form_en": "I hear that ~",
+        "badge": "人・報道からの伝聞",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>友人<rt>ゆうじん</rt></ruby>・ニュース・<ruby>本<rt>ほん</rt></ruby>などから<ruby>得<rt>え</rt></ruby>た<ruby>新<rt>あたら</rt></ruby>しい<ruby>情報<rt>じょうほう</rt></ruby>をそのまま<ruby>伝<rt>つた</rt></ruby>える<ruby>表現<rt>ひょうげん</rt></ruby>。<ruby>一般<rt>いっぱん</rt></ruby><ruby>論<rt>ろん</rt></ruby>だけでなく<ruby>個別<rt>こべつ</rt></ruby>の<ruby>出来事<rt>できごと</rt></ruby>にも<ruby>使<rt>つか</rt></ruby>える。",
+        "nuance_en": "Relays specific information obtained from someone, the news, or a book. Works for individual events too.",
+        "example": "<ruby>天気<rt>てんき</rt></ruby><ruby>予報<rt>よほう</rt></ruby>によると、<ruby>明日<rt>あした</rt></ruby>は<ruby>午後<rt>ごご</rt></ruby>から<ruby>晴<rt>は</rt></ruby>れるそうだ。"
+      }
+    ]
+  },
+  "92": {
+    "formula": "<ruby>普通<rt>ふつう</rt></ruby><ruby>形<rt>けい</rt></ruby> ＋<strong>と<ruby>聞<rt>き</rt></ruby>いた／と<ruby>聞<rt>き</rt></ruby>いている</strong><br><ruby>普通<rt>ふつう</rt></ruby><ruby>形<rt>けい</rt></ruby> ＋<strong>とのことだ／とのことです</strong>（※<ruby>名詞<rt>めいし</rt></ruby>・な<ruby>形容詞<rt>けいようし</rt></ruby>は「だ」を<ruby>省略<rt>しょうりゃく</rt></ruby>することも<ruby>多<rt>おお</rt></ruby>い）",
+    "notes_ja": "<ruby>特定<rt>とくてい</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>や<ruby>情報<rt>じょうほう</rt></ruby><ruby>源<rt>げん</rt></ruby>から<ruby>得<rt>え</rt></ruby>た<ruby>話<rt>はなし</rt></ruby>を<ruby>伝<rt>つた</rt></ruby>える<ruby>伝聞<rt>でんぶん</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>です。「〜と<ruby>聞<rt>き</rt></ruby>いた」は<ruby>日常<rt>にちじょう</rt></ruby><ruby>会話<rt>かいわ</rt></ruby>から<ruby>丁寧<rt>ていねい</rt></ruby>な<ruby>場面<rt>ばめん</rt></ruby>まで<ruby>広<rt>ひろ</rt></ruby>く<ruby>使<rt>つか</rt></ruby>え、「〜から」で<ruby>情報<rt>じょうほう</rt></ruby><ruby>源<rt>げん</rt></ruby>を<ruby>示<rt>しめ</rt></ruby>せます。「〜とのことだ／とのことです」はより<ruby>改<rt>あらた</rt></ruby>まった<ruby>表現<rt>ひょうげん</rt></ruby>で、<ruby>職場<rt>しょくば</rt></ruby>での<ruby>伝言<rt>でんごん</rt></ruby>・メール・<ruby>電話<rt>でんわ</rt></ruby>の<ruby>取り次<rt>とりつ</rt></ruby>ぎでよく<ruby>使<rt>つか</rt></ruby>われ、<ruby>名詞<rt>めいし</rt></ruby>の<ruby>後<rt>うし</rt></ruby>ろの「だ」は<ruby>省<rt>はぶ</rt></ruby>かれることも<ruby>多<rt>おお</rt></ruby>くあります。",
+    "notes_en": "Relays information heard from a specific person or source. 〜と聞いた works across casual and polite contexts and often pairs with 〜から to name the source. 〜とのことだ／とのことです is a polished, formal reporting style widely used in workplace messages, emails, and announcements; だ after nouns is often omitted before とのことです.",
+    "nuance_ja": "どちらも「<ruby>自分<rt>じぶん</rt></ruby>の<ruby>直接<rt>ちょくせつ</rt></ruby><ruby>体験<rt>たいけん</rt></ruby>ではなく、<ruby>人<rt>ひと</rt></ruby>から<ruby>聞<rt>き</rt></ruby>いた<ruby>話<rt>はなし</rt></ruby>である」ことを<ruby>明確<rt>めいかく</rt></ruby>にする<ruby>表現<rt>ひょうげん</rt></ruby>ですが、トーンと<ruby>場面<rt>ばめん</rt></ruby>に<ruby>明確<rt>めいかく</rt></ruby>な<ruby>違<rt>ちが</rt></ruby>いがあります。「〜と<ruby>聞<rt>き</rt></ruby>いた／と<ruby>聞<rt>き</rt></ruby>いている」は「（<ruby>私<rt>わたし</rt></ruby>は）〜という<ruby>話<rt>はなし</rt></ruby>を<ruby>耳<rt>みみ</rt></ruby>にした」と<ruby>話し手<rt>はなして</rt></ruby><ruby>自身<rt>じしん</rt></ruby>の<ruby>受け取<rt>うけと</rt></ruby>りに<ruby>焦点<rt>しょうてん</rt></ruby>があり、<ruby>友人<rt>ゆうじん</rt></ruby>との<ruby>会話<rt>かいわ</rt></ruby>や<ruby>職場<rt>しょくば</rt></ruby>の<ruby>報告<rt>ほうこく</rt></ruby>で<ruby>自然<rt>しぜん</rt></ruby>に<ruby>使<rt>つか</rt></ruby>えます。<ruby>一方<rt>いっぽう</rt></ruby>「〜とのことだ／とのことです」は「〜という<ruby>話<rt>はなし</rt></ruby>（<ruby>伝言<rt>でんごん</rt></ruby>）である」と<ruby>客観<rt>きゃっかん</rt></ruby><ruby>的<rt>てき</rt></ruby>かつ<ruby>丁寧<rt>ていねい</rt></ruby>に<ruby>内容<rt>ないよう</rt></ruby>を<ruby>取り次<rt>とりつ</rt></ruby>ぐ<ruby>表現<rt>ひょうげん</rt></ruby>で、ビジネスで<ruby>上司<rt>じょうし</rt></ruby>や<ruby>顧客<rt>こきゃく</rt></ruby>からの<ruby>連絡<rt>れんらく</rt></ruby>を<ruby>正確<rt>せいかく</rt></ruby>に<ruby>伝<rt>つた</rt></ruby>えるときの<ruby>定番<rt>ていばん</rt></ruby>です。<ruby>電話<rt>でんわ</rt></ruby>やメールの<ruby>要点<rt>ようてん</rt></ruby>を<ruby>丁寧<rt>ていねい</rt></ruby>な<ruby>敬語<rt>けいご</rt></ruby>のまま<ruby>包み込<rt>つつみこ</rt></ruby>める<ruby>点<rt>てん</rt></ruby>も<ruby>非常<rt>ひじょう</rt></ruby>に<ruby>実用<rt>じつよう</rt></ruby><ruby>的<rt>てき</rt></ruby>です。",
+    "nuance_en": "Both clarify that the speaker is relaying secondhand information rather than personal experience, but they differ in register. 〜と聞いた／と聞いている focuses on the speaker having heard the news and fits everyday as well as polite conversation. 〜とのことだ／とのことです objectively and formally relays a message or report—it is the gold standard in Japanese workplaces for passing along phone messages, emails, or announcements from clients and superiors.",
+    "trap_ja": "「〜とのことだ」は<ruby>他者<rt>たしゃ</rt></ruby>からの<ruby>伝言<rt>でんごん</rt></ruby><ruby>専用<rt>せんよう</rt></ruby>なので、<ruby>自分<rt>じぶん</rt></ruby><ruby>自身<rt>じしん</rt></ruby>の<ruby>体験<rt>たいけん</rt></ruby>や<ruby>予定<rt>よてい</rt></ruby>には<ruby>絶対<rt>ぜったい</rt></ruby>に<ruby>使<rt>つか</rt></ruby>えません（<ruby>誤<rt>あやま</rt></ruby>：<ruby>私<rt>わたし</rt></ruby>は<ruby>昨日<rt>きのう</rt></ruby><ruby>映画<rt>えいが</rt></ruby>を<ruby>見<rt>み</rt></ruby>たとのことです）。また、「〜と<ruby>聞<rt>き</rt></ruby>いた」の<ruby>前<rt>まえ</rt></ruby>に<ruby>丁寧<rt>ていねい</rt></ruby><ruby>体<rt>たい</rt></ruby>を<ruby>入<rt>い</rt></ruby>れて「<ruby>林<rt>はやし</rt></ruby>さんは<ruby>休<rt>きゅう</rt></ruby>ますと<ruby>聞<rt>き</rt></ruby>きました」としたり、<ruby>質問<rt>しつもん</rt></ruby>する<ruby>意味<rt>いみ</rt></ruby>の「〜に<ruby>聞<rt>き</rt></ruby>いた」と<ruby>混同<rt>こんどう</rt></ruby>して「<ruby>田中<rt>たなか</rt></ruby>さんから<ruby>場所<rt>ばしょ</rt></ruby>を<ruby>聞<rt>き</rt></ruby>いた」と「<ruby>田中<rt>たなか</rt></ruby>さんに<ruby>場所<rt>ばしょ</rt></ruby>を<ruby>聞<rt>き</rt></ruby>いた」の<ruby>助詞<rt>じょし</rt></ruby>を<ruby>取り違<rt>とりちが</rt></ruby>えたりしないよう<ruby>注意<rt>ちゅうい</rt></ruby>しましょう。",
+    "trap_en": "Because 〜とのことだ exclusively reports someone else's words, never use it for your own actions or plans (昨日映画を見たとのことです about yourself is wrong). Also avoid placing ます/です directly before と聞いた, and distinguish 〜と聞いた ('heard that ~') from 〜に聞いた ('asked someone').",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「〜とのことです」は<ruby>人<rt>ひと</rt></ruby>からの<ruby>伝言<rt>でんごん</rt></ruby>に<ruby>使<rt>つか</rt></ruby>う<ruby>表現<rt>ひょうげん</rt></ruby>で、<ruby>自分<rt>じぶん</rt></ruby>の<ruby>行動<rt>こうどう</rt></ruby>には<ruby>使<rt>つか</rt></ruby>えません。",
+        "reason_en": "〜とのことです only reports someone else's message and cannot be used for your own actions.",
+        "sentence": "<ruby>私<rt>わたし</rt></ruby>は<ruby>来週<rt>らいしゅう</rt></ruby>、<ruby>京都<rt>きょうと</rt></ruby>へ<ruby>出張<rt>しゅっちょう</rt></ruby>するとのことです。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「〜と<ruby>聞<rt>き</rt></ruby>きました」の<ruby>前<rt>ぜん</rt></ruby>はて<ruby>形<rt>がた</rt></ruby>ではなく、<ruby>動詞<rt>どうし</rt></ruby>の<ruby>普通<rt>ふつう</rt></ruby><ruby>形<rt>けい</rt></ruby>（<ruby>休<rt>やす</rt></ruby>む）にします。",
+        "reason_en": "Use the plain form (休む), not the て-form, before と聞きました.",
+        "sentence": "<ruby>林<rt>はやし</rt></ruby>さんは<ruby>今週<rt>こんしゅう</rt></ruby>の<ruby>練習<rt>れんしゅう</rt></ruby>を<ruby>休<rt>やす</rt></ruby>んでと<ruby>聞<rt>き</rt></ruby>きました。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "<ruby>取引<rt>とりひき</rt></ruby><ruby>先<rt>さき</rt></ruby>からの<ruby>電話<rt>でんわ</rt></ruby>の<ruby>内容<rt>ないよう</rt></ruby>を、ビジネスにふさわしい<ruby>丁寧<rt>ていねい</rt></ruby>な「〜とのことです」で<ruby>正確<rt>せいかく</rt></ruby>に<ruby>伝<rt>つた</rt></ruby>えています。",
+        "reason_en": "Accurately relays a client's phone message using the formal workplace expression 〜とのことです.",
+        "sentence": "ことほ<ruby>電機<rt>でんき</rt></ruby>の<ruby>高橋<rt>たかはし</rt></ruby><ruby>様<rt>さま</rt></ruby>から<ruby>電話<rt>でんわ</rt></ruby>があり、<ruby>資料<rt>しりょう</rt></ruby>は<ruby>明日<rt>あした</rt></ruby><ruby>送<rt>おく</rt></ruby>るとのことです。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "〜とのことだ／です",
+        "form_en": "according to ~ / I was informed that ~",
+        "badge": "フォーマル・伝言",
+        "badge_type": "good",
+        "nuance_ja": "<ruby>電話<rt>でんわ</rt></ruby>・メール・<ruby>受付<rt>うけつけ</rt></ruby>などから<ruby>得<rt>え</rt></ruby>た<ruby>連絡<rt>れんらく</rt></ruby><ruby>内容<rt>ないよう</rt></ruby>を、<ruby>客観<rt>きゃっかん</rt></ruby><ruby>的<rt>てき</rt></ruby>かつ<ruby>丁寧<rt>ていねい</rt></ruby>に<ruby>第三者<rt>だいさんしゃ</rt></ruby>へ<ruby>取り次<rt>とりつ</rt></ruby>ぐ<ruby>表現<rt>ひょうげん</rt></ruby>。<ruby>職場<rt>しょくば</rt></ruby>や<ruby>案内<rt>あんない</rt></ruby>で<ruby>多用<rt>たよう</rt></ruby>される。",
+        "nuance_en": "Polite, objective way to relay messages from phone calls, emails, or staff. Standard in business settings.",
+        "example": "<ruby>受付<rt>うけつけ</rt></ruby>で<ruby>確認<rt>かくにん</rt></ruby>したところ、<ruby>説明<rt>せつめい</rt></ruby><ruby>会<rt>かい</rt></ruby>は<ruby>三<rt>さん</rt></ruby><ruby>階<rt>かい</rt></ruby>で<ruby>行<rt>おこな</rt></ruby>われるとのことでした。"
+      },
+      {
+        "form": "〜と<ruby>聞<rt>き</rt></ruby>いた",
+        "form_en": "I heard that ~",
+        "badge": "標準・日常〜丁寧",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>人<rt>ひと</rt></ruby>から<ruby>話<rt>はなし</rt></ruby>を<ruby>聞<rt>き</rt></ruby>いたという<ruby>自分<rt>じぶん</rt></ruby>の<ruby>経験<rt>けいけん</rt></ruby>を<ruby>自然<rt>しぜん</rt></ruby>に<ruby>表<rt>あらわ</rt></ruby>す。「〜から〜と<ruby>聞<rt>き</rt></ruby>いた」の<ruby>形<rt>かたち</rt></ruby>で<ruby>情報<rt>じょうほう</rt></ruby><ruby>源<rt>げん</rt></ruby>を<ruby>明示<rt>めいじ</rt></ruby>しやすい。",
+        "nuance_en": "Naturally states that you heard a piece of information, easily naming the source with 〜から.",
+        "example": "<ruby>渡辺<rt>わたなべ</rt></ruby>さんから、<ruby>来週<rt>らいしゅう</rt></ruby>の<ruby>交流<rt>こうりゅう</rt></ruby><ruby>会<rt>かい</rt></ruby>は<ruby>駅前<rt>えきまえ</rt></ruby>で<ruby>開<rt>ひら</rt></ruby>かれると<ruby>聞<rt>き</rt></ruby>きました。"
+      },
+      {
+        "form": "〜らしい",
+        "form_en": "it seems / apparently ~",
+        "badge": "伝聞・推定（不確か）",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>人<rt>ひと</rt></ruby>づてのうわさや<ruby>状況<rt>じょうきょう</rt></ruby><ruby>証拠<rt>しょうこ</rt></ruby>に<ruby>基<rt>もと</rt></ruby>づく<ruby>推定<rt>すいてい</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>し、「〜とのことだ」より<ruby>確信<rt>かくしん</rt></ruby><ruby>度<rt>ど</rt></ruby>が<ruby>低<rt>ひく</rt></ruby>く、<ruby>少<rt>すこ</rt></ruby>し<ruby>距離<rt>きょり</rt></ruby>を<ruby>置<rt>お</rt></ruby>いた<ruby>響<rt>ひび</rt></ruby>きがある。",
+        "nuance_en": "Expresses hearsay or conjecture based on indirect clues, sounding less certain and more detached than とのことだ.",
+        "example": "<ruby>駅前<rt>えきまえ</rt></ruby>の<ruby>新<rt>あたら</rt></ruby>しいパン<ruby>屋<rt>や</rt></ruby>さんは、すごくおいしいらしいよ。"
+      }
+    ]
+  },
+  "93": {
+    "formula": "<ruby>普通<rt>ふつう</rt></ruby><ruby>形<rt>けい</rt></ruby>（<ruby>動詞<rt>どうし</rt></ruby>・い<ruby>形容詞<rt>けいようし</rt></ruby>・な<ruby>形容詞<rt>けいようし</rt></ruby>だ・<ruby>名詞<rt>めいし</rt></ruby>だ）＋<strong>と<ruby>思<rt>おも</rt></ruby>う／と<ruby>思<rt>おも</rt></ruby>っている</strong><br>【<ruby>自分<rt>じぶん</rt></ruby>の<ruby>継続<rt>けいぞく</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>予定<rt>よてい</rt></ruby>・<ruby>意志<rt>いし</rt></ruby>】<ruby>動詞<rt>どうし</rt></ruby><ruby>意向<rt>いこう</rt></ruby><ruby>形<rt>けい</rt></ruby>（〜よう）＋<strong>と<ruby>思<rt>おも</rt></ruby>っている</strong><br>【<ruby>第三者<rt>だいさんしゃ</rt></ruby>の<ruby>考<rt>かんが</rt></ruby>え】<ruby>第三者<rt>だいさんしゃ</rt></ruby>は<ruby>必<rt>かなら</rt></ruby>ず ＋<strong>と<ruby>思<rt>おも</rt></ruby>っている</strong>",
+    "notes_ja": "<ruby>動詞<rt>どうし</rt></ruby>・い<ruby>形容詞<rt>けいようし</rt></ruby>は<ruby>普通<rt>ふつう</rt></ruby><ruby>形<rt>けい</rt></ruby>のまま、な<ruby>形容詞<rt>けいようし</rt></ruby>と<ruby>名詞<rt>めいし</rt></ruby>は<ruby>必<rt>かなら</rt></ruby>ず「だ」を<ruby>付<rt>つ</rt></ruby>けて<ruby>接続<rt>せつぞく</rt></ruby>します（<ruby>例<rt>れい</rt></ruby>：<ruby>親切<rt>しんせつ</rt></ruby>だと<ruby>思<rt>おも</rt></ruby>う、<ruby>雨<rt>あめ</rt></ruby>だと<ruby>思<rt>おも</rt></ruby>う）。<ruby>話し手<rt>はなして</rt></ruby><ruby>自身<rt>じしん</rt></ruby>の<ruby>今<rt>いま</rt></ruby>の<ruby>意見<rt>いけん</rt></ruby>・<ruby>推測<rt>すいそく</rt></ruby>には「と<ruby>思<rt>おも</rt></ruby>う」、<ruby>以前<rt>いぜん</rt></ruby>から<ruby>持<rt>も</rt></ruby>ち<ruby>続<rt>つづ</rt></ruby>けている<ruby>考<rt>かんが</rt></ruby>えや<ruby>意向<rt>いこう</rt></ruby>（〜よう）には「と<ruby>思<rt>おも</rt></ruby>っている」を<ruby>使<rt>つか</rt></ruby>います。<ruby>第三者<rt>だいさんしゃ</rt></ruby>の<ruby>考<rt>かんが</rt></ruby>えを<ruby>表<rt>あらわ</rt></ruby>すときは<ruby>必<rt>かなら</rt></ruby>ず「と<ruby>思<rt>おも</rt></ruby>っている」にします。",
+    "notes_en": "Connects to plain forms, requiring だ after な-adjectives and nouns (e.g., 親切だと思う, 雨だと思う). For the speaker's immediate opinion or guess, use と思う; for an ongoing thought or plan (often with volitional 〜よう), use と思っている. For a third person's thoughts, と思っている is mandatory.",
+    "nuance_ja": "【〜と<ruby>思<rt>おも</rt></ruby>う】<ruby>話し手<rt>はなして</rt></ruby>がその<ruby>場<rt>ば</rt></ruby>で<ruby>抱<rt>だ</rt></ruby>いた<ruby>意見<rt>いけん</rt></ruby>・<ruby>感想<rt>かんそう</rt></ruby>・<ruby>推量<rt>すいりょう</rt></ruby>（「もうすぐ<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>ると<ruby>思<rt>おも</rt></ruby>う」「この<ruby>案<rt>あん</rt></ruby>はいいと<ruby>思<rt>おも</rt></ruby>う」）を<ruby>柔<rt>やわ</rt></ruby>らかく<ruby>述<rt>の</rt></ruby>べます。<ruby>日本語<rt>にほんご</rt></ruby>では<ruby>断定<rt>だんてい</rt></ruby>を<ruby>避<rt>さ</rt></ruby>けて<ruby>相手<rt>あいて</rt></ruby>への<ruby>配慮<rt>はいりょ</rt></ruby>を<ruby>示<rt>しめ</rt></ruby>すため、<ruby>会話<rt>かいわ</rt></ruby>でも<ruby>非常<rt>ひじょう</rt></ruby>に<ruby>高<rt>たか</rt></ruby>い<ruby>頻度<rt>ひんど</rt></ruby>で<ruby>使<rt>つか</rt></ruby>われます。【〜と<ruby>思<rt>おも</rt></ruby>っている】には<ruby>重要<rt>じゅうよう</rt></ruby>な2つの<ruby>働<rt>はたら</rt></ruby>きがあります。1つは<ruby>話し手<rt>はなして</rt></ruby>が「<ruby>以前<rt>いぜん</rt></ruby>からずっとそう<ruby>考<rt>かんが</rt></ruby>えている・そうしようと<ruby>計画<rt>けいかく</rt></ruby>している」という<ruby>継続<rt>けいぞく</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>思<rt>おも</rt></ruby>い（<ruby>例<rt>れい</rt></ruby>：「<ruby>来年<rt>らいねん</rt></ruby>こそ<ruby>九州<rt>きゅうしゅう</rt></ruby>を<ruby>巡<rt>めぐ</rt></ruby>ろうと<ruby>思<rt>おも</rt></ruby>っています」）。もう1つは<ruby>第三者<rt>だいさんしゃ</rt></ruby>の<ruby>内面<rt>ないめん</rt></ruby>を<ruby>客観<rt>きゃっかん</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>表<rt>あらわ</rt></ruby>す<ruby>用法<rt>ようほう</rt></ruby>（<ruby>例<rt>れい</rt></ruby>：「<ruby>姉<rt>あね</rt></ruby>はパン<ruby>屋<rt>や</rt></ruby>を<ruby>開<rt>ひら</rt></ruby>きたいと<ruby>思<rt>おも</rt></ruby>っています」）です。この2つの<ruby>使い分<rt>つかいわ</rt></ruby>けがN4の<ruby>大<rt>おお</rt></ruby>きなポイントです。",
+    "nuance_en": "[〜と思う] Softly presents the speaker's immediate opinion, impression, or guess ('I think it will rain soon', 'I think this idea is good'). It is used constantly in Japanese to avoid sounding overly blunt. [〜と思っている] has two key roles: (1) expressing a thought or plan the speaker has held for some time ('I've been thinking of touring Kyushu next year'), and (2) objectively describing a third person's ongoing belief or desire ('My sister wants to open a bakery'). Mastering this contrast is a core N4 milestone.",
+    "trap_ja": "<ruby>英語<rt>えいご</rt></ruby>では He thinks ~ と<ruby>現在<rt>げんざい</rt></ruby><ruby>形<rt>がた</rt></ruby>で<ruby>言<rt>い</rt></ruby>えるため、<ruby>日本語<rt>にほんご</rt></ruby>でも「<ruby>姉<rt>あね</rt></ruby>はパン<ruby>屋<rt>や</rt></ruby>を<ruby>開<rt>ひら</rt></ruby>きたいと<ruby>思<rt>おも</rt></ruby>います」と<ruby>書<rt>か</rt></ruby>いてしまう<ruby>誤用<rt>ごよう</rt></ruby>が<ruby>非常<rt>ひじょう</rt></ruby>に<ruby>多<rt>おお</rt></ruby>く<ruby>見<rt>み</rt></ruby>られます。<ruby>第三者<rt>だいさんしゃ</rt></ruby>の<ruby>考<rt>かんが</rt></ruby>えに「と<ruby>思<rt>おも</rt></ruby>う」は<ruby>使<rt>つか</rt></ruby>えず、<ruby>必<rt>かなら</rt></ruby>ず「と<ruby>思<rt>おも</rt></ruby>っています」にします。また、「<ruby>便利<rt>べんり</rt></ruby>と<ruby>思<rt>おも</rt></ruby>います」「<ruby>親切<rt>しんせつ</rt></ruby>と<ruby>思<rt>おも</rt></ruby>います」のように、な<ruby>形容詞<rt>けいようし</rt></ruby>や<ruby>名詞<rt>めいし</rt></ruby>の<ruby>後<rt>うし</rt></ruby>ろの「だ」を<ruby>落<rt>お</rt></ruby>としてしまうミスも<ruby>頻出<rt>ひんしゅつ</rt></ruby>するので<ruby>注意<rt>ちゅうい</rt></ruby>しましょう。",
+    "trap_en": "Because English uses simple present 'He thinks ~', learners frequently write 姉はパン屋を開きたいと思います for a third person—this is incorrect in Japanese; you must use と思っています. Another common mistake is omitting だ after な-adjectives or nouns (writing 便利と思います instead of 便利だと思います).",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "<ruby>第三者<rt>だいさんしゃ</rt></ruby>（<ruby>姉<rt>あね</rt></ruby>）の<ruby>考<rt>かんが</rt></ruby>えや<ruby>希望<rt>きぼう</rt></ruby>を<ruby>述<rt>の</rt></ruby>べるときは「と<ruby>思<rt>おも</rt></ruby>います」ではなく「と<ruby>思<rt>おも</rt></ruby>っています」を<ruby>使<rt>つか</rt></ruby>います。",
+        "reason_en": "When stating a third person's thought or wish, use と思っています instead of と思います.",
+        "sentence": "<ruby>姉<rt>あね</rt></ruby>は<ruby>将来<rt>しょうらい</rt></ruby>、<ruby>自分<rt>じぶん</rt></ruby>で<ruby>小<rt>ちい</rt></ruby>さなパン<ruby>屋<rt>や</rt></ruby>さんを<ruby>開<rt>ひら</rt></ruby>きたいと<ruby>思<rt>おも</rt></ruby>います。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "な<ruby>形容詞<rt>けいようし</rt></ruby>「<ruby>親切<rt>しんせつ</rt></ruby>だ」から「と<ruby>思<rt>おも</rt></ruby>う」につなぐときは、<ruby>必<rt>かなら</rt></ruby>ず「だ」が<ruby>必要<rt>ひつよう</rt></ruby>です。",
+        "reason_en": "な-adjectives like 親切だ require だ before と思う.",
+        "sentence": "この<ruby>説明<rt>せつめい</rt></ruby>は<ruby>初心者<rt>しょしんしゃ</rt></ruby>にもとても<ruby>親切<rt>しんせつ</rt></ruby>と<ruby>思<rt>おも</rt></ruby>います。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "<ruby>話し手<rt>はなして</rt></ruby>の<ruby>継続<rt>けいぞく</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>計画<rt>けいかく</rt></ruby>を「<ruby>意向<rt>いこう</rt></ruby><ruby>形<rt>けい</rt></ruby>＋と<ruby>思<rt>おも</rt></ruby>っています」で<ruby>自然<rt>しぜん</rt></ruby>に<ruby>表現<rt>ひょうげん</rt></ruby>しています。",
+        "reason_en": "Naturally expresses the speaker's ongoing plan using volitional form + と思っています.",
+        "sentence": "<ruby>今年<rt>ことし</rt></ruby>の<ruby>秋<rt>あき</rt></ruby>は、<ruby>久<rt>ひさ</rt></ruby>しぶりに<ruby>京都<rt>きょうと</rt></ruby>の<ruby>紅葉<rt>こうよう</rt></ruby>を<ruby>見<rt>み</rt></ruby>に<ruby>行<rt>い</rt></ruby>こうと<ruby>思<rt>おも</rt></ruby>っています。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "〜と<ruby>思<rt>おも</rt></ruby>う",
+        "form_en": "I think ~ (immediate opinion)",
+        "badge": "話し手の今の判断",
+        "badge_type": "good",
+        "nuance_ja": "<ruby>話し手<rt>はなして</rt></ruby><ruby>自身<rt>じしん</rt></ruby>が<ruby>今<rt>いま</rt></ruby>その<ruby>場<rt>ば</rt></ruby>で<ruby>下<rt>くだ</rt></ruby>した<ruby>意見<rt>いけん</rt></ruby>・<ruby>感想<rt>かんそう</rt></ruby>・<ruby>推量<rt>すいりょう</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す。<ruby>原則<rt>げんそく</rt></ruby>として<ruby>一人称<rt>いちにんしょう</rt></ruby>（<ruby>私<rt>わたし</rt></ruby>）のみが<ruby>主語<rt>しゅご</rt></ruby>になる。",
+        "nuance_en": "Expresses the speaker's immediate opinion, impression, or conjecture. Restricted to the first person in statements.",
+        "example": "<ruby>空<rt>そら</rt></ruby>が<ruby>暗<rt>くら</rt></ruby>くなってきたので、もうすぐ<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>ると<ruby>思<rt>おも</rt></ruby>います。"
+      },
+      {
+        "form": "〜と<ruby>思<rt>おも</rt></ruby>っている",
+        "form_en": "have been thinking / (3rd person) thinks",
+        "badge": "継続的考え・第三者",
+        "badge_type": "good",
+        "nuance_ja": "<ruby>話し手<rt>はなして</rt></ruby>が<ruby>以前<rt>いぜん</rt></ruby>から<ruby>抱<rt>だ</rt></ruby>いている<ruby>考<rt>かんが</rt></ruby>え・<ruby>計画<rt>けいかく</rt></ruby>（〜ようと<ruby>思<rt>おも</rt></ruby>っている）、または<ruby>第三者<rt>だいさんしゃ</rt></ruby>の<ruby>考<rt>かんが</rt></ruby>えを<ruby>客観<rt>きゃっかん</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>述<rt>の</rt></ruby>べるときに<ruby>使<rt>つか</rt></ruby>う。",
+        "nuance_en": "Used for the speaker's sustained thought/plan (〜ようと思っている) or objectively reporting a third person's thought.",
+        "example": "<ruby>健太<rt>けんた</rt></ruby>くんは<ruby>将来<rt>しょうらい</rt></ruby>、<ruby>建築<rt>けんちく</rt></ruby>の<ruby>仕事<rt>しごと</rt></ruby>に<ruby>就<rt>つ</rt></ruby>きたいと<ruby>思<rt>おも</rt></ruby>っています。"
+      },
+      {
+        "form": "〜と<ruby>考<rt>かんが</rt></ruby>える",
+        "form_en": "consider / hold the view that ~",
+        "badge": "論理的・書き言葉",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>直感<rt>ちょっかん</rt></ruby><ruby>的<rt>てき</rt></ruby>な「<ruby>思<rt>おも</rt></ruby>う」より<ruby>論理<rt>ろんり</rt></ruby><ruby>的<rt>てき</rt></ruby>・<ruby>慎重<rt>しんちょう</rt></ruby>に<ruby>検討<rt>けんとう</rt></ruby>した<ruby>意見<rt>いけん</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す。レポート・<ruby>論文<rt>ろんぶん</rt></ruby>・ビジネス<ruby>会議<rt>かいぎ</rt></ruby>など<ruby>改<rt>あらた</rt></ruby>まった<ruby>場面<rt>ばめん</rt></ruby><ruby>向<rt>む</rt></ruby>き。",
+        "nuance_en": "Conveys a carefully reasoned, logical viewpoint rather than a casual impression. Suited for essays and meetings.",
+        "example": "<ruby>私<rt>わたし</rt></ruby>は、<ruby>地域<rt>ちいき</rt></ruby><ruby>全体<rt>ぜんたい</rt></ruby>で<ruby>環境<rt>かんきょう</rt></ruby>を<ruby>守<rt>まも</rt></ruby>る<ruby>仕組<rt>しく</rt></ruby>みが<ruby>必要<rt>ひつよう</rt></ruby>だと<ruby>考<rt>かんが</rt></ruby>えます。"
+      }
+    ]
+  },
+  "94": {
+    "formula": "<ruby>普通<rt>ふつう</rt></ruby><ruby>形<rt>けい</rt></ruby>（<ruby>動詞<rt>どうし</rt></ruby>・い<ruby>形容詞<rt>けいようし</rt></ruby>・な<ruby>形容詞<rt>けいようし</rt></ruby>（だ）・<ruby>名詞<rt>めいし</rt></ruby>（だ））＋<strong>と<ruby>言<rt>い</rt></ruby>ってもいい／と<ruby>言<rt>い</rt></ruby>ってもいいでしょう</strong><br>（※<ruby>程度<rt>ていど</rt></ruby>を<ruby>強調<rt>きょうちょう</rt></ruby>して「〜<strong>と<ruby>言<rt>い</rt></ruby>ってもいいほどだ／くらいだ</strong>」の<ruby>形<rt>かたち</rt></ruby>もよく<ruby>使<rt>つか</rt></ruby>う）",
+    "notes_ja": "<ruby>動詞<rt>どうし</rt></ruby>・い<ruby>形容詞<rt>けいようし</rt></ruby>は<ruby>普通<rt>ふつう</rt></ruby><ruby>形<rt>けい</rt></ruby>で<ruby>接続<rt>せつぞく</rt></ruby>します。な<ruby>形容詞<rt>けいようし</rt></ruby>と<ruby>名詞<rt>めいし</rt></ruby>は「プロだと<ruby>言<rt>い</rt></ruby>ってもいい」「プロと<ruby>言<rt>い</rt></ruby>ってもいい」のように「だ」を<ruby>付<rt>つ</rt></ruby>けても<ruby>省略<rt>しょうりゃく</rt></ruby>しても<ruby>自然<rt>しぜん</rt></ruby>です。<ruby>丁寧<rt>ていねい</rt></ruby>に<ruby>述<rt>の</rt></ruby>べるときは「〜と<ruby>言<rt>い</rt></ruby>ってもいいでしょう」、<ruby>程度<rt>ていど</rt></ruby>を<ruby>強調<rt>きょうちょう</rt></ruby>するときは「〜と<ruby>言<rt>い</rt></ruby>ってもいいくらいだ／ほどだ」の<ruby>形<rt>かたち</rt></ruby>にします。",
+    "notes_en": "Attaches to plain forms of verbs and い-adjectives. After な-adjectives and nouns, だ is optional (both プロだと言ってもいい and プロと言ってもいい are natural). Use 〜と言ってもいいでしょう for a polite tone, or 〜と言ってもいいくらいだ／ほどだ to emphasize degree.",
+    "nuance_ja": "<ruby>直訳<rt>ちょくやく</rt></ruby>は「〜と<ruby>表現<rt>ひょうげん</rt></ruby>しても<ruby>差し支<rt>さしつか</rt></ruby>えない」で、100％<ruby>文字通<rt>もじどお</rt></ruby>りではないとしても、それに<ruby>近<rt>ちか</rt></ruby>いほど<ruby>素晴<rt>すば</rt></ruby>らしい・<ruby>特徴<rt>とくちょう</rt></ruby><ruby>的<rt>てき</rt></ruby>であるときに「〜と<ruby>呼<rt>よ</rt></ruby>んでいいくらいだ」「〜と<ruby>言<rt>い</rt></ruby>っても<ruby>大<rt>おお</rt></ruby>げさではない」と<ruby>評価<rt>ひょうか</rt></ruby>や<ruby>言い換<rt>いいか</rt></ruby>えをする<ruby>表現<rt>ひょうげん</rt></ruby>です。たとえば、<ruby>毎日<rt>まいにち</rt></ruby><ruby>練習<rt>れんしゅう</rt></ruby>して<ruby>抜群<rt>ばつぐん</rt></ruby>に<ruby>上手<rt>じょうず</rt></ruby>な<ruby>人<rt>ひと</rt></ruby>を「もはやプロと<ruby>言<rt>い</rt></ruby>ってもいい」と<ruby>称<rt>とな</rt></ruby>えたり、<ruby>準備<rt>じゅんび</rt></ruby><ruby>万<rt>まん</rt></ruby><ruby>端<rt>はした</rt></ruby>な<ruby>企画<rt>きかく</rt></ruby>を「<ruby>半分<rt>はんぶん</rt></ruby>は<ruby>成功<rt>せいこう</rt></ruby>したと<ruby>言<rt>い</rt></ruby>ってもいい」と<ruby>前向<rt>まえむ</rt></ruby>きに<ruby>評価<rt>ひょうか</rt></ruby>したりする<ruby>場面<rt>ばめん</rt></ruby>で<ruby>活躍<rt>かつやく</rt></ruby>します。<ruby>断定<rt>だんてい</rt></ruby>しすぎずに<ruby>説得<rt>せっとく</rt></ruby><ruby>力<rt>りょく</rt></ruby>のある<ruby>評価<rt>ひょうか</rt></ruby>を<ruby>伝<rt>つた</rt></ruby>えられるため、<ruby>日常<rt>にちじょう</rt></ruby><ruby>会話<rt>かいわ</rt></ruby>・スピーチ・<ruby>作文<rt>さくぶん</rt></ruby>・レビューのどれでも<ruby>使<rt>つか</rt></ruby>いやすい<ruby>便利<rt>べんり</rt></ruby>な<ruby>表現<rt>ひょうげん</rt></ruby>です。",
+    "nuance_en": "Literally 'even if one says ~, it is fine', this pattern gives a thoughtful evaluation or vivid rephrasing when something is so close to a description that calling it that is completely fair. For example, praising a dedicated amateur as 'practically a pro' or calling a well-prepared project 'already half succeeded'. Because it softens a bold claim into a reasonable judgment, it works smoothly in conversation, speeches, and essays.",
+    "trap_ja": "「〜てもいい（<ruby>許可<rt>きょか</rt></ruby>）」と<ruby>形<rt>かたち</rt></ruby>が<ruby>似<rt>に</rt></ruby>ているため、「<ruby>言<rt>い</rt></ruby>ってもいいよ（<ruby>話<rt>はな</rt></ruby>していいよ）」という<ruby>許可<rt>きょか</rt></ruby>の<ruby>意味<rt>いみ</rt></ruby>と<ruby>混同<rt>こんどう</rt></ruby>しないよう<ruby>文脈<rt>ぶんみゃく</rt></ruby>を<ruby>見極<rt>みきわ</rt></ruby>めましょう。また、「<ruby>今日<rt>きょう</rt></ruby>は<ruby>月曜日<rt>げつようび</rt></ruby>だと<ruby>言<rt>い</rt></ruby>ってもいい」のように、<ruby>誰<rt>だれ</rt></ruby>が<ruby>見<rt>み</rt></ruby>ても<ruby>明<rt>あき</rt></ruby>らかな<ruby>単<rt>たん</rt></ruby>なる<ruby>事実<rt>じじつ</rt></ruby>には<ruby>使<rt>つか</rt></ruby>えません。<ruby>評価<rt>ひょうか</rt></ruby>・たとえ・<ruby>言い換<rt>いいか</rt></ruby>えの<ruby>要素<rt>ようそ</rt></ruby>がある<ruby>文<rt>ぶん</rt></ruby>で<ruby>使<rt>つか</rt></ruby>うのが<ruby>鉄則<rt>てっそく</rt></ruby>です。さらに「<ruby>完璧<rt>かんぺき</rt></ruby>なと<ruby>言<rt>い</rt></ruby>ってもいい」と「な」を<ruby>付<rt>つ</rt></ruby>ける<ruby>接続<rt>せつぞく</rt></ruby>ミスにも<ruby>注意<rt>ちゅうい</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>です。",
+    "trap_en": "Because it resembles permission 〜てもいい, check context to distinguish evaluation ('it's fair to say ~') from permission ('you may say ~'). Also never use it for plain literal facts like 'Today is Monday'—it requires an element of judgment, metaphor, or rephrasing. Finally, avoid placing な before と (完璧なと言ってもいい is wrong).",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "な<ruby>形容詞<rt>けいようし</rt></ruby>の<ruby>連体<rt>れんたい</rt></ruby><ruby>形<rt>がた</rt></ruby>「な」は<ruby>引用<rt>いんよう</rt></ruby>の「と」の<ruby>前<rt>まえ</rt></ruby>に<ruby>置<rt>お</rt></ruby>けません。「<ruby>完璧<rt>かんぺき</rt></ruby>だ」または「<ruby>完璧<rt>かんぺき</rt></ruby>」にします。",
+        "reason_en": "The modifier form な cannot precede と; use 完璧だ or 完璧 instead.",
+        "sentence": "<ruby>彩<rt>あや</rt></ruby>さんの<ruby>発表<rt>はっぴょう</rt></ruby>は<ruby>内容<rt>ないよう</rt></ruby>も<ruby>構成<rt>こうせい</rt></ruby>も<ruby>素晴<rt>すば</rt></ruby>らしく、<ruby>完璧<rt>かんぺき</rt></ruby>なと<ruby>言<rt>い</rt></ruby>ってもいい。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "<ruby>評価<rt>ひょうか</rt></ruby>やたとえを<ruby>含<rt>ふく</rt></ruby>まない<ruby>単純<rt>たんじゅん</rt></ruby>な<ruby>客観<rt>きゃっかん</rt></ruby><ruby>的<rt>てき</rt></ruby><ruby>事実<rt>じじつ</rt></ruby>（<ruby>曜日<rt>ようび</rt></ruby>など）には「〜と<ruby>言<rt>い</rt></ruby>ってもいい」は<ruby>不自然<rt>ふしぜん</rt></ruby>です。",
+        "reason_en": "〜と言ってもいい is unnatural for plain objective facts that involve no judgment or rephrasing.",
+        "sentence": "<ruby>今日<rt>きょう</rt></ruby>はカレンダーを<ruby>見<rt>み</rt></ruby>ると、<ruby>水曜日<rt>すいようび</rt></ruby>だと<ruby>言<rt>い</rt></ruby>ってもいいです。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "プロではない<ruby>相手<rt>あいて</rt></ruby>の<ruby>実力<rt>じつりょく</rt></ruby>を「もはやプロと<ruby>言<rt>い</rt></ruby>ってもいい」と<ruby>的確<rt>てきかく</rt></ruby>かつ<ruby>印象<rt>いんしょう</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>評価<rt>ひょうか</rt></ruby>しています。",
+        "reason_en": "Appropriately and vividly evaluates a non-professional's high skill as 'practically a pro'.",
+        "sentence": "<ruby>清水<rt>しみず</rt></ruby>さんは<ruby>毎日<rt>まいにち</rt></ruby><ruby>欠<rt>か</rt></ruby>かさず<ruby>練習<rt>れんしゅう</rt></ruby>していて、もはやプロと<ruby>言<rt>い</rt></ruby>ってもいいほど<ruby>上手<rt>じょうず</rt></ruby>だ。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "〜と<ruby>言<rt>い</rt></ruby>ってもいい",
+        "form_en": "one could say / fair to call it ~",
+        "badge": "やわらかな評価・言い換え",
+        "badge_type": "good",
+        "nuance_ja": "「そう<ruby>表現<rt>ひょうげん</rt></ruby>しても<ruby>大<rt>おお</rt></ruby>げさではない」という<ruby>控<rt>ひか</rt></ruby>えめで<ruby>説得<rt>せっとく</rt></ruby><ruby>力<rt>りょく</rt></ruby>のある<ruby>評価<rt>ひょうか</rt></ruby>。<ruby>話し言葉<rt>はなしことば</rt></ruby>から<ruby>丁寧<rt>ていねい</rt></ruby>な<ruby>書き言葉<rt>かきことば</rt></ruby>まで<ruby>幅広<rt>はばひろ</rt></ruby>く<ruby>使<rt>つか</rt></ruby>える。",
+        "nuance_en": "Modest yet persuasive evaluation ('it wouldn't be an exaggeration to call it ~'). Versatile across speech and writing.",
+        "example": "この<ruby>図書館<rt>としょかん</rt></ruby>は、<ruby>私<rt>わたし</rt></ruby>たちの<ruby>街<rt>まち</rt></ruby>の<ruby>宝物<rt>ほうもつ</rt></ruby>と<ruby>言<rt>い</rt></ruby>ってもいいでしょう。"
+      },
+      {
+        "form": "〜と<ruby>言<rt>い</rt></ruby>える",
+        "form_en": "it can be said that ~",
+        "badge": "客観的・論文調",
+        "badge_type": "neutral",
+        "nuance_ja": "データや<ruby>事実<rt>じじつ</rt></ruby>に<ruby>基<rt>もと</rt></ruby>づいて「〜と<ruby>結論<rt>けつろん</rt></ruby>づけられる」と<ruby>客観<rt>きゃっかん</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>述<rt>の</rt></ruby>べる<ruby>表現<rt>ひょうげん</rt></ruby>。やや<ruby>硬<rt>かた</rt></ruby>く、レポートや<ruby>分析<rt>ぶんせき</rt></ruby>に<ruby>向<rt>む</rt></ruby>く。",
+        "nuance_en": "Objectively states a conclusion based on evidence or reasoning. More formal and suited for reports or analysis.",
+        "example": "<ruby>調査<rt>ちょうさ</rt></ruby><ruby>結果<rt>けっか</rt></ruby>から、<ruby>若<rt>わか</rt></ruby>い<ruby>世代<rt>せだい</rt></ruby>の<ruby>読書<rt>どくしょ</rt></ruby><ruby>量<rt>りょう</rt></ruby>は<ruby>増<rt>ふ</rt></ruby>えていると<ruby>言<rt>い</rt></ruby>える。"
+      },
+      {
+        "form": "〜ようなものだ",
+        "form_en": "is practically like ~",
+        "badge": "比喩・たとえ",
+        "badge_type": "neutral",
+        "nuance_ja": "「まるで〜と<ruby>同<rt>おな</rt></ruby>じだ」と<ruby>比喩<rt>ひゆ</rt></ruby>で<ruby>言い換<rt>いいか</rt></ruby>える<ruby>表現<rt>ひょうげん</rt></ruby>。「と<ruby>言<rt>い</rt></ruby>ってもいい」よりもたとえのニュアンスが<ruby>強<rt>つよ</rt></ruby>い。",
+        "nuance_en": "Rephrases something through metaphor ('is basically just like ~'), with a stronger figurative feel than と言ってもいい.",
+        "example": "ここまで<ruby>準備<rt>じゅんび</rt></ruby>できたのなら、もう<ruby>合格<rt>ごうかく</rt></ruby>したようなものだ。"
+      }
+    ]
+  },
+  "95": {
+    "formula": "【<ruby>引用<rt>いんよう</rt></ruby>】<ruby>普通<rt>ふつう</rt></ruby><ruby>形<rt>けい</rt></ruby> ＋<strong>って</strong>＋ <ruby>言<rt>い</rt></ruby>う／<ruby>聞<rt>き</rt></ruby>く／<ruby>思<rt>おも</rt></ruby>う<br>【<ruby>文末<rt>ぶんまつ</rt></ruby>の<ruby>伝聞<rt>でんぶん</rt></ruby>】<ruby>普通<rt>ふつう</rt></ruby><ruby>形<rt>けい</rt></ruby> ＋<strong>って</strong>（※<ruby>名詞<rt>めいし</rt></ruby>・な<ruby>形容詞<rt>けいようし</rt></ruby>は「<strong>だって</strong>」）<br>【<ruby>主題<rt>しゅだい</rt></ruby>】<ruby>名詞<rt>めいし</rt></ruby>・<ruby>句<rt>く</rt></ruby> ＋<strong>って</strong>（＝〜は／〜というのは）<br>【<ruby>名称<rt>めいしょう</rt></ruby>】<ruby>名前<rt>なまえ</rt></ruby> ＋<strong>って</strong>＋ <ruby>名詞<rt>めいし</rt></ruby>（＝〜という）",
+    "notes_ja": "<ruby>話し言葉<rt>はなしことば</rt></ruby>で<ruby>非常<rt>ひじょう</rt></ruby>によく<ruby>使<rt>つか</rt></ruby>われる<ruby>縮<rt>ちぢみ</rt></ruby><ruby>約<rt>やく</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>で、「と」「と<ruby>言<rt>い</rt></ruby>っていた」「は／というのは」「という」の4つの<ruby>働<rt>はたら</rt></ruby>きを1<ruby>語<rt>ご</rt></ruby>で<ruby>担<rt>にな</rt></ruby>います。<ruby>引用<rt>いんよう</rt></ruby>・<ruby>伝聞<rt>でんぶん</rt></ruby>のときは<ruby>普通<rt>ふつう</rt></ruby><ruby>形<rt>けい</rt></ruby>に<ruby>続<rt>つづ</rt></ruby>き（<ruby>名詞<rt>めいし</rt></ruby>・な<ruby>形容詞<rt>けいようし</rt></ruby>は「だって」）、<ruby>主題<rt>しゅだい</rt></ruby>や<ruby>名称<rt>めいしょう</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>すときは<ruby>名詞<rt>めいし</rt></ruby>に<ruby>直接<rt>ちょくせつ</rt></ruby>「って」を<ruby>付<rt>つ</rt></ruby>けます（<ruby>例<rt>れい</rt></ruby>：<ruby>日本語<rt>にほんご</rt></ruby>って<ruby>面白<rt>おもしろ</rt></ruby>い）。",
+    "notes_en": "A high-frequency spoken contraction that replaces four formal expressions: と (quotation), と言っていた／そうだ (sentence-final hearsay), は／というのは (topic), and という ('called'). For quotation/hearsay, attach to plain forms (with だ after nouns/な-adjectives); for topic or naming, attach って directly to the noun.",
+    "nuance_ja": "<ruby>家族<rt>かぞく</rt></ruby>や<ruby>友人<rt>ゆうじん</rt></ruby>、<ruby>親<rt>した</rt></ruby>しい<ruby>同僚<rt>どうりょう</rt></ruby>との<ruby>日常<rt>にちじょう</rt></ruby><ruby>会話<rt>かいわ</rt></ruby>に<ruby>欠<rt>か</rt></ruby>かせない、<ruby>柔<rt>やわ</rt></ruby>らかく<ruby>自然<rt>しぜん</rt></ruby>な<ruby>口語<rt>こうご</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>です。【<ruby>用法<rt>ようほう</rt></ruby>1：<ruby>引用<rt>いんよう</rt></ruby>】「<ruby>行<rt>い</rt></ruby>くって<ruby>言<rt>い</rt></ruby>ってたよ」（＝と）。【<ruby>用法<rt>ようほう</rt></ruby>2：<ruby>文末<rt>ぶんまつ</rt></ruby><ruby>伝聞<rt>でんぶん</rt></ruby>】「<ruby>明日<rt>あした</rt></ruby>は<ruby>雪<rt>ゆき</rt></ruby>になるって」（＝〜そうだ／と<ruby>言<rt>い</rt></ruby>っていた）。【<ruby>用法<rt>ようほう</rt></ruby>3：<ruby>主題<rt>しゅだい</rt></ruby>】「<ruby>昨日<rt>きのう</rt></ruby><ruby>話<rt>はな</rt></ruby>していた<ruby>映画<rt>えいが</rt></ruby>って、もう<ruby>見<rt>み</rt></ruby>た？」（＝は／というのは）。<ruby>相手<rt>あいて</rt></ruby>が<ruby>知<rt>し</rt></ruby>っている<ruby>話題<rt>わだい</rt></ruby>や<ruby>言葉<rt>ことば</rt></ruby>を<ruby>取り上<rt>とりあ</rt></ruby>げて<ruby>親<rt>した</rt></ruby>しみやすく<ruby>切り出<rt>きりだ</rt></ruby>します。【<ruby>用法<rt>ようほう</rt></ruby>4：<ruby>名称<rt>めいしょう</rt></ruby>】「『ことほ』ってパン<ruby>屋<rt>や</rt></ruby>さん」（＝という）。この4つの<ruby>働<rt>はたら</rt></ruby>きを<ruby>文脈<rt>ぶんみゃく</rt></ruby>から<ruby>聞き取<rt>ききと</rt></ruby>れるようになると、ネイティブの<ruby>自然<rt>しぜん</rt></ruby>な<ruby>会話<rt>かいわ</rt></ruby><ruby>理解<rt>りかい</rt></ruby><ruby>力<rt>りょく</rt></ruby>が<ruby>一気<rt>いっき</rt></ruby>に<ruby>高<rt>たか</rt></ruby>まります。",
+    "nuance_en": "An indispensable, warm conversational expression used with friends, family, and close peers. It covers four spoken roles: [1] Quotation (行くって言ってたよ = と), [2] Sentence-final hearsay (雪になるって = 'they say it'll snow'), [3] Topic (あの映画って = 'speaking of that movie'), and [4] Naming (『ことほ』ってパン屋さん = 'a bakery called Kotoho'). Mastering all four dramatically boosts real-life listening fluency.",
+    "trap_ja": "<ruby>最<rt>もっと</rt></ruby>も<ruby>気<rt>き</rt></ruby>をつけたいのは<ruby>文体<rt>ぶんたい</rt></ruby>（レジスター）です。<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>や<ruby>取引<rt>とりひき</rt></ruby><ruby>先<rt>さき</rt></ruby>、レポート・ビジネスメールではくだけすぎるため、<ruby>必<rt>かなら</rt></ruby>ず「と」「は」「という」「とのことです」に<ruby>言い換<rt>いいか</rt></ruby>えましょう。また、<ruby>主題<rt>しゅだい</rt></ruby>の「って」の<ruby>前<rt>まえ</rt></ruby>に「だ」を<ruby>入<rt>い</rt></ruby>れて「この<ruby>映画<rt>えいが</rt></ruby>だって<ruby>面白<rt>おもしろ</rt></ruby>いね」とすると「〜さえも（even）」という<ruby>意味<rt>いみ</rt></ruby>に<ruby>変<rt>か</rt></ruby>わってしまうので、<ruby>主題<rt>しゅだい</rt></ruby>は<ruby>必<rt>かなら</rt></ruby>ず「<ruby>名詞<rt>めいし</rt></ruby>＋って」にします。",
+    "trap_en": "Watch the register carefully: 〜って is too casual for superiors, clients, reports, or business emails, where you should switch back to と, は, という, or とのことです. Also never insert だ before topic って—saying この映画だって changes the meaning to 'even this movie' instead of 'speaking of this movie'.",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "<ruby>取引<rt>とりひき</rt></ruby><ruby>先<rt>さき</rt></ruby>や<ruby>上司<rt>じょうし</rt></ruby>への<ruby>改<rt>あらた</rt></ruby>まったビジネス<ruby>連絡<rt>れんらく</rt></ruby>では、<ruby>口語<rt>こうご</rt></ruby>の「って」はくだけすぎて<ruby>不適切<rt>ふてきせつ</rt></ruby>です。",
+        "reason_en": "Casual って is too informal for business communication with a superior or client.",
+        "sentence": "<ruby>部長<rt>ぶちょう</rt></ruby>、<ruby>明日<rt>あした</rt></ruby>の<ruby>会議<rt>かいぎ</rt></ruby>って<ruby>十<rt>じゅう</rt></ruby><ruby>時<rt>じ</rt></ruby>からでよろしいでしょうか。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "<ruby>話題<rt>わだい</rt></ruby>を<ruby>取り上<rt>とりあ</rt></ruby>げる<ruby>主題<rt>しゅだい</rt></ruby>の「って」に「だ」を<ruby>付<rt>つ</rt></ruby>けると「〜もまた」という<ruby>別<rt>べつ</rt></ruby>の<ruby>意味<rt>いみ</rt></ruby>になってしまいます。",
+        "reason_en": "Adding だ before topic って changes the meaning to 'even ~' rather than 'speaking of ~'.",
+        "sentence": "ねえ、<ruby>昨日<rt>きのう</rt></ruby><ruby>話<rt>はな</rt></ruby>していた<ruby>新<rt>あたら</rt></ruby>しい<ruby>映画<rt>えいが</rt></ruby>だって、もう<ruby>見<rt>み</rt></ruby>に<ruby>行<rt>い</rt></ruby>った？"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "<ruby>親<rt>した</rt></ruby>しい<ruby>友人<rt>ゆうじん</rt></ruby><ruby>同士<rt>どうし</rt></ruby>の<ruby>会話<rt>かいわ</rt></ruby>で、<ruby>引用<rt>いんよう</rt></ruby>の「って」と<ruby>文末<rt>ぶんまつ</rt></ruby>の<ruby>伝聞<rt>でんぶん</rt></ruby>を<ruby>自然<rt>しぜん</rt></ruby>に<ruby>使<rt>つか</rt></ruby>っています。",
+        "reason_en": "Uses casual quotation って naturally in a friendly conversation between peers.",
+        "sentence": "さっき<ruby>健太<rt>けんた</rt></ruby>くんに<ruby>会<rt>あ</rt></ruby>ったら、<ruby>今度<rt>こんど</rt></ruby>の<ruby>週末<rt>しゅうまつ</rt></ruby>は<ruby>山<rt>やま</rt></ruby>に<ruby>登<rt>のぼ</rt></ruby>るって<ruby>言<rt>い</rt></ruby>ってたよ。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "〜って",
+        "form_en": "casual 'said that' / 'speaking of' / 'called'",
+        "badge": "口語・親しい会話",
+        "badge_type": "good",
+        "nuance_ja": "<ruby>引用<rt>いんよう</rt></ruby>・<ruby>文末<rt>ぶんまつ</rt></ruby><ruby>伝聞<rt>でんぶん</rt></ruby>・<ruby>主題<rt>しゅだい</rt></ruby>・<ruby>名称<rt>めいしょう</rt></ruby>の4<ruby>役<rt>やく</rt></ruby>をこなす<ruby>話し言葉<rt>はなしことば</rt></ruby>の<ruby>万能<rt>ばんのう</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>。<ruby>友人<rt>ゆうじん</rt></ruby>や<ruby>家族<rt>かぞく</rt></ruby>との<ruby>会話<rt>かいわ</rt></ruby>で<ruby>最<rt>もっと</rt></ruby>も<ruby>自然<rt>しぜん</rt></ruby>だが、<ruby>改<rt>あらた</rt></ruby>まった<ruby>場<rt>ば</rt></ruby>では<ruby>避<rt>さ</rt></ruby>ける。",
+        "nuance_en": "Versatile casual spoken form covering quotation, hearsay, topic, and naming. Natural with peers, avoid in formal settings.",
+        "example": "<ruby>駅<rt>えき</rt></ruby>の<ruby>南口<rt>みなみぐち</rt></ruby>にできた『ことほ』ってパン<ruby>屋<rt>や</rt></ruby>さん、<ruby>知<rt>し</rt></ruby>ってる？"
+      },
+      {
+        "form": "〜と／〜という",
+        "form_en": "that ~ / called ~ (standard)",
+        "badge": "標準・丁寧〜書き言葉",
+        "badge_type": "neutral",
+        "nuance_ja": "「〜って」の<ruby>元<rt>もと</rt></ruby>の<ruby>正式<rt>せいしき</rt></ruby>な<ruby>形<rt>かたち</rt></ruby>。<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>との<ruby>会話<rt>かいわ</rt></ruby>、<ruby>発表<rt>はっぴょう</rt></ruby>、<ruby>作文<rt>さくぶん</rt></ruby>、ビジネスメールなどあらゆる<ruby>場面<rt>ばめん</rt></ruby>で<ruby>安心<rt>あんしん</rt></ruby>して<ruby>使<rt>つか</rt></ruby>える。",
+        "nuance_en": "The original standard forms behind って. Safe and appropriate in polite speech, essays, presentations, and business.",
+        "example": "<ruby>駅<rt>えき</rt></ruby>の<ruby>南口<rt>みなみぐち</rt></ruby>に『ことほ』というパン<ruby>屋<rt>や</rt></ruby>さんができたそうです。"
+      },
+      {
+        "form": "〜というのは",
+        "form_en": "as for ~ / what ~ means is",
+        "badge": "丁寧な主題提示",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>主題<rt>しゅだい</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す「〜って」の<ruby>丁寧<rt>ていねい</rt></ruby>な<ruby>形<rt>かたち</rt></ruby>。<ruby>言葉<rt>ことば</rt></ruby>の<ruby>意味<rt>いみ</rt></ruby>を<ruby>尋<rt>たず</rt></ruby>ねたり<ruby>説明<rt>せつめい</rt></ruby>したりするとき、きちんと<ruby>整<rt>ととの</rt></ruby>った<ruby>印象<rt>いんしょう</rt></ruby>を<ruby>与<rt>あた</rt></ruby>える。",
+        "nuance_en": "Polite counterpart of topic って. Gives a clear, well-structured impression when asking about or defining a term.",
+        "example": "すみません、「おすそわけ」というのはどういう<ruby>意味<rt>いみ</rt></ruby>ですか。"
+      }
+    ]
+  },
+  "96": {
+    "formula": "<strong><ruby>動詞<rt>どうし</rt></ruby>・い<ruby>形容詞<rt>けいようし</rt></ruby>（<ruby>普通<rt>ふつう</rt></ruby><ruby>形<rt>けい</rt></ruby>）</strong> ＋ みたいだ／みたいです<br><strong>な<ruby>形容詞<rt>けいようし</rt></ruby>（<ruby>語幹<rt>ごかん</rt></ruby>）・<ruby>名詞<rt>めいし</rt></ruby></strong>＋ みたいだ／みたいです（※「な」「の」は<ruby>不要<rt>ふよう</rt></ruby>）<br><ruby>名詞<rt>めいし</rt></ruby><ruby>修飾<rt>しゅうしょく</rt></ruby>：<strong>〜みたいな ＋ <ruby>名詞<rt>めいし</rt></ruby></strong>／ <ruby>動詞<rt>どうし</rt></ruby>・<ruby>形容詞<rt>けいようし</rt></ruby><ruby>修飾<rt>しゅうしょく</rt></ruby>：<strong>〜みたいに ＋ <ruby>動詞<rt>どうし</rt></ruby>・<ruby>形容詞<rt>けいようし</rt></ruby></strong>",
+    "notes_ja": "<ruby>動詞<rt>どうし</rt></ruby>とい<ruby>形容詞<rt>けいようし</rt></ruby>は<ruby>普通<rt>ふつう</rt></ruby><ruby>形<rt>けい</rt></ruby>、な<ruby>形容詞<rt>けいようし</rt></ruby>と<ruby>名詞<rt>めいし</rt></ruby>は「な」「の」をつけずにそのまま「みたいだ」に<ruby>接続<rt>せつぞく</rt></ruby>します。<ruby>後<rt>うし</rt></ruby>ろに<ruby>名詞<rt>めいし</rt></ruby>が<ruby>来<rt>く</rt></ruby>るときは「みたいな」、<ruby>動詞<rt>どうし</rt></ruby>や<ruby>形容詞<rt>けいようし</rt></ruby>が<ruby>来<rt>く</rt></ruby>るときは「みたいに」と、な<ruby>形容詞<rt>けいようし</rt></ruby>と<ruby>同<rt>おな</rt></ruby>じように<ruby>活用<rt>かつよう</rt></ruby>します。<ruby>丁寧<rt>ていねい</rt></ruby>な<ruby>会話<rt>かいわ</rt></ruby>では「みたいです」を<ruby>使<rt>つか</rt></ruby>いますが、<ruby>全体<rt>ぜんたい</rt></ruby>として<ruby>話し言葉<rt>はなしことば</rt></ruby>の<ruby>柔<rt>やわ</rt></ruby>らかい<ruby>表現<rt>ひょうげん</rt></ruby>です。",
+    "notes_en": "Attach directly to the plain form of verbs and i-adjectives, and directly to the stem of na-adjectives and nouns (never add な or の). It conjugates like a na-adjective: use みたいな before nouns and みたいに before verbs or adjectives. Use みたいです for polite speech, though it remains a conversational expression overall.",
+    "nuance_ja": "「みたいだ」は<ruby>話し言葉<rt>はなしことば</rt></ruby>で<ruby>非常<rt>ひじょう</rt></ruby>によく<ruby>使<rt>つか</rt></ruby>われる<ruby>万能<rt>ばんのう</rt></ruby>な<ruby>表現<rt>ひょうげん</rt></ruby>で、<ruby>大<rt>おお</rt></ruby>きく<ruby>三<rt>みっ</rt></ruby>つの<ruby>用法<rt>ようほう</rt></ruby>があります。【<ruby>用法<rt>ようほう</rt></ruby>1：<ruby>推量<rt>すいりょう</rt></ruby>】<ruby>見<rt>み</rt></ruby>たり<ruby>聞<rt>き</rt></ruby>いたりした<ruby>手<rt>て</rt></ruby>がかりから「どうやら〜のようだ」と<ruby>主観<rt>しゅかん</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>推測<rt>すいそく</rt></ruby>するときに<ruby>使<rt>つか</rt></ruby>います（<ruby>例<rt>れい</rt></ruby>：<ruby>道<rt>みち</rt></ruby>が<ruby>濡<rt>ぬ</rt></ruby>れているから<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>ったみたいだ）。【<ruby>用法<rt>ようほう</rt></ruby>2：<ruby>比況<rt>ひきょう</rt></ruby>（たとえ）】<ruby>実際<rt>じっさい</rt></ruby>の<ruby>姿<rt>すがた</rt></ruby>や<ruby>性質<rt>せいしつ</rt></ruby>を<ruby>別<rt>べつ</rt></ruby>のものに<ruby>例<rt>たと</rt></ruby>えるときに<ruby>使<rt>つか</rt></ruby>います（<ruby>例<rt>れい</rt></ruby>：<ruby>今日<rt>きょう</rt></ruby>は<ruby>春<rt>はる</rt></ruby>みたいに<ruby>暖<rt>あたた</rt></ruby>かい）。【<ruby>用法<rt>ようほう</rt></ruby>3：<ruby>例示<rt>れいじ</rt></ruby>】<ruby>代表<rt>だいひょう</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>例<rt>れい</rt></ruby>を<ruby>挙<rt>あ</rt></ruby>げて<ruby>説明<rt>せつめい</rt></ruby>するときに<ruby>使<rt>つか</rt></ruby>います（<ruby>例<rt>れい</rt></ruby>：<ruby>鈴木<rt>すずき</rt></ruby>さんみたいな<ruby>親切<rt>しんせつ</rt></ruby>な<ruby>人<rt>ひと</rt></ruby>）。<ruby>同<rt>おな</rt></ruby>じ<ruby>意味<rt>いみ</rt></ruby>の「ようだ」より<ruby>親<rt>した</rt></ruby>しみやすく<ruby>口語<rt>こうご</rt></ruby><ruby>的<rt>てき</rt></ruby>ですが、ビジネス<ruby>文書<rt>ぶんしょ</rt></ruby>や<ruby>論文<rt>ろんぶん</rt></ruby>では「ようだ」が<ruby>好<rt>この</rt></ruby>まれます。",
+    "nuance_en": "みたいだ is a versatile conversational pattern with three main uses. (1) Conjecture: making a subjective guess based on visual or sensory clues (e.g., the road is wet, so it seems it rained). (2) Simile: comparing something's appearance or quality to something else (e.g., warm like spring). (3) Exemplification: giving a representative example (e.g., a kind person like Suzuki). It sounds friendlier and more casual than ようだ, whereas ようだ is preferred in formal writing and reports.",
+    "trap_ja": "「ようだ」の<ruby>接続<rt>せつぞく</rt></ruby>と<ruby>混同<rt>こんどう</rt></ruby>して、<ruby>名詞<rt>めいし</rt></ruby>の<ruby>後<rt>うし</rt></ruby>ろに「の」、な<ruby>形容詞<rt>けいようし</rt></ruby>の<ruby>後<rt>うし</rt></ruby>ろに「な」を<ruby>入<rt>い</rt></ruby>れてしまう<ruby>誤用<rt>ごよう</rt></ruby>が<ruby>最<rt>もっと</rt></ruby>も<ruby>多<rt>おお</rt></ruby>く<ruby>見<rt>み</rt></ruby>られます。「<ruby>犬<rt>いぬ</rt></ruby>のみたいだ」「<ruby>元気<rt>げんき</rt></ruby>なみたいだ」は<ruby>不自然<rt>ふしぜん</rt></ruby>で、<ruby>正<rt>まさ</rt></ruby>しくは「<ruby>犬<rt>いぬ</rt></ruby>みたいだ」「<ruby>元気<rt>げんき</rt></ruby>みたいだ」です。また、<ruby>後<rt>うし</rt></ruby>ろが<ruby>名詞<rt>めいし</rt></ruby>なのに「みたいに」を<ruby>使<rt>つか</rt></ruby>ったり、<ruby>動詞<rt>どうし</rt></ruby>・<ruby>形容詞<rt>けいようし</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>で「みたいな」を<ruby>使<rt>つか</rt></ruby>ったりする<ruby>取り違<rt>とりちが</rt></ruby>えにも<ruby>注意<rt>ちゅうい</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>です。",
+    "trap_en": "The most common mistake is confusing its connection with ようだ and inserting の after nouns or な after na-adjectives. 犬のみたいだ and 元気なみたいだ are incorrect—drop の and な to say 犬みたいだ and 元気みたいだ. Also be careful not to swap みたいな (before nouns) and みたいに (before verbs and adjectives).",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "<ruby>名詞<rt>めいし</rt></ruby>の<ruby>後<rt>うし</rt></ruby>ろに「の」を<ruby>入<rt>い</rt></ruby>れることはできません。「みたい」に<ruby>直接<rt>ちょくせつ</rt></ruby>つなぎます。",
+        "reason_en": "Do not insert の between a noun and みたい; attach directly.",
+        "sentence": "このクッキーは<ruby>本物<rt>ほんもの</rt></ruby>の<ruby>花<rt>はな</rt></ruby>のみたいですね。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "<ruby>後<rt>うし</rt></ruby>ろの「<ruby>暖<rt>あたた</rt></ruby>かい（い<ruby>形容詞<rt>けいようし</rt></ruby>）」を<ruby>修飾<rt>しゅうしょく</rt></ruby>するときは「みたいな」ではなく「みたいに」を<ruby>使<rt>つか</rt></ruby>います。",
+        "reason_en": "Use みたいに, not みたいな, when modifying an adjective or verb.",
+        "sentence": "<ruby>今日<rt>きょう</rt></ruby>は<ruby>二月<rt>にがつ</rt></ruby>なのに、<ruby>春<rt>はる</rt></ruby>みたいな<ruby>暖<rt>あたた</rt></ruby>かいです。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "<ruby>名詞<rt>めいし</rt></ruby>「<ruby>春<rt>はる</rt></ruby>」に<ruby>直接<rt>ちょくせつ</rt></ruby>「みたいに」をつなぎ、<ruby>後<rt>うし</rt></ruby>ろの<ruby>形容詞<rt>けいようし</rt></ruby>「<ruby>暖<rt>あたた</rt></ruby>かい」を<ruby>正<rt>ただ</rt></ruby>しく<ruby>修飾<rt>しゅうしょく</rt></ruby>しています。",
+        "reason_en": "Correctly attaches みたいに directly to the noun 春 to modify 暖かい.",
+        "sentence": "<ruby>今日<rt>きょう</rt></ruby>は<ruby>二月<rt>にがつ</rt></ruby>なのに、<ruby>春<rt>はる</rt></ruby>みたいに<ruby>暖<rt>あたた</rt></ruby>かいですね。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "〜みたいだ",
+        "form_en": "looks / seems like (colloquial)",
+        "badge": "口語・親しみやすい",
+        "badge_type": "good",
+        "nuance_ja": "<ruby>日常<rt>にちじょう</rt></ruby><ruby>会話<rt>かいわ</rt></ruby>で<ruby>多用<rt>たよう</rt></ruby>される<ruby>柔<rt>やわ</rt></ruby>らかい<ruby>表現<rt>ひょうげん</rt></ruby>。<ruby>名詞<rt>めいし</rt></ruby>・な<ruby>形容詞<rt>けいようし</rt></ruby>に「の」「な」をつけず<ruby>直接<rt>ちょくせつ</rt></ruby><ruby>接続<rt>せつぞく</rt></ruby>する。",
+        "nuance_en": "Soft, everyday spoken expression. Connects directly to nouns and na-adjective stems without の or な.",
+        "example": "<ruby>中村<rt>なかむら</rt></ruby>さんはもう<ruby>帰<rt>かえ</rt></ruby>ったみたいです。"
+      },
+      {
+        "form": "〜ようだ",
+        "form_en": "appears / seems like (formal)",
+        "badge": "書き言葉・丁寧",
+        "badge_type": "neutral",
+        "nuance_ja": "「みたいだ」と<ruby>同<rt>おな</rt></ruby>じ<ruby>三<rt>みっ</rt></ruby>つの<ruby>用法<rt>ようほう</rt></ruby>を<ruby>持<rt>も</rt></ruby>つが、やや<ruby>硬<rt>かた</rt></ruby>く<ruby>丁寧<rt>ていねい</rt></ruby>。<ruby>名詞<rt>めいし</rt></ruby>には「の」、な<ruby>形容詞<rt>けいようし</rt></ruby>には「な」が<ruby>必要<rt>ひつよう</rt></ruby>。",
+        "nuance_en": "Shares the same three uses as みたいだ but sounds more formal. Requires の after nouns and な after na-adjectives.",
+        "example": "<ruby>中村<rt>なかむら</rt></ruby>さんはすでに<ruby>帰宅<rt>きたく</rt></ruby>されたようです。"
+      },
+      {
+        "form": "〜らしい",
+        "form_en": "apparently / heard that",
+        "badge": "伝聞・客観的根拠",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>人<rt>ひと</rt></ruby>から<ruby>聞<rt>き</rt></ruby>いた<ruby>情報<rt>じょうほう</rt></ruby>や<ruby>客観<rt>きゃっかん</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>根拠<rt>こんきょ</rt></ruby>に<ruby>基<rt>もと</rt></ruby>づく<ruby>推測<rt>すいそく</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す。<ruby>比況<rt>ひきょう</rt></ruby>（たとえ）の<ruby>用法<rt>ようほう</rt></ruby>は<ruby>持<rt>も</rt></ruby>たない。",
+        "nuance_en": "Expresses conjecture based on hearsay or objective evidence; cannot be used for similes.",
+        "example": "<ruby>天気<rt>てんき</rt></ruby><ruby>予報<rt>よほう</rt></ruby>によると、<ruby>明日<rt>あした</rt></ruby>は<ruby>晴<rt>は</rt></ruby>れるらしいです。"
+      }
+    ]
+  },
+  "97": {
+    "formula": "<strong><ruby>動詞<rt>どうし</rt></ruby>・い<ruby>形容詞<rt>けいようし</rt></ruby>（<ruby>普通<rt>ふつう</rt></ruby><ruby>形<rt>けい</rt></ruby>）</strong> ＋ ようだ／ようです<br><strong>な<ruby>形容詞<rt>けいようし</rt></ruby> ＋ な</strong> ＋ ようだ ／ <strong><ruby>名詞<rt>めいし</rt></ruby> ＋ の</strong> ＋ ようだ<br><ruby>名詞<rt>めいし</rt></ruby><ruby>修飾<rt>しゅうしょく</rt></ruby>：<strong>〜ような ＋ <ruby>名詞<rt>めいし</rt></ruby></strong>／ <ruby>動詞<rt>どうし</rt></ruby>・<ruby>形容詞<rt>けいようし</rt></ruby><ruby>修飾<rt>しゅうしょく</rt></ruby>：<strong>〜ように ＋ <ruby>動詞<rt>どうし</rt></ruby>・<ruby>形容詞<rt>けいようし</rt></ruby></strong>",
+    "notes_ja": "<ruby>名詞<rt>めいし</rt></ruby>を<ruby>修飾<rt>しゅうしょく</rt></ruby>する<ruby>形<rt>かたち</rt></ruby>（<ruby>連体<rt>れんたい</rt></ruby><ruby>形<rt>がた</rt></ruby>）の<ruby>後<rt>うし</rt></ruby>ろに「ようだ」をつけます。そのため、<ruby>名詞<rt>めいし</rt></ruby>の<ruby>後<rt>うし</rt></ruby>ろには<ruby>必<rt>かなら</rt></ruby>ず「の」、な<ruby>形容詞<rt>けいようし</rt></ruby>の<ruby>後<rt>うし</rt></ruby>ろには<ruby>必<rt>かなら</rt></ruby>ず「な」が<ruby>必要<rt>ひつよう</rt></ruby>です。<ruby>後<rt>うし</rt></ruby>ろに<ruby>名詞<rt>めいし</rt></ruby>が<ruby>来<rt>く</rt></ruby>るときは「ような」、<ruby>動詞<rt>どうし</rt></ruby>や<ruby>形容詞<rt>けいようし</rt></ruby>が<ruby>来<rt>く</rt></ruby>るときは「ように」に<ruby>変化<rt>へんか</rt></ruby>します。<ruby>会話<rt>かいわ</rt></ruby>の<ruby>丁寧<rt>ていねい</rt></ruby>な<ruby>場面<rt>ばめん</rt></ruby>から<ruby>記事<rt>きじ</rt></ruby>・レポートなどの<ruby>書き言葉<rt>かきことば</rt></ruby>まで<ruby>幅広<rt>はばひろ</rt></ruby>く<ruby>使<rt>つか</rt></ruby>われます。",
+    "notes_en": "ようだ follows noun-modifying forms, so you must put の after nouns and な after na-adjectives. It changes to ような before nouns and ように before verbs or adjectives. It is widely used in polite speech as well as written Japanese such as reports and articles.",
+    "nuance_ja": "「ようだ」は「みたいだ」と<ruby>同<rt>おな</rt></ruby>じく<ruby>三<rt>みっ</rt></ruby>つの<ruby>主要<rt>しゅよう</rt></ruby>な<ruby>働<rt>はたら</rt></ruby>きを<ruby>持<rt>も</rt></ruby>ちますが、より<ruby>丁寧<rt>ていねい</rt></ruby>で<ruby>落ち着<rt>おちつ</rt></ruby>いた<ruby>印象<rt>いんしょう</rt></ruby>を<ruby>与<rt>あた</rt></ruby>えます。【<ruby>用法<rt>ようほう</rt></ruby>1：<ruby>推量<rt>すいりょう</rt></ruby>】<ruby>自分<rt>じぶん</rt></ruby>の<ruby>五感<rt>ごかん</rt></ruby>や<ruby>目<rt>め</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>の<ruby>状況<rt>じょうきょう</rt></ruby>から「〜とみられる」と<ruby>主観<rt>しゅかん</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>判断<rt>はんだん</rt></ruby>するときに<ruby>使<rt>つか</rt></ruby>います（<ruby>例<rt>れい</rt></ruby>：<ruby>熱<rt>ねつ</rt></ruby>があるようだ）。【<ruby>用法<rt>ようほう</rt></ruby>2：<ruby>比況<rt>ひきょう</rt></ruby>（たとえ）】あるものの<ruby>様子<rt>ようす</rt></ruby>を<ruby>別<rt>べつ</rt></ruby>のものに<ruby>例<rt>たと</rt></ruby>えます（<ruby>例<rt>れい</rt></ruby>：<ruby>鏡<rt>かがみ</rt></ruby>のようにきれいな<ruby>湖<rt>みずうみ</rt></ruby>）。【<ruby>用法<rt>ようほう</rt></ruby>3：<ruby>例示<rt>れいじ</rt></ruby>】「AのようなB」の<ruby>形<rt>かたち</rt></ruby>で<ruby>具体<rt>ぐたい</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>例<rt>れい</rt></ruby>を<ruby>挙<rt>あ</rt></ruby>げます（<ruby>例<rt>れい</rt></ruby>：<ruby>抹茶<rt>まっちゃ</rt></ruby>ケーキのような<ruby>和風<rt>わふう</rt></ruby>の<ruby>菓子<rt>かし</rt></ruby>）。<ruby>仕事<rt>しごと</rt></ruby>のメールや<ruby>発表<rt>はっぴょう</rt></ruby>、<ruby>文章<rt>ぶんしょう</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>では「みたいだ」ではなく「ようだ」を<ruby>選<rt>えら</rt></ruby>ぶのが<ruby>自然<rt>しぜん</rt></ruby>です。",
+    "nuance_en": "ようだ has the same three core functions as みたいだ, but carries a calmer, more polite tone. (1) Conjecture: expressing a subjective judgment from one's senses or direct observation (e.g., it seems I have a fever). (2) Simile: likening one thing to another (e.g., a lake clear like a mirror). (3) Exemplification: citing concrete examples via AのようなB (e.g., Japanese sweets like matcha cake). In work emails, presentations, and essays, ようだ is preferred over みたいだ.",
+    "trap_ja": "<ruby>話し言葉<rt>はなしことば</rt></ruby>の「みたいだ」に<ruby>慣<rt>な</rt></ruby>れている<ruby>学習<rt>がくしゅう</rt></ruby><ruby>者<rt>しゃ</rt></ruby>は、<ruby>名詞<rt>めいし</rt></ruby>の<ruby>後<rt>うし</rt></ruby>ろの「の」やな<ruby>形容詞<rt>けいようし</rt></ruby>の<ruby>後<rt>うし</rt></ruby>ろの「な」を<ruby>落<rt>お</rt></ruby>としやすく、「<ruby>鏡<rt>かがみ</rt></ruby>ように」「<ruby>元気<rt>げんき</rt></ruby>ようです」といった<ruby>誤用<rt>ごよう</rt></ruby>を<ruby>起<rt>お</rt></ruby>こしがちです。<ruby>名詞<rt>めいし</rt></ruby>には「の」、な<ruby>形容詞<rt>けいようし</rt></ruby>には「な」が<ruby>必須<rt>ひっす</rt></ruby>だとセットで<ruby>覚<rt>おぼ</rt></ruby>えましょう。また、「ような」と「ように」は<ruby>後<rt>うし</rt></ruby>ろに<ruby>来<rt>く</rt></ruby>る<ruby>品詞<rt>ひんし</rt></ruby>で<ruby>決<rt>き</rt></ruby>まるため、<ruby>直後<rt>ちょくご</rt></ruby>が<ruby>名詞<rt>めいし</rt></ruby>か、<ruby>動詞<rt>どうし</rt></ruby>・<ruby>形容詞<rt>けいようし</rt></ruby>かを<ruby>必<rt>かなら</rt></ruby>ず<ruby>確認<rt>かくにん</rt></ruby>する<ruby>習慣<rt>しゅうかん</rt></ruby>をつけましょう。",
+    "trap_en": "Learners accustomed to casual みたいだ frequently drop の after nouns or な after na-adjectives, producing errors like 鏡ように or 元気ようです. Memorize の + ようだ for nouns and な + ようだ for na-adjectives as fixed pairs, and always check whether the following word is a noun (ような) or a verb/adjective (ように).",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "<ruby>名詞<rt>めいし</rt></ruby>「<ruby>鏡<rt>かがみ</rt></ruby>」の<ruby>後<rt>うし</rt></ruby>ろには<ruby>必<rt>かなら</rt></ruby>ず「の」が<ruby>必要<rt>ひつよう</rt></ruby>です。「<ruby>鏡<rt>かがみ</rt></ruby>ように」とは<ruby>言<rt>い</rt></ruby>えません。",
+        "reason_en": "A noun requires の before よう; 鏡ように is ungrammatical.",
+        "sentence": "ことほ<ruby>公園<rt>こうえん</rt></ruby>の<ruby>池<rt>いけ</rt></ruby>は、<ruby>鏡<rt>かがみ</rt></ruby>ように<ruby>透き通<rt>すきとお</rt></ruby>っています。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "な<ruby>形容詞<rt>けいようし</rt></ruby>「<ruby>元気<rt>げんき</rt></ruby>」の<ruby>後<rt>うし</rt></ruby>ろには「な」が<ruby>必要<rt>ひつよう</rt></ruby>です。「の」や<ruby>無<rt>む</rt></ruby><ruby>助詞<rt>じょし</rt></ruby>は<ruby>誤<rt>あやま</rt></ruby>りです。",
+        "reason_en": "A na-adjective requires な before よう, not の or bare stem.",
+        "sentence": "<ruby>佐藤<rt>さとう</rt></ruby>さんは<ruby>今日<rt>きょう</rt></ruby>はとても<ruby>元気<rt>げんき</rt></ruby>のようです。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "<ruby>名詞<rt>めいし</rt></ruby>に「の」、<ruby>後<rt>うし</rt></ruby>ろの<ruby>形容詞<rt>けいようし</rt></ruby>・<ruby>動詞<rt>どうし</rt></ruby>に<ruby>合<rt>あ</rt></ruby>わせて「ように」を<ruby>正<rt>ただ</rt></ruby>しく<ruby>接続<rt>せつぞく</rt></ruby>しています。",
+        "reason_en": "Correctly uses の after the noun and ように to modify the verb.",
+        "sentence": "ことほ<ruby>公園<rt>こうえん</rt></ruby>の<ruby>池<rt>いけ</rt></ruby>は、<ruby>鏡<rt>かがみ</rt></ruby>のように<ruby>透き通<rt>すきとお</rt></ruby>っています。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "〜ようだ",
+        "form_en": "appears / like (polite & written)",
+        "badge": "丁寧・書き言葉向き",
+        "badge_type": "good",
+        "nuance_ja": "<ruby>五感<rt>ごかん</rt></ruby>や<ruby>状況<rt>じょうきょう</rt></ruby>に<ruby>基<rt>もと</rt></ruby>づく<ruby>主観<rt>しゅかん</rt></ruby><ruby>的<rt>てき</rt></ruby><ruby>判断<rt>はんだん</rt></ruby>・<ruby>比況<rt>ひきょう</rt></ruby>・<ruby>例示<rt>れいじ</rt></ruby>に<ruby>使<rt>つか</rt></ruby>う。ビジネスや<ruby>文章<rt>ぶんしょう</rt></ruby>で<ruby>最<rt>もっと</rt></ruby>も<ruby>標準<rt>ひょうじゅん</rt></ruby><ruby>的<rt>てき</rt></ruby>。",
+        "nuance_en": "Used for sensory conjecture, simile, and examples. Standard in polite speech, business, and writing.",
+        "example": "<ruby>玄関<rt>げんかん</rt></ruby>のチャイムが<ruby>鳴<rt>な</rt></ruby>りました。どなたか<ruby>来<rt>き</rt></ruby>たようです。"
+      },
+      {
+        "form": "〜みたいだ",
+        "form_en": "looks / like (casual)",
+        "badge": "口語・カジュアル",
+        "badge_type": "neutral",
+        "nuance_ja": "「ようだ」の<ruby>話し言葉<rt>はなしことば</rt></ruby><ruby>版<rt>ばん</rt></ruby>。<ruby>友人<rt>ゆうじん</rt></ruby>や<ruby>家族<rt>かぞく</rt></ruby>との<ruby>会話<rt>かいわ</rt></ruby>で<ruby>自然<rt>しぜん</rt></ruby>だが、<ruby>硬<rt>かた</rt></ruby>い<ruby>文章<rt>ぶんしょう</rt></ruby>には<ruby>不向<rt>ふむ</rt></ruby>き。",
+        "nuance_en": "Spoken equivalent of ようだ. Natural with friends and family, but too casual for formal writing.",
+        "example": "<ruby>玄関<rt>げんかん</rt></ruby>のチャイムが<ruby>鳴<rt>な</rt></ruby>ったよ。<ruby>誰<rt>だれ</rt></ruby>か<ruby>来<rt>き</rt></ruby>たみたい。"
+      },
+      {
+        "form": "〜そうだ（<ruby>様態<rt>ようたい</rt></ruby>）",
+        "form_en": "looks about to ~",
+        "badge": "見た目・直前予測",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>外見<rt>がいけん</rt></ruby>からの<ruby>直感<rt>ちょっかん</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>印象<rt>いんしょう</rt></ruby>や「<ruby>今<rt>いま</rt></ruby>にも〜しそうだ」という<ruby>変化<rt>へんか</rt></ruby>の<ruby>直前<rt>ちょくぜん</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す。<ruby>名詞<rt>めいし</rt></ruby>には<ruby>付<rt>つ</rt></ruby>かない。",
+        "nuance_en": "Expresses instant visual impression or an imminent event. Cannot attach directly to nouns.",
+        "example": "<ruby>雲<rt>くも</rt></ruby>が<ruby>黒<rt>くろ</rt></ruby>くなって、<ruby>今<rt>いま</rt></ruby>にも<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>りそうです。"
+      }
+    ]
+  },
+  "98": {
+    "formula": "<strong><ruby>動詞<rt>どうし</rt></ruby>（ます<ruby>形<rt>がた</rt></ruby><ruby>語幹<rt>ごかん</rt></ruby>）</strong> ＋ そうな／そうに<br><strong>い<ruby>形容詞<rt>けいようし</rt></ruby>（い<ruby>除去<rt>じょきょ</rt></ruby>）</strong>＋ そうな／そうに（※<ruby>例外<rt>れいがい</rt></ruby>：<strong>いい ➔ よさそうな／よさそうに</strong>、<strong>ない ➔ なさそうな／なさそうに</strong>）<br><strong>な<ruby>形容詞<rt>けいようし</rt></ruby>（<ruby>語幹<rt>ごかん</rt></ruby>）</strong>＋ そうな／そうに（※<ruby>名詞<rt>めいし</rt></ruby>には<ruby>接続<rt>せつぞく</rt></ruby><ruby>不可<rt>ふか</rt></ruby>）",
+    "notes_ja": "<ruby>見た目<rt>みため</rt></ruby>や<ruby>様子<rt>ようす</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す「〜そうだ（<ruby>様態<rt>ようたい</rt></ruby>）」が<ruby>文中<rt>ぶんちゅう</rt></ruby>で<ruby>名詞<rt>めいし</rt></ruby>や<ruby>動詞<rt>どうし</rt></ruby>を<ruby>修飾<rt>しゅうしょく</rt></ruby>するときの<ruby>形<rt>かたち</rt></ruby>です。<ruby>後<rt>うし</rt></ruby>ろに<ruby>名詞<rt>めいし</rt></ruby>が<ruby>来<rt>く</rt></ruby>るときは「〜そうな ＋ <ruby>名詞<rt>めいし</rt></ruby>」、<ruby>後<rt>うし</rt></ruby>ろに<ruby>動詞<rt>どうし</rt></ruby>が<ruby>来<rt>く</rt></ruby>るときは「〜そうに ＋ <ruby>動詞<rt>どうし</rt></ruby>」を<ruby>使<rt>つか</rt></ruby>います。い<ruby>形容詞<rt>けいようし</rt></ruby>は<ruby>末尾<rt>まつび</rt></ruby>の「い」を<ruby>取<rt>と</rt></ruby>り、「いい」は「よさそう」、「ない」は「なさそう」に<ruby>変<rt>か</rt></ruby>わる<ruby>例外<rt>れいがい</rt></ruby>を<ruby>必<rt>かなら</rt></ruby>ず<ruby>覚<rt>おぼ</rt></ruby>えましょう。",
+    "notes_en": "These are the modifying forms of appearance そうだ. Use 〜そうな before nouns and 〜そうに before verbs. Drop the final い from i-adjectives, and memorize the two irregular stems: いい becomes よさそう and ない becomes なさそう. It cannot attach to nouns.",
+    "nuance_ja": "「〜そうな／〜そうに」は、<ruby>話し手<rt>はなして</rt></ruby>が<ruby>目<rt>め</rt></ruby>で<ruby>見<rt>み</rt></ruby>た<ruby>外見<rt>がいけん</rt></ruby>や<ruby>雰囲気<rt>ふんいき</rt></ruby>から<ruby>直感<rt>ちょっかん</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>感<rt>かん</rt></ruby>じた<ruby>様子<rt>ようす</rt></ruby>を<ruby>生き生<rt>いきい</rt></ruby>きと<ruby>描写<rt>びょうしゃ</rt></ruby>する<ruby>表現<rt>ひょうげん</rt></ruby>です。「おいしそうなパン」「<ruby>今<rt>いま</rt></ruby>にも<ruby>降<rt>お</rt></ruby>りそうな<ruby>空<rt>そら</rt></ruby>」のように「〜そうな」で<ruby>名詞<rt>めいし</rt></ruby>の<ruby>特徴<rt>とくちょう</rt></ruby>や<ruby>差し迫<rt>さしせま</rt></ruby>った<ruby>変化<rt>へんか</rt></ruby>を<ruby>具体<rt>ぐたい</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>表<rt>あらわ</rt></ruby>したり、「<ruby>楽<rt>たの</rt></ruby>しそうに<ruby>笑<rt>わら</rt></ruby>う」「うれしそうに<ruby>話<rt>はな</rt></ruby>す」のように「〜そうに」で<ruby>動作<rt>どうさ</rt></ruby>の<ruby>仕方<rt>しかた</rt></ruby>や<ruby>表情<rt>ひょうじょう</rt></ruby>を<ruby>描写<rt>びょうしゃ</rt></ruby>したりします。<ruby>特<rt>とく</rt></ruby>に<ruby>他人<rt>たにん</rt></ruby>の<ruby>感情<rt>かんじょう</rt></ruby>（「うれしい」「<ruby>楽<rt>たの</rt></ruby>しい」「<ruby>寂<rt>さび</rt></ruby>しい」など）は<ruby>話し手<rt>はなして</rt></ruby>が<ruby>直接<rt>ちょくせつ</rt></ruby><ruby>断定<rt>だんてい</rt></ruby>できないため、「〜そうに ＋ <ruby>動詞<rt>どうし</rt></ruby>」を<ruby>使<rt>つか</rt></ruby>うと<ruby>自然<rt>しぜん</rt></ruby>で<ruby>客観<rt>きゃっかん</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>日本語<rt>にほんご</rt></ruby>になります。また、「<ruby>重<rt>おも</rt></ruby>そうにかばんを<ruby>持<rt>も</rt></ruby>つ」のように<ruby>外見<rt>がいけん</rt></ruby>から<ruby>推測<rt>すいそく</rt></ruby>される<ruby>程度<rt>ていど</rt></ruby>や<ruby>負担<rt>ふたん</rt></ruby><ruby>感<rt>かん</rt></ruby>も<ruby>豊<rt>ゆた</rt></ruby>かに<ruby>表現<rt>ひょうげん</rt></ruby>できます。",
+    "nuance_en": "〜そうな and 〜そうに vividly describe an intuitive impression gained from outward appearance or demeanor. Use 〜そうな to describe a noun's traits or an imminent change (delicious-looking bread, a sky about to rain) and 〜そうに to describe how someone performs an action (laughing happily, speaking gladly). Because Japanese avoids stating others' inner feelings directly, pairing emotion adjectives with 〜そうに + verb sounds natural and objective, and it also conveys perceived weight or effort (carrying a bag as if it were heavy).",
+    "trap_ja": "<ruby>英語<rt>えいご</rt></ruby>の<ruby>感覚<rt>かんかく</rt></ruby>から、い<ruby>形容詞<rt>けいようし</rt></ruby>の「い」を<ruby>残<rt>のこ</rt></ruby>して「おいしいそうな」「<ruby>楽<rt>たの</rt></ruby>しいそうに」としてしまう<ruby>誤<rt>あやま</rt></ruby>りが<ruby>頻発<rt>ひんぱつ</rt></ruby>します。また、<ruby>例外<rt>れいがい</rt></ruby>の「いい」を「いそうな」としたり、「ない」を「なそうな」と<ruby>誤<rt>あやま</rt></ruby>ったりしやすいので「よさそう」「なさそう」を<ruby>必<rt>かなら</rt></ruby>ず<ruby>覚<rt>おぼ</rt></ruby>えましょう。さらに<ruby>名詞<rt>めいし</rt></ruby>には<ruby>直接<rt>ちょくせつ</rt></ruby><ruby>接続<rt>せつぞく</rt></ruby>できないため、「<ruby>雨<rt>あめ</rt></ruby>そうな<ruby>空<rt>そら</rt></ruby>」は<ruby>誤用<rt>ごよう</rt></ruby>で「<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>りそうな<ruby>空<rt>そら</rt></ruby>」と<ruby>動詞<rt>どうし</rt></ruby>のます<ruby>形<rt>がた</rt></ruby>で<ruby>言い換<rt>いいか</rt></ruby>える<ruby>必要<rt>ひつよう</rt></ruby>があります。",
+    "trap_en": "Learners often forget to drop い from i-adjectives, producing errors like おいしいそうな or 楽しいそうに. Also memorize the irregulars いい -> よさそう and ない -> なさそう instead of いそうな or なそうな. Finally, since そうな cannot attach directly to nouns, never say 雨そうな空—rephrase using a verb stem as 雨が降りそうな空.",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "い<ruby>形容詞<rt>けいようし</rt></ruby>「おいしい」の「い」を<ruby>残<rt>のこ</rt></ruby>したまま「そうな」をつけることはできません。",
+        "reason_en": "You must drop the final い from i-adjectives before adding そうな.",
+        "sentence": "<ruby>駅前<rt>えきまえ</rt></ruby>の<ruby>店<rt>みせ</rt></ruby>で、とてもおいしいそうなケーキを<ruby>見<rt>み</rt></ruby>つけました。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「いい」は<ruby>例外<rt>れいがい</rt></ruby><ruby>変化<rt>へんか</rt></ruby>するため、「いいそうな」ではなく「よさそうな」にします。",
+        "reason_en": "いい is irregular and must become よさそうな, not いいそうな.",
+        "sentence": "<ruby>体<rt>からだ</rt></ruby>のために、<ruby>健康<rt>けんこう</rt></ruby>にいいそうな<ruby>料理<rt>りょうり</rt></ruby>を<ruby>調<rt>しら</rt></ruby>べています。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "「<ruby>楽<rt>たの</rt></ruby>しい」の「い」を<ruby>落<rt>お</rt></ruby>とし、<ruby>後<rt>うし</rt></ruby>ろの<ruby>動詞<rt>どうし</rt></ruby>「<ruby>話<rt>はな</rt></ruby>している」を「そうに」で<ruby>正<rt>まさ</rt></ruby>しく<ruby>修飾<rt>しゅうしょく</rt></ruby>しています。",
+        "reason_en": "Correctly drops い from 楽しい and uses そうに to modify the verb 話している.",
+        "sentence": "<ruby>健太<rt>けんた</rt></ruby>さんと<ruby>彩<rt>あや</rt></ruby>さんは、とても<ruby>楽<rt>たの</rt></ruby>しそうに<ruby>旅行<rt>りょこう</rt></ruby>の<ruby>計画<rt>けいかく</rt></ruby>を<ruby>話<rt>はな</rt></ruby>しています。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "〜そうな／そうに",
+        "form_en": "looking ~ / seeming ~",
+        "badge": "見た目・動作の様子",
+        "badge_type": "good",
+        "nuance_ja": "<ruby>見た目<rt>みため</rt></ruby>から<ruby>受<rt>う</rt></ruby>ける<ruby>直感<rt>ちょっかん</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>印象<rt>いんしょう</rt></ruby>や、<ruby>他人<rt>たにん</rt></ruby>の<ruby>感情<rt>かんじょう</rt></ruby>が<ruby>表<rt>あらわ</rt></ruby>れた<ruby>動作<rt>どうさ</rt></ruby>を<ruby>描写<rt>びょうしゃ</rt></ruby>する。<ruby>名詞<rt>めいし</rt></ruby>には<ruby>接続<rt>せつぞく</rt></ruby><ruby>不可<rt>ふか</rt></ruby>。",
+        "nuance_en": "Describes direct visual impressions or actions showing emotion. Cannot attach to nouns.",
+        "example": "<ruby>子供<rt>こども</rt></ruby>たちがとてもうれしそうに<ruby>公園<rt>こうえん</rt></ruby>を<ruby>走<rt>はし</rt></ruby>っています。"
+      },
+      {
+        "form": "〜みたいな／みたいに",
+        "form_en": "like ~ (simile / casual)",
+        "badge": "比況・名詞接続可",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>別<rt>べつ</rt></ruby>のものに<ruby>例<rt>たと</rt></ruby>えるときに<ruby>使<rt>つか</rt></ruby>う。<ruby>名詞<rt>めいし</rt></ruby>にも<ruby>直接<rt>ちょくせつ</rt></ruby><ruby>接続<rt>せつぞく</rt></ruby>できるのが<ruby>大<rt>おお</rt></ruby>きな<ruby>違<rt>ちが</rt></ruby>い。",
+        "nuance_en": "Used for similes and examples; unlike そうな, it attaches directly to nouns.",
+        "example": "プロの<ruby>選手<rt>せんしゅ</rt></ruby>みたいに<ruby>上手<rt>じょうず</rt></ruby>に<ruby>泳<rt>およ</rt></ruby>いでいます。"
+      },
+      {
+        "form": "〜ように（<ruby>様態<rt>ようたい</rt></ruby>・<ruby>比況<rt>ひきょう</rt></ruby>）",
+        "form_en": "as if ~ / like ~",
+        "badge": "丁寧・文全体修飾",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>動詞<rt>どうし</rt></ruby>の<ruby>普通<rt>ふつう</rt></ruby><ruby>形<rt>けい</rt></ruby>や「<ruby>名詞<rt>めいし</rt></ruby>＋の」につなぎ、「まるで〜しているかのように」と<ruby>描写<rt>びょうしゃ</rt></ruby>する。",
+        "nuance_en": "Follows plain verbs or noun + の to depict actions as if something were the case.",
+        "example": "<ruby>鳥<rt>とり</rt></ruby>が<ruby>空<rt>そら</rt></ruby>を<ruby>飛<rt>と</rt></ruby>ぶように、<ruby>軽<rt>かろ</rt></ruby>やかに<ruby>踊<rt>おど</rt></ruby>っています。"
+      }
+    ]
+  },
+  "99": {
+    "formula": "<strong><ruby>名詞<rt>めいし</rt></ruby>・な<ruby>形容詞<rt>けいようし</rt></ruby>（<ruby>語幹<rt>ごかん</rt></ruby>）</strong>＋ に<ruby>見<rt>み</rt></ruby>える／に<ruby>見<rt>み</rt></ruby>えます<br><strong>い<ruby>形容詞<rt>けいようし</rt></ruby>（い ➔ く）</strong>＋ <ruby>見<rt>み</rt></ruby>える／<ruby>見<rt>み</rt></ruby>えます<br>※<ruby>動詞<rt>どうし</rt></ruby>の<ruby>後<rt>うし</rt></ruby>ろでは<strong>「〜て<ruby>見<rt>み</rt></ruby>える」「〜ように<ruby>見<rt>み</rt></ruby>える」</strong>の<ruby>形<rt>かたち</rt></ruby>を<ruby>使<rt>つか</rt></ruby>う",
+    "notes_ja": "<ruby>目<rt>め</rt></ruby>から<ruby>入<rt>はい</rt></ruby>った<ruby>情報<rt>じょうほう</rt></ruby>によって「〜という<ruby>外見<rt>がいけん</rt></ruby>・<ruby>印象<rt>いんしょう</rt></ruby>に<ruby>映<rt>うつ</rt></ruby>る」と<ruby>述<rt>の</rt></ruby>べるときの<ruby>表現<rt>ひょうげん</rt></ruby>です。<ruby>名詞<rt>めいし</rt></ruby>とな<ruby>形容詞<rt>けいようし</rt></ruby>には「に<ruby>見<rt>み</rt></ruby>える」、い<ruby>形容詞<rt>けいようし</rt></ruby>は「い」を「く」に<ruby>変<rt>か</rt></ruby>えて「〜く<ruby>見<rt>み</rt></ruby>える」と<ruby>接続<rt>せつぞく</rt></ruby>します。<ruby>対象<rt>たいしょう</rt></ruby>が<ruby>実際<rt>じっさい</rt></ruby>にそうであるかどうかに<ruby>関<rt>かか</rt></ruby>わらず、<ruby>見た目<rt>みため</rt></ruby>や<ruby>第<rt>だい</rt></ruby><ruby>一<rt>いち</rt></ruby><ruby>印象<rt>いんしょう</rt></ruby>を<ruby>客観<rt>きゃっかん</rt></ruby><ruby>的<rt>てき</rt></ruby>・<ruby>視覚<rt>しかく</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>伝<rt>つた</rt></ruby>えるときに<ruby>使<rt>つか</rt></ruby>います。",
+    "notes_en": "Expresses how something looks visually or what outward impression it gives. Attach に見える to nouns and na-adjective stems, and change final い to く before 見える for i-adjectives. It focuses purely on visual appearance regardless of whether reality matches.",
+    "nuance_ja": "「〜に<ruby>見<rt>み</rt></ruby>える」は、<ruby>色<rt>いろ</rt></ruby>・<ruby>形<rt>かたち</rt></ruby>・<ruby>表情<rt>ひょうじょう</rt></ruby>・<ruby>服装<rt>ふくそう</rt></ruby>・<ruby>距離<rt>きょり</rt></ruby>などの<ruby>視覚<rt>しかく</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>要素<rt>ようそ</rt></ruby>から<ruby>受<rt>う</rt></ruby>ける<ruby>外見<rt>がいけん</rt></ruby><ruby>上<rt>じょう</rt></ruby>の<ruby>印象<rt>いんしょう</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す<ruby>表現<rt>ひょうげん</rt></ruby>です。「<ruby>本物<rt>ほんもの</rt></ruby>の<ruby>木<rt>き</rt></ruby>に<ruby>見<rt>み</rt></ruby>えるが<ruby>実<rt>じつ</rt></ruby>はプラスチックだ」「<ruby>実<rt>じつ</rt></ruby><ruby>年齢<rt>ねんれい</rt></ruby>より<ruby>若<rt>わか</rt></ruby>く<ruby>見<rt>み</rt></ruby>える」のように、<ruby>実際<rt>じっさい</rt></ruby>の<ruby>事実<rt>じじつ</rt></ruby>と<ruby>見た目<rt>みため</rt></ruby>にギャップがある<ruby>場面<rt>ばめん</rt></ruby>で<ruby>特<rt>とく</rt></ruby>によく<ruby>使<rt>つか</rt></ruby>われ、「そう<ruby>見<rt>み</rt></ruby>えるけれど<ruby>実際<rt>じっさい</rt></ruby>は<ruby>違<rt>ちが</rt></ruby>うかもしれない」という<ruby>含<rt>ふく</rt></ruby>みを<ruby>持<rt>も</rt></ruby>たせることもできます。また、「<ruby>雲<rt>くも</rt></ruby>がウサギに<ruby>見<rt>み</rt></ruby>える」のように<ruby>別<rt>べつ</rt></ruby>のものに<ruby>見立<rt>みた</rt></ruby>てるときや、「<ruby>明<rt>あか</rt></ruby>るいカーテンにすると<ruby>部屋<rt>へや</rt></ruby>が<ruby>広<rt>ひろ</rt></ruby>く<ruby>見<rt>み</rt></ruby>える」のように<ruby>視覚<rt>しかく</rt></ruby><ruby>効果<rt>こうか</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>すときにも<ruby>活躍<rt>かつやく</rt></ruby>します。あくまで「<ruby>目<rt>め</rt></ruby>で<ruby>見<rt>み</rt></ruby>える<ruby>印象<rt>いんしょう</rt></ruby>」に<ruby>限定<rt>げんてい</rt></ruby>されるため、<ruby>味<rt>あじ</rt></ruby>や<ruby>音<rt>おと</rt></ruby>など<ruby>視覚<rt>しかく</rt></ruby><ruby>以外<rt>いがい</rt></ruby>の<ruby>感覚<rt>かんかく</rt></ruby>には<ruby>使<rt>つか</rt></ruby>えません。",
+    "nuance_en": "〜に見える expresses outward impressions formed from visual cues such as shape, color, facial expression, clothing, or distance. It is especially common when appearance contrasts with reality (looks like real wood though it is plastic; looks younger than one's real age) and can imply that reality may differ. It also works for visual resemblances (a cloud looking like a rabbit) and spatial visual effects (bright curtains make a room look larger). Unlike ようだ or みたいだ, it is strictly limited to sight.",
+    "trap_ja": "<ruby>最<rt>もっと</rt></ruby>も<ruby>多<rt>おお</rt></ruby>いミスは、い<ruby>形容詞<rt>けいようし</rt></ruby>にそのまま「に」をつけて「<ruby>若<rt>わか</rt></ruby>いに<ruby>見<rt>み</rt></ruby>える」「<ruby>高<rt>たか</rt></ruby>いに<ruby>見<rt>み</rt></ruby>える」としてしまうことです。い<ruby>形容詞<rt>けいようし</rt></ruby>は<ruby>必<rt>かなら</rt></ruby>ず「<ruby>若<rt>わか</rt></ruby>く<ruby>見<rt>み</rt></ruby>える」「<ruby>高<rt>たか</rt></ruby>く<ruby>見<rt>み</rt></ruby>える」と「く」の<ruby>形<rt>かたち</rt></ruby>に<ruby>変<rt>か</rt></ruby>えます。また、<ruby>自動詞<rt>じどうし</rt></ruby>「〜が<ruby>見<rt>み</rt></ruby>える（<ruby>視界<rt>しかい</rt></ruby>に<ruby>入<rt>はい</rt></ruby>る）」と<ruby>混同<rt>こんどう</rt></ruby>し、「<ruby>岩<rt>いわ</rt></ruby>が<ruby>熊<rt>くま</rt></ruby>に<ruby>見<rt>み</rt></ruby>える」とすべきところを「<ruby>熊<rt>くま</rt></ruby>が<ruby>見<rt>み</rt></ruby>える」と<ruby>言<rt>い</rt></ruby>うと「<ruby>本物<rt>ほんもの</rt></ruby>の<ruby>熊<rt>くま</rt></ruby>が<ruby>目<rt>め</rt></ruby>に<ruby>入<rt>はい</rt></ruby>っている」という<ruby>全<rt>まった</rt></ruby>く<ruby>別<rt>べつ</rt></ruby>の<ruby>意味<rt>いみ</rt></ruby>になってしまいます。",
+    "trap_en": "A very common error is attaching に directly to i-adjectives (若いに見える, 高いに見える); always convert い to く (若く見える, 高く見える). Also never confuse 〜に見える (looks like X) with 〜が見える (X is physically visible in sight): saying 熊が見える means you literally see a real bear, not that a rock resembles one.",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "い<ruby>形容詞<rt>けいようし</rt></ruby>「<ruby>若<rt>わか</rt></ruby>い」には「に」をつけず、「く」に<ruby>変<rt>か</rt></ruby>えて「<ruby>若<rt>わか</rt></ruby>く<ruby>見<rt>み</rt></ruby>える」にします。",
+        "reason_en": "Change the i-adjective 若い to 若く before 見える instead of adding に.",
+        "sentence": "<ruby>小林<rt>こばやし</rt></ruby>さんはいつも<ruby>笑顔<rt>えがお</rt></ruby>なので、<ruby>実<rt>じつ</rt></ruby><ruby>年齢<rt>ねんれい</rt></ruby>より<ruby>若<rt>わか</rt></ruby>いに<ruby>見<rt>み</rt></ruby>えます。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「が<ruby>見<rt>み</rt></ruby>える」は「<ruby>視界<rt>しかい</rt></ruby>に<ruby>入<rt>はい</rt></ruby>って<ruby>見<rt>み</rt></ruby>える」<ruby>意味<rt>いみ</rt></ruby>になり、「<ruby>岩<rt>いわ</rt></ruby>が<ruby>熊<rt>くま</rt></ruby>の<ruby>形<rt>かたち</rt></ruby>に<ruby>見<rt>み</rt></ruby>える」とは<ruby>表<rt>あらわ</rt></ruby>せません。",
+        "reason_en": "が見える means 'is visible', not 'looks like'; use に見える for resemblance.",
+        "sentence": "<ruby>遠<rt>とお</rt></ruby>くから<ruby>見<rt>み</rt></ruby>ると、あの<ruby>岩<rt>いわ</rt></ruby>は<ruby>大<rt>おお</rt></ruby>きな<ruby>熊<rt>くま</rt></ruby>が<ruby>見<rt>み</rt></ruby>えます。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "い<ruby>形容詞<rt>けいようし</rt></ruby>を「く」の<ruby>形<rt>かたち</rt></ruby>にし、<ruby>見た目<rt>みため</rt></ruby>からの<ruby>視覚<rt>しかく</rt></ruby><ruby>的<rt>てき</rt></ruby><ruby>印象<rt>いんしょう</rt></ruby>を<ruby>自然<rt>しぜん</rt></ruby>に<ruby>表現<rt>ひょうげん</rt></ruby>しています。",
+        "reason_en": "Correctly uses the く form of the i-adjective to convey visual impression.",
+        "sentence": "<ruby>小林<rt>こばやし</rt></ruby>さんはいつも<ruby>笑顔<rt>えがお</rt></ruby>なので、<ruby>実<rt>じつ</rt></ruby><ruby>年齢<rt>ねんれい</rt></ruby>より<ruby>若<rt>わか</rt></ruby>く<ruby>見<rt>み</rt></ruby>えます。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "〜に<ruby>見<rt>み</rt></ruby>える／〜く<ruby>見<rt>み</rt></ruby>える",
+        "form_en": "looks like ~ (visual)",
+        "badge": "視覚限定・外見",
+        "badge_type": "good",
+        "nuance_ja": "<ruby>目<rt>め</rt></ruby>で<ruby>見<rt>み</rt></ruby>える<ruby>形<rt>かたち</rt></ruby>・<ruby>色<rt>いろ</rt></ruby>・<ruby>雰囲気<rt>ふんいき</rt></ruby>からの<ruby>印象<rt>いんしょう</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す。<ruby>事実<rt>じじつ</rt></ruby>との<ruby>違<rt>ちが</rt></ruby>いを<ruby>対比<rt>たいひ</rt></ruby>するときにも<ruby>最適<rt>さいてき</rt></ruby>。",
+        "nuance_en": "Limited to visual impression from shape, color, or demeanor. Ideal for contrasting looks with reality.",
+        "example": "この<ruby>明<rt>あか</rt></ruby>るいカーテンにすると、<ruby>部屋<rt>へや</rt></ruby>が<ruby>広<rt>ひろ</rt></ruby>く<ruby>見<rt>み</rt></ruby>えます。"
+      },
+      {
+        "form": "〜が<ruby>見<rt>み</rt></ruby>える",
+        "form_en": "can see ~ (in view)",
+        "badge": "視界に入る",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>対象<rt>たいしょう</rt></ruby>が<ruby>実際<rt>じっさい</rt></ruby>に<ruby>目<rt>め</rt></ruby>に<ruby>入<rt>はい</rt></ruby>ってくること（<ruby>物理<rt>ぶつり</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>視認<rt>しにん</rt></ruby>）を<ruby>表<rt>あらわ</rt></ruby>す。<ruby>見立<rt>みた</rt></ruby>てや<ruby>印象<rt>いんしょう</rt></ruby>ではない。",
+        "nuance_en": "Means an object is physically visible in one's line of sight, not an impression or resemblance.",
+        "example": "はるみの<ruby>大学<rt>だいがく</rt></ruby>の<ruby>屋上<rt>おくじょう</rt></ruby>から、きれいな<ruby>山<rt>やま</rt></ruby>が<ruby>見<rt>み</rt></ruby>えます。"
+      },
+      {
+        "form": "〜そうだ（<ruby>様態<rt>ようたい</rt></ruby>）",
+        "form_en": "looks ~ / about to ~",
+        "badge": "直感的予測・変化",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>見た目<rt>みため</rt></ruby>から<ruby>性質<rt>せいしつ</rt></ruby>や<ruby>今後<rt>こんご</rt></ruby>の<ruby>変化<rt>へんか</rt></ruby>を<ruby>予測<rt>よそく</rt></ruby>するときに<ruby>使<rt>つか</rt></ruby>う。<ruby>名詞<rt>めいし</rt></ruby>には<ruby>直接<rt>ちょくせつ</rt></ruby>つかない。",
+        "nuance_en": "Expresses an intuitive prediction of quality or upcoming change. Cannot attach to nouns.",
+        "example": "そのかばん、<ruby>重<rt>おも</rt></ruby>そうですね。<ruby>持<rt>も</rt></ruby>ちましょうか。"
+      }
+    ]
+  },
+  "100": {
+    "formula": "<strong>【<ruby>音<rt>おと</rt></ruby>・<ruby>声<rt>こえ</rt></ruby>・におい・<ruby>香<rt>かお</rt></ruby>り・<ruby>味<rt>あじ</rt></ruby>・<ruby>感<rt>かん</rt></ruby>じ・<ruby>気<rt>き</rt></ruby>・<ruby>寒気<rt>さむけ</rt></ruby>（さむけ）など】</strong> ＋ がする／がします",
+    "notes_ja": "<ruby>音<rt>おと</rt></ruby>・<ruby>声<rt>こえ</rt></ruby>（<ruby>聴覚<rt>ちょうかく</rt></ruby>）、におい・<ruby>香<rt>かお</rt></ruby>り（<ruby>嗅覚<rt>きゅうかく</rt></ruby>）、<ruby>味<rt>あじ</rt></ruby>（<ruby>味覚<rt>みかく</rt></ruby>）、<ruby>感<rt>かん</rt></ruby>じ・<ruby>気<rt>き</rt></ruby>・<ruby>寒気<rt>さむけ</rt></ruby>（<ruby>触覚<rt>しょっかく</rt></ruby>や<ruby>直感<rt>ちょっかん</rt></ruby>・<ruby>体調<rt>たいちょう</rt></ruby><ruby>感覚<rt>かんかく</rt></ruby>）といった<ruby>感覚<rt>かんかく</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す<ruby>名詞<rt>めいし</rt></ruby>の<ruby>後<rt>うし</rt></ruby>ろに「がする」をつけます。<ruby>助詞<rt>じょし</rt></ruby>は<ruby>必<rt>かなら</rt></ruby>ず「が」を<ruby>使<rt>つか</rt></ruby>い、「をする」にはなりません。<ruby>前<rt>まえ</rt></ruby>に<ruby>修飾<rt>しゅうしょく</rt></ruby><ruby>語<rt>ご</rt></ruby>をつけて「いいにおいがする」「<ruby>甘<rt>あま</rt></ruby>い<ruby>味<rt>あじ</rt></ruby>がする」「<ruby>人<rt>ひと</rt></ruby>の<ruby>声<rt>こえ</rt></ruby>がする」のように<ruby>使<rt>つか</rt></ruby>うのが<ruby>一般<rt>いっぱん</rt></ruby><ruby>的<rt>てき</rt></ruby>です。",
+    "notes_en": "Attach がする to sensory nouns representing hearing (音, 声), smell (におい, 香り), taste (味), or bodily/intuitive sensation (感じ, 気, 寒気). Always use the particle が, never を. It is typically paired with a modifier such as いいにおいがする or 甘い味がする.",
+    "nuance_ja": "「〜がする」は、<ruby>話し手<rt>はなして</rt></ruby>が<ruby>意識<rt>いしき</rt></ruby>して<ruby>嗅<rt>か</rt></ruby>いだり<ruby>聞<rt>き</rt></ruby>いたりするのではなく、<ruby>外部<rt>がいぶ</rt></ruby>からの<ruby>刺激<rt>しげき</rt></ruby>や<ruby>体<rt>からだ</rt></ruby>の<ruby>内側<rt>うちがわ</rt></ruby>の<ruby>感覚<rt>かんかく</rt></ruby>が<ruby>自然<rt>しぜん</rt></ruby>に<ruby>自分<rt>じぶん</rt></ruby>の<ruby>感覚<rt>かんかく</rt></ruby><ruby>器官<rt>きかん</rt></ruby>に<ruby>伝<rt>つた</rt></ruby>わってくる<ruby>状態<rt>じょうたい</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す<ruby>表現<rt>ひょうげん</rt></ruby>です。「<ruby>台所<rt>だいどころ</rt></ruby>からカレーのにおいがする」「<ruby>隣<rt>となり</rt></ruby>の<ruby>部屋<rt>へや</rt></ruby>からピアノの<ruby>音<rt>おと</rt></ruby>がする」「このお<ruby>茶<rt>ちゃ</rt></ruby>は<ruby>少<rt>すこ</rt></ruby>し<ruby>花<rt>はな</rt></ruby>の<ruby>香<rt>かお</rt></ruby>りがする」のように、ふと<ruby>気<rt>き</rt></ruby>づいた<ruby>五感<rt>ごかん</rt></ruby>の<ruby>刺激<rt>しげき</rt></ruby>を<ruby>生き生<rt>いきい</rt></ruby>きと<ruby>伝<rt>つた</rt></ruby>えられます。さらに、「<ruby>寒気<rt>さむけ</rt></ruby>がする」「めまいがする」といった<ruby>体調<rt>たいちょう</rt></ruby>の<ruby>変化<rt>へんか</rt></ruby>や、「<ruby>今日<rt>きょう</rt></ruby>はいいことが<ruby>起<rt>お</rt></ruby>こりそうな<ruby>気<rt>き</rt></ruby>がする」「どこかで<ruby>見<rt>み</rt></ruby>た<ruby>感<rt>かん</rt></ruby>じがする」のように、はっきりした<ruby>根拠<rt>こんきょ</rt></ruby>はないものの<ruby>心<rt>こころ</rt></ruby>に<ruby>浮<rt>う</rt></ruby>かぶ<ruby>直感<rt>ちょっかん</rt></ruby>や<ruby>予感<rt>よかん</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す<ruby>用法<rt>ようほう</rt></ruby>も<ruby>日常<rt>にちじょう</rt></ruby><ruby>会話<rt>かいわ</rt></ruby>で<ruby>頻繁<rt>ひんぱん</rt></ruby>に<ruby>使<rt>つか</rt></ruby>われます。",
+    "nuance_en": "〜がする expresses involuntary perception—when a sensory stimulus or inner feeling naturally reaches your senses without deliberate effort. It vividly conveys things you suddenly notice, such as smelling curry from the kitchen, hearing a piano next door, or tasting a floral note in tea. It is also frequently used for physical symptoms (寒気がする, めまいがする) and vague intuitions or hunches (いいことが起こりそうな気がする, どこかで見た感じがする).",
+    "trap_ja": "<ruby>学習<rt>がくしゅう</rt></ruby><ruby>者<rt>しゃ</rt></ruby>が<ruby>最<rt>もっと</rt></ruby>も<ruby>間違<rt>まちが</rt></ruby>いやすい<ruby>点<rt>てん</rt></ruby>は<ruby>二<rt>ふた</rt></ruby>つあります。<ruby>第<rt>だい</rt></ruby><ruby>一<rt>いち</rt></ruby>に、「する」につられて<ruby>助詞<rt>じょし</rt></ruby>を「を」にして「いいにおいをする」「<ruby>変<rt>へん</rt></ruby>な<ruby>味<rt>あじ</rt></ruby>をする」と<ruby>言<rt>い</rt></ruby>ってしまう<ruby>誤用<rt>ごよう</rt></ruby>です。<ruby>正<rt>ただ</rt></ruby>しくは<ruby>必<rt>かなら</rt></ruby>ず「がする」です。<ruby>第<rt>だい</rt></ruby><ruby>二<rt>に</rt></ruby>に、<ruby>視覚<rt>しかく</rt></ruby>に<ruby>関<rt>かん</rt></ruby>する<ruby>名詞<rt>めいし</rt></ruby>には<ruby>使<rt>つか</rt></ruby>えない<ruby>点<rt>てん</rt></ruby>です。「きれいな<ruby>色<rt>いろ</rt></ruby>がする」「<ruby>面白<rt>おもしろ</rt></ruby>い<ruby>形<rt>かたち</rt></ruby>がする」とは<ruby>言<rt>い</rt></ruby>わず、<ruby>視覚<rt>しかく</rt></ruby>には「<ruby>見<rt>み</rt></ruby>える」や「している」を<ruby>使<rt>つか</rt></ruby>います。",
+    "trap_en": "Learners make two main errors here. First, using を instead of が before する (いいにおいをする, 変な味をする)—it must always be がする. Second, trying to use がする for visual traits (きれいな色がする, 面白い形がする); visual perception does not use がする and requires verbs like 見える or している instead.",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "<ruby>感覚<rt>かんかく</rt></ruby>が<ruby>自然<rt>しぜん</rt></ruby>に<ruby>伝<rt>つた</rt></ruby>わる<ruby>表現<rt>ひょうげん</rt></ruby>では<ruby>助詞<rt>じょし</rt></ruby>「を」ではなく<ruby>必<rt>かなら</rt></ruby>ず「が」を<ruby>使<rt>つか</rt></ruby>います。",
+        "reason_en": "Always use the particle が, never を, for passive sensory perception.",
+        "sentence": "パン<ruby>屋<rt>や</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>を<ruby>通<rt>とお</rt></ruby>ると、<ruby>焼<rt>や</rt></ruby>きたてのいいにおいをします。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「<ruby>色<rt>いろ</rt></ruby>」「<ruby>形<rt>かたち</rt></ruby>」「<ruby>景色<rt>けしき</rt></ruby>」など<ruby>視覚<rt>しかく</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す<ruby>名詞<rt>めいし</rt></ruby>には「がする」は<ruby>使<rt>つか</rt></ruby>えません。",
+        "reason_en": "Visual nouns like 色, 形, or 景色 cannot be paired with がする.",
+        "sentence": "<ruby>秋<rt>あき</rt></ruby>の<ruby>紅葉<rt>こうよう</rt></ruby>はとてもきれいな<ruby>色<rt>いろ</rt></ruby>がしますね。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "<ruby>嗅覚<rt>きゅうかく</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す<ruby>名詞<rt>めいし</rt></ruby>「におい」に「がします」を<ruby>正<rt>ただ</rt></ruby>しく<ruby>接続<rt>せつぞく</rt></ruby>しています。",
+        "reason_en": "Correctly pairs the smell noun におい with がします.",
+        "sentence": "パン<ruby>屋<rt>や</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>を<ruby>通<rt>とお</rt></ruby>ると、<ruby>焼<rt>や</rt></ruby>きたてのいいにおいがします。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "〜がする",
+        "form_en": "sense / perceive (4 senses + feeling)",
+        "badge": "自然な知覚・直感",
+        "badge_type": "good",
+        "nuance_ja": "<ruby>音<rt>おと</rt></ruby>・<ruby>声<rt>こえ</rt></ruby>・におい・<ruby>味<rt>あじ</rt></ruby>・<ruby>感<rt>かん</rt></ruby>じ・<ruby>気<rt>き</rt></ruby>が<ruby>自然<rt>しぜん</rt></ruby>に<ruby>感<rt>かん</rt></ruby>じられることを<ruby>表<rt>あらわ</rt></ruby>す。<ruby>視覚<rt>しかく</rt></ruby>（<ruby>色<rt>いろ</rt></ruby>・<ruby>形<rt>かたち</rt></ruby>）には<ruby>使<rt>つか</rt></ruby>えない。",
+        "nuance_en": "Expresses passive perception of sound, smell, taste, or feeling. Cannot be used for sight.",
+        "example": "<ruby>庭<rt>にわ</rt></ruby>の<ruby>方<rt>ほう</rt></ruby>から<ruby>鳥<rt>とり</rt></ruby>のかわいい<ruby>鳴き声<rt>なきごえ</rt></ruby>がします。"
+      },
+      {
+        "form": "〜を<ruby>感<rt>かん</rt></ruby>じる",
+        "form_en": "feel ~ (physical / emotional)",
+        "badge": "内面・抽象概念も可",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>寒<rt>さむ</rt></ruby>さや<ruby>痛<rt>いた</rt></ruby>みなどの<ruby>体感<rt>たいかん</rt></ruby>のほか、<ruby>喜<rt>よろこ</rt></ruby>び・<ruby>不安<rt>ふあん</rt></ruby>・<ruby>責任<rt>せきにん</rt></ruby>・<ruby>季節<rt>きせつ</rt></ruby>の<ruby>移<rt>うつ</rt></ruby>ろいなど<ruby>抽象<rt>ちゅうしょう</rt></ruby><ruby>的<rt>てき</rt></ruby>なものにも<ruby>使<rt>つか</rt></ruby>える。",
+        "nuance_en": "Used for physical sensations as well as abstract emotions or concepts like joy, anxiety, or responsibility.",
+        "example": "<ruby>朝晩<rt>あさばん</rt></ruby>の<ruby>風<rt>かぜ</rt></ruby>に、<ruby>少<rt>すこ</rt></ruby>しずつ<ruby>秋<rt>あき</rt></ruby>の<ruby>訪<rt>おとず</rt></ruby>れを<ruby>感<rt>かん</rt></ruby>じます。"
+      },
+      {
+        "form": "〜が<ruby>聞<rt>き</rt></ruby>こえる",
+        "form_en": "can hear ~ (hearing only)",
+        "badge": "聴覚限定",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>音<rt>おと</rt></ruby>や<ruby>声<rt>こえ</rt></ruby>が<ruby>耳<rt>みみ</rt></ruby>に<ruby>入<rt>はい</rt></ruby>ることだけを<ruby>表<rt>あらわ</rt></ruby>す。「<ruby>音<rt>おと</rt></ruby>がする」は<ruby>原因<rt>げんいん</rt></ruby><ruby>不明<rt>ふめい</rt></ruby>の<ruby>物音<rt>ものおと</rt></ruby>や<ruby>気配<rt>けはい</rt></ruby>にも<ruby>使<rt>つか</rt></ruby>いやすい。",
+        "nuance_en": "Strictly for hearing. 音がする is also handy for noticing an unidentified sound or rustle.",
+        "example": "<ruby>窓<rt>まど</rt></ruby>を<ruby>開<rt>あ</rt></ruby>けると、<ruby>遠<rt>とお</rt></ruby>くから<ruby>電車<rt>でんしゃ</rt></ruby>の<ruby>音<rt>おと</rt></ruby>が<ruby>聞<rt>き</rt></ruby>こえます。"
+      }
+    ]
+  },
+  "101": {
+    "formula": "<strong><ruby>動詞<rt>どうし</rt></ruby>（<ruby>辞書<rt>じしょ</rt></ruby><ruby>形<rt>けい</rt></ruby>）</strong>＋ <ruby>必要<rt>ひつよう</rt></ruby>がある／<ruby>必要<rt>ひつよう</rt></ruby>はない<br><strong><ruby>名詞<rt>めいし</rt></ruby></strong>＋ が<ruby>必要<rt>ひつよう</rt></ruby>だ／は<ruby>必要<rt>ひつよう</rt></ruby>ない（※<strong><ruby>名詞<rt>めいし</rt></ruby> ＋ の<ruby>必要<rt>ひつよう</rt></ruby>がある</strong>も<ruby>可<rt>か</rt></ruby>）",
+    "notes_ja": "<ruby>行為<rt>こうい</rt></ruby>の<ruby>必要<rt>ひつよう</rt></ruby><ruby>性<rt>せい</rt></ruby>を<ruby>述<rt>の</rt></ruby>べるときは「<ruby>動詞<rt>どうし</rt></ruby>の<ruby>辞書<rt>じしょ</rt></ruby><ruby>形<rt>けい</rt></ruby> ＋ <ruby>必要<rt>ひつよう</rt></ruby>がある」、<ruby>物<rt>もの</rt></ruby>や<ruby>条件<rt>じょうけん</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>なときは「<ruby>名詞<rt>めいし</rt></ruby> ＋ が<ruby>必要<rt>ひつよう</rt></ruby>だ」を<ruby>使<rt>つか</rt></ruby>います。<ruby>否定<rt>ひてい</rt></ruby>して「〜しなくてもよい」と<ruby>言<rt>い</rt></ruby>うときは「<ruby>動詞<rt>どうし</rt></ruby>の<ruby>辞書<rt>じしょ</rt></ruby><ruby>形<rt>けい</rt></ruby> ＋ <ruby>必要<rt>ひつよう</rt></ruby>はない（<ruby>必要<rt>ひつよう</rt></ruby>はありません）」とします。<ruby>動詞<rt>どうし</rt></ruby>の<ruby>後<rt>うし</rt></ruby>ろに<ruby>直接<rt>ちょくせつ</rt></ruby>「が<ruby>必要<rt>ひつよう</rt></ruby>だ」をつけることはできない<ruby>点<rt>てん</rt></ruby>に<ruby>注意<rt>ちゅうい</rt></ruby>しましょう。",
+    "notes_en": "Use V-dictionary form + 必要がある to state that an action is necessary, and Noun + が必要だ when a thing or item is needed. For 'there is no need to ~', use V-dictionary form + 必要はない. Never attach が必要だ directly to a verb.",
+    "nuance_ja": "「〜<ruby>必要<rt>ひつよう</rt></ruby>がある／〜が<ruby>必要<rt>ひつよう</rt></ruby>だ」は、<ruby>規則<rt>きそく</rt></ruby>・<ruby>状況<rt>じょうきょう</rt></ruby>・<ruby>目的<rt>もくてき</rt></ruby>などに<ruby>照<rt>て</rt></ruby>らして「<ruby>客観<rt>きゃっかん</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>見<rt>み</rt></ruby>て〜することが<ruby>求<rt>もと</rt></ruby>められる」と<ruby>冷静<rt>れいせい</rt></ruby>に<ruby>伝<rt>つた</rt></ruby>える<ruby>表現<rt>ひょうげん</rt></ruby>です。「〜なければならない」のように<ruby>話者<rt>わしゃ</rt></ruby>の<ruby>強<rt>つよ</rt></ruby>い<ruby>義務<rt>ぎむ</rt></ruby><ruby>感<rt>かん</rt></ruby>や<ruby>個人<rt>こじん</rt></ruby><ruby>的<rt>てき</rt></ruby>なプレッシャーを<ruby>押し出<rt>おしだ</rt></ruby>すニュアンスが<ruby>少<rt>すく</rt></ruby>なく、<ruby>丁寧<rt>ていねい</rt></ruby>な<ruby>案内<rt>あんない</rt></ruby>・ビジネス<ruby>連絡<rt>れんらく</rt></ruby>・<ruby>客観<rt>きゃっかん</rt></ruby><ruby>的<rt>てき</rt></ruby>なアドバイスにぴったり<ruby>合<rt>あ</rt></ruby>います。たとえば「<ruby>申請<rt>しんせい</rt></ruby>にはパスポートが<ruby>必要<rt>ひつよう</rt></ruby>です」「もう<ruby>一度<rt>いちど</rt></ruby><ruby>確認<rt>かくにん</rt></ruby>する<ruby>必要<rt>ひつよう</rt></ruby>があります」のように<ruby>使<rt>つか</rt></ruby>うと、<ruby>合理<rt>ごうり</rt></ruby><ruby>的<rt>てき</rt></ruby>で<ruby>説得<rt>せっとく</rt></ruby><ruby>力<rt>りょく</rt></ruby>のある<ruby>落ち着<rt>おちつ</rt></ruby>いた<ruby>響<rt>ひび</rt></ruby>きになります。また<ruby>否定<rt>ひてい</rt></ruby><ruby>形<rt>けい</rt></ruby>の「〜<ruby>必要<rt>ひつよう</rt></ruby>はない」は「しなくてもよい」という<ruby>安心<rt>あんしん</rt></ruby><ruby>感<rt>かん</rt></ruby>を<ruby>与<rt>あた</rt></ruby>える<ruby>丁寧<rt>ていねい</rt></ruby>な<ruby>表現<rt>ひょうげん</rt></ruby>としても<ruby>重宝<rt>ちょうほう</rt></ruby>します。",
+    "nuance_en": "〜必要がある and 〜が必要だ calmly express objective necessity based on rules, circumstances, or goals. Unlike 〜なければならない, they carry less personal pressure or compulsion, making them ideal for announcements, workplace communication, and objective advice. Saying 申請にはパスポートが必要です or もう一度確認する必要があります sounds clear, rational, and composed, while the negative 〜必要はない politely reassures someone that an action is unnecessary.",
+    "trap_ja": "<ruby>英語<rt>えいご</rt></ruby>の 'need to do' を<ruby>直訳<rt>ちょくやく</rt></ruby>して、<ruby>動詞<rt>どうし</rt></ruby>の<ruby>後<rt>うし</rt></ruby>ろに「が<ruby>必要<rt>ひつよう</rt></ruby>だ」をつけ「<ruby>勉強<rt>べんきょう</rt></ruby>するが<ruby>必要<rt>ひつよう</rt></ruby>だ」としてしまったり、<ruby>動詞<rt>どうし</rt></ruby>をて<ruby>形<rt>かたち</rt></ruby>・た<ruby>形<rt>かたち</rt></ruby>にして「<ruby>準備<rt>じゅんび</rt></ruby>して<ruby>必要<rt>ひつよう</rt></ruby>がある」としてしまったりする<ruby>誤用<rt>ごよう</rt></ruby>が<ruby>目立<rt>めだ</rt></ruby>ちます。また、「〜<ruby>必要<rt>ひつよう</rt></ruby>はない（しなくてもいい）」と「〜てはいけない（<ruby>禁止<rt>きんし</rt></ruby>）」の<ruby>意味<rt>いみ</rt></ruby>を<ruby>取り違<rt>とりちが</rt></ruby>えないよう<ruby>気<rt>き</rt></ruby>をつけましょう。",
+    "trap_en": "Learners often mistranslate 'need to do' by putting が必要だ after a verb (勉強するが必要だ) or using a te-form before 必要がある (準備して必要がある). Also be careful not to confuse 〜必要はない (not necessary / don't have to) with 〜てはいけない (prohibited / must not).",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "<ruby>動詞<rt>どうし</rt></ruby>の<ruby>辞書<rt>じしょ</rt></ruby><ruby>形<rt>けい</rt></ruby>には「が<ruby>必要<rt>ひつよう</rt></ruby>だ」ではなく「<ruby>必要<rt>ひつよう</rt></ruby>がある」をつなぎます。",
+        "reason_en": "Attach 必要がある, not が必要だ, directly to a verb's dictionary form.",
+        "sentence": "<ruby>出発<rt>しゅっぱつ</rt></ruby>する<ruby>前<rt>まえ</rt></ruby>に、<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>するが<ruby>必要<rt>ひつよう</rt></ruby>です。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「<ruby>必要<rt>ひつよう</rt></ruby>がある」の<ruby>前<rt>ぜん</rt></ruby>はて<ruby>形<rt>がた</rt></ruby>ではなく、<ruby>必<rt>かなら</rt></ruby>ず<ruby>動詞<rt>どうし</rt></ruby>の<ruby>辞書<rt>じしょ</rt></ruby><ruby>形<rt>けい</rt></ruby>にします。",
+        "reason_en": "Use the dictionary form of the verb, not the te-form, before 必要がある.",
+        "sentence": "この<ruby>部屋<rt>へや</rt></ruby>に<ruby>入<rt>はい</rt></ruby>るには、<ruby>予約<rt>よやく</rt></ruby>して<ruby>必要<rt>ひつよう</rt></ruby>があります。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "<ruby>動詞<rt>どうし</rt></ruby>の<ruby>辞書<rt>じしょ</rt></ruby><ruby>形<rt>けい</rt></ruby>「<ruby>確認<rt>かくにん</rt></ruby>する」に「<ruby>必要<rt>ひつよう</rt></ruby>があります」を<ruby>正<rt>ただ</rt></ruby>しく<ruby>接続<rt>せつぞく</rt></ruby>しています。",
+        "reason_en": "Correctly connects the dictionary form 確認する to 必要があります.",
+        "sentence": "<ruby>出発<rt>しゅっぱつ</rt></ruby>する<ruby>前<rt>まえ</rt></ruby>に、もう<ruby>一度<rt>いちど</rt></ruby><ruby>荷物<rt>にもつ</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>する<ruby>必要<rt>ひつよう</rt></ruby>があります。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "〜<ruby>必要<rt>ひつよう</rt></ruby>がある",
+        "form_en": "it is necessary to ~",
+        "badge": "客観的・冷静",
+        "badge_type": "good",
+        "nuance_ja": "<ruby>状況<rt>じょうきょう</rt></ruby>や<ruby>目的<rt>もくてき</rt></ruby>に<ruby>照<rt>て</rt></ruby>らした<ruby>合理<rt>ごうり</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>必要<rt>ひつよう</rt></ruby><ruby>性<rt>せい</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す。<ruby>案内<rt>あんない</rt></ruby>や<ruby>仕事<rt>しごと</rt></ruby>での<ruby>提案<rt>ていあん</rt></ruby>・<ruby>説明<rt>せつめい</rt></ruby>に<ruby>向<rt>む</rt></ruby>いている。",
+        "nuance_en": "Expresses rational, objective necessity based on circumstances. Suited for notices and work.",
+        "example": "<ruby>新<rt>あたら</rt></ruby>しいシステムを<ruby>使<rt>つか</rt></ruby>う<ruby>前<rt>まえ</rt></ruby>に、<ruby>使い方<rt>つかいかた</rt></ruby>を<ruby>覚<rt>おぼ</rt></ruby>える<ruby>必要<rt>ひつよう</rt></ruby>があります。"
+      },
+      {
+        "form": "〜なければならない",
+        "form_en": "must / have to ~",
+        "badge": "義務・強制感",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>個人<rt>こじん</rt></ruby>の<ruby>義務<rt>ぎむ</rt></ruby>や<ruby>避<rt>さ</rt></ruby>けられないルールを<ruby>強調<rt>きょうちょう</rt></ruby>し、「〜<ruby>必要<rt>ひつよう</rt></ruby>がある」より<ruby>切迫<rt>せっぱく</rt></ruby><ruby>感<rt>かん</rt></ruby>や<ruby>強制<rt>きょうせい</rt></ruby><ruby>力<rt>りょく</rt></ruby>が<ruby>強<rt>つよ</rt></ruby>い。",
+        "nuance_en": "Emphasizes personal obligation or strict duty with a stronger sense of pressure than 必要がある.",
+        "example": "<ruby>明日<rt>あした</rt></ruby>までにこのレポートを<ruby>出<rt>だ</rt></ruby>さなければなりません。"
+      },
+      {
+        "form": "〜たほうがいい",
+        "form_en": "had better / should ~",
+        "badge": "助言・おすすめ",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>二<rt>ふた</rt></ruby>つの<ruby>選択肢<rt>せんたくし</rt></ruby>を<ruby>比<rt>くら</rt></ruby>べて「そうする<ruby>方<rt>ほう</rt></ruby>が<ruby>望<rt>のぞ</rt></ruby>ましい」と<ruby>相手<rt>あいて</rt></ruby>に<ruby>勧<rt>すす</rt></ruby>める<ruby>表現<rt>ひょうげん</rt></ruby>。<ruby>必須<rt>ひっす</rt></ruby>ではない。",
+        "nuance_en": "Recommends the preferable option as advice rather than stating strict necessity.",
+        "example": "<ruby>外<rt>そと</rt></ruby>は<ruby>寒<rt>さむ</rt></ruby>いから、<ruby>厚<rt>あつ</rt></ruby>いコートを<ruby>着<rt>き</rt></ruby>たほうがいいですよ。"
+      }
+    ]
+  },
+  "102": {
+    "formula": "<strong><ruby>動詞<rt>どうし</rt></ruby>（<ruby>辞書<rt>じしょ</rt></ruby><ruby>形<rt>けい</rt></ruby>）</strong> ＋ ことがある／こともあります<br><strong><ruby>動詞<rt>どうし</rt></ruby>（ない<ruby>形<rt>かたち</rt></ruby>）</strong> ＋ ことがある／こともあります",
+    "notes_ja": "<ruby>動詞<rt>どうし</rt></ruby>の<ruby>辞書<rt>じしょ</rt></ruby><ruby>形<rt>けい</rt></ruby>またはない<ruby>形<rt>かたち</rt></ruby>に「ことがある」をつなぐと、「いつもではないが、<ruby>時々<rt>ときどき</rt></ruby>〜する／〜しない<ruby>場合<rt>ばあい</rt></ruby>がある」という<ruby>頻度<rt>ひんど</rt></ruby>や<ruby>可能<rt>かのう</rt></ruby><ruby>性<rt>せい</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>します。よく「<ruby>時々<rt>ときどき</rt></ruby>」「たまに」「めったに〜ない」などの<ruby>副詞<rt>ふくし</rt></ruby>と<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>使<rt>つか</rt></ruby>われます。<ruby>経験<rt>けいけん</rt></ruby>を<ruby>言<rt>い</rt></ruby>う「<ruby>動詞<rt>どうし</rt></ruby>のた<ruby>形<rt>かたち</rt></ruby> ＋ ことがある」とは<ruby>形<rt>かたち</rt></ruby>も<ruby>意味<rt>いみ</rt></ruby>も<ruby>明確<rt>めいかく</rt></ruby>に<ruby>異<rt>こと</rt></ruby>なります。",
+    "notes_en": "Attaching ことがある to a verb's dictionary form or nai-form means 'sometimes do ~' or 'there are times when ~ does not happen.' It frequently pairs with adverbs like 時々 or たまに. Be careful to distinguish its form and meaning from V-ta + ことがある (past experience).",
+    "nuance_ja": "「V<ruby>辞書<rt>じしょ</rt></ruby><ruby>形<rt>けい</rt></ruby>／Vない<ruby>形<rt>かたち</rt></ruby> ＋ ことがある」は、<ruby>普段<rt>ふだん</rt></ruby>の<ruby>習慣<rt>しゅうかん</rt></ruby>とは<ruby>異<rt>こと</rt></ruby>なる<ruby>出来事<rt>できごと</rt></ruby>や、たまに<ruby>起<rt>お</rt></ruby>こる<ruby>状況<rt>じょうきょう</rt></ruby>・<ruby>可能<rt>かのう</rt></ruby><ruby>性<rt>せい</rt></ruby>を<ruby>客観<rt>きゃっかん</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>述<rt>の</rt></ruby>べるときに<ruby>使<rt>つか</rt></ruby>う<ruby>表現<rt>ひょうげん</rt></ruby>です。「<ruby>普段<rt>ふだん</rt></ruby>は<ruby>自炊<rt>じすい</rt></ruby>するが、<ruby>疲<rt>つか</rt></ruby>れた<ruby>日<rt>ひ</rt></ruby>は<ruby>外食<rt>がいしょく</rt></ruby>することがある」「<ruby>忙<rt>いそが</rt></ruby>しいときは<ruby>昼<rt>ひる</rt></ruby>ご<ruby>飯<rt>はん</rt></ruby>を<ruby>食<rt>た</rt></ruby>べないこともある」のように、<ruby>例外<rt>れいがい</rt></ruby><ruby>的<rt>てき</rt></ruby>なケースや<ruby>一定<rt>いってい</rt></ruby><ruby>頻度<rt>ひんど</rt></ruby>の<ruby>出来事<rt>できごと</rt></ruby>をやわらかく<ruby>伝<rt>つた</rt></ruby>えられます。また、「<ruby>春<rt>はる</rt></ruby>になっても<ruby>雪<rt>ゆき</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>ることがある」「<ruby>機械<rt>きかい</rt></ruby>が<ruby>急<rt>きゅう</rt></ruby>に<ruby>止<rt>と</rt></ruby>まることがある」のように、<ruby>自然<rt>しぜん</rt></ruby><ruby>現象<rt>げんしょう</rt></ruby>やトラブルなど<ruby>人<rt>ひと</rt></ruby>の<ruby>意志<rt>いし</rt></ruby>とは<ruby>関係<rt>かんけい</rt></ruby>のない<ruby>出来事<rt>できごと</rt></ruby>が<ruby>起<rt>お</rt></ruby>こり<ruby>得<rt>え</rt></ruby>ることを<ruby>説明<rt>せつめい</rt></ruby>する<ruby>場面<rt>ばめん</rt></ruby>や、<ruby>注意<rt>ちゅうい</rt></ruby><ruby>喚起<rt>かんき</rt></ruby>の<ruby>案内<rt>あんない</rt></ruby><ruby>文<rt>ぶん</rt></ruby>でも<ruby>頻繁<rt>ひんぱん</rt></ruby>に<ruby>使<rt>つか</rt></ruby>われる<ruby>実用<rt>じつよう</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>文法<rt>ぶんぽう</rt></ruby>です。",
+    "nuance_en": "V-dict/V-nai + ことがある objectively notes occasional occurrences or possibilities that differ from one's usual routine. It smoothly expresses exceptions or infrequent habits, such as eating out on tiring days or skipping lunch when busy. It is also practical for non-volitional events like weather or occasional malfunctions (e.g., it sometimes snows in spring, or a machine may occasionally stop), making it common in explanations and notices.",
+    "trap_ja": "<ruby>最<rt>もっと</rt></ruby>も<ruby>多<rt>おお</rt></ruby>いミスは、<ruby>頻度<rt>ひんど</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>すつもりで「た<ruby>形<rt>かたち</rt></ruby>」を<ruby>使<rt>つか</rt></ruby>ってしまうことです。「<ruby>忙<rt>いそが</rt></ruby>しいとき、<ruby>昼<rt>ひる</rt></ruby>ご<ruby>飯<rt>はん</rt></ruby>を<ruby>食<rt>た</rt></ruby>べなかったことがある」は「<ruby>過去<rt>かこ</rt></ruby>にそういう<ruby>経験<rt>けいけん</rt></ruby>がある」という<ruby>意味<rt>いみ</rt></ruby>になり、<ruby>現在<rt>げんざい</rt></ruby>の<ruby>頻度<rt>ひんど</rt></ruby>になりません。<ruby>逆<rt>ぎゃく</rt></ruby>に、「<ruby>毎日<rt>まいにち</rt></ruby><ruby>朝<rt>あさ</rt></ruby>ご<ruby>飯<rt>はん</rt></ruby>を<ruby>食<rt>た</rt></ruby>べることがある」のように<ruby>当たり前<rt>あたりまえ</rt></ruby>の<ruby>毎日<rt>まいにち</rt></ruby><ruby>習慣<rt>しゅうかん</rt></ruby>に<ruby>使<rt>つか</rt></ruby>うのも<ruby>不自然<rt>ふしぜん</rt></ruby>なので、あくまで「<ruby>時々<rt>ときどき</rt></ruby>・たまに」の<ruby>場面<rt>ばめん</rt></ruby>で<ruby>使<rt>つか</rt></ruby>いましょう。",
+    "trap_en": "The biggest pitfall is using the ta-form when trying to express frequency: 昼ご飯を食べなかったことがある shifts the meaning to a past experience rather than a current occasional pattern. Conversely, do not use this grammar for daily routines like 毎日朝ご飯を食べることがある—reserve it for occasional events.",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「たまに〜する」という<ruby>頻度<rt>ひんど</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>すのに「た<ruby>形<rt>かたち</rt></ruby>」を<ruby>使<rt>つか</rt></ruby>うと、<ruby>過去<rt>かこ</rt></ruby>の<ruby>経験<rt>けいけん</rt></ruby>の<ruby>意味<rt>いみ</rt></ruby>にずれてしまいます。",
+        "reason_en": "Using the ta-form with たまに clashes because V-ta + ことがある means past experience, not occasional frequency.",
+        "sentence": "<ruby>普段<rt>ふだん</rt></ruby>は<ruby>自炊<rt>じすい</rt></ruby>をしますが、たまに<ruby>外食<rt>がいしょく</rt></ruby>したことがあります。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「<ruby>毎日<rt>まいにち</rt></ruby>」のような<ruby>当たり前<rt>あたりまえ</rt></ruby>の<ruby>日常<rt>にちじょう</rt></ruby><ruby>習慣<rt>しゅうかん</rt></ruby>には「〜ことがある（<ruby>時々<rt>ときどき</rt></ruby>）」は<ruby>使<rt>つか</rt></ruby>えません。",
+        "reason_en": "Do not use ことがある for everyday routines like 毎日; it describes occasional happenings.",
+        "sentence": "わたしは<ruby>毎朝<rt>まいあさ</rt></ruby><ruby>七<rt>なな</rt></ruby><ruby>時<rt>じ</rt></ruby>に<ruby>起<rt>お</rt></ruby>きることがあります。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "「たまに」と<ruby>呼応<rt>こおう</rt></ruby>して<ruby>動詞<rt>どうし</rt></ruby>の<ruby>辞書<rt>じしょ</rt></ruby><ruby>形<rt>けい</rt></ruby>「<ruby>外食<rt>がいしょく</rt></ruby>する」を<ruby>使<rt>つか</rt></ruby>い、<ruby>頻度<rt>ひんど</rt></ruby>を<ruby>正<rt>まさ</rt></ruby>しく<ruby>表<rt>あらわ</rt></ruby>しています。",
+        "reason_en": "Correctly pairs たまに with the dictionary form 外食する to express occasional frequency.",
+        "sentence": "<ruby>普段<rt>ふだん</rt></ruby>は<ruby>自炊<rt>じすい</rt></ruby>をしますが、<ruby>疲<rt>つか</rt></ruby>れた<ruby>日<rt>ひ</rt></ruby>はたまに<ruby>外食<rt>がいしょく</rt></ruby>することがあります。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "V<ruby>辞書<rt>じしょ</rt></ruby><ruby>形<rt>けい</rt></ruby>／Vない<ruby>形<rt>かたち</rt></ruby> ＋ ことがある",
+        "form_en": "sometimes do / don't do ~",
+        "badge": "頻度・可能性",
+        "badge_type": "good",
+        "nuance_ja": "いつもではないが、そういう<ruby>場合<rt>ばあい</rt></ruby>が<ruby>時々<rt>ときどき</rt></ruby>あることを<ruby>表<rt>あらわ</rt></ruby>す。<ruby>現在<rt>げんざい</rt></ruby>・<ruby>一般<rt>いっぱん</rt></ruby>の<ruby>傾向<rt>けいこう</rt></ruby>に<ruby>使<rt>つか</rt></ruby>う。",
+        "nuance_en": "Indicates that something happens or fails to happen occasionally as a general tendency.",
+        "example": "<ruby>休<rt>やす</rt></ruby>みの<ruby>日<rt>ひ</rt></ruby>は、<ruby>午後<rt>ごご</rt></ruby>までゆっくり<ruby>寝<rt>ね</rt></ruby>ていることがあります。"
+      },
+      {
+        "form": "Vた<ruby>形<rt>かたち</rt></ruby> ＋ ことがある",
+        "form_en": "have done ~ before",
+        "badge": "過去の経験",
+        "badge_type": "neutral",
+        "nuance_ja": "これまでの<ruby>人生<rt>じんせい</rt></ruby>で<ruby>一<rt>いち</rt></ruby><ruby>度<rt>ど</rt></ruby><ruby>以上<rt>いじょう</rt></ruby>それを<ruby>経験<rt>けいけん</rt></ruby>したことがあるという<ruby>事実<rt>じじつ</rt></ruby>を<ruby>述<rt>の</rt></ruby>べる。",
+        "nuance_en": "States that one has had the experience of doing something at least once in the past.",
+        "example": "わたしは<ruby>北海道<rt>ほっかいどう</rt></ruby>でスキーをしたことがあります。"
+      },
+      {
+        "form": "〜ようにしている",
+        "form_en": "make an effort to ~",
+        "badge": "意識的な習慣",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>自分<rt>じぶん</rt></ruby>の<ruby>意志<rt>いし</rt></ruby>で<ruby>継続<rt>けいぞく</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>心<rt>こころ</rt></ruby>がけている<ruby>習慣<rt>しゅうかん</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す。<ruby>偶然<rt>ぐうぜん</rt></ruby>の<ruby>頻度<rt>ひんど</rt></ruby>ではない。",
+        "nuance_en": "Describes an intentional, ongoing habit one tries to maintain, not an occasional occurrence.",
+        "example": "<ruby>健康<rt>けんこう</rt></ruby>のために、<ruby>毎日<rt>まいにち</rt></ruby><ruby>歩<rt>ある</rt></ruby>くようにしています。"
+      }
+    ]
+  },
+  "103": {
+    "formula": "<strong><ruby>動詞<rt>どうし</rt></ruby>（<ruby>辞書<rt>じしょ</rt></ruby><ruby>形<rt>けい</rt></ruby>・た<ruby>形<rt>かたち</rt></ruby>）</strong> ＋ だけで<br><strong><ruby>名詞<rt>めいし</rt></ruby>・<ruby>数量<rt>すうりょう</rt></ruby><ruby>詞<rt>ことば</rt></ruby></strong>＋ だけで（※「の」は<ruby>不要<rt>ふよう</rt></ruby>）",
+    "notes_ja": "<ruby>限定<rt>げんてい</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す「だけ」に、<ruby>手段<rt>しゅだん</rt></ruby>・<ruby>方法<rt>ほうほう</rt></ruby>・<ruby>条件<rt>じょうけん</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す<ruby>助詞<rt>じょし</rt></ruby>「で」を<ruby>組み合<rt>くみあ</rt></ruby>わせた<ruby>表現<rt>ひょうげん</rt></ruby>です。<ruby>動詞<rt>どうし</rt></ruby>の<ruby>辞書<rt>じしょ</rt></ruby><ruby>形<rt>けい</rt></ruby>・た<ruby>形<rt>かたち</rt></ruby>や<ruby>名詞<rt>めいし</rt></ruby>・<ruby>数量<rt>すうりょう</rt></ruby><ruby>詞<rt>ことば</rt></ruby>に<ruby>直接<rt>ちょくせつ</rt></ruby><ruby>接続<rt>せつぞく</rt></ruby>し、「の」は<ruby>入<rt>い</rt></ruby>れません。「AだけでB」の<ruby>形<rt>かたち</rt></ruby>で、「Aというわずかなこと・<ruby>簡単<rt>かんたん</rt></ruby>な<ruby>方法<rt>ほうほう</rt></ruby>だけで、Bという<ruby>結果<rt>けっか</rt></ruby>が<ruby>得<rt>え</rt></ruby>られる」という<ruby>意味<rt>いみ</rt></ruby>を<ruby>作<rt>つく</rt></ruby>ります。",
+    "notes_en": "Combines だけ (only/just) with the particle で (by means of / with). Attach directly to the dictionary or ta-form of verbs, nouns, or counters without の. In the frame 'AだけでB', it means that the simple action or minimal item A alone is enough to bring about result B.",
+    "nuance_ja": "「〜だけで」の<ruby>核心<rt>かくしん</rt></ruby>は、「たったそれだけの<ruby>簡単<rt>かんたん</rt></ruby>な<ruby>方法<rt>ほうほう</rt></ruby>・わずかな<ruby>条件<rt>じょうけん</rt></ruby>で、<ruby>十分<rt>じゅうぶん</rt></ruby>に<ruby>望<rt>のぞ</rt></ruby>ましい<ruby>結果<rt>けっか</rt></ruby>や<ruby>変化<rt>へんか</rt></ruby>が<ruby>起<rt>お</rt></ruby>こる」という<ruby>手軽<rt>てがる</rt></ruby>さや<ruby>驚<rt>おどろ</rt></ruby>きを<ruby>強調<rt>きょうちょう</rt></ruby>する<ruby>点<rt>てん</rt></ruby>にあります。「ボタンを<ruby>押<rt>お</rt></ruby>すだけでご<ruby>飯<rt>はん</rt></ruby>が<ruby>炊<rt>た</rt></ruby>ける」「<ruby>好<rt>す</rt></ruby>きな<ruby>音楽<rt>おんがく</rt></ruby>を<ruby>聴<rt>き</rt></ruby>くだけで<ruby>元気<rt>げんき</rt></ruby>になる」「<ruby>塩<rt>しお</rt></ruby>とこしょうだけでおいしくなる」のように、<ruby>余計<rt>よけい</rt></ruby>な<ruby>手間<rt>てま</rt></ruby>や<ruby>材料<rt>ざいりょう</rt></ruby>がいらないことを<ruby>前向<rt>まえむ</rt></ruby>きに<ruby>伝<rt>つた</rt></ruby>えます。<ruby>一方<rt>いっぽう</rt></ruby>、「〜しか〜ない」が<ruby>不十分<rt>ふじゅうぶん</rt></ruby>さ・<ruby>不足<rt>ふそく</rt></ruby><ruby>感<rt>かん</rt></ruby>を<ruby>強調<rt>きょうちょう</rt></ruby>するのに<ruby>対<rt>たい</rt></ruby>し、「〜だけで」は「それだけで<ruby>十分<rt>じゅうぶん</rt></ruby>だ」という<ruby>充足<rt>じゅうそく</rt></ruby><ruby>感<rt>かん</rt></ruby>や<ruby>効率<rt>こうりつ</rt></ruby>の<ruby>良<rt>よ</rt></ruby>さを<ruby>表<rt>あらわ</rt></ruby>すのが<ruby>特徴<rt>とくちょう</rt></ruby>です。<ruby>商品<rt>しょうひん</rt></ruby>の<ruby>紹介<rt>しょうかい</rt></ruby>やレシピの<ruby>説明<rt>せつめい</rt></ruby>、<ruby>日常<rt>にちじょう</rt></ruby>の<ruby>小<rt>ちい</rt></ruby>さな<ruby>喜<rt>よろこ</rt></ruby>びを<ruby>語<rt>かた</rt></ruby>るときにも<ruby>非常<rt>ひじょう</rt></ruby>に<ruby>自然<rt>しぜん</rt></ruby>に<ruby>響<rt>ひび</rt></ruby>きます。",
+    "nuance_en": "The core nuance of 〜だけで is highlighting ease, simplicity, or pleasant surprise: just that minimal effort or item is sufficient to produce a result (rice cooks just by pressing a button; you feel refreshed just by listening to favorite music). Whereas 〜しか〜ない stresses insufficiency with a negative verb, 〜だけで emphasizes that a small amount or simple step is plenty, making it natural for product descriptions, recipes, and everyday pleasures.",
+    "trap_ja": "<ruby>手段<rt>しゅだん</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>すのに「で」を<ruby>落<rt>お</rt></ruby>として「ボタンを<ruby>押<rt>お</rt></ruby>すだけご<ruby>飯<rt>はん</rt></ruby>が<ruby>炊<rt>た</rt></ruby>けます」としてしまう<ruby>誤用<rt>ごよう</rt></ruby>がよく<ruby>見<rt>み</rt></ruby>られます。<ruby>動詞<rt>どうし</rt></ruby>や<ruby>名詞<rt>めいし</rt></ruby>を<ruby>手段<rt>しゅだん</rt></ruby>・<ruby>条件<rt>じょうけん</rt></ruby>として<ruby>後<rt>うし</rt></ruby>ろにつなぐには<ruby>必<rt>かなら</rt></ruby>ず「だけで」と「で」が<ruby>必要<rt>ひつよう</rt></ruby>です。また、<ruby>名詞<rt>めいし</rt></ruby>の<ruby>後<rt>うし</rt></ruby>ろに<ruby>不要<rt>ふよう</rt></ruby>な「の」を<ruby>入<rt>い</rt></ruby>れて「<ruby>電子<rt>でんし</rt></ruby>レンジのだけで」とすることや、<ruby>肯定<rt>こうてい</rt></ruby><ruby>文<rt>ぶん</rt></ruby>で「しか」を<ruby>使<rt>つか</rt></ruby>ってしまう<ruby>混同<rt>こんどう</rt></ruby>にも<ruby>注意<rt>ちゅうい</rt></ruby>しましょう。",
+    "trap_en": "A common mistake is dropping で when expressing a means or condition (ボタンを押すだけご飯が炊けます); you must keep で in だけで. Also avoid inserting の after nouns (電子レンジのだけで) and never use しか in an affirmative sentence instead of だけで.",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "<ruby>手段<rt>しゅだん</rt></ruby>・<ruby>条件<rt>じょうけん</rt></ruby>として<ruby>後<rt>うし</rt></ruby>ろの<ruby>節<rt>ふし</rt></ruby>につなぐには「で」が<ruby>必要<rt>ひつよう</rt></ruby>です。「だけ」だけでは<ruby>不完全<rt>ふかんぜん</rt></ruby>です。",
+        "reason_en": "You need the particle で to mark the means/condition; だけ alone is incomplete here.",
+        "sentence": "この<ruby>機械<rt>きかい</rt></ruby>はボタンを<ruby>押<rt>お</rt></ruby>すだけコーヒーが<ruby>作<rt>つく</rt></ruby>れます。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「しか」は<ruby>必<rt>かなら</rt></ruby>ず<ruby>文末<rt>ぶんまつ</rt></ruby>が<ruby>否定<rt>ひてい</rt></ruby><ruby>形<rt>けい</rt></ruby>になるため、<ruby>肯定<rt>こうてい</rt></ruby><ruby>文<rt>ぶん</rt></ruby>「<ruby>作<rt>つく</rt></ruby>ることができます」とは<ruby>合<rt>あ</rt></ruby>いません。",
+        "reason_en": "しか requires a negative predicate and cannot be used with an affirmative ending.",
+        "sentence": "この<ruby>料理<rt>りょうり</rt></ruby>は<ruby>電子<rt>でんし</rt></ruby>レンジしか<ruby>簡単<rt>かんたん</rt></ruby>に<ruby>作<rt>つく</rt></ruby>ることができます。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "<ruby>動詞<rt>どうし</rt></ruby>の<ruby>辞書<rt>じしょ</rt></ruby><ruby>形<rt>けい</rt></ruby>「<ruby>押<rt>お</rt></ruby>す」に「だけで」をつなぎ、<ruby>簡単<rt>かんたん</rt></ruby>な<ruby>手段<rt>しゅだん</rt></ruby>で<ruby>結果<rt>けっか</rt></ruby>が<ruby>得<rt>え</rt></ruby>られることを<ruby>正<rt>まさ</rt></ruby>しく<ruby>表<rt>あらわ</rt></ruby>しています。",
+        "reason_en": "Correctly attaches だけで to 押す to express that a simple action is enough.",
+        "sentence": "この<ruby>機械<rt>きかい</rt></ruby>はボタンを<ruby>押<rt>お</rt></ruby>すだけでおいしいコーヒーが<ruby>作<rt>つく</rt></ruby>れます。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "〜だけで",
+        "form_en": "just by ~ / with just ~",
+        "badge": "十分・手軽さ強調",
+        "badge_type": "good",
+        "nuance_ja": "わずかな<ruby>手段<rt>しゅだん</rt></ruby>・<ruby>条件<rt>じょうけん</rt></ruby>で<ruby>十分<rt>じゅうぶん</rt></ruby>に<ruby>結果<rt>けっか</rt></ruby>が<ruby>出<rt>で</rt></ruby>ることを<ruby>肯定<rt>こうてい</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>表<rt>あらわ</rt></ruby>す。<ruby>肯定<rt>こうてい</rt></ruby><ruby>文<rt>ぶん</rt></ruby>と<ruby>相性<rt>あいしょう</rt></ruby>が<ruby>良<rt>よ</rt></ruby>い。",
+        "nuance_en": "Positively emphasizes that a small effort or simple item is sufficient. Pairs naturally with affirmative verbs.",
+        "example": "<ruby>少<rt>すこ</rt></ruby>し<ruby>散歩<rt>さんぽ</rt></ruby>するだけで<ruby>気分<rt>きぶん</rt></ruby>がすっきりします。"
+      },
+      {
+        "form": "〜しか〜ない",
+        "form_en": "only ~ (insufficient)",
+        "badge": "否定必須・不足感",
+        "badge_type": "neutral",
+        "nuance_ja": "「それだけで<ruby>足<rt>た</rt></ruby>りない・<ruby>少<rt>すく</rt></ruby>ない」という<ruby>物足<rt>ものた</rt></ruby>りなさや<ruby>限定<rt>げんてい</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す。<ruby>文末<rt>ぶんまつ</rt></ruby>は<ruby>必<rt>かなら</rt></ruby>ず<ruby>否定<rt>ひてい</rt></ruby><ruby>形<rt>けい</rt></ruby>。",
+        "nuance_en": "Conveys that something is scarce or insufficient. Always requires a negative verb at the end.",
+        "example": "<ruby>財布<rt>さいふ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>に<ruby>五<rt>ご</rt></ruby><ruby>百<rt>ひゃく</rt></ruby><ruby>円<rt>えん</rt></ruby>しか<ruby>入<rt>はい</rt></ruby>っていません。"
+      },
+      {
+        "form": "〜ばかり",
+        "form_en": "nothing but ~ / always ~",
+        "badge": "偏り・繰り返し",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>同<rt>おな</rt></ruby>じものばかり、<ruby>同<rt>おな</rt></ruby>じ<ruby>行動<rt>こうどう</rt></ruby>ばかり<ruby>繰り返<rt>くりかえ</rt></ruby>しているという<ruby>偏<rt>かたよ</rt></ruby>りを<ruby>表<rt>あらわ</rt></ruby>す。<ruby>手段<rt>しゅだん</rt></ruby>の<ruby>十分<rt>じゅうぶん</rt></ruby>さではない。",
+        "nuance_en": "Expresses doing or having the same thing repeatedly or excessively, not sufficiency of means.",
+        "example": "<ruby>雨<rt>あめ</rt></ruby>の<ruby>日<rt>ひ</rt></ruby>が<ruby>続<rt>つづ</rt></ruby>いたので、<ruby>部屋<rt>へや</rt></ruby>で<ruby>本<rt>ほん</rt></ruby>ばかり<ruby>読<rt>よ</rt></ruby>んでいました。"
+      }
+    ]
+  },
+  "104": {
+    "formula": "<strong><ruby>数量<rt>すうりょう</rt></ruby><ruby>詞<rt>ことば</rt></ruby>（<ruby>時間<rt>じかん</rt></ruby>・<ruby>日数<rt>にっすう</rt></ruby>・<ruby>距離<rt>きょり</rt></ruby>・<ruby>回数<rt>かいすう</rt></ruby>・<ruby>行<rt>こう</rt></ruby>など）</strong> ＋ おきに",
+    "notes_ja": "<ruby>時間<rt>じかん</rt></ruby>・<ruby>日数<rt>にっすう</rt></ruby>・<ruby>距離<rt>きょり</rt></ruby>・<ruby>順番<rt>じゅんばん</rt></ruby>などを<ruby>表<rt>あらわ</rt></ruby>す<ruby>数量<rt>すうりょう</rt></ruby><ruby>詞<rt>ことば</rt></ruby>の<ruby>後<rt>うし</rt></ruby>ろに<ruby>直接<rt>ちょくせつ</rt></ruby>「おきに」をつけます（「の」は<ruby>不要<rt>ふよう</rt></ruby>）。「1<ruby>日<rt>にち</rt></ruby>おきに」「15<ruby>分<rt>ふん</rt></ruby>おきに」「50メートルおきに」「1<ruby>行<rt>こう</rt></ruby>おきに」のように、<ruby>間<rt>ま</rt></ruby>に<ruby>一定<rt>いってい</rt></ruby>の<ruby>間隔<rt>かんかく</rt></ruby>を<ruby>空<rt>あ</rt></ruby>けて<ruby>同<rt>おな</rt></ruby>じことが<ruby>規則正<rt>きそくただ</rt></ruby>しく<ruby>繰り返<rt>くりかえ</rt></ruby>される<ruby>様子<rt>ようす</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>します。<ruby>数量<rt>すうりょう</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>さない<ruby>一般<rt>いっぱん</rt></ruby><ruby>名詞<rt>めいし</rt></ruby>には<ruby>接続<rt>せつぞく</rt></ruby>できません。",
+    "notes_en": "Attach おきに directly to a counter/quantity expression of time, days, distance, or rows (no の). Phrases like 1日おきに, 15分おきに, 50メートルおきに, and 1行おきに express something occurring repeatedly at regular intervals. It cannot attach to ordinary non-numerical nouns.",
+    "nuance_ja": "「〜おきに」の<ruby>元<rt>もと</rt></ruby>の<ruby>意味<rt>いみ</rt></ruby>は「<ruby>間<rt>ま</rt></ruby>に〜だけのスペース（<ruby>間隔<rt>かんかく</rt></ruby>）を<ruby>置<rt>お</rt></ruby>いて」というイメージです。そのため、<ruby>特<rt>とく</rt></ruby>に「1<ruby>日<rt>にち</rt></ruby>おきに」は「1<ruby>日<rt>にち</rt></ruby>の<ruby>間隔<rt>かんかく</rt></ruby>を<ruby>空<rt>あ</rt></ruby>ける＝2<ruby>日<rt>にち</rt></ruby>に1<ruby>回<rt>かい</rt></ruby>（<ruby>月<rt>つき</rt></ruby>・<ruby>水<rt>みず</rt></ruby>・<ruby>金<rt>きん</rt></ruby>など）」、「1<ruby>行<rt>こう</rt></ruby>おきに」は「1<ruby>行<rt>こう</rt></ruby><ruby>空<rt>あ</rt></ruby>けて<ruby>書<rt>か</rt></ruby>く（1・3・5<ruby>行<rt>こう</rt></ruby><ruby>目<rt>め</rt></ruby>）」という<ruby>非常<rt>ひじょう</rt></ruby>に<ruby>重要<rt>じゅうよう</rt></ruby>な<ruby>意味<rt>いみ</rt></ruby>になります。<ruby>一方<rt>いっぽう</rt></ruby>、<ruby>電車<rt>でんしゃ</rt></ruby>やバスの<ruby>運行<rt>うんこう</rt></ruby>のように「10<ruby>分<rt>ふん</rt></ruby>おきに」「2<ruby>時間<rt>じかん</rt></ruby>おきに」と<ruby>時間<rt>じかん</rt></ruby>の<ruby>長<rt>なが</rt></ruby>さで<ruby>言<rt>い</rt></ruby>うときは、<ruby>現代<rt>げんだい</rt></ruby><ruby>日本語<rt>にほんご</rt></ruby>では「10<ruby>分<rt>ふん</rt></ruby>ごとに」「2<ruby>時間<rt>じかん</rt></ruby>ごとに」とほぼ<ruby>同<rt>おな</rt></ruby>じ<ruby>感覚<rt>かんかく</rt></ruby>（10:00、10:10、10:20…）で<ruby>使<rt>つか</rt></ruby>われることも<ruby>覚<rt>おぼ</rt></ruby>えておくと<ruby>実用<rt>じつよう</rt></ruby><ruby>的<rt>てき</rt></ruby>です。",
+    "nuance_en": "おきに literally comes from 置く (leaving space/a gap in between). Therefore, 1日おきに means leaving one day in between—every other day (e.g., Mon/Wed/Fri)—and 1行おきに means skipping one line each time (lines 1, 3, 5). Note that for clock intervals like trains or buses (10分おきに, 2時間おきに), modern Japanese generally uses it practically the same as ごとに (10:00, 10:10, 10:20).",
+    "trap_ja": "<ruby>最<rt>もっと</rt></ruby>も<ruby>多<rt>おお</rt></ruby>くの<ruby>学習<rt>がくしゅう</rt></ruby><ruby>者<rt>しゃ</rt></ruby>が<ruby>引<rt>ひ</rt></ruby>っかかる<ruby>落とし穴<rt>おとしあな</rt></ruby>は、「1<ruby>日<rt>にち</rt></ruby>おきに」を「<ruby>毎日<rt>まいにち</rt></ruby>（1<ruby>日<rt>にち</rt></ruby>ごとに）」と<ruby>勘違<rt>かんちが</rt></ruby>いしてしまうことです。「1<ruby>日<rt>にち</rt></ruby>おきに」は「1<ruby>日<rt>にち</rt></ruby><ruby>休<rt>やす</rt></ruby>んで<ruby>次<rt>つぎ</rt></ruby>にする（2<ruby>日<rt>にち</rt></ruby>に1<ruby>回<rt>かい</rt></ruby>）」なので<ruby>要注意<rt>ようちゅうい</rt></ruby>です。また、<ruby>数量<rt>すうりょう</rt></ruby><ruby>詞<rt>ことば</rt></ruby><ruby>以外<rt>いがい</rt></ruby>につけて「<ruby>日曜日<rt>にちようび</rt></ruby>おきに」「<ruby>雨<rt>あめ</rt></ruby>おきに」と<ruby>言<rt>い</rt></ruby>ったり、<ruby>不要<rt>ふよう</rt></ruby>な<ruby>助詞<rt>じょし</rt></ruby>を<ruby>入<rt>い</rt></ruby>れて「10<ruby>分<rt>ぶん</rt></ruby>のおきに」としたりするのも<ruby>誤用<rt>ごよう</rt></ruby>なので<ruby>気<rt>き</rt></ruby>をつけましょう。",
+    "trap_en": "The classic trap is mistaking 1日おきに for 'every day' (毎日 / 1日ごとに); 1日おきに means skipping a day in between, i.e., every other day. Also never attach おきに to non-numerical words like 日曜日おきに or 雨おきに, and never insert の as in 10分のおきに.",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「<ruby>一<rt>いち</rt></ruby><ruby>日<rt>にち</rt></ruby>おきに」は<ruby>二<rt>に</rt></ruby><ruby>日<rt>にち</rt></ruby>に<ruby>一<rt>いち</rt></ruby><ruby>回<rt>かい</rt></ruby>（<ruby>隔日<rt>かくじつ</rt></ruby>）の<ruby>意味<rt>いみ</rt></ruby>なので、「<ruby>毎日<rt>まいにち</rt></ruby>」とは<ruby>矛盾<rt>むじゅん</rt></ruby>します。",
+        "reason_en": "一日おきに means every other day, which contradicts 毎日 (every day).",
+        "sentence": "<ruby>健康<rt>けんこう</rt></ruby>のために、<ruby>一<rt>いち</rt></ruby><ruby>日<rt>にち</rt></ruby>おきに<ruby>毎日<rt>まいにち</rt></ruby>ジョギングをしています。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "<ruby>数量<rt>すうりょう</rt></ruby><ruby>詞<rt>ことば</rt></ruby>と「おきに」の<ruby>間<rt>ま</rt></ruby>に「の」を<ruby>入<rt>い</rt></ruby>れることはできません。",
+        "reason_en": "Do not insert の between a quantity expression and おきに.",
+        "sentence": "はるみの<ruby>駅<rt>えき</rt></ruby><ruby>行<rt>い</rt></ruby>きのバスは<ruby>十<rt>じゅう</rt></ruby><ruby>分<rt>ぶん</rt></ruby>のおきに<ruby>出<rt>で</rt></ruby>ています。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "<ruby>月<rt>つき</rt></ruby>・<ruby>水<rt>みず</rt></ruby>・<ruby>金<rt>きむ</rt></ruby>という<ruby>隔日<rt>かくじつ</rt></ruby>のスケジュールに「<ruby>一<rt>いち</rt></ruby><ruby>日<rt>にち</rt></ruby>おきに」を<ruby>正<rt>まさ</rt></ruby>しく<ruby>使<rt>つか</rt></ruby>っています。",
+        "reason_en": "Correctly uses 一日おきに for an every-other-day schedule (Mon, Wed, Fri).",
+        "sentence": "<ruby>健康<rt>けんこう</rt></ruby>のために、<ruby>月曜<rt>げつよう</rt></ruby>・<ruby>水曜<rt>すいよう</rt></ruby>・<ruby>金曜<rt>きんよう</rt></ruby>と<ruby>一<rt>いち</rt></ruby><ruby>日<rt>にち</rt></ruby>おきにジョギングをしています。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "〜おきに",
+        "form_en": "at intervals of ~ / every other ~",
+        "badge": "間隔重視・数量詞専用",
+        "badge_type": "good",
+        "nuance_ja": "<ruby>間<rt>ま</rt></ruby>に<ruby>一定<rt>いってい</rt></ruby>の<ruby>幅<rt>はば</rt></ruby>を<ruby>空<rt>あ</rt></ruby>けて<ruby>繰り返<rt>くりかえ</rt></ruby>す。<ruby>特<rt>とく</rt></ruby>に「1<ruby>日<rt>にち</rt></ruby>おき・1<ruby>行<rt>こう</rt></ruby>おき」は1つ<ruby>飛<rt>と</rt></ruby>ばしを<ruby>表<rt>あらわ</rt></ruby>す。",
+        "nuance_en": "Emphasizes leaving an interval between occurrences; 1日おきに and 1行おきに mean skipping one each time.",
+        "example": "テストの<ruby>答案<rt>とうあん</rt></ruby>は<ruby>一行<rt>いっこう</rt></ruby>おきに<ruby>書<rt>か</rt></ruby>いてください。"
+      },
+      {
+        "form": "〜ごとに",
+        "form_en": "every ~ / each ~",
+        "badge": "単位・区切りごと",
+        "badge_type": "neutral",
+        "nuance_ja": "「1<ruby>日<rt>にち</rt></ruby>ごとに＝<ruby>毎日<rt>まいにち</rt></ruby>」「<ruby>部屋<rt>へや</rt></ruby>ごとに」「<ruby>季節<rt>きせつ</rt></ruby>ごとに」のように、<ruby>数量<rt>すうりょう</rt></ruby><ruby>詞<rt>ことば</rt></ruby><ruby>以外<rt>いがい</rt></ruby>の<ruby>単位<rt>たんい</rt></ruby><ruby>名詞<rt>めいし</rt></ruby>にも<ruby>使<rt>つか</rt></ruby>える。",
+        "nuance_en": "Works with both counters (1日ごとに = every day) and unit nouns like 部屋ごとに or 季節ごとに.",
+        "example": "この<ruby>会議<rt>かいぎ</rt></ruby>は<ruby>一<rt>いち</rt></ruby>か<ruby>月<rt>げつ</rt></ruby>ごとに<ruby>開<rt>ひら</rt></ruby>かれます。"
+      },
+      {
+        "form": "〜たびに",
+        "form_en": "every time ~",
+        "badge": "動作・出来事の反復",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>動詞<rt>どうし</rt></ruby><ruby>辞書<rt>じしょ</rt></ruby><ruby>形<rt>けい</rt></ruby>や「<ruby>名詞<rt>めいし</rt></ruby>＋の」につき、「〜するといつも」を<ruby>表<rt>あらわ</rt></ruby>す。<ruby>数量<rt>すうりょう</rt></ruby><ruby>詞<rt>ことば</rt></ruby>の<ruby>間隔<rt>かんかく</rt></ruby>には<ruby>使<rt>つか</rt></ruby>えない。",
+        "nuance_en": "Follows verbs or noun + の to mean 'whenever ~ happens'; cannot follow counters for intervals.",
+        "example": "この<ruby>曲<rt>きょく</rt></ruby>を<ruby>聴<rt>き</rt></ruby>くたびに、<ruby>学生<rt>がくせい</rt></ruby>のころを<ruby>思い出<rt>おもいだ</rt></ruby>します。"
+      }
+    ]
+  },
+  "105": {
+    "formula": "<strong><ruby>時刻<rt>じこく</rt></ruby>・<ruby>日付<rt>ひづけ</rt></ruby>・<ruby>季節<rt>きせつ</rt></ruby>・<ruby>時間<rt>じかん</rt></ruby><ruby>帯<rt>たい</rt></ruby>の<ruby>名詞<rt>めいし</rt></ruby></strong>＋ ごろ（※<ruby>濁音<rt>だくおん</rt></ruby>・「の」<ruby>不要<rt>ふよう</rt></ruby>：3<ruby>時<rt>じ</rt></ruby>ごろ、5<ruby>月<rt>つき</rt></ruby>ごろ、<ruby>夕方<rt>ゆうがた</rt></ruby>ごろ）<br><strong><ruby>時期<rt>じき</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す<ruby>名詞<rt>めいし</rt></ruby> ＋ の</strong>＋ ころ（※<ruby>清音<rt>せいおん</rt></ruby>：<ruby>子供<rt>こども</rt></ruby>のころ、<ruby>学生<rt>がくせい</rt></ruby>のころ）<br><strong><ruby>動詞<rt>どうし</rt></ruby>（<ruby>普通<rt>ふつう</rt></ruby><ruby>形<rt>けい</rt></ruby>）</strong>＋ ころ（※<ruby>清音<rt>せいおん</rt></ruby>：<ruby>桜<rt>さくら</rt></ruby>が<ruby>咲<rt>さ</rt></ruby>くころ）",
+    "notes_ja": "およその<ruby>時点<rt>じてん</rt></ruby>や<ruby>時期<rt>じき</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す<ruby>表現<rt>ひょうげん</rt></ruby>で、<ruby>接続<rt>せつぞく</rt></ruby>によって「ごろ（<ruby>濁音<rt>だくおん</rt></ruby>）」と「ころ（<ruby>清音<rt>せいおん</rt></ruby>）」を<ruby>使い分<rt>つかいわ</rt></ruby>けます。「3<ruby>時<rt>じ</rt></ruby>ごろ」「<ruby>来週<rt>らいしゅう</rt></ruby>ごろ」「7<ruby>月<rt>つき</rt></ruby>の<ruby>終<rt>お</rt></ruby>わりごろ」のように<ruby>具体<rt>ぐたい</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>時刻<rt>じこく</rt></ruby>や<ruby>時点<rt>じてん</rt></ruby>には<ruby>直接<rt>ちょくせつ</rt></ruby>「ごろ」をつけ、「<ruby>小学生<rt>しょうがくせい</rt></ruby>のころ」「<ruby>桜<rt>さくら</rt></ruby>が<ruby>咲<rt>さ</rt></ruby>くころ」のように「の」や<ruby>動詞<rt>どうし</rt></ruby>の<ruby>普通<rt>ふつう</rt></ruby><ruby>形<rt>けい</rt></ruby>の<ruby>後<rt>うし</rt></ruby>ろには「ころ」をつけます。",
+    "notes_en": "Indicates an approximate point in time or period, with two readings depending on connection. Attach ごろ (voiced, no の) directly to specific time words (3時ごろ, 来週ごろ, 7月の終わりごろ). Attach ころ (unvoiced) after 名詞＋の (小学生のころ) or plain-form verbs (桜が咲くころ).",
+    "nuance_ja": "「〜<ruby>頃<rt>ごろ</rt></ruby>（ころ／ごろ）」は、きっちりした<ruby>一<rt>いち</rt></ruby><ruby>点<rt>てん</rt></ruby>ではなく「その<ruby>前後<rt>ぜんご</rt></ruby>のだいたいの<ruby>時期<rt>じき</rt></ruby>・<ruby>時間<rt>じかん</rt></ruby>」をやわらかく<ruby>示<rt>しめ</rt></ruby>す<ruby>表現<rt>ひょうげん</rt></ruby>です。「<ruby>午後<rt>ごご</rt></ruby>2<ruby>時<rt>じ</rt></ruby>ごろ<ruby>終<rt>お</rt></ruby>わる」のように<ruby>予定<rt>よてい</rt></ruby>の<ruby>見通<rt>みとお</rt></ruby>しを<ruby>伝<rt>つた</rt></ruby>えるときは<ruby>断定<rt>だんてい</rt></ruby>を<ruby>避<rt>さ</rt></ruby>けて<ruby>自然<rt>しぜん</rt></ruby>な<ruby>余裕<rt>よゆう</rt></ruby>を<ruby>持<rt>も</rt></ruby>たせられ、「<ruby>小学生<rt>しょうがくせい</rt></ruby>のころ、よく<ruby>公園<rt>こうえん</rt></ruby>で<ruby>遊<rt>あそ</rt></ruby>んだ」のように<ruby>過去<rt>かこ</rt></ruby>の<ruby>一定<rt>いってい</rt></ruby>の<ruby>期間<rt>きかん</rt></ruby>を<ruby>振り返<rt>ふりかえ</rt></ruby>るときは<ruby>懐<rt>なつ</rt></ruby>かしさや<ruby>時間<rt>じかん</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>広<rt>ひろ</rt></ruby>がりを<ruby>感<rt>かん</rt></ruby>じさせます。また、「<ruby>桜<rt>さくら</rt></ruby>が<ruby>咲<rt>さ</rt></ruby>くころ」「<ruby>涼<rt>すず</rt></ruby>しくなるころ」のように<ruby>動詞<rt>どうし</rt></ruby>につなぐと、<ruby>季節<rt>きせつ</rt></ruby>の<ruby>移<rt>うつ</rt></ruby>ろいや<ruby>節目<rt>ふしめ</rt></ruby>の<ruby>時期<rt>じき</rt></ruby>を<ruby>情緒<rt>じょうちょ</rt></ruby><ruby>豊<rt>ゆた</rt></ruby>かに<ruby>表現<rt>ひょうげん</rt></ruby>できるのも<ruby>魅力<rt>みりょく</rt></ruby>です。<ruby>日常<rt>にちじょう</rt></ruby><ruby>会話<rt>かいわ</rt></ruby>からビジネス<ruby>連絡<rt>れんらく</rt></ruby>まで<ruby>幅広<rt>はばひろ</rt></ruby>く<ruby>活躍<rt>かつやく</rt></ruby>する、<ruby>日本語<rt>にほんご</rt></ruby>らしい<ruby>柔<rt>やわ</rt></ruby>らかな<ruby>時間<rt>じかん</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>です。",
+    "nuance_en": "〜頃 (ころ/ごろ) softly indicates an approximate time frame rather than an exact moment. With schedules (午後2時ごろ終わる), it gives a natural, flexible estimate without sounding rigid. With past periods (小学生のころ), it evokes a broad span of time, often with warmth or nostalgia. Following a verb (桜が咲くころ, 涼しくなるころ), it vividly expresses seasonal milestones and works naturally across both casual and workplace Japanese.",
+    "trap_ja": "<ruby>学習<rt>がくしゅう</rt></ruby><ruby>者<rt>しゃ</rt></ruby>が<ruby>最<rt>もっと</rt></ruby>も<ruby>混同<rt>こんどう</rt></ruby>しやすいのが「ごろ（<ruby>時点<rt>じてん</rt></ruby>）」と「ぐらい（<ruby>期間<rt>きかん</rt></ruby>・<ruby>数量<rt>すうりょう</rt></ruby>）」の<ruby>区別<rt>くべつ</rt></ruby>です。「3<ruby>時間<rt>じかん</rt></ruby>ごろ<ruby>寝<rt>ね</rt></ruby>ました」は<ruby>誤<rt>あやま</rt></ruby>りで、<ruby>時間<rt>じかん</rt></ruby>の<ruby>長<rt>なが</rt></ruby>さを<ruby>言<rt>い</rt></ruby>うときは<ruby>必<rt>かなら</rt></ruby>ず「3<ruby>時間<rt>じかん</rt></ruby>ぐらい」を<ruby>使<rt>つか</rt></ruby>います。また、「<ruby>子供<rt>こども</rt></ruby>のごろ」「3<ruby>時<rt>じ</rt></ruby>のごろ」のように「の」の<ruby>有無<rt>うむ</rt></ruby>や「ころ／ごろ」の<ruby>清濁<rt>せいだく</rt></ruby>を<ruby>逆<rt>ぎゃく</rt></ruby>にしてしまうミスも<ruby>多<rt>おお</rt></ruby>いため、<ruby>接続<rt>せつぞく</rt></ruby>パターンごとに<ruby>声<rt>こえ</rt></ruby>に<ruby>出<rt>だ</rt></ruby>して<ruby>覚<rt>おぼ</rt></ruby>えるのが<ruby>効果<rt>こうか</rt></ruby><ruby>的<rt>てき</rt></ruby>です。",
+    "trap_en": "The most common trap is confusing ごろ (point in time) with ぐらい (duration or quantity). Saying 3時間ごろ寝ました is wrong—always use 3時間ぐらい for duration. Also avoid mixing up の and voicing (such as 子供のごろ or 3時のごろ instead of 子供のころ and 3時ごろ) by practicing each pattern aloud.",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「<ruby>三<rt>さん</rt></ruby><ruby>時間<rt>じかん</rt></ruby>」は<ruby>時点<rt>じてん</rt></ruby>ではなく<ruby>時間<rt>じかん</rt></ruby>の<ruby>長<rt>なが</rt></ruby>さ（<ruby>期間<rt>きかん</rt></ruby>）なので、「ごろ」ではなく「ぐらい」を<ruby>使<rt>つか</rt></ruby>います。",
+        "reason_en": "三時間 is a duration, not a point in time, so use ぐらい instead of ごろ.",
+        "sentence": "<ruby>昨日<rt>きのう</rt></ruby>は<ruby>図書館<rt>としょかん</rt></ruby>で<ruby>三<rt>さん</rt></ruby><ruby>時間<rt>じかん</rt></ruby>ごろ<ruby>日本語<rt>にほんご</rt></ruby>を<ruby>勉強<rt>べんきょう</rt></ruby>しました。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「<ruby>小学生<rt>しょうがくせい</rt></ruby>」のような<ruby>時期<rt>じき</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す<ruby>名詞<rt>めいし</rt></ruby>は「のころ」の<ruby>形<rt>かたち</rt></ruby>にします。「ごろ」を<ruby>直接<rt>ちょくせつ</rt></ruby>はつけません。",
+        "reason_en": "Period nouns like 小学生 take のころ, not bare ごろ.",
+        "sentence": "わたしは<ruby>小学生<rt>しょうがくせい</rt></ruby>ごろ、<ruby>毎日<rt>まいにち</rt></ruby>サッカーをしていました。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "<ruby>具体<rt>ぐたい</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>時刻<rt>じこく</rt></ruby>に「ごろ」を<ruby>直接<rt>ちょくせつ</rt></ruby>つけ、およその<ruby>終了<rt>しゅうりょう</rt></ruby><ruby>時刻<rt>じこく</rt></ruby>を<ruby>正<rt>まさ</rt></ruby>しく<ruby>表<rt>あらわ</rt></ruby>しています。",
+        "reason_en": "Correctly attaches ごろ directly to a clock time to indicate an approximate end time.",
+        "sentence": "<ruby>明日<rt>あした</rt></ruby>の<ruby>会議<rt>かいぎ</rt></ruby>は<ruby>午後<rt>ごご</rt></ruby><ruby>二<rt>に</rt></ruby><ruby>時<rt>じ</rt></ruby>ごろ<ruby>終<rt>お</rt></ruby>わる<ruby>予定<rt>よてい</rt></ruby>です。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "〜ころ／〜ごろ",
+        "form_en": "around ~ (point in time / period)",
+        "badge": "時点・時期専用",
+        "badge_type": "good",
+        "nuance_ja": "およその<ruby>時刻<rt>じこく</rt></ruby>や<ruby>時期<rt>じき</rt></ruby>だけを<ruby>表<rt>あらわ</rt></ruby>す。<ruby>時間<rt>じかん</rt></ruby>の<ruby>長<rt>なが</rt></ruby>さ・<ruby>距離<rt>きょり</rt></ruby>・<ruby>金額<rt>きんがく</rt></ruby>などの<ruby>数量<rt>すうりょう</rt></ruby>には<ruby>使<rt>つか</rt></ruby>えない。",
+        "nuance_en": "Strictly for approximate points in time or life/seasonal periods; cannot be used for durations or quantities.",
+        "example": "<ruby>夕方<rt>ゆうがた</rt></ruby>の<ruby>六<rt>ろく</rt></ruby><ruby>時<rt>じ</rt></ruby>ごろ、ことほ<ruby>公園<rt>こうえん</rt></ruby>を<ruby>散歩<rt>さんぽ</rt></ruby>します。"
+      },
+      {
+        "form": "〜ぐらい／〜くらい",
+        "form_en": "about ~ (duration / quantity)",
+        "badge": "期間・数量・程度",
+        "badge_type": "neutral",
+        "nuance_ja": "「3<ruby>時間<rt>じかん</rt></ruby>ぐらい」「10<ruby>人<rt>にん</rt></ruby>ぐらい」のように<ruby>長<rt>なが</rt></ruby>さ・<ruby>量<rt>りょう</rt></ruby>・<ruby>程度<rt>ていど</rt></ruby>のおおよそを<ruby>表<rt>あらわ</rt></ruby>すのが<ruby>本来<rt>ほんらい</rt></ruby>の<ruby>働<rt>はたら</rt></ruby>き。",
+        "nuance_en": "Primarily indicates approximate duration, quantity, or degree (3時間ぐらい, 10人ぐらい).",
+        "example": "<ruby>家<rt>いえ</rt></ruby>からはるみの<ruby>駅<rt>えき</rt></ruby>まで<ruby>歩<rt>ある</rt></ruby>いて<ruby>十<rt>じゅう</rt></ruby><ruby>分<rt>ふん</rt></ruby>ぐらいかかります。"
+      },
+      {
+        "form": "〜のとき",
+        "form_en": "when ~ (specific time)",
+        "badge": "時点・条件一般",
+        "badge_type": "neutral",
+        "nuance_ja": "「<ruby>子供<rt>こども</rt></ruby>のとき」のように<ruby>時期<rt>じき</rt></ruby><ruby>全般<rt>ぜんぱん</rt></ruby>を<ruby>指<rt>さ</rt></ruby>せるが、「ころ」ほど「その<ruby>前後<rt>ぜんご</rt></ruby>のおよそ」という<ruby>幅<rt>はば</rt></ruby>は<ruby>強調<rt>きょうちょう</rt></ruby>しない。",
+        "nuance_en": "Refers generally to a time or occasion without emphasizing an approximate range as much as ころ.",
+        "example": "<ruby>日本<rt>にほん</rt></ruby>へ<ruby>来<rt>き</rt></ruby>たとき、<ruby>最初<rt>さいしょ</rt></ruby>にはるみの<ruby>市<rt>し</rt></ruby>に<ruby>住<rt>す</rt></ruby>みました。"
+      }
+    ]
+  },
+  "106": {
+    "formula": "<strong><ruby>原料<rt>げんりょう</rt></ruby>（<ruby>形<rt>かたち</rt></ruby>や<ruby>性質<rt>せいしつ</rt></ruby>が<ruby>変<rt>か</rt></ruby>わるもの）</strong>＋ から<ruby>作<rt>つく</rt></ruby>る／から<ruby>作<rt>つく</rt></ruby>られる<br><strong><ruby>材料<rt>ざいりょう</rt></ruby>（<ruby>元<rt>もと</rt></ruby>の<ruby>素材<rt>そざい</rt></ruby>が<ruby>見<rt>み</rt></ruby>てわかるもの）</strong>＋ で<ruby>作<rt>つく</rt></ruby>る／で<ruby>作<rt>つく</rt></ruby>られる",
+    "notes_ja": "<ruby>物<rt>もの</rt></ruby>の<ruby>素材<rt>そざい</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>すとき、<ruby>完成<rt>かんせい</rt></ruby><ruby>品<rt>ひん</rt></ruby>を<ruby>見<rt>み</rt></ruby>て<ruby>元<rt>もと</rt></ruby>の<ruby>素材<rt>そざい</rt></ruby>がそのままわかる「<ruby>材料<rt>ざいりょう</rt></ruby>」には「で<ruby>作<rt>つく</rt></ruby>る（で<ruby>作<rt>つく</rt></ruby>られる）」を<ruby>使<rt>つか</rt></ruby>い、<ruby>発酵<rt>はっこう</rt></ruby>や<ruby>加工<rt>かこう</rt></ruby>で<ruby>元<rt>もと</rt></ruby>の<ruby>形<rt>かたち</rt></ruby>や<ruby>性質<rt>せいしつ</rt></ruby>が<ruby>大<rt>おお</rt></ruby>きく<ruby>変<rt>か</rt></ruby>わる「<ruby>原料<rt>げんりょう</rt></ruby>」には「から<ruby>作<rt>つく</rt></ruby>る（から<ruby>作<rt>つく</rt></ruby>られる）」を<ruby>使<rt>つか</rt></ruby>います。<ruby>例<rt>れい</rt></ruby>：「<ruby>木<rt>き</rt></ruby>でいすを<ruby>作<rt>つく</rt></ruby>る」「<ruby>紙<rt>かみ</rt></ruby>で<ruby>鶴<rt>つる</rt></ruby>を<ruby>作<rt>つく</rt></ruby>る」に<ruby>対<rt>たい</rt></ruby>して、「ぶどうからワインを<ruby>作<rt>つく</rt></ruby>る」「<ruby>牛乳<rt>ぎゅうにゅう</rt></ruby>からチーズを<ruby>作<rt>つく</rt></ruby>る」。",
+    "notes_en": "Use で作る (で作られる) for visible materials whose original form remains recognizable in the finished item (e.g., making a chair out of wood or a crane out of paper). Use から作る (から作られる) for raw ingredients that undergo chemical or physical transformation (e.g., making wine from grapes or cheese from milk).",
+    "nuance_ja": "「から」と「で」の<ruby>使い分<rt>つかいわ</rt></ruby>けは、<ruby>助詞<rt>じょし</rt></ruby>の<ruby>根本<rt>こんぽん</rt></ruby>イメージで<ruby>理解<rt>りかい</rt></ruby>するとすっきり<ruby>頭<rt>あたま</rt></ruby>に<ruby>入<rt>はい</rt></ruby>ります。「から」は<ruby>出発<rt>しゅっぱつ</rt></ruby><ruby>点<rt>てん</rt></ruby>（<ruby>起点<rt>きてん</rt></ruby>）を<ruby>表<rt>あらわ</rt></ruby>す<ruby>助詞<rt>じょし</rt></ruby>なので、「ぶどう ➔ ワイン」「<ruby>大豆<rt>だいず</rt></ruby> ➔ <ruby>豆腐<rt>とうふ</rt></ruby>・みそ」「<ruby>米<rt>べい</rt></ruby> ➔ <ruby>日本<rt>にほん</rt></ruby><ruby>酒<rt>しゅ</rt></ruby>」のように、<ruby>元<rt>もと</rt></ruby>の<ruby>姿<rt>すがた</rt></ruby>から<ruby>別<rt>べつ</rt></ruby>の<ruby>新<rt>あたら</rt></ruby>しいものへ<ruby>変化<rt>へんか</rt></ruby>・<ruby>生成<rt>せいせい</rt></ruby>されるプロセスに<ruby>焦点<rt>しょうてん</rt></ruby>が<ruby>当<rt>あ</rt></ruby>たります。<ruby>一方<rt>いっぽう</rt></ruby>、「で」は<ruby>手段<rt>しゅだん</rt></ruby>・<ruby>道具<rt>どうぐ</rt></ruby>・<ruby>構成<rt>こうせい</rt></ruby><ruby>素材<rt>そざい</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す<ruby>助詞<rt>じょし</rt></ruby>なので、「<ruby>木<rt>き</rt></ruby>で<ruby>机<rt>つくえ</rt></ruby>を<ruby>作<rt>つく</rt></ruby>る」「<ruby>布<rt>ぬの</rt></ruby>でバッグを<ruby>作<rt>つく</rt></ruby>る」「<ruby>和紙<rt>わし</rt></ruby>で<ruby>折り鶴<rt>おりづる</rt></ruby>を<ruby>作<rt>つく</rt></ruby>る」のように、<ruby>完成<rt>かんせい</rt></ruby>した<ruby>後<rt>のち</rt></ruby>も<ruby>元<rt>もと</rt></ruby>の<ruby>素材<rt>そざい</rt></ruby>が<ruby>目<rt>め</rt></ruby>で<ruby>見<rt>み</rt></ruby>てはっきりわかる<ruby>場合<rt>ばあい</rt></ruby>に<ruby>自然<rt>しぜん</rt></ruby>に<ruby>使<rt>つか</rt></ruby>われます。<ruby>同<rt>おな</rt></ruby>じ「<ruby>作<rt>つく</rt></ruby>る」でも、<ruby>見た目<rt>みため</rt></ruby>に<ruby>素材<rt>そざい</rt></ruby>が<ruby>残<rt>のこ</rt></ruby>るかどうかが<ruby>判断<rt>はんだん</rt></ruby>の<ruby>決め手<rt>きめて</rt></ruby>になります。",
+    "nuance_en": "The core image of each particle makes this distinction clear. から marks a starting point or origin, highlighting transformation from a raw ingredient into something completely different (grapes to wine, soybeans to tofu/miso, rice to sake). In contrast, で marks a medium or component, naturally describing items whose original material remains visibly intact (a wooden desk, a cloth bag, a paper crane). The key test is whether you can still visually identify the original material in the finished product.",
+    "trap_ja": "<ruby>英語<rt>えいご</rt></ruby>の 'be made from' と 'be made of' に<ruby>似<rt>に</rt></ruby>ていますが、とっさにすべて「で」にして「ぶどうでワインが<ruby>作<rt>つく</rt></ruby>られる」「<ruby>大豆<rt>だいず</rt></ruby>でみそを<ruby>作<rt>つく</rt></ruby>る」と<ruby>言<rt>い</rt></ruby>ってしまう<ruby>誤用<rt>ごよう</rt></ruby>がよくあります。<ruby>逆<rt>ぎゃく</rt></ruby>に、<ruby>木<rt>き</rt></ruby>や<ruby>紙<rt>かみ</rt></ruby>など<ruby>見た目<rt>みため</rt></ruby>がそのまま<ruby>残<rt>のこ</rt></ruby>る<ruby>工作<rt>こうさく</rt></ruby>・<ruby>家具<rt>かぐ</rt></ruby>に「<ruby>木<rt>き</rt></ruby>から<ruby>机<rt>つくえ</rt></ruby>を<ruby>作<rt>つく</rt></ruby>る」と<ruby>言<rt>い</rt></ruby>うのも<ruby>不自然<rt>ふしぜん</rt></ruby>です。また、<ruby>素材<rt>そざい</rt></ruby>に「を」をつけて「<ruby>木<rt>き</rt></ruby>を<ruby>作<rt>つく</rt></ruby>る」とすると「<ruby>木<rt>き</rt></ruby>そのものを<ruby>育<rt>そだ</rt></ruby>てる・<ruby>生み出<rt>うみだ</rt></ruby>す」<ruby>意味<rt>いみ</rt></ruby>になってしまいます。",
+    "trap_en": "Although similar to English 'made from' vs. 'made of', learners often default to で for everything, saying ぶどうでワインが作られる or 大豆でみそを作る. Conversely, using から for visible materials like 木から机を作る sounds unnatural. Never use を for the material—木を作る means creating a tree itself, not making something out of wood.",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "ワインはぶどうの<ruby>発酵<rt>はっこう</rt></ruby>によって<ruby>形<rt>かたち</rt></ruby>や<ruby>性質<rt>せいしつ</rt></ruby>が<ruby>変<rt>か</rt></ruby>わるため、「で」ではなく「から」を<ruby>使<rt>つか</rt></ruby>います。",
+        "reason_en": "Grapes transform chemically into wine, so use から instead of で.",
+        "sentence": "この<ruby>地方<rt>ちほう</rt></ruby>のワインは<ruby>地元<rt>じもと</rt></ruby>のぶどうで<ruby>作<rt>つく</rt></ruby>られています。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "<ruby>本棚<rt>ほんだな</rt></ruby>は<ruby>完成<rt>かんせい</rt></ruby><ruby>後<rt>ご</rt></ruby>も<ruby>木<rt>き</rt></ruby>という<ruby>素材<rt>そざい</rt></ruby>が<ruby>見<rt>み</rt></ruby>てわかるため、「から」ではなく「で」が<ruby>自然<rt>しぜん</rt></ruby>です。",
+        "reason_en": "Wood remains clearly visible in a bookshelf, so で is natural rather than から.",
+        "sentence": "<ruby>祖父<rt>そふ</rt></ruby>は<ruby>丈夫<rt>じょうぶ</rt></ruby>な<ruby>木<rt>き</rt></ruby>からきれいな<ruby>本棚<rt>ほんだな</rt></ruby>を<ruby>作<rt>つく</rt></ruby>ってくれました。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "<ruby>性質<rt>せいしつ</rt></ruby>が<ruby>変<rt>か</rt></ruby>わる<ruby>原料<rt>げんりょう</rt></ruby>「<ruby>大豆<rt>だいず</rt></ruby>」に「から」を<ruby>正<rt>まさ</rt></ruby>しく<ruby>使<rt>つか</rt></ruby>い、<ruby>豆腐<rt>とうふ</rt></ruby>やみその<ruby>製法<rt>せいほう</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>しています。",
+        "reason_en": "Correctly uses から with 大豆 because soybeans transform into tofu and miso.",
+        "sentence": "<ruby>豆腐<rt>とうふ</rt></ruby>やみそは、どちらも<ruby>大豆<rt>だいず</rt></ruby>から<ruby>作<rt>つく</rt></ruby>られる<ruby>日本<rt>にほん</rt></ruby>の<ruby>伝統<rt>でんとう</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>食品<rt>しょくひん</rt></ruby>です。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "〜から<ruby>作<rt>つく</rt></ruby>る／<ruby>作<rt>つく</rt></ruby>られる",
+        "form_en": "be made from ~ (transformed)",
+        "badge": "原料・性質変化",
+        "badge_type": "good",
+        "nuance_ja": "<ruby>発酵<rt>はっこう</rt></ruby>・<ruby>精製<rt>せいせい</rt></ruby>・<ruby>加工<rt>かこう</rt></ruby>などで<ruby>元<rt>もと</rt></ruby>の<ruby>形<rt>かたち</rt></ruby>や<ruby>性質<rt>せいしつ</rt></ruby>が<ruby>大<rt>おお</rt></ruby>きく<ruby>変<rt>か</rt></ruby>わる<ruby>場合<rt>ばあい</rt></ruby>（ワイン・チーズ・<ruby>豆腐<rt>とうふ</rt></ruby>・<ruby>紙<rt>し</rt></ruby>など）に<ruby>使<rt>つか</rt></ruby>う。",
+        "nuance_en": "Used when raw ingredients undergo chemical or structural change (wine, cheese, tofu, paper).",
+        "example": "おいしいチーズは<ruby>新鮮<rt>しんせん</rt></ruby>な<ruby>牛乳<rt>ぎゅうにゅう</rt></ruby>から<ruby>作<rt>つく</rt></ruby>られます。"
+      },
+      {
+        "form": "〜で<ruby>作<rt>つく</rt></ruby>る／<ruby>作<rt>つく</rt></ruby>られる",
+        "form_en": "be made of ~ (visible material)",
+        "badge": "材料・見た目そのまま",
+        "badge_type": "good",
+        "nuance_ja": "<ruby>完成<rt>かんせい</rt></ruby>した<ruby>物<rt>もの</rt></ruby>を<ruby>見<rt>み</rt></ruby>て<ruby>元<rt>もと</rt></ruby>の<ruby>素材<rt>そざい</rt></ruby>がそのままわかる<ruby>場合<rt>ばあい</rt></ruby>（<ruby>木<rt>き</rt></ruby>の<ruby>机<rt>つくえ</rt></ruby>・<ruby>布<rt>ぬの</rt></ruby>の<ruby>服<rt>ふく</rt></ruby>・<ruby>紙<rt>し</rt></ruby>の<ruby>箱<rt>はこ</rt></ruby>など）に<ruby>使<rt>つか</rt></ruby>う。",
+        "nuance_en": "Used when the original physical material stays recognizable (wooden desk, cloth bag, paper box).",
+        "example": "<ruby>彩<rt>あや</rt></ruby>さんはきれいな<ruby>和紙<rt>わし</rt></ruby>で<ruby>折り鶴<rt>おりづる</rt></ruby>を<ruby>作<rt>つく</rt></ruby>りました。"
+      },
+      {
+        "form": "〜を<ruby>使<rt>つか</rt></ruby>って<ruby>作<rt>つく</rt></ruby>る",
+        "form_en": "make using ~",
+        "badge": "材料・道具全般",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>原料<rt>げんりょう</rt></ruby>か<ruby>材料<rt>ざいりょう</rt></ruby>かの<ruby>区別<rt>くべつ</rt></ruby>を<ruby>気<rt>き</rt></ruby>にせず、<ruby>使用<rt>しよう</rt></ruby>した<ruby>素材<rt>そざい</rt></ruby>や<ruby>道具<rt>どうぐ</rt></ruby>を<ruby>広<rt>ひろ</rt></ruby>く<ruby>説明<rt>せつめい</rt></ruby>したいときに<ruby>便利<rt>べんり</rt></ruby>に<ruby>使<rt>つか</rt></ruby>える。",
+        "nuance_en": "A flexible way to describe materials or tools used without worrying about the から vs. で boundary.",
+        "example": "<ruby>地元<rt>じもと</rt></ruby>の<ruby>野菜<rt>やさい</rt></ruby>を<ruby>使<rt>つか</rt></ruby>って<ruby>温<rt>あたた</rt></ruby>かいスープを<ruby>作<rt>つく</rt></ruby>りました。"
+      }
+    ]
+  },
+  "107": {
+    "formula": "い<ruby>形容詞<rt>けいようし</rt></ruby>（い<ruby>削除<rt>さくじょ</rt></ruby>）＋<strong>くする</strong>／ な<ruby>形容詞<rt>けいようし</rt></ruby>・<ruby>名詞<rt>めいし</rt></ruby> ＋<strong>にする</strong>",
+    "notes_ja": "い<ruby>形容詞<rt>けいようし</rt></ruby>は<ruby>語尾<rt>ごび</rt></ruby>の「い」を「く」に<ruby>変<rt>か</rt></ruby>えて「する」をつけ（「いい」は「よくする」）、な<ruby>形容詞<rt>けいようし</rt></ruby>と<ruby>名詞<rt>めいし</rt></ruby>は<ruby>語幹<rt>ごかん</rt></ruby>に「にする」をつけます。<ruby>人<rt>ひと</rt></ruby>の<ruby>意志<rt>いし</rt></ruby>で<ruby>対象<rt>たいしょう</rt></ruby>の<ruby>状態<rt>じょうたい</rt></ruby>を<ruby>変<rt>か</rt></ruby>える<ruby>他動詞<rt>たどうし</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>表現<rt>ひょうげん</rt></ruby>なので、<ruby>変化<rt>へんか</rt></ruby>させる<ruby>対象<rt>たいしょう</rt></ruby>には<ruby>必<rt>かなら</rt></ruby>ず<ruby>助詞<rt>じょし</rt></ruby>「を」を<ruby>用<rt>もち</rt></ruby>い、「［<ruby>対象<rt>たいしょう</rt></ruby>］を〜くする／にする」の<ruby>形<rt>かたち</rt></ruby>で<ruby>使<rt>つか</rt></ruby>います。",
+    "notes_en": "For i-adjectives, change the final 'i' to 'ku' and add 'suru' ('ii' becomes 'yoku suru'). For na-adjectives and nouns, attach 'ni suru' to the stem. Because this expresses an intentional, transitive change, mark the target object with the particle 'o' ([object] o ~ku/ni suru).",
+    "nuance_ja": "<ruby>話し手<rt>はなして</rt></ruby>や<ruby>動作<rt>どうさ</rt></ruby><ruby>主<rt>ぬし</rt></ruby>が「<ruby>自分<rt>じぶん</rt></ruby>の<ruby>意志<rt>いし</rt></ruby>・<ruby>行動<rt>こうどう</rt></ruby>によって、<ruby>人<rt>ひと</rt></ruby>や<ruby>物<rt>もの</rt></ruby>の<ruby>状態<rt>じょうたい</rt></ruby>を<ruby>別<rt>べつ</rt></ruby>の<ruby>状態<rt>じょうたい</rt></ruby>へ<ruby>意図<rt>いと</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>変<rt>か</rt></ruby>える」ことを<ruby>表<rt>あらわ</rt></ruby>す<ruby>重要<rt>じゅうよう</rt></ruby>な<ruby>基本<rt>きほん</rt></ruby><ruby>文型<rt>ぶんけい</rt></ruby>です。「テレビの<ruby>音<rt>おと</rt></ruby>を<ruby>小<rt>ちい</rt></ruby>さくする」「<ruby>部屋<rt>へや</rt></ruby>をきれいにする」「<ruby>料理<rt>りょうり</rt></ruby>の<ruby>塩<rt>しお</rt></ruby>を<ruby>半分<rt>はんぶん</rt></ruby>にする」のように、<ruby>操作<rt>そうさ</rt></ruby>・<ruby>工夫<rt>くふう</rt></ruby>・<ruby>掃除<rt>そうじ</rt></ruby>・<ruby>調整<rt>ちょうせい</rt></ruby>など、<ruby>日常<rt>にちじょう</rt></ruby>から<ruby>職場<rt>しょくば</rt></ruby>まであらゆる<ruby>場面<rt>ばめん</rt></ruby>で<ruby>活躍<rt>かつやく</rt></ruby>します。<ruby>自然<rt>しぜん</rt></ruby><ruby>発生<rt>はっせい</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>変化<rt>へんか</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す「〜くなる／〜になる（<ruby>自動詞<rt>じどうし</rt></ruby><ruby>的<rt>てき</rt></ruby>）」と<ruby>対<rt>たい</rt></ruby>になっており、「<ruby>誰<rt>だれ</rt></ruby>かの<ruby>働<rt>はたら</rt></ruby>きかけがあるかどうか」が<ruby>最大<rt>さいだい</rt></ruby>のポイントです。また「コーヒーにする」のような<ruby>選択<rt>せんたく</rt></ruby>・<ruby>決定<rt>けってい</rt></ruby>の「〜にする」とは<ruby>区別<rt>くべつ</rt></ruby>し、<ruby>状態<rt>じょうたい</rt></ruby><ruby>変化<rt>へんか</rt></ruby>のときは<ruby>対象<rt>たいしょう</rt></ruby>「を」を<ruby>伴<rt>ともな</rt></ruby>う<ruby>点<rt>てん</rt></ruby>を<ruby>意識<rt>いしき</rt></ruby>すると<ruby>理解<rt>りかい</rt></ruby>が<ruby>深<rt>ふか</rt></ruby>まります。",
+    "nuance_en": "This core pattern expresses that a person deliberately changes the state of something through intentional action—such as lowering the TV volume, tidying a room, or cutting salt in half. It is used constantly in daily life and workplace settings for adjustments, improvements, and preparations. It pairs directly with the spontaneous-change pattern '~ku naru / ~ni naru': the decisive difference is whether human agency is causing the change. Remember to distinguish this transitive state-change pattern (taking 'o') from the choice/decision usage of '~ni suru' (e.g., 'I'll have coffee').",
+    "trap_ja": "<ruby>学習<rt>がくしゅう</rt></ruby><ruby>者<rt>しゃ</rt></ruby>が<ruby>最<rt>もっと</rt></ruby>も<ruby>間違<rt>まちが</rt></ruby>いやすいのは、<ruby>自動詞<rt>じどうし</rt></ruby>の「〜くなる／〜になる」と<ruby>混同<rt>こんどう</rt></ruby>して<ruby>助詞<rt>じょし</rt></ruby>「が」を<ruby>使<rt>つか</rt></ruby>ってしまう<ruby>誤用<rt>ごよう</rt></ruby>（<ruby>例<rt>れい</rt></ruby>：<ruby>部屋<rt>へや</rt></ruby>がきれいにする）です。また、「きれい」「<ruby>有名<rt>ゆうめい</rt></ruby>」など「い」で<ruby>終<rt>お</rt></ruby>わるな<ruby>形容詞<rt>けいようし</rt></ruby>をい<ruby>形容詞<rt>けいようし</rt></ruby>と<ruby>勘違<rt>かんちが</rt></ruby>いして「きれくする」と<ruby>活用<rt>かつよう</rt></ruby>するミスも<ruby>頻発<rt>ひんぱつ</rt></ruby>します。さらに、<ruby>天気<rt>てんき</rt></ruby>や<ruby>季節<rt>きせつ</rt></ruby>など<ruby>人間<rt>にんげん</rt></ruby>が<ruby>操作<rt>そうさ</rt></ruby>できない<ruby>自然<rt>しぜん</rt></ruby><ruby>現象<rt>げんしょう</rt></ruby>に「くする」を<ruby>使<rt>つか</rt></ruby>うこともできません。",
+    "trap_en": "The most frequent mistake is using the particle 'ga' (confused with intransitive '~ku/ni naru') instead of 'o' (e.g., 'heya ga kirei ni suru'). Learners also frequently misconjugate na-adjectives ending in 'i' such as 'kirei' as 'kireku suru'. Finally, avoid using '~ku/ni suru' for uncontrollable natural phenomena like weather or seasons.",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「きれい」はな<ruby>形容詞<rt>けいようし</rt></ruby>なので「きれいにする」とし、<ruby>対象<rt>たいしょう</rt></ruby>には「を」を<ruby>使<rt>つか</rt></ruby>います。",
+        "reason_en": "'Kirei' is a na-adjective (requires 'ni suru'), and the target object must take 'o'.",
+        "sentence": "<ruby>部屋<rt>へや</rt></ruby>がきれくしました。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "<ruby>天気<rt>てんき</rt></ruby>は<ruby>人<rt>ひと</rt></ruby>の<ruby>意志<rt>いし</rt></ruby>で<ruby>変<rt>か</rt></ruby>えられないため、<ruby>自然<rt>しぜん</rt></ruby><ruby>変化<rt>へんか</rt></ruby>の「<ruby>暖<rt>あたた</rt></ruby>かくなります」を<ruby>使<rt>つか</rt></ruby>います。",
+        "reason_en": "Weather cannot be changed intentionally; use the natural change form 'atatakaku narimasu'.",
+        "sentence": "<ruby>明日<rt>あした</rt></ruby>は<ruby>天気<rt>てんき</rt></ruby>が<ruby>暖<rt>あたた</rt></ruby>かくします。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "<ruby>人<rt>ひと</rt></ruby>の<ruby>意志<rt>いし</rt></ruby>で<ruby>部屋<rt>へや</rt></ruby>の<ruby>状態<rt>じょうたい</rt></ruby>を<ruby>変<rt>か</rt></ruby>えるため、「<ruby>部屋<rt>へや</rt></ruby>を＋きれいにしました」が<ruby>自然<rt>しぜん</rt></ruby>です。",
+        "reason_en": "Intentional tidying takes 'o' with 'kirei ni shimashita' cleanly.",
+        "sentence": "お<ruby>客<rt>きゃく</rt></ruby>さんが<ruby>来<rt>く</rt></ruby>る<ruby>前<rt>まえ</rt></ruby>に、<ruby>部屋<rt>へや</rt></ruby>をきれいにしました。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "〜くなる／〜になる",
+        "form_en": "become ~ (spontaneous change)",
+        "badge": "自然変化・自動詞",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>人<rt>ひと</rt></ruby>の<ruby>意図<rt>いと</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>操作<rt>そうさ</rt></ruby>ではなく、<ruby>時間<rt>じかん</rt></ruby>や<ruby>環境<rt>かんきょう</rt></ruby>によって<ruby>自然<rt>しぜん</rt></ruby>に<ruby>状態<rt>じょうたい</rt></ruby>が<ruby>変<rt>か</rt></ruby>わることを<ruby>表<rt>あらわ</rt></ruby>します。<ruby>対象<rt>たいしょう</rt></ruby>は「が」で<ruby>表<rt>あらわ</rt></ruby>します。",
+        "nuance_en": "Describes a natural or spontaneous change in state without focusing on human agency; takes the particle 'ga'.",
+        "example": "<ruby>春<rt>はる</rt></ruby>になって、<ruby>毎日<rt>まいにち</rt></ruby><ruby>少<rt>すこ</rt></ruby>しずつ<ruby>暖<rt>あたた</rt></ruby>かくなりました。"
+      },
+      {
+        "form": "〜にする（<ruby>選択<rt>せんたく</rt></ruby>・<ruby>決定<rt>けってい</rt></ruby>）",
+        "form_en": "decide on ~ / choose ~",
+        "badge": "選択・注文",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>複数<rt>ふくすう</rt></ruby>の<ruby>候補<rt>こうほ</rt></ruby>から<ruby>一<rt>ひと</rt></ruby>つを<ruby>選<rt>えら</rt></ruby>ぶ・<ruby>決<rt>き</rt></ruby>める<ruby>表現<rt>ひょうげん</rt></ruby>です。<ruby>状態<rt>じょうたい</rt></ruby>を<ruby>変<rt>か</rt></ruby>えるのではなく、メニューや<ruby>予定<rt>よてい</rt></ruby>の<ruby>決定<rt>けってい</rt></ruby>に<ruby>使<rt>つか</rt></ruby>います。",
+        "nuance_en": "Expresses picking or deciding on one option out of several, such as ordering food or choosing a date.",
+        "example": "ななほカフェでは、いつも<ruby>温<rt>あたた</rt></ruby>かい<ruby>紅茶<rt>こうちゃ</rt></ruby>にします。"
+      },
+      {
+        "form": "〜ようにする",
+        "form_en": "try to / make an effort to ~",
+        "badge": "習慣・努力",
+        "badge_type": "good",
+        "nuance_ja": "<ruby>動詞<rt>どうし</rt></ruby>に<ruby>接続<rt>せつぞく</rt></ruby>し、<ruby>自分<rt>じぶん</rt></ruby>の<ruby>行動<rt>こうどう</rt></ruby>や<ruby>習慣<rt>しゅうかん</rt></ruby>を<ruby>意識<rt>いしき</rt></ruby><ruby>的<rt>てき</rt></ruby>にコントロールしようと<ruby>努力<rt>どりょく</rt></ruby>することを<ruby>表<rt>あらわ</rt></ruby>します。",
+        "nuance_en": "Attaches to verbs to express making a conscious effort to adopt or maintain a habit or behavior.",
+        "example": "<ruby>健康<rt>けんこう</rt></ruby>のために、<ruby>毎朝<rt>まいあさ</rt></ruby><ruby>三<rt>さん</rt></ruby><ruby>十<rt>じゅう</rt></ruby><ruby>分<rt>ふん</rt></ruby><ruby>歩<rt>ある</rt></ruby>くようにしています。"
+      }
+    ]
+  },
+  "108": {
+    "formula": "い<ruby>形容詞<rt>けいようし</rt></ruby>（い<ruby>削除<rt>さくじょ</rt></ruby>）＋<strong>さ</strong>／ な<ruby>形容詞<rt>けいようし</rt></ruby>（<ruby>語幹<rt>ごかん</rt></ruby>）＋<strong>さ</strong>",
+    "notes_ja": "い<ruby>形容詞<rt>けいようし</rt></ruby>は<ruby>末尾<rt>まつび</rt></ruby>の「い」を<ruby>省<rt>はぶ</rt></ruby>き、な<ruby>形容詞<rt>けいようし</rt></ruby>は「な」を<ruby>省<rt>はぶ</rt></ruby>いた<ruby>語幹<rt>ごかん</rt></ruby>に「さ」をつけて<ruby>名詞<rt>めいし</rt></ruby>を<ruby>作<rt>つく</rt></ruby>ります。<ruby>不規則<rt>ふきそく</rt></ruby><ruby>変化<rt>へんか</rt></ruby>として「いい」は「よさ」、「ない」は「なさ」になる<ruby>点<rt>てん</rt></ruby>が<ruby>重要<rt>じゅうよう</rt></ruby>です。<ruby>作<rt>つく</rt></ruby>られた<ruby>語<rt>かたり</rt></ruby>は<ruby>普通<rt>ふつう</rt></ruby>の<ruby>名詞<rt>めいし</rt></ruby>と<ruby>同<rt>おな</rt></ruby>じように「〜が／を／の」などの<ruby>助詞<rt>じょし</rt></ruby>を<ruby>伴<rt>ともな</rt></ruby>って<ruby>文<rt>ぶん</rt></ruby>の<ruby>主語<rt>しゅご</rt></ruby>や<ruby>目的<rt>もくてき</rt></ruby><ruby>語<rt>ご</rt></ruby>になります。",
+    "notes_en": "Drop the final 'i' from i-adjectives or 'na' from na-adjectives and attach 'sa' to form an abstract noun. Watch out for irregular forms: 'ii' becomes 'yosa' and 'nai' becomes 'nasa'. The resulting noun behaves like any standard noun and takes particles such as 'ga', 'o', or 'no'.",
+    "nuance_ja": "<ruby>形容詞<rt>けいようし</rt></ruby>が<ruby>表<rt>あらわ</rt></ruby>す<ruby>性質<rt>せいしつ</rt></ruby>や<ruby>状態<rt>じょうたい</rt></ruby>の「<ruby>度合<rt>どあ</rt></ruby>い・<ruby>程度<rt>ていど</rt></ruby>・<ruby>抽象<rt>ちゅうしょう</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>概念<rt>がいねん</rt></ruby>」を<ruby>客観<rt>きゃっかん</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>名詞<rt>めいし</rt></ruby>に<ruby>変<rt>か</rt></ruby>える<ruby>接尾<rt>せつび</rt></ruby><ruby>辞<rt>じ</rt></ruby>です。<ruby>大<rt>おお</rt></ruby>きく<ruby>二<rt>ふた</rt></ruby>つの<ruby>働<rt>はたら</rt></ruby>きがあり、<ruby>第<rt>だい</rt></ruby><ruby>一<rt>いち</rt></ruby>に「<ruby>高<rt>たか</rt></ruby>さ・<ruby>長<rt>なが</rt></ruby>さ・<ruby>重<rt>おも</rt></ruby>さ・<ruby>広<rt>ひろ</rt></ruby>さ・<ruby>速<rt>はや</rt></ruby>さ」のように<ruby>数値<rt>すうち</rt></ruby>や<ruby>尺度<rt>しゃくど</rt></ruby>で<ruby>測<rt>はか</rt></ruby>れる<ruby>客観<rt>きゃっかん</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>程度<rt>ていど</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>します（「この<ruby>山<rt>やま</rt></ruby>の<ruby>高<rt>たか</rt></ruby>さは<ruby>二<rt>に</rt></ruby><ruby>千<rt>せん</rt></ruby>メートルです」）。<ruby>第<rt>だい</rt></ruby><ruby>二<rt>に</rt></ruby>に「<ruby>大切<rt>たいせつ</rt></ruby>さ・<ruby>便利<rt>べんり</rt></ruby>さ・<ruby>静<rt>しず</rt></ruby>かさ・<ruby>楽<rt>たの</rt></ruby>しさ」のように、ある<ruby>物事<rt>ものごと</rt></ruby>が<ruby>持<rt>も</rt></ruby>つ<ruby>価値<rt>かち</rt></ruby>や<ruby>特徴<rt>とくちょう</rt></ruby>をひとまとまりの<ruby>概念<rt>がいねん</rt></ruby>として<ruby>捉<rt>とら</rt></ruby>えます（「<ruby>家族<rt>かぞく</rt></ruby>の<ruby>大切<rt>たいせつ</rt></ruby>さを<ruby>感<rt>かん</rt></ruby>じる」）。<ruby>感覚<rt>かんかく</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>奥深<rt>おくふか</rt></ruby>さを<ruby>表<rt>あらわ</rt></ruby>す「〜み」よりも<ruby>適用<rt>てきよう</rt></ruby><ruby>範囲<rt>はんい</rt></ruby>が<ruby>非常<rt>ひじょう</rt></ruby>に<ruby>広<rt>ひろ</rt></ruby>く、ほとんどの<ruby>形容詞<rt>けいようし</rt></ruby>に<ruby>生産<rt>せいさん</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>使<rt>つか</rt></ruby>えるため、<ruby>会話<rt>かいわ</rt></ruby>でも<ruby>文章<rt>ぶんしょう</rt></ruby>でも<ruby>表現<rt>ひょうげん</rt></ruby>の<ruby>幅<rt>はば</rt></ruby>を<ruby>広<rt>ひろ</rt></ruby>げてくれます。",
+    "nuance_en": "The suffix 'sa' turns an adjective into an abstract noun expressing an objective degree or quality. It has two main functions: first, measurable scale or quantity such as height (takasa), weight (omosa), length (nagasa), or size (hirosa); second, conceptual qualities such as importance (taisetsusa), convenience (benrisa), or quietness (shizukasa). Unlike '~mi', which conveys sensory or emotional depth and only attaches to a limited set of words, '~sa' is highly productive and applies objectively across almost all i- and na-adjectives.",
+    "trap_ja": "<ruby>最<rt>もっと</rt></ruby>も<ruby>多<rt>おお</rt></ruby>いミスは、い<ruby>形容詞<rt>けいようし</rt></ruby>の「い」やな<ruby>形容詞<rt>けいようし</rt></ruby>の「な」を<ruby>残<rt>のこ</rt></ruby>したまま「<ruby>重<rt>おも</rt></ruby>いさ」「<ruby>大切<rt>たいせつ</rt></ruby>なさ」としてしまう<ruby>接続<rt>せつぞく</rt></ruby>エラーです。また、「いい」を「いいさ」「いさ」と<ruby>誤<rt>あやま</rt></ruby>る<ruby>例<rt>れい</rt></ruby>も<ruby>目立<rt>めだ</rt></ruby>ちます（<ruby>正<rt>まさ</rt></ruby>しくは「よさ」）。さらに、「さ」は<ruby>動詞<rt>どうし</rt></ruby>にはつかないため「<ruby>食<rt>た</rt></ruby>べるさ」とは<ruby>言<rt>い</rt></ruby>えず、<ruby>数値<rt>すうち</rt></ruby><ruby>化<rt>か</rt></ruby>できる<ruby>客観<rt>きゃっかん</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>尺度<rt>しゃくど</rt></ruby>では「<ruby>高<rt>たか</rt></ruby>み」「<ruby>重<rt>おも</rt></ruby>み」ではなく<ruby>必<rt>かなら</rt></ruby>ず「<ruby>高<rt>たか</rt></ruby>さ」「<ruby>重<rt>おも</rt></ruby>さ」を<ruby>選<rt>えら</rt></ruby>びます。",
+    "trap_en": "The top learner mistake is keeping 'i' or 'na' before 'sa' (e.g., 'omoisa' or 'taisetsunasa'). Another common trap is writing 'iisa' instead of the irregular 'yosa' for 'ii'. Also remember that 'sa' never attaches to verbs, and objective measurements always require 'sa' (e.g., 'takasa', 'omosa'), never '~mi'.",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "い<ruby>形容詞<rt>けいようし</rt></ruby>の<ruby>語尾<rt>ごび</rt></ruby>「い」を<ruby>必<rt>かなら</rt></ruby>ず<ruby>取<rt>と</rt></ruby>ってから「さ」をつけます。",
+        "reason_en": "You must drop the final 'i' of an i-adjective before attaching 'sa'.",
+        "sentence": "この<ruby>箱<rt>はこ</rt></ruby>の<ruby>重<rt>おも</rt></ruby>いさを<ruby>量<rt>はか</rt></ruby>ってください。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "な<ruby>形容詞<rt>けいようし</rt></ruby>は「な」をつけず、<ruby>語幹<rt>ごかん</rt></ruby>の「<ruby>大切<rt>たいせつ</rt></ruby>」に<ruby>直接<rt>ちょくせつ</rt></ruby>「さ」をつけます。",
+        "reason_en": "Drop 'na' from na-adjectives and attach 'sa' directly to the stem.",
+        "sentence": "<ruby>毎日<rt>まいにち</rt></ruby>、<ruby>家族<rt>かぞく</rt></ruby>の<ruby>大<rt>だい</rt></ruby><ruby>切<rt>せつ</rt></ruby>なさを<ruby>感<rt>かん</rt></ruby>じます。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "「<ruby>広<rt>ひろ</rt></ruby>い→<ruby>広<rt>ひろ</rt></ruby>さ」「<ruby>近<rt>ちか</rt></ruby>い→<ruby>近<rt>ちか</rt></ruby>さ」と<ruby>正<rt>まさ</rt></ruby>しく<ruby>語幹<rt>ごかん</rt></ruby>に「さ」をつけた<ruby>自然<rt>しぜん</rt></ruby>な<ruby>名詞<rt>めいし</rt></ruby><ruby>化<rt>か</rt></ruby>です。",
+        "reason_en": "'Hiroi' -> 'hirosa' and 'chikai' -> 'chikasa' accurately nominalize measurable qualities.",
+        "sentence": "<ruby>引っ越<rt>ひっこ</rt></ruby>しをする<ruby>前<rt>まえ</rt></ruby>に、<ruby>部屋<rt>へや</rt></ruby>の<ruby>広<rt>ひろ</rt></ruby>さと<ruby>駅<rt>えき</rt></ruby>からの<ruby>近<rt>ちか</rt></ruby>さを<ruby>調<rt>しら</rt></ruby>べました。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "〜み",
+        "form_en": "-ness (sensory/emotional depth)",
+        "badge": "感覚・味わい",
+        "badge_type": "neutral",
+        "nuance_ja": "「<ruby>甘<rt>あま</rt></ruby>み・<ruby>温<rt>あたた</rt></ruby>かみ・<ruby>深<rt>ふか</rt></ruby>み・<ruby>重<rt>おも</rt></ruby>み」など、<ruby>感覚<rt>かんかく</rt></ruby><ruby>的<rt>てき</rt></ruby>・<ruby>情緒<rt>じょうちょ</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>味<rt>あじ</rt></ruby>わいや<ruby>印象<rt>いんしょう</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>します。<ruby>数値<rt>すうち</rt></ruby><ruby>測定<rt>そくてい</rt></ruby>には<ruby>使<rt>つか</rt></ruby>えません。",
+        "nuance_en": "Conveys sensory or emotional richness (sweetness, warmth, depth); cannot be used for objective measurement.",
+        "example": "このスープは<ruby>野菜<rt>やさい</rt></ruby>の<ruby>甘<rt>あま</rt></ruby>みがあって、とてもおいしいです。"
+      },
+      {
+        "form": "〜こと",
+        "form_en": "nominalizer for verbs/clauses",
+        "badge": "動詞・文の名詞化",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>動詞<rt>どうし</rt></ruby>や<ruby>文<rt>ぶん</rt></ruby><ruby>全体<rt>ぜんたい</rt></ruby>を<ruby>名詞<rt>めいし</rt></ruby><ruby>化<rt>か</rt></ruby>するときに<ruby>使<rt>つか</rt></ruby>います。「〜さ」が<ruby>形容詞<rt>けいようし</rt></ruby><ruby>専用<rt>せんよう</rt></ruby>なのに<ruby>対<rt>たい</rt></ruby>し、<ruby>行動<rt>こうどう</rt></ruby>や<ruby>事実<rt>じじつ</rt></ruby>の<ruby>名詞<rt>めいし</rt></ruby><ruby>化<rt>か</rt></ruby>を<ruby>担<rt>にな</rt></ruby>います。",
+        "nuance_en": "Nominalizes verbs and full clauses (actions or facts), whereas '~sa' specifically nominalizes adjectives.",
+        "example": "<ruby>毎日<rt>まいにち</rt></ruby><ruby>少<rt>すこ</rt></ruby>しでも<ruby>日本語<rt>にほんご</rt></ruby>を<ruby>話<rt>はな</rt></ruby>すことが<ruby>大切<rt>たいせつ</rt></ruby>です。"
+      },
+      {
+        "form": "〜<ruby>度<rt>ど</rt></ruby>（ど）",
+        "form_en": "degree / rate / level",
+        "badge": "数値・割合",
+        "badge_type": "neutral",
+        "nuance_ja": "「<ruby>満足<rt>まんぞく</rt></ruby><ruby>度<rt>ど</rt></ruby>・<ruby>重要<rt>じゅうよう</rt></ruby><ruby>度<rt>ど</rt></ruby>・<ruby>危険<rt>きけん</rt></ruby><ruby>度<rt>ど</rt></ruby>」など<ruby>主<rt>おも</rt></ruby>に<ruby>漢語<rt>かんご</rt></ruby>につき、<ruby>段階<rt>だんかい</rt></ruby>やパーセンテージで<ruby>評価<rt>ひょうか</rt></ruby>する<ruby>度合<rt>どあ</rt></ruby>いを<ruby>表<rt>あらわ</rt></ruby>します。",
+        "nuance_en": "Attaches mainly to Sino-Japanese nouns (e.g., satisfaction level, importance rate) for graded evaluation.",
+        "example": "アンケートで、<ruby>講座<rt>こうざ</rt></ruby>の<ruby>満足<rt>まんぞく</rt></ruby><ruby>度<rt>ど</rt></ruby>を<ruby>調<rt>しら</rt></ruby>べました。"
+      }
+    ]
+  },
+  "109": {
+    "formula": "<ruby>感情<rt>かんじょう</rt></ruby>・<ruby>感覚<rt>かんかく</rt></ruby>のい<ruby>形容詞<rt>けいようし</rt></ruby>（い<ruby>削除<rt>さくじょ</rt></ruby>）・な<ruby>形容詞<rt>けいようし</rt></ruby>（<ruby>語幹<rt>ごかん</rt></ruby>）＋<strong>がり</strong>（<ruby>屋<rt>や</rt></ruby>）",
+    "notes_ja": "「<ruby>寒<rt>さむ</rt></ruby>い・<ruby>暑<rt>あつ</rt></ruby>い・<ruby>怖<rt>こわ</rt></ruby>い・<ruby>恥<rt>は</rt></ruby>ずかしい・<ruby>寂<rt>さび</rt></ruby>しい・<ruby>痛<rt>いた</rt></ruby>い・<ruby>面倒<rt>めんどう</rt></ruby>くさい」など、<ruby>感覚<rt>かんかく</rt></ruby>や<ruby>感情<rt>かんじょう</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す<ruby>限<rt>かぎ</rt></ruby>られた<ruby>形容詞<rt>けいようし</rt></ruby>の<ruby>語幹<rt>ごかん</rt></ruby>に「がり」をつけて<ruby>名詞<rt>めいし</rt></ruby><ruby>化<rt>か</rt></ruby>します。「〜がり<ruby>屋<rt>や</rt></ruby>（<ruby>恥<rt>は</rt></ruby>ずかしがり<ruby>屋<rt>や</rt></ruby>・<ruby>寂<rt>さび</rt></ruby>しがり<ruby>屋<rt>や</rt></ruby>）」の<ruby>形<rt>かたち</rt></ruby>でもよく<ruby>使<rt>つか</rt></ruby>われ、<ruby>後<rt>うし</rt></ruby>ろに<ruby>名詞<rt>めいし</rt></ruby>が<ruby>来<rt>く</rt></ruby>るときは「<ruby>寒<rt>さむ</rt></ruby>がりな<ruby>人<rt>ひと</rt></ruby>」「<ruby>寒<rt>かん</rt></ruby>がりの<ruby>人<rt>ひと</rt></ruby>」の<ruby>両方<rt>りょうほう</rt></ruby>が<ruby>自然<rt>しぜん</rt></ruby>です。",
+    "notes_en": "Attach 'gari' to the stem of specific adjectives of sensation or emotion (e.g., samui, atsui, kowai, hazukashii, sabishii) to form a noun describing that type of person. It also commonly appears as '~gariya' (e.g., hazukashigariya). Before a noun, both '~gari na hito' and '~gari no hito' are natural.",
+    "nuance_ja": "「<ruby>普通<rt>ふつう</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>よりもその<ruby>感覚<rt>かんかく</rt></ruby>や<ruby>感情<rt>かんじょう</rt></ruby>を<ruby>強<rt>つよ</rt></ruby>く・すぐ<ruby>感<rt>かん</rt></ruby>じやすい<ruby>性質<rt>せいしつ</rt></ruby>や<ruby>体質<rt>たいしつ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>」を<ruby>表<rt>あらわ</rt></ruby>す<ruby>名詞<rt>めいし</rt></ruby>を<ruby>作<rt>つく</rt></ruby>る<ruby>表現<rt>ひょうげん</rt></ruby>です。「<ruby>寒<rt>さむ</rt></ruby>がり（すぐ<ruby>寒<rt>さむ</rt></ruby>いと<ruby>感<rt>かん</rt></ruby>じる<ruby>人<rt>ひと</rt></ruby>）」「<ruby>怖<rt>こわ</rt></ruby>がり（すぐ<ruby>怖<rt>こわ</rt></ruby>がる<ruby>人<rt>ひと</rt></ruby>）」「<ruby>恥<rt>は</rt></ruby>ずかしがり<ruby>屋<rt>や</rt></ruby>（すぐ<ruby>照<rt>て</rt></ruby>れる<ruby>人<rt>ひと</rt></ruby>）」のように、その<ruby>人<rt>ひと</rt></ruby>の<ruby>恒常<rt>こうじょう</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>性格<rt>せいかく</rt></ruby>や<ruby>体質<rt>たいしつ</rt></ruby>を<ruby>親<rt>した</rt></ruby>しみやすく<ruby>描写<rt>びょうしゃ</rt></ruby>します。<ruby>動詞<rt>どうし</rt></ruby>の「〜がる」が<ruby>第三者<rt>だいさんしゃ</rt></ruby>のその<ruby>場<rt>ば</rt></ruby>での<ruby>様子<rt>ようす</rt></ruby>（<ruby>一時<rt>いちじ</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>反応<rt>はんのう</rt></ruby>）を<ruby>表<rt>あらわ</rt></ruby>すのに<ruby>対<rt>たい</rt></ruby>し、<ruby>名詞<rt>めいし</rt></ruby>の「〜がり」は<ruby>普段<rt>ふだん</rt></ruby>からの<ruby>特徴<rt>とくちょう</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>すため、「<ruby>私<rt>わたし</rt></ruby>は<ruby>寒<rt>さむ</rt></ruby>がりです」「<ruby>私<rt>わたし</rt></ruby>は<ruby>怖<rt>こわ</rt></ruby>がりなんです」のように<ruby>話し手<rt>はなして</rt></ruby><ruby>自身<rt>じしん</rt></ruby>の<ruby>自己<rt>じこ</rt></ruby><ruby>紹介<rt>しょうかい</rt></ruby>や<ruby>日常<rt>にちじょう</rt></ruby><ruby>会話<rt>かいわ</rt></ruby>でもごく<ruby>自然<rt>しぜん</rt></ruby>に<ruby>使<rt>つか</rt></ruby>えるのが<ruby>大<rt>おお</rt></ruby>きな<ruby>特徴<rt>とくちょう</rt></ruby>です。",
+    "nuance_en": "This suffix forms a noun describing someone whose personality or physical constitution makes them easily feel a certain sensation or emotion compared to most people—such as 'samugari' (sensitive to cold), 'kowagari' (easily scared), or 'hazukashigariya' (shy person). While the verb '~garu' describes a third person's visible reaction at a given moment, the noun '~gari' describes a lasting trait, so it is completely natural to use it about yourself (e.g., 'Watashi wa samugari desu').",
+    "trap_ja": "<ruby>最<rt>もっと</rt></ruby>も<ruby>混同<rt>こんどう</rt></ruby>しやすいのは<ruby>動詞<rt>どうし</rt></ruby>「〜がる」との<ruby>使い分<rt>つかいわ</rt></ruby>けです。「<ruby>私<rt>わたし</rt></ruby>は<ruby>寒<rt>さむ</rt></ruby>がりです」は<ruby>正解<rt>せいかい</rt></ruby>ですが、「<ruby>私<rt>わたし</rt></ruby>は<ruby>今<rt>いま</rt></ruby><ruby>寒<rt>さむ</rt></ruby>がっています」は<ruby>一人称<rt>いちにんしょう</rt></ruby>に<ruby>動詞<rt>どうし</rt></ruby>「〜がる」を<ruby>使<rt>つか</rt></ruby>った<ruby>誤用<rt>ごよう</rt></ruby>になります。また、「<ruby>高<rt>たか</rt></ruby>い」「<ruby>大<rt>おお</rt></ruby>きい」「<ruby>静<rt>しず</rt></ruby>か」など<ruby>感情<rt>かんじょう</rt></ruby>・<ruby>感覚<rt>かんかく</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>さない<ruby>形容詞<rt>けいようし</rt></ruby>には<ruby>接続<rt>せつぞく</rt></ruby>できません。さらに、い<ruby>形容詞<rt>けいようし</rt></ruby>の「い」を<ruby>残<rt>のこ</rt></ruby>して「<ruby>寒<rt>さむ</rt></ruby>いがり」「<ruby>怖<rt>こわ</rt></ruby>いがり」とするミスにも<ruby>注意<rt>ちゅうい</rt></ruby>しましょう。",
+    "trap_en": "Learners often confuse the noun '~gari' with the verb '~garu': 'Watashi wa samugari desu' is correct, whereas 'Watashi wa ima samugatte imasu' is incorrect because the verb '~garu' is restricted to third-person observation. Also, never attach 'gari' to non-feeling adjectives (like 'takai' or 'shizuka'), and never leave the final 'i' attached (e.g., 'samuigari').",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "い<ruby>形容詞<rt>けいようし</rt></ruby>「<ruby>怖<rt>こわ</rt></ruby>い」の<ruby>語尾<rt>ごび</rt></ruby>「い」を<ruby>取<rt>と</rt></ruby>って「<ruby>怖<rt>こわ</rt></ruby>がり」にする<ruby>必要<rt>ひつよう</rt></ruby>があります。",
+        "reason_en": "Drop the final 'i' from 'kowai' to form 'kowagari'.",
+        "sentence": "<ruby>姉<rt>あね</rt></ruby>は<ruby>暗<rt>くら</rt></ruby>くて<ruby>狭<rt>せま</rt></ruby>い<ruby>場所<rt>ばしょ</rt></ruby>が<ruby>怖<rt>こわ</rt></ruby>いがりです。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "<ruby>動詞<rt>どうし</rt></ruby>「〜がる」は<ruby>第三者<rt>だいさんしゃ</rt></ruby><ruby>用<rt>よう</rt></ruby>なので、<ruby>自分<rt>じぶん</rt></ruby>のことには「<ruby>寒<rt>さむ</rt></ruby>がりです」または「<ruby>寒<rt>さむ</rt></ruby>いです」を<ruby>使<rt>つか</rt></ruby>います。",
+        "reason_en": "The verb '~garu' is for third parties; use 'samugari desu' (trait) or 'samui desu' (now) for yourself.",
+        "sentence": "<ruby>私<rt>わたし</rt></ruby>は<ruby>今<rt>いま</rt></ruby>とても<ruby>寒<rt>さむ</rt></ruby>がっています。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "<ruby>自分<rt>じぶん</rt></ruby>の<ruby>体質<rt>たいしつ</rt></ruby>・<ruby>性質<rt>せいしつ</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す<ruby>名詞<rt>めいし</rt></ruby>「<ruby>寒<rt>さむ</rt></ruby>がり」なら、<ruby>一人称<rt>いちにんしょう</rt></ruby>「<ruby>私<rt>わたし</rt></ruby>」にも<ruby>自然<rt>しぜん</rt></ruby>に<ruby>使<rt>つか</rt></ruby>えます。",
+        "reason_en": "As a noun denoting a personal trait, 'samugari' works naturally with the first-person subject 'watashi'.",
+        "sentence": "<ruby>私<rt>わたし</rt></ruby>はとても<ruby>寒<rt>さむ</rt></ruby>がりなので、<ruby>十一月<rt>じゅういちがつ</rt></ruby>から<ruby>厚<rt>あつ</rt></ruby>いコートを<ruby>着<rt>き</rt></ruby>ます。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "〜がる",
+        "form_en": "show signs of feeling ~ (verb)",
+        "badge": "第三者・一時的",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>動詞<rt>どうし</rt></ruby>として、<ruby>第三者<rt>だいさんしゃ</rt></ruby>が<ruby>今<rt>いま</rt></ruby>その<ruby>感情<rt>かんじょう</rt></ruby>・<ruby>感覚<rt>かんかく</rt></ruby>を<ruby>抱<rt>だ</rt></ruby>いている<ruby>様子<rt>ようす</rt></ruby>を<ruby>外<rt>そと</rt></ruby>から<ruby>見<rt>み</rt></ruby>て<ruby>描写<rt>びょうしゃ</rt></ruby>します。<ruby>自分<rt>じぶん</rt></ruby>には<ruby>使<rt>つか</rt></ruby>えません。",
+        "nuance_en": "A verb describing visible signs that another person currently feels an emotion or sensation; not used for oneself.",
+        "example": "<ruby>子<rt>こ</rt></ruby>どもが<ruby>外<rt>そと</rt></ruby>で<ruby>遊<rt>あそ</rt></ruby>んで、<ruby>少<rt>すこ</rt></ruby>し<ruby>寒<rt>さむ</rt></ruby>がっています。"
+      },
+      {
+        "form": "〜やすい",
+        "form_en": "tend to / easy to ~",
+        "badge": "動詞接続・傾向",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>動詞<rt>どうし</rt></ruby>のます<ruby>形<rt>がた</rt></ruby>につき、<ruby>人<rt>ひと</rt></ruby>だけでなく<ruby>物事<rt>ものごと</rt></ruby><ruby>全般<rt>ぜんぱん</rt></ruby>について「〜する<ruby>傾向<rt>けいこう</rt></ruby>がある・〜しやすい」ことを<ruby>表<rt>あらわ</rt></ruby>します。",
+        "nuance_en": "Attaches to verb stems to describe general ease or tendency for both people and inanimate objects.",
+        "example": "この<ruby>季節<rt>きせつ</rt></ruby>は<ruby>気温<rt>きおん</rt></ruby>の<ruby>変化<rt>へんか</rt></ruby>が<ruby>大<rt>おお</rt></ruby>きいので、<ruby>風邪<rt>かぜ</rt></ruby>をひきやすいです。"
+      },
+      {
+        "form": "〜っぽい",
+        "form_en": "-ish / prone to ~",
+        "badge": "口語・印象",
+        "badge_type": "neutral",
+        "nuance_ja": "「<ruby>忘<rt>わす</rt></ruby>れっぽい・<ruby>飽<rt>あ</rt></ruby>きっぽい」のように<ruby>性質<rt>せいしつ</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>すこともありますが、ややマイナス<ruby>寄<rt>よ</rt></ruby>りの<ruby>口語<rt>こうご</rt></ruby><ruby>的<rt>てき</rt></ruby><ruby>印象<rt>いんしょう</rt></ruby>を<ruby>持<rt>も</rt></ruby>ちます。",
+        "nuance_en": "Can also describe traits (e.g., forgetful, easily bored), with a casual tone often leaning slightly negative.",
+        "example": "<ruby>私<rt>わたし</rt></ruby>は<ruby>少<rt>すこ</rt></ruby>し<ruby>忘<rt>わす</rt></ruby>れっぽいので、<ruby>大事<rt>だいじ</rt></ruby>な<ruby>予定<rt>よてい</rt></ruby>は<ruby>必<rt>かなら</rt></ruby>ず<ruby>手帳<rt>てちょう</rt></ruby>に<ruby>書<rt>か</rt></ruby>きます。"
+      }
+    ]
+  },
+  "110": {
+    "formula": "<ruby>名詞<rt>めいし</rt></ruby> ＋<strong>に<ruby>気<rt>き</rt></ruby>がつく</strong>／ <ruby>普通<rt>ふつう</rt></ruby><ruby>形<rt>けい</rt></ruby> ＋<strong>ことに<ruby>気<rt>き</rt></ruby>がつく</strong>（<strong>のに<ruby>気<rt>き</rt></ruby>がつく</strong>）",
+    "notes_ja": "「<ruby>気<rt>き</rt></ruby>がつく」は<ruby>自動詞<rt>じどうし</rt></ruby>の<ruby>慣用<rt>かんよう</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>なので、<ruby>気<rt>き</rt></ruby>づく<ruby>対象<rt>たいしょう</rt></ruby>は<ruby>必<rt>かなら</rt></ruby>ず<ruby>助詞<rt>じょし</rt></ruby>「に」で<ruby>示<rt>しめ</rt></ruby>します。<ruby>対象<rt>たいしょう</rt></ruby>が<ruby>名詞<rt>めいし</rt></ruby>なら「<ruby>忘れ物<rt>わすれもの</rt></ruby>に<ruby>気<rt>き</rt></ruby>がつく」、<ruby>文<rt>ぶん</rt></ruby>（<ruby>節<rt>ふし</rt></ruby>）なら「こと」や「の」で<ruby>名詞<rt>めいし</rt></ruby><ruby>化<rt>か</rt></ruby>して「<ruby>傘<rt>かさ</rt></ruby>を<ruby>忘<rt>わす</rt></ruby>れたことに<ruby>気<rt>き</rt></ruby>がつく」とします。また「よく<ruby>気<rt>き</rt></ruby>がつく<ruby>人<rt>ひと</rt></ruby>（<ruby>細<rt>こま</rt></ruby>かな<ruby>配慮<rt>はいりょ</rt></ruby>ができる<ruby>人<rt>ひと</rt></ruby>）」という<ruby>人柄<rt>ひとがら</rt></ruby><ruby>描写<rt>びょうしゃ</rt></ruby>でも<ruby>使<rt>つか</rt></ruby>われます。",
+    "notes_en": "Because 'ki ga tsuku' is an intransitive idiom, the thing noticed MUST be marked with the particle 'ni'. Use 'Noun + ni ki ga tsuku', or nominalize a clause with 'koto' or 'no' (plain form + koto/no ni ki ga tsuku). It can also describe an observant, considerate person ('yoku ki ga tsuku hito').",
+    "nuance_ja": "それまで<ruby>意識<rt>いしき</rt></ruby>していなかった<ruby>物事<rt>ものごと</rt></ruby>・<ruby>変化<rt>へんか</rt></ruby>・<ruby>間違<rt>まちが</rt></ruby>い・<ruby>事実<rt>じじつ</rt></ruby>に、ある<ruby>瞬間<rt>しゅんかん</rt></ruby>にハッと<ruby>注意<rt>ちゅうい</rt></ruby>が<ruby>向<rt>む</rt></ruby>いて<ruby>認識<rt>にんしき</rt></ruby>することを<ruby>表<rt>あらわ</rt></ruby>します。「<ruby>電車<rt>でんしゃ</rt></ruby>を<ruby>降<rt>お</rt></ruby>りてから<ruby>忘れ物<rt>わすれもの</rt></ruby>に<ruby>気<rt>き</rt></ruby>がついた」「<ruby>資料<rt>しりょう</rt></ruby>のミスに<ruby>気<rt>き</rt></ruby>がついた」のように、もともとそこに<ruby>存在<rt>そんざい</rt></ruby>していた<ruby>事実<rt>じじつ</rt></ruby>を<ruby>視覚<rt>しかく</rt></ruby>や<ruby>思考<rt>しこう</rt></ruby>で<ruby>捉<rt>とら</rt></ruby>えるニュアンスが<ruby>核心<rt>かくしん</rt></ruby>です。<ruby>類語<rt>るいご</rt></ruby>の「〜に<ruby>気<rt>き</rt></ruby>づく」と<ruby>意味<rt>いみ</rt></ruby>はほぼ<ruby>同<rt>おな</rt></ruby>じですが、「<ruby>気<rt>き</rt></ruby>がつく」のほうがやや<ruby>会話<rt>かいわ</rt></ruby><ruby>的<rt>てき</rt></ruby>で<ruby>柔<rt>やわ</rt></ruby>らかい<ruby>響<rt>ひび</rt></ruby>きがあり、また「あの<ruby>先輩<rt>せんぱい</rt></ruby>は<ruby>周<rt>まわ</rt></ruby>りの<ruby>変化<rt>へんか</rt></ruby>によく<ruby>気<rt>き</rt></ruby>がつく（<ruby>気配<rt>きくば</rt></ruby>りができる）」のように、<ruby>細<rt>こま</rt></ruby>やかな<ruby>観察<rt>かんさつ</rt></ruby><ruby>力<rt>りょく</rt></ruby>や<ruby>思<rt>おも</rt></ruby>いやりを<ruby>温<rt>あたた</rt></ruby>かく<ruby>褒<rt>ほ</rt></ruby>める<ruby>表現<rt>ひょうげん</rt></ruby>としてもよく<ruby>使<rt>つか</rt></ruby>われます。",
+    "nuance_en": "This expression conveys the moment your attention suddenly catches a fact, change, object, or mistake that was already present—such as realizing you left something behind after getting off the train, or spotting a typo in a handout. Its meaning is almost identical to '~ni kizuku', though 'ki ga tsuku' sounds slightly softer and more conversational. It also has a warm secondary usage praising someone's attentiveness and thoughtfulness ('yoku ki ga tsuku', noticing others' needs quickly).",
+    "trap_ja": "<ruby>英語<rt>えいご</rt></ruby>の notice X や realize X が<ruby>他動詞<rt>たどうし</rt></ruby>であるため、<ruby>対象<rt>たいしょう</rt></ruby>に<ruby>誤<rt>あやま</rt></ruby>って「を」をつけてしまうミス（<ruby>例<rt>れい</rt></ruby>：<ruby>間違<rt>まちが</rt></ruby>いを<ruby>気<rt>き</rt></ruby>がついた）が<ruby>非常<rt>ひじょう</rt></ruby>に<ruby>多<rt>おお</rt></ruby>く<ruby>見<rt>み</rt></ruby>られます。<ruby>必<rt>かなら</rt></ruby>ず<ruby>助詞<rt>じょし</rt></ruby>「に」を<ruby>使<rt>つか</rt></ruby>ってください。また、<ruby>動詞<rt>どうし</rt></ruby><ruby>文<rt>ぶん</rt></ruby>をつなぐときに<ruby>名詞<rt>めいし</rt></ruby><ruby>化<rt>か</rt></ruby>の「こと／の」を<ruby>落<rt>お</rt></ruby>として「<ruby>鍵<rt>かぎ</rt></ruby>がないに<ruby>気<rt>き</rt></ruby>がついた」とする<ruby>誤用<rt>ごよう</rt></ruby>や、「<ruby>気<rt>き</rt></ruby>をつける（be careful）」と<ruby>混同<rt>こんどう</rt></ruby>するミスも<ruby>要注意<rt>ようちゅうい</rt></ruby>です。",
+    "trap_en": "Because English 'notice' and 'realize' are transitive verbs, learners very commonly misuse 'o' (e.g., 'machigai o ki ga tsuita') instead of the mandatory 'ni'. Two other frequent traps are omitting the nominalizer 'koto/no' after a clause ('kagi ga nai ni ki ga tsuita') and confusing 'ki ga tsuku' (notice) with 'ki o tsukeru' (be careful).",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "<ruby>動詞<rt>どうし</rt></ruby>の<ruby>文<rt>ぶん</rt></ruby>には「こと／の」をつけ、<ruby>助詞<rt>じょし</rt></ruby>は「を」ではなく「に」を<ruby>使<rt>つか</rt></ruby>います。",
+        "reason_en": "A verb clause requires 'koto/no' and the particle must be 'ni', not 'o'.",
+        "sentence": "はるみの<ruby>駅<rt>えき</rt></ruby>に<ruby>着<rt>つ</rt></ruby>いてから、<ruby>傘<rt>かさ</rt></ruby>を<ruby>忘<rt>わす</rt></ruby>れたを<ruby>気<rt>き</rt></ruby>がつきました。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「<ruby>気<rt>き</rt></ruby>がつく」の<ruby>対象<rt>たいしょう</rt></ruby>は「を」ではなく、<ruby>必<rt>かなら</rt></ruby>ず「に」で<ruby>表<rt>あらわ</rt></ruby>します。",
+        "reason_en": "The target of 'ki ga tsuku' always takes 'ni', never 'o'.",
+        "sentence": "<ruby>資料<rt>しりょう</rt></ruby>の<ruby>間違<rt>まちが</rt></ruby>いをすぐ<ruby>気<rt>き</rt></ruby>がつきました。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "「<ruby>普通<rt>ふつう</rt></ruby><ruby>形<rt>けい</rt></ruby>＋ことに＋<ruby>気<rt>き</rt></ruby>がつきました」で、<ruby>気<rt>き</rt></ruby>づいた<ruby>内容<rt>ないよう</rt></ruby>を<ruby>正<rt>まさ</rt></ruby>しく<ruby>自然<rt>しぜん</rt></ruby>に<ruby>表<rt>あらわ</rt></ruby>せています。",
+        "reason_en": "Plain clause + 'koto ni ki ga tsukimashita' accurately expresses the realization.",
+        "sentence": "<ruby>電車<rt>でんしゃ</rt></ruby>を<ruby>降<rt>お</rt></ruby>りてから、スマートフォンをかばんに<ruby>入れ忘<rt>いれわす</rt></ruby>れたことに<ruby>気<rt>き</rt></ruby>がつきました。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "〜に<ruby>気<rt>き</rt></ruby>づく",
+        "form_en": "notice / realize ~",
+        "badge": "同義・簡潔",
+        "badge_type": "good",
+        "nuance_ja": "「〜に<ruby>気<rt>き</rt></ruby>がつく」とほぼ<ruby>同義<rt>どうぎ</rt></ruby>ですが、やや<ruby>簡潔<rt>かんけつ</rt></ruby>で<ruby>書き言葉<rt>かきことば</rt></ruby>・<ruby>話し言葉<rt>はなしことば</rt></ruby>のどちらでも<ruby>幅広<rt>はばひろ</rt></ruby>く<ruby>使<rt>つか</rt></ruby>われます。",
+        "nuance_en": "Virtually synonymous with '~ni ki ga tsuku', slightly more concise and widely used in both speech and writing.",
+        "example": "<ruby>外<rt>そと</rt></ruby>が<ruby>暗<rt>くら</rt></ruby>くなってきたことに<ruby>気<rt>き</rt></ruby>づいて、<ruby>急<rt>いそ</rt></ruby>いで<ruby>帰<rt>かえ</rt></ruby>りました。"
+      },
+      {
+        "form": "〜が<ruby>分<rt>わ</rt></ruby>かる",
+        "form_en": "understand / become clear",
+        "badge": "理解・判明",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>説明<rt>せつめい</rt></ruby>を<ruby>聞<rt>き</rt></ruby>いたり<ruby>考<rt>かんが</rt></ruby>えたりした<ruby>結果<rt>けっか</rt></ruby>として<ruby>内容<rt>ないよう</rt></ruby>を<ruby>理解<rt>りかい</rt></ruby>する・<ruby>事実<rt>じじつ</rt></ruby>が<ruby>判明<rt>はんめい</rt></ruby>することを<ruby>表<rt>あらわ</rt></ruby>し、<ruby>助詞<rt>じょし</rt></ruby>は「が」を<ruby>使<rt>つか</rt></ruby>います。",
+        "nuance_en": "Expresses understanding or finding out through explanation or thought; marks the object with 'ga'.",
+        "example": "<ruby>先生<rt>せんせい</rt></ruby>の<ruby>説明<rt>せつめい</rt></ruby>を<ruby>聞<rt>き</rt></ruby>いて、この<ruby>文法<rt>ぶんぽう</rt></ruby>の<ruby>使い方<rt>つかいかた</rt></ruby>が<ruby>分<rt>わ</rt></ruby>かりました。"
+      },
+      {
+        "form": "〜を<ruby>思い出<rt>おもいだ</rt></ruby>す",
+        "form_en": "recall / remember ~",
+        "badge": "記憶の想起",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>一度<rt>いちど</rt></ruby><ruby>忘<rt>わす</rt></ruby>れていた<ruby>過去<rt>かこ</rt></ruby>の<ruby>記憶<rt>きおく</rt></ruby>を<ruby>頭<rt>あたま</rt></ruby>の<ruby>中<rt>なか</rt></ruby>から<ruby>呼び起<rt>よびお</rt></ruby>こすことを<ruby>表<rt>あらわ</rt></ruby>し、<ruby>他動詞<rt>たどうし</rt></ruby>なので<ruby>助詞<rt>じょし</rt></ruby>「を」をとります。",
+        "nuance_en": "Means bringing a forgotten past memory back to mind; it is transitive and takes 'o'.",
+        "example": "<ruby>懐<rt>なつ</rt></ruby>かしい<ruby>曲<rt>きょく</rt></ruby>を<ruby>聞<rt>き</rt></ruby>いて、<ruby>高校<rt>こうこう</rt></ruby><ruby>時代<rt>じだい</rt></ruby>のことを<ruby>思い出<rt>おもいだ</rt></ruby>しました。"
+      }
+    ]
+  },
+  "111": {
+    "formula": "<ruby>名詞<rt>めいし</rt></ruby>（＋ <ruby>助詞<rt>じょし</rt></ruby>）＋<strong>でも</strong>（<ruby>助詞<rt>じょし</rt></ruby>「を・が」は<ruby>削除<rt>さくじょ</rt></ruby>、「に・へ・で・と」の<ruby>後<rt>うし</rt></ruby>ろにはつく）",
+    "notes_ja": "<ruby>名詞<rt>めいし</rt></ruby>に「でも」をつけて、<ruby>提案<rt>ていあん</rt></ruby>・<ruby>誘<rt>さそ</rt></ruby>い・<ruby>依頼<rt>いらい</rt></ruby><ruby>文<rt>ぶん</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で<ruby>代表<rt>だいひょう</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>一<rt>いち</rt></ruby><ruby>例<rt>れい</rt></ruby>を<ruby>柔<rt>やわ</rt></ruby>らかく<ruby>挙<rt>あ</rt></ruby>げます。<ruby>助詞<rt>じょし</rt></ruby>の<ruby>接続<rt>せつぞく</rt></ruby>ルールが<ruby>重要<rt>じゅうよう</rt></ruby>で、「を」「が」は<ruby>必<rt>かなら</rt></ruby>ず<ruby>消<rt>け</rt></ruby>して「お<ruby>茶<rt>ちゃ</rt></ruby>でも<ruby>飲<rt>の</rt></ruby>みませんか」とし、「へ・に・で・と」などは「<ruby>公園<rt>こうえん</rt></ruby>へでも」「カフェででも」のように<ruby>後<rt>うし</rt></ruby>ろに「でも」を<ruby>続<rt>つづ</rt></ruby>けます。",
+    "notes_en": "Attach 'demo' to a noun to offer a casual, representative example in suggestions, invitations, or requests. Watch the particle rule: 'o' and 'ga' MUST be dropped ('ocha demo', never 'ocha o demo'), while 'e', 'ni', 'de', and 'to' remain before 'demo' ('kouen e demo').",
+    "nuance_ja": "いくつかの<ruby>選択肢<rt>せんたくし</rt></ruby>の<ruby>中<rt>なか</rt></ruby>から<ruby>代表<rt>だいひょう</rt></ruby><ruby>的<rt>てき</rt></ruby>なものを<ruby>一<rt>ひと</rt></ruby>つだけ<ruby>軽<rt>かる</rt></ruby>く<ruby>挙<rt>あ</rt></ruby>げ、「（たとえば）〜か<ruby>何<rt>なん</rt></ruby>か、あるいは<ruby>別<rt>べつ</rt></ruby>の<ruby>物<rt>もの</rt></ruby>でもいいですよ」と<ruby>相手<rt>あいて</rt></ruby>に<ruby>負担<rt>ふたん</rt></ruby>をかけずに<ruby>誘<rt>さそ</rt></ruby>ったり<ruby>提案<rt>ていあん</rt></ruby>したりする、<ruby>日本語<rt>にほんご</rt></ruby>ならではの<ruby>思<rt>おも</rt></ruby>いやり<ruby>表現<rt>ひょうげん</rt></ruby>です。「お<ruby>茶<rt>ちゃ</rt></ruby>を<ruby>飲<rt>の</rt></ruby>みませんか」と<ruby>直接<rt>ちょくせつ</rt></ruby><ruby>誘<rt>さそ</rt></ruby>うよりも、「お<ruby>茶<rt>ちゃ</rt></ruby>でも<ruby>飲<rt>の</rt></ruby>みませんか」と<ruby>言<rt>い</rt></ruby>うことで「お<ruby>茶<rt>ちゃ</rt></ruby>じゃなくてもコーヒーでも、お<ruby>時間<rt>じかん</rt></ruby>があれば<ruby>気軽<rt>きがる</rt></ruby>にどうぞ」という<ruby>柔<rt>やわ</rt></ruby>らかい<ruby>余白<rt>よはく</rt></ruby>が<ruby>生<rt>う</rt></ruby>まれます。<ruby>提案<rt>ていあん</rt></ruby>・<ruby>勧誘<rt>かんゆう</rt></ruby>・<ruby>希望<rt>きぼう</rt></ruby>の<ruby>文脈<rt>ぶんみゃく</rt></ruby>（「〜ませんか」「〜ましょう」「〜たらどうですか」「〜たい」）と<ruby>相性<rt>あいしょう</rt></ruby>が<ruby>抜群<rt>ばつぐん</rt></ruby>ですが、すでに<ruby>起<rt>お</rt></ruby>きた<ruby>確定<rt>かくてい</rt></ruby><ruby>事実<rt>じじつ</rt></ruby>の<ruby>報告<rt>ほうこく</rt></ruby>には<ruby>通常<rt>つうじょう</rt></ruby><ruby>使<rt>つか</rt></ruby>えません。",
+    "nuance_en": "This quintessential Japanese softening expression picks one casual example out of many possibilities, implying '...or something else if you prefer' so the listener feels zero pressure. Compared to the direct 'Ocha o nomimasen ka', 'Ocha demo nomimasen ka' sounds warm, polite, and flexible. It pairs naturally with invitations, suggestions, advice, and wishes ('~masen ka', '~mashou', '~tara dou desu ka', '~tai'), rather than fixed statements of completed fact.",
+    "trap_ja": "<ruby>最<rt>もっと</rt></ruby>も<ruby>多<rt>おお</rt></ruby>い<ruby>文法<rt>ぶんぽう</rt></ruby>ミスは、<ruby>助詞<rt>じょし</rt></ruby>「を」「が」を<ruby>残<rt>のこ</rt></ruby>して「コーヒーをでも<ruby>飲<rt>の</rt></ruby>みませんか」としてしまう<ruby>誤用<rt>ごよう</rt></ruby>です。「を・が」は<ruby>必<rt>かなら</rt></ruby>ず<ruby>削除<rt>さくじょ</rt></ruby>します。また、<ruby>意味<rt>いみ</rt></ruby><ruby>面<rt>めん</rt></ruby>では「〜でも」に「これに<ruby>限<rt>かぎ</rt></ruby>らず<ruby>何<rt>なん</rt></ruby>でもよい」という<ruby>軽<rt>かる</rt></ruby>い<ruby>響<rt>ひび</rt></ruby>きがあるため、お<ruby>祝<rt>いわ</rt></ruby>い・お<ruby>礼<rt>れい</rt></ruby>・<ruby>謝罪<rt>しゃざい</rt></ruby>など<ruby>特定<rt>とくてい</rt></ruby>の<ruby>対象<rt>たいしょう</rt></ruby>に<ruby>敬意<rt>けいい</rt></ruby>を<ruby>払<rt>はら</rt></ruby>うべき<ruby>場面<rt>ばめん</rt></ruby>で「<ruby>合格<rt>ごうかく</rt></ruby>でもおめでとう」のように<ruby>使<rt>つか</rt></ruby>うと<ruby>非常<rt>ひじょう</rt></ruby>に<ruby>失礼<rt>しつれい</rt></ruby>になるので<ruby>避<rt>さ</rt></ruby>けましょう。",
+    "trap_en": "The most common grammatical error is keeping 'o' or 'ga' before 'demo' (e.g., 'koohii o demo' is wrong—always delete 'o/ga'). Semantically, because 'demo' sounds light and non-committal, never use it for specific congratulations, apologies, or solemn gratitude (e.g., 'goukaku demo omedetou' sounds dismissive and rude).",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "<ruby>助詞<rt>じょし</rt></ruby>「を」は「でも」の<ruby>前<rt>まえ</rt></ruby>では<ruby>必<rt>かなら</rt></ruby>ず<ruby>省<rt>はぶ</rt></ruby>くため、「<ruby>音楽<rt>おんがく</rt></ruby>でも」とします。",
+        "reason_en": "Always delete the particle 'o' before 'demo' -> 'ongaku demo'.",
+        "sentence": "ちょっと<ruby>疲<rt>つか</rt></ruby>れたから、<ruby>音楽<rt>おんがく</rt></ruby>をでも<ruby>聞<rt>き</rt></ruby>きましょうか。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "お<ruby>祝<rt>いわ</rt></ruby>いの<ruby>対象<rt>たいしょう</rt></ruby>に<ruby>軽<rt>かる</rt></ruby>い<ruby>例示<rt>れいじ</rt></ruby>の「でも」をつけると<ruby>失礼<rt>しつれい</rt></ruby>な<ruby>響<rt>ひび</rt></ruby>きになります。",
+        "reason_en": "Using casual example 'demo' on a specific congratulatory event sounds disrespectful.",
+        "sentence": "<ruby>高橋<rt>たかはし</rt></ruby>さん、<ruby>大学<rt>だいがく</rt></ruby>の<ruby>合格<rt>ごうかく</rt></ruby>でもおめでとうございます。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "「を」を<ruby>省<rt>はぶ</rt></ruby>いた「お<ruby>茶<rt>ちゃ</rt></ruby>でも」で、<ruby>相手<rt>あいて</rt></ruby>にプレッシャーを<ruby>与<rt>あた</rt></ruby>えない<ruby>自然<rt>しぜん</rt></ruby>な<ruby>誘<rt>さそ</rt></ruby>いになっています。",
+        "reason_en": "'Ocha demo' (without 'o') creates a warm, low-pressure invitation.",
+        "sentence": "<ruby>時間<rt>じかん</rt></ruby>がまだありますから、ななほカフェでお<ruby>茶<rt>ちゃ</rt></ruby>でも<ruby>飲<rt>の</rt></ruby>みながら<ruby>話<rt>はな</rt></ruby>しませんか。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "〜でも（<ruby>逆接<rt>ぎゃくせつ</rt></ruby>・<ruby>極端<rt>きょくたん</rt></ruby>）",
+        "form_en": "even ~ / even if ~",
+        "badge": "逆接・強調",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>同<rt>おな</rt></ruby>じ<ruby>形<rt>かたち</rt></ruby>でも「<ruby>雨<rt>あめ</rt></ruby>でも<ruby>行<rt>い</rt></ruby>きます」「<ruby>子<rt>こ</rt></ruby>どもでも<ruby>分<rt>わ</rt></ruby>かる」のように、<ruby>極端<rt>きょくたん</rt></ruby>な<ruby>例<rt>れい</rt></ruby>や<ruby>逆接<rt>ぎゃくせつ</rt></ruby><ruby>条件<rt>じょうけん</rt></ruby>を<ruby>強調<rt>きょうちょう</rt></ruby>する<ruby>用法<rt>ようほう</rt></ruby>です。",
+        "nuance_en": "Same surface form, but emphasizes an extreme case or concessive condition ('even in the rain', 'even a child').",
+        "example": "<ruby>明日<rt>あした</rt></ruby>は<ruby>少<rt>すこ</rt></ruby>し<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>っても、<ruby>予定<rt>よてい</rt></ruby>どおり<ruby>出<rt>で</rt></ruby>かけます。"
+      },
+      {
+        "form": "〜か<ruby>何<rt>なん</rt></ruby>か",
+        "form_en": "... or something (uncertain)",
+        "badge": "不確定・口語",
+        "badge_type": "neutral",
+        "nuance_ja": "「<ruby>何<rt>なん</rt></ruby>か<ruby>分<rt>わ</rt></ruby>からないけれど〜のようなもの」という<ruby>不<rt>ふ</rt></ruby><ruby>確定<rt>かくてい</rt></ruby>さに<ruby>焦点<rt>しょうてん</rt></ruby>があり、<ruby>過去<rt>かこ</rt></ruby>の<ruby>事実<rt>じじつ</rt></ruby>にも<ruby>使<rt>つか</rt></ruby>えます。",
+        "nuance_en": "Focuses on vagueness or uncertainty ('something like ~'), and can also be used for past factual events.",
+        "example": "<ruby>昨日<rt>きのう</rt></ruby>、<ruby>駅<rt>えき</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くで<ruby>映画<rt>えいが</rt></ruby>か<ruby>何<rt>なん</rt></ruby>かの<ruby>撮影<rt>さつえい</rt></ruby>をしていました。"
+      },
+      {
+        "form": "〜など",
+        "form_en": "such as ~ / etc.",
+        "badge": "客観的・書き言葉",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>客観<rt>きゃっかん</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>例<rt>れい</rt></ruby>を<ruby>挙<rt>あ</rt></ruby>げる<ruby>表現<rt>ひょうげん</rt></ruby>で、<ruby>会話<rt>かいわ</rt></ruby>だけでなく<ruby>報告<rt>ほうこく</rt></ruby><ruby>書<rt>しょ</rt></ruby>や<ruby>案内<rt>あんない</rt></ruby><ruby>文<rt>ぶん</rt></ruby>など<ruby>改<rt>あらた</rt></ruby>まった<ruby>文章<rt>ぶんしょう</rt></ruby>でも<ruby>使<rt>つか</rt></ruby>えます。",
+        "nuance_en": "Objective way to cite examples; suitable for both polite speech and formal written notices or reports.",
+        "example": "この<ruby>美術館<rt>びじゅつかん</rt></ruby>では、<ruby>陶器<rt>とうき</rt></ruby>や<ruby>絵画<rt>かいが</rt></ruby>などの<ruby>作品<rt>さくひん</rt></ruby>を<ruby>見<rt>み</rt></ruby>ることができます。"
+      }
+    ]
+  },
+  "112": {
+    "formula": "<ruby>名詞<rt>めいし</rt></ruby>・<ruby>動詞<rt>どうし</rt></ruby><ruby>辞書<rt>じしょ</rt></ruby><ruby>形<rt>けい</rt></ruby>・い<ruby>形容詞<rt>けいようし</rt></ruby><ruby>普通<rt>ふつう</rt></ruby><ruby>形<rt>けい</rt></ruby> ＋<strong>とか</strong> ＋ … ＋ <strong>とか</strong>",
+    "notes_ja": "<ruby>名詞<rt>めいし</rt></ruby>だけでなく、<ruby>動詞<rt>どうし</rt></ruby>や<ruby>形容詞<rt>けいようし</rt></ruby>の<ruby>普通<rt>ふつう</rt></ruby><ruby>形<rt>けい</rt></ruby>にも<ruby>接続<rt>せつぞく</rt></ruby>できるのが<ruby>大<rt>おお</rt></ruby>きな<ruby>特徴<rt>とくちょう</rt></ruby>です（<ruby>例<rt>れい</rt></ruby>：パンとか<ruby>牛乳<rt>ぎゅうにゅう</rt></ruby>とか、<ruby>映画<rt>えいが</rt></ruby>を<ruby>見<rt>み</rt></ruby>るとか<ruby>散歩<rt>さんぽ</rt></ruby>するとか）。「〜とか〜とか（して）」と2つ<ruby>以上<rt>いじょう</rt></ruby><ruby>並<rt>なら</rt></ruby>べるのが<ruby>基本<rt>きほん</rt></ruby>ですが、くだけた<ruby>会話<rt>かいわ</rt></ruby>では「<ruby>旅行<rt>りょこう</rt></ruby>とか<ruby>行<rt>い</rt></ruby>きたいね」と1<ruby>回<rt>かい</rt></ruby>だけで<ruby>使<rt>つか</rt></ruby>うこともあります。",
+    "notes_en": "Unlike '~ya ~nado', '~toka ~toka' attaches not only to nouns but also to the plain form of verbs and adjectives (e.g., 'pan toka gyuunyuu toka', 'eiga o miru toka sanpo suru toka'). It usually lists two or more examples, though in casual speech a single 'toka' is also common.",
+    "nuance_ja": "<ruby>日常<rt>にちじょう</rt></ruby><ruby>会話<rt>かいわ</rt></ruby>で「たとえばAやBなど（<ruby>他<rt>ほか</rt></ruby>にもいろいろあるけれど）」と<ruby>代表<rt>だいひょう</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>例<rt>れい</rt></ruby>をいくつか<ruby>気軽<rt>きがる</rt></ruby>に<ruby>挙<rt>あ</rt></ruby>げるときに<ruby>大<rt>だい</rt></ruby><ruby>活躍<rt>かつやく</rt></ruby>する<ruby>口語<rt>こうご</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>です。「〜や〜など」に<ruby>比<rt>くら</rt></ruby>べてずっと<ruby>柔<rt>やわ</rt></ruby>らかく<ruby>親<rt>した</rt></ruby>しみやすい<ruby>響<rt>ひび</rt></ruby>きがあり、<ruby>名詞<rt>めいし</rt></ruby>だけでなく「<ruby>週末<rt>しゅうまつ</rt></ruby>は<ruby>料理<rt>りょうり</rt></ruby>を<ruby>作<rt>つく</rt></ruby>るとか、<ruby>公園<rt>こうえん</rt></ruby>を<ruby>歩<rt>ある</rt></ruby>くとかして<ruby>過<rt>す</rt></ruby>ごします」のように<ruby>行動<rt>こうどう</rt></ruby>や<ruby>条件<rt>じょうけん</rt></ruby>を<ruby>並<rt>なら</rt></ruby>べることもできるため、<ruby>会話<rt>かいわ</rt></ruby>の<ruby>表現<rt>ひょうげん</rt></ruby><ruby>力<rt>りょく</rt></ruby>が<ruby>一気<rt>いっき</rt></ruby>に<ruby>広<rt>ひろ</rt></ruby>がります。ただし、「<ruby>他<rt>ほか</rt></ruby>にも<ruby>例<rt>れい</rt></ruby>がある」ことを<ruby>前提<rt>ぜんてい</rt></ruby>とするため、<ruby>全部<rt>ぜんぶ</rt></ruby>を<ruby>言い切<rt>いいき</rt></ruby>る<ruby>場面<rt>ばめん</rt></ruby>には<ruby>使<rt>つか</rt></ruby>えません。また<ruby>口語<rt>こうご</rt></ruby><ruby>的<rt>てき</rt></ruby>なので、ビジネス<ruby>文書<rt>ぶんしょ</rt></ruby>や<ruby>論文<rt>ろんぶん</rt></ruby>では「〜や〜など」に<ruby>言い換<rt>いいか</rt></ruby>えるのがマナーです。",
+    "nuance_en": "This versatile conversational pattern casually lists representative examples ('things like A and B, among others'). It sounds much warmer and more relaxed than '~ya ~nado', and because it works with verbs and clauses as well as nouns, it lets you effortlessly describe hobbies, plans, or reasons in natural speech. Keep in mind two limits: it implies that other unlisted items exist (so never use it for exhaustive lists), and because it is informal, switch to '~ya ~nado' in formal reports or business emails.",
+    "trap_ja": "<ruby>動詞<rt>どうし</rt></ruby>につなぐとき、うっかり「ます<ruby>形<rt>がた</rt></ruby>」や「て<ruby>形<rt>かたち</rt></ruby>」にしてしまう<ruby>誤用<rt>ごよう</rt></ruby>（<ruby>例<rt>れい</rt></ruby>：<ruby>見<rt>み</rt></ruby>ますとか、<ruby>見<rt>み</rt></ruby>てとか）が<ruby>多発<rt>たはつ</rt></ruby>します。<ruby>必<rt>かなら</rt></ruby>ず<ruby>普通<rt>ふつう</rt></ruby><ruby>形<rt>けい</rt></ruby>（<ruby>辞書<rt>じしょ</rt></ruby><ruby>形<rt>けい</rt></ruby>・ない<ruby>形<rt>かたち</rt></ruby>など）を<ruby>使<rt>つか</rt></ruby>いましょう。また、「<ruby>春<rt>はる</rt></ruby>とか<ruby>夏<rt>なつ</rt></ruby>とか<ruby>秋<rt>あき</rt></ruby>とか<ruby>冬<rt>ふゆ</rt></ruby>とか」のように<ruby>項目<rt>こうもく</rt></ruby>がすべて<ruby>出<rt>で</rt></ruby>そろっていて<ruby>他<rt>ほか</rt></ruby>に<ruby>例<rt>れい</rt></ruby>がない<ruby>場合<rt>ばあい</rt></ruby>にも<ruby>使<rt>つか</rt></ruby>えません。さらに<ruby>口語<rt>こうご</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>なので、フォーマルな<ruby>文書<rt>ぶんしょ</rt></ruby>や<ruby>報告<rt>ほうこく</rt></ruby><ruby>書<rt>しょ</rt></ruby>で<ruby>使<rt>つか</rt></ruby>うのも<ruby>不適切<rt>ふてきせつ</rt></ruby>です。",
+    "trap_en": "Learners frequently make connection errors by using the 'masu'-form or 'te'-form before 'toka' (e.g., 'mimasu toka' or 'mite toka'); always use the plain form ('miru toka'). Also avoid using '~toka ~toka' for complete, exhaustive sets (such as all four seasons), and keep it out of formal business writing.",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「とか」の<ruby>前<rt>まえ</rt></ruby>は「ます<ruby>形<rt>がた</rt></ruby>」ではなく、<ruby>必<rt>かなら</rt></ruby>ず<ruby>普通<rt>ふつう</rt></ruby><ruby>形<rt>けい</rt></ruby>（する）にします。",
+        "reason_en": "Use the plain form ('suru'), never the polite 'masu'-form, before 'toka'.",
+        "sentence": "<ruby>休<rt>やす</rt></ruby>みの<ruby>日<rt>ひ</rt></ruby>は<ruby>掃除<rt>そうじ</rt></ruby>をしますとか<ruby>買い物<rt>かいもの</rt></ruby>をしますとかしています。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "<ruby>四季<rt>しき</rt></ruby>は<ruby>四<rt>よっ</rt></ruby>つで<ruby>全部<rt>ぜんぶ</rt></ruby>なので、<ruby>例示<rt>れいじ</rt></ruby>の「とか」ではなく<ruby>全<rt>ぜん</rt></ruby><ruby>列挙<rt>れっきょ</rt></ruby>の「と」を<ruby>使<rt>つか</rt></ruby>います。",
+        "reason_en": "Because the four seasons form a complete set, use exhaustive 'to' instead of 'toka'.",
+        "sentence": "<ruby>日本<rt>にほん</rt></ruby>の<ruby>季節<rt>きせつ</rt></ruby>は<ruby>春<rt>はる</rt></ruby>とか<ruby>夏<rt>なつ</rt></ruby>とか<ruby>秋<rt>あき</rt></ruby>とか<ruby>冬<rt>ふゆ</rt></ruby>とかの<ruby>四<rt>よっ</rt></ruby>つです。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "<ruby>動詞<rt>どうし</rt></ruby>の<ruby>辞書<rt>じしょ</rt></ruby><ruby>形<rt>けい</rt></ruby>「<ruby>散歩<rt>さんぽ</rt></ruby>する」「<ruby>読書<rt>どくしょ</rt></ruby>をする」に「とか」をつなげた<ruby>自然<rt>しぜん</rt></ruby>な<ruby>口語<rt>こうご</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>です。",
+        "reason_en": "Plain-form verbs cleanly connect to 'toka' to give relaxed examples of weekend activities.",
+        "sentence": "<ruby>週末<rt>しゅうまつ</rt></ruby>はことほ<ruby>公園<rt>こうえん</rt></ruby>を<ruby>散歩<rt>さんぽ</rt></ruby>するとか、ななほカフェで<ruby>読書<rt>どくしょ</rt></ruby>をするとかして、のんびり<ruby>過<rt>す</rt></ruby>ごします。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "〜や〜など",
+        "form_en": "A, B, and so on (nouns)",
+        "badge": "名詞限定・丁寧",
+        "badge_type": "good",
+        "nuance_ja": "<ruby>名詞<rt>めいし</rt></ruby>だけを<ruby>例示<rt>れいじ</rt></ruby><ruby>列挙<rt>れっきょ</rt></ruby>する<ruby>表現<rt>ひょうげん</rt></ruby>で、<ruby>改<rt>あらた</rt></ruby>まった<ruby>会話<rt>かいわ</rt></ruby>やビジネス<ruby>文書<rt>ぶんしょ</rt></ruby>・レポートにも<ruby>安心<rt>あんしん</rt></ruby>して<ruby>使<rt>つか</rt></ruby>えます。",
+        "nuance_en": "Lists noun examples only; appropriate for both polite conversation and formal written documents.",
+        "example": "この<ruby>店<rt>みせ</rt></ruby>では、<ruby>新鮮<rt>しんせん</rt></ruby>な<ruby>野菜<rt>やさい</rt></ruby>や<ruby>果物<rt>くだもの</rt></ruby>などを<ruby>安<rt>やす</rt></ruby>く<ruby>買<rt>か</rt></ruby>えます。"
+      },
+      {
+        "form": "〜たり〜たりする",
+        "form_en": "do things like A and B",
+        "badge": "動作・た形",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>動詞<rt>どうし</rt></ruby>や<ruby>形容詞<rt>けいようし</rt></ruby>の「た<ruby>形<rt>かたち</rt></ruby>＋り」を<ruby>使<rt>つか</rt></ruby>い、<ruby>複数<rt>ふくすう</rt></ruby>の<ruby>動作<rt>どうさ</rt></ruby>や<ruby>状態<rt>じょうたい</rt></ruby>を<ruby>交互<rt>こうご</rt></ruby>・<ruby>反復<rt>はんぷく</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>行<rt>おこな</rt></ruby>うことを<ruby>丁寧<rt>ていねい</rt></ruby>に<ruby>表<rt>あらわ</rt></ruby>せます。",
+        "nuance_en": "Uses the 'ta'-form + 'ri' to list representative actions or alternating states; polite and versatile.",
+        "example": "<ruby>休<rt>やす</rt></ruby>みの<ruby>日<rt>ひ</rt></ruby>は<ruby>本<rt>ほん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んだり、<ruby>音楽<rt>おんがく</rt></ruby>を<ruby>聴<rt>き</rt></ruby>いたりしています。"
+      },
+      {
+        "form": "〜と〜",
+        "form_en": "A and B (complete list)",
+        "badge": "全部列挙",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>名詞<rt>めいし</rt></ruby>を<ruby>漏<rt>も</rt></ruby>れなくすべて<ruby>挙<rt>あ</rt></ruby>げるときに<ruby>使<rt>つか</rt></ruby>います。「<ruby>他<rt>ほか</rt></ruby>にもある」という<ruby>含<rt>ふく</rt></ruby>みはありません。",
+        "nuance_en": "Lists nouns exhaustively without implying that any other items exist.",
+        "example": "<ruby>机<rt>つくえ</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>にノートとペンが<ruby>置<rt>お</rt></ruby>いてあります。"
+      }
+    ]
+  },
+  "113": {
+    "formula": "<ruby>名詞<rt>めいし</rt></ruby>・<ruby>動詞<rt>どうし</rt></ruby><ruby>辞書<rt>じしょ</rt></ruby><ruby>形<rt>けい</rt></ruby>・<ruby>文<rt>ぶん</rt></ruby> ＋<strong>または</strong>＋ <ruby>名詞<rt>めいし</rt></ruby>・<ruby>動詞<rt>どうし</rt></ruby><ruby>辞書<rt>じしょ</rt></ruby><ruby>形<rt>けい</rt></ruby>・<ruby>文<rt>ぶん</rt></ruby>",
+    "notes_ja": "2つ（あるいはそれ<ruby>以上<rt>いじょう</rt></ruby>）の<ruby>選択肢<rt>せんたくし</rt></ruby>を<ruby>対等<rt>たいとう</rt></ruby>に<ruby>結<rt>むす</rt></ruby>び、「AかBのどちらか」を<ruby>表<rt>あらわ</rt></ruby>す<ruby>書き言葉<rt>かきことば</rt></ruby>の<ruby>接続詞<rt>せつぞくし</rt></ruby>です。「<ruby>黒<rt>くろ</rt></ruby>または<ruby>青<rt>あお</rt></ruby>のペン」「メールまたは<ruby>電話<rt>でんわ</rt></ruby>で」のように<ruby>同<rt>おな</rt></ruby>じ<ruby>品詞<rt>ひんし</rt></ruby>・<ruby>構造<rt>こうぞう</rt></ruby>を<ruby>対称<rt>たいしょう</rt></ruby>につなぐのが<ruby>基本<rt>きほん</rt></ruby>で、<ruby>助詞<rt>じょし</rt></ruby>は<ruby>後<rt>うし</rt></ruby>ろの<ruby>名詞<rt>めいし</rt></ruby>のあとにまとめて1<ruby>回<rt>かい</rt></ruby>だけ<ruby>置<rt>お</rt></ruby>くと<ruby>整<rt>ととの</rt></ruby>った<ruby>文<rt>ぶん</rt></ruby>になります。",
+    "notes_en": "A formal written conjunction linking two (or more) equal alternatives ('either A or B'). Connect parallel grammatical elements—such as noun + 'mata wa' + noun or verb + 'mata wa' + verb—and place the shared particle once at the end (e.g., 'meeru mata wa denwa de').",
+    "nuance_ja": "<ruby>申込<rt>もうしこみ</rt></ruby><ruby>書<rt>しょ</rt></ruby>・<ruby>案内<rt>あんない</rt></ruby><ruby>板<rt>ばん</rt></ruby>・<ruby>試験<rt>しけん</rt></ruby>の<ruby>注意<rt>ちゅうい</rt></ruby><ruby>事項<rt>じこう</rt></ruby>・ビジネスメール・<ruby>規約<rt>きやく</rt></ruby>など、<ruby>正確<rt>せいかく</rt></ruby>さと<ruby>丁寧<rt>ていねい</rt></ruby>さが<ruby>求<rt>もと</rt></ruby>められる<ruby>書き言葉<rt>かきことば</rt></ruby>や<ruby>改<rt>あらた</rt></ruby>まったアナウンスで<ruby>頻出<rt>ひんしゅつ</rt></ruby>する<ruby>選択<rt>せんたく</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>です。「<ruby>黒<rt>くろ</rt></ruby>または<ruby>青<rt>あお</rt></ruby>のボールペンでご<ruby>記入<rt>きにゅう</rt></ruby>ください」「<ruby>欠席<rt>けっせき</rt></ruby>の<ruby>際<rt>さい</rt></ruby>はメールまたは<ruby>電話<rt>でんわ</rt></ruby>でご<ruby>連絡<rt>れんらく</rt></ruby>ください」のように、「AでもBでもどちらも<ruby>可<rt>か</rt></ruby>」「AかBのどちらか<ruby>一方<rt>いっぽう</rt></ruby>」を<ruby>客観<rt>きゃっかん</rt></ruby><ruby>的<rt>てき</rt></ruby>かつ<ruby>明確<rt>めいかく</rt></ruby>に<ruby>示<rt>しめ</rt></ruby>します。<ruby>日常<rt>にちじょう</rt></ruby><ruby>会話<rt>かいわ</rt></ruby>で<ruby>使<rt>つか</rt></ruby>う「〜か」をそのままフォーマルにした<ruby>位置<rt>いち</rt></ruby>づけで、<ruby>感情<rt>かんじょう</rt></ruby>や<ruby>迷<rt>まよ</rt></ruby>いを<ruby>含<rt>ふく</rt></ruby>まないクリーンな<ruby>響<rt>ひび</rt></ruby>きが<ruby>特徴<rt>とくちょう</rt></ruby>です。<ruby>逆<rt>ぎゃく</rt></ruby>に<ruby>親<rt>した</rt></ruby>しい<ruby>友人<rt>ゆうじん</rt></ruby>との<ruby>雑談<rt>ざつだん</rt></ruby>で<ruby>使<rt>つか</rt></ruby>うと<ruby>堅苦<rt>かたくる</rt></ruby>しく<ruby>不自然<rt>ふしぜん</rt></ruby>になるため、<ruby>場面<rt>ばめん</rt></ruby>に<ruby>応<rt>おう</rt></ruby>じた<ruby>使い分<rt>つかいわ</rt></ruby>けが<ruby>大切<rt>たいせつ</rt></ruby>です。",
+    "nuance_en": "This formal conjunction appears constantly on application forms, station signs, exam instructions, business emails, and official notices where precision matters. It objectively presents two valid or possible options ('write in black or blue pen', 'contact us by email or phone') with a crisp, neutral tone. Think of it as the formal written counterpart of everyday '~ka'. Because it sounds stiff and administrative in casual conversation, reserve it for writing and polite announcements.",
+    "trap_ja": "よくある<ruby>誤用<rt>ごよう</rt></ruby>は2つあります。<ruby>第<rt>だい</rt></ruby><ruby>一<rt>いち</rt></ruby>に、<ruby>友人<rt>ゆうじん</rt></ruby>とのくだけた<ruby>会話<rt>かいわ</rt></ruby>で「ランチはうどんまたはそばにする？」のように<ruby>使<rt>つか</rt></ruby>ってしまい、<ruby>書類<rt>しょるい</rt></ruby>を<ruby>読み上<rt>よみあ</rt></ruby>げるような<ruby>不自然<rt>ふしぜん</rt></ruby>な<ruby>印象<rt>いんしょう</rt></ruby>を<ruby>与<rt>あた</rt></ruby>えるケースです（<ruby>会話<rt>かいわ</rt></ruby>では「か」を<ruby>使<rt>つか</rt></ruby>います）。<ruby>第<rt>だい</rt></ruby><ruby>二<rt>に</rt></ruby>に、<ruby>疑問<rt>ぎもん</rt></ruby><ruby>文<rt>ぶん</rt></ruby><ruby>専用<rt>せんよう</rt></ruby>の「それとも」と<ruby>混同<rt>こんどう</rt></ruby>し、<ruby>依頼<rt>いらい</rt></ruby><ruby>文<rt>ぶん</rt></ruby>や<ruby>説明<rt>せつめい</rt></ruby><ruby>文<rt>ぶん</rt></ruby>で「<ruby>黒<rt>くろ</rt></ruby>、それとも<ruby>青<rt>あお</rt></ruby>で<ruby>書<rt>か</rt></ruby>いてください」と<ruby>言<rt>い</rt></ruby>ってしまう<ruby>誤用<rt>ごよう</rt></ruby>も<ruby>要注意<rt>ようちゅうい</rt></ruby>です。",
+    "trap_en": "Watch out for two classic traps: first, using 'mata wa' in casual chats with friends (which sounds robotic—use '~ka' instead); second, confusing 'mata wa' with 'soretomo', which can ONLY be used in questions asking someone to choose, never in instructions or statements.",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "<ruby>親<rt>した</rt></ruby>しい<ruby>友人<rt>ゆうじん</rt></ruby>との<ruby>会話<rt>かいわ</rt></ruby>に「または」は<ruby>堅<rt>かた</rt></ruby>すぎるため、「か」や「と」を<ruby>使<rt>つか</rt></ruby>います。",
+        "reason_en": "'Mata wa' is too stiff for casual friend talk; use 'ka' or 'to' instead.",
+        "sentence": "ねえ<ruby>健太<rt>けんた</rt></ruby>、お<ruby>昼<rt>ひる</rt></ruby>はパスタまたはうどん、どっちがいい？"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「それとも」は<ruby>疑問<rt>ぎもん</rt></ruby><ruby>文<rt>ぶん</rt></ruby><ruby>専用<rt>せんよう</rt></ruby>なので、<ruby>依頼<rt>いらい</rt></ruby>や<ruby>案内<rt>あんない</rt></ruby><ruby>文<rt>ぶん</rt></ruby>では「または」を<ruby>使<rt>つか</rt></ruby>います。",
+        "reason_en": "'Soretomo' is strictly for questions; use 'mata wa' in written instructions.",
+        "sentence": "<ruby>申込<rt>もうしこみ</rt></ruby><ruby>書<rt>しょ</rt></ruby>は<ruby>黒<rt>くろ</rt></ruby>、それとも<ruby>青<rt>あお</rt></ruby>のペンで<ruby>記入<rt>きにゅう</rt></ruby>してください。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "<ruby>改<rt>あらた</rt></ruby>まった<ruby>連絡<rt>れんらく</rt></ruby><ruby>案内<rt>あんない</rt></ruby>の<ruby>文体<rt>ぶんたい</rt></ruby>と「メールまたは<ruby>電話<rt>でんわ</rt></ruby>で」のフォーマルな<ruby>表現<rt>ひょうげん</rt></ruby>が<ruby>見事<rt>みごと</rt></ruby>に<ruby>一致<rt>いっち</rt></ruby>しています。",
+        "reason_en": "'Meeru mata wa denwa de' matches the formal tone of an official notice perfectly.",
+        "sentence": "<ruby>欠席<rt>けっせき</rt></ruby>する<ruby>場合<rt>ばあい</rt></ruby>は、<ruby>前日<rt>ぜんじつ</rt></ruby>までにメールまたは<ruby>電話<rt>でんわ</rt></ruby>で<ruby>事務<rt>じむ</rt></ruby><ruby>室<rt>しつ</rt></ruby>へご<ruby>連絡<rt>れんらく</rt></ruby>ください。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "〜か〜",
+        "form_en": "A or B (everyday)",
+        "badge": "日常・万能",
+        "badge_type": "good",
+        "nuance_ja": "<ruby>日常<rt>にちじょう</rt></ruby><ruby>会話<rt>かいわ</rt></ruby>からやや<ruby>丁寧<rt>ていねい</rt></ruby>な<ruby>場面<rt>ばめん</rt></ruby>まで<ruby>幅広<rt>はばひろ</rt></ruby>く<ruby>使<rt>つか</rt></ruby>える<ruby>最<rt>もっと</rt></ruby>も<ruby>一般<rt>いっぱん</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>選択<rt>せんたく</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>です。",
+        "nuance_en": "The most versatile everyday 'or', natural across both casual and polite speech.",
+        "example": "<ruby>休<rt>やす</rt></ruby>みの<ruby>日<rt>ひ</rt></ruby>は<ruby>図書館<rt>としょかん</rt></ruby>かカフェで<ruby>勉強<rt>べんきょう</rt></ruby>することが<ruby>多<rt>おお</rt></ruby>いです。"
+      },
+      {
+        "form": "〜それとも",
+        "form_en": "or ...? (questions only)",
+        "badge": "疑問文限定",
+        "badge_type": "neutral",
+        "nuance_ja": "「Aですか、それともBですか」のように、<ruby>相手<rt>あいて</rt></ruby>に<ruby>二者択一<rt>にしゃたくいつ</rt></ruby>を<ruby>尋<rt>たず</rt></ruby>ねる<ruby>疑問<rt>ぎもん</rt></ruby><ruby>文<rt>ぶん</rt></ruby>でのみ<ruby>使<rt>つか</rt></ruby>います。",
+        "nuance_en": "Used exclusively between two choices in a question asking the listener to pick one.",
+        "example": "お<ruby>飲み物<rt>のみもの</rt></ruby>はコーヒーにしますか、それとも<ruby>紅茶<rt>こうちゃ</rt></ruby>にしますか。"
+      },
+      {
+        "form": "〜あるいは",
+        "form_en": "or / alternatively (literary)",
+        "badge": "書き言葉・丁寧",
+        "badge_type": "neutral",
+        "nuance_ja": "「または」と<ruby>同様<rt>どうよう</rt></ruby>に<ruby>硬<rt>かた</rt></ruby>めの<ruby>表現<rt>ひょうげん</rt></ruby>ですが、<ruby>推量<rt>すいりょう</rt></ruby>（「あるいは〜かもしれない」）にも<ruby>使<rt>つか</rt></ruby>えるのが<ruby>違<rt>ちが</rt></ruby>いです。",
+        "nuance_en": "Similarly formal, but can also express possibility ('perhaps / maybe ~'), unlike 'mata wa'.",
+        "example": "<ruby>明日<rt>あした</rt></ruby>の<ruby>午後<rt>ごご</rt></ruby>、あるいはあさっての<ruby>午前<rt>ごぜん</rt></ruby><ruby>中<rt>ちゅう</rt></ruby>に<ruby>資料<rt>しりょう</rt></ruby>をお<ruby>送<rt>おく</rt></ruby>りします。"
+      }
+    ]
+  },
+  "114": {
+    "formula": "<ruby>数量<rt>すうりょう</rt></ruby><ruby>詞<rt>ことば</rt></ruby>（<ruby>時間<rt>じかん</rt></ruby>・<ruby>金額<rt>きんがく</rt></ruby>・<ruby>回数<rt>かいすう</rt></ruby>・<ruby>人数<rt>にんずう</rt></ruby>・<ruby>個数<rt>こすう</rt></ruby>など）＋<strong>も</strong>",
+    "notes_ja": "「<ruby>三<rt>さん</rt></ruby><ruby>時間<rt>じかん</rt></ruby>」「<ruby>五<rt>ご</rt></ruby><ruby>百<rt>ひゃく</rt></ruby><ruby>人<rt>にん</rt></ruby>」「<ruby>一<rt>いち</rt></ruby><ruby>万<rt>まん</rt></ruby><ruby>円<rt>えん</rt></ruby>」「<ruby>二<rt>に</rt></ruby>リットル」などの<ruby>数量<rt>すうりょう</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>の<ruby>直後<rt>ちょくご</rt></ruby>に<ruby>助詞<rt>じょし</rt></ruby>「も」を<ruby>置<rt>お</rt></ruby>きます。<ruby>数量<rt>すうりょう</rt></ruby><ruby>詞<rt>ことば</rt></ruby>は<ruby>副詞<rt>ふくし</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>働<rt>はたら</rt></ruby>くため「を」や「が」は<ruby>不要<rt>ふよう</rt></ruby>で、「<ruby>水<rt>みず</rt></ruby>を<ruby>二<rt>に</rt></ruby>リットルも<ruby>飲<rt>の</rt></ruby>んだ」「<ruby>本<rt>ほん</rt></ruby>を<ruby>十<rt>じゅう</rt></ruby><ruby>五<rt>ご</rt></ruby><ruby>冊<rt>さつ</rt></ruby>も<ruby>読<rt>よ</rt></ruby>んだ」のように<ruby>使<rt>つか</rt></ruby>います。「<ruby>五<rt>ご</rt></ruby><ruby>百<rt>ひゃく</rt></ruby><ruby>人<rt>にん</rt></ruby>ものお<ruby>客<rt>きゃく</rt></ruby>さん」と「の」で<ruby>名詞<rt>めいし</rt></ruby><ruby>修飾<rt>しゅうしょく</rt></ruby>も<ruby>可能<rt>かのう</rt></ruby>です。",
+    "notes_en": "Place 'mo' directly after a quantity expression (duration, money, count, people, volume). Because quantity phrases act adverbially, never add 'o' or 'ga' ('mizu o ni rittoru mo nonda'). You can also modify a noun using 'mo no' ('gohyakunin mo no okyakusan').",
+    "nuance_ja": "<ruby>話し手<rt>はなして</rt></ruby>がその<ruby>数量<rt>すうりょう</rt></ruby>や<ruby>程度<rt>ていど</rt></ruby>を「<ruby>予想<rt>よそう</rt></ruby><ruby>以上<rt>いじょう</rt></ruby>に<ruby>多<rt>おお</rt></ruby>い・<ruby>長<rt>なが</rt></ruby>い・<ruby>高<rt>たか</rt></ruby>い・<ruby>大<rt>おお</rt></ruby>きい！」と<ruby>主観<rt>しゅかん</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>驚<rt>おどろ</rt></ruby>いたり<ruby>強調<rt>きょうちょう</rt></ruby>したりする<ruby>表現<rt>ひょうげん</rt></ruby>です。<ruby>英語<rt>えいご</rt></ruby>の as many as / as much as に<ruby>相当<rt>そうとう</rt></ruby>し、<ruby>客観<rt>きゃっかん</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>数字<rt>すうじ</rt></ruby>の<ruby>大<rt>おお</rt></ruby>きさではなく「<ruby>話し手<rt>はなして</rt></ruby>の<ruby>感覚<rt>かんかく</rt></ruby>」で<ruby>決<rt>き</rt></ruby>まるのが<ruby>面白<rt>おもしろ</rt></ruby>いポイントです。たとえば「<ruby>一<rt>いち</rt></ruby><ruby>時間<rt>じかん</rt></ruby>も<ruby>待<rt>ま</rt></ruby>った」は、<ruby>待ち時間<rt>まちじかん</rt></ruby>としては1<ruby>時間<rt>じかん</rt></ruby>が<ruby>長<rt>なが</rt></ruby>く<ruby>感<rt>かん</rt></ruby>じられたことを<ruby>示<rt>しめ</rt></ruby>します。<ruby>逆<rt>ぎゃく</rt></ruby>に「<ruby>予想<rt>よそう</rt></ruby>より<ruby>少<rt>すく</rt></ruby>ない」と<ruby>感<rt>かん</rt></ruby>じるときに<ruby>使<rt>つか</rt></ruby>う「〜しか〜ない」と<ruby>対極<rt>たいきょく</rt></ruby>にあり、<ruby>同<rt>おな</rt></ruby>じ<ruby>数字<rt>すうじ</rt></ruby>でも「<ruby>三<rt>さん</rt></ruby><ruby>時間<rt>じかん</rt></ruby>も<ruby>勉強<rt>べんきょう</rt></ruby>した（たくさん<ruby>頑張<rt>がんば</rt></ruby>った！）」と「<ruby>三<rt>さん</rt></ruby><ruby>時間<rt>じかん</rt></ruby>しか<ruby>勉強<rt>べんきょう</rt></ruby>しなかった（<ruby>少<rt>すく</rt></ruby>なかった）」で<ruby>話し手<rt>はなして</rt></ruby>の<ruby>気持<rt>きも</rt></ruby>ちが180<ruby>度<rt>ど</rt></ruby><ruby>変<rt>か</rt></ruby>わります。",
+    "nuance_en": "This particle emphasizes that the speaker subjectively feels a number, duration, or amount is surprisingly large, long, or high ('as many as', 'a whole ~'). What matters is the speaker's feeling rather than the raw number: 'ichi-jikan mo matta' conveys that waiting an hour felt terribly long. It stands in sharp contrast to '~shika ~nai' (feeling something is too little): 'san-jikan mo benkyou shita' sounds proud of studying a whole three hours, whereas 'san-jikan shika benkyou shinakatta' feels like three hours wasn't enough.",
+    "trap_ja": "<ruby>最大<rt>さいだい</rt></ruby>の<ruby>落とし穴<rt>おとしあな</rt></ruby>は、「<ruby>少<rt>すく</rt></ruby>ない」という<ruby>不満<rt>ふまん</rt></ruby>の<ruby>文脈<rt>ぶんみゃく</rt></ruby>で<ruby>誤<rt>あやま</rt></ruby>って「も」を<ruby>使<rt>つか</rt></ruby>ってしまうことです（<ruby>例<rt>れい</rt></ruby>：<ruby>財布<rt>さいふ</rt></ruby>に<ruby>五<rt>ご</rt></ruby><ruby>百<rt>ひゃく</rt></ruby><ruby>円<rt>えん</rt></ruby>もあるので<ruby>買<rt>か</rt></ruby>えません → <ruby>矛盾<rt>むじゅん</rt></ruby>！<ruby>正<rt>ただ</rt></ruby>しくは「<ruby>五<rt>ご</rt></ruby><ruby>百<rt>ひゃく</rt></ruby><ruby>円<rt>えん</rt></ruby>しかないので」）。また、「〜しか」は<ruby>必<rt>かなら</rt></ruby>ず<ruby>後<rt>うし</rt></ruby>ろに<ruby>否定<rt>ひてい</rt></ruby><ruby>形<rt>けい</rt></ruby>をとるのに<ruby>対<rt>たい</rt></ruby>し、<ruby>多<rt>おお</rt></ruby>さを<ruby>強調<rt>きょうちょう</rt></ruby>する「<ruby>数量<rt>すうりょう</rt></ruby>＋も」は<ruby>肯定<rt>こうてい</rt></ruby><ruby>文<rt>ぶん</rt></ruby>と<ruby>結<rt>むす</rt></ruby>びつく<ruby>点<rt>てん</rt></ruby>も<ruby>整理<rt>せいり</rt></ruby>しておきましょう。「<ruby>二<rt>に</rt></ruby>リットルをも」と「を」を<ruby>重<rt>かさ</rt></ruby>ねる<ruby>誤用<rt>ごよう</rt></ruby>にも<ruby>注意<rt>ちゅうい</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>です。",
+    "trap_en": "The biggest pitfall is using 'mo' when the context calls for 'too little' (e.g., 'gohyaku-en mo aru node kaemasen' contradicts itself—it must be 'gohyaku-en shika nai node'). Keep the polarity clear: '~shika' requires a negative verb for smallness, while 'quantity + mo' pairs with affirmative verbs for largeness. Also never double up 'o' and 'mo' ('ni rittoru o mo').",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「しか」は<ruby>必<rt>かなら</rt></ruby>ず<ruby>否定<rt>ひてい</rt></ruby><ruby>形<rt>けい</rt></ruby>とペアで<ruby>使<rt>つか</rt></ruby>うため、「<ruby>寝<rt>ね</rt></ruby>られませんでした」など<ruby>否定<rt>ひてい</rt></ruby>にします。",
+        "reason_en": "'Shika' must always pair with a negative verb (e.g., 'neraremasen deshita').",
+        "sentence": "<ruby>今月<rt>こんげつ</rt></ruby>はテストが<ruby>多<rt>おお</rt></ruby>くて、<ruby>毎日<rt>まいにち</rt></ruby><ruby>三<rt>さん</rt></ruby><ruby>時間<rt>じかん</rt></ruby>しか<ruby>寝<rt>ね</rt></ruby>ました。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「<ruby>五<rt>ご</rt></ruby><ruby>百<rt>ひゃく</rt></ruby><ruby>円<rt>えん</rt></ruby>もある」は「<ruby>多<rt>おお</rt></ruby>い」という<ruby>強調<rt>きょうちょう</rt></ruby>なので、「<ruby>買<rt>か</rt></ruby>えない」と<ruby>意味<rt>いみ</rt></ruby>が<ruby>矛盾<rt>むじゅん</rt></ruby>します。「しか」を<ruby>使<rt>つか</rt></ruby>います。",
+        "reason_en": "'Gohyaku-en mo aru' emphasizes abundance, contradicting 'cannot buy'; use 'shika nai'.",
+        "sentence": "<ruby>財布<rt>さいふ</rt></ruby>に<ruby>五<rt>ご</rt></ruby><ruby>百<rt>ひゃく</rt></ruby><ruby>円<rt>えん</rt></ruby>もあるので、その<ruby>本<rt>ほん</rt></ruby>は<ruby>買<rt>か</rt></ruby>えません。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "<ruby>夢中<rt>むちゅう</rt></ruby>になって「<ruby>三<rt>さん</rt></ruby><ruby>時間<rt>じかん</rt></ruby>」という<ruby>長<rt>なが</rt></ruby>い<ruby>時間<rt>じかん</rt></ruby><ruby>読<rt>よ</rt></ruby>んでしまった<ruby>驚<rt>おどろ</rt></ruby>きを「も」で<ruby>的確<rt>てきかく</rt></ruby>に<ruby>表<rt>あらわ</rt></ruby>しています。",
+        "reason_en": "'San-jikan mo' naturally highlights the speaker's surprise at reading for a full three hours.",
+        "sentence": "<ruby>昨日<rt>きのう</rt></ruby>、そらみの<ruby>図書館<rt>としょかん</rt></ruby>で<ruby>面白<rt>おもしろ</rt></ruby>い<ruby>小説<rt>しょうせつ</rt></ruby>を<ruby>見<rt>み</rt></ruby>つけて、<ruby>一気<rt>いっき</rt></ruby>に<ruby>三<rt>さん</rt></ruby><ruby>時間<rt>じかん</rt></ruby>も<ruby>読<rt>よ</rt></ruby>んでしまいました。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "〜しか〜ない",
+        "form_en": "only ~ (feels too small/few)",
+        "badge": "少なさ・否定必須",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>数量<rt>すうりょう</rt></ruby>が<ruby>予想<rt>よそう</rt></ruby>より<ruby>少<rt>すく</rt></ruby>ない・<ruby>足<rt>た</rt></ruby>りないという<ruby>話し手<rt>はなして</rt></ruby>の<ruby>残念<rt>ざんねん</rt></ruby>な<ruby>気持<rt>きも</rt></ruby>ちを<ruby>表<rt>あらわ</rt></ruby>し、<ruby>文末<rt>ぶんまつ</rt></ruby>は<ruby>必<rt>かなら</rt></ruby>ず<ruby>否定<rt>ひてい</rt></ruby><ruby>形<rt>けい</rt></ruby>になります。",
+        "nuance_en": "Expresses that an amount feels disappointingly small or insufficient; always requires a negative verb.",
+        "example": "<ruby>時間<rt>じかん</rt></ruby>がなかったので、<ruby>昼<rt>ひる</rt></ruby>ご<ruby>飯<rt>はん</rt></ruby>を<ruby>十分<rt>じゅうぶん</rt></ruby>しか<ruby>食<rt>た</rt></ruby>べられませんでした。"
+      },
+      {
+        "form": "〜だけ",
+        "form_en": "only / just ~ (neutral)",
+        "badge": "客観的限定",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>多<rt>おお</rt></ruby>い・<ruby>少<rt>すく</rt></ruby>ないという<ruby>感情<rt>かんじょう</rt></ruby>を<ruby>込<rt>こ</rt></ruby>めず、<ruby>客観<rt>きゃっかん</rt></ruby><ruby>的<rt>てき</rt></ruby>にその<ruby>数量<rt>すうりょう</rt></ruby>に<ruby>限定<rt>げんてい</rt></ruby>されている<ruby>事実<rt>じじつ</rt></ruby>を<ruby>述<rt>の</rt></ruby>べます。",
+        "nuance_en": "Neutrally states an exact limit without emotional emphasis on whether it is a lot or a little.",
+        "example": "この<ruby>会議<rt>かいぎ</rt></ruby><ruby>室<rt>しつ</rt></ruby>には、あと<ruby>三<rt>さん</rt></ruby><ruby>脚<rt>きゃく</rt></ruby>だけいすが<ruby>残<rt>のこ</rt></ruby>っています。"
+      },
+      {
+        "form": "〜ぐらい／〜ほど",
+        "form_en": "about / approximately ~",
+        "badge": "おおよそ",
+        "badge_type": "neutral",
+        "nuance_ja": "だいたいの<ruby>目安<rt>めやす</rt></ruby>となる<ruby>数量<rt>すうりょう</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>します。<ruby>多<rt>おお</rt></ruby>さを<ruby>強調<rt>きょうちょう</rt></ruby>するわけではなく<ruby>概数<rt>がいすう</rt></ruby>を<ruby>示<rt>しめ</rt></ruby>します。",
+        "nuance_en": "Indicates an approximate quantity or duration without emphasizing largeness.",
+        "example": "はるみの<ruby>駅<rt>えき</rt></ruby>からはるみの<ruby>大学<rt>だいがく</rt></ruby>までは、バスで<ruby>二<rt>に</rt></ruby><ruby>十<rt>じゅう</rt></ruby><ruby>分<rt>ふん</rt></ruby>ぐらいかかります。"
+      }
+    ]
+  },
+  "115": {
+    "formula": "A <strong>は</strong> 〜<strong>が</strong>、B <strong>は</strong>〜（AとBに<ruby>対比<rt>たいひ</rt></ruby>の「は」を<ruby>置<rt>お</rt></ruby>き、<ruby>逆接<rt>ぎゃくせつ</rt></ruby>の「が」で<ruby>結<rt>むす</rt></ruby>ぶ）",
+    "notes_ja": "<ruby>比<rt>くら</rt></ruby>べる2つの<ruby>対象<rt>たいしょう</rt></ruby>AとBの<ruby>両方<rt>りょうほう</rt></ruby>に<ruby>対比<rt>たいひ</rt></ruby>の<ruby>助詞<rt>じょし</rt></ruby>「は」をつけ、<ruby>前半<rt>ぜんはん</rt></ruby>と<ruby>後半<rt>こうはん</rt></ruby>を「が（<ruby>会話<rt>かいわ</rt></ruby>では「けど／けれど」）」でつなぎます。<ruby>元<rt>もと</rt></ruby>の<ruby>助詞<rt>じょし</rt></ruby>が「が・を」なら「は」に<ruby>置き換<rt>おきか</rt></ruby>え（「<ruby>魚<rt>さかな</rt></ruby>をは」は<ruby>不可<rt>ふか</rt></ruby>）、「に・で・から・まで」の<ruby>後<rt>うし</rt></ruby>ろには「<ruby>東京<rt>とうきょう</rt></ruby>には」「<ruby>駅<rt>えき</rt></ruby>からは」のように<ruby>重<rt>かさ</rt></ruby>ねます。",
+    "notes_en": "Mark both contrasted elements A and B with the contrastive topic particle 'wa', and join the two clauses with 'ga' (or 'kedo/keredo' in speech). Replace 'ga' and 'o' with 'wa' (never 'o wa'), while attaching 'wa' after particles like 'ni', 'de', 'kara', and 'made' (e.g., 'Toukyou ni wa').",
+    "nuance_ja": "2つの<ruby>物事<rt>ものごと</rt></ruby>・<ruby>人<rt>にん</rt></ruby>・<ruby>場所<rt>ばしょ</rt></ruby>・<ruby>時間<rt>じかん</rt></ruby><ruby>帯<rt>たい</rt></ruby>などを<ruby>並<rt>なら</rt></ruby>べて、「Aはこうだが、<ruby>一方<rt>いっぽう</rt></ruby>Bはこうだ」と<ruby>鮮<rt>あざ</rt></ruby>やかなコントラストを<ruby>描<rt>えが</rt></ruby>く<ruby>日本語<rt>にほんご</rt></ruby>の<ruby>基本<rt>きほん</rt></ruby><ruby>構文<rt>こうぶん</rt></ruby>です。「コーヒーは<ruby>飲<rt>の</rt></ruby>みますが、<ruby>紅茶<rt>こうちゃ</rt></ruby>は<ruby>飲<rt>の</rt></ruby>みません」「<ruby>平日<rt>へいじつ</rt></ruby>は<ruby>忙<rt>いそが</rt></ruby>しいですが、<ruby>日曜日<rt>にちようび</rt></ruby>はゆっくり<ruby>休<rt>やす</rt></ruby>めます」のように、<ruby>好<rt>この</rt></ruby>み・<ruby>能力<rt>のうりょく</rt></ruby>・<ruby>予定<rt>よてい</rt></ruby>・<ruby>特徴<rt>とくちょう</rt></ruby>の<ruby>違<rt>ちが</rt></ruby>いを<ruby>相手<rt>あいて</rt></ruby>に<ruby>一目<rt>いちもく</rt></ruby>で<ruby>分<rt>わ</rt></ruby>かりやすく<ruby>伝<rt>つた</rt></ruby>える<ruby>力<rt>ちから</rt></ruby>があります。<ruby>日本語<rt>にほんご</rt></ruby>の「は」には<ruby>主題<rt>しゅだい</rt></ruby>だけでなく「<ruby>他<rt>た</rt></ruby>と<ruby>区別<rt>くべつ</rt></ruby>して<ruby>対比<rt>たいひ</rt></ruby>する」<ruby>重要<rt>じゅうよう</rt></ruby>な<ruby>働<rt>はたら</rt></ruby>きがあるため、この<ruby>構文<rt>こうぶん</rt></ruby>を<ruby>身<rt>み</rt></ruby>につけると<ruby>自然<rt>しぜん</rt></ruby>な<ruby>話し方<rt>はなしかた</rt></ruby>がぐっと<ruby>上達<rt>じょうたつ</rt></ruby>します。なお、<ruby>後半<rt>こうはん</rt></ruby>を<ruby>省略<rt>しょうりゃく</rt></ruby>して「ワインは<ruby>飲<rt>の</rt></ruby>みます」と<ruby>言<rt>い</rt></ruby>うだけでも「<ruby>他<rt>ほか</rt></ruby>のお<ruby>酒<rt>さけ</rt></ruby>はあまり<ruby>飲<rt>の</rt></ruby>まない」という<ruby>含<rt>ふく</rt></ruby>みが<ruby>生<rt>う</rt></ruby>まれます。",
+    "nuance_en": "This foundational structure places two items, people, places, or time periods side by side to draw a crisp contrast ('A is ..., whereas B is ...'). It lets you clearly explain differences in preferences, abilities, schedules, or traits—such as 'I drink coffee, but I don't drink black tea.' Mastering this contrastive function of 'wa' is a major step toward natural Japanese, because even a single contrastive 'wa' (e.g., 'Wain wa nomimasu') subtly implies a contrast with other drinks.",
+    "trap_ja": "<ruby>最<rt>もっと</rt></ruby>も<ruby>多<rt>おお</rt></ruby>いミスは、<ruby>目的<rt>もくてき</rt></ruby><ruby>語<rt>ご</rt></ruby>や<ruby>主語<rt>しゅご</rt></ruby>を<ruby>対比<rt>たいひ</rt></ruby>させるときに「を」「が」を<ruby>消<rt>け</rt></ruby>し<ruby>忘<rt>わす</rt></ruby>れて「コーヒーをは<ruby>飲<rt>の</rt></ruby>みますが」としてしまう<ruby>誤用<rt>ごよう</rt></ruby>です。<ruby>逆<rt>ぎゃく</rt></ruby>に「に・で・から」を<ruby>消<rt>け</rt></ruby>してしまうと<ruby>意味<rt>いみ</rt></ruby>が<ruby>曖昧<rt>あいまい</rt></ruby>になることがあるため、「<ruby>北海道<rt>ほっかいどう</rt></ruby>には<ruby>行<rt>い</rt></ruby>きましたが」のように<ruby>残<rt>のこ</rt></ruby>す<ruby>練習<rt>れんしゅう</rt></ruby>が<ruby>大切<rt>たいせつ</rt></ruby>です。また、<ruby>逆<rt>ぎゃく</rt></ruby>の<ruby>事実<rt>じじつ</rt></ruby>を<ruby>比<rt>くら</rt></ruby>べる<ruby>場面<rt>ばめん</rt></ruby>で<ruby>理由<rt>りゆう</rt></ruby>の「から／ので」を<ruby>使<rt>つか</rt></ruby>ってしまうミスにも<ruby>気<rt>き</rt></ruby>をつけましょう。",
+    "trap_en": "The most frequent error is forgetting to drop 'o' or 'ga' before contrastive 'wa' (e.g., 'koohii o wa' is ungrammatical). On the other hand, keep directional/locative particles like 'ni', 'de', and 'kara' before 'wa' ('Hokkaidou ni wa'). Also be careful not to link two contrasting clauses with reason conjunctions like 'kara' or 'node'.",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "<ruby>助詞<rt>じょし</rt></ruby>「を」は「は」と<ruby>重<rt>かさ</rt></ruby>ねられないため、<ruby>消<rt>け</rt></ruby>して「コーヒーは〜<ruby>紅茶<rt>こうちゃ</rt></ruby>は」にします。",
+        "reason_en": "'O' cannot combine with 'wa'; drop 'o' and use 'koohii wa ... koucha wa'.",
+        "sentence": "コーヒーをは<ruby>飲<rt>の</rt></ruby>みますが、<ruby>紅茶<rt>こうちゃ</rt></ruby>をは<ruby>飲<rt>の</rt></ruby>みません。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "<ruby>夏<rt>なつ</rt></ruby>と<ruby>冬<rt>ふゆ</rt></ruby>の<ruby>対比<rt>たいひ</rt></ruby>に<ruby>理由<rt>りゆう</rt></ruby>の「から」は<ruby>不自然<rt>ふしぜん</rt></ruby>なので、<ruby>対比<rt>たいひ</rt></ruby>の「が」で<ruby>結<rt>むす</rt></ruby>びます。",
+        "reason_en": "'Kara' expresses cause/reason, not contrast; link opposite seasons with 'ga'.",
+        "sentence": "<ruby>夏<rt>なつ</rt></ruby>は<ruby>暑<rt>あつ</rt></ruby>いから、<ruby>冬<rt>ふゆ</rt></ruby>はとても<ruby>寒<rt>さむ</rt></ruby>いです。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "「<ruby>駅<rt>えき</rt></ruby>までは〜<ruby>大学<rt>だいがく</rt></ruby>までは」と<ruby>助詞<rt>じょし</rt></ruby>「まで」の<ruby>後<rt>うし</rt></ruby>ろに「は」を<ruby>重<rt>かさ</rt></ruby>ねて<ruby>明快<rt>めいかい</rt></ruby>に<ruby>対比<rt>たいひ</rt></ruby>しています。",
+        "reason_en": "Attaching 'wa' after 'made' cleanly contrasts the two legs of the commute.",
+        "sentence": "はるみの<ruby>駅<rt>えき</rt></ruby>までは<ruby>電車<rt>でんしゃ</rt></ruby>で<ruby>行<rt>い</rt></ruby>きましたが、<ruby>駅<rt>えき</rt></ruby>から<ruby>大学<rt>だいがく</rt></ruby>までは<ruby>歩<rt>ある</rt></ruby>きました。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "〜けれど／〜けど",
+        "form_en": "but / whereas (conversational)",
+        "badge": "口語・柔らかい",
+        "badge_type": "good",
+        "nuance_ja": "「〜が」とまったく<ruby>同<rt>おな</rt></ruby>じ<ruby>対比<rt>たいひ</rt></ruby><ruby>構文<rt>こうぶん</rt></ruby>を<ruby>作<rt>つく</rt></ruby>れますが、より<ruby>話し言葉<rt>はなしことば</rt></ruby><ruby>的<rt>てき</rt></ruby>で<ruby>柔<rt>やわ</rt></ruby>らかい<ruby>響<rt>ひび</rt></ruby>きになります。",
+        "nuance_en": "Forms the exact same contrastive pattern as '~ga', with a warmer, more conversational tone.",
+        "example": "<ruby>漢字<rt>かんじ</rt></ruby>を<ruby>読<rt>よ</rt></ruby>むのは<ruby>好<rt>す</rt></ruby>きだけど、<ruby>書<rt>か</rt></ruby>くのはちょっと<ruby>大変<rt>たいへん</rt></ruby>です。"
+      },
+      {
+        "form": "〜のに",
+        "form_en": "even though ~ (surprise/regret)",
+        "badge": "不満・意外",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>単<rt>たん</rt></ruby>なる<ruby>客観<rt>きゃっかん</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>対比<rt>たいひ</rt></ruby>ではなく、<ruby>予想<rt>よそう</rt></ruby>に<ruby>反<rt>はん</rt></ruby>した<ruby>驚<rt>おどろ</rt></ruby>きや<ruby>残念<rt>ざんねん</rt></ruby>な<ruby>気持<rt>きも</rt></ruby>ちを<ruby>表<rt>あらわ</rt></ruby>すときに<ruby>使<rt>つか</rt></ruby>います。",
+        "nuance_en": "Expresses surprise, disappointment, or frustration at an unexpected outcome rather than neutral contrast.",
+        "example": "たくさん<ruby>練習<rt>れんしゅう</rt></ruby>したのに、<ruby>本番<rt>ほんばん</rt></ruby>では<ruby>少<rt>すこ</rt></ruby>し<ruby>緊張<rt>きんちょう</rt></ruby>してしまいました。"
+      },
+      {
+        "form": "〜し、〜し",
+        "form_en": "both ~ and ~ (parallel listing)",
+        "badge": "並列・理由",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>反対<rt>はんたい</rt></ruby>の<ruby>事実<rt>じじつ</rt></ruby>を<ruby>比<rt>くら</rt></ruby>べるのではなく、<ruby>同<rt>おな</rt></ruby>じ<ruby>方向<rt>ほうこう</rt></ruby>（<ruby>良<rt>よ</rt></ruby>い<ruby>点<rt>てん</rt></ruby><ruby>同士<rt>どうし</rt></ruby>・<ruby>理由<rt>りゆう</rt></ruby><ruby>同士<rt>どうし</rt></ruby>など）の<ruby>事実<rt>じじつ</rt></ruby>を<ruby>重<rt>かさ</rt></ruby>ねて<ruby>挙<rt>あ</rt></ruby>げます。",
+        "nuance_en": "Stacks facts or reasons pointing in the same direction rather than contrasting opposites.",
+        "example": "この<ruby>部屋<rt>へや</rt></ruby>は<ruby>駅<rt>えき</rt></ruby>からも<ruby>近<rt>ちか</rt></ruby>いし、<ruby>日当<rt>ひあ</rt></ruby>たりもよいです。"
+      }
+    ]
+  },
+  "116": {
+    "formula": "<ruby>普通<rt>ふつう</rt></ruby><ruby>形<rt>けい</rt></ruby>（な<ruby>形容詞<rt>けいようし</rt></ruby>・<ruby>名詞<rt>めいし</rt></ruby>の「だ」<ruby>削除<rt>さくじょ</rt></ruby>）＋<strong>じゃないか／ではないか</strong>（<ruby>丁寧<rt>ていねい</rt></ruby>：<strong>じゃないですか／のではないでしょうか</strong>）",
+    "notes_ja": "<ruby>動詞<rt>どうし</rt></ruby>・い<ruby>形容詞<rt>けいようし</rt></ruby>の<ruby>普通<rt>ふつう</rt></ruby><ruby>形<rt>けい</rt></ruby>と、な<ruby>形容詞<rt>けいようし</rt></ruby>・<ruby>名詞<rt>めいし</rt></ruby>の<ruby>語幹<rt>ごかん</rt></ruby>（だ<ruby>削除<rt>さくじょ</rt></ruby>）に<ruby>接続<rt>せつぞく</rt></ruby>します。<ruby>誘<rt>さそ</rt></ruby>いの<ruby>用法<rt>ようほう</rt></ruby>では<ruby>動詞<rt>どうし</rt></ruby>の<ruby>意向<rt>いこう</rt></ruby><ruby>形<rt>けい</rt></ruby>に<ruby>続<rt>つづ</rt></ruby>けて「<ruby>行<rt>い</rt></ruby>こうじゃないか」とします。<ruby>丁寧<rt>ていねい</rt></ruby>な<ruby>場<rt>ば</rt></ruby>では「〜じゃないですか」や、より<ruby>控<rt>ひか</rt></ruby>えめに<ruby>意見<rt>いけん</rt></ruby>を<ruby>述<rt>の</rt></ruby>べる「〜のではないでしょうか」を<ruby>使<rt>つか</rt></ruby>うのが<ruby>自然<rt>しぜん</rt></ruby>です。",
+    "notes_en": "Attach to the plain form of verbs and i-adjectives, or the stem (drop 'da') of na-adjectives and nouns. For enthusiastic suggestions, attach to the volitional form ('ikou ja nai ka'). In polite settings, use '~ja nai desu ka' or the soft opinion form '~no de wa nai deshou ka'.",
+    "nuance_ja": "<ruby>文脈<rt>ぶんみゃく</rt></ruby>とイントネーションによって<ruby>大<rt>おお</rt></ruby>きく3つの<ruby>働<rt>はたら</rt></ruby>きを<ruby>持<rt>も</rt></ruby>つ<ruby>豊<rt>ゆた</rt></ruby>かな<ruby>表現<rt>ひょうげん</rt></ruby>です。【<ruby>用法<rt>ようほう</rt></ruby>1：<ruby>気<rt>き</rt></ruby>づき・<ruby>驚<rt>おどろ</rt></ruby>き】「あっ、もう<ruby>雪<rt>ゆき</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>っているじゃないか！」のように、<ruby>目<rt>め</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>の<ruby>意外<rt>いがい</rt></ruby>な<ruby>事実<rt>じじつ</rt></ruby>を<ruby>見<rt>み</rt></ruby>つけたときの<ruby>感情<rt>かんじょう</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>します。【<ruby>用法<rt>ようほう</rt></ruby>2：<ruby>同意<rt>どうい</rt></ruby><ruby>確認<rt>かくにん</rt></ruby>・<ruby>意見<rt>いけん</rt></ruby>】「この<ruby>店<rt>みせ</rt></ruby>、おいしいじゃないか」「<ruby>見直<rt>みなお</rt></ruby>したほうがいいのではないか」のように、<ruby>相手<rt>あいて</rt></ruby>の<ruby>共感<rt>きょうかん</rt></ruby>や<ruby>同意<rt>どうい</rt></ruby>を<ruby>求<rt>もと</rt></ruby>めます。【<ruby>用法<rt>ようほう</rt></ruby>3：<ruby>積極<rt>せっきょく</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>誘<rt>さそ</rt></ruby>い】<ruby>動詞<rt>どうし</rt></ruby>の<ruby>意向<rt>いこう</rt></ruby><ruby>形<rt>けい</rt></ruby>につけて「せっかく<ruby>来<rt>き</rt></ruby>たんだから<ruby>寄<rt>よ</rt></ruby>っていこうじゃないか」と<ruby>明<rt>あか</rt></ruby>るく<ruby>呼<rt>よ</rt></ruby>びかけます。なお、くだけた「〜じゃないか」はやや<ruby>男性<rt>だんせい</rt></ruby><ruby>語<rt>ご</rt></ruby>・<ruby>親<rt>した</rt></ruby>しい<ruby>間柄<rt>あいだがら</rt></ruby><ruby>寄<rt>よ</rt></ruby>りの<ruby>響<rt>ひび</rt></ruby>きがあるため、<ruby>男女<rt>だんじょ</rt></ruby><ruby>問<rt>と</rt></ruby>わず<ruby>丁寧<rt>ていねい</rt></ruby>に<ruby>話<rt>はな</rt></ruby>すときは「〜じゃないですか」「〜のではないでしょうか」を<ruby>選<rt>えら</rt></ruby>びます。",
+    "nuance_en": "This versatile pattern has three core functions depending on context and intonation. [1] Sudden realization/surprise: 'Look, it's snowing already!' [2] Seeking agreement or offering a gentle opinion: 'This place is tasty, isn't it?' or politely '~no de wa nai deshou ka' ('Wouldn't it be better to...?'). [3] Enthusiastic suggestion with the volitional form: 'Why don't we stop by!' Because plain '~ja nai ka' can sound slightly masculine or blunt, use '~ja nai desu ka' or '~no de wa nai deshou ka' for neutral polite speech.",
+    "trap_ja": "<ruby>形<rt>かたち</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>で<ruby>否定<rt>ひてい</rt></ruby>の「じゃない」が<ruby>入<rt>はい</rt></ruby>っているため、「〜ではない」という<ruby>否定<rt>ひてい</rt></ruby>の<ruby>意味<rt>いみ</rt></ruby>に<ruby>直訳<rt>ちょくやく</rt></ruby>してしまうのが<ruby>最大<rt>さいだい</rt></ruby>の<ruby>落とし穴<rt>おとしあな</rt></ruby>です。「きれいじゃないか」は「とてもきれいだね！」という<ruby>強<rt>つよ</rt></ruby>い<ruby>肯定<rt>こうてい</rt></ruby>の<ruby>感情<rt>かんじょう</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>します。また、<ruby>名詞<rt>めいし</rt></ruby>やな<ruby>形容詞<rt>けいようし</rt></ruby>の<ruby>後<rt>うし</rt></ruby>ろに「だ」を<ruby>残<rt>のこ</rt></ruby>すミス（<ruby>例<rt>れい</rt></ruby>：<ruby>便利<rt>べんり</rt></ruby>だじゃないか）や、<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>に<ruby>直接<rt>ちょくせつ</rt></ruby>「〜じゃないか」と<ruby>言<rt>い</rt></ruby>って<ruby>失礼<rt>しつれい</rt></ruby>になるケースにも<ruby>注意<rt>ちゅうい</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>です。",
+    "trap_en": "Because it contains the negative form 'ja nai', learners often misinterpret it literally as a negation—in fact, 'kirei ja nai ka' expresses strong affirmative admiration ('Wow, it's pretty!'). Also avoid leaving 'da' before 'ja nai ka' (never 'benri da ja nai ka'), and never use blunt '~ja nai ka' toward superiors.",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "<ruby>動詞<rt>どうし</rt></ruby>の<ruby>後<rt>うし</rt></ruby>ろに「だ」は<ruby>不要<rt>ふよう</rt></ruby>で、そのまま「<ruby>忘<rt>わす</rt></ruby>れてきたじゃないか」とします。",
+        "reason_en": "Do not insert 'da' after a verb; attach 'ja nai ka' directly to the plain form.",
+        "sentence": "あっ、<ruby>財布<rt>さいふ</rt></ruby>を<ruby>忘<rt>わす</rt></ruby>れてきただじゃないか。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "な<ruby>形容詞<rt>けいようし</rt></ruby>「<ruby>静<rt>しず</rt></ruby>か」の<ruby>後<rt>うし</rt></ruby>ろに「だ」はつけず、「<ruby>静<rt>しず</rt></ruby>かじゃないか」にします。",
+        "reason_en": "Drop 'da' after na-adjectives -> 'shizuka ja nai ka'.",
+        "sentence": "ここは<ruby>図書館<rt>としょかん</rt></ruby>だから、とても<ruby>静<rt>しず</rt></ruby>かだじゃないか。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "<ruby>動詞<rt>どうし</rt></ruby><ruby>普通<rt>ふつう</rt></ruby><ruby>形<rt>けい</rt></ruby>「<ruby>咲<rt>さ</rt></ruby>き<ruby>始<rt>はじ</rt></ruby>めている」に「じゃないか」をつけ、<ruby>嬉<rt>うれ</rt></ruby>しい<ruby>発見<rt>はっけん</rt></ruby>を<ruby>生き生<rt>いきい</rt></ruby>きと<ruby>表<rt>あらわ</rt></ruby>しています。",
+        "reason_en": "Plain verb + 'ja nai ka' vividly expresses a pleasant, sudden discovery.",
+        "sentence": "<ruby>見<rt>み</rt></ruby>てごらん、ことほ<ruby>公園<rt>こうえん</rt></ruby>の<ruby>桜<rt>さくら</rt></ruby>がもう<ruby>咲<rt>さ</rt></ruby>き<ruby>始<rt>はじ</rt></ruby>めているじゃないか。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "〜でしょう／〜だろう",
+        "form_en": "right? / probably ~",
+        "badge": "推量・確認",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>推量<rt>すいりょう</rt></ruby>や<ruby>穏<rt>おだ</rt></ruby>やかな<ruby>同意<rt>どうい</rt></ruby><ruby>確認<rt>かくにん</rt></ruby>に<ruby>使<rt>つか</rt></ruby>います。「〜じゃないか」のようなハッとした<ruby>発見<rt>はっけん</rt></ruby>の<ruby>驚<rt>おどろ</rt></ruby>きは<ruby>薄<rt>うす</rt></ruby>めです。",
+        "nuance_en": "Used for conjecture or gentle confirmation, without the sudden-discovery punch of '~ja nai ka'.",
+        "example": "<ruby>明日<rt>あした</rt></ruby>は<ruby>晴<rt>は</rt></ruby>れるでしょうから、<ruby>洗濯<rt>せんたく</rt></ruby><ruby>物<rt>ぶつ</rt></ruby>がよく<ruby>乾<rt>かわ</rt></ruby>きますよ。"
+      },
+      {
+        "form": "〜ではないでしょうか",
+        "form_en": "wouldn't it be ~? (polite)",
+        "badge": "丁寧・提案",
+        "badge_type": "good",
+        "nuance_ja": "ビジネスや<ruby>改<rt>あらた</rt></ruby>まった<ruby>場<rt>ば</rt></ruby>で、<ruby>自分<rt>じぶん</rt></ruby>の<ruby>意見<rt>いけん</rt></ruby>や<ruby>提案<rt>ていあん</rt></ruby>を<ruby>角<rt>かく</rt></ruby>を<ruby>立<rt>た</rt></ruby>てずに<ruby>柔<rt>やわ</rt></ruby>らかく<ruby>伝<rt>つた</rt></ruby>える<ruby>定番<rt>ていばん</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>です。",
+        "nuance_en": "The go-to polite expression in business and formal discussion for presenting an opinion softly.",
+        "example": "この<ruby>日程<rt>にってい</rt></ruby>のほうが<ruby>参加<rt>さんか</rt></ruby>しやすいのではないでしょうか。"
+      },
+      {
+        "form": "〜よね",
+        "form_en": "isn't it / right? (casual)",
+        "badge": "口語・共感",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>相手<rt>あいて</rt></ruby>も<ruby>同<rt>おな</rt></ruby>じ<ruby>意見<rt>いけん</rt></ruby>・<ruby>知識<rt>ちしき</rt></ruby>を<ruby>持<rt>も</rt></ruby>っている<ruby>前提<rt>ぜんてい</rt></ruby>で、<ruby>親<rt>した</rt></ruby>しみを<ruby>込<rt>こ</rt></ruby>めて<ruby>共感<rt>きょうかん</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>する<ruby>口語<rt>こうご</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>です。",
+        "nuance_en": "Warm casual confirmation assuming the listener shares the same knowledge or feeling.",
+        "example": "ななほカフェのチーズケーキ、すごくおいしいよね。"
+      }
+    ]
+  },
+  "117": {
+    "formula": "<ruby>普通<rt>ふつう</rt></ruby><ruby>形<rt>けい</rt></ruby>（な<ruby>形容詞<rt>けいようし</rt></ruby>・<ruby>名詞<rt>めいし</rt></ruby>の「だ」<ruby>削除<rt>さくじょ</rt></ruby>）＋<strong>かな／かしら／かい</strong>",
+    "notes_ja": "いずれも<ruby>文末<rt>ぶんまつ</rt></ruby>につく<ruby>終<rt>おわり</rt></ruby><ruby>助詞<rt>じょし</rt></ruby>で、<ruby>動詞<rt>どうし</rt></ruby>・い<ruby>形容詞<rt>けいようし</rt></ruby>の<ruby>普通<rt>ふつう</rt></ruby><ruby>形<rt>けい</rt></ruby>と、な<ruby>形容詞<rt>けいようし</rt></ruby>・<ruby>名詞<rt>めいし</rt></ruby>の<ruby>語幹<rt>ごかん</rt></ruby>（だ<ruby>削除<rt>さくじょ</rt></ruby>）にそのまま<ruby>接続<rt>せつぞく</rt></ruby>します（<ruby>例<rt>れい</rt></ruby>：<ruby>晴<rt>は</rt></ruby>れるかな、<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>かしら、<ruby>元気<rt>げんき</rt></ruby>かい）。「かな」「かしら」は<ruby>疑問<rt>ぎもん</rt></ruby><ruby>詞<rt>ことば</rt></ruby>のある<ruby>文<rt>ぶん</rt></ruby>にも<ruby>使<rt>つか</rt></ruby>えますが、「かい」ははい・いいえで<ruby>答<rt>こた</rt></ruby>える<ruby>疑問<rt>ぎもん</rt></ruby><ruby>文<rt>ぶん</rt></ruby>にのみ<ruby>使<rt>つか</rt></ruby>う<ruby>点<rt>てん</rt></ruby>が<ruby>大切<rt>たいせつ</rt></ruby>です。",
+    "notes_en": "All three are sentence-final particles attaching to the plain form of verbs/i-adjectives or the stem (no 'da') of na-adjectives/nouns (e.g., 'hareru ka na', 'daijoubu kashira', 'genki kai'). While 'ka na' and 'kashira' work with any question, 'kai' is used ONLY for yes/no questions.",
+    "nuance_ja": "<ruby>話し手<rt>はなして</rt></ruby>の<ruby>心<rt>こころ</rt></ruby>のつぶやき（<ruby>自問<rt>じもん</rt></ruby>）や、<ruby>親<rt>した</rt></ruby>しい<ruby>相手<rt>あいて</rt></ruby>への<ruby>柔<rt>やわ</rt></ruby>らかい<ruby>問<rt>と</rt></ruby>いかけを<ruby>表<rt>あらわ</rt></ruby>す3つの<ruby>終<rt>おわり</rt></ruby><ruby>助詞<rt>じょし</rt></ruby>です。「〜かな」は<ruby>性別<rt>せいべつ</rt></ruby>や<ruby>年齢<rt>ねんれい</rt></ruby>を<ruby>問<rt>と</rt></ruby>わず<ruby>日常<rt>にちじょう</rt></ruby>で<ruby>最<rt>もっと</rt></ruby>もよく<ruby>使<rt>つか</rt></ruby>われ、「<ruby>明日<rt>あした</rt></ruby>は<ruby>晴<rt>は</rt></ruby>れるかな」という<ruby>独り言<rt>ひとりごと</rt></ruby>から「ちょっと<ruby>手伝<rt>てつだ</rt></ruby>ってくれるかな」という<ruby>遠慮<rt>えんりょ</rt></ruby>がちな<ruby>依頼<rt>いらい</rt></ruby>まで<ruby>幅広<rt>はばひろ</rt></ruby>く<ruby>活躍<rt>かつやく</rt></ruby>します。「〜かしら」は「〜かな」と<ruby>同様<rt>どうよう</rt></ruby>に「〜だろうか」と<ruby>自問<rt>じもん</rt></ruby>する<ruby>表現<rt>ひょうげん</rt></ruby>ですが、<ruby>上品<rt>じょうひん</rt></ruby>で<ruby>柔<rt>やわ</rt></ruby>らかな<ruby>響<rt>ひび</rt></ruby>きがあり、<ruby>主<rt>おも</rt></ruby>に<ruby>女性<rt>じょせい</rt></ruby><ruby>言葉<rt>ことば</rt></ruby>として<ruby>使<rt>つか</rt></ruby>われます。「〜かい」は<ruby>家族<rt>かぞく</rt></ruby>や<ruby>後輩<rt>こうはい</rt></ruby>など<ruby>親<rt>した</rt></ruby>しい<ruby>相手<rt>あいて</rt></ruby>に「<ruby>元気<rt>げんき</rt></ruby>かい？」「もう<ruby>終<rt>お</rt></ruby>わったかい？」と<ruby>温<rt>あたた</rt></ruby>かく<ruby>尋<rt>たず</rt></ruby>ねる<ruby>表現<rt>ひょうげん</rt></ruby>で、<ruby>主<rt>おも</rt></ruby>に<ruby>男性<rt>だんせい</rt></ruby>や<ruby>年配<rt>ねんぱい</rt></ruby>の<ruby>話し手<rt>はなして</rt></ruby>が<ruby>用<rt>もち</rt></ruby>います。",
+    "nuance_en": "These three sentence-final particles express self-questioning ('I wonder...') or warm, casual questions. 'Ka na' is completely gender-neutral and ubiquitous in daily life, covering both musing aloud ('I wonder if it'll be sunny') and soft requests ('Could you help me?'). 'Kashira' also means 'I wonder...' with a soft, graceful, traditionally feminine nuance. 'Kai' is a gentle yes/no question ending directed to friends, family, or younger people, traditionally associated with male or older speakers.",
+    "trap_ja": "<ruby>最<rt>もっと</rt></ruby>も<ruby>多<rt>おお</rt></ruby>い<ruby>接続<rt>せつぞく</rt></ruby>ミスは、<ruby>名詞<rt>めいし</rt></ruby>やな<ruby>形容詞<rt>けいようし</rt></ruby>の<ruby>後<rt>うし</rt></ruby>ろに「だ」を<ruby>入<rt>い</rt></ruby>れてしまう<ruby>誤用<rt>ごよう</rt></ruby>（<ruby>例<rt>れい</rt></ruby>：<ruby>晴<rt>は</rt></ruby>れだかな、<ruby>元気<rt>げんき</rt></ruby>だかい）です。<ruby>必<rt>かなら</rt></ruby>ず「だ」を<ruby>省<rt>はぶ</rt></ruby>きます。また、「〜かい」は「はい／いいえ」で<ruby>答<rt>こた</rt></ruby>えられる<ruby>疑問<rt>ぎもん</rt></ruby><ruby>文<rt>ぶん</rt></ruby><ruby>専用<rt>せんよう</rt></ruby>のため、「<ruby>今<rt>いま</rt></ruby><ruby>何<rt>なん</rt></ruby><ruby>時<rt>じ</rt></ruby>かい？」「どこへ<ruby>行<rt>い</rt></ruby>くかい？」のように<ruby>疑問<rt>ぎもん</rt></ruby><ruby>詞<rt>ことば</rt></ruby>と<ruby>組み合<rt>くみあ</rt></ruby>わせるのは<ruby>不自然<rt>ふしぜん</rt></ruby>です（<ruby>疑問<rt>ぎもん</rt></ruby><ruby>詞<rt>ことば</rt></ruby>のときは「〜だい」を<ruby>使<rt>つか</rt></ruby>います）。さらに3つともくだけた<ruby>表現<rt>ひょうげん</rt></ruby>なので、<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>には「〜でしょうか」を<ruby>使<rt>つか</rt></ruby>いましょう。",
+    "trap_en": "The most common error is leaving 'da' after nouns or na-adjectives (never 'hare da ka na' or 'genki da kai'). Also remember that 'kai' is strictly for yes/no questions—do not pair it with question words like 'nanji' or 'doko' (use 'dai' or 'ka na' instead). Since all three are casual, switch to '~deshou ka' with superiors.",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "<ruby>名詞<rt>めいし</rt></ruby>「<ruby>晴<rt>は</rt></ruby>れ」の<ruby>後<rt>うし</rt></ruby>ろに「だ」はつけず、「<ruby>晴<rt>は</rt></ruby>れかな」とします。",
+        "reason_en": "Drop 'da' after nouns before 'ka na' -> 'hare ka na'.",
+        "sentence": "<ruby>明日<rt>あした</rt></ruby>の<ruby>天気<rt>てんき</rt></ruby>は<ruby>晴<rt>は</rt></ruby>れだかな。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "な<ruby>形容詞<rt>けいようし</rt></ruby>「<ruby>静<rt>しず</rt></ruby>か」の<ruby>後<rt>うし</rt></ruby>ろにも「だ」は<ruby>不要<rt>ふよう</rt></ruby>で、「<ruby>静<rt>しず</rt></ruby>かかしら」が<ruby>正<rt>ただ</rt></ruby>しい<ruby>形<rt>かたち</rt></ruby>です。",
+        "reason_en": "Drop 'da' after na-adjectives before 'kashira' -> 'shizuka kashira'.",
+        "sentence": "この<ruby>部屋<rt>へや</rt></ruby>は<ruby>静<rt>しず</rt></ruby>かだかしら。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "<ruby>動詞<rt>どうし</rt></ruby>の<ruby>普通<rt>ふつう</rt></ruby><ruby>形<rt>けい</rt></ruby>「<ruby>開<rt>あ</rt></ruby>いている」に<ruby>直接<rt>ちょくせつ</rt></ruby>「かな」をつけた、<ruby>自然<rt>しぜん</rt></ruby>で<ruby>生き生<rt>いきい</rt></ruby>きとした<ruby>自問<rt>じもん</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>です。",
+        "reason_en": "Plain verb 'aite iru' + 'ka na' expresses a natural everyday 'I wonder...'.",
+        "sentence": "もうすぐ<ruby>五<rt>ご</rt></ruby><ruby>時<rt>じ</rt></ruby>だけど、ななほカフェはまだ<ruby>開<rt>あ</rt></ruby>いているかな。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "〜だろうか／〜でしょうか",
+        "form_en": "I wonder ~ / polite question",
+        "badge": "丁寧・書き言葉",
+        "badge_type": "good",
+        "nuance_ja": "「〜かな／〜かしら」の<ruby>改<rt>あらた</rt></ruby>まった<ruby>形<rt>かたち</rt></ruby>です。ビジネス<ruby>会話<rt>かいわ</rt></ruby>や<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>への<ruby>質問<rt>しつもん</rt></ruby>、<ruby>文章<rt>ぶんしょう</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で<ruby>広<rt>ひろ</rt></ruby>く<ruby>使<rt>つか</rt></ruby>われます。",
+        "nuance_en": "The polite/formal equivalent of 'ka na / kashira', suitable for business, superiors, and writing.",
+        "example": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>電車<rt>でんしゃ</rt></ruby>は<ruby>何<rt>なん</rt></ruby><ruby>時<rt>じ</rt></ruby>ごろ<ruby>到着<rt>とうちゃく</rt></ruby>するでしょうか。"
+      },
+      {
+        "form": "〜だい",
+        "form_en": "casual WH-question ending",
+        "badge": "疑問詞専用",
+        "badge_type": "neutral",
+        "nuance_ja": "「〜かい」と<ruby>対<rt>たい</rt></ruby>になる<ruby>終<rt>おわり</rt></ruby><ruby>助詞<rt>じょし</rt></ruby>で、「<ruby>何<rt>なに</rt></ruby>・どこ・いつ」などの<ruby>疑問<rt>ぎもん</rt></ruby><ruby>詞<rt>ことば</rt></ruby>がある<ruby>質問<rt>しつもん</rt></ruby>に<ruby>使<rt>つか</rt></ruby>います。",
+        "nuance_en": "The partner particle to 'kai', specifically used with WH-question words such as 'what', 'where', or 'when'.",
+        "example": "<ruby>健太<rt>けんた</rt></ruby>、その<ruby>大<rt>おお</rt></ruby>きな<ruby>箱<rt>はこ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>には<ruby>何<rt>なに</rt></ruby>が<ruby>入<rt>はい</rt></ruby>っているんだい？"
+      },
+      {
+        "form": "〜っけ",
+        "form_en": "what was it again?",
+        "badge": "記憶の確認",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>未知<rt>みち</rt></ruby>のことを<ruby>推測<rt>すいそく</rt></ruby>するのではなく、<ruby>以前<rt>いぜん</rt></ruby><ruby>知<rt>し</rt></ruby>っていたはずの<ruby>記憶<rt>きおく</rt></ruby>を<ruby>思い出<rt>おもいだ</rt></ruby>そうとするときに<ruby>使<rt>つか</rt></ruby>います。",
+        "nuance_en": "Used when trying to recall something you previously knew, rather than wondering about an unknown.",
+        "example": "あれ、<ruby>明日<rt>あした</rt></ruby>の<ruby>集合<rt>しゅうごう</rt></ruby><ruby>時間<rt>じかん</rt></ruby>は<ruby>九<rt>きゅう</rt></ruby><ruby>時半<rt>じはん</rt></ruby>だったっけ？"
+      }
+    ]
+  },
+  "118": {
+    "formula": "<ruby>動詞<rt>どうし</rt></ruby><ruby>辞書<rt>じしょ</rt></ruby><ruby>形<rt>けい</rt></ruby>・ない<ruby>形<rt>かたち</rt></ruby> ＋<strong>ように</strong>＋ <ruby>言<rt>い</rt></ruby>う／<ruby>伝<rt>つた</rt></ruby>える／<ruby>注意<rt>ちゅうい</rt></ruby>する／<ruby>頼<rt>たの</rt></ruby>む／お<ruby>願<rt>ねが</rt></ruby>いする",
+    "notes_ja": "「〜しなさい／〜してください」という<ruby>肯定<rt>こうてい</rt></ruby>の<ruby>指示<rt>しじ</rt></ruby>は「<ruby>動詞<rt>どうし</rt></ruby><ruby>辞書<rt>じしょ</rt></ruby><ruby>形<rt>けい</rt></ruby>＋ように」、「〜しないでください」という<ruby>禁止<rt>きんし</rt></ruby>の<ruby>指示<rt>しじ</rt></ruby>は「<ruby>動詞<rt>どうし</rt></ruby>ない<ruby>形<rt>かたち</rt></ruby>＋ように」にして、<ruby>後<rt>うし</rt></ruby>ろに「<ruby>言<rt>い</rt></ruby>う・<ruby>伝<rt>つた</rt></ruby>える・<ruby>注意<rt>ちゅうい</rt></ruby>する・<ruby>頼<rt>たの</rt></ruby>む」などの<ruby>伝達<rt>でんたつ</rt></ruby><ruby>動詞<rt>どうし</rt></ruby>を<ruby>続<rt>つづ</rt></ruby>けます。<ruby>指示<rt>しじ</rt></ruby>を<ruby>受<rt>う</rt></ruby>ける<ruby>相手<rt>あいて</rt></ruby>は<ruby>助詞<rt>じょし</rt></ruby>「に」で<ruby>示<rt>しめ</rt></ruby>します。",
+    "notes_en": "Use 'Verb dictionary form + you ni' for positive instructions ('to do ~') and 'Verb nai-form + you ni' for negative instructions ('not to do ~'), followed by a reporting verb such as 'iu' (tell), 'tsutaeru' (relay), 'chuui suru' (warn/remind), or 'tanomu' (ask). Mark the recipient with 'ni'.",
+    "nuance_ja": "<ruby>誰<rt>だれ</rt></ruby>かが<ruby>出<rt>だ</rt></ruby>した<ruby>指示<rt>しじ</rt></ruby>・<ruby>依頼<rt>いらい</rt></ruby>・<ruby>忠告<rt>ちゅうこく</rt></ruby>・<ruby>注意<rt>ちゅうい</rt></ruby>の<ruby>内容<rt>ないよう</rt></ruby>を、カギ<ruby>括弧<rt>かっこ</rt></ruby>の<ruby>直接<rt>ちょくせつ</rt></ruby><ruby>引用<rt>いんよう</rt></ruby>にせず<ruby>間接<rt>かんせつ</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>伝<rt>つた</rt></ruby>える<ruby>非常<rt>ひじょう</rt></ruby>に<ruby>実用<rt>じつよう</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>文型<rt>ぶんけい</rt></ruby>です。「<ruby>医者<rt>いしゃ</rt></ruby>に<ruby>毎日<rt>まいにち</rt></ruby><ruby>薬<rt>やく</rt></ruby>を<ruby>飲<rt>の</rt></ruby>むように<ruby>言<rt>い</rt></ruby>われた」「<ruby>部長<rt>ぶちょう</rt></ruby>に<ruby>遅<rt>おく</rt></ruby>れないように<ruby>注意<rt>ちゅうい</rt></ruby>された」「<ruby>田中<rt>たなか</rt></ruby>さんに<ruby>折り返<rt>おりかえ</rt></ruby>し<ruby>電話<rt>でんわ</rt></ruby>をするように<ruby>伝<rt>つた</rt></ruby>えた」のように、<ruby>学校<rt>がっこう</rt></ruby>・<ruby>家庭<rt>かてい</rt></ruby>・<ruby>病院<rt>びょういん</rt></ruby>・<ruby>職場<rt>しょくば</rt></ruby>での<ruby>伝言<rt>でんごん</rt></ruby>や<ruby>報告<rt>ほうこく</rt></ruby>に<ruby>欠<rt>か</rt></ruby>かせません。<ruby>後<rt>うし</rt></ruby>ろの<ruby>動詞<rt>どうし</rt></ruby>を<ruby>変<rt>か</rt></ruby>えることで、「<ruby>言<rt>い</rt></ruby>う（<ruby>一般<rt>いっぱん</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>指示<rt>しじ</rt></ruby>）」「<ruby>伝<rt>つた</rt></ruby>える（<ruby>伝言<rt>でんごん</rt></ruby>を<ruby>届<rt>とど</rt></ruby>ける）」「<ruby>注意<rt>ちゅうい</rt></ruby>する（<ruby>気<rt>き</rt></ruby>をつけるよう<ruby>促<rt>うなが</rt></ruby>す）」「<ruby>頼<rt>たの</rt></ruby>む／お<ruby>願<rt>ねが</rt></ruby>いする（<ruby>丁寧<rt>ていねい</rt></ruby>な<ruby>依頼<rt>いらい</rt></ruby>）」と<ruby>細<rt>こま</rt></ruby>かなニュアンスを<ruby>自在<rt>じざい</rt></ruby>に<ruby>描<rt>えが</rt></ruby>き<ruby>分<rt>わ</rt></ruby>けられる<ruby>点<rt>てん</rt></ruby>も<ruby>大<rt>おお</rt></ruby>きな<ruby>魅力<rt>みりょく</rt></ruby>です。",
+    "nuance_en": "This essential pattern reports instructions, requests, reminders, or warnings indirectly without quoting the speaker's exact words. It is indispensable in schools, hospitals, homes, and offices ('The doctor told me to take medicine daily', 'I asked Tanaka-san to call back'). By swapping the final verb, you can fine-tune the exact nuance: 'iu' (tell), 'tsutaeru' (pass along a message), 'chuui suru' (warn/remind), or 'tanomu / onegai suru' (request).",
+    "trap_ja": "<ruby>最<rt>もっと</rt></ruby>も<ruby>多<rt>おお</rt></ruby>い<ruby>誤用<rt>ごよう</rt></ruby>は、<ruby>直接<rt>ちょくせつ</rt></ruby><ruby>話法<rt>わほう</rt></ruby>の<ruby>表現<rt>ひょうげん</rt></ruby>をそのまま「ように」の<ruby>前<rt>まえ</rt></ruby>に<ruby>持ち込<rt>もちこ</rt></ruby>んでしまうミスです（<ruby>例<rt>れい</rt></ruby>：<ruby>飲<rt>の</rt></ruby>んでくださいように<ruby>言<rt>い</rt></ruby>われた、<ruby>走<rt>はし</rt></ruby>るなように<ruby>注意<rt>ちゅうい</rt></ruby>した）。<ruby>必<rt>かなら</rt></ruby>ず「<ruby>辞書<rt>じしょ</rt></ruby><ruby>形<rt>けい</rt></ruby>」または「ない<ruby>形<rt>かたち</rt></ruby>」に<ruby>変換<rt>へんかん</rt></ruby>してください。また、「〜と<ruby>言<rt>い</rt></ruby>う」との<ruby>違<rt>ちが</rt></ruby>いにも<ruby>要注意<rt>ようちゅうい</rt></ruby>で、「<ruby>先生<rt>せんせい</rt></ruby>は<ruby>明日<rt>あした</rt></ruby><ruby>早<rt>はや</rt></ruby>く<ruby>来<rt>く</rt></ruby>ると<ruby>言<rt>い</rt></ruby>った」は「<ruby>先生<rt>せんせい</rt></ruby><ruby>自身<rt>じしん</rt></ruby>が<ruby>早<rt>はや</rt></ruby>く<ruby>来<rt>く</rt></ruby>る」という<ruby>意味<rt>いみ</rt></ruby>になり、<ruby>指示<rt>しじ</rt></ruby>を<ruby>伝<rt>つた</rt></ruby>えるには<ruby>必<rt>かなら</rt></ruby>ず「<ruby>来<rt>く</rt></ruby>るように<ruby>言<rt>い</rt></ruby>った」とする<ruby>必要<rt>ひつよう</rt></ruby>があります。",
+    "trap_en": "The #1 trap is leaving direct-command forms before 'you ni' (never 'nonde kudasai you ni' or 'hashiru na you ni'); always convert them to the dictionary form or 'nai'-form. Also distinguish '~you ni iu' from '~to iu': 'Sensei wa ashita hayaku kuru to itta' means the teacher themselves will come early, NOT that they told you to come early.",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「〜てください」は「ように」につながらないため、<ruby>辞書<rt>じしょ</rt></ruby><ruby>形<rt>けい</rt></ruby>の「<ruby>飲<rt>の</rt></ruby>むように」に<ruby>変<rt>か</rt></ruby>えます。",
+        "reason_en": "'~te kudasai' cannot precede 'you ni'; convert it to dictionary form 'nomu you ni'.",
+        "sentence": "<ruby>医者<rt>いしゃ</rt></ruby>に<ruby>毎日<rt>まいにち</rt></ruby><ruby>薬<rt>やく</rt></ruby>を<ruby>飲<rt>の</rt></ruby>んでくださいように<ruby>言<rt>い</rt></ruby>われました。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "<ruby>禁止<rt>きんし</rt></ruby><ruby>形<rt>けい</rt></ruby>「<ruby>走<rt>はし</rt></ruby>るな」は<ruby>使<rt>つか</rt></ruby>えないため、ない<ruby>形<rt>かたち</rt></ruby>の「<ruby>走<rt>はし</rt></ruby>らないように」にします。",
+        "reason_en": "Prohibitive 'hashiru na' cannot precede 'you ni'; use the 'nai'-form 'hashiranai you ni'.",
+        "sentence": "<ruby>先生<rt>せんせい</rt></ruby>は<ruby>私<rt>わたし</rt></ruby>たちに、<ruby>廊下<rt>ろうか</rt></ruby>を<ruby>走<rt>はし</rt></ruby>るなように<ruby>注意<rt>ちゅうい</rt></ruby>しました。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "<ruby>動詞<rt>どうし</rt></ruby><ruby>辞書<rt>じしょ</rt></ruby><ruby>形<rt>けい</rt></ruby>「<ruby>送<rt>おく</rt></ruby>る」＋「ように<ruby>注意<rt>ちゅうい</rt></ruby>しました」で、<ruby>職場<rt>しょくば</rt></ruby>での<ruby>間接<rt>かんせつ</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>指導<rt>しどう</rt></ruby>を<ruby>的確<rt>てきかく</rt></ruby>に<ruby>表<rt>あらわ</rt></ruby>しています。",
+        "reason_en": "Dictionary form 'okuru' + 'you ni chuui shimashita' accurately reports workplace guidance.",
+        "sentence": "<ruby>部長<rt>ぶちょう</rt></ruby>は<ruby>新入<rt>しんにゅう</rt></ruby><ruby>社員<rt>しゃいん</rt></ruby>に、<ruby>大切<rt>たいせつ</rt></ruby>な<ruby>書類<rt>しょるい</rt></ruby>は<ruby>必<rt>かなら</rt></ruby>ず<ruby>確認<rt>かくにん</rt></ruby>してから<ruby>送<rt>おく</rt></ruby>るように<ruby>注意<rt>ちゅうい</rt></ruby>しました。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "「〜てください」と<ruby>言<rt>い</rt></ruby>う",
+        "form_en": "say 'Please do ~' (direct quote)",
+        "badge": "直接引用",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>相手<rt>あいて</rt></ruby>が<ruby>実際<rt>じっさい</rt></ruby>に<ruby>口<rt>くち</rt></ruby>にした<ruby>言葉<rt>ことば</rt></ruby>や<ruby>丁寧<rt>ていねい</rt></ruby>さをそのまま<ruby>再現<rt>さいげん</rt></ruby>して<ruby>引用<rt>いんよう</rt></ruby>する<ruby>表現<rt>ひょうげん</rt></ruby>です。",
+        "nuance_en": "Reproduces the speaker's exact spoken phrasing and politeness level verbatim.",
+        "example": "<ruby>受付<rt>うけつけ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は「こちらでお<ruby>待<rt>ま</rt></ruby>ちください」と<ruby>言<rt>い</rt></ruby>いました。"
+      },
+      {
+        "form": "〜ようにする",
+        "form_en": "make an effort to ~ (oneself)",
+        "badge": "自分の努力",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>他人<rt>たにん</rt></ruby>への<ruby>指示<rt>しじ</rt></ruby>ではなく、<ruby>話し手<rt>はなして</rt></ruby><ruby>自身<rt>じしん</rt></ruby>がその<ruby>行動<rt>こうどう</rt></ruby>を<ruby>習慣<rt>しゅうかん</rt></ruby><ruby>化<rt>か</rt></ruby>・<ruby>実践<rt>じっせん</rt></ruby>しようと<ruby>心<rt>こころ</rt></ruby>がける<ruby>表現<rt>ひょうげん</rt></ruby>です。",
+        "nuance_en": "Expresses one's own conscious effort or habit, rather than telling someone else what to do.",
+        "example": "<ruby>毎日<rt>まいにち</rt></ruby><ruby>寝<rt>ね</rt></ruby>る<ruby>前<rt>まえ</rt></ruby>に<ruby>少<rt>すこ</rt></ruby>しストレッチをするようにしています。"
+      },
+      {
+        "form": "〜と<ruby>伝<rt>つた</rt></ruby>える",
+        "form_en": "tell/inform that ~ (fact)",
+        "badge": "事実の伝達",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>指示<rt>しじ</rt></ruby>やお<ruby>願<rt>ねが</rt></ruby>いではなく、<ruby>予定<rt>よてい</rt></ruby>や<ruby>事実<rt>じじつ</rt></ruby>などの<ruby>客観<rt>きゃっかん</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>情報<rt>じょうほう</rt></ruby>をそのまま<ruby>伝言<rt>でんごん</rt></ruby>するときに<ruby>使<rt>つか</rt></ruby>います。",
+        "nuance_en": "Relays factual information or schedules rather than a command or request.",
+        "example": "<ruby>渡辺<rt>わたなべ</rt></ruby>さんに、<ruby>明日<rt>あした</rt></ruby>の<ruby>会議<rt>かいぎ</rt></ruby>は<ruby>三<rt>さん</rt></ruby><ruby>時<rt>じ</rt></ruby>からだと<ruby>伝<rt>つた</rt></ruby>えました。"
+      }
+    ]
+  },
+  "119": {
+    "formula": "<strong>いらっしゃる</strong>（<ruby>行<rt>い</rt></ruby>く・<ruby>来<rt>く</rt></ruby>る・いるの<ruby>尊敬<rt>そんけい</rt></ruby><ruby>語<rt>ご</rt></ruby>）<br>ます<ruby>形<rt>がた</rt></ruby>：<strong>いらっしゃいます</strong>／ て<ruby>形<rt>かたち</rt></ruby>：<strong>いらっしゃって</strong>／ <ruby>命令<rt>めいれい</rt></ruby><ruby>形<rt>けい</rt></ruby>：<strong>いらっしゃい</strong><br><ruby>動詞<rt>どうし</rt></ruby>て<ruby>形<rt>かたち</rt></ruby> ＋<strong>いらっしゃる</strong>（〜ているの<ruby>尊敬<rt>そんけい</rt></ruby><ruby>語<rt>ご</rt></ruby>）",
+    "notes_ja": "<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>の「<ruby>行<rt>い</rt></ruby>く・<ruby>来<rt>く</rt></ruby>る・いる」の3つの<ruby>動作<rt>どうさ</rt></ruby>や<ruby>状態<rt>じょうたい</rt></ruby>を、1つの<ruby>動詞<rt>どうし</rt></ruby>で<ruby>表<rt>あらわ</rt></ruby>す<ruby>特別<rt>とくべつ</rt></ruby>な<ruby>尊敬<rt>そんけい</rt></ruby><ruby>語<rt>ご</rt></ruby>です。ます<ruby>形<rt>がた</rt></ruby>は「いらっしゃります」ではなく、<ruby>特別<rt>とくべつ</rt></ruby>な<ruby>形<rt>かたち</rt></ruby>「いらっしゃいます」になります。「<ruby>動詞<rt>どうし</rt></ruby>て<ruby>形<rt>かたち</rt></ruby>＋いらっしゃる」にすると「〜ている」の<ruby>尊敬<rt>そんけい</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>になり、<ruby>進行<rt>しんこう</rt></ruby><ruby>中<rt>ちゅう</rt></ruby>の<ruby>動作<rt>どうさ</rt></ruby>や<ruby>継続<rt>けいぞく</rt></ruby>している<ruby>状態<rt>じょうたい</rt></ruby>・<ruby>習慣<rt>しゅうかん</rt></ruby>を<ruby>丁寧<rt>ていねい</rt></ruby>に<ruby>表<rt>あらわ</rt></ruby>せます。<ruby>文脈<rt>ぶんみゃく</rt></ruby>や<ruby>助詞<rt>じょし</rt></ruby>（「〜へ」「〜に」）から、3つのうちどの<ruby>意味<rt>いみ</rt></ruby>かを<ruby>判断<rt>はんだん</rt></ruby>します。",
+    "notes_en": "Irassharu is a special honorific verb that replaces three basic verbs—iku (go), kuru (come), and iru (be)—when referring to a respected person. Its polite masu-form is irregular: irasshaimasu (not irassharimasu). Combined with the te-form of another verb (V-te irassharu), it serves as the honorific form of V-te iru to express ongoing actions, states, or habits. Context and particles (e.g., e vs. ni) clarify which of the three meanings applies.",
+    "nuance_ja": "「いらっしゃる」は、<ruby>先生<rt>せんせい</rt></ruby>・<ruby>上司<rt>じょうし</rt></ruby>・お<ruby>客様<rt>きゃくさま</rt></ruby>・<ruby>先輩<rt>せんぱい</rt></ruby>など、<ruby>敬意<rt>けいい</rt></ruby>を<ruby>払<rt>はら</rt></ruby>うべき<ruby>相手<rt>あいて</rt></ruby>の<ruby>移動<rt>いどう</rt></ruby>や<ruby>存在<rt>そんざい</rt></ruby>を<ruby>一段<rt>いちだん</rt></ruby><ruby>高<rt>たか</rt></ruby>く<ruby>持ち上<rt>もちあ</rt></ruby>げて<ruby>表現<rt>ひょうげん</rt></ruby>する、<ruby>日常<rt>にちじょう</rt></ruby>でもビジネスでも<ruby>使用<rt>しよう</rt></ruby><ruby>頻度<rt>ひんど</rt></ruby>が<ruby>非常<rt>ひじょう</rt></ruby>に<ruby>高<rt>たか</rt></ruby>い<ruby>尊敬<rt>そんけい</rt></ruby><ruby>語<rt>ご</rt></ruby>です。たとえば「どちらへいらっしゃいますか」は「<ruby>行<rt>い</rt></ruby>く」、「ようこそいらっしゃいました」は「<ruby>来<rt>く</rt></ruby>る」、「<ruby>社長<rt>しゃちょう</rt></ruby>は<ruby>会議<rt>かいぎ</rt></ruby><ruby>室<rt>しつ</rt></ruby>にいらっしゃいます」は「いる」を<ruby>表<rt>あらわ</rt></ruby>します。さらに「<ruby>本<rt>ほん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んでいらっしゃいます」「<ruby>東京<rt>とうきょう</rt></ruby>に<ruby>住<rt>す</rt></ruby>んでいらっしゃいます」のように「〜ていらっしゃる」を<ruby>使<rt>つか</rt></ruby>うと、<ruby>動詞<rt>どうし</rt></ruby>ごとに<ruby>敬語<rt>けいご</rt></ruby>を<ruby>考<rt>かんが</rt></ruby>えなくても<ruby>自然<rt>しぜん</rt></ruby>な<ruby>尊敬<rt>そんけい</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>を<ruby>作<rt>つく</rt></ruby>れるため<ruby>便利<rt>べんり</rt></ruby>です。<ruby>丁寧<rt>ていねい</rt></ruby>で<ruby>温<rt>あたた</rt></ruby>かみのある<ruby>響<rt>ひび</rt></ruby>きがあり、<ruby>接客<rt>せっきゃく</rt></ruby>やビジネス<ruby>会話<rt>かいわ</rt></ruby>の<ruby>基本<rt>きほん</rt></ruby>となります。",
+    "nuance_en": "Irassharu elevates the movement or presence of someone deserving respect—such as a teacher, manager, client, or senior—and is one of the most frequent honorific verbs in both daily and workplace Japanese. Depending on context, it means 'go' (Dochira e irasshaimasu ka), 'come' (Youkoso irasshaimashita), or 'be' (Shachou wa kaigishitsu ni irasshaimasu). Using V-te irassharu (e.g., yonde irasshaimasu, sunde irasshaimasu) is especially versatile because it turns almost any ongoing action or state into warm, natural respectful speech.",
+    "trap_ja": "<ruby>最<rt>もっと</rt></ruby>も<ruby>多<rt>おお</rt></ruby>い<ruby>誤用<rt>ごよう</rt></ruby>は、<ruby>自分<rt>じぶん</rt></ruby>や<ruby>自分<rt>じぶん</rt></ruby>の<ruby>家族<rt>かぞく</rt></ruby>の<ruby>動作<rt>どうさ</rt></ruby>に「いらっしゃる」を<ruby>使<rt>つか</rt></ruby>ってしまうことです。<ruby>自分<rt>じぶん</rt></ruby>の<ruby>行動<rt>こうどう</rt></ruby>には<ruby>謙譲<rt>けんじょう</rt></ruby><ruby>語<rt>ご</rt></ruby>「まいります」「おります」を<ruby>使<rt>つか</rt></ruby>います。また、<ruby>五<rt>ご</rt></ruby><ruby>段<rt>だん</rt></ruby><ruby>動詞<rt>どうし</rt></ruby>の<ruby>規則<rt>きそく</rt></ruby>に<ruby>当<rt>あ</rt></ruby>てはめて「×いらっしゃります」と<ruby>活用<rt>かつよう</rt></ruby>してしまうミスや、「×お<ruby>行<rt>い</rt></ruby>きになります」と<ruby>不自然<rt>ふしぜん</rt></ruby>な<ruby>形<rt>かたち</rt></ruby>にしてしまうミスも<ruby>多発<rt>たはつ</rt></ruby>します。「〜ていらっしゃる」の<ruby>口語<rt>こうご</rt></ruby><ruby>形<rt>がた</rt></ruby>「〜てらっしゃる」は<ruby>親<rt>した</rt></ruby>しみやすいですが、<ruby>改<rt>あらた</rt></ruby>まった<ruby>場面<rt>ばめん</rt></ruby>では「〜ていらっしゃいます」を<ruby>使<rt>つか</rt></ruby>いましょう。",
+    "trap_en": "The most common mistake is using irassharu for yourself or your own family when speaking to outsiders; use humble verbs like mairimasu or orimasu instead. Learners also frequently misconjugate it as *irassharimasu instead of irasshaimasu, or invent awkward regular forms like *o-iki ni narimasu. While the contracted form -terassharu appears in conversation, stick to the full -te irasshaimasu in formal settings.",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「いらっしゃる」は<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>の<ruby>動作<rt>どうさ</rt></ruby>に<ruby>使<rt>つか</rt></ruby>う<ruby>尊敬<rt>そんけい</rt></ruby><ruby>語<rt>ご</rt></ruby>なので、<ruby>自分<rt>じぶん</rt></ruby>（<ruby>私<rt>わたし</rt></ruby>）の<ruby>移動<rt>いどう</rt></ruby>には<ruby>使<rt>つか</rt></ruby>えません。",
+        "reason_en": "Irassharu is an honorific verb for respected others, so it cannot be used for your own movement.",
+        "sentence": "<ruby>私<rt>わたし</rt></ruby>は<ruby>明日<rt>あした</rt></ruby>、ことほ<ruby>商社<rt>しょうしゃ</rt></ruby>へいらっしゃいます。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「いらっしゃる」のます<ruby>形<rt>がた</rt></ruby>は<ruby>特別<rt>とくべつ</rt></ruby>な<ruby>活用<rt>かつよう</rt></ruby>になり、「いらっしゃります」とは<ruby>言<rt>い</rt></ruby>いません。",
+        "reason_en": "The polite masu-form of irassharu is irregular (irasshaimasu), never irassharimasu.",
+        "sentence": "<ruby>田中<rt>たなか</rt></ruby><ruby>先生<rt>せんせい</rt></ruby>は<ruby>今<rt>いま</rt></ruby>、<ruby>図書館<rt>としょかん</rt></ruby>にいらっしゃります。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "<ruby>先生<rt>せんせい</rt></ruby>の<ruby>存在<rt>そんざい</rt></ruby>と<ruby>継続<rt>けいぞく</rt></ruby><ruby>中<rt>ちゅう</rt></ruby>の<ruby>動作<rt>どうさ</rt></ruby>を「いらっしゃいます」「〜ていらっしゃいます」で<ruby>正<rt>まさ</rt></ruby>しく<ruby>敬<rt>うやま</rt></ruby>っています。",
+        "reason_en": "Correctly honors the teacher's presence and ongoing action using irasshaimasu and -te irasshaimasu.",
+        "sentence": "<ruby>田中<rt>たなか</rt></ruby><ruby>先生<rt>せんせい</rt></ruby>は<ruby>今<rt>いま</rt></ruby>、<ruby>研究<rt>けんきゅう</rt></ruby><ruby>室<rt>しつ</rt></ruby>にいらっしゃいます。<ruby>新<rt>あたら</rt></ruby>しい<ruby>本<rt>ほん</rt></ruby>を<ruby>書<rt>か</rt></ruby>いていらっしゃるそうです。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "いらっしゃる",
+        "form_en": "respectful go / come / be",
+        "badge": "尊敬語・基本",
+        "badge_type": "good",
+        "nuance_ja": "<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>の「<ruby>行<rt>い</rt></ruby>く・<ruby>来<rt>く</rt></ruby>る・いる」を<ruby>高<rt>たか</rt></ruby>める<ruby>最<rt>もっと</rt></ruby>も<ruby>標準<rt>ひょうじゅん</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>尊敬<rt>そんけい</rt></ruby><ruby>語<rt>ご</rt></ruby>。ビジネスでも<ruby>日常<rt>にちじょう</rt></ruby>でも<ruby>広<rt>ひろ</rt></ruby>く<ruby>使<rt>つか</rt></ruby>われます。",
+        "nuance_en": "The standard honorific verb for a respected person's going, coming, or being. Widely used in both daily life and business.",
+        "example": "<ruby>鈴木<rt>すずき</rt></ruby><ruby>部長<rt>ぶちょう</rt></ruby>は<ruby>午後<rt>ごご</rt></ruby><ruby>三<rt>さん</rt></ruby><ruby>時<rt>じ</rt></ruby>にこちらの<ruby>会議<rt>かいぎ</rt></ruby><ruby>室<rt>しつ</rt></ruby>へいらっしゃいます。"
+      },
+      {
+        "form": "おいでになる",
+        "form_en": "more formal respectful go / come / be",
+        "badge": "尊敬語・硬め",
+        "badge_type": "neutral",
+        "nuance_ja": "「いらっしゃる」と<ruby>同<rt>おな</rt></ruby>じく「<ruby>行<rt>い</rt></ruby>く・<ruby>来<rt>く</rt></ruby>る・いる」の<ruby>尊敬<rt>そんけい</rt></ruby><ruby>語<rt>ご</rt></ruby>ですが、やや<ruby>古風<rt>こふう</rt></ruby>で<ruby>改<rt>あらた</rt></ruby>まった<ruby>丁寧<rt>ていねい</rt></ruby>な<ruby>印象<rt>いんしょう</rt></ruby>があります。",
+        "nuance_en": "Also means go/come/be honorifically, but carries a slightly more formal, traditional tone than irassharu.",
+        "example": "<ruby>来週<rt>らいしゅう</rt></ruby>の<ruby>記念<rt>きねん</rt></ruby><ruby>式典<rt>しきてん</rt></ruby>には、はるみの<ruby>大学<rt>だいがく</rt></ruby>の<ruby>学長<rt>がくちょう</rt></ruby><ruby>先生<rt>せんせい</rt></ruby>もおいでになります。"
+      },
+      {
+        "form": "<ruby>参<rt>まい</rt></ruby>る／おる",
+        "form_en": "humble go・come / humble be",
+        "badge": "謙譲・丁重語",
+        "badge_type": "bad",
+        "nuance_ja": "<ruby>自分<rt>じぶん</rt></ruby>や<ruby>身内<rt>みうち</rt></ruby>の「<ruby>行<rt>い</rt></ruby>く・<ruby>来<rt>く</rt></ruby>る」は「<ruby>参<rt>まい</rt></ruby>る」、「いる」は「おる」を<ruby>使<rt>つか</rt></ruby>います。<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>には<ruby>絶対<rt>ぜったい</rt></ruby>に<ruby>使<rt>つか</rt></ruby>えません。",
+        "nuance_en": "Humble/courteous forms for oneself or one's in-group (mairu for go/come, oru for be). Never use them for respected others.",
+        "example": "<ruby>私<rt>わたし</rt></ruby>は<ruby>午後<rt>ごご</rt></ruby>に<ruby>受付<rt>うけつけ</rt></ruby>におりますので、どうぞお<ruby>声<rt>こえ</rt></ruby>がけください。"
+      }
+    ]
+  },
+  "120": {
+    "formula": "<strong>お</strong>＋ <ruby>和語<rt>わご</rt></ruby><ruby>動詞<rt>どうし</rt></ruby>ます<ruby>形<rt>がた</rt></ruby>（<ruby>語幹<rt>ごかん</rt></ruby>） ＋<strong>ください</strong>（<ruby>例<rt>れい</rt></ruby>：お<ruby>待<rt>ま</rt></ruby>ちください、お<ruby>入<rt>はい</rt></ruby>りください）<br><strong>ご</strong>＋ <ruby>漢語<rt>かんご</rt></ruby>サ<ruby>変<rt>へん</rt></ruby><ruby>動詞<rt>どうし</rt></ruby>の<ruby>語幹<rt>ごかん</rt></ruby> ＋<strong>ください</strong>（<ruby>例<rt>れい</rt></ruby>：ご<ruby>確認<rt>かくにん</rt></ruby>ください、ご<ruby>利用<rt>りよう</rt></ruby>ください）",
+    "notes_ja": "「〜てください」を<ruby>非常<rt>ひじょう</rt></ruby>に<ruby>丁寧<rt>ていねい</rt></ruby>にした<ruby>尊敬<rt>そんけい</rt></ruby>の<ruby>依頼<rt>いらい</rt></ruby>・<ruby>案内<rt>あんない</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>です。<ruby>和語<rt>わご</rt></ruby>の<ruby>動詞<rt>どうし</rt></ruby>（<ruby>待<rt>ま</rt></ruby>つ・<ruby>座<rt>すわ</rt></ruby>る・<ruby>使<rt>つか</rt></ruby>う<ruby>等<rt>ひとし</rt></ruby>）は「お＋ます<ruby>形<rt>がた</rt></ruby>＋ください」、<ruby>漢語<rt>かんご</rt></ruby>のサ<ruby>変<rt>へん</rt></ruby><ruby>動詞<rt>どうし</rt></ruby>（<ruby>確認<rt>かくにん</rt></ruby>する・<ruby>記入<rt>きにゅう</rt></ruby>する・<ruby>注意<rt>ちゅうい</rt></ruby>する<ruby>等<rt>ひとし</rt></ruby>）は「ご＋<ruby>漢語<rt>かんご</rt></ruby>＋ください」の<ruby>形<rt>かたち</rt></ruby>にします。「<ruby>電話<rt>でんわ</rt></ruby>・<ruby>返事<rt>へんじ</rt></ruby>・<ruby>連絡<rt>れんらく</rt></ruby>」など<ruby>日常<rt>にちじょう</rt></ruby>に<ruby>定着<rt>ていちゃく</rt></ruby>した<ruby>一部<rt>いちぶ</rt></ruby>の<ruby>漢語<rt>かんご</rt></ruby>には<ruby>例外<rt>れいがい</rt></ruby><ruby>的<rt>てき</rt></ruby>に「お」が<ruby>付<rt>つ</rt></ruby>きます。なお「〜してください」と「して」を<ruby>入<rt>い</rt></ruby>れないのが<ruby>標準<rt>ひょうじゅん</rt></ruby>です。",
+    "notes_en": "A highly polite honorific request form corresponding to -te kudasai. Native Japanese verbs take o + masu-stem + kudasai (e.g., o-machi kudasai), while Sino-Japanese suru-verbs take go + noun stem + kudasai (e.g., go-kakunin kudasai). A few everyday kango words like denwa, henji, and renraku exceptionally take o. Do not insert shite before kudasai.",
+    "nuance_ja": "「お〜ください／ご〜ください」は、お<ruby>客様<rt>きゃくさま</rt></ruby>・<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>・<ruby>聴衆<rt>ちょうしゅう</rt></ruby>などに<ruby>対<rt>たい</rt></ruby>して、<ruby>敬意<rt>けいい</rt></ruby>を<ruby>込<rt>こ</rt></ruby>めながら<ruby>行動<rt>こうどう</rt></ruby>をお<ruby>願<rt>ねが</rt></ruby>いしたり<ruby>案内<rt>あんない</rt></ruby>したりする<ruby>表現<rt>ひょうげん</rt></ruby>です。<ruby>駅<rt>えき</rt></ruby>や<ruby>店舗<rt>てんぽ</rt></ruby>のアナウンス、<ruby>案内<rt>あんない</rt></ruby><ruby>表示<rt>ひょうじ</rt></ruby>、ビジネスメール、<ruby>接客<rt>せっきゃく</rt></ruby>など、<ruby>現代<rt>げんだい</rt></ruby>の<ruby>日本<rt>にほん</rt></ruby>で<ruby>毎日<rt>まいにち</rt></ruby>のように<ruby>耳<rt>みみ</rt></ruby>にします。「〜てください」よりもずっと<ruby>柔<rt>やわ</rt></ruby>らかく<ruby>上品<rt>じょうひん</rt></ruby>な<ruby>響<rt>ひび</rt></ruby>きがあり、「どうぞお<ruby>掛<rt>か</rt></ruby>けください」「ご<ruby>自由<rt>じゆう</rt></ruby>にお<ruby>取<rt>と</rt></ruby>りください」のように<ruby>相手<rt>あいて</rt></ruby>にとって<ruby>利益<rt>りえき</rt></ruby>や<ruby>快適<rt>かいてき</rt></ruby>さにつながる<ruby>勧<rt>すす</rt></ruby>めにも<ruby>広<rt>ひろ</rt></ruby>く<ruby>使<rt>つか</rt></ruby>われます。ただし、<ruby>相手<rt>あいて</rt></ruby>にとって<ruby>負担<rt>ふたん</rt></ruby>が<ruby>大<rt>おお</rt></ruby>きい<ruby>頼<rt>たの</rt></ruby>み<ruby>事<rt>ごと</rt></ruby>には「〜ていただけますでしょうか」のような<ruby>疑問<rt>ぎもん</rt></ruby><ruby>形<rt>がた</rt></ruby>の<ruby>依頼<rt>いらい</rt></ruby>を<ruby>使<rt>つか</rt></ruby>う<ruby>方<rt>ほう</rt></ruby>がより<ruby>丁寧<rt>ていねい</rt></ruby>です。",
+    "nuance_en": "O-~ kudasai / go-~ kudasai is used to politely request, guide, or invite customers, superiors, or an audience to do something. It is heard constantly in stations, shops, notices, business emails, and customer service. Much softer and more refined than -te kudasai, it is especially natural when offering comfort or convenience (e.g., 'Please have a seat'). For burdensome requests, however, a question form such as -te itadakemasu deshou ka is even more polite.",
+    "trap_ja": "まず「お」と「ご」の<ruby>使い分<rt>つかいわ</rt></ruby>け（<ruby>和語<rt>わご</rt></ruby>は「お」、<ruby>漢語<rt>かんご</rt></ruby>は「ご」）を<ruby>間違<rt>まちが</rt></ruby>えやすく、「×ご<ruby>待<rt>ま</rt></ruby>ちください」「×お<ruby>記入<rt>きにゅう</rt></ruby>ください」という<ruby>誤用<rt>ごよう</rt></ruby>がよく<ruby>見<rt>み</rt></ruby>られます。<ruby>次<rt>つぎ</rt></ruby>に「×ご<ruby>確認<rt>かくにん</rt></ruby>してください」のように<ruby>不要<rt>ふよう</rt></ruby>な「して」を<ruby>入<rt>い</rt></ruby>れてしまうミスも<ruby>定番<rt>ていばん</rt></ruby>です。さらに「<ruby>見<rt>み</rt></ruby>る・<ruby>寝<rt>ね</rt></ruby>る・<ruby>着<rt>き</rt></ruby>る」など1<ruby>拍<rt>はく</rt></ruby>の<ruby>語幹<rt>ごかん</rt></ruby>や、「<ruby>食<rt>た</rt></ruby>べる・<ruby>言<rt>い</rt></ruby>う・<ruby>来<rt>く</rt></ruby>る」のように<ruby>特別<rt>とくべつ</rt></ruby>な<ruby>尊敬<rt>そんけい</rt></ruby><ruby>語<rt>ご</rt></ruby>がある<ruby>動詞<rt>どうし</rt></ruby>には<ruby>使<rt>つか</rt></ruby>えず、「ご<ruby>覧<rt>らん</rt></ruby>ください」「<ruby>召し上<rt>めしあ</rt></ruby>がってください」<ruby>等<rt>とう</rt></ruby>を<ruby>使<rt>つか</rt></ruby>います。",
+    "trap_en": "Learners often mix up o and go (*go-machi kudasai, *o-kinyuu kudasai) or mistakenly insert shite (*go-kakunin shite kudasai). In addition, this pattern cannot be used with single-mora verb stems like miru, neru, or kiru, nor with verbs that have irregular honorifics like taberu, iu, or kuru—use goran kudasai, meshiagatte kudasai, etc. instead.",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「<ruby>記入<rt>きにゅう</rt></ruby>する」は<ruby>漢語<rt>かんご</rt></ruby>のサ<ruby>変<rt>へん</rt></ruby><ruby>動詞<rt>どうし</rt></ruby>なので「お」ではなく「ご」を<ruby>付<rt>つ</rt></ruby>け、さらに「して」は<ruby>入<rt>い</rt></ruby>れません。",
+        "reason_en": "Kinyuu suru is a Sino-Japanese verb, so it requires go (not o), and shite must be omitted.",
+        "sentence": "こちらの<ruby>用紙<rt>ようし</rt></ruby>にお<ruby>名前<rt>なまえ</rt></ruby>をお<ruby>記入<rt>きにゅう</rt></ruby>してください。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「<ruby>見<rt>み</rt></ruby>る」のような1<ruby>拍<rt>はく</rt></ruby>の<ruby>動詞<rt>どうし</rt></ruby>には「お〜ください」を<ruby>使<rt>つか</rt></ruby>えません。「ご<ruby>覧<rt>らん</rt></ruby>ください」にします。",
+        "reason_en": "One-mora verb stems like miru cannot take o-~ kudasai; use the special form goran kudasai.",
+        "sentence": "<ruby>窓<rt>まど</rt></ruby>の<ruby>外<rt>そと</rt></ruby>の<ruby>美<rt>うつく</rt></ruby>しい<ruby>景色<rt>けしき</rt></ruby>をどうぞお<ruby>見<rt>み</rt></ruby>ください。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "<ruby>和語<rt>わご</rt></ruby>「<ruby>待<rt>ま</rt></ruby>つ」に「お〜ください」、<ruby>漢語<rt>かんご</rt></ruby>「<ruby>確認<rt>かくにん</rt></ruby>」に「ご〜ください」を<ruby>正<rt>まさ</rt></ruby>しく<ruby>使<rt>つか</rt></ruby>っています。",
+        "reason_en": "Correctly applies o-~ kudasai to the native verb matsu and go-~ kudasai to the Sino-Japanese noun kakunin.",
+        "sentence": "ロビーで<ruby>少々<rt>しょうしょう</rt></ruby>お<ruby>待<rt>ま</rt></ruby>ちください。<ruby>順番<rt>じゅんばん</rt></ruby>になりましたら、<ruby>案内<rt>あんない</rt></ruby><ruby>画面<rt>がめん</rt></ruby>をご<ruby>確認<rt>かくにん</rt></ruby>ください。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "お〜ください／ご〜ください",
+        "form_en": "polite honorific request / invitation",
+        "badge": "丁寧な依頼・案内",
+        "badge_type": "good",
+        "nuance_ja": "<ruby>接客<rt>せっきゃく</rt></ruby>・<ruby>案内<rt>あんない</rt></ruby>・メール<ruby>等<rt>とう</rt></ruby>で<ruby>標準<rt>ひょうじゅん</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>使<rt>つか</rt></ruby>う<ruby>尊敬<rt>そんけい</rt></ruby>の<ruby>依頼<rt>いらい</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>。<ruby>相手<rt>あいて</rt></ruby>への<ruby>勧<rt>すす</rt></ruby>めや<ruby>簡単<rt>かんたん</rt></ruby>な<ruby>手順<rt>てじゅん</rt></ruby><ruby>案内<rt>あんない</rt></ruby>に<ruby>最適<rt>さいてき</rt></ruby>です。",
+        "nuance_en": "Standard honorific request for customer service, announcements, and emails. Ideal for invitations and straightforward guidance.",
+        "example": "<ruby>受付<rt>うけつけ</rt></ruby>が<ruby>混<rt>こ</rt></ruby>み<ruby>合<rt>あ</rt></ruby>っておりますので、<ruby>番号<rt>ばんごう</rt></ruby><ruby>札<rt>さつ</rt></ruby>を<ruby>取<rt>と</rt></ruby>ってお<ruby>待<rt>ま</rt></ruby>ちください。"
+      },
+      {
+        "form": "〜てください",
+        "form_en": "standard polite request",
+        "badge": "一般丁寧・直接的",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>日常<rt>にちじょう</rt></ruby>の<ruby>丁寧<rt>ていねい</rt></ruby>な<ruby>依頼<rt>いらい</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>ですが、お<ruby>客様<rt>きゃくさま</rt></ruby>や<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>にそのまま<ruby>使<rt>つか</rt></ruby>うと<ruby>指示<rt>しじ</rt></ruby>のように<ruby>聞<rt>き</rt></ruby>こえ、ややぶっきらぼうです。",
+        "nuance_en": "Everyday polite request, but using it directly to customers or superiors can sound slightly abrupt or instructional.",
+        "example": "すみません、この<ruby>書類<rt>しょるい</rt></ruby>に<ruby>名前<rt>なまえ</rt></ruby>を<ruby>書<rt>か</rt></ruby>いてください。"
+      },
+      {
+        "form": "〜ていただけますか",
+        "form_en": "could you kindly ~?",
+        "badge": "負担の大きい依頼",
+        "badge_type": "good",
+        "nuance_ja": "<ruby>相手<rt>あいて</rt></ruby>に<ruby>手間<rt>てま</rt></ruby>をかける<ruby>頼<rt>たの</rt></ruby>み<ruby>事<rt>ごと</rt></ruby>をする<ruby>時<rt>とき</rt></ruby>に、<ruby>選択<rt>せんたく</rt></ruby>の<ruby>余地<rt>よち</rt></ruby>を<ruby>残<rt>のこ</rt></ruby>して<ruby>丁寧<rt>ていねい</rt></ruby>に<ruby>尋<rt>たず</rt></ruby>ねる<ruby>依頼<rt>いらい</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>です。",
+        "nuance_en": "A deferential question-style request used when asking someone for a favor that requires effort, leaving room to decline.",
+        "example": "お<ruby>忙<rt>いそが</rt></ruby>しいところ<ruby>恐縮<rt>きょうしゅく</rt></ruby>ですが、<ruby>明日<rt>あした</rt></ruby>までに<ruby>資料<rt>しりょう</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>していただけますか。"
+      }
+    ]
+  },
+  "121": {
+    "formula": "<ruby>名詞<rt>めいし</rt></ruby> ＋ を ＋<strong>いたします</strong>（<ruby>例<rt>れい</rt></ruby>：<ruby>準備<rt>じゅんび</rt></ruby>をいたします）<br><ruby>漢語<rt>かんご</rt></ruby><ruby>名詞<rt>めいし</rt></ruby> ＋<strong>いたします</strong>（<ruby>例<rt>れい</rt></ruby>：<ruby>連絡<rt>れんらく</rt></ruby>いたします、<ruby>確認<rt>かくにん</rt></ruby>いたします）<br><strong>お</strong>＋<ruby>動詞<rt>どうし</rt></ruby>ます<ruby>形<rt>がた</rt></ruby>＋<strong>いたします</strong> ／ <strong>ご</strong>＋<ruby>漢語<rt>かんご</rt></ruby>＋<strong>いたします</strong>（<ruby>例<rt>れい</rt></ruby>：お<ruby>持<rt>も</rt></ruby>ちいたします、ご<ruby>案内<rt>あんない</rt></ruby>いたします）",
+    "notes_ja": "「する」の<ruby>謙譲<rt>けんじょう</rt></ruby><ruby>語<rt>ご</rt></ruby>・<ruby>丁重<rt>ていちょう</rt></ruby><ruby>語<rt>ご</rt></ruby>で、<ruby>実際<rt>じっさい</rt></ruby>の<ruby>会話<rt>かいわ</rt></ruby>やメールではほとんど「いたします（<ruby>過去<rt>かこ</rt></ruby>：いたしました）」の<ruby>丁寧<rt>ていねい</rt></ruby><ruby>形<rt>けい</rt></ruby>で<ruby>使<rt>つか</rt></ruby>われます。<ruby>自分<rt>じぶん</rt></ruby>や<ruby>自分<rt>じぶん</rt></ruby>の<ruby>所属<rt>しょぞく</rt></ruby>する<ruby>会社<rt>かいしゃ</rt></ruby>・チームの<ruby>行動<rt>こうどう</rt></ruby>をへりくだって<ruby>表現<rt>ひょうげん</rt></ruby>し、<ruby>相手<rt>あいて</rt></ruby>に<ruby>対<rt>たい</rt></ruby>する<ruby>敬意<rt>けいい</rt></ruby>を<ruby>示<rt>しめ</rt></ruby>します。「<ruby>失礼<rt>しつれい</rt></ruby>いたします」「よろしくお<ruby>願<rt>ねが</rt></ruby>いいたします」「<ruby>承知<rt>しょうち</rt></ruby>いたしました」など、<ruby>社会<rt>しゃかい</rt></ruby><ruby>人<rt>じん</rt></ruby>の<ruby>決<rt>き</rt></ruby>まり<ruby>文句<rt>もんく</rt></ruby>としても<ruby>必須<rt>ひっす</rt></ruby>の<ruby>表現<rt>ひょうげん</rt></ruby>です。",
+    "notes_en": "Itasu is the humble/courteous equivalent of suru, used almost exclusively in its polite form itashimasu (past: itashimashita). It lowers the actions of the speaker or the speaker's in-group (such as their company or team) to show respect toward the listener. It also forms essential set phrases like shitsurei itashimasu, yoroshiku onegai itashimasu, and shouchi itashimashita.",
+    "nuance_ja": "「いたします」を<ruby>使<rt>つか</rt></ruby>うと、「します」よりもぐっと<ruby>丁寧<rt>ていねい</rt></ruby>で<ruby>誠実<rt>せいじつ</rt></ruby>な<ruby>印象<rt>いんしょう</rt></ruby>を<ruby>与<rt>あた</rt></ruby>え、ビジネスやフォーマルな<ruby>場面<rt>ばめん</rt></ruby>にふさわしい<ruby>品格<rt>ひんかく</rt></ruby>が<ruby>生<rt>う</rt></ruby>まれます。<ruby>単<rt>たん</rt></ruby>に<ruby>自分<rt>じぶん</rt></ruby>の<ruby>行為<rt>こうい</rt></ruby>を<ruby>述<rt>の</rt></ruby>べる<ruby>丁重<rt>ていちょう</rt></ruby><ruby>語<rt>ご</rt></ruby>（「<ruby>私<rt>わたし</rt></ruby>が<ruby>準備<rt>じゅんび</rt></ruby>いたします」「まもなく<ruby>出発<rt>しゅっぱつ</rt></ruby>いたします」）としても、<ruby>相手<rt>あいて</rt></ruby>のために<ruby>何<rt>なん</rt></ruby>かを<ruby>行<rt>おこな</rt></ruby>う<ruby>謙譲<rt>けんじょう</rt></ruby><ruby>語<rt>ご</rt></ruby>（「お<ruby>荷物<rt>にもつ</rt></ruby>をお<ruby>持<rt>も</rt></ruby>ちいたします」「<ruby>後<rt>のち</rt></ruby>ほどご<ruby>連絡<rt>れんらく</rt></ruby>いたします」）としても<ruby>活躍<rt>かつやく</rt></ruby>します。<ruby>特<rt>とく</rt></ruby>に「お〜いたします／ご〜いたします」の<ruby>形<rt>かたち</rt></ruby>は、お<ruby>客様<rt>きゃくさま</rt></ruby>や<ruby>上司<rt>じょうし</rt></ruby>に<ruby>対<rt>たい</rt></ruby>して「<ruby>私<rt>わたし</rt></ruby>が<ruby>喜<rt>よろこ</rt></ruby>んで〜します」という<ruby>奉仕<rt>ほうし</rt></ruby>・<ruby>配慮<rt>はいりょ</rt></ruby>の<ruby>気持<rt>きも</rt></ruby>ちをスマートに<ruby>伝<rt>つた</rt></ruby>えられるため、<ruby>接客<rt>せっきゃく</rt></ruby>や<ruby>仕事<rt>しごと</rt></ruby>の<ruby>連絡<rt>れんらく</rt></ruby>で<ruby>非常<rt>ひじょう</rt></ruby>に<ruby>重宝<rt>ちょうほう</rt></ruby>されます。",
+    "nuance_en": "Using itashimasu conveys far greater polish and sincerity than shimasu, fitting workplace and formal contexts naturally. It functions both as a courteous form for one's own neutral actions (e.g., junbi itashimasu, shuppatsu itashimasu) and as a humble form for actions done for someone else (e.g., o-mochi itashimasu, go-renraku itashimasu). The o-/go-~ itashimasu pattern is particularly effective for politely offering assistance to clients and superiors.",
+    "trap_ja": "<ruby>絶対<rt>ぜったい</rt></ruby>に<ruby>避<rt>さ</rt></ruby>けたいのは、お<ruby>客様<rt>きゃくさま</rt></ruby>や<ruby>上司<rt>じょうし</rt></ruby>など<ruby>相手<rt>あいて</rt></ruby>の<ruby>行動<rt>こうどう</rt></ruby>に「いたします」を<ruby>使<rt>つか</rt></ruby>ってしまう<ruby>誤用<rt>ごよう</rt></ruby>です。「×<ruby>部長<rt>ぶちょう</rt></ruby>が<ruby>説明<rt>せつめい</rt></ruby>いたします」「×こちらにサインいたしますか」は<ruby>相手<rt>あいて</rt></ruby>を<ruby>低<rt>ひく</rt></ruby>く<ruby>扱<rt>あつか</rt></ruby>ってしまう<ruby>失礼<rt>しつれい</rt></ruby>な<ruby>表現<rt>ひょうげん</rt></ruby>になります。<ruby>相手<rt>あいて</rt></ruby>の<ruby>行動<rt>こうどう</rt></ruby>には「なさいます」「お〜になります」を<ruby>使<rt>つか</rt></ruby>いましょう。また、<ruby>相手<rt>あいて</rt></ruby>と<ruby>無関係<rt>むかんけい</rt></ruby>な<ruby>自分<rt>じぶん</rt></ruby>の<ruby>行為<rt>こうい</rt></ruby>に「×お<ruby>風呂<rt>ふろ</rt></ruby>にお<ruby>入<rt>はい</rt></ruby>りいたします」のように「お〜いたします」を<ruby>付<rt>つ</rt></ruby>けるのも<ruby>不自然<rt>ふしぜん</rt></ruby>です。",
+    "trap_en": "Never use itashimasu for the actions of a customer, teacher, or superior—saying *Buchou ga setsumei itashimasu improperly lowers the manager. Use nasaimasu or o-~ ni narimasu for their actions instead. Also avoid attaching o-~ itashimasu to purely personal actions unrelated to the listener, such as *o-furo ni o-hairi itashimasu.",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「いたします」は<ruby>自分<rt>じぶん</rt></ruby>の<ruby>側<rt>がわ</rt></ruby>の<ruby>謙譲<rt>けんじょう</rt></ruby><ruby>語<rt>ご</rt></ruby>なので、<ruby>目上<rt>めうえ</rt></ruby>の<ruby>先生<rt>せんせい</rt></ruby>やお<ruby>客様<rt>きゃくさま</rt></ruby>の<ruby>行動<rt>こうどう</rt></ruby>には<ruby>使<rt>つか</rt></ruby>えません。",
+        "reason_en": "Itashimasu is humble and cannot be used for the actions of a respected person like a professor.",
+        "sentence": "<ruby>田中<rt>たなか</rt></ruby><ruby>先生<rt>せんせい</rt></ruby>は<ruby>来月<rt>らいげつ</rt></ruby>、<ruby>新<rt>あたら</rt></ruby>しい<ruby>本<rt>ほん</rt></ruby>を<ruby>出版<rt>しゅっぱん</rt></ruby>いたします。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "<ruby>相手<rt>あいて</rt></ruby>に<ruby>関係<rt>かんけい</rt></ruby>しない<ruby>自分<rt>じぶん</rt></ruby>の<ruby>個人<rt>こじん</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>動作<rt>どうさ</rt></ruby>に「お〜いたします」を<ruby>付<rt>つ</rt></ruby>けるのは<ruby>不自然<rt>ふしぜん</rt></ruby>です。",
+        "reason_en": "Using o-~ itashimasu for a private action unrelated to the listener sounds unnatural.",
+        "sentence": "<ruby>昨夜<rt>さくや</rt></ruby>は<ruby>家<rt>いえ</rt></ruby>でゆっくりテレビをお<ruby>見<rt>み</rt></ruby>いたしました。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "<ruby>相手<rt>あいて</rt></ruby>のために<ruby>自分<rt>じぶん</rt></ruby>が<ruby>行<rt>おこな</rt></ruby>う<ruby>行動<rt>こうどう</rt></ruby>（<ruby>確認<rt>かくにん</rt></ruby>・<ruby>連絡<rt>れんらく</rt></ruby>）を「いたします」で<ruby>正<rt>まさ</rt></ruby>しくへりくだって<ruby>表<rt>あらわ</rt></ruby>しています。",
+        "reason_en": "Properly humbles the speaker's own actions (checking and contacting) performed for the listener.",
+        "sentence": "ただいま<ruby>在庫<rt>ざいこ</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>いたしました。<ruby>準備<rt>じゅんび</rt></ruby>が<ruby>整<rt>ととの</rt></ruby>い<ruby>次第<rt>しだい</rt></ruby>、すぐにご<ruby>連絡<rt>れんらく</rt></ruby>いたします。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "いたします",
+        "form_en": "humble / courteous 'do'",
+        "badge": "自分側・謙譲",
+        "badge_type": "good",
+        "nuance_ja": "<ruby>自分<rt>じぶん</rt></ruby>や<ruby>自社<rt>じしゃ</rt></ruby>が<ruby>行<rt>おこな</rt></ruby>う「する」をへりくだって<ruby>丁寧<rt>ていねい</rt></ruby>に<ruby>表現<rt>ひょうげん</rt></ruby>します。ビジネス・<ruby>接客<rt>せっきゃく</rt></ruby>の<ruby>基本<rt>きほん</rt></ruby><ruby>語<rt>ご</rt></ruby>です。",
+        "nuance_en": "Humbly and courteously expresses 'do' for yourself or your own company. Essential in business and service.",
+        "example": "<ruby>明日<rt>あした</rt></ruby>の<ruby>会議<rt>かいぎ</rt></ruby><ruby>室<rt>しつ</rt></ruby>の<ruby>予約<rt>よやく</rt></ruby>は、<ruby>私<rt>わたし</rt></ruby>が<ruby>責任<rt>せきにん</rt></ruby>を<ruby>持<rt>も</rt></ruby>って<ruby>手配<rt>てはい</rt></ruby>いたします。"
+      },
+      {
+        "form": "なさいます",
+        "form_en": "respectful 'do'",
+        "badge": "相手側・尊敬",
+        "badge_type": "neutral",
+        "nuance_ja": "「する」の<ruby>尊敬<rt>そんけい</rt></ruby><ruby>語<rt>ご</rt></ruby>で、<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>の<ruby>行動<rt>こうどう</rt></ruby>にのみ<ruby>使<rt>つか</rt></ruby>います。「いたします」と<ruby>立場<rt>たちば</rt></ruby>が<ruby>正反対<rt>せいはんたい</rt></ruby>です。",
+        "nuance_en": "The honorific counterpart of suru, used solely for respected others—the exact opposite perspective from itashimasu.",
+        "example": "<ruby>渡辺<rt>わたなべ</rt></ruby><ruby>部長<rt>ぶちょう</rt></ruby>は<ruby>週末<rt>しゅうまつ</rt></ruby>、よくゴルフをなさいますか。"
+      },
+      {
+        "form": "します",
+        "form_en": "standard polite 'do'",
+        "badge": "日常丁寧語",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>通常<rt>つうじょう</rt></ruby>の<ruby>丁寧<rt>ていねい</rt></ruby><ruby>語<rt>ご</rt></ruby>です。<ruby>同僚<rt>どうりょう</rt></ruby>や<ruby>日常<rt>にちじょう</rt></ruby><ruby>会話<rt>かいわ</rt></ruby>では<ruby>自然<rt>しぜん</rt></ruby>ですが、<ruby>顧客<rt>こきゃく</rt></ruby><ruby>対応<rt>たいおう</rt></ruby>や<ruby>改<rt>あらた</rt></ruby>まった<ruby>報告<rt>ほうこく</rt></ruby>では「いたします」が<ruby>好<rt>この</rt></ruby>まれます。",
+        "nuance_en": "Standard polite form. Natural among coworkers and in daily life, whereas itashimasu is preferred for clients and formal reports.",
+        "example": "あとでメールを<ruby>送<rt>おく</rt></ruby>りますので、<ruby>確認<rt>かくにん</rt></ruby>をお<ruby>願<rt>ねが</rt></ruby>いします。"
+      }
+    ]
+  },
+  "122": {
+    "formula": "<strong>ございます</strong>（＝あります ／ <ruby>否定<rt>ひてい</rt></ruby>：<strong>ございません</strong>）<br><ruby>名詞<rt>めいし</rt></ruby> ＋<strong>でございます</strong>（＝〜です ／ <ruby>否定<rt>ひてい</rt></ruby>：<strong>ではございません</strong>）<br>い<ruby>形容詞<rt>けいようし</rt></ruby>ウ<ruby>音便<rt>おんびん</rt></ruby> ＋<strong>ございます</strong>（<ruby>例<rt>れい</rt></ruby>：ありがとうございます、おはようございます）",
+    "notes_ja": "「ございます」は「あります」の、「でございます」は「です」の、それぞれ<ruby>非常<rt>ひじょう</rt></ruby>に<ruby>丁寧<rt>ていねい</rt></ruby>な<ruby>形<rt>かたち</rt></ruby>（<ruby>丁重<rt>ていちょう</rt></ruby><ruby>語<rt>ご</rt></ruby>・<ruby>丁寧<rt>ていねい</rt></ruby><ruby>語<rt>ご</rt></ruby>）です。<ruby>名詞<rt>めいし</rt></ruby>の<ruby>後<rt>うし</rt></ruby>ろに<ruby>付<rt>つ</rt></ruby>く「でございます」は「AはBです」を<ruby>改<rt>あらた</rt></ruby>まって<ruby>表<rt>あらわ</rt></ruby>し、<ruby>存在<rt>そんざい</rt></ruby>・<ruby>所有<rt>しょゆう</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す「ございます」は「〜があります」を<ruby>改<rt>あらた</rt></ruby>まって<ruby>表<rt>あらわ</rt></ruby>します。<ruby>否定<rt>ひてい</rt></ruby><ruby>形<rt>けい</rt></ruby>はそれぞれ「ございません」「ではございません」になります。<ruby>接客<rt>せっきゃく</rt></ruby>・<ruby>電話<rt>でんわ</rt></ruby><ruby>対応<rt>たいおう</rt></ruby>・<ruby>司会<rt>しかい</rt></ruby>・ビジネス<ruby>会話<rt>かいわ</rt></ruby>で<ruby>頻繁<rt>ひんぱん</rt></ruby>に<ruby>使<rt>つか</rt></ruby>われます。",
+    "notes_en": "Gozaimasu is the super-polite form of arimasu (exist/have), and de gozaimasu is the super-polite form of desu (be/copula). Their negative forms are gozaimasen and de wa gozaimasen respectively. Gozaimasu also combines with the u-euphonic stem of i-adjectives in greetings like arigatou gozaimasu. Both forms are staples of hospitality, phone etiquette, announcements, and formal business speech.",
+    "nuance_ja": "「ございます／でございます」は、<ruby>特定<rt>とくてい</rt></ruby>の<ruby>相手<rt>あいて</rt></ruby>を<ruby>上下<rt>じょうげ</rt></ruby>させるのではなく、<ruby>話し手<rt>はなして</rt></ruby><ruby>自身<rt>じしん</rt></ruby>の<ruby>言葉<rt>ことば</rt></ruby><ruby>遣<rt>づか</rt></ruby>い<ruby>全体<rt>ぜんたい</rt></ruby>を<ruby>一<rt>いち</rt></ruby><ruby>段階<rt>だんかい</rt></ruby><ruby>格調<rt>かくちょう</rt></ruby><ruby>高<rt>たか</rt></ruby>く<ruby>整<rt>ととの</rt></ruby>えることで、<ruby>聞き手<rt>ききて</rt></ruby>への<ruby>深<rt>ふか</rt></ruby>い<ruby>敬意<rt>けいい</rt></ruby>と<ruby>誠意<rt>せいい</rt></ruby>を<ruby>示<rt>しめ</rt></ruby>す<ruby>表現<rt>ひょうげん</rt></ruby>です。たとえば<ruby>電話<rt>でんわ</rt></ruby>に<ruby>出<rt>で</rt></ruby>る<ruby>時<rt>とき</rt></ruby>の「ことほ<ruby>商社<rt>しょうしゃ</rt></ruby>でございます」、<ruby>店舗<rt>てんぽ</rt></ruby>での「お<ruby>会計<rt>かいけい</rt></ruby>は<ruby>千<rt>せん</rt></ruby><ruby>円<rt>えん</rt></ruby>でございます」「こちらにお<ruby>手洗<rt>てあら</rt></ruby>いがございます」、<ruby>謝罪<rt>しゃざい</rt></ruby>の「<ruby>申し訳<rt>もうしわけ</rt></ruby>ございません」など、<ruby>丁寧<rt>ていねい</rt></ruby>な<ruby>接客<rt>せっきゃく</rt></ruby>や<ruby>社会<rt>しゃかい</rt></ruby><ruby>生活<rt>せいかつ</rt></ruby>の<ruby>土台<rt>どだい</rt></ruby>を<ruby>支<rt>ささ</rt></ruby>えています。<ruby>自分<rt>じぶん</rt></ruby>のことにも<ruby>相手<rt>あいて</rt></ruby>のことにも<ruby>使<rt>つか</rt></ruby>える<ruby>点<rt>てん</rt></ruby>が、<ruby>尊敬<rt>そんけい</rt></ruby><ruby>語<rt>ご</rt></ruby>や<ruby>謙譲<rt>けんじょう</rt></ruby><ruby>語<rt>ご</rt></ruby>との<ruby>大<rt>おお</rt></ruby>きな<ruby>違<rt>ちが</rt></ruby>いですが、<ruby>普段<rt>ふだん</rt></ruby>の<ruby>友人<rt>ゆうじん</rt></ruby><ruby>同士<rt>どうし</rt></ruby>の<ruby>会話<rt>かいわ</rt></ruby>で<ruby>使<rt>つか</rt></ruby>うと<ruby>不自然<rt>ふしぜん</rt></ruby>になるほど<ruby>改<rt>あらた</rt></ruby>まった<ruby>響<rt>ひび</rt></ruby>きを<ruby>持<rt>も</rt></ruby>っています。",
+    "nuance_en": "Rather than elevating or lowering a specific person, gozaimasu and de gozaimasu raise the overall refinement of the speaker's language to convey deep politeness and professionalism. They underpin phone greetings, hospitality ('The total is 1,000 yen', 'The restroom is right over here'), and formal apologies (moushiwake gozaimasen). Unlike honorific or humble verbs, they can be used regardless of whose item or identity is discussed, though they are far too formal for casual talk with friends.",
+    "trap_ja": "<ruby>最<rt>もっと</rt></ruby>も<ruby>多<rt>おお</rt></ruby>い<ruby>間違<rt>まちが</rt></ruby>いは「ございます（＝あります）」と「でございます（＝です）」の<ruby>混同<rt>こんどう</rt></ruby>です。「×<ruby>質問<rt>しつもん</rt></ruby>でございますか（→ございますか）」「×こちらは<ruby>私<rt>わたし</rt></ruby>の<ruby>名刺<rt>めいし</rt></ruby>がございます（→でございます）」のように、<ruby>元<rt>もと</rt></ruby>の<ruby>文<rt>ぶん</rt></ruby>が「ある」なのか「です」なのかを<ruby>確認<rt>かくにん</rt></ruby>すれば<ruby>防<rt>ふせ</rt></ruby>げます。また「ございます」は<ruby>物<rt>もの</rt></ruby>・<ruby>場所<rt>ばしょ</rt></ruby>・<ruby>予定<rt>よてい</rt></ruby>に<ruby>使<rt>つか</rt></ruby>う<ruby>言葉<rt>ことば</rt></ruby>なので、<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>の<ruby>存在<rt>そんざい</rt></ruby>に「×<ruby>社長<rt>しゃちょう</rt></ruby>は<ruby>部屋<rt>へや</rt></ruby>にございます」とは<ruby>言<rt>い</rt></ruby>えません（<ruby>正解<rt>せいかい</rt></ruby>は「いらっしゃいます」）。",
+    "trap_en": "The biggest pitfall is confusing gozaimasu (= arimasu) with de gozaimasu (= desu), producing errors like *shitsumon de gozaimasu ka (should be gozaimasu ka) or *kochira wa meishi ga gozaimasu (should be de gozaimasu). Always check whether the plain polite sentence needs arimasu or desu. Also never use gozaimasu for a person's presence (*Shachou wa heya ni gozaimasu)—use irasshaimasu.",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「<ruby>質問<rt>しつもん</rt></ruby>がありますか」の<ruby>丁寧<rt>ていねい</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>なので「で」は<ruby>不要<rt>ふよう</rt></ruby>です。「ございますか」を<ruby>使<rt>つか</rt></ruby>います。",
+        "reason_en": "Since the base sentence is shitsumon ga arimasu ka (not desu), do not add de; use gozaimasu ka.",
+        "sentence": "<ruby>今<rt>いま</rt></ruby>の<ruby>説明<rt>せつめい</rt></ruby>について、<ruby>何<rt>なん</rt></ruby>かご<ruby>質問<rt>しつもん</rt></ruby>でございましたらお<ruby>聞<rt>き</rt></ruby>きください。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「ございます」は<ruby>物<rt>もの</rt></ruby>や<ruby>事柄<rt>ことがら</rt></ruby>に<ruby>使<rt>つか</rt></ruby>う<ruby>表現<rt>ひょうげん</rt></ruby>であり、<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>の<ruby>存在<rt>そんざい</rt></ruby>には「いらっしゃいます」を<ruby>使<rt>つか</rt></ruby>います。",
+        "reason_en": "Gozaimasu applies to inanimate things, not people; use irasshaimasu for a respected person's presence.",
+        "sentence": "<ruby>高橋<rt>たかはし</rt></ruby><ruby>先生<rt>せんせい</rt></ruby>はただいま<ruby>応接<rt>おうせつ</rt></ruby><ruby>室<rt>しつ</rt></ruby>にございます。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "<ruby>存在<rt>そんざい</rt></ruby>の「ございます」と<ruby>断定<rt>だんてい</rt></ruby>の「でございます」を、それぞれの<ruby>役割<rt>やくわり</rt></ruby><ruby>通<rt>どお</rt></ruby>りに<ruby>正<rt>ただ</rt></ruby>しく<ruby>使い分<rt>つかいわ</rt></ruby>けています。",
+        "reason_en": "Accurately distinguishes gozaimasu (existence) and de gozaimasu (copula) in a natural customer-service sentence.",
+        "sentence": "こちらが<ruby>本日<rt>ほんじつ</rt></ruby>のご<ruby>案内<rt>あんない</rt></ruby>パンフレットでございます。ご<ruby>不明<rt>ふめい</rt></ruby>な<ruby>点<rt>てん</rt></ruby>がございましたらお<ruby>知<rt>し</rt></ruby>らせください。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "ございます",
+        "form_en": "super-polite 'there is / have'",
+        "badge": "ある の最丁寧",
+        "badge_type": "good",
+        "nuance_ja": "<ruby>物<rt>もの</rt></ruby>・<ruby>場所<rt>ばしょ</rt></ruby>・<ruby>時間<rt>じかん</rt></ruby>・<ruby>予定<rt>よてい</rt></ruby>などの<ruby>存在<rt>そんざい</rt></ruby>や<ruby>有無<rt>うむ</rt></ruby>を<ruby>極<rt>きわ</rt></ruby>めて<ruby>丁寧<rt>ていねい</rt></ruby>に<ruby>表<rt>あらわ</rt></ruby>します。<ruby>否定<rt>ひてい</rt></ruby>は「ございません」です。",
+        "nuance_en": "Super-polite form of arimasu for inanimate existence or availability. Negative is gozaimasen.",
+        "example": "この<ruby>近<rt>ちか</rt></ruby>くに<ruby>駐車<rt>ちゅうしゃ</rt></ruby><ruby>場<rt>じょう</rt></ruby>はございますか。"
+      },
+      {
+        "form": "でございます",
+        "form_en": "super-polite 'is / am / are'",
+        "badge": "です の最丁寧",
+        "badge_type": "good",
+        "nuance_ja": "「〜です」を<ruby>極<rt>きわ</rt></ruby>めて<ruby>丁寧<rt>ていねい</rt></ruby>に<ruby>言い換<rt>いいか</rt></ruby>えた<ruby>形<rt>かたち</rt></ruby>。<ruby>名乗<rt>なの</rt></ruby>り・<ruby>紹介<rt>しょうかい</rt></ruby>・<ruby>価格<rt>かかく</rt></ruby>や<ruby>場所<rt>ばしょ</rt></ruby>の<ruby>案内<rt>あんない</rt></ruby>に<ruby>使<rt>つか</rt></ruby>われます。",
+        "nuance_en": "Super-polite form of desu, used for self-introductions, identifying items, stating prices, and announcements.",
+        "example": "お<ruby>預<rt>あず</rt></ruby>かりしました<ruby>傘<rt>かさ</rt></ruby>は、こちらの<ruby>青<rt>あお</rt></ruby>い<ruby>傘<rt>かさ</rt></ruby>でございますね。"
+      },
+      {
+        "form": "いらっしゃいます／おります",
+        "form_en": "respectful / humble 'be (animate)'",
+        "badge": "人・生き物専用",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>人<rt>ひと</rt></ruby>の<ruby>存在<rt>そんざい</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す<ruby>場合<rt>ばあい</rt></ruby>は、<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>なら「いらっしゃいます」、<ruby>自分<rt>じぶん</rt></ruby>や<ruby>身内<rt>みうち</rt></ruby>なら「おります」を<ruby>使い分<rt>つかいわ</rt></ruby>けます。",
+        "nuance_en": "For people's existence, use irasshaimasu for respected others and orimasu for yourself or your in-group—never gozaimasu.",
+        "example": "<ruby>担当<rt>たんとう</rt></ruby>の<ruby>清水<rt>しみず</rt></ruby>は<ruby>今<rt>こん</rt></ruby><ruby>席<rt>せき</rt></ruby>におりますので、すぐにおつなぎいたします。"
+      }
+    ]
+  },
+  "123": {
+    "formula": "【<ruby>尊敬<rt>そんけい</rt></ruby><ruby>語<rt>ご</rt></ruby>（<ruby>相手<rt>あいて</rt></ruby>の<ruby>動作<rt>どうさ</rt></ruby>）】<ruby>食<rt>た</rt></ruby>べる・<ruby>飲<rt>の</rt></ruby>む→<strong><ruby>召し上<rt>めしあ</rt></ruby>がる</strong>／ <ruby>言<rt>い</rt></ruby>う→<strong>おっしゃる</strong>（おっしゃいます） ／ <ruby>見<rt>み</rt></ruby>る→<strong>ご<ruby>覧<rt>らん</rt></ruby>になる</strong>／ <ruby>知<rt>し</rt></ruby>る→<strong>ご<ruby>存<rt>ぞん</rt></ruby>じだ</strong><br>【<ruby>謙譲<rt>けんじょう</rt></ruby><ruby>語<rt>ご</rt></ruby>（<ruby>自分<rt>じぶん</rt></ruby>の<ruby>動作<rt>どうさ</rt></ruby>）】<ruby>行<rt>い</rt></ruby>く・<ruby>来<rt>く</rt></ruby>る・<ruby>聞<rt>き</rt></ruby>く→<strong><ruby>伺<rt>うかが</rt></ruby>う</strong>／ <ruby>見<rt>み</rt></ruby>る→<strong><ruby>拝見<rt>はいけん</rt></ruby>する</strong>／ <ruby>言<rt>い</rt></ruby>う→<strong><ruby>申<rt>もう</rt></ruby>す・<ruby>申し上<rt>もうしあ</rt></ruby>げる</strong>／ <ruby>食<rt>た</rt></ruby>べる・もらう→<strong>いただく</strong>",
+    "notes_ja": "よく<ruby>使<rt>つか</rt></ruby>う<ruby>基本<rt>きほん</rt></ruby><ruby>動詞<rt>どうし</rt></ruby>の<ruby>中<rt>なか</rt></ruby>には、「お〜になる／お〜する」の<ruby>規則<rt>きそく</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>形<rt>かたち</rt></ruby>ではなく、<ruby>全<rt>まった</rt></ruby>く<ruby>別<rt>べつ</rt></ruby>の<ruby>語<rt>かたり</rt></ruby>に<ruby>置き換<rt>おきか</rt></ruby>わる<ruby>特別<rt>とくべつ</rt></ruby>な<ruby>尊敬<rt>そんけい</rt></ruby><ruby>語<rt>ご</rt></ruby>と<ruby>謙譲<rt>けんじょう</rt></ruby><ruby>語<rt>ご</rt></ruby>があります。<ruby>尊敬<rt>そんけい</rt></ruby><ruby>語<rt>ご</rt></ruby>は<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>の<ruby>動作<rt>どうさ</rt></ruby>を<ruby>直接<rt>ちょくせつ</rt></ruby><ruby>高<rt>たか</rt></ruby>める<ruby>語<rt>かたり</rt></ruby>、<ruby>謙譲<rt>けんじょう</rt></ruby><ruby>語<rt>ご</rt></ruby>は<ruby>自分<rt>じぶん</rt></ruby>が<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>に<ruby>関<rt>かか</rt></ruby>わる<ruby>動作<rt>どうさ</rt></ruby>をへりくだる<ruby>語<rt>かたり</rt></ruby>です。<ruby>特<rt>とく</rt></ruby>に「おっしゃる」はます<ruby>形<rt>がた</rt></ruby>が「おっしゃいます」になり、「<ruby>伺<rt>うかが</rt></ruby>う」は「<ruby>訪問<rt>ほうもん</rt></ruby>する」と「<ruby>尋<rt>たず</rt></ruby>ねる」の<ruby>両方<rt>りょうほう</rt></ruby>の<ruby>意味<rt>いみ</rt></ruby>を<ruby>持<rt>も</rt></ruby>つ<ruby>点<rt>てん</rt></ruby>に<ruby>注意<rt>ちゅうい</rt></ruby>しましょう。",
+    "notes_en": "Several high-frequency verbs replace the regular o-~ ni naru / o-~ suru patterns with completely irregular honorific or humble verbs. Honorific verbs elevate a respected person's action (meshiagaru, ossharu, goran ni naru, gozonji da), while humble verbs lower the speaker's action directed toward someone respected (ukagau, haiken suru, mousu/moushiageru, itadaku). Note that ossharu becomes osshaimasu, and ukagau covers both 'visit' and 'ask'.",
+    "nuance_ja": "<ruby>特別<rt>とくべつ</rt></ruby>な<ruby>尊敬<rt>そんけい</rt></ruby><ruby>語<rt>ご</rt></ruby>・<ruby>謙譲<rt>けんじょう</rt></ruby><ruby>語<rt>ご</rt></ruby>は、<ruby>敬語<rt>けいご</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>の<ruby>中<rt>なか</rt></ruby>でも<ruby>特<rt>とく</rt></ruby>に<ruby>使用<rt>しよう</rt></ruby><ruby>頻度<rt>ひんど</rt></ruby>が<ruby>高<rt>たか</rt></ruby>く、<ruby>正<rt>まさ</rt></ruby>しく<ruby>使い分<rt>つかいわ</rt></ruby>けられるだけで<ruby>日本語<rt>にほんご</rt></ruby>の<ruby>印象<rt>いんしょう</rt></ruby>が<ruby>大<rt>おお</rt></ruby>きく<ruby>洗練<rt>せんれん</rt></ruby>されます。<ruby>大切<rt>たいせつ</rt></ruby>なのは「<ruby>誰<rt>だれ</rt></ruby>がその<ruby>動作<rt>どうさ</rt></ruby>をするか（<ruby>主語<rt>しゅご</rt></ruby>）」を<ruby>常<rt>つね</rt></ruby>に<ruby>意識<rt>いしき</rt></ruby>することです。たとえば「<ruby>見<rt>み</rt></ruby>る」という<ruby>動作<rt>どうさ</rt></ruby>でも、<ruby>先生<rt>せんせい</rt></ruby>が<ruby>見<rt>み</rt></ruby>るなら「ご<ruby>覧<rt>らん</rt></ruby>になる」、<ruby>自分<rt>じぶん</rt></ruby>が<ruby>先生<rt>せんせい</rt></ruby>の<ruby>作品<rt>さくひん</rt></ruby>を<ruby>見<rt>み</rt></ruby>るなら「<ruby>拝見<rt>はいけん</rt></ruby>する」となります。「<ruby>言<rt>い</rt></ruby>う」も、<ruby>社長<rt>しゃちょう</rt></ruby>が<ruby>言<rt>い</rt></ruby>うなら「おっしゃる」、<ruby>自分<rt>じぶん</rt></ruby>が<ruby>名前<rt>なまえ</rt></ruby>を<ruby>言<rt>い</rt></ruby>うなら「<ruby>申<rt>もう</rt></ruby>す」です。これらはセットで<ruby>対照<rt>たいしょう</rt></ruby>させながら<ruby>覚<rt>おぼ</rt></ruby>えると、<ruby>職場<rt>しょくば</rt></ruby>や<ruby>学校<rt>がっこう</rt></ruby>での<ruby>会話<rt>かいわ</rt></ruby>でも<ruby>迷<rt>まよ</rt></ruby>わず<ruby>瞬時<rt>しゅんじ</rt></ruby>に<ruby>正<rt>ただ</rt></ruby>しい<ruby>語<rt>かたり</rt></ruby>を<ruby>選<rt>えら</rt></ruby>べるようになります。",
+    "nuance_en": "Mastering these irregular honorific and humble verbs dramatically elevates the naturalness of polite Japanese. The key is always checking who performs the action: if a teacher looks at something, use goran ni naru; if you look at the teacher's work, use haiken suru. Likewise, a manager 'says' with ossharu, while you 'say' your own name with mousu. Learning them as matched honorific-humble pairs makes it much easier to choose the right verb instantly in real conversation.",
+    "trap_ja": "<ruby>最<rt>もっと</rt></ruby>も<ruby>多<rt>おお</rt></ruby>いミスは、<ruby>尊敬<rt>そんけい</rt></ruby><ruby>語<rt>ご</rt></ruby>と<ruby>謙譲<rt>けんじょう</rt></ruby><ruby>語<rt>ご</rt></ruby>を<ruby>取り違<rt>とりちが</rt></ruby>えることです（「×<ruby>先生<rt>せんせい</rt></ruby>が<ruby>拝見<rt>はいけん</rt></ruby>しました」「×<ruby>私<rt>わたし</rt></ruby>がおっしゃいました」）。もう1つの<ruby>定番<rt>ていばん</rt></ruby>ミスは<ruby>二<rt>に</rt></ruby><ruby>重<rt>じゅう</rt></ruby><ruby>敬語<rt>けいご</rt></ruby>です。「<ruby>召し上<rt>めしあ</rt></ruby>がる」「おっしゃる」「ご<ruby>覧<rt>らん</rt></ruby>になる」はそれ<ruby>自体<rt>じたい</rt></ruby>がすでに<ruby>尊敬<rt>そんけい</rt></ruby><ruby>語<rt>ご</rt></ruby>なので、「×<ruby>召し上<rt>めしあ</rt></ruby>がられる」「×おっしゃられる」「×ご<ruby>覧<rt>らん</rt></ruby>になられる」のようにさらに「られる」を<ruby>足<rt>た</rt></ruby>すのは<ruby>誤<rt>あやま</rt></ruby>りです。また「×ご<ruby>存<rt>ぞん</rt></ruby>じしています」も<ruby>誤用<rt>ごよう</rt></ruby>で、「ご<ruby>存<rt>ぞん</rt></ruby>じです」が<ruby>正解<rt>せいかい</rt></ruby>です。",
+    "trap_en": "The two most frequent mistakes are swapping honorific and humble verbs (*Sensei ga haiken shimashita, *Watashi ga osshaimashita) and creating double honorifics. Because meshiagaru, ossharu, and goran ni naru are already honorific, adding -rareru (*ossharareru, *goran ni narareru) is incorrect. Also avoid *gozonji shite imasu—the correct form is gozonji desu.",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「<ruby>拝見<rt>はいけん</rt></ruby>する」は<ruby>自分<rt>じぶん</rt></ruby>がへりくだって<ruby>見<rt>み</rt></ruby>る<ruby>謙譲<rt>けんじょう</rt></ruby><ruby>語<rt>ご</rt></ruby>なので、<ruby>目上<rt>めうえ</rt></ruby>の<ruby>先生<rt>せんせい</rt></ruby>の<ruby>動作<rt>どうさ</rt></ruby>には<ruby>使<rt>つか</rt></ruby>えません。",
+        "reason_en": "Haiken suru is a humble verb for your own action, so it cannot be used for the teacher.",
+        "sentence": "<ruby>田中<rt>たなか</rt></ruby><ruby>先生<rt>せんせい</rt></ruby>はもう<ruby>新<rt>あたら</rt></ruby>しい<ruby>発表<rt>はっぴょう</rt></ruby><ruby>資料<rt>しりょう</rt></ruby>を<ruby>拝見<rt>はいけん</rt></ruby>しましたか。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「おっしゃる」<ruby>自体<rt>じたい</rt></ruby>が<ruby>尊敬<rt>そんけい</rt></ruby><ruby>語<rt>ご</rt></ruby>なので、「られる」を<ruby>重<rt>かさ</rt></ruby>ねる<ruby>二<rt>に</rt></ruby><ruby>重<rt>じゅう</rt></ruby><ruby>敬語<rt>けいご</rt></ruby>は<ruby>誤<rt>あやま</rt></ruby>りです。",
+        "reason_en": "Ossharu is already honorific; attaching -rareru creates an incorrect double honorific.",
+        "sentence": "<ruby>先<rt>さき</rt></ruby>ほどの<ruby>会議<rt>かいぎ</rt></ruby>で、<ruby>鈴木<rt>すずき</rt></ruby><ruby>部長<rt>ぶちょう</rt></ruby>が<ruby>大切<rt>たいせつ</rt></ruby>なことをおっしゃられました。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "<ruby>先生<rt>せんせい</rt></ruby>の<ruby>動作<rt>どうさ</rt></ruby>に<ruby>尊敬<rt>そんけい</rt></ruby><ruby>語<rt>ご</rt></ruby>「ご<ruby>覧<rt>らん</rt></ruby>になる」、<ruby>自分<rt>じぶん</rt></ruby>の<ruby>動作<rt>どうさ</rt></ruby>に<ruby>謙譲<rt>けんじょう</rt></ruby><ruby>語<rt>ご</rt></ruby>「<ruby>拝見<rt>はいけん</rt></ruby>する」を<ruby>正<rt>ただ</rt></ruby>しく<ruby>使い分<rt>つかいわ</rt></ruby>けています。",
+        "reason_en": "Properly contrasts the honorific goran ni naru for the teacher and the humble haiken suru for the speaker.",
+        "sentence": "<ruby>先生<rt>せんせい</rt></ruby>の<ruby>新<rt>あたら</rt></ruby>しい<ruby>本<rt>ほん</rt></ruby>を<ruby>拝見<rt>はいけん</rt></ruby>しました。<ruby>先生<rt>せんせい</rt></ruby>も<ruby>私<rt>わたし</rt></ruby>のレポートをご<ruby>覧<rt>らん</rt></ruby>になりましたか。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "ご<ruby>覧<rt>らん</rt></ruby>になる ／ <ruby>拝見<rt>はいけん</rt></ruby>する",
+        "form_en": "honorific 'see' / humble 'see'",
+        "badge": "見る の敬語対",
+        "badge_type": "good",
+        "nuance_ja": "<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>が<ruby>見<rt>み</rt></ruby>るのが「ご<ruby>覧<rt>らん</rt></ruby>になる」、<ruby>自分<rt>じぶん</rt></ruby>が<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>の<ruby>資料<rt>しりょう</rt></ruby>や<ruby>作品<rt>さくひん</rt></ruby>などを<ruby>見<rt>み</rt></ruby>るのが「<ruby>拝見<rt>はいけん</rt></ruby>する」です。",
+        "nuance_en": "Goran ni naru honors someone else looking at something; haiken suru humbly expresses looking at someone else's document or work.",
+        "example": "お<ruby>送<rt>おく</rt></ruby>りいただいた<ruby>写真<rt>しゃしん</rt></ruby><ruby>集<rt>しゅう</rt></ruby>を<ruby>家族<rt>かぞく</rt></ruby>みんなで<ruby>拝見<rt>はいけん</rt></ruby>しました。"
+      },
+      {
+        "form": "おっしゃる ／ <ruby>申<rt>もう</rt></ruby>す・<ruby>申し上<rt>もうしあ</rt></ruby>げる",
+        "form_en": "honorific 'say' / humble 'say'",
+        "badge": "言う の敬語対",
+        "badge_type": "good",
+        "nuance_ja": "<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>が<ruby>言<rt>い</rt></ruby>うのが「おっしゃる」。<ruby>自分<rt>じぶん</rt></ruby>が<ruby>名乗<rt>なの</rt></ruby>る<ruby>時<rt>とき</rt></ruby>は「<ruby>申<rt>もう</rt></ruby>す」、<ruby>相手<rt>あいて</rt></ruby>に<ruby>直接<rt>ちょくせつ</rt></ruby><ruby>伝<rt>つた</rt></ruby>える<ruby>時<rt>とき</rt></ruby>は「<ruby>申し上<rt>もうしあ</rt></ruby>げる」を<ruby>使<rt>つか</rt></ruby>います。",
+        "nuance_en": "Ossharu honors someone else's words. Use mousu for introducing yourself and moushiageru when conveying words directly to a superior.",
+        "example": "はじめまして、ことほ<ruby>商社<rt>しょうしゃ</rt></ruby>の<ruby>林<rt>はやし</rt></ruby>と<ruby>申<rt>もう</rt></ruby>します。"
+      },
+      {
+        "form": "<ruby>召し上<rt>めしあ</rt></ruby>がる ／ いただく",
+        "form_en": "honorific 'eat・drink' / humble 'eat・drink'",
+        "badge": "食べる の敬語対",
+        "badge_type": "good",
+        "nuance_ja": "<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>が<ruby>飲食<rt>いんしょく</rt></ruby>するのが「<ruby>召し上<rt>めしあ</rt></ruby>がる」、<ruby>自分<rt>じぶん</rt></ruby>が<ruby>飲食<rt>いんしょく</rt></ruby>したり<ruby>受け取<rt>うけと</rt></ruby>ったりするのが「いただく」です。",
+        "nuance_en": "Meshiagaru honors someone else eating or drinking; itadaku humbly expresses eating, drinking, or receiving.",
+        "example": "<ruby>手作<rt>てづく</rt></ruby>りのクッキーをたくさんいただきました。とてもおいしかったです。"
+      }
+    ]
+  },
+  "124": {
+    "formula": "<strong>なかなか</strong>＋ <ruby>動詞<rt>どうし</rt></ruby>の<ruby>否定<rt>ひてい</rt></ruby><ruby>形<rt>けい</rt></ruby>（〜ない ／ 〜ません ／ 〜なかった ／ 〜られない）",
+    "notes_ja": "<ruby>副詞<rt>ふくし</rt></ruby>「なかなか」が<ruby>文末<rt>ぶんまつ</rt></ruby>の<ruby>否定<rt>ひてい</rt></ruby><ruby>形<rt>けい</rt></ruby>と<ruby>呼応<rt>こおう</rt></ruby>して、「<ruby>予想<rt>よそう</rt></ruby>や<ruby>期待<rt>きたい</rt></ruby>のように<ruby>簡単<rt>かんたん</rt></ruby>には〜しない」「<ruby>時間<rt>じかん</rt></ruby>がかかっているのに〜できない」という<ruby>意味<rt>いみ</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>します。<ruby>後<rt>うし</rt></ruby>ろには<ruby>普通<rt>ふつう</rt></ruby><ruby>否定<rt>ひてい</rt></ruby><ruby>形<rt>けい</rt></ruby>だけでなく、<ruby>可能<rt>かのう</rt></ruby><ruby>動詞<rt>どうし</rt></ruby>の<ruby>否定<rt>ひてい</rt></ruby><ruby>形<rt>けい</rt></ruby>（<ruby>覚<rt>おぼ</rt></ruby>えられない・<ruby>取<rt>と</rt></ruby>れない・<ruby>見<rt>み</rt></ruby>つからない）や<ruby>状態<rt>じょうたい</rt></ruby><ruby>変化<rt>へんか</rt></ruby>の<ruby>否定<rt>ひてい</rt></ruby><ruby>形<rt>けい</rt></ruby>（<ruby>来<rt>こ</rt></ruby>ない・<ruby>下<rt>さ</rt></ruby>がらない・<ruby>治<rt>なお</rt></ruby>らない）が<ruby>非常<rt>ひじょう</rt></ruby>に<ruby>多<rt>おお</rt></ruby>く<ruby>来<rt>き</rt></ruby>ます。<ruby>肯定<rt>こうてい</rt></ruby><ruby>文<rt>ぶん</rt></ruby>で<ruby>使<rt>つか</rt></ruby>うと<ruby>別<rt>べつ</rt></ruby>の<ruby>意味<rt>いみ</rt></ruby>になる<ruby>点<rt>てん</rt></ruby>に<ruby>注意<rt>ちゅうい</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>です。",
+    "notes_en": "When the adverb nakanaka pairs with a negative verb ending (-nai, -masen, -nakatta, -rarenai), it means something does not happen easily or takes much longer than expected. It frequently pairs with negative potential forms (oboerarenai, torenai, mitsukaranai) or negative change-of-state verbs (konai, sagaranai, naoranai). Note that nakanaka with an affirmative predicate has a completely different meaning ('quite/fairly').",
+    "nuance_ja": "「なかなか〜ない」の<ruby>核心<rt>かくしん</rt></ruby>は、<ruby>話し手<rt>はなして</rt></ruby>が「そろそろ<ruby>起<rt>お</rt></ruby>きてほしい」「<ruby>早<rt>はや</rt></ruby>くうまくいきたい」と<ruby>期待<rt>きたい</rt></ruby>したり<ruby>努力<rt>どりょく</rt></ruby>したりしているのに、<ruby>思<rt>おも</rt></ruby>うように<ruby>進<rt>すす</rt></ruby>まずじれったい・<ruby>困<rt>こま</rt></ruby>っているという<ruby>感情<rt>かんじょう</rt></ruby>にあります。たとえば「バスがなかなか<ruby>来<rt>こ</rt></ruby>ない」は、<ruby>今<rt>いま</rt></ruby>か<ruby>今<rt>いま</rt></ruby>かと<ruby>待<rt>ま</rt></ruby>っているのに<ruby>来<rt>こ</rt></ruby>ないもどかしさを<ruby>表<rt>あらわ</rt></ruby>し、「<ruby>風邪<rt>かぜ</rt></ruby>がなかなか<ruby>治<rt>なお</rt></ruby>らない」は、もう<ruby>治<rt>なお</rt></ruby>るはずなのに<ruby>長引<rt>ながび</rt></ruby>いている<ruby>焦<rt>あせ</rt></ruby>りを<ruby>表<rt>あらわ</rt></ruby>します。<ruby>単<rt>たん</rt></ruby>なる<ruby>事実<rt>じじつ</rt></ruby>の<ruby>否定<rt>ひてい</rt></ruby>ではなく、<ruby>話し手<rt>はなして</rt></ruby>の<ruby>期待<rt>きたい</rt></ruby>と<ruby>現実<rt>げんじつ</rt></ruby>のギャップが<ruby>生き生<rt>いきい</rt></ruby>きと<ruby>込<rt>こ</rt></ruby>められるため、<ruby>日常<rt>にちじょう</rt></ruby>のちょっとした<ruby>悩<rt>なや</rt></ruby>みや<ruby>苦労<rt>くろう</rt></ruby>を<ruby>伝<rt>つた</rt></ruby>える<ruby>会話<rt>かいわ</rt></ruby>で<ruby>大変<rt>たいへん</rt></ruby>よく<ruby>使<rt>つか</rt></ruby>われます。",
+    "nuance_en": "The core nuance of nakanaka ~ nai is the speaker's feeling of impatience, frustration, or mild dismay when reality fails to match their expectation or effort. Saying 'Basu ga nakanaka konai' conveys waiting eagerly with no bus in sight; 'Kaze ga nakanaka naoranai' conveys frustration that a cold is dragging on longer than it should. Because it captures this gap between hope and reality, it is a staple in everyday Japanese when sharing small struggles.",
+    "trap_ja": "<ruby>最大<rt>さいだい</rt></ruby>の<ruby>落とし穴<rt>おとしあな</rt></ruby>は、<ruby>肯定<rt>こうてい</rt></ruby><ruby>文<rt>ぶん</rt></ruby>の「なかなか（＝<ruby>予想<rt>よそう</rt></ruby><ruby>以上<rt>いじょう</rt></ruby>にかなり）」と<ruby>混同<rt>こんどう</rt></ruby>することです。「この<ruby>映画<rt>えいが</rt></ruby>はなかなか<ruby>面白<rt>おもしろ</rt></ruby>い（<ruby>肯定<rt>こうてい</rt></ruby>）」は<ruby>褒<rt>ほ</rt></ruby>め<ruby>言葉<rt>ことば</rt></ruby>ですが、「なかなか<ruby>面白<rt>おもしろ</rt></ruby>くない」とは<ruby>言<rt>い</rt></ruby>いません。また、「めったに〜ない（<ruby>頻度<rt>ひんど</rt></ruby>が<ruby>極端<rt>きょくたん</rt></ruby>に<ruby>低<rt>ひく</rt></ruby>い）」ともよく<ruby>混同<rt>こんどう</rt></ruby>されます。たとえば「<ruby>私<rt>わたし</rt></ruby>はめったにコーヒーを<ruby>飲<rt>の</rt></ruby>まない」は<ruby>習慣<rt>しゅうかん</rt></ruby>の<ruby>少<rt>すく</rt></ruby>なさであり、<ruby>期待<rt>きたい</rt></ruby><ruby>通<rt>どお</rt></ruby>りに<ruby>進<rt>すす</rt></ruby>まないわけではないので「×なかなか<ruby>飲<rt>の</rt></ruby>まない」にはできません。",
+    "trap_en": "Learners often confuse negative nakanaka ~ nai with affirmative nakanaka ('quite/fairly', e.g., nakanaka omoshiroi). Another common mistake is confusing it with mettani ~ nai ('rarely'). For low-frequency habits like 'I rarely drink coffee,' you must use mettani nomanai, not *nakanaka nomanai, because there is no sense of waiting or struggling for something to happen.",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「なかなか〜ない」は<ruby>期待<rt>きたい</rt></ruby>や<ruby>努力<rt>どりょく</rt></ruby>に<ruby>反<rt>はん</rt></ruby>して<ruby>進<rt>すす</rt></ruby>まない<ruby>時<rt>とき</rt></ruby>に<ruby>使<rt>つか</rt></ruby>うため、<ruby>単<rt>たん</rt></ruby>に<ruby>頻度<rt>ひんど</rt></ruby>が<ruby>少<rt>すく</rt></ruby>ない<ruby>習慣<rt>しゅうかん</rt></ruby>には「めったに」を<ruby>使<rt>つか</rt></ruby>います。",
+        "reason_en": "Nakanaka ~ nai expresses difficulty or delay against expectation; for low-frequency habits, use mettani ~ nai.",
+        "sentence": "<ruby>私<rt>わたし</rt></ruby>は<ruby>甘<rt>あま</rt></ruby>いものが<ruby>苦手<rt>にがて</rt></ruby>なので、ケーキはなかなか<ruby>食<rt>た</rt></ruby>べません。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「<ruby>来<rt>こ</rt></ruby>ない」という<ruby>期待<rt>きたい</rt></ruby><ruby>通<rt>どお</rt></ruby>りの<ruby>遅延<rt>ちえん</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す<ruby>文<rt>ぶん</rt></ruby>で、<ruby>肯定<rt>こうてい</rt></ruby><ruby>形<rt>けい</rt></ruby>にしてしまうと<ruby>意味<rt>いみ</rt></ruby>が<ruby>通<rt>つう</rt></ruby>じなくなります。",
+        "reason_en": "To express that something is taking longer than expected to happen, nakanaka requires a negative verb.",
+        "sentence": "<ruby>三<rt>さん</rt></ruby><ruby>十<rt>じゅう</rt></ruby><ruby>分<rt>ふん</rt></ruby>も<ruby>並<rt>なら</rt></ruby>んでいるのに、<ruby>順番<rt>じゅんばん</rt></ruby>がなかなか<ruby>来<rt>き</rt></ruby>ます。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "<ruby>早<rt>はや</rt></ruby>くできるようになりたいという<ruby>期待<rt>きたい</rt></ruby>に<ruby>反<rt>はん</rt></ruby>して<ruby>進<rt>すす</rt></ruby>まない<ruby>状況<rt>じょうきょう</rt></ruby>に、<ruby>否定<rt>ひてい</rt></ruby><ruby>形<rt>けい</rt></ruby>と<ruby>正<rt>まさ</rt></ruby>しく<ruby>呼応<rt>こおう</rt></ruby>させています。",
+        "reason_en": "Properly pairs nakanaka with a negative potential verb to express frustrating struggle.",
+        "sentence": "<ruby>毎日<rt>まいにち</rt></ruby><ruby>発音<rt>はつおん</rt></ruby>の<ruby>練習<rt>れんしゅう</rt></ruby>をしているのですが、この<ruby>音<rt>おと</rt></ruby>だけはなかなか<ruby>上手<rt>じょうず</rt></ruby>に<ruby>出<rt>だ</rt></ruby>せません。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "なかなか〜ない",
+        "form_en": "not easily / taking longer than expected",
+        "badge": "期待と現実のズレ",
+        "badge_type": "good",
+        "nuance_ja": "<ruby>起<rt>お</rt></ruby>きてほしい・できるようになりたいのに、<ruby>思<rt>おも</rt></ruby>うように<ruby>進<rt>すす</rt></ruby>まないもどかしさや<ruby>苦労<rt>くろう</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>します。",
+        "nuance_en": "Expresses impatience or struggle when something does not progress as quickly or smoothly as hoped.",
+        "example": "<ruby>新<rt>あたら</rt></ruby>しいアパートを<ruby>探<rt>さが</rt></ruby>していますが、<ruby>条件<rt>じょうけん</rt></ruby>に<ruby>合<rt>あ</rt></ruby>う<ruby>部屋<rt>へや</rt></ruby>がなかなか<ruby>見<rt>み</rt></ruby>つかりません。"
+      },
+      {
+        "form": "めったに〜ない",
+        "form_en": "rarely / seldom",
+        "badge": "低頻度・習慣",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>起<rt>お</rt></ruby>こる<ruby>回数<rt>かいすう</rt></ruby>や<ruby>頻度<rt>ひんど</rt></ruby>が<ruby>非常<rt>ひじょう</rt></ruby>に<ruby>少<rt>すく</rt></ruby>ないことを<ruby>客観<rt>きゃっかん</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>述<rt>の</rt></ruby>べます。もどかしさのニュアンスはありません。",
+        "nuance_en": "Objectively states that something occurs very infrequently, without implying frustration or effort.",
+        "example": "この<ruby>地域<rt>ちいき</rt></ruby>では、<ruby>冬<rt>ふゆ</rt></ruby>でも<ruby>雪<rt>ゆき</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>ることはめったにありません。"
+      },
+      {
+        "form": "ぜんぜん〜ない",
+        "form_en": "not at all (0%)",
+        "badge": "完全否定",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>程度<rt>ていど</rt></ruby>がゼロであることを<ruby>強<rt>つよ</rt></ruby>く<ruby>否定<rt>ひてい</rt></ruby>します。「なかなか〜ない」のような<ruby>時間<rt>じかん</rt></ruby><ruby>経過<rt>けいか</rt></ruby>や<ruby>努力<rt>どりょく</rt></ruby>のニュアンスは<ruby>含<rt>ふく</rt></ruby>みません。",
+        "nuance_en": "Emphatically negates something completely (0%), without the nuance of prolonged waiting or effort.",
+        "example": "<ruby>昨日<rt>きのう</rt></ruby>は<ruby>忙<rt>いそが</rt></ruby>しくて、テレビをぜんぜん<ruby>見<rt>み</rt></ruby>ませんでした。"
+      }
+    ]
+  },
+  "125": {
+    "formula": "<strong>きっと</strong>＋ 〜でしょう ／ 〜と<ruby>思<rt>おも</rt></ruby>います ／ <ruby>動詞<rt>どうし</rt></ruby>（<ruby>強<rt>つよ</rt></ruby>い<ruby>確信<rt>かくしん</rt></ruby>・<ruby>推量<rt>すいりょう</rt></ruby>）<br><strong>ぜひ</strong>＋ 〜たい ／ 〜てください ／ 〜ましょう（<ruby>強<rt>つよ</rt></ruby>い<ruby>希望<rt>きぼう</rt></ruby>・<ruby>依頼<rt>いらい</rt></ruby>・<ruby>誘<rt>さそ</rt></ruby>い）<br><strong>やっと</strong>＋ 〜た ／ 〜できた（<ruby>長<rt>なが</rt></ruby>い<ruby>努力<rt>どりょく</rt></ruby>や<ruby>待ち時間<rt>まちじかん</rt></ruby>の<ruby>末<rt>すえ</rt></ruby>の<ruby>達成<rt>たっせい</rt></ruby>）",
+    "notes_ja": "<ruby>文末<rt>ぶんまつ</rt></ruby>の<ruby>表現<rt>ひょうげん</rt></ruby>とセットで<ruby>使<rt>つか</rt></ruby>う（<ruby>呼応<rt>こおう</rt></ruby>する）<ruby>重要<rt>じゅうよう</rt></ruby>な<ruby>副詞<rt>ふくし</rt></ruby>3つです。「きっと」は<ruby>話し手<rt>はなして</rt></ruby>の<ruby>強<rt>つよ</rt></ruby>い<ruby>確信<rt>かくしん</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>し、「〜でしょう／〜と<ruby>思<rt>おも</rt></ruby>います」<ruby>等<rt>とう</rt></ruby>と<ruby>結<rt>むす</rt></ruby>びつきます。「ぜひ」は<ruby>強<rt>つよ</rt></ruby>い<ruby>希望<rt>きぼう</rt></ruby>や<ruby>誘<rt>さそ</rt></ruby>いを<ruby>表<rt>あらわ</rt></ruby>し、「〜たい／〜てください／〜ましょう」と<ruby>結<rt>むす</rt></ruby>びつきます。「やっと」は<ruby>長<rt>なが</rt></ruby>い<ruby>努力<rt>どりょく</rt></ruby>や<ruby>待機<rt>たいき</rt></ruby>の<ruby>後<rt>のち</rt></ruby>に<ruby>待ち望<rt>まちのぞ</rt></ruby>んだ<ruby>結果<rt>けっか</rt></ruby>が<ruby>実現<rt>じつげん</rt></ruby>した<ruby>安堵<rt>あんど</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>し、<ruby>主<rt>おも</rt></ruby>に<ruby>過去<rt>かこ</rt></ruby><ruby>形<rt>けい</rt></ruby>・<ruby>完了<rt>かんりょう</rt></ruby><ruby>形<rt>がた</rt></ruby>と<ruby>呼応<rt>こおう</rt></ruby>します。",
+    "notes_en": "Three essential adverbs that strongly pair with specific sentence endings. Kitto expresses firm conviction ('surely') and pairs with conjectures like -deshou or -to omoimasu. Zehi expresses strong desire or invitation ('by all means') and pairs with -tai, -te kudasai, or -mashou. Yatto expresses relief after a long wait or effort ('finally/at last') and pairs with past or completed outcomes.",
+    "nuance_ja": "これら3つの<ruby>副詞<rt>ふくし</rt></ruby>は、<ruby>単<rt>たん</rt></ruby>なる<ruby>事実<rt>じじつ</rt></ruby>を<ruby>述<rt>の</rt></ruby>べるのではなく、<ruby>話し手<rt>はなして</rt></ruby>の<ruby>温<rt>あたた</rt></ruby>かい<ruby>気持<rt>きも</rt></ruby>ちや<ruby>感情<rt>かんじょう</rt></ruby>を<ruby>文<rt>ぶん</rt></ruby><ruby>全体<rt>ぜんたい</rt></ruby>に<ruby>添<rt>そ</rt></ruby>える<ruby>役割<rt>やくわり</rt></ruby>を<ruby>持<rt>も</rt></ruby>っています。「きっと」は<ruby>励<rt>はげ</rt></ruby>ましや<ruby>前向<rt>まえむ</rt></ruby>きな<ruby>予想<rt>よそう</rt></ruby>（「<ruby>明日<rt>あした</rt></ruby>はきっと<ruby>晴<rt>は</rt></ruby>れますよ」）によく<ruby>使<rt>つか</rt></ruby>われ、<ruby>客観<rt>きゃっかん</rt></ruby><ruby>的<rt>てき</rt></ruby><ruby>義務<rt>ぎむ</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す「かならず」よりも<ruby>主観<rt>しゅかん</rt></ruby><ruby>的<rt>てき</rt></ruby>で<ruby>柔<rt>やわ</rt></ruby>らかい<ruby>響<rt>ひび</rt></ruby>きがあります。「ぜひ」は「<ruby>心<rt>こころ</rt></ruby>からそうしたい／<ruby>来<rt>き</rt></ruby>てほしい」という<ruby>熱意<rt>ねつい</rt></ruby>を<ruby>伝<rt>つた</rt></ruby>える<ruby>表現<rt>ひょうげん</rt></ruby>で、<ruby>誘<rt>さそ</rt></ruby>いを<ruby>受<rt>う</rt></ruby>ける<ruby>時<rt>とき</rt></ruby>の「ぜひお<ruby>願<rt>ねが</rt></ruby>いします」も<ruby>自然<rt>しぜん</rt></ruby>な<ruby>決<rt>き</rt></ruby>まり<ruby>文句<rt>もんく</rt></ruby>です。「やっと」は「<ruby>本当<rt>ほんとう</rt></ruby>に<ruby>長<rt>なが</rt></ruby>かったけれど、とうとうできた！」という<ruby>達成<rt>たっせい</rt></ruby><ruby>感<rt>かん</rt></ruby>やほっとした<ruby>気持<rt>きも</rt></ruby>ちが<ruby>強<rt>つよ</rt></ruby>く<ruby>込<rt>こ</rt></ruby>められます。",
+    "nuance_en": "Each of these three adverbs infuses a sentence with the speaker's personal emotion. Kitto adds warm confidence or encouragement ('It will surely be sunny tomorrow'), sounding more subjective and gentler than kanarazu. Zehi radiates sincere enthusiasm in wishes and invitations ('I'd really love to go', 'Please do come'). Yatto carries deep relief and satisfaction upon achieving something after a long struggle or wait.",
+    "trap_ja": "<ruby>最<rt>もっと</rt></ruby>も<ruby>多<rt>おお</rt></ruby>い<ruby>誤用<rt>ごよう</rt></ruby>は<ruby>呼応<rt>こおう</rt></ruby>の<ruby>崩<rt>くず</rt></ruby>れです。「ぜひ」は<ruby>必<rt>かなら</rt></ruby>ず<ruby>希望<rt>きぼう</rt></ruby>・<ruby>依頼<rt>いらい</rt></ruby>・<ruby>誘<rt>さそ</rt></ruby>いと<ruby>呼応<rt>こおう</rt></ruby>するため、「×<ruby>昨日<rt>きのう</rt></ruby>はぜひ<ruby>楽<rt>たの</rt></ruby>しかったです」「×<ruby>明日<rt>あした</rt></ruby>はぜひ<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>ります」のように<ruby>事実<rt>じじつ</rt></ruby>や<ruby>推量<rt>すいりょう</rt></ruby>には<ruby>使<rt>つか</rt></ruby>えません。「きっと」は「×きっと<ruby>図書館<rt>としょかん</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きたいです」のように<ruby>自分<rt>じぶん</rt></ruby>の<ruby>希望<rt>きぼう</rt></ruby>には<ruby>不自然<rt>ふしぜん</rt></ruby>です。また「やっと」は<ruby>原則<rt>げんそく</rt></ruby>として<ruby>望<rt>のぞ</rt></ruby>ましい<ruby>結果<rt>けっか</rt></ruby>に<ruby>使<rt>つか</rt></ruby>うため、「×やっと<ruby>財布<rt>さいふ</rt></ruby>をなくしました」のような<ruby>悪<rt>わる</rt></ruby>い<ruby>出来事<rt>できごと</rt></ruby>には<ruby>使<rt>つか</rt></ruby>えません（<ruby>悪<rt>わる</rt></ruby>い<ruby>結果<rt>けっか</rt></ruby>にも<ruby>使<rt>つか</rt></ruby>えるのは「とうとう／ついに」です）。",
+    "trap_en": "The biggest pitfall is breaking sentence-ending agreement. Zehi can NEVER be used with plain facts or past events (*Kinou wa zehi tanoshikatta). Kitto cannot be used for your own wishes (*Kitto ikitai). Yatto is reserved for welcome relief or achievement, so it cannot be used for bad outcomes like losing a wallet (use toutou or tsuini instead).",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「ぜひ」は<ruby>希望<rt>きぼう</rt></ruby>・<ruby>依頼<rt>いらい</rt></ruby>・<ruby>誘<rt>さそ</rt></ruby>いと<ruby>呼応<rt>こおう</rt></ruby>する<ruby>副詞<rt>ふくし</rt></ruby>なので、<ruby>過去<rt>かこ</rt></ruby>の<ruby>事実<rt>じじつ</rt></ruby>を<ruby>述<rt>の</rt></ruby>べる<ruby>文<rt>ぶん</rt></ruby>には<ruby>使<rt>つか</rt></ruby>えません。",
+        "reason_en": "Zehi must pair with wishes, requests, or invitations; it cannot be used with past statements of fact.",
+        "sentence": "<ruby>先週<rt>せんしゅう</rt></ruby>はるみの<ruby>駅<rt>えき</rt></ruby>へ<ruby>行<rt>い</rt></ruby>ったとき、ぜひ<ruby>新<rt>あたら</rt></ruby>しいカフェに<ruby>入<rt>はい</rt></ruby>りました。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「やっと」は<ruby>待ち望<rt>まちのぞ</rt></ruby>んだ<ruby>良<rt>よ</rt></ruby>い<ruby>結果<rt>けっか</rt></ruby>に<ruby>対<rt>たい</rt></ruby>する<ruby>安堵<rt>あんど</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>すため、<ruby>望<rt>のぞ</rt></ruby>まない<ruby>失敗<rt>しっぱい</rt></ruby>には<ruby>使<rt>つか</rt></ruby>えません。",
+        "reason_en": "Yatto expresses relief at a desired outcome, so it is unnatural for an unwanted negative event.",
+        "sentence": "<ruby>急<rt>いそ</rt></ruby>いで<ruby>走<rt>はし</rt></ruby>りましたが、やっと<ruby>電車<rt>でんしゃ</rt></ruby>に<ruby>乗り遅<rt>のりおく</rt></ruby>れてしまいました。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "「やっと＋<ruby>過去<rt>かこ</rt></ruby><ruby>形<rt>けい</rt></ruby>（<ruby>達成<rt>たっせい</rt></ruby>）」「ぜひ＋〜てください（<ruby>誘<rt>さそ</rt></ruby>い）」「きっと＋〜と<ruby>思<rt>おも</rt></ruby>います（<ruby>確信<rt>かくしん</rt></ruby>）」がすべて<ruby>正<rt>ただ</rt></ruby>しく<ruby>呼応<rt>こおう</rt></ruby>しています。",
+        "reason_en": "Each adverb matches its required sentence ending: yatto + completed achievement, zehi + invitation, and kitto + confident prediction.",
+        "sentence": "やっと<ruby>新<rt>あたら</rt></ruby>しいお<ruby>店<rt>みせ</rt></ruby>が<ruby>開店<rt>かいてん</rt></ruby>しました。ぜひ<ruby>遊<rt>あそ</rt></ruby>びに<ruby>来<rt>き</rt></ruby>てください。きっと<ruby>気に入<rt>きにい</rt></ruby>ると<ruby>思<rt>おも</rt></ruby>います。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "きっと",
+        "form_en": "surely / I am certain",
+        "badge": "主観的・確信",
+        "badge_type": "good",
+        "nuance_ja": "<ruby>話し手<rt>はなして</rt></ruby>の<ruby>強<rt>つよ</rt></ruby>い<ruby>予想<rt>よそう</rt></ruby>や<ruby>信頼<rt>しんらい</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>します。「〜でしょう」「〜と<ruby>思<rt>おも</rt></ruby>います」と<ruby>相性<rt>あいしょう</rt></ruby>が<ruby>良<rt>よ</rt></ruby>く、<ruby>励<rt>はげ</rt></ruby>ましにも<ruby>使<rt>つか</rt></ruby>われます。",
+        "nuance_en": "Shows the speaker's confident expectation or encouragement; pairs naturally with -deshou and -to omoimasu.",
+        "example": "<ruby>毎日<rt>まいにち</rt></ruby>こつこつ<ruby>勉強<rt>べんきょう</rt></ruby>したから、<ruby>次<rt>つぎ</rt></ruby>のテストはきっと<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>ですよ。"
+      },
+      {
+        "form": "ぜひ",
+        "form_en": "by all means / definitely (wish・invite)",
+        "badge": "希望・依頼・誘い",
+        "badge_type": "good",
+        "nuance_ja": "「<ruby>強<rt>つよ</rt></ruby>く〜したい」「<ruby>強<rt>つよ</rt></ruby>く〜してほしい」という<ruby>熱意<rt>ねつい</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>します。<ruby>事実<rt>じじつ</rt></ruby>や<ruby>過去<rt>かこ</rt></ruby>の<ruby>報告<rt>ほうこく</rt></ruby>には<ruby>使<rt>つか</rt></ruby>えません。",
+        "nuance_en": "Expresses heartfelt eagerness in desires, requests, and invitations. Never used for objective facts or past events.",
+        "example": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>休<rt>やす</rt></ruby>みに、ぜひことほ<ruby>公園<rt>こうえん</rt></ruby>の<ruby>桜<rt>さくら</rt></ruby>を<ruby>見<rt>み</rt></ruby>に<ruby>行<rt>い</rt></ruby>きましょう。"
+      },
+      {
+        "form": "やっと",
+        "form_en": "finally / at last (with relief)",
+        "badge": "努力後の達成感",
+        "badge_type": "good",
+        "nuance_ja": "<ruby>長<rt>なが</rt></ruby>い<ruby>時間<rt>じかん</rt></ruby>や<ruby>苦労<rt>くろう</rt></ruby>の<ruby>末<rt>すえ</rt></ruby>に<ruby>望<rt>のぞ</rt></ruby>んでいた<ruby>結果<rt>けっか</rt></ruby>が<ruby>得<rt>え</rt></ruby>られた<ruby>喜<rt>よろこ</rt></ruby>び・<ruby>安堵<rt>あんど</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>します。<ruby>悪<rt>わる</rt></ruby>い<ruby>結果<rt>けっか</rt></ruby>には<ruby>使<rt>つか</rt></ruby>いません。",
+        "nuance_en": "Conveys joy and relief after prolonged effort or waiting. Reserved for desirable outcomes, unlike toutou.",
+        "example": "<ruby>一<rt>いち</rt></ruby>か<ruby>月<rt>げつ</rt></ruby>かけて<ruby>準備<rt>じゅんび</rt></ruby>した<ruby>発表<rt>はっぴょう</rt></ruby>が、やっと<ruby>無事<rt>ぶじ</rt></ruby>に<ruby>終<rt>お</rt></ruby>わりました。"
+      }
+    ]
+  },
+  "126": {
+    "formula": "<strong>そんなに</strong>＋ <ruby>形容詞<rt>けいようし</rt></ruby>・<ruby>動詞<rt>どうし</rt></ruby>の<ruby>否定<rt>ひてい</rt></ruby><ruby>形<rt>けい</rt></ruby>（それほど〜ない）<br><strong><ruby>急<rt>きゅう</rt></ruby>に</strong>＋ <ruby>変化<rt>へんか</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す<ruby>動詞<rt>どうし</rt></ruby>・<ruby>形容詞<rt>けいようし</rt></ruby>（<ruby>予想<rt>よそう</rt></ruby><ruby>外<rt>がい</rt></ruby>の<ruby>速<rt>はや</rt></ruby>い<ruby>変化<rt>へんか</rt></ruby>）<br><strong>さっき</strong>＋ <ruby>過去<rt>かこ</rt></ruby><ruby>形<rt>けい</rt></ruby>（<ruby>数<rt>すう</rt></ruby><ruby>分<rt>ふん</rt></ruby>〜<ruby>数<rt>すう</rt></ruby><ruby>十<rt>じゅう</rt></ruby><ruby>分<rt>ふん</rt></ruby><ruby>前<rt>まえ</rt></ruby>の<ruby>出来事<rt>できごと</rt></ruby>）",
+    "notes_ja": "<ruby>会話<rt>かいわ</rt></ruby>で<ruby>非常<rt>ひじょう</rt></ruby>によく<ruby>使<rt>つか</rt></ruby>われる<ruby>程度<rt>ていど</rt></ruby>・<ruby>様態<rt>ようたい</rt></ruby>・<ruby>時間<rt>じかん</rt></ruby>の<ruby>重要<rt>じゅうよう</rt></ruby><ruby>副詞<rt>ふくし</rt></ruby>3つです。「そんなに」は<ruby>後<rt>うし</rt></ruby>ろに<ruby>否定<rt>ひてい</rt></ruby><ruby>形<rt>けい</rt></ruby>を<ruby>伴<rt>ともな</rt></ruby>って「<ruby>思<rt>おも</rt></ruby>っていたほど／<ruby>相手<rt>あいて</rt></ruby>が<ruby>言<rt>い</rt></ruby>うほど〜ではない」と<ruby>程度<rt>ていど</rt></ruby>を<ruby>打ち消<rt>うちけ</rt></ruby>します。「<ruby>急<rt>きゅう</rt></ruby>に」は<ruby>予定<rt>よてい</rt></ruby>や<ruby>前触<rt>まえぶ</rt></ruby>れがなく<ruby>一瞬<rt>いっしゅん</rt></ruby>で<ruby>状況<rt>じょうきょう</rt></ruby>が<ruby>変<rt>か</rt></ruby>わることを<ruby>表<rt>あらわ</rt></ruby>します。「さっき」は<ruby>今<rt>いま</rt></ruby>からごく<ruby>少<rt>すこ</rt></ruby>し<ruby>前<rt>まえ</rt></ruby>（<ruby>数<rt>すう</rt></ruby><ruby>分<rt>ふん</rt></ruby><ruby>前<rt>まえ</rt></ruby>〜<ruby>少<rt>すこ</rt></ruby>し<ruby>前<rt>まえ</rt></ruby>）を<ruby>指<rt>さ</rt></ruby>し、<ruby>必<rt>かなら</rt></ruby>ず<ruby>過去<rt>かこ</rt></ruby>の<ruby>述語<rt>じゅつご</rt></ruby>と<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>使<rt>つか</rt></ruby>います。",
+    "notes_en": "Three high-frequency adverbs of degree, manner, and time. Sonna ni pairs with a negative predicate to soften or deny an assumed degree ('not that much / not as ~ as you might think'). Kyuu ni describes an abrupt, unexpected change. Sakki refers to just a short while ago (a few minutes to a little earlier today) and always pairs with a past-tense verb.",
+    "nuance_ja": "「そんなに〜ない」は、<ruby>相手<rt>あいて</rt></ruby>や<ruby>世間<rt>せけん</rt></ruby>のイメージ（「<ruby>難<rt>むずか</rt></ruby>しそう」「<ruby>高<rt>たか</rt></ruby>そう」「<ruby>寒<rt>さむ</rt></ruby>そう」）を<ruby>受け止<rt>うけと</rt></ruby>めつつ、「<ruby>実際<rt>じっさい</rt></ruby>はそこまでではないですよ」と<ruby>穏<rt>おだ</rt></ruby>やかに<ruby>打ち消<rt>うちけ</rt></ruby>すニュアンスがあるため、<ruby>会話<rt>かいわ</rt></ruby>のクッションとして<ruby>大<rt>だい</rt></ruby><ruby>活躍<rt>かつやく</rt></ruby>します。「<ruby>急<rt>きゅう</rt></ruby>に」は<ruby>天気<rt>てんき</rt></ruby>の<ruby>急変<rt>きゅうへん</rt></ruby>、<ruby>体調<rt>たいちょう</rt></ruby>の<ruby>変化<rt>へんか</rt></ruby>、<ruby>予定<rt>よてい</rt></ruby>の<ruby>変更<rt>へんこう</rt></ruby>など、<ruby>予想<rt>よそう</rt></ruby>していなかった<ruby>変化<rt>へんか</rt></ruby>への<ruby>驚<rt>おどろ</rt></ruby>きを<ruby>生き生<rt>いきい</rt></ruby>きと<ruby>伝<rt>つた</rt></ruby>えられます。「さっき」は<ruby>日常<rt>にちじょう</rt></ruby><ruby>会話<rt>かいわ</rt></ruby>の<ruby>自然<rt>しぜん</rt></ruby>な<ruby>口語<rt>こうご</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>で、「さっきまでここにいた」「さっき<ruby>電話<rt>でんわ</rt></ruby>した」のように<ruby>直近<rt>ちょっきん</rt></ruby>の<ruby>出来事<rt>できごと</rt></ruby>を<ruby>共有<rt>きょうゆう</rt></ruby>する<ruby>時<rt>とき</rt></ruby>に<ruby>使<rt>つか</rt></ruby>います。ビジネスや<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>には、より<ruby>丁寧<rt>ていねい</rt></ruby>な「さきほど」に<ruby>言い換<rt>いいか</rt></ruby>えるのがスマートです。",
+    "nuance_en": "Sonna ni ~ nai gently counters an assumption—such as something looking hard, expensive, or cold—with 'actually, it's not that bad,' making it a helpful conversational softener. Kyuu ni conveys surprise at an abrupt shift in weather, health, or plans. Sakki is natural everyday spoken Japanese for events that just happened earlier; in formal or business settings, switch to the politer equivalent sakihodo.",
+    "trap_ja": "「そんなに」を「×<ruby>昨日<rt>きのう</rt></ruby>はそんなに<ruby>楽<rt>たの</rt></ruby>しかったです」のように<ruby>普通<rt>ふつう</rt></ruby>の<ruby>肯定<rt>こうてい</rt></ruby><ruby>文<rt>ぶん</rt></ruby>で「とても」の<ruby>代<rt>か</rt></ruby>わりに<ruby>使<rt>つか</rt></ruby>う<ruby>誤用<rt>ごよう</rt></ruby>がよくあります（<ruby>肯定<rt>こうてい</rt></ruby>で<ruby>使<rt>つか</rt></ruby>えるのは「そんなに<ruby>寒<rt>さむ</rt></ruby>いの？」「そんなに<ruby>食<rt>た</rt></ruby>べたら…」のような<ruby>疑問<rt>ぎもん</rt></ruby>・<ruby>条件<rt>じょうけん</rt></ruby>の<ruby>文脈<rt>ぶんみゃく</rt></ruby>です）。「さっき」は「×さっき<ruby>明日<rt>あした</rt></ruby><ruby>会<rt>あ</rt></ruby>います」のように<ruby>未来<rt>みらい</rt></ruby>には<ruby>使<rt>つか</rt></ruby>えず、「<ruby>昨日<rt>きのう</rt></ruby>・<ruby>先週<rt>せんしゅう</rt></ruby>」のような<ruby>遠<rt>とお</rt></ruby>い<ruby>過去<rt>かこ</rt></ruby>にも<ruby>使<rt>つか</rt></ruby>えません。また「<ruby>急<rt>きゅう</rt></ruby>に」は「×<ruby>急<rt>きゅう</rt></ruby>に<ruby>駅<rt>えき</rt></ruby>があります」のような<ruby>静的<rt>せいてき</rt></ruby>な<ruby>状態<rt>じょうたい</rt></ruby>には<ruby>付<rt>つ</rt></ruby>かず、<ruby>必<rt>かなら</rt></ruby>ず<ruby>変化<rt>へんか</rt></ruby>を<ruby>伴<rt>ともな</rt></ruby>う<ruby>語<rt>かたり</rt></ruby>に<ruby>使<rt>つか</rt></ruby>います。",
+    "trap_en": "Avoid using sonna ni as a simple substitute for totemo in plain affirmative statements (*Kinou wa sonna ni tanoshikatta); in affirmatives it belongs in questions or conditionals. Sakki cannot refer to the future or to distant past times like yesterday or last week. Kyuu ni requires a verb or expression of change, not a static state (*Kyuu ni eki ga arimasu).",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「そんなに」を<ruby>普通<rt>ふつう</rt></ruby>の<ruby>肯定<rt>こうてい</rt></ruby><ruby>文<rt>ぶん</rt></ruby>で「とても」の<ruby>代<rt>か</rt></ruby>わりに<ruby>使<rt>つか</rt></ruby>うことはできません。<ruby>否定<rt>ひてい</rt></ruby><ruby>形<rt>けい</rt></ruby>と<ruby>呼応<rt>こおう</rt></ruby>させるか「とても」にします。",
+        "reason_en": "Sonna ni cannot replace totemo in a plain affirmative sentence; use totemo, or pair sonna ni with a negative.",
+        "sentence": "ななほカフェの<ruby>紅茶<rt>こうちゃ</rt></ruby>は、<ruby>香<rt>かお</rt></ruby>りが<ruby>良<rt>よ</rt></ruby>くてそんなにおいしかったです。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「さっき」は<ruby>今<rt>いま</rt></ruby>から<ruby>数<rt>すう</rt></ruby><ruby>分<rt>ふん</rt></ruby>〜<ruby>少<rt>すこ</rt></ruby>し<ruby>前<rt>まえ</rt></ruby>を<ruby>指<rt>さ</rt></ruby>す<ruby>言葉<rt>ことば</rt></ruby>なので、「<ruby>先週<rt>せんしゅう</rt></ruby>」のような<ruby>遠<rt>とお</rt></ruby>い<ruby>過去<rt>かこ</rt></ruby>とは<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>使<rt>つか</rt></ruby>えません。",
+        "reason_en": "Sakki means just a short while ago today and cannot co-occur with distant past times like 'last week'.",
+        "sentence": "<ruby>先週<rt>せんしゅう</rt></ruby>の<ruby>火曜日<rt>かようび</rt></ruby>に、さっき<ruby>図書館<rt>としょかん</rt></ruby>でその<ruby>本<rt>ほん</rt></ruby>を<ruby>借<rt>か</rt></ruby>りました。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "「さっき＋<ruby>過去<rt>かこ</rt></ruby>」「<ruby>急<rt>きゅう</rt></ruby>に＋<ruby>変化<rt>へんか</rt></ruby>」「そんなに＋<ruby>否定<rt>ひてい</rt></ruby>」をそれぞれの<ruby>本来<rt>ほんらい</rt></ruby>の<ruby>意味<rt>いみ</rt></ruby>と<ruby>形<rt>かたち</rt></ruby>で<ruby>正<rt>まさ</rt></ruby>しく<ruby>使<rt>つか</rt></ruby>っています。",
+        "reason_en": "Correctly uses sakki with past tense, kyuu ni with sudden change, and sonna ni with a negative predicate.",
+        "sentence": "さっき<ruby>急<rt>きゅう</rt></ruby>に<ruby>雨<rt>あめ</rt></ruby>が<ruby>降り出<rt>ふりだ</rt></ruby>しましたが、<ruby>傘<rt>かさ</rt></ruby>を<ruby>持<rt>も</rt></ruby>っていたのでそんなにぬれませんでした。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "そんなに〜ない",
+        "form_en": "not that ~ (softening an assumption)",
+        "badge": "程度の打ち消し",
+        "badge_type": "good",
+        "nuance_ja": "「<ruby>見た目<rt>みため</rt></ruby>や<ruby>予想<rt>よそう</rt></ruby>ほどではない」という<ruby>前提<rt>ぜんてい</rt></ruby>を<ruby>受け止<rt>うけと</rt></ruby>めて<ruby>否定<rt>ひてい</rt></ruby>する<ruby>柔<rt>やわ</rt></ruby>らかい<ruby>表現<rt>ひょうげん</rt></ruby>です。",
+        "nuance_en": "Gently denies an expected or apparent degree ('not as ~ as it looks/sounds').",
+        "example": "<ruby>駅<rt>えき</rt></ruby>から<ruby>遠<rt>とお</rt></ruby>そうに<ruby>見<rt>み</rt></ruby>えますが、<ruby>歩<rt>ある</rt></ruby>いてみたらそんなに<ruby>遠<rt>とお</rt></ruby>くありませんでした。"
+      },
+      {
+        "form": "<ruby>急<rt>きゅう</rt></ruby>に ／ <ruby>突然<rt>とつぜん</rt></ruby>",
+        "form_en": "suddenly / abruptly",
+        "badge": "予想外の変化",
+        "badge_type": "neutral",
+        "nuance_ja": "「<ruby>急<rt>きゅう</rt></ruby>に」は<ruby>日常<rt>にちじょう</rt></ruby><ruby>会話<rt>かいわ</rt></ruby>で<ruby>広<rt>ひろ</rt></ruby>く<ruby>使<rt>つか</rt></ruby>える<ruby>自然<rt>しぜん</rt></ruby>な<ruby>語<rt>かたり</rt></ruby>、「<ruby>突然<rt>とつぜん</rt></ruby>」はやや<ruby>書き言葉<rt>かきことば</rt></ruby><ruby>寄<rt>よ</rt></ruby>りで<ruby>劇的<rt>げきてき</rt></ruby>な<ruby>驚<rt>おどろ</rt></ruby>きが<ruby>強<rt>つよ</rt></ruby>まります。",
+        "nuance_en": "Kyuu ni is natural across everyday speech, while totsuzen leans slightly more written and dramatic.",
+        "example": "<ruby>夕方<rt>ゆうがた</rt></ruby>になって<ruby>急<rt>きゅう</rt></ruby>に<ruby>風<rt>かぜ</rt></ruby>が<ruby>冷<rt>つめ</rt></ruby>たくなってきましたね。"
+      },
+      {
+        "form": "さっき ／ さきほど",
+        "form_en": "just a moment ago (casual / polite)",
+        "badge": "直近の過去",
+        "badge_type": "good",
+        "nuance_ja": "「さっき」は<ruby>日常<rt>にちじょう</rt></ruby>の<ruby>話し言葉<rt>はなしことば</rt></ruby>、「さきほど」はビジネスや<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>に<ruby>使<rt>つか</rt></ruby>う<ruby>丁寧<rt>ていねい</rt></ruby>な<ruby>言い換<rt>いいか</rt></ruby>えです。",
+        "nuance_en": "Sakki is everyday spoken Japanese; sakihodo is the polite counterpart for superiors and business.",
+        "example": "さきほどお<ruby>送<rt>おく</rt></ruby>りした<ruby>資料<rt>しりょう</rt></ruby>をご<ruby>確認<rt>かくにん</rt></ruby>いただけましたでしょうか。"
+      }
+    ]
+  },
+  "127": {
+    "formula": "<strong>さすが</strong>＋ <ruby>名詞<rt>めいし</rt></ruby>（＋ だ ／ です ／ ですね）<br><strong>さすが</strong>（＋ <ruby>名詞<rt>めいし</rt></ruby>の ／ 〜だけあって）、〜<br><strong>さすがに</strong>＋ <ruby>動詞<rt>どうし</rt></ruby>・<ruby>形容詞<rt>けいようし</rt></ruby>（どんなに〜でも、やはり<ruby>限界<rt>げんかい</rt></ruby>・<ruby>当然<rt>とうぜん</rt></ruby>の<ruby>結果<rt>けっか</rt></ruby>）",
+    "notes_ja": "<ruby>人<rt>ひと</rt></ruby>の<ruby>実力<rt>じつりょく</rt></ruby>・<ruby>経験<rt>けいけん</rt></ruby>・<ruby>評判<rt>ひょうばん</rt></ruby>や、<ruby>物<rt>もの</rt></ruby>の<ruby>品質<rt>ひんしつ</rt></ruby>などが「<ruby>事前<rt>じぜん</rt></ruby>の<ruby>高<rt>たか</rt></ruby>い<ruby>期待<rt>きたい</rt></ruby><ruby>通<rt>どお</rt></ruby>りで<ruby>素晴<rt>すば</rt></ruby>らしい」と<ruby>感心<rt>かんしん</rt></ruby>・<ruby>称賛<rt>しょうさん</rt></ruby>する<ruby>時<rt>とき</rt></ruby>に<ruby>使<rt>つか</rt></ruby>う<ruby>表現<rt>ひょうげん</rt></ruby>です。「さすが＋<ruby>名詞<rt>めいし</rt></ruby>（ですね）」「さすが〜！」のように<ruby>単独<rt>たんどく</rt></ruby>でも<ruby>文頭<rt>ぶんとう</rt></ruby>でも<ruby>使<rt>つか</rt></ruby>われます。また「さすがに」の<ruby>形<rt>かたち</rt></ruby>にすると、「いくら<ruby>普段<rt>ふだん</rt></ruby>は〜でも、この<ruby>状況<rt>じょうきょう</rt></ruby>ではやはり<ruby>当然<rt>とうぜん</rt></ruby>〜だ」という<ruby>納得<rt>なっとく</rt></ruby>や<ruby>限界<rt>げんかい</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す<ruby>意味<rt>いみ</rt></ruby>にも<ruby>広<rt>ひろ</rt></ruby>がります。",
+    "notes_en": "Sasuga expresses genuine admiration and praise when someone's skill, experience, or reputation—or an item's quality—lives up to high expectations ('as expected of ~', 'truly worthy of ~'). It can precede a noun or clause, or stand alone in praise (Sasuga desu ne!). With ni (sasuga ni), it shifts to mean 'even for [X], understandably / naturally' when acknowledging a reasonable limit or inevitable outcome.",
+    "nuance_ja": "「さすが」は<ruby>日本語<rt>にほんご</rt></ruby>の<ruby>褒<rt>ほ</rt></ruby>め<ruby>言葉<rt>ことば</rt></ruby>の<ruby>中<rt>なか</rt></ruby>でも<ruby>特<rt>とく</rt></ruby>に<ruby>相手<rt>あいて</rt></ruby>を<ruby>喜<rt>よろこ</rt></ruby>ばせる、<ruby>温<rt>あたた</rt></ruby>かく<ruby>敬意<rt>けいい</rt></ruby>のこもった<ruby>表現<rt>ひょうげん</rt></ruby>です。<ruby>単<rt>たん</rt></ruby>に「すごい」「<ruby>上手<rt>じょうず</rt></ruby>ですね」と<ruby>言<rt>い</rt></ruby>うのではなく、「あなたのこれまでの<ruby>努力<rt>どりょく</rt></ruby>や<ruby>実力<rt>じつりょく</rt></ruby>を<ruby>知<rt>し</rt></ruby>っているからこそ、やっぱり<ruby>素晴<rt>すば</rt></ruby>らしいと<ruby>思<rt>おも</rt></ruby>います」という<ruby>信頼<rt>しんらい</rt></ruby>と<ruby>評価<rt>ひょうか</rt></ruby>の<ruby>気持<rt>きも</rt></ruby>ちが<ruby>背景<rt>はいけい</rt></ruby>にあります。たとえば、<ruby>長年<rt>ながねん</rt></ruby><ruby>練習<rt>れんしゅう</rt></ruby>してきた<ruby>先輩<rt>せんぱい</rt></ruby>の<ruby>発表<rt>はっぴょう</rt></ruby>や、<ruby>老舗<rt>しにせ</rt></ruby>の<ruby>店<rt>みせ</rt></ruby>の<ruby>料理<rt>りょうり</rt></ruby>を<ruby>褒<rt>ほ</rt></ruby>める<ruby>場面<rt>ばめん</rt></ruby>にぴったりです。<ruby>一方<rt>いっぽう</rt></ruby>、「さすがに」は「<ruby>体力<rt>たいりょく</rt></ruby>のある<ruby>私<rt>わたし</rt></ruby>でも、<ruby>五<rt>ご</rt></ruby><ruby>時間<rt>じかん</rt></ruby><ruby>歩<rt>ある</rt></ruby>いたらさすがに<ruby>疲<rt>つか</rt></ruby>れた」のように、<ruby>例外<rt>れいがい</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>人<rt>ひと</rt></ruby>・<ruby>物<rt>もの</rt></ruby>でも<ruby>抗<rt>あらが</rt></ruby>えない<ruby>自然<rt>しぜん</rt></ruby>な<ruby>結果<rt>けっか</rt></ruby>を<ruby>納得<rt>なっとく</rt></ruby>するニュアンスで<ruby>使<rt>つか</rt></ruby>われます。",
+    "nuance_en": "Sasuga is one of the warmest and most appreciated compliments in Japanese. Rather than merely saying 'amazing,' it communicates that you know the person's background, dedication, or expertise and are impressed to see them live up to it. It shines when praising an experienced colleague's presentation or a renowned restaurant's dish. By contrast, sasuga ni conveys sympathetic acknowledgment that even someone strong or capable has a natural limit ('Even I got tired after walking five hours').",
+    "trap_ja": "<ruby>一番<rt>いちばん</rt></ruby><ruby>気<rt>き</rt></ruby>をつけたいのは、<ruby>自分<rt>じぶん</rt></ruby><ruby>自身<rt>じしん</rt></ruby>を<ruby>褒<rt>ほ</rt></ruby>める<ruby>時<rt>とき</rt></ruby>に「×<ruby>私<rt>わたし</rt></ruby>はさすが<ruby>上手<rt>じょうず</rt></ruby>ですね」と<ruby>使<rt>つか</rt></ruby>わないことです（<ruby>非常<rt>ひじょう</rt></ruby>に<ruby>自慢<rt>じまん</rt></ruby>げに<ruby>聞<rt>き</rt></ruby>こえます）。また、「さすが」<ruby>単体<rt>たんたい</rt></ruby>は<ruby>原則<rt>げんそく</rt></ruby>として<ruby>高<rt>たか</rt></ruby>い<ruby>評価<rt>ひょうか</rt></ruby>・ポジティブな<ruby>感心<rt>かんしん</rt></ruby>に<ruby>使<rt>つか</rt></ruby>うため、「×<ruby>彼<rt>かれ</rt></ruby>はよく<ruby>遅刻<rt>ちこく</rt></ruby>するから、<ruby>今日<rt>きょう</rt></ruby>もさすが<ruby>遅刻<rt>ちこく</rt></ruby>した」のような<ruby>悪<rt>わる</rt></ruby>い<ruby>予想<rt>よそう</rt></ruby>の<ruby>的中<rt>てきちゅう</rt></ruby>には<ruby>使<rt>つか</rt></ruby>えません。<ruby>悪<rt>わる</rt></ruby>い<ruby>結果<rt>けっか</rt></ruby>の<ruby>予想<rt>よそう</rt></ruby><ruby>的中<rt>てきちゅう</rt></ruby>には「やっぱり／やはり」を<ruby>使<rt>つか</rt></ruby>いましょう。",
+    "trap_en": "Never use sasuga to praise yourself (*Watashi wa sasuga jouzu desu ne), as it sounds boastful. Furthermore, standalone sasuga is strictly for positive praise and admiration—never use it for a negative prediction coming true (*Kare wa kyou mo sasuga chikoku shita). For 'just as I feared/expected' with negative outcomes, use yappari or yahari instead.",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「さすが」は<ruby>高<rt>たか</rt></ruby>い<ruby>評価<rt>ひょうか</rt></ruby>・<ruby>褒<rt>ほ</rt></ruby>め<ruby>言葉<rt>ことば</rt></ruby>なので、<ruby>悪<rt>わる</rt></ruby>い<ruby>予想<rt>よそう</rt></ruby>が<ruby>当<rt>あ</rt></ruby>たった<ruby>場面<rt>ばめん</rt></ruby>には<ruby>使<rt>つか</rt></ruby>えず「やっぱり」を<ruby>使<rt>つか</rt></ruby>います。",
+        "reason_en": "Sasuga is reserved for praise and admiration; use yappari when a negative expectation comes true.",
+        "sentence": "この<ruby>道<rt>みち</rt></ruby>はいつも<ruby>混<rt>こ</rt></ruby>んでいるから、<ruby>今日<rt>きょう</rt></ruby>もさすが<ruby>大<rt>だい</rt></ruby><ruby>渋滞<rt>じゅうたい</rt></ruby>ですね。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "<ruby>自分<rt>じぶん</rt></ruby>の<ruby>能力<rt>のうりょく</rt></ruby>に<ruby>対<rt>たい</rt></ruby>して「さすが」を<ruby>使<rt>つか</rt></ruby>うと<ruby>自慢<rt>じまん</rt></ruby>に<ruby>聞<rt>き</rt></ruby>こえてしまうため、<ruby>原則<rt>げんそく</rt></ruby>として<ruby>他人<rt>たにん</rt></ruby>や<ruby>物<rt>もの</rt></ruby>に<ruby>使<rt>つか</rt></ruby>います。",
+        "reason_en": "Using sasuga to praise your own ability sounds arrogant; reserve it for others or things.",
+        "sentence": "<ruby>私<rt>わたし</rt></ruby>はテストで<ruby>満点<rt>まんてん</rt></ruby>を<ruby>取<rt>と</rt></ruby>りました。さすが<ruby>私<rt>わたし</rt></ruby>ですね。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "<ruby>相手<rt>あいて</rt></ruby>の<ruby>豊富<rt>ほうふ</rt></ruby>な<ruby>経験<rt>けいけん</rt></ruby>や<ruby>実力<rt>じつりょく</rt></ruby>に<ruby>対<rt>たい</rt></ruby>する<ruby>純粋<rt>じゅんすい</rt></ruby>な<ruby>感心<rt>かんしん</rt></ruby>と<ruby>称賛<rt>しょうさん</rt></ruby>を「さすが」で<ruby>自然<rt>しぜん</rt></ruby>に<ruby>表<rt>あらわ</rt></ruby>しています。",
+        "reason_en": "Naturally conveys genuine admiration for someone's proven skill and experience.",
+        "sentence": "<ruby>十<rt>じゅう</rt></ruby><ruby>年<rt>ねん</rt></ruby>も<ruby>茶道<rt>さどう</rt></ruby>を<ruby>続<rt>つづ</rt></ruby>けている<ruby>小林<rt>こばやし</rt></ruby>さんですね。お<ruby>茶<rt>ちゃ</rt></ruby>を<ruby>入<rt>い</rt></ruby>れる<ruby>所作<rt>しょさ</rt></ruby>がさすがとても<ruby>美<rt>うつく</rt></ruby>しいです。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "さすが",
+        "form_en": "as expected of ~ (admiration)",
+        "badge": "高い評価・称賛",
+        "badge_type": "good",
+        "nuance_ja": "<ruby>評判<rt>ひょうばん</rt></ruby>・<ruby>実績<rt>じっせき</rt></ruby>・<ruby>経験<rt>けいけん</rt></ruby>にふさわしい<ruby>素晴<rt>すば</rt></ruby>らしい<ruby>結果<rt>けっか</rt></ruby>を<ruby>見<rt>み</rt></ruby>て、<ruby>心<rt>こころ</rt></ruby>から<ruby>感心<rt>かんしん</rt></ruby>して<ruby>褒<rt>ほ</rt></ruby>める<ruby>表現<rt>ひょうげん</rt></ruby>です。",
+        "nuance_en": "Expresses heartfelt admiration when someone or something matches their high reputation or skill.",
+        "example": "さすが<ruby>全国<rt>ぜんこく</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>有名<rt>ゆうめい</rt></ruby>な<ruby>美術館<rt>びじゅつかん</rt></ruby>だけあって、<ruby>展示<rt>てんじ</rt></ruby>の<ruby>工夫<rt>くふう</rt></ruby>が<ruby>素晴<rt>すば</rt></ruby>らしいですね。"
+      },
+      {
+        "form": "さすがに",
+        "form_en": "even for X, understandably ~",
+        "badge": "限界・自然な納得",
+        "badge_type": "neutral",
+        "nuance_ja": "「いくら<ruby>普段<rt>ふだん</rt></ruby>は〜でも、<ruby>今回<rt>こんかい</rt></ruby>ばかりはやはり〜だ」と、<ruby>当然<rt>とうぜん</rt></ruby>の<ruby>限界<rt>げんかい</rt></ruby>や<ruby>結果<rt>けっか</rt></ruby>を<ruby>納得<rt>なっとく</rt></ruby>して<ruby>述<rt>の</rt></ruby>べます。",
+        "nuance_en": "Acknowledges a reasonable limit or natural reaction even for someone usually resilient or exceptional.",
+        "example": "<ruby>夜<rt>よる</rt></ruby><ruby>遅<rt>おそ</rt></ruby>くまで<ruby>作業<rt>さぎょう</rt></ruby>が<ruby>続<rt>つづ</rt></ruby>いたので、<ruby>元気<rt>げんき</rt></ruby>な<ruby>健太<rt>けんた</rt></ruby>さんでもさすがに<ruby>眠<rt>ねむ</rt></ruby>そうでした。"
+      },
+      {
+        "form": "やっぱり／やはり",
+        "form_en": "as expected (positive or negative)",
+        "badge": "良い結果も悪い結果も",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>予想<rt>よそう</rt></ruby><ruby>通<rt>どお</rt></ruby>りであることを<ruby>中立<rt>ちゅうりつ</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>表<rt>あらわ</rt></ruby>します。<ruby>良<rt>よ</rt></ruby>いことにも<ruby>悪<rt>わる</rt></ruby>いことにも<ruby>幅広<rt>はばひろ</rt></ruby>く<ruby>使<rt>つか</rt></ruby>えます。",
+        "nuance_en": "Neutrally confirms that something turned out as expected, usable for both positive and negative outcomes.",
+        "example": "<ruby>傘<rt>かさ</rt></ruby>を<ruby>持<rt>も</rt></ruby>ってきてよかった。<ruby>夕方<rt>ゆうがた</rt></ruby>からやっぱり<ruby>雨<rt>あめ</rt></ruby>が<ruby>降り出<rt>ふりだ</rt></ruby>しました。"
+      }
+    ]
+  },
+  "128": {
+    "formula": "<ruby>文<rt>ぶん</rt></ruby>1（<ruby>困難<rt>こんなん</rt></ruby>・<ruby>不利<rt>ふり</rt></ruby>な<ruby>条件<rt>じょうけん</rt></ruby>・<ruby>事実<rt>じじつ</rt></ruby>）。<strong>それでも</strong>、<ruby>文<rt>ぶん</rt></ruby>2（<ruby>変<rt>か</rt></ruby>わらない<ruby>行動<rt>こうどう</rt></ruby>・<ruby>意志<rt>いし</rt></ruby>・<ruby>状態<rt>じょうたい</rt></ruby>）。",
+    "notes_ja": "<ruby>前<rt>まえ</rt></ruby>の<ruby>文<rt>ぶん</rt></ruby>で<ruby>述<rt>の</rt></ruby>べた<ruby>困難<rt>こんなん</rt></ruby>な<ruby>状況<rt>じょうきょう</rt></ruby>や<ruby>不利<rt>ふり</rt></ruby>な<ruby>条件<rt>じょうけん</rt></ruby>をいったん<ruby>認<rt>みと</rt></ruby>めたうえで、「そうであってもやはり〜する／〜のままだ」と<ruby>後<rt>うし</rt></ruby>ろの<ruby>文<rt>ぶん</rt></ruby>へつなぐ<ruby>逆接<rt>ぎゃくせつ</rt></ruby>の<ruby>接続詞<rt>せつぞくし</rt></ruby>です。「<ruby>文<rt>ぶん</rt></ruby>1。それでも、<ruby>文<rt>ぶん</rt></ruby>2。」の<ruby>形<rt>かたち</rt></ruby>で<ruby>文頭<rt>ぶんとう</rt></ruby>に<ruby>置<rt>お</rt></ruby>くのが<ruby>基本<rt>きほん</rt></ruby>ですが、「〜が、それでも〜」のように<ruby>文中<rt>ぶんちゅう</rt></ruby>で<ruby>使<rt>つか</rt></ruby>うこともあります。<ruby>話し手<rt>はなして</rt></ruby>や<ruby>主語<rt>しゅご</rt></ruby>の<ruby>強<rt>つよ</rt></ruby>い<ruby>意志<rt>いし</rt></ruby>・<ruby>粘り強<rt>ねばりづよ</rt></ruby>さ、あるいは<ruby>揺<rt>ゆ</rt></ruby>るがない<ruby>状態<rt>じょうたい</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す<ruby>文<rt>ぶん</rt></ruby>と<ruby>特<rt>とく</rt></ruby>によく<ruby>結<rt>むす</rt></ruby>びつきます。",
+    "notes_en": "A contrastive conjunction meaning 'even so,' 'nevertheless,' or 'still.' It acknowledges the difficulty, obstacle, or unfavorable condition stated in the first sentence, then introduces an action, determination, or unchanged state that persists despite it. Usually placed at the start of the second sentence (S1. Soredemo, S2.), it can also follow ga mid-sentence. It pairs especially well with perseverance and unwavering choices.",
+    "nuance_ja": "「それでも」には、<ruby>前<rt>まえ</rt></ruby>の<ruby>事情<rt>じじょう</rt></ruby>を<ruby>否定<rt>ひてい</rt></ruby>せずにしっかり<ruby>受け止<rt>うけと</rt></ruby>めながらも、「それに<ruby>負<rt>ま</rt></ruby>けずに<ruby>続<rt>つづ</rt></ruby>ける」「<ruby>気持<rt>きも</rt></ruby>ちや<ruby>選択<rt>せんたく</rt></ruby>は<ruby>変<rt>か</rt></ruby>わらない」という<ruby>芯<rt>しん</rt></ruby>の<ruby>強<rt>つよ</rt></ruby>い<ruby>響<rt>ひび</rt></ruby>きがあります。たとえば「<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>って<ruby>寒<rt>さむ</rt></ruby>い。それでも<ruby>外<rt>そと</rt></ruby>で<ruby>走<rt>はし</rt></ruby>る」「<ruby>値段<rt>ねだん</rt></ruby>は<ruby>高<rt>たか</rt></ruby>い。それでも<ruby>長<rt>なが</rt></ruby>く<ruby>使<rt>つか</rt></ruby>えるから<ruby>買<rt>か</rt></ruby>う」のように、<ruby>普通<rt>ふつう</rt></ruby>なら<ruby>諦<rt>あきら</rt></ruby>めたりやめたりしそうな<ruby>条件<rt>じょうけん</rt></ruby>に<ruby>対<rt>たい</rt></ruby>して、あえて<ruby>踏<rt>ふ</rt></ruby>みとどまる<ruby>姿勢<rt>しせい</rt></ruby>を<ruby>鮮<rt>あざ</rt></ruby>やかに<ruby>描き出<rt>えがきだ</rt></ruby>します。<ruby>単<rt>たん</rt></ruby>なる<ruby>話題<rt>わだい</rt></ruby>の<ruby>転換<rt>てんかん</rt></ruby>や<ruby>軽<rt>かる</rt></ruby>い<ruby>対比<rt>たいひ</rt></ruby>ではなく、<ruby>困難<rt>こんなん</rt></ruby>を<ruby>乗り越<rt>のりこ</rt></ruby>える<ruby>粘り強<rt>ねばりづよ</rt></ruby>さや<ruby>深<rt>ふか</rt></ruby>い<ruby>愛着<rt>あいちゃく</rt></ruby>が<ruby>伝<rt>つた</rt></ruby>わるため、<ruby>感想<rt>かんそう</rt></ruby><ruby>文<rt>ぶん</rt></ruby>・スピーチ・<ruby>日常<rt>にちじょう</rt></ruby>の<ruby>相談<rt>そうだん</rt></ruby>など<ruby>幅広<rt>はばひろ</rt></ruby>い<ruby>場面<rt>ばめん</rt></ruby>で<ruby>効果<rt>こうか</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>使<rt>つか</rt></ruby>われます。",
+    "nuance_en": "Soredemo carries a resilient, steadfast nuance: instead of dismissing the obstacle in sentence 1, the speaker fully acknowledges it yet maintains their choice, resolve, or state. Whether someone keeps jogging despite cold rain or buys an expensive item because it lasts ten years, soredemo highlights determination and quiet conviction against odds. This makes it far more expressive than a neutral contrast, ideal for speeches, essays, and heartfelt conversations.",
+    "trap_ja": "<ruby>学習<rt>がくしゅう</rt></ruby><ruby>者<rt>しゃ</rt></ruby>が<ruby>最<rt>もっと</rt></ruby>も<ruby>混同<rt>こんどう</rt></ruby>しやすいのは、<ruby>見た目<rt>みため</rt></ruby>がそっくりな「それで（だから・その<ruby>結果<rt>けっか</rt></ruby>）」です。「それで」は<ruby>順接<rt>じゅんせつ</rt></ruby>（<ruby>原因<rt>げんいん</rt></ruby>→<ruby>結果<rt>けっか</rt></ruby>）、「それでも」は<ruby>逆接<rt>ぎゃくせつ</rt></ruby>（<ruby>障害<rt>しょうがい</rt></ruby>→それでも<ruby>続<rt>つづ</rt></ruby>ける）なので、<ruby>意味<rt>いみ</rt></ruby>が<ruby>正<rt>せい</rt></ruby><ruby>反対<rt>はんたい</rt></ruby>になります。また、<ruby>同<rt>おな</rt></ruby>じ<ruby>逆接<rt>ぎゃくせつ</rt></ruby>の「それなのに」ともニュアンスが<ruby>異<rt>こと</rt></ruby>なります。「それなのに」は<ruby>相手<rt>あいて</rt></ruby>や<ruby>状況<rt>じょうきょう</rt></ruby>への<ruby>不満<rt>ふまん</rt></ruby>・<ruby>非難<rt>ひなん</rt></ruby>・<ruby>意外<rt>いがい</rt></ruby><ruby>性<rt>せい</rt></ruby>が<ruby>強<rt>つよ</rt></ruby>く<ruby>出<rt>で</rt></ruby>ますが、「それでも」は<ruby>静<rt>しず</rt></ruby>かな<ruby>受容<rt>じゅよう</rt></ruby>と<ruby>継続<rt>けいぞく</rt></ruby>・<ruby>決意<rt>けつい</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す<ruby>時<rt>とき</rt></ruby>に<ruby>使<rt>つか</rt></ruby>います。",
+    "trap_en": "The most dangerous trap is confusing soredemo ('even so'—contrastive) with sorede ('and so / therefore'—causal), which look nearly identical yet mean the exact opposite. Learners also confuse soredemo with sorenanoni: while sorenanoni expresses complaint, reproach, or baffled surprise at a mismatch, soredemo conveys calm acceptance of a hardship paired with persistence or resolve.",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「<ruby>頭<rt>あたま</rt></ruby>が<ruby>痛<rt>いた</rt></ruby>い→<ruby>早<rt>はや</rt></ruby>く<ruby>帰<rt>かえ</rt></ruby>った」は<ruby>自然<rt>しぜん</rt></ruby>な<ruby>原因<rt>げんいん</rt></ruby>と<ruby>結果<rt>けっか</rt></ruby>なので、<ruby>逆接<rt>ぎゃくせつ</rt></ruby>の「それでも」ではなく<ruby>順接<rt>じゅんせつ</rt></ruby>の「それで／だから」を<ruby>使<rt>つか</rt></ruby>います。",
+        "reason_en": "Leaving early because of a headache is a natural cause-and-effect sequence, so use sorede or dakara, not contrastive soredemo.",
+        "sentence": "<ruby>午後<rt>ごご</rt></ruby>から<ruby>少<rt>すこ</rt></ruby>し<ruby>頭<rt>あたま</rt></ruby>が<ruby>痛<rt>いた</rt></ruby>くなりました。それでも、<ruby>今日<rt>きょう</rt></ruby>は<ruby>早<rt>はや</rt></ruby>めに<ruby>家<rt>いえ</rt></ruby>に<ruby>帰<rt>かえ</rt></ruby>りました。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「<ruby>約束<rt>やくそく</rt></ruby>したのに<ruby>来<rt>こ</rt></ruby>ない」という<ruby>不満<rt>ふまん</rt></ruby>や<ruby>非難<rt>ひなん</rt></ruby>を<ruby>強<rt>つよ</rt></ruby>く<ruby>表<rt>あらわ</rt></ruby>す<ruby>場面<rt>ばめん</rt></ruby>では「それでも」より「それなのに」が<ruby>自然<rt>しぜん</rt></ruby>です。",
+        "reason_en": "When expressing frustration or reproach about a broken promise, sorenanoni is far more natural than soredemo.",
+        "sentence": "<ruby>十<rt>じゅう</rt></ruby><ruby>時<rt>じ</rt></ruby>に<ruby>駅<rt>えき</rt></ruby>で<ruby>会<rt>あ</rt></ruby>う<ruby>約束<rt>やくそく</rt></ruby>をしていました。それでも、<ruby>彼<rt>かれ</rt></ruby>は<ruby>連絡<rt>れんらく</rt></ruby>もせずに<ruby>来<rt>き</rt></ruby>ませんでした。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "「<ruby>道<rt>みち</rt></ruby>のりが<ruby>遠<rt>とお</rt></ruby>い・<ruby>大変<rt>たいへん</rt></ruby>だ」という<ruby>不利<rt>ふり</rt></ruby>な<ruby>条件<rt>じょうけん</rt></ruby>を<ruby>受け入<rt>うけい</rt></ruby>れた<ruby>上<rt>うえ</rt></ruby>で、それでも<ruby>通<rt>かよ</rt></ruby>い<ruby>続<rt>つづ</rt></ruby>ける<ruby>決意<rt>けつい</rt></ruby>を<ruby>正<rt>まさ</rt></ruby>しく<ruby>表<rt>あらわ</rt></ruby>しています。",
+        "reason_en": "Properly acknowledges the difficult condition and expresses steady persistence despite it.",
+        "sentence": "<ruby>自宅<rt>じたく</rt></ruby>から<ruby>教室<rt>きょうしつ</rt></ruby>まで<ruby>電車<rt>でんしゃ</rt></ruby>で<ruby>一<rt>いち</rt></ruby><ruby>時間<rt>じかん</rt></ruby>もかかります。それでも、<ruby>先生<rt>せんせい</rt></ruby>の<ruby>説明<rt>せつめい</rt></ruby>が<ruby>分<rt>わ</rt></ruby>かりやすいので<ruby>通<rt>かよ</rt></ruby>い<ruby>続<rt>つづ</rt></ruby>けています。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "それでも",
+        "form_en": "even so / nevertheless",
+        "badge": "逆接・粘り強さ",
+        "badge_type": "good",
+        "nuance_ja": "<ruby>前<rt>まえ</rt></ruby>の<ruby>困難<rt>こんなん</rt></ruby>や<ruby>不利<rt>ふり</rt></ruby>な<ruby>条件<rt>じょうけん</rt></ruby>を<ruby>認<rt>みと</rt></ruby>めた<ruby>上<rt>うえ</rt></ruby>で、<ruby>変<rt>か</rt></ruby>わらない<ruby>意志<rt>いし</rt></ruby>・<ruby>行動<rt>こうどう</rt></ruby>・<ruby>状態<rt>じょうたい</rt></ruby>を<ruby>前向<rt>まえむ</rt></ruby>きに<ruby>述<rt>の</rt></ruby>べます。",
+        "nuance_en": "Acknowledges an obstacle yet affirms steady perseverance, determination, or an unchanged choice.",
+        "example": "<ruby>発表<rt>はっぴょう</rt></ruby><ruby>前<rt>まえ</rt></ruby>は<ruby>緊張<rt>きんちょう</rt></ruby>で<ruby>手<rt>て</rt></ruby>が<ruby>震<rt>ふる</rt></ruby>えました。それでも、<ruby>最後<rt>さいご</rt></ruby>まで<ruby>笑顔<rt>えがお</rt></ruby>で<ruby>話<rt>はな</rt></ruby>し<ruby>切<rt>き</rt></ruby>りました。"
+      },
+      {
+        "form": "それなのに",
+        "form_en": "and yet / despite that (complaint)",
+        "badge": "逆接・不満や意外",
+        "badge_type": "neutral",
+        "nuance_ja": "<ruby>当然<rt>とうぜん</rt></ruby><ruby>期待<rt>きたい</rt></ruby>される<ruby>結果<rt>けっか</rt></ruby>と<ruby>現実<rt>げんじつ</rt></ruby>が<ruby>食い違<rt>くいちが</rt></ruby>っていて、<ruby>不満<rt>ふまん</rt></ruby>・<ruby>残念<rt>ざんねん</rt></ruby>・<ruby>驚<rt>おどろ</rt></ruby>きの<ruby>気持<rt>きも</rt></ruby>ちが<ruby>強<rt>つよ</rt></ruby>く<ruby>表<rt>あらわ</rt></ruby>れます。",
+        "nuance_en": "Highlights an unexpected or disappointing mismatch, often carrying complaint or reproach.",
+        "example": "<ruby>昨日<rt>きのう</rt></ruby>しっかり<ruby>充電<rt>じゅうでん</rt></ruby>したはずです。それなのに、<ruby>朝<rt>あさ</rt></ruby><ruby>起<rt>お</rt></ruby>きたら<ruby>電池<rt>でんち</rt></ruby>が<ruby>減<rt>へ</rt></ruby>っていました。"
+      },
+      {
+        "form": "それで",
+        "form_en": "and so / therefore",
+        "badge": "順接・原因と結果",
+        "badge_type": "bad",
+        "nuance_ja": "<ruby>前<rt>まえ</rt></ruby>の<ruby>文<rt>ぶん</rt></ruby>が<ruby>原因<rt>げんいん</rt></ruby>・<ruby>理由<rt>りゆう</rt></ruby>となり、<ruby>自然<rt>しぜん</rt></ruby>な<ruby>結果<rt>けっか</rt></ruby>として<ruby>次<rt>つぎ</rt></ruby>の<ruby>出来事<rt>できごと</rt></ruby>が<ruby>起<rt>お</rt></ruby>きたことを<ruby>表<rt>あらわ</rt></ruby>します。「それでも」と<ruby>正反対<rt>せいはんたい</rt></ruby>です。",
+        "nuance_en": "Connects a cause to its natural result—the exact logical opposite of contrastive soredemo.",
+        "example": "<ruby>朝<rt>あさ</rt></ruby>から<ruby>雪<rt>ゆき</rt></ruby>がたくさん<ruby>降<rt>お</rt></ruby>りました。それで、<ruby>今日<rt>きょう</rt></ruby>の<ruby>試合<rt>しあい</rt></ruby>は<ruby>来週<rt>らいしゅう</rt></ruby>に<ruby>延期<rt>えんき</rt></ruby>になりました。"
+      }
+    ]
+  },
+  "129": {
+    "formula": "<ruby>動詞<rt>どうし</rt></ruby>ます<ruby>形<rt>がた</rt></ruby>（<ruby>語幹<rt>ごかん</rt></ruby>） ＋<strong>づらい</strong><br>（い<ruby>形容詞<rt>けいようし</rt></ruby>と<ruby>同<rt>おな</rt></ruby>じ<ruby>活用<rt>かつよう</rt></ruby>：づらくない ／ づらかった ／ づらくて ／ づらいです）",
+    "notes_ja": "<ruby>動詞<rt>どうし</rt></ruby>のます<ruby>形<rt>がた</rt></ruby>（<ruby>語幹<rt>ごかん</rt></ruby>）に<ruby>接続<rt>せつぞく</rt></ruby>し、「（<ruby>心理<rt>しんり</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>抵抗<rt>ていこう</rt></ruby>や<ruby>肉体<rt>にくたい</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>苦痛<rt>くつう</rt></ruby>・<ruby>不快<rt>ふかい</rt></ruby><ruby>感<rt>かん</rt></ruby>があって）〜するのがつらい・しにくい」という<ruby>意味<rt>いみ</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す<ruby>複合<rt>ふくごう</rt></ruby><ruby>形容詞<rt>けいようし</rt></ruby>を<ruby>作<rt>つく</rt></ruby>ります。<ruby>語源<rt>ごげん</rt></ruby>が「つらい（<ruby>辛<rt>つら</rt></ruby>い）」であるため、<ruby>単<rt>たん</rt></ruby>なる<ruby>難易<rt>なんい</rt></ruby><ruby>度<rt>ど</rt></ruby>の<ruby>高<rt>たか</rt></ruby>さではなく、<ruby>行為<rt>こうい</rt></ruby>をする<ruby>人<rt>ひと</rt></ruby><ruby>自身<rt>じしん</rt></ruby>が<ruby>感<rt>かん</rt></ruby>じる<ruby>気<rt>き</rt></ruby>まずさ・<ruby>遠慮<rt>えんりょ</rt></ruby>・<ruby>痛<rt>いた</rt></ruby>み・<ruby>見<rt>み</rt></ruby>にくさなどの<ruby>主観<rt>しゅかん</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>負担<rt>ふたん</rt></ruby>が<ruby>伴<rt>ともな</rt></ruby>います。<ruby>活用<rt>かつよう</rt></ruby>はい<ruby>形容詞<rt>けいようし</rt></ruby>と<ruby>全<rt>まった</rt></ruby>く<ruby>同<rt>おな</rt></ruby>じです。",
+    "notes_en": "Attaches to the masu-stem of a verb to form an i-adjective meaning 'hard / awkward / uncomfortable to do ~.' Derived from tsurai (painful/tough), it specifically denotes difficulty accompanied by subjective human burden—such as emotional awkwardness, hesitation, physical pain, or sensory strain—rather than mere objective difficulty. It conjugates just like a standard i-adjective.",
+    "nuance_ja": "「〜づらい」には<ruby>大<rt>おお</rt></ruby>きく<ruby>分<rt>わ</rt></ruby>けて2つの<ruby>自然<rt>しぜん</rt></ruby>な<ruby>使<rt>つか</rt></ruby>いどころがあります。1つ<ruby>目<rt>め</rt></ruby>は「<ruby>言<rt>い</rt></ruby>いづらい」「<ruby>断<rt>ことわ</rt></ruby>りづらい」「<ruby>頼<rt>たの</rt></ruby>みづらい」「<ruby>話<rt>はな</rt></ruby>しかけづらい」のような<ruby>心理<rt>しんり</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>抵抗<rt>ていこう</rt></ruby>・<ruby>気<rt>き</rt></ruby>まずさです。<ruby>相手<rt>あいて</rt></ruby>への<ruby>遠慮<rt>えんりょ</rt></ruby>や<ruby>気遣<rt>きづか</rt></ruby>いがあって<ruby>行動<rt>こうどう</rt></ruby>に<ruby>踏み切<rt>ふみき</rt></ruby>りにくい<ruby>心情<rt>しんじょう</rt></ruby>をとても<ruby>細<rt>こま</rt></ruby>やかに<ruby>表<rt>あらわ</rt></ruby>せます。2つ<ruby>目<rt>め</rt></ruby>は「<ruby>靴<rt>くつ</rt></ruby>が<ruby>硬<rt>かた</rt></ruby>くて<ruby>歩<rt>ある</rt></ruby>きづらい」「<ruby>字<rt>じ</rt></ruby>が<ruby>小<rt>ちい</rt></ruby>さくて<ruby>見<rt>み</rt></ruby>づらい」「のどが<ruby>痛<rt>いた</rt></ruby>くて<ruby>飲<rt>の</rt></ruby>みづらい」のような、<ruby>身体<rt>しんたい</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>痛<rt>いた</rt></ruby>みや<ruby>感覚<rt>かんかく</rt></ruby><ruby>的<rt>てき</rt></ruby>なストレスを<ruby>伴<rt>ともな</rt></ruby>うやりにくさです。どちらも「<ruby>人間<rt>にんげん</rt></ruby>が<ruby>実際<rt>じっさい</rt></ruby>にやってみてつらく<ruby>感<rt>かん</rt></ruby>じる」という<ruby>主観<rt>しゅかん</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>実感<rt>じっかん</rt></ruby>が<ruby>核<rt>かく</rt></ruby>になっている<ruby>点<rt>てん</rt></ruby>が<ruby>大<rt>おお</rt></ruby>きな<ruby>特徴<rt>とくちょう</rt></ruby>です。",
+    "nuance_en": "-Zurai shines in two primary contexts. First, emotional hesitation or social awkwardness—such as ii-zurai (hard to bring up), kotowari-zurai (awkward to turn down), or hanashikake-zurai (hard to approach)—capturing delicate consideration for others. Second, physical discomfort or sensory strain—such as aruki-zurai (uncomfortable to walk in) or mi-zurai (hard on the eyes to read). In both cases, the core is a person's firsthand feeling of discomfort or strain.",
+    "trap_ja": "「〜にくい」との<ruby>使い分<rt>つかいわ</rt></ruby>けが<ruby>最大<rt>さいだい</rt></ruby>のポイントです。「〜にくい」は<ruby>客観<rt>きゃっかん</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>性質<rt>せいしつ</rt></ruby>にも<ruby>使<rt>つか</rt></ruby>えるため、「このコップは<ruby>割<rt>わ</rt></ruby>れにくい」「<ruby>雨<rt>あめ</rt></ruby>の<ruby>日<rt>ひ</rt></ruby>は<ruby>洗濯<rt>せんたく</rt></ruby><ruby>物<rt>ぶつ</rt></ruby>が<ruby>乾<rt>かわ</rt></ruby>きにくい」のように<ruby>無<rt>む</rt></ruby><ruby>意志<rt>いし</rt></ruby><ruby>動詞<rt>どうし</rt></ruby>・<ruby>物<rt>もの</rt></ruby>の<ruby>性質<rt>せいしつ</rt></ruby>にも<ruby>付<rt>つ</rt></ruby>きますが、「〜づらい」は<ruby>人<rt>ひと</rt></ruby>の<ruby>主観<rt>しゅかん</rt></ruby><ruby>的<rt>てき</rt></ruby>なつらさが<ruby>必要<rt>ひつよう</rt></ruby>なため、「×<ruby>割<rt>わ</rt></ruby>れづらい」「×<ruby>乾<rt>かわ</rt></ruby>きづらい」「×さびづらい」のように<ruby>物<rt>もの</rt></ruby>の<ruby>自然<rt>しぜん</rt></ruby><ruby>変化<rt>へんか</rt></ruby>には<ruby>使<rt>つか</rt></ruby>えません。また、<ruby>接続<rt>せつぞく</rt></ruby>を<ruby>辞書<rt>じしょ</rt></ruby><ruby>形<rt>けい</rt></ruby>（×<ruby>言<rt>い</rt></ruby>うづらい）やて<ruby>形<rt>かたち</rt></ruby>（×<ruby>言<rt>い</rt></ruby>ってづらい）にしないよう<ruby>注意<rt>ちゅうい</rt></ruby>しましょう。",
+    "trap_en": "The key pitfall is confusing -zurai with -nikui. While -nikui works for objective properties and inanimate/non-volitional verbs (ware-nikui 'hard to break', kawaki-nikui 'slow to dry'), -zurai requires a human experiencer's discomfort and CANNOT attach to inanimate changes (*ware-zurai, *kawaki-zurai, *sabi-zurai). Also be careful to attach it strictly to the masu-stem, never the dictionary form (*iu-zurai) or te-form (*itte-zurai).",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「<ruby>乾<rt>かわ</rt></ruby>く」は<ruby>物<rt>もの</rt></ruby>の<ruby>自然<rt>しぜん</rt></ruby><ruby>現象<rt>げんしょう</rt></ruby>であり、<ruby>人<rt>ひと</rt></ruby>の<ruby>心理<rt>しんり</rt></ruby><ruby>的<rt>てき</rt></ruby>・<ruby>身体<rt>しんたい</rt></ruby><ruby>的<rt>てき</rt></ruby>なつらさではないため「<ruby>乾<rt>かわ</rt></ruby>きにくい」を<ruby>使<rt>つか</rt></ruby>います。",
+        "reason_en": "Kawaku (dry) is an inanimate natural process without human discomfort, so use kawaki-nikui instead.",
+        "sentence": "<ruby>梅雨<rt>つゆ</rt></ruby>の<ruby>時期<rt>じき</rt></ruby>は<ruby>湿度<rt>しつど</rt></ruby>が<ruby>高<rt>たか</rt></ruby>いので、<ruby>洗濯<rt>せんたく</rt></ruby><ruby>物<rt>ぶつ</rt></ruby>がとても<ruby>乾<rt>かわ</rt></ruby>きづらいです。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「〜づらい」は<ruby>動詞<rt>どうし</rt></ruby>の<ruby>辞書<rt>じしょ</rt></ruby><ruby>形<rt>けい</rt></ruby>ではなく、ます<ruby>形<rt>がた</rt></ruby>（<ruby>語幹<rt>ごかん</rt></ruby>）に<ruby>接続<rt>せつぞく</rt></ruby>します。「<ruby>言<rt>い</rt></ruby>いづらい」が<ruby>正解<rt>せいかい</rt></ruby>です。",
+        "reason_en": "-Zurai attaches to the verb's masu-stem (ii-zurai), never to the dictionary form (*iu-zurai).",
+        "sentence": "お<ruby>世話<rt>せわ</rt></ruby>になった<ruby>先輩<rt>せんぱい</rt></ruby>に、<ruby>反対<rt>はんたい</rt></ruby>の<ruby>意見<rt>いけん</rt></ruby>はとても<ruby>言<rt>い</rt></ruby>うづらいです。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "「<ruby>断<rt>ことわ</rt></ruby>る」のます<ruby>形<rt>がた</rt></ruby>に「づらい」を<ruby>接続<rt>せつぞく</rt></ruby>し、<ruby>相手<rt>あいて</rt></ruby>への<ruby>遠慮<rt>えんりょ</rt></ruby>による<ruby>心理<rt>しんり</rt></ruby><ruby>的<rt>てき</rt></ruby>なしにくさを<ruby>自然<rt>しぜん</rt></ruby>に<ruby>表<rt>あらわ</rt></ruby>しています。",
+        "reason_en": "Correctly attaches -zurai to the masu-stem of kotowaru to convey emotional awkwardness.",
+        "sentence": "わざわざ<ruby>誘<rt>さそ</rt></ruby>ってくれたので、<ruby>予定<rt>よてい</rt></ruby>があってもなかなか<ruby>断<rt>ことわ</rt></ruby>りづらいです。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "〜づらい",
+        "form_en": "awkward / uncomfortable to do",
+        "badge": "心理的・身体的負担",
+        "badge_type": "good",
+        "nuance_ja": "<ruby>人<rt>ひと</rt></ruby>の<ruby>気<rt>き</rt></ruby>まずさ・<ruby>遠慮<rt>えんりょ</rt></ruby>や、<ruby>痛<rt>いた</rt></ruby>み・<ruby>見<rt>み</rt></ruby>にくさなどの<ruby>主観<rt>しゅかん</rt></ruby><ruby>的<rt>てき</rt></ruby>なつらさを<ruby>伴<rt>ともな</rt></ruby>うしにくさを<ruby>表<rt>あらわ</rt></ruby>します。",
+        "nuance_en": "Conveys difficulty involving emotional hesitation, social awkwardness, or physical/sensory strain.",
+        "example": "<ruby>忙<rt>いそが</rt></ruby>しそうに<ruby>仕事<rt>しごと</rt></ruby>をしている<ruby>上司<rt>じょうし</rt></ruby>には、<ruby>今<rt>いま</rt></ruby>の<ruby>時間<rt>じかん</rt></ruby>ちょっと<ruby>相談<rt>そうだん</rt></ruby>しづらいです。"
+      },
+      {
+        "form": "〜にくい",
+        "form_en": "hard to ~ / unlikely to ~",
+        "badge": "客観的・広い用途",
+        "badge_type": "good",
+        "nuance_ja": "<ruby>人<rt>ひと</rt></ruby>の<ruby>行為<rt>こうい</rt></ruby>にも<ruby>物<rt>もの</rt></ruby>の<ruby>性質<rt>せいしつ</rt></ruby>（<ruby>割<rt>わ</rt></ruby>れにくい・<ruby>乾<rt>かわ</rt></ruby>きにくい・さびにくい）にも<ruby>広<rt>ひろ</rt></ruby>く<ruby>使<rt>つか</rt></ruby>える<ruby>客観<rt>きゃっかん</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>表現<rt>ひょうげん</rt></ruby>です。",
+        "nuance_en": "More objective and broader: works for both human actions and physical properties of objects (hard to break/dry/rust).",
+        "example": "この<ruby>新<rt>あたら</rt></ruby>しいフライパンは<ruby>表面<rt>ひょうめん</rt></ruby>が<ruby>加工<rt>かこう</rt></ruby>されているので、<ruby>焦<rt>こ</rt></ruby>げにくくて<ruby>便利<rt>べんり</rt></ruby>です。"
+      },
+      {
+        "form": "〜やすい",
+        "form_en": "easy to ~ / prone to ~",
+        "badge": "反対の意味",
+        "badge_type": "neutral",
+        "nuance_ja": "「〜づらい／〜にくい」の<ruby>反対<rt>はんたい</rt></ruby>で、<ruby>行為<rt>こうい</rt></ruby>のしやすさや<ruby>現象<rt>げんしょう</rt></ruby>の<ruby>起<rt>お</rt></ruby>こりやすさを<ruby>表<rt>あらわ</rt></ruby>します。",
+        "nuance_en": "The antonym of -zurai / -nikui, expressing ease of doing an action or tendency for something to happen.",
+        "example": "<ruby>吉田<rt>よしだ</rt></ruby><ruby>先生<rt>せんせい</rt></ruby>はいつも<ruby>笑顔<rt>えがお</rt></ruby>で<ruby>話<rt>はなし</rt></ruby>を<ruby>聞<rt>き</rt></ruby>いてくれるので、とても<ruby>相談<rt>そうだん</rt></ruby>しやすいです。"
+      }
+    ]
+  },
+  "130": {
+    "formula": "① <ruby>不定<rt>ふてい</rt></ruby><ruby>語<rt>ご</rt></ruby>：<strong><ruby>何<rt>なん</rt></ruby>か ／ <ruby>誰<rt>だれ</rt></ruby>か ／ どこか ／ いつか</strong>（<ruby>特定<rt>とくてい</rt></ruby>しないある<ruby>物<rt>もの</rt></ruby>・<ruby>人<rt>にん</rt></ruby>・<ruby>場所<rt>ばしょ</rt></ruby>・<ruby>時<rt>じ</rt></ruby>）<br>② <ruby>疑問<rt>ぎもん</rt></ruby><ruby>節<rt>ぶし</rt></ruby>の<ruby>組み込<rt>くみこ</rt></ruby>み：［<ruby>疑問<rt>ぎもん</rt></ruby><ruby>詞<rt>ことば</rt></ruby> ＋<strong><ruby>普通<rt>ふつう</rt></ruby><ruby>形<rt>けい</rt></ruby></strong>（※<ruby>名詞<rt>めいし</rt></ruby>・な<ruby>形容詞<rt>けいようし</rt></ruby>は「だ」を<ruby>取<rt>と</rt></ruby>らない）］＋<strong>か</strong>＋ <ruby>分<rt>わ</rt></ruby>かる／<ruby>知<rt>し</rt></ruby>る／<ruby>教<rt>おし</rt></ruby>える／<ruby>覚<rt>おぼ</rt></ruby>える／<ruby>忘<rt>わす</rt></ruby>れる",
+    "notes_ja": "「<ruby>疑問<rt>ぎもん</rt></ruby><ruby>詞<rt>ことば</rt></ruby>＋か」にはN4で<ruby>押<rt>お</rt></ruby>さえるべき2つの<ruby>重要<rt>じゅうよう</rt></ruby>な<ruby>働<rt>はたら</rt></ruby>きがあります。1つ<ruby>目<rt>め</rt></ruby>は「<ruby>何<rt>なん</rt></ruby>か・<ruby>誰<rt>だれ</rt></ruby>か・どこか・いつか」のように<ruby>特定<rt>とくてい</rt></ruby>しない<ruby>存在<rt>そんざい</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す<ruby>不定<rt>ふてい</rt></ruby><ruby>語<rt>ご</rt></ruby>です。2つ<ruby>目<rt>め</rt></ruby>は「<ruby>何<rt>なん</rt></ruby><ruby>時<rt>じ</rt></ruby>に<ruby>始<rt>はじ</rt></ruby>まるか」「<ruby>誰<rt>だれ</rt></ruby>が<ruby>担当<rt>たんとう</rt></ruby>か」のように、<ruby>疑問<rt>ぎもん</rt></ruby><ruby>詞<rt>ことば</rt></ruby>を<ruby>含<rt>ふく</rt></ruby>む<ruby>疑問<rt>ぎもん</rt></ruby><ruby>文<rt>ぶん</rt></ruby>をそのまま<ruby>大<rt>おお</rt></ruby>きな<ruby>文<rt>ぶん</rt></ruby>の<ruby>一部<rt>いちぶ</rt></ruby>（<ruby>名詞<rt>めいし</rt></ruby><ruby>節<rt>ぶし</rt></ruby>）として<ruby>組み込<rt>くみこ</rt></ruby>む<ruby>用法<rt>ようほう</rt></ruby>です。<ruby>組み込<rt>くみこ</rt></ruby>む<ruby>際<rt>さい</rt></ruby>は<ruby>原則<rt>げんそく</rt></ruby>として<ruby>普通<rt>ふつう</rt></ruby><ruby>形<rt>けい</rt></ruby>にし、<ruby>名詞<rt>めいし</rt></ruby>・な<ruby>形容詞<rt>けいようし</rt></ruby>の<ruby>現在<rt>げんざい</rt></ruby><ruby>肯定<rt>こうてい</rt></ruby><ruby>形<rt>けい</rt></ruby>では「だ」を<ruby>入<rt>い</rt></ruby>れません。",
+    "notes_en": "Question word + ka serves two vital N4 functions. First, it creates indefinite pronouns like nanika (something), dareka (someone), dokoka (somewhere), and itsuka (sometime). Second, it embeds a wh-question as a noun clause inside a larger sentence (e.g., before wakaru, shitte iru, oshieru, oboeru, wasureru). Inside embedded clauses, use the plain form—and crucially omit da after nouns and na-adjectives.",
+    "nuance_ja": "1つ<ruby>目<rt>め</rt></ruby>の「<ruby>何<rt>なん</rt></ruby>か・<ruby>誰<rt>だれ</rt></ruby>か・どこか」は、「<ruby>具体<rt>ぐたい</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>名前<rt>なまえ</rt></ruby>や<ruby>中身<rt>なかみ</rt></ruby>は<ruby>分<rt>わ</rt></ruby>からない・<ruby>決<rt>き</rt></ruby>まっていないけれど、<ruby>確<rt>たし</rt></ruby>かに<ruby>何<rt>なん</rt></ruby>か1つ<ruby>存在<rt>そんざい</rt></ruby>する」という<ruby>時<rt>とき</rt></ruby>に<ruby>使<rt>つか</rt></ruby>います。「<ruby>何<rt>なん</rt></ruby>か<ruby>冷<rt>つめ</rt></ruby>たいものを<ruby>飲<rt>の</rt></ruby>みませんか」「どこか<ruby>静<rt>しず</rt></ruby>かなカフェに<ruby>行<rt>い</rt></ruby>きたい」のように、<ruby>日常<rt>にちじょう</rt></ruby>の<ruby>提案<rt>ていあん</rt></ruby>や<ruby>推測<rt>すいそく</rt></ruby>で<ruby>欠<rt>か</rt></ruby>かせません。2つ<ruby>目<rt>め</rt></ruby>の<ruby>疑問<rt>ぎもん</rt></ruby><ruby>節<rt>ぶし</rt></ruby>の<ruby>組み込<rt>くみこ</rt></ruby>みは、「いつ<ruby>届<rt>とど</rt></ruby>くか<ruby>分<rt>わ</rt></ruby>かりません」「どれが<ruby>一番<rt>いちばん</rt></ruby><ruby>便利<rt>べんり</rt></ruby>か<ruby>教<rt>おし</rt></ruby>えてください」のように、<ruby>質問<rt>しつもん</rt></ruby>したい<ruby>内容<rt>ないよう</rt></ruby>や<ruby>知<rt>し</rt></ruby>りたい<ruby>情報<rt>じょうほう</rt></ruby>を1つのまとまりにして<ruby>滑<rt>なめ</rt></ruby>らかに<ruby>伝<rt>つた</rt></ruby>えられる<ruby>表現<rt>ひょうげん</rt></ruby>です。これを<ruby>使<rt>つか</rt></ruby>いこなせると、<ruby>短<rt>みじか</rt></ruby>い<ruby>単文<rt>たんぶん</rt></ruby>だけでなく<ruby>複文<rt>ふくぶん</rt></ruby>でスマートに<ruby>質問<rt>しつもん</rt></ruby>や<ruby>説明<rt>せつめい</rt></ruby>ができるようになります。",
+    "nuance_en": "Indefinite pronouns (nanika, dareka, dokoka) refer to an unspecified single item, person, or place ('Let's drink something cold', 'I want to go to some quiet cafe'). Embedded wh-questions let you pack an entire question cleanly into a larger statement or polite request ('I don't know when it will arrive', 'Please tell me which one is most convenient'). Mastering both lets learners move smoothly beyond simple single clauses into natural complex Japanese.",
+    "trap_ja": "<ruby>疑問<rt>ぎもん</rt></ruby><ruby>節<rt>ぶし</rt></ruby>の<ruby>組み込<rt>くみこ</rt></ruby>みで<ruby>最<rt>もっと</rt></ruby>も<ruby>多<rt>おお</rt></ruby>いミスは3つあります。<ruby>第<rt>だい</rt></ruby>1に、<ruby>名詞<rt>めいし</rt></ruby>やな<ruby>形容詞<rt>けいようし</rt></ruby>の<ruby>後<rt>うし</rt></ruby>ろに<ruby>不要<rt>ふよう</rt></ruby>な「だ」を<ruby>入<rt>い</rt></ruby>れてしまう<ruby>誤用<rt>ごよう</rt></ruby>（×<ruby>誰<rt>だれ</rt></ruby>が<ruby>先生<rt>せんせい</rt></ruby>だか<ruby>分<rt>わ</rt></ruby>かりません → ○<ruby>誰<rt>だれ</rt></ruby>が<ruby>先生<rt>せんせい</rt></ruby>か<ruby>分<rt>わ</rt></ruby>かりません）。<ruby>第<rt>だい</rt></ruby>2に、<ruby>節<rt>ふし</rt></ruby>の<ruby>中<rt>なか</rt></ruby>に<ruby>丁寧<rt>ていねい</rt></ruby><ruby>形<rt>けい</rt></ruby>を<ruby>入<rt>い</rt></ruby>れてしまう<ruby>誤用<rt>ごよう</rt></ruby>（×<ruby>何<rt>なん</rt></ruby><ruby>時<rt>じ</rt></ruby>に<ruby>始<rt>はじ</rt></ruby>まりますか<ruby>教<rt>おし</rt></ruby>えてください → ○<ruby>何<rt>なん</rt></ruby><ruby>時<rt>じ</rt></ruby>に<ruby>始<rt>はじ</rt></ruby>まるか<ruby>教<rt>おし</rt></ruby>えてください）。<ruby>第<rt>だい</rt></ruby>3に、<ruby>疑問<rt>ぎもん</rt></ruby><ruby>詞<rt>ことば</rt></ruby>があるのに「〜かどうか」を<ruby>付<rt>つ</rt></ruby>けてしまう<ruby>誤用<rt>ごよう</rt></ruby>（×どこへ<ruby>行<rt>い</rt></ruby>くかどうか<ruby>知<rt>し</rt></ruby>っていますか → ○どこへ<ruby>行<rt>い</rt></ruby>くか<ruby>知<rt>し</rt></ruby>っていますか）です。",
+    "trap_en": "Watch out for three classic errors with embedded wh-questions: (1) adding da after a noun or na-adjective (*Dare ga sensei da ka → Dare ga sensei ka), (2) keeping polite desu/masu inside the embedded clause (*Nanji ni hajimarimasu ka oshiete → Nanji ni hajimaru ka oshiete), and (3) using ka dou ka together with a question word (*Doko e iku ka dou ka → Doko e iku ka, since ka dou ka is for yes/no questions only).",
+    "contrast": [
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "<ruby>疑問<rt>ぎもん</rt></ruby><ruby>節<rt>ぶし</rt></ruby>に<ruby>名詞<rt>めいし</rt></ruby>・な<ruby>形容詞<rt>けいようし</rt></ruby>が<ruby>入<rt>はい</rt></ruby>る<ruby>時<rt>とき</rt></ruby>、<ruby>現在<rt>げんざい</rt></ruby><ruby>肯定<rt>こうてい</rt></ruby><ruby>形<rt>けい</rt></ruby>の「だ」は<ruby>付<rt>つ</rt></ruby>けません。「<ruby>誰<rt>だれ</rt></ruby>か」が<ruby>正解<rt>せいかい</rt></ruby>です。",
+        "reason_en": "Do not insert da after a noun or na-adjective before ka in an embedded question clause.",
+        "sentence": "この<ruby>傘<rt>かさ</rt></ruby>の<ruby>持ち主<rt>もちぬし</rt></ruby>が<ruby>誰<rt>だれ</rt></ruby>だか<ruby>知<rt>し</rt></ruby>っていますか。"
+      },
+      {
+        "type": "wrong",
+        "label": "誤用 (Incorrect)",
+        "reason_ja": "「<ruby>何<rt>なん</rt></ruby><ruby>時<rt>じ</rt></ruby>に」のような<ruby>疑問<rt>ぎもん</rt></ruby><ruby>詞<rt>ことば</rt></ruby>がある<ruby>文<rt>ぶん</rt></ruby>では「〜かどうか」は<ruby>使<rt>つか</rt></ruby>えません。「〜か」だけにします。",
+        "reason_en": "Ka dou ka is only for yes/no questions and cannot be used with a wh-word like nanji ni.",
+        "sentence": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>電車<rt>でんしゃ</rt></ruby>が<ruby>何<rt>なん</rt></ruby><ruby>時<rt>じ</rt></ruby>に<ruby>出<rt>で</rt></ruby>るかどうか<ruby>教<rt>おし</rt></ruby>えてください。"
+      },
+      {
+        "type": "correct",
+        "label": "正解 (Correct)",
+        "reason_ja": "<ruby>不定<rt>ふてい</rt></ruby><ruby>語<rt>ご</rt></ruby>「<ruby>誰<rt>だれ</rt></ruby>か」と、<ruby>普通<rt>ふつう</rt></ruby><ruby>形<rt>けい</rt></ruby>（だ<ruby>抜<rt>ぬ</rt></ruby>き）の<ruby>疑問<rt>ぎもん</rt></ruby><ruby>節<rt>ぶし</rt></ruby>「いつ<ruby>届<rt>とど</rt></ruby>くか」をどちらも<ruby>正<rt>まさ</rt></ruby>しく<ruby>使<rt>つか</rt></ruby>いこなしています。",
+        "reason_en": "Correctly uses both the indefinite pronoun dareka and the plain-form embedded question itsu todoku ka.",
+        "sentence": "<ruby>誰<rt>だれ</rt></ruby>か、この<ruby>荷物<rt>にもつ</rt></ruby>がいつ<ruby>届<rt>とど</rt></ruby>くか<ruby>知<rt>し</rt></ruby>っている<ruby>人<rt>ひと</rt></ruby>はいませんか。"
+      }
+    ],
+    "comparison": [
+      {
+        "form": "<ruby>疑問<rt>ぎもん</rt></ruby><ruby>詞<rt>ことば</rt></ruby> ＋ か",
+        "form_en": "something / someone & embedded wh-clause",
+        "badge": "不定語・疑問節",
+        "badge_type": "good",
+        "nuance_ja": "<ruby>特定<rt>とくてい</rt></ruby>しない「ある〜」を<ruby>表<rt>あらわ</rt></ruby>す<ruby>用法<rt>ようほう</rt></ruby>と、<ruby>疑問<rt>ぎもん</rt></ruby><ruby>詞<rt>ことば</rt></ruby>を<ruby>含<rt>ふく</rt></ruby>む<ruby>節<rt>ふし</rt></ruby>を<ruby>文<rt>ぶん</rt></ruby>に<ruby>組み込<rt>くみこ</rt></ruby>む<ruby>用法<rt>ようほう</rt></ruby>の2つがあります。",
+        "nuance_en": "Forms indefinite pronouns (something/someone/somewhere) and embeds wh-questions inside larger sentences.",
+        "example": "<ruby>駅前<rt>えきまえ</rt></ruby>の<ruby>新<rt>あたら</rt></ruby>しいお<ruby>店<rt>みせ</rt></ruby>がどこにあるか、<ruby>地図<rt>ちず</rt></ruby>で<ruby>調<rt>しら</rt></ruby>べてみましょう。"
+      },
+      {
+        "form": "〜かどうか",
+        "form_en": "whether or not ~ (yes/no clause)",
+        "badge": "疑問詞なし専用",
+        "badge_type": "neutral",
+        "nuance_ja": "「はい／いいえ」で<ruby>答<rt>こた</rt></ruby>えられる<ruby>疑問<rt>ぎもん</rt></ruby><ruby>文<rt>ぶん</rt></ruby>を<ruby>文<rt>ぶん</rt></ruby>に<ruby>組み込<rt>くみこ</rt></ruby>む<ruby>時<rt>とき</rt></ruby>に<ruby>使<rt>つか</rt></ruby>います。<ruby>疑問<rt>ぎもん</rt></ruby><ruby>詞<rt>ことば</rt></ruby>とは<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>使<rt>つか</rt></ruby>えません。",
+        "nuance_en": "Embeds yes/no questions ('whether or not'). Never combine it with wh-question words like dare or itsu.",
+        "example": "<ruby>明日<rt>あした</rt></ruby>のイベントが<ruby>予定<rt>よてい</rt></ruby><ruby>通<rt>どお</rt></ruby>り<ruby>開<rt>ひら</rt></ruby>かれるかどうか、<ruby>受付<rt>うけつけ</rt></ruby>に<ruby>確認<rt>かくにん</rt></ruby>しました。"
+      },
+      {
+        "form": "<ruby>疑問<rt>ぎもん</rt></ruby><ruby>詞<rt>ことば</rt></ruby> ＋ も ／ でも",
+        "form_en": "nothing・nobody / anything・anyone",
+        "badge": "全否定・全肯定",
+        "badge_type": "neutral",
+        "nuance_ja": "「<ruby>何<rt>なに</rt></ruby>も〜ない（ゼロ）」「<ruby>何<rt>なん</rt></ruby>でも（すべて・どれでも）」を<ruby>表<rt>あらわ</rt></ruby>し、<ruby>特定<rt>とくてい</rt></ruby>しない1つを<ruby>指<rt>さ</rt></ruby>す「<ruby>何<rt>なん</rt></ruby>か」と<ruby>意味<rt>いみ</rt></ruby>が<ruby>異<rt>こと</rt></ruby>なります。",
+        "nuance_en": "Wh + mo + negative means 'nothing/nobody'; wh + demo means 'anything/anyone at all'—distinct from single unspecified 'ka'.",
+        "example": "<ruby>私<rt>わたし</rt></ruby>は<ruby>好き嫌<rt>すききら</rt></ruby>いがないので、<ruby>日本<rt>にほん</rt></ruby><ruby>料理<rt>りょうり</rt></ruby>なら<ruby>何<rt>なん</rt></ruby>でも<ruby>食<rt>た</rt></ruby>べられます。"
+      }
+    ]
   }
 };
-

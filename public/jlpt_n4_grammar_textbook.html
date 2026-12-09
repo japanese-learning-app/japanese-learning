@@ -565,7 +565,7 @@
           <input type="text" id="sidebarSearchInput" class="sidebar-search-input" placeholder="N4文法を検索（名前・意味・読み）..." oninput="handleSearch(this.value)">
         </div>
         <div class="sidebar-filter-tabs">
-          <button class="sidebar-tab-btn active" id="tab-all" onclick="setFilter('all')">全62項目</button>
+          <button class="sidebar-tab-btn active" id="tab-all" onclick="setFilter('all')">全130項目</button>
           <button class="sidebar-tab-btn sidebar-tab-review" id="tab-star" onclick="setFilter('star')">あとで復習</button>
           <button class="sidebar-tab-btn sidebar-tab-mastered" id="tab-done" onclick="setFilter('done')">覚えた</button>
         </div>
@@ -598,123 +598,232 @@
     const UNITS_DATA = [
       {
             "id": "unit_01",
-            "group": "基礎編（まずはこれを覚えよう！）",
-            "name": "1. 第 1 章 (1〜10)",
-            "name_en": "Chapter 1 (Patterns #1 - #10)",
+            "group": "基礎編（動詞活用と義務・必要）",
+            "name": "1. 義務・必要・許可・アドバイス",
+            "name_en": "Obligation, Necessity, Permission & Advice",
             "gids": [
                   1,
                   2,
                   3,
-                  4,
                   5,
-                  6,
-                  7,
-                  8,
-                  9,
-                  10
+                  83,
+                  101,
+                  81,
+                  82
             ]
       },
       {
             "id": "unit_02",
-            "group": "基礎編（まずはこれを覚えよう！）",
-            "name": "2. 第 2 章 (11〜20)",
-            "name_en": "Chapter 2 (Patterns #11 - #20)",
+            "group": "基礎編（動詞活用と義務・必要）",
+            "name": "2. 動詞活用（可能・意向・命令・禁止・自他動詞）",
+            "name_en": "Verb Forms (Potential, Volitional, Imperative, Transitivity)",
             "gids": [
-                  11,
-                  12,
-                  13,
-                  14,
-                  15,
-                  16,
-                  17,
-                  18,
-                  19,
-                  20
+                  63,
+                  64,
+                  65,
+                  66,
+                  67,
+                  68,
+                  69
             ]
       },
       {
             "id": "unit_03",
-            "group": "基礎編（まずはこれを覚えよう！）",
-            "name": "3. 第 3 章 (21〜30)",
-            "name_en": "Chapter 3 (Patterns #21 - #30)",
+            "group": "基礎編（予定・変化・動作の局面）",
+            "name": "3. 予定・決意・習慣・変化と努力",
+            "name_en": "Plans, Decisions, Habits & Changes",
             "gids": [
-                  21,
-                  22,
-                  23,
-                  24,
-                  25,
-                  26,
-                  27,
-                  28,
-                  29,
-                  30
+                  9,
+                  10,
+                  11,
+                  12,
+                  13,
+                  14,
+                  107,
+                  4,
+                  102
             ]
       },
       {
             "id": "unit_04",
-            "group": "発展・合格必須編（差がつく重要文法）",
-            "name": "4. 第 4 章 (31〜40)",
-            "name_en": "Chapter 4 (Patterns #31 - #40)",
+            "group": "基礎編（予定・変化・動作の局面）",
+            "name": "4. 動作の局面・状態維持（てみる・てしまう・ところ・まま）",
+            "name_en": "Aspect, Completion, Preparation & State",
             "gids": [
-                  31,
-                  32,
+                  15,
+                  16,
+                  17,
+                  18,
+                  70,
                   33,
                   34,
-                  35,
-                  36,
-                  37,
-                  38,
-                  39,
-                  40
+                  71,
+                  72,
+                  73
             ]
       },
       {
             "id": "unit_05",
-            "group": "発展・合格必須編（差がつく重要文法）",
-            "name": "5. 第 5 章 (41〜50)",
-            "name_en": "Chapter 5 (Patterns #41 - #50)",
+            "group": "実戦編（時間・複合動詞・条件）",
+            "name": "5. 時間・順序・複合動詞（始める・終わる・ていく・てくる）",
+            "name_en": "Time Expressions & Compound Verbs",
             "gids": [
-                  41,
-                  42,
-                  43,
-                  44,
-                  45,
-                  46,
-                  47,
                   48,
                   49,
-                  50
-            ]
-      },
-      {
-            "id": "unit_06",
-            "group": "発展・合格必須編（差がつく重要文法）",
-            "name": "6. 第 6 章 (51〜60)",
-            "name_en": "Chapter 6 (Patterns #51 - #60)",
-            "gids": [
+                  50,
+                  104,
+                  105,
                   51,
                   52,
-                  53,
                   54,
                   55,
                   56,
                   57,
                   58,
-                  59,
-                  60
+                  74,
+                  75
+            ]
+      },
+      {
+            "id": "unit_06",
+            "group": "実戦編（時間・複合動詞・条件）",
+            "name": "6. 条件・逆接仮定（たら・なら・ば・と・場合は・ても）",
+            "name_en": "Conditionals & Hypotheticals",
+            "gids": [
+                  43,
+                  44,
+                  45,
+                  46,
+                  86,
+                  62
             ]
       },
       {
             "id": "unit_07",
-            "group": "発展・合格必須編（差がつく重要文法）",
-            "name": "7. 第 7 章 (61〜62)",
-            "name_en": "Chapter 7 (Patterns #61 - #62)",
+            "group": "実戦編（理由・目的・並列・対比）",
+            "name": "7. 理由・目的・逆接・並列と対比",
+            "name_en": "Reasons, Purpose, Contrast & Listing",
             "gids": [
+                  21,
+                  22,
+                  76,
+                  77,
+                  78,
+                  30,
+                  31,
+                  87,
+                  19,
+                  20,
+                  111,
+                  112,
+                  113,
+                  115,
+                  128
+            ]
+      },
+      {
+            "id": "unit_08",
+            "group": "実戦編（様態・伝聞・推量・五感）",
+            "name": "8. 様態・伝聞・推量・五感（そうだ・らしい・ようだ・みたいだ）",
+            "name_en": "Appearance, Hearsay, Conjecture & Senses",
+            "gids": [
+                  24,
+                  98,
+                  25,
+                  26,
+                  96,
+                  97,
+                  99,
+                  100,
+                  27,
+                  28,
+                  29,
+                  32
+            ]
+      },
+      {
+            "id": "unit_09",
+            "group": "発展・合格必須編（引用・名詞化・強調）",
+            "name": "9. 引用・名詞化・強調・疑問節",
+            "name_en": "Quotation, Nominalization, Focus & Embedded Questions",
+            "gids": [
+                  23,
+                  88,
+                  89,
+                  90,
+                  91,
+                  92,
+                  93,
+                  94,
+                  95,
+                  47,
+                  130
+            ]
+      },
+      {
+            "id": "unit_10",
+            "group": "発展・合格必須編（授受・依頼・間接指示）",
+            "name": "10. 授受表現・丁寧な依頼・間接指示",
+            "name_en": "Giving/Receiving Favors, Requests & Indirect Commands",
+            "gids": [
+                  40,
+                  41,
+                  42,
+                  84,
+                  79,
+                  80,
+                  118
+            ]
+      },
+      {
+            "id": "unit_11",
+            "group": "発展・合格必須編（受身・使役・敬語完全攻略）",
+            "name": "11. 受身・使役・使役受身・敬語完全攻略",
+            "name_en": "Passive, Causative & Full Keigo System",
+            "gids": [
+                  35,
+                  60,
+                  36,
+                  37,
                   61,
-                  62
+                  85,
+                  38,
+                  39,
+                  119,
+                  120,
+                  121,
+                  122,
+                  123
+            ]
+      },
+      {
+            "id": "unit_12",
+            "group": "発展・合格必須編（語形成・限定・副詞・会話）",
+            "name": "12. 程度・語形成・限定・重要副詞と終助詞",
+            "name_en": "Degree, Word Formation, Limits, Adverbs & Tone",
+            "gids": [
+                  6,
+                  7,
+                  8,
+                  129,
+                  53,
+                  108,
+                  109,
+                  106,
+                  110,
+                  59,
+                  103,
+                  114,
+                  124,
+                  125,
+                  126,
+                  127,
+                  116,
+                  117
             ]
       }
 ];
+    const ORDERED_GIDS = UNITS_DATA.flatMap(u => u.gids);
 
     // User State
     const userBookmarks = new Set(JSON.parse(localStorage.getItem('jlpt_n4_bookmarks') || '[]'));
@@ -949,9 +1058,11 @@
     }
 
     function navigateGrammar(delta) {
-      const next = currentGid + delta;
-      if (next >= 1 && next <= 62) {
-        selectGrammar(next);
+      const idx = ORDERED_GIDS.indexOf(currentGid);
+      if (idx === -1) return;
+      const nextIdx = idx + delta;
+      if (nextIdx >= 0 && nextIdx < ORDERED_GIDS.length) {
+        selectGrammar(ORDERED_GIDS[nextIdx]);
       }
     }
 
@@ -960,9 +1071,10 @@
       const prevBtn = document.getElementById('stickyBtnPrev');
       const nextBtn = document.getElementById('stickyBtnNext');
       const g = grammarMap.get(currentGid);
-      if (title && g) title.textContent = `第 ${currentGid} 課 : ${g.name}`;
-      if (prevBtn) prevBtn.disabled = (currentGid <= 1);
-      if (nextBtn) nextBtn.disabled = (currentGid >= 62);
+      const idx = ORDERED_GIDS.indexOf(currentGid);
+      if (title && g) title.textContent = `${idx + 1} / ${ORDERED_GIDS.length} : ${g.name}`;
+      if (prevBtn) prevBtn.disabled = (idx <= 0);
+      if (nextBtn) nextBtn.disabled = (idx < 0 || idx >= ORDERED_GIDS.length - 1);
     }
 
     function toggleBookmark(gid) {
@@ -975,7 +1087,7 @@
       } else {
         userBookmarks.add(gid);
         if (window.UserProgress && g && g.name) {
-          const firstQ = (g.questions && g.questions[0]) ? g.questions[0] : null;
+          const _qArr = grammarQuestionsMap.get(gid) || []; const firstQ = _qArr[0] || null;
           window.UserProgress.addSavedVocab({
             id: 'jlpt_saved_' + encodeURIComponent(g.name),
             word: g.name,

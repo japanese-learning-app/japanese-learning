@@ -4,7 +4,7 @@
   <meta name="referrer" content="no-referrer">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JLPT N5 文字・語彙 穴埋めマスター — 全371問 4択練習道場</title>
+<title>JLPT N5 文字・語彙 穴埋めマスター — 全421問 4択練習道場</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1826,7 +1826,7 @@
       <div class="brand-area">
         <div class="brand-en">
         <span>JLPT N5 文字・語彙 穴埋めマスター</span>
-        <span class="badge-n5">全371問</span>
+        <span class="badge-n5">全421問</span>
       </div>
       </div>
     </div>
@@ -1841,7 +1841,7 @@
     <div class="filter-group">
       <!-- Category Filter Dropdown -->
       <select class="filter-select" id="categoryFilter">
-        <option value="all">全カテゴリー対象（全371問）</option>
+        <option value="all">全カテゴリー対象（全421問）</option>
         <option value="漢字読み">漢字の読み方（漢字読み）</option>
         <option value="漢字表記">漢字の書き方（表記）</option>
         <option value="語形成">語形成・接辞（接頭辞・接尾辞）</option>
@@ -1889,7 +1889,7 @@
   <!-- Progress Bar -->
   <div class="progress-section">
     <div class="progress-info">
-      <span id="progressText">問題 1 / 371</span>
+      <span id="progressText">問題 1 / 421</span>
       <span id="scoreText">正解率: 0% (0 / 0)</span>
     </div>
     <div class="progress-bar-bg">
@@ -2177,7 +2177,7 @@
       return (limit > 0 && shuffled.length > limit) ? shuffled.slice(0, limit) : shuffled;
     }
 
-    // 2. 全問モード（limit <= 0 または limit >= data.length）の場合は全371問を最初から完全シャッフル！
+    // 2. 全問モード（limit <= 0 または limit >= data.length）の場合は全421問を最初から完全シャッフル！
     if (!limit || limit <= 0 || limit >= data.length) {
       return shuffleArray(data.map((_, i) => i));
     }
@@ -2218,7 +2218,7 @@
   }
 
   let selectedLimit = 0; // 0 = all
-  // 最初から全371問を完全ランダムシャッフル！
+  // 最初から全421問を完全ランダムシャッフル！
   let activeIndices = buildBalancedIndices(selectedLimit, 'all');
   let currentIndex = 0;
   let correctCount = 0;

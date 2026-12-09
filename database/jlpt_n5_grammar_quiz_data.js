@@ -1,5 +1,4 @@
-// JLPT N5 Grammar Practice Questions (184 Questions)
-// Hand-authored original questions; answers balanced per grammar point; ruby verified
+// JLPT N5 Complete Grammar Quiz Data (360 Questions across 90 Grammar Points)
 window.JLPT_N5_GRAMMAR_QUIZ_DATA = [
   {
     "id": 1,
@@ -201,8 +200,8 @@ window.JLPT_N5_GRAMMAR_QUIZ_DATA = [
     "answer": 1,
     "correct_text": "くないです",
     "notes": "イ<ruby>形容詞<rt>けいようし</rt></ruby>「<ruby>高<rt>たか</rt></ruby>い」の<ruby>否定<rt>ひてい</rt></ruby>は「<ruby>高<rt>たか</rt></ruby>くないです」です。「<ruby>高<rt>たか</rt></ruby>いではありません」「<ruby>高<rt>たか</rt></ruby>いじゃないです」のように、<ruby>名詞<rt>めいし</rt></ruby><ruby>用<rt>よう</rt></ruby>の「ではありません／じゃない」を<ruby>付<rt>つ</rt></ruby>けることはできません。 / The negative of the i-adjective 高い is 高くないです. The noun-style ではありません / じゃない cannot be attached to it.",
-    "question_ruby": "A：この<ruby>ラーメン<rt>らーめん</rt></ruby>は<ruby>高<rt>たか</rt></ruby>いですか。<br>B：いいえ、<ruby>高<rt>たか</rt></ruby>（　　　）。<ruby>安<rt>やす</rt></ruby>いですよ。",
-    "sentence_jp_ruby": "A：この<ruby>ラーメン<rt>らーめん</rt></ruby>は<ruby>高<rt>たか</rt></ruby>いですか。<br>B：いいえ、<ruby>高<rt>たか</rt></ruby>くないです。<ruby>安<rt>やす</rt></ruby>いですよ。",
+    "question_ruby": "A：このラーメンは<ruby>高<rt>たか</rt></ruby>いですか。<br>B：いいえ、<ruby>高<rt>たか</rt></ruby>（　　　）。<ruby>安<rt>やす</rt></ruby>いですよ。",
+    "sentence_jp_ruby": "A：このラーメンは<ruby>高<rt>たか</rt></ruby>いですか。<br>B：いいえ、<ruby>高<rt>たか</rt></ruby>くないです。<ruby>安<rt>やす</rt></ruby>いですよ。",
     "choices_ruby": [
       "ではありません",
       "くないです",
@@ -968,10 +967,10 @@ window.JLPT_N5_GRAMMAR_QUIZ_DATA = [
     "reading": "から",
     "meaning_en": "because; so (giving a reason)",
     "similar": "ので、だから、ですから",
-    "sentence_jp": "暑いから、窓を開けてください。",
-    "sentence_furigana": "あついから、まどをあけてください。",
-    "sentence_en": "It's hot, so please open the window.",
-    "question": "暑い（　　　）、窓を開けてください。",
+    "sentence_jp": "部屋が少し暑いから、窓を開けましょう。",
+    "sentence_furigana": "へやがすこしあついから、まどをあけましょう。",
+    "sentence_en": "Because the room is a bit hot, let's open the window.",
+    "question": "部屋が少し暑い（　　　）、窓を開けましょう。",
     "choices": [
       "でも",
       "より",
@@ -981,8 +980,8 @@ window.JLPT_N5_GRAMMAR_QUIZ_DATA = [
     "answer": 3,
     "correct_text": "から",
     "notes": "「<ruby>暑<rt>あつ</rt></ruby>い」が<ruby>窓<rt>まど</rt></ruby>を<ruby>開<rt>あ</rt></ruby>けてほしい<ruby>理由<rt>りゆう</rt></ruby>なので、<ruby>理由<rt>りゆう</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す「から」が<ruby>入<rt>はい</rt></ruby>ります。「まで」（<ruby>終点<rt>しゅうてん</rt></ruby>）「より」（<ruby>比較<rt>ひかく</rt></ruby>）「でも」は、イ<ruby>形容詞<rt>けいようし</rt></ruby>のあとに<ruby>付<rt>つ</rt></ruby>けて<ruby>理由<rt>りゆう</rt></ruby>にはなりません。 / The heat is the reason for the request, so から. まで (limit), より (comparison) and でも can't make a reason after an i-adjective.",
-    "question_ruby": "<ruby>暑<rt>あつ</rt></ruby>い（　　　）、<ruby>窓<rt>まど</rt></ruby>を<ruby>開<rt>あ</rt></ruby>けてください。",
-    "sentence_jp_ruby": "<ruby>暑<rt>あつ</rt></ruby>いから、<ruby>窓<rt>まど</rt></ruby>を<ruby>開<rt>あ</rt></ruby>けてください。",
+    "question_ruby": "<ruby>部屋<rt>へや</rt></ruby>が<ruby>少<rt>すこ</rt></ruby>し<ruby>暑<rt>あつ</rt></ruby>い（　　　）、<ruby>窓<rt>まど</rt></ruby>を<ruby>開<rt>あ</rt></ruby>けましょう。",
+    "sentence_jp_ruby": "<ruby>部屋<rt>へや</rt></ruby>が<ruby>少<rt>すこ</rt></ruby>し<ruby>暑<rt>あつ</rt></ruby>いから、<ruby>窓<rt>まど</rt></ruby>を<ruby>開<rt>あ</rt></ruby>けましょう。",
     "choices_ruby": [
       "でも",
       "より",
@@ -5420,7 +5419,7 @@ window.JLPT_N5_GRAMMAR_QUIZ_DATA = [
     ],
     "answer": 2,
     "correct_text": "ましょうか",
-    "notes": "<ruby>申<rt>もう</rt></ruby>し<ruby>出<rt>で</rt></ruby>は「<ruby>持<rt>も</rt></ruby>ちましょうか」。ほかは<ruby>過去<rt>かこ</rt></ruby><ruby>形<rt>がた</rt></ruby>で、<ruby>場面<rt>ばめん</rt></ruby>に<ruby>合<rt>あ</rt></ruby>いません。 / An offer is <ruby>持<rt>も</rt></ruby>ちましょうか; the others are past and do not fit.",
+    "notes": "<ruby>申<rt>もう</rt></ruby>し<ruby>出<rt>で</rt></ruby>は「<ruby>持<rt>も</rt></ruby>ちましょうか」。ほかは<ruby>過去<rt>かこ</rt></ruby><ruby>形<rt>けい</rt></ruby>で、<ruby>場面<rt>ばめん</rt></ruby>に<ruby>合<rt>あ</rt></ruby>いません。 / An offer is <ruby>持<rt>も</rt></ruby>ちましょうか; the others are past and do not fit.",
     "question_ruby": "A: <ruby>荷物<rt>にもつ</rt></ruby>が<ruby>重<rt>おも</rt></ruby>そうですね。<ruby>私<rt>わたし</rt></ruby>が<ruby>持<rt>も</rt></ruby>ち（　　　）。B: ありがとうございます。",
     "sentence_jp_ruby": "A: <ruby>荷物<rt>にもつ</rt></ruby>が<ruby>重<rt>おも</rt></ruby>そうですね。<ruby>私<rt>わたし</rt></ruby>が<ruby>持<rt>も</rt></ruby>ちましょうか。B: ありがとうございます。",
     "choices_ruby": [
@@ -5480,7 +5479,7 @@ window.JLPT_N5_GRAMMAR_QUIZ_DATA = [
     ],
     "answer": 3,
     "correct_text": "ませんか",
-    "notes": "<ruby>来週<rt>らいしゅう</rt></ruby>の<ruby>予定<rt>よてい</rt></ruby>をさそうので「ませんか」。<ruby>過去<rt>かこ</rt></ruby><ruby>形<rt>がた</rt></ruby>は<ruby>合<rt>あ</rt></ruby>いません。 / Inviting for next week: ませんか; past forms do not fit.",
+    "notes": "<ruby>来週<rt>らいしゅう</rt></ruby>の<ruby>予定<rt>よてい</rt></ruby>をさそうので「ませんか」。<ruby>過去<rt>かこ</rt></ruby><ruby>形<rt>けい</rt></ruby>は<ruby>合<rt>あ</rt></ruby>いません。 / Inviting for next week: ませんか; past forms do not fit.",
     "question_ruby": "A: <ruby>来週<rt>らいしゅう</rt></ruby>の<ruby>日曜日<rt>にちようび</rt></ruby>、あいていますか。B: はい。A: <ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>動物園<rt>どうぶつえん</rt></ruby>へ<ruby>行<rt>い</rt></ruby>き（　　　）。",
     "sentence_jp_ruby": "A: <ruby>来週<rt>らいしゅう</rt></ruby>の<ruby>日曜日<rt>にちようび</rt></ruby>、あいていますか。B: はい。A: <ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>動物園<rt>どうぶつえん</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きませんか。",
     "choices_ruby": [
@@ -5520,8 +5519,5285 @@ window.JLPT_N5_GRAMMAR_QUIZ_DATA = [
       "ませんでした"
     ],
     "correct_text_ruby": "ましょうか"
+  },
+  {
+    "id": 185,
+    "grammar_id": 47,
+    "grammar": "い形容詞の活用（現在・否定・過去）",
+    "reading": "いけいようしのかつよう",
+    "meaning_en": "i-adjective conjugations (present / negative / past / past negative)",
+    "similar": "〜くない、〜かった、〜くなかった、な形容詞の活用",
+    "sentence_jp": "きのうの日本語のテストは、思ったより難しかったです。",
+    "sentence_furigana": "きのうのにほんごのテストは、おもったよりむずかしかったです。",
+    "sentence_en": "Yesterday's Japanese test was more difficult than I expected.",
+    "question": "きのうの日本語のテストは、思ったより（　　　）です。",
+    "choices": [
+      "難しかった",
+      "難しいだった",
+      "難しくだった",
+      "難しでした"
+    ],
+    "answer": 0,
+    "correct_text": "難しかった",
+    "notes": "い形容詞の過去肯定は語尾の「い」を「かった」に変えて「難しかったです」にします。い形容詞に「だった」や「でした」は直接付きません。",
+    "question_ruby": "きのうの<ruby>日本語<rt>にほんご</rt></ruby>のテストは、<ruby>思<rt>おも</rt></ruby>ったより（　　　）です。",
+    "sentence_jp_ruby": "きのうの<ruby>日本語<rt>にほんご</rt></ruby>のテストは、<ruby>思<rt>おも</rt></ruby>ったより<ruby>難<rt>むずか</rt></ruby>しかったです。",
+    "choices_ruby": [
+      "<ruby>難<rt>むずか</rt></ruby>しかった",
+      "<ruby>難<rt>むずか</rt></ruby>しいだった",
+      "<ruby>難<rt>むずか</rt></ruby>しくだった",
+      "<ruby>難<rt>むずか</rt></ruby>しでした"
+    ],
+    "correct_text_ruby": "<ruby>難<rt>むずか</rt></ruby>しかった"
+  },
+  {
+    "id": 186,
+    "grammar_id": 47,
+    "grammar": "い形容詞の活用（現在・否定・過去）",
+    "reading": "いけいようしのかつよう",
+    "meaning_en": "i-adjective conjugations (present / negative / past / past negative)",
+    "similar": "〜くない、〜かった、〜くなかった、な形容詞の活用",
+    "sentence_jp": "ななほカフェのケーキはおいしいのに、あまり高くないです。",
+    "sentence_furigana": "ななほカフェのケーキはおいしいのに、あまりたかくないです。",
+    "sentence_en": "The cake at Nanaho Cafe is delicious, yet it is not very expensive.",
+    "question": "ななほカフェのケーキはおいしいのに、あまり（　　　）です。",
+    "choices": [
+      "高いじゃない",
+      "高じゃない",
+      "高くない",
+      "高くじゃない"
+    ],
+    "answer": 2,
+    "correct_text": "高くない",
+    "notes": "い形容詞「高い」の否定は語尾の「い」を「くない」に変えて「高くないです」とします。「じゃない」は名詞やな形容詞の否定に使うため誤りです。",
+    "question_ruby": "ななほカフェのケーキはおいしいのに、あまり（　　　）です。",
+    "sentence_jp_ruby": "ななほカフェのケーキはおいしいのに、あまり<ruby>高<rt>たか</rt></ruby>くないです。",
+    "choices_ruby": [
+      "<ruby>高<rt>たか</rt></ruby>いじゃない",
+      "<ruby>高<rt>こう</rt></ruby>じゃない",
+      "<ruby>高<rt>たか</rt></ruby>くない",
+      "<ruby>高<rt>たか</rt></ruby>くじゃない"
+    ],
+    "correct_text_ruby": "<ruby>高<rt>たか</rt></ruby>くない"
+  },
+  {
+    "id": 187,
+    "grammar_id": 47,
+    "grammar": "い形容詞の活用（現在・否定・過去）",
+    "reading": "いけいようしのかつよう",
+    "meaning_en": "i-adjective conjugations (present / negative / past / past negative)",
+    "similar": "〜くない、〜かった、〜くなかった、な形容詞の活用",
+    "sentence_jp": "先月の天気は雨が多くて、あまりよくなかったです。",
+    "sentence_furigana": "せんげつのてんきはあめがおおくて、あまりよくなかったです。",
+    "sentence_en": "Last month's weather had a lot of rain and was not very good.",
+    "question": "先月の天気は雨が多くて、あまり（　　　）です。",
+    "choices": [
+      "いくなかった",
+      "よくなかった",
+      "いいくなかった",
+      "いいじゃなかった"
+    ],
+    "answer": 1,
+    "correct_text": "よくなかった",
+    "notes": "「いい」は不規則活用で、否定や過去では「よ」を語幹にします。過去否定は「よくなかったです」が正解で、「いくなかった」などはすべて誤用です。",
+    "question_ruby": "<ruby>先月<rt>せんげつ</rt></ruby>の<ruby>天気<rt>てんき</rt></ruby>は<ruby>雨<rt>あめ</rt></ruby>が<ruby>多<rt>おお</rt></ruby>くて、あまり（　　　）です。",
+    "sentence_jp_ruby": "<ruby>先月<rt>せんげつ</rt></ruby>の<ruby>天気<rt>てんき</rt></ruby>は<ruby>雨<rt>あめ</rt></ruby>が<ruby>多<rt>おお</rt></ruby>くて、あまりよくなかったです。",
+    "choices_ruby": [
+      "いくなかった",
+      "よくなかった",
+      "いいくなかった",
+      "いいじゃなかった"
+    ],
+    "correct_text_ruby": "よくなかった"
+  },
+  {
+    "id": 188,
+    "grammar_id": 47,
+    "grammar": "い形容詞の活用（現在・否定・過去）",
+    "reading": "いけいようしのかつよう",
+    "meaning_en": "i-adjective conjugations (present / negative / past / past negative)",
+    "similar": "〜くない、〜かった、〜くなかった、な形容詞の活用",
+    "sentence_jp": "今日は風が弱いので、外はあまり寒くありません。",
+    "sentence_furigana": "きょうはかぜがよわいので、そとはあまりさむくありません。",
+    "sentence_en": "Because the wind is weak today, it is not very cold outside.",
+    "question": "今日は風が弱いので、外はあまり（　　　）。",
+    "choices": [
+      "寒いありません",
+      "寒じゃありません",
+      "寒いじゃありません",
+      "寒くありません"
+    ],
+    "answer": 3,
+    "correct_text": "寒くありません",
+    "notes": "い形容詞のやや改まった丁寧否定は「語幹＋くありません」の形にします。「寒い」は「寒くありません」が正解で、「寒いありません」や「じゃありません」は誤りです。",
+    "question_ruby": "<ruby>今日<rt>きょう</rt></ruby>は<ruby>風<rt>かぜ</rt></ruby>が<ruby>弱<rt>よわ</rt></ruby>いので、<ruby>外<rt>そと</rt></ruby>はあまり（　　　）。",
+    "sentence_jp_ruby": "<ruby>今日<rt>きょう</rt></ruby>は<ruby>風<rt>かぜ</rt></ruby>が<ruby>弱<rt>よわ</rt></ruby>いので、<ruby>外<rt>そと</rt></ruby>はあまり<ruby>寒<rt>さむ</rt></ruby>くありません。",
+    "choices_ruby": [
+      "<ruby>寒<rt>さむ</rt></ruby>いありません",
+      "<ruby>寒<rt>かん</rt></ruby>じゃありません",
+      "<ruby>寒<rt>さむ</rt></ruby>いじゃありません",
+      "<ruby>寒<rt>さむ</rt></ruby>くありません"
+    ],
+    "correct_text_ruby": "<ruby>寒<rt>さむ</rt></ruby>くありません"
+  },
+  {
+    "id": 189,
+    "grammar_id": 48,
+    "grammar": "な形容詞の活用（現在・否定・過去・名詞修飾）",
+    "reading": "なけいようしのかつよう",
+    "meaning_en": "na-adjective conjugations & noun modification (な / じゃない / だった)",
+    "similar": "〜な＋名詞、〜じゃない、〜でした、い形容詞の活用",
+    "sentence_jp": "先週の日曜日は仕事が多くて、あまりひまじゃありませんでした。",
+    "sentence_furigana": "せんしゅうのにちようびはしごとがおおくて、あまりひまじゃありませんでした。",
+    "sentence_en": "Last Sunday I had a lot of work, so I was not very free.",
+    "question": "先週の日曜日は仕事が多くて、あまり（　　　）。",
+    "choices": [
+      "ひまくなかったです",
+      "ひまじゃありませんでした",
+      "ひまいないでした",
+      "ひまくないでした"
+    ],
+    "answer": 1,
+    "correct_text": "ひまじゃありませんでした",
+    "notes": "「ひま（暇）」はな形容詞なので、過去否定の丁寧体は「ひまじゃありませんでした（またはひまじゃなかったです）」にします。「〜くない」はい形容詞の活用なので誤りです。",
+    "question_ruby": "<ruby>先週<rt>せんしゅう</rt></ruby>の<ruby>日曜日<rt>にちようび</rt></ruby>は<ruby>仕事<rt>しごと</rt></ruby>が<ruby>多<rt>おお</rt></ruby>くて、あまり（　　　）。",
+    "sentence_jp_ruby": "<ruby>先週<rt>せんしゅう</rt></ruby>の<ruby>日曜日<rt>にちようび</rt></ruby>は<ruby>仕事<rt>しごと</rt></ruby>が<ruby>多<rt>おお</rt></ruby>くて、あまりひまじゃありませんでした。",
+    "choices_ruby": [
+      "ひまくなかったです",
+      "ひまじゃありませんでした",
+      "ひまいないでした",
+      "ひまくないでした"
+    ],
+    "correct_text_ruby": "ひまじゃありませんでした"
+  },
+  {
+    "id": 190,
+    "grammar_id": 48,
+    "grammar": "な形容詞の活用（現在・否定・過去・名詞修飾）",
+    "reading": "なけいようしのかつよう",
+    "meaning_en": "na-adjective conjugations & noun modification (な / じゃない / だった)",
+    "similar": "〜な＋名詞、〜じゃない、〜でした、い形容詞の活用",
+    "sentence_jp": "健太さんはスポーツがあまり好きじゃないから、休みの日は図書館へ行きます。",
+    "sentence_furigana": "けんたさんはスポーツがあまりすきじゃないから、やすみのひはとしょかんへいきます。",
+    "sentence_en": "Because Kenta does not like sports very much, he goes to the library on his days off.",
+    "question": "健太さんはスポーツがあまり（　　　）から、休みの日は図書館へ行きます。",
+    "choices": [
+      "好きくない",
+      "好くない",
+      "好きなかった",
+      "好きじゃない"
+    ],
+    "answer": 3,
+    "correct_text": "好きじゃない",
+    "notes": "「好き」はな形容詞なので、現在否定の普通体は「好きじゃない」になります。「好きくない」や「好きなかった」はい形容詞と混同した誤用です。",
+    "question_ruby": "<ruby>健太<rt>けんた</rt></ruby>さんはスポーツがあまり（　　　）から、<ruby>休<rt>やす</rt></ruby>みの<ruby>日<rt>ひ</rt></ruby>は<ruby>図書館<rt>としょかん</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きます。",
+    "sentence_jp_ruby": "<ruby>健太<rt>けんた</rt></ruby>さんはスポーツがあまり<ruby>好<rt>す</rt></ruby>きじゃないから、<ruby>休<rt>やす</rt></ruby>みの<ruby>日<rt>ひ</rt></ruby>は<ruby>図書館<rt>としょかん</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きます。",
+    "choices_ruby": [
+      "<ruby>好<rt>こう</rt></ruby>きくない",
+      "<ruby>好<rt>よ</rt></ruby>くない",
+      "<ruby>好<rt>す</rt></ruby>きなかった",
+      "<ruby>好<rt>す</rt></ruby>きじゃない"
+    ],
+    "correct_text_ruby": "<ruby>好<rt>す</rt></ruby>きじゃない"
+  },
+  {
+    "id": 191,
+    "grammar_id": 48,
+    "grammar": "な形容詞の活用（現在・否定・過去・名詞修飾）",
+    "reading": "なけいようしのかつよう",
+    "meaning_en": "na-adjective conjugations & noun modification (な / じゃない / だった)",
+    "similar": "〜な＋名詞、〜じゃない、〜でした、い形容詞の活用",
+    "sentence_jp": "はるみの駅の近くに、とても静かな公園があります。",
+    "sentence_furigana": "はるみのえきのちかくに、とてもしずかなこうえんがあります。",
+    "sentence_en": "There is a very quiet park near Harumino Station.",
+    "question": "はるみの駅の近くに、とても（　　　）公園があります。",
+    "choices": [
+      "静かな",
+      "静かい",
+      "静かの",
+      "静かだ"
+    ],
+    "answer": 0,
+    "correct_text": "静かな",
+    "notes": "な形容詞「静か」が後ろの名詞「公園」を修飾する時は「静かな公園」のように「な」を入れます。「の」「だ」「い」は名詞修飾に使えません。",
+    "question_ruby": "はるみの<ruby>駅<rt>えき</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くに、とても（　　　）<ruby>公園<rt>こうえん</rt></ruby>があります。",
+    "sentence_jp_ruby": "はるみの<ruby>駅<rt>えき</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くに、とても<ruby>静<rt>しず</rt></ruby>かな<ruby>公園<rt>こうえん</rt></ruby>があります。",
+    "choices_ruby": [
+      "<ruby>静<rt>しず</rt></ruby>かな",
+      "<ruby>静<rt>せい</rt></ruby>かい",
+      "<ruby>静<rt>しず</rt></ruby>かの",
+      "<ruby>静<rt>しず</rt></ruby>かだ"
+    ],
+    "correct_text_ruby": "<ruby>静<rt>しず</rt></ruby>かな"
+  },
+  {
+    "id": 192,
+    "grammar_id": 48,
+    "grammar": "な形容詞の活用（現在・否定・過去・名詞修飾）",
+    "reading": "なけいようしのかつよう",
+    "meaning_en": "na-adjective conjugations & noun modification (な / じゃない / だった)",
+    "similar": "〜な＋名詞、〜じゃない、〜でした、い形容詞の活用",
+    "sentence_jp": "きのう川辺で見た夕日は、本当にきれいでした。",
+    "sentence_furigana": "きのうかわべでみたゆうひは、ほんとうにきれいでした。",
+    "sentence_en": "The sunset we saw by the riverside yesterday was truly beautiful.",
+    "question": "きのう川辺で見た夕日は、本当に（　　　）。",
+    "choices": [
+      "きれかった",
+      "きれかったです",
+      "きれいでした",
+      "きれいくでした"
+    ],
+    "answer": 2,
+    "correct_text": "きれいでした",
+    "notes": "「きれい」は「い」で終わりますが、な形容詞です。そのため過去肯定の丁寧体は「きれいでした」が正解で、「きれかったです」はい形容詞と混同した誤用です。",
+    "question_ruby": "きのう<ruby>川辺<rt>かわべ</rt></ruby>で<ruby>見<rt>み</rt></ruby>た<ruby>夕日<rt>ゆうひ</rt></ruby>は、<ruby>本当<rt>ほんとう</rt></ruby>に（　　　）。",
+    "sentence_jp_ruby": "きのう<ruby>川辺<rt>かわべ</rt></ruby>で<ruby>見<rt>み</rt></ruby>た<ruby>夕日<rt>ゆうひ</rt></ruby>は、<ruby>本当<rt>ほんとう</rt></ruby>にきれいでした。",
+    "choices_ruby": [
+      "きれかった",
+      "きれかったです",
+      "きれいでした",
+      "きれいくでした"
+    ],
+    "correct_text_ruby": "きれいでした"
+  },
+  {
+    "id": 193,
+    "grammar_id": 49,
+    "grammar": "の（所有・所属・名詞の代用）",
+    "reading": "の",
+    "meaning_en": "possessive, affiliation, and noun pronoun substitute ('one' / 's)",
+    "similar": "〜のもの、〜こと、〜な、〜のところ",
+    "sentence_jp": "このかばんはちょっと重いので、もっと軽いのをください。",
+    "sentence_furigana": "このかばんはちょっとおもいので、もっとかるいのをください。",
+    "sentence_en": "This bag is a little heavy, so please give me a lighter one.",
+    "question": "このかばんはちょっと重いので、もっと軽い（　　　）をください。",
+    "choices": [
+      "な",
+      "こと",
+      "の",
+      "に"
+    ],
+    "answer": 2,
+    "correct_text": "の",
+    "notes": "前に出た具体的なモノ（かばん）を繰り返さずに言い換える時は「の（＝軽いかばん）」を使います。「こと」は抽象的な事柄に使うため誤りです。",
+    "question_ruby": "このかばんはちょっと<ruby>重<rt>おも</rt></ruby>いので、もっと<ruby>軽<rt>かる</rt></ruby>い（　　　）をください。",
+    "sentence_jp_ruby": "このかばんはちょっと<ruby>重<rt>おも</rt></ruby>いので、もっと<ruby>軽<rt>かる</rt></ruby>いのをください。",
+    "choices_ruby": [
+      "な",
+      "こと",
+      "の",
+      "に"
+    ],
+    "correct_text_ruby": "の"
+  },
+  {
+    "id": 194,
+    "grammar_id": 49,
+    "grammar": "の（所有・所属・名詞の代用）",
+    "reading": "の",
+    "meaning_en": "possessive, affiliation, and noun pronoun substitute ('one' / 's)",
+    "similar": "〜のもの、〜こと、〜な、〜のところ",
+    "sentence_jp": "机の上にある青いノートは、田中さんのですか。",
+    "sentence_furigana": "つくえのうえにあるあおいノートは、たなかさんのですか。",
+    "sentence_en": "Is the blue notebook on the desk Tanaka-san's?",
+    "question": "机の上にある青いノートは、田中さん（　　　）ですか。",
+    "choices": [
+      "の",
+      "な",
+      "を",
+      "へ"
+    ],
+    "answer": 0,
+    "correct_text": "の",
+    "notes": "「田中さんの（ノート）」のように所有を表し、明らかな名詞を省略する時は「人＋のですか」にします。「な」「を」「へ」は所有を表せません。",
+    "question_ruby": "<ruby>机<rt>つくえ</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>にある<ruby>青<rt>あお</rt></ruby>いノートは、<ruby>田中<rt>たなか</rt></ruby>さん（　　　）ですか。",
+    "sentence_jp_ruby": "<ruby>机<rt>つくえ</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>にある<ruby>青<rt>あお</rt></ruby>いノートは、<ruby>田中<rt>たなか</rt></ruby>さんのですか。",
+    "choices_ruby": [
+      "の",
+      "な",
+      "を",
+      "へ"
+    ],
+    "correct_text_ruby": "の"
+  },
+  {
+    "id": 195,
+    "grammar_id": 49,
+    "grammar": "の（所有・所属・名詞の代用）",
+    "reading": "の",
+    "meaning_en": "possessive, affiliation, and noun pronoun substitute ('one' / 's)",
+    "similar": "〜のもの、〜こと、〜な、〜のところ",
+    "sentence_jp": "あのかばんより、もう少しじょうぶなのがほしいです。",
+    "sentence_furigana": "あのかばんより、もうすこしじょうぶなのがほしいです。",
+    "sentence_en": "I want a slightly sturdier one than that bag.",
+    "question": "あのかばんより、もう少しじょうぶな（　　　）がほしいです。",
+    "choices": [
+      "な",
+      "こと",
+      "を",
+      "の"
+    ],
+    "answer": 3,
+    "correct_text": "の",
+    "notes": "な形容詞「じょうぶな」の後ろに名詞代用の「の」を付けて「じょうぶなかばん」を意味します。「こと」は具体的な物に使えず、「な」「を」は文法的に誤りです。",
+    "question_ruby": "あのかばんより、もう<ruby>少<rt>すこ</rt></ruby>しじょうぶな（　　　）がほしいです。",
+    "sentence_jp_ruby": "あのかばんより、もう<ruby>少<rt>すこ</rt></ruby>しじょうぶなのがほしいです。",
+    "choices_ruby": [
+      "な",
+      "こと",
+      "を",
+      "の"
+    ],
+    "correct_text_ruby": "の"
+  },
+  {
+    "id": 196,
+    "grammar_id": 49,
+    "grammar": "の（所有・所属・名詞の代用）",
+    "reading": "の",
+    "meaning_en": "possessive, affiliation, and noun pronoun substitute ('one' / 's)",
+    "similar": "〜のもの、〜こと、〜な、〜のところ",
+    "sentence_jp": "中村さんは、はるみの大学の学生です。",
+    "sentence_furigana": "なかむらさんは、はるみのだいがくのがくせいです。",
+    "sentence_en": "Nakamura-san is a student at Harumino University.",
+    "question": "中村さんは、はるみの大学（　　　）学生です。",
+    "choices": [
+      "な",
+      "の",
+      "を",
+      "に"
+    ],
+    "answer": 1,
+    "correct_text": "の",
+    "notes": "「はるみの大学」と「学生」の2つの名詞をつないで所属を表す時は助詞「の」を使います。「な」「を」「に」は名詞と名詞を直接つなげません。",
+    "question_ruby": "<ruby>中村<rt>なかむら</rt></ruby>さんは、はるみの<ruby>大学<rt>だいがく</rt></ruby>（　　　）<ruby>学生<rt>がくせい</rt></ruby>です。",
+    "sentence_jp_ruby": "<ruby>中村<rt>なかむら</rt></ruby>さんは、はるみの<ruby>大学<rt>だいがく</rt></ruby>の<ruby>学生<rt>がくせい</rt></ruby>です。",
+    "choices_ruby": [
+      "な",
+      "の",
+      "を",
+      "に"
+    ],
+    "correct_text_ruby": "の"
+  },
+  {
+    "id": 197,
+    "grammar_id": 50,
+    "grammar": "か（疑問・選択「AかBか」）",
+    "reading": "か",
+    "meaning_en": "question marker and choice ('A or B')",
+    "similar": "〜それとも〜、〜と〜、〜や〜、〜かどうか",
+    "sentence_jp": "飲み物はコーヒーかお茶、どちらがいいですか。",
+    "sentence_furigana": "のみものはコーヒーかおちゃ、どちらがいいですか。",
+    "sentence_en": "For a drink, which would you prefer, coffee or tea?",
+    "question": "飲み物はコーヒー（　　　）お茶、どちらがいいですか。",
+    "choices": [
+      "と",
+      "を",
+      "も",
+      "か"
+    ],
+    "answer": 3,
+    "correct_text": "か",
+    "notes": "2つの選択肢から1つを選ぶ時は「AかB」を使います。「どちらがいいですか」と選択を尋ねているので「か」が正解で、「と」「を」「も」は不適切です。",
+    "question_ruby": "<ruby>飲み物<rt>のみもの</rt></ruby>はコーヒー（　　　）お<ruby>茶<rt>ちゃ</rt></ruby>、どちらがいいですか。",
+    "sentence_jp_ruby": "<ruby>飲み物<rt>のみもの</rt></ruby>はコーヒーかお<ruby>茶<rt>ちゃ</rt></ruby>、どちらがいいですか。",
+    "choices_ruby": [
+      "と",
+      "を",
+      "も",
+      "か"
+    ],
+    "correct_text_ruby": "か"
+  },
+  {
+    "id": 198,
+    "grammar_id": 50,
+    "grammar": "か（疑問・選択「AかBか」）",
+    "reading": "か",
+    "meaning_en": "question marker and choice ('A or B')",
+    "similar": "〜それとも〜、〜と〜、〜や〜、〜かどうか",
+    "sentence_jp": "あちらの方は学生ですか、先生ですか。",
+    "sentence_furigana": "あちらのほうはがくせいですか、せんせいですか。",
+    "sentence_en": "Is that person over there a student or a teacher?",
+    "question": "あちらの方は学生です（　　　）、先生ですか。",
+    "choices": [
+      "が",
+      "か",
+      "よ",
+      "ね"
+    ],
+    "answer": 1,
+    "correct_text": "か",
+    "notes": "2つの疑問文を並べて選択を尋ねる時は「〜ですか、〜ですか」と両方に「か」を付けます。「が」「よ」「ね」を入れると文の意味が矛盾してしまいます。",
+    "question_ruby": "あちらの<ruby>方<rt>ほう</rt></ruby>は<ruby>学生<rt>がくせい</rt></ruby>です（　　　）、<ruby>先生<rt>せんせい</rt></ruby>ですか。",
+    "sentence_jp_ruby": "あちらの<ruby>方<rt>ほう</rt></ruby>は<ruby>学生<rt>がくせい</rt></ruby>ですか、<ruby>先生<rt>せんせい</rt></ruby>ですか。",
+    "choices_ruby": [
+      "が",
+      "か",
+      "よ",
+      "ね"
+    ],
+    "correct_text_ruby": "か"
+  },
+  {
+    "id": 199,
+    "grammar_id": 50,
+    "grammar": "か（疑問・選択「AかBか」）",
+    "reading": "か",
+    "meaning_en": "question marker and choice ('A or B')",
+    "similar": "〜それとも〜、〜と〜、〜や〜、〜かどうか",
+    "sentence_jp": "すみません、そらみの図書館はあしたも開いていますか。",
+    "sentence_furigana": "すみません、そらみのとしょかんはあしたもあいていますか。",
+    "sentence_en": "Excuse me, is Soramino Library open tomorrow as well?",
+    "question": "すみません、そらみの図書館はあしたも開いています（　　　）。",
+    "choices": [
+      "が",
+      "を",
+      "か",
+      "に"
+    ],
+    "answer": 2,
+    "correct_text": "か",
+    "notes": "丁寧体の文末に「か」を付けることで相手に質問する疑問文になります。「が」「を」「に」では文末を疑問文として結ぶことができません。",
+    "question_ruby": "すみません、そらみの<ruby>図書館<rt>としょかん</rt></ruby>はあしたも<ruby>開<rt>あ</rt></ruby>いています（　　　）。",
+    "sentence_jp_ruby": "すみません、そらみの<ruby>図書館<rt>としょかん</rt></ruby>はあしたも<ruby>開<rt>あ</rt></ruby>いていますか。",
+    "choices_ruby": [
+      "が",
+      "を",
+      "か",
+      "に"
+    ],
+    "correct_text_ruby": "か"
+  },
+  {
+    "id": 200,
+    "grammar_id": 50,
+    "grammar": "か（疑問・選択「AかBか」）",
+    "reading": "か",
+    "meaning_en": "question marker and choice ('A or B')",
+    "similar": "〜それとも〜、〜と〜、〜や〜、〜かどうか",
+    "sentence_jp": "次の休みには、京都か金沢のどちらかへ行きたいです。",
+    "sentence_furigana": "つぎのやすみには、きょうとかかなざわのどちらかへいきたいです。",
+    "sentence_en": "On my next vacation, I want to go to either Kyoto or Kanazawa.",
+    "question": "次の休みには、京都（　　　）金沢のどちらかへ行きたいです。",
+    "choices": [
+      "か",
+      "と",
+      "も",
+      "の"
+    ],
+    "answer": 0,
+    "correct_text": "か",
+    "notes": "「どちらか」と組み合わせて「AかBのどちらか」と言う時は必ず「か」を使います。「と」「も」「の」では2つから1つを選ぶ形になりません。",
+    "question_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>休<rt>やす</rt></ruby>みには、<ruby>京都<rt>きょうと</rt></ruby>（　　　）<ruby>金沢<rt>かなざわ</rt></ruby>のどちらかへ<ruby>行<rt>い</rt></ruby>きたいです。",
+    "sentence_jp_ruby": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>休<rt>やす</rt></ruby>みには、<ruby>京都<rt>きょうと</rt></ruby>か<ruby>金沢<rt>かなざわ</rt></ruby>のどちらかへ<ruby>行<rt>い</rt></ruby>きたいです。",
+    "choices_ruby": [
+      "か",
+      "と",
+      "も",
+      "の"
+    ],
+    "correct_text_ruby": "か"
+  },
+  {
+    "id": 201,
+    "grammar_id": 51,
+    "grammar": "や〜など（代表例示の並立）",
+    "reading": "や〜など",
+    "meaning_en": "listing representative examples ('A, B, and so on')",
+    "similar": "〜と〜、〜とか〜とか、〜たり〜たり",
+    "sentence_jp": "ななほカフェでは、ケーキやプリンなどが人気です。",
+    "sentence_furigana": "ななほカフェでは、ケーキやプリンなどがにんきです。",
+    "sentence_en": "At Nanaho Cafe, things like cake and pudding are popular.",
+    "question": "ななほカフェでは、ケーキやプリン（　　　）が人気です。",
+    "choices": [
+      "しか",
+      "など",
+      "まで",
+      "から"
+    ],
+    "answer": 1,
+    "correct_text": "など",
+    "notes": "「〜や〜など」で「ほかにもいろいろな人気メニューがある」と代表例を示します。「しか」は否定文が必要で、「まで」「から」は例示に合いません。",
+    "question_ruby": "ななほカフェでは、ケーキやプリン（　　　）が<ruby>人気<rt>にんき</rt></ruby>です。",
+    "sentence_jp_ruby": "ななほカフェでは、ケーキやプリンなどが<ruby>人気<rt>にんき</rt></ruby>です。",
+    "choices_ruby": [
+      "しか",
+      "など",
+      "まで",
+      "から"
+    ],
+    "correct_text_ruby": "など"
+  },
+  {
+    "id": 202,
+    "grammar_id": 51,
+    "grammar": "や〜など（代表例示の並立）",
+    "reading": "や〜など",
+    "meaning_en": "listing representative examples ('A, B, and so on')",
+    "similar": "〜と〜、〜とか〜とか、〜たり〜たり",
+    "sentence_jp": "日曜日は家で掃除や洗濯などをして過ごします。",
+    "sentence_furigana": "にちようびはいえでそうじやせんたくなどをしてすごします。",
+    "sentence_en": "On Sundays, I spend time at home doing things like cleaning and laundry.",
+    "question": "日曜日は家で掃除や洗濯（　　　）をして過ごします。",
+    "choices": [
+      "など",
+      "と",
+      "か",
+      "や"
+    ],
+    "answer": 0,
+    "correct_text": "など",
+    "notes": "「掃除や洗濯など」と「や」に続けて「など」を置くのが正しい形です。「と」「か」「や」を後ろに置いて「〜をして」とつなぐことはできません。",
+    "question_ruby": "<ruby>日曜日<rt>にちようび</rt></ruby>は<ruby>家<rt>いえ</rt></ruby>で<ruby>掃除<rt>そうじ</rt></ruby>や<ruby>洗濯<rt>せんたく</rt></ruby>（　　　）をして<ruby>過<rt>す</rt></ruby>ごします。",
+    "sentence_jp_ruby": "<ruby>日曜日<rt>にちようび</rt></ruby>は<ruby>家<rt>いえ</rt></ruby>で<ruby>掃除<rt>そうじ</rt></ruby>や<ruby>洗濯<rt>せんたく</rt></ruby>などをして<ruby>過<rt>す</rt></ruby>ごします。",
+    "choices_ruby": [
+      "など",
+      "と",
+      "か",
+      "や"
+    ],
+    "correct_text_ruby": "など"
+  },
+  {
+    "id": 203,
+    "grammar_id": 51,
+    "grammar": "や〜など（代表例示の並立）",
+    "reading": "や〜など",
+    "meaning_en": "listing representative examples ('A, B, and so on')",
+    "similar": "〜と〜、〜とか〜とか、〜たり〜たり",
+    "sentence_jp": "市場でりんごやみかんなどをたくさん買いました。",
+    "sentence_furigana": "しじょうでりんごやみかんなどをたくさんかいました。",
+    "sentence_en": "I bought lots of things like apples and mandarins at the market.",
+    "question": "市場でりんご（　　　）みかんなどをたくさん買いました。",
+    "choices": [
+      "と",
+      "も",
+      "へ",
+      "や"
+    ],
+    "answer": 3,
+    "correct_text": "や",
+    "notes": "後ろに「など」があるので、代表例を並べる助詞「や」とペアにします。全部を挙げる「と」や「も」「へ」は「など」と組み合わせられません。",
+    "question_ruby": "<ruby>市場<rt>しじょう</rt></ruby>でりんご（　　　）みかんなどをたくさん<ruby>買<rt>か</rt></ruby>いました。",
+    "sentence_jp_ruby": "<ruby>市場<rt>しじょう</rt></ruby>でりんごやみかんなどをたくさん<ruby>買<rt>か</rt></ruby>いました。",
+    "choices_ruby": [
+      "と",
+      "も",
+      "へ",
+      "や"
+    ],
+    "correct_text_ruby": "や"
+  },
+  {
+    "id": 204,
+    "grammar_id": 51,
+    "grammar": "や〜など（代表例示の並立）",
+    "reading": "や〜など",
+    "meaning_en": "listing representative examples ('A, B, and so on')",
+    "similar": "〜と〜、〜とか〜とか、〜たり〜たり",
+    "sentence_jp": "机の上にノートやえんぴつなどがあります。",
+    "sentence_furigana": "つくえのうえにノートやえんぴつなどがあります。",
+    "sentence_en": "There are things like notebooks and pencils on the desk.",
+    "question": "机の上にノート（　　　）えんぴつなどがあります。",
+    "choices": [
+      "と",
+      "を",
+      "や",
+      "に"
+    ],
+    "answer": 2,
+    "correct_text": "や",
+    "notes": "「ノートやえんぴつなど」で机の上の物の代表例を挙げています。「と」は「など」と合わず、「を」「に」は名詞同士を並列にできません。",
+    "question_ruby": "<ruby>机<rt>つくえ</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>にノート（　　　）えんぴつなどがあります。",
+    "sentence_jp_ruby": "<ruby>机<rt>つくえ</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>にノートやえんぴつなどがあります。",
+    "choices_ruby": [
+      "と",
+      "を",
+      "や",
+      "に"
+    ],
+    "correct_text_ruby": "や"
+  },
+  {
+    "id": 205,
+    "grammar_id": 52,
+    "grammar": "ね・よ・よね（終助詞：確認・強調・共有）",
+    "reading": "ね・よ・よね",
+    "meaning_en": "sentence-ending particles for confirmation, emphasis, and shared agreement",
+    "similar": "〜か、〜かな、〜でしょう",
+    "sentence_jp": "A：そらみの図書館は今日開いていますか。 B：いいえ、月曜日は休みですよ。",
+    "sentence_furigana": "A：そらみのとしょかんはきょうあいていますか。 B：いいえ、げつようびはやすみですよ。",
+    "sentence_en": "A: Is Soramino Library open today? B: No, it is closed on Mondays.",
+    "question": "A：そらみの図書館は今日開いていますか。 B：いいえ、月曜日は休みです（　　　）。",
+    "choices": [
+      "よ",
+      "ね",
+      "か",
+      "よね"
+    ],
+    "answer": 0,
+    "correct_text": "よ",
+    "notes": "相手が知らなくて質問した内容に対して新しい情報を教える時は「よ」を使います。「ね」「よね」は相手も知っている前提になるため不自然で、「か」は疑問になってしまいます。",
+    "question_ruby": "A：そらみの<ruby>図書館<rt>としょかん</rt></ruby>は<ruby>今日<rt>きょう</rt></ruby><ruby>開<rt>あ</rt></ruby>いていますか。 B：いいえ、<ruby>月曜日<rt>げつようび</rt></ruby>は<ruby>休<rt>やす</rt></ruby>みです（　　　）。",
+    "sentence_jp_ruby": "A：そらみの<ruby>図書館<rt>としょかん</rt></ruby>は<ruby>今日<rt>きょう</rt></ruby><ruby>開<rt>あ</rt></ruby>いていますか。 B：いいえ、<ruby>月曜日<rt>げつようび</rt></ruby>は<ruby>休<rt>やす</rt></ruby>みですよ。",
+    "choices_ruby": [
+      "よ",
+      "ね",
+      "か",
+      "よね"
+    ],
+    "correct_text_ruby": "よ"
+  },
+  {
+    "id": 206,
+    "grammar_id": 52,
+    "grammar": "ね・よ・よね（終助詞：確認・強調・共有）",
+    "reading": "ね・よ・よね",
+    "meaning_en": "sentence-ending particles for confirmation, emphasis, and shared agreement",
+    "similar": "〜か、〜かな、〜でしょう",
+    "sentence_jp": "A：このケーキ、おいしいですね。 B：ええ、本当においしいですね。",
+    "sentence_furigana": "A：このケーキ、おいしいですね。 B：ええ、ほんとうにおいしいですね。",
+    "sentence_en": "A: This cake is delicious, isn't it? B: Yes, it really is delicious.",
+    "question": "A：このケーキ、おいしいですね。 B：ええ、本当においしいです（　　　）。",
+    "choices": [
+      "よ",
+      "か",
+      "が",
+      "ね"
+    ],
+    "answer": 3,
+    "correct_text": "ね",
+    "notes": "一緒に食べて同じ感想を共有・共感する場面では「ね」を使います。相手もおいしいと言った直後に新情報の「よ」や疑問の「か」を付けるのは不適切です。",
+    "question_ruby": "A：このケーキ、おいしいですね。 B：ええ、<ruby>本当<rt>ほんとう</rt></ruby>においしいです（　　　）。",
+    "sentence_jp_ruby": "A：このケーキ、おいしいですね。 B：ええ、<ruby>本当<rt>ほんとう</rt></ruby>においしいですね。",
+    "choices_ruby": [
+      "よ",
+      "か",
+      "が",
+      "ね"
+    ],
+    "correct_text_ruby": "ね"
+  },
+  {
+    "id": 207,
+    "grammar_id": 52,
+    "grammar": "ね・よ・よね（終助詞：確認・強調・共有）",
+    "reading": "ね・よ・よね",
+    "meaning_en": "sentence-ending particles for confirmation, emphasis, and shared agreement",
+    "similar": "〜か、〜かな、〜でしょう",
+    "sentence_jp": "鈴木さん、甘いものがお好きでしたよね。おみやげにプリンを買ってきました。",
+    "sentence_furigana": "すずきさん、あまいものがおすきでしたよね。おみやげにプリンをかってきました。",
+    "sentence_en": "Suzuki-san, you like sweets, right? I bought some pudding as a souvenir.",
+    "question": "鈴木さん、甘いものがお好きでした（　　　）。おみやげにプリンを買ってきました。",
+    "choices": [
+      "よ",
+      "よね",
+      "を",
+      "に"
+    ],
+    "answer": 1,
+    "correct_text": "よね",
+    "notes": "自分の記憶や認識が合っているか相手に確認する時は「よね」を使います。相手の好みを相手に教える「よ」は不自然で、「を」「に」は文末に使えません。",
+    "question_ruby": "<ruby>鈴木<rt>すずき</rt></ruby>さん、<ruby>甘<rt>あま</rt></ruby>いものがお<ruby>好<rt>す</rt></ruby>きでした（　　　）。おみやげにプリンを<ruby>買<rt>か</rt></ruby>ってきました。",
+    "sentence_jp_ruby": "<ruby>鈴木<rt>すずき</rt></ruby>さん、<ruby>甘<rt>あま</rt></ruby>いものがお<ruby>好<rt>す</rt></ruby>きでしたよね。おみやげにプリンを<ruby>買<rt>か</rt></ruby>ってきました。",
+    "choices_ruby": [
+      "よ",
+      "よね",
+      "を",
+      "に"
+    ],
+    "correct_text_ruby": "よね"
+  },
+  {
+    "id": 208,
+    "grammar_id": 52,
+    "grammar": "ね・よ・よね（終助詞：確認・強調・共有）",
+    "reading": "ね・よ・よね",
+    "meaning_en": "sentence-ending particles for confirmation, emphasis, and shared agreement",
+    "similar": "〜か、〜かな、〜でしょう",
+    "sentence_jp": "あ、高橋さん、テーブルの上に傘を忘れていますよ。",
+    "sentence_furigana": "あ、たかはしさん、テーブルのうえにかさをわすれていますよ。",
+    "sentence_en": "Oh, Takahashi-san, you're leaving your umbrella on the table!",
+    "question": "あ、高橋さん、テーブルの上に傘を忘れています（　　　）。",
+    "choices": [
+      "ね",
+      "よね",
+      "よ",
+      "か"
+    ],
+    "answer": 2,
+    "correct_text": "よ",
+    "notes": "相手がまだ気づいていないことを親切に知らせる場面なので「よ」が正解です。「ね」「よね」では相手も知っている前提になってしまい、「か」は不自然な質問になります。",
+    "question_ruby": "あ、<ruby>高橋<rt>たかはし</rt></ruby>さん、テーブルの<ruby>上<rt>うえ</rt></ruby>に<ruby>傘<rt>かさ</rt></ruby>を<ruby>忘<rt>わす</rt></ruby>れています（　　　）。",
+    "sentence_jp_ruby": "あ、<ruby>高橋<rt>たかはし</rt></ruby>さん、テーブルの<ruby>上<rt>うえ</rt></ruby>に<ruby>傘<rt>かさ</rt></ruby>を<ruby>忘<rt>わす</rt></ruby>れていますよ。",
+    "choices_ruby": [
+      "ね",
+      "よね",
+      "よ",
+      "か"
+    ],
+    "correct_text_ruby": "よ"
+  },
+  {
+    "id": 209,
+    "grammar_id": 53,
+    "grammar": "けど／けれど（も）（逆接・前置き）",
+    "reading": "けど／けれども",
+    "meaning_en": "but; however; soft lead-in / background introduction",
+    "similar": "〜が、でも、しかし、〜のに",
+    "sentence_jp": "もしもし、ことほ商社の田中と申しますけれども、佐藤さんはいらっしゃいますか。",
+    "sentence_furigana": "もしもし、ことほしょうしゃのたなかともうしますけれども、さとうさんはいらっしゃいますか。",
+    "sentence_en": "Hello, this is Tanaka from Kotoho Trading; is Sato-san available?",
+    "question": "もしもし、ことほ商社の田中と申します（　　　）、佐藤さんはいらっしゃいますか。",
+    "choices": [
+      "から",
+      "ので",
+      "けれども",
+      "て"
+    ],
+    "answer": 2,
+    "correct_text": "けれども",
+    "notes": "電話で名乗ってから本題へ入る時の柔らかい前置きには「けれども（またはが）」を使います。「から」「ので」は理由になり不自然で、「ますて」は非文法です。",
+    "question_ruby": "もしもし、ことほ<ruby>商社<rt>しょうしゃ</rt></ruby>の<ruby>田中<rt>たなか</rt></ruby>と<ruby>申<rt>もう</rt></ruby>します（　　　）、<ruby>佐藤<rt>さとう</rt></ruby>さんはいらっしゃいますか。",
+    "sentence_jp_ruby": "もしもし、ことほ<ruby>商社<rt>しょうしゃ</rt></ruby>の<ruby>田中<rt>たなか</rt></ruby>と<ruby>申<rt>もう</rt></ruby>しますけれども、<ruby>佐藤<rt>さとう</rt></ruby>さんはいらっしゃいますか。",
+    "choices_ruby": [
+      "から",
+      "ので",
+      "けれども",
+      "て"
+    ],
+    "correct_text_ruby": "けれども"
+  },
+  {
+    "id": 210,
+    "grammar_id": 53,
+    "grammar": "けど／けれど（も）（逆接・前置き）",
+    "reading": "けど／けれども",
+    "meaning_en": "but; however; soft lead-in / background introduction",
+    "similar": "〜が、でも、しかし、〜のに",
+    "sentence_jp": "きのう小林さんに電話しましたけれど、出ませんでした。",
+    "sentence_furigana": "きのうこばやしさんにでんわしましたけれど、でませんでした。",
+    "sentence_en": "I called Kobayashi-san yesterday, but there was no answer.",
+    "question": "きのう小林さんに電話しました（　　　）、出ませんでした。",
+    "choices": [
+      "から",
+      "けれど",
+      "ので",
+      "そして"
+    ],
+    "answer": 1,
+    "correct_text": "けれど",
+    "notes": "「電話した」のに「出なかった」という逆接なので「けれど」が正解です。「から」「ので」は理由になり意味が通らず、「そして」は文中で直接つなげません。",
+    "question_ruby": "きのう<ruby>小林<rt>こばやし</rt></ruby>さんに<ruby>電話<rt>でんわ</rt></ruby>しました（　　　）、<ruby>出<rt>で</rt></ruby>ませんでした。",
+    "sentence_jp_ruby": "きのう<ruby>小林<rt>こばやし</rt></ruby>さんに<ruby>電話<rt>でんわ</rt></ruby>しましたけれど、<ruby>出<rt>で</rt></ruby>ませんでした。",
+    "choices_ruby": [
+      "から",
+      "けれど",
+      "ので",
+      "そして"
+    ],
+    "correct_text_ruby": "けれど"
+  },
+  {
+    "id": 211,
+    "grammar_id": 53,
+    "grammar": "けど／けれど（も）（逆接・前置き）",
+    "reading": "けど／けれども",
+    "meaning_en": "but; however; soft lead-in / background introduction",
+    "similar": "〜が、でも、しかし、〜のに",
+    "sentence_jp": "このかばんはデザインがとてもいいですけど、ちょっと重いです。",
+    "sentence_furigana": "このかばんはデザインがとてもいいですけど、ちょっとおもいです。",
+    "sentence_en": "This bag has a very nice design, but it is a bit heavy.",
+    "question": "このかばんはデザインがとてもいいです（　　　）、ちょっと重いです。",
+    "choices": [
+      "けど",
+      "から",
+      "ので",
+      "て"
+    ],
+    "answer": 0,
+    "correct_text": "けど",
+    "notes": "良い点（デザインがいい）と気になる点（重い）を対比してつなぐ逆接なので「けど」が正解です。「から」「ので」は因果関係になってしまい、「ですて」は誤用です。",
+    "question_ruby": "このかばんはデザインがとてもいいです（　　　）、ちょっと<ruby>重<rt>おも</rt></ruby>いです。",
+    "sentence_jp_ruby": "このかばんはデザインがとてもいいですけど、ちょっと<ruby>重<rt>おも</rt></ruby>いです。",
+    "choices_ruby": [
+      "けど",
+      "から",
+      "ので",
+      "て"
+    ],
+    "correct_text_ruby": "けど"
+  },
+  {
+    "id": 212,
+    "grammar_id": 53,
+    "grammar": "けど／けれど（も）（逆接・前置き）",
+    "reading": "けど／けれども",
+    "meaning_en": "but; however; soft lead-in / background introduction",
+    "similar": "〜が、でも、しかし、〜のに",
+    "sentence_jp": "はるみの公園は日曜日はにぎやかだけど、平日はとても静かです。",
+    "sentence_furigana": "はるみのこうえんはにちようびはにぎやかだけど、へいじつはとてもしずかです。",
+    "sentence_en": "Harumino Park is lively on Sundays, but on weekdays it is very quiet.",
+    "question": "はるみの公園は日曜日はにぎやか（　　　）、平日はとても静かです。",
+    "choices": [
+      "なけど",
+      "くけど",
+      "いけど",
+      "だけど"
+    ],
+    "answer": 3,
+    "correct_text": "だけど",
+    "notes": "な形容詞「にぎやか」の普通体に「けど」を付ける時は、必ず「だ」を挟んで「にぎやかだけど」にします。「なけど」「くけど」「いけど」はすべて誤用です。",
+    "question_ruby": "はるみの<ruby>公園<rt>こうえん</rt></ruby>は<ruby>日曜日<rt>にちようび</rt></ruby>はにぎやか（　　　）、<ruby>平日<rt>へいじつ</rt></ruby>はとても<ruby>静<rt>しず</rt></ruby>かです。",
+    "sentence_jp_ruby": "はるみの<ruby>公園<rt>こうえん</rt></ruby>は<ruby>日曜日<rt>にちようび</rt></ruby>はにぎやかだけど、<ruby>平日<rt>へいじつ</rt></ruby>はとても<ruby>静<rt>しず</rt></ruby>かです。",
+    "choices_ruby": [
+      "なけど",
+      "くけど",
+      "いけど",
+      "だけど"
+    ],
+    "correct_text_ruby": "だけど"
+  },
+  {
+    "id": 213,
+    "grammar_id": 54,
+    "grammar": "でも／しかし（文頭の逆接接続詞）",
+    "reading": "でも／しかし",
+    "meaning_en": "but / however (sentence-initial contrastive conjunctions)",
+    "similar": "〜けど、〜が、ところが、それでも",
+    "sentence_jp": "ことほ公園の桜はとても有名です。しかし、今年は寒い日が続いたので、まだ咲いていません。",
+    "sentence_furigana": "ことほこうえんのさくらはとてもゆうめいです。しかし、ことしはさむいひがつづいたので、まださいていません。",
+    "sentence_en": "The cherry blossoms at Kotoho Park are very famous. However, because cold days continued this year, they have not bloomed yet.",
+    "question": "ことほ公園の桜はとても有名です。（　　　）、今年は寒い日が続いたので、まだ咲いていません。",
+    "choices": [
+      "そして",
+      "それから",
+      "それで",
+      "しかし"
+    ],
+    "answer": 3,
+    "correct_text": "しかし",
+    "notes": "有名な桜なのにまだ咲いていないという逆接の内容なので「しかし」が正解です。「そして」「それから」は追加・順序、「それで」は結果を表すため合いません。",
+    "question_ruby": "ことほ<ruby>公園<rt>こうえん</rt></ruby>の<ruby>桜<rt>さくら</rt></ruby>はとても<ruby>有名<rt>ゆうめい</rt></ruby>です。（　　　）、<ruby>今年<rt>ことし</rt></ruby>は<ruby>寒<rt>さむ</rt></ruby>い<ruby>日<rt>ひ</rt></ruby>が<ruby>続<rt>つづ</rt></ruby>いたので、まだ<ruby>咲<rt>さ</rt></ruby>いていません。",
+    "sentence_jp_ruby": "ことほ<ruby>公園<rt>こうえん</rt></ruby>の<ruby>桜<rt>さくら</rt></ruby>はとても<ruby>有名<rt>ゆうめい</rt></ruby>です。しかし、<ruby>今年<rt>ことし</rt></ruby>は<ruby>寒<rt>さむ</rt></ruby>い<ruby>日<rt>ひ</rt></ruby>が<ruby>続<rt>つづ</rt></ruby>いたので、まだ<ruby>咲<rt>さ</rt></ruby>いていません。",
+    "choices_ruby": [
+      "そして",
+      "それから",
+      "それで",
+      "しかし"
+    ],
+    "correct_text_ruby": "しかし"
+  },
+  {
+    "id": 214,
+    "grammar_id": 54,
+    "grammar": "でも／しかし（文頭の逆接接続詞）",
+    "reading": "でも／しかし",
+    "meaning_en": "but / however (sentence-initial contrastive conjunctions)",
+    "similar": "〜けど、〜が、ところが、それでも",
+    "sentence_jp": "A：きのうのハイキングは大変でしたね。 B：ええ。でも、山の上のけしきがとてもきれいでしたよ。",
+    "sentence_furigana": "A：きのうのハイキングはたいへんでしたね。 B：ええ。でも、やまのうえのけしきがとてもきれいでしたよ。",
+    "sentence_en": "A: Yesterday's hike was tough, wasn't it? B: Yes. But the view from the top of the mountain was very beautiful.",
+    "question": "A：きのうのハイキングは大変でしたね。 B：ええ。（　　　）、山の上のけしきがとてもきれいでしたよ。",
+    "choices": [
+      "だから",
+      "それから",
+      "でも",
+      "そして"
+    ],
+    "answer": 2,
+    "correct_text": "でも",
+    "notes": "「大変だった」という内容を受けつつ「けしきがきれいだった」と逆の良い点を述べる会話なので「でも」が正解です。「だから」「それから」「そして」は逆接になりません。",
+    "question_ruby": "A：きのうのハイキングは<ruby>大変<rt>たいへん</rt></ruby>でしたね。 B：ええ。（　　　）、<ruby>山の上<rt>やまのうえ</rt></ruby>のけしきがとてもきれいでしたよ。",
+    "sentence_jp_ruby": "A：きのうのハイキングは<ruby>大変<rt>たいへん</rt></ruby>でしたね。 B：ええ。でも、<ruby>山の上<rt>やまのうえ</rt></ruby>のけしきがとてもきれいでしたよ。",
+    "choices_ruby": [
+      "だから",
+      "それから",
+      "でも",
+      "そして"
+    ],
+    "correct_text_ruby": "でも"
+  },
+  {
+    "id": 215,
+    "grammar_id": 54,
+    "grammar": "でも／しかし（文頭の逆接接続詞）",
+    "reading": "でも／しかし",
+    "meaning_en": "but / however (sentence-initial contrastive conjunctions)",
+    "similar": "〜けど、〜が、ところが、それでも",
+    "sentence_jp": "ふだんは甘いものを食べすぎないようにしています。でも、誕生日の日だけはケーキを食べます。",
+    "sentence_furigana": "ふだんはあまいものをたべすぎないようにしています。でも、たんじょうびのひだけはケーキをたべます。",
+    "sentence_en": "Normally I try not to eat too many sweets. However, only on my birthday do I eat cake.",
+    "question": "ふだんは甘いものを食べすぎないようにしています。（　　　）、誕生日の日だけはケーキを食べます。",
+    "choices": [
+      "だから",
+      "でも",
+      "それで",
+      "それから"
+    ],
+    "answer": 1,
+    "correct_text": "でも",
+    "notes": "ふだんは控えているのに誕生日だけは例外として食べるという対比なので、逆接の「でも」が正解です。「だから」「それで」は結果、「それから」は順序なので不適切です。",
+    "question_ruby": "ふだんは<ruby>甘<rt>あま</rt></ruby>いものを<ruby>食<rt>た</rt></ruby>べすぎないようにしています。（　　　）、<ruby>誕生<rt>たんじょう</rt></ruby><ruby>日<rt>び</rt></ruby>の<ruby>日<rt>ひ</rt></ruby>だけはケーキを<ruby>食<rt>た</rt></ruby>べます。",
+    "sentence_jp_ruby": "ふだんは<ruby>甘<rt>あま</rt></ruby>いものを<ruby>食<rt>た</rt></ruby>べすぎないようにしています。でも、<ruby>誕生<rt>たんじょう</rt></ruby><ruby>日<rt>び</rt></ruby>の<ruby>日<rt>ひ</rt></ruby>だけはケーキを<ruby>食<rt>た</rt></ruby>べます。",
+    "choices_ruby": [
+      "だから",
+      "でも",
+      "それで",
+      "それから"
+    ],
+    "correct_text_ruby": "でも"
+  },
+  {
+    "id": 216,
+    "grammar_id": 54,
+    "grammar": "でも／しかし（文頭の逆接接続詞）",
+    "reading": "でも／しかし",
+    "meaning_en": "but / however (sentence-initial contrastive conjunctions)",
+    "similar": "〜けど、〜が、ところが、それでも",
+    "sentence_jp": "今朝の天気予報は晴れでした。しかし、午後から急に雨が降ってきました。",
+    "sentence_furigana": "けさのてんきよほうははれでした。しかし、ごごからきゅうにあめがふってきました。",
+    "sentence_en": "This morning's weather forecast was sunny. However, it suddenly started raining in the afternoon.",
+    "question": "今朝の天気予報は晴れでした。（　　　）、午後から急に雨が降ってきました。",
+    "choices": [
+      "しかし",
+      "だから",
+      "そして",
+      "それから"
+    ],
+    "answer": 0,
+    "correct_text": "しかし",
+    "notes": "晴れの予報に反して急に雨が降ってきたという逆接の展開なので「しかし」が正解です。「だから」は理由の結果、「そして」「それから」は順接の追加なので合いません。",
+    "question_ruby": "<ruby>今朝<rt>けさ</rt></ruby>の<ruby>天気<rt>てんき</rt></ruby><ruby>予報<rt>よほう</rt></ruby>は<ruby>晴<rt>は</rt></ruby>れでした。（　　　）、<ruby>午後<rt>ごご</rt></ruby>から<ruby>急<rt>きゅう</rt></ruby>に<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>ってきました。",
+    "sentence_jp_ruby": "<ruby>今朝<rt>けさ</rt></ruby>の<ruby>天気<rt>てんき</rt></ruby><ruby>予報<rt>よほう</rt></ruby>は<ruby>晴<rt>は</rt></ruby>れでした。しかし、<ruby>午後<rt>ごご</rt></ruby>から<ruby>急<rt>きゅう</rt></ruby>に<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>ってきました。",
+    "choices_ruby": [
+      "しかし",
+      "だから",
+      "そして",
+      "それから"
+    ],
+    "correct_text_ruby": "しかし"
+  },
+  {
+    "id": 217,
+    "grammar_id": 55,
+    "grammar": "それから／そして（順接・追加の接続詞）",
+    "reading": "それから／そして",
+    "meaning_en": "and then; after that; and also",
+    "similar": "〜てから、また、それに、あと",
+    "sentence_jp": "毎朝七時に起きて、朝ごはんを食べます。それから、八時の電車で会社へ行きます。",
+    "sentence_furigana": "まいあさななじにおきて、あさごはんをたべます。それから、はちじのでんしゃでかいしゃへいきます。",
+    "sentence_en": "Every morning I wake up at seven and eat breakfast. After that, I go to work on the eight o'clock train.",
+    "question": "毎朝七時に起きて、朝ごはんを食べます。（　　　）、八時の電車で会社へ行きます。",
+    "choices": [
+      "でも",
+      "それから",
+      "しかし",
+      "けれども"
+    ],
+    "answer": 1,
+    "correct_text": "それから",
+    "notes": "朝ごはんを食べたあとに行う次の行動を時間の順番でつないでいるので「それから」が正解です。「でも」「しかし」「けれども」はすべて逆接のため誤りです。",
+    "question_ruby": "<ruby>毎朝<rt>まいあさ</rt></ruby><ruby>七<rt>なな</rt></ruby><ruby>時<rt>じ</rt></ruby>に<ruby>起<rt>お</rt></ruby>きて、<ruby>朝<rt>あさ</rt></ruby>ごはんを<ruby>食<rt>た</rt></ruby>べます。（　　　）、<ruby>八<rt>はち</rt></ruby><ruby>時<rt>じ</rt></ruby>の<ruby>電車<rt>でんしゃ</rt></ruby>で<ruby>会社<rt>かいしゃ</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きます。",
+    "sentence_jp_ruby": "<ruby>毎朝<rt>まいあさ</rt></ruby><ruby>七<rt>なな</rt></ruby><ruby>時<rt>じ</rt></ruby>に<ruby>起<rt>お</rt></ruby>きて、<ruby>朝<rt>あさ</rt></ruby>ごはんを<ruby>食<rt>た</rt></ruby>べます。それから、<ruby>八<rt>はち</rt></ruby><ruby>時<rt>じ</rt></ruby>の<ruby>電車<rt>でんしゃ</rt></ruby>で<ruby>会社<rt>かいしゃ</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きます。",
+    "choices_ruby": [
+      "でも",
+      "それから",
+      "しかし",
+      "けれども"
+    ],
+    "correct_text_ruby": "それから"
+  },
+  {
+    "id": 218,
+    "grammar_id": 55,
+    "grammar": "それから／そして（順接・追加の接続詞）",
+    "reading": "それから／そして",
+    "meaning_en": "and then; after that; and also",
+    "similar": "〜てから、また、それに、あと",
+    "sentence_jp": "吉田さんは春にはるみの大学を卒業しました。そして、今年からことほ商社で働いています。",
+    "sentence_furigana": "よしださんははるにはるみのだいがくをそつぎょうしました。そして、ことしからことほしょうしゃではたらいています。",
+    "sentence_en": "Yoshida-san graduated from Harumino University in the spring. And since this year, he has been working at Kotoho Trading.",
+    "question": "吉田さんは春にはるみの大学を卒業しました。（　　　）、今年からことほ商社で働いています。",
+    "choices": [
+      "でも",
+      "しかし",
+      "そして",
+      "けれども"
+    ],
+    "answer": 2,
+    "correct_text": "そして",
+    "notes": "大学卒業から就職へという自然な流れ・展開をつなぐので「そして」が正解です。「でも」「しかし」「けれども」は反対の内容を表す逆接なので合いません。",
+    "question_ruby": "<ruby>吉田<rt>よしだ</rt></ruby>さんは<ruby>春<rt>はる</rt></ruby>にはるみの<ruby>大学<rt>だいがく</rt></ruby>を<ruby>卒業<rt>そつぎょう</rt></ruby>しました。（　　　）、<ruby>今年<rt>ことし</rt></ruby>からことほ<ruby>商社<rt>しょうしゃ</rt></ruby>で<ruby>働<rt>はたら</rt></ruby>いています。",
+    "sentence_jp_ruby": "<ruby>吉田<rt>よしだ</rt></ruby>さんは<ruby>春<rt>はる</rt></ruby>にはるみの<ruby>大学<rt>だいがく</rt></ruby>を<ruby>卒業<rt>そつぎょう</rt></ruby>しました。そして、<ruby>今年<rt>ことし</rt></ruby>からことほ<ruby>商社<rt>しょうしゃ</rt></ruby>で<ruby>働<rt>はたら</rt></ruby>いています。",
+    "choices_ruby": [
+      "でも",
+      "しかし",
+      "そして",
+      "けれども"
+    ],
+    "correct_text_ruby": "そして"
+  },
+  {
+    "id": 219,
+    "grammar_id": 55,
+    "grammar": "それから／そして（順接・追加の接続詞）",
+    "reading": "それから／そして",
+    "meaning_en": "and then; after that; and also",
+    "similar": "〜てから、また、それに、あと",
+    "sentence_jp": "田中さんは英語がとても上手です。そして、フランス語も少し話せます。",
+    "sentence_furigana": "たなかさんはえいごがとてもじょうずです。そして、ふらんすごもすこしはなせます。",
+    "sentence_en": "Tanaka-san is very good at English. And she can also speak a little French.",
+    "question": "田中さんは英語がとても上手です。（　　　）、フランス語も少し話せます。",
+    "choices": [
+      "でも",
+      "しかし",
+      "だから",
+      "そして"
+    ],
+    "answer": 3,
+    "correct_text": "そして",
+    "notes": "同じ人物（田中さん）の2つ目の特技を追加して述べる文脈なので「そして」が正解です。「でも」「しかし」は逆接、「だから」は因果関係になるため不適切です。",
+    "question_ruby": "<ruby>田中<rt>たなか</rt></ruby>さんは<ruby>英語<rt>えいご</rt></ruby>がとても<ruby>上手<rt>じょうず</rt></ruby>です。（　　　）、フランス<ruby>語<rt>ご</rt></ruby>も<ruby>少<rt>すこ</rt></ruby>し<ruby>話<rt>はな</rt></ruby>せます。",
+    "sentence_jp_ruby": "<ruby>田中<rt>たなか</rt></ruby>さんは<ruby>英語<rt>えいご</rt></ruby>がとても<ruby>上手<rt>じょうず</rt></ruby>です。そして、フランス<ruby>語<rt>ご</rt></ruby>も<ruby>少<rt>すこ</rt></ruby>し<ruby>話<rt>はな</rt></ruby>せます。",
+    "choices_ruby": [
+      "でも",
+      "しかし",
+      "だから",
+      "そして"
+    ],
+    "correct_text_ruby": "そして"
+  },
+  {
+    "id": 220,
+    "grammar_id": 55,
+    "grammar": "それから／そして（順接・追加の接続詞）",
+    "reading": "それから／そして",
+    "meaning_en": "and then; after that; and also",
+    "similar": "〜てから、また、それに、あと",
+    "sentence_jp": "すみません、ホットコーヒーを二つください。それから、チーズケーキも一つお願いします。",
+    "sentence_furigana": "すみません、ホットコーヒーをふたつください。それから、チーズケーキもひとつおねがいします。",
+    "sentence_en": "Excuse me, two hot coffees, please. And also, one cheesecake, please.",
+    "question": "すみません、ホットコーヒーを二つください。（　　　）、チーズケーキも一つお願いします。",
+    "choices": [
+      "それから",
+      "でも",
+      "しかし",
+      "だから"
+    ],
+    "answer": 0,
+    "correct_text": "それから",
+    "notes": "カフェで注文に別の品物を付け加える時は「それから」が最も自然です。「でも」「しかし」は逆接、「だから」は理由の結果を表すためこの場面に合いません。",
+    "question_ruby": "すみません、ホットコーヒーを<ruby>二<rt>ふた</rt></ruby>つください。（　　　）、チーズケーキも<ruby>一<rt>ひと</rt></ruby>つお<ruby>願<rt>ねが</rt></ruby>いします。",
+    "sentence_jp_ruby": "すみません、ホットコーヒーを<ruby>二<rt>ふた</rt></ruby>つください。それから、チーズケーキも<ruby>一<rt>ひと</rt></ruby>つお<ruby>願<rt>ねが</rt></ruby>いします。",
+    "choices_ruby": [
+      "それから",
+      "でも",
+      "しかし",
+      "だから"
+    ],
+    "correct_text_ruby": "それから"
+  },
+  {
+    "id": 221,
+    "grammar_id": 56,
+    "grammar": "ので（丁寧・客観的な理由）",
+    "reading": "ので",
+    "meaning_en": "because; since (soft, objective reason)",
+    "similar": "〜から、〜ため、〜て（理由）",
+    "sentence_jp": "すみません、ちょっと用事があるので、今日は先に失礼します。",
+    "sentence_furigana": "すみません、ちょっとようじがあるので、きょうはさきにしつれいします。",
+    "sentence_en": "Excuse me, since I have a quick errand, I will leave ahead of you today.",
+    "question": "すみません、ちょっと用事がある（　　　）、今日は先に失礼します。",
+    "choices": [
+      "ので",
+      "なので",
+      "だので",
+      "のに"
+    ],
+    "answer": 0,
+    "correct_text": "ので",
+    "notes": "動詞の普通形「ある」にはそのまま「ので」を付けて「あるので」にします。「なので」「だので」は動詞に付かず、「のに」は逆接になるため誤りです。",
+    "question_ruby": "すみません、ちょっと<ruby>用事<rt>ようじ</rt></ruby>がある（　　　）、<ruby>今日<rt>きょう</rt></ruby>は<ruby>先<rt>さき</rt></ruby>に<ruby>失礼<rt>しつれい</rt></ruby>します。",
+    "sentence_jp_ruby": "すみません、ちょっと<ruby>用事<rt>ようじ</rt></ruby>があるので、<ruby>今日<rt>きょう</rt></ruby>は<ruby>先<rt>さき</rt></ruby>に<ruby>失礼<rt>しつれい</rt></ruby>します。",
+    "choices_ruby": [
+      "ので",
+      "なので",
+      "だので",
+      "のに"
+    ],
+    "correct_text_ruby": "ので"
+  },
+  {
+    "id": 222,
+    "grammar_id": 56,
+    "grammar": "ので（丁寧・客観的な理由）",
+    "reading": "ので",
+    "meaning_en": "because; since (soft, objective reason)",
+    "similar": "〜から、〜ため、〜て（理由）",
+    "sentence_jp": "そらみの図書館はとても静かなので、勉強しやすいです。",
+    "sentence_furigana": "そらみのとしょかんはとてもしずかなので、べんきょうしやすいです。",
+    "sentence_en": "Because Soramino Library is very quiet, it is easy to study there.",
+    "question": "そらみの図書館はとても静か（　　　）、勉強しやすいです。",
+    "choices": [
+      "ので",
+      "なので",
+      "だので",
+      "くので"
+    ],
+    "answer": 1,
+    "correct_text": "なので",
+    "notes": "な形容詞「静か」が「ので」に接続する時は必ず「な」を挟んで「静かなので」にします。「静かので」「静かだので」「静かくので」はすべて文法的に誤りです。",
+    "question_ruby": "そらみの<ruby>図書館<rt>としょかん</rt></ruby>はとても<ruby>静<rt>しず</rt></ruby>か（　　　）、<ruby>勉強<rt>べんきょう</rt></ruby>しやすいです。",
+    "sentence_jp_ruby": "そらみの<ruby>図書館<rt>としょかん</rt></ruby>はとても<ruby>静<rt>しず</rt></ruby>かなので、<ruby>勉強<rt>べんきょう</rt></ruby>しやすいです。",
+    "choices_ruby": [
+      "ので",
+      "なので",
+      "だので",
+      "くので"
+    ],
+    "correct_text_ruby": "なので"
+  },
+  {
+    "id": 223,
+    "grammar_id": 56,
+    "grammar": "ので（丁寧・客観的な理由）",
+    "reading": "ので",
+    "meaning_en": "because; since (soft, objective reason)",
+    "similar": "〜から、〜ため、〜て（理由）",
+    "sentence_jp": "外は風が冷たいので、あたたかいコートを着てください。",
+    "sentence_furigana": "そとはかぜがつめたいので、あたたかいコートをきてください。",
+    "sentence_en": "Because the wind is cold outside, please wear a warm coat.",
+    "question": "外は風が冷たい（　　　）、あたたかいコートを着てください。",
+    "choices": [
+      "なので",
+      "だので",
+      "のに",
+      "ので"
+    ],
+    "answer": 3,
+    "correct_text": "ので",
+    "notes": "い形容詞「冷たい」にはそのまま「ので」を付けて「冷たいので」にします。「なので」「だので」はい形容詞に付かず、「のに」は逆接のため意味が合いません。",
+    "question_ruby": "<ruby>外<rt>そと</rt></ruby>は<ruby>風<rt>かぜ</rt></ruby>が<ruby>冷<rt>つめ</rt></ruby>たい（　　　）、あたたかいコートを<ruby>着<rt>き</rt></ruby>てください。",
+    "sentence_jp_ruby": "<ruby>外<rt>そと</rt></ruby>は<ruby>風<rt>かぜ</rt></ruby>が<ruby>冷<rt>つめ</rt></ruby>たいので、あたたかいコートを<ruby>着<rt>き</rt></ruby>てください。",
+    "choices_ruby": [
+      "なので",
+      "だので",
+      "のに",
+      "ので"
+    ],
+    "correct_text_ruby": "ので"
+  },
+  {
+    "id": 224,
+    "grammar_id": 56,
+    "grammar": "ので（丁寧・客観的な理由）",
+    "reading": "ので",
+    "meaning_en": "because; since (soft, objective reason)",
+    "similar": "〜から、〜ため、〜て（理由）",
+    "sentence_jp": "あしたは日曜日なので、ことほ銀行は休みです。",
+    "sentence_furigana": "あしたはにちようびなので、ことほぎんこうはやすみです。",
+    "sentence_en": "Since tomorrow is Sunday, Kotoho Bank is closed.",
+    "question": "あしたは日曜日（　　　）、ことほ銀行は休みです。",
+    "choices": [
+      "ので",
+      "だので",
+      "なので",
+      "のので"
+    ],
+    "answer": 2,
+    "correct_text": "なので",
+    "notes": "名詞「日曜日」に「ので」を付ける時は「な」を挟んで「日曜日なので」にするのが決まりです。「日曜日ので」「日曜日だので」「日曜日のので」はすべて誤用です。",
+    "question_ruby": "あしたは<ruby>日曜日<rt>にちようび</rt></ruby>（　　　）、ことほ<ruby>銀行<rt>ぎんこう</rt></ruby>は<ruby>休<rt>やす</rt></ruby>みです。",
+    "sentence_jp_ruby": "あしたは<ruby>日曜日<rt>にちようび</rt></ruby>なので、ことほ<ruby>銀行<rt>ぎんこう</rt></ruby>は<ruby>休<rt>やす</rt></ruby>みです。",
+    "choices_ruby": [
+      "ので",
+      "だので",
+      "なので",
+      "のので"
+    ],
+    "correct_text_ruby": "なので"
+  },
+  {
+    "id": 225,
+    "grammar_id": 57,
+    "grammar": "んです／のです（説明・理由・確認の強調）",
+    "reading": "んです／のです",
+    "meaning_en": "explanatory tone; giving/asking for reason or emphasis",
+    "similar": "〜んですよ、〜んですか、〜んですから、〜から",
+    "sentence_jp": "A：どうしてそのカフェによく行くんですか。 B：コーヒーがおいしくて、静かなんです。",
+    "sentence_furigana": "A：どうしてそのカフェによくいくんですか。 B：コーヒーがおいしくて、しずかなんです。",
+    "sentence_en": "A: Why do you go to that cafe so often? B: Because the coffee is delicious and it is quiet.",
+    "question": "A：どうしてそのカフェによく行くんですか。 B：コーヒーがおいしくて、静か（　　　）。",
+    "choices": [
+      "んです",
+      "だんです",
+      "なんです",
+      "のんです"
+    ],
+    "answer": 2,
+    "correct_text": "なんです",
+    "notes": "な形容詞「静か」に説明の「んです」を付ける時は「な」を挟んで「静かなんです」にします。「静かんです」「静かだんです」「静かのんです」はすべて誤用です。",
+    "question_ruby": "A：どうしてそのカフェによく<ruby>行<rt>い</rt></ruby>くんですか。 B：コーヒーがおいしくて、<ruby>静<rt>しず</rt></ruby>か（　　　）。",
+    "sentence_jp_ruby": "A：どうしてそのカフェによく<ruby>行<rt>い</rt></ruby>くんですか。 B：コーヒーがおいしくて、<ruby>静<rt>しず</rt></ruby>かなんです。",
+    "choices_ruby": [
+      "んです",
+      "だんです",
+      "なんです",
+      "のんです"
+    ],
+    "correct_text_ruby": "なんです"
+  },
+  {
+    "id": 226,
+    "grammar_id": 57,
+    "grammar": "んです／のです（説明・理由・確認の強調）",
+    "reading": "んです／のです",
+    "meaning_en": "explanatory tone; giving/asking for reason or emphasis",
+    "similar": "〜んですよ、〜んですか、〜んですから、〜から",
+    "sentence_jp": "A：あれ、傘を持っていますね。外は雨が降っているんですか。 B：ええ、さっき降り始めましたよ。",
+    "sentence_furigana": "A：あれ、かさをもっていますね。そとはあめがふっているんですか。 B：ええ、さっきおりはじめましたよ。",
+    "sentence_en": "A: Oh, you have an umbrella. Is it raining outside? B: Yes, it started raining a little while ago.",
+    "question": "A：あれ、傘を持っていますね。外は雨が降っている（　　　）。 B：ええ、さっき降り始めましたよ。",
+    "choices": [
+      "なんですか",
+      "だんですか",
+      "んです",
+      "んですか"
+    ],
+    "answer": 3,
+    "correct_text": "んですか",
+    "notes": "傘という目の前の状況を見て確認の質問をする時は、動詞普通形に「んですか」を付けます。「なんですか」「だんですか」は動詞に接続できず、「んです」は質問になりません。",
+    "question_ruby": "A：あれ、<ruby>傘<rt>かさ</rt></ruby>を<ruby>持<rt>も</rt></ruby>っていますね。<ruby>外<rt>そと</rt></ruby>は<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>っている（　　　）。 B：ええ、さっき<ruby>降<rt>お</rt></ruby>り<ruby>始<rt>はじ</rt></ruby>めましたよ。",
+    "sentence_jp_ruby": "A：あれ、<ruby>傘<rt>かさ</rt></ruby>を<ruby>持<rt>も</rt></ruby>っていますね。<ruby>外<rt>そと</rt></ruby>は<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>っているんですか。 B：ええ、さっき<ruby>降<rt>お</rt></ruby>り<ruby>始<rt>はじ</rt></ruby>めましたよ。",
+    "choices_ruby": [
+      "なんですか",
+      "だんですか",
+      "んです",
+      "んですか"
+    ],
+    "correct_text_ruby": "んですか"
+  },
+  {
+    "id": 227,
+    "grammar_id": 57,
+    "grammar": "んです／のです（説明・理由・確認の強調）",
+    "reading": "んです／のです",
+    "meaning_en": "explanatory tone; giving/asking for reason or emphasis",
+    "similar": "〜んですよ、〜んですか、〜んですから、〜から",
+    "sentence_jp": "A：伊藤さん、すこし眠そうですね。どうしたんですか。 B：きのうあまり寝なかったんです。",
+    "sentence_furigana": "A：いとうさん、すこしねむそうですね。どうしたんですか。 B：きのうあまりねなかったんです。",
+    "sentence_en": "A: Ito-san, you look a little sleepy. What happened? B: I didn't sleep much yesterday.",
+    "question": "A：伊藤さん、すこし眠そうですね。どうしたんですか。 B：きのうあまり寝なかった（　　　）。",
+    "choices": [
+      "んです",
+      "なです",
+      "のですか",
+      "んですか"
+    ],
+    "answer": 0,
+    "correct_text": "んです",
+    "notes": "「どうしたんですか」という問いに対して理由を説明する場面なので、動詞普通形＋「んです」で答えます。「のですか」「んですか」は疑問文になり、「なです」は非文法です。",
+    "question_ruby": "A：<ruby>伊藤<rt>いとう</rt></ruby>さん、すこし<ruby>眠<rt>ねむ</rt></ruby>そうですね。どうしたんですか。 B：きのうあまり<ruby>寝<rt>ね</rt></ruby>なかった（　　　）。",
+    "sentence_jp_ruby": "A：<ruby>伊藤<rt>いとう</rt></ruby>さん、すこし<ruby>眠<rt>ねむ</rt></ruby>そうですね。どうしたんですか。 B：きのうあまり<ruby>寝<rt>ね</rt></ruby>なかったんです。",
+    "choices_ruby": [
+      "んです",
+      "なです",
+      "のですか",
+      "んですか"
+    ],
+    "correct_text_ruby": "んです"
+  },
+  {
+    "id": 228,
+    "grammar_id": 57,
+    "grammar": "んです／のです（説明・理由・確認の強調）",
+    "reading": "んです／のです",
+    "meaning_en": "explanatory tone; giving/asking for reason or emphasis",
+    "similar": "〜んですよ、〜んですか、〜んですから、〜から",
+    "sentence_jp": "A：大きなスーツケースですね。どこかへ行くんですか。 B：ええ、あしたから出張なんです。",
+    "sentence_furigana": "A：おおきなスーツケースですね。どこかへいくんですか。 B：ええ、あしたからしゅっちょうなんです。",
+    "sentence_en": "A: That's a big suitcase. Are you going somewhere? B: Yes, I'm going on a business trip starting tomorrow.",
+    "question": "A：大きなスーツケースですね。どこかへ行くんですか。 B：ええ、あしたから出張（　　　）。",
+    "choices": [
+      "んです",
+      "なんです",
+      "だんです",
+      "くんです"
+    ],
+    "answer": 1,
+    "correct_text": "なんです",
+    "notes": "名詞「出張」に説明の「んです」を付ける時は「な」を挟んで「出張なんです」にします。「出張んです」「出張だんです」「出張くんです」はいずれも接続の誤りです。",
+    "question_ruby": "A：<ruby>大<rt>おお</rt></ruby>きなスーツケースですね。どこかへ<ruby>行<rt>い</rt></ruby>くんですか。 B：ええ、あしたから<ruby>出張<rt>しゅっちょう</rt></ruby>（　　　）。",
+    "sentence_jp_ruby": "A：<ruby>大<rt>おお</rt></ruby>きなスーツケースですね。どこかへ<ruby>行<rt>い</rt></ruby>くんですか。 B：ええ、あしたから<ruby>出張<rt>しゅっちょう</rt></ruby>なんです。",
+    "choices_ruby": [
+      "んです",
+      "なんです",
+      "だんです",
+      "くんです"
+    ],
+    "correct_text_ruby": "なんです"
+  },
+  {
+    "id": 229,
+    "grammar_id": 58,
+    "grammar": "だけ（限定：〜のみ）",
+    "reading": "だけ",
+    "meaning_en": "only; just (neutral limit)",
+    "similar": "〜しか〜ない、〜のみ、〜ばかり、〜きり",
+    "sentence_jp": "ななほカフェは火曜日だけ休みです。",
+    "sentence_furigana": "ななほカフェはかようびだけやすみです。",
+    "sentence_en": "Nanaho Cafe is closed only on Tuesdays.",
+    "question": "ななほカフェは火曜日（　　　）休みです。",
+    "choices": [
+      "だけ",
+      "しか",
+      "すぎる",
+      "たり"
+    ],
+    "answer": 0,
+    "correct_text": "だけ",
+    "notes": "文末が肯定形「休みです」なので、中立的に限定する「だけ」が正解です。「しか」は必ず否定形と使い、「すぎる」「たり」は名詞にこの形で続きません。",
+    "question_ruby": "ななほカフェは<ruby>火曜日<rt>かようび</rt></ruby>（　　　）<ruby>休<rt>やす</rt></ruby>みです。",
+    "sentence_jp_ruby": "ななほカフェは<ruby>火曜日<rt>かようび</rt></ruby>だけ<ruby>休<rt>やす</rt></ruby>みです。",
+    "choices_ruby": [
+      "だけ",
+      "しか",
+      "すぎる",
+      "たり"
+    ],
+    "correct_text_ruby": "だけ"
+  },
+  {
+    "id": 230,
+    "grammar_id": 58,
+    "grammar": "だけ（限定：〜のみ）",
+    "reading": "だけ",
+    "meaning_en": "only; just (neutral limit)",
+    "similar": "〜しか〜ない、〜のみ、〜ばかり、〜きり",
+    "sentence_jp": "きょうは時間がないので、この本を十ページだけ読みます。",
+    "sentence_furigana": "きょうはじかんがないので、このほんをじゅうページだけよみます。",
+    "sentence_en": "Since I don't have time today, I will read just ten pages of this book.",
+    "question": "きょうは時間がないので、この本を十ページ（　　　）読みます。",
+    "choices": [
+      "しか",
+      "より",
+      "だけ",
+      "など"
+    ],
+    "answer": 2,
+    "correct_text": "だけ",
+    "notes": "肯定文「読みます」で数量を限定するため「だけ」が正解です。「しか」は否定形が必要で、「より」は比較、「など」は例示で文意に合いません。",
+    "question_ruby": "きょうは<ruby>時間<rt>じかん</rt></ruby>がないので、この<ruby>本<rt>ほん</rt></ruby>を<ruby>十<rt>じゅう</rt></ruby>ページ（　　　）<ruby>読<rt>よ</rt></ruby>みます。",
+    "sentence_jp_ruby": "きょうは<ruby>時間<rt>じかん</rt></ruby>がないので、この<ruby>本<rt>ほん</rt></ruby>を<ruby>十<rt>じゅう</rt></ruby>ページだけ<ruby>読<rt>よ</rt></ruby>みます。",
+    "choices_ruby": [
+      "しか",
+      "より",
+      "だけ",
+      "など"
+    ],
+    "correct_text_ruby": "だけ"
+  },
+  {
+    "id": 231,
+    "grammar_id": 58,
+    "grammar": "だけ（限定：〜のみ）",
+    "reading": "だけ",
+    "meaning_en": "only; just (neutral limit)",
+    "similar": "〜しか〜ない、〜のみ、〜ばかり、〜きり",
+    "sentence_jp": "デパートへ行きましたが、見るだけで何も買いませんでした。",
+    "sentence_furigana": "デパートへいきましたが、みるだけでなにもかいませんでした。",
+    "sentence_en": "I went to the department store, but I only looked and didn't buy anything.",
+    "question": "デパートへ行きましたが、見る（　　　）で何も買いませんでした。",
+    "choices": [
+      "しか",
+      "だけ",
+      "ながら",
+      "たり"
+    ],
+    "answer": 1,
+    "correct_text": "だけ",
+    "notes": "動詞の辞書形に付いて「その動作だけをして、ほかはしない」を表す「見るだけで」が正解です。「しかで」「ながらで」「たりで」は文意や接続が誤りです。",
+    "question_ruby": "デパートへ<ruby>行<rt>い</rt></ruby>きましたが、<ruby>見<rt>み</rt></ruby>る（　　　）で<ruby>何<rt>なに</rt></ruby>も<ruby>買<rt>か</rt></ruby>いませんでした。",
+    "sentence_jp_ruby": "デパートへ<ruby>行<rt>い</rt></ruby>きましたが、<ruby>見<rt>み</rt></ruby>るだけで<ruby>何<rt>なに</rt></ruby>も<ruby>買<rt>か</rt></ruby>いませんでした。",
+    "choices_ruby": [
+      "しか",
+      "だけ",
+      "ながら",
+      "たり"
+    ],
+    "correct_text_ruby": "だけ"
+  },
+  {
+    "id": 232,
+    "grammar_id": 58,
+    "grammar": "だけ（限定：〜のみ）",
+    "reading": "だけ",
+    "meaning_en": "only; just (neutral limit)",
+    "similar": "〜しか〜ない、〜のみ、〜ばかり、〜きり",
+    "sentence_jp": "今、教室の中にいるのは田中さんだけです。",
+    "sentence_furigana": "いま、きょうしつのなかにいるのはたなかさんだけです。",
+    "sentence_en": "Right now, Tanaka-san is the only person in the classroom.",
+    "question": "今、教室の中にいるのは田中さん（　　　）です。",
+    "choices": [
+      "しか",
+      "ばかり",
+      "すぎ",
+      "だけ"
+    ],
+    "answer": 3,
+    "correct_text": "だけ",
+    "notes": "肯定文「〜です」で「田中さん一人に限る」と述べるため「だけ」が正解です。「しか」は否定が必要で、「ばかり」は一人を指す文には使えません。",
+    "question_ruby": "<ruby>今<rt>いま</rt></ruby>、<ruby>教室<rt>きょうしつ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>にいるのは<ruby>田中<rt>たなか</rt></ruby>さん（　　　）です。",
+    "sentence_jp_ruby": "<ruby>今<rt>いま</rt></ruby>、<ruby>教室<rt>きょうしつ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>にいるのは<ruby>田中<rt>たなか</rt></ruby>さんだけです。",
+    "choices_ruby": [
+      "しか",
+      "ばかり",
+      "すぎ",
+      "だけ"
+    ],
+    "correct_text_ruby": "だけ"
+  },
+  {
+    "id": 233,
+    "grammar_id": 59,
+    "grammar": "しか〜ない（強い限定：〜だけしかない）",
+    "reading": "しか〜ない",
+    "meaning_en": "nothing but; only (emphatic insufficiency, always with negative)",
+    "similar": "〜だけ、〜のみ、〜ばかり、〜ほかない",
+    "sentence_jp": "冷蔵庫にりんごが一つしかありません。",
+    "sentence_furigana": "れいぞうこにりんごがひとつしかありません。",
+    "sentence_en": "There is only one apple left in the refrigerator.",
+    "question": "冷蔵庫にりんごが一つしか（　　　）。",
+    "choices": [
+      "あります",
+      "ありません",
+      "ありました",
+      "あるでしょう"
+    ],
+    "answer": 1,
+    "correct_text": "ありません",
+    "notes": "「しか」は必ず否定形とセットで使う決まりがあるため、「ありません」だけが正解です。肯定形の「あります」「ありました」「あるでしょう」は文法的に誤りです。",
+    "question_ruby": "<ruby>冷蔵庫<rt>れいぞうこ</rt></ruby>にりんごが<ruby>一<rt>ひと</rt></ruby>つしか（　　　）。",
+    "sentence_jp_ruby": "<ruby>冷蔵庫<rt>れいぞうこ</rt></ruby>にりんごが<ruby>一<rt>ひと</rt></ruby>つしかありません。",
+    "choices_ruby": [
+      "あります",
+      "ありません",
+      "ありました",
+      "あるでしょう"
+    ],
+    "correct_text_ruby": "ありません"
+  },
+  {
+    "id": 234,
+    "grammar_id": 59,
+    "grammar": "しか〜ない（強い限定：〜だけしかない）",
+    "reading": "しか〜ない",
+    "meaning_en": "nothing but; only (emphatic insufficiency, always with negative)",
+    "similar": "〜だけ、〜のみ、〜ばかり、〜ほかない",
+    "sentence_jp": "健太さんはひらがなしか書きません。漢字はぜんぜん書きません。",
+    "sentence_furigana": "けんたさんはひらがなしかかきません。かんじはぜんぜんかきません。",
+    "sentence_en": "Kenta writes only hiragana. He doesn't write kanji at all.",
+    "question": "健太さんはひらがな（　　　）書きません。漢字はぜんぜん書きません。",
+    "choices": [
+      "だけ",
+      "ばかり",
+      "より",
+      "しか"
+    ],
+    "answer": 3,
+    "correct_text": "しか",
+    "notes": "後ろの文から「ひらがなのみ書く」と分かるので、否定形と呼応する「しか」が正解です。「だけ」だと「ひらがなだけ書かない」と逆の意味になります。",
+    "question_ruby": "<ruby>健太<rt>けんた</rt></ruby>さんはひらがな（　　　）<ruby>書<rt>か</rt></ruby>きません。<ruby>漢字<rt>かんじ</rt></ruby>はぜんぜん<ruby>書<rt>か</rt></ruby>きません。",
+    "sentence_jp_ruby": "<ruby>健太<rt>けんた</rt></ruby>さんはひらがなしか<ruby>書<rt>か</rt></ruby>きません。<ruby>漢字<rt>かんじ</rt></ruby>はぜんぜん<ruby>書<rt>か</rt></ruby>きません。",
+    "choices_ruby": [
+      "だけ",
+      "ばかり",
+      "より",
+      "しか"
+    ],
+    "correct_text_ruby": "しか"
+  },
+  {
+    "id": 235,
+    "grammar_id": 59,
+    "grammar": "しか〜ない（強い限定：〜だけしかない）",
+    "reading": "しか〜ない",
+    "meaning_en": "nothing but; only (emphatic insufficiency, always with negative)",
+    "similar": "〜だけ、〜のみ、〜ばかり、〜ほかない",
+    "sentence_jp": "このパン屋さんは現金しか使えません。カードはだめです。",
+    "sentence_furigana": "このパンやさんはげんきんしかつかえません。カードはだめです。",
+    "sentence_en": "You can only use cash at this bakery. Cards are not accepted.",
+    "question": "このパン屋さんは現金しか（　　　）。カードはだめです。",
+    "choices": [
+      "使えません",
+      "使えます",
+      "使いました",
+      "使いましょう"
+    ],
+    "answer": 0,
+    "correct_text": "使えません",
+    "notes": "「しか」の後ろは必ず否定形にする必要があるため、「使えません」が正解です。ほかの3つはすべて肯定形なので「しか」と結べません。",
+    "question_ruby": "このパン<ruby>屋<rt>や</rt></ruby>さんは<ruby>現金<rt>げんきん</rt></ruby>しか（　　　）。カードはだめです。",
+    "sentence_jp_ruby": "このパン<ruby>屋<rt>や</rt></ruby>さんは<ruby>現金<rt>げんきん</rt></ruby>しか<ruby>使<rt>つか</rt></ruby>えません。カードはだめです。",
+    "choices_ruby": [
+      "<ruby>使<rt>つか</rt></ruby>えません",
+      "<ruby>使<rt>つか</rt></ruby>えます",
+      "<ruby>使<rt>つか</rt></ruby>いました",
+      "<ruby>使<rt>つか</rt></ruby>いましょう"
+    ],
+    "correct_text_ruby": "<ruby>使<rt>つか</rt></ruby>えません"
+  },
+  {
+    "id": 236,
+    "grammar_id": 59,
+    "grammar": "しか〜ない（強い限定：〜だけしかない）",
+    "reading": "しか〜ない",
+    "meaning_en": "nothing but; only (emphatic insufficiency, always with negative)",
+    "similar": "〜だけ、〜のみ、〜ばかり、〜ほかない",
+    "sentence_jp": "はるみの大学までバスは一時間に二本しか来ません。",
+    "sentence_furigana": "はるみのだいがくまでバスはいちじかんににほんしかきません。",
+    "sentence_en": "Buses to Harumino University come only twice an hour.",
+    "question": "はるみの大学までバスは一時間に二本（　　　）来ません。",
+    "choices": [
+      "だけ",
+      "から",
+      "しか",
+      "まで"
+    ],
+    "answer": 2,
+    "correct_text": "しか",
+    "notes": "「二本だけで少ない」という意味を否定形「来ません」と一緒に表す「しか」が正解です。「だけ」では意味が逆になり、「から」「まで」は文に合いません。",
+    "question_ruby": "はるみの<ruby>大学<rt>だいがく</rt></ruby>までバスは<ruby>一<rt>いち</rt></ruby><ruby>時間<rt>じかん</rt></ruby>に<ruby>二<rt>に</rt></ruby><ruby>本<rt>ほん</rt></ruby>（　　　）<ruby>来<rt>き</rt></ruby>ません。",
+    "sentence_jp_ruby": "はるみの<ruby>大学<rt>だいがく</rt></ruby>までバスは<ruby>一<rt>いち</rt></ruby><ruby>時間<rt>じかん</rt></ruby>に<ruby>二<rt>に</rt></ruby><ruby>本<rt>ほん</rt></ruby>しか<ruby>来<rt>き</rt></ruby>ません。",
+    "choices_ruby": [
+      "だけ",
+      "から",
+      "しか",
+      "まで"
+    ],
+    "correct_text_ruby": "しか"
+  },
+  {
+    "id": 237,
+    "grammar_id": 60,
+    "grammar": "すぎる（過度・やりすぎ）",
+    "reading": "すぎる",
+    "meaning_en": "too much; excessively ~",
+    "similar": "〜すぎる、とても〜、あまりにも〜、〜すぎだ",
+    "sentence_jp": "ゆうべはケーキを食べすぎて、おなかが少し痛いです。",
+    "sentence_furigana": "ゆうべはケーキをたべすぎて、おなかがすこしいたいです。",
+    "sentence_en": "I ate too much cake last night, so my stomach hurts a little.",
+    "question": "ゆうべはケーキを（　　　）て、おなかが少し痛いです。",
+    "choices": [
+      "食べるすぎ",
+      "食べたすぎ",
+      "食べすぎ",
+      "食べてすぎ"
+    ],
+    "answer": 2,
+    "correct_text": "食べすぎ",
+    "notes": "動詞に「すぎる」を付けるときは「ます形語幹」に接続するため、「食べすぎ（て）」が正解です。辞書形・た形・て形には接続できません。",
+    "question_ruby": "ゆうべはケーキを（　　　）て、おなかが<ruby>少<rt>すこ</rt></ruby>し<ruby>痛<rt>いた</rt></ruby>いです。",
+    "sentence_jp_ruby": "ゆうべはケーキを<ruby>食<rt>た</rt></ruby>べすぎて、おなかが<ruby>少<rt>すこ</rt></ruby>し<ruby>痛<rt>いた</rt></ruby>いです。",
+    "choices_ruby": [
+      "<ruby>食<rt>た</rt></ruby>べるすぎ",
+      "<ruby>食<rt>た</rt></ruby>べたすぎ",
+      "<ruby>食<rt>た</rt></ruby>べすぎ",
+      "<ruby>食<rt>た</rt></ruby>べてすぎ"
+    ],
+    "correct_text_ruby": "<ruby>食<rt>た</rt></ruby>べすぎ"
+  },
+  {
+    "id": 238,
+    "grammar_id": 60,
+    "grammar": "すぎる（過度・やりすぎ）",
+    "reading": "すぎる",
+    "meaning_en": "too much; excessively ~",
+    "similar": "〜すぎる、とても〜、あまりにも〜、〜すぎだ",
+    "sentence_jp": "この紅茶は熱すぎて、まだ飲めません。",
+    "sentence_furigana": "このこうちゃはあつすぎて、まだのめません。",
+    "sentence_en": "This black tea is too hot, so I can't drink it yet.",
+    "question": "この紅茶は（　　　）て、まだ飲めません。",
+    "choices": [
+      "熱すぎ",
+      "熱いすぎ",
+      "熱くすぎ",
+      "熱かったすぎ"
+    ],
+    "answer": 0,
+    "correct_text": "熱すぎ",
+    "notes": "い形容詞は末尾の「い」を取ってから「すぎる」を付けるため、「熱すぎ（て）」が正解です。「熱い」「熱く」「熱かった」には接続できません。",
+    "question_ruby": "この<ruby>紅茶<rt>こうちゃ</rt></ruby>は（　　　）て、まだ<ruby>飲<rt>の</rt></ruby>めません。",
+    "sentence_jp_ruby": "この<ruby>紅茶<rt>こうちゃ</rt></ruby>は<ruby>熱<rt>あつ</rt></ruby>すぎて、まだ<ruby>飲<rt>の</rt></ruby>めません。",
+    "choices_ruby": [
+      "<ruby>熱<rt>ねつ</rt></ruby>すぎ",
+      "<ruby>熱<rt>あつ</rt></ruby>いすぎ",
+      "<ruby>熱<rt>あつ</rt></ruby>くすぎ",
+      "<ruby>熱<rt>あつ</rt></ruby>かったすぎ"
+    ],
+    "correct_text_ruby": "<ruby>熱<rt>ねつ</rt></ruby>すぎ"
+  },
+  {
+    "id": 239,
+    "grammar_id": 60,
+    "grammar": "すぎる（過度・やりすぎ）",
+    "reading": "すぎる",
+    "meaning_en": "too much; excessively ~",
+    "similar": "〜すぎる、とても〜、あまりにも〜、〜すぎだ",
+    "sentence_jp": "ことほ公園のまわりは夜になると静かすぎて、少しさびしいです。",
+    "sentence_furigana": "ことほこうえんのまわりはよるになるとしずかすぎて、すこしさびしいです。",
+    "sentence_en": "Around Kotoho Park it gets too quiet at night and feels a little lonely.",
+    "question": "ことほ公園のまわりは夜になると（　　　）て、少しさびしいです。",
+    "choices": [
+      "静かなすぎ",
+      "静かにすぎ",
+      "静かだすぎ",
+      "静かすぎ"
+    ],
+    "answer": 3,
+    "correct_text": "静かすぎ",
+    "notes": "な形容詞は「な・だ」を取った語幹に直接「すぎる」を付けるため、「静かすぎ（て）」が正解です。「静かな」「静かに」「静かだ」は誤接続です。",
+    "question_ruby": "ことほ<ruby>公園<rt>こうえん</rt></ruby>のまわりは<ruby>夜<rt>よる</rt></ruby>になると（　　　）て、<ruby>少<rt>すこ</rt></ruby>しさびしいです。",
+    "sentence_jp_ruby": "ことほ<ruby>公園<rt>こうえん</rt></ruby>のまわりは<ruby>夜<rt>よる</rt></ruby>になると<ruby>静<rt>しず</rt></ruby>かすぎて、<ruby>少<rt>すこ</rt></ruby>しさびしいです。",
+    "choices_ruby": [
+      "<ruby>静<rt>しず</rt></ruby>かなすぎ",
+      "<ruby>静<rt>しず</rt></ruby>かにすぎ",
+      "<ruby>静<rt>しず</rt></ruby>かだすぎ",
+      "<ruby>静<rt>しず</rt></ruby>かすぎ"
+    ],
+    "correct_text_ruby": "<ruby>静<rt>しず</rt></ruby>かすぎ"
+  },
+  {
+    "id": 240,
+    "grammar_id": 60,
+    "grammar": "すぎる（過度・やりすぎ）",
+    "reading": "すぎる",
+    "meaning_en": "too much; excessively ~",
+    "similar": "〜すぎる、とても〜、あまりにも〜、〜すぎだ",
+    "sentence_jp": "きょうは天気がよすぎて、外に出るととてもまぶしいです。",
+    "sentence_furigana": "きょうはてんきがよすぎて、そとにでるととてもまぶしいです。",
+    "sentence_en": "The weather is almost too nice today, so it's really bright when I go outside.",
+    "question": "きょうは天気が（　　　）て、外に出るととてもまぶしいです。",
+    "choices": [
+      "いいすぎ",
+      "よすぎ",
+      "よくすぎ",
+      "いいなすぎ"
+    ],
+    "answer": 1,
+    "correct_text": "よすぎ",
+    "notes": "い形容詞「いい（よい）」に「すぎる」が付くときは例外的に「よすぎる」になるため、「よすぎ（て）」が正解です。「いいすぎ」は「言いすぎ」の意味になります。",
+    "question_ruby": "きょうは<ruby>天気<rt>てんき</rt></ruby>が（　　　）て、<ruby>外<rt>そと</rt></ruby>に<ruby>出<rt>で</rt></ruby>るととてもまぶしいです。",
+    "sentence_jp_ruby": "きょうは<ruby>天気<rt>てんき</rt></ruby>がよすぎて、<ruby>外<rt>そと</rt></ruby>に<ruby>出<rt>で</rt></ruby>るととてもまぶしいです。",
+    "choices_ruby": [
+      "いいすぎ",
+      "よすぎ",
+      "よくすぎ",
+      "いいなすぎ"
+    ],
+    "correct_text_ruby": "よすぎ"
+  },
+  {
+    "id": 241,
+    "grammar_id": 61,
+    "grammar": "ほうがいい（アドバイス・推奨）",
+    "reading": "ほうがいい",
+    "meaning_en": "had better ~; should ~ (advice)",
+    "similar": "〜たらどうですか、〜たほうがいい、〜ないほうがいい、〜べきだ",
+    "sentence_jp": "かぜをひいたんですか。きょうは早く寝たほうがいいですよ。",
+    "sentence_furigana": "かぜをひいたんですか。きょうははやくねたほうがいいですよ。",
+    "sentence_en": "Did you catch a cold? You had better go to bed early today.",
+    "question": "かぜをひいたんですか。きょうは早く（　　　）ほうがいいですよ。",
+    "choices": [
+      "寝て",
+      "寝ます",
+      "寝よう",
+      "寝た"
+    ],
+    "answer": 3,
+    "correct_text": "寝た",
+    "notes": "肯定のアドバイスは「動詞た形＋ほうがいい」の形を使うため、「寝た」が正解です。「て形」「ます形」「意向形」は「ほうがいい」に続きません。",
+    "question_ruby": "かぜをひいたんですか。きょうは<ruby>早<rt>はや</rt></ruby>く（　　　）ほうがいいですよ。",
+    "sentence_jp_ruby": "かぜをひいたんですか。きょうは<ruby>早<rt>はや</rt></ruby>く<ruby>寝<rt>ね</rt></ruby>たほうがいいですよ。",
+    "choices_ruby": [
+      "<ruby>寝<rt>ね</rt></ruby>て",
+      "<ruby>寝<rt>ね</rt></ruby>ます",
+      "<ruby>寝<rt>ね</rt></ruby>よう",
+      "<ruby>寝<rt>ね</rt></ruby>た"
+    ],
+    "correct_text_ruby": "<ruby>寝<rt>ね</rt></ruby>た"
+  },
+  {
+    "id": 242,
+    "grammar_id": 61,
+    "grammar": "ほうがいい（アドバイス・推奨）",
+    "reading": "ほうがいい",
+    "meaning_en": "had better ~; should ~ (advice)",
+    "similar": "〜たらどうですか、〜たほうがいい、〜ないほうがいい、〜べきだ",
+    "sentence_jp": "もう夜おそいですから、コーヒーは飲まないほうがいいですよ。",
+    "sentence_furigana": "もうよるおそいですから、コーヒーはのまないほうがいいですよ。",
+    "sentence_en": "It is already late at night, so you had better not drink coffee.",
+    "question": "もう夜おそいですから、コーヒーは（　　　）ほうがいいですよ。",
+    "choices": [
+      "飲まない",
+      "飲まなくて",
+      "飲みません",
+      "飲まないで"
+    ],
+    "answer": 0,
+    "correct_text": "飲まない",
+    "notes": "「〜しないように勧める」否定のアドバイスは「動詞ない形＋ほうがいい」を使うため、「飲まない」が正解です。ほかの3つは接続できません。",
+    "question_ruby": "もう<ruby>夜<rt>よる</rt></ruby>おそいですから、コーヒーは（　　　）ほうがいいですよ。",
+    "sentence_jp_ruby": "もう<ruby>夜<rt>よる</rt></ruby>おそいですから、コーヒーは<ruby>飲<rt>の</rt></ruby>まないほうがいいですよ。",
+    "choices_ruby": [
+      "<ruby>飲<rt>の</rt></ruby>まない",
+      "<ruby>飲<rt>の</rt></ruby>まなくて",
+      "<ruby>飲<rt>の</rt></ruby>みません",
+      "<ruby>飲<rt>の</rt></ruby>まないで"
+    ],
+    "correct_text_ruby": "<ruby>飲<rt>の</rt></ruby>まない"
+  },
+  {
+    "id": 243,
+    "grammar_id": 61,
+    "grammar": "ほうがいい（アドバイス・推奨）",
+    "reading": "ほうがいい",
+    "meaning_en": "had better ~; should ~ (advice)",
+    "similar": "〜たらどうですか、〜たほうがいい、〜ないほうがいい、〜べきだ",
+    "sentence_jp": "雨が降りそうですから、かさを持って行ったほうがいいですよ。",
+    "sentence_furigana": "あめがふりそうですから、かさをもっていったほうがいいですよ。",
+    "sentence_en": "It looks like it's going to rain, so you had better take an umbrella.",
+    "question": "雨が降りそうですから、かさを持って行った（　　　）ですよ。",
+    "choices": [
+      "たり",
+      "ほうがいい",
+      "すぎる",
+      "ながら"
+    ],
+    "answer": 1,
+    "correct_text": "ほうがいい",
+    "notes": "「た形」の後ろに続いて相手にアドバイスをする表現は「ほうがいい」です。「たり」「すぎる」「ながら」は「持って行った」の後ろに接続できません。",
+    "question_ruby": "<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>りそうですから、かさを<ruby>持<rt>も</rt></ruby>って<ruby>行<rt>い</rt></ruby>った（　　　）ですよ。",
+    "sentence_jp_ruby": "<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>りそうですから、かさを<ruby>持<rt>も</rt></ruby>って<ruby>行<rt>い</rt></ruby>ったほうがいいですよ。",
+    "choices_ruby": [
+      "たり",
+      "ほうがいい",
+      "すぎる",
+      "ながら"
+    ],
+    "correct_text_ruby": "ほうがいい"
+  },
+  {
+    "id": 244,
+    "grammar_id": 61,
+    "grammar": "ほうがいい（アドバイス・推奨）",
+    "reading": "ほうがいい",
+    "meaning_en": "had better ~; should ~ (advice)",
+    "similar": "〜たらどうですか、〜たほうがいい、〜ないほうがいい、〜べきだ",
+    "sentence_jp": "はるみの駅は朝とてもこみますから、早めに出かけたほうがいいです。",
+    "sentence_furigana": "はるみのえきはあさとてもこみますから、はやめにでかけたほうがいいです。",
+    "sentence_en": "Harumino Station gets very crowded in the morning, so you should leave early.",
+    "question": "はるみの駅は朝とてもこみますから、早めに出かけた（　　　）です。",
+    "choices": [
+      "しか",
+      "ながら",
+      "ほうがいい",
+      "すぎ"
+    ],
+    "answer": 2,
+    "correct_text": "ほうがいい",
+    "notes": "理由「こみますから」を受けて「早めに出かけること」を勧めるため、「ほうがいい」が正解です。「しか」「ながら」「すぎ」は接続や意味が合いません。",
+    "question_ruby": "はるみの<ruby>駅<rt>えき</rt></ruby>は<ruby>朝<rt>あさ</rt></ruby>とてもこみますから、<ruby>早<rt>はや</rt></ruby>めに<ruby>出<rt>で</rt></ruby>かけた（　　　）です。",
+    "sentence_jp_ruby": "はるみの<ruby>駅<rt>えき</rt></ruby>は<ruby>朝<rt>あさ</rt></ruby>とてもこみますから、<ruby>早<rt>はや</rt></ruby>めに<ruby>出<rt>で</rt></ruby>かけたほうがいいです。",
+    "choices_ruby": [
+      "しか",
+      "ながら",
+      "ほうがいい",
+      "すぎ"
+    ],
+    "correct_text_ruby": "ほうがいい"
+  },
+  {
+    "id": 245,
+    "grammar_id": 62,
+    "grammar": "つもり（だ／です）（意志・予定）",
+    "reading": "つもり",
+    "meaning_en": "plan to ~; intend to ~",
+    "similar": "〜予定だ、〜ようと思う、〜ことにする、〜たい",
+    "sentence_jp": "来年の夏、家族といっしょに北海道へ旅行するつもりです。",
+    "sentence_furigana": "らいねんのなつ、かぞくといっしょにほっかいどうへりょこうするつもりです。",
+    "sentence_en": "Next summer, I plan to travel to Hokkaido with my family.",
+    "question": "来年の夏、家族といっしょに北海道へ（　　　）つもりです。",
+    "choices": [
+      "旅行して",
+      "旅行する",
+      "旅行します",
+      "旅行しよう"
+    ],
+    "answer": 1,
+    "correct_text": "旅行する",
+    "notes": "「つもりです」の前は動詞の辞書形またはない形を使うため、「旅行する」が正解です。「て形」「ます形」「意向形」は直接接続できません。",
+    "question_ruby": "<ruby>来年<rt>らいねん</rt></ruby>の<ruby>夏<rt>なつ</rt></ruby>、<ruby>家族<rt>かぞく</rt></ruby>といっしょに<ruby>北海道<rt>ほっかいどう</rt></ruby>へ（　　　）つもりです。",
+    "sentence_jp_ruby": "<ruby>来年<rt>らいねん</rt></ruby>の<ruby>夏<rt>なつ</rt></ruby>、<ruby>家族<rt>かぞく</rt></ruby>といっしょに<ruby>北海道<rt>ほっかいどう</rt></ruby>へ<ruby>旅行<rt>りょこう</rt></ruby>するつもりです。",
+    "choices_ruby": [
+      "<ruby>旅行<rt>りょこう</rt></ruby>して",
+      "<ruby>旅行<rt>りょこう</rt></ruby>する",
+      "<ruby>旅行<rt>りょこう</rt></ruby>します",
+      "<ruby>旅行<rt>りょこう</rt></ruby>しよう"
+    ],
+    "correct_text_ruby": "<ruby>旅行<rt>りょこう</rt></ruby>する"
+  },
+  {
+    "id": 246,
+    "grammar_id": 62,
+    "grammar": "つもり（だ／です）（意志・予定）",
+    "reading": "つもり",
+    "meaning_en": "plan to ~; intend to ~",
+    "similar": "〜予定だ、〜ようと思う、〜ことにする、〜たい",
+    "sentence_jp": "明日は大事なテストがありますから、今夜はテレビを見ないつもりです。",
+    "sentence_furigana": "あしたはだいじなテストがありますから、こんやはテレビをみないつもりです。",
+    "sentence_en": "I have an important test tomorrow, so I plan not to watch TV tonight.",
+    "question": "明日は大事なテストがありますから、今夜はテレビを（　　　）つもりです。",
+    "choices": [
+      "見ません",
+      "見なくて",
+      "見ないで",
+      "見ない"
+    ],
+    "answer": 3,
+    "correct_text": "見ない",
+    "notes": "「〜しない予定だ」という否定の意志を表すときは「動詞ない形＋つもりです」になるため、「見ない」が正解です。ほかの3つは接続できません。",
+    "question_ruby": "<ruby>明日<rt>あした</rt></ruby>は<ruby>大事<rt>だいじ</rt></ruby>なテストがありますから、<ruby>今夜<rt>こんや</rt></ruby>はテレビを（　　　）つもりです。",
+    "sentence_jp_ruby": "<ruby>明日<rt>あした</rt></ruby>は<ruby>大事<rt>だいじ</rt></ruby>なテストがありますから、<ruby>今夜<rt>こんや</rt></ruby>はテレビを<ruby>見<rt>み</rt></ruby>ないつもりです。",
+    "choices_ruby": [
+      "<ruby>見<rt>み</rt></ruby>ません",
+      "<ruby>見<rt>み</rt></ruby>なくて",
+      "<ruby>見<rt>み</rt></ruby>ないで",
+      "<ruby>見<rt>み</rt></ruby>ない"
+    ],
+    "correct_text_ruby": "<ruby>見<rt>み</rt></ruby>ない"
+  },
+  {
+    "id": 247,
+    "grammar_id": 62,
+    "grammar": "つもり（だ／です）（意志・予定）",
+    "reading": "つもり",
+    "meaning_en": "plan to ~; intend to ~",
+    "similar": "〜予定だ、〜ようと思う、〜ことにする、〜たい",
+    "sentence_jp": "私は大学を卒業したら、ことほ商社で働くつもりです。",
+    "sentence_furigana": "わたしはだいがくをそつぎょうしたら、ことほしょうしゃではたらくつもりです。",
+    "sentence_en": "After I graduate from university, I plan to work at Kotoho Trading.",
+    "question": "私は大学を卒業したら、ことほ商社で働く（　　　）。",
+    "choices": [
+      "つもりです",
+      "すぎます",
+      "ください",
+      "どうですか"
+    ],
+    "answer": 0,
+    "correct_text": "つもりです",
+    "notes": "動詞の辞書形「働く」の後ろに続いて自分の将来の計画を表すのは「つもりです」だけです。「すぎます」「ください」「どうですか」は接続できません。",
+    "question_ruby": "<ruby>私<rt>わたし</rt></ruby>は<ruby>大学<rt>だいがく</rt></ruby>を<ruby>卒業<rt>そつぎょう</rt></ruby>したら、ことほ<ruby>商社<rt>しょうしゃ</rt></ruby>で<ruby>働<rt>はたら</rt></ruby>く（　　　）。",
+    "sentence_jp_ruby": "<ruby>私<rt>わたし</rt></ruby>は<ruby>大学<rt>だいがく</rt></ruby>を<ruby>卒業<rt>そつぎょう</rt></ruby>したら、ことほ<ruby>商社<rt>しょうしゃ</rt></ruby>で<ruby>働<rt>はたら</rt></ruby>くつもりです。",
+    "choices_ruby": [
+      "つもりです",
+      "すぎます",
+      "ください",
+      "どうですか"
+    ],
+    "correct_text_ruby": "つもりです"
+  },
+  {
+    "id": 248,
+    "grammar_id": 62,
+    "grammar": "つもり（だ／です）（意志・予定）",
+    "reading": "つもり",
+    "meaning_en": "plan to ~; intend to ~",
+    "similar": "〜予定だ、〜ようと思う、〜ことにする、〜たい",
+    "sentence_jp": "高橋さんは今度の休みにどこへ行くつもりですか。",
+    "sentence_furigana": "たかはしさんはこんどのやすみにどこへいくつもりですか。",
+    "sentence_en": "Where do you plan to go on the next holiday, Takahashi-san?",
+    "question": "高橋さんは今度の休みにどこへ行く（　　　）ですか。",
+    "choices": [
+      "すぎ",
+      "しか",
+      "つもり",
+      "たり"
+    ],
+    "answer": 2,
+    "correct_text": "つもり",
+    "notes": "相手の予定・計画を尋ねる文で、動詞の辞書形「行く」に続いて「〜ですか」と呼応するのは「つもり」です。「すぎ」「しか」「たり」は接続できません。",
+    "question_ruby": "<ruby>高橋<rt>たかはし</rt></ruby>さんは<ruby>今度<rt>こんど</rt></ruby>の<ruby>休<rt>やす</rt></ruby>みにどこへ<ruby>行<rt>い</rt></ruby>く（　　　）ですか。",
+    "sentence_jp_ruby": "<ruby>高橋<rt>たかはし</rt></ruby>さんは<ruby>今度<rt>こんど</rt></ruby>の<ruby>休<rt>やす</rt></ruby>みにどこへ<ruby>行<rt>い</rt></ruby>くつもりですか。",
+    "choices_ruby": [
+      "すぎ",
+      "しか",
+      "つもり",
+      "たり"
+    ],
+    "correct_text_ruby": "つもり"
+  },
+  {
+    "id": 249,
+    "grammar_id": 63,
+    "grammar": "なる（変化：〜くなる／〜になる）",
+    "reading": "なる",
+    "meaning_en": "to become ~ (state change with adjectives and nouns)",
+    "similar": "〜にする、〜てくる、〜ようになる、〜が変わる",
+    "sentence_jp": "春になって、毎日だんだん暖かくなりましたね。",
+    "sentence_furigana": "はるになって、まいにちだんだんあたたかくなりましたね。",
+    "sentence_en": "Spring has come, and it has gradually gotten warmer every day, hasn't it?",
+    "question": "春になって、毎日だんだん（　　　）なりましたね。",
+    "choices": [
+      "暖かい",
+      "暖かいに",
+      "暖かく",
+      "暖かくて"
+    ],
+    "answer": 2,
+    "correct_text": "暖かく",
+    "notes": "い形容詞「暖かい」に「なる」を付けるときは、末尾の「い」を「く」に変えて「暖かくなる」とするのが正解です。ほかの3つは接続が誤りです。",
+    "question_ruby": "<ruby>春<rt>はる</rt></ruby>になって、<ruby>毎日<rt>まいにち</rt></ruby>だんだん（　　　）なりましたね。",
+    "sentence_jp_ruby": "<ruby>春<rt>はる</rt></ruby>になって、<ruby>毎日<rt>まいにち</rt></ruby>だんだん<ruby>暖<rt>あたた</rt></ruby>かくなりましたね。",
+    "choices_ruby": [
+      "<ruby>暖<rt>あたた</rt></ruby>かい",
+      "<ruby>暖<rt>あたた</rt></ruby>かいに",
+      "<ruby>暖<rt>あたた</rt></ruby>かく",
+      "<ruby>暖<rt>あたた</rt></ruby>かくて"
+    ],
+    "correct_text_ruby": "<ruby>暖<rt>あたた</rt></ruby>かく"
+  },
+  {
+    "id": 250,
+    "grammar_id": 63,
+    "grammar": "なる（変化：〜くなる／〜になる）",
+    "reading": "なる",
+    "meaning_en": "to become ~ (state change with adjectives and nouns)",
+    "similar": "〜にする、〜てくる、〜ようになる、〜が変わる",
+    "sentence_jp": "毎日漢字を練習しましたから、書くのが少し上手になりました。",
+    "sentence_furigana": "まいにちかんじをれんしゅうしましたから、かくのがすこしじょうずになりました。",
+    "sentence_en": "Because I practiced kanji every day, I got a little better at writing them.",
+    "question": "毎日漢字を練習しましたから、書くのが少し（　　　）なりました。",
+    "choices": [
+      "上手に",
+      "上手な",
+      "上手だ",
+      "上手で"
+    ],
+    "answer": 0,
+    "correct_text": "上手に",
+    "notes": "な形容詞「上手」に「なる」を接続するときは「〜になる」の形にするため、「上手に」が正解です。「な」「だ」「で」は「なる」に続きません。",
+    "question_ruby": "<ruby>毎日<rt>まいにち</rt></ruby><ruby>漢字<rt>かんじ</rt></ruby>を<ruby>練習<rt>れんしゅう</rt></ruby>しましたから、<ruby>書<rt>か</rt></ruby>くのが<ruby>少<rt>すこ</rt></ruby>し（　　　）なりました。",
+    "sentence_jp_ruby": "<ruby>毎日<rt>まいにち</rt></ruby><ruby>漢字<rt>かんじ</rt></ruby>を<ruby>練習<rt>れんしゅう</rt></ruby>しましたから、<ruby>書<rt>か</rt></ruby>くのが<ruby>少<rt>すこ</rt></ruby>し<ruby>上手<rt>じょうず</rt></ruby>になりました。",
+    "choices_ruby": [
+      "<ruby>上手<rt>じょうず</rt></ruby>に",
+      "<ruby>上手<rt>じょうず</rt></ruby>な",
+      "<ruby>上手<rt>じょうず</rt></ruby>だ",
+      "<ruby>上手<rt>じょうず</rt></ruby>で"
+    ],
+    "correct_text_ruby": "<ruby>上手<rt>じょうず</rt></ruby>に"
+  },
+  {
+    "id": 251,
+    "grammar_id": 63,
+    "grammar": "なる（変化：〜くなる／〜になる）",
+    "reading": "なる",
+    "meaning_en": "to become ~ (state change with adjectives and nouns)",
+    "similar": "〜にする、〜てくる、〜ようになる、〜が変わる",
+    "sentence_jp": "彩さんの弟さんは、来年二十歳になります。",
+    "sentence_furigana": "あやさんのおとうとさんは、らいねんにじゅうさいになります。",
+    "sentence_en": "Aya-san's younger brother will turn twenty next year.",
+    "question": "彩さんの弟さんは、来年二十歳（　　　）なります。",
+    "choices": [
+      "く",
+      "を",
+      "で",
+      "に"
+    ],
+    "answer": 3,
+    "correct_text": "に",
+    "notes": "名詞「二十歳」の変化を表すときは「名詞＋になる」の形を使うため、「に」が正解です。「く」「を」「で」は名詞＋「なる」には使えません。",
+    "question_ruby": "<ruby>彩<rt>あや</rt></ruby>さんの<ruby>弟<rt>おとうと</rt></ruby>さんは、<ruby>来年<rt>らいねん</rt></ruby><ruby>二<rt>に</rt></ruby><ruby>十<rt>じゅう</rt></ruby><ruby>歳<rt>さい</rt></ruby>（　　　）なります。",
+    "sentence_jp_ruby": "<ruby>彩<rt>あや</rt></ruby>さんの<ruby>弟<rt>おとうと</rt></ruby>さんは、<ruby>来年<rt>らいねん</rt></ruby><ruby>二<rt>に</rt></ruby><ruby>十<rt>じゅう</rt></ruby><ruby>歳<rt>さい</rt></ruby>になります。",
+    "choices_ruby": [
+      "く",
+      "を",
+      "で",
+      "に"
+    ],
+    "correct_text_ruby": "に"
+  },
+  {
+    "id": 252,
+    "grammar_id": 63,
+    "grammar": "なる（変化：〜くなる／〜になる）",
+    "reading": "なる",
+    "meaning_en": "to become ~ (state change with adjectives and nouns)",
+    "similar": "〜にする、〜てくる、〜ようになる、〜が変わる",
+    "sentence_jp": "薬を飲んでゆっくり休んだら、かぜがよくなりました。",
+    "sentence_furigana": "くすりをのんでゆっくりやすんだら、かぜがよくなりました。",
+    "sentence_en": "After I took medicine and rested well, my cold got better.",
+    "question": "薬を飲んでゆっくり休んだら、かぜが（　　　）なりました。",
+    "choices": [
+      "いいく",
+      "よく",
+      "いいに",
+      "よいに"
+    ],
+    "answer": 1,
+    "correct_text": "よく",
+    "notes": "い形容詞「いい（よい）」が「なる」に接続するときは例外的に「よくなる」と変化するため、「よく」が正解です。「いいく」「いいに」などは存在しません。",
+    "question_ruby": "<ruby>薬<rt>くすり</rt></ruby>を<ruby>飲<rt>の</rt></ruby>んでゆっくり<ruby>休<rt>やす</rt></ruby>んだら、かぜが（　　　）なりました。",
+    "sentence_jp_ruby": "<ruby>薬<rt>くすり</rt></ruby>を<ruby>飲<rt>の</rt></ruby>んでゆっくり<ruby>休<rt>やす</rt></ruby>んだら、かぜがよくなりました。",
+    "choices_ruby": [
+      "いいく",
+      "よく",
+      "いいに",
+      "よいに"
+    ],
+    "correct_text_ruby": "よく"
+  },
+  {
+    "id": 253,
+    "grammar_id": 64,
+    "grammar": "にする（選択・決定）",
+    "reading": "にする",
+    "meaning_en": "to decide on ~; to choose ~ (ordering / selecting)",
+    "similar": "〜を選ぶ、〜を決める、〜をください、〜ことにする",
+    "sentence_jp": "ななほカフェで、私はあたたかい紅茶にしました。",
+    "sentence_furigana": "ななほカフェで、わたしはあたたかいこうちゃにしました。",
+    "sentence_en": "At Nanaho Cafe, I decided on hot black tea.",
+    "question": "ななほカフェで、私はあたたかい紅茶（　　　）しました。",
+    "choices": [
+      "を",
+      "が",
+      "で",
+      "に"
+    ],
+    "answer": 3,
+    "correct_text": "に",
+    "notes": "メニューの中から飲み物を選ぶときは「名詞＋にする」を使うため、「に」が正解です。「紅茶をしました／がしました／でしました」は文法的に誤りです。",
+    "question_ruby": "ななほカフェで、<ruby>私<rt>わたし</rt></ruby>はあたたかい<ruby>紅茶<rt>こうちゃ</rt></ruby>（　　　）しました。",
+    "sentence_jp_ruby": "ななほカフェで、<ruby>私<rt>わたし</rt></ruby>はあたたかい<ruby>紅茶<rt>こうちゃ</rt></ruby>にしました。",
+    "choices_ruby": [
+      "を",
+      "が",
+      "で",
+      "に"
+    ],
+    "correct_text_ruby": "に"
+  },
+  {
+    "id": 254,
+    "grammar_id": 64,
+    "grammar": "にする（選択・決定）",
+    "reading": "にする",
+    "meaning_en": "to decide on ~; to choose ~ (ordering / selecting)",
+    "similar": "〜を選ぶ、〜を決める、〜をください、〜ことにする",
+    "sentence_jp": "会議の時間は、明日の午前十時にしましょう。",
+    "sentence_furigana": "かいぎのじかんは、あしたのごぜんじゅうじにしましょう。",
+    "sentence_en": "Let's set the meeting time for 10 a.m. tomorrow.",
+    "question": "会議の時間は、明日の午前十時（　　　）ましょう。",
+    "choices": [
+      "にし",
+      "になり",
+      "をし",
+      "でし"
+    ],
+    "answer": 0,
+    "correct_text": "にし",
+    "notes": "話し合って時間を決めるときは「〜にしましょう」を使うため、「にし」が正解です。「になりましょう」は不自然で、「をし」「でし」は誤用です。",
+    "question_ruby": "<ruby>会議<rt>かいぎ</rt></ruby>の<ruby>時間<rt>じかん</rt></ruby>は、<ruby>明日<rt>あした</rt></ruby>の<ruby>午前<rt>ごぜん</rt></ruby><ruby>十<rt>じゅう</rt></ruby><ruby>時<rt>じ</rt></ruby>（　　　）ましょう。",
+    "sentence_jp_ruby": "<ruby>会議<rt>かいぎ</rt></ruby>の<ruby>時間<rt>じかん</rt></ruby>は、<ruby>明日<rt>あした</rt></ruby>の<ruby>午前<rt>ごぜん</rt></ruby><ruby>十<rt>じゅう</rt></ruby><ruby>時<rt>じ</rt></ruby>にしましょう。",
+    "choices_ruby": [
+      "にし",
+      "になり",
+      "をし",
+      "でし"
+    ],
+    "correct_text_ruby": "にし"
+  },
+  {
+    "id": 255,
+    "grammar_id": 64,
+    "grammar": "にする（選択・決定）",
+    "reading": "にする",
+    "meaning_en": "to decide on ~; to choose ~ (ordering / selecting)",
+    "similar": "〜を選ぶ、〜を決める、〜をください、〜ことにする",
+    "sentence_jp": "健太さん、昼ごはんはカレーとそば、どちらにしますか。",
+    "sentence_furigana": "けんたさん、ひるごはんはカレーとそば、どちらにしますか。",
+    "sentence_en": "Kenta, between curry and soba for lunch, which one will you have?",
+    "question": "健太さん、昼ごはんはカレーとそば、どちら（　　　）か。",
+    "choices": [
+      "をします",
+      "にします",
+      "がします",
+      "でします"
+    ],
+    "answer": 1,
+    "correct_text": "にします",
+    "notes": "2つの候補からどちらを選ぶか尋ねるときは「どちらにしますか」が正解です。「をします」「がします」「でします」は選択の意味を表せません。",
+    "question_ruby": "<ruby>健太<rt>けんた</rt></ruby>さん、<ruby>昼<rt>ひる</rt></ruby>ごはんはカレーとそば、どちら（　　　）か。",
+    "sentence_jp_ruby": "<ruby>健太<rt>けんた</rt></ruby>さん、<ruby>昼<rt>ひる</rt></ruby>ごはんはカレーとそば、どちらにしますか。",
+    "choices_ruby": [
+      "をします",
+      "にします",
+      "がします",
+      "でします"
+    ],
+    "correct_text_ruby": "にします"
+  },
+  {
+    "id": 256,
+    "grammar_id": 64,
+    "grammar": "にする（選択・決定）",
+    "reading": "にする",
+    "meaning_en": "to decide on ~; to choose ~ (ordering / selecting)",
+    "similar": "〜を選ぶ、〜を決める、〜をください、〜ことにする",
+    "sentence_jp": "いろいろ見ましたが、私はこの青いノートにします。",
+    "sentence_furigana": "いろいろみましたが、わたしはこのあおいノートにします。",
+    "sentence_en": "I looked at several options, and I'll go with this blue notebook.",
+    "question": "いろいろ見ましたが、私はこの青いノートに（　　　）。",
+    "choices": [
+      "あります",
+      "います",
+      "します",
+      "ください"
+    ],
+    "answer": 2,
+    "correct_text": "します",
+    "notes": "いくつか見比べてから商品を選ぶ場面なので、「〜にします」の「します」が正解です。「ノートにあります／います／ください」は文法的に誤りです。",
+    "question_ruby": "いろいろ<ruby>見<rt>み</rt></ruby>ましたが、<ruby>私<rt>わたし</rt></ruby>はこの<ruby>青<rt>あお</rt></ruby>いノートに（　　　）。",
+    "sentence_jp_ruby": "いろいろ<ruby>見<rt>み</rt></ruby>ましたが、<ruby>私<rt>わたし</rt></ruby>はこの<ruby>青<rt>あお</rt></ruby>いノートにします。",
+    "choices_ruby": [
+      "あります",
+      "います",
+      "します",
+      "ください"
+    ],
+    "correct_text_ruby": "します"
+  },
+  {
+    "id": 257,
+    "grammar_id": 65,
+    "grammar": "に行く／来る（移動の目的）",
+    "reading": "にいく／くる",
+    "meaning_en": "go / come in order to do ~ (V-masu stem + に)",
+    "similar": "〜ために行く、〜て行く、〜へ〜に行く",
+    "sentence_jp": "週末、はるみの駅の近くへ新しいくつを買いに行きます。",
+    "sentence_furigana": "しゅうまつ、はるみのえきのちかくへあたらしいくつをかいにいきます。",
+    "sentence_en": "This weekend, I am going near Harumino Station to buy new shoes.",
+    "question": "週末、はるみの駅の近くへ新しいくつを（　　　）行きます。",
+    "choices": [
+      "買いに",
+      "買うに",
+      "買ってに",
+      "買いますに"
+    ],
+    "answer": 0,
+    "correct_text": "買いに",
+    "notes": "移動の目的を表すときは「動詞ます形語幹＋に＋行く」の形を使うため、「買いに」が正解です。辞書形・て形・ます形には「に」を付けられません。",
+    "question_ruby": "<ruby>週末<rt>しゅうまつ</rt></ruby>、はるみの<ruby>駅<rt>えき</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くへ<ruby>新<rt>あたら</rt></ruby>しいくつを（　　　）<ruby>行<rt>い</rt></ruby>きます。",
+    "sentence_jp_ruby": "<ruby>週末<rt>しゅうまつ</rt></ruby>、はるみの<ruby>駅<rt>えき</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くへ<ruby>新<rt>あたら</rt></ruby>しいくつを<ruby>買<rt>か</rt></ruby>いに<ruby>行<rt>い</rt></ruby>きます。",
+    "choices_ruby": [
+      "<ruby>買<rt>か</rt></ruby>いに",
+      "<ruby>買<rt>か</rt></ruby>うに",
+      "<ruby>買<rt>か</rt></ruby>ってに",
+      "<ruby>買<rt>か</rt></ruby>いますに"
+    ],
+    "correct_text_ruby": "<ruby>買<rt>か</rt></ruby>いに"
+  },
+  {
+    "id": 258,
+    "grammar_id": 65,
+    "grammar": "に行く／来る（移動の目的）",
+    "reading": "にいく／くる",
+    "meaning_en": "go / come in order to do ~ (V-masu stem + に)",
+    "similar": "〜ために行く、〜て行く、〜へ〜に行く",
+    "sentence_jp": "きのう、友達の渡辺さんがそらみの図書館へ本を借りに来ました。",
+    "sentence_furigana": "きのう、ともだちのわたなべさんがそらみのとしょかんへほんをかりにきました。",
+    "sentence_en": "Yesterday, my friend Watanabe-san came to Soramino Library to borrow a book.",
+    "question": "きのう、友達の渡辺さんがそらみの図書館へ本を（　　　）来ました。",
+    "choices": [
+      "借りるに",
+      "借りてに",
+      "借りに",
+      "借りますに"
+    ],
+    "answer": 2,
+    "correct_text": "借りに",
+    "notes": "グループ2動詞「借りる」のます形語幹「借り」に目的の「に」を付けた「借りに」が正解です。「借りるに」「借りてに」「借りますに」は誤りです。",
+    "question_ruby": "きのう、<ruby>友達<rt>ともだち</rt></ruby>の<ruby>渡辺<rt>わたなべ</rt></ruby>さんがそらみの<ruby>図書館<rt>としょかん</rt></ruby>へ<ruby>本<rt>ほん</rt></ruby>を（　　　）<ruby>来<rt>き</rt></ruby>ました。",
+    "sentence_jp_ruby": "きのう、<ruby>友達<rt>ともだち</rt></ruby>の<ruby>渡辺<rt>わたなべ</rt></ruby>さんがそらみの<ruby>図書館<rt>としょかん</rt></ruby>へ<ruby>本<rt>ほん</rt></ruby>を<ruby>借<rt>か</rt></ruby>りに<ruby>来<rt>き</rt></ruby>ました。",
+    "choices_ruby": [
+      "<ruby>借<rt>か</rt></ruby>りるに",
+      "<ruby>借<rt>か</rt></ruby>りてに",
+      "<ruby>借<rt>か</rt></ruby>りに",
+      "<ruby>借<rt>か</rt></ruby>りますに"
+    ],
+    "correct_text_ruby": "<ruby>借<rt>か</rt></ruby>りに"
+  },
+  {
+    "id": 259,
+    "grammar_id": 65,
+    "grammar": "に行く／来る（移動の目的）",
+    "reading": "にいく／くる",
+    "meaning_en": "go / come in order to do ~ (V-masu stem + に)",
+    "similar": "〜ために行く、〜て行く、〜へ〜に行く",
+    "sentence_jp": "お昼休みに、ことほ公園へ散歩に行きませんか。",
+    "sentence_furigana": "おひるやすみに、ことほこうえんへさんぽにいきませんか。",
+    "sentence_en": "Won't you go to Kotoho Park for a walk during lunch break?",
+    "question": "お昼休みに、ことほ公園へ（　　　）行きませんか。",
+    "choices": [
+      "散歩を",
+      "散歩に",
+      "散歩で",
+      "散歩が"
+    ],
+    "answer": 1,
+    "correct_text": "散歩に",
+    "notes": "動作名詞「散歩」に目的の助詞「に」を付けて移動の目的を表す「散歩に」が正解です。「散歩を行きませんか」「散歩で行きませんか」は不自然です。",
+    "question_ruby": "お<ruby>昼休<rt>ひるやす</rt></ruby>みに、ことほ<ruby>公園<rt>こうえん</rt></ruby>へ（　　　）<ruby>行<rt>い</rt></ruby>きませんか。",
+    "sentence_jp_ruby": "お<ruby>昼休<rt>ひるやす</rt></ruby>みに、ことほ<ruby>公園<rt>こうえん</rt></ruby>へ<ruby>散歩<rt>さんぽ</rt></ruby>に<ruby>行<rt>い</rt></ruby>きませんか。",
+    "choices_ruby": [
+      "<ruby>散歩<rt>さんぽ</rt></ruby>を",
+      "<ruby>散歩<rt>さんぽ</rt></ruby>に",
+      "<ruby>散歩<rt>さんぽ</rt></ruby>で",
+      "<ruby>散歩<rt>さんぽ</rt></ruby>が"
+    ],
+    "correct_text_ruby": "<ruby>散歩<rt>さんぽ</rt></ruby>に"
+  },
+  {
+    "id": 260,
+    "grammar_id": 65,
+    "grammar": "に行く／来る（移動の目的）",
+    "reading": "にいく／くる",
+    "meaning_en": "go / come in order to do ~ (V-masu stem + に)",
+    "similar": "〜ために行く、〜て行く、〜へ〜に行く",
+    "sentence_jp": "日曜日、デパートへ母のプレゼントを見に行きました。",
+    "sentence_furigana": "にちようび、デパートへははのプレゼントをみにいきました。",
+    "sentence_en": "On Sunday, I went to the department store to look at gifts for my mother.",
+    "question": "日曜日、デパートへ母のプレゼントを見（　　　）行きました。",
+    "choices": [
+      "を",
+      "で",
+      "から",
+      "に"
+    ],
+    "answer": 3,
+    "correct_text": "に",
+    "notes": "動詞のます形語幹「見」と移動動詞「行きました」を結んで目的を表す助詞は「に」だけです。「を」「で」「から」は目的を表せません。",
+    "question_ruby": "<ruby>日曜日<rt>にちようび</rt></ruby>、デパートへ<ruby>母<rt>はは</rt></ruby>のプレゼントを<ruby>見<rt>み</rt></ruby>（　　　）<ruby>行<rt>い</rt></ruby>きました。",
+    "sentence_jp_ruby": "<ruby>日曜日<rt>にちようび</rt></ruby>、デパートへ<ruby>母<rt>はは</rt></ruby>のプレゼントを<ruby>見<rt>み</rt></ruby>に<ruby>行<rt>い</rt></ruby>きました。",
+    "choices_ruby": [
+      "を",
+      "で",
+      "から",
+      "に"
+    ],
+    "correct_text_ruby": "に"
+  },
+  {
+    "id": 261,
+    "grammar_id": 66,
+    "grammar": "をください（依頼・注文）",
+    "reading": "をください",
+    "meaning_en": "please give me ~ (ordering / requesting an item)",
+    "similar": "〜をお願いします、〜にします、〜てください、〜をいただけますか",
+    "sentence_jp": "すみません、ホットコーヒーを一つください。",
+    "sentence_furigana": "すみません、ホットコーヒーをひとつください。",
+    "sentence_en": "Excuse me, please give me one hot coffee.",
+    "question": "すみません、ホットコーヒーを一つ（　　　）。",
+    "choices": [
+      "します",
+      "ください",
+      "なります",
+      "いきます"
+    ],
+    "answer": 1,
+    "correct_text": "ください",
+    "notes": "カフェで飲み物を注文するときは「名詞＋を＋数量＋ください」を使うため、「ください」が正解です。「を一つします／なります／いきます」は誤りです。",
+    "question_ruby": "すみません、ホットコーヒーを<ruby>一<rt>ひと</rt></ruby>つ（　　　）。",
+    "sentence_jp_ruby": "すみません、ホットコーヒーを<ruby>一<rt>ひと</rt></ruby>つください。",
+    "choices_ruby": [
+      "します",
+      "ください",
+      "なります",
+      "いきます"
+    ],
+    "correct_text_ruby": "ください"
+  },
+  {
+    "id": 262,
+    "grammar_id": 66,
+    "grammar": "をください（依頼・注文）",
+    "reading": "をください",
+    "meaning_en": "please give me ~ (ordering / requesting an item)",
+    "similar": "〜をお願いします、〜にします、〜てください、〜をいただけますか",
+    "sentence_jp": "駅の売店で、「この地図をください」と言いました。",
+    "sentence_furigana": "えきのばいてんで、「このちずをください」といいました。",
+    "sentence_en": "At the station kiosk, I said, 'Please give me this map.'",
+    "question": "駅の売店で、「この地図（　　　）ください」と言いました。",
+    "choices": [
+      "に",
+      "で",
+      "へ",
+      "を"
+    ],
+    "answer": 3,
+    "correct_text": "を",
+    "notes": "欲しい品物を頼むときは目的語の助詞「を」を使って「〜をください」とするため、「を」が正解です。「に」「で」「へ」は品物の依頼に使えません。",
+    "question_ruby": "<ruby>駅<rt>えき</rt></ruby>の<ruby>売店<rt>ばいてん</rt></ruby>で、「この<ruby>地図<rt>ちず</rt></ruby>（　　　）ください」と<ruby>言<rt>い</rt></ruby>いました。",
+    "sentence_jp_ruby": "<ruby>駅<rt>えき</rt></ruby>の<ruby>売店<rt>ばいてん</rt></ruby>で、「この<ruby>地図<rt>ちず</rt></ruby>をください」と<ruby>言<rt>い</rt></ruby>いました。",
+    "choices_ruby": [
+      "に",
+      "で",
+      "へ",
+      "を"
+    ],
+    "correct_text_ruby": "を"
+  },
+  {
+    "id": 263,
+    "grammar_id": 66,
+    "grammar": "をください（依頼・注文）",
+    "reading": "をください",
+    "meaning_en": "please give me ~ (ordering / requesting an item)",
+    "similar": "〜をお願いします、〜にします、〜てください、〜をいただけますか",
+    "sentence_jp": "パン屋で、「あんパンを二つください」と注文しました。",
+    "sentence_furigana": "パンやで、「あんパンをふたつください」とちゅうもんしました。",
+    "sentence_en": "At the bakery, I ordered, 'Please give me two anpan.'",
+    "question": "パン屋で、「あんパンを二つ（　　　）」と注文しました。",
+    "choices": [
+      "ください",
+      "なります",
+      "すぎます",
+      "つもりです"
+    ],
+    "answer": 0,
+    "correct_text": "ください",
+    "notes": "お店で品物を注文する文なので「〜を二つください」の「ください」が正解です。「なります」「すぎます」「つもりです」は注文表現になりません。",
+    "question_ruby": "パン<ruby>屋<rt>や</rt></ruby>で、「あんパンを<ruby>二<rt>ふた</rt></ruby>つ（　　　）」と<ruby>注文<rt>ちゅうもん</rt></ruby>しました。",
+    "sentence_jp_ruby": "パン<ruby>屋<rt>や</rt></ruby>で、「あんパンを<ruby>二<rt>ふた</rt></ruby>つください」と<ruby>注文<rt>ちゅうもん</rt></ruby>しました。",
+    "choices_ruby": [
+      "ください",
+      "なります",
+      "すぎます",
+      "つもりです"
+    ],
+    "correct_text_ruby": "ください"
+  },
+  {
+    "id": 264,
+    "grammar_id": 66,
+    "grammar": "をください（依頼・注文）",
+    "reading": "をください",
+    "meaning_en": "please give me ~ (ordering / requesting an item)",
+    "similar": "〜をお願いします、〜にします、〜てください、〜をいただけますか",
+    "sentence_jp": "すみません、はるみの大学のパンフレットをください。",
+    "sentence_furigana": "すみません、はるみのだいがくのパンフレットをください。",
+    "sentence_en": "Excuse me, please give me a brochure for Harumino University.",
+    "question": "すみません、はるみの大学のパンフレット（　　　）。",
+    "choices": [
+      "にください",
+      "でください",
+      "をください",
+      "へください"
+    ],
+    "answer": 2,
+    "correct_text": "をください",
+    "notes": "窓口などでパンフレットをもらいたいときは「名詞＋をください」を使うため、「をください」が正解です。「に」「で」「へ」は接続できません。",
+    "question_ruby": "すみません、はるみの<ruby>大学<rt>だいがく</rt></ruby>のパンフレット（　　　）。",
+    "sentence_jp_ruby": "すみません、はるみの<ruby>大学<rt>だいがく</rt></ruby>のパンフレットをください。",
+    "choices_ruby": [
+      "にください",
+      "でください",
+      "をください",
+      "へください"
+    ],
+    "correct_text_ruby": "をください"
+  },
+  {
+    "id": 265,
+    "grammar_id": 67,
+    "grammar": "はどうですか（提案・感想を尋ねる）",
+    "reading": "はどうですか",
+    "meaning_en": "how about ~? / how is ~?",
+    "similar": "〜はいかがですか、〜ませんか、〜はどうでしたか、〜たらどうですか",
+    "sentence_jp": "鈴木さん、のどがかわきましたね。冷たいお茶はどうですか。",
+    "sentence_furigana": "すずきさん、のどがかわきましたね。つめたいおちゃはどうですか。",
+    "sentence_en": "Suzuki-san, you must be thirsty. How about some cold tea?",
+    "question": "鈴木さん、のどがかわきましたね。冷たいお茶（　　　）。",
+    "choices": [
+      "をください",
+      "になりました",
+      "はどうですか",
+      "すぎます"
+    ],
+    "answer": 2,
+    "correct_text": "はどうですか",
+    "notes": "のどがかわいた相手に飲み物を優しく勧める場面なので、「はどうですか」が正解です。「をください」は自分がもらう表現で逆になります。",
+    "question_ruby": "<ruby>鈴木<rt>すずき</rt></ruby>さん、のどがかわきましたね。<ruby>冷<rt>つめ</rt></ruby>たいお<ruby>茶<rt>ちゃ</rt></ruby>（　　　）。",
+    "sentence_jp_ruby": "<ruby>鈴木<rt>すずき</rt></ruby>さん、のどがかわきましたね。<ruby>冷<rt>つめ</rt></ruby>たいお<ruby>茶<rt>ちゃ</rt></ruby>はどうですか。",
+    "choices_ruby": [
+      "をください",
+      "になりました",
+      "はどうですか",
+      "すぎます"
+    ],
+    "correct_text_ruby": "はどうですか"
+  },
+  {
+    "id": 266,
+    "grammar_id": 67,
+    "grammar": "はどうですか（提案・感想を尋ねる）",
+    "reading": "はどうですか",
+    "meaning_en": "how about ~? / how is ~?",
+    "similar": "〜はいかがですか、〜ませんか、〜はどうでしたか、〜たらどうですか",
+    "sentence_jp": "新しいアパートでの生活はどうですか。もう慣れましたか。",
+    "sentence_furigana": "あたらしいアパートでのせいかつはどうですか。もうなれましたか。",
+    "sentence_en": "How is life in your new apartment? Have you gotten used to it yet?",
+    "question": "新しいアパートでの生活（　　　）。もう慣れましたか。",
+    "choices": [
+      "はどうですか",
+      "をどうですか",
+      "にどうですか",
+      "でどうですか"
+    ],
+    "answer": 0,
+    "correct_text": "はどうですか",
+    "notes": "相手の生活の様子や感想を尋ねるときは主題の助詞「は」を使って「はどうですか」とするのが正解です。「を」「に」「で」は接続できません。",
+    "question_ruby": "<ruby>新<rt>あたら</rt></ruby>しいアパートでの<ruby>生活<rt>せいかつ</rt></ruby>（　　　）。もう<ruby>慣<rt>な</rt></ruby>れましたか。",
+    "sentence_jp_ruby": "<ruby>新<rt>あたら</rt></ruby>しいアパートでの<ruby>生活<rt>せいかつ</rt></ruby>はどうですか。もう<ruby>慣<rt>な</rt></ruby>れましたか。",
+    "choices_ruby": [
+      "はどうですか",
+      "をどうですか",
+      "にどうですか",
+      "でどうですか"
+    ],
+    "correct_text_ruby": "はどうですか"
+  },
+  {
+    "id": 267,
+    "grammar_id": 67,
+    "grammar": "はどうですか（提案・感想を尋ねる）",
+    "reading": "はどうですか",
+    "meaning_en": "how about ~? / how is ~?",
+    "similar": "〜はいかがですか、〜ませんか、〜はどうでしたか、〜たらどうですか",
+    "sentence_jp": "今度の土曜日、映画を見に行きませんか。午後二時ごろはどうですか。",
+    "sentence_furigana": "こんどのどようび、えいがをみにいきませんか。ごごにじごろはどうですか。",
+    "sentence_en": "Won't you go see a movie this Saturday? How about around 2 p.m.?",
+    "question": "今度の土曜日、映画を見に行きませんか。午後二時ごろ（　　　）。",
+    "choices": [
+      "はいつですか",
+      "はどこですか",
+      "はだれですか",
+      "はどうですか"
+    ],
+    "answer": 3,
+    "correct_text": "はどうですか",
+    "notes": "「午後二時ごろ」という具体的な時刻を提案して相手の都合を尋ねているため、「はどうですか」が正解です。「いつ・どこ・だれ」は文意に合いません。",
+    "question_ruby": "<ruby>今度<rt>こんど</rt></ruby>の<ruby>土曜日<rt>どようび</rt></ruby>、<ruby>映画<rt>えいが</rt></ruby>を<ruby>見<rt>み</rt></ruby>に<ruby>行<rt>い</rt></ruby>きませんか。<ruby>午後<rt>ごご</rt></ruby><ruby>二<rt>に</rt></ruby><ruby>時<rt>じ</rt></ruby>ごろ（　　　）。",
+    "sentence_jp_ruby": "<ruby>今度<rt>こんど</rt></ruby>の<ruby>土曜日<rt>どようび</rt></ruby>、<ruby>映画<rt>えいが</rt></ruby>を<ruby>見<rt>み</rt></ruby>に<ruby>行<rt>い</rt></ruby>きませんか。<ruby>午後<rt>ごご</rt></ruby><ruby>二<rt>に</rt></ruby><ruby>時<rt>じ</rt></ruby>ごろはどうですか。",
+    "choices_ruby": [
+      "はいつですか",
+      "はどこですか",
+      "はだれですか",
+      "はどうですか"
+    ],
+    "correct_text_ruby": "はどうですか"
+  },
+  {
+    "id": 268,
+    "grammar_id": 67,
+    "grammar": "はどうですか（提案・感想を尋ねる）",
+    "reading": "はどうですか",
+    "meaning_en": "how about ~? / how is ~?",
+    "similar": "〜はいかがですか、〜ませんか、〜はどうでしたか、〜たらどうですか",
+    "sentence_jp": "ななほカフェのケーキは初めてですね。味はどうですか。",
+    "sentence_furigana": "ななほカフェのケーキははじめてですね。あじはどうですか。",
+    "sentence_en": "This is your first time having Nanaho Cafe's cake, right? How is the taste?",
+    "question": "ななほカフェのケーキは初めてですね。味（　　　）。",
+    "choices": [
+      "をどうですか",
+      "はどうですか",
+      "にどうですか",
+      "でどうですか"
+    ],
+    "answer": 1,
+    "correct_text": "はどうですか",
+    "notes": "食べたケーキの感想を尋ねる表現は「味はどうですか」が正解です。「どうですか」の前に「を・に・で」を置くことはできません。",
+    "question_ruby": "ななほカフェのケーキは<ruby>初<rt>はじ</rt></ruby>めてですね。<ruby>味<rt>あじ</rt></ruby>（　　　）。",
+    "sentence_jp_ruby": "ななほカフェのケーキは<ruby>初<rt>はじ</rt></ruby>めてですね。<ruby>味<rt>あじ</rt></ruby>はどうですか。",
+    "choices_ruby": [
+      "をどうですか",
+      "はどうですか",
+      "にどうですか",
+      "でどうですか"
+    ],
+    "correct_text_ruby": "はどうですか"
+  },
+  {
+    "id": 269,
+    "grammar_id": 68,
+    "grammar": "たり〜たりする（動作・状態の代表例示）",
+    "reading": "たり〜たりする",
+    "meaning_en": "do things like A and B",
+    "similar": "〜て〜て、〜し〜し、〜や〜など",
+    "sentence_jp": "休みの日は、家で音楽を聞いたり、本を読んだりします。",
+    "sentence_furigana": "やすみのひは、いえでおんがくをきいたり、ほんをよんだりします。",
+    "sentence_en": "On my days off, I do things like listen to music and read books at home.",
+    "question": "休みの日は、家で音楽を聞いたり、本を（　　　）。",
+    "choices": [
+      "読むたりします",
+      "読んだりします",
+      "読んでたりします",
+      "読んだりです"
+    ],
+    "answer": 1,
+    "correct_text": "読んだりします",
+    "notes": "「読む」のた形は「読んだ」なので「読んだり」となり、文末は必ず「します」で結ぶため「読んだりします」が正解です。「読んだりです」は誤りです。",
+    "question_ruby": "<ruby>休<rt>やす</rt></ruby>みの<ruby>日<rt>ひ</rt></ruby>は、<ruby>家<rt>いえ</rt></ruby>で<ruby>音楽<rt>おんがく</rt></ruby>を<ruby>聞<rt>き</rt></ruby>いたり、<ruby>本<rt>ほん</rt></ruby>を（　　　）。",
+    "sentence_jp_ruby": "<ruby>休<rt>やす</rt></ruby>みの<ruby>日<rt>ひ</rt></ruby>は、<ruby>家<rt>いえ</rt></ruby>で<ruby>音楽<rt>おんがく</rt></ruby>を<ruby>聞<rt>き</rt></ruby>いたり、<ruby>本<rt>ほん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んだりします。",
+    "choices_ruby": [
+      "<ruby>読<rt>よ</rt></ruby>むたりします",
+      "<ruby>読<rt>よ</rt></ruby>んだりします",
+      "<ruby>読<rt>よ</rt></ruby>んでたりします",
+      "<ruby>読<rt>よ</rt></ruby>んだりです"
+    ],
+    "correct_text_ruby": "<ruby>読<rt>よ</rt></ruby>んだりします"
+  },
+  {
+    "id": 270,
+    "grammar_id": 68,
+    "grammar": "たり〜たりする（動作・状態の代表例示）",
+    "reading": "たり〜たりする",
+    "meaning_en": "do things like A and B",
+    "similar": "〜て〜て、〜し〜し、〜や〜など",
+    "sentence_jp": "週末はことほ公園を散歩したり、カフェで休んだりしました。",
+    "sentence_furigana": "しゅうまつはことほこうえんをさんぽしたり、カフェでやすんだりしました。",
+    "sentence_en": "Over the weekend, I did things like take a walk in Kotoho Park and relax at a cafe.",
+    "question": "週末はことほ公園を散歩したり、カフェで（　　　）しました。",
+    "choices": [
+      "休みたり",
+      "休むたり",
+      "休んでり",
+      "休んだり"
+    ],
+    "answer": 3,
+    "correct_text": "休んだり",
+    "notes": "「休む」のた形は「休んだ」なので、「り」を付けた「休んだり」が正解です。ます形語幹・辞書形・て形に「たり／り」は付けられません。",
+    "question_ruby": "<ruby>週末<rt>しゅうまつ</rt></ruby>はことほ<ruby>公園<rt>こうえん</rt></ruby>を<ruby>散歩<rt>さんぽ</rt></ruby>したり、カフェで（　　　）しました。",
+    "sentence_jp_ruby": "<ruby>週末<rt>しゅうまつ</rt></ruby>はことほ<ruby>公園<rt>こうえん</rt></ruby>を<ruby>散歩<rt>さんぽ</rt></ruby>したり、カフェで<ruby>休<rt>やす</rt></ruby>んだりしました。",
+    "choices_ruby": [
+      "<ruby>休<rt>やす</rt></ruby>みたり",
+      "<ruby>休<rt>やす</rt></ruby>むたり",
+      "<ruby>休<rt>やす</rt></ruby>んでり",
+      "<ruby>休<rt>やす</rt></ruby>んだり"
+    ],
+    "correct_text_ruby": "<ruby>休<rt>やす</rt></ruby>んだり"
+  },
+  {
+    "id": 271,
+    "grammar_id": 68,
+    "grammar": "たり〜たりする（動作・状態の代表例示）",
+    "reading": "たり〜たりする",
+    "meaning_en": "do things like A and B",
+    "similar": "〜て〜て、〜し〜し、〜や〜など",
+    "sentence_jp": "きのうは部屋のそうじをしたり、せんたくをしたりしました。",
+    "sentence_furigana": "きのうはへやのそうじをしたり、せんたくをしたりしました。",
+    "sentence_en": "Yesterday I did things like clean my room and do the laundry.",
+    "question": "きのうは部屋のそうじを（　　　）、せんたくをしたりしました。",
+    "choices": [
+      "したり",
+      "して",
+      "する",
+      "します"
+    ],
+    "answer": 0,
+    "correct_text": "したり",
+    "notes": "後ろが「せんたくをしたりしました」と例示の形になっているため、前の動作も同じく「したり」でそろえるのが正解です。「て形」は混ぜられません。",
+    "question_ruby": "きのうは<ruby>部屋<rt>へや</rt></ruby>のそうじを（　　　）、せんたくをしたりしました。",
+    "sentence_jp_ruby": "きのうは<ruby>部屋<rt>へや</rt></ruby>のそうじをしたり、せんたくをしたりしました。",
+    "choices_ruby": [
+      "したり",
+      "して",
+      "する",
+      "します"
+    ],
+    "correct_text_ruby": "したり"
+  },
+  {
+    "id": 272,
+    "grammar_id": 68,
+    "grammar": "たり〜たりする（動作・状態の代表例示）",
+    "reading": "たり〜たりする",
+    "meaning_en": "do things like A and B",
+    "similar": "〜て〜て、〜し〜し、〜や〜など",
+    "sentence_jp": "さいきんは暖かくなったり、寒くなったりしますね。",
+    "sentence_furigana": "さいきんはあたたかくなったり、さむくなったりしますね。",
+    "sentence_en": "Lately it keeps getting warm and then getting cold, doesn't it?",
+    "question": "さいきんは暖かく（　　　）、寒くなったりしますね。",
+    "choices": [
+      "なるたり",
+      "なってり",
+      "なったり",
+      "なりますたり"
+    ],
+    "answer": 2,
+    "correct_text": "なったり",
+    "notes": "動詞「なる」のた形「なった」に「り」を付けて状態の変化がくり返される様子を表す「なったり」が正解です。ほかの3つは誤った活用形です。",
+    "question_ruby": "さいきんは<ruby>暖<rt>あたた</rt></ruby>かく（　　　）、<ruby>寒<rt>さむ</rt></ruby>くなったりしますね。",
+    "sentence_jp_ruby": "さいきんは<ruby>暖<rt>あたた</rt></ruby>かくなったり、<ruby>寒<rt>さむ</rt></ruby>くなったりしますね。",
+    "choices_ruby": [
+      "なるたり",
+      "なってり",
+      "なったり",
+      "なりますたり"
+    ],
+    "correct_text_ruby": "なったり"
+  },
+  {
+    "id": 273,
+    "grammar_id": 69,
+    "grammar": "とき（時を表す従属節）",
+    "reading": "とき",
+    "meaning_en": "when ~ (connecting V-dictionary / V-ta / Adj / Noun + とき)",
+    "similar": "〜まえに、〜あとで、〜あいだに、〜たら",
+    "sentence_jp": "うちへ帰るとき、はるみの駅の前の店でパンを買いました。",
+    "sentence_furigana": "うちへかえるとき、はるみのえきのまえのみせでパンをかいました。",
+    "sentence_en": "On my way home, I bought bread at the shop in front of Harumino Station.",
+    "question": "うちへ（　　　）、はるみの駅の前の店でパンを買いました。",
+    "choices": [
+      "帰るとき",
+      "帰りますとき",
+      "帰ってとき",
+      "帰るのとき"
+    ],
+    "answer": 0,
+    "correct_text": "帰るとき",
+    "notes": "「とき」の前は動詞の普通形を使うため「帰るとき」が正解です。「帰りますとき」は丁寧形、「帰ってとき」「帰るのとき」は接続誤りです。",
+    "question_ruby": "うちへ（　　　）、はるみの<ruby>駅<rt>えき</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>の<ruby>店<rt>みせ</rt></ruby>でパンを<ruby>買<rt>か</rt></ruby>いました。",
+    "sentence_jp_ruby": "うちへ<ruby>帰<rt>かえ</rt></ruby>るとき、はるみの<ruby>駅<rt>えき</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>の<ruby>店<rt>みせ</rt></ruby>でパンを<ruby>買<rt>か</rt></ruby>いました。",
+    "choices_ruby": [
+      "<ruby>帰<rt>かえ</rt></ruby>るとき",
+      "<ruby>帰<rt>かえ</rt></ruby>りますとき",
+      "<ruby>帰<rt>かえ</rt></ruby>ってとき",
+      "<ruby>帰<rt>かえ</rt></ruby>るのとき"
+    ],
+    "correct_text_ruby": "<ruby>帰<rt>かえ</rt></ruby>るとき"
+  },
+  {
+    "id": 274,
+    "grammar_id": 69,
+    "grammar": "とき（時を表す従属節）",
+    "reading": "とき",
+    "meaning_en": "when ~ (connecting V-dictionary / V-ta / Adj / Noun + とき)",
+    "similar": "〜まえに、〜あとで、〜あいだに、〜たら",
+    "sentence_jp": "休みのとき、そらみの図書館でゆっくり本を読みます。",
+    "sentence_furigana": "やすみのとき、そらみのとしょかんでゆっくりほんをよみます。",
+    "sentence_en": "When I have a day off, I read books at a leisurely pace at Soramino Library.",
+    "question": "（　　　）、そらみの図書館でゆっくり本を読みます。",
+    "choices": [
+      "休みとき",
+      "休みのとき",
+      "休みなとき",
+      "休みですとき"
+    ],
+    "answer": 1,
+    "correct_text": "休みのとき",
+    "notes": "「休み」は名詞なので「名詞＋の＋とき」の形にします。「休みとき」「休みなとき」「休みですとき」はいずれも接続ルールに反します。",
+    "question_ruby": "（　　　）、そらみの<ruby>図書館<rt>としょかん</rt></ruby>でゆっくり<ruby>本<rt>ほん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>みます。",
+    "sentence_jp_ruby": "<ruby>休<rt>やす</rt></ruby>みのとき、そらみの<ruby>図書館<rt>としょかん</rt></ruby>でゆっくり<ruby>本<rt>ほん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>みます。",
+    "choices_ruby": [
+      "<ruby>休<rt>やす</rt></ruby>みとき",
+      "<ruby>休<rt>やす</rt></ruby>みのとき",
+      "<ruby>休<rt>やす</rt></ruby>みなとき",
+      "<ruby>休<rt>やす</rt></ruby>みですとき"
+    ],
+    "correct_text_ruby": "<ruby>休<rt>やす</rt></ruby>みのとき"
+  },
+  {
+    "id": 275,
+    "grammar_id": 69,
+    "grammar": "とき（時を表す従属節）",
+    "reading": "とき",
+    "meaning_en": "when ~ (connecting V-dictionary / V-ta / Adj / Noun + とき)",
+    "similar": "〜まえに、〜あとで、〜あいだに、〜たら",
+    "sentence_jp": "ひまなとき、ななほカフェでコーヒーを飲みながら勉強します。",
+    "sentence_furigana": "ひまなとき、ななほカフェでコーヒーをのみながらべんきょうします。",
+    "sentence_en": "When I am free, I study at Nanaho Cafe while drinking coffee.",
+    "question": "（　　　）、ななほカフェでコーヒーを飲みながら勉強します。",
+    "choices": [
+      "ひまとき",
+      "ひまのとき",
+      "ひまなとき",
+      "ひまですとき"
+    ],
+    "answer": 2,
+    "correct_text": "ひまなとき",
+    "notes": "「ひま」はな形容詞なので「な」を付けて「ひまなとき」にします。名詞用の「の」や丁寧形「です」、助詞なしの「ひまとき」は誤りです。",
+    "question_ruby": "（　　　）、ななほカフェでコーヒーを<ruby>飲<rt>の</rt></ruby>みながら<ruby>勉強<rt>べんきょう</rt></ruby>します。",
+    "sentence_jp_ruby": "ひまなとき、ななほカフェでコーヒーを<ruby>飲<rt>の</rt></ruby>みながら<ruby>勉強<rt>べんきょう</rt></ruby>します。",
+    "choices_ruby": [
+      "ひまとき",
+      "ひまのとき",
+      "ひまなとき",
+      "ひまですとき"
+    ],
+    "correct_text_ruby": "ひまなとき"
+  },
+  {
+    "id": 276,
+    "grammar_id": 69,
+    "grammar": "とき（時を表す従属節）",
+    "reading": "とき",
+    "meaning_en": "when ~ (connecting V-dictionary / V-ta / Adj / Noun + とき)",
+    "similar": "〜まえに、〜あとで、〜あいだに、〜たら",
+    "sentence_jp": "ご飯を食べるとき、「いただきます」と言います。",
+    "sentence_furigana": "ごはんをたべるとき、「いただきます」といいます。",
+    "sentence_en": "When we are about to eat a meal, we say 'Itadakimasu.'",
+    "question": "ご飯を（　　　）、「いただきます」と言います。",
+    "choices": [
+      "食べたとき",
+      "食べますとき",
+      "食べないとき",
+      "食べるとき"
+    ],
+    "answer": 3,
+    "correct_text": "食べるとき",
+    "notes": "「いただきます」は食べる前のあいさつなので、辞書形「食べるとき」が正解です。「食べたとき」は食後、「食べますとき」は接続誤りです。",
+    "question_ruby": "ご<ruby>飯<rt>はん</rt></ruby>を（　　　）、「いただきます」と<ruby>言<rt>い</rt></ruby>います。",
+    "sentence_jp_ruby": "ご<ruby>飯<rt>はん</rt></ruby>を<ruby>食<rt>た</rt></ruby>べるとき、「いただきます」と<ruby>言<rt>い</rt></ruby>います。",
+    "choices_ruby": [
+      "<ruby>食<rt>た</rt></ruby>べたとき",
+      "<ruby>食<rt>た</rt></ruby>べますとき",
+      "<ruby>食<rt>た</rt></ruby>べないとき",
+      "<ruby>食<rt>た</rt></ruby>べるとき"
+    ],
+    "correct_text_ruby": "<ruby>食<rt>た</rt></ruby>べるとき"
+  },
+  {
+    "id": 277,
+    "grammar_id": 70,
+    "grammar": "ながら（同時進行）",
+    "reading": "ながら",
+    "meaning_en": "while doing A, do B (same subject simultaneous actions)",
+    "similar": "〜あいだに、〜まま、〜て、〜ときに",
+    "sentence_jp": "健太さんはいつも音楽を聞きながら、部屋をそうじします。",
+    "sentence_furigana": "けんたさんはいつもおんがくをききながら、へやをそうじします。",
+    "sentence_en": "Kenta always cleans his room while listening to music.",
+    "question": "健太さんはいつも音楽を（　　　）、部屋をそうじします。",
+    "choices": [
+      "聞くながら",
+      "聞きながら",
+      "聞いてながら",
+      "聞いたながら"
+    ],
+    "answer": 1,
+    "correct_text": "聞きながら",
+    "notes": "「ながら」は動詞のます形語幹に付くため、「聞きます→聞きながら」が正解です。辞書形「聞く」・て形「聞いて」・た形「聞いた」には接続しません。",
+    "question_ruby": "<ruby>健太<rt>けんた</rt></ruby>さんはいつも<ruby>音楽<rt>おんがく</rt></ruby>を（　　　）、<ruby>部屋<rt>へや</rt></ruby>をそうじします。",
+    "sentence_jp_ruby": "<ruby>健太<rt>けんた</rt></ruby>さんはいつも<ruby>音楽<rt>おんがく</rt></ruby>を<ruby>聞<rt>き</rt></ruby>きながら、<ruby>部屋<rt>へや</rt></ruby>をそうじします。",
+    "choices_ruby": [
+      "<ruby>聞<rt>き</rt></ruby>くながら",
+      "<ruby>聞<rt>き</rt></ruby>きながら",
+      "<ruby>聞<rt>き</rt></ruby>いてながら",
+      "<ruby>聞<rt>き</rt></ruby>いたながら"
+    ],
+    "correct_text_ruby": "<ruby>聞<rt>き</rt></ruby>きながら"
+  },
+  {
+    "id": 278,
+    "grammar_id": 70,
+    "grammar": "ながら（同時進行）",
+    "reading": "ながら",
+    "meaning_en": "while doing A, do B (same subject simultaneous actions)",
+    "similar": "〜あいだに、〜まま、〜て、〜ときに",
+    "sentence_jp": "ななほカフェでコーヒーを飲みながら、友達と楽しく話しました。",
+    "sentence_furigana": "ななほカフェでコーヒーをのみながら、ともだちとたのしくはなしました。",
+    "sentence_en": "I had a fun chat with my friend while drinking coffee at Nanaho Cafe.",
+    "question": "ななほカフェでコーヒーを（　　　）、友達と楽しく話しました。",
+    "choices": [
+      "飲んでながら",
+      "飲むながら",
+      "飲んだながら",
+      "飲みながら"
+    ],
+    "answer": 3,
+    "correct_text": "飲みながら",
+    "notes": "「飲む」のます形語幹「飲み」に「ながら」を付けた「飲みながら」が正解です。て形「飲んで」や辞書形「飲む」・た形には付きません。",
+    "question_ruby": "ななほカフェでコーヒーを（　　　）、<ruby>友達<rt>ともだち</rt></ruby>と<ruby>楽<rt>たの</rt></ruby>しく<ruby>話<rt>はな</rt></ruby>しました。",
+    "sentence_jp_ruby": "ななほカフェでコーヒーを<ruby>飲<rt>の</rt></ruby>みながら、<ruby>友達<rt>ともだち</rt></ruby>と<ruby>楽<rt>たの</rt></ruby>しく<ruby>話<rt>はな</rt></ruby>しました。",
+    "choices_ruby": [
+      "<ruby>飲<rt>の</rt></ruby>んでながら",
+      "<ruby>飲<rt>の</rt></ruby>むながら",
+      "<ruby>飲<rt>の</rt></ruby>んだながら",
+      "<ruby>飲<rt>の</rt></ruby>みながら"
+    ],
+    "correct_text_ruby": "<ruby>飲<rt>の</rt></ruby>みながら"
+  },
+  {
+    "id": 279,
+    "grammar_id": 70,
+    "grammar": "ながら（同時進行）",
+    "reading": "ながら",
+    "meaning_en": "while doing A, do B (same subject simultaneous actions)",
+    "similar": "〜あいだに、〜まま、〜て、〜ときに",
+    "sentence_jp": "彩さんは、はるみの大学へ通いながら、週に三回アルバイトをしています。",
+    "sentence_furigana": "あやさんは、はるみのだいがくへかよいながら、しゅうにさんかいアルバイトをしています。",
+    "sentence_en": "Aya works a part-time job three times a week while attending Harumino University.",
+    "question": "彩さんは、はるみの大学へ（　　　）、週に三回アルバイトをしています。",
+    "choices": [
+      "通いながら",
+      "通うながら",
+      "通ってながら",
+      "通いますながら"
+    ],
+    "answer": 0,
+    "correct_text": "通いながら",
+    "notes": "「通います」の「ます」を取った語幹「通い」に「ながら」を付けます。長期的な並行活動も「ながら」で表せ、他の三つは接続誤りです。",
+    "question_ruby": "<ruby>彩<rt>あや</rt></ruby>さんは、はるみの<ruby>大学<rt>だいがく</rt></ruby>へ（　　　）、<ruby>週<rt>しゅう</rt></ruby>に<ruby>三<rt>さん</rt></ruby><ruby>回<rt>かい</rt></ruby>アルバイトをしています。",
+    "sentence_jp_ruby": "<ruby>彩<rt>あや</rt></ruby>さんは、はるみの<ruby>大学<rt>だいがく</rt></ruby>へ<ruby>通<rt>かよ</rt></ruby>いながら、<ruby>週<rt>しゅう</rt></ruby>に<ruby>三<rt>さん</rt></ruby><ruby>回<rt>かい</rt></ruby>アルバイトをしています。",
+    "choices_ruby": [
+      "<ruby>通<rt>かよ</rt></ruby>いながら",
+      "<ruby>通<rt>かよ</rt></ruby>うながら",
+      "<ruby>通<rt>とお</rt></ruby>ってながら",
+      "<ruby>通<rt>かよ</rt></ruby>いますながら"
+    ],
+    "correct_text_ruby": "<ruby>通<rt>かよ</rt></ruby>いながら"
+  },
+  {
+    "id": 280,
+    "grammar_id": 70,
+    "grammar": "ながら（同時進行）",
+    "reading": "ながら",
+    "meaning_en": "while doing A, do B (same subject simultaneous actions)",
+    "similar": "〜あいだに、〜まま、〜て、〜ときに",
+    "sentence_jp": "スマホを見ながら歩くのは危ないので、気をつけてください。",
+    "sentence_furigana": "スマホをみながらあるくのはあぶないので、きをつけてください。",
+    "sentence_en": "Walking while looking at your smartphone is dangerous, so please be careful.",
+    "question": "スマホを（　　　）歩くのは危ないので、気をつけてください。",
+    "choices": [
+      "見るながら",
+      "見てながら",
+      "見ながら",
+      "見たながら"
+    ],
+    "answer": 2,
+    "correct_text": "見ながら",
+    "notes": "一段動詞「見る」のます形語幹は「見」なので「見ながら」が正解です。「見る」「見て」「見た」に直接「ながら」は付けられません。",
+    "question_ruby": "スマホを（　　　）<ruby>歩<rt>ある</rt></ruby>くのは<ruby>危<rt>あぶ</rt></ruby>ないので、<ruby>気<rt>き</rt></ruby>をつけてください。",
+    "sentence_jp_ruby": "スマホを<ruby>見<rt>み</rt></ruby>ながら<ruby>歩<rt>ある</rt></ruby>くのは<ruby>危<rt>あぶ</rt></ruby>ないので、<ruby>気<rt>き</rt></ruby>をつけてください。",
+    "choices_ruby": [
+      "<ruby>見<rt>み</rt></ruby>るながら",
+      "<ruby>見<rt>み</rt></ruby>てながら",
+      "<ruby>見<rt>み</rt></ruby>ながら",
+      "<ruby>見<rt>み</rt></ruby>たながら"
+    ],
+    "correct_text_ruby": "<ruby>見<rt>み</rt></ruby>ながら"
+  },
+  {
+    "id": 281,
+    "grammar_id": 71,
+    "grammar": "ないで（付帯状況：〜せずに）",
+    "reading": "ないで",
+    "meaning_en": "without doing A, do B",
+    "similar": "〜なくて、〜ずに、〜ないでください、〜て",
+    "sentence_jp": "今朝は時間がなかったので、朝ご飯を食べないで家を出ました。",
+    "sentence_furigana": "けさはじかんがなかったので、あさごはんをたべないでいえをでました。",
+    "sentence_en": "Because I had no time this morning, I left home without eating breakfast.",
+    "question": "今朝は時間がなかったので、朝ご飯を（　　　）家を出ました。",
+    "choices": [
+      "食べなくて",
+      "食べませんで",
+      "食べないで",
+      "食べないて"
+    ],
+    "answer": 2,
+    "correct_text": "食べないで",
+    "notes": "「朝ご飯を食べない状態で家を出た」という付帯状況には「ない形＋で」の「食べないで」を使います。「食べなくて」は理由用です。",
+    "question_ruby": "<ruby>今朝<rt>けさ</rt></ruby>は<ruby>時間<rt>じかん</rt></ruby>がなかったので、<ruby>朝<rt>あさ</rt></ruby>ご<ruby>飯<rt>はん</rt></ruby>を（　　　）<ruby>家<rt>か</rt></ruby>を<ruby>出<rt>で</rt></ruby>ました。",
+    "sentence_jp_ruby": "<ruby>今朝<rt>けさ</rt></ruby>は<ruby>時間<rt>じかん</rt></ruby>がなかったので、<ruby>朝<rt>あさ</rt></ruby>ご<ruby>飯<rt>はん</rt></ruby>を<ruby>食<rt>た</rt></ruby>べないで<ruby>家<rt>いえ</rt></ruby>を<ruby>出<rt>で</rt></ruby>ました。",
+    "choices_ruby": [
+      "<ruby>食<rt>た</rt></ruby>べなくて",
+      "<ruby>食<rt>た</rt></ruby>べませんで",
+      "<ruby>食<rt>た</rt></ruby>べないで",
+      "<ruby>食<rt>た</rt></ruby>べないて"
+    ],
+    "correct_text_ruby": "<ruby>食<rt>た</rt></ruby>べないで"
+  },
+  {
+    "id": 282,
+    "grammar_id": 71,
+    "grammar": "ないで（付帯状況：〜せずに）",
+    "reading": "ないで",
+    "meaning_en": "without doing A, do B",
+    "similar": "〜なくて、〜ずに、〜ないでください、〜て",
+    "sentence_jp": "傘を持たないで出かけたので、帰りに雨にぬれてしまいました。",
+    "sentence_furigana": "かさをもたないででかけたので、かえりにあめにぬれてしまいました。",
+    "sentence_en": "I went out without taking an umbrella, so I got wet in the rain on the way back.",
+    "question": "傘を（　　　）出かけたので、帰りに雨にぬれてしまいました。",
+    "choices": [
+      "持たないで",
+      "持ちないで",
+      "持てないで",
+      "持たなくて"
+    ],
+    "answer": 0,
+    "correct_text": "持たないで",
+    "notes": "五段動詞「持つ」のない形は「持たない」なので「持たないで」が正解です。「持ちないで」は活用誤り、「持たなくて」は理由用です。",
+    "question_ruby": "<ruby>傘<rt>かさ</rt></ruby>を（　　　）<ruby>出<rt>で</rt></ruby>かけたので、<ruby>帰<rt>かえ</rt></ruby>りに<ruby>雨<rt>あめ</rt></ruby>にぬれてしまいました。",
+    "sentence_jp_ruby": "<ruby>傘<rt>かさ</rt></ruby>を<ruby>持<rt>も</rt></ruby>たないで<ruby>出<rt>で</rt></ruby>かけたので、<ruby>帰<rt>かえ</rt></ruby>りに<ruby>雨<rt>あめ</rt></ruby>にぬれてしまいました。",
+    "choices_ruby": [
+      "<ruby>持<rt>も</rt></ruby>たないで",
+      "<ruby>持<rt>も</rt></ruby>ちないで",
+      "<ruby>持<rt>も</rt></ruby>てないで",
+      "<ruby>持<rt>も</rt></ruby>たなくて"
+    ],
+    "correct_text_ruby": "<ruby>持<rt>も</rt></ruby>たないで"
+  },
+  {
+    "id": 283,
+    "grammar_id": 71,
+    "grammar": "ないで（付帯状況：〜せずに）",
+    "reading": "ないで",
+    "meaning_en": "without doing A, do B",
+    "similar": "〜なくて、〜ずに、〜ないでください、〜て",
+    "sentence_jp": "日曜日はどこへも行かないで、部屋でゆっくり休みました。",
+    "sentence_furigana": "にちようびはどこへもいかないで、へやでゆっくりやすみました。",
+    "sentence_en": "On Sunday, instead of going anywhere, I rested comfortably in my room.",
+    "question": "日曜日はどこへも（　　　）、部屋でゆっくり休みました。",
+    "choices": [
+      "行かなくて",
+      "行きないで",
+      "行きませんで",
+      "行かないで"
+    ],
+    "answer": 3,
+    "correct_text": "行かないで",
+    "notes": "Aをせずに代わりにBを選ぶ場面でも「ない形＋で」を使います。「行く」のない形は「行かない」なので「行かないで」が正解です。",
+    "question_ruby": "<ruby>日曜日<rt>にちようび</rt></ruby>はどこへも（　　　）、<ruby>部屋<rt>へや</rt></ruby>でゆっくり<ruby>休<rt>やす</rt></ruby>みました。",
+    "sentence_jp_ruby": "<ruby>日曜日<rt>にちようび</rt></ruby>はどこへも<ruby>行<rt>い</rt></ruby>かないで、<ruby>部屋<rt>へや</rt></ruby>でゆっくり<ruby>休<rt>やす</rt></ruby>みました。",
+    "choices_ruby": [
+      "<ruby>行<rt>い</rt></ruby>かなくて",
+      "<ruby>行<rt>い</rt></ruby>きないで",
+      "<ruby>行<rt>い</rt></ruby>きませんで",
+      "<ruby>行<rt>い</rt></ruby>かないで"
+    ],
+    "correct_text_ruby": "<ruby>行<rt>い</rt></ruby>かないで"
+  },
+  {
+    "id": 284,
+    "grammar_id": 71,
+    "grammar": "ないで（付帯状況：〜せずに）",
+    "reading": "ないで",
+    "meaning_en": "without doing A, do B",
+    "similar": "〜なくて、〜ずに、〜ないでください、〜て",
+    "sentence_jp": "メモを見ないで、全部の電話番号を覚えています。",
+    "sentence_furigana": "メモをみないで、ぜんぶのでんわばんごうをおぼえています。",
+    "sentence_en": "I remember all the phone numbers without looking at my notes.",
+    "question": "メモを（　　　）、全部の電話番号を覚えています。",
+    "choices": [
+      "見なくて",
+      "見ないで",
+      "見ませんで",
+      "見ないて"
+    ],
+    "answer": 1,
+    "correct_text": "見ないで",
+    "notes": "「メモを見ずに」という状態を表すため「見ないで」が正解です。「見ませんで」「見ないて」は誤った形で、「見なくて」は理由になります。",
+    "question_ruby": "メモを（　　　）、<ruby>全部<rt>ぜんぶ</rt></ruby>の<ruby>電話<rt>でんわ</rt></ruby><ruby>番号<rt>ばんごう</rt></ruby>を<ruby>覚<rt>おぼ</rt></ruby>えています。",
+    "sentence_jp_ruby": "メモを<ruby>見<rt>み</rt></ruby>ないで、<ruby>全部<rt>ぜんぶ</rt></ruby>の<ruby>電話<rt>でんわ</rt></ruby><ruby>番号<rt>ばんごう</rt></ruby>を<ruby>覚<rt>おぼ</rt></ruby>えています。",
+    "choices_ruby": [
+      "<ruby>見<rt>み</rt></ruby>なくて",
+      "<ruby>見<rt>み</rt></ruby>ないで",
+      "<ruby>見<rt>み</rt></ruby>ませんで",
+      "<ruby>見<rt>み</rt></ruby>ないて"
+    ],
+    "correct_text_ruby": "<ruby>見<rt>み</rt></ruby>ないで"
+  },
+  {
+    "id": 285,
+    "grammar_id": 72,
+    "grammar": "て（理由・手段・動作の連続）",
+    "reading": "て",
+    "meaning_en": "te-form chaining: sequence of actions, means, and mild cause",
+    "similar": "〜から、〜ので、〜てから、〜ながら",
+    "sentence_jp": "毎朝七時に起きて、コーヒーを飲んでから会社へ行きます。",
+    "sentence_furigana": "まいあさななじにおきて、コーヒーをのんでからかいしゃへいきます。",
+    "sentence_en": "Every morning I wake up at seven, drink coffee, and then go to work.",
+    "question": "毎朝七時に（　　　）、コーヒーを飲んでから会社へ行きます。",
+    "choices": [
+      "起きるて",
+      "起きてからで",
+      "起きで",
+      "起きて"
+    ],
+    "answer": 3,
+    "correct_text": "起きて",
+    "notes": "一段動詞「起きる」のて形は「起きて」で、動作の連続を表します。「起きるて」「起きで」「起きてからで」はいずれも誤った形です。",
+    "question_ruby": "<ruby>毎朝<rt>まいあさ</rt></ruby><ruby>七<rt>なな</rt></ruby><ruby>時<rt>じ</rt></ruby>に（　　　）、コーヒーを<ruby>飲<rt>の</rt></ruby>んでから<ruby>会社<rt>かいしゃ</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きます。",
+    "sentence_jp_ruby": "<ruby>毎朝<rt>まいあさ</rt></ruby><ruby>七<rt>なな</rt></ruby><ruby>時<rt>じ</rt></ruby>に<ruby>起<rt>お</rt></ruby>きて、コーヒーを<ruby>飲<rt>の</rt></ruby>んでから<ruby>会社<rt>かいしゃ</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きます。",
+    "choices_ruby": [
+      "<ruby>起<rt>お</rt></ruby>きるて",
+      "<ruby>起<rt>お</rt></ruby>きてからで",
+      "<ruby>起<rt>お</rt></ruby>きで",
+      "<ruby>起<rt>お</rt></ruby>きて"
+    ],
+    "correct_text_ruby": "<ruby>起<rt>お</rt></ruby>きて"
+  },
+  {
+    "id": 286,
+    "grammar_id": 72,
+    "grammar": "て（理由・手段・動作の連続）",
+    "reading": "て",
+    "meaning_en": "te-form chaining: sequence of actions, means, and mild cause",
+    "similar": "〜から、〜ので、〜てから、〜ながら",
+    "sentence_jp": "ことほ公園まで近いので、バスに乗らないで歩いて行きます。",
+    "sentence_furigana": "ことほこうえんまでちかいので、バスにのらないであるいていきます。",
+    "sentence_en": "Kotoho Park is close, so I walk there without taking a bus.",
+    "question": "ことほ公園まで近いので、バスに乗らないで（　　　）行きます。",
+    "choices": [
+      "歩くで",
+      "歩いて",
+      "歩くて",
+      "歩きで"
+    ],
+    "answer": 1,
+    "correct_text": "歩いて",
+    "notes": "移動の手段を表すて形で、五段動詞「歩く」のて形は「歩いて」になります。「歩くで」「歩くて」「歩きで」は活用が正しくありません。",
+    "question_ruby": "ことほ<ruby>公園<rt>こうえん</rt></ruby>まで<ruby>近<rt>ちか</rt></ruby>いので、バスに<ruby>乗<rt>の</rt></ruby>らないで（　　　）<ruby>行<rt>い</rt></ruby>きます。",
+    "sentence_jp_ruby": "ことほ<ruby>公園<rt>こうえん</rt></ruby>まで<ruby>近<rt>ちか</rt></ruby>いので、バスに<ruby>乗<rt>の</rt></ruby>らないで<ruby>歩<rt>ある</rt></ruby>いて<ruby>行<rt>い</rt></ruby>きます。",
+    "choices_ruby": [
+      "<ruby>歩<rt>ある</rt></ruby>くで",
+      "<ruby>歩<rt>ある</rt></ruby>いて",
+      "<ruby>歩<rt>ある</rt></ruby>くて",
+      "<ruby>歩<rt>ある</rt></ruby>きで"
+    ],
+    "correct_text_ruby": "<ruby>歩<rt>ある</rt></ruby>いて"
+  },
+  {
+    "id": 287,
+    "grammar_id": 72,
+    "grammar": "て（理由・手段・動作の連続）",
+    "reading": "て",
+    "meaning_en": "te-form chaining: sequence of actions, means, and mild cause",
+    "similar": "〜から、〜ので、〜てから、〜ながら",
+    "sentence_jp": "久しぶりに中学の友達に会って、とてもうれしかったです。",
+    "sentence_furigana": "ひさしぶりにちゅうがくのともだちにあって、とてもうれしかったです。",
+    "sentence_en": "I met my junior high school friend for the first time in a long while and was very happy.",
+    "question": "久しぶりに中学の友達に（　　　）、とてもうれしかったです。",
+    "choices": [
+      "会うて",
+      "会いで",
+      "会って",
+      "会いますて"
+    ],
+    "answer": 2,
+    "correct_text": "会って",
+    "notes": "感情（うれしい）につながる軽い理由にはて形を使います。「会う」のて形は促音便の「会って」が正解で、他の三つは活用誤りです。",
+    "question_ruby": "<ruby>久<rt>ひさ</rt></ruby>しぶりに<ruby>中学<rt>ちゅうがく</rt></ruby>の<ruby>友達<rt>ともだち</rt></ruby>に（　　　）、とてもうれしかったです。",
+    "sentence_jp_ruby": "<ruby>久<rt>ひさ</rt></ruby>しぶりに<ruby>中学<rt>ちゅうがく</rt></ruby>の<ruby>友達<rt>ともだち</rt></ruby>に<ruby>会<rt>あ</rt></ruby>って、とてもうれしかったです。",
+    "choices_ruby": [
+      "<ruby>会<rt>あ</rt></ruby>うて",
+      "<ruby>会<rt>あ</rt></ruby>いで",
+      "<ruby>会<rt>あ</rt></ruby>って",
+      "<ruby>会<rt>あ</rt></ruby>いますて"
+    ],
+    "correct_text_ruby": "<ruby>会<rt>あ</rt></ruby>って"
+  },
+  {
+    "id": 288,
+    "grammar_id": 72,
+    "grammar": "て（理由・手段・動作の連続）",
+    "reading": "て",
+    "meaning_en": "te-form chaining: sequence of actions, means, and mild cause",
+    "similar": "〜から、〜ので、〜てから、〜ながら",
+    "sentence_jp": "このかばんは軽くて、毎日仕事に使うのにちょうどいいです。",
+    "sentence_furigana": "このかばんはかるくて、まいにちしごとにつかうのにちょうどいいです。",
+    "sentence_en": "This bag is light and just right for everyday work use.",
+    "question": "このかばんは（　　　）、毎日仕事に使うのにちょうどいいです。",
+    "choices": [
+      "軽くて",
+      "軽いで",
+      "軽いながら",
+      "軽いて"
+    ],
+    "answer": 0,
+    "correct_text": "軽くて",
+    "notes": "い形容詞「軽い」を後ろの文につなぐときは「い」を「くて」に変えて「軽くて」にします。「軽いで」「軽いて」「軽いながら」は誤りです。",
+    "question_ruby": "このかばんは（　　　）、<ruby>毎日<rt>まいにち</rt></ruby><ruby>仕事<rt>しごと</rt></ruby>に<ruby>使<rt>つか</rt></ruby>うのにちょうどいいです。",
+    "sentence_jp_ruby": "このかばんは<ruby>軽<rt>かる</rt></ruby>くて、<ruby>毎日<rt>まいにち</rt></ruby><ruby>仕事<rt>しごと</rt></ruby>に<ruby>使<rt>つか</rt></ruby>うのにちょうどいいです。",
+    "choices_ruby": [
+      "<ruby>軽<rt>かる</rt></ruby>くて",
+      "<ruby>軽<rt>かる</rt></ruby>いで",
+      "<ruby>軽<rt>かる</rt></ruby>いながら",
+      "<ruby>軽<rt>かる</rt></ruby>いて"
+    ],
+    "correct_text_ruby": "<ruby>軽<rt>かる</rt></ruby>くて"
+  },
+  {
+    "id": 289,
+    "grammar_id": 73,
+    "grammar": "てある（意図的な動作の結果の状態）",
+    "reading": "てある",
+    "meaning_en": "has been done / is in a prepared state (intentional action)",
+    "similar": "〜ている、〜ておく、〜てしまう",
+    "sentence_jp": "壁にきれいなカレンダーがかけてあります。",
+    "sentence_furigana": "かべにきれいなカレンダーがかけてあります。",
+    "sentence_en": "A pretty calendar has been hung on the wall.",
+    "question": "壁にきれいなカレンダーが（　　　）。",
+    "choices": [
+      "かけてあります",
+      "かかってあります",
+      "かけるあります",
+      "かけています"
+    ],
+    "answer": 0,
+    "correct_text": "かけてあります",
+    "notes": "「てある」は他動詞のて形に付くため「かけてあります」が正解です。「かかって」は自動詞、「かけています」は主語が人＋「を」の文で使います。",
+    "question_ruby": "<ruby>壁<rt>かべ</rt></ruby>にきれいなカレンダーが（　　　）。",
+    "sentence_jp_ruby": "<ruby>壁<rt>かべ</rt></ruby>にきれいなカレンダーがかけてあります。",
+    "choices_ruby": [
+      "かけてあります",
+      "かかってあります",
+      "かけるあります",
+      "かけています"
+    ],
+    "correct_text_ruby": "かけてあります"
+  },
+  {
+    "id": 290,
+    "grammar_id": 73,
+    "grammar": "てある（意図的な動作の結果の状態）",
+    "reading": "てある",
+    "meaning_en": "has been done / is in a prepared state (intentional action)",
+    "similar": "〜ている、〜ておく、〜てしまう",
+    "sentence_jp": "冷蔵庫に冷たいお茶が入れてありますから、どうぞ飲んでください。",
+    "sentence_furigana": "れいぞうこにつめたいおちゃがいれてありますから、どうぞのんでください。",
+    "sentence_en": "Cold tea has been put in the refrigerator, so please go ahead and drink some.",
+    "question": "冷蔵庫に冷たいお茶が（　　　）から、どうぞ飲んでください。",
+    "choices": [
+      "入ってあります",
+      "入れるあります",
+      "入れてあります",
+      "入れたあります"
+    ],
+    "answer": 2,
+    "correct_text": "入れてあります",
+    "notes": "他動詞「入れる」のて形に「あります」を付けた「入れてあります」が正解です。「入る」は自動詞なので「てある」には接続しません。",
+    "question_ruby": "<ruby>冷蔵庫<rt>れいぞうこ</rt></ruby>に<ruby>冷<rt>つめ</rt></ruby>たいお<ruby>茶<rt>ちゃ</rt></ruby>が（　　　）から、どうぞ<ruby>飲<rt>の</rt></ruby>んでください。",
+    "sentence_jp_ruby": "<ruby>冷蔵庫<rt>れいぞうこ</rt></ruby>に<ruby>冷<rt>つめ</rt></ruby>たいお<ruby>茶<rt>ちゃ</rt></ruby>が<ruby>入<rt>い</rt></ruby>れてありますから、どうぞ<ruby>飲<rt>の</rt></ruby>んでください。",
+    "choices_ruby": [
+      "<ruby>入<rt>はい</rt></ruby>ってあります",
+      "<ruby>入<rt>い</rt></ruby>れるあります",
+      "<ruby>入<rt>い</rt></ruby>れてあります",
+      "<ruby>入<rt>い</rt></ruby>れたあります"
+    ],
+    "correct_text_ruby": "<ruby>入<rt>い</rt></ruby>れてあります"
+  },
+  {
+    "id": 291,
+    "grammar_id": 73,
+    "grammar": "てある（意図的な動作の結果の状態）",
+    "reading": "てある",
+    "meaning_en": "has been done / is in a prepared state (intentional action)",
+    "similar": "〜ている、〜ておく、〜てしまう",
+    "sentence_jp": "テーブルの上に、今日の会議の資料がもう並べてあります。",
+    "sentence_furigana": "テーブルのうえに、きょうのかいぎのしりょうがもうならべてあります。",
+    "sentence_en": "Today's meeting handouts have already been laid out on the table.",
+    "question": "テーブルの上に、今日の会議の資料がもう（　　　）。",
+    "choices": [
+      "並んである",
+      "並べてあります",
+      "並べるあります",
+      "並んだあります"
+    ],
+    "answer": 1,
+    "correct_text": "並べてあります",
+    "notes": "他動詞「並べる」のて形「並べて」＋「あります」で準備された状態を表します。「並ぶ」は自動詞なので「並んである」は誤りです。",
+    "question_ruby": "テーブルの<ruby>上<rt>うえ</rt></ruby>に、<ruby>今日<rt>きょう</rt></ruby>の<ruby>会議<rt>かいぎ</rt></ruby>の<ruby>資料<rt>しりょう</rt></ruby>がもう（　　　）。",
+    "sentence_jp_ruby": "テーブルの<ruby>上<rt>うえ</rt></ruby>に、<ruby>今日<rt>きょう</rt></ruby>の<ruby>会議<rt>かいぎ</rt></ruby>の<ruby>資料<rt>しりょう</rt></ruby>がもう<ruby>並<rt>なら</rt></ruby>べてあります。",
+    "choices_ruby": [
+      "<ruby>並<rt>なら</rt></ruby>んである",
+      "<ruby>並<rt>な</rt></ruby>べてあります",
+      "<ruby>並<rt>なら</rt></ruby>べるあります",
+      "<ruby>並<rt>なら</rt></ruby>んだあります"
+    ],
+    "correct_text_ruby": "<ruby>並<rt>な</rt></ruby>べてあります"
+  },
+  {
+    "id": 292,
+    "grammar_id": 73,
+    "grammar": "てある（意図的な動作の結果の状態）",
+    "reading": "てある",
+    "meaning_en": "has been done / is in a prepared state (intentional action)",
+    "similar": "〜ている、〜ておく、〜てしまう",
+    "sentence_jp": "メモに、ななほカフェの電話番号が書いてあります。",
+    "sentence_furigana": "メモに、ななほカフェのでんわばんごうがかいてあります。",
+    "sentence_en": "Nanaho Cafe's phone number is written on the memo.",
+    "question": "メモに、ななほカフェの電話番号が（　　　）。",
+    "choices": [
+      "書くあります",
+      "書きあります",
+      "書いたあります",
+      "書いてあります"
+    ],
+    "answer": 3,
+    "correct_text": "書いてあります",
+    "notes": "「てある」は必ず他動詞のて形に接続するため、「書く→書いてあります」が正解です。辞書形「書く」・ます形「書き」・た形「書いた」には続きません。",
+    "question_ruby": "メモに、ななほカフェの<ruby>電話<rt>でんわ</rt></ruby><ruby>番号<rt>ばんごう</rt></ruby>が（　　　）。",
+    "sentence_jp_ruby": "メモに、ななほカフェの<ruby>電話<rt>でんわ</rt></ruby><ruby>番号<rt>ばんごう</rt></ruby>が<ruby>書<rt>か</rt></ruby>いてあります。",
+    "choices_ruby": [
+      "<ruby>書<rt>か</rt></ruby>くあります",
+      "<ruby>書<rt>か</rt></ruby>きあります",
+      "<ruby>書<rt>か</rt></ruby>いたあります",
+      "<ruby>書<rt>か</rt></ruby>いてあります"
+    ],
+    "correct_text_ruby": "<ruby>書<rt>か</rt></ruby>いてあります"
+  },
+  {
+    "id": 293,
+    "grammar_id": 74,
+    "grammar": "まだ〜ていません（未完了）",
+    "reading": "まだ〜ていません",
+    "meaning_en": "have not done ~ yet",
+    "similar": "もう〜ました、まだ〜ない、まだです",
+    "sentence_jp": "「もうレポートを出しましたか。」「いいえ、まだ出していません。」",
+    "sentence_furigana": "「もうレポートをだしましたか。」「いいえ、まだだしていません。」",
+    "sentence_en": "'Have you already submitted the report?' 'No, I haven't submitted it yet.'",
+    "question": "「もうレポートを出しましたか。」「いいえ、まだ（　　　）。」",
+    "choices": [
+      "出しませんでした",
+      "出していません",
+      "出さないです",
+      "出しました"
+    ],
+    "answer": 1,
+    "correct_text": "出していません",
+    "notes": "「もう〜ましたか」に対し未完了を答えるときは「まだ〜ていません」を使います。過去否定「出しませんでした」や「出さないです」は不自然です。",
+    "question_ruby": "「もうレポートを<ruby>出<rt>だ</rt></ruby>しましたか。」「いいえ、まだ（　　　）。」",
+    "sentence_jp_ruby": "「もうレポートを<ruby>出<rt>だ</rt></ruby>しましたか。」「いいえ、まだ<ruby>出<rt>だ</rt></ruby>していません。」",
+    "choices_ruby": [
+      "<ruby>出<rt>だ</rt></ruby>しませんでした",
+      "<ruby>出<rt>だ</rt></ruby>していません",
+      "<ruby>出<rt>だ</rt></ruby>さないです",
+      "<ruby>出<rt>だ</rt></ruby>しました"
+    ],
+    "correct_text_ruby": "<ruby>出<rt>だ</rt></ruby>していません"
+  },
+  {
+    "id": 294,
+    "grammar_id": 74,
+    "grammar": "まだ〜ていません（未完了）",
+    "reading": "まだ〜ていません",
+    "meaning_en": "have not done ~ yet",
+    "similar": "もう〜ました、まだ〜ない、まだです",
+    "sentence_jp": "はるみの駅の新しいパン屋さんは、とても人気がありますが、私はまだ行っていません。",
+    "sentence_furigana": "はるみのえきのあたらしいパンやさんは、とてもにんきがありますが、わたしはまだおこなっていません。",
+    "sentence_en": "The new bakery at Harumino Station is very popular, but I haven't gone there yet.",
+    "question": "はるみの駅の新しいパン屋さんは、とても人気がありますが、私はまだ（　　　）。",
+    "choices": [
+      "行っていません",
+      "行きませんでした",
+      "行かないです",
+      "行きました"
+    ],
+    "answer": 0,
+    "correct_text": "行っていません",
+    "notes": "現時点でまだ訪れた経験がない未完了の状態は「まだ行っていません」で表します。「行きませんでした」「行かないです」は誤りです。",
+    "question_ruby": "はるみの<ruby>駅<rt>えき</rt></ruby>の<ruby>新<rt>あたら</rt></ruby>しいパン<ruby>屋<rt>や</rt></ruby>さんは、とても<ruby>人気<rt>にんき</rt></ruby>がありますが、<ruby>私<rt>わたし</rt></ruby>はまだ（　　　）。",
+    "sentence_jp_ruby": "はるみの<ruby>駅<rt>えき</rt></ruby>の<ruby>新<rt>あたら</rt></ruby>しいパン<ruby>屋<rt>や</rt></ruby>さんは、とても<ruby>人気<rt>にんき</rt></ruby>がありますが、<ruby>私<rt>わたし</rt></ruby>はまだ<ruby>行<rt>おこな</rt></ruby>っていません。",
+    "choices_ruby": [
+      "<ruby>行<rt>おこな</rt></ruby>っていません",
+      "<ruby>行<rt>い</rt></ruby>きませんでした",
+      "<ruby>行<rt>い</rt></ruby>かないです",
+      "<ruby>行<rt>い</rt></ruby>きました"
+    ],
+    "correct_text_ruby": "<ruby>行<rt>おこな</rt></ruby>っていません"
+  },
+  {
+    "id": 295,
+    "grammar_id": 74,
+    "grammar": "まだ〜ていません（未完了）",
+    "reading": "まだ〜ていません",
+    "meaning_en": "have not done ~ yet",
+    "similar": "もう〜ました、まだ〜ない、まだです",
+    "sentence_jp": "「渡辺さんはもう会社に来ましたか。」「いいえ、まだ来ていません。」",
+    "sentence_furigana": "「わたなべさんはもうかいしゃにきましたか。」「いいえ、まだきていません。」",
+    "sentence_en": "'Has Watanabe arrived at the office already?' 'No, not yet.'",
+    "question": "「渡辺さんはもう会社に来ましたか。」「いいえ、（　　　）来ていません。」",
+    "choices": [
+      "もう",
+      "さっき",
+      "いつも",
+      "まだ"
+    ],
+    "answer": 3,
+    "correct_text": "まだ",
+    "notes": "「〜ていません」と組み合わせて「未完了（not yet）」を表す副詞は「まだ」です。「もう」「さっき」「いつも」は文脈に合いません。",
+    "question_ruby": "「<ruby>渡辺<rt>わたなべ</rt></ruby>さんはもう<ruby>会社<rt>かいしゃ</rt></ruby>に<ruby>来<rt>き</rt></ruby>ましたか。」「いいえ、（　　　）<ruby>来<rt>き</rt></ruby>ていません。」",
+    "sentence_jp_ruby": "「<ruby>渡辺<rt>わたなべ</rt></ruby>さんはもう<ruby>会社<rt>かいしゃ</rt></ruby>に<ruby>来<rt>き</rt></ruby>ましたか。」「いいえ、まだ<ruby>来<rt>き</rt></ruby>ていません。」",
+    "choices_ruby": [
+      "もう",
+      "さっき",
+      "いつも",
+      "まだ"
+    ],
+    "correct_text_ruby": "まだ"
+  },
+  {
+    "id": 296,
+    "grammar_id": 74,
+    "grammar": "まだ〜ていません（未完了）",
+    "reading": "まだ〜ていません",
+    "meaning_en": "have not done ~ yet",
+    "similar": "もう〜ました、まだ〜ない、まだです",
+    "sentence_jp": "借りた本は厚いので、まだ半分しか読んでいません。",
+    "sentence_furigana": "かりたほんはあついので、まだはんぶんしかよんでいません。",
+    "sentence_en": "The book I borrowed is thick, so I have only read half of it so far.",
+    "question": "借りた本は厚いので、まだ半分しか（　　　）。",
+    "choices": [
+      "読みませんでした",
+      "読みます",
+      "読んでいません",
+      "読まないです"
+    ],
+    "answer": 2,
+    "correct_text": "読んでいません",
+    "notes": "読み終わっていない現在の途中経過を表すため「まだ〜読んでいません」が正解です。「しか」は必ず否定形と結び付く点もポイントです。",
+    "question_ruby": "<ruby>借<rt>か</rt></ruby>りた<ruby>本<rt>ほん</rt></ruby>は<ruby>厚<rt>あつ</rt></ruby>いので、まだ<ruby>半分<rt>はんぶん</rt></ruby>しか（　　　）。",
+    "sentence_jp_ruby": "<ruby>借<rt>か</rt></ruby>りた<ruby>本<rt>ほん</rt></ruby>は<ruby>厚<rt>あつ</rt></ruby>いので、まだ<ruby>半分<rt>はんぶん</rt></ruby>しか<ruby>読<rt>よ</rt></ruby>んでいません。",
+    "choices_ruby": [
+      "<ruby>読<rt>よ</rt></ruby>みませんでした",
+      "<ruby>読<rt>よ</rt></ruby>みます",
+      "<ruby>読<rt>よ</rt></ruby>んでいません",
+      "<ruby>読<rt>よ</rt></ruby>まないです"
+    ],
+    "correct_text_ruby": "<ruby>読<rt>よ</rt></ruby>んでいません"
+  },
+  {
+    "id": 297,
+    "grammar_id": 75,
+    "grammar": "なくてもいい（不必要）",
+    "reading": "なくてもいい",
+    "meaning_en": "don't have to ~; it's okay not to ~",
+    "similar": "〜なくてもかまわない、〜てはいけない、〜てもいい、〜なければならない",
+    "sentence_jp": "明日は日曜日なので、朝早く起きなくてもいいです。",
+    "sentence_furigana": "あしたはにちようびなので、あさはやくおきなくてもいいです。",
+    "sentence_en": "Tomorrow is Sunday, so I don't have to wake up early in the morning.",
+    "question": "明日は日曜日なので、朝早く（　　　）。",
+    "choices": [
+      "起きないてもいいです",
+      "起きてはいけません",
+      "起きなくてもいいです",
+      "起きないでもいいです"
+    ],
+    "answer": 2,
+    "correct_text": "起きなくてもいいです",
+    "notes": "不必要を表すには、ない形の「い」を「くてもいい」に変えて「起きなくてもいいです」にします。「起きないても」は活用誤りです。",
+    "question_ruby": "<ruby>明日<rt>あした</rt></ruby>は<ruby>日曜日<rt>にちようび</rt></ruby>なので、<ruby>朝<rt>あさ</rt></ruby><ruby>早<rt>はや</rt></ruby>く（　　　）。",
+    "sentence_jp_ruby": "<ruby>明日<rt>あした</rt></ruby>は<ruby>日曜日<rt>にちようび</rt></ruby>なので、<ruby>朝<rt>あさ</rt></ruby><ruby>早<rt>はや</rt></ruby>く<ruby>起<rt>お</rt></ruby>きなくてもいいです。",
+    "choices_ruby": [
+      "<ruby>起<rt>お</rt></ruby>きないてもいいです",
+      "<ruby>起<rt>お</rt></ruby>きてはいけません",
+      "<ruby>起<rt>お</rt></ruby>きなくてもいいです",
+      "<ruby>起<rt>お</rt></ruby>きないでもいいです"
+    ],
+    "correct_text_ruby": "<ruby>起<rt>お</rt></ruby>きなくてもいいです"
+  },
+  {
+    "id": 298,
+    "grammar_id": 75,
+    "grammar": "なくてもいい（不必要）",
+    "reading": "なくてもいい",
+    "meaning_en": "don't have to ~; it's okay not to ~",
+    "similar": "〜なくてもかまわない、〜てはいけない、〜てもいい、〜なければならない",
+    "sentence_jp": "ことほ商社の説明会は、スーツを着なくてもいいそうです。ふだんの服で大丈夫ですよ。",
+    "sentence_furigana": "ことほしょうしゃのせつめいかいは、スーツをきなくてもいいそうです。ふだんのふくでだいじょうぶですよ。",
+    "sentence_en": "I heard you don't have to wear a suit to Kotoho Trading's briefing. Casual clothes are fine.",
+    "question": "ことほ商社の説明会は、スーツを（　　　）そうです。ふだんの服で大丈夫ですよ。",
+    "choices": [
+      "着ないてもいい",
+      "着てはいけない",
+      "着なければならない",
+      "着なくてもいい"
+    ],
+    "answer": 3,
+    "correct_text": "着なくてもいい",
+    "notes": "「ふだんの服で大丈夫」という文脈からスーツは不要なので「着なくてもいい」が正解です。「着てはいけない」は禁止で意味が異なります。",
+    "question_ruby": "ことほ<ruby>商社<rt>しょうしゃ</rt></ruby>の<ruby>説明<rt>せつめい</rt></ruby><ruby>会<rt>かい</rt></ruby>は、スーツを（　　　）そうです。ふだんの<ruby>服<rt>ふく</rt></ruby>で<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>ですよ。",
+    "sentence_jp_ruby": "ことほ<ruby>商社<rt>しょうしゃ</rt></ruby>の<ruby>説明<rt>せつめい</rt></ruby><ruby>会<rt>かい</rt></ruby>は、スーツを<ruby>着<rt>き</rt></ruby>なくてもいいそうです。ふだんの<ruby>服<rt>ふく</rt></ruby>で<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>ですよ。",
+    "choices_ruby": [
+      "<ruby>着<rt>き</rt></ruby>ないてもいい",
+      "<ruby>着<rt>き</rt></ruby>てはいけない",
+      "<ruby>着<rt>き</rt></ruby>なければならない",
+      "<ruby>着<rt>き</rt></ruby>なくてもいい"
+    ],
+    "correct_text_ruby": "<ruby>着<rt>き</rt></ruby>なくてもいい"
+  },
+  {
+    "id": 299,
+    "grammar_id": 75,
+    "grammar": "なくてもいい（不必要）",
+    "reading": "なくてもいい",
+    "meaning_en": "don't have to ~; it's okay not to ~",
+    "similar": "〜なくてもかまわない、〜てはいけない、〜てもいい、〜なければならない",
+    "sentence_jp": "傘は私が二本持っていますから、鈴木さんは持って来なくてもいいですよ。",
+    "sentence_furigana": "かさはわたしがにほんもっていますから、すずきさんはもってこなくてもいいですよ。",
+    "sentence_en": "I have two umbrellas, so you don't need to bring one, Suzuki.",
+    "question": "傘は私が二本持っていますから、鈴木さんは（　　　）よ。",
+    "choices": [
+      "持って来なくてもいいです",
+      "持って来ないてもいいです",
+      "持って来なければなりません",
+      "持って来てはいけません"
+    ],
+    "answer": 0,
+    "correct_text": "持って来なくてもいいです",
+    "notes": "傘が二本あるため持参不要となり「持って来なくてもいいです」が正解です。「持って来ないても」は誤り、他は義務・禁止で不自然です。",
+    "question_ruby": "<ruby>傘<rt>かさ</rt></ruby>は<ruby>私<rt>わたし</rt></ruby>が<ruby>二<rt>に</rt></ruby><ruby>本<rt>ほん</rt></ruby><ruby>持<rt>も</rt></ruby>っていますから、<ruby>鈴木<rt>すずき</rt></ruby>さんは（　　　）よ。",
+    "sentence_jp_ruby": "<ruby>傘<rt>かさ</rt></ruby>は<ruby>私<rt>わたし</rt></ruby>が<ruby>二<rt>に</rt></ruby><ruby>本<rt>ほん</rt></ruby><ruby>持<rt>も</rt></ruby>っていますから、<ruby>鈴木<rt>すずき</rt></ruby>さんは<ruby>持<rt>も</rt></ruby>って<ruby>来<rt>こ</rt></ruby>なくてもいいですよ。",
+    "choices_ruby": [
+      "<ruby>持<rt>も</rt></ruby>って<ruby>来<rt>こ</rt></ruby>なくてもいいです",
+      "<ruby>持<rt>も</rt></ruby>って<ruby>来<rt>こ</rt></ruby>ないてもいいです",
+      "<ruby>持<rt>も</rt></ruby>って<ruby>来<rt>こ</rt></ruby>なければなりません",
+      "<ruby>持<rt>も</rt></ruby>って<ruby>来<rt>き</rt></ruby>てはいけません"
+    ],
+    "correct_text_ruby": "<ruby>持<rt>も</rt></ruby>って<ruby>来<rt>こ</rt></ruby>なくてもいいです"
+  },
+  {
+    "id": 300,
+    "grammar_id": 75,
+    "grammar": "なくてもいい（不必要）",
+    "reading": "なくてもいい",
+    "meaning_en": "don't have to ~; it's okay not to ~",
+    "similar": "〜なくてもかまわない、〜てはいけない、〜てもいい、〜なければならない",
+    "sentence_jp": "「名前は漢字で書きますか。」「いいえ、ひらがなでいいので、漢字で書かなくてもいいです。」",
+    "sentence_furigana": "「なまえはかんじでかきますか。」「いいえ、ひらがなでいいので、かんじでかかなくてもいいです。」",
+    "sentence_en": "'Should I write my name in kanji?' 'No, hiragana is fine, so you don't have to write it in kanji.'",
+    "question": "「名前は漢字で書きますか。」「いいえ、ひらがなでいいので、漢字で（　　　）。」",
+    "choices": [
+      "書かないてもいいです",
+      "書かなくてもいいです",
+      "書かなければなりません",
+      "書きなくてもいいです"
+    ],
+    "answer": 1,
+    "correct_text": "書かなくてもいいです",
+    "notes": "「書く」のない形「書かない」の「い」を取って「書かなくてもいいです」を作ります。「書かないても」「書きなくても」は誤った活用です。",
+    "question_ruby": "「<ruby>名前<rt>なまえ</rt></ruby>は<ruby>漢字<rt>かんじ</rt></ruby>で<ruby>書<rt>か</rt></ruby>きますか。」「いいえ、ひらがなでいいので、<ruby>漢字<rt>かんじ</rt></ruby>で（　　　）。」",
+    "sentence_jp_ruby": "「<ruby>名前<rt>なまえ</rt></ruby>は<ruby>漢字<rt>かんじ</rt></ruby>で<ruby>書<rt>か</rt></ruby>きますか。」「いいえ、ひらがなでいいので、<ruby>漢字<rt>かんじ</rt></ruby>で<ruby>書<rt>か</rt></ruby>かなくてもいいです。」",
+    "choices_ruby": [
+      "<ruby>書<rt>か</rt></ruby>かないてもいいです",
+      "<ruby>書<rt>か</rt></ruby>かなくてもいいです",
+      "<ruby>書<rt>か</rt></ruby>かなければなりません",
+      "<ruby>書<rt>か</rt></ruby>きなくてもいいです"
+    ],
+    "correct_text_ruby": "<ruby>書<rt>か</rt></ruby>かなくてもいいです"
+  },
+  {
+    "id": 301,
+    "grammar_id": 76,
+    "grammar": "なくてはいけない／なければならない（義務・必要）",
+    "reading": "なくてはいけない／なければならない",
+    "meaning_en": "must do ~; have to do ~",
+    "similar": "〜ないと、〜なくちゃ、〜なければいけない、〜べきだ",
+    "sentence_jp": "明日の朝は八時の新幹線に乗るので、六時に起きなければなりません。",
+    "sentence_furigana": "あしたのあさははちじのしんかんせんにのるので、ろくじにおきなければなりません。",
+    "sentence_en": "Because I'm taking the 8 o'clock bullet train tomorrow morning, I have to wake up at six.",
+    "question": "明日の朝は八時の新幹線に乗るので、六時に（　　　）。",
+    "choices": [
+      "起きないければなりません",
+      "起きなければなります",
+      "起きなくてもいいです",
+      "起きなければなりません"
+    ],
+    "answer": 3,
+    "correct_text": "起きなければなりません",
+    "notes": "「起きない」の「い」を取って「起きなければなりません」にします。「起きないければ」「起きなければなります」は文法誤りです。",
+    "question_ruby": "<ruby>明日<rt>あした</rt></ruby>の<ruby>朝<rt>あさ</rt></ruby>は<ruby>八<rt>はち</rt></ruby><ruby>時<rt>じ</rt></ruby>の<ruby>新幹線<rt>しんかんせん</rt></ruby>に<ruby>乗<rt>の</rt></ruby>るので、<ruby>六<rt>ろく</rt></ruby><ruby>時<rt>じ</rt></ruby>に（　　　）。",
+    "sentence_jp_ruby": "<ruby>明日<rt>あした</rt></ruby>の<ruby>朝<rt>あさ</rt></ruby>は<ruby>八<rt>はち</rt></ruby><ruby>時<rt>じ</rt></ruby>の<ruby>新幹線<rt>しんかんせん</rt></ruby>に<ruby>乗<rt>の</rt></ruby>るので、<ruby>六<rt>ろく</rt></ruby><ruby>時<rt>じ</rt></ruby>に<ruby>起<rt>お</rt></ruby>きなければなりません。",
+    "choices_ruby": [
+      "<ruby>起<rt>お</rt></ruby>きないければなりません",
+      "<ruby>起<rt>お</rt></ruby>きなければなります",
+      "<ruby>起<rt>お</rt></ruby>きなくてもいいです",
+      "<ruby>起<rt>お</rt></ruby>きなければなりません"
+    ],
+    "correct_text_ruby": "<ruby>起<rt>お</rt></ruby>きなければなりません"
+  },
+  {
+    "id": 302,
+    "grammar_id": 76,
+    "grammar": "なくてはいけない／なければならない（義務・必要）",
+    "reading": "なくてはいけない／なければならない",
+    "meaning_en": "must do ~; have to do ~",
+    "similar": "〜ないと、〜なくちゃ、〜なければいけない、〜べきだ",
+    "sentence_jp": "締め切りが金曜日なので、そらみの図書館の本は金曜日までに返さなくてはいけません。",
+    "sentence_furigana": "しめきりがきんようびなので、そらみのとしょかんのほんはきんようびまでにかえさなくてはいけません。",
+    "sentence_en": "Since the due date is Friday, I have to return the Soramino Library books by Friday.",
+    "question": "締め切りが金曜日なので、そらみの図書館の本は金曜日までに（　　　）。",
+    "choices": [
+      "返さなくてはいけません",
+      "返さないくてはいけません",
+      "返しなくてはいけません",
+      "返さなくてもいいです"
+    ],
+    "answer": 0,
+    "correct_text": "返さなくてはいけません",
+    "notes": "「返す」のない形「返さない」から「返さなくてはいけません」を作ります。締め切りがあるため「返さなくてもいい」は文脈に矛盾します。",
+    "question_ruby": "<ruby>締め切<rt>しめき</rt></ruby>りが<ruby>金曜日<rt>きんようび</rt></ruby>なので、そらみの<ruby>図書館<rt>としょかん</rt></ruby>の<ruby>本<rt>ほん</rt></ruby>は<ruby>金曜日<rt>きんようび</rt></ruby>までに（　　　）。",
+    "sentence_jp_ruby": "<ruby>締め切<rt>しめき</rt></ruby>りが<ruby>金曜日<rt>きんようび</rt></ruby>なので、そらみの<ruby>図書館<rt>としょかん</rt></ruby>の<ruby>本<rt>ほん</rt></ruby>は<ruby>金曜日<rt>きんようび</rt></ruby>までに<ruby>返<rt>かえ</rt></ruby>さなくてはいけません。",
+    "choices_ruby": [
+      "<ruby>返<rt>かえ</rt></ruby>さなくてはいけません",
+      "<ruby>返<rt>かえ</rt></ruby>さないくてはいけません",
+      "<ruby>返<rt>かえ</rt></ruby>しなくてはいけません",
+      "<ruby>返<rt>かえ</rt></ruby>さなくてもいいです"
+    ],
+    "correct_text_ruby": "<ruby>返<rt>かえ</rt></ruby>さなくてはいけません"
+  },
+  {
+    "id": 303,
+    "grammar_id": 76,
+    "grammar": "なくてはいけない／なければならない（義務・必要）",
+    "reading": "なくてはいけない／なければならない",
+    "meaning_en": "must do ~; have to do ~",
+    "similar": "〜ないと、〜なくちゃ、〜なければいけない、〜べきだ",
+    "sentence_jp": "ことほ商社へ面接に行く前に、履歴書を書かなければなりません。",
+    "sentence_furigana": "ことほしょうしゃへめんせつにいくまえに、りれきしょをかかなければなりません。",
+    "sentence_en": "Before going to the interview at Kotoho Trading, I have to write my resume.",
+    "question": "ことほ商社へ面接に行く前に、履歴書を（　　　）。",
+    "choices": [
+      "書かないくてはいけません",
+      "書かなければなりません",
+      "書きなければなりません",
+      "書かなくてはいいです"
+    ],
+    "answer": 1,
+    "correct_text": "書かなければなりません",
+    "notes": "「書く」のない形「書かない」の「い」を落として「書かなければなりません」とします。他の三つは活用または形が誤っています。",
+    "question_ruby": "ことほ<ruby>商社<rt>しょうしゃ</rt></ruby>へ<ruby>面接<rt>めんせつ</rt></ruby>に<ruby>行<rt>い</rt></ruby>く<ruby>前<rt>まえ</rt></ruby>に、<ruby>履歴<rt>りれき</rt></ruby><ruby>書<rt>しょ</rt></ruby>を（　　　）。",
+    "sentence_jp_ruby": "ことほ<ruby>商社<rt>しょうしゃ</rt></ruby>へ<ruby>面接<rt>めんせつ</rt></ruby>に<ruby>行<rt>い</rt></ruby>く<ruby>前<rt>まえ</rt></ruby>に、<ruby>履歴<rt>りれき</rt></ruby><ruby>書<rt>しょ</rt></ruby>を<ruby>書<rt>か</rt></ruby>かなければなりません。",
+    "choices_ruby": [
+      "<ruby>書<rt>か</rt></ruby>かないくてはいけません",
+      "<ruby>書<rt>か</rt></ruby>かなければなりません",
+      "<ruby>書<rt>か</rt></ruby>きなければなりません",
+      "<ruby>書<rt>か</rt></ruby>かなくてはいいです"
+    ],
+    "correct_text_ruby": "<ruby>書<rt>か</rt></ruby>かなければなりません"
+  },
+  {
+    "id": 304,
+    "grammar_id": 76,
+    "grammar": "なくてはいけない／なければならない（義務・必要）",
+    "reading": "なくてはいけない／なければならない",
+    "meaning_en": "must do ~; have to do ~",
+    "similar": "〜ないと、〜なくちゃ、〜なければいけない、〜べきだ",
+    "sentence_jp": "熱があるので、病院へ行って薬を飲まなくてはいけません。",
+    "sentence_furigana": "ねつがあるので、びょういんへいってくすりをのまなくてはいけません。",
+    "sentence_en": "I have a fever, so I have to go to the clinic and take medicine.",
+    "question": "熱があるので、病院へ行って薬を（　　　）。",
+    "choices": [
+      "飲まないければなりません",
+      "飲みなくてはいけません",
+      "飲まなくてはいけません",
+      "飲まなければなります"
+    ],
+    "answer": 2,
+    "correct_text": "飲まなくてはいけません",
+    "notes": "五段動詞「飲む」のない形は「飲まない」なので「飲まなくてはいけません」が正解です。「飲まないければ」「飲みなくては」は誤りです。",
+    "question_ruby": "<ruby>熱<rt>ねつ</rt></ruby>があるので、<ruby>病院<rt>びょういん</rt></ruby>へ<ruby>行<rt>い</rt></ruby>って<ruby>薬<rt>くすり</rt></ruby>を（　　　）。",
+    "sentence_jp_ruby": "<ruby>熱<rt>ねつ</rt></ruby>があるので、<ruby>病院<rt>びょういん</rt></ruby>へ<ruby>行<rt>い</rt></ruby>って<ruby>薬<rt>くすり</rt></ruby>を<ruby>飲<rt>の</rt></ruby>まなくてはいけません。",
+    "choices_ruby": [
+      "<ruby>飲<rt>の</rt></ruby>まないければなりません",
+      "<ruby>飲<rt>の</rt></ruby>みなくてはいけません",
+      "<ruby>飲<rt>の</rt></ruby>まなくてはいけません",
+      "<ruby>飲<rt>の</rt></ruby>まなければなります"
+    ],
+    "correct_text_ruby": "<ruby>飲<rt>の</rt></ruby>まなくてはいけません"
+  },
+  {
+    "id": 305,
+    "grammar_id": 77,
+    "grammar": "ちゃいけない／じゃいけない／なくちゃ（口語の禁止・義務）",
+    "reading": "ちゃいけない／なくちゃ",
+    "meaning_en": "casual spoken prohibition ('mustn't') and obligation ('gotta')",
+    "similar": "〜てはいけない、〜なくてはいけない、〜なきゃ、〜ちゃだめ",
+    "sentence_jp": "「このケーキ、食べていい？」「だめだよ、それは彩さんのだから食べちゃいけないよ。」",
+    "sentence_furigana": "「このケーキ、たべていい？」「だめだよ、それはあやさんのだからたべちゃいけないよ。」",
+    "sentence_en": "'Can I eat this cake?' 'No way, that's Aya's, so you mustn't eat it.'",
+    "question": "「このケーキ、食べていい？」「だめだよ、それは彩さんのだから（　　　）。」",
+    "choices": [
+      "食べちゃいけないよ",
+      "食べじゃいけないよ",
+      "食べなくちゃ",
+      "食べちゃ"
+    ],
+    "answer": 0,
+    "correct_text": "食べちゃいけないよ",
+    "notes": "「食べてはいけない」の縮約は「食べちゃいけない」です。「食べじゃ」は濁音誤り、「食べなくちゃ」は義務、「食べちゃ」は文が未完です。",
+    "question_ruby": "「このケーキ、<ruby>食<rt>た</rt></ruby>べていい？」「だめだよ、それは<ruby>彩<rt>あや</rt></ruby>さんのだから（　　　）。」",
+    "sentence_jp_ruby": "「このケーキ、<ruby>食<rt>た</rt></ruby>べていい？」「だめだよ、それは<ruby>彩<rt>あや</rt></ruby>さんのだから<ruby>食<rt>た</rt></ruby>べちゃいけないよ。」",
+    "choices_ruby": [
+      "<ruby>食<rt>た</rt></ruby>べちゃいけないよ",
+      "<ruby>食<rt>た</rt></ruby>べじゃいけないよ",
+      "<ruby>食<rt>た</rt></ruby>べなくちゃ",
+      "<ruby>食<rt>た</rt></ruby>べちゃ"
+    ],
+    "correct_text_ruby": "<ruby>食<rt>た</rt></ruby>べちゃいけないよ"
+  },
+  {
+    "id": 306,
+    "grammar_id": 77,
+    "grammar": "ちゃいけない／じゃいけない／なくちゃ（口語の禁止・義務）",
+    "reading": "ちゃいけない／なくちゃ",
+    "meaning_en": "casual spoken prohibition ('mustn't') and obligation ('gotta')",
+    "similar": "〜てはいけない、〜なくてはいけない、〜なきゃ、〜ちゃだめ",
+    "sentence_jp": "「風邪をひいたみたい…」「それなら、今日は外で遊んじゃいけないよ。家で休んで。」",
+    "sentence_furigana": "「かぜをひいたみたい…」「それなら、きょうはそとであそんじゃいけないよ。いえでやすんで。」",
+    "sentence_en": "'I think I caught a cold...' 'Then you shouldn't play outside today. Rest at home.'",
+    "question": "「風邪をひいたみたい…」「それなら、今日は外で（　　　）よ。家で休んで。」",
+    "choices": [
+      "遊んちゃいけない",
+      "遊ばなくちゃ",
+      "遊んじゃいけない",
+      "遊ぶじゃいけない"
+    ],
+    "answer": 2,
+    "correct_text": "遊んじゃいけない",
+    "notes": "「遊ぶ」のて形は濁点の「遊んで」なので、「遊んではいけない→遊んじゃいけない」が正解です。「遊んちゃ」は清濁の誤りです。",
+    "question_ruby": "「<ruby>風邪<rt>かぜ</rt></ruby>をひいたみたい…」「それなら、<ruby>今日<rt>きょう</rt></ruby>は<ruby>外<rt>そと</rt></ruby>で（　　　）よ。<ruby>家<rt>いえ</rt></ruby>で<ruby>休<rt>やす</rt></ruby>んで。」",
+    "sentence_jp_ruby": "「<ruby>風邪<rt>かぜ</rt></ruby>をひいたみたい…」「それなら、<ruby>今日<rt>きょう</rt></ruby>は<ruby>外<rt>そと</rt></ruby>で<ruby>遊<rt>あそ</rt></ruby>んじゃいけないよ。<ruby>家<rt>いえ</rt></ruby>で<ruby>休<rt>やす</rt></ruby>んで。」",
+    "choices_ruby": [
+      "<ruby>遊<rt>あそ</rt></ruby>んちゃいけない",
+      "<ruby>遊<rt>あそ</rt></ruby>ばなくちゃ",
+      "<ruby>遊<rt>あそ</rt></ruby>んじゃいけない",
+      "<ruby>遊<rt>あそ</rt></ruby>ぶじゃいけない"
+    ],
+    "correct_text_ruby": "<ruby>遊<rt>あそ</rt></ruby>んじゃいけない"
+  },
+  {
+    "id": 307,
+    "grammar_id": 77,
+    "grammar": "ちゃいけない／じゃいけない／なくちゃ（口語の禁止・義務）",
+    "reading": "ちゃいけない／なくちゃ",
+    "meaning_en": "casual spoken prohibition ('mustn't') and obligation ('gotta')",
+    "similar": "〜てはいけない、〜なくてはいけない、〜なきゃ、〜ちゃだめ",
+    "sentence_jp": "あ、もうすぐバスが来る！早く準備をしなくちゃ。",
+    "sentence_furigana": "あ、もうすぐバスがくる！はやくじゅんびをしなくちゃ。",
+    "sentence_en": "Oh, the bus is coming soon! I've gotta get ready quickly.",
+    "question": "あ、もうすぐバスが来る！早く準備を（　　　）。",
+    "choices": [
+      "しちゃいけない",
+      "しじゃいけない",
+      "するなくちゃ",
+      "しなくちゃ"
+    ],
+    "answer": 3,
+    "correct_text": "しなくちゃ",
+    "notes": "「しなくてはいけない」の口語縮約「しなくちゃ」が正解です。「しちゃいけない」は禁止で逆の意味、「するなくちゃ」は接続誤りです。",
+    "question_ruby": "あ、もうすぐバスが<ruby>来<rt>く</rt></ruby>る！<ruby>早<rt>はや</rt></ruby>く<ruby>準備<rt>じゅんび</rt></ruby>を（　　　）。",
+    "sentence_jp_ruby": "あ、もうすぐバスが<ruby>来<rt>く</rt></ruby>る！<ruby>早<rt>はや</rt></ruby>く<ruby>準備<rt>じゅんび</rt></ruby>をしなくちゃ。",
+    "choices_ruby": [
+      "しちゃいけない",
+      "しじゃいけない",
+      "するなくちゃ",
+      "しなくちゃ"
+    ],
+    "correct_text_ruby": "しなくちゃ"
+  },
+  {
+    "id": 308,
+    "grammar_id": 77,
+    "grammar": "ちゃいけない／じゃいけない／なくちゃ（口語の禁止・義務）",
+    "reading": "ちゃいけない／なくちゃ",
+    "meaning_en": "casual spoken prohibition ('mustn't') and obligation ('gotta')",
+    "similar": "〜てはいけない、〜なくてはいけない、〜なきゃ、〜ちゃだめ",
+    "sentence_jp": "明日は大事な漢字のテストがあるから、今夜はしっかり覚えなくちゃ。",
+    "sentence_furigana": "あしたはだいじなかんじのテストがあるから、こんやはしっかりおぼえなくちゃ。",
+    "sentence_en": "There's an important kanji test tomorrow, so I've got to memorize them well tonight.",
+    "question": "明日は大事な漢字のテストがあるから、今夜はしっかり（　　　）。",
+    "choices": [
+      "覚えちゃいけない",
+      "覚えなくちゃ",
+      "覚えじゃいけない",
+      "覚えるなくちゃ"
+    ],
+    "answer": 1,
+    "correct_text": "覚えなくちゃ",
+    "notes": "「覚える」のない形「覚えない」から「覚えなくちゃ（義務）」を作ります。「覚えるなくちゃ」は辞書形への誤接続、他は禁止の意味です。",
+    "question_ruby": "<ruby>明日<rt>あした</rt></ruby>は<ruby>大事<rt>だいじ</rt></ruby>な<ruby>漢字<rt>かんじ</rt></ruby>のテストがあるから、<ruby>今夜<rt>こんや</rt></ruby>はしっかり（　　　）。",
+    "sentence_jp_ruby": "<ruby>明日<rt>あした</rt></ruby>は<ruby>大事<rt>だいじ</rt></ruby>な<ruby>漢字<rt>かんじ</rt></ruby>のテストがあるから、<ruby>今夜<rt>こんや</rt></ruby>はしっかり<ruby>覚<rt>おぼ</rt></ruby>えなくちゃ。",
+    "choices_ruby": [
+      "<ruby>覚<rt>おぼ</rt></ruby>えちゃいけない",
+      "<ruby>覚<rt>おぼ</rt></ruby>えなくちゃ",
+      "<ruby>覚<rt>おぼ</rt></ruby>えじゃいけない",
+      "<ruby>覚<rt>おぼ</rt></ruby>えるなくちゃ"
+    ],
+    "correct_text_ruby": "<ruby>覚<rt>おぼ</rt></ruby>えなくちゃ"
+  },
+  {
+    "id": 309,
+    "grammar_id": 78,
+    "grammar": "でしょう／だろう（推量・確認）",
+    "reading": "でしょう／だろう",
+    "meaning_en": "probably; I suppose; right? (conjecture & seeking agreement)",
+    "similar": "〜かもしれません、〜と思います、〜はずです、〜よね",
+    "sentence_jp": "空が暗くなってきたから、もうすぐ雨が降るでしょう。",
+    "sentence_furigana": "そらがくらくなってきたから、もうすぐあめがふるでしょう。",
+    "sentence_en": "The sky is getting dark, so it will probably rain soon.",
+    "question": "空が暗くなってきたから、もうすぐ雨が（　　　）。",
+    "choices": [
+      "降りますでしょう",
+      "降るでしょう",
+      "降るだでしょう",
+      "降ってでしょう"
+    ],
+    "answer": 1,
+    "correct_text": "降るでしょう",
+    "notes": "動詞の普通形に直接「でしょう」を付けるため「降るでしょう」が正解です。丁寧形「降ります」や「だ」「て形」には続きません。",
+    "question_ruby": "<ruby>空<rt>そら</rt></ruby>が<ruby>暗<rt>くら</rt></ruby>くなってきたから、もうすぐ<ruby>雨<rt>あめ</rt></ruby>が（　　　）。",
+    "sentence_jp_ruby": "<ruby>空<rt>そら</rt></ruby>が<ruby>暗<rt>くら</rt></ruby>くなってきたから、もうすぐ<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>るでしょう。",
+    "choices_ruby": [
+      "<ruby>降<rt>お</rt></ruby>りますでしょう",
+      "<ruby>降<rt>ふ</rt></ruby>るでしょう",
+      "<ruby>降<rt>ふ</rt></ruby>るだでしょう",
+      "<ruby>降<rt>ふ</rt></ruby>ってでしょう"
+    ],
+    "correct_text_ruby": "<ruby>降<rt>ふ</rt></ruby>るでしょう"
+  },
+  {
+    "id": 310,
+    "grammar_id": 78,
+    "grammar": "でしょう／だろう（推量・確認）",
+    "reading": "でしょう／だろう",
+    "meaning_en": "probably; I suppose; right? (conjecture & seeking agreement)",
+    "similar": "〜かもしれません、〜と思います、〜はずです、〜よね",
+    "sentence_jp": "「ななほカフェのいちごパフェ、すごくおいしいでしょう？」「うん、また食べたいね！」",
+    "sentence_furigana": "「ななほカフェのいちごパフェ、すごくおいしいでしょう？」「うん、またたべたいね！」",
+    "sentence_en": "'Nanaho Cafe's strawberry parfait is super delicious, right?' 'Yeah, I want to eat it again!'",
+    "question": "「ななほカフェのいちごパフェ、すごく（　　　）？」「うん、また食べたいね！」",
+    "choices": [
+      "おいしいだでしょう",
+      "おいしくでしょう",
+      "おいしいですでしょう",
+      "おいしいでしょう"
+    ],
+    "answer": 3,
+    "correct_text": "おいしいでしょう",
+    "notes": "い形容詞はそのまま普通形「おいしい」に「でしょう」を付けます。「だ・く・です」をはさむ形は誤りで、上昇調で同意を求める用法です。",
+    "question_ruby": "「ななほカフェのいちごパフェ、すごく（　　　）？」「うん、また<ruby>食<rt>た</rt></ruby>べたいね！」",
+    "sentence_jp_ruby": "「ななほカフェのいちごパフェ、すごくおいしいでしょう？」「うん、また<ruby>食<rt>た</rt></ruby>べたいね！」",
+    "choices_ruby": [
+      "おいしいだでしょう",
+      "おいしくでしょう",
+      "おいしいですでしょう",
+      "おいしいでしょう"
+    ],
+    "correct_text_ruby": "おいしいでしょう"
+  },
+  {
+    "id": 311,
+    "grammar_id": 78,
+    "grammar": "でしょう／だろう（推量・確認）",
+    "reading": "でしょう／だろう",
+    "meaning_en": "probably; I suppose; right? (conjecture & seeking agreement)",
+    "similar": "〜かもしれません、〜と思います、〜はずです、〜よね",
+    "sentence_jp": "日曜日のことほ公園は、家族連れでとてもにぎやかでしょう。",
+    "sentence_furigana": "にちようびのことほこうえんは、かぞくづれでとてもにぎやかでしょう。",
+    "sentence_en": "Kotoho Park on Sunday is probably very lively with families.",
+    "question": "日曜日のことほ公園は、家族連れでとても（　　　）。",
+    "choices": [
+      "にぎやかだでしょう",
+      "にぎやかなでしょう",
+      "にぎやかでしょう",
+      "にぎやかですでしょう"
+    ],
+    "answer": 2,
+    "correct_text": "にぎやかでしょう",
+    "notes": "な形容詞の現在肯定に「でしょう」を付けるときは、「だ・な・です」を付けず語幹に直接「にぎやかでしょう」とするのが正しいルールです。",
+    "question_ruby": "<ruby>日曜日<rt>にちようび</rt></ruby>のことほ<ruby>公園<rt>こうえん</rt></ruby>は、<ruby>家族<rt>かぞく</rt></ruby><ruby>連<rt>づ</rt></ruby>れでとても（　　　）。",
+    "sentence_jp_ruby": "<ruby>日曜日<rt>にちようび</rt></ruby>のことほ<ruby>公園<rt>こうえん</rt></ruby>は、<ruby>家族<rt>かぞく</rt></ruby><ruby>連<rt>づ</rt></ruby>れでとてもにぎやかでしょう。",
+    "choices_ruby": [
+      "にぎやかだでしょう",
+      "にぎやかなでしょう",
+      "にぎやかでしょう",
+      "にぎやかですでしょう"
+    ],
+    "correct_text_ruby": "にぎやかでしょう"
+  },
+  {
+    "id": 312,
+    "grammar_id": 78,
+    "grammar": "でしょう／だろう（推量・確認）",
+    "reading": "でしょう／だろう",
+    "meaning_en": "probably; I suppose; right? (conjecture & seeking agreement)",
+    "similar": "〜かもしれません、〜と思います、〜はずです、〜よね",
+    "sentence_jp": "天気予報で言っていたから、明日の東京は晴れだろう。",
+    "sentence_furigana": "てんきよほうでいっていたから、あしたのとうきょうははれだろう。",
+    "sentence_en": "They said so on the weather forecast, so tomorrow in Tokyo will probably be sunny.",
+    "question": "天気予報で言っていたから、明日の東京は（　　　）。",
+    "choices": [
+      "晴れだろう",
+      "晴れだだろう",
+      "晴れなだろう",
+      "晴れますだろう"
+    ],
+    "answer": 0,
+    "correct_text": "晴れだろう",
+    "notes": "名詞「晴れ」に普通体の推量「だろう」を付けるときは「だ」を省き「晴れだろう」にします。「晴れだだろう」「晴れなだろう」等は誤りです。",
+    "question_ruby": "<ruby>天気<rt>てんき</rt></ruby><ruby>予報<rt>よほう</rt></ruby>で<ruby>言<rt>い</rt></ruby>っていたから、<ruby>明日<rt>あした</rt></ruby>の<ruby>東京<rt>とうきょう</rt></ruby>は（　　　）。",
+    "sentence_jp_ruby": "<ruby>天気<rt>てんき</rt></ruby><ruby>予報<rt>よほう</rt></ruby>で<ruby>言<rt>い</rt></ruby>っていたから、<ruby>明日<rt>あした</rt></ruby>の<ruby>東京<rt>とうきょう</rt></ruby>は<ruby>晴<rt>は</rt></ruby>れだろう。",
+    "choices_ruby": [
+      "<ruby>晴<rt>は</rt></ruby>れだろう",
+      "<ruby>晴<rt>は</rt></ruby>れだだろう",
+      "<ruby>晴<rt>は</rt></ruby>れなだろう",
+      "<ruby>晴<rt>は</rt></ruby>れますだろう"
+    ],
+    "correct_text_ruby": "<ruby>晴<rt>は</rt></ruby>れだろう"
+  },
+  {
+    "id": 313,
+    "grammar_id": 79,
+    "grammar": "方（かた）（動作の方法）",
+    "reading": "かた",
+    "meaning_en": "how to do ~; way of doing ~ (V-masu stem + 方)",
+    "similar": "〜方法、どうやって〜か、〜やり方",
+    "sentence_jp": "すみません、この漢字の読み方を教えていただけませんか。",
+    "sentence_furigana": "すみません、このかんじのよみかたをおしえていただけませんか。",
+    "sentence_en": "Excuse me, could you tell me how to read this kanji?",
+    "question": "すみません、この漢字の（　　　）を教えていただけませんか。",
+    "choices": [
+      "読む方",
+      "読んで方",
+      "読み方",
+      "読んだ方"
+    ],
+    "answer": 2,
+    "correct_text": "読み方",
+    "notes": "方法を表す「方（かた）」は動詞ます形語幹に付くため、「読みます→読み方」が正解です。辞書形「読む方」は別の意味になります。",
+    "question_ruby": "すみません、この<ruby>漢字<rt>かんじ</rt></ruby>の（　　　）を<ruby>教<rt>おし</rt></ruby>えていただけませんか。",
+    "sentence_jp_ruby": "すみません、この<ruby>漢字<rt>かんじ</rt></ruby>の<ruby>読み方<rt>よみかた</rt></ruby>を<ruby>教<rt>おし</rt></ruby>えていただけませんか。",
+    "choices_ruby": [
+      "<ruby>読<rt>よ</rt></ruby>む<ruby>方<rt>ほう</rt></ruby>",
+      "<ruby>読<rt>よ</rt></ruby>んで<ruby>方<rt>ほう</rt></ruby>",
+      "<ruby>読み方<rt>よみかた</rt></ruby>",
+      "<ruby>読<rt>よ</rt></ruby>んだ<ruby>方<rt>ほう</rt></ruby>"
+    ],
+    "correct_text_ruby": "<ruby>読み方<rt>よみかた</rt></ruby>"
+  },
+  {
+    "id": 314,
+    "grammar_id": 79,
+    "grammar": "方（かた）（動作の方法）",
+    "reading": "かた",
+    "meaning_en": "how to do ~; way of doing ~ (V-masu stem + 方)",
+    "similar": "〜方法、どうやって〜か、〜やり方",
+    "sentence_jp": "はるみの駅までの行き方が分からないので、地図を見ています。",
+    "sentence_furigana": "はるみのえきまでのいきかたがわからないので、ちずをみています。",
+    "sentence_en": "I don't know how to get to Harumino Station, so I'm looking at a map.",
+    "question": "はるみの駅までの（　　　）が分からないので、地図を見ています。",
+    "choices": [
+      "行き方",
+      "行く方",
+      "行って方",
+      "行った方"
+    ],
+    "answer": 0,
+    "correct_text": "行き方",
+    "notes": "「行きます」の語幹「行き」に「方」を付けた「行き方」が正解です。「行く方」「行って方」「行った方」は方法を意味しません。",
+    "question_ruby": "はるみの<ruby>駅<rt>えき</rt></ruby>までの（　　　）が<ruby>分<rt>わ</rt></ruby>からないので、<ruby>地図<rt>ちず</rt></ruby>を<ruby>見<rt>み</rt></ruby>ています。",
+    "sentence_jp_ruby": "はるみの<ruby>駅<rt>えき</rt></ruby>までの<ruby>行<rt>い</rt></ruby>き<ruby>方<rt>かた</rt></ruby>が<ruby>分<rt>わ</rt></ruby>からないので、<ruby>地図<rt>ちず</rt></ruby>を<ruby>見<rt>み</rt></ruby>ています。",
+    "choices_ruby": [
+      "<ruby>行き方<rt>いきかた</rt></ruby>",
+      "<ruby>行<rt>い</rt></ruby>く<ruby>方<rt>ほう</rt></ruby>",
+      "<ruby>行<rt>い</rt></ruby>って<ruby>方<rt>かた</rt></ruby>",
+      "<ruby>行<rt>い</rt></ruby>った<ruby>方<rt>ほう</rt></ruby>"
+    ],
+    "correct_text_ruby": "<ruby>行き方<rt>いきかた</rt></ruby>"
+  },
+  {
+    "id": 315,
+    "grammar_id": 79,
+    "grammar": "方（かた）（動作の方法）",
+    "reading": "かた",
+    "meaning_en": "how to do ~; way of doing ~ (V-masu stem + 方)",
+    "similar": "〜方法、どうやって〜か、〜やり方",
+    "sentence_jp": "ななほカフェの店員さんは、いつも話し方がとても丁寧です。",
+    "sentence_furigana": "ななほカフェのてんいんさんは、いつもはなしかたがとてもていねいです。",
+    "sentence_en": "The staff at Nanaho Cafe always have a very polite way of speaking.",
+    "question": "ななほカフェの店員さんは、いつも（　　　）がとても丁寧です。",
+    "choices": [
+      "話す方",
+      "話し方",
+      "話して方",
+      "話した方"
+    ],
+    "answer": 1,
+    "correct_text": "話し方",
+    "notes": "「方（かた）」は様子・スタイルも表せ、ます形語幹「話し」に付けて「話し方」にします。辞書形「話す」やて形・た形には付きません。",
+    "question_ruby": "ななほカフェの<ruby>店員<rt>てんいん</rt></ruby>さんは、いつも（　　　）がとても<ruby>丁寧<rt>ていねい</rt></ruby>です。",
+    "sentence_jp_ruby": "ななほカフェの<ruby>店員<rt>てんいん</rt></ruby>さんは、いつも<ruby>話し方<rt>はなしかた</rt></ruby>がとても<ruby>丁寧<rt>ていねい</rt></ruby>です。",
+    "choices_ruby": [
+      "<ruby>話<rt>はな</rt></ruby>す<ruby>方<rt>ほう</rt></ruby>",
+      "<ruby>話し方<rt>はなしかた</rt></ruby>",
+      "<ruby>話<rt>はな</rt></ruby>して<ruby>方<rt>かた</rt></ruby>",
+      "<ruby>話<rt>はな</rt></ruby>した<ruby>方<rt>ほう</rt></ruby>"
+    ],
+    "correct_text_ruby": "<ruby>話し方<rt>はなしかた</rt></ruby>"
+  },
+  {
+    "id": 316,
+    "grammar_id": 79,
+    "grammar": "方（かた）（動作の方法）",
+    "reading": "かた",
+    "meaning_en": "how to do ~; way of doing ~ (V-masu stem + 方)",
+    "similar": "〜方法、どうやって〜か、〜やり方",
+    "sentence_jp": "祖母から、おいしい肉じゃがの作り方を習いました。",
+    "sentence_furigana": "そぼから、おいしいにくじゃがのつくりかたをならいました。",
+    "sentence_en": "I learned how to make delicious nikujaga from my grandmother.",
+    "question": "祖母から、おいしい肉じゃが（　　　）を習いました。",
+    "choices": [
+      "を作る方",
+      "を作り方",
+      "の作る方",
+      "の作り方"
+    ],
+    "answer": 3,
+    "correct_text": "の作り方",
+    "notes": "「作り方」は名詞なので、目的語の「を」は「の」に変えて「の作り方」とします。「を作る方」「を作り方」「の作る方」は誤りです。",
+    "question_ruby": "<ruby>祖母<rt>そぼ</rt></ruby>から、おいしい<ruby>肉<rt>にく</rt></ruby>じゃが（　　　）を<ruby>習<rt>なら</rt></ruby>いました。",
+    "sentence_jp_ruby": "<ruby>祖母<rt>そぼ</rt></ruby>から、おいしい<ruby>肉<rt>にく</rt></ruby>じゃがの<ruby>作り方<rt>つくりかた</rt></ruby>を<ruby>習<rt>なら</rt></ruby>いました。",
+    "choices_ruby": [
+      "を<ruby>作<rt>つく</rt></ruby>る<ruby>方<rt>ほう</rt></ruby>",
+      "を<ruby>作り方<rt>つくりかた</rt></ruby>",
+      "の<ruby>作<rt>つく</rt></ruby>る<ruby>方<rt>ほう</rt></ruby>",
+      "の<ruby>作り方<rt>つくりかた</rt></ruby>"
+    ],
+    "correct_text_ruby": "の<ruby>作り方<rt>つくりかた</rt></ruby>"
+  },
+  {
+    "id": 317,
+    "grammar_id": 80,
+    "grammar": "のが好き／上手／下手（動詞の名詞化＋の）",
+    "reading": "のがすき／じょうず／へた",
+    "meaning_en": "like / be good at / be poor at doing ~ (V-plain + のが)",
+    "similar": "〜こと、〜ことが好き、〜のが得意、〜のが苦手",
+    "sentence_jp": "彩さんは休みの日に自分でパンを作るのが好きです。",
+    "sentence_furigana": "あやさんはやすみのひにじぶんでパンをつくるのがすきです。",
+    "sentence_en": "Aya likes making bread by herself on her days off.",
+    "question": "彩さんは休みの日に自分でパンを（　　　）好きです。",
+    "choices": [
+      "作るのが",
+      "作りますのが",
+      "作ってのが",
+      "作るのを"
+    ],
+    "answer": 0,
+    "correct_text": "作るのが",
+    "notes": "名詞化の「の」の前は動詞の辞書形「作る」、さらに「好きです」の前は助詞「が」が必要なため「作るのが」が正解です。ます形・て形・助詞「を」は誤りです。",
+    "question_ruby": "<ruby>彩<rt>あや</rt></ruby>さんは<ruby>休<rt>やす</rt></ruby>みの<ruby>日<rt>ひ</rt></ruby>に<ruby>自分<rt>じぶん</rt></ruby>でパンを（　　　）<ruby>好<rt>す</rt></ruby>きです。",
+    "sentence_jp_ruby": "<ruby>彩<rt>あや</rt></ruby>さんは<ruby>休<rt>やす</rt></ruby>みの<ruby>日<rt>ひ</rt></ruby>に<ruby>自分<rt>じぶん</rt></ruby>でパンを<ruby>作<rt>つく</rt></ruby>るのが<ruby>好<rt>す</rt></ruby>きです。",
+    "choices_ruby": [
+      "<ruby>作<rt>つく</rt></ruby>るのが",
+      "<ruby>作<rt>つく</rt></ruby>りますのが",
+      "<ruby>作<rt>つく</rt></ruby>ってのが",
+      "<ruby>作<rt>つく</rt></ruby>るのを"
+    ],
+    "correct_text_ruby": "<ruby>作<rt>つく</rt></ruby>るのが"
+  },
+  {
+    "id": 318,
+    "grammar_id": 80,
+    "grammar": "のが好き／上手／下手（動詞の名詞化＋の）",
+    "reading": "のがすき／じょうず／へた",
+    "meaning_en": "like / be good at / be poor at doing ~ (V-plain + のが)",
+    "similar": "〜こと、〜ことが好き、〜のが得意、〜のが苦手",
+    "sentence_jp": "健太さんは子どものころから絵を描くのがとても上手です。",
+    "sentence_furigana": "けんたさんはこどものころからえをえがくのがとてもじょうずです。",
+    "sentence_en": "Kenta has been very good at drawing pictures since he was a child.",
+    "question": "健太さんは子どものころから絵を描く（　　　）とても上手です。",
+    "choices": [
+      "のを",
+      "のに",
+      "のが",
+      "ので"
+    ],
+    "answer": 2,
+    "correct_text": "のが",
+    "notes": "「上手です」は能力の対象を助詞「が」で受けるため、「描くのが」が正解です。「のを」「のに」「ので」は「上手です」とつながりません。",
+    "question_ruby": "<ruby>健太<rt>けんた</rt></ruby>さんは<ruby>子<rt>こ</rt></ruby>どものころから<ruby>絵<rt>え</rt></ruby>を<ruby>描<rt>えが</rt></ruby>く（　　　）とても<ruby>上手<rt>じょうず</rt></ruby>です。",
+    "sentence_jp_ruby": "<ruby>健太<rt>けんた</rt></ruby>さんは<ruby>子<rt>こ</rt></ruby>どものころから<ruby>絵<rt>え</rt></ruby>を<ruby>描<rt>えが</rt></ruby>くのがとても<ruby>上手<rt>じょうず</rt></ruby>です。",
+    "choices_ruby": [
+      "のを",
+      "のに",
+      "のが",
+      "ので"
+    ],
+    "correct_text_ruby": "のが"
+  },
+  {
+    "id": 319,
+    "grammar_id": 80,
+    "grammar": "のが好き／上手／下手（動詞の名詞化＋の）",
+    "reading": "のがすき／じょうず／へた",
+    "meaning_en": "like / be good at / be poor at doing ~ (V-plain + のが)",
+    "similar": "〜こと、〜ことが好き、〜のが得意、〜のが苦手",
+    "sentence_jp": "私は人前で歌うのが下手なので、いつも聞くだけです。",
+    "sentence_furigana": "わたしはひとまえでうたうのがへたなので、いつもきくだけです。",
+    "sentence_en": "Because I am poor at singing in front of people, I always just listen.",
+    "question": "私は人前で（　　　）下手なので、いつも聞くだけです。",
+    "choices": [
+      "歌いますのが",
+      "歌うのが",
+      "歌ってのが",
+      "歌うのを"
+    ],
+    "answer": 1,
+    "correct_text": "歌うのが",
+    "notes": "「下手だ」の前に動詞を置くときは「辞書形＋のが」の形にします。ます形「歌います」やて形「歌って」、助詞「を」は文法的に誤りです。",
+    "question_ruby": "<ruby>私<rt>わたし</rt></ruby>は<ruby>人前<rt>ひとまえ</rt></ruby>で（　　　）<ruby>下手<rt>へた</rt></ruby>なので、いつも<ruby>聞<rt>き</rt></ruby>くだけです。",
+    "sentence_jp_ruby": "<ruby>私<rt>わたし</rt></ruby>は<ruby>人前<rt>ひとまえ</rt></ruby>で<ruby>歌<rt>うた</rt></ruby>うのが<ruby>下手<rt>へた</rt></ruby>なので、いつも<ruby>聞<rt>き</rt></ruby>くだけです。",
+    "choices_ruby": [
+      "<ruby>歌<rt>うた</rt></ruby>いますのが",
+      "<ruby>歌<rt>うた</rt></ruby>うのが",
+      "<ruby>歌<rt>うた</rt></ruby>ってのが",
+      "<ruby>歌<rt>うた</rt></ruby>うのを"
+    ],
+    "correct_text_ruby": "<ruby>歌<rt>うた</rt></ruby>うのが"
+  },
+  {
+    "id": 320,
+    "grammar_id": 80,
+    "grammar": "のが好き／上手／下手（動詞の名詞化＋の）",
+    "reading": "のがすき／じょうず／へた",
+    "meaning_en": "like / be good at / be poor at doing ~ (V-plain + のが)",
+    "similar": "〜こと、〜ことが好き、〜のが得意、〜のが苦手",
+    "sentence_jp": "佐藤さんは長い時間バスを待つのがあまり好きではありません。",
+    "sentence_furigana": "さとうさんはながいじかんバスをまつのがあまりすきではありません。",
+    "sentence_en": "Mr. Sato does not really like waiting for the bus for a long time.",
+    "question": "佐藤さんは長い時間バスを（　　　）あまり好きではありません。",
+    "choices": [
+      "待つが",
+      "待つのを",
+      "待ってが",
+      "待つのが"
+    ],
+    "answer": 3,
+    "correct_text": "待つのが",
+    "notes": "動詞「待つ」をそのまま「が」につなぐことはできず、名詞化の「の」を挟む必要があります。「好き」は「が」を取るため「待つのが」だけが正解です。",
+    "question_ruby": "<ruby>佐藤<rt>さとう</rt></ruby>さんは<ruby>長<rt>なが</rt></ruby>い<ruby>時間<rt>じかん</rt></ruby>バスを（　　　）あまり<ruby>好<rt>す</rt></ruby>きではありません。",
+    "sentence_jp_ruby": "<ruby>佐藤<rt>さとう</rt></ruby>さんは<ruby>長<rt>なが</rt></ruby>い<ruby>時間<rt>じかん</rt></ruby>バスを<ruby>待<rt>ま</rt></ruby>つのがあまり<ruby>好<rt>す</rt></ruby>きではありません。",
+    "choices_ruby": [
+      "<ruby>待<rt>ま</rt></ruby>つが",
+      "<ruby>待<rt>ま</rt></ruby>つのを",
+      "<ruby>待<rt>ま</rt></ruby>ってが",
+      "<ruby>待<rt>ま</rt></ruby>つのが"
+    ],
+    "correct_text_ruby": "<ruby>待<rt>ま</rt></ruby>つのが"
+  },
+  {
+    "id": 321,
+    "grammar_id": 81,
+    "grammar": "AはBより〜です（比較の基準文型）",
+    "reading": "は〜より〜です",
+    "meaning_en": "A is more ~ than B",
+    "similar": "〜のほうが〜、〜ほど〜ない、〜のなかでいちばん",
+    "sentence_jp": "田中さんの家は、私の家よりはるみの駅に近いです。",
+    "sentence_furigana": "たなかさんのいえは、わたしのいえよりはるみのえきにちかいです。",
+    "sentence_en": "Mr. Tanaka's house is closer to Harumino Station than my house is.",
+    "question": "田中さんの家は、私の家（　　　）はるみの駅に近いです。",
+    "choices": [
+      "ほど",
+      "より",
+      "しか",
+      "だけ"
+    ],
+    "answer": 1,
+    "correct_text": "より",
+    "notes": "2つの場所を比較する肯定文では、基準となる名詞の後ろに「より」を置きます。「ほど」「しか」は否定形が必要で、「だけ」は比較の意味になりません。",
+    "question_ruby": "<ruby>田中<rt>たなか</rt></ruby>さんの<ruby>家<rt>いえ</rt></ruby>は、<ruby>私<rt>わたし</rt></ruby>の<ruby>家<rt>いえ</rt></ruby>（　　　）はるみの<ruby>駅<rt>えき</rt></ruby>に<ruby>近<rt>ちか</rt></ruby>いです。",
+    "sentence_jp_ruby": "<ruby>田中<rt>たなか</rt></ruby>さんの<ruby>家<rt>いえ</rt></ruby>は、<ruby>私<rt>わたし</rt></ruby>の<ruby>家<rt>いえ</rt></ruby>よりはるみの<ruby>駅<rt>えき</rt></ruby>に<ruby>近<rt>ちか</rt></ruby>いです。",
+    "choices_ruby": [
+      "ほど",
+      "より",
+      "しか",
+      "だけ"
+    ],
+    "correct_text_ruby": "より"
+  },
+  {
+    "id": 322,
+    "grammar_id": 81,
+    "grammar": "AはBより〜です（比較の基準文型）",
+    "reading": "は〜より〜です",
+    "meaning_en": "A is more ~ than B",
+    "similar": "〜のほうが〜、〜ほど〜ない、〜のなかでいちばん",
+    "sentence_jp": "はるみの公園はせまいですが、ことほ公園ははるみの公園よりずっと広いです。",
+    "sentence_furigana": "はるみのこうえんはせまいですが、ことほこうえんははるみのこうえんよりずっとひろいです。",
+    "sentence_en": "Harumino Park is small, but Kotoho Park is much larger than Harumino Park.",
+    "question": "はるみの公園はせまいですが、ことほ公園は（　　　）ずっと広いです。",
+    "choices": [
+      "はるみの公園ほど",
+      "はるみの公園で",
+      "はるみの公園に",
+      "はるみの公園より"
+    ],
+    "answer": 3,
+    "correct_text": "はるみの公園より",
+    "notes": "「AはBよりずっと〜です」の形で、比較の基準「はるみの公園」に「より」をつけます。「ほど」は肯定文の比較には使えず、「で」「に」は比較を表せません。",
+    "question_ruby": "はるみの<ruby>公園<rt>こうえん</rt></ruby>はせまいですが、ことほ<ruby>公園<rt>こうえん</rt></ruby>は（　　　）ずっと<ruby>広<rt>ひろ</rt></ruby>いです。",
+    "sentence_jp_ruby": "はるみの<ruby>公園<rt>こうえん</rt></ruby>はせまいですが、ことほ<ruby>公園<rt>こうえん</rt></ruby>ははるみの<ruby>公園<rt>こうえん</rt></ruby>よりずっと<ruby>広<rt>ひろ</rt></ruby>いです。",
+    "choices_ruby": [
+      "はるみの<ruby>公園<rt>こうえん</rt></ruby>ほど",
+      "はるみの<ruby>公園<rt>こうえん</rt></ruby>で",
+      "はるみの<ruby>公園<rt>こうえん</rt></ruby>に",
+      "はるみの<ruby>公園<rt>こうえん</rt></ruby>より"
+    ],
+    "correct_text_ruby": "はるみの<ruby>公園<rt>こうえん</rt></ruby>より"
+  },
+  {
+    "id": 323,
+    "grammar_id": 81,
+    "grammar": "AはBより〜です（比較の基準文型）",
+    "reading": "は〜より〜です",
+    "meaning_en": "A is more ~ than B",
+    "similar": "〜のほうが〜、〜ほど〜ない、〜のなかでいちばん",
+    "sentence_jp": "ことほ商社まで、バスは電車より時間がかかります。",
+    "sentence_furigana": "ことほしょうしゃまで、バスはでんしゃよりじかんがかかります。",
+    "sentence_en": "To Kotoho Trading, the bus takes more time than the train.",
+    "question": "ことほ商社まで、バスは電車（　　　）時間がかかります。",
+    "choices": [
+      "より",
+      "ほど",
+      "しか",
+      "まで"
+    ],
+    "answer": 0,
+    "correct_text": "より",
+    "notes": "動詞文でも比較の基準には「より」を使い、「バスは電車より時間がかかります」となります。「ほど」「しか」は否定文専用で、「まで」は文意に合いません。",
+    "question_ruby": "ことほ<ruby>商社<rt>しょうしゃ</rt></ruby>まで、バスは<ruby>電車<rt>でんしゃ</rt></ruby>（　　　）<ruby>時間<rt>じかん</rt></ruby>がかかります。",
+    "sentence_jp_ruby": "ことほ<ruby>商社<rt>しょうしゃ</rt></ruby>まで、バスは<ruby>電車<rt>でんしゃ</rt></ruby>より<ruby>時間<rt>じかん</rt></ruby>がかかります。",
+    "choices_ruby": [
+      "より",
+      "ほど",
+      "しか",
+      "まで"
+    ],
+    "correct_text_ruby": "より"
+  },
+  {
+    "id": 324,
+    "grammar_id": 81,
+    "grammar": "AはBより〜です（比較の基準文型）",
+    "reading": "は〜より〜です",
+    "meaning_en": "A is more ~ than B",
+    "similar": "〜のほうが〜、〜ほど〜ない、〜のなかでいちばん",
+    "sentence_jp": "今年の冬は去年の冬よりあたたかいです。",
+    "sentence_furigana": "ことしのふゆはきょねんのふゆよりあたたかいです。",
+    "sentence_en": "This winter is warmer than last winter.",
+    "question": "今年の冬は（　　　）あたたかいです。",
+    "choices": [
+      "去年の冬ほど",
+      "去年の冬を",
+      "去年の冬より",
+      "去年の冬に"
+    ],
+    "answer": 2,
+    "correct_text": "去年の冬より",
+    "notes": "「今年の冬」と「去年の冬」を比べて肯定文で述べるので、基準側に「より」をつけた「去年の冬より」が正解です。「ほど」は否定形が必要です。",
+    "question_ruby": "<ruby>今年<rt>ことし</rt></ruby>の<ruby>冬<rt>ふゆ</rt></ruby>は（　　　）あたたかいです。",
+    "sentence_jp_ruby": "<ruby>今年<rt>ことし</rt></ruby>の<ruby>冬<rt>ふゆ</rt></ruby>は<ruby>去年<rt>きょねん</rt></ruby>の<ruby>冬<rt>ふゆ</rt></ruby>よりあたたかいです。",
+    "choices_ruby": [
+      "<ruby>去年<rt>きょねん</rt></ruby>の<ruby>冬<rt>ふゆ</rt></ruby>ほど",
+      "<ruby>去年<rt>きょねん</rt></ruby>の<ruby>冬<rt>ふゆ</rt></ruby>を",
+      "<ruby>去年<rt>きょねん</rt></ruby>の<ruby>冬<rt>ふゆ</rt></ruby>より",
+      "<ruby>去年<rt>きょねん</rt></ruby>の<ruby>冬<rt>ふゆ</rt></ruby>に"
+    ],
+    "correct_text_ruby": "<ruby>去年<rt>きょねん</rt></ruby>の<ruby>冬<rt>ふゆ</rt></ruby>より"
+  },
+  {
+    "id": 325,
+    "grammar_id": 82,
+    "grammar": "位置表現（上・下・中・外・前・後ろ・隣・間）",
+    "reading": "いちひょうげん",
+    "meaning_en": "spatial location nouns (N の 上 / 下 / 中 / 隣 / 間 に)",
+    "similar": "〜のそば、〜の近く、〜の横、〜の向かい",
+    "sentence_jp": "机の上に鈴木さんのノートが置いてあります。",
+    "sentence_furigana": "つくえのうえにすずきさんのノートがおいてあります。",
+    "sentence_en": "Ms. Suzuki's notebook is placed on the desk.",
+    "question": "机（　　　）鈴木さんのノートが置いてあります。",
+    "choices": [
+      "上を",
+      "の上を",
+      "の上に",
+      "上へ"
+    ],
+    "answer": 2,
+    "correct_text": "の上に",
+    "notes": "名詞「机」と位置名詞「上」は「の」でつなぎ、物が置いてある場所を示すため助詞「に」を使います。「の」抜けや「を」「へ」は誤りです。",
+    "question_ruby": "<ruby>机<rt>つくえ</rt></ruby>（　　　）<ruby>鈴木<rt>すずき</rt></ruby>さんのノートが<ruby>置<rt>お</rt></ruby>いてあります。",
+    "sentence_jp_ruby": "<ruby>机<rt>つくえ</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>に<ruby>鈴木<rt>すずき</rt></ruby>さんのノートが<ruby>置<rt>お</rt></ruby>いてあります。",
+    "choices_ruby": [
+      "<ruby>上<rt>うえ</rt></ruby>を",
+      "の<ruby>上<rt>うえ</rt></ruby>を",
+      "の<ruby>上<rt>うえ</rt></ruby>に",
+      "<ruby>上<rt>うえ</rt></ruby>へ"
+    ],
+    "correct_text_ruby": "の<ruby>上<rt>うえ</rt></ruby>に"
+  },
+  {
+    "id": 326,
+    "grammar_id": 82,
+    "grammar": "位置表現（上・下・中・外・前・後ろ・隣・間）",
+    "reading": "いちひょうげん",
+    "meaning_en": "spatial location nouns (N の 上 / 下 / 中 / 隣 / 間 に)",
+    "similar": "〜のそば、〜の近く、〜の横、〜の向かい",
+    "sentence_jp": "ななほカフェは、銀行と本屋の間にあります。",
+    "sentence_furigana": "ななほカフェは、ぎんこうとほんやのまにあります。",
+    "sentence_en": "Nanaho Cafe is between the bank and the bookstore.",
+    "question": "ななほカフェは、銀行（　　　）あります。",
+    "choices": [
+      "と本屋の間に",
+      "の本屋の間に",
+      "に本屋の間に",
+      "と本屋の間を"
+    ],
+    "answer": 0,
+    "correct_text": "と本屋の間に",
+    "notes": "「間」を使うときは必ず「AとBの間に」の形にします。2つの場所をつなぐ「と」と、存在場所の「に」がそろった「と本屋の間に」が正解です。",
+    "question_ruby": "ななほカフェは、<ruby>銀行<rt>ぎんこう</rt></ruby>（　　　）あります。",
+    "sentence_jp_ruby": "ななほカフェは、<ruby>銀行<rt>ぎんこう</rt></ruby>と<ruby>本屋<rt>ほんや</rt></ruby>の<ruby>間<rt>ま</rt></ruby>にあります。",
+    "choices_ruby": [
+      "と<ruby>本屋<rt>ほんや</rt></ruby>の<ruby>間<rt>ま</rt></ruby>に",
+      "の<ruby>本屋<rt>ほんや</rt></ruby>の<ruby>間<rt>ま</rt></ruby>に",
+      "に<ruby>本屋<rt>ほんや</rt></ruby>の<ruby>間<rt>ま</rt></ruby>に",
+      "と<ruby>本屋<rt>ほんや</rt></ruby>の<ruby>間<rt>ま</rt></ruby>を"
+    ],
+    "correct_text_ruby": "と<ruby>本屋<rt>ほんや</rt></ruby>の<ruby>間<rt>ま</rt></ruby>に"
+  },
+  {
+    "id": 327,
+    "grammar_id": 82,
+    "grammar": "位置表現（上・下・中・外・前・後ろ・隣・間）",
+    "reading": "いちひょうげん",
+    "meaning_en": "spatial location nouns (N の 上 / 下 / 中 / 隣 / 間 に)",
+    "similar": "〜のそば、〜の近く、〜の横、〜の向かい",
+    "sentence_jp": "今日はとても寒いので、出かけないで家の中にいます。",
+    "sentence_furigana": "きょうはとてもさむいので、でかけないでいえのなかにいます。",
+    "sentence_en": "Because it is very cold today, I will not go out and will stay inside the house.",
+    "question": "今日はとても寒いので、出かけないで家（　　　）います。",
+    "choices": [
+      "の上に",
+      "の下に",
+      "の隣に",
+      "の中に"
+    ],
+    "answer": 3,
+    "correct_text": "の中に",
+    "notes": "「寒いので出かけない」という文脈から、室内にとどまることを表す「の中に」が正解です。名詞「家」と「中」を「の」で結びます。「上・下・隣」は意味が合いません。",
+    "question_ruby": "<ruby>今日<rt>きょう</rt></ruby>はとても<ruby>寒<rt>さむ</rt></ruby>いので、<ruby>出<rt>で</rt></ruby>かけないで<ruby>家<rt>いえ</rt></ruby>（　　　）います。",
+    "sentence_jp_ruby": "<ruby>今日<rt>きょう</rt></ruby>はとても<ruby>寒<rt>さむ</rt></ruby>いので、<ruby>出<rt>で</rt></ruby>かけないで<ruby>家<rt>いえ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>にいます。",
+    "choices_ruby": [
+      "の<ruby>上<rt>うえ</rt></ruby>に",
+      "の<ruby>下<rt>した</rt></ruby>に",
+      "の<ruby>隣<rt>となり</rt></ruby>に",
+      "の<ruby>中<rt>なか</rt></ruby>に"
+    ],
+    "correct_text_ruby": "の<ruby>中<rt>なか</rt></ruby>に"
+  },
+  {
+    "id": 328,
+    "grammar_id": 82,
+    "grammar": "位置表現（上・下・中・外・前・後ろ・隣・間）",
+    "reading": "いちひょうげん",
+    "meaning_en": "spatial location nouns (N の 上 / 下 / 中 / 隣 / 間 に)",
+    "similar": "〜のそば、〜の近く、〜の横、〜の向かい",
+    "sentence_jp": "教室で私の席は健太さんの席の隣にあります。すぐ横なのでよく話します。",
+    "sentence_furigana": "きょうしつでわたしのせきはけんたさんのせきのとなりにあります。すぐよこなのでよくはなします。",
+    "sentence_en": "In the classroom, my seat is next to Kenta's seat. Since it is right beside him, we talk often.",
+    "question": "教室で私の席は健太さんの席（　　　）あります。すぐ横なのでよく話します。",
+    "choices": [
+      "の上に",
+      "の隣に",
+      "の中に",
+      "の下に"
+    ],
+    "answer": 1,
+    "correct_text": "の隣に",
+    "notes": "「すぐ横」という手がかりがあり、同じ種類のもの（席と席）が並んでいるので「の隣に」が正解です。「上・中・下」は文脈に合いません。",
+    "question_ruby": "<ruby>教室<rt>きょうしつ</rt></ruby>で<ruby>私<rt>わたし</rt></ruby>の<ruby>席<rt>せき</rt></ruby>は<ruby>健太<rt>けんた</rt></ruby>さんの<ruby>席<rt>せき</rt></ruby>（　　　）あります。すぐ<ruby>横<rt>よこ</rt></ruby>なのでよく<ruby>話<rt>はな</rt></ruby>します。",
+    "sentence_jp_ruby": "<ruby>教室<rt>きょうしつ</rt></ruby>で<ruby>私<rt>わたし</rt></ruby>の<ruby>席<rt>せき</rt></ruby>は<ruby>健太<rt>けんた</rt></ruby>さんの<ruby>席<rt>せき</rt></ruby>の<ruby>隣<rt>となり</rt></ruby>にあります。すぐ<ruby>横<rt>よこ</rt></ruby>なのでよく<ruby>話<rt>はな</rt></ruby>します。",
+    "choices_ruby": [
+      "の<ruby>上<rt>うえ</rt></ruby>に",
+      "の<ruby>隣<rt>となり</rt></ruby>に",
+      "の<ruby>中<rt>なか</rt></ruby>に",
+      "の<ruby>下<rt>した</rt></ruby>に"
+    ],
+    "correct_text_ruby": "の<ruby>隣<rt>となり</rt></ruby>に"
+  },
+  {
+    "id": 329,
+    "grammar_id": 83,
+    "grammar": "指示語（これ・それ・あれ／この・その・あの／ここ・そこ・あそこ）",
+    "reading": "しじご（こそあど）",
+    "meaning_en": "demonstratives (ko-so-a-do system for things, modifiers, places)",
+    "similar": "こちら・そちら・あちら、こんな・そんな・あんな、こう・そう・ああ",
+    "sentence_jp": "このかばんはとても軽くて、毎日ことほ商社へ持って行きます。",
+    "sentence_furigana": "このかばんはとてもかるくて、まいにちことほしょうしゃへもっていきます。",
+    "sentence_en": "This bag is very light, so I take it to Kotoho Trading every day.",
+    "question": "（　　　）かばんはとても軽くて、毎日ことほ商社へ持って行きます。",
+    "choices": [
+      "この",
+      "これ",
+      "ここ",
+      "こう"
+    ],
+    "answer": 0,
+    "correct_text": "この",
+    "notes": "後ろに名詞「かばん」が直接続くため、名詞を修飾できる「この」が正解です。「これ」「ここ」「こう」は直接名詞の前には置けません。",
+    "question_ruby": "（　　　）かばんはとても<ruby>軽<rt>かる</rt></ruby>くて、<ruby>毎日<rt>まいにち</rt></ruby>ことほ<ruby>商社<rt>しょうしゃ</rt></ruby>へ<ruby>持<rt>も</rt></ruby>って<ruby>行<rt>い</rt></ruby>きます。",
+    "sentence_jp_ruby": "このかばんはとても<ruby>軽<rt>かる</rt></ruby>くて、<ruby>毎日<rt>まいにち</rt></ruby>ことほ<ruby>商社<rt>しょうしゃ</rt></ruby>へ<ruby>持<rt>も</rt></ruby>って<ruby>行<rt>い</rt></ruby>きます。",
+    "choices_ruby": [
+      "この",
+      "これ",
+      "ここ",
+      "こう"
+    ],
+    "correct_text_ruby": "この"
+  },
+  {
+    "id": 330,
+    "grammar_id": 83,
+    "grammar": "指示語（これ・それ・あれ／この・その・あの／ここ・そこ・あそこ）",
+    "reading": "しじご（こそあど）",
+    "meaning_en": "demonstratives (ko-so-a-do system for things, modifiers, places)",
+    "similar": "こちら・そちら・あちら、こんな・そんな・あんな、こう・そう・ああ",
+    "sentence_jp": "健太さん、あなたが今持っているそれは何ですか。",
+    "sentence_furigana": "けんたさん、あなたがいまもっているそれはなんですか。",
+    "sentence_en": "Kenta, what is that you are holding right now?",
+    "question": "健太さん、あなたが今持っている（　　　）は何ですか。",
+    "choices": [
+      "これ",
+      "それ",
+      "あれ",
+      "その"
+    ],
+    "answer": 1,
+    "correct_text": "それ",
+    "notes": "聞き手（健太さん）の手元にある物を単独で指すため「それ」が正解です。「これ」は話し手側、「あれ」は両者から遠く、「その」は後ろに名詞が必要です。",
+    "question_ruby": "<ruby>健太<rt>けんた</rt></ruby>さん、あなたが<ruby>今<rt>いま</rt></ruby><ruby>持<rt>も</rt></ruby>っている（　　　）は<ruby>何<rt>なん</rt></ruby>ですか。",
+    "sentence_jp_ruby": "<ruby>健太<rt>けんた</rt></ruby>さん、あなたが<ruby>今<rt>いま</rt></ruby><ruby>持<rt>も</rt></ruby>っているそれは<ruby>何<rt>なん</rt></ruby>ですか。",
+    "choices_ruby": [
+      "これ",
+      "それ",
+      "あれ",
+      "その"
+    ],
+    "correct_text_ruby": "それ"
+  },
+  {
+    "id": 331,
+    "grammar_id": 83,
+    "grammar": "指示語（これ・それ・あれ／この・その・あの／ここ・そこ・あそこ）",
+    "reading": "しじご（こそあど）",
+    "meaning_en": "demonstratives (ko-so-a-do system for things, modifiers, places)",
+    "similar": "こちら・そちら・あちら、こんな・そんな・あんな、こう・そう・ああ",
+    "sentence_jp": "トイレは向こうの階段の横です。あそこへ行ってください。",
+    "sentence_furigana": "トイレはむこうのかいだんのよこです。あそこへいってください。",
+    "sentence_en": "The restroom is next to the stairs over there. Please go over there.",
+    "question": "トイレは向こうの階段の横です。（　　　）へ行ってください。",
+    "choices": [
+      "あれ",
+      "あの",
+      "あそこ",
+      "ここ"
+    ],
+    "answer": 2,
+    "correct_text": "あそこ",
+    "notes": "「〜へ行ってください」の前には場所を表す語が入り、「向こう」とあるため両者から遠い場所を指す「あそこ」が正解です。「あれ」「あの」は場所の単独語ではありません。",
+    "question_ruby": "トイレは<ruby>向<rt>む</rt></ruby>こうの<ruby>階段<rt>かいだん</rt></ruby>の<ruby>横<rt>よこ</rt></ruby>です。（　　　）へ<ruby>行<rt>い</rt></ruby>ってください。",
+    "sentence_jp_ruby": "トイレは<ruby>向<rt>む</rt></ruby>こうの<ruby>階段<rt>かいだん</rt></ruby>の<ruby>横<rt>よこ</rt></ruby>です。あそこへ<ruby>行<rt>い</rt></ruby>ってください。",
+    "choices_ruby": [
+      "あれ",
+      "あの",
+      "あそこ",
+      "ここ"
+    ],
+    "correct_text_ruby": "あそこ"
+  },
+  {
+    "id": 332,
+    "grammar_id": 83,
+    "grammar": "指示語（これ・それ・あれ／この・その・あの／ここ・そこ・あそこ）",
+    "reading": "しじご（こそあど）",
+    "meaning_en": "demonstratives (ko-so-a-do system for things, modifiers, places)",
+    "similar": "こちら・そちら・あちら、こんな・そんな・あんな、こう・そう・ああ",
+    "sentence_jp": "これは母が京都旅行で買ってくれたお茶です。いっしょに飲みましょう。",
+    "sentence_furigana": "これはははがきょうとりょこうでかってくれたおちゃです。いっしょにのみましょう。",
+    "sentence_en": "This is tea that my mother bought for me on her Kyoto trip. Let's drink it together.",
+    "question": "（　　　）は母が京都旅行で買ってくれたお茶です。いっしょに飲みましょう。",
+    "choices": [
+      "この",
+      "ここ",
+      "こう",
+      "これ"
+    ],
+    "answer": 3,
+    "correct_text": "これ",
+    "notes": "すぐ後ろに助詞「は」が続き、手元にあるお茶を指しているので単独で使える「これ」が正解です。「この」は名詞が必要で、「ここ」は場所を表します。",
+    "question_ruby": "（　　　）は<ruby>母<rt>はは</rt></ruby>が<ruby>京都<rt>きょうと</rt></ruby><ruby>旅行<rt>りょこう</rt></ruby>で<ruby>買<rt>か</rt></ruby>ってくれたお<ruby>茶<rt>ちゃ</rt></ruby>です。いっしょに<ruby>飲<rt>の</rt></ruby>みましょう。",
+    "sentence_jp_ruby": "これは<ruby>母<rt>はは</rt></ruby>が<ruby>京都<rt>きょうと</rt></ruby><ruby>旅行<rt>りょこう</rt></ruby>で<ruby>買<rt>か</rt></ruby>ってくれたお<ruby>茶<rt>ちゃ</rt></ruby>です。いっしょに<ruby>飲<rt>の</rt></ruby>みましょう。",
+    "choices_ruby": [
+      "この",
+      "ここ",
+      "こう",
+      "これ"
+    ],
+    "correct_text_ruby": "これ"
+  },
+  {
+    "id": 333,
+    "grammar_id": 84,
+    "grammar": "頻度の副詞（いつも・よく・ときどき・あまり〜ない・ぜんぜん〜ない）",
+    "reading": "ひんどのふくし",
+    "meaning_en": "adverbs of frequency (always, often, sometimes, not much, not at all)",
+    "similar": "たいてい、たまに、めったに〜ない、ほとんど〜ない",
+    "sentence_jp": "私はコーヒーが好きですが、紅茶はあまり飲みません。",
+    "sentence_furigana": "わたしはコーヒーがすきですが、こうちゃはあまりのみません。",
+    "sentence_en": "I like coffee, but I do not drink black tea very often.",
+    "question": "私はコーヒーが好きですが、紅茶は（　　　）飲みません。",
+    "choices": [
+      "いつも",
+      "よく",
+      "ときどき",
+      "あまり"
+    ],
+    "answer": 3,
+    "correct_text": "あまり",
+    "notes": "後ろが否定形「飲みません」になっているため、否定と呼応する「あまり」が正解です。「いつも」「よく」「ときどき」は基本的に肯定文で使います。",
+    "question_ruby": "<ruby>私<rt>わたし</rt></ruby>はコーヒーが<ruby>好<rt>す</rt></ruby>きですが、<ruby>紅茶<rt>こうちゃ</rt></ruby>は（　　　）<ruby>飲<rt>の</rt></ruby>みません。",
+    "sentence_jp_ruby": "<ruby>私<rt>わたし</rt></ruby>はコーヒーが<ruby>好<rt>す</rt></ruby>きですが、<ruby>紅茶<rt>こうちゃ</rt></ruby>はあまり<ruby>飲<rt>の</rt></ruby>みません。",
+    "choices_ruby": [
+      "いつも",
+      "よく",
+      "ときどき",
+      "あまり"
+    ],
+    "correct_text_ruby": "あまり"
+  },
+  {
+    "id": 334,
+    "grammar_id": 84,
+    "grammar": "頻度の副詞（いつも・よく・ときどき・あまり〜ない・ぜんぜん〜ない）",
+    "reading": "ひんどのふくし",
+    "meaning_en": "adverbs of frequency (always, often, sometimes, not much, not at all)",
+    "similar": "たいてい、たまに、めったに〜ない、ほとんど〜ない",
+    "sentence_jp": "翔さんはきのう初めてスキーをしたので、まだぜんぜん滑れません。",
+    "sentence_furigana": "しょうさんはきのうはじめてスキーをしたので、まだぜんぜんすべれません。",
+    "sentence_en": "Sho went skiing for the first time yesterday, so he still cannot ski at all.",
+    "question": "翔さんはきのう初めてスキーをしたので、まだ（　　　）滑れません。",
+    "choices": [
+      "いつも",
+      "ぜんぜん",
+      "よく",
+      "ときどき"
+    ],
+    "answer": 1,
+    "correct_text": "ぜんぜん",
+    "notes": "「初めて」で「まだ〜滑れません」と完全否定の文脈なので、否定形と結ぶ「ぜんぜん」が正解です。ほかの3つは肯定文で使う副詞です。",
+    "question_ruby": "<ruby>翔<rt>しょう</rt></ruby>さんはきのう<ruby>初<rt>はじ</rt></ruby>めてスキーをしたので、まだ（　　　）<ruby>滑<rt>すべ</rt></ruby>れません。",
+    "sentence_jp_ruby": "<ruby>翔<rt>しょう</rt></ruby>さんはきのう<ruby>初<rt>はじ</rt></ruby>めてスキーをしたので、まだぜんぜん<ruby>滑<rt>すべ</rt></ruby>れません。",
+    "choices_ruby": [
+      "いつも",
+      "ぜんぜん",
+      "よく",
+      "ときどき"
+    ],
+    "correct_text_ruby": "ぜんぜん"
+  },
+  {
+    "id": 335,
+    "grammar_id": 84,
+    "grammar": "頻度の副詞（いつも・よく・ときどき・あまり〜ない・ぜんぜん〜ない）",
+    "reading": "ひんどのふくし",
+    "meaning_en": "adverbs of frequency (always, often, sometimes, not much, not at all)",
+    "similar": "たいてい、たまに、めったに〜ない、ほとんど〜ない",
+    "sentence_jp": "鈴木さんは毎日朝6時に起きて、いつもことほ公園を散歩します。",
+    "sentence_furigana": "すずきさんはまいにちあさ6じにおきて、いつもことほこうえんをさんぽします。",
+    "sentence_en": "Ms. Suzuki wakes up at 6 a.m. every day and always takes a walk in Kotoho Park.",
+    "question": "鈴木さんは毎日朝6時に起きて、（　　　）ことほ公園を散歩します。",
+    "choices": [
+      "いつも",
+      "あまり",
+      "ぜんぜん",
+      "めったに"
+    ],
+    "answer": 0,
+    "correct_text": "いつも",
+    "notes": "「毎日」という習慣と肯定形「散歩します」に合うのは「いつも」だけです。「あまり」「ぜんぜん」「めったに」はいずれも否定形が必要です。",
+    "question_ruby": "<ruby>鈴木<rt>すずき</rt></ruby>さんは<ruby>毎日<rt>まいにち</rt></ruby><ruby>朝<rt>あさ</rt></ruby>6<ruby>時<rt>じ</rt></ruby>に<ruby>起<rt>お</rt></ruby>きて、（　　　）ことほ<ruby>公園<rt>こうえん</rt></ruby>を<ruby>散歩<rt>さんぽ</rt></ruby>します。",
+    "sentence_jp_ruby": "<ruby>鈴木<rt>すずき</rt></ruby>さんは<ruby>毎日<rt>まいにち</rt></ruby><ruby>朝<rt>あさ</rt></ruby>6<ruby>時<rt>じ</rt></ruby>に<ruby>起<rt>お</rt></ruby>きて、いつもことほ<ruby>公園<rt>こうえん</rt></ruby>を<ruby>散歩<rt>さんぽ</rt></ruby>します。",
+    "choices_ruby": [
+      "いつも",
+      "あまり",
+      "ぜんぜん",
+      "めったに"
+    ],
+    "correct_text_ruby": "いつも"
+  },
+  {
+    "id": 336,
+    "grammar_id": 84,
+    "grammar": "頻度の副詞（いつも・よく・ときどき・あまり〜ない・ぜんぜん〜ない）",
+    "reading": "ひんどのふくし",
+    "meaning_en": "adverbs of frequency (always, often, sometimes, not much, not at all)",
+    "similar": "たいてい、たまに、めったに〜ない、ほとんど〜ない",
+    "sentence_jp": "普段は家で料理をしますが、月に一度くらいときどきななほカフェで食べます。",
+    "sentence_furigana": "ふだんはいえでりょうりをしますが、つきにいちどくらいときどきななほカフェでたべます。",
+    "sentence_en": "Normally I cook at home, but about once a month I sometimes eat at Nanaho Cafe.",
+    "question": "普段は家で料理をしますが、月に一度くらい（　　　）ななほカフェで食べます。",
+    "choices": [
+      "あまり",
+      "ぜんぜん",
+      "ときどき",
+      "いつも"
+    ],
+    "answer": 2,
+    "correct_text": "ときどき",
+    "notes": "肯定形「食べます」に合い、「普段は家で・月に一度くらい」という低い頻度を表すのは「ときどき」です。「いつも」は文脈と矛盾し、ほかは否定専用です。",
+    "question_ruby": "<ruby>普段<rt>ふだん</rt></ruby>は<ruby>家<rt>いえ</rt></ruby>で<ruby>料理<rt>りょうり</rt></ruby>をしますが、<ruby>月<rt>つき</rt></ruby>に<ruby>一<rt>いち</rt></ruby><ruby>度<rt>ど</rt></ruby>くらい（　　　）ななほカフェで<ruby>食<rt>た</rt></ruby>べます。",
+    "sentence_jp_ruby": "<ruby>普段<rt>ふだん</rt></ruby>は<ruby>家<rt>いえ</rt></ruby>で<ruby>料理<rt>りょうり</rt></ruby>をしますが、<ruby>月<rt>つき</rt></ruby>に<ruby>一<rt>いち</rt></ruby><ruby>度<rt>ど</rt></ruby>くらいときどきななほカフェで<ruby>食<rt>た</rt></ruby>べます。",
+    "choices_ruby": [
+      "あまり",
+      "ぜんぜん",
+      "ときどき",
+      "いつも"
+    ],
+    "correct_text_ruby": "ときどき"
+  },
+  {
+    "id": 337,
+    "grammar_id": 85,
+    "grammar": "程度の副詞（とても・すこし・ちょっと）",
+    "reading": "ていどのふくし",
+    "meaning_en": "adverbs of degree (very, a little, a bit)",
+    "similar": "たいへん、すごく、かなり、もう少し、あまり〜ない",
+    "sentence_jp": "ななほカフェのいちごケーキはとてもおいしいので、毎週買いに行きます。",
+    "sentence_furigana": "ななほカフェのいちごケーキはとてもおいしいので、まいしゅうかいにいきます。",
+    "sentence_en": "The strawberry cake at Nanaho Cafe is very delicious, so I go buy it every week.",
+    "question": "ななほカフェのいちごケーキは（　　　）おいしいので、毎週買いに行きます。",
+    "choices": [
+      "あまり",
+      "とても",
+      "ぜんぜん",
+      "めったに"
+    ],
+    "answer": 1,
+    "correct_text": "とても",
+    "notes": "肯定の形容詞「おいしい」を強調し、「毎週買いに行く」理由につながる「とても」が正解です。「あまり」「ぜんぜん」「めったに」は否定形が必要です。",
+    "question_ruby": "ななほカフェのいちごケーキは（　　　）おいしいので、<ruby>毎週<rt>まいしゅう</rt></ruby><ruby>買<rt>か</rt></ruby>いに<ruby>行<rt>い</rt></ruby>きます。",
+    "sentence_jp_ruby": "ななほカフェのいちごケーキはとてもおいしいので、<ruby>毎週<rt>まいしゅう</rt></ruby><ruby>買<rt>か</rt></ruby>いに<ruby>行<rt>い</rt></ruby>きます。",
+    "choices_ruby": [
+      "あまり",
+      "とても",
+      "ぜんぜん",
+      "めったに"
+    ],
+    "correct_text_ruby": "とても"
+  },
+  {
+    "id": 338,
+    "grammar_id": 85,
+    "grammar": "程度の副詞（とても・すこし・ちょっと）",
+    "reading": "ていどのふくし",
+    "meaning_en": "adverbs of degree (very, a little, a bit)",
+    "similar": "たいへん、すごく、かなり、もう少し、あまり〜ない",
+    "sentence_jp": "日本語の勉強を始めたばかりなので、まだひらがながすこし読めるだけです。",
+    "sentence_furigana": "にほんごのべんきょうをはじめたばかりなので、まだひらがながすこしよめるだけです。",
+    "sentence_en": "Since I just started studying Japanese, I can still only read a little hiragana.",
+    "question": "日本語の勉強を始めたばかりなので、まだひらがなが（　　　）読めるだけです。",
+    "choices": [
+      "すこし",
+      "とても",
+      "あまり",
+      "ぜんぜん"
+    ],
+    "answer": 0,
+    "correct_text": "すこし",
+    "notes": "「始めたばかり」「読めるだけ」という肯定の小程度の文脈に合うのは「すこし」だけです。「とても」は意味が合わず、「あまり」「ぜんぜん」は否定専用です。",
+    "question_ruby": "<ruby>日本語<rt>にほんご</rt></ruby>の<ruby>勉強<rt>べんきょう</rt></ruby>を<ruby>始<rt>はじ</rt></ruby>めたばかりなので、まだひらがなが（　　　）<ruby>読<rt>よ</rt></ruby>めるだけです。",
+    "sentence_jp_ruby": "<ruby>日本語<rt>にほんご</rt></ruby>の<ruby>勉強<rt>べんきょう</rt></ruby>を<ruby>始<rt>はじ</rt></ruby>めたばかりなので、まだひらがながすこし<ruby>読<rt>よ</rt></ruby>めるだけです。",
+    "choices_ruby": [
+      "すこし",
+      "とても",
+      "あまり",
+      "ぜんぜん"
+    ],
+    "correct_text_ruby": "すこし"
+  },
+  {
+    "id": 339,
+    "grammar_id": 85,
+    "grammar": "程度の副詞（とても・すこし・ちょっと）",
+    "reading": "ていどのふくし",
+    "meaning_en": "adverbs of degree (very, a little, a bit)",
+    "similar": "たいへん、すごく、かなり、もう少し、あまり〜ない",
+    "sentence_jp": "すみませんが、今電話中なので、ちょっと待ってください。",
+    "sentence_furigana": "すみませんが、こんでんわちゅうなので、ちょっとまってください。",
+    "sentence_en": "Excuse me, I am on the phone right now, so please wait a moment.",
+    "question": "すみませんが、今電話中なので、（　　　）待ってください。",
+    "choices": [
+      "とても",
+      "あまり",
+      "ちょっと",
+      "ぜんぜん"
+    ],
+    "answer": 2,
+    "correct_text": "ちょっと",
+    "notes": "依頼の「待ってください」を柔らかくするクッション言葉として「ちょっと」が正解です。「とても」は依頼に使えず、「あまり」「ぜんぜん」は否定専用です。",
+    "question_ruby": "すみませんが、<ruby>今<rt>こん</rt></ruby><ruby>電話<rt>でんわ</rt></ruby><ruby>中<rt>ちゅう</rt></ruby>なので、（　　　）<ruby>待<rt>ま</rt></ruby>ってください。",
+    "sentence_jp_ruby": "すみませんが、<ruby>今<rt>こん</rt></ruby><ruby>電話<rt>でんわ</rt></ruby><ruby>中<rt>ちゅう</rt></ruby>なので、ちょっと<ruby>待<rt>ま</rt></ruby>ってください。",
+    "choices_ruby": [
+      "とても",
+      "あまり",
+      "ちょっと",
+      "ぜんぜん"
+    ],
+    "correct_text_ruby": "ちょっと"
+  },
+  {
+    "id": 340,
+    "grammar_id": 85,
+    "grammar": "程度の副詞（とても・すこし・ちょっと）",
+    "reading": "ていどのふくし",
+    "meaning_en": "adverbs of degree (very, a little, a bit)",
+    "similar": "たいへん、すごく、かなり、もう少し、あまり〜ない",
+    "sentence_jp": "私は辛い料理が苦手ですが、このカレーはちょっと辛いだけなので、おいしく食べられます。",
+    "sentence_furigana": "わたしはつらいりょうりがにがてですが、このカレーはちょっとつらいだけなので、おいしくたべられます。",
+    "sentence_en": "I am not good with spicy food, but this curry is only a bit spicy, so I can eat it happily.",
+    "question": "私は辛い料理が苦手ですが、このカレーは（　　　）辛いだけなので、おいしく食べられます。",
+    "choices": [
+      "とても",
+      "あまり",
+      "ぜんぜん",
+      "ちょっと"
+    ],
+    "answer": 3,
+    "correct_text": "ちょっと",
+    "notes": "「辛い料理が苦手」なのに「おいしく食べられる」という文脈から、わずかな辛さを表す「ちょっと」が正解です。「とても」は矛盾し、ほかは否定専用です。",
+    "question_ruby": "<ruby>私<rt>わたし</rt></ruby>は<ruby>辛<rt>つら</rt></ruby>い<ruby>料理<rt>りょうり</rt></ruby>が<ruby>苦手<rt>にがて</rt></ruby>ですが、このカレーは（　　　）<ruby>辛<rt>つら</rt></ruby>いだけなので、おいしく<ruby>食<rt>た</rt></ruby>べられます。",
+    "sentence_jp_ruby": "<ruby>私<rt>わたし</rt></ruby>は<ruby>辛<rt>つら</rt></ruby>い<ruby>料理<rt>りょうり</rt></ruby>が<ruby>苦手<rt>にがて</rt></ruby>ですが、このカレーはちょっと<ruby>辛<rt>つら</rt></ruby>いだけなので、おいしく<ruby>食<rt>た</rt></ruby>べられます。",
+    "choices_ruby": [
+      "とても",
+      "あまり",
+      "ぜんぜん",
+      "ちょっと"
+    ],
+    "correct_text_ruby": "ちょっと"
+  },
+  {
+    "id": 341,
+    "grammar_id": 86,
+    "grammar": "疑問詞パターン（どんな・どうして・どうやって）",
+    "reading": "ぎもんしパターン",
+    "meaning_en": "essential question words (what kind of, why, how/by what means)",
+    "similar": "どう、なぜ、なんで、どのように、どれ",
+    "sentence_jp": "彩さんはどんな音楽が好きですか。",
+    "sentence_furigana": "あやさんはどんなおんがくがすきですか。",
+    "sentence_en": "What kind of music do you like, Aya?",
+    "question": "彩さんは（　　　）音楽が好きですか。",
+    "choices": [
+      "どんな",
+      "どう",
+      "どうして",
+      "どうやって"
+    ],
+    "answer": 0,
+    "correct_text": "どんな",
+    "notes": "名詞「音楽」の直前に置いて種類や特徴を尋ねることができるのは「どんな」だけです。「どう」「どうして」「どうやって」は名詞を修飾できません。",
+    "question_ruby": "<ruby>彩<rt>あや</rt></ruby>さんは（　　　）<ruby>音楽<rt>おんがく</rt></ruby>が<ruby>好<rt>す</rt></ruby>きですか。",
+    "sentence_jp_ruby": "<ruby>彩<rt>あや</rt></ruby>さんはどんな<ruby>音楽<rt>おんがく</rt></ruby>が<ruby>好<rt>す</rt></ruby>きですか。",
+    "choices_ruby": [
+      "どんな",
+      "どう",
+      "どうして",
+      "どうやって"
+    ],
+    "correct_text_ruby": "どんな"
+  },
+  {
+    "id": 342,
+    "grammar_id": 86,
+    "grammar": "疑問詞パターン（どんな・どうして・どうやって）",
+    "reading": "ぎもんしパターン",
+    "meaning_en": "essential question words (what kind of, why, how/by what means)",
+    "similar": "どう、なぜ、なんで、どのように、どれ",
+    "sentence_jp": "きのうはどうして学校を休んだのですか。少し熱があったからです。",
+    "sentence_furigana": "きのうはどうしてがっこうをやすんだのですか。すこしねつがあったからです。",
+    "sentence_en": "Why were you absent from school yesterday? Because I had a slight fever.",
+    "question": "きのうは（　　　）学校を休んだのですか。少し熱があったからです。",
+    "choices": [
+      "どんな",
+      "どうやって",
+      "どうして",
+      "どこ"
+    ],
+    "answer": 2,
+    "correct_text": "どうして",
+    "notes": "答えが「熱があったからです」と理由を述べているので、理由を尋ねる「どうして」が正解です。「どうやって」は方法、「どんな」は名詞修飾です。",
+    "question_ruby": "きのうは（　　　）<ruby>学校<rt>がっこう</rt></ruby>を<ruby>休<rt>やす</rt></ruby>んだのですか。<ruby>少<rt>すこ</rt></ruby>し<ruby>熱<rt>ねつ</rt></ruby>があったからです。",
+    "sentence_jp_ruby": "きのうはどうして<ruby>学校<rt>がっこう</rt></ruby>を<ruby>休<rt>やす</rt></ruby>んだのですか。<ruby>少<rt>すこ</rt></ruby>し<ruby>熱<rt>ねつ</rt></ruby>があったからです。",
+    "choices_ruby": [
+      "どんな",
+      "どうやって",
+      "どうして",
+      "どこ"
+    ],
+    "correct_text_ruby": "どうして"
+  },
+  {
+    "id": 343,
+    "grammar_id": 86,
+    "grammar": "疑問詞パターン（どんな・どうして・どうやって）",
+    "reading": "ぎもんしパターン",
+    "meaning_en": "essential question words (what kind of, why, how/by what means)",
+    "similar": "どう、なぜ、なんで、どのように、どれ",
+    "sentence_jp": "ここからそらみの図書館までどうやって行きますか。駅前のバスに乗って行きます。",
+    "sentence_furigana": "ここからそらみのとしょかんまでどうやっていきますか。えきまえのバスにのっていきます。",
+    "sentence_en": "How do you get to Soramino Library from here? You take the bus in front of the station.",
+    "question": "ここからそらみの図書館まで（　　　）行きますか。駅前のバスに乗って行きます。",
+    "choices": [
+      "どんな",
+      "どうして",
+      "だれ",
+      "どうやって"
+    ],
+    "answer": 3,
+    "correct_text": "どうやって",
+    "notes": "答えが「バスに乗って行きます」と交通手段・行き方を示しているため、方法を聞く「どうやって」が正解です。「どうして」は理由を聞く語です。",
+    "question_ruby": "ここからそらみの<ruby>図書館<rt>としょかん</rt></ruby>まで（　　　）<ruby>行<rt>い</rt></ruby>きますか。<ruby>駅前<rt>えきまえ</rt></ruby>のバスに<ruby>乗<rt>の</rt></ruby>って<ruby>行<rt>い</rt></ruby>きます。",
+    "sentence_jp_ruby": "ここからそらみの<ruby>図書館<rt>としょかん</rt></ruby>までどうやって<ruby>行<rt>い</rt></ruby>きますか。<ruby>駅前<rt>えきまえ</rt></ruby>のバスに<ruby>乗<rt>の</rt></ruby>って<ruby>行<rt>い</rt></ruby>きます。",
+    "choices_ruby": [
+      "どんな",
+      "どうして",
+      "だれ",
+      "どうやって"
+    ],
+    "correct_text_ruby": "どうやって"
+  },
+  {
+    "id": 344,
+    "grammar_id": 86,
+    "grammar": "疑問詞パターン（どんな・どうして・どうやって）",
+    "reading": "ぎもんしパターン",
+    "meaning_en": "essential question words (what kind of, why, how/by what means)",
+    "similar": "どう、なぜ、なんで、どのように、どれ",
+    "sentence_jp": "はるみの大学はどんなところですか。緑が多くて、とてもきれいなところです。",
+    "sentence_furigana": "はるみのだいがくはどんなところですか。みどりがおおくて、とてもきれいなところです。",
+    "sentence_en": "What kind of place is Harumino University? It is a very pretty place with lots of greenery.",
+    "question": "はるみの大学は（　　　）ところですか。緑が多くて、とてもきれいなところです。",
+    "choices": [
+      "どう",
+      "どんな",
+      "どうして",
+      "どうやって"
+    ],
+    "answer": 1,
+    "correct_text": "どんな",
+    "notes": "後ろに名詞「ところ」が続き、答えも「緑が多くてきれいな」と特徴を説明しているため「どんな」が正解です。「どう」は名詞の前に置けません。",
+    "question_ruby": "はるみの<ruby>大学<rt>だいがく</rt></ruby>は（　　　）ところですか。<ruby>緑<rt>みどり</rt></ruby>が<ruby>多<rt>おお</rt></ruby>くて、とてもきれいなところです。",
+    "sentence_jp_ruby": "はるみの<ruby>大学<rt>だいがく</rt></ruby>はどんなところですか。<ruby>緑<rt>みどり</rt></ruby>が<ruby>多<rt>おお</rt></ruby>くて、とてもきれいなところです。",
+    "choices_ruby": [
+      "どう",
+      "どんな",
+      "どうして",
+      "どうやって"
+    ],
+    "correct_text_ruby": "どんな"
+  },
+  {
+    "id": 345,
+    "grammar_id": 87,
+    "grammar": "〜と思います／〜と言いました（引用の基本）",
+    "reading": "とおもいます／といいました",
+    "meaning_en": "I think that ~ / said that ~ (plain form + と)",
+    "similar": "〜と思っています、〜と言っていました、〜でしょう",
+    "sentence_jp": "私は、はるみの駅の近くはとても便利だと思います。",
+    "sentence_furigana": "わたしは、はるみのえきのちかくはとてもべんりだとおもいます。",
+    "sentence_en": "I think the area near Harumino Station is very convenient.",
+    "question": "私は、はるみの駅の近くはとても（　　　）と思います。",
+    "choices": [
+      "便利です",
+      "便利な",
+      "便利だ",
+      "便利で"
+    ],
+    "answer": 2,
+    "correct_text": "便利だ",
+    "notes": "な形容詞「便利」を「〜と思います」につなぐときは、普通形にして必ず「だ」をつけ「便利だと思います」とします。「です」「な」「で」は誤りです。",
+    "question_ruby": "<ruby>私<rt>わたし</rt></ruby>は、はるみの<ruby>駅<rt>えき</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くはとても（　　　）と<ruby>思<rt>おも</rt></ruby>います。",
+    "sentence_jp_ruby": "<ruby>私<rt>わたし</rt></ruby>は、はるみの<ruby>駅<rt>えき</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くはとても<ruby>便利<rt>べんり</rt></ruby>だと<ruby>思<rt>おも</rt></ruby>います。",
+    "choices_ruby": [
+      "<ruby>便利<rt>べんり</rt></ruby>です",
+      "<ruby>便利<rt>べんり</rt></ruby>な",
+      "<ruby>便利<rt>べんり</rt></ruby>だ",
+      "<ruby>便利<rt>べんり</rt></ruby>で"
+    ],
+    "correct_text_ruby": "<ruby>便利<rt>べんり</rt></ruby>だ"
+  },
+  {
+    "id": 346,
+    "grammar_id": 87,
+    "grammar": "〜と思います／〜と言いました（引用の基本）",
+    "reading": "とおもいます／といいました",
+    "meaning_en": "I think that ~ / said that ~ (plain form + と)",
+    "similar": "〜と思っています、〜と言っていました、〜でしょう",
+    "sentence_jp": "このいちごケーキは少し甘いと思いますが、食べてみませんか。",
+    "sentence_furigana": "このいちごケーキはすこしあまいとおもいますが、たべてみませんか。",
+    "sentence_en": "I think this strawberry cake is a little sweet, but would you like to try it?",
+    "question": "このいちごケーキは少し（　　　）と思いますが、食べてみませんか。",
+    "choices": [
+      "甘いだ",
+      "甘い",
+      "甘いです",
+      "甘いな"
+    ],
+    "answer": 1,
+    "correct_text": "甘い",
+    "notes": "い形容詞の普通形は「だ」をつけずにそのまま「甘い」の形にします。「甘いだ」「甘いです」「甘いな」はいずれも「と思います」の前では誤りです。",
+    "question_ruby": "このいちごケーキは<ruby>少<rt>すこ</rt></ruby>し（　　　）と<ruby>思<rt>おも</rt></ruby>いますが、<ruby>食<rt>た</rt></ruby>べてみませんか。",
+    "sentence_jp_ruby": "このいちごケーキは<ruby>少<rt>すこ</rt></ruby>し<ruby>甘<rt>あま</rt></ruby>いと<ruby>思<rt>おも</rt></ruby>いますが、<ruby>食<rt>た</rt></ruby>べてみませんか。",
+    "choices_ruby": [
+      "<ruby>甘<rt>あま</rt></ruby>いだ",
+      "<ruby>甘<rt>あま</rt></ruby>い",
+      "<ruby>甘<rt>あま</rt></ruby>いです",
+      "<ruby>甘<rt>あま</rt></ruby>いな"
+    ],
+    "correct_text_ruby": "<ruby>甘<rt>あま</rt></ruby>い"
+  },
+  {
+    "id": 347,
+    "grammar_id": 87,
+    "grammar": "〜と思います／〜と言いました（引用の基本）",
+    "reading": "とおもいます／といいました",
+    "meaning_en": "I think that ~ / said that ~ (plain form + と)",
+    "similar": "〜と思っています、〜と言っていました、〜でしょう",
+    "sentence_jp": "田中さんは、来週の土曜日に京都へ行くと言いました。",
+    "sentence_furigana": "たなかさんは、らいしゅうのどようびにきょうとへいくといいました。",
+    "sentence_en": "Mr. Tanaka said that he is going to Kyoto next Saturday.",
+    "question": "田中さんは、来週の土曜日に京都へ（　　　）と言いました。",
+    "choices": [
+      "行く",
+      "行きます",
+      "行って",
+      "行くだ"
+    ],
+    "answer": 0,
+    "correct_text": "行く",
+    "notes": "間接引用の「と言いました」の前には動詞の普通形を置きます。未来の予定なので辞書形「行く」が正解です。ます形・て形・動詞＋「だ」は誤りです。",
+    "question_ruby": "<ruby>田中<rt>たなか</rt></ruby>さんは、<ruby>来週<rt>らいしゅう</rt></ruby>の<ruby>土曜日<rt>どようび</rt></ruby>に<ruby>京都<rt>きょうと</rt></ruby>へ（　　　）と<ruby>言<rt>い</rt></ruby>いました。",
+    "sentence_jp_ruby": "<ruby>田中<rt>たなか</rt></ruby>さんは、<ruby>来週<rt>らいしゅう</rt></ruby>の<ruby>土曜日<rt>どようび</rt></ruby>に<ruby>京都<rt>きょうと</rt></ruby>へ<ruby>行<rt>い</rt></ruby>くと<ruby>言<rt>い</rt></ruby>いました。",
+    "choices_ruby": [
+      "<ruby>行<rt>い</rt></ruby>く",
+      "<ruby>行<rt>い</rt></ruby>きます",
+      "<ruby>行<rt>い</rt></ruby>って",
+      "<ruby>行<rt>い</rt></ruby>くだ"
+    ],
+    "correct_text_ruby": "<ruby>行<rt>い</rt></ruby>く"
+  },
+  {
+    "id": 348,
+    "grammar_id": 87,
+    "grammar": "〜と思います／〜と言いました（引用の基本）",
+    "reading": "とおもいます／といいました",
+    "meaning_en": "I think that ~ / said that ~ (plain form + と)",
+    "similar": "〜と思っています、〜と言っていました、〜でしょう",
+    "sentence_jp": "あの青い帽子をかぶっている人は、たぶん佐藤さんだと思います。",
+    "sentence_furigana": "あのあおいぼうしをかぶっているひとは、たぶんさとうさんだとおもいます。",
+    "sentence_en": "I think that person wearing the blue hat is probably Mr. Sato.",
+    "question": "あの青い帽子をかぶっている人は、たぶん（　　　）と思います。",
+    "choices": [
+      "佐藤さん",
+      "佐藤さんです",
+      "佐藤さんの",
+      "佐藤さんだ"
+    ],
+    "answer": 3,
+    "correct_text": "佐藤さんだ",
+    "notes": "名詞を「と思います」につなぐときは、必ず「だ」をつけて普通形にする決まりです。「佐藤さんだ」だけが正解で、「だ」の省略や「です」は誤りです。",
+    "question_ruby": "あの<ruby>青<rt>あお</rt></ruby>い<ruby>帽子<rt>ぼうし</rt></ruby>をかぶっている<ruby>人<rt>ひと</rt></ruby>は、たぶん（　　　）と<ruby>思<rt>おも</rt></ruby>います。",
+    "sentence_jp_ruby": "あの<ruby>青<rt>あお</rt></ruby>い<ruby>帽子<rt>ぼうし</rt></ruby>をかぶっている<ruby>人<rt>ひと</rt></ruby>は、たぶん<ruby>佐藤<rt>さとう</rt></ruby>さんだと<ruby>思<rt>おも</rt></ruby>います。",
+    "choices_ruby": [
+      "<ruby>佐藤<rt>さとう</rt></ruby>さん",
+      "<ruby>佐藤<rt>さとう</rt></ruby>さんです",
+      "<ruby>佐藤<rt>さとう</rt></ruby>さんの",
+      "<ruby>佐藤<rt>さとう</rt></ruby>さんだ"
+    ],
+    "correct_text_ruby": "<ruby>佐藤<rt>さとう</rt></ruby>さんだ"
+  },
+  {
+    "id": 349,
+    "grammar_id": 88,
+    "grammar": "〜かもしれません（低い可能性・推量）",
+    "reading": "かもしれません",
+    "meaning_en": "might ~; maybe ~; perhaps ~",
+    "similar": "〜でしょう、〜と思います、たぶん〜、〜はずです",
+    "sentence_jp": "空が暗くなってきました。夕方から雨かもしれません。",
+    "sentence_furigana": "そらがくらくなってきました。ゆうがたからあめかもしれません。",
+    "sentence_en": "The sky has gotten dark. It might rain starting this evening.",
+    "question": "空が暗くなってきました。夕方から（　　　）かもしれません。",
+    "choices": [
+      "雨",
+      "雨だ",
+      "雨な",
+      "雨です"
+    ],
+    "answer": 0,
+    "correct_text": "雨",
+    "notes": "名詞に「かもしれません」をつけるときは「だ」を入れず、そのまま「雨かもしれません」とします。「雨だ」「雨な」「雨です」は接続の誤りです。",
+    "question_ruby": "<ruby>空<rt>そら</rt></ruby>が<ruby>暗<rt>くら</rt></ruby>くなってきました。<ruby>夕方<rt>ゆうがた</rt></ruby>から（　　　）かもしれません。",
+    "sentence_jp_ruby": "<ruby>空<rt>そら</rt></ruby>が<ruby>暗<rt>くら</rt></ruby>くなってきました。<ruby>夕方<rt>ゆうがた</rt></ruby>から<ruby>雨<rt>あめ</rt></ruby>かもしれません。",
+    "choices_ruby": [
+      "<ruby>雨<rt>あめ</rt></ruby>",
+      "<ruby>雨<rt>あめ</rt></ruby>だ",
+      "<ruby>雨<rt>あめ</rt></ruby>な",
+      "<ruby>雨<rt>あめ</rt></ruby>です"
+    ],
+    "correct_text_ruby": "<ruby>雨<rt>あめ</rt></ruby>"
+  },
+  {
+    "id": 350,
+    "grammar_id": 88,
+    "grammar": "〜かもしれません（低い可能性・推量）",
+    "reading": "かもしれません",
+    "meaning_en": "might ~; maybe ~; perhaps ~",
+    "similar": "〜でしょう、〜と思います、たぶん〜、〜はずです",
+    "sentence_jp": "道が混んでいるので、バスが少し遅れるかもしれません。",
+    "sentence_furigana": "みちがこんでいるので、バスがすこしおくれるかもしれません。",
+    "sentence_en": "Because the road is crowded, the bus might be a little late.",
+    "question": "道が混んでいるので、バスが少し（　　　）かもしれません。",
+    "choices": [
+      "遅れます",
+      "遅れて",
+      "遅れるだ",
+      "遅れる"
+    ],
+    "answer": 3,
+    "correct_text": "遅れる",
+    "notes": "「かもしれません」の前は動詞の普通形を使うため、辞書形「遅れる」が正解です。ます形「遅れます」、て形「遅れて」、動詞＋「だ」は誤りです。",
+    "question_ruby": "<ruby>道<rt>みち</rt></ruby>が<ruby>混<rt>こ</rt></ruby>んでいるので、バスが<ruby>少<rt>すこ</rt></ruby>し（　　　）かもしれません。",
+    "sentence_jp_ruby": "<ruby>道<rt>みち</rt></ruby>が<ruby>混<rt>こ</rt></ruby>んでいるので、バスが<ruby>少<rt>すこ</rt></ruby>し<ruby>遅<rt>おく</rt></ruby>れるかもしれません。",
+    "choices_ruby": [
+      "<ruby>遅<rt>おく</rt></ruby>れます",
+      "<ruby>遅<rt>おく</rt></ruby>れて",
+      "<ruby>遅<rt>おく</rt></ruby>れるだ",
+      "<ruby>遅<rt>おく</rt></ruby>れる"
+    ],
+    "correct_text_ruby": "<ruby>遅<rt>おく</rt></ruby>れる"
+  },
+  {
+    "id": 351,
+    "grammar_id": 88,
+    "grammar": "〜かもしれません（低い可能性・推量）",
+    "reading": "かもしれません",
+    "meaning_en": "might ~; maybe ~; perhaps ~",
+    "similar": "〜でしょう、〜と思います、たぶん〜、〜はずです",
+    "sentence_jp": "日曜日のことほ公園は、人が多くてにぎやかかもしれません。",
+    "sentence_furigana": "にちようびのことほこうえんは、ひとがおおくてにぎやかかもしれません。",
+    "sentence_en": "Kotoho Park on Sunday might be lively with many people.",
+    "question": "日曜日のことほ公園は、人が多くて（　　　）かもしれません。",
+    "choices": [
+      "にぎやかだ",
+      "にぎやかな",
+      "にぎやか",
+      "にぎやかです"
+    ],
+    "answer": 2,
+    "correct_text": "にぎやか",
+    "notes": "な形容詞の現在肯定に「かもしれません」をつけるときは「だ」や「な」を省き、語幹のまま「にぎやかかもしれません」とするのが正解です。",
+    "question_ruby": "<ruby>日曜日<rt>にちようび</rt></ruby>のことほ<ruby>公園<rt>こうえん</rt></ruby>は、<ruby>人<rt>ひと</rt></ruby>が<ruby>多<rt>おお</rt></ruby>くて（　　　）かもしれません。",
+    "sentence_jp_ruby": "<ruby>日曜日<rt>にちようび</rt></ruby>のことほ<ruby>公園<rt>こうえん</rt></ruby>は、<ruby>人<rt>ひと</rt></ruby>が<ruby>多<rt>おお</rt></ruby>くてにぎやかかもしれません。",
+    "choices_ruby": [
+      "にぎやかだ",
+      "にぎやかな",
+      "にぎやか",
+      "にぎやかです"
+    ],
+    "correct_text_ruby": "にぎやか"
+  },
+  {
+    "id": 352,
+    "grammar_id": 88,
+    "grammar": "〜かもしれません（低い可能性・推量）",
+    "reading": "かもしれません",
+    "meaning_en": "might ~; maybe ~; perhaps ~",
+    "similar": "〜でしょう、〜と思います、たぶん〜、〜はずです",
+    "sentence_jp": "鍵が見つかりません。さっき、ななほカフェに忘れたかもしれません。",
+    "sentence_furigana": "かぎがみつかりません。さっき、ななほカフェにわすれたかもしれません。",
+    "sentence_en": "I cannot find my key. I might have left it at Nanaho Cafe a little while ago.",
+    "question": "鍵が見つかりません。さっき、ななほカフェに（　　　）かもしれません。",
+    "choices": [
+      "忘れました",
+      "忘れた",
+      "忘れて",
+      "忘れるだ"
+    ],
+    "answer": 1,
+    "correct_text": "忘れた",
+    "notes": "過去の出来事を推量するときは動詞のた形（過去普通形）を使い「忘れたかもしれません」とします。「忘れました」は丁寧形で、「忘れて」「忘れるだ」も誤りです。",
+    "question_ruby": "<ruby>鍵<rt>かぎ</rt></ruby>が<ruby>見<rt>み</rt></ruby>つかりません。さっき、ななほカフェに（　　　）かもしれません。",
+    "sentence_jp_ruby": "<ruby>鍵<rt>かぎ</rt></ruby>が<ruby>見<rt>み</rt></ruby>つかりません。さっき、ななほカフェに<ruby>忘<rt>わす</rt></ruby>れたかもしれません。",
+    "choices_ruby": [
+      "<ruby>忘<rt>わす</rt></ruby>れました",
+      "<ruby>忘<rt>わす</rt></ruby>れた",
+      "<ruby>忘<rt>わす</rt></ruby>れて",
+      "<ruby>忘<rt>わす</rt></ruby>れるだ"
+    ],
+    "correct_text_ruby": "<ruby>忘<rt>わす</rt></ruby>れた"
+  },
+  {
+    "id": 353,
+    "grammar_id": 89,
+    "grammar": "あげる／もらう／くれる（物の授受の基本）",
+    "reading": "あげる／もらう／くれる",
+    "meaning_en": "giving and receiving objects (speaker's perspective rules)",
+    "similar": "さしあげる、いただく、くださる、〜てあげる／〜てもらう／〜てくれる",
+    "sentence_jp": "きのうは彩さんの誕生日だったので、私はお店でケーキを買って、彩さんにあげました。",
+    "sentence_furigana": "きのうはあやさんのたんじょうびだったので、わたしはおみせでケーキをかって、あやさんにあげました。",
+    "sentence_en": "Because yesterday was Aya's birthday, I bought a cake at a shop and gave it to Aya.",
+    "question": "きのうは彩さんの誕生日だったので、私はお店でケーキを買って、彩さんに（　　　）。",
+    "choices": [
+      "くれました",
+      "あげました",
+      "もらいました",
+      "いただきました"
+    ],
+    "answer": 1,
+    "correct_text": "あげました",
+    "notes": "主語が「私」で、自分が買ったケーキを相手の「彩さんに」渡すので「あげました」が正解です。「くれました」は「私が」主語になれず、ほかは受け取る意味です。",
+    "question_ruby": "きのうは<ruby>彩<rt>あや</rt></ruby>さんの<ruby>誕生<rt>たんじょう</rt></ruby><ruby>日<rt>び</rt></ruby>だったので、<ruby>私<rt>わたし</rt></ruby>はお<ruby>店<rt>みせ</rt></ruby>でケーキを<ruby>買<rt>か</rt></ruby>って、<ruby>彩<rt>あや</rt></ruby>さんに（　　　）。",
+    "sentence_jp_ruby": "きのうは<ruby>彩<rt>あや</rt></ruby>さんの<ruby>誕生<rt>たんじょう</rt></ruby><ruby>日<rt>び</rt></ruby>だったので、<ruby>私<rt>わたし</rt></ruby>はお<ruby>店<rt>みせ</rt></ruby>でケーキを<ruby>買<rt>か</rt></ruby>って、<ruby>彩<rt>あや</rt></ruby>さんにあげました。",
+    "choices_ruby": [
+      "くれました",
+      "あげました",
+      "もらいました",
+      "いただきました"
+    ],
+    "correct_text_ruby": "あげました"
+  },
+  {
+    "id": 354,
+    "grammar_id": 89,
+    "grammar": "あげる／もらう／くれる（物の授受の基本）",
+    "reading": "あげる／もらう／くれる",
+    "meaning_en": "giving and receiving objects (speaker's perspective rules)",
+    "similar": "さしあげる、いただく、くださる、〜てあげる／〜てもらう／〜てくれる",
+    "sentence_jp": "私の誕生日に、先輩の鈴木さんが私にすてきな万年筆をくれました。",
+    "sentence_furigana": "わたしのたんじょうびに、せんぱいのすずきさんがわたしにすてきなまんねんひつをくれました。",
+    "sentence_en": "On my birthday, my senior colleague Ms. Suzuki gave me a lovely fountain pen.",
+    "question": "私の誕生日に、先輩の鈴木さんが私にすてきな万年筆を（　　　）。",
+    "choices": [
+      "あげました",
+      "もらいました",
+      "くれました",
+      "さしあげました"
+    ],
+    "answer": 2,
+    "correct_text": "くれました",
+    "notes": "主語が相手（鈴木さん）で、受け手が「私に」のときは必ず「くれました」を使います。「あげました」「さしあげました」は受け手が私のときは使えません。",
+    "question_ruby": "<ruby>私<rt>わたし</rt></ruby>の<ruby>誕生<rt>たんじょう</rt></ruby><ruby>日<rt>び</rt></ruby>に、<ruby>先輩<rt>せんぱい</rt></ruby>の<ruby>鈴木<rt>すずき</rt></ruby>さんが<ruby>私<rt>わたし</rt></ruby>にすてきな<ruby>万年筆<rt>まんねんひつ</rt></ruby>を（　　　）。",
+    "sentence_jp_ruby": "<ruby>私<rt>わたし</rt></ruby>の<ruby>誕生<rt>たんじょう</rt></ruby><ruby>日<rt>び</rt></ruby>に、<ruby>先輩<rt>せんぱい</rt></ruby>の<ruby>鈴木<rt>すずき</rt></ruby>さんが<ruby>私<rt>わたし</rt></ruby>にすてきな<ruby>万年筆<rt>まんねんひつ</rt></ruby>をくれました。",
+    "choices_ruby": [
+      "あげました",
+      "もらいました",
+      "くれました",
+      "さしあげました"
+    ],
+    "correct_text_ruby": "くれました"
+  },
+  {
+    "id": 355,
+    "grammar_id": 89,
+    "grammar": "あげる／もらう／くれる（物の授受の基本）",
+    "reading": "あげる／もらう／くれる",
+    "meaning_en": "giving and receiving objects (speaker's perspective rules)",
+    "similar": "さしあげる、いただく、くださる、〜てあげる／〜てもらう／〜てくれる",
+    "sentence_jp": "私は誕生日に、父から新しい腕時計をもらいました。",
+    "sentence_furigana": "わたしはたんじょうびに、ちちからあたらしいうでどけいをもらいました。",
+    "sentence_en": "I received a new wristwatch from my father on my birthday.",
+    "question": "私は誕生日に、父から新しい腕時計を（　　　）。",
+    "choices": [
+      "もらいました",
+      "あげました",
+      "くれました",
+      "さしあげました"
+    ],
+    "answer": 0,
+    "correct_text": "もらいました",
+    "notes": "「私は」が受け手で、送り手が「父から」と示されているため、受け取ることを表す「もらいました」だけが正解です。「から」は「あげる／くれる」と使えません。",
+    "question_ruby": "<ruby>私<rt>わたし</rt></ruby>は<ruby>誕生<rt>たんじょう</rt></ruby><ruby>日<rt>び</rt></ruby>に、<ruby>父<rt>ちち</rt></ruby>から<ruby>新<rt>あたら</rt></ruby>しい<ruby>腕時計<rt>うでどけい</rt></ruby>を（　　　）。",
+    "sentence_jp_ruby": "<ruby>私<rt>わたし</rt></ruby>は<ruby>誕生<rt>たんじょう</rt></ruby><ruby>日<rt>び</rt></ruby>に、<ruby>父<rt>ちち</rt></ruby>から<ruby>新<rt>あたら</rt></ruby>しい<ruby>腕時計<rt>うでどけい</rt></ruby>をもらいました。",
+    "choices_ruby": [
+      "もらいました",
+      "あげました",
+      "くれました",
+      "さしあげました"
+    ],
+    "correct_text_ruby": "もらいました"
+  },
+  {
+    "id": 356,
+    "grammar_id": 89,
+    "grammar": "あげる／もらう／くれる（物の授受の基本）",
+    "reading": "あげる／もらう／くれる",
+    "meaning_en": "giving and receiving objects (speaker's perspective rules)",
+    "similar": "さしあげる、いただく、くださる、〜てあげる／〜てもらう／〜てくれる",
+    "sentence_jp": "隣の渡辺さんが、自分の庭でとれたみかんを私の妹にくれました。",
+    "sentence_furigana": "となりのわたなべさんが、じぶんのにわでとれたみかんをわたしのいもうとにくれました。",
+    "sentence_en": "Our neighbor Mr. Watanabe gave my younger sister mandarin oranges picked in his garden.",
+    "question": "隣の渡辺さんが、自分の庭でとれたみかんを私の妹に（　　　）。",
+    "choices": [
+      "あげました",
+      "もらいました",
+      "さしあげました",
+      "くれました"
+    ],
+    "answer": 3,
+    "correct_text": "くれました",
+    "notes": "受け手が「私の妹（話し手の家族・ウチ）」なので、外の人（渡辺さん）から物が届くときは「くれました」を使います。「あげる」は視点の誤りです。",
+    "question_ruby": "<ruby>隣<rt>となり</rt></ruby>の<ruby>渡辺<rt>わたなべ</rt></ruby>さんが、<ruby>自分<rt>じぶん</rt></ruby>の<ruby>庭<rt>にわ</rt></ruby>でとれたみかんを<ruby>私<rt>わたし</rt></ruby>の<ruby>妹<rt>いもうと</rt></ruby>に（　　　）。",
+    "sentence_jp_ruby": "<ruby>隣<rt>となり</rt></ruby>の<ruby>渡辺<rt>わたなべ</rt></ruby>さんが、<ruby>自分<rt>じぶん</rt></ruby>の<ruby>庭<rt>にわ</rt></ruby>でとれたみかんを<ruby>私<rt>わたし</rt></ruby>の<ruby>妹<rt>いもうと</rt></ruby>にくれました。",
+    "choices_ruby": [
+      "あげました",
+      "もらいました",
+      "さしあげました",
+      "くれました"
+    ],
+    "correct_text_ruby": "くれました"
+  },
+  {
+    "id": 357,
+    "grammar_id": 90,
+    "grammar": "なあ（詠嘆・独り言の終助詞）",
+    "reading": "なあ",
+    "meaning_en": "sentence-ending particle for emotion, wishing, or talking to oneself",
+    "similar": "〜ね、〜よ、〜たいなあ、〜といいなあ",
+    "sentence_jp": "うわあ、この温かいスープ、すごくおいしいなあ。",
+    "sentence_furigana": "うわあ、このあたたかいスープ、すごくおいしいなあ。",
+    "sentence_en": "Wow, this warm soup is really delicious!",
+    "question": "うわあ、この温かいスープ、すごく（　　　）なあ。",
+    "choices": [
+      "おいしいだ",
+      "おいしくて",
+      "おいしく",
+      "おいしい"
+    ],
+    "answer": 3,
+    "correct_text": "おいしい",
+    "notes": "い形容詞に終助詞「なあ」をつけるときは、普通形のまま「だ」をつけずに「おいしいなあ」とします。「おいしいだ」「おいしくて」「おいしく」は誤りです。",
+    "question_ruby": "うわあ、この<ruby>温<rt>あたた</rt></ruby>かいスープ、すごく（　　　）なあ。",
+    "sentence_jp_ruby": "うわあ、この<ruby>温<rt>あたた</rt></ruby>かいスープ、すごくおいしいなあ。",
+    "choices_ruby": [
+      "おいしいだ",
+      "おいしくて",
+      "おいしく",
+      "おいしい"
+    ],
+    "correct_text_ruby": "おいしい"
+  },
+  {
+    "id": 358,
+    "grammar_id": 90,
+    "grammar": "なあ（詠嘆・独り言の終助詞）",
+    "reading": "なあ",
+    "meaning_en": "sentence-ending particle for emotion, wishing, or talking to oneself",
+    "similar": "〜ね、〜よ、〜たいなあ、〜といいなあ",
+    "sentence_jp": "そらみの図書館は、いつ来ても本当に静かだなあ。",
+    "sentence_furigana": "そらみのとしょかんは、いつきてもほんとうにしずかだなあ。",
+    "sentence_en": "Soramino Library really is so quiet whenever I come here.",
+    "question": "そらみの図書館は、いつ来ても本当に（　　　）なあ。",
+    "choices": [
+      "静かだ",
+      "静か",
+      "静かな",
+      "静かで"
+    ],
+    "answer": 0,
+    "correct_text": "静かだ",
+    "notes": "な形容詞「静か」に「なあ」をつなぐときは、必ず「だ」を入れて「静かだなあ」とするのが決まりです。「だ」を省いたり「な」「で」にしたりするのは誤りです。",
+    "question_ruby": "そらみの<ruby>図書館<rt>としょかん</rt></ruby>は、いつ<ruby>来<rt>き</rt></ruby>ても<ruby>本当<rt>ほんとう</rt></ruby>に（　　　）なあ。",
+    "sentence_jp_ruby": "そらみの<ruby>図書館<rt>としょかん</rt></ruby>は、いつ<ruby>来<rt>き</rt></ruby>ても<ruby>本当<rt>ほんとう</rt></ruby>に<ruby>静<rt>しず</rt></ruby>かだなあ。",
+    "choices_ruby": [
+      "<ruby>静<rt>しず</rt></ruby>かだ",
+      "<ruby>静<rt>しず</rt></ruby>か",
+      "<ruby>静<rt>しず</rt></ruby>かな",
+      "<ruby>静<rt>しず</rt></ruby>かで"
+    ],
+    "correct_text_ruby": "<ruby>静<rt>しず</rt></ruby>かだ"
+  },
+  {
+    "id": 359,
+    "grammar_id": 90,
+    "grammar": "なあ（詠嘆・独り言の終助詞）",
+    "reading": "なあ",
+    "meaning_en": "sentence-ending particle for emotion, wishing, or talking to oneself",
+    "similar": "〜ね、〜よ、〜たいなあ、〜といいなあ",
+    "sentence_jp": "毎日仕事がいそがしいので、今度の連休はゆっくり温泉へ行きたいなあ。",
+    "sentence_furigana": "まいにちしごとがいそがしいので、こんどのれんきゅうはゆっくりおんせんへいきたいなあ。",
+    "sentence_en": "Because work is busy every day, I really want to relax at a hot spring over the next long weekend.",
+    "question": "毎日仕事がいそがしいので、今度の連休はゆっくり温泉へ（　　　）なあ。",
+    "choices": [
+      "行きます",
+      "行きたい",
+      "行って",
+      "行くだ"
+    ],
+    "answer": 1,
+    "correct_text": "行きたい",
+    "notes": "「なあ」の前は普通形を使い、願望を表す「〜たいなあ」は非常に自然な組み合わせです。丁寧形「行きます」、て形「行って」、動詞＋「だ」は誤りです。",
+    "question_ruby": "<ruby>毎日<rt>まいにち</rt></ruby><ruby>仕事<rt>しごと</rt></ruby>がいそがしいので、<ruby>今度<rt>こんど</rt></ruby>の<ruby>連休<rt>れんきゅう</rt></ruby>はゆっくり<ruby>温泉<rt>おんせん</rt></ruby>へ（　　　）なあ。",
+    "sentence_jp_ruby": "<ruby>毎日<rt>まいにち</rt></ruby><ruby>仕事<rt>しごと</rt></ruby>がいそがしいので、<ruby>今度<rt>こんど</rt></ruby>の<ruby>連休<rt>れんきゅう</rt></ruby>はゆっくり<ruby>温泉<rt>おんせん</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きたいなあ。",
+    "choices_ruby": [
+      "<ruby>行<rt>い</rt></ruby>きます",
+      "<ruby>行<rt>い</rt></ruby>きたい",
+      "<ruby>行<rt>い</rt></ruby>って",
+      "<ruby>行<rt>い</rt></ruby>くだ"
+    ],
+    "correct_text_ruby": "<ruby>行<rt>い</rt></ruby>きたい"
+  },
+  {
+    "id": 360,
+    "grammar_id": 90,
+    "grammar": "なあ（詠嘆・独り言の終助詞）",
+    "reading": "なあ",
+    "meaning_en": "sentence-ending particle for emotion, wishing, or talking to oneself",
+    "similar": "〜ね、〜よ、〜たいなあ、〜といいなあ",
+    "sentence_jp": "（一人で空を見上げながら）「いつかまた、はるみの海の夕日を見たいなあ。」",
+    "sentence_furigana": "（いちにんでそらをみあげながら）「いつかまた、はるみのうみのゆうひをみたいなあ。」",
+    "sentence_en": "(Looking up at the sky alone) 'I really want to see the sunset over the Harumino sea again someday.'",
+    "question": "（一人で空を見上げながら）「いつかまた、はるみの海の夕日を見たい（　　　）。」",
+    "choices": [
+      "よ",
+      "から",
+      "なあ",
+      "けど"
+    ],
+    "answer": 2,
+    "correct_text": "なあ",
+    "notes": "「一人で」つぶやく独り言の願望には終助詞「なあ」が最適です。「よ」は相手に情報を伝える語なので独り言に合わず、「から」「けど」は文が不自然になります。",
+    "question_ruby": "（<ruby>一<rt>いち</rt></ruby><ruby>人<rt>にん</rt></ruby>で<ruby>空<rt>そら</rt></ruby>を<ruby>見上<rt>みあ</rt></ruby>げながら）「いつかまた、はるみの<ruby>海<rt>うみ</rt></ruby>の<ruby>夕日<rt>ゆうひ</rt></ruby>を<ruby>見<rt>み</rt></ruby>たい（　　　）。」",
+    "sentence_jp_ruby": "（<ruby>一<rt>いち</rt></ruby><ruby>人<rt>にん</rt></ruby>で<ruby>空<rt>そら</rt></ruby>を<ruby>見上<rt>みあ</rt></ruby>げながら）「いつかまた、はるみの<ruby>海<rt>うみ</rt></ruby>の<ruby>夕日<rt>ゆうひ</rt></ruby>を<ruby>見<rt>み</rt></ruby>たいなあ。」",
+    "choices_ruby": [
+      "よ",
+      "から",
+      "なあ",
+      "けど"
+    ],
+    "correct_text_ruby": "なあ"
   }
 ];
-
-// Dual alias for backwards compatibility
-window.JLPT_N5_QUIZ_DATA = window.JLPT_N5_GRAMMAR_QUIZ_DATA;

@@ -1,4 +1,4 @@
-// JLPT N4 Vocabulary Quiz Dataset (365 Questions)
+// JLPT N4 Vocabulary Quiz Data (415 Questions across 5 Categories)
 window.JLPT_N4_VOCAB_QUIZ_DATA = [
   {
     "id": 1,
@@ -9854,6 +9854,1355 @@ window.JLPT_N4_VOCAB_QUIZ_DATA = [
     "target_word_reading": "かわく",
     "correct_text_reading": "かわく",
     "correct_text_ruby": "<ruby>風<rt>かぜ</rt></ruby>がよく<ruby>吹<rt>ふ</rt></ruby>いているので、<ruby>洗濯物<rt>せんたくもの</rt></ruby>がすぐ<ruby>乾<rt>かわ</rt></ruby>きました。"
+  },
+  {
+    "id": 366,
+    "source": "JLPT N4 実戦オリジナル問題",
+    "category": "漢字読み",
+    "target_word": "習慣",
+    "question": "毎朝コップ一杯の水を飲むのが、田中さんの習慣です。",
+    "question_ruby": "<ruby>毎朝<rt>まいあさ</rt></ruby>コップ<ruby>一<rt>いち</rt></ruby><ruby>杯<rt>はい</rt></ruby>の<ruby>水<rt>みず</rt></ruby>を<ruby>飲<rt>の</rt></ruby>むのが、<ruby>田中<rt>たなか</rt></ruby>さんの<u>習慣</u>です。",
+    "choices": [
+      "しゅうかん",
+      "しゅかん",
+      "しゅうがん",
+      "しゅっかん"
+    ],
+    "choices_ruby": [
+      "しゅうかん",
+      "しゅかん",
+      "しゅうがん",
+      "しゅっかん"
+    ],
+    "answer": 0,
+    "correct_text": "しゅうかん",
+    "meaning_en": "habit; custom",
+    "explanation": "「習慣」は「習（しゅう）」と「慣（かん）」で「しゅうかん」と読みます。「習」は長音になり、「慣」は濁らず「かん」なので、他の選択肢は誤りです。",
+    "target_word_reading": "しゅうかん",
+    "correct_text_reading": "しゅうかん",
+    "correct_text_ruby": "しゅうかん"
+  },
+  {
+    "id": 367,
+    "source": "JLPT N4 実戦オリジナル問題",
+    "category": "漢字読み",
+    "target_word": "説明",
+    "question": "新しい掃除機の使い方について、店員が丁寧に説明してくれました。",
+    "question_ruby": "<ruby>新<rt>あたら</rt></ruby>しい<ruby>掃除<rt>そうじ</rt></ruby><ruby>機<rt>き</rt></ruby>の<ruby>使い方<rt>つかいかた</rt></ruby>について、<ruby>店員<rt>てんいん</rt></ruby>が<ruby>丁寧<rt>ていねい</rt></ruby>に<u>説明</u>してくれました。",
+    "choices": [
+      "せつみょう",
+      "ぜつめい",
+      "せつめい",
+      "せつねい"
+    ],
+    "choices_ruby": [
+      "せつみょう",
+      "ぜつめい",
+      "せつめい",
+      "せつねい"
+    ],
+    "answer": 2,
+    "correct_text": "せつめい",
+    "meaning_en": "explanation",
+    "explanation": "「説明」は「説（せつ）」と「明（めい）」で「せつめい」と読みます。「説」は濁らず、「明」もこの熟語では「みょう」ではなく「めい」と読みます。",
+    "target_word_reading": "せつめい",
+    "correct_text_reading": "せつめい",
+    "correct_text_ruby": "せつめい"
+  },
+  {
+    "id": 368,
+    "source": "JLPT N4 実戦オリジナル問題",
+    "category": "漢字読み",
+    "target_word": "注意",
+    "question": "雨の日は駅前の道が滑りやすいので、足元に注意して歩いてください。",
+    "question_ruby": "<ruby>雨<rt>あめ</rt></ruby>の<ruby>日<rt>ひ</rt></ruby>は<ruby>駅前<rt>えきまえ</rt></ruby>の<ruby>道<rt>みち</rt></ruby>が<ruby>滑<rt>すべ</rt></ruby>りやすいので、<ruby>足元<rt>あしもと</rt></ruby>に<u>注意</u>して<ruby>歩<rt>ある</rt></ruby>いてください。",
+    "choices": [
+      "ちゅい",
+      "ちゅうい",
+      "じゅうい",
+      "ちゅうき"
+    ],
+    "choices_ruby": [
+      "ちゅい",
+      "ちゅうい",
+      "じゅうい",
+      "ちゅうき"
+    ],
+    "answer": 1,
+    "correct_text": "ちゅうい",
+    "meaning_en": "caution; attention",
+    "explanation": "「注意」は「注（ちゅう）」と「意（い）」で「ちゅうい」と読みます。「注」は長音で濁らないため、「ちゅい」や「じゅうい」などの読み方は誤りです。",
+    "target_word_reading": "ちゅうい",
+    "correct_text_reading": "ちゅうい",
+    "correct_text_ruby": "ちゅうい"
+  },
+  {
+    "id": 369,
+    "source": "JLPT N4 実戦オリジナル問題",
+    "category": "漢字読み",
+    "target_word": "利用",
+    "question": "鈴木さんは週末によくはるみの図書館を利用して、静かに本を読みます。",
+    "question_ruby": "<ruby>鈴木<rt>すずき</rt></ruby>さんは<ruby>週末<rt>しゅうまつ</rt></ruby>によくはるみの<ruby>図書館<rt>としょかん</rt></ruby>を<u>利用</u>して、<ruby>静<rt>しず</rt></ruby>かに<ruby>本<rt>ほん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>みます。",
+    "choices": [
+      "りゆう",
+      "りょう",
+      "りょよう",
+      "りよう"
+    ],
+    "choices_ruby": [
+      "りゆう",
+      "りょう",
+      "りょよう",
+      "りよう"
+    ],
+    "answer": 3,
+    "correct_text": "りよう",
+    "meaning_en": "use; utilization",
+    "explanation": "「利用」は「利（り）」と「用（よう）」で「りよう」と読みます。「りゆう」は「理由」の読みであり、拗音の「りょう」や「りょよう」は誤りです。",
+    "target_word_reading": "りよう",
+    "correct_text_reading": "りよう",
+    "correct_text_ruby": "りよう"
+  },
+  {
+    "id": 370,
+    "source": "JLPT N4 実戦オリジナル問題",
+    "category": "漢字読み",
+    "target_word": "参加",
+    "question": "今度の日曜日に開かれる地域の清掃活動に、友だちと参加する予定です。",
+    "question_ruby": "<ruby>今度<rt>こんど</rt></ruby>の<ruby>日曜日<rt>にちようび</rt></ruby>に<ruby>開<rt>ひら</rt></ruby>かれる<ruby>地域<rt>ちいき</rt></ruby>の<ruby>清掃<rt>せいそう</rt></ruby><ruby>活動<rt>かつどう</rt></ruby>に、<ruby>友<rt>とも</rt></ruby>だちと<u>参加</u>する<ruby>予定<rt>よてい</rt></ruby>です。",
+    "choices": [
+      "さんか",
+      "さんが",
+      "ざんか",
+      "さんこう"
+    ],
+    "choices_ruby": [
+      "さんか",
+      "さんが",
+      "ざんか",
+      "さんこう"
+    ],
+    "answer": 0,
+    "correct_text": "さんか",
+    "meaning_en": "participation",
+    "explanation": "「参加」は「参（さん）」と「加（か）」で「さんか」と読みます。どちらも濁点がつかず、「加」は「こう」ではないため、他の選択肢は誤りです。",
+    "target_word_reading": "さんか",
+    "correct_text_reading": "さんか",
+    "correct_text_ruby": "さんか"
+  },
+  {
+    "id": 371,
+    "source": "JLPT N4 実戦オリジナル問題",
+    "category": "漢字読み",
+    "target_word": "反対",
+    "question": "佐藤さんの意見に反対する人は、会議の中に一人もいませんでした。",
+    "question_ruby": "<ruby>佐藤<rt>さとう</rt></ruby>さんの<ruby>意見<rt>いけん</rt></ruby>に<u>反対</u>する<ruby>人<rt>ひと</rt></ruby>は、<ruby>会議<rt>かいぎ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>に<ruby>一<rt>いち</rt></ruby><ruby>人<rt>にん</rt></ruby>もいませんでした。",
+    "choices": [
+      "はんだい",
+      "ばんたい",
+      "はんてい",
+      "はんたい"
+    ],
+    "choices_ruby": [
+      "はんだい",
+      "ばんたい",
+      "はんてい",
+      "はんたい"
+    ],
+    "answer": 3,
+    "correct_text": "はんたい",
+    "meaning_en": "opposition; disagreement",
+    "explanation": "「反対」は「反（はん）」と「対（たい）」で「はんたい」と読みます。どちらも濁らず、「対」は「てい」ではないため、「はんだい」等は誤りです。",
+    "target_word_reading": "はんたい",
+    "correct_text_reading": "はんたい",
+    "correct_text_ruby": "はんたい"
+  },
+  {
+    "id": 372,
+    "source": "JLPT N4 実戦オリジナル問題",
+    "category": "漢字読み",
+    "target_word": "入学",
+    "question": "妹は今年の春、ずっと行きたかったはるみの大学に入学しました。",
+    "question_ruby": "<ruby>妹<rt>いもうと</rt></ruby>は<ruby>今年<rt>ことし</rt></ruby>の<ruby>春<rt>はる</rt></ruby>、ずっと<ruby>行<rt>い</rt></ruby>きたかったはるみの<ruby>大学<rt>だいがく</rt></ruby>に<u>入学</u>しました。",
+    "choices": [
+      "にゅがく",
+      "にゅうがく",
+      "にゅうかく",
+      "いりがく"
+    ],
+    "choices_ruby": [
+      "にゅがく",
+      "にゅうがく",
+      "にゅうかく",
+      "いりがく"
+    ],
+    "answer": 1,
+    "correct_text": "にゅうがく",
+    "meaning_en": "school admission; enrollment",
+    "explanation": "「入学」は「入（にゅう）」と「学（がく）」の音読みで「にゅうがく」と読みます。「入」は長音、「学」は濁音なので、他の選択肢は誤りです。",
+    "target_word_reading": "にゅうがく",
+    "correct_text_reading": "にゅうがく",
+    "correct_text_ruby": "にゅうがく"
+  },
+  {
+    "id": 373,
+    "source": "JLPT N4 実戦オリジナル問題",
+    "category": "漢字読み",
+    "target_word": "運転",
+    "question": "高橋さんは先月免許を取ったので、休日に家の近くで運転の練習をしています。",
+    "question_ruby": "<ruby>高橋<rt>たかはし</rt></ruby>さんは<ruby>先月<rt>せんげつ</rt></ruby><ruby>免許<rt>めんきょ</rt></ruby>を<ruby>取<rt>と</rt></ruby>ったので、<ruby>休日<rt>きゅうじつ</rt></ruby>に<ruby>家<rt>いえ</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くで<u>運転</u>の<ruby>練習<rt>れんしゅう</rt></ruby>をしています。",
+    "choices": [
+      "うんでん",
+      "うてん",
+      "うんてん",
+      "うんてい"
+    ],
+    "choices_ruby": [
+      "うんでん",
+      "うてん",
+      "うんてん",
+      "うんてい"
+    ],
+    "answer": 2,
+    "correct_text": "うんてん",
+    "meaning_en": "driving; operation",
+    "explanation": "「運転」は「運（うん）」と「転（てん）」で「うんてん」と読みます。「転」は濁らず「てん」と読むため、「うんでん」や「うんてい」は誤りです。",
+    "target_word_reading": "うんてん",
+    "correct_text_reading": "うんてん",
+    "correct_text_ruby": "うんてん"
+  },
+  {
+    "id": 374,
+    "source": "JLPT N4 実戦オリジナル問題",
+    "category": "漢字読み",
+    "target_word": "輸出",
+    "question": "ことほ電機は、省エネ性能の高い家電を海外へ輸出しています。",
+    "question_ruby": "ことほ<ruby>電機<rt>でんき</rt></ruby>は、<ruby>省<rt>しょう</rt></ruby>エネ<ruby>性能<rt>せいのう</rt></ruby>の<ruby>高<rt>たか</rt></ruby>い<ruby>家電<rt>かでん</rt></ruby>を<ruby>海外<rt>かいがい</rt></ruby>へ<u>輸出</u>しています。",
+    "choices": [
+      "ゆしゅつ",
+      "ゆっしゅつ",
+      "ゆじゅつ",
+      "しゅしゅつ"
+    ],
+    "choices_ruby": [
+      "ゆしゅつ",
+      "ゆっしゅつ",
+      "ゆじゅつ",
+      "しゅしゅつ"
+    ],
+    "answer": 0,
+    "correct_text": "ゆしゅつ",
+    "meaning_en": "export",
+    "explanation": "「輸出」は「輸（ゆ）」と「出（しゅつ）」で「ゆしゅつ」と読みます。促音は入らず「出」も濁らないため、「ゆっしゅつ」や「ゆじゅつ」は誤りです。",
+    "target_word_reading": "ゆしゅつ",
+    "correct_text_reading": "ゆしゅつ",
+    "correct_text_ruby": "ゆしゅつ"
+  },
+  {
+    "id": 375,
+    "source": "JLPT N4 実戦オリジナル問題",
+    "category": "漢字読み",
+    "target_word": "遠慮",
+    "question": "おいしいケーキがたくさんありますから、どうぞ遠慮しないで召し上がってください。",
+    "question_ruby": "おいしいケーキがたくさんありますから、どうぞ<u>遠慮</u>しないで<ruby>召し上<rt>めしあ</rt></ruby>がってください。",
+    "choices": [
+      "えんりょう",
+      "えんろ",
+      "えんり",
+      "えんりょ"
+    ],
+    "choices_ruby": [
+      "えんりょう",
+      "えんろ",
+      "えんり",
+      "えんりょ"
+    ],
+    "answer": 3,
+    "correct_text": "えんりょ",
+    "meaning_en": "restraint; holding back",
+    "explanation": "「遠慮」は「遠（えん）」と「慮（りょ）」で「えんりょ」と読みます。最後に「う」はつかないため、「えんりょう」や「えんろ」は誤りです。",
+    "target_word_reading": "えんりょ",
+    "correct_text_reading": "えんりょ",
+    "correct_text_ruby": "えんりょ"
+  },
+  {
+    "id": 376,
+    "source": "JLPT N4 実戦オリジナル問題",
+    "category": "漢字表記",
+    "target_word": "じゅうしょ",
+    "question": "引っ越しが終わったので、新しいじゅうしょをメモに書いて渡辺さんに渡しました。",
+    "question_ruby": "<ruby>引っ越<rt>ひっこ</rt></ruby>しが<ruby>終<rt>お</rt></ruby>わったので、<ruby>新<rt>あたら</rt></ruby>しい<u>じゅうしょ</u>をメモに<ruby>書<rt>か</rt></ruby>いて<ruby>渡辺<rt>わたなべ</rt></ruby>さんに<ruby>渡<rt>わた</rt></ruby>しました。",
+    "choices": [
+      "住書",
+      "住所",
+      "主所",
+      "注所"
+    ],
+    "choices_ruby": [
+      "住書",
+      "住所",
+      "主所",
+      "注所"
+    ],
+    "answer": 1,
+    "correct_text": "住所",
+    "meaning_en": "address",
+    "explanation": "「じゅうしょ」は住む場所を表す「住所」と書きます。「主」や「注」は意味が異なり、「書」は本や書くことを表す漢字なので誤りです。",
+    "target_word_reading": "じゅうしょ",
+    "correct_text_reading": "じゅうしょ",
+    "correct_text_ruby": "住所"
+  },
+  {
+    "id": 377,
+    "source": "JLPT N4 実戦オリジナル問題",
+    "category": "漢字表記",
+    "target_word": "やくそく",
+    "question": "山本さんと週末にカフェ・ななほで会うやくそくをしています。",
+    "question_ruby": "<ruby>山本<rt>やまもと</rt></ruby>さんと<ruby>週末<rt>しゅうまつ</rt></ruby>にカフェ・ななほで<ruby>会<rt>あ</rt></ruby>う<u>やくそく</u>をしています。",
+    "choices": [
+      "約速",
+      "訳束",
+      "約束",
+      "薬束"
+    ],
+    "choices_ruby": [
+      "約速",
+      "訳束",
+      "約束",
+      "薬束"
+    ],
+    "answer": 2,
+    "correct_text": "約束",
+    "meaning_en": "promise; appointment",
+    "explanation": "「やくそく」は「約束」と書きます。「速」は速さ、「訳」は理由や翻訳、「薬」は飲み薬などの意味を表す漢字であり、この文脈には使えません。",
+    "target_word_reading": "やくそく",
+    "correct_text_reading": "やくそく",
+    "correct_text_ruby": "約束"
+  },
+  {
+    "id": 378,
+    "source": "JLPT N4 実戦オリジナル問題",
+    "category": "漢字表記",
+    "target_word": "しんせつ",
+    "question": "駅で道に迷っていたとき、近くにいた人がとてもしんせつに教えてくれました。",
+    "question_ruby": "<ruby>駅<rt>えき</rt></ruby>で<ruby>道<rt>みち</rt></ruby>に<ruby>迷<rt>まよ</rt></ruby>っていたとき、<ruby>近<rt>ちか</rt></ruby>くにいた<ruby>人<rt>ひと</rt></ruby>がとても<u>しんせつ</u>に<ruby>教<rt>おし</rt></ruby>えてくれました。",
+    "choices": [
+      "親切",
+      "新切",
+      "親設",
+      "進切"
+    ],
+    "choices_ruby": [
+      "親切",
+      "新切",
+      "親設",
+      "進切"
+    ],
+    "answer": 0,
+    "correct_text": "親切",
+    "meaning_en": "kind; helpful",
+    "explanation": "思いやりがあることを表す「しんせつ」は「親切」と書きます。「新」は新しい、「進」は進む、「設」はもうける意味なので誤りです。",
+    "target_word_reading": "しんせつ",
+    "correct_text_reading": "しんせつ",
+    "correct_text_ruby": "親切"
+  },
+  {
+    "id": 379,
+    "source": "JLPT N4 実戦オリジナル問題",
+    "category": "漢字表記",
+    "target_word": "もんだい",
+    "question": "テストの最後のもんだいは難しかったですが、時間内に全部解けました。",
+    "question_ruby": "テストの<ruby>最後<rt>さいご</rt></ruby>の<u>もんだい</u>は<ruby>難<rt>むずか</rt></ruby>しかったですが、<ruby>時間<rt>じかん</rt></ruby><ruby>内<rt>ない</rt></ruby>に<ruby>全部<rt>ぜんぶ</rt></ruby><ruby>解<rt>と</rt></ruby>けました。",
+    "choices": [
+      "門題",
+      "問台",
+      "聞題",
+      "問題"
+    ],
+    "choices_ruby": [
+      "門題",
+      "問台",
+      "聞題",
+      "問題"
+    ],
+    "answer": 3,
+    "correct_text": "問題",
+    "meaning_en": "problem; question",
+    "explanation": "「もんだい」は「問う」の「問」と「題」で「問題」と書きます。形の似た「門」や「聞」、同音の「台」を使うと誤りになります。",
+    "target_word_reading": "もんだい",
+    "correct_text_reading": "もんだい",
+    "correct_text_ruby": "問題"
+  },
+  {
+    "id": 380,
+    "source": "JLPT N4 実戦オリジナル問題",
+    "category": "漢字表記",
+    "target_word": "うんどう",
+    "question": "健康のために、毎朝公園を三十分ほど歩いてうんどうを続けています。",
+    "question_ruby": "<ruby>健康<rt>けんこう</rt></ruby>のために、<ruby>毎朝<rt>まいあさ</rt></ruby><ruby>公園<rt>こうえん</rt></ruby>を<ruby>三<rt>さん</rt></ruby><ruby>十<rt>じゅう</rt></ruby><ruby>分<rt>ふん</rt></ruby>ほど<ruby>歩<rt>ある</rt></ruby>いて<u>うんどう</u>を<ruby>続<rt>つづ</rt></ruby>けています。",
+    "choices": [
+      "運働",
+      "運動",
+      "運道",
+      "遠動"
+    ],
+    "choices_ruby": [
+      "運働",
+      "運動",
+      "運道",
+      "遠動"
+    ],
+    "answer": 1,
+    "correct_text": "運動",
+    "meaning_en": "exercise",
+    "explanation": "体を動かす「うんどう」は「運動」と書きます。「働」は仕事をする意味、「道」はみち、「遠」は遠いという意味なので、他の選択肢は誤りです。",
+    "target_word_reading": "うんどう",
+    "correct_text_reading": "うんどう",
+    "correct_text_ruby": "運動"
+  },
+  {
+    "id": 381,
+    "source": "JLPT N4 実戦オリジナル問題",
+    "category": "漢字表記",
+    "target_word": "しゃかい",
+    "question": "伊藤さんは大学の授業で、日本のしゃかいや文化について学んでいます。",
+    "question_ruby": "<ruby>伊藤<rt>いとう</rt></ruby>さんは<ruby>大学<rt>だいがく</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>で、<ruby>日本<rt>にほん</rt></ruby>の<u>しゃかい</u>や<ruby>文化<rt>ぶんか</rt></ruby>について<ruby>学<rt>まな</rt></ruby>んでいます。",
+    "choices": [
+      "車会",
+      "社絵",
+      "社会",
+      "写会"
+    ],
+    "choices_ruby": [
+      "車会",
+      "社絵",
+      "社会",
+      "写会"
+    ],
+    "answer": 2,
+    "correct_text": "社会",
+    "meaning_en": "society",
+    "explanation": "人々が集まって暮らす「しゃかい」は「社会」と書きます。「車」「写」「絵」は同じ音でも意味がまったく異なる漢字なので誤りです。",
+    "target_word_reading": "しゃかい",
+    "correct_text_reading": "しゃかい",
+    "correct_text_ruby": "社会"
+  },
+  {
+    "id": 382,
+    "source": "JLPT N4 実戦オリジナル問題",
+    "category": "漢字表記",
+    "target_word": "じゆう",
+    "question": "明日の午後は予定がないので、じゆうに好きな本を読んで過ごしたいです。",
+    "question_ruby": "<ruby>明日<rt>あした</rt></ruby>の<ruby>午後<rt>ごご</rt></ruby>は<ruby>予定<rt>よてい</rt></ruby>がないので、<u>じゆう</u>に<ruby>好<rt>す</rt></ruby>きな<ruby>本<rt>ほん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで<ruby>過<rt>す</rt></ruby>ごしたいです。",
+    "choices": [
+      "自油",
+      "字由",
+      "自右",
+      "自由"
+    ],
+    "choices_ruby": [
+      "自油",
+      "字由",
+      "自右",
+      "自由"
+    ],
+    "answer": 3,
+    "correct_text": "自由",
+    "meaning_en": "freedom; free",
+    "explanation": "思い通りにできることを表す「じゆう」は「自由」と書きます。「油（あぶら）」「字（もじ）」「右（みぎ）」を使う表記は誤りです。",
+    "target_word_reading": "じゆう",
+    "correct_text_reading": "じゆう",
+    "correct_text_ruby": "自由"
+  },
+  {
+    "id": 383,
+    "source": "JLPT N4 実戦オリジナル問題",
+    "category": "漢字表記",
+    "target_word": "にゅういん",
+    "question": "祖母が足をけがして、先週から一週間にゅういんすることになりました。",
+    "question_ruby": "<ruby>祖母<rt>そぼ</rt></ruby>が<ruby>足<rt>あし</rt></ruby>をけがして、<ruby>先週<rt>せんしゅう</rt></ruby>から<ruby>一<rt>いち</rt></ruby><ruby>週間<rt>しゅうかん</rt></ruby><u>にゅういん</u>することになりました。",
+    "choices": [
+      "入院",
+      "入員",
+      "人院",
+      "入完"
+    ],
+    "choices_ruby": [
+      "入院",
+      "入員",
+      "人院",
+      "入完"
+    ],
+    "answer": 0,
+    "correct_text": "入院",
+    "meaning_en": "hospitalization",
+    "explanation": "病院に入ることは「入院」と書きます。「員」は人を表す漢字で、形の似た「人」や「完」を使うと別の意味や誤字になってしまいます。",
+    "target_word_reading": "にゅういん",
+    "correct_text_reading": "にゅういん",
+    "correct_text_ruby": "入院"
+  },
+  {
+    "id": 384,
+    "source": "JLPT N4 実戦オリジナル問題",
+    "category": "漢字表記",
+    "target_word": "さんせい",
+    "question": "加藤さんが提案した旅行プランに、クラスのみんながさんせいしました。",
+    "question_ruby": "<ruby>加藤<rt>かとう</rt></ruby>さんが<ruby>提案<rt>ていあん</rt></ruby>した<ruby>旅行<rt>りょこう</rt></ruby>プランに、クラスのみんなが<u>さんせい</u>しました。",
+    "choices": [
+      "産成",
+      "算成",
+      "賛成",
+      "賛正"
+    ],
+    "choices_ruby": [
+      "産成",
+      "算成",
+      "賛成",
+      "賛正"
+    ],
+    "answer": 2,
+    "correct_text": "賛成",
+    "meaning_en": "agreement; approval",
+    "explanation": "相手の意見に同意する「さんせい」は「賛成」と書きます。「産」は生む、「算」は計算、「正」は正しいという意味なので誤りです。",
+    "target_word_reading": "さんせい",
+    "correct_text_reading": "さんせい",
+    "correct_text_ruby": "賛成"
+  },
+  {
+    "id": 385,
+    "source": "JLPT N4 実戦オリジナル問題",
+    "category": "漢字表記",
+    "target_word": "かいぎ",
+    "question": "ことほ企画では、毎週月曜日の午前十時から全体のかいぎを行います。",
+    "question_ruby": "ことほ<ruby>企画<rt>きかく</rt></ruby>では、<ruby>毎週<rt>まいしゅう</rt></ruby><ruby>月曜日<rt>げつようび</rt></ruby>の<ruby>午前<rt>ごぜん</rt></ruby><ruby>十<rt>じゅう</rt></ruby><ruby>時<rt>じ</rt></ruby>から<ruby>全体<rt>ぜんたい</rt></ruby>の<u>かいぎ</u>を<ruby>行<rt>おこな</rt></ruby>います。",
+    "choices": [
+      "会技",
+      "会議",
+      "会義",
+      "絵議"
+    ],
+    "choices_ruby": [
+      "会技",
+      "会議",
+      "会義",
+      "絵議"
+    ],
+    "answer": 1,
+    "correct_text": "会議",
+    "meaning_en": "meeting; conference",
+    "explanation": "集まって話し合う「かいぎ」は「会議」と書きます。「技」は技術、「義」は正しい道、「絵」はイラストを表す漢字なので誤りです。",
+    "target_word_reading": "かいぎ",
+    "correct_text_reading": "かいぎ",
+    "correct_text_ruby": "会議"
+  },
+  {
+    "id": 386,
+    "source": "JLPT N4 実戦オリジナル問題",
+    "category": "文脈規定",
+    "target_word": "",
+    "question": "授業で習った文法を忘れないように、家で毎日（　　　）しています。",
+    "question_ruby": "<ruby>授業<rt>じゅぎょう</rt></ruby>で<ruby>習<rt>なら</rt></ruby>った<ruby>文法<rt>ぶんぽう</rt></ruby>を<ruby>忘<rt>わす</rt></ruby>れないように、<ruby>家<rt>いえ</rt></ruby>で<ruby>毎日<rt>まいにち</rt></ruby>（　　　）しています。",
+    "choices": [
+      "復習",
+      "紹介",
+      "挨拶",
+      "案内"
+    ],
+    "choices_ruby": [
+      "<ruby>復習<rt>ふくしゅう</rt></ruby>",
+      "<ruby>紹介<rt>しょうかい</rt></ruby>",
+      "<ruby>挨拶<rt>あいさつ</rt></ruby>",
+      "<ruby>案内<rt>あんない</rt></ruby>"
+    ],
+    "answer": 0,
+    "correct_text": "復習",
+    "meaning_en": "review (of lessons)",
+    "explanation": "学んだ内容をもう一度勉強することを「復習」と言います。「紹介」「挨拶」「案内」は人や場所を伝える言葉なので文脈に合いません。",
+    "target_word_reading": "",
+    "correct_text_reading": "ふくしゅう",
+    "correct_text_ruby": "<ruby>復習<rt>ふくしゅう</rt></ruby>"
+  },
+  {
+    "id": 387,
+    "source": "JLPT N4 実戦オリジナル問題",
+    "category": "文脈規定",
+    "target_word": "",
+    "question": "昨日注文した本が、今日の午後に小林さんの家に（　　　）。",
+    "question_ruby": "<ruby>昨日<rt>きのう</rt></ruby><ruby>注文<rt>ちゅうもん</rt></ruby>した<ruby>本<rt>ほん</rt></ruby>が、<ruby>今日<rt>きょう</rt></ruby>の<ruby>午後<rt>ごご</rt></ruby>に<ruby>小林<rt>こばやし</rt></ruby>さんの<ruby>家<rt>いえ</rt></ruby>に（　　　）。",
+    "choices": [
+      "直りました",
+      "変わりました",
+      "増えました",
+      "届きました"
+    ],
+    "choices_ruby": [
+      "<ruby>直<rt>なお</rt></ruby>りました",
+      "<ruby>変<rt>か</rt></ruby>わりました",
+      "<ruby>増<rt>ふ</rt></ruby>えました",
+      "<ruby>届<rt>とど</rt></ruby>きました"
+    ],
+    "answer": 3,
+    "correct_text": "届きました",
+    "meaning_en": "arrived; was delivered",
+    "explanation": "注文した荷物や手紙が相手先へ着くことを「届く」と言います。「直る」「変わる」「増える」は配達の完了を表せないため不自然です。",
+    "target_word_reading": "",
+    "correct_text_reading": "とどきました",
+    "correct_text_ruby": "<ruby>届<rt>とど</rt></ruby>きました"
+  },
+  {
+    "id": 388,
+    "source": "JLPT N4 実戦オリジナル問題",
+    "category": "文脈規定",
+    "target_word": "",
+    "question": "この新しい機械はボタンがたくさんあって、使い方が少し（　　　）です。",
+    "question_ruby": "この<ruby>新<rt>あたら</rt></ruby>しい<ruby>機械<rt>きかい</rt></ruby>はボタンがたくさんあって、<ruby>使い方<rt>つかいかた</rt></ruby>が<ruby>少<rt>すこ</rt></ruby>し（　　　）です。",
+    "choices": [
+      "安全",
+      "複雑",
+      "親切",
+      "自由"
+    ],
+    "choices_ruby": [
+      "<ruby>安全<rt>あんぜん</rt></ruby>",
+      "<ruby>複雑<rt>ふくざつ</rt></ruby>",
+      "<ruby>親切<rt>しんせつ</rt></ruby>",
+      "<ruby>自由<rt>じゆう</rt></ruby>"
+    ],
+    "answer": 1,
+    "correct_text": "複雑",
+    "meaning_en": "complicated; complex",
+    "explanation": "ボタンが多くて分かりにくい様子を表すのは「複雑」です。「安全」「親切」「自由」は機械の操作の難しさを表す言葉ではありません。",
+    "target_word_reading": "",
+    "correct_text_reading": "ふくざつ",
+    "correct_text_ruby": "<ruby>複雑<rt>ふくざつ</rt></ruby>"
+  },
+  {
+    "id": 389,
+    "source": "JLPT N4 実戦オリジナル問題",
+    "category": "文脈規定",
+    "target_word": "",
+    "question": "中村さんは旅行先で（　　　）花を見つけて、記念に写真を撮りました。",
+    "question_ruby": "<ruby>中村<rt>なかむら</rt></ruby>さんは<ruby>旅行<rt>りょこう</rt></ruby><ruby>先<rt>さき</rt></ruby>で（　　　）<ruby>花<rt>はな</rt></ruby>を<ruby>見<rt>み</rt></ruby>つけて、<ruby>記念<rt>きねん</rt></ruby>に<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>撮<rt>と</rt></ruby>りました。",
+    "choices": [
+      "苦い",
+      "厳しい",
+      "珍しい",
+      "浅い"
+    ],
+    "choices_ruby": [
+      "<ruby>苦<rt>にが</rt></ruby>い",
+      "<ruby>厳<rt>きび</rt></ruby>しい",
+      "<ruby>珍<rt>めずら</rt></ruby>しい",
+      "<ruby>浅<rt>あさ</rt></ruby>い"
+    ],
+    "answer": 2,
+    "correct_text": "珍しい",
+    "meaning_en": "rare; unusual",
+    "explanation": "普段あまり見かけないことを「珍しい」と言います。「苦い」は味、「厳しい」は態度や規則、「浅い」は水深に使うため花には合いません。",
+    "target_word_reading": "",
+    "correct_text_reading": "めずらしい",
+    "correct_text_ruby": "<ruby>珍<rt>めずら</rt></ruby>しい"
+  },
+  {
+    "id": 390,
+    "source": "JLPT N4 実戦オリジナル問題",
+    "category": "文脈規定",
+    "target_word": "",
+    "question": "風邪をひかないように、外から帰ったら手を（　　　）洗いましょう。",
+    "question_ruby": "<ruby>風邪<rt>かぜ</rt></ruby>をひかないように、<ruby>外<rt>そと</rt></ruby>から<ruby>帰<rt>かえ</rt></ruby>ったら<ruby>手<rt>て</rt></ruby>を（　　　）<ruby>洗<rt>あら</rt></ruby>いましょう。",
+    "choices": [
+      "たまに",
+      "急に",
+      "ほとんど",
+      "しっかり"
+    ],
+    "choices_ruby": [
+      "たまに",
+      "<ruby>急<rt>きゅう</rt></ruby>に",
+      "ほとんど",
+      "しっかり"
+    ],
+    "answer": 3,
+    "correct_text": "しっかり",
+    "meaning_en": "thoroughly; properly; firmly",
+    "explanation": "丁寧かつ確実に洗う様子を表すのは「しっかり」です。「たまに」は頻度、「急に」は突然の変化、「ほとんど」は程度を表し不自然です。",
+    "target_word_reading": "",
+    "correct_text_reading": "しっかり",
+    "correct_text_ruby": "しっかり"
+  },
+  {
+    "id": 391,
+    "source": "JLPT N4 実戦オリジナル問題",
+    "category": "文脈規定",
+    "target_word": "",
+    "question": "田中さんは新宿駅で地下鉄に（　　　）から、美術館へ向かいました。",
+    "question_ruby": "<ruby>田中<rt>たなか</rt></ruby>さんは<ruby>新宿<rt>しんじゅく</rt></ruby><ruby>駅<rt>えき</rt></ruby>で<ruby>地下鉄<rt>ちかてつ</rt></ruby>に（　　　）から、<ruby>美術館<rt>びじゅつかん</rt></ruby>へ<ruby>向<rt>む</rt></ruby>かいました。",
+    "choices": [
+      "引っ越して",
+      "乗り換えて",
+      "申し込んで",
+      "片付けて"
+    ],
+    "choices_ruby": [
+      "<ruby>引っ越<rt>ひっこ</rt></ruby>して",
+      "<ruby>乗り換<rt>のりか</rt></ruby>えて",
+      "<ruby>申し込<rt>もうしこ</rt></ruby>んで",
+      "<ruby>片付<rt>かたづ</rt></ruby>けて"
+    ],
+    "answer": 1,
+    "correct_text": "乗り換えて",
+    "meaning_en": "to transfer (trains/buses)",
+    "explanation": "別の路線や乗り物に移ることを「乗り換える」と言います。「引っ越す」は住む場所を変えること、「申し込む」は手続きをすること、「片付ける」は整理することで、電車には合いません。",
+    "target_word_reading": "",
+    "correct_text_reading": "のりかえて",
+    "correct_text_ruby": "<ruby>乗り換<rt>のりか</rt></ruby>えて"
+  },
+  {
+    "id": 392,
+    "source": "JLPT N4 実戦オリジナル問題",
+    "category": "文脈規定",
+    "target_word": "",
+    "question": "明日の授業で、近くのパン工場を（　　　）する予定です。",
+    "question_ruby": "<ruby>明日<rt>あした</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>で、<ruby>近<rt>ちか</rt></ruby>くのパン<ruby>工場<rt>こうじょう</rt></ruby>を（　　　）する<ruby>予定<rt>よてい</rt></ruby>です。",
+    "choices": [
+      "翻訳",
+      "出席",
+      "退院",
+      "見学"
+    ],
+    "choices_ruby": [
+      "<ruby>翻訳<rt>ほんやく</rt></ruby>",
+      "<ruby>出席<rt>しゅっせき</rt></ruby>",
+      "<ruby>退院<rt>たいいん</rt></ruby>",
+      "<ruby>見学<rt>けんがく</rt></ruby>"
+    ],
+    "answer": 3,
+    "correct_text": "見学",
+    "meaning_en": "field trip; inspection; study visit",
+    "explanation": "勉強のために工場や施設などを見て回ることを「見学」と言います。「翻訳」は別の言語に訳すこと、「出席」は会議などに出ること、「退院」は病院を出ることで文脈に合いません。",
+    "target_word_reading": "",
+    "correct_text_reading": "けんがく",
+    "correct_text_ruby": "<ruby>見学<rt>けんがく</rt></ruby>"
+  },
+  {
+    "id": 393,
+    "source": "JLPT N4 実戦オリジナル問題",
+    "category": "文脈規定",
+    "target_word": "",
+    "question": "この植物園では、世界のあちこちから集めた（　　　）花を見ることができます。",
+    "question_ruby": "この<ruby>植物<rt>しょくぶつ</rt></ruby><ruby>園<rt>えん</rt></ruby>では、<ruby>世界<rt>せかい</rt></ruby>のあちこちから<ruby>集<rt>あつ</rt></ruby>めた（　　　）<ruby>花<rt>はな</rt></ruby>を<ruby>見<rt>み</rt></ruby>ることができます。",
+    "choices": [
+      "珍しい",
+      "苦い",
+      "浅い",
+      "眠い"
+    ],
+    "choices_ruby": [
+      "<ruby>珍<rt>めずら</rt></ruby>しい",
+      "<ruby>苦<rt>にが</rt></ruby>い",
+      "<ruby>浅<rt>あさ</rt></ruby>い",
+      "<ruby>眠<rt>ねむ</rt></ruby>い"
+    ],
+    "answer": 0,
+    "correct_text": "珍しい",
+    "meaning_en": "rare; unusual",
+    "explanation": "めったに見られないことを「珍しい」と言います。世界から集めた花の説明にぴったりです。「苦い」は味、「浅い」は水などの深さ、「眠い」は眠気を表すので花には使いません。",
+    "target_word_reading": "",
+    "correct_text_reading": "めずらしい",
+    "correct_text_ruby": "<ruby>珍<rt>めずら</rt></ruby>しい"
+  },
+  {
+    "id": 394,
+    "source": "JLPT N4 実戦オリジナル問題",
+    "category": "文脈規定",
+    "target_word": "",
+    "question": "大切な発表の前日なので、今夜は（　　　）準備をしておきたいです。",
+    "question_ruby": "<ruby>大切<rt>たいせつ</rt></ruby>な<ruby>発表<rt>はっぴょう</rt></ruby>の<ruby>前日<rt>ぜんじつ</rt></ruby>なので、<ruby>今夜<rt>こんや</rt></ruby>は（　　　）<ruby>準備<rt>じゅんび</rt></ruby>をしておきたいです。",
+    "choices": [
+      "ちっとも",
+      "めったに",
+      "しっかり",
+      "びっくり"
+    ],
+    "choices_ruby": [
+      "ちっとも",
+      "めったに",
+      "しっかり",
+      "びっくり"
+    ],
+    "answer": 2,
+    "correct_text": "しっかり",
+    "meaning_en": "firmly; properly; thoroughly",
+    "explanation": "「しっかり」は十分に、きちんと行う様子を表し、「しっかり準備をする」と自然につながります。「ちっとも」「めったに」は否定文で使い、「びっくり」は驚く様子なので合いません。",
+    "target_word_reading": "",
+    "correct_text_reading": "しっかり",
+    "correct_text_ruby": "しっかり"
+  },
+  {
+    "id": 395,
+    "source": "JLPT N4 実戦オリジナル問題",
+    "category": "文脈規定",
+    "target_word": "",
+    "question": "大学を卒業した（　　　）に、友達みんなで写真を撮りました。",
+    "question_ruby": "<ruby>大学<rt>だいがく</rt></ruby>を<ruby>卒業<rt>そつぎょう</rt></ruby>した（　　　）に、<ruby>友達<rt>ともだち</rt></ruby>みんなで<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>撮<rt>と</rt></ruby>りました。",
+    "choices": [
+      "原因",
+      "記念",
+      "理由",
+      "故障"
+    ],
+    "choices_ruby": [
+      "<ruby>原因<rt>げんいん</rt></ruby>",
+      "<ruby>記念<rt>きねん</rt></ruby>",
+      "<ruby>理由<rt>りゆう</rt></ruby>",
+      "<ruby>故障<rt>こしょう</rt></ruby>"
+    ],
+    "answer": 1,
+    "correct_text": "記念",
+    "meaning_en": "commemoration; memory; souvenir",
+    "explanation": "大切な出来事を忘れないように残すことを「記念」と言い、「〜た記念に」の形でよく使います。「原因」「理由」はわけを表し、「故障」は機械が壊れることなので文脈に合いません。",
+    "target_word_reading": "",
+    "correct_text_reading": "きねん",
+    "correct_text_ruby": "<ruby>記念<rt>きねん</rt></ruby>"
+  },
+  {
+    "id": 396,
+    "source": "JLPT N4 実戦オリジナル問題",
+    "category": "類義語",
+    "target_word": "ほとんど",
+    "question": "今日のコンサートの席は、もうほとんど埋まりました。",
+    "question_ruby": "<ruby>今日<rt>きょう</rt></ruby>のコンサートの<ruby>席<rt>せき</rt></ruby>は、もう<u>ほとんど</u><ruby>埋<rt>う</rt></ruby>まりました。",
+    "choices": [
+      "だいたい全部",
+      "半分だけ",
+      "少しだけ",
+      "一度だけ"
+    ],
+    "choices_ruby": [
+      "だいたい<ruby>全部<rt>ぜんぶ</rt></ruby>",
+      "<ruby>半分<rt>はんぶん</rt></ruby>だけ",
+      "<ruby>少<rt>すこ</rt></ruby>しだけ",
+      "<ruby>一<rt>いち</rt></ruby><ruby>度<rt>ど</rt></ruby>だけ"
+    ],
+    "answer": 0,
+    "correct_text": "だいたい全部",
+    "meaning_en": "almost all; nearly",
+    "explanation": "肯定文での「ほとんど」は「だいたい全部」と同じ意味で、ほぼ100パーセントに近い様子を表します。「半分だけ」「少しだけ」は量が少なく、「一度だけ」は回数の表現なので違います。",
+    "target_word_reading": "ほとんど",
+    "correct_text_reading": "だいたいぜんぶ",
+    "correct_text_ruby": "だいたい<ruby>全部<rt>ぜんぶ</rt></ruby>"
+  },
+  {
+    "id": 397,
+    "source": "JLPT N4 実戦オリジナル問題",
+    "category": "類義語",
+    "target_word": "必ず",
+    "question": "毎日練習すれば、必ず上手になりますよ。",
+    "question_ruby": "<ruby>毎日<rt>まいにち</rt></ruby><ruby>練習<rt>れんしゅう</rt></ruby>すれば、<u>必ず</u><ruby>上手<rt>じょうず</rt></ruby>になりますよ。",
+    "choices": [
+      "たぶん",
+      "たまに",
+      "きっと",
+      "やっと"
+    ],
+    "choices_ruby": [
+      "たぶん",
+      "たまに",
+      "きっと",
+      "やっと"
+    ],
+    "answer": 2,
+    "correct_text": "きっと",
+    "meaning_en": "surely; certainly; without fail",
+    "explanation": "強い確信を持って「間違いなくそうなる」と伝える「必ず」は、「きっと」と言い換えられます。「たぶん」は不確かさがあり、「たまに」は頻度、「やっと」は長い努力の末なので違います。",
+    "target_word_reading": "かならず",
+    "correct_text_reading": "きっと",
+    "correct_text_ruby": "きっと"
+  },
+  {
+    "id": 398,
+    "source": "JLPT N4 実戦オリジナル問題",
+    "category": "類義語",
+    "target_word": "近所",
+    "question": "近所に新しいパン屋さんができました。",
+    "question_ruby": "<u>近所</u>に<ruby>新<rt>あたら</rt></ruby>しいパン<ruby>屋<rt>や</rt></ruby>さんができました。",
+    "choices": [
+      "遠い町",
+      "駅の中",
+      "川の向こう",
+      "家の近く"
+    ],
+    "choices_ruby": [
+      "<ruby>遠<rt>とお</rt></ruby>い<ruby>町<rt>まち</rt></ruby>",
+      "<ruby>駅<rt>えき</rt></ruby>の<ruby>中<rt>なか</rt></ruby>",
+      "<ruby>川<rt>かわ</rt></ruby>の<ruby>向<rt>む</rt></ruby>こう",
+      "<ruby>家<rt>いえ</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>く"
+    ],
+    "answer": 3,
+    "correct_text": "家の近く",
+    "meaning_en": "neighborhood; nearby area",
+    "explanation": "「近所」は自分の住んでいる「家の近く」のあたりを指す言葉です。「遠い町」は反対に離れた場所で、「駅の中」や「川の向こう」は特定の場所を指すため意味が異なります。",
+    "target_word_reading": "きんじょ",
+    "correct_text_reading": "いえのちかく",
+    "correct_text_ruby": "<ruby>家<rt>いえ</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>く"
+  },
+  {
+    "id": 399,
+    "source": "JLPT N4 実戦オリジナル問題",
+    "category": "類義語",
+    "target_word": "謝りました",
+    "question": "約束の時間に遅れたので、佐藤さんに謝りました。",
+    "question_ruby": "<ruby>約束<rt>やくそく</rt></ruby>の<ruby>時間<rt>じかん</rt></ruby>に<ruby>遅<rt>おく</rt></ruby>れたので、<ruby>佐藤<rt>さとう</rt></ruby>さんに<u>謝りました</u>。",
+    "choices": [
+      "ありがとうと言いました",
+      "ごめんなさいと言いました",
+      "さようならと言いました",
+      "おめでとうと言いました"
+    ],
+    "choices_ruby": [
+      "ありがとうと<ruby>言<rt>い</rt></ruby>いました",
+      "ごめんなさいと<ruby>言<rt>い</rt></ruby>いました",
+      "さようならと<ruby>言<rt>い</rt></ruby>いました",
+      "おめでとうと<ruby>言<rt>い</rt></ruby>いました"
+    ],
+    "answer": 1,
+    "correct_text": "ごめんなさいと言いました",
+    "meaning_en": "apologized",
+    "explanation": "「謝る」は自分の失敗や遅刻などをわびて「ごめんなさいと言う」という意味です。「ありがとう」は感謝、「さようなら」は別れ、「おめでとう」は祝いの言葉なので合いません。",
+    "target_word_reading": "あやまりました",
+    "correct_text_reading": "ごめんなさいといいました",
+    "correct_text_ruby": "ごめんなさいと<ruby>言<rt>い</rt></ruby>いました"
+  },
+  {
+    "id": 400,
+    "source": "JLPT N4 実戦オリジナル問題",
+    "category": "類義語",
+    "target_word": "すっかり",
+    "question": "長い間使っていなかったので、パスワードをすっかり忘れました。",
+    "question_ruby": "<ruby>長<rt>なが</rt></ruby>い<ruby>間<rt>ま</rt></ruby><ruby>使<rt>つか</rt></ruby>っていなかったので、パスワードを<u>すっかり</u><ruby>忘<rt>わす</rt></ruby>れました。",
+    "choices": [
+      "全部",
+      "少し",
+      "急に",
+      "たまに"
+    ],
+    "choices_ruby": [
+      "<ruby>全部<rt>ぜんぶ</rt></ruby>",
+      "<ruby>少<rt>すこ</rt></ruby>し",
+      "<ruby>急<rt>きゅう</rt></ruby>に",
+      "たまに"
+    ],
+    "answer": 0,
+    "correct_text": "全部",
+    "meaning_en": "completely; entirely",
+    "explanation": "「すっかり忘れる」は残らず「全部」忘れるという意味です。「少し」は一部の意味で反対に近く、「急に」は突然の変化、「たまに」はときどき起こることを表すので意味が異なります。",
+    "target_word_reading": "すっかり",
+    "correct_text_reading": "ぜんぶ",
+    "correct_text_ruby": "<ruby>全部<rt>ぜんぶ</rt></ruby>"
+  },
+  {
+    "id": 401,
+    "source": "JLPT N4 実戦オリジナル問題",
+    "category": "類義語",
+    "target_word": "しばらく",
+    "question": "雨がやむまで、しばらくここで待ちましょう。",
+    "question_ruby": "<ruby>雨<rt>あめ</rt></ruby>がやむまで、<u>しばらく</u>ここで<ruby>待<rt>ま</rt></ruby>ちましょう。",
+    "choices": [
+      "さっき",
+      "いつも",
+      "もうすぐ",
+      "少しの間"
+    ],
+    "choices_ruby": [
+      "さっき",
+      "いつも",
+      "もうすぐ",
+      "<ruby>少<rt>すこ</rt></ruby>しの<ruby>間<rt>ま</rt></ruby>"
+    ],
+    "answer": 3,
+    "correct_text": "少しの間",
+    "meaning_en": "for a while; for a short time",
+    "explanation": "「しばらく」はある程度の短い時間、つまり「少しの間」という意味です。「さっき」は少し前の過去、「いつも」は毎回、「もうすぐ」は間もなく始まる未来を表すので合いません。",
+    "target_word_reading": "しばらく",
+    "correct_text_reading": "すこしのあいだ",
+    "correct_text_ruby": "<ruby>少<rt>すこ</rt></ruby>しの<ruby>間<rt>ま</rt></ruby>"
+  },
+  {
+    "id": 402,
+    "source": "JLPT N4 実戦オリジナル問題",
+    "category": "類義語",
+    "target_word": "だんだん",
+    "question": "十月になって、朝と夜がだんだん涼しくなってきました。",
+    "question_ruby": "<ruby>十月<rt>じゅうがつ</rt></ruby>になって、<ruby>朝<rt>あさ</rt></ruby>と<ruby>夜<rt>よる</rt></ruby>が<u>だんだん</u><ruby>涼<rt>すず</rt></ruby>しくなってきました。",
+    "choices": [
+      "急に",
+      "すぐに",
+      "少しずつ",
+      "とても"
+    ],
+    "choices_ruby": [
+      "<ruby>急<rt>きゅう</rt></ruby>に",
+      "すぐに",
+      "<ruby>少<rt>すこ</rt></ruby>しずつ",
+      "とても"
+    ],
+    "answer": 2,
+    "correct_text": "少しずつ",
+    "meaning_en": "gradually; little by little",
+    "explanation": "「だんだん」は時間をかけてゆっくり変化する様子を表し、「少しずつ」と言い換えられます。「急に」「すぐに」は速い変化で反対の意味に近く、「とても」は程度を表すので違います。",
+    "target_word_reading": "だんだん",
+    "correct_text_reading": "すこしずつ",
+    "correct_text_ruby": "<ruby>少<rt>すこ</rt></ruby>しずつ"
+  },
+  {
+    "id": 403,
+    "source": "JLPT N4 実戦オリジナル問題",
+    "category": "類義語",
+    "target_word": "出席します",
+    "question": "来月の同窓会に、高橋さんも出席します。",
+    "question_ruby": "<ruby>来月<rt>らいげつ</rt></ruby>の<ruby>同窓会<rt>どうそうかい</rt></ruby>に、<ruby>高橋<rt>たかはし</rt></ruby>さんも<u>出席します</u>。",
+    "choices": [
+      "休みます",
+      "出ます",
+      "帰ります",
+      "遅れます"
+    ],
+    "choices_ruby": [
+      "<ruby>休<rt>やす</rt></ruby>みます",
+      "<ruby>出<rt>で</rt></ruby>ます",
+      "<ruby>帰<rt>かえ</rt></ruby>ります",
+      "<ruby>遅<rt>おく</rt></ruby>れます"
+    ],
+    "answer": 1,
+    "correct_text": "出ます",
+    "meaning_en": "attend; be present at",
+    "explanation": "会や授業などに参加することを「出席する」と言い、「出る」と言い換えられます。「休む」は欠席すること、「帰る」は戻ること、「遅れる」は時間に間に合わないことなので違います。",
+    "target_word_reading": "しゅっせきします",
+    "correct_text_reading": "でます",
+    "correct_text_ruby": "<ruby>出<rt>で</rt></ruby>ます"
+  },
+  {
+    "id": 404,
+    "source": "JLPT N4 実戦オリジナル問題",
+    "category": "類義語",
+    "target_word": "故障しました",
+    "question": "今朝、家の洗濯機が故障しました。",
+    "question_ruby": "<ruby>今朝<rt>けさ</rt></ruby>、<ruby>家<rt>いえ</rt></ruby>の<ruby>洗濯<rt>せんたく</rt></ruby><ruby>機<rt>き</rt></ruby>が<u>故障しました</u>。",
+    "choices": [
+      "壊れました",
+      "直りました",
+      "届きました",
+      "動きました"
+    ],
+    "choices_ruby": [
+      "<ruby>壊<rt>こわ</rt></ruby>れました",
+      "<ruby>直<rt>なお</rt></ruby>りました",
+      "<ruby>届<rt>とど</rt></ruby>きました",
+      "<ruby>動<rt>うご</rt></ruby>きました"
+    ],
+    "answer": 0,
+    "correct_text": "壊れました",
+    "meaning_en": "broke down; went out of order",
+    "explanation": "機械などに不具合が起きて使えなくなることを「故障する」と言い、「壊れる」と同じ意味です。「直る」は元に戻ること、「届く」は到着すること、「動く」は作動することなので違います。",
+    "target_word_reading": "こしょうしました",
+    "correct_text_reading": "こわれました",
+    "correct_text_ruby": "<ruby>壊<rt>こわ</rt></ruby>れました"
+  },
+  {
+    "id": 405,
+    "source": "JLPT N4 実戦オリジナル問題",
+    "category": "類義語",
+    "target_word": "寝坊しました",
+    "question": "目覚まし時計が鳴らなくて、今朝は寝坊しました。",
+    "question_ruby": "<ruby>目覚<rt>めざ</rt></ruby>まし<ruby>時計<rt>とけい</rt></ruby>が<ruby>鳴<rt>な</rt></ruby>らなくて、<ruby>今朝<rt>けさ</rt></ruby>は<u>寝坊しました</u>。",
+    "choices": [
+      "早く起きました",
+      "夜おそく寝ました",
+      "よく眠れませんでした",
+      "起きるのが遅くなりました"
+    ],
+    "choices_ruby": [
+      "<ruby>早<rt>はや</rt></ruby>く<ruby>起<rt>お</rt></ruby>きました",
+      "<ruby>夜<rt>よる</rt></ruby>おそく<ruby>寝<rt>ね</rt></ruby>ました",
+      "よく<ruby>眠<rt>ねむ</rt></ruby>れませんでした",
+      "<ruby>起<rt>お</rt></ruby>きるのが<ruby>遅<rt>おそ</rt></ruby>くなりました"
+    ],
+    "answer": 3,
+    "correct_text": "起きるのが遅くなりました",
+    "meaning_en": "overslept",
+    "explanation": "「寝坊する」は予定の時間より寝過ごして「起きるのが遅くなる」という意味です。「夜おそく寝る」や「よく眠れない」とは異なり、「早く起きる」は反対の意味になります。",
+    "target_word_reading": "ねぼうしました",
+    "correct_text_reading": "おきるのがおそくなりました",
+    "correct_text_ruby": "<ruby>起<rt>お</rt></ruby>きるのが<ruby>遅<rt>おそ</rt></ruby>くなりました"
+  },
+  {
+    "id": 406,
+    "source": "JLPT N4 実戦オリジナル問題",
+    "category": "語彙用法",
+    "target_word": "片付ける",
+    "question": "【片付ける】の 使い方として いちばん よいものを 1つ 選んでください。",
+    "question_ruby": "【片付ける】の <ruby>使い方<rt>つかいかた</rt></ruby>として いちばん よいものを 1つ <ruby>選<rt>えら</rt></ruby>んでください。",
+    "choices": [
+      "明日の朝は早いので、今夜は十時に電気を片付けて寝ます。",
+      "雨でぬれた靴をドライヤーで片付けました。",
+      "お客さんが来る前に、部屋の本やおもちゃをきれいに片付けました。",
+      "ノートの字を間違えたので、消しゴムで片付けました。"
+    ],
+    "choices_ruby": [
+      "<ruby>明日<rt>あした</rt></ruby>の<ruby>朝<rt>あさ</rt></ruby>は<ruby>早<rt>はや</rt></ruby>いので、<ruby>今夜<rt>こんや</rt></ruby>は<ruby>十<rt>じゅう</rt></ruby><ruby>時<rt>じ</rt></ruby>に<ruby>電気<rt>でんき</rt></ruby>を<ruby>片付<rt>かたづ</rt></ruby>けて<ruby>寝<rt>ね</rt></ruby>ます。",
+      "<ruby>雨<rt>あめ</rt></ruby>でぬれた<ruby>靴<rt>くつ</rt></ruby>をドライヤーで<ruby>片付<rt>かたづ</rt></ruby>けました。",
+      "お<ruby>客<rt>きゃく</rt></ruby>さんが<ruby>来<rt>く</rt></ruby>る<ruby>前<rt>まえ</rt></ruby>に、<ruby>部屋<rt>へや</rt></ruby>の<ruby>本<rt>ほん</rt></ruby>やおもちゃをきれいに<ruby>片付<rt>かたづ</rt></ruby>けました。",
+      "ノートの<ruby>字<rt>じ</rt></ruby>を<ruby>間違<rt>まちが</rt></ruby>えたので、<ruby>消<rt>け</rt></ruby>しゴムで<ruby>片付<rt>かたづ</rt></ruby>けました。"
+    ],
+    "answer": 2,
+    "correct_text": "お客さんが来る前に、部屋の本やおもちゃをきれいに片付けました。",
+    "meaning_en": "to tidy up; to put away",
+    "explanation": "「片付ける」は散らかった物を元の場所に戻して整理するときに使います。電気や字には「消す」、ぬれた靴には「乾かす」を使うため、ほかの三つの文は不自然です。",
+    "target_word_reading": "かたづける",
+    "correct_text_reading": "かたづける",
+    "correct_text_ruby": "お<ruby>客<rt>きゃく</rt></ruby>さんが<ruby>来<rt>く</rt></ruby>る<ruby>前<rt>まえ</rt></ruby>に、<ruby>部屋<rt>へや</rt></ruby>の<ruby>本<rt>ほん</rt></ruby>やおもちゃをきれいに<ruby>片付<rt>かたづ</rt></ruby>けました。"
+  },
+  {
+    "id": 407,
+    "source": "JLPT N4 実戦オリジナル問題",
+    "category": "語彙用法",
+    "target_word": "間に合う",
+    "question": "【間に合う】の 使い方として いちばん よいものを 1つ 選んでください。",
+    "question_ruby": "【間に合う】の <ruby>使い方<rt>つかいかた</rt></ruby>として いちばん よいものを 1つ <ruby>選<rt>えら</rt></ruby>んでください。",
+    "choices": [
+      "家を出るのが少し遅れましたが、走ったので電車に間に合いました。",
+      "ななほさんは赤いセーターがとてもよく間に合いますね。",
+      "この靴はサイズが大きすぎて、私の足に間に合いません。",
+      "昨日、駅の前で高校のときの友達に久しぶりに間に合いました。"
+    ],
+    "choices_ruby": [
+      "<ruby>家<rt>いえ</rt></ruby>を<ruby>出<rt>で</rt></ruby>るのが<ruby>少<rt>すこ</rt></ruby>し<ruby>遅<rt>おく</rt></ruby>れましたが、<ruby>走<rt>はし</rt></ruby>ったので<ruby>電車<rt>でんしゃ</rt></ruby>に<ruby>間に合<rt>まにあ</rt></ruby>いました。",
+      "ななほさんは<ruby>赤<rt>あか</rt></ruby>いセーターがとてもよく<ruby>間に合<rt>まにあ</rt></ruby>いますね。",
+      "この<ruby>靴<rt>くつ</rt></ruby>はサイズが<ruby>大<rt>おお</rt></ruby>きすぎて、<ruby>私<rt>わたし</rt></ruby>の<ruby>足<rt>あし</rt></ruby>に<ruby>間に合<rt>まにあ</rt></ruby>いません。",
+      "<ruby>昨日<rt>きのう</rt></ruby>、<ruby>駅<rt>えき</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>で<ruby>高校<rt>こうこう</rt></ruby>のときの<ruby>友達<rt>ともだち</rt></ruby>に<ruby>久<rt>ひさ</rt></ruby>しぶりに<ruby>間に合<rt>まにあ</rt></ruby>いました。"
+    ],
+    "answer": 0,
+    "correct_text": "家を出るのが少し遅れましたが、走ったので電車に間に合いました。",
+    "meaning_en": "to be in time for",
+    "explanation": "「間に合う」は決まった時刻や期限に遅れずに着く・終わるという意味です。服には「似合う」、靴のサイズには「合う」、友達には「会う」を使うため、ほかの文は誤りです。",
+    "target_word_reading": "まにあう",
+    "correct_text_reading": "まにあう",
+    "correct_text_ruby": "<ruby>家<rt>いえ</rt></ruby>を<ruby>出<rt>で</rt></ruby>るのが<ruby>少<rt>すこ</rt></ruby>し<ruby>遅<rt>おく</rt></ruby>れましたが、<ruby>走<rt>はし</rt></ruby>ったので<ruby>電車<rt>でんしゃ</rt></ruby>に<ruby>間に合<rt>まにあ</rt></ruby>いました。"
+  },
+  {
+    "id": 408,
+    "source": "JLPT N4 実戦オリジナル問題",
+    "category": "語彙用法",
+    "target_word": "預ける",
+    "question": "【預ける】の 使い方として いちばん よいものを 1つ 選んでください。",
+    "question_ruby": "【預ける】の <ruby>使い方<rt>つかいかた</rt></ruby>として いちばん よいものを 1つ <ruby>選<rt>えら</rt></ruby>んでください。",
+    "choices": [
+      "図書館で面白い小説を三冊預けて、家で読みました。",
+      "旅行の間、飼っている犬をペットホテルに預けました。",
+      "うっかり電車の中に傘を預けて帰ってしまいました。",
+      "母の誕生日に、きれいな花束を買って預けました。"
+    ],
+    "choices_ruby": [
+      "<ruby>図書館<rt>としょかん</rt></ruby>で<ruby>面白<rt>おもしろ</rt></ruby>い<ruby>小説<rt>しょうせつ</rt></ruby>を<ruby>三<rt>さん</rt></ruby><ruby>冊<rt>さつ</rt></ruby><ruby>預<rt>あづ</rt></ruby>けて、<ruby>家<rt>いえ</rt></ruby>で<ruby>読<rt>よ</rt></ruby>みました。",
+      "<ruby>旅行<rt>りょこう</rt></ruby>の<ruby>間<rt>ま</rt></ruby>、<ruby>飼<rt>か</rt></ruby>っている<ruby>犬<rt>いぬ</rt></ruby>をペットホテルに<ruby>預<rt>あづ</rt></ruby>けました。",
+      "うっかり<ruby>電車<rt>でんしゃ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>に<ruby>傘<rt>かさ</rt></ruby>を<ruby>預<rt>あづ</rt></ruby>けて<ruby>帰<rt>かえ</rt></ruby>ってしまいました。",
+      "<ruby>母<rt>はは</rt></ruby>の<ruby>誕生<rt>たんじょう</rt></ruby><ruby>日<rt>び</rt></ruby>に、きれいな<ruby>花束<rt>はなたば</rt></ruby>を<ruby>買<rt>か</rt></ruby>って<ruby>預<rt>あづ</rt></ruby>けました。"
+    ],
+    "answer": 1,
+    "correct_text": "旅行の間、飼っている犬をペットホテルに預けました。",
+    "meaning_en": "to leave in someone's care; to deposit",
+    "explanation": "「預ける」は荷物やペットなどを一時的に人や施設に任せて保管してもらうことです。図書館の本は「借りる」、傘は「忘れる」、花束は「贈る・あげる」が正しく、ほかは誤りです。",
+    "target_word_reading": "あずける",
+    "correct_text_reading": "あずける",
+    "correct_text_ruby": "<ruby>旅行<rt>りょこう</rt></ruby>の<ruby>間<rt>ま</rt></ruby>、<ruby>飼<rt>か</rt></ruby>っている<ruby>犬<rt>いぬ</rt></ruby>をペットホテルに<ruby>預<rt>あづ</rt></ruby>けました。"
+  },
+  {
+    "id": 409,
+    "source": "JLPT N4 実戦オリジナル問題",
+    "category": "語彙用法",
+    "target_word": "連絡",
+    "question": "【連絡】の 使い方として いちばん よいものを 1つ 選んでください。",
+    "question_ruby": "【連絡】の <ruby>使い方<rt>つかいかた</rt></ruby>として いちばん よいものを 1つ <ruby>選<rt>えら</rt></ruby>んでください。",
+    "choices": [
+      "来週のピアノの発表会に向けて、毎日一時間連絡しています。",
+      "二つのひもを固く連絡して、荷物を運びやすくしました。",
+      "レストランの店員さんに、おすすめの料理を連絡しました。",
+      "道が込んでいて遅れそうなので、先生に電話で連絡しました。"
+    ],
+    "choices_ruby": [
+      "<ruby>来週<rt>らいしゅう</rt></ruby>のピアノの<ruby>発表<rt>はっぴょう</rt></ruby><ruby>会<rt>かい</rt></ruby>に<ruby>向<rt>む</rt></ruby>けて、<ruby>毎日<rt>まいにち</rt></ruby><ruby>一<rt>いち</rt></ruby><ruby>時間<rt>じかん</rt></ruby><ruby>連絡<rt>れんらく</rt></ruby>しています。",
+      "<ruby>二<rt>ふた</rt></ruby>つのひもを<ruby>固<rt>かた</rt></ruby>く<ruby>連絡<rt>れんらく</rt></ruby>して、<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>運<rt>はこ</rt></ruby>びやすくしました。",
+      "レストランの<ruby>店員<rt>てんいん</rt></ruby>さんに、おすすめの<ruby>料理<rt>りょうり</rt></ruby>を<ruby>連絡<rt>れんらく</rt></ruby>しました。",
+      "<ruby>道<rt>みち</rt></ruby>が<ruby>込<rt>こ</rt></ruby>んでいて<ruby>遅<rt>おく</rt></ruby>れそうなので、<ruby>先生<rt>せんせい</rt></ruby>に<ruby>電話<rt>でんわ</rt></ruby>で<ruby>連絡<rt>れんらく</rt></ruby>しました。"
+    ],
+    "answer": 3,
+    "correct_text": "道が込んでいて遅れそうなので、先生に電話で連絡しました。",
+    "meaning_en": "contact; getting in touch",
+    "explanation": "「連絡」は電話やメールなどで相手に用件を知らせることです。ピアノは「練習」、ひもは「結ぶ」、おすすめの料理は「聞く・注文する」が適切なので、ほかの文は不自然です。",
+    "target_word_reading": "れんらく",
+    "correct_text_reading": "れんらく",
+    "correct_text_ruby": "<ruby>道<rt>みち</rt></ruby>が<ruby>込<rt>こ</rt></ruby>んでいて<ruby>遅<rt>おく</rt></ruby>れそうなので、<ruby>先生<rt>せんせい</rt></ruby>に<ruby>電話<rt>でんわ</rt></ruby>で<ruby>連絡<rt>れんらく</rt></ruby>しました。"
+  },
+  {
+    "id": 410,
+    "source": "JLPT N4 実戦オリジナル問題",
+    "category": "語彙用法",
+    "target_word": "予定",
+    "question": "【予定】の 使い方として いちばん よいものを 1つ 選んでください。",
+    "question_ruby": "【予定】の <ruby>使い方<rt>つかいかた</rt></ruby>として いちばん よいものを 1つ <ruby>選<rt>えら</rt></ruby>んでください。",
+    "choices": [
+      "人気のレストランなので、一週間前に席を予定しました。",
+      "朝のニュースで、明日の天気予定を確認しました。",
+      "来月の連休は、家族みんなで温泉へ行く予定です。",
+      "明日の授業で習う漢字を、今夜のうちに予定しておきます。"
+    ],
+    "choices_ruby": [
+      "<ruby>人気<rt>にんき</rt></ruby>のレストランなので、<ruby>一<rt>いち</rt></ruby><ruby>週間<rt>しゅうかん</rt></ruby><ruby>前<rt>まえ</rt></ruby>に<ruby>席<rt>せき</rt></ruby>を<ruby>予定<rt>よてい</rt></ruby>しました。",
+      "<ruby>朝<rt>あさ</rt></ruby>のニュースで、<ruby>明日<rt>あした</rt></ruby>の<ruby>天気<rt>てんき</rt></ruby><ruby>予定<rt>よてい</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>しました。",
+      "<ruby>来月<rt>らいげつ</rt></ruby>の<ruby>連休<rt>れんきゅう</rt></ruby>は、<ruby>家族<rt>かぞく</rt></ruby>みんなで<ruby>温泉<rt>おんせん</rt></ruby>へ<ruby>行<rt>い</rt></ruby>く<ruby>予定<rt>よてい</rt></ruby>です。",
+      "<ruby>明日<rt>あした</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>で<ruby>習<rt>なら</rt></ruby>う<ruby>漢字<rt>かんじ</rt></ruby>を、<ruby>今夜<rt>こんや</rt></ruby>のうちに<ruby>予定<rt>よてい</rt></ruby>しておきます。"
+    ],
+    "answer": 2,
+    "correct_text": "来月の連休は、家族みんなで温泉へ行く予定です。",
+    "meaning_en": "plan; schedule",
+    "explanation": "「予定」はこれから行うことをあらかじめ決めておく計画のことです。レストランの席は「予約」、天気は「予報」、授業前の勉強は「予習」が正しく、ほかは使い分けの誤りです。",
+    "target_word_reading": "よてい",
+    "correct_text_reading": "よてい",
+    "correct_text_ruby": "<ruby>来月<rt>らいげつ</rt></ruby>の<ruby>連休<rt>れんきゅう</rt></ruby>は、<ruby>家族<rt>かぞく</rt></ruby>みんなで<ruby>温泉<rt>おんせん</rt></ruby>へ<ruby>行<rt>い</rt></ruby>く<ruby>予定<rt>よてい</rt></ruby>です。"
+  },
+  {
+    "id": 411,
+    "source": "JLPT N4 実戦オリジナル問題",
+    "category": "語彙用法",
+    "target_word": "安全",
+    "question": "【安全】の 使い方として いちばん よいものを 1つ 選んでください。",
+    "question_ruby": "【安全】の <ruby>使い方<rt>つかいかた</rt></ruby>として いちばん よいものを 1つ <ruby>選<rt>えら</rt></ruby>んでください。",
+    "choices": [
+      "この道は歩道が広くて明るいので、夜でも安全です。",
+      "なくしたと思っていた定期券がかばんから見つかって、本当に安全しました。",
+      "この算数の問題はとても安全なので、小学生でも解けます。",
+      "テストに出る単語を、今夜じゅうに安全に暗記するつもりです。"
+    ],
+    "choices_ruby": [
+      "この<ruby>道<rt>みち</rt></ruby>は<ruby>歩道<rt>ほどう</rt></ruby>が<ruby>広<rt>ひろ</rt></ruby>くて<ruby>明<rt>あか</rt></ruby>るいので、<ruby>夜<rt>よる</rt></ruby>でも<ruby>安全<rt>あんぜん</rt></ruby>です。",
+      "なくしたと<ruby>思<rt>おも</rt></ruby>っていた<ruby>定期<rt>ていき</rt></ruby><ruby>券<rt>けん</rt></ruby>がかばんから<ruby>見<rt>み</rt></ruby>つかって、<ruby>本当<rt>ほんとう</rt></ruby>に<ruby>安全<rt>あんぜん</rt></ruby>しました。",
+      "この<ruby>算数<rt>さんすう</rt></ruby>の<ruby>問題<rt>もんだい</rt></ruby>はとても<ruby>安全<rt>あんぜん</rt></ruby>なので、<ruby>小学生<rt>しょうがくせい</rt></ruby>でも<ruby>解<rt>と</rt></ruby>けます。",
+      "テストに<ruby>出<rt>で</rt></ruby>る<ruby>単語<rt>たんご</rt></ruby>を、<ruby>今夜<rt>こんや</rt></ruby>じゅうに<ruby>安全<rt>あんぜん</rt></ruby>に<ruby>暗記<rt>あんき</rt></ruby>するつもりです。"
+    ],
+    "answer": 0,
+    "correct_text": "この道は歩道が広くて明るいので、夜でも安全です。",
+    "meaning_en": "safe; safety",
+    "explanation": "「安全」は危険や事故の心配がない状態を表します。ほっとする気持ちは「安心」、やさしい問題は「簡単」、すべて残らずという意味は「完全に」を使うため、ほかは誤りです。",
+    "target_word_reading": "あんぜん",
+    "correct_text_reading": "あんぜん",
+    "correct_text_ruby": "この<ruby>道<rt>みち</rt></ruby>は<ruby>歩道<rt>ほどう</rt></ruby>が<ruby>広<rt>ひろ</rt></ruby>くて<ruby>明<rt>あか</rt></ruby>るいので、<ruby>夜<rt>よる</rt></ruby>でも<ruby>安全<rt>あんぜん</rt></ruby>です。"
+  },
+  {
+    "id": 412,
+    "source": "JLPT N4 実戦オリジナル問題",
+    "category": "語彙用法",
+    "target_word": "残念",
+    "question": "【残念】の 使い方として いちばん よいものを 1つ 選んでください。",
+    "question_ruby": "【残念】の <ruby>使い方<rt>つかいかた</rt></ruby>として いちばん よいものを 1つ <ruby>選<rt>えら</rt></ruby>んでください。",
+    "choices": [
+      "弟がまだ帰ってこないので、母はとても残念しています。",
+      "楽しみにしていた運動会が雨で中止になって、本当に残念です。",
+      "電車の中で大きな音を出すと、周りの人に残念です。",
+      "私は辛い料理が残念なので、いつも甘口を選びます。"
+    ],
+    "choices_ruby": [
+      "<ruby>弟<rt>おとうと</rt></ruby>がまだ<ruby>帰<rt>かえ</rt></ruby>ってこないので、<ruby>母<rt>はは</rt></ruby>はとても<ruby>残念<rt>ざんねん</rt></ruby>しています。",
+      "<ruby>楽<rt>たの</rt></ruby>しみにしていた<ruby>運動会<rt>うんどうかい</rt></ruby>が<ruby>雨<rt>あめ</rt></ruby>で<ruby>中止<rt>ちゅうし</rt></ruby>になって、<ruby>本当<rt>ほんとう</rt></ruby>に<ruby>残念<rt>ざんねん</rt></ruby>です。",
+      "<ruby>電車<rt>でんしゃ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で<ruby>大<rt>おお</rt></ruby>きな<ruby>音<rt>おと</rt></ruby>を<ruby>出<rt>だ</rt></ruby>すと、<ruby>周<rt>まわ</rt></ruby>りの<ruby>人<rt>ひと</rt></ruby>に<ruby>残念<rt>ざんねん</rt></ruby>です。",
+      "<ruby>私<rt>わたし</rt></ruby>は<ruby>辛<rt>つら</rt></ruby>い<ruby>料理<rt>りょうり</rt></ruby>が<ruby>残念<rt>ざんねん</rt></ruby>なので、いつも<ruby>甘口<rt>あまくち</rt></ruby>を<ruby>選<rt>えら</rt></ruby>びます。"
+    ],
+    "answer": 1,
+    "correct_text": "楽しみにしていた運動会が雨で中止になって、本当に残念です。",
+    "meaning_en": "regrettable; disappointing; a pity",
+    "explanation": "「残念」は期待していたことがかなわず、くやしい・がっかりした気持ちを表します。気にかかるのは「心配」、困らせるのは「迷惑」、食べられないのは「苦手」なのでほかは誤りです。",
+    "target_word_reading": "ざんねん",
+    "correct_text_reading": "ざんねん",
+    "correct_text_ruby": "<ruby>楽<rt>たの</rt></ruby>しみにしていた<ruby>運動会<rt>うんどうかい</rt></ruby>が<ruby>雨<rt>あめ</rt></ruby>で<ruby>中止<rt>ちゅうし</rt></ruby>になって、<ruby>本当<rt>ほんとう</rt></ruby>に<ruby>残念<rt>ざんねん</rt></ruby>です。"
+  },
+  {
+    "id": 413,
+    "source": "JLPT N4 実戦オリジナル問題",
+    "category": "語彙用法",
+    "target_word": "厳しい",
+    "question": "【厳しい】の 使い方として いちばん よいものを 1つ 選んでください。",
+    "question_ruby": "【厳しい】の <ruby>使い方<rt>つかいかた</rt></ruby>として いちばん よいものを 1つ <ruby>選<rt>えら</rt></ruby>んでください。",
+    "choices": [
+      "友達が遠くへ引っ越してしまって、とても厳しい気持ちです。",
+      "このお茶は少し濃いので、厳しい味がします。",
+      "動物園で、ふだんはめったに見られない厳しい鳥を見ました。",
+      "小林先生は宿題のチェックがとても厳しいですが、教え方は親切です。"
+    ],
+    "choices_ruby": [
+      "<ruby>友達<rt>ともだち</rt></ruby>が<ruby>遠<rt>とお</rt></ruby>くへ<ruby>引っ越<rt>ひっこ</rt></ruby>してしまって、とても<ruby>厳<rt>きび</rt></ruby>しい<ruby>気持<rt>きも</rt></ruby>ちです。",
+      "このお<ruby>茶<rt>ちゃ</rt></ruby>は<ruby>少<rt>すこ</rt></ruby>し<ruby>濃<rt>こ</rt></ruby>いので、<ruby>厳<rt>きび</rt></ruby>しい<ruby>味<rt>あじ</rt></ruby>がします。",
+      "<ruby>動物<rt>どうぶつ</rt></ruby><ruby>園<rt>えん</rt></ruby>で、ふだんはめったに<ruby>見<rt>み</rt></ruby>られない<ruby>厳<rt>きび</rt></ruby>しい<ruby>鳥<rt>とり</rt></ruby>を<ruby>見<rt>み</rt></ruby>ました。",
+      "<ruby>小林<rt>こばやし</rt></ruby><ruby>先生<rt>せんせい</rt></ruby>は<ruby>宿題<rt>しゅくだい</rt></ruby>のチェックがとても<ruby>厳<rt>きび</rt></ruby>しいですが、<ruby>教<rt>おし</rt></ruby>え<ruby>方<rt>かた</rt></ruby>は<ruby>親切<rt>しんせつ</rt></ruby>です。"
+    ],
+    "answer": 3,
+    "correct_text": "小林先生は宿題のチェックがとても厳しいですが、教え方は親切です。",
+    "meaning_en": "strict; severe; harsh",
+    "explanation": "「厳しい」は規則や指導などに甘さがないことを表します。一人のつらい気持ちは「寂しい」、濃いお茶の味は「苦い」、めったにない動物は「珍しい」が正しく、ほかは誤りです。",
+    "target_word_reading": "きびしい",
+    "correct_text_reading": "きびしい",
+    "correct_text_ruby": "<ruby>小林<rt>こばやし</rt></ruby><ruby>先生<rt>せんせい</rt></ruby>は<ruby>宿題<rt>しゅくだい</rt></ruby>のチェックがとても<ruby>厳<rt>きび</rt></ruby>しいですが、<ruby>教<rt>おし</rt></ruby>え<ruby>方<rt>かた</rt></ruby>は<ruby>親切<rt>しんせつ</rt></ruby>です。"
+  },
+  {
+    "id": 414,
+    "source": "JLPT N4 実戦オリジナル問題",
+    "category": "語彙用法",
+    "target_word": "細かい",
+    "question": "【細かい】の 使い方として いちばん よいものを 1つ 選んでください。",
+    "question_ruby": "【細かい】の <ruby>使い方<rt>つかいかた</rt></ruby>として いちばん よいものを 1つ <ruby>選<rt>えら</rt></ruby>んでください。",
+    "choices": [
+      "この部屋は少し細かいので、大きなテーブルは置けません。",
+      "この池は水が細かいので、底の石までよく見えます。",
+      "バスに乗るとき、一万円札しかなくて細かいお金が足りませんでした。",
+      "渡辺さんは背が高くて体が細かいですね。"
+    ],
+    "choices_ruby": [
+      "この<ruby>部屋<rt>へや</rt></ruby>は<ruby>少<rt>すこ</rt></ruby>し<ruby>細<rt>こま</rt></ruby>かいので、<ruby>大<rt>おお</rt></ruby>きなテーブルは<ruby>置<rt>お</rt></ruby>けません。",
+      "この<ruby>池<rt>いけ</rt></ruby>は<ruby>水<rt>みず</rt></ruby>が<ruby>細<rt>こま</rt></ruby>かいので、<ruby>底<rt>そこ</rt></ruby>の<ruby>石<rt>いし</rt></ruby>までよく<ruby>見<rt>み</rt></ruby>えます。",
+      "バスに<ruby>乗<rt>の</rt></ruby>るとき、<ruby>一<rt>いち</rt></ruby><ruby>万<rt>まん</rt></ruby><ruby>円<rt>えん</rt></ruby><ruby>札<rt>さつ</rt></ruby>しかなくて<ruby>細<rt>こま</rt></ruby>かいお<ruby>金<rt>かね</rt></ruby>が<ruby>足<rt>た</rt></ruby>りませんでした。",
+      "<ruby>渡辺<rt>わたなべ</rt></ruby>さんは<ruby>背<rt>せ</rt></ruby>が<ruby>高<rt>たか</rt></ruby>くて<ruby>体<rt>からだ</rt></ruby>が<ruby>細<rt>こま</rt></ruby>かいですね。"
+    ],
+    "answer": 2,
+    "correct_text": "バスに乗るとき、一万円札しかなくて細かいお金が足りませんでした。",
+    "meaning_en": "small (change); fine; detailed",
+    "explanation": "「細かい」は粒や単位が小さいことを表し、小銭を「細かいお金」と言います。部屋の広さは「狭い」、池の深さは「浅い」、体の幅は「細い」を使うため、ほかの三つの文は誤りです。",
+    "target_word_reading": "こまかい",
+    "correct_text_reading": "こまかい",
+    "correct_text_ruby": "バスに<ruby>乗<rt>の</rt></ruby>るとき、<ruby>一<rt>いち</rt></ruby><ruby>万<rt>まん</rt></ruby><ruby>円<rt>えん</rt></ruby><ruby>札<rt>さつ</rt></ruby>しかなくて<ruby>細<rt>こま</rt></ruby>かいお<ruby>金<rt>かね</rt></ruby>が<ruby>足<rt>た</rt></ruby>りませんでした。"
+  },
+  {
+    "id": 415,
+    "source": "JLPT N4 実戦オリジナル問題",
+    "category": "語彙用法",
+    "target_word": "びっくり",
+    "question": "【びっくり】の 使い方として いちばん よいものを 1つ 選んでください。",
+    "question_ruby": "【びっくり】の <ruby>使い方<rt>つかいかた</rt></ruby>として いちばん よいものを 1つ <ruby>選<rt>えら</rt></ruby>んでください。",
+    "choices": [
+      "静かな部屋で急に大きな音がしたので、とてもびっくりしました。",
+      "休みの日は家で音楽を聴きながら、びっくり過ごします。",
+      "遠くの看板の字が、眼鏡をかけるとびっくり見えます。",
+      "はるみのさんはお母さんに顔がとてもびっくりしています。"
+    ],
+    "choices_ruby": [
+      "<ruby>静<rt>しず</rt></ruby>かな<ruby>部屋<rt>へや</rt></ruby>で<ruby>急<rt>きゅう</rt></ruby>に<ruby>大<rt>おお</rt></ruby>きな<ruby>音<rt>おと</rt></ruby>がしたので、とてもびっくりしました。",
+      "<ruby>休<rt>やす</rt></ruby>みの<ruby>日<rt>ひ</rt></ruby>は<ruby>家<rt>いえ</rt></ruby>で<ruby>音楽<rt>おんがく</rt></ruby>を<ruby>聴<rt>き</rt></ruby>きながら、びっくり<ruby>過<rt>す</rt></ruby>ごします。",
+      "<ruby>遠<rt>とお</rt></ruby>くの<ruby>看板<rt>かんばん</rt></ruby>の<ruby>字<rt>じ</rt></ruby>が、<ruby>眼鏡<rt>めがね</rt></ruby>をかけるとびっくり<ruby>見<rt>み</rt></ruby>えます。",
+      "はるみのさんはお<ruby>母<rt>かあ</rt></ruby>さんに<ruby>顔<rt>かお</rt></ruby>がとてもびっくりしています。"
+    ],
+    "answer": 0,
+    "correct_text": "静かな部屋で急に大きな音がしたので、とてもびっくりしました。",
+    "meaning_en": "surprised; startled",
+    "explanation": "「びっくり」は予想外のことで急に驚く様子を表します。くつろぐのは「ゆっくり」、よく見えるのは「はっきり」、とても似ているのは「そっくり」が正しく、ほかは音の似た誤用です。",
+    "target_word_reading": "びっくり",
+    "correct_text_reading": "びっくり",
+    "correct_text_ruby": "<ruby>静<rt>しず</rt></ruby>かな<ruby>部屋<rt>へや</rt></ruby>で<ruby>急<rt>きゅう</rt></ruby>に<ruby>大<rt>おお</rt></ruby>きな<ruby>音<rt>おと</rt></ruby>がしたので、とてもびっくりしました。"
   }
 ];
-
