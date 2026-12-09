@@ -1,7 +1,7 @@
 {
   "version": "2026-12-09",
-  "min_protected_fixes": 109,
-  "min_regression_checks": 122,
+  "min_protected_fixes": 110,
+  "min_regression_checks": 123,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -658,6 +658,12 @@
       "category": "かな書き取りテスト(KanaWritingQuiz)のScope/Orderパネル常時表示化＆25問(25 Qs)削除",
       "requirement": "app.html(+public/+📱_日本語学習アプリ.html)のKanaWritingQuizにおいて、①右上開閉ボタン(toggleSettings)およびsettingsOpen折りたたみ分岐を撤去し、Scope/Order設定パネル(#kana-quiz-settings-panel)を画面オープン時から常時表示にすること。②Order欄から『25 Qs』(setMode('extract', 25))を削除し、In Order / Shuffle / 10 Qs / 20 Qs の4択へ整理すること",
       "automated_check": "verify_all_regressions.py:G93"
+    },
+    {
+      "id": "FIX-110",
+      "category": "漢字ドリル(KanjiDrillEngine)のドリル練習＋確認問題インライン統合（各熟語の練習直下に確認問題を配置）",
+      "requirement": "js/kanji_engine.js(+public/)のKanjiDrillEngineにおいて、上部の『ドリル練習 / 確認問題』タブ切替ボタン(setMode('practice')/setMode('check'))を撤去し、各熟語の3ステップ練習マス（1.お手本→2.なぞって書く→3.じぶんで書く）の直下にその熟語専用の確認問題ボックス(#kdrill-inline-check：カタカナ赤線問題文・音声・消去・答えを見る・手書きマス)を統合配置すること",
+      "automated_check": "verify_all_regressions.py:G94"
     }
   ]
 }

@@ -4848,6 +4848,32 @@ window.addEventListener('load', () => {
         ok("G93: かな書き取りテスト(KanaWritingQuiz)のScope/Orderパネル常時表示化(右上開閉ボタン撤去)＆25 Qs(25問)削除 OK (FIX-109)")
 
     # -----------------------------------------------------------------
+    # [G94] 漢字ドリル(KanjiDrillEngine)：ドリル練習/確認問題のタブ分割廃止＆各熟語の直下に確認問題(#kdrill-inline-check)を統合配置 (FIX-110)
+    # -----------------------------------------------------------------
+    g94_issues = []
+    _ke94 = read_text('js/kanji_engine.js')
+    _kd94_s = _ke94.find('window.KanjiDrillEngine = {')
+    _kd94_e = _ke94.find('window.KanjiDrillPdfEngine =', _kd94_s) if _kd94_s != -1 else -1
+    _kd94_blk = _ke94[_kd94_s:_kd94_e] if (_kd94_s != -1 and _kd94_e != -1) else ''
+    if not _kd94_blk:
+        g94_issues.append("js/kanji_engine.js に KanjiDrillEngine が見つかりません")
+    else:
+        if "KanjiDrillEngine.setMode('practice')" in _kd94_blk or "KanjiDrillEngine.setMode('check')" in _kd94_blk:
+            g94_issues.append("KanjiDrillEngine に廃止済みの『ドリル練習 / 確認問題』タブ切替ボタンが残存しています")
+        if 'id="kdrill-inline-check"' not in _kd94_blk:
+            g94_issues.append("KanjiDrillEngine の各熟語ドリル練習直下に統合確認問題(#kdrill-inline-check)がありません")
+        _p94_blank = _kd94_blk.find("renderRowSquares('blank')")
+        _p94_check = _kd94_blk.find('id="kdrill-inline-check"')
+        if _p94_blank == -1 or _p94_check == -1 or _p94_check < _p94_blank:
+            g94_issues.append("KanjiDrillEngine で確認問題(#kdrill-inline-check)が『3. じぶんで書く』の直下に配置されていません")
+    if _ke94 != read_text('public/js/kanji_engine.js'):
+        g94_issues.append("js/kanji_engine.js と public/js/kanji_engine.js が不一致です")
+    if g94_issues:
+        fail("G94: 漢字ドリルのドリル練習＋確認問題インライン統合配置 (FIX-110)", "; ".join(g94_issues[:5]))
+    else:
+        ok("G94: 漢字ドリル(KanjiDrillEngine)のドリル練習/確認問題タブ分割を廃止し、各熟語のドリル練習直下にその熟語の確認問題(#kdrill-inline-check)を統合配置 OK (FIX-110)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------
