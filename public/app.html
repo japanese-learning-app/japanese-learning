@@ -7736,23 +7736,23 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
-<script src="database/class_vocab_data.js?v=20261210_0025"></script>
-<script src="database/jlpt_vocab_all.js?v=20261210_0025" async fetchpriority="low"></script>
-<script src="database/modern_slang_data.js?v=20261210_0025"></script>
-<script src="database/dictionary_data.js?v=20261210_0025" async fetchpriority="low"></script>
-<script src="js/smart_dictionary.js?v=20261210_0025"></script>
-<script src="js/data.js?v=20261210_0025"></script>
-<script src="auth.js?v=20261210_0025"></script>
-<script src="user_progress.js?v=20261210_0025"></script>
-<script src="js/lesson_hub.js?v=20261210_0025"></script>
+<script src="database/class_vocab_data.js?v=20261210_0031"></script>
+<script src="database/jlpt_vocab_all.js?v=20261210_0031" async fetchpriority="low"></script>
+<script src="database/modern_slang_data.js?v=20261210_0031"></script>
+<script src="database/dictionary_data.js?v=20261210_0031" async fetchpriority="low"></script>
+<script src="js/smart_dictionary.js?v=20261210_0031"></script>
+<script src="js/data.js?v=20261210_0031"></script>
+<script src="auth.js?v=20261210_0031"></script>
+<script src="user_progress.js?v=20261210_0031"></script>
+<script src="js/lesson_hub.js?v=20261210_0031"></script>
 
-<script src="database/kanji_practice_sheets_data.js?v=20261210_0025"></script>
-<script src="database/kanji_writing_quiz_data.js?v=20261210_0025"></script>
-<script src="database/kanji_daily_quiz_dataset.js?v=20261210_0025" defer onload="if(window._onKanjiDailyDataReady) window._onKanjiDailyDataReady();"></script>
-<script src="database/jlpt_kanji_data.js?v=20261210_0025"></script>
-<script src="js/kanji_engine.js?v=20261210_0025"></script>
+<script src="database/kanji_practice_sheets_data.js?v=20261210_0031"></script>
+<script src="database/kanji_writing_quiz_data.js?v=20261210_0031"></script>
+<script src="database/kanji_daily_quiz_dataset.js?v=20261210_0031" defer onload="if(window._onKanjiDailyDataReady) window._onKanjiDailyDataReady();"></script>
+<script src="database/jlpt_kanji_data.js?v=20261210_0031"></script>
+<script src="js/kanji_engine.js?v=20261210_0031"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" async fetchpriority="low"></script>
-<script src="js/kana_print_sheet_engine.js?v=20261210_0025"></script>
+<script src="js/kana_print_sheet_engine.js?v=20261210_0031"></script>
 
 <script>
 
@@ -13701,58 +13701,26 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       if (!cvs) return;
       if (!this.canvasStrokesByBox[boxIdx]) this.canvasStrokesByBox[boxIdx] = [];
 
+      const dpr = window.devicePixelRatio || 1;
       const w = (cvs.parentElement && cvs.parentElement.clientWidth) || 226;
       const h = (cvs.parentElement && cvs.parentElement.clientHeight) || 226;
-      cvs.width = w * window.devicePixelRatio;
-      cvs.height = h * window.devicePixelRatio;
+      cvs.width = w * dpr;
+      cvs.height = h * dpr;
       cvs.style.width = w + "px";
       cvs.style.height = h + "px";
 
       const ctx = cvs.getContext('2d');
-      ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
-      ctx.strokeStyle = '#1E1F26';
-      ctx.lineWidth = 6;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       this.redrawSingleQuizCanvas(boxIdx);
 
-      let currentStroke = [];
-      let drawingThis = false;
-      const getPos = (e) => {
-        const rect = cvs.getBoundingClientRect();
-        return { x: e.clientX - rect.left, y: e.clientY - rect.top };
-      };
-
-      cvs.onpointerdown = (e) => {
-        cvs.setPointerCapture(e.pointerId);
-        drawingThis = true;
-        this.lastTouchedBox = boxIdx;
-        currentStroke = [];
-        const p = getPos(e);
-        currentStroke.push(p);
-        ctx.beginPath();
-        ctx.moveTo(p.x, p.y);
-      };
-
-      cvs.onpointermove = (e) => {
-        if (!drawingThis) return;
-        const p = getPos(e);
-        currentStroke.push(p);
-        ctx.lineTo(p.x, p.y);
-        ctx.stroke();
-      };
-
-      const stop = () => {
-        if (!drawingThis) return;
-        drawingThis = false;
-        if (currentStroke.length > 0) {
-          this.canvasStrokesByBox[boxIdx].push([...currentStroke]);
-        }
-      };
-
-      cvs.onpointerup = stop;
-      cvs.onpointercancel = stop;
+      if (window.Haku2BPencil && typeof window.Haku2BPencil.attach === 'function') {
+        window.Haku2BPencil.attach(cvs, {
+          baseSize: 4.8,
+          strokes: this.canvasStrokesByBox[boxIdx],
+          onStrokeStart: () => { this.lastTouchedBox = boxIdx; }
+        });
+      }
     },
 
     clearCanvas() {
@@ -13760,8 +13728,12 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       [0, 1].forEach(boxIdx => {
         const cvs = document.getElementById(`kana-quiz-canvas-${boxIdx}`);
         if (!cvs) return;
-        const ctx = cvs.getContext('2d');
-        ctx.clearRect(0, 0, cvs.width, cvs.height);
+        if (window.Haku2BPencil && typeof window.Haku2BPencil.clearCanvas === 'function') {
+          window.Haku2BPencil.clearCanvas(cvs);
+        } else {
+          const ctx = cvs.getContext('2d');
+          ctx.clearRect(0, 0, cvs.width, cvs.height);
+        }
       });
     },
 
@@ -13778,22 +13750,12 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     redrawSingleQuizCanvas(boxIdx) {
       const cvs = document.getElementById(`kana-quiz-canvas-${boxIdx}`);
       if (!cvs) return;
-      const ctx = cvs.getContext('2d');
-      ctx.clearRect(0, 0, cvs.width, cvs.height);
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
-      ctx.strokeStyle = '#0F172A';
-      ctx.lineWidth = 6;
-
-      (this.canvasStrokesByBox[boxIdx] || []).forEach(stroke => {
-        if (stroke.length === 0) return;
-        ctx.beginPath();
-        ctx.moveTo(stroke[0].x, stroke[0].y);
-        for (let i = 1; i < stroke.length; i++) {
-          ctx.lineTo(stroke[i].x, stroke[i].y);
-        }
-        ctx.stroke();
-      });
+      if (window.Haku2BPencil && typeof window.Haku2BPencil.redrawStrokes === 'function') {
+        window.Haku2BPencil.redrawStrokes(cvs, this.canvasStrokesByBox[boxIdx] || [], 4.8);
+      } else {
+        const ctx = cvs.getContext('2d');
+        ctx.clearRect(0, 0, cvs.width, cvs.height);
+      }
     }
   };
 

@@ -4874,6 +4874,26 @@ window.addEventListener('load', () => {
         ok("G94: 漢字ドリル(KanjiDrillEngine)のドリル練習/確認問題タブ分割を廃止し、各熟語のドリル練習直下にその熟語の確認問題(#kdrill-inline-check)を統合配置 OK (FIX-110)")
 
     # -----------------------------------------------------------------
+    # [G95] 漢字ドリル「↩ 1画戻る」追加＆全ライティングキャンバス(漢字ドリル/かなテスト/毎日漢字テスト/なぞり練習)をテキスト板書同一2B鉛筆モード(Haku2BPencil)化 (FIX-111)
+    # -----------------------------------------------------------------
+    g95_issues = []
+    _ke95 = read_text('js/kanji_engine.js')
+    _app95 = read_text('app.html')
+    for _tok95 in ('window.Haku2BPencil = Haku2BPencil;', 'Haku2BPencil.attach(', 'Haku2BPencil.redrawStrokes(', 'undoLastStroke()', 'undoCheckStroke()', 'id="kdrill-undo-btn"'):
+        if _tok95 not in _ke95:
+            g95_issues.append(f"js/kanji_engine.js に2B鉛筆モード/1画戻る必須要素({_tok95})がありません")
+    if 'window.Haku2BPencil.attach(' not in _app95 or 'window.Haku2BPencil.redrawStrokes(' not in _app95:
+        g95_issues.append("app.html の KanaWritingQuiz にテキスト板書同一2B鉛筆モード(Haku2BPencil)が接続されていません")
+    if _ke95 != read_text('public/js/kanji_engine.js'):
+        g95_issues.append("js/kanji_engine.js と public/js/kanji_engine.js が不一致です")
+    if _app95 != read_text('public/app.html') or _app95 != read_text('📱_日本語学習アプリ.html'):
+        g95_issues.append("app.html と public/app.html または 📱_日本語学習アプリ.html が不一致です")
+    if g95_issues:
+        fail("G95: 漢字ドリル1画戻る＆全ライティング2B鉛筆モード統一 (FIX-111)", "; ".join(g95_issues[:5]))
+    else:
+        ok("G95: 漢字ドリル『↩ 1画戻る』(undoLastStroke/undoCheckStroke)実装＋漢字ドリル/かな書き取りテスト/毎日書き取りテスト/なぞり練習の全キャンバスをテキスト板書同一2B鉛筆モード(Haku2BPencil)へ統一 OK (FIX-111)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

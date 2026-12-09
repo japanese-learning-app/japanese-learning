@@ -11,6 +11,223 @@
   const SPK_LINE_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
   const SPK_CIRCLE_STYLE = 'width:32px; height:32px; border-radius:50%; background:#EEF2F8; border:1px solid #D9DFEA; color:#283655; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; flex-shrink:0; padding:0;';
 
+  // ============================================================
+  // 共通 2B 鉛筆描画エンジン（テキスト板書の2B鉛筆モードと完全同一アルゴリズム）
+  // ============================================================
+  const Haku2BPencil = {
+    color: '#2B343B',
+    _hash(seed) {
+      const v = Math.sin(seed) * 43758.5453123;
+      return v - Math.floor(v);
+    },
+    clearCanvas(cvs) {
+      if (!cvs) return;
+      const ctx = cvs.getContext('2d');
+      ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, cvs.width, cvs.height);
+      ctx.restore();
+    },
+    drawSegment(ctx, p1, p2, pressure, baseSize = 4.2, color = '#2B343B') {
+      const hex = (color || '#2B343B').replace('#', '');
+      const r = parseInt(hex.slice(0, 2), 16) || 43;
+      const g = parseInt(hex.slice(2, 4), 16) || 52;
+      const b = parseInt(hex.slice(4, 6), 16) || 59;
+      const pVal = (typeof pressure === 'number' && pressure > 0) ? pressure : 0.5;
+      const sz = Math.max(1.4, (baseSize || 4.2) * (0.65 + pVal * 0.75));
+      const dist = Math.hypot(p2.x - p1.x, p2.y - p1.y);
+      const steps = Math.max(1, Math.ceil(dist * 1.35));
+      const rad = Math.max(1.2, sz * 0.62);
+      ctx.save();
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.strokeStyle = `rgba(${r},${g},${b},0.46)`;
+      ctx.lineWidth = Math.max(1.1, sz * 0.52);
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(p1.x, p1.y);
+      ctx.lineTo(p2.x, p2.y);
+      ctx.stroke();
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        const cx = p1.x + (p2.x - p1.x) * t;
+        const cy = p1.y + (p2.y - p1.y) * t;
+        for (let k = 0; k < 7; k++) {
+          const seedBase = cx * 12.9898 + cy * 78.233 + k * 37.719;
+          const px = cx + (this._hash(seedBase) - 0.5) * 2 * rad;
+          const py = cy + (this._hash(seedBase + 19.19) - 0.5) * 2 * rad;
+          const tooth = (Math.sin(px * 1.9) * Math.cos(py * 1.9) + 1) * 0.5;
+          if (tooth < 0.22) continue;
+          ctx.fillStyle = `rgba(${r},${g},${b},${(0.22 * (0.45 + 0.55 * tooth)).toFixed(3)})`;
+          ctx.fillRect(px, py, 1.15, 1.15);
+        }
+      }
+      ctx.restore();
+    },
+    drawCurve(ctx, pStart, pCtrl, pEnd, baseSize = 4.2, color = '#2B343B') {
+      if (!pStart || !pCtrl || !pEnd) return;
+      const pMid = ((pStart.pressure || 0.5) + (pEnd.pressure || 0.5)) * 0.5;
+      const q1 = {
+        x: 0.25 * pStart.x + 0.5 * pCtrl.x + 0.25 * pEnd.x,
+        y: 0.25 * pStart.y + 0.5 * pCtrl.y + 0.25 * pEnd.y
+      };
+      this.drawSegment(ctx, pStart, q1, pMid, baseSize, color);
+      this.drawSegment(ctx, q1, pEnd, pMid, baseSize, color);
+    },
+    drawDot(ctx, pt, baseSize = 4.2, color = '#2B343B') {
+      this.drawSegment(ctx, pt, { x: pt.x + 0.5, y: pt.y + 0.5 }, pt.pressure, baseSize, color);
+    },
+    redrawStrokes(cvs, strokes, baseSize = 4.2, color = '#2B343B') {
+      if (!cvs) return;
+      this.clearCanvas(cvs);
+      if (!strokes || !strokes.length) return;
+      const ctx = cvs.getContext('2d');
+      for (const stroke of strokes) {
+        if (!stroke || !stroke.length) continue;
+        if (stroke.length === 1) {
+          this.drawDot(ctx, stroke[0], baseSize, color);
+          continue;
+        }
+        let smoothPt = { x: stroke[0].x, y: stroke[0].y, pressure: stroke[0].pressure || 0.5 };
+        let lastMidPt = { x: stroke[0].x, y: stroke[0].y, pressure: stroke[0].pressure || 0.5 };
+        this.drawDot(ctx, smoothPt, baseSize, color);
+        for (let i = 1; i < stroke.length; i++) {
+          const raw = stroke[i];
+          const dx = raw.x - smoothPt.x;
+          const dy = raw.y - smoothPt.y;
+          const distSq = dx * dx + dy * dy;
+          if (distSq < 0.35) continue;
+          if (distSq > 14400) break;
+          const nextSmooth = {
+            x: smoothPt.x + dx * 0.56,
+            y: smoothPt.y + dy * 0.56,
+            pressure: smoothPt.pressure * 0.35 + (raw.pressure || 0.5) * 0.65
+          };
+          const mid = {
+            x: (smoothPt.x + nextSmooth.x) * 0.5,
+            y: (smoothPt.y + nextSmooth.y) * 0.5,
+            pressure: (smoothPt.pressure + nextSmooth.pressure) * 0.5
+          };
+          this.drawCurve(ctx, lastMidPt, smoothPt, mid, baseSize, color);
+          lastMidPt = mid;
+          smoothPt = nextSmooth;
+        }
+        const tailDx = smoothPt.x - lastMidPt.x;
+        const tailDy = smoothPt.y - lastMidPt.y;
+        if ((tailDx * tailDx + tailDy * tailDy) > 0.25) {
+          this.drawSegment(ctx, lastMidPt, smoothPt, smoothPt.pressure, baseSize, color);
+        }
+      }
+    },
+    attach(cvs, opts = {}) {
+      if (!cvs) return;
+      const baseSize = opts.baseSize || 4.2;
+      const color = opts.color || this.color;
+      const ctx = cvs.getContext('2d');
+      cvs._pencilBaseSize = baseSize;
+      cvs._pencilColor = color;
+      if (!Array.isArray(opts.strokes)) {
+        cvs._strokes = Array.isArray(cvs._strokes) ? cvs._strokes : [];
+      }
+      const getStrokesArr = () => (Array.isArray(opts.strokes) ? opts.strokes : cvs._strokes);
+
+      let drawing = false;
+      let activePointerId = null;
+      let currentStroke = [];
+      let smoothPt = null;
+      let lastMidPt = null;
+
+      const getPos = (e) => {
+        const r = cvs.getBoundingClientRect();
+        const p = (typeof e.pressure === 'number' && e.pressure > 0 && e.pointerType === 'pen') ? e.pressure : 0.5;
+        return { x: e.clientX - r.left, y: e.clientY - r.top, pressure: p };
+      };
+
+      const finish = (e) => {
+        if (e && activePointerId !== null && e.pointerId !== undefined && e.pointerId !== activePointerId) return;
+        if (!drawing) {
+          activePointerId = null;
+          return;
+        }
+        if (lastMidPt && smoothPt) {
+          const tailDx = smoothPt.x - lastMidPt.x;
+          const tailDy = smoothPt.y - lastMidPt.y;
+          if ((tailDx * tailDx + tailDy * tailDy) > 0.25) {
+            this.drawSegment(ctx, lastMidPt, smoothPt, smoothPt.pressure, baseSize, color);
+          }
+        }
+        drawing = false;
+        activePointerId = null;
+        lastMidPt = null;
+        smoothPt = null;
+        if (currentStroke.length > 0) {
+          const saved = currentStroke.slice();
+          getStrokesArr().push(saved);
+          if (typeof opts.onStrokeEnd === 'function') opts.onStrokeEnd(saved, cvs);
+        }
+        currentStroke = [];
+      };
+
+      cvs.onpointerdown = (e) => {
+        if (e.button && e.button !== 0) return;
+        e.preventDefault();
+        try { cvs.setPointerCapture(e.pointerId); } catch (_) {}
+        drawing = true;
+        activePointerId = e.pointerId;
+        if (typeof opts.onStrokeStart === 'function') opts.onStrokeStart(cvs);
+        const pt = getPos(e);
+        currentStroke = [pt];
+        smoothPt = { x: pt.x, y: pt.y, pressure: pt.pressure };
+        lastMidPt = { x: pt.x, y: pt.y, pressure: pt.pressure };
+        this.drawDot(ctx, pt, baseSize, color);
+      };
+
+      cvs.onpointermove = (e) => {
+        if (!drawing) return;
+        if (activePointerId !== null && e.pointerId !== activePointerId) return;
+        if (typeof e.buttons === 'number' && (e.buttons & 1) === 0) {
+          finish(e);
+          return;
+        }
+        e.preventDefault();
+        const ce = (typeof e.getCoalescedEvents === 'function') ? e.getCoalescedEvents() : null;
+        const events = (ce && ce.length) ? ce : [e];
+        for (const ev of events) {
+          if (typeof ev.buttons === 'number' && (ev.buttons & 1) === 0) {
+            finish(ev);
+            return;
+          }
+          const raw = getPos(ev);
+          const dx = raw.x - smoothPt.x;
+          const dy = raw.y - smoothPt.y;
+          const distSq = dx * dx + dy * dy;
+          if (distSq < 0.35) continue;
+          if (distSq > 14400) {
+            finish(ev);
+            return;
+          }
+          currentStroke.push(raw);
+          const nextSmooth = {
+            x: smoothPt.x + dx * 0.56,
+            y: smoothPt.y + dy * 0.56,
+            pressure: smoothPt.pressure * 0.35 + raw.pressure * 0.65
+          };
+          const mid = {
+            x: (smoothPt.x + nextSmooth.x) * 0.5,
+            y: (smoothPt.y + nextSmooth.y) * 0.5,
+            pressure: (smoothPt.pressure + nextSmooth.pressure) * 0.5
+          };
+          this.drawCurve(ctx, lastMidPt, smoothPt, mid, baseSize, color);
+          lastMidPt = mid;
+          smoothPt = nextSmooth;
+        }
+      };
+
+      cvs.onpointerup = finish;
+      cvs.onpointercancel = finish;
+    }
+  };
+  window.Haku2BPencil = Haku2BPencil;
+
   function formatHighlightSentence(q) {
     const raw = String((q && (q.fullSentence || (q.questionSentence || '').replace(/{|}/g, ''))) || '').trim();
     const target = String((q && (q.fullWord || q.kanji)) || '').trim();
@@ -678,72 +895,23 @@
       container.appendChild(canvas);
 
       const ctx = canvas.getContext('2d');
-      ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
-      ctx.strokeStyle = '#1E1F26';
-      ctx.lineWidth = 6;
+      ctx.setTransform(window.devicePixelRatio || 1, 0, 0, window.devicePixelRatio || 1, 0, 0);
 
       canvas._history = [];
-      let currentStroke = [];
-      let drawing = false;
-
-      const getPos = (e) => {
-        const rect = canvas.getBoundingClientRect();
-        return { x: e.clientX - rect.left, y: e.clientY - rect.top };
-      };
-
-      canvas.onpointerdown = (e) => {
-        canvas.setPointerCapture(e.pointerId);
-        drawing = true;
-        currentStroke = [];
-        const p = getPos(e);
-        currentStroke.push(p);
-        ctx.beginPath();
-        ctx.moveTo(p.x, p.y);
-      };
-
-      canvas.onpointermove = (e) => {
-        if (!drawing) return;
-        const p = getPos(e);
-        currentStroke.push(p);
-        ctx.lineTo(p.x, p.y);
-        ctx.stroke();
-      };
-
-      const stop = () => {
-        if (!drawing) return;
-        drawing = false;
-        if (currentStroke.length > 0) {
-          canvas._history.push([...currentStroke]);
-        }
-      };
-
-      canvas.onpointerup = stop;
-      canvas.onpointercancel = stop;
+      Haku2BPencil.attach(canvas, {
+        baseSize: 4.8,
+        strokes: canvas._history
+      });
 
       container._canvas = canvas;
       container._clear = () => {
-        canvas._history = [];
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        canvas._history.length = 0;
+        Haku2BPencil.clearCanvas(canvas);
       };
       container._undo = () => {
         if (!canvas._history || canvas._history.length === 0) return;
         canvas._history.pop();
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
-        ctx.strokeStyle = '#1E1F26';
-        ctx.lineWidth = 6;
-        canvas._history.forEach(stroke => {
-          if (stroke.length === 0) return;
-          ctx.beginPath();
-          ctx.moveTo(stroke[0].x, stroke[0].y);
-          for (let i = 1; i < stroke.length; i++) {
-            ctx.lineTo(stroke[i].x, stroke[i].y);
-          }
-          ctx.stroke();
-        });
+        Haku2BPencil.redrawStrokes(canvas, canvas._history, 4.8);
       };
     },
 
@@ -1166,85 +1334,34 @@
       const w = container.clientWidth || 600;
       const h = 220;
 
-      cvs.width = w * window.devicePixelRatio;
-      cvs.height = h * window.devicePixelRatio;
+      const dpr = window.devicePixelRatio || 1;
+      cvs.width = w * dpr;
+      cvs.height = h * dpr;
       cvs.style.width = w + "px";
       cvs.style.height = h + "px";
 
       const ctx = cvs.getContext('2d');
-      ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
-      ctx.strokeStyle = '#0F172A';
-      ctx.lineWidth = 6.5;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       this.canvasHistory = [];
-      let currentStroke = [];
-      let drawing = false;
-
-      const getPos = (e) => {
-        const rect = cvs.getBoundingClientRect();
-        return { x: e.clientX - rect.left, y: e.clientY - rect.top };
-      };
-
-      cvs.onpointerdown = (e) => {
-        cvs.setPointerCapture(e.pointerId);
-        drawing = true;
-        currentStroke = [];
-        const p = getPos(e);
-        currentStroke.push(p);
-        ctx.beginPath();
-        ctx.moveTo(p.x, p.y);
-      };
-
-      cvs.onpointermove = (e) => {
-        if (!drawing) return;
-        const p = getPos(e);
-        currentStroke.push(p);
-        ctx.lineTo(p.x, p.y);
-        ctx.stroke();
-      };
-
-      const stop = () => {
-        if (!drawing) return;
-        drawing = false;
-        if (currentStroke.length > 0) this.canvasHistory.push([...currentStroke]);
-      };
-
-      cvs.onpointerup = stop;
-      cvs.onpointercancel = stop;
+      Haku2BPencil.attach(cvs, {
+        baseSize: 4.8,
+        strokes: this.canvasHistory
+      });
     },
 
     clearCanvas() {
       const cvs = document.getElementById('mainichi-writing-canvas');
       if (!cvs) return;
-      const ctx = cvs.getContext('2d');
-      ctx.clearRect(0, 0, cvs.width, cvs.height);
-      this.canvasHistory = [];
+      this.canvasHistory.length = 0;
+      Haku2BPencil.clearCanvas(cvs);
     },
 
     undoCanvas() {
       const cvs = document.getElementById('mainichi-writing-canvas');
       if (!cvs || this.canvasHistory.length === 0) return;
       this.canvasHistory.pop();
-
-      const ctx = cvs.getContext('2d');
-      ctx.clearRect(0, 0, cvs.width, cvs.height);
-
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
-      ctx.strokeStyle = '#0F172A';
-      ctx.lineWidth = 6.5;
-
-      this.canvasHistory.forEach(stroke => {
-        if (stroke.length === 0) return;
-        ctx.beginPath();
-        ctx.moveTo(stroke[0].x, stroke[0].y);
-        for (let i = 1; i < stroke.length; i++) {
-          ctx.lineTo(stroke[i].x, stroke[i].y);
-        }
-        ctx.stroke();
-      });
+      Haku2BPencil.redrawStrokes(cvs, this.canvasHistory, 4.8);
     },
 
     toggleAnswer() {
@@ -1489,7 +1606,7 @@
     return [...new Set(matches)];
   }
 
-  function attachDrillCanvasDrawing(cvs) {
+  function attachDrillCanvasDrawing(cvs, onStrokeEnd) {
     if (!cvs) return;
     const dpr = window.devicePixelRatio || 1;
     const rect = cvs.getBoundingClientRect();
@@ -1501,41 +1618,16 @@
 
     const ctx = cvs.getContext('2d');
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-    ctx.strokeStyle = '#1E1F26';
-    ctx.lineWidth = Math.max(2.6, Math.min(4.6, cssW * 0.055));
 
-    let drawing = false;
-    const getPos = (e) => {
-      const r = cvs.getBoundingClientRect();
-      return { x: e.clientX - r.left, y: e.clientY - r.top };
-    };
-
-    cvs.onpointerdown = (e) => {
-      e.preventDefault();
-      try { cvs.setPointerCapture(e.pointerId); } catch (_) {}
-      drawing = true;
-      const p = getPos(e);
-      ctx.beginPath();
-      ctx.moveTo(p.x, p.y);
-      ctx.lineTo(p.x + 0.1, p.y + 0.1);
-      ctx.stroke();
-    };
-
-    cvs.onpointermove = (e) => {
-      if (!drawing) return;
-      e.preventDefault();
-      const p = getPos(e);
-      ctx.lineTo(p.x, p.y);
-      ctx.stroke();
-    };
-
-    const stop = () => {
-      drawing = false;
-    };
-    cvs.onpointerup = stop;
-    cvs.onpointercancel = stop;
+    cvs._strokes = [];
+    const baseSize = Math.max(2.6, Math.min(3.8, cssW * 0.048));
+    Haku2BPencil.attach(cvs, {
+      baseSize,
+      strokes: cvs._strokes,
+      onStrokeEnd: (stroke, el) => {
+        if (typeof onStrokeEnd === 'function') onStrokeEnd(el);
+      }
+    });
   }
 
   window.KanjiDrillEngine = {
@@ -1546,6 +1638,7 @@
     currentMode: 'practice', // 'practice' | 'check'
     isTranslationOpen: false,
     checkRevealed: {},
+    undoStack: [],
 
     getLevelData() {
       if (window.JLPT_DAILY_KANJI_DATA && window.JLPT_DAILY_KANJI_DATA[this.currentLevel]) {
@@ -1690,18 +1783,46 @@
       const container = document.getElementById(this.containerId);
       if (!container) return;
       container.querySelectorAll('canvas.kdrill-draw-canvas').forEach(cvs => {
-        const ctx = cvs.getContext('2d');
-        ctx.clearRect(0, 0, cvs.width, cvs.height);
+        if (Array.isArray(cvs._strokes)) cvs._strokes.length = 0;
+        Haku2BPencil.clearCanvas(cvs);
       });
+      this.undoStack = [];
     },
 
     clearCanvasBySelector(selector) {
       const container = document.getElementById(this.containerId);
       if (!container) return;
+      const cleared = new Set();
       container.querySelectorAll(selector).forEach(cvs => {
-        const ctx = cvs.getContext('2d');
-        ctx.clearRect(0, 0, cvs.width, cvs.height);
+        if (Array.isArray(cvs._strokes)) cvs._strokes.length = 0;
+        Haku2BPencil.clearCanvas(cvs);
+        cleared.add(cvs);
       });
+      this.undoStack = this.undoStack.filter(item => !cleared.has(item.canvas));
+    },
+
+    undoLastStroke() {
+      while (this.undoStack.length > 0) {
+        const last = this.undoStack.pop();
+        const cvs = last && last.canvas;
+        if (cvs && Array.isArray(cvs._strokes) && cvs._strokes.length > 0) {
+          cvs._strokes.pop();
+          Haku2BPencil.redrawStrokes(cvs, cvs._strokes, cvs._pencilBaseSize || 3.4);
+          return;
+        }
+      }
+    },
+
+    undoCheckStroke() {
+      for (let i = this.undoStack.length - 1; i >= 0; i--) {
+        const entry = this.undoStack[i];
+        if (entry && entry.isCheck && entry.canvas && Array.isArray(entry.canvas._strokes) && entry.canvas._strokes.length > 0) {
+          this.undoStack.splice(i, 1);
+          entry.canvas._strokes.pop();
+          Haku2BPencil.redrawStrokes(entry.canvas, entry.canvas._strokes, entry.canvas._pencilBaseSize || 3.4);
+          return;
+        }
+      }
     },
 
     toggleCheckAnswer(idx) {
@@ -1796,11 +1917,17 @@
 
       const bodyHtml = this.renderPracticeMode(questions);
 
+      this.undoStack = [];
       container.innerHTML = topBarHtml + bodyHtml;
 
       requestAnimationFrame(() => {
         container.querySelectorAll('canvas.kdrill-draw-canvas').forEach(cvs => {
-          attachDrillCanvasDrawing(cvs);
+          attachDrillCanvasDrawing(cvs, (el) => {
+            this.undoStack.push({
+              canvas: el,
+              isCheck: el.classList.contains('kdrill-check-canvas')
+            });
+          });
         });
       });
     },
@@ -1955,6 +2082,7 @@
               </div>
               <div style="display:flex; align-items:center; gap:6px;">
                 <button type="button" onclick="playGoogleTTS('${escapeJsStr(fullSent)}')" title="聞く" style="${SPK_CIRCLE_STYLE}">${SPK_LINE_SVG}</button>
+                <button type="button" onclick="KanjiDrillEngine.undoCheckStroke()" style="background:#FFFFFF; border:1px solid #D9DFEA; color:#283655; border-radius:7px; padding:5px 10px; font-size:0.76rem; font-weight:700; cursor:pointer;">↩ 1画戻る</button>
                 <button type="button" onclick="KanjiDrillEngine.clearCanvasBySelector('.kdrill-check-q-${checkIdx}')" style="background:#FFFFFF; border:1px solid #D9DFEA; color:#52627A; border-radius:7px; padding:5px 10px; font-size:0.76rem; font-weight:700; cursor:pointer;">消去</button>
                 <button type="button" id="kdrill-check-btn-${checkIdx}" onclick="KanjiDrillEngine.toggleCheckAnswer(${checkIdx})" style="background:#283655; color:#FFFFFF; border:none; border-radius:7px; padding:6px 13px; font-size:0.78rem; font-weight:800; cursor:pointer;">
                   ${isCheckOpen ? '答えを隠す' : '答えを見る'}
@@ -1970,7 +2098,7 @@
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
                 ${targetKanjiChars.map(() => `
                   <div class="kdrill-sq" style="width:${sqSize}px; height:${sqSize}px; border:1.5px solid #94A3B8; border-radius:8px; overflow:hidden; background:#FFFFFF;">
-                    <canvas class="kdrill-draw-canvas kdrill-check-q-${checkIdx}" style="position:relative; z-index:2; width:${sqSize}px; height:${sqSize}px; touch-action:none; cursor:crosshair; display:block;"></canvas>
+                    <canvas class="kdrill-draw-canvas kdrill-check-canvas kdrill-check-q-${checkIdx}" style="position:relative; z-index:2; width:${sqSize}px; height:${sqSize}px; touch-action:none; cursor:crosshair; display:block;"></canvas>
                   </div>
                 `).join('')}
               </div>
@@ -1990,9 +2118,14 @@
 
           <!-- 下部アクションバー -->
           <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-top:18px; padding-top:14px; border-top:1px solid #EEF2F8;">
-            <button type="button" onclick="KanjiDrillEngine.clearAllCanvases()" style="background:#F8FAFC; border:1.5px solid #D9DFEA; color:#52627A; padding:8px 14px; border-radius:9px; font-size:0.82rem; font-weight:700; cursor:pointer;">
-              ✕ ぜんぶ消去
-            </button>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <button type="button" id="kdrill-undo-btn" onclick="KanjiDrillEngine.undoLastStroke()" style="background:#FFFFFF; border:1.5px solid #C5D2E4; color:#283655; padding:8px 14px; border-radius:9px; font-size:0.82rem; font-weight:800; cursor:pointer;">
+                ↩ 1画戻る
+              </button>
+              <button type="button" onclick="KanjiDrillEngine.clearAllCanvases()" style="background:#F8FAFC; border:1.5px solid #D9DFEA; color:#52627A; padding:8px 14px; border-radius:9px; font-size:0.82rem; font-weight:700; cursor:pointer;">
+                ✕ ぜんぶ消去
+              </button>
+            </div>
             <div style="display:flex; align-items:center; gap:8px;">
               <button type="button" class="mainichi-nav-btn" onclick="KanjiDrillEngine.prevWord()" ${this.currentWordIndex <= 0 ? 'disabled' : ''}>◀ 前の語</button>
               <button type="button" onclick="KanjiDrillEngine.nextWord()" style="background:#283655; color:#FFFFFF; border:none; padding:9px 18px; border-radius:9px; font-size:0.84rem; font-weight:800; cursor:pointer;">

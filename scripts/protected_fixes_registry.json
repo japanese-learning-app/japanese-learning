@@ -1,7 +1,7 @@
 {
   "version": "2026-12-09",
-  "min_protected_fixes": 110,
-  "min_regression_checks": 123,
+  "min_protected_fixes": 111,
+  "min_regression_checks": 124,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -664,6 +664,12 @@
       "category": "漢字ドリル(KanjiDrillEngine)のドリル練習＋確認問題インライン統合（各熟語の練習直下に確認問題を配置）",
       "requirement": "js/kanji_engine.js(+public/)のKanjiDrillEngineにおいて、上部の『ドリル練習 / 確認問題』タブ切替ボタン(setMode('practice')/setMode('check'))を撤去し、各熟語の3ステップ練習マス（1.お手本→2.なぞって書く→3.じぶんで書く）の直下にその熟語専用の確認問題ボックス(#kdrill-inline-check：カタカナ赤線問題文・音声・消去・答えを見る・手書きマス)を統合配置すること",
       "automated_check": "verify_all_regressions.py:G94"
+    },
+    {
+      "id": "FIX-111",
+      "category": "漢字ドリル「↩ 1画戻る」ボタン追加＆全ライティングキャンバス（漢字ドリル・かなテスト・毎日漢字テスト・なぞり練習）をテキスト板書同一2B鉛筆モードへ統一",
+      "requirement": "①js/kanji_engine.js(+public/)にテキスト板書(js/lesson_hub.js)と完全同一アルゴリズム（2Bグラファイト芯#2B343B・紙目グレイン粒子・筆圧対応・指数平滑化＋2次ベジェ中点補間・ワープ遮断）の共通エンジン window.Haku2BPencil を実装し、KanjiDrillEngine・MainichiKanjiQuiz・KanjiEngine.startTrace および app.html(+public/+📱_日本語学習アプリ.html)の KanaWritingQuiz 全キャンバスへ適用すること。②漢字ドリルに『↩ 1画戻る』(undoLastStroke / undoCheckStroke)ボタンを追加し、直前に書いた画だけを1画ずつ正確に取り消せるようにすること",
+      "automated_check": "verify_all_regressions.py:G95"
     }
   ]
 }
