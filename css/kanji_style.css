@@ -1417,7 +1417,7 @@ rt {
    書き方のポイント (案A: 書道風 Yuji Syuku / とめ・はね・はらい図解)
    ============================================================ */
 .writing-brush-char {
-  font-family: "Yuji Syuku", "Klee One", "YuKyokasho", serif !important;
+  font-family: "Klee One", "UD Digi Kyokasho N-R", "YuKyokasho", serif !important;
   font-weight: 400 !important;
   line-height: 1.1;
 }

@@ -1,7 +1,7 @@
 {
   "version": "2026-12-09",
-  "min_protected_fixes": 103,
-  "min_regression_checks": 116,
+  "min_protected_fixes": 104,
+  "min_regression_checks": 117,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -622,6 +622,12 @@
       "category": "JLPT N1〜N5文法マスターテキスト白背景・丸型線アイコンスピーカー化＋全画面「あとで復習」「覚えた」案1(さくらローズ×ティールブルー)完全統一",
       "requirement": "①jlpt_n1〜n5_grammar_textbook.html(+public/)の背景グレー(#F1F1F2)を純白(#FFFFFF)へ変更し、左右パネル外枠のさくらピンク(#F2D5DB)は維持すること。②全音声ボタン(.tts-btn)の絵文字🔊を撤去し、②丸型ラインSVG線アイコン(border-radius:9999px・濃紺#283655枠)へ統一すること。③JLPT N1〜N5文法テキストの右上ボタン＆左タブ、漢字毎日書き取りテスト(js/kanji_engine.js・css/kanji_style.css)、通常フラッシュカード(index.html・js/app.js)、JLPT N1〜N5単語カード(jlpt_n1〜n5_vocab_cards.html)の『あとで復習』『覚えた』ボタンを絵文字なし＆案1配色（あとで復習: さくらローズ #FDF2F5/#E4A3B3/#9F3B54、覚えた: ティールブルー #EDF7F9/#8ECDD9/#0F6B7D）へ全画面完全統一すること",
       "automated_check": "verify_all_regressions.py:G87"
+    },
+    {
+      "id": "FIX-104",
+      "category": "書き方ポイント例示＆『あ』のKlee One 400統一・印刷比較(さ・き・り)M PLUS 1p化・かなPDF左インデックス『文字種(上)→シートの種類(範囲なし全一括)』",
+      "requirement": "①app.html(+public/+📱_日本語学習アプリ.html)およびcss/kanji_style.cssの.writing-brush-charをKlee One 400へ統一し、書き方のポイントの『とめ・はね・はらい』例示および『Balance in the Center of the Box』の『あ』をなぞり書きと同一フォントに揃えること（とめ・はね・はらい筆シルエットSVG図は維持）。②Handwritten vs. Printed Shapesの『Print / Font』比較文字にM PLUS 1pを適用し、『さ・き・り』すべてで手書き(離れる)と印刷(繋がる)の違いが一目で分かるようにすること。③js/kana_print_sheet_engine.js(+public/)の左インデックスを『文字種(ひらがな/カタカナ)』が最上段、その下に『シートの種類(5種)』の構成とし、『範囲』を撤去して常に全部まとめて一括(currentSet:'all')で表示・出力すること",
+      "automated_check": "verify_all_regressions.py:G88"
     }
   ]
 }

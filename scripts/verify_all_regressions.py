@@ -4694,6 +4694,28 @@ window.addEventListener('load', () => {
         ok("G87: JLPT N1〜N5文法テキスト(白背景#FFFFFF・ピンク外枠維持・②丸型SVG線アイコンスピーカー)＋文法テキスト/漢字テスト/通常FC/JLPT単語FC全画面を案1(さくらローズ×ティールブルー)絵文字なし『あとで復習』『覚えた』へ完全統一 OK (FIX-103)")
 
     # -----------------------------------------------------------------
+    # [G88] 書き方ポイント例示Klee One統一＆印刷比較M PLUS 1p繋がり明示＆かなPDF左インデックス(文字種を上＋範囲撤去で全一括) (FIX-104)
+    # -----------------------------------------------------------------
+    g88_issues = []
+    _app88 = read_text('app.html')
+    for _tok88 in ('family=M+PLUS+1p:wght@500', "'M PLUS 1p','Hiragino Kaku Gothic ProN',sans-serif", 'font-family: "Klee One", "UD Digi Kyokasho N-R", "YuKyokasho", serif !important;'):
+        if _tok88 not in _app88:
+            g88_issues.append(f"app.html に Klee One統一/M PLUS 1p印刷比較の必須要素({_tok88})がありません")
+    _kp88 = read_text('js/kana_print_sheet_engine.js')
+    if 'currentSet: "all"' not in _kp88:
+        g88_issues.append("js/kana_print_sheet_engine.js が全範囲まとめて一括(currentSet: 'all')になっていません")
+    if '>範囲<' in _kp88:
+        g88_issues.append("js/kana_print_sheet_engine.js に撤去指定の『範囲』セクションが残存しています")
+    if _kp88.find('>文字種<') == -1 or _kp88.find('>シートの種類<') == -1 or _kp88.find('>文字種<') > _kp88.find('>シートの種類<'):
+        g88_issues.append("js/kana_print_sheet_engine.js の左インデックスで『文字種』が『シートの種類』の上に配置されていません")
+    if _kp88 != read_text('public/js/kana_print_sheet_engine.js'):
+        g88_issues.append("js/kana_print_sheet_engine.js と public/js/kana_print_sheet_engine.js が不一致です")
+    if g88_issues:
+        fail("G88: 書き方ポイントKlee One統一＆印刷比較M PLUS 1p＆かなPDF文字種上＋全一括 (FIX-104)", "; ".join(g88_issues[:5]))
+    else:
+        ok("G88: 書き方ポイント例示＆『あ』をKlee One 400統一＋印刷比較(さ・き・り)を繋がり明確なM PLUS 1pへ変更＋かなPDF左インデックスを『文字種(上)→シートの種類(全範囲まとめて)』へ整理 OK (FIX-104)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

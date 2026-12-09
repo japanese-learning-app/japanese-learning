@@ -247,25 +247,24 @@
   window.KanaPrintSheetEngine = {
     containerId: "kana-print-studio-container",
     currentType: "hiragana",   // "hiragana" | "katakana"
-    currentSet: "50on",        // "50on" | "dakuon" | "youon" | "tokushu" | "all"
+    currentSet: "all",         // 常に全範囲まとめて一括表示・出力
     currentStyle: "model",     // "model" | "trace_full" | "trace_pair" | "test" | "blank"
 
     init(containerId = "kana-print-studio-container") {
       this.containerId = containerId;
+      this.currentSet = "all";
       ensureStyles();
       this.render();
     },
 
     setType(t) {
       this.currentType = t;
-      if (t === "hiragana" && this.currentSet === "tokushu") {
-        this.currentSet = "50on";
-      }
+      this.currentSet = "all";
       this.render();
     },
 
     setSet(s) {
-      this.currentSet = s;
+      this.currentSet = "all";
       this.render();
     },
 
@@ -279,13 +278,20 @@
       if (!container) return;
 
       const isHira = (this.currentType === "hiragana");
-      const isBlankMode = (this.currentStyle === "blank");
 
       container.innerHTML = `
         <div class="pdf-studio-grid">
-          <!-- 左スリム縦1列インデックス (164px) -->
+          <!-- 左スリム縦1列インデックス (164px): 文字種(上) → シートの種類(全範囲まとめて) -->
           <div class="pdf-slim-sidebar no-print">
             <div>
+              <div class="pdf-slim-sec-title">文字種</div>
+              <div class="pdf-slim-btn-col">
+                <button type="button" class="pdf-slim-btn ${isHira ? "active-soft" : ""}" onclick="KanaPrintSheetEngine.setType('hiragana')">ひらがな</button>
+                <button type="button" class="pdf-slim-btn ${!isHira ? "active-soft" : ""}" onclick="KanaPrintSheetEngine.setType('katakana')">カタカナ</button>
+              </div>
+            </div>
+
+            <div style="border-top:1px solid #EEF2F8; padding-top:10px;">
               <div class="pdf-slim-sec-title">シートの種類</div>
               <div class="pdf-slim-btn-col">
                 <button type="button" class="pdf-slim-btn ${this.currentStyle === "model" ? "active" : ""}" onclick="KanaPrintSheetEngine.setStyle('model')">見本</button>
@@ -295,29 +301,6 @@
                 <button type="button" class="pdf-slim-btn ${this.currentStyle === "blank" ? "active" : ""}" onclick="KanaPrintSheetEngine.setStyle('blank')">練習マス</button>
               </div>
             </div>
-
-            ${!isBlankMode ? `
-            <div style="border-top:1px solid #EEF2F8; padding-top:10px;">
-              <div class="pdf-slim-sec-title">文字種</div>
-              <div class="pdf-slim-btn-col">
-                <button type="button" class="pdf-slim-btn ${isHira ? "active-soft" : ""}" onclick="KanaPrintSheetEngine.setType('hiragana')">ひらがな</button>
-                <button type="button" class="pdf-slim-btn ${!isHira ? "active-soft" : ""}" onclick="KanaPrintSheetEngine.setType('katakana')">カタカナ</button>
-              </div>
-            </div>
-
-            <div style="border-top:1px solid #EEF2F8; padding-top:10px;">
-              <div class="pdf-slim-sec-title">範囲</div>
-              <div class="pdf-slim-btn-col">
-                <button type="button" class="pdf-slim-btn ${this.currentSet === "50on" ? "active-soft" : ""}" onclick="KanaPrintSheetEngine.setSet('50on')">五十音</button>
-                <button type="button" class="pdf-slim-btn ${this.currentSet === "dakuon" ? "active-soft" : ""}" onclick="KanaPrintSheetEngine.setSet('dakuon')">濁音・半濁音</button>
-                <button type="button" class="pdf-slim-btn ${this.currentSet === "youon" ? "active-soft" : ""}" onclick="KanaPrintSheetEngine.setSet('youon')">拗音</button>
-                ${!isHira ? `
-                  <button type="button" class="pdf-slim-btn ${this.currentSet === "tokushu" ? "active-soft" : ""}" onclick="KanaPrintSheetEngine.setSet('tokushu')">外来語特殊音</button>
-                ` : ""}
-                <button type="button" class="pdf-slim-btn ${this.currentSet === "all" ? "active-soft" : ""}" onclick="KanaPrintSheetEngine.setSet('all')">全部まとめて</button>
-              </div>
-            </div>
-            ` : ""}
 
             <div style="border-top:1px solid #EEF2F8; padding-top:10px; display:flex; flex-direction:column; gap:6px;">
               <button type="button" id="btn-download-pdf" onclick="KanaPrintSheetEngine.downloadPDF()" style="width:100%; background:#283655; color:#FFFFFF; border:none; padding:9px 10px; border-radius:9px; font-weight:800; font-size:0.8rem; cursor:pointer;">
