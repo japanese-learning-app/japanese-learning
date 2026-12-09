@@ -1,6 +1,6 @@
 /* ============================================================
-   ライティングスタジオ 全面リニューアルスタイル (Theme A: 濃紺×墨 / アニメ②: 濃紺×ローズ)
-   案4: 4大ボタンホーム → PC左サイドバー / スマホ全画面最適化
+   ライティングスタジオ 完全リニューアルスタイル (Theme A: 濃紺×墨 / アニメ②: 濃紺×ローズ)
+   フォント: Klee One (400 細め) / ホーム2区分(案1) / 左サイドバー撤廃・100%フル幅
    ============================================================ */
 
 /* ---- モーダル全体（PCワイド・スマホ全画面） ---- */
@@ -21,7 +21,7 @@
   box-shadow: 0 24px 60px rgba(30, 31, 38, 0.22);
 }
 
-/* ---- ヘッダー（シンプル濃紺・英語/ふりがなボタンなし） ---- */
+/* ---- ヘッダー（シンプル濃紺・英語表記＆ふりがなボタンなし） ---- */
 .writing-studio-header {
   display: flex;
   align-items: center;
@@ -59,7 +59,7 @@
 }
 .writing-header-title {
   color: #FFFFFF;
-  font-size: 1.08rem;
+  font-size: 1.06rem;
   font-weight: 800;
   letter-spacing: 0.03em;
   white-space: nowrap;
@@ -86,54 +86,84 @@
   color: #FFFFFF;
 }
 
-/* ---- 案4: ライティングホーム画面（4大ボタンのみ・余計な見出しなし） ---- */
+/* ---- ライティングホーム画面（2区分：ひらがな・カタカナ / 漢字・案1カード・サブタイトルなし） ---- */
 .writing-home-screen {
   flex: 1;
   overflow-y: auto;
-  padding: 36px 24px;
+  padding: 28px 26px 36px;
   background: #F4F6FA;
   display: flex;
-  align-items: center;
   justify-content: center;
+  align-items: flex-start;
 }
-.writing-home-menu-list {
+.writing-home-sections {
   width: 100%;
-  max-width: 640px;
+  max-width: 880px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 28px;
+  margin: auto 0;
+}
+.writing-home-section-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+  border-bottom: 2px solid #283655;
+}
+.writing-home-section-mark {
+  font-family: 'Klee One', 'UD Digi Kyokasho N-R', 'YuKyokasho', serif;
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: #283655;
+  line-height: 1;
+}
+.writing-home-section-title {
+  font-size: 1.06rem;
+  font-weight: 800;
+  color: #1E1F26;
+  letter-spacing: 0.03em;
+}
+.writing-home-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.writing-home-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
 }
 .writing-home-btn {
   width: 100%;
   background: #FFFFFF;
   border: 1.5px solid #D9DFEA;
-  border-left: 5px solid #283655;
-  border-radius: 12px;
-  padding: 20px 22px;
+  border-radius: 13px;
+  padding: 19px 18px;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 12px;
   text-align: left;
   transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s, background 0.15s;
 }
 .writing-home-btn:hover {
   background: #F8FAFD;
-  border-color: #94A3B8;
-  border-left-color: #E11D48;
+  border-color: #283655;
   transform: translateY(-2px);
   box-shadow: 0 8px 20px rgba(40, 54, 85, 0.08);
 }
 .writing-home-btn-left {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 13px;
   min-width: 0;
 }
 .writing-home-icon {
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
   border-radius: 10px;
   background: #EEF2F8;
   color: #283655;
@@ -144,12 +174,12 @@
 }
 .writing-home-icon-kana {
   font-family: 'Klee One', 'UD Digi Kyokasho N-R', 'YuKyokasho', serif;
-  font-size: 1.55rem;
-  font-weight: 600;
+  font-size: 1.5rem;
+  font-weight: 400;
   line-height: 1;
 }
 .writing-home-btn-title {
-  font-size: 1.08rem;
+  font-size: 0.98rem;
   font-weight: 800;
   color: #1E1F26;
   letter-spacing: 0.02em;
@@ -161,74 +191,23 @@
   align-items: center;
 }
 
-/* ---- 案4: ワークスペース（PC左サイドバー＋右メイン / スマホ全幅） ---- */
+/* ---- ワークスペース（左4メニュー完全撤廃・100%フル幅） ---- */
 .writing-workspace {
   flex: 1;
   display: flex;
+  flex-direction: column;
   min-height: 0;
   overflow: hidden;
   background: #F4F6FA;
-}
-.writing-sidebar {
-  width: 224px;
-  flex-shrink: 0;
-  background: #FFFFFF;
-  border-right: 1px solid #D9DFEA;
-  padding: 14px 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  overflow-y: auto;
-}
-.kanji-main-tab-btn {
-  width: 100%;
-  background: transparent;
-  border: none;
-  border-left: 3px solid transparent;
-  padding: 11px 12px;
-  border-radius: 9px;
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: #52627A;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  text-align: left;
-  transition: all 0.15s;
-}
-.kanji-main-tab-btn:hover {
-  background: #F4F6FA;
-  color: #1E1F26;
-}
-.kanji-main-tab-btn.active {
-  background: #EEF2F8;
-  color: #283655;
-  font-weight: 800;
-  border-left-color: #283655;
-}
-.writing-nav-icon {
-  width: 22px;
-  height: 22px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-.writing-nav-icon-kana {
-  font-family: 'Klee One', 'UD Digi Kyokasho N-R', 'YuKyokasho', serif;
-  font-size: 1.05rem;
-  font-weight: 600;
-  line-height: 1;
 }
 .writing-content-body {
   flex: 1;
   min-width: 0;
   overflow-y: auto;
-  padding: 20px 24px 28px;
+  padding: 20px 26px 28px;
 }
 
-/* ---- かな練習レイアウト（PC 2列 / スマホ キャンバス最上部） ---- */
+/* ---- かな練習レイアウト（PC 2列・右370px / スマホ キャンバス最上部） ---- */
 .kana-studio-card {
   background: #FFFFFF;
   border: 1px solid #D9DFEA;
@@ -253,7 +232,7 @@
 }
 .kana-trace-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 340px;
+  grid-template-columns: minmax(0, 1fr) 374px;
   gap: 20px;
   align-items: start;
 }
@@ -279,13 +258,22 @@
   justify-content: space-between;
   gap: 8px;
   width: 100%;
+  flex-wrap: nowrap;
+}
+.kana-stage-header-left,
+.kana-stage-header-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 .kana-step-nav-btn {
   background: #FFFFFF;
   border: 1px solid #D9DFEA;
   color: #283655;
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
   border-radius: 8px;
   font-size: 0.9rem;
   font-weight: 800;
@@ -294,10 +282,152 @@
   align-items: center;
   justify-content: center;
   transition: all 0.15s;
+  flex-shrink: 0;
 }
 .kana-step-nav-btn:hover {
   background: #EEF2F8;
   border-color: #283655;
+}
+
+/* ---- かな書き取りテスト（案A: 横並び比較スタジオ） ---- */
+.kana-quiz-split-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: stretch;
+}
+.kana-quiz-pane {
+  background: #FFFFFF;
+  border: 1.5px solid #D9DFEA;
+  border-radius: 14px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ---- スリム縦1列左インデックス PDFレイアウト（かなPDF・漢字ドリルPDF共通） ---- */
+.pdf-studio-grid {
+  display: grid;
+  grid-template-columns: 164px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.pdf-slim-sidebar {
+  background: #FFFFFF;
+  border: 1px solid #D9DFEA;
+  border-radius: 12px;
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  position: sticky;
+  top: 0;
+}
+.pdf-slim-sec-title {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #52627A;
+  padding: 0 4px 5px;
+}
+.pdf-slim-btn-col {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.pdf-slim-btn {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  color: #1E1F26;
+  border: 1px solid transparent;
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+.pdf-slim-btn:hover {
+  background: #F4F6FA;
+}
+.pdf-slim-btn.active {
+  background: #283655;
+  color: #FFFFFF;
+  font-weight: 800;
+}
+.pdf-slim-btn.active-soft {
+  background: #EEF2F8;
+  color: #283655;
+  border-color: #283655;
+  font-weight: 800;
+}
+
+/* ---- 漢字ドリル専用スタイル（案1 訳⌄アコーディオン・小学生ドリルマス） ---- */
+.kdrill-example-box {
+  background: #F8FAFC;
+  border: 1px solid #D9DFEA;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.kdrill-example-row {
+  padding: 11px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+.kdrill-example-row:hover {
+  background: #F1F5FA;
+}
+.kdrill-example-chev {
+  transition: transform 0.2s ease;
+}
+.kdrill-example-box.open .kdrill-example-chev {
+  transform: rotate(180deg);
+}
+.kdrill-example-trans {
+  display: none;
+  padding: 10px 14px;
+  background: #FFFFFF;
+  border-top: 1px dashed #D9DFEA;
+  align-items: baseline;
+  gap: 8px;
+}
+.kdrill-example-box.open .kdrill-example-trans {
+  display: flex;
+}
+.kdrill-sq {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #FFFFFF;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+.kdrill-sq::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  border-top: 1px dashed #CBD5E1;
+  pointer-events: none;
+}
+.kdrill-sq::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  border-left: 1px dashed #CBD5E1;
+  pointer-events: none;
 }
 
 /* ---- 共通レベル・セグメントピル（Theme A 濃紺） ---- */
@@ -524,7 +654,7 @@
 
 .mainichi-ans-kanji {
   font-size: 2.2rem;
-  font-weight: 700;
+  font-weight: 400;
   color: #1E1F26;
   font-family: "Klee One", serif;
   margin-right: 8px;
@@ -618,7 +748,7 @@
 }
 
 /* ============================================================
-   2. JLPT漢字リスト（N1〜N5 左からN1順・Theme A）
+   2. JLPT漢字リスト（N1〜N5 左からN1順・Klee One 400）
    ============================================================ */
 .kanji-list-toolbar {
   display: flex;
@@ -651,7 +781,7 @@
 
 .kanji-tiles-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(106px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
   gap: 10px;
 }
 
@@ -675,8 +805,8 @@
 }
 
 .kanji-tile-char {
-  font-size: 2.05rem;
-  font-weight: 600;
+  font-size: 2.1rem;
+  font-weight: 400;
   color: #1E1F26;
   font-family: "Klee One", serif;
   line-height: 1.15;
@@ -737,7 +867,7 @@
 }
 
 /* ============================================================
-   3. 筆順モーダル (Theme A 濃紺×墨 / アニメ② 濃紺×ローズ)
+   3. 筆順モーダル (Theme A 濃紺×墨 / アニメ② 濃紺×ローズ / Klee One 400)
    ============================================================ */
 .kanji-stroke-modal-overlay {
   position: fixed;
@@ -891,7 +1021,7 @@
 }
 .kanji-char-badge {
   font-size: 2.2rem;
-  font-weight: 600;
+  font-weight: 400;
   color: #1E1F26;
   font-family: "Klee One", serif;
   line-height: 1;
@@ -1152,6 +1282,24 @@
     overflow-y: visible !important;
     padding-right: 0 !important;
   }
+  .kana-quiz-split-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .pdf-studio-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .pdf-slim-sidebar {
+    position: static !important;
+  }
+  .pdf-slim-btn-col {
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+  }
+  .pdf-slim-btn {
+    width: auto !important;
+    flex: 1 1 auto;
+    text-align: center !important;
+  }
 }
 
 @media (max-width: 768px) {
@@ -1170,20 +1318,21 @@
     padding: 10px 14px;
   }
   .writing-header-title {
-    font-size: 0.98rem;
+    font-size: 0.96rem;
   }
   .writing-home-screen {
-    padding: 20px 14px;
-    align-items: flex-start;
+    padding: 18px 14px 28px;
+  }
+  .writing-home-grid-3,
+  .writing-home-grid-2 {
+    grid-template-columns: 1fr;
+    gap: 10px;
   }
   .writing-home-btn {
-    padding: 16px 16px;
+    padding: 15px 15px;
   }
   .writing-home-btn-title {
-    font-size: 0.98rem;
-  }
-  .writing-sidebar {
-    display: none !important;
+    font-size: 0.94rem;
   }
   .writing-content-body {
     padding: 14px 12px 24px !important;

@@ -1,7 +1,7 @@
 {
   "version": "2026-12-09",
-  "min_protected_fixes": 98,
-  "min_regression_checks": 111,
+  "min_protected_fixes": 99,
+  "min_regression_checks": 112,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -592,6 +592,12 @@
       "category": "全画面マイリスト完全統一（通常FC・JLPT N1〜N5単語/読解/聴解・ライティング毎日テスト/漢字リストの保存＆表示を100%同一マイリストへ統合）",
       "requirement": "①js/kanji_engine.js(+public/)で毎日書き取りテストの『まちがえた』が誤ってトグル削除しないよう addSavedVocab に修正し、🔖ボタンの保存済み状態(.saved)反映＆追加/解除切替＆例文・source:'writing'付与を実装、さらにJLPT漢字リストの筆順モーダルに統一マイリスト保存ボタン(#kanji-modal-mylist-btn / toggleModalMylist)を追加すること。②jlpt_n1〜n5_vocab_cards.html(+public/)のマイリスト表示(getUnifiedStarredCards)をそのレベル限定ではなくUserProgress.getUnifiedMylist()全件（通常FC・他JLPT・ライティング・テキスト保存すべて）と件数・一覧100%一致させること。③jlpt_n1〜n5_reading.html / jlpt_n1〜n5_listening.html(+public/)の問題ブックマーク(toggleQuestionBookmark / toggleListeningBookmark)もUserProgress.addSavedVocab / removeSavedVocabへ連動同期させること。④app.html(+public/+📱_日本語学習アプリ.html)の統一マイリストでライティング保存バッジ＆カウント/フィルタ完全一致を維持すること",
       "automated_check": "verify_all_regressions.py:G82"
+    },
+    {
+      "id": "FIX-099",
+      "category": "ライティングスタジオ v5 完成版（2区分案1ホーム・左4メニュー撤廃・Klee One 400・かなテスト案Aデフォルト非表示・PDFスリム縦1列5種・新設漢字ドリル＆案1訳⌄アコーディオン＆漢字ドリルPDFなまえ欄なし）",
+      "requirement": "①app.html(+public/+📱_日本語学習アプリ.html)のライティングホームを『ひらがな・カタカナ（見本・書き順練習 / 書き取りテスト / 練習プリントPDF）』と『漢字（JLPT 漢字一覧 / 漢字ドリル / 漢字ドリル プリントPDF / 毎日書き取りテスト）』の2区分案1カード（サブタイトルなし）へ刷新し、開いた後の左4メニュー(.writing-sidebar)を完全撤廃して全画面フル幅＋戻るボタンでホーム復帰にすること。②全かな・漢字・ドリル・PDFの手書きフォントを Klee One (font-weight: 400 細め)に統一し、かな練習ステージヘッダー(.kana-stage-header)の1行維持とかな書き取りテスト案A(.kana-quiz-split-grid・デフォルト答え非表示・英語UI撤去)を実装すること。③js/kana_print_sheet_engine.js(+public/)をスリム縦1列左インデックス(.pdf-slim-sidebar)＋5種（見本［濃・空欄なし］/ なぞる（全体）/ なぞる＋空欄 / テスト / 練習マス）へ刷新し『五十音形式』を撤去すること。④js/kanji_engine.js(+public/)にJLPT_DAILY_KANJI_DATA(N1〜N5 Day連動)ベースの小学生ドリル形式『漢字ドリル(KanjiDrillEngine)』（案1 訳⌄ピルアコーディオン .kdrill-example-box・お手本/なぞって書く/じぶんで書く・確認問題・統一マイリスト連動）と『漢字ドリル プリントPDF(KanjiDrillPdfEngine)』（スリム左インデックス・なまえ欄なし・A4横2枚組＋かくにんテスト）を新設すること",
+      "automated_check": "verify_all_regressions.py:G83"
     }
   ]
 }

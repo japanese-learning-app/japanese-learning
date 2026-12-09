@@ -4410,8 +4410,8 @@ window.addEventListener('load', () => {
             g81_issues.append("#modal-writing 内に不要な英語タイトルが残存しています")
         if 'stepKanaSelection(-1)' not in _w_block or 'stepKanaSelection(1)' not in _w_block:
             g81_issues.append("かな練習ステージの前/次ナビボタン(stepKanaSelection)がありません")
-    if 'showWritingHome()' not in _app81 or '.writing-sidebar' not in _app81:
-        g81_issues.append("app.html に showWritingHome() または PC左サイドバーCSS(.writing-sidebar)が不足しています")
+    if 'showWritingHome()' not in _app81 or 'handleWritingBack()' not in _app81:
+        g81_issues.append("app.html に showWritingHome() または handleWritingBack() が不足しています")
     if read_text('app.html') != read_text('public/app.html'):
         g81_issues.append("app.html と public/app.html が不一致です")
 
@@ -4424,7 +4424,7 @@ window.addEventListener('load', () => {
         g81_issues.append("js/kanji_engine.js と public/js/kanji_engine.js が不一致です")
 
     _kp81 = read_text('js/kana_print_sheet_engine.js')
-    for _req81 in ('current50onLayout: "pair"', '50on_p1', '50on_p2', 'kana-glyph-single', 'font-size: 56px', '20.5mm', 'kana-handwriting-glyph'):
+    for _req81 in ('trace_pair', '50on_p1', '50on_p2', 'kana-glyph-single', 'font-size: 56px', '20.5mm', 'kana-handwriting-glyph'):
         if _req81 not in _kp81:
             g81_issues.append(f"js/kana_print_sheet_engine.js に必須要素({_req81})がありません")
     if '#38BDF8' in _kp81:
@@ -4433,9 +4433,9 @@ window.addEventListener('load', () => {
         g81_issues.append("js/kana_print_sheet_engine.js と public/js/kana_print_sheet_engine.js が不一致です")
 
     if g81_issues:
-        fail("G81: ライティング全面リニューアル（案4・Theme A・アニメ②・PDF拡大＆五十音2枚組）(FIX-097)", "; ".join(g81_issues[:5]))
+        fail("G81: ライティング全面リニューアル（Theme A・アニメ②・PDF拡大＆五十音2枚組）(FIX-097)", "; ".join(g81_issues[:5]))
     else:
-        ok("G81: ライティング全面リニューアル（案4 4大ボタンホーム→PC左ナビ/スマホ全画面・『あ』アイコン・ふりがな＆英語表記撤去・Theme A・アニメ②濃紺×ローズ・PDF文字拡大＆五十音2枚組なぞり＋空欄）OK (FIX-097)")
+        ok("G81: ライティング全面リニューアル（ホーム画面→戻るナビ・『あ』アイコン・ふりがな＆英語表記撤去・Theme A・アニメ②濃紺×ローズ・PDF文字拡大＆五十音2枚組なぞり＋空欄）OK (FIX-097)")
 
     # -----------------------------------------------------------------
     # [G82] 全画面マイリスト完全統一（通常FC・JLPT N1〜N5単語/読解/聴解・ライティング）(FIX-098)
@@ -4475,6 +4475,81 @@ window.addEventListener('load', () => {
         fail("G82: 全画面マイリスト完全統一（通常FC・JLPT単語/読解/聴解・ライティング）(FIX-098)", "; ".join(g82_issues[:5]))
     else:
         ok("G82: 全画面マイリスト完全統一（ライティング毎日テスト誤削除修正＆漢字リスト★追加・JLPT N1〜N5単語FCの統一マイリスト全件表示・読解/聴解ブックマーク同期・ホーム分類整合）OK (FIX-098)")
+
+    # -----------------------------------------------------------------
+    # [G83] ライティング v5 完成版（2区分ホーム・左4メニュー撤廃・Klee One 400・かなテスト案Aデフォルト非表示・PDFスリム1列5種・新設漢字ドリル＆案1訳⌄アコーディオン＆漢字ドリルPDFなまえ欄なし）(FIX-099)
+    # -----------------------------------------------------------------
+    g83_issues = []
+    _app83 = read_text('app.html')
+    _w83_s = _app83.find('id="modal-writing"')
+    _w83_e = _app83.find('id="modal-curriculum"', _w83_s) if _w83_s != -1 else -1
+    _w83_blk = _app83[_w83_s:_w83_e] if (_w83_s != -1 and _w83_e != -1) else ''
+    for _tok83 in (
+        'writing-home-sections',
+        'ひらがな・カタカナ',
+        '見本・書き順練習',
+        '書き取りテスト',
+        '練習プリント (PDF)',
+        'JLPT 漢字一覧',
+        '漢字ドリル',
+        '漢字ドリル プリント (PDF)',
+        '毎日書き取りテスト',
+        'id="kanji-drill-container"',
+        'id="kanji-drill-pdf-container"',
+        'kana-stage-header-left',
+    ):
+        if _tok83 not in _w83_blk:
+            g83_issues.append(f"app.html #modal-writing に v5 必須要素({_tok83})が欠落しています")
+    if 'writing-sidebar' in _w83_blk:
+        g83_issues.append("app.html #modal-writing に撤廃指定の左4メニュー(.writing-sidebar)が残存しています")
+    for _qtok83 in ('kana-quiz-split-grid', 'isAnswerRevealed: false', 'KanjiDrillEngine.init', 'KanjiDrillPdfEngine.init'):
+        if _qtok83 not in _app83:
+            g83_issues.append(f"app.html に v5 機能({_qtok83})が欠落しています")
+    if 'Script:' in _app83[_app83.find('const KanaWritingQuiz'):_app83.find('const KanaWritingQuiz') + 12000]:
+        g83_issues.append("KanaWritingQuiz に不要な英語UI(Script:)が残存しています")
+
+    _ke83 = read_text('js/kanji_engine.js')
+    for _ktok83 in (
+        'window.KanjiDrillEngine =',
+        'window.KanjiDrillPdfEngine =',
+        'kdrill-example-box',
+        'kdrill-example-chev',
+        'toggleTranslation()',
+        'pdf-slim-sidebar',
+        'kpdf-glyph',
+        'font-weight: 400',
+    ):
+        if _ktok83 not in _ke83:
+            g83_issues.append(f"js/kanji_engine.js に新設漢字ドリル/PDF必須要素({_ktok83})が欠落しています")
+    if 'なまえ：' in _ke83:
+        g83_issues.append("js/kanji_engine.js の漢字ドリルPDFに不要な『なまえ：』欄が残存しています")
+    if _ke83 != read_text('public/js/kanji_engine.js'):
+        g83_issues.append("js/kanji_engine.js と public/js/kanji_engine.js が不一致です")
+
+    _kp83 = read_text('js/kana_print_sheet_engine.js')
+    for _ptok83 in (
+        'pdf-slim-sidebar',
+        "setStyle('model')",
+        "setStyle('trace_full')",
+        "setStyle('trace_pair')",
+        "setStyle('test')",
+        "setStyle('blank')",
+        'なぞる（全体）',
+        'なぞる＋空欄',
+        '練習マス',
+        'font-weight: 400;',
+    ):
+        if _ptok83 not in _kp83:
+            g83_issues.append(f"js/kana_print_sheet_engine.js にスリム1列5種仕様({_ptok83})が欠落しています")
+    if '五十音形式' in _kp83:
+        g83_issues.append("js/kana_print_sheet_engine.js に撤廃指定の『五十音形式』が残存しています")
+    if _kp83 != read_text('public/js/kana_print_sheet_engine.js'):
+        g83_issues.append("js/kana_print_sheet_engine.js と public/js/kana_print_sheet_engine.js が不一致です")
+
+    if g83_issues:
+        fail("G83: ライティング v5 完成版（2区分ホーム・Klee One 400・かなテスト案A・PDFスリム5種・新設漢字ドリル＆PDF）(FIX-099)", "; ".join(g83_issues[:5]))
+    else:
+        ok("G83: ライティング v5 完成版（2区分ホーム・左4メニュー撤廃・Klee One 400・かなテスト案Aデフォルト非表示・PDFスリム1列5種・新設漢字ドリル＆案1訳⌄アコーディオン＆漢字ドリルPDFなまえ欄なし）OK (FIX-099)")
 
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
