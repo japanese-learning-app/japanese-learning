@@ -8,6 +8,21 @@
   const KANJI_CACHE = {};
   const NS = "http://www.w3.org/2000/svg";
   const GRID = 109;
+  const SPK_LINE_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
+  const SPK_CIRCLE_STYLE = 'width:32px; height:32px; border-radius:50%; background:#EEF2F8; border:1px solid #D9DFEA; color:#283655; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; flex-shrink:0; padding:0;';
+
+  function formatHighlightSentence(q) {
+    const raw = String((q && (q.fullSentence || (q.questionSentence || '').replace(/{|}/g, ''))) || '').trim();
+    const target = String((q && (q.fullWord || q.kanji)) || '').trim();
+    if (!raw) return '';
+    if (target && raw.includes(target)) {
+      const idx = raw.indexOf(target);
+      return escapeHtmlText(raw.slice(0, idx)) +
+        `<strong style="color:#1E1F26; font-weight:800; border-bottom:2px solid #E11D48; padding-bottom:1px;">${escapeHtmlText(target)}</strong>` +
+        escapeHtmlText(raw.slice(idx + target.length));
+    }
+    return escapeHtmlText(raw);
+  }
 
   function svgEl(name, attrs) {
     const n = document.createElementNS(NS, name);
@@ -536,8 +551,8 @@
                   <div class="kanji-example-card">
                     <div class="kanji-example-word-row">
                       <span class="kanji-example-word">${rubyWord}</span>
-                      <button class="kanji-example-audio-btn" onclick="playGoogleTTS('${escapedJa}')" title="音声を聴く">
-                        🔊 発音
+                      <button class="kanji-example-audio-btn" onclick="playGoogleTTS('${escapedJa}')" title="音声を聴く" style="display:inline-flex; align-items:center; gap:4px;">
+                        ${SPK_LINE_SVG} 発音
                       </button>
                     </div>
                     <div class="kanji-example-ja">${rubyJa}</div>
@@ -1048,8 +1063,8 @@
                   <div class="mainichi-sentence" style="margin:0;">${sentenceHtml}</div>
                 </div>
                 <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
-                  <button type="button" onclick="playGoogleTTS('${escapeJsStr(cleanSent)}')" title="問題文を聞く" style="background:#EEF2F8; border:1px solid #D9DFEA; border-radius:8px; font-size:0.9rem; cursor:pointer; padding:5px 10px; color:#283655; font-weight:700;">
-                    🔊
+                  <button type="button" onclick="playGoogleTTS('${escapeJsStr(cleanSent)}')" title="問題文を聞く" style="${SPK_CIRCLE_STYLE}">
+                    ${SPK_LINE_SVG}
                   </button>
                   <button type="button" class="mainichi-bookmark-btn ${isSaved ? 'saved' : ''}" id="btn-quiz-bookmark" onclick="MainichiKanjiQuiz.toggleBookmark()" title="マイリストに保存 / 解除" style="font-size:0.78rem; font-weight:800; padding:5px 11px; border-radius:8px; border:1.5px solid ${isSaved ? '#F59E0B' : '#D9DFEA'}; background:${isSaved ? '#FEF3C7' : '#FFFFFF'}; color:${isSaved ? '#92400E' : '#283655'}; white-space:nowrap;">
                     ${isSaved ? '★ 保存済' : '☆ マイリスト'}
@@ -1082,7 +1097,7 @@
                     ${q.meaning ? `<span style="font-size:0.84rem; color:#52627A; font-weight:600;">${escapeHtmlText(q.meaning)}</span>` : ''}
                   </div>
                   <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                    <button type="button" onclick="playGoogleTTS('${escapeJsStr(cleanWord)}')" title="単語を聞く" style="background:#FFFFFF; border:1px solid #D9DFEA; border-radius:8px; font-size:0.82rem; cursor:pointer; padding:5px 10px; color:#283655; font-weight:700;">🔊</button>
+                    <button type="button" onclick="playGoogleTTS('${escapeJsStr(cleanWord)}')" title="単語を聞く" style="${SPK_CIRCLE_STYLE}">${SPK_LINE_SVG}</button>
                     ${kanjiChars.slice(0, 2).map(kc => `
                       <button type="button" class="mainichi-stroke-modal-btn" onclick="KanjiEngine.openStrokeModal('${escapeJsStr(kc)}')">
                         「${escapeHtmlText(kc)}」の筆順
@@ -1091,26 +1106,26 @@
                   </div>
                 </div>
 
-                <!-- 例文（案1: 訳 ⌄ アコーディオン） -->
-                <div class="kdrill-example-box" id="mainichi-example-box" style="margin-bottom:12px; background:#FFFFFF;">
+                <!-- 例文（案1完全再現: 赤下線 ＋ 丸線アイコンスピーカー ＋ 訳 ⌄ ピル） -->
+                <div class="kdrill-example-box" id="mainichi-example-box" style="margin-bottom:12px; background:#F8FAFC; border:1px solid #D9DFEA; border-radius:10px;">
                   <div class="kdrill-example-row" onclick="document.getElementById('mainichi-example-box')?.classList.toggle('open')">
-                    <div style="display:flex; align-items:center; gap:8px; min-width:0; flex:1; flex-wrap:wrap;">
-                      <span style="background:#EEF2F8; color:#283655; font-size:0.72rem; font-weight:800; padding:2px 8px; border-radius:6px; flex-shrink:0;">例文</span>
-                      <span style="font-size:1.02rem; font-weight:600; color:#1E1F26; line-height:1.9;">${q.rubySentence || escapeHtmlText(cleanSent)}</span>
+                    <div style="display:flex; align-items:center; gap:9px; min-width:0; flex:1; flex-wrap:wrap;">
+                      <span style="background:#EEF2F8; color:#283655; font-size:0.72rem; font-weight:800; padding:2px 8px; border-radius:5px; flex-shrink:0;">例文</span>
+                      <span style="font-size:0.96rem; font-weight:700; color:#1E1F26; line-height:1.65;">${formatHighlightSentence(q)}</span>
                     </div>
                     <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
-                      <button type="button" onclick="event.stopPropagation(); playGoogleTTS('${escapeJsStr(cleanSent)}');" title="例文を聞く" style="background:#F8FAFC; border:1px solid #D9DFEA; color:#283655; border-radius:7px; padding:4px 9px; font-size:0.82rem; cursor:pointer;">🔊</button>
+                      <button type="button" onclick="event.stopPropagation(); playGoogleTTS('${escapeJsStr(cleanSent)}');" title="例文を聞く" style="${SPK_CIRCLE_STYLE}">${SPK_LINE_SVG}</button>
                       ${q.translation ? `
-                      <button type="button" onclick="event.stopPropagation(); document.getElementById('mainichi-example-box')?.classList.toggle('open');" style="background:#F8FAFC; border:1px solid #D9DFEA; color:#283655; border-radius:999px; padding:4px 10px; font-size:0.75rem; font-weight:800; cursor:pointer; display:inline-flex; align-items:center; gap:4px;">
+                      <button type="button" onclick="event.stopPropagation(); document.getElementById('mainichi-example-box')?.classList.toggle('open');" style="display:inline-flex; align-items:center; gap:4px; background:#FFFFFF; border:1px solid #C5D2E4; color:#283655; padding:5px 10px; border-radius:8px; font-size:0.78rem; font-weight:800; cursor:pointer; white-space:nowrap;">
                         <span>訳</span>
-                        <svg class="kdrill-example-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        <svg class="kdrill-example-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
                       </button>
                       ` : ''}
                     </div>
                   </div>
                   ${q.translation ? `
                   <div class="kdrill-example-trans">
-                    <span style="font-size:0.72rem; font-weight:800; color:#52627A; background:#EEF2F8; padding:1px 7px; border-radius:5px; flex-shrink:0;">訳</span>
+                    <span style="font-size:0.72rem; font-weight:800; color:#52627A; flex-shrink:0;">訳</span>
                     <span style="font-size:0.86rem; color:#334155; font-weight:600; line-height:1.5;">${escapeHtmlText(q.translation)}</span>
                   </div>
                   ` : ''}
@@ -1869,7 +1884,7 @@
             </div>
 
             <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-              <button type="button" onclick="playGoogleTTS('${escapeJsStr(wordText)}')" title="発音を聞く" style="background:#EEF2F8; border:1px solid #D9DFEA; color:#283655; border-radius:8px; padding:6px 11px; font-size:0.82rem; font-weight:700; cursor:pointer;">🔊 発音</button>
+              <button type="button" onclick="playGoogleTTS('${escapeJsStr(wordText)}')" title="発音を聞く" style="background:#EEF2F8; border:1px solid #D9DFEA; color:#283655; border-radius:8px; padding:6px 11px; font-size:0.82rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:5px;">${SPK_LINE_SVG} 発音</button>
               ${kanjiChars.slice(0, 3).map(kc => `
                 <button type="button" onclick="KanjiEngine.openStrokeModal('${escapeJsStr(kc)}')" style="background:#FFFFFF; border:1px solid #C5D2E4; color:#283655; border-radius:8px; padding:6px 10px; font-size:0.8rem; font-weight:700; cursor:pointer;">「${escapeHtmlText(kc)}」の筆順</button>
               `).join('')}
@@ -1879,27 +1894,27 @@
             </div>
           </div>
 
-          <!-- 例文ボックス（案1: 訳 ⌄ アコーディオン） -->
+          <!-- 例文ボックス（案1完全再現: 赤下線 ＋ 丸線アイコンスピーカー ＋ 訳 ⌄ ピル） -->
           <div class="kdrill-example-box ${this.isTranslationOpen ? 'open' : ''}" id="kdrill-example-box">
             <div class="kdrill-example-row" onclick="KanjiDrillEngine.toggleTranslation()">
               <div style="display:flex; align-items:center; gap:9px; min-width:0; flex:1; flex-wrap:wrap;">
-                <span style="background:#EEF2F8; color:#283655; font-size:0.72rem; font-weight:800; padding:2px 8px; border-radius:6px; flex-shrink:0;">例文</span>
-                <span style="font-size:1.05rem; font-weight:600; color:#1E1F26; line-height:1.9;">${q.rubySentence || escapeHtmlText(fullSent)}</span>
+                <span style="background:#EEF2F8; color:#283655; font-size:0.72rem; font-weight:800; padding:2px 8px; border-radius:5px; flex-shrink:0;">例文</span>
+                <span style="font-size:0.98rem; font-weight:700; color:#1E1F26; line-height:1.65;">${formatHighlightSentence(q)}</span>
               </div>
               <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
-                <button type="button" onclick="event.stopPropagation(); playGoogleTTS('${escapeJsStr(fullSent)}');" title="例文の音声を聞く" style="background:#FFFFFF; border:1px solid #D9DFEA; color:#283655; border-radius:7px; padding:4px 9px; font-size:0.84rem; cursor:pointer; font-weight:700;">🔊</button>
+                <button type="button" onclick="event.stopPropagation(); playGoogleTTS('${escapeJsStr(fullSent)}');" title="例文の音声を聞く" style="${SPK_CIRCLE_STYLE}">${SPK_LINE_SVG}</button>
                 ${q.translation ? `
-                <button type="button" onclick="event.stopPropagation(); KanjiDrillEngine.toggleTranslation();" style="background:#FFFFFF; border:1px solid #D9DFEA; color:#283655; border-radius:999px; padding:4px 10px; font-size:0.76rem; font-weight:800; cursor:pointer; display:inline-flex; align-items:center; gap:4px;">
+                <button type="button" onclick="event.stopPropagation(); KanjiDrillEngine.toggleTranslation();" style="display:inline-flex; align-items:center; gap:4px; background:#FFFFFF; border:1px solid #C5D2E4; color:#283655; padding:5px 10px; border-radius:8px; font-size:0.78rem; font-weight:800; cursor:pointer; white-space:nowrap;">
                   <span>訳</span>
-                  <svg class="kdrill-example-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                  <svg class="kdrill-example-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
                 </button>
                 ` : ''}
               </div>
             </div>
             ${q.translation ? `
             <div class="kdrill-example-trans">
-              <span style="font-size:0.72rem; font-weight:800; color:#52627A; background:#EEF2F8; padding:1px 7px; border-radius:5px; flex-shrink:0;">訳</span>
-              <span style="font-size:0.88rem; color:#334155; font-weight:600; line-height:1.5;">${escapeHtmlText(q.translation)}</span>
+              <span style="font-size:0.72rem; font-weight:800; color:#52627A; flex-shrink:0;">訳</span>
+              <span style="font-size:0.86rem; color:#334155; font-weight:600; line-height:1.5;">${escapeHtmlText(q.translation)}</span>
             </div>
             ` : ''}
           </div>
@@ -1979,7 +1994,7 @@
                       <span style="font-weight:800; color:#283655; margin-right:6px;">${idx + 1}.</span>${sentenceHtml}
                     </div>
                     <div style="display:flex; align-items:center; gap:6px;">
-                      <button type="button" onclick="playGoogleTTS('${escapeJsStr(fullSent)}')" title="聞く" style="background:#FFFFFF; border:1px solid #D9DFEA; color:#283655; border-radius:7px; padding:4px 9px; font-size:0.82rem; cursor:pointer;">🔊</button>
+                      <button type="button" onclick="playGoogleTTS('${escapeJsStr(fullSent)}')" title="聞く" style="${SPK_CIRCLE_STYLE}">${SPK_LINE_SVG}</button>
                       <button type="button" onclick="KanjiDrillEngine.clearCanvasBySelector('.kdrill-check-q-${idx}')" style="background:#FFFFFF; border:1px solid #D9DFEA; color:#52627A; border-radius:7px; padding:4px 9px; font-size:0.76rem; font-weight:700; cursor:pointer;">消去</button>
                       <button type="button" id="kdrill-check-btn-${idx}" onclick="KanjiDrillEngine.toggleCheckAnswer(${idx})" style="background:#283655; color:#FFFFFF; border:none; border-radius:7px; padding:5px 12px; font-size:0.78rem; font-weight:800; cursor:pointer;">
                         ${isOpen ? '答えを隠す' : '答えを見る'}

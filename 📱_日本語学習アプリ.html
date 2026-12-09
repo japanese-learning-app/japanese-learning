@@ -826,9 +826,9 @@
 }
 .btn-check-ng {
   flex: 1;
-  background: #FDF2F5;
-  color: #9F3B54;
-  border: 1.5px solid #E4A3B3;
+  background: #FFFDF2;
+  color: #7C6A2A;
+  border: 1.5px solid #E7DDA8;
   padding: 11px 16px;
   border-radius: 9999px;
   font-size: 0.9rem;
@@ -837,9 +837,9 @@
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 .btn-check-ng:hover {
-  background: #F9E1E8;
-  border-color: #C7657E;
-  color: #872942;
+  background: #FBF4D4;
+  border-color: #D3BE6A;
+  color: #63531C;
 }
 
 .mainichi-nav-bar {
@@ -1536,13 +1536,13 @@ rt {
   box-shadow: 0 6px 16px rgba(40, 54, 85, 0.1);
 }
 .writing-tips-start-tag {
-  background: #FFF1F3;
-  color: #E11D48;
+  background: #EEF2F8;
+  color: #283655;
   font-size: 0.7rem;
   font-weight: 800;
-  padding: 2px 9px;
+  padding: 3px 10px;
   border-radius: 999px;
-  border: 1px solid #FECDD3;
+  border: 1px solid #C5D2E4;
   white-space: nowrap;
   flex-shrink: 0;
 }
@@ -6705,44 +6705,44 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
 <!-- モーダル: ライティング（ホーム2区分・左メニュー撤廃・100%フル幅・Klee One 400） -->
 <div class="app-modal-overlay" id="modal-writing" onclick="closeModalOnBg(event, 'writing')">
   <div class="app-modal-box kanji-main-modal-box">
-    <!-- 固定ヘッダー（シンプル濃紺・英語表記＆ふりがなボタンなし） -->
+    <!-- 固定ヘッダー（シンプル濃紺・英語デフォルト） -->
     <div class="writing-studio-header">
       <div class="writing-header-left">
         <button id="writing-header-back-btn" class="writing-header-back-btn" onclick="handleWritingBack()">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-          <span id="writing-header-back-label">ホーム</span>
+          <span id="writing-header-back-label">Home</span>
         </button>
-        <div id="writing-header-title" class="writing-header-title">ライティング</div>
+        <div id="writing-header-title" class="writing-header-title">Writing</div>
       </div>
-      <button class="writing-header-close" onclick="closeModal('writing')" aria-label="閉じる">✕</button>
+      <button class="writing-header-close" onclick="closeModal('writing')" aria-label="Close">✕</button>
     </div>
 
-    <!-- ライティングホーム画面（案1カード・2区分：ひらがな・カタカナ / 漢字・サブタイトルなし） -->
+    <!-- ライティングホーム画面（英語デフォルト・2区分：Hiragana & Katakana / Kanji） -->
     <div id="writing-home-screen" class="writing-home-screen">
       <div class="writing-home-sections">
         <!-- 案A: 書き方のポイント（とめ・はね・はらい）バナー -->
         <button type="button" class="writing-tips-home-banner" id="writing-home-btn-tips" onclick="switchWritingTab('tips')">
           <div style="display:flex; align-items:center; gap:11px; flex-wrap:wrap; min-width:0;">
-            <span class="writing-tips-start-tag" data-dp-i18n="wTipsTag">はじめての方へ</span>
+            <span class="writing-tips-start-tag">START HERE</span>
             <div style="min-width:0;">
-              <div style="font-weight:800; font-size:0.93rem; color:#1E1F26;" data-dp-i18n="wTipsTitle">書き方のポイント（とめ・はね・はらい）</div>
-              <div style="font-size:0.76rem; color:#52627A; margin-top:2px;" data-dp-i18n="wTipsSub">3つの画のおわり方・マスのバランス・手書きと印刷のちがい</div>
+              <div style="font-weight:800; font-size:0.93rem; color:#1E1F26;">Writing Tips: Tome, Hane, Harai &amp; Basics</div>
+              <div style="font-size:0.76rem; color:#52627A; margin-top:2px;">3 stroke endings, box balance, and handwritten vs. printed shapes</div>
             </div>
           </div>
-          <span style="background:#283655; color:#FFFFFF; font-size:0.76rem; font-weight:800; padding:6px 13px; border-radius:8px; white-space:nowrap; flex-shrink:0;" data-dp-i18n="wTipsBtn">ポイントを見る →</span>
+          <span style="background:#283655; color:#FFFFFF; font-size:0.76rem; font-weight:800; padding:6px 13px; border-radius:8px; white-space:nowrap; flex-shrink:0;">Read Guide →</span>
         </button>
 
-        <!-- セクション1: ひらがな・カタカナ -->
+        <!-- セクション1: Hiragana & Katakana -->
         <div>
           <div class="writing-home-section-head">
             <span class="writing-home-section-mark" aria-hidden="true">あ</span>
-            <span class="writing-home-section-title" data-dp-i18n="wSecKana">ひらがな・カタカナ</span>
+            <span class="writing-home-section-title">Hiragana &amp; Katakana</span>
           </div>
           <div class="writing-home-grid-3">
             <button type="button" class="writing-home-btn" id="writing-home-btn-kana" onclick="switchWritingTab('kana')">
               <div class="writing-home-btn-left">
                 <span class="writing-home-icon writing-home-icon-kana" aria-hidden="true">あ</span>
-                <span class="writing-home-btn-title" data-dp-i18n="wBtnKana">見本・書き順練習</span>
+                <span class="writing-home-btn-title">Chart &amp; Stroke Order</span>
               </div>
               <span class="writing-home-arrow" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -6754,7 +6754,7 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
                 <span class="writing-home-icon" aria-hidden="true">
                   <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
                 </span>
-                <span class="writing-home-btn-title" data-dp-i18n="wBtnKanaQuiz">書き取りテスト</span>
+                <span class="writing-home-btn-title">Writing Quiz</span>
               </div>
               <span class="writing-home-arrow" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -6766,7 +6766,7 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
                 <span class="writing-home-icon" aria-hidden="true">
                   <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
                 </span>
-                <span class="writing-home-btn-title" data-dp-i18n="wBtnPdf">練習プリント (PDF)</span>
+                <span class="writing-home-btn-title">Practice Sheets (PDF)</span>
               </div>
               <span class="writing-home-arrow" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -6775,11 +6775,11 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
           </div>
         </div>
 
-        <!-- セクション2: 漢字 -->
+        <!-- セクション2: Kanji -->
         <div>
           <div class="writing-home-section-head">
             <span class="writing-home-section-mark" aria-hidden="true">漢</span>
-            <span class="writing-home-section-title" data-dp-i18n="wSecKanji">漢字</span>
+            <span class="writing-home-section-title">Kanji</span>
           </div>
           <div class="writing-home-grid-2">
             <button type="button" class="writing-home-btn" id="writing-home-btn-list" onclick="switchWritingTab('list')">
@@ -6787,7 +6787,7 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
                 <span class="writing-home-icon" aria-hidden="true">
                   <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
                 </span>
-                <span class="writing-home-btn-title" data-dp-i18n="wBtnList">JLPT 漢字一覧</span>
+                <span class="writing-home-btn-title">JLPT Kanji List</span>
               </div>
               <span class="writing-home-arrow" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -6799,7 +6799,7 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
                 <span class="writing-home-icon" aria-hidden="true">
                   <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
                 </span>
-                <span class="writing-home-btn-title" data-dp-i18n="wBtnDrill">漢字ドリル</span>
+                <span class="writing-home-btn-title">Kanji Drill</span>
               </div>
               <span class="writing-home-arrow" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -6811,7 +6811,7 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
                 <span class="writing-home-icon" aria-hidden="true">
                   <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
                 </span>
-                <span class="writing-home-btn-title" data-dp-i18n="wBtnDrillPdf">漢字ドリル プリント (PDF)</span>
+                <span class="writing-home-btn-title">Kanji Drill Sheets (PDF)</span>
               </div>
               <span class="writing-home-arrow" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -6823,7 +6823,7 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
                 <span class="writing-home-icon" aria-hidden="true">
                   <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
                 </span>
-                <span class="writing-home-btn-title" data-dp-i18n="wBtnQuiz">毎日書き取りテスト</span>
+                <span class="writing-home-btn-title">Daily Writing Quiz</span>
               </div>
               <span class="writing-home-arrow" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -6901,7 +6901,7 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
                         <input type="checkbox" id="kana-numbers-toggle" checked onchange="toggleKanaNumbers()"> Numbers
                       </label>
                       <button class="kanji-btn-trace-mode" id="btn-kana-toggle-trace" onclick="toggleKanaTraceMode()">Trace Practice</button>
-                      <button type="button" onclick="openWritingTipsFrom('kana')" style="background:#FFF1F3; border:1px solid #FECDD3; color:#E11D48; padding:6px 11px; border-radius:9px; font-size:0.78rem; font-weight:800; cursor:pointer; white-space:nowrap;">? Writing Tips</button>
+                      <button type="button" onclick="openWritingTipsFrom('kana')" style="background:#EEF2F8; border:1px solid #C5D2E4; color:#283655; padding:6px 11px; border-radius:9px; font-size:0.78rem; font-weight:800; cursor:pointer; white-space:nowrap;">? Writing Tips</button>
                     </div>
 
                     <div id="kana-trace-draw-tools" style="display:none; gap:8px; width:100%; justify-content:center;">
@@ -7725,23 +7725,23 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
-<script src="database/class_vocab_data.js?v=20261209_2338"></script>
-<script src="database/jlpt_vocab_all.js?v=20261209_2338" async fetchpriority="low"></script>
-<script src="database/modern_slang_data.js?v=20261209_2338"></script>
-<script src="database/dictionary_data.js?v=20261209_2338" async fetchpriority="low"></script>
-<script src="js/smart_dictionary.js?v=20261209_2338"></script>
-<script src="js/data.js?v=20261209_2338"></script>
-<script src="auth.js?v=20261209_2338"></script>
-<script src="user_progress.js?v=20261209_2338"></script>
-<script src="js/lesson_hub.js?v=20261209_2338"></script>
+<script src="database/class_vocab_data.js?v=20261209_2347"></script>
+<script src="database/jlpt_vocab_all.js?v=20261209_2347" async fetchpriority="low"></script>
+<script src="database/modern_slang_data.js?v=20261209_2347"></script>
+<script src="database/dictionary_data.js?v=20261209_2347" async fetchpriority="low"></script>
+<script src="js/smart_dictionary.js?v=20261209_2347"></script>
+<script src="js/data.js?v=20261209_2347"></script>
+<script src="auth.js?v=20261209_2347"></script>
+<script src="user_progress.js?v=20261209_2347"></script>
+<script src="js/lesson_hub.js?v=20261209_2347"></script>
 
-<script src="database/kanji_practice_sheets_data.js?v=20261209_2338"></script>
-<script src="database/kanji_writing_quiz_data.js?v=20261209_2338"></script>
-<script src="database/kanji_daily_quiz_dataset.js?v=20261209_2338" defer onload="if(window._onKanjiDailyDataReady) window._onKanjiDailyDataReady();"></script>
-<script src="database/jlpt_kanji_data.js?v=20261209_2338"></script>
-<script src="js/kanji_engine.js?v=20261209_2338"></script>
+<script src="database/kanji_practice_sheets_data.js?v=20261209_2347"></script>
+<script src="database/kanji_writing_quiz_data.js?v=20261209_2347"></script>
+<script src="database/kanji_daily_quiz_dataset.js?v=20261209_2347" defer onload="if(window._onKanjiDailyDataReady) window._onKanjiDailyDataReady();"></script>
+<script src="database/jlpt_kanji_data.js?v=20261209_2347"></script>
+<script src="js/kanji_engine.js?v=20261209_2347"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" async fetchpriority="low"></script>
-<script src="js/kana_print_sheet_engine.js?v=20261209_2338"></script>
+<script src="js/kana_print_sheet_engine.js?v=20261209_2347"></script>
 
 <script>
 
@@ -12203,11 +12203,11 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       tips: '書き方のポイント（とめ・はね・はらい）',
       kana: 'Hiragana & Katakana | Chart & Stroke Order',
       kana_quiz: 'Hiragana & Katakana | Writing Quiz',
-      pdf: 'ひらがな・カタカナ｜練習プリント (PDF)',
-      list: '漢字｜JLPT 漢字一覧',
-      kanji_drill: '漢字｜漢字ドリル',
-      kanji_pdf: '漢字｜漢字ドリル プリント (PDF)',
-      quiz: '漢字｜毎日書き取りテスト'
+      pdf: 'Hiragana & Katakana | Practice Sheets (PDF)',
+      list: 'Kanji | JLPT Kanji List',
+      kanji_drill: 'Kanji | Kanji Drill',
+      kanji_pdf: 'Kanji | Kanji Drill Sheets (PDF)',
+      quiz: 'Kanji | Daily Writing Quiz'
     },
     en: {
       tips: 'Writing Tips: Tome, Hane, Harai',
@@ -12226,20 +12226,18 @@ Advice: Explanation in ${targetLangName} why it is corrected.
   }
 
   function refreshWritingLanguageUI() {
-    const lang = getAppUiLang();
     const backLbl = document.getElementById('writing-header-back-label');
     const titleEl = document.getElementById('writing-header-title');
     if (currentWritingView === 'home') {
-      if (backLbl) backLbl.textContent = (lang === 'en') ? 'Home' : 'ホーム';
-      if (titleEl) titleEl.textContent = (lang === 'en') ? 'Writing' : 'ライティング';
+      if (backLbl) backLbl.textContent = 'Home';
+      if (titleEl) titleEl.textContent = 'Writing';
     } else {
-      if (backLbl) backLbl.textContent = (lang === 'en' || currentWritingView === 'kana' || currentWritingView === 'kana_quiz' || currentWritingView === 'tips') ? 'Back' : '戻る';
+      if (backLbl) backLbl.textContent = 'Back';
       if (titleEl) {
         if (currentWritingView === 'tips') {
           titleEl.textContent = (writingTipsLang === 'ja') ? WRITING_TAB_TITLES.ja.tips : WRITING_TAB_TITLES.en.tips;
         } else {
-          const map = WRITING_TAB_TITLES[lang] || WRITING_TAB_TITLES.ja;
-          titleEl.textContent = map[currentWritingView] || ((lang === 'en') ? 'Writing' : 'ライティング');
+          titleEl.textContent = WRITING_TAB_TITLES.en[currentWritingView] || 'Writing';
         }
       }
     }

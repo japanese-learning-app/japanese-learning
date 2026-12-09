@@ -731,9 +731,9 @@
 }
 .btn-check-ng {
   flex: 1;
-  background: #FDF2F5;
-  color: #9F3B54;
-  border: 1.5px solid #E4A3B3;
+  background: #FFFDF2;
+  color: #7C6A2A;
+  border: 1.5px solid #E7DDA8;
   padding: 11px 16px;
   border-radius: 9999px;
   font-size: 0.9rem;
@@ -742,9 +742,9 @@
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 .btn-check-ng:hover {
-  background: #F9E1E8;
-  border-color: #C7657E;
-  color: #872942;
+  background: #FBF4D4;
+  border-color: #D3BE6A;
+  color: #63531C;
 }
 
 .mainichi-nav-bar {
@@ -1441,13 +1441,13 @@ rt {
   box-shadow: 0 6px 16px rgba(40, 54, 85, 0.1);
 }
 .writing-tips-start-tag {
-  background: #FFF1F3;
-  color: #E11D48;
+  background: #EEF2F8;
+  color: #283655;
   font-size: 0.7rem;
   font-weight: 800;
-  padding: 2px 9px;
+  padding: 3px 10px;
   border-radius: 999px;
-  border: 1px solid #FECDD3;
+  border: 1px solid #C5D2E4;
   white-space: nowrap;
   flex-shrink: 0;
 }

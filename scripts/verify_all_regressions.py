@@ -4402,8 +4402,8 @@ window.addEventListener('load', () => {
             g81_issues.append("#modal-writing に案4のホーム画面(#writing-home-screen)またはワークスペース(#writing-workspace)がありません")
         if 'class="writing-home-icon writing-home-icon-kana" aria-hidden="true">あ</span>' not in _w_block:
             g81_issues.append("ひらがな・カタカナのホームボタンアイコンが『あ』になっていません")
-        if 'id="writing-header-title" class="writing-header-title">ライティング</div>' not in _w_block:
-            g81_issues.append("ライティングヘッダーのタイトルが『ライティング』単体になっていません")
+        if 'id="writing-header-title" class="writing-header-title">Writing</div>' not in _w_block and 'id="writing-header-title" class="writing-header-title">ライティング</div>' not in _w_block:
+            g81_issues.append("ライティングヘッダーのタイトルがありません")
         if 'furigana-toggle-btn' in _w_block:
             g81_issues.append("#modal-writing 内に不要なふりがなトグルボタンが残存しています")
         if 'Writing Practice' in _w_block or 'ライティング (Writing)' in _w_block:
@@ -4486,14 +4486,13 @@ window.addEventListener('load', () => {
     _w83_blk = _app83[_w83_s:_w83_e] if (_w83_s != -1 and _w83_e != -1) else ''
     for _tok83 in (
         'writing-home-sections',
-        'ひらがな・カタカナ',
-        '見本・書き順練習',
-        '書き取りテスト',
-        '練習プリント (PDF)',
-        'JLPT 漢字一覧',
-        '漢字ドリル',
-        '漢字ドリル プリント (PDF)',
-        '毎日書き取りテスト',
+        'id="writing-home-btn-kana"',
+        'id="writing-home-btn-kana-quiz"',
+        'id="writing-home-btn-pdf"',
+        'id="writing-home-btn-list"',
+        'id="writing-home-btn-kanji-drill"',
+        'id="writing-home-btn-kanji-pdf"',
+        'id="writing-home-btn-quiz"',
         'id="kanji-drill-container"',
         'id="kanji-drill-pdf-container"',
         'kana-stage-header-left',
@@ -4534,9 +4533,9 @@ window.addEventListener('load', () => {
         "setStyle('trace_pair')",
         "setStyle('test')",
         "setStyle('blank')",
-        'なぞる（全体）',
-        'なぞる＋空欄',
-        '練習マス',
+        'Trace (Full)',
+        'Trace + Blank',
+        'Grid Paper',
         'font-weight: 400;',
     ):
         if _ptok83 not in _kp83:
@@ -4614,7 +4613,6 @@ window.addEventListener('load', () => {
         'id="writing-tab-tips"',
         'function renderWritingTipsPage()',
         'data-dp-i18n="bTextTitle"',
-        'data-dp-i18n="wBtnKana"',
         'By Study Method',
         'Balance the character nicely in the center of the box!',
         'Write in the box on the left',
@@ -4648,7 +4646,7 @@ window.addEventListener('load', () => {
             'class="action-mastered-btn',
             '>あとで復習</button>',
             '>覚えた</button>',
-            'background: #FDF2F5;',
+            'background: #FFFDF2;',
             'background: #EDF7F9;',
         ):
             if _req87 not in _gt87:
@@ -4660,14 +4658,14 @@ window.addEventListener('load', () => {
         _vc87 = read_text(f'jlpt_{_lv87}_vocab_cards.html')
         if _vc87 != read_text(f'public/jlpt_{_lv87}_vocab_cards.html'):
             g87_issues.append(f"jlpt_{_lv87}_vocab_cards.html と public/ が不一致です")
-        for _vreq87 in ('bg-[#FDF2F5]', 'border-[#E4A3B3]', 'text-[#9F3B54]', '<span>あとで復習</span>', 'bg-[#EDF7F9]', 'border-[#8ECDD9]', 'text-[#0F6B7D]', '<span>覚えた</span>'):
+        for _vreq87 in ('bg-[#FFFDF2]', 'border-[#E7DDA8]', 'text-[#7C6A2A]', '<span>あとで復習</span>', 'bg-[#EDF7F9]', 'border-[#8ECDD9]', 'text-[#0F6B7D]', '<span>覚えた</span>'):
             if _vreq87 not in _vc87:
                 g87_issues.append(f"jlpt_{_lv87}_vocab_cards.html に案1統一要素 '{_vreq87}' が欠落しています")
 
     _idx87 = read_text('index.html')
     if _idx87 != read_text('public/index.html'):
         g87_issues.append("index.html と public/index.html が不一致です")
-    for _ireq87 in ('bg-[#FDF2F5]', 'border-[#E4A3B3]', 'text-[#9F3B54]', '>あとで復習</span>', 'bg-[#EDF7F9]', 'border-[#8ECDD9]', 'text-[#0F6B7D]', '>覚えた</span>'):
+    for _ireq87 in ('bg-[#FFFDF2]', 'border-[#E7DDA8]', 'text-[#7C6A2A]', '>あとで復習</span>', 'bg-[#EDF7F9]', 'border-[#8ECDD9]', 'text-[#0F6B7D]', '>覚えた</span>'):
         if _ireq87 not in _idx87:
             g87_issues.append(f"index.html に案1統一要素 '{_ireq87}' が欠落しています")
     _appjs87 = read_text('js/app.js')
@@ -4685,7 +4683,7 @@ window.addEventListener('load', () => {
         g87_issues.append("app.html と public/app.html または 📱_日本語学習アプリ.html が不一致です")
     if 'できた（次へ）' in _ke87 or 'もういちど（復習に保存）' in _ke87:
         g87_issues.append("js/kanji_engine.js に旧ボタン表記（できた/もういちど）が残存しています")
-    for _kreq87 in ('background: #FDF2F5;', 'color: #9F3B54;', 'background: #EDF7F9;', 'color: #0F6B7D;'):
+    for _kreq87 in ('background: #FFFDF2;', 'color: #7C6A2A;', 'background: #EDF7F9;', 'color: #0F6B7D;'):
         if _kreq87 not in _kc87 or _kreq87 not in _ap87:
             g87_issues.append(f"css/kanji_style.css または app.html に案1統一カラー '{_kreq87}' が欠落しています")
     if g87_issues:
@@ -4706,14 +4704,71 @@ window.addEventListener('load', () => {
         g88_issues.append("js/kana_print_sheet_engine.js が全範囲まとめて一括(currentSet: 'all')になっていません")
     if '>範囲<' in _kp88:
         g88_issues.append("js/kana_print_sheet_engine.js に撤去指定の『範囲』セクションが残存しています")
-    if _kp88.find('>文字種<') == -1 or _kp88.find('>シートの種類<') == -1 or _kp88.find('>文字種<') > _kp88.find('>シートの種類<'):
-        g88_issues.append("js/kana_print_sheet_engine.js の左インデックスで『文字種』が『シートの種類』の上に配置されていません")
+    if _kp88.find('>Script<') == -1 or _kp88.find('>Sheet Type<') == -1 or _kp88.find('>Script<') > _kp88.find('>Sheet Type<'):
+        g88_issues.append("js/kana_print_sheet_engine.js の左インデックスで『Script』が『Sheet Type』の上に配置されていません")
     if _kp88 != read_text('public/js/kana_print_sheet_engine.js'):
         g88_issues.append("js/kana_print_sheet_engine.js と public/js/kana_print_sheet_engine.js が不一致です")
     if g88_issues:
         fail("G88: 書き方ポイントKlee One統一＆印刷比較M PLUS 1p＆かなPDF文字種上＋全一括 (FIX-104)", "; ".join(g88_issues[:5]))
     else:
-        ok("G88: 書き方ポイント例示＆『あ』をKlee One 400統一＋印刷比較(さ・き・り)を繋がり明確なM PLUS 1pへ変更＋かなPDF左インデックスを『文字種(上)→シートの種類(全範囲まとめて)』へ整理 OK (FIX-104)")
+        ok("G88: 書き方ポイント例示＆『あ』をKlee One 400統一＋印刷比較(さ・き・り)を繋がり明確なM PLUS 1pへ変更＋かなPDF左インデックスを『Script(上)→Sheet Type(全範囲まとめて)』へ整理 OK (FIX-104)")
+
+    # -----------------------------------------------------------------
+    # [G89] ライティングホーム＆かなPDF全英語化・START HERE濃紺バッジ化・案1例文(赤下線＋丸型線アイコンスピーカー)完全再現＆🔊絵文字ゼロ (FIX-105)
+    # -----------------------------------------------------------------
+    g89_issues = []
+    _app89 = read_text('app.html')
+    _w89_s = _app89.find('id="writing-home-screen"')
+    _w89_e = _app89.find('id="writing-workspace"', _w89_s) if _w89_s != -1 else -1
+    _w89_blk = _app89[_w89_s:_w89_e] if (_w89_s != -1 and _w89_e != -1) else ''
+    for _tok89 in ('START HERE', 'Hiragana &amp; Katakana', 'Chart &amp; Stroke Order', 'Writing Quiz', 'Practice Sheets (PDF)', 'JLPT Kanji List', 'Kanji Drill', 'Kanji Drill Sheets (PDF)', 'Daily Writing Quiz'):
+        if _tok89 not in _w89_blk:
+            g89_issues.append(f"app.html #writing-home-screen に英語表記({_tok89})がありません")
+    _kc89 = read_text('css/kanji_style.css')
+    if '.writing-tips-start-tag {\n  background: #EEF2F8;\n  color: #283655;' not in _kc89:
+        g89_issues.append("css/kanji_style.css の .writing-tips-start-tag が濃紺テーマ(#EEF2F8/#283655)になっていません")
+    _kp89 = read_text('js/kana_print_sheet_engine.js')
+    for _pt89 in ('>Script<', '>Hiragana<', '>Katakana<', '>Sheet Type<', '>Model<', '>Trace (Full)<', '>Trace + Blank<', '>Test<', '>Grid Paper<', 'Download PDF (A4)'):
+        if _pt89 not in _kp89:
+            g89_issues.append(f"js/kana_print_sheet_engine.js に英語UI({_pt89})がありません")
+    _ke89 = read_text('js/kanji_engine.js')
+    if '🔊' in _ke89:
+        g89_issues.append("js/kanji_engine.js に絵文字スピーカー(🔊)が残存しています")
+    for _kt89 in ('SPK_LINE_SVG', 'SPK_CIRCLE_STYLE', 'function formatHighlightSentence(q)', 'border-bottom:2px solid #E11D48'):
+        if _kt89 not in _ke89:
+            g89_issues.append(f"js/kanji_engine.js に案1例文/丸型線アイコンスピーカー({_kt89})がありません")
+    if _ke89 != read_text('public/js/kanji_engine.js'):
+        g89_issues.append("js/kanji_engine.js と public/js/kanji_engine.js が不一致です")
+    if g89_issues:
+        fail("G89: ライティングホーム＆かなPDF全英語化・START HERE濃紺化・案1例文＆線アイコンスピーカー統一 (FIX-105)", "; ".join(g89_issues[:5]))
+    else:
+        ok("G89: ライティングホーム＆かなPDF全英語化＋START HERE濃紺バッジ化(#EEF2F8/#283655)＋案1例文(赤下線＋丸型線アイコンSVGスピーカー＋訳⌄)完全再現＆js/kanji_engine.js絵文字スピーカー🔊ゼロ OK (FIX-105)")
+
+    # -----------------------------------------------------------------
+    # [G90] 「あとで復習」ボタン全画面を案Y1バニラクリーム(#FFFDF2/#E7DDA8/#7C6A2A)へ統一（覚えた＝ティールブルー維持） (FIX-106)
+    # -----------------------------------------------------------------
+    g90_issues = []
+    for _lv90 in ('n1', 'n2', 'n3', 'n4', 'n5'):
+        _gt90 = read_text(f'jlpt_{_lv90}_grammar_textbook.html')
+        for _yreq90 in ('background: #FFFDF2;', 'border: 1.5px solid #E7DDA8;', 'color: #7C6A2A;', 'background: #FBF4D4;', 'border-color: #D3BE6A;'):
+            if _yreq90 not in _gt90:
+                g90_issues.append(f"jlpt_{_lv90}_grammar_textbook.html にY1バニラクリーム '{_yreq90}' が欠落しています")
+        if '#FDF2F5' in _gt90:
+            g90_issues.append(f"jlpt_{_lv90}_grammar_textbook.html に旧さくらローズ '#FDF2F5' が残存しています")
+        _vc90 = read_text(f'jlpt_{_lv90}_vocab_cards.html')
+        if 'bg-[#FFFDF2] hover:bg-[#FBF4D4] border-[1.5px] border-[#E7DDA8] text-[#7C6A2A]' not in _vc90 or '#FDF2F5' in _vc90:
+            g90_issues.append(f"jlpt_{_lv90}_vocab_cards.html の『あとで復習』がY1バニラクリームになっていません")
+    _idx90 = read_text('index.html')
+    if 'bg-[#FFFDF2] hover:bg-[#FBF4D4] border-[1.5px] border-[#E7DDA8] text-[#7C6A2A]' not in _idx90 or '#FDF2F5' in _idx90:
+        g90_issues.append("index.html の『あとで復習』がY1バニラクリームになっていません")
+    for _kf90 in ('css/kanji_style.css', 'app.html', 'public/app.html', '📱_日本語学習アプリ.html'):
+        _kt90 = read_text(_kf90)
+        if 'background: #FFFDF2;\n  color: #7C6A2A;\n  border: 1.5px solid #E7DDA8;' not in _kt90:
+            g90_issues.append(f"{_kf90} の .btn-check-ng がY1バニラクリームになっていません")
+    if g90_issues:
+        fail("G90: 全画面『あとで復習』ボタン 案Y1バニラクリーム統一 (FIX-106)", "; ".join(g90_issues[:5]))
+    else:
+        ok("G90: JLPT N1〜N5文法テキスト・漢字テスト・通常FC・JLPT N1〜N5単語FC全画面の『あとで復習』ボタンを案Y1バニラクリーム(#FFFDF2/#E7DDA8/#7C6A2A)へ完全統一＆『覚えた』ティールブルー維持 OK (FIX-106)")
 
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)

@@ -281,43 +281,43 @@
 
       container.innerHTML = `
         <div class="pdf-studio-grid">
-          <!-- 左スリム縦1列インデックス (164px): 文字種(上) → シートの種類(全範囲まとめて) -->
+          <!-- Slim 1-column left index (164px): Script (Top) -> Sheet Type (All sets combined, English UI) -->
           <div class="pdf-slim-sidebar no-print">
             <div>
-              <div class="pdf-slim-sec-title">文字種</div>
+              <div class="pdf-slim-sec-title">Script</div>
               <div class="pdf-slim-btn-col">
-                <button type="button" class="pdf-slim-btn ${isHira ? "active-soft" : ""}" onclick="KanaPrintSheetEngine.setType('hiragana')">ひらがな</button>
-                <button type="button" class="pdf-slim-btn ${!isHira ? "active-soft" : ""}" onclick="KanaPrintSheetEngine.setType('katakana')">カタカナ</button>
+                <button type="button" class="pdf-slim-btn ${isHira ? "active-soft" : ""}" onclick="KanaPrintSheetEngine.setType('hiragana')">Hiragana</button>
+                <button type="button" class="pdf-slim-btn ${!isHira ? "active-soft" : ""}" onclick="KanaPrintSheetEngine.setType('katakana')">Katakana</button>
               </div>
             </div>
 
             <div style="border-top:1px solid #EEF2F8; padding-top:10px;">
-              <div class="pdf-slim-sec-title">シートの種類</div>
+              <div class="pdf-slim-sec-title">Sheet Type</div>
               <div class="pdf-slim-btn-col">
-                <button type="button" class="pdf-slim-btn ${this.currentStyle === "model" ? "active" : ""}" onclick="KanaPrintSheetEngine.setStyle('model')">見本</button>
-                <button type="button" class="pdf-slim-btn ${this.currentStyle === "trace_full" ? "active" : ""}" onclick="KanaPrintSheetEngine.setStyle('trace_full')">なぞる（全体）</button>
-                <button type="button" class="pdf-slim-btn ${this.currentStyle === "trace_pair" ? "active" : ""}" onclick="KanaPrintSheetEngine.setStyle('trace_pair')">なぞる＋空欄</button>
-                <button type="button" class="pdf-slim-btn ${this.currentStyle === "test" ? "active" : ""}" onclick="KanaPrintSheetEngine.setStyle('test')">テスト</button>
-                <button type="button" class="pdf-slim-btn ${this.currentStyle === "blank" ? "active" : ""}" onclick="KanaPrintSheetEngine.setStyle('blank')">練習マス</button>
+                <button type="button" class="pdf-slim-btn ${this.currentStyle === "model" ? "active" : ""}" onclick="KanaPrintSheetEngine.setStyle('model')">Model</button>
+                <button type="button" class="pdf-slim-btn ${this.currentStyle === "trace_full" ? "active" : ""}" onclick="KanaPrintSheetEngine.setStyle('trace_full')">Trace (Full)</button>
+                <button type="button" class="pdf-slim-btn ${this.currentStyle === "trace_pair" ? "active" : ""}" onclick="KanaPrintSheetEngine.setStyle('trace_pair')">Trace + Blank</button>
+                <button type="button" class="pdf-slim-btn ${this.currentStyle === "test" ? "active" : ""}" onclick="KanaPrintSheetEngine.setStyle('test')">Test</button>
+                <button type="button" class="pdf-slim-btn ${this.currentStyle === "blank" ? "active" : ""}" onclick="KanaPrintSheetEngine.setStyle('blank')">Grid Paper</button>
               </div>
             </div>
 
             <div style="border-top:1px solid #EEF2F8; padding-top:10px; display:flex; flex-direction:column; gap:6px;">
-              <button type="button" id="btn-download-pdf" onclick="KanaPrintSheetEngine.downloadPDF()" style="width:100%; background:#283655; color:#FFFFFF; border:none; padding:9px 10px; border-radius:9px; font-weight:800; font-size:0.8rem; cursor:pointer;">
-                PDF保存 (A4横)
+              <button type="button" id="btn-download-pdf" onclick="KanaPrintSheetEngine.downloadPDF()" style="width:100%; background:#283655; color:#FFFFFF; border:none; padding:9px 10px; border-radius:9px; font-weight:800; font-size:0.78rem; cursor:pointer;">
+                Download PDF (A4)
               </button>
-              <button type="button" onclick="KanaPrintSheetEngine.printSheet()" style="width:100%; background:#FFFFFF; color:#283655; border:1.5px solid #283655; padding:8px 10px; border-radius:9px; font-weight:800; font-size:0.8rem; cursor:pointer;">
-                A4印刷
+              <button type="button" onclick="KanaPrintSheetEngine.printSheet()" style="width:100%; background:#FFFFFF; color:#283655; border:1.5px solid #283655; padding:8px 10px; border-radius:9px; font-weight:800; font-size:0.78rem; cursor:pointer;">
+                Print A4
               </button>
-              <button type="button" onclick="KanaPrintSheetEngine.downloadStandaloneHTML()" style="width:100%; background:#F8FAFC; color:#52627A; border:1px solid #D9DFEA; padding:7px 10px; border-radius:9px; font-weight:700; font-size:0.76rem; cursor:pointer;">
-                HTML保存
+              <button type="button" onclick="KanaPrintSheetEngine.downloadStandaloneHTML()" style="width:100%; background:#F8FAFC; color:#52627A; border:1px solid #D9DFEA; padding:7px 10px; border-radius:9px; font-weight:700; font-size:0.75rem; cursor:pointer;">
+                Save HTML
               </button>
             </div>
           </div>
 
-          <!-- 右側 A4プレビュー表示エリア -->
+          <!-- Right A4 Preview -->
           <div style="min-width:0;">
-            <div class="no-print kana-pdf-scroll-hint">※ プレビューは左右にスワイプして確認できます</div>
+            <div class="no-print kana-pdf-scroll-hint">Swipe left/right to preview full sheet</div>
             <div id="printable-sheet-wrapper" style="width:100%; box-sizing:border-box; background:#EEF2F8; border:1px solid #D9DFEA; border-radius:12px; padding:14px 10px; overflow-x:auto; -webkit-overflow-scrolling:touch;">
               <div id="printable-sheet-area" style="width:100%; min-width:780px; max-width:880px; margin:0 auto;">
                 ${this.generateSheetPagesHTML()}
