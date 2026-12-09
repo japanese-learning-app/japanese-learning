@@ -44,7 +44,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
       font-family: var(--app-font);
-      background-color: #F1F1F2;
+      background-color: #FFFFFF;
       color: var(--text-primary);
       line-height: 1.7;
       min-height: 100vh;
@@ -219,6 +219,60 @@
       text-align: center;
     }
     .sidebar-tab-btn.active { background: var(--primary-blue); color: #FFFFFF; border-color: var(--primary-blue); }
+    .sidebar-tab-btn.sidebar-tab-review { background: #FDF2F5; border-color: #E4A3B3; color: #9F3B54; }
+    .sidebar-tab-btn.sidebar-tab-review.active { background: #C7657E; border-color: #C7657E; color: #FFFFFF; }
+    .sidebar-tab-btn.sidebar-tab-mastered { background: #EDF7F9; border-color: #8ECDD9; color: #0F6B7D; }
+    .sidebar-tab-btn.sidebar-tab-mastered.active { background: #1995AD; border-color: #1995AD; color: #FFFFFF; }
+
+    /* Unified Plan 1 Action Buttons (さくらローズ × ティールブルー・絵文字なし) */
+    .action-review-btn,
+    .action-mastered-btn {
+      height: 36px;
+      padding: 0 15px;
+      border-radius: 9999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+    .action-review-btn {
+      background: #FDF2F5;
+      border: 1.5px solid #E4A3B3;
+      color: #9F3B54;
+    }
+    .action-review-btn:hover {
+      background: #F9E1E8;
+      border-color: #C7657E;
+      color: #872942;
+    }
+    .action-review-btn.is-active {
+      background: #F9E1E8;
+      border: 2px solid #C7657E;
+      color: #872942;
+      box-shadow: 0 0 0 2px rgba(199, 101, 126, 0.16);
+    }
+    .action-mastered-btn {
+      background: #EDF7F9;
+      border: 1.5px solid #8ECDD9;
+      color: #0F6B7D;
+    }
+    .action-mastered-btn:hover {
+      background: #D8F0F4;
+      border-color: #1995AD;
+      color: #0B5361;
+    }
+    .action-mastered-btn.is-active {
+      background: #D8F0F4;
+      border: 2px solid #1995AD;
+      color: #0B5361;
+      box-shadow: 0 0 0 2px rgba(25, 149, 173, 0.16);
+    }
 
     .sidebar-cats-scroll { flex: 1; overflow-y: auto; padding: 12px; }
     .cat-group-heading { font-size: 11px; font-weight: 800; color: var(--sakura-pink-deep); margin: 12px 6px 6px; text-transform: uppercase; }
@@ -318,20 +372,22 @@
     .example-ja { font-size: 15px; color: var(--text-primary); font-weight: 600; }
     .example-en { font-size: 12.5px; color: var(--text-muted); margin-top: 4px; }
     .tts-btn {
-      background: var(--sakura-pink-soft);
-      border: 1px solid var(--sakura-pink-border);
-      border-radius: 8px;
-      width: 32px;
-      height: 32px;
+      background: #FFFFFF;
+      border: 1.5px solid #283655;
+      color: #283655;
+      border-radius: 9999px;
+      width: 34px;
+      height: 34px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 15px;
+      padding: 0;
       flex-shrink: 0;
-      transition: transform 0.15s;
+      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
     }
-    .tts-btn:hover { transform: scale(1.08); background: #FFFFFF; }
+    .tts-btn:hover { transform: scale(1.06); background: #EEF2F8; border-color: #1E293B; }
+    .tts-btn svg { width: 16px; height: 16px; display: block; }
 
     /* Nuance Box (Cyan) */
     .nuance-box {
@@ -510,8 +566,8 @@
         </div>
         <div class="sidebar-filter-tabs">
           <button class="sidebar-tab-btn active" id="tab-all" onclick="setFilter('all')">全62項目</button>
-          <button class="sidebar-tab-btn" id="tab-star" onclick="setFilter('star')">⭐ 復習</button>
-          <button class="sidebar-tab-btn" id="tab-done" onclick="setFilter('done')">✓ 読了</button>
+          <button class="sidebar-tab-btn sidebar-tab-review" id="tab-star" onclick="setFilter('star')">あとで復習</button>
+          <button class="sidebar-tab-btn sidebar-tab-mastered" id="tab-done" onclick="setFilter('done')">覚えた</button>
         </div>
       </div>
       <div class="sidebar-cats-scroll" id="sidebarCatsList"></div>
@@ -1017,7 +1073,7 @@
               <div class="example-ja">${q.sentence_jp_ruby || q.sentence_jp}</div>
               <div class="example-en">${q.sentence_en || ''}</div>
             </div>
-            <button class="tts-btn" onclick="speakJapaneseText('${(q.sentence_jp || '').replace(/'/g, "\\'")}')" title="音声再生">🔊</button>
+            <button class="tts-btn" onclick="speakJapaneseText('${(q.sentence_jp || '').replace(/'/g, "\\'")}')" title="音声再生"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button>
           </div>
         `).join('');
       }
@@ -1046,7 +1102,7 @@
                   <div id="qfb-status-${qIdx}" style="font-weight:800; margin-bottom:4px;"></div>
                   <div style="margin-top:6px; display:flex; align-items:flex-start; justify-content:space-between; gap:10px;">
                     <div><strong>正解の文:</strong> ${q.sentence_jp_ruby || q.sentence_jp}</div>
-                    <button type="button" class="tts-btn" onclick="speakJapaneseText('${(q.sentence_jp || '').replace(/'/g, "\\'")}')" title="音声再生">🔊</button>
+                    <button type="button" class="tts-btn" onclick="speakJapaneseText('${(q.sentence_jp || '').replace(/'/g, "\\'")}')" title="音声再生"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button>
                   </div>
                   <div style="margin-top:4px; font-size:12px; color:var(--text-muted);">${q.notes || ''}</div>
                 </div>
@@ -1064,12 +1120,8 @@
               <span class="grammar-meaning-en">${g.meaning_en}</span>
             </div>
             <div style="display:flex; gap:8px;">
-              <button class="header-nav-btn" onclick="toggleBookmark(${gid})">
-                ${isStarred ? '⭐ 復習中' : '⭐ 復習'}
-              </button>
-              <button class="header-nav-btn" onclick="toggleMastered(${gid})" style="${isDone ? 'background:#DCFCE7; color:#166534; border-color:#86EFAC;' : ''}">
-                ${isDone ? '✓ 読了済み' : '✓ 読了'}
-              </button>
+              <button type="button" class="action-review-btn ${isStarred ? 'is-active' : ''}" onclick="toggleBookmark(${gid})">あとで復習</button>
+              <button type="button" class="action-mastered-btn ${isDone ? 'is-active' : ''}" onclick="toggleMastered(${gid})">覚えた</button>
             </div>
           </header>
 

@@ -6418,9 +6418,9 @@
     const btnPrevLabel = document.getElementById('btnPrevLabel');
     if (btnPrevLabel) btnPrevLabel.textContent = isJa ? '前へ' : 'Prev';
     const btnMarkReviewLabel = document.getElementById('btnMarkReviewLabel');
-    if (btnMarkReviewLabel) btnMarkReviewLabel.textContent = isJa ? 'もう一度' : 'Again';
+    if (btnMarkReviewLabel) btnMarkReviewLabel.textContent = isJa ? 'あとで復習' : 'Review later';
     const btnMarkKnownLabel = document.getElementById('btnMarkKnownLabel');
-    if (btnMarkKnownLabel) btnMarkKnownLabel.textContent = isJa ? '覚えた！' : 'Learned!';
+    if (btnMarkKnownLabel) btnMarkKnownLabel.textContent = isJa ? '覚えた' : 'Learned';
     const btnNextLabel = document.getElementById('btnNextLabel');
     if (btnNextLabel) btnNextLabel.textContent = isJa ? '次へ' : 'Next';
 
@@ -6681,7 +6681,7 @@
   // --- Data Loading & Persistence ---
   function initData() {
     // Master data version check to ensure newly added cards & furigana updates are immediately visible
-    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261209_2248';
+    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261209_2326';
     const savedVersion = localStorage.getItem('haku_vocab_version');
 
     // 🛡️ Active Auto-Heal: Purge/clean any cards in localStorage where meaning was polluted with "vs" distinction

@@ -4248,7 +4248,7 @@ window.addEventListener('load', () => {
         if _r76 != _p76:
             g76_issues.append(f"jlpt_{_lv76}_grammar_textbook.html と public/ が不一致です")
         for _req76 in (
-            'background-color: #F1F1F2;',
+            'background-color: #FFFFFF;',
             '.mini-quiz-box {\n      background: #FFFFFF;',
             '>← 戻る</a>',
             f'<h1>JLPT {_up76} 文法マスターテキスト</h1>',
@@ -4262,7 +4262,7 @@ window.addEventListener('load', () => {
     if g76_issues:
         fail("G76: JLPT N1〜N5文法マスターテキスト 背景ピンク除去＆ヘッダー極限シンプル化 (FIX-092)", "; ".join(g76_issues[:5]))
     else:
-        ok("G76: JLPT N1〜N5文法マスターテキスト全5画面(+public/) 背景#F1F1F2＆大枠内白化・『← 戻る』・絵文字/サブ文なしタイトル・シンプルふりがなトグル・演習道場ボタン撤去 OK (FIX-092)")
+        ok("G76: JLPT N1〜N5文法マスターテキスト全5画面(+public/) 白背景＆大枠内白化・『← 戻る』・絵文字/サブ文なしタイトル・シンプルふりがなトグル・演習道場ボタン撤去 OK (FIX-092)")
 
     # -----------------------------------------------------------------
     # [G77] 語彙カード・辞書・レッスンの紛らわしいダッシュ区切り(—)完全解消（もう / すでに 等） (FIX-093)
@@ -4588,7 +4588,7 @@ window.addEventListener('load', () => {
     if '_onKanjiDailyDataReady' not in _app85:
         g85_issues.append("app.html の kanji_daily_quiz_dataset.js に自動再描画コールバック(_onKanjiDailyDataReady)がありません")
     _ke85 = read_text('js/kanji_engine.js')
-    for _tok85 in ('window._onKanjiDailyDataReady', 'registerDailyDataWaiter', 'id="mainichi-example-box"', 'できた（次へ）', 'もういちど（復習に保存）'):
+    for _tok85 in ('window._onKanjiDailyDataReady', 'registerDailyDataWaiter', 'id="mainichi-example-box"', 'あとで復習', '覚えた'):
         if _tok85 not in _ke85:
             g85_issues.append(f"js/kanji_engine.js に毎日テスト刷新/自動再描画の必須要素({_tok85})がありません")
     if 'mainichi-q-pills' in _ke85:
@@ -4629,6 +4629,69 @@ window.addEventListener('load', () => {
         fail("G86: 全タブEN/JA言語切替＆かな初級英語デフォルト＆案A書き方のポイント書道風(Yuji Syuku) (FIX-102)", "; ".join(g86_issues[:5]))
     else:
         ok("G86: 全タブEN/JA言語切替(基礎/実践/JLPT/メディア/マイページ/ライティングホーム)＋かな見本＆テスト超初級英語デフォルト＆『田字格』撤去＋案A『書き方のポイント』書道風Yuji Syuku＆筆シルエット図解 OK (FIX-102)")
+
+    # -----------------------------------------------------------------
+    # [G87] JLPT N1〜N5文法テキスト白背景＋丸型線アイコンスピーカー＋全画面案1統一ボタン「あとで復習」「覚えた」（さくらローズ×ティールブルー） (FIX-103)
+    # -----------------------------------------------------------------
+    g87_issues = []
+    for _lv87 in ('n1', 'n2', 'n3', 'n4', 'n5'):
+        _gt87 = read_text(f'jlpt_{_lv87}_grammar_textbook.html')
+        if _gt87 != read_text(f'public/jlpt_{_lv87}_grammar_textbook.html'):
+            g87_issues.append(f"jlpt_{_lv87}_grammar_textbook.html と public/ が不一致です")
+        for _req87 in (
+            'background-color: #FFFFFF;',
+            'border: 1.5px solid var(--sakura-pink-border);',
+            'border-radius: 9999px;',
+            'border: 1.5px solid #283655;',
+            '<svg viewBox="0 0 24 24"',
+            'class="action-review-btn',
+            'class="action-mastered-btn',
+            '>あとで復習</button>',
+            '>覚えた</button>',
+            'background: #FDF2F5;',
+            'background: #EDF7F9;',
+        ):
+            if _req87 not in _gt87:
+                g87_issues.append(f"jlpt_{_lv87}_grammar_textbook.html に必須要素 '{_req87}' が欠落しています")
+        for _forb87 in ('>🔊</button>', '⭐ 復習', '✓ 読了'):
+            if _forb87 in _gt87:
+                g87_issues.append(f"jlpt_{_lv87}_grammar_textbook.html に旧表記 '{_forb87}' が残存しています")
+
+        _vc87 = read_text(f'jlpt_{_lv87}_vocab_cards.html')
+        if _vc87 != read_text(f'public/jlpt_{_lv87}_vocab_cards.html'):
+            g87_issues.append(f"jlpt_{_lv87}_vocab_cards.html と public/ が不一致です")
+        for _vreq87 in ('bg-[#FDF2F5]', 'border-[#E4A3B3]', 'text-[#9F3B54]', '<span>あとで復習</span>', 'bg-[#EDF7F9]', 'border-[#8ECDD9]', 'text-[#0F6B7D]', '<span>覚えた</span>'):
+            if _vreq87 not in _vc87:
+                g87_issues.append(f"jlpt_{_lv87}_vocab_cards.html に案1統一要素 '{_vreq87}' が欠落しています")
+
+    _idx87 = read_text('index.html')
+    if _idx87 != read_text('public/index.html'):
+        g87_issues.append("index.html と public/index.html が不一致です")
+    for _ireq87 in ('bg-[#FDF2F5]', 'border-[#E4A3B3]', 'text-[#9F3B54]', '>あとで復習</span>', 'bg-[#EDF7F9]', 'border-[#8ECDD9]', 'text-[#0F6B7D]', '>覚えた</span>'):
+        if _ireq87 not in _idx87:
+            g87_issues.append(f"index.html に案1統一要素 '{_ireq87}' が欠落しています")
+    _appjs87 = read_text('js/app.js')
+    if _appjs87 != read_text('public/js/app.js'):
+        g87_issues.append("js/app.js と public/js/app.js が不一致です")
+    if "isJa ? 'あとで復習'" not in _appjs87 or "isJa ? '覚えた'" not in _appjs87:
+        g87_issues.append("js/app.js のフラッシュカードボタン表記が『あとで復習』『覚えた』に統一されていません")
+
+    _ke87 = read_text('js/kanji_engine.js')
+    _kc87 = read_text('css/kanji_style.css')
+    _ap87 = read_text('app.html')
+    if _ke87 != read_text('public/js/kanji_engine.js'):
+        g87_issues.append("js/kanji_engine.js と public/js/kanji_engine.js が不一致です")
+    if _ap87 != read_text('public/app.html') or _ap87 != read_text('📱_日本語学習アプリ.html'):
+        g87_issues.append("app.html と public/app.html または 📱_日本語学習アプリ.html が不一致です")
+    if 'できた（次へ）' in _ke87 or 'もういちど（復習に保存）' in _ke87:
+        g87_issues.append("js/kanji_engine.js に旧ボタン表記（できた/もういちど）が残存しています")
+    for _kreq87 in ('background: #FDF2F5;', 'color: #9F3B54;', 'background: #EDF7F9;', 'color: #0F6B7D;'):
+        if _kreq87 not in _kc87 or _kreq87 not in _ap87:
+            g87_issues.append(f"css/kanji_style.css または app.html に案1統一カラー '{_kreq87}' が欠落しています")
+    if g87_issues:
+        fail("G87: JLPT文法テキスト白背景＆丸型線アイコンスピーカー＋全画面案1統一『あとで復習』『覚えた』 (FIX-103)", "; ".join(g87_issues[:5]))
+    else:
+        ok("G87: JLPT N1〜N5文法テキスト(白背景#FFFFFF・ピンク外枠維持・②丸型SVG線アイコンスピーカー)＋文法テキスト/漢字テスト/通常FC/JLPT単語FC全画面を案1(さくらローズ×ティールブルー)絵文字なし『あとで復習』『覚えた』へ完全統一 OK (FIX-103)")
 
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)

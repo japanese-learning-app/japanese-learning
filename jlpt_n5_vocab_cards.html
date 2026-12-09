@@ -260,15 +260,15 @@
     }
     .swipe-badge-review {
       left: 20px;
-      background: #FEF3C7;
-      color: #92400E;
-      border: 2px solid #F59E0B;
+      background: #FDF2F5;
+      color: #9F3B54;
+      border: 2px solid #C7657E;
     }
     .swipe-badge-learned {
       right: 20px;
-      background: #D1FAE5;
-      color: #065F46;
-      border: 2px solid #10B981;
+      background: #EDF7F9;
+      color: #0F6B7D;
+      border: 2px solid #1995AD;
     }
 
     /* Toast */
@@ -449,8 +449,8 @@
       <!-- 3D FLIP FLASHCARD CONTAINER -->
       <div class="perspective-1000 flex-1 min-h-[350px] flex items-center justify-center my-1 cursor-pointer relative select-none" onclick="flipCard()">
         <!-- Swipe Feedback Badges -->
-        <div id="swipeBadgeReview" class="swipe-badge-review">もう一回！ ⟲</div>
-        <div id="swipeBadgeLearned" class="swipe-badge-learned">覚えた！ ✓</div>
+        <div id="swipeBadgeReview" class="swipe-badge-review">あとで復習</div>
+        <div id="swipeBadgeLearned" class="swipe-badge-learned">覚えた</div>
 
         <!-- THE 3D CARD -->
         <div id="flashcardElement" class="relative w-full h-[380px] rounded-2xl transition-transform duration-500 transform-style-3d shadow-[0_8px_28px_rgba(40,54,85,0.08)] bg-white select-none">
@@ -543,16 +543,14 @@
           <span>前の単語 [←]</span>
         </button>
 
-        <!-- もう一度！ (Review Button) -->
-        <button onclick="markCard(false)" class="flex-1 py-3 px-3 rounded-full bg-[#FFF8E6] hover:bg-[#FCEFC7] border-[1.5px] border-[#E9D18A] text-[#8A5A00] font-extrabold flex items-center justify-center space-x-1.5 transition active:scale-95 text-xs sm:text-sm" title="もう一度復習する [1]">
-          <i data-lucide="rotate-ccw" class="w-4 h-4 text-[#8A5A00]"></i>
-          <span>もう一回！</span>
+        <!-- あとで復習 (案1: さくらローズ系) -->
+        <button onclick="markCard(false)" class="flex-1 py-3 px-3 rounded-full bg-[#FDF2F5] hover:bg-[#F9E1E8] border-[1.5px] border-[#E4A3B3] text-[#9F3B54] font-extrabold flex items-center justify-center space-x-1.5 transition active:scale-95 text-xs sm:text-sm" title="あとで復習 [1]">
+          <span>あとで復習</span>
         </button>
 
-        <!-- 覚えた！ (Learned Button) -->
-        <button onclick="markCard(true)" class="flex-1 py-3 px-3 rounded-full bg-[#EAF7F5] hover:bg-[#DFF2EF] border-[1.5px] border-[#A7DCD7] text-[#0B6B63] font-extrabold flex items-center justify-center space-x-1.5 transition active:scale-95 text-xs sm:text-sm" title="覚えた！ [2]">
-          <i data-lucide="check" class="w-4 h-4 text-[#0E877D]"></i>
-          <span>覚えた！</span>
+        <!-- 覚えた (案1: ティールブルー系) -->
+        <button onclick="markCard(true)" class="flex-1 py-3 px-3 rounded-full bg-[#EDF7F9] hover:bg-[#D8F0F4] border-[1.5px] border-[#8ECDD9] text-[#0F6B7D] font-extrabold flex items-center justify-center space-x-1.5 transition active:scale-95 text-xs sm:text-sm" title="覚えた [2]">
+          <span>覚えた</span>
         </button>
 
         <!-- Next Button -->
@@ -597,12 +595,12 @@
           <span id="resTotalCount" class="text-base sm:text-lg font-black text-slate-700">10</span>
         </div>
         <div class="text-center">
-          <span class="text-[10px] font-bold text-emerald-600 block">覚えた！</span>
-          <span id="resLearnedCount" class="text-base sm:text-lg font-black text-emerald-600">8</span>
+          <span class="text-[10px] font-bold text-[#0F6B7D] block">覚えた</span>
+          <span id="resLearnedCount" class="text-base sm:text-lg font-black text-[#0F6B7D]">8</span>
         </div>
         <div class="text-center">
-          <span class="text-[10px] font-bold text-amber-600 block">もう一回</span>
-          <span id="resReviewCount" class="text-base sm:text-lg font-black text-amber-600">2</span>
+          <span class="text-[10px] font-bold text-[#9F3B54] block">あとで復習</span>
+          <span id="resReviewCount" class="text-base sm:text-lg font-black text-[#9F3B54]">2</span>
         </div>
       </div>
 

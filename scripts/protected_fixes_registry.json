@@ -1,7 +1,7 @@
 {
   "version": "2026-12-09",
-  "min_protected_fixes": 102,
-  "min_regression_checks": 115,
+  "min_protected_fixes": 103,
+  "min_regression_checks": 116,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -616,6 +616,12 @@
       "category": "全タブEN/JA言語切替(基礎・実践・JLPT・メディア・マイページ・ライティングホーム)＋かな初級英語デフォルト＆田字格撤去＋案A「書き方のポイント（とめ・はね・はらい）」書道風フォント(Yuji Syuku)",
       "requirement": "①app.html(+public/+📱_日本語学習アプリ.html)のDP_I18N・dpToggleLang・dpRenderJlptStageを拡張し、言語切替で基礎・実践・JLPT・メディア・マイページ・ライティングホームの全カード名/説明/見出し/バッジが英語へ完全切替されるようにすること。②超初級向けのかな見本・書き順練習(#writing-tab-kana)と書き取りテスト(KanaWritingQuiz)のボタン・説明を生徒設定言語（一旦デフォルト英語）へ統一し、難解な『田字格の十字線を意識して』表現を撤去すること。③Google Fonts『Yuji Syuku』書道風フォントとリアル筆シルエットSVGによる案A『書き方のポイント（とめ・はね・はらい / マスの中心バランス / 書き順2ルール / 手書きと印刷のちがい）』(#writing-tab-tips)をライティングホーム上部バナーとかな練習画面からワンタップで開けるよう実装すること",
       "automated_check": "verify_all_regressions.py:G86"
+    },
+    {
+      "id": "FIX-103",
+      "category": "JLPT N1〜N5文法マスターテキスト白背景・丸型線アイコンスピーカー化＋全画面「あとで復習」「覚えた」案1(さくらローズ×ティールブルー)完全統一",
+      "requirement": "①jlpt_n1〜n5_grammar_textbook.html(+public/)の背景グレー(#F1F1F2)を純白(#FFFFFF)へ変更し、左右パネル外枠のさくらピンク(#F2D5DB)は維持すること。②全音声ボタン(.tts-btn)の絵文字🔊を撤去し、②丸型ラインSVG線アイコン(border-radius:9999px・濃紺#283655枠)へ統一すること。③JLPT N1〜N5文法テキストの右上ボタン＆左タブ、漢字毎日書き取りテスト(js/kanji_engine.js・css/kanji_style.css)、通常フラッシュカード(index.html・js/app.js)、JLPT N1〜N5単語カード(jlpt_n1〜n5_vocab_cards.html)の『あとで復習』『覚えた』ボタンを絵文字なし＆案1配色（あとで復習: さくらローズ #FDF2F5/#E4A3B3/#9F3B54、覚えた: ティールブルー #EDF7F9/#8ECDD9/#0F6B7D）へ全画面完全統一すること",
+      "automated_check": "verify_all_regressions.py:G87"
     }
   ]
 }

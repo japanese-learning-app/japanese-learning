@@ -1116,10 +1116,10 @@
                   ` : ''}
                 </div>
 
-                <!-- 自己採点（シンプル2ボタン） -->
+                <!-- 自己採点（案1統一2ボタン：あとで復習 / 覚えた） -->
                 <div class="mainichi-self-check-bar">
-                  <button type="button" class="btn-check-ok" onclick="MainichiKanjiQuiz.mark(true)">できた（次へ）</button>
-                  <button type="button" class="btn-check-ng" onclick="MainichiKanjiQuiz.mark(false)" style="background:#FFFFFF; color:#E11D48; border:1.5px solid #E11D48;">もういちど（復習に保存）</button>
+                  <button type="button" class="btn-check-ng" onclick="MainichiKanjiQuiz.mark(false)">あとで復習</button>
+                  <button type="button" class="btn-check-ok" onclick="MainichiKanjiQuiz.mark(true)">覚えた</button>
                 </div>
               </div>
 

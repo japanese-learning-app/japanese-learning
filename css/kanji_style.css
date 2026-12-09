@@ -714,31 +714,37 @@
 
 .btn-check-ok {
   flex: 1;
-  background: #283655;
-  color: #FFFFFF;
-  border: none;
-  padding: 10px;
-  border-radius: 8px;
+  background: #EDF7F9;
+  color: #0F6B7D;
+  border: 1.5px solid #8ECDD9;
+  padding: 11px 16px;
+  border-radius: 9999px;
   font-size: 0.9rem;
   font-weight: 800;
   cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 .btn-check-ok:hover {
-  background: #1E293B;
+  background: #D8F0F4;
+  border-color: #1995AD;
+  color: #0B5361;
 }
 .btn-check-ng {
   flex: 1;
-  background: #E11D48;
-  color: #FFFFFF;
-  border: none;
-  padding: 10px;
-  border-radius: 8px;
+  background: #FDF2F5;
+  color: #9F3B54;
+  border: 1.5px solid #E4A3B3;
+  padding: 11px 16px;
+  border-radius: 9999px;
   font-size: 0.9rem;
   font-weight: 800;
   cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 .btn-check-ng:hover {
-  background: #BE123C;
+  background: #F9E1E8;
+  border-color: #C7657E;
+  color: #872942;
 }
 
 .mainichi-nav-bar {
