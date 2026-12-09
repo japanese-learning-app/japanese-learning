@@ -348,7 +348,7 @@
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
-  transition: all 0.15s;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
 }
 .pdf-slim-btn:hover {
   background: #F4F6FA;
@@ -457,7 +457,7 @@
   font-weight: 700;
   color: #52627A;
   cursor: pointer;
-  transition: all 0.15s;
+  transition: background 0.15s, color 0.15s, box-shadow 0.15s;
 }
 .quiz-level-pill:hover {
   color: #1E1F26;

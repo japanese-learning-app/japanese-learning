@@ -4552,6 +4552,33 @@ window.addEventListener('load', () => {
         ok("G83: ライティング v5 完成版（2区分ホーム・左4メニュー撤廃・Klee One 400・かなテスト案Aデフォルト非表示・PDFスリム1列5種・新設漢字ドリル＆案1訳⌄アコーディオン＆漢字ドリルPDFなまえ欄なし）OK (FIX-099)")
 
     # -----------------------------------------------------------------
+    # [G84] かな見本「すべて」撤去(3タブ統一)＆kanji_engine/kana_print_sheet_engineキャッシュバスター付与＆モーダル開閉ちらつき防止 (FIX-100)
+    # -----------------------------------------------------------------
+    g84_issues = []
+    _app84 = read_text('app.html')
+    _pills_s = _app84.find('id="kana-category-pills"')
+    _pills_e = _app84.find('</div>', _pills_s) if _pills_s != -1 else -1
+    _pills_blk = _app84[_pills_s:_pills_e] if (_pills_s != -1 and _pills_e != -1) else ''
+    if not _pills_blk:
+        g84_issues.append("app.html に #kana-category-pills が見つかりません")
+    else:
+        if "setKanaCategory('all'" in _pills_blk or '>すべて<' in _pills_blk:
+            g84_issues.append("#kana-category-pills に撤去指定の『すべて』ボタンが残存しています")
+        for _pt84 in ("setKanaCategory('seion'", "setKanaCategory('dakuon'", "setKanaCategory('youon'"):
+            if _pt84 not in _pills_blk:
+                g84_issues.append(f"#kana-category-pills に必須タブ({_pt84})がありません")
+    if "let currentKanaCategory = 'seion';" not in _app84:
+        g84_issues.append("app.html の初期かなカテゴリが 'seion'(五十音) になっていません")
+    if 'src="js/kanji_engine.js?v=' not in _app84 or 'src="js/kana_print_sheet_engine.js?v=' not in _app84:
+        g84_issues.append("app.html の js/kanji_engine.js または js/kana_print_sheet_engine.js に ?v= キャッシュバスターが付いていません")
+    if _app84 != read_text('public/app.html'):
+        g84_issues.append("app.html と public/app.html が不一致です")
+    if g84_issues:
+        fail("G84: かな見本3タブ化＆ライティングJSキャッシュバスター自動更新対応 (FIX-100)", "; ".join(g84_issues[:5]))
+    else:
+        ok("G84: かな見本『すべて』撤去(五十音/濁音・半濁音/拗音の3タブ統一＆デフォルト五十音)＋js/kanji_engine.js＆js/kana_print_sheet_engine.jsキャッシュバスター(?v=)自動更新対応 OK (FIX-100)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------
