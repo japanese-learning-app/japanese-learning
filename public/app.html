@@ -88,7 +88,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Klee+One:wght@400;600&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Klee+One:wght@400;600&family=Noto+Sans+JP:wght@400;500;600;700&family=Yuji+Syuku&display=swap" rel="stylesheet">
 <script src="database/r2_tts_manifest.js"></script>
 <script src="database/expression_multilevel_engine.js"></script>
 <script src="database/keigo_drill_all_data.js"></script>
@@ -1500,6 +1500,172 @@ rt {
   color: #43587D;
   letter-spacing: -0.2px;
   line-height: 1;
+}
+
+/* ============================================================
+   書き方のポイント (案A: 書道風 Yuji Syuku / とめ・はね・はらい図解)
+   ============================================================ */
+.writing-brush-char {
+  font-family: "Yuji Syuku", "Klee One", "YuKyokasho", serif !important;
+  font-weight: 400 !important;
+  line-height: 1.1;
+}
+.writing-tips-home-banner {
+  background: #FFFFFF;
+  border: 1.5px solid #283655;
+  border-radius: 14px;
+  padding: 13px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  transition: background 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+.writing-tips-home-banner:hover {
+  background: #F8FAFC;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(40, 54, 85, 0.1);
+}
+.writing-tips-start-tag {
+  background: #FFF1F3;
+  color: #E11D48;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid #FECDD3;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.wtips-thh-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.wtips-thh-card {
+  background: #FFFFFF;
+  border: 1.5px solid #D9DFEA;
+  border-radius: 14px;
+  padding: 16px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 9px;
+}
+.wtips-thh-diagram {
+  width: 132px;
+  height: 112px;
+  background: #F8FAFC;
+  border: 1.5px solid #CBD5E1;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.wtips-ex-row {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 9px;
+  border-top: 1px dashed #E2E8F0;
+  width: 100%;
+}
+.wtips-ex-chip {
+  background: #F8FAFC;
+  border: 1px solid #D9DFEA;
+  border-radius: 9px;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  color: #1E1F26;
+}
+.wtips-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.wtips-card {
+  background: #FFFFFF;
+  border: 1.5px solid #D9DFEA;
+  border-radius: 14px;
+  padding: 15px 16px;
+}
+.wtips-sec-title {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #283655;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.wtips-num-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #283655;
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.wtips-bal-box {
+  width: 82px;
+  height: 82px;
+  border: 1.5px solid #94A3B8;
+  border-radius: 10px;
+  background: #FFFFFF;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.wtips-bal-box::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  border-top: 1px dashed #CBD5E1;
+}
+.wtips-bal-box::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  border-left: 1px dashed #CBD5E1;
+}
+.wtips-pv-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+@media (max-width: 768px) {
+  .wtips-thh-grid,
+  .wtips-two-col,
+  .wtips-pv-grid {
+    grid-template-columns: 1fr;
+  }
+  .writing-tips-home-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 
 
@@ -5801,16 +5967,16 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
                 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
               </span>
               <div>
-                <div class="dp-cat-title">テキスト</div>
-                <div class="dp-cat-sub">段階的に学ぶ文法と会話</div>
+                <div class="dp-cat-title" data-dp-i18n="bTextTitle">テキスト</div>
+                <div class="dp-cat-sub" data-dp-i18n="bTextSub">段階的に学ぶ文法と会話</div>
               </div>
             </div>
             <span class="dp-cat-arrow">→</span>
           </div>
-          <div class="dp-cat-desc">ゼロから段階的に学べる全12ステージ。豊富な例文と音声つきで、一歩ずつ着実に定着します</div>
+          <div class="dp-cat-desc" data-dp-i18n="bTextDesc">ゼロから段階的に学べる全12ステージ。豊富な例文と音声つきで、一歩ずつ着実に定着します</div>
         </div>
         <div class="dp-cat-foot">
-          <span class="dp-cat-active-pill">Pre〜Stage 14（全78レッスン）</span>
+          <span class="dp-cat-active-pill" data-dp-i18n="bTextPill">Pre〜Stage 14（全78レッスン）</span>
         </div>
       </div>
 
@@ -5823,16 +5989,16 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
                 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><rect x="3" y="6" width="15" height="13" rx="2"/><path d="M7 6V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-1"/></svg>
               </span>
               <div>
-                <div class="dp-cat-title">フラッシュカード</div>
-                <div class="dp-cat-sub">音声つき単語・動詞活用</div>
+                <div class="dp-cat-title" data-dp-i18n="bFcTitle">フラッシュカード</div>
+                <div class="dp-cat-sub" data-dp-i18n="bFcSub">音声つき単語・動詞活用</div>
               </div>
             </div>
             <span class="dp-cat-arrow">→</span>
           </div>
-          <div class="dp-cat-desc">テキストと連動した単語帳や動詞の活用を、ネイティブ音声を聞きながらリズムよく暗記できます</div>
+          <div class="dp-cat-desc" data-dp-i18n="bFcDesc">テキストと連動した単語帳や動詞の活用を、ネイティブ音声を聞きながらリズムよく暗記できます</div>
         </div>
         <div class="dp-cat-foot">
-          <span class="dp-tag-pill">初級 全14ステージ連動（2,217語）</span>
+          <span class="dp-tag-pill" data-dp-i18n="bFcPill">初級 全14ステージ連動（2,217語）</span>
         </div>
       </a>
 
@@ -5845,13 +6011,13 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
                 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
               </span>
               <div>
-                <div class="dp-cat-title">ライティング</div>
-                <div class="dp-cat-sub">書いて覚えるかな・漢字</div>
+                <div class="dp-cat-title" data-dp-i18n="bWriteTitle">ライティング</div>
+                <div class="dp-cat-sub" data-dp-i18n="bWriteSub">書いて覚えるかな・漢字</div>
               </div>
             </div>
             <span class="dp-cat-arrow">→</span>
           </div>
-          <div class="dp-cat-desc">ひらがな・カタカナ・漢字の正しい書き順を、画面でなぞりながら楽しく習得。印刷用シート付き</div>
+          <div class="dp-cat-desc" data-dp-i18n="bWriteDesc">ひらがな・カタカナ・漢字の正しい書き順を、画面でなぞりながら楽しく習得。印刷用シート付き</div>
         </div>
       </div>
 
@@ -5864,13 +6030,13 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
                 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
               </span>
               <div>
-                <div class="dp-cat-title">苦手克服</div>
-                <div class="dp-cat-sub">つまずきポイントを集中特訓</div>
+                <div class="dp-cat-title" data-dp-i18n="bWeakTitle">苦手克服</div>
+                <div class="dp-cat-sub" data-dp-i18n="bWeakSub">つまずきポイントを集中特訓</div>
               </div>
             </div>
             <span class="dp-cat-arrow">→</span>
           </div>
-          <div class="dp-cat-desc">「は・が」などの助詞や動詞の活用、オノマトペまで。つまずきやすいポイントを集中強化できます</div>
+          <div class="dp-cat-desc" data-dp-i18n="bWeakDesc">「は・が」などの助詞や動詞の活用、オノマトペまで。つまずきやすいポイントを集中強化できます</div>
         </div>
       </div>
     </div>
@@ -5888,13 +6054,13 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
                 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16.5 8.5a3.5 3.5 0 0 1 0 5"/><path d="M19.5 6a7 7 0 0 1 0 10"/></svg>
               </span>
               <div>
-                <div class="dp-cat-title">AIと会話特訓</div>
-                <div class="dp-cat-sub">AIとロールプレイ会話</div>
+                <div class="dp-cat-title" data-dp-i18n="pAiTitle">AIと会話特訓</div>
+                <div class="dp-cat-sub" data-dp-i18n="pAiSub">AIとロールプレイ会話</div>
               </div>
             </div>
-            <span class="dp-cs-badge">準備中</span>
+            <span class="dp-cs-badge" data-dp-i18n="comingSoon">準備中</span>
           </div>
-          <div class="dp-cat-desc">カフェや旅行先などの身近な場面をAIとロールプレイ。言いたい表現を「丁寧・ふつう・カジュアル」で聞き比べられます</div>
+          <div class="dp-cat-desc" data-dp-i18n="pAiDesc">カフェや旅行先などの身近な場面をAIとロールプレイ。言いたい表現を「丁寧・ふつう・カジュアル」で聞き比べられます</div>
         </div>
       </div>
 
@@ -5907,13 +6073,13 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
                 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
               </span>
               <div>
-                <div class="dp-cat-title">瞬間スピーキング</div>
-                <div class="dp-cat-sub">パッと口から出す発話練習</div>
+                <div class="dp-cat-title" data-dp-i18n="pSpeakTitle">瞬間スピーキング</div>
+                <div class="dp-cat-sub" data-dp-i18n="pSpeakSub">パッと口から出す発話練習</div>
               </div>
             </div>
-            <span class="dp-cs-badge">準備中</span>
+            <span class="dp-cs-badge" data-dp-i18n="comingSoon">準備中</span>
           </div>
-          <div class="dp-cat-desc">母国語を見てパッと日本語を口に出す発話トレーニング。答えを隠して声に出し、タップですぐ音声つきで確認できます</div>
+          <div class="dp-cat-desc" data-dp-i18n="pSpeakDesc">母国語を見てパッと日本語を口に出す発話トレーニング。答えを隠して声に出し、タップですぐ音声つきで確認できます</div>
         </div>
       </div>
 
@@ -5926,13 +6092,13 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
                 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
               </span>
               <div>
-                <div class="dp-cat-title">シチュエーション別日本語</div>
-                <div class="dp-cat-sub">旅行・日常・仕事のリアル場面</div>
+                <div class="dp-cat-title" data-dp-i18n="pSitTitle">シチュエーション別日本語</div>
+                <div class="dp-cat-sub" data-dp-i18n="pSitSub">旅行・日常・仕事のリアル場面</div>
               </div>
             </div>
-            <span class="dp-cs-badge">準備中</span>
+            <span class="dp-cs-badge" data-dp-i18n="comingSoon">準備中</span>
           </div>
-          <div class="dp-cat-desc">旅行・カフェ・買い物・暮らし・仕事まで身近な場面ごとに、定番フレーズを覚えてそのままAIと実践練習できます</div>
+          <div class="dp-cat-desc" data-dp-i18n="pSitDesc">旅行・カフェ・買い物・暮らし・仕事まで身近な場面ごとに、定番フレーズを覚えてそのままAIと実践練習できます</div>
         </div>
       </div>
 
@@ -5945,13 +6111,13 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
                 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
               </span>
               <div>
-                <div class="dp-cat-title">ビジネス敬語</div>
-                <div class="dp-cat-sub">職場で使える敬語とメール</div>
+                <div class="dp-cat-title" data-dp-i18n="pKeigoTitle">ビジネス敬語</div>
+                <div class="dp-cat-sub" data-dp-i18n="pKeigoSub">職場で使える敬語とメール</div>
               </div>
             </div>
             <span class="dp-cat-arrow">→</span>
           </div>
-          <div class="dp-cat-desc">職場で迷わない敬語の基本から、目上の人への自然な言い換え・ビジネスメールの書き方まで実践的に学べます</div>
+          <div class="dp-cat-desc" data-dp-i18n="pKeigoDesc">職場で迷わない敬語の基本から、目上の人への自然な言い換え・ビジネスメールの書き方まで実践的に学べます</div>
         </div>
       </a>
 
@@ -5964,13 +6130,13 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
                 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
               </span>
               <div>
-                <div class="dp-cat-title">AI日記添削</div>
-                <div class="dp-cat-sub">自然な日本語へやさしく添削</div>
+                <div class="dp-cat-title" data-dp-i18n="pDiaryTitle">AI日記添削</div>
+                <div class="dp-cat-sub" data-dp-i18n="pDiarySub">自然な日本語へやさしく添削</div>
               </div>
             </div>
             <span class="dp-cat-arrow">→</span>
           </div>
-          <div class="dp-cat-desc">今日あったことを自由に日本語で書いてみよう。ネイティブらしい自然な言い回しにやさしく添削します</div>
+          <div class="dp-cat-desc" data-dp-i18n="pDiaryDesc">今日あったことを自由に日本語で書いてみよう。ネイティブらしい自然な言い回しにやさしく添削します</div>
         </div>
       </div>
     </div>
@@ -5993,13 +6159,13 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
                 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><line x1="10" y1="8" x2="18" y2="8"/><line x1="10" y1="13" x2="18" y2="13"/></svg>
               </span>
               <div>
-                <div class="dp-cat-title">ニュースで学ぶ日本語</div>
-                <div class="dp-cat-sub">やさしい日本語ニュースとクイズ</div>
+                <div class="dp-cat-title" data-dp-i18n="mNewsTitle">ニュースで学ぶ日本語</div>
+                <div class="dp-cat-sub" data-dp-i18n="mNewsSub">やさしい日本語ニュースとクイズ</div>
               </div>
             </div>
             <span class="dp-cat-arrow">→</span>
           </div>
-          <div class="dp-cat-desc">日本の身近な話題をやさしい日本語で毎日更新。音読音声つきでリスニング力も自然と伸びます</div>
+          <div class="dp-cat-desc" data-dp-i18n="mNewsDesc">日本の身近な話題をやさしい日本語で毎日更新。音読音声つきでリスニング力も自然と伸びます</div>
         </div>
       </div>
 
@@ -6012,13 +6178,13 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
                 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
               </span>
               <div>
-                <div class="dp-cat-title">今週のお題＆アンケート</div>
-                <div class="dp-cat-sub">みんなの投票と1行トーク</div>
+                <div class="dp-cat-title" data-dp-i18n="mPollTitle">今週のお題＆アンケート</div>
+                <div class="dp-cat-sub" data-dp-i18n="mPollSub">みんなの投票と1行トーク</div>
               </div>
             </div>
-            <span class="dp-cs-badge">準備中</span>
+            <span class="dp-cs-badge" data-dp-i18n="comingSoon">準備中</span>
           </div>
-          <div class="dp-cat-desc">週1回の選択式アンケート投票＆日本語1行投稿。毎週の結果発表を見ながら世界中の学習者と楽しく続けられます</div>
+          <div class="dp-cat-desc" data-dp-i18n="mPollDesc">週1回の選択式アンケート投票＆日本語1行投稿。毎週の結果発表を見ながら世界中の学習者と楽しく続けられます</div>
         </div>
       </div>
 
@@ -6031,13 +6197,13 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
                 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><polygon points="5 3 19 12 5 21 5 3"/></svg>
               </span>
               <div>
-                <div class="dp-cat-title">YouTube 動画</div>
-                <div class="dp-cat-sub">聞き流し・シャドーイング動画</div>
+                <div class="dp-cat-title" data-dp-i18n="mYtTitle">YouTube 動画</div>
+                <div class="dp-cat-sub" data-dp-i18n="mYtSub">聞き流し・シャドーイング動画</div>
               </div>
             </div>
-            <span class="dp-cs-badge">準備中</span>
+            <span class="dp-cs-badge" data-dp-i18n="comingSoon">準備中</span>
           </div>
-          <div class="dp-cat-desc">スキマ時間に1分で観られる表現解説やシャドーイング動画で、生きたイントネーションを体感できます</div>
+          <div class="dp-cat-desc" data-dp-i18n="mYtDesc">スキマ時間に1分で観られる表現解説やシャドーイング動画で、生きたイントネーションを体感できます</div>
         </div>
       </div>
 
@@ -6050,13 +6216,13 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
                 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
               </span>
               <div>
-                <div class="dp-cat-title">ブログ・コラム</div>
-                <div class="dp-cat-sub">ニュアンスの違いと日本文化</div>
+                <div class="dp-cat-title" data-dp-i18n="mBlogTitle">ブログ・コラム</div>
+                <div class="dp-cat-sub" data-dp-i18n="mBlogSub">ニュアンスの違いと日本文化</div>
               </div>
             </div>
-            <span class="dp-cs-badge">準備中</span>
+            <span class="dp-cs-badge" data-dp-i18n="comingSoon">準備中</span>
           </div>
-          <div class="dp-cat-desc">教科書には載っていないニュアンスの違いや日本の暮らし・文化を、読みもの感覚で楽しく解説</div>
+          <div class="dp-cat-desc" data-dp-i18n="mBlogDesc">教科書には載っていないニュアンスの違いや日本の暮らし・文化を、読みもの感覚で楽しく解説</div>
         </div>
       </div>
     </div>
@@ -6143,10 +6309,10 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
           </span>
           <div style="flex:1; min-width:0;">
             <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-              <span style="font-size:1rem; font-weight:700; color:#1E1F26;">マイリスト</span>
+              <span style="font-size:1rem; font-weight:700; color:#1E1F26;" data-dp-i18n="mpMylistTitle">マイリスト</span>
               <span style="font-size:0.78rem; font-weight:700; color:#4D648D;"><span id="hero-saved-vocab">0</span></span>
             </div>
-            <p style="font-size:0.75rem; color:#4D648D; margin-top:6px; line-height:1.55;">テキストやニュースで保存した単語・フレーズをまとめて管理。自分だけの確認テストも作れます。</p>
+            <p style="font-size:0.75rem; color:#4D648D; margin-top:6px; line-height:1.55;" data-dp-i18n="mpMylistDesc">テキストやニュースで保存した単語・フレーズをまとめて管理。自分だけの確認テストも作れます。</p>
           </div>
         </div>
 
@@ -6157,10 +6323,10 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
           </span>
           <div style="flex:1; min-width:0;">
             <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-              <span style="font-size:1rem; font-weight:700; color:#1E1F26;">スマート復習</span>
-              <span class="dp-cs-badge">準備中</span>
+              <span style="font-size:1rem; font-weight:700; color:#1E1F26;" data-dp-i18n="mpSmartTitle">スマート復習</span>
+              <span class="dp-cs-badge" data-dp-i18n="comingSoon">準備中</span>
             </div>
-            <p style="font-size:0.75rem; color:#4D648D; margin-top:6px; line-height:1.55;">記憶が薄れるベストなタイミングで自動出題。1日3分の復習でしっかり定着させます。</p>
+            <p style="font-size:0.75rem; color:#4D648D; margin-top:6px; line-height:1.55;" data-dp-i18n="mpSmartDesc">記憶が薄れるベストなタイミングで自動出題。1日3分の復習でしっかり定着させます。</p>
           </div>
         </div>
       </div>
@@ -6169,22 +6335,22 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
       <div class="dp-box" style="padding:24px;">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding-bottom:14px; border-bottom:1px solid #D9DFEA; margin-bottom:16px;">
           <div>
-            <div style="font-size:1rem; font-weight:700; color:#1E1F26;">学習の進捗・履歴</div>
+            <div style="font-size:1rem; font-weight:700; color:#1E1F26;" data-dp-i18n="mpProgTitle">学習の進捗・履歴</div>
             <div style="font-size:0.75rem; color:#4D648D; margin-top:4px;">
-              完了レッスン：<strong id="hero-completed-lessons" style="color:#1E1F26;">0 / 78</strong>
+              <span data-dp-i18n="mpDoneLabel">完了レッスン：</span><strong id="hero-completed-lessons" style="color:#1E1F26;">0 / 78</strong>
               <span style="margin:0 8px; color:#D9DFEA;">／</span>
-              保有ポイント：<strong id="header-points-display" style="color:#1E1F26;">120 pt</strong>
+              <span data-dp-i18n="mpPtLabel">保有ポイント：</span><strong id="header-points-display" style="color:#1E1F26;">120 pt</strong>
             </div>
           </div>
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="dp-btn-outline" style="padding:7px 13px; font-size:0.75rem;" onclick="window.AppAuth ? window.AppAuth.openUserMenu() : null">アカウント設定・切替</button>
-            <a href="mypage.html" class="dp-btn-navy" style="padding:7px 14px; font-size:0.75rem;">詳しいマイページを開く →</a>
+            <button type="button" class="dp-btn-outline" style="padding:7px 13px; font-size:0.75rem;" onclick="window.AppAuth ? window.AppAuth.openUserMenu() : null" data-dp-i18n="mpAcctBtn">アカウント設定・切替</button>
+            <a href="mypage.html" class="dp-btn-navy" style="padding:7px 14px; font-size:0.75rem;" data-dp-i18n="mpDetailBtn">詳しいマイページを開く →</a>
           </div>
         </div>
 
         <div style="display:flex; flex-direction:column; gap:8px;">
           <div style="display:flex; justify-content:space-between; font-size:0.75rem; font-weight:700; color:#4D648D;">
-            <span>全体進捗</span>
+            <span data-dp-i18n="mpOverall">全体進捗</span>
             <span id="main-progress-text" style="color:#1E1F26;">0 / 78 レッスン完了 (0%)</span>
           </div>
           <div style="height:8px; border-radius:9999px; background:#D0E1F9; overflow:hidden;">
@@ -6548,17 +6714,29 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
     <!-- ライティングホーム画面（案1カード・2区分：ひらがな・カタカナ / 漢字・サブタイトルなし） -->
     <div id="writing-home-screen" class="writing-home-screen">
       <div class="writing-home-sections">
+        <!-- 案A: 書き方のポイント（とめ・はね・はらい）バナー -->
+        <button type="button" class="writing-tips-home-banner" id="writing-home-btn-tips" onclick="switchWritingTab('tips')">
+          <div style="display:flex; align-items:center; gap:11px; flex-wrap:wrap; min-width:0;">
+            <span class="writing-tips-start-tag" data-dp-i18n="wTipsTag">はじめての方へ</span>
+            <div style="min-width:0;">
+              <div style="font-weight:800; font-size:0.93rem; color:#1E1F26;" data-dp-i18n="wTipsTitle">書き方のポイント（とめ・はね・はらい）</div>
+              <div style="font-size:0.76rem; color:#52627A; margin-top:2px;" data-dp-i18n="wTipsSub">3つの画のおわり方・マスのバランス・手書きと印刷のちがい</div>
+            </div>
+          </div>
+          <span style="background:#283655; color:#FFFFFF; font-size:0.76rem; font-weight:800; padding:6px 13px; border-radius:8px; white-space:nowrap; flex-shrink:0;" data-dp-i18n="wTipsBtn">ポイントを見る →</span>
+        </button>
+
         <!-- セクション1: ひらがな・カタカナ -->
         <div>
           <div class="writing-home-section-head">
             <span class="writing-home-section-mark" aria-hidden="true">あ</span>
-            <span class="writing-home-section-title">ひらがな・カタカナ</span>
+            <span class="writing-home-section-title" data-dp-i18n="wSecKana">ひらがな・カタカナ</span>
           </div>
           <div class="writing-home-grid-3">
             <button type="button" class="writing-home-btn" id="writing-home-btn-kana" onclick="switchWritingTab('kana')">
               <div class="writing-home-btn-left">
                 <span class="writing-home-icon writing-home-icon-kana" aria-hidden="true">あ</span>
-                <span class="writing-home-btn-title">見本・書き順練習</span>
+                <span class="writing-home-btn-title" data-dp-i18n="wBtnKana">見本・書き順練習</span>
               </div>
               <span class="writing-home-arrow" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -6570,7 +6748,7 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
                 <span class="writing-home-icon" aria-hidden="true">
                   <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
                 </span>
-                <span class="writing-home-btn-title">書き取りテスト</span>
+                <span class="writing-home-btn-title" data-dp-i18n="wBtnKanaQuiz">書き取りテスト</span>
               </div>
               <span class="writing-home-arrow" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -6582,7 +6760,7 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
                 <span class="writing-home-icon" aria-hidden="true">
                   <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
                 </span>
-                <span class="writing-home-btn-title">練習プリント (PDF)</span>
+                <span class="writing-home-btn-title" data-dp-i18n="wBtnPdf">練習プリント (PDF)</span>
               </div>
               <span class="writing-home-arrow" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -6595,7 +6773,7 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
         <div>
           <div class="writing-home-section-head">
             <span class="writing-home-section-mark" aria-hidden="true">漢</span>
-            <span class="writing-home-section-title">漢字</span>
+            <span class="writing-home-section-title" data-dp-i18n="wSecKanji">漢字</span>
           </div>
           <div class="writing-home-grid-2">
             <button type="button" class="writing-home-btn" id="writing-home-btn-list" onclick="switchWritingTab('list')">
@@ -6603,7 +6781,7 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
                 <span class="writing-home-icon" aria-hidden="true">
                   <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
                 </span>
-                <span class="writing-home-btn-title">JLPT 漢字一覧</span>
+                <span class="writing-home-btn-title" data-dp-i18n="wBtnList">JLPT 漢字一覧</span>
               </div>
               <span class="writing-home-arrow" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -6615,7 +6793,7 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
                 <span class="writing-home-icon" aria-hidden="true">
                   <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
                 </span>
-                <span class="writing-home-btn-title">漢字ドリル</span>
+                <span class="writing-home-btn-title" data-dp-i18n="wBtnDrill">漢字ドリル</span>
               </div>
               <span class="writing-home-arrow" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -6627,7 +6805,7 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
                 <span class="writing-home-icon" aria-hidden="true">
                   <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
                 </span>
-                <span class="writing-home-btn-title">漢字ドリル プリント (PDF)</span>
+                <span class="writing-home-btn-title" data-dp-i18n="wBtnDrillPdf">漢字ドリル プリント (PDF)</span>
               </div>
               <span class="writing-home-arrow" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -6639,7 +6817,7 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
                 <span class="writing-home-icon" aria-hidden="true">
                   <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
                 </span>
-                <span class="writing-home-btn-title">毎日書き取りテスト</span>
+                <span class="writing-home-btn-title" data-dp-i18n="wBtnQuiz">毎日書き取りテスト</span>
               </div>
               <span class="writing-home-arrow" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -6653,21 +6831,26 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
     <!-- ワークスペース（左4メニュー完全撤廃・100%フル幅表示・戻るボタンでホームへ） -->
     <div id="writing-workspace" class="writing-workspace" style="display:none;">
       <div class="app-modal-body writing-content-body">
-        <!-- パネル1: かな 見本・書き順練習 -->
+        <!-- パネル0: 書き方のポイント（案A：とめ・はね・はらい 書道風フォント Yuji Syuku） -->
+        <div id="writing-tab-tips" class="writing-tab-panel" style="display:none;">
+          <div id="writing-tips-container"></div>
+        </div>
+
+        <!-- パネル1: かな 見本・書き順練習（超初級向け・デフォルト英語） -->
         <div id="writing-tab-kana" class="writing-tab-panel" style="display:none;">
           <div class="kana-studio-card">
             <div class="kana-toolbar-row">
               <div class="kana-toolbar-group">
-                <div class="quiz-level-pills" role="group" aria-label="文字種">
-                  <button class="quiz-level-pill active" id="btn-kana-script-hira" onclick="selectKanaMode('hiragana', 'trace')">ひらがな</button>
-                  <button class="quiz-level-pill" id="btn-kana-script-kata" onclick="selectKanaMode('katakana', 'trace')">カタカナ</button>
+                <div class="quiz-level-pills" role="group" aria-label="Script">
+                  <button class="quiz-level-pill active" id="btn-kana-script-hira" onclick="selectKanaMode('hiragana', 'trace')">Hiragana</button>
+                  <button class="quiz-level-pill" id="btn-kana-script-kata" onclick="selectKanaMode('katakana', 'trace')">Katakana</button>
                 </div>
               </div>
               <div class="quiz-level-pills" id="kana-category-pills">
-                <button class="quiz-level-pill active" id="pill-kana-seion" onclick="setKanaCategory('seion', this)">五十音</button>
-                <button class="quiz-level-pill" id="pill-kana-dakuon" onclick="setKanaCategory('dakuon', this)">濁音・半濁音</button>
-                <button class="quiz-level-pill" id="pill-kana-youon" onclick="setKanaCategory('youon', this)">拗音</button>
-                <button class="quiz-level-pill" id="pill-kana-tokushu" style="display:none;" onclick="setKanaCategory('tokushu', this)">特殊音</button>
+                <button class="quiz-level-pill active" id="pill-kana-seion" onclick="setKanaCategory('seion', this)">Basic</button>
+                <button class="quiz-level-pill" id="pill-kana-dakuon" onclick="setKanaCategory('dakuon', this)">Dakuon</button>
+                <button class="quiz-level-pill" id="pill-kana-youon" onclick="setKanaCategory('youon', this)">Combos</button>
+                <button class="quiz-level-pill" id="pill-kana-tokushu" style="display:none;" onclick="setKanaCategory('tokushu', this)">Foreign</button>
               </div>
             </div>
 
@@ -6678,19 +6861,19 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
                 <div class="kana-stage-panel">
                   <div class="kana-stage-header">
                     <div class="kana-stage-header-left">
-                      <button type="button" class="kana-step-nav-btn" onclick="stepKanaSelection(-1)" title="前の文字">‹</button>
+                      <button type="button" class="kana-step-nav-btn" onclick="stepKanaSelection(-1)" title="Previous">‹</button>
                       <span id="kana-selected-char-badge" style="font-size:1.85rem; font-weight:400; color:#1E1F26; font-family:'Klee One', cursive, sans-serif; line-height:1;">あ</span>
-                      <span id="kana-current-romaji" style="font-size:0.88rem; font-weight:700; color:#52627A;">[ a ]</span>
-                      <span id="kana-current-strokes-badge" style="font-size:0.74rem; font-weight:800; background:#EEF2F8; color:#283655; padding:2px 7px; border-radius:6px; border:1px solid #D9DFEA;">3画</span>
-                      <button type="button" class="kana-step-nav-btn" onclick="stepKanaSelection(1)" title="次の文字">›</button>
+                      <span id="kana-current-romaji" style="font-size:0.86rem; font-weight:700; color:#52627A;">[ a ]</span>
+                      <span id="kana-current-strokes-badge" style="font-size:0.72rem; font-weight:800; background:#EEF2F8; color:#283655; padding:2px 7px; border-radius:6px; border:1px solid #D9DFEA;">3 strokes</span>
+                      <button type="button" class="kana-step-nav-btn" onclick="stepKanaSelection(1)" title="Next">›</button>
                     </div>
                     <div class="kana-stage-header-right">
-                      <button onclick="playCurrentKanaAudio()" style="background:#EEF2F8; border:1px solid #D9DFEA; color:#283655; padding:5px 9px; border-radius:8px; font-size:0.78rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:4px; white-space:nowrap;">
+                      <button onclick="playCurrentKanaAudio()" style="background:#EEF2F8; border:1px solid #D9DFEA; color:#283655; padding:5px 8px; border-radius:8px; font-size:0.76rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:3px; white-space:nowrap;">
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-                        発音
+                        Listen
                       </button>
-                      <button onclick="openCurrentKanaStrokeModal()" style="background:#FFFFFF; border:1px solid #D9DFEA; color:#52627A; padding:5px 8px; border-radius:8px; font-size:0.78rem; font-weight:700; cursor:pointer; white-space:nowrap;" title="拡大して見る">
-                        拡大
+                      <button onclick="openCurrentKanaStrokeModal()" style="background:#FFFFFF; border:1px solid #D9DFEA; color:#52627A; padding:5px 8px; border-radius:8px; font-size:0.76rem; font-weight:700; cursor:pointer; white-space:nowrap;" title="Zoom">
+                        Zoom
                       </button>
                     </div>
                   </div>
@@ -6704,26 +6887,27 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
                     </div>
 
                     <div class="kanji-controls-bar" style="width:100%; justify-content:center; gap:8px; flex-wrap:wrap;">
-                      <button class="kanji-play-btn" onclick="replayKanaAnimation()">▶ もういちど</button>
+                      <button class="kanji-play-btn" onclick="replayKanaAnimation()">▶ Replay</button>
                       <label style="display:inline-flex; align-items:center; gap:4px; cursor:pointer; font-size:0.8rem; color:#52627A; font-weight:700;">
-                        <input type="checkbox" id="kana-slow-toggle" onchange="replayKanaAnimation()"> ゆっくり
+                        <input type="checkbox" id="kana-slow-toggle" onchange="replayKanaAnimation()"> Slow
                       </label>
                       <label style="display:inline-flex; align-items:center; gap:4px; cursor:pointer; font-size:0.8rem; color:#52627A; font-weight:700;">
-                        <input type="checkbox" id="kana-numbers-toggle" checked onchange="toggleKanaNumbers()"> 番号
+                        <input type="checkbox" id="kana-numbers-toggle" checked onchange="toggleKanaNumbers()"> Numbers
                       </label>
-                      <button class="kanji-btn-trace-mode" id="btn-kana-toggle-trace" onclick="toggleKanaTraceMode()">なぞり練習</button>
+                      <button class="kanji-btn-trace-mode" id="btn-kana-toggle-trace" onclick="toggleKanaTraceMode()">Trace Practice</button>
+                      <button type="button" onclick="openWritingTipsFrom('kana')" style="background:#FFF1F3; border:1px solid #FECDD3; color:#E11D48; padding:6px 11px; border-radius:9px; font-size:0.78rem; font-weight:800; cursor:pointer; white-space:nowrap;">? Writing Tips</button>
                     </div>
 
                     <div id="kana-trace-draw-tools" style="display:none; gap:8px; width:100%; justify-content:center;">
-                      <button onclick="clearKanaTraceCanvas()" style="background:#FFFFFF; border:1px solid #D9DFEA; color:#283655; padding:5px 12px; border-radius:8px; font-size:0.78rem; font-weight:700; cursor:pointer;">全て消去</button>
-                      <button onclick="undoKanaTraceCanvas()" style="background:#FFFFFF; border:1px solid #D9DFEA; color:#283655; padding:5px 12px; border-radius:8px; font-size:0.78rem; font-weight:700; cursor:pointer;">1画戻す</button>
+                      <button onclick="clearKanaTraceCanvas()" style="background:#FFFFFF; border:1px solid #D9DFEA; color:#283655; padding:5px 12px; border-radius:8px; font-size:0.78rem; font-weight:700; cursor:pointer;">Clear</button>
+                      <button onclick="undoKanaTraceCanvas()" style="background:#FFFFFF; border:1px solid #D9DFEA; color:#283655; padding:5px 12px; border-radius:8px; font-size:0.78rem; font-weight:700; cursor:pointer;">Undo</button>
                     </div>
                   </div>
 
                   <div style="border-top:1px solid #E5EAF2; padding-top:10px; margin-top:2px;">
                     <div style="font-size:0.78rem; font-weight:800; color:#52627A; margin-bottom:6px; display:flex; align-items:center; gap:6px;">
-                      <span>筆順ステップ</span>
-                      <span style="color:#E11D48; font-weight:800;">● 新しく書く画</span>
+                      <span>Stroke Order</span>
+                      <span style="color:#E11D48; font-weight:800;">● Current stroke</span>
                     </div>
                     <div class="kanji-step-grid" id="kana-step-grid" style="display:flex; flex-wrap:wrap; gap:6px; max-height:150px; overflow-y:auto; padding:2px; justify-content:center;"></div>
                   </div>
@@ -7535,23 +7719,23 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
-<script src="database/class_vocab_data.js?v=20261209_2104"></script>
-<script src="database/jlpt_vocab_all.js?v=20261209_2104" async fetchpriority="low"></script>
-<script src="database/modern_slang_data.js?v=20261209_2104"></script>
-<script src="database/dictionary_data.js?v=20261209_2104" async fetchpriority="low"></script>
-<script src="js/smart_dictionary.js?v=20261209_2104"></script>
-<script src="js/data.js?v=20261209_2104"></script>
-<script src="auth.js?v=20261209_2104"></script>
-<script src="user_progress.js?v=20261209_2104"></script>
-<script src="js/lesson_hub.js?v=20261209_2104"></script>
+<script src="database/class_vocab_data.js?v=20261209_2248"></script>
+<script src="database/jlpt_vocab_all.js?v=20261209_2248" async fetchpriority="low"></script>
+<script src="database/modern_slang_data.js?v=20261209_2248"></script>
+<script src="database/dictionary_data.js?v=20261209_2248" async fetchpriority="low"></script>
+<script src="js/smart_dictionary.js?v=20261209_2248"></script>
+<script src="js/data.js?v=20261209_2248"></script>
+<script src="auth.js?v=20261209_2248"></script>
+<script src="user_progress.js?v=20261209_2248"></script>
+<script src="js/lesson_hub.js?v=20261209_2248"></script>
 
-<script src="database/kanji_practice_sheets_data.js?v=20261209_2104"></script>
-<script src="database/kanji_writing_quiz_data.js?v=20261209_2104"></script>
-<script src="database/kanji_daily_quiz_dataset.js?v=20261209_2104" defer onload="if(window._onKanjiDailyDataReady) window._onKanjiDailyDataReady();"></script>
-<script src="database/jlpt_kanji_data.js?v=20261209_2104"></script>
-<script src="js/kanji_engine.js?v=20261209_2104"></script>
+<script src="database/kanji_practice_sheets_data.js?v=20261209_2248"></script>
+<script src="database/kanji_writing_quiz_data.js?v=20261209_2248"></script>
+<script src="database/kanji_daily_quiz_dataset.js?v=20261209_2248" defer onload="if(window._onKanjiDailyDataReady) window._onKanjiDailyDataReady();"></script>
+<script src="database/jlpt_kanji_data.js?v=20261209_2248"></script>
+<script src="js/kanji_engine.js?v=20261209_2248"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" async fetchpriority="low"></script>
-<script src="js/kana_print_sheet_engine.js?v=20261209_2104"></script>
+<script src="js/kana_print_sheet_engine.js?v=20261209_2248"></script>
 
 <script>
 
@@ -12004,31 +12188,331 @@ Advice: Explanation in ${targetLangName} why it is corrected.
   // ================= 4. 漢字・ライティング コントローラー =================
   let currentWritingQuizLevel = 'N1';
   let currentKanjiListLevel = 'N1';
-  let currentWritingView = 'home'; // 'home' | 'kana' | 'list' | 'quiz' | 'pdf'
+  let currentWritingView = 'home'; // 'home' | 'tips' | 'kana' | 'kana_quiz' | 'pdf' | 'list' | 'kanji_drill' | 'kanji_pdf' | 'quiz'
+  let writingTipsReturnView = 'home';
+  let writingTipsLang = 'en'; // デフォルト英語（超初級者向け）
 
   const WRITING_TAB_TITLES = {
-    kana: 'ひらがな・カタカナ｜見本・書き順練習',
-    kana_quiz: 'ひらがな・カタカナ｜書き取りテスト',
-    pdf:  'ひらがな・カタカナ｜練習プリント (PDF)',
-    list: '漢字｜JLPT 漢字一覧',
-    kanji_drill: '漢字｜漢字ドリル',
-    kanji_pdf: '漢字｜漢字ドリル プリント (PDF)',
-    quiz: '漢字｜毎日書き取りテスト'
+    ja: {
+      tips: '書き方のポイント（とめ・はね・はらい）',
+      kana: 'Hiragana & Katakana | Chart & Stroke Order',
+      kana_quiz: 'Hiragana & Katakana | Writing Quiz',
+      pdf: 'ひらがな・カタカナ｜練習プリント (PDF)',
+      list: '漢字｜JLPT 漢字一覧',
+      kanji_drill: '漢字｜漢字ドリル',
+      kanji_pdf: '漢字｜漢字ドリル プリント (PDF)',
+      quiz: '漢字｜毎日書き取りテスト'
+    },
+    en: {
+      tips: 'Writing Tips: Tome, Hane, Harai',
+      kana: 'Hiragana & Katakana | Chart & Stroke Order',
+      kana_quiz: 'Hiragana & Katakana | Writing Quiz',
+      pdf: 'Hiragana & Katakana | Practice Sheets (PDF)',
+      list: 'Kanji | JLPT Kanji List',
+      kanji_drill: 'Kanji | Kanji Drill',
+      kanji_pdf: 'Kanji | Kanji Drill Sheets (PDF)',
+      quiz: 'Kanji | Daily Writing Quiz'
+    }
   };
+
+  function getAppUiLang() {
+    return (typeof window.dpGetLang === 'function' && window.dpGetLang() === 'en') ? 'en' : 'ja';
+  }
+
+  function refreshWritingLanguageUI() {
+    const lang = getAppUiLang();
+    const backLbl = document.getElementById('writing-header-back-label');
+    const titleEl = document.getElementById('writing-header-title');
+    if (currentWritingView === 'home') {
+      if (backLbl) backLbl.textContent = (lang === 'en') ? 'Home' : 'ホーム';
+      if (titleEl) titleEl.textContent = (lang === 'en') ? 'Writing' : 'ライティング';
+    } else {
+      if (backLbl) backLbl.textContent = (lang === 'en' || currentWritingView === 'kana' || currentWritingView === 'kana_quiz' || currentWritingView === 'tips') ? 'Back' : '戻る';
+      if (titleEl) {
+        if (currentWritingView === 'tips') {
+          titleEl.textContent = (writingTipsLang === 'ja') ? WRITING_TAB_TITLES.ja.tips : WRITING_TAB_TITLES.en.tips;
+        } else {
+          const map = WRITING_TAB_TITLES[lang] || WRITING_TAB_TITLES.ja;
+          titleEl.textContent = map[currentWritingView] || ((lang === 'en') ? 'Writing' : 'ライティング');
+        }
+      }
+    }
+  }
+  window.refreshWritingLanguageUI = refreshWritingLanguageUI;
+
+  function openWritingTipsFrom(sourceView) {
+    writingTipsReturnView = sourceView || 'home';
+    switchWritingTab('tips');
+  }
+
+  function setWritingTipsLang(lang) {
+    writingTipsLang = (lang === 'ja') ? 'ja' : 'en';
+    renderWritingTipsPage();
+    refreshWritingLanguageUI();
+  }
+
+  function renderWritingTipsPage() {
+    const container = document.getElementById('writing-tips-container');
+    if (!container) return;
+    const isJa = (writingTipsLang === 'ja');
+    const t = isJa ? {
+      sec1: 'きれいな字になる3つのポイント（とめ・はね・はらい）',
+      tomeTag: 'とめる', tomeName: 'とめ（しっかり止める）',
+      tomeDesc: '線の最後でペンをピタッと止めてから離します。',
+      haneTag: 'はねる', haneName: 'はね（小さくはねる）',
+      haneDesc: '一度止まってから、次の画の方向へ軽くはね上げます。',
+      haraiTag: 'はらう', haraiName: 'はらい（すっと抜く）',
+      haraiDesc: '動かしながら少しずつペンを上げ、先が細くなるように抜きます。',
+      exLbl: '例：',
+      sec2: 'マスの中心にバランスよく書く',
+      balGood: '○ 中心にバランスよく', balBad: '× 小さい・かたよる',
+      balDesc: 'うすい十字線を目安に、マスの中心にバランスよく書いてみましょう！まわりに少し余白があると綺麗です。',
+      sec3: '書き順の2つの基本ルール',
+      r1T: '上から下へ', r1D: '上の線から順番に下へ書きます。',
+      r2T: '左から右へ', r2D: '左の線から右へ向かって書きます。',
+      sec4: '手書きと印刷の文字のちがい（迷いやすい3文字）',
+      handLbl: '手書き', printLbl: '印刷・PC',
+      pvSa: '手書きは下のカーブを離して書きます（3画）',
+      pvKi: '「さ」と同じく下を離して書きます（4画）',
+      pvRi: 'つなげずに2本のたて線に分けて書きます',
+      tryBtn: 'ひらがな練習をはじめる →'
+    } : {
+      sec1: '3 Ways to End a Stroke (Tome · Hane · Harai)',
+      tomeTag: 'STOP', tomeName: 'Tome (Full Stop)',
+      tomeDesc: 'Press gently and come to a clean, firm stop before lifting your pen.',
+      haneTag: 'HOOK', haneName: 'Hane (Flick / Hook)',
+      haneDesc: 'Pause briefly at the bottom, then flick lightly inward toward the next stroke.',
+      haraiTag: 'SWEEP', haraiName: 'Harai (Sweep / Fade)',
+      haraiDesc: 'Lift your pen smoothly as you move so the line tapers to a thin point.',
+      exLbl: 'e.g.',
+      sec2: 'Balance in the Center of the Box',
+      balGood: '○ Centered', balBad: '× Too small / off',
+      balDesc: 'Use the light cross lines to balance the character nicely in the center of the box, leaving a small margin around the edges.',
+      sec3: '2 Golden Stroke Order Rules',
+      r1T: 'Top to Bottom', r1D: 'Write higher strokes first, moving downward.',
+      r2T: 'Left to Right', r2D: 'Start from the left side and move right.',
+      sec4: 'Handwritten vs. Printed Shapes (Don\'t get tricked!)',
+      handLbl: 'Handwriting', printLbl: 'Print / Font',
+      pvSa: 'Handwriting splits the bottom curve (3 strokes).',
+      pvKi: 'Same as さ: write the bottom curve separately (4 strokes).',
+      pvRi: '2 separate vertical strokes, not one connected loop.',
+      tryBtn: 'Start Hiragana Practice →'
+    };
+
+    container.innerHTML = `
+      <div style="display:flex; flex-direction:column; gap:14px;">
+        <!-- 上部ミニ言語切替（デフォルト英語・日本語も確認可） -->
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div class="wtips-sec-title" style="margin:0;">
+            <span class="wtips-num-dot">1</span>
+            <span>${t.sec1}</span>
+          </div>
+          <div class="quiz-level-pills">
+            <button type="button" class="quiz-level-pill ${!isJa ? 'active' : ''}" onclick="setWritingTipsLang('en')">English</button>
+            <button type="button" class="quiz-level-pill ${isJa ? 'active' : ''}" onclick="setWritingTipsLang('ja')">日本語</button>
+          </div>
+        </div>
+
+        <!-- 1. とめ・はね・はらい（書道筆シルエットSVG ＋ 書道風フォント Yuji Syuku 例示） -->
+        <div class="wtips-thh-grid">
+          <!-- とめ (Tome) -->
+          <div class="wtips-thh-card">
+            <span style="background:#EEF2F8; color:#283655; font-size:0.72rem; font-weight:800; padding:3px 10px; border-radius:999px;">${t.tomeTag}</span>
+            <div>
+              <div style="font-size:1.02rem; font-weight:800; color:#1E1F26;">${t.tomeName}</div>
+              <div style="font-size:0.84rem; font-weight:800; color:#E11D48; margin-top:2px;">とめ</div>
+            </div>
+            <div class="wtips-thh-diagram">
+              <svg width="118" height="98" viewBox="0 0 118 98">
+                <line x1="59" y1="6" x2="59" y2="92" stroke="#CBD5E1" stroke-dasharray="3 3"/>
+                <line x1="6" y1="49" x2="112" y2="49" stroke="#CBD5E1" stroke-dasharray="3 3"/>
+                <!-- 本格書道筆シルエット：入り → まっすぐ → 最後ぐっと止める -->
+                <path d="M 16 49 C 16 44, 22 43, 28 45 L 80 43 C 88 42, 95 45, 95 50 C 95 55, 89 57, 82 55 L 27 53 C 20 53, 16 53, 16 49 Z" fill="#283655"/>
+                <circle cx="89" cy="49" r="9.5" fill="none" stroke="#E11D48" stroke-width="2.4"/>
+                <circle cx="89" cy="49" r="3.5" fill="#E11D48"/>
+                <text x="89" y="75" text-anchor="middle" font-size="10" font-weight="800" fill="#E11D48">STOP</text>
+              </svg>
+            </div>
+            <div style="font-size:0.8rem; color:#334155; line-height:1.5;">${t.tomeDesc}</div>
+            <div class="wtips-ex-row">
+              <span style="font-size:0.72rem; color:#64748B; font-weight:700;">${t.exLbl}</span>
+              <span class="wtips-ex-chip writing-brush-char">一</span>
+              <span class="wtips-ex-chip writing-brush-char">こ</span>
+              <span class="wtips-ex-chip writing-brush-char">た</span>
+            </div>
+          </div>
+
+          <!-- はね (Hane) -->
+          <div class="wtips-thh-card">
+            <span style="background:#EEF2F8; color:#283655; font-size:0.72rem; font-weight:800; padding:3px 10px; border-radius:999px;">${t.haneTag}</span>
+            <div>
+              <div style="font-size:1.02rem; font-weight:800; color:#1E1F26;">${t.haneName}</div>
+              <div style="font-size:0.84rem; font-weight:800; color:#E11D48; margin-top:2px;">はね</div>
+            </div>
+            <div class="wtips-thh-diagram">
+              <svg width="118" height="98" viewBox="0 0 118 98">
+                <line x1="59" y1="6" x2="59" y2="92" stroke="#CBD5E1" stroke-dasharray="3 3"/>
+                <line x1="6" y1="49" x2="112" y2="49" stroke="#CBD5E1" stroke-dasharray="3 3"/>
+                <!-- 書道たて画：ぐっと入って下まで降りる -->
+                <path d="M 67 13 C 73 13, 76 17, 75 24 L 73 72 C 73 79, 68 83, 62 79 L 62 71 L 64 23 C 64 17, 63 13, 67 13 Z" fill="#283655"/>
+                <!-- はねの鋭い先細り筆跡（ローズ） -->
+                <path d="M 65 78 C 58 74, 48 66, 36 55 C 49 60, 59 65, 68 69 Z" fill="#E11D48"/>
+                <text x="38" y="84" text-anchor="middle" font-size="10" font-weight="800" fill="#E11D48">FLICK</text>
+              </svg>
+            </div>
+            <div style="font-size:0.8rem; color:#334155; line-height:1.5;">${t.haneDesc}</div>
+            <div class="wtips-ex-row">
+              <span style="font-size:0.72rem; color:#64748B; font-weight:700;">${t.exLbl}</span>
+              <span class="wtips-ex-chip writing-brush-char">か</span>
+              <span class="wtips-ex-chip writing-brush-char">け</span>
+              <span class="wtips-ex-chip writing-brush-char">い</span>
+            </div>
+          </div>
+
+          <!-- はらい (Harai) -->
+          <div class="wtips-thh-card">
+            <span style="background:#EEF2F8; color:#283655; font-size:0.72rem; font-weight:800; padding:3px 10px; border-radius:999px;">${t.haraiTag}</span>
+            <div>
+              <div style="font-size:1.02rem; font-weight:800; color:#1E1F26;">${t.haraiName}</div>
+              <div style="font-size:0.84rem; font-weight:800; color:#E11D48; margin-top:2px;">はらい</div>
+            </div>
+            <div class="wtips-thh-diagram">
+              <svg width="118" height="98" viewBox="0 0 118 98">
+                <line x1="59" y1="6" x2="59" y2="92" stroke="#CBD5E1" stroke-dasharray="3 3"/>
+                <line x1="6" y1="49" x2="112" y2="49" stroke="#CBD5E1" stroke-dasharray="3 3"/>
+                <!-- 書道左はらい：太く入って中間でなめらかにカーブ -->
+                <path d="M 79 14 C 85 15, 87 20, 84 27 C 79 44, 69 58, 54 68 L 48 62 C 61 52, 70 39, 74 22 C 75 17, 76 14, 79 14 Z" fill="#283655"/>
+                <!-- 先端のすっと細く抜けるはらい（ローズ） -->
+                <path d="M 55 67 C 43 76, 30 82, 16 86 C 28 78, 39 70, 49 61 Z" fill="#E11D48"/>
+                <text x="74" y="84" text-anchor="middle" font-size="10" font-weight="800" fill="#E11D48">SWEEP</text>
+              </svg>
+            </div>
+            <div style="font-size:0.8rem; color:#334155; line-height:1.5;">${t.haraiDesc}</div>
+            <div class="wtips-ex-row">
+              <span style="font-size:0.72rem; color:#64748B; font-weight:700;">${t.exLbl}</span>
+              <span class="wtips-ex-chip writing-brush-char">あ</span>
+              <span class="wtips-ex-chip writing-brush-char">の</span>
+              <span class="wtips-ex-chip writing-brush-char">人</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2 & 3: マスの中心バランス ＋ 書き順の2ルール -->
+        <div class="wtips-two-col">
+          <div class="wtips-card">
+            <div class="wtips-sec-title">
+              <span class="wtips-num-dot">2</span>
+              <span>${t.sec2}</span>
+            </div>
+            <div style="display:flex; gap:16px; align-items:center; justify-content:center; margin:8px 0 10px;">
+              <div>
+                <div class="wtips-bal-box">
+                  <span class="writing-brush-char" style="position:relative; z-index:2; font-size:2.9rem; color:#1E1F26;">あ</span>
+                </div>
+                <div style="font-size:0.74rem; font-weight:800; color:#059669; text-align:center; margin-top:4px;">${t.balGood}</div>
+              </div>
+              <div>
+                <div class="wtips-bal-box" style="align-items:flex-start; justify-content:flex-start; padding:6px;">
+                  <span class="writing-brush-char" style="position:relative; z-index:2; font-size:1.7rem; color:#94A3B8;">あ</span>
+                </div>
+                <div style="font-size:0.74rem; font-weight:800; color:#E11D48; text-align:center; margin-top:4px;">${t.balBad}</div>
+              </div>
+            </div>
+            <div style="font-size:0.8rem; color:#475569; text-align:center; line-height:1.5;">${t.balDesc}</div>
+          </div>
+
+          <div class="wtips-card">
+            <div class="wtips-sec-title">
+              <span class="wtips-num-dot">3</span>
+              <span>${t.sec3}</span>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:10px 12px;">
+                <div style="display:flex; align-items:center; gap:10px;">
+                  <span style="font-size:1.35rem; font-weight:900; color:#E11D48; width:24px; text-align:center;">↓</span>
+                  <div>
+                    <div style="font-weight:800; font-size:0.84rem; color:#1E1F26;">${t.r1T}</div>
+                    <div style="font-size:0.76rem; color:#52627A;">${t.r1D}</div>
+                  </div>
+                </div>
+                <div style="display:flex; gap:5px; flex-shrink:0;">
+                  <span class="writing-brush-char" style="font-size:1.35rem; background:#FFFFFF; border:1px solid #D9DFEA; border-radius:7px; padding:2px 7px; color:#1E1F26;">三</span>
+                  <span class="writing-brush-char" style="font-size:1.35rem; background:#FFFFFF; border:1px solid #D9DFEA; border-radius:7px; padding:2px 7px; color:#1E1F26;">こ</span>
+                </div>
+              </div>
+
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:10px 12px;">
+                <div style="display:flex; align-items:center; gap:10px;">
+                  <span style="font-size:1.35rem; font-weight:900; color:#283655; width:24px; text-align:center;">→</span>
+                  <div>
+                    <div style="font-weight:800; font-size:0.84rem; color:#1E1F26;">${t.r2T}</div>
+                    <div style="font-size:0.76rem; color:#52627A;">${t.r2D}</div>
+                  </div>
+                </div>
+                <div style="display:flex; gap:5px; flex-shrink:0;">
+                  <span class="writing-brush-char" style="font-size:1.35rem; background:#FFFFFF; border:1px solid #D9DFEA; border-radius:7px; padding:2px 7px; color:#1E1F26;">い</span>
+                  <span class="writing-brush-char" style="font-size:1.35rem; background:#FFFFFF; border:1px solid #D9DFEA; border-radius:7px; padding:2px 7px; color:#1E1F26;">川</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. 手書きと印刷の文字のちがい（さ・き・り 実物比較） -->
+        <div class="wtips-card">
+          <div class="wtips-sec-title">
+            <span class="wtips-num-dot">4</span>
+            <span>${t.sec4}</span>
+          </div>
+          <div class="wtips-pv-grid">
+            ${[
+              { ch: 'さ', romaji: 'sa', desc: t.pvSa },
+              { ch: 'き', romaji: 'ki', desc: t.pvKi },
+              { ch: 'り', romaji: 'ri', desc: t.pvRi }
+            ].map(item => `
+              <div style="background:#F8FAFC; border:1px solid #D9DFEA; border-radius:12px; padding:11px 10px; text-align:center;">
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:7px; margin-bottom:8px;">
+                  <div style="background:#FFFFFF; border:1.5px solid #283655; border-radius:8px; padding:6px 4px;">
+                    <div style="font-size:0.65rem; font-weight:800; color:#283655;">${t.handLbl}</div>
+                    <div style="font-family:'Klee One',serif; font-weight:400; font-size:2.05rem; color:#1E1F26; line-height:1.15; margin-top:2px;">${item.ch}</div>
+                  </div>
+                  <div style="background:#F1F5F9; border:1px solid #CBD5E1; border-radius:8px; padding:6px 4px;">
+                    <div style="font-size:0.65rem; font-weight:700; color:#64748B;">${t.printLbl}</div>
+                    <div style="font-family:'Noto Sans JP',sans-serif; font-weight:500; font-size:2.05rem; color:#64748B; line-height:1.15; margin-top:2px;">${item.ch}</div>
+                  </div>
+                </div>
+                <div style="font-size:0.75rem; color:#475569; line-height:1.45;">${item.desc}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:center; padding-top:2px;">
+          <button type="button" onclick="switchWritingTab('kana')" style="background:#283655; color:#FFFFFF; border:none; padding:11px 24px; border-radius:10px; font-size:0.88rem; font-weight:800; cursor:pointer;">
+            ${t.tryBtn}
+          </button>
+        </div>
+      </div>
+    `;
+  }
 
   function showWritingHome() {
     currentWritingView = 'home';
+    writingTipsReturnView = 'home';
     const homeEl = document.getElementById('writing-home-screen');
     const wsEl = document.getElementById('writing-workspace');
-    const backLbl = document.getElementById('writing-header-back-label');
-    const titleEl = document.getElementById('writing-header-title');
     if (homeEl) homeEl.style.display = 'flex';
     if (wsEl) wsEl.style.display = 'none';
-    if (backLbl) backLbl.textContent = 'ホーム';
-    if (titleEl) titleEl.textContent = 'ライティング';
+    refreshWritingLanguageUI();
   }
 
   function handleWritingBack() {
+    if (currentWritingView === 'tips' && writingTipsReturnView && writingTipsReturnView !== 'home') {
+      const target = writingTipsReturnView;
+      writingTipsReturnView = 'home';
+      switchWritingTab(target);
+      return;
+    }
     if (currentWritingView !== 'home') {
       showWritingHome();
     } else {
@@ -12040,19 +12524,18 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     currentWritingView = tabName;
     const homeEl = document.getElementById('writing-home-screen');
     const wsEl = document.getElementById('writing-workspace');
-    const backLbl = document.getElementById('writing-header-back-label');
-    const titleEl = document.getElementById('writing-header-title');
     if (homeEl) homeEl.style.display = 'none';
     if (wsEl) wsEl.style.display = 'flex';
-    if (backLbl) backLbl.textContent = '戻る';
-    if (titleEl) titleEl.textContent = WRITING_TAB_TITLES[tabName] || 'ライティング';
+    refreshWritingLanguageUI();
 
-    ['kana', 'kana_quiz', 'pdf', 'list', 'kanji_drill', 'kanji_pdf', 'quiz'].forEach(t => {
+    ['tips', 'kana', 'kana_quiz', 'pdf', 'list', 'kanji_drill', 'kanji_pdf', 'quiz'].forEach(t => {
       const panel = document.getElementById('writing-tab-' + t);
       if (panel) panel.style.display = (t === tabName) ? 'block' : 'none';
     });
 
-    if (tabName === 'quiz') {
+    if (tabName === 'tips') {
+      renderWritingTipsPage();
+    } else if (tabName === 'quiz') {
       if (typeof MainichiKanjiQuiz !== 'undefined') {
         MainichiKanjiQuiz.init('mainichi-quiz-card', currentWritingQuizLevel);
       }
@@ -12460,37 +12943,37 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     }
   }
 
-  // フォントによる形の違いデータベース（手書き推奨 vs 印刷活字）
+  // フォントによる形の違いデータベース（手書き推奨 vs 印刷活字・超初級英語デフォルト）
   const KANA_FONT_VARIATIONS = {
     'さ': {
       char: 'さ',
-      handDesc: '下の弧を【離して3画】',
-      printDesc: '下が【繋がっている】',
-      note: '印刷用フォント（ゴシック体など）では下の線が繋がって見えることがありますが、<strong>手で描く（書く）時はこのお手本のように『離して3画』で書くのが通常</strong>です！'
+      handDesc: 'Split bottom (3 strokes)',
+      printDesc: 'Connected curve',
+      note: 'Print fonts often connect the bottom curve, but in <strong>handwriting, write it as 3 separate strokes</strong> like the model.'
     },
     'き': {
       char: 'き',
-      handDesc: '下の弧を【離して4画】',
-      printDesc: '下が【繋がっている】',
-      note: '活字フォントでは3画目と下の曲線が繋がっているものがありますが、<strong>自分でノートに書く時は下の曲線を『離して4画』で書く</strong>のが基本です！'
+      handDesc: 'Split bottom (4 strokes)',
+      printDesc: 'Connected curve',
+      note: 'Print fonts often connect the bottom curve, but in <strong>handwriting, write it as 4 separate strokes</strong>.'
     },
     'り': {
       char: 'り',
-      handDesc: '上を【離して2画】',
-      printDesc: '上が【繋がっている】',
-      note: 'パソコンや本のフォントでは上で繋がって見えることが多いですが、<strong>手で描く時はこのお手本のように『離して2画』で書く</strong>のが一般的です！'
+      handDesc: '2 separate strokes',
+      printDesc: 'Connected at top',
+      note: 'Books and PCs often connect the top, but in <strong>handwriting, write 2 separate vertical strokes</strong>.'
     },
     'そ': {
       char: 'そ',
-      handDesc: '一筆でジグザグに書く（1画）',
-      printDesc: '上の点と下が離れる（2画）',
-      note: '『そ』は1画で続けて書く形と、上の点を離して2画で書く形があります。どちらも正解ですが、<strong>手書きではこの1画で書く形がとてもよく使われます</strong>！'
+      handDesc: 'Single zigzag (1 stroke)',
+      printDesc: 'Split top (2 strokes)',
+      note: 'Both 1-stroke and 2-stroke forms are valid, and the <strong>1-stroke shape is very common in handwriting</strong>.'
     },
     'ふ': {
       char: 'ふ',
-      handDesc: '4画をそれぞれ離して書く',
-      printDesc: '一部が繋がって見える',
-      note: 'フォントによっては点や中央の線が繋がって見えることがありますが、<strong>手で書く時は4つの画をそれぞれ離してバランスよく書きます</strong>！'
+      handDesc: '4 separate strokes',
+      printDesc: 'Partially connected',
+      note: 'Some fonts connect the middle curves, but in <strong>handwriting, keep all 4 strokes neatly separated</strong>.'
     }
   };
 
@@ -12503,33 +12986,30 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     if (v) {
       box.innerHTML = `
         <div style="background:#FFFBEB; border:1.5px solid #FCD34D; border-radius:12px; padding:10px 12px; width:100%; box-sizing:border-box; margin-top:2px;">
-          <div style="display:flex; align-items:center; gap:6px; font-weight:800; font-size:0.84rem; color:#92400E; margin-bottom:8px;">
-            <span>💡</span>
-            <span>フォントによる形の違い</span>
+          <div style="display:flex; align-items:center; gap:6px; font-weight:800; font-size:0.82rem; color:#92400E; margin-bottom:8px;">
+            <span>Handwritten vs. Printed</span>
           </div>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
-            <!-- 手書き（Klee One: 繋がっていない） -->
-            <div style="background:white; border:1.5px solid #10B981; border-radius:8px; padding:6px 4px; text-align:center;">
-              <div style="font-size:0.68rem; font-weight:800; color:#059669; white-space:nowrap;">✍️ 書く時（通常）</div>
-              <div style="font-family:'Klee One', cursive; font-size:36px; color:#1E293B; line-height:1.2; margin:2px 0;">${v.char}</div>
-              <div style="font-size:0.65rem; color:#047857; font-weight:700;">✅ ${v.handDesc}</div>
+            <div style="background:white; border:1.5px solid #283655; border-radius:8px; padding:6px 4px; text-align:center;">
+              <div style="font-size:0.68rem; font-weight:800; color:#283655; white-space:nowrap;">Handwriting</div>
+              <div style="font-family:'Klee One', cursive; font-weight:400; font-size:36px; color:#1E1F26; line-height:1.2; margin:2px 0;">${v.char}</div>
+              <div style="font-size:0.66rem; color:#283655; font-weight:700;">${v.handDesc}</div>
             </div>
-            <!-- 印刷（Noto Sans: 繋がっている） -->
             <div style="background:#F1F5F9; border:1px solid #CBD5E1; border-radius:8px; padding:6px 4px; text-align:center;">
-              <div style="font-size:0.68rem; font-weight:700; color:#64748B; white-space:nowrap;">💻 本やPC活字</div>
+              <div style="font-size:0.68rem; font-weight:700; color:#64748B; white-space:nowrap;">Print Font</div>
               <div style="font-family:'Noto Sans JP', sans-serif; font-size:36px; color:#64748B; line-height:1.2; margin:2px 0;">${v.char}</div>
-              <div style="font-size:0.65rem; color:#64748B;">${v.printDesc}</div>
+              <div style="font-size:0.66rem; color:#64748B;">${v.printDesc}</div>
             </div>
           </div>
-          <div style="font-size:0.75rem; color:#78350F; line-height:1.45; background:#FEF3C7; padding:8px 10px; border-radius:8px; border:1px solid #FDE68A;">
+          <div style="font-size:0.74rem; color:#78350F; line-height:1.45; background:#FEF3C7; padding:7px 10px; border-radius:8px; border:1px solid #FDE68A;">
             ${v.note}
           </div>
         </div>
       `;
     } else {
       box.innerHTML = `
-        <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:9px 10px; width:100%; box-sizing:border-box; font-size:0.76rem; color:#64748B; line-height:1.4; text-align:center; margin-top:2px;">
-          💡 田字格の十字線を意識して、マスの中心にバランスよく書いてみましょう！
+        <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:9px 10px; width:100%; box-sizing:border-box; font-size:0.77rem; color:#52627A; line-height:1.45; text-align:center; margin-top:2px;">
+          Balance the character nicely in the center of the box!
         </div>
       `;
     }
@@ -12547,7 +13027,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     const stage2 = document.getElementById('kana-trace-stage-2');
 
     if (drawTools) drawTools.style.display = 'none';
-    if (btnTrace) btnTrace.textContent = 'なぞり練習';
+    if (btnTrace) btnTrace.textContent = 'Trace Practice';
     if (romajiEl) romajiEl.textContent = `[ ${romaji} ]`;
     if (stage1) stage1.classList.remove('tracing-on');
     if (stage2) stage2.classList.remove('tracing-on');
@@ -12613,7 +13093,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       const data1 = await KanjiEngine.fetchStrokes(chars[0]);
       const data2 = await KanjiEngine.fetchStrokes(chars[1]);
       const totalStrokes = ((data1 && data1.strokesCount) || 1) + ((data2 && data2.strokesCount) || 1);
-      if (strokeBadge) strokeBadge.textContent = `${totalStrokes}画`;
+      if (strokeBadge) strokeBadge.textContent = `${totalStrokes} strokes`;
 
       if (data1) {
         KanjiEngine.renderStage(data1, 'kana-trace-stage', 'kana-slow-toggle', 'kana-numbers-toggle');
@@ -12634,11 +13114,11 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       if (stage) {
         stage.innerHTML = `<div style="display:flex;align-items:center;justify-content:center;height:100%;font-size:4rem;color:#1E1F26;font-family:'Klee One', cursive, sans-serif;">${fullChar}</div>`;
       }
-      if (strokeBadge) strokeBadge.textContent = '1画';
+      if (strokeBadge) strokeBadge.textContent = '1 stroke';
       return;
     }
 
-    if (strokeBadge) strokeBadge.textContent = `${data.strokesCount}画`;
+    if (strokeBadge) strokeBadge.textContent = `${data.strokesCount} ${data.strokesCount === 1 ? 'stroke' : 'strokes'}`;
     KanjiEngine.renderStage(data, 'kana-trace-stage', 'kana-slow-toggle', 'kana-numbers-toggle');
     KanjiEngine.renderStepGrid(data, 'kana-step-grid');
   }
@@ -12947,18 +13427,18 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       if (!container) return;
 
       const isHira = (this.currentType === 'hiragana');
-      const typeLabelJa = isHira ? 'ひらがな' : 'カタカナ';
-      const catLabelsJa = {
-        all: 'すべて',
-        seion: '五十音',
-        dakuon: '濁音・半濁音',
-        youon: '拗音',
-        tokushu: '特殊音'
+      const typeLabelEn = isHira ? 'Hiragana' : 'Katakana';
+      const catLabelsEn = {
+        all: 'All',
+        seion: 'Basic',
+        dakuon: 'Dakuon',
+        youon: 'Combos',
+        tokushu: 'Foreign'
       };
-      const orderLabelsJa = {
-        sequential: '順番',
-        shuffle: 'シャッフル',
-        extract: `${this.extractCount}問`
+      const orderLabelsEn = {
+        sequential: 'In Order',
+        shuffle: 'Shuffle',
+        extract: `${this.extractCount} Qs`
       };
 
       let correctCount = 0;
@@ -12975,22 +13455,22 @@ Advice: Explanation in ${targetLangName} why it is corrected.
 
         container.innerHTML = `
           <div style="background:#FFFFFF; border:1.5px solid #D9DFEA; border-radius:16px; padding:24px; text-align:center;">
-            <div style="font-size:1.3rem; font-weight:800; color:#1E1F26;">テスト完了！おつかれさまでした</div>
+            <div style="font-size:1.3rem; font-weight:800; color:#1E1F26;">Quiz Complete! Great job!</div>
             <div style="font-size:0.86rem; color:#52627A; margin-top:4px;">
-              【${typeLabelJa} · ${catLabelsJa[this.currentCategory] || 'すべて'}】全 ${total} 問
+              ${typeLabelEn} · ${catLabelsEn[this.currentCategory] || 'All'} (${total} Questions)
             </div>
 
             <div style="display:flex; justify-content:center; gap:16px; margin:20px 0; flex-wrap:wrap;">
               <div style="background:#F8FAFC; border:1.5px solid #D9DFEA; border-radius:12px; padding:12px 24px; min-width:110px;">
-                <div style="font-size:0.78rem; font-weight:800; color:#283655;">⭕ 正解</div>
+                <div style="font-size:0.78rem; font-weight:800; color:#283655;">Correct</div>
                 <div style="font-size:1.8rem; font-weight:900; color:#283655; margin-top:2px;">${correctCount}</div>
               </div>
               <div style="background:#FFF1F3; border:1.5px solid #FECDD3; border-radius:12px; padding:12px 24px; min-width:110px;">
-                <div style="font-size:0.78rem; font-weight:800; color:#E11D48;">❌ 復習</div>
+                <div style="font-size:0.78rem; font-weight:800; color:#E11D48;">Review</div>
                 <div style="font-size:1.8rem; font-weight:900; color:#E11D48; margin-top:2px;">${wrongCount}</div>
               </div>
               <div style="background:#EEF2F8; border:1.5px solid #C5D2E4; border-radius:12px; padding:12px 24px; min-width:110px;">
-                <div style="font-size:0.78rem; font-weight:800; color:#283655;">正答率</div>
+                <div style="font-size:0.78rem; font-weight:800; color:#283655;">Accuracy</div>
                 <div style="font-size:1.8rem; font-weight:900; color:#283655; margin-top:2px;">${pct}%</div>
               </div>
             </div>
@@ -12998,33 +13478,33 @@ Advice: Explanation in ${targetLangName} why it is corrected.
             ${missedList.length > 0 ? `
               <div style="background:#FFF1F3; border:1px solid #FECDD3; border-radius:12px; padding:14px; margin:16px auto; max-width:600px; text-align:left;">
                 <div style="font-size:0.84rem; font-weight:800; color:#9F1239; margin-bottom:10px; display:flex; justify-content:space-between;">
-                  <span>間違えた文字（タップしてなぞり練習へ）</span>
-                  <span>${missedList.length}文字</span>
+                  <span>Missed Characters (tap to practice)</span>
+                  <span>${missedList.length}</span>
                 </div>
                 <div style="display:flex; flex-wrap:wrap; gap:8px;">
                   ${missedList.map(item => `
                     <div onclick="KanaWritingQuiz.practiceTraceChar('${item.char}', '${item.romaji}')" style="background:#FFFFFF; border:1px solid #FDA4AF; border-radius:8px; padding:6px 12px; display:flex; align-items:center; gap:8px; cursor:pointer;">
                       <span style="font-size:1.4rem; font-weight:400; font-family:'Klee One', serif; color:#1E1F26;">${item.char}</span>
                       <span style="font-size:0.75rem; color:#52627A;">[ ${item.romaji} ]</span>
-                      <span style="font-size:0.72rem; color:#E11D48; font-weight:800;">練習 →</span>
+                      <span style="font-size:0.72rem; color:#E11D48; font-weight:800;">Practice →</span>
                     </div>
                   `).join('')}
                 </div>
               </div>
             ` : `
               <div style="background:#EEF2F8; border:1px solid #C5D2E4; border-radius:12px; padding:12px; margin:14px auto; max-width:460px; color:#283655; font-weight:800;">
-                全問正解！パーフェクトです！
+                Perfect Score! Well done!
               </div>
             `}
 
             <div style="display:flex; justify-content:center; gap:10px; margin-top:18px; flex-wrap:wrap;">
               ${missedList.length > 0 ? `
                 <button onclick="KanaWritingQuiz.retryMissed()" style="background:#E11D48; color:#FFFFFF; border:none; padding:10px 20px; border-radius:10px; font-weight:800; font-size:0.9rem; cursor:pointer;">
-                  間違えた文字だけ再テスト
+                  Retry Missed Only
                 </button>
               ` : ''}
               <button onclick="KanaWritingQuiz.startQuiz()" style="background:#283655; color:#FFFFFF; border:none; padding:10px 20px; border-radius:10px; font-weight:800; font-size:0.9rem; cursor:pointer;">
-                もういちど挑戦
+                Try Again
               </button>
             </div>
           </div>
@@ -13033,7 +13513,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       }
 
       if (this.questions.length === 0) {
-        container.innerHTML = '<div style="padding:40px; text-align:center; color:#52627A;">出題できる文字がありません。</div>';
+        container.innerHTML = '<div style="padding:40px; text-align:center; color:#52627A;">No characters available.</div>';
         return;
       }
 
@@ -13044,21 +13524,21 @@ Advice: Explanation in ${targetLangName} why it is corrected.
 
       container.innerHTML = `
         <div style="display:flex; flex-direction:column; gap:14px;">
-          <!-- 超スッキリ1行バー（文字種 ＋ 折りたたみ設定 ＋ 進捗） -->
+          <!-- 超スッキリ1行バー（文字種 ＋ 折りたたみ設定 ＋ 進捗・超初級英語デフォルト） -->
           <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
             <div class="quiz-level-pills">
-              <button class="quiz-level-pill ${isHira ? 'active' : ''}" onclick="KanaWritingQuiz.setType('hiragana')">ひらがな</button>
-              <button class="quiz-level-pill ${!isHira ? 'active' : ''}" onclick="KanaWritingQuiz.setType('katakana')">カタカナ</button>
+              <button class="quiz-level-pill ${isHira ? 'active' : ''}" onclick="KanaWritingQuiz.setType('hiragana')">Hiragana</button>
+              <button class="quiz-level-pill ${!isHira ? 'active' : ''}" onclick="KanaWritingQuiz.setType('katakana')">Katakana</button>
             </div>
             <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
               <button type="button" onclick="KanaWritingQuiz.toggleSettings()" style="background:#FFFFFF; border:1px solid #D9DFEA; color:#283655; padding:6px 12px; border-radius:9px; font-size:0.8rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:5px;">
-                範囲：${catLabelsJa[this.currentCategory] || 'すべて'} · ${orderLabelsJa[this.currentMode] || '順番'} ${this.settingsOpen ? '▴' : '▾'}
+                ${catLabelsEn[this.currentCategory] || 'All'} · ${orderLabelsEn[this.currentMode] || 'In Order'} ${this.settingsOpen ? '▴' : '▾'}
               </button>
               <span style="background:#EEF2F8; color:#283655; padding:5px 11px; border-radius:8px; font-size:0.8rem; font-weight:800; border:1px solid #D9DFEA;">
                 ${this.currentIndex + 1} / ${this.questions.length}
               </span>
-              <span style="font-size:0.8rem; font-weight:800; color:#283655;">⭕ ${correctCount}</span>
-              <span style="font-size:0.8rem; font-weight:800; color:#E11D48;">❌ ${wrongCount}</span>
+              <span style="font-size:0.8rem; font-weight:800; color:#283655;">○ ${correctCount}</span>
+              <span style="font-size:0.8rem; font-weight:800; color:#E11D48;">× ${wrongCount}</span>
             </div>
           </div>
 
@@ -13066,27 +13546,27 @@ Advice: Explanation in ${targetLangName} why it is corrected.
           ${this.settingsOpen ? `
             <div style="background:#FFFFFF; border:1px solid #D9DFEA; border-radius:12px; padding:12px 14px; display:flex; flex-direction:column; gap:10px;">
               <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                <span style="font-size:0.78rem; font-weight:800; color:#52627A; min-width:44px;">範囲</span>
+                <span style="font-size:0.78rem; font-weight:800; color:#52627A; min-width:50px;">Scope</span>
                 <div class="quiz-level-pills">
-                  <button class="quiz-level-pill ${this.currentCategory === 'all' ? 'active' : ''}" onclick="KanaWritingQuiz.setCategory('all')">すべて</button>
-                  <button class="quiz-level-pill ${this.currentCategory === 'seion' ? 'active' : ''}" onclick="KanaWritingQuiz.setCategory('seion')">五十音</button>
-                  <button class="quiz-level-pill ${this.currentCategory === 'dakuon' ? 'active' : ''}" onclick="KanaWritingQuiz.setCategory('dakuon')">濁音・半濁音</button>
-                  <button class="quiz-level-pill ${this.currentCategory === 'youon' ? 'active' : ''}" onclick="KanaWritingQuiz.setCategory('youon')">拗音</button>
-                  ${!isHira ? `<button class="quiz-level-pill ${this.currentCategory === 'tokushu' ? 'active' : ''}" onclick="KanaWritingQuiz.setCategory('tokushu')">特殊音</button>` : ''}
+                  <button class="quiz-level-pill ${this.currentCategory === 'all' ? 'active' : ''}" onclick="KanaWritingQuiz.setCategory('all')">All</button>
+                  <button class="quiz-level-pill ${this.currentCategory === 'seion' ? 'active' : ''}" onclick="KanaWritingQuiz.setCategory('seion')">Basic</button>
+                  <button class="quiz-level-pill ${this.currentCategory === 'dakuon' ? 'active' : ''}" onclick="KanaWritingQuiz.setCategory('dakuon')">Dakuon</button>
+                  <button class="quiz-level-pill ${this.currentCategory === 'youon' ? 'active' : ''}" onclick="KanaWritingQuiz.setCategory('youon')">Combos</button>
+                  ${!isHira ? `<button class="quiz-level-pill ${this.currentCategory === 'tokushu' ? 'active' : ''}" onclick="KanaWritingQuiz.setCategory('tokushu')">Foreign</button>` : ''}
                 </div>
               </div>
               <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; border-top:1px dashed #E5EAF2; padding-top:8px;">
                 <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                  <span style="font-size:0.78rem; font-weight:800; color:#52627A; min-width:44px;">出題</span>
+                  <span style="font-size:0.78rem; font-weight:800; color:#52627A; min-width:50px;">Order</span>
                   <div class="quiz-level-pills">
-                    <button class="quiz-level-pill ${this.currentMode === 'sequential' ? 'active' : ''}" onclick="KanaWritingQuiz.setMode('sequential')">順番</button>
-                    <button class="quiz-level-pill ${this.currentMode === 'shuffle' ? 'active' : ''}" onclick="KanaWritingQuiz.setMode('shuffle')">シャッフル</button>
-                    <button class="quiz-level-pill ${this.currentMode === 'extract' && this.extractCount === 10 ? 'active' : ''}" onclick="KanaWritingQuiz.setMode('extract', 10)">10問</button>
-                    <button class="quiz-level-pill ${this.currentMode === 'extract' && this.extractCount === 20 ? 'active' : ''}" onclick="KanaWritingQuiz.setMode('extract', 20)">20問</button>
-                    <button class="quiz-level-pill ${this.currentMode === 'extract' && this.extractCount === 25 ? 'active' : ''}" onclick="KanaWritingQuiz.setMode('extract', 25)">25問</button>
+                    <button class="quiz-level-pill ${this.currentMode === 'sequential' ? 'active' : ''}" onclick="KanaWritingQuiz.setMode('sequential')">In Order</button>
+                    <button class="quiz-level-pill ${this.currentMode === 'shuffle' ? 'active' : ''}" onclick="KanaWritingQuiz.setMode('shuffle')">Shuffle</button>
+                    <button class="quiz-level-pill ${this.currentMode === 'extract' && this.extractCount === 10 ? 'active' : ''}" onclick="KanaWritingQuiz.setMode('extract', 10)">10 Qs</button>
+                    <button class="quiz-level-pill ${this.currentMode === 'extract' && this.extractCount === 20 ? 'active' : ''}" onclick="KanaWritingQuiz.setMode('extract', 20)">20 Qs</button>
+                    <button class="quiz-level-pill ${this.currentMode === 'extract' && this.extractCount === 25 ? 'active' : ''}" onclick="KanaWritingQuiz.setMode('extract', 25)">25 Qs</button>
                   </div>
                 </div>
-                <button onclick="KanaWritingQuiz.startQuiz()" style="background:#F8FAFC; border:1px solid #D9DFEA; color:#52627A; padding:5px 11px; border-radius:7px; font-size:0.76rem; font-weight:700; cursor:pointer;">最初からやり直す</button>
+                <button onclick="KanaWritingQuiz.startQuiz()" style="background:#F8FAFC; border:1px solid #D9DFEA; color:#52627A; padding:5px 11px; border-radius:7px; font-size:0.76rem; font-weight:700; cursor:pointer;">Restart</button>
               </div>
             </div>
           ` : ''}
@@ -13097,14 +13577,14 @@ Advice: Explanation in ${targetLangName} why it is corrected.
             <div class="kana-quiz-pane">
               <div style="width:100%; display:flex; align-items:center; justify-content:space-between; background:#F8FAFC; border:1px solid #E5EAF2; border-radius:10px; padding:10px 14px;">
                 <div>
-                  <div style="font-size:0.74rem; font-weight:700; color:#52627A;">この音を「${typeLabelJa}」で書く</div>
+                  <div style="font-size:0.74rem; font-weight:700; color:#52627A;">Write this sound in ${typeLabelEn}</div>
                   <div style="font-size:1.9rem; font-weight:900; color:#283655; font-family:'Courier New', monospace; line-height:1.1; margin-top:2px;">
                     ${q.romaji}
                   </div>
                 </div>
                 <button onclick="playGoogleTTS('${q.char}')" style="background:#EEF2F8; border:1px solid #D9DFEA; color:#283655; padding:7px 12px; border-radius:8px; font-size:0.82rem; font-weight:800; cursor:pointer; display:inline-flex; align-items:center; gap:5px;">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-                  聞く
+                  Listen
                 </button>
               </div>
 
@@ -13112,7 +13592,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
               <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; width:100%;">
                 ${[...q.char].map((sub, boxIdx) => `
                   <div style="display:flex; flex-direction:column; align-items:center; gap:4px;">
-                    ${q.char.length > 1 ? `<div style="font-size:0.72rem; font-weight:800; color:#52627A;">${boxIdx + 1}文字目</div>` : ''}
+                    ${q.char.length > 1 ? `<div style="font-size:0.72rem; font-weight:800; color:#52627A;">Char ${boxIdx + 1}</div>` : ''}
                     <div style="width:${boxSize}px; height:${boxSize}px; border:2px solid #94A3B8; border-radius:12px; background:#FFFFFF; position:relative; overflow:hidden;">
                       <div style="position:absolute; inset:0; pointer-events:none;">
                         <div style="position:absolute; top:50%; left:0; right:0; border-top:1px dashed #CBD5E1;"></div>
@@ -13124,14 +13604,14 @@ Advice: Explanation in ${targetLangName} why it is corrected.
                 `).join('')}
               </div>
 
-              <!-- 下部アクション：消去 / 1画戻す / 答えを見る -->
+              <!-- 下部アクション：Clear / Undo / Show Answer -->
               <div style="width:100%; display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:auto;">
                 <div style="display:flex; gap:6px;">
-                  <button onclick="KanaWritingQuiz.clearCanvas()" style="background:#F8FAFC; border:1px solid #D9DFEA; color:#283655; padding:8px 12px; border-radius:8px; font-size:0.8rem; font-weight:700; cursor:pointer;">消去</button>
-                  <button onclick="KanaWritingQuiz.undoCanvas()" style="background:#F8FAFC; border:1px solid #D9DFEA; color:#283655; padding:8px 12px; border-radius:8px; font-size:0.8rem; font-weight:700; cursor:pointer;">1画戻す</button>
+                  <button onclick="KanaWritingQuiz.clearCanvas()" style="background:#F8FAFC; border:1px solid #D9DFEA; color:#283655; padding:8px 12px; border-radius:8px; font-size:0.8rem; font-weight:700; cursor:pointer;">Clear</button>
+                  <button onclick="KanaWritingQuiz.undoCanvas()" style="background:#F8FAFC; border:1px solid #D9DFEA; color:#283655; padding:8px 12px; border-radius:8px; font-size:0.8rem; font-weight:700; cursor:pointer;">Undo</button>
                 </div>
                 <button id="kana-quiz-btn-answer" onclick="KanaWritingQuiz.toggleAnswer()" style="background:#283655; color:#FFFFFF; border:none; padding:9px 18px; border-radius:9px; font-size:0.86rem; font-weight:800; cursor:pointer;">
-                  ${this.isAnswerRevealed ? '答えを隠す' : '答えを見る'}
+                  ${this.isAnswerRevealed ? 'Hide Answer' : 'Show Answer'}
                 </button>
               </div>
             </div>
@@ -13144,7 +13624,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
                     <span style="font-size:1.75rem; font-weight:400; color:#1E1F26; font-family:'Klee One', cursive, sans-serif; line-height:1;">${q.char}</span>
                     <span style="font-size:0.88rem; font-weight:700; color:#52627A;">[ ${q.romaji} ]</span>
                   </div>
-                  <button onclick="KanaWritingQuiz.replayAnswerAnimation()" style="background:#EEF2F8; border:1px solid #D9DFEA; color:#283655; padding:5px 11px; border-radius:8px; font-size:0.78rem; font-weight:800; cursor:pointer;">▶ もういちど</button>
+                  <button onclick="KanaWritingQuiz.replayAnswerAnimation()" style="background:#EEF2F8; border:1px solid #D9DFEA; color:#283655; padding:5px 11px; border-radius:8px; font-size:0.78rem; font-weight:800; cursor:pointer;">▶ Replay</button>
                 </div>
 
                 <div id="kana-quiz-multichar-selector" style="display:none; gap:6px; justify-content:center; flex-wrap:wrap;"></div>
@@ -13164,14 +13644,14 @@ Advice: Explanation in ${targetLangName} why it is corrected.
                 </div>
 
                 <div class="mainichi-self-check-bar" style="width:100%; margin-top:auto;">
-                  <button class="btn-check-ok" onclick="KanaWritingQuiz.mark(true)">⭕ 書けた（次の問題へ）</button>
-                  <button class="btn-check-ng" onclick="KanaWritingQuiz.mark(false)">❌ もう一回</button>
+                  <button class="btn-check-ok" onclick="KanaWritingQuiz.mark(true)">Got it (Next)</button>
+                  <button class="btn-check-ng" onclick="KanaWritingQuiz.mark(false)" style="background:#FFFFFF; color:#E11D48; border:1.5px solid #E11D48;">Try again</button>
                 </div>
               ` : `
                 <div style="margin:auto; text-align:center; padding:34px 16px; display:flex; flex-direction:column; align-items:center; gap:8px;">
                   <div style="width:46px; height:46px; border-radius:12px; background:#EEF2F8; color:#283655; display:flex; align-items:center; justify-content:center; font-size:1.25rem; font-weight:800;">?</div>
-                  <div style="font-size:0.94rem; font-weight:800; color:#1E1F26;">左のマスに書いてみよう</div>
-                  <div style="font-size:0.8rem; color:#52627A; line-height:1.55;">書き終わったら<strong>「答えを見る」</strong>を押すと<br>ここにお手本と書き順が表示されます</div>
+                  <div style="font-size:0.94rem; font-weight:800; color:#1E1F26;">Write in the box on the left</div>
+                  <div style="font-size:0.8rem; color:#52627A; line-height:1.55;">When finished, tap <strong>"Show Answer"</strong> to see<br>the model and stroke order.</div>
                 </div>
               `}
             </div>
@@ -13179,8 +13659,8 @@ Advice: Explanation in ${targetLangName} why it is corrected.
 
           <!-- 前へ・次の問題へナビ -->
           <div class="mainichi-nav-bar">
-            <button class="mainichi-nav-btn" onclick="KanaWritingQuiz.prev()" ${isFirst ? 'disabled' : ''}>◀ 前の問題</button>
-            <button class="mainichi-nav-btn" onclick="KanaWritingQuiz.next()">${isLast ? '結果を見る ▶' : '次の問題へ ▶'}</button>
+            <button class="mainichi-nav-btn" onclick="KanaWritingQuiz.prev()" ${isFirst ? 'disabled' : ''}>◀ Prev</button>
+            <button class="mainichi-nav-btn" onclick="KanaWritingQuiz.next()">${isLast ? 'Finish ▶' : 'Next ▶'}</button>
           </div>
         </div>
       `;
@@ -19701,7 +20181,44 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       home3Title: 'これ、日本語で何と言う？', home3Btn: '言い換える',
       homeTutorTitle: '日本語の先生と会話練習しませんか？',
       homeTutorSub: 'アプリで学んだ表現を、マンツーマンのオンライン授業ですぐに実践できます。',
-      searchPh: '単語検索（日本語・読み方・英語で検索）'
+      searchPh: '単語検索（日本語・読み方・英語で検索）',
+      comingSoon: '準備中',
+      bTextTitle: 'テキスト', bTextSub: '段階的に学ぶ文法と会話',
+      bTextDesc: 'ゼロから段階的に学べる全12ステージ。豊富な例文と音声つきで、一歩ずつ着実に定着します',
+      bTextPill: 'Pre〜Stage 14（全78レッスン）',
+      bFcTitle: 'フラッシュカード', bFcSub: '音声つき単語・動詞活用',
+      bFcDesc: 'テキストと連動した単語帳や動詞の活用を、ネイティブ音声を聞きながらリズムよく暗記できます',
+      bFcPill: '初級 全14ステージ連動（2,217語）',
+      bWriteTitle: 'ライティング', bWriteSub: '書いて覚えるかな・漢字',
+      bWriteDesc: 'ひらがな・カタカナ・漢字の正しい書き順を、画面でなぞりながら楽しく習得。印刷用シート付き',
+      bWeakTitle: '苦手克服', bWeakSub: 'つまずきポイントを集中特訓',
+      bWeakDesc: '「は・が」などの助詞や動詞の活用、オノマトペまで。つまずきやすいポイントを集中強化できます',
+      pAiTitle: 'AIと会話特訓', pAiSub: 'AIとロールプレイ会話',
+      pAiDesc: 'カフェや旅行先などの身近な場面をAIとロールプレイ。言いたい表現を「丁寧・ふつう・カジュアル」で聞き比べられます',
+      pSpeakTitle: '瞬間スピーキング', pSpeakSub: 'パッと口から出す発話練習',
+      pSpeakDesc: '母国語を見てパッと日本語を口に出す発話トレーニング。答えを隠して声に出し、タップですぐ音声つきで確認できます',
+      pSitTitle: 'シチュエーション別日本語', pSitSub: '旅行・日常・仕事のリアル場面',
+      pSitDesc: '旅行・カフェ・買い物・暮らし・仕事まで身近な場面ごとに、定番フレーズを覚えてそのままAIと実践練習できます',
+      pKeigoTitle: 'ビジネス敬語', pKeigoSub: '職場で使える敬語とメール',
+      pKeigoDesc: '職場で迷わない敬語の基本から、目上の人への自然な言い換え・ビジネスメールの書き方まで実践的に学べます',
+      pDiaryTitle: 'AI日記添削', pDiarySub: '自然な日本語へやさしく添削',
+      pDiaryDesc: '今日あったことを自由に日本語で書いてみよう。ネイティブらしい自然な言い回しにやさしく添削します',
+      mNewsTitle: 'ニュースで学ぶ日本語', mNewsSub: 'やさしい日本語ニュースとクイズ',
+      mNewsDesc: '日本の身近な話題をやさしい日本語で毎日更新。音読音声つきでリスニング力も自然と伸びます',
+      mPollTitle: '今週のお題＆アンケート', mPollSub: 'みんなの投票と1行トーク',
+      mPollDesc: '週1回の選択式アンケート投票＆日本語1行投稿。毎週の結果発表を見ながら世界中の学習者と楽しく続けられます',
+      mYtTitle: 'YouTube 動画', mYtSub: '聞き流し・シャドーイング動画',
+      mYtDesc: 'スキマ時間に1分で観られる表現解説やシャドーイング動画で、生きたイントネーションを体感できます',
+      mBlogTitle: 'ブログ・コラム', mBlogSub: 'ニュアンスの違いと日本文化',
+      mBlogDesc: '教科書には載っていないニュアンスの違いや日本の暮らし・文化を、読みもの感覚で楽しく解説',
+      mpMylistTitle: 'マイリスト', mpMylistDesc: 'テキストやニュースで保存した単語・フレーズをまとめて管理。自分だけの確認テストも作れます。',
+      mpSmartTitle: 'スマート復習', mpSmartDesc: '記憶が薄れるベストなタイミングで自動出題。1日3分の復習でしっかり定着させます。',
+      mpProgTitle: '学習の進捗・履歴', mpDoneLabel: '完了レッスン：', mpPtLabel: '保有ポイント：',
+      mpAcctBtn: 'アカウント設定・切替', mpDetailBtn: '詳しいマイページを開く →', mpOverall: '全体進捗',
+      wTipsTag: 'はじめての方へ', wTipsTitle: '書き方のポイント（とめ・はね・はらい）',
+      wTipsSub: '3つの画のおわり方・マスのバランス・手書きと印刷のちがい', wTipsBtn: 'ポイントを見る →',
+      wSecKana: 'ひらがな・カタカナ', wBtnKana: '見本・書き順練習', wBtnKanaQuiz: '書き取りテスト', wBtnPdf: '練習プリント (PDF)',
+      wSecKanji: '漢字', wBtnList: 'JLPT 漢字一覧', wBtnDrill: '漢字ドリル', wBtnDrillPdf: '漢字ドリル プリント (PDF)', wBtnQuiz: '毎日書き取りテスト'
     },
     en: {
       appName: 'Japanese App', btnSearch: 'Search', langLabel: 'English',
@@ -19709,11 +20226,49 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       home3Title: 'How do you say this in Japanese?', home3Btn: 'Rephrase',
       homeTutorTitle: 'Practice Speaking with a Teacher',
       homeTutorSub: 'Try out what you learned in 1-on-1 lessons with a Japanese tutor.',
-      searchPh: 'Search words (Japanese, reading, or English)'
+      searchPh: 'Search words (Japanese, reading, or English)',
+      comingSoon: 'Coming Soon',
+      bTextTitle: 'Textbooks', bTextSub: 'Step-by-step grammar & conversation',
+      bTextDesc: '12 structured stages from zero. Rich examples and audio help you build solid skills step by step.',
+      bTextPill: 'Pre–Stage 14 (78 Lessons)',
+      bFcTitle: 'Flashcards', bFcSub: 'Audio vocab & verb conjugations',
+      bFcDesc: 'Memorize textbook vocabulary and verb forms effortlessly with native audio.',
+      bFcPill: 'Beginner Stages 1–14 (2,217 Words)',
+      bWriteTitle: 'Writing', bWriteSub: 'Learn Kana & Kanji by writing',
+      bWriteDesc: 'Master Hiragana, Katakana, and Kanji stroke order with interactive tracing and printable PDF sheets.',
+      bWeakTitle: 'Weakness Training', bWeakSub: 'Target tricky grammar points',
+      bWeakDesc: 'Strengthen common trouble spots like は/が particles, verb conjugations, and onomatopoeia.',
+      pAiTitle: 'AI Roleplay Practice', pAiSub: 'Interactive AI conversations',
+      pAiDesc: 'Roleplay everyday scenes like cafes and travel, and compare polite, standard, and casual phrasing.',
+      pSpeakTitle: 'Instant Speaking', pSpeakSub: 'Quick spoken output drills',
+      pSpeakDesc: 'See a prompt in your language, say it in Japanese out loud, and check instantly with native audio.',
+      pSitTitle: 'Situational Japanese', pSitSub: 'Real travel, daily & work scenes',
+      pSitDesc: 'Learn essential phrases for cafes, shopping, travel, and work, then practice them right away.',
+      pKeigoTitle: 'Business Keigo', pKeigoSub: 'Workplace honorifics & emails',
+      pKeigoDesc: 'Master polite workplace Japanese, natural honorific upgrades, and real business email templates.',
+      pDiaryTitle: 'AI Diary Correction', pDiarySub: 'Gentle natural Japanese feedback',
+      pDiaryDesc: 'Write freely about your day in Japanese and get natural, native-sounding corrections.',
+      mNewsTitle: 'Learn with News', mNewsSub: 'Easy Japanese news & quizzes',
+      mNewsDesc: 'Daily easy-Japanese articles on everyday Japan topics with audio to naturally grow listening skills.',
+      mPollTitle: 'Weekly Topic & Poll', mPollSub: 'Community votes & 1-line posts',
+      mPollDesc: 'Vote in weekly polls and share a 1-line Japanese comment with learners around the world.',
+      mYtTitle: 'YouTube Videos', mYtSub: 'Listening & shadowing clips',
+      mYtDesc: '1-minute expression breakdowns and shadowing clips to absorb natural Japanese intonation.',
+      mBlogTitle: 'Blog & Columns', mBlogSub: 'Nuances & Japanese culture',
+      mBlogDesc: 'Fun, readable explanations of subtle nuances and daily Japanese culture not found in textbooks.',
+      mpMylistTitle: 'My List', mpMylistDesc: 'Manage all words and phrases saved from textbooks, JLPT, and writing, and build custom quizzes.',
+      mpSmartTitle: 'Smart Review', mpSmartDesc: 'Spaced repetition brings words back right before you forget them—just 3 minutes a day.',
+      mpProgTitle: 'Progress & History', mpDoneLabel: 'Completed Lessons: ', mpPtLabel: 'Points: ',
+      mpAcctBtn: 'Account & Switch', mpDetailBtn: 'Open Full My Page →', mpOverall: 'Overall Progress',
+      wTipsTag: 'START HERE', wTipsTitle: 'Writing Tips: Tome, Hane, Harai & Basics',
+      wTipsSub: '3 stroke endings, box balance, and handwritten vs. printed shapes', wTipsBtn: 'Read Guide →',
+      wSecKana: 'Hiragana & Katakana', wBtnKana: 'Chart & Stroke Order', wBtnKanaQuiz: 'Writing Quiz', wBtnPdf: 'Practice Sheets (PDF)',
+      wSecKanji: 'Kanji', wBtnList: 'JLPT Kanji List', wBtnDrill: 'Kanji Drill', wBtnDrillPdf: 'Kanji Drill Sheets (PDF)', wBtnQuiz: 'Daily Writing Quiz'
     }
   };
   let dpLang = 'ja';
   let dpCurrentHub = 'basics';
+  window.dpGetLang = function() { return dpLang; };
 
   window.dpHeaderWordSearch = function() {
     const inp = document.getElementById('dp-header-search-input');
@@ -19730,6 +20285,8 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     const hs = document.getElementById('dp-header-search-input');
     if (hs) hs.placeholder = DP_I18N[dpLang].searchPh;
     dpInitHomeCarousel();
+    dpRenderJlptStage();
+    if (typeof window.refreshWritingLanguageUI === 'function') window.refreshWritingLanguageUI();
   };
 
   window.dpOpenHub = function(hub) {
@@ -20224,26 +20781,31 @@ Advice: Explanation in ${targetLangName} why it is corrected.
   let dpJlptLevel = null;
 
   const DP_JLPT_LEVELS = [
-    { key: 'n1', label: 'N1', jp: '最上級', main: '#C15970', c1: '#B8596E', c2: '#CC5A73', darkInk: '#8C3348', subInk: '#A34D60',
-      counts: { vocab_fc: '3,676 語', grammar_tb: '127 文法', vocab_quiz: '500 問', grammar_quiz: '508 問', reading: '21 問', listening: '35 問', mock: '全10回・各106問' } },
-    { key: 'n2', label: 'N2', jp: '中上級', main: '#E3795F', c1: '#EC886E', c2: '#D76144', darkInk: '#A33E24', subInk: '#B8543B',
-      counts: { vocab_fc: '3,521 語', grammar_tb: '195 文法', vocab_quiz: '896 問', grammar_quiz: '1,507 問', reading: '30 問', listening: '31 問', mock: '全10回・各106問' } },
-    { key: 'n3', label: 'N3', jp: '中級',   main: '#0E877D', c1: '#0F9185', c2: '#0E7970', darkInk: '#0A5E57', subInk: '#24756E',
-      counts: { vocab_fc: '1,923 語', grammar_tb: '182 文法', vocab_quiz: '500 問', grammar_quiz: '728 問', reading: '21 問', listening: '28 問', mock: '全10回・各102問' } },
-    { key: 'n4', label: 'N4', jp: '初級',   main: '#18869C', c1: '#1891A9', c2: '#137588', darkInk: '#0E5A6B', subInk: '#247182',
-      counts: { vocab_fc: '844 語',   grammar_tb: '62 文法',  vocab_quiz: '365 問', grammar_quiz: '248 問', reading: '21 問', listening: '28 問', mock: '全10回・各98問' } },
-    { key: 'n5', label: 'N5', jp: '入門',   main: '#43587D', c1: '#4B6189', c2: '#394A6A', darkInk: '#2D3C57', subInk: '#47597A',
-      counts: { vocab_fc: '863 語',   grammar_tb: '46 文法',  vocab_quiz: '371 問', grammar_quiz: '184 問', reading: '30 問', listening: '60 問', mock: '全10回・各91問' } }
+    { key: 'n1', label: 'N1', jp: '最上級', en: 'Advanced', main: '#C15970', c1: '#B8596E', c2: '#CC5A73', darkInk: '#8C3348', subInk: '#A34D60',
+      counts: { vocab_fc: '3,676 語', grammar_tb: '127 文法', vocab_quiz: '500 問', grammar_quiz: '508 問', reading: '21 問', listening: '35 問', mock: '全10回・各106問' },
+      countsEn: { vocab_fc: '3,676 words', grammar_tb: '127 grammar', vocab_quiz: '500 Qs', grammar_quiz: '508 Qs', reading: '21 Qs', listening: '35 Qs', mock: '10 tests · 106 Qs each' } },
+    { key: 'n2', label: 'N2', jp: '中上級', en: 'Upper-Int', main: '#E3795F', c1: '#EC886E', c2: '#D76144', darkInk: '#A33E24', subInk: '#B8543B',
+      counts: { vocab_fc: '3,521 語', grammar_tb: '195 文法', vocab_quiz: '896 問', grammar_quiz: '1,507 問', reading: '30 問', listening: '31 問', mock: '全10回・各106問' },
+      countsEn: { vocab_fc: '3,521 words', grammar_tb: '195 grammar', vocab_quiz: '896 Qs', grammar_quiz: '1,507 Qs', reading: '30 Qs', listening: '31 Qs', mock: '10 tests · 106 Qs each' } },
+    { key: 'n3', label: 'N3', jp: '中級',   en: 'Intermediate', main: '#0E877D', c1: '#0F9185', c2: '#0E7970', darkInk: '#0A5E57', subInk: '#24756E',
+      counts: { vocab_fc: '1,923 語', grammar_tb: '182 文法', vocab_quiz: '500 問', grammar_quiz: '728 問', reading: '21 問', listening: '28 問', mock: '全10回・各102問' },
+      countsEn: { vocab_fc: '1,923 words', grammar_tb: '182 grammar', vocab_quiz: '500 Qs', grammar_quiz: '728 Qs', reading: '21 Qs', listening: '28 Qs', mock: '10 tests · 102 Qs each' } },
+    { key: 'n4', label: 'N4', jp: '初級',   en: 'Elementary', main: '#18869C', c1: '#1891A9', c2: '#137588', darkInk: '#0E5A6B', subInk: '#247182',
+      counts: { vocab_fc: '844 語',   grammar_tb: '62 文法',  vocab_quiz: '365 問', grammar_quiz: '248 問', reading: '21 問', listening: '28 問', mock: '全10回・各98問' },
+      countsEn: { vocab_fc: '844 words', grammar_tb: '62 grammar', vocab_quiz: '365 Qs', grammar_quiz: '248 Qs', reading: '21 Qs', listening: '28 Qs', mock: '10 tests · 98 Qs each' } },
+    { key: 'n5', label: 'N5', jp: '入門',   en: 'Beginner', main: '#43587D', c1: '#4B6189', c2: '#394A6A', darkInk: '#2D3C57', subInk: '#47597A',
+      counts: { vocab_fc: '863 語',   grammar_tb: '46 文法',  vocab_quiz: '371 問', grammar_quiz: '184 問', reading: '30 問', listening: '60 問', mock: '全10回・各91問' },
+      countsEn: { vocab_fc: '863 words', grammar_tb: '46 grammar', vocab_quiz: '371 Qs', grammar_quiz: '184 Qs', reading: '30 Qs', listening: '60 Qs', mock: '10 tests · 91 Qs each' } }
   ];
   const DP_JLPT_METHODS = [
-    { id: 'vocab_fc',         group: 'learn',    title: 'フラッシュカード',   total: '全10,827語',  icon: 'cards',   url: lv => `jlpt_${lv}_vocab_cards.html` },
-    { id: 'grammar_tb',       group: 'learn',    title: '文法テキスト',       total: '全612文法',   icon: 'book',    url: lv => `jlpt_${lv}_grammar_textbook.html` },
-    { id: 'vocab_quiz',       group: 'practice', title: '穴埋め問題（語彙）', total: '全2,632問',   icon: 'blank',   url: lv => `jlpt_${lv}_vocab_quiz.html` },
-    { id: 'grammar_quiz',     group: 'practice', title: '穴埋め問題（文法）', total: '全3,175問',   icon: 'check',   url: lv => `jlpt_${lv}_grammar_quiz.html` },
-    { id: 'reading',          group: 'practice', title: '読解',               total: '全123問',     icon: 'reading', url: lv => `jlpt_${lv}_reading.html` },
-    { id: 'listening',        group: 'practice', title: '聴解',               total: '全182問',     icon: 'ear',     url: lv => `jlpt_${lv}_listening.html` },
-    { id: 'instant_speaking', group: 'practice', title: '瞬間スピーキング',   total: '準備中',      icon: 'zap',     comingSoon: true, url: () => '#' },
-    { id: 'mock',             group: 'exam',     title: '模擬試験',           total: 'N1〜N5 全50回', icon: 'exam',  url: lv => `jlpt_${lv}_mock.html` }
+    { id: 'vocab_fc',         group: 'learn',    title: 'フラッシュカード',   titleEn: 'Flashcards',                  total: '全10,827語',  totalEn: '10,827 Words', icon: 'cards',   url: lv => `jlpt_${lv}_vocab_cards.html` },
+    { id: 'grammar_tb',       group: 'learn',    title: '文法テキスト',       titleEn: 'Grammar Textbook',            total: '全612文法',   totalEn: '612 Grammar',  icon: 'book',    url: lv => `jlpt_${lv}_grammar_textbook.html` },
+    { id: 'vocab_quiz',       group: 'practice', title: '穴埋め問題（語彙）', titleEn: 'Vocabulary Fill-in-the-Blank', total: '全2,632問',  totalEn: '2,632 Qs',     icon: 'blank',   url: lv => `jlpt_${lv}_vocab_quiz.html` },
+    { id: 'grammar_quiz',     group: 'practice', title: '穴埋め問題（文法）', titleEn: 'Grammar Fill-in-the-Blank',    total: '全3,175問',  totalEn: '3,175 Qs',     icon: 'check',   url: lv => `jlpt_${lv}_grammar_quiz.html` },
+    { id: 'reading',          group: 'practice', title: '読解',               titleEn: 'Reading',                     total: '全123問',     totalEn: '123 Qs',       icon: 'reading', url: lv => `jlpt_${lv}_reading.html` },
+    { id: 'listening',        group: 'practice', title: '聴解',               titleEn: 'Listening',                   total: '全182問',     totalEn: '182 Qs',       icon: 'ear',     url: lv => `jlpt_${lv}_listening.html` },
+    { id: 'instant_speaking', group: 'practice', title: '瞬間スピーキング',   titleEn: 'Instant Speaking',            total: '準備中',      totalEn: 'Coming Soon',  icon: 'zap',     comingSoon: true, url: () => '#' },
+    { id: 'mock',             group: 'exam',     title: '模擬試験',           titleEn: 'Mock Exams',                  total: 'N1〜N5 全50回', totalEn: '50 Full Tests', icon: 'exam',  url: lv => `jlpt_${lv}_mock.html` }
   ];
   function dpJlptIcon(name) {
     const s = 'width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"';
@@ -20288,19 +20850,21 @@ Advice: Explanation in ${targetLangName} why it is corrected.
   };
 
   function dpRenderJlptPattern3(methodObj) {
+    const isEn = (dpLang === 'en');
     let lastLv = '';
     try { lastLv = localStorage.getItem('jlpt_last_level') || ''; } catch(e) {}
     return `
       <div class="dp-dxa-grid">
         ${DP_JLPT_LEVELS.map(lv => {
-          const cnt = methodObj ? lv.counts[methodObj.id] : `${lv.counts.grammar_tb}・${lv.counts.vocab_fc}`;
+          const cMap = isEn ? lv.countsEn : lv.counts;
+          const cnt = methodObj ? cMap[methodObj.id] : `${cMap.grammar_tb} · ${cMap.vocab_fc}`;
           const inner = `
             <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:6px;">
               <div>
                 <div style="font-size:1.85rem; font-weight:900; line-height:1; letter-spacing:-0.03em; color:${lv.darkInk};">${lv.label}</div>
-                <div style="font-size:0.72rem; font-weight:700; margin-top:6px; color:${lv.subInk};">${lv.jp}</div>
+                <div style="font-size:0.72rem; font-weight:700; margin-top:6px; color:${lv.subInk};">${isEn ? lv.en : lv.jp}</div>
               </div>
-              ${lastLv === lv.key ? '<span style="background:#FFFFFF; color:#1E1F26; border:1px solid #DEC96F; padding:2px 8px; border-radius:9999px; font-size:0.66rem; font-weight:800;">前回</span>' : ''}
+              ${lastLv === lv.key ? `<span style="background:#FFFFFF; color:#1E1F26; border:1px solid #DEC96F; padding:2px 8px; border-radius:9999px; font-size:0.66rem; font-weight:800;">${isEn ? 'Last' : '前回'}</span>` : ''}
             </div>
             <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding-top:16px;">
               <span style="font-size:0.86rem; font-weight:800; color:${lv.darkInk};">${cnt}</span>
@@ -20321,10 +20885,11 @@ Advice: Explanation in ${targetLangName} why it is corrected.
   }
 
   function dpRenderJlptMethodList(specificLv) {
+    const isEn = (dpLang === 'en');
     const groups = [
-      { key: 'learn',    title: '覚える' },
-      { key: 'practice', title: '練習する' },
-      { key: 'exam',     title: '実力を試す' }
+      { key: 'learn',    title: isEn ? 'Memorize' : '覚える' },
+      { key: 'practice', title: isEn ? 'Practice' : '練習する' },
+      { key: 'exam',     title: isEn ? 'Test Yourself' : '実力を試す' }
     ];
     return `
       <div class="dp-stack" style="gap:22px;">
@@ -20338,9 +20903,9 @@ Advice: Explanation in ${targetLangName} why it is corrected.
                   const inner = `
                     <div class="dp-jlpt-1line-left">
                       <span class="dp-jlpt-1line-icon">${dpJlptIcon(m.icon)}</span>
-                      <span style="font-size:0.95rem; font-weight:800; color:#1E1F26;">${m.title}</span>
+                      <span style="font-size:0.95rem; font-weight:800; color:#1E1F26;">${isEn ? m.titleEn : m.title}</span>
                     </div>
-                    ${m.comingSoon ? '<span class="dp-cs-badge">準備中</span>' : '<span style="color:#6E7B91; font-weight:700;">›</span>'}`;
+                    ${m.comingSoon ? `<span class="dp-cs-badge">${isEn ? 'Coming Soon' : '準備中'}</span>` : '<span style="color:#6E7B91; font-weight:700;">›</span>'}`;
                   if (m.comingSoon) return `<div aria-disabled="true" class="dp-jlpt-1line-card dp-coming-soon">${inner}</div>`;
                   if (specificLv) {
                     const baseUrl = m.url(specificLv);
@@ -20376,13 +20941,14 @@ Advice: Explanation in ${targetLangName} why it is corrected.
   function dpRenderJlptStage() {
     const el = document.getElementById('dp-jlpt-stage');
     if (!el) return;
+    const isEn = (dpLang === 'en');
     const cd = dpNextJlptCountdown();
     const isDrilledDown = (dpJlptMode === 'method' && !!dpJlptMethod) || (dpJlptMode === 'level' && !!dpJlptLevel);
     const topLeftBack = isDrilledDown
       ? `<div style="display:flex; align-items:center; justify-content:flex-start; margin-bottom:12px;">
            <button type="button" id="dp-jlpt-top-back-btn" class="dp-btn-outline" style="padding:7px 14px; font-size:0.8rem;" onclick="dpJlptGoBack()">
              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-             <span>戻る</span>
+             <span>${isEn ? 'Back' : '戻る'}</span>
            </button>
          </div>`
       : '';
@@ -20390,17 +20956,17 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       <div class="dp-jlpt-countdown">
         <div style="display:flex; align-items:center; gap:10px; font-size:0.82rem; font-weight:800; color:#1E1F26;">
           <span style="background:#283655; color:#FFFFFF; font-size:0.66rem; font-weight:800; padding:3px 8px; border-radius:6px;">JLPT</span>
-          <span>次の JLPT 本試験（${cd.label}）まで</span>
+          <span>${isEn ? `Next JLPT Exam (${cd.label})` : `次の JLPT 本試験（${cd.label}）まで`}</span>
         </div>
         <div style="display:inline-flex; align-items:baseline; gap:5px; font-size:0.76rem; color:#6E7B91; font-weight:700;">
-          <span>あと</span>
+          ${isEn ? '' : '<span>あと</span>'}
           <span style="font-size:1.25rem; font-weight:900; color:#1E1F26;">${cd.days}</span>
-          <span style="color:#4D648D; font-weight:800;">日</span>
+          <span style="color:#4D648D; font-weight:800;">${isEn ? 'days left' : '日'}</span>
         </div>
       </div>
       <div class="dp-jlpt-switcher">
-        <button type="button" class="dp-jlpt-mode-btn ${dpJlptMode==='method'?'active':''}" onclick="dpSetJlptMode('method')">勉強方法から選ぶ</button>
-        <button type="button" class="dp-jlpt-mode-btn ${dpJlptMode==='level'?'active':''}" onclick="dpSetJlptMode('level')">レベルから選ぶ</button>
+        <button type="button" class="dp-jlpt-mode-btn ${dpJlptMode==='method'?'active':''}" onclick="dpSetJlptMode('method')">${isEn ? 'By Study Method' : '勉強方法から選ぶ'}</button>
+        <button type="button" class="dp-jlpt-mode-btn ${dpJlptMode==='level'?'active':''}" onclick="dpSetJlptMode('level')">${isEn ? 'By Level' : 'レベルから選ぶ'}</button>
       </div>`;
 
     let body = '';
@@ -20412,8 +20978,8 @@ Advice: Explanation in ${targetLangName} why it is corrected.
         body = `
           <div class="dp-box" style="padding:20px 22px;">
             <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; padding-bottom:14px; margin-bottom:18px; border-bottom:1px solid #D9DFEA;">
-              <span style="font-size:1.05rem; font-weight:700; color:#1E1F26;">${m.title}</span>
-              <span class="dp-tag-pill">${m.total}</span>
+              <span style="font-size:1.05rem; font-weight:700; color:#1E1F26;">${isEn ? m.titleEn : m.title}</span>
+              <span class="dp-tag-pill">${isEn ? m.totalEn : m.total}</span>
             </div>
             ${dpRenderJlptPattern3(m)}
           </div>`;
@@ -20425,7 +20991,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
         const pal = DP_JLPT_LEVELS.find(x => x.key === dpJlptLevel);
         body = `
           <div class="dp-box" style="padding:14px 18px; margin-bottom:16px; border-left:5px solid ${pal.main}; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
-            <span style="font-size:1.02rem; font-weight:800; color:${pal.darkInk};">JLPT ${pal.label}（${pal.jp}）</span>
+            <span style="font-size:1.02rem; font-weight:800; color:${pal.darkInk};">JLPT ${pal.label}（${isEn ? pal.en : pal.jp}）</span>
             <div style="display:flex; gap:6px;">
               ${DP_JLPT_LEVELS.map(x => `<button type="button" onclick="dpPickJlptLevel('${x.key}')" style="padding:5px 10px; border-radius:7px; border:1px solid ${x.key===pal.key?x.main:'#D9DFEA'}; background:${x.key===pal.key?x.main:'#F5F7FA'}; color:${x.key===pal.key?'#FFFFFF':'#4D648D'}; font-size:0.74rem; font-weight:700; cursor:pointer;">${x.label}</button>`).join('')}
             </div>
@@ -20436,8 +21002,8 @@ Advice: Explanation in ${targetLangName} why it is corrected.
 
     const footerLinks = `
       <div style="margin-top:18px; display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap; font-size:0.78rem;">
-        <a href="jlpt_vocab.html" class="dp-btn-outline" style="padding:7px 14px; font-size:0.76rem;">五十音順 単語帳（全10,827語）→</a>
-        <a href="jlpt_practice.html" class="dp-btn-outline" style="padding:7px 14px; font-size:0.76rem;">JLPT詳細・検索センターを開く →</a>
+        <a href="jlpt_vocab.html" class="dp-btn-outline" style="padding:7px 14px; font-size:0.76rem;">${isEn ? 'All JLPT Vocab (10,827 Words) →' : '五十音順 単語帳（全10,827語）→'}</a>
+        <a href="jlpt_practice.html" class="dp-btn-outline" style="padding:7px 14px; font-size:0.76rem;">${isEn ? 'Open JLPT Center →' : 'JLPT詳細・検索センターを開く →'}</a>
       </div>`;
 
     el.innerHTML = head + body + footerLinks;

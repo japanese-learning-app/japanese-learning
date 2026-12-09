@@ -619,12 +619,12 @@
 
       if (isTracing) {
         stage.classList.remove('tracing-on');
-        if (btn && stageId !== 'kana-trace-stage-2') btn.textContent = "なぞり練習";
+        if (btn && stageId !== 'kana-trace-stage-2') btn.textContent = isKanaStudio ? "Trace Practice" : "なぞり練習";
         if (tools && stageId !== 'kana-trace-stage-2') tools.style.display = 'none';
         this.renderStage(data, stageId, isKanaStudio ? 'kana-slow-toggle' : 'kanji-slow-toggle', isKanaStudio ? 'kana-numbers-toggle' : 'kanji-numbers-toggle');
       } else {
         stage.classList.add('tracing-on');
-        if (btn && stageId !== 'kana-trace-stage-2') btn.textContent = "▶ お手本に戻る";
+        if (btn && stageId !== 'kana-trace-stage-2') btn.textContent = isKanaStudio ? "▶ Back to Model" : "▶ お手本に戻る";
         if (tools && stageId !== 'kana-trace-stage-2') tools.style.display = 'flex';
         this.startTrace(stage, data);
       }

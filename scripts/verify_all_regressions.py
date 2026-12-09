@@ -4603,6 +4603,34 @@ window.addEventListener('load', () => {
         ok("G85: 漢字ドリル/PDFの遅延データ自動再描画(_onKanjiDailyDataReady)＋毎日書き取りテスト超シンプル刷新（説明文＆上部1〜10バー撤去・キャンバス直下解答ボタン・案1訳⌄アコーディオン・alert廃止）OK (FIX-101)")
 
     # -----------------------------------------------------------------
+    # [G86] 全タブEN/JA言語切替(基礎・実践・JLPT・メディア・マイページ・ライティングホーム)＋かな初級英語デフォルト＆田字格撤去＋案A「書き方のポイント」書道風フォント(Yuji Syuku) (FIX-102)
+    # -----------------------------------------------------------------
+    g86_issues = []
+    _app86 = read_text('app.html')
+    for _tok86 in (
+        'family=Yuji+Syuku',
+        'writing-brush-char',
+        'id="writing-home-btn-tips"',
+        'id="writing-tab-tips"',
+        'function renderWritingTipsPage()',
+        'data-dp-i18n="bTextTitle"',
+        'data-dp-i18n="wBtnKana"',
+        'By Study Method',
+        'Balance the character nicely in the center of the box!',
+        'Write in the box on the left',
+    ):
+        if _tok86 not in _app86:
+            g86_issues.append(f"app.html に多言語切替/書道風書き方ポイント必須要素({_tok86})がありません")
+    if '田字格の十字線を意識して' in _app86:
+        g86_issues.append("app.html に削除指定の『田字格の十字線を意識して』が残存しています")
+    if _app86 != read_text('public/app.html'):
+        g86_issues.append("app.html と public/app.html が不一致です")
+    if g86_issues:
+        fail("G86: 全タブEN/JA言語切替＆かな初級英語デフォルト＆案A書き方のポイント書道風(Yuji Syuku) (FIX-102)", "; ".join(g86_issues[:5]))
+    else:
+        ok("G86: 全タブEN/JA言語切替(基礎/実践/JLPT/メディア/マイページ/ライティングホーム)＋かな見本＆テスト超初級英語デフォルト＆『田字格』撤去＋案A『書き方のポイント』書道風Yuji Syuku＆筆シルエット図解 OK (FIX-102)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

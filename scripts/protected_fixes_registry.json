@@ -1,7 +1,7 @@
 {
   "version": "2026-12-09",
-  "min_protected_fixes": 101,
-  "min_regression_checks": 114,
+  "min_protected_fixes": 102,
+  "min_regression_checks": 115,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -610,6 +610,12 @@
       "category": "漢字ドリル/PDFの遅延データ自動再描画対応＆毎日書き取りテスト超シンプル刷新（上部説明文＆1〜10バー撤去・解答パネル見やすく簡潔化）",
       "requirement": "①app.htmlのdatabase/kanji_daily_quiz_dataset.jsからfetchpriority='low'を外しonload='_onKanjiDailyDataReady()'を付与、js/kanji_engine.jsにregisterDailyDataWaiter/window._onKanjiDailyDataReadyを実装し、漢字ドリル・漢字ドリルPDF・毎日テストがデータ到着前に開かれても自動的に即描画されるようにすること。②app.htmlの#writing-tab-quizから『Dayを選び、白紙に手書きして「解答を見る」で自己採点できます。』の説明文を削除し、js/kanji_engine.jsのMainichiKanjiQuizから上部1〜10クイックジャンプバー(mainichi-q-pills)と謎の『＾ 閉じる』ボタンを削除すること。③毎日書き取りテストの解答ボタンをキャンバス直下に配置し、解答パネルをKlee One 400正解＋案1訳⌄アコーディオン(#mainichi-example-box)＋シンプル2ボタン自己採点(alert廃止)に統一すること",
       "automated_check": "verify_all_regressions.py:G85"
+    },
+    {
+      "id": "FIX-102",
+      "category": "全タブEN/JA言語切替(基礎・実践・JLPT・メディア・マイページ・ライティングホーム)＋かな初級英語デフォルト＆田字格撤去＋案A「書き方のポイント（とめ・はね・はらい）」書道風フォント(Yuji Syuku)",
+      "requirement": "①app.html(+public/+📱_日本語学習アプリ.html)のDP_I18N・dpToggleLang・dpRenderJlptStageを拡張し、言語切替で基礎・実践・JLPT・メディア・マイページ・ライティングホームの全カード名/説明/見出し/バッジが英語へ完全切替されるようにすること。②超初級向けのかな見本・書き順練習(#writing-tab-kana)と書き取りテスト(KanaWritingQuiz)のボタン・説明を生徒設定言語（一旦デフォルト英語）へ統一し、難解な『田字格の十字線を意識して』表現を撤去すること。③Google Fonts『Yuji Syuku』書道風フォントとリアル筆シルエットSVGによる案A『書き方のポイント（とめ・はね・はらい / マスの中心バランス / 書き順2ルール / 手書きと印刷のちがい）』(#writing-tab-tips)をライティングホーム上部バナーとかな練習画面からワンタップで開けるよう実装すること",
+      "automated_check": "verify_all_regressions.py:G86"
     }
   ]
 }
