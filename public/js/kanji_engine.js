@@ -1946,11 +1946,12 @@
         <div id="kdrill-word-strip" style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; align-items:center;">
           ${questions.map((item, idx) => {
             const w = item.fullWord || item.kanji || '';
+            const labelText = isCheckActive ? (item.reading || '•••') : w;
             const active = (!isCheckActive && idx === this.currentWordIndex);
             return `
-              <button type="button" onclick="KanjiDrillEngine.setWord(${idx})" style="flex-shrink:0; padding:5px 10px; border-radius:9px; border:1.5px solid ${active ? '#283655' : '#D9DFEA'}; background:${active ? '#283655' : '#FFFFFF'}; color:${active ? '#FFFFFF' : '#1E1F26'}; cursor:pointer; display:inline-flex; align-items:center; gap:4px; transition:all 0.14s;">
+              <button type="button" onclick="KanjiDrillEngine.setWord(${idx})" title="${isCheckActive ? 'クリックしてドリル練習に戻る' : ''}" style="flex-shrink:0; padding:5px 10px; border-radius:9px; border:1.5px solid ${active ? '#283655' : '#D9DFEA'}; background:${active ? '#283655' : '#FFFFFF'}; color:${active ? '#FFFFFF' : (isCheckActive ? '#52627A' : '#1E1F26')}; cursor:pointer; display:inline-flex; align-items:center; gap:4px; transition:all 0.14s;">
                 <span style="font-size:0.72rem; font-weight:800; opacity:${active ? '0.85' : '0.55'};">${idx + 1}.</span>
-                <span style="font-family:'Klee One',serif; font-weight:400; font-size:0.94rem;">${escapeHtmlText(w)}</span>
+                <span style="font-family:'Klee One',serif; font-weight:400; font-size:${isCheckActive ? '0.88rem' : '0.94rem'};">${escapeHtmlText(labelText)}</span>
               </button>
             `;
           }).join('')}

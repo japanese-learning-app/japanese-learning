@@ -5168,6 +5168,23 @@ window.addEventListener('load', () => {
         ok("G101: ライティングホーム漢字2×2配置順（左上:Kanji Drill / 右上:Daily Writing Quiz / 左下:Kanji Drill Sheets (PDF) / 右下:JLPT Kanji List）＆public同期 OK (FIX-117)")
 
     # -----------------------------------------------------------------
+    # [G102] 漢字ドリル確認問題表示時の1〜10語ストリップ漢字ネタバレ防止（ひらがな読み切替） (FIX-118)
+    # -----------------------------------------------------------------
+    g102_issues = []
+    _ke102 = read_text('js/kanji_engine.js')
+    _ws102_s = _ke102.find('renderWordStrip(questions) {')
+    _ws102_e = _ke102.find('renderPracticeMode(questions) {', _ws102_s) if _ws102_s != -1 else -1
+    _ws102_blk = _ke102[_ws102_s:_ws102_e] if (_ws102_s != -1 and _ws102_e != -1) else ''
+    if "const labelText = isCheckActive ? (item.reading || '•••') : w;" not in _ws102_blk or 'escapeHtmlText(labelText)' not in _ws102_blk:
+        g102_issues.append("KanjiDrillEngine.renderWordStrip に確認問題表示時のひらがな切替(漢字ネタバレ防止)が欠落しています")
+    if _ke102 != read_text('public/js/kanji_engine.js'):
+        g102_issues.append("js/kanji_engine.js と public/js/kanji_engine.js が不一致です")
+    if g102_issues:
+        fail("G102: 漢字ドリル確認問題時の1〜10語漢字ネタバレ防止(ひらがな切替) (FIX-118)", "; ".join(g102_issues[:5]))
+    else:
+        ok("G102: 漢字ドリル確認問題表示時に1〜10語ストリップをひらがな読み(item.reading)へ自動切替し漢字ネタバレ完全防止＆public同期 OK (FIX-118)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------
