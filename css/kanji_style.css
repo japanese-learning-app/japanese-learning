@@ -1441,13 +1441,13 @@ rt {
   box-shadow: 0 6px 16px rgba(40, 54, 85, 0.1);
 }
 .writing-tips-start-tag {
-  background: #EEF2F8;
-  color: #283655;
+  background: #FFFDF2;
+  color: #7C6A2A;
   font-size: 0.7rem;
   font-weight: 800;
   padding: 3px 10px;
   border-radius: 999px;
-  border: 1px solid #C5D2E4;
+  border: 1.5px solid #E7DDA8;
   white-space: nowrap;
   flex-shrink: 0;
 }

@@ -4721,12 +4721,15 @@ window.addEventListener('load', () => {
     _w89_s = _app89.find('id="writing-home-screen"')
     _w89_e = _app89.find('id="writing-workspace"', _w89_s) if _w89_s != -1 else -1
     _w89_blk = _app89[_w89_s:_w89_e] if (_w89_s != -1 and _w89_e != -1) else ''
-    for _tok89 in ('START HERE', 'Hiragana &amp; Katakana', 'Chart &amp; Stroke Order', 'Writing Quiz', 'Practice Sheets (PDF)', 'JLPT Kanji List', 'Kanji Drill', 'Kanji Drill Sheets (PDF)', 'Daily Writing Quiz'):
+    for _tok89 in ('Hiragana &amp; Katakana', 'Chart &amp; Stroke Order', 'Writing Quiz', 'Practice Sheets (PDF)', 'JLPT Kanji List', 'Kanji Drill', 'Kanji Drill Sheets (PDF)', 'Daily Writing Quiz'):
         if _tok89 not in _w89_blk:
             g89_issues.append(f"app.html #writing-home-screen に英語表記({_tok89})がありません")
     _kc89 = read_text('css/kanji_style.css')
-    if '.writing-tips-start-tag {\n  background: #EEF2F8;\n  color: #283655;' not in _kc89:
-        g89_issues.append("css/kanji_style.css の .writing-tips-start-tag が濃紺テーマ(#EEF2F8/#283655)になっていません")
+    _tag89_s = _kc89.find('.writing-tips-start-tag {')
+    _tag89_e = _kc89.find('}', _tag89_s) if _tag89_s != -1 else -1
+    _tag89_blk = _kc89[_tag89_s:_tag89_e] if (_tag89_s != -1 and _tag89_e != -1) else ''
+    if not _tag89_blk or '#FFF1F3' in _tag89_blk:
+        g89_issues.append("css/kanji_style.css の .writing-tips-start-tag が欠落または旧ピンク(#FFF1F3)に戻っています")
     _kp89 = read_text('js/kana_print_sheet_engine.js')
     for _pt89 in ('>Script<', '>Hiragana<', '>Katakana<', '>Sheet Type<', '>Model<', '>Trace (Full)<', '>Trace + Blank<', '>Test<', '>Grid Paper<', 'Download PDF (A4)'):
         if _pt89 not in _kp89:
@@ -4790,6 +4793,33 @@ window.addEventListener('load', () => {
         fail("G91: 書き方のポイント全9例示文字赤丸マーク＆説明文バランス改行統一 (FIX-107)", "; ".join(g91_issues[:5]))
     else:
         ok("G91: 書き方のポイント全9例示文字(一こた/かけい/あの人)への赤丸ポイントSVGマーク(wtips-ex-mark)＋説明文バランス改行(text-wrap:balance/文節改行)統一 OK (FIX-107)")
+
+    # -----------------------------------------------------------------
+    # [G92] Writing TipsバナーをライティングホームからChart & Stroke Order最上部へ移設＆START HEREを「あとで復習」同色バニラクリーム(#FFFDF2/#7C6A2A/#E7DDA8)化 (FIX-108)
+    # -----------------------------------------------------------------
+    g92_issues = []
+    _app92 = read_text('app.html')
+    _kc92 = read_text('css/kanji_style.css')
+    _wh92_s = _app92.find('id="writing-home-screen"')
+    _wh92_e = _app92.find('id="writing-workspace"', _wh92_s) if _wh92_s != -1 else -1
+    _wh92_blk = _app92[_wh92_s:_wh92_e] if (_wh92_s != -1 and _wh92_e != -1) else ''
+    if 'writing-home-btn-tips' in _wh92_blk or 'START HERE' in _wh92_blk:
+        g92_issues.append("app.html の #writing-home-screen に移設済みの Writing Tips バナーが残存しています")
+    _wk92_s = _app92.find('id="writing-tab-kana"')
+    _wk92_card = _app92.find('class="kana-studio-card"', _wk92_s) if _wk92_s != -1 else -1
+    _wk92_top = _app92[_wk92_s:_wk92_card] if (_wk92_s != -1 and _wk92_card != -1) else ''
+    for _req92 in ('id="writing-home-btn-tips"', "openWritingTipsFrom('kana')", 'START HERE', 'Writing Tips: Tome, Hane, Harai'):
+        if _req92 not in _wk92_top:
+            g92_issues.append(f"app.html #writing-tab-kana 最上部に Writing Tips バナー要素({_req92})がありません")
+    _tag92_pat = '.writing-tips-start-tag {\n  background: #FFFDF2;\n  color: #7C6A2A;'
+    if _tag92_pat not in _kc92 or _tag92_pat not in _app92 or 'border: 1.5px solid #E7DDA8;' not in _kc92:
+        g92_issues.append("css/kanji_style.css または app.html の .writing-tips-start-tag が『あとで復習』同色バニラクリーム(#FFFDF2/#7C6A2A/#E7DDA8)になっていません")
+    if _app92 != read_text('public/app.html') or _app92 != read_text('📱_日本語学習アプリ.html'):
+        g92_issues.append("app.html と public/app.html または 📱_日本語学習アプリ.html が不一致です")
+    if g92_issues:
+        fail("G92: Writing TipsバナーChart & Stroke Order最上部移設＆START HEREバニラクリーム統一 (FIX-108)", "; ".join(g92_issues[:5]))
+    else:
+        ok("G92: Writing TipsバナーをライティングホームからChart & Stroke Order(#writing-tab-kana)最上部へ移設＋START HEREバッジを『あとで復習』同色バニラクリーム(#FFFDF2/#7C6A2A/#E7DDA8)へ統一 OK (FIX-108)")
 
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
