@@ -6925,54 +6925,342 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
 
 <!-- ================= MODALS ================= -->
 
-<!-- モーダル: マイリスト（総合一元管理） -->
+<!-- モーダル: マイリスト（総合一元管理 v2 — ネイビー2カラム・線アイコン・4色連動・カード学習搭載） -->
+<style id="unified-mylist-v2-styles">
+  #modal-mylist .um2-box {
+    max-width: 980px; width: 96%; height: min(88vh, 760px); max-height: 92vh;
+    display: flex; flex-direction: column; overflow: hidden;
+    border-radius: 18px; background: #FFFFFF; border: 1px solid #E2E8F0;
+    box-shadow: 0 25px 60px rgba(15, 23, 42, 0.25); padding: 0;
+  }
+  #modal-mylist .um2-shell {
+    flex: 1; min-height: 0; display: flex; flex-direction: row; overflow: hidden;
+  }
+  #modal-mylist .um2-sidebar {
+    width: 232px; flex-shrink: 0; background: #F8FAFC; border-right: 1px solid #E2E8F0;
+    display: flex; flex-direction: column; padding: 14px 12px; gap: 16px; overflow-y: auto;
+  }
+  #modal-mylist .um2-brand {
+    display: flex; align-items: center; justify-content: space-between; padding: 2px 8px;
+  }
+  #modal-mylist .um2-brand-left {
+    display: flex; align-items: center; gap: 8px; color: #1E4976; font-weight: 800; font-size: 0.92rem;
+  }
+  #modal-mylist .um2-nav-group { display: flex; flex-direction: column; gap: 2px; }
+  #modal-mylist .um2-nav-title {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 8px 4px; font-size: 0.72rem; font-weight: 700; color: #94A3B8; letter-spacing: 0.02em;
+  }
+  #modal-mylist .um2-nav-btn {
+    width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 7px 10px; border-radius: 10px; border: none; background: transparent;
+    color: #334155; font-size: 0.8rem; font-weight: 600; cursor: pointer; text-align: left;
+    transition: background 0.14s, color 0.14s;
+  }
+  #modal-mylist .um2-nav-btn:hover { background: #EDF2F7; }
+  #modal-mylist .um2-nav-btn.active { background: #EAF1F8; color: #1E4976; font-weight: 700; }
+  #modal-mylist .um2-nav-btn-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  #modal-mylist .um2-nav-btn-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #modal-mylist .um2-nav-cnt { font-size: 0.74rem; color: #94A3B8; font-variant-numeric: tabular-nums; flex-shrink: 0; }
+  #modal-mylist .um2-nav-btn.active .um2-nav-cnt { color: #1E4976; }
+  #modal-mylist .um2-icon-btn {
+    background: transparent; border: none; color: #64748B; padding: 5px; border-radius: 8px;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: all 0.14s;
+  }
+  #modal-mylist .um2-icon-btn:hover { background: #EDF2F7; color: #0F172A; }
+
+  #modal-mylist .um2-main {
+    flex: 1; min-width: 0; display: flex; flex-direction: column; overflow: hidden; background: #FFFFFF;
+  }
+  #modal-mylist .um2-mobile-bar {
+    display: none; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 10px 14px; background: #F8FAFC; border-bottom: 1px solid #E2E8F0; flex-shrink: 0;
+  }
+  #modal-mylist .um2-header {
+    padding: 16px 20px 12px; border-bottom: 1px solid #E2E8F0;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-shrink: 0;
+  }
+  #modal-mylist .um2-heading-wrap { min-width: 0; }
+  #modal-mylist .um2-heading-row { display: flex; align-items: center; gap: 8px; }
+  #modal-mylist .um2-heading { font-size: 1.08rem; font-weight: 800; color: #0F172A; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #modal-mylist .um2-cnt-pill {
+    font-size: 0.74rem; font-weight: 700; color: #64748B; background: #F1F5F9;
+    padding: 2px 9px; border-radius: 999px; white-space: nowrap;
+  }
+  #modal-mylist .um2-sub { font-size: 0.74rem; color: #94A3B8; margin-top: 3px; }
+  #modal-mylist .um2-header-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  #modal-mylist .um2-seg {
+    display: inline-flex; padding: 3px; border-radius: 11px; background: #F1F5F9; border: 1px solid #E2E8F0;
+  }
+  #modal-mylist .um2-seg-btn {
+    display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 8px;
+    border: none; background: transparent; color: #64748B; font-size: 0.75rem; font-weight: 700; cursor: pointer;
+    transition: all 0.14s; white-space: nowrap;
+  }
+  #modal-mylist .um2-seg-btn.active { background: #FFFFFF; color: #1E4976; box-shadow: 0 1px 2px rgba(15,23,42,0.08); }
+
+  #modal-mylist .um2-utility {
+    padding: 10px 20px; border-bottom: 1px solid #E2E8F0; display: flex; flex-direction: column; gap: 8px; flex-shrink: 0;
+  }
+  #modal-mylist .um2-utility-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  #modal-mylist .um2-search-wrap { position: relative; flex: 1; min-width: 170px; }
+  #modal-mylist .um2-search-ico {
+    position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: #94A3B8; pointer-events: none; display: inline-flex;
+  }
+  #modal-mylist .um2-search {
+    width: 100%; box-sizing: border-box; padding: 7px 12px 7px 34px; border-radius: 10px;
+    border: 1.25px solid transparent; background: #F1F5F9; color: #0F172A; font-size: 0.82rem; outline: none; transition: all 0.14s;
+  }
+  #modal-mylist .um2-search:focus { background: #FFFFFF; border-color: #1E4976; }
+  #modal-mylist .um2-util-btn {
+    display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; border-radius: 10px;
+    border: 1px solid #E2E8F0; background: #FFFFFF; color: #475569; font-size: 0.75rem; font-weight: 700;
+    cursor: pointer; white-space: nowrap; transition: all 0.14s;
+  }
+  #modal-mylist .um2-util-btn:hover { background: #F8FAFC; color: #0F172A; }
+  #modal-mylist .um2-subfilter-row { display: none; flex-wrap: wrap; align-items: center; gap: 6px; }
+  #modal-mylist .um2-subfilter-row.show { display: flex; }
+  #modal-mylist .um2-chip {
+    padding: 4px 10px; border-radius: 8px; border: 1px solid #E2E8F0; background: #FFFFFF;
+    color: #64748B; font-size: 0.73rem; font-weight: 700; cursor: pointer; transition: all 0.14s;
+  }
+  #modal-mylist .um2-chip.active { background: #EAF1F8; border-color: #1E4976; color: #1E4976; }
+
+  #modal-mylist .um2-list-area {
+    flex: 1; min-height: 0; overflow-y: auto; background: #FFFFFF; padding: 0;
+  }
+  #modal-mylist .um2-row { border-bottom: 1px solid #E2E8F0; }
+  #modal-mylist .um2-row-head {
+    padding: 13px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    cursor: pointer; user-select: none; transition: background 0.12s;
+  }
+  #modal-mylist .um2-row-head:hover { background: #F8FAFC; }
+  #modal-mylist .um2-row-title { font-size: 0.96rem; font-weight: 700; color: #0F172A; line-height: 1.35; word-break: break-word; }
+  #modal-mylist .um2-row-title.known { color: #94A3B8; }
+  #modal-mylist .um2-row-meta { font-size: 0.74rem; color: #94A3B8; margin-top: 2px; }
+  #modal-mylist .um2-row-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+  /* 確定4色パレット（既存フラッシュカード完全連動 + G2黄緑 + P1淡桜ピンク） */
+  #modal-mylist .um2-pill {
+    display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px;
+    font-size: 0.72rem; font-weight: 700; white-space: nowrap;
+  }
+  #modal-mylist .um2-st-review { background: #FFFDF2; border: 1.25px solid #E7DDA8; color: #7C6A2A; }
+  #modal-mylist .um2-st-known  { background: #EDF7F9; border: 1.25px solid #8ECDD9; color: #0F6B7D; }
+  #modal-mylist .um2-st-ask    { background: #F2FAF2; border: 1.25px solid #B9DFBD; color: #3A7342; }
+  #modal-mylist .um2-st-wrong  { background: #FFF7F9; border: 1.25px solid #F2CED9; color: #A54B6A; }
+
+  #modal-mylist .um2-row-detail {
+    padding: 14px 20px 16px; background: #F8FAFC; border-top: 1px solid #E2E8F0;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  #modal-mylist .um2-reading { font-size: 0.78rem; color: #64748B; font-weight: 600; }
+  #modal-mylist .um2-meaning { font-size: 0.9rem; color: #0F172A; font-weight: 700; line-height: 1.45; }
+  #modal-mylist .um2-example {
+    background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 10px 12px;
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+  }
+  #modal-mylist .um2-example-ja { font-size: 0.86rem; color: #0F172A; line-height: 1.65; }
+  #modal-mylist .um2-example-nat { font-size: 0.76rem; color: #64748B; margin-top: 4px; line-height: 1.45; white-space: pre-line; }
+  #modal-mylist .um2-ask-box {
+    background: #F2FAF2; border: 1.25px solid #B9DFBD; color: #3A7342; border-radius: 12px;
+    padding: 9px 12px; font-size: 0.78rem; font-weight: 600;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  }
+  #modal-mylist .um2-actions {
+    padding-top: 10px; border-top: 1px solid #E2E8F0;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  #modal-mylist .um2-act-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  #modal-mylist .um2-act-btn {
+    display: inline-flex; align-items: center; gap: 4px; padding: 5px 11px; border-radius: 999px;
+    font-size: 0.74rem; font-weight: 700; cursor: pointer; transition: all 0.14s;
+    background: #FFFFFF; border: 1.25px solid #E2E8F0; color: #64748B;
+  }
+  #modal-mylist .um2-act-btn:hover { background: #F1F5F9; color: #0F172A; }
+  #modal-mylist .um2-act-btn.on-review { background: #FFFDF2; border-color: #E7DDA8; color: #7C6A2A; }
+  #modal-mylist .um2-act-btn.on-known  { background: #EDF7F9; border-color: #8ECDD9; color: #0F6B7D; }
+  #modal-mylist .um2-act-btn.on-ask    { background: #F2FAF2; border-color: #B9DFBD; color: #3A7342; }
+  #modal-mylist .um2-folder-select-wrap {
+    display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px;
+    background: #FFFFFF; border: 1px solid #E2E8F0; color: #64748B;
+  }
+  #modal-mylist .um2-folder-select {
+    border: none; background: transparent; outline: none; font-size: 0.74rem; font-weight: 700; color: #334155; cursor: pointer; max-width: 145px;
+  }
+
+  /* Card Study Mode */
+  #modal-mylist .um2-card-area {
+    flex: 1; min-height: 0; overflow-y: auto; background: #F8FAFC;
+    padding: 20px; display: none; flex-direction: column; align-items: center; justify-content: center;
+  }
+  #modal-mylist .um2-card-area.show { display: flex; }
+  #modal-mylist .um2-deck-wrap { width: 100%; max-width: 520px; display: flex; flex-direction: column; gap: 14px; }
+  #modal-mylist .um2-flip-card {
+    background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 18px; padding: 24px;
+    min-height: 240px; display: flex; flex-direction: column; justify-content: space-between;
+    cursor: pointer; user-select: none; box-shadow: 0 4px 16px rgba(15,23,42,0.05); transition: box-shadow 0.15s;
+  }
+  #modal-mylist .um2-flip-card:hover { box-shadow: 0 8px 24px rgba(15,23,42,0.08); }
+  #modal-mylist .um2-judge-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  #modal-mylist .um2-judge-btn {
+    height: 44px; border-radius: 999px; font-size: 0.8rem; font-weight: 800; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px; transition: transform 0.1s, background 0.14s;
+  }
+  #modal-mylist .um2-judge-btn:active { transform: scale(0.97); }
+
+  #modal-mylist .um2-footer {
+    padding: 11px 20px; background: #F8FAFC; border-top: 1px solid #E2E8F0;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; flex-shrink: 0;
+  }
+  #modal-mylist .um2-navy-btn {
+    display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 10px;
+    border: none; background: #1E4976; color: #FFFFFF; font-size: 0.78rem; font-weight: 700; cursor: pointer; text-decoration: none;
+  }
+  #modal-mylist .um2-navy-btn:hover { background: #163A5F; }
+  #modal-mylist .um2-ghost-link {
+    display: inline-flex; align-items: center; gap: 5px; padding: 7px 12px; border-radius: 10px;
+    border: 1px solid #CBD5E1; background: #FFFFFF; color: #334155; font-size: 0.76rem; font-weight: 700; text-decoration: none;
+  }
+  #modal-mylist .um2-ghost-link:hover { background: #F1F5F9; }
+
+  @media (max-width: 760px) {
+    #modal-mylist .um2-box { width: 98%; height: 92vh; border-radius: 14px; }
+    #modal-mylist .um2-shell { position: relative; }
+    #modal-mylist .um2-sidebar {
+      display: none; position: absolute; inset: 0 auto 0 0; z-index: 25; width: 250px;
+      box-shadow: 12px 0 32px rgba(15, 23, 42, 0.18);
+    }
+    #modal-mylist .um2-sidebar.mobile-open { display: flex; }
+    #modal-mylist .um2-mobile-bar { display: flex; }
+    #modal-mylist .um2-header { padding: 12px 14px 10px; }
+    #modal-mylist .um2-utility { padding: 8px 14px; }
+    #modal-mylist .um2-row-head { padding: 12px 14px; }
+    #modal-mylist .um2-row-detail { padding: 12px 14px; }
+    #modal-mylist .um2-footer { padding: 10px 14px; }
+  }
+</style>
+
 <div class="app-modal-overlay" id="modal-mylist" onclick="closeModalOnBg(event, 'mylist')">
-  <div class="app-modal-box" style="max-width:880px; width:95%; max-height:92vh; display:flex; flex-direction:column; overflow:hidden; border-radius:20px; box-shadow:0 25px 60px rgba(0,0,0,0.25);">
-    <div class="app-modal-header" style="display:flex; justify-content:space-between; align-items:center; flex-shrink:0; background:linear-gradient(135deg, #1E557E 0%, #103956 100%); color:white; padding:14px 20px;">
-      <div style="display:flex; align-items:center; gap:10px;">
-        <span style="font-size:1.4rem;">🔖</span>
-        <div>
-          <div class="app-modal-title" style="color:white; font-size:1.15rem; font-weight:800;">総合マイリスト（復習・一元管理）</div>
-          <div style="font-size:0.75rem; color:rgba(255,255,255,0.85); margin-top:2px;">フラッシュカード・JLPT・会話・例文の全アイテムを完全同期</div>
+  <div class="app-modal-box um2-box">
+    <div class="um2-shell">
+      <!-- 左サイドバー：ステータス / 教材 / フォルダ -->
+      <aside class="um2-sidebar" id="um2-sidebar">
+        <div class="um2-brand">
+          <div class="um2-brand-left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            <span>マイリスト</span>
+          </div>
+          <span class="um2-nav-cnt" id="unified-mylist-count">0</span>
+        </div>
+
+        <div class="um2-nav-group">
+          <div class="um2-nav-title"><span>ステータス</span></div>
+          <div id="um2-nav-status"></div>
+        </div>
+
+        <div class="um2-nav-group">
+          <div class="um2-nav-title"><span>教材</span></div>
+          <div id="um2-nav-category"></div>
+        </div>
+
+        <div class="um2-nav-group">
+          <div class="um2-nav-title">
+            <span>フォルダ</span>
+            <button type="button" class="um2-icon-btn" onclick="createUnifiedMylistFolder()" title="新規フォルダを作成">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+          </div>
+          <div id="um2-nav-folders"></div>
+        </div>
+      </aside>
+
+      <!-- 右メインワークスペース -->
+      <div class="um2-main">
+        <!-- スマホ用メニューバー -->
+        <div class="um2-mobile-bar">
+          <button type="button" class="um2-util-btn" onclick="toggleUm2MobileSidebar()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            <span>絞り込み・フォルダ</span>
+          </button>
+          <span id="um2-mobile-crumb" style="font-size:0.78rem; font-weight:700; color:#64748B;">すべて</span>
+          <button type="button" class="um2-icon-btn" onclick="closeModal('mylist')" aria-label="閉じる">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+
+        <!-- メインヘッダー -->
+        <div class="um2-header">
+          <div class="um2-heading-wrap">
+            <div class="um2-heading-row">
+              <h2 class="um2-heading" id="um2-view-heading">すべて</h2>
+              <span class="um2-cnt-pill" id="um2-view-count">0件</span>
+            </div>
+            <div class="um2-sub" id="um2-view-sub">項目をタップすると意味・例文が開きます</div>
+          </div>
+          <div class="um2-header-right">
+            <div class="um2-seg">
+              <button type="button" class="um2-seg-btn active" id="um2-mode-list" onclick="setUm2Mode('list')">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                <span>一覧</span>
+              </button>
+              <button type="button" class="um2-seg-btn" id="um2-mode-card" onclick="setUm2Mode('card')">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg>
+                <span>カード学習</span>
+              </button>
+            </div>
+            <button type="button" class="um2-icon-btn" onclick="closeModal('mylist')" aria-label="閉じる">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- 検索・補助行 -->
+        <div class="um2-utility" id="um2-utility">
+          <div class="um2-utility-row">
+            <div class="um2-search-wrap">
+              <span class="um2-search-ico">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              </span>
+              <input type="text" id="unified-mylist-search" class="um2-search" placeholder="検索（単語・文法・メモ・フォルダ）" oninput="filterUnifiedMylist()">
+            </div>
+            <button type="button" class="um2-util-btn" id="um2-toggle-all-btn" onclick="toggleUm2ExpandAll()">
+              <span id="um2-toggle-all-label">意味をすべて開く</span>
+            </button>
+            <button type="button" class="um2-navy-btn" id="um2-copy-ask-btn" style="display:none; padding:6px 12px;" onclick="copyUm2AskList()">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>質問リストをコピー</span>
+            </button>
+          </div>
+          <!-- JLPT 選択時のみ展開する分野・級フィルター -->
+          <div class="um2-subfilter-row" id="um2-jlpt-subbar"></div>
+        </div>
+
+        <!-- リスト本文エリア（折りたたみフラッシュカード形式） -->
+        <div class="um2-list-area" id="unified-mylist-items-container">
+          <div style="text-align:center; padding:44px; color:#94A3B8; font-size:0.85rem;">読み込み中...</div>
+        </div>
+
+        <!-- カード学習モードエリア -->
+        <div class="um2-card-area" id="um2-card-area"></div>
+
+        <!-- フッター -->
+        <div class="um2-footer">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <a href="index.html" class="um2-ghost-link">フラッシュカードを開く</a>
+            <a href="mypage.html" class="um2-ghost-link">マイページ</a>
+          </div>
+          <button type="button" class="um2-navy-btn" id="um2-footer-primary" onclick="setUm2Mode(um2State.mode === 'card' ? 'list' : 'card')">
+            カードで復習
+          </button>
         </div>
       </div>
-      <button class="app-modal-close" onclick="closeModal('mylist')" style="color:white; font-size:1.4rem;">✕</button>
     </div>
-
-    <!-- 検索バー ＆ カテゴリタブ -->
-    <div style="background:#F8FBFE; padding:12px 18px; border-bottom:1px solid #E2ECF2; display:flex; flex-direction:column; gap:10px; flex-shrink:0;">
-      <div style="display:flex; gap:10px; align-items:center;">
-        <div style="position:relative; flex:1;">
-          <input type="text" id="unified-mylist-search" placeholder="単語・読み・意味で絞り込み..." oninput="filterUnifiedMylist()" style="width:100%; padding:9px 14px 9px 36px; border:1.5px solid #CBD5E1; border-radius:12px; font-size:0.9rem; outline:none; box-sizing:border-box;">
-          <span style="position:absolute; left:12px; top:50%; transform:translateY(-50%); color:#94A3B8; font-size:1rem;">🔍</span>
-        </div>
-        <div style="font-size:0.85rem; font-weight:700; color:#475569; white-space:nowrap; background:white; padding:8px 14px; border-radius:12px; border:1px solid #CBD5E1;">
-          全 <span id="unified-mylist-count" style="color:#1486AD; font-size:1rem; font-weight:800;">0</span> 件
-        </div>
-      </div>
-
-      <div class="modal-tab-bar" style="margin:0; overflow-x:auto; gap:6px;">
-        <button class="modal-tab-btn active" id="um-tab-all" onclick="switchUnifiedMylistTab('all', this)">🌟 すべて (<span id="tab-cnt-all">0</span>)</button>
-        <button class="modal-tab-btn" id="um-tab-flashcard" onclick="switchUnifiedMylistTab('flashcard', this)">🎴 フラッシュカード (<span id="tab-cnt-flashcard">0</span>)</button>
-        <button class="modal-tab-btn" id="um-tab-jlpt" onclick="switchUnifiedMylistTab('jlpt', this)">🎯 JLPT単語 (<span id="tab-cnt-jlpt">0</span>)</button>
-        <button class="modal-tab-btn" id="um-tab-phrase" onclick="switchUnifiedMylistTab('phrase', this)">💬 会話・例文 (<span id="tab-cnt-phrase">0</span>)</button>
-      </div>
-    </div>
-
-    <!-- リスト本文エリア -->
-    <div class="app-modal-body" id="unified-mylist-items-container" style="flex:1; overflow-y:auto; padding:16px 20px; display:flex; flex-direction:column; gap:12px; background:#F4F8FC;">
-      <div style="text-align:center; padding:40px; color:#64748B;">読み込み中...</div>
-    </div>
-
-    <!-- フッターアクション -->
-    <div style="background:white; border-top:1px solid #E2ECF2; padding:12px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; flex-shrink:0;">
-      <a href="index.html" class="top-user-chip" style="background:#EFF6FF; border:1px solid #BFDBFE; color:#1D4ED8; font-weight:700; text-decoration:none; padding:8px 16px; border-radius:10px;">
-        🎴 フラッシュカードで特訓する →
-      </a>
-      <a href="mypage.html" class="top-user-chip" style="background:#1486AD; color:white; border:none; font-weight:700; text-decoration:none; padding:8px 16px; border-radius:10px;">
-        📊 総合マイページを開く →
-      </a>
-    </div>
+    <!-- 後方互換カウンタ（非表示保持） -->
+    <span id="tab-cnt-all" style="display:none;">0</span>
+    <span id="tab-cnt-flashcard" style="display:none;">0</span>
+    <span id="tab-cnt-jlpt" style="display:none;">0</span>
+    <span id="tab-cnt-phrase" style="display:none;">0</span>
   </div>
 </div>
 
@@ -8228,23 +8516,23 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
-<script src="database/class_vocab_data.js?v=20261210_1323"></script>
-<script src="database/jlpt_vocab_all.js?v=20261210_1323" async fetchpriority="low"></script>
-<script src="database/modern_slang_data.js?v=20261210_1323"></script>
-<script src="database/dictionary_data.js?v=20261210_1323" async fetchpriority="low"></script>
-<script src="js/smart_dictionary.js?v=20261210_1323"></script>
-<script src="js/data.js?v=20261210_1323"></script>
-<script src="auth.js?v=20261210_1323"></script>
-<script src="user_progress.js?v=20261210_1323"></script>
-<script src="js/lesson_hub.js?v=20261210_1323"></script>
+<script src="database/class_vocab_data.js?v=20261210_1334"></script>
+<script src="database/jlpt_vocab_all.js?v=20261210_1334" async fetchpriority="low"></script>
+<script src="database/modern_slang_data.js?v=20261210_1334"></script>
+<script src="database/dictionary_data.js?v=20261210_1334" async fetchpriority="low"></script>
+<script src="js/smart_dictionary.js?v=20261210_1334"></script>
+<script src="js/data.js?v=20261210_1334"></script>
+<script src="auth.js?v=20261210_1334"></script>
+<script src="user_progress.js?v=20261210_1334"></script>
+<script src="js/lesson_hub.js?v=20261210_1334"></script>
 
-<script src="database/kanji_practice_sheets_data.js?v=20261210_1323"></script>
-<script src="database/kanji_writing_quiz_data.js?v=20261210_1323"></script>
-<script src="database/kanji_daily_quiz_dataset.js?v=20261210_1323" defer onload="if(window._onKanjiDailyDataReady) window._onKanjiDailyDataReady();"></script>
-<script src="database/jlpt_kanji_data.js?v=20261210_1323"></script>
-<script src="js/kanji_engine.js?v=20261210_1323"></script>
+<script src="database/kanji_practice_sheets_data.js?v=20261210_1334"></script>
+<script src="database/kanji_writing_quiz_data.js?v=20261210_1334"></script>
+<script src="database/kanji_daily_quiz_dataset.js?v=20261210_1334" defer onload="if(window._onKanjiDailyDataReady) window._onKanjiDailyDataReady();"></script>
+<script src="database/jlpt_kanji_data.js?v=20261210_1334"></script>
+<script src="js/kanji_engine.js?v=20261210_1334"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" async fetchpriority="low"></script>
-<script src="js/kana_print_sheet_engine.js?v=20261210_1323"></script>
+<script src="js/kana_print_sheet_engine.js?v=20261210_1334"></script>
 
 <script>
 
@@ -8636,9 +8924,15 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
 
   function saveExpressionToMylist(word, reading, meaning, level) {
     if (typeof UserProgress !== 'undefined') {
-      UserProgress.toggleSaveVocab({ word, reading, meaning, level });
-      alert(`「${word}」をマイリストに保存しました！\nマイページですぐに確認・復習できます。`);
+      const payload = { word, reading, meaning, level: level || '会話・テキスト', source: 'portal' };
+      UserProgress.addSavedVocab(payload);
       refreshProgressStats();
+      if (typeof UserProgress.openSaveCard === 'function') {
+        UserProgress.openSaveCard(payload, {
+          subtitle: `${payload.level} を保存`,
+          onSaved: () => { refreshProgressStats(); syncPortalMylistCountsLive(); }
+        });
+      }
     }
   }
 
@@ -9822,26 +10116,33 @@ Advice: Concise explanation in English why it is corrected.
   function toggleSaveWordFromDict(word, reading, meaning, level) {
     if (typeof UserProgress !== 'undefined') {
       const isSaved = UserProgress.isVocabSaved(word);
-      UserProgress.toggleSaveVocab({ word, reading, meaning, level });
+      const payload = { word, reading, meaning, level: level || '辞書', source: 'portal' };
+      UserProgress.toggleSaveVocab(payload);
       const newlySaved = !isSaved;
       const btn = document.getElementById(`dict-save-btn-${word}`);
       if (btn) {
         if (newlySaved) {
           btn.style.background = '#059669';
-          btn.innerHTML = '✅ マイリスト保存中';
-          alert(`「${word}」をマイリストに保存しました！
-マイページからいつでも復習できます。`);
+          btn.style.borderColor = '#059669';
+          btn.style.color = '#FFFFFF';
+          btn.textContent = '✓ 保存済み';
         } else {
-          btn.style.background = '#10B981';
-          btn.innerHTML = '🔖 マイリストに追加';
-          alert(`「${word}」をマイリストから解除しました。`);
+          btn.style.background = '#FFFFFF';
+          btn.style.borderColor = '#CBD5E1';
+          btn.style.color = '#1E4976';
+          btn.textContent = '保存';
         }
       }
       refreshProgressStats();
+      if (newlySaved && typeof UserProgress.openSaveCard === 'function') {
+        UserProgress.openSaveCard(payload, {
+          subtitle: `${payload.level} を保存`,
+          onSaved: () => { refreshProgressStats(); syncPortalMylistCountsLive(); }
+        });
+      }
     }
   }
 
-  
   function quickSaveWordToMylist(word) {
     const cleanWord = sanitizeSelectedChatWord(word);
     if (!cleanWord) return;
@@ -11712,9 +12013,15 @@ Advice: Explanation in ${targetLangName} why it is corrected.
   }
   function saveKanjiToMylist(word, reading) {
     if (typeof UserProgress !== 'undefined') {
-      UserProgress.toggleSaveVocab({ word, reading, meaning: '漢字ドリル復習', level: '漢字' });
-      alert('「' + word + '」をマイリストに保存しました！');
+      const payload = { word, reading, meaning: '漢字ドリル復習', level: '漢字・書き取り', source: 'writing', subType: 'writing' };
+      UserProgress.addSavedVocab(payload);
       refreshProgressStats();
+      if (typeof UserProgress.openSaveCard === 'function') {
+        UserProgress.openSaveCard(payload, {
+          subtitle: '漢字・書き取りを保存',
+          onSaved: () => { refreshProgressStats(); syncPortalMylistCountsLive(); }
+        });
+      }
     }
   }
 
@@ -20342,9 +20649,97 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     playAppAudio(w.exampleJp);
   }
 
-  // ================= 🌟 総合マイリスト一元管理システム =================
+  // ================= 🌟 総合マイリスト一元管理システム v2 =================
   let currentUnifiedMylistTab = 'all';
   let cachedUnifiedMylist = [];
+  const um2State = {
+    navType: 'status', // 'status' | 'category' | 'folder'
+    navValue: 'all',   // 'all' | 'review' | 'known' | 'ask' | 'wrong' | 'flashcard' | 'jlpt' | 'conversation' | 'writing' | folderId
+    jlptSub: 'all',    // 'all' | 'vocab' | 'grammar' | 'test' | 'reading_listening'
+    jlptLevel: 'all',  // 'all' | 'N1' | 'N2' | 'N3' | 'N4' | 'N5'
+    mode: 'list',      // 'list' | 'card'
+    openKeys: new Set(),
+    allOpen: false,
+    editingMemoKey: null,
+    cardIdx: 0,
+    cardFlipped: false
+  };
+
+  function um2Ico(name, size) {
+    const s = size || 14;
+    const a = `width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"`;
+    const p = {
+      layers: '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
+      rotate: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
+      check: '<polyline points="20 6 9 17 4 12"/>',
+      checkCircle: '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>',
+      help: '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
+      xCircle: '<circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>',
+      cards: '<rect x="3" y="5" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/>',
+      book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+      message: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+      pen: '<path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>',
+      folder: '<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>',
+      volume: '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>',
+      chevronDown: '<polyline points="6 9 12 15 18 9"/>',
+      chevronLeft: '<polyline points="15 18 9 12 15 6"/>',
+      chevronRight: '<polyline points="9 18 15 12 9 6"/>',
+      trash: '<polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+      flip: '<polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>',
+      list: '<line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>'
+    };
+    return `<svg ${a}>${p[name] || ''}</svg>`;
+  }
+
+  function cleanNativeLineBreaks(str) {
+    return escapeHtml(String(str || '').replace(/<br\s*\/?>/gi, '\n'));
+  }
+
+  function um2ItemKey(item) {
+    return String(item.word || item.id || '').trim();
+  }
+
+  function toggleUm2MobileSidebar() {
+    const sb = document.getElementById('um2-sidebar');
+    if (sb) sb.classList.toggle('mobile-open');
+  }
+
+  function selectUm2Nav(type, value) {
+    um2State.navType = type;
+    um2State.navValue = value;
+    um2State.cardIdx = 0;
+    um2State.cardFlipped = false;
+    const sb = document.getElementById('um2-sidebar');
+    if (sb) sb.classList.remove('mobile-open');
+    filterUnifiedMylist();
+  }
+
+  function setUm2Mode(mode) {
+    um2State.mode = mode;
+    um2State.cardIdx = 0;
+    um2State.cardFlipped = false;
+    filterUnifiedMylist();
+  }
+
+  function setUm2JlptFilter(sub, lvl) {
+    if (typeof sub === 'string') um2State.jlptSub = sub;
+    if (typeof lvl === 'string') um2State.jlptLevel = lvl;
+    um2State.cardIdx = 0;
+    um2State.cardFlipped = false;
+    filterUnifiedMylist();
+  }
+
+  function createUnifiedMylistFolder() {
+    if (!window.UserProgress || typeof window.UserProgress.createMylistFolder !== 'function') return;
+    const name = prompt('新しいフォルダ名を入力してください（例：今月のテスト対策、旅行で使う言葉）');
+    if (!name || !name.trim()) return;
+    const created = window.UserProgress.createMylistFolder(name.trim());
+    if (created) {
+      cachedUnifiedMylist = window.UserProgress.getUnifiedMylist();
+      selectUm2Nav('folder', created.id);
+      if (typeof showToast === 'function') showToast(`フォルダ「${created.name}」を作成しました`);
+    }
+  }
 
   function renderUnifiedMylistModal() {
     if (!window.UserProgress) return;
@@ -20376,15 +20771,11 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       cachedUnifiedMylist = window.UserProgress.getUnifiedMylist();
     }
     const list = cachedUnifiedMylist || [];
-    const isJlptItem = (i) => i.source === 'jlpt' || (i.level && String(i.level).startsWith('N'));
     const isWritingItem = (i) => i.source === 'writing';
-    const isFcItem = (i) => !isWritingItem(i) && (i.source === 'flashcard' || i.isFlashcard);
-    const isPhraseOrOther = (i) => i.source === 'portal' || i.source === 'phrase' || i.source === 'textbook' || isWritingItem(i) || (!isFcItem(i) && !isJlptItem(i));
-
     const countAll = list.length;
-    const countFc = list.filter(isFcItem).length;
-    const countJlpt = list.filter(isJlptItem).length;
-    const countPhrase = list.filter(isPhraseOrOther).length;
+    const countFc = list.filter(i => !isWritingItem(i) && i.category === 'flashcard').length;
+    const countJlpt = list.filter(i => i.category === 'jlpt').length;
+    const countPhrase = list.filter(i => i.category === 'conversation' || isWritingItem(i) || i.category === 'writing').length;
 
     const elAll = document.getElementById('tab-cnt-all');
     const elFc = document.getElementById('tab-cnt-flashcard');
@@ -20403,126 +20794,477 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     if (heroSavedCount) heroSavedCount.textContent = countAll;
   }
 
-  function switchUnifiedMylistTab(tabKey, btnEl) {
+  function switchUnifiedMylistTab(tabKey) {
     currentUnifiedMylistTab = tabKey;
-    document.querySelectorAll('#modal-mylist .modal-tab-btn').forEach(b => b.classList.remove('active'));
-    if (btnEl) btnEl.classList.add('active');
-    filterUnifiedMylist();
+    if (tabKey === 'all') selectUm2Nav('status', 'all');
+    else if (tabKey === 'flashcard') selectUm2Nav('category', 'flashcard');
+    else if (tabKey === 'jlpt') selectUm2Nav('category', 'jlpt');
+    else if (tabKey === 'phrase') selectUm2Nav('category', 'conversation');
   }
 
-  function filterUnifiedMylist() {
-    const query = (document.getElementById('unified-mylist-search')?.value || '').trim().toLowerCase();
-    const container = document.getElementById('unified-mylist-items-container');
-    if (!container) return;
+  function renderUm2Sidebar() {
+    const list = cachedUnifiedMylist || [];
+    const folders = (window.UserProgress && typeof window.UserProgress.getMylistFolders === 'function')
+      ? window.UserProgress.getMylistFolders()
+      : [{ id: 'folder_class_words', name: '授業で習った言葉' }];
 
-    let items = cachedUnifiedMylist || [];
+    const navItem = (type, val, icon, label, cnt) => {
+      const act = um2State.navType === type && um2State.navValue === val;
+      return `<button type="button" class="um2-nav-btn ${act ? 'active' : ''}" onclick="selectUm2Nav('${type}', '${escapeJs(val)}')">
+        <span class="um2-nav-btn-left">${um2Ico(icon, 14)}<span class="um2-nav-btn-label">${escapeHtml(label)}</span></span>
+        <span class="um2-nav-cnt">${cnt}</span>
+      </button>`;
+    };
 
-    // タブフィルター（カウント関数と100%同一基準）
-    const isJlptItem = (i) => i.source === 'jlpt' || (i.level && String(i.level).startsWith('N'));
-    const isWritingItem = (i) => i.source === 'writing';
-    const isFcItem = (i) => !isWritingItem(i) && (i.source === 'flashcard' || i.isFlashcard);
-    if (currentUnifiedMylistTab === 'flashcard') {
-      items = items.filter(isFcItem);
-    } else if (currentUnifiedMylistTab === 'jlpt') {
-      items = items.filter(isJlptItem);
-    } else if (currentUnifiedMylistTab === 'phrase') {
-      items = items.filter(i => i.source === 'portal' || i.source === 'phrase' || i.source === 'textbook' || isWritingItem(i) || (!isFcItem(i) && !isJlptItem(i)));
+    const stEl = document.getElementById('um2-nav-status');
+    if (stEl) {
+      // 確定順：すべて → あとで復習 → 覚えた → 先生に聞く → 不正解
+      stEl.innerHTML = [
+        navItem('status', 'all', 'layers', 'すべて', list.length),
+        navItem('status', 'review', 'rotate', 'あとで復習', list.filter(i => i.status !== 'known').length),
+        navItem('status', 'known', 'checkCircle', '覚えた', list.filter(i => i.status === 'known').length),
+        navItem('status', 'ask', 'help', '先生に聞く', list.filter(i => i.askTeacher).length),
+        navItem('status', 'wrong', 'xCircle', '不正解', list.filter(i => i.isWrong).length)
+      ].join('');
     }
 
-    // 検索語フィルター
+    const catEl = document.getElementById('um2-nav-category');
+    if (catEl) {
+      catEl.innerHTML = [
+        navItem('category', 'flashcard', 'cards', 'フラッシュカード', list.filter(i => i.category === 'flashcard').length),
+        navItem('category', 'jlpt', 'book', 'JLPT', list.filter(i => i.category === 'jlpt').length),
+        navItem('category', 'conversation', 'message', '会話・敬語', list.filter(i => i.category === 'conversation').length),
+        navItem('category', 'writing', 'pen', '漢字・書き取り', list.filter(i => i.category === 'writing').length)
+      ].join('');
+    }
+
+    const fEl = document.getElementById('um2-nav-folders');
+    if (fEl) {
+      fEl.innerHTML = folders.map(f =>
+        navItem('folder', f.id, 'folder', f.name, list.filter(i => i.folderId === f.id).length)
+      ).join('');
+    }
+  }
+
+  function getUm2FilteredItems() {
+    const query = (document.getElementById('unified-mylist-search')?.value || '').trim().toLowerCase();
+    let items = cachedUnifiedMylist || [];
+
+    if (um2State.navType === 'status') {
+      if (um2State.navValue === 'review') items = items.filter(i => i.status !== 'known');
+      else if (um2State.navValue === 'known') items = items.filter(i => i.status === 'known');
+      else if (um2State.navValue === 'ask') items = items.filter(i => i.askTeacher);
+      else if (um2State.navValue === 'wrong') items = items.filter(i => i.isWrong);
+    } else if (um2State.navType === 'category') {
+      items = items.filter(i => i.category === um2State.navValue);
+      if (um2State.navValue === 'jlpt') {
+        if (um2State.jlptSub !== 'all') items = items.filter(i => i.jlptSub === um2State.jlptSub);
+        if (um2State.jlptLevel !== 'all') items = items.filter(i => i.jlptLevel === um2State.jlptLevel);
+      }
+    } else if (um2State.navType === 'folder') {
+      items = items.filter(i => i.folderId === um2State.navValue);
+    }
+
     if (query) {
-      items = items.filter(i => 
+      items = items.filter(i =>
         (i.word && i.word.toLowerCase().includes(query)) ||
         (i.reading && i.reading.toLowerCase().includes(query)) ||
         (i.meaning && i.meaning.toLowerCase().includes(query)) ||
-        (i.exampleJa && i.exampleJa.toLowerCase().includes(query))
+        (i.exampleJa && i.exampleJa.toLowerCase().includes(query)) ||
+        (i.askMemo && i.askMemo.toLowerCase().includes(query)) ||
+        (i.folderName && i.folderName.toLowerCase().includes(query))
       );
     }
+    return items;
+  }
+
+  function getUm2HeadingText() {
+    if (um2State.navType === 'status') {
+      const m = { all: 'すべて', review: 'あとで復習', known: '覚えた', ask: '先生に聞く', wrong: '不正解' };
+      return m[um2State.navValue] || 'すべて';
+    }
+    if (um2State.navType === 'category') {
+      const m = { flashcard: 'フラッシュカード', jlpt: 'JLPT', conversation: '会話・敬語', writing: '漢字・書き取り' };
+      return m[um2State.navValue] || '教材';
+    }
+    const folders = (window.UserProgress && typeof window.UserProgress.getMylistFolders === 'function')
+      ? window.UserProgress.getMylistFolders() : [];
+    const hit = folders.find(f => f.id === um2State.navValue);
+    return hit ? hit.name : 'フォルダ';
+  }
+
+  function filterUnifiedMylist() {
+    renderUm2Sidebar();
+    const items = getUm2FilteredItems();
+    const heading = getUm2HeadingText();
+
+    const hEl = document.getElementById('um2-view-heading');
+    const cEl = document.getElementById('um2-view-count');
+    const crumb = document.getElementById('um2-mobile-crumb');
+    const subEl = document.getElementById('um2-view-sub');
+    const copyAskBtn = document.getElementById('um2-copy-ask-btn');
+    const toggleAllBtn = document.getElementById('um2-toggle-all-btn');
+    const modeListBtn = document.getElementById('um2-mode-list');
+    const modeCardBtn = document.getElementById('um2-mode-card');
+    const utilEl = document.getElementById('um2-utility');
+    const listArea = document.getElementById('unified-mylist-items-container');
+    const cardArea = document.getElementById('um2-card-area');
+    const footerBtn = document.getElementById('um2-footer-primary');
+    const jlptBar = document.getElementById('um2-jlpt-subbar');
+
+    if (hEl) hEl.textContent = heading;
+    if (cEl) cEl.textContent = `${items.length}件`;
+    if (crumb) crumb.textContent = heading;
+    if (copyAskBtn) copyAskBtn.style.display = (um2State.navType === 'status' && um2State.navValue === 'ask') ? 'inline-flex' : 'none';
+    if (toggleAllBtn) toggleAllBtn.style.display = um2State.mode === 'list' ? 'inline-flex' : 'none';
+    if (modeListBtn) modeListBtn.classList.toggle('active', um2State.mode === 'list');
+    if (modeCardBtn) modeCardBtn.classList.toggle('active', um2State.mode === 'card');
+
+    // JLPT サブフィルター
+    if (jlptBar) {
+      if (um2State.navType === 'category' && um2State.navValue === 'jlpt') {
+        jlptBar.classList.add('show');
+        const subs = [
+          { id: 'all', label: '全分野' },
+          { id: 'vocab', label: '語彙' },
+          { id: 'grammar', label: '文法' },
+          { id: 'test', label: '模試・問題' },
+          { id: 'reading_listening', label: '読解・聴解' }
+        ];
+        const lvls = ['all', 'N1', 'N2', 'N3', 'N4', 'N5'];
+        jlptBar.innerHTML =
+          subs.map(s => `<button type="button" class="um2-chip ${um2State.jlptSub === s.id ? 'active' : ''}" onclick="setUm2JlptFilter('${s.id}', null)">${s.label}</button>`).join('') +
+          '<span style="width:1px; height:16px; background:#E2E8F0; margin:0 2px;"></span>' +
+          lvls.map(l => `<button type="button" class="um2-chip ${um2State.jlptLevel === l ? 'active' : ''}" onclick="setUm2JlptFilter(null, '${l}')">${l === 'all' ? '全級' : l}</button>`).join('');
+      } else {
+        jlptBar.classList.remove('show');
+      }
+    }
+
+    if (um2State.mode === 'card') {
+      if (utilEl) utilEl.style.display = 'none';
+      if (listArea) listArea.style.display = 'none';
+      if (cardArea) cardArea.classList.add('show');
+      if (subEl) subEl.textContent = 'カードをタップして意味を確認し、下のボタンで振り分けます';
+      if (footerBtn) footerBtn.innerHTML = `${um2Ico('list', 14)}<span>一覧に戻る</span>`;
+      renderUm2CardDeck(items);
+    } else {
+      if (utilEl) utilEl.style.display = 'flex';
+      if (listArea) listArea.style.display = 'block';
+      if (cardArea) cardArea.classList.remove('show');
+      if (subEl) subEl.textContent = '項目をタップすると意味・例文が開きます（左ドットなし・折りたたみ形式）';
+      if (footerBtn) footerBtn.innerHTML = `${um2Ico('cards', 14)}<span>この${items.length}件をカードで復習</span>`;
+      renderUm2List(items);
+    }
+  }
+
+  function renderUm2List(items) {
+    const container = document.getElementById('unified-mylist-items-container');
+    if (!container) return;
 
     if (items.length === 0) {
       container.innerHTML = `
-        <div style="text-align:center; padding:50px 20px; color:#64748B;">
-          <div style="font-size:2.4rem; margin-bottom:12px;">📂</div>
-          <div style="font-weight:700; font-size:1.05rem; color:#1E293B; margin-bottom:6px;">
-            ${query ? '該当する保存アイテムは見つかりませんでした' : '保存されたマイリストがありません'}
+        <div style="text-align:center; padding:56px 20px; color:#64748B;">
+          <div style="display:inline-flex; padding:12px; border-radius:999px; background:#F1F5F9; color:#94A3B8; margin-bottom:12px;">
+            ${um2Ico('folder', 22)}
           </div>
-          <p style="font-size:0.85rem; color:#64748B; max-width:400px; margin:0 auto 18px;">
-            フラッシュカード、総合ポータル、JLPT問題から「マイリストに保存」を押すと、ここに自動でまとまります。
+          <div style="font-weight:700; font-size:0.96rem; color:#0F172A; margin-bottom:6px;">
+            この条件に一致する項目はありません
+          </div>
+          <p style="font-size:0.8rem; color:#94A3B8; max-width:360px; margin:0 auto;">
+            フラッシュカード・JLPT・会話テキストから保存すると、ここに自動でまとまります。
           </p>
-          <a href="index.html" class="top-user-chip" style="background:#1486AD; color:white; padding:8px 20px; font-weight:700; text-decoration:none; display:inline-block; border-radius:10px;">
-            フラッシュカードを開く →
-          </a>
         </div>
       `;
       return;
     }
 
-    container.innerHTML = items.map((item, idx) => {
-      const isWriting = item.source === 'writing';
-      const isJlpt = item.source === 'jlpt' || (item.level && String(item.level).startsWith('N'));
-      const isFc = !isWriting && !isJlpt && (item.source === 'flashcard' || item.isFlashcard);
-      const badgeText = isWriting
-        ? `✍️ ライティング${item.level ? ' · ' + item.level : ''}`
-        : (isJlpt ? `🎯 JLPT ${item.level || ''}` : (isFc ? '🎴 フラッシュカード' : '💬 会話・テキスト'));
-      const badgeBg = isWriting ? '#FFF1F3' : (isJlpt ? '#FEF3C7' : (isFc ? '#EEF2F8' : '#F0FDF4'));
-      const badgeColor = isWriting ? '#E11D48' : (isJlpt ? '#B45309' : (isFc ? '#283655' : '#15803D'));
+    const folders = (window.UserProgress && typeof window.UserProgress.getMylistFolders === 'function')
+      ? window.UserProgress.getMylistFolders() : [{ id: 'folder_class_words', name: '授業で習った言葉' }];
 
+    container.innerHTML = items.map(item => {
+      const k = um2ItemKey(item);
+      const isOpen = um2State.openKeys.has(k);
+      const isKnown = item.status === 'known';
+      const isEditingMemo = um2State.editingMemoKey === k;
       const cleanSpeechWord = extractCleanTextForSpeech(item.word);
       const cleanSpeechEx = item.exampleJa ? extractCleanTextForSpeech(item.exampleJa) : '';
 
-      return `
-        <div style="background:white; border:1px solid #E2ECF2; border-radius:14px; padding:14px 18px; box-shadow:0 1px 4px rgba(0,0,0,0.03); transition:all 0.15s; display:flex; flex-direction:column; gap:8px;" onmouseover="this.style.boxShadow='0 4px 12px rgba(20,134,173,0.1)'" onmouseout="this.style.boxShadow='0 1px 4px rgba(0,0,0,0.03)'">
-          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
-            <div style="display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;">
-              <span style="font-size:1.25rem; font-weight:800; color:#1E557E;" class="jp-font">${item.word}</span>
-              ${item.reading ? `<span style="font-size:0.88rem; font-weight:700; color:#64748B;">（${escapeHtml(item.reading)}）</span>` : ''}
-              <span style="background:${badgeBg}; color:${badgeColor}; font-size:0.72rem; font-weight:800; padding:2px 8px; border-radius:6px;">${badgeText}</span>
-            </div>
-            
-            <div style="display:flex; align-items:center; gap:6px;">
-              <button onclick="playAppAudio('${escapeJs(cleanSpeechWord)}')" style="background:#EEF7FB; border:1px solid #BDE0F2; color:#1486AD; width:34px; height:34px; border-radius:50%; font-size:15px; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background 0.15s;" title="単語の発音を再生" onmouseover="this.style.background='#D5EDF8'" onmouseout="this.style.background='#EEF7FB'">
-                🔊
-              </button>
-              <button onclick="deleteUnifiedMylistItem('${escapeJs(item.word)}')" style="background:#FFF1F2; border:1px solid #FECDD3; color:#E11D48; width:34px; height:34px; border-radius:50%; font-size:14px; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background 0.15s;" title="マイリストから削除" onmouseover="this.style.background='#FFE4E6'" onmouseout="this.style.background='#FFF1F2'">
-                🗑️
-              </button>
-            </div>
-          </div>
+      const statusPill = isKnown
+        ? `<span class="um2-pill um2-st-known">${um2Ico('check', 11)}<span>覚えた</span></span>`
+        : `<span class="um2-pill um2-st-review">${um2Ico('rotate', 11)}<span>復習</span></span>`;
+      const askPill = item.askTeacher
+        ? `<span class="um2-pill um2-st-ask">${um2Ico('help', 11)}<span>質問</span></span>`
+        : '';
+      const wrongPill = item.isWrong
+        ? `<span class="um2-pill um2-st-wrong">${um2Ico('xCircle', 11)}<span>不正解</span></span>`
+        : '';
 
-          <!-- 意味 -->
-          <div style="font-size:0.92rem; color:#1E293B; font-weight:600; line-height:1.4;">
-            ${escapeHtml(item.meaning || '（意味なし）')}
-          </div>
-
-          <!-- 例文エリア -->
-          ${item.exampleJa ? `
-            <div style="background:#F8FAFC; border-left:3px solid #1486AD; border-radius:0 8px 8px 0; padding:8px 12px; margin-top:4px;">
-              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
-                <div style="font-size:0.9rem; color:#0F172A; line-height:1.6;" class="jp-font">
-                  ${item.exampleJa}
-                </div>
-                <button onclick="playAppAudio('${escapeJs(cleanSpeechEx)}')" style="background:none; border:none; color:#1486AD; font-size:14px; cursor:pointer; padding:2px; flex-shrink:0;" title="例文の音声を再生">
-                  🔊
-                </button>
+      let memoSection = '';
+      if (item.askTeacher || isEditingMemo) {
+        if (isEditingMemo) {
+          memoSection = `
+            <div style="display:flex; gap:6px; align-items:center;" onclick="event.stopPropagation()">
+              <input type="text" id="um2-memo-input" value="${escapeHtml(item.askMemo || '')}" placeholder="先生に聞きたいことを一言メモ..." style="flex:1; padding:7px 10px; border-radius:10px; border:1.25px solid #B9DFBD; background:#FFFFFF; font-size:0.8rem; outline:none;">
+              <button type="button" class="um2-navy-btn" style="padding:6px 12px;" onclick="saveUm2Memo('${escapeJs(k)}')">保存</button>
+              <button type="button" class="um2-util-btn" onclick="um2State.editingMemoKey=null; filterUnifiedMylist();">取消</button>
+            </div>`;
+        } else {
+          memoSection = `
+            <div class="um2-ask-box" onclick="event.stopPropagation()">
+              <div style="display:flex; align-items:center; gap:6px; min-width:0;">
+                ${um2Ico('help', 14)}
+                <span>${escapeHtml(item.askMemo || '質問メモ未入力（編集から追記できます）')}</span>
               </div>
-              ${item.exampleNative ? `
-                <div style="font-size:0.8rem; color:#64748B; margin-top:4px; line-height:1.4;">
-                  ${escapeHtml(item.exampleNative)}
+              <div style="display:flex; gap:6px; flex-shrink:0;">
+                <button type="button" class="um2-util-btn" style="padding:3px 9px; font-size:0.72rem;" onclick="um2State.editingMemoKey='${escapeJs(k)}'; filterUnifiedMylist();">編集</button>
+                <button type="button" class="um2-act-btn on-known" style="padding:3px 9px; font-size:0.72rem;" onclick="resolveUm2Ask('${escapeJs(k)}')">解決</button>
+              </div>
+            </div>`;
+        }
+      }
+
+      const wrongCompare = (item.isWrong && (item.wrongAnswer || item.correctAnswer)) ? `
+        <div style="display:flex; flex-wrap:wrap; gap:6px; font-size:0.76rem; font-weight:700;">
+          ${item.wrongAnswer ? `<span class="um2-pill um2-st-wrong">あなたの回答：${escapeHtml(item.wrongAnswer)}</span>` : ''}
+          ${item.correctAnswer ? `<span class="um2-pill um2-st-known">正解：${escapeHtml(item.correctAnswer)}</span>` : ''}
+        </div>` : '';
+
+      return `
+        <div class="um2-row">
+          <div class="um2-row-head" onclick="toggleUm2Row('${escapeJs(k)}')">
+            <div style="min-width:0;">
+              <div class="um2-row-title jp-font ${isKnown ? 'known' : ''}">${item.word}</div>
+              <div class="um2-row-meta">${escapeHtml(item.subTag || 'フラッシュカード')} · ${escapeHtml(item.folderName || '授業で習った言葉')}</div>
+            </div>
+            <div class="um2-row-right">
+              ${wrongPill}${askPill}${statusPill}
+              <button type="button" class="um2-icon-btn" onclick="event.stopPropagation(); playAppAudio('${escapeJs(cleanSpeechWord)}')" title="発音を再生">${um2Ico('volume', 15)}</button>
+              <span style="color:#94A3B8; display:inline-flex; transition:transform 0.14s; ${isOpen ? 'transform:rotate(180deg);' : ''}">${um2Ico('chevronDown', 15)}</span>
+            </div>
+          </div>
+          ${isOpen ? `
+            <div class="um2-row-detail" onclick="event.stopPropagation()">
+              <div>
+                ${item.reading ? `<div class="um2-reading">${escapeHtml(item.reading)}</div>` : ''}
+                <div class="um2-meaning">${escapeHtml(item.meaning || '（意味なし）')}</div>
+              </div>
+              ${wrongCompare}
+              ${item.exampleJa ? `
+                <div class="um2-example">
+                  <div style="min-width:0;">
+                    <div class="um2-example-ja jp-font">${item.exampleJa}</div>
+                    ${item.exampleNative ? `<div class="um2-example-nat">${cleanNativeLineBreaks(item.exampleNative)}</div>` : ''}
+                  </div>
+                  <button type="button" class="um2-icon-btn" onclick="playAppAudio('${escapeJs(cleanSpeechEx)}')" title="例文音声">${um2Ico('volume', 14)}</button>
+                </div>` : ''}
+              ${memoSection}
+              <div class="um2-actions">
+                <div class="um2-act-group">
+                  <!-- 確定順：あとで復習 → 覚えた → 先生に聞く -->
+                  <button type="button" class="um2-act-btn ${!isKnown ? 'on-review' : ''}" onclick="setUm2ItemStatus('${escapeJs(k)}', 'review')">${um2Ico('rotate', 12)}<span>あとで復習</span></button>
+                  <button type="button" class="um2-act-btn ${isKnown ? 'on-known' : ''}" onclick="setUm2ItemStatus('${escapeJs(k)}', 'known')">${um2Ico('check', 12)}<span>覚えた</span></button>
+                  <button type="button" class="um2-act-btn ${item.askTeacher ? 'on-ask' : ''}" onclick="toggleUm2ItemAsk('${escapeJs(k)}')">${um2Ico('help', 12)}<span>先生に聞く</span></button>
+                  <div class="um2-folder-select-wrap">
+                    ${um2Ico('folder', 12)}
+                    <select class="um2-folder-select" onchange="moveUm2ItemFolder('${escapeJs(k)}', this.value)" title="フォルダを変更">
+                      ${folders.map(f => `<option value="${escapeHtml(f.id)}" ${item.folderId === f.id ? 'selected' : ''}>${escapeHtml(f.name)}</option>`).join('')}
+                    </select>
+                  </div>
                 </div>
-              ` : ''}
+                <button type="button" class="um2-icon-btn" onclick="deleteUnifiedMylistItem('${escapeJs(item.word)}')" title="削除">${um2Ico('trash', 15)}</button>
+              </div>
             </div>
           ` : ''}
-        </div>
-      `;
+        </div>`;
     }).join('');
+  }
+
+  function renderUm2CardDeck(items) {
+    const area = document.getElementById('um2-card-area');
+    if (!area) return;
+    if (items.length === 0) {
+      area.innerHTML = `
+        <div style="text-align:center; padding:40px 20px; color:#64748B;">
+          <div style="font-weight:700; font-size:0.95rem; color:#0F172A; margin-bottom:10px;">復習するカードがありません</div>
+          <button type="button" class="um2-navy-btn" onclick="setUm2Mode('list')">一覧へ戻る</button>
+        </div>`;
+      return;
+    }
+
+    if (um2State.cardIdx >= items.length) um2State.cardIdx = 0;
+    const it = items[um2State.cardIdx];
+    const k = um2ItemKey(it);
+    const flipped = um2State.cardFlipped;
+    const cleanSpeechWord = extractCleanTextForSpeech(it.word);
+    const pct = Math.round(((um2State.cardIdx + 1) / items.length) * 100);
+
+    area.innerHTML = `
+      <div class="um2-deck-wrap">
+        <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.75rem; font-weight:700; color:#64748B;">
+          <span>${escapeHtml(it.subTag || 'フラッシュカード')} · ${escapeHtml(it.folderName || '授業で習った言葉')}</span>
+          <span style="font-variant-numeric:tabular-nums;">${um2State.cardIdx + 1} / ${items.length}</span>
+        </div>
+        <div style="width:100%; height:4px; border-radius:999px; background:#E2E8F0; overflow:hidden;">
+          <div style="height:100%; width:${pct}%; background:#1E4976; transition:width 0.2s;"></div>
+        </div>
+
+        <div class="um2-flip-card" onclick="um2State.cardFlipped=!um2State.cardFlipped; filterUnifiedMylist();">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:0.74rem; font-weight:700; color:#94A3B8;">${flipped ? '答え・解説' : 'タップしてめくる'}</span>
+            <button type="button" class="um2-icon-btn" onclick="event.stopPropagation(); playAppAudio('${escapeJs(cleanSpeechWord)}')" title="音声再生">${um2Ico('volume', 16)}</button>
+          </div>
+
+          ${!flipped ? `
+            <div style="padding:36px 0; text-align:center;">
+              <div class="jp-font" style="font-size:1.8rem; font-weight:800; color:#0F172A; line-height:1.35;">${it.word}</div>
+              <div style="display:inline-flex; align-items:center; gap:5px; margin-top:12px; font-size:0.76rem; color:#94A3B8;">
+                ${um2Ico('flip', 13)}<span>タップして意味を表示</span>
+              </div>
+            </div>
+          ` : `
+            <div style="padding:14px 0; display:flex; flex-direction:column; gap:10px;">
+              <div>
+                ${it.reading ? `<div style="font-size:0.8rem; color:#64748B;">${escapeHtml(it.reading)}</div>` : ''}
+                <div class="jp-font" style="font-size:1.15rem; font-weight:800; color:#0F172A; margin-top:2px;">${it.word}</div>
+              </div>
+              <div style="font-size:0.94rem; font-weight:700; color:#1E293B; line-height:1.45;">${escapeHtml(it.meaning || '')}</div>
+              ${it.exampleJa ? `
+                <div style="padding:10px 12px; border-radius:12px; background:#F8FAFC; border:1px solid #E2E8F0; font-size:0.82rem; line-height:1.6;">
+                  <div class="jp-font" style="color:#0F172A;">${it.exampleJa}</div>
+                  ${it.exampleNative ? `<div style="color:#64748B; margin-top:4px; white-space:pre-line;">${cleanNativeLineBreaks(it.exampleNative)}</div>` : ''}
+                </div>` : ''}
+              ${it.askTeacher && it.askMemo ? `<div class="um2-ask-box">${um2Ico('help', 13)}<span>${escapeHtml(it.askMemo)}</span></div>` : ''}
+            </div>
+          `}
+
+          <div style="display:flex; justify-content:space-between; align-items:center; padding-top:10px; border-top:1px solid #F1F5F9; font-size:0.75rem; font-weight:700; color:#64748B;">
+            <button type="button" class="um2-icon-btn" style="gap:4px; padding:4px 8px; font-size:0.75rem; font-weight:700;" onclick="event.stopPropagation(); stepUm2Card(-1)">${um2Ico('chevronLeft', 14)}<span>前へ</span></button>
+            <button type="button" class="um2-icon-btn" style="gap:4px; padding:4px 8px; font-size:0.75rem; font-weight:700;" onclick="event.stopPropagation(); stepUm2Card(1)"><span>次へ</span>${um2Ico('chevronRight', 14)}</button>
+          </div>
+        </div>
+
+        <!-- 確定順：あとで復習（黄）→ 覚えた（水色）→ 先生に聞く（G2黄緑） -->
+        <div class="um2-judge-grid">
+          <button type="button" class="um2-judge-btn um2-st-review" onclick="judgeUm2Card('${escapeJs(k)}', 'review')">${um2Ico('rotate', 14)}<span>あとで復習</span></button>
+          <button type="button" class="um2-judge-btn um2-st-known" onclick="judgeUm2Card('${escapeJs(k)}', 'known')">${um2Ico('check', 14)}<span>覚えた</span></button>
+          <button type="button" class="um2-judge-btn um2-st-ask" onclick="judgeUm2Card('${escapeJs(k)}', 'ask')">${um2Ico('help', 14)}<span>先生に聞く</span></button>
+        </div>
+      </div>`;
+  }
+
+  function toggleUm2Row(k) {
+    if (um2State.openKeys.has(k)) um2State.openKeys.delete(k);
+    else um2State.openKeys.add(k);
+    filterUnifiedMylist();
+  }
+
+  function toggleUm2ExpandAll() {
+    const items = getUm2FilteredItems();
+    um2State.allOpen = !um2State.allOpen;
+    if (um2State.allOpen) items.forEach(i => um2State.openKeys.add(um2ItemKey(i)));
+    else um2State.openKeys.clear();
+    const lbl = document.getElementById('um2-toggle-all-label');
+    if (lbl) lbl.textContent = um2State.allOpen ? 'すべて閉じる' : '意味をすべて開く';
+    filterUnifiedMylist();
+  }
+
+  function setUm2ItemStatus(k, status) {
+    if (!window.UserProgress) return;
+    window.UserProgress.updateMylistItemMeta(k, { status });
+    cachedUnifiedMylist = window.UserProgress.getUnifiedMylist();
+    updateUnifiedMylistTabCounts(true);
+    filterUnifiedMylist();
+    if (typeof showToast === 'function') showToast(status === 'known' ? `「${k}」を覚えたに変更しました` : `「${k}」をあとで復習に変更しました`);
+  }
+
+  function toggleUm2ItemAsk(k) {
+    if (!window.UserProgress) return;
+    const target = (cachedUnifiedMylist || []).find(i => um2ItemKey(i) === k);
+    const nextAsk = !(target && target.askTeacher);
+    window.UserProgress.updateMylistItemMeta(k, { askTeacher: nextAsk });
+    um2State.editingMemoKey = nextAsk ? k : null;
+    um2State.openKeys.add(k);
+    cachedUnifiedMylist = window.UserProgress.getUnifiedMylist();
+    updateUnifiedMylistTabCounts(true);
+    filterUnifiedMylist();
+    if (typeof showToast === 'function') showToast(nextAsk ? `「${k}」を先生に聞くに追加しました` : `「${k}」を先生に聞くから外しました`);
+  }
+
+  function saveUm2Memo(k) {
+    if (!window.UserProgress) return;
+    const inp = document.getElementById('um2-memo-input');
+    const val = inp ? inp.value.trim() : '';
+    window.UserProgress.updateMylistItemMeta(k, { askTeacher: true, askMemo: val });
+    um2State.editingMemoKey = null;
+    cachedUnifiedMylist = window.UserProgress.getUnifiedMylist();
+    filterUnifiedMylist();
+    if (typeof showToast === 'function') showToast('質問メモを保存しました');
+  }
+
+  function resolveUm2Ask(k) {
+    if (!window.UserProgress) return;
+    window.UserProgress.updateMylistItemMeta(k, { askTeacher: false });
+    cachedUnifiedMylist = window.UserProgress.getUnifiedMylist();
+    updateUnifiedMylistTabCounts(true);
+    filterUnifiedMylist();
+    if (typeof showToast === 'function') showToast(`「${k}」の質問を解決済みにしました`);
+  }
+
+  function moveUm2ItemFolder(k, folderId) {
+    if (!window.UserProgress) return;
+    window.UserProgress.updateMylistItemMeta(k, { folderId });
+    cachedUnifiedMylist = window.UserProgress.getUnifiedMylist();
+    filterUnifiedMylist();
+    if (typeof showToast === 'function') showToast('フォルダを移動しました');
+  }
+
+  function stepUm2Card(delta) {
+    const items = getUm2FilteredItems();
+    if (!items.length) return;
+    um2State.cardIdx = (um2State.cardIdx + delta + items.length) % items.length;
+    um2State.cardFlipped = false;
+    filterUnifiedMylist();
+  }
+
+  function judgeUm2Card(k, mode) {
+    if (!window.UserProgress) return;
+    if (mode === 'review') window.UserProgress.updateMylistItemMeta(k, { status: 'review' });
+    else if (mode === 'known') window.UserProgress.updateMylistItemMeta(k, { status: 'known' });
+    else if (mode === 'ask') window.UserProgress.updateMylistItemMeta(k, { askTeacher: true });
+
+    cachedUnifiedMylist = window.UserProgress.getUnifiedMylist();
+    updateUnifiedMylistTabCounts(true);
+    const nextItems = getUm2FilteredItems();
+    if (nextItems.length > 0) {
+      um2State.cardIdx = (um2State.cardIdx + 1) % nextItems.length;
+    }
+    um2State.cardFlipped = false;
+    filterUnifiedMylist();
+  }
+
+  function copyUm2AskList() {
+    const askItems = (cachedUnifiedMylist || []).filter(i => i.askTeacher);
+    if (!askItems.length) {
+      if (typeof showToast === 'function') showToast('先生に聞く項目はまだありません');
+      return;
+    }
+    const text = askItems.map((it, idx) =>
+      `${idx + 1}. [${it.subTag || 'マイリスト'}] ${it.word}\n   質問: ${it.askMemo || '使い方を確認したい'}`
+    ).join('\n\n');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).catch(() => {});
+    }
+    if (typeof showToast === 'function') showToast(`${askItems.length}件の質問リストをコピーしました`);
   }
 
   function deleteUnifiedMylistItem(word) {
     if (!confirm(`「${word}」をマイリストから削除しますか？`)) return;
     if (window.UserProgress) {
       window.UserProgress.removeSavedVocab(word);
+      um2State.openKeys.delete(word);
       cachedUnifiedMylist = window.UserProgress.getUnifiedMylist();
-      updateUnifiedMylistTabCounts();
+      updateUnifiedMylistTabCounts(true);
       filterUnifiedMylist();
       if (typeof showToast === 'function') showToast(`「${word}」をマイリストから削除しました`);
     }

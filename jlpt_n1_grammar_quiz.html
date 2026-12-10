@@ -1901,7 +1901,8 @@
     if (!window.UserProgress || !q || !q.grammar) return;
     const word = q.grammar.trim();
     if (isSaved) {
-      window.UserProgress.addSavedVocab({
+      const __wasWrong = Boolean(document.querySelector('.choice-btn.wrong'));
+      const __gqPayload = {
         id: 'jlpt_saved_' + encodeURIComponent(word),
         word: word,
         reading: q.reading || '',
@@ -1909,8 +1910,11 @@
         exampleJa: q.sentence_jp_ruby || q.sentence_jp || '',
         exampleNative: q.sentence_en || '',
         level: 'N1文法',
-        source: 'jlpt'
-      });
+        source: 'jlpt', subType: __wasWrong ? 'test' : 'grammar', isWrong: __wasWrong };
+      window.UserProgress.addSavedVocab(__gqPayload);
+      if (typeof window.UserProgress.openSaveCard === 'function') {
+        window.UserProgress.openSaveCard(__gqPayload, { subtitle: 'JLPT N1 文法問題を保存' });
+      }
     } else {
       window.UserProgress.removeSavedVocab(word);
     }

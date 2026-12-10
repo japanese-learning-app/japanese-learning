@@ -1203,7 +1203,8 @@
   function toggleModalDictMylist() {
     if (!currentModalEntry || !window.UserProgress) return;
     const entry = currentModalEntry;
-    window.UserProgress.toggleSaveVocab({
+    const wasSaved = window.UserProgress.isVocabSaved(entry.w);
+    const payload = {
       id: 'jlpt_saved_' + encodeURIComponent(entry.w),
       word: entry.w,
       reading: entry.r || '',
@@ -1211,9 +1212,16 @@
       meaning_zh_TW: entry.zh ? entry.zh.join(', ') : '',
       meaning_fr: entry.fr ? entry.fr.join(', ') : '',
       level: entry.l || '辞書',
-      source: 'dict'
-    });
+      source: 'portal'
+    };
+    window.UserProgress.toggleSaveVocab(payload);
     updateModalDictMylistBtn();
+    if (!wasSaved && typeof window.UserProgress.openSaveCard === 'function') {
+      window.UserProgress.openSaveCard(payload, {
+        subtitle: `${payload.level} を保存`,
+        onSaved: () => updateModalDictMylistBtn()
+      });
+    }
   }
 
   function closeModal(event) {

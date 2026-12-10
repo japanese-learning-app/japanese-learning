@@ -6809,7 +6809,7 @@
   // --- Data Loading & Persistence ---
   function initData() {
     // Master data version check to ensure newly added cards & furigana updates are immediately visible
-    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261210_1323';
+    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261210_1334';
     const savedVersion = localStorage.getItem('haku_vocab_version');
 
     // 🛡️ Active Auto-Heal: Purge/clean any cards in localStorage where meaning was polluted with "vs" distinction
@@ -10283,6 +10283,9 @@
     const studentPrefix = currentStudent ? currentStudent.id : 'guest';
     if (
       e.key === `haku_mylist_${studentPrefix}` ||
+      e.key === `haku_mylist_folders_${studentPrefix}` ||
+      e.key === `haku_mylist_card_map_${studentPrefix}` ||
+      e.key === `haku_mylist_meta_${studentPrefix}` ||
       e.key === `jlpt_progress_${studentPrefix}` ||
       e.key === `haku_custom_cards_${studentPrefix}` ||
       e.key === 'haku_unified_mylist' ||
@@ -10305,6 +10308,47 @@
       saveMylistForCurrentStudent();
       showToast(currentLang === 'ja' ? `「${card.word}」をマイリストから解除しました` : `Removed "${card.word}" from My List`);
       if (onComplete) onComplete(false);
+      return;
+    }
+
+    // 共通ネイビー帯・コンパクト保存カード（あとで復習 / 覚えた / 先生に聞く + フォルダ選択）を優先使用
+    if (window.UserProgress && typeof window.UserProgress.openSaveCard === 'function') {
+      const mObj = card.meaning || {};
+      const exObj = card.example || {};
+      const meaningText = typeof mObj === 'string'
+        ? mObj
+        : (mObj[currentLang] || mObj.en || mObj.ja || Object.values(mObj).find(Boolean) || '');
+      const exJa = typeof exObj === 'string' ? exObj : (exObj.ja || '');
+      const exNat = typeof exObj === 'string' ? '' : (exObj[currentLang] || exObj.en || '');
+      window.UserProgress.openSaveCard({
+        id: card.id,
+        word: card.word,
+        reading: card.reading || '',
+        meaning: meaningText,
+        exampleJa: exJa,
+        exampleNative: exNat,
+        level: card.level || card.category || 'フラッシュカード',
+        source: 'flashcard'
+      }, {
+        subtitle: 'フラッシュカードを保存',
+        onSaved: (savedPayload) => {
+          mylistSet.add(card.id);
+          if (savedPayload && savedPayload.folderId) {
+            mylistCardFolderMap[card.id] = savedPayload.folderId;
+          }
+          if (savedPayload && savedPayload.status === 'known') knownSet.add(card.id);
+          else knownSet.delete(card.id);
+          if (window.UserProgress && typeof window.UserProgress.getMylistFolders === 'function') {
+            const latestFolders = window.UserProgress.getMylistFolders();
+            latestFolders.forEach(lf => {
+              if (!mylistFolders.find(f => f && f.id === lf.id)) mylistFolders.push(lf);
+            });
+          }
+          saveMylistForCurrentStudent();
+          refreshUnifiedMylistUI();
+          if (onComplete) onComplete(true);
+        }
+      });
       return;
     }
 
@@ -14488,6 +14532,9 @@
       mylistCardFolderMap[card.id] = LEARNED_FOLDER_ID;
       knownSet.add(card.id);
       saveMylistForCurrentStudent();
+      if (window.UserProgress && typeof window.UserProgress.updateMylistItemMeta === 'function') {
+        window.UserProgress.updateMylistItemMeta(card.word || card.id, { status: 'known' });
+      }
 
       showToast(currentLang === 'ja' ? `「${card.word}」を『覚えた！』に保存しました ✨` : `Saved "${card.word}" to Learned! ✨`);
 
@@ -14517,6 +14564,9 @@
       mylistCardFolderMap[card.id] = REVIEW_FOLDER_ID;
       knownSet.delete(card.id); // まだ覚えていないので既習フラグを外す
       saveMylistForCurrentStudent();
+      if (window.UserProgress && typeof window.UserProgress.updateMylistItemMeta === 'function') {
+        window.UserProgress.updateMylistItemMeta(card.word || card.id, { status: 'review' });
+      }
 
       showToast(currentLang === 'ja' ? `「${card.word}」を『もう一度！』に保存しました 🔁` : `Saved "${card.word}" to Review again! 🔁`);
 

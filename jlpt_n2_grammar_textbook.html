@@ -1217,7 +1217,7 @@
         if (window.UserProgress && g && g.name) {
           const qListForSave = grammarQuestionsMap.get(gid) || [];
           const firstQ = qListForSave[0] || null;
-          window.UserProgress.addSavedVocab({
+          const __tbPayload = {
             id: 'jlpt_saved_' + encodeURIComponent(g.name),
             word: g.name,
             reading: g.reading || '',
@@ -1225,8 +1225,11 @@
             exampleJa: (firstQ && (firstQ.sentence_jp_ruby || firstQ.sentence_jp)) || '',
             exampleNative: (firstQ && firstQ.sentence_en) || '',
             level: 'N2文法',
-            source: 'jlpt'
-          });
+            source: 'jlpt', subType: 'grammar' };
+          window.UserProgress.addSavedVocab(__tbPayload);
+          if (typeof window.UserProgress.openSaveCard === 'function') {
+            window.UserProgress.openSaveCard(__tbPayload, { subtitle: 'JLPT N2 文法を保存' });
+          }
         }
       }
       localStorage.setItem('jlpt_n2_bookmarks', JSON.stringify([...userBookmarks]));

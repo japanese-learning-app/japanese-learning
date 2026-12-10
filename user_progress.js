@@ -613,6 +613,50 @@
         }
       }
 
+      // 3a. フォルダ一覧 ＆ マイリスト詳細メタ（ステータス・先生に聞く・質問メモ・不正解）の同期
+      if (Array.isArray(cloudData.mylistFolders) && cloudData.mylistFolders.length > 0) {
+        try {
+          const foldersKey = `haku_mylist_folders_${studentId}`;
+          let localFolders = JSON.parse(localStorage.getItem(foldersKey) || '[]');
+          if (!Array.isArray(localFolders)) localFolders = [];
+          const seen = new Set(localFolders.map(f => f && f.id).filter(Boolean));
+          let fChanged = false;
+          cloudData.mylistFolders.forEach(cf => {
+            if (cf && cf.id && cf.name && !seen.has(cf.id)) {
+              localFolders.push({ id: cf.id, name: cf.name });
+              seen.add(cf.id);
+              fChanged = true;
+            }
+          });
+          if (fChanged) {
+            localStorage.setItem(foldersKey, JSON.stringify(localFolders));
+            modified = true;
+          }
+        } catch (e) {}
+      }
+
+      if (cloudData.mylistMeta && typeof cloudData.mylistMeta === 'object') {
+        try {
+          const metaKey = `haku_mylist_meta_${studentId}`;
+          let localMeta = JSON.parse(localStorage.getItem(metaKey) || '{}');
+          if (!localMeta || typeof localMeta !== 'object' || Array.isArray(localMeta)) localMeta = {};
+          let metaChanged = false;
+          Object.keys(cloudData.mylistMeta).forEach(k => {
+            const cm = cloudData.mylistMeta[k];
+            const lm = localMeta[k];
+            if (!cm || typeof cm !== 'object') return;
+            if (!lm || (cm.updatedAt && (!lm.updatedAt || cm.updatedAt > lm.updatedAt))) {
+              localMeta[k] = { ...(lm || {}), ...cm };
+              metaChanged = true;
+            }
+          });
+          if (metaChanged) {
+            localStorage.setItem(metaKey, JSON.stringify(localMeta));
+            modified = true;
+          }
+        } catch (e) {}
+      }
+
       // 3b. wordNames レジストリの同期（IDのみ残ったカードも確実に単語名から復元）
       if (cloudData.wordNames && typeof cloudData.wordNames === 'object') {
         try {
@@ -780,6 +824,14 @@
       let folderMap = {};
       try { folderMap = JSON.parse(localStorage.getItem(`haku_mylist_card_map_${studentId}`) || '{}'); } catch (e) { folderMap = {}; }
 
+      let mylistFolders = [];
+      try { mylistFolders = JSON.parse(localStorage.getItem(`haku_mylist_folders_${studentId}`) || '[]'); } catch (e) { mylistFolders = []; }
+      if (!Array.isArray(mylistFolders)) mylistFolders = [];
+
+      let mylistMeta = {};
+      try { mylistMeta = JSON.parse(localStorage.getItem(`haku_mylist_meta_${studentId}`) || '{}'); } catch (e) { mylistMeta = {}; }
+      if (!mylistMeta || typeof mylistMeta !== 'object' || Array.isArray(mylistMeta)) mylistMeta = {};
+
       let targetProg = this.data;
       if (studentId !== activeId) {
         try {
@@ -817,6 +869,10 @@
                 folderMap = { ...cd.cardFolderMap, ...folderMap };
                 localStorage.setItem(`haku_mylist_card_map_${studentId}`, JSON.stringify(folderMap));
               }
+              if (cd.mylistMeta && typeof cd.mylistMeta === 'object') {
+                mylistMeta = { ...cd.mylistMeta, ...mylistMeta };
+                localStorage.setItem(`haku_mylist_meta_${studentId}`, JSON.stringify(mylistMeta));
+              }
             }
           } catch (e) {}
 
@@ -825,6 +881,8 @@
             mylist: fcMylist,
             customCards: customCards,
             cardFolderMap: folderMap,
+            mylistFolders: mylistFolders,
+            mylistMeta: mylistMeta,
             removedIds: Array.from(removedSet),
             completedLessons: this.data.completedLessons || [],
             updatedAt: firebase.firestore.FieldValue.serverTimestamp()
@@ -861,6 +919,10 @@
                 folderMap = { ...existingDoc.cardFolderMap, ...folderMap };
                 localStorage.setItem(`haku_mylist_card_map_${studentId}`, JSON.stringify(folderMap));
               }
+              if (existingDoc.mylistMeta && typeof existingDoc.mylistMeta === 'object') {
+                mylistMeta = { ...existingDoc.mylistMeta, ...mylistMeta };
+                localStorage.setItem(`haku_mylist_meta_${studentId}`, JSON.stringify(mylistMeta));
+              }
             }
           }
         } catch (e) {}
@@ -870,6 +932,8 @@
           mylist: fcMylist,
           customCards: customCards,
           cardFolderMap: folderMap,
+          mylistFolders: mylistFolders,
+          mylistMeta: mylistMeta,
           removedIds: Array.from(removedSet),
           completedLessons: this.data.completedLessons || []
         };
@@ -1417,7 +1481,189 @@
           finalList[i] = window.SmartDictionary.repairMylistItem(finalList[i]);
         }
       }
+
+      // 4. ステータス（あとで復習 / 覚えた）・先生に聞く・質問メモ・不正解・フォルダ・細分類を付与
+      let folderMap = {};
+      try { folderMap = JSON.parse(localStorage.getItem(`haku_mylist_card_map_${studentId}`) || '{}') || {}; } catch (e) {}
+      const folders = this.getMylistFolders(studentId);
+      const folderNameById = new Map(folders.map(f => [f.id, f.name]));
+      const metaMap = this.getMylistMetaMap(studentId);
+
+      for (let i = 0; i < finalList.length; i++) {
+        const it = finalList[i];
+        const wKey = normalizeWordKey(it.word);
+        const meta = metaMap[wKey] || metaMap[it.id] || {};
+        const rawFolderId = folderMap[it.id] || folderMap[it.cardId] || meta.folderId || CLASS_FOLDER_ID;
+        const isSystemKnownFolder = rawFolderId === 'folder_learned';
+        const isSystemReviewFolder = rawFolderId === 'folder_review';
+        const resolvedFolderId = (isSystemKnownFolder || isSystemReviewFolder)
+          ? (meta.folderId && meta.folderId !== 'folder_learned' && meta.folderId !== 'folder_review' ? meta.folderId : CLASS_FOLDER_ID)
+          : (folderNameById.has(rawFolderId) ? rawFolderId : CLASS_FOLDER_ID);
+        const resolvedFolderName = folderNameById.get(resolvedFolderId) || CLASS_FOLDER_NAME;
+
+        const status = (meta.status === 'known' || meta.status === 'review')
+          ? meta.status
+          : (isSystemKnownFolder ? 'known' : 'review');
+
+        const lvlStr = String(it.level || '');
+        const srcStr = String(it.source || '');
+        const lvlMatch = lvlStr.match(/N[1-5]/i);
+        const jlptLevel = lvlMatch ? lvlMatch[0].toUpperCase() : '';
+        const isWriting = srcStr === 'writing' || meta.subType === 'writing' || /漢字|書き取り|ライティング|かな/.test(lvlStr);
+        const isJlpt = !isWriting && (srcStr === 'jlpt' || Boolean(jlptLevel) || /JLPT/i.test(lvlStr));
+        const isKeigo = !isWriting && !isJlpt && (meta.subType === 'keigo' || srcStr === 'keigo' || /敬語|ビジネス/.test(lvlStr));
+        const isConv = !isWriting && !isJlpt && (isKeigo || srcStr === 'portal' || srcStr === 'phrase' || srcStr === 'textbook' || srcStr === 'conversation' || meta.subType === 'phrase');
+        const category = isWriting ? 'writing' : (isJlpt ? 'jlpt' : (isConv ? 'conversation' : 'flashcard'));
+
+        let jlptSub = meta.subType || '';
+        if (isJlpt && !['vocab', 'grammar', 'test', 'reading_listening'].includes(jlptSub)) {
+          if (/文法/.test(lvlStr)) jlptSub = 'grammar';
+          else if (/模試|テスト|問題|クイズ|quiz|mock/i.test(lvlStr) || meta.isWrong) jlptSub = 'test';
+          else if (/読解|聴解|リスニング|reading|listening/i.test(lvlStr)) jlptSub = 'reading_listening';
+          else jlptSub = 'vocab';
+        }
+
+        let subTag = 'フラッシュカード';
+        if (category === 'writing') {
+          subTag = jlptLevel ? `漢字・書き取り · ${jlptLevel}` : '漢字・書き取り';
+        } else if (category === 'jlpt') {
+          const subNames = { vocab: '語彙', grammar: '文法', test: '模試・問題', reading_listening: '読解・聴解' };
+          subTag = `JLPT ${jlptLevel ? jlptLevel + ' · ' : ''}${subNames[jlptSub] || '語彙'}`;
+        } else if (category === 'conversation') {
+          subTag = isKeigo ? 'ビジネス敬語' : '会話・テキスト';
+        }
+
+        it.folderId = resolvedFolderId;
+        it.folderName = resolvedFolderName;
+        it.status = status;
+        it.askTeacher = Boolean(meta.askTeacher);
+        it.askMemo = meta.askMemo || '';
+        it.isWrong = Boolean(meta.isWrong);
+        it.wrongAnswer = meta.wrongAnswer || '';
+        it.correctAnswer = meta.correctAnswer || '';
+        it.category = category;
+        it.jlptLevel = jlptLevel;
+        it.jlptSub = jlptSub;
+        it.subTag = subTag;
+      }
       return finalList;
+    }
+
+    // ==========================================
+    // 📁 マイリスト詳細メタ（ステータス・先生に聞く・質問メモ・不正解）・フォルダ管理
+    // ==========================================
+    getMylistMetaMap(explicitStudentId) {
+      const studentId = explicitStudentId || this.getCurrentStudentId();
+      try {
+        const raw = JSON.parse(localStorage.getItem(`haku_mylist_meta_${studentId}`) || '{}');
+        return (raw && typeof raw === 'object' && !Array.isArray(raw)) ? raw : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    saveMylistMetaMap(metaMap, explicitStudentId) {
+      const studentId = explicitStudentId || this.getCurrentStudentId();
+      try {
+        localStorage.setItem(`haku_mylist_meta_${studentId}`, JSON.stringify(metaMap || {}));
+      } catch (e) {}
+    }
+
+    getMylistFolders(explicitStudentId) {
+      const studentId = explicitStudentId || this.getCurrentStudentId();
+      const foldersKey = `haku_mylist_folders_${studentId}`;
+      let folders = [];
+      try {
+        const parsed = JSON.parse(localStorage.getItem(foldersKey) || '[]');
+        if (Array.isArray(parsed)) folders = parsed;
+      } catch (e) {}
+      // システム用のステータス擬似フォルダ（覚えた！ / もう一度！）はステータス側で管理するためカスタムフォルダ一覧から分離
+      const clean = [];
+      const seen = new Set();
+      folders.forEach(f => {
+        if (!f || !f.id || !f.name) return;
+        if (f.id === 'folder_learned' || f.id === 'folder_review') return;
+        if (seen.has(f.id)) return;
+        seen.add(f.id);
+        clean.push({ id: f.id, name: String(f.name) });
+      });
+      if (!seen.has(CLASS_FOLDER_ID)) {
+        clean.unshift({ id: CLASS_FOLDER_ID, name: CLASS_FOLDER_NAME });
+      }
+      return clean;
+    }
+
+    createMylistFolder(folderName, explicitStudentId) {
+      const name = String(folderName || '').trim();
+      if (!name) return null;
+      const studentId = explicitStudentId || this.getCurrentStudentId();
+      const foldersKey = `haku_mylist_folders_${studentId}`;
+      let folders = [];
+      try {
+        const parsed = JSON.parse(localStorage.getItem(foldersKey) || '[]');
+        if (Array.isArray(parsed)) folders = parsed;
+      } catch (e) {}
+      const existing = folders.find(f => f && f.name === name);
+      if (existing) return existing;
+      if (!folders.find(f => f && f.id === CLASS_FOLDER_ID)) {
+        folders.unshift({ id: CLASS_FOLDER_ID, name: CLASS_FOLDER_NAME });
+      }
+      const created = { id: `folder_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`, name };
+      folders.push(created);
+      try { localStorage.setItem(foldersKey, JSON.stringify(folders)); } catch (e) {}
+      this.broadcastMylistChange(studentId, true);
+      return created;
+    }
+
+    updateMylistItemMeta(wordOrId, patch, explicitStudentId) {
+      const studentId = explicitStudentId || this.getCurrentStudentId();
+      const rawKey = normalizeWordKey(wordOrId);
+      if (!rawKey && !wordOrId) return false;
+      const metaMap = this.getMylistMetaMap(studentId);
+      const list = this.getUnifiedMylist();
+      const matched = list.find(it =>
+        normalizeWordKey(it.word) === rawKey ||
+        it.id === wordOrId ||
+        it.cardId === wordOrId
+      );
+      const metaKey = matched ? normalizeWordKey(matched.word) : rawKey;
+      const cur = metaMap[metaKey] || {};
+      const next = { ...cur, updatedAt: new Date().toISOString() };
+
+      if (patch && typeof patch === 'object') {
+        if (patch.status === 'review' || patch.status === 'known') next.status = patch.status;
+        if (typeof patch.askTeacher === 'boolean') next.askTeacher = patch.askTeacher;
+        if (typeof patch.askMemo === 'string') next.askMemo = patch.askMemo.trim();
+        if (typeof patch.isWrong === 'boolean') next.isWrong = patch.isWrong;
+        if (typeof patch.wrongAnswer === 'string') next.wrongAnswer = patch.wrongAnswer;
+        if (typeof patch.correctAnswer === 'string') next.correctAnswer = patch.correctAnswer;
+        if (typeof patch.subType === 'string' && patch.subType) next.subType = patch.subType;
+        if (typeof patch.folderId === 'string' && patch.folderId) {
+          next.folderId = patch.folderId;
+          try {
+            const mapKey = `haku_mylist_card_map_${studentId}`;
+            const fMap = JSON.parse(localStorage.getItem(mapKey) || '{}') || {};
+            const targetId = (matched && (matched.id || matched.cardId)) || wordOrId;
+            if (targetId) {
+              fMap[targetId] = patch.folderId;
+              localStorage.setItem(mapKey, JSON.stringify(fMap));
+            }
+          } catch (e) {}
+        }
+      }
+
+      metaMap[metaKey] = next;
+      this.saveMylistMetaMap(metaMap, studentId);
+      this.broadcastMylistChange(studentId, true);
+      return true;
+    }
+
+    openSaveCard(vocabItem, options) {
+      if (typeof window !== 'undefined' && window.MylistSaveUI && typeof window.MylistSaveUI.open === 'function') {
+        return window.MylistSaveUI.open(vocabItem, options);
+      }
+      if (vocabItem) this.addSavedVocab(vocabItem);
+      return false;
     }
 
     // テキスト内選択保存（例: Stage1-Lesson1 の「デザイナー」選択保存）時にページ内単語プールやDBから読み・意味・例文を自動補完
@@ -1577,9 +1823,31 @@
 
         const mapKey = `haku_mylist_card_map_${studentId}`;
         const folderMap = JSON.parse(localStorage.getItem(mapKey) || '{}');
-        if (!folderMap[newItem.id]) {
+        if (enriched.folderId) {
+          folderMap[newItem.id] = enriched.folderId;
+          localStorage.setItem(mapKey, JSON.stringify(folderMap));
+        } else if (!folderMap[newItem.id]) {
           folderMap[newItem.id] = CLASS_FOLDER_ID;
           localStorage.setItem(mapKey, JSON.stringify(folderMap));
+        }
+
+        // ステータス・質問・不正解などの詳細メタが渡されていれば同時保存
+        if (enriched.status || typeof enriched.askTeacher === 'boolean' || typeof enriched.askMemo === 'string' || typeof enriched.isWrong === 'boolean' || enriched.subType || enriched.folderId) {
+          const metaMap = this.getMylistMetaMap(studentId);
+          const curMeta = metaMap[wordKey] || {};
+          metaMap[wordKey] = {
+            ...curMeta,
+            ...(enriched.status === 'review' || enriched.status === 'known' ? { status: enriched.status } : {}),
+            ...(typeof enriched.askTeacher === 'boolean' ? { askTeacher: enriched.askTeacher } : {}),
+            ...(typeof enriched.askMemo === 'string' ? { askMemo: enriched.askMemo.trim() } : {}),
+            ...(typeof enriched.isWrong === 'boolean' ? { isWrong: enriched.isWrong } : {}),
+            ...(typeof enriched.wrongAnswer === 'string' ? { wrongAnswer: enriched.wrongAnswer } : {}),
+            ...(typeof enriched.correctAnswer === 'string' ? { correctAnswer: enriched.correctAnswer } : {}),
+            ...(enriched.subType ? { subType: enriched.subType } : {}),
+            ...(enriched.folderId ? { folderId: enriched.folderId } : {}),
+            updatedAt: new Date().toISOString()
+          };
+          this.saveMylistMetaMap(metaMap, studentId);
         }
 
         const isSeedOrClassWord = Boolean(
@@ -1779,4 +2047,322 @@
   }
 
   window.UserProgress = new ProgressManager();
+
+  // =========================================================================
+  // 🔖 全画面共通：ネイビー帯・コンパクト保存カード（絵文字なし・線アイコン・3色連動）
+  //    振り分け順：「あとで復習」（黄）→「覚えた」（水色）→「先生に聞く」（G2黄緑）
+  //    ※「先生に聞く」選択時のみ質問メモ欄が自動展開
+  // =========================================================================
+  (function initMylistSaveUI() {
+    if (typeof document === 'undefined' || typeof window === 'undefined') return;
+
+    function escHtml(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function lineIco(name, size) {
+      const sz = size || 14;
+      const a = `width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"`;
+      const p = {
+        rotate: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
+        check: '<polyline points="20 6 9 17 4 12"/>',
+        help: '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
+        folder: '<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>',
+        plus: '<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
+        x: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>'
+      };
+      return `<svg ${a}>${p[name] || ''}</svg>`;
+    }
+
+    function ensureStyles() {
+      if (document.getElementById('haku-save-card-styles')) return;
+      const st = document.createElement('style');
+      st.id = 'haku-save-card-styles';
+      st.textContent = `
+        #haku-save-card-overlay {
+          position: fixed; inset: 0; z-index: 99990;
+          background: rgba(15, 23, 42, 0.42);
+          display: none; align-items: center; justify-content: center;
+          padding: 16px; box-sizing: border-box;
+          font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+        }
+        #haku-save-card-overlay.open { display: flex; }
+        .hsc-box {
+          width: 100%; max-width: 430px; background: #FFFFFF;
+          border: 1px solid #E2E8F0; border-radius: 18px;
+          overflow: hidden; box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+          animation: hscFadeIn 0.16s ease-out;
+        }
+        @keyframes hscFadeIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+        .hsc-header {
+          background: #1E4976; color: #FFFFFF; padding: 16px 20px;
+          display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+        }
+        .hsc-sub { font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.78); }
+        .hsc-word { font-size: 18px; font-weight: 800; margin-top: 2px; line-height: 1.3; word-break: break-word; }
+        .hsc-mean { font-size: 12px; color: rgba(255,255,255,0.85); margin-top: 3px; line-height: 1.4; }
+        .hsc-close {
+          background: transparent; border: none; color: rgba(255,255,255,0.8);
+          padding: 4px; border-radius: 8px; cursor: pointer; display: inline-flex;
+        }
+        .hsc-close:hover { color: #FFFFFF; background: rgba(255,255,255,0.12); }
+        .hsc-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 15px; }
+        .hsc-lbl { font-size: 12px; font-weight: 700; color: #64748B; margin-bottom: 6px; display: flex; align-items: center; gap: 5px; }
+        .hsc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .hsc-st-btn {
+          display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+          padding: 10px 6px; border-radius: 12px; font-size: 12px; font-weight: 700;
+          cursor: pointer; transition: all 0.14s ease;
+          background: #FFFFFF; border: 1.25px solid #E2E8F0; color: #64748B;
+        }
+        .hsc-st-btn:hover { background: #F8FAFC; }
+        .hsc-st-btn.active-review { background: #FFFDF2; border-color: #E7DDA8; color: #7C6A2A; }
+        .hsc-st-btn.active-known  { background: #EDF7F9; border-color: #8ECDD9; color: #0F6B7D; }
+        .hsc-st-btn.active-ask    { background: #F2FAF2; border-color: #B9DFBD; color: #3A7342; }
+        .hsc-memo-wrap { display: none; animation: hscFadeIn 0.15s ease-out; }
+        .hsc-memo-wrap.show { display: block; }
+        .hsc-input {
+          width: 100%; box-sizing: border-box; padding: 9px 12px; border-radius: 12px;
+          border: 1.25px solid #E2E8F0; background: #F8FAFC; color: #0F172A;
+          font-size: 12.5px; outline: none; transition: border-color 0.14s;
+        }
+        .hsc-input:focus { border-color: #1E4976; background: #FFFFFF; }
+        .hsc-folder-row { display: flex; align-items: center; gap: 8px; }
+        .hsc-select-wrap {
+          flex: 1; display: flex; align-items: center; gap: 8px;
+          padding: 8px 12px; border-radius: 12px; background: #F8FAFC;
+          border: 1.25px solid #E2E8F0; color: #64748B;
+        }
+        .hsc-select {
+          flex: 1; background: transparent; border: none; outline: none;
+          font-size: 12.5px; font-weight: 700; color: #0F172A; cursor: pointer;
+        }
+        .hsc-plus-btn {
+          width: 38px; height: 38px; border-radius: 12px; background: #FFFFFF;
+          border: 1.25px solid #E2E8F0; color: #475569; cursor: pointer;
+          display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+        }
+        .hsc-plus-btn:hover { background: #F8FAFC; border-color: #1E4976; color: #1E4976; }
+        .hsc-new-folder-row { display: none; gap: 6px; margin-top: 8px; }
+        .hsc-new-folder-row.show { display: flex; }
+        .hsc-footer {
+          display: flex; justify-content: flex-end; gap: 8px;
+          padding-top: 12px; border-top: 1px solid #F1F5F9;
+        }
+        .hsc-btn-cancel {
+          padding: 9px 14px; border-radius: 12px; border: none; background: transparent;
+          color: #64748B; font-size: 12.5px; font-weight: 700; cursor: pointer;
+        }
+        .hsc-btn-cancel:hover { background: #F8FAFC; color: #0F172A; }
+        .hsc-btn-save {
+          padding: 9px 20px; border-radius: 12px; border: none; background: #1E4976;
+          color: #FFFFFF; font-size: 12.5px; font-weight: 700; cursor: pointer;
+        }
+        .hsc-btn-save:hover { background: #163A5F; }
+        #haku-save-card-toast {
+          position: fixed; bottom: 20px; right: 20px; z-index: 99999;
+          background: #0F172A; color: #FFFFFF; padding: 10px 16px;
+          border-radius: 12px; font-size: 12.5px; font-weight: 700;
+          box-shadow: 0 12px 30px rgba(15, 23, 42, 0.25); display: none;
+        }
+      `;
+      document.head.appendChild(st);
+    }
+
+    let currentItem = null;
+    let currentOpts = null;
+    let selectedMode = 'review'; // 'review' | 'known' | 'ask'
+
+    function showSaveToast(msg) {
+      let t = document.getElementById('haku-save-card-toast');
+      if (!t) {
+        t = document.createElement('div');
+        t.id = 'haku-save-card-toast';
+        document.body.appendChild(t);
+      }
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(window._hscToastTimer);
+      window._hscToastTimer = setTimeout(() => { t.style.display = 'none'; }, 2400);
+    }
+
+    function ensureOverlay() {
+      ensureStyles();
+      let ov = document.getElementById('haku-save-card-overlay');
+      if (ov) return ov;
+      ov = document.createElement('div');
+      ov.id = 'haku-save-card-overlay';
+      ov.innerHTML = `
+        <div class="hsc-box" role="dialog" aria-modal="true" aria-label="マイリストに保存">
+          <div class="hsc-header">
+            <div style="min-width:0;">
+              <div class="hsc-sub" id="hsc-subtitle">マイリストに保存</div>
+              <div class="hsc-word" id="hsc-word"></div>
+              <div class="hsc-mean" id="hsc-meaning"></div>
+            </div>
+            <button type="button" class="hsc-close" id="hsc-close-btn" aria-label="閉じる">${lineIco('x', 16)}</button>
+          </div>
+          <div class="hsc-body">
+            <div>
+              <div class="hsc-lbl">振り分け</div>
+              <div class="hsc-grid">
+                <button type="button" class="hsc-st-btn" id="hsc-btn-review" data-mode="review">${lineIco('rotate', 15)}<span>あとで復習</span></button>
+                <button type="button" class="hsc-st-btn" id="hsc-btn-known" data-mode="known">${lineIco('check', 15)}<span>覚えた</span></button>
+                <button type="button" class="hsc-st-btn" id="hsc-btn-ask" data-mode="ask">${lineIco('help', 15)}<span>先生に聞く</span></button>
+              </div>
+            </div>
+            <div class="hsc-memo-wrap" id="hsc-memo-wrap">
+              <div class="hsc-lbl">${lineIco('help', 13)}<span>先生への質問メモ（任意）</span></div>
+              <input type="text" class="hsc-input" id="hsc-memo-input" placeholder="例：似た表現との違いや自然な使い方を聞きたい" />
+            </div>
+            <div>
+              <div class="hsc-lbl">保存先フォルダ</div>
+              <div class="hsc-folder-row">
+                <div class="hsc-select-wrap">
+                  ${lineIco('folder', 14)}
+                  <select class="hsc-select" id="hsc-folder-select"></select>
+                </div>
+                <button type="button" class="hsc-plus-btn" id="hsc-new-folder-toggle" title="新しいフォルダを作成">${lineIco('plus', 15)}</button>
+              </div>
+              <div class="hsc-new-folder-row" id="hsc-new-folder-row">
+                <input type="text" class="hsc-input" id="hsc-new-folder-input" placeholder="新しいフォルダ名を入力..." />
+                <button type="button" class="hsc-btn-save" id="hsc-new-folder-create" style="padding:8px 12px; white-space:nowrap;">作成</button>
+              </div>
+            </div>
+            <div class="hsc-footer">
+              <button type="button" class="hsc-btn-cancel" id="hsc-cancel-btn">閉じる</button>
+              <button type="button" class="hsc-btn-save" id="hsc-submit-btn">保存する</button>
+            </div>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(ov);
+
+      ov.addEventListener('click', (e) => { if (e.target === ov) close(); });
+      ov.querySelector('#hsc-close-btn').addEventListener('click', close);
+      ov.querySelector('#hsc-cancel-btn').addEventListener('click', close);
+      ['review', 'known', 'ask'].forEach(m => {
+        ov.querySelector(`#hsc-btn-${m}`).addEventListener('click', () => setMode(m));
+      });
+      ov.querySelector('#hsc-new-folder-toggle').addEventListener('click', () => {
+        const row = ov.querySelector('#hsc-new-folder-row');
+        row.classList.toggle('show');
+        if (row.classList.contains('show')) ov.querySelector('#hsc-new-folder-input').focus();
+      });
+      ov.querySelector('#hsc-new-folder-create').addEventListener('click', () => {
+        const inp = ov.querySelector('#hsc-new-folder-input');
+        const created = window.UserProgress.createMylistFolder(inp.value);
+        if (created) {
+          inp.value = '';
+          ov.querySelector('#hsc-new-folder-row').classList.remove('show');
+          populateFolders(created.id);
+          showSaveToast(`フォルダ「${created.name}」を作成しました`);
+        }
+      });
+      ov.querySelector('#hsc-submit-btn').addEventListener('click', commit);
+      return ov;
+    }
+
+    function setMode(mode) {
+      selectedMode = mode;
+      const ov = document.getElementById('haku-save-card-overlay');
+      if (!ov) return;
+      ['review', 'known', 'ask'].forEach(m => {
+        const btn = ov.querySelector(`#hsc-btn-${m}`);
+        btn.classList.remove('active-review', 'active-known', 'active-ask');
+        if (m === mode) btn.classList.add(`active-${m}`);
+      });
+      const memoWrap = ov.querySelector('#hsc-memo-wrap');
+      memoWrap.classList.toggle('show', mode === 'ask');
+      if (mode === 'ask') {
+        setTimeout(() => {
+          const mi = ov.querySelector('#hsc-memo-input');
+          if (mi) mi.focus();
+        }, 40);
+      }
+    }
+
+    function populateFolders(selectedId) {
+      const sel = document.getElementById('hsc-folder-select');
+      if (!sel || !window.UserProgress) return;
+      const folders = window.UserProgress.getMylistFolders();
+      sel.innerHTML = folders.map(f =>
+        `<option value="${escHtml(f.id)}" ${f.id === selectedId ? 'selected' : ''}>${escHtml(f.name)}</option>`
+      ).join('');
+    }
+
+    function close() {
+      const ov = document.getElementById('haku-save-card-overlay');
+      if (ov) ov.classList.remove('open');
+    }
+
+    function commit() {
+      if (!currentItem || !window.UserProgress) return;
+      const sel = document.getElementById('hsc-folder-select');
+      const memoEl = document.getElementById('hsc-memo-input');
+      const folderId = sel ? sel.value : CLASS_FOLDER_ID;
+      const memoText = memoEl ? memoEl.value.trim() : '';
+
+      const payload = {
+        ...currentItem,
+        folderId,
+        status: selectedMode === 'known' ? 'known' : 'review',
+        askTeacher: selectedMode === 'ask',
+        askMemo: selectedMode === 'ask' ? memoText : (currentItem.askMemo || '')
+      };
+      window.UserProgress.addSavedVocab(payload);
+      window.UserProgress.updateMylistItemMeta(payload.word || payload.id, {
+        status: payload.status,
+        askTeacher: payload.askTeacher,
+        askMemo: payload.askMemo,
+        folderId: folderId,
+        ...(typeof payload.isWrong === 'boolean' ? { isWrong: payload.isWrong } : {}),
+        ...(payload.subType ? { subType: payload.subType } : {})
+      });
+      const labelMap = { review: 'あとで復習', known: '覚えた', ask: '先生に聞く' };
+      const folderName = (sel && sel.options[sel.selectedIndex]) ? sel.options[sel.selectedIndex].textContent : CLASS_FOLDER_NAME;
+      showSaveToast(`「${payload.word}」を${labelMap[selectedMode]}（${folderName}）に保存しました`);
+      close();
+      if (currentOpts && typeof currentOpts.onSaved === 'function') {
+        try { currentOpts.onSaved(payload); } catch (e) {}
+      }
+    }
+
+    function open(vocabItem, opts) {
+      if (!vocabItem || !window.UserProgress) return false;
+      const ov = ensureOverlay();
+      const studentId = window.UserProgress.getCurrentStudentId();
+      currentItem = window.UserProgress.enrichVocabFromPageOrPool(studentId, vocabItem);
+      currentOpts = opts || {};
+
+      const existing = window.UserProgress.getUnifiedMylist().find(
+        it => normalizeWordKey(it.word) === normalizeWordKey(currentItem.word)
+      );
+
+      const subText = (currentOpts.subtitle)
+        || (currentItem.level ? `${currentItem.level} を保存` : 'マイリストに保存');
+      ov.querySelector('#hsc-subtitle').textContent = subText;
+      ov.querySelector('#hsc-word').textContent = currentItem.word || '';
+      ov.querySelector('#hsc-meaning').textContent = currentItem.meaning || '';
+      ov.querySelector('#hsc-new-folder-row').classList.remove('show');
+
+      const initialFolder = (currentItem.folderId) || (existing && existing.folderId) || CLASS_FOLDER_ID;
+      populateFolders(initialFolder);
+
+      const initialMemo = (typeof currentItem.askMemo === 'string' && currentItem.askMemo)
+        ? currentItem.askMemo
+        : ((existing && existing.askMemo) || '');
+      ov.querySelector('#hsc-memo-input').value = initialMemo;
+
+      const initialMode = currentItem.askTeacher || (existing && existing.askTeacher)
+        ? 'ask'
+        : ((currentItem.status === 'known' || (existing && existing.status === 'known')) ? 'known' : 'review');
+      setMode(initialMode);
+
+      ov.classList.add('open');
+      return true;
+    }
+
+    window.MylistSaveUI = { open, close };
+  })();
 })();

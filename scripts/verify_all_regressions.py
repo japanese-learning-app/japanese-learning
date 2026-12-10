@@ -5331,6 +5331,71 @@ window.addEventListener('load', () => {
         ok("G106: JLPT N1〜N5単語FC全5画面(+public/) ランダム実力テストをスリム左寄せ化＋英➔日・シャッフル・ENを同1行(#jlptTopUnifiedRow)統合＋進捗数字(1/2577)非表示化＋初期表示で下ボタンまで全表示 OK (FIX-122)")
 
     # -----------------------------------------------------------------
+    # [G107] 総合マイリスト v2（ネイビー2カラム・左ドットなし・絵文字なし線アイコン・
+    #        4色完全連動・カード学習モード）＆ ネイビー帯コンパクト保存カード (FIX-123)
+    # -----------------------------------------------------------------
+    g107_issues = []
+    _up107 = read_text(os.path.join(REPO_ROOT, 'user_progress.js'))
+    _up107_pub = read_text(os.path.join(REPO_ROOT, 'public/user_progress.js'))
+    if _up107 != _up107_pub:
+        g107_issues.append("user_progress.js と public/user_progress.js が不一致")
+    for _tok107 in (
+        'getMylistFolders(', 'createMylistFolder(', 'updateMylistItemMeta(',
+        'openSaveCard(', 'window.MylistSaveUI', 'haku_mylist_meta_',
+        '#FFFDF2', '#E7DDA8', '#7C6A2A', '#EDF7F9', '#8ECDD9', '#0F6B7D', '#F2FAF2', '#B9DFBD', '#3A7342',
+        'id="hsc-memo-wrap"'
+    ):
+        if _tok107 not in _up107:
+            g107_issues.append(f"user_progress.js に '{_tok107}' が見つかりません")
+    _idx_rev = _up107.find('id="hsc-btn-review"')
+    _idx_knw = _up107.find('id="hsc-btn-known"')
+    _idx_ask = _up107.find('id="hsc-btn-ask"')
+    if not (_idx_rev != -1 and _idx_knw != -1 and _idx_ask != -1 and _idx_rev < _idx_knw < _idx_ask):
+        g107_issues.append("保存カードの振り分け順が「あとで復習 → 覚えた → 先生に聞く」になっていません")
+
+    _app107 = read_text(os.path.join(REPO_ROOT, 'app.html'))
+    _app107_pub = read_text(os.path.join(REPO_ROOT, 'public/app.html'))
+    if _app107 != _app107_pub:
+        g107_issues.append("app.html と public/app.html が不一致")
+    for _tok107a in (
+        'id="unified-mylist-v2-styles"', 'id="um2-sidebar"', 'id="um2-nav-status"',
+        'id="um2-nav-category"', 'id="um2-nav-folders"', 'id="um2-card-area"',
+        'renderUm2CardDeck', 'copyUm2AskList', 'createUnifiedMylistFolder', 'cleanNativeLineBreaks',
+        '.um2-st-review', '.um2-st-known', '.um2-st-ask', '.um2-st-wrong',
+        '#FFF7F9', '#F2CED9', '#A54B6A'
+    ):
+        if _tok107a not in _app107:
+            g107_issues.append(f"app.html に '{_tok107a}' が見つかりません")
+    _jg_s = _app107.find('class="um2-judge-grid"')
+    _jg_blk = _app107[_jg_s:_jg_s+800] if _jg_s != -1 else ''
+    _jr = _jg_blk.find('あとで復習')
+    _jk = _jg_blk.find('覚えた')
+    _ja = _jg_blk.find('先生に聞く')
+    if not (_jr != -1 and _jk != -1 and _ja != -1 and _jr < _jk < _ja):
+        g107_issues.append("app.html カード学習モードの振り分け順が「あとで復習 → 覚えた → 先生に聞く」になっていません")
+
+    for _rel107 in (
+        'js/app.js', 'dictionary.html', 'mypage.html',
+        'jlpt_n1_grammar_textbook.html', 'jlpt_n2_grammar_textbook.html',
+        'jlpt_n3_grammar_textbook.html', 'jlpt_n4_grammar_textbook.html', 'jlpt_n5_grammar_textbook.html',
+        'jlpt_n1_grammar_quiz.html', 'jlpt_n2_grammar_quiz.html',
+        'jlpt_n3_grammar_quiz.html', 'jlpt_n4_grammar_quiz.html', 'jlpt_n5_grammar_quiz.html',
+    ):
+        _r107 = read_text(os.path.join(REPO_ROOT, _rel107))
+        _p107 = read_text(os.path.join(REPO_ROOT, 'public', _rel107))
+        if _r107 != _p107:
+            g107_issues.append(f"{_rel107} と public/{_rel107} が不一致")
+        if _rel107 != 'mypage.html' and 'openSaveCard' not in _r107:
+            g107_issues.append(f"{_rel107} に openSaveCard 連携がありません")
+    if 'updateMylistItemMeta' not in read_text(os.path.join(REPO_ROOT, 'mypage.html')):
+        g107_issues.append("mypage.html に updateMylistItemMeta 連携がありません")
+
+    if g107_issues:
+        fail("G107: 総合マイリストv2（ネイビー2カラム・4色連動・カード学習）＆ネイビー帯保存カード (FIX-123)", "; ".join(g107_issues[:5]))
+    else:
+        ok("G107: 総合マイリストv2（ネイビー2カラム・左ドットなし・絵文字ゼロ線アイコン・4色完全連動・カード学習モード）＋全教材共通ネイビー帯保存カード（あとで復習→覚えた→先生に聞く＆メモ自動展開）＋public完全同期 OK (FIX-123)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------
