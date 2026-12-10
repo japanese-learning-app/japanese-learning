@@ -367,6 +367,7 @@
       const isHira = (this.currentType === "hiragana");
       const isPairMode = (this.currentStyle === "trace_pair");
       const scriptLabel = isHira ? "ひらがな" : "カタカナ";
+      const scriptLabelEn = isHira ? "Hiragana" : "Katakana";
 
       const styleBadgeMap = {
         model: "見本",
@@ -374,10 +375,19 @@
         trace_pair: "なぞる＋空欄",
         test: "テスト"
       };
+      const styleBadgeMapEn = {
+        model: "Model",
+        trace_full: "Trace Full",
+        trace_pair: "Trace + Blank",
+        test: "Test"
+      };
       const styleLabel = styleBadgeMap[this.currentStyle] || "";
+      const styleLabelEn = styleBadgeMapEn[this.currentStyle] || "";
 
       let setLabel = "";
+      let setLabelEn = "";
       let subNote = "";
+      let subNoteEn = "";
       let gridHTML = "";
 
       if (setName === "50on_p1" || setName === "50on_p2") {
@@ -387,7 +397,9 @@
         const cols = allCols.slice(startCol, startCol + 5);
         const romajiCols = ROMAJI_50ON.slice(startCol, startCol + 5);
         setLabel = isP2 ? "五十音（2/2：は〜わ行）" : "五十音（1/2：あ〜な行）";
+        setLabelEn = isP2 ? "Basic (2/2: ha–wa rows)" : "Basic (1/2: a–na rows)";
         subNote = "右：なぞる ／ 左：空欄（自分で書く）";
+        subNoteEn = "Right: Trace / Left: Write on your own";
 
         gridHTML = `
           <div style="display:grid; grid-template-columns:repeat(10, 1fr); gap:0; border:2px solid #475569; background:#FFFFFF; width:100%; box-sizing:border-box;">
@@ -408,7 +420,9 @@
         const cols = isHira ? HIRA_50ON : KATA_50ON;
         const romajiCols = ROMAJI_50ON;
         setLabel = `五十音（${styleLabel}）`;
+        setLabelEn = `Basic (${styleLabelEn})`;
         subNote = (this.currentStyle === "test") ? "ローマ字を見て書く" : (this.currentStyle === "trace_full" ? "うすい文字をなぞる" : "");
+        subNoteEn = (this.currentStyle === "test") ? "Look at the romaji and write the kana" : (this.currentStyle === "trace_full" ? "Trace over the light gray letters" : "");
         gridHTML = `
           <div style="display:grid; grid-template-columns:repeat(10, 1fr); gap:0; border:2px solid #475569; background:#FFFFFF; width:100%; box-sizing:border-box;">
             ${Array.from({ length: 5 }).map((_, r) => {
@@ -425,8 +439,10 @@
         const cols = isHira ? HIRA_DAKUON : KATA_DAKUON;
         const romajiCols = ROMAJI_DAKUON;
         setLabel = `濁音・半濁音（${styleLabel}）`;
+        setLabelEn = `Dakuon & Handakuon (${styleLabelEn})`;
         if (isPairMode) {
           subNote = "右：なぞる ／ 左：空欄（自分で書く）";
+          subNoteEn = "Right: Trace / Left: Write on your own";
           gridHTML = `
             <div style="display:grid; grid-template-columns:repeat(10, 1fr); gap:0; border:2px solid #475569; background:#FFFFFF; width:100%; box-sizing:border-box;">
               ${Array.from({ length: 5 }).map((_, r) => {
@@ -442,6 +458,7 @@
           `;
         } else {
           subNote = (this.currentStyle === "test") ? "ローマ字を見て書く" : (this.currentStyle === "trace_full" ? "うすい文字をなぞる" : "");
+          subNoteEn = (this.currentStyle === "test") ? "Look at the romaji and write the kana" : (this.currentStyle === "trace_full" ? "Trace over the light gray letters" : "");
           gridHTML = `
             <div style="display:grid; grid-template-columns:repeat(5, 1fr); gap:0; border:2px solid #475569; background:#FFFFFF; width:56%; margin:0 auto; box-sizing:border-box;">
               ${Array.from({ length: 5 }).map((_, r) => {
@@ -458,8 +475,10 @@
         const cols = isHira ? HIRA_YOUON : KATA_YOUON;
         const romajiCols = ROMAJI_YOUON;
         setLabel = `拗音（${styleLabel}）`;
+        setLabelEn = `Combos / Youon (${styleLabelEn})`;
         if (isPairMode) {
           subNote = "上：なぞる ／ 下：空欄（自分で書く）";
+          subNoteEn = "Top: Trace / Bottom: Write on your own";
           gridHTML = `
             <div style="display:grid; grid-template-columns:repeat(11, 1fr); gap:0; border:2px solid #475569; background:#FFFFFF; width:100%; box-sizing:border-box;">
               ${Array.from({ length: 3 }).map((_, r) => {
@@ -478,6 +497,7 @@
           `;
         } else {
           subNote = (this.currentStyle === "test") ? "ローマ字を見て書く" : (this.currentStyle === "trace_full" ? "うすい文字をなぞる" : "");
+          subNoteEn = (this.currentStyle === "test") ? "Look at the romaji and write the kana" : (this.currentStyle === "trace_full" ? "Trace over the light gray letters" : "");
           gridHTML = `
             <div style="display:grid; grid-template-columns:repeat(11, 1fr); gap:0; border:2px solid #475569; background:#FFFFFF; width:100%; box-sizing:border-box;">
               ${Array.from({ length: 3 }).map((_, r) => {
@@ -495,8 +515,10 @@
         const cols = KATA_TOKUSHU;
         const romajiCols = ROMAJI_TOKUSHU;
         setLabel = `外来語・特殊音（${styleLabel}）`;
+        setLabelEn = `Foreign Sounds (${styleLabelEn})`;
         if (isPairMode) {
           subNote = "右：なぞる ／ 左：空欄（自分で書く）";
+          subNoteEn = "Right: Trace / Left: Write on your own";
           gridHTML = `
             <div style="display:grid; grid-template-columns:repeat(12, 1fr); gap:0; border:2px solid #475569; background:#FFFFFF; width:100%; box-sizing:border-box;">
               ${Array.from({ length: 4 }).map((_, r) => {
@@ -512,6 +534,7 @@
           `;
         } else {
           subNote = (this.currentStyle === "test") ? "ローマ字を見て書く" : (this.currentStyle === "trace_full" ? "うすい文字をなぞる" : "");
+          subNoteEn = (this.currentStyle === "test") ? "Look at the romaji and write the kana" : (this.currentStyle === "trace_full" ? "Trace over the light gray letters" : "");
           gridHTML = `
             <div style="display:grid; grid-template-columns:repeat(6, 1fr); gap:0; border:2px solid #475569; background:#FFFFFF; width:68%; margin:0 auto; box-sizing:border-box;">
               ${Array.from({ length: 4 }).map((_, r) => {
@@ -528,11 +551,21 @@
 
       return `
         <div style="width:100%; box-sizing:border-box;">
-          <div style="display:flex; align-items:baseline; justify-content:space-between; margin-bottom:10px; gap:8px;">
-            <div style="font-size:1.15rem; font-weight:800; color:#1E1F26; letter-spacing:0.06em;">
-              ${scriptLabel} ${setLabel}
+          <div class="kana-sheet-header" style="display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:8px; gap:12px;">
+            <div>
+              <div style="font-size:1.08rem; font-weight:800; color:#1E1F26; letter-spacing:0.05em; line-height:1.25;">
+                ${scriptLabel} ${setLabel}
+              </div>
+              <div class="kana-sheet-title-en" style="font-size:0.74rem; font-weight:700; color:#52627A; margin-top:2px; letter-spacing:0.02em;">
+                ${scriptLabelEn} ${setLabelEn}
+              </div>
             </div>
-            ${subNote ? `<div style="font-size:0.78rem; font-weight:700; color:#64748B;">${subNote}</div>` : ""}
+            ${subNote ? `
+              <div style="text-align:right;">
+                <div style="font-size:0.76rem; font-weight:700; color:#475569; line-height:1.25;">${subNote}</div>
+                ${subNoteEn ? `<div class="kana-sheet-note-en" style="font-size:0.68rem; font-weight:600; color:#64748B; margin-top:2px;">${subNoteEn}</div>` : ""}
+              </div>
+            ` : ""}
           </div>
           ${gridHTML}
         </div>
@@ -592,11 +625,19 @@
     renderBlank70GridSheet() {
       return `
         <div style="width:100%; box-sizing:border-box;">
-          <div style="display:flex; align-items:baseline; justify-content:space-between; margin-bottom:10px;">
-            <div style="font-size:1.15rem; font-weight:800; color:#1E1F26; letter-spacing:0.06em;">
-              練習マス（70マス）
+          <div class="kana-sheet-header" style="display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:8px; gap:12px;">
+            <div>
+              <div style="font-size:1.08rem; font-weight:800; color:#1E1F26; letter-spacing:0.05em; line-height:1.25;">
+                練習マス（70マス）
+              </div>
+              <div class="kana-sheet-title-en" style="font-size:0.74rem; font-weight:700; color:#52627A; margin-top:2px; letter-spacing:0.02em;">
+                Blank Practice Grid (70 squares)
+              </div>
             </div>
-            <div style="font-size:0.78rem; font-weight:700; color:#64748B;">たて7段 × よこ10列</div>
+            <div style="text-align:right;">
+              <div style="font-size:0.76rem; font-weight:700; color:#475569; line-height:1.25;">たて7段 × よこ10列</div>
+              <div class="kana-sheet-note-en" style="font-size:0.68rem; font-weight:600; color:#64748B; margin-top:2px;">7 rows × 10 columns</div>
+            </div>
           </div>
 
           <div style="display:grid; grid-template-columns:repeat(10, 1fr); gap:0; border:2px solid #475569; background:#FFFFFF; width:90%; margin:0 auto; box-sizing:border-box;">

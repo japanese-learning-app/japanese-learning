@@ -5253,6 +5253,32 @@ window.addEventListener('load', () => {
         ok("G103: JLPT N5(文法90/360問・語彙421問・読解66文80問)＆N4(文法130/520問・語彙415問・読解41文71問)完全オリジナル拡充・ルビ/ネタバレ/根拠ID/4言語解説＆public同期 OK (FIX-119)")
 
     # -----------------------------------------------------------------
+    # [G104] かな練習プリント(PDF)の全シート見出し＆指示文直下への英語併記 (FIX-120)
+    # -----------------------------------------------------------------
+    g104_issues = []
+    _kp104 = read_text('js/kana_print_sheet_engine.js')
+    for _tok104 in (
+        'class="kana-sheet-title-en"',
+        'class="kana-sheet-note-en"',
+        'Basic (1/2: a–na rows)',
+        'Basic (2/2: ha–wa rows)',
+        'Right: Trace / Left: Write on your own',
+        'Top: Trace / Bottom: Write on your own',
+        'Look at the romaji and write the kana',
+        'Trace over the light gray letters',
+        'Blank Practice Grid (70 squares)',
+        '7 rows × 10 columns',
+    ):
+        if _tok104 not in _kp104:
+            g104_issues.append(f"js/kana_print_sheet_engine.js にPDF英語併記要素({_tok104})が欠落しています")
+    if _kp104 != read_text('public/js/kana_print_sheet_engine.js'):
+        g104_issues.append("js/kana_print_sheet_engine.js と public/js/kana_print_sheet_engine.js が不一致です")
+    if g104_issues:
+        fail("G104: かな練習プリント(PDF)全シート見出し＆指示文の英語併記 (FIX-120)", "; ".join(g104_issues[:5]))
+    else:
+        ok("G104: かな練習プリント(PDF)の全シート見出し直下＆右側指示文直下に初級者向け英語併記(kana-sheet-title-en / kana-sheet-note-en)完備＆public同期 OK (FIX-120)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------
