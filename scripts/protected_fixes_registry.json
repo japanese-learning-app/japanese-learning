@@ -1,7 +1,7 @@
 {
   "version": "2026-12-10",
-  "min_protected_fixes": 132,
-  "min_regression_checks": 145,
+  "min_protected_fixes": 133,
+  "min_regression_checks": 146,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -796,6 +796,12 @@
       "category": "通常FC上部単元バー＆テストボタン撤去・シャッフルを英⇄日左へ移設・テスト設定「現在選択中の単元 →」拡大・全言語選択の英語フル表記「English」統一",
       "requirement": "①index.html / js/app.js(+public/)において、単元選択時にカード上へ出現していた横長バー(#activeStudyHeader)とテストボタン(#btnTestCurrent)を完全撤去(常時非表示)し、シャッフルボタン(#btnShuffleCurrent)をネイビーバー右側(#ribbonCardControls)の『英 ⇄ 日』(#btnToggleReverse)すぐ左へ移設すること。②テスト設定画面(#quizSetupPanel)上部の選択単元表示(#quizScopeSummaryBadge)を大きくはっきり見えるバナーへ刷新し、『現在選択中の単元 → する動詞（29語）』形式で表示すること。③通常FC(index.html)・JLPT N1〜N5単語FC(jlpt_n1〜n5_vocab_cards.html)・textbooks.html(+public/)の言語選択プルダウンで英語を略称『EN』ではなくフル表記『English』へ統一すること",
       "automated_check": "verify_all_regressions.py:G116"
+    },
+    {
+      "id": "FIX-133",
+      "category": "テキスト一覧 Overview ドロワー上部バーのネイビー背景×黒/青文字視認性修正＆Closeボタン見切れ防止",
+      "requirement": "textbooks.html(+public/textbooks.html)のOverviewドロワー上部濃紺バー(.drawer-head)内で、連動フラッシュカード番号(.fc-jump-link.fc-num-pill)と日本語ラベル(.fc-label-text)が暗青/黒文字で沈んでいたコントラスト不良を修正し、半透明白枠ピル(.drawer-head .fc-num-row)＋鮮明な白文字(#FFFFFF)＋白背景濃紺矢印ボタン(.drawer-head .fc-go-btn)へ改善すること。また .drawer-head > div に min-width:0、.drawer-close に white-space:nowrap / flex-shrink:0 を指定してCloseボタンの右端見切れを完全防止すること",
+      "automated_check": "verify_all_regressions.py:G117"
     }
   ]
 }

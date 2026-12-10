@@ -5783,6 +5783,29 @@ window.addEventListener('load', () => {
         ok("G116: 通常FC上部バー＆テストボタン撤去・シャッフルをネイビーバー『英 ⇄ 日』左へ移設・テスト設定上部『現在選択中の単元 → ○○』拡大表示・全画面(通常FC/JLPT N1〜N5/テキスト)英語選択肢『English』フル表記統一＋public完全同期 OK (FIX-132)")
 
     # -----------------------------------------------------------------
+    # [G117] textbooks.html Overview ドロワー上部バー視認性修正（濃紺背景上の白文字＆ガラスピル＋Closeボタン見切れ防止） (FIX-133)
+    # -----------------------------------------------------------------
+    g117_issues = []
+    _tb117 = read_text('textbooks.html')
+    _pub_tb117 = read_text('public/textbooks.html')
+    if _tb117 != _pub_tb117:
+        g117_issues.append("textbooks.html と public/textbooks.html が不一致")
+    for _tok117 in (
+        '.drawer-head .fc-num-row {',
+        '.drawer-head .fc-jump-link.fc-num-pill {',
+        '.drawer-head .fc-label-text {',
+        '.drawer-head .fc-go-btn {',
+        'color: #FFFFFF !important;',
+        'white-space: nowrap; flex-shrink: 0;',
+    ):
+        if _tok117 not in _tb117:
+            g117_issues.append(f"textbooks.html にOverviewドロワー視認性/Close保護CSS '{_tok117}' が欠落")
+    if g117_issues:
+        fail("G117: textbooks.html Overview ドロワー上部バー視認性修正＆Close見切れ防止 (FIX-133)", "; ".join(g117_issues[:5]))
+    else:
+        ok("G117: textbooks.html(+public/) Overviewドロワー上部濃紺バー内のフラッシュカード番号・ラベルを高コントラスト白文字ピル化＆Closeボタン右端見切れ防止 OK (FIX-133)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------
