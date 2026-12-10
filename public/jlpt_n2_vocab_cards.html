@@ -293,6 +293,16 @@
       transform: translateX(-50%) translateY(0);
       opacity: 1;
     }
+    /* Stylish native language select pill (FIX-130) */
+    .jlpt-lang-select-styled {
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23283655' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 9px center;
+      background-size: 12px 12px;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between">
@@ -313,7 +323,7 @@
       <!-- Center: Unified Indigo Search Bar (Image 5 style) -->
       <div class="flex-1 min-w-0 max-w-md relative flex items-center">
         <i data-lucide="search" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-deepNavy absolute left-2.5 sm:left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-        <input type="text" id="searchInput" placeholder="単語・読み・意味を検索..." oninput="handleSearch(this.value)" class="w-full min-w-0 text-xs sm:text-sm py-1.5 sm:py-2 pl-8 sm:pl-[38px] pr-7 rounded-full border-[1.5px] sm:border-2 border-deepNavy bg-white text-darkNavyText placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-lightBlueBg transition">
+        <input type="text" id="searchInput" placeholder="検索..." oninput="handleSearch(this.value)" class="w-full min-w-0 text-xs sm:text-sm py-1.5 sm:py-2 pl-7 sm:pl-[38px] pr-2.5 sm:pr-7 rounded-full border-[1.5px] sm:border-2 border-deepNavy bg-white text-darkNavyText placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-lightBlueBg transition">
         <button id="btnClearSearch" type="button" onclick="clearSearchInput()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-deepNavy" title="クリア">
           <i data-lucide="x" class="w-3.5 h-3.5"></i>
         </button>
@@ -413,27 +423,27 @@
           </div>
         </div>
 
-        <!-- Right: Mobile Mini Pager (< md) + 英➔日 / シャッフル / EN (同1行に整列) -->
-        <div class="flex items-center justify-between lg:justify-end gap-1.5 w-full lg:w-auto shrink-0">
-          <!-- スマホ専用: カード上の極小 ‹ 1/20 › ページャー -->
-          <div id="mobileCardPager" class="flex md:hidden items-center gap-1 rounded-full px-1.5 py-0.5 bg-[#F1F5F9] border border-softBorder shrink-0">
-            <button id="btnPrevMobile" type="button" onclick="prevCard()" class="w-6 h-6 rounded-full bg-white text-deepNavy font-extrabold text-sm leading-none flex items-center justify-center active:scale-90 transition shadow-2xs" title="Previous" aria-label="Previous card">‹</button>
-            <span id="mobileCardPagerText" class="text-[11px] font-extrabold text-indigoMid px-1 tabular-nums">1 / 55</span>
-            <button id="btnNextMobile" type="button" onclick="nextCard()" class="w-6 h-6 rounded-full bg-white text-deepNavy font-extrabold text-sm leading-none flex items-center justify-center active:scale-90 transition shadow-2xs" title="Next" aria-label="Next card">›</button>
+        <!-- Right: Sleek 1-Row Card Control Bar (英 → 日 / シャッフル / EN — 1/2577非表示・完全1行整列) -->
+        <div id="jlptCardControlBar" class="flex items-center justify-between lg:justify-end gap-1.5 w-full lg:w-auto shrink-0 bg-white lg:bg-transparent p-1 lg:p-0 rounded-full border border-softBorder lg:border-0 shadow-[0_2px_8px_rgba(40,54,85,0.04)] lg:shadow-none">
+          <!-- DOM互換維持用の非表示要素 (スワイプ操作のため1/2577ページャーは非表示) -->
+          <div id="mobileCardPager" class="hidden items-center gap-1" aria-hidden="true">
+            <button id="btnPrevMobile" type="button" onclick="prevCard()" class="hidden" aria-hidden="true">‹</button>
+            <span id="mobileCardPagerText" class="hidden" aria-hidden="true">1 / 55</span>
+            <button id="btnNextMobile" type="button" onclick="nextCard()" class="hidden" aria-hidden="true">›</button>
           </div>
-          <div class="flex items-center gap-1.5 ml-auto">
+          <div class="flex items-center justify-between lg:justify-end gap-1.5 w-full lg:w-auto">
             <!-- Direction Mode Pill Button -->
-            <button id="btnDirectionPill" onclick="toggleStudyDirection()" class="px-2.5 py-1.5 rounded-full bg-white hover:bg-lightBlueBg border border-softBorder hover:border-deepNavy text-indigoMid hover:text-deepNavy font-bold text-[11px] flex items-center gap-1 transition active:scale-95 cursor-pointer whitespace-nowrap" title="出題の向きを切り替え（日本語を見て英語 / 英語を見て日本語）">
-              <i data-lucide="repeat" class="w-3.5 h-3.5"></i>
-              <span id="directionPillText">英 ➔ 日</span>
+            <button id="btnDirectionPill" onclick="toggleStudyDirection()" class="flex-1 lg:flex-none h-8 px-3.5 rounded-full bg-deepNavy hover:bg-deepNavyHover text-white font-bold text-[12px] tracking-wide flex items-center justify-center gap-1.5 transition active:scale-[0.98] cursor-pointer whitespace-nowrap shrink-0 shadow-[0_1px_4px_rgba(40,54,85,0.18)]" title="出題の向きを切り替え（日本語を見て英語 / 英語を見て日本語）">
+              <i data-lucide="arrow-left-right" class="w-3.5 h-3.5 shrink-0"></i>
+              <span id="directionPillText" class="whitespace-nowrap">英 → 日</span>
             </button>
             <!-- Shuffle Button -->
-            <button onclick="shuffleActiveDeck()" title="並び順をシャッフル" class="px-2.5 py-1.5 rounded-full bg-white hover:bg-lightBlueBg border border-softBorder hover:border-deepNavy text-indigoMid hover:text-deepNavy transition flex items-center gap-1 text-[11px] font-bold whitespace-nowrap cursor-pointer">
-              <i data-lucide="shuffle" class="w-3.5 h-3.5 text-deepNavy"></i>
-              <span class="hidden sm:inline">シャッフル</span>
+            <button onclick="shuffleActiveDeck()" title="並び順をシャッフル" class="h-8 px-3 rounded-full bg-[#F5F7FA] lg:bg-white hover:bg-lightBlueBg border border-transparent lg:border-softBorder hover:border-deepNavy text-deepNavy transition flex items-center justify-center gap-1.5 text-[12px] font-bold whitespace-nowrap shrink-0 cursor-pointer active:scale-[0.98]">
+              <i data-lucide="shuffle" class="w-3.5 h-3.5 text-deepNavy shrink-0"></i>
+              <span>シャッフル</span>
             </button>
             <!-- 11-Language Selector -->
-            <select id="jlptLangSelect" onchange="changeJlptDisplayLang(this.value)" title="表示言語 (11言語対応 / 先生モードは選択言語＋英語両表示)" class="px-2.5 py-1.5 rounded-full bg-white hover:border-deepNavy border border-softBorder text-darkNavyText text-[11px] font-bold focus:outline-none cursor-pointer max-w-[108px]">
+            <select id="jlptLangSelect" onchange="changeJlptDisplayLang(this.value)" title="表示言語 (11言語対応 / 先生モードは選択言語＋英語両表示)" class="jlpt-lang-select-styled h-8 pl-3 pr-7 rounded-full bg-[#F5F7FA] lg:bg-white hover:border-deepNavy border border-transparent lg:border-softBorder text-darkNavyText text-[12px] font-bold focus:outline-none cursor-pointer shrink-0 max-w-[106px]">
               <option value="en">EN</option>
               <option value="id">Indonesia</option>
               <option value="ko">한국어</option>
@@ -791,8 +801,8 @@
         ? `${s}/英`
         : s;
       return {
-        jaToForeign: `日 ➔ ${foreignTag}`,
-        foreignToJa: `${foreignTag} ➔ 日`,
+        jaToForeign: `日 → ${foreignTag}`,
+        foreignToJa: `${foreignTag} → 日`,
         foreignTag
       };
     }
@@ -887,9 +897,9 @@
       }
       if (btnDirectionPill) {
         if (isEnToJa) {
-          btnDirectionPill.className = 'px-3 py-1.5 rounded-full bg-deepNavy text-white font-bold text-[11px] flex items-center gap-1.5 transition active:scale-95 cursor-pointer';
+          btnDirectionPill.className = 'flex-1 lg:flex-none h-8 px-3.5 rounded-full bg-deepNavy hover:bg-deepNavyHover text-white font-bold text-[12px] tracking-wide flex items-center justify-center gap-1.5 transition active:scale-[0.98] cursor-pointer whitespace-nowrap shrink-0 shadow-[0_1px_4px_rgba(40,54,85,0.18)]';
         } else {
-          btnDirectionPill.className = 'px-3 py-1.5 rounded-full bg-white hover:bg-lightBlueBg border border-softBorder hover:border-deepNavy text-indigoMid hover:text-deepNavy font-bold text-[11px] flex items-center gap-1.5 transition active:scale-95 cursor-pointer';
+          btnDirectionPill.className = 'flex-1 lg:flex-none h-8 px-3.5 rounded-full bg-[#EEF2F8] hover:bg-[#E2E9F5] border border-[#C5D2E4] text-deepNavy font-bold text-[12px] tracking-wide flex items-center justify-center gap-1.5 transition active:scale-[0.98] cursor-pointer whitespace-nowrap shrink-0';
         }
       }
     }

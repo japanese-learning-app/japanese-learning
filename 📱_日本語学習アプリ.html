@@ -5554,17 +5554,18 @@ body.dp-general-mode {
 }
 .dp-mob-cs-pill {
   position: absolute;
-  top: -1px;
-  right: 4px;
-  font-size: 8px;
+  top: 0;
+  right: 2px;
+  font-size: 7.5px;
   font-weight: 800;
   color: #4D648D;
   background: #E5EFFC;
   border: 1px solid #C5D6EE;
   border-radius: 9999px;
   padding: 0 4px;
-  line-height: 1.3;
+  line-height: 1.25;
   pointer-events: none;
+  z-index: 2;
 }
 .dp-mob-tab-pill {
   display: inline-flex;
@@ -8775,23 +8776,23 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
-<script src="database/class_vocab_data.js?v=20261210_1451"></script>
-<script src="database/jlpt_vocab_all.js?v=20261210_1451" async fetchpriority="low"></script>
-<script src="database/modern_slang_data.js?v=20261210_1451"></script>
-<script src="database/dictionary_data.js?v=20261210_1451" async fetchpriority="low"></script>
-<script src="js/smart_dictionary.js?v=20261210_1451"></script>
-<script src="js/data.js?v=20261210_1451"></script>
-<script src="auth.js?v=20261210_1451"></script>
-<script src="user_progress.js?v=20261210_1451"></script>
-<script src="js/lesson_hub.js?v=20261210_1451"></script>
+<script src="database/class_vocab_data.js?v=20261210_1512"></script>
+<script src="database/jlpt_vocab_all.js?v=20261210_1512" async fetchpriority="low"></script>
+<script src="database/modern_slang_data.js?v=20261210_1512"></script>
+<script src="database/dictionary_data.js?v=20261210_1512" async fetchpriority="low"></script>
+<script src="js/smart_dictionary.js?v=20261210_1512"></script>
+<script src="js/data.js?v=20261210_1512"></script>
+<script src="auth.js?v=20261210_1512"></script>
+<script src="user_progress.js?v=20261210_1512"></script>
+<script src="js/lesson_hub.js?v=20261210_1512"></script>
 
-<script src="database/kanji_practice_sheets_data.js?v=20261210_1451"></script>
-<script src="database/kanji_writing_quiz_data.js?v=20261210_1451"></script>
-<script src="database/kanji_daily_quiz_dataset.js?v=20261210_1451" defer onload="if(window._onKanjiDailyDataReady) window._onKanjiDailyDataReady();"></script>
-<script src="database/jlpt_kanji_data.js?v=20261210_1451"></script>
-<script src="js/kanji_engine.js?v=20261210_1451"></script>
+<script src="database/kanji_practice_sheets_data.js?v=20261210_1512"></script>
+<script src="database/kanji_writing_quiz_data.js?v=20261210_1512"></script>
+<script src="database/kanji_daily_quiz_dataset.js?v=20261210_1512" defer onload="if(window._onKanjiDailyDataReady) window._onKanjiDailyDataReady();"></script>
+<script src="database/jlpt_kanji_data.js?v=20261210_1512"></script>
+<script src="js/kanji_engine.js?v=20261210_1512"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" async fetchpriority="low"></script>
-<script src="js/kana_print_sheet_engine.js?v=20261210_1451"></script>
+<script src="js/kana_print_sheet_engine.js?v=20261210_1512"></script>
 
 <script>
 
@@ -21233,7 +21234,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       if (utilEl) utilEl.style.display = 'flex';
       if (listArea) listArea.style.display = 'block';
       if (cardArea) cardArea.classList.remove('show');
-      if (subEl) subEl.textContent = '項目をタップすると意味・例文が開きます（左ドットなし・折りたたみ形式）';
+      if (subEl) subEl.textContent = '項目をタップすると意味・例文が開きます';
       if (footerBtn) footerBtn.innerHTML = `${um2Ico('cards', 14)}<span>この${items.length}件をカードで復習</span>`;
       renderUm2List(items);
     }
@@ -22596,9 +22597,9 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       : '';
     const head = topLeftBack + `
       <div class="dp-jlpt-countdown">
-        <div style="display:flex; align-items:center; gap:10px; font-size:0.82rem; font-weight:800; color:#1E1F26;">
-          <span style="background:#283655; color:#FFFFFF; font-size:0.66rem; font-weight:800; padding:3px 8px; border-radius:6px;">JLPT</span>
-          <span>${isEn ? `Next JLPT Exam (${cd.label})` : `次の JLPT 本試験（${cd.label}）まで`}</span>
+        <div style="display:flex; align-items:center; gap:8px; font-size:0.78rem; font-weight:800; color:#1E1F26; line-height:1.4;">
+          <span style="background:#283655; color:#FFFFFF; font-size:0.65rem; font-weight:800; padding:3px 7px; border-radius:6px; flex-shrink:0;">JLPT</span>
+          <span>${isEn ? `Next JLPT Exam (${cd.label})` : `次の JLPT 本試験 <span style="white-space:nowrap;">(${cd.label}) まで</span>`}</span>
         </div>
         <div style="display:inline-flex; align-items:baseline; gap:5px; font-size:0.76rem; color:#6E7B91; font-weight:700;">
           ${isEn ? '' : '<span>あと</span>'}

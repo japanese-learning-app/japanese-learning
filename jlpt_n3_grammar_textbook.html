@@ -608,8 +608,15 @@
       }
       .mobile-sidebar-close-row { display: flex; }
     }
+    .mobile-header-title { display: none; }
     @media (max-width: 600px) {
       .header-title-box h1 { font-size: 0.84rem; }
+    }
+    @media (max-width: 520px) {
+      .header-title-box h1 { display: none; }
+      .mobile-header-title { display: inline-block; font-size: 0.9rem; font-weight: 800; color: #FFFFFF; white-space: nowrap; letter-spacing: 0.02em; }
+    }
+    @media (max-width: 600px) {
       .lesson-card { padding: 18px; border-radius: 16px; }
       .lesson-header { margin: -18px -18px 18px -18px; padding: 16px 18px; }
       .mini-quiz-box { padding: 16px; }
@@ -629,6 +636,7 @@
         <button type="button" class="mobile-index-btn" onclick="openMobileGrammarSidebar()" aria-label="文法一覧を開く"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg><span>一覧</span></button>
         <div class="header-title-box">
           <h1>JLPT N3 文法マスターテキスト</h1>
+          <span class="mobile-header-title">N3 文法</span>
         </div>
       </div>
       <div style="display:flex; align-items:center; gap:8px;">

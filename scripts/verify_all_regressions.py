@@ -5640,6 +5640,56 @@ window.addEventListener('load', () => {
         ok("G113: app.html 3本線メニューを元デザイン案通りの超シンプル構成（マイアカウント＋マイリスト/スマート復習/学習の進捗＋表示言語/使い方ガイド/よくある質問＋法的フッター）へ統一＆index.html/JLPT N1〜N5単語カードの『🌐 EN』→『EN』絵文字撤去＋public完全同期 OK (FIX-129)")
 
     # -----------------------------------------------------------------
+    # [G114] スマホ360px総点検UI刷新：JLPT＆通常FCの1/2577非表示＆洗練1行バー化＋テキスト一覧/クイズ/文法/マイページ/漢字ドリル崩れ根治 (FIX-130)
+    # -----------------------------------------------------------------
+    g114_issues = []
+    for _lv114 in ('n1', 'n2', 'n3', 'n4', 'n5'):
+        _vc114 = read_text(f'jlpt_{_lv114}_vocab_cards.html')
+        if _vc114 != read_text(f'public/jlpt_{_lv114}_vocab_cards.html'):
+            g114_issues.append(f"jlpt_{_lv114}_vocab_cards.html と public/ が不一致")
+        for _vtok114 in (
+            'id="jlptCardControlBar"',
+            'id="mobileCardPager" class="hidden',
+            'jlpt-lang-select-styled',
+            'cursor-pointer whitespace-nowrap shrink-0',
+            'foreignToJa: `${foreignTag} → 日`',
+        ):
+            if _vtok114 not in _vc114:
+                g114_issues.append(f"jlpt_{_lv114}_vocab_cards.html に '{_vtok114}' が欠落")
+        for _kind114 in ('vocab_quiz', 'grammar_quiz'):
+            _qf114 = f'jlpt_{_lv114}_{_kind114}.html'
+            _qt114 = read_text(_qf114)
+            if _qt114 != read_text(f'public/{_qf114}'):
+                g114_issues.append(f"{_qf114} と public/ が不一致")
+            if '.nav-bar > div { display: none !important; }' not in _qt114 or 'white-space: nowrap !important;' not in _qt114:
+                g114_issues.append(f"{_qf114} にモバイル下部ナビボタン縦崩れ防止CSSが欠落")
+        _gt114 = read_text(f'jlpt_{_lv114}_grammar_textbook.html')
+        if _gt114 != read_text(f'public/jlpt_{_lv114}_grammar_textbook.html'):
+            g114_issues.append(f"jlpt_{_lv114}_grammar_textbook.html と public/ が不一致")
+        if f'<span class="mobile-header-title">{_lv114.upper()} 文法</span>' not in _gt114:
+            g114_issues.append(f"jlpt_{_lv114}_grammar_textbook.html にスマホ短縮見出しが欠落")
+    _idx114 = read_text('index.html')
+    _js114 = read_text('js/app.js')
+    if 'id="mobileCardPager" class="hidden' not in _idx114 or 'mobileCardPager.classList.add(\'hidden\');' not in _js114:
+        g114_issues.append("index.html / js/app.js のモバイル1/2280ページャー非表示化が欠落")
+    _tb114 = read_text('textbooks.html')
+    if _tb114 != read_text('public/textbooks.html') or 'grid-template-columns: minmax(0, 1fr);' not in _tb114 or '.hero-eyebrow { display: flex; flex-wrap: wrap;' not in _tb114:
+        g114_issues.append("textbooks.html(+public/) の360px NEXT LESSONカード右はみ出し修正が欠落")
+    _mp114 = read_text('mypage.html')
+    if _mp114 != read_text('public/mypage.html') or 'white-space: nowrap;\n    flex-shrink: 0;' not in _mp114:
+        g114_issues.append("mypage.html(+public/) の解放中バッジ折り返し防止が欠落")
+    _ke114 = read_text('js/kanji_engine.js')
+    if _ke114 != read_text('public/js/kanji_engine.js') or 'const isNarrowMob =' not in _ke114:
+        g114_issues.append("js/kanji_engine.js(+public/) の360px 5文字マス自動縮小フィットが欠落")
+    _app114 = read_text('app.html')
+    if _app114 != read_text('public/app.html') or _app114 != read_text('📱_日本語学習アプリ.html') or '（左ドットなし・折りたたみ形式）' in _app114:
+        g114_issues.append("app.html(+public/+📱) のモバイル仕上げ・同期に問題があります")
+    if g114_issues:
+        fail("G114: スマホ360px総点検UI刷新（JLPT/通常FC洗練バー＋6画面崩れ根治） (FIX-130)", "; ".join(g114_issues[:5]))
+    else:
+        ok("G114: スマホ360px総点検UI刷新（JLPT N1〜N5＆通常FC 1/2577非表示＋洗練32px白ピルバー＆英→日縦崩れ根治＋テキスト一覧/クイズ/文法/マイページ/漢字ドリル/ホーム全崩れ解消＋public完全同期）OK (FIX-130)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

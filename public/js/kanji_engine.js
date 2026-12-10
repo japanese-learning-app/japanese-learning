@@ -1970,8 +1970,11 @@
       const fullSent = (q.fullSentence || q.questionSentence.replace(/{|}/g, '') || '').trim();
       const isSaved = (typeof UserProgress !== 'undefined' && UserProgress.isVocabSaved) ? UserProgress.isVocabSaved(wordText) : false;
 
-      // Dynamic square size so longer words fit neatly on both PC and mobile
-      const sqSize = chars.length >= 6 ? 58 : (chars.length >= 5 ? 64 : 74);
+      // Dynamic square size so longer words fit neatly on both PC and narrow 360px mobile
+      const isNarrowMob = (typeof window !== 'undefined' && window.innerWidth <= 420);
+      const sqSize = isNarrowMob
+        ? (chars.length >= 6 ? 46 : (chars.length >= 5 ? 54 : 62))
+        : (chars.length >= 6 ? 58 : (chars.length >= 5 ? 64 : 74));
       const glyphPx = Math.round(sqSize * 0.64);
 
       const renderRowSquares = (rowType) => {
@@ -2008,11 +2011,13 @@
         <div style="background:#FFFFFF; border:1.5px solid #D9DFEA; border-radius:14px; padding:18px 20px; box-shadow:0 2px 10px rgba(30,31,38,0.04);">
           <!-- 熟語ヘッダー -->
           <div style="display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:14px; padding-bottom:14px; border-bottom:1px solid #EEF2F8;">
-            <div style="display:flex; align-items:baseline; flex-wrap:wrap; gap:10px;">
-              <span style="background:#EEF2F8; color:#283655; font-size:0.74rem; font-weight:800; padding:3px 9px; border-radius:999px;">${this.currentLevel} Day ${this.currentDay}・${this.currentWordIndex + 1}/${questions.length}</span>
-              <span style="font-family:'Klee One',serif; font-weight:400; font-size:2.05rem; color:#1E1F26; line-height:1.15;">${escapeHtmlText(wordText)}</span>
-              <span style="font-size:0.96rem; font-weight:700; color:#283655;">${escapeHtmlText(q.reading || '')}</span>
-              ${q.meaning ? `<span style="font-size:0.86rem; color:#52627A; font-weight:600;">— ${escapeHtmlText(q.meaning)}</span>` : ''}
+            <div style="display:flex; flex-direction:column; align-items:flex-start; gap:6px; min-width:0;">
+              <span style="background:#EEF2F8; color:#283655; font-size:0.74rem; font-weight:800; padding:3px 9px; border-radius:999px; white-space:nowrap;">${this.currentLevel} Day ${this.currentDay}・${this.currentWordIndex + 1}/${questions.length}</span>
+              <div style="display:flex; align-items:baseline; flex-wrap:wrap; gap:8px;">
+                <span style="font-family:'Klee One',serif; font-weight:400; font-size:1.95rem; color:#1E1F26; line-height:1.15;">${escapeHtmlText(wordText)}</span>
+                <span style="font-size:0.94rem; font-weight:700; color:#283655;">${escapeHtmlText(q.reading || '')}</span>
+                ${q.meaning ? `<span style="font-size:0.84rem; color:#52627A; font-weight:600;">— ${escapeHtmlText(q.meaning)}</span>` : ''}
+              </div>
             </div>
 
             <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
