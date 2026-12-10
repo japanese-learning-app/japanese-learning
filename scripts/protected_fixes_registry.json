@@ -1,7 +1,7 @@
 {
   "version": "2026-12-10",
-  "min_protected_fixes": 123,
-  "min_regression_checks": 136,
+  "min_protected_fixes": 124,
+  "min_regression_checks": 137,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -742,6 +742,12 @@
       "category": "総合マイリストv2（ネイビー2カラム・左ドットなし・線アイコン・4色完全連動・カード学習モード）＆全画面共通ネイビー帯コンパクト保存カード",
       "requirement": "①app.html(+public/)の総合マイリストをネイビー統一2カラム（左：ステータス/教材/フォルダ、右：折りたたみリスト＆カード学習モード）へ刷新し、絵文字廃止・線アイコン統一・左ドットなし・4色連動（あとで復習=バニラクリーム黄 #FFFDF2、覚えた=ティールブルー水色 #EDF7F9、先生に聞く=G2さっぱり黄緑 #F2FAF2、不正解=P1淡い桜ピンク #FFF7F9）とすること。②振り分けボタン順は全画面で「あとで復習 → 覚えた → 先生に聞く」に統一すること。③user_progress.js(+public/)へメタデータ・フォルダ同期・全画面共通ネイビー帯保存カード（window.MylistSaveUI：先生に聞く選択時のみメモ欄自動展開）を実装し、js/app.js・dictionary.html・mypage.html・JLPT N1〜N5文法テキスト/クイズへ連携すること",
       "automated_check": "verify_all_regressions.py:G107"
+    },
+    {
+      "id": "FIX-124",
+      "category": "スマホ・タブレット全画面デザイン統一＆レイアウト崩れ根治（元デザイン案 design-preview1 完全準拠）",
+      "requirement": "①app.html(+public/+📱_日本語学習アプリ.html)の旧@media(max-width:768px)のheader青グラデーション上書きをheader:not(.dp-header)へ限定してスマホ・iPad縦で白ヘッダーを完全保護し、.dp-hdr-mainの固定高さをスマホ/タブレットでheight:auto!importantにして検索バー・先生切替バーの本文かぶりを根治すること。②タブレット縦(768px-1023px)専用2行ヘッダーを実装し、リボン編集中バッジ位置ズレ(.dp-rib-btn position:relative)および.dp-student-switch-barの欠損CSS・閉じドロワー左端影漏れを修正すること。③3本線メニュー(#sidebar-drawer)を元デザイン案(白×インディゴ#283655・マイアカウントカード・マイリスト実件数・スマート復習・進捗・表示言語日英切替・偽120pt撤去)へ刷新し、スマホ下部バーへメディアタブ復活＆全アイコン高さを統一すること。④総合マイリストv2モバイルの重複×ボタン撤去、JLPT N1〜N5文法テキストのスマホ/タブレット引き出しドロワー化＆タイトル重なり防止、JLPT語彙/文法/読解/聴解/模試・ビジネス敬語・多言語辞書・JLPT対策センター・マイページのスマホはみ出し/途中改行を全解消しpublic/へ完全同期すること",
+      "automated_check": "verify_all_regressions.py:G108"
     }
   ]
 }

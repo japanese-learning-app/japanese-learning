@@ -338,6 +338,22 @@
       padding: 16px;
     }
     .modal-backdrop.show { display: flex; }
+
+    /* Mobile responsive polish (FIX-124) */
+    .header-btn, .toggle-pill, .toggle-opt { white-space: nowrap; flex-shrink: 0; }
+    @media (max-width: 640px) {
+      .site-header { padding: 10px 12px !important; }
+      .site-header > div { gap: 8px !important; }
+      .site-header > div > div:first-child { flex-wrap: wrap; gap: 8px !important; }
+      .site-header .text-lg { font-size: 1rem !important; flex-wrap: wrap; gap: 6px !important; }
+      .site-header .rounded-full { white-space: nowrap; flex-shrink: 0; }
+      .site-header > div > div:last-child { width: 100%; justify-content: space-between; gap: 6px !important; flex-wrap: wrap; }
+      .site-header .header-btn { padding: 6px 10px !important; font-size: 11.5px !important; }
+      #category-selection-view .md\:col-span-2 > div { flex-direction: column !important; align-items: stretch !important; gap: 12px !important; }
+      #category-selection-view .md\:col-span-2 .text-lg { flex-wrap: wrap !important; font-size: 1rem !important; }
+      #category-selection-view .md\:col-span-2 .rounded-full { white-space: nowrap !important; display: inline-block; }
+      #category-selection-view .md\:col-span-2 > div > span { align-self: flex-end; }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between">

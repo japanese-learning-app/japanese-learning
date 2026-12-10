@@ -10,8 +10,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --navy-main: #1E5989;
-    --navy-dark: #143D5E;
+    --navy-main: #283655;
+    --navy-dark: #1E1F26;
     --teal-bg: #F0FAFA;
     --teal-border: #82CBD3;
     --teal-text: #196168;
@@ -143,6 +143,8 @@
   }
   #search-input {
     flex: 1;
+    min-width: 0;
+    width: 100%;
     border: 2px solid var(--blue-border);
     border-radius: 12px;
     padding: 12px 18px;
@@ -235,6 +237,19 @@
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
     gap: 12px;
+  }
+  @media (max-width: 640px) {
+    header { padding: 12px 14px; }
+    .header-inner { gap: 8px; }
+    .header-title { font-size: 1rem; }
+    .header-sub { font-size: 0.72rem; }
+    .search-area { margin-top: 14px; padding: 0 12px; }
+    .search-box-wrap { padding: 14px; }
+    .search-row { gap: 8px; }
+    #search-input { padding: 10px 12px; font-size: 0.92rem; }
+    .search-btn { padding: 10px 14px; font-size: 0.84rem; flex-shrink: 0; }
+    .results-area { padding: 0 12px; }
+    .dict-grid { grid-template-columns: 1fr; }
   }
 
   /* ---- Dictionary card ---- */

@@ -83,7 +83,8 @@
       justify-content: space-between;
       gap: 16px;
     }
-    .header-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .header-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+    .header-title-box { min-width: 0; overflow: hidden; }
     .header-title-box h1 {
       font-size: 1rem;
       font-weight: 800;
@@ -172,10 +173,7 @@
       width: 100%;
     }
 
-    @media (max-width: 900px) {
-      .main-layout { grid-template-columns: 1fr; padding: 12px; }
-      .sidebar-panel { display: none; }
-    }
+
 
     /* Sidebar */
     .sidebar-panel {
@@ -533,6 +531,73 @@
     }
     .nav-arrow-btn:hover:not(:disabled) { background: var(--sakura-pink-soft); border-color: var(--sakura-pink-deep); }
     .nav-arrow-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .mobile-index-btn {
+      display: none;
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 10px;
+      border: 1px solid #C0CCE0;
+      background: #EEF2F8;
+      color: #283655;
+      font-size: 12px;
+      font-weight: 800;
+      font-family: inherit;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .mobile-sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 31, 38, 0.45);
+      backdrop-filter: blur(2px);
+      z-index: 290;
+    }
+    .mobile-sidebar-backdrop.is-open { display: block; }
+    .mobile-sidebar-close-row {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #E2E8F0;
+    }
+    @media (max-width: 900px) {
+      .header-inner { padding: 0 12px; gap: 8px; }
+      .header-nav-btn { height: 34px; padding: 0 10px; font-size: 12px; }
+      .header-title-box h1 { font-size: 0.9rem; }
+      .furigana-toggle-btn { height: 34px; padding: 0 8px 0 10px; font-size: 11.5px; gap: 6px; }
+      .mobile-index-btn { display: inline-flex; height: 34px; }
+      .main-layout { grid-template-columns: 1fr; padding: 12px; gap: 14px; }
+      .sidebar-panel {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        bottom: 0 !important;
+        width: min(86vw, 340px) !important;
+        height: 100dvh !important;
+        border-radius: 0 !important;
+        z-index: 300 !important;
+        transform: translateX(-108%);
+        transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+        box-shadow: none !important;
+      }
+      .sidebar-panel.is-mobile-open {
+        transform: translateX(0);
+        box-shadow: 8px 0 32px rgba(30, 31, 38, 0.24) !important;
+      }
+      .mobile-sidebar-close-row { display: flex; }
+    }
+    @media (max-width: 600px) {
+      .header-title-box h1 { font-size: 0.84rem; }
+      .sticky-bottom-nav { padding: 8px 10px; gap: 6px; }
+      .nav-arrow-btn { padding: 7px 10px; font-size: 12px; white-space: nowrap; flex-shrink: 0; }
+      #stickyLessonTitle { font-size: 12.5px !important; text-align: center; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    }
   </style>
 </head>
 <body>
@@ -542,6 +607,7 @@
     <div class="header-inner">
       <div class="header-left">
         <a href="jlpt_practice.html?method=grammar_tb" class="header-nav-btn">← 戻る</a>
+        <button type="button" class="mobile-index-btn" onclick="openMobileGrammarSidebar()" aria-label="文法一覧を開く"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg><span>一覧</span></button>
         <div class="header-title-box">
           <h1>JLPT N3 文法マスターテキスト</h1>
         </div>
@@ -557,9 +623,15 @@
 
   <!-- Main Layout -->
   <div class="main-layout">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="mobileSidebarBackdrop" class="mobile-sidebar-backdrop" onclick="closeMobileGrammarSidebar()"></div>
     <!-- Sidebar -->
-    <aside class="sidebar-panel">
+    <aside class="sidebar-panel" id="grammarSidebarPanel">
       <div class="sidebar-top">
+        <div class="mobile-sidebar-close-row">
+          <span style="font-size:13px; font-weight:800; color:#283655;">JLPT N3 文法一覧</span>
+          <button type="button" onclick="closeMobileGrammarSidebar()" style="border:none; background:#F1F5F9; color:#334155; width:30px; height:30px; border-radius:8px; font-size:14px; font-weight:800; cursor:pointer;" aria-label="閉じる">✕</button>
+        </div>
         <div class="sidebar-search-wrap">
           <span class="sidebar-search-icon">🔍</span>
           <input type="text" id="sidebarSearchInput" class="sidebar-search-input" placeholder="N3文法を検索（名前・意味・読み）..." oninput="handleSearch(this.value)">
@@ -1132,11 +1204,25 @@
       });
     }
 
+    function openMobileGrammarSidebar() {
+      const p = document.getElementById('grammarSidebarPanel');
+      const b = document.getElementById('mobileSidebarBackdrop');
+      if (p) p.classList.add('is-mobile-open');
+      if (b) b.classList.add('is-open');
+    }
+    function closeMobileGrammarSidebar() {
+      const p = document.getElementById('grammarSidebarPanel');
+      const b = document.getElementById('mobileSidebarBackdrop');
+      if (p) p.classList.remove('is-mobile-open');
+      if (b) b.classList.remove('is-open');
+    }
+
     function selectGrammar(gid) {
       currentGid = gid;
       renderSidebar();
       renderLessonContent(gid);
       updateStickyNav();
+      if (typeof closeMobileGrammarSidebar === 'function') closeMobileGrammarSidebar();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 

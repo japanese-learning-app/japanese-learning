@@ -5396,6 +5396,67 @@ window.addEventListener('load', () => {
         ok("G107: 総合マイリストv2（ネイビー2カラム・左ドットなし・絵文字ゼロ線アイコン・4色完全連動・カード学習モード）＋全教材共通ネイビー帯保存カード（あとで復習→覚えた→先生に聞く＆メモ自動展開）＋public完全同期 OK (FIX-123)")
 
     # -----------------------------------------------------------------
+    # [G108] スマホ・タブレット全画面デザイン統一＆崩れ根治（白ヘッダー・3本線白インディゴ化・タブレット2行ヘッダー・ボトム5タブ・JLPT文法ドロワー・敬語/辞書/クイズ最適化） (FIX-124)
+    # -----------------------------------------------------------------
+    g108_issues = []
+    _app108 = read_text('app.html')
+    _pub108 = read_text('public/app.html')
+    _mir108 = read_text('📱_日本語学習アプリ.html')
+    if _app108 != _pub108 or _app108 != _mir108:
+        g108_issues.append("app.html / public/app.html / 📱_日本語学習アプリ.html が不一致")
+    for _tok108 in (
+        'header:not(.dp-header)',
+        'background: #FFFFFF !important;',
+        '@media (min-width: 768px) and (max-width: 1023px)',
+        'height: auto !important;',
+        '.dp-student-switch-bar {',
+        'class="dp-drawer-acct-btn"',
+        'id="dp-drawer-lang-ja"',
+        'id="dp-drawer-lang-en"',
+        'window.dpSetLang',
+        'id="dp-mob-media"',
+        'id="dp-mob-teacher_lessons"',
+        'um2-header-close-pc',
+    ):
+        if _tok108 not in _app108:
+            g108_issues.append(f"app.html にモバイル/タブレット保護要素 '{_tok108}' が欠落")
+    _drawer_start = _app108.find('<aside class="sidebar-drawer"')
+    _drawer_end = _app108.find('</aside>', _drawer_start) if _drawer_start != -1 else -1
+    _drawer_html = _app108[_drawer_start:_drawer_end] if _drawer_start != -1 and _drawer_end != -1 else ''
+    for _forb108 in ('#1486AD', '#EEF7FB', '#BDE0F2', '保有ポイント: <strong>120 pt</strong>'):
+        if _forb108 in _drawer_html:
+            g108_issues.append(f"app.html 3本線ドロワー内に旧デザイン残骸 '{_forb108}' が残存")
+    for _lv108 in ('n1', 'n2', 'n3', 'n4', 'n5'):
+        _gt108 = read_text(f'jlpt_{_lv108}_grammar_textbook.html')
+        if _gt108 != read_text(f'public/jlpt_{_lv108}_grammar_textbook.html'):
+            g108_issues.append(f"jlpt_{_lv108}_grammar_textbook.html と public/ が不一致")
+        for _greq in ('openMobileGrammarSidebar', 'closeMobileGrammarSidebar', 'mobile-index-btn', 'mobile-sidebar-backdrop'):
+            if _greq not in _gt108:
+                g108_issues.append(f"jlpt_{_lv108}_grammar_textbook.html に '{_greq}' が欠落")
+        for _kind108 in ('vocab_quiz', 'grammar_quiz', 'reading', 'listening', 'mock'):
+            _qf108 = f'jlpt_{_lv108}_{_kind108}.html'
+            _qt108 = read_text(_qf108)
+            if _qt108 != read_text(f'public/{_qf108}'):
+                g108_issues.append(f"{_qf108} と public/ が不一致")
+            if 'FIX-124' not in _qt108:
+                g108_issues.append(f"{_qf108} にモバイル最適化CSS(FIX-124)がありません")
+    for _other108, _chk108 in (
+        ('business_keigo.html', '.book-stats-summary { white-space: normal;'),
+        ('dictionary.html', '--navy-main: #283655;'),
+        ('jlpt_practice.html', 'max-width: 118px;'),
+        ('mypage.html', 'color: #283655;'),
+    ):
+        _ot108 = read_text(_other108)
+        if _ot108 != read_text(f'public/{_other108}'):
+            g108_issues.append(f"{_other108} と public/ が不一致")
+        if _chk108 not in _ot108:
+            g108_issues.append(f"{_other108} にモバイル/デザイン修正 '{_chk108}' がありません")
+    if g108_issues:
+        fail("G108: スマホ・タブレット全画面デザイン統一＆崩れ根治 (FIX-124)", "; ".join(g108_issues[:5]))
+    else:
+        ok("G108: スマホ・タブレット全画面デザイン統一（app.html白ヘッダー保護/高さ自動/タブレット2行ヘッダー/3本線白×濃紺刷新/下部5タブ・メディア復活/マイリスト重複×撤去＋JLPT文法テキストドロワー化＋JLPT各演習/敬語/辞書/マイページ最適化＋public同期）OK (FIX-124)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------
