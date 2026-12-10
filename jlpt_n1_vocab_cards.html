@@ -371,84 +371,82 @@
     <!-- RIGHT / MAIN COLUMN: FLASHCARD ARENA -->
     <section class="flex-1 w-full min-w-0 flex flex-col justify-start">
       
-      <!-- RANDOM TEST BAR (Plan A: Slim & Clean 1-Row Control) -->
-      <div id="randomTestBar" class="bg-white rounded-2xl px-3.5 py-2.5 border border-softBorder shadow-[0_2px_8px_rgba(30,31,38,0.03)] mb-2 transition-all">
-        <!-- 通常時: テスト開始コントロール -->
-        <div id="testStartControls" class="flex items-center justify-between flex-wrap gap-2">
-          <div class="flex items-center gap-2">
-            <span class="text-xs font-extrabold text-darkNavyText">ランダム実力テスト</span>
+      <!-- UNIFIED 1-ROW TOP BAR (Left: Narrow ランダム実力テスト / Right: 英➔日・シャッフル・EN / 進捗数字は非表示) -->
+      <span id="cardProgressText" class="hidden" aria-hidden="true">1 / 55</span>
+      <span id="cardProgressPercent" class="hidden" aria-hidden="true">(2%)</span>
+      <div id="jlptTopUnifiedRow" class="flex flex-wrap lg:flex-nowrap items-center justify-between gap-2 mb-2">
+        <!-- Left: Narrow Compact Random Test Box (幅を狭くして左寄り) -->
+        <div id="randomTestBar" class="bg-white rounded-2xl px-2.5 py-1.5 border border-softBorder shadow-[0_2px_8px_rgba(30,31,38,0.03)] w-full lg:w-auto shrink-0 transition-all">
+          <!-- 通常時: テスト開始コントロール -->
+          <div id="testStartControls" class="flex items-center flex-wrap gap-1.5">
+            <span class="text-[11px] font-extrabold text-darkNavyText whitespace-nowrap">ランダム実力テスト</span>
             <!-- 範囲切替ピル -->
-            <div class="inline-flex p-0.5 bg-[#F5F7FA] rounded-full border border-softBorder text-[10px] font-bold">
-              <button id="btnScopeAll" onclick="setTestScope('all')" class="px-2.5 py-0.5 rounded-full bg-deepNavy text-white transition cursor-pointer">全3,676語</button>
-              <button id="btnScopeCat" onclick="setTestScope('category')" class="px-2.5 py-0.5 rounded-full text-[#6E7B91] hover:text-deepNavy transition cursor-pointer">このカテゴリ</button>
+            <div class="inline-flex p-0.5 bg-[#F5F7FA] rounded-full border border-softBorder text-[10px] font-bold shrink-0">
+              <button id="btnScopeAll" onclick="setTestScope('all')" class="px-2 py-0.5 rounded-full bg-deepNavy text-white transition cursor-pointer whitespace-nowrap">全3,676語</button>
+              <button id="btnScopeCat" onclick="setTestScope('category')" class="px-2 py-0.5 rounded-full text-[#6E7B91] hover:text-deepNavy transition cursor-pointer whitespace-nowrap">このカテゴリ</button>
+            </div>
+            <!-- 出題数ボタン 10問 / 30問 / 50問 -->
+            <div class="flex items-center gap-1 shrink-0">
+              <button onclick="startRandomTest(10)" class="px-2 py-0.5 rounded-full bg-lightBlueBg hover:bg-deepNavy border border-pastelBorder hover:border-deepNavy text-deepNavy hover:text-white font-extrabold text-[11px] transition active:scale-95 cursor-pointer whitespace-nowrap" title="ランダム10問テスト">10問</button>
+              <button onclick="startRandomTest(30)" class="px-2 py-0.5 rounded-full bg-lightBlueBg hover:bg-deepNavy border border-pastelBorder hover:border-deepNavy text-deepNavy hover:text-white font-extrabold text-[11px] transition active:scale-95 cursor-pointer whitespace-nowrap" title="ランダム30問テスト">30問</button>
+              <button onclick="startRandomTest(50)" class="px-2 py-0.5 rounded-full bg-lightBlueBg hover:bg-deepNavy border border-pastelBorder hover:border-deepNavy text-deepNavy hover:text-white font-extrabold text-[11px] transition active:scale-95 cursor-pointer whitespace-nowrap" title="ランダム50問テスト">50問</button>
             </div>
           </div>
 
-          <!-- 出題数ボタン 10問 / 30問 / 50問 -->
-          <div class="flex items-center gap-1.5">
-            <button onclick="startRandomTest(10)" class="px-3 py-1 rounded-full bg-lightBlueBg hover:bg-deepNavy border border-pastelBorder hover:border-deepNavy text-deepNavy hover:text-white font-extrabold text-xs transition active:scale-95 cursor-pointer" title="ランダム10問テスト">10問</button>
-            <button onclick="startRandomTest(30)" class="px-3 py-1 rounded-full bg-lightBlueBg hover:bg-deepNavy border border-pastelBorder hover:border-deepNavy text-deepNavy hover:text-white font-extrabold text-xs transition active:scale-95 cursor-pointer" title="ランダム30問テスト">30問</button>
-            <button onclick="startRandomTest(50)" class="px-3 py-1 rounded-full bg-lightBlueBg hover:bg-deepNavy border border-pastelBorder hover:border-deepNavy text-deepNavy hover:text-white font-extrabold text-xs transition active:scale-95 cursor-pointer" title="ランダム50問テスト">50問</button>
-          </div>
-        </div>
-
-        <!-- テスト実施中の表示バー（アクティブ時） -->
-        <div id="testActiveControls" class="hidden flex items-center justify-between flex-wrap gap-2">
-          <div class="flex items-center gap-2.5">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="text-xs font-extrabold text-darkNavyText" id="testModeBannerTitle">ランダムテスト中 (1 / 10問)</span>
-                <span id="testScoreBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#EAF7F5] border border-[#A7DCD7] text-[#0B6B63]">覚えた 0 / 0回答</span>
-              </div>
-              <div class="w-40 sm:w-52 bg-lightBlueBg rounded-full h-1.5 mt-1 overflow-hidden">
-                <div id="testProgressBar" class="bg-deepNavy h-1.5 rounded-full transition-all duration-300" style="width: 10%"></div>
+          <!-- テスト実施中の表示バー（アクティブ時） -->
+          <div id="testActiveControls" class="hidden flex items-center justify-between flex-wrap gap-2">
+            <div class="flex items-center gap-2">
+              <div>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[11px] font-extrabold text-darkNavyText" id="testModeBannerTitle">ランダムテスト中 (1 / 10問)</span>
+                  <span id="testScoreBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#EAF7F5] border border-[#A7DCD7] text-[#0B6B63]">覚えた 0 / 0回答</span>
+                </div>
+                <div class="w-40 sm:w-48 bg-lightBlueBg rounded-full h-1.5 mt-1 overflow-hidden">
+                  <div id="testProgressBar" class="bg-deepNavy h-1.5 rounded-full transition-all duration-300" style="width: 10%"></div>
+                </div>
               </div>
             </div>
+
+            <button onclick="abortTest()" class="px-2.5 py-1 rounded-full bg-white hover:bg-lightBlueBg border border-softBorder hover:border-deepNavy text-[#4D648D] hover:text-deepNavy text-[11px] font-bold transition cursor-pointer">
+              テスト終了
+            </button>
           </div>
-
-          <button onclick="abortTest()" class="px-3 py-1 rounded-full bg-white hover:bg-lightBlueBg border border-softBorder hover:border-deepNavy text-[#4D648D] hover:text-deepNavy text-[11px] font-bold transition cursor-pointer">
-            テスト終了
-          </button>
         </div>
-      </div>
 
-      <!-- FLASHCARD TOOLBAR: PROGRESS & ACTIONS -->
-      <div class="flex items-center justify-between text-xs text-slate-600 font-medium px-1 mb-1">
-        <div class="flex items-center gap-2">
+        <!-- Right: Mobile Mini Pager (< md) + 英➔日 / シャッフル / EN (同1行に整列) -->
+        <div class="flex items-center justify-between lg:justify-end gap-1.5 w-full lg:w-auto shrink-0">
           <!-- スマホ専用: カード上の極小 ‹ 1/20 › ページャー -->
           <div id="mobileCardPager" class="flex md:hidden items-center gap-1 rounded-full px-1.5 py-0.5 bg-[#F1F5F9] border border-softBorder shrink-0">
             <button id="btnPrevMobile" type="button" onclick="prevCard()" class="w-6 h-6 rounded-full bg-white text-deepNavy font-extrabold text-sm leading-none flex items-center justify-center active:scale-90 transition shadow-2xs" title="Previous" aria-label="Previous card">‹</button>
             <span id="mobileCardPagerText" class="text-[11px] font-extrabold text-indigoMid px-1 tabular-nums">1 / 55</span>
             <button id="btnNextMobile" type="button" onclick="nextCard()" class="w-6 h-6 rounded-full bg-white text-deepNavy font-extrabold text-sm leading-none flex items-center justify-center active:scale-90 transition shadow-2xs" title="Next" aria-label="Next card">›</button>
           </div>
-          <span id="cardProgressText" class="hidden md:inline font-black text-darkNavyText text-sm">1 / 55</span>
-          <span id="cardProgressPercent" class="hidden md:inline text-[11px] text-slate-400 font-semibold">(2%)</span>
-        </div>
-        <div class="flex items-center space-x-1.5 sm:space-x-2">
-          <!-- Direction Mode Pill Button -->
-          <button id="btnDirectionPill" onclick="toggleStudyDirection()" class="px-3 py-1.5 rounded-full bg-white hover:bg-lightBlueBg border border-softBorder hover:border-deepNavy text-indigoMid hover:text-deepNavy font-bold text-[11px] flex items-center gap-1.5 transition active:scale-95 cursor-pointer" title="出題の向きを切り替え（日本語を見て英語 / 英語を見て日本語）">
-            <i data-lucide="repeat" class="w-3.5 h-3.5"></i>
-            <span id="directionPillText">英 ➔ 日</span>
-          </button>
-          <!-- Shuffle Button -->
-          <button onclick="shuffleActiveDeck()" title="並び順をシャッフル" class="px-2.5 py-1.5 rounded-full bg-white hover:bg-lightBlueBg border border-softBorder hover:border-deepNavy text-indigoMid hover:text-deepNavy transition flex items-center gap-1 text-[11px] font-bold">
-            <i data-lucide="shuffle" class="w-3.5 h-3.5 text-deepNavy"></i>
-            <span class="hidden sm:inline">シャッフル</span>
-          </button>
-          <!-- 11-Language Selector (シャッフルボタンの横) -->
-          <select id="jlptLangSelect" onchange="changeJlptDisplayLang(this.value)" title="表示言語 (11言語対応 / 先生モードは選択言語＋英語両表示)" class="px-2.5 py-1.5 rounded-full bg-white hover:border-deepNavy border border-softBorder text-darkNavyText text-[11px] font-bold focus:outline-none cursor-pointer max-w-[116px]">
-            <option value="en">🌐 EN</option>
-            <option value="id">Indonesia</option>
-            <option value="ko">한국어</option>
-            <option value="zh_HK">廣東話</option>
-            <option value="es">Español</option>
-            <option value="th">ภาษาไทย</option>
-            <option value="zh_CN">简体中文</option>
-            <option value="zh_TW">繁體中文</option>
-            <option value="de">Deutsch</option>
-            <option value="fr">Français</option>
-            <option value="vi">Tiếng Việt</option>
-          </select>
+          <div class="flex items-center gap-1.5 ml-auto">
+            <!-- Direction Mode Pill Button -->
+            <button id="btnDirectionPill" onclick="toggleStudyDirection()" class="px-2.5 py-1.5 rounded-full bg-white hover:bg-lightBlueBg border border-softBorder hover:border-deepNavy text-indigoMid hover:text-deepNavy font-bold text-[11px] flex items-center gap-1 transition active:scale-95 cursor-pointer whitespace-nowrap" title="出題の向きを切り替え（日本語を見て英語 / 英語を見て日本語）">
+              <i data-lucide="repeat" class="w-3.5 h-3.5"></i>
+              <span id="directionPillText">英 ➔ 日</span>
+            </button>
+            <!-- Shuffle Button -->
+            <button onclick="shuffleActiveDeck()" title="並び順をシャッフル" class="px-2.5 py-1.5 rounded-full bg-white hover:bg-lightBlueBg border border-softBorder hover:border-deepNavy text-indigoMid hover:text-deepNavy transition flex items-center gap-1 text-[11px] font-bold whitespace-nowrap cursor-pointer">
+              <i data-lucide="shuffle" class="w-3.5 h-3.5 text-deepNavy"></i>
+              <span class="hidden sm:inline">シャッフル</span>
+            </button>
+            <!-- 11-Language Selector -->
+            <select id="jlptLangSelect" onchange="changeJlptDisplayLang(this.value)" title="表示言語 (11言語対応 / 先生モードは選択言語＋英語両表示)" class="px-2.5 py-1.5 rounded-full bg-white hover:border-deepNavy border border-softBorder text-darkNavyText text-[11px] font-bold focus:outline-none cursor-pointer max-w-[108px]">
+              <option value="en">🌐 EN</option>
+              <option value="id">Indonesia</option>
+              <option value="ko">한국어</option>
+              <option value="zh_HK">廣東話</option>
+              <option value="es">Español</option>
+              <option value="th">ภาษาไทย</option>
+              <option value="zh_CN">简体中文</option>
+              <option value="zh_TW">繁體中文</option>
+              <option value="de">Deutsch</option>
+              <option value="fr">Français</option>
+              <option value="vi">Tiếng Việt</option>
+            </select>
+          </div>
         </div>
       </div>
 
@@ -465,7 +463,7 @@
           <div id="swipeBadgeLearned" class="swipe-badge-learned">覚えた</div>
 
           <!-- THE 3D CARD -->
-          <div id="flashcardElement" class="relative w-full h-[370px] sm:h-[395px] md:h-[min(500px,calc(100vh-235px))] lg:h-[min(520px,calc(100vh-235px))] md:min-h-[410px] rounded-2xl transition-transform duration-500 transform-style-3d shadow-[0_8px_28px_rgba(40,54,85,0.08)] bg-white select-none">
+          <div id="flashcardElement" class="relative w-full h-[370px] sm:h-[395px] md:h-[min(510px,calc(100vh-185px))] lg:h-[min(530px,calc(100vh-185px))] md:min-h-[410px] rounded-2xl transition-transform duration-500 transform-style-3d shadow-[0_8px_28px_rgba(40,54,85,0.08)] bg-white select-none">
           
           <!-- ================= FRONT FACE ================= -->
           <div id="cardFront" class="fc-card-front-plan-a absolute inset-0 w-full h-full rounded-2xl p-5 pt-6 bg-white border-[1.5px] border-pastelBorder flex flex-col justify-between backface-hidden overflow-hidden">

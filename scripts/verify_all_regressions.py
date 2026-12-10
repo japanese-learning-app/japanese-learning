@@ -4941,7 +4941,7 @@ window.addEventListener('load', () => {
         if _vc97 != read_text(f'public/jlpt_{_lv97}_vocab_cards.html'):
             g97_issues.append(f"jlpt_{_lv97}_vocab_cards.html と public/ が不一致です")
         for _vtok97 in (
-            'md:h-[min(500px,calc(100vh-235px))]',
+            'md:h-[min(510px,calc(100vh-185px))]',
             'id="mobileCardPager"',
             'id="mobileCardPagerText"',
             'id="mobileSwipeHint"',
@@ -5295,12 +5295,40 @@ window.addEventListener('load', () => {
         g105_issues.append("index.html のカード枠がビューポート適合高さ(calc(100vh-195px))になっていません")
     for _lv105 in ('n1', 'n2', 'n3', 'n4', 'n5'):
         _vc105 = read_text(f'jlpt_{_lv105}_vocab_cards.html')
-        if 'md:h-[min(500px,calc(100vh-235px))]' not in _vc105:
-            g105_issues.append(f"jlpt_{_lv105}_vocab_cards.html のカード枠がビューポート適合高さ(calc(100vh-235px))になっていません")
+        if 'md:h-[min(510px,calc(100vh-185px))]' not in _vc105:
+            g105_issues.append(f"jlpt_{_lv105}_vocab_cards.html のカード枠がビューポート適合高さ(calc(100vh-185px))になっていません")
     if g105_issues:
         fail("G105: ネイビーバー右横へ英⇄日・言語選択移設＆初期画面スクロールゼロ最適化 (FIX-121)", "; ".join(g105_issues[:5]))
     else:
         ok("G105: index.html(+public/)の『英⇄日』＆『言語選択』をネイビーバー右横(#ribbonCardControls)へ移設＋通常FC＆JLPT N1〜N5単語FCのカード高さをビューポート適合化し初期画面で『あとで復習』『覚えた』までスクロールゼロ表示 OK (FIX-121)")
+
+    # -----------------------------------------------------------------
+    # [G106] JLPT N1〜N5単語FC：ランダム実力テスト幅スリム＆左寄せ＋英➔日・シャッフル・ENを同1行統合＆1/2577進捗テキスト非表示化 (FIX-122)
+    # -----------------------------------------------------------------
+    g106_issues = []
+    for _lv106 in ('n1', 'n2', 'n3', 'n4', 'n5'):
+        _vc106 = read_text(f'jlpt_{_lv106}_vocab_cards.html')
+        if _vc106 != read_text(f'public/jlpt_{_lv106}_vocab_cards.html'):
+            g106_issues.append(f"jlpt_{_lv106}_vocab_cards.html と public/ が不一致です")
+        for _tok106 in (
+            'id="jlptTopUnifiedRow"',
+            'id="cardProgressText" class="hidden"',
+            'id="cardProgressPercent" class="hidden"',
+            'id="randomTestBar" class="bg-white rounded-2xl px-2.5 py-1.5 border border-softBorder shadow-[0_2px_8px_rgba(30,31,38,0.03)] w-full lg:w-auto shrink-0 transition-all"',
+            'md:h-[min(510px,calc(100vh-185px))] lg:h-[min(530px,calc(100vh-185px))]',
+        ):
+            if _tok106 not in _vc106:
+                g106_issues.append(f"jlpt_{_lv106}_vocab_cards.html に1行統合＆進捗非表示要素 '{_tok106}' が欠落しています")
+        _row_s = _vc106.find('id="jlptTopUnifiedRow"')
+        _row_e = _vc106.find('<!-- 3D FLIP FLASHCARD STAGE', _row_s) if _row_s != -1 else -1
+        _row_blk = _vc106[_row_s:_row_e] if (_row_s != -1 and _row_e != -1) else ''
+        for _rt106 in ('id="randomTestBar"', 'id="btnDirectionPill"', 'onclick="shuffleActiveDeck()"', 'id="jlptLangSelect"'):
+            if _rt106 not in _row_blk:
+                g106_issues.append(f"jlpt_{_lv106}_vocab_cards.html の #jlptTopUnifiedRow 内に '{_rt106}' が入っていません")
+    if g106_issues:
+        fail("G106: JLPT N1〜N5単語FC ランダムテストスリム化＆英➔日/シャッフル/EN同1行統合＆進捗非表示 (FIX-122)", "; ".join(g106_issues[:5]))
+    else:
+        ok("G106: JLPT N1〜N5単語FC全5画面(+public/) ランダム実力テストをスリム左寄せ化＋英➔日・シャッフル・ENを同1行(#jlptTopUnifiedRow)統合＋進捗数字(1/2577)非表示化＋初期表示で下ボタンまで全表示 OK (FIX-122)")
 
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)

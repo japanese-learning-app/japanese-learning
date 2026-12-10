@@ -1,7 +1,7 @@
 {
   "version": "2026-12-10",
-  "min_protected_fixes": 121,
-  "min_regression_checks": 134,
+  "min_protected_fixes": 122,
+  "min_regression_checks": 135,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -730,6 +730,12 @@
       "category": "通常FC「英⇄日」「言語選択」をネイビーバー右横へ移設＆PC/ノート画面初期表示で「あとで復習」「覚えた」までスクロールゼロ最適化",
       "requirement": "①index.html(+public/)の『英⇄日』(#btnToggleReverse)と12言語プルダウン(#cardLangSelect)をカード上からネイビーバー右横(#ribbonCardControls)へ移設し、PC表示時のカード上余白を0px化して全体を引き上げること。②通常FC(index.html)をmd:h-[min(510px,calc(100vh-195px))]、JLPT N1〜N5単語FC(jlpt_n1〜n5_vocab_cards.html)をmd:h-[min(500px,calc(100vh-235px))]へ最適化し、ノートPC画面でも開いた瞬間に『あとで復習』『覚えた』ボタンまでスクロール不要で押せるようにすること",
       "automated_check": "verify_all_regressions.py:G105"
+    },
+    {
+      "id": "FIX-122",
+      "category": "JLPT N1〜N5単語FC：ランダム実力テスト幅スリム＆左寄せ＋英➔日・シャッフル・ENを同1行統合＆1/2577進捗表示を非表示化",
+      "requirement": "jlpt_n1〜n5_vocab_cards.html(+public/)において、ランダム実力テストの白枠(#randomTestBar)をスリム化して左寄せにし、その右横に『英➔日』(#btnDirectionPill)・『シャッフル』・11言語プルダウン(#jlptLangSelect)を1行(#jlptTopUnifiedRow)へ統合すること。また『1 / 2577 (0%)』(#cardProgressText/#cardProgressPercent)を非表示(hidden)にし、浮いた縦スペース分カードと下2ボタンを引き上げて開いた瞬間に『あとで復習』『覚えた』までスクロールゼロで表示すること",
+      "automated_check": "verify_all_regressions.py:G106"
     }
   ]
 }
