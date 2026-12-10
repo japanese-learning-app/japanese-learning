@@ -1,7 +1,7 @@
 {
   "version": "2026-12-10",
-  "min_protected_fixes": 125,
-  "min_regression_checks": 138,
+  "min_protected_fixes": 126,
+  "min_regression_checks": 139,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -754,6 +754,12 @@
       "category": "フラッシュカード・テスト画面 2ステップ集中型UI刷新（和モダン濃紺×やさしいパステル・スマホ1画面最適化）",
       "requirement": "index.html / js/app.js(+public/)のテスト画面(#viewQuiz)をStep1設定(#quizSetupPanel: 1.テストの種類/2.出題範囲/3.問題数＋ヒント・ふりがなスイッチ)とStep2集中問題(#quizSessionPanel)の2ステップへ分離し、既存アプリ準拠の游ゴシック系フォント・軽やかな500〜600ウェイト・絵文字なしデザインへ統一すること。正解はやさしい淡いミントグリーン(#EDF8F4/#8EC8B5)、不正解はやわらかい桜ピンク(#FDF5F7/#E8AEB9)、「次の問題へ」は白背景・ネイビー文字とし、漢字の上ルビふりがな＋問題中1タップON/OFF、回答後の全4選択肢の意味＆音声表示、例文バー([例文]対象語下線＋[🔊]＋[訳 ∨]開閉)を備え、スマホでも1画面にすっきり収まる省スペースレイアウトとすること",
       "automated_check": "verify_all_regressions.py:G109"
+    },
+    {
+      "id": "FIX-126",
+      "category": "JLPT N1〜N5単語フラッシュカード全5画面：2ステップ集中型4択テストUI統一",
+      "requirement": "jlpt_n1〜n5_vocab_cards.html および共通エンジン js/jlpt_vocab_focus_quiz.js(+public/)へ、通常フラッシュカード(FIX-125)と完全同一仕様の2ステップ集中型4択テストUI（Step1設定：1.テストの種類[単語クイズ/例文穴埋め]・2.出題範囲[このカテゴリ/マイリスト/全単語]・3.問題数[10/20/30/50問]＋ヒント・ふりがなスイッチ／Step2集中問題：游ゴシック500〜600・絵文字なし・やさしいミントグリーン正解＆淡い桜ピンク不正解・白背景ネイビー『次の問題へ』ボタン・漢字上ルビ＆即ON/OFF・回答後全4択意味＆音声・例文[🔊][訳 ∨]バー・スマホ1画面最適化）を適用し、既存の1行統合バー(#jlptTopUnifiedRow)やカード表示を一切壊さず連携すること",
+      "automated_check": "verify_all_regressions.py:G110"
     }
   ]
 }

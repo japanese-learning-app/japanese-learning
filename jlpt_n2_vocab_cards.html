@@ -2060,6 +2060,29 @@
         else renderCard();
       });
     }
+    window._jlptFcQuizBridge = {
+      levelKey: JLPT_LEVEL_KEY,
+      getAllWords: () => allWords,
+      getCategories: () => categories,
+      getCurrentCatId: () => currentCatId,
+      getCurrentLang: () => currentJlptLang,
+      getTestScope: () => testState.scope,
+      setTestScope: (s) => { testState.scope = s; },
+      getStarredCards: () => getUnifiedStarredCards(),
+      getDisplayMeaning: (item) => {
+        const mp = getJlptDisplayMeaningPair(item);
+        return (mp && mp.primary) ? mp.primary : ((item && item.meaning) || '');
+      },
+      getExampleTrans: (item) => {
+        const nat = getJlptNativeExample(item, currentJlptLang);
+        return nat || ((item && item.ex_en) || '');
+      },
+      isFuriganaOn: () => isFuriganaOn,
+      toggleFurigana: () => { if (typeof window.toggleFurigana === 'function') window.toggleFurigana(); },
+      speak: (text) => { if (typeof speakText === 'function') speakText(text); },
+      showToast: (msg) => { if (typeof showToast === 'function') showToast(msg); }
+    };
+
     buildActiveDeck();
 
     // Render Lucide icons
@@ -2068,6 +2091,7 @@
     }
   })();
   </script>
+  <script src="js/jlpt_vocab_focus_quiz.js"></script>
 
 
 <!-- SmartDictionary Selection Toolbar & Dict Modal (JLPT Vocab Flashcards — 11 Languages) -->

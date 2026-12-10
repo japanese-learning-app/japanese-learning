@@ -5496,6 +5496,37 @@ window.addEventListener('load', () => {
     else:
         ok("G109: フラッシュカード・テスト画面 2ステップ集中型UI刷新（設定1→2→3分離・和モダン濃紺×やさしい緑/桜ピンク・漢字上ルビ＆即ON/OFF・回答後全4択意味＆音声・例文[🔊][訳∨]・白背景ネイビー次へ・スマホ1画面最適化＋public同期）OK (FIX-125)")
 
+    # [G110] JLPT N1〜N5単語FC全5画面テスト：2ステップ集中型4択テストUI統一（通常FC FIX-125同仕様・和モダン濃紺×やさしい緑/桜ピンク・上ルビON/OFF・全4択意味＆音声・例文[🔊][訳∨]・白背景ネイビー次へ・スマホ1画面最適化） (FIX-126)
+    g110_issues = []
+    _jfq110 = read_text('js/jlpt_vocab_focus_quiz.js')
+    if _jfq110 != read_text('public/js/jlpt_vocab_focus_quiz.js'):
+        g110_issues.append("js/jlpt_vocab_focus_quiz.js と public/js/jlpt_vocab_focus_quiz.js が不一致")
+    for _jreq110 in (
+        'id="jlptQuizSetupPanel"',
+        'id="jlptQuizSessionPanel"',
+        'bg-[#EDF8F4]',
+        'bg-[#FDF5F7]',
+        'border-[#E8AEB9]',
+        'bg-white hover:bg-[#EEF2F8] border border-[#C0CCE0]',
+        'jfq-target-underline',
+        'id="jfqBtnExTrans"',
+        'window.openJlptQuizSetup',
+        'window.startRandomTest',
+    ):
+        if _jreq110 not in _jfq110:
+            g110_issues.append(f"js/jlpt_vocab_focus_quiz.js に必須要素 '{_jreq110}' が欠落")
+    for _lv110 in ('n1', 'n2', 'n3', 'n4', 'n5'):
+        _fn110 = f'jlpt_{_lv110}_vocab_cards.html'
+        _txt110 = read_text(_fn110)
+        if _txt110 != read_text(f'public/{_fn110}'):
+            g110_issues.append(f"{_fn110} と public/{_fn110} が不一致")
+        if 'window._jlptFcQuizBridge' not in _txt110 or 'js/jlpt_vocab_focus_quiz.js' not in _txt110:
+            g110_issues.append(f"{_fn110} に2ステップ集中テスト連携(window._jlptFcQuizBridge / jlpt_vocab_focus_quiz.js)が欠落")
+    if g110_issues:
+        fail("G110: JLPT N1〜N5単語FC全5画面 2ステップ集中型4択テスト統一 (FIX-126)", "; ".join(g110_issues[:5]))
+    else:
+        ok("G110: JLPT N1〜N5単語FC全5画面(+public/)へ通常FC同一の2ステップ集中型4択テストUI（設定1→2→3分離・やさしい緑/桜ピンク・上ルビON/OFF・全4択意味＆音声・例文[🔊][訳∨]・白背景ネイビー次へ・スマホ1画面最適化）を完全展開＆同期 OK (FIX-126)")
+
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
