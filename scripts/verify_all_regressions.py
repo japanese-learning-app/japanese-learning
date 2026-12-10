@@ -3425,7 +3425,7 @@ window.addEventListener('load', () => {
     # [G58] JLPT N1〜N5単語カード言語プルダウン表示ラベル順＆root↔public完全一致保護 (FIX-074)
     # -----------------------------------------------------------------
     g58_issues = []
-    _exp_lbl58 = ['🌐 EN', 'Indonesia', '한국어', '廣東話', 'Español', 'ภาษาไทย', '简体中文', '繁體中文', 'Deutsch', 'Français', 'Tiếng Việt']
+    _exp_lbl58 = ['EN', 'Indonesia', '한국어', '廣東話', 'Español', 'ภาษาไทย', '简体中文', '繁體中文', 'Deutsch', 'Français', 'Tiếng Việt']
     for _lv58 in ('n1', 'n2', 'n3', 'n4', 'n5'):
         _vc58_r = read_text(f'jlpt_{_lv58}_vocab_cards.html')
         _vc58_p = read_text(f'public/jlpt_{_lv58}_vocab_cards.html')
@@ -3439,7 +3439,7 @@ window.addEventListener('load', () => {
     if g58_issues:
         fail("G58: JLPT N1〜N5単語カード言語プルダウン表示ラベル順＆public同期保護 (FIX-074)", "; ".join(g58_issues[:5]))
     else:
-        ok("G58: JLPT N1〜N5単語カード全5画面(+public/)の言語プルダウン表示ラベル順(🌐 EN先頭＋発音あいうえお順10言語)＆root↔public完全同期確認 OK (FIX-074)")
+        ok("G58: JLPT N1〜N5単語カード全5画面(+public/)の言語プルダウン表示ラベル順(EN先頭・絵文字なし＋発音あいうえお順10言語)＆root↔public完全同期確認 OK (FIX-074)")
 
     # -----------------------------------------------------------------
     # [G59] ログインモーダルをホーム統一インディゴネイビー(#283655)・控えめ角丸(12px)・絵文字＆説明文ゼロのシンプル「ID / パスワード」へ統一 (FIX-075)
@@ -5608,6 +5608,36 @@ window.addEventListener('load', () => {
         fail("G112: 「AI日記添削」＆「ニュースで学ぶ日本語」を準備中・押下不可へ統一 (FIX-128)", "; ".join(g112_issues[:5]))
     else:
         ok("G112: 実践タブ「AI日記添削」＆メディアタブ「ニュースで学ぶ日本語」（＋ホームニュースバナー）を『準備中』押下不可(dp-coming-soon / aria-disabled / pointer-events:none)へ統一＆public/スマホミラー同期＋実Chrome E2E OK (FIX-128)")
+
+    # -----------------------------------------------------------------
+    # [G113] 3本線メニューを元デザイン案の超シンプル構成へ統一＆全言語プルダウン「EN」の地球絵文字(🌐)撤去 (FIX-129)
+    # -----------------------------------------------------------------
+    g113_issues = []
+    _app113 = read_text('app.html')
+    _drw_s113 = _app113.find('<aside class="sidebar-drawer"')
+    _drw_e113 = _app113.find('</aside>', _drw_s113) if _drw_s113 != -1 else -1
+    _drw113 = _app113[_drw_s113:_drw_e113] if _drw_s113 != -1 and _drw_e113 != -1 else ''
+    for _req113 in ('id="dp-sidebar-acct-name"', 'id="dp-drawer-guide-lbl"', 'id="dp-drawer-faq-lbl"', 'id="dp-drawer-lang-ja"', 'id="dp-drawer-lang-en"', '利用規約', '個人情報保護方針', '特定商取引法に基づく表記', '© 日本語アプリ'):
+        if _req113 not in _drw113:
+            g113_issues.append(f"app.html 3本線ドロワーに必須シンプル要素 '{_req113}' が欠落")
+    for _forb113 in ('class="dp-sidebar-login-strip"', '学習メニュー', '設定・マイページ'):
+        if _forb113 in _drw113:
+            g113_issues.append(f"app.html 3本線ドロワーに不要項目 '{_forb113}' が残存")
+    if 'id="modal-faq"' not in _app113:
+        g113_issues.append("app.html に FAQ モーダル(#modal-faq)がありません")
+    for _fn113 in ('index.html', 'jlpt_n1_vocab_cards.html', 'jlpt_n2_vocab_cards.html', 'jlpt_n3_vocab_cards.html', 'jlpt_n4_vocab_cards.html', 'jlpt_n5_vocab_cards.html'):
+        _r113 = read_text(_fn113)
+        _p113 = read_text(f'public/{_fn113}')
+        if _r113 != _p113:
+            g113_issues.append(f"{_fn113} と public/{_fn113} が不一致")
+        if '<option value="en">🌐 EN</option>' in _r113:
+            g113_issues.append(f"{_fn113} に削除指定の地球絵文字 '🌐 EN' が残存")
+        if '<option value="en">EN</option>' not in _r113:
+            g113_issues.append(f"{_fn113} に '<option value=\"en\">EN</option>' がありません")
+    if g113_issues:
+        fail("G113: 3本線メニュー超シンプル化＆ENプルダウン地球絵文字撤去 (FIX-129)", "; ".join(g113_issues[:5]))
+    else:
+        ok("G113: app.html 3本線メニューを元デザイン案通りの超シンプル構成（マイアカウント＋マイリスト/スマート復習/学習の進捗＋表示言語/使い方ガイド/よくある質問＋法的フッター）へ統一＆index.html/JLPT N1〜N5単語カードの『🌐 EN』→『EN』絵文字撤去＋public完全同期 OK (FIX-129)")
 
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
