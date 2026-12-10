@@ -4920,7 +4920,7 @@ window.addEventListener('load', () => {
     if _appjs97 != read_text('public/js/app.js'):
         g97_issues.append("js/app.js と public/js/app.js が不一致です")
     for _tok97 in (
-        'md:h-[520px] lg:h-[540px]',
+        'md:h-[min(510px,calc(100vh-195px))]',
         'id="mobileCardPager"',
         'id="mobileCardPagerText"',
         'id="btnPrevMobile"',
@@ -4941,7 +4941,7 @@ window.addEventListener('load', () => {
         if _vc97 != read_text(f'public/jlpt_{_lv97}_vocab_cards.html'):
             g97_issues.append(f"jlpt_{_lv97}_vocab_cards.html と public/ が不一致です")
         for _vtok97 in (
-            'md:h-[520px] lg:h-[540px]',
+            'md:h-[min(500px,calc(100vh-235px))]',
             'id="mobileCardPager"',
             'id="mobileCardPagerText"',
             'id="mobileSwipeHint"',
@@ -5277,6 +5277,30 @@ window.addEventListener('load', () => {
         fail("G104: かな練習プリント(PDF)全シート見出し＆指示文の英語併記 (FIX-120)", "; ".join(g104_issues[:5]))
     else:
         ok("G104: かな練習プリント(PDF)の全シート見出し直下＆右側指示文直下に初級者向け英語併記(kana-sheet-title-en / kana-sheet-note-en)完備＆public同期 OK (FIX-120)")
+
+    # -----------------------------------------------------------------
+    # [G105] 通常FC「英⇄日」「言語選択」をネイビーバー右横(#ribbonCardControls)へ移設＆PC/ノート画面初期表示で「あとで復習」「覚えた」までスクロールゼロ化 (FIX-121)
+    # -----------------------------------------------------------------
+    g105_issues = []
+    _idx105 = read_text('index.html')
+    if _idx105 != read_text('public/index.html'):
+        g105_issues.append("index.html と public/index.html が不一致です")
+    _rib_s = _idx105.find('class="w-full bg-deepNavy text-white"')
+    _rib_e = _idx105.find('<main id="mainContainer"', _rib_s) if _rib_s != -1 else -1
+    _rib_blk = _idx105[_rib_s:_rib_e] if (_rib_s != -1 and _rib_e != -1) else ''
+    for _rtok105 in ('id="ribbonCardControls"', 'id="btnToggleReverse"', 'id="cardLangSelect"'):
+        if _rtok105 not in _rib_blk:
+            g105_issues.append(f"index.html のネイビーバー内に '{_rtok105}' が配置されていません")
+    if 'md:h-[min(510px,calc(100vh-195px))]' not in _idx105:
+        g105_issues.append("index.html のカード枠がビューポート適合高さ(calc(100vh-195px))になっていません")
+    for _lv105 in ('n1', 'n2', 'n3', 'n4', 'n5'):
+        _vc105 = read_text(f'jlpt_{_lv105}_vocab_cards.html')
+        if 'md:h-[min(500px,calc(100vh-235px))]' not in _vc105:
+            g105_issues.append(f"jlpt_{_lv105}_vocab_cards.html のカード枠がビューポート適合高さ(calc(100vh-235px))になっていません")
+    if g105_issues:
+        fail("G105: ネイビーバー右横へ英⇄日・言語選択移設＆初期画面スクロールゼロ最適化 (FIX-121)", "; ".join(g105_issues[:5]))
+    else:
+        ok("G105: index.html(+public/)の『英⇄日』＆『言語選択』をネイビーバー右横(#ribbonCardControls)へ移設＋通常FC＆JLPT N1〜N5単語FCのカード高さをビューポート適合化し初期画面で『あとで復習』『覚えた』までスクロールゼロ表示 OK (FIX-121)")
 
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)

@@ -6809,7 +6809,7 @@
   // --- Data Loading & Persistence ---
   function initData() {
     // Master data version check to ensure newly added cards & furigana updates are immediately visible
-    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261210_1202';
+    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261210_1254';
     const savedVersion = localStorage.getItem('haku_vocab_version');
 
     // 🛡️ Active Auto-Heal: Purge/clean any cards in localStorage where meaning was polluted with "vs" distinction
@@ -8429,8 +8429,8 @@
       }
       if (mainContainer) {
         mainContainer.className = isDesktop
-          ? 'flex-1 w-full max-w-6xl mx-auto p-3 sm:p-4 transition-all'
-          : 'flex-1 w-full max-w-md mx-auto p-3 sm:p-4 transition-all';
+          ? 'flex-1 w-full max-w-6xl mx-auto px-3 sm:px-4 pt-2.5 pb-3 transition-all'
+          : 'flex-1 w-full max-w-md mx-auto px-3 pt-2.5 pb-4 transition-all';
       }
 
       // 2. Flashcard side-by-side flex layout on PC & Tablet

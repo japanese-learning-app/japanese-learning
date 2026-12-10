@@ -456,30 +456,53 @@
     </div>
   </header>
 
-  <!-- Navigation Tabs (Plan A: Home Unified Deep Indigo Ribbon Bar) -->
+  <!-- Navigation Tabs (Plan A: Home Unified Deep Indigo Ribbon Bar + Right Card Controls) -->
   <div class="w-full bg-deepNavy text-white">
-    <nav class="px-2 sm:px-3 py-1.5 sm:py-2 flex justify-center text-[11px] sm:text-xs font-bold gap-1 sm:gap-2 max-w-4xl mx-auto w-full overflow-x-auto no-scrollbar">
-      <button id="navStudy" class="flex-1 max-w-[160px] py-1.5 sm:py-2 px-1.5 sm:px-3 rounded-lg text-white bg-white/20 border border-white/25 flex items-center justify-center gap-1 sm:gap-1.5 transition shrink-0 whitespace-nowrap">
-        <i data-lucide="layers" class="w-3.5 h-3.5 shrink-0"></i>
-        <span id="navStudyLabel">カード</span>
-      </button>
-      <button id="navQuiz" class="flex-1 max-w-[160px] py-1.5 sm:py-2 px-1.5 sm:px-3 rounded-lg border border-transparent hover:bg-white/10 text-white/80 hover:text-white flex items-center justify-center gap-1 sm:gap-1.5 transition shrink-0 whitespace-nowrap">
-        <i data-lucide="help-circle" class="w-3.5 h-3.5 shrink-0"></i>
-        <span id="navQuizLabel">テスト</span>
-      </button>
-      <button id="navMylist" class="flex-1 max-w-[160px] py-1.5 sm:py-2 px-1.5 sm:px-3 rounded-lg border border-transparent hover:bg-white/10 text-white/80 hover:text-white flex items-center justify-center gap-1 sm:gap-1.5 transition shrink-0 whitespace-nowrap">
-        <i data-lucide="star" class="w-3.5 h-3.5 text-[#FFF4C2] shrink-0"></i>
-        <span><span id="navMylistLabel">マイリスト</span> (<span id="mylistCountBadge">0</span>)</span>
-      </button>
-      <button id="navJlpt" class="flex-1 max-w-[160px] py-1.5 sm:py-2 px-1.5 sm:px-3 rounded-lg border border-transparent hover:bg-white/10 text-white/80 hover:text-white flex items-center justify-center gap-1 sm:gap-1.5 transition shrink-0 whitespace-nowrap">
-        <i data-lucide="book-open" class="w-3.5 h-3.5 shrink-0"></i>
-        <span id="navJlptLabel">JLPT</span>
-      </button>
-    </nav>
+    <div class="max-w-6xl mx-auto px-2 sm:px-4 py-1.5 flex flex-col md:flex-row md:items-center md:justify-between gap-1.5 md:gap-3 w-full">
+      <nav class="flex justify-center md:justify-start text-[11px] sm:text-xs font-bold gap-1 sm:gap-2 flex-1 min-w-0 overflow-x-auto no-scrollbar">
+        <button id="navStudy" class="flex-1 md:flex-none md:min-w-[116px] max-w-[160px] py-1.5 px-2 sm:px-3.5 rounded-lg text-white bg-white/20 border border-white/25 flex items-center justify-center gap-1 sm:gap-1.5 transition shrink-0 whitespace-nowrap">
+          <i data-lucide="layers" class="w-3.5 h-3.5 shrink-0"></i>
+          <span id="navStudyLabel">カード</span>
+        </button>
+        <button id="navQuiz" class="flex-1 md:flex-none md:min-w-[104px] max-w-[160px] py-1.5 px-2 sm:px-3.5 rounded-lg border border-transparent hover:bg-white/10 text-white/80 hover:text-white flex items-center justify-center gap-1 sm:gap-1.5 transition shrink-0 whitespace-nowrap">
+          <i data-lucide="help-circle" class="w-3.5 h-3.5 shrink-0"></i>
+          <span id="navQuizLabel">テスト</span>
+        </button>
+        <button id="navMylist" class="flex-1 md:flex-none md:min-w-[128px] max-w-[160px] py-1.5 px-2 sm:px-3.5 rounded-lg border border-transparent hover:bg-white/10 text-white/80 hover:text-white flex items-center justify-center gap-1 sm:gap-1.5 transition shrink-0 whitespace-nowrap">
+          <i data-lucide="star" class="w-3.5 h-3.5 text-[#FFF4C2] shrink-0"></i>
+          <span><span id="navMylistLabel">マイリスト</span> (<span id="mylistCountBadge">0</span>)</span>
+        </button>
+        <button id="navJlpt" class="flex-1 md:flex-none md:min-w-[96px] max-w-[160px] py-1.5 px-2 sm:px-3.5 rounded-lg border border-transparent hover:bg-white/10 text-white/80 hover:text-white flex items-center justify-center gap-1 sm:gap-1.5 transition shrink-0 whitespace-nowrap">
+          <i data-lucide="book-open" class="w-3.5 h-3.5 shrink-0"></i>
+          <span id="navJlptLabel">JLPT</span>
+        </button>
+      </nav>
+      <!-- 右横: 英⇄日切替 ＆ 12言語プルダウン（カード上行をなくして初期表示で下ボタンまで全表示） -->
+      <div id="ribbonCardControls" class="flex items-center justify-end gap-1.5 sm:gap-2 shrink-0 border-t border-white/10 pt-1.5 md:border-t-0 md:pt-0">
+        <button id="btnToggleReverse" class="shrink-0 flex items-center space-x-1 px-3 py-1 rounded-full border border-white/30 bg-white/15 hover:bg-white/25 text-white font-bold transition text-[11px] active:scale-95 cursor-pointer" title="表面・裏面の言語を切り替え">
+          <i data-lucide="arrow-left-right" class="w-3 h-3 text-white"></i>
+          <span id="reverseModeLabel">英 ⇄ 日</span>
+        </button>
+        <select id="cardLangSelect" title="言語選択 (12言語対応)" aria-label="言語選択" class="shrink-0 px-3 py-1 rounded-full border border-white/30 bg-white text-darkNavyText font-bold hover:border-white transition text-[11px] focus:outline-none focus:ring-1 focus:ring-white cursor-pointer max-w-[132px]">
+          <option value="en">🌐 EN</option>
+          <option value="id">Indonesia</option>
+          <option value="ko">한국어</option>
+          <option value="zh_HK">廣東話</option>
+          <option value="es">Español</option>
+          <option value="th">ภาษาไทย</option>
+          <option value="zh_CN">简体中文</option>
+          <option value="zh_TW">繁體中文</option>
+          <option value="de">Deutsch</option>
+          <option value="ja">日本語</option>
+          <option value="fr">Français</option>
+          <option value="vi">Tiếng Việt</option>
+        </select>
+      </div>
+    </div>
   </div>
 
   <!-- MAIN APP CONTAINER (PC: 2-Column Responsive Layout / Mobile: 1-Column) -->
-  <main id="mainContainer" class="flex-1 w-full max-w-5xl mx-auto p-3 sm:p-4 pb-32 sm:pb-8 transition-all">
+  <main id="mainContainer" class="flex-1 w-full max-w-6xl mx-auto px-3 sm:px-4 pt-2.5 pb-28 sm:pb-4 transition-all">
 
     <!-- ==================== VIEW 1: FLASHCARDS + VOCAB DICTIONARY ==================== -->
     <div id="viewFlashcards" class="w-full flex flex-col md:flex-row md:items-start gap-4">
@@ -501,10 +524,10 @@
       </aside>
 
       <!-- RIGHT COLUMN: INTERACTIVE FLASHCARD CORE -->
-      <section class="flex-1 w-full min-w-0 max-w-md mx-auto md:max-w-none flex flex-col justify-between min-h-[540px]">
+      <section class="flex-1 w-full min-w-0 max-w-md mx-auto md:max-w-none flex flex-col justify-start">
         
         <!-- Folder / Unit Panels & Active Study Strip -->
-        <div class="mb-1.5 space-y-2">
+        <div class="mb-1.5 md:mb-0 space-y-2">
           <!-- LEVEL 1: Folder Card Grid (Mobile only fallback when sidebar is hidden on small screens) -->
           <div id="folderOverviewPanel" class="md:hidden bg-white rounded-2xl p-3.5 border border-softBorder shadow-[0_2px_10px_rgba(30,31,38,0.03)] space-y-2.5">
             <div class="flex items-center justify-between pb-2 border-b border-softBorder">
@@ -571,42 +594,22 @@
         </div>
 
         <!-- Compact Direction & Language Bar (1/2310・進捗バー非表示、裏表切り替え＋言語選択プルダウンをスッキリ配置) -->
-        <!-- Card Top Bar: Mobile Mini Pager (‹ 1/20 ›) + Reverse Toggle & 12-Lang Select -->
-        <div class="flex items-center justify-between md:justify-end gap-2 mb-2 px-1">
-          <span id="cardProgressText" class="hidden" aria-hidden="true">1 / 50</span>
-          <div class="hidden" aria-hidden="true">
-            <div id="cardProgressBar" style="width: 0%;"></div>
-          </div>
+        <!-- Card Top Bar: Mobile Mini Pager only (PC版は英⇄日・言語をネイビーバー右横へ移設済みのため0px) -->
+        <span id="cardProgressText" class="hidden" aria-hidden="true">1 / 50</span>
+        <div class="hidden" aria-hidden="true">
+          <div id="cardProgressBar" style="width: 0%;"></div>
+        </div>
+        <div class="flex md:hidden items-center justify-start gap-2 mb-1.5 px-1">
           <!-- スマホ専用: カード上の極小 ‹ 1/20 › ページャー -->
           <div id="mobileCardPager" class="flex md:hidden items-center gap-1 rounded-full px-1.5 py-0.5 bg-[#F1F5F9] border border-softBorder shrink-0">
             <button id="btnPrevMobile" type="button" class="w-6 h-6 rounded-full bg-white text-deepNavy font-extrabold text-sm leading-none flex items-center justify-center active:scale-90 transition shadow-2xs" title="Previous" aria-label="Previous card">‹</button>
             <span id="mobileCardPagerText" class="text-[11px] font-extrabold text-indigoMid px-1 tabular-nums">1 / 50</span>
             <button id="btnNextMobile" type="button" class="w-6 h-6 rounded-full bg-white text-deepNavy font-extrabold text-sm leading-none flex items-center justify-center active:scale-90 transition shadow-2xs" title="Next" aria-label="Next card">›</button>
           </div>
-          <div class="flex items-center gap-1.5 sm:gap-2">
-            <button id="btnToggleReverse" class="shrink-0 flex items-center space-x-1 px-3 py-1.5 rounded-full border border-softBorder bg-white text-indigoMid font-bold hover:border-deepNavy hover:bg-lightBlueBg hover:text-deepNavy transition text-[11px] active:scale-95" title="表面・裏面の言語を切り替え">
-              <i data-lucide="arrow-left-right" class="w-3 h-3 text-deepNavy"></i>
-              <span id="reverseModeLabel">英 ⇄ 日</span>
-            </button>
-            <select id="cardLangSelect" title="言語選択 (12言語対応)" aria-label="言語選択" class="shrink-0 px-3 py-1.5 rounded-full border border-softBorder bg-white text-darkNavyText font-bold hover:border-deepNavy transition text-[11px] focus:outline-none focus:ring-1 focus:ring-deepNavy cursor-pointer max-w-[132px]">
-              <option value="en">🌐 EN</option>
-              <option value="id">Indonesia</option>
-              <option value="ko">한국어</option>
-              <option value="zh_HK">廣東話</option>
-              <option value="es">Español</option>
-              <option value="th">ภาษาไทย</option>
-              <option value="zh_CN">简体中文</option>
-              <option value="zh_TW">繁體中文</option>
-              <option value="de">Deutsch</option>
-              <option value="ja">日本語</option>
-              <option value="fr">Français</option>
-              <option value="vi">Tiếng Việt</option>
-            </select>
-          </div>
         </div>
 
-        <!-- 3D FLIP CARD STAGE (PC/Tablet: 左右丸矢印 + 拡大520〜540px枠 / Mobile: 全幅スワイプ対応) -->
-        <div class="flex items-center gap-3 lg:gap-4 my-1">
+        <!-- 3D FLIP CARD STAGE (PC/Tablet: 左右丸矢印 + ビューポート適合の拡大枠 / Mobile: 全幅スワイプ対応) -->
+        <div class="flex items-center gap-3 lg:gap-4 mt-0 mb-1">
           <!-- PC/Tablet Left Circular Arrow (前へ) -->
           <button id="btnPrev" type="button" class="hidden md:flex w-11 h-11 lg:w-12 lg:h-12 rounded-full bg-white border-[1.5px] border-softBorder hover:border-deepNavy hover:bg-lightBlueBg text-deepNavy items-center justify-center transition shadow-xs active:scale-95 shrink-0 cursor-pointer" title="Previous [←]" aria-label="Previous card">
             <i data-lucide="chevron-left" class="w-5 h-5 stroke-[2.5] shrink-0"></i>
@@ -618,7 +621,7 @@
             <div id="swipeBadgeReview" class="swipe-badge-review">Next →</div>
             <div id="swipeBadgeLearned" class="swipe-badge-learned">← Back</div>
 
-            <div id="flashcardElement" class="relative w-full h-[370px] sm:h-[395px] md:h-[520px] lg:h-[540px] rounded-2xl transition-transform duration-500 transform-style-3d shadow-[0_8px_28px_rgba(40,54,85,0.08)] bg-white select-none">
+            <div id="flashcardElement" class="relative w-full h-[370px] sm:h-[395px] md:h-[min(510px,calc(100vh-195px))] lg:h-[min(530px,calc(100vh-195px))] md:min-h-[420px] rounded-2xl transition-transform duration-500 transform-style-3d shadow-[0_8px_28px_rgba(40,54,85,0.08)] bg-white select-none">
 
             <!-- FRONT FACE -->
             <div id="cardFront" class="fc-card-front-plan-a absolute inset-0 w-full h-full rounded-2xl p-5 pt-6 bg-white border-[1.5px] border-pastelBorder flex flex-col justify-between backface-hidden overflow-hidden">
@@ -724,15 +727,15 @@
           </button>
         </div>
 
-        <!-- Bottom Hero 2 Judgment Buttons (All Devices: あとで復習 / 覚えた) -->
-        <div class="mt-3.5 max-w-lg mx-auto w-full grid grid-cols-2 gap-2.5 sm:gap-3">
+        <!-- Bottom Hero 2 Judgment Buttons (All Devices: あとで復習 / 覚えた — 初期画面でスクロールゼロ) -->
+        <div class="mt-2.5 max-w-lg mx-auto w-full grid grid-cols-2 gap-2.5 sm:gap-3">
           <!-- あとで復習 (Y1: バニラクリーム系) -->
-          <button id="btnMarkReview" type="button" class="flex h-12 px-4 rounded-full bg-[#FFFDF2] hover:bg-[#FBF4D4] border-[1.5px] border-[#E7DDA8] text-[#7C6A2A] font-extrabold items-center justify-center transition active:scale-95 text-sm whitespace-nowrap shadow-2xs cursor-pointer" title="Review later [1]">
+          <button id="btnMarkReview" type="button" class="flex h-11 sm:h-12 px-4 rounded-full bg-[#FFFDF2] hover:bg-[#FBF4D4] border-[1.5px] border-[#E7DDA8] text-[#7C6A2A] font-extrabold items-center justify-center transition active:scale-95 text-sm whitespace-nowrap shadow-2xs cursor-pointer" title="Review later [1]">
             <span id="btnMarkReviewLabel">あとで復習</span>
           </button>
 
           <!-- 覚えた (案1: ティールブルー系) -->
-          <button id="btnMarkKnown" type="button" class="flex h-12 px-4 rounded-full bg-[#EDF7F9] hover:bg-[#D8F0F4] border-[1.5px] border-[#8ECDD9] text-[#0F6B7D] font-extrabold items-center justify-center transition active:scale-95 text-sm whitespace-nowrap shadow-2xs cursor-pointer" title="Learned [2]">
+          <button id="btnMarkKnown" type="button" class="flex h-11 sm:h-12 px-4 rounded-full bg-[#EDF7F9] hover:bg-[#D8F0F4] border-[1.5px] border-[#8ECDD9] text-[#0F6B7D] font-extrabold items-center justify-center transition active:scale-95 text-sm whitespace-nowrap shadow-2xs cursor-pointer" title="Learned [2]">
             <span id="btnMarkKnownLabel">覚えた</span>
           </button>
         </div>
@@ -742,8 +745,8 @@
           ← Swipe left for Next · Swipe right for Back →
         </p>
 
-        <!-- Mobile Bottom Scroll Space (ユーザー要望: スマホでカードとボタンを中心までスクロールできるようにする広々とした背景余白) -->
-        <div class="h-44 sm:h-16 md:h-6 w-full shrink-0 pointer-events-none" aria-hidden="true"></div>
+        <!-- Mobile Bottom Scroll Space (PC版は不要なので0px・スマホのみ下部余白) -->
+        <div class="h-36 sm:h-12 md:hidden w-full shrink-0 pointer-events-none" aria-hidden="true"></div>
       </section>
 
     </div>
@@ -1625,19 +1628,19 @@
   <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js" defer></script>
 
   <!-- Core Flashcard Scripts (Parallel high-priority download + ordered execution via defer for instant startup) -->
-  <script src="database/r2_tts_manifest.js?v=20261210_1202" defer fetchpriority="high"></script>
-  <script src="database/modern_slang_data.js?v=20261210_1202" defer fetchpriority="high"></script>
-  <script src="database/class_vocab_data.js?v=20261210_1202" defer fetchpriority="high"></script>
-  <script src="js/data.js?v=20261210_1202" defer fetchpriority="high"></script>
-  <script src="auth.js?v=20261210_1202" defer fetchpriority="high"></script>
-  <script src="user_progress.js?v=20261210_1202" defer fetchpriority="high"></script>
-  <script src="js/smart_dictionary.js?v=20261210_1202" defer fetchpriority="high"></script>
-  <script src="js/app.js?v=20261210_1202" defer fetchpriority="high"></script>
+  <script src="database/r2_tts_manifest.js?v=20261210_1254" defer fetchpriority="high"></script>
+  <script src="database/modern_slang_data.js?v=20261210_1254" defer fetchpriority="high"></script>
+  <script src="database/class_vocab_data.js?v=20261210_1254" defer fetchpriority="high"></script>
+  <script src="js/data.js?v=20261210_1254" defer fetchpriority="high"></script>
+  <script src="auth.js?v=20261210_1254" defer fetchpriority="high"></script>
+  <script src="user_progress.js?v=20261210_1254" defer fetchpriority="high"></script>
+  <script src="js/smart_dictionary.js?v=20261210_1254" defer fetchpriority="high"></script>
+  <script src="js/app.js?v=20261210_1254" defer fetchpriority="high"></script>
 
   <!-- Heavy Auxiliary Databases (~25.7MB total: loaded asynchronously at low priority in background so flashcards open immediately without blocking) -->
-  <script src="database/jlpt_vocab_all.js?v=20261210_1202" async fetchpriority="low" onload="if(typeof window.__onJlptVocabLoaded==='function')window.__onJlptVocabLoaded();"></script>
-  <script src="database/dict_examples_map.js?v=20261210_1202" async fetchpriority="low"></script>
-  <script src="database/dictionary_data.js?v=20261210_1202" async fetchpriority="low"></script>
+  <script src="database/jlpt_vocab_all.js?v=20261210_1254" async fetchpriority="low" onload="if(typeof window.__onJlptVocabLoaded==='function')window.__onJlptVocabLoaded();"></script>
+  <script src="database/dict_examples_map.js?v=20261210_1254" async fetchpriority="low"></script>
+  <script src="database/dictionary_data.js?v=20261210_1254" async fetchpriority="low"></script>
   <script>
     if (window.lucide) {
       lucide.createIcons();
