@@ -1,7 +1,7 @@
 {
   "version": "2026-12-10",
-  "min_protected_fixes": 126,
-  "min_regression_checks": 139,
+  "min_protected_fixes": 128,
+  "min_regression_checks": 141,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -760,6 +760,18 @@
       "category": "JLPT N1〜N5単語フラッシュカード全5画面：2ステップ集中型4択テストUI統一",
       "requirement": "jlpt_n1〜n5_vocab_cards.html および共通エンジン js/jlpt_vocab_focus_quiz.js(+public/)へ、通常フラッシュカード(FIX-125)と完全同一仕様の2ステップ集中型4択テストUI（Step1設定：1.テストの種類[単語クイズ/例文穴埋め]・2.出題範囲[このカテゴリ/マイリスト/全単語]・3.問題数[10/20/30/50問]＋ヒント・ふりがなスイッチ／Step2集中問題：游ゴシック500〜600・絵文字なし・やさしいミントグリーン正解＆淡い桜ピンク不正解・白背景ネイビー『次の問題へ』ボタン・漢字上ルビ＆即ON/OFF・回答後全4択意味＆音声・例文[🔊][訳 ∨]バー・スマホ1画面最適化）を適用し、既存の1行統合バー(#jlptTopUnifiedRow)やカード表示を一切壊さず連携すること",
       "automated_check": "verify_all_regressions.py:G110"
+    },
+    {
+      "id": "FIX-127",
+      "category": "JLPT N1〜N5文法マスターテキスト全5画面：案B（濃紺ヘッダー＆くっきりネイビーフレーム・水色×サクラピンク調和）デザイン刷新",
+      "requirement": "jlpt_n1〜n5_grammar_textbook.html(+public/)の全5ページに案Bデザイン（背景#F2F5FA、濃紺ヘッダー#283655×白文字×水色ふりがなスイッチ#43B0C4、左右パネルのくっきり濃紺外枠1.5px #283655、サイドバー上部アイスネイビー#EEF2F8＆濃紺アクティブタブ・章見出し、メインカード上部のアイスネイビータイトル帯、使い分け表の濃紺ヘッダー#283655×白文字、水色の接続＆コアニュアンス維持、やさしいサクラピンクの理解度チェック大枠#FDF7F8/#E8A4B2＆現行サクラピンク道場CTA維持、下部ネイビーナビバー、スマホドロワー＆レスポンシブ最適化）を完全統一適用し、既存のY1バニラクリーム『あとで復習』・ティールブルー『覚えた』・丸型線アイコンSVGスピーカー・文字選択辞書を一切壊さないこと",
+      "automated_check": "verify_all_regressions.py:G111"
+    },
+    {
+      "id": "FIX-128",
+      "category": "生徒画面ポータル：「AI日記添削」＆「ニュースで学ぶ日本語」の準備中・押下不可化",
+      "requirement": "app.html(+public/app.html ＆ 📱_日本語学習アプリ.html)において、実践タブ内「AI日記添削」カード(#dp-card-ai-diary)およびメディアタブ内「ニュースで学ぶ日本語」カード(#dp-card-news)から openModal('diary') / openModal('news') / is-primary / 矢印を撤去し、他の準備中カードと同じ dp-coming-soon・aria-disabled=\"true\"・『準備中』バッジ(.dp-cs-badge)・pointer-events:none に統一して押下不可とすること。またホームカルーセルのニュースバナーも live: false（準備中）へ統一すること",
+      "automated_check": "verify_all_regressions.py:G112"
     }
   ]
 }

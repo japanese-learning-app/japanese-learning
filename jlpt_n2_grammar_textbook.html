@@ -25,14 +25,20 @@
 
       --point-navy: #4D648D;
       --point-ice: #D0E1F9;
+      --navy-main: #283655;
+      --navy-dark: #1E2840;
+      --navy-soft: #EEF2F8;
+      --navy-pale: #F5F7FA;
+      --navy-border: #C0CCE0;
+      --navy-border-soft: #D9DFEA;
 
       --text-primary: #1F2D3D;
       --text-secondary: #4D648D;
       --text-muted: #6B7C8E;
 
       --card-bg: #FFFFFF;
-      --card-border: #F2D5DB;
-      --card-shadow: 0 8px 24px rgba(25, 149, 173, 0.07);
+      --card-border: #283655;
+      --card-shadow: 0 10px 26px rgba(40, 54, 85, 0.10);
 
       --correct-green: #2E7D32;
       --correct-bg: #E8F5E9;
@@ -44,7 +50,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
       font-family: var(--app-font);
-      background-color: #FFFFFF;
+      background-color: #F2F5FA;
       color: var(--text-primary);
       line-height: 1.7;
       min-height: 100vh;
@@ -64,14 +70,14 @@
     }
     body.hide-furigana ruby rt { display: none !important; }
 
-    /* Layout (Ultra-Clean Minimal Header matching Plan A Flashcards) */
+    /* Layout (Plan B: Deep Navy Header & Classic Reference Textbook Frame - FIX-127) */
     .app-header {
-      background: #FFFFFF;
-      border-bottom: 1px solid #D9DFEA;
+      background: #283655;
+      border-bottom: 2px solid #1E2840;
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 1px 2px rgba(30, 31, 38, 0.03);
+      box-shadow: 0 2px 10px rgba(30, 40, 64, 0.16);
     }
     .header-inner {
       max-width: 1440px;
@@ -88,7 +94,7 @@
     .header-title-box h1 {
       font-size: 1rem;
       font-weight: 800;
-      color: #1E1F26;
+      color: #FFFFFF;
       letter-spacing: -0.01em;
       white-space: nowrap;
       overflow: hidden;
@@ -99,9 +105,9 @@
       height: 36px;
       padding: 0 13px;
       border-radius: 10px;
-      border: 1px solid #D9DFEA;
-      background: #FFFFFF;
-      color: #1E1F26;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
       font-size: 12.5px;
       font-weight: 700;
       text-decoration: none;
@@ -112,15 +118,15 @@
       flex-shrink: 0;
       transition: all 0.15s ease;
     }
-    .header-nav-btn:hover { background: #EEF2F8; border-color: #283655; color: #283655; }
+    .header-nav-btn:hover { background: rgba(255, 255, 255, 0.22); border-color: rgba(255, 255, 255, 0.55); color: #FFFFFF; }
 
     .furigana-toggle-btn {
       height: 36px;
       padding: 0 10px 0 12px;
       border-radius: 10px;
-      border: 1px solid #D9DFEA;
-      background: #F5F7FA;
-      color: #1E1F26;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
       font-size: 12px;
       font-weight: 700;
       font-family: inherit;
@@ -132,7 +138,7 @@
       flex-shrink: 0;
       transition: all 0.15s ease;
     }
-    .furigana-toggle-btn:hover { border-color: #C0CCE0; background: #EEF2F8; }
+    .furigana-toggle-btn:hover { border-color: rgba(255, 255, 255, 0.55); background: rgba(255, 255, 255, 0.22); }
     .furigana-switch-track {
       position: relative;
       display: inline-flex;
@@ -140,12 +146,12 @@
       width: 36px;
       height: 20px;
       border-radius: 9999px;
-      background: #CBD5E1;
+      background: rgba(255, 255, 255, 0.30);
       transition: background-color 0.2s ease;
       flex-shrink: 0;
     }
     .furigana-toggle-btn.is-on .furigana-switch-track {
-      background: #283655;
+      background: #43B0C4;
     }
     .furigana-switch-thumb {
       position: absolute;
@@ -175,10 +181,10 @@
 
 
 
-    /* Sidebar */
+    /* Sidebar (Plan B: Navy Frame + Ice Navy Top) */
     .sidebar-panel {
       background: #FFFFFF;
-      border: 1.5px solid var(--sakura-pink-border);
+      border: 1.5px solid #283655;
       border-radius: 16px;
       display: flex;
       flex-direction: column;
@@ -186,37 +192,37 @@
       position: sticky;
       top: 80px;
       overflow: hidden;
-      box-shadow: var(--card-shadow);
+      box-shadow: 0 8px 22px rgba(40, 54, 85, 0.10);
     }
-    .sidebar-top { padding: 16px; border-bottom: 1px solid var(--sakura-pink-border); }
+    .sidebar-top { padding: 16px; background: #EEF2F8; border-bottom: 1.5px solid #D9DFEA; }
     .sidebar-search-wrap { position: relative; }
     .sidebar-search-input {
       width: 100%;
       padding: 9px 14px 9px 36px;
       border-radius: 10px;
-      border: 1px solid var(--sakura-pink-border);
-      background: var(--sakura-pink-soft);
+      border: 1px solid #C0CCE0;
+      background: #FFFFFF;
       font-size: 13px;
       color: var(--text-primary);
       outline: none;
     }
-    .sidebar-search-input:focus { border-color: var(--primary-blue); background: #FFFFFF; }
-    .sidebar-search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 14px; }
+    .sidebar-search-input:focus { border-color: #283655; background: #FFFFFF; box-shadow: 0 0 0 2px rgba(40, 54, 85, 0.10); }
+    .sidebar-search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #4D648D; font-size: 14px; }
 
     .sidebar-filter-tabs { display: flex; gap: 6px; margin-top: 10px; }
     .sidebar-tab-btn {
       flex: 1;
       padding: 6px;
       border-radius: 8px;
-      border: 1px solid var(--sakura-pink-border);
-      background: var(--sakura-pink-soft);
+      border: 1px solid #C0CCE0;
+      background: #FFFFFF;
       font-size: 11.5px;
       font-weight: 700;
-      color: var(--text-secondary);
+      color: #4D648D;
       cursor: pointer;
       text-align: center;
     }
-    .sidebar-tab-btn.active { background: var(--primary-blue); color: #FFFFFF; border-color: var(--primary-blue); }
+    .sidebar-tab-btn.active { background: #283655; color: #FFFFFF; border-color: #283655; }
     .sidebar-tab-btn.sidebar-tab-review { background: #FFFDF2; border-color: #E7DDA8; color: #7C6A2A; }
     .sidebar-tab-btn.sidebar-tab-review.active { background: #8A7324; border-color: #8A7324; color: #FFFFFF; }
     .sidebar-tab-btn.sidebar-tab-mastered { background: #EDF7F9; border-color: #8ECDD9; color: #0F6B7D; }
@@ -273,21 +279,21 @@
     }
 
     .sidebar-cats-scroll { flex: 1; overflow-y: auto; padding: 12px; }
-    .cat-group-heading { font-size: 11px; font-weight: 800; color: var(--sakura-pink-deep); margin: 12px 6px 6px; text-transform: uppercase; }
-    .cat-unit-card { border: 1px solid var(--sakura-pink-border); border-radius: 10px; margin-bottom: 8px; overflow: hidden; }
+    .cat-group-heading { font-size: 11px; font-weight: 800; color: #283655; margin: 12px 6px 6px; text-transform: uppercase; letter-spacing: 0.02em; }
+    .cat-unit-card { border: 1px solid #D9DFEA; border-radius: 10px; margin-bottom: 8px; overflow: hidden; }
     .cat-unit-header {
       padding: 10px 12px;
-      background: var(--sakura-pink-soft);
+      background: #F5F7FA;
       display: flex;
       align-items: center;
       justify-content: space-between;
       cursor: pointer;
       font-size: 12.5px;
       font-weight: 700;
-      color: var(--text-primary);
+      color: #283655;
     }
-    .cat-unit-header:hover { background: #FCEEF1; }
-    .cat-unit-count { font-size: 11px; background: #FFFFFF; padding: 2px 8px; border-radius: 12px; border: 1px solid var(--sakura-pink-border); color: var(--text-muted); }
+    .cat-unit-header:hover { background: #EEF2F8; }
+    .cat-unit-count { font-size: 11px; background: #FFFFFF; padding: 2px 8px; border-radius: 12px; border: 1px solid #C0CCE0; color: #283655; font-weight: 700; }
     .cat-grammar-list { display: none; padding: 6px 0; background: #FFFFFF; }
     .cat-unit-card.expanded .cat-grammar-list { display: block; }
     .cat-grammar-item {
@@ -300,31 +306,34 @@
       border-left: 3px solid transparent;
       transition: all 0.15s;
     }
-    .cat-grammar-item:hover { background: var(--primary-blue-pale); color: var(--primary-blue-dark); }
-    .cat-grammar-item.active { background: var(--primary-blue-pale); border-left-color: var(--primary-blue); color: var(--primary-blue-dark); font-weight: 700; }
+    .cat-grammar-item:hover { background: var(--primary-blue-pale); color: #283655; }
+    .cat-grammar-item.active { background: var(--primary-blue-pale); border-left-color: #283655; color: #283655; font-weight: 800; }
     .cat-grammar-info { display: flex; flex-direction: column; gap: 2px; }
     .cat-grammar-ja { font-size: 13.5px; }
     .cat-grammar-en { font-size: 11px; color: var(--text-muted); }
 
-    /* Main Lesson Card Container */
+    /* Main Lesson Card Container (Plan B: Crisp Navy Frame + Ice Navy Title Band) */
     .lesson-main-content { display: flex; flex-direction: column; gap: 20px; }
     .lesson-card {
       background: #FFFFFF;
-      border: 1.5px solid var(--sakura-pink-border);
+      border: 1.5px solid #283655;
       border-radius: 20px;
       padding: 28px;
       box-shadow: var(--card-shadow);
+      overflow: hidden;
     }
     .lesson-header {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 16px;
-      padding-bottom: 18px;
-      border-bottom: 1.5px solid var(--sakura-pink-border);
-      margin-bottom: 24px;
+      background: linear-gradient(135deg, #EEF2F8 0%, #F7FAFC 100%);
+      margin: -28px -28px 24px -28px;
+      padding: 24px 28px 20px;
+      border-bottom: 1.5px solid #C0CCE0;
     }
-    .grammar-name { font-size: 1.7rem; font-weight: 800; color: var(--text-primary); }
+    .grammar-name { font-size: 1.7rem; font-weight: 800; color: #1E2840; }
     .grammar-meaning-en { font-size: 0.95rem; color: var(--primary-blue-dark); font-weight: 600; margin-top: 4px; display: block; }
 
     /* 9 Core Sections */
@@ -351,13 +360,15 @@
       line-height: 1.8;
       margin-bottom: 24px;
     }
+    .connection-box strong,
+    .example-ja strong { color: var(--sakura-pink-deep); }
     .connection-notes { font-size: 12.5px; color: var(--text-muted); margin-top: 8px; border-top: 1px dashed #E2E8F0; padding-top: 8px; }
 
     /* Examples */
     .examples-wrap { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
     .example-card {
       background: #FFFFFF;
-      border: 1.5px solid #E2E8F0;
+      border: 1.5px solid #D9DFEA;
       border-radius: 14px;
       padding: 14px 18px;
       display: flex;
@@ -426,26 +437,26 @@
     .contrast-reason { font-size: 12px; color: var(--text-muted); }
     .contrast-sentence { font-size: 14px; color: var(--text-primary); }
 
-    /* Comparison Table */
+    /* Comparison Table (Plan B: Deep Navy Header) */
     .comparison-table-wrap {
       background: #FFFFFF;
-      border: 1.5px solid #E2E8F0;
+      border: 1.5px solid #C0CCE0;
       border-radius: 14px;
       overflow-x: auto;
       margin-bottom: 24px;
     }
     .comp-table { width: 100%; border-collapse: collapse; font-size: 13.5px; text-align: left; }
-    .comp-table th { background: var(--primary-blue-pale); color: var(--primary-blue-dark); padding: 12px 16px; font-weight: 800; border-bottom: 1.5px solid var(--primary-blue-border); }
+    .comp-table th { background: #283655; color: #FFFFFF; padding: 12px 16px; font-weight: 800; border-bottom: 1.5px solid #1E2840; }
     .comp-table td { padding: 14px 16px; border-bottom: 1px solid #E2E8F0; vertical-align: top; }
     .comp-badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px; margin-bottom: 4px; }
     .comp-badge.bad { background: #FEE2E2; color: #991B1B; }
     .comp-badge.both { background: #FEF3C7; color: #92400E; }
     .comp-badge.neutral { background: #E0E7FF; color: #3730A3; }
 
-    /* Mini Quizzes (Clean White Box + Pink Border) */
+    /* Mini Quizzes (Plan B: Soft Sakura Pink Box + Crisp White Question Cards) */
     .mini-quiz-box {
-      background: #FFFFFF;
-      border: 1.5px solid var(--sakura-pink-border);
+      background: #FDF7F8;
+      border: 1.5px solid #E8A4B2;
       border-radius: 18px;
       padding: 24px;
       margin-bottom: 24px;
@@ -500,13 +511,13 @@
     }
     .dojo-cta-btn-clean:hover { transform: translateY(-2px); }
 
-    /* Sticky Bottom Nav */
+    /* Sticky Bottom Nav (Plan B: Navy Accent) */
     .sticky-bottom-nav {
       position: sticky;
       bottom: 0;
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(10px);
-      border-top: 1.5px solid var(--sakura-pink-border);
+      border-top: 1.5px solid #C0CCE0;
       padding: 10px 20px;
       z-index: 99;
       display: flex;
@@ -519,17 +530,18 @@
     .nav-arrow-btn {
       padding: 8px 16px;
       border-radius: 10px;
-      border: 1px solid var(--sakura-pink-border);
+      border: 1.5px solid #283655;
       background: #FFFFFF;
       font-size: 13px;
       font-weight: 700;
-      color: var(--text-primary);
+      color: #283655;
       cursor: pointer;
       display: flex;
       align-items: center;
       gap: 6px;
+      transition: all 0.15s ease;
     }
-    .nav-arrow-btn:hover:not(:disabled) { background: var(--sakura-pink-soft); border-color: var(--sakura-pink-deep); }
+    .nav-arrow-btn:hover:not(:disabled) { background: #EEF2F8; border-color: #1E2840; color: #1E2840; }
     .nav-arrow-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
     .mobile-index-btn {
@@ -537,9 +549,9 @@
       height: 36px;
       padding: 0 11px;
       border-radius: 10px;
-      border: 1px solid #C0CCE0;
-      background: #EEF2F8;
-      color: #283655;
+      border: 1px solid rgba(255, 255, 255, 0.30);
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
       font-size: 12px;
       font-weight: 800;
       font-family: inherit;
@@ -548,7 +560,9 @@
       cursor: pointer;
       white-space: nowrap;
       flex-shrink: 0;
+      transition: all 0.15s ease;
     }
+    .mobile-index-btn:hover { background: rgba(255, 255, 255, 0.24); border-color: rgba(255, 255, 255, 0.55); }
     .mobile-sidebar-backdrop {
       display: none;
       position: fixed;
@@ -580,6 +594,8 @@
         bottom: 0 !important;
         width: min(86vw, 340px) !important;
         height: 100dvh !important;
+        border: none !important;
+        border-right: 1.5px solid #283655 !important;
         border-radius: 0 !important;
         z-index: 300 !important;
         transform: translateX(-108%);
@@ -594,6 +610,9 @@
     }
     @media (max-width: 600px) {
       .header-title-box h1 { font-size: 0.84rem; }
+      .lesson-card { padding: 18px; border-radius: 16px; }
+      .lesson-header { margin: -18px -18px 18px -18px; padding: 16px 18px; }
+      .mini-quiz-box { padding: 16px; }
       .sticky-bottom-nav { padding: 8px 10px; gap: 6px; }
       .nav-arrow-btn { padding: 7px 10px; font-size: 12px; white-space: nowrap; flex-shrink: 0; }
       #stickyLessonTitle { font-size: 12.5px !important; text-align: center; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -654,7 +673,7 @@
   <!-- Sticky Bottom Bar -->
   <footer class="sticky-bottom-nav">
     <button class="nav-arrow-btn" id="stickyBtnPrev" onclick="navigateGrammar(-1)">← 前の文法</button>
-    <div id="stickyLessonTitle" style="font-weight:800; font-size:14px; color:var(--text-primary);">第 1 課</div>
+    <div id="stickyLessonTitle" style="font-weight:800; font-size:14px; color:#283655;">第 1 課</div>
     <button class="nav-arrow-btn" id="stickyBtnNext" onclick="navigateGrammar(1)">次の文法 →</button>
   </footer>
 

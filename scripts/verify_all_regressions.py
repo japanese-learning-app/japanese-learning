@@ -674,6 +674,25 @@ window.addEventListener('load', function() {
       aiConvSide.classList.contains('dp-coming-soon') &&
       !aiConvSide.getAttribute('onclick')
     );
+    var aiDiaryCard = document.getElementById('dp-card-ai-diary');
+    var aiDiaryComingSoon = !!(
+      aiDiaryCard &&
+      aiDiaryCard.classList.contains('dp-coming-soon') &&
+      aiDiaryCard.getAttribute('aria-disabled') === 'true' &&
+      !aiDiaryCard.getAttribute('onclick') &&
+      getComputedStyle(aiDiaryCard).pointerEvents === 'none' &&
+      aiDiaryCard.textContent.indexOf('準備中') >= 0
+    );
+    var newsCard = document.getElementById('dp-card-news');
+    var newsComingSoon = !!(
+      newsCard &&
+      newsCard.classList.contains('dp-coming-soon') &&
+      !newsCard.classList.contains('is-primary') &&
+      newsCard.getAttribute('aria-disabled') === 'true' &&
+      !newsCard.getAttribute('onclick') &&
+      getComputedStyle(newsCard).pointerEvents === 'none' &&
+      newsCard.textContent.indexOf('準備中') >= 0
+    );
     var out = {
       errors: window.__e2eErrors,
       details: {
@@ -681,7 +700,9 @@ window.addEventListener('load', function() {
         hasGoogleTts: typeof window.playGoogleTTS === 'function',
         guestHidden: guestHidden,
         splitOpened: splitOpened,
-        aiConvComingSoon: aiConvComingSoon
+        aiConvComingSoon: aiConvComingSoon,
+        aiDiaryComingSoon: aiDiaryComingSoon,
+        newsComingSoon: newsComingSoon
       }
     };
     var div = document.createElement('div');
@@ -4248,8 +4269,8 @@ window.addEventListener('load', () => {
         if _r76 != _p76:
             g76_issues.append(f"jlpt_{_lv76}_grammar_textbook.html と public/ が不一致です")
         for _req76 in (
-            'background-color: #FFFFFF;',
-            '.mini-quiz-box {\n      background: #FFFFFF;',
+            'background-color: #F2F5FA;',
+            '.mini-quiz-box {\n      background: #FDF7F8;',
             '>← 戻る</a>',
             f'<h1>JLPT {_up76} 文法マスターテキスト</h1>',
             'class="furigana-toggle-btn is-on"',
@@ -4637,10 +4658,9 @@ window.addEventListener('load', () => {
         if _gt87 != read_text(f'public/jlpt_{_lv87}_grammar_textbook.html'):
             g87_issues.append(f"jlpt_{_lv87}_grammar_textbook.html と public/ が不一致です")
         for _req87 in (
-            'background-color: #FFFFFF;',
-            'border: 1.5px solid var(--sakura-pink-border);',
-            'border-radius: 9999px;',
+            'background-color: #F2F5FA;',
             'border: 1.5px solid #283655;',
+            'border-radius: 9999px;',
             '<svg viewBox="0 0 24 24"',
             'class="action-review-btn',
             'class="action-mastered-btn',
@@ -5526,6 +5546,68 @@ window.addEventListener('load', () => {
         fail("G110: JLPT N1〜N5単語FC全5画面 2ステップ集中型4択テスト統一 (FIX-126)", "; ".join(g110_issues[:5]))
     else:
         ok("G110: JLPT N1〜N5単語FC全5画面(+public/)へ通常FC同一の2ステップ集中型4択テストUI（設定1→2→3分離・やさしい緑/桜ピンク・上ルビON/OFF・全4択意味＆音声・例文[🔊][訳∨]・白背景ネイビー次へ・スマホ1画面最適化）を完全展開＆同期 OK (FIX-126)")
+
+    # -----------------------------------------------------------------
+    # [G111] JLPT N1〜N5文法マスターテキスト 案B（濃紺ヘッダー＆くっきりネイビーフレーム・水色×サクラピンク調和）デザイン刷新 (FIX-127)
+    # -----------------------------------------------------------------
+    g111_issues = []
+    for _lv111 in ('n1', 'n2', 'n3', 'n4', 'n5'):
+        _fn111 = f'jlpt_{_lv111}_grammar_textbook.html'
+        _r111 = read_text(_fn111)
+        _p111 = read_text(f'public/{_fn111}')
+        if _r111 != _p111:
+            g111_issues.append(f"{_fn111} と public/{_fn111} が不一致")
+        for _req111 in (
+            'background-color: #F2F5FA;',
+            'background: #283655;\n      border-bottom: 2px solid #1E2840;',
+            '.furigana-toggle-btn.is-on .furigana-switch-track {\n      background: #43B0C4;',
+            '.sidebar-panel {\n      background: #FFFFFF;\n      border: 1.5px solid #283655;',
+            '.sidebar-top { padding: 16px; background: #EEF2F8; border-bottom: 1.5px solid #D9DFEA; }',
+            '.sidebar-tab-btn.active { background: #283655; color: #FFFFFF; border-color: #283655; }',
+            '.lesson-card {\n      background: #FFFFFF;\n      border: 1.5px solid #283655;',
+            'background: linear-gradient(135deg, #EEF2F8 0%, #F7FAFC 100%);',
+            '.comp-table th { background: #283655; color: #FFFFFF;',
+            '.mini-quiz-box {\n      background: #FDF7F8;\n      border: 1.5px solid #E8A4B2;',
+            'background: linear-gradient(135deg, var(--sakura-pink-deep), var(--sakura-pink-hover));',
+            'border-top: 1.5px solid #C0CCE0;',
+            'color:#283655;">第 1 課</div>',
+        ):
+            if _req111 not in _r111:
+                g111_issues.append(f"{_fn111} に案B必須要素 '{_req111.splitlines()[0]}' が欠落")
+    if g111_issues:
+        fail("G111: JLPT N1〜N5文法マスターテキスト 案Bネイビー×水色×ピンク刷新 (FIX-127)", "; ".join(g111_issues[:5]))
+    else:
+        ok("G111: JLPT N1〜N5文法マスターテキスト全5画面(+public/)へ案B（濃紺ヘッダー#283655・くっきり濃紺フレーム・アイスネイビータイトル帯・濃紺比較表ヘッダー・水色インプット・サクラピンクミニ演習＆道場CTA維持）を完全反映＆同期 OK (FIX-127)")
+
+    # -----------------------------------------------------------------
+    # [G112] 生徒表示ポータルの「AI日記添削」＆「ニュースで学ぶ日本語」を準備中・押下不可へ統一 (FIX-128)
+    # -----------------------------------------------------------------
+    g112_issues = []
+    _pub_app112 = read_text('public/app.html')
+    _sp_app112 = read_text('📱_日本語学習アプリ.html')
+    if app_html != _pub_app112:
+        g112_issues.append("app.html と public/app.html が不一致です")
+    if app_html != _sp_app112:
+        g112_issues.append("app.html と 📱_日本語学習アプリ.html が不一致です")
+    if "openModal('diary')" in app_html:
+        g112_issues.append("app.html に押下可能な openModal('diary') が残存しています")
+    if "openModal('news')" in app_html:
+        g112_issues.append("app.html に押下可能な openModal('news') が残存しています")
+    if 'id="dp-card-ai-diary" aria-disabled="true" class="dp-cat-card dp-coming-soon"' not in app_html:
+        g112_issues.append("app.html 実践タブの「AI日記添削」カードが dp-coming-soon / aria-disabled になっていません")
+    if 'id="dp-card-news" aria-disabled="true" class="dp-cat-card dp-coming-soon"' not in app_html:
+        g112_issues.append("app.html メディアタブの「ニュースで学ぶ日本語」カードが dp-coming-soon / aria-disabled になっていません")
+    if "{ key: 'news',    tag: '毎日ニュース', isNew: true,  live: false," not in app_html:
+        g112_issues.append("app.html ホームカルーセルのニュースバナーが live: false（準備中）になっていません")
+    if '_g65_portal_details' in locals() and _g65_portal_details:
+        if not _g65_portal_details.get('aiDiaryComingSoon'):
+            g112_issues.append("実Chrome E2E: AI日記添削カード(#dp-card-ai-diary)が準備中・押下不可(pointer-events:none)になっていません")
+        if not _g65_portal_details.get('newsComingSoon'):
+            g112_issues.append("実Chrome E2E: ニュースで学ぶ日本語カード(#dp-card-news)が準備中・押下不可(pointer-events:none)になっていません")
+    if g112_issues:
+        fail("G112: 「AI日記添削」＆「ニュースで学ぶ日本語」を準備中・押下不可へ統一 (FIX-128)", "; ".join(g112_issues[:5]))
+    else:
+        ok("G112: 実践タブ「AI日記添削」＆メディアタブ「ニュースで学ぶ日本語」（＋ホームニュースバナー）を『準備中』押下不可(dp-coming-soon / aria-disabled / pointer-events:none)へ統一＆public/スマホミラー同期＋実Chrome E2E OK (FIX-128)")
 
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
