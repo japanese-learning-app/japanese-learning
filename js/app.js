@@ -6552,7 +6552,7 @@
     swSet('swipeGuideChipLearned', swUi.learned);
     swSet('swipeGuideOkBtn', swUi.ok);
 
-    // 9. Quiz View
+    // 9. Quiz View (2-Step Focus UI)
     const quizBadgeTitle = document.getElementById('quizBadgeTitle');
     if (quizBadgeTitle) {
       if (currentQuizMode === 'test') {
@@ -6561,22 +6561,41 @@
         quizBadgeTitle.textContent = isJa ? '単語クイズ' : 'Review Quiz';
       }
     }
+    const quizSetupTitle = document.getElementById('quizSetupTitle');
+    if (quizSetupTitle) quizSetupTitle.textContent = isJa ? 'テスト設定' : 'Quiz Setup';
+    const quizStep1Label = document.getElementById('quizStep1Label');
+    if (quizStep1Label) quizStep1Label.textContent = isJa ? 'テストの種類' : 'Quiz Type';
     const modeQuizLabel = document.getElementById('modeQuizLabel');
     if (modeQuizLabel) modeQuizLabel.textContent = isJa ? '単語クイズ' : 'Word Quiz';
+    const modeQuizDesc = document.getElementById('modeQuizDesc');
+    if (modeQuizDesc) modeQuizDesc.textContent = isJa ? '4択で意味を確認' : '4-choice vocabulary check';
     const modeTestLabel = document.getElementById('modeTestLabel');
     if (modeTestLabel) modeTestLabel.textContent = isJa ? '実践テスト' : 'Practice Test';
+    const modeTestDesc = document.getElementById('modeTestDesc');
+    if (modeTestDesc) modeTestDesc.textContent = isJa ? '例文穴埋め・活用' : 'Fill-in-blank & conjugation';
     const quizScopeLabel = document.getElementById('quizScopeLabel');
-    if (quizScopeLabel) quizScopeLabel.textContent = isJa ? '出題範囲を選択:' : 'Select Quiz Range:';
-    const btnQuizScopeCur = document.getElementById('btnQuizScopeCurrent');
-    if (btnQuizScopeCur) btnQuizScopeCur.textContent = isJa ? '現在の単元' : 'Unit / Deck';
-    const btnQuizScopeMy = document.getElementById('btnQuizScopeMylist');
-    if (btnQuizScopeMy) btnQuizScopeMy.textContent = isJa ? '⭐ マイリスト' : '⭐ My List';
-    const btnQuizScopeAl = document.getElementById('btnQuizScopeAll');
-    if (btnQuizScopeAl) btnQuizScopeAl.textContent = isJa ? '全シャッフル' : 'Shuffle All';
+    if (quizScopeLabel) quizScopeLabel.textContent = isJa ? '出題範囲' : 'Range';
+    const quizCountLabel = document.getElementById('quizCountLabel');
+    if (quizCountLabel) quizCountLabel.textContent = isJa ? '問題数' : 'Questions';
+    const btnQuizScopeCurTitle = document.getElementById('btnQuizScopeCurrentTitle');
+    if (btnQuizScopeCurTitle) btnQuizScopeCurTitle.textContent = isJa ? '現在の単元' : 'Current Unit';
+    const btnQuizScopeMyTitle = document.getElementById('btnQuizScopeMylistTitle');
+    if (btnQuizScopeMyTitle) btnQuizScopeMyTitle.textContent = isJa ? 'マイリスト' : 'My List';
+    const btnQuizScopeAlTitle = document.getElementById('btnQuizScopeAllTitle');
+    if (btnQuizScopeAlTitle) btnQuizScopeAlTitle.textContent = isJa ? '全シャッフル' : 'Shuffle All';
     const quizQuestionPrompt = document.getElementById('quizQuestionPrompt');
-    if (quizQuestionPrompt) quizQuestionPrompt.textContent = isJa ? '一致する日本語の単語を選んでください' : 'Select the matching Japanese word';
-    const btnQuizNext = document.getElementById('btnQuizNext');
-    if (btnQuizNext) btnQuizNext.textContent = isJa ? '次の問題へ' : 'Next Question';
+    if (quizQuestionPrompt) quizQuestionPrompt.textContent = isJa ? '一致する日本語を選んでください' : 'Select the matching Japanese word';
+    const btnQuizNextLabel = document.getElementById('btnQuizNextLabel');
+    if (btnQuizNextLabel) btnQuizNextLabel.textContent = isJa ? '次の問題へ' : 'Next';
+    const btnQuizSkip = document.getElementById('btnQuizSkip');
+    if (btnQuizSkip) btnQuizSkip.textContent = isJa ? 'スキップ →' : 'Skip →';
+    const quizExampleBadge = document.getElementById('quizExampleBadge');
+    if (quizExampleBadge) quizExampleBadge.textContent = isJa ? '例文' : 'Example';
+    const btnQuizExTransLabel = document.getElementById('btnQuizExampleTransLabel');
+    if (btnQuizExTransLabel) btnQuizExTransLabel.textContent = isJa ? '訳' : 'Trans';
+    const multiLabel = document.getElementById('multilingualToggleLabel');
+    if (multiLabel) multiLabel.textContent = isJa ? 'ヒント表示' : 'Show Hints';
+    if (typeof updateQuizSetupUI === 'function') updateQuizSetupUI();
 
     // 10. Mylist View
     const mylistHeaderTitle = document.getElementById('mylistHeaderTitle');
@@ -6809,7 +6828,7 @@
   // --- Data Loading & Persistence ---
   function initData() {
     // Master data version check to ensure newly added cards & furigana updates are immediately visible
-    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261210_1359';
+    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261210_1412';
     const savedVersion = localStorage.getItem('haku_vocab_version');
 
     // 🛡️ Active Auto-Heal: Purge/clean any cards in localStorage where meaning was polluted with "vs" distinction
@@ -11772,20 +11791,110 @@
     return result;
   }
 
+  // --- Smart Ruby Builder for Quiz Choices (漢字の上にのみルビを配置、カタカナ・送り仮名には付けない) ---
+  function buildQuizRubyWord(word, reading) {
+    if (!word) return '';
+    if (/<ruby\b/i.test(word)) return formatRubyHtml(word);
+    const hasKanji = /[\u4e00-\u9faf\u3400-\u4dbf]/.test(word);
+    if (!hasKanji || !reading) return escapeHtml(word);
+
+    // Take primary hiragana reading before slash/delimiter if any
+    let cleanRead = String(reading)
+      .split(/[\/／・、,]/)[0]
+      .replace(/[（）()\[\]【】\s]/g, '')
+      .trim();
+    if (!cleanRead || cleanRead === word) return escapeHtml(word);
+
+    // Split leading/trailing non-kanji punctuation
+    const punctEndMatch = word.match(/([？?！!。、.,・〜~]+)$/);
+    const trailingPunct = punctEndMatch ? punctEndMatch[1] : '';
+    const coreWord = trailingPunct ? word.slice(0, -trailingPunct.length) : word;
+    const coreRead = cleanRead.replace(/[？?！!。、.,・〜~]+$/g, '');
+
+    if (!coreRead) return escapeHtml(word);
+
+    // Strip matching kana prefix (e.g. お願いします -> お + 願 + いします)
+    let pLen = 0;
+    while (
+      pLen < coreWord.length &&
+      pLen < coreRead.length &&
+      !/[\u4e00-\u9faf\u3400-\u4dbf]/.test(coreWord[pLen]) &&
+      coreWord[pLen] === coreRead[pLen]
+    ) {
+      pLen++;
+    }
+    const prefix = coreWord.slice(0, pLen);
+    const remWord = coreWord.slice(pLen);
+    const remRead = coreRead.slice(pLen);
+
+    // Strip matching kana suffix (e.g. 大丈夫ですか -> 大丈夫 + ですか, 高い -> 高 + い)
+    let sLen = 0;
+    while (
+      sLen < remWord.length &&
+      sLen < remRead.length &&
+      !/[\u4e00-\u9faf\u3400-\u4dbf]/.test(remWord[remWord.length - 1 - sLen]) &&
+      remWord[remWord.length - 1 - sLen] === remRead[remRead.length - 1 - sLen]
+    ) {
+      sLen++;
+    }
+    const suffix = sLen > 0 ? remWord.slice(remWord.length - sLen) : '';
+    const kanjiCore = sLen > 0 ? remWord.slice(0, remWord.length - sLen) : remWord;
+    const readCore = sLen > 0 ? remRead.slice(0, remRead.length - sLen) : remRead;
+
+    if (!kanjiCore || !readCore || !/[\u4e00-\u9faf\u3400-\u4dbf]/.test(kanjiCore)) {
+      return `<ruby>${escapeHtml(coreWord)}<rt>${escapeHtml(coreRead)}</rt></ruby>${escapeHtml(trailingPunct)}`;
+    }
+    return `${escapeHtml(prefix)}<ruby>${escapeHtml(kanjiCore)}<rt>${escapeHtml(readCore)}</rt></ruby>${escapeHtml(suffix)}${escapeHtml(trailingPunct)}`;
+  }
+
+  // Safely highlight target word in example HTML with soft sakura underline without breaking <ruby> tags
+  function highlightQuizTargetInExample(exampleHtml, rawWord) {
+    if (!exampleHtml) return '';
+    const safeHtml = formatRubyHtml(exampleHtml);
+    if (!rawWord) return safeHtml;
+    const cleanTarget = String(rawWord).replace(/<rt>[^<]*<\/rt>/gi, '').replace(/<\/?ruby>/gi, '').replace(/[？?！!。、]/g, '').trim();
+    if (!cleanTarget || cleanTarget.length < 1) return safeHtml;
+
+    // 1. Try matching a <ruby>TARGET<rt>...</rt></ruby> directly
+    const rubyRe = new RegExp(`(<ruby>${escapeRegex(cleanTarget)}<rt>[^<]*<\\/rt><\\/ruby>)`);
+    if (rubyRe.test(safeHtml)) {
+      return safeHtml.replace(rubyRe, '<span class="quiz-target-underline">$1</span>');
+    }
+
+    // 2. Try matching plain text outside HTML tags
+    const parts = safeHtml.split(/(<[^>]+>)/g);
+    let highlighted = false;
+    let inRt = false;
+    const out = parts.map(part => {
+      if (part.startsWith('<')) {
+        if (/^<rt\b/i.test(part)) inRt = true;
+        else if (/^<\/rt>/i.test(part)) inRt = false;
+        return part;
+      }
+      if (!highlighted && !inRt && part.includes(cleanTarget)) {
+        highlighted = true;
+        return part.replace(cleanTarget, `<span class="quiz-target-underline">${cleanTarget}</span>`);
+      }
+      return part;
+    });
+    return out.join('');
+  }
+
+  let isQuizSessionActive = false;
+
   function updateMultilingualButtonUI() {
     const btn = document.getElementById('btnToggleMultilingual');
     const dot = document.getElementById('multilingualToggleDot');
     const text = document.getElementById('multilingualToggleText');
     if (!btn || !dot || !text) return;
-    const isJa = (currentLang === 'ja');
     if (isMultilingualEnabled) {
-      btn.className = 'py-0.5 px-2.5 rounded-full text-[10px] font-extrabold transition shadow-2xs flex items-center space-x-1.5 bg-emerald-100 text-emerald-800 border border-emerald-300 active:scale-95';
-      dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block';
-      text.textContent = isJa ? 'ON（表示）' : 'ON (Show)';
+      dot.className = 'w-2 h-2 rounded-full bg-[#5FA894] inline-block shrink-0';
+      text.className = 'text-[11px] font-semibold text-[#2F7D69]';
+      text.textContent = 'ON';
     } else {
-      btn.className = 'py-0.5 px-2.5 rounded-full text-[10px] font-extrabold transition shadow-2xs flex items-center space-x-1.5 bg-slate-100 text-slate-600 border border-slate-300 active:scale-95';
-      dot.className = 'w-1.5 h-1.5 rounded-full bg-slate-400 inline-block';
-      text.textContent = isJa ? 'OFF（非表示）' : 'OFF (Hide)';
+      dot.className = 'w-2 h-2 rounded-full bg-slate-300 inline-block shrink-0';
+      text.className = 'text-[11px] font-semibold text-[#64748B]';
+      text.textContent = 'OFF';
     }
   }
 
@@ -11795,27 +11904,139 @@
     const btnModeTest = document.getElementById('btnModeTest');
     const testTypeContainer = document.getElementById('testTypeSelectorContainer');
     const quizBadgeTitle = document.getElementById('quizBadgeTitle');
-    const inactivePill = 'flex-1 py-1.5 px-2 rounded-xl text-xs font-bold transition flex items-center justify-center space-x-1 text-slate-500 hover:text-darkNavyText';
-    const activeQuizPill = 'flex-1 py-1.5 px-2 rounded-xl text-xs font-bold transition flex items-center justify-center space-x-1 bg-white text-darkNavyText shadow-2xs';
-    const activeTestPill = 'flex-1 py-1.5 px-2 rounded-xl text-xs font-bold transition flex items-center justify-center space-x-1 bg-teal-700 text-white shadow-2xs';
+    const activeCard = 'p-2.5 sm:p-3 rounded-xl border border-[#283655] bg-[#EEF2F8]/70 text-left transition cursor-pointer';
+    const inactiveCard = 'p-2.5 sm:p-3 rounded-xl border border-[#D9DFEA] bg-white hover:border-[#94A3B8] text-left transition cursor-pointer';
 
     if (currentQuizMode === 'test') {
-      if (btnModeQuiz) btnModeQuiz.className = inactivePill;
-      if (btnModeTest) btnModeTest.className = activeTestPill;
+      if (btnModeQuiz) btnModeQuiz.className = inactiveCard;
+      if (btnModeTest) btnModeTest.className = activeCard;
       if (testTypeContainer) testTypeContainer.classList.remove('hidden');
-      if (quizBadgeTitle) {
-        quizBadgeTitle.textContent = (currentLang === 'ja') ? '実践テスト' : 'Practice Test';
-        quizBadgeTitle.className = 'text-xs font-black text-teal-800 px-2.5 py-0.5 bg-teal-50 border border-teal-200 rounded-full';
-      }
+      if (quizBadgeTitle) quizBadgeTitle.textContent = (currentLang === 'ja') ? '実践テスト' : 'Practice Test';
     } else {
-      if (btnModeQuiz) btnModeQuiz.className = activeQuizPill;
-      if (btnModeTest) btnModeTest.className = inactivePill;
+      if (btnModeQuiz) btnModeQuiz.className = activeCard;
+      if (btnModeTest) btnModeTest.className = inactiveCard;
       if (testTypeContainer) testTypeContainer.classList.add('hidden');
-      if (quizBadgeTitle) {
-        quizBadgeTitle.textContent = (currentLang === 'ja') ? '単語クイズ' : 'Review Quiz';
-        quizBadgeTitle.className = 'text-xs font-bold text-deepNavy px-2.5 py-0.5 bg-lightBlueBg rounded-full';
+      if (quizBadgeTitle) quizBadgeTitle.textContent = (currentLang === 'ja') ? '単語クイズ' : 'Review Quiz';
+    }
+  }
+
+  function getQuizSourcePoolForScope(scopeOverride) {
+    const scope = scopeOverride || quizScope;
+    if (scope === 'all') {
+      return getAllowedQuizCards();
+    } else if (scope === 'mylist') {
+      let starredCards = getMylistCards();
+      if (activeMylistFolderId && activeMylistFolderId !== 'all') {
+        starredCards = starredCards.filter(c => mylistCardFolderMap[c.id] === activeMylistFolderId);
+      }
+      return starredCards;
+    } else if (scope === 'folder') {
+      const folderId = quizScopeDetails.id || currentFolder;
+      return vocabList.filter(c => c.folder_id === folderId);
+    } else {
+      return (activeDeck && activeDeck.length >= 2) ? [...activeDeck] : getAllowedQuizCards();
+    }
+  }
+
+  function getQuizScopeDisplayName() {
+    const isJa = (currentLang === 'ja');
+    if (quizScope === 'all') {
+      return isJa ? '全単元シャッフル' : 'Shuffle All Units';
+    } else if (quizScope === 'mylist') {
+      const folderObj = mylistFolders.find(f => f.id === activeMylistFolderId);
+      return folderObj ? `${isJa ? 'マイリスト' : 'My List'} · ${folderObj.name}` : (isJa ? 'マイリスト' : 'My List');
+    } else if (quizScope === 'folder') {
+      const fc = FOLDER_CONFIGS.find(f => f.id === (quizScopeDetails.id || currentFolder));
+      return fc ? fc.title : (isJa ? 'フォルダ全体' : 'Entire Folder');
+    } else {
+      const activeName = document.getElementById('activeStudySectionName')?.textContent?.trim();
+      if (quizScopeDetails && quizScopeDetails.title && quizScopeDetails.title !== '現在の単元' && quizScopeDetails.title !== '選択中スコープ') {
+        return quizScopeDetails.title;
+      }
+      if (activeName && activeName !== 'Unit Name') return activeName;
+      return isJa ? '現在の単元' : 'Current Unit';
+    }
+  }
+
+  function updateQuizSetupUI() {
+    const isJa = (currentLang === 'ja');
+    setQuizMode(currentQuizMode);
+    updateMultilingualButtonUI();
+
+    const curPool = getQuizSourcePoolForScope(quizScope === 'folder' ? 'folder' : 'current');
+    const myPool = getQuizSourcePoolForScope('mylist');
+    const allPool = getQuizSourcePoolForScope('all');
+    const activePool = getQuizSourcePoolForScope(quizScope);
+
+    const curCountEl = document.getElementById('quizScopeCurrentCount');
+    const myCountEl = document.getElementById('quizScopeMylistCount');
+    const allCountEl = document.getElementById('quizScopeAllCount');
+    if (curCountEl) curCountEl.textContent = isJa ? `${curPool.length}語` : `${curPool.length}`;
+    if (myCountEl) myCountEl.textContent = isJa ? `${myPool.length}語` : `${myPool.length}`;
+    if (allCountEl) allCountEl.textContent = isJa ? `${allPool.length}語` : `${allPool.length}`;
+
+    const scopeLabel = getQuizScopeDisplayName();
+    const summaryBadge = document.getElementById('quizScopeSummaryBadge');
+    if (summaryBadge) {
+      summaryBadge.textContent = isJa ? `${scopeLabel}（${activePool.length}語）` : `${scopeLabel} (${activePool.length})`;
+    }
+    const sessionScopeEl = document.getElementById('quizSessionScopeLabel');
+    if (sessionScopeEl) sessionScopeEl.textContent = scopeLabel;
+
+    // Highlight active scope card
+    const btnCur = document.getElementById('btnQuizScopeCurrent');
+    const btnMy = document.getElementById('btnQuizScopeMylist');
+    const btnAll = document.getElementById('btnQuizScopeAll');
+    const activeScopeCls = 'py-2 sm:py-2.5 px-1.5 sm:px-2 rounded-xl border border-[#283655] bg-[#EEF2F8]/70 text-center transition cursor-pointer';
+    const inactiveScopeCls = 'py-2 sm:py-2.5 px-1.5 sm:px-2 rounded-xl border border-[#D9DFEA] bg-white hover:border-[#94A3B8] text-center transition cursor-pointer';
+    if (btnCur) btnCur.className = (quizScope === 'current' || quizScope === 'folder') ? activeScopeCls : inactiveScopeCls;
+    if (btnMy) btnMy.className = (quizScope === 'mylist') ? activeScopeCls : inactiveScopeCls;
+    if (btnAll) btnAll.className = (quizScope === 'all') ? activeScopeCls : inactiveScopeCls;
+
+    // Highlight active count button
+    document.querySelectorAll('.quiz-count-btn').forEach(b => {
+      const val = b.getAttribute('data-count');
+      const isSelected = (val === 'all' && quizQuestionLimit >= 9999) || (val !== 'all' && Number(val) === quizQuestionLimit);
+      b.className = isSelected
+        ? 'quiz-count-btn active py-2 sm:py-2.5 px-1.5 rounded-xl border border-[#283655] bg-[#283655] text-white text-xs sm:text-sm font-semibold text-center transition cursor-pointer'
+        : 'quiz-count-btn py-2 sm:py-2.5 px-1.5 rounded-xl border border-[#D9DFEA] bg-white text-[#1E1F26] hover:border-[#94A3B8] text-xs sm:text-sm font-semibold text-center transition cursor-pointer';
+    });
+
+    // Update Start CTA label
+    const startLabel = document.getElementById('btnStartQuizSessionLabel');
+    if (startLabel) {
+      const effCount = (quizQuestionLimit >= 9999) ? activePool.length : Math.min(activePool.length, quizQuestionLimit);
+      if (quizQuestionLimit >= 9999) {
+        startLabel.textContent = isJa ? `スタート（全${effCount}問）` : `Start (All ${effCount})`;
+      } else {
+        startLabel.textContent = isJa ? `スタート（${effCount}問）` : `Start (${effCount})`;
       }
     }
+  }
+
+  function showQuizSetup() {
+    isQuizSessionActive = false;
+    const setupEl = document.getElementById('quizSetupPanel');
+    const sessionEl = document.getElementById('quizSessionPanel');
+    if (setupEl) setupEl.classList.remove('hidden');
+    if (sessionEl) {
+      sessionEl.classList.add('hidden');
+      sessionEl.classList.remove('flex');
+    }
+    updateQuizSetupUI();
+    if (window.lucide && setupEl) lucide.createIcons({ root: setupEl });
+  }
+
+  function showQuizSession() {
+    isQuizSessionActive = true;
+    const setupEl = document.getElementById('quizSetupPanel');
+    const sessionEl = document.getElementById('quizSessionPanel');
+    if (setupEl) setupEl.classList.add('hidden');
+    if (sessionEl) {
+      sessionEl.classList.remove('hidden');
+      sessionEl.classList.add('flex');
+    }
+    if (window.lucide && sessionEl) lucide.createIcons({ root: sessionEl });
   }
 
   function getEffectiveQuizLimit() {
@@ -11849,79 +12070,41 @@
 
   function startQuizWithScope(type, id = null, title = '') {
     quizScope = type;
-    quizScopeDetails = { type, id, title: title || '選択中スコープ' };
+    quizScopeDetails = { type, id, title: title || '現在の単元' };
     switchView('quiz');
-    startQuiz();
+    showQuizSetup();
   }
 
   function startQuiz() {
     setQuizMode(currentQuizMode);
-    let sourcePool = [];
-
-    if (quizScope === 'all') {
-      sourcePool = getAllowedQuizCards();
-    } else if (quizScope === 'mylist') {
-      let starredCards = getMylistCards();
-      if (activeMylistFolderId && activeMylistFolderId !== 'all') {
-        starredCards = starredCards.filter(c => mylistCardFolderMap[c.id] === activeMylistFolderId);
-      }
-      sourcePool = starredCards;
-    } else if (quizScope === 'folder') {
-      const folderId = quizScopeDetails.id || currentFolder;
-      sourcePool = vocabList.filter(c => c.folder_id === folderId);
-    } else {
-      // 'current' unit or whatever activeDeck is
-      sourcePool = (activeDeck && activeDeck.length >= 2) ? [...activeDeck] : getAllowedQuizCards();
-    }
-
-    // Update UI badge
-    const summaryBadge = document.getElementById('quizScopeSummaryBadge');
-    if (summaryBadge) {
-      if (quizScope === 'all') {
-        summaryBadge.textContent = 'Shuffle All Units';
-      } else if (quizScope === 'mylist') {
-        const folderObj = mylistFolders.find(f => f.id === activeMylistFolderId);
-        summaryBadge.textContent = folderObj ? `My List: 📁${folderObj.name}` : 'My List (All)';
-      } else if (quizScope === 'folder') {
-        const fc = FOLDER_CONFIGS.find(f => f.id === (quizScopeDetails.id || currentFolder));
-        summaryBadge.textContent = fc ? `📁 ${fc.title}` : 'Entire Folder';
-      } else {
-        summaryBadge.textContent = quizScopeDetails.title || 'Current Unit';
-      }
-    }
-
-    // Highlight active scope button if matches
-    const btnCur = document.getElementById('btnQuizScopeCurrent');
-    const btnMy = document.getElementById('btnQuizScopeMylist');
-    const btnAll = document.getElementById('btnQuizScopeAll');
-    if (btnCur && btnMy && btnAll) {
-      const inactiveClass = 'py-1 px-1.5 rounded-xl text-[10px] font-bold border border-softBorder bg-white text-slate-600 hover:border-deepNavy transition text-center truncate';
-      const activeClass = 'py-1 px-1.5 rounded-xl text-[10px] font-bold bg-deepNavy text-white transition shadow-2xs text-center truncate';
-      btnCur.className = (quizScope === 'current' || quizScope === 'folder') ? activeClass : inactiveClass;
-      btnMy.className = (quizScope === 'mylist') ? activeClass : inactiveClass;
-      btnAll.className = (quizScope === 'all') ? activeClass : inactiveClass;
-    }
+    updateQuizSetupUI();
+    const sourcePool = getQuizSourcePoolForScope(quizScope);
 
     if (sourcePool.length < 2) {
+      showQuizSession();
+      const qCard = document.getElementById('quizQuestionCard');
+      if (qCard) qCard.classList.add('hidden');
+      const preBar = document.getElementById('quizPreAnswerBar');
+      if (preBar) preBar.classList.add('hidden');
+      const fbBox = document.getElementById('quizFeedbackBox');
+      if (fbBox) fbBox.classList.add('hidden');
       const container = document.getElementById('quizChoicesContainer');
       if (container) {
+        container.className = 'w-full select-text';
         container.innerHTML = `
-          <div class="text-center py-10 text-slate-400 text-xs">
-            <i data-lucide="alert-circle" class="w-8 h-8 mx-auto text-amber-500 mb-2"></i>
-            <p class="font-bold text-slate-600 text-sm">Not enough words to test</p>
-            <p class="mt-1">At least 2 words are required to start a test.</p>
+          <div class="bg-white rounded-2xl border border-[#D9DFEA] text-center py-10 px-5 text-[#64748B] text-xs space-y-3">
+            <p class="font-semibold text-[#1E1F26] text-sm">${currentLang === 'ja' ? 'テストを始めるには2語以上必要です' : 'At least 2 words are required to start a test.'}</p>
+            <button type="button" id="btnQuizNotEnoughBack" class="px-4 py-2 rounded-xl bg-white hover:bg-[#EEF2F8] border border-[#C0CCE0] text-[#283655] font-semibold text-xs transition cursor-pointer">${currentLang === 'ja' ? '設定に戻る' : 'Back to Setup'}</button>
           </div>
         `;
-        lucide.createIcons({ root: container });
+        const backBtn = document.getElementById('btnQuizNotEnoughBack');
+        if (backBtn) backBtn.addEventListener('click', showQuizSetup);
       }
-      document.getElementById('quizQuestionText').textContent = '—';
-      document.getElementById('quizQuestionHint').textContent = '';
       return;
     }
 
     // Shuffle cards for quiz pool (満遍なくシャッフル & 全問シャッフル)
     if (quizScope === 'all' && quizQuestionLimit < 9999 && sourcePool.length > quizQuestionLimit) {
-      // フォルダ・セクションごとに満遍なく分散選出
       const groups = new Map();
       sourcePool.forEach(c => {
         const key = c.folder_id || c.section || 'default';
@@ -11951,6 +12134,7 @@
     }
     quizIndex = 0;
     quizScore = 0;
+    showQuizSession();
     renderQuizQuestion();
   }
 
@@ -11962,12 +12146,23 @@
     }
 
     quizCurrentQuestion = quizPool[quizIndex];
-    document.getElementById('quizScoreBadge').textContent = `Question ${quizIndex + 1} / ${effectiveLimit}`;
+    const scoreBadge = document.getElementById('quizScoreBadge');
+    if (scoreBadge) scoreBadge.textContent = `${quizIndex + 1} / ${effectiveLimit}`;
+    const progressBar = document.getElementById('quizProgressBar');
+    if (progressBar) {
+      const pct = Math.max(4, Math.round(((quizIndex + 1) / Math.max(1, effectiveLimit)) * 100));
+      progressBar.style.width = `${pct}%`;
+    }
+    const sessionScopeEl = document.getElementById('quizSessionScopeLabel');
+    if (sessionScopeEl) sessionScopeEl.textContent = getQuizScopeDisplayName();
+
     updateMultilingualButtonUI();
-    
+
     const meaning = getBilingualMeaning(quizCurrentQuestion.meaning, currentLang);
     const isJa = (currentLang === 'ja');
 
+    const qCard = document.getElementById('quizQuestionCard');
+    if (qCard) qCard.classList.remove('hidden');
     const promptEl = document.getElementById('quizQuestionPrompt');
     const textEl = document.getElementById('quizQuestionText');
     const hintEl = document.getElementById('quizQuestionHint');
@@ -11977,15 +12172,35 @@
     const sentenceText = document.getElementById('quizSentenceText');
     const sentenceTrans = document.getElementById('quizSentenceTrans');
     const container = document.getElementById('quizChoicesContainer');
-    container.innerHTML = '';
+    if (container) {
+      container.className = 'grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 select-text';
+      container.innerHTML = '';
+    }
+
+    const preAnswerBar = document.getElementById('quizPreAnswerBar');
+    if (preAnswerBar) preAnswerBar.classList.remove('hidden');
 
     const feedbackBox = document.getElementById('quizFeedbackBox');
-    feedbackBox.classList.add('hidden');
-    feedbackBox.innerHTML = `
-      <p id="quizFeedbackMessage" class="text-sm font-bold"></p>
-      <div id="quizFeedbackDetail" class="text-xs mt-1 text-slate-600 select-text"></div>
-    `;
-    document.getElementById('btnQuizNext').disabled = true;
+    if (feedbackBox) feedbackBox.classList.add('hidden');
+    const feedbackDetail = document.getElementById('quizFeedbackDetail');
+    if (feedbackDetail) {
+      feedbackDetail.classList.add('hidden');
+      feedbackDetail.innerHTML = '';
+    }
+    const exampleCard = document.getElementById('quizExampleCard');
+    if (exampleCard) exampleCard.classList.add('hidden');
+    const exampleTransBox = document.getElementById('quizExampleTransBox');
+    if (exampleTransBox) exampleTransBox.classList.add('hidden');
+    const exTransBtn = document.getElementById('btnQuizExampleTrans');
+    if (exTransBtn) exTransBtn.setAttribute('aria-expanded', 'false');
+    const exChevron = document.getElementById('iconQuizExampleTransChevron');
+    if (exChevron) exChevron.style.transform = 'rotate(0deg)';
+
+    const btnNext = document.getElementById('btnQuizNext');
+    if (btnNext) {
+      btnNext.disabled = true;
+      btnNext.classList.remove('hidden');
+    }
 
     let hasAnsweredThisQuestion = false;
 
@@ -11994,41 +12209,41 @@
     let chosenTestType = isTestMode ? currentTestSubtype : 'quiz';
     const baseVerb = getBaseVerbFromConjugated(quizCurrentQuestion.word, quizCurrentQuestion.category);
     const hasVerbConjugation = !!(baseVerb && (baseVerb !== quizCurrentQuestion.word || (quizCurrentQuestion.category && (quizCurrentQuestion.category.includes('動詞') || quizCurrentQuestion.category.includes('form') || quizCurrentQuestion.category.includes('形')))));
-    const hasSentence = !!(quizCurrentQuestion.example && quizCurrentQuestion.example.ja);
 
     if (isTestMode) {
       if (chosenTestType === 'all') {
         chosenTestType = (hasVerbConjugation && Math.random() < 0.5) ? 'conjugation' : 'fillblank';
       }
       if (chosenTestType === 'conjugation' && !hasVerbConjugation) {
-        chosenTestType = 'fillblank'; // fallback if no conjugation available
+        chosenTestType = 'fillblank';
       }
     }
 
     let choices = [];
+    const exObj = quizCurrentQuestion.example || {};
+    const exTransResolved = exObj[currentLang] || exObj.en || exObj.zh_TW || exObj.ko || '';
     currentQuestionMeta = {
       mode: currentQuizMode,
       type: chosenTestType,
       baseWord: baseVerb || quizCurrentQuestion.word,
       targetCard: quizCurrentQuestion,
       bilingualMeaning: meaning,
-      sentenceHtml: quizCurrentQuestion.example ? quizCurrentQuestion.example.ja : '',
-      sentenceTrans: quizCurrentQuestion.example ? (quizCurrentQuestion.example[currentLang] || quizCurrentQuestion.example.en || '') : ''
+      sentenceHtml: exObj.ja || '',
+      sentenceTrans: exTransResolved
     };
 
     if (isTestMode && chosenTestType === 'fillblank') {
       // ===== TYPE A: 例文 穴埋めテスト =====
       if (typeBadgeContainer) {
         typeBadgeContainer.classList.remove('hidden');
-        if (typeBadge) typeBadge.innerHTML = '<i data-lucide="book-open" class="w-3 h-3 text-teal-600"></i><span>A: 例文 穴埋めテスト (Fill-in-the-blank)</span>';
+        if (typeBadge) typeBadge.textContent = isJa ? 'A: 例文 穴埋め' : 'A: Fill-in-the-blank';
       }
       if (sentenceBox) {
         sentenceBox.classList.remove('hidden');
-        if (sentenceText) sentenceText.innerHTML = maskTargetWordInSentence(quizCurrentQuestion.example ? quizCurrentQuestion.example.ja : '', quizCurrentQuestion.word);
+        if (sentenceText) sentenceText.innerHTML = maskTargetWordInSentence(exObj.ja || '', quizCurrentQuestion.word);
         if (sentenceTrans) {
           if (isMultilingualEnabled && currentQuestionMeta.sentenceTrans) {
             let transText = currentQuestionMeta.sentenceTrans.replace(/<br\s*\/?>/gi, '<br/>');
-            // Foolproof safeguard: mask any Japanese in parentheses or the target word itself from the translation
             transText = transText.replace(/\([ぁ-んァ-ヶ一-龥]+\)/g, '［ ? ］');
             const cleanTargetWord = (quizCurrentQuestion.word || '').replace(/<rt>[^<]*<\/rt>/g, '').replace(/<\/?ruby>/g, '').trim();
             if (cleanTargetWord) {
@@ -12045,35 +12260,19 @@
         }
       }
 
-      if (promptEl) promptEl.textContent = isJa ? '文中の［ ？ ］に入る最も適切な言葉を選んでください' : 'Select the best word/form that fits the sentence';
+      if (promptEl) promptEl.textContent = isJa ? '［ ？ ］に入る言葉を選んでください' : 'Select the word/form that fits the blank';
       if (textEl) {
-        textEl.className = 'my-1.5 text-center select-text font-jp';
-        // Only show base verb if it is truly a conjugated form (e.g. 作る -> 作らない)
+        textEl.className = 'my-1 text-center select-text font-jp';
         if (hasVerbConjugation && currentQuestionMeta.baseWord !== quizCurrentQuestion.word) {
-          textEl.innerHTML = `
-            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 shadow-2xs">
-              <span class="text-teal-700 font-bold">💡 変化させる動詞:</span>
-              <span class="font-extrabold text-darkNavyText">「${currentQuestionMeta.baseWord}」</span>
-              ${isMultilingualEnabled ? `<span class="text-slate-400 font-medium">(${meaning})</span>` : ''}
-            </div>
-          `;
+          textEl.innerHTML = `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EEF2F8] text-xs font-semibold text-[#283655]">変化させる動詞：「${escapeHtml(currentQuestionMeta.baseWord)}」${isMultilingualEnabled ? ` (${escapeHtml(meaning)})` : ''}</span>`;
+        } else if (isMultilingualEnabled) {
+          textEl.innerHTML = `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F8FAFC] border border-[#E5EAF2] text-xs font-medium text-[#4D648D]">ヒント：${escapeHtml(meaning)}</span>`;
         } else {
-          // General vocabulary (nouns, counters, etc.): NEVER show the Japanese word before answering!
-          if (isMultilingualEnabled) {
-            textEl.innerHTML = `
-              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 shadow-2xs">
-                <span class="text-teal-700 font-bold">💡 意味のヒント:</span>
-                <span class="text-slate-700 font-medium">${meaning}</span>
-              </div>
-            `;
-          } else {
-            textEl.innerHTML = '';
-          }
+          textEl.innerHTML = '';
         }
       }
-      if (hintEl) hintEl.textContent = quizCurrentQuestion.category ? `【分類】${quizCurrentQuestion.category}` : '';
+      if (hintEl) hintEl.textContent = quizCurrentQuestion.category || '';
 
-      // Build Choices for Type A
       if (hasVerbConjugation) {
         const conj = conjugateJapaneseVerb(currentQuestionMeta.baseWord, quizCurrentQuestion.reading, quizCurrentQuestion.category);
         if (conj) {
@@ -12108,7 +12307,7 @@
       // ===== TYPE B: 活用・文法変換テスト =====
       if (typeBadgeContainer) {
         typeBadgeContainer.classList.remove('hidden');
-        if (typeBadge) typeBadge.innerHTML = '<i data-lucide="shuffle" class="w-3 h-3 text-teal-600"></i><span>B: 活用・文法変換テスト (Conjugation Form)</span>';
+        if (typeBadge) typeBadge.textContent = isJa ? 'B: 活用・文法' : 'B: Conjugation';
       }
       if (sentenceBox) sentenceBox.classList.add('hidden');
 
@@ -12131,24 +12330,18 @@
       }
       currentQuestionMeta.formName = targetFormName;
 
-      if (promptEl) {
-        promptEl.textContent = isJa 
-          ? '指定された活用形を選んでください' 
-          : 'Select the requested verb form:';
-      }
+      if (promptEl) promptEl.textContent = isJa ? '指定された活用形を選んでください' : 'Select the requested verb form';
       if (textEl) {
-        textEl.className = 'my-2 text-center select-text font-jp';
+        textEl.className = 'my-1 text-center select-text font-jp';
         textEl.innerHTML = `
-          <div class="flex flex-col items-center justify-center space-y-1.5">
-            <span class="text-2xl sm:text-3xl font-black text-darkNavyText">「${currentQuestionMeta.baseWord}」</span>
-            <span class="inline-flex items-center px-3.5 py-1 rounded-full bg-teal-50 border border-teal-300 text-teal-800 text-xs sm:text-sm font-extrabold shadow-2xs">
-              【 ${targetFormName} 】
-            </span>
-            ${isMultilingualEnabled ? `<span class="text-xs text-slate-500 font-medium pt-0.5">意味: ${meaning}</span>` : ''}
+          <div class="flex flex-col items-center justify-center gap-1.5">
+            <span class="text-xl sm:text-3xl font-bold text-[#1E1F26]">「${escapeHtml(currentQuestionMeta.baseWord)}」</span>
+            <span class="inline-flex items-center px-3 py-0.5 rounded-full bg-[#EDF8F4] border border-[#A7D7C7] text-[#2F7D69] text-xs font-semibold">${escapeHtml(targetFormName)}</span>
+            ${isMultilingualEnabled ? `<span class="text-xs text-[#64748B]">${escapeHtml(meaning)}</span>` : ''}
           </div>
         `;
       }
-      if (hintEl) hintEl.textContent = conj ? `【動詞グループ】${conj.group}` : (quizCurrentQuestion.category || '文法・活用');
+      if (hintEl) hintEl.textContent = conj ? conj.group : (quizCurrentQuestion.category || '');
 
       if (conj) {
         const poolOptions = [
@@ -12182,20 +12375,22 @@
       if (typeBadgeContainer) typeBadgeContainer.classList.add('hidden');
       if (sentenceBox) sentenceBox.classList.add('hidden');
 
-      if (promptEl) promptEl.textContent = isJa ? '一致する日本語の単語を選んでください' : 'Select the matching Japanese word';
+      if (promptEl) promptEl.textContent = isJa ? '一致する日本語を選んでください' : 'Select the matching Japanese word';
       if (textEl) {
-        textEl.className = 'text-xl sm:text-2xl font-extrabold text-darkNavyText my-1 select-text font-jp';
+        textEl.className = 'text-xl sm:text-3xl font-bold text-[#1E1F26] tracking-tight leading-snug select-text font-jp';
         if (quizCurrentQuestion.category && quizCurrentQuestion.category.includes('ないform')) {
-          textEl.textContent = isMultilingualEnabled ? `${meaning} [ない-form / 否定]` : `${quizCurrentQuestion.word} [ない形]`;
+          textEl.textContent = isMultilingualEnabled ? `${meaning} [ない形]` : `${quizCurrentQuestion.word} [ない形]`;
         } else if (quizCurrentQuestion.category && quizCurrentQuestion.category.includes('てform')) {
-          textEl.textContent = isMultilingualEnabled ? `${meaning} [て-form]` : `${quizCurrentQuestion.word} [て形]`;
+          textEl.textContent = isMultilingualEnabled ? `${meaning} [て形]` : `${quizCurrentQuestion.word} [て形]`;
         } else if (quizCurrentQuestion.category && quizCurrentQuestion.category.includes('可能形')) {
-          textEl.textContent = isMultilingualEnabled ? `${meaning} [可能形 / potential]` : `${quizCurrentQuestion.word} [可能形]`;
+          textEl.textContent = isMultilingualEnabled ? `${meaning} [可能形]` : `${quizCurrentQuestion.word} [可能形]`;
         } else {
           textEl.textContent = isMultilingualEnabled ? meaning : quizCurrentQuestion.word;
         }
       }
-      if (hintEl) hintEl.textContent = quizCurrentQuestion.category ? `【分類】${quizCurrentQuestion.category}` : 'General';
+      if (hintEl) {
+        hintEl.textContent = (isMultilingualEnabled && quizCurrentQuestion.category) ? quizCurrentQuestion.category : '';
+      }
 
       const candidatePool = (quizScope === 'all' ? getAllowedQuizCards() : (activeDeck && activeDeck.length >= 4 ? activeDeck : getAllowedQuizCards()));
       const distractorCandidates = shuffleArray(candidatePool
@@ -12204,88 +12399,42 @@
       choices = shuffleArray([quizCurrentQuestion, ...distractorCandidates]);
     }
 
-    choices.forEach(card => {
-      const cardMeaningText = getBilingualMeaning(card.meaning, currentLang);
-      const isCorrectCard = (card.id === quizCurrentQuestion.id || card.word === quizCurrentQuestion.word);
+    const letters = ['A', 'B', 'C', 'D'];
+    choices.forEach((card, idx) => {
+      const cardMeaningText = getBilingualMeaning(card.meaning, currentLang) || card.formLabel || '';
+      const rubyWordHtml = buildQuizRubyWord(card.word, card.reading);
 
       const btn = document.createElement('div');
-      btn.className = 'quiz-choice-card w-full p-3 sm:p-3.5 rounded-2xl border-2 border-softBorder hover:border-deepNavy bg-white text-darkNavyText text-left transition flex flex-col shadow-2xs text-sm cursor-pointer select-text relative active:scale-[0.99]';
+      btn.className = 'quiz-choice-card px-3 py-2.5 sm:px-4 sm:py-3.5 rounded-xl sm:rounded-2xl border-[1.5px] border-[#D9DFEA] hover:border-[#4D648D] hover:bg-[#FAFBFD] bg-white text-[#1E1F26] text-left transition flex items-center justify-between gap-2 cursor-pointer select-text';
+      btn.setAttribute('role', 'button');
+      btn.setAttribute('tabindex', '0');
+      btn.setAttribute('data-choice-idx', String(idx));
       btn.setAttribute('data-card-id', card.id || card.word);
       btn.setAttribute('data-card-word', card.word);
 
       btn.innerHTML = `
-        <div class="choice-main-row flex items-center justify-between w-full select-text">
-          <div class="flex items-center space-x-2 min-w-0 select-text">
-            <span class="choice-word font-extrabold text-base sm:text-lg text-darkNavyText select-text font-jp">${card.word}</span>
-            <span class="choice-reading card-reading-text text-xs text-slate-400 font-normal select-text">${card.reading ? '（' + card.reading + '）' : (card.formLabel ? '【' + card.formLabel + '】' : '')}</span>
-          </div>
-          <div class="choice-action-row flex items-center space-x-1.5 shrink-0">
-            <button class="btn-choice-tts p-1.5 rounded-full hover:bg-slate-100 text-slate-400 hover:text-deepNavy transition active:scale-95" title="発音を聴く">
-              <i data-lucide="volume-2" class="w-4 h-4"></i>
-            </button>
-            <span class="choice-badge-indicator flex items-center">
-              <i data-lucide="chevron-right" class="w-4 h-4 text-slate-300"></i>
-            </span>
+        <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+          <span class="choice-letter-badge w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-[#EEF2F8] text-[#4D648D] text-[11px] sm:text-xs font-semibold flex items-center justify-center shrink-0">${letters[idx] || (idx + 1)}</span>
+          <div class="min-w-0">
+            <div class="choice-word text-[15px] sm:text-[17px] leading-[1.65] sm:leading-[1.95] font-semibold tracking-normal select-text font-jp">${rubyWordHtml}</div>
+            <div class="choice-meaning-panel hidden quiz-animate-soft text-[11px] sm:text-xs leading-tight mt-0.5 text-[#64748B] select-text">${escapeHtml(cardMeaningText)}</div>
           </div>
         </div>
-        <!-- 意味表示パネル（回答後またはタップで表示） -->
-        <div class="choice-meaning-panel mt-2 pt-2 border-t border-slate-100 text-xs text-slate-600 font-medium select-text hidden animate-fade-in">
-          <div class="flex items-center justify-between gap-1.5 flex-wrap">
-            <span class="text-slate-800 select-text font-bold flex-1">
-              ${isMultilingualEnabled ? `<span class="text-[10px] text-slate-400 uppercase font-bold mr-1">意味:</span>${cardMeaningText}` : (card.formLabel ? `<span class="text-[10px] text-teal-700 uppercase font-bold mr-1">形:</span>${card.formLabel}` : `<span class="text-[10px] text-slate-400 uppercase font-bold mr-1">単語:</span>${card.word}`)}
-            </span>
-            <div class="flex items-center space-x-1 shrink-0">
-              <button class="btn-choice-dict text-[10px] px-2 py-0.5 rounded-md bg-sky-50 text-sky-700 hover:bg-sky-100 border border-sky-200 font-bold transition flex items-center space-x-0.5" title="辞書で詳細を見る">
-                <i data-lucide="search" class="w-2.5 h-2.5"></i>
-                <span>辞書</span>
-              </button>
-              <button class="btn-choice-save text-[10px] px-2 py-0.5 rounded-md ${mylistSet.has(card.id) ? 'bg-coralPink text-white' : 'bg-slate-100 hover:bg-slate-200 text-slate-600'} font-bold transition flex items-center space-x-0.5" title="マイリストに追加">
-                <i data-lucide="bookmark" class="w-2.5 h-2.5"></i>
-                <span class="choice-save-label">${mylistSet.has(card.id) ? '保存済' : '保存'}</span>
-              </button>
-            </div>
-          </div>
+        <div class="choice-action-row flex items-center gap-1.5 shrink-0">
+          <button type="button" class="btn-choice-tts hidden w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white hover:bg-[#EEF2F8] border border-[#DCE3EE] text-[#4D648D] hover:text-[#283655] flex items-center justify-center transition cursor-pointer" title="音声を聞く">
+            <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+          </button>
+          <span class="choice-badge-indicator flex items-center shrink-0"></span>
         </div>
       `;
-      lucide.createIcons({ root: btn });
+      if (window.lucide) lucide.createIcons({ root: btn });
 
-      // TTS Audio
+      // Post-answer TTS Audio
       const ttsBtn = btn.querySelector('.btn-choice-tts');
       if (ttsBtn) {
         ttsBtn.addEventListener('click', (e) => {
           e.stopPropagation();
           speakJapanese(card);
-        });
-      }
-
-      // Dict button
-      const dictBtn = btn.querySelector('.btn-choice-dict');
-      if (dictBtn) {
-        dictBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          openDictLookupModal(card.word, card.reading);
-        });
-      }
-
-      // Save to My List button
-      const saveBtn = btn.querySelector('.btn-choice-save');
-      if (saveBtn) {
-        saveBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const label = saveBtn.querySelector('.choice-save-label');
-          if (mylistSet.has(card.id)) {
-            removeCardFromUnifiedMylist(card, card.word);
-            saveBtn.className = 'btn-choice-save text-[10px] px-2 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold transition flex items-center space-x-0.5';
-            if (label) label.textContent = '保存';
-            showToast('マイリストから解除しました');
-          } else {
-            promptFolderSelectAndAdd(card, () => {
-              saveBtn.className = 'btn-choice-save text-[10px] px-2 py-0.5 rounded-md bg-coralPink text-white font-bold transition flex items-center space-x-0.5';
-              if (label) label.textContent = '保存済';
-              updateMylistBadge();
-            });
-          }
-          saveMylistForCurrentStudent();
         });
       }
 
@@ -12296,10 +12445,6 @@
           handleQuizAnswer(card, btn, container, choices);
         } else {
           speakJapanese(card);
-          const panel = btn.querySelector('.choice-meaning-panel');
-          if (panel) {
-            panel.classList.remove('hidden');
-          }
         }
       });
 
@@ -12308,151 +12453,186 @@
   }
 
   function handleQuizAnswer(selectedCard, clickedBtn, container, choices) {
+    const isJa = (currentLang === 'ja');
+    const preAnswerBar = document.getElementById('quizPreAnswerBar');
+    if (preAnswerBar) preAnswerBar.classList.add('hidden');
+
     const feedbackBox = document.getElementById('quizFeedbackBox');
-    feedbackBox.classList.remove('hidden');
+    if (feedbackBox) feedbackBox.classList.remove('hidden');
 
     const isCorrect = (selectedCard.id === quizCurrentQuestion.id || selectedCard.word === quizCurrentQuestion.word);
     const allCards = container.querySelectorAll('.quiz-choice-card');
 
-    // Reveal meaning on all choice cards so student sees meaning of all words!
+    // Reveal meaning & audio button on ALL 4 choice cards with gentle pastel styling
     allCards.forEach(cardEl => {
       const cWord = cardEl.getAttribute('data-card-word');
       const isTarget = (cWord === quizCurrentQuestion.word);
       const isChosenWrong = (cardEl === clickedBtn && !isCorrect);
-      
+
       const panel = cardEl.querySelector('.choice-meaning-panel');
       if (panel) panel.classList.remove('hidden');
 
+      const ttsBtn = cardEl.querySelector('.btn-choice-tts');
+      if (ttsBtn) ttsBtn.classList.remove('hidden');
+
+      const letterBadge = cardEl.querySelector('.choice-letter-badge');
       const indicator = cardEl.querySelector('.choice-badge-indicator');
+
+      cardEl.classList.remove('border-[#D9DFEA]', 'hover:border-[#4D648D]', 'hover:bg-[#FAFBFD]', 'bg-white', 'text-[#1E1F26]', 'cursor-pointer');
+      cardEl.classList.add('cursor-default');
+
       if (isTarget) {
-        cardEl.classList.remove('border-softBorder', 'hover:border-deepNavy');
-        cardEl.classList.add('border-emerald-500', 'bg-emerald-50/70', 'ring-1', 'ring-emerald-400');
+        // やさしい淡いミントグリーン
+        cardEl.classList.add('bg-[#EDF8F4]', 'border-[#8EC8B5]', 'text-[#225C4D]');
+        if (letterBadge) letterBadge.className = 'choice-letter-badge w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-[#5FA894] text-white text-[11px] sm:text-xs font-semibold flex items-center justify-center shrink-0';
+        if (panel) panel.className = 'choice-meaning-panel quiz-animate-soft text-[11px] sm:text-xs leading-tight mt-0.5 text-[#2F7D69] font-medium select-text';
         if (indicator) {
-          indicator.innerHTML = '<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-600 text-white shrink-0 shadow-2xs">✓ 正解</span>';
+          indicator.innerHTML = '<span class="w-5 h-5 rounded-full bg-[#5FA894] text-white flex items-center justify-center shrink-0"><i data-lucide="check" class="w-3 h-3"></i></span>';
         }
       } else if (isChosenWrong) {
-        cardEl.classList.remove('border-softBorder', 'hover:border-deepNavy');
-        cardEl.classList.add('border-coralPink', 'bg-rose-50/70', 'ring-1', 'ring-rose-400');
+        // やさしい淡いサクラピンク
+        cardEl.classList.add('bg-[#FDF5F7]', 'border-[#E8AEB9]', 'text-[#8F4355]');
+        if (letterBadge) letterBadge.className = 'choice-letter-badge w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-[#D98899] text-white text-[11px] sm:text-xs font-semibold flex items-center justify-center shrink-0';
+        if (panel) panel.className = 'choice-meaning-panel quiz-animate-soft text-[11px] sm:text-xs leading-tight mt-0.5 text-[#B8596E] font-medium select-text';
         if (indicator) {
-          indicator.innerHTML = '<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-coralPink text-white shrink-0 shadow-2xs">✕ あなたの回答</span>';
+          indicator.innerHTML = '<span class="w-5 h-5 rounded-full bg-[#D98899] text-white flex items-center justify-center shrink-0"><i data-lucide="x" class="w-3 h-3"></i></span>';
         }
+      } else {
+        // 正解以外の選択肢も意味がはっきり読める落ち着いた白
+        cardEl.classList.add('bg-white', 'border-[#E5EAF2]', 'text-[#334155]');
+        if (letterBadge) letterBadge.className = 'choice-letter-badge w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-[#F1F5F9] text-[#64748B] text-[11px] sm:text-xs font-semibold flex items-center justify-center shrink-0';
+        if (panel) panel.className = 'choice-meaning-panel quiz-animate-soft text-[11px] sm:text-xs leading-tight mt-0.5 text-[#64748B] select-text';
       }
+      if (window.lucide && indicator) lucide.createIcons({ root: indicator });
     });
 
-    const targetMeaning = getBilingualMeaning(quizCurrentQuestion.meaning, currentLang);
-    const selectedMeaning = getBilingualMeaning(selectedCard.meaning, currentLang);
-
-    let feedbackDetailHtml = '';
-    if (currentQuestionMeta && currentQuestionMeta.type === 'fillblank') {
-      feedbackDetailHtml = `
-        <div class="mt-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 leading-relaxed font-jp">
-          <span class="text-[10px] font-black px-1.5 py-0.2 rounded-md bg-teal-100 text-teal-800 mr-1">完成文</span>
-          ${currentQuestionMeta.sentenceHtml || quizCurrentQuestion.word}
-        </div>
-      `;
-    } else if (currentQuestionMeta && currentQuestionMeta.type === 'conjugation') {
-      feedbackDetailHtml = `
-        <div class="mt-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 leading-relaxed font-jp">
-          <span class="text-[10px] font-black px-1.5 py-0.2 rounded-md bg-teal-100 text-teal-800 mr-1">活用ルール</span>
-          ${currentQuestionMeta.baseWord} → <strong class="text-emerald-700 underline font-extrabold">${quizCurrentQuestion.word}</strong>（${currentQuestionMeta.formName || '正解の形'}）
-          ${currentQuestionMeta.sentenceHtml ? `<div class="mt-1 text-slate-500 text-[11px]">例文: ${currentQuestionMeta.sentenceHtml}</div>` : ''}
-        </div>
-      `;
-    }
+    // Update Result Row (Soft pastel background + White-bg Navy "次の問題へ" button)
+    const resultRow = document.getElementById('quizResultRow');
+    const resultIcon = document.getElementById('quizResultIcon');
+    const msgEl = document.getElementById('quizFeedbackMessage');
+    const targetRubyHtml = buildQuizRubyWord(quizCurrentQuestion.word, quizCurrentQuestion.reading);
 
     if (isCorrect) {
       quizScore++;
-      feedbackBox.className = 'p-3.5 rounded-2xl my-3 text-center bg-emerald-50 border border-emerald-200 text-emerald-900 select-text animate-fade-in shadow-2xs';
-      feedbackBox.innerHTML = `
-        <div class="flex items-center justify-center space-x-1.5 font-extrabold text-sm text-emerald-800">
-          <span>✨</span>
-          <span>Correct! 正解です！</span>
-        </div>
-        <div class="mt-2 p-2.5 rounded-xl bg-white/90 border border-emerald-200 text-left select-text shadow-2xs">
-          <div class="flex items-center justify-between">
-            <span class="font-extrabold text-sm text-darkNavyText font-jp select-text">${quizCurrentQuestion.word}（${quizCurrentQuestion.reading || ''}）</span>
-            <button class="btn-feedback-speak p-1.5 rounded-full text-emerald-700 hover:bg-emerald-100 transition" data-word="${escapeHtml(quizCurrentQuestion.word)}" title="発音を聴く">
-              <i data-lucide="volume-2" class="w-4 h-4"></i>
-            </button>
-          </div>
-          ${isMultilingualEnabled ? `<p class="text-xs text-emerald-800 font-semibold mt-0.5 select-text"><span class="text-[10px] text-slate-400 uppercase font-bold mr-1">意味:</span>${targetMeaning}</p>` : ''}
-          ${feedbackDetailHtml}
-        </div>
-      `;
+      if (resultRow) resultRow.className = 'rounded-2xl px-3 py-2.5 sm:px-4 sm:py-3 border-[1.5px] flex items-center justify-between gap-2.5 bg-[#EDF8F4] border-[#A7D7C7]';
+      if (resultIcon) {
+        resultIcon.className = 'w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center shrink-0 bg-[#5FA894] text-white';
+        resultIcon.innerHTML = '<i data-lucide="check" class="w-3.5 h-3.5"></i>';
+      }
+      if (msgEl) {
+        msgEl.className = 'text-xs sm:text-sm font-semibold truncate text-[#256656]';
+        msgEl.textContent = isJa ? '正解です' : 'Correct';
+      }
       speakJapanese(quizCurrentQuestion);
     } else {
-      feedbackBox.className = 'p-3.5 rounded-2xl my-3 text-center bg-rose-50 border border-rose-200 text-rose-900 select-text animate-fade-in shadow-2xs';
-      feedbackBox.innerHTML = `
-        <div class="font-extrabold text-sm text-rose-800 flex items-center justify-center space-x-1">
-          <span>Not quite! 不正解</span>
-        </div>
-
-        <!-- 正解の単語 -->
-        <div class="mt-2 p-2.5 rounded-xl bg-white/95 border-2 border-emerald-400 text-left select-text shadow-2xs">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center space-x-1.5 select-text">
-              <span class="text-[10px] px-1.5 py-0.2 rounded-full bg-emerald-600 text-white font-bold shrink-0">正解</span>
-              <span class="font-extrabold text-sm text-darkNavyText font-jp select-text">${quizCurrentQuestion.word}（${quizCurrentQuestion.reading || ''}）</span>
-            </div>
-            <button class="btn-feedback-speak p-1.5 rounded-full text-emerald-700 hover:bg-emerald-100 transition" data-word="${escapeHtml(quizCurrentQuestion.word)}" title="発音を聴く">
-              <i data-lucide="volume-2" class="w-4 h-4"></i>
-            </button>
-          </div>
-          ${isMultilingualEnabled ? `<p class="text-xs text-emerald-900 font-bold mt-1 select-text"><span class="text-[10px] text-slate-400 uppercase font-bold mr-1">意味:</span>${targetMeaning}</p>` : ''}
-          ${feedbackDetailHtml}
-        </div>
-
-        <!-- ユーザーが選んだ言葉 -->
-        <div class="mt-1.5 p-2.5 rounded-xl bg-white/95 border-2 border-coralPink text-left select-text shadow-2xs">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center space-x-1.5 select-text">
-              <span class="text-[10px] px-1.5 py-0.2 rounded-full bg-coralPink text-white font-bold shrink-0">選んだ形</span>
-              <span class="font-extrabold text-sm text-darkNavyText font-jp select-text">${selectedCard.word}（${selectedCard.reading || ''}）</span>
-            </div>
-            <button class="btn-feedback-speak p-1.5 rounded-full text-rose-700 hover:bg-rose-100 transition" data-word="${escapeHtml(selectedCard.word)}" title="発音を聴く">
-              <i data-lucide="volume-2" class="w-4 h-4"></i>
-            </button>
-          </div>
-          ${isMultilingualEnabled ? `<p class="text-xs text-rose-900 font-bold mt-1 select-text"><span class="text-[10px] text-slate-400 uppercase font-bold mr-1">意味:</span>${selectedMeaning}</p>` : ''}
-        </div>
-
-        <p class="text-[10px] text-slate-500 font-medium mt-2">💡 上の選択肢カードでも全単語の意味や発音が確認でき、保存も可能です。</p>
-      `;
+      if (resultRow) resultRow.className = 'rounded-2xl px-3 py-2.5 sm:px-4 sm:py-3 border-[1.5px] flex items-center justify-between gap-2.5 bg-[#FDF5F7] border-[#EFC2CB]';
+      if (resultIcon) {
+        resultIcon.className = 'w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center shrink-0 bg-[#D98899] text-white';
+        resultIcon.innerHTML = '<i data-lucide="x" class="w-3.5 h-3.5"></i>';
+      }
+      if (msgEl) {
+        msgEl.className = 'text-xs sm:text-sm font-semibold truncate text-[#9E495C]';
+        msgEl.innerHTML = `${isJa ? '正解：' : 'Answer: '}${targetRubyHtml}`;
+      }
       mylistSet.add(quizCurrentQuestion.id);
       saveMylistForCurrentStudent();
-      showToast('間違えた単語をマイリストに追加しました ⭐');
+      showToast(isJa ? 'マイリストに追加しました' : 'Added to My List');
+    }
+    if (window.lucide && resultRow) lucide.createIcons({ root: resultRow });
+
+    // Conjugation rule detail (Type B only)
+    const detailEl = document.getElementById('quizFeedbackDetail');
+    if (detailEl) {
+      if (currentQuestionMeta && currentQuestionMeta.type === 'conjugation') {
+        detailEl.innerHTML = `
+          <div class="bg-white rounded-2xl border border-[#D9DFEA] px-3.5 py-2.5 text-xs text-[#4D648D] font-jp">
+            <span class="px-2 py-0.5 rounded-md bg-[#EEF2F8] text-[#283655] text-[11px] font-semibold mr-2">活用</span>
+            ${escapeHtml(currentQuestionMeta.baseWord)} → <span class="font-semibold text-[#225C4D]">${targetRubyHtml}</span>（${escapeHtml(currentQuestionMeta.formName || '')}）
+          </div>
+        `;
+        detailEl.classList.remove('hidden');
+      } else {
+        detailEl.classList.add('hidden');
+        detailEl.innerHTML = '';
+      }
     }
 
-    lucide.createIcons({ root: feedbackBox });
-    feedbackBox.querySelectorAll('.btn-feedback-speak').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const w = btn.getAttribute('data-word');
-        speakJapanese({ word: w });
-      });
-    });
+    // Exact Reference-Style Example Row: [例文] Sentence... [🔊] [訳 ∨]
+    const exampleCard = document.getElementById('quizExampleCard');
+    const exampleJaEl = document.getElementById('quizExampleJa');
+    const exampleTransBox = document.getElementById('quizExampleTransBox');
+    const btnExTrans = document.getElementById('btnQuizExampleTrans');
+    const exChevron = document.getElementById('iconQuizExampleTransChevron');
 
-    document.getElementById('btnQuizNext').disabled = false;
+    const rawExampleJa = (currentQuestionMeta && currentQuestionMeta.sentenceHtml)
+      ? currentQuestionMeta.sentenceHtml
+      : (quizCurrentQuestion.example && quizCurrentQuestion.example.ja ? quizCurrentQuestion.example.ja : '');
+    const rawExampleTrans = (currentQuestionMeta && currentQuestionMeta.sentenceTrans)
+      ? currentQuestionMeta.sentenceTrans
+      : '';
+
+    if (exampleCard && exampleJaEl && rawExampleJa) {
+      exampleJaEl.innerHTML = highlightQuizTargetInExample(rawExampleJa, quizCurrentQuestion.word);
+      exampleCard.classList.remove('hidden');
+      if (exampleTransBox) {
+        exampleTransBox.classList.add('hidden');
+        exampleTransBox.innerHTML = rawExampleTrans ? rawExampleTrans.replace(/<br\s*\/?>/gi, '<br/>') : '';
+      }
+      if (btnExTrans) {
+        btnExTrans.setAttribute('aria-expanded', 'false');
+        btnExTrans.classList.toggle('hidden', !rawExampleTrans);
+      }
+      if (exChevron) exChevron.style.transform = 'rotate(0deg)';
+    } else if (exampleCard) {
+      exampleCard.classList.add('hidden');
+    }
+
+    const btnNext = document.getElementById('btnQuizNext');
+    if (btnNext) btnNext.disabled = false;
   }
 
   function showQuizFinished() {
-    const container = document.getElementById('quizChoicesContainer');
-    container.innerHTML = `
-      <div class="text-center py-6">
-        <div class="text-4xl mb-2">🏆</div>
-        <h4 class="text-xl font-bold text-slate-900">Quiz Completed!</h4>
-        <p class="text-sm text-slate-600 mt-1">Score: <span class="text-rose-600 font-extrabold text-lg">${quizScore}</span> / ${getEffectiveQuizLimit()} Correct</p>
-        <button id="btnRestartQuiz" class="mt-5 px-6 py-2.5 rounded-2xl bg-rose-600 text-white font-bold text-xs shadow-md">Try Again</button>
-      </div>
-    `;
-    document.getElementById('quizQuestionText').textContent = 'Well done! Great job! 🎉';
-    document.getElementById('quizQuestionHint').textContent = '';
-    document.getElementById('quizFeedbackBox').classList.add('hidden');
-    document.getElementById('btnQuizNext').classList.add('hidden');
+    const isJa = (currentLang === 'ja');
+    const total = Math.max(1, getEffectiveQuizLimit());
+    const pct = Math.round((quizScore / total) * 100);
 
-    document.getElementById('btnRestartQuiz').addEventListener('click', () => {
-      document.getElementById('btnQuizNext').classList.remove('hidden');
-      startQuiz();
-    });
+    const qCard = document.getElementById('quizQuestionCard');
+    if (qCard) qCard.classList.add('hidden');
+    const preBar = document.getElementById('quizPreAnswerBar');
+    if (preBar) preBar.classList.add('hidden');
+    const fbBox = document.getElementById('quizFeedbackBox');
+    if (fbBox) fbBox.classList.add('hidden');
+
+    const progressBar = document.getElementById('quizProgressBar');
+    if (progressBar) progressBar.style.width = '100%';
+
+    const container = document.getElementById('quizChoicesContainer');
+    if (container) {
+      container.className = 'w-full select-text';
+      container.innerHTML = `
+        <div class="bg-white rounded-2xl border border-[#D9DFEA] shadow-[0_6px_24px_rgba(40,54,85,0.05)] p-6 sm:p-8 text-center space-y-4">
+          <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[#EDF8F4] border border-[#A7D7C7] text-[#2F7D69] text-xl font-bold tabular-nums">
+            ${pct}%
+          </div>
+          <div>
+            <h4 class="text-lg font-bold text-[#1E1F26]">${isJa ? 'お疲れさまでした' : 'Quiz Completed'}</h4>
+            <p class="text-sm text-[#4D648D] mt-1 tabular-nums">${isJa ? `正答数：${quizScore} / ${total} 問` : `Score: ${quizScore} / ${total}`}</p>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+            <button type="button" id="btnQuizBackSetupFinish" class="px-5 py-2.5 rounded-xl bg-white hover:bg-[#EEF2F8] border border-[#C0CCE0] hover:border-[#283655] text-[#283655] font-semibold text-sm transition cursor-pointer">
+              ${isJa ? '設定に戻る' : 'Back to Setup'}
+            </button>
+            <button type="button" id="btnRestartQuiz" class="px-6 py-2.5 rounded-xl bg-[#283655] hover:bg-[#1E1F26] text-white font-semibold text-sm transition cursor-pointer">
+              ${isJa ? 'もう一度挑戦' : 'Try Again'}
+            </button>
+          </div>
+        </div>
+      `;
+      const btnRestart = document.getElementById('btnRestartQuiz');
+      if (btnRestart) btnRestart.addEventListener('click', startQuiz);
+      const btnBack = document.getElementById('btnQuizBackSetupFinish');
+      if (btnBack) btnBack.addEventListener('click', showQuizSetup);
+    }
   }
 
   // --- Card Resolution Helper for My List & Study ---
@@ -14024,11 +14204,11 @@
     } else if (viewName === 'quiz') {
       setQuizMode('quiz');
       document.getElementById('viewQuiz').classList.remove('hidden');
-      startQuiz();
+      showQuizSetup();
     } else if (viewName === 'test') {
       setQuizMode('test');
       document.getElementById('viewQuiz').classList.remove('hidden');
-      startQuiz();
+      showQuizSetup();
     } else if (viewName === 'mylist') {
       document.getElementById('viewMylist').classList.remove('hidden');
       renderMylistView();
@@ -14131,6 +14311,15 @@
           labelMobile.className = 'text-xs font-bold leading-none font-jp text-slate-400 line-through';
         }
       }
+
+      // クイズ設定画面＆問題画面内のふりがなスイッチを同期
+      ['quizSetupFuriganaTrack', 'quizSessionFuriganaTrack'].forEach(tid => {
+        const track = document.getElementById(tid);
+        if (track) {
+          track.classList.toggle('is-on', isFuriganaEnabled);
+          track.classList.toggle('is-off', !isFuriganaEnabled);
+        }
+      });
     }
 
     function updateAutoAudioUi() {
@@ -14784,13 +14973,12 @@
       }
     });
 
-    // Quiz Scope Switchers (Current Unit / My List / Shuffle All)
+    // Quiz Scope Switchers (Step 1 Setup only — updates UI without jumping into session)
     const btnQuizScopeCur = document.getElementById('btnQuizScopeCurrent');
     if (btnQuizScopeCur) {
       btnQuizScopeCur.addEventListener('click', () => {
         quizScope = 'current';
-        startQuiz();
-        showToast('Quiz set to: Current Unit / Deck');
+        updateQuizSetupUI();
       });
     }
 
@@ -14798,9 +14986,7 @@
     if (btnQuizScopeMy) {
       btnQuizScopeMy.addEventListener('click', () => {
         quizScope = 'mylist';
-        startQuiz();
-        const folderObj = mylistFolders.find(f => f.id === activeMylistFolderId);
-        showToast(folderObj ? `Quiz set to: My List 📁 ${folderObj.name}` : 'Quiz set to: My List (All)');
+        updateQuizSetupUI();
       });
     }
 
@@ -14808,23 +14994,72 @@
     if (btnQuizScopeAl) {
       btnQuizScopeAl.addEventListener('click', () => {
         quizScope = 'all';
-        startQuiz();
-        showToast('Quiz set to: Shuffle All Units');
+        updateQuizSetupUI();
       });
     }
 
-    // Quiz Question Count Buttons (10問 / 20問 / 30問 / 全問)
+    // Quiz Question Count Buttons (10問 / 20問 / 30問 / 全問 — Step 1 Setup)
     document.querySelectorAll('.quiz-count-btn').forEach(btn => {
       btn.addEventListener('click', (e) => {
         const countVal = e.currentTarget.getAttribute('data-count');
         quizQuestionLimit = (countVal === 'all') ? 99999 : (Number(countVal) || 10);
-        document.querySelectorAll('.quiz-count-btn').forEach(b => {
-          b.className = 'quiz-count-btn px-2 py-0.5 rounded-lg text-[10px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-600 transition';
-        });
-        e.currentTarget.className = 'quiz-count-btn active px-2 py-0.5 rounded-lg text-[10px] font-bold bg-deepNavy text-white transition shadow-2xs';
-        startQuiz();
+        updateQuizSetupUI();
       });
     });
+
+    // Step 1 -> Step 2 Start CTA
+    const btnStartQuizSession = document.getElementById('btnStartQuizSession');
+    if (btnStartQuizSession) {
+      btnStartQuizSession.addEventListener('click', () => {
+        startQuiz();
+      });
+    }
+
+    // Step 2 -> Step 1 Back to Setup button (✕)
+    const btnQuizBackToSetup = document.getElementById('btnQuizBackToSetup');
+    if (btnQuizBackToSetup) {
+      btnQuizBackToSetup.addEventListener('click', () => {
+        showQuizSetup();
+      });
+    }
+
+    // In-quiz Furigana Switches (Setup & Session)
+    const btnQuizSetupFuri = document.getElementById('btnQuizSetupFurigana');
+    if (btnQuizSetupFuri) btnQuizSetupFuri.addEventListener('click', handleToggleFurigana);
+    const btnQuizSessionFuri = document.getElementById('btnQuizSessionFurigana');
+    if (btnQuizSessionFuri) btnQuizSessionFuri.addEventListener('click', handleToggleFurigana);
+
+    // Step 2 Skip button
+    const btnQuizSkip = document.getElementById('btnQuizSkip');
+    if (btnQuizSkip) {
+      btnQuizSkip.addEventListener('click', () => {
+        quizIndex++;
+        renderQuizQuestion();
+      });
+    }
+
+    // Step 2 Example Audio & [訳 ∨] Toggle
+    const btnQuizExampleSpeak = document.getElementById('btnQuizExampleSpeak');
+    if (btnQuizExampleSpeak) {
+      btnQuizExampleSpeak.addEventListener('click', () => {
+        const exJa = (currentQuestionMeta && currentQuestionMeta.sentenceHtml)
+          ? currentQuestionMeta.sentenceHtml
+          : (quizCurrentQuestion && quizCurrentQuestion.example ? quizCurrentQuestion.example.ja : '');
+        if (exJa) toggleJapaneseSpeech(exJa);
+      });
+    }
+    const btnQuizExampleTrans = document.getElementById('btnQuizExampleTrans');
+    if (btnQuizExampleTrans) {
+      btnQuizExampleTrans.addEventListener('click', () => {
+        const box = document.getElementById('quizExampleTransBox');
+        const chev = document.getElementById('iconQuizExampleTransChevron');
+        if (!box) return;
+        const willOpen = box.classList.contains('hidden');
+        box.classList.toggle('hidden', !willOpen);
+        btnQuizExampleTrans.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        if (chev) chev.style.transform = willOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+      });
+    }
 
     // Direct Test button on active study header
     const btnTestCur = document.getElementById('btnTestCurrent');
@@ -14854,14 +15089,14 @@
     if (btnModeQuiz) {
       btnModeQuiz.addEventListener('click', () => {
         setQuizMode('quiz');
-        startQuiz();
+        updateQuizSetupUI();
       });
     }
     const btnModeTest = document.getElementById('btnModeTest');
     if (btnModeTest) {
       btnModeTest.addEventListener('click', () => {
         setQuizMode('test');
-        startQuiz();
+        updateQuizSetupUI();
       });
     }
 
@@ -14872,9 +15107,9 @@
         currentTestSubtype = type || 'all';
         document.querySelectorAll('.test-type-btn').forEach(b => {
           if (b === e.currentTarget) {
-            b.className = 'test-type-btn active py-1 px-1 rounded-xl text-[10px] font-bold bg-teal-700 text-white transition shadow-2xs text-center truncate';
+            b.className = 'test-type-btn active py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-[#283655] text-white border border-[#283655] transition text-center truncate cursor-pointer';
           } else {
-            b.className = 'test-type-btn py-1 px-1 rounded-xl text-[10px] font-bold border border-softBorder bg-white text-slate-600 hover:border-teal-700 transition text-center truncate';
+            b.className = 'test-type-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold border border-[#D9DFEA] bg-white text-[#4D648D] hover:border-[#283655] transition text-center truncate cursor-pointer';
           }
         });
         const badge = document.getElementById('testTypeBadge');
@@ -14883,19 +15118,17 @@
           else if (currentTestSubtype === 'conjugation') badge.textContent = 'B: 活用・文法';
           else badge.textContent = 'A + B MIX';
         }
-        startQuiz();
       });
     });
 
-    // Multilingual Hint Toggle Button (ON: 翻訳表示 / OFF: 日本語のみ)
+    // Multilingual Hint Toggle Button (ON / OFF)
     const btnToggleMulti = document.getElementById('btnToggleMultilingual');
     if (btnToggleMulti) {
       btnToggleMulti.addEventListener('click', () => {
         isMultilingualEnabled = !isMultilingualEnabled;
         safeLocalStorageSet('haku_multilingual_quiz', isMultilingualEnabled ? 'true' : 'false');
         updateMultilingualButtonUI();
-        renderQuizQuestion();
-        showToast(isMultilingualEnabled ? '🌐 多言語ヒント: ON（表示中）' : '🌐 多言語ヒント: OFF（日本語のみ）');
+        if (isQuizSessionActive) renderQuizQuestion();
       });
     }
 

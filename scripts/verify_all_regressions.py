@@ -5456,6 +5456,46 @@ window.addEventListener('load', () => {
     else:
         ok("G108: スマホ・タブレット全画面デザイン統一（app.html白ヘッダー保護/高さ自動/タブレット2行ヘッダー/3本線白×濃紺刷新/下部5タブ・メディア復活/マイリスト重複×撤去＋JLPT文法テキストドロワー化＋JLPT各演習/敬語/辞書/マイページ最適化＋public同期）OK (FIX-124)")
 
+    # [G109] フラッシュカード・テスト画面 2ステップ集中型UI刷新（設定1→2→3分離・和モダン濃紺×やさしいパステル・上ルビふりがなON/OFF・全4択意味＆音声・例文[🔊][訳∨]・白背景ネイビー次へボタン・スマホ1画面最適化） (FIX-125)
+    g109_issues = []
+    _idx109 = read_text('index.html')
+    _js109 = read_text('js/app.js')
+    if _idx109 != read_text('public/index.html'):
+        g109_issues.append("index.html と public/index.html が不一致")
+    if _js109 != read_text('public/js/app.js'):
+        g109_issues.append("js/app.js と public/js/app.js が不一致")
+    for _tok109 in (
+        'id="quizSetupPanel"',
+        'id="quizSessionPanel"',
+        'id="btnStartQuizSession"',
+        'id="btnQuizBackToSetup"',
+        'id="btnQuizSessionFurigana"',
+        'body.furigana-off #viewQuiz rt',
+        'id="quizExampleCard"',
+        'id="btnQuizExampleSpeak"',
+        'id="btnQuizExampleTrans"',
+        'id="quizExampleTransBox"',
+        'bg-white hover:bg-[#EEF2F8] border border-[#C0CCE0]',
+    ):
+        if _tok109 not in _idx109:
+            g109_issues.append(f"index.html に2ステップテストUI必須要素 '{_tok109}' が欠落")
+    for _jtok109 in (
+        'function buildQuizRubyWord(',
+        'function highlightQuizTargetInExample(',
+        'function showQuizSetup(',
+        'function showQuizSession(',
+        'bg-[#EDF8F4]',
+        'bg-[#FDF5F7]',
+        'border-[#E8AEB9]',
+        'quiz-target-underline',
+    ):
+        if _jtok109 not in _js109:
+            g109_issues.append(f"js/app.js に2ステップテストUI必須ロジック '{_jtok109}' が欠落")
+    if g109_issues:
+        fail("G109: フラッシュカード・テスト画面 2ステップ集中型UI刷新 (FIX-125)", "; ".join(g109_issues[:5]))
+    else:
+        ok("G109: フラッシュカード・テスト画面 2ステップ集中型UI刷新（設定1→2→3分離・和モダン濃紺×やさしい緑/桜ピンク・漢字上ルビ＆即ON/OFF・回答後全4択意味＆音声・例文[🔊][訳∨]・白背景ネイビー次へ・スマホ1画面最適化＋public同期）OK (FIX-125)")
+
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと

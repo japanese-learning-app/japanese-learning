@@ -1,7 +1,7 @@
 {
   "version": "2026-12-10",
-  "min_protected_fixes": 124,
-  "min_regression_checks": 137,
+  "min_protected_fixes": 125,
+  "min_regression_checks": 138,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -748,6 +748,12 @@
       "category": "スマホ・タブレット全画面デザイン統一＆レイアウト崩れ根治（元デザイン案 design-preview1 完全準拠）",
       "requirement": "①app.html(+public/+📱_日本語学習アプリ.html)の旧@media(max-width:768px)のheader青グラデーション上書きをheader:not(.dp-header)へ限定してスマホ・iPad縦で白ヘッダーを完全保護し、.dp-hdr-mainの固定高さをスマホ/タブレットでheight:auto!importantにして検索バー・先生切替バーの本文かぶりを根治すること。②タブレット縦(768px-1023px)専用2行ヘッダーを実装し、リボン編集中バッジ位置ズレ(.dp-rib-btn position:relative)および.dp-student-switch-barの欠損CSS・閉じドロワー左端影漏れを修正すること。③3本線メニュー(#sidebar-drawer)を元デザイン案(白×インディゴ#283655・マイアカウントカード・マイリスト実件数・スマート復習・進捗・表示言語日英切替・偽120pt撤去)へ刷新し、スマホ下部バーへメディアタブ復活＆全アイコン高さを統一すること。④総合マイリストv2モバイルの重複×ボタン撤去、JLPT N1〜N5文法テキストのスマホ/タブレット引き出しドロワー化＆タイトル重なり防止、JLPT語彙/文法/読解/聴解/模試・ビジネス敬語・多言語辞書・JLPT対策センター・マイページのスマホはみ出し/途中改行を全解消しpublic/へ完全同期すること",
       "automated_check": "verify_all_regressions.py:G108"
+    },
+    {
+      "id": "FIX-125",
+      "category": "フラッシュカード・テスト画面 2ステップ集中型UI刷新（和モダン濃紺×やさしいパステル・スマホ1画面最適化）",
+      "requirement": "index.html / js/app.js(+public/)のテスト画面(#viewQuiz)をStep1設定(#quizSetupPanel: 1.テストの種類/2.出題範囲/3.問題数＋ヒント・ふりがなスイッチ)とStep2集中問題(#quizSessionPanel)の2ステップへ分離し、既存アプリ準拠の游ゴシック系フォント・軽やかな500〜600ウェイト・絵文字なしデザインへ統一すること。正解はやさしい淡いミントグリーン(#EDF8F4/#8EC8B5)、不正解はやわらかい桜ピンク(#FDF5F7/#E8AEB9)、「次の問題へ」は白背景・ネイビー文字とし、漢字の上ルビふりがな＋問題中1タップON/OFF、回答後の全4選択肢の意味＆音声表示、例文バー([例文]対象語下線＋[🔊]＋[訳 ∨]開閉)を備え、スマホでも1画面にすっきり収まる省スペースレイアウトとすること",
+      "automated_check": "verify_all_regressions.py:G109"
     }
   ]
 }
