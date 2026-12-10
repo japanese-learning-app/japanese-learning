@@ -314,9 +314,9 @@
       transition: opacity 0.15s ease;
     }
 
-    /* JLPT View Specific Styles (忠実再現) */
+    /* JLPT View Specific Styles (Indigo Navy 統一デザイン) */
     .jlpt-level-tab {
-      padding: 10px 18px;
+      padding: 10px 14px;
       font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
@@ -324,40 +324,36 @@
       background: none;
       white-space: nowrap;
       border-bottom: 3px solid transparent;
-      color: #64748b;
+      color: #6E7B91;
       transition: all 0.18s;
     }
-    .jlpt-level-tab:hover { color: #1E557E; }
-    .jlpt-level-tab.n5.active { color: #2E7D32; border-bottom-color: #4CAF50; }
-    .jlpt-level-tab.n4.active { color: #1565C0; border-bottom-color: #2196F3; }
-    .jlpt-level-tab.n3.active { color: #E65100; border-bottom-color: #FF9800; }
-    .jlpt-level-tab.n2.active { color: #880E4F; border-bottom-color: #E91E63; }
-    .jlpt-level-tab.n1.active { color: #6A1B9A; border-bottom-color: #9C27B0; }
+    .jlpt-level-tab:hover { color: #283655; }
+    .jlpt-level-tab.n5.active,
+    .jlpt-level-tab.n4.active,
+    .jlpt-level-tab.n3.active,
+    .jlpt-level-tab.n2.active,
+    .jlpt-level-tab.n1.active { color: #283655; border-bottom-color: #283655; background: #F8FAFC; }
 
     .jlpt-gojuon-btn {
-      border: 1px solid #cbd5e1;
+      border: 1px solid #D9DFEA;
       background: white;
-      color: #1e293b;
+      color: #283655;
       padding: 4px 10px;
-      border-radius: 12px;
-      font-size: 0.76rem;
-      font-weight: 600;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
       transition: all 0.15s;
     }
-    .jlpt-gojuon-btn:hover { border-color: #1E557E; color: #1E557E; }
-    .jlpt-gojuon-btn.active { background: #1E557E; color: white; border-color: #1E557E; }
+    .jlpt-gojuon-btn:hover { border-color: #283655; color: #283655; background: #EEF2F8; }
+    .jlpt-gojuon-btn.active { background: #283655; color: white; border-color: #283655; }
 
-    .banner-n5 { background: #E8F5E9; color: #2E7D32; border: 1.5px solid #A5D6A7; }
-    .banner-n4 { background: #E3F2FD; color: #1565C0; border: 1.5px solid #90CAF9; }
-    .banner-n3 { background: #FFF3E0; color: #E65100; border: 1.5px solid #FFCC80; }
-    .banner-n2 { background: #FCE4EC; color: #880E4F; border: 1.5px solid #F48FB1; }
-    .banner-n1 { background: #F3E5F5; color: #6A1B9A; border: 1.5px solid #CE93D8; }
+    .banner-n5, .banner-n4, .banner-n3, .banner-n2, .banner-n1 { background: #EEF2F8; color: #283655; border: 1.5px solid #C5D2E4; }
 
     .jlpt-word-card {
       background: white;
-      border: 1.5px solid #E2E8F0;
+      border: 1.5px solid #D9DFEA;
       border-radius: 14px;
       padding: 14px 16px;
       cursor: pointer;
@@ -365,18 +361,18 @@
       position: relative;
     }
     .jlpt-word-card:hover {
-      border-color: #82CBD3;
-      box-shadow: 0 4px 16px rgba(79, 179, 190, 0.15);
+      border-color: #283655;
+      box-shadow: 0 4px 16px rgba(40, 54, 85, 0.10);
       transform: translateY(-1px);
     }
     .jlpt-save-btn {
-      background: #F8FAFC;
-      border: 1px solid #CBD5E1;
-      color: #64748B;
+      background: #F5F7FA;
+      border: 1px solid #D9DFEA;
+      color: #4D648D;
       border-radius: 8px;
       padding: 3px 8px;
       font-size: 0.74rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -384,14 +380,14 @@
       transition: all 0.18s ease;
       font-family: 'Inter', "Yu Gothic", YuGothic, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
     }
-    .jlpt-save-btn:hover { background: #F1F5F9; border-color: #94A3B8; color: #1E293B; }
-    .jlpt-save-btn.saved { background: #EFF6FF; border-color: #93C5FD; color: #1D4ED8; font-weight: 700; }
+    .jlpt-save-btn:hover { background: #EEF2F8; border-color: #283655; color: #283655; }
+    .jlpt-save-btn.saved { background: #FFFDF2; border-color: #E7DDA8; color: #7C6A2A; font-weight: 700; }
     .jlpt-tts-btn {
-      background: #F0FAFA;
-      border: 1px solid #82CBD3;
-      color: #196168;
+      background: #EEF2F8;
+      border: 1px solid #C5D2E4;
+      color: #283655;
       border-radius: 8px;
-      padding: 3.5px 7px;
+      padding: 4px 7px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -400,8 +396,18 @@
       flex-shrink: 0;
     }
     .jlpt-tts-btn:hover {
-      background: #196168;
+      background: #283655;
       color: white;
+      border-color: #283655;
+    }
+    .fc-lang-select-styled {
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23283655' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 9px center;
+      background-size: 12px 12px;
     }
   </style>
 </head>
@@ -502,14 +508,17 @@
           <span id="navJlptLabel">JLPT</span>
         </button>
       </nav>
-      <!-- 右横: 英⇄日切替 ＆ 12言語プルダウン（カード上行をなくして初期表示で下ボタンまで全表示） -->
-      <div id="ribbonCardControls" class="flex items-center justify-end gap-1.5 sm:gap-2 shrink-0 border-t border-white/10 pt-1.5 md:border-t-0 md:pt-0">
-        <button id="btnToggleReverse" class="shrink-0 flex items-center space-x-1 px-3 py-1 rounded-full border border-white/30 bg-white/15 hover:bg-white/25 text-white font-bold transition text-[11px] active:scale-95 cursor-pointer" title="表面・裏面の言語を切り替え">
-          <i data-lucide="arrow-left-right" class="w-3 h-3 text-white"></i>
-          <span id="reverseModeLabel">英 ⇄ 日</span>
+      <!-- 右横: シャッフル ＆ 英⇄日切替 ＆ 12言語プルダウン（カード上バーをなくして初期表示で下ボタンまで全表示・タブ連動） -->
+      <div id="ribbonCardControls" class="flex items-center justify-start md:justify-end gap-1.5 sm:gap-2 shrink-0 border-t border-white/10 pt-1.5 md:border-t-0 md:pt-0">
+        <button id="btnShuffleCurrent" type="button" class="shrink-0 h-8 flex items-center gap-1 px-2.5 sm:px-3 rounded-full border border-white/30 bg-white/15 hover:bg-white/25 text-white font-bold text-[11.5px] whitespace-nowrap transition active:scale-95 cursor-pointer" title="シャッフル">
+          <i data-lucide="shuffle" class="w-3.5 h-3.5 text-white shrink-0"></i>
+          <span id="btnShuffleCurrentLabel">シャッフル</span>
         </button>
-        <select id="cardLangSelect" title="言語選択 (12言語対応)" aria-label="言語選択" class="shrink-0 px-3 py-1 rounded-full border border-white/30 bg-white text-darkNavyText font-bold hover:border-white transition text-[11px] focus:outline-none focus:ring-1 focus:ring-white cursor-pointer max-w-[132px]">
-          <option value="en">EN</option>
+        <button id="btnToggleReverse" type="button" class="shrink-0 h-8 flex items-center gap-1 px-2.5 sm:px-3 rounded-full border border-white/30 bg-white/15 hover:bg-white/25 text-white font-bold text-[11.5px] whitespace-nowrap transition active:scale-95 cursor-pointer" title="表裏切替">
+          <i data-lucide="arrow-left-right" class="w-3.5 h-3.5 shrink-0"></i><span id="reverseModeLabel">英 ⇄ 日</span>
+        </button>
+        <select id="cardLangSelect" title="言語選択 (12言語対応)" aria-label="言語選択" class="fc-lang-select-styled shrink-0 h-8 pl-2.5 sm:pl-3 pr-6 sm:pr-7 rounded-full border border-white/30 bg-white text-darkNavyText font-bold hover:border-white transition text-[11px] sm:text-[11.5px] focus:outline-none focus:ring-1 focus:ring-white cursor-pointer max-w-[132px] ml-auto md:ml-0">
+          <option value="en">English</option>
           <option value="id">Indonesia</option>
           <option value="ko">한국어</option>
           <option value="zh_HK">廣東話</option>
@@ -553,8 +562,22 @@
         
         <!-- Folder / Unit Panels & Active Study Strip -->
         <div class="mb-1.5 md:mb-0 space-y-2">
-          <!-- LEVEL 1: Folder Card Grid (Mobile only fallback when sidebar is hidden on small screens) -->
-          <div id="folderOverviewPanel" class="md:hidden bg-white rounded-2xl p-3.5 border border-softBorder shadow-[0_2px_10px_rgba(30,31,38,0.03)] space-y-2.5">
+          <!-- Mobile 1-Row Compact Folder Picker Bar (初期表示でカード本体をすぐ見せ、タップでフォルダ一覧を開閉) -->
+          <button type="button" id="mobileFolderToggleBar" class="md:hidden w-full bg-white hover:bg-[#F5F7FA] rounded-2xl px-3.5 py-2 border border-softBorder shadow-[0_2px_8px_rgba(30,31,38,0.03)] flex items-center justify-between gap-2 transition active:scale-[0.99] cursor-pointer" aria-expanded="false">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-7 h-7 rounded-xl bg-lightBlueBg border border-pastelBorder text-deepNavy flex items-center justify-center shrink-0">
+                <i data-lucide="folder-open" class="w-3.5 h-3.5"></i>
+              </span>
+              <span id="mobileFolderToggleLabel" class="text-xs font-extrabold text-darkNavyText truncate">Select Folder / Units</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span id="mobileFolderToggleBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-lightBlueBg text-deepNavy border border-pastelBorder whitespace-nowrap">一覧</span>
+              <i data-lucide="chevron-down" id="mobileFolderToggleChev" class="w-4 h-4 text-indigoMid transition-transform duration-200"></i>
+            </div>
+          </button>
+
+          <!-- LEVEL 1: Folder Card Grid (Mobile collapsible drawer panel) -->
+          <div id="folderOverviewPanel" class="hidden md:hidden bg-white rounded-2xl p-3.5 border border-softBorder shadow-[0_2px_10px_rgba(30,31,38,0.03)] space-y-2.5">
             <div class="flex items-center justify-between pb-2 border-b border-softBorder">
               <span id="folderOverviewTitleMobile" class="text-xs font-extrabold text-darkNavyText">Select Folder</span>
               <button id="btnShuffleAllMobile" class="px-2.5 py-1 text-[10px] font-extrabold rounded-full bg-lightBlueBg border border-pastelBorder text-deepNavy hover:bg-deepNavy hover:border-deepNavy hover:text-white flex items-center space-x-1 transition">
@@ -594,27 +617,10 @@
             </div>
           </div>
 
-          <!-- LEVEL 3: Active Card Study Header (Slim 1-row) -->
-          <div id="activeStudyHeader" class="hidden bg-white rounded-2xl px-3.5 py-2 border border-softBorder shadow-[0_2px_8px_rgba(30,31,38,0.03)] flex items-center justify-between gap-2">
-            <div class="flex items-center space-x-2 min-w-0">
-              <button id="btnChangeUnit" class="p-1.5 rounded-full bg-[#F5F7FA] hover:bg-lightBlueBg border border-softBorder text-deepNavy transition shrink-0" title="Change Unit">
-                <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
-              </button>
-              <div class="min-w-0">
-                <span id="activeStudySectionName" class="text-xs sm:text-sm font-extrabold text-darkNavyText block truncate">Unit Name</span>
-                <span id="activeStudyFolderName" class="text-[10px] text-indigoMid font-semibold block truncate">Stage</span>
-              </div>
-            </div>
-            <div class="flex items-center space-x-1.5 shrink-0">
-              <button id="btnTestCurrent" class="px-2.5 py-1 text-[11px] font-bold rounded-full border border-softBorder bg-white text-indigoMid hover:border-deepNavy hover:bg-lightBlueBg hover:text-deepNavy flex items-center space-x-1 transition" title="Test this unit">
-                <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-deepNavy"></i>
-                <span id="btnTestCurrentLabel">テスト</span>
-              </button>
-              <button id="btnShuffleCurrent" class="px-2.5 py-1 text-[11px] font-bold rounded-full border border-softBorder bg-white text-indigoMid hover:border-deepNavy hover:bg-lightBlueBg hover:text-deepNavy flex items-center space-x-1 transition" title="Shuffle">
-                <i data-lucide="shuffle" class="w-3.5 h-3.5 text-deepNavy"></i>
-                <span id="btnShuffleCurrentLabel">シャッフル</span>
-              </button>
-            </div>
+          <!-- LEVEL 3: Active Card Study Header (カード上部バー＆テストボタンは撤去・現在単元名参照のDOM互換のみ非表示保持) -->
+          <div id="activeStudyHeader" class="hidden" aria-hidden="true" style="display:none !important;">
+            <span id="activeStudySectionName">Unit Name</span>
+            <span id="activeStudyFolderName">Stage</span>
           </div>
         </div>
 
@@ -782,12 +788,15 @@
 
       <!-- STEP 1: QUIZ SETUP PANEL -->
       <div id="quizSetupPanel" class="bg-white rounded-2xl border border-[#D9DFEA] shadow-[0_6px_24px_rgba(40,54,85,0.05)] p-4 sm:p-7 space-y-3.5 sm:space-y-5">
-        <div class="pb-2.5 sm:pb-3.5 border-b border-[#EDF1F7] flex items-center justify-between gap-2">
-          <div class="min-w-0">
-            <span id="quizScopeSummaryBadge" class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-semibold text-[#283655] bg-[#EEF2F8] truncate max-w-full">現在の単元</span>
-            <h2 id="quizSetupTitle" class="text-base sm:text-lg font-bold mt-1.5 sm:mt-2 text-[#1E1F26]">テスト設定</h2>
+        <div class="pb-3 sm:pb-4 border-b border-[#EDF1F7] flex flex-col gap-2">
+          <div id="quizScopeSummaryBadge" class="w-full px-3.5 sm:px-4 py-2.5 rounded-xl bg-[#EEF2F8] border border-[#C5D2E4] flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[#283655]">
+            <span id="quizScopePrefixLabel" class="text-xs sm:text-sm font-semibold text-[#4D648D] shrink-0">現在選択中の単元 →</span>
+            <span id="quizScopeSummaryName" class="text-base sm:text-lg font-extrabold text-[#1E1F26] break-words">現在の単元</span>
           </div>
-          <span id="quizBadgeTitle" class="hidden text-xs font-semibold text-[#283655] px-2.5 py-0.5 bg-[#EEF2F8] rounded-full shrink-0">単語クイズ</span>
+          <div class="flex items-center justify-between gap-2">
+            <h2 id="quizSetupTitle" class="text-sm sm:text-base font-bold text-[#4D648D]">テスト設定</h2>
+            <span id="quizBadgeTitle" class="hidden text-xs font-semibold text-[#283655] px-2.5 py-0.5 bg-[#EEF2F8] rounded-full shrink-0">単語クイズ</span>
+          </div>
         </div>
 
         <!-- 1. テストの種類 -->
@@ -1120,8 +1129,8 @@
           </div>
         </div>
 
-        <!-- Gojuon Quick Filter (Slim 1-row) -->
-        <div class="bg-slate-50/80 px-2.5 py-1.5 flex items-center space-x-1 overflow-x-auto no-scrollbar">
+        <!-- Gojuon Quick Filter (Wrapped clean rows — no right clipping on 360px mobile) -->
+        <div class="bg-[#F8FAFC] px-2.5 py-2 flex items-center flex-wrap gap-1.5">
           <button class="jlpt-gojuon-btn active" id="jlptRow-all" onclick="filterJlptRow('all')">すべて</button>
           <button class="jlpt-gojuon-btn" id="jlptRow-あ行" onclick="filterJlptRow('あ行')">あ</button>
           <button class="jlpt-gojuon-btn" id="jlptRow-か行" onclick="filterJlptRow('か行')">か</button>
@@ -1740,19 +1749,19 @@
   <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js" defer></script>
 
   <!-- Core Flashcard Scripts (Parallel high-priority download + ordered execution via defer for instant startup) -->
-  <script src="database/r2_tts_manifest.js?v=20261210_1512" defer fetchpriority="high"></script>
-  <script src="database/modern_slang_data.js?v=20261210_1512" defer fetchpriority="high"></script>
-  <script src="database/class_vocab_data.js?v=20261210_1512" defer fetchpriority="high"></script>
-  <script src="js/data.js?v=20261210_1512" defer fetchpriority="high"></script>
-  <script src="auth.js?v=20261210_1512" defer fetchpriority="high"></script>
-  <script src="user_progress.js?v=20261210_1512" defer fetchpriority="high"></script>
-  <script src="js/smart_dictionary.js?v=20261210_1512" defer fetchpriority="high"></script>
-  <script src="js/app.js?v=20261210_1512" defer fetchpriority="high"></script>
+  <script src="database/r2_tts_manifest.js?v=20261210_2032" defer fetchpriority="high"></script>
+  <script src="database/modern_slang_data.js?v=20261210_2032" defer fetchpriority="high"></script>
+  <script src="database/class_vocab_data.js?v=20261210_2032" defer fetchpriority="high"></script>
+  <script src="js/data.js?v=20261210_2032" defer fetchpriority="high"></script>
+  <script src="auth.js?v=20261210_2032" defer fetchpriority="high"></script>
+  <script src="user_progress.js?v=20261210_2032" defer fetchpriority="high"></script>
+  <script src="js/smart_dictionary.js?v=20261210_2032" defer fetchpriority="high"></script>
+  <script src="js/app.js?v=20261210_2032" defer fetchpriority="high"></script>
 
   <!-- Heavy Auxiliary Databases (~25.7MB total: loaded asynchronously at low priority in background so flashcards open immediately without blocking) -->
-  <script src="database/jlpt_vocab_all.js?v=20261210_1512" async fetchpriority="low" onload="if(typeof window.__onJlptVocabLoaded==='function')window.__onJlptVocabLoaded();"></script>
-  <script src="database/dict_examples_map.js?v=20261210_1512" async fetchpriority="low"></script>
-  <script src="database/dictionary_data.js?v=20261210_1512" async fetchpriority="low"></script>
+  <script src="database/jlpt_vocab_all.js?v=20261210_2032" async fetchpriority="low" onload="if(typeof window.__onJlptVocabLoaded==='function')window.__onJlptVocabLoaded();"></script>
+  <script src="database/dict_examples_map.js?v=20261210_2032" async fetchpriority="low"></script>
+  <script src="database/dictionary_data.js?v=20261210_2032" async fetchpriority="low"></script>
   <script>
     if (window.lucide) {
       lucide.createIcons();

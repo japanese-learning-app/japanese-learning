@@ -1,7 +1,7 @@
 {
   "version": "2026-12-10",
-  "min_protected_fixes": 130,
-  "min_regression_checks": 143,
+  "min_protected_fixes": 132,
+  "min_regression_checks": 145,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -784,6 +784,18 @@
       "category": "スマホ360px総点検UI刷新：JLPT＆通常FCの1/2577非表示＆洗練1行バー化＋テキスト一覧/クイズ/文法/マイページ/漢字ドリル崩れ根治",
       "requirement": "①jlpt_n1〜n5_vocab_cards.html(+public/)でスマホ不要の1/2577ページャー(#mobileCardPager)を非表示化し、updateDirectionUIのwhitespace-nowrap/shrink-0欠落による『英→日』丸縦崩れを根治の上、英→日/シャッフル/ENの3操作を高さ32px統一の洗練白ピルバー(#jlptCardControlBar)へ刷新すること。②index.html/js/app.js(+public/)でも1/2280ページャーを非表示化すること。③textbooks.htmlのNEXT LESSONカード右はみ出し、JLPT N1〜N5語彙/文法クイズ下部ボタン134px縦崩れ、JLPT N1〜N5文法テキストスマホヘッダー『JLPT N…』見切れ、mypage.html『解放中』2行折り返し、app.html JLPTカウントダウン孤立改行『で』＆マイリスト説明文、js/kanji_engine.js 5文字マスはみ出しを全件修正しpublic/ミラーと完全同期すること",
       "automated_check": "verify_all_regressions.py:G114"
+    },
+    {
+      "id": "FIX-131",
+      "category": "UIデザイナー提案1〜4一括反映（通常FCスマホ初期カード優先・JLPTランダムテスト折りたたみ・全画面インディゴ濃紺×白統一・模試ヘッダー2段スリム化）",
+      "requirement": "①提案1：index.html/js/app.js(+public/)でスマホ初期表示時はフォルダ一覧(#folderOverviewPanel)を折りたたみ、1行トグルバー(#mobileFolderToggleBar)＋カード本体を最上部に即表示し、タブ連動で#ribbonCardControls/#btnToggleReverseを出し分けること。②提案2：jlpt_n1〜n5_vocab_cards.html(+public/)でスマホ版のランダム実力テストを1行スリムトグル(#mobileRandomTestToggle)＋タップ展開に整理すること。③提案3：JLPT N1〜N5語彙クイズ/文法クイズ/読解/聴解/模擬試験、business_keigo.html、および通常FC内JLPTタブ(#viewJlpt・50音折り返し)をホーム統一の濃紺インディゴ(#283655)×クリーン白キャンバス(#F2F5FA)へブランド統一すること（テキスト選択ツールバーB1・模擬試験結果画面FIX-071は完全保持）。④提案4：jlpt_n1〜n5_mock.html(+public/)のスマホ固定ヘッダーを2段構成（①戻る/回数/タイマー/解答用紙/採点 ②全3科目タブ1行収容）へ省スペース化すること",
+      "automated_check": "verify_all_regressions.py:G115"
+    },
+    {
+      "id": "FIX-132",
+      "category": "通常FC上部単元バー＆テストボタン撤去・シャッフルを英⇄日左へ移設・テスト設定「現在選択中の単元 →」拡大・全言語選択の英語フル表記「English」統一",
+      "requirement": "①index.html / js/app.js(+public/)において、単元選択時にカード上へ出現していた横長バー(#activeStudyHeader)とテストボタン(#btnTestCurrent)を完全撤去(常時非表示)し、シャッフルボタン(#btnShuffleCurrent)をネイビーバー右側(#ribbonCardControls)の『英 ⇄ 日』(#btnToggleReverse)すぐ左へ移設すること。②テスト設定画面(#quizSetupPanel)上部の選択単元表示(#quizScopeSummaryBadge)を大きくはっきり見えるバナーへ刷新し、『現在選択中の単元 → する動詞（29語）』形式で表示すること。③通常FC(index.html)・JLPT N1〜N5単語FC(jlpt_n1〜n5_vocab_cards.html)・textbooks.html(+public/)の言語選択プルダウンで英語を略称『EN』ではなくフル表記『English』へ統一すること",
+      "automated_check": "verify_all_regressions.py:G116"
     }
   ]
 }

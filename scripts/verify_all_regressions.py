@@ -3425,7 +3425,7 @@ window.addEventListener('load', () => {
     # [G58] JLPT N1〜N5単語カード言語プルダウン表示ラベル順＆root↔public完全一致保護 (FIX-074)
     # -----------------------------------------------------------------
     g58_issues = []
-    _exp_lbl58 = ['EN', 'Indonesia', '한국어', '廣東話', 'Español', 'ภาษาไทย', '简体中文', '繁體中文', 'Deutsch', 'Français', 'Tiếng Việt']
+    _exp_lbl58 = ['English', 'Indonesia', '한국어', '廣東話', 'Español', 'ภาษาไทย', '简体中文', '繁體中文', 'Deutsch', 'Français', 'Tiếng Việt']
     for _lv58 in ('n1', 'n2', 'n3', 'n4', 'n5'):
         _vc58_r = read_text(f'jlpt_{_lv58}_vocab_cards.html')
         _vc58_p = read_text(f'public/jlpt_{_lv58}_vocab_cards.html')
@@ -5632,8 +5632,8 @@ window.addEventListener('load', () => {
             g113_issues.append(f"{_fn113} と public/{_fn113} が不一致")
         if '<option value="en">🌐 EN</option>' in _r113:
             g113_issues.append(f"{_fn113} に削除指定の地球絵文字 '🌐 EN' が残存")
-        if '<option value="en">EN</option>' not in _r113:
-            g113_issues.append(f"{_fn113} に '<option value=\"en\">EN</option>' がありません")
+        if '<option value="en">English</option>' not in _r113:
+            g113_issues.append(f"{_fn113} に '<option value=\"en\">English</option>' がありません")
     if g113_issues:
         fail("G113: 3本線メニュー超シンプル化＆ENプルダウン地球絵文字撤去 (FIX-129)", "; ".join(g113_issues[:5]))
     else:
@@ -5688,6 +5688,99 @@ window.addEventListener('load', () => {
         fail("G114: スマホ360px総点検UI刷新（JLPT/通常FC洗練バー＋6画面崩れ根治） (FIX-130)", "; ".join(g114_issues[:5]))
     else:
         ok("G114: スマホ360px総点検UI刷新（JLPT N1〜N5＆通常FC 1/2577非表示＋洗練32px白ピルバー＆英→日縦崩れ根治＋テキスト一覧/クイズ/文法/マイページ/漢字ドリル/ホーム全崩れ解消＋public完全同期）OK (FIX-130)")
+
+    # -----------------------------------------------------------------
+    # [G115] UIデザイナー提案1〜4一括反映（通常FCスマホカード最上部・JLPTランダムテスト折りたたみ・全画面インディゴ統一・模試ヘッダー2段スリム化） (FIX-131)
+    # -----------------------------------------------------------------
+    g115_issues = []
+    # Proposal 1 & Proposal 3 (FC JLPT tab)
+    _idx115 = read_text('index.html')
+    _js115 = read_text('js/app.js')
+    if _idx115 != read_text('public/index.html') or _js115 != read_text('public/js/app.js'):
+        g115_issues.append("index.html または js/app.js と public/ が不一致")
+    for _tok115 in ('id="mobileFolderToggleBar"', 'id="folderOverviewPanel" class="hidden md:hidden', 'fc-lang-select-styled', 'flex items-center flex-wrap gap-1.5'):
+        if _tok115 not in _idx115:
+            g115_issues.append(f"index.html に提案1/3必須要素 '{_tok115}' が欠落")
+    for _jtok115 in ('__syncMobileFolderPickerUI', '_ribCtrl.classList.toggle(\'hidden\'', 'text-[#1E1F26] leading-tight'):
+        if _jtok115 not in _js115:
+            g115_issues.append(f"js/app.js に提案1/3必須ロジック '{_jtok115}' が欠落")
+    # Proposal 2 (JLPT N1-N5 vocab cards collapsible random test)
+    for _lv115 in ('n1', 'n2', 'n3', 'n4', 'n5'):
+        _vc115 = read_text(f'jlpt_{_lv115}_vocab_cards.html')
+        if _vc115 != read_text(f'public/jlpt_{_lv115}_vocab_cards.html'):
+            g115_issues.append(f"jlpt_{_lv115}_vocab_cards.html と public/ が不一致")
+        if 'id="mobileRandomTestToggle"' not in _vc115 or 'window.toggleMobileRandomTestBar' not in _vc115:
+            g115_issues.append(f"jlpt_{_lv115}_vocab_cards.html に提案2折りたたみトグルが欠落")
+        # Proposal 3 (Indigo unification across vocab_quiz/grammar_quiz/reading/listening)
+        for _k115 in ('vocab_quiz', 'grammar_quiz', 'reading', 'listening'):
+            _f115 = f'jlpt_{_lv115}_{_k115}.html'
+            _t115 = read_text(_f115)
+            if _t115 != read_text(f'public/{_f115}'):
+                g115_issues.append(f"{_f115} と public/ が不一致")
+            if 'Brand Indigo Theme Unification (FIX-131)' not in _t115:
+                g115_issues.append(f"{_f115} に提案3インディゴ統一CSSが欠落")
+        # Proposal 3 + Proposal 4 (JLPT mock Indigo + Slim 2-row mobile header)
+        _mk115 = read_text(f'jlpt_{_lv115}_mock.html')
+        if _mk115 != read_text(f'public/jlpt_{_lv115}_mock.html'):
+            g115_issues.append(f"jlpt_{_lv115}_mock.html と public/ が不一致")
+        if 'Slim 2-Row Mobile Sticky Header (FIX-131)' not in _mk115:
+            g115_issues.append(f"jlpt_{_lv115}_mock.html に提案3/4インディゴ＆2段ヘッダーCSSが欠落")
+    # Proposal 3 (Business Keigo Indigo unification & emoji cleanup)
+    _kg115 = read_text('business_keigo.html')
+    if _kg115 != read_text('public/business_keigo.html'):
+        g115_issues.append("business_keigo.html と public/ が不一致")
+    if '--navy-dark: #283655;' not in _kg115 or '--yellow-soft: #F2F5FA;' not in _kg115 or '💼 ビジネス敬語' in _kg115:
+        g115_issues.append("business_keigo.html の提案3インディゴ統一・絵文字整理が不完全")
+    if g115_issues:
+        fail("G115: UIデザイナー提案1〜4一括反映（FCスマホ優先・JLPT折りたたみ・全画面インディゴ統一・模試2段ヘッダー） (FIX-131)", "; ".join(g115_issues[:5]))
+    else:
+        ok("G115: UIデザイナー提案1〜4一括反映（通常FCスマホ初期カード最上部＆タブ連動・JLPTランダムテスト1行折りたたみ・全31画面インディゴ濃紺×白ブランド統一・JLPT模擬試験スマホ2段スリムヘッダー＋public完全同期）OK (FIX-131)")
+
+    # -----------------------------------------------------------------
+    # [G116] 通常FC上部単元バー＆テストボタン撤去・シャッフルを英⇄日左へ移設・テスト設定「現在選択中の単元 →」拡大・全言語選択の英語フル表記「English」統一 (FIX-132)
+    # -----------------------------------------------------------------
+    g116_issues = []
+    _idx116 = read_text('index.html')
+    _pub_idx116 = read_text('public/index.html')
+    _js116 = read_text('js/app.js')
+    _pub_js116 = read_text('public/js/app.js')
+    if _idx116 != _pub_idx116:
+        g116_issues.append("index.html と public/index.html が不一致")
+    if _js116 != _pub_js116:
+        g116_issues.append("js/app.js と public/js/app.js が不一致")
+    _rib_s116 = _idx116.find('id="ribbonCardControls"')
+    _rib_e116 = _idx116.find('<main id="mainContainer"', _rib_s116) if _rib_s116 != -1 else -1
+    _rib_blk116 = _idx116[_rib_s116:_rib_e116] if (_rib_s116 != -1 and _rib_e116 != -1) else ''
+    _pos_shuf116 = _rib_blk116.find('id="btnShuffleCurrent"')
+    _pos_rev116 = _rib_blk116.find('id="btnToggleReverse"')
+    if _pos_shuf116 == -1 or _pos_rev116 == -1 or _pos_shuf116 > _pos_rev116:
+        g116_issues.append("index.html の #ribbonCardControls 内で #btnShuffleCurrent が #btnToggleReverse の左に配置されていません")
+    if 'id="activeStudyHeader" class="hidden" aria-hidden="true" style="display:none !important;"' not in _idx116:
+        g116_issues.append("index.html の #activeStudyHeader が常時非表示になっていません")
+    if 'id="btnTestCurrent"' in _idx116:
+        g116_issues.append("index.html に撤去指定の #btnTestCurrent が残存しています")
+    if "getElementById('activeStudyHeader').classList.remove('hidden')" in _js116 or "aHeader.classList.remove('hidden')" in _js116:
+        g116_issues.append("js/app.js に #activeStudyHeader を再表示する classList.remove('hidden') が残存しています")
+    for _qtok116 in ('id="quizScopePrefixLabel"', 'id="quizScopeSummaryName"', '現在選択中の単元 →'):
+        if _qtok116 not in _idx116:
+            g116_issues.append(f"index.html のテスト設定上部単元表示に '{_qtok116}' が欠落しています")
+    if "'現在選択中の単元 →'" not in _js116:
+        g116_issues.append("js/app.js の updateQuizSetupUI() に '現在選択中の単元 →' 表記が欠落しています")
+    for _fn116 in ('index.html', 'jlpt_n1_vocab_cards.html', 'jlpt_n2_vocab_cards.html', 'jlpt_n3_vocab_cards.html', 'jlpt_n4_vocab_cards.html', 'jlpt_n5_vocab_cards.html'):
+        _r116 = read_text(_fn116)
+        if _r116 != read_text(f'public/{_fn116}'):
+            g116_issues.append(f"{_fn116} と public/{_fn116} が不一致")
+        if '<option value="en">EN</option>' in _r116:
+            g116_issues.append(f"{_fn116} に省略表記 '<option value=\"en\">EN</option>' が残存しています")
+        if '<option value="en">English</option>' not in _r116:
+            g116_issues.append(f"{_fn116} にフル表記 '<option value=\"en\">English</option>' がありません")
+    _tb116 = read_text('textbooks.html')
+    if _tb116 != read_text('public/textbooks.html') or '<option value="en">EN English (Primary)</option>' in _tb116:
+        g116_issues.append("textbooks.html(+public/) の英語プルダウン表記・同期に問題があります")
+    if g116_issues:
+        fail("G116: FC上部バー撤去・シャッフル英⇄日左移設・テスト単元拡大・全画面Englishフル表記統一 (FIX-132)", "; ".join(g116_issues[:5]))
+    else:
+        ok("G116: 通常FC上部バー＆テストボタン撤去・シャッフルをネイビーバー『英 ⇄ 日』左へ移設・テスト設定上部『現在選択中の単元 → ○○』拡大表示・全画面(通常FC/JLPT N1〜N5/テキスト)英語選択肢『English』フル表記統一＋public完全同期 OK (FIX-132)")
 
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)

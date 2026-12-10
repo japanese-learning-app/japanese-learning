@@ -286,7 +286,35 @@
       .site-header .text-xs { white-space: normal; }
       .site-header .rounded-full { white-space: nowrap; flex-shrink: 0; }
     }
-  </style>
+  
+  /* Brand Indigo Theme Unification (FIX-131) */
+  :root {
+    --primary-blue: #283655 !important;
+    --primary-blue-dark: #1E2A44 !important;
+    --primary-blue-light: #4D648D !important;
+    --primary-blue-pale: #EEF2F8 !important;
+    --sakura-pink-bg: #F2F5FA !important;
+    --sakura-pink-soft: #F8FAFC !important;
+    --sakura-pink-accent: #C5D2E4 !important;
+    --sakura-pink-deep: #4D648D !important;
+    --sakura-pink-border: #D9DFEA !important;
+    --mint-cyan: #283655 !important;
+    --mint-cyan-light: #EEF2F8 !important;
+    --text-primary: #1E1F26 !important;
+    --text-secondary: #4D648D !important;
+    --text-muted: #6E7B91 !important;
+    --card-border: #D9DFEA !important;
+    --card-shadow: 0 4px 18px rgba(40, 54, 85, 0.06) !important;
+  }
+  body {
+    background-color: #F2F5FA !important;
+    background-image: none !important;
+  }
+  .site-header {
+    background: #283655 !important;
+    box-shadow: 0 2px 12px rgba(40, 54, 85, 0.14) !important;
+  }
+</style>
 </head>
 <body class="min-h-screen flex flex-col justify-between">
 
@@ -301,7 +329,7 @@
         <div>
           <div class="text-lg sm:text-xl font-bold tracking-tight flex items-center gap-2">
             <span>JLPT N1 読解実戦道場</span>
-            <span class="text-xs bg-white text-[#127285] font-extrabold px-2.5 py-0.5 rounded-full">実戦模試 第1回</span>
+            <span class="text-xs bg-white text-[#283655] font-extrabold px-2.5 py-0.5 rounded-full">実戦模試 第1回</span>
           </div>
           <div class="text-xs text-white/80">全10文章・全21問 実戦読解演習（短文・中文・統合・長文・情報検索）</div>
         </div>
@@ -350,7 +378,7 @@
           <!-- Passage Header -->
           <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-4 flex-wrap gap-2">
             <div class="flex items-center gap-2">
-              <span id="passage-section-badge" class="px-2.5 py-0.5 rounded-full bg-[#EDF7F9] text-[#127285] text-xs font-extrabold border border-[#1995AD]/20">
+              <span id="passage-section-badge" class="px-2.5 py-0.5 rounded-full bg-[#EEF2F8] text-[#283655] text-xs font-extrabold border border-[#C5D2E4]">
                 問題10 短文読解
               </span>
               <span id="passage-genre-badge" class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-xs font-semibold">
@@ -408,7 +436,7 @@
   <div id="dict-modal" class="modal-backdrop" onclick="if(event.target===this) closeDictModal()">
     <div class="bg-white rounded-3xl p-6 max-w-md w-full shadow-2xl border border-slate-200">
       <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
-        <span class="text-xs font-extrabold text-[#1995AD] uppercase tracking-wider flex items-center gap-1">
+        <span class="text-xs font-extrabold text-[#283655] uppercase tracking-wider flex items-center gap-1">
           <i data-lucide="book-marked" class="w-4 h-4"></i> 内蔵辞書
         </span>
         <button onclick="closeDictModal()" class="text-slate-400 hover:text-slate-600 text-lg">✕</button>
@@ -454,7 +482,7 @@
       data.passages.forEach((p, idx) => {
         const btn = document.createElement('button');
         btn.id = `pill-passage-${idx}`;
-        btn.className = `px-3 py-1 rounded-xl text-xs font-extrabold transition shrink-0 ${idx === 0 ? 'bg-[#1995AD] text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}`;
+        btn.className = `px-3 py-1 rounded-xl text-xs font-extrabold transition shrink-0 ${idx === 0 ? 'bg-[#283655] text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}`;
         const qNums = p.questions.map(q => q.q_num);
         const label = qNums.length === 1 ? `第${qNums[0]}問` : `第${qNums[0]}〜${qNums[qNums.length - 1]}問`;
         btn.textContent = label;
@@ -475,7 +503,7 @@
         const pill = document.getElementById(`pill-passage-${i}`);
         if (pill) {
           if (i === idx) {
-            pill.className = 'px-3 py-1 rounded-xl text-xs font-extrabold bg-[#1995AD] text-white shadow-xs shrink-0';
+            pill.className = 'px-3 py-1 rounded-xl text-xs font-extrabold bg-[#283655] text-white shadow-xs shrink-0';
           } else {
             pill.className = 'px-3 py-1 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-600 hover:bg-slate-200 shrink-0';
           }
@@ -543,12 +571,12 @@
           <div id="q${q.q_num}-feedback" class="explanation-box">
             <div class="flex items-center justify-between mb-3 pb-2 border-b border-[#F2D5DB] flex-wrap gap-2">
               <span id="q${q.q_num}-status-pill" class="text-xs font-extrabold px-3 py-1 rounded-full"></span>
-              <span class="text-xs font-bold text-[#127285] bg-[#EDF7F9] px-2.5 py-1 rounded-lg border border-[#1995AD]/20">正解：${q.answer + 1}番</span>
+              <span class="text-xs font-bold text-[#283655] bg-[#EEF2F8] px-2.5 py-1 rounded-lg border border-[#C5D2E4]">正解：${q.answer + 1}番</span>
             </div>
 
             <!-- Language Tabs -->
             <div class="flex items-center gap-1 mb-2.5 border-b border-[#F2D5DB] pb-1.5 text-xs font-bold">
-              <button onclick="switchLangTab(${q.q_num}, 'ja')" id="lang-btn-${q.q_num}-ja" class="px-2.5 py-0.5 rounded-md bg-[#1995AD] text-white">日本語</button>
+              <button onclick="switchLangTab(${q.q_num}, 'ja')" id="lang-btn-${q.q_num}-ja" class="px-2.5 py-0.5 rounded-md bg-[#283655] text-white">日本語</button>
               <button onclick="switchLangTab(${q.q_num}, 'en')" id="lang-btn-${q.q_num}-en" class="px-2.5 py-0.5 rounded-md text-slate-500 hover:bg-slate-100">English</button>
               <button onclick="switchLangTab(${q.q_num}, 'zh')" id="lang-btn-${q.q_num}-zh" class="px-2.5 py-0.5 rounded-md text-slate-500 hover:bg-slate-100">繁體中文</button>
               <button onclick="switchLangTab(${q.q_num}, 'ko')" id="lang-btn-${q.q_num}-ko" class="px-2.5 py-0.5 rounded-md text-slate-500 hover:bg-slate-100">한국語</button>
@@ -651,7 +679,7 @@
       ['ja', 'en', 'zh', 'ko'].forEach(l => {
         const btn = document.getElementById(`lang-btn-${qNum}-${l}`);
         if (btn) {
-          btn.className = (l === lang) ? 'px-2.5 py-0.5 rounded-md bg-[#1995AD] text-white' : 'px-2.5 py-0.5 rounded-md text-slate-500 hover:bg-slate-100';
+          btn.className = (l === lang) ? 'px-2.5 py-0.5 rounded-md bg-[#283655] text-white' : 'px-2.5 py-0.5 rounded-md text-slate-500 hover:bg-slate-100';
         }
       });
 
@@ -773,13 +801,13 @@
               <span class="text-2xl font-black text-[#1F2D3D]">${word}</span>
               ${level ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-700">${level}</span>` : ''}
             </div>
-            ${reading && reading !== word ? `<div class="text-sm font-bold text-[#1995AD]">${reading}</div>` : ''}
+            ${reading && reading !== word ? `<div class="text-sm font-bold text-[#283655]">${reading}</div>` : ''}
           </div>
           <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 mb-4 text-sm">
             <div class="text-xs font-bold text-slate-400 mb-1">意味 / Definition</div>
             <div class="font-medium text-slate-800">${meanings}</div>
           </div>
-          <button onclick="saveToMyList('${word}', '単語・語彙')" class="w-full py-2.5 rounded-xl bg-[#1995AD] text-white font-bold text-xs shadow-md hover:bg-[#127285] transition mb-2">
+          <button onclick="saveToMyList('${word}', '単語・語彙')" class="w-full py-2.5 rounded-xl bg-[#283655] text-white font-bold text-xs shadow-md hover:bg-[#1E2A44] transition mb-2">
             🔖 マイリスト（単語・語彙）に保存
           </button>
           <a href="https://www.google.com/search?q=${encodeURIComponent(word + ' 意味')}" target="_blank" rel="noopener noreferrer" class="w-full py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-xs flex items-center justify-center gap-1.5 transition" style="text-decoration:none;">

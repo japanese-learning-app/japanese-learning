@@ -387,9 +387,20 @@
       <div id="jlptTopUnifiedRow" class="flex flex-wrap lg:flex-nowrap items-center justify-between gap-2 mb-2">
         <!-- Left: Narrow Compact Random Test Box (幅を狭くして左寄り) -->
         <div id="randomTestBar" class="bg-white rounded-2xl px-2.5 py-1.5 border border-softBorder shadow-[0_2px_8px_rgba(30,31,38,0.03)] w-full lg:w-auto shrink-0 transition-all">
-          <!-- 通常時: テスト開始コントロール -->
-          <div id="testStartControls" class="flex items-center flex-wrap gap-1.5">
-            <span class="text-[11px] font-extrabold text-darkNavyText whitespace-nowrap">ランダム実力テスト</span>
+          <!-- モバイル専用: スリム1行トグル（タップで10/30/50問・テスト設定を展開） -->
+          <button id="mobileRandomTestToggle" type="button" onclick="toggleMobileRandomTestBar()" class="lg:hidden w-full flex items-center justify-between gap-2 px-1 py-0.5 text-left cursor-pointer" aria-expanded="false">
+            <span class="flex items-center gap-1.5 text-[12px] font-extrabold text-darkNavyText whitespace-nowrap">
+              <i data-lucide="list-checks" class="w-3.5 h-3.5 text-deepNavy shrink-0"></i>
+              <span>ランダム実力テスト</span>
+            </span>
+            <span class="flex items-center gap-1.5 shrink-0">
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-lightBlueBg text-deepNavy border border-pastelBorder whitespace-nowrap">10・30・50問</span>
+              <i data-lucide="chevron-down" id="mobileRandomTestChev" class="w-3.5 h-3.5 text-indigoMid transition-transform duration-200"></i>
+            </span>
+          </button>
+          <!-- 通常時: テスト開始コントロール (PC常時表示 / スマホはトグル展開) -->
+          <div id="testStartControls" class="hidden lg:flex items-center flex-wrap gap-1.5 mt-2 pt-2 border-t border-slate-100 lg:mt-0 lg:pt-0 lg:border-t-0">
+            <span class="hidden lg:inline text-[11px] font-extrabold text-darkNavyText whitespace-nowrap">ランダム実力テスト</span>
             <!-- 範囲切替ピル -->
             <div class="inline-flex p-0.5 bg-[#F5F7FA] rounded-full border border-softBorder text-[10px] font-bold shrink-0">
               <button id="btnScopeAll" onclick="setTestScope('all')" class="px-2 py-0.5 rounded-full bg-deepNavy text-white transition cursor-pointer whitespace-nowrap">全863語</button>
@@ -443,8 +454,8 @@
               <span>シャッフル</span>
             </button>
             <!-- 11-Language Selector -->
-            <select id="jlptLangSelect" onchange="changeJlptDisplayLang(this.value)" title="表示言語 (11言語対応 / 先生モードは選択言語＋英語両表示)" class="jlpt-lang-select-styled h-8 pl-3 pr-7 rounded-full bg-[#F5F7FA] lg:bg-white hover:border-deepNavy border border-transparent lg:border-softBorder text-darkNavyText text-[12px] font-bold focus:outline-none cursor-pointer shrink-0 max-w-[106px]">
-              <option value="en">EN</option>
+            <select id="jlptLangSelect" onchange="changeJlptDisplayLang(this.value)" title="表示言語 (11言語対応 / 先生モードは選択言語＋英語両表示)" class="jlpt-lang-select-styled h-8 pl-3 pr-7 rounded-full bg-[#F5F7FA] lg:bg-white hover:border-deepNavy border border-transparent lg:border-softBorder text-darkNavyText text-[12px] font-bold focus:outline-none cursor-pointer shrink-0 max-w-[120px]">
+              <option value="en">English</option>
               <option value="id">Indonesia</option>
               <option value="ko">한국어</option>
               <option value="zh_HK">廣東話</option>
@@ -875,6 +886,18 @@
     const btnStarBack = document.getElementById('btnStarBack');
     const toast = document.getElementById('toast');
 
+    window.toggleMobileRandomTestBar = function(forceOpen) {
+      const ctrl = document.getElementById('testStartControls');
+      const btn = document.getElementById('mobileRandomTestToggle');
+      const chev = document.getElementById('mobileRandomTestChev');
+      if (!ctrl) return;
+      const isHidden = ctrl.classList.contains('hidden');
+      const nextOpen = (typeof forceOpen === 'boolean') ? forceOpen : isHidden;
+      ctrl.classList.toggle('hidden', !nextOpen);
+      ctrl.classList.toggle('flex', nextOpen);
+      if (btn) btn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+      if (chev) chev.style.transform = nextOpen ? 'rotate(180deg)' : '';
+    };
     window.toggleStudyDirection = function() {
       studyDirection = (studyDirection === 'ja-to-en') ? 'en-to-ja' : 'ja-to-en';
       localStorage.setItem('jlpt_n5_card_direction_v2', studyDirection);
@@ -1549,7 +1572,8 @@
       // UI Switch
       const startControls = document.getElementById('testStartControls');
       const activeControls = document.getElementById('testActiveControls');
-      if (startControls) startControls.classList.add('hidden');
+      if (startControls) { startControls.classList.add('hidden'); startControls.classList.remove('flex'); }
+      const _mrt1 = document.getElementById('mobileRandomTestToggle'); if (_mrt1) _mrt1.classList.add('hidden');
       if (activeControls) activeControls.classList.remove('hidden');
 
       updateTestActiveUI();
@@ -1589,7 +1613,8 @@
       testState.active = false;
       const startControls = document.getElementById('testStartControls');
       const activeControls = document.getElementById('testActiveControls');
-      if (startControls) startControls.classList.remove('hidden');
+      if (startControls) { startControls.classList.add('hidden'); startControls.classList.remove('flex'); }
+      const _mrt2 = document.getElementById('mobileRandomTestToggle'); if (_mrt2) _mrt2.classList.remove('hidden');
       if (activeControls) activeControls.classList.add('hidden');
 
       buildActiveDeck();

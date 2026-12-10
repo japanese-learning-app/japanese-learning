@@ -10,40 +10,40 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Klee+One:wght@400;600&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    /* ご指定の2枚の画像から抽出したカラーパレット */
-    --navy-dark: #142143;      /* #142143 ディープネイビー */
-    --navy-deep: #1A2B5D;      /* #1a2b5d */
-    --ocean-blue: #1A5D94;     /* #1a5d94 オーシャンブルー */
-    --ocean-pale: #F0F6FC;
-    --ocean-border: #C5DDF0;
+    /* アプリ統一ブランドパレット：インディゴネイビー #283655 × 白 × 穏やかキャンバス #F2F5FA */
+    --navy-dark: #283655;      /* インディゴネイビー（ホーム統一） */
+    --navy-deep: #1E2A44;      /* ディープインディゴ */
+    --ocean-blue: #283655;     /* インディゴ統一 */
+    --ocean-pale: #EEF2F8;     /* アイスネイビー */
+    --ocean-border: #C5D2E4;
 
-    --vivid-yellow: #FFAF00;   /* #ffaf00 マスタードイエロー */
-    --bright-yellow: #FFD600;
-    --yellow-pale: #FFFDF2;
-    --yellow-soft: #FFF5CC;
-    --yellow-border: #F5CE56;
+    --vivid-yellow: #EEF2F8;   /* 穏やかアイスネイビーアクセント */
+    --bright-yellow: #FFFDF2;  /* やさしいバニラアクセント */
+    --yellow-pale: #FFFFFF;
+    --yellow-soft: #F2F5FA;    /* 黄色背景を撤廃しクリーンキャンバスへ */
+    --yellow-border: #D9DFEA;
 
-    --warm-orange: #F38218;    /* ウォームオレンジ */
-    --warm-orange-hover: #DC6E0B;
-    --orange-pale: #FFF6EE;
-    --orange-border: #F7CBA4;
+    --warm-orange: #283655;    /* 濃紺メインアクション */
+    --warm-orange-hover: #1E2A44;
+    --orange-pale: #EEF2F8;
+    --orange-border: #C5D2E4;
 
-    --light-gray: #E4E4E4;     /* #e4e4e4 薄グレー */
-    --bg-page: #F4F6F9;        /* 薄グレー背景 */
+    --light-gray: #D9DFEA;
+    --bg-page: #F2F5FA;
     --card-bg: #FFFFFF;
 
-    --text-main: #2A3644;      /* 総合ポータル(app.html)と完全同一 */
-    --text-sub: #5A6B7C;
-    --text-muted: #7B8C9E;
-    --border-soft: #E2E8F0;
+    --text-main: #1E1F26;
+    --text-sub: #4D648D;
+    --text-muted: #6E7B91;
+    --border-soft: #D9DFEA;
 
-    --ok-green: #1E7E48;
-    --ok-bg: #EDF9F2;
-    --ok-border: #96DFB6;
+    --ok-green: #0F6B7D;
+    --ok-bg: #EDF7F9;
+    --ok-border: #8ECDD9;
 
-    --ng-red: #B91C1C;
-    --ng-bg: #FEF2F2;
-    --ng-border: #FECACA;
+    --ng-red: #A54B6A;
+    --ng-bg: #FFF7F9;
+    --ng-border: #F2CED9;
   }
 
   * {
@@ -187,8 +187,8 @@
   .header-tool-btn.furigana-active {
     background: #FFFFFF;
     color: var(--navy-dark);
-    border-color: var(--vivid-yellow);
-    box-shadow: 0 2px 8px rgba(255, 175, 0, 0.3);
+    border-color: #FFFFFF;
+    box-shadow: 0 2px 8px rgba(40, 54, 85, 0.16);
   }
   .furigana-dot {
     width: 9px;
@@ -198,23 +198,23 @@
     display: inline-block;
   }
   .header-tool-btn.furigana-active .furigana-dot {
-    background: #16A34A;
-    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
+    background: #283655;
+    box-shadow: 0 0 0 3px rgba(40, 54, 85, 0.15);
   }
   .header-tool-btn.ref-highlight {
-    background: var(--vivid-yellow);
-    color: var(--navy-dark);
-    border-color: var(--vivid-yellow);
+    background: rgba(255, 255, 255, 0.16);
+    color: #FFFFFF;
+    border-color: rgba(255, 255, 255, 0.42);
     font-weight: 700;
   }
   .header-tool-btn.ref-highlight:hover {
-    background: #FFC226;
+    background: rgba(255, 255, 255, 0.28);
   }
 
   /* ==================== 2. 0.5秒で直感的にわかる「3つの練習モード」選択エリア ==================== */
   .mode-selector-section {
-    background: linear-gradient(180deg, var(--yellow-soft) 0%, var(--bg-page) 100%);
-    border-bottom: 1px solid var(--light-gray);
+    background: #F2F5FA;
+    border-bottom: 1px solid #D9DFEA;
     padding: 20px 20px 22px;
   }
   .mode-selector-inner {
@@ -238,26 +238,26 @@
     gap: 8px;
   }
   .mode-lead-badge {
-    background: var(--navy-dark);
-    color: var(--vivid-yellow);
-    font-size: 0.75rem;
+    background: #283655;
+    color: #FFFFFF;
+    font-size: 0.72rem;
     font-weight: 700;
     padding: 3px 10px;
     border-radius: 6px;
     white-space: nowrap;
   }
   .book-stats-summary {
-    font-size: 0.8rem;
-    color: var(--navy-dark);
-    background: rgba(255, 255, 255, 0.9);
+    font-size: 0.78rem;
+    color: #4D648D;
+    background: #FFFFFF;
     padding: 5px 14px;
     border-radius: 999px;
-    border: 1px solid var(--yellow-border);
+    border: 1px solid #D9DFEA;
     font-weight: 600;
     white-space: nowrap;
   }
 
-  /* 3つのモードカード（一目で違いがわかり、短い文が絶対に改行されない設計） */
+  /* 3つのモードカード */
   .three-modes-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -265,8 +265,8 @@
   }
   .mode-visual-card {
     background: #FFFFFF;
-    border: 2px solid var(--light-gray);
-    border-top: 6px solid var(--light-gray);
+    border: 1.5px solid #D9DFEA;
+    border-top: 4px solid #C5D2E4;
     border-radius: 16px;
     padding: 15px 16px 13px;
     cursor: pointer;
@@ -276,25 +276,25 @@
     justify-content: space-between;
     position: relative;
     min-width: 0;
-    box-shadow: 0 4px 12px rgba(20, 33, 67, 0.04);
+    box-shadow: 0 2px 10px rgba(40, 54, 85, 0.04);
   }
-  .mode-visual-card.card-step1 { border-top-color: var(--ocean-blue); }
-  .mode-visual-card.card-step2 { border-top-color: var(--vivid-yellow); }
-  .mode-visual-card.card-step3 { border-top-color: var(--warm-orange); }
+  .mode-visual-card.card-step1 { border-top-color: #283655; }
+  .mode-visual-card.card-step2 { border-top-color: #4D648D; }
+  .mode-visual-card.card-step3 { border-top-color: #6E7B91; }
 
   .mode-visual-card:hover {
     transform: translateY(-2px);
-    border-color: var(--ocean-blue);
-    box-shadow: 0 8px 20px rgba(26, 93, 148, 0.12);
+    border-color: #283655;
+    box-shadow: 0 8px 20px rgba(40, 54, 85, 0.10);
   }
   .mode-visual-card.active {
-    border-color: var(--navy-dark);
-    border-top-width: 6px;
-    box-shadow: 0 10px 26px rgba(20, 33, 67, 0.15);
+    border-color: #283655;
+    border-top-width: 4px;
+    box-shadow: 0 8px 22px rgba(40, 54, 85, 0.12);
   }
-  .mode-visual-card.active.card-step1 { border-top-color: var(--ocean-blue); }
-  .mode-visual-card.active.card-step2 { border-top-color: var(--vivid-yellow); }
-  .mode-visual-card.active.card-step3 { border-top-color: var(--warm-orange); }
+  .mode-visual-card.active.card-step1,
+  .mode-visual-card.active.card-step2,
+  .mode-visual-card.active.card-step3 { border-top-color: #283655; }
 
   .mode-card-top-bar {
     display: flex;
@@ -307,15 +307,13 @@
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    font-size: 0.75rem;
+    font-size: 0.72rem;
     font-weight: 700;
     padding: 3px 10px;
     border-radius: 6px;
     white-space: nowrap;
   }
-  .step1-color { background: var(--ocean-pale); color: var(--ocean-blue); }
-  .step2-color { background: var(--yellow-soft); color: #7A4F00; }
-  .step3-color { background: var(--orange-pale); color: #C25100; }
+  .step1-color, .step2-color, .step3-color { background: #EEF2F8; color: #283655; }
 
   .mode-status-pill {
     font-size: 0.72rem;
@@ -323,11 +321,11 @@
     padding: 2px 9px;
     border-radius: 999px;
     white-space: nowrap;
-    background: var(--bg-page);
-    color: var(--text-sub);
+    background: #F5F7FA;
+    color: #4D648D;
   }
   .mode-visual-card.active .mode-status-pill {
-    background: var(--warm-orange);
+    background: #283655;
     color: #FFFFFF;
   }
 
@@ -376,8 +374,9 @@
     line-height: 1.85;
   }
   .preview-tag-front {
-    background: var(--vivid-yellow);
-    color: var(--navy-dark);
+    background: #FFFDF2;
+    color: #7C6A2A;
+    border: 1px solid #E7DDA8;
     font-size: 0.7rem;
     font-weight: 700;
     padding: 1px 7px;
@@ -386,7 +385,7 @@
     flex-shrink: 0;
   }
   .preview-tag-back {
-    background: var(--ocean-blue);
+    background: #283655;
     color: #FFFFFF;
     font-size: 0.7rem;
     font-weight: 700;
@@ -1032,6 +1031,11 @@
     .mode-selector-section { padding: 14px 12px 18px; }
     .mode-lead-title { flex-wrap: wrap; font-size: 0.92rem; }
     .book-stats-summary { white-space: normal; border-radius: 12px; font-size: 0.74rem; line-height: 1.5; padding: 6px 12px; }
+    .mode-card-heading, .mode-card-subcopy, .preview-flip-row, .preview-quiz-cell, .preview-output-row, .cat-btn, .btn-primary-orange, .btn-secondary-navy, .btn-outline-gray { white-space: normal; }
+    .practice-main { padding: 14px 12px 48px !important; max-width: 100vw; overflow-x: hidden; }
+    .clean-toolbar, .toolbar-group, .workspace-card, .mode-visual-card { max-width: 100%; min-width: 0; }
+    .clean-toolbar { flex-wrap: wrap; gap: 8px; padding: 12px; }
+    .toolbar-group { flex-wrap: wrap; gap: 6px; }
     .verb-ref-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
   }
 </style>
@@ -1043,11 +1047,11 @@
   <div class="header-inner">
     <div class="header-left">
       <a href="app.html" class="back-home-link">← ホームへ戻る</a>
-      <h1 class="header-title">💼 ビジネス敬語 実践トレーニング</h1>
+      <h1 class="header-title" style="display:inline-flex;align-items:center;gap:7px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg><span>ビジネス敬語 実践トレーニング</span></h1>
     </div>
     <div class="header-right">
       <div class="header-lang-wrap">
-        <span style="font-size:0.86rem;">🌐</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.85;flex-shrink:0;"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
         <select id="keigo-lang-select" class="header-lang-select" onchange="changeKeigoExplanationLang(this.value)" title="解説の母国語を選択">
           <option value="ja">日本語 (解説のみ)</option>
           <option value="en" selected>English (英語解説)</option>
@@ -1063,7 +1067,8 @@
         <span id="furigana-btn-label">ふりがな: ON</span>
       </button>
       <button type="button" class="header-tool-btn ref-highlight" onclick="openReferenceModal()">
-        <span>📊 別枠：敬語変換早見表 ＆ 全204選検索</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>敬語変換早見表・全204選検索</span>
       </button>
     </div>
   </div>
@@ -1074,11 +1079,11 @@
   <div class="mode-selector-inner">
     <div class="mode-lead-row">
       <div class="mode-lead-title">
-        <span class="mode-lead-badge">STEP 1 ➔ STEP 2 ➔ STEP 3</span>
-        <span>練習モードを選んでください（基礎 ➔ 4択 ➔ 実践アウトプット）</span>
+        <span class="mode-lead-badge">STEP 1 → STEP 2 → STEP 3</span>
+        <span>練習モードを選んでください（基礎 → 4択 → 実践アウトプット）</span>
       </div>
       <div class="book-stats-summary">
-        📚 3冊収録：①会話 <strong>127問</strong>（＋場面別 <strong>204問</strong>） ／ ②メール <strong>114問</strong> ／ ③電話・接客 <strong>110問</strong>
+        3冊収録：①会話 <strong>127問</strong>（＋場面別 <strong>204問</strong>） ／ ②メール <strong>114問</strong> ／ ③電話・接客 <strong>110問</strong>
       </div>
     </div>
 
@@ -1088,9 +1093,9 @@
         <div>
           <div class="mode-card-top-bar">
             <span class="mode-step-pill step1-color">STEP 1 · 基礎</span>
-            <span class="mode-status-pill" id="mode-status-1">● 選択中</span>
+            <span class="mode-status-pill" id="mode-status-1">選択中</span>
           </div>
-          <div class="mode-card-heading">🎴 <ruby>単語<rt>たんご</rt></ruby>カード（<ruby>表<rt>おもて</rt></ruby>・<ruby>裏<rt>うら</rt></ruby>めくり）</div>
+          <div class="mode-card-heading"><ruby>単語<rt>たんご</rt></ruby>カード（<ruby>表<rt>おもて</rt></ruby>・<ruby>裏<rt>うら</rt></ruby>めくり）</div>
           <div class="mode-card-subcopy">カジュアル<ruby>表現<rt>ひょうげん</rt></ruby>を<ruby>見<rt>み</rt></ruby>て、<ruby>正<rt>ただ</rt></ruby>しい<ruby>敬語<rt>けいご</rt></ruby>をめくって<ruby>暗記<rt>あんき</rt></ruby></div>
         </div>
 
@@ -1120,7 +1125,7 @@
             <span class="mode-step-pill step2-color">STEP 2 · 中級</span>
             <span class="mode-status-pill" id="mode-status-2">全 379 問</span>
           </div>
-          <div class="mode-card-heading">📝 4<ruby>択<rt>たく</rt></ruby>クイズ（<ruby>間違<rt>まちが</rt></ruby>い<ruby>敬語<rt>けいご</rt></ruby><ruby>判定<rt>はんてい</rt></ruby>）</div>
+          <div class="mode-card-heading">4<ruby>択<rt>たく</rt></ruby>クイズ（<ruby>間違<rt>まちが</rt></ruby>い<ruby>敬語<rt>けいご</rt></ruby><ruby>判定<rt>はんてい</rt></ruby>）</div>
           <div class="mode-card-subcopy"><ruby>二重<rt>にじゅう</rt></ruby><ruby>敬語<rt>けいご</rt></ruby>・バイト<ruby>敬語<rt>けいご</rt></ruby>のワナを4<ruby>択<rt>たく</rt></ruby>で<ruby>見抜<rt>みぬ</rt></ruby>く</div>
         </div>
 
@@ -1132,7 +1137,7 @@
             </div>
             <div class="preview-quiz-cell correct-cell">
               <span>② おっしゃった</span>
-              <span style="background:var(--bright-yellow); color:var(--navy-dark); font-size:0.66rem; font-weight:800; padding:1px 5px; border-radius:4px; line-height:1.2;">正解</span>
+              <span style="background:rgba(255,255,255,0.22); color:#FFFFFF; font-size:0.66rem; font-weight:800; padding:1px 6px; border-radius:4px; line-height:1.2;">正解</span>
             </div>
             <div class="preview-quiz-cell">
               <span>③ <ruby>申<rt>もう</rt></ruby>された</span>
@@ -1158,7 +1163,7 @@
             <span class="mode-step-pill step3-color">STEP 3 · 実践</span>
             <span class="mode-status-pill" id="mode-status-3">全 231 問</span>
           </div>
-          <div class="mode-card-heading">🗣️ <ruby>実践<rt>じっせん</rt></ruby>ロールプレイ ＆ メール</div>
+          <div class="mode-card-heading"><ruby>実践<rt>じっせん</rt></ruby>ロールプレイ ＆ メール</div>
           <div class="mode-card-subcopy"><ruby>選択肢<rt>せんたくし</rt></ruby>・ヒントなし！<ruby>自分<rt>じぶん</rt></ruby>で<ruby>考<rt>かんが</rt></ruby>え、<ruby>話<rt>はな</rt></ruby>し・<ruby>書<rt>か</rt></ruby>く</div>
         </div>
 
@@ -1193,15 +1198,15 @@
   <section id="view-mode-1">
     <div class="clean-toolbar">
       <div class="toolbar-group">
-        <span class="toolbar-label">📂 分野（3冊）：</span>
+        <span class="toolbar-label">分野（3冊）：</span>
         <button type="button" class="cat-btn active" id="s1-cat-all" onclick="changeStep1Category('all')">すべて（351問）</button>
-        <button type="button" class="cat-btn" id="s1-cat-seniors" onclick="changeStep1Category('seniors')">🗣️ 目上の人と会話（127問）</button>
-        <button type="button" class="cat-btn" id="s1-cat-mail" onclick="changeStep1Category('mail')">✉️ ビジネスメール（114問）</button>
-        <button type="button" class="cat-btn" id="s1-cat-phone" onclick="changeStep1Category('phone')">📞 電話・接客（110問）</button>
+        <button type="button" class="cat-btn" id="s1-cat-seniors" onclick="changeStep1Category('seniors')">目上の人と会話（127問）</button>
+        <button type="button" class="cat-btn" id="s1-cat-mail" onclick="changeStep1Category('mail')">ビジネスメール（114問）</button>
+        <button type="button" class="cat-btn" id="s1-cat-phone" onclick="changeStep1Category('phone')">電話・接客（110問）</button>
       </div>
       <div class="toolbar-group">
-        <button type="button" class="cat-btn" onclick="shuffleStep1Cards()">🔀 シャッフル</button>
-        <button type="button" class="cat-btn" id="s1-dir-btn" onclick="toggleStep1Direction()">🔄 表：カジュアル ➔ 裏：敬語</button>
+        <button type="button" class="cat-btn" onclick="shuffleStep1Cards()">シャッフル</button>
+        <button type="button" class="cat-btn" id="s1-dir-btn" onclick="toggleStep1Direction()">表：カジュアル → 裏：敬語</button>
       </div>
     </div>
 
@@ -1214,16 +1219,16 @@
   <section id="view-mode-2" style="display:none;">
     <div class="clean-toolbar">
       <div class="toolbar-group">
-        <span class="toolbar-label">🎯 問題セット：</span>
-        <button type="button" class="cat-btn navy-active active" id="s2-src-curated" onclick="changeStep2Source('curated')">🔥 厳選トラップ問題（28問）</button>
-        <button type="button" class="cat-btn navy-active" id="s2-src-catalog" onclick="changeStep2Source('catalog')">📚 3冊まるごと4択（351問）</button>
+        <span class="toolbar-label">問題セット：</span>
+        <button type="button" class="cat-btn navy-active active" id="s2-src-curated" onclick="changeStep2Source('curated')">厳選トラップ問題（28問）</button>
+        <button type="button" class="cat-btn navy-active" id="s2-src-catalog" onclick="changeStep2Source('catalog')">3冊まるごと4択（351問）</button>
       </div>
       <div class="toolbar-group">
-        <span class="toolbar-label">📂 分野：</span>
+        <span class="toolbar-label">分野：</span>
         <button type="button" class="cat-btn active" id="s2-cat-all" onclick="changeStep2Cat('all')">すべて</button>
-        <button type="button" class="cat-btn" id="s2-cat-conversation" onclick="changeStep2Cat('conversation')">🗣️ 会話（127+）</button>
-        <button type="button" class="cat-btn" id="s2-cat-phone_service" onclick="changeStep2Cat('phone_service')">📞 電話・接客（110+）</button>
-        <button type="button" class="cat-btn" id="s2-cat-mail" onclick="changeStep2Cat('mail')">✉️ メール（114+）</button>
+        <button type="button" class="cat-btn" id="s2-cat-conversation" onclick="changeStep2Cat('conversation')">会話（127+）</button>
+        <button type="button" class="cat-btn" id="s2-cat-phone_service" onclick="changeStep2Cat('phone_service')">電話・接客（110+）</button>
+        <button type="button" class="cat-btn" id="s2-cat-mail" onclick="changeStep2Cat('mail')">メール（114+）</button>
       </div>
     </div>
 
@@ -1237,11 +1242,11 @@
     <!-- 見やすい3列サブモード切り替え -->
     <div class="step3-submode-grid">
       <button type="button" class="step3-submode-tab active" id="s3-sub-roleplay" onclick="changeStep3SubMode('roleplay')">
-        <span class="step3-submode-title">🗣️ ① 働く場面別「何て言う？」</span>
+        <span class="step3-submode-title">① 働く場面別「何て言う？」</span>
         <span class="step3-submode-sub">飲食・ホテル・店舗・電話・社内（20シーン）</span>
       </button>
       <button type="button" class="step3-submode-tab" id="s3-sub-email" onclick="changeStep3SubMode('email')">
-        <span class="step3-submode-title">✉️ ② 件名から考えるメール道場</span>
+        <span class="step3-submode-title">② 件名から考えるメール道場</span>
         <span class="step3-submode-sub">件名（Subject）＋本文を作成（7課題）</span>
       </button>
       <button type="button" class="step3-submode-tab" id="s3-sub-drill204" onclick="changeStep3SubMode('drill204')">

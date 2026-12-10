@@ -6807,28 +6807,38 @@
     if (typeof renderSidebarFolderTree === 'function' && !sidebarSearchQuery) {
       renderSidebarFolderTree();
     }
-    // Update active study header if currently studying
-    const activeHeader = document.getElementById('activeStudyHeader');
-    if (activeHeader && !activeHeader.classList.contains('hidden') && typeof FOLDER_CONFIGS !== 'undefined') {
+    // Update active study metadata (header bar itself stays permanently hidden)
+    const activeSecEl = document.getElementById('activeStudySectionName');
+    const activeFoldEl = document.getElementById('activeStudyFolderName');
+    if (activeSecEl && typeof FOLDER_CONFIGS !== 'undefined') {
       const fc = FOLDER_CONFIGS.find(f => f.id === currentFolder);
       if (currentSection !== 'all') {
         const secInfo = getCatalogSection(currentSection);
         const rawSecTitle = secInfo ? secInfo.title : `単元${currentSection}`;
-        document.getElementById('activeStudySectionName').textContent = getBilingualSectionTitle(currentSection, rawSecTitle, lang);
+        const biTitle = getBilingualSectionTitle(currentSection, rawSecTitle, lang);
+        activeSecEl.textContent = biTitle;
+        if (quizScope === 'current') quizScopeDetails = { type: 'current', id: currentSection, title: biTitle };
+        const mobLbl = document.getElementById('mobileFolderToggleLabel');
+        if (mobLbl && currentNavLevel === 'study') mobLbl.textContent = biTitle;
       } else if (fc) {
-        document.getElementById('activeStudySectionName').textContent = `${getBilingualFolderTitle(fc, lang)} (${isJa ? '全単元' : 'All Units'})`;
+        const biFoldTitle = `${getBilingualFolderTitle(fc, lang)} (${isJa ? '全単元' : 'All Units'})`;
+        activeSecEl.textContent = biFoldTitle;
+        if (quizScope === 'folder') quizScopeDetails = { type: 'folder', id: currentFolder, title: biFoldTitle };
+        const mobLbl = document.getElementById('mobileFolderToggleLabel');
+        if (mobLbl && currentNavLevel === 'study') mobLbl.textContent = biFoldTitle;
       }
-      if (fc) {
-        document.getElementById('activeStudyFolderName').textContent = getBilingualFolderTitle(fc, lang);
+      if (activeFoldEl && fc) {
+        activeFoldEl.textContent = getBilingualFolderTitle(fc, lang);
       }
     }
+    if (typeof updateQuizSetupUI === 'function') updateQuizSetupUI();
   }
 
   // --- Data Loading & Persistence ---
   // --- Data Loading & Persistence ---
   function initData() {
     // Master data version check to ensure newly added cards & furigana updates are immediately visible
-    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261210_1512';
+    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261210_2032';
     const savedVersion = localStorage.getItem('haku_vocab_version');
 
     // 🛡️ Active Auto-Heal: Purge/clean any cards in localStorage where meaning was polluted with "vs" distinction
@@ -7427,11 +7437,17 @@
         currentFolder = 'all';
         currentSection = 'all';
         const isJa = currentLang === 'ja';
-        document.getElementById('activeStudySectionName').textContent = isJa ? '全単元 (全シャッフル)' : 'All Units (Shuffle All)';
-        document.getElementById('activeStudyFolderName').textContent = isJa ? 'カリキュラム一覧' : 'Curriculum';
+        const allShufTitle = isJa ? '全単元 (全シャッフル)' : 'All Units (Shuffle All)';
+        const secElS = document.getElementById('activeStudySectionName');
+        const foldElS = document.getElementById('activeStudyFolderName');
+        if (secElS) secElS.textContent = allShufTitle;
+        if (foldElS) foldElS.textContent = isJa ? 'カリキュラム一覧' : 'Curriculum';
+        quizScopeDetails = { type: 'current', id: 'all', title: allShufTitle };
+        const mobLblS = document.getElementById('mobileFolderToggleLabel');
+        if (mobLblS) mobLblS.textContent = allShufTitle;
         document.getElementById('folderOverviewPanel').classList.add('hidden');
         document.getElementById('unitListPanel').classList.add('hidden');
-        document.getElementById('activeStudyHeader').classList.remove('hidden');
+        document.getElementById('activeStudyHeader')?.classList.add('hidden');
 
         updateActiveDeck();
         activeDeck = shuffleArray(activeDeck);
@@ -8364,10 +8380,12 @@
           switchView('flashcards');
           document.getElementById('folderOverviewPanel').classList.add('hidden');
           document.getElementById('unitListPanel').classList.add('hidden');
-          document.getElementById('activeStudyHeader').classList.remove('hidden');
+          document.getElementById('activeStudyHeader')?.classList.add('hidden');
           document.getElementById('activeStudySectionName').textContent = card.word;
           let studyCat = displayCategory || (currentLang === 'ja' ? '検索単語' : 'Search Word');
           document.getElementById('activeStudyFolderName').textContent = studyCat;
+          const mobLblSrc = document.getElementById('mobileFolderToggleLabel');
+          if (mobLblSrc) mobLblSrc.textContent = card.word;
           renderCurrentCard();
           showToast(currentLang === 'ja' ? `「${card.word}」のカードを表示しました（←で一覧に戻れます）` : `Loaded "${card.word}" flashcard (Tap ← to go back)`);
         };
@@ -8520,11 +8538,45 @@
         else btnToggleFuriganaMobile.classList.remove('hidden');
       }
 
-      // 5. Hide mobile folder overview panel when in Desktop/Tablet mode
+      // 5. Mobile-first card view: keep folder panel collapsed by default until toggled
+      const mobileFolderToggleBar = document.getElementById('mobileFolderToggleBar');
+      const mobileFolderToggleChev = document.getElementById('mobileFolderToggleChev');
       if (folderOverviewPanel) {
-        if (isDesktop) folderOverviewPanel.classList.add('hidden');
-        else if (currentNavLevel === 'folders') folderOverviewPanel.classList.remove('hidden');
+        if (isDesktop) {
+          folderOverviewPanel.classList.add('hidden');
+        } else if (currentNavLevel === 'folders') {
+          folderOverviewPanel.classList.toggle('hidden', !mobileFolderPickerOpen);
+        } else {
+          folderOverviewPanel.classList.add('hidden');
+        }
       }
+      if (mobileFolderToggleBar) {
+        const showBar = !isDesktop && currentNavLevel !== 'units';
+        mobileFolderToggleBar.classList.toggle('hidden', !showBar);
+        mobileFolderToggleBar.setAttribute('aria-expanded', mobileFolderPickerOpen ? 'true' : 'false');
+        if (mobileFolderToggleChev) {
+          mobileFolderToggleChev.style.transform = mobileFolderPickerOpen ? 'rotate(180deg)' : '';
+        }
+      }
+    }
+
+    let mobileFolderPickerOpen = false;
+    window.__syncMobileFolderPickerUI = function(openState) {
+      if (typeof openState === 'boolean') mobileFolderPickerOpen = openState;
+      applyLayout();
+    };
+    const _mobToggleBtn = document.getElementById('mobileFolderToggleBar');
+    if (_mobToggleBtn && !_mobToggleBtn.dataset.boundMobileToggle) {
+      _mobToggleBtn.dataset.boundMobileToggle = '1';
+      _mobToggleBtn.addEventListener('click', () => {
+        if (currentNavLevel === 'study') {
+          currentNavLevel = 'folders';
+          mobileFolderPickerOpen = true;
+        } else {
+          mobileFolderPickerOpen = !mobileFolderPickerOpen;
+        }
+        applyLayout();
+      });
     }
 
     applyLayout();
@@ -10675,7 +10727,11 @@
       const aHeader = document.getElementById('activeStudyHeader');
       if (fPanel) fPanel.classList.add('hidden');
       if (uPanel) uPanel.classList.add('hidden');
-      if (aHeader) aHeader.classList.remove('hidden');
+      if (aHeader) aHeader.classList.add('hidden');
+      quizScopeDetails = { type: 'current', id: 'lesson_vocab', title: title };
+      const mobLblL = document.getElementById('mobileFolderToggleLabel');
+      if (mobLblL) mobLblL.textContent = title;
+      if (typeof window.__syncMobileFolderPickerUI === 'function') window.__syncMobileFolderPickerUI(false);
       updateActiveDeck();
       renderFolderOverview();
     });
@@ -10767,6 +10823,7 @@
     document.getElementById('folderOverviewPanel').classList.add('hidden');
     document.getElementById('unitListPanel').classList.remove('hidden');
     document.getElementById('activeStudyHeader').classList.add('hidden');
+    if (typeof window.__syncMobileFolderPickerUI === 'function') window.__syncMobileFolderPickerUI(false);
   }
 
   function startStudyingSection(sectionNum, sectionTitle) {
@@ -10780,11 +10837,15 @@
     const bilingualFold = getBilingualFolderTitle(fc, currentLang);
     document.getElementById('activeStudySectionName').textContent = bilingualSec;
     document.getElementById('activeStudyFolderName').textContent = fc ? bilingualFold : '';
+    quizScopeDetails = { type: 'current', id: sectionNum, title: bilingualSec };
+    const mobLblSec = document.getElementById('mobileFolderToggleLabel');
+    if (mobLblSec) mobLblSec.textContent = bilingualSec;
 
-    // Switch panels
+    // Switch panels (keep activeStudyHeader permanently hidden)
     document.getElementById('folderOverviewPanel').classList.add('hidden');
     document.getElementById('unitListPanel').classList.add('hidden');
-    document.getElementById('activeStudyHeader').classList.remove('hidden');
+    document.getElementById('activeStudyHeader')?.classList.add('hidden');
+    if (typeof window.__syncMobileFolderPickerUI === 'function') window.__syncMobileFolderPickerUI(false);
 
     updateActiveDeck();
     renderFolderOverview();
@@ -10801,14 +10862,19 @@
 
     const fc = FOLDER_CONFIGS.find(f => f.id === currentFolder);
     const isJa = currentLang === 'ja';
-    document.getElementById('activeStudySectionName').textContent = fc
+    const entireFoldTitle = fc
       ? `${getBilingualFolderTitle(fc, currentLang)} (${isJa ? '全単元' : 'All Units'})`
       : (isJa ? 'フォルダ全体' : 'All Units');
+    document.getElementById('activeStudySectionName').textContent = entireFoldTitle;
     document.getElementById('activeStudyFolderName').textContent = isJa ? '全単語' : 'All Words';
+    quizScopeDetails = { type: 'current', id: currentFolder, title: entireFoldTitle };
+    const mobLblFld = document.getElementById('mobileFolderToggleLabel');
+    if (mobLblFld) mobLblFld.textContent = entireFoldTitle;
 
     document.getElementById('folderOverviewPanel').classList.add('hidden');
     document.getElementById('unitListPanel').classList.add('hidden');
-    document.getElementById('activeStudyHeader').classList.remove('hidden');
+    document.getElementById('activeStudyHeader')?.classList.add('hidden');
+    if (typeof window.__syncMobileFolderPickerUI === 'function') window.__syncMobileFolderPickerUI(false);
 
     updateActiveDeck();
     showToast(`${fc ? fc.title : 'このフォルダ'}の全単語を学習します`);
@@ -10827,9 +10893,10 @@
       return;
     }
     isSearchStudyMode = false;
-    document.getElementById('folderOverviewPanel').classList.remove('hidden');
     document.getElementById('unitListPanel').classList.add('hidden');
     document.getElementById('activeStudyHeader').classList.add('hidden');
+    if (typeof window.__syncMobileFolderPickerUI === 'function') window.__syncMobileFolderPickerUI(true);
+    else document.getElementById('folderOverviewPanel').classList.remove('hidden');
     // Restore default deck so flashcards are not stuck on the search single card
     updateActiveDeck();
   }
@@ -11976,9 +12043,19 @@
     if (allCountEl) allCountEl.textContent = isJa ? `${allPool.length}語` : `${allPool.length}`;
 
     const scopeLabel = getQuizScopeDisplayName();
+    const prefixEl = document.getElementById('quizScopePrefixLabel');
+    const nameEl = document.getElementById('quizScopeSummaryName');
     const summaryBadge = document.getElementById('quizScopeSummaryBadge');
-    if (summaryBadge) {
-      summaryBadge.textContent = isJa ? `${scopeLabel}（${activePool.length}語）` : `${scopeLabel} (${activePool.length})`;
+    const isUnitScope = (quizScope === 'current' || quizScope === 'folder');
+    const prefixTxt = isJa
+      ? (isUnitScope ? '現在選択中の単元 →' : '現在選択中の範囲 →')
+      : (isUnitScope ? 'Selected Unit →' : 'Selected Scope →');
+    const formattedName = isJa ? `${scopeLabel}（${activePool.length}語）` : `${scopeLabel} (${activePool.length})`;
+    if (prefixEl && nameEl) {
+      prefixEl.textContent = prefixTxt;
+      nameEl.textContent = formattedName;
+    } else if (summaryBadge) {
+      summaryBadge.textContent = `${prefixTxt} ${formattedName}`;
     }
     const sessionScopeEl = document.getElementById('quizSessionScopeLabel');
     if (sessionScopeEl) sessionScopeEl.textContent = scopeLabel;
@@ -13293,11 +13370,13 @@
         switchView('flashcards');
         document.getElementById('folderOverviewPanel').classList.add('hidden');
         document.getElementById('unitListPanel').classList.add('hidden');
-        document.getElementById('activeStudyHeader').classList.remove('hidden');
+        document.getElementById('activeStudyHeader')?.classList.add('hidden');
         const folderObj = mylistFolders.find(f => f.id === activeMylistFolderId);
         const folderName = folderObj ? folderObj.name : (currentLang === 'ja' ? 'マイリスト全体' : 'My List (All)');
         document.getElementById('activeStudySectionName').textContent = folderName;
         document.getElementById('activeStudyFolderName').textContent = currentLang === 'ja' ? 'マイリスト' : 'My List';
+        const mobLblMy = document.getElementById('mobileFolderToggleLabel');
+        if (mobLblMy) mobLblMy.textContent = folderName;
         renderCurrentCard();
       };
 
@@ -14198,6 +14277,21 @@
     if (navMylist) navMylist.className = (viewName === 'mylist') ? activeClass : inactiveClass;
     if (navJlpt) navJlpt.className = (viewName === 'jlpt') ? activeClass : inactiveClass;
 
+    // Context-aware ribbon card controls: hide Shuffle & EN⇄JP on non-card tabs, hide whole mobile 2nd bar on quiz/mylist
+    const _ribCtrl = document.getElementById('ribbonCardControls');
+    const _revBtn = document.getElementById('btnToggleReverse');
+    const _shufBtn = document.getElementById('btnShuffleCurrent');
+    if (_revBtn) {
+      _revBtn.classList.toggle('hidden', viewName !== 'flashcards');
+    }
+    if (_shufBtn) {
+      _shufBtn.classList.toggle('hidden', viewName !== 'flashcards');
+    }
+    if (_ribCtrl) {
+      const _hideBar = (viewName === 'quiz' || viewName === 'test' || viewName === 'mylist' || viewName === 'admin');
+      _ribCtrl.classList.toggle('hidden', _hideBar);
+    }
+
     if (viewName === 'flashcards') {
       document.getElementById('viewFlashcards').classList.remove('hidden');
       checkAndShowSwipeGuide();
@@ -14620,15 +14714,16 @@
     // Folder & Unit Navigation Listeners
     document.getElementById('btnBackToFolders').addEventListener('click', backToFolderOverview);
     document.getElementById('btnStudyEntireFolder').addEventListener('click', startStudyingEntireFolder);
-    document.getElementById('btnChangeUnit').addEventListener('click', () => {
-      if (isMylistStudyMode || isSearchStudyMode) {
-        // Return directly to My List or folder overview
-        backToFolderOverview();
-      } else {
-        // Return to units list of current folder
-        openFolderUnits(currentFolder === 'all' ? 'folder_1' : currentFolder);
-      }
-    });
+    const _btnChangeUnitEl = document.getElementById('btnChangeUnit');
+    if (_btnChangeUnitEl) {
+      _btnChangeUnitEl.addEventListener('click', () => {
+        if (isMylistStudyMode || isSearchStudyMode) {
+          backToFolderOverview();
+        } else {
+          openFolderUnits(currentFolder === 'all' ? 'folder_1' : currentFolder);
+        }
+      });
+    }
 
     // Shuffle current unit or current deck
     document.getElementById('btnShuffleCurrent').addEventListener('click', () => {
@@ -14648,11 +14743,15 @@
       currentFolder = 'all';
       currentSection = 'all';
       const isJa = currentLang === 'ja';
-      document.getElementById('activeStudySectionName').textContent = isJa ? '全単元 (全シャッフル)' : 'All Units (Shuffle All)';
+      const allShuf2 = isJa ? '全単元 (全シャッフル)' : 'All Units (Shuffle All)';
+      document.getElementById('activeStudySectionName').textContent = allShuf2;
       document.getElementById('activeStudyFolderName').textContent = isJa ? 'カリキュラム一覧' : 'Curriculum';
+      quizScopeDetails = { type: 'current', id: 'all', title: allShuf2 };
+      const mobLblAll = document.getElementById('mobileFolderToggleLabel');
+      if (mobLblAll) mobLblAll.textContent = allShuf2;
       document.getElementById('folderOverviewPanel').classList.add('hidden');
       document.getElementById('unitListPanel').classList.add('hidden');
-      document.getElementById('activeStudyHeader').classList.remove('hidden');
+      document.getElementById('activeStudyHeader')?.classList.add('hidden');
 
       updateActiveDeck();
       activeDeck = shuffleArray(activeDeck);
@@ -15233,11 +15332,13 @@
 
       switchView('flashcards');
 
-      // Setup active study header
+      // Setup active study metadata (keep activeStudyHeader permanently hidden)
       document.getElementById('folderOverviewPanel').classList.add('hidden');
       document.getElementById('unitListPanel').classList.add('hidden');
-      document.getElementById('activeStudyHeader').classList.remove('hidden');
+      document.getElementById('activeStudyHeader')?.classList.add('hidden');
       document.getElementById('activeStudySectionName').textContent = folderName;
+      const mobLblMy2 = document.getElementById('mobileFolderToggleLabel');
+      if (mobLblMy2) mobLblMy2.textContent = folderName;
       renderCurrentCard();
       let startMsg = `「${folderName}」の練習カードを開始します ⭐`;
       if (currentLang === 'zh_TW' || currentLang === 'zh_HK') startMsg = `開始「${folderName}」的練習卡片 ⭐`;
@@ -17721,12 +17822,12 @@
     const isSaved = isJlptWordInMylist(w.word);
 
     return `
-      <div class="jlpt-word-card bg-white rounded-[14px] border border-[#E2E8F0] hover:border-[#82CBD3] p-3.5 transition shadow-2xs cursor-pointer flex flex-col justify-between" onclick="openJlptModal(${globalIdx})">
+      <div class="jlpt-word-card bg-white rounded-[14px] border border-[#D9DFEA] hover:border-[#283655] p-3.5 transition shadow-2xs cursor-pointer flex flex-col justify-between" onclick="openJlptModal(${globalIdx})">
         <div>
           <div class="flex items-start justify-between gap-2 mb-1">
-            <span class="text-xs text-[#576579] font-medium leading-none">${globalIdx + 1}</span>
+            <span class="text-xs text-[#6E7B91] font-semibold leading-none">${globalIdx + 1}</span>
             <div class="flex items-center space-x-1.5" onclick="event.stopPropagation()">
-              ${w.row ? `<span class="text-[10px] px-2 py-0.5 rounded-md bg-[#F1F5F9] text-[#576579] font-medium leading-tight">${escapeHtml(w.row)}</span>` : ''}
+              ${w.row ? `<span class="text-[10px] px-2 py-0.5 rounded-md bg-[#EEF2F8] text-[#4D648D] font-bold leading-tight">${escapeHtml(w.row)}</span>` : ''}
               <button class="jlpt-save-btn ${isSaved ? 'saved' : ''}" onclick="toggleJlptWordMylist(event, ${globalIdx})" title="${isSaved ? 'マイリストから解除' : 'マイリストに保存'}">
                 ${isSaved ? '★ 保存' : '☆ 保存'}
               </button>
@@ -17735,9 +17836,9 @@
               </button>
             </div>
           </div>
-          <div class="text-[1.45rem] font-semibold text-[#1E5989] leading-tight font-jp mt-1">${escapeHtml(w.word)}</div>
-          ${reading ? `<div class="text-[0.82rem] font-semibold text-[#C4688A] mt-0.5 font-jp">${escapeHtml(reading)}</div>` : ''}
-          <div class="text-[0.82rem] text-[#232C3A] mt-2 line-clamp-2 leading-relaxed font-sans">${escapeHtml(meaningsText)}</div>
+          <div class="text-[1.45rem] font-bold text-[#1E1F26] leading-tight font-jp mt-1">${escapeHtml(w.word)}</div>
+          ${reading ? `<div class="text-[0.82rem] font-semibold text-[#4D648D] mt-0.5 font-jp">${escapeHtml(reading)}</div>` : ''}
+          <div class="text-[0.82rem] text-[#334155] mt-2 line-clamp-2 leading-relaxed font-sans">${escapeHtml(meaningsText)}</div>
         </div>
       </div>`;
   }
@@ -17748,16 +17849,16 @@
     const isSaved = isJlptWordInMylist(w.word);
 
     return `
-      <div class="bg-white rounded-xl border border-softBorder px-3.5 py-2.5 flex items-center justify-between gap-3 hover:border-sky-300 transition shadow-2xs cursor-pointer" onclick="openJlptModal(${globalIdx})">
+      <div class="bg-white rounded-xl border border-softBorder px-3.5 py-2.5 flex items-center justify-between gap-3 hover:border-[#283655] transition shadow-2xs cursor-pointer" onclick="openJlptModal(${globalIdx})">
         <div class="flex items-center space-x-3 min-w-0">
-          <span class="text-xs text-[#576579] font-medium font-sans w-7 shrink-0">${globalIdx + 1}</span>
+          <span class="text-xs text-[#6E7B91] font-semibold font-sans w-7 shrink-0">${globalIdx + 1}</span>
           <div class="truncate">
             <div class="flex items-baseline space-x-2">
-              <span class="font-semibold text-base text-[#1E5989] font-jp">${escapeHtml(w.word)}</span>
-              ${reading ? `<span class="text-xs font-semibold text-[#C4688A] font-jp">${escapeHtml(reading)}</span>` : ''}
-              ${w.row ? `<span class="text-[10px] text-[#576579] bg-[#F1F5F9] px-1.5 py-0.5 rounded font-medium">${escapeHtml(w.row)}</span>` : ''}
+              <span class="font-bold text-base text-[#1E1F26] font-jp">${escapeHtml(w.word)}</span>
+              ${reading ? `<span class="text-xs font-semibold text-[#4D648D] font-jp">${escapeHtml(reading)}</span>` : ''}
+              ${w.row ? `<span class="text-[10px] text-[#4D648D] bg-[#EEF2F8] px-1.5 py-0.5 rounded font-bold">${escapeHtml(w.row)}</span>` : ''}
             </div>
-            <div class="text-xs text-[#232C3A] truncate font-sans">${escapeHtml(meaningsText)}</div>
+            <div class="text-xs text-[#334155] truncate font-sans">${escapeHtml(meaningsText)}</div>
           </div>
         </div>
         <div class="flex items-center space-x-1.5 shrink-0" onclick="event.stopPropagation()">

@@ -354,7 +354,35 @@
       #category-selection-view .md\:col-span-2 .rounded-full { white-space: nowrap !important; display: inline-block; }
       #category-selection-view .md\:col-span-2 > div > span { align-self: flex-end; }
     }
-  </style>
+  
+  /* Brand Indigo Theme Unification (FIX-131) */
+  :root {
+    --primary-blue: #283655 !important;
+    --primary-blue-dark: #1E2A44 !important;
+    --primary-blue-light: #4D648D !important;
+    --primary-blue-pale: #EEF2F8 !important;
+    --sakura-pink-bg: #F2F5FA !important;
+    --sakura-pink-soft: #F8FAFC !important;
+    --sakura-pink-accent: #C5D2E4 !important;
+    --sakura-pink-deep: #4D648D !important;
+    --sakura-pink-border: #D9DFEA !important;
+    --mint-cyan: #283655 !important;
+    --mint-cyan-light: #EEF2F8 !important;
+    --text-primary: #1E1F26 !important;
+    --text-secondary: #4D648D !important;
+    --text-muted: #6E7B91 !important;
+    --card-border: #D9DFEA !important;
+    --card-shadow: 0 4px 18px rgba(40, 54, 85, 0.06) !important;
+  }
+  body {
+    background-color: #F2F5FA !important;
+    background-image: none !important;
+  }
+  .site-header {
+    background: #283655 !important;
+    box-shadow: 0 2px 12px rgba(40, 54, 85, 0.14) !important;
+  }
+</style>
 </head>
 <body class="min-h-screen flex flex-col justify-between">
 
@@ -369,16 +397,16 @@
         <div>
           <div class="text-lg sm:text-xl font-bold tracking-tight flex items-center gap-2">
             <span>JLPT N3 聴解実戦道場</span>
-            <span class="text-xs bg-white text-[#127285] font-extrabold px-2.5 py-0.5 rounded-full">実戦模試 第1回</span>
+            <span class="text-xs bg-white text-[#283655] font-extrabold px-2.5 py-0.5 rounded-full">実戦模試 第1回</span>
           </div>
           <div class="text-xs text-white/80">場面イラスト・音声連動出題（課題・ポイント・概要・即時応答・統合）</div>
         </div>
       </div>
 
       <div class="flex items-center gap-3">
-        <a href="jlpt_n3_mock.html" class="header-btn" style="text-decoration:none; background:#BE185D; color:white; border-color:#F472B6; font-weight:800;" title="JLPT N3 実戦模擬試験（全10回）を受ける">
+        <a href="jlpt_n3_mock.html" class="header-btn" style="text-decoration:none; background:rgba(255,255,255,0.16); color:white; border-color:rgba(255,255,255,0.42); font-weight:800;" title="JLPT N3 実戦模擬試験（全10回）を受ける">
           <i data-lucide="award" class="w-4 h-4"></i>
-          <span>📝 N3 実戦模擬試験 (全10回)</span>
+          <span>N3 実戦模擬試験 (全10回)</span>
         </a>
         <div class="toggle-pill" onclick="toggleFurigana()" title="ふりがな表示切替">
           <div id="furi-on" class="toggle-opt active">ふりがな ON</div>
@@ -393,8 +421,8 @@
   <!-- ==================================================== -->
   <main class="max-w-4xl mx-auto px-4 py-8 flex-1 w-full" id="category-selection-view">
     <div class="text-center max-w-2xl mx-auto mb-8">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#EDF7F9] text-[#127285] text-xs font-black border border-[#1995AD]/25 mb-3">
-        <span>🎧</span> JLPT N3 聴解実戦道場（実戦模試 第1回）
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#EEF2F8] text-[#283655] text-xs font-black border border-[#C5D2E4] mb-3">
+        JLPT N3 聴解実戦道場（実戦模試 第1回）
       </div>
       <h2 class="text-2xl sm:text-3xl font-black text-slate-800 tracking-tight mb-2">
         学習するセクションを選択
@@ -407,10 +435,10 @@
         <!-- N3 5大カテゴリカード グリッド (全28問) -->
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
       <!-- 1. 全28問 実戦模試フルセット -->
-      <div onclick="startListeningSection('all')" class="bg-gradient-to-br from-[#1995AD] to-[#127285] text-white p-6 rounded-2xl cursor-pointer hover:shadow-lg hover:scale-[1.01] transition duration-200 flex flex-col justify-between border border-[#1995AD]/30 md:col-span-2">
+      <div onclick="startListeningSection('all')" class="bg-gradient-to-br from-[#283655] to-[#1E2A44] text-white p-6 rounded-2xl cursor-pointer hover:shadow-lg hover:scale-[1.01] transition duration-200 flex flex-col justify-between border border-[#283655]/30 md:col-span-2">
         <div class="flex items-start justify-between gap-4">
           <div class="flex items-center gap-3.5">
-            <span class="text-3xl">🌟</span>
+            <span class="w-11 h-11 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0"><i data-lucide="headphones" class="w-5 h-5 text-white"></i></span>
             <div>
               <div class="text-lg sm:text-xl font-black flex items-center gap-2">
                 <span>全28問 実戦模試フルセット</span>
@@ -421,61 +449,61 @@
               </div>
             </div>
           </div>
-          <span class="px-4 py-2 rounded-xl bg-white text-[#127285] font-black text-xs shadow-xs shrink-0 flex items-center gap-1">
+          <span class="px-4 py-2 rounded-xl bg-white text-[#283655] font-black text-xs shadow-xs shrink-0 flex items-center gap-1">
             演習開始 →
           </span>
         </div>
       </div>
 
       <!-- 2. 問題1 課題理解 (6問) -->
-      <div onclick="startListeningSection('問題1 課題理解')" class="bg-white p-5 rounded-2xl border-1.5 border-[#B8D1F5] hover:border-[#1995AD] hover:shadow-md cursor-pointer transition flex flex-col justify-between">
+      <div onclick="startListeningSection('問題1 課題理解')" class="bg-white p-5 rounded-2xl border-1.5 border-[#D9DFEA] hover:border-[#283655] hover:shadow-md cursor-pointer transition flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-black px-2.5 py-0.5 rounded-full bg-[#FAF1F3] text-[#B8596E] border border-[#F2D5DB]">
+            <span class="text-xs font-black px-2.5 py-0.5 rounded-full bg-[#EEF2F8] text-[#283655] border border-[#C5D2E4]">
               問題1 (全6問)
             </span>
             <span class="text-xs text-slate-400 font-bold">具体的指示の聞き取り</span>
           </div>
           <h3 class="text-base font-black text-slate-800 mb-1 flex items-center gap-2">
-            <span>🎯</span> 課題理解
+            課題理解
           </h3>
           <p class="text-xs text-slate-500 font-medium leading-relaxed">
             会社や日常の会話を聞き、「このあとまず何をするか」という具体的な行動指示を聞き取るセクション。
           </p>
         </div>
-        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-black text-[#1995AD]">
+        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-black text-[#283655]">
           <span>6問に挑戦</span>
           <span>→</span>
         </div>
       </div>
 
       <!-- 3. 問題2 ポイント理解 (6問) -->
-      <div onclick="startListeningSection('問題2 ポイント理解')" class="bg-white p-5 rounded-2xl border-1.5 border-[#B8D1F5] hover:border-[#1995AD] hover:shadow-md cursor-pointer transition flex flex-col justify-between">
+      <div onclick="startListeningSection('問題2 ポイント理解')" class="bg-white p-5 rounded-2xl border-1.5 border-[#D9DFEA] hover:border-[#283655] hover:shadow-md cursor-pointer transition flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-black px-2.5 py-0.5 rounded-full bg-[#FAF1F3] text-[#B8596E] border border-[#F2D5DB]">
+            <span class="text-xs font-black px-2.5 py-0.5 rounded-full bg-[#EEF2F8] text-[#283655] border border-[#C5D2E4]">
               問題2 (全6問)
             </span>
             <span class="text-xs text-slate-400 font-bold">理由・目的把握</span>
           </div>
           <h3 class="text-base font-black text-slate-800 mb-1 flex items-center gap-2">
-            <span>🔍</span> ポイント理解
+            ポイント理解
           </h3>
           <p class="text-xs text-slate-500 font-medium leading-relaxed">
             話の要点や選択の理由、条件などの重要ポイントを聞き取るセクション。
           </p>
         </div>
-        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-black text-[#1995AD]">
+        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-black text-[#283655]">
           <span>6問に挑戦</span>
           <span>→</span>
         </div>
       </div>
 
       <!-- 4. 問題3 概要理解 (3問) -->
-      <div onclick="startListeningSection('問題3 概要理解')" class="bg-white p-5 rounded-2xl border-1.5 border-[#B8D1F5] hover:border-[#1995AD] hover:shadow-md cursor-pointer transition flex flex-col justify-between">
+      <div onclick="startListeningSection('問題3 概要理解')" class="bg-white p-5 rounded-2xl border-1.5 border-[#D9DFEA] hover:border-[#283655] hover:shadow-md cursor-pointer transition flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-black px-2.5 py-0.5 rounded-full bg-[#FAF1F3] text-[#B8596E] border border-[#F2D5DB]">
+            <span class="text-xs font-black px-2.5 py-0.5 rounded-full bg-[#EEF2F8] text-[#283655] border border-[#C5D2E4]">
               問題3 (全3問)
             </span>
             <span class="text-xs text-slate-400 font-bold">全体主旨・テーマ</span>
@@ -487,51 +515,51 @@
             ラジオやアナウンスなど、まとまった話全体のテーマや言いたいことを捉えるセクション。
           </p>
         </div>
-        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-black text-[#1995AD]">
+        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-black text-[#283655]">
           <span>3問に挑戦</span>
           <span>→</span>
         </div>
       </div>
 
       <!-- 5. 問題4 発話表現 (4問) -->
-      <div onclick="startListeningSection('問題4 発話表現')" class="bg-white p-5 rounded-2xl border-1.5 border-[#B8D1F5] hover:border-[#1995AD] hover:shadow-md cursor-pointer transition flex flex-col justify-between">
+      <div onclick="startListeningSection('問題4 発話表現')" class="bg-white p-5 rounded-2xl border-1.5 border-[#D9DFEA] hover:border-[#283655] hover:shadow-md cursor-pointer transition flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-black px-2.5 py-0.5 rounded-full bg-[#FAF1F3] text-[#B8596E] border border-[#F2D5DB]">
+            <span class="text-xs font-black px-2.5 py-0.5 rounded-full bg-[#EEF2F8] text-[#283655] border border-[#C5D2E4]">
               問題4 (全4問)
             </span>
             <span class="text-xs text-slate-400 font-bold">場面ごとの適切表現</span>
           </div>
           <h3 class="text-base font-black text-slate-800 mb-1 flex items-center gap-2">
-            <span>🗣️</span> 発話表現
+            発話表現
           </h3>
           <p class="text-xs text-slate-500 font-medium leading-relaxed">
             特定の場面や人間関係において、自分から何と声をかけるかを選ぶセクション。
           </p>
         </div>
-        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-black text-[#1995AD]">
+        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-black text-[#283655]">
           <span>4問に挑戦</span>
           <span>→</span>
         </div>
       </div>
 
       <!-- 6. 問題5 即時応答 (9問) -->
-      <div onclick="startListeningSection('問題5 即時応答')" class="bg-white p-5 rounded-2xl border-1.5 border-[#B8D1F5] hover:border-[#1995AD] hover:shadow-md cursor-pointer transition flex flex-col justify-between md:col-span-2">
+      <div onclick="startListeningSection('問題5 即時応答')" class="bg-white p-5 rounded-2xl border-1.5 border-[#D9DFEA] hover:border-[#283655] hover:shadow-md cursor-pointer transition flex flex-col justify-between md:col-span-2">
         <div>
           <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-black px-2.5 py-0.5 rounded-full bg-[#FAF1F3] text-[#B8596E] border border-[#F2D5DB]">
+            <span class="text-xs font-black px-2.5 py-0.5 rounded-full bg-[#EEF2F8] text-[#283655] border border-[#C5D2E4]">
               問題5 (全9問)
             </span>
             <span class="text-xs text-slate-400 font-bold">3択スピード応答</span>
           </div>
           <h3 class="text-base font-black text-slate-800 mb-1 flex items-center gap-2">
-            <span>⚡</span> 即時応答
+            即時応答
           </h3>
           <p class="text-xs text-slate-500 font-medium leading-relaxed">
             日常の短い声かけや依頼に対し、最も適切な返答を3択から瞬時に選ぶセクション。
           </p>
         </div>
-        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-black text-[#1995AD]">
+        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-black text-[#283655]">
           <span>9問に挑戦</span>
           <span>→</span>
         </div>
@@ -553,7 +581,7 @@
           </button>
           
           <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1" id="section-filter-pills">
-            <button onclick="filterSection('all')" id="btn-sec-all" class="px-3 py-1 rounded-xl text-xs font-extrabold bg-[#1995AD] text-white shadow-xs shrink-0">全28問</button>
+            <button onclick="filterSection('all')" id="btn-sec-all" class="px-3 py-1 rounded-xl text-xs font-extrabold bg-[#283655] text-white shadow-xs shrink-0">全28問</button>
             <button onclick="filterSection('問題1 課題理解')" id="btn-sec-1" class="px-3 py-1 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-600 hover:bg-slate-200 shrink-0">問題1 課題理解 (6問)</button>
             <button onclick="filterSection('問題2 ポイント理解')" id="btn-sec-2" class="px-3 py-1 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-600 hover:bg-slate-200 shrink-0">問題2 ポイント理解 (6問)</button>
             <button onclick="filterSection('問題3 概要理解')" id="btn-sec-3" class="px-3 py-1 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-600 hover:bg-slate-200 shrink-0">問題3 概要理解 (3問)</button>
@@ -585,7 +613,7 @@
   <div id="dict-modal" class="modal-backdrop" onclick="if(event.target===this) closeDictModal()">
     <div class="bg-white rounded-3xl p-6 max-w-md w-full shadow-2xl border border-slate-200">
       <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
-        <span class="text-xs font-extrabold text-[#1995AD] uppercase tracking-wider flex items-center gap-1">
+        <span class="text-xs font-extrabold text-[#283655] uppercase tracking-wider flex items-center gap-1">
           <i data-lucide="book-marked" class="w-4 h-4"></i> 内蔵辞書
         </span>
         <button onclick="closeDictModal()" class="text-slate-400 hover:text-slate-600 text-lg">✕</button>
@@ -648,7 +676,7 @@
         const btn = document.getElementById(p.id);
         if (btn) {
           if (p.sec === sec) {
-            btn.className = 'px-3 py-1 rounded-xl text-xs font-extrabold bg-[#1995AD] text-white shadow-xs shrink-0';
+            btn.className = 'px-3 py-1 rounded-xl text-xs font-extrabold bg-[#283655] text-white shadow-xs shrink-0';
           } else {
             btn.className = 'px-3 py-1 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-600 hover:bg-slate-200 shrink-0';
           }
@@ -676,11 +704,11 @@
         card.innerHTML = `
           <!-- Top Row -->
           <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
-            <span class="px-2.5 py-0.5 rounded-full bg-[#EDF7F9] text-[#127285] text-xs font-extrabold border border-[#1995AD]/20">
+            <span class="px-2.5 py-0.5 rounded-full bg-[#EEF2F8] text-[#283655] text-xs font-extrabold border border-[#C5D2E4]">
               ${q.section}
             </span>
             <div class="flex items-center gap-2">
-              <span class="text-sm font-extrabold text-[#1995AD]">Q. ${q.q_num}</span>
+              <span class="text-sm font-extrabold text-[#283655]">Q. ${q.q_num}</span>
               <button onclick="toggleListeningBookmark(${q.q_num})" id="lbm-${q.q_num}" class="text-slate-300 hover:text-amber-400 p-1 text-base transition ${isBookmarked ? 'text-amber-400 fill-amber-400' : ''}" title="問題をマイリストに保存">
                 ★
               </button>
@@ -722,7 +750,7 @@
           <div id="lq${q.q_num}-feedback" class="explanation-box">
             <div class="flex items-center justify-between mb-3 pb-2 border-b border-[#F2D5DB]">
               <span id="lq${q.q_num}-status-pill" class="text-xs font-extrabold px-3 py-1 rounded-full"></span>
-              <span class="text-xs font-bold text-[#127285]">正解：${q.answer + 1}番</span>
+              <span class="text-xs font-bold text-[#283655]">正解：${q.answer + 1}番</span>
             </div>
 
             <!-- Question Prompt Reveal (Post-answer only) -->
@@ -733,7 +761,7 @@
 
             <!-- Multilingual Tabs -->
             <div class="flex items-center gap-1 mb-2.5 border-b border-[#F2D5DB] pb-1.5 text-xs font-bold">
-              <button onclick="switchListeningLang(${q.q_num}, 'ja')" id="lexp-btn-${q.q_num}-ja" class="px-2.5 py-0.5 rounded-md bg-[#1995AD] text-white">日本語</button>
+              <button onclick="switchListeningLang(${q.q_num}, 'ja')" id="lexp-btn-${q.q_num}-ja" class="px-2.5 py-0.5 rounded-md bg-[#283655] text-white">日本語</button>
               <button onclick="switchListeningLang(${q.q_num}, 'en')" id="lexp-btn-${q.q_num}-en" class="px-2.5 py-0.5 rounded-md text-slate-600 hover:bg-slate-100">🇺🇸 English</button>
               <button onclick="switchListeningLang(${q.q_num}, 'zh')" id="lexp-btn-${q.q_num}-zh" class="px-2.5 py-0.5 rounded-md text-slate-600 hover:bg-slate-100">🇹🇼 繁體中文</button>
               <button onclick="switchListeningLang(${q.q_num}, 'ko')" id="lexp-btn-${q.q_num}-ko" class="px-2.5 py-0.5 rounded-md text-slate-600 hover:bg-slate-100">🇰🇷 한국어</button>
@@ -746,7 +774,7 @@
 
             <!-- Script Reveal Accordion -->
             <div class="pt-2 border-t border-[#F2D5DB]">
-              <button onclick="toggleScriptPanel(${q.q_num})" class="text-xs font-bold text-[#1995AD] hover:underline flex items-center gap-1">
+              <button onclick="toggleScriptPanel(${q.q_num})" class="text-xs font-bold text-[#283655] hover:underline flex items-center gap-1">
                 <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
                 <span id="script-toggle-btn-${q.q_num}">▼ 放送された問題文と会話台本（スクリプト）を表示</span>
               </button>
@@ -833,7 +861,7 @@
 
       // 3. 再生開始
       status.textContent = '再生中…';
-      status.className = 'text-xs font-bold text-[#1995AD]';
+      status.className = 'text-xs font-bold text-[#283655]';
       btn.innerHTML = '<i data-lucide="square" class="w-5 h-5 fill-white"></i>';
       lucide.createIcons();
 
@@ -947,7 +975,7 @@
         const btn = document.getElementById(`lexp-btn-${qNum}-${l}`);
         if (btn) {
           if (l === lang) {
-            btn.className = 'px-2.5 py-0.5 rounded-md bg-[#1995AD] text-white';
+            btn.className = 'px-2.5 py-0.5 rounded-md bg-[#283655] text-white';
           } else {
             btn.className = 'px-2.5 py-0.5 rounded-md text-slate-600 hover:bg-slate-100';
           }
@@ -1072,13 +1100,13 @@
               <span class="text-2xl font-black text-[#1F2D3D]">${word}</span>
               ${level ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-700">${level}</span>` : ''}
             </div>
-            ${reading && reading !== word ? `<div class="text-sm font-bold text-[#1995AD]">${reading}</div>` : ''}
+            ${reading && reading !== word ? `<div class="text-sm font-bold text-[#283655]">${reading}</div>` : ''}
           </div>
           <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 mb-4 text-sm">
             <div class="text-xs font-bold text-slate-400 mb-1">意味 / Definition</div>
             <div class="font-medium text-slate-800">${meanings}</div>
           </div>
-          <button onclick="saveListeningToMyList('${word}', '単語・語彙')" class="w-full py-2.5 rounded-xl bg-[#1995AD] text-white font-bold text-xs shadow-md hover:bg-[#127285] transition mb-2">
+          <button onclick="saveListeningToMyList('${word}', '単語・語彙')" class="w-full py-2.5 rounded-xl bg-[#283655] text-white font-bold text-xs shadow-md hover:bg-[#1E2A44] transition mb-2">
             🔖 マイリスト（単語・語彙）に保存
           </button>
           <a href="https://www.google.com/search?q=${encodeURIComponent(word + ' 意味')}" target="_blank" rel="noopener noreferrer" class="w-full py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-xs flex items-center justify-center gap-1.5 transition" style="text-decoration:none;">

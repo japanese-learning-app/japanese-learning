@@ -174,12 +174,92 @@
       header .py-2\.5 { padding-top: 6px !important; padding-bottom: 6px !important; }
       header a, header button, header select { white-space: nowrap; }
     }
-  </style>
+  
+    /* Brand Indigo Theme + Slim 2-Row Mobile Sticky Header (FIX-131) */
+    :root {
+      --primary-blue: #283655 !important;
+      --primary-blue-dark: #1E2A44 !important;
+      --primary-blue-light: #4D648D !important;
+      --primary-blue-pale: #EEF2F8 !important;
+      --sakura-pink-bg: #F2F5FA !important;
+      --sakura-pink-soft: #F8FAFC !important;
+      --sakura-pink-accent: #C5D2E4 !important;
+      --sakura-pink-deep: #4D648D !important;
+      --text-primary: #1E1F26 !important;
+      --text-secondary: #4D648D !important;
+      --text-muted: #6E7B91 !important;
+      --card-border: #D9DFEA !important;
+    }
+    body {
+      background-color: #F2F5FA !important;
+      background-image: none !important;
+    }
+    u { text-decoration-color: #283655 !important; }
+    .jlpt-underline-blank { border-bottom-color: #283655 !important; }
+    .nav-tab { background: #F5F7FA !important; color: #4D648D !important; border-color: #D9DFEA !important; }
+    .nav-tab:hover { background: #EEF2F8 !important; color: #283655 !important; border-color: #283655 !important; }
+    .nav-tab.active { background: #283655 !important; color: #FFFFFF !important; border-color: #283655 !important; box-shadow: 0 3px 10px rgba(40, 54, 85, 0.22) !important; }
+    .opt-btn:hover, .opt-btn.selected { background-color: #EEF2F8 !important; border-color: #283655 !important; }
+    @media (max-width: 640px) {
+      /* Proposal 4: 4-row mobile header -> Ultra-slim 2-row sticky header */
+      header > div:first-child {
+        flex-wrap: nowrap !important;
+        padding: 7px 10px !important;
+        gap: 5px !important;
+        align-items: center !important;
+      }
+      header > div:first-child > div:first-child { gap: 4px !important; flex-shrink: 0; }
+      header > div:first-child > div:first-child > div { display: none !important; }
+      header > div:first-child > div:first-child > a {
+        padding: 5px 8px !important;
+        border-radius: 9999px !important;
+        gap: 0 !important;
+      }
+      header > div:first-child > div:first-child > a > span { display: none !important; }
+      header > div:first-child > div:nth-child(2) { gap: 5px !important; min-width: 0; flex-shrink: 1; }
+      #round-select {
+        max-width: 74px !important;
+        padding: 4px 5px !important;
+        font-size: 11px !important;
+        border-radius: 8px !important;
+      }
+      header > div:first-child > div:nth-child(2) > div:nth-child(2) {
+        padding: 4px 7px !important;
+        gap: 3px !important;
+        font-size: 11px !important;
+        border-radius: 8px !important;
+      }
+      header > div:first-child > div:nth-child(2) > div:nth-child(2) > svg { display: none !important; }
+      header > div:first-child > div:last-child { gap: 5px !important; flex-shrink: 0; }
+      #btn-open-marksheet { padding: 4px 7px !important; gap: 3px !important; font-size: 11px !important; }
+      #btn-open-marksheet > svg { width: 13px !important; height: 13px !important; }
+      #btn-submit-exam { padding: 5px 9px !important; gap: 3px !important; font-size: 11px !important; }
+      #btn-submit-exam > svg { display: none !important; }
+      /* Row 2: All 3 section tabs fit cleanly in 1 row at 360px */
+      header > div:last-child { padding-left: 8px !important; padding-right: 8px !important; }
+      header > div:last-child > div { gap: 5px !important; padding-top: 6px !important; padding-bottom: 6px !important; overflow-x: hidden !important; }
+      header .nav-tab {
+        flex: 1 1 0 !important;
+        min-width: 0 !important;
+        justify-content: center !important;
+        padding: 5px 5px !important;
+        font-size: 11px !important;
+        gap: 4px !important;
+        border-radius: 10px !important;
+      }
+      header .nav-tab > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      header .nav-tab > span:nth-child(2) { display: none !important; }
+      header .nav-tab > span:nth-child(3) { font-size: 9.5px !important; padding: 1px 4px !important; flex-shrink: 0; }
+      /* Bottom navigation buttons clean wrap on mobile */
+      #btn-prev-section, #btn-next-section { padding: 8px 10px !important; font-size: 11.5px !important; }
+      #btn-bottom-submit { padding: 9px 14px !important; font-size: 12px !important; }
+    }
+</style>
 </head>
 <body class="p-0 m-0 pb-24">
 
   <!-- TOP STICKY HEADER -->
-  <header class="sticky top-0 z-40 bg-gradient-to-r from-[#1995AD] to-[#127285] text-white shadow-md">
+  <header class="sticky top-0 z-40 bg-gradient-to-r from-[#283655] to-[#1E2A44] text-white shadow-md">
     <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       
       <!-- Left: Logo & Back -->
@@ -190,7 +270,7 @@
         </a>
         <div>
           <div class="flex items-center gap-2">
-            <span class="bg-white text-[#127285] text-xs font-black px-2.5 py-0.5 rounded-full tracking-wide shadow-xs">N5 模試</span>
+            <span class="bg-white text-[#283655] text-xs font-black px-2.5 py-0.5 rounded-full tracking-wide shadow-xs">N5 模試</span>
             <h1 class="text-sm md:text-base font-extrabold text-white" id="exam-title-header">実戦模擬試験 第1回</h1>
           </div>
           <p class="text-[11px] text-white/80 hidden sm:block">本番形式 全91問（文字語彙・文法読解・聴解）</p>
@@ -234,11 +314,11 @@
         <button id="btn-open-marksheet" class="relative text-xs font-bold px-3 py-1.5 rounded-full border border-white/30 bg-white/20 hover:bg-white/30 text-white flex items-center gap-1.5 transition">
           <i data-lucide="layout-grid" class="w-4 h-4"></i>
           <span class="hidden md:inline">解答用紙</span>
-          <span id="answered-counter-pill" class="bg-white text-[#127285] text-[10px] px-1.5 py-0.2 rounded-full font-mono font-bold">0/91</span>
+          <span id="answered-counter-pill" class="bg-white text-[#283655] text-[10px] px-1.5 py-0.2 rounded-full font-mono font-bold">0/91</span>
         </button>
 
-        <button id="btn-submit-exam" class="text-xs md:text-sm font-extrabold px-4 py-1.5 rounded-full bg-white hover:bg-[#EDF7F9] text-[#127285] shadow-md flex items-center gap-1.5 transition">
-          <i data-lucide="check-circle" class="w-4 h-4 text-[#127285]"></i>
+        <button id="btn-submit-exam" class="text-xs md:text-sm font-extrabold px-4 py-1.5 rounded-full bg-white hover:bg-[#EEF2F8] text-[#283655] shadow-md flex items-center gap-1.5 transition">
+          <i data-lucide="check-circle" class="w-4 h-4 text-[#283655]"></i>
           <span>採点する</span>
         </button>
       </div>
@@ -251,21 +331,21 @@
         <button id="tab-sec1" onclick="switchSection('sec1')" class="nav-tab active flex items-center gap-2 px-4 py-1.5 rounded-xl font-bold transition whitespace-nowrap">
           <span>① 文字・語彙</span>
           <span class="text-[11px] opacity-80">(35問 / 25分)</span>
-          <span id="badge-sec1" class="text-[10px] bg-white text-[#127285] px-1.5 py-0.5 rounded-full font-mono font-bold">0/35</span>
+          <span id="badge-sec1" class="text-[10px] bg-white text-[#283655] px-1.5 py-0.5 rounded-full font-mono font-bold">0/35</span>
         </button>
         <button id="tab-sec2" onclick="switchSection('sec2')" class="nav-tab flex items-center gap-2 px-4 py-1.5 rounded-xl font-bold transition whitespace-nowrap">
           <span>② 文法・読解</span>
           <span class="text-[11px] opacity-80">(32問 / 50分)</span>
-          <span id="badge-sec2" class="text-[10px] bg-[#EDF7F9] text-[#127285] px-1.5 py-0.5 rounded-full font-mono font-bold">0/32</span>
+          <span id="badge-sec2" class="text-[10px] bg-[#EEF2F8] text-[#283655] px-1.5 py-0.5 rounded-full font-mono font-bold">0/32</span>
         </button>
         <button id="tab-sec3" onclick="switchSection('sec3')" class="nav-tab flex items-center gap-2 px-4 py-1.5 rounded-xl font-bold transition whitespace-nowrap">
           <span>③ 聴解</span>
           <span class="text-[11px] opacity-80">(24問 / 30分)</span>
-          <span id="badge-sec3" class="text-[10px] bg-[#EDF7F9] text-[#127285] px-1.5 py-0.5 rounded-full font-mono font-bold">0/24</span>
+          <span id="badge-sec3" class="text-[10px] bg-[#EEF2F8] text-[#283655] px-1.5 py-0.5 rounded-full font-mono font-bold">0/24</span>
         </button>
 
         <div class="ml-auto hidden lg:flex items-center gap-3 text-xs text-[#7E92A2]">
-          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#1995AD]"></span>解答済</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#283655]"></span>解答済</span>
           <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-yellow-400"></span>見直し</span>
           <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-gray-300"></span>未解答</span>
         </div>
@@ -285,14 +365,14 @@
           <span>間違えた問題だけ復習</span>
           <span id="wrong-count-badge" class="bg-[#FAF1F3] text-[#B8596E] border border-[#F2D5DB] text-[10px] px-1.5 py-0.5 rounded-full font-mono font-bold">0</span>
         </button>
-        <button onclick="setReviewFilter('all')" id="filter-btn-all" class="text-xs font-bold px-3.5 py-1.5 rounded-xl bg-[#1995AD] text-white hover:bg-[#127285] shadow-xs transition">
+        <button onclick="setReviewFilter('all')" id="filter-btn-all" class="text-xs font-bold px-3.5 py-1.5 rounded-xl bg-[#283655] text-white hover:bg-[#1E2A44] shadow-xs transition">
           <span>全問解説</span>
         </button>
         <button onclick="setReviewFilter('bookmarked')" id="filter-btn-bookmarked" class="text-xs font-bold px-3.5 py-1.5 rounded-xl bg-white border border-yellow-400 text-yellow-800 hover:bg-yellow-50 flex items-center gap-1 shadow-xs transition">
           <span>🔖 見直し</span>
           <span id="bookmarked-count-badge" class="bg-yellow-100 text-yellow-800 text-[10px] px-1.5 py-0.5 rounded-full font-mono font-bold">0</span>
         </button>
-        <button onclick="openResultModal()" class="text-xs font-bold px-3.5 py-1.5 rounded-xl bg-[#127285] text-white hover:bg-[#0E5B6A] flex items-center gap-1 shadow-xs transition">
+        <button onclick="openResultModal()" class="text-xs font-bold px-3.5 py-1.5 rounded-xl bg-[#283655] text-white hover:bg-[#1E2A44] flex items-center gap-1 shadow-xs transition">
           <i data-lucide="award" class="w-3.5 h-3.5"></i>
           <span>成績表を見る</span>
         </button>
@@ -313,7 +393,7 @@
         <span>前の科目へ</span>
       </button>
 
-      <button id="btn-bottom-submit" onclick="confirmSubmit()" class="px-6 py-2.5 rounded-lg bg-gradient-to-r from-teal-600 to-cyan-700 text-white font-extrabold text-sm md:text-base shadow hover:from-teal-700 hover:to-cyan-800 flex items-center gap-2">
+      <button id="btn-bottom-submit" onclick="confirmSubmit()" class="px-6 py-2.5 rounded-lg bg-gradient-to-r from-[#283655] to-[#1E2A44] text-white font-extrabold text-sm md:text-base shadow hover:from-[#1E2A44] hover:to-[#152036] flex items-center gap-2">
         <i data-lucide="send" class="w-4 h-4"></i>
         <span>試験を提出して採点する</span>
       </button>
@@ -328,9 +408,9 @@
   <!-- MARK SHEET DRAWER / MODAL -->
   <div id="marksheet-modal" class="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm hidden flex items-center justify-center p-3 md:p-6">
     <div class="bg-white rounded-2xl shadow-2xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden animate-scale-in">
-      <div class="px-6 py-4 border-b border-gray-200 flex items-center justify-between bg-teal-50">
+      <div class="px-6 py-4 border-b border-gray-200 flex items-center justify-between bg-[#EEF2F8]">
         <div class="flex items-center gap-2">
-          <i data-lucide="layout-grid" class="w-5 h-5 text-teal-700"></i>
+          <i data-lucide="layout-grid" class="w-5 h-5 text-[#283655]"></i>
           <h2 class="text-base font-extrabold text-gray-900">マークシート解答用紙（全91問）</h2>
         </div>
         <button onclick="closeMarksheetModal()" class="text-gray-400 hover:text-gray-700 p-1 rounded-lg">
@@ -342,7 +422,7 @@
         <!-- Section 1 Grid -->
         <div>
           <div class="flex items-center justify-between mb-2">
-            <h3 class="text-xs font-extrabold text-teal-800">① 言語知識（文字・語彙） (問1〜問35)</h3>
+            <h3 class="text-xs font-extrabold text-[#283655]">① 言語知識（文字・語彙） (問1〜問35)</h3>
             <span id="ms-count-sec1" class="text-[11px] font-mono font-bold text-gray-500">0/35 解答</span>
           </div>
           <div id="ms-grid-sec1" class="grid grid-cols-7 sm:grid-cols-10 gap-2"></div>
@@ -351,7 +431,7 @@
         <!-- Section 2 Grid -->
         <div>
           <div class="flex items-center justify-between mb-2">
-            <h3 class="text-xs font-extrabold text-teal-800">② 言語知識（文法）・読解 (問36〜問67)</h3>
+            <h3 class="text-xs font-extrabold text-[#283655]">② 言語知識（文法）・読解 (問36〜問67)</h3>
             <span id="ms-count-sec2" class="text-[11px] font-mono font-bold text-gray-500">0/32 解答</span>
           </div>
           <div id="ms-grid-sec2" class="grid grid-cols-7 sm:grid-cols-10 gap-2"></div>
@@ -360,7 +440,7 @@
         <!-- Section 3 Grid -->
         <div>
           <div class="flex items-center justify-between mb-2">
-            <h3 class="text-xs font-extrabold text-teal-800">③ 聴解 (問68〜問91)</h3>
+            <h3 class="text-xs font-extrabold text-[#283655]">③ 聴解 (問68〜問91)</h3>
             <span id="ms-count-sec3" class="text-[11px] font-mono font-bold text-gray-500">0/24 解答</span>
           </div>
           <div id="ms-grid-sec3" class="grid grid-cols-7 sm:grid-cols-10 gap-2"></div>
@@ -414,42 +494,42 @@
           <div class="bg-[#FAF1F3] border border-[#F2D5DB] p-3 rounded-2xl">
             <div class="text-[11px] font-bold text-[#B8596E]">総合得点</div>
             <div class="text-2xl font-black text-[#1F2D3D] mt-1">
-              <span id="score-total" class="text-[#1995AD]">0</span><span class="text-xs text-[#7E92A2]">/180点</span>
+              <span id="score-total" class="text-[#283655]">0</span><span class="text-xs text-[#7E92A2]">/180点</span>
             </div>
             <div class="text-[10px] text-[#4D648D] mt-0.5 font-bold">合格点: 80点以上</div>
           </div>
 
-          <div class="bg-[#EDF7F9] border border-[#1995AD]/20 p-3 rounded-2xl">
-            <div class="text-[11px] font-bold text-[#127285]">言語知識・読解</div>
+          <div class="bg-[#EEF2F8] border border-[#1995AD]/20 p-3 rounded-2xl">
+            <div class="text-[11px] font-bold text-[#283655]">言語知識・読解</div>
             <div class="text-2xl font-black text-[#1F2D3D] mt-1">
-              <span id="score-lang-reading" class="text-[#127285]">0</span><span class="text-xs text-[#7E92A2]">/120点</span>
+              <span id="score-lang-reading" class="text-[#283655]">0</span><span class="text-xs text-[#7E92A2]">/120点</span>
             </div>
             <div id="bench-lang-reading" class="text-[10px] text-[#4D648D] mt-0.5 font-bold">基準点: 38点</div>
           </div>
 
-          <div class="bg-[#EDF7F9] border border-[#1995AD]/20 p-3 rounded-2xl">
-            <div class="text-[11px] font-bold text-[#127285]">聴解</div>
+          <div class="bg-[#EEF2F8] border border-[#1995AD]/20 p-3 rounded-2xl">
+            <div class="text-[11px] font-bold text-[#283655]">聴解</div>
             <div class="text-2xl font-black text-[#1F2D3D] mt-1">
-              <span id="score-listening" class="text-[#127285]">0</span><span class="text-xs text-[#7E92A2]">/60点</span>
+              <span id="score-listening" class="text-[#283655]">0</span><span class="text-xs text-[#7E92A2]">/60点</span>
             </div>
             <div id="bench-listening" class="text-[10px] text-[#4D648D] mt-0.5 font-bold">基準点: 19点</div>
           </div>
         </div>
 
         <!-- Reference Ratings (A/B/C) -->
-        <div class="bg-[#EDF7F9]/80 border border-[#1995AD]/20 rounded-2xl p-4">
-          <div class="text-xs font-extrabold text-[#127285] mb-2.5 flex items-center gap-1.5">
-            <i data-lucide="info" class="w-4 h-4 text-[#1995AD]"></i>
+        <div class="bg-[#EEF2F8]/80 border border-[#1995AD]/20 rounded-2xl p-4">
+          <div class="text-xs font-extrabold text-[#283655] mb-2.5 flex items-center gap-1.5">
+            <i data-lucide="info" class="w-4 h-4 text-[#283655]"></i>
             <span>参考情報（正答率判定）</span>
           </div>
           <div class="grid grid-cols-2 gap-3 text-xs">
             <div class="bg-white p-3 rounded-xl border border-[#1995AD]/20 flex items-center justify-between shadow-xs">
               <span class="font-bold text-[#1F2D3D]">文字・語彙</span>
-              <span id="grade-vocab" class="font-black text-xs px-2.5 py-0.5 rounded-full bg-[#EDF7F9] text-[#127285] border border-[#1995AD]/25">A (よくできた)</span>
+              <span id="grade-vocab" class="font-black text-xs px-2.5 py-0.5 rounded-full bg-[#EEF2F8] text-[#283655] border border-[#1995AD]/25">A (よくできた)</span>
             </div>
             <div class="bg-white p-3 rounded-xl border border-[#1995AD]/20 flex items-center justify-between shadow-xs">
               <span class="font-bold text-[#1F2D3D]">文法</span>
-              <span id="grade-grammar" class="font-black text-xs px-2.5 py-0.5 rounded-full bg-[#EDF7F9] text-[#127285] border border-[#1995AD]/25">A (よくできた)</span>
+              <span id="grade-grammar" class="font-black text-xs px-2.5 py-0.5 rounded-full bg-[#EEF2F8] text-[#283655] border border-[#1995AD]/25">A (よくできた)</span>
             </div>
           </div>
         </div>
@@ -457,12 +537,12 @@
         <!-- Category Breakdown Table -->
         <div>
           <h4 class="text-xs font-extrabold text-[#1F2D3D] mb-2 flex items-center gap-1.5">
-            <span class="w-2.5 h-2.5 rounded-full bg-[#1995AD]"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-[#283655]"></span>
             <span>大問別 成績詳細</span>
           </h4>
           <div class="border border-[#E2ECF2] rounded-2xl overflow-hidden text-xs shadow-xs">
             <table class="w-full text-left">
-              <thead class="bg-[#EDF7F9] text-[#127285] font-bold border-b border-[#E2ECF2]">
+              <thead class="bg-[#EEF2F8] text-[#283655] font-bold border-b border-[#E2ECF2]">
                 <tr>
                   <th class="p-2.5">大問</th>
                   <th class="p-2.5 text-center">問題数</th>
@@ -484,7 +564,7 @@
         <button onclick="closeResultModal(); setReviewFilter('wrong');" class="text-xs md:text-sm font-extrabold px-4 py-2.5 rounded-xl flex items-center gap-1.5 shadow-xs hover:brightness-95 transition-all" style="background: #FADADD; color: #7A283B; border: 1px solid #F2B8C0;">
           <span>間違えた問題だけ復習する</span>
         </button>
-        <button onclick="closeResultModal(); setReviewFilter('all');" class="text-xs md:text-sm font-bold px-4 py-2.5 rounded-xl bg-[#1995AD] hover:bg-[#127285] text-white flex items-center gap-1.5 shadow-sm transition">
+        <button onclick="closeResultModal(); setReviewFilter('all');" class="text-xs md:text-sm font-bold px-4 py-2.5 rounded-xl bg-[#283655] hover:bg-[#1E2A44] text-white flex items-center gap-1.5 shadow-sm transition">
           <span>全問解説</span>
         </button>
       </div>
@@ -543,7 +623,7 @@
         // Reset Submit Buttons
         const btnSubmit = document.getElementById('btn-submit-exam');
         if (btnSubmit) {
-          btnSubmit.innerHTML = '<i data-lucide="check-circle" class="w-4 h-4 text-[#127285]"></i><span>採点する</span>';
+          btnSubmit.innerHTML = '<i data-lucide="check-circle" class="w-4 h-4 text-[#283655]"></i><span>採点する</span>';
           btnSubmit.onclick = confirmSubmit;
         }
         const btnBottomSubmit = document.getElementById('btn-bottom-submit');
@@ -693,12 +773,12 @@
         if (id === secId) {
           tab.classList.add('active');
           if (badge) {
-            badge.className = 'text-[10px] bg-white text-[#127285] px-1.5 py-0.5 rounded-full font-mono font-bold';
+            badge.className = 'text-[10px] bg-white text-[#283655] px-1.5 py-0.5 rounded-full font-mono font-bold';
           }
         } else {
           tab.classList.remove('active');
           if (badge) {
-            badge.className = 'text-[10px] bg-[#EDF7F9] text-[#127285] px-1.5 py-0.5 rounded-full font-mono font-bold';
+            badge.className = 'text-[10px] bg-[#EEF2F8] text-[#283655] px-1.5 py-0.5 rounded-full font-mono font-bold';
           }
         }
       });
@@ -807,12 +887,12 @@
         subHeader.innerHTML = `
           <div class="flex items-center justify-between">
             <h3 class="font-extrabold text-sm md:text-base text-[#1F2D3D] flex items-center gap-2">
-              <span class="w-2.5 h-2.5 rounded-full bg-[#1995AD]"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#283655]"></span>
               <span>${sub.name}</span>
             </h3>
-            <span class="text-xs text-[#127285] bg-[#EDF7F9] border border-[#1995AD]/20 font-mono font-bold px-2.5 py-0.5 rounded-full">${sub.count}問</span>
+            <span class="text-xs text-[#283655] bg-[#EEF2F8] border border-[#1995AD]/20 font-mono font-bold px-2.5 py-0.5 rounded-full">${sub.count}問</span>
           </div>
-          <p class="text-xs text-[#4D648D] leading-relaxed bg-[#FAF1F3] border border-[#F2D5DB] text-[#B8596E] font-medium p-3 rounded-xl">${sub.desc}</p>
+          <p class="text-xs text-[#4D648D] leading-relaxed bg-[#F8FAFC] border border-[#D9DFEA] text-[#4D648D] font-medium p-3 rounded-xl">${sub.desc}</p>
         `;
         container.appendChild(subHeader);
 
@@ -897,7 +977,7 @@
       const topRow = `
         <div class="flex items-center justify-between border-b border-[#E2ECF2]/60 pb-2">
           <div class="flex items-center gap-2">
-            <span class="font-mono font-black text-xs px-2.5 py-0.5 rounded-full bg-[#EDF7F9] text-[#127285] border border-[#1995AD]/20">
+            <span class="font-mono font-black text-xs px-2.5 py-0.5 rounded-full bg-[#EEF2F8] text-[#283655] border border-[#1995AD]/20">
               問 ${q.qNum}
             </span>
             <span class="text-[11px] font-bold text-[#4D648D]">${q.category}</span>
@@ -927,8 +1007,8 @@
         }
         passageHtml = `
           <div class="reading-box mb-3 border border-[#E2ECF2] bg-[#FAFCFD] rounded-2xl p-4 md:p-5">
-            <div class="flex items-center gap-1.5 text-xs font-bold text-[#127285] mb-2.5 border-b border-[#EDF7F9] pb-1.5">
-              <i data-lucide="book-open" class="w-4 h-4 text-[#1995AD]"></i>
+            <div class="flex items-center gap-1.5 text-xs font-bold text-[#283655] mb-2.5 border-b border-[#EDF7F9] pb-1.5">
+              <i data-lucide="book-open" class="w-4 h-4 text-[#283655]"></i>
               <span>本文</span>
             </div>
             <div class="text-[#1F2D3D] leading-relaxed text-sm md:text-base">${textWithMark}</div>
@@ -952,17 +1032,17 @@
       let audioHtml = '';
       if (q.audioUrl) {
         audioHtml = `
-          <div class="audio-player-bar mb-3 bg-[#EDF7F9] border border-[#1995AD]/25 rounded-2xl p-3">
+          <div class="audio-player-bar mb-3 bg-[#EEF2F8] border border-[#1995AD]/25 rounded-2xl p-3">
             <div class="flex items-center justify-between gap-3">
-              <button onclick="playAudio('${q.audioUrl}', ${q.id})" id="audio-btn-${q.id}" class="flex items-center gap-1.5 bg-[#1995AD] hover:bg-[#127285] text-white font-bold text-xs px-3.5 py-1.5 rounded-full shadow-xs transition">
+              <button onclick="playAudio('${q.audioUrl}', ${q.id})" id="audio-btn-${q.id}" class="flex items-center gap-1.5 bg-[#283655] hover:bg-[#1E2A44] text-white font-bold text-xs px-3.5 py-1.5 rounded-full shadow-xs transition">
                 <i data-lucide="play" class="w-3.5 h-3.5" id="audio-icon-${q.id}"></i>
                 <span id="audio-btn-text-${q.id}">音声を聞く</span>
               </button>
-              <div class="text-[11px] text-[#127285] font-mono font-bold" id="audio-time-${q.id}">00:00 / --:--</div>
+              <div class="text-[11px] text-[#283655] font-mono font-bold" id="audio-time-${q.id}">00:00 / --:--</div>
               <div class="flex items-center gap-1 text-[11px]">
-                <button onclick="setSpeed(${q.id}, 0.8)" class="px-2 py-0.5 rounded-full bg-white text-[#4D648D] hover:bg-[#EDF7F9] border border-[#E2ECF2]">0.8x</button>
-                <button onclick="setSpeed(${q.id}, 1.0)" class="px-2 py-0.5 rounded-full bg-[#1995AD] text-white font-bold border border-[#127285]">1.0x</button>
-                <button onclick="setSpeed(${q.id}, 1.2)" class="px-2 py-0.5 rounded-full bg-white text-[#4D648D] hover:bg-[#EDF7F9] border border-[#E2ECF2]">1.2x</button>
+                <button onclick="setSpeed(${q.id}, 0.8)" class="px-2 py-0.5 rounded-full bg-white text-[#4D648D] hover:bg-[#EEF2F8] border border-[#E2ECF2]">0.8x</button>
+                <button onclick="setSpeed(${q.id}, 1.0)" class="px-2 py-0.5 rounded-full bg-[#283655] text-white font-bold border border-[#127285]">1.0x</button>
+                <button onclick="setSpeed(${q.id}, 1.2)" class="px-2 py-0.5 rounded-full bg-white text-[#4D648D] hover:bg-[#EEF2F8] border border-[#E2ECF2]">1.2x</button>
               </div>
             </div>
           </div>
@@ -1002,7 +1082,7 @@
 
         optionsHtml += `
           <button onclick="selectOption(${q.id}, ${idx})" class="${optClass}" ${isSubmitted ? 'disabled' : ''}>
-            <span class="w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs shrink-0 ${isSelected ? 'bg-[#1995AD] text-white' : 'bg-[#EDF7F9] text-[#127285]'}">
+            <span class="w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs shrink-0 ${isSelected ? 'bg-[#283655] text-white' : 'bg-[#EEF2F8] text-[#283655]'}">
               ${idx + 1}
             </span>
             <span class="flex-1">${optLabel}</span>
@@ -1018,7 +1098,7 @@
         if (q.scriptRuby || q.script) {
           scriptDetails = `
             <div class="mt-2.5 p-3 rounded-xl bg-white border border-[#1995AD]/25 text-xs leading-relaxed text-[#1F2D3D]">
-              <div class="font-extrabold text-[#127285] mb-1 flex items-center gap-1">
+              <div class="font-extrabold text-[#283655] mb-1 flex items-center gap-1">
                 <i data-lucide="headphones" class="w-3.5 h-3.5"></i>
                 <span>会話スクリプト</span>
               </div>
