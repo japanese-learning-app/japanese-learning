@@ -5806,6 +5806,44 @@ window.addEventListener('load', () => {
         ok("G117: textbooks.html(+public/) Overviewドロワー上部濃紺バー内のフラッシュカード番号・ラベルを高コントラスト白文字ピル化＆Closeボタン右端見切れ防止 OK (FIX-133)")
 
     # -----------------------------------------------------------------
+    # [G118] フラッシュカード案A-1（上辺進捗ライン＋カテゴリ横の控えめ薄グレー番号）＆ Tap to flip 削除＋Tap to show answer 左横の円矢印 (FIX-134)
+    # -----------------------------------------------------------------
+    g118_issues = []
+    _idx118 = read_text('index.html')
+    _pub_idx118 = read_text('public/index.html')
+    _js118 = read_text('js/app.js')
+    _pub_js118 = read_text('public/js/app.js')
+    if _idx118 != _pub_idx118:
+        g118_issues.append("index.html と public/index.html が不一致")
+    if _js118 != _pub_js118:
+        g118_issues.append("js/app.js と public/js/app.js が不一致")
+    for _tok118 in (
+        'id="cardFrontProgressBar"',
+        'id="frontCardCounter"',
+        'id="backCardCounter"',
+        'text-[#8B97AD]',
+        'id="frontSubtextRow"',
+        'background: #E5ECF5;',
+    ):
+        if _tok118 not in _idx118:
+            g118_issues.append(f"index.html に案A-1/ヒント整理要素 '{_tok118}' が欠落")
+    if 'id="frontFlipPrompt"' in _idx118 or '>Tap to flip<' in _idx118:
+        g118_issues.append("index.html に重複する 'Tap to flip' (#frontFlipPrompt) が残存しています")
+    if not re.search(r'id="frontSubtextRow"[^>]*>\s*<i\s+data-lucide="rotate-cw"[^>]*></i>\s*<span\s+id="frontSubtext">', _idx118):
+        g118_issues.append("index.html の Tap to show answer (#frontSubtext) 左横に円矢印(rotate-cw)が配置されていません")
+    for _jtok118 in (
+        "getElementById('frontCardCounter')",
+        "getElementById('backCardCounter')",
+        "getElementById('cardFrontProgressBar')",
+    ):
+        if _jtok118 not in _js118:
+            g118_issues.append(f"js/app.js にカード番号/上辺進捗ライン更新処理 '{_jtok118}' が欠落")
+    if g118_issues:
+        fail("G118: フラッシュカード案A-1（上辺進捗ライン＋控えめ番号）＆ Tap to flip 削除＋円矢印移設 (FIX-134)", "; ".join(g118_issues[:5]))
+    else:
+        ok("G118: フラッシュカード案A-1（上辺5pxプログレスライン＋カテゴリ横の枠なし薄グレー『n / total』）＆ 重複Tap to flip削除＋Tap to show answer左横の円矢印(rotate-cw)配置＋public完全同期 OK (FIX-134)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

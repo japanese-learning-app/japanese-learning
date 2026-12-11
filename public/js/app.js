@@ -6838,7 +6838,7 @@
   // --- Data Loading & Persistence ---
   function initData() {
     // Master data version check to ensure newly added cards & furigana updates are immediately visible
-    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261210_2348';
+    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261212_0133';
     const savedVersion = localStorage.getItem('haku_vocab_version');
 
     // 🛡️ Active Auto-Heal: Purge/clean any cards in localStorage where meaning was polluted with "vs" distinction
@@ -11379,6 +11379,12 @@
       if (progressTextEl0) progressTextEl0.textContent = '0 / 0';
       const mobilePager0 = document.getElementById('mobileCardPagerText');
       if (mobilePager0) mobilePager0.textContent = '0 / 0';
+      const frontCounter0 = document.getElementById('frontCardCounter');
+      if (frontCounter0) frontCounter0.textContent = '';
+      const backCounter0 = document.getElementById('backCardCounter');
+      if (backCounter0) backCounter0.textContent = '';
+      const frontTopBar0 = document.getElementById('cardFrontProgressBar');
+      if (frontTopBar0) frontTopBar0.style.width = '0%';
       document.getElementById('frontWord').textContent = 'カードがありません';
       document.getElementById('frontReading').textContent = '';
       document.getElementById('frontCategoryBadge').textContent = '空';
@@ -11390,14 +11396,24 @@
     if (currentIndex < 0) currentIndex = 0;
 
     const card = activeDeck[currentIndex];
+    const cardCounterLabel = `${currentIndex + 1} / ${activeDeck.length}`;
     const progressTextEl = document.getElementById('cardProgressText');
-    if (progressTextEl) progressTextEl.textContent = `${currentIndex + 1} / ${activeDeck.length}`;
+    if (progressTextEl) progressTextEl.textContent = cardCounterLabel;
     const mobilePagerEl = document.getElementById('mobileCardPagerText');
-    if (mobilePagerEl) mobilePagerEl.textContent = `${currentIndex + 1} / ${activeDeck.length}`;
+    if (mobilePagerEl) mobilePagerEl.textContent = cardCounterLabel;
+    const frontCounterEl = document.getElementById('frontCardCounter');
+    if (frontCounterEl) frontCounterEl.textContent = cardCounterLabel;
+    const backCounterEl = document.getElementById('backCardCounter');
+    if (backCounterEl) backCounterEl.textContent = cardCounterLabel;
     const cardProgressBar = document.getElementById('cardProgressBar');
     if (cardProgressBar && activeDeck.length > 0) {
       const pct = Math.round(((currentIndex + 1) / activeDeck.length) * 100);
       cardProgressBar.style.width = `${pct}%`;
+    }
+    const frontTopBar = document.getElementById('cardFrontProgressBar');
+    if (frontTopBar && activeDeck.length > 0) {
+      const exactPct = (((currentIndex + 1) / activeDeck.length) * 100).toFixed(2);
+      frontTopBar.style.width = `${exactPct}%`;
     }
     saveCurrentDeckProgress();
 

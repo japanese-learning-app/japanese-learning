@@ -1,7 +1,7 @@
 {
-  "version": "2026-12-10",
-  "min_protected_fixes": 133,
-  "min_regression_checks": 146,
+  "version": "2026-12-12",
+  "min_protected_fixes": 134,
+  "min_regression_checks": 147,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -802,6 +802,12 @@
       "category": "テキスト一覧 Overview ドロワー上部バーのネイビー背景×黒/青文字視認性修正＆Closeボタン見切れ防止",
       "requirement": "textbooks.html(+public/textbooks.html)のOverviewドロワー上部濃紺バー(.drawer-head)内で、連動フラッシュカード番号(.fc-jump-link.fc-num-pill)と日本語ラベル(.fc-label-text)が暗青/黒文字で沈んでいたコントラスト不良を修正し、半透明白枠ピル(.drawer-head .fc-num-row)＋鮮明な白文字(#FFFFFF)＋白背景濃紺矢印ボタン(.drawer-head .fc-go-btn)へ改善すること。また .drawer-head > div に min-width:0、.drawer-close に white-space:nowrap / flex-shrink:0 を指定してCloseボタンの右端見切れを完全防止すること",
       "automated_check": "verify_all_regressions.py:G117"
+    },
+    {
+      "id": "FIX-134",
+      "category": "フラッシュカード案A-1（上辺プログレスライン＋控えめ薄グレー番号）導入＆Tap to flip削除＋Tap to show answer左横の円矢印移設",
+      "requirement": "index.html / js/app.js(+public/)において、①カード表面上端5pxライン(.fc-card-front-plan-a)を薄ブルー背景(#E5ECF5)＋進捗率連動の濃紺バー(#cardFrontProgressBar)へ刷新し、カテゴリバッジ横に枠なし薄グレー(#8B97AD)で控えめな『現在番号 / 総数』(#frontCardCounter / #backCardCounter)を表示すること。②表面下部の重複する『Tap to flip』(#frontFlipPrompt)を削除し、中央の『Tap to show answer』(#frontSubtext)左横に円矢印アイコン(data-lucide=\"rotate-cw\")を配置すること",
+      "automated_check": "verify_all_regressions.py:G118"
     }
   ]
 }
