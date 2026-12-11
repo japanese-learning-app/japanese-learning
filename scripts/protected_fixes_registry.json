@@ -1,7 +1,7 @@
 {
   "version": "2026-12-12",
-  "min_protected_fixes": 134,
-  "min_regression_checks": 147,
+  "min_protected_fixes": 135,
+  "min_regression_checks": 148,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -808,6 +808,12 @@
       "category": "フラッシュカード案A-1（上辺プログレスライン＋控えめ薄グレー番号）導入＆Tap to flip削除＋Tap to show answer左横の円矢印移設",
       "requirement": "index.html / js/app.js(+public/)において、①カード表面上端5pxライン(.fc-card-front-plan-a)を薄ブルー背景(#E5ECF5)＋進捗率連動の濃紺バー(#cardFrontProgressBar)へ刷新し、カテゴリバッジ横に枠なし薄グレー(#8B97AD)で控えめな『現在番号 / 総数』(#frontCardCounter / #backCardCounter)を表示すること。②表面下部の重複する『Tap to flip』(#frontFlipPrompt)を削除し、中央の『Tap to show answer』(#frontSubtext)左横に円矢印アイコン(data-lucide=\"rotate-cw\")を配置すること",
       "automated_check": "verify_all_regressions.py:G118"
+    },
+    {
+      "id": "FIX-135",
+      "category": "ホーム画面テキストビューア Next Lesson 遷移時の上部タイトル自動連動 ＆ 全78課 .pager-btn inline-flex 化 ＆ Stage1-Lesson6 404修正",
+      "requirement": "①app.html(+public/app.html・モバイルミラー)において、アプリ内テキストビューア(iframe)内で Next Lesson / Previous Lesson ボタンをクリックして別レッスンへ遷移した際に、syncLessonViewerHeaderFromIframe() により最上部のステージバッジ(#lesson-viewer-stage-badge)・レッスンタイトル(#lesson-viewer-title)・別タブリンク(#lesson-viewer-external)・板書コンテキスト・先頭スクロールを自動同期すること。②Pre-Stage〜Stage 14 全78課の .pager-btn を display: inline-flex; cursor: pointer; white-space: nowrap; へ改善すること。③Stage 1 Lesson 1〜6 の setPersona() フォールバックを 'index.html' から '../textbooks.html' へ修正し、Stage1-Lesson6 完了ボタンの 404 を根治すること",
+      "automated_check": "verify_all_regressions.py:G119"
     }
   ]
 }

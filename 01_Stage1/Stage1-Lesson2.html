@@ -538,7 +538,7 @@
   .cta-btn:hover { opacity: 0.9; }
 
   .pager { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 26px; flex-wrap: wrap; }
-  .pager-btn { background: #FFFFFF; border: 1.5px solid var(--teal-orient); color: var(--teal-orient); border-radius: 999px; padding: 10px 20px; font-size: 0.85rem; font-weight: 800; text-decoration: none; }
+  .pager-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: #FFFFFF; border: 1.5px solid var(--teal-orient); color: var(--teal-orient); border-radius: 999px; padding: 10px 20px; font-size: 0.85rem; font-weight: 800; text-decoration: none; cursor: pointer; white-space: nowrap; }
   .pager-btn.primary { background: var(--hero-dark); border-color: var(--hero-dark); color: #FFFFFF; }
 
   .modal-bg { position: fixed; inset: 0; background: rgba(0,48,56,0.38); z-index: 90; display: none; align-items: center; justify-content: center; padding: 20px; }
@@ -2540,7 +2540,7 @@ function setPersona(p) {
   const backEl = document.getElementById('ui-back'); if (backEl) backEl.href = withParams('../textbooks.html');
   const idxEl = document.getElementById('ui-idx-btn'); if (idxEl) idxEl.href = withParams('../textbooks.html');
   const prevA = document.querySelector('#pager-prev a'); if (prevA && LESSON_DATA.prev) prevA.href = withParams(LESSON_DATA.prev);
-  const nextA = document.querySelector('#pager-next a'); if (nextA) nextA.href = withParams(LESSON_DATA.next || 'index.html');
+  const nextA = document.querySelector('#pager-next a'); if (nextA) nextA.href = withParams(LESSON_DATA.next || '../textbooks.html');
 
   const list = LESSON_DATA.personas[curPersona] || [];
   const speaks = LESSON_DATA.personas_speak[curPersona] || [];

@@ -5844,6 +5844,41 @@ window.addEventListener('load', () => {
         ok("G118: フラッシュカード案A-1（上辺5pxプログレスライン＋カテゴリ横の枠なし薄グレー『n / total』）＆ 重複Tap to flip削除＋Tap to show answer左横の円矢印(rotate-cw)配置＋public完全同期 OK (FIX-134)")
 
     # -----------------------------------------------------------------
+    # [G119] ホーム画面テキストビューア Next Lesson 連動ヘッダー自動更新 ＆ 全78課 .pager-btn inline-flex化 ＆ Stage1-Lesson6 404修正 (FIX-135)
+    # -----------------------------------------------------------------
+    g119_issues = []
+    _app119 = read_text('app.html')
+    _pub_app119 = read_text('public/app.html')
+    if _app119 != _pub_app119:
+        g119_issues.append("app.html と public/app.html が不一致")
+    for _tok119 in (
+        'function syncLessonViewerHeaderFromIframe()',
+        'syncLessonViewerHeaderFromIframe();',
+        'syncLvPerStudentContext(relPath);',
+    ):
+        if _tok119 not in _app119:
+            g119_issues.append(f"app.html にビューア上部タイトル自動連動 '{_tok119}' が欠落")
+    _stage_files119 = sorted(glob.glob(os.path.join(REPO_ROOT, '[0-9][0-9]_*', '*.html')))
+    _inline_flex_ok119 = 0
+    for _sf119 in _stage_files119:
+        _stxt119 = open(_sf119, 'r', encoding='utf-8', errors='ignore').read()
+        if 'pager-next' not in _stxt119:
+            continue
+        _rel119 = os.path.relpath(_sf119, REPO_ROOT)
+        if '.pager-btn { display: inline-flex;' not in _stxt119:
+            g119_issues.append(f"{_rel119} の .pager-btn が display: inline-flex になっていません")
+        else:
+            _inline_flex_ok119 += 1
+        if "LESSON_DATA.next || 'index.html'" in _stxt119:
+            g119_issues.append(f"{_rel119} に 404 原因の 'index.html' フォールバックが残存しています")
+    if _inline_flex_ok119 < 78:
+        g119_issues.append(f".pager-btn inline-flex 検証課数が不足 ({_inline_flex_ok119} < 78)")
+    if g119_issues:
+        fail("G119: テキストビューア Next Lesson ヘッダー連動＆全78課 .pager-btn inline-flex＆Stage1 L6 404修正 (FIX-135)", "; ".join(g119_issues[:5]))
+    else:
+        ok(f"G119: app.html(+public/) テキストビューアの Next/Prev 遷移時上部バッジ・タイトル・別タブリンク自動連動 ＆ 全{_inline_flex_ok119}課 .pager-btn inline-flex 化 ＆ Stage1-Lesson6 の 404 リンク根治 OK (FIX-135)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

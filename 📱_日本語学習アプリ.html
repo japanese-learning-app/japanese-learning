@@ -8776,23 +8776,23 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
-<script src="database/class_vocab_data.js?v=20261212_0133"></script>
-<script src="database/jlpt_vocab_all.js?v=20261212_0133" async fetchpriority="low"></script>
-<script src="database/modern_slang_data.js?v=20261212_0133"></script>
-<script src="database/dictionary_data.js?v=20261212_0133" async fetchpriority="low"></script>
-<script src="js/smart_dictionary.js?v=20261212_0133"></script>
-<script src="js/data.js?v=20261212_0133"></script>
-<script src="auth.js?v=20261212_0133"></script>
-<script src="user_progress.js?v=20261212_0133"></script>
-<script src="js/lesson_hub.js?v=20261212_0133"></script>
+<script src="database/class_vocab_data.js?v=20261212_0203"></script>
+<script src="database/jlpt_vocab_all.js?v=20261212_0203" async fetchpriority="low"></script>
+<script src="database/modern_slang_data.js?v=20261212_0203"></script>
+<script src="database/dictionary_data.js?v=20261212_0203" async fetchpriority="low"></script>
+<script src="js/smart_dictionary.js?v=20261212_0203"></script>
+<script src="js/data.js?v=20261212_0203"></script>
+<script src="auth.js?v=20261212_0203"></script>
+<script src="user_progress.js?v=20261212_0203"></script>
+<script src="js/lesson_hub.js?v=20261212_0203"></script>
 
-<script src="database/kanji_practice_sheets_data.js?v=20261212_0133"></script>
-<script src="database/kanji_writing_quiz_data.js?v=20261212_0133"></script>
-<script src="database/kanji_daily_quiz_dataset.js?v=20261212_0133" defer onload="if(window._onKanjiDailyDataReady) window._onKanjiDailyDataReady();"></script>
-<script src="database/jlpt_kanji_data.js?v=20261212_0133"></script>
-<script src="js/kanji_engine.js?v=20261212_0133"></script>
+<script src="database/kanji_practice_sheets_data.js?v=20261212_0203"></script>
+<script src="database/kanji_writing_quiz_data.js?v=20261212_0203"></script>
+<script src="database/kanji_daily_quiz_dataset.js?v=20261212_0203" defer onload="if(window._onKanjiDailyDataReady) window._onKanjiDailyDataReady();"></script>
+<script src="database/jlpt_kanji_data.js?v=20261212_0203"></script>
+<script src="js/kanji_engine.js?v=20261212_0203"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" async fetchpriority="low"></script>
-<script src="js/kana_print_sheet_engine.js?v=20261212_0133"></script>
+<script src="js/kana_print_sheet_engine.js?v=20261212_0203"></script>
 
 <script>
 
@@ -11427,6 +11427,77 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     window.open(url, 'haku_teacher_script_popup', 'width=760,height=840,noopener,noreferrer');
   }
 
+  function syncLessonViewerHeaderFromIframe() {
+    const iframe = document.getElementById('lesson-viewer-iframe');
+    if (!iframe) return;
+    try {
+      const win = iframe.contentWindow;
+      const doc = iframe.contentDocument;
+      if (!win || !win.location) return;
+      const rawPath = decodeURIComponent(String(win.location.pathname || ''));
+      if (!rawPath || rawPath === 'blank' || String(win.location.href || '').startsWith('about:')) return;
+
+      const mRel = rawPath.match(/((?:00_Pre-Stage|\d{2}_Stage\d+|13_総合復習)\/[^/?#]+\.html|textbooks\.html)$/i);
+      const relPath = mRel ? mRel[1] : rawPath.replace(/^\/+/, '');
+      const searchStr = String(win.location.search || '');
+      const badgeEl = document.getElementById('lesson-viewer-stage-badge');
+      const titleEl = document.getElementById('lesson-viewer-title');
+      const extEl = document.getElementById('lesson-viewer-external');
+
+      let badgeText = 'TEXTBOOK';
+      const mLesson = relPath.match(/Stage(\d+)-Lesson(\d+)/i);
+      const mRev = relPath.match(/Stage(\d+)-総復習/i);
+      const mPreNum = relPath.match(/PreStage-Lesson(\d+)/i);
+      if (mLesson) {
+        badgeText = `STAGE ${mLesson[1]} - LESSON ${mLesson[2]}`;
+        currentLessonViewerStageNum = parseInt(mLesson[1], 10) || 1;
+        currentLessonViewerLessonNum = parseInt(mLesson[2], 10) || 1;
+      } else if (mRev) {
+        badgeText = `STAGE ${mRev[1]} - 総復習`;
+        currentLessonViewerStageNum = parseInt(mRev[1], 10) || 1;
+        currentLessonViewerLessonNum = 1;
+      } else if (mPreNum) {
+        badgeText = `PRE-STAGE - LESSON ${mPreNum[1]}`;
+        currentLessonViewerStageNum = 0;
+        currentLessonViewerLessonNum = parseInt(mPreNum[1], 10) || 1;
+      } else if (/PreStage_BasicRules/i.test(relPath)) {
+        badgeText = 'PRE-STAGE - LESSON 1';
+        currentLessonViewerStageNum = 0;
+        currentLessonViewerLessonNum = 1;
+      } else if (/textbooks\.html$/i.test(relPath)) {
+        badgeText = 'TEXTBOOKS';
+      }
+      if (badgeEl) badgeEl.textContent = badgeText;
+
+      let resolvedTitle = '';
+      if (typeof STAGES_CATALOG !== 'undefined' && Array.isArray(STAGES_CATALOG)) {
+        for (const stg of STAGES_CATALOG) {
+          const hit = (stg.lessons || []).find(l => l && l.file && relPath.endsWith(l.file));
+          if (hit && hit.name) {
+            resolvedTitle = String(hit.name).replace(/^(?:Lesson\s*\d+|Stage\s*\d+\s*総復習)\s*[:：]\s*/i, '').trim();
+            break;
+          }
+        }
+      }
+      if (!resolvedTitle && doc) {
+        const h1 = doc.querySelector('.hero-h1');
+        if (h1) {
+          const clone = h1.cloneNode(true);
+          clone.querySelectorAll('rt, rp').forEach(n => n.remove());
+          resolvedTitle = String(clone.textContent || '').trim();
+        } else if (doc.title) {
+          resolvedTitle = String(doc.title).trim();
+        }
+      }
+      if (resolvedTitle && titleEl) titleEl.textContent = resolvedTitle;
+      if (extEl && relPath) extEl.href = relPath + searchStr;
+      if (typeof syncLvPerStudentContext === 'function' && relPath) {
+        syncLvPerStudentContext(relPath);
+      }
+      try { win.scrollTo(0, 0); } catch (_) {}
+    } catch (e) {}
+  }
+
   function openLessonViewer(fileUrl, title) {
     const modal = document.getElementById('modal-lesson-viewer');
     const iframe = document.getElementById('lesson-viewer-iframe');
@@ -11437,6 +11508,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     let badgeText = 'TEXTBOOK';
     const mLesson = String(fileUrl || '').match(/Stage(\d+)-Lesson(\d+)/i);
     const mRev = String(fileUrl || '').match(/Stage(\d+)-総復習/i);
+    const mPreNum = String(fileUrl || '').match(/PreStage-Lesson(\d+)/i);
     if (mLesson) {
       badgeText = `STAGE ${mLesson[1]} - LESSON ${mLesson[2]}`;
       currentLessonViewerStageNum = parseInt(mLesson[1], 10) || 1;
@@ -11445,9 +11517,14 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       badgeText = `STAGE ${mRev[1]} - 総復習`;
       currentLessonViewerStageNum = parseInt(mRev[1], 10) || 1;
       currentLessonViewerLessonNum = 1;
-    } else if (/PreStage/i.test(String(fileUrl || ''))) {
+    } else if (mPreNum) {
+      badgeText = `PRE-STAGE - LESSON ${mPreNum[1]}`;
       currentLessonViewerStageNum = 0;
-      currentLessonViewerLessonNum = 0;
+      currentLessonViewerLessonNum = parseInt(mPreNum[1], 10) || 1;
+    } else if (/PreStage/i.test(String(fileUrl || ''))) {
+      badgeText = 'PRE-STAGE - LESSON 1';
+      currentLessonViewerStageNum = 0;
+      currentLessonViewerLessonNum = 1;
     }
     if (badgeEl) badgeEl.textContent = badgeText;
 
@@ -11476,6 +11553,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     if (iframe) {
       iframe.onload = function() {
         syncLessonViewerControlsToIframe();
+        syncLessonViewerHeaderFromIframe();
       };
       iframe.src = fileUrl;
     }
