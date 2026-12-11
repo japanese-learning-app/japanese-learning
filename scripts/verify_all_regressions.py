@@ -5879,6 +5879,57 @@ window.addEventListener('load', () => {
         ok(f"G119: app.html(+public/) テキストビューアの Next/Prev 遷移時上部バッジ・タイトル・別タブリンク自動連動 ＆ 全{_inline_flex_ok119}課 .pager-btn inline-flex 化 ＆ Stage1-Lesson6 の 404 リンク根治 OK (FIX-135)")
 
     # -----------------------------------------------------------------
+    # [G120] 先生用生徒管理刷新（A標準⇔C切替・ペン編集/基本情報/非表示/2段階削除・データ貼り付け+?説明）＆生徒マイページ刷新（スリム上部・歯車設定・ツリーフォルダマイリスト・新授業の復習） (FIX-136)
+    # -----------------------------------------------------------------
+    g120_issues = []
+    _auth120 = read_text('auth.js')
+    _pub_auth120 = read_text('public/auth.js')
+    _app120 = read_text('app.html')
+    _pub_app120 = read_text('public/app.html')
+    _mp120 = read_text('mypage.html')
+    _pub_mp120 = read_text('public/mypage.html')
+    _lh120 = read_text('js/lesson_hub.js')
+    _pub_lh120 = read_text('public/js/lesson_hub.js')
+    if _auth120 != _pub_auth120:
+        g120_issues.append("auth.js と public/auth.js が不一致")
+    if _app120 != _pub_app120:
+        g120_issues.append("app.html と public/app.html が不一致")
+    if _mp120 != _pub_mp120:
+        g120_issues.append("mypage.html と public/mypage.html が不一致")
+    if _lh120 != _pub_lh120:
+        g120_issues.append("js/lesson_hub.js と public/js/lesson_hub.js が不一致")
+    for _tok in ('addStudent(', 'updateStudentProfile(', 'deleteStudent(', 'getNextStudentId('):
+        if _tok not in _auth120:
+            g120_issues.append(f"auth.js に '{_tok}' が欠落")
+    for _tok in (
+        'dpSetTeacherLayoutMode', 'dpOpenEditStudentModal', 'dpOpenDeleteConfirmModal',
+        '本当に削除してもいいですか？復元できません', 'dpOpenPasteHelpModal',
+        'データ貼り付け', '授業内容', '先生からのひとこと（任意）', '次回授業メモ',
+        '復習ノート＋単語を一括登録', '単語だけ追加', '.tm-hw-pill'
+    ):
+        if _tok not in _app120:
+            g120_issues.append(f"app.html 生徒管理に '{_tok}' が欠落")
+    for _tok in (
+        'id="btn-open-student-settings"', 'id="mp-settings-overlay"',
+        'function openStudentSettingsModal()', '待受ウィジェット表示設定',
+        'id="ml-tree-sidebar"', 'カードで復習 →', '.mlt-review-btn'
+    ):
+        if _tok not in _mp120:
+            g120_issues.append(f"mypage.html に '{_tok}' が欠落")
+    for _tok in (
+        'function parseTeacherPayload(', 'publishReviewFromTeacherPanel(',
+        'addWordsToStudentFromPanel(', '.lhr-comment-yellow',
+        '.lhr-corr-box', '単語の説明へ', '言い換えの説明へ',
+        '#lh-review-calendar' if False else 'lh-review-calendar'
+    ):
+        if _tok not in _lh120:
+            g120_issues.append(f"js/lesson_hub.js に '{_tok}' が欠落")
+    if g120_issues:
+        fail("G120: 先生用生徒管理刷新＆生徒マイページ・授業の復習刷新 (FIX-136)", "; ".join(g120_issues[:5]))
+    else:
+        ok("G120: 先生生徒管理(A⇔C・ペン編集/基本情報/非表示/2段階削除・データ貼り付け+?説明・黄色宿題)＆生徒マイページ(スリム上部・歯車設定モーダル・ツリーフォルダマイリスト・やさしい青「カードで復習→」)＆新授業の復習(カレンダー維持・白ヘッダー・黄色ひとこと・ピンク言い換え打消線なし濃いネイビー訂正文)＆public完全同期 OK (FIX-136)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

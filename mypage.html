@@ -1290,6 +1290,114 @@
     color: var(--text-muted);
     margin-top: auto;
   }
+
+  /* ==== Mypage v2: Slim Top Strip + Gear Settings Modal + Tree Mylist ==== */
+  .profile-banner {
+    padding: 12px 20px 0 !important;
+    margin-bottom: 18px !important;
+    border: 1.5px solid #283655 !important;
+    border-radius: 16px !important;
+    box-shadow: 0 6px 18px rgba(40, 54, 85, 0.08) !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0 !important;
+  }
+  .mp-slim-top-row {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 12px; padding-bottom: 4px;
+  }
+  .profile-stats-row, #prof-status, #btn-edit-prof-name { display: none !important; }
+  .mp-gear-btn {
+    width: 30px; height: 30px; border-radius: 9px;
+    background: #EEF2F8; border: 1.5px solid #C0CCE0; color: #283655;
+    display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: all 0.14s ease; flex-shrink: 0;
+  }
+  .mp-gear-btn:hover { background: #283655; color: #FFFFFF; border-color: #283655; }
+  .mypage-tabs {
+    margin-bottom: 0 !important; border-bottom: none !important; padding: 0 !important; gap: 22px !important;
+  }
+  #tab-homework-badge, .lh-badge-count {
+    background: #FFF9E2 !important; border: 1.5px solid #E5CC7A !important;
+    color: #7C5E14 !important; font-weight: 800 !important;
+  }
+  /* Tree Folder Mylist */
+  .mlt-layout { display: grid; grid-template-columns: 245px minmax(0, 1fr); gap: 16px; align-items: start; }
+  @media (max-width: 820px) { .mlt-layout { grid-template-columns: 1fr; } }
+  .mlt-sidebar {
+    background: #FFFFFF; border: 1.5px solid #283655; border-radius: 14px; overflow: hidden;
+    box-shadow: 0 6px 18px rgba(40, 54, 85, 0.07);
+  }
+  .mlt-sidebar-head {
+    background: #283655; color: #FFFFFF; padding: 10px 14px;
+    font-size: 12.5px; font-weight: 800; display: flex; align-items: center; justify-content: space-between;
+  }
+  .mlt-tree-body { padding: 8px; display: flex; flex-direction: column; gap: 2px; }
+  .mlt-tree-btn {
+    width: 100%; border: none; background: transparent; color: #1F2D3D;
+    border-radius: 8px; padding: 8px 10px; font-size: 12.5px; font-weight: 700;
+    cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 6px; text-align: left;
+  }
+  .mlt-tree-btn:hover { background: #EEF2F8; }
+  .mlt-tree-btn.active { background: #283655; color: #FFFFFF; }
+  .mlt-tree-btn.active .mlt-cnt { color: rgba(255,255,255,0.85); }
+  .mlt-cnt { font-family: monospace; font-size: 11.5px; color: #5A6B82; font-weight: 700; }
+  .mlt-main { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .mlt-control-card {
+    background: #FFFFFF; border: 1.5px solid #C0CCE0; border-radius: 14px; padding: 12px 14px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .mlt-top-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .mlt-review-btn {
+    background: #EDF7F9; color: #127285; border: 1.5px solid #A1D6E2; border-radius: 9px;
+    padding: 7px 13px; font-size: 12.5px; font-weight: 700; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 6px; transition: background 0.14s;
+  }
+  .mlt-review-btn:hover { background: #DFF1F5; }
+  .mlt-status-row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+  .mlt-st-pill {
+    border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
+    background: #FFFFFF; border: 1.5px solid #C0CCE0; color: #4D648D;
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .mlt-st-pill.active-all { background: #283655; color: #FFFFFF; border-color: #283655; }
+  .mlt-st-pill.active-review { background: #FFFDF2; border-color: #E7DDA8; color: #7C6A2A; box-shadow: 0 0 0 2px #F4ECC2; }
+  .mlt-st-pill.active-known { background: #EDF7F9; border-color: #8ECDD9; color: #0F6B7D; box-shadow: 0 0 0 2px #D4EFF5; }
+  .mlt-st-pill.active-ask { background: #F2FAF2; border-color: #B9DFBD; color: #3A7342; box-shadow: 0 0 0 2px #D9F0DC; }
+  /* Settings Modal (design-preview1 identical) */
+  .mps-overlay {
+    position: fixed; inset: 0; z-index: 99985; background: rgba(15, 23, 42, 0.48);
+    display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .mps-overlay.open { display: flex; }
+  .mps-modal {
+    width: 100%; max-width: 540px; background: #FFFFFF; border-radius: 20px;
+    border: 1px solid #E2E8F0; box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25); overflow: hidden;
+  }
+  .mps-head { padding: 20px 24px 12px; display: flex; align-items: center; justify-content: space-between; }
+  .mps-tabs { display: flex; gap: 22px; padding: 0 24px; border-bottom: 1px solid #E5E9F0; }
+  .mps-tab {
+    background: none; border: none; border-bottom: 2px solid transparent; padding: 8px 2px 10px;
+    font-size: 13px; font-weight: 700; color: #6B7C8E; cursor: pointer;
+  }
+  .mps-tab.active { color: #1F2D3D; border-bottom-color: #283655; }
+  .mps-body { padding: 20px 24px 22px; display: flex; flex-direction: column; gap: 11px; font-size: 13px; }
+  .mps-row {
+    border: 1px solid #DCE3EE; border-radius: 13px; padding: 13px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #FFFFFF;
+  }
+  .mps-lang-seg {
+    display: inline-flex; background: #F6F8FB; border: 1px solid #C0CCE0; border-radius: 9px; padding: 2px;
+  }
+  .mps-lang-btn {
+    border: none; background: transparent; color: #5A6B82; font-size: 12px; font-weight: 700;
+    padding: 5px 12px; border-radius: 7px; cursor: pointer;
+  }
+  .mps-lang-btn.active { background: #283655; color: #FFFFFF; }
+  .mps-foot {
+    margin-top: 8px; padding-top: 14px; border-top: 1px solid #E5E9F0;
+    display: flex; flex-wrap: wrap; gap: 18px; font-size: 12px; color: #5A6B82;
+  }
 </style>
 </head>
 <body>
@@ -1318,26 +1426,48 @@
 
 <main>
 
-  <!-- Compact Profile Strip -->
+  <!-- Slim Top Strip + Integrated 4 Tabs (Stats Boxes & Subtext Removed) -->
   <div class="profile-banner">
-    <div class="profile-user-info">
-      <div class="profile-avatar" id="prof-avatar">ユ</div>
-      <div class="profile-details">
-        <div class="prof-name-row" id="prof-name-row">
-          <h2 id="prof-name">ゲスト学習者</h2>
-          <button type="button" id="btn-edit-prof-name" class="prof-edit-btn" onclick="openProfNameEdit()" title="名前を変更" aria-label="名前を変更">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-          </button>
+    <div class="mp-slim-top-row">
+      <div class="profile-user-info">
+        <div class="profile-avatar" id="prof-avatar" style="width:40px; height:40px; font-size:1rem;">ユ</div>
+        <div class="profile-details">
+          <div class="prof-name-row" id="prof-name-row">
+            <h2 id="prof-name" style="font-size:1.08rem;">ゲスト学習者</h2>
+            <button type="button" id="btn-open-student-settings" class="mp-gear-btn" onclick="openStudentSettingsModal()" title="設定" aria-label="設定">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </button>
+            <button type="button" id="btn-edit-prof-name" class="prof-edit-btn" onclick="openProfNameEdit()" title="名前を変更" aria-label="名前を変更" style="display:none;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            </button>
+          </div>
+          <div class="prof-name-edit-wrap" id="prof-name-edit-wrap">
+            <input type="text" id="prof-name-input" class="prof-name-input" maxlength="40" placeholder="名前を入力" onkeydown="if(event.key==='Enter'){event.preventDefault();saveProfNameEdit();}else if(event.key==='Escape'){cancelProfNameEdit();}">
+            <button type="button" class="prof-edit-save" onclick="saveProfNameEdit()">保存</button>
+            <button type="button" class="prof-edit-cancel" onclick="cancelProfNameEdit()">キャンセル</button>
+          </div>
+          <p id="prof-status" style="display:none;">学習進捗と保存データを管理</p>
         </div>
-        <div class="prof-name-edit-wrap" id="prof-name-edit-wrap">
-          <input type="text" id="prof-name-input" class="prof-name-input" maxlength="40" placeholder="名前を入力" onkeydown="if(event.key==='Enter'){event.preventDefault();saveProfNameEdit();}else if(event.key==='Escape'){cancelProfNameEdit();}">
-          <button type="button" class="prof-edit-save" onclick="saveProfNameEdit()">保存</button>
-          <button type="button" class="prof-edit-cancel" onclick="cancelProfNameEdit()">キャンセル</button>
-        </div>
-        <p id="prof-status">学習進捗と保存データを管理</p>
+      </div>
+
+      <!-- 4 Clean Main Categories lifted directly into top bar -->
+      <div class="mypage-tabs">
+        <button class="mypage-tab-btn active" id="tab-btn-progress" onclick="switchMypageTab('progress')">
+          進捗・弱点
+        </button>
+        <button class="mypage-tab-btn" id="tab-btn-vocab" onclick="switchMypageTab('vocab')">
+          マイリスト (<span id="tab-vocab-count">0</span>)
+        </button>
+        <button class="mypage-tab-btn teacher-only-lesson-hub" data-teacher-display="flex" id="tab-btn-review" onclick="switchMypageTab('review')" style="display:none;">
+          授業の復習
+        </button>
+        <button class="mypage-tab-btn teacher-only-lesson-hub" data-teacher-display="flex" id="tab-btn-homework" onclick="switchMypageTab('homework')" style="display:none;">
+          宿題 <span id="tab-homework-badge" class="lh-badge-count" style="display:none;">0</span>
+        </button>
       </div>
     </div>
-    <div class="profile-stats-row">
+
+    <div class="profile-stats-row" aria-hidden="true" style="display:none;">
       <div class="stat-badge-box">
         <span class="stat-badge-lbl">完了</span>
         <span class="stat-badge-num" id="stat-completed-lessons">0 / 60</span>
@@ -1355,22 +1485,6 @@
 
   <!-- Teacher Studio (Pen-Tablet Whiteboard & Review Creator) -->
   <div id="teacher-studio-panel" style="display:none;"></div>
-
-  <!-- 4 Clean Main Categories (絵文字・丸数字ゼロのすっきり構成) -->
-  <div class="mypage-tabs">
-    <button class="mypage-tab-btn active" id="tab-btn-progress" onclick="switchMypageTab('progress')">
-      進捗・弱点
-    </button>
-    <button class="mypage-tab-btn" id="tab-btn-vocab" onclick="switchMypageTab('vocab')">
-      マイリスト (<span id="tab-vocab-count">0</span>)
-    </button>
-    <button class="mypage-tab-btn teacher-only-lesson-hub" data-teacher-display="flex" id="tab-btn-review" onclick="switchMypageTab('review')" style="display:none;">
-      授業の復習
-    </button>
-    <button class="mypage-tab-btn teacher-only-lesson-hub" data-teacher-display="flex" id="tab-btn-homework" onclick="switchMypageTab('homework')" style="display:none;">
-      宿題 <span id="tab-homework-badge" class="lh-badge-count" style="display:none;">0</span>
-    </button>
-  </div>
 
   <!-- Category 1: Progress & Weakness -->
   <div class="progress-section" id="sec-progress" style="display:block;">
@@ -1404,17 +1518,28 @@
     </div>
   </div>
 
-  <!-- Category 2: Saved Vocab Mylist -->
+  <!-- Category 2: Saved Vocab Mylist (Tree Folder Sidebar + Soft Blue Review CTA) -->
   <div class="vocab-section" id="sec-vocab">
-    <div class="vocab-control-bar">
-      <input type="text" id="vocab-filter-input" class="vocab-search-input" placeholder="保存した単語から検索..." oninput="renderSavedVocab(this.value)">
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <a href="index.html" class="nav-btn" style="background:#EEF2F8; color:#283655; border-color:#C0CCE0;">フラッシュカード『授業で習った言葉』でめくる →</a>
-        <button class="nav-btn" onclick="clearAllVocab()" style="color:var(--accent-pink-text); border-color:var(--accent-pink-border); background:var(--accent-pink-bg);">単語帳を全消去</button>
+    <div class="mlt-layout">
+      <aside class="mlt-sidebar" id="ml-tree-sidebar"></aside>
+      <div class="mlt-main">
+        <div class="mlt-control-card">
+          <div class="mlt-top-row">
+            <input type="text" id="vocab-filter-input" class="vocab-search-input" placeholder="保存した単語から検索..." oninput="renderSavedVocab(this.value)" style="max-width:280px;">
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <a href="index.html" class="mlt-review-btn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                <span>カードで復習 →</span>
+              </a>
+              <button class="nav-btn" onclick="clearAllVocab()" style="color:var(--accent-pink-text); border-color:var(--accent-pink-border); background:var(--accent-pink-bg); font-size:0.78rem;">全消去</button>
+            </div>
+          </div>
+          <div class="mlt-status-row" id="ml-status-pills"></div>
+        </div>
+        <div class="vocab-cards-grid" id="vocab-cards-container">
+          <!-- Generated by JS -->
+        </div>
       </div>
-    </div>
-    <div class="vocab-cards-grid" id="vocab-cards-container">
-      <!-- Generated by JS -->
     </div>
   </div>
 
@@ -1431,20 +1556,25 @@
   <p style="margin-top:4px;">Strictly pedagogical standard · All rights reserved.</p>
 </footer>
 
+<!-- Student Settings Modal (Gear Icon -> design-preview1 identical) -->
+<div id="mp-settings-overlay" class="mps-overlay" onclick="closeStudentSettingsModal()">
+  <div class="mps-modal" id="mp-settings-modal-box" onclick="event.stopPropagation()"></div>
+</div>
+
 <!-- Scripts -->
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
-<script src="database/r2_tts_manifest.js?v=20261212_0203"></script>
-<script src="js/google_tts_engine.js?v=20261212_0203"></script>
-<script src="database/class_vocab_data.js?v=20261212_0203"></script>
-<script src="database/jlpt_vocab_all.js?v=20261212_0203" async fetchpriority="low"></script>
-<script src="database/modern_slang_data.js?v=20261212_0203"></script>
-<script src="database/dictionary_data.js?v=20261212_0203" async fetchpriority="low"></script>
-<script src="js/smart_dictionary.js?v=20261212_0203"></script>
-<script src="js/data.js?v=20261212_0203"></script>
-<script src="auth.js?v=20261212_0203"></script>
-<script src="user_progress.js?v=20261212_0203"></script>
+<script src="database/r2_tts_manifest.js?v=20261212_0320"></script>
+<script src="js/google_tts_engine.js?v=20261212_0320"></script>
+<script src="database/class_vocab_data.js?v=20261212_0320"></script>
+<script src="database/jlpt_vocab_all.js?v=20261212_0320" async fetchpriority="low"></script>
+<script src="database/modern_slang_data.js?v=20261212_0320"></script>
+<script src="database/dictionary_data.js?v=20261212_0320" async fetchpriority="low"></script>
+<script src="js/smart_dictionary.js?v=20261212_0320"></script>
+<script src="js/data.js?v=20261212_0320"></script>
+<script src="auth.js?v=20261212_0320"></script>
+<script src="user_progress.js?v=20261212_0320"></script>
 
 <script>
   // STAGES METADATA
@@ -1636,19 +1766,265 @@
     }
   }
 
-  // ---- Saved Vocab Handlers ----
+  // ---- Student Settings Modal (Gear Icon) ----
+  let mpSettingsTab = 'notif';
+  function getMpSettingsPrefs() {
+    try {
+      const saved = JSON.parse(localStorage.getItem('haku_student_settings_prefs') || '{}');
+      return {
+        uiLang: saved.uiLang === 'en' ? 'en' : 'ja',
+        pushNotif: saved.pushNotif !== false,
+        mailNotif: saved.mailNotif !== false
+      };
+    } catch (e) {
+      return { uiLang: 'ja', pushNotif: true, mailNotif: true };
+    }
+  }
+  function saveMpSettingsPrefs(patch) {
+    const next = Object.assign(getMpSettingsPrefs(), patch || {});
+    try { localStorage.setItem('haku_student_settings_prefs', JSON.stringify(next)); } catch (e) {}
+    renderStudentSettingsModal();
+  }
+  function openStudentSettingsModal() {
+    const ov = document.getElementById('mp-settings-overlay');
+    if (!ov) return;
+    ov.classList.add('open');
+    renderStudentSettingsModal();
+  }
+  function closeStudentSettingsModal() {
+    const ov = document.getElementById('mp-settings-overlay');
+    if (ov) ov.classList.remove('open');
+  }
+  function switchStudentSettingsTab(tab) {
+    mpSettingsTab = tab || 'notif';
+    renderStudentSettingsModal();
+  }
+  function saveSettingsAccountName() {
+    const user = window.AppAuth ? window.AppAuth.getCurrentUser() : null;
+    const inp = document.getElementById('mps-account-name-input');
+    if (!user || !user.id || !inp) return;
+    const nextName = inp.value.trim();
+    if (!nextName) return;
+    if (window.AppAuth && typeof window.AppAuth.renameStudent === 'function') {
+      window.AppAuth.renameStudent(user.id, nextName);
+    }
+    updateProfileUI();
+    renderStudentSettingsModal();
+  }
+  function renderStudentSettingsModal() {
+    const box = document.getElementById('mp-settings-modal-box');
+    if (!box) return;
+    const prefs = getMpSettingsPrefs();
+    const user = window.AppAuth ? window.AppAuth.getCurrentUser() : null;
+    const uname = user ? user.name : 'ゲスト学習者';
+    const uid = user ? user.id : 'guest';
+    let bodyHtml = '';
+    if (mpSettingsTab === 'notif') {
+      bodyHtml = `
+        <div class="mps-row">
+          <span style="font-weight:700; color:#1F2D3D;">表示言語 / Language</span>
+          <div class="mps-lang-seg">
+            <button type="button" class="mps-lang-btn ${prefs.uiLang === 'ja' ? 'active' : ''}" onclick="saveMpSettingsPrefs({uiLang:'ja'})">日本語</button>
+            <button type="button" class="mps-lang-btn ${prefs.uiLang === 'en' ? 'active' : ''}" onclick="saveMpSettingsPrefs({uiLang:'en'})">English</button>
+          </div>
+        </div>
+        <label class="mps-row" style="cursor:pointer;">
+          <span style="font-weight:700; color:#1F2D3D;">プッシュ通知</span>
+          <input type="checkbox" ${prefs.pushNotif ? 'checked' : ''} onchange="saveMpSettingsPrefs({pushNotif:this.checked})" style="width:17px; height:17px; accent-color:#1F2D3D; cursor:pointer;" />
+        </label>
+        <label class="mps-row" style="cursor:pointer;">
+          <span style="font-weight:700; color:#1F2D3D;">メール通知</span>
+          <input type="checkbox" ${prefs.mailNotif ? 'checked' : ''} onchange="saveMpSettingsPrefs({mailNotif:this.checked})" style="width:17px; height:17px; accent-color:#1F2D3D; cursor:pointer;" />
+        </label>
+        <div class="mps-row" style="opacity:0.82;">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span style="font-weight:700; color:#1F2D3D;">待受ウィジェット表示設定</span>
+            <span style="background:#EDF2FA; color:#4D648D; font-size:11px; font-weight:700; padding:2px 8px; border-radius:6px;">準備中</span>
+          </div>
+          <input type="checkbox" disabled style="width:17px; height:17px; cursor:not-allowed;" />
+        </div>
+      `;
+    } else if (mpSettingsTab === 'plan') {
+      bodyHtml = `
+        <div class="mps-row" style="flex-direction:column; align-items:flex-start; gap:6px; background:#F6F8FB;">
+          <div style="width:100%; display:flex; align-items:center; justify-content:space-between;">
+            <span style="font-weight:800; color:#283655;">現在のプラン</span>
+            <span style="background:#283655; color:#FFFFFF; font-size:11.5px; font-weight:800; padding:3px 10px; border-radius:999px;">生徒会員</span>
+          </div>
+          <div style="font-size:12px; color:#5A6B82;">すべてのテキスト・フラッシュカード・マイリストをご利用いただけます。</div>
+        </div>
+      `;
+    } else {
+      bodyHtml = `
+        <div class="mps-row" style="flex-direction:column; align-items:stretch; gap:10px;">
+          <div style="font-size:12px; font-weight:700; color:#5A6B82;">表示名</div>
+          <div style="display:flex; gap:8px;">
+            <input id="mps-account-name-input" type="text" value="${String(uname).replace(/"/g, '&quot;')}" style="flex:1; padding:8px 11px; border:1.5px solid #C0CCE0; border-radius:9px; font-size:13px;" />
+            <button type="button" onclick="saveSettingsAccountName()" style="background:#283655; color:#FFFFFF; border:none; border-radius:9px; padding:8px 14px; font-size:12.5px; font-weight:700; cursor:pointer;">保存</button>
+          </div>
+          <div style="display:flex; align-items:center; justify-content:space-between; padding-top:10px; border-top:1px solid #E5E9F0;">
+            <span style="font-size:12px; color:#5A6B82;">ID: <strong style="font-family:monospace; color:#1F2D3D;">${String(uid).replace(/</g, '&lt;')}</strong></span>
+            <button type="button" onclick="closeStudentSettingsModal(); if(window.AppAuth&&window.AppAuth.openUserMenu)window.AppAuth.openUserMenu();" style="background:#FEF2F2; color:#B91C1C; border:1px solid #FECACA; border-radius:9px; padding:6px 12px; font-size:12px; font-weight:700; cursor:pointer;">アカウント切替・ログアウト</button>
+          </div>
+        </div>
+      `;
+    }
+    box.innerHTML = `
+      <div class="mps-head">
+        <h3 style="margin:0; font-size:1.08rem; font-weight:800; color:#1F2D3D;">設定</h3>
+        <button type="button" onclick="closeStudentSettingsModal()" style="background:none; border:none; font-size:13px; font-weight:700; color:#5A6B82; cursor:pointer;">閉じる</button>
+      </div>
+      <div class="mps-tabs">
+        <button type="button" class="mps-tab ${mpSettingsTab === 'notif' ? 'active' : ''}" onclick="switchStudentSettingsTab('notif')">通知設定</button>
+        <button type="button" class="mps-tab ${mpSettingsTab === 'plan' ? 'active' : ''}" onclick="switchStudentSettingsTab('plan')">契約プラン・ポイント</button>
+        <button type="button" class="mps-tab ${mpSettingsTab === 'account' ? 'active' : ''}" onclick="switchStudentSettingsTab('account')">アカウント</button>
+      </div>
+      <div class="mps-body">
+        ${bodyHtml}
+        <div class="mps-foot">
+          <a href="app.html" style="color:#5A6B82; text-decoration:none;">よくある質問（FAQ）</a>
+          <a href="app.html" style="color:#5A6B82; text-decoration:none;">利用規約</a>
+          <a href="app.html" style="color:#5A6B82; text-decoration:none;">個人情報保護方針</a>
+        </div>
+      </div>
+    `;
+  }
+
+  // ---- Saved Vocab Handlers (Tree Folder + Status Filter) ----
+  let mpMylistStatusFilter = 'all'; // all | review | known | ask
+  let mpMylistCatFilter = 'all';
+  let mpMylistJlptExpanded = true;
+
+  function classifyMylistItem(v) {
+    const raw = `${v.folderName || ''} ${v.level || ''} ${v.subTag || ''} ${v.source || ''}`;
+    if (/授業で習った言葉/.test(raw)) return { main: 'class', sub: 'class' };
+    const lvMatch = raw.match(/\b(N[1-5])\b/i);
+    if (lvMatch || /JLPT/i.test(raw)) {
+      const lv = lvMatch ? lvMatch[1].toUpperCase() : 'OTHER';
+      const kind = /文法|テキスト|grammar/i.test(raw) ? 'grammar' : 'card';
+      return { main: 'jlpt', level: lv, sub: `jlpt_${lv}_${kind}`, group: `jlpt_${lv}` };
+    }
+    if (/敬語|ビジネス/.test(raw)) return { main: 'keigo', sub: 'keigo' };
+    if (v.folderName) return { main: 'folder:' + v.folderName, sub: 'folder:' + v.folderName, folderLabel: v.folderName };
+    return { main: 'other', sub: 'other' };
+  }
+
+  function setMylistStatusFilter(st) {
+    mpMylistStatusFilter = st || 'all';
+    renderSavedVocab(document.getElementById('vocab-filter-input')?.value || '');
+  }
+  function setMylistCatFilter(cat) {
+    mpMylistCatFilter = cat || 'all';
+    renderSavedVocab(document.getElementById('vocab-filter-input')?.value || '');
+  }
+  function toggleMylistJlptTree() {
+    mpMylistJlptExpanded = !mpMylistJlptExpanded;
+    renderSavedVocab(document.getElementById('vocab-filter-input')?.value || '');
+  }
+
   function renderSavedVocab(query = '') {
     const container = document.getElementById('vocab-cards-container');
     if (!container || !window.UserProgress) return;
     container.innerHTML = '';
 
     const list = window.UserProgress.getSavedVocabList();
-    const filtered = query.trim() 
-      ? list.filter(v => (v.word + (v.reading || '') + (v.meaning || '') + (v.exampleJa || '')).toLowerCase().includes(query.trim().toLowerCase()))
-      : list;
+
+    // Build Left Tree Sidebar counts
+    const treeEl = document.getElementById('ml-tree-sidebar');
+    if (treeEl) {
+      const counts = { all: list.length, class: 0, jlpt: 0, keigo: 0, other: 0 };
+      const jlptLevels = {};
+      const customFolders = {};
+      list.forEach(v => {
+        const c = classifyMylistItem(v);
+        if (c.main === 'class') counts.class++;
+        else if (c.main === 'jlpt') {
+          counts.jlpt++;
+          if (!jlptLevels[c.level]) jlptLevels[c.level] = { total: 0, card: 0, grammar: 0 };
+          jlptLevels[c.level].total++;
+          if (c.sub.endsWith('_grammar')) jlptLevels[c.level].grammar++;
+          else jlptLevels[c.level].card++;
+        } else if (c.main === 'keigo') counts.keigo++;
+        else if (c.folderLabel) {
+          customFolders[c.folderLabel] = (customFolders[c.folderLabel] || 0) + 1;
+        } else counts.other++;
+      });
+
+      const icoFolder = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>';
+      const icoChev = mpMylistJlptExpanded
+        ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>'
+        : '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>';
+
+      const mkBtn = (id, label, cnt, indent) => `
+        <button type="button" class="mlt-tree-btn ${mpMylistCatFilter === id ? 'active' : ''}" style="padding-left:${10 + indent * 13}px;" onclick="setMylistCatFilter('${escapeJs(id)}')">
+          <span style="display:inline-flex;align-items:center;gap:6px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${indent === 0 ? icoFolder : ''}<span>${label}</span></span>
+          <span class="mlt-cnt">${cnt}</span>
+        </button>
+      `;
+
+      const orderedLvs = ['N1', 'N2', 'N3', 'N4', 'N5', 'OTHER'].filter(lv => jlptLevels[lv]);
+      const jlptChildrenHtml = mpMylistJlptExpanded ? (orderedLvs.length ? orderedLvs.map(lv => {
+        const info = jlptLevels[lv];
+        const lvLabel = lv === 'OTHER' ? 'JLPT 共通' : lv;
+        return mkBtn(`jlpt_${lv}`, lvLabel, info.total, 1)
+          + (info.card ? mkBtn(`jlpt_${lv}_card`, '└ フラッシュカード', info.card, 2) : '')
+          + (info.grammar ? mkBtn(`jlpt_${lv}_grammar`, '└ 文法テキスト', info.grammar, 2) : '');
+      }).join('') : `<div style="padding:4px 0 4px 26px;font-size:11.5px;color:#64748B;">保存したJLPT語彙が自動で分類されます</div>`) : '';
+
+      const customHtml = Object.entries(customFolders).map(([fname, cnt]) => mkBtn('folder:' + fname, fname.replace(/</g, '&lt;'), cnt, 0)).join('');
+
+      treeEl.innerHTML = `
+        <div class="mlt-sidebar-head"><span>カテゴリ・フォルダ</span></div>
+        <div class="mlt-tree-body">
+          ${mkBtn('all', 'すべてのカテゴリ', counts.all, 0)}
+          ${mkBtn('class', '授業で習った言葉', counts.class, 0)}
+          <div style="display:flex;align-items:center;">
+            <div style="flex:1;">${mkBtn('jlpt', 'JLPT', counts.jlpt, 0)}</div>
+            <button type="button" onclick="toggleMylistJlptTree()" style="background:none;border:none;color:#5A6B82;padding:6px;cursor:pointer;display:inline-flex;" aria-label="JLPTを展開">${icoChev}</button>
+          </div>
+          ${jlptChildrenHtml}
+          ${counts.keigo ? mkBtn('keigo', '敬語・ビジネス', counts.keigo, 0) : ''}
+          ${customHtml}
+          ${counts.other ? mkBtn('other', 'その他', counts.other, 0) : ''}
+        </div>
+      `;
+    }
+
+    // Build Status Filter Pills
+    const pillsEl = document.getElementById('ml-status-pills');
+    if (pillsEl) {
+      const cntRev = list.filter(v => v.status !== 'known').length;
+      const cntKnown = list.filter(v => v.status === 'known').length;
+      const cntAsk = list.filter(v => v.askTeacher).length;
+      pillsEl.innerHTML = `
+        <button type="button" class="mlt-st-pill ${mpMylistStatusFilter === 'all' ? 'active-all' : ''}" onclick="setMylistStatusFilter('all')">すべて (${list.length})</button>
+        <button type="button" class="mlt-st-pill ${mpMylistStatusFilter === 'review' ? 'active-review' : ''}" onclick="setMylistStatusFilter('review')">あとで復習 (${cntRev})</button>
+        <button type="button" class="mlt-st-pill ${mpMylistStatusFilter === 'known' ? 'active-known' : ''}" onclick="setMylistStatusFilter('known')">覚えた (${cntKnown})</button>
+        <button type="button" class="mlt-st-pill ${mpMylistStatusFilter === 'ask' ? 'active-ask' : ''}" onclick="setMylistStatusFilter('ask')">あとで先生に聞く (${cntAsk})</button>
+      `;
+    }
+
+    const qLower = query.trim().toLowerCase();
+    const filtered = list.filter(v => {
+      if (mpMylistStatusFilter === 'review' && v.status === 'known') return false;
+      if (mpMylistStatusFilter === 'known' && v.status !== 'known') return false;
+      if (mpMylistStatusFilter === 'ask' && !v.askTeacher) return false;
+      if (mpMylistCatFilter !== 'all') {
+        const c = classifyMylistItem(v);
+        if (mpMylistCatFilter === 'jlpt') {
+          if (c.main !== 'jlpt') return false;
+        } else if (mpMylistCatFilter.startsWith('jlpt_') && !mpMylistCatFilter.endsWith('_card') && !mpMylistCatFilter.endsWith('_grammar')) {
+          if (c.group !== mpMylistCatFilter) return false;
+        } else if (c.sub !== mpMylistCatFilter && c.main !== mpMylistCatFilter) {
+          return false;
+        }
+      }
+      if (!qLower) return true;
+      return (v.word + (v.reading || '') + (v.meaning || '') + (v.exampleJa || '')).toLowerCase().includes(qLower);
+    });
 
     if (filtered.length === 0) {
-      container.innerHTML = '<div style="grid-column:1/-1; padding:40px; text-align:center; color:var(--text-muted);"><p style="font-size:1.05rem; font-weight:700;">マイ単語帳に保存された単語はありません。</p><p style="font-size:0.85rem; margin-top:6px;">フラッシュカード、総合ポータル、JLPTで保存したすべての単語がここに自動集約されます。</p></div>';
+      container.innerHTML = '<div style="grid-column:1/-1; padding:40px; text-align:center; color:var(--text-muted);"><p style="font-size:1.05rem; font-weight:700;">該当する単語はありません。</p><p style="font-size:0.85rem; margin-top:6px;">フラッシュカード、総合ポータル、JLPTで保存したすべての単語がここに自動集約されます。</p></div>';
       return;
     }
 
@@ -1926,7 +2302,7 @@
     syncMypageUI();
   });
 </script>
-<script src="js/lesson_hub.js?v=20261212_0203"></script>
+<script src="js/lesson_hub.js?v=20261212_0320"></script>
 
 </body>
 </html>

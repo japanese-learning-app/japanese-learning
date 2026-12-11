@@ -1,7 +1,7 @@
 {
   "version": "2026-12-12",
-  "min_protected_fixes": 135,
-  "min_regression_checks": 148,
+  "min_protected_fixes": 136,
+  "min_regression_checks": 149,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -814,6 +814,12 @@
       "category": "ホーム画面テキストビューア Next Lesson 遷移時の上部タイトル自動連動 ＆ 全78課 .pager-btn inline-flex 化 ＆ Stage1-Lesson6 404修正",
       "requirement": "①app.html(+public/app.html・モバイルミラー)において、アプリ内テキストビューア(iframe)内で Next Lesson / Previous Lesson ボタンをクリックして別レッスンへ遷移した際に、syncLessonViewerHeaderFromIframe() により最上部のステージバッジ(#lesson-viewer-stage-badge)・レッスンタイトル(#lesson-viewer-title)・別タブリンク(#lesson-viewer-external)・板書コンテキスト・先頭スクロールを自動同期すること。②Pre-Stage〜Stage 14 全78課の .pager-btn を display: inline-flex; cursor: pointer; white-space: nowrap; へ改善すること。③Stage 1 Lesson 1〜6 の setPersona() フォールバックを 'index.html' から '../textbooks.html' へ修正し、Stage1-Lesson6 完了ボタンの 404 を根治すること",
       "automated_check": "verify_all_regressions.py:G119"
+    },
+    {
+      "id": "FIX-136",
+      "category": "先生用生徒管理刷新（A標準⇔C切替・ペン編集/基本情報/非表示/2段階削除・データ貼り付け+?説明）＆生徒マイページ刷新（スリム上部・歯車設定モーダル・ツリーフォルダマイリスト・新授業の復習）",
+      "requirement": "①auth.js(+public/)に addStudent / updateStudentProfile / deleteStudent / getNextStudentId を実装すること。②app.html(+public/+モバイルミラー)の先生用生徒管理をA(2ペイン標準)⇔C(一覧テーブル・複数配布)切替・国/非表示検索・ペン編集モーダル(ID/PASS・基本情報・非表示・2段階削除「本当に削除してもいいですか？復元できません」)・右上「ノート」「カード」・目立つ2タブ(復習ノート＋単語を一括登録 / 単語だけ追加)・データ貼り付け+?説明・次回授業メモ・黄色宿題へ刷新すること。③mypage.html(+public/)の上部から3箱とサブ文言と鉛筆表示を除いて4タブを引き上げ、名前横に歯車ボタン(#btn-open-student-settings)→設定モーダル(#mp-settings-overlay)を実装し、マイリストを左ツリーフォルダ(#ml-tree-sidebar)＋やさしい青の「カードで復習 →」へ刷新すること。④js/lesson_hub.js(+public/)の授業の復習を月間カレンダー維持＋枠外右上ふりがな/言語切替＋白ヘッダーまとめカード(黄色ひとこと・ネイビー単語表・ピンク言い換え［打ち消し線なし・濃いネイビー訂正文］・単語/言い換えジャンプボタン)＋AI1ブロック/TSV統合パーサーへ刷新すること",
+      "automated_check": "verify_all_regressions.py:G120"
     }
   ]
 }

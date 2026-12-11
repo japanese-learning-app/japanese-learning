@@ -6114,6 +6114,153 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
   .dp-stu-search { width: 100%; flex: 1 0 140px; }
 }
 
+/* ==== Teacher Student Manager v2 (JLPT Navy × Teal × Yellow HW / Line Icons) ==== */
+.tm-wrap { display: flex; flex-direction: column; gap: 14px; color: #1F2D3D; }
+.tm-toolbar {
+  background: #FFFFFF; border: 1.5px solid #C0CCE0; border-radius: 14px;
+  padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center;
+  justify-content: space-between; gap: 10px;
+  box-shadow: 0 4px 14px rgba(40, 54, 85, 0.06);
+}
+.tm-toolbar-left, .tm-toolbar-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.tm-seg {
+  display: inline-flex; background: #EEF2F8; border: 1.5px solid #C0CCE0;
+  border-radius: 10px; padding: 3px; gap: 2px;
+}
+.tm-seg-btn {
+  border: none; background: transparent; color: #4D648D; font-size: 12px; font-weight: 800;
+  padding: 6px 12px; border-radius: 7px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+}
+.tm-seg-btn.is-active { background: #283655; color: #FFFFFF; box-shadow: 0 2px 6px rgba(40,54,85,0.2); }
+.tm-select, .tm-input, .tm-textarea {
+  background: #FFFFFF; border: 1.5px solid #C0CCE0; border-radius: 9px;
+  color: #1F2D3D; font-size: 12.5px; font-family: inherit; transition: border-color 0.14s, box-shadow 0.14s;
+}
+.tm-select { padding: 7px 10px; font-weight: 700; cursor: pointer; }
+.tm-input { padding: 8px 11px; width: 100%; box-sizing: border-box; }
+.tm-textarea { padding: 10px 12px; width: 100%; box-sizing: border-box; resize: vertical; line-height: 1.55; }
+.tm-select:focus, .tm-input:focus, .tm-textarea:focus {
+  outline: none; border-color: #1995AD; box-shadow: 0 0 0 3px rgba(25,149,173,0.16);
+}
+.tm-btn-primary {
+  background: #283655; color: #FFFFFF; border: 1.5px solid #1E2840; border-radius: 9px;
+  padding: 8px 15px; font-size: 12.5px; font-weight: 800; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 6px rgba(40,54,85,0.18);
+}
+.tm-btn-primary:hover { background: #1E2840; }
+.tm-btn-teal {
+  background: #1995AD; color: #FFFFFF; border: 1.5px solid #127285; border-radius: 9px;
+  padding: 8px 14px; font-size: 12.5px; font-weight: 800; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.tm-btn-teal:hover { background: #127285; }
+.tm-btn-outline {
+  background: #FFFFFF; color: #283655; border: 1.5px solid #283655; border-radius: 9px;
+  padding: 7px 13px; font-size: 12px; font-weight: 800; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+}
+.tm-btn-outline:hover { background: #EEF2F8; }
+.tm-btn-soft {
+  background: #EEF2F8; color: #283655; border: 1.5px solid #C0CCE0; border-radius: 9px;
+  padding: 7px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.tm-btn-danger-outline {
+  background: #FFFFFF; color: #B91C1C; border: 1.5px solid #FECACA; border-radius: 9px;
+  padding: 7px 12px; font-size: 12px; font-weight: 800; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.tm-btn-danger-outline:hover { background: #FEF2F2; }
+.tm-hw-pill {
+  background: #FFF9E2; border: 1.5px solid #E5CC7A; color: #7C5E14;
+  border-radius: 999px; padding: 2px 9px; font-size: 11.5px; font-weight: 800; white-space: nowrap;
+}
+.tm-split { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 900px) { .tm-split { grid-template-columns: 1fr; } }
+.tm-card-strong {
+  background: #FFFFFF; border: 1.5px solid #283655; border-radius: 14px; overflow: hidden;
+  box-shadow: 0 8px 22px rgba(40, 54, 85, 0.09);
+}
+.tm-band {
+  background: #283655; color: #FFFFFF; padding: 11px 14px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; font-weight: 800;
+}
+.tm-subband {
+  background: #EEF2F8; border-bottom: 1.5px solid #C0CCE0; padding: 13px 18px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+}
+.tm-search-box { padding: 10px 12px; background: #F2F5FA; border-bottom: 1.5px solid #C0CCE0; position: relative; }
+.tm-search-ico { position: absolute; left: 22px; top: 50%; transform: translateY(-50%); color: #4D648D; pointer-events: none; display: inline-flex; }
+.tm-search-input { padding: 8px 10px 8px 32px !important; }
+.tm-roster { max-height: 580px; overflow-y: auto; }
+.tm-roster-row {
+  padding: 11px 13px; border-bottom: 1px solid #DCE3EE; display: flex; align-items: center;
+  justify-content: space-between; gap: 8px; cursor: pointer; transition: background 0.12s;
+}
+.tm-roster-row:hover { background: #F5F7FA; }
+.tm-roster-row.is-selected { background: #EDF7F9; border-left: 4px solid #1995AD; padding-left: 9px; }
+.tm-roster-name { font-size: 13px; font-weight: 800; color: #1F2D3D; }
+.tm-roster-row.is-selected .tm-roster-name { color: #127285; }
+.tm-lang-chip {
+  background: #EEF2F8; color: #4D648D; border: 1px solid #D0DCEF;
+  border-radius: 6px; padding: 1px 7px; font-size: 11px; font-weight: 700; white-space: nowrap;
+}
+.tm-hidden-chip {
+  background: #F1F5F9; color: #64748B; border: 1px solid #CBD5E1;
+  border-radius: 6px; padding: 1px 7px; font-size: 11px; font-weight: 700;
+  display: inline-flex; align-items: center; gap: 4px;
+}
+.tm-icon-btn {
+  width: 28px; height: 28px; border-radius: 8px; border: 1px solid #C0CCE0; background: #FFFFFF;
+  color: #4D648D; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
+}
+.tm-icon-btn:hover { background: #283655; color: #FFFFFF; border-color: #283655; }
+.tm-work-body { padding: 18px 20px; display: flex; flex-direction: column; gap: 18px; }
+.tm-big-tabs { display: flex; flex-wrap: wrap; gap: 10px; }
+.tm-big-tab {
+  font-size: 13.5px; font-weight: 800; padding: 10px 18px; border-radius: 10px; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 7px; border: 1.5px solid #C0CCE0;
+  background: #EEF2F8; color: #4D648D; transition: all 0.14s;
+}
+.tm-big-tab:hover { background: #E1E8F5; color: #283655; }
+.tm-big-tab.is-active { background: #283655; color: #FFFFFF; border-color: #1E2840; box-shadow: 0 3px 10px rgba(40,54,85,0.22); }
+.tm-field-row { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 12px; }
+@media (max-width: 600px) { .tm-field-row { grid-template-columns: 1fr; } }
+.tm-label { display: flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 800; color: #283655; margin-bottom: 6px; }
+.tm-paste-box {
+  background: #F2F5FA; border: 1.5px solid #C0CCE0; border-radius: 12px; padding: 14px 16px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.tm-help-btn {
+  width: 22px; height: 22px; border-radius: 999px; border: 1.5px solid #C0CCE0; background: #FFFFFF;
+  color: #283655; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.tm-help-btn:hover { background: #283655; color: #FFFFFF; border-color: #283655; }
+.tm-preview-ok {
+  background: #EDF7F9; border: 1.5px solid #A1D6E2; border-radius: 10px; padding: 10px 12px;
+  font-size: 12px; color: #127285; font-weight: 700;
+}
+.tm-next-memo-box { border-top: 2px dashed #D9DFEA; padding-top: 14px; }
+.tm-table-wrap { overflow-x: auto; }
+.tm-table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+.tm-table th { background: #283655; color: #FFFFFF; padding: 10px 12px; font-weight: 800; white-space: nowrap; }
+.tm-table td { padding: 10px 12px; border-bottom: 1px solid #DCE3EE; vertical-align: middle; }
+.tm-table tr:hover td { background: #F5F7FA; }
+.tm-modal-overlay {
+  position: fixed; inset: 0; z-index: 99980; background: rgba(15, 23, 42, 0.5);
+  display: flex; align-items: center; justify-content: center; padding: 16px;
+}
+.tm-modal {
+  width: 100%; max-width: 480px; background: #FFFFFF; border: 1.5px solid #283655;
+  border-radius: 16px; overflow: hidden; box-shadow: 0 24px 60px rgba(15,23,42,0.28);
+}
+.tm-toast {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 99999;
+  background: #283655; color: #FFFFFF; padding: 10px 18px; border-radius: 999px;
+  font-size: 12.5px; font-weight: 800; box-shadow: 0 10px 26px rgba(40,54,85,0.28);
+  transition: opacity 0.2s; pointer-events: none;
+}
+
 </style>
 </head>
 <body class="dp-general-mode">
@@ -8776,23 +8923,23 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
-<script src="database/class_vocab_data.js?v=20261212_0203"></script>
-<script src="database/jlpt_vocab_all.js?v=20261212_0203" async fetchpriority="low"></script>
-<script src="database/modern_slang_data.js?v=20261212_0203"></script>
-<script src="database/dictionary_data.js?v=20261212_0203" async fetchpriority="low"></script>
-<script src="js/smart_dictionary.js?v=20261212_0203"></script>
-<script src="js/data.js?v=20261212_0203"></script>
-<script src="auth.js?v=20261212_0203"></script>
-<script src="user_progress.js?v=20261212_0203"></script>
-<script src="js/lesson_hub.js?v=20261212_0203"></script>
+<script src="database/class_vocab_data.js?v=20261212_0320"></script>
+<script src="database/jlpt_vocab_all.js?v=20261212_0320" async fetchpriority="low"></script>
+<script src="database/modern_slang_data.js?v=20261212_0320"></script>
+<script src="database/dictionary_data.js?v=20261212_0320" async fetchpriority="low"></script>
+<script src="js/smart_dictionary.js?v=20261212_0320"></script>
+<script src="js/data.js?v=20261212_0320"></script>
+<script src="auth.js?v=20261212_0320"></script>
+<script src="user_progress.js?v=20261212_0320"></script>
+<script src="js/lesson_hub.js?v=20261212_0320"></script>
 
-<script src="database/kanji_practice_sheets_data.js?v=20261212_0203"></script>
-<script src="database/kanji_writing_quiz_data.js?v=20261212_0203"></script>
-<script src="database/kanji_daily_quiz_dataset.js?v=20261212_0203" defer onload="if(window._onKanjiDailyDataReady) window._onKanjiDailyDataReady();"></script>
-<script src="database/jlpt_kanji_data.js?v=20261212_0203"></script>
-<script src="js/kanji_engine.js?v=20261212_0203"></script>
+<script src="database/kanji_practice_sheets_data.js?v=20261212_0320"></script>
+<script src="database/kanji_writing_quiz_data.js?v=20261212_0320"></script>
+<script src="database/kanji_daily_quiz_dataset.js?v=20261212_0320" defer onload="if(window._onKanjiDailyDataReady) window._onKanjiDailyDataReady();"></script>
+<script src="database/jlpt_kanji_data.js?v=20261212_0320"></script>
+<script src="js/kanji_engine.js?v=20261212_0320"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" async fetchpriority="low"></script>
-<script src="js/kana_print_sheet_engine.js?v=20261212_0203"></script>
+<script src="js/kana_print_sheet_engine.js?v=20261212_0320"></script>
 
 <script>
 
@@ -22006,20 +22153,104 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
 
-  let dpStudentFilterMode = 'all';
+  const TM_ICONS = {
+    users: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+    pencil: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>',
+    trash: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>',
+    eyeOff: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>',
+    search: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
+    plus: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
+    book: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+    layers: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
+    fileText: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',
+    layoutSplit: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>',
+    table: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="9" x2="9" y2="21"/></svg>',
+    globe: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
+    helpCircle: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+    check: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+    alertTriangle: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+    x: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>'
+  };
+
+  const TM_LANG_META = {
+    en:    { code: 'EN', country: '英語圏', label: 'EN 英語', search: '英語 en english アメリカ イギリス カナダ オーストラリア' },
+    zh_HK: { code: 'HK', country: '香港',   label: 'HK 広東語', search: '香港 広東語 hk cantonese' },
+    zh_TW: { code: 'TW', country: '台湾',   label: 'TW 台湾華語', search: '台湾 繁体 台湾華語 tw taiwan' },
+    ko:    { code: 'KR', country: '韓国',   label: 'KR 韓国語', search: '韓国 韓国語 kr ko korea' },
+    zh_CN: { code: 'CN', country: '中国',   label: 'CN 簡体字', search: '中国 簡体 cn china' },
+    fr:    { code: 'FR', country: 'フランス', label: 'FR 仏語', search: 'フランス 仏語 fr france' },
+    ja:    { code: 'JA', country: '日本',   label: 'JA 日本語', search: '日本 日本語 ja japan' }
+  };
+
+  let dpStudentFilterMode = 'active'; // active | hw | hidden | all
+  let dpStudentLangFilter = 'all';
   let dpStudentSearchQuery = '';
+  let dpTeacherLayoutMode = 'A'; // A (default 2-pane) | C (table)
+  let dpTeacherRightTab = 'review'; // review | quickWord
+  let dpTeacherQuickWordMode = 'paste'; // paste | single
+  let dpTeacherDraftDate = new Date().toISOString().slice(0, 10);
+  let dpTeacherDraftTitle = '';
+  let dpTeacherDraftComment = '';
+  let dpTeacherDraftPayload = '';
+  let dpTeacherQuickPaste = '';
+  const dpTeacherCheckedIds = new Set();
   const dpMemoSaveTimers = {};
 
+  function dpShowTmToast(msg) {
+    let el = document.getElementById('tm-live-toast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'tm-live-toast';
+      el.className = 'tm-toast';
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.opacity = '1';
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.opacity = '0'; }, 3000);
+  }
+
   window.dpSetStudentFilterMode = function(mode) {
-    dpStudentFilterMode = mode === 'hw' ? 'hw' : 'all';
+    dpStudentFilterMode = ['active', 'hw', 'hidden', 'all'].includes(mode) ? mode : 'active';
+    dpRenderTeacherStudentsPanel();
+  };
+
+  window.dpSetStudentLangFilter = function(lang) {
+    dpStudentLangFilter = lang || 'all';
+    dpRenderTeacherStudentsPanel();
+  };
+
+  window.dpSetTeacherLayoutMode = function(mode) {
+    dpTeacherLayoutMode = mode === 'C' ? 'C' : 'A';
+    dpRenderTeacherStudentsPanel();
+  };
+
+  window.dpSetTeacherRightTab = function(tab) {
+    dpTeacherRightTab = tab === 'quickWord' ? 'quickWord' : 'review';
+    dpRenderTeacherStudentsPanel();
+  };
+
+  window.dpSetTeacherQuickWordMode = function(mode) {
+    dpTeacherQuickWordMode = mode === 'single' ? 'single' : 'paste';
+    dpRenderTeacherStudentsPanel();
+  };
+
+  window.dpToggleTableStudentCheck = function(sid) {
+    const id = String(sid || '');
+    if (!id) return;
+    if (dpTeacherCheckedIds.has(id)) dpTeacherCheckedIds.delete(id);
+    else dpTeacherCheckedIds.add(id);
     dpRenderTeacherStudentsPanel();
   };
 
   window.dpFilterTeacherStudents = function(q) {
     dpStudentSearchQuery = String(q || '');
-    const grid = document.getElementById('dp-teacher-students-grid');
-    if (grid) {
-      grid.innerHTML = dpBuildTeacherStudentsGridHtml();
+    const roster = document.getElementById('dp-tm-roster-list');
+    const tbody = document.getElementById('dp-tm-table-body');
+    if (roster) {
+      roster.innerHTML = dpBuildTmRosterRowsHtml();
+    } else if (tbody) {
+      tbody.innerHTML = dpBuildTmTableRowsHtml();
     } else {
       dpRenderTeacherStudentsPanel();
     }
@@ -22033,14 +22264,21 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     window.location.href = 'mypage.html?tab=' + encodeURIComponent(tab);
   };
 
+  window.dpOpenStudentCards = function(studentId) {
+    if (window.AppAuth && typeof window.AppAuth.switchTeacherTargetStudent === 'function') {
+      window.AppAuth.switchTeacherTargetStudent(studentId);
+    }
+    window.location.href = 'index.html';
+  };
+
   window.dpSaveStudentNextMemo = function(studentId, val) {
     if (!window.AppAuth || typeof window.AppAuth.saveTeacherStudentNote !== 'function') return;
     window.AppAuth.saveTeacherStudentNote(studentId, { memo: val });
     const tag = document.getElementById('dp-stu-memo-saved-' + studentId);
     if (tag) {
-      tag.classList.add('is-visible');
+      tag.textContent = '保存しました';
       clearTimeout(dpMemoSaveTimers[studentId]);
-      dpMemoSaveTimers[studentId] = setTimeout(() => tag.classList.remove('is-visible'), 1300);
+      dpMemoSaveTimers[studentId] = setTimeout(() => { tag.textContent = '入力すると自動保存'; }, 1400);
     }
   };
 
@@ -22059,20 +22297,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       if (Array.isArray(hwList)) {
         hwList.forEach(hw => {
           if (hw && hw.completed && !hw.teacherChecked) {
-            const parts = [];
-            if (hw.quizScore !== null && hw.quizScore !== undefined && hw.quizTotal) {
-              parts.push(`${hw.quizScore}/${hw.quizTotal}`);
-            } else if (hw.score) {
-              parts.push(String(hw.score));
-            }
-            if (hw.readAloudDone) parts.push('音読済');
-            items.push({
-              kind: 'homework',
-              id: hw.id || '',
-              title: hw.title || '宿題提出',
-              meta: parts.join(' · '),
-              lessonUrl: hw.lessonUrl || ''
-            });
+            items.push({ kind: 'homework', id: hw.id || '', title: hw.title || '宿題提出' });
           }
         });
       }
@@ -22082,13 +22307,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       if (Array.isArray(diaries)) {
         diaries.forEach(d => {
           if (d && d.status !== 'reviewed') {
-            items.push({
-              kind: 'diary',
-              id: d.id || '',
-              title: d.mode === 'photo' ? '写真日記の提出' : '日記の提出',
-              meta: d.date || '',
-              lessonUrl: ''
-            });
+            items.push({ kind: 'diary', id: d.id || '', title: d.mode === 'photo' ? '写真日記の提出' : '日記の提出' });
           }
         });
       }
@@ -22096,81 +22315,405 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     return items;
   }
 
-  function dpBuildTeacherStudentsGridHtml() {
-    if (!window.AppAuth || typeof window.AppAuth.getStudents !== 'function') return '';
-    const allStudents = window.AppAuth.getStudents()
-      .filter(s => s && s.id && s.id !== 'haku' && s.id !== 'admin');
-    const cur = window.AppAuth.getCurrentStudent ? window.AppAuth.getCurrentStudent() : null;
-    const curId = cur ? String(cur.id) : 'haku';
+  function dpGetFilteredTeacherStudents() {
+    if (!window.AppAuth || typeof window.AppAuth.getStudents !== 'function') return [];
+    const all = window.AppAuth.getStudents().filter(s => s && s.id && s.id !== 'haku' && s.id !== 'admin');
     const q = dpStudentSearchQuery.trim().toLowerCase();
-
-    const rows = allStudents.map(s => {
+    return all.map(s => {
       const sub = window.AppAuth.getStudentSubmissionSummary ? window.AppAuth.getStudentSubmissionSummary(s.id) : null;
       const hwItems = dpGetStudentSubmittedItems(s.id);
       const hasHw = !!(sub && sub.hasGreenSubmission) || hwItems.length > 0;
       const hwCount = Math.max(sub ? sub.greenCount : 0, hwItems.length);
-      return { s, sub, hwItems, hasHw, hwCount };
+      const note = window.AppAuth.getTeacherStudentNote ? window.AppAuth.getTeacherStudentNote(s.id) : { memo: '' };
+      return { s, hasHw, hwCount, memo: (note && note.memo) || '' };
     }).filter(r => {
-      if (dpStudentFilterMode === 'hw' && !r.hasHw) return false;
+      const isHidden = !!r.s.hidden;
+      if (dpStudentFilterMode === 'active' && isHidden) return false;
+      if (dpStudentFilterMode === 'hidden' && !isHidden) return false;
+      if (dpStudentFilterMode === 'hw' && (isHidden || !r.hasHw)) return false;
+      if (dpStudentLangFilter !== 'all' && (r.s.lang || 'en') !== dpStudentLangFilter) return false;
       if (!q) return true;
-      return `${r.s.name} ${r.s.id}`.toLowerCase().includes(q);
+      const lm = TM_LANG_META[r.s.lang] || TM_LANG_META.en;
+      const hiddenKey = isHidden ? '非表示 hidden 休会' : '表示中 active';
+      const hay = `${r.s.name} ${r.s.id} ${lm.country} ${lm.label} ${lm.search} ${hiddenKey} ${r.memo} ${r.s.profileNote || ''}`.toLowerCase();
+      return hay.includes(q);
     }).sort((a, b) => {
       if (a.hasHw !== b.hasHw) return a.hasHw ? -1 : 1;
       return String(a.s.id).localeCompare(String(b.s.id));
     });
+  }
 
-    if (rows.length === 0) {
-      return `<div style="grid-column:1 / -1; padding:24px; text-align:center; color:#6E7B91; font-size:0.82rem; font-weight:600; background:#F5F7FA; border-radius:10px; border:1px solid #D9DFEA;">
-        ${dpStudentFilterMode === 'hw' ? '現在、未確認の宿題提出がある生徒はいません' : '一致する生徒が見つかりません'}
-      </div>`;
-    }
+  function dpCloseTmModal() {
+    const ov = document.getElementById('tm-modal-overlay');
+    if (ov) ov.remove();
+  }
+  window.dpCloseTmModal = dpCloseTmModal;
 
-    return rows.map(({ s, hwItems, hasHw, hwCount }) => {
-      const sid = String(s.id);
-      const note = window.AppAuth.getTeacherStudentNote ? window.AppAuth.getTeacherStudentNote(sid) : { memo: '' };
-      const isSel = curId === sid;
-      const openTab = hasHw ? 'homework' : 'review';
+  function dpOpenTmModal(innerHtml) {
+    dpCloseTmModal();
+    const ov = document.createElement('div');
+    ov.id = 'tm-modal-overlay';
+    ov.className = 'tm-modal-overlay';
+    ov.onclick = dpCloseTmModal;
+    ov.innerHTML = `<div class="tm-modal" onclick="event.stopPropagation()">${innerHtml}</div>`;
+    document.body.appendChild(ov);
+  }
 
-      const hwBlockHtml = hasHw ? `
-        <div class="dp-stu-hw-box" data-student-hw-alert="${dpEscapeHtml(sid)}">
-          ${hwItems.length > 0 ? hwItems.slice(0, 2).map(it => `
-            <div class="dp-stu-hw-row">
-              <span class="dp-stu-hw-title">${dpEscapeHtml(it.title)}${it.meta ? `（${dpEscapeHtml(it.meta)}）` : ''}</span>
-              <span class="dp-stu-hw-actions">
-                <button type="button" class="dp-stu-hw-btn" onclick="dpOpenStudentDetail('${dpEscapeHtml(sid)}', 'homework')">確認 →</button>
-                ${it.kind === 'homework' ? `<button type="button" class="dp-stu-hw-btn" onclick="dpMarkStudentHwChecked('${dpEscapeHtml(sid)}', '${dpEscapeHtml(it.id)}')">確認済</button>` : ''}
-              </span>
-            </div>
-          `).join('') : `
-            <div class="dp-stu-hw-row">
-              <span class="dp-stu-hw-title">未確認の宿題・日記提出あり（${hwCount}件）</span>
-              <span class="dp-stu-hw-actions">
-                <button type="button" class="dp-stu-hw-btn" onclick="dpOpenStudentDetail('${dpEscapeHtml(sid)}', 'homework')">確認 →</button>
-              </span>
-            </div>
-          `}
+  window.dpOpenPasteHelpModal = function() {
+    dpOpenTmModal(`
+      <div class="tm-band">
+        <span style="display:inline-flex;align-items:center;gap:6px;">${TM_ICONS.helpCircle}<span>データ貼り付け</span></span>
+        <button type="button" onclick="dpCloseTmModal()" style="background:none;border:none;color:#fff;cursor:pointer;display:inline-flex;">${TM_ICONS.x}</button>
+      </div>
+      <div style="padding:22px 20px; font-size:13.5px; font-weight:700; color:#1F2D3D;">説明</div>
+      <div style="padding:0 20px 16px; display:flex; justify-content:flex-end;">
+        <button type="button" class="tm-btn-primary" onclick="dpCloseTmModal()">閉じる</button>
+      </div>
+    `);
+  };
+
+  window.dpOpenAddStudentModal = function() {
+    const nextId = (window.AppAuth && typeof window.AppAuth.getNextStudentId === 'function') ? window.AppAuth.getNextStudentId() : '0029';
+    const randPass = String(Math.floor(1000 + Math.random() * 9000));
+    dpOpenTmModal(`
+      <div class="tm-band">
+        <span style="display:inline-flex;align-items:center;gap:6px;">${TM_ICONS.plus}<span>新規生徒を追加</span></span>
+        <button type="button" onclick="dpCloseTmModal()" style="background:none;border:none;color:#fff;cursor:pointer;display:inline-flex;">${TM_ICONS.x}</button>
+      </div>
+      <form onsubmit="dpSubmitAddStudent(event, '${dpEscapeHtml(nextId)}')" style="padding:18px 20px; display:flex; flex-direction:column; gap:12px;">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div>
+            <label class="tm-label">生徒の名前 *</label>
+            <input name="name" required class="tm-input" placeholder="例：Alex / ミンジュ" />
+          </div>
+          <div>
+            <label class="tm-label">国・言語 *</label>
+            <select name="lang" class="tm-select" style="width:100%;">
+              ${Object.entries(TM_LANG_META).map(([k, m]) => `<option value="${k}">${m.label}（${m.country}）</option>`).join('')}
+            </select>
+          </div>
         </div>
-      ` : '';
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; background:#F2F5FA; border:1px solid #C0CCE0; border-radius:10px; padding:10px 12px;">
+          <div>
+            <label class="tm-label" style="margin-bottom:4px;">生徒ID（自動）</label>
+            <input value="${dpEscapeHtml(nextId)}" readonly class="tm-input" style="background:#EEF2F8; font-family:monospace; font-weight:800;" />
+          </div>
+          <div>
+            <label class="tm-label" style="margin-bottom:4px;">パスワード</label>
+            <input name="passcode" value="${randPass}" required class="tm-input" style="font-family:monospace; font-weight:800;" />
+          </div>
+        </div>
+        <div>
+          <label class="tm-label">基本情報（レベル・目標・メモなど）</label>
+          <textarea name="profileNote" rows="2" class="tm-textarea" placeholder="例：N3目標・旅行の話題が好き..."></textarea>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:8px; padding-top:8px; border-top:1px solid #DCE3EE;">
+          <button type="button" class="tm-btn-soft" onclick="dpCloseTmModal()">キャンセル</button>
+          <button type="submit" class="tm-btn-primary">登録する</button>
+        </div>
+      </form>
+    `);
+  };
 
-      return `
-        <div class="dp-stu-card ${isSel ? 'is-selected' : ''} ${hasHw ? 'has-hw' : ''}" data-student-card="${dpEscapeHtml(sid)}">
-          <div class="dp-stu-head">
-            <button type="button" class="dp-stu-name-btn" onclick="dpOpenStudentDetail('${dpEscapeHtml(sid)}', '${openTab}')">
-              <span class="dp-stu-name">${dpEscapeHtml(s.name)}</span>
-              <span class="dp-stu-id">${dpEscapeHtml(sid)}</span>
-              ${hasHw ? `<span class="dp-student-sub-dot">宿題 ${hwCount}件</span>` : ''}
-            </button>
-            <button type="button" class="dp-stu-open-btn" onclick="dpOpenStudentDetail('${dpEscapeHtml(sid)}', '${openTab}')">開く →</button>
+  window.dpSubmitAddStudent = function(e, nextId) {
+    e.preventDefault();
+    if (!window.AppAuth || typeof window.AppAuth.addStudent !== 'function') return;
+    const fd = new FormData(e.target);
+    const added = window.AppAuth.addStudent({
+      id: nextId,
+      name: fd.get('name'),
+      lang: fd.get('lang'),
+      passcode: fd.get('passcode'),
+      profileNote: fd.get('profileNote')
+    });
+    if (added) {
+      dpCloseTmModal();
+      dpSwitchStudentFromPanel(added.id);
+      dpShowTmToast(`新規生徒「${added.name}（ID: ${added.id}）」を登録しました`);
+    }
+  };
+
+  window.dpOpenEditStudentModal = function(studentId, ev) {
+    if (ev) ev.stopPropagation();
+    if (!window.AppAuth || typeof window.AppAuth.getStudents !== 'function') return;
+    const s = window.AppAuth.getStudents().find(x => x && String(x.id) === String(studentId));
+    if (!s) return;
+    dpOpenTmModal(`
+      <div class="tm-band">
+        <span style="display:inline-flex;align-items:center;gap:6px;">${TM_ICONS.pencil}<span>生徒情報の編集</span></span>
+        <button type="button" onclick="dpCloseTmModal()" style="background:none;border:none;color:#fff;cursor:pointer;display:inline-flex;">${TM_ICONS.x}</button>
+      </div>
+      <form onsubmit="dpSubmitEditStudent(event, '${dpEscapeHtml(s.id)}')" style="padding:18px 20px; display:flex; flex-direction:column; gap:12px;">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div>
+            <label class="tm-label">生徒の名前</label>
+            <input name="name" value="${dpEscapeHtml(s.name)}" required class="tm-input" />
           </div>
-          ${hwBlockHtml}
-          <div class="dp-stu-memo-wrap">
-            <div class="dp-stu-memo-head">
-              <label for="dp-stu-memo-${dpEscapeHtml(sid)}">次回授業メモ</label>
-              <span id="dp-stu-memo-saved-${dpEscapeHtml(sid)}" class="dp-stu-memo-saved">保存しました</span>
+          <div>
+            <label class="tm-label">国・言語</label>
+            <select name="lang" class="tm-select" style="width:100%;">
+              ${Object.entries(TM_LANG_META).map(([k, m]) => `<option value="${k}" ${(s.lang || 'en') === k ? 'selected' : ''}>${m.label}（${m.country}）</option>`).join('')}
+            </select>
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; background:#F2F5FA; border:1px solid #C0CCE0; border-radius:10px; padding:10px 12px;">
+          <div>
+            <label class="tm-label" style="margin-bottom:4px;">生徒ID</label>
+            <input value="${dpEscapeHtml(s.id)}" readonly class="tm-input" style="background:#EEF2F8; font-family:monospace; font-weight:800;" />
+          </div>
+          <div>
+            <label class="tm-label" style="margin-bottom:4px;">パスワード</label>
+            <input name="passcode" value="${dpEscapeHtml(s.passcode || '')}" required class="tm-input" style="font-family:monospace; font-weight:800;" />
+          </div>
+        </div>
+        <div>
+          <label class="tm-label">基本情報（レベル・目標・趣味・メモなど）</label>
+          <textarea name="profileNote" rows="3" class="tm-textarea" placeholder="生徒の基本情報や授業メモを入力...">${dpEscapeHtml(s.profileNote || '')}</textarea>
+        </div>
+        <label style="display:flex; align-items:flex-start; gap:9px; padding:10px 12px; border-radius:10px; background:#F2F5FA; border:1px solid #C0CCE0; cursor:pointer; font-size:12px;">
+          <input type="checkbox" name="hidden" ${s.hidden ? 'checked' : ''} style="margin-top:2px; accent-color:#283655;" />
+          <span><strong style="color:#283655; display:inline-flex; align-items:center; gap:5px;">${TM_ICONS.eyeOff}この生徒を一覧から非表示にする</strong><br><span style="color:#5A6B82;">データは消えず、フィルタや「非表示」検索からいつでも戻せます。</span></span>
+        </label>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding-top:10px; border-top:1px solid #DCE3EE;">
+          <button type="button" class="tm-btn-danger-outline" onclick="dpOpenDeleteConfirmModal('${dpEscapeHtml(s.id)}')">${TM_ICONS.trash}<span>生徒を削除</span></button>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="tm-btn-soft" onclick="dpCloseTmModal()">キャンセル</button>
+            <button type="submit" class="tm-btn-primary">保存する</button>
+          </div>
+        </div>
+      </form>
+    `);
+  };
+
+  window.dpSubmitEditStudent = function(e, sid) {
+    e.preventDefault();
+    if (!window.AppAuth || typeof window.AppAuth.updateStudentProfile !== 'function') return;
+    const fd = new FormData(e.target);
+    const updated = window.AppAuth.updateStudentProfile(sid, {
+      name: fd.get('name'),
+      lang: fd.get('lang'),
+      passcode: fd.get('passcode'),
+      profileNote: fd.get('profileNote'),
+      hidden: fd.get('hidden') === 'on'
+    });
+    dpCloseTmModal();
+    dpSyncTeacherModeUI();
+    dpRenderTeacherStudentsPanel();
+    if (updated) dpShowTmToast(`${updated.name} の生徒情報を更新しました`);
+  };
+
+  window.dpOpenDeleteConfirmModal = function(sid) {
+    const s = (window.AppAuth && window.AppAuth.getStudents) ? window.AppAuth.getStudents().find(x => x && String(x.id) === String(sid)) : null;
+    dpOpenTmModal(`
+      <div style="padding:22px 20px; display:flex; flex-direction:column; gap:16px;">
+        <div style="display:flex; align-items:flex-start; gap:12px;">
+          <div style="width:38px; height:38px; border-radius:999px; background:#FEF2F2; border:1px solid #FECACA; color:#DC2626; display:flex; align-items:center; justify-content:center; flex-shrink:0;">${TM_ICONS.alertTriangle}</div>
+          <div>
+            <div style="font-size:14px; font-weight:800; color:#1F2D3D;">本当に削除してもいいですか？復元できません</div>
+            <div style="font-size:12px; color:#5A6B82; margin-top:6px; line-height:1.6;">
+              対象：<strong>${dpEscapeHtml(s ? s.name : sid)}（ID: ${dpEscapeHtml(sid)}）</strong><br>
+              一時的に名簿から隠したいだけの場合は「非表示」をおすすめします。
             </div>
-            <textarea id="dp-stu-memo-${dpEscapeHtml(sid)}" class="dp-stu-memo-input" rows="2" placeholder="次回授業メモ..." oninput="dpSaveStudentNextMemo('${dpEscapeHtml(sid)}', this.value)">${dpEscapeHtml(note && note.memo ? note.memo : '')}</textarea>
           </div>
-        </div>`;
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:8px; padding-top:12px; border-top:1px solid #DCE3EE;">
+          <button type="button" class="tm-btn-soft" onclick="dpOpenEditStudentModal('${dpEscapeHtml(sid)}')">戻る</button>
+          <button type="button" onclick="dpConfirmDeleteStudent('${dpEscapeHtml(sid)}')" style="background:#DC2626; color:#FFFFFF; border:none; border-radius:9px; padding:8px 15px; font-size:12.5px; font-weight:800; cursor:pointer; display:inline-flex; align-items:center; gap:6px;">${TM_ICONS.trash}<span>完全に削除する</span></button>
+        </div>
+      </div>
+    `);
+  };
+
+  window.dpConfirmDeleteStudent = function(sid) {
+    if (!window.AppAuth || typeof window.AppAuth.deleteStudent !== 'function') return;
+    window.AppAuth.deleteStudent(sid);
+    dpTeacherCheckedIds.delete(String(sid));
+    dpCloseTmModal();
+    dpSyncTeacherModeUI();
+    dpRenderTeacherStudentsPanel();
+    dpShowTmToast('生徒を削除しました');
+  };
+
+  window.dpOpenBatchDistributeModal = function() {
+    const ids = Array.from(dpTeacherCheckedIds);
+    if (!ids.length) return;
+    dpOpenTmModal(`
+      <div class="tm-band">
+        <span style="display:inline-flex;align-items:center;gap:6px;">${TM_ICONS.plus}<span>選択中の ${ids.length}名 にまとめて単語配布</span></span>
+        <button type="button" onclick="dpCloseTmModal()" style="background:none;border:none;color:#fff;cursor:pointer;display:inline-flex;">${TM_ICONS.x}</button>
+      </div>
+      <form onsubmit="dpSubmitBatchDistribute(event)" style="padding:18px 20px; display:flex; flex-direction:column; gap:12px;">
+        <div class="tm-label" style="margin-bottom:0;">
+          <span>データ貼り付け</span>
+          <button type="button" class="tm-help-btn" onclick="dpOpenPasteHelpModal()" title="使い方">${TM_ICONS.helpCircle}</button>
+        </div>
+        <textarea name="rawData" rows="5" required class="tm-textarea" style="font-family:monospace;" placeholder="ここにデータを貼り付けると、選択中の全員のフラッシュカードに追加されます"></textarea>
+        <div style="display:flex; justify-content:flex-end; gap:8px; padding-top:8px; border-top:1px solid #DCE3EE;">
+          <button type="button" class="tm-btn-soft" onclick="dpCloseTmModal()">キャンセル</button>
+          <button type="submit" class="tm-btn-primary">全員に追加する</button>
+        </div>
+      </form>
+    `);
+  };
+
+  window.dpSubmitBatchDistribute = function(e) {
+    e.preventDefault();
+    const raw = (new FormData(e.target).get('rawData') || '').trim();
+    const ids = Array.from(dpTeacherCheckedIds);
+    if (!raw || !ids.length) return;
+    let totalAdded = 0;
+    if (window.LessonHub && typeof window.LessonHub.addWordsToStudentFromPanel === 'function') {
+      ids.forEach(sid => {
+        const res = window.LessonHub.addWordsToStudentFromPanel(sid, raw);
+        totalAdded += (res && res.count) ? res.count : 0;
+      });
+    }
+    dpCloseTmModal();
+    dpRenderTeacherStudentsPanel();
+    dpShowTmToast(`${ids.length}名のフラッシュカードへ追加しました（合計 ${totalAdded}件処理）`);
+  };
+
+  window.dpUpdateReviewDraftPreview = function(val) {
+    dpTeacherDraftPayload = String(val || '');
+    const box = document.getElementById('dp-tm-draft-preview');
+    if (!box) return;
+    if (!dpTeacherDraftPayload.trim() || !window.LessonHub || typeof window.LessonHub.parseTeacherPayload !== 'function') {
+      box.innerHTML = '';
+      return;
+    }
+    const parsed = window.LessonHub.parseTeacherPayload(dpTeacherDraftPayload);
+    if (!parsed || (!parsed.vocab.length && !parsed.grammar.length)) {
+      box.innerHTML = '';
+      return;
+    }
+    const chips = parsed.vocab.slice(0, 12).map(v => `<span style="background:#FFFFFF;border:1px solid #A1D6E2;border-radius:6px;padding:2px 8px;color:#1F2D3D;font-weight:700;">${dpEscapeHtml(v.word)}</span>`).join('');
+    box.innerHTML = `
+      <div class="tm-preview-ok">
+        <div style="display:flex;align-items:center;gap:6px;">${TM_ICONS.check}<span>認識OK：単語 ${parsed.vocab.length}語${parsed.grammar.length ? ` ／ 言い換え ${parsed.grammar.length}件` : ''}</span></div>
+        ${chips ? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;">${chips}</div>` : ''}
+      </div>
+    `;
+  };
+
+  window.dpSubmitTeacherReviewFromPanel = function(e, studentId) {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const dateVal = String(fd.get('date') || new Date().toISOString().slice(0, 10)).trim();
+    const titleVal = String(fd.get('title') || '').trim();
+    const commentVal = String(fd.get('teacherComment') || '').trim();
+    const rawVal = String(fd.get('rawData') || '').trim();
+    const autoCard = fd.get('autoCard') === 'on';
+    if (!rawVal && !commentVal) {
+      dpShowTmToast('データ貼り付け欄またはひとことを入力してください');
+      return;
+    }
+    if (window.LessonHub && typeof window.LessonHub.publishReviewFromTeacherPanel === 'function') {
+      const res = window.LessonHub.publishReviewFromTeacherPanel(studentId, {
+        date: dateVal,
+        title: titleVal,
+        teacherComment: commentVal,
+        rawData: rawVal,
+        autoSaveCards: autoCard
+      });
+      if (res && res.ok) {
+        dpTeacherDraftTitle = '';
+        dpTeacherDraftComment = '';
+        dpTeacherDraftPayload = '';
+        dpRenderTeacherStudentsPanel();
+        dpShowTmToast(`復習ノートを保存しました${autoCard && res.vocabCount ? `（カードにも ${res.vocabCount}語 保存）` : ''}`);
+      } else {
+        dpShowTmToast('データの形式を確認してください');
+      }
+    }
+  };
+
+  window.dpSubmitTeacherQuickPaste = function(e, studentId) {
+    e.preventDefault();
+    const raw = String(new FormData(e.target).get('rawData') || '').trim();
+    if (!raw) return;
+    if (window.LessonHub && typeof window.LessonHub.addWordsToStudentFromPanel === 'function') {
+      const res = window.LessonHub.addWordsToStudentFromPanel(studentId, raw);
+      dpTeacherQuickPaste = '';
+      dpRenderTeacherStudentsPanel();
+      dpShowTmToast(`${res.count || 0}語をフラッシュカードへ追加しました`);
+    }
+  };
+
+  window.dpSubmitTeacherQuickSingle = function(e, studentId) {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const jp = String(fd.get('jp') || '').trim();
+    const reading = String(fd.get('reading') || '').trim();
+    const meaning = String(fd.get('meaning') || '').trim();
+    if (!jp || !meaning) return;
+    if (window.LessonHub && typeof window.LessonHub.addWordsToStudentFromPanel === 'function') {
+      window.LessonHub.addWordsToStudentFromPanel(studentId, [{ word: jp, reading: reading || jp, native: meaning, en: meaning }]);
+      e.target.reset();
+      dpRenderTeacherStudentsPanel();
+      dpShowTmToast(`「${jp}」をフラッシュカードへ追加しました`);
+    }
+  };
+
+  function dpBuildTmRosterRowsHtml() {
+    const rows = dpGetFilteredTeacherStudents();
+    const cur = window.AppAuth && window.AppAuth.getCurrentStudent ? window.AppAuth.getCurrentStudent() : null;
+    const curId = cur ? String(cur.id) : '';
+    if (!rows.length) {
+      return '<div style="padding:24px;text-align:center;font-size:12px;color:#5A6B82;">一致する生徒が見つかりません</div>';
+    }
+    return rows.map(({ s, hasHw, hwCount }) => {
+      const sid = String(s.id);
+      const lm = TM_LANG_META[s.lang] || TM_LANG_META.en;
+      const isSel = curId === sid;
+      return `
+        <div class="tm-roster-row ${isSel ? 'is-selected' : ''}" onclick="dpSwitchStudentFromPanel('${dpEscapeHtml(sid)}')" data-student-card="${dpEscapeHtml(sid)}">
+          <div style="min-width:0;">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span class="tm-roster-name">${dpEscapeHtml(s.name)}</span>
+              <span class="tm-lang-chip">${lm.country}</span>
+              ${s.hidden ? `<span class="tm-hidden-chip">${TM_ICONS.eyeOff}非表示</span>` : ''}
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+            ${hasHw ? `<span class="tm-hw-pill" data-student-hw-alert="${dpEscapeHtml(sid)}">宿題 ${hwCount}</span>` : ''}
+            <button type="button" class="tm-icon-btn" onclick="dpOpenEditStudentModal('${dpEscapeHtml(sid)}', event)" title="生徒情報の編集・非表示・削除">${TM_ICONS.pencil}</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function dpBuildTeacherStudentsGridHtml() {
+    return dpBuildTmRosterRowsHtml();
+  }
+
+  function dpBuildTmTableRowsHtml() {
+    const rows = dpGetFilteredTeacherStudents();
+    if (!rows.length) {
+      return '<tr><td colspan="6" style="padding:24px;text-align:center;color:#5A6B82;">一致する生徒が見つかりません</td></tr>';
+    }
+    return rows.map(({ s, hasHw, hwCount, memo }) => {
+      const sid = String(s.id);
+      const lm = TM_LANG_META[s.lang] || TM_LANG_META.en;
+      return `
+        <tr>
+          <td><input type="checkbox" ${dpTeacherCheckedIds.has(sid) ? 'checked' : ''} onchange="dpToggleTableStudentCheck('${dpEscapeHtml(sid)}')" style="accent-color:#283655;cursor:pointer;" /></td>
+          <td>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <strong style="color:#1F2D3D;">${dpEscapeHtml(s.name)}</strong>
+              <button type="button" class="tm-icon-btn" onclick="dpOpenEditStudentModal('${dpEscapeHtml(sid)}', event)" title="生徒情報の編集・非表示・削除">${TM_ICONS.pencil}</button>
+            </div>
+          </td>
+          <td style="white-space:nowrap;">${lm.country} (${lm.code})</td>
+          <td style="white-space:nowrap;">
+            ${s.hidden ? `<span class="tm-hidden-chip">${TM_ICONS.eyeOff}非表示</span>` : (hasHw ? `<span class="tm-hw-pill">宿題 ${hwCount}</span>` : '<span style="color:#5A6B82;">表示中</span>')}
+          </td>
+          <td style="color:#5A6B82; max-width:260px;">${dpEscapeHtml(memo) || '-'}</td>
+          <td style="text-align:right;white-space:nowrap;">
+            <button type="button" class="tm-btn-outline" style="padding:5px 11px;" onclick="dpSwitchStudentFromPanel('${dpEscapeHtml(sid)}'); dpSetTeacherLayoutMode('A');">開く</button>
+          </td>
+        </tr>
+      `;
     }).join('');
   }
 
@@ -22180,89 +22723,203 @@ Advice: Explanation in ${targetLangName} why it is corrected.
 
     const allStudents = (typeof window.AppAuth.getStudents === 'function' ? window.AppAuth.getStudents() : [])
       .filter(s => s && s.id && s.id !== 'haku' && s.id !== 'admin');
-    const cur = window.AppAuth.getCurrentStudent ? window.AppAuth.getCurrentStudent() : null;
-    const curId = cur ? String(cur.id) : 'haku';
-    const isTarget = cur && curId !== 'haku' && curId !== 'admin';
-    const subAll = (typeof window.AppAuth.getAllSubmissionsSummary === 'function') ? window.AppAuth.getAllSubmissionsSummary() : { studentsWithGreen: [], totalGreenCount: 0 };
-    const hwStudentCount = (subAll.studentsWithGreen || []).length;
+    const hiddenCount = allStudents.filter(s => s.hidden).length;
+    const rows = dpGetFilteredTeacherStudents();
 
-    const langLabels = { en: 'English', ko: '한국어', zh_TW: '繁體中文', zh_CN: '简体中文', zh_HK: '粵語', fr: 'Français', es: 'Español', de: 'Deutsch', id: 'Indonesia', vi: 'Tiếng Việt', th: 'ไทย' };
+    let cur = window.AppAuth.getCurrentStudent ? window.AppAuth.getCurrentStudent() : null;
+    if (!cur || !cur.id || cur.id === 'haku' || cur.id === 'admin') {
+      const firstActive = allStudents.find(s => !s.hidden) || allStudents[0] || null;
+      if (firstActive && typeof window.AppAuth.switchTeacherTargetStudent === 'function') {
+        window.AppAuth.switchTeacherTargetStudent(firstActive.id);
+        cur = window.AppAuth.getCurrentStudent();
+      }
+    }
+    const curId = cur && cur.id ? String(cur.id) : '';
+    const curRecord = allStudents.find(s => String(s.id) === curId) || cur || { id: '', name: '生徒未選択', lang: 'en' };
+    const curLm = TM_LANG_META[curRecord.lang] || TM_LANG_META.en;
+    const curNote = (curId && window.AppAuth.getTeacherStudentNote) ? window.AppAuth.getTeacherStudentNote(curId) : { memo: '' };
+    const curSub = (curId && window.AppAuth.getStudentSubmissionSummary) ? window.AppAuth.getStudentSubmissionSummary(curId) : null;
+    const curHwCount = curSub ? (curSub.greenCount || 0) : 0;
 
     stage.innerHTML = `
-      <!-- 一番上：ログアウト不要・1タップ生徒切り替えカード -->
-      <div class="dp-student-switch-bar" id="dp-teacher-student-switcher-top">
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; padding-bottom:12px; border-bottom:1px solid #EEF2F7;">
-          <div>
-            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-              <span style="background:#283655; color:#FFFFFF; font-size:0.68rem; font-weight:800; padding:2px 9px; border-radius:6px;">生徒切り替え</span>
-              <span style="font-size:1rem; font-weight:800; color:#1E1F26;">ログアウト不要で全画面の生徒を切り替え</span>
+      <div class="tm-wrap">
+        <!-- コントロールバー（A標準 ⇔ C一覧・国/非表示フィルタ・新規生徒・通常画面・ログアウト） -->
+        <div class="tm-toolbar" id="dp-teacher-student-switcher-top">
+          <div class="tm-toolbar-left">
+            <div class="tm-seg">
+              <button type="button" class="tm-seg-btn ${dpTeacherLayoutMode === 'A' ? 'is-active' : ''}" onclick="dpSetTeacherLayoutMode('A')">${TM_ICONS.layoutSplit}<span>2ペイン（標準）</span></button>
+              <button type="button" class="tm-seg-btn ${dpTeacherLayoutMode === 'C' ? 'is-active' : ''}" onclick="dpSetTeacherLayoutMode('C')">${TM_ICONS.table}<span>一覧テーブル</span></button>
             </div>
-            <div style="font-size:0.76rem; color:#6E7B91; margin-top:3px;">
-              現在選択中：<strong style="color:#1E1F26;">${isTarget ? `${dpEscapeHtml(cur.name)} さん (ID: ${dpEscapeHtml(cur.id)}・${langLabels[cur.lang] || cur.lang || 'EN'})` : 'ハク先生（生徒未選択）'}</strong>
+            <div style="display:inline-flex;align-items:center;gap:6px;">
+              <span style="color:#4D648D;display:inline-flex;">${TM_ICONS.globe}</span>
+              <select class="tm-select" onchange="dpSetStudentLangFilter(this.value)" aria-label="国・言語で絞り込み">
+                <option value="all" ${dpStudentLangFilter === 'all' ? 'selected' : ''}>すべての国・言語</option>
+                ${Object.entries(TM_LANG_META).map(([k, m]) => `<option value="${k}" ${dpStudentLangFilter === k ? 'selected' : ''}>${m.country}（${m.code}）</option>`).join('')}
+              </select>
             </div>
-          </div>
-          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="dp-btn-outline" style="padding:7px 12px; font-size:0.75rem;" onclick="dpToggleTeacherGeneralView()">通常画面を見る</button>
-            <button type="button" class="dp-btn-outline" style="padding:7px 12px; font-size:0.75rem; color:#B91C1C; border-color:#FECACA;" onclick="dpTeacherLogout()">先生ログアウト</button>
-          </div>
-        </div>
-
-        <!-- ドロップダウン即切替 ＋ クイックアクション -->
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:14px;">
-          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <label for="dp-teacher-student-select" style="font-size:0.8rem; font-weight:800; color:#283655;">生徒を選択：</label>
-            <select id="dp-teacher-student-select" class="dp-student-select" onchange="dpSwitchStudentFromPanel(this.value)">
-              <option value="haku" ${!isTarget ? 'selected' : ''}>ハク先生（生徒未選択）</option>
-              ${allStudents.map(s => {
-                const sub = window.AppAuth.getStudentSubmissionSummary ? window.AppAuth.getStudentSubmissionSummary(s.id) : null;
-                const badge = sub && sub.greenCount > 0 ? ` [宿題${sub.greenCount}件]` : '';
-                return `<option value="${dpEscapeHtml(s.id)}" ${curId === String(s.id) ? 'selected' : ''}>${dpEscapeHtml(s.name)} (${dpEscapeHtml(s.id)} / ${langLabels[s.lang] || s.lang || 'EN'})${badge}</option>`;
-              }).join('')}
+            <select class="tm-select" onchange="dpSetStudentFilterMode(this.value)" aria-label="表示状態で絞り込み">
+              <option value="active" ${dpStudentFilterMode === 'active' ? 'selected' : ''}>表示中のみ</option>
+              <option value="hw" ${dpStudentFilterMode === 'hw' ? 'selected' : ''}>宿題提出あり</option>
+              <option value="hidden" ${dpStudentFilterMode === 'hidden' ? 'selected' : ''}>非表示のみ（${hiddenCount}名）</option>
+              <option value="all" ${dpStudentFilterMode === 'all' ? 'selected' : ''}>非表示を含め全員</option>
+            </select>
+            <select id="dp-teacher-student-select" class="dp-student-select" onchange="dpSwitchStudentFromPanel(this.value)" style="display:none;" aria-hidden="true">
+              <option value="haku">ハク先生</option>
+              ${allStudents.map(s => `<option value="${dpEscapeHtml(s.id)}" ${curId === String(s.id) ? 'selected' : ''}>${dpEscapeHtml(s.name)} (${dpEscapeHtml(s.id)})</option>`).join('')}
             </select>
           </div>
-          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <a href="textbooks.html" class="dp-btn-outline" style="padding:7px 12px; font-size:0.76rem;">テキスト →</a>
-            <a href="index.html" class="dp-btn-outline" style="padding:7px 12px; font-size:0.76rem;">カード →</a>
-            <a href="mypage.html?tab=review" class="dp-btn-outline" style="padding:7px 12px; font-size:0.76rem;">復習・板書 →</a>
+
+          <div class="tm-toolbar-right">
+            <button type="button" class="tm-btn-teal" onclick="dpOpenAddStudentModal()">${TM_ICONS.plus}<span>新規生徒を追加</span></button>
+            <button type="button" class="tm-btn-soft" onclick="dpToggleTeacherGeneralView()">通常画面を見る</button>
+            <button type="button" class="tm-btn-danger-outline" onclick="dpTeacherLogout()">先生ログアウト</button>
           </div>
         </div>
 
-        <!-- 1クリック生徒チップ一覧 -->
-        <div class="dp-student-chip-grid">
-          <button type="button" class="dp-student-chip ${!isTarget ? 'is-selected' : ''}" onclick="dpSwitchStudentFromPanel('haku')">
-            <span>ハク先生</span>
-          </button>
-          ${allStudents.map(s => {
-            const sub = window.AppAuth.getStudentSubmissionSummary ? window.AppAuth.getStudentSubmissionSummary(s.id) : null;
-            const cnt = sub ? sub.greenCount : 0;
-            return `
-              <button type="button" class="dp-student-chip ${curId === String(s.id) ? 'is-selected' : ''}" onclick="dpSwitchStudentFromPanel('${dpEscapeHtml(s.id)}')">
-                <span>${dpEscapeHtml(s.name)}</span>
-                <span class="dp-student-chip-id">${dpEscapeHtml(s.id)}</span>
-                ${cnt > 0 ? `<span class="dp-student-sub-dot">${cnt}</span>` : ''}
-              </button>`;
-          }).join('')}
-        </div>
-      </div>
+        ${dpTeacherLayoutMode === 'C' ? `
+          <div class="tm-card-strong">
+            <div class="tm-subband">
+              <div style="position:relative; width:260px; max-width:100%;">
+                <span style="position:absolute;left:10px;top:50%;transform:translateY(-50%);color:#4D648D;display:inline-flex;">${TM_ICONS.search}</span>
+                <input type="search" id="dp-teacher-student-search" class="tm-input tm-search-input" value="${dpEscapeHtml(dpStudentSearchQuery)}" oninput="dpFilterTeacherStudents(this.value)" placeholder="名前・ID・国・非表示で検索" />
+              </div>
+              ${dpTeacherCheckedIds.size > 0 ? `<button type="button" class="tm-btn-primary" onclick="dpOpenBatchDistributeModal()">${TM_ICONS.plus}<span>選択中の ${dpTeacherCheckedIds.size}名 にまとめて単語配布</span></button>` : ''}
+            </div>
+            <div class="tm-table-wrap">
+              <table class="tm-table">
+                <thead>
+                  <tr>
+                    <th style="width:36px;">選択</th>
+                    <th>生徒名</th>
+                    <th>国・言語</th>
+                    <th>宿題・状態</th>
+                    <th>次回メモ</th>
+                    <th style="text-align:right;">操作</th>
+                  </tr>
+                </thead>
+                <tbody id="dp-tm-table-body">${dpBuildTmTableRowsHtml()}</tbody>
+              </table>
+            </div>
+          </div>
+        ` : `
+          <div class="tm-split">
+            <!-- 左：コンパクト名簿 -->
+            <aside class="tm-card-strong">
+              <div class="tm-band">
+                <span style="display:inline-flex;align-items:center;gap:6px;">${TM_ICONS.users}<span>生徒名簿（${rows.length}名）</span></span>
+              </div>
+              <div class="tm-search-box">
+                <span class="tm-search-ico">${TM_ICONS.search}</span>
+                <input type="search" id="dp-teacher-student-search" class="tm-input tm-search-input" value="${dpEscapeHtml(dpStudentSearchQuery)}" oninput="dpFilterTeacherStudents(this.value)" placeholder="名前・ID・国・非表示で検索" />
+              </div>
+              <div class="tm-roster" id="dp-tm-roster-list">
+                ${dpBuildTmRosterRowsHtml()}
+              </div>
+            </aside>
 
-      <!-- 生徒一覧（先生ダッシュボード統合：名前の下は「宿題提出」と「次回授業メモ」のみ） -->
-      <div class="dp-box" style="padding:18px 20px;" id="dp-teacher-students-list-box">
-        <div class="dp-stu-toolbar">
-          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <span style="font-size:0.96rem; font-weight:800; color:#1E1F26;">生徒一覧（全 ${allStudents.length} 名）</span>
-            ${hwStudentCount > 0 ? `<span class="dp-student-sub-dot" style="font-size:0.7rem; padding:2px 8px;">宿題提出 ${hwStudentCount}名</span>` : ''}
+            <!-- 右：復習ノート＆単語追加ワークスペース -->
+            <section class="tm-card-strong">
+              <div class="tm-subband">
+                <div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap;">
+                  <h2 style="margin:0; font-size:1.12rem; font-weight:800; color:#1F2D3D;">${dpEscapeHtml(curRecord.name)} さん</h2>
+                  <button type="button" class="tm-icon-btn" onclick="dpOpenEditStudentModal('${dpEscapeHtml(curId)}')" title="生徒情報の編集・非表示・削除">${TM_ICONS.pencil}</button>
+                  <span class="tm-lang-chip" style="background:#FFFFFF;border-color:#C0CCE0;color:#283655;padding:3px 9px;font-size:12px;">${curLm.label}</span>
+                  ${curHwCount > 0 ? `<span class="tm-hw-pill">宿題提出 ${curHwCount}件</span>` : ''}
+                  ${curRecord.hidden ? `<span class="tm-hidden-chip">${TM_ICONS.eyeOff}非表示</span>` : ''}
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <button type="button" class="tm-btn-outline" onclick="dpOpenStudentDetail('${dpEscapeHtml(curId)}', 'review')">${TM_ICONS.book}<span>ノート</span></button>
+                  <button type="button" class="tm-btn-outline" onclick="dpOpenStudentCards('${dpEscapeHtml(curId)}')">${TM_ICONS.layers}<span>カード</span></button>
+                </div>
+              </div>
+
+              <div class="tm-work-body">
+                <!-- 目立つ2タブ -->
+                <div class="tm-big-tabs">
+                  <button type="button" class="tm-big-tab ${dpTeacherRightTab === 'review' ? 'is-active' : ''}" onclick="dpSetTeacherRightTab('review')">${TM_ICONS.fileText}<span>復習ノート＋単語を一括登録</span></button>
+                  <button type="button" class="tm-big-tab ${dpTeacherRightTab === 'quickWord' ? 'is-active' : ''}" onclick="dpSetTeacherRightTab('quickWord')">${TM_ICONS.plus}<span>単語だけ追加</span></button>
+                </div>
+
+                ${dpTeacherRightTab === 'review' ? `
+                  <form onsubmit="dpSubmitTeacherReviewFromPanel(event, '${dpEscapeHtml(curId)}')" style="display:flex;flex-direction:column;gap:14px;">
+                    <div class="tm-field-row">
+                      <div>
+                        <label class="tm-label">授業日</label>
+                        <input type="date" name="date" value="${dpEscapeHtml(dpTeacherDraftDate)}" onchange="dpTeacherDraftDate=this.value" class="tm-input" />
+                      </div>
+                      <div>
+                        <label class="tm-label">授業内容</label>
+                        <input type="text" name="title" value="${dpEscapeHtml(dpTeacherDraftTitle)}" oninput="dpTeacherDraftTitle=this.value" class="tm-input" placeholder="例：レストラン予約・お金の会話" />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label class="tm-label">先生からのひとこと（任意）</label>
+                      <input type="text" name="teacherComment" value="${dpEscapeHtml(dpTeacherDraftComment)}" oninput="dpTeacherDraftComment=this.value" class="tm-input" placeholder="例：今日もたくさん話せました。" />
+                    </div>
+
+                    <div class="tm-paste-box">
+                      <div class="tm-label" style="margin-bottom:0;">
+                        <span>データ貼り付け</span>
+                        <button type="button" class="tm-help-btn" onclick="dpOpenPasteHelpModal()" title="使い方">${TM_ICONS.helpCircle}</button>
+                      </div>
+                      <textarea name="rawData" rows="5" class="tm-textarea" style="font-family:monospace;" oninput="dpUpdateReviewDraftPreview(this.value)" placeholder="ここにデータを貼り付けてください">${dpEscapeHtml(dpTeacherDraftPayload)}</textarea>
+                      <div id="dp-tm-draft-preview"></div>
+                      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+                        <label style="display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:#283655;cursor:pointer;">
+                          <input type="checkbox" name="autoCard" checked style="width:15px;height:15px;accent-color:#1995AD;" />
+                          <span>フラッシュカードにも同時保存する</span>
+                        </label>
+                        <button type="submit" class="tm-btn-primary">${TM_ICONS.check}<span>復習ノート保存 ＆ カード登録</span></button>
+                      </div>
+                    </div>
+
+                    <div class="tm-next-memo-box">
+                      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                        <label class="tm-label" style="margin-bottom:0;" for="dp-stu-memo-${dpEscapeHtml(curId)}">次回授業メモ（先生のみ表示・自動保存）</label>
+                        <span id="dp-stu-memo-saved-${dpEscapeHtml(curId)}" style="font-size:11.5px;font-weight:700;color:#127285;">入力すると自動保存</span>
+                      </div>
+                      <textarea id="dp-stu-memo-${dpEscapeHtml(curId)}" rows="2" class="tm-textarea" placeholder="次回の進め方・宿題確認ポイントなど..." oninput="dpSaveStudentNextMemo('${dpEscapeHtml(curId)}', this.value)">${dpEscapeHtml(curNote && curNote.memo ? curNote.memo : '')}</textarea>
+                    </div>
+                  </form>
+                ` : `
+                  <div style="display:flex;flex-direction:column;gap:14px;">
+                    <div class="tm-seg" style="align-self:flex-start;">
+                      <button type="button" class="tm-seg-btn ${dpTeacherQuickWordMode === 'paste' ? 'is-active' : ''}" onclick="dpSetTeacherQuickWordMode('paste')">データ貼り付け（まとめて追加）</button>
+                      <button type="button" class="tm-seg-btn ${dpTeacherQuickWordMode === 'single' ? 'is-active' : ''}" onclick="dpSetTeacherQuickWordMode('single')">1語ずつ入力</button>
+                    </div>
+                    ${dpTeacherQuickWordMode === 'paste' ? `
+                      <form onsubmit="dpSubmitTeacherQuickPaste(event, '${dpEscapeHtml(curId)}')" class="tm-paste-box">
+                        <div class="tm-label" style="margin-bottom:0;">
+                          <span>データ貼り付け</span>
+                          <button type="button" class="tm-help-btn" onclick="dpOpenPasteHelpModal()" title="使い方">${TM_ICONS.helpCircle}</button>
+                        </div>
+                        <textarea name="rawData" rows="5" required class="tm-textarea" style="font-family:monospace;" oninput="dpTeacherQuickPaste=this.value" placeholder="ここにデータを貼り付けると、フラッシュカードへまとめて追加できます">${dpEscapeHtml(dpTeacherQuickPaste)}</textarea>
+                        <div style="display:flex;justify-content:flex-end;">
+                          <button type="submit" class="tm-btn-primary">${TM_ICONS.plus}<span>カードにまとめて追加</span></button>
+                        </div>
+                      </form>
+                    ` : `
+                      <form onsubmit="dpSubmitTeacherQuickSingle(event, '${dpEscapeHtml(curId)}')" style="display:flex;flex-direction:column;gap:12px;">
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                          <div><label class="tm-label">日本語 *</label><input name="jp" required class="tm-input" placeholder="例：せっかく" /></div>
+                          <div><label class="tm-label">読み（ひらがな）</label><input name="reading" class="tm-input" placeholder="例：せっかく" /></div>
+                        </div>
+                        <div><label class="tm-label">意味・訳 *</label><input name="meaning" required class="tm-input" placeholder="例：好不容易 / with much trouble" /></div>
+                        <div style="display:flex;justify-content:flex-end;">
+                          <button type="submit" class="tm-btn-primary">${TM_ICONS.plus}<span>カードに追加</span></button>
+                        </div>
+                      </form>
+                    `}
+                  </div>
+                `}
+              </div>
+            </section>
           </div>
-          <div class="dp-stu-controls">
-            <button type="button" class="dp-stu-filter-btn ${dpStudentFilterMode === 'all' ? 'is-active' : ''}" onclick="dpSetStudentFilterMode('all')">すべて</button>
-            <button type="button" class="dp-stu-filter-btn ${dpStudentFilterMode === 'hw' ? 'is-green-active' : ''}" onclick="dpSetStudentFilterMode('hw')">宿題あり (${hwStudentCount})</button>
-            <input type="search" id="dp-teacher-student-search" class="dp-stu-search" placeholder="名前・IDで検索" value="${dpEscapeHtml(dpStudentSearchQuery)}" oninput="dpFilterTeacherStudents(this.value)">
-          </div>
-        </div>
-        <div id="dp-teacher-students-grid" class="dp-grid-2">
-          ${dpBuildTeacherStudentsGridHtml()}
-        </div>
+        `}
       </div>
     `;
+    if (dpTeacherDraftPayload) dpUpdateReviewDraftPreview(dpTeacherDraftPayload);
   }
 
   function dpSyncTeacherModeUI() {

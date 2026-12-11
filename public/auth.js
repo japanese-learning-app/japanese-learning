@@ -213,6 +213,121 @@
       return target;
     }
 
+    getNextStudentId() {
+      const list = this.getStudents();
+      let maxNum = 28;
+      list.forEach(s => {
+        if (!s || !s.id) return;
+        const n = parseInt(String(s.id), 10);
+        if (!isNaN(n) && n > maxNum) maxNum = n;
+      });
+      return String(maxNum + 1).padStart(4, '0');
+    }
+
+    addStudent(payload) {
+      const data = payload || {};
+      const name = String(data.name || '').trim();
+      if (!name) return null;
+      const list = this.getStudents().map(s => ({ ...s }));
+      const newId = String(data.id || this.getNextStudentId()).trim();
+      const lang = String(data.lang || 'en').trim() || 'en';
+      const passcode = String(data.passcode || String(Math.floor(1000 + Math.random() * 9000))).trim();
+      const profileNote = String(data.profileNote || '').trim();
+      const newStu = {
+        id: newId,
+        name: name,
+        lang: lang,
+        passcode: passcode,
+        profileNote: profileNote,
+        hidden: false
+      };
+      list.push(newStu);
+      try {
+        localStorage.setItem(STORAGE_KEY_STUDENTS_LIST, JSON.stringify(list));
+      } catch (e) {}
+      if (Array.isArray(window.INITIAL_STUDENTS)) {
+        window.INITIAL_STUDENTS.push({ ...newStu });
+      }
+      this.broadcastAuthSync();
+      this.notify();
+      this.updateAllHeaderUI();
+      try {
+        if (this.fbDb && !(typeof window !== 'undefined' && window.__E2E_BLOCK_FIRESTORE__)) {
+          this.fbDb.collection('students').doc(newId).set({
+            id: newId,
+            name: name,
+            lang: lang,
+            profileNote: profileNote,
+            hidden: false
+          }, { merge: true }).catch(() => {});
+        }
+      } catch (e) {}
+      return newStu;
+    }
+
+    updateStudentProfile(studentId, patch) {
+      const sid = String(studentId || '').trim();
+      if (!sid || sid === 'haku' || sid === 'admin') return null;
+      const p = patch || {};
+      const list = this.getStudents().map(s => ({ ...s }));
+      let target = list.find(s => String(s.id).toLowerCase() === sid.toLowerCase());
+      if (!target) {
+        const def = DEFAULT_STUDENTS.find(s => String(s.id).toLowerCase() === sid.toLowerCase());
+        target = def ? { ...def } : { id: sid, name: sid, lang: 'en', passcode: '' };
+        list.push(target);
+      }
+      if (typeof p.name === 'string' && p.name.trim()) target.name = p.name.trim();
+      if (typeof p.lang === 'string' && p.lang.trim()) target.lang = p.lang.trim();
+      if (typeof p.passcode === 'string' && p.passcode.trim()) target.passcode = p.passcode.trim();
+      if (typeof p.profileNote === 'string') target.profileNote = p.profileNote;
+      if (typeof p.hidden === 'boolean') target.hidden = p.hidden;
+
+      try {
+        localStorage.setItem(STORAGE_KEY_STUDENTS_LIST, JSON.stringify(list));
+      } catch (e) {}
+      if (Array.isArray(window.INITIAL_STUDENTS)) {
+        const initTarget = window.INITIAL_STUDENTS.find(s => s && String(s.id).toLowerCase() === sid.toLowerCase());
+        if (initTarget) Object.assign(initTarget, target);
+      }
+
+      this.refreshCurrentStudent();
+      this.broadcastAuthSync();
+      this.notify();
+      this.updateAllHeaderUI();
+
+      try {
+        if (this.fbDb && !(typeof window !== 'undefined' && window.__E2E_BLOCK_FIRESTORE__)) {
+          this.fbDb.collection('students').doc(sid).set({
+            name: target.name,
+            lang: target.lang,
+            profileNote: target.profileNote || '',
+            hidden: !!target.hidden
+          }, { merge: true }).catch(() => {});
+        }
+      } catch (e) {}
+      return target;
+    }
+
+    deleteStudent(studentId) {
+      const sid = String(studentId || '').trim();
+      if (!sid || sid === 'haku' || sid === 'admin') return false;
+      const list = this.getStudents().filter(s => s && String(s.id).toLowerCase() !== sid.toLowerCase());
+      try {
+        localStorage.setItem(STORAGE_KEY_STUDENTS_LIST, JSON.stringify(list));
+      } catch (e) {}
+      if (Array.isArray(window.INITIAL_STUDENTS)) {
+        window.INITIAL_STUDENTS = window.INITIAL_STUDENTS.filter(s => s && String(s.id).toLowerCase() !== sid.toLowerCase());
+      }
+      if (this.currentStudent && String(this.currentStudent.id).toLowerCase() === sid.toLowerCase()) {
+        try { localStorage.setItem(STORAGE_KEY_STUDENT_ID, 'haku'); } catch (e) {}
+      }
+      this.refreshCurrentStudent();
+      this.broadcastAuthSync();
+      this.notify();
+      this.updateAllHeaderUI();
+      return true;
+    }
+
     getPasscodeForStudent(studentId) {
       if (!studentId || studentId === 'guest') return '';
       const lower = String(studentId).toLowerCase();

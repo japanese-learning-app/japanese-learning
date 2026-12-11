@@ -1470,6 +1470,174 @@
   let activeDiaryInputMode = 'photo'; // 'photo' | 'text'
   let stagedStudentDiaryPhoto = null;
   let activeQuizState = {}; // hwId -> { answers: {}, submitted: false }
+  let reviewShowFurigana = true;
+  let reviewNoteLang = 'both'; // 'both' | 'native' | 'ja'
+
+  const LH_LINE_ICONS = {
+    calendar: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+    list: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>',
+    search: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
+    volume: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
+    book: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+    edit: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>',
+    arrowDown: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>',
+    trash: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>'
+  };
+
+  function ensureReviewV2Styles() {
+    if (document.getElementById('lh-review-v2-styles')) return;
+    const st = document.createElement('style');
+    st.id = 'lh-review-v2-styles';
+    st.textContent = `
+      .lhr-hide-furi ruby rt { display: none !important; }
+      .lhr-top-bar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+      .lhr-opt-group { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-left:auto; }
+      .lhr-furi-pill {
+        display:inline-flex; align-items:center; gap:6px; padding:5px 11px; border-radius:9px;
+        background:#FFFFFF; border:1.5px solid #C0CCE0; font-size:12px; font-weight:700; color:#283655; cursor:pointer;
+      }
+      .lhr-lang-seg {
+        display:inline-flex; background:#FFFFFF; border:1.5px solid #C0CCE0; border-radius:9px; padding:2px; gap:2px;
+      }
+      .lhr-lang-btn {
+        border:none; background:transparent; color:#4D648D; font-size:12px; font-weight:700;
+        padding:4px 10px; border-radius:7px; cursor:pointer;
+      }
+      .lhr-lang-btn.active { background:#283655; color:#FFFFFF; }
+      .lhr-summary-card {
+        background:#FFFFFF; border:1.5px solid #283655; border-radius:16px; overflow:hidden;
+        box-shadow:0 8px 22px rgba(40,54,85,0.08); margin-bottom:18px;
+      }
+      .lhr-summary-head {
+        background:#FFFFFF; border-bottom:2px solid #283655; padding:16px 20px;
+        display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;
+      }
+      .lhr-jump-row { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+      .lhr-jump-vocab {
+        background:#EEF2F8; color:#283655; border:1.5px solid #283655; border-radius:9px;
+        padding:6px 12px; font-size:12px; font-weight:800; cursor:pointer;
+        display:inline-flex; align-items:center; gap:5px; text-decoration:none;
+      }
+      .lhr-jump-vocab:hover { background:#E0E8F5; }
+      .lhr-jump-corr {
+        background:#FAF1F3; color:#9D3A50; border:1.5px solid #E8A4B2; border-radius:9px;
+        padding:6px 12px; font-size:12px; font-weight:800; cursor:pointer;
+        display:inline-flex; align-items:center; gap:5px; text-decoration:none;
+      }
+      .lhr-jump-corr:hover { background:#F5E2E7; }
+      .lhr-summary-body { padding:18px 20px; display:flex; flex-direction:column; gap:18px; }
+      .lhr-comment-yellow {
+        background:#FFFBEB; border:1.5px solid #FDE68A; border-left:4px solid #D97706;
+        color:#78350F; border-radius:12px; padding:12px 14px; font-size:13px; line-height:1.65;
+      }
+      .lhr-sec-title {
+        display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:8px;
+      }
+      .lhr-sec-title-left { display:flex; align-items:center; gap:8px; font-size:14px; font-weight:800; color:#1F2D3D; }
+      .lhr-bar-teal { width:6px; height:18px; border-radius:999px; background:#1995AD; display:inline-block; }
+      .lhr-bar-pink { width:6px; height:18px; border-radius:999px; background:#B8596E; display:inline-block; }
+      .lhr-vocab-box { border:1.5px solid #283655; border-radius:12px; overflow-x:auto; }
+      .lhr-vocab-tbl { width:100%; border-collapse:collapse; font-size:12.5px; text-align:left; }
+      .lhr-vocab-tbl th { background:#283655; color:#FFFFFF; padding:10px 12px; font-weight:800; white-space:nowrap; }
+      .lhr-vocab-tbl td { padding:10px 12px; border-bottom:1px solid #DCE3EE; vertical-align:middle; }
+      .lhr-vocab-tbl tr:last-child td { border-bottom:none; }
+      .lhr-vocab-tbl tr:hover td { background:#F5F7FA; }
+      .lhr-audio-btn {
+        background:#EDF7F9; border:1px solid #A1D6E2; color:#127285; width:28px; height:28px;
+        border-radius:8px; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; flex-shrink:0;
+      }
+      .lhr-audio-btn:hover { background:#1995AD; color:#FFFFFF; border-color:#127285; }
+      .lhr-corr-box { border:1.5px solid #E8A4B2; border-radius:12px; overflow:hidden; background:#FDF9FA; }
+      .lhr-corr-head {
+        background:#FAF1F3; border-bottom:1.5px solid #E8A4B2; color:#9D3A50;
+        padding:8px 14px; font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:space-between;
+      }
+      .lhr-corr-row {
+        padding:11px 14px; border-bottom:1px solid #F2D5DB; display:flex; align-items:center; justify-content:space-between; gap:10px;
+      }
+      .lhr-corr-row:last-child { border-bottom:none; }
+      .lhr-corr-wrong { color:#9D3A50; font-size:12.5px; font-weight:600; }
+      .lhr-corr-right { color:#1E2840; font-size:13.5px; font-weight:800; margin-top:3px; }
+      .lhr-detail-stack { display:flex; flex-direction:column; gap:14px; margin-bottom:20px; }
+      .lhr-word-card {
+        background:#FFFFFF; border:1.5px solid #C0CCE0; border-top:4px solid #1995AD;
+        border-radius:14px; overflow:hidden; box-shadow:0 4px 14px rgba(40,54,85,0.05);
+      }
+      .lhr-word-card-head {
+        background:#F2F5FA; border-bottom:1px solid #C0CCE0; padding:11px 16px;
+        display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;
+      }
+      .lhr-word-card-body { padding:14px 16px; display:flex; flex-direction:column; gap:12px; font-size:13px; }
+      .lhr-ex-item {
+        background:#F5F7FA; border:1px solid #C0CCE0; border-radius:10px; padding:10px 12px;
+      }
+      .lhr-note-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:10px; }
+      .lhr-note-ja { background:#EEF2F8; border:1px solid #C0CCE0; border-radius:10px; padding:10px 12px; line-height:1.65; }
+      .lhr-note-sub { background:#EDF7F9; border:1px solid #A1D6E2; border-radius:10px; padding:10px 12px; line-height:1.65; }
+      .lhr-cmp-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:8px; }
+      .lhr-cmp-card { background:#FFFFFF; border:1px solid #C0CCE0; border-radius:10px; padding:9px 11px; font-size:12px; }
+      .lhr-corr-detail-card {
+        background:#FFFFFF; border:1.5px solid #E8A4B2; border-left:5px solid #B8596E;
+        border-radius:14px; padding:14px 16px; box-shadow:0 4px 14px rgba(184,89,110,0.06);
+      }
+      .lhr-corr-why-grid {
+        margin-top:10px; padding-top:10px; border-top:1px solid #F2D5DB;
+        display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:10px; font-size:12.5px; line-height:1.65;
+      }
+    `;
+    document.head.appendChild(st);
+  }
+
+  function parseTeacherPayload(rawText) {
+    const txt = String(rawText || '').trim();
+    if (!txt) return { title: '', teacherComment: '', vocab: [], grammar: [] };
+    if (txt.startsWith('{') || txt.startsWith('[')) {
+      try {
+        const parsed = JSON.parse(txt);
+        const obj = Array.isArray(parsed) ? { vocab: parsed } : parsed;
+        if (obj && (Array.isArray(obj.vocab) || Array.isArray(obj.corrections) || Array.isArray(obj.grammar))) {
+          const vocab = (obj.vocab || []).map(v => {
+            const exArr = Array.isArray(v.examples) ? v.examples : (v.exampleJa ? [{ jp: v.exampleJa, native: v.exampleTrans || '', en: '' }] : []);
+            const firstEx = exArr[0] || {};
+            const exTrans = firstEx.native ? (firstEx.en ? `${firstEx.native} (${firstEx.en})` : firstEx.native) : (firstEx.en || v.exampleTrans || '');
+            return {
+              word: String(v.word || '').trim(),
+              reading: String(v.reading || v.word || '').trim(),
+              native: String(v.native || v.meaning || '').trim(),
+              en: String(v.en || '').trim(),
+              exampleJa: firstEx.jp || v.exampleJa || '',
+              exampleTrans: exTrans,
+              examples: exArr,
+              noteJa: String(v.noteJa || v.nuance || '').trim(),
+              noteNative: String(v.noteNative || '').trim(),
+              nuance: String(v.noteJa || v.nuance || '').trim(),
+              compare: Array.isArray(v.compare) ? v.compare : [],
+              related: Array.isArray(v.related) ? v.related : []
+            };
+          }).filter(v => v.word);
+          const rawCorr = Array.isArray(obj.corrections) ? obj.corrections : (Array.isArray(obj.grammar) ? obj.grammar : []);
+          const grammar = rawCorr.map(g => ({
+            wrong: String(g.wrong || '').trim(),
+            correct: String(g.correct || '').trim(),
+            whyJa: String(g.whyJa || '').trim(),
+            whySub: String(g.whyNative || g.whySub || '').trim()
+          })).filter(g => g.wrong || g.correct);
+          return {
+            title: String(obj.title || '').trim(),
+            teacherComment: String(obj.teacherComment || '').trim(),
+            vocab,
+            grammar
+          };
+        }
+      } catch (e) {}
+    }
+    return {
+      title: '',
+      teacherComment: '',
+      vocab: parseTeacherVocabInput(txt),
+      grammar: []
+    };
+  }
 
   function showHubToast(msg) {
     let el = document.getElementById('hub-toast-banner');
@@ -1659,11 +1827,12 @@
   }
 
   // =========================================================================
-  // 📒 RENDER TAB 3: 授業の復習 (List/Calendar Index + Non-Scrolling 3-Tab Switcher)
+  // 📒 RENDER TAB 3: 授業の復習 (Calendar Sidebar + Unified 1-Page Note)
   // =========================================================================
   function renderLessonReviewSection() {
     const container = document.getElementById('sec-review');
     if (!container) return;
+    ensureReviewV2Styles();
 
     const studentId = getTargetStudentId();
     pullLessonHubCloud(studentId);
@@ -1676,9 +1845,9 @@
     let filteredReviews = q
       ? allReviews.filter(r => {
           const hay = [
-            r.date, r.title, ...(r.tags || []),
-            ...(r.vocab || []).map(v => `${v.word} ${v.reading} ${v.native} ${v.en} ${v.nuance}`),
-            ...(r.grammar || []).map(g => `${g.wrong} ${g.correct} ${g.whyJa}`)
+            r.date, r.title, r.teacherComment || '', ...(r.tags || []),
+            ...(r.vocab || []).map(v => `${v.word} ${v.reading} ${v.native} ${v.en} ${v.nuance || ''} ${v.noteJa || ''} ${v.noteNative || ''}`),
+            ...(r.grammar || []).map(g => `${g.wrong} ${g.correct} ${g.whyJa} ${g.whySub || ''}`)
           ].join(' ').toLowerCase();
           return hay.includes(q);
         })
@@ -1695,182 +1864,311 @@
       selectedReviewId = filteredReviews[0] ? filteredReviews[0].id : null;
     }
     const currentRev = filteredReviews.find(r => r.id === selectedReviewId) || null;
-    const autoEnabled = isAutoAddClassMylistEnabled(studentId);
+    const nativeHeader = getLangLabel(profile.lang);
 
     const dateIndexHtml = filteredReviews.length > 0
       ? filteredReviews.map(r => {
           const isAct = r.id === selectedReviewId;
-          const vCount = (r.vocab || []).length;
-          const gCount = (r.grammar || []).length;
-          const bCount = (r.boards || []).length;
           return `
             <button type="button" onclick="window.LessonHub.selectReview('${r.id}')" class="lh-date-card ${isAct ? 'active' : ''}">
               <div class="lh-date-top">
-                <span class="lh-date-pill">📅 ${escapeHtml(r.date)}</span>
-                <span class="lh-date-counts">語彙${vCount} · 文法${gCount} · 板書${bCount}</span>
+                <span class="lh-date-pill" style="display:inline-flex;align-items:center;gap:4px;">${LH_LINE_ICONS.calendar}${escapeHtml(r.date)}</span>
               </div>
               <div class="lh-date-title">${escapeHtml(r.title)}</div>
-              ${(r.tags && r.tags.length) ? `<div class="lh-date-tags">${r.tags.slice(0, 4).map(t => `<span>#${escapeHtml(t)}</span>`).join('')}</div>` : ''}
             </button>
           `;
         }).join('')
       : `<div style="padding:16px 10px; text-align:center; font-size:0.8rem; color:#64748B;">${escapeHtml(profile.name)}さんの復習ノートはまだありません</div>`;
 
-    let detailBodyHtml = '';
+    let mainRightHtml = '';
     if (!currentRev) {
-      detailBodyHtml = `
+      mainRightHtml = `
         <div class="lh-empty-box">
-          <div style="font-size:1.02rem; font-weight:800; color:#143D5E; margin-bottom:6px;">📒 ${escapeHtml(profile.name)} さん専用の授業復習ノートはまだありません</div>
-          <div style="font-size:0.85rem; color:#64748B;">他の生徒の単語やサンプルが混ざることはありません。先生モードから ${escapeHtml(profile.name)} さんを選んで保存すると、このページだけに表示されます。</div>
+          <div style="font-size:1.02rem; font-weight:800; color:#283655; margin-bottom:6px;">${escapeHtml(profile.name)} さん専用の授業復習ノートはまだありません</div>
+          <div style="font-size:0.85rem; color:#5A6B82;">他の生徒の単語やサンプルが混ざることはありません。先生画面から ${escapeHtml(profile.name)} さんを選んで保存すると、このページだけに表示されます。</div>
           ${(isRealTeacher() && calendarSelectedDate) ? `
             <button type="button" class="lh-primary-btn" style="margin-top:14px;" onclick="window.LessonHub.startNewNoteForDate('${escapeHtml(calendarSelectedDate)}')">
               ＋ ${escapeHtml(calendarSelectedDate)} の復習ノートを作成する
             </button>
           ` : ''}
         </div>`;
-    } else if (activeReviewSubTab === 'vocab') {
+    } else {
       const vList = currentRev.vocab || [];
-      const unaddedCount = vList.filter(v => !isWordInStudentMylist(studentId, v.word)).length;
-      const nativeHeader = getLangLabel(profile.lang);
-      detailBodyHtml = `
-        <div class="lh-hybrid-bar">
-          <div class="lh-hybrid-info">
-            <span class="lh-hybrid-chip ${autoEnabled ? 'on' : ''}">
-              ${autoEnabled ? '🔄 自動マイリスト追加: ON（先生が追加すると自動で『授業で習った言葉』に入ります）' : '⭐ 手動セレクトモード（覚えたい単語だけ『授業で習った言葉』に追加できます）'}
-            </span>
-          </div>
-          <button type="button" class="lh-btn-batch-add" onclick="window.LessonHub.addAllCurrentVocabToMylist()" ${unaddedCount === 0 ? 'disabled' : ''}>
-            ${unaddedCount === 0 ? '★ 全単語『授業で習った言葉』に追加済' : `📥 未追加の ${unaddedCount} 語をまとめて『授業で習った言葉』へ追加`}
-          </button>
-        </div>
-
-        <div class="lh-vocab-table-wrap">
-          <table class="lh-vocab-table">
-            <thead>
-              <tr>
-                <th>単語・表現（タップで解説開閉）</th>
-                <th>読み</th>
-                <th>${escapeHtml(nativeHeader)}</th>
-                <th>英語訳 (English)</th>
-                <th style="text-align:center;">マイリスト</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${vList.map((v, idx) => {
-                const inMylist = isWordInStudentMylist(studentId, v.word);
-                const isExp = expandedVocabIdxSet.has(idx);
-                const speakTarget = (v.reading || v.word || '').replace(/'/g, "\\'");
-                const speakEx = String(v.exampleJa || '').replace(/<rt[^>]*>[\s\S]*?<\/rt>/gi, '').replace(/<[^>]+>/g, '').replace(/'/g, "\\'");
-                return `
-                  <tr class="lh-vocab-row ${isExp ? 'expanded' : ''}" onclick="window.LessonHub.toggleVocabDetail(${idx})">
-                    <td>
-                      <div style="display:flex; align-items:center; gap:8px; font-weight:800; color:#143D5E;">
-                        <span style="font-size:0.75rem; color:#1486AD;">${isExp ? '▼' : '▶'}</span>
-                        <span>${escapeHtml(v.word)}</span>
-                        <button type="button" class="lh-audio-mini" onclick="event.stopPropagation(); window.LessonHub.speak('${speakTarget}')" title="発音を聞く">🔊</button>
-                      </div>
-                    </td>
-                    <td style="color:#1486AD; font-weight:600;">${escapeHtml(v.reading || '')}</td>
-                    <td>${escapeHtml(v.native || '')}</td>
-                    <td style="color:#475569;">${escapeHtml(v.en || '')}</td>
-                    <td style="text-align:center;" onclick="event.stopPropagation();">
-                      <button type="button" class="lh-star-btn ${inMylist ? 'saved' : ''}" onclick="window.LessonHub.addSingleVocabToMylist(${idx})">
-                        ${inMylist ? '★ 追加済' : '☆ 追加'}
-                      </button>
-                    </td>
-                  </tr>
-                  ${isExp ? `
-                  <tr class="lh-vocab-detail-row">
-                    <td colspan="5">
-                      <div class="lh-vocab-detail-card">
-                        ${v.exampleJa ? `
-                          <div class="lh-ex-block">
-                            <div style="display:flex; align-items:center; gap:8px; font-weight:700; color:#0F172A;">
-                              <span>💬 例文：${v.exampleJa}</span>
-                              <button type="button" class="lh-audio-mini" onclick="window.LessonHub.speak('${speakEx}')" title="例文を読み上げ">🔊</button>
-                            </div>
-                            ${v.exampleTrans ? `<div style="font-size:0.83rem; color:#64748B; margin-top:4px;">${escapeHtml(v.exampleTrans)}</div>` : ''}
-                          </div>
-                        ` : ''}
-                        ${v.nuance ? `
-                          <div class="lh-nuance-block">
-                            <strong>💡 Notes &amp; 使い分けニュアンス：</strong>
-                            <div style="margin-top:3px;">${escapeHtml(v.nuance)}</div>
-                          </div>
-                        ` : ''}
-                      </div>
-                    </td>
-                  </tr>` : ''}
-                `;
-              }).join('')}
-            </tbody>
-          </table>
-        </div>
-      `;
-    } else if (activeReviewSubTab === 'grammar') {
       const gList = currentRev.grammar || [];
-      detailBodyHtml = gList.length === 0
-        ? `<div class="lh-empty-box">この日の文法・表現クリニック項目はありません。</div>`
-        : `<div class="lh-grammar-list">
-            ${gList.map(g => {
-              const speakOk = String(g.correct || '').replace(/（.*?）/g, '').replace(/'/g, "\\'");
-              return `
-                <div class="lh-grammar-card">
-                  <div class="lh-gram-wrong">
-                    <span class="lh-badge-ng">❌ 惜しい文（なぜダメ？）</span>
-                    <div class="lh-gram-text">${escapeHtml(g.wrong)}</div>
-                  </div>
-                  <div class="lh-gram-correct">
-                    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-                      <span class="lh-badge-ok">⭕ 自然で正しい日本語</span>
-                      <button type="button" class="lh-audio-pill" onclick="window.LessonHub.speak('${speakOk}')">🔊 お手本音声</button>
-                    </div>
-                    <div class="lh-gram-text ok">${escapeHtml(g.correct)}</div>
-                  </div>
-                  <div class="lh-gram-why">
-                    <div style="font-weight:800; color:#1E5989; margin-bottom:4px;">💡 なぜその文法じゃダメなの？ ＆ 正しいルール解説</div>
-                    <div style="color:#1E293B; font-size:0.9rem; line-height:1.65;">${escapeHtml(g.whyJa)}</div>
-                    ${g.whySub ? `<div style="color:#64748B; font-size:0.82rem; margin-top:6px; border-top:1px dashed #CBD5E1; padding-top:6px;">🌐 ${escapeHtml(g.whySub)}</div>` : ''}
-                  </div>
-                </div>
-              `;
-            }).join('')}
-          </div>`;
-    } else if (activeReviewSubTab === 'board') {
       const boards = currentRev.boards || [];
       if (activeBoardSlideIdx >= boards.length) activeBoardSlideIdx = 0;
-      detailBodyHtml = boards.length === 0
-        ? `<div class="lh-empty-box">この日の板書スライドはありません。</div>`
-        : `<div class="lh-board-viewer">
+
+      const vocabRowsHtml = vList.map((v, idx) => {
+        const speakTarget = (v.reading || v.word || '').replace(/'/g, "\\'");
+        return `
+          <tr>
+            <td style="white-space:nowrap; font-weight:800;">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <a href="#lh-word-detail-${idx}" onclick="event.preventDefault(); window.LessonHub.jumpToReviewSection('lh-word-detail-${idx}')" style="color:#283655; text-decoration:underline; text-decoration-color:#C0CCE0;">${escapeHtml(v.word)}</a>
+                <button type="button" class="lhr-audio-btn" onclick="window.LessonHub.speak('${speakTarget}')" title="発音を聞く">${LH_LINE_ICONS.volume}</button>
+              </div>
+            </td>
+            <td style="white-space:nowrap; color:#127285; font-weight:700;">${escapeHtml(v.reading || '')}</td>
+            <td style="color:#1F2D3D; font-weight:500;">${escapeHtml(v.native || '')}</td>
+            <td style="color:#5A6B82;">${escapeHtml(v.en || '')}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const corrSummaryRowsHtml = gList.map(g => {
+        const speakOk = String(g.correct || '').replace(/（.*?）/g, '').replace(/'/g, "\\'");
+        return `
+          <div class="lhr-corr-row">
+            <div>
+              ${g.wrong ? `<div class="lhr-corr-wrong">${escapeHtml(g.wrong)}</div>` : ''}
+              <div class="lhr-corr-right">➔ ${escapeHtml(g.correct)}</div>
+            </div>
+            <button type="button" class="lhr-audio-btn" onclick="window.LessonHub.speak('${speakOk}')" title="お手本音声">${LH_LINE_ICONS.volume}</button>
+          </div>
+        `;
+      }).join('');
+
+      const vocabDetailCardsHtml = vList.map((v, idx) => {
+        const speakTarget = (v.reading || v.word || '').replace(/'/g, "\\'");
+        const exList = (Array.isArray(v.examples) && v.examples.length)
+          ? v.examples
+          : (v.exampleJa ? [{ jp: v.exampleJa, native: v.exampleTrans || '', en: '' }] : []);
+        const noteJa = v.noteJa || v.nuance || '';
+        const noteSub = v.noteNative || '';
+        const cmpList = Array.isArray(v.compare) ? v.compare : [];
+        const relList = Array.isArray(v.related) ? v.related : [];
+        return `
+          <article id="lh-word-detail-${idx}" class="lhr-word-card">
+            <div class="lhr-word-card-head">
+              <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                <span style="font-size:15.5px; font-weight:800; color:#283655;">${escapeHtml(v.word)}</span>
+                <span style="font-size:12.5px; font-weight:700; color:#127285;">${escapeHtml(v.reading || '')}</span>
+                <button type="button" class="lhr-audio-btn" onclick="window.LessonHub.speak('${speakTarget}')" title="発音を聞く">${LH_LINE_ICONS.volume}</button>
+              </div>
+              <div style="font-size:12.5px; font-weight:700; color:#1F2D3D;">
+                ${escapeHtml(v.native || '')}${v.en && v.en !== v.native ? ` <span style="color:#5A6B82; font-weight:500;">(${escapeHtml(v.en)})</span>` : ''}
+              </div>
+            </div>
+            <div class="lhr-word-card-body">
+              ${exList.length ? `
+                <div style="display:flex; flex-direction:column; gap:8px;">
+                  ${exList.map(ex => {
+                    const speakEx = String(ex.jp || '').replace(/<rt[^>]*>[\s\S]*?<\/rt>/gi, '').replace(/<[^>]+>/g, '').replace(/'/g, "\\'");
+                    return `
+                      <div class="lhr-ex-item">
+                        <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
+                          <div style="font-size:14px; font-weight:700; color:#1F2D3D; line-height:1.6;">${ex.jp || ''}</div>
+                          ${speakEx ? `<button type="button" class="lhr-audio-btn" onclick="window.LessonHub.speak('${speakEx}')" title="例文を読み上げ">${LH_LINE_ICONS.volume}</button>` : ''}
+                        </div>
+                        ${ex.native ? `<div style="font-size:12.5px; color:#283655; margin-top:4px;">${escapeHtml(ex.native)}</div>` : ''}
+                        ${ex.en ? `<div style="font-size:12px; color:#5A6B82; margin-top:2px;">${escapeHtml(ex.en)}</div>` : ''}
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              ` : ''}
+
+              ${(noteJa || noteSub) ? `
+                <div class="lhr-note-grid">
+                  ${(reviewNoteLang !== 'native' && noteJa) ? `
+                    <div class="lhr-note-ja">
+                      <div style="font-size:11.5px; font-weight:800; color:#283655; margin-bottom:4px;">日本語</div>
+                      <div>${escapeHtml(noteJa)}</div>
+                    </div>
+                  ` : ''}
+                  ${(reviewNoteLang !== 'ja' && noteSub) ? `
+                    <div class="lhr-note-sub">
+                      <div style="font-size:11.5px; font-weight:800; color:#127285; margin-bottom:4px;">${escapeHtml(nativeHeader)}</div>
+                      <div>${escapeHtml(noteSub)}</div>
+                    </div>
+                  ` : ''}
+                </div>
+              ` : ''}
+
+              ${cmpList.length ? `
+                <div>
+                  <div style="font-size:12px; font-weight:800; color:#283655; margin-bottom:6px;">似ている言葉との違い</div>
+                  <div class="lhr-cmp-grid">
+                    ${cmpList.map(c => `
+                      <div class="lhr-cmp-card">
+                        <div style="font-weight:800; color:#283655;">${escapeHtml(c.term || '')}</div>
+                        ${reviewNoteLang !== 'native' && c.descJa ? `<div style="color:#5A6B82; margin-top:3px;">${escapeHtml(c.descJa)}</div>` : ''}
+                        ${reviewNoteLang !== 'ja' && c.descNative ? `<div style="color:#1F2D3D; margin-top:2px;">${escapeHtml(c.descNative)}</div>` : ''}
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              ` : ''}
+
+              ${relList.length ? `
+                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; font-size:12px;">
+                  <span style="font-weight:800; color:#283655;">関連語：</span>
+                  ${relList.map(r => `<span style="background:#EEF2F8; border:1px solid #C0CCE0; border-radius:6px; padding:2px 8px; color:#283655; font-weight:600;">${escapeHtml(r)}</span>`).join('')}
+                </div>
+              ` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      const corrDetailCardsHtml = gList.map(g => {
+        const speakOk = String(g.correct || '').replace(/（.*?）/g, '').replace(/'/g, "\\'");
+        return `
+          <div class="lhr-corr-detail-card">
+            ${g.wrong ? `<div class="lhr-corr-wrong">${escapeHtml(g.wrong)}</div>` : ''}
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:4px;">
+              <div style="font-size:15px; font-weight:800; color:#1E2840;">➔ ${escapeHtml(g.correct)}</div>
+              <button type="button" class="lhr-audio-btn" onclick="window.LessonHub.speak('${speakOk}')" title="お手本音声">${LH_LINE_ICONS.volume}</button>
+            </div>
+            ${(g.whyJa || g.whySub) ? `
+              <div class="lhr-corr-why-grid">
+                ${reviewNoteLang !== 'native' && g.whyJa ? `<div style="color:#475569;">${escapeHtml(g.whyJa)}</div>` : ''}
+                ${reviewNoteLang !== 'ja' && g.whySub ? `<div style="color:#1F2D3D; font-weight:500;">${escapeHtml(g.whySub)}</div>` : ''}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      const boardSectionHtml = boards.length > 0 ? `
+        <div id="lh-section-board-detail" style="margin-top:8px;">
+          <div class="lhr-sec-title">
+            <div class="lhr-sec-title-left"><span class="lhr-bar-teal"></span><span>今日の板書（${boards.length}枚）</span></div>
+          </div>
+          <div class="lh-board-viewer">
             <div class="lh-board-toolbar">
               <div style="display:flex; align-items:center; gap:8px;">
-                <button type="button" class="lh-slide-btn" onclick="window.LessonHub.prevBoardSlide()" ${activeBoardSlideIdx === 0 ? 'disabled' : ''}>◀ 前の板書</button>
-                <span style="font-weight:800; color:#1E5989;">板書スライド ${activeBoardSlideIdx + 1} / ${boards.length} 枚目</span>
-                <button type="button" class="lh-slide-btn" onclick="window.LessonHub.nextBoardSlide(${boards.length})" ${activeBoardSlideIdx >= boards.length - 1 ? 'disabled' : ''}>次の板書 ▶</button>
+                <button type="button" class="lh-slide-btn" onclick="window.LessonHub.prevBoardSlide()" ${activeBoardSlideIdx === 0 ? 'disabled' : ''}>前の板書</button>
+                <span style="font-weight:800; color:#283655;">板書スライド ${activeBoardSlideIdx + 1} / ${boards.length} 枚目</span>
+                <button type="button" class="lh-slide-btn" onclick="window.LessonHub.nextBoardSlide(${boards.length})" ${activeBoardSlideIdx >= boards.length - 1 ? 'disabled' : ''}>次の板書</button>
               </div>
-              <a href="${boards[activeBoardSlideIdx]}" download="lesson_board_${currentRev.date}_${activeBoardSlideIdx + 1}.webp" class="lh-slide-btn" style="text-decoration:none;">📥 板書画像を保存</a>
+              <a href="${boards[activeBoardSlideIdx]}" download="lesson_board_${currentRev.date}_${activeBoardSlideIdx + 1}.webp" class="lh-slide-btn" style="text-decoration:none;">板書画像を保存</a>
             </div>
             <div class="lh-board-frame">
               <img src="${boards[activeBoardSlideIdx]}" alt="授業の板書スライド" />
             </div>
-          </div>`;
+          </div>
+        </div>
+      ` : '';
+
+      mainRightHtml = `
+        <div class="${reviewShowFurigana ? '' : 'lhr-hide-furi'}">
+          <!-- 枠外の上右：ふりがな ＋ 日＋母語 / 母語 / 日本語 -->
+          <div class="lhr-top-bar">
+            ${(currentRev.isSample && isRealTeacher()) ? `<button type="button" onclick="window.LessonHub.dismissSampleData()" style="background:#FEF2F2; border:1px solid #FECACA; color:#DC2626; padding:5px 11px; border-radius:8px; font-size:12px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:5px;">${LH_LINE_ICONS.trash}<span>見本サンプルを消す</span></button>` : '<div></div>'}
+            <div class="lhr-opt-group">
+              <label class="lhr-furi-pill">
+                <input type="checkbox" ${reviewShowFurigana ? 'checked' : ''} onchange="window.LessonHub.toggleReviewFurigana(this.checked)" style="accent-color:#1995AD;" />
+                <span>ふりがな</span>
+              </label>
+              <div class="lhr-lang-seg">
+                <button type="button" class="lhr-lang-btn ${reviewNoteLang === 'both' ? 'active' : ''}" onclick="window.LessonHub.setReviewNoteLang('both')">日＋母語</button>
+                <button type="button" class="lhr-lang-btn ${reviewNoteLang === 'native' ? 'active' : ''}" onclick="window.LessonHub.setReviewNoteLang('native')">母語</button>
+                <button type="button" class="lhr-lang-btn ${reviewNoteLang === 'ja' ? 'active' : ''}" onclick="window.LessonHub.setReviewNoteLang('ja')">日本語</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- まとめカード（案2ベース：白ヘッダー＋黄色ひとこと＋ネイビー単語表＋ピンク言い換え） -->
+          <div class="lhr-summary-card">
+            <div class="lhr-summary-head">
+              <div>
+                <div style="font-size:12px; font-weight:800; color:#127285; font-family:monospace;">
+                  ${escapeHtml(currentRev.date)} の授業振り返り（${escapeHtml(profile.name)}さん専用）
+                  ${currentRev.isSample ? '<span style="margin-left:6px; background:#FFF9E2; border:1px solid #E5CC7A; color:#7C5E14; padding:2px 8px; border-radius:999px; font-size:11px;">見本サンプル</span>' : ''}
+                </div>
+                <h3 style="font-size:1.18rem; font-weight:800; color:#1F2D3D; margin:3px 0 0;">${escapeHtml(currentRev.title)}</h3>
+              </div>
+              <div class="lhr-jump-row">
+                ${vList.length ? `<button type="button" class="lhr-jump-vocab" onclick="window.LessonHub.jumpToReviewSection('lh-section-vocab-detail')">${LH_LINE_ICONS.book}<span>単語の説明へ</span>${LH_LINE_ICONS.arrowDown}</button>` : ''}
+                ${gList.length ? `<button type="button" class="lhr-jump-corr" onclick="window.LessonHub.jumpToReviewSection('lh-section-corr-detail')">${LH_LINE_ICONS.edit}<span>言い換えの説明へ</span>${LH_LINE_ICONS.arrowDown}</button>` : ''}
+              </div>
+            </div>
+
+            <div class="lhr-summary-body">
+              ${currentRev.teacherComment ? `
+                <div class="lhr-comment-yellow">
+                  <strong>先生からのひとこと：</strong>${escapeHtml(currentRev.teacherComment)}
+                </div>
+              ` : ''}
+
+              ${vList.length ? `
+                <div>
+                  <div class="lhr-sec-title">
+                    <div class="lhr-sec-title-left"><span class="lhr-bar-teal"></span><span>今日の単語・表現（${vList.length}語）</span></div>
+                  </div>
+                  <div class="lhr-vocab-box">
+                    <table class="lhr-vocab-tbl">
+                      <thead>
+                        <tr>
+                          <th>単語</th>
+                          <th>読み</th>
+                          <th>${escapeHtml(nativeHeader)}</th>
+                          <th>English</th>
+                        </tr>
+                      </thead>
+                      <tbody>${vocabRowsHtml}</tbody>
+                    </table>
+                  </div>
+                </div>
+              ` : ''}
+
+              ${gList.length ? `
+                <div>
+                  <div class="lhr-sec-title">
+                    <div class="lhr-sec-title-left"><span class="lhr-bar-pink"></span><span>今日の自然な言い換え・添削（${gList.length}件）</span></div>
+                    <button type="button" onclick="window.LessonHub.jumpToReviewSection('lh-section-corr-detail')" style="background:none;border:none;color:#283655;font-size:12px;font-weight:800;text-decoration:underline;cursor:pointer;display:inline-flex;align-items:center;gap:4px;">詳しい理由を見る${LH_LINE_ICONS.arrowDown}</button>
+                  </div>
+                  <div class="lhr-corr-box">
+                    <div class="lhr-corr-head">
+                      <span>惜しい言い方 ➔ 自然な日本語</span>
+                      <span>音声</span>
+                    </div>
+                    ${corrSummaryRowsHtml}
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+
+          ${vList.length ? `
+            <div id="lh-section-vocab-detail" class="lhr-detail-stack">
+              <div class="lhr-sec-title">
+                <div class="lhr-sec-title-left"><span class="lhr-bar-teal"></span><span>単語の詳しい解説・例文</span></div>
+              </div>
+              ${vocabDetailCardsHtml}
+            </div>
+          ` : ''}
+
+          ${gList.length ? `
+            <div id="lh-section-corr-detail" class="lhr-detail-stack">
+              <div class="lhr-sec-title">
+                <div class="lhr-sec-title-left"><span class="lhr-bar-pink"></span><span>自然な言い換え・添削の詳しい解説</span></div>
+              </div>
+              ${corrDetailCardsHtml}
+            </div>
+          ` : ''}
+
+          ${boardSectionHtml}
+        </div>
+      `;
     }
 
     container.innerHTML = `
       ${buildStudentContextBarHtml(studentId)}
       <div class="lh-review-layout">
-        <!-- Left / Top: List <-> Calendar Switchable Index -->
+        <!-- Left: Original Calendar + Date List -->
         <aside class="lh-date-sidebar">
           <div class="lh-sidebar-mode-switch" role="tablist" aria-label="表示切替">
-            <button type="button" id="lh-btn-mode-calendar" class="lh-sidebar-mode-btn ${sidebarViewMode === 'calendar' ? 'active' : ''}" onclick="window.LessonHub.setSidebarViewMode('calendar')">
-              📅 カレンダー
+            <button type="button" id="lh-btn-mode-calendar" class="lh-sidebar-mode-btn ${sidebarViewMode === 'calendar' ? 'active' : ''}" onclick="window.LessonHub.setSidebarViewMode('calendar')" style="display:inline-flex;align-items:center;justify-content:center;gap:5px;">
+              ${LH_LINE_ICONS.calendar}<span>カレンダー</span>
             </button>
-            <button type="button" id="lh-btn-mode-list" class="lh-sidebar-mode-btn ${sidebarViewMode === 'list' ? 'active' : ''}" onclick="window.LessonHub.setSidebarViewMode('list')">
-              📋 リスト一覧
+            <button type="button" id="lh-btn-mode-list" class="lh-sidebar-mode-btn ${sidebarViewMode === 'list' ? 'active' : ''}" onclick="window.LessonHub.setSidebarViewMode('list')" style="display:inline-flex;align-items:center;justify-content:center;gap:5px;">
+              ${LH_LINE_ICONS.list}<span>リスト一覧</span>
             </button>
           </div>
           <div class="lh-search-box">
-            <input type="text" value="${escapeHtml(reviewSearchQuery)}" placeholder="🔍 習った単語・日付・文法で検索..." oninput="window.LessonHub.searchReviews(this.value)" />
+            <input type="text" value="${escapeHtml(reviewSearchQuery)}" placeholder="習った単語・日付・表現で検索..." oninput="window.LessonHub.searchReviews(this.value)" />
           </div>
           ${sidebarViewMode === 'calendar' ? buildSidebarCalendarHtml(allReviews, currentRev) : ''}
           <div class="lh-date-list">
@@ -1878,40 +2176,9 @@
           </div>
         </aside>
 
-        <!-- Right: Non-scrolling 3-Tab Switcher Content -->
+        <!-- Right: Unified Lesson Review Note -->
         <section class="lh-review-main">
-          ${currentRev ? `
-            <div class="lh-review-header">
-              <div>
-                <div style="font-size:0.8rem; font-weight:800; color:#1486AD;">
-                  📅 ${escapeHtml(currentRev.date)} の授業復習ノート（${escapeHtml(profile.name)}さん専用）
-                  ${currentRev.isSample ? '<span style="margin-left:6px; background:#FEF3C7; color:#B45309; padding:2px 8px; border-radius:999px; font-size:0.72rem;">見本サンプル</span>' : ''}
-                </div>
-                <h3 style="font-size:1.18rem; font-weight:800; color:#143D5E; margin-top:2px;">${escapeHtml(currentRev.title)}</h3>
-              </div>
-              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                ${(currentRev.isSample && isRealTeacher()) ? `<button type="button" onclick="window.LessonHub.dismissSampleData()" style="background:#FEF2F2; border:1px solid #FECACA; color:#DC2626; padding:6px 12px; border-radius:999px; font-size:0.76rem; font-weight:800; cursor:pointer;">🗑️ 見本サンプルを消す</button>` : ''}
-                <a href="index.html" class="lh-goto-fc-btn">🎴 フラッシュカード『授業で習った言葉』を開く →</a>
-              </div>
-            </div>
-
-            <!-- 3 Index Switcher Pills (Zero Long Vertical Scroll!) -->
-            <div class="lh-subtabs" role="tablist">
-              <button type="button" class="lh-subtab-btn ${activeReviewSubTab === 'vocab' ? 'active' : ''}" onclick="window.LessonHub.switchReviewSubTab('vocab')">
-                📖 ① 新しい単語・表現 (${(currentRev.vocab || []).length})
-              </button>
-              <button type="button" class="lh-subtab-btn ${activeReviewSubTab === 'grammar' ? 'active' : ''}" onclick="window.LessonHub.switchReviewSubTab('grammar')">
-                💡 ② 文法・表現クリニック (${(currentRev.grammar || []).length})
-              </button>
-              <button type="button" class="lh-subtab-btn ${activeReviewSubTab === 'board' ? 'active' : ''}" onclick="window.LessonHub.switchReviewSubTab('board')">
-                🎨 ③ 今日の板書 (${(currentRev.boards || []).length}枚)
-              </button>
-            </div>
-
-            <div class="lh-subtab-panel">
-              ${detailBodyHtml}
-            </div>
-          ` : detailBodyHtml}
+          ${mainRightHtml}
         </section>
       </div>
     `;
@@ -2980,6 +3247,77 @@
       saveDiaries(stId, diaries);
       renderAllHubViews();
       showHubToast('添削とコメントを生徒の日記帳へ返却しました');
+    },
+
+    // ---- v2 Unified Review Controls & Teacher Panel Bridge ----
+    toggleReviewFurigana(show) {
+      reviewShowFurigana = !!show;
+      renderLessonReviewSection();
+    },
+
+    setReviewNoteLang(mode) {
+      reviewNoteLang = (mode === 'native' || mode === 'ja') ? mode : 'both';
+      renderLessonReviewSection();
+    },
+
+    jumpToReviewSection(elemId) {
+      const el = document.getElementById(elemId);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    },
+
+    parseTeacherPayload(rawText) {
+      return parseTeacherPayload(rawText);
+    },
+
+    publishReviewFromTeacherPanel(studentId, opts) {
+      const sid = String(studentId || '').trim();
+      if (!sid) return { ok: false };
+      const o = opts || {};
+      const parsed = parseTeacherPayload(o.rawData || '');
+      const dateVal = String(o.date || new Date().toISOString().slice(0, 10)).trim();
+      const titleVal = String(o.title || parsed.title || (parsed.vocab.slice(0, 3).map(v => v.word).join('・') || `${dateVal} のレッスン復習`)).trim();
+      const teacherComment = String(o.teacherComment || parsed.teacherComment || '').trim();
+      if (!parsed.vocab.length && !parsed.grammar.length && !teacherComment) {
+        return { ok: false };
+      }
+      const newRev = {
+        id: 'rev_' + Date.now(),
+        date: dateVal,
+        title: titleVal,
+        teacherComment: teacherComment,
+        tags: parsed.vocab.slice(0, 4).map(v => v.word),
+        vocab: parsed.vocab,
+        grammar: parsed.grammar,
+        boards: []
+      };
+      const revs = getReviews(sid);
+      revs.unshift(newRev);
+      saveReviews(sid, revs);
+
+      let addedCount = 0;
+      if (o.autoSaveCards !== false && parsed.vocab.length > 0) {
+        parsed.vocab.forEach(v => {
+          addWordToStudentClassMylist(sid, v);
+          addedCount++;
+        });
+      }
+      return { ok: true, id: newRev.id, vocabCount: addedCount, grammarCount: parsed.grammar.length };
+    },
+
+    addWordsToStudentFromPanel(studentId, rawOrList) {
+      const sid = String(studentId || '').trim();
+      if (!sid) return { ok: false, count: 0 };
+      const list = Array.isArray(rawOrList)
+        ? rawOrList
+        : (parseTeacherPayload(rawOrList).vocab || []);
+      let count = 0;
+      list.forEach(v => {
+        if (v && v.word) {
+          addWordToStudentClassMylist(sid, v);
+          count++;
+        }
+      });
+      return { ok: true, count: count };
     }
   };
 
