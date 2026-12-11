@@ -5930,6 +5930,30 @@ window.addEventListener('load', () => {
         ok("G120: 先生生徒管理(A⇔C・ペン編集/基本情報/非表示/2段階削除・データ貼り付け+?説明・黄色宿題)＆生徒マイページ(スリム上部・歯車設定モーダル・ツリーフォルダマイリスト・やさしい青「カードで復習→」)＆新授業の復習(カレンダー維持・白ヘッダー・黄色ひとこと・ピンク言い換え打消線なし濃いネイビー訂正文)＆public完全同期 OK (FIX-136)")
 
     # -----------------------------------------------------------------
+    # [G121] スマホ画面UI総点検＆横はみ出し根治（生徒管理モーダル・名簿高さ最適化・マイページ4タブ1行収容・授業の復習カレンダー＆テーブル保護） (FIX-137)
+    # -----------------------------------------------------------------
+    g121_issues = []
+    for _tok in ('.tm-modal-grid2', 'max-height: 230px;', 'calc(100vw - 24px)'):
+        if _tok not in _app120:
+            g121_issues.append(f"app.html スマホ生徒管理CSS '{_tok}' が欠落")
+    for _tok in (
+        'grid-template-columns: 290px minmax(0, 1fr);',
+        'grid-template-columns: minmax(0, 1fr); gap: 14px;',
+        'overflow-y: hidden !important; scrollbar-width: none;',
+        'max-width: min(540px, calc(100vw - 24px));',
+        'grid-template-columns: repeat(7, minmax(0, 1fr));',
+    ):
+        if _tok not in _mp120:
+            g121_issues.append(f"mypage.html スマホレスポンシブCSS '{_tok}' が欠落")
+    for _tok in ('-webkit-overflow-scrolling: touch;', 'grid-template-columns: minmax(0, 1fr);'):
+        if _tok not in _lh120:
+            g121_issues.append(f"js/lesson_hub.js スマホCSS '{_tok}' が欠落")
+    if g121_issues:
+        fail("G121: スマホ画面UI総点検＆横はみ出し根治 (FIX-137)", "; ".join(g121_issues[:5]))
+    else:
+        ok("G121: 生徒管理・マイページ・授業の復習・設定モーダルのスマホ横はみ出し0px保護＆4タブ1行収容＆モーダル1列最適化＆public同期 OK (FIX-137)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

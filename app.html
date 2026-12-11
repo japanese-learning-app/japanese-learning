@@ -6115,11 +6115,11 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
 }
 
 /* ==== Teacher Student Manager v2 (JLPT Navy × Teal × Yellow HW / Line Icons) ==== */
-.tm-wrap { display: flex; flex-direction: column; gap: 14px; color: #1F2D3D; }
+.tm-wrap { display: flex; flex-direction: column; gap: 14px; color: #1F2D3D; min-width: 0; max-width: 100%; }
 .tm-toolbar {
   background: #FFFFFF; border: 1.5px solid #C0CCE0; border-radius: 14px;
   padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center;
-  justify-content: space-between; gap: 10px;
+  justify-content: space-between; gap: 10px; box-sizing: border-box; max-width: 100%;
   box-shadow: 0 4px 14px rgba(40, 54, 85, 0.06);
 }
 .tm-toolbar-left, .tm-toolbar-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
@@ -6175,10 +6175,11 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
   background: #FFF9E2; border: 1.5px solid #E5CC7A; color: #7C5E14;
   border-radius: 999px; padding: 2px 9px; font-size: 11.5px; font-weight: 800; white-space: nowrap;
 }
-.tm-split { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 16px; align-items: start; }
-@media (max-width: 900px) { .tm-split { grid-template-columns: 1fr; } }
+.tm-split { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 16px; align-items: start; min-width: 0; max-width: 100%; }
+@media (max-width: 900px) { .tm-split { grid-template-columns: minmax(0, 1fr); } }
 .tm-card-strong {
   background: #FFFFFF; border: 1.5px solid #283655; border-radius: 14px; overflow: hidden;
+  min-width: 0; max-width: 100%; box-sizing: border-box;
   box-shadow: 0 8px 22px rgba(40, 54, 85, 0.09);
 }
 .tm-band {
@@ -6248,11 +6249,30 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
 .tm-table tr:hover td { background: #F5F7FA; }
 .tm-modal-overlay {
   position: fixed; inset: 0; z-index: 99980; background: rgba(15, 23, 42, 0.5);
-  display: flex; align-items: center; justify-content: center; padding: 16px;
+  display: flex; align-items: center; justify-content: center; padding: 12px; box-sizing: border-box;
 }
 .tm-modal {
-  width: 100%; max-width: 480px; background: #FFFFFF; border: 1.5px solid #283655;
-  border-radius: 16px; overflow: hidden; box-shadow: 0 24px 60px rgba(15,23,42,0.28);
+  width: 100%; max-width: min(480px, calc(100vw - 24px)); max-height: 88vh; overflow-y: auto;
+  background: #FFFFFF; border: 1.5px solid #283655; box-sizing: border-box;
+  border-radius: 16px; box-shadow: 0 24px 60px rgba(15,23,42,0.28);
+}
+.tm-modal-grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+@media (max-width: 640px) {
+  .tm-toolbar { padding: 10px 12px; gap: 8px; }
+  .tm-toolbar-left, .tm-toolbar-right { width: 100%; }
+  .tm-seg { width: 100%; }
+  .tm-seg-btn { flex: 1; justify-content: center; padding: 7px 8px; font-size: 12px; }
+  .tm-select { flex: 1 1 130px; min-width: 0; font-size: 12px; }
+  .tm-toolbar-right .tm-btn-teal,
+  .tm-toolbar-right .tm-btn-soft,
+  .tm-toolbar-right .tm-btn-danger-outline { flex: 1 1 auto; justify-content: center; padding: 7px 10px; font-size: 12px; }
+  .tm-roster { max-height: 230px; }
+  .tm-subband { padding: 12px 14px; }
+  .tm-work-body { padding: 14px; gap: 14px; }
+  .tm-big-tabs { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .tm-big-tab { justify-content: center; width: 100%; padding: 10px 12px; font-size: 13px; }
+  .tm-paste-box { padding: 12px; }
+  .tm-modal-grid2 { grid-template-columns: 1fr; }
 }
 .tm-toast {
   position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 99999;
@@ -8923,23 +8943,23 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
-<script src="database/class_vocab_data.js?v=20261212_0320"></script>
-<script src="database/jlpt_vocab_all.js?v=20261212_0320" async fetchpriority="low"></script>
-<script src="database/modern_slang_data.js?v=20261212_0320"></script>
-<script src="database/dictionary_data.js?v=20261212_0320" async fetchpriority="low"></script>
-<script src="js/smart_dictionary.js?v=20261212_0320"></script>
-<script src="js/data.js?v=20261212_0320"></script>
-<script src="auth.js?v=20261212_0320"></script>
-<script src="user_progress.js?v=20261212_0320"></script>
-<script src="js/lesson_hub.js?v=20261212_0320"></script>
+<script src="database/class_vocab_data.js?v=20261212_0329"></script>
+<script src="database/jlpt_vocab_all.js?v=20261212_0329" async fetchpriority="low"></script>
+<script src="database/modern_slang_data.js?v=20261212_0329"></script>
+<script src="database/dictionary_data.js?v=20261212_0329" async fetchpriority="low"></script>
+<script src="js/smart_dictionary.js?v=20261212_0329"></script>
+<script src="js/data.js?v=20261212_0329"></script>
+<script src="auth.js?v=20261212_0329"></script>
+<script src="user_progress.js?v=20261212_0329"></script>
+<script src="js/lesson_hub.js?v=20261212_0329"></script>
 
-<script src="database/kanji_practice_sheets_data.js?v=20261212_0320"></script>
-<script src="database/kanji_writing_quiz_data.js?v=20261212_0320"></script>
-<script src="database/kanji_daily_quiz_dataset.js?v=20261212_0320" defer onload="if(window._onKanjiDailyDataReady) window._onKanjiDailyDataReady();"></script>
-<script src="database/jlpt_kanji_data.js?v=20261212_0320"></script>
-<script src="js/kanji_engine.js?v=20261212_0320"></script>
+<script src="database/kanji_practice_sheets_data.js?v=20261212_0329"></script>
+<script src="database/kanji_writing_quiz_data.js?v=20261212_0329"></script>
+<script src="database/kanji_daily_quiz_dataset.js?v=20261212_0329" defer onload="if(window._onKanjiDailyDataReady) window._onKanjiDailyDataReady();"></script>
+<script src="database/jlpt_kanji_data.js?v=20261212_0329"></script>
+<script src="js/kanji_engine.js?v=20261212_0329"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" async fetchpriority="low"></script>
-<script src="js/kana_print_sheet_engine.js?v=20261212_0320"></script>
+<script src="js/kana_print_sheet_engine.js?v=20261212_0329"></script>
 
 <script>
 
@@ -22380,8 +22400,8 @@ Advice: Explanation in ${targetLangName} why it is corrected.
         <span style="display:inline-flex;align-items:center;gap:6px;">${TM_ICONS.plus}<span>新規生徒を追加</span></span>
         <button type="button" onclick="dpCloseTmModal()" style="background:none;border:none;color:#fff;cursor:pointer;display:inline-flex;">${TM_ICONS.x}</button>
       </div>
-      <form onsubmit="dpSubmitAddStudent(event, '${dpEscapeHtml(nextId)}')" style="padding:18px 20px; display:flex; flex-direction:column; gap:12px;">
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+      <form onsubmit="dpSubmitAddStudent(event, '${dpEscapeHtml(nextId)}')" style="padding:16px 18px; display:flex; flex-direction:column; gap:12px;">
+        <div class="tm-modal-grid2">
           <div>
             <label class="tm-label">生徒の名前 *</label>
             <input name="name" required class="tm-input" placeholder="例：Alex / ミンジュ" />
@@ -22393,7 +22413,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
             </select>
           </div>
         </div>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; background:#F2F5FA; border:1px solid #C0CCE0; border-radius:10px; padding:10px 12px;">
+        <div class="tm-modal-grid2" style="background:#F2F5FA; border:1px solid #C0CCE0; border-radius:10px; padding:10px 12px;">
           <div>
             <label class="tm-label" style="margin-bottom:4px;">生徒ID（自動）</label>
             <input value="${dpEscapeHtml(nextId)}" readonly class="tm-input" style="background:#EEF2F8; font-family:monospace; font-weight:800;" />
@@ -22443,8 +22463,8 @@ Advice: Explanation in ${targetLangName} why it is corrected.
         <span style="display:inline-flex;align-items:center;gap:6px;">${TM_ICONS.pencil}<span>生徒情報の編集</span></span>
         <button type="button" onclick="dpCloseTmModal()" style="background:none;border:none;color:#fff;cursor:pointer;display:inline-flex;">${TM_ICONS.x}</button>
       </div>
-      <form onsubmit="dpSubmitEditStudent(event, '${dpEscapeHtml(s.id)}')" style="padding:18px 20px; display:flex; flex-direction:column; gap:12px;">
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+      <form onsubmit="dpSubmitEditStudent(event, '${dpEscapeHtml(s.id)}')" style="padding:16px 18px; display:flex; flex-direction:column; gap:12px;">
+        <div class="tm-modal-grid2">
           <div>
             <label class="tm-label">生徒の名前</label>
             <input name="name" value="${dpEscapeHtml(s.name)}" required class="tm-input" />
@@ -22456,7 +22476,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
             </select>
           </div>
         </div>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; background:#F2F5FA; border:1px solid #C0CCE0; border-radius:10px; padding:10px 12px;">
+        <div class="tm-modal-grid2" style="background:#F2F5FA; border:1px solid #C0CCE0; border-radius:10px; padding:10px 12px;">
           <div>
             <label class="tm-label" style="margin-bottom:4px;">生徒ID</label>
             <input value="${dpEscapeHtml(s.id)}" readonly class="tm-input" style="background:#EEF2F8; font-family:monospace; font-weight:800;" />
@@ -22474,7 +22494,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
           <input type="checkbox" name="hidden" ${s.hidden ? 'checked' : ''} style="margin-top:2px; accent-color:#283655;" />
           <span><strong style="color:#283655; display:inline-flex; align-items:center; gap:5px;">${TM_ICONS.eyeOff}この生徒を一覧から非表示にする</strong><br><span style="color:#5A6B82;">データは消えず、フィルタや「非表示」検索からいつでも戻せます。</span></span>
         </label>
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding-top:10px; border-top:1px solid #DCE3EE;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding-top:10px; border-top:1px solid #DCE3EE;">
           <button type="button" class="tm-btn-danger-outline" onclick="dpOpenDeleteConfirmModal('${dpEscapeHtml(s.id)}')">${TM_ICONS.trash}<span>生徒を削除</span></button>
           <div style="display:flex; gap:8px;">
             <button type="button" class="tm-btn-soft" onclick="dpCloseTmModal()">キャンセル</button>
@@ -22901,7 +22921,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
                       </form>
                     ` : `
                       <form onsubmit="dpSubmitTeacherQuickSingle(event, '${dpEscapeHtml(curId)}')" style="display:flex;flex-direction:column;gap:12px;">
-                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                        <div class="tm-modal-grid2">
                           <div><label class="tm-label">日本語 *</label><input name="jp" required class="tm-input" placeholder="例：せっかく" /></div>
                           <div><label class="tm-label">読み（ひらがな）</label><input name="reading" class="tm-input" placeholder="例：せっかく" /></div>
                         </div>

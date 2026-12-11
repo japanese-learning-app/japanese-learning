@@ -791,18 +791,28 @@
   /* Student Lesson Review Layout (Date Index + Non-Scrolling 3 Switcher Tabs) */
   .lh-review-layout {
     display: grid;
-    grid-template-columns: 290px 1fr;
+    grid-template-columns: 290px minmax(0, 1fr);
     gap: 20px;
     align-items: start;
+    min-width: 0;
+    max-width: 100%;
   }
   @media (max-width: 860px) {
-    .lh-review-layout { grid-template-columns: 1fr; }
+    .lh-review-layout { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   }
   .lh-date-sidebar {
     background: #FFFFFF;
     border: 1.5px solid var(--border-soft);
     border-radius: 16px;
     padding: 14px;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .lh-review-main {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
   }
   .lh-search-box input {
     width: 100%;
@@ -888,12 +898,13 @@
   .lh-cal-weekdays span:last-child { color: #0284C7; }
   .lh-cal-grid {
     display: grid;
-    grid-template-columns: repeat(7, 1fr);
+    grid-template-columns: repeat(7, minmax(0, 1fr));
     gap: 4px;
   }
   .lh-cal-cell {
     position: relative;
     min-height: 36px;
+    min-width: 0;
     border-radius: 8px;
     border: 1.5px solid transparent;
     background: #FFFFFF;
@@ -1367,36 +1378,55 @@
   /* Settings Modal (design-preview1 identical) */
   .mps-overlay {
     position: fixed; inset: 0; z-index: 99985; background: rgba(15, 23, 42, 0.48);
-    display: none; align-items: center; justify-content: center; padding: 16px;
+    display: none; align-items: center; justify-content: center; padding: 12px; box-sizing: border-box;
   }
   .mps-overlay.open { display: flex; }
   .mps-modal {
-    width: 100%; max-width: 540px; background: #FFFFFF; border-radius: 20px;
-    border: 1px solid #E2E8F0; box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25); overflow: hidden;
+    width: 100%; max-width: min(540px, calc(100vw - 24px)); max-height: 88vh; overflow-y: auto;
+    background: #FFFFFF; border-radius: 20px; box-sizing: border-box;
+    border: 1px solid #E2E8F0; box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
   }
-  .mps-head { padding: 20px 24px 12px; display: flex; align-items: center; justify-content: space-between; }
-  .mps-tabs { display: flex; gap: 22px; padding: 0 24px; border-bottom: 1px solid #E5E9F0; }
+  .mps-head { padding: 18px 20px 10px; display: flex; align-items: center; justify-content: space-between; }
+  .mps-tabs { display: flex; gap: 18px; padding: 0 20px; border-bottom: 1px solid #E5E9F0; overflow-x: auto; }
   .mps-tab {
     background: none; border: none; border-bottom: 2px solid transparent; padding: 8px 2px 10px;
-    font-size: 13px; font-weight: 700; color: #6B7C8E; cursor: pointer;
+    font-size: 13px; font-weight: 700; color: #6B7C8E; cursor: pointer; white-space: nowrap; flex-shrink: 0;
   }
   .mps-tab.active { color: #1F2D3D; border-bottom-color: #283655; }
-  .mps-body { padding: 20px 24px 22px; display: flex; flex-direction: column; gap: 11px; font-size: 13px; }
+  .mps-body { padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 10px; font-size: 13px; }
   .mps-row {
-    border: 1px solid #DCE3EE; border-radius: 13px; padding: 13px 16px;
-    display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #FFFFFF;
+    border: 1px solid #DCE3EE; border-radius: 13px; padding: 12px 14px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; background: #FFFFFF;
   }
   .mps-lang-seg {
     display: inline-flex; background: #F6F8FB; border: 1px solid #C0CCE0; border-radius: 9px; padding: 2px;
   }
   .mps-lang-btn {
     border: none; background: transparent; color: #5A6B82; font-size: 12px; font-weight: 700;
-    padding: 5px 12px; border-radius: 7px; cursor: pointer;
+    padding: 5px 11px; border-radius: 7px; cursor: pointer;
   }
   .mps-lang-btn.active { background: #283655; color: #FFFFFF; }
   .mps-foot {
     margin-top: 8px; padding-top: 14px; border-top: 1px solid #E5E9F0;
-    display: flex; flex-wrap: wrap; gap: 18px; font-size: 12px; color: #5A6B82;
+    display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: #5A6B82;
+  }
+  @media (max-width: 640px) {
+    .profile-banner { padding: 10px 14px 0 !important; margin-bottom: 14px !important; }
+    .mp-slim-top-row { flex-direction: column; align-items: stretch; gap: 6px; padding-bottom: 0; }
+    .mypage-tabs {
+      width: 100%; gap: 6px !important; flex-wrap: nowrap !important;
+      overflow-x: auto; overflow-y: hidden !important; scrollbar-width: none;
+      justify-content: space-between; -webkit-overflow-scrolling: touch;
+    }
+    .mypage-tabs::-webkit-scrollbar { display: none; }
+    .mypage-tab-btn { font-size: 12.5px !important; padding: 9px 4px !important; white-space: nowrap !important; flex-shrink: 0; }
+    .mlt-sidebar, .mlt-main, .mlt-control-card { min-width: 0; max-width: 100%; box-sizing: border-box; }
+    .mlt-tree-body { max-height: 200px; overflow-y: auto; }
+    #vocab-filter-input { width: 100% !important; max-width: 100% !important; }
+    .vocab-cards-grid { grid-template-columns: minmax(0, 1fr) !important; }
+    .vocab-saved-card { min-width: 0; max-width: 100%; box-sizing: border-box; overflow: hidden; }
+    .vocab-reading-sub, .vocab-meaning-text { word-break: break-word; overflow-wrap: anywhere; }
+    .mps-head, .mps-tabs, .mps-body { padding-left: 16px; padding-right: 16px; }
   }
 </style>
 </head>
@@ -1565,16 +1595,16 @@
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
-<script src="database/r2_tts_manifest.js?v=20261212_0320"></script>
-<script src="js/google_tts_engine.js?v=20261212_0320"></script>
-<script src="database/class_vocab_data.js?v=20261212_0320"></script>
-<script src="database/jlpt_vocab_all.js?v=20261212_0320" async fetchpriority="low"></script>
-<script src="database/modern_slang_data.js?v=20261212_0320"></script>
-<script src="database/dictionary_data.js?v=20261212_0320" async fetchpriority="low"></script>
-<script src="js/smart_dictionary.js?v=20261212_0320"></script>
-<script src="js/data.js?v=20261212_0320"></script>
-<script src="auth.js?v=20261212_0320"></script>
-<script src="user_progress.js?v=20261212_0320"></script>
+<script src="database/r2_tts_manifest.js?v=20261212_0329"></script>
+<script src="js/google_tts_engine.js?v=20261212_0329"></script>
+<script src="database/class_vocab_data.js?v=20261212_0329"></script>
+<script src="database/jlpt_vocab_all.js?v=20261212_0329" async fetchpriority="low"></script>
+<script src="database/modern_slang_data.js?v=20261212_0329"></script>
+<script src="database/dictionary_data.js?v=20261212_0329" async fetchpriority="low"></script>
+<script src="js/smart_dictionary.js?v=20261212_0329"></script>
+<script src="js/data.js?v=20261212_0329"></script>
+<script src="auth.js?v=20261212_0329"></script>
+<script src="user_progress.js?v=20261212_0329"></script>
 
 <script>
   // STAGES METADATA
@@ -2302,7 +2332,7 @@
     syncMypageUI();
   });
 </script>
-<script src="js/lesson_hub.js?v=20261212_0320"></script>
+<script src="js/lesson_hub.js?v=20261212_0329"></script>
 
 </body>
 </html>

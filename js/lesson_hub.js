@@ -1584,6 +1584,22 @@
         margin-top:10px; padding-top:10px; border-top:1px solid #F2D5DB;
         display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:10px; font-size:12.5px; line-height:1.65;
       }
+      .lhr-summary-card, .lhr-word-card, .lhr-corr-detail-card, .lhr-vocab-box, .lhr-corr-box {
+        max-width: 100%; box-sizing: border-box;
+      }
+      .lhr-vocab-box { -webkit-overflow-scrolling: touch; }
+      @media (max-width: 640px) {
+        .lhr-summary-head { padding: 13px 14px; }
+        .lhr-summary-body { padding: 14px; gap: 14px; }
+        .lhr-word-card-head { padding: 10px 13px; }
+        .lhr-word-card-body { padding: 12px 13px; }
+        .lhr-corr-detail-card { padding: 12px 13px; }
+        .lhr-vocab-tbl th, .lhr-vocab-tbl td { padding: 8px 9px; font-size: 12px; }
+        .lhr-note-grid, .lhr-cmp-grid, .lhr-corr-why-grid { grid-template-columns: minmax(0, 1fr); }
+        .lhr-opt-group { width: 100%; justify-content: flex-end; }
+        .lhr-jump-row { width: 100%; }
+        .lhr-jump-vocab, .lhr-jump-corr { flex: 1 1 auto; justify-content: center; }
+      }
     `;
     document.head.appendChild(st);
   }
@@ -1819,7 +1835,7 @@
           ${cellsHtml}
         </div>
         <div style="margin-top:8px; font-size:0.72rem; color:#64748B; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:4px;">
-          <span>🔵 青マス ＝ 授業復習・板書あり</span>
+          <span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:9px;height:9px;border-radius:3px;background:#E0F2FE;border:1px solid #7DD3FC;display:inline-block;"></span>青マス ＝ 授業復習・板書あり</span>
           ${calendarSelectedDate ? `<button type="button" onclick="window.LessonHub.clearCalendarDateFilter()" style="background:none; border:none; color:#1486AD; font-weight:800; font-size:0.72rem; cursor:pointer; text-decoration:underline;">全日程を表示</button>` : ''}
         </div>
       </div>
