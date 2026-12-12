@@ -6838,7 +6838,7 @@
   // --- Data Loading & Persistence ---
   function initData() {
     // Master data version check to ensure newly added cards & furigana updates are immediately visible
-    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261213_0030';
+    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261213_0110';
     const savedVersion = localStorage.getItem('haku_vocab_version');
 
     // 🛡️ Active Auto-Heal: Purge/clean any cards in localStorage where meaning was polluted with "vs" distinction
@@ -14147,6 +14147,16 @@
 
       // どの生徒向けにインポートした場合でも、常にアプリのカスタム辞書マスターに登録
       safeLocalStorageSet('haku_vocab_data', JSON.stringify(vocabList));
+
+      // 自己進化型辞書：インポートした単語・関連語・似た言葉・例文内の未登録語を自動チェック＆共有辞書へ自動追加
+      if (window.SmartDictionary && typeof window.SmartDictionary.harvestLessonVocabulary === 'function') {
+        const importedCardsForDict = addedCardIds
+          .map(cid => vocabList.find(c => c && c.id === cid))
+          .filter(Boolean);
+        if (importedCardsForDict.length > 0) {
+          window.SmartDictionary.harvestLessonVocabulary(importedCardsForDict, { source: 'flashcard_bulk_import' });
+        }
+      }
 
       const syncErrors = [];
 

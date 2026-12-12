@@ -1,7 +1,7 @@
 {
-  "version": "2026-12-12",
-  "min_protected_fixes": 140,
-  "min_regression_checks": 153,
+  "version": "2026-12-13",
+  "min_protected_fixes": 141,
+  "min_regression_checks": 154,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -844,6 +844,12 @@
       "category": "生徒ログイン後プレビュー(student_after)での授業(宿題・復習ノート・板書アルバム)遷移修正＆生徒データ無汚染のサンプルプレビュー実装",
       "requirement": "①auth.js(+public/)に isStudentAfterDraftPreview() を追加し、先生セッションかつ student_after プレビュー中のみ isLessonHubVisibleForCurrentUser() を true にして、本物の生徒や通常画面(general)では引き続き完全非公開を維持すること。②js/lesson_hub.js(+public/)の isLessonHubAllowedForCurrentViewer() で isStudentAfterDraftPreview() を許可し、宿題/復習/板書リンクからマイリストへ強制リダイレクトされないようにすること。③student_after プレビュー中に該当生徒の授業データが0件の場合は、localStorage/Firestoreを一切書き換えないインメモリ専用サンプル(復習ノート・先生からのひとこと・ミニクイズ宿題・日記・板書2枚)を表示し、getEffectiveLessonSummary() で mypage.html・app.html の通知バー＆板書アルバムと連動すること。④生徒閲覧時は先生専用コンテキストバーを非表示にし、mypage.html の戻りリンクを授業モードは「← 授業に戻る(app.html?tab=student_lessons_draft)」、自習モードは「← マイページに戻る(app.html?tab=mypage)」へ最適化すること",
       "automated_check": "verify_all_regressions.py:G124"
+    },
+    {
+      "id": "FIX-141",
+      "category": "自己進化型辞書の授業語彙自動ハーベスト（復習ノート/フラッシュカードの本体・似た言葉・関連語・例文語を自動チェック＆追加）＋英語TSV括弧誤認修正＋仏語母語優先＋watchout表示",
+      "requirement": "①js/smart_dictionary.js(+public/)に extractHarvestCandidates() と harvestLessonVocabulary() を追加し、復習ノート・フラッシュカード登録時に本体語・compare(似た言葉)・related(関連語)・例文中の<ruby>語/漢字熟語を3層辞書(ローカル→219k JMdict→オンライン5段階安全ゲート)で毎回チェックして未登録語を共有辞書へ自動追加すること。②js/lesson_hub.js(+public/)および js/app.js(+public/)の全登録導線から harvestLessonVocabulary() を呼び出すこと。③js/lesson_hub.js の parseTeacherVocabInput() で英語訳末尾の(casual slang)等を母国語(英語)と誤認しないよう非ASCII判定を入れ、fr の meaning 優先順を native 優先へ修正し、watchoutJa/watchoutNative(間違えやすいポイント)の保存・表示に対応すること",
+      "automated_check": "verify_all_regressions.py:G125"
     }
   ]
 }

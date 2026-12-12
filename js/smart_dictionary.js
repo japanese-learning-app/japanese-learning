@@ -1278,6 +1278,182 @@
     `;
   }
 
+  // ---- Self-Evolving Dictionary Harvest (Review Notes & Flashcards: main words, similar words, related words, example words) ----
+  function extractHarvestCandidates(vocabList) {
+    const items = Array.isArray(vocabList) ? vocabList : [];
+    const seen = new Map();
+    const pushCand = (rawWord, rawReading, rawMeanings, isDirect) => {
+      const w = cleanQuery(rawWord);
+      if (!w || w.length < 2 || w.length > 16) return;
+      if (!isSafeJapaneseTerm(w) || isBlocklisted(w)) return;
+      const r = cleanQuery(rawReading || '');
+      const meanings = Array.isArray(rawMeanings)
+        ? rawMeanings.map(s => String(s || '').trim()).filter(Boolean)
+        : (rawMeanings ? [String(rawMeanings).trim()].filter(Boolean) : []);
+      const prev = seen.get(w);
+      if (!prev) {
+        seen.set(w, { word: w, reading: r, meanings, isDirect: !!isDirect });
+      } else {
+        if (!prev.reading && r) prev.reading = r;
+        if (isDirect) prev.isDirect = true;
+        if (meanings.length && !prev.meanings.length) prev.meanings = meanings;
+      }
+    };
+
+    const parseTermWithReading = (text) => {
+      const s = String(text || '').trim();
+      if (!s) return;
+      // e.g. "ふるさと納税（ふるさとのうぜい：自治体に寄付...）" or "課税（かぜい）"
+      const m = s.match(/^([^\s（\(：:・／\/]+)[\s]*[（\(]([\u3040-\u309F\u30A0-\u30FFー・\s]+)(?:[：:].*)?[）\)]/);
+      if (m) {
+        pushCand(m[1], m[2], null, false);
+        return;
+      }
+      // Split "専業主婦・専業主夫" or "A / B"
+      s.split(/[・／\/、,]/).forEach(part => {
+        const cleanPart = part.replace(/[（\(][^）\)]*[）\)]/g, '').trim();
+        if (cleanPart && /[\u4E00-\u9FAF\u3400-\u4DBF\u30A0-\u30FF]/.test(cleanPart)) {
+          pushCand(cleanPart, '', null, false);
+        }
+      });
+    };
+
+    const extractFromExampleHtml = (htmlStr) => {
+      const s = String(htmlStr || '');
+      if (!s) return;
+      // 1) Explicit <ruby>ベース<rt>よみ</rt></ruby> pairs (2+ chars)
+      const rubyRe = /<ruby>([\u4E00-\u9FAF\u3400-\u4DBF\u3040-\u309F\u30A0-\u30FFー]+)<rt>([\u3040-\u309F\u30A0-\u30FFー]+)<\/rt><\/ruby>/g;
+      let rm;
+      while ((rm = rubyRe.exec(s)) !== null) {
+        if (rm[1] && rm[1].length >= 2) {
+          pushCand(rm[1], rm[2], null, false);
+        }
+      }
+      // 2) Contiguous kanji compounds (2-6 chars) after stripping <rt>
+      const plain = stripHtmlAndRuby(s);
+      const kanjiRe = /[\u4E00-\u9FAF\u3400-\u4DBF]{2,6}/g;
+      let km;
+      while ((km = kanjiRe.exec(plain)) !== null) {
+        pushCand(km[0], '', null, false);
+      }
+    };
+
+    items.forEach(v => {
+      if (!v || typeof v !== 'object') return;
+      const w = v.word || v.w || '';
+      const r = v.reading || v.r || '';
+      const enVal = (typeof v.en === 'string' && v.en)
+        ? v.en
+        : (v.meaning && typeof v.meaning === 'object' ? (v.meaning.en || '') : (typeof v.meaning === 'string' ? v.meaning : ''));
+      const nativeVal = v.native || (v.meaning && typeof v.meaning === 'object' ? (v.meaning.zh_HK || v.meaning.zh_TW || v.meaning.ko || v.meaning.zh_CN || v.meaning.fr || '') : '');
+      const directMeanings = [];
+      if (enVal && !/[\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF]/.test(enVal)) {
+        enVal.split(/[,;\/]/).map(x => x.trim()).filter(Boolean).slice(0, 4).forEach(x => directMeanings.push(x));
+      } else if (nativeVal) {
+        directMeanings.push(nativeVal);
+      }
+      if (w) pushCand(w, r, directMeanings, true);
+
+      // Similar words (compare[])
+      if (Array.isArray(v.compare)) {
+        v.compare.forEach(c => { if (c && c.term) parseTermWithReading(c.term); });
+      }
+      // Related words (array or TSV col 5 string)
+      if (Array.isArray(v.related)) {
+        v.related.forEach(rel => parseTermWithReading(rel));
+      } else if (typeof v.related === 'string' && v.related.trim()) {
+        const relStr = v.related;
+        const pairRe = /([\u4E00-\u9FAF\u3400-\u4DBF\u3040-\u309F\u30A0-\u30FFー]{2,12})[（\(]([\u3040-\u309F\u30A0-\u30FFー]{2,20})(?:[：:].*?)?[）\)]/g;
+        let pm;
+        while ((pm = pairRe.exec(relStr)) !== null) {
+          pushCand(pm[1], pm[2], null, false);
+        }
+        const vsRe = /([\u4E00-\u9FAF\u3400-\u4DBF\u30A0-\u30FF]{2,10})\s+vs\s+([\u4E00-\u9FAF\u3400-\u4DBF\u30A0-\u30FF]{2,10})/gi;
+        let vm;
+        while ((vm = vsRe.exec(relStr)) !== null) {
+          pushCand(vm[1], '', null, false);
+          pushCand(vm[2], '', null, false);
+        }
+      }
+      // Example sentences (array or single string or card.example.ja)
+      if (Array.isArray(v.examples)) {
+        v.examples.forEach(ex => { if (ex && ex.jp) extractFromExampleHtml(ex.jp); });
+      }
+      if (v.exampleJa) extractFromExampleHtml(v.exampleJa);
+      if (v.example && typeof v.example === 'object' && v.example.ja) extractFromExampleHtml(v.example.ja);
+    });
+
+    return Array.from(seen.values());
+  }
+
+  async function harvestLessonVocabulary(vocabList, opts) {
+    const o = opts || {};
+    const candidates = extractHarvestCandidates(vocabList);
+    const result = { checked: candidates.length, alreadyKnown: 0, addedCount: 0, addedWords: [] };
+    if (!candidates.length) {
+      if (typeof o.onDone === 'function') o.onDone(result);
+      return result;
+    }
+
+    ensureIndex();
+    const maxOnline = Number(o.maxOnlineLookups || 25);
+    let onlineCount = 0;
+
+    for (const cand of candidates) {
+      try {
+        // Layer 1: Local core + already auto-added
+        if (lookupLocal(cand.word, cand.reading)) {
+          result.alreadyKnown++;
+          continue;
+        }
+        // Layer 2: 219k JMdict 64-shard check (skip network in E2E sandbox)
+        if (!isE2ESandbox()) {
+          const shardHit = await lookupInShardsAsync(cand.word);
+          if (shardHit) {
+            result.alreadyKnown++;
+            continue;
+          }
+        }
+        // Not in dictionary yet!
+        if (cand.isDirect && cand.meanings && cand.meanings.length > 0) {
+          const draft = {
+            w: cand.word,
+            r: cand.reading || cand.word,
+            m: cand.meanings,
+            l: '授業',
+            autoAdded: true,
+            addedSource: 'teacher'
+          };
+          const gate = checkSafetyForSharedDict(cand.word, draft, []);
+          if (gate.ok || (gate.reason !== 'gate3_jmdict_sensitive_tag' && gate.reason !== 'gate4_ng_word_or_def' && gate.reason !== 'gate5_teacher_blocklist')) {
+            const saved = addEntry(draft, { allowSharedPublish: true, syncCloud: !isE2ESandbox() });
+            if (saved) {
+              result.addedCount++;
+              result.addedWords.push(cand.word);
+            }
+          }
+          continue;
+        }
+        // Related / similar / example words -> fetch online via 3-layer self-evolving lookup (5-gate safety filtered)
+        if (!isE2ESandbox() && onlineCount < maxOnline) {
+          onlineCount++;
+          const res = await lookupOrFetchAndAdd(cand.word, cand.reading);
+          if (res && res.autoAdded && res.entry) {
+            result.addedCount++;
+            result.addedWords.push(cand.word);
+          } else if (res && res.entry) {
+            result.alreadyKnown++;
+          }
+        }
+      } catch (_) {}
+    }
+
+    if (typeof o.onDone === 'function') {
+      try { o.onDone(result); } catch (_) {}
+    }
+    return result;
+  }
+
   // ---- Auto-init ----
   function initAutoDict() {
     injectStoredEntriesIntoDictData();
@@ -1336,6 +1512,8 @@
     lookupInShardsAsync: lookupInShardsAsync,
     findRelatedLocal: findRelatedLocal,
     lookupOrFetchAndAdd: lookupOrFetchAndAdd,
+    extractHarvestCandidates: extractHarvestCandidates,
+    harvestLessonVocabulary: harvestLessonVocabulary,
     addEntry: addEntry,
     getAutoAddedEntries: loadAutoAddedEntries,
     removeAutoAddedEntry: function (word) {

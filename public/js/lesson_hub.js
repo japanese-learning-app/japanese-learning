@@ -645,7 +645,7 @@
         zh_CN: vocabEntry.native || vocabEntry.en || meaningDisplay,
         zh_HK: vocabEntry.native || vocabEntry.en || meaningDisplay,
         ko: vocabEntry.native || vocabEntry.en || meaningDisplay,
-        fr: vocabEntry.en || vocabEntry.native || meaningDisplay
+        fr: vocabEntry.native || vocabEntry.en || meaningDisplay
       },
       example: {
         ja: vocabEntry.exampleJa || '',
@@ -1667,6 +1667,8 @@
               examples: exArr,
               noteJa: String(v.noteJa || v.nuance || '').trim(),
               noteNative: String(v.noteNative || '').trim(),
+              watchoutJa: String(v.watchoutJa || '').trim(),
+              watchoutNative: String(v.watchoutNative || '').trim(),
               nuance: String(v.noteJa || v.nuance || '').trim(),
               compare: Array.isArray(v.compare) ? v.compare : [],
               related: Array.isArray(v.related) ? v.related : []
@@ -1740,7 +1742,7 @@
         // Antigravity 5-col TSV: [0]日本語(読み) [1]母国語(英語) [2]日本語例文 [3]例文訳 [4]関連語・使い分け
         const mCol = cols[1] || '';
         const pm = mCol.match(/^(.*?)[（\(]([a-zA-Z0-9\s,.'\/-]+)[）\)]$/);
-        if (pm) {
+        if (pm && /[^\x00-\x7F]/.test(pm[1])) {
           native = pm[1].trim();
           en = pm[2].trim();
         } else {
@@ -2013,6 +2015,8 @@
           : (v.exampleJa ? [{ jp: v.exampleJa, native: v.exampleTrans || '', en: '' }] : []);
         const noteJa = v.noteJa || v.nuance || '';
         const noteSub = v.noteNative || '';
+        const watchoutJa = v.watchoutJa || '';
+        const watchoutSub = v.watchoutNative || '';
         const cmpList = Array.isArray(v.compare) ? v.compare : [];
         const relList = Array.isArray(v.related) ? v.related : [];
         return `
@@ -2028,6 +2032,13 @@
               </div>
             </div>
             <div class="lhr-word-card-body">
+              ${(watchoutJa || watchoutSub) ? `
+                <div class="lhr-comment-yellow" style="padding:9px 12px; font-size:12.5px;">
+                  <div style="font-weight:800; margin-bottom:2px;">間違えやすいポイント</div>
+                  ${(reviewNoteLang !== 'native' && watchoutJa) ? `<div>${escapeHtml(watchoutJa)}</div>` : ''}
+                  ${(reviewNoteLang !== 'ja' && watchoutSub) ? `<div style="color:#1F2D3D; font-weight:600; margin-top:2px;">${escapeHtml(watchoutSub)}</div>` : ''}
+                </div>
+              ` : ''}
               ${exList.length ? `
                 <div style="display:flex; flex-direction:column; gap:8px;">
                   ${exList.map(ex => {
@@ -3174,6 +3185,18 @@
         saveHomeworkList(stId, hwList);
       }
 
+      // 自己進化型辞書：登録した単語・似た言葉・関連語・例文中の未登録語を自動チェック＆辞書へ追加
+      if (parsedVocab.length > 0 && window.SmartDictionary && typeof window.SmartDictionary.harvestLessonVocabulary === 'function') {
+        window.SmartDictionary.harvestLessonVocabulary(parsedVocab, {
+          source: 'lesson_review',
+          onDone: (r) => {
+            if (r && r.addedCount > 0) {
+              showHubToast(`✨ 自己進化型辞書に未登録語 ${r.addedCount} 語を自動追加しました（${r.addedWords.slice(0, 4).join('・')}）`);
+            }
+          }
+        });
+      }
+
       selectedReviewId = newRev.id;
       activeReviewSubTab = parsedVocab.length > 0 ? 'vocab' : (grammarList.length > 0 ? 'grammar' : 'board');
       renderAllHubViews();
@@ -3402,6 +3425,9 @@
           addedCount++;
         });
       }
+      if (parsed.vocab.length > 0 && window.SmartDictionary && typeof window.SmartDictionary.harvestLessonVocabulary === 'function') {
+        window.SmartDictionary.harvestLessonVocabulary(parsed.vocab, { source: 'teacher_panel_review' });
+      }
       return { ok: true, id: newRev.id, vocabCount: addedCount, grammarCount: parsed.grammar.length };
     },
 
@@ -3418,6 +3444,9 @@
           count++;
         }
       });
+      if (list.length > 0 && window.SmartDictionary && typeof window.SmartDictionary.harvestLessonVocabulary === 'function') {
+        window.SmartDictionary.harvestLessonVocabulary(list, { source: 'teacher_panel_words' });
+      }
       return { ok: true, count: count };
     },
 

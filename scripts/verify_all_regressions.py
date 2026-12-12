@@ -6016,6 +6016,41 @@ window.addEventListener('load', () => {
         ok("G124: 生徒ログイン後プレビュー(student_after)で宿題/復習/板書がマイリストに弾かれず表示＆生徒データ無汚染サンプルプレビュー＆戻り導線整備＆public同期 OK (FIX-140)")
 
     # -----------------------------------------------------------------
+    # [G125] 自己進化型辞書の自動ハーベスト(復習ノート/フラッシュカードの単語・似た言葉・関連語・例文語を自動チェック＆追加)＋英語TSV括弧誤認＆仏語優先順＆watchout対応 (FIX-141)
+    # -----------------------------------------------------------------
+    g125_issues = []
+    _sd125 = read_text('js/smart_dictionary.js')
+    _pub_sd125 = read_text('public/js/smart_dictionary.js')
+    _lh125 = read_text('js/lesson_hub.js')
+    _pub_lh125 = read_text('public/js/lesson_hub.js')
+    _js125 = read_text('js/app.js')
+    _pub_js125 = read_text('public/js/app.js')
+    if _sd125 != _pub_sd125:
+        g125_issues.append("js/smart_dictionary.js と public/js/smart_dictionary.js が不一致")
+    if _lh125 != _pub_lh125:
+        g125_issues.append("js/lesson_hub.js と public/js/lesson_hub.js が不一致")
+    if _js125 != _pub_js125:
+        g125_issues.append("js/app.js と public/js/app.js が不一致")
+    for _tok in ('function extractHarvestCandidates(', 'async function harvestLessonVocabulary(', 'harvestLessonVocabulary: harvestLessonVocabulary'):
+        if _tok not in _sd125:
+            g125_issues.append(f"js/smart_dictionary.js に自己進化型辞書ハーベスト '{_tok}' が欠落")
+    for _tok in (
+        'harvestLessonVocabulary(',
+        'if (pm && /[^\\x00-\\x7F]/.test(pm[1]))',
+        'fr: vocabEntry.native || vocabEntry.en || meaningDisplay',
+        'watchoutJa:',
+        'watchoutNative:',
+    ):
+        if _tok not in _lh125:
+            g125_issues.append(f"js/lesson_hub.js に自己進化連携/英語TSV修正/watchout '{_tok}' が欠落")
+    if 'harvestLessonVocabulary(importedCardsForDict' not in _js125:
+        g125_issues.append("js/app.js のフラッシュカード一括インポートに harvestLessonVocabulary 連携が欠落")
+    if g125_issues:
+        fail("G125: 自己進化型辞書ハーベスト(復習ノート/FC関連語・似た言葉・例文語)＆英語TSV修正＆watchout対応 (FIX-141)", "; ".join(g125_issues[:5]))
+    else:
+        ok("G125: 復習ノート＆フラッシュカード登録時の自己進化型辞書自動チェック＆未登録語追加(本体/似た言葉/関連語/例文語)＋英語TSV括弧誤認修正＋仏語母語優先＋watchout対応＆public完全同期 OK (FIX-141)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------
