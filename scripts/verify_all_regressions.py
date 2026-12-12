@@ -6051,6 +6051,29 @@ window.addEventListener('load', () => {
         ok("G125: 復習ノート＆フラッシュカード登録時の自己進化型辞書自動チェック＆未登録語追加(本体/似た言葉/関連語/例文語)＋英語TSV括弧誤認修正＋仏語母語優先＋watchout対応＆public完全同期 OK (FIX-141)")
 
     # -----------------------------------------------------------------
+    # [G126] 授業復習ノート案A統一ネイビー配色（#283655/#43587D/#EEF2F8＋上品ダスティピンク）＆単語詳細カード上部太線(border-top:4px)撤去＋クリック青枠除去 (FIX-142)
+    # -----------------------------------------------------------------
+    g126_issues = []
+    _lh126 = read_text('js/lesson_hub.js')
+    _pub_lh126 = read_text('public/js/lesson_hub.js')
+    if _lh126 != _pub_lh126:
+        g126_issues.append("js/lesson_hub.js と public/js/lesson_hub.js が不一致")
+    if 'border-top:4px solid' in _lh126:
+        g126_issues.append("js/lesson_hub.js の .lhr-word-card に不要な上部太線(border-top:4px solid)が残存")
+    for _tok in (
+        '.lhr-bar-teal { width:6px; height:18px; border-radius:999px; background:#283655;',
+        'background:#EEF2F8; border:1px solid #C0CCE0; color:#283655;',
+        'background:#FDF4F6; color:#A3485E; border:1.5px solid #E4B2BE;',
+        '.lhr-jump-vocab:focus:not(:focus-visible)',
+    ):
+        if _tok not in _lh126:
+            g126_issues.append(f"js/lesson_hub.js に案A統一ネイビー配色/フォーカス整理 '{_tok}' が欠落")
+    if g126_issues:
+        fail("G126: 復習ノート案A統一ネイビー配色＆カード上部太線撤去＆フォーカス枠整理 (FIX-142)", "; ".join(g126_issues[:5]))
+    else:
+        ok("G126: 復習ノートを案A統一ネイビー(#283655/#43587D)＋ダスティピンク(#A3485E/#FDF4F6)へ統一・単語詳細カード上部太線撤去・クリック青枠除去＆public完全同期 OK (FIX-142)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

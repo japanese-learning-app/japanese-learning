@@ -1,7 +1,7 @@
 {
   "version": "2026-12-13",
-  "min_protected_fixes": 141,
-  "min_regression_checks": 154,
+  "min_protected_fixes": 142,
+  "min_regression_checks": 155,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -850,6 +850,12 @@
       "category": "自己進化型辞書の授業語彙自動ハーベスト（復習ノート/フラッシュカードの本体・似た言葉・関連語・例文語を自動チェック＆追加）＋英語TSV括弧誤認修正＋仏語母語優先＋watchout表示",
       "requirement": "①js/smart_dictionary.js(+public/)に extractHarvestCandidates() と harvestLessonVocabulary() を追加し、復習ノート・フラッシュカード登録時に本体語・compare(似た言葉)・related(関連語)・例文中の<ruby>語/漢字熟語を3層辞書(ローカル→219k JMdict→オンライン5段階安全ゲート)で毎回チェックして未登録語を共有辞書へ自動追加すること。②js/lesson_hub.js(+public/)および js/app.js(+public/)の全登録導線から harvestLessonVocabulary() を呼び出すこと。③js/lesson_hub.js の parseTeacherVocabInput() で英語訳末尾の(casual slang)等を母国語(英語)と誤認しないよう非ASCII判定を入れ、fr の meaning 優先順を native 優先へ修正し、watchoutJa/watchoutNative(間違えやすいポイント)の保存・表示に対応すること",
       "automated_check": "verify_all_regressions.py:G125"
+    },
+    {
+      "id": "FIX-142",
+      "category": "授業復習ノート案A統一ネイビー配色反映＆単語詳細カード上部太線撤去＆クリック時青フォーカス枠除去",
+      "requirement": "js/lesson_hub.js(+public/js/lesson_hub.js)において、①復習ノートの青緑アクセント(#1995AD/#127285)をホーム統一の案Aネイビー(#283655/#43587D/#EEF2F8)へ統一し、言い換えボタンを上品なダスティピンク(#FDF4F6/#A3485E/#E4B2BE)へ調整すること。②.lhr-word-card の上部4px太線(border-top:4px solid)を撤去し、すっきりした全周1.5px枠線のみにすること。③ボタンのクリック時ブラウザ標準青い太枠を :focus:not(:focus-visible) で除去すること",
+      "automated_check": "verify_all_regressions.py:G126"
     }
   ]
 }

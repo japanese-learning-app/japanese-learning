@@ -1555,17 +1555,20 @@
       }
       .lhr-jump-row { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
       .lhr-jump-vocab {
-        background:#EEF2F8; color:#283655; border:1.5px solid #283655; border-radius:9px;
+        background:#EEF2F8; color:#283655; border:1.5px solid #C0CCE0; border-radius:9px;
         padding:6px 12px; font-size:12px; font-weight:800; cursor:pointer;
         display:inline-flex; align-items:center; gap:5px; text-decoration:none;
       }
-      .lhr-jump-vocab:hover { background:#E0E8F5; }
+      .lhr-jump-vocab:hover { background:#E0E8F5; border-color:#283655; }
       .lhr-jump-corr {
-        background:#FAF1F3; color:#9D3A50; border:1.5px solid #E8A4B2; border-radius:9px;
+        background:#FDF4F6; color:#A3485E; border:1.5px solid #E4B2BE; border-radius:9px;
         padding:6px 12px; font-size:12px; font-weight:800; cursor:pointer;
         display:inline-flex; align-items:center; gap:5px; text-decoration:none;
       }
-      .lhr-jump-corr:hover { background:#F5E2E7; }
+      .lhr-jump-corr:hover { background:#F8E5EA; border-color:#B8596E; }
+      .lhr-jump-vocab:focus:not(:focus-visible), .lhr-jump-corr:focus:not(:focus-visible), .lhr-audio-btn:focus:not(:focus-visible), .lhr-lang-btn:focus:not(:focus-visible) {
+        outline:none; box-shadow:none;
+      }
       .lhr-summary-body { padding:18px 20px; display:flex; flex-direction:column; gap:18px; }
       .lhr-comment-yellow {
         background:#FFFBEB; border:1.5px solid #FDE68A; border-left:4px solid #D97706;
@@ -1575,7 +1578,7 @@
         display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:8px;
       }
       .lhr-sec-title-left { display:flex; align-items:center; gap:8px; font-size:14px; font-weight:800; color:#1F2D3D; }
-      .lhr-bar-teal { width:6px; height:18px; border-radius:999px; background:#1995AD; display:inline-block; }
+      .lhr-bar-teal { width:6px; height:18px; border-radius:999px; background:#283655; display:inline-block; }
       .lhr-bar-pink { width:6px; height:18px; border-radius:999px; background:#B8596E; display:inline-block; }
       .lhr-vocab-box { border:1.5px solid #283655; border-radius:12px; overflow-x:auto; }
       .lhr-vocab-tbl { width:100%; border-collapse:collapse; font-size:12.5px; text-align:left; }
@@ -1584,10 +1587,10 @@
       .lhr-vocab-tbl tr:last-child td { border-bottom:none; }
       .lhr-vocab-tbl tr:hover td { background:#F5F7FA; }
       .lhr-audio-btn {
-        background:#EDF7F9; border:1px solid #A1D6E2; color:#127285; width:28px; height:28px;
+        background:#EEF2F8; border:1px solid #C0CCE0; color:#283655; width:28px; height:28px;
         border-radius:8px; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; flex-shrink:0;
       }
-      .lhr-audio-btn:hover { background:#1995AD; color:#FFFFFF; border-color:#127285; }
+      .lhr-audio-btn:hover { background:#283655; color:#FFFFFF; border-color:#283655; }
       .lhr-corr-box { border:1.5px solid #E8A4B2; border-radius:12px; overflow:hidden; background:#FDF9FA; }
       .lhr-corr-head {
         background:#FAF1F3; border-bottom:1.5px solid #E8A4B2; color:#9D3A50;
@@ -1601,11 +1604,11 @@
       .lhr-corr-right { color:#1E2840; font-size:13.5px; font-weight:800; margin-top:3px; }
       .lhr-detail-stack { display:flex; flex-direction:column; gap:14px; margin-bottom:20px; }
       .lhr-word-card {
-        background:#FFFFFF; border:1.5px solid #C0CCE0; border-top:4px solid #1995AD;
+        background:#FFFFFF; border:1.5px solid #C0CCE0;
         border-radius:14px; overflow:hidden; box-shadow:0 4px 14px rgba(40,54,85,0.05);
       }
       .lhr-word-card-head {
-        background:#F2F5FA; border-bottom:1px solid #C0CCE0; padding:11px 16px;
+        background:#F4F6FB; border-bottom:1px solid #C0CCE0; padding:11px 16px;
         display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;
       }
       .lhr-word-card-body { padding:14px 16px; display:flex; flex-direction:column; gap:12px; font-size:13px; }
@@ -1614,7 +1617,7 @@
       }
       .lhr-note-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:10px; }
       .lhr-note-ja { background:#EEF2F8; border:1px solid #C0CCE0; border-radius:10px; padding:10px 12px; line-height:1.65; }
-      .lhr-note-sub { background:#EDF7F9; border:1px solid #A1D6E2; border-radius:10px; padding:10px 12px; line-height:1.65; }
+      .lhr-note-sub { background:#F5F8FD; border:1px solid #C0CCE0; border-radius:10px; padding:10px 12px; line-height:1.65; }
       .lhr-cmp-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:8px; }
       .lhr-cmp-card { background:#FFFFFF; border:1px solid #C0CCE0; border-radius:10px; padding:9px 11px; font-size:12px; }
       .lhr-corr-detail-card {
@@ -1988,7 +1991,7 @@
                 <button type="button" class="lhr-audio-btn" onclick="window.LessonHub.speak('${speakTarget}')" title="発音を聞く">${LH_LINE_ICONS.volume}</button>
               </div>
             </td>
-            <td style="white-space:nowrap; color:#127285; font-weight:700;">${escapeHtml(v.reading || '')}</td>
+            <td style="white-space:nowrap; color:#43587D; font-weight:700;">${escapeHtml(v.reading || '')}</td>
             <td style="color:#1F2D3D; font-weight:500;">${escapeHtml(v.native || '')}</td>
             <td style="color:#5A6B82;">${escapeHtml(v.en || '')}</td>
           </tr>
@@ -2024,7 +2027,7 @@
             <div class="lhr-word-card-head">
               <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
                 <span style="font-size:15.5px; font-weight:800; color:#283655;">${escapeHtml(v.word)}</span>
-                <span style="font-size:12.5px; font-weight:700; color:#127285;">${escapeHtml(v.reading || '')}</span>
+                <span style="font-size:12.5px; font-weight:700; color:#43587D;">${escapeHtml(v.reading || '')}</span>
                 <button type="button" class="lhr-audio-btn" onclick="window.LessonHub.speak('${speakTarget}')" title="発音を聞く">${LH_LINE_ICONS.volume}</button>
               </div>
               <div style="font-size:12.5px; font-weight:700; color:#1F2D3D;">
@@ -2067,7 +2070,7 @@
                   ` : ''}
                   ${(reviewNoteLang !== 'ja' && noteSub) ? `
                     <div class="lhr-note-sub">
-                      <div style="font-size:11.5px; font-weight:800; color:#127285; margin-bottom:4px;">${escapeHtml(nativeHeader)}</div>
+                      <div style="font-size:11.5px; font-weight:800; color:#43587D; margin-bottom:4px;">${escapeHtml(nativeHeader)}</div>
                       <div>${escapeHtml(noteSub)}</div>
                     </div>
                   ` : ''}
@@ -2147,7 +2150,7 @@
             ${(currentRev.isSample && isRealTeacher()) ? `<button type="button" onclick="window.LessonHub.dismissSampleData()" style="background:#FEF2F2; border:1px solid #FECACA; color:#DC2626; padding:5px 11px; border-radius:8px; font-size:12px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:5px;">${LH_LINE_ICONS.trash}<span>見本サンプルを消す</span></button>` : '<div></div>'}
             <div class="lhr-opt-group">
               <label class="lhr-furi-pill">
-                <input type="checkbox" ${reviewShowFurigana ? 'checked' : ''} onchange="window.LessonHub.toggleReviewFurigana(this.checked)" style="accent-color:#1995AD;" />
+                <input type="checkbox" ${reviewShowFurigana ? 'checked' : ''} onchange="window.LessonHub.toggleReviewFurigana(this.checked)" style="accent-color:#283655;" />
                 <span>ふりがな</span>
               </label>
               <div class="lhr-lang-seg">
@@ -2162,7 +2165,7 @@
           <div class="lhr-summary-card">
             <div class="lhr-summary-head">
               <div>
-                <div style="font-size:12px; font-weight:800; color:#127285; font-family:monospace;">
+                <div style="font-size:12px; font-weight:800; color:#43587D; font-family:monospace;">
                   ${escapeHtml(currentRev.date)} の授業振り返り（${escapeHtml(profile.name)}さん専用）
                   ${currentRev.isSample ? '<span style="margin-left:6px; background:#FFF9E2; border:1px solid #E5CC7A; color:#7C5E14; padding:2px 8px; border-radius:999px; font-size:11px;">見本サンプル</span>' : ''}
                 </div>
