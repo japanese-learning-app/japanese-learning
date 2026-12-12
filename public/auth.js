@@ -502,8 +502,12 @@
       return nextVal;
     }
 
+    isStudentAfterDraftPreview() {
+      return this.hasTeacherSession() && this.getTeacherPreviewMode() === 'student_after';
+    }
+
     isLessonHubVisibleForCurrentUser() {
-      if (this.isTeacher()) return true;
+      if (this.isTeacher() || this.isStudentAfterDraftPreview()) return true;
       if (this.currentStudent && this.currentStudent.id) {
         return localStorage.getItem('haku_lesson_hub_visible_' + this.currentStudent.id) === 'true';
       }

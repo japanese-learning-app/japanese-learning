@@ -1,7 +1,7 @@
 {
   "version": "2026-12-12",
-  "min_protected_fixes": 139,
-  "min_regression_checks": 152,
+  "min_protected_fixes": 140,
+  "min_regression_checks": 153,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -838,6 +838,12 @@
       "category": "自習マイページ初期表示時のLessonHub強制review上書き修正＆PCタブバー縦スクロールバー除去＆詳マイページリンク明示",
       "requirement": "①js/lesson_hub.js(+public/)の init() で通常マイページアクセス時(mode!=lesson かつ tab!=review/homework/board)に先生ログインでも強制的に switchMypageTab('review') へ上書きせず自習マイページ(vocab)を表示すること。②mypage.html(+public/)の .mypage-tabs に PC/スマホ共通で overflow-y: hidden; scrollbar-width: none; を適用し右端の不要な縦スクロールバーを除去すること。③app.html(+public/+モバイルミラー)の「詳しいマイページを開く →」リンクを mypage.html?mode=self&tab=vocab へ明示すること",
       "automated_check": "verify_all_regressions.py:G123"
+    },
+    {
+      "id": "FIX-140",
+      "category": "生徒ログイン後プレビュー(student_after)での授業(宿題・復習ノート・板書アルバム)遷移修正＆生徒データ無汚染のサンプルプレビュー実装",
+      "requirement": "①auth.js(+public/)に isStudentAfterDraftPreview() を追加し、先生セッションかつ student_after プレビュー中のみ isLessonHubVisibleForCurrentUser() を true にして、本物の生徒や通常画面(general)では引き続き完全非公開を維持すること。②js/lesson_hub.js(+public/)の isLessonHubAllowedForCurrentViewer() で isStudentAfterDraftPreview() を許可し、宿題/復習/板書リンクからマイリストへ強制リダイレクトされないようにすること。③student_after プレビュー中に該当生徒の授業データが0件の場合は、localStorage/Firestoreを一切書き換えないインメモリ専用サンプル(復習ノート・先生からのひとこと・ミニクイズ宿題・日記・板書2枚)を表示し、getEffectiveLessonSummary() で mypage.html・app.html の通知バー＆板書アルバムと連動すること。④生徒閲覧時は先生専用コンテキストバーを非表示にし、mypage.html の戻りリンクを授業モードは「← 授業に戻る(app.html?tab=student_lessons_draft)」、自習モードは「← マイページに戻る(app.html?tab=mypage)」へ最適化すること",
+      "automated_check": "verify_all_regressions.py:G124"
     }
   ]
 }

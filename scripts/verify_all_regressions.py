@@ -5997,6 +5997,25 @@ window.addEventListener('load', () => {
         ok("G123: 自習マイページ初期表示時のLessonHub強制review上書き根治＆PC/スマホ.mypage-tabs縦スクロールバー除去＆詳しいマイページリンク明示 OK (FIX-139)")
 
     # -----------------------------------------------------------------
+    # [G124] 生徒ログイン後プレビュー(student_after)時の授業(宿題/復習/板書)表示許可＆生徒データ無汚染サンプルプレビュー (FIX-140)
+    # -----------------------------------------------------------------
+    g124_issues = []
+    if 'isStudentAfterDraftPreview()' not in _auth120 or 'this.isStudentAfterDraftPreview()' not in _auth120:
+        g124_issues.append("auth.js に isStudentAfterDraftPreview() による制作中プレビュー許可が欠落")
+    for _tok in ('function isStudentAfterDraftPreview()', 'getEffectiveLessonSummary(', 'onLessonTabActivated(', 'haku_draft_preview_seen_reviews'):
+        if _tok not in _lh120:
+            g124_issues.append(f"js/lesson_hub.js の student_after プレビュー/サンプル機構 '{_tok}' が欠落")
+    for _tok in ('getEffectiveLessonSummary', '← 授業に戻る', '← マイページに戻る', 'onLessonTabActivated'):
+        if _tok not in _mp120:
+            g124_issues.append(f"mypage.html の授業/マイページ戻り導線・サンプル連動 '{_tok}' が欠落")
+    if 'hw_sample_quiz_1129' not in _app120 or 'mypage.html?mode=lesson&tab=board&studio=1' not in _app120:
+        g124_issues.append("app.html の student_after 通知サンプルまたは授業リンク明示が欠落")
+    if g124_issues:
+        fail("G124: student_after 授業(宿題/復習/板書)遷移＆無汚染サンプルプレビュー (FIX-140)", "; ".join(g124_issues[:5]))
+    else:
+        ok("G124: 生徒ログイン後プレビュー(student_after)で宿題/復習/板書がマイリストに弾かれず表示＆生徒データ無汚染サンプルプレビュー＆戻り導線整備＆public同期 OK (FIX-140)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

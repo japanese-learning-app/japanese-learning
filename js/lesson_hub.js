@@ -65,6 +65,7 @@
         id: 'rev_sample_20261129',
         date: '2026-11-29',
         title: '日常・住まいの表現 ＆ 職業・接続詞の自然な言い方',
+        teacherComment: '「一緒に住む」のニュアンスの違いがとてもよく整理できました！日記も「です・ます」を揃えるとぐっと自然な大人の日本語になりますよ。',
         tags: ['髪がボサボサ', '割り勘', '同居・同棲・居候', '看護師をしています'],
         vocab: [
           {
@@ -233,6 +234,14 @@
     return !!(window.AppAuth && typeof window.AppAuth.isTeacher === 'function' && window.AppAuth.isTeacher());
   }
 
+  function isStudentAfterDraftPreview() {
+    return !!(window.AppAuth && typeof window.AppAuth.isStudentAfterDraftPreview === 'function' && window.AppAuth.isStudentAfterDraftPreview());
+  }
+
+  function isSampleEntryId(id) {
+    return id === 'rev_sample_20261129' || id === 'hw_sample_quiz_1129' || id === 'hw_sample_diary_prompt' || id === 'diary_sample_1';
+  }
+
   function isStudentHubVisible(studentId) {
     if (!studentId) return false;
     return localStorage.getItem(STORAGE_HUB_VISIBLE_PREFIX + studentId) === 'true';
@@ -245,7 +254,7 @@
   }
 
   function isLessonHubAllowedForCurrentViewer() {
-    if (isRealTeacher() || isE2ETestMode()) return true;
+    if (isRealTeacher() || isStudentAfterDraftPreview() || isE2ETestMode()) return true;
     const u = getActiveUser();
     if (u && u.id && u.id !== 'haku' && u.id !== 'admin') {
       return isStudentHubVisible(u.id);
@@ -393,69 +402,101 @@
   }
 
   // ---- Storage Read/Write (Strictly Isolated per studentId!) + Firestore Sync ----
-  function getStoredReviewsOnly(studentId) {
+  function getStoredReviewsOnly(studentId, allowDraftSample = true) {
     const raw = localStorage.getItem(STORAGE_REVIEWS_PREFIX + studentId);
+    let stored = [];
+    let hasRaw = false;
     if (raw !== null) {
+      hasRaw = true;
       try {
         const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) return parsed.filter(r => r && !r.isLegacyArchive);
+        if (Array.isArray(parsed)) stored = parsed.filter(r => r && !r.isLegacyArchive);
       } catch (e) {}
     }
-    // Demo sample ONLY for 0022 (先生のテスト用アカウント) when not dismissed — NEVER shown on Eason (0002) or any real student!
-    if (studentId === TEST_DEMO_STUDENT_ID && localStorage.getItem('haku_dismiss_sample_0022') !== 'true') {
+    if (stored.length > 0) return stored;
+    // Demo sample ONLY for 0022 (先生のテスト用アカウント) when not dismissed — OR read-only in-memory preview for teacher's student_after draft mode!
+    if (studentId === TEST_DEMO_STUDENT_ID && !hasRaw && localStorage.getItem('haku_dismiss_sample_0022') !== 'true') {
+      return getDefaultSampleReviews();
+    }
+    if (allowDraftSample && isStudentAfterDraftPreview()) {
       return getDefaultSampleReviews();
     }
     return [];
   }
 
   function getReviews(studentId) {
-    const list = [...getStoredReviewsOnly(studentId)];
+    const list = [...getStoredReviewsOnly(studentId, true)];
     const legacy = buildStudentLegacyClassArchive(studentId);
     if (legacy) list.push(legacy);
     return list;
   }
 
   function saveReviews(studentId, list) {
-    const cleanList = (Array.isArray(list) ? list : []).filter(r => r && !r.isLegacyArchive);
+    let cleanList = (Array.isArray(list) ? list : []).filter(r => r && !r.isLegacyArchive);
+    if (studentId !== TEST_DEMO_STUDENT_ID) {
+      cleanList = cleanList.filter(r => !r.isSample && !isSampleEntryId(r.id));
+    }
     localStorage.setItem(STORAGE_REVIEWS_PREFIX + studentId, JSON.stringify(cleanList));
     pushLessonHubCloud(studentId);
   }
 
-  function getHomeworkList(studentId) {
+  function getHomeworkList(studentId, allowDraftSample = true) {
     const raw = localStorage.getItem(STORAGE_HOMEWORK_PREFIX + studentId);
+    let stored = [];
+    let hasRaw = false;
     if (raw !== null) {
+      hasRaw = true;
       try {
         const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) return parsed;
+        if (Array.isArray(parsed)) stored = parsed;
       } catch (e) {}
     }
-    if (studentId === TEST_DEMO_STUDENT_ID && localStorage.getItem('haku_dismiss_sample_0022') !== 'true') {
+    if (stored.length > 0) return stored;
+    if (studentId === TEST_DEMO_STUDENT_ID && !hasRaw && localStorage.getItem('haku_dismiss_sample_0022') !== 'true') {
+      return getDefaultSampleHomework();
+    }
+    if (allowDraftSample && isStudentAfterDraftPreview()) {
       return getDefaultSampleHomework();
     }
     return [];
   }
 
   function saveHomeworkList(studentId, list) {
-    localStorage.setItem(STORAGE_HOMEWORK_PREFIX + studentId, JSON.stringify(list));
+    let cleanList = Array.isArray(list) ? list : [];
+    if (studentId !== TEST_DEMO_STUDENT_ID) {
+      cleanList = cleanList.filter(h => h && !isSampleEntryId(h.id));
+    }
+    localStorage.setItem(STORAGE_HOMEWORK_PREFIX + studentId, JSON.stringify(cleanList));
     pushLessonHubCloud(studentId);
   }
 
-  function getDiaries(studentId) {
+  function getDiaries(studentId, allowDraftSample = true) {
     const raw = localStorage.getItem(STORAGE_DIARIES_PREFIX + studentId);
+    let stored = [];
+    let hasRaw = false;
     if (raw !== null) {
+      hasRaw = true;
       try {
         const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) return parsed;
+        if (Array.isArray(parsed)) stored = parsed;
       } catch (e) {}
     }
-    if (studentId === TEST_DEMO_STUDENT_ID && localStorage.getItem('haku_dismiss_sample_0022') !== 'true') {
+    if (stored.length > 0) return stored;
+    if (studentId === TEST_DEMO_STUDENT_ID && !hasRaw && localStorage.getItem('haku_dismiss_sample_0022') !== 'true') {
+      return getDefaultSampleDiaries();
+    }
+    if (allowDraftSample && isStudentAfterDraftPreview()) {
       return getDefaultSampleDiaries();
     }
     return [];
   }
 
   function saveDiaries(studentId, list) {
-    localStorage.setItem(STORAGE_DIARIES_PREFIX + studentId, JSON.stringify(list));
+    let cleanList = Array.isArray(list) ? list : [];
+    if (studentId !== TEST_DEMO_STUDENT_ID) {
+      cleanList = cleanList.filter(d => d && !isSampleEntryId(d.id));
+    }
+    localStorage.setItem(STORAGE_DIARIES_PREFIX + studentId, JSON.stringify(cleanList));
     pushLessonHubCloud(studentId);
   }
 
@@ -478,9 +519,9 @@
       if (!window.firebase || !firebase.apps || !firebase.apps.length) return;
       const db = firebase.firestore();
       db.collection('students').doc(studentId).set({
-        lessonReviews: getStoredReviewsOnly(studentId),
-        lessonHomework: getHomeworkList(studentId),
-        lessonDiaries: getDiaries(studentId),
+        lessonReviews: getStoredReviewsOnly(studentId, false),
+        lessonHomework: getHomeworkList(studentId, false),
+        lessonDiaries: getDiaries(studentId, false),
         autoClassMylist: isAutoAddClassMylistEnabled(studentId),
         lessonHubVisibleToStudent: isStudentHubVisible(studentId),
         lessonHubUpdatedAt: firebase.firestore.FieldValue.serverTimestamp()
@@ -1737,6 +1778,7 @@
     const students = getAllSelectableStudents();
     const stuVisible = isStudentHubVisible(studentId);
     const teacherLoggedIn = isRealTeacher();
+    if (!teacherLoggedIn) return '';
     return `
       <div class="lh-student-context-bar">
         <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
@@ -1880,14 +1922,23 @@
       selectedReviewId = filteredReviews[0] ? filteredReviews[0].id : null;
     }
     const currentRev = filteredReviews.find(r => r.id === selectedReviewId) || null;
-    if (currentRev && currentRev.id && studentId) {
+    const isReviewSectionVisible = container && container.style.display !== 'none';
+    if (isReviewSectionVisible && currentRev && currentRev.id && studentId) {
       try {
-        const seenKey = 'haku_seen_reviews_' + studentId;
-        const seenArr = JSON.parse(localStorage.getItem(seenKey) || '[]');
-        const seenSet = new Set(Array.isArray(seenArr) ? seenArr : []);
-        if (!seenSet.has(currentRev.id)) {
-          seenSet.add(currentRev.id);
-          localStorage.setItem(seenKey, JSON.stringify(Array.from(seenSet)));
+        if ((currentRev.isSample || isSampleEntryId(currentRev.id)) && studentId !== TEST_DEMO_STUDENT_ID) {
+          const previewSeen = new Set(JSON.parse(sessionStorage.getItem('haku_draft_preview_seen_reviews') || '[]'));
+          if (!previewSeen.has(currentRev.id)) {
+            previewSeen.add(currentRev.id);
+            sessionStorage.setItem('haku_draft_preview_seen_reviews', JSON.stringify(Array.from(previewSeen)));
+          }
+        } else {
+          const seenKey = 'haku_seen_reviews_' + studentId;
+          const seenArr = JSON.parse(localStorage.getItem(seenKey) || '[]');
+          const seenSet = new Set(Array.isArray(seenArr) ? seenArr : []);
+          if (!seenSet.has(currentRev.id)) {
+            seenSet.add(currentRev.id);
+            localStorage.setItem(seenKey, JSON.stringify(Array.from(seenSet)));
+          }
         }
       } catch (e) {}
     }
@@ -3160,6 +3211,11 @@
       hw.completed = true;
       hw.score = `${correct} / ${hw.questions.length} 問正解`;
       hw.completedAt = new Date().toISOString();
+      if (isSampleEntryId(hw.id) && stId !== TEST_DEMO_STUDENT_ID) {
+        renderAllHubViews();
+        showHubToast(`サンプル採点結果：${hw.score}（プレビュー表示のため生徒データには保存されません）`);
+        return;
+      }
       saveHomeworkList(stId, hwList);
 
       renderAllHubViews();
@@ -3227,6 +3283,10 @@
       }
 
       const diaries = getDiaries(stId);
+      if (isStudentAfterDraftPreview() && stId !== TEST_DEMO_STUDENT_ID && diaries.some(d => d && isSampleEntryId(d.id))) {
+        showHubToast('プレビュー中のサンプル画面のため、生徒データには保存されません（UI動作確認OK）');
+        return;
+      }
       diaries.unshift(entry);
       saveDiaries(stId, diaries);
 
@@ -3359,6 +3419,46 @@
         }
       });
       return { ok: true, count: count };
+    },
+
+    getEffectiveLessonSummary(optStudentId) {
+      const sid = optStudentId || getTargetStudentId();
+      const reviews = getStoredReviewsOnly(sid, true);
+      const hwList = getHomeworkList(sid, true);
+      const pendingHw = hwList.filter(h => h && !h.completed);
+      let seenSet = new Set();
+      try {
+        const arr = JSON.parse(localStorage.getItem('haku_seen_reviews_' + sid) || '[]');
+        if (Array.isArray(arr)) arr.forEach(x => seenSet.add(x));
+      } catch (e) {}
+      try {
+        const pArr = JSON.parse(sessionStorage.getItem('haku_draft_preview_seen_reviews') || '[]');
+        if (Array.isArray(pArr)) pArr.forEach(x => seenSet.add(x));
+      } catch (e) {}
+      const unreadReviews = reviews.filter(r => r && r.id && !seenSet.has(r.id));
+      const boards = [];
+      reviews.forEach(r => {
+        (Array.isArray(r && r.boards) ? r.boards : []).forEach((img, idx) => {
+          boards.push({ date: r.date || '', title: r.title || '授業の板書', img, idx: idx + 1 });
+        });
+      });
+      const isSamplePreview = isStudentAfterDraftPreview() && (
+        reviews.some(r => r && (r.isSample || isSampleEntryId(r.id))) ||
+        hwList.some(h => h && isSampleEntryId(h.id))
+      );
+      return { sid, reviews, hwList, pendingHw, unreadReviews, boards, isSamplePreview };
+    },
+
+    onLessonTabActivated(tabKey) {
+      if (tabKey === 'review') {
+        renderLessonReviewSection();
+        if (typeof window.renderLessonTopNotices === 'function') window.renderLessonTopNotices();
+      } else if (tabKey === 'homework') {
+        renderHomeworkSection();
+        if (typeof window.renderLessonTopNotices === 'function') window.renderLessonTopNotices();
+      } else if (tabKey === 'board') {
+        if (typeof window.renderBoardAlbumSection === 'function') window.renderBoardAlbumSection();
+      }
     }
   };
 
