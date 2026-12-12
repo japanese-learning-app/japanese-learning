@@ -1880,6 +1880,17 @@
       selectedReviewId = filteredReviews[0] ? filteredReviews[0].id : null;
     }
     const currentRev = filteredReviews.find(r => r.id === selectedReviewId) || null;
+    if (currentRev && currentRev.id && studentId) {
+      try {
+        const seenKey = 'haku_seen_reviews_' + studentId;
+        const seenArr = JSON.parse(localStorage.getItem(seenKey) || '[]');
+        const seenSet = new Set(Array.isArray(seenArr) ? seenArr : []);
+        if (!seenSet.has(currentRev.id)) {
+          seenSet.add(currentRev.id);
+          localStorage.setItem(seenKey, JSON.stringify(Array.from(seenSet)));
+        }
+      } catch (e) {}
+    }
     const nativeHeader = getLangLabel(profile.lang);
 
     const dateIndexHtml = filteredReviews.length > 0
@@ -2588,12 +2599,15 @@
 
     const btnTabReview = document.getElementById('tab-btn-review');
     const btnTabHw = document.getElementById('tab-btn-homework');
+    const btnTabBoard = document.getElementById('tab-btn-board');
     const btnPreview = document.getElementById('btn-toggle-teacher-preview');
     const titleEl = document.getElementById('mypage-header-title');
     const subEl = document.getElementById('mypage-header-sub');
+    const isLessonMode = document.body && document.body.classList.contains('mp-mode-lesson');
 
-    if (btnTabReview) btnTabReview.style.display = allowed ? 'flex' : 'none';
-    if (btnTabHw) btnTabHw.style.display = allowed ? 'flex' : 'none';
+    if (btnTabReview) btnTabReview.style.display = (allowed && isLessonMode) ? 'flex' : 'none';
+    if (btnTabHw) btnTabHw.style.display = (allowed && isLessonMode) ? 'flex' : 'none';
+    if (btnTabBoard) btnTabBoard.style.display = (allowed && isLessonMode) ? 'flex' : 'none';
     if (btnPreview) btnPreview.style.display = teacherCanToggle ? 'inline-flex' : 'none';
 
     if (titleEl && subEl) {
@@ -2601,7 +2615,7 @@
         titleEl.textContent = '生徒詳細';
         subEl.textContent = '';
       } else {
-        titleEl.textContent = 'マイページ';
+        titleEl.textContent = isLessonMode ? '授業' : 'マイページ';
         subEl.textContent = '';
       }
     }
@@ -2611,7 +2625,7 @@
       const secHw = document.getElementById('sec-homework');
       if ((secRev && secRev.style.display !== 'none') || (secHw && secHw.style.display !== 'none')) {
         if (typeof window.switchMypageTab === 'function') {
-          window.switchMypageTab('progress');
+          window.switchMypageTab('vocab');
         }
       }
     }
@@ -2633,6 +2647,8 @@
     renderTeacherStudioPanel();
     renderLessonReviewSection();
     renderHomeworkSection();
+    if (typeof window.renderLessonTopNotices === 'function') window.renderLessonTopNotices();
+    if (typeof window.renderBoardAlbumSection === 'function') window.renderBoardAlbumSection();
     if (typeof window.updateProfileUI === 'function') {
       window.updateProfileUI();
     }

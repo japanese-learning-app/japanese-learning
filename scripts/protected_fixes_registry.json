@@ -1,7 +1,7 @@
 {
   "version": "2026-12-12",
-  "min_protected_fixes": 137,
-  "min_regression_checks": 150,
+  "min_protected_fixes": 138,
+  "min_regression_checks": 151,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -826,6 +826,12 @@
       "category": "スマホ画面UI総点検＆横はみ出し根治（生徒管理モーダル・名簿高さ最適化・マイページ4タブ1行収容・授業の復習カレンダー＆テーブル横スクロール保護）",
       "requirement": "①mypage.html(+public/)の .lh-review-layout に minmax(0, 1fr)、.lh-date-sidebar / .lh-review-main / .lh-cal-cell に min-width: 0 を適用しスマホ幅でのカレンダー＆授業の復習の横はみ出し(overflowX)を完全解消すること。②スマホ幅(<=640px)で .mypage-tabs を縦スクロールバーなしの1行収容(flex-wrap: nowrap; overflow-y: hidden; scrollbar-width: none)、設定モーダル(.mps-modal)を max-width: min(540px, calc(100vw - 24px)) に収めること。③app.html(+public/+モバイルミラー)の生徒管理で .tm-modal-grid2 のスマホ1列化・.tm-roster のスマホ時 max-height: 230px 圧縮・.tm-big-tabs のスマホ全幅化を行い、js/lesson_hub.js(+public/)の .lhr-note-grid/.lhr-cmp-grid/.lhr-corr-why-grid のスマホ1列化を保つこと",
       "automated_check": "verify_all_regressions.py:G121"
+    },
+    {
+      "id": "FIX-138",
+      "category": "マイページ（マイリスト→スマート学習→進捗・履歴の3タブ）と授業（案1タブ直結＋未提出宿題・未確認復習ノート通知欄）の完全2分割アーキテクチャ",
+      "requirement": "①app.html(+public/+モバイルミラー)の生徒用「授業」タブ(#dp-panel-student_lessons_draft)は下の3カード＆質問欄を維持しつつ、一番上の生徒名バーを未提出宿題(黄色バー)＆未確認復習ノート(ブルーバー)の通知欄(#dp-student-lesson-notices / dpRenderStudentLessonNotices)へ刷新すること。②mypage.html(+public/)を自習モード(mp-mode-self：左から マイリスト→スマート学習[準備中]→進捗・履歴 の3タブ、授業の復習と宿題は非表示)と授業案1モード(mp-mode-lesson：上部通知バー #mp-lesson-top-notices ＋ 授業の復習→宿題→板書アルバム→質問[準備中])へ完全分離すること。③js/lesson_hub.js(+public/)で復習ノート閲覧時に既読(haku_seen_reviews_{id})を記録し通知バー＆板書アルバムと連動すること",
+      "automated_check": "verify_all_regressions.py:G122"
     }
   ]
 }

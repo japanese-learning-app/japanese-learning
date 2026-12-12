@@ -1428,6 +1428,52 @@
     .vocab-reading-sub, .vocab-meaning-text { word-break: break-word; overflow-wrap: anywhere; }
     .mps-head, .mps-tabs, .mps-body { padding-left: 16px; padding-right: 16px; }
   }
+
+  /* ==== Mode Separation: Self-Study Mypage (3 tabs) vs Lesson Hub Plan-1 (Review/HW/Board) ==== */
+  body.mp-mode-self #tab-btn-review,
+  body.mp-mode-self #tab-btn-homework,
+  body.mp-mode-self #tab-btn-board,
+  body.mp-mode-self #tab-btn-question,
+  body.mp-mode-self #mp-lesson-top-notices { display: none !important; }
+  body.mp-mode-lesson #tab-btn-vocab,
+  body.mp-mode-lesson #tab-btn-smart,
+  body.mp-mode-lesson #tab-btn-progress { display: none !important; }
+  body.mp-mode-lesson #tab-btn-review,
+  body.mp-mode-lesson #tab-btn-homework,
+  body.mp-mode-lesson #tab-btn-board,
+  body.mp-mode-lesson #tab-btn-question { display: inline-flex !important; }
+  .mp-tab-cs-pill {
+    background: #EEF2F8; color: #5A6B82; font-size: 10.5px; font-weight: 700;
+    padding: 1px 6px; border-radius: 999px; margin-left: 4px;
+  }
+  .mp-tab-disabled { opacity: 0.55; cursor: not-allowed !important; }
+  .mp-lesson-notices { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+  .mp-ln-bar {
+    border-radius: 14px; padding: 11px 16px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    font-size: 13px; font-weight: 700;
+  }
+  .mp-ln-bar.is-hw { background: #FFFDF2; border: 1.5px solid #E5CC7A; color: #7C5E14; }
+  .mp-ln-bar.is-review { background: #EDF7F9; border: 1.5px solid #A1D6E2; color: #127285; }
+  .mp-ln-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1 1 200px; }
+  .mp-ln-btn {
+    border: none; border-radius: 9px; padding: 6px 13px; font-size: 12px; font-weight: 800;
+    cursor: pointer; white-space: nowrap; flex-shrink: 0;
+  }
+  .mp-ln-bar.is-hw .mp-ln-btn { background: #7C5E14; color: #FFFFFF; }
+  .mp-ln-bar.is-review .mp-ln-btn { background: #1995AD; color: #FFFFFF; }
+  .mp-smart-box {
+    background: #FFFFFF; border: 1.5px solid #C0CCE0; border-radius: 16px;
+    padding: 44px 24px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px;
+  }
+  .mp-board-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px;
+  }
+  .mp-board-card {
+    background: #FFFFFF; border: 1.5px solid #C0CCE0; border-radius: 14px; overflow: hidden;
+    box-shadow: 0 4px 14px rgba(40,54,85,0.06); display: flex; flex-direction: column;
+  }
+  .mp-board-card img { width: 100%; height: 190px; object-fit: contain; background: #FFFDF9; border-bottom: 1px solid #DCE3EE; }
 </style>
 </head>
 <body>
@@ -1456,7 +1502,10 @@
 
 <main>
 
-  <!-- Slim Top Strip + Integrated 4 Tabs (Stats Boxes & Subtext Removed) -->
+  <!-- Lesson Plan-1 Mode Only: Homework & Unread Review Notice Banner -->
+  <div id="mp-lesson-top-notices" class="mp-lesson-notices" style="display:none;"></div>
+
+  <!-- Slim Top Strip + Integrated Tabs -->
   <div class="profile-banner">
     <div class="mp-slim-top-row">
       <div class="profile-user-info">
@@ -1480,19 +1529,28 @@
         </div>
       </div>
 
-      <!-- 4 Clean Main Categories lifted directly into top bar -->
+      <!-- Self-Study Mode: マイリスト → スマート学習 → 進捗・履歴 / Lesson Mode: 授業の復習 → 宿題 → 板書アルバム → 質問 -->
       <div class="mypage-tabs">
-        <button class="mypage-tab-btn active" id="tab-btn-progress" onclick="switchMypageTab('progress')">
-          進捗・弱点
-        </button>
-        <button class="mypage-tab-btn" id="tab-btn-vocab" onclick="switchMypageTab('vocab')">
+        <button class="mypage-tab-btn active" id="tab-btn-vocab" onclick="switchMypageTab('vocab')">
           マイリスト (<span id="tab-vocab-count">0</span>)
+        </button>
+        <button class="mypage-tab-btn" id="tab-btn-smart" onclick="switchMypageTab('smart')">
+          スマート学習<span class="mp-tab-cs-pill">準備中</span>
+        </button>
+        <button class="mypage-tab-btn" id="tab-btn-progress" onclick="switchMypageTab('progress')">
+          進捗・履歴
         </button>
         <button class="mypage-tab-btn teacher-only-lesson-hub" data-teacher-display="flex" id="tab-btn-review" onclick="switchMypageTab('review')" style="display:none;">
           授業の復習
         </button>
         <button class="mypage-tab-btn teacher-only-lesson-hub" data-teacher-display="flex" id="tab-btn-homework" onclick="switchMypageTab('homework')" style="display:none;">
           宿題 <span id="tab-homework-badge" class="lh-badge-count" style="display:none;">0</span>
+        </button>
+        <button class="mypage-tab-btn teacher-only-lesson-hub" data-teacher-display="flex" id="tab-btn-board" onclick="switchMypageTab('board')" style="display:none;">
+          板書アルバム
+        </button>
+        <button class="mypage-tab-btn mp-tab-disabled" id="tab-btn-question" type="button" disabled aria-disabled="true" style="display:none;">
+          質問<span class="mp-tab-cs-pill">準備中</span>
         </button>
       </div>
     </div>
@@ -1573,11 +1631,23 @@
     </div>
   </div>
 
-  <!-- Category 3: Lesson Review (Date Index + Calendar Switcher + Non-Scrolling 3-Tab Switcher) -->
+  <!-- Category 3: Lesson Review (Date Index + Calendar Switcher) -->
   <div class="review-section" id="sec-review" style="display:none;"></div>
 
   <!-- Category 4: Homework & Diary -->
-  <div class="homework-section" id="sec-homework"></div>
+  <div class="homework-section" id="sec-homework" style="display:none;"></div>
+
+  <!-- Category 5: Smart Study (Coming Soon) -->
+  <div id="sec-smart" style="display:none;">
+    <div class="mp-smart-box">
+      <span style="background:#EEF2F8; color:#4D648D; font-size:12px; font-weight:800; padding:4px 12px; border-radius:999px;">準備中</span>
+      <div style="font-size:1.05rem; font-weight:800; color:#283655;">スマート学習</div>
+      <div style="font-size:0.86rem; color:#5A6B82; max-width:440px; line-height:1.65;">記憶が薄れるベストなタイミングで自動出題。1日3分の復習で単語や表現をしっかり定着させる機能を準備中です。</div>
+    </div>
+  </div>
+
+  <!-- Category 6: Whiteboard Album (Lesson Mode) -->
+  <div id="sec-board" style="display:none;"></div>
 
 </main>
 
@@ -1595,16 +1665,16 @@
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
-<script src="database/r2_tts_manifest.js?v=20261212_0329"></script>
-<script src="js/google_tts_engine.js?v=20261212_0329"></script>
-<script src="database/class_vocab_data.js?v=20261212_0329"></script>
-<script src="database/jlpt_vocab_all.js?v=20261212_0329" async fetchpriority="low"></script>
-<script src="database/modern_slang_data.js?v=20261212_0329"></script>
-<script src="database/dictionary_data.js?v=20261212_0329" async fetchpriority="low"></script>
-<script src="js/smart_dictionary.js?v=20261212_0329"></script>
-<script src="js/data.js?v=20261212_0329"></script>
-<script src="auth.js?v=20261212_0329"></script>
-<script src="user_progress.js?v=20261212_0329"></script>
+<script src="database/r2_tts_manifest.js?v=20261212_2315"></script>
+<script src="js/google_tts_engine.js?v=20261212_2315"></script>
+<script src="database/class_vocab_data.js?v=20261212_2315"></script>
+<script src="database/jlpt_vocab_all.js?v=20261212_2315" async fetchpriority="low"></script>
+<script src="database/modern_slang_data.js?v=20261212_2315"></script>
+<script src="database/dictionary_data.js?v=20261212_2315" async fetchpriority="low"></script>
+<script src="js/smart_dictionary.js?v=20261212_2315"></script>
+<script src="js/data.js?v=20261212_2315"></script>
+<script src="auth.js?v=20261212_2315"></script>
+<script src="user_progress.js?v=20261212_2315"></script>
 
 <script>
   // STAGES METADATA
@@ -1623,9 +1693,119 @@
     { num: 12, title: "Stage 12: 推量・伝聞・使役受身・最高敬語", sub: "Lesson 1〜4 + 総復習", lessons: ["Stage12-Lesson1", "Stage12-Lesson2", "Stage12-Lesson3", "Stage12-Lesson4", "Stage12-総復習"] }
   ];
 
+  let mpCurrentPageMode = 'self'; // 'self' (マイページ3タブ) | 'lesson' (授業案1モード)
+  let mpCurrentActiveTab = 'vocab';
+
+  function applyMypageMode(mode) {
+    mpCurrentPageMode = mode === 'lesson' ? 'lesson' : 'self';
+    document.body.classList.toggle('mp-mode-self', mpCurrentPageMode === 'self');
+    document.body.classList.toggle('mp-mode-lesson', mpCurrentPageMode === 'lesson');
+    const titleEl = document.getElementById('mypage-header-title');
+    const isTeacherNow = !!(window.AppAuth && typeof window.AppAuth.isTeacher === 'function' && window.AppAuth.isTeacher());
+    if (titleEl && !isTeacherNow) {
+      titleEl.textContent = mpCurrentPageMode === 'lesson' ? '授業' : 'マイページ';
+    }
+    renderLessonTopNotices();
+  }
+
+  function renderLessonTopNotices() {
+    const box = document.getElementById('mp-lesson-top-notices');
+    if (!box) return;
+    if (mpCurrentPageMode !== 'lesson') {
+      box.style.display = 'none';
+      box.innerHTML = '';
+      return;
+    }
+    const user = window.AppAuth ? window.AppAuth.getCurrentUser() : null;
+    const sid = (user && user.id && user.id !== 'haku' && user.id !== 'admin') ? String(user.id) : '';
+    let pendingHw = [];
+    let unreadRevs = [];
+    if (sid) {
+      try {
+        const hwList = JSON.parse(localStorage.getItem('haku_student_homework_' + sid) || '[]');
+        if (Array.isArray(hwList)) pendingHw = hwList.filter(h => h && !h.completed);
+      } catch (e) {}
+      try {
+        const revs = JSON.parse(localStorage.getItem('haku_lesson_reviews_' + sid) || '[]');
+        const seen = new Set(JSON.parse(localStorage.getItem('haku_seen_reviews_' + sid) || '[]'));
+        if (Array.isArray(revs)) unreadRevs = revs.filter(r => r && r.id && !seen.has(r.id));
+      } catch (e) {}
+    }
+    const icoCheck = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>';
+    const icoBook = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>';
+    const bars = [];
+    if (pendingHw.length > 0 && mpCurrentActiveTab !== 'homework') {
+      const t = String(pendingHw[0].title || '宿題').replace(/^[\u{1F300}-\u{1FAFF}\u2600-\u27BF]\s*/u, '');
+      bars.push(`
+        <div class="mp-ln-bar is-hw">
+          <div class="mp-ln-left">${icoCheck}<span>未提出の宿題が ${pendingHw.length} 件あります：${t.replace(/</g, '&lt;')}</span></div>
+          <button type="button" class="mp-ln-btn" onclick="switchMypageTab('homework')">今すぐ確認 →</button>
+        </div>
+      `);
+    }
+    if (unreadRevs.length > 0 && mpCurrentActiveTab !== 'review') {
+      const latest = unreadRevs[0];
+      bars.push(`
+        <div class="mp-ln-bar is-review">
+          <div class="mp-ln-left">${icoBook}<span>確認していない授業の復習ノートが ${unreadRevs.length} 件あります（${String(latest.date || '').replace(/</g, '&lt;')}）</span></div>
+          <button type="button" class="mp-ln-btn" onclick="switchMypageTab('review')">確認する →</button>
+        </div>
+      `);
+    }
+    box.style.display = bars.length ? 'flex' : 'none';
+    box.innerHTML = bars.join('');
+  }
+
+  function renderBoardAlbumSection() {
+    const container = document.getElementById('sec-board');
+    if (!container) return;
+    const user = window.AppAuth ? window.AppAuth.getCurrentUser() : null;
+    const sid = (user && user.id && user.id !== 'haku' && user.id !== 'admin') ? String(user.id) : '';
+    let revs = [];
+    if (sid) {
+      try { revs = JSON.parse(localStorage.getItem('haku_lesson_reviews_' + sid) || '[]'); } catch (e) {}
+    }
+    const items = [];
+    (Array.isArray(revs) ? revs : []).forEach(r => {
+      (Array.isArray(r && r.boards) ? r.boards : []).forEach((img, idx) => {
+        items.push({ date: r.date || '', title: r.title || '授業の板書', img, idx: idx + 1 });
+      });
+    });
+    if (!items.length) {
+      container.innerHTML = `
+        <div class="mp-smart-box">
+          <div style="font-size:1rem; font-weight:800; color:#283655;">保存された板書はまだありません</div>
+          <div style="font-size:0.84rem; color:#5A6B82;">授業中に使ったホワイトボードの記録がここに日付順でたまります。</div>
+        </div>
+      `;
+      return;
+    }
+    container.innerHTML = `
+      <div class="mp-board-grid">
+        ${items.map(it => `
+          <div class="mp-board-card">
+            <img src="${it.img}" alt="板書 ${String(it.date).replace(/"/g, '&quot;')}" />
+            <div style="padding:12px 14px; display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <div>
+                <div style="font-size:11.5px; font-weight:800; color:#127285; font-family:monospace;">${String(it.date).replace(/</g, '&lt;')} · 板書${it.idx}</div>
+                <div style="font-size:13px; font-weight:700; color:#1F2D3D; margin-top:2px;">${String(it.title).replace(/</g, '&lt;')}</div>
+              </div>
+              <a href="${it.img}" download="board_${String(it.date).replace(/[^0-9-]/g, '')}_${it.idx}.webp" style="background:#EEF2F8; border:1px solid #C0CCE0; color:#283655; padding:5px 10px; border-radius:8px; font-size:11.5px; font-weight:800; text-decoration:none; white-space:nowrap;">保存</a>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
   function switchMypageTab(tabKey) {
     if (tabKey === 'quiz') tabKey = 'progress';
-    const map = ['progress', 'vocab', 'review', 'homework'];
+    const isLessonTab = (tabKey === 'review' || tabKey === 'homework' || tabKey === 'board');
+    if (isLessonTab) applyMypageMode('lesson');
+    else if (tabKey === 'vocab' || tabKey === 'smart' || tabKey === 'progress') applyMypageMode('self');
+
+    mpCurrentActiveTab = tabKey;
+    const map = ['vocab', 'smart', 'progress', 'review', 'homework', 'board'];
     map.forEach(k => {
       const sec = document.getElementById('sec-' + k);
       const btn = document.getElementById('tab-btn-' + k);
@@ -1638,6 +1818,8 @@
       renderSavedQuizQuestions();
     }
     if (tabKey === 'vocab') renderSavedVocab();
+    if (tabKey === 'board') renderBoardAlbumSection();
+    renderLessonTopNotices();
   }
 
   function updateProfileUI() {
@@ -2329,10 +2511,19 @@
         syncMypageUI();
       });
     }
+    const params = new URLSearchParams(window.location.search);
+    const urlMode = params.get('mode');
+    const urlTab = params.get('tab');
+    const initLessonMode = (urlMode === 'lesson' || urlTab === 'review' || urlTab === 'homework' || urlTab === 'board');
+    applyMypageMode(initLessonMode ? 'lesson' : 'self');
+    const initialTab = urlTab
+      ? (urlTab === 'quiz' ? 'progress' : urlTab)
+      : (initLessonMode ? 'review' : 'vocab');
+    switchMypageTab(initialTab);
     syncMypageUI();
   });
 </script>
-<script src="js/lesson_hub.js?v=20261212_0329"></script>
+<script src="js/lesson_hub.js?v=20261212_2315"></script>
 
 </body>
 </html>

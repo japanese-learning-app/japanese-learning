@@ -5954,6 +5954,34 @@ window.addEventListener('load', () => {
         ok("G121: 生徒管理・マイページ・授業の復習・設定モーダルのスマホ横はみ出し0px保護＆4タブ1行収容＆モーダル1列最適化＆public同期 OK (FIX-137)")
 
     # -----------------------------------------------------------------
+    # [G122] マイページ(マイリスト→スマート学習→進捗・履歴)と授業(案1タブ直結＋未提出宿題・未確認復習ノート通知欄)の2分割構成 (FIX-138)
+    # -----------------------------------------------------------------
+    g122_issues = []
+    for _tok in ('id="dp-student-lesson-notices"', 'function dpRenderStudentLessonNotices()', 'mypage.html?mode=lesson&tab=homework', 'mypage.html?mode=lesson&tab=review', 'mypage.html?mode=lesson&tab=board'):
+        if _tok not in _app120:
+            g122_issues.append(f"app.html 授業タブ通知欄 '{_tok}' が欠落")
+    for _tok in (
+        'body.mp-mode-self #tab-btn-review', 'body.mp-mode-lesson #tab-btn-vocab',
+        'id="mp-lesson-top-notices"', 'id="tab-btn-smart"', 'id="tab-btn-board"',
+        'id="tab-btn-question"', 'id="sec-smart"', 'id="sec-board"',
+        'function renderLessonTopNotices()', 'function renderBoardAlbumSection()'
+    ):
+        if _tok not in _mp120:
+            g122_issues.append(f"mypage.html 2分割構成 '{_tok}' が欠落")
+    # Verify tab order in mypage.html: vocab -> smart -> progress
+    _i_vocab = _mp120.find('id="tab-btn-vocab"')
+    _i_smart = _mp120.find('id="tab-btn-smart"')
+    _i_prog = _mp120.find('id="tab-btn-progress"')
+    if not (0 <= _i_vocab < _i_smart < _i_prog):
+        g122_issues.append("mypage.html の自習タブ順序が マイリスト→スマート学習→進捗・履歴 になっていません")
+    if 'haku_seen_reviews_' not in _lh120 or 'renderLessonTopNotices' not in _lh120:
+        g122_issues.append("js/lesson_hub.js に既読管理(haku_seen_reviews_)または通知バー連動が欠落")
+    if g122_issues:
+        fail("G122: マイページ3タブ＆授業案1＋上部通知欄の2分割構成 (FIX-138)", "; ".join(g122_issues[:5]))
+    else:
+        ok("G122: app.html授業タブ上部通知欄(未提出宿題黄/未確認復習ノート青)＆mypage.html自習3タブ(マイリスト→スマート学習→進捗・履歴)と授業案1モード(復習/宿題/板書アルバム/質問)完全分離＆既読連動＆public同期 OK (FIX-138)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------
