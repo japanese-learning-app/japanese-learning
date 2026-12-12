@@ -5982,6 +5982,21 @@ window.addEventListener('load', () => {
         ok("G122: app.html授業タブ上部通知欄(未提出宿題黄/未確認復習ノート青)＆mypage.html自習3タブ(マイリスト→スマート学習→進捗・履歴)と授業案1モード(復習/宿題/板書アルバム/質問)完全分離＆既読連動＆public同期 OK (FIX-138)")
 
     # -----------------------------------------------------------------
+    # [G123] 自習マイページ初期表示時のLessonHub強制review上書き修正＆タブバー縦スクロールバー除去 (FIX-139)
+    # -----------------------------------------------------------------
+    g123_issues = []
+    if "modeParam === 'lesson'" not in _lh120 or "modeParam !== 'self'" not in _lh120:
+        g123_issues.append("js/lesson_hub.js の init() に自習モード(mode=self)優先ガードがありません")
+    if 'mypage.html?mode=self&tab=vocab' not in _app120:
+        g123_issues.append("app.html の「詳しいマイページを開く →」が mypage.html?mode=self&tab=vocab になっていません")
+    if 'overflow-y: hidden !important; scrollbar-width: none;' not in _mp120:
+        g123_issues.append("mypage.html の .mypage-tabs 縦スクロールバー除去CSSが欠落")
+    if g123_issues:
+        fail("G123: 自習マイページ初期表示ガード＆PCタブバー縦スクロールバー除去 (FIX-139)", "; ".join(g123_issues[:5]))
+    else:
+        ok("G123: 自習マイページ初期表示時のLessonHub強制review上書き根治＆PC/スマホ.mypage-tabs縦スクロールバー除去＆詳しいマイページリンク明示 OK (FIX-139)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

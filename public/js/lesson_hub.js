@@ -2667,6 +2667,8 @@
       renderAllHubViews();
       const params = new URLSearchParams(window.location.search);
       const tabParam = params.get('tab');
+      const modeParam = params.get('mode');
+      const isLessonUrl = (modeParam === 'lesson' || tabParam === 'review' || tabParam === 'homework' || tabParam === 'board');
       if (params.get('studio') === '1' && (isRealTeacher() || isE2ETestMode())) {
         previewRoleOverride = 'teacher';
         renderAllHubViews();
@@ -2674,13 +2676,20 @@
       if (isLessonHubAllowedForCurrentViewer()) {
         if (tabParam && typeof window.switchMypageTab === 'function') {
           window.switchMypageTab(tabParam);
-        } else if (isRealTeacher() || isE2ETestMode()) {
+        } else if (isLessonUrl) {
           if (typeof window.switchMypageTab === 'function') {
             window.switchMypageTab('review');
           }
+        } else if (isE2ETestMode() && modeParam !== 'self') {
+          if (typeof window.switchMypageTab === 'function') {
+            window.switchMypageTab('review');
+          }
+        } else if (typeof window.switchMypageTab === 'function') {
+          window.switchMypageTab('vocab');
         }
       } else if (typeof window.switchMypageTab === 'function') {
-        window.switchMypageTab('progress');
+        const safeSelfTab = (tabParam === 'smart' || tabParam === 'progress' || tabParam === 'vocab') ? tabParam : 'vocab';
+        window.switchMypageTab(safeSelfTab);
       }
     },
 

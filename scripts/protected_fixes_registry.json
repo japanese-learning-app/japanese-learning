@@ -1,7 +1,7 @@
 {
   "version": "2026-12-12",
-  "min_protected_fixes": 138,
-  "min_regression_checks": 151,
+  "min_protected_fixes": 139,
+  "min_regression_checks": 152,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -832,6 +832,12 @@
       "category": "マイページ（マイリスト→スマート学習→進捗・履歴の3タブ）と授業（案1タブ直結＋未提出宿題・未確認復習ノート通知欄）の完全2分割アーキテクチャ",
       "requirement": "①app.html(+public/+モバイルミラー)の生徒用「授業」タブ(#dp-panel-student_lessons_draft)は下の3カード＆質問欄を維持しつつ、一番上の生徒名バーを未提出宿題(黄色バー)＆未確認復習ノート(ブルーバー)の通知欄(#dp-student-lesson-notices / dpRenderStudentLessonNotices)へ刷新すること。②mypage.html(+public/)を自習モード(mp-mode-self：左から マイリスト→スマート学習[準備中]→進捗・履歴 の3タブ、授業の復習と宿題は非表示)と授業案1モード(mp-mode-lesson：上部通知バー #mp-lesson-top-notices ＋ 授業の復習→宿題→板書アルバム→質問[準備中])へ完全分離すること。③js/lesson_hub.js(+public/)で復習ノート閲覧時に既読(haku_seen_reviews_{id})を記録し通知バー＆板書アルバムと連動すること",
       "automated_check": "verify_all_regressions.py:G122"
+    },
+    {
+      "id": "FIX-139",
+      "category": "自習マイページ初期表示時のLessonHub強制review上書き修正＆PCタブバー縦スクロールバー除去＆詳マイページリンク明示",
+      "requirement": "①js/lesson_hub.js(+public/)の init() で通常マイページアクセス時(mode!=lesson かつ tab!=review/homework/board)に先生ログインでも強制的に switchMypageTab('review') へ上書きせず自習マイページ(vocab)を表示すること。②mypage.html(+public/)の .mypage-tabs に PC/スマホ共通で overflow-y: hidden; scrollbar-width: none; を適用し右端の不要な縦スクロールバーを除去すること。③app.html(+public/+モバイルミラー)の「詳しいマイページを開く →」リンクを mypage.html?mode=self&tab=vocab へ明示すること",
+      "automated_check": "verify_all_regressions.py:G123"
     }
   ]
 }
