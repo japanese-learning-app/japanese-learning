@@ -25,19 +25,19 @@
         </g>
         <text x="45" y="62" font-family="sans-serif" font-size="26" font-weight="bold" fill="#1E5989">📌 11/29 板書サンプル①：「一緒に住む」3つの使い分け</text>
         <rect x="42" y="108" width="275" height="190" rx="16" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2.5"/>
-        <text x="65" y="150" font-family="sans-serif" font-size="28" font-weight="bold" fill="#1D4ED8">① 同居（どうきょ）</text>
-        <text x="65" y="195" font-family="sans-serif" font-size="20" fill="#334155">・家族 / 親 / 友達と住む</text>
-        <text x="65" y="232" font-family="sans-serif" font-size="18" fill="#64748B">例：両親と同居している</text>
+        <text x="58" y="148" font-family="sans-serif" font-size="23" font-weight="bold" fill="#1D4ED8">① 同居（どうきょ）</text>
+        <text x="58" y="192" font-family="sans-serif" font-size="17" fill="#334155">・家族 / 親 / 友達と住む</text>
+        <text x="58" y="228" font-family="sans-serif" font-size="16" fill="#64748B">例：両親と同居している</text>
 
         <rect x="342" y="108" width="275" height="190" rx="16" fill="#FDF2F8" stroke="#EC4899" stroke-width="2.5"/>
-        <text x="365" y="150" font-family="sans-serif" font-size="28" font-weight="bold" fill="#BE185D">② 同棲（どうせい）</text>
-        <text x="365" y="195" font-family="sans-serif" font-size="20" fill="#334155">・恋人（未婚カップル）専用！</text>
-        <text x="365" y="232" font-family="sans-serif" font-size="18" fill="#64748B">例：彼氏と2年同棲している</text>
+        <text x="358" y="148" font-family="sans-serif" font-size="23" font-weight="bold" fill="#BE185D">② 同棲（どうせい）</text>
+        <text x="358" y="192" font-family="sans-serif" font-size="17" fill="#334155">・恋人（未婚カップル）専用</text>
+        <text x="358" y="228" font-family="sans-serif" font-size="16" fill="#64748B">例：彼氏と2年同棲している</text>
 
         <rect x="642" y="108" width="275" height="190" rx="16" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2.5"/>
-        <text x="665" y="150" font-family="sans-serif" font-size="28" font-weight="bold" fill="#B45309">③ 居候（いそうろう）</text>
-        <text x="665" y="195" font-family="sans-serif" font-size="20" fill="#334155">・家賃を払わず人の家に住む</text>
-        <text x="665" y="232" font-family="sans-serif" font-size="18" fill="#64748B">例：友達の家に居候する</text>
+        <text x="658" y="148" font-family="sans-serif" font-size="22" font-weight="bold" fill="#B45309">③ 居候（いそうろう）</text>
+        <text x="658" y="192" font-family="sans-serif" font-size="17" fill="#334155">・家賃を払わず人の家に住む</text>
+        <text x="658" y="228" font-family="sans-serif" font-size="16" fill="#64748B">例：友達の家に居候する</text>
 
         <rect x="42" y="332" width="875" height="155" rx="16" fill="#FEF2F2" stroke="#EF4444" stroke-width="2" stroke-dasharray="8 5"/>
         <text x="68" y="378" font-family="sans-serif" font-size="23" font-weight="bold" fill="#DC2626">❌ 私は看護師の仕事があります。（＝今日やる作業がある？）</text>
@@ -49,11 +49,11 @@
     const svg2 = `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
       <rect width="960" height="540" fill="#FFFDF9"/>
       <text x="45" y="65" font-family="sans-serif" font-size="26" font-weight="bold" fill="#1E5989">📌 11/29 板書サンプル②：「それから」vs「だから・そこで」</text>
-      <text x="55" y="145" font-family="sans-serif" font-size="22" fill="#334155">・それから ＝ 順番（①をした。それから②をした ＝ And then）</text>
-      <text x="55" y="205" font-family="sans-serif" font-size="24" font-weight="bold" fill="#059669">・だから / そこで ＝ 理由・対策（時間がない。だから制限した ＝ So / Therefore）</text>
+      <text x="50" y="145" font-family="sans-serif" font-size="21" fill="#334155">・それから ＝ 順番（①をした。それから②をした ＝ And then）</text>
+      <text x="50" y="205" font-family="sans-serif" font-size="20" font-weight="bold" fill="#059669">・だから / そこで ＝ 理由・対策（時間がない。だから制限した ＝ So / Therefore）</text>
       <rect x="55" y="255" width="850" height="190" rx="14" fill="#F0FDF4" stroke="#10B981" stroke-width="2"/>
-      <text x="80" y="310" font-family="sans-serif" font-size="22" fill="#0F172A">⭕ 休憩時間はぜんぜん足りません。</text>
-      <text x="80" y="358" font-family="sans-serif" font-size="24" font-weight="bold" fill="#047857">　 【だから／そこで】、デジタルデトックスをすることにしました！</text>
+      <text x="76" y="310" font-family="sans-serif" font-size="21" fill="#0F172A">⭕ 休憩時間はぜんぜん足りません。</text>
+      <text x="76" y="358" font-family="sans-serif" font-size="21" font-weight="bold" fill="#047857">　 【だから／そこで】、デジタルデトックスをすることにしました！</text>
       <text x="80" y="410" font-family="sans-serif" font-size="18" fill="#64748B">✨ 明日ペンタブが届いたら「先生スタジオ」の黒板で自由に手書き追加できます！</text>
     </svg>`;
     return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg2);
@@ -1882,8 +1882,8 @@
           ${cellsHtml}
         </div>
         <div style="margin-top:8px; font-size:0.72rem; color:#64748B; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:4px;">
-          <span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:9px;height:9px;border-radius:3px;background:#E0F2FE;border:1px solid #7DD3FC;display:inline-block;"></span>青マス ＝ 授業復習・板書あり</span>
-          ${calendarSelectedDate ? `<button type="button" onclick="window.LessonHub.clearCalendarDateFilter()" style="background:none; border:none; color:#1486AD; font-weight:800; font-size:0.72rem; cursor:pointer; text-decoration:underline;">全日程を表示</button>` : ''}
+          <span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:9px;height:9px;border-radius:3px;background:#283655;border:1px solid #283655;display:inline-block;"></span>濃紺マス ＝ 授業復習・板書あり</span>
+          ${calendarSelectedDate ? `<button type="button" onclick="window.LessonHub.clearCalendarDateFilter()" style="background:none; border:none; color:#283655; font-weight:800; font-size:0.72rem; cursor:pointer; text-decoration:underline;">全日程を表示</button>` : ''}
         </div>
       </div>
     `;

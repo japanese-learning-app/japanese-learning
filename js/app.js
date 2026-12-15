@@ -6577,6 +6577,17 @@
     if (quizScopeLabel) quizScopeLabel.textContent = isJa ? '出題範囲' : 'Range';
     const quizCountLabel = document.getElementById('quizCountLabel');
     if (quizCountLabel) quizCountLabel.textContent = isJa ? '問題数' : 'Questions';
+    const mobFolderBadge = document.getElementById('mobileFolderToggleBadge');
+    if (mobFolderBadge) mobFolderBadge.textContent = isJa ? '一覧' : 'List';
+    document.querySelectorAll('#quizCountBtnGroup .quiz-count-btn').forEach(btn => {
+      const cnt = btn.getAttribute('data-count');
+      if (cnt === 'all') btn.textContent = isJa ? '全問' : 'All';
+      else if (cnt) btn.textContent = isJa ? `${cnt}問` : `${cnt} Qs`;
+    });
+    const qSetupFuri = document.getElementById('quizSetupFuriganaLabel');
+    if (qSetupFuri) qSetupFuri.textContent = isJa ? 'ふりがな' : 'Furigana';
+    const qSessFuri = document.getElementById('quizSessionFuriganaLabel');
+    if (qSessFuri) qSessFuri.textContent = isJa ? 'ふりがな' : 'Furigana';
     const btnQuizScopeCurTitle = document.getElementById('btnQuizScopeCurrentTitle');
     if (btnQuizScopeCurTitle) btnQuizScopeCurTitle.textContent = isJa ? '現在の単元' : 'Current Unit';
     const btnQuizScopeMyTitle = document.getElementById('btnQuizScopeMylistTitle');
@@ -6838,7 +6849,7 @@
   // --- Data Loading & Persistence ---
   function initData() {
     // Master data version check to ensure newly added cards & furigana updates are immediately visible
-    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261215_2141';
+    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261215_2149';
     const savedVersion = localStorage.getItem('haku_vocab_version');
 
     // 🛡️ Active Auto-Heal: Purge/clean any cards in localStorage where meaning was polluted with "vs" distinction

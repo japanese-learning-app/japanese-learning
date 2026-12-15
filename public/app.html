@@ -6354,6 +6354,19 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
 .dp-ln-bar.is-hw .dp-ln-cta:hover { background: #63490D; }
 .dp-ln-bar.is-review .dp-ln-cta { background: #1995AD; color: #FFFFFF; }
 .dp-ln-bar.is-review .dp-ln-cta:hover { background: #127285; }
+@media (max-width: 640px) {
+  .dp-ln-bar { flex-direction: column; align-items: stretch; gap: 8px; padding: 11px 13px; }
+  .dp-ln-left { flex: none; align-items: flex-start; }
+  .dp-ln-cta { align-self: flex-end; }
+}
+.kq-dir-mobile { display: none; }
+@media (max-width: 768px) {
+  .kq-dir-desktop { display: none; }
+  .kq-dir-mobile { display: inline; }
+  #dp-teacher-draft-banner { padding: 8px 12px !important; gap: 6px !important; font-size: 0.74rem !important; }
+  #dp-teacher-draft-banner .dp-draft-desc-sub { display: none; }
+  #dp-teacher-draft-banner .dp-draft-back-dup { display: none; }
+}
 
 </style>
 </head>
@@ -6510,12 +6523,12 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
   <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
     <span style="background:#283655; color:#FFFFFF; padding:2px 9px; border-radius:9999px; font-size:0.68rem; font-weight:800;">制作中プレビュー</span>
     <strong>生徒画面（ログイン後）</strong>
-    <span style="color:#4D648D;">※本物の生徒にはまだ公開されていません（現在は通常画面のみ表示されます）</span>
+    <span class="dp-draft-desc-sub" style="color:#4D648D;">※本物の生徒にはまだ公開されていません（現在は通常画面のみ表示されます）</span>
   </div>
   <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
     <button type="button" class="dp-btn-outline" style="padding:5px 11px; font-size:0.74rem;" onclick="dpSetTeacherPreviewMode('student_before')">ログイン前画面を見る</button>
     <button type="button" class="dp-btn-outline" style="padding:5px 11px; font-size:0.74rem;" onclick="dpSetTeacherPreviewMode('general')">通常画面を確認</button>
-    <button type="button" class="dp-btn-navy" style="padding:5px 12px; font-size:0.74rem;" onclick="dpSetTeacherPreviewMode('teacher')">先生画面に戻る</button>
+    <button type="button" class="dp-btn-navy dp-draft-back-dup" style="padding:5px 12px; font-size:0.74rem;" onclick="dpSetTeacherPreviewMode('teacher')">先生画面に戻る</button>
   </div>
 </div>
 
@@ -9010,23 +9023,23 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
-<script src="database/class_vocab_data.js?v=20261215_2141"></script>
-<script src="database/jlpt_vocab_all.js?v=20261215_2141" async fetchpriority="low"></script>
-<script src="database/modern_slang_data.js?v=20261215_2141"></script>
-<script src="database/dictionary_data.js?v=20261215_2141" async fetchpriority="low"></script>
-<script src="js/smart_dictionary.js?v=20261215_2141"></script>
-<script src="js/data.js?v=20261215_2141"></script>
-<script src="auth.js?v=20261215_2141"></script>
-<script src="user_progress.js?v=20261215_2141"></script>
-<script src="js/lesson_hub.js?v=20261215_2141"></script>
+<script src="database/class_vocab_data.js?v=20261215_2149"></script>
+<script src="database/jlpt_vocab_all.js?v=20261215_2149" async fetchpriority="low"></script>
+<script src="database/modern_slang_data.js?v=20261215_2149"></script>
+<script src="database/dictionary_data.js?v=20261215_2149" async fetchpriority="low"></script>
+<script src="js/smart_dictionary.js?v=20261215_2149"></script>
+<script src="js/data.js?v=20261215_2149"></script>
+<script src="auth.js?v=20261215_2149"></script>
+<script src="user_progress.js?v=20261215_2149"></script>
+<script src="js/lesson_hub.js?v=20261215_2149"></script>
 
-<script src="database/kanji_practice_sheets_data.js?v=20261215_2141"></script>
-<script src="database/kanji_writing_quiz_data.js?v=20261215_2141"></script>
-<script src="database/kanji_daily_quiz_dataset.js?v=20261215_2141" defer onload="if(window._onKanjiDailyDataReady) window._onKanjiDailyDataReady();"></script>
-<script src="database/jlpt_kanji_data.js?v=20261215_2141"></script>
-<script src="js/kanji_engine.js?v=20261215_2141"></script>
+<script src="database/kanji_practice_sheets_data.js?v=20261215_2149"></script>
+<script src="database/kanji_writing_quiz_data.js?v=20261215_2149"></script>
+<script src="database/kanji_daily_quiz_dataset.js?v=20261215_2149" defer onload="if(window._onKanjiDailyDataReady) window._onKanjiDailyDataReady();"></script>
+<script src="database/jlpt_kanji_data.js?v=20261215_2149"></script>
+<script src="js/kanji_engine.js?v=20261215_2149"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" async fetchpriority="low"></script>
-<script src="js/kana_print_sheet_engine.js?v=20261215_2141"></script>
+<script src="js/kana_print_sheet_engine.js?v=20261215_2149"></script>
 
 <script>
 
@@ -15061,7 +15074,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
               ` : `
                 <div style="margin:auto; text-align:center; padding:34px 16px; display:flex; flex-direction:column; align-items:center; gap:8px;">
                   <div style="width:46px; height:46px; border-radius:12px; background:#EEF2F8; color:#283655; display:flex; align-items:center; justify-content:center; font-size:1.25rem; font-weight:800;">?</div>
-                  <div style="font-size:0.94rem; font-weight:800; color:#1E1F26;">Write in the box on the left</div>
+                  <div style="font-size:0.94rem; font-weight:800; color:#1E1F26;"><span class="kq-dir-desktop">Write in the box on the left</span><span class="kq-dir-mobile">Write in the box above</span></div>
                   <div style="font-size:0.8rem; color:#52627A; line-height:1.55;">When finished, tap <strong>"Show Answer"</strong> to see<br>the model and stroke order.</div>
                 </div>
               `}

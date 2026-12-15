@@ -6168,6 +6168,46 @@ window.addEventListener('load', () => {
         ok("G128: クイズ対語315語ルビ修正(jsc検証済)・360pxマイページはみ出し解消・スマホテキストビューアヘッダー＆×ボタン修正・全14ステージ表記統一・sections_catalog同期＆タブ/権限整合 OK (FIX-144)")
 
     # -----------------------------------------------------------------
+    # [G129] スマホUI見やすさ＆細部仕上げ（マイページヘッダー＆通知バー縦積み・カレンダー案Aネイビー＆板書SVG収容・かなテストスマホ文言・textbooks整理・FC英語統一・JLPT重複タップ削除・favicon.ico） (FIX-145)
+    # -----------------------------------------------------------------
+    g129_issues = []
+    _tb129 = read_text('textbooks.html')
+    _pub_tb129 = read_text('public/textbooks.html')
+    _lh129 = read_text('js/lesson_hub.js')
+    _pub_lh129 = read_text('public/js/lesson_hub.js')
+    if _tb129 != _pub_tb129:
+        g129_issues.append("textbooks.html と public/textbooks.html が不一致")
+    if _lh129 != _pub_lh129:
+        g129_issues.append("js/lesson_hub.js と public/js/lesson_hub.js が不一致")
+    if '(tap status to test)' in _tb129 or 'クリックで完了切替テストOK' in _tb129:
+        g129_issues.append("textbooks.html に開発用テスト文言が残存")
+    if 'syllabus-scroll-hint' not in _tb129:
+        g129_issues.append("textbooks.html にスマホ向けテーブル横スクロール案内(.syllabus-scroll-hint)が欠落")
+    if '.mp-ln-bar { flex-direction: column !important; align-items: stretch !important;' not in _mp128:
+        g129_issues.append("mypage.html のスマホ通知バー縦積みCSSが欠落")
+    for _tok in ('.dp-ln-bar { flex-direction: column; align-items: stretch;', 'kq-dir-mobile', 'Write in the box above', 'dp-draft-back-dup'):
+        if _tok not in _app128:
+            g129_issues.append(f"app.html にスマホ見やすさ改善 '{_tok}' が欠落")
+    if '濃紺マス ＝ 授業復習・板書あり' not in _lh129 or 'color:#283655; font-weight:800; font-size:0.72rem; cursor:pointer; text-decoration:underline;">全日程を表示' not in _lh129:
+        g129_issues.append("js/lesson_hub.js のカレンダー凡例・全日程リンクが案Aネイビー(#283655)になっていません")
+    if "mobFolderBadge.textContent = isJa ? '一覧' : 'List';" not in _js128 or "btn.textContent = isJa ? `${cnt}問` : `${cnt} Qs`;" not in _js128:
+        g129_issues.append("js/app.js の英語UI統一(List / 10 Qs / Furigana)が欠落")
+    for _lv in ('n1', 'n2', 'n3', 'n4', 'n5'):
+        _jv = read_text(f'jlpt_{_lv}_vocab_cards.html')
+        _pub_jv = read_text(f'public/jlpt_{_lv}_vocab_cards.html')
+        if _jv != _pub_jv:
+            g129_issues.append(f"jlpt_{_lv}_vocab_cards.html と public/ が不一致")
+        if '<span>タップで裏返す</span>' in _jv:
+            g129_issues.append(f"jlpt_{_lv}_vocab_cards.html に重複する『タップで裏返す』が残存")
+    for _fav in ('favicon.ico', 'public/favicon.ico'):
+        if not os.path.exists(os.path.join(REPO_ROOT, _fav)):
+            g129_issues.append(f"{_fav} が存在しません")
+    if g129_issues:
+        fail("G129: スマホUI見やすさ＆細部仕上げ (FIX-145)", "; ".join(g129_issues[:5]))
+    else:
+        ok("G129: マイページヘッダー＆通知バー縦積み・カレンダー案Aネイビー＆板書SVG収容・かなテストスマホ文言・textbooks整理・FC英語統一・JLPT N1〜N5重複タップ削除・favicon.ico配備＆public完全同期 OK (FIX-145)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

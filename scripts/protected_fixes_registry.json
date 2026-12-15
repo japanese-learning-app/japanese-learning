@@ -1,7 +1,7 @@
 {
   "version": "2026-12-15",
-  "min_protected_fixes": 144,
-  "min_regression_checks": 157,
+  "min_protected_fixes": 145,
+  "min_regression_checks": 158,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -868,6 +868,12 @@
       "category": "スマホ実画面精査・不具合5件一括根治（クイズ対語315語ルビ修正・360pxマイページはみ出し解消・スマホテキストビューア重なり＆閉じる消失修正・全14ステージ表記統一・sections_catalog同期＆タブ/権限整合）",
       "requirement": "①js/app.js(buildQuizRubyWord)およびjs/jlpt_vocab_focus_quiz.js(buildRubyWord)(+public/)で「合う・合います／あう・あいます」等の区切り対語を語・読み双方で分割再帰処理し、315語の誤ルビ(合う・合(あう)います)を完全根治すること。②mypage.html(+public/)の.profile-banner/.mp-slim-top-row/.mypage-tabsへoverflow:hidden・min-width:0・<=400pxコンパクト余白を適用し、360px幅スマホで右端タブ『進捗・履歴』がカード枠外へはみ出さないこと。③app.html(+public/+📱_日本語学習アプリ.html)の#modal-lesson-viewerヘッダーを<=768pxで2段折り返し＋右上固定×ボタン(.lesson-viewer-close-btn)へ改善し、スマホでのボタン衝突＆閉じるボタン消失を解消すること。④app.htmlの古い『全12ステージ』『12 structured stages』『全65教材』を最新の『全14ステージ』『14 structured stages』『Pre〜Stage 14 · 全78レッスン』へ統一すること。⑤database/sections_catalog.jsonをpublic/へ完全同期し、app.html初期タブ復元スクリプトのハイフンID対応(dp-rib-student-lessons-draft等)およびauth.js(+public/)のisTeacher()によるプレビューモード整合保護を維持すること",
       "automated_check": "verify_all_regressions.py:G128"
+    },
+    {
+      "id": "FIX-145",
+      "category": "スマホUI見やすさ＆細部仕上げ（マイページヘッダー途中改行解消・授業通知バー縦積み・カレンダー案Aネイビー統一＆板書サンプル見切れ修正・かなテストスマホ文言・textbooks仮文言撤去＆横スクロール案内・FC英語統一＆JLPT重複タップ削除・favicon404解消）",
+      "requirement": "①mypage.html(+public/)のスマホ幅(<=640px)でヘッダーボタン途中改行を防止(white-space:nowrap)し、.mp-ln-barおよびapp.html(+public/+📱_日本語学習アプリ.html)の.dp-ln-barを縦積みにして通知本文を読みやすくすること。②js/lesson_hub.js(+public/)のカレンダー凡例・全日程リンクを案Aネイビー(#283655)へ統一し、サンプル板書SVG2枚の文字サイズを枠内収容へ調整すること。③app.htmlのかな書き取りテスト待機文をスマホ時『Write in the box above』(.kq-dir-mobile)へ自動切替し、student_afterスマホ上部プレビューバーの重複戻るボタンを非表示化すること。④textbooks.html(+public/)から開発用『(tap status to test)』文言を撤去し、スマホ向けテーブル横スクロール案内(.syllabus-scroll-hint)を追加すること。⑤js/app.js(+public/)で英語・外国語時の『一覧→List』『10問→10 Qs』『ふりがな→Furigana』を統一し、jlpt_n1〜n5_vocab_cards.html(+public/)の重複『タップで裏返す』を削除し、favicon.ico(+public/)を配置して404を0件にすること",
+      "automated_check": "verify_all_regressions.py:G129"
     }
   ]
 }
