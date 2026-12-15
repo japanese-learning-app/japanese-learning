@@ -6838,7 +6838,7 @@
   // --- Data Loading & Persistence ---
   function initData() {
     // Master data version check to ensure newly added cards & furigana updates are immediately visible
-    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261213_0126';
+    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261215_2132';
     const savedVersion = localStorage.getItem('haku_vocab_version');
 
     // 🛡️ Active Auto-Heal: Purge/clean any cards in localStorage where meaning was polluted with "vs" distinction
@@ -11511,29 +11511,30 @@
         if (fallback) nativeMeaning = fallback;
       }
 
-      // 🛡️ 先生モード＆非英語生徒: 常に「英語 (上段サブ) ＋ 生徒の言語 (メイン)」の両方を表示する
-      const isNativeIdenticalToJp = nativeMeaning && (nativeMeaning === jpWord || (!/[\uAC00-\uD7AF\u3040-\u309F\u30A0-\u30FF]/.test(nativeMeaning) && nativeMeaning === jpWord));
+      // 🛡️ 先生モード＆非英語生徒: 常に「上 (英語) ＋ 下メイン (生徒の母国語)」に完全統一 (FIX-143)
+      // ※中国語等で日本語と同じ漢字（例: 睡眠不足・扁平足・投資）になっても読み方は異なるため、上下を逆転させず常に母国語メイン＋上段(英語)で統一表示する
+      const isUntranslatedJpKana = nativeMeaning && nativeMeaning === jpWord && /[\u3040-\u309F\u30A0-\u30FF]/.test(nativeMeaning);
 
-      if (targetLang === 'ja' || targetLang === 'en' || !nativeMeaning || nativeMeaning === enMeaning || isNativeIdenticalToJp) {
+      if (targetLang === 'ja' || targetLang === 'en' || !nativeMeaning || nativeMeaning === enMeaning || isUntranslatedJpKana) {
         const primaryText = enMeaning || nativeMeaning || jpWord;
         document.getElementById('frontWord').textContent = primaryText;
         document.getElementById('frontWord').className = 'text-2xl sm:text-3xl font-extrabold text-darkNavyText tracking-tight leading-snug';
-
-        // 英語以外の母国語（中国語繁体字等）があり、それが英語と異なる場合はサブ表示として括弧表示
-        if (targetLang !== 'ja' && targetLang !== 'en' && nativeMeaning && nativeMeaning !== primaryText) {
-          document.getElementById('frontReading').textContent = `(${nativeMeaning})`;
-          document.getElementById('frontReading').className = 'text-sm sm:text-base font-bold text-slate-500 mb-1.5 tracking-normal';
-          document.getElementById('frontReading').classList.remove('hidden');
-        } else {
-          document.getElementById('frontReading').textContent = '';
-          document.getElementById('frontReading').classList.add('hidden');
-        }
+        document.getElementById('frontReading').textContent = '';
+        document.getElementById('frontReading').classList.add('hidden');
       } else {
-        // Non-English student with distinct native translation (e.g. Chinese 我很好, Korean 요리, French, etc.):
-        // Show Native language prominently AND English together!
-        document.getElementById('frontWord').textContent = nativeMeaning;
+        // Non-English student (zh_TW, zh_HK, zh_CN, ko, fr, etc.):
+        // Always show English in top parentheses and Native language prominently as the main word!
+        let displayNative = nativeMeaning;
+        if (enMeaning) {
+          const suffix = `(${enMeaning})`;
+          if (displayNative.endsWith(suffix)) {
+            const stripped = displayNative.slice(0, -suffix.length).trim();
+            if (stripped) displayNative = stripped;
+          }
+        }
+        document.getElementById('frontWord').textContent = displayNative;
         document.getElementById('frontWord').className = 'text-2xl sm:text-3xl font-extrabold text-darkNavyText tracking-tight leading-snug';
-        if (enMeaning && !nativeMeaning.includes(`(${enMeaning})`)) {
+        if (enMeaning && !displayNative.includes(`(${enMeaning})`)) {
           document.getElementById('frontReading').textContent = `(${enMeaning})`;
           document.getElementById('frontReading').className = 'text-sm sm:text-base font-bold text-slate-500 mb-1.5 tracking-normal';
           document.getElementById('frontReading').classList.remove('hidden');

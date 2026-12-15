@@ -1,7 +1,7 @@
 {
-  "version": "2026-12-13",
-  "min_protected_fixes": 142,
-  "min_regression_checks": 155,
+  "version": "2026-12-15",
+  "min_protected_fixes": 143,
+  "min_regression_checks": 156,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -856,6 +856,12 @@
       "category": "授業復習ノート案A統一ネイビー配色反映＆単語詳細カード上部太線撤去＆クリック時青フォーカス枠除去",
       "requirement": "js/lesson_hub.js(+public/js/lesson_hub.js)において、①復習ノートの青緑アクセント(#1995AD/#127285)をホーム統一の案Aネイビー(#283655/#43587D/#EEF2F8)へ統一し、言い換えボタンを上品なダスティピンク(#FDF4F6/#A3485E/#E4B2BE)へ調整すること。②.lhr-word-card の上部4px太線(border-top:4px solid)を撤去し、すっきりした全周1.5px枠線のみにすること。③ボタンのクリック時ブラウザ標準青い太枠を :focus:not(:focus-visible) で除去すること",
       "automated_check": "verify_all_regressions.py:G126"
+    },
+    {
+      "id": "FIX-143",
+      "category": "非英語フラッシュカード（母国語→日本語）の表示順を「上(英語)／下メイン(生徒の母国語)」へ完全統一（同一漢字語の上下逆転廃止）",
+      "requirement": "js/app.js(+public/js/app.js)の renderCard() リバースモードにおいて、中国語等の母国語訳が日本語と同一漢字（例：睡眠不足・扁平足・投資）であっても isNativeIdenticalToJp による上下逆転を行わず、常に上段括弧(#frontReading)に英語、下段メイン(#frontWord)に生徒の母国語を表示するよう完全統一すること（未翻訳の日本語かな混入時のみ isUntranslatedJpKana で英語へフォールバック）",
+      "automated_check": "verify_all_regressions.py:G127"
     }
   ]
 }

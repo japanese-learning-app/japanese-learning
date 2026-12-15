@@ -6074,6 +6074,29 @@ window.addEventListener('load', () => {
         ok("G126: 復習ノートを案A統一ネイビー(#283655/#43587D)＋ダスティピンク(#A3485E/#FDF4F6)へ統一・単語詳細カード上部太線撤去・クリック青枠除去＆public完全同期 OK (FIX-142)")
 
     # -----------------------------------------------------------------
+    # [G127] 非英語フラッシュカード（母国語→日本語）の表示順を「上 (英語) / 下メイン 生徒の母国語」へ完全統一（中国語等の同一漢字語でも上下逆転しない） (FIX-143)
+    # -----------------------------------------------------------------
+    g127_issues = []
+    _js127 = read_text('js/app.js')
+    _pub_js127 = read_text('public/js/app.js')
+    if _js127 != _pub_js127:
+        g127_issues.append("js/app.js と public/js/app.js が不一致")
+    if 'isNativeIdenticalToJp' in _js127:
+        g127_issues.append("js/app.js に同一漢字語の上下逆転原因(isNativeIdenticalToJp)が残存しています")
+    for _tok in (
+        'const isUntranslatedJpKana =',
+        'let displayNative = nativeMeaning;',
+        "document.getElementById('frontWord').textContent = displayNative;",
+        "document.getElementById('frontReading').textContent = `(${enMeaning})`;",
+    ):
+        if _tok not in _js127:
+            g127_issues.append(f"js/app.js に母国語メイン＋上段(英語)統一ロジック '{_tok}' が欠落")
+    if g127_issues:
+        fail("G127: 非英語FC「上(英語)/下メイン(母国語)」完全統一・同一漢字語逆転廃止 (FIX-143)", "; ".join(g127_issues[:5]))
+    else:
+        ok("G127: 非英語生徒フラッシュカード(母国語→日本語)を中国語等の同一漢字語(睡眠不足等)含め常に「上(英語)／下メイン(生徒の母国語)」へ完全統一＆public同期 OK (FIX-143)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------
