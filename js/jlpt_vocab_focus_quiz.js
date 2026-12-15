@@ -42,6 +42,24 @@
     const hasKanji = /[\u4e00-\u9faf\u3400-\u4dbf]/.test(word);
     if (!hasKanji || !reading || reading === word) return escHtml(word);
 
+    // Handle multi-part paired words (e.g. "合う・合います" / "あう・あいます")
+    if (/[・\/／、]/.test(word)) {
+      const wordParts = word.split(/([・\/／、])/);
+      const wordTokens = wordParts.filter((_, idx) => idx % 2 === 0);
+      const readTokens = reading.split(/[・\/／、,]/).map(s => s.trim()).filter(Boolean);
+      if (wordTokens.length > 1 && wordTokens.length === readTokens.length && wordTokens.every(t => t.trim().length > 0)) {
+        let tokenIdx = 0;
+        return wordParts.map((part, idx) => {
+          if (idx % 2 === 1) return escHtml(part);
+          const leadSpace = (part.match(/^\s*/) || [''])[0];
+          const trailSpace = (part.match(/\s*$/) || [''])[0];
+          const segWord = part.trim();
+          const segRead = readTokens[tokenIdx++] || '';
+          return `${escHtml(leadSpace)}${buildRubyWord({ word: segWord, reading: segRead })}${escHtml(trailSpace)}`;
+        }).join('');
+      }
+    }
+
     const cleanRead = reading.split(/[\/／・、,]/)[0].replace(/[（）()\[\]【】\s]/g, '').trim();
     if (!cleanRead || cleanRead === word) return escHtml(word);
 

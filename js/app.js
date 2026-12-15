@@ -6838,7 +6838,7 @@
   // --- Data Loading & Persistence ---
   function initData() {
     // Master data version check to ensure newly added cards & furigana updates are immediately visible
-    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261215_2132';
+    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261215_2141';
     const savedVersion = localStorage.getItem('haku_vocab_version');
 
     // 🛡️ Active Auto-Heal: Purge/clean any cards in localStorage where meaning was polluted with "vs" distinction
@@ -11881,6 +11881,24 @@
     if (/<ruby\b/i.test(word)) return formatRubyHtml(word);
     const hasKanji = /[\u4e00-\u9faf\u3400-\u4dbf]/.test(word);
     if (!hasKanji || !reading) return escapeHtml(word);
+
+    // Handle multi-part paired words (e.g. "合う・合います" / "あう・あいます", "文章・文" / "ぶんしょう・ぶん")
+    if (/[・\/／、]/.test(word)) {
+      const wordParts = String(word).split(/([・\/／、])/);
+      const wordTokens = wordParts.filter((_, idx) => idx % 2 === 0);
+      const readTokens = String(reading).split(/[・\/／、,]/).map(s => s.trim()).filter(Boolean);
+      if (wordTokens.length > 1 && wordTokens.length === readTokens.length && wordTokens.every(t => t.trim().length > 0)) {
+        let tokenIdx = 0;
+        return wordParts.map((part, idx) => {
+          if (idx % 2 === 1) return escapeHtml(part);
+          const leadSpace = (part.match(/^\s*/) || [''])[0];
+          const trailSpace = (part.match(/\s*$/) || [''])[0];
+          const segWord = part.trim();
+          const segRead = readTokens[tokenIdx++] || '';
+          return `${escapeHtml(leadSpace)}${buildQuizRubyWord(segWord, segRead)}${escapeHtml(trailSpace)}`;
+        }).join('');
+      }
+    }
 
     // Take primary hiragana reading before slash/delimiter if any
     let cleanRead = String(reading)

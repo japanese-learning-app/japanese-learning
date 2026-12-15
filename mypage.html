@@ -1312,10 +1312,14 @@
     flex-direction: column !important;
     align-items: stretch !important;
     gap: 0 !important;
+    overflow: hidden;
+    max-width: 100%;
+    box-sizing: border-box;
   }
   .mp-slim-top-row {
     display: flex; align-items: center; justify-content: space-between;
     flex-wrap: wrap; gap: 12px; padding-bottom: 4px;
+    min-width: 0; max-width: 100%; box-sizing: border-box;
   }
   .profile-stats-row, #prof-status, #btn-edit-prof-name { display: none !important; }
   .mp-gear-btn {
@@ -1413,15 +1417,17 @@
     display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: #5A6B82;
   }
   @media (max-width: 640px) {
-    .profile-banner { padding: 10px 14px 0 !important; margin-bottom: 14px !important; }
-    .mp-slim-top-row { flex-direction: column; align-items: stretch; gap: 6px; padding-bottom: 0; }
+    .profile-banner { padding: 10px 12px 0 !important; margin-bottom: 14px !important; overflow: hidden !important; }
+    .mp-slim-top-row { flex-direction: column; align-items: stretch; gap: 6px; padding-bottom: 0; min-width: 0; max-width: 100%; }
     .mypage-tabs {
-      width: 100%; gap: 6px !important; flex-wrap: nowrap !important;
+      width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box;
+      gap: 6px !important; flex-wrap: nowrap !important;
       overflow-x: auto; overflow-y: hidden !important; scrollbar-width: none;
       justify-content: space-between; -webkit-overflow-scrolling: touch;
     }
     .mypage-tabs::-webkit-scrollbar { display: none; }
-    .mypage-tab-btn { font-size: 12.5px !important; padding: 9px 4px !important; white-space: nowrap !important; flex-shrink: 0; }
+    .mypage-tab-btn { font-size: 12px !important; padding: 9px 3px !important; white-space: nowrap !important; flex-shrink: 0; }
+    .mp-tab-cs-pill { font-size: 10px !important; padding: 1px 5px !important; margin-left: 3px !important; }
     .mlt-sidebar, .mlt-main, .mlt-control-card { min-width: 0; max-width: 100%; box-sizing: border-box; }
     .mlt-tree-body { max-height: 200px; overflow-y: auto; }
     #vocab-filter-input { width: 100% !important; max-width: 100% !important; }
@@ -1429,6 +1435,12 @@
     .vocab-saved-card { min-width: 0; max-width: 100%; box-sizing: border-box; overflow: hidden; }
     .vocab-reading-sub, .vocab-meaning-text { word-break: break-word; overflow-wrap: anywhere; }
     .mps-head, .mps-tabs, .mps-body { padding-left: 16px; padding-right: 16px; }
+  }
+  @media (max-width: 400px) {
+    .profile-banner { padding: 10px 10px 0 !important; }
+    .mypage-tabs { gap: 4px !important; }
+    .mypage-tab-btn { font-size: 11.5px !important; padding: 8px 2px !important; gap: 3px !important; }
+    .mp-tab-cs-pill { font-size: 9.5px !important; padding: 1px 4px !important; margin-left: 2px !important; }
   }
 
   /* ==== Mode Separation: Self-Study Mypage (3 tabs) vs Lesson Hub Plan-1 (Review/HW/Board) ==== */
@@ -1667,16 +1679,16 @@
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
-<script src="database/r2_tts_manifest.js?v=20261215_2132"></script>
-<script src="js/google_tts_engine.js?v=20261215_2132"></script>
-<script src="database/class_vocab_data.js?v=20261215_2132"></script>
-<script src="database/jlpt_vocab_all.js?v=20261215_2132" async fetchpriority="low"></script>
-<script src="database/modern_slang_data.js?v=20261215_2132"></script>
-<script src="database/dictionary_data.js?v=20261215_2132" async fetchpriority="low"></script>
-<script src="js/smart_dictionary.js?v=20261215_2132"></script>
-<script src="js/data.js?v=20261215_2132"></script>
-<script src="auth.js?v=20261215_2132"></script>
-<script src="user_progress.js?v=20261215_2132"></script>
+<script src="database/r2_tts_manifest.js?v=20261215_2141"></script>
+<script src="js/google_tts_engine.js?v=20261215_2141"></script>
+<script src="database/class_vocab_data.js?v=20261215_2141"></script>
+<script src="database/jlpt_vocab_all.js?v=20261215_2141" async fetchpriority="low"></script>
+<script src="database/modern_slang_data.js?v=20261215_2141"></script>
+<script src="database/dictionary_data.js?v=20261215_2141" async fetchpriority="low"></script>
+<script src="js/smart_dictionary.js?v=20261215_2141"></script>
+<script src="js/data.js?v=20261215_2141"></script>
+<script src="auth.js?v=20261215_2141"></script>
+<script src="user_progress.js?v=20261215_2141"></script>
 
 <script>
   // STAGES METADATA
@@ -2558,7 +2570,7 @@
     syncMypageUI();
   });
 </script>
-<script src="js/lesson_hub.js?v=20261215_2132"></script>
+<script src="js/lesson_hub.js?v=20261215_2141"></script>
 
 </body>
 </html>

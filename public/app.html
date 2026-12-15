@@ -2887,6 +2887,60 @@ rt {
     flex-shrink: 0;
     border-bottom: 2px solid #6BD4DE;
   }
+  @media (max-width: 768px) {
+    #modal-lesson-viewer { padding: 4px !important; }
+    .lesson-viewer-box {
+      width: 100vw !important;
+      max-width: 100vw !important;
+      height: 96vh !important;
+      max-height: 96vh !important;
+      border-radius: 12px !important;
+    }
+    .lesson-viewer-header {
+      flex-wrap: wrap !important;
+      padding: 8px 10px !important;
+      gap: 6px !important;
+      position: relative;
+      box-sizing: border-box;
+    }
+    .lesson-viewer-header-left {
+      flex: 1 1 100% !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
+      gap: 6px !important;
+      padding-right: 36px;
+      box-sizing: border-box;
+    }
+    .lesson-viewer-header-right {
+      flex: 1 1 100% !important;
+      flex-shrink: 1 !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
+      gap: 5px !important;
+      flex-wrap: wrap !important;
+      box-sizing: border-box;
+    }
+    .lesson-viewer-close-btn {
+      position: absolute !important;
+      top: 6px;
+      right: 8px;
+      width: 30px;
+      height: 30px;
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.18) !important;
+      padding: 0 !important;
+      font-size: 1.1rem !important;
+    }
+    .lesson-viewer-back-btn { padding: 4px 9px !important; font-size: 0.74rem !important; }
+    .lesson-viewer-stage-badge { padding: 2px 8px !important; font-size: 0.68rem !important; }
+    #lesson-viewer-title { font-size: 0.8rem !important; }
+    .lesson-viewer-ctrl-btn { padding: 4px 8px !important; font-size: 0.72rem !important; white-space: nowrap; }
+    .lesson-viewer-lang-wrap { padding: 2px 6px !important; }
+    .lesson-viewer-lang-select { font-size: 0.72rem !important; max-width: 112px; }
+  }
   .lesson-viewer-back-btn {
     background: rgba(255, 255, 255, 0.16);
     border: 1px solid rgba(181, 226, 232, 0.55);
@@ -6828,7 +6882,7 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
             </div>
             <span class="dp-cat-arrow">→</span>
           </div>
-          <div class="dp-cat-desc" data-dp-i18n="bTextDesc">ゼロから段階的に学べる全12ステージ。豊富な例文と音声つきで、一歩ずつ着実に定着します</div>
+          <div class="dp-cat-desc" data-dp-i18n="bTextDesc">ゼロから段階的に学べる全14ステージ。豊富な例文と音声つきで、一歩ずつ着実に定着します</div>
         </div>
         <div class="dp-cat-foot">
           <span class="dp-cat-active-pill" data-dp-i18n="bTextPill">Pre〜Stage 14（全78レッスン）</span>
@@ -7315,10 +7369,13 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
     var qMethod = (sp.get('method') || '').toLowerCase();
     var target = qMethod ? 'jlpt' : (qTab && qTab !== 'home' ? qTab : '');
     if (target) {
-      ['home','basics','practice','jlpt','media','mypage','student_lessons_draft','teacher_students'].forEach(function(k){
+      ['home','basics','practice','jlpt','media','mypage','teacher_lessons','teacher_students','student_lessons_draft'].forEach(function(k){
         var p = document.getElementById('dp-panel-' + k);
         if (p) p.classList.toggle('is-active', k === target);
-        var r = document.getElementById('dp-rib-' + k);
+        var ribId = k === 'teacher_lessons' ? 'dp-rib-teacher-lessons'
+          : (k === 'teacher_students' ? 'dp-rib-teacher-students'
+            : (k === 'student_lessons_draft' ? 'dp-rib-student-lessons-draft' : 'dp-rib-' + k));
+        var r = document.getElementById(ribId);
         if (r) r.classList.toggle('is-active', k === target);
         var m = document.getElementById('dp-mob-' + k);
         if (m) m.classList.toggle('is-active', k === target);
@@ -8175,7 +8232,7 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
 <div class="app-modal-overlay" id="modal-curriculum" onclick="closeModalOnBg(event, 'curriculum')">
   <div class="app-modal-box" style="max-width:980px;">
     <div class="app-modal-header">
-      <div class="app-modal-title">テキスト（全12ステージ · 全65教材）</div>
+      <div class="app-modal-title">テキスト（Pre〜Stage 14 · 全78レッスン）</div>
       <button class="app-modal-close" onclick="closeModal('curriculum')">✕</button>
     </div>
     <div class="app-modal-body">
@@ -8208,14 +8265,14 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
 <div class="app-modal-overlay" id="modal-lesson-viewer" style="padding:10px; z-index:2500;" onclick="if(event.target===this) closeLessonViewer(true)">
   <div class="app-modal-box lesson-viewer-box">
     <div class="lesson-viewer-header">
-      <div style="display:flex; align-items:center; gap:10px; min-width:0; flex:1;">
+      <div class="lesson-viewer-header-left" style="display:flex; align-items:center; gap:10px; min-width:0; flex:1;">
         <button type="button" onclick="closeLessonViewer(true)" class="lesson-viewer-back-btn">
           ← テキスト一覧に戻る
         </button>
         <span id="lesson-viewer-stage-badge" class="lesson-viewer-stage-badge">STAGE 5 - LESSON 2</span>
         <span id="lesson-viewer-title" style="font-size:0.95rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#FFFFFF;">テキスト教材</span>
       </div>
-      <div style="display:flex; align-items:center; gap:8px; flex-shrink:0; flex-wrap:wrap;">
+      <div class="lesson-viewer-header-right" style="display:flex; align-items:center; gap:8px; flex-shrink:0; flex-wrap:wrap;">
         <button type="button" id="lesson-viewer-script-btn" data-teacher-display="inline-flex" class="lesson-viewer-ctrl-btn teacher-only-lesson-hub teacher-strict-only" style="display:none; background:#ECFDF5; color:#065F46; border-color:#6EE7B7;" onclick="openCurrentLessonScriptWindow()" title="この課の先生用カンペ・教え方台本を画面共有しない別ウィンドウで開きます（先生のみ表示）">
           📖 台本（別窓）
         </button>
@@ -8247,7 +8304,7 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
           <span>別タブで開く</span>
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
         </a>
-        <button type="button" class="app-modal-close" style="color:#E0F4F7; background:transparent; border:none; font-size:1.35rem; cursor:pointer; line-height:1; padding:0 4px;" onclick="closeLessonViewer(false)">✕</button>
+        <button type="button" class="app-modal-close lesson-viewer-close-btn" style="color:#E0F4F7; background:transparent; border:none; font-size:1.35rem; cursor:pointer; line-height:1; padding:0 4px;" onclick="closeLessonViewer(false)" aria-label="閉じる">✕</button>
       </div>
     </div>
     <div class="lesson-viewer-body">
@@ -8953,23 +9010,23 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
-<script src="database/class_vocab_data.js?v=20261215_2132"></script>
-<script src="database/jlpt_vocab_all.js?v=20261215_2132" async fetchpriority="low"></script>
-<script src="database/modern_slang_data.js?v=20261215_2132"></script>
-<script src="database/dictionary_data.js?v=20261215_2132" async fetchpriority="low"></script>
-<script src="js/smart_dictionary.js?v=20261215_2132"></script>
-<script src="js/data.js?v=20261215_2132"></script>
-<script src="auth.js?v=20261215_2132"></script>
-<script src="user_progress.js?v=20261215_2132"></script>
-<script src="js/lesson_hub.js?v=20261215_2132"></script>
+<script src="database/class_vocab_data.js?v=20261215_2141"></script>
+<script src="database/jlpt_vocab_all.js?v=20261215_2141" async fetchpriority="low"></script>
+<script src="database/modern_slang_data.js?v=20261215_2141"></script>
+<script src="database/dictionary_data.js?v=20261215_2141" async fetchpriority="low"></script>
+<script src="js/smart_dictionary.js?v=20261215_2141"></script>
+<script src="js/data.js?v=20261215_2141"></script>
+<script src="auth.js?v=20261215_2141"></script>
+<script src="user_progress.js?v=20261215_2141"></script>
+<script src="js/lesson_hub.js?v=20261215_2141"></script>
 
-<script src="database/kanji_practice_sheets_data.js?v=20261215_2132"></script>
-<script src="database/kanji_writing_quiz_data.js?v=20261215_2132"></script>
-<script src="database/kanji_daily_quiz_dataset.js?v=20261215_2132" defer onload="if(window._onKanjiDailyDataReady) window._onKanjiDailyDataReady();"></script>
-<script src="database/jlpt_kanji_data.js?v=20261215_2132"></script>
-<script src="js/kanji_engine.js?v=20261215_2132"></script>
+<script src="database/kanji_practice_sheets_data.js?v=20261215_2141"></script>
+<script src="database/kanji_writing_quiz_data.js?v=20261215_2141"></script>
+<script src="database/kanji_daily_quiz_dataset.js?v=20261215_2141" defer onload="if(window._onKanjiDailyDataReady) window._onKanjiDailyDataReady();"></script>
+<script src="database/jlpt_kanji_data.js?v=20261215_2141"></script>
+<script src="js/kanji_engine.js?v=20261215_2141"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" async fetchpriority="low"></script>
-<script src="js/kana_print_sheet_engine.js?v=20261215_2132"></script>
+<script src="js/kana_print_sheet_engine.js?v=20261215_2141"></script>
 
 <script>
 
@@ -21935,7 +21992,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       searchPh: '単語検索（日本語・読み方・英語で検索）',
       comingSoon: '準備中',
       bTextTitle: 'テキスト', bTextSub: '段階的に学ぶ文法と会話',
-      bTextDesc: 'ゼロから段階的に学べる全12ステージ。豊富な例文と音声つきで、一歩ずつ着実に定着します',
+      bTextDesc: 'ゼロから段階的に学べる全14ステージ。豊富な例文と音声つきで、一歩ずつ着実に定着します',
       bTextPill: 'Pre〜Stage 14（全78レッスン）',
       bFcTitle: 'フラッシュカード', bFcSub: '音声つき単語・動詞活用',
       bFcDesc: 'テキストと連動した単語帳や動詞の活用を、ネイティブ音声を聞きながらリズムよく暗記できます',
@@ -21980,7 +22037,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       searchPh: 'Search words (Japanese, reading, or English)',
       comingSoon: 'Coming Soon',
       bTextTitle: 'Textbooks', bTextSub: 'Step-by-step grammar & conversation',
-      bTextDesc: '12 structured stages from zero. Rich examples and audio help you build solid skills step by step.',
+      bTextDesc: '14 structured stages from zero. Rich examples and audio help you build solid skills step by step.',
       bTextPill: 'Pre–Stage 14 (78 Lessons)',
       bFcTitle: 'Flashcards', bFcSub: 'Audio vocab & verb conjugations',
       bFcDesc: 'Memorize textbook vocabulary and verb forms effortlessly with native audio.',

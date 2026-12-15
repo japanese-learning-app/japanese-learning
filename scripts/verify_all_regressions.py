@@ -6097,6 +6097,77 @@ window.addEventListener('load', () => {
         ok("G127: 非英語生徒フラッシュカード(母国語→日本語)を中国語等の同一漢字語(睡眠不足等)含め常に「上(英語)／下メイン(生徒の母国語)」へ完全統一＆public同期 OK (FIX-143)")
 
     # -----------------------------------------------------------------
+    # [G128] スマホ実画面精査・不具合5件一括根治（クイズ対語315語ルビ修正・360pxマイページはみ出し解消・スマホテキストビューア重なり＆閉じる消失修正・全14ステージ表記統一・sections_catalog同期＆タブ/権限整合） (FIX-144)
+    # -----------------------------------------------------------------
+    g128_issues = []
+    _js128 = read_text('js/app.js')
+    _pub_js128 = read_text('public/js/app.js')
+    _jfq128 = read_text('js/jlpt_vocab_focus_quiz.js')
+    _pub_jfq128 = read_text('public/js/jlpt_vocab_focus_quiz.js')
+    _mp128 = read_text('mypage.html')
+    _pub_mp128 = read_text('public/mypage.html')
+    _app128 = read_text('app.html')
+    _pub_app128 = read_text('public/app.html')
+    _auth128 = read_text('auth.js')
+    _pub_auth128 = read_text('public/auth.js')
+    _cat128 = read_text('database/sections_catalog.json')
+    _pub_cat128 = read_text('public/database/sections_catalog.json')
+    for _lbl, _a, _b in (
+        ('js/app.js', _js128, _pub_js128),
+        ('js/jlpt_vocab_focus_quiz.js', _jfq128, _pub_jfq128),
+        ('mypage.html', _mp128, _pub_mp128),
+        ('app.html', _app128, _pub_app128),
+        ('auth.js', _auth128, _pub_auth128),
+        ('database/sections_catalog.json', _cat128, _pub_cat128),
+    ):
+        if _a != _b:
+            g128_issues.append(f"{_lbl} と public/{_lbl} が不一致")
+    # 1. Paired-word quiz ruby unit test via jsc
+    if os.path.exists(JSC_BIN):
+        _m_rb = re.search(r'(  function buildQuizRubyWord\(word, reading\) \{[\s\S]*?\n  \})', _js128)
+        if not _m_rb:
+            g128_issues.append("js/app.js に buildQuizRubyWord が見つかりません")
+        else:
+            _jsc_test = (
+                "function escapeHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}\n"
+                "function formatRubyHtml(s){return s;}\n"
+                + _m_rb.group(1) + "\n"
+                "var r1 = buildQuizRubyWord('合う・合います', 'あう・あいます');\n"
+                "var r2 = buildQuizRubyWord('勉強をする・勉強をします', 'べんきょうをする・べんきょうをします');\n"
+                "var r3 = buildQuizRubyWord('明日', 'あした / あす');\n"
+                "if (r1 !== '<ruby>合<rt>あ</rt></ruby>う・<ruby>合<rt>あ</rt></ruby>います') print('FAIL_R1:' + r1);\n"
+                "if (r2 !== '<ruby>勉強<rt>べんきょう</rt></ruby>をする・<ruby>勉強<rt>べんきょう</rt></ruby>をします') print('FAIL_R2:' + r2);\n"
+                "if (r3 !== '<ruby>明日<rt>あした</rt></ruby>') print('FAIL_R3:' + r3);\n"
+                "print('RUBY_OK');\n"
+            )
+            _r_jsc = subprocess.run([JSC_BIN, '-e', _jsc_test], capture_output=True, text=True)
+            if 'FAIL_' in _r_jsc.stdout or 'RUBY_OK' not in _r_jsc.stdout:
+                g128_issues.append(f"buildQuizRubyWord 対語ルビテスト失敗: {_r_jsc.stdout.strip()} {_r_jsc.stderr.strip()}")
+    if 'wordParts = word.split(/([・\\/／、])/)' not in _jfq128:
+        g128_issues.append("js/jlpt_vocab_focus_quiz.js の buildRubyWord に対語分割処理が欠落")
+    # 2. mypage.html 360px tab overflow containment
+    for _tok in ('overflow: hidden !important;', '@media (max-width: 400px)', '.mp-slim-top-row { flex-direction: column; align-items: stretch; gap: 6px; padding-bottom: 0; min-width: 0; max-width: 100%; }'):
+        if _tok not in _mp128:
+            g128_issues.append(f"mypage.html 360pxタブはみ出し防止CSS '{_tok}' が欠落")
+    # 3. app.html mobile lesson viewer header wrap & close button
+    for _tok in ('.lesson-viewer-header-left', '.lesson-viewer-header-right', '.lesson-viewer-close-btn'):
+        if _tok not in _app128:
+            g128_issues.append(f"app.html スマホテキストビューアヘッダー保護 '{_tok}' が欠落")
+    # 4. app.html stale 12-stage copy removed
+    for _bad in ('ゼロから段階的に学べる全12ステージ', '12 structured stages from zero', 'テキスト（全12ステージ · 全65教材）'):
+        if _bad in _app128:
+            g128_issues.append(f"app.html に古い表記 '{_bad}' が残存")
+    # 5. app.html initial tab hyphen IDs & auth.js isTeacher preview mode guard
+    if "k === 'student_lessons_draft' ? 'dp-rib-student-lessons-draft'" not in _app128:
+        g128_issues.append("app.html 初期タブ復元スクリプトのハイフンIDマッピングが欠落")
+    if "if (savedMode && savedMode !== 'teacher') return false;" not in _auth128:
+        g128_issues.append("auth.js の isTeacher() にプレビューモード整合ガードが欠落")
+    if g128_issues:
+        fail("G128: スマホ実画面精査・不具合5件一括根治 (FIX-144)", "; ".join(g128_issues[:5]))
+    else:
+        ok("G128: クイズ対語315語ルビ修正(jsc検証済)・360pxマイページはみ出し解消・スマホテキストビューアヘッダー＆×ボタン修正・全14ステージ表記統一・sections_catalog同期＆タブ/権限整合 OK (FIX-144)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

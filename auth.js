@@ -422,10 +422,14 @@
       }
     }
 
-    // 先生専用UIを表示すべきか（先生ログイン中 かつ 生徒目線プレビューOFF のとき true）
+    // 先生専用UIを表示すべきか（先生ログイン中 かつ 生徒目線プレビューOFF かつ プレビューモードが先生画面のとき true）
     isTeacher() {
       if (!this.hasTeacherSession()) return false;
       if (this.isStudentPreviewMode()) return false;
+      try {
+        const savedMode = localStorage.getItem(STORAGE_KEY_TEACHER_PREVIEW_MODE);
+        if (savedMode && savedMode !== 'teacher') return false;
+      } catch (e) {}
       return true;
     }
 
