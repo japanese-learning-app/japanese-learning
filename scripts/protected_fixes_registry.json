@@ -1,7 +1,7 @@
 {
   "version": "2026-12-16",
-  "min_protected_fixes": 146,
-  "min_regression_checks": 159,
+  "min_protected_fixes": 147,
+  "min_regression_checks": 160,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -880,6 +880,12 @@
       "category": "Stage 7 - Lesson 2 教材全面刷新（「は・が・を」基礎・〜のは／のが／のを・「の vs こと」完全ガイド・カッコ[ ]ルール＆「は」のロングジャンプ図解・新規R2 Neural2音声9文・宿題5問化）",
       "requirement": "07_Stage7/Stage7-Lesson2.html において、①STEP 1に『そもそも「は・が・を」の違い（文末の言葉で決まる3本柱）』、透明カプセル「の」による名詞化＆同じ動詞（食べる）3連比較（R2音声付き）＆「〜のは好き」対比FAQ、名詞修飾語順、カッコ[ ]ルール（名詞修飾節の中は『は』禁止→『が』＋とき/たら/前にボーナス）をわかりやすく体系化すること。②STEP 1図解を3大カード（のは/のが/のを 3-Way Selector、の vs こと 安心バナー＆絶対の/絶対こと各3鉄則、「は」のロングジャンプ vs 「が」接着剤＋母が/母は作ったケーキ比較）＆Common Mistakes 3枚（.pf-badge CSS修復含む）へ刷新すること。③既存の生エスケープバグ(&lt;strong&gt;)および空ルビ(<rt></rt>)を完全修正すること。④STEP 2例文8文・STEP 3ドリル8問・STEP 6宿題5問(のが/のを/小林さんが作ったカレー/趣味は写真を撮ることです/並べ替え)へ充実させ、新規9文の公式Neural2音声をCloudflare R2＋database/r2_tts_manifest(.json/.js/+public)へ完全同期すること",
       "automated_check": "verify_all_regressions.py:G130"
+    },
+    {
+      "id": "FIX-147",
+      "category": "Stage 7 - Lesson 2 STEP 3 Speaking Drill 大拡充（3パート全20問・の vs ことバトル8問＋Whyミニ解説＋英語 -ing/to/that ヒント＋新規12文R2 Neural2音声）",
+      "requirement": "07_Stage7/Stage7-Lesson2.html の STEP 3 Speaking Drill を 8問 → 3パート全20問（Part 1: のは/のが/のを 6問、Part 2: 名詞修飾＆カッコ[ ]の「が」6問［母が作ったケーキ含む］、Part 3: の vs こと Battle 8問［ONLY の 4問：待つ/見る/手伝う/強調 ＋ ONLY こと 4問：〜ことです/決める/言う/〜ことができる］）へ拡充し、全問に解答時の理由ミニ解説(.drill-why)と公式Neural2 R2音声を完備（新規12文をR2＆r2_tts_manifestへ同期）すること。あわせて STEP 1 の「の vs こと」バナーに英語 -ing / to 〜 / that 〜 の3役ショートカット解説を追記すること",
+      "automated_check": "verify_all_regressions.py:G131"
     }
   ]
 }

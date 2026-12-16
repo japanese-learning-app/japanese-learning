@@ -6329,7 +6329,7 @@ window.addEventListener('load', () => {
                     g130_issues.append(f"実Chrome E2E(G130) JSエラー: {_r130e.get('errs')}")
                 if not (
                     _r130e.get('formulas') == 4 and _r130e.get('diagrams') == 3 and _r130e.get('pitfalls') == 3
-                    and _r130e.get('examples') == 8 and _r130e.get('drills') == 8
+                    and _r130e.get('examples') == 8 and _r130e.get('drills', 0) >= 8
                     and _r130e.get('furiOff') and _r130e.get('furiOn')
                     and _r130e.get('stepIs6') and _r130e.get('quizLen') == 5 and _r130e.get('score') == 5
                     and _r130e.get('overflowPx', 999) <= 2
@@ -6340,7 +6340,97 @@ window.addEventListener('load', () => {
     if g130_issues:
         fail("G130: Stage 7 - Lesson 2 教材全面刷新＆新規R2音声＆実Chrome E2E (FIX-146)", "; ".join(g130_issues[:5]))
     else:
-        ok("G130: Stage 7 - Lesson 2 全面刷新(は/が/を基礎・透明カプセルの・同じ動詞3連比較・のvsこと完全ガイド・カッコ[]＆はロングジャンプ図解・例文8/ドリル8/宿題5問・R2全35音声同期・実Chrome 5/5採点＆はみ出し0) OK (FIX-146)")
+        ok("G130: Stage 7 - Lesson 2 全面刷新(は/が/を基礎・透明カプセルの・同じ動詞3連比較・のvsこと完全ガイド・カッコ[]＆はロングジャンプ図解・例文8/ドリル8+/宿題5問・R2音声同期・実Chrome 5/5採点＆はみ出し0) OK (FIX-146)")
+
+    # -----------------------------------------------------------------
+    # [G131] Stage 7 - Lesson 2 Speaking Drill 大拡充（3パート全20問：のは/のが/のを6問・名詞修飾＆カッコが6問・の vs ことバトル8問＋Whyミニ解説＋英語-ing/to/thatヒント＋新規12文R2 Neural2音声＋実Chrome E2E） (FIX-147)
+    # -----------------------------------------------------------------
+    g131_issues = []
+    for _req131 in (
+        'English Shortcut:',
+        'PART 1 · 6 Qs',
+        'PART 2 · 6 Qs',
+        'PART 3 · 8 Qs',
+        'の vs こと Battle!',
+        '朝早く起きるのは大変です。',
+        '田中さんは食べるのがとても早いです。',
+        '母が作ったケーキを食べました。',
+        '公園で鳥が飛んでいるのを見ました。',
+        '日本で勉強することを決めました。',
+        '母が晩ごはんを作るのを手伝いました。',
+        '遅れることを先生に言いました。',
+        'きのう会ったのは田中さんです。',
+        '日本語を少し話すことができます。',
+    ):
+        if _req131 not in _s7l2:
+            g131_issues.append(f"07_Stage7/Stage7-Lesson2.html に必須要素 '{_req131}' が欠落しています")
+    if CHROME_BIN and not g131_issues:
+        _g131_inject = """<script>
+window.addEventListener('load', () => {
+  const errs = [];
+  window.addEventListener('error', e => errs.push(String(e.message || e)));
+  setTimeout(() => {
+    const out = { ok: false, errs };
+    try {
+      showStep(3);
+      out.stepIs3 = (curStep === 3);
+      out.groups = document.querySelectorAll('#panel-3 .drill-group').length;
+      out.drills = document.querySelectorAll('#panel-3 .drill-card').length;
+      out.nokoDrills = document.querySelectorAll('#panel-3 .drill-card.is-noko-card').length;
+      out.whyNotes = document.querySelectorAll('#panel-3 .drill-why').length;
+      revealAllDrills(true);
+      out.allRevealed = document.querySelectorAll('#panel-3 .drill-card.revealed').length;
+      revealAllDrills(false);
+      out.allHidden = document.querySelectorAll('#panel-3 .drill-card.revealed').length;
+      out.audioTotal = Object.keys(R2_AUDIO_MAP || {}).length;
+      out.overflowPx = document.documentElement.scrollWidth - window.innerWidth;
+      out.ok = true;
+    } catch (e) { out.errs.push(String(e)); }
+    const d = document.createElement('div'); d.id = '__g131_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+  }, 450);
+});
+</script></body>"""
+        class _G131Handler(http.server.SimpleHTTPRequestHandler):
+            def __init__(self, *a, **kw): super().__init__(*a, directory=REPO_ROOT, **kw)
+            def log_message(self, *a): pass
+            def do_GET(self):
+                if self.path.split('?')[0] == '/07_Stage7/Stage7-Lesson2.html':
+                    _raw = read_text('07_Stage7/Stage7-Lesson2.html').replace('</body>', _g131_inject, 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_raw))); self.end_headers(); self.wfile.write(_raw); return
+                super().do_GET()
+        _srv131 = socketserver.TCPServer(('127.0.0.1', 0), _G131Handler)
+        _port131 = _srv131.server_address[1]
+        threading.Thread(target=_srv131.serve_forever, daemon=True).start()
+        try:
+            with tempfile.TemporaryDirectory(prefix='chrome_g131_') as _pd131:
+                _res131 = subprocess.run(
+                    [CHROME_BIN, '--headless=new', '--window-size=1280,900', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                     f'--user-data-dir={_pd131}',
+                     '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
+                     '--virtual-time-budget=3500', '--dump-dom', f'http://127.0.0.1:{_port131}/07_Stage7/Stage7-Lesson2.html'],
+                    capture_output=True, text=True, timeout=25
+                )
+            _m131 = re.search(r'<div id="__g131_res__">([\s\S]*?)</div>', _res131.stdout)
+            if not _m131:
+                g131_issues.append("実Chrome E2E(G131): テスト結果マーカーが取得できませんでした")
+            else:
+                import html as _html131
+                _r131e = json.loads(_html131.unescape(_m131.group(1)))
+                if not _r131e.get('ok') or _r131e.get('errs'):
+                    g131_issues.append(f"実Chrome E2E(G131) JSエラー: {_r131e.get('errs')}")
+                if not (
+                    _r131e.get('stepIs3') and _r131e.get('groups') == 3 and _r131e.get('drills') == 20
+                    and _r131e.get('nokoDrills') == 8 and _r131e.get('whyNotes') == 20
+                    and _r131e.get('allRevealed') == 20 and _r131e.get('allHidden') == 0
+                    and _r131e.get('audioTotal', 0) >= 47 and _r131e.get('overflowPx', 999) <= 2
+                ):
+                    g131_issues.append(f"実Chrome E2E(G131): STEP 3 ドリル20問検証異常 ({_r131e})")
+        finally:
+            _srv131.shutdown()
+    if g131_issues:
+        fail("G131: Stage 7 - Lesson 2 Speaking Drill 20問(のvsことバトル含む)＆新規12文R2音声＆実Chrome E2E (FIX-147)", "; ".join(g131_issues[:5]))
+    else:
+        ok("G131: Stage 7 - Lesson 2 STEP 3 Speaking Drill 3パート全20問(のは/のが/のを6＋名詞修飾/カッコが6＋のvsことバトル8・各Why解説・Show/Hide一括切替・英語-ing/to/thatヒント・R2全47音声同期・実Chromeはみ出し0) OK (FIX-147)")
 
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
