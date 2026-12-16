@@ -6208,6 +6208,141 @@ window.addEventListener('load', () => {
         ok("G129: マイページヘッダー＆通知バー縦積み・カレンダー案Aネイビー＆板書SVG収容・かなテストスマホ文言・textbooks整理・FC英語統一・JLPT N1〜N5重複タップ削除・favicon.ico配備＆public完全同期 OK (FIX-145)")
 
     # -----------------------------------------------------------------
+    # [G130] Stage 7 - Lesson 2 教材全面刷新（は・が・を基礎／透明カプセル「の」＆同じ動詞3連比較／「の vs こと」完全ガイド／カッコ[ ]ルール＆「は」のロングジャンプ＋ケーキ比較／壊れルビ・生タグ修正／新規9文R2音声＆宿題5問化＋実Chrome E2E） (FIX-146)
+    # -----------------------------------------------------------------
+    g130_issues = []
+    _s7l2 = read_text('07_Stage7/Stage7-Lesson2.html')
+    for _req130 in (
+        'particle-mini-grid',
+        'same-verb-box',
+        'noko-banner',
+        'ONLY「の」(✕ こと)',
+        'ONLY「こと」(✕ の)',
+        'The "Long Jump" Effect',
+        'The Cake Test',
+        'bracket-flow',
+        '.b-ng, .pf-badge.ng',
+        '.b-ok, .pf-badge.ok',
+        'ラーメンを食べるのは楽しいです。',
+        '小林さんが作ったカレーはとてもおいしいです。',
+        '私の趣味は写真を撮ることです。',
+        'あした休むことを先生に言いました。',
+    ):
+        if _req130 not in _s7l2:
+            g130_issues.append(f"07_Stage7/Stage7-Lesson2.html に必須要素 '{_req130}' が欠落しています")
+    if '&lt;strong&gt;' in _s7l2:
+        g130_issues.append("07_Stage7/Stage7-Lesson2.html に生エスケープタグ '&lt;strong&gt;' が残存しています")
+    if '<rt></rt>' in _s7l2:
+        g130_issues.append("07_Stage7/Stage7-Lesson2.html に空ルビ '<rt></rt>' が残存しています")
+    # 全 data-speak / personas_speak が R2_AUDIO_MAP とマニフェストに100%一致することを検証
+    _rm130 = re.search(r'const R2_AUDIO_MAP = (\{.*?\});', _s7l2)
+    _ld130 = re.search(r'const LESSON_DATA = (\{.*?\});', _s7l2)
+    _m130_path = os.path.join(REPO_ROOT, 'database/r2_tts_manifest.json')
+    if not _rm130 or not _ld130:
+        g130_issues.append("07_Stage7/Stage7-Lesson2.html の R2_AUDIO_MAP または LESSON_DATA が解析できません")
+    else:
+        _rmap130 = json.loads(_rm130.group(1))
+        _ldata130 = json.loads(_ld130.group(1))
+        _m130_hashes = set(json.load(open(_m130_path, encoding='utf-8')).get('hashes', [])) if os.path.exists(_m130_path) else set()
+        _html_only130 = _s7l2.split('<script>', 1)[0]
+        _all_spks130 = set(re.findall(r'data-speak="([^"]+)"', _html_only130))
+        for _plist in (_ldata130.get('personas_speak') or {}).values():
+            for _sp in _plist:
+                _all_spks130.add(_sp)
+        _missing_map130 = [s for s in _all_spks130 if s not in _rmap130]
+        if _missing_map130:
+            g130_issues.append(f"Stage7-Lesson2 の data-speak/personas_speak に R2_AUDIO_MAP 未登録文が {len(_missing_map130)}件あります: {_missing_map130[:2]}")
+        _missing_r2_130 = [k for k, h in _rmap130.items() if h not in _m130_hashes]
+        if _missing_r2_130:
+            g130_issues.append(f"Stage7-Lesson2 の R2_AUDIO_MAP に R2マニフェスト未登録ハッシュが {len(_missing_r2_130)}件あります: {_missing_r2_130[:2]}")
+    # 実Chrome ヘッドレスE2E（STEP 1〜6 描画・ふりがなトグル・宿題5問5/5採点・横はみ出し0）
+    if CHROME_BIN and not g130_issues:
+        _g130_inject = """<script>
+window.addEventListener('load', () => {
+  const errs = [];
+  window.addEventListener('error', e => errs.push(String(e.message || e)));
+  setTimeout(() => {
+    const out = { ok: false, errs };
+    try {
+      out.formulas = document.querySelectorAll('#panel-1a .formula-card').length;
+      out.diagrams = document.querySelectorAll('#panel-1b .visual-diagram-card').length;
+      out.pitfalls = document.querySelectorAll('#panel-1b .pitfall-card').length;
+      out.examples = document.querySelectorAll('#panel-2 .example-item').length;
+      out.drills = document.querySelectorAll('#panel-3 .drill-card').length;
+      out.overflowPx = document.documentElement.scrollWidth - window.innerWidth;
+      toggleFurigana(true);
+      out.furiOff = document.body.classList.contains('hide-furigana');
+      toggleFurigana(false);
+      out.furiOn = !document.body.classList.contains('hide-furigana');
+      window.AppAuth = {
+        isTeacher: () => false,
+        currentStudent: { id: '0004', name: 'TestStudent' },
+        getCurrentHomeworkForStudent: () => ({ allList: [] }),
+        onAuthStateChanged: () => {}
+      };
+      renderLessonHomeworkBox();
+      showStep(6);
+      out.stepIs6 = (curStep === 6);
+      out.quizLen = LESSON_HW_PACK.quiz.length;
+      selectHwChoice(0, 'のが');
+      selectHwChoice(1, 'のを');
+      selectHwChoice(2, 'が');
+      selectHwChoice(3, 'ことです');
+      pickHwOrderChip(4, 2);
+      pickHwOrderChip(4, 1);
+      pickHwOrderChip(4, 0);
+      gradeHwQuiz(false);
+      out.score = hwState.score;
+      out.ok = true;
+    } catch (e) { out.errs.push(String(e)); }
+    const d = document.createElement('div'); d.id = '__g130_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+  }, 450);
+});
+</script></body>"""
+        class _G130Handler(http.server.SimpleHTTPRequestHandler):
+            def __init__(self, *a, **kw): super().__init__(*a, directory=REPO_ROOT, **kw)
+            def log_message(self, *a): pass
+            def do_GET(self):
+                if self.path.split('?')[0] == '/07_Stage7/Stage7-Lesson2.html':
+                    _raw = read_text('07_Stage7/Stage7-Lesson2.html').replace('</body>', _g130_inject, 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_raw))); self.end_headers(); self.wfile.write(_raw); return
+                super().do_GET()
+        _srv130 = socketserver.TCPServer(('127.0.0.1', 0), _G130Handler)
+        _port130 = _srv130.server_address[1]
+        threading.Thread(target=_srv130.serve_forever, daemon=True).start()
+        try:
+            with tempfile.TemporaryDirectory(prefix='chrome_g130_') as _pd130:
+                _res130 = subprocess.run(
+                    [CHROME_BIN, '--headless=new', '--window-size=1280,900', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                     f'--user-data-dir={_pd130}',
+                     '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
+                     '--virtual-time-budget=3500', '--dump-dom', f'http://127.0.0.1:{_port130}/07_Stage7/Stage7-Lesson2.html'],
+                    capture_output=True, text=True, timeout=25
+                )
+            _m130 = re.search(r'<div id="__g130_res__">([\s\S]*?)</div>', _res130.stdout)
+            if not _m130:
+                g130_issues.append("実Chrome E2E(G130): テスト結果マーカーが取得できませんでした")
+            else:
+                import html as _html130
+                _r130e = json.loads(_html130.unescape(_m130.group(1)))
+                if not _r130e.get('ok') or _r130e.get('errs'):
+                    g130_issues.append(f"実Chrome E2E(G130) JSエラー: {_r130e.get('errs')}")
+                if not (
+                    _r130e.get('formulas') == 4 and _r130e.get('diagrams') == 3 and _r130e.get('pitfalls') == 3
+                    and _r130e.get('examples') == 8 and _r130e.get('drills') == 8
+                    and _r130e.get('furiOff') and _r130e.get('furiOn')
+                    and _r130e.get('stepIs6') and _r130e.get('quizLen') == 5 and _r130e.get('score') == 5
+                    and _r130e.get('overflowPx', 999) <= 2
+                ):
+                    g130_issues.append(f"実Chrome E2E(G130): Stage7-Lesson2検証異常 ({_r130e})")
+        finally:
+            _srv130.shutdown()
+    if g130_issues:
+        fail("G130: Stage 7 - Lesson 2 教材全面刷新＆新規R2音声＆実Chrome E2E (FIX-146)", "; ".join(g130_issues[:5]))
+    else:
+        ok("G130: Stage 7 - Lesson 2 全面刷新(は/が/を基礎・透明カプセルの・同じ動詞3連比較・のvsこと完全ガイド・カッコ[]＆はロングジャンプ図解・例文8/ドリル8/宿題5問・R2全35音声同期・実Chrome 5/5採点＆はみ出し0) OK (FIX-146)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

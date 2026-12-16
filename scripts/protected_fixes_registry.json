@@ -1,7 +1,7 @@
 {
-  "version": "2026-12-15",
-  "min_protected_fixes": 145,
-  "min_regression_checks": 158,
+  "version": "2026-12-16",
+  "min_protected_fixes": 146,
+  "min_regression_checks": 159,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -874,6 +874,12 @@
       "category": "スマホUI見やすさ＆細部仕上げ（マイページヘッダー途中改行解消・授業通知バー縦積み・カレンダー案Aネイビー統一＆板書サンプル見切れ修正・かなテストスマホ文言・textbooks仮文言撤去＆横スクロール案内・FC英語統一＆JLPT重複タップ削除・favicon404解消）",
       "requirement": "①mypage.html(+public/)のスマホ幅(<=640px)でヘッダーボタン途中改行を防止(white-space:nowrap)し、.mp-ln-barおよびapp.html(+public/+📱_日本語学習アプリ.html)の.dp-ln-barを縦積みにして通知本文を読みやすくすること。②js/lesson_hub.js(+public/)のカレンダー凡例・全日程リンクを案Aネイビー(#283655)へ統一し、サンプル板書SVG2枚の文字サイズを枠内収容へ調整すること。③app.htmlのかな書き取りテスト待機文をスマホ時『Write in the box above』(.kq-dir-mobile)へ自動切替し、student_afterスマホ上部プレビューバーの重複戻るボタンを非表示化すること。④textbooks.html(+public/)から開発用『(tap status to test)』文言を撤去し、スマホ向けテーブル横スクロール案内(.syllabus-scroll-hint)を追加すること。⑤js/app.js(+public/)で英語・外国語時の『一覧→List』『10問→10 Qs』『ふりがな→Furigana』を統一し、jlpt_n1〜n5_vocab_cards.html(+public/)の重複『タップで裏返す』を削除し、favicon.ico(+public/)を配置して404を0件にすること",
       "automated_check": "verify_all_regressions.py:G129"
+    },
+    {
+      "id": "FIX-146",
+      "category": "Stage 7 - Lesson 2 教材全面刷新（「は・が・を」基礎・〜のは／のが／のを・「の vs こと」完全ガイド・カッコ[ ]ルール＆「は」のロングジャンプ図解・新規R2 Neural2音声9文・宿題5問化）",
+      "requirement": "07_Stage7/Stage7-Lesson2.html において、①STEP 1に『そもそも「は・が・を」の違い（文末の言葉で決まる3本柱）』、透明カプセル「の」による名詞化＆同じ動詞（食べる）3連比較（R2音声付き）＆「〜のは好き」対比FAQ、名詞修飾語順、カッコ[ ]ルール（名詞修飾節の中は『は』禁止→『が』＋とき/たら/前にボーナス）をわかりやすく体系化すること。②STEP 1図解を3大カード（のは/のが/のを 3-Way Selector、の vs こと 安心バナー＆絶対の/絶対こと各3鉄則、「は」のロングジャンプ vs 「が」接着剤＋母が/母は作ったケーキ比較）＆Common Mistakes 3枚（.pf-badge CSS修復含む）へ刷新すること。③既存の生エスケープバグ(&lt;strong&gt;)および空ルビ(<rt></rt>)を完全修正すること。④STEP 2例文8文・STEP 3ドリル8問・STEP 6宿題5問(のが/のを/小林さんが作ったカレー/趣味は写真を撮ることです/並べ替え)へ充実させ、新規9文の公式Neural2音声をCloudflare R2＋database/r2_tts_manifest(.json/.js/+public)へ完全同期すること",
+      "automated_check": "verify_all_regressions.py:G130"
     }
   ]
 }
