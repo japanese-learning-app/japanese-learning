@@ -72,6 +72,9 @@
   function closeModal(name) {
     const m = document.getElementById('modal-' + name);
     if (m) m.classList.remove('open');
+    if (name === 'writing' && typeof cancelKanaAutoTrace === 'function') {
+      cancelKanaAutoTrace();
+    }
     if (name === 'flashcards') {
       const keigoModal = document.getElementById('modal-keigo');
       if (keigoModal && keigoModal.dataset.wasOpen === 'true') {
@@ -8153,6 +8156,10 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
                         Listen
                       </button>
+                      <button type="button" id="btn-kana-auto-audio" onclick="toggleKanaAutoAudio()" aria-pressed="true" title="Toggle automatic pronunciation" style="background:#283655; border:1px solid #283655; color:#FFFFFF; padding:5px 8px; border-radius:8px; font-size:0.74rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:3px; white-space:nowrap;">
+                        <svg id="kana-auto-audio-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                        <span id="kana-auto-audio-lbl">Auto: ON</span>
+                      </button>
                       <button onclick="openCurrentKanaStrokeModal()" style="background:#FFFFFF; border:1px solid #D9DFEA; color:#52627A; padding:5px 8px; border-radius:8px; font-size:0.76rem; font-weight:700; cursor:pointer; white-space:nowrap;" title="Zoom">
                         Zoom
                       </button>
@@ -9023,23 +9030,23 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
-<script src="database/class_vocab_data.js?v=20261217_1755"></script>
-<script src="database/jlpt_vocab_all.js?v=20261217_1755" async fetchpriority="low"></script>
-<script src="database/modern_slang_data.js?v=20261217_1755"></script>
-<script src="database/dictionary_data.js?v=20261217_1755" async fetchpriority="low"></script>
-<script src="js/smart_dictionary.js?v=20261217_1755"></script>
-<script src="js/data.js?v=20261217_1755"></script>
-<script src="auth.js?v=20261217_1755"></script>
-<script src="user_progress.js?v=20261217_1755"></script>
-<script src="js/lesson_hub.js?v=20261217_1755"></script>
+<script src="database/class_vocab_data.js?v=20261217_1805"></script>
+<script src="database/jlpt_vocab_all.js?v=20261217_1805" async fetchpriority="low"></script>
+<script src="database/modern_slang_data.js?v=20261217_1805"></script>
+<script src="database/dictionary_data.js?v=20261217_1805" async fetchpriority="low"></script>
+<script src="js/smart_dictionary.js?v=20261217_1805"></script>
+<script src="js/data.js?v=20261217_1805"></script>
+<script src="auth.js?v=20261217_1805"></script>
+<script src="user_progress.js?v=20261217_1805"></script>
+<script src="js/lesson_hub.js?v=20261217_1805"></script>
 
-<script src="database/kanji_practice_sheets_data.js?v=20261217_1755"></script>
-<script src="database/kanji_writing_quiz_data.js?v=20261217_1755"></script>
-<script src="database/kanji_daily_quiz_dataset.js?v=20261217_1755" defer onload="if(window._onKanjiDailyDataReady) window._onKanjiDailyDataReady();"></script>
-<script src="database/jlpt_kanji_data.js?v=20261217_1755"></script>
-<script src="js/kanji_engine.js?v=20261217_1755"></script>
+<script src="database/kanji_practice_sheets_data.js?v=20261217_1805"></script>
+<script src="database/kanji_writing_quiz_data.js?v=20261217_1805"></script>
+<script src="database/kanji_daily_quiz_dataset.js?v=20261217_1805" defer onload="if(window._onKanjiDailyDataReady) window._onKanjiDailyDataReady();"></script>
+<script src="database/jlpt_kanji_data.js?v=20261217_1805"></script>
+<script src="js/kanji_engine.js?v=20261217_1805"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" async fetchpriority="low"></script>
-<script src="js/kana_print_sheet_engine.js?v=20261217_1755"></script>
+<script src="js/kana_print_sheet_engine.js?v=20261217_1805"></script>
 
 <script>
 
@@ -9313,6 +9320,9 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
   function closeModal(name) {
     const m = document.getElementById('modal-' + name);
     if (m) m.classList.remove('open');
+    if (name === 'writing' && typeof cancelKanaAutoTrace === 'function') {
+      cancelKanaAutoTrace();
+    }
     if (name === 'flashcards') {
       const keigoModal = document.getElementById('modal-keigo');
       if (keigoModal && keigoModal.dataset.wasOpen === 'true') {
@@ -13944,6 +13954,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
   }
 
   function showWritingHome() {
+    if (typeof cancelKanaAutoTrace === 'function') cancelKanaAutoTrace();
     currentWritingView = 'home';
     writingTipsReturnView = 'home';
     const homeEl = document.getElementById('writing-home-screen');
@@ -14031,6 +14042,64 @@ Advice: Explanation in ${targetLangName} why it is corrected.
   let currentKanaSubMode = 'trace'; // 'trace' | 'quiz'
   let currentSelectedKana = { char: 'あ', romaji: 'a' };
   let currentActiveKanaSubChar = 'あ';
+  let kanaAutoAudioEnabled = (function () {
+    try { return localStorage.getItem('kana_auto_audio') !== 'false'; } catch (e) { return true; }
+  })();
+  let kanaStrokeAnimSeq = 0;
+  let kanaAutoTraceTimer = null;
+
+  function cancelKanaAutoTrace() {
+    kanaStrokeAnimSeq++;
+    if (kanaAutoTraceTimer) {
+      clearTimeout(kanaAutoTraceTimer);
+      kanaAutoTraceTimer = null;
+    }
+    if (typeof KanjiEngine !== 'undefined' && typeof KanjiEngine.cancelStageAnimation === 'function') {
+      KanjiEngine.cancelStageAnimation('kana-trace-stage');
+      KanjiEngine.cancelStageAnimation('kana-trace-stage-2');
+    }
+  }
+
+  function updateKanaAutoAudioUI() {
+    const btn = document.getElementById('btn-kana-auto-audio');
+    const lbl = document.getElementById('kana-auto-audio-lbl');
+    const ico = document.getElementById('kana-auto-audio-ico');
+    if (!btn) return;
+    btn.setAttribute('aria-pressed', kanaAutoAudioEnabled ? 'true' : 'false');
+    if (kanaAutoAudioEnabled) {
+      btn.style.background = '#283655';
+      btn.style.borderColor = '#283655';
+      btn.style.color = '#FFFFFF';
+      if (lbl) lbl.textContent = 'Auto: ON';
+      if (ico) ico.innerHTML = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>';
+    } else {
+      btn.style.background = '#F1F5F9';
+      btn.style.borderColor = '#CBD5E1';
+      btn.style.color = '#64748B';
+      if (lbl) lbl.textContent = 'Auto: OFF';
+      if (ico) ico.innerHTML = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>';
+    }
+  }
+
+  function toggleKanaAutoAudio() {
+    kanaAutoAudioEnabled = !kanaAutoAudioEnabled;
+    try { localStorage.setItem('kana_auto_audio', kanaAutoAudioEnabled ? 'true' : 'false'); } catch (e) {}
+    updateKanaAutoAudioUI();
+    if (!kanaAutoAudioEnabled) {
+      try { if (typeof window.stopGoogleTTS === 'function') window.stopGoogleTTS(); } catch (e) {}
+      try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+    } else {
+      playCurrentKanaAudio();
+    }
+  }
+
+  function getFirstKanaForCurrentCategory() {
+    let targetCat = (currentKanaCategory === 'all') ? 'seion' : currentKanaCategory;
+    if (currentKanaType === 'hiragana' && targetCat === 'tokushu') {
+      targetCat = 'seion';
+    }
+    return KANA_ALL_DATA.find(x => x.cat === targetCat && (x.h || x.k)) || KANA_ALL_DATA[0];
+  }
 
   function selectKanaMode(type, mode) {
     currentKanaType = type;
@@ -14051,10 +14120,11 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       if (tracePanel) tracePanel.style.display = 'block';
       if (quizPanel) quizPanel.style.display = 'none';
       renderKanaGridPicker();
-      const first = KANA_ALL_DATA.find(x => x.cat === (currentKanaCategory === 'all' ? 'seion' : currentKanaCategory)) || KANA_ALL_DATA[0];
+      const first = getFirstKanaForCurrentCategory();
       const char = (type === 'hiragana') ? first.h : first.k;
-      selectKanaForTrace(char, first.r, false);
+      selectKanaForTrace(char, first.r, kanaAutoAudioEnabled);
     } else {
+      cancelKanaAutoTrace();
       if (tracePanel) tracePanel.style.display = 'none';
       if (quizPanel) quizPanel.style.display = 'block';
       if (typeof KanaWritingQuiz !== 'undefined') {
@@ -14075,7 +14145,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     const nextIdx = (curIdx === -1 ? 0 : (curIdx + delta + valid.length) % valid.length);
     const item = valid[nextIdx];
     const ch = (currentKanaType === 'hiragana') ? item.h : item.k;
-    selectKanaForTrace(ch, item.r, false);
+    selectKanaForTrace(ch, item.r, kanaAutoAudioEnabled);
   }
 
   const KANA_ALL_DATA = [
@@ -14270,19 +14340,23 @@ Advice: Explanation in ${targetLangName} why it is corrected.
 
   function setKanaCategory(cat, btnEl) {
     currentKanaCategory = cat;
-    if (btnEl && btnEl.parentElement) {
-      btnEl.parentElement.querySelectorAll('.quiz-level-pill').forEach(b => b.classList.remove('active'));
-      btnEl.classList.add('active');
+    const pillsWrap = (btnEl && btnEl.parentElement) || document.getElementById('kana-category-pills');
+    if (pillsWrap) {
+      pillsWrap.querySelectorAll('.quiz-level-pill').forEach(b => b.classList.remove('active'));
+      const activeBtn = btnEl || document.getElementById('pill-kana-' + cat);
+      if (activeBtn) activeBtn.classList.add('active');
     }
-    renderKanaGridPicker();
+    const first = getFirstKanaForCurrentCategory();
+    const char = (currentKanaType === 'hiragana') ? first.h : first.k;
+    selectKanaForTrace(char, first.r, kanaAutoAudioEnabled);
   }
 
   function initKanaTab() {
+    updateKanaAutoAudioUI();
     renderKanaGridPicker();
-    const first = KANA_ALL_DATA[0];
+    const first = getFirstKanaForCurrentCategory();
     const initialChar = (currentKanaType === 'hiragana') ? first.h : first.k;
-    // 音声自動再生は絶対にしない (shouldPlayAudio = false)
-    selectKanaForTrace(initialChar, first.r, false);
+    selectKanaForTrace(initialChar, first.r, kanaAutoAudioEnabled);
     if (currentKanaSubMode === 'quiz' && typeof KanaWritingQuiz !== 'undefined') {
       KanaWritingQuiz.init('kana-quiz-container');
     }
@@ -14293,10 +14367,9 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     document.getElementById('btn-kana-hira')?.classList.toggle('active', type === 'hiragana');
     document.getElementById('btn-kana-kata')?.classList.toggle('active', type === 'katakana');
     renderKanaGridPicker();
-    const first = KANA_ALL_DATA.find(x => x.cat === (currentKanaCategory === 'all' ? 'seion' : currentKanaCategory)) || KANA_ALL_DATA[0];
+    const first = getFirstKanaForCurrentCategory();
     const char = (type === 'hiragana') ? first.h : first.k;
-    // タイプ切り替え時も自動再生しない
-    selectKanaForTrace(char, first.r, false);
+    selectKanaForTrace(char, first.r, kanaAutoAudioEnabled);
     if (typeof KanaWritingQuiz !== 'undefined' && currentKanaSubMode === 'quiz') {
       KanaWritingQuiz.setType(type);
     }
@@ -14311,7 +14384,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     const escapedChar = displayChar.replace(/'/g, "\\'");
     const escapedRomaji = item.r.replace(/'/g, "\\'");
     return `
-      <div onclick="selectKanaForTrace('${escapedChar}', '${escapedRomaji}', true)" style="background:${isSelected ? '#EEF2F8' : '#FFFFFF'}; border:${isSelected ? '2px solid #283655' : '1px solid #D9DFEA'}; border-radius:10px; padding:7px 2px; text-align:center; cursor:pointer; transition:background 0.15s, border-color 0.15s;" title="${item.r}">
+      <div onclick="selectKanaForTrace('${escapedChar}', '${escapedRomaji}')" style="background:${isSelected ? '#EEF2F8' : '#FFFFFF'}; border:${isSelected ? '2px solid #283655' : '1px solid #D9DFEA'}; border-radius:10px; padding:7px 2px; text-align:center; cursor:pointer; transition:background 0.15s, border-color 0.15s;" title="${item.r}">
         <div style="font-size:${displayChar.length > 1 ? '1.1rem' : '1.4rem'}; font-weight:400; font-family:'Klee One', cursive, sans-serif; color:${isSelected ? '#283655' : '#1E1F26'}; line-height:1.2;">${displayChar}</div>
         <div style="font-size:0.68rem; color:#64748B; margin-top:2px; font-weight:600;">${item.r}</div>
       </div>
@@ -14492,10 +14565,11 @@ Advice: Explanation in ${targetLangName} why it is corrected.
         stage2.style.height = '162px';
       }
       if (multiSelector) {
+        const isEnUi = (typeof window.dpGetLang === 'function' ? window.dpGetLang() === 'en' : true);
         multiSelector.style.display = 'flex';
         multiSelector.innerHTML = chars.map((sub, idx) => `
           <button class="quiz-level-pill ${idx === 0 ? 'active' : ''}" onclick="selectKanaSubChar('${sub}', this)" style="padding:4px 10px; font-size:0.78rem;">
-            ${idx + 1}文字目: ${sub}
+            ${isEnUi ? `Char ${idx + 1}: ${sub}` : `${idx + 1}文字目: ${sub}`}
           </button>
         `).join('');
       }
@@ -14531,22 +14605,61 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     }
   }
 
+  function enterKanaTracePractice(expectedSeq, expectedChar) {
+    if (expectedSeq !== kanaStrokeAnimSeq) return;
+    if (!currentSelectedKana || currentSelectedKana.char !== expectedChar) return;
+    if (currentWritingView !== 'kana' || currentKanaSubMode !== 'trace') return;
+    const modal = document.getElementById('modal-writing');
+    if (modal && !modal.classList.contains('open')) return;
+    if (typeof KanjiEngine === 'undefined') return;
+
+    const chars = [...expectedChar];
+    const stage1 = document.getElementById('kana-trace-stage');
+    const stage2 = document.getElementById('kana-trace-stage-2');
+    if (stage1 && !stage1.classList.contains('tracing-on')) {
+      KanjiEngine.toggleTrace(chars[0], 'kana-trace-stage', 'btn-kana-toggle-trace');
+    }
+    if (chars.length > 1 && stage2 && !stage2.classList.contains('tracing-on')) {
+      KanjiEngine.toggleTrace(chars[1], 'kana-trace-stage-2', 'btn-kana-toggle-trace');
+    }
+  }
+
+  function scheduleKanaAutoTrace(mySeq, expectedChar) {
+    if (mySeq !== kanaStrokeAnimSeq) return;
+    if (kanaAutoTraceTimer) clearTimeout(kanaAutoTraceTimer);
+    kanaAutoTraceTimer = setTimeout(() => {
+      kanaAutoTraceTimer = null;
+      enterKanaTracePractice(mySeq, expectedChar);
+    }, 450);
+  }
+
   async function loadAndDisplayKanaStrokes(fullChar, stepChar) {
     const strokeBadge = document.getElementById('kana-current-strokes-badge');
     if (typeof KanjiEngine === 'undefined') return;
+
+    cancelKanaAutoTrace();
+    const mySeq = kanaStrokeAnimSeq;
 
     const chars = [...fullChar];
     if (chars.length > 1) {
       const data1 = await KanjiEngine.fetchStrokes(chars[0]);
       const data2 = await KanjiEngine.fetchStrokes(chars[1]);
+      if (mySeq !== kanaStrokeAnimSeq) return;
       const totalStrokes = ((data1 && data1.strokesCount) || 1) + ((data2 && data2.strokesCount) || 1);
       if (strokeBadge) strokeBadge.textContent = `${totalStrokes} strokes`;
 
+      let remaining = (data1 ? 1 : 0) + (data2 ? 1 : 0);
+      const onOneDone = () => {
+        if (mySeq !== kanaStrokeAnimSeq) return;
+        remaining--;
+        if (remaining <= 0) scheduleKanaAutoTrace(mySeq, fullChar);
+      };
+
       if (data1) {
-        KanjiEngine.renderStage(data1, 'kana-trace-stage', 'kana-slow-toggle', 'kana-numbers-toggle');
+        KanjiEngine.renderStage(data1, 'kana-trace-stage', 'kana-slow-toggle', 'kana-numbers-toggle', onOneDone);
       }
       if (data2) {
-        KanjiEngine.renderStage(data2, 'kana-trace-stage-2', 'kana-slow-toggle', 'kana-numbers-toggle');
+        KanjiEngine.renderStage(data2, 'kana-trace-stage-2', 'kana-slow-toggle', 'kana-numbers-toggle', onOneDone);
       }
       const activeData = (stepChar === chars[1]) ? data2 : data1;
       if (activeData) {
@@ -14556,6 +14669,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     }
 
     const data = await KanjiEngine.fetchStrokes(fullChar);
+    if (mySeq !== kanaStrokeAnimSeq) return;
     if (!data) {
       const stage = document.getElementById('kana-trace-stage');
       if (stage) {
@@ -14566,17 +14680,20 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     }
 
     if (strokeBadge) strokeBadge.textContent = `${data.strokesCount} ${data.strokesCount === 1 ? 'stroke' : 'strokes'}`;
-    KanjiEngine.renderStage(data, 'kana-trace-stage', 'kana-slow-toggle', 'kana-numbers-toggle');
+    KanjiEngine.renderStage(data, 'kana-trace-stage', 'kana-slow-toggle', 'kana-numbers-toggle', () => {
+      scheduleKanaAutoTrace(mySeq, fullChar);
+    });
     KanjiEngine.renderStepGrid(data, 'kana-step-grid');
   }
 
   function replayKanaAnimation() {
     if (!currentSelectedKana || !currentSelectedKana.char || typeof KanjiEngine === 'undefined') return;
-    const chars = [...currentSelectedKana.char];
-    KanjiEngine.replayAnimation(chars[0], 'kana-trace-stage', 'kana-slow-toggle', 'kana-numbers-toggle');
-    if (chars.length > 1) {
-      KanjiEngine.replayAnimation(chars[1], 'kana-trace-stage-2', 'kana-slow-toggle', 'kana-numbers-toggle');
-    }
+    const fullChar = currentSelectedKana.char;
+    const drawTools = document.getElementById('kana-trace-draw-tools');
+    const btnTrace = document.getElementById('btn-kana-toggle-trace');
+    if (drawTools) drawTools.style.display = 'none';
+    if (btnTrace) btnTrace.textContent = 'Trace Practice';
+    loadAndDisplayKanaStrokes(fullChar, currentActiveKanaSubChar);
   }
 
   function toggleKanaNumbers() {
@@ -14588,6 +14705,13 @@ Advice: Explanation in ${targetLangName} why it is corrected.
 
   function toggleKanaTraceMode() {
     if (!currentSelectedKana || !currentSelectedKana.char || typeof KanjiEngine === 'undefined') return;
+    const stage1 = document.getElementById('kana-trace-stage');
+    if (stage1 && stage1.classList.contains('tracing-on')) {
+      // Back to Model: replay stroke animation, then auto-return to Trace Practice
+      replayKanaAnimation();
+      return;
+    }
+    cancelKanaAutoTrace();
     const chars = [...currentSelectedKana.char];
     KanjiEngine.toggleTrace(chars[0], 'kana-trace-stage', 'btn-kana-toggle-trace');
     if (chars.length > 1) {
@@ -14623,10 +14747,13 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     }
   }
 
-  function selectKanaForTrace(char, romaji, shouldPlayAudio = false) {
+  function selectKanaForTrace(char, romaji, shouldPlayAudio = null) {
+    const playAudio = (shouldPlayAudio === null || typeof shouldPlayAudio === 'undefined')
+      ? kanaAutoAudioEnabled
+      : !!shouldPlayAudio;
     updateKanaStrokeView(char, romaji);
     renderKanaGridPicker();
-    if (shouldPlayAudio) {
+    if (playAudio) {
       playCurrentKanaAudio();
     }
   }

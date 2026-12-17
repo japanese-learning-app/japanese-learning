@@ -1,7 +1,7 @@
 {
   "version": "2026-12-17",
-  "min_protected_fixes": 148,
-  "min_regression_checks": 161,
+  "min_protected_fixes": 149,
+  "min_regression_checks": 162,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -892,6 +892,12 @@
       "category": "今生徒から見える全画面のデフォルト英語化（共通UI言語エンジン・ポータル/モーダル・マイページ・辞書・敬語・JLPT全35教材＆読解聴解英語解説デフォルト・先生画面日本語維持）",
       "requirement": "①auth.js(+public/)に全画面共通UI言語API(getUiLang/isEnglishUi/setUiLang, STORAGE_KEY_UI_LANG='haku_ui_lang', STORAGE_KEY_TEACHER_UI_LANG='haku_teacher_ui_lang')を実装し、生徒・未ログイン・先生の生徒プレビュー(general/student_after/student_before)はデフォルト英語('en')、先生画面(teacher)はデフォルト日本語('ja')、手動切替時は永続＆全ページ同期すること。ログインモーダル・ヘッダーボタンも英語/日本語連動すること。②app.html(+public/+📱_日本語学習アプリ.html)のdpLangをAppAuth.getUiLang()連動で生徒デフォルト英語とし、ヘッダー/ログインボタン/ホーム準備中ピル(Soon)/ドロワー/JLPTカウントダウン日付/進捗/統合マイリストモーダル(um2)/苦手克服モーダル/FAQ/お知らせ/テキストビューア(jp_textbook_langデフォルト'ko'→'en'修正)/フッターを完全英語対応＆プレビュー切替自動連動すること。③mypage.html(+public/)のUI全体および設定モーダルをデフォルト英語＆日本語切替即時反映へ対応し、360pxスマホでもはみ出し0pxを維持すること。④js/app.js(+public/)・textbooks.html(+public/)・database/jlpt_explanation_translator.js(+public/)・jlpt_n1〜n5_reading/listening(+public/)のデフォルトを英語へ統一し、共通安全ローカライザjs/student_ui_i18n.js(+public/)をdictionary/business_keigo/jlpt_practice/jlpt_vocab/JLPT N1〜N5全35教材(計39ページ)へ導入してUIクロームのみを生徒デフォルト英語化すること",
       "automated_check": "verify_all_regressions.py:G132"
+    },
+    {
+      "id": "FIX-149",
+      "category": "かな書き順スタジオ UX大幅改善＆バグ修正（デフォルト自動音声ON＋Auto:ON/OFFトグル・ストローク再生完了後の自動Trace Practice切替・濁音/拗音/外来語カテゴリ切替時の「あ」残留バグ根治）",
+      "requirement": "①js/kanji_engine.js(+public/)のanimatePaths/renderStage/replayAnimation/toggleTraceに完了コールバック(onComplete)および安全なアニメーション中断(cancelStageAnimation/currentAnimTokens)を実装すること。②app.html(+public/+📱_日本語学習アプリ.html)のかな練習画面(#writing-tab-kana)にデフォルトONの自動音声(kana_auto_audio)とAuto:ON/OFFトグルボタン(#btn-kana-auto-audio)を実装し、画面を開いた時・文字/カテゴリ/スクリプト切替時に自動再生し、OFF時は自動再生を完全停止(手動Listenは常に有効)すること。③ストロークアニメーション再生完了後(450ms)に1文字・2文字拗音ともに自動的にTrace Practiceモードへ切り替わり(Clear/Undo表示・Replay後も自動再移行・画面終了/文字切替時は競合キャンセル)、④setKanaCategoryおよびinitKanaTabでgetFirstKanaForCurrentCategory()によりDakuon(が/ガ)・Combos(きゃ/キャ)・Foreign(シェ)・Basic(あ/ア)の先頭文字へ即座にステージ表示を切り替えること",
+      "automated_check": "verify_all_regressions.py:G133"
     }
   ]
 }

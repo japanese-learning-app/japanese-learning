@@ -6645,6 +6645,153 @@ window.addEventListener('load', () => {
         ok("G132: 今生徒から見える全画面デフォルト英語化(auth.js共通UI言語・app.htmlポータル/全モーダル・mypage.html 360px無はみ出し・敬語・辞書・JLPT35教材＆読解/聴解英語解説デフォルト・日本語切替永続・先生画面日本語維持・public完全同期) OK (FIX-148)")
 
     # -----------------------------------------------------------------
+    # [G133] かな書き順スタジオ：デフォルト自動音声ON＋OFFトグル・ストローク再生後自動Trace Practice切替・濁音/拗音/外来語カテゴリ切替バグ根治＋実Chrome E2E (FIX-149)
+    # -----------------------------------------------------------------
+    g133_issues = []
+    _ke133 = read_text('js/kanji_engine.js')
+    if _ke133 != read_text('public/js/kanji_engine.js'):
+        g133_issues.append("js/kanji_engine.js と public/js/kanji_engine.js が不一致")
+    for _tok in ('cancelStageAnimation(', 'onComplete = null', 'currentAnimTokens'):
+        if _tok not in _ke133:
+            g133_issues.append(f"js/kanji_engine.js に完了コールバック/キャンセル機構 '{_tok}' が欠落")
+
+    _ap133 = read_text('app.html')
+    if _ap133 != read_text('public/app.html') or _ap133 != read_text('📱_日本語学習アプリ.html'):
+        g133_issues.append("app.html / public/app.html / 📱_日本語学習アプリ.html が不一致")
+    for _tok in (
+        'id="btn-kana-auto-audio"', 'function toggleKanaAutoAudio()', 'function getFirstKanaForCurrentCategory()',
+        'function enterKanaTracePractice(', 'function scheduleKanaAutoTrace(', 'function cancelKanaAutoTrace()'
+    ):
+        if _tok not in _ap133:
+            g133_issues.append(f"app.html にかなスタジオ改修 '{_tok}' が欠落")
+
+    if not g133_issues and CHROME_BIN:
+        import html as _html133
+        _g133_inject = """<script>
+window.__g133_err = [];
+window.addEventListener('error', e => window.__g133_err.push(String(e.message || e)));
+window.addEventListener('load', () => {
+  setTimeout(async () => {
+    const out = { errs: window.__g133_err, played: [] };
+    try {
+      // Intercept audio playback so headless Chrome logs exact spoken text without network dependency
+      window.playGoogleTTS = (txt) => { out.played.push(String(txt || '')); };
+      // Deterministic mock strokes (uses real KanjiEngine.renderStage / animatePaths / toggleTrace!)
+      if (window.KanjiEngine) {
+        window.KanjiEngine.fetchStrokes = async (ch) => ({ char: ch, size: 109, strokesCount: 1, paths: ['M 20 50 L 90 50'], nums: [[20, 45]] });
+        const origAnimatePaths = window.KanjiEngine.animatePaths.bind(window.KanjiEngine);
+        window.KanjiEngine.animatePaths = function(paths, dur, stageId, onComplete) {
+          return origAnimatePaths(paths, 25, stageId, onComplete);
+        };
+      }
+
+      // 1. Open Writing -> Chart & Stroke Order (default Auto Sound ON)
+      openModal('writing');
+      switchWritingTab('kana');
+      await new Promise(r => setTimeout(r, 950));
+      out.openChar = (document.getElementById('kana-selected-char-badge') || {}).textContent || '';
+      out.openRomaji = (document.getElementById('kana-current-romaji') || {}).textContent || '';
+      out.autoAudioInitLbl = (document.getElementById('kana-auto-audio-lbl') || {}).textContent || '';
+      out.playedOnOpen = [...out.played];
+      const st1 = document.getElementById('kana-trace-stage');
+      out.autoTraceStage1On = !!(st1 && st1.classList.contains('tracing-on') && st1.querySelector('canvas'));
+      out.autoTraceBtnText = (document.getElementById('btn-kana-toggle-trace') || {}).textContent || '';
+      out.autoTraceToolsFlex = (document.getElementById('kana-trace-draw-tools') || {}).style.display === 'flex';
+      out.overflowPx = document.documentElement.scrollWidth - window.innerWidth;
+
+      // 2. Switch to Dakuon -> must switch from あ to が AND auto-play audio
+      out.played.length = 0;
+      setKanaCategory('dakuon', document.getElementById('pill-kana-dakuon'));
+      await new Promise(r => setTimeout(r, 950));
+      out.dakuonChar = (document.getElementById('kana-selected-char-badge') || {}).textContent || '';
+      out.dakuonRomaji = (document.getElementById('kana-current-romaji') || {}).textContent || '';
+      out.dakuonPlayed = [...out.played];
+      out.dakuonAutoTrace = !!(st1 && st1.classList.contains('tracing-on'));
+
+      // 3. Switch to Combos (youon) -> きゃ (2 chars) & auto-trace on both stages
+      out.played.length = 0;
+      setKanaCategory('youon', document.getElementById('pill-kana-youon'));
+      await new Promise(r => setTimeout(r, 950));
+      out.youonChar = (document.getElementById('kana-selected-char-badge') || {}).textContent || '';
+      out.youonPlayed = [...out.played];
+      const st2 = document.getElementById('kana-trace-stage-2');
+      out.youonBothTrace = !!(st1 && st1.classList.contains('tracing-on') && st2 && st2.classList.contains('tracing-on'));
+
+      // 4. Switch to Katakana -> Foreign (tokushu) -> シェ
+      selectKanaMode('katakana', 'trace');
+      out.kataYouonChar = (document.getElementById('kana-selected-char-badge') || {}).textContent || '';
+      setKanaCategory('tokushu', document.getElementById('pill-kana-tokushu'));
+      out.tokushuChar = (document.getElementById('kana-selected-char-badge') || {}).textContent || '';
+
+      // 5. Toggle Auto Sound OFF -> switching/stepping must NOT play audio, manual Listen still plays
+      toggleKanaAutoAudio();
+      out.autoAudioOffLbl = (document.getElementById('kana-auto-audio-lbl') || {}).textContent || '';
+      out.autoAudioOffStorage = localStorage.getItem('kana_auto_audio');
+      out.played.length = 0;
+      stepKanaSelection(1);
+      setKanaCategory('seion', document.getElementById('pill-kana-seion'));
+      out.playedWhenOff = [...out.played];
+      playCurrentKanaAudio();
+      out.playedManualWhenOff = [...out.played];
+      out.ok = true;
+    } catch (e) {
+      out.errs.push(String(e));
+    }
+    const d = document.createElement('div'); d.id = '__g133_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+  }, 300);
+});
+</script></body>"""
+        class _G133Handler(http.server.SimpleHTTPRequestHandler):
+            def __init__(self, *a, **kw): super().__init__(*a, directory=REPO_ROOT, **kw)
+            def log_message(self, *a): pass
+            def do_GET(self):
+                if self.path.split('?')[0] == '/app.html':
+                    _raw = read_text('app.html').replace('</body>', _g133_inject, 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_raw))); self.end_headers(); self.wfile.write(_raw); return
+                super().do_GET()
+        _srv133 = socketserver.TCPServer(('127.0.0.1', 0), _G133Handler)
+        _port133 = _srv133.server_address[1]
+        threading.Thread(target=_srv133.serve_forever, daemon=True).start()
+        try:
+            with tempfile.TemporaryDirectory(prefix='chrome_g133_') as _pd133:
+                _res133 = subprocess.run(
+                    [CHROME_BIN, '--headless=new', '--window-size=360,780', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                     f'--user-data-dir={_pd133}',
+                     '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
+                     '--virtual-time-budget=6000', '--dump-dom', f'http://127.0.0.1:{_port133}/app.html?__e2e_test=1'],
+                    capture_output=True, text=True, timeout=30
+                )
+            _m133 = re.search(r'<div id="__g133_res__">([\s\S]*?)</div>', _res133.stdout)
+            if not _m133:
+                g133_issues.append("実Chrome E2E(G133): テスト結果マーカーが取得できませんでした")
+            else:
+                _r133 = json.loads(_html133.unescape(_m133.group(1)))
+                if not _r133.get('ok') or _r133.get('errs'):
+                    g133_issues.append(f"実Chrome E2E(G133) JSエラー: {_r133.get('errs')}")
+                if not (
+                    _r133.get('openChar') == 'あ' and _r133.get('autoAudioInitLbl') == 'Auto: ON'
+                    and 'あ' in (_r133.get('playedOnOpen') or [])
+                    and _r133.get('autoTraceStage1On') and _r133.get('autoTraceBtnText') == '▶ Back to Model'
+                    and _r133.get('autoTraceToolsFlex') and _r133.get('overflowPx', 999) <= 2
+                    and _r133.get('dakuonChar') == 'が' and _r133.get('dakuonRomaji') == '[ ga ]'
+                    and 'が' in (_r133.get('dakuonPlayed') or []) and _r133.get('dakuonAutoTrace')
+                    and _r133.get('youonChar') == 'きゃ' and 'きゃ' in (_r133.get('youonPlayed') or [])
+                    and _r133.get('youonBothTrace')
+                    and _r133.get('kataYouonChar') == 'キャ' and _r133.get('tokushuChar') == 'シェ'
+                    and _r133.get('autoAudioOffLbl') == 'Auto: OFF' and _r133.get('autoAudioOffStorage') == 'false'
+                    and len(_r133.get('playedWhenOff') or []) == 0
+                    and len(_r133.get('playedManualWhenOff') or []) == 1
+                ):
+                    g133_issues.append(f"実Chrome E2E(G133) 検証異常: {_r133}")
+        finally:
+            _srv133.shutdown()
+
+    if g133_issues:
+        fail("G133: かな書き順スタジオ（自動音声ON/OFF・アニメ後自動Trace Practice・濁音/拗音/外来語切替修正＆実Chrome E2E） (FIX-149)", "; ".join(g133_issues[:5]))
+    else:
+        ok("G133: かな書き順スタジオ(開いたら自動発音ON＋Auto:ON/OFFトグル永続・ストローク再生後450msで自動Trace Practice切替[1文字/2文字拗音とも]・濁音[が]/拗音[きゃ]/カタカナ[キャ]/外来語[シェ]切替バグ根治・360px無はみ出し・public同期) OK (FIX-149)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

@@ -828,9 +828,22 @@
       if (this.currentAnimTimer) cancelAnimationFrame(this.currentAnimTimer);
     },
 
-    replayAnimation(char, stageId = 'kanji-modal-stage', slowToggleId = 'kanji-slow-toggle', numToggleId = 'kanji-numbers-toggle') {
+    cancelStageAnimation(stageId = 'kanji-modal-stage') {
+      if (this.currentAnimTimers && this.currentAnimTimers[stageId]) {
+        cancelAnimationFrame(this.currentAnimTimers[stageId]);
+        delete this.currentAnimTimers[stageId];
+      }
+      if (this.currentAnimFallbackTimers && this.currentAnimFallbackTimers[stageId]) {
+        clearTimeout(this.currentAnimFallbackTimers[stageId]);
+        delete this.currentAnimFallbackTimers[stageId];
+      }
+      if (!this.currentAnimTokens) this.currentAnimTokens = {};
+      this.currentAnimTokens[stageId] = (this.currentAnimTokens[stageId] || 0) + 1;
+    },
+
+    replayAnimation(char, stageId = 'kanji-modal-stage', slowToggleId = 'kanji-slow-toggle', numToggleId = 'kanji-numbers-toggle', onComplete = null) {
       const data = KANJI_CACHE[char];
-      if (data) this.renderStage(data, stageId, slowToggleId, numToggleId);
+      if (data) this.renderStage(data, stageId, slowToggleId, numToggleId, onComplete);
     },
 
     toggleNumbers(stageId = 'kanji-modal-stage', numToggleId = 'kanji-numbers-toggle') {
@@ -839,7 +852,7 @@
       if (g) g.style.display = checked ? 'block' : 'none';
     },
 
-    toggleTrace(char, stageId = 'kanji-modal-stage', btnId = 'btn-toggle-trace') {
+    toggleTrace(char, stageId = 'kanji-modal-stage', btnId = 'btn-toggle-trace', onComplete = null) {
       const stage = document.getElementById(stageId);
       const data = KANJI_CACHE[char];
       const btn = document.getElementById(btnId);
@@ -853,8 +866,9 @@
         stage.classList.remove('tracing-on');
         if (btn && stageId !== 'kana-trace-stage-2') btn.textContent = isKanaStudio ? "Trace Practice" : "なぞり練習";
         if (tools && stageId !== 'kana-trace-stage-2') tools.style.display = 'none';
-        this.renderStage(data, stageId, isKanaStudio ? 'kana-slow-toggle' : 'kanji-slow-toggle', isKanaStudio ? 'kana-numbers-toggle' : 'kanji-numbers-toggle');
+        this.renderStage(data, stageId, isKanaStudio ? 'kana-slow-toggle' : 'kanji-slow-toggle', isKanaStudio ? 'kana-numbers-toggle' : 'kanji-numbers-toggle', onComplete);
       } else {
+        this.cancelStageAnimation(stageId);
         stage.classList.add('tracing-on');
         if (btn && stageId !== 'kana-trace-stage-2') btn.textContent = isKanaStudio ? "▶ Back to Model" : "▶ お手本に戻る";
         if (tools && stageId !== 'kana-trace-stage-2') tools.style.display = 'flex';
@@ -915,9 +929,11 @@
       };
     },
 
-    renderStage(data, stageId = 'kanji-modal-stage', slowToggleId = 'kanji-slow-toggle', numToggleId = 'kanji-numbers-toggle') {
+    renderStage(data, stageId = 'kanji-modal-stage', slowToggleId = 'kanji-slow-toggle', numToggleId = 'kanji-numbers-toggle', onComplete = null) {
       const stage = document.getElementById(stageId);
       if (!stage) return;
+      if (data && data.char) KANJI_CACHE[data.char] = data;
+      this.cancelStageAnimation(stageId);
       stage.innerHTML = '';
       stage.classList.remove('tracing-on');
 
@@ -975,13 +991,19 @@
       svg.appendChild(numG);
       stage.appendChild(svg);
 
-      this.animatePaths(pathNodes, isSlow ? 750 : 380, stageId);
+      this.animatePaths(pathNodes, isSlow ? 750 : 380, stageId, onComplete);
     },
 
-    animatePaths(paths, durationPerStroke, stageId = 'kanji-modal-stage') {
+    animatePaths(paths, durationPerStroke, stageId = 'kanji-modal-stage', onComplete = null) {
       if (!this.currentAnimTimers) this.currentAnimTimers = {};
-      if (this.currentAnimTimers[stageId]) {
-        cancelAnimationFrame(this.currentAnimTimers[stageId]);
+      if (!this.currentAnimFallbackTimers) this.currentAnimFallbackTimers = {};
+      if (!this.currentAnimTokens) this.currentAnimTokens = {};
+      this.cancelStageAnimation(stageId);
+      const myToken = this.currentAnimTokens[stageId];
+
+      if (!paths || paths.length === 0) {
+        if (typeof onComplete === 'function') onComplete();
+        return;
       }
 
       const lengths = paths.map(p => {
@@ -994,10 +1016,26 @@
 
       let currentIdx = 0;
       let startTime = null;
+      let finished = false;
+
+      const finishAll = () => {
+        if (finished || this.currentAnimTokens[stageId] !== myToken) return;
+        finished = true;
+        if (this.currentAnimTimers[stageId]) {
+          cancelAnimationFrame(this.currentAnimTimers[stageId]);
+          delete this.currentAnimTimers[stageId];
+        }
+        if (this.currentAnimFallbackTimers[stageId]) {
+          clearTimeout(this.currentAnimFallbackTimers[stageId]);
+          delete this.currentAnimFallbackTimers[stageId];
+        }
+        if (typeof onComplete === 'function') onComplete();
+      };
 
       const step = (timestamp) => {
-        if (!startTime) startTime = timestamp;
-        const elapsed = timestamp - startTime;
+        if (finished || this.currentAnimTokens[stageId] !== myToken) return;
+        if (startTime === null) startTime = timestamp;
+        const elapsed = Math.max(0, timestamp - startTime);
         const progress = Math.min(1, elapsed / durationPerStroke);
 
         const curPath = paths[currentIdx];
@@ -1014,9 +1052,22 @@
           if (currentIdx < paths.length) {
             startTime = null;
             this.currentAnimTimers[stageId] = requestAnimationFrame(step);
+          } else {
+            finishAll();
           }
         }
       };
+
+      // Safety fallback in case requestAnimationFrame is throttled (e.g. background tab / power saving)
+      const fallbackMs = Math.max(120, paths.length * durationPerStroke + 260);
+      this.currentAnimFallbackTimers[stageId] = setTimeout(() => {
+        if (finished || this.currentAnimTokens[stageId] !== myToken) return;
+        paths.forEach(p => {
+          p.style.strokeDashoffset = 0;
+          p.setAttribute("stroke", "#283655");
+        });
+        finishAll();
+      }, fallbackMs);
 
       this.currentAnimTimers[stageId] = requestAnimationFrame(step);
     },
