@@ -6999,6 +6999,152 @@ setInterval(() => {
         ok("G134: かなスタジオ(Slowボタン撤去＆デフォルトSlow速度750ms統一・PC1280px＆360pxスマホ両方でヘッダー/拗音はみ出し0px・Zoomモーダル英語UI完全対応[例文維持/Clear・Undo追加]・Replay下のBack to Model/Clear・Undo左右に大型矢印のみ前後ナビ配置・public同期) OK (FIX-150)")
 
     # -----------------------------------------------------------------
+    # [G135] かな書き順スタジオ：短くシンプルな英語案内＆クイズ遷移ボタン（PC=ツールバー中央／スマホ=Writing Tips Read Guide直下・実Chrome E2E）(FIX-151)
+    # -----------------------------------------------------------------
+    g135_issues = []
+    _ap135 = read_text('app.html')
+    if _ap135 != read_text('public/app.html') or _ap135 != read_text('📱_日本語学習アプリ.html'):
+        g135_issues.append("app.html / public/app.html / 📱_日本語学習アプリ.html が不一致")
+    for _tok in (
+        'id="kana-quiz-cta-mobile"', 'id="btn-kana-goto-quiz-mobile"',
+        'id="kana-quiz-cta-pc"', 'id="btn-kana-goto-quiz-pc"',
+        'function openKanaQuizFromPractice()', 'Trace to practice! Ready?', 'Try Quiz →'
+    ):
+        if _tok not in _ap135:
+            g135_issues.append(f"app.html にかな練習→クイズ導線要素 '{_tok}' が欠落しています")
+
+    if not g135_issues and CHROME_BIN:
+        import html as _html135
+        _g135_inject = """<script>
+window.__g135_err = [];
+window.addEventListener('error', e => window.__g135_err.push(String(e.message || e)));
+window.addEventListener('load', () => {
+  setTimeout(async () => {
+    const out = { errs: window.__g135_err };
+    try {
+      window.playGoogleTTS = () => {};
+      if (window.KanjiEngine) {
+        window.KanjiEngine.fetchStrokes = async (ch) => ({ char: ch, size: 109, strokesCount: 1, paths: ['M 20 50 L 90 50'], nums: [[20, 45]] });
+        const origAnim = window.KanjiEngine.animatePaths.bind(window.KanjiEngine);
+        window.KanjiEngine.animatePaths = function(paths, dur, stageId, onComplete) { return origAnim(paths, 15, stageId, onComplete); };
+      }
+      openModal('writing');
+      switchWritingTab('kana');
+      selectKanaMode('katakana', 'trace');
+      await new Promise(r => setTimeout(r, 200));
+
+      const pcCta = document.getElementById('kana-quiz-cta-pc');
+      const mobCta = document.getElementById('kana-quiz-cta-mobile');
+      const tipsBtn = document.getElementById('writing-home-btn-tips');
+      const studioCard = document.querySelector('#writing-tab-kana .kana-studio-card');
+      const scriptGroup = document.querySelector('#writing-tab-kana .kana-toolbar-group');
+      const catPills = document.getElementById('kana-category-pills');
+
+      const pcDisp = getComputedStyle(pcCta).display;
+      const mobDisp = getComputedStyle(mobCta).display;
+      out.pcVisible = pcDisp !== 'none';
+      out.mobVisible = mobDisp !== 'none';
+      out.overflowPx = document.documentElement.scrollWidth - window.innerWidth;
+
+      if (out.pcVisible) {
+        const pcR = pcCta.getBoundingClientRect();
+        const sgR = scriptGroup.getBoundingClientRect();
+        const cpR = catPills.getBoundingClientRect();
+        out.pcBetween = (pcR.left >= sgR.right - 2) && (pcR.right <= cpR.left + 2);
+        out.pcSameRow = Math.abs(pcR.top - sgR.top) < 16 && Math.abs(pcR.top - cpR.top) < 16;
+        document.getElementById('btn-kana-goto-quiz-pc').click();
+      } else if (out.mobVisible) {
+        const mobR = mobCta.getBoundingClientRect();
+        const tipsR = tipsBtn.getBoundingClientRect();
+        const cardR = studioCard.getBoundingClientRect();
+        out.mobUnderTips = (mobR.top >= tipsR.bottom - 2) && (mobR.bottom <= cardR.top + 2);
+        out.mobInsideW = mobR.right <= window.innerWidth + 1;
+        document.getElementById('btn-kana-goto-quiz-mobile').click();
+      }
+      await new Promise(r => setTimeout(r, 150));
+      const quizPanel = document.getElementById('writing-tab-kana_quiz');
+      out.quizOpened = !!(quizPanel && quizPanel.style.display === 'block');
+      out.quizType = (window.KanaWritingQuiz && window.KanaWritingQuiz.currentType) || '';
+      out.ok = true;
+    } catch (e) {
+      out.errs.push(String(e));
+    }
+    const d = document.createElement('div'); d.id = '__g135_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+  }, 200);
+});
+</script></body>"""
+        _g135_mob_wrap = """<!doctype html><html><body style="margin:0;"><iframe id="mobf" src="/app.html?__e2e_test=1" style="width:360px;height:780px;border:0;display:block;"></iframe>
+<script>
+setInterval(() => {
+  try {
+    const f = document.getElementById('mobf');
+    const el = f && f.contentDocument && f.contentDocument.getElementById('__g135_res__');
+    if (el && !document.getElementById('__g135_mob_done__')) {
+      const d = document.createElement('div'); d.id = '__g135_mob_done__'; d.textContent = el.textContent; document.body.appendChild(d);
+    }
+  } catch (e) {}
+}, 100);
+</script></body></html>"""
+        class _G135Handler(http.server.SimpleHTTPRequestHandler):
+            def __init__(self, *a, **kw): super().__init__(*a, directory=REPO_ROOT, **kw)
+            def log_message(self, *a): pass
+            def do_GET(self):
+                _p = self.path.split('?')[0]
+                if _p == '/__g135_mob360__.html':
+                    _raw = _g135_mob_wrap.encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_raw))); self.end_headers(); self.wfile.write(_raw); return
+                if _p == '/app.html':
+                    _raw = read_text('app.html').replace('</body>', _g135_inject, 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_raw))); self.end_headers(); self.wfile.write(_raw); return
+                super().do_GET()
+        _srv135 = socketserver.TCPServer(('127.0.0.1', 0), _G135Handler)
+        _port135 = _srv135.server_address[1]
+        threading.Thread(target=_srv135.serve_forever, daemon=True).start()
+        try:
+            for _label135, _win135, _url135, _marker135 in (
+                ('PC-1280', '1280,900', f'http://127.0.0.1:{_port135}/app.html?__e2e_test=1', '__g135_res__'),
+                ('Mobile-360', '500,820', f'http://127.0.0.1:{_port135}/__g135_mob360__.html', '__g135_mob_done__'),
+            ):
+                with tempfile.TemporaryDirectory(prefix='chrome_g135_') as _pd135:
+                    _res135 = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_win135}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd135}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
+                         '--virtual-time-budget=5000', '--dump-dom', _url135],
+                        capture_output=True, text=True, timeout=30
+                    )
+                _m135 = re.search(rf'<div id="{_marker135}">([\s\S]*?)</div>', _res135.stdout)
+                if not _m135:
+                    g135_issues.append(f"実Chrome E2E(G135/{_label135}): 結果マーカー取得失敗")
+                    continue
+                _r135 = json.loads(_html135.unescape(_m135.group(1)))
+                if not _r135.get('ok') or _r135.get('errs'):
+                    g135_issues.append(f"実Chrome E2E(G135/{_label135}) JSエラー: {_r135.get('errs')}")
+                if _label135 == 'PC-1280':
+                    if not (
+                        _r135.get('pcVisible') and not _r135.get('mobVisible')
+                        and _r135.get('pcBetween') and _r135.get('pcSameRow')
+                        and _r135.get('overflowPx', 999) <= 2
+                        and _r135.get('quizOpened') and _r135.get('quizType') == 'katakana'
+                    ):
+                        g135_issues.append(f"実Chrome E2E(G135/PC) 検証異常: {_r135}")
+                else:
+                    if not (
+                        _r135.get('mobVisible') and not _r135.get('pcVisible')
+                        and _r135.get('mobUnderTips') and _r135.get('mobInsideW')
+                        and _r135.get('overflowPx', 999) <= 2
+                        and _r135.get('quizOpened') and _r135.get('quizType') == 'katakana'
+                    ):
+                        g135_issues.append(f"実Chrome E2E(G135/Mobile) 検証異常: {_r135}")
+        finally:
+            _srv135.shutdown()
+
+    if g135_issues:
+        fail("G135: かな書き順スタジオ英語案内＆クイズ遷移ボタン(PC中央/スマホRead Guide直下＆実Chrome E2E) (FIX-151)", "; ".join(g135_issues[:5]))
+    else:
+        ok("G135: かな書き順スタジオ英語案内＆クイズ遷移ボタン(Trace to practice! Ready? + Try Quiz → / PC1280px=ツールバー中央1行収容・360pxスマホ=Writing Tips直下配置・Katakana選択引き継ぎでWriting Quiz遷移・はみ出し0px・public同期) OK (FIX-151)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

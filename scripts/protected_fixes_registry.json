@@ -1,7 +1,7 @@
 {
   "version": "2026-12-17",
-  "min_protected_fixes": 150,
-  "min_regression_checks": 163,
+  "min_protected_fixes": 151,
+  "min_regression_checks": 164,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -904,6 +904,12 @@
       "category": "かなスタジオ＆Zoomモーダル全面ブラッシュアップ（Slow撤去＆デフォルトSlow速度750ms・PC版はみ出し解消・ZoomモーダルPC/スマホ英語UI化[例文維持]・大型矢印のみ前後ナビをReplay下の左右へ再配置）",
       "requirement": "①app.html(+public/+📱_日本語学習アプリ.html)およびjs/kanji_engine.js(+public/)からSlowチェックボックス(#kana-slow-toggle/#kanji-slow-toggle)を撤去し、renderStageのデフォルト筆順アニメーション速度をSlow速度(750ms/画)に統一すること。②.kana-trace-layout右カラム幅拡張(412px)＆.kana-stage-headerのflex-wrap:wrap化＋上部小型‹/›ボタン撤去により、PC版(1280px)・スマホ版(360px)ともに1文字・2文字拗音いずれでもListen/Auto:ON/Zoomボタンのはみ出しを0pxに根治すること。③Zoomモーダル(KanjiEngine.openStrokeModal)の全UI要素（バッジ・My List・Replay・Numbers・Trace Practice/Back to Model・Clear/Undo・Stroke Order・Script/Reading/On'yomi/Kun'yomi/Meaning・Example Words & Sentences見出し・Listenボタン・フッター）をPC/スマホ共通で英語化し、日本語の例文本文は維持すること。④戻る/次へボタン(#btn-kana-prev/#btn-kana-next)を矢印SVGのみの大型ボタン(PC 48px/スマホ 44px)へ刷新し、Replay下のBack to ModelおよびClear/Undoブロック(.kana-action-nav-center)の左右(.kana-action-nav-row)へ配置すること",
       "automated_check": "verify_all_regressions.py:G134"
+    },
+    {
+      "id": "FIX-151",
+      "category": "かな書き順スタジオ：短くシンプルな英語練習案内＆クイズ遷移ボタン追加（スマホ版=Writing Tips Read Guide直下／PC版=ツールバー中央）",
+      "requirement": "app.html(+public/+📱_日本語学習アプリ.html)の#writing-tab-kanaにおいて、短くシンプルな英語案内『Trace to practice! Ready?』とWriting Quiz遷移ボタン『Try Quiz →』(openKanaQuizFromPractice()経由で現在のひらがな/カタカナ選択を引き継いでwriting-tab-kana_quizへ遷移・自動なぞりタイマー安全解除)を、スマホ版(<=860px)はWriting Tips(Read Guide)バナー直下の#kana-quiz-cta-mobileへ、PC版(>860px)はHiragana/KatakanaピルとBasic/Dakuon/Combos/Foreignピルの間(.kana-toolbar-row中央)の#kana-quiz-cta-pcへ排他表示し、PC1280pxおよび360pxスマホ両方で重複なし・はみ出し0pxを維持すること",
+      "automated_check": "verify_all_regressions.py:G135"
     }
   ]
 }

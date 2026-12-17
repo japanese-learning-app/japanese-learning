@@ -328,6 +328,64 @@
   gap: 8px;
   flex-wrap: wrap;
 }
+.kana-quiz-cta-pc {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: #F4F7FB;
+  border: 1px solid #D9DFEA;
+  border-radius: 999px;
+  padding: 4px 5px 4px 13px;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.kana-quiz-cta-pc-text {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #334155;
+  white-space: nowrap;
+}
+.kana-quiz-cta-btn {
+  background: #283655;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.15s ease;
+}
+.kana-quiz-cta-btn:hover {
+  background: #1E293B;
+}
+.kana-quiz-cta-mobile {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: #EEF2F8;
+  border: 1px solid #C5D2E4;
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  box-sizing: border-box;
+  width: 100%;
+}
+.kana-quiz-cta-mobile-text {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #283655;
+  line-height: 1.35;
+}
+.kana-quiz-cta-mobile .kana-quiz-cta-btn {
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 0.76rem;
+}
 .kana-trace-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 412px;
@@ -1442,6 +1500,15 @@
    スマホ版 ＆ タブレット版 完全最適化 (<= 860px / <= 768px)
    ============================================================ */
 @media (max-width: 860px) {
+  .kana-quiz-cta-pc {
+    display: none !important;
+  }
+  .kana-quiz-cta-mobile {
+    display: flex !important;
+  }
+  #writing-tab-kana .writing-tips-home-banner {
+    margin-bottom: 10px !important;
+  }
   .kana-trace-layout {
     grid-template-columns: 1fr !important;
     gap: 14px;
@@ -8189,6 +8256,10 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
             </div>
             <span style="background:#283655; color:#FFFFFF; font-size:0.76rem; font-weight:800; padding:6px 13px; border-radius:8px; white-space:nowrap; flex-shrink:0;">Read Guide →</span>
           </button>
+          <div class="kana-quiz-cta-mobile" id="kana-quiz-cta-mobile">
+            <span class="kana-quiz-cta-mobile-text">Trace to practice! Ready?</span>
+            <button type="button" class="kana-quiz-cta-btn" id="btn-kana-goto-quiz-mobile" onclick="openKanaQuizFromPractice()">Try Quiz →</button>
+          </div>
           <div class="kana-studio-card">
             <div class="kana-toolbar-row">
               <div class="kana-toolbar-group">
@@ -8196,6 +8267,10 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
                   <button class="quiz-level-pill active" id="btn-kana-script-hira" onclick="selectKanaMode('hiragana', 'trace')">Hiragana</button>
                   <button class="quiz-level-pill" id="btn-kana-script-kata" onclick="selectKanaMode('katakana', 'trace')">Katakana</button>
                 </div>
+              </div>
+              <div class="kana-quiz-cta-pc" id="kana-quiz-cta-pc">
+                <span class="kana-quiz-cta-pc-text">Trace to practice! Ready?</span>
+                <button type="button" class="kana-quiz-cta-btn" id="btn-kana-goto-quiz-pc" onclick="openKanaQuizFromPractice()">Try Quiz →</button>
               </div>
               <div class="quiz-level-pills" id="kana-category-pills">
                 <button class="quiz-level-pill active" id="pill-kana-seion" onclick="setKanaCategory('seion', this)">Basic</button>
@@ -9102,23 +9177,23 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
-<script src="database/class_vocab_data.js?v=20261217_1842"></script>
-<script src="database/jlpt_vocab_all.js?v=20261217_1842" async fetchpriority="low"></script>
-<script src="database/modern_slang_data.js?v=20261217_1842"></script>
-<script src="database/dictionary_data.js?v=20261217_1842" async fetchpriority="low"></script>
-<script src="js/smart_dictionary.js?v=20261217_1842"></script>
-<script src="js/data.js?v=20261217_1842"></script>
-<script src="auth.js?v=20261217_1842"></script>
-<script src="user_progress.js?v=20261217_1842"></script>
-<script src="js/lesson_hub.js?v=20261217_1842"></script>
+<script src="database/class_vocab_data.js?v=20261218_0035"></script>
+<script src="database/jlpt_vocab_all.js?v=20261218_0035" async fetchpriority="low"></script>
+<script src="database/modern_slang_data.js?v=20261218_0035"></script>
+<script src="database/dictionary_data.js?v=20261218_0035" async fetchpriority="low"></script>
+<script src="js/smart_dictionary.js?v=20261218_0035"></script>
+<script src="js/data.js?v=20261218_0035"></script>
+<script src="auth.js?v=20261218_0035"></script>
+<script src="user_progress.js?v=20261218_0035"></script>
+<script src="js/lesson_hub.js?v=20261218_0035"></script>
 
-<script src="database/kanji_practice_sheets_data.js?v=20261217_1842"></script>
-<script src="database/kanji_writing_quiz_data.js?v=20261217_1842"></script>
-<script src="database/kanji_daily_quiz_dataset.js?v=20261217_1842" defer onload="if(window._onKanjiDailyDataReady) window._onKanjiDailyDataReady();"></script>
-<script src="database/jlpt_kanji_data.js?v=20261217_1842"></script>
-<script src="js/kanji_engine.js?v=20261217_1842"></script>
+<script src="database/kanji_practice_sheets_data.js?v=20261218_0035"></script>
+<script src="database/kanji_writing_quiz_data.js?v=20261218_0035"></script>
+<script src="database/kanji_daily_quiz_dataset.js?v=20261218_0035" defer onload="if(window._onKanjiDailyDataReady) window._onKanjiDailyDataReady();"></script>
+<script src="database/jlpt_kanji_data.js?v=20261218_0035"></script>
+<script src="js/kanji_engine.js?v=20261218_0035"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" async fetchpriority="low"></script>
-<script src="js/kana_print_sheet_engine.js?v=20261217_1842"></script>
+<script src="js/kana_print_sheet_engine.js?v=20261218_0035"></script>
 
 <script>
 
@@ -14050,7 +14125,13 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     }
   }
 
+  function openKanaQuizFromPractice() {
+    if (typeof cancelKanaAutoTrace === 'function') cancelKanaAutoTrace();
+    switchWritingTab('kana_quiz');
+  }
+
   function switchWritingTab(tabName) {
+    if (tabName !== 'kana' && typeof cancelKanaAutoTrace === 'function') cancelKanaAutoTrace();
     currentWritingView = tabName;
     const homeEl = document.getElementById('writing-home-screen');
     const wsEl = document.getElementById('writing-workspace');
