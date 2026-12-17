@@ -6792,6 +6792,213 @@ window.addEventListener('load', () => {
         ok("G133: かな書き順スタジオ(開いたら自動発音ON＋Auto:ON/OFFトグル永続・ストローク再生後450msで自動Trace Practice切替[1文字/2文字拗音とも]・濁音[が]/拗音[きゃ]/カタカナ[キャ]/外来語[シェ]切替バグ根治・360px無はみ出し・public同期) OK (FIX-149)")
 
     # -----------------------------------------------------------------
+    # [G134] かなスタジオPCはみ出し解消・Slow撤去＆デフォルトSlow速度(750ms)・Zoomモーダル英語化(例文除く)・大型矢印のみ前後ナビ配置(PC+360px実Chrome E2E) (FIX-150)
+    # -----------------------------------------------------------------
+    g134_issues = []
+    _ke134 = read_text('js/kanji_engine.js')
+    _ap134 = read_text('app.html')
+    if _ke134 != read_text('public/js/kanji_engine.js'):
+        g134_issues.append("js/kanji_engine.js と public/js/kanji_engine.js が不一致")
+    if _ap134 != read_text('public/app.html') or _ap134 != read_text('📱_日本語学習アプリ.html'):
+        g134_issues.append("app.html / public/app.html / 📱_日本語学習アプリ.html が不一致")
+
+    if 'id="kana-slow-toggle"' in _ap134:
+        g134_issues.append("app.html に削除済みの #kana-slow-toggle が残存しています")
+    if 'id="kanji-slow-toggle"' in _ke134:
+        g134_issues.append("js/kanji_engine.js に削除済みの #kanji-slow-toggle が残存しています")
+    if "(slowEl && !slowEl.checked) ? 380 : 750" not in _ke134:
+        g134_issues.append("js/kanji_engine.js のデフォルト速度が Slow(750ms) になっていません")
+
+    for _tok in (
+        'class="kana-action-nav-row"', 'class="kana-action-nav-center"', 'id="btn-kana-prev"', 'id="btn-kana-next"',
+        'class="kana-large-arrow-btn"'
+    ):
+        if _tok not in _ap134:
+            g134_issues.append(f"app.html に大型矢印ナビ必須要素 '{_tok}' が欠落しています")
+
+    _m134_s = _ke134.find('async openStrokeModal(')
+    _m134_e = _ke134.find('startTrace(', _m134_s) if _m134_s != -1 else -1
+    _ke134_modal = _ke134[_m134_s:_m134_e] if (_m134_s != -1 and _m134_e != -1) else _ke134
+
+    for _tok in (
+        '▶ Replay', 'Trace Practice', '▶ Back to Model', 'Stroke Order', '● Current stroke',
+        '☆ My List', '★ Saved', 'Example Words & Sentences', 'clearModalTrace()', 'undoModalTrace()'
+    ):
+        if _tok not in _ke134_modal:
+            g134_issues.append(f"js/kanji_engine.js のZoomモーダル英語UI要素 '{_tok}' が欠落しています")
+
+    for _old_ja in ('▶ もういちど', 'なぞり練習', '▶ お手本に戻る', '筆順ステップ', '新しく書く画', '☆ マイリスト', '★ マイリスト済', 'の言葉・使い方例文', '英語の意味', '筆順データ : KanjiVG'):
+        if _old_ja in _ke134_modal:
+            g134_issues.append(f"js/kanji_engine.js のZoomモーダルに旧日本語UI '{_old_ja}' が残存しています")
+
+    if not g134_issues and CHROME_BIN:
+        import html as _html134
+        _g134_inject = """<script>
+window.__g134_err = [];
+window.addEventListener('error', e => window.__g134_err.push(String(e.message || e)));
+window.addEventListener('load', () => {
+  setTimeout(async () => {
+    const out = { errs: window.__g134_err, animDurs: [] };
+    try {
+      window.playGoogleTTS = () => {};
+      if (window.KanjiEngine) {
+        window.KanjiEngine.fetchStrokes = async (ch) => ({ char: ch, size: 109, strokesCount: 3, paths: ['M 20 50 L 90 50', 'M 50 20 L 50 90', 'M 30 70 L 80 70'], nums: [[20, 45], [50, 18], [30, 68]] });
+        const origAnim = window.KanjiEngine.animatePaths.bind(window.KanjiEngine);
+        window.KanjiEngine.animatePaths = function(paths, dur, stageId, onComplete) {
+          out.animDurs.push({ stageId, dur });
+          return origAnim(paths, 15, stageId, onComplete);
+        };
+      }
+
+      openModal('writing');
+      switchWritingTab('kana');
+      await new Promise(r => setTimeout(r, 900));
+
+      out.hasKanaSlow = !!document.getElementById('kana-slow-toggle');
+      out.headerOldBtns = document.querySelectorAll('.kana-stage-header .kana-step-nav-btn').length;
+      const panel = document.querySelector('.kana-stage-panel');
+      const pRect = panel.getBoundingClientRect();
+      const hdrBtns = Array.from(document.querySelectorAll('.kana-stage-header-right button'));
+      out.hdrRightOverflow = Math.max(...hdrBtns.map(b => b.getBoundingClientRect().right - pRect.right));
+      out.pageOverflow = document.documentElement.scrollWidth - window.innerWidth;
+
+      const prevBtn = document.getElementById('btn-kana-prev');
+      const nextBtn = document.getElementById('btn-kana-next');
+      const center = document.querySelector('.kana-action-nav-center');
+      const prevR = prevBtn.getBoundingClientRect();
+      const nextR = nextBtn.getBoundingClientRect();
+      const cenR = center.getBoundingClientRect();
+      out.prevSize = [Math.round(prevR.width), Math.round(prevR.height)];
+      out.nextSize = [Math.round(nextR.width), Math.round(nextR.height)];
+      out.prevText = prevBtn.textContent.trim();
+      out.nextText = nextBtn.textContent.trim();
+      out.prevHasSvg = !!prevBtn.querySelector('svg');
+      out.nextHasSvg = !!nextBtn.querySelector('svg');
+      out.prevLeftOfCenter = prevR.right <= cenR.left + 1;
+      out.nextRightOfCenter = nextR.left >= cenR.right - 1;
+      out.navInsidePanel = (prevR.left >= pRect.left - 1) && (nextR.right <= pRect.right + 1);
+
+      // Click Next -> い, then Prev -> あ
+      nextBtn.click();
+      await new Promise(r => setTimeout(r, 100));
+      out.afterNextChar = (document.getElementById('kana-selected-char-badge') || {}).textContent || '';
+      prevBtn.click();
+      await new Promise(r => setTimeout(r, 100));
+      out.afterPrevChar = (document.getElementById('kana-selected-char-badge') || {}).textContent || '';
+
+      // Switch to 2-char Combos (きゃ) and verify header still stays inside panel
+      setKanaCategory('youon', document.getElementById('pill-kana-youon'));
+      await new Promise(r => setTimeout(r, 120));
+      const pRect2 = panel.getBoundingClientRect();
+      out.comboHdrOverflow = Math.max(...Array.from(document.querySelectorAll('.kana-stage-header-right button')).map(b => b.getBoundingClientRect().right - pRect2.right));
+
+      // Back to Basic (あ) and open Zoom modal
+      setKanaCategory('seion', document.getElementById('pill-kana-seion'));
+      await new Promise(r => setTimeout(r, 120));
+      openCurrentKanaStrokeModal();
+      await new Promise(r => setTimeout(r, 250));
+      const modal = document.getElementById('kanji-stroke-modal-overlay');
+      const mBox = modal ? modal.querySelector('.kanji-modal-box') : null;
+      out.zoomOpen = !!mBox;
+      out.hasZoomSlow = !!document.getElementById('kanji-slow-toggle');
+      out.zoomReplayText = ((mBox && mBox.querySelector('.kanji-play-btn')) || {}).textContent || '';
+      out.zoomTraceText = (document.getElementById('btn-toggle-trace') || {}).textContent || '';
+      out.zoomMylistText = ((document.getElementById('kanji-modal-mylist-btn') || {}).textContent || '').trim();
+      out.zoomBoxOverflow = mBox ? (mBox.getBoundingClientRect().right - window.innerWidth) : 999;
+      out.zoomHasOldJa = mBox ? /もういちど|ゆっくり|なぞり練習|筆順ステップ|マイリスト|発音/.test(mBox.textContent) : true;
+      // Toggle Trace inside Zoom modal -> should switch to ▶ Back to Model and reveal Clear/Undo
+      const zBtn = document.getElementById('btn-toggle-trace');
+      if (zBtn) zBtn.click();
+      await new Promise(r => setTimeout(r, 80));
+      out.zoomTraceActiveText = (document.getElementById('btn-toggle-trace') || {}).textContent || '';
+      out.zoomToolsFlex = (document.getElementById('kanji-trace-tools') || {}).style.display === 'flex';
+      out.ok = true;
+    } catch (e) {
+      out.errs.push(String(e));
+    }
+    const d = document.createElement('div'); d.id = '__g134_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+  }, 250);
+});
+</script></body>"""
+        _g134_mob_wrap = """<!doctype html><html><body style="margin:0;"><iframe id="mobf" src="/app.html?__e2e_test=1" style="width:360px;height:780px;border:0;display:block;"></iframe>
+<script>
+setInterval(() => {
+  try {
+    const f = document.getElementById('mobf');
+    const el = f && f.contentDocument && f.contentDocument.getElementById('__g134_res__');
+    if (el && !document.getElementById('__g134_mob_done__')) {
+      const d = document.createElement('div'); d.id = '__g134_mob_done__'; d.textContent = el.textContent; document.body.appendChild(d);
+    }
+  } catch (e) {}
+}, 120);
+</script></body></html>"""
+        class _G134Handler(http.server.SimpleHTTPRequestHandler):
+            def __init__(self, *a, **kw): super().__init__(*a, directory=REPO_ROOT, **kw)
+            def log_message(self, *a): pass
+            def do_GET(self):
+                _p = self.path.split('?')[0]
+                if _p == '/__g134_mob360__.html':
+                    _raw = _g134_mob_wrap.encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_raw))); self.end_headers(); self.wfile.write(_raw); return
+                if _p == '/app.html':
+                    _raw = read_text('app.html').replace('</body>', _g134_inject, 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_raw))); self.end_headers(); self.wfile.write(_raw); return
+                super().do_GET()
+        _srv134 = socketserver.TCPServer(('127.0.0.1', 0), _G134Handler)
+        _port134 = _srv134.server_address[1]
+        threading.Thread(target=_srv134.serve_forever, daemon=True).start()
+        try:
+            for _label134, _win134, _url134, _marker134 in (
+                ('PC-1280', '1280,900', f'http://127.0.0.1:{_port134}/app.html?__e2e_test=1', '__g134_res__'),
+                ('Mobile-360', '500,820', f'http://127.0.0.1:{_port134}/__g134_mob360__.html', '__g134_mob_done__'),
+            ):
+                with tempfile.TemporaryDirectory(prefix='chrome_g134_') as _pd134:
+                    _res134 = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_win134}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd134}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
+                         '--virtual-time-budget=6000', '--dump-dom', _url134],
+                        capture_output=True, text=True, timeout=30
+                    )
+                _m134 = re.search(rf'<div id="{_marker134}">([\s\S]*?)</div>', _res134.stdout)
+                if not _m134:
+                    g134_issues.append(f"実Chrome E2E(G134/{_label134}): テスト結果マーカー取得失敗")
+                    continue
+                _r134 = json.loads(_html134.unescape(_m134.group(1)))
+                _durs134 = [x.get('dur') for x in (_r134.get('animDurs') or [])]
+                if not _r134.get('ok') or _r134.get('errs'):
+                    g134_issues.append(f"実Chrome E2E(G134/{_label134}) JSエラー: {_r134.get('errs')}")
+                if not (
+                    not _r134.get('hasKanaSlow') and not _r134.get('hasZoomSlow')
+                    and len(_durs134) >= 2 and all(d == 750 for d in _durs134)
+                    and _r134.get('headerOldBtns') == 0
+                    and _r134.get('hdrRightOverflow', 999) <= 1.5
+                    and _r134.get('comboHdrOverflow', 999) <= 1.5
+                    and _r134.get('pageOverflow', 999) <= 2
+                    and _r134.get('prevSize', [0, 0])[0] >= 42 and _r134.get('prevSize', [0, 0])[1] >= 42
+                    and _r134.get('nextSize', [0, 0])[0] >= 42 and _r134.get('nextSize', [0, 0])[1] >= 42
+                    and _r134.get('prevText') == '' and _r134.get('nextText') == ''
+                    and _r134.get('prevHasSvg') and _r134.get('nextHasSvg')
+                    and _r134.get('prevLeftOfCenter') and _r134.get('nextRightOfCenter') and _r134.get('navInsidePanel')
+                    and _r134.get('afterNextChar') == 'い' and _r134.get('afterPrevChar') == 'あ'
+                    and _r134.get('zoomOpen') and not _r134.get('zoomHasOldJa')
+                    and _r134.get('zoomReplayText') == '▶ Replay'
+                    and _r134.get('zoomTraceText') == 'Trace Practice'
+                    and _r134.get('zoomMylistText') == '☆ My List'
+                    and _r134.get('zoomBoxOverflow', 999) <= 2
+                    and _r134.get('zoomTraceActiveText') == '▶ Back to Model'
+                    and _r134.get('zoomToolsFlex')
+                ):
+                    g134_issues.append(f"実Chrome E2E(G134/{_label134}) 検証異常: {_r134}")
+        finally:
+            _srv134.shutdown()
+
+    if g134_issues:
+        fail("G134: かなスタジオPCはみ出し解消・Slow撤去＆デフォルト750ms・Zoom英語化・大型矢印ナビ配置(PC+360px実Chrome E2E) (FIX-150)", "; ".join(g134_issues[:5]))
+    else:
+        ok("G134: かなスタジオ(Slowボタン撤去＆デフォルトSlow速度750ms統一・PC1280px＆360pxスマホ両方でヘッダー/拗音はみ出し0px・Zoomモーダル英語UI完全対応[例文維持/Clear・Undo追加]・Replay下のBack to Model/Clear・Undo左右に大型矢印のみ前後ナビ配置・public同期) OK (FIX-150)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

@@ -640,13 +640,15 @@
       const strokesCount = (canonical && canonical.strokes) || (data && data.strokesCount) || (extraInfo.strokes) || 1;
       const isKana = /[\u3040-\u309F\u30A0-\u30FF]/.test(char);
       const lvl = (canonical && canonical.level) || kObj.level || (window.KanjiListEngine ? window.KanjiListEngine.currentLevel : 'N5');
-      const lvlBadge = isKana ? (char >= '\u30a0' ? 'カタカナ' : 'ひらがな') : `JLPT ${lvl}`;
+      const lvlBadge = isKana ? (char >= '\u30a0' ? 'Katakana' : 'Hiragana') : `JLPT ${lvl}`;
+      const strokeLabel = `${strokesCount} ${strokesCount === 1 ? 'stroke' : 'strokes'}`;
       const onList = kObj.onyomi || [];
       const kunList = kObj.kunyomi || [];
       const meanList = kObj.meanings || [];
       const onStr = onList.length > 0 ? onList.join('、') : '—';
       const kunStr = kunList.length > 0 ? kunList.map(formatKunyomi).join('、') : '—';
       const meanStr = meanList.length > 0 ? meanList.join(', ') : '—';
+      const headerSubStr = isKana ? (kObj.romaji ? `[ ${kObj.romaji} ]` : '') : meanStr;
 
       const examples = getKanjiExamples(char, lvl);
 
@@ -672,88 +674,103 @@
       overlay.innerHTML = `
         <div class="kanji-modal-box">
           <div class="kanji-modal-header">
-            <div class="kanji-modal-title-group">
+            <div class="kanji-modal-title-group" style="min-width:0; flex:1;">
               <span class="kanji-char-badge">${char}</span>
-              <div style="display:flex; flex-direction:column; gap:2px;">
-                <div style="display:flex; align-items:center; gap:6px;">
-                  <span class="kanji-stroke-badge">${strokesCount}画</span>
-                  <span style="background:#EEF2F8; color:#283655; font-weight:800; font-size:0.75rem; padding:2px 8px; border-radius:6px; border:1px solid #D9DFEA;">${lvlBadge}</span>
+              <div style="display:flex; flex-direction:column; gap:2px; min-width:0; flex:1;">
+                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                  <span class="kanji-stroke-badge">${strokeLabel}</span>
+                  <span style="background:#EEF2F8; color:#283655; font-weight:800; font-size:0.75rem; padding:2px 8px; border-radius:6px; border:1px solid #D9DFEA; white-space:nowrap;">${lvlBadge}</span>
                 </div>
-                <div style="font-size:0.78rem; color:#52627A; max-width:240px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${meanStr}</div>
+                ${headerSubStr ? `<div style="font-size:0.78rem; color:#52627A; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${headerSubStr}</div>` : ''}
               </div>
             </div>
-            <div style="display:flex; align-items:center; gap:6px;">
-              <button id="kanji-modal-mylist-btn" type="button" onclick="KanjiEngine.toggleModalMylist()" style="background:${isSavedInMylist ? '#283655' : '#EEF2F8'}; color:${isSavedInMylist ? '#FFFFFF' : '#283655'}; border:1px solid ${isSavedInMylist ? '#283655' : '#D9DFEA'}; padding:5px 11px; border-radius:8px; font-size:0.78rem; font-weight:800; cursor:pointer; white-space:nowrap;">
-                ${isSavedInMylist ? '★ マイリスト済' : '☆ マイリスト'}
+            <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+              <button id="kanji-modal-mylist-btn" type="button" onclick="KanjiEngine.toggleModalMylist()" style="background:${isSavedInMylist ? '#283655' : '#EEF2F8'}; color:${isSavedInMylist ? '#FFFFFF' : '#283655'}; border:1px solid ${isSavedInMylist ? '#283655' : '#D9DFEA'}; padding:5px 10px; border-radius:8px; font-size:0.76rem; font-weight:800; cursor:pointer; white-space:nowrap;">
+                ${isSavedInMylist ? '★ Saved' : '☆ My List'}
               </button>
-              <button class="kanji-modal-close-btn" onclick="KanjiEngine.closeStrokeModal()">✕</button>
+              <button class="kanji-modal-close-btn" onclick="KanjiEngine.closeStrokeModal()" aria-label="Close" title="Close">✕</button>
             </div>
           </div>
 
-          <div class="kanji-modal-body" style="padding:16px 20px 24px; display:flex; flex-direction:column; gap:16px;">
+          <div class="kanji-modal-body" style="padding:16px 20px 24px; display:flex; flex-direction:column; align-items:stretch; gap:16px;">
             ${kObj.dailyQuizRef ? `
-              <!-- 毎日漢字書き取りテストとの連動案内バナー -->
-              <div style="background:#EEF2F8; border:1.5px solid #C5D2E4; border-radius:12px; padding:10px 14px; display:flex; align-items:center; justify-content:space-between; gap:10px;">
+              <!-- Daily Kanji Writing Quiz link banner -->
+              <div style="background:#EEF2F8; border:1.5px solid #C5D2E4; border-radius:12px; padding:10px 14px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
                 <div style="font-size:0.82rem; color:#283655;">
-                  <span style="font-weight:800; background:#283655; color:#FFFFFF; padding:2px 7px; border-radius:5px; margin-right:4px;">テスト連動</span>
-                  毎日漢字書き取りテストで出題中
+                  <span style="font-weight:800; background:#283655; color:#FFFFFF; padding:2px 7px; border-radius:5px; margin-right:4px;">Quiz Link</span>
+                  Featured in Daily Kanji Writing Quiz
                   <div style="font-size:0.75rem; color:#52627A; margin-top:2px;">
-                    出題単語: <span style="font-weight:700; color:#1E1F26;">${kObj.dailyQuizRef.word}</span> （${kObj.dailyQuizRef.reading}）
+                    Target word: <span style="font-weight:700; color:#1E1F26;">${kObj.dailyQuizRef.word}</span> (${kObj.dailyQuizRef.reading})
                   </div>
                 </div>
                 <button onclick="KanjiEngine.goToDailyQuiz('${kObj.dailyQuizRef.level}', ${kObj.dailyQuizRef.day}, ${kObj.dailyQuizRef.qIndex})" style="background:#283655; color:white; border:none; border-radius:8px; padding:7px 12px; font-weight:800; font-size:0.78rem; cursor:pointer; white-space:nowrap;">
-                  テストへ ▶
+                  Go to Quiz ▶
                 </button>
               </div>
             ` : ''}
 
-            <!-- 田字格アニメーション (240px) -->
-            <div style="display:flex; flex-direction:column; align-items:center; gap:10px;">
+            <!-- Stroke order animation stage (240px) -->
+            <div style="display:flex; flex-direction:column; align-items:center; gap:10px; width:100%;">
               <div class="kanji-stage-box" id="kanji-modal-stage"></div>
 
-              <!-- コントロールバー -->
+              <!-- Controls bar (default Slow speed; Slow toggle removed) -->
               <div class="kanji-controls-bar">
-                <button class="kanji-play-btn" onclick="KanjiEngine.replayAnimation('${char}')">▶ もういちど</button>
+                <button class="kanji-play-btn" onclick="KanjiEngine.replayAnimation('${char}')">▶ Replay</button>
                 <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer; font-size:0.82rem; color:#52627A; font-weight:700;">
-                  <input type="checkbox" id="kanji-slow-toggle" onchange="KanjiEngine.replayAnimation('${char}')"> ゆっくり
+                  <input type="checkbox" id="kanji-numbers-toggle" checked onchange="KanjiEngine.toggleNumbers()"> Numbers
                 </label>
-                <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer; font-size:0.82rem; color:#52627A; font-weight:700;">
-                  <input type="checkbox" id="kanji-numbers-toggle" checked onchange="KanjiEngine.toggleNumbers()"> 番号
-                </label>
-                <button class="kanji-btn-trace-mode" id="btn-toggle-trace" onclick="KanjiEngine.toggleTrace('${char}')">なぞり練習</button>
+                <button class="kanji-btn-trace-mode" id="btn-toggle-trace" onclick="KanjiEngine.toggleTrace('${char}')">Trace Practice</button>
+              </div>
+              <div id="kanji-trace-tools" style="display:none; gap:8px; width:100%; justify-content:center;">
+                <button type="button" onclick="KanjiEngine.clearModalTrace()" style="background:#FFFFFF; border:1px solid #D9DFEA; color:#283655; padding:5px 12px; border-radius:8px; font-size:0.78rem; font-weight:700; cursor:pointer;">Clear</button>
+                <button type="button" onclick="KanjiEngine.undoModalTrace()" style="background:#FFFFFF; border:1px solid #D9DFEA; color:#283655; padding:5px 12px; border-radius:8px; font-size:0.78rem; font-weight:700; cursor:pointer;">Undo</button>
               </div>
             </div>
 
-            <!-- 1画ごとのコマ送りグリッド (新画ローズ #E11D48 × 既出濃紺 #283655) -->
-            <div>
+            <!-- Stroke-by-stroke step grid -->
+            <div style="width:100%;">
               <div style="font-size:0.78rem; font-weight:800; color:#52627A; margin-bottom:6px; display:flex; align-items:center; gap:6px;">
-                <span>筆順ステップ</span>
-                <span style="color:#E11D48;">● 新しく書く画</span>
+                <span>Stroke Order</span>
+                <span style="color:#E11D48;">● Current stroke</span>
               </div>
-              <div class="kanji-step-grid" id="kanji-modal-step-grid"></div>
+              <div class="kanji-step-grid" id="kanji-modal-step-grid" style="margin:0 auto;"></div>
             </div>
 
-            <!-- 音読み・訓読み・意味の詳しい表示 -->
-            <div class="kanji-detail-info-strip">
-              <div class="kanji-detail-row">
-                <span class="kanji-detail-label on">音読み</span>
-                <span class="kanji-detail-value" style="color:#9F1239;">${onStr}</span>
-              </div>
-              <div class="kanji-detail-row">
-                <span class="kanji-detail-label kun">訓読み</span>
-                <span class="kanji-detail-value" style="color:#283655;">${kunStr}</span>
-              </div>
-              <div class="kanji-detail-row">
-                <span class="kanji-detail-label mean">英語の意味</span>
-                <span class="kanji-detail-value">${meanStr}</span>
-              </div>
+            <!-- Readings & meaning info strip -->
+            <div class="kanji-detail-info-strip" style="width:100%; box-sizing:border-box;">
+              ${isKana ? `
+                <div class="kanji-detail-row">
+                  <span class="kanji-detail-label kun">Script</span>
+                  <span class="kanji-detail-value" style="color:#283655;">${lvlBadge}</span>
+                </div>
+                ${kObj.romaji ? `
+                <div class="kanji-detail-row">
+                  <span class="kanji-detail-label mean">Reading</span>
+                  <span class="kanji-detail-value">${kObj.romaji}</span>
+                </div>
+                ` : ''}
+              ` : `
+                <div class="kanji-detail-row">
+                  <span class="kanji-detail-label on">On'yomi</span>
+                  <span class="kanji-detail-value" style="color:#9F1239;">${onStr}</span>
+                </div>
+                <div class="kanji-detail-row">
+                  <span class="kanji-detail-label kun">Kun'yomi</span>
+                  <span class="kanji-detail-value" style="color:#283655;">${kunStr}</span>
+                </div>
+                <div class="kanji-detail-row">
+                  <span class="kanji-detail-label mean">Meaning</span>
+                  <span class="kanji-detail-value">${meanStr}</span>
+                </div>
+              `}
             </div>
 
-            <!-- レベルに合わせた例文セクション -->
-            <div class="kanji-examples-section">
+            ${examples.length > 0 ? `
+            <!-- Example sentences section (Japanese examples kept intact) -->
+            <div class="kanji-examples-section" style="width:100%; box-sizing:border-box;">
               <div class="kanji-examples-header">
-                <span>【${lvl}】の言葉・使い方例文</span>
-                <span style="font-size:0.75rem; font-weight:700; color:#52627A;">${examples.length}件</span>
+                <span>${isKana ? 'Example Words & Sentences' : `${lvl} Vocabulary & Examples`}</span>
+                <span style="font-size:0.75rem; font-weight:700; color:#52627A;">${examples.length} ${examples.length === 1 ? 'item' : 'items'}</span>
               </div>
               ${examples.map(ex => {
                 const plainJa = (ex.ja || "")
@@ -768,8 +785,8 @@
                   <div class="kanji-example-card">
                     <div class="kanji-example-word-row">
                       <span class="kanji-example-word">${rubyWord}</span>
-                      <button class="kanji-example-audio-btn" onclick="playGoogleTTS('${escapedJa}')" title="音声を聴く" style="display:inline-flex; align-items:center; gap:4px;">
-                        ${SPK_LINE_SVG} 発音
+                      <button class="kanji-example-audio-btn" onclick="playGoogleTTS('${escapedJa}')" title="Listen" style="display:inline-flex; align-items:center; gap:4px; white-space:nowrap; flex-shrink:0;">
+                        ${SPK_LINE_SVG} Listen
                       </button>
                     </div>
                     <div class="kanji-example-ja">${rubyJa}</div>
@@ -778,9 +795,10 @@
                 `;
               }).join("")}
             </div>
+            ` : ''}
 
             <div class="kanji-credits-note" style="text-align:center; font-size:0.72rem; color:#94A3B8; margin-top:4px;">
-              筆順データ : KanjiVG (CC BY-SA 3.0) ｜ JLPT総合学習プラットフォーム
+              Stroke Data: KanjiVG (CC BY-SA 3.0) | JLPT Learning Studio
             </div>
           </div>
         </div>
@@ -805,7 +823,7 @@
       if (already) {
         UserProgress.removeSavedVocab(payload.word);
         if (btn) {
-          btn.textContent = '☆ マイリスト';
+          btn.textContent = '☆ My List';
           btn.style.background = '#EEF2F8';
           btn.style.color = '#283655';
           btn.style.borderColor = '#D9DFEA';
@@ -813,7 +831,7 @@
       } else {
         UserProgress.addSavedVocab(payload);
         if (btn) {
-          btn.textContent = '★ マイリスト済';
+          btn.textContent = '★ Saved';
           btn.style.background = '#283655';
           btn.style.color = '#FFFFFF';
           btn.style.borderColor = '#283655';
@@ -822,7 +840,18 @@
       if (typeof updateUnifiedMylistTabCounts === 'function') updateUnifiedMylistTabCounts();
     },
 
+    clearModalTrace() {
+      const stage = document.getElementById('kanji-modal-stage');
+      if (stage && typeof stage._clear === 'function') stage._clear();
+    },
+
+    undoModalTrace() {
+      const stage = document.getElementById('kanji-modal-stage');
+      if (stage && typeof stage._undo === 'function') stage._undo();
+    },
+
     closeStrokeModal() {
+      this.cancelStageAnimation('kanji-modal-stage');
       const overlay = document.getElementById('kanji-stroke-modal-overlay');
       if (overlay) overlay.remove();
       if (this.currentAnimTimer) cancelAnimationFrame(this.currentAnimTimer);
@@ -841,8 +870,14 @@
       this.currentAnimTokens[stageId] = (this.currentAnimTokens[stageId] || 0) + 1;
     },
 
-    replayAnimation(char, stageId = 'kanji-modal-stage', slowToggleId = 'kanji-slow-toggle', numToggleId = 'kanji-numbers-toggle', onComplete = null) {
+    replayAnimation(char, stageId = 'kanji-modal-stage', slowToggleId = null, numToggleId = 'kanji-numbers-toggle', onComplete = null) {
       const data = KANJI_CACHE[char];
+      if (stageId === 'kanji-modal-stage') {
+        const btn = document.getElementById('btn-toggle-trace');
+        const tools = document.getElementById('kanji-trace-tools');
+        if (btn) btn.textContent = 'Trace Practice';
+        if (tools) tools.style.display = 'none';
+      }
       if (data) this.renderStage(data, stageId, slowToggleId, numToggleId, onComplete);
     },
 
@@ -864,13 +899,13 @@
 
       if (isTracing) {
         stage.classList.remove('tracing-on');
-        if (btn && stageId !== 'kana-trace-stage-2') btn.textContent = isKanaStudio ? "Trace Practice" : "なぞり練習";
+        if (btn && stageId !== 'kana-trace-stage-2') btn.textContent = "Trace Practice";
         if (tools && stageId !== 'kana-trace-stage-2') tools.style.display = 'none';
-        this.renderStage(data, stageId, isKanaStudio ? 'kana-slow-toggle' : 'kanji-slow-toggle', isKanaStudio ? 'kana-numbers-toggle' : 'kanji-numbers-toggle', onComplete);
+        this.renderStage(data, stageId, null, isKanaStudio ? 'kana-numbers-toggle' : 'kanji-numbers-toggle', onComplete);
       } else {
         this.cancelStageAnimation(stageId);
         stage.classList.add('tracing-on');
-        if (btn && stageId !== 'kana-trace-stage-2') btn.textContent = isKanaStudio ? "▶ Back to Model" : "▶ お手本に戻る";
+        if (btn && stageId !== 'kana-trace-stage-2') btn.textContent = "▶ Back to Model";
         if (tools && stageId !== 'kana-trace-stage-2') tools.style.display = 'flex';
         this.startTrace(stage, data);
       }
@@ -929,7 +964,7 @@
       };
     },
 
-    renderStage(data, stageId = 'kanji-modal-stage', slowToggleId = 'kanji-slow-toggle', numToggleId = 'kanji-numbers-toggle', onComplete = null) {
+    renderStage(data, stageId = 'kanji-modal-stage', slowToggleId = null, numToggleId = 'kanji-numbers-toggle', onComplete = null) {
       const stage = document.getElementById(stageId);
       if (!stage) return;
       if (data && data.char) KANJI_CACHE[data.char] = data;
@@ -937,7 +972,9 @@
       stage.innerHTML = '';
       stage.classList.remove('tracing-on');
 
-      const isSlow = document.getElementById(slowToggleId)?.checked;
+      // Default to Slow speed (750ms per stroke) when no slow toggle exists
+      const slowEl = slowToggleId ? document.getElementById(slowToggleId) : null;
+      const strokeDurationMs = (slowEl && !slowEl.checked) ? 380 : 750;
       const showNums = document.getElementById(numToggleId)?.checked ?? true;
 
       const size = data.size || GRID;
@@ -991,7 +1028,7 @@
       svg.appendChild(numG);
       stage.appendChild(svg);
 
-      this.animatePaths(pathNodes, isSlow ? 750 : 380, stageId, onComplete);
+      this.animatePaths(pathNodes, strokeDurationMs, stageId, onComplete);
     },
 
     animatePaths(paths, durationPerStroke, stageId = 'kanji-modal-stage', onComplete = null) {

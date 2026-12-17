@@ -1,7 +1,7 @@
 {
   "version": "2026-12-17",
-  "min_protected_fixes": 149,
-  "min_regression_checks": 162,
+  "min_protected_fixes": 150,
+  "min_regression_checks": 163,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -898,6 +898,12 @@
       "category": "かな書き順スタジオ UX大幅改善＆バグ修正（デフォルト自動音声ON＋Auto:ON/OFFトグル・ストローク再生完了後の自動Trace Practice切替・濁音/拗音/外来語カテゴリ切替時の「あ」残留バグ根治）",
       "requirement": "①js/kanji_engine.js(+public/)のanimatePaths/renderStage/replayAnimation/toggleTraceに完了コールバック(onComplete)および安全なアニメーション中断(cancelStageAnimation/currentAnimTokens)を実装すること。②app.html(+public/+📱_日本語学習アプリ.html)のかな練習画面(#writing-tab-kana)にデフォルトONの自動音声(kana_auto_audio)とAuto:ON/OFFトグルボタン(#btn-kana-auto-audio)を実装し、画面を開いた時・文字/カテゴリ/スクリプト切替時に自動再生し、OFF時は自動再生を完全停止(手動Listenは常に有効)すること。③ストロークアニメーション再生完了後(450ms)に1文字・2文字拗音ともに自動的にTrace Practiceモードへ切り替わり(Clear/Undo表示・Replay後も自動再移行・画面終了/文字切替時は競合キャンセル)、④setKanaCategoryおよびinitKanaTabでgetFirstKanaForCurrentCategory()によりDakuon(が/ガ)・Combos(きゃ/キャ)・Foreign(シェ)・Basic(あ/ア)の先頭文字へ即座にステージ表示を切り替えること",
       "automated_check": "verify_all_regressions.py:G133"
+    },
+    {
+      "id": "FIX-150",
+      "category": "かなスタジオ＆Zoomモーダル全面ブラッシュアップ（Slow撤去＆デフォルトSlow速度750ms・PC版はみ出し解消・ZoomモーダルPC/スマホ英語UI化[例文維持]・大型矢印のみ前後ナビをReplay下の左右へ再配置）",
+      "requirement": "①app.html(+public/+📱_日本語学習アプリ.html)およびjs/kanji_engine.js(+public/)からSlowチェックボックス(#kana-slow-toggle/#kanji-slow-toggle)を撤去し、renderStageのデフォルト筆順アニメーション速度をSlow速度(750ms/画)に統一すること。②.kana-trace-layout右カラム幅拡張(412px)＆.kana-stage-headerのflex-wrap:wrap化＋上部小型‹/›ボタン撤去により、PC版(1280px)・スマホ版(360px)ともに1文字・2文字拗音いずれでもListen/Auto:ON/Zoomボタンのはみ出しを0pxに根治すること。③Zoomモーダル(KanjiEngine.openStrokeModal)の全UI要素（バッジ・My List・Replay・Numbers・Trace Practice/Back to Model・Clear/Undo・Stroke Order・Script/Reading/On'yomi/Kun'yomi/Meaning・Example Words & Sentences見出し・Listenボタン・フッター）をPC/スマホ共通で英語化し、日本語の例文本文は維持すること。④戻る/次へボタン(#btn-kana-prev/#btn-kana-next)を矢印SVGのみの大型ボタン(PC 48px/スマホ 44px)へ刷新し、Replay下のBack to ModelおよびClear/Undoブロック(.kana-action-nav-center)の左右(.kana-action-nav-row)へ配置すること",
+      "automated_check": "verify_all_regressions.py:G134"
     }
   ]
 }
