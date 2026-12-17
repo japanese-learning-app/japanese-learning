@@ -669,7 +669,7 @@ window.addEventListener('load', function() {
       aiConvCard.getAttribute('aria-disabled') === 'true' &&
       !aiConvCard.getAttribute('onclick') &&
       getComputedStyle(aiConvCard).pointerEvents === 'none' &&
-      aiConvCard.textContent.indexOf('準備中') >= 0 &&
+      (aiConvCard.textContent.indexOf('Coming Soon') >= 0 || aiConvCard.textContent.indexOf('準備中') >= 0) &&
       aiConvSide &&
       aiConvSide.classList.contains('dp-coming-soon') &&
       !aiConvSide.getAttribute('onclick')
@@ -681,7 +681,7 @@ window.addEventListener('load', function() {
       aiDiaryCard.getAttribute('aria-disabled') === 'true' &&
       !aiDiaryCard.getAttribute('onclick') &&
       getComputedStyle(aiDiaryCard).pointerEvents === 'none' &&
-      aiDiaryCard.textContent.indexOf('準備中') >= 0
+      (aiDiaryCard.textContent.indexOf('Coming Soon') >= 0 || aiDiaryCard.textContent.indexOf('準備中') >= 0)
     );
     var newsCard = document.getElementById('dp-card-news');
     var newsComingSoon = !!(
@@ -691,7 +691,7 @@ window.addEventListener('load', function() {
       newsCard.getAttribute('aria-disabled') === 'true' &&
       !newsCard.getAttribute('onclick') &&
       getComputedStyle(newsCard).pointerEvents === 'none' &&
-      newsCard.textContent.indexOf('準備中') >= 0
+      (newsCard.textContent.indexOf('Coming Soon') >= 0 || newsCard.textContent.indexOf('準備中') >= 0)
     );
     var out = {
       errors: window.__e2eErrors,
@@ -6431,6 +6431,218 @@ window.addEventListener('load', () => {
         fail("G131: Stage 7 - Lesson 2 Speaking Drill 20問(のvsことバトル含む)＆新規12文R2音声＆実Chrome E2E (FIX-147)", "; ".join(g131_issues[:5]))
     else:
         ok("G131: Stage 7 - Lesson 2 STEP 3 Speaking Drill 3パート全20問(のは/のが/のを6＋名詞修飾/カッコが6＋のvsことバトル8・各Why解説・Show/Hide一括切替・英語-ing/to/thatヒント・R2全47音声同期・実Chromeはみ出し0) OK (FIX-147)")
+
+    # -----------------------------------------------------------------
+    # [G132] 今生徒から見える全画面デフォルト英語化（auth.js共通UI言語・app.htmlポータル/モーダル・mypage.html・textbooks/FC・辞書/敬語/JLPT35教材・先生画面日本語維持＋実Chrome E2E） (FIX-148)
+    # -----------------------------------------------------------------
+    g132_issues = []
+    _auth132 = read_text('auth.js')
+    if _auth132 != read_text('public/auth.js'):
+        g132_issues.append("auth.js と public/auth.js が不一致")
+    for _tok in ('STORAGE_KEY_UI_LANG', 'STORAGE_KEY_TEACHER_UI_LANG', 'getUiLang()', 'isEnglishUi()', 'setUiLang('):
+        if _tok not in _auth132:
+            g132_issues.append(f"auth.js に共通UI言語API '{_tok}' が欠落")
+
+    _app132 = read_text('app.html')
+    if _app132 != read_text('public/app.html') or _app132 != read_text('📱_日本語学習アプリ.html'):
+        g132_issues.append("app.html / public/app.html / 📱_日本語学習アプリ.html が不一致")
+    for _tok in ('dpResolvePreferredLang()', 'function isUm2En()', "localStorage.getItem('jp_textbook_lang') || 'en'", 'DP_HOME_SLIDES_EN'):
+        if _tok not in _app132:
+            g132_issues.append(f"app.html に英語デフォルト機構 '{_tok}' が欠落")
+
+    _mp132 = read_text('mypage.html')
+    if _mp132 != read_text('public/mypage.html'):
+        g132_issues.append("mypage.html と public/mypage.html が不一致")
+    for _tok in ('function getMpUiLang()', 'function applyMypageStaticUiLang()', "haku-ui-lang-changed"):
+        if _tok not in _mp132:
+            g132_issues.append(f"mypage.html に英語デフォルト機構 '{_tok}' が欠落")
+
+    _i18n132_path = os.path.join(REPO_ROOT, 'js/student_ui_i18n.js')
+    _pub_i18n132_path = os.path.join(REPO_ROOT, 'public/js/student_ui_i18n.js')
+    if not os.path.exists(_i18n132_path) or not os.path.exists(_pub_i18n132_path):
+        g132_issues.append("js/student_ui_i18n.js または public/js/student_ui_i18n.js が存在しません")
+    elif read_text('js/student_ui_i18n.js') != read_text('public/js/student_ui_i18n.js'):
+        g132_issues.append("js/student_ui_i18n.js と public/js/student_ui_i18n.js が不一致")
+
+    _tr132 = read_text('database/jlpt_explanation_translator.js')
+    if _tr132 != read_text('public/database/jlpt_explanation_translator.js') or "return 'en';" not in _tr132:
+        g132_issues.append("database/jlpt_explanation_translator.js のデフォルト英語化またはpublic同期が未完了")
+
+    _sub132_pages = ['dictionary.html', 'business_keigo.html', 'jlpt_practice.html', 'jlpt_vocab.html']
+    for _lv132 in ('n1', 'n2', 'n3', 'n4', 'n5'):
+        for _k132 in ('vocab_cards', 'grammar_textbook', 'vocab_quiz', 'grammar_quiz', 'reading', 'listening', 'mock'):
+            _sub132_pages.append(f'jlpt_{_lv132}_{_k132}.html')
+    for _sp132 in _sub132_pages:
+        _stxt132 = read_text(_sp132)
+        if 'student_ui_i18n.js' not in _stxt132:
+            g132_issues.append(f"{_sp132} に student_ui_i18n.js が読み込まれていません")
+        if os.path.exists(os.path.join(REPO_ROOT, 'public', _sp132)) and _stxt132 != read_text(os.path.join('public', _sp132)):
+            g132_issues.append(f"{_sp132} と public/{_sp132} が不一致")
+
+    # 実Google Chrome E2E: app.html / mypage.html / dictionary.html / business_keigo.html / jlpt_n2_vocab_cards.html / jlpt_n2_reading.html
+    if not g132_issues and CHROME_BIN:
+        import html as _html132
+        _g132_scripts = {
+            '/app.html': """<script>
+window.__g132_err = []; window.addEventListener('error', e => window.__g132_err.push(String(e.message||e)));
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const out = { errs: window.__g132_err };
+    try {
+      out.initLang = window.dpGetLang ? window.dpGetLang() : '';
+      out.basicsTab = (document.querySelector('#dp-rib-basics [data-dp-i18n]')||{}).textContent || '';
+      out.textCard = (document.querySelector('[data-dp-i18n="bTextTitle"]')||{}).textContent || '';
+      out.loginBtn = (document.querySelector('#dp-header-login-btn span')||{}).textContent || '';
+      out.homeSoon = (document.querySelector('#dp-rib-home .dp-rib-cs-pill')||{}).textContent || '';
+      out.overflowPx = document.documentElement.scrollWidth - window.innerWidth;
+      // Open login modal -> verifies English login modal runtime UI
+      if (window.AppAuth) {
+        window.AppAuth.openLoginModal();
+        out.loginModalTitle = (document.getElementById('uauth-modal-title')||{}).textContent || '';
+        out.loginPassLbl = (document.getElementById('uauth-pass-label')||{}).textContent || '';
+        window.AppAuth.closeLoginModal();
+      }
+      // Switch manually to ja
+      window.dpSetLang('ja');
+      out.afterJaLang = window.dpGetLang();
+      out.afterJaStorage = localStorage.getItem('haku_ui_lang');
+      out.afterJaTab = (document.querySelector('#dp-rib-basics [data-dp-i18n]')||{}).textContent || '';
+      // Teacher session -> teacher mode defaults to ja, general preview defaults to en
+      localStorage.removeItem('haku_ui_lang');
+      localStorage.removeItem('haku_teacher_ui_lang');
+      localStorage.setItem('haku_teacher_session', 'true');
+      localStorage.setItem('haku_teacher_preview_mode', 'teacher');
+      localStorage.setItem('haku_teacher_student_view_mode', 'false');
+      if (window.AppAuth) window.AppAuth.syncSessionFromStorage();
+      out.teacherLang = window.AppAuth ? window.AppAuth.getUiLang() : '';
+      if (window.dpSetTeacherPreviewMode) window.dpSetTeacherPreviewMode('general');
+      out.previewGeneralLang = window.dpGetLang();
+      out.ok = true;
+    } catch (e) { out.errs.push(String(e)); }
+    const d = document.createElement('div'); d.id = '__g132_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+  }, 450);
+});
+</script></body>""",
+            '/mypage.html': """<script>
+window.__g132_err = []; window.addEventListener('error', e => window.__g132_err.push(String(e.message||e)));
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const out = { errs: window.__g132_err };
+    try {
+      out.title = (document.getElementById('mypage-header-title')||{}).textContent || '';
+      out.back = (document.getElementById('mypage-back-link')||{}).textContent || '';
+      out.tabVocab = (document.getElementById('tab-lbl-vocab')||{}).textContent || '';
+      out.tabSmart = (document.getElementById('tab-lbl-smart')||{}).textContent || '';
+      out.tabProg = (document.getElementById('tab-lbl-progress')||{}).textContent || '';
+      out.profName = (document.getElementById('prof-name')||{}).textContent || '';
+      out.overflowPx = document.documentElement.scrollWidth - window.innerWidth;
+      out.ok = true;
+    } catch (e) { out.errs.push(String(e)); }
+    const d = document.createElement('div'); d.id = '__g132_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+  }, 450);
+});
+</script></body>""",
+            '/business_keigo.html': """<script>
+window.__g132_err = []; window.addEventListener('error', e => window.__g132_err.push(String(e.message||e)));
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const out = { errs: window.__g132_err };
+    try {
+      out.back = (document.querySelector('.back-home-link')||{}).textContent.trim();
+      out.title = (document.querySelector('.header-title')||{}).textContent.trim();
+      out.furi = (document.getElementById('furigana-btn-label')||{}).textContent.trim();
+      out.ok = true;
+    } catch (e) { out.errs.push(String(e)); }
+    const d = document.createElement('div'); d.id = '__g132_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+  }, 450);
+});
+</script></body>""",
+            '/jlpt_n2_reading.html': """<script>
+window.__g132_err = []; window.addEventListener('error', e => window.__g132_err.push(String(e.message||e)));
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const out = { errs: window.__g132_err };
+    try {
+      const enBtn = document.querySelector('[id$="-en"]');
+      const jaBtn = document.querySelector('[id$="-ja"]');
+      const expTxt = document.querySelector('[id$="-explanation-text"]');
+      out.enActive = !!(enBtn && enBtn.className.includes('bg-[#283655]'));
+      out.jaActive = !!(jaBtn && jaBtn.className.includes('bg-[#283655]'));
+      out.expHasLatin = !!(expTxt && /[A-Za-z]{4,}/.test(expTxt.textContent || ''));
+      out.bodyText = (document.querySelector('header')||{}).textContent || '';
+      out.ok = true;
+    } catch (e) { out.errs.push(String(e)); }
+    const d = document.createElement('div'); d.id = '__g132_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+  }, 550);
+});
+</script></body>"""
+        }
+        class _G132Handler(http.server.SimpleHTTPRequestHandler):
+            def __init__(self, *a, **kw): super().__init__(*a, directory=REPO_ROOT, **kw)
+            def log_message(self, *a): pass
+            def do_GET(self):
+                _pth = self.path.split('?')[0]
+                if _pth in _g132_scripts:
+                    _raw = read_text(_pth.lstrip('/')).replace('</body>', _g132_scripts[_pth], 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_raw))); self.end_headers(); self.wfile.write(_raw); return
+                super().do_GET()
+        _srv132 = socketserver.TCPServer(('127.0.0.1', 0), _G132Handler)
+        _port132 = _srv132.server_address[1]
+        threading.Thread(target=_srv132.serve_forever, daemon=True).start()
+        try:
+            def _run_g132(path_q, win_sz='1280,900'):
+                with tempfile.TemporaryDirectory(prefix='chrome_g132_') as _pd132:
+                    _r = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={win_sz}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd132}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
+                         '--virtual-time-budget=3500', '--dump-dom', f'http://127.0.0.1:{_port132}{path_q}'],
+                        capture_output=True, text=True, timeout=25
+                    )
+                _m = re.search(r'<div id="__g132_res__">([\s\S]*?)</div>', _r.stdout)
+                return json.loads(_html132.unescape(_m.group(1))) if _m else None
+
+            _r_app = _run_g132('/app.html?__e2e_test=1')
+            if not _r_app or _r_app.get('errs') or not (
+                _r_app.get('initLang') == 'en' and _r_app.get('basicsTab') == 'Basics'
+                and _r_app.get('textCard') == 'Textbooks' and _r_app.get('loginBtn') == 'Log in'
+                and _r_app.get('homeSoon') == 'Soon' and _r_app.get('overflowPx', 999) <= 2
+                and _r_app.get('loginModalTitle') == 'Log in' and _r_app.get('loginPassLbl') == 'Password'
+                and _r_app.get('afterJaLang') == 'ja' and _r_app.get('afterJaStorage') == 'ja'
+                and _r_app.get('afterJaTab') == '基礎'
+                and _r_app.get('teacherLang') == 'ja' and _r_app.get('previewGeneralLang') == 'en'
+            ):
+                g132_issues.append(f"実Chrome E2E(app.html): {_r_app}")
+
+            _r_mp = _run_g132('/mypage.html?mode=self&__e2e_test=1', '360,780')
+            if not _r_mp or _r_mp.get('errs') or not (
+                _r_mp.get('title') == 'My Page' and _r_mp.get('back') == '← Back to Home'
+                and _r_mp.get('tabVocab') == 'My List' and _r_mp.get('tabSmart') == 'Smart Study'
+                and _r_mp.get('tabProg') == 'Progress' and _r_mp.get('profName') == 'Guest Learner'
+                and _r_mp.get('overflowPx', 999) <= 2
+            ):
+                g132_issues.append(f"実Chrome E2E(mypage.html 360px): {_r_mp}")
+
+            _r_kg = _run_g132('/business_keigo.html')
+            if not _r_kg or _r_kg.get('errs') or not (
+                'Back to Home' in (_r_kg.get('back') or '') and 'Business Keigo' in (_r_kg.get('title') or '')
+                and 'Furigana' in (_r_kg.get('furi') or '')
+            ):
+                g132_issues.append(f"実Chrome E2E(business_keigo.html): {_r_kg}")
+
+            _r_rd = _run_g132('/jlpt_n2_reading.html?__e2e_test=1')
+            if not _r_rd or _r_rd.get('errs') or not (
+                _r_rd.get('enActive') and not _r_rd.get('jaActive') and _r_rd.get('expHasLatin')
+                and 'JLPT N2 Reading Practice' in (_r_rd.get('bodyText') or '')
+            ):
+                g132_issues.append(f"実Chrome E2E(jlpt_n2_reading.html): {_r_rd}")
+        finally:
+            _srv132.shutdown()
+
+    if g132_issues:
+        fail("G132: 生徒画面デフォルト英語化（全画面UI言語統一・先生画面日本語維持・実Chrome E2E） (FIX-148)", "; ".join(g132_issues[:5]))
+    else:
+        ok("G132: 今生徒から見える全画面デフォルト英語化(auth.js共通UI言語・app.htmlポータル/全モーダル・mypage.html 360px無はみ出し・敬語・辞書・JLPT35教材＆読解/聴解英語解説デフォルト・日本語切替永続・先生画面日本語維持・public完全同期) OK (FIX-148)")
 
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)

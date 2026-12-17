@@ -6476,10 +6476,10 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
     <!-- Lower 3 Items: Language Toggle / Guide / FAQ (exact design-preview1 simple layout) -->
     <div style="display:flex; flex-direction:column; gap:4px;">
       <div class="dp-drawer-lang-row">
-        <span id="dp-drawer-lang-lbl">表示言語</span>
-        <div class="dp-drawer-lang-seg" role="group" aria-label="表示言語">
-          <button type="button" id="dp-drawer-lang-ja" class="dp-drawer-lang-btn is-active" onclick="dpSetLang('ja')">日本語</button>
-          <button type="button" id="dp-drawer-lang-en" class="dp-drawer-lang-btn" onclick="dpSetLang('en')">English</button>
+        <span id="dp-drawer-lang-lbl">Language</span>
+        <div class="dp-drawer-lang-seg" role="group" aria-label="Language">
+          <button type="button" id="dp-drawer-lang-ja" class="dp-drawer-lang-btn" onclick="dpSetLang('ja')">日本語</button>
+          <button type="button" id="dp-drawer-lang-en" class="dp-drawer-lang-btn is-active" onclick="dpSetLang('en')">English</button>
         </div>
       </div>
 
@@ -6510,11 +6510,11 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
 
   <div class="sidebar-footer">
     <div class="dp-drawer-legal-links">
-      <button type="button" class="dp-drawer-legal-btn" onclick="closeSidebar(); openModal('faq');">利用規約</button>
-      <button type="button" class="dp-drawer-legal-btn" onclick="closeSidebar(); openModal('faq');">個人情報保護方針</button>
-      <button type="button" class="dp-drawer-legal-btn" onclick="closeSidebar(); openModal('faq');">特定商取引法に基づく表記</button>
+      <button type="button" class="dp-drawer-legal-btn" onclick="closeSidebar(); openModal('faq');" data-dp-i18n="drawerTerms">利用規約</button>
+      <button type="button" class="dp-drawer-legal-btn" onclick="closeSidebar(); openModal('faq');" data-dp-i18n="drawerPrivacy">個人情報保護方針</button>
+      <button type="button" class="dp-drawer-legal-btn" onclick="closeSidebar(); openModal('faq');" data-dp-i18n="drawerLegal">特定商取引法に基づく表記</button>
     </div>
-    <span style="font-size:0.68rem; color:#6E7B91;">© 日本語アプリ</span>
+    <span style="font-size:0.68rem; color:#6E7B91;" data-dp-i18n="drawerCopyright">© 日本語アプリ</span>
   </div>
 </aside>
 
@@ -6643,13 +6643,13 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#283655" stroke-width="2.1" style="flex-shrink:0;"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
       <input id="dp-header-search-input" type="search" enterkeyhint="search" placeholder="単語検索（日本語・読み方・英語で検索）" />
       <div class="dp-search-icons">
-        <button type="button" disabled aria-disabled="true" title="手書き漢字検索（準備中）" class="dp-cs-icon-btn">
+        <button type="button" id="dp-search-ico-hand" disabled aria-disabled="true" title="手書き漢字検索（準備中）" class="dp-cs-icon-btn">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
         </button>
-        <button type="button" disabled aria-disabled="true" title="カメラ検索（準備中）" class="dp-cs-icon-btn">
+        <button type="button" id="dp-search-ico-cam" disabled aria-disabled="true" title="カメラ検索（準備中）" class="dp-cs-icon-btn">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
         </button>
-        <button type="button" disabled aria-disabled="true" title="音声検索（準備中）" class="dp-cs-icon-btn">
+        <button type="button" id="dp-search-ico-mic" disabled aria-disabled="true" title="音声検索（準備中）" class="dp-cs-icon-btn">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
         </button>
       </div>
@@ -6680,12 +6680,12 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
       </button>
 
       <!-- 未ログイン時のみ表示する静かなログインボタン（ログイン後は非表示にしてヘッダーをdesign-preview1と完全一致に！） -->
-      <button type="button" id="dp-header-login-btn" class="dp-util-btn" onclick="window.AppAuth ? window.AppAuth.openLoginModal() : null" title="ログイン">
-        <span>ログイン</span>
+      <button type="button" id="dp-header-login-btn" class="dp-util-btn" onclick="window.AppAuth ? window.AppAuth.openLoginModal() : null" title="Log in">
+        <span data-dp-i18n="btnLogin">ログイン</span>
       </button>
 
       <!-- design-preview1 同一の ? 使い方ガイド & 設定アイコン -->
-      <button type="button" class="dp-circle-btn is-help dp-util-hide-mob" onclick="openModal('notice')" title="使い方ガイド・お知らせ">?</button>
+      <button type="button" id="dp-header-help-btn" class="dp-circle-btn is-help dp-util-hide-mob" onclick="openModal('notice')" title="使い方ガイド・お知らせ">?</button>
       <a href="mypage.html" class="dp-circle-btn dp-util-hide-mob" id="top-user-chip" title="設定・マイページ">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
       </a>
@@ -7632,25 +7632,25 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
         <div class="um2-brand">
           <div class="um2-brand-left">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-            <span>マイリスト</span>
+            <span data-dp-i18n="mpMylistTitle">マイリスト</span>
           </div>
           <span class="um2-nav-cnt" id="unified-mylist-count">0</span>
         </div>
 
         <div class="um2-nav-group">
-          <div class="um2-nav-title"><span>ステータス</span></div>
+          <div class="um2-nav-title"><span data-dp-i18n="um2Status">ステータス</span></div>
           <div id="um2-nav-status"></div>
         </div>
 
         <div class="um2-nav-group">
-          <div class="um2-nav-title"><span>教材</span></div>
+          <div class="um2-nav-title"><span data-dp-i18n="um2Materials">教材</span></div>
           <div id="um2-nav-category"></div>
         </div>
 
         <div class="um2-nav-group">
           <div class="um2-nav-title">
-            <span>フォルダ</span>
-            <button type="button" class="um2-icon-btn" onclick="createUnifiedMylistFolder()" title="新規フォルダを作成">
+            <span data-dp-i18n="um2Folders">フォルダ</span>
+            <button type="button" id="um2-new-folder-btn" class="um2-icon-btn" onclick="createUnifiedMylistFolder()" title="新規フォルダを作成">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
             </button>
           </div>
@@ -7664,10 +7664,10 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
         <div class="um2-mobile-bar">
           <button type="button" class="um2-util-btn" onclick="toggleUm2MobileSidebar()">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-            <span>絞り込み・フォルダ</span>
+            <span data-dp-i18n="um2MobFilter">絞り込み・フォルダ</span>
           </button>
           <span id="um2-mobile-crumb" style="font-size:0.78rem; font-weight:700; color:#64748B;">すべて</span>
-          <button type="button" class="um2-icon-btn" onclick="closeModal('mylist')" aria-label="閉じる">
+          <button type="button" class="um2-icon-btn" onclick="closeModal('mylist')" aria-label="Close">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
         </div>
@@ -7685,14 +7685,14 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
             <div class="um2-seg">
               <button type="button" class="um2-seg-btn active" id="um2-mode-list" onclick="setUm2Mode('list')">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
-                <span>一覧</span>
+                <span data-dp-i18n="um2List">一覧</span>
               </button>
               <button type="button" class="um2-seg-btn" id="um2-mode-card" onclick="setUm2Mode('card')">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg>
-                <span>カード学習</span>
+                <span data-dp-i18n="um2CardStudy">カード学習</span>
               </button>
             </div>
-            <button type="button" class="um2-icon-btn um2-header-close-pc" onclick="closeModal('mylist')" aria-label="閉じる">
+            <button type="button" class="um2-icon-btn um2-header-close-pc" onclick="closeModal('mylist')" aria-label="Close">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
             </button>
           </div>
@@ -7712,7 +7712,7 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
             </button>
             <button type="button" class="um2-navy-btn" id="um2-copy-ask-btn" style="display:none; padding:6px 12px;" onclick="copyUm2AskList()">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              <span>質問リストをコピー</span>
+              <span data-dp-i18n="um2CopyAsk">質問リストをコピー</span>
             </button>
           </div>
           <!-- JLPT 選択時のみ展開する分野・級フィルター -->
@@ -7721,7 +7721,7 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
 
         <!-- リスト本文エリア（折りたたみフラッシュカード形式） -->
         <div class="um2-list-area" id="unified-mylist-items-container">
-          <div style="text-align:center; padding:44px; color:#94A3B8; font-size:0.85rem;">読み込み中...</div>
+          <div style="text-align:center; padding:44px; color:#94A3B8; font-size:0.85rem;">Loading...</div>
         </div>
 
         <!-- カード学習モードエリア -->
@@ -7730,8 +7730,8 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
         <!-- フッター -->
         <div class="um2-footer">
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <a href="index.html" class="um2-ghost-link">フラッシュカードを開く</a>
-            <a href="mypage.html" class="um2-ghost-link">マイページ</a>
+            <a href="index.html" class="um2-ghost-link" data-dp-i18n="um2OpenFc">フラッシュカードを開く</a>
+            <a href="mypage.html" class="um2-ghost-link" data-dp-i18n="tabMypage">マイページ</a>
           </div>
           <button type="button" class="um2-navy-btn" id="um2-footer-primary" onclick="setUm2Mode(um2State.mode === 'card' ? 'list' : 'card')">
             カードで復習
@@ -8279,11 +8279,11 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
   <div class="app-modal-box lesson-viewer-box">
     <div class="lesson-viewer-header">
       <div class="lesson-viewer-header-left" style="display:flex; align-items:center; gap:10px; min-width:0; flex:1;">
-        <button type="button" onclick="closeLessonViewer(true)" class="lesson-viewer-back-btn">
+        <button type="button" id="lesson-viewer-back-btn" onclick="closeLessonViewer(true)" class="lesson-viewer-back-btn" data-dp-i18n="lvBack">
           ← テキスト一覧に戻る
         </button>
         <span id="lesson-viewer-stage-badge" class="lesson-viewer-stage-badge">STAGE 5 - LESSON 2</span>
-        <span id="lesson-viewer-title" style="font-size:0.95rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#FFFFFF;">テキスト教材</span>
+        <span id="lesson-viewer-title" style="font-size:0.95rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#FFFFFF;">Textbook</span>
       </div>
       <div class="lesson-viewer-header-right" style="display:flex; align-items:center; gap:8px; flex-shrink:0; flex-wrap:wrap;">
         <button type="button" id="lesson-viewer-script-btn" data-teacher-display="inline-flex" class="lesson-viewer-ctrl-btn teacher-only-lesson-hub teacher-strict-only" style="display:none; background:#ECFDF5; color:#065F46; border-color:#6EE7B7;" onclick="openCurrentLessonScriptWindow()" title="この課の先生用カンペ・教え方台本を画面共有しない別ウィンドウで開きます（先生のみ表示）">
@@ -8301,8 +8301,8 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
         <div class="lesson-viewer-lang-wrap">
           <span style="font-size:0.82rem;">🌐</span>
           <select id="lesson-viewer-lang-select" class="lesson-viewer-lang-select" onchange="changeLessonViewerLang(this.value)">
-            <option value="en">English Only</option>
-            <option value="ko" selected>한국어</option>
+            <option value="en" selected>English Only</option>
+            <option value="ko">한국어</option>
             <option value="zhcn">简体中文</option>
             <option value="zhtw">繁體中文</option>
             <option value="cant">粵語（香港）</option>
@@ -8310,11 +8310,11 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
             <option value="all">All / 全言語</option>
           </select>
         </div>
-        <button type="button" class="lesson-viewer-ctrl-btn" onclick="printLessonViewerPDF()" title="A4横形式でPDF保存">
+        <button type="button" class="lesson-viewer-ctrl-btn" onclick="printLessonViewerPDF()" title="Save PDF" data-dp-i18n="lvPdf">
           📥 PDF保存
         </button>
-        <a id="lesson-viewer-external" href="#" target="_blank" rel="noopener noreferrer" class="lesson-viewer-ctrl-btn" title="ブラウザの別タブで開く">
-          <span>別タブで開く</span>
+        <a id="lesson-viewer-external" href="#" target="_blank" rel="noopener noreferrer" class="lesson-viewer-ctrl-btn" title="Open in new tab">
+          <span data-dp-i18n="lvExt">別タブで開く</span>
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
         </a>
         <button type="button" class="app-modal-close lesson-viewer-close-btn" style="color:#E0F4F7; background:transparent; border:none; font-size:1.35rem; cursor:pointer; line-height:1; padding:0 4px;" onclick="closeLessonViewer(false)" aria-label="閉じる">✕</button>
@@ -8901,10 +8901,10 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
   <div class="app-modal-box" style="max-width:960px; width:95%; max-height:92vh; display:flex; flex-direction:column; overflow:hidden;">
     <div class="app-modal-header" style="display:flex; align-items:center; justify-content:space-between; background:linear-gradient(135deg, #1486AD 0%, #0D6380 100%); color:white; padding:12px 18px; flex-shrink:0;">
       <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-        <button onclick="closeModal('weakness')" style="background:rgba(255,255,255,0.22); border:1.5px solid rgba(255,255,255,0.45); color:white; padding:6px 14px; border-radius:20px; font-weight:800; font-size:0.84rem; cursor:pointer; display:inline-flex; align-items:center; gap:4px;">
+        <button onclick="closeModal('weakness')" style="background:rgba(255,255,255,0.22); border:1.5px solid rgba(255,255,255,0.45); color:white; padding:6px 14px; border-radius:20px; font-weight:800; font-size:0.84rem; cursor:pointer; display:inline-flex; align-items:center; gap:4px;" data-dp-i18n="weakBack">
           ← ホームに戻る (Home)
         </button>
-        <div class="app-modal-title" style="color:white; font-size:1.12rem; font-weight:800;">🎯 苦手克服（助詞徹底攻略・動詞活用・オノマトペ）</div>
+        <div class="app-modal-title" style="color:white; font-size:1.12rem; font-weight:800;" data-dp-i18n="weakTitle">🎯 苦手克服（助詞徹底攻略・動詞活用・オノマトペ）</div>
         <button type="button" class="furigana-toggle-btn active" onclick="toggleFurigana()" style="background:rgba(255,255,255,0.22); border:1.5px solid rgba(255,255,255,0.45); color:white; padding:4px 10px; border-radius:16px; font-weight:800; font-size:0.78rem; cursor:pointer; display:inline-flex; align-items:center; gap:4px;">
           <span class="furigana-status-dot"></span>
           <span class="furigana-btn-text">ふりがな ON</span>
@@ -8915,9 +8915,9 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
 
     <div style="background:#FFFFFF; border-bottom:2px solid #E2ECF2; padding:10px 18px; flex-shrink:0;">
       <div class="modal-tab-bar" style="border-bottom:none; padding-bottom:0;">
-        <button class="modal-tab-btn active" id="btn-weakness-particles" onclick="switchWeaknessTab('particles')">🔥 助詞徹底攻略（は・が・に・で・を）</button>
-        <button class="modal-tab-btn" id="btn-weakness-verbs" onclick="switchWeaknessTab('verbs')">🔄 動詞活用マスター (Verb Conjugation)</button>
-        <button class="modal-tab-btn" id="btn-weakness-onomatopoeia" onclick="switchWeaknessTab('onomatopoeia')">✨ オノマトペ図鑑 (Onomatopoeia)</button>
+        <button class="modal-tab-btn active" id="btn-weakness-particles" onclick="switchWeaknessTab('particles')" data-dp-i18n="weakTabParticles">🔥 助詞徹底攻略（は・が・に・で・を）</button>
+        <button class="modal-tab-btn" id="btn-weakness-verbs" onclick="switchWeaknessTab('verbs')" data-dp-i18n="weakTabVerbs">🔄 動詞活用マスター (Verb Conjugation)</button>
+        <button class="modal-tab-btn" id="btn-weakness-onomatopoeia" onclick="switchWeaknessTab('onomatopoeia')" data-dp-i18n="weakTabOnom">✨ オノマトペ図鑑 (Onomatopoeia)</button>
       </div>
     </div>
 
@@ -8948,21 +8948,21 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
 <div class="app-modal-overlay" id="modal-faq" onclick="closeModalOnBg(event, 'faq')">
   <div class="app-modal-box" style="max-width:560px; border-radius:16px; border:1px solid #D9DFEA; overflow:hidden;">
     <div style="background:#FFFFFF; color:#1E1F26; padding:16px 20px; border-bottom:1px solid #D9DFEA; display:flex; align-items:center; justify-content:space-between;">
-      <div style="font-size:1rem; font-weight:800;">よくある質問（FAQ）</div>
-      <button type="button" onclick="closeModal('faq')" style="background:transparent; border:none; color:#6E7B91; font-size:0.84rem; font-weight:700; cursor:pointer; padding:4px 8px;">閉じる ×</button>
+      <div style="font-size:1rem; font-weight:800;" data-dp-i18n="faqTitle">よくある質問（FAQ）</div>
+      <button type="button" onclick="closeModal('faq')" style="background:transparent; border:none; color:#6E7B91; font-size:0.84rem; font-weight:700; cursor:pointer; padding:4px 8px;" data-dp-i18n="modalClose">閉じる ×</button>
     </div>
     <div style="padding:18px 20px; overflow-y:auto; display:flex; flex-direction:column; gap:10px; font-size:0.84rem; line-height:1.65; color:#1E1F26; background:#FFFFFF;">
       <div style="border:1px solid #D9DFEA; border-radius:12px; padding:13px 15px; background:#F5F7FA;">
-        <div style="font-weight:800; color:#283655;">Q. 生徒IDはどこからログインできますか？</div>
-        <div style="margin-top:4px; color:#4D648D;">左上の三本線メニュー内の「マイアカウント」、または画面右上の「ログイン」ボタンから、先生から案内されたIDとパスワードでログインできます。</div>
+        <div style="font-weight:800; color:#283655;" data-dp-i18n="faqQ1">Q. 生徒IDはどこからログインできますか？</div>
+        <div style="margin-top:4px; color:#4D648D;" data-dp-i18n="faqA1">左上の三本線メニュー内の「マイアカウント」、または画面右上の「ログイン」ボタンから、先生から案内されたIDとパスワードでログインできます。</div>
       </div>
       <div style="border:1px solid #D9DFEA; border-radius:12px; padding:13px 15px; background:#F5F7FA;">
-        <div style="font-weight:800; color:#283655;">Q. 保存した単語はどこで復習できますか？</div>
-        <div style="margin-top:4px; color:#4D648D;">三本線メニューの「マイリスト」から、フラッシュカード・テキスト・JLPT・ライティングで保存した単語や表現をまとめて一覧確認・カード復習できます。</div>
+        <div style="font-weight:800; color:#283655;" data-dp-i18n="faqQ2">Q. 保存した単語はどこで復習できますか？</div>
+        <div style="margin-top:4px; color:#4D648D;" data-dp-i18n="faqA2">三本線メニューの「マイリスト」から、フラッシュカード・テキスト・JLPT・ライティングで保存した単語や表現をまとめて一覧確認・カード復習できます。</div>
       </div>
       <div style="border:1px solid #D9DFEA; border-radius:12px; padding:13px 15px; background:#F5F7FA;">
-        <div style="font-weight:800; color:#283655;">Q. スマホとPCで学習データは同期されますか？</div>
-        <div style="margin-top:4px; color:#4D648D;">はい。生徒アカウントでログインすると、マイリストや学習進捗はクラウドへ自動保存され、スマホ・タブレット・PCのどれからでも続きを学べます。</div>
+        <div style="font-weight:800; color:#283655;" data-dp-i18n="faqQ3">Q. スマホとPCで学習データは同期されますか？</div>
+        <div style="margin-top:4px; color:#4D648D;" data-dp-i18n="faqA3">はい。生徒アカウントでログインすると、マイリストや学習進捗はクラウドへ自動保存され、スマホ・タブレット・PCのどれからでも続きを学べます。</div>
       </div>
     </div>
   </div>
@@ -8972,17 +8972,17 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
 <div class="app-modal-overlay" id="modal-notice" onclick="closeModalOnBg(event, 'notice')">
   <div class="app-modal-box" style="max-width:560px;">
     <div class="app-modal-header">
-      <div class="app-modal-title">📢 お知らせ・更新情報</div>
+      <div class="app-modal-title" data-dp-i18n="noticeTitle">📢 お知らせ・更新情報</div>
       <button class="app-modal-close" onclick="closeModal('notice')">✕</button>
     </div>
     <div class="app-modal-body" style="font-size:0.9rem; line-height:1.7;">
       <div style="background:#F0FDF4; border:1px solid #86EFAC; border-radius:10px; padding:12px 16px; margin-bottom:12px;">
-        <strong style="color:#166534;">✨ Gemini 3.5 リアルAI会話特訓をリリース！</strong>
-        <div style="font-size:0.82rem; color:#475569; margin-top:2px;">タメ口・同僚・敬語の3ペルソナと自由に日本語対話が可能になりました。音声再生も完備！</div>
+        <strong style="color:#166534;" data-dp-i18n="notice1T">✨ ステップ式テキスト＆フラッシュカード連動</strong>
+        <div style="font-size:0.82rem; color:#475569; margin-top:2px;" data-dp-i18n="notice1D">Pre〜Stage 14の全78レッスンと2,217語の音声つきフラッシュカード・マイリストをシームレスに学習できます。</div>
       </div>
       <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:12px 16px;">
-        <strong style="color:#334155;">✍️ JLPT公式準拠 毎日漢字書き取りテスト完備</strong>
-        <div style="font-size:0.82rem; color:#475569; margin-top:2px;">N5（10日）〜N1（30日）までの全1,180問にふりがな・英訳・Google TTSを搭載しました。</div>
+        <strong style="color:#334155;" data-dp-i18n="notice2T">✍️ JLPT N5〜N1 全対策＆毎日漢字書き取りテスト</strong>
+        <div style="font-size:0.82rem; color:#475569; margin-top:2px;" data-dp-i18n="notice2D">N5〜N1の単語・文法・読解・聴解・模試と、かな・漢字の書き取り練習＆印刷用PDFシートを完備しています。</div>
       </div>
     </div>
   </div>
@@ -9007,7 +9007,7 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
 <!-- Footer -->
 <footer>
   <p>© Japanese Learning App · All rights reserved.</p>
-  <p style="margin-top:4px;">体系的日本語カリキュラム · 健全な学習環境を提供しています</p>
+  <p style="margin-top:4px;" data-dp-i18n="footerTagline">体系的日本語カリキュラム · 健全な学習環境を提供しています</p>
   <div id="app-data-attribution" style="max-width:860px; margin:12px auto 0; font-size:0.72rem; line-height:1.65; color:#64748B; text-align:left; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:10px 14px;">
     <strong>Data Attribution &amp; Licenses:</strong>
     Dictionary &amp; Kanji data include
@@ -9023,23 +9023,23 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
-<script src="database/class_vocab_data.js?v=20261216_2105"></script>
-<script src="database/jlpt_vocab_all.js?v=20261216_2105" async fetchpriority="low"></script>
-<script src="database/modern_slang_data.js?v=20261216_2105"></script>
-<script src="database/dictionary_data.js?v=20261216_2105" async fetchpriority="low"></script>
-<script src="js/smart_dictionary.js?v=20261216_2105"></script>
-<script src="js/data.js?v=20261216_2105"></script>
-<script src="auth.js?v=20261216_2105"></script>
-<script src="user_progress.js?v=20261216_2105"></script>
-<script src="js/lesson_hub.js?v=20261216_2105"></script>
+<script src="database/class_vocab_data.js?v=20261217_1755"></script>
+<script src="database/jlpt_vocab_all.js?v=20261217_1755" async fetchpriority="low"></script>
+<script src="database/modern_slang_data.js?v=20261217_1755"></script>
+<script src="database/dictionary_data.js?v=20261217_1755" async fetchpriority="low"></script>
+<script src="js/smart_dictionary.js?v=20261217_1755"></script>
+<script src="js/data.js?v=20261217_1755"></script>
+<script src="auth.js?v=20261217_1755"></script>
+<script src="user_progress.js?v=20261217_1755"></script>
+<script src="js/lesson_hub.js?v=20261217_1755"></script>
 
-<script src="database/kanji_practice_sheets_data.js?v=20261216_2105"></script>
-<script src="database/kanji_writing_quiz_data.js?v=20261216_2105"></script>
-<script src="database/kanji_daily_quiz_dataset.js?v=20261216_2105" defer onload="if(window._onKanjiDailyDataReady) window._onKanjiDailyDataReady();"></script>
-<script src="database/jlpt_kanji_data.js?v=20261216_2105"></script>
-<script src="js/kanji_engine.js?v=20261216_2105"></script>
+<script src="database/kanji_practice_sheets_data.js?v=20261217_1755"></script>
+<script src="database/kanji_writing_quiz_data.js?v=20261217_1755"></script>
+<script src="database/kanji_daily_quiz_dataset.js?v=20261217_1755" defer onload="if(window._onKanjiDailyDataReady) window._onKanjiDailyDataReady();"></script>
+<script src="database/jlpt_kanji_data.js?v=20261217_1755"></script>
+<script src="js/kanji_engine.js?v=20261217_1755"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" async fetchpriority="low"></script>
-<script src="js/kana_print_sheet_engine.js?v=20261216_2105"></script>
+<script src="js/kana_print_sheet_engine.js?v=20261217_1755"></script>
 
 <script>
 
@@ -9068,7 +9068,10 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
       btn.setAttribute('aria-pressed', isFuriganaEnabled ? 'true' : 'false');
       const textSpan = btn.querySelector('.furigana-btn-text');
       if (textSpan) {
-        textSpan.textContent = isFuriganaEnabled ? 'ふりがな ON' : 'ふりがな OFF';
+        const isEn = (typeof window.dpGetLang === 'function' && window.dpGetLang() === 'en');
+        textSpan.textContent = isEn
+          ? (isFuriganaEnabled ? 'Furigana ON' : 'Furigana OFF')
+          : (isFuriganaEnabled ? 'ふりがな ON' : 'ふりがな OFF');
       }
     });
 
@@ -9261,13 +9264,15 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
       const auth = window.AppAuth;
       const cur = auth && typeof auth.getCurrentStudent === 'function' ? auth.getCurrentStudent() : null;
       const loggedIn = !!(auth && typeof auth.isLoggedIn === 'function' && auth.isLoggedIn());
+      const isEnUi = (typeof window.dpGetLang === 'function' && window.dpGetLang() === 'en');
       if (nameEl && subEl) {
         if (loggedIn && cur && cur.name) {
           nameEl.textContent = cur.name;
-          subEl.textContent = (auth.hasTeacherSession && auth.hasTeacherSession()) ? '先生アカウント・設定' : 'アカウント設定・切替';
+          const isT = !!(auth.isTeacher && auth.isTeacher());
+          subEl.textContent = isT ? '先生アカウント・設定' : (isEnUi ? 'Account & Switch' : 'アカウント設定・切替');
         } else {
-          nameEl.textContent = (window.dpGetLang && window.dpGetLang() === 'en') ? 'My Account' : 'マイアカウント';
-          subEl.textContent = (window.dpGetLang && window.dpGetLang() === 'en') ? 'Log in / Account settings' : 'ログイン・アカウント管理';
+          nameEl.textContent = isEnUi ? 'My Account' : 'マイアカウント';
+          subEl.textContent = isEnUi ? 'Log in / Account settings' : 'ログイン・アカウント管理';
         }
       }
     } catch (e) {}
@@ -11606,11 +11611,14 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     const fBtn = document.getElementById('lesson-viewer-furigana-btn');
     const lSel = document.getElementById('lesson-viewer-lang-select');
     const isFuriganaOff = document.body.classList.contains('furigana-off') || localStorage.getItem('jp_furigana_off') === '1';
-    const curLang = localStorage.getItem('jp_textbook_lang') || 'ko';
+    const curLang = localStorage.getItem('jp_textbook_lang') || 'en';
+    const isEnUi = (typeof window.dpGetLang === 'function' && window.dpGetLang() === 'en');
 
     if (fBtn) {
       fBtn.classList.toggle('active', isFuriganaOff);
-      fBtn.textContent = isFuriganaOff ? 'ふりがな: OFF' : 'ふりがな: ON';
+      fBtn.textContent = isEnUi
+        ? (isFuriganaOff ? 'Furigana: OFF' : 'Furigana: ON')
+        : (isFuriganaOff ? 'ふりがな: OFF' : 'ふりがな: ON');
     }
     if (lSel && lSel.value !== curLang) {
       lSel.value = curLang;
@@ -13271,23 +13279,28 @@ Advice: Explanation in ${targetLangName} why it is corrected.
 
     const fb = document.getElementById('particle-quiz-feedback');
     if (fb) {
+      const isEnUi = (typeof window.dpGetLang === 'function' && window.dpGetLang() === 'en');
       fb.style.display = 'block';
       fb.innerHTML = `
         <div style="background:${isCorrect ? '#ECFDF5' : '#FEF2F2'}; border:2px solid ${isCorrect ? '#86EFAC' : '#FCA5A5'}; border-radius:14px; padding:16px 18px; margin-top:14px;">
           <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
             <div style="font-size:1.05rem; font-weight:900; color:${isCorrect ? '#15803D' : '#B91C1C'};">
-              ${isCorrect ? `⭕ 正解！【 ${q.ans} 】 (Correct!)` : `❌ 不正解… 正解は【 ${q.ans} 】です`}
+              ${isEnUi
+                ? (isCorrect ? `⭕ Correct! 【 ${q.ans} 】` : `❌ Incorrect… The answer is 【 ${q.ans} 】`)
+                : (isCorrect ? `⭕ 正解！【 ${q.ans} 】 (Correct!)` : `❌ 不正解… 正解は【 ${q.ans} 】です`)}
             </div>
             <button onclick="playGoogleTTS('${q.speech}')" style="background:white; border:1px solid #93C5FD; color:#1D4ED8; padding:4px 12px; border-radius:8px; font-size:0.82rem; font-weight:800; cursor:pointer;">
-              🔊 正解文を聞く (Listen)
+              ${isEnUi ? '🔊 Listen' : '🔊 正解文を聞く (Listen)'}
             </button>
           </div>
           <div style="font-size:0.9rem; color:#1E293B; line-height:1.6; font-weight:600;">
-            💡 <strong>なぜ100%「${q.ans}」なのか：</strong><br>${q.reason}
+            💡 <strong>${isEnUi ? `Why it must be "${q.ans}":` : `なぜ100%「${q.ans}」なのか：`}</strong><br>${q.reason}
           </div>
           <div style="display:flex; justify-content:flex-end; margin-top:12px;">
             <button onclick="nextParticleQuizQuestion()" style="background:#1486AD; color:white; border:none; padding:10px 22px; border-radius:10px; font-weight:800; font-size:0.92rem; cursor:pointer; box-shadow:0 3px 8px rgba(20,134,173,0.25);">
-              ${particleQuizIndex < particleQuizList.length - 1 ? '次の問題へ (Next) ▶' : '結果を見る (View Results) 🎉'}
+              ${isEnUi
+                ? (particleQuizIndex < particleQuizList.length - 1 ? 'Next Question ▶' : 'View Results 🎉')
+                : (particleQuizIndex < particleQuizList.length - 1 ? '次の問題へ (Next) ▶' : '結果を見る (View Results) 🎉')}
             </button>
           </div>
         </div>
@@ -13304,22 +13317,23 @@ Advice: Explanation in ${targetLangName} why it is corrected.
   function renderWeaknessTabContent() {
     const container = document.getElementById('weakness-tab-content');
     if (!container) return;
+    const isEnUi = (typeof window.dpGetLang === 'function' && window.dpGetLang() === 'en');
 
     if (currentWeaknessTab === 'verbs') {
       container.innerHTML = `
         <div style="background:white; border:1.5px solid var(--border-soft); border-radius:16px; padding:18px 20px;">
-          <div style="font-weight:800; font-size:1.05rem; color:var(--kobe-blue); margin-bottom:6px;">🔄 動詞の主要活用マスター表 (Essential Verb Conjugations)</div>
-          <div style="font-size:0.84rem; color:#64748B; margin-bottom:14px;">1グループ（五段）・2グループ（一段）・3グループ（不規則）の最重要動詞活用一覧です。</div>
+          <div style="font-weight:800; font-size:1.05rem; color:var(--kobe-blue); margin-bottom:6px;">${isEnUi ? '🔄 Essential Verb Conjugations' : '🔄 動詞の主要活用マスター表 (Essential Verb Conjugations)'}</div>
+          <div style="font-size:0.84rem; color:#64748B; margin-bottom:14px;">${isEnUi ? 'Key conjugations for Group 1 (Godan), Group 2 (Ichidan), and Group 3 (Irregular) verbs.' : '1グループ（五段）・2グループ（一段）・3グループ（不規則）の最重要動詞活用一覧です。'}</div>
           <div style="overflow-x:auto;">
             <table style="width:100%; border-collapse:collapse; font-size:0.88rem; text-align:left;">
               <thead>
                 <tr style="background:#F1F5F9; color:#334155;">
-                  <th style="padding:10px; border:1px solid #E2E8F0;">グループ</th>
-                  <th style="padding:10px; border:1px solid #E2E8F0;">辞書形 (Dict)</th>
-                  <th style="padding:10px; border:1px solid #E2E8F0;">ます形 (Polite)</th>
-                  <th style="padding:10px; border:1px solid #E2E8F0; color:#D97706;">て形 (Te-form)</th>
-                  <th style="padding:10px; border:1px solid #E2E8F0; color:#DC2626;">ない形 (Negative)</th>
-                  <th style="padding:10px; border:1px solid #E2E8F0; color:#059669;">可能形 (Potential)</th>
+                  <th style="padding:10px; border:1px solid #E2E8F0;">${isEnUi ? 'Group' : 'グループ'}</th>
+                  <th style="padding:10px; border:1px solid #E2E8F0;">${isEnUi ? 'Dictionary' : '辞書形 (Dict)'}</th>
+                  <th style="padding:10px; border:1px solid #E2E8F0;">${isEnUi ? 'Masu-form' : 'ます形 (Polite)'}</th>
+                  <th style="padding:10px; border:1px solid #E2E8F0; color:#D97706;">${isEnUi ? 'Te-form' : 'て形 (Te-form)'}</th>
+                  <th style="padding:10px; border:1px solid #E2E8F0; color:#DC2626;">${isEnUi ? 'Negative' : 'ない形 (Negative)'}</th>
+                  <th style="padding:10px; border:1px solid #E2E8F0; color:#059669;">${isEnUi ? 'Potential' : '可能形 (Potential)'}</th>
                   <th style="padding:10px; border:1px solid #E2E8F0;">Meaning</th>
                 </tr>
               </thead>
@@ -13373,13 +13387,13 @@ Advice: Explanation in ${targetLangName} why it is corrected.
         <!-- 対決グループ切替ピル -->
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;">
           <button onclick="setParticleGuideGroup('wa_ga')" style="padding:9px 16px; border-radius:12px; font-weight:800; font-size:0.9rem; cursor:pointer; border:2px solid ${currentParticleGuideGroup === 'wa_ga' ? '#1D4ED8' : '#CBD5E1'}; background:${currentParticleGuideGroup === 'wa_ga' ? '#EFF6FF' : 'white'}; color:${currentParticleGuideGroup === 'wa_ga' ? '#1D4ED8' : '#475569'};">
-            🥊 対決①：「は」vs「が」 (5大鉄則)
+            ${isEnUi ? '🥊 Battle 1: は vs が (5 Core Rules)' : '🥊 対決①：「は」vs「が」 (5大鉄則)'}
           </button>
           <button onclick="setParticleGuideGroup('ni_de')" style="padding:9px 16px; border-radius:12px; font-weight:800; font-size:0.9rem; cursor:pointer; border:2px solid ${currentParticleGuideGroup === 'ni_de' ? '#059669' : '#CBD5E1'}; background:${currentParticleGuideGroup === 'ni_de' ? '#ECFDF5' : 'white'}; color:${currentParticleGuideGroup === 'ni_de' ? '#059669' : '#475569'};">
-            🥊 対決②：「に」vs「で」 (5大鉄則)
+            ${isEnUi ? '🥊 Battle 2: に vs で (5 Core Rules)' : '🥊 対決②：「に」vs「で」 (5大鉄則)'}
           </button>
           <button onclick="setParticleGuideGroup('wo_ga_ni')" style="padding:9px 16px; border-radius:12px; font-weight:800; font-size:0.9rem; cursor:pointer; border:2px solid ${currentParticleGuideGroup === 'wo_ga_ni' ? '#7C3AED' : '#CBD5E1'}; background:${currentParticleGuideGroup === 'wo_ga_ni' ? '#F5F3FF' : 'white'}; color:${currentParticleGuideGroup === 'wo_ga_ni' ? '#7C3AED' : '#475569'};">
-            🥊 対決③：「を」vs「が・に」 (4大鉄則)
+            ${isEnUi ? '🥊 Battle 3: を vs が/に (4 Core Rules)' : '🥊 対決③：「を」vs「が・に」 (4大鉄則)'}
           </button>
         </div>
 
@@ -13419,14 +13433,14 @@ Advice: Explanation in ${targetLangName} why it is corrected.
               <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px;">
                 <div style="background:#F0FDF4; border:1.5px solid #86EFAC; border-radius:12px; padding:12px 14px; display:flex; flex-direction:column; justify-content:space-between; gap:6px;">
                   <div style="display:flex; align-items:center; justify-content:space-between;">
-                    <span style="background:#16A34A; color:white; font-size:0.72rem; font-weight:800; padding:2px 8px; border-radius:5px;">⭕ 100%確定の正解例文</span>
-                    <button onclick="playGoogleTTS('${r.okSpeech}')" style="background:white; border:1px solid #86EFAC; color:#15803D; border-radius:8px; padding:3px 10px; font-size:0.8rem; font-weight:800; cursor:pointer;">🔊 音声</button>
+                    <span style="background:#16A34A; color:white; font-size:0.72rem; font-weight:800; padding:2px 8px; border-radius:5px;">${isEnUi ? '⭕ Correct Example' : '⭕ 100%確定の正解例文'}</span>
+                    <button onclick="playGoogleTTS('${r.okSpeech}')" style="background:white; border:1px solid #86EFAC; color:#15803D; border-radius:8px; padding:3px 10px; font-size:0.8rem; font-weight:800; cursor:pointer;">${isEnUi ? '🔊 Audio' : '🔊 音声'}</button>
                   </div>
                   <div style="font-size:1.05rem; font-weight:700; color:#065F46; line-height:2.0;">${r.okJp}</div>
                   <div style="font-size:0.8rem; color:#15803D;">${r.okEn}</div>
                 </div>
                 <div style="background:#FEF2F2; border:1.5px solid #FECACA; border-radius:12px; padding:12px 14px; display:flex; flex-direction:column; justify-content:center; gap:6px;">
-                  <span style="background:#EF4444; color:white; font-size:0.72rem; font-weight:800; padding:2px 8px; border-radius:5px; align-self:flex-start;">❌ よくある間違い (NG)</span>
+                  <span style="background:#EF4444; color:white; font-size:0.72rem; font-weight:800; padding:2px 8px; border-radius:5px; align-self:flex-start;">${isEnUi ? '❌ Common Mistake (NG)' : '❌ よくある間違い (NG)'}</span>
                   <div style="font-size:0.95rem; font-weight:700; color:#991B1B; text-decoration:line-through;">${r.ngJp}</div>
                 </div>
               </div>
@@ -13437,8 +13451,8 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     } else if (currentParticleSubMode === 'pairs') {
       subHtml = `
         <div style="background:white; border:1.5px solid #CBD5E1; border-radius:16px; padding:16px 20px; margin-bottom:16px;">
-          <div style="font-size:1.05rem; font-weight:900; color:#0F172A; margin-bottom:4px;">⚡ 同じ単語で助詞だけ違う！1ペア対比カード (Minimal Pairs Comparison)</div>
-          <div style="font-size:0.85rem; color:#475569;">前の名詞が同じでも、後ろの動詞や意味によって助詞が100%切り替わる決定的なペアです。</div>
+          <div style="font-size:1.05rem; font-weight:900; color:#0F172A; margin-bottom:4px;">${isEnUi ? '⚡ Minimal Pairs Comparison (Same Word, Different Particle)' : '⚡ 同じ単語で助詞だけ違う！1ペア対比カード (Minimal Pairs Comparison)'}</div>
+          <div style="font-size:0.85rem; color:#475569;">${isEnUi ? 'Compare how the particle changes depending on the verb or nuance even with the exact same noun.' : '前の名詞が同じでも、後ろの動詞や意味によって助詞が100%切り替わる決定的なペアです。'}</div>
         </div>
         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(380px, 1fr)); gap:14px;">
           ${PARTICLE_MINIMAL_PAIRS.map(pair => `
@@ -13472,16 +13486,16 @@ Advice: Explanation in ${targetLangName} why it is corrected.
         subHtml = `
           <div style="background:white; border:1.5px solid #CBD5E1; border-radius:16px; padding:28px 20px; text-align:center;">
             <div style="font-size:3rem; margin-bottom:8px;">${pct >= 80 ? '🎉' : '💪'}</div>
-            <div style="font-size:1.3rem; font-weight:900; color:#0F172A; margin-bottom:6px;">助詞2択特訓ドリル 完了！ (Quiz Completed!)</div>
+            <div style="font-size:1.3rem; font-weight:900; color:#0F172A; margin-bottom:6px;">${isEnUi ? 'Particle Drill Completed!' : '助詞2択特訓ドリル 完了！ (Quiz Completed!)'}</div>
             <div style="font-size:1.1rem; font-weight:800; color:#1486AD; margin-bottom:18px;">
-              スコア: ${particleQuizScore} / ${total} 問正解（正答率 ${pct}%）
+              ${isEnUi ? `Score: ${particleQuizScore} / ${total} correct (${pct}%)` : `スコア: ${particleQuizScore} / ${total} 問正解（正答率 ${pct}%）`}
             </div>
             <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
               <button onclick="startParticleQuiz('${currentParticleQuizCat}')" style="background:#1486AD; color:white; border:none; padding:10px 22px; border-radius:10px; font-weight:800; font-size:0.92rem; cursor:pointer;">
-                🔄 もう一度挑戦する (Retry)
+                ${isEnUi ? '🔄 Retry' : '🔄 もう一度挑戦する (Retry)'}
               </button>
               <button onclick="setParticleSubMode('guide')" style="background:#F1F5F9; color:#334155; border:1px solid #CBD5E1; padding:10px 22px; border-radius:10px; font-weight:800; font-size:0.92rem; cursor:pointer;">
-                📖 鉄則ルール解説に戻る
+                ${isEnUi ? '📖 Back to Rules & Guide' : '📖 鉄則ルール解説に戻る'}
               </button>
             </div>
           </div>
@@ -13492,8 +13506,8 @@ Advice: Explanation in ${targetLangName} why it is corrected.
           <!-- クイズカテゴリー選択バー -->
           <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:14px; background:white; padding:12px 16px; border-radius:14px; border:1.5px solid #E2E8F0;">
             <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-              <span style="font-size:0.8rem; font-weight:800; color:#475569;">出題範囲 (Scope):</span>
-              <button class="quiz-level-pill ${currentParticleQuizCat === 'all' ? 'active' : ''}" onclick="startParticleQuiz('all')">総合ミックス (All 24)</button>
+              <span style="font-size:0.8rem; font-weight:800; color:#475569;">${isEnUi ? 'Scope:' : '出題範囲 (Scope):'}</span>
+              <button class="quiz-level-pill ${currentParticleQuizCat === 'all' ? 'active' : ''}" onclick="startParticleQuiz('all')">${isEnUi ? 'All Mix (24)' : '総合ミックス (All 24)'}</button>
               <button class="quiz-level-pill ${currentParticleQuizCat === 'wa_ga' ? 'active' : ''}" onclick="startParticleQuiz('wa_ga')">は vs が (8)</button>
               <button class="quiz-level-pill ${currentParticleQuizCat === 'ni_de' ? 'active' : ''}" onclick="startParticleQuiz('ni_de')">に vs で (8)</button>
               <button class="quiz-level-pill ${currentParticleQuizCat === 'wo_ga_ni' ? 'active' : ''}" onclick="startParticleQuiz('wo_ga_ni')">を vs が・に (8)</button>
@@ -13507,7 +13521,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
           <div style="background:white; border:1.5px solid #CBD5E1; border-radius:18px; padding:22px 24px; box-shadow:0 4px 14px rgba(0,0,0,0.03);">
             <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
               <span style="background:#EFF6FF; color:#1D4ED8; font-size:0.78rem; font-weight:800; padding:4px 12px; border-radius:20px; border:1px solid #BFDBFE;">🎯 ${q.tag}</span>
-              <span style="font-size:0.78rem; color:#64748B; font-weight:700;">※曖昧さゼロ・100%片方のみ正解</span>
+              <span style="font-size:0.78rem; color:#64748B; font-weight:700;">${isEnUi ? 'One clear answer only' : '※曖昧さゼロ・100%片方のみ正解'}</span>
             </div>
 
             <div style="background:#F8FAFC; border:1.5px solid #E2E8F0; border-radius:14px; padding:18px 20px; margin-bottom:18px;">
@@ -13515,7 +13529,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
               <div style="font-size:0.88rem; color:#64748B; margin-top:6px;">${q.en}</div>
             </div>
 
-            <div style="font-size:0.86rem; font-weight:800; color:#475569; margin-bottom:10px;">👇 正しい助詞を選んでください (Choose the correct particle):</div>
+            <div style="font-size:0.86rem; font-weight:800; color:#475569; margin-bottom:10px;">${isEnUi ? '👇 Choose the correct particle:' : '👇 正しい助詞を選んでください (Choose the correct particle):'}</div>
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
               ${q.options.map(opt => `
                 <button type="button" class="particle-quiz-opt-btn" data-opt="${opt}" onclick="answerParticleQuiz('${opt}')" style="background:white; border:2px solid #94A3B8; border-radius:14px; padding:16px; font-size:1.5rem; font-weight:900; color:#0F172A; cursor:pointer; transition:all 0.15s; box-shadow:0 2px 6px rgba(0,0,0,0.04);" onmouseover="this.style.borderColor='#1486AD'; this.style.background='#F0F9FF';" onmouseout="this.style.borderColor='#94A3B8'; this.style.background='white';">
@@ -13535,13 +13549,13 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; background:white; border:1.5px solid #BAE6FD; border-radius:14px; padding:10px 14px; margin-bottom:16px;">
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button onclick="setParticleSubMode('guide')" style="padding:8px 16px; border-radius:10px; font-weight:800; font-size:0.86rem; cursor:pointer; border:none; background:${currentParticleSubMode === 'guide' ? '#1486AD' : '#F1F5F9'}; color:${currentParticleSubMode === 'guide' ? 'white' : '#475569'};">
-            📖 Step 1: 鉄則ルール解説 (Rules & Guide)
+            ${isEnUi ? '📖 Step 1: Rules & Guide' : '📖 Step 1: 鉄則ルール解説 (Rules & Guide)'}
           </button>
           <button onclick="setParticleSubMode('pairs')" style="padding:8px 16px; border-radius:10px; font-weight:800; font-size:0.86rem; cursor:pointer; border:none; background:${currentParticleSubMode === 'pairs' ? '#1486AD' : '#F1F5F9'}; color:${currentParticleSubMode === 'pairs' ? 'white' : '#475569'};">
-            ⚡ Step 2: 1ペア対比カード (Minimal Pairs)
+            ${isEnUi ? '⚡ Step 2: Minimal Pairs' : '⚡ Step 2: 1ペア対比カード (Minimal Pairs)'}
           </button>
           <button onclick="setParticleSubMode('quiz')" style="padding:8px 16px; border-radius:10px; font-weight:800; font-size:0.86rem; cursor:pointer; border:none; background:${currentParticleSubMode === 'quiz' ? '#1486AD' : '#F1F5F9'}; color:${currentParticleSubMode === 'quiz' ? 'white' : '#475569'};">
-            ✍️ Step 3: 曖昧さゼロ！2択ドリル (24 Quiz)
+            ${isEnUi ? '✍️ Step 3: 2-Choice Drill (24 Qs)' : '✍️ Step 3: 曖昧さゼロ！2択ドリル (24 Quiz)'}
           </button>
         </div>
       </div>
@@ -13590,13 +13604,16 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     const mainBar = document.getElementById('main-progress-bar');
     if (mainBar) mainBar.style.width = pct + '%';
 
+    const isEnUi = (typeof window.dpGetLang === 'function' && window.dpGetLang() === 'en');
     const mainText = document.getElementById('main-progress-text');
-    if (mainText) mainText.textContent = `${completedCount} / 60 レッスン完了 (${pct}%)`;
+    if (mainText) mainText.textContent = isEnUi
+      ? `${completedCount} / 60 lessons completed (${pct}%)`
+      : `${completedCount} / 60 レッスン完了 (${pct}%)`;
 
     if (typeof Auth !== 'undefined') {
       const user = Auth.getCurrentUser();
       const userNameEl = document.getElementById('header-user-name');
-      if (userNameEl) userNameEl.textContent = user ? `👤 ${user.nickname}` : 'マイページ';
+      if (userNameEl) userNameEl.textContent = user ? `👤 ${user.nickname}` : (isEnUi ? 'My Page' : 'マイページ');
       const pointsEl = document.getElementById('header-points-display');
       if (pointsEl) pointsEl.textContent = `${user ? user.points : 120} pt`;
     }
@@ -21409,7 +21426,18 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     else if (tabKey === 'phrase') selectUm2Nav('category', 'conversation');
   }
 
+  function isUm2En() {
+    return typeof window.dpGetLang === 'function' ? window.dpGetLang() === 'en' : true;
+  }
+
+  function formatUm2FolderLabel(name, isEn) {
+    if (!isEn) return name || '授業で習った言葉';
+    if (!name || name === '授業で習った言葉') return 'Class Vocabulary';
+    return name;
+  }
+
   function renderUm2Sidebar() {
+    const isEn = isUm2En();
     const list = cachedUnifiedMylist || [];
     const folders = (window.UserProgress && typeof window.UserProgress.getMylistFolders === 'function')
       ? window.UserProgress.getMylistFolders()
@@ -21427,28 +21455,28 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     if (stEl) {
       // 確定順：すべて → あとで復習 → 覚えた → 先生に聞く → 不正解
       stEl.innerHTML = [
-        navItem('status', 'all', 'layers', 'すべて', list.length),
-        navItem('status', 'review', 'rotate', 'あとで復習', list.filter(i => i.status !== 'known').length),
-        navItem('status', 'known', 'checkCircle', '覚えた', list.filter(i => i.status === 'known').length),
-        navItem('status', 'ask', 'help', '先生に聞く', list.filter(i => i.askTeacher).length),
-        navItem('status', 'wrong', 'xCircle', '不正解', list.filter(i => i.isWrong).length)
+        navItem('status', 'all', 'layers', isEn ? 'All' : 'すべて', list.length),
+        navItem('status', 'review', 'rotate', isEn ? 'Review later' : 'あとで復習', list.filter(i => i.status !== 'known').length),
+        navItem('status', 'known', 'checkCircle', isEn ? 'Learned' : '覚えた', list.filter(i => i.status === 'known').length),
+        navItem('status', 'ask', 'help', isEn ? 'Ask Teacher' : '先生に聞く', list.filter(i => i.askTeacher).length),
+        navItem('status', 'wrong', 'xCircle', isEn ? 'Missed' : '不正解', list.filter(i => i.isWrong).length)
       ].join('');
     }
 
     const catEl = document.getElementById('um2-nav-category');
     if (catEl) {
       catEl.innerHTML = [
-        navItem('category', 'flashcard', 'cards', 'フラッシュカード', list.filter(i => i.category === 'flashcard').length),
+        navItem('category', 'flashcard', 'cards', isEn ? 'Flashcards' : 'フラッシュカード', list.filter(i => i.category === 'flashcard').length),
         navItem('category', 'jlpt', 'book', 'JLPT', list.filter(i => i.category === 'jlpt').length),
-        navItem('category', 'conversation', 'message', '会話・敬語', list.filter(i => i.category === 'conversation').length),
-        navItem('category', 'writing', 'pen', '漢字・書き取り', list.filter(i => i.category === 'writing').length)
+        navItem('category', 'conversation', 'message', isEn ? 'Conversation & Keigo' : '会話・敬語', list.filter(i => i.category === 'conversation').length),
+        navItem('category', 'writing', 'pen', isEn ? 'Kanji & Writing' : '漢字・書き取り', list.filter(i => i.category === 'writing').length)
       ].join('');
     }
 
     const fEl = document.getElementById('um2-nav-folders');
     if (fEl) {
       fEl.innerHTML = folders.map(f =>
-        navItem('folder', f.id, 'folder', f.name, list.filter(i => i.folderId === f.id).length)
+        navItem('folder', f.id, 'folder', formatUm2FolderLabel(f.name, isEn), list.filter(i => i.folderId === f.id).length)
       ).join('');
     }
   }
@@ -21486,21 +21514,27 @@ Advice: Explanation in ${targetLangName} why it is corrected.
   }
 
   function getUm2HeadingText() {
+    const isEn = isUm2En();
     if (um2State.navType === 'status') {
-      const m = { all: 'すべて', review: 'あとで復習', known: '覚えた', ask: '先生に聞く', wrong: '不正解' };
-      return m[um2State.navValue] || 'すべて';
+      const m = isEn
+        ? { all: 'All', review: 'Review later', known: 'Learned', ask: 'Ask Teacher', wrong: 'Missed' }
+        : { all: 'すべて', review: 'あとで復習', known: '覚えた', ask: '先生に聞く', wrong: '不正解' };
+      return m[um2State.navValue] || (isEn ? 'All' : 'すべて');
     }
     if (um2State.navType === 'category') {
-      const m = { flashcard: 'フラッシュカード', jlpt: 'JLPT', conversation: '会話・敬語', writing: '漢字・書き取り' };
-      return m[um2State.navValue] || '教材';
+      const m = isEn
+        ? { flashcard: 'Flashcards', jlpt: 'JLPT', conversation: 'Conversation & Keigo', writing: 'Kanji & Writing' }
+        : { flashcard: 'フラッシュカード', jlpt: 'JLPT', conversation: '会話・敬語', writing: '漢字・書き取り' };
+      return m[um2State.navValue] || (isEn ? 'Materials' : '教材');
     }
     const folders = (window.UserProgress && typeof window.UserProgress.getMylistFolders === 'function')
       ? window.UserProgress.getMylistFolders() : [];
     const hit = folders.find(f => f.id === um2State.navValue);
-    return hit ? hit.name : 'フォルダ';
+    return hit ? formatUm2FolderLabel(hit.name, isEn) : (isEn ? 'Folder' : 'フォルダ');
   }
 
   function filterUnifiedMylist() {
+    const isEn = isUm2En();
     renderUm2Sidebar();
     const items = getUm2FilteredItems();
     const heading = getUm2HeadingText();
@@ -21511,6 +21545,8 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     const subEl = document.getElementById('um2-view-sub');
     const copyAskBtn = document.getElementById('um2-copy-ask-btn');
     const toggleAllBtn = document.getElementById('um2-toggle-all-btn');
+    const toggleAllLbl = document.getElementById('um2-toggle-all-label');
+    const searchInp = document.getElementById('unified-mylist-search');
     const modeListBtn = document.getElementById('um2-mode-list');
     const modeCardBtn = document.getElementById('um2-mode-card');
     const utilEl = document.getElementById('um2-utility');
@@ -21520,8 +21556,12 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     const jlptBar = document.getElementById('um2-jlpt-subbar');
 
     if (hEl) hEl.textContent = heading;
-    if (cEl) cEl.textContent = `${items.length}件`;
+    if (cEl) cEl.textContent = isEn ? `${items.length} ${items.length === 1 ? 'item' : 'items'}` : `${items.length}件`;
     if (crumb) crumb.textContent = heading;
+    if (searchInp) searchInp.placeholder = isEn ? 'Search (words, grammar, notes, folders)' : '検索（単語・文法・メモ・フォルダ）';
+    if (toggleAllLbl) toggleAllLbl.textContent = um2State.allOpen
+      ? (isEn ? 'Collapse all' : 'すべて閉じる')
+      : (isEn ? 'Expand all meanings' : '意味をすべて開く');
     if (copyAskBtn) copyAskBtn.style.display = (um2State.navType === 'status' && um2State.navValue === 'ask') ? 'inline-flex' : 'none';
     if (toggleAllBtn) toggleAllBtn.style.display = um2State.mode === 'list' ? 'inline-flex' : 'none';
     if (modeListBtn) modeListBtn.classList.toggle('active', um2State.mode === 'list');
@@ -21531,7 +21571,13 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     if (jlptBar) {
       if (um2State.navType === 'category' && um2State.navValue === 'jlpt') {
         jlptBar.classList.add('show');
-        const subs = [
+        const subs = isEn ? [
+          { id: 'all', label: 'All Sections' },
+          { id: 'vocab', label: 'Vocab' },
+          { id: 'grammar', label: 'Grammar' },
+          { id: 'test', label: 'Quizzes & Mocks' },
+          { id: 'reading_listening', label: 'Reading & Listening' }
+        ] : [
           { id: 'all', label: '全分野' },
           { id: 'vocab', label: '語彙' },
           { id: 'grammar', label: '文法' },
@@ -21542,7 +21588,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
         jlptBar.innerHTML =
           subs.map(s => `<button type="button" class="um2-chip ${um2State.jlptSub === s.id ? 'active' : ''}" onclick="setUm2JlptFilter('${s.id}', null)">${s.label}</button>`).join('') +
           '<span style="width:1px; height:16px; background:#E2E8F0; margin:0 2px;"></span>' +
-          lvls.map(l => `<button type="button" class="um2-chip ${um2State.jlptLevel === l ? 'active' : ''}" onclick="setUm2JlptFilter(null, '${l}')">${l === 'all' ? '全級' : l}</button>`).join('');
+          lvls.map(l => `<button type="button" class="um2-chip ${um2State.jlptLevel === l ? 'active' : ''}" onclick="setUm2JlptFilter(null, '${l}')">${l === 'all' ? (isEn ? 'All Levels' : '全級') : l}</button>`).join('');
       } else {
         jlptBar.classList.remove('show');
       }
@@ -21552,20 +21598,21 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       if (utilEl) utilEl.style.display = 'none';
       if (listArea) listArea.style.display = 'none';
       if (cardArea) cardArea.classList.add('show');
-      if (subEl) subEl.textContent = 'カードをタップして意味を確認し、下のボタンで振り分けます';
-      if (footerBtn) footerBtn.innerHTML = `${um2Ico('list', 14)}<span>一覧に戻る</span>`;
+      if (subEl) subEl.textContent = isEn ? 'Tap a card to check the meaning, then sort with the buttons below' : 'カードをタップして意味を確認し、下のボタンで振り分けます';
+      if (footerBtn) footerBtn.innerHTML = `${um2Ico('list', 14)}<span>${isEn ? 'Back to List' : '一覧に戻る'}</span>`;
       renderUm2CardDeck(items);
     } else {
       if (utilEl) utilEl.style.display = 'flex';
       if (listArea) listArea.style.display = 'block';
       if (cardArea) cardArea.classList.remove('show');
-      if (subEl) subEl.textContent = '項目をタップすると意味・例文が開きます';
-      if (footerBtn) footerBtn.innerHTML = `${um2Ico('cards', 14)}<span>この${items.length}件をカードで復習</span>`;
+      if (subEl) subEl.textContent = isEn ? 'Tap an item to view its meaning and example' : '項目をタップすると意味・例文が開きます';
+      if (footerBtn) footerBtn.innerHTML = `${um2Ico('cards', 14)}<span>${isEn ? `Study ${items.length} Cards` : `この${items.length}件をカードで復習`}</span>`;
       renderUm2List(items);
     }
   }
 
   function renderUm2List(items) {
+    const isEn = isUm2En();
     const container = document.getElementById('unified-mylist-items-container');
     if (!container) return;
 
@@ -21576,10 +21623,10 @@ Advice: Explanation in ${targetLangName} why it is corrected.
             ${um2Ico('folder', 22)}
           </div>
           <div style="font-weight:700; font-size:0.96rem; color:#0F172A; margin-bottom:6px;">
-            この条件に一致する項目はありません
+            ${isEn ? 'No saved items match this filter' : 'この条件に一致する項目はありません'}
           </div>
           <p style="font-size:0.8rem; color:#94A3B8; max-width:360px; margin:0 auto;">
-            フラッシュカード・JLPT・会話テキストから保存すると、ここに自動でまとまります。
+            ${isEn ? 'Items you star in Flashcards, JLPT, or Textbooks will automatically appear here.' : 'フラッシュカード・JLPT・会話テキストから保存すると、ここに自動でまとまります。'}
           </p>
         </div>
       `;
@@ -21598,13 +21645,13 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       const cleanSpeechEx = item.exampleJa ? extractCleanTextForSpeech(item.exampleJa) : '';
 
       const statusPill = isKnown
-        ? `<span class="um2-pill um2-st-known">${um2Ico('check', 11)}<span>覚えた</span></span>`
-        : `<span class="um2-pill um2-st-review">${um2Ico('rotate', 11)}<span>復習</span></span>`;
+        ? `<span class="um2-pill um2-st-known">${um2Ico('check', 11)}<span>${isEn ? 'Learned' : '覚えた'}</span></span>`
+        : `<span class="um2-pill um2-st-review">${um2Ico('rotate', 11)}<span>${isEn ? 'Review' : '復習'}</span></span>`;
       const askPill = item.askTeacher
-        ? `<span class="um2-pill um2-st-ask">${um2Ico('help', 11)}<span>質問</span></span>`
+        ? `<span class="um2-pill um2-st-ask">${um2Ico('help', 11)}<span>${isEn ? 'Question' : '質問'}</span></span>`
         : '';
       const wrongPill = item.isWrong
-        ? `<span class="um2-pill um2-st-wrong">${um2Ico('xCircle', 11)}<span>不正解</span></span>`
+        ? `<span class="um2-pill um2-st-wrong">${um2Ico('xCircle', 11)}<span>${isEn ? 'Missed' : '不正解'}</span></span>`
         : '';
 
       let memoSection = '';
@@ -21612,20 +21659,20 @@ Advice: Explanation in ${targetLangName} why it is corrected.
         if (isEditingMemo) {
           memoSection = `
             <div style="display:flex; gap:6px; align-items:center;" onclick="event.stopPropagation()">
-              <input type="text" id="um2-memo-input" value="${escapeHtml(item.askMemo || '')}" placeholder="先生に聞きたいことを一言メモ..." style="flex:1; padding:7px 10px; border-radius:10px; border:1.25px solid #B9DFBD; background:#FFFFFF; font-size:0.8rem; outline:none;">
-              <button type="button" class="um2-navy-btn" style="padding:6px 12px;" onclick="saveUm2Memo('${escapeJs(k)}')">保存</button>
-              <button type="button" class="um2-util-btn" onclick="um2State.editingMemoKey=null; filterUnifiedMylist();">取消</button>
+              <input type="text" id="um2-memo-input" value="${escapeHtml(item.askMemo || '')}" placeholder="${isEn ? 'Add a quick note to ask your teacher...' : '先生に聞きたいことを一言メモ...'}" style="flex:1; padding:7px 10px; border-radius:10px; border:1.25px solid #B9DFBD; background:#FFFFFF; font-size:0.8rem; outline:none;">
+              <button type="button" class="um2-navy-btn" style="padding:6px 12px;" onclick="saveUm2Memo('${escapeJs(k)}')">${isEn ? 'Save' : '保存'}</button>
+              <button type="button" class="um2-util-btn" onclick="um2State.editingMemoKey=null; filterUnifiedMylist();">${isEn ? 'Cancel' : '取消'}</button>
             </div>`;
         } else {
           memoSection = `
             <div class="um2-ask-box" onclick="event.stopPropagation()">
               <div style="display:flex; align-items:center; gap:6px; min-width:0;">
                 ${um2Ico('help', 14)}
-                <span>${escapeHtml(item.askMemo || '質問メモ未入力（編集から追記できます）')}</span>
+                <span>${escapeHtml(item.askMemo || (isEn ? 'No note yet (click Edit to add)' : '質問メモ未入力（編集から追記できます）'))}</span>
               </div>
               <div style="display:flex; gap:6px; flex-shrink:0;">
-                <button type="button" class="um2-util-btn" style="padding:3px 9px; font-size:0.72rem;" onclick="um2State.editingMemoKey='${escapeJs(k)}'; filterUnifiedMylist();">編集</button>
-                <button type="button" class="um2-act-btn on-known" style="padding:3px 9px; font-size:0.72rem;" onclick="resolveUm2Ask('${escapeJs(k)}')">解決</button>
+                <button type="button" class="um2-util-btn" style="padding:3px 9px; font-size:0.72rem;" onclick="um2State.editingMemoKey='${escapeJs(k)}'; filterUnifiedMylist();">${isEn ? 'Edit' : '編集'}</button>
+                <button type="button" class="um2-act-btn on-known" style="padding:3px 9px; font-size:0.72rem;" onclick="resolveUm2Ask('${escapeJs(k)}')">${isEn ? 'Resolved' : '解決'}</button>
               </div>
             </div>`;
         }
@@ -21633,8 +21680,8 @@ Advice: Explanation in ${targetLangName} why it is corrected.
 
       const wrongCompare = (item.isWrong && (item.wrongAnswer || item.correctAnswer)) ? `
         <div style="display:flex; flex-wrap:wrap; gap:6px; font-size:0.76rem; font-weight:700;">
-          ${item.wrongAnswer ? `<span class="um2-pill um2-st-wrong">あなたの回答：${escapeHtml(item.wrongAnswer)}</span>` : ''}
-          ${item.correctAnswer ? `<span class="um2-pill um2-st-known">正解：${escapeHtml(item.correctAnswer)}</span>` : ''}
+          ${item.wrongAnswer ? `<span class="um2-pill um2-st-wrong">${isEn ? 'Your answer: ' : 'あなたの回答：'}${escapeHtml(item.wrongAnswer)}</span>` : ''}
+          ${item.correctAnswer ? `<span class="um2-pill um2-st-known">${isEn ? 'Correct: ' : '正解：'}${escapeHtml(item.correctAnswer)}</span>` : ''}
         </div>` : '';
 
       return `
@@ -21642,11 +21689,11 @@ Advice: Explanation in ${targetLangName} why it is corrected.
           <div class="um2-row-head" onclick="toggleUm2Row('${escapeJs(k)}')">
             <div style="min-width:0;">
               <div class="um2-row-title jp-font ${isKnown ? 'known' : ''}">${item.word}</div>
-              <div class="um2-row-meta">${escapeHtml(item.subTag || 'フラッシュカード')} · ${escapeHtml(item.folderName || '授業で習った言葉')}</div>
+              <div class="um2-row-meta">${escapeHtml(item.subTag || (isEn ? 'Flashcards' : 'フラッシュカード'))} · ${escapeHtml(formatUm2FolderLabel(item.folderName, isEn))}</div>
             </div>
             <div class="um2-row-right">
               ${wrongPill}${askPill}${statusPill}
-              <button type="button" class="um2-icon-btn" onclick="event.stopPropagation(); playAppAudio('${escapeJs(cleanSpeechWord)}')" title="発音を再生">${um2Ico('volume', 15)}</button>
+              <button type="button" class="um2-icon-btn" onclick="event.stopPropagation(); playAppAudio('${escapeJs(cleanSpeechWord)}')" title="${isEn ? 'Play audio' : '発音を再生'}">${um2Ico('volume', 15)}</button>
               <span style="color:#94A3B8; display:inline-flex; transition:transform 0.14s; ${isOpen ? 'transform:rotate(180deg);' : ''}">${um2Ico('chevronDown', 15)}</span>
             </div>
           </div>
@@ -21654,7 +21701,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
             <div class="um2-row-detail" onclick="event.stopPropagation()">
               <div>
                 ${item.reading ? `<div class="um2-reading">${escapeHtml(item.reading)}</div>` : ''}
-                <div class="um2-meaning">${escapeHtml(item.meaning || '（意味なし）')}</div>
+                <div class="um2-meaning">${escapeHtml(item.meaning || (isEn ? '(No meaning)' : '（意味なし）'))}</div>
               </div>
               ${wrongCompare}
               ${item.exampleJa ? `
@@ -21663,23 +21710,23 @@ Advice: Explanation in ${targetLangName} why it is corrected.
                     <div class="um2-example-ja jp-font">${item.exampleJa}</div>
                     ${item.exampleNative ? `<div class="um2-example-nat">${cleanNativeLineBreaks(item.exampleNative)}</div>` : ''}
                   </div>
-                  <button type="button" class="um2-icon-btn" onclick="playAppAudio('${escapeJs(cleanSpeechEx)}')" title="例文音声">${um2Ico('volume', 14)}</button>
+                  <button type="button" class="um2-icon-btn" onclick="playAppAudio('${escapeJs(cleanSpeechEx)}')" title="${isEn ? 'Play example' : '例文音声'}">${um2Ico('volume', 14)}</button>
                 </div>` : ''}
               ${memoSection}
               <div class="um2-actions">
                 <div class="um2-act-group">
                   <!-- 確定順：あとで復習 → 覚えた → 先生に聞く -->
-                  <button type="button" class="um2-act-btn ${!isKnown ? 'on-review' : ''}" onclick="setUm2ItemStatus('${escapeJs(k)}', 'review')">${um2Ico('rotate', 12)}<span>あとで復習</span></button>
-                  <button type="button" class="um2-act-btn ${isKnown ? 'on-known' : ''}" onclick="setUm2ItemStatus('${escapeJs(k)}', 'known')">${um2Ico('check', 12)}<span>覚えた</span></button>
-                  <button type="button" class="um2-act-btn ${item.askTeacher ? 'on-ask' : ''}" onclick="toggleUm2ItemAsk('${escapeJs(k)}')">${um2Ico('help', 12)}<span>先生に聞く</span></button>
+                  <button type="button" class="um2-act-btn ${!isKnown ? 'on-review' : ''}" onclick="setUm2ItemStatus('${escapeJs(k)}', 'review')">${um2Ico('rotate', 12)}<span>${isEn ? 'Review later' : 'あとで復習'}</span></button>
+                  <button type="button" class="um2-act-btn ${isKnown ? 'on-known' : ''}" onclick="setUm2ItemStatus('${escapeJs(k)}', 'known')">${um2Ico('check', 12)}<span>${isEn ? 'Learned' : '覚えた'}</span></button>
+                  <button type="button" class="um2-act-btn ${item.askTeacher ? 'on-ask' : ''}" onclick="toggleUm2ItemAsk('${escapeJs(k)}')">${um2Ico('help', 12)}<span>${isEn ? 'Ask Teacher' : '先生に聞く'}</span></button>
                   <div class="um2-folder-select-wrap">
                     ${um2Ico('folder', 12)}
-                    <select class="um2-folder-select" onchange="moveUm2ItemFolder('${escapeJs(k)}', this.value)" title="フォルダを変更">
-                      ${folders.map(f => `<option value="${escapeHtml(f.id)}" ${item.folderId === f.id ? 'selected' : ''}>${escapeHtml(f.name)}</option>`).join('')}
+                    <select class="um2-folder-select" onchange="moveUm2ItemFolder('${escapeJs(k)}', this.value)" title="${isEn ? 'Change folder' : 'フォルダを変更'}">
+                      ${folders.map(f => `<option value="${escapeHtml(f.id)}" ${item.folderId === f.id ? 'selected' : ''}>${escapeHtml(formatUm2FolderLabel(f.name, isEn))}</option>`).join('')}
                     </select>
                   </div>
                 </div>
-                <button type="button" class="um2-icon-btn" onclick="deleteUnifiedMylistItem('${escapeJs(item.word)}')" title="削除">${um2Ico('trash', 15)}</button>
+                <button type="button" class="um2-icon-btn" onclick="deleteUnifiedMylistItem('${escapeJs(item.word)}')" title="${isEn ? 'Remove' : '削除'}">${um2Ico('trash', 15)}</button>
               </div>
             </div>
           ` : ''}
@@ -21688,13 +21735,14 @@ Advice: Explanation in ${targetLangName} why it is corrected.
   }
 
   function renderUm2CardDeck(items) {
+    const isEn = isUm2En();
     const area = document.getElementById('um2-card-area');
     if (!area) return;
     if (items.length === 0) {
       area.innerHTML = `
         <div style="text-align:center; padding:40px 20px; color:#64748B;">
-          <div style="font-weight:700; font-size:0.95rem; color:#0F172A; margin-bottom:10px;">復習するカードがありません</div>
-          <button type="button" class="um2-navy-btn" onclick="setUm2Mode('list')">一覧へ戻る</button>
+          <div style="font-weight:700; font-size:0.95rem; color:#0F172A; margin-bottom:10px;">${isEn ? 'No cards to study' : '復習するカードがありません'}</div>
+          <button type="button" class="um2-navy-btn" onclick="setUm2Mode('list')">${isEn ? 'Back to List' : '一覧へ戻る'}</button>
         </div>`;
       return;
     }
@@ -21709,7 +21757,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     area.innerHTML = `
       <div class="um2-deck-wrap">
         <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.75rem; font-weight:700; color:#64748B;">
-          <span>${escapeHtml(it.subTag || 'フラッシュカード')} · ${escapeHtml(it.folderName || '授業で習った言葉')}</span>
+          <span>${escapeHtml(it.subTag || (isEn ? 'Flashcards' : 'フラッシュカード'))} · ${escapeHtml(formatUm2FolderLabel(it.folderName, isEn))}</span>
           <span style="font-variant-numeric:tabular-nums;">${um2State.cardIdx + 1} / ${items.length}</span>
         </div>
         <div style="width:100%; height:4px; border-radius:999px; background:#E2E8F0; overflow:hidden;">
@@ -21718,15 +21766,15 @@ Advice: Explanation in ${targetLangName} why it is corrected.
 
         <div class="um2-flip-card" onclick="um2State.cardFlipped=!um2State.cardFlipped; filterUnifiedMylist();">
           <div style="display:flex; justify-content:space-between; align-items:center;">
-            <span style="font-size:0.74rem; font-weight:700; color:#94A3B8;">${flipped ? '答え・解説' : 'タップしてめくる'}</span>
-            <button type="button" class="um2-icon-btn" onclick="event.stopPropagation(); playAppAudio('${escapeJs(cleanSpeechWord)}')" title="音声再生">${um2Ico('volume', 16)}</button>
+            <span style="font-size:0.74rem; font-weight:700; color:#94A3B8;">${flipped ? (isEn ? 'Answer & Meaning' : '答え・解説') : (isEn ? 'Tap to flip' : 'タップしてめくる')}</span>
+            <button type="button" class="um2-icon-btn" onclick="event.stopPropagation(); playAppAudio('${escapeJs(cleanSpeechWord)}')" title="${isEn ? 'Play audio' : '音声再生'}">${um2Ico('volume', 16)}</button>
           </div>
 
           ${!flipped ? `
             <div style="padding:36px 0; text-align:center;">
               <div class="jp-font" style="font-size:1.8rem; font-weight:800; color:#0F172A; line-height:1.35;">${it.word}</div>
               <div style="display:inline-flex; align-items:center; gap:5px; margin-top:12px; font-size:0.76rem; color:#94A3B8;">
-                ${um2Ico('flip', 13)}<span>タップして意味を表示</span>
+                ${um2Ico('flip', 13)}<span>${isEn ? 'Tap to show meaning' : 'タップして意味を表示'}</span>
               </div>
             </div>
           ` : `
@@ -21746,16 +21794,16 @@ Advice: Explanation in ${targetLangName} why it is corrected.
           `}
 
           <div style="display:flex; justify-content:space-between; align-items:center; padding-top:10px; border-top:1px solid #F1F5F9; font-size:0.75rem; font-weight:700; color:#64748B;">
-            <button type="button" class="um2-icon-btn" style="gap:4px; padding:4px 8px; font-size:0.75rem; font-weight:700;" onclick="event.stopPropagation(); stepUm2Card(-1)">${um2Ico('chevronLeft', 14)}<span>前へ</span></button>
-            <button type="button" class="um2-icon-btn" style="gap:4px; padding:4px 8px; font-size:0.75rem; font-weight:700;" onclick="event.stopPropagation(); stepUm2Card(1)"><span>次へ</span>${um2Ico('chevronRight', 14)}</button>
+            <button type="button" class="um2-icon-btn" style="gap:4px; padding:4px 8px; font-size:0.75rem; font-weight:700;" onclick="event.stopPropagation(); stepUm2Card(-1)">${um2Ico('chevronLeft', 14)}<span>${isEn ? 'Prev' : '前へ'}</span></button>
+            <button type="button" class="um2-icon-btn" style="gap:4px; padding:4px 8px; font-size:0.75rem; font-weight:700;" onclick="event.stopPropagation(); stepUm2Card(1)"><span>${isEn ? 'Next' : '次へ'}</span>${um2Ico('chevronRight', 14)}</button>
           </div>
         </div>
 
         <!-- 確定順：あとで復習（黄）→ 覚えた（水色）→ 先生に聞く（G2黄緑） -->
         <div class="um2-judge-grid">
-          <button type="button" class="um2-judge-btn um2-st-review" onclick="judgeUm2Card('${escapeJs(k)}', 'review')">${um2Ico('rotate', 14)}<span>あとで復習</span></button>
-          <button type="button" class="um2-judge-btn um2-st-known" onclick="judgeUm2Card('${escapeJs(k)}', 'known')">${um2Ico('check', 14)}<span>覚えた</span></button>
-          <button type="button" class="um2-judge-btn um2-st-ask" onclick="judgeUm2Card('${escapeJs(k)}', 'ask')">${um2Ico('help', 14)}<span>先生に聞く</span></button>
+          <button type="button" class="um2-judge-btn um2-st-review" onclick="judgeUm2Card('${escapeJs(k)}', 'review')">${um2Ico('rotate', 14)}<span>${isEn ? 'Review later' : 'あとで復習'}</span></button>
+          <button type="button" class="um2-judge-btn um2-st-known" onclick="judgeUm2Card('${escapeJs(k)}', 'known')">${um2Ico('check', 14)}<span>${isEn ? 'Learned' : '覚えた'}</span></button>
+          <button type="button" class="um2-judge-btn um2-st-ask" onclick="judgeUm2Card('${escapeJs(k)}', 'ask')">${um2Ico('help', 14)}<span>${isEn ? 'Ask Teacher' : '先生に聞く'}</span></button>
         </div>
       </div>`;
   }
@@ -21767,26 +21815,31 @@ Advice: Explanation in ${targetLangName} why it is corrected.
   }
 
   function toggleUm2ExpandAll() {
+    const isEn = isUm2En();
     const items = getUm2FilteredItems();
     um2State.allOpen = !um2State.allOpen;
     if (um2State.allOpen) items.forEach(i => um2State.openKeys.add(um2ItemKey(i)));
     else um2State.openKeys.clear();
     const lbl = document.getElementById('um2-toggle-all-label');
-    if (lbl) lbl.textContent = um2State.allOpen ? 'すべて閉じる' : '意味をすべて開く';
+    if (lbl) lbl.textContent = um2State.allOpen ? (isEn ? 'Collapse all' : 'すべて閉じる') : (isEn ? 'Expand all meanings' : '意味をすべて開く');
     filterUnifiedMylist();
   }
 
   function setUm2ItemStatus(k, status) {
     if (!window.UserProgress) return;
+    const isEn = isUm2En();
     window.UserProgress.updateMylistItemMeta(k, { status });
     cachedUnifiedMylist = window.UserProgress.getUnifiedMylist();
     updateUnifiedMylistTabCounts(true);
     filterUnifiedMylist();
-    if (typeof showToast === 'function') showToast(status === 'known' ? `「${k}」を覚えたに変更しました` : `「${k}」をあとで復習に変更しました`);
+    if (typeof showToast === 'function') showToast(isEn
+      ? (status === 'known' ? `Marked "${k}" as Learned` : `Marked "${k}" for Review later`)
+      : (status === 'known' ? `「${k}」を覚えたに変更しました` : `「${k}」をあとで復習に変更しました`));
   }
 
   function toggleUm2ItemAsk(k) {
     if (!window.UserProgress) return;
+    const isEn = isUm2En();
     const target = (cachedUnifiedMylist || []).find(i => um2ItemKey(i) === k);
     const nextAsk = !(target && target.askTeacher);
     window.UserProgress.updateMylistItemMeta(k, { askTeacher: nextAsk });
@@ -21795,35 +21848,40 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     cachedUnifiedMylist = window.UserProgress.getUnifiedMylist();
     updateUnifiedMylistTabCounts(true);
     filterUnifiedMylist();
-    if (typeof showToast === 'function') showToast(nextAsk ? `「${k}」を先生に聞くに追加しました` : `「${k}」を先生に聞くから外しました`);
+    if (typeof showToast === 'function') showToast(isEn
+      ? (nextAsk ? `Added "${k}" to Ask Teacher` : `Removed "${k}" from Ask Teacher`)
+      : (nextAsk ? `「${k}」を先生に聞くに追加しました` : `「${k}」を先生に聞くから外しました`));
   }
 
   function saveUm2Memo(k) {
     if (!window.UserProgress) return;
+    const isEn = isUm2En();
     const inp = document.getElementById('um2-memo-input');
     const val = inp ? inp.value.trim() : '';
     window.UserProgress.updateMylistItemMeta(k, { askTeacher: true, askMemo: val });
     um2State.editingMemoKey = null;
     cachedUnifiedMylist = window.UserProgress.getUnifiedMylist();
     filterUnifiedMylist();
-    if (typeof showToast === 'function') showToast('質問メモを保存しました');
+    if (typeof showToast === 'function') showToast(isEn ? 'Saved question note' : '質問メモを保存しました');
   }
 
   function resolveUm2Ask(k) {
     if (!window.UserProgress) return;
+    const isEn = isUm2En();
     window.UserProgress.updateMylistItemMeta(k, { askTeacher: false });
     cachedUnifiedMylist = window.UserProgress.getUnifiedMylist();
     updateUnifiedMylistTabCounts(true);
     filterUnifiedMylist();
-    if (typeof showToast === 'function') showToast(`「${k}」の質問を解決済みにしました`);
+    if (typeof showToast === 'function') showToast(isEn ? `Resolved question for "${k}"` : `「${k}」の質問を解決済みにしました`);
   }
 
   function moveUm2ItemFolder(k, folderId) {
     if (!window.UserProgress) return;
+    const isEn = isUm2En();
     window.UserProgress.updateMylistItemMeta(k, { folderId });
     cachedUnifiedMylist = window.UserProgress.getUnifiedMylist();
     filterUnifiedMylist();
-    if (typeof showToast === 'function') showToast('フォルダを移動しました');
+    if (typeof showToast === 'function') showToast(isEn ? 'Moved to folder' : 'フォルダを移動しました');
   }
 
   function stepUm2Card(delta) {
@@ -21851,29 +21909,31 @@ Advice: Explanation in ${targetLangName} why it is corrected.
   }
 
   function copyUm2AskList() {
+    const isEn = isUm2En();
     const askItems = (cachedUnifiedMylist || []).filter(i => i.askTeacher);
     if (!askItems.length) {
-      if (typeof showToast === 'function') showToast('先生に聞く項目はまだありません');
+      if (typeof showToast === 'function') showToast(isEn ? 'No items in Ask Teacher yet' : '先生に聞く項目はまだありません');
       return;
     }
     const text = askItems.map((it, idx) =>
-      `${idx + 1}. [${it.subTag || 'マイリスト'}] ${it.word}\n   質問: ${it.askMemo || '使い方を確認したい'}`
+      `${idx + 1}. [${it.subTag || (isEn ? 'My List' : 'マイリスト')}] ${it.word}\n   ${isEn ? 'Question' : '質問'}: ${it.askMemo || (isEn ? 'Check how to use this' : '使い方を確認したい')}`
     ).join('\n\n');
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).catch(() => {});
     }
-    if (typeof showToast === 'function') showToast(`${askItems.length}件の質問リストをコピーしました`);
+    if (typeof showToast === 'function') showToast(isEn ? `Copied ${askItems.length} question(s)` : `${askItems.length}件の質問リストをコピーしました`);
   }
 
   function deleteUnifiedMylistItem(word) {
-    if (!confirm(`「${word}」をマイリストから削除しますか？`)) return;
+    const isEn = isUm2En();
+    if (!confirm(isEn ? `Remove "${word}" from My List?` : `「${word}」をマイリストから削除しますか？`)) return;
     if (window.UserProgress) {
       window.UserProgress.removeSavedVocab(word);
       um2State.openKeys.delete(word);
       cachedUnifiedMylist = window.UserProgress.getUnifiedMylist();
       updateUnifiedMylistTabCounts(true);
       filterUnifiedMylist();
-      if (typeof showToast === 'function') showToast(`「${word}」をマイリストから削除しました`);
+      if (typeof showToast === 'function') showToast(isEn ? `Removed "${word}" from My List` : `「${word}」をマイリストから削除しました`);
     }
   }
 
@@ -22039,7 +22099,27 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       wTipsTag: 'はじめての方へ', wTipsTitle: '書き方のポイント（とめ・はね・はらい）',
       wTipsSub: '3つの画のおわり方・マスのバランス・手書きと印刷のちがい', wTipsBtn: 'ポイントを見る →',
       wSecKana: 'ひらがな・カタカナ', wBtnKana: '見本・書き順練習', wBtnKanaQuiz: '書き取りテスト', wBtnPdf: '練習プリント (PDF)',
-      wSecKanji: '漢字', wBtnList: 'JLPT 漢字一覧', wBtnDrill: '漢字ドリル', wBtnDrillPdf: '漢字ドリル プリント (PDF)', wBtnQuiz: '毎日書き取りテスト'
+      wSecKanji: '漢字', wBtnList: 'JLPT 漢字一覧', wBtnDrill: '漢字ドリル', wBtnDrillPdf: '漢字ドリル プリント (PDF)', wBtnQuiz: '毎日書き取りテスト',
+      btnLogin: 'ログイン',
+      drawerTerms: '利用規約', drawerPrivacy: '個人情報保護方針', drawerLegal: '特定商取引法に基づく表記', drawerCopyright: '© 日本語アプリ',
+      um2Status: 'ステータス', um2Materials: '教材', um2Folders: 'フォルダ', um2MobFilter: '絞り込み・フォルダ',
+      um2List: '一覧', um2CardStudy: 'カード学習', um2CopyAsk: '質問リストをコピー', um2OpenFc: 'フラッシュカードを開く',
+      lvBack: '← テキスト一覧に戻る', lvPdf: '📥 PDF保存', lvExt: '別タブで開く',
+      weakBack: '← ホームに戻る (Home)', weakTitle: '🎯 苦手克服（助詞徹底攻略・動詞活用・オノマトペ）',
+      weakTabParticles: '🔥 助詞徹底攻略（は・が・に・で・を）', weakTabVerbs: '🔄 動詞活用マスター (Verb Conjugation)', weakTabOnom: '✨ オノマトペ図鑑 (Onomatopoeia)',
+      faqTitle: 'よくある質問（FAQ）', modalClose: '閉じる ×',
+      faqQ1: 'Q. 生徒IDはどこからログインできますか？',
+      faqA1: '左上の三本線メニュー内の「マイアカウント」、または画面右上の「ログイン」ボタンから、先生から案内されたIDとパスワードでログインできます。',
+      faqQ2: 'Q. 保存した単語はどこで復習できますか？',
+      faqA2: '三本線メニューの「マイリスト」から、フラッシュカード・テキスト・JLPT・ライティングで保存した単語や表現をまとめて一覧確認・カード復習できます。',
+      faqQ3: 'Q. スマホとPCで学習データは同期されますか？',
+      faqA3: 'はい。生徒アカウントでログインすると、マイリストや学習進捗はクラウドへ自動保存され、スマホ・タブレット・PCのどれからでも続きを学べます。',
+      noticeTitle: '📢 お知らせ・更新情報',
+      notice1T: '✨ ステップ式テキスト＆フラッシュカード連動',
+      notice1D: 'Pre〜Stage 14の全78レッスンと2,217語の音声つきフラッシュカード・マイリストをシームレスに学習できます。',
+      notice2T: '✍️ JLPT N5〜N1 全対策＆毎日漢字書き取りテスト',
+      notice2D: 'N5〜N1の単語・文法・読解・聴解・模試と、かな・漢字の書き取り練習＆印刷用PDFシートを完備しています。',
+      footerTagline: '体系的日本語カリキュラム · 健全な学習環境を提供しています'
     },
     en: {
       appName: 'Japanese App', btnSearch: 'Search', langLabel: 'English',
@@ -22084,10 +22164,40 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       wTipsTag: 'START HERE', wTipsTitle: 'Writing Tips: Tome, Hane, Harai & Basics',
       wTipsSub: '3 stroke endings, box balance, and handwritten vs. printed shapes', wTipsBtn: 'Read Guide →',
       wSecKana: 'Hiragana & Katakana', wBtnKana: 'Chart & Stroke Order', wBtnKanaQuiz: 'Writing Quiz', wBtnPdf: 'Practice Sheets (PDF)',
-      wSecKanji: 'Kanji', wBtnList: 'JLPT Kanji List', wBtnDrill: 'Kanji Drill', wBtnDrillPdf: 'Kanji Drill Sheets (PDF)', wBtnQuiz: 'Daily Writing Quiz'
+      wSecKanji: 'Kanji', wBtnList: 'JLPT Kanji List', wBtnDrill: 'Kanji Drill', wBtnDrillPdf: 'Kanji Drill Sheets (PDF)', wBtnQuiz: 'Daily Writing Quiz',
+      btnLogin: 'Log in',
+      drawerTerms: 'Terms of Service', drawerPrivacy: 'Privacy Policy', drawerLegal: 'Legal Notice', drawerCopyright: '© Japanese App',
+      um2Status: 'Status', um2Materials: 'Materials', um2Folders: 'Folders', um2MobFilter: 'Filter & Folders',
+      um2List: 'List', um2CardStudy: 'Card Study', um2CopyAsk: 'Copy Question List', um2OpenFc: 'Open Flashcards',
+      lvBack: '← Back to Textbooks', lvPdf: '📥 Save PDF', lvExt: 'Open in New Tab',
+      weakBack: '← Back to Home', weakTitle: '🎯 Weakness Training (Particles, Verbs & Onomatopoeia)',
+      weakTabParticles: '🔥 Particles (は・が・に・で・を)', weakTabVerbs: '🔄 Verb Conjugation', weakTabOnom: '✨ Onomatopoeia',
+      faqTitle: 'Frequently Asked Questions (FAQ)', modalClose: 'Close ×',
+      faqQ1: 'Q. Where do I log in with my Student ID?',
+      faqA1: 'Open the top-left menu and tap "My Account", or click the "Log in" button at the top right, then enter the ID and password from your teacher.',
+      faqQ2: 'Q. Where can I review my saved words?',
+      faqA2: 'Open "My List" from the menu or My Page tab to review every word and phrase saved from Flashcards, Textbooks, JLPT, and Writing.',
+      faqQ3: 'Q. Does my study data sync between phone and PC?',
+      faqA3: 'Yes! Once logged in with your Student ID, your My List and progress automatically sync to the cloud across phone, tablet, and PC.',
+      noticeTitle: '📢 Guide & Updates',
+      notice1T: '✨ Textbooks & Flashcards Synced Together',
+      notice1D: 'Study 78 structured lessons (Pre–Stage 14) with 2,217 audio flashcards and automatic My List sync.',
+      notice2T: '✍️ Full JLPT N5–N1 Prep & Kana/Kanji Writing',
+      notice2D: 'Practice JLPT N5–N1 vocabulary, grammar, reading, listening, and mock exams, plus interactive writing and printable PDF sheets.',
+      footerTagline: 'Structured Japanese Curriculum · Safe & Supportive Learning Environment'
     }
   };
-  let dpLang = 'ja';
+  function dpResolvePreferredLang() {
+    if (window.AppAuth && typeof window.AppAuth.getUiLang === 'function') {
+      return window.AppAuth.getUiLang();
+    }
+    try {
+      return localStorage.getItem('haku_ui_lang') === 'ja' ? 'ja' : 'en';
+    } catch (e) {
+      return 'en';
+    }
+  }
+  let dpLang = dpResolvePreferredLang();
   let dpCurrentHub = 'basics';
   window.dpGetLang = function() { return dpLang; };
 
@@ -22097,28 +22207,75 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     window.location.href = q ? ('dictionary.html?q=' + encodeURIComponent(q)) : 'dictionary.html';
   };
 
-  window.dpSetLang = function(nextLang) {
+  window.dpSetLang = function(nextLang, opts) {
     dpLang = nextLang === 'en' ? 'en' : 'ja';
+    const isEn = (dpLang === 'en');
+    if (!opts || opts.persist !== false) {
+      if (window.AppAuth && typeof window.AppAuth.setUiLang === 'function') {
+        window.AppAuth.setUiLang(dpLang);
+      } else {
+        try { localStorage.setItem('haku_ui_lang', dpLang); } catch (e) {}
+      }
+    }
     document.querySelectorAll('[data-dp-i18n]').forEach(el => {
       const k = el.getAttribute('data-dp-i18n');
       if (DP_I18N[dpLang][k]) el.textContent = DP_I18N[dpLang][k];
     });
     const hs = document.getElementById('dp-header-search-input');
     if (hs) hs.placeholder = DP_I18N[dpLang].searchPh;
+    const setTitle = (id, enTxt, jaTxt) => { const el = document.getElementById(id); if (el) el.title = isEn ? enTxt : jaTxt; };
+    setTitle('dp-search-ico-hand', 'Handwriting Kanji Search (Coming Soon)', '手書き漢字検索（準備中）');
+    setTitle('dp-search-ico-cam', 'Camera Search (Coming Soon)', 'カメラ検索（準備中）');
+    setTitle('dp-search-ico-mic', 'Voice Search (Coming Soon)', '音声検索（準備中）');
+    setTitle('dp-header-login-btn', 'Log in', 'ログイン');
+    setTitle('dp-header-help-btn', 'User Guide & Updates', '使い方ガイド・お知らせ');
+    setTitle('top-user-chip', 'Settings & My Page', '設定・マイページ');
+    setTitle('um2-new-folder-btn', 'Create new folder', '新規フォルダを作成');
     const jaBtn = document.getElementById('dp-drawer-lang-ja');
     const enBtn = document.getElementById('dp-drawer-lang-en');
-    if (jaBtn) jaBtn.classList.toggle('is-active', dpLang === 'ja');
-    if (enBtn) enBtn.classList.toggle('is-active', dpLang === 'en');
+    if (jaBtn) jaBtn.classList.toggle('is-active', !isEn);
+    if (enBtn) enBtn.classList.toggle('is-active', isEn);
     const langLbl = document.getElementById('dp-drawer-lang-lbl');
-    if (langLbl) langLbl.textContent = dpLang === 'en' ? 'Language' : '表示言語';
+    if (langLbl) langLbl.textContent = isEn ? 'Language' : '表示言語';
     const guideLbl = document.getElementById('dp-drawer-guide-lbl');
-    if (guideLbl) guideLbl.textContent = dpLang === 'en' ? 'User Guide' : '使い方ガイド';
+    if (guideLbl) guideLbl.textContent = isEn ? 'User Guide' : '使い方ガイド';
     const faqLbl = document.getElementById('dp-drawer-faq-lbl');
-    if (faqLbl) faqLbl.textContent = dpLang === 'en' ? 'FAQ' : 'よくある質問';
+    if (faqLbl) faqLbl.textContent = isEn ? 'FAQ' : 'よくある質問';
+    // Update floating text-selection toolbar labels
+    const tbDict = document.querySelector('#chat-selection-toolbar .sel-btn-dict span');
+    const tbTrans = document.querySelector('#chat-selection-toolbar .sel-btn-translate span');
+    const tbSave = document.querySelector('#chat-selection-toolbar .sel-btn-save span');
+    if (tbDict) tbDict.textContent = isEn ? 'Dictionary' : '辞書で調べる';
+    if (tbTrans) tbTrans.textContent = isEn ? 'Translate' : '翻訳する';
+    if (tbSave) tbSave.textContent = isEn ? 'Save' : 'マイリスト保存';
+    // Sync Home Coming Soon pills
+    const canOpenHome = dpCanOpenDraftHome();
+    [
+      { btnId: 'dp-rib-home', pillSel: '.dp-rib-cs-pill' },
+      { btnId: 'dp-mob-home', pillSel: '.dp-mob-cs-pill' }
+    ].forEach(({ btnId, pillSel }) => {
+      const btn = document.getElementById(btnId);
+      if (!btn) return;
+      const pill = btn.querySelector(pillSel);
+      if (canOpenHome) {
+        btn.title = isEn ? 'Home (Draft · Teacher only)' : 'ホーム（制作中・先生のみ閲覧可能）';
+        if (pill) pill.textContent = isEn ? 'Draft' : '編集中';
+      } else {
+        btn.title = isEn ? 'Home (Coming Soon)' : 'ホーム（準備中）';
+        if (pill) pill.textContent = isEn ? 'Soon' : '準備中';
+      }
+    });
     dpInitHomeCarousel();
     dpRenderJlptStage();
     if (typeof dpSyncDrawerInfo === 'function') dpSyncDrawerInfo();
     if (typeof window.refreshWritingLanguageUI === 'function') window.refreshWritingLanguageUI();
+    if (typeof refreshProgressStats === 'function') refreshProgressStats();
+    if (typeof updateFuriganaUI === 'function') updateFuriganaUI();
+    if (typeof syncLessonViewerControlsToIframe === 'function') syncLessonViewerControlsToIframe();
+    const mylistModal = document.getElementById('modal-mylist');
+    if (mylistModal && mylistModal.classList.contains('open') && typeof filterUnifiedMylist === 'function') filterUnifiedMylist();
+    const weakModal = document.getElementById('modal-weakness');
+    if (weakModal && weakModal.classList.contains('open') && typeof renderWeaknessTabContent === 'function') renderWeaknessTabContent();
   };
 
   window.dpToggleLang = function() {
@@ -23157,19 +23314,25 @@ Advice: Explanation in ${targetLangName} why it is corrected.
         btn.setAttribute('aria-disabled', 'false');
         btn.classList.remove('is-coming-soon');
         btn.classList.add('is-draft-editable');
-        btn.title = 'ホーム（制作中・先生のみ閲覧可能）';
+        btn.title = dpLang === 'en' ? 'Home (Draft · Teacher only)' : 'ホーム（制作中・先生のみ閲覧可能）';
         btn.onclick = () => dpOpenHub('home');
-        if (pill) pill.textContent = '編集中';
+        if (pill) pill.textContent = dpLang === 'en' ? 'Draft' : '編集中';
       } else {
         btn.disabled = true;
         btn.setAttribute('aria-disabled', 'true');
         btn.classList.add('is-coming-soon');
         btn.classList.remove('is-draft-editable');
-        btn.title = 'ホーム（準備中）';
+        btn.title = dpLang === 'en' ? 'Home (Coming Soon)' : 'ホーム（準備中）';
         btn.onclick = null;
-        if (pill) pill.textContent = '準備中';
+        if (pill) pill.textContent = dpLang === 'en' ? 'Soon' : '準備中';
       }
     });
+
+    // 先生モード ⇄ 生徒画面（通常画面/ログイン後/ログイン前）切替に合わせてUI言語を自動同期
+    const targetUiLang = dpResolvePreferredLang();
+    if (targetUiLang !== dpLang) {
+      window.dpSetLang(targetUiLang, { persist: false });
+    }
 
     const cur = auth && auth.getCurrentStudent ? auth.getCurrentStudent() : null;
     const isTarget = !!(cur && cur.id && cur.id !== 'haku' && cur.id !== 'admin');
@@ -23209,7 +23372,19 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     { key: 'insta',   tag: 'Instagram',   isNew: true,  live: false, title: '公式Instagramで毎日30秒の日本語リール', sub: '1日30秒で生きた日本語をインプット', foot: '毎日更新中 ｜ 準備中' }
   ];
 
+  const DP_HOME_SLIDES_EN = {
+    news:    { tag: 'Daily News', title: 'Learn Japanese with Easy News (1-min Audio)', sub: 'From easy Japanese to real news with shadowing audio', foot: 'Easy Japanese News & Audio · Coming Soon' },
+    blog:    { tag: 'Blog & Columns', title: '「了解しました」vs「承知しました」', sub: 'What is the difference? Nuance breakdown', foot: 'Nuance Comparison · Coming Soon' },
+    youtube: { tag: 'YouTube Videos', title: '10 Natural Native Reactions (Aizuchi)', sub: 'Listening & shadowing with JP/EN subtitles', foot: 'Real Conversation Listening · Coming Soon' },
+    poll:    { tag: 'Weekly Poll Results', title: '#1 Ramen 44% / #2 Sushi 31%', sub: '128 votes · Topic: Favorite Japanese food?', foot: 'New topic & results every Monday · Coming Soon' },
+    feature: { tag: 'Featured', title: 'Daily Word Lock Screen Widget', sub: 'Learn one new Japanese word every time you unlock', foot: 'iPhone & Android · Coming Soon' },
+    insta:   { tag: 'Instagram', title: 'Daily 30-sec Japanese Reels', sub: 'Absorb real spoken Japanese in 30 seconds a day', foot: 'Updated daily · Coming Soon' }
+  };
+
   function dpRenderBannerSlide(s) {
+    const isEn = (dpLang === 'en');
+    const loc = (isEn && DP_HOME_SLIDES_EN[s.key]) ? Object.assign({}, s, DP_HOME_SLIDES_EN[s.key]) : s;
+    s = loc;
     if (s.key === 'youtube') {
       return `
         <div class="cc-card" style="background:linear-gradient(135deg,#283655 0%,#1A2338 100%); color:#FFFFFF;">
@@ -23386,9 +23561,11 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     const firstSun = (y, mIdx) => { const d = new Date(y, mIdx, 1); return new Date(y, mIdx, 1 + ((7 - d.getDay()) % 7)); };
     const next = [firstSun(today.getFullYear(), 6), firstSun(today.getFullYear(), 11), firstSun(today.getFullYear() + 1, 6)].find(d => d >= today);
+    const monthsEn = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
     return {
       days: Math.max(0, Math.round((next - today) / 86400000)),
-      label: `${next.getFullYear()}年${next.getMonth() + 1}月${next.getDate()}日`
+      label: `${next.getFullYear()}年${next.getMonth() + 1}月${next.getDate()}日`,
+      labelEn: `${monthsEn[next.getMonth()]} ${next.getDate()}, ${next.getFullYear()}`
     };
   }
   window.dpSetJlptMode = function(mode) {
@@ -23516,7 +23693,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       <div class="dp-jlpt-countdown">
         <div style="display:flex; align-items:center; gap:8px; font-size:0.78rem; font-weight:800; color:#1E1F26; line-height:1.4;">
           <span style="background:#283655; color:#FFFFFF; font-size:0.65rem; font-weight:800; padding:3px 7px; border-radius:6px; flex-shrink:0;">JLPT</span>
-          <span>${isEn ? `Next JLPT Exam (${cd.label})` : `次の JLPT 本試験 <span style="white-space:nowrap;">(${cd.label}) まで</span>`}</span>
+          <span>${isEn ? `Next JLPT Exam (${cd.labelEn})` : `次の JLPT 本試験 <span style="white-space:nowrap;">(${cd.label}) まで</span>`}</span>
         </div>
         <div style="display:inline-flex; align-items:baseline; gap:5px; font-size:0.76rem; color:#6E7B91; font-weight:700;">
           ${isEn ? '' : '<span>あと</span>'}
@@ -23551,7 +23728,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
         const pal = DP_JLPT_LEVELS.find(x => x.key === dpJlptLevel);
         body = `
           <div class="dp-box" style="padding:14px 18px; margin-bottom:16px; border-left:5px solid ${pal.main}; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
-            <span style="font-size:1.02rem; font-weight:800; color:${pal.darkInk};">JLPT ${pal.label}（${isEn ? pal.en : pal.jp}）</span>
+            <span style="font-size:1.02rem; font-weight:800; color:${pal.darkInk};">${isEn ? `JLPT ${pal.label} (${pal.en})` : `JLPT ${pal.label}（${pal.jp}）`}</span>
             <div style="display:flex; gap:6px;">
               ${DP_JLPT_LEVELS.map(x => `<button type="button" onclick="dpPickJlptLevel('${x.key}')" style="padding:5px 10px; border-radius:7px; border:1px solid ${x.key===pal.key?x.main:'#D9DFEA'}; background:${x.key===pal.key?x.main:'#F5F7FA'}; color:${x.key===pal.key?'#FFFFFF':'#4D648D'}; font-size:0.74rem; font-weight:700; cursor:pointer;">${x.label}</button>`).join('')}
             </div>
@@ -23570,6 +23747,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
   }
 
   function dpBootstrapInitialRoute() {
+    window.dpSetLang(dpResolvePreferredLang(), { persist: false });
     dpSyncTeacherModeUI();
     try {
       const sp = new URLSearchParams(window.location.search);
@@ -23608,8 +23786,12 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       window.AppAuth.onAuthStateChanged(() => { dpSyncTeacherModeUI(); });
     }
     window.addEventListener('haku-auth-synced', dpSyncTeacherModeUI);
+    window.addEventListener('haku-ui-lang-changed', (ev) => {
+      const nextL = (ev && ev.detail && ev.detail.lang) ? ev.detail.lang : dpResolvePreferredLang();
+      if (nextL !== dpLang) window.dpSetLang(nextL, { persist: false });
+    });
     window.addEventListener('storage', (ev) => {
-      if (ev && (ev.key === 'haku_current_student_id' || ev.key === 'haku_teacher_session' || ev.key === 'haku_teacher_student_view_mode' || ev.key === 'haku_teacher_preview_mode' || ev.key === 'haku_auth_sync_ts' || ev.key === 'haku_teacher_student_notes' || (ev.key && (ev.key.startsWith('haku_student_homework_') || ev.key.startsWith('haku_student_diaries_'))))) {
+      if (ev && (ev.key === 'haku_current_student_id' || ev.key === 'haku_teacher_session' || ev.key === 'haku_teacher_student_view_mode' || ev.key === 'haku_teacher_preview_mode' || ev.key === 'haku_auth_sync_ts' || ev.key === 'haku_teacher_student_notes' || ev.key === 'haku_ui_lang' || ev.key === 'haku_teacher_ui_lang' || (ev.key && (ev.key.startsWith('haku_student_homework_') || ev.key.startsWith('haku_student_diaries_'))))) {
         dpSyncTeacherModeUI();
       }
     });

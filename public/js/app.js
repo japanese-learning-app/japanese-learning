@@ -6849,7 +6849,7 @@
   // --- Data Loading & Persistence ---
   function initData() {
     // Master data version check to ensure newly added cards & furigana updates are immediately visible
-    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261216_2105';
+    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261217_1755';
     const savedVersion = localStorage.getItem('haku_vocab_version');
 
     // 🛡️ Active Auto-Heal: Purge/clean any cards in localStorage where meaning was polluted with "vs" distinction
@@ -8671,7 +8671,8 @@
       if (btnLoginLogout) btnLoginLogout.classList.remove('hidden');
 
       // Auto-switch language based on student profile!
-      currentLang = student.lang || 'en';
+      // If teacher is previewing student view without picking a target student, default to English.
+      currentLang = (!isTeacher && isDirectTeacher) ? 'en' : (student.lang || 'en');
       const drawerLangSelect = document.getElementById('drawerLangSelect');
       if (drawerLangSelect) drawerLangSelect.value = currentLang;
       const cardLangSelect = document.getElementById('cardLangSelect');
@@ -8727,6 +8728,13 @@
       }
       if (fbAuth && fbAuth.currentUser) {
         fbAuth.signOut().catch(() => {});
+      }
+      if (currentLang === 'ja' && (!window.AppAuth || typeof window.AppAuth.isEnglishUi !== 'function' || window.AppAuth.isEnglishUi())) {
+        currentLang = 'en';
+        const drawerLangSelect = document.getElementById('drawerLangSelect');
+        if (drawerLangSelect) drawerLangSelect.value = currentLang;
+        const cardLangSelect = document.getElementById('cardLangSelect');
+        if (cardLangSelect) cardLangSelect.value = currentLang;
       }
       loadMylistForCurrentStudent();
       applyUiLanguage(currentLang);

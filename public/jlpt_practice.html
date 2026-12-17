@@ -2402,9 +2402,9 @@
         <span id="jlpt-countdown-label">次の JLPT 本試験まで</span>
       </div>
       <div class="jlpt-ribbon-countdown" id="jlpt-ribbon-countdown">
-        <span>あと</span>
+        <span id="jlpt-countdown-prefix">あと</span>
         <span class="jlpt-ribbon-days" id="jlpt-countdown-days">--</span>
-        <span class="jlpt-ribbon-unit">日</span>
+        <span class="jlpt-ribbon-unit" id="jlpt-countdown-unit">日</span>
       </div>
     </div>
 
@@ -2505,8 +2505,8 @@
             解説言語 / Language:
           </span>
           <div class="lang-pills" id="explanation-lang-pills">
-            <button class="lang-pill active" data-lang="ja" onclick="changeExplanationLanguage('ja')">🇯🇵 日本語</button>
-            <button class="lang-pill" data-lang="en" onclick="changeExplanationLanguage('en')">🇺🇸 English</button>
+            <button class="lang-pill" data-lang="ja" onclick="changeExplanationLanguage('ja')">🇯🇵 日本語</button>
+            <button class="lang-pill active" data-lang="en" onclick="changeExplanationLanguage('en')">🇺🇸 English</button>
             <button class="lang-pill" data-lang="zh" onclick="changeExplanationLanguage('zh')">🇹🇼 繁體中文</button>
             <button class="lang-pill" data-lang="ko" onclick="changeExplanationLanguage('ko')">🇰🇷 한국어</button>
           </div>
@@ -4416,7 +4416,7 @@
   function updateLanguagePillButtons() {
     const currentLang = (typeof JLPTExplanationTranslator !== 'undefined') 
       ? JLPTExplanationTranslator.getCurrentLang() 
-      : 'ja';
+      : 'en';
     document.querySelectorAll('#explanation-lang-pills .lang-pill').forEach(btn => {
       btn.classList.toggle('active', btn.getAttribute('data-lang') === currentLang);
     });
@@ -4594,7 +4594,7 @@
 
   function renderExplanationContent(q, isCorrect) {
     const translator = window.JLPTExplanationTranslator;
-    const currentLang = translator ? translator.getCurrentLang() : 'ja';
+    const currentLang = translator ? translator.getCurrentLang() : 'en';
     updateLanguagePillButtons();
 
     const expCard = document.getElementById('explanation-card');
@@ -4929,5 +4929,6 @@
 </script>
 
 
+<script src="js/student_ui_i18n.js?v=20261217_1732"></script>
 </body>
 </html>

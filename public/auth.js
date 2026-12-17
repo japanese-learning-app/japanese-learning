@@ -45,6 +45,8 @@
   const STORAGE_KEY_TEACHER_STUDENT_VIEW = 'haku_teacher_student_view_mode';
   const STORAGE_KEY_TEACHER_PREVIEW_MODE = 'haku_teacher_preview_mode';
   const STORAGE_KEY_AUTH_SYNC_TS = 'haku_auth_sync_ts';
+  const STORAGE_KEY_UI_LANG = 'haku_ui_lang';
+  const STORAGE_KEY_TEACHER_UI_LANG = 'haku_teacher_ui_lang';
 
   // Firebase Config (Flashcardと同一)
   const firebaseConfig = {
@@ -77,8 +79,12 @@
       // 他タブ・戻るボタン(bfcache)・タブ切替でのログイン/生徒切替を100%リアルタイム検知
       if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
         window.addEventListener('storage', (e) => {
-          if (!e || !e.key || e.key === STORAGE_KEY_STUDENT_ID || e.key === STORAGE_KEY_STUDENTS_LIST || e.key === STORAGE_KEY_TEACHER_SESSION || e.key === STORAGE_KEY_TEACHER_STUDENT_VIEW || e.key === STORAGE_KEY_TEACHER_PREVIEW_MODE || e.key === STORAGE_KEY_AUTH_SYNC_TS) {
+          if (!e || !e.key || e.key === STORAGE_KEY_STUDENT_ID || e.key === STORAGE_KEY_STUDENTS_LIST || e.key === STORAGE_KEY_TEACHER_SESSION || e.key === STORAGE_KEY_TEACHER_STUDENT_VIEW || e.key === STORAGE_KEY_TEACHER_PREVIEW_MODE || e.key === STORAGE_KEY_AUTH_SYNC_TS || e.key === STORAGE_KEY_UI_LANG || e.key === STORAGE_KEY_TEACHER_UI_LANG) {
             this.syncSessionFromStorage();
+            if (e && (e.key === STORAGE_KEY_UI_LANG || e.key === STORAGE_KEY_TEACHER_UI_LANG)) {
+              this.updateAllHeaderUI();
+              try { window.dispatchEvent(new CustomEvent('haku-ui-lang-changed', { detail: { lang: this.getUiLang() } })); } catch (err) {}
+            }
           }
         });
         window.addEventListener('pageshow', () => this.syncSessionFromStorage());
@@ -518,6 +524,44 @@
       return false;
     }
 
+    // 全画面共通UI言語（生徒・未ログイン・生徒プレビューはデフォルト 'en'、先生画面はデフォルト 'ja'）
+    getUiLang() {
+      try {
+        if (this.isTeacher()) {
+          return localStorage.getItem(STORAGE_KEY_TEACHER_UI_LANG) === 'en' ? 'en' : 'ja';
+        }
+        return localStorage.getItem(STORAGE_KEY_UI_LANG) === 'ja' ? 'ja' : 'en';
+      } catch (e) {
+        return this.isTeacher() ? 'ja' : 'en';
+      }
+    }
+
+    isEnglishUi() {
+      return this.getUiLang() === 'en';
+    }
+
+    setUiLang(lang) {
+      const next = (lang === 'ja') ? 'ja' : 'en';
+      try {
+        if (this.isTeacher()) {
+          localStorage.setItem(STORAGE_KEY_TEACHER_UI_LANG, next);
+        } else {
+          localStorage.setItem(STORAGE_KEY_UI_LANG, next);
+          const raw = localStorage.getItem('haku_student_settings_prefs');
+          const prefs = raw ? JSON.parse(raw) : {};
+          prefs.uiLang = next;
+          localStorage.setItem('haku_student_settings_prefs', JSON.stringify(prefs));
+        }
+      } catch (e) {}
+      this.updateAllHeaderUI();
+      if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function') {
+        try {
+          window.dispatchEvent(new CustomEvent('haku-ui-lang-changed', { detail: { lang: next } }));
+        } catch (e) {}
+      }
+      return next;
+    }
+
     onAuthStateChanged(callback) {
       if (typeof callback === 'function') {
         this.listeners.push(callback);
@@ -560,8 +604,9 @@
       const inputId = (studentIdOrName || '').trim();
       const inputPass = (passcode || '').trim();
 
-      if (!inputId) throw new Error('IDを入力してください。');
-      if (!inputPass) throw new Error('パスワードを入力してください。');
+      const isEn = this.isEnglishUi();
+      if (!inputId) throw new Error(isEn ? 'Please enter your ID.' : 'IDを入力してください。');
+      if (!inputPass) throw new Error(isEn ? 'Please enter your password.' : 'パスワードを入力してください。');
 
       // 先生・管理者チェック (ppooiillkk または ppooii0099)
       const isTeacherAttempt = (!inputId || inputId.toLowerCase() === 'haku' || inputId === 'ハク' || inputId === 'ハク先生' || inputId === '先生' || inputId.toLowerCase() === 'admin' || inputId === '管理者');
@@ -606,7 +651,7 @@
       }
 
       if (!matched) {
-        throw new Error('IDまたはパスワードが正しくありません。');
+        throw new Error(isEn ? 'Invalid ID or password.' : 'IDまたはパスワードが正しくありません。');
       }
 
       // ★重要：もし既にこの端末で先生がログイン済みなら、生徒IDでログインしても先生の権限(haku_teacher_session)は維持してログアウトさせない！
@@ -642,6 +687,8 @@
         modal = this.createLoginModalElement();
         document.body.appendChild(modal);
       }
+      this.refreshLoginModalLang();
+      const isEn = this.isEnglishUi();
       const idInput = document.getElementById('uauth-id-input');
       const passInput = document.getElementById('uauth-pass-input');
       const errBox = document.getElementById('uauth-err-box');
@@ -651,7 +698,9 @@
       if (curBar && curLabel) {
         if (this.currentStudent) {
           curBar.style.display = 'flex';
-          curLabel.textContent = `現在ログイン中: ${this.currentStudent.name} (${this.currentStudent.id})`;
+          curLabel.textContent = isEn
+            ? `Logged in as: ${this.currentStudent.name} (${this.currentStudent.id})`
+            : `現在ログイン中: ${this.currentStudent.name} (${this.currentStudent.id})`;
         } else {
           curBar.style.display = 'none';
         }
@@ -662,6 +711,28 @@
       }
       if (passInput) passInput.value = '';
       modal.style.display = 'flex';
+    }
+
+    refreshLoginModalLang() {
+      const isEn = this.isEnglishUi();
+      const titleEl = document.getElementById('uauth-modal-title');
+      const closeBtn = document.getElementById('uauth-close-btn');
+      const logoutBtn = document.getElementById('uauth-logout-btn');
+      const idLbl = document.getElementById('uauth-id-label');
+      const idInput = document.getElementById('uauth-id-input');
+      const passLbl = document.getElementById('uauth-pass-label');
+      const passInput = document.getElementById('uauth-pass-input');
+      const passToggle = document.getElementById('uauth-pass-toggle');
+      const submitBtn = document.getElementById('uauth-submit-btn');
+      if (titleEl) titleEl.textContent = isEn ? 'Log in' : 'ログイン';
+      if (closeBtn) closeBtn.setAttribute('aria-label', isEn ? 'Close' : '閉じる');
+      if (logoutBtn) logoutBtn.textContent = isEn ? 'Log out' : 'ログアウト';
+      if (idLbl) idLbl.textContent = 'ID';
+      if (idInput) idInput.placeholder = isEn ? 'Enter your ID' : 'IDを入力';
+      if (passLbl) passLbl.textContent = isEn ? 'Password' : 'パスワード';
+      if (passInput) passInput.placeholder = isEn ? 'Enter your password' : 'パスワードを入力';
+      if (passToggle) passToggle.setAttribute('aria-label', isEn ? 'Show/hide password' : 'パスワードを表示切替');
+      if (submitBtn && !submitBtn.disabled) submitBtn.textContent = isEn ? 'Log in' : 'ログイン';
     }
 
     closeLoginModal() {
@@ -677,33 +748,33 @@
 
       wrap.innerHTML = `
         <div style="background:#FFFFFF; border:1px solid #D9DFEA; border-radius:12px; max-width:380px; width:100%; padding:28px 26px 26px; box-shadow:0 18px 40px rgba(30,31,38,0.22); position:relative; box-sizing:border-box;">
-          <button type="button" aria-label="閉じる" onclick="window.AppAuth.closeLoginModal()" style="position:absolute; top:14px; right:14px; background:transparent; border:none; width:32px; height:32px; border-radius:50%; color:#71717A; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background-color 0.15s, color 0.15s;" onmouseover="this.style.background='#F5F7FA';this.style.color='#1E1F26'" onmouseout="this.style.background='transparent';this.style.color='#71717A'">
+          <button type="button" id="uauth-close-btn" aria-label="閉じる" onclick="window.AppAuth.closeLoginModal()" style="position:absolute; top:14px; right:14px; background:transparent; border:none; width:32px; height:32px; border-radius:50%; color:#71717A; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background-color 0.15s, color 0.15s;" onmouseover="this.style.background='#F5F7FA';this.style.color='#1E1F26'" onmouseout="this.style.background='transparent';this.style.color='#71717A'">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
           </button>
 
           <div style="margin-bottom:22px;">
             <div style="width:32px; height:3px; background:#283655; margin-bottom:12px;"></div>
-            <h3 style="margin:0; font-size:1.18rem; font-weight:700; color:#1E1F26; letter-spacing:-0.01em;">ログイン</h3>
+            <h3 id="uauth-modal-title" style="margin:0; font-size:1.18rem; font-weight:700; color:#1E1F26; letter-spacing:-0.01em;">ログイン</h3>
           </div>
 
           <div id="uauth-current-bar" style="display:none; align-items:center; justify-content:space-between; gap:8px; background:#F5F7FA; border:1px solid #D9DFEA; border-radius:8px; padding:8px 12px; margin-bottom:14px; font-size:0.8rem;">
             <span id="uauth-current-label" style="font-weight:600; color:#1E1F26;"></span>
-            <button type="button" onclick="window.AppAuth.logout(); window.AppAuth.closeLoginModal();" style="background:#FFFFFF; border:1px solid #D9DFEA; color:#B91C1C; font-weight:700; font-size:0.75rem; padding:4px 10px; border-radius:6px; cursor:pointer;">ログアウト</button>
+            <button type="button" id="uauth-logout-btn" onclick="window.AppAuth.logout(); window.AppAuth.closeLoginModal();" style="background:#FFFFFF; border:1px solid #D9DFEA; color:#B91C1C; font-weight:700; font-size:0.75rem; padding:4px 10px; border-radius:6px; cursor:pointer;">ログアウト</button>
           </div>
 
           <div id="uauth-err-box" style="display:none; background:#FEF2F2; border:1px solid #FCA5A5; color:#B91C1C; border-radius:8px; padding:10px 12px; font-size:0.82rem; font-weight:600; margin-bottom:14px; line-height:1.45;"></div>
 
           <form id="uauth-form" onsubmit="event.preventDefault(); window.AppAuth.handleFormSubmit();" style="display:flex; flex-direction:column; gap:14px;">
             <div>
-              <label for="uauth-id-input" style="display:block; font-size:0.78rem; font-weight:600; color:#3F3F46; margin-bottom:6px;">ID</label>
+              <label id="uauth-id-label" for="uauth-id-input" style="display:block; font-size:0.78rem; font-weight:600; color:#3F3F46; margin-bottom:6px;">ID</label>
               <input type="text" id="uauth-id-input" placeholder="IDを入力" autocomplete="username" style="width:100%; padding:10px 12px; border:1.5px solid #D9DFEA; border-radius:8px; font-size:0.9rem; font-weight:500; color:#1E1F26; background:#FFFFFF; box-sizing:border-box; outline:none; transition:border-color 0.15s, box-shadow 0.15s;" onfocus="this.style.borderColor='#283655';this.style.boxShadow='0 0 0 3px rgba(40,54,85,0.12)'" onblur="this.style.borderColor='#D9DFEA';this.style.boxShadow='none'">
             </div>
 
             <div>
-              <label for="uauth-pass-input" style="display:block; font-size:0.78rem; font-weight:600; color:#3F3F46; margin-bottom:6px;">パスワード</label>
+              <label id="uauth-pass-label" for="uauth-pass-input" style="display:block; font-size:0.78rem; font-weight:600; color:#3F3F46; margin-bottom:6px;">パスワード</label>
               <div style="position:relative;">
                 <input type="password" id="uauth-pass-input" placeholder="パスワードを入力" autocomplete="current-password" style="width:100%; padding:10px 40px 10px 12px; border:1.5px solid #D9DFEA; border-radius:8px; font-size:0.9rem; font-weight:500; color:#1E1F26; background:#FFFFFF; box-sizing:border-box; outline:none; transition:border-color 0.15s, box-shadow 0.15s;" onfocus="this.style.borderColor='#283655';this.style.boxShadow='0 0 0 3px rgba(40,54,85,0.12)'" onblur="this.style.borderColor='#D9DFEA';this.style.boxShadow='none'">
-                <button type="button" aria-label="パスワードを表示切替" onclick="window.AppAuth.togglePassVisibility()" style="position:absolute; right:8px; top:50%; transform:translateY(-50%); background:none; border:none; cursor:pointer; color:#71717A; padding:4px; display:inline-flex; align-items:center; justify-content:center;" onmouseover="this.style.color='#283655'" onmouseout="this.style.color='#71717A'">
+                <button type="button" id="uauth-pass-toggle" aria-label="パスワードを表示切替" onclick="window.AppAuth.togglePassVisibility()" style="position:absolute; right:8px; top:50%; transform:translateY(-50%); background:none; border:none; cursor:pointer; color:#71717A; padding:4px; display:inline-flex; align-items:center; justify-content:center;" onmouseover="this.style.color='#283655'" onmouseout="this.style.color='#71717A'">
                   <svg id="uauth-pass-eye" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
                 </button>
               </div>
@@ -736,20 +807,23 @@
       const pass = document.getElementById('uauth-pass-input')?.value || '';
       const errBox = document.getElementById('uauth-err-box');
       const submitBtn = document.getElementById('uauth-submit-btn');
+      const isEnBefore = this.isEnglishUi();
 
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.textContent = 'ログイン中...';
+        submitBtn.textContent = isEnBefore ? 'Logging in...' : 'ログイン中...';
       }
       if (errBox) errBox.style.display = 'none';
 
       try {
         const student = await this.login(id, pass);
         this.closeLoginModal();
+        const isEnAfter = this.isEnglishUi();
+        const msg = isEnAfter ? `Logged in as ${student.name}` : `ログインしました: ${student.name} さん`;
         if (typeof showToast === 'function') {
-          showToast(`ログインしました: ${student.name} さん`);
+          showToast(msg);
         } else {
-          alert(`ログインしました: ${student.name} さん`);
+          alert(msg);
         }
         // ログイン成功時にページ固有の更新関数があれば呼ぶ
         if (window.UserProgress && typeof window.UserProgress.syncFromCloud === 'function') {
@@ -762,13 +836,13 @@
         if (typeof renderUnifiedMylistModal === 'function') renderUnifiedMylistModal();
       } catch (err) {
         if (errBox) {
-          errBox.textContent = err.message || 'ログインに失敗しました。';
+          errBox.textContent = err.message || (isEnBefore ? 'Login failed.' : 'ログインに失敗しました。');
           errBox.style.display = 'block';
         }
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
-          submitBtn.textContent = 'ログイン';
+          submitBtn.textContent = this.isEnglishUi() ? 'Log in' : 'ログイン';
         }
       }
     }
@@ -779,10 +853,13 @@
     }
 
     promptLogout() {
-      if (confirm('完全にログアウトしますか？（先生のログイン維持も解除されます）')) {
+      const isEn = this.isEnglishUi();
+      const q = isEn ? 'Are you sure you want to log out?' : '完全にログアウトしますか？（先生のログイン維持も解除されます）';
+      if (confirm(q)) {
         this.logout();
-        if (typeof showToast === 'function') showToast('ログアウトしました');
-        else alert('ログアウトしました');
+        const done = this.isEnglishUi() ? 'Logged out' : 'ログアウトしました';
+        if (typeof showToast === 'function') showToast(done);
+        else alert(done);
       }
     }
 
@@ -1157,6 +1234,7 @@
       }
 
       // 2. 総合ポータル用マイページボタン (header-user-name, top-user-chip)
+      const isEnUi = this.isEnglishUi();
       const portalUserName = document.getElementById('header-user-name');
       if (portalUserName) {
         if (s) {
@@ -1164,7 +1242,7 @@
             ? (isTargetStudent ? `${s.name}` : 'ハク先生')
             : `${s.name}`;
         } else {
-          portalUserName.textContent = 'マイページ';
+          portalUserName.textContent = isEnUi ? 'My Page' : 'マイページ';
         }
       }
 
@@ -1178,8 +1256,8 @@
         if (s) {
           jlptLoggedIn.style.display = 'flex';
           jlptLoggedOut.style.display = 'none';
-          if (jlptUserName) jlptUserName.textContent = isTeacher ? (isTargetStudent ? `${s.name} さん` : 'ハク先生') : `${s.name} さん`;
-          if (jlptAvatar) jlptAvatar.textContent = isTeacher ? '先' : (s.name || 'ユ').charAt(0);
+          if (jlptUserName) jlptUserName.textContent = isTeacher ? (isTargetStudent ? `${s.name} さん` : 'ハク先生') : (isEnUi ? s.name : `${s.name} さん`);
+          if (jlptAvatar) jlptAvatar.textContent = isTeacher ? '先' : (s.name || (isEnUi ? 'U' : 'ユ')).charAt(0).toUpperCase();
         } else {
           jlptLoggedIn.style.display = 'none';
           jlptLoggedOut.style.display = 'flex';
@@ -1196,13 +1274,13 @@
             <span style="font-weight:700;">${badgeTitle}</span>
             <span style="font-size:10px; background:rgba(0,0,0,0.08); padding:2px 6px; border-radius:6px; margin-left:2px;">ID: ${s.id}</span>
           `;
-          el.title = hasTeacher ? 'クリックでアカウント確認・ログアウト' : 'クリックしてアカウント確認・ログアウト';
+          el.title = isEnUi ? 'Account settings & Log out' : 'クリックしてアカウント確認・ログアウト';
           el.onclick = () => this.openUserMenu();
         } else {
           el.innerHTML = `
-            <span style="font-weight:700;">ログイン</span>
+            <span style="font-weight:700;">${isEnUi ? 'Log in' : 'ログイン'}</span>
           `;
-          el.title = '生徒ID・パスコードでログイン';
+          el.title = isEnUi ? 'Log in with Student ID & Password' : '生徒ID・パスコードでログイン';
           el.onclick = () => this.openLoginModal();
         }
       });

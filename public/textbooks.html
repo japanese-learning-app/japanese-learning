@@ -3916,7 +3916,14 @@ const urlLang = urlParams.get('lang');
 const urlTheme = urlParams.get('theme');
 const urlPersona = urlParams.get('persona');
 const urlDur = urlParams.get('dur');
-const savedLang = (function(){ try { return localStorage.getItem('jp_preview_lang'); } catch(e){ return null; } })();
+const savedLang = (function(){
+  try {
+    const explicit = localStorage.getItem('jp_preview_lang');
+    if (explicit) return explicit;
+    if (window.AppAuth && typeof window.AppAuth.getUiLang === 'function') return window.AppAuth.getUiLang();
+    return localStorage.getItem('haku_ui_lang') === 'ja' ? 'ja' : 'en';
+  } catch(e){ return 'en'; }
+})();
 const savedPersona = (function(){ try { return localStorage.getItem('jp_preview_persona'); } catch(e){ return null; } })();
 const savedDur = (function(){ try { return localStorage.getItem('jp_preview_dur'); } catch(e){ return null; } })();
 const VALID_THEMES = ['onedo', 'navy', 'pinkblue', 'yellowblue'];

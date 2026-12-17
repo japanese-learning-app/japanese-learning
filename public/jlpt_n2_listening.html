@@ -761,15 +761,15 @@
 
             <!-- Multilingual Tabs -->
             <div class="flex items-center gap-1 mb-2.5 border-b border-[#F2D5DB] pb-1.5 text-xs font-bold">
-              <button onclick="switchListeningLang(${q.q_num}, 'ja')" id="lexp-btn-${q.q_num}-ja" class="px-2.5 py-0.5 rounded-md bg-[#283655] text-white">日本語</button>
-              <button onclick="switchListeningLang(${q.q_num}, 'en')" id="lexp-btn-${q.q_num}-en" class="px-2.5 py-0.5 rounded-md text-slate-600 hover:bg-slate-100">🇺🇸 English</button>
+              <button onclick="switchListeningLang(${q.q_num}, 'ja')" id="lexp-btn-${q.q_num}-ja" class="px-2.5 py-0.5 rounded-md ${(!(window.AppAuth && typeof window.AppAuth.isEnglishUi === 'function' && !window.AppAuth.isEnglishUi())) ? 'text-slate-600 hover:bg-slate-100' : 'bg-[#283655] text-white'}">日本語</button>
+              <button onclick="switchListeningLang(${q.q_num}, 'en')" id="lexp-btn-${q.q_num}-en" class="px-2.5 py-0.5 rounded-md ${(!(window.AppAuth && typeof window.AppAuth.isEnglishUi === 'function' && !window.AppAuth.isEnglishUi())) ? 'bg-[#283655] text-white' : 'text-slate-600 hover:bg-slate-100'}">🇺🇸 English</button>
               <button onclick="switchListeningLang(${q.q_num}, 'zh')" id="lexp-btn-${q.q_num}-zh" class="px-2.5 py-0.5 rounded-md text-slate-600 hover:bg-slate-100">🇹🇼 繁體中文</button>
               <button onclick="switchListeningLang(${q.q_num}, 'ko')" id="lexp-btn-${q.q_num}-ko" class="px-2.5 py-0.5 rounded-md text-slate-600 hover:bg-slate-100">🇰🇷 한국어</button>
             </div>
 
             <!-- Core Explanation -->
             <div id="lexp-text-${q.q_num}" class="text-xs leading-relaxed text-slate-700 font-medium mb-3">
-              ${q.explanation.ja || ''}
+              ${(!(window.AppAuth && typeof window.AppAuth.isEnglishUi === 'function' && !window.AppAuth.isEnglishUi())) ? (q.explanation.en || q.explanation.ja || '') : (q.explanation.ja || '')}
             </div>
 
             <!-- Script Reveal Accordion -->
@@ -1243,5 +1243,6 @@
   });
 })();
 </script>
+<script src="js/student_ui_i18n.js?v=20261217_1732"></script>
 </body>
 </html>

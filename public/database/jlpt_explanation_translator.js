@@ -13,7 +13,16 @@ window.JLPTExplanationTranslator = (function() {
   ];
 
   function getCurrentLang() {
-    return localStorage.getItem(STORAGE_KEY) || 'ja';
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) return saved;
+      if (typeof window !== 'undefined' && window.AppAuth && typeof window.AppAuth.getUiLang === 'function') {
+        return window.AppAuth.getUiLang();
+      }
+      return localStorage.getItem('haku_ui_lang') === 'ja' ? 'ja' : 'en';
+    } catch (e) {
+      return 'en';
+    }
   }
 
   function setLang(langCode) {
