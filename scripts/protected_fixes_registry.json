@@ -1,7 +1,7 @@
 {
-  "version": "2026-12-19",
-  "min_protected_fixes": 154,
-  "min_regression_checks": 167,
+  "version": "2026-12-20",
+  "min_protected_fixes": 155,
+  "min_regression_checks": 168,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -928,6 +928,12 @@
       "category": "生徒連続切替時のクラウド同期REST最優先化＆recoverLostCustomCards自動Auth乗っ取り撤廃による全生徒localResetRev確実反映",
       "requirement": "①js/app.js(+public/)のsetStudent()から1.5秒後に全28生徒へfbAuth切替ループを走らせていたsetTimeout(() => recoverLostCustomCards(), 1500)を撤廃し、ブラウザ共有Firebase Authセッションの乗っ取りとPERMISSION_DENIEDを根治すること。②js/app.js(+public/)のsyncStudentFromCloud()およびuser_progress.js(+public/)のsyncFromCloud()を、生徒別独立トークン(getStudentRestIdToken/getRestIdToken)によるFirestore REST API直接取得を最優先とし、JS SDKをフォールバック化すること。これにより先生がColin→みどり→はな→なな等へ連続切替しても全生徒でlocalResetRevによるクラウド正本置換と修復済み翻訳の上書きおよび画面UI再描画(setStudentのbefore/afterMylistJson比較＋BroadcastChannel通知)が100%確実に完了すること",
       "automated_check": "verify_all_regressions.py:G138"
+    },
+    {
+      "id": "FIX-155",
+      "category": "テキスト完了(Done)の生徒別Firestore双方向リアルタイム同期・1レッスン単位LWW(ON/OFF両対応)・keepalive直列REST PATCH・stale上書き消失根治",
+      "requirement": "①textbooks.html(+public/)から旧ローカル専用デモキー(jp_preview_done)およびハードコード仮完了(7課)を廃止し、Firebase Compat SDK＋auth.js＋user_progress.js(キャッシュバスター連動)を先頭読込のうえ、一覧ビュー(78)・ステージカードビュー(N5/N4)両方のDoneボタン(data-lesson-done-btn)を生徒別UserProgress(toggleLessonCompleted/isLessonCompleted/onProgressChanged)と動的NEXT LESSONへ完全接続し、表示中8秒間隔の軽量REST同期＋onSnapshot＋pageshow/focus/storage同期で授業中も生徒⇄先生画面へリアルタイム反映すること。②user_progress.js(+public/)に1レッスン単位LWWマージ(mergeCompletedLessonsState / completedLessonsMeta)とDone専用高速直列REST同期(syncCompletedLessonsToCloud: 生徒別独立トークン・送信前クラウドマージ・keepalive:true・401/403トークン再取得・EMAIL_NOT_FOUND自動作成・一時失敗時のhaku_pending_lesson_sync_自動再送)を実装し、完了ON/OFF両方が別端末・開き直しでも100%反映されること。③user_progress.jsのsyncToCloud()およびapplyCloudStudentData()、js/app.jsのapplyCloudResetSnapshotForStudent()でもcompletedLessons/completedLessonsMetaをLWW非破壊マージし、他端末のマイリスト保存等でテキストDoneが絶対に上書き消失しないこと",
+      "automated_check": "verify_all_regressions.py:G139"
     }
   ]
 }

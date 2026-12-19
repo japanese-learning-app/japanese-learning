@@ -127,6 +127,80 @@
     return typeof window !== 'undefined' && window.location && /[?&](__e2e_test|__colin_parity|__audit_sid|__teacher_sync_e2e)=/.test(window.location.search || '');
   }
 
+  // レッスン完了状態の1レッスン単位LWW(Last-Write-Wins)非破壊マージ
+  // ・完了ON/OFF両方をタイムスタンプ付きで同期（解除が復活しない・別端末の完了を消さない）
+  // ・completedLessonsMetaが無い旧クラウド/ローカルデータ(completedLessons配列のみ)もts=1として100%保護
+  function normalizeCompletedLessonsMeta(arr, meta) {
+    const out = {};
+    if (meta && typeof meta === 'object' && !Array.isArray(meta)) {
+      Object.keys(meta).forEach(lid => {
+        if (!lid || typeof lid !== 'string') return;
+        const entry = meta[lid];
+        if (entry && typeof entry === 'object') {
+          const ts = Number(entry.updatedAt || 0);
+          out[lid] = { done: !!entry.done, updatedAt: Number.isFinite(ts) && ts > 0 ? ts : 1 };
+        } else if (typeof entry === 'boolean') {
+          out[lid] = { done: entry, updatedAt: 1 };
+        }
+      });
+    }
+    if (Array.isArray(arr)) {
+      arr.forEach(lid => {
+        if (typeof lid === 'string' && lid && !out[lid]) {
+          out[lid] = { done: true, updatedAt: 1 };
+        }
+      });
+    }
+    return out;
+  }
+
+  function mergeCompletedLessonsState(localArr, localMeta, cloudArr, cloudMeta) {
+    const loc = normalizeCompletedLessonsMeta(localArr, localMeta);
+    const cld = normalizeCompletedLessonsMeta(cloudArr, cloudMeta);
+    const mergedMeta = {};
+    const allIds = new Set([...Object.keys(loc), ...Object.keys(cld)]);
+    allIds.forEach(lid => {
+      const a = loc[lid];
+      const b = cld[lid];
+      if (a && !b) {
+        mergedMeta[lid] = { done: !!a.done, updatedAt: Number(a.updatedAt) || 1 };
+      } else if (!a && b) {
+        mergedMeta[lid] = { done: !!b.done, updatedAt: Number(b.updatedAt) || 1 };
+      } else if (a && b) {
+        const tsA = Number(a.updatedAt) || 1;
+        const tsB = Number(b.updatedAt) || 1;
+        if (tsB > tsA) {
+          mergedMeta[lid] = { done: !!b.done, updatedAt: tsB };
+        } else if (tsA > tsB) {
+          mergedMeta[lid] = { done: !!a.done, updatedAt: tsA };
+        } else {
+          mergedMeta[lid] = { done: !!(a.done || b.done), updatedAt: tsA };
+        }
+      }
+    });
+    const orderedIds = [];
+    const seen = new Set();
+    const pushIfDone = (lid) => {
+      if (lid && !seen.has(lid) && mergedMeta[lid] && mergedMeta[lid].done) {
+        seen.add(lid);
+        orderedIds.push(lid);
+      }
+    };
+    if (Array.isArray(localArr)) localArr.forEach(pushIfDone);
+    if (Array.isArray(cloudArr)) cloudArr.forEach(pushIfDone);
+    Object.keys(mergedMeta).forEach(pushIfDone);
+    return {
+      completedLessons: orderedIds,
+      completedLessonsMeta: mergedMeta
+    };
+  }
+
+  function completedLessonsStateSignature(arr, meta) {
+    const norm = normalizeCompletedLessonsMeta(arr, meta);
+    const keys = Object.keys(norm).sort();
+    return keys.map(k => `${k}:${norm[k].done ? 1 : 0}:${norm[k].updatedAt}`).join('|');
+  }
+
   function isCorruptedCard(c) {
     if (!c) return false;
     const w = (c.word || c.w || '').trim();
@@ -249,11 +323,14 @@
       this.listeners = [];
       this._syncChannel = null;
       this._isHandlingExternal = false;
+      this._completedLessonsSyncChains = {};
+      this._completedLessonsSyncQueued = {};
+      this._syncFromCloudInFlight = {};
       try {
         if (typeof BroadcastChannel !== 'undefined') {
           this._syncChannel = new BroadcastChannel('haku_mylist_sync');
           this._syncChannel.onmessage = (ev) => {
-            if (ev && ev.data && ev.data.type === 'mylist_updated') {
+            if (ev && ev.data && (ev.data.type === 'mylist_updated' || ev.data.type === 'progress_updated')) {
               this.onExternalStorageUpdate(false);
             }
           };
@@ -304,6 +381,13 @@
         window.addEventListener('focus', () => {
           this.init();
           this.notify();
+          this.syncFromCloud();
+        });
+        window.addEventListener('online', () => {
+          const sid = this.getCurrentStudentId();
+          if (sid && sid !== 'guest' && this.hasPendingLessonSync(sid)) {
+            this.syncCompletedLessonsToCloud(sid);
+          }
           this.syncFromCloud();
         });
       }
@@ -396,6 +480,7 @@
       }
 
       const authUrl = `https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${firebaseConfig.apiKey}`;
+      const signUpUrl = `https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${firebaseConfig.apiKey}`;
       for (const p of candidatePasses) {
         try {
           const resp = await fetch(authUrl, {
@@ -415,6 +500,35 @@
                 expiresAt: Date.now() + 45 * 60 * 1000
               };
               return json.idToken;
+            }
+          } else {
+            let errMsg = '';
+            try {
+              const errJson = await resp.json();
+              errMsg = String((errJson && errJson.error && errJson.error.message) || '');
+            } catch (_) {}
+            if (errMsg === 'EMAIL_NOT_FOUND') {
+              try {
+                const upResp = await fetch(signUpUrl, {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({
+                    email: `${studentId}@haku.local`,
+                    password: `haku_${p}_sec`,
+                    returnSecureToken: true
+                  })
+                });
+                if (upResp.ok) {
+                  const upJson = await upResp.json();
+                  if (upJson && upJson.idToken) {
+                    restTokenCache[studentId] = {
+                      token: upJson.idToken,
+                      expiresAt: Date.now() + 45 * 60 * 1000
+                    };
+                    return upJson.idToken;
+                  }
+                }
+              } catch (_) {}
             }
           }
         } catch (e) {}
@@ -548,6 +662,8 @@
       }
       if (!Array.isArray(this.data.savedVocab)) this.data.savedVocab = [];
       if (!Array.isArray(this.data.completedLessons)) this.data.completedLessons = [];
+      this.data.completedLessonsMeta = normalizeCompletedLessonsMeta(this.data.completedLessons, this.data.completedLessonsMeta);
+      this.data.completedLessons = Object.keys(this.data.completedLessonsMeta).filter(k => this.data.completedLessonsMeta[k].done);
       if (this.data.allUnlocked === undefined) this.data.allUnlocked = true;
       this.notify();
     }
@@ -555,11 +671,27 @@
     getDefaultData() {
       return {
         completedLessons: [],
+        completedLessonsMeta: {},
         unlockedStages: [1, 2, 3],
         allUnlocked: true,
         savedVocab: [],
         points: 0
       };
+    }
+
+    hasPendingLessonSync(studentId) {
+      const sid = String(studentId || this.getCurrentStudentId() || '');
+      if (!sid || sid === 'guest') return false;
+      try { return localStorage.getItem(`haku_pending_lesson_sync_${sid}`) === '1'; } catch (e) { return false; }
+    }
+
+    setPendingLessonSync(studentId, pending) {
+      const sid = String(studentId || '');
+      if (!sid || sid === 'guest') return;
+      try {
+        if (pending) localStorage.setItem(`haku_pending_lesson_sync_${sid}`, '1');
+        else localStorage.removeItem(`haku_pending_lesson_sync_${sid}`);
+      } catch (e) {}
     }
 
     save() {
@@ -589,6 +721,9 @@
       }
       if (!Array.isArray(targetProg.savedVocab)) targetProg.savedVocab = [];
       if (!Array.isArray(targetProg.completedLessons)) targetProg.completedLessons = [];
+      if (!targetProg.completedLessonsMeta || typeof targetProg.completedLessonsMeta !== 'object' || Array.isArray(targetProg.completedLessonsMeta)) {
+        targetProg.completedLessonsMeta = normalizeCompletedLessonsMeta(targetProg.completedLessons, null);
+      }
 
       const revKey = `haku_synced_rev_${studentId}`;
       const cloudRev = Number(cloudData.localResetRev || 0);
@@ -642,10 +777,15 @@
         }
         targetProg.savedVocab = (Array.isArray(cloudData.savedVocab) ? cloudData.savedVocab : [])
           .filter(v => v && v.word && !remSet.has(normalizeWordKey(v.word)) && (!v.id || (!remSet.has(v.id) && !isForeignExclusiveCardIdForStudent(studentId, v.id))));
-        if (Array.isArray(cloudData.completedLessons)) {
-          const curSet = new Set(targetProg.completedLessons || []);
-          cloudData.completedLessons.forEach(l => { if (l) curSet.add(l); });
-          targetProg.completedLessons = Array.from(curSet);
+        if (Array.isArray(cloudData.completedLessons) || (cloudData.completedLessonsMeta && typeof cloudData.completedLessonsMeta === 'object')) {
+          const mergedCl = mergeCompletedLessonsState(
+            targetProg.completedLessons,
+            targetProg.completedLessonsMeta,
+            cloudData.completedLessons,
+            cloudData.completedLessonsMeta
+          );
+          targetProg.completedLessons = mergedCl.completedLessons;
+          targetProg.completedLessonsMeta = mergedCl.completedLessonsMeta;
         }
         this.applyLessonHubCloudFields(studentId, cloudData);
         this.ensureStudentBaselineMylist(studentId);
@@ -816,18 +956,19 @@
         }
       }
 
-      // 5. completedLessons の同期
-      if (Array.isArray(cloudData.completedLessons) && cloudData.completedLessons.length > 0) {
-        const curSet = new Set(targetProg.completedLessons || []);
-        let clChanged = false;
-        cloudData.completedLessons.forEach(l => {
-          if (l && !curSet.has(l)) {
-            curSet.add(l);
-            clChanged = true;
-          }
-        });
-        if (clChanged) {
-          targetProg.completedLessons = Array.from(curSet);
+      // 5. completedLessons / completedLessonsMeta の1レッスン単位LWW非破壊同期（完了ON/OFF両対応）
+      if (Array.isArray(cloudData.completedLessons) || (cloudData.completedLessonsMeta && typeof cloudData.completedLessonsMeta === 'object')) {
+        const beforeSig = completedLessonsStateSignature(targetProg.completedLessons, targetProg.completedLessonsMeta);
+        const mergedCl = mergeCompletedLessonsState(
+          targetProg.completedLessons,
+          targetProg.completedLessonsMeta,
+          cloudData.completedLessons,
+          cloudData.completedLessonsMeta
+        );
+        const afterSig = completedLessonsStateSignature(mergedCl.completedLessons, mergedCl.completedLessonsMeta);
+        if (afterSig !== beforeSig || JSON.stringify(mergedCl.completedLessons) !== JSON.stringify(targetProg.completedLessons || [])) {
+          targetProg.completedLessons = mergedCl.completedLessons;
+          targetProg.completedLessonsMeta = mergedCl.completedLessonsMeta;
           modified = true;
         }
       }
@@ -856,41 +997,275 @@
       if (isE2ESandbox() && !(typeof window !== 'undefined' && window.__HAKU_ALLOW_MOCK_CLOUD_PULL__)) return;
       const studentId = this.getCurrentStudentId();
       if (!studentId || studentId === 'guest') return;
+      if (this._syncFromCloudInFlight[studentId]) return this._syncFromCloudInFlight[studentId];
 
-      // 1) 最優先: 生徒別独立トークンの REST 直接取得（先生の連続生徒切替でも PERMISSION_DENIED ゼロ！）
-      try {
-        const token = await this.getRestIdToken(studentId);
-        if (token) {
-          const url = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/students/${encodeURIComponent(studentId)}`;
-          const resp = await fetch(url, { headers: { 'Authorization': `Bearer ${token}` } });
-          if (resp.status === 404) return;
-          if (resp.ok) {
-            const doc = await resp.json();
-            const cloudData = fromFirestoreDoc(doc);
-            if (cloudData) {
-              this.applyCloudStudentData(studentId, cloudData);
+      const runPull = async () => {
+        // 1) 最優先: 生徒別独立トークンの REST 直接取得（先生の連続生徒切替でも PERMISSION_DENIED ゼロ！）
+        try {
+          let token = await this.getRestIdToken(studentId);
+          if (token) {
+            const url = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/students/${encodeURIComponent(studentId)}`;
+            let resp = await fetch(url, { headers: { 'Authorization': `Bearer ${token}` } });
+            if (resp.status === 401 || resp.status === 403) {
+              delete restTokenCache[studentId];
+              token = await this.getRestIdToken(studentId);
+              if (token) {
+                resp = await fetch(url, { headers: { 'Authorization': `Bearer ${token}` } });
+              }
             }
-            return;
+            if (resp.status === 404) {
+              if (this.hasPendingLessonSync(studentId)) {
+                this.syncCompletedLessonsToCloud(studentId);
+              }
+              return;
+            }
+            if (resp.ok) {
+              const doc = await resp.json();
+              const cloudData = fromFirestoreDoc(doc);
+              if (cloudData) {
+                this.applyCloudStudentData(studentId, cloudData);
+              }
+              if (this.hasPendingLessonSync(studentId)) {
+                this.syncCompletedLessonsToCloud(studentId);
+              }
+              return;
+            }
+          }
+        } catch (e) {
+          console.warn('Cloud sync pull REST notice, trying SDK fallback:', e);
+        }
+
+        // 2) フォールバック: Firebase JS SDK
+        initFirebase();
+        if (isFirebaseReady && fbDb) {
+          try {
+            await this.ensureAuthenticatedForStudent(studentId);
+            const docRef = fbDb.collection('students').doc(studentId);
+            const snap = await docRef.get();
+            if (snap.exists) {
+              this.applyCloudStudentData(studentId, snap.data());
+            }
+            if (this.hasPendingLessonSync(studentId)) {
+              this.syncCompletedLessonsToCloud(studentId);
+            }
+          } catch (err) {
+            console.warn('Cloud sync pull SDK notice:', err.message);
+          }
+        }
+      };
+
+      const p = runPull().finally(() => {
+        if (this._syncFromCloudInFlight[studentId] === p) {
+          delete this._syncFromCloudInFlight[studentId];
+        }
+      });
+      this._syncFromCloudInFlight[studentId] = p;
+      return p;
+    }
+
+    // ==========================================
+    // ✅ レッスン完了(Done)専用の高速・確実・軽量 REST最優先クラウド同期
+    //    ・生徒別独立トークンで先生の連続切替でも PERMISSION_DENIED ゼロ
+    //    ・同一生徒の連続クリックを直列キュー化してレース消失ゼロ
+    //    ・keepalive:true で押した直後に別画面へ移動・タブ閉じしても完了
+    //    ・送信前クラウドマージ(LWW)で相手端末の同時Doneを絶対に消さない
+    //    ・一時オフライン/失敗時はpendingフラグで復帰・再オープン時に自動再送
+    // ==========================================
+    syncCompletedLessonsToCloud(explicitStudentId) {
+      if (isE2ESandbox() && !(typeof window !== 'undefined' && window.__HAKU_ALLOW_MOCK_CLOUD_PUSH__)) {
+        return Promise.resolve(false);
+      }
+      const studentId = String(explicitStudentId || this.getCurrentStudentId() || '');
+      if (!studentId || studentId === 'guest') return Promise.resolve(false);
+
+      this.setPendingLessonSync(studentId, true);
+
+      if (this._completedLessonsSyncQueued[studentId]) {
+        return this._completedLessonsSyncChains[studentId] || Promise.resolve(false);
+      }
+      this._completedLessonsSyncQueued[studentId] = true;
+
+      const prevChain = this._completedLessonsSyncChains[studentId] || Promise.resolve();
+      const nextChain = prevChain.catch(() => {}).then(async () => {
+        this._completedLessonsSyncQueued[studentId] = false;
+        return this._executeCompletedLessonsCloudPush(studentId);
+      });
+      this._completedLessonsSyncChains[studentId] = nextChain;
+      return nextChain;
+    }
+
+    async _executeCompletedLessonsCloudPush(studentId) {
+      const targetProgKey = `jlpt_progress_${studentId}`;
+      const readLocalProg = () => {
+        let p = null;
+        try { p = JSON.parse(localStorage.getItem(targetProgKey) || 'null'); } catch (e) { p = null; }
+        if (!p || typeof p !== 'object') p = this.getDefaultData();
+        if (!Array.isArray(p.completedLessons)) p.completedLessons = [];
+        p.completedLessonsMeta = normalizeCompletedLessonsMeta(p.completedLessons, p.completedLessonsMeta);
+        p.completedLessons = Object.keys(p.completedLessonsMeta).filter(k => p.completedLessonsMeta[k].done);
+        return p;
+      };
+
+      const writeMergedLocal = (mergedCl) => {
+        const latestLocal = readLocalProg();
+        // 通信中にさらにローカルで押された最新クリックも絶対に落とさないよう再マージ
+        const finalMerged = mergeCompletedLessonsState(
+          latestLocal.completedLessons,
+          latestLocal.completedLessonsMeta,
+          mergedCl.completedLessons,
+          mergedCl.completedLessonsMeta
+        );
+        latestLocal.completedLessons = finalMerged.completedLessons;
+        latestLocal.completedLessonsMeta = finalMerged.completedLessonsMeta;
+        try { localStorage.setItem(targetProgKey, JSON.stringify(latestLocal)); } catch (e) {}
+        if (studentId === this.getCurrentStudentId()) {
+          if (!this.data || typeof this.data !== 'object') this.data = this.getDefaultData();
+          this.data.completedLessons = finalMerged.completedLessons;
+          this.data.completedLessonsMeta = finalMerged.completedLessonsMeta;
+          this.notify();
+        }
+        return finalMerged;
+      };
+
+      const localProg = readLocalProg();
+      let mergedCl = {
+        completedLessons: localProg.completedLessons,
+        completedLessonsMeta: localProg.completedLessonsMeta
+      };
+
+      // 1) 最優先: Firestore REST API (生徒別独立トークン + keepalive)
+      try {
+        let token = await this.getRestIdToken(studentId);
+        if (token) {
+          const baseUrl = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/students/${encodeURIComponent(studentId)}`;
+          const fetchWithTokenRefresh = async (url, opts) => {
+            let res = await fetch(url, {
+              ...opts,
+              headers: { ...(opts.headers || {}), 'Authorization': `Bearer ${token}` }
+            });
+            if (res.status === 401 || res.status === 403) {
+              delete restTokenCache[studentId];
+              token = await this.getRestIdToken(studentId);
+              if (!token) return res;
+              res = await fetch(url, {
+                ...opts,
+                headers: { ...(opts.headers || {}), 'Authorization': `Bearer ${token}` }
+              });
+            }
+            return res;
+          };
+
+          // 送信前クラウドマージ（相手側端末で同時刻に押された別レッスンのDoneを保護）
+          try {
+            const getResp = await fetchWithTokenRefresh(baseUrl, { method: 'GET' });
+            if (getResp.ok) {
+              const existingDoc = fromFirestoreDoc(await getResp.json());
+              if (existingDoc && (Array.isArray(existingDoc.completedLessons) || (existingDoc.completedLessonsMeta && typeof existingDoc.completedLessonsMeta === 'object'))) {
+                const preSig = completedLessonsStateSignature(mergedCl.completedLessons, mergedCl.completedLessonsMeta);
+                mergedCl = writeMergedLocal(mergeCompletedLessonsState(
+                  mergedCl.completedLessons,
+                  mergedCl.completedLessonsMeta,
+                  existingDoc.completedLessons,
+                  existingDoc.completedLessonsMeta
+                ));
+                if (completedLessonsStateSignature(mergedCl.completedLessons, mergedCl.completedLessonsMeta) !== preSig) {
+                  this.broadcastProgressChange(studentId);
+                }
+              }
+            }
+          } catch (_) {}
+
+          // 直前の通信中クリックがあればそれも取り込む
+          const beforePatchLocal = readLocalProg();
+          mergedCl = mergeCompletedLessonsState(
+            beforePatchLocal.completedLessons,
+            beforePatchLocal.completedLessonsMeta,
+            mergedCl.completedLessons,
+            mergedCl.completedLessonsMeta
+          );
+
+          const bodyStr = JSON.stringify({
+            fields: {
+              completedLessons: toFirestoreValue(mergedCl.completedLessons),
+              completedLessonsMeta: toFirestoreValue(mergedCl.completedLessonsMeta)
+            }
+          });
+          const mask = 'updateMask.fieldPaths=completedLessons&updateMask.fieldPaths=completedLessonsMeta';
+          const patchOpts = {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: bodyStr
+          };
+          if (bodyStr.length < 60000) {
+            patchOpts.keepalive = true;
+          }
+          const patchResp = await fetchWithTokenRefresh(`${baseUrl}?${mask}`, patchOpts);
+          if (patchResp && patchResp.ok) {
+            // 送信中に新規クリックが無ければpending解除
+            const afterLocal = readLocalProg();
+            if (completedLessonsStateSignature(afterLocal.completedLessons, afterLocal.completedLessonsMeta) === completedLessonsStateSignature(mergedCl.completedLessons, mergedCl.completedLessonsMeta)) {
+              this.setPendingLessonSync(studentId, false);
+            } else {
+              this.syncCompletedLessonsToCloud(studentId);
+            }
+            return true;
           }
         }
       } catch (e) {
-        console.warn('Cloud sync pull REST notice, trying SDK fallback:', e);
+        console.warn('Completed lessons REST sync notice, trying SDK fallback:', e);
       }
 
       // 2) フォールバック: Firebase JS SDK
       initFirebase();
-      if (isFirebaseReady && fbDb) {
+      if (isFirebaseReady && fbDb && studentId === this.getCurrentStudentId()) {
         try {
           await this.ensureAuthenticatedForStudent(studentId);
           const docRef = fbDb.collection('students').doc(studentId);
-          const snap = await docRef.get();
-          if (snap.exists) {
-            this.applyCloudStudentData(studentId, snap.data());
+          try {
+            const snap = await docRef.get();
+            if (snap.exists) {
+              const cd = snap.data() || {};
+              if (Array.isArray(cd.completedLessons) || (cd.completedLessonsMeta && typeof cd.completedLessonsMeta === 'object')) {
+                mergedCl = writeMergedLocal(mergeCompletedLessonsState(
+                  mergedCl.completedLessons,
+                  mergedCl.completedLessonsMeta,
+                  cd.completedLessons,
+                  cd.completedLessonsMeta
+                ));
+              }
+            }
+          } catch (_) {}
+          await docRef.set({
+            completedLessons: mergedCl.completedLessons,
+            completedLessonsMeta: mergedCl.completedLessonsMeta,
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+          }, { merge: true });
+          const afterLocal = readLocalProg();
+          if (completedLessonsStateSignature(afterLocal.completedLessons, afterLocal.completedLessonsMeta) === completedLessonsStateSignature(mergedCl.completedLessons, mergedCl.completedLessonsMeta)) {
+            this.setPendingLessonSync(studentId, false);
+          } else {
+            this.syncCompletedLessonsToCloud(studentId);
           }
+          return true;
         } catch (err) {
-          console.warn('Cloud sync pull SDK notice:', err.message);
+          console.warn('Completed lessons SDK sync notice:', err.message);
         }
       }
+
+      return false;
+    }
+
+    broadcastProgressChange(studentId) {
+      try {
+        if (this._syncChannel) {
+          this._syncChannel.postMessage({ type: 'progress_updated', studentId: studentId, ts: Date.now() });
+        }
+      } catch (e) {}
+      try {
+        if (typeof window !== 'undefined' && window.parent && window.parent !== window && window.parent.UserProgress) {
+          window.parent.UserProgress.onExternalStorageUpdate(false);
+        }
+      } catch (e) {}
     }
 
     async setupRealtimeListener() {
@@ -934,7 +1309,7 @@
     }
 
     async syncToCloud(explicitStudentId) {
-      if (isE2ESandbox()) return;
+      if (isE2ESandbox() && !(typeof window !== 'undefined' && window.__HAKU_ALLOW_MOCK_CLOUD_PUSH__)) return;
       const activeId = this.getCurrentStudentId();
       const studentId = explicitStudentId || activeId;
       if (!studentId || studentId === 'guest') return;
@@ -976,16 +1351,41 @@
       const cleanSavedVocab = (targetProg.savedVocab || []).filter(
         v => v && v.word && !removedSet.has(normalizeWordKey(v.word)) && (!v.id || (!removedSet.has(v.id) && !isForeignExclusiveCardIdForStudent(studentId, v.id)))
       );
-      const targetCompletedLessons = Array.isArray(targetProg.completedLessons) ? targetProg.completedLessons : [];
+      let mergedCompleted = mergeCompletedLessonsState(
+        Array.isArray(targetProg.completedLessons) ? targetProg.completedLessons : [],
+        targetProg.completedLessonsMeta,
+        null,
+        null
+      );
+      let targetCompletedLessons = mergedCompleted.completedLessons;
+      let targetCompletedLessonsMeta = mergedCompleted.completedLessonsMeta;
+
+      const persistMergedCompletedLocally = (nextMerged) => {
+        targetCompletedLessons = nextMerged.completedLessons;
+        targetCompletedLessonsMeta = nextMerged.completedLessonsMeta;
+        try {
+          const pKey = `jlpt_progress_${studentId}`;
+          let latestP = null;
+          try { latestP = JSON.parse(localStorage.getItem(pKey) || 'null'); } catch (_) {}
+          if (!latestP || typeof latestP !== 'object') latestP = this.getDefaultData();
+          latestP.completedLessons = targetCompletedLessons;
+          latestP.completedLessonsMeta = targetCompletedLessonsMeta;
+          localStorage.setItem(pKey, JSON.stringify(latestP));
+          if (studentId === this.getCurrentStudentId() && this.data) {
+            this.data.completedLessons = targetCompletedLessons;
+            this.data.completedLessonsMeta = targetCompletedLessonsMeta;
+          }
+        } catch (_) {}
+      };
 
       // 先生が別生徒向けに代理保存した場合は現在の先生Authセッションを壊さないようREST経路を優先使用
       initFirebase();
-      if (isFirebaseReady && fbDb && studentId === activeId) {
+      if (isFirebaseReady && fbDb && studentId === activeId && !(typeof window !== 'undefined' && window.__HAKU_ALLOW_MOCK_CLOUD_PUSH__)) {
         try {
           await this.ensureAuthenticatedForStudent(studentId);
           const docRef = fbDb.collection('students').doc(studentId);
 
-          // 既存クラウドの mylist・customCards を消さないよう非破壊マージしてから保存
+          // 既存クラウドの mylist・customCards・completedLessons を消さないよう非破壊マージしてから保存
           // ★ サーバー側で混入浄化(localResetRev)発行済みの場合は逆流プッシュを即中止してクラウド正本を取り込む
           try {
             const snap = await docRef.get();
@@ -1017,6 +1417,14 @@
                 mylistMeta = { ...cd.mylistMeta, ...mylistMeta };
                 localStorage.setItem(`haku_mylist_meta_${studentId}`, JSON.stringify(mylistMeta));
               }
+              if (Array.isArray(cd.completedLessons) || (cd.completedLessonsMeta && typeof cd.completedLessonsMeta === 'object')) {
+                persistMergedCompletedLocally(mergeCompletedLessonsState(
+                  targetCompletedLessons,
+                  targetCompletedLessonsMeta,
+                  cd.completedLessons,
+                  cd.completedLessonsMeta
+                ));
+              }
             }
           } catch (e) {}
 
@@ -1029,6 +1437,7 @@
             mylistMeta: mylistMeta,
             removedIds: Array.from(removedSet),
             completedLessons: targetCompletedLessons,
+            completedLessonsMeta: targetCompletedLessonsMeta,
             updatedAt: firebase.firestore.FieldValue.serverTimestamp()
           }, { merge: true });
           return;
@@ -1074,6 +1483,14 @@
                 mylistMeta = { ...existingDoc.mylistMeta, ...mylistMeta };
                 localStorage.setItem(`haku_mylist_meta_${studentId}`, JSON.stringify(mylistMeta));
               }
+              if (Array.isArray(existingDoc.completedLessons) || (existingDoc.completedLessonsMeta && typeof existingDoc.completedLessonsMeta === 'object')) {
+                persistMergedCompletedLocally(mergeCompletedLessonsState(
+                  targetCompletedLessons,
+                  targetCompletedLessonsMeta,
+                  existingDoc.completedLessons,
+                  existingDoc.completedLessonsMeta
+                ));
+              }
             }
           }
         } catch (e) {}
@@ -1086,7 +1503,8 @@
           mylistFolders: mylistFolders,
           mylistMeta: mylistMeta,
           removedIds: Array.from(removedSet),
-          completedLessons: targetCompletedLessons
+          completedLessons: targetCompletedLessons,
+          completedLessonsMeta: targetCompletedLessonsMeta
         };
         const fields = {};
         Object.keys(payloadData).forEach(k => { fields[k] = toFirestoreValue(payloadData[k]); });
@@ -2139,22 +2557,94 @@
       return this.getUnifiedMylist();
     }
 
-    // --- Lessons Completion ---
-    isLessonCompleted(lessonId) {
-      return (this.data.completedLessons || []).includes(lessonId);
+    // --- Lessons Completion (生徒別完全分離・ON/OFFタイムスタンプ同期・高速REST最優先クラウド保存) ---
+    isLessonCompleted(lessonId, explicitStudentId) {
+      if (!lessonId) return false;
+      const lid = String(lessonId);
+      const activeId = this.getCurrentStudentId();
+      const targetId = explicitStudentId ? String(explicitStudentId) : activeId;
+      let targetProg = this.data;
+      if (targetId !== activeId) {
+        try { targetProg = JSON.parse(localStorage.getItem(`jlpt_progress_${targetId}`) || 'null'); } catch (e) { targetProg = null; }
+      }
+      if (!targetProg || typeof targetProg !== 'object') return false;
+      if (targetProg.completedLessonsMeta && targetProg.completedLessonsMeta[lid]) {
+        return !!targetProg.completedLessonsMeta[lid].done;
+      }
+      return Array.isArray(targetProg.completedLessons) && targetProg.completedLessons.includes(lid);
     }
 
-    toggleLessonCompleted(lessonId) {
-      const list = this.data.completedLessons || [];
-      const idx = list.indexOf(lessonId);
-      if (idx >= 0) {
-        list.splice(idx, 1);
-      } else {
-        list.push(lessonId);
+    getCompletedLessonsMap(explicitStudentId) {
+      const activeId = this.getCurrentStudentId();
+      const targetId = explicitStudentId ? String(explicitStudentId) : activeId;
+      let targetProg = this.data;
+      if (targetId !== activeId) {
+        try { targetProg = JSON.parse(localStorage.getItem(`jlpt_progress_${targetId}`) || 'null'); } catch (e) { targetProg = null; }
       }
-      this.data.completedLessons = list;
-      this.save();
-      return this.isLessonCompleted(lessonId);
+      const map = {};
+      if (!targetProg || typeof targetProg !== 'object') return map;
+      const meta = normalizeCompletedLessonsMeta(targetProg.completedLessons, targetProg.completedLessonsMeta);
+      Object.keys(meta).forEach(lid => {
+        if (meta[lid] && meta[lid].done) map[lid] = true;
+      });
+      return map;
+    }
+
+    setLessonCompleted(lessonId, done, explicitStudentId) {
+      if (!lessonId) return false;
+      const lid = String(lessonId);
+      const nextDone = !!done;
+      const activeId = this.getCurrentStudentId();
+      const targetId = explicitStudentId ? String(explicitStudentId) : activeId;
+      const key = `jlpt_progress_${targetId}`;
+      let targetProg = null;
+      if (targetId === activeId && this.data && typeof this.data === 'object') {
+        targetProg = this.data;
+      } else {
+        try { targetProg = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { targetProg = null; }
+        if (!targetProg || typeof targetProg !== 'object') targetProg = this.getDefaultData();
+      }
+      const meta = normalizeCompletedLessonsMeta(targetProg.completedLessons, targetProg.completedLessonsMeta);
+      const prevTs = Number((meta[lid] && meta[lid].updatedAt) || 0);
+      const nextTs = Math.max(Date.now(), prevTs + 1);
+      meta[lid] = { done: nextDone, updatedAt: nextTs };
+
+      const prevOrder = Array.isArray(targetProg.completedLessons) ? targetProg.completedLessons : [];
+      const nextList = [];
+      const seen = new Set();
+      prevOrder.forEach(id => {
+        if (id && !seen.has(id) && meta[id] && meta[id].done) {
+          seen.add(id);
+          nextList.push(id);
+        }
+      });
+      if (nextDone && !seen.has(lid)) {
+        seen.add(lid);
+        nextList.push(lid);
+      }
+      Object.keys(meta).forEach(id => {
+        if (id && !seen.has(id) && meta[id] && meta[id].done) {
+          seen.add(id);
+          nextList.push(id);
+        }
+      });
+
+      targetProg.completedLessons = nextList;
+      targetProg.completedLessonsMeta = meta;
+      try { localStorage.setItem(key, JSON.stringify(targetProg)); } catch (e) {}
+      if (targetId === activeId) {
+        this.data = targetProg;
+        this.notify();
+      }
+      this.broadcastProgressChange(targetId);
+      this.syncCompletedLessonsToCloud(targetId);
+      return nextDone;
+    }
+
+    toggleLessonCompleted(lessonId, explicitStudentId) {
+      if (!lessonId) return false;
+      const nextDone = !this.isLessonCompleted(lessonId, explicitStudentId);
+      return this.setLessonCompleted(lessonId, nextDone, explicitStudentId);
     }
 
     getCompletedLessonsCount() {

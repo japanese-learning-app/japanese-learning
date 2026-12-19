@@ -7706,6 +7706,290 @@ setInterval(() => {
         ok("G138: 生徒連続切替REST最優先クラウド同期(js/app.js+user_progress.js独立生徒トークン取得)・recoverLostCustomCards自動Auth乗っ取り撤廃・全生徒localResetRev正本置換＆修復翻訳上書き・public同期＆実Chrome E2E OK (FIX-154)")
 
     # -----------------------------------------------------------------
+    # [G139] テキスト完了(Done)の生徒別Firestore双方向リアルタイム同期・1レッスン単位LWWタイムスタンプ(ON/OFF両対応)・keepalive高速直列PATCH・stale mylist保存による上書き消失根治・実Chrome E2E (FIX-155)
+    # -----------------------------------------------------------------
+    g139_issues = []
+    _up139 = read_text('user_progress.js')
+    _up139_pub = read_text('public/user_progress.js')
+    _tb139 = read_text('textbooks.html')
+    _tb139_pub = read_text('public/textbooks.html')
+    _appjs139 = read_text('js/app.js')
+    _appjs139_pub = read_text('public/js/app.js')
+    if _up139 != _up139_pub:
+        g139_issues.append("user_progress.js と public/user_progress.js が不一致")
+    if _tb139 != _tb139_pub:
+        g139_issues.append("textbooks.html と public/textbooks.html が不一致")
+    if _appjs139 != _appjs139_pub:
+        g139_issues.append("js/app.js と public/js/app.js が不一致")
+    for _tok139 in (
+        'function mergeCompletedLessonsState(',
+        'syncCompletedLessonsToCloud(',
+        'completedLessonsMeta',
+        'setLessonCompleted(',
+        'haku_pending_lesson_sync_',
+        'patchOpts.keepalive = true',
+    ):
+        if _tok139 not in _up139:
+            g139_issues.append(f"user_progress.js にレッスン完了同期機構 '{_tok139}' が欠落")
+    if 'jp_preview_done' in _tb139:
+        g139_issues.append("textbooks.html に旧ローカル専用デモキー jp_preview_done が残存")
+    for _tok139t in (
+        'firebase-firestore-compat.js',
+        'window.UserProgress.toggleLessonCompleted(',
+        'window.UserProgress.isLessonCompleted(',
+        'window.UserProgress.onProgressChanged(',
+        'data-lesson-done-btn=',
+        'window.UserProgress.syncFromCloud()',
+    ):
+        if _tok139t not in _tb139:
+            g139_issues.append(f"textbooks.html にクラウド連動Done同期要素 '{_tok139t}' が欠落")
+
+    if CHROME_BIN and os.path.exists(CHROME_BIN):
+        import html as _html139
+        _g139_head_inject = """<script>
+(function(){
+  window.__g139_errs = [];
+  window.addEventListener('error', function(e){ window.__g139_errs.push(String(e.message || e)); });
+  window.addEventListener('unhandledrejection', function(e){ window.__g139_errs.push(String(e.reason || e)); });
+
+  window.__HAKU_ALLOW_MOCK_CLOUD_PULL__ = true;
+  window.__HAKU_ALLOW_MOCK_CLOUD_PUSH__ = true;
+  window.__g139_cloudStore = {};
+  window.__g139_patchMeta = { keepaliveUsed: false, tokens: {}, failPatch: false };
+
+  function _fromFs(v) {
+    if (!v || typeof v !== 'object') return null;
+    if ('stringValue' in v) return v.stringValue;
+    if ('booleanValue' in v) return Boolean(v.booleanValue);
+    if ('integerValue' in v) return Number(v.integerValue);
+    if ('doubleValue' in v) return Number(v.doubleValue);
+    if ('nullValue' in v) return null;
+    if ('arrayValue' in v) return (v.arrayValue && Array.isArray(v.arrayValue.values)) ? v.arrayValue.values.map(_fromFs) : [];
+    if ('mapValue' in v) {
+      var o = {}, f = (v.mapValue && v.mapValue.fields) || {};
+      Object.keys(f).forEach(function(k){ o[k] = _fromFs(f[k]); });
+      return o;
+    }
+    return null;
+  }
+  function _toFs(v) {
+    if (v === null || v === undefined) return { nullValue: null };
+    if (typeof v === 'string') return { stringValue: v };
+    if (typeof v === 'boolean') return { booleanValue: v };
+    if (typeof v === 'number') return Number.isInteger(v) ? { integerValue: String(v) } : { doubleValue: v };
+    if (Array.isArray(v)) return v.length ? { arrayValue: { values: v.map(_toFs) } } : { arrayValue: {} };
+    var fields = {};
+    Object.keys(v).forEach(function(k){ if (v[k] !== undefined) fields[k] = _toFs(v[k]); });
+    return { mapValue: { fields: fields } };
+  }
+
+  var _origFetch = window.fetch;
+  window.fetch = function(input, init) {
+    var url = typeof input === 'string' ? input : (input && input.url ? input.url : '');
+    if (url.indexOf('identitytoolkit.googleapis.com') >= 0) {
+      var body = {};
+      try { body = JSON.parse((init && init.body) || '{}'); } catch (e) {}
+      var sid = String(body.email || '').split('@')[0];
+      return Promise.resolve(new Response(JSON.stringify({ idToken: 'tok_' + sid }), { status: 200, headers: { 'Content-Type': 'application/json' } }));
+    }
+    if (url.indexOf('firestore.googleapis.com') >= 0 && url.indexOf('/documents/students/') >= 0) {
+      var m = url.match(/\/documents\/students\/([^/?]+)/);
+      var sid2 = m ? decodeURIComponent(m[1]) : '';
+      var method = ((init && init.method) || 'GET').toUpperCase();
+      var authHdr = (init && init.headers && (init.headers.Authorization || init.headers.authorization)) || '';
+      window.__g139_patchMeta.tokens[sid2] = (authHdr === 'Bearer tok_' + sid2);
+      if (method === 'PATCH') {
+        if (init && init.keepalive) window.__g139_patchMeta.keepaliveUsed = true;
+        if (window.__g139_patchMeta.failPatch) {
+          return Promise.resolve(new Response('{}', { status: 503 }));
+        }
+        var pBody = {};
+        try { pBody = JSON.parse((init && init.body) || '{}'); } catch (e) {}
+        var cur = window.__g139_cloudStore[sid2] || {};
+        var f = pBody.fields || {};
+        Object.keys(f).forEach(function(k){ cur[k] = _fromFs(f[k]); });
+        window.__g139_cloudStore[sid2] = cur;
+        return Promise.resolve(new Response(JSON.stringify({ fields: _toFs(cur).mapValue.fields }), { status: 200, headers: { 'Content-Type': 'application/json' } }));
+      }
+      var doc = window.__g139_cloudStore[sid2];
+      if (!doc) return Promise.resolve(new Response('{}', { status: 404 }));
+      return Promise.resolve(new Response(JSON.stringify({ fields: _toFs(doc).mapValue.fields }), { status: 200, headers: { 'Content-Type': 'application/json' } }));
+    }
+    return _origFetch ? _origFetch.apply(this, arguments) : Promise.reject(new Error('no fetch'));
+  };
+
+  try {
+    localStorage.clear();
+    localStorage.setItem('haku_current_student_id', '0020');
+  } catch (e) {}
+})();
+</script>
+</head>"""
+
+        _g139_body_inject = """<script>
+window.addEventListener('load', function(){
+  setTimeout(async function(){
+    var out = { ok: false, errs: (window.__g139_errs || []).slice() };
+    var wait = function(ms){ return new Promise(function(r){ setTimeout(r, ms); }); };
+    try {
+      // 1. 生徒(0020)が一覧のDoneボタン(1-5, 1-6)をクリック → 即DOM反映＆REST keepalive PATCH保存
+      var b15 = document.querySelector('[data-lesson-done-btn="1-5"]');
+      var b16 = document.querySelector('[data-lesson-done-btn="1-6"]');
+      if (b15) b15.click();
+      if (b16) b16.click();
+      await wait(250);
+      if (window.UserProgress._completedLessonsSyncChains && window.UserProgress._completedLessonsSyncChains['0020']) {
+        await window.UserProgress._completedLessonsSyncChains['0020'];
+      }
+      out.step1ProgressText = (document.getElementById('lpb-text') || {}).textContent || '';
+      out.step1Cloud = (window.__g139_cloudStore['0020'] && window.__g139_cloudStore['0020'].completedLessons) || [];
+      out.keepaliveUsed = !!window.__g139_patchMeta.keepaliveUsed;
+      out.token0020Ok = !!window.__g139_patchMeta.tokens['0020'];
+
+      // 2. 別生徒(0012)へ切替 → 0020のDoneは一切混入しない(0/78)
+      localStorage.setItem('haku_teacher_session', 'true');
+      window.AppAuth.switchTeacherTargetStudent('0012');
+      await wait(120);
+      out.step2OtherStudentText = (document.getElementById('lpb-text') || {}).textContent || '';
+      out.step2OtherIsDone15 = isDone('1-5');
+
+      // 3. 先生端末の真っ新なローカル状態(または開き直し)で0020を開き直す → クラウドから1-5, 1-6が自動復元
+      localStorage.removeItem('jlpt_progress_0020');
+      window.AppAuth.switchTeacherTargetStudent('0020');
+      await window.UserProgress.syncFromCloud();
+      await wait(120);
+      out.step3TeacherPullText = (document.getElementById('lpb-text') || {}).textContent || '';
+      out.step3TeacherDom15Done = !!(document.querySelector('[data-lesson-done-btn="1-5"]') && document.querySelector('[data-lesson-done-btn="1-5"]').classList.contains('done'));
+      out.step3TeacherDom16Done = !!(document.querySelector('[data-lesson-done-btn="1-6"]') && document.querySelector('[data-lesson-done-btn="1-6"]').classList.contains('done'));
+
+      // 4. 授業中に先生が1-5を解除(OFF)し2-1を完了(ON) → 古いローカルキャッシュを持つ生徒側が再取得すると1-5解除・1-6/2-1完了が正確に反映
+      var tb15 = document.querySelector('[data-lesson-done-btn="1-5"]');
+      var tb21 = document.querySelector('[data-lesson-done-btn="2-1"]');
+      if (tb15) tb15.click();
+      if (tb21) tb21.click();
+      await wait(250);
+      if (window.UserProgress._completedLessonsSyncChains && window.UserProgress._completedLessonsSyncChains['0020']) {
+        await window.UserProgress._completedLessonsSyncChains['0020'];
+      }
+      // 生徒側の古いローカルキャッシュ(1-5が古いts=100でONのまま)を模擬してsyncFromCloud()
+      localStorage.setItem('jlpt_progress_0020', JSON.stringify({
+        completedLessons: ['1-5', '1-6'],
+        completedLessonsMeta: { '1-5': { done: true, updatedAt: 100 }, '1-6': { done: true, updatedAt: 100 } },
+        savedVocab: [],
+        allUnlocked: true
+      }));
+      window.UserProgress.init();
+      await window.UserProgress.syncFromCloud();
+      await wait(120);
+      out.step4AfterUncheck15 = isDone('1-5');
+      out.step4AfterKeep16 = isDone('1-6');
+      out.step4AfterCheck21 = isDone('2-1');
+      out.step4Dom15Done = !!(document.querySelector('[data-lesson-done-btn="1-5"]') && document.querySelector('[data-lesson-done-btn="1-5"]').classList.contains('done'));
+      out.step4Dom21Done = !!(document.querySelector('[data-lesson-done-btn="2-1"]') && document.querySelector('[data-lesson-done-btn="2-1"]').classList.contains('done'));
+
+      // 5. 古いローカル状態の別タブがマイリスト等のsyncToCloud()を走らせても、クラウド上の1-6/2-1完了は絶対に消えない
+      localStorage.setItem('jlpt_progress_0020', JSON.stringify({
+        completedLessons: [],
+        completedLessonsMeta: {},
+        savedVocab: [],
+        allUnlocked: true
+      }));
+      window.UserProgress.init();
+      await window.UserProgress.syncToCloud('0020');
+      out.step5CloudAfterStaleMylistPush = (window.__g139_cloudStore['0020'] && window.__g139_cloudStore['0020'].completedLessons) || [];
+
+      // 6. 通信一時失敗(503)で2-2をDone → pendingフラグ保持 → 通信復帰時のsyncFromCloud()で自動再送完了
+      window.__g139_patchMeta.failPatch = true;
+      var b22 = document.querySelector('[data-lesson-done-btn="2-2"]');
+      if (b22) b22.click();
+      await wait(250);
+      if (window.UserProgress._completedLessonsSyncChains && window.UserProgress._completedLessonsSyncChains['0020']) {
+        await window.UserProgress._completedLessonsSyncChains['0020'];
+      }
+      out.step6PendingSet = localStorage.getItem('haku_pending_lesson_sync_0020') === '1';
+      window.__g139_patchMeta.failPatch = false;
+      await window.UserProgress.syncFromCloud();
+      await wait(250);
+      if (window.UserProgress._completedLessonsSyncChains && window.UserProgress._completedLessonsSyncChains['0020']) {
+        await window.UserProgress._completedLessonsSyncChains['0020'];
+      }
+      out.step6PendingCleared = localStorage.getItem('haku_pending_lesson_sync_0020') === null;
+      out.step6CloudHas22 = ((window.__g139_cloudStore['0020'] && window.__g139_cloudStore['0020'].completedLessons) || []).indexOf('2-2') >= 0;
+
+      out.ok = true;
+    } catch (e) {
+      out.errs.push('G139: ' + String(e));
+    }
+    var d = document.createElement('div');
+    d.id = '__g139_res__';
+    d.textContent = JSON.stringify(out);
+    document.body.appendChild(d);
+  }, 500);
+});
+</script>
+</body>"""
+
+        class _G139Handler(http.server.SimpleHTTPRequestHandler):
+            def __init__(self, *a, **kw): super().__init__(*a, directory=REPO_ROOT, **kw)
+            def log_message(self, *a): pass
+            def do_GET(self):
+                _p = self.path.split('?')[0]
+                if _p == '/textbooks.html':
+                    _raw = read_text('textbooks.html').replace('</head>', _g139_head_inject, 1).replace('</body>', _g139_body_inject, 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_raw))); self.end_headers(); self.wfile.write(_raw); return
+                super().do_GET()
+        _srv139 = socketserver.TCPServer(('127.0.0.1', 0), _G139Handler)
+        _port139 = _srv139.server_address[1]
+        threading.Thread(target=_srv139.serve_forever, daemon=True).start()
+        try:
+            with tempfile.TemporaryDirectory(prefix='chrome_g139_') as _pd139:
+                _res139 = subprocess.run(
+                    [CHROME_BIN, '--headless=new', '--window-size=1280,900', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                     f'--user-data-dir={_pd139}',
+                     '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP www.gstatic.com 127.0.0.1',
+                     '--virtual-time-budget=6000', '--dump-dom', f'http://127.0.0.1:{_port139}/textbooks.html?__e2e_test=1'],
+                    capture_output=True, text=True, timeout=30
+                )
+            _m139 = re.search(r'<div id="__g139_res__">([\s\S]*?)</div>', _res139.stdout)
+            if not _m139:
+                g139_issues.append("実Chrome E2E(G139): 結果マーカー取得失敗")
+            else:
+                _r139 = json.loads(_html139.unescape(_m139.group(1)))
+                if not _r139.get('ok') or _r139.get('errs'):
+                    g139_issues.append(f"実Chrome E2E(G139) JSエラー: {_r139.get('errs')}")
+                _s1c = set(_r139.get('step1Cloud') or [])
+                _s5c = set(_r139.get('step5CloudAfterStaleMylistPush') or [])
+                if not (
+                    '2 / 78' in (_r139.get('step1ProgressText') or '')
+                    and {'1-5', '1-6'}.issubset(_s1c)
+                    and _r139.get('keepaliveUsed') is True
+                    and _r139.get('token0020Ok') is True
+                    and '0 / 78' in (_r139.get('step2OtherStudentText') or '')
+                    and _r139.get('step2OtherIsDone15') is False
+                    and '2 / 78' in (_r139.get('step3TeacherPullText') or '')
+                    and _r139.get('step3TeacherDom15Done') is True
+                    and _r139.get('step3TeacherDom16Done') is True
+                    and _r139.get('step4AfterUncheck15') is False
+                    and _r139.get('step4AfterKeep16') is True
+                    and _r139.get('step4AfterCheck21') is True
+                    and _r139.get('step4Dom15Done') is False
+                    and _r139.get('step4Dom21Done') is True
+                    and {'1-6', '2-1'}.issubset(_s5c)
+                    and '1-5' not in _s5c
+                    and _r139.get('step6PendingSet') is True
+                    and _r139.get('step6PendingCleared') is True
+                    and _r139.get('step6CloudHas22') is True
+                ):
+                    g139_issues.append(f"実Chrome E2E(G139) 検証異常: {_r139}")
+        finally:
+            _srv139.shutdown()
+
+    if g139_issues:
+        fail("G139: テキストDone生徒別Firestore双方向同期・LWWタイムスタンプON/OFF・keepalive直列PATCH・stale上書き防止＆実Chrome E2E (FIX-155)", "; ".join(g139_issues[:5]))
+    else:
+        ok("G139: テキストDone生徒別Firestore双方向リアルタイム同期(textbooks.html+user_progress.js+js/app.js)・LWWタイムスタンプ(ON/OFF両対応)・keepalive直列REST PATCH・stale mylist保存保護・一時オフライン自動再送・public同期＆実Chrome E2E OK (FIX-155)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

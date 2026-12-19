@@ -1330,10 +1330,13 @@
 
   <section id="syllabus-table-box" class="syllabus-table-box">
     <div class="list-progress-bar">
-      <div id="lpb-text" class="lpb-text">Overall Progress: 7 / 78 Lessons Done</div>
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <div id="lpb-text" class="lpb-text">Overall Progress: 0 / 78 Lessons Done</div>
+        <span id="lpb-student-chip" style="display:none; font-size:0.72rem; font-weight:700; color:var(--primary); background:#E5EFFC; border:1px solid #C5D2E4; border-radius:999px; padding:2px 9px;"></span>
+      </div>
       <div class="lpb-track-wrap">
-        <div class="lpb-track"><div id="lpb-fill" class="lpb-fill" style="width:10%"></div></div>
-        <span id="lpb-pct" class="lpb-pct">10%</span>
+        <div class="lpb-track"><div id="lpb-fill" class="lpb-fill" style="width:0%"></div></div>
+        <span id="lpb-pct" class="lpb-pct">0%</span>
       </div>
     </div>
     <div class="syllabus-scroll-hint" id="syllabus-scroll-hint">← Swipe horizontally to view all columns →</div>
@@ -1414,6 +1417,13 @@
     </div>
   </div>
 </div>
+
+<!-- Firebase Compat SDK + 共通認証・進捗クラウド同期エンジン（生徒・先生リアルタイム双方向同期） -->
+<script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
+<script src="auth.js"></script>
+<script src="user_progress.js?v=20261220_0056"></script>
 
 <script>
 const UI = {
@@ -3939,18 +3949,60 @@ let state = {
   duration: (urlDur === '25' || urlDur === '50') ? Number(urlDur) : ((savedDur === '25' || savedDur === '50') ? Number(savedDur) : 50),
   activeLesson: null
 };
-// 完了ステータスのローカル永続化（レッスン一覧・マイページ進捗連動デモ）
-let doneMap = (function(){
-  try { const raw = localStorage.getItem('jp_preview_done'); if (raw) return JSON.parse(raw); } catch(e) {}
-  const init = {};
-  STAGES.forEach(s => s.lessons.forEach(l => { if (l.done) init[l.id] = true; }));
-  return init;
-})();
-function isDone(lid) { return !!doneMap[lid]; }
+// 完了ステータス：生徒別 UserProgress（localStorage + Firestore リアルタイム双方向同期・ON/OFFタイムスタンプ保持）
+function getActiveTextbookStudentId() {
+  if (window.UserProgress && typeof window.UserProgress.getCurrentStudentId === 'function') {
+    return window.UserProgress.getCurrentStudentId();
+  }
+  if (window.AppAuth && typeof window.AppAuth.getCurrentStudent === 'function') {
+    const st = window.AppAuth.getCurrentStudent();
+    if (st && st.id) return String(st.id);
+  }
+  try { return localStorage.getItem('haku_current_student_id') || 'guest'; } catch (e) { return 'guest'; }
+}
+function isDone(lid) {
+  if (!lid) return false;
+  if (window.UserProgress && typeof window.UserProgress.isLessonCompleted === 'function') {
+    return window.UserProgress.isLessonCompleted(lid);
+  }
+  try {
+    const sid = getActiveTextbookStudentId();
+    const prog = JSON.parse(localStorage.getItem('jlpt_progress_' + sid) || '{}');
+    if (prog && prog.completedLessonsMeta && prog.completedLessonsMeta[lid]) {
+      return !!prog.completedLessonsMeta[lid].done;
+    }
+    return Array.isArray(prog && prog.completedLessons) && prog.completedLessons.includes(lid);
+  } catch (e) { return false; }
+}
 function toggleDone(lid) {
-  doneMap[lid] = !doneMap[lid];
-  try { localStorage.setItem('jp_preview_done', JSON.stringify(doneMap)); } catch(e) {}
+  if (!lid) return;
+  if (window.UserProgress && typeof window.UserProgress.toggleLessonCompleted === 'function') {
+    window.UserProgress.toggleLessonCompleted(lid);
+  } else {
+    try {
+      const sid = getActiveTextbookStudentId();
+      const key = 'jlpt_progress_' + sid;
+      const prog = JSON.parse(localStorage.getItem(key) || '{}') || {};
+      const list = Array.isArray(prog.completedLessons) ? prog.completedLessons : [];
+      const meta = (prog.completedLessonsMeta && typeof prog.completedLessonsMeta === 'object') ? prog.completedLessonsMeta : {};
+      const nextDone = !isDone(lid);
+      const prevTs = Number((meta[lid] && meta[lid].updatedAt) || 0);
+      meta[lid] = { done: nextDone, updatedAt: Math.max(Date.now(), prevTs + 1) };
+      prog.completedLessonsMeta = meta;
+      prog.completedLessons = nextDone ? Array.from(new Set([...list, lid])) : list.filter(x => x !== lid);
+      localStorage.setItem(key, JSON.stringify(prog));
+    } catch (e) {}
+  }
   render();
+}
+function getNextUndoneLesson() {
+  for (const s of STAGES) {
+    for (const l of s.lessons) {
+      if (!isDone(l.id)) return { stage: s, lesson: l, allDone: false };
+    }
+  }
+  const lastStage = STAGES[STAGES.length - 1];
+  return { stage: lastStage, lesson: lastStage.lessons[lastStage.lessons.length - 1], allDone: true };
 }
 
 const SETTINGS_I18N = {
@@ -4150,10 +4202,24 @@ function render() {
   document.getElementById('ui-next-badge').textContent = u.nextBadge;
   document.getElementById('ui-hero-plan-sub').textContent = state.lang === 'ja' ? 'YOUR STUDY PLAN' : 'YOUR STUDY PLAN';
   document.getElementById('ui-hero-profile-txt').textContent = personaTitle;
-  document.getElementById('ui-hero-title').textContent = u.heroTitle;
-  document.getElementById('ui-hero-sub').textContent = u.heroSub;
-  document.getElementById('ui-hero-btn-txt').textContent = u.heroBtn;
-  document.getElementById('ui-hero-btn').href = lessonHref('01_Stage1/Stage1-Lesson5.html');
+  const nextInfo = getNextUndoneLesson();
+  const nextLessonId = (!nextInfo.allDone && nextInfo.lesson) ? nextInfo.lesson.id : '';
+  if (nextInfo && nextInfo.lesson) {
+    const sep = state.lang === 'ja' ? '：' : ': ';
+    document.getElementById('ui-hero-title').textContent = nextInfo.allDone
+      ? (state.lang === 'ja' ? '全78レッスン完了！素晴らしいです！' : 'All 78 Lessons Completed!')
+      : `${nextInfo.stage.code} - ${nextInfo.lesson.num}${sep}${tObj(nextInfo.lesson.title, state.lang)}`;
+    document.getElementById('ui-hero-sub').textContent = nextInfo.allDone
+      ? (state.lang === 'ja' ? 'すべてのオリジナルテキストを完了しました。いつでも復習できます！' : 'You completed all 78 lessons. Reopen any lesson anytime to review!')
+      : `${tObj(nextInfo.lesson.japan, state.lang)} ｜ ${u.linkedFc}${nextInfo.lesson.fc}`;
+    document.getElementById('ui-hero-btn-txt').textContent = u.heroBtn;
+    document.getElementById('ui-hero-btn').href = lessonHref(nextInfo.lesson.file || '01_Stage1/Stage1-Lesson5.html');
+  } else {
+    document.getElementById('ui-hero-title').textContent = u.heroTitle;
+    document.getElementById('ui-hero-sub').textContent = u.heroSub;
+    document.getElementById('ui-hero-btn-txt').textContent = u.heroBtn;
+    document.getElementById('ui-hero-btn').href = lessonHref('01_Stage1/Stage1-Lesson5.html');
+  }
   ['n5','n4','all'].forEach(k => document.getElementById('lt-'+k).classList.toggle('active', k === state.level));
   document.getElementById('study-hero').classList.remove('hidden');
   document.getElementById('lt-n5').textContent = u.ltN5;
@@ -4183,6 +4249,17 @@ function render() {
     document.getElementById('lpb-text').textContent = (u.overallProg || UI.en.overallProg).replace('{done}', doneAll).replace('{total}', totalAll);
     document.getElementById('lpb-fill').style.width = pctAll + '%';
     document.getElementById('lpb-pct').textContent = pctAll + '%';
+    const chipEl = document.getElementById('lpb-student-chip');
+    if (chipEl) {
+      const curSt = window.AppAuth && typeof window.AppAuth.getCurrentStudent === 'function' ? window.AppAuth.getCurrentStudent() : null;
+      if (curSt && curSt.id && curSt.id !== 'guest') {
+        const isJaUi = (state.lang === 'ja');
+        chipEl.textContent = isJaUi ? `${curSt.name} · クラウド同期` : `${curSt.name} · Cloud Sync`;
+        chipEl.style.display = 'inline-flex';
+      } else {
+        chipEl.style.display = 'none';
+      }
+    }
 
     let rows = '';
     let renderedStageCount = 0;
@@ -4197,8 +4274,9 @@ function render() {
       renderedStageCount++;
       matched.forEach((l, lIdx) => {
         const done = isDone(l.id);
-        const progCls = done ? 'done' : (l.next ? 'next' : '');
-        const progTxt = done ? u.done : (l.next ? u.nextTag : (u.notStarted || 'Not started'));
+        const isNext = (l.id === nextLessonId);
+        const progCls = done ? 'done' : (isNext ? 'next' : '');
+        const progTxt = done ? u.done : (isNext ? u.nextTag : (u.notStarted || 'Not started'));
         const rowCls = (lIdx === 0 && isStageStart) ? ' class="stage-group-start"' : '';
         const stageCell = (lIdx === 0)
           ? `<td rowspan="${matched.length}" class="stage-merged-cell" onclick="event.stopPropagation()">${s.code}</td>`
@@ -4214,7 +4292,7 @@ function render() {
               ${openArrow}
             </td>
             <td style="white-space:nowrap;">
-              <button class="prog-btn ${progCls}" onclick="event.stopPropagation(); toggleDone('${l.id}')">${progTxt}</button>
+              <button type="button" class="prog-btn ${progCls}" data-lesson-done-btn="${l.id}" onclick="event.stopPropagation(); toggleDone('${l.id}')">${progTxt}</button>
             </td>
             <td><strong>${tObj(l.title, state.lang)}</strong></td>
             <td class="fc-table-cell">${renderFcLinksHtml(l.fc)}</td>
@@ -4229,6 +4307,7 @@ function render() {
       });
     });
     document.getElementById('syllabus-tbody').innerHTML = rows || '<tr><td colspan="7" style="text-align:center; padding:24px;">No matching lessons found.</td></tr>';
+    renderCurrentHomeworkBanner();
     return;
   }
 
@@ -4277,16 +4356,22 @@ function render() {
 
   document.getElementById('lesson-grid').innerHTML = cur.lessons.map(l => {
     const done = isDone(l.id);
+    const isNext = (l.id === nextLessonId);
     const isThisCurrentHw = !!(_tbCurHw && _tbCurHw.lessonId === l.id);
+    const progCls = done ? 'done' : (isNext ? 'next' : '');
+    const progTxt = done ? u.done : (isNext ? u.nextTag : (u.notStarted || 'Not started'));
     return `
-    <article class="lesson-card ${l.next ? 'is-next' : ''}">
+    <article class="lesson-card ${isNext ? 'is-next' : ''}">
       <div>
         <div class="lc-top">
           <div class="lc-badge-group">
             <span class="lc-num">${cur.code} - ${l.num}</span>
             <span class="lc-time">${durLabel}</span>
           </div>
-          ${isThisCurrentHw ? `<span class="chw-badge">📌 今回の宿題</span>` : (done ? `<span class="lc-status-done">${u.done}</span>` : l.next ? `<span class="lc-status-next">${u.nextTag}</span>` : '')}
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
+            ${isThisCurrentHw ? `<span class="chw-badge">📌 今回の宿題</span>` : ''}
+            <button type="button" class="prog-btn ${progCls}" data-lesson-done-btn="${l.id}" onclick="event.stopPropagation(); toggleDone('${l.id}')">${progTxt}</button>
+          </div>
         </div>
         <h3 class="lc-title" style="margin:10px 0 8px;">${tObj(l.title, state.lang)}</h3>
         <div class="lc-japan-box">
@@ -4488,13 +4573,65 @@ function renderDrawer(lid) {
 }
 
 render();
-window.addEventListener('load', () => { render(); setTimeout(render, 350); });
-window.addEventListener('haku-auth-synced', render);
-window.addEventListener('storage', (ev) => {
-  if (ev && ev.key && ev.key.startsWith('haku_student_homework_')) render();
+if (window.UserProgress && typeof window.UserProgress.onProgressChanged === 'function') {
+  window.UserProgress.onProgressChanged(() => { render(); });
+}
+if (window.AppAuth && typeof window.AppAuth.onAuthStateChanged === 'function') {
+  window.AppAuth.onAuthStateChanged(() => {
+    if (window.UserProgress) {
+      window.UserProgress.init();
+      window.UserProgress.syncFromCloud();
+      window.UserProgress.setupRealtimeListener();
+    }
+    render();
+  });
+}
+window.addEventListener('load', () => {
+  if (window.UserProgress && typeof window.UserProgress.syncFromCloud === 'function') {
+    window.UserProgress.syncFromCloud();
+  }
+  render();
+  setTimeout(render, 350);
 });
+window.addEventListener('pageshow', () => {
+  if (window.AppAuth && typeof window.AppAuth.syncSessionFromStorage === 'function') {
+    window.AppAuth.syncSessionFromStorage();
+  }
+  if (window.UserProgress) {
+    window.UserProgress.init();
+    window.UserProgress.syncFromCloud();
+  }
+  render();
+});
+window.addEventListener('haku-auth-synced', () => {
+  if (window.UserProgress) {
+    window.UserProgress.init();
+    window.UserProgress.syncFromCloud();
+  }
+  render();
+});
+window.addEventListener('storage', (ev) => {
+  if (!ev || !ev.key) return;
+  if (
+    ev.key.startsWith('haku_student_homework_') ||
+    ev.key.startsWith('jlpt_progress_') ||
+    ev.key === 'haku_current_student_id' ||
+    ev.key === 'haku_auth_sync_ts'
+  ) {
+    if (window.UserProgress) window.UserProgress.init();
+    render();
+  }
+});
+// 授業中のリアルタイム相互反映：Firebase onSnapshot に加え、画面表示中は8秒ごとに軽量REST同期で相手端末のDoneを自動反映
+setInterval(() => {
+  if (typeof document !== 'undefined' && document.hidden) return;
+  if (window.UserProgress && typeof window.UserProgress.syncFromCloud === 'function') {
+    const sid = getActiveTextbookStudentId();
+    if (sid && sid !== 'guest') {
+      window.UserProgress.syncFromCloud();
+    }
+  }
+}, 8000);
 </script>
-<script src="auth.js"></script>
-<script src="user_progress.js"></script>
 </body>
 </html>

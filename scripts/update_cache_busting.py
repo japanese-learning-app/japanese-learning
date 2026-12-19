@@ -7,14 +7,16 @@ def update_cache_busting():
     timestamp = datetime.now().strftime('%Y%m%d_%H%M')
     version_str = f"v67_permanent_future_word_protection_v71_romaji_loop_{timestamp}"
 
-    # 1. Update index.html, app.html, mypage.html & their public/ mirrors so browser cache never diverges across screens
+    # 1. Update index.html, app.html, mypage.html, textbooks.html & their public/ mirrors so browser cache never diverges across screens
     html_files = [
         'index.html',
         'public/index.html',
         'app.html',
         'public/app.html',
         'mypage.html',
-        'public/mypage.html'
+        'public/mypage.html',
+        'textbooks.html',
+        'public/textbooks.html'
     ] + glob.glob('*日本語学習*.html')
     for hf in html_files:
         try:

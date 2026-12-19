@@ -6849,7 +6849,7 @@
   // --- Data Loading & Persistence ---
   function initData() {
     // Master data version check to ensure newly added cards & furigana updates are immediately visible
-    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261219_2011';
+    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261220_0056';
     const savedVersion = localStorage.getItem('haku_vocab_version');
 
     // 🛡️ Active Auto-Heal: Purge/clean any cards in localStorage where meaning was polluted with "vs" distinction
@@ -8891,8 +8891,36 @@
       const cleanSavedVocab = (Array.isArray(cloudData.savedVocab) ? cloudData.savedVocab : [])
         .filter(v => v && v.word && !remSet.has(v.word) && (!v.id || (!remSet.has(v.id) && !isForeignExclusiveCardIdForStudent(studentId, v.id))));
       prog.savedVocab = cleanSavedVocab;
-      if (Array.isArray(cloudData.completedLessons)) {
-        prog.completedLessons = Array.from(new Set([...(Array.isArray(prog.completedLessons) ? prog.completedLessons : []), ...cloudData.completedLessons]));
+      if (Array.isArray(cloudData.completedLessons) || (cloudData.completedLessonsMeta && typeof cloudData.completedLessonsMeta === 'object')) {
+        const normMeta = (arr, meta) => {
+          const out = {};
+          if (meta && typeof meta === 'object' && !Array.isArray(meta)) {
+            Object.keys(meta).forEach(lid => {
+              const e = meta[lid];
+              if (e && typeof e === 'object') {
+                const ts = Number(e.updatedAt || 0);
+                out[lid] = { done: !!e.done, updatedAt: Number.isFinite(ts) && ts > 0 ? ts : 1 };
+              }
+            });
+          }
+          if (Array.isArray(arr)) {
+            arr.forEach(lid => { if (typeof lid === 'string' && lid && !out[lid]) out[lid] = { done: true, updatedAt: 1 }; });
+          }
+          return out;
+        };
+        const locM = normMeta(prog.completedLessons, prog.completedLessonsMeta);
+        const cldM = normMeta(cloudData.completedLessons, cloudData.completedLessonsMeta);
+        const mergedM = {};
+        new Set([...Object.keys(locM), ...Object.keys(cldM)]).forEach(lid => {
+          const a = locM[lid], b = cldM[lid];
+          if (a && !b) mergedM[lid] = a;
+          else if (!a && b) mergedM[lid] = b;
+          else if (b.updatedAt > a.updatedAt) mergedM[lid] = b;
+          else if (a.updatedAt > b.updatedAt) mergedM[lid] = a;
+          else mergedM[lid] = { done: !!(a.done || b.done), updatedAt: a.updatedAt };
+        });
+        prog.completedLessonsMeta = mergedM;
+        prog.completedLessons = Object.keys(mergedM).filter(lid => mergedM[lid] && mergedM[lid].done);
       }
       safeLocalStorageSet(progKey, JSON.stringify(prog));
     } catch (e) {}
