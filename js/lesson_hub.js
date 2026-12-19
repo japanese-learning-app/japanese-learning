@@ -621,7 +621,7 @@
     if (!Array.isArray(studentCustom)) studentCustom = [];
 
     const existing = studentCustom.find(c => c && normalizeJpWord(c.word) === cleanWord) ||
-                     allCustom.find(c => c && normalizeJpWord(c.word) === cleanWord);
+                     allCustom.find(c => c && c.studentId === studentId && normalizeJpWord(c.word) === cleanWord);
 
     const cardId = (existing && existing.id)
       ? existing.id
@@ -665,14 +665,14 @@
     else studentCustom.unshift(cardObj);
     localStorage.setItem(`haku_custom_cards_${studentId}`, JSON.stringify(studentCustom));
 
-    const aIdx = allCustom.findIndex(c => c && (c.id === cardId || normalizeJpWord(c.word) === cleanWord));
+    const aIdx = allCustom.findIndex(c => c && c.id === cardId);
     if (aIdx >= 0) allCustom[aIdx] = cardObj;
     else allCustom.unshift(cardObj);
     localStorage.setItem('haku_all_custom_cards', JSON.stringify(allCustom));
 
     try {
       const archive = JSON.parse(localStorage.getItem('haku_permanent_custom_archive') || '[]');
-      const arIdx = archive.findIndex(c => c && (c.id === cardId || normalizeJpWord(c.word) === cleanWord));
+      const arIdx = archive.findIndex(c => c && c.id === cardId);
       if (arIdx >= 0) archive[arIdx] = cardObj;
       else archive.push(cardObj);
       localStorage.setItem('haku_permanent_custom_archive', JSON.stringify(archive));

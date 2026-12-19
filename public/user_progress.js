@@ -33,6 +33,34 @@
     '0022': [1599, 1602]   // 生徒22
   };
 
+  // ★ 生徒別データ完全分離ガード: js/app.js と100%同一基準で他生徒専用IDの混入を永久ブロック
+  function isForeignExclusiveCardIdForStudent(studentId, cardId) {
+    if (!studentId || studentId === 'guest' || studentId === 'haku' || studentId === 'admin') return false;
+    if (!cardId || typeof cardId !== 'string') return false;
+    if (cardId.startsWith('card_midori_') || cardId === 'card_1791393927923_pd4xbi') {
+      return studentId !== '0012';
+    }
+    if (cardId.startsWith('class_word_nana_')) {
+      if (studentId === '0013') return false;
+      if (studentId === '0023' && Array.isArray(window.CLASS_ARUN_IDS) && window.CLASS_ARUN_IDS.includes(cardId)) return false;
+      return true;
+    }
+    if (cardId.startsWith('class_word_0027_')) return studentId !== '0027';
+    if (cardId.startsWith('class_word_0028_')) return studentId !== '0028';
+    if (/^class_word_\d{4}$/.test(cardId)) {
+      const num = parseInt(cardId.slice('class_word_'.length), 10);
+      if (studentId === '0023' && Array.isArray(window.CLASS_ARUN_IDS) && window.CLASS_ARUN_IDS.includes(cardId)) {
+        return false;
+      }
+      for (const [ownerId, range] of Object.entries(STUDENT_DOC_RANGES)) {
+        if (num >= range[0] && num <= range[1]) {
+          return ownerId !== studentId;
+        }
+      }
+    }
+    return false;
+  }
+
   const MASTER_PASSCODES = {
     'haku': 'ppooiillkk',
     'admin': 'ppooiillkk',
@@ -404,13 +432,19 @@
       let fcList = [];
       try { fcList = JSON.parse(localStorage.getItem(fcKey) || '[]'); } catch (e) { fcList = []; }
       if (!Array.isArray(fcList)) fcList = [];
-      const fcSet = new Set(fcList.filter(x => typeof x === 'string' && x));
+      const fcSet = new Set(fcList.filter(x => typeof x === 'string' && x && !isForeignExclusiveCardIdForStudent(studentId, x)));
 
       let folderMap = {};
       try { folderMap = JSON.parse(localStorage.getItem(mapKey) || '{}'); } catch (e) { folderMap = {}; }
       if (!folderMap || typeof folderMap !== 'object' || Array.isArray(folderMap)) folderMap = {};
 
-      let needsSave = false;
+      let needsSave = fcSet.size !== fcList.filter(x => typeof x === 'string' && x).length;
+      Object.keys(folderMap).forEach(k => {
+        if (isForeignExclusiveCardIdForStudent(studentId, k)) {
+          delete folderMap[k];
+          needsSave = true;
+        }
+      });
       const addBaselineId = (cId) => {
         if (!cId || typeof cId !== 'string') return;
         if (!fcSet.has(cId)) {
@@ -535,9 +569,86 @@
       this.syncToCloud();
     }
 
-    // クラウドから取得したスナップショットデータをローカルストレージへ安全マージ（非破壊＆削除済みID尊重）
+    // クラウドから取得したスナップショットデータを対象 studentId 専用のローカルストレージへ安全マージ
+    // ★ 厳格生徒分離: 通信中に別生徒へ切り替わっていても、this.data や他生徒の jlpt_progress_* には絶対に混入させない！
+    // ★ localResetRev 対応: サーバー側クリーンアップ発行時は古いローカルキャッシュをクラウド正本で丸ごと置換する
+    isForeignExclusiveCardId(studentId, cardId) {
+      return isForeignExclusiveCardIdForStudent(studentId, cardId);
+    }
+
     applyCloudStudentData(studentId, cloudData) {
       if (!studentId || studentId === 'guest' || !cloudData) return false;
+      const isActiveStudent = (studentId === this.getCurrentStudentId());
+      const targetProgKey = `jlpt_progress_${studentId}`;
+      let targetProg = null;
+      if (isActiveStudent && this.data && typeof this.data === 'object') {
+        targetProg = this.data;
+      } else {
+        try { targetProg = JSON.parse(localStorage.getItem(targetProgKey) || 'null'); } catch (e) { targetProg = null; }
+        if (!targetProg || typeof targetProg !== 'object') targetProg = this.getDefaultData();
+      }
+      if (!Array.isArray(targetProg.savedVocab)) targetProg.savedVocab = [];
+      if (!Array.isArray(targetProg.completedLessons)) targetProg.completedLessons = [];
+
+      const revKey = `haku_synced_rev_${studentId}`;
+      const cloudRev = Number(cloudData.localResetRev || 0);
+      const localRev = Number(localStorage.getItem(revKey) || 0);
+      if (cloudRev > 0 && localRev < cloudRev) {
+        const cleanRemoved = Array.isArray(cloudData.removedIds) ? cloudData.removedIds.filter(Boolean) : [];
+        const remSet = new Set(cleanRemoved);
+        const cleanMylist = Array.from(new Set(
+          (Array.isArray(cloudData.mylist) ? cloudData.mylist : [])
+            .filter(id => typeof id === 'string' && id && !remSet.has(id) && !isForeignExclusiveCardIdForStudent(studentId, id))
+        ));
+        const cleanMylistSet = new Set(cleanMylist);
+        const cleanCc = dedupeCustomCardsArray(Array.isArray(cloudData.customCards) ? cloudData.customCards : [])
+          .filter(c => !remSet.has(c.id) && !remSet.has(normalizeWordKey(c.word)) && !isForeignExclusiveCardIdForStudent(studentId, c.id));
+        const rawMap = (cloudData.cardFolderMap && typeof cloudData.cardFolderMap === 'object' && !Array.isArray(cloudData.cardFolderMap))
+          ? cloudData.cardFolderMap : {};
+        const cleanMap = {};
+        Object.keys(rawMap).forEach(k => {
+          if (cleanMylistSet.has(k) && !isForeignExclusiveCardIdForStudent(studentId, k)) cleanMap[k] = rawMap[k];
+        });
+        const cleanFolders = Array.isArray(cloudData.folders) && cloudData.folders.length > 0
+          ? cloudData.folders
+          : (Array.isArray(cloudData.mylistFolders) && cloudData.mylistFolders.length > 0 ? cloudData.mylistFolders : []);
+
+        localStorage.setItem(`haku_removed_ids_${studentId}`, JSON.stringify(cleanRemoved));
+        localStorage.setItem(`haku_mylist_${studentId}`, JSON.stringify(cleanMylist));
+        localStorage.setItem(`haku_custom_cards_${studentId}`, JSON.stringify(cleanCc));
+        localStorage.setItem(`haku_mylist_card_map_${studentId}`, JSON.stringify(cleanMap));
+        if (cleanFolders.length > 0) {
+          localStorage.setItem(`haku_mylist_folders_${studentId}`, JSON.stringify(cleanFolders));
+        }
+        try {
+          const allCc = JSON.parse(localStorage.getItem('haku_all_custom_cards') || '[]');
+          const mergedAll = dedupeCustomCardsArray([...(Array.isArray(allCc) ? allCc : []), ...cleanCc]);
+          localStorage.setItem('haku_all_custom_cards', JSON.stringify(mergedAll));
+        } catch (e) {}
+        if (cloudData.wordNames && typeof cloudData.wordNames === 'object') {
+          try {
+            const wnLocal = JSON.parse(localStorage.getItem('haku_word_names') || '{}');
+            localStorage.setItem('haku_word_names', JSON.stringify({ ...(wnLocal || {}), ...cloudData.wordNames }));
+          } catch (e) {}
+        }
+        targetProg.savedVocab = (Array.isArray(cloudData.savedVocab) ? cloudData.savedVocab : [])
+          .filter(v => v && v.word && !remSet.has(normalizeWordKey(v.word)) && (!v.id || (!remSet.has(v.id) && !isForeignExclusiveCardIdForStudent(studentId, v.id))));
+        if (Array.isArray(cloudData.completedLessons)) {
+          const curSet = new Set(targetProg.completedLessons || []);
+          cloudData.completedLessons.forEach(l => { if (l) curSet.add(l); });
+          targetProg.completedLessons = Array.from(curSet);
+        }
+        this.applyLessonHubCloudFields(studentId, cloudData);
+        this.ensureStudentBaselineMylist(studentId);
+        localStorage.setItem(targetProgKey, JSON.stringify(targetProg));
+        localStorage.setItem(revKey, String(cloudRev));
+        if (isActiveStudent) {
+          this.data = targetProg;
+          this.notify();
+        }
+        return true;
+      }
+
       let modified = false;
 
       // 0. removedIds の同期
@@ -553,7 +664,7 @@
         modified = true;
       }
 
-      // 1. customCards の同期（重複ID・重複単語を完全排除）
+      // 1. customCards の同期（重複ID・重複単語・他生徒専用IDを完全排除）
       if (Array.isArray(cloudData.customCards)) {
         const ccKey = `haku_custom_cards_${studentId}`;
         let localCc = [];
@@ -564,7 +675,7 @@
         const combinedCc = dedupeCustomCardsArray([
           ...(Array.isArray(localCc) ? localCc : []),
           ...cloudData.customCards
-        ]).filter(c => !removedSet.has(c.id) && !removedSet.has(normalizeWordKey(c.word)));
+        ]).filter(c => !removedSet.has(c.id) && !removedSet.has(normalizeWordKey(c.word)) && !isForeignExclusiveCardIdForStudent(studentId, c.id));
 
         const afterIdsSig = combinedCc.map(c => c.id).join('|');
         if (combinedCc.length !== beforeCount || afterIdsSig !== beforeIdsSig) {
@@ -585,11 +696,11 @@
         const fcKey = `haku_mylist_${studentId}`;
         let localFcMylist = [];
         try { localFcMylist = JSON.parse(localStorage.getItem(fcKey) || '[]'); } catch (e) { localFcMylist = []; }
-        const beforeSet = new Set((Array.isArray(localFcMylist) ? localFcMylist : []).filter(id => id && !removedSet.has(id)));
+        const beforeSet = new Set((Array.isArray(localFcMylist) ? localFcMylist : []).filter(id => id && !removedSet.has(id) && !isForeignExclusiveCardIdForStudent(studentId, id)));
         const beforeSize = beforeSet.size;
 
         cloudData.mylist.forEach(id => {
-          if (id && typeof id === 'string' && !removedSet.has(id)) {
+          if (id && typeof id === 'string' && !removedSet.has(id) && !isForeignExclusiveCardIdForStudent(studentId, id)) {
             beforeSet.add(id);
           }
         });
@@ -607,6 +718,9 @@
         let localMap = {};
         try { localMap = JSON.parse(localStorage.getItem(mapKey) || '{}'); } catch (e) { localMap = {}; }
         const nextMap = { ...cloudData.cardFolderMap, ...(localMap || {}) };
+        Object.keys(nextMap).forEach(k => {
+          if (isForeignExclusiveCardIdForStudent(studentId, k)) delete nextMap[k];
+        });
         if (Object.keys(nextMap).length !== Object.keys(localMap || {}).length) {
           localStorage.setItem(mapKey, JSON.stringify(nextMap));
           modified = true;
@@ -669,32 +783,32 @@
         } catch (e) {}
       }
 
-      // 4. savedVocab の同期
+      // 4. savedVocab の同期（必ず対象 studentId の targetProg に対して行う！）
       if (Array.isArray(cloudData.savedVocab)) {
-        const existingSaved = (this.data.savedVocab || []).filter(
-          v => v && v.word && !removedSet.has(normalizeWordKey(v.word)) && !removedSet.has(v.id)
+        const existingSaved = (targetProg.savedVocab || []).filter(
+          v => v && v.word && !removedSet.has(normalizeWordKey(v.word)) && (!v.id || (!removedSet.has(v.id) && !isForeignExclusiveCardIdForStudent(studentId, v.id)))
         );
         const localMap = new Map(existingSaved.map(v => [normalizeWordKey(v.word), v]));
-        let svChanged = existingSaved.length !== (this.data.savedVocab || []).length;
+        let svChanged = existingSaved.length !== (targetProg.savedVocab || []).length;
 
         cloudData.savedVocab.forEach(v => {
           if (!v || !v.word) return;
           const wKey = normalizeWordKey(v.word);
-          if (!wKey || removedSet.has(wKey) || (v.id && removedSet.has(v.id))) return;
+          if (!wKey || removedSet.has(wKey) || (v.id && (removedSet.has(v.id) || isForeignExclusiveCardIdForStudent(studentId, v.id)))) return;
           if (!localMap.has(wKey)) {
             localMap.set(wKey, v);
             svChanged = true;
           }
         });
         if (svChanged) {
-          this.data.savedVocab = Array.from(localMap.values());
+          targetProg.savedVocab = Array.from(localMap.values());
           modified = true;
         }
       }
 
       // 5. completedLessons の同期
       if (Array.isArray(cloudData.completedLessons) && cloudData.completedLessons.length > 0) {
-        const curSet = new Set(this.data.completedLessons || []);
+        const curSet = new Set(targetProg.completedLessons || []);
         let clChanged = false;
         cloudData.completedLessons.forEach(l => {
           if (l && !curSet.has(l)) {
@@ -703,7 +817,7 @@
           }
         });
         if (clChanged) {
-          this.data.completedLessons = Array.from(curSet);
+          targetProg.completedLessons = Array.from(curSet);
           modified = true;
         }
       }
@@ -716,9 +830,11 @@
       this.ensureStudentBaselineMylist(studentId);
 
       if (modified) {
-        const key = this.getStorageKey();
-        localStorage.setItem(key, JSON.stringify(this.data));
-        this.notify();
+        localStorage.setItem(targetProgKey, JSON.stringify(targetProg));
+        if (studentId === this.getCurrentStudentId()) {
+          this.data = targetProg;
+          this.notify();
+        }
       }
       return modified;
     }
@@ -788,10 +904,13 @@
 
       try {
         await this.ensureAuthenticatedForStudent(studentId);
+        // ★ 認証待ちの間に別生徒へ切り替わっていたら古い生徒のリスナーを張らない
+        if (this.getCurrentStudentId() !== studentId) return;
         const docRef = fbDb.collection('students').doc(studentId);
         this.currentSubscribedStudentId = studentId;
         this.unsubscribeRealtime = docRef.onSnapshot((snap) => {
           if (!snap || !snap.exists) return;
+          if (this.currentSubscribedStudentId !== studentId) return;
           this.applyCloudStudentData(studentId, snap.data());
         }, (err) => {
           console.warn('Realtime listener notice:', err.message);
@@ -815,14 +934,17 @@
 
       let fcMylist = [];
       try { fcMylist = JSON.parse(localStorage.getItem(`haku_mylist_${studentId}`) || '[]'); } catch (e) { fcMylist = []; }
-      fcMylist = Array.from(new Set((Array.isArray(fcMylist) ? fcMylist : []).filter(id => id && !removedSet.has(id))));
+      fcMylist = Array.from(new Set((Array.isArray(fcMylist) ? fcMylist : []).filter(id => id && !removedSet.has(id) && !isForeignExclusiveCardIdForStudent(studentId, id))));
 
       let customCards = [];
       try { customCards = JSON.parse(localStorage.getItem(`haku_custom_cards_${studentId}`) || '[]'); } catch (e) { customCards = []; }
-      customCards = dedupeCustomCardsArray(customCards).filter(c => !removedSet.has(c.id) && !removedSet.has(normalizeWordKey(c.word)));
+      customCards = dedupeCustomCardsArray(customCards).filter(c => !removedSet.has(c.id) && !removedSet.has(normalizeWordKey(c.word)) && !isForeignExclusiveCardIdForStudent(studentId, c.id));
 
       let folderMap = {};
       try { folderMap = JSON.parse(localStorage.getItem(`haku_mylist_card_map_${studentId}`) || '{}'); } catch (e) { folderMap = {}; }
+      Object.keys(folderMap || {}).forEach(k => {
+        if (isForeignExclusiveCardIdForStudent(studentId, k)) delete folderMap[k];
+      });
 
       let mylistFolders = [];
       try { mylistFolders = JSON.parse(localStorage.getItem(`haku_mylist_folders_${studentId}`) || '[]'); } catch (e) { mylistFolders = []; }
@@ -839,8 +961,9 @@
         } catch (e) { targetProg = {}; }
       }
       const cleanSavedVocab = (targetProg.savedVocab || []).filter(
-        v => v && v.word && !removedSet.has(normalizeWordKey(v.word)) && !removedSet.has(v.id)
+        v => v && v.word && !removedSet.has(normalizeWordKey(v.word)) && (!v.id || (!removedSet.has(v.id) && !isForeignExclusiveCardIdForStudent(studentId, v.id)))
       );
+      const targetCompletedLessons = Array.isArray(targetProg.completedLessons) ? targetProg.completedLessons : [];
 
       // 先生が別生徒向けに代理保存した場合は現在の先生Authセッションを壊さないようREST経路を優先使用
       initFirebase();
@@ -850,23 +973,31 @@
           const docRef = fbDb.collection('students').doc(studentId);
 
           // 既存クラウドの mylist・customCards を消さないよう非破壊マージしてから保存
+          // ★ サーバー側で混入浄化(localResetRev)発行済みの場合は逆流プッシュを即中止してクラウド正本を取り込む
           try {
             const snap = await docRef.get();
             if (snap.exists) {
               const cd = snap.data() || {};
+              const cloudRev = Number(cd.localResetRev || 0);
+              const localRev = Number(localStorage.getItem(`haku_synced_rev_${studentId}`) || 0);
+              if (cloudRev > 0 && localRev < cloudRev) {
+                this.applyCloudStudentData(studentId, cd);
+                return;
+              }
               if (Array.isArray(cd.mylist)) {
                 const mSet = new Set(fcMylist);
-                cd.mylist.forEach(id => { if (id && !removedSet.has(id)) mSet.add(id); });
+                cd.mylist.forEach(id => { if (id && !removedSet.has(id) && !isForeignExclusiveCardIdForStudent(studentId, id)) mSet.add(id); });
                 fcMylist = Array.from(mSet);
                 localStorage.setItem(`haku_mylist_${studentId}`, JSON.stringify(fcMylist));
               }
               if (Array.isArray(cd.customCards)) {
                 customCards = dedupeCustomCardsArray([...customCards, ...cd.customCards])
-                  .filter(c => !removedSet.has(c.id) && !removedSet.has(normalizeWordKey(c.word)));
+                  .filter(c => !removedSet.has(c.id) && !removedSet.has(normalizeWordKey(c.word)) && !isForeignExclusiveCardIdForStudent(studentId, c.id));
                 localStorage.setItem(`haku_custom_cards_${studentId}`, JSON.stringify(customCards));
               }
               if (cd.cardFolderMap && typeof cd.cardFolderMap === 'object') {
                 folderMap = { ...cd.cardFolderMap, ...folderMap };
+                Object.keys(folderMap).forEach(k => { if (isForeignExclusiveCardIdForStudent(studentId, k)) delete folderMap[k]; });
                 localStorage.setItem(`haku_mylist_card_map_${studentId}`, JSON.stringify(folderMap));
               }
               if (cd.mylistMeta && typeof cd.mylistMeta === 'object') {
@@ -884,7 +1015,7 @@
             mylistFolders: mylistFolders,
             mylistMeta: mylistMeta,
             removedIds: Array.from(removedSet),
-            completedLessons: this.data.completedLessons || [],
+            completedLessons: targetCompletedLessons,
             updatedAt: firebase.firestore.FieldValue.serverTimestamp()
           }, { merge: true });
           return;
@@ -904,19 +1035,26 @@
           if (getResp.ok) {
             const existingDoc = fromFirestoreDoc(await getResp.json());
             if (existingDoc) {
+              const cloudRev = Number(existingDoc.localResetRev || 0);
+              const localRev = Number(localStorage.getItem(`haku_synced_rev_${studentId}`) || 0);
+              if (cloudRev > 0 && localRev < cloudRev) {
+                this.applyCloudStudentData(studentId, existingDoc);
+                return;
+              }
               if (Array.isArray(existingDoc.mylist)) {
                 const mSet = new Set(fcMylist);
-                existingDoc.mylist.forEach(id => { if (id && !removedSet.has(id)) mSet.add(id); });
+                existingDoc.mylist.forEach(id => { if (id && !removedSet.has(id) && !isForeignExclusiveCardIdForStudent(studentId, id)) mSet.add(id); });
                 fcMylist = Array.from(mSet);
                 localStorage.setItem(`haku_mylist_${studentId}`, JSON.stringify(fcMylist));
               }
               if (Array.isArray(existingDoc.customCards)) {
                 customCards = dedupeCustomCardsArray([...customCards, ...existingDoc.customCards])
-                  .filter(c => !removedSet.has(c.id) && !removedSet.has(normalizeWordKey(c.word)));
+                  .filter(c => !removedSet.has(c.id) && !removedSet.has(normalizeWordKey(c.word)) && !isForeignExclusiveCardIdForStudent(studentId, c.id));
                 localStorage.setItem(`haku_custom_cards_${studentId}`, JSON.stringify(customCards));
               }
               if (existingDoc.cardFolderMap && typeof existingDoc.cardFolderMap === 'object') {
                 folderMap = { ...existingDoc.cardFolderMap, ...folderMap };
+                Object.keys(folderMap).forEach(k => { if (isForeignExclusiveCardIdForStudent(studentId, k)) delete folderMap[k]; });
                 localStorage.setItem(`haku_mylist_card_map_${studentId}`, JSON.stringify(folderMap));
               }
               if (existingDoc.mylistMeta && typeof existingDoc.mylistMeta === 'object') {
@@ -935,7 +1073,7 @@
           mylistFolders: mylistFolders,
           mylistMeta: mylistMeta,
           removedIds: Array.from(removedSet),
-          completedLessons: this.data.completedLessons || []
+          completedLessons: targetCompletedLessons
         };
         const fields = {};
         Object.keys(payloadData).forEach(k => { fields[k] = toFirestoreValue(payloadData[k]); });
@@ -1339,7 +1477,7 @@
 
       // 1. フラッシュカードの mylist (haku_mylist_{studentId}) を js/app.js:getMylistCards() と同じ順序・条件で解決
       fcIds.forEach(id => {
-        if (!id || removedSet.has(id)) return;
+        if (!id || removedSet.has(id) || isForeignExclusiveCardIdForStudent(studentId, id)) return;
         let found = poolById.get(id) || poolByWord.get(normalizeWordKey(id));
         let fallbackName = null;
         if (!found) {
@@ -1422,11 +1560,15 @@
         if (!item || !item.word) return;
         const word = String(item.word).trim();
         const wKey = normalizeWordKey(word);
-        if (!wKey || removedSet.has(wKey) || (item.id && removedSet.has(item.id))) return;
+        if (!wKey || removedSet.has(wKey) || (item.id && (removedSet.has(item.id) || isForeignExclusiveCardIdForStudent(studentId, item.id)))) return;
 
         if (!unifiedMap.has(wKey)) {
-          const existingPoolCard = poolByWord.get(wKey);
-          const resolvedId = (existingPoolCard && existingPoolCard.id) || item.cardId || item.id || `saved_${Date.now()}_${Math.random().toString(36).substr(2, 5)}`;
+          const rawPoolCard = poolByWord.get(wKey);
+          const existingPoolCard = (rawPoolCard && !isForeignExclusiveCardIdForStudent(studentId, rawPoolCard.id)) ? rawPoolCard : null;
+          const fallbackItemId = (item.cardId && !isForeignExclusiveCardIdForStudent(studentId, item.cardId))
+            ? item.cardId
+            : ((item.id && !isForeignExclusiveCardIdForStudent(studentId, item.id)) ? item.id : null);
+          const resolvedId = (existingPoolCard && existingPoolCard.id) || fallbackItemId || `saved_${Date.now()}_${Math.random().toString(36).substr(2, 5)}`;
           const reading = item.reading || (existingPoolCard && (existingPoolCard.reading || existingPoolCard.r)) || '';
           const meaning = item.meaning || this.formatCardMeaning(existingPoolCard, studentLang) || '';
           const exFromPool = this.formatCardExamples(existingPoolCard, studentLang);

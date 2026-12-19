@@ -7145,6 +7145,229 @@ setInterval(() => {
         ok("G135: かな書き順スタジオ英語案内＆クイズ遷移ボタン(Trace to practice! Ready? + Try Quiz → / PC1280px=ツールバー中央1行収容・360pxスマホ=Writing Tips直下配置・Katakana選択引き継ぎでWriting Quiz遷移・はみ出し0px・public同期) OK (FIX-151)")
 
     # -----------------------------------------------------------------
+    # [G136] 生徒切替クラウド同期レースコンディション根治＆他生徒専用ID分離ガード＆localResetRev逆流防止＆別生徒カードID使い回し禁止（実Chrome E2E検証） (FIX-152)
+    # -----------------------------------------------------------------
+    g136_issues = []
+    _appjs136 = read_text('js/app.js')
+    _pub_appjs136 = read_text('public/js/app.js')
+    _up136 = read_text('user_progress.js')
+    _pub_up136 = read_text('public/user_progress.js')
+    _lh136 = read_text('js/lesson_hub.js')
+    _pub_lh136 = read_text('public/js/lesson_hub.js')
+    if _appjs136 != _pub_appjs136:
+        g136_issues.append("js/app.js と public/js/app.js が不一致")
+    if _up136 != _pub_up136:
+        g136_issues.append("user_progress.js と public/user_progress.js が不一致")
+    if _lh136 != _pub_lh136:
+        g136_issues.append("js/lesson_hub.js と public/js/lesson_hub.js が不一致")
+
+    for _tok in (
+        'function isForeignExclusiveCardIdForStudent(studentId, cardId)',
+        'function applyCloudResetSnapshotForStudent(studentId, cloudData)',
+        'const targetMylistSet = new Set(',
+        '(c.studentId || null) === targetOwnerId',
+        'window.__hakuIsForeignExclusiveCardId = isForeignExclusiveCardIdForStudent;',
+        'window.__hakuApplyCloudResetSnapshot = applyCloudResetSnapshotForStudent;',
+        'const staticClassCards = (window.CLASS_VOCAB_DATA || []);',
+    ):
+        if _tok not in _appjs136:
+            g136_issues.append(f"js/app.js に生徒分離・同期レース防止コード '{_tok}' が欠落")
+
+    for _tok in (
+        'function isForeignExclusiveCardIdForStudent(studentId, cardId)',
+        'const targetProgKey = `jlpt_progress_${studentId}`;',
+        'const cloudRev = Number(cloudData.localResetRev || 0);',
+        'if (this.getCurrentStudentId() !== studentId) return;',
+        'if (this.currentSubscribedStudentId !== studentId) return;',
+    ):
+        if _tok not in _up136:
+            g136_issues.append(f"user_progress.js に生徒分離・同期レース防止コード '{_tok}' が欠落")
+
+    if 'allCustom.find(c => c && c.studentId === studentId && normalizeJpWord(c.word) === cleanWord)' not in _lh136:
+        g136_issues.append("js/lesson_hub.js の別生徒カスタムカードID使い回し防止が欠落")
+
+    if CHROME_BIN and os.path.exists(CHROME_BIN):
+        import html as _html136
+        _g136_fc_inject = """
+<script>
+(function(){
+  window.__g136_errs = [];
+  window.addEventListener('error', function(e){ window.__g136_errs.push(String(e.message || e)); });
+  window.addEventListener('unhandledrejection', function(e){ window.__g136_errs.push(String(e.reason || e)); });
+  // 事前に「はな(0004)」のローカルキャッシュへみどり専用ID＋古い混入IDをわざと仕込んで起動させる
+  try {
+    localStorage.setItem('haku_current_student_id', '0004');
+    localStorage.setItem('haku_mylist_0004', JSON.stringify(['class_word_0001', 'class_word_0289', 'card_midori_yoichi', 'card_1791393927923_pd4xbi', 'card_0121', 'card_9999_stale']));
+    localStorage.setItem('haku_mylist_card_map_0004', JSON.stringify({ class_word_0001: 'folder_class_words', card_midori_yoichi: 'folder_class_words', card_0121: 'folder_class_words' }));
+    localStorage.removeItem('haku_synced_rev_0004');
+  } catch (e) {}
+  window.addEventListener('load', function(){
+    setTimeout(function(){
+      var out = { ok: false, errs: window.__g136_errs.slice() };
+      try {
+        var mlAfterBoot = JSON.parse(localStorage.getItem('haku_mylist_0004') || '[]');
+        out.bootPurgedMidori = (
+          mlAfterBoot.indexOf('class_word_0001') === -1 &&
+          mlAfterBoot.indexOf('class_word_0289') === -1 &&
+          mlAfterBoot.indexOf('card_midori_yoichi') === -1 &&
+          mlAfterBoot.indexOf('card_1791393927923_pd4xbi') === -1 &&
+          mlAfterBoot.indexOf('card_0121') !== -1
+        );
+        out.midoriOwnAllowed = (
+          typeof window.__hakuIsForeignExclusiveCardId === 'function' &&
+          window.__hakuIsForeignExclusiveCardId('0012', 'class_word_0001') === false &&
+          window.__hakuIsForeignExclusiveCardId('0012', 'card_midori_yoichi') === false &&
+          window.__hakuIsForeignExclusiveCardId('0004', 'class_word_0001') === true &&
+          window.__hakuIsForeignExclusiveCardId('0004', 'card_midori_yoichi') === true &&
+          window.__hakuIsForeignExclusiveCardId('0013', 'card_midori_yoichi') === true &&
+          window.__hakuIsForeignExclusiveCardId('0013', 'class_word_0500') === false
+        );
+        var arunIds = Array.isArray(window.CLASS_ARUN_IDS) ? window.CLASS_ARUN_IDS : [];
+        out.arunAllowed = arunIds.length > 0 && arunIds.every(function(id){ return window.__hakuIsForeignExclusiveCardId('0023', id) === false; });
+        var applied = typeof window.__hakuApplyCloudResetSnapshot === 'function' && window.__hakuApplyCloudResetSnapshot('0004', {
+          localResetRev: 1,
+          mylist: ['card_0121', 'class_word_0002'],
+          customCards: [],
+          savedVocab: [{ id: 'card_0121', word: '家' }],
+          cardFolderMap: { card_0121: 'folder_class_words', class_word_0002: 'folder_class_words' },
+          removedIds: []
+        });
+        var mlAfterReset = JSON.parse(localStorage.getItem('haku_mylist_0004') || '[]');
+        out.resetApplied = !!applied;
+        out.resetRev = localStorage.getItem('haku_synced_rev_0004');
+        out.resetClean = (
+          mlAfterReset.length === 1 &&
+          mlAfterReset[0] === 'card_0121' &&
+          mlAfterReset.indexOf('card_9999_stale') === -1 &&
+          mlAfterReset.indexOf('class_word_0002') === -1
+        );
+        out.resetIdempotent = (window.__hakuApplyCloudResetSnapshot('0004', { localResetRev: 1, mylist: [] }) === false);
+        out.ok = true;
+      } catch (e) {
+        out.errs.push('G136-FC: ' + String(e));
+      }
+      var d = document.createElement('div');
+      d.id = '__g136_fc_res__';
+      d.textContent = JSON.stringify(out);
+      document.body.appendChild(d);
+    }, 900);
+  });
+})();
+</script>
+</body>"""
+        _g136_up_inject = """
+<script>
+(function(){
+  window.__g136_up_errs = [];
+  window.addEventListener('error', function(e){ window.__g136_up_errs.push(String(e.message || e)); });
+  window.addEventListener('unhandledrejection', function(e){ window.__g136_up_errs.push(String(e.reason || e)); });
+  try {
+    localStorage.setItem('haku_current_student_id', '0004');
+    localStorage.setItem('jlpt_progress_0004', JSON.stringify({ savedVocab: [{ id: 'card_0121', word: '家' }, { id: 'card_stale_leak', word: '夜市' }], completedLessons: [], allUnlocked: true }));
+    localStorage.setItem('haku_mylist_0004', JSON.stringify(['card_0121', 'card_midori_yoichi']));
+    localStorage.removeItem('haku_synced_rev_0004');
+  } catch (e) {}
+  window.addEventListener('load', function(){
+    setTimeout(function(){
+      var out = { ok: false, errs: window.__g136_up_errs.slice() };
+      try {
+        // 1. 「はな(0004)」選択中に「みどり(0012)」の遅延クラウド応答が到着しても 0004 へ一切混入しないことを検証
+        window.UserProgress.applyCloudStudentData('0012', {
+          mylist: ['class_word_0001', 'card_midori_yoichi'],
+          savedVocab: [{ id: 'card_midori_leak_test', word: '徴兵制' }],
+          completedLessons: ['Stage99-Fake']
+        });
+        var hanaProgAfter12 = JSON.parse(localStorage.getItem('jlpt_progress_0004') || '{}');
+        var hanaWordsAfter12 = (hanaProgAfter12.savedVocab || []).map(function(v){ return v && v.word; });
+        var activeDataWords = ((window.UserProgress.data && window.UserProgress.data.savedVocab) || []).map(function(v){ return v && v.word; });
+        var hanaMlAfter12 = JSON.parse(localStorage.getItem('haku_mylist_0004') || '[]');
+        out.noCrossLeakFrom12 = (
+          hanaWordsAfter12.indexOf('徴兵制') === -1 &&
+          activeDataWords.indexOf('徴兵制') === -1 &&
+          hanaMlAfter12.indexOf('class_word_0001') === -1 &&
+          (hanaProgAfter12.completedLessons || []).indexOf('Stage99-Fake') === -1
+        );
+        // 2. 0004 に localResetRev=1 の正本が到着すると古い混入(夜市/card_midori_yoichi)が一掃されることを検証
+        window.UserProgress.applyCloudStudentData('0004', {
+          localResetRev: 1,
+          mylist: ['card_0121', 'class_word_0001'],
+          customCards: [],
+          savedVocab: [{ id: 'card_0121', word: '家' }],
+          removedIds: []
+        });
+        var hanaProgAfterReset = JSON.parse(localStorage.getItem('jlpt_progress_0004') || '{}');
+        var hanaWordsAfterReset = (hanaProgAfterReset.savedVocab || []).map(function(v){ return v && v.word; });
+        var hanaMlAfterReset = JSON.parse(localStorage.getItem('haku_mylist_0004') || '[]');
+        out.upResetClean = (
+          localStorage.getItem('haku_synced_rev_0004') === '1' &&
+          hanaWordsAfterReset.length === 1 &&
+          hanaWordsAfterReset[0] === '家' &&
+          hanaMlAfterReset.length === 1 &&
+          hanaMlAfterReset[0] === 'card_0121'
+        );
+        out.ok = true;
+      } catch (e) {
+        out.errs.push('G136-UP: ' + String(e));
+      }
+      var d = document.createElement('div');
+      d.id = '__g136_up_res__';
+      d.textContent = JSON.stringify(out);
+      document.body.appendChild(d);
+    }, 900);
+  });
+})();
+</script>
+</body>"""
+        class _G136Handler(http.server.SimpleHTTPRequestHandler):
+            def __init__(self, *a, **kw): super().__init__(*a, directory=REPO_ROOT, **kw)
+            def log_message(self, *a): pass
+            def do_GET(self):
+                _p = self.path.split('?')[0]
+                if _p == '/index.html':
+                    _raw = read_text('index.html').replace('</body>', _g136_fc_inject, 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_raw))); self.end_headers(); self.wfile.write(_raw); return
+                if _p == '/app.html':
+                    _raw = read_text('app.html').replace('</body>', _g136_up_inject, 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_raw))); self.end_headers(); self.wfile.write(_raw); return
+                super().do_GET()
+        _srv136 = socketserver.TCPServer(('127.0.0.1', 0), _G136Handler)
+        _port136 = _srv136.server_address[1]
+        threading.Thread(target=_srv136.serve_forever, daemon=True).start()
+        try:
+            for _lbl136, _url136, _mk136 in (
+                ('FC-index', f'http://127.0.0.1:{_port136}/index.html?__e2e_test=1', '__g136_fc_res__'),
+                ('UP-app', f'http://127.0.0.1:{_port136}/app.html?__e2e_test=1', '__g136_up_res__'),
+            ):
+                with tempfile.TemporaryDirectory(prefix='chrome_g136_') as _pd136:
+                    _res136 = subprocess.run(
+                        [CHROME_BIN, '--headless=new', '--window-size=1280,900', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd136}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
+                         '--virtual-time-budget=5000', '--dump-dom', _url136],
+                        capture_output=True, text=True, timeout=30
+                    )
+                _m136 = re.search(rf'<div id="{_mk136}">([\s\S]*?)</div>', _res136.stdout)
+                if not _m136:
+                    g136_issues.append(f"実Chrome E2E(G136/{_lbl136}): 結果マーカー取得失敗")
+                    continue
+                _r136 = json.loads(_html136.unescape(_m136.group(1)))
+                if not _r136.get('ok') or _r136.get('errs'):
+                    g136_issues.append(f"実Chrome E2E(G136/{_lbl136}) JSエラー: {_r136.get('errs')}")
+                if _lbl136 == 'FC-index':
+                    if not (_r136.get('bootPurgedMidori') and _r136.get('midoriOwnAllowed') and _r136.get('arunAllowed') and _r136.get('resetApplied') and _r136.get('resetRev') == '1' and _r136.get('resetClean') and _r136.get('resetIdempotent')):
+                        g136_issues.append(f"実Chrome E2E(G136/FC) 検証異常: {_r136}")
+                else:
+                    if not (_r136.get('noCrossLeakFrom12') and _r136.get('upResetClean')):
+                        g136_issues.append(f"実Chrome E2E(G136/UP) 検証異常: {_r136}")
+        finally:
+            _srv136.shutdown()
+
+    if g136_issues:
+        fail("G136: 生徒切替クラウド同期レース根治・他生徒専用ID分離ガード・localResetRev逆流防止＆実Chrome E2E (FIX-152)", "; ".join(g136_issues[:5]))
+    else:
+        ok("G136: 生徒切替クラウド同期レース根治・他生徒専用ID分離ガード(みどり/なな/はな/Arun正常)・localResetRev逆流防止＆別生徒ID使い回し禁止・public同期＆実Chrome E2E OK (FIX-152)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------
