@@ -6849,7 +6849,7 @@
   // --- Data Loading & Persistence ---
   function initData() {
     // Master data version check to ensure newly added cards & furigana updates are immediately visible
-    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261219_1441';
+    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261219_1516';
     const savedVersion = localStorage.getItem('haku_vocab_version');
 
     // 🛡️ Active Auto-Heal: Purge/clean any cards in localStorage where meaning was polluted with "vs" distinction
@@ -8688,8 +8688,9 @@
       updateActiveDeck();
 
       // Authenticate with Firebase & sync latest cloud data safely through mutex
+      let cloudChanged = false;
       try {
-        await syncStudentFromCloud(student.id);
+        cloudChanged = await syncStudentFromCloud(student.id);
         if (mySeq !== _setStudentSeq) return;
         if (isTeacher) {
           setTimeout(() => recoverLostCustomCards(), 1500);
@@ -8698,8 +8699,18 @@
         console.warn('setStudent cloud sync note:', err);
       }
       if (mySeq !== _setStudentSeq) return;
-      loadMylistForCurrentStudent();
-      updateActiveDeck();
+      if (cloudChanged) {
+        loadMylistForCurrentStudent();
+        updateMylistBadge();
+        const mvAfterLogin = document.getElementById('viewMylist');
+        if (mvAfterLogin && !mvAfterLogin.classList.contains('hidden')) {
+          renderMylistView();
+        }
+        // ★ 起動直後にユーザーがすでにカードをめくったり次へ進めていた場合、現在位置や表裏を勝手にリセットしない！
+        if (currentDeckFilter === 'mine' && !isMylistStudyMode && !isSearchStudyMode) {
+          updateActiveDeck(true);
+        }
+      }
     } else {
       try {
         if (!fromExternalSync && window.AppAuth && typeof window.AppAuth.logout === 'function') {
@@ -10222,7 +10233,7 @@
             }
           });
 
-          // Hoist any custom cards to the top of newest sort
+          // Hoist any custom cards to the top of newest sort (ONLY mark changed if order actually changed!)
           const dynamicCustomCards = Array.from(targetMylistSet).filter(id => {
             return !id.startsWith('class_word_') &&
                    !(typeof MIDORI_NEW_CARD_IDS !== 'undefined' && MIDORI_NEW_CARD_IDS.includes(id)) &&
@@ -10230,11 +10241,14 @@
                    !(typeof ELIIE_NEW_CARD_IDS !== 'undefined' && ELIIE_NEW_CARD_IDS.includes(id));
           });
           if (dynamicCustomCards.length > 0) {
+            const orderBeforeHoist = Array.from(targetMylistSet).join('|');
             dynamicCustomCards.forEach(id => {
               targetMylistSet.delete(id);
               targetMylistSet.add(id);
             });
-            changed = true;
+            if (Array.from(targetMylistSet).join('|') !== orderBeforeHoist) {
+              changed = true;
+            }
           }
 
           if (changed) {
@@ -10263,8 +10277,9 @@
             console.log(`Cloud data successfully synced down for ${studentId}! ☁️✨`);
           }
 
-          // ★ 重要: 通信完了時点で今も同じ studentId が選択中の場合のみ画面状態・UIに反映する（別生徒へ切替済みなら一切触らない！）
-          if (currentStudent && currentStudent.id === studentId) {
+          // ★ 重要: 通信完了時点で今も同じ studentId が選択中かつ実際に変更があった場合のみ画面状態・UIに反映する
+          // （変更なし時の不要な全件再ロードによるメインスレッド負荷や、別生徒への混入を完全防止）
+          if (changed && currentStudent && currentStudent.id === studentId) {
             loadMylistForCurrentStudent();
             updateMylistBadge();
             const mylistViewElem = document.getElementById('viewMylist');
@@ -15190,7 +15205,9 @@
 
     // Prev / Next Card Controls (PC/Tablet丸矢印 ＋ スマホ極小 ‹ 1/20 › ＆ スワイプ共通)
     const goPrevCard = () => {
+      if (!activeDeck || activeDeck.length === 0) return;
       if (currentIndex > 0) {
+        stopJapaneseSpeech();
         currentIndex--;
         renderCurrentCard();
       } else {
@@ -15198,6 +15215,8 @@
       }
     };
     const goNextCard = () => {
+      if (!activeDeck || activeDeck.length === 0) return;
+      stopJapaneseSpeech();
       if (currentIndex < activeDeck.length - 1) {
         currentIndex++;
         renderCurrentCard();
@@ -18589,32 +18608,68 @@
     document.addEventListener('touchstart', resumeSpeechAudio, { passive: true });
     document.addEventListener('touchend', resumeSpeechAudio, { passive: true });
     document.addEventListener('click', resumeSpeechAudio, { passive: true });
-    // 📱 端末間同期: 別端末（スマホ・他PC）で保存・更新された後、この画面に戻ってきた瞬間に自動PULL同期！
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden && currentStudent && currentStudent.id !== 'guest') {
-        const lastCardId = (activeDeck && activeDeck[currentIndex]) ? activeDeck[currentIndex].id : null;
-        const lastIndex = currentIndex;
-        syncStudentFromCloud(currentStudent.id).then(changed => {
-          if (changed) {
-            loadMylistForCurrentStudent();
-            // ★ 他タブから戻ってきたときに見ていたカード（5枚目等）をそのまま保持！
-            updateActiveDeck(true, lastCardId, lastIndex);
-            if (currentView === 'mylist') renderMylistGrid();
-          }
-        }).catch(() => {});
+    // 📱 端末間同期: 別タブ・別端末から戻った時の静かなバックグラウンド同期
+    // ★ 重要: visibilitychange と focus の二重発火を1本化＋15秒クールダウンし、
+    //    フラッシュカード学習中の現在カード(currentIndex)・表裏・マイリスト/シャッフル順を絶対に巻き戻さない！
+    let _tabReturnSyncInFlight = false;
+    let _lastTabReturnSyncAt = 0;
+    function applyQuietTabReturnSyncResult(syncedStudentId, changed) {
+      if (!changed || !currentStudent || currentStudent.id !== syncedStudentId) return;
+      loadMylistForCurrentStudent();
+      updateMylistBadge();
+      // マイリスト一覧画面が開いているときだけ一覧を更新（カード学習画面のデッキや現在位置は絶対に上書き・巻き戻ししない！）
+      const mv = document.getElementById('viewMylist');
+      if (mv && !mv.classList.contains('hidden')) {
+        renderMylistView();
       }
+      // 学習中の現在カードの★アイコンだけ静かに最新化（カード移動・表裏リセットは一切行わない）
+      const activeCard = (activeDeck && activeDeck[currentIndex]) ? activeDeck[currentIndex] : null;
+      if (activeCard) {
+        const isStarredNow = mylistSet.has(activeCard.id);
+        const btnStar = document.getElementById('btnStarCurrent');
+        if (btnStar) {
+          btnStar.innerHTML = isStarredNow
+            ? `<i data-lucide="star" class="w-5 h-5 fill-amber-400 text-amber-400"></i>`
+            : `<i data-lucide="star" class="w-5 h-5 text-slate-400"></i>`;
+          if (window.lucide) lucide.createIcons({ root: btnStar });
+        }
+        const btnStarBack = document.getElementById('btnStarBack');
+        if (btnStarBack) {
+          btnStarBack.innerHTML = isStarredNow
+            ? `<i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>`
+            : `<i data-lucide="star" class="w-4 h-4 text-slate-400"></i>`;
+          if (window.lucide) lucide.createIcons({ root: btnStarBack });
+        }
+      }
+    }
+    function scheduleQuietTabReturnCloudSync() {
+      if (document.hidden || !currentStudent || currentStudent.id === 'guest') return;
+      const now = Date.now();
+      if (_tabReturnSyncInFlight || (now - _lastTabReturnSyncAt) < 15000) return;
+      const sid = currentStudent.id;
+      _tabReturnSyncInFlight = true;
+      _lastTabReturnSyncAt = now;
+      syncStudentFromCloud(sid).then(changed => {
+        applyQuietTabReturnSyncResult(sid, changed);
+      }).catch(() => {}).finally(() => {
+        _tabReturnSyncInFlight = false;
+      });
+    }
+    window.__hakuApplyQuietTabReturnSyncResult = applyQuietTabReturnSyncResult;
+    window.__hakuGetFlashcardStudyState = () => ({
+      currentIndex,
+      cardId: (activeDeck && activeDeck[currentIndex]) ? activeDeck[currentIndex].id : null,
+      deckLen: activeDeck ? activeDeck.length : 0,
+      isCardFlipped,
+      isMylistStudyMode
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) scheduleQuietTabReturnCloudSync();
     });
 
     window.addEventListener('focus', () => {
-      if (currentStudent && currentStudent.id !== 'guest') {
-        syncStudentFromCloud(currentStudent.id).then(changed => {
-          if (changed) {
-            loadMylistForCurrentStudent();
-            updateActiveDeck();
-            if (currentView === 'mylist') renderMylistGrid();
-          }
-        }).catch(() => {});
-      }
+      scheduleQuietTabReturnCloudSync();
     });
 
     const urlParams = new URLSearchParams(window.location.search);

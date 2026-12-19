@@ -7368,6 +7368,148 @@ setInterval(() => {
         ok("G136: 生徒切替クラウド同期レース根治・他生徒専用ID分離ガード(みどり/なな/はな/Arun正常)・localResetRev逆流防止＆別生徒ID使い回し禁止・public同期＆実Chrome E2E OK (FIX-152)")
 
     # -----------------------------------------------------------------
+    # [G137] フラッシュカード：他タブ復帰時の1個前巻き戻し根治＆「次へ」ボタン即応性・z-index保護＆同期クールダウン一本化（実Chrome E2E検証） (FIX-153)
+    # -----------------------------------------------------------------
+    g137_issues = []
+    _appjs137 = read_text('js/app.js')
+    _pub_appjs137 = read_text('public/js/app.js')
+    _idx137 = read_text('index.html')
+    _pub_idx137 = read_text('public/index.html')
+    if _appjs137 != _pub_appjs137:
+        g137_issues.append("js/app.js と public/js/app.js が不一致")
+    if _idx137 != _pub_idx137:
+        g137_issues.append("index.html と public/index.html が不一致")
+
+    for _tok in (
+        'function applyQuietTabReturnSyncResult(syncedStudentId, changed)',
+        'function scheduleQuietTabReturnCloudSync()',
+        'const orderBeforeHoist = Array.from(targetMylistSet).join(\'|\');',
+        'window.__hakuApplyQuietTabReturnSyncResult = applyQuietTabReturnSyncResult;',
+        'window.__hakuGetFlashcardStudyState = () => ({',
+    ):
+        if _tok not in _appjs137:
+            g137_issues.append(f"js/app.js にタブ復帰巻き戻し防止コード '{_tok}' が欠落")
+
+    for _bad in (
+        'updateActiveDeck(true, lastCardId, lastIndex);',
+        "if (currentView === 'mylist') renderMylistGrid();",
+    ):
+        if _bad in _appjs137:
+            g137_issues.append(f"js/app.js に旧巻き戻しバグコード '{_bad}' が残存")
+
+    if 'id="btnNext" type="button" class="hidden md:flex relative z-20' not in _idx137:
+        g137_issues.append("index.html の #btnNext に relative z-20 が欠落")
+    if 'id="btnPrev" type="button" class="hidden md:flex relative z-20' not in _idx137:
+        g137_issues.append("index.html の #btnPrev に relative z-20 が欠落")
+
+    if CHROME_BIN and os.path.exists(CHROME_BIN):
+        import html as _html137
+        _g137_inject = """
+<script>
+(function(){
+  window.__g137_errs = [];
+  window.addEventListener('error', function(e){ window.__g137_errs.push(String(e.message || e)); });
+  window.addEventListener('unhandledrejection', function(e){ window.__g137_errs.push(String(e.reason || e)); });
+  try {
+    localStorage.setItem('haku_current_student_id', '0004');
+    localStorage.removeItem('haku_deck_progress_map');
+  } catch (e) {}
+  window.addEventListener('load', function(){
+    setTimeout(function(){
+      var out = { ok: false, errs: window.__g137_errs.slice() };
+      try {
+        var btnNext = document.getElementById('btnNext');
+        var btnPrev = document.getElementById('btnPrev');
+        var cardEl = document.getElementById('flashcardElement');
+        out.btnNextZ = btnNext ? getComputedStyle(btnNext).zIndex : '';
+        out.btnPrevZ = btnPrev ? getComputedStyle(btnPrev).zIndex : '';
+
+        var s0 = window.__hakuGetFlashcardStudyState();
+        btnNext.click();
+        var s1 = window.__hakuGetFlashcardStudyState();
+        btnNext.click();
+        var s2 = window.__hakuGetFlashcardStudyState();
+        btnNext.click();
+        var s3 = window.__hakuGetFlashcardStudyState();
+        out.stepSeq = [s0.currentIndex, s1.currentIndex, s2.currentIndex, s3.currentIndex];
+        out.cardChanged = (s0.cardId !== s1.cardId && s1.cardId !== s2.cardId && s2.cardId !== s3.cardId);
+
+        // カードを裏返した状態で他タブ復帰(visibilitychange + focus)＋遅延クラウド同期完了を発火させる
+        if (cardEl) cardEl.click();
+        var sFlipped = window.__hakuGetFlashcardStudyState();
+        document.dispatchEvent(new Event('visibilitychange'));
+        window.dispatchEvent(new Event('focus'));
+        window.__hakuApplyQuietTabReturnSyncResult('0004', true);
+        var sAfterSync = window.__hakuGetFlashcardStudyState();
+
+        out.keptIndexAfterTabReturn = (sAfterSync.currentIndex === s3.currentIndex && sAfterSync.cardId === s3.cardId);
+        out.keptFlippedAfterTabReturn = (sFlipped.isCardFlipped === true && sAfterSync.isCardFlipped === true);
+
+        // 復帰直後の「次へ」「前へ」も即座に1枚ずつ反応すること
+        btnNext.click();
+        var s4 = window.__hakuGetFlashcardStudyState();
+        btnPrev.click();
+        var sBack = window.__hakuGetFlashcardStudyState();
+        out.postReturnNavOk = (s4.currentIndex === s3.currentIndex + 1 && sBack.currentIndex === s3.currentIndex);
+        out.ok = true;
+      } catch (e) {
+        out.errs.push('G137: ' + String(e));
+      }
+      var d = document.createElement('div');
+      d.id = '__g137_res__';
+      d.textContent = JSON.stringify(out);
+      document.body.appendChild(d);
+    }, 900);
+  });
+})();
+</script>
+</body>"""
+        class _G137Handler(http.server.SimpleHTTPRequestHandler):
+            def __init__(self, *a, **kw): super().__init__(*a, directory=REPO_ROOT, **kw)
+            def log_message(self, *a): pass
+            def do_GET(self):
+                _p = self.path.split('?')[0]
+                if _p == '/index.html':
+                    _raw = read_text('index.html').replace('</body>', _g137_inject, 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_raw))); self.end_headers(); self.wfile.write(_raw); return
+                super().do_GET()
+        _srv137 = socketserver.TCPServer(('127.0.0.1', 0), _G137Handler)
+        _port137 = _srv137.server_address[1]
+        threading.Thread(target=_srv137.serve_forever, daemon=True).start()
+        try:
+            with tempfile.TemporaryDirectory(prefix='chrome_g137_') as _pd137:
+                _res137 = subprocess.run(
+                    [CHROME_BIN, '--headless=new', '--window-size=1280,900', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                     f'--user-data-dir={_pd137}',
+                     '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
+                     '--virtual-time-budget=5000', '--dump-dom', f'http://127.0.0.1:{_port137}/index.html?__e2e_test=1'],
+                    capture_output=True, text=True, timeout=30
+                )
+            _m137 = re.search(r'<div id="__g137_res__">([\s\S]*?)</div>', _res137.stdout)
+            if not _m137:
+                g137_issues.append("実Chrome E2E(G137): 結果マーカー取得失敗")
+            else:
+                _r137 = json.loads(_html137.unescape(_m137.group(1)))
+                if not _r137.get('ok') or _r137.get('errs'):
+                    g137_issues.append(f"実Chrome E2E(G137) JSエラー: {_r137.get('errs')}")
+                if not (
+                    _r137.get('btnNextZ') == '20' and _r137.get('btnPrevZ') == '20'
+                    and _r137.get('stepSeq') == [0, 1, 2, 3]
+                    and _r137.get('cardChanged')
+                    and _r137.get('keptIndexAfterTabReturn')
+                    and _r137.get('keptFlippedAfterTabReturn')
+                    and _r137.get('postReturnNavOk')
+                ):
+                    g137_issues.append(f"実Chrome E2E(G137) 検証異常: {_r137}")
+        finally:
+            _srv137.shutdown()
+
+    if g137_issues:
+        fail("G137: フラッシュカード他タブ復帰時の1個前巻き戻し根治＆次へボタン即応性・z-index保護＆実Chrome E2E (FIX-153)", "; ".join(g137_issues[:5]))
+    else:
+        ok("G137: フラッシュカード他タブ復帰時の1個前巻き戻し根治(visibilitychange/focus15秒クールダウン一本化・学習中デッキ/位置/表裏保護・偽changed=true修正・btnNext/Prev z-20＆即応性・public同期＆実Chrome E2E) OK (FIX-153)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

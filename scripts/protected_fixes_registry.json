@@ -1,7 +1,7 @@
 {
   "version": "2026-12-19",
-  "min_protected_fixes": 152,
-  "min_regression_checks": 165,
+  "min_protected_fixes": 153,
+  "min_regression_checks": 166,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -916,6 +916,12 @@
       "category": "生徒切替クラウド同期レースコンディション根治＆他生徒専用ID完全分離ガード＆localResetRev正本置換プロトコル＆別生徒カードID使い回し禁止",
       "requirement": "①js/app.js(+public/)のsyncStudentFromCloud/syncStudentToCloudで共有グローバル変数(mylistSet/mylistFolders/mylistCardFolderMap)を非同期通信中に直接読み書きせず、常に対象studentId専用のlocalStorageスナップショット(targetMylistSet等)で完結させ、通信完了時点でcurrentStudent.id===studentIdの場合のみ画面UIへ反映すること。②user_progress.js(+public/)のapplyCloudStudentData/setupRealtimeListener/syncToCloudでも対象studentId専用のjlpt_progress_${studentId}へ安全分離し、生徒切替後に旧生徒の遅延応答が新生徒のthis.data/savedVocabへ一切混入しないこと。③js/app.js・user_progress.js共通のisForeignExclusiveCardIdForStudentにより他生徒専用レンジ(class_word_0001..1602・card_midori_*・class_word_nana_*・class_word_0027_*/0028_*、Arun公式CLASS_ARUN_IDSは正常許可)の混入を永久ブロックし、さらにクラウドlocalResetRev>localSyncedRev検知時は古いローカル混入キャッシュをクラウド正本へ丸ごと置換＆逆流プッシュを完全遮断すること。④js/app.js(executeImport)とjs/lesson_hub.js(addWordToStudentClassMylist)で別生徒カスタムカードIDの使い回し・studentId/翻訳上書きを禁止し、loadMylistForCurrentStudentの自動回収も静的CLASS_VOCAB_DATAのみに限定すること",
       "automated_check": "verify_all_regressions.py:G136"
+    },
+    {
+      "id": "FIX-153",
+      "category": "フラッシュカード：Chrome別タブ復帰時の1個前巻き戻し根治＆「次へ」ボタン即応性改善（visibilitychange/focus同期一本化・偽changed=true修正・btnPrev/Next z-20保護）",
+      "requirement": "①js/app.js(+public/)のsyncStudentFromCloud内でカスタムカード並び替え処理が無変化でも毎回changed=trueを返していたバグ(orderBeforeHoist比較追加)および無変化時の不要なloadMylistForCurrentStudent連打を修正すること。②visibilitychangeとfocusの二重クラウド同期を15秒クールダウン・進行中重複防止付きのscheduleQuietTabReturnCloudSyncへ一本化し、タブ復帰後のクラウド同期完了時(applyQuietTabReturnSyncResult)およびsetStudentログイン同期完了時にupdateActiveDeck(true, lastCardId, lastIndex)やupdateActiveDeck()でフラッシュカード学習中の現在位置・カード・表裏状態・マイリスト/シャッフル順を絶対に巻き戻し・破壊しないこと（未定義currentView/renderMylistGridバグも解消）。③index.html(+public/)の#btnPrev/#btnNextにrelative z-20とアイコンpointer-events-noneを付与し、3Dカード回転中でも即座にクリック反応すること、またgoPrevCard/goNextCardで前カード音声を即停止すること",
+      "automated_check": "verify_all_regressions.py:G137"
     }
   ]
 }

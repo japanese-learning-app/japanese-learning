@@ -643,8 +643,8 @@
         <!-- 3D FLIP CARD STAGE (PC/Tablet: 左右丸矢印 + ビューポート適合の拡大枠 / Mobile: 全幅スワイプ対応) -->
         <div class="flex items-center gap-3 lg:gap-4 mt-0 mb-1">
           <!-- PC/Tablet Left Circular Arrow (前へ) -->
-          <button id="btnPrev" type="button" class="hidden md:flex w-11 h-11 lg:w-12 lg:h-12 rounded-full bg-white border-[1.5px] border-softBorder hover:border-deepNavy hover:bg-lightBlueBg text-deepNavy items-center justify-center transition shadow-xs active:scale-95 shrink-0 cursor-pointer" title="Previous [←]" aria-label="Previous card">
-            <i data-lucide="chevron-left" class="w-5 h-5 stroke-[2.5] shrink-0"></i>
+          <button id="btnPrev" type="button" class="hidden md:flex relative z-20 w-11 h-11 lg:w-12 lg:h-12 rounded-full bg-white border-[1.5px] border-softBorder hover:border-deepNavy hover:bg-lightBlueBg text-deepNavy items-center justify-center transition shadow-xs active:scale-95 shrink-0 cursor-pointer select-none" title="Previous [←]" aria-label="Previous card">
+            <i data-lucide="chevron-left" class="w-5 h-5 stroke-[2.5] shrink-0 pointer-events-none"></i>
             <span id="btnPrevLabel" class="sr-only">前へ</span>
           </button>
 
@@ -758,9 +758,9 @@
           </div>
 
           <!-- PC/Tablet Right Circular Arrow (次へ) -->
-          <button id="btnNext" type="button" class="hidden md:flex w-11 h-11 lg:w-12 lg:h-12 rounded-full bg-deepNavy hover:bg-deepNavyHover text-white items-center justify-center transition shadow-sm active:scale-95 shrink-0 cursor-pointer" title="Next [→]" aria-label="Next card">
+          <button id="btnNext" type="button" class="hidden md:flex relative z-20 w-11 h-11 lg:w-12 lg:h-12 rounded-full bg-deepNavy hover:bg-deepNavyHover text-white items-center justify-center transition shadow-sm active:scale-95 shrink-0 cursor-pointer select-none" title="Next [→]" aria-label="Next card">
             <span id="btnNextLabel" class="sr-only">次へ</span>
-            <i data-lucide="chevron-right" class="w-5 h-5 stroke-[2.5] shrink-0"></i>
+            <i data-lucide="chevron-right" class="w-5 h-5 stroke-[2.5] shrink-0 pointer-events-none"></i>
           </button>
         </div>
 
@@ -1755,19 +1755,19 @@
   <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js" defer></script>
 
   <!-- Core Flashcard Scripts (Parallel high-priority download + ordered execution via defer for instant startup) -->
-  <script src="database/r2_tts_manifest.js?v=20261219_1441" defer fetchpriority="high"></script>
-  <script src="database/modern_slang_data.js?v=20261219_1441" defer fetchpriority="high"></script>
-  <script src="database/class_vocab_data.js?v=20261219_1441" defer fetchpriority="high"></script>
-  <script src="js/data.js?v=20261219_1441" defer fetchpriority="high"></script>
-  <script src="auth.js?v=20261219_1441" defer fetchpriority="high"></script>
-  <script src="user_progress.js?v=20261219_1441" defer fetchpriority="high"></script>
-  <script src="js/smart_dictionary.js?v=20261219_1441" defer fetchpriority="high"></script>
-  <script src="js/app.js?v=20261219_1441" defer fetchpriority="high"></script>
+  <script src="database/r2_tts_manifest.js?v=20261219_1516" defer fetchpriority="high"></script>
+  <script src="database/modern_slang_data.js?v=20261219_1516" defer fetchpriority="high"></script>
+  <script src="database/class_vocab_data.js?v=20261219_1516" defer fetchpriority="high"></script>
+  <script src="js/data.js?v=20261219_1516" defer fetchpriority="high"></script>
+  <script src="auth.js?v=20261219_1516" defer fetchpriority="high"></script>
+  <script src="user_progress.js?v=20261219_1516" defer fetchpriority="high"></script>
+  <script src="js/smart_dictionary.js?v=20261219_1516" defer fetchpriority="high"></script>
+  <script src="js/app.js?v=20261219_1516" defer fetchpriority="high"></script>
 
   <!-- Heavy Auxiliary Databases (~25.7MB total: loaded asynchronously at low priority in background so flashcards open immediately without blocking) -->
-  <script src="database/jlpt_vocab_all.js?v=20261219_1441" async fetchpriority="low" onload="if(typeof window.__onJlptVocabLoaded==='function')window.__onJlptVocabLoaded();"></script>
-  <script src="database/dict_examples_map.js?v=20261219_1441" async fetchpriority="low"></script>
-  <script src="database/dictionary_data.js?v=20261219_1441" async fetchpriority="low"></script>
+  <script src="database/jlpt_vocab_all.js?v=20261219_1516" async fetchpriority="low" onload="if(typeof window.__onJlptVocabLoaded==='function')window.__onJlptVocabLoaded();"></script>
+  <script src="database/dict_examples_map.js?v=20261219_1516" async fetchpriority="low"></script>
+  <script src="database/dictionary_data.js?v=20261219_1516" async fetchpriority="low"></script>
   <script>
     if (window.lucide) {
       lucide.createIcons();
