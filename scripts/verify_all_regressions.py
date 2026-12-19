@@ -2331,8 +2331,8 @@ window.addEventListener('load', function() {
     # -----------------------------------------------------------------
     g37_issues = []
     _g37_cards = json.loads(read_text('js/data.js')[read_text('js/data.js').find('['):read_text('js/data.js').rfind(']') + 1])
-    if len(_g37_cards) != 2217:
-        g37_issues.append(f"js/data.js カード数が2,217ではありません ({len(_g37_cards)})")
+    if len(_g37_cards) < 2217:
+        g37_issues.append(f"js/data.js カード数が2,217未満です ({len(_g37_cards)})")
     # 1. Verify all 5 external language packs (es/de/id/vi/th) have 2,217/2,217 entries & root<->public sync
     _g37_jp_re = re.compile(r'[\u3040-\u30ff\u4e00-\u9fff]')
     _g37_th_re = re.compile(r'[\u0E00-\u0E7F]')
@@ -2345,8 +2345,8 @@ window.addEventListener('load', function() {
         if os.path.getsize(_p37) != os.path.getsize(_pub37):
             g37_issues.append(f"database/fc_langs/{_lg37}.json の root↔public が不一致です")
         _pk37 = json.load(open(_p37, encoding='utf-8'))
-        if len(_pk37) != 2217:
-            g37_issues.append(f"fc_langs/{_lg37}.json の件数が2,217ではありません ({len(_pk37)})")
+        if len(_pk37) != len(_g37_cards):
+            g37_issues.append(f"fc_langs/{_lg37}.json の件数({len(_pk37)})がjs/data.js({len(_g37_cards)})と不一致です")
         else:
             for _cid37 in ('card_0001', 'card_0027', 'card_0057', 'card_0921', 'card_1452', 'card_2217'):
                 _en37 = _pk37.get(_cid37) or {}
@@ -7988,6 +7988,133 @@ window.addEventListener('load', function(){
         fail("G139: テキストDone生徒別Firestore双方向同期・LWWタイムスタンプON/OFF・keepalive直列PATCH・stale上書き防止＆実Chrome E2E (FIX-155)", "; ".join(g139_issues[:5]))
     else:
         ok("G139: テキストDone生徒別Firestore双方向リアルタイム同期(textbooks.html+user_progress.js+js/app.js)・LWWタイムスタンプ(ON/OFF両対応)・keepalive直列REST PATCH・stale mylist保存保護・一時オフライン自動再送・public同期＆実Chrome E2E OK (FIX-155)")
+
+    # -----------------------------------------------------------------
+    # [G140] セクション23「あいづち・接続詞」へ接続詞3語（なぜなら・ちなみに・つまり）追加＆全11言語パック＋R2公式音声完全同期＆実Chrome E2E (FIX-156)
+    # -----------------------------------------------------------------
+    g140_issues = []
+    if read_text('js/data.js') != read_text('public/js/data.js'):
+        g140_issues.append("js/data.js と public/js/data.js が不一致です")
+    if len(_g37_cards) < 2220:
+        g140_issues.append(f"js/data.js 総カード数が2,220未満です ({len(_g37_cards)})")
+    _sec23_140 = [c for c in _g37_cards if c.get('section_num') == 23]
+    if len(_sec23_140) < 30:
+        g140_issues.append(f"セクション23のカード数が30未満です ({len(_sec23_140)})")
+    _req140 = [
+        ('card_2218', 'なぜなら', 'nazenara'),
+        ('card_2219', 'ちなみに', 'chinamini'),
+        ('card_2220', 'つまり', 'tsumari'),
+    ]
+    _sec23_by_id = {c['id']: c for c in _sec23_140}
+    _sec23_ids_order = [c['id'] for c in _sec23_140]
+    if 'card_0531' in _sec23_ids_order:
+        _p531 = _sec23_ids_order.index('card_0531')
+        if _sec23_ids_order[_p531 + 1:_p531 + 4] != ['card_2218', 'card_2219', 'card_2220']:
+            g140_issues.append("セクション23で新規3語が card_0531(それで) の直後に配置されていません")
+    for _cid140, _w140, _rm140 in _req140:
+        _c140 = _sec23_by_id.get(_cid140)
+        if not _c140:
+            g140_issues.append(f"セクション23に {_cid140}({_w140}) が存在しません")
+            continue
+        if _c140.get('word') != _w140 or _c140.get('reading') != _w140 or _c140.get('romaji') != _rm140:
+            g140_issues.append(f"{_cid140} の単語/読み/ローマ字が不正です")
+        if _c140.get('folder_id') != 'folder_2' or _c140.get('section_title') != 'あいづち・接続詞':
+            g140_issues.append(f"{_cid140} のfolder_id/section_titleが不正です")
+        for _il140 in ('en', 'zh_TW', 'zh_CN', 'ko', 'zh_HK', 'fr'):
+            if not (_c140.get('meaning') or {}).get(_il140) or not (_c140.get('example') or {}).get(_il140):
+                g140_issues.append(f"{_cid140} のインライン翻訳({_il140})が欠損しています")
+                break
+        _w_clean140 = _cl38(_w140)
+        _e_clean140 = _cl38((_c140.get('example') or {}).get('ja', ''))
+        if _ch38(_w_clean140) not in _h38:
+            g140_issues.append(f"{_cid140}({_w140}) の単語音声がR2マニフェスト未収録です")
+        if _ch38(_e_clean140) not in _h38:
+            g140_issues.append(f"{_cid140}({_w140}) の例文音声がR2マニフェスト未収録です")
+    for _lg140 in ('es', 'de', 'id', 'vi', 'th'):
+        _pk140 = json.load(open(os.path.join(REPO_ROOT, f'database/fc_langs/{_lg140}.json'), encoding='utf-8'))
+        for _cid140, _w140, _ in _req140:
+            _e140 = _pk140.get(_cid140) or {}
+            if not _e140.get('m') or not _e140.get('e') or _g37_jp_re.search(_e140.get('m', '') + _e140.get('e', '')):
+                g140_issues.append(f"fc_langs/{_lg140}.json {_cid140} に欠損/日本語混入があります")
+                break
+    _mf140_root = os.path.join(REPO_ROOT, 'database/fc_langs/manifest.json')
+    _mf140_pub = os.path.join(REPO_ROOT, 'public/database/fc_langs/manifest.json')
+    if read_text('database/fc_langs/manifest.json') != read_text('public/database/fc_langs/manifest.json'):
+        g140_issues.append("database/fc_langs/manifest.json の root↔public が不一致です")
+    else:
+        _mf140 = json.load(open(_mf140_root, encoding='utf-8'))
+        if _mf140.get('totalCards') != len(_g37_cards):
+            g140_issues.append(f"fc_langs/manifest.json totalCards({_mf140.get('totalCards')}) != {len(_g37_cards)}")
+
+    if CHROME_BIN and not g140_issues:
+        import html as _html140
+        _g140_inject = r"""
+<script>
+(function(){
+  var __errs140 = [];
+  window.addEventListener('error', function(e){ __errs140.push(String((e && e.message) || e)); });
+  window.addEventListener('load', function(){
+    setTimeout(function(){
+      var out = { ok: false, errs: __errs140, sec23Count: 0, foundWords: [], firstCardWord: '' };
+      try {
+        var sec23 = (window.INITIAL_VOCAB_DATA || []).filter(function(c){ return Number(c.section_num) === 23; });
+        out.sec23Count = sec23.length;
+        ['card_2218', 'card_2219', 'card_2220'].forEach(function(cid){
+          var hit = sec23.find(function(c){ return c.id === cid; });
+          if (hit) out.foundWords.push(hit.word);
+        });
+        var fcEl = document.getElementById('cardWord') || document.querySelector('.card-word');
+        out.firstCardWord = fcEl ? (fcEl.textContent || '').trim() : '';
+        out.ok = true;
+      } catch (e) {
+        out.errs.push('G140: ' + String(e));
+      }
+      var d = document.createElement('div');
+      d.id = '__g140_res__';
+      d.textContent = JSON.stringify(out);
+      document.body.appendChild(d);
+    }, 900);
+  });
+})();
+</script>
+</body>"""
+        class _G140Handler(http.server.SimpleHTTPRequestHandler):
+            def __init__(self, *a, **kw): super().__init__(*a, directory=REPO_ROOT, **kw)
+            def log_message(self, *a): pass
+            def do_GET(self):
+                _p = self.path.split('?')[0]
+                if _p == '/index.html':
+                    _raw = read_text('index.html').replace('</body>', _g140_inject, 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_raw))); self.end_headers(); self.wfile.write(_raw); return
+                super().do_GET()
+        _srv140 = socketserver.TCPServer(('127.0.0.1', 0), _G140Handler)
+        _port140 = _srv140.server_address[1]
+        threading.Thread(target=_srv140.serve_forever, daemon=True).start()
+        try:
+            with tempfile.TemporaryDirectory(prefix='chrome_g140_') as _pd140:
+                _res140 = subprocess.run(
+                    [CHROME_BIN, '--headless=new', '--window-size=1280,900', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                     f'--user-data-dir={_pd140}',
+                     '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
+                     '--virtual-time-budget=5000', '--dump-dom', f'http://127.0.0.1:{_port140}/index.html?section=23&__e2e_test=1'],
+                    capture_output=True, text=True, timeout=30
+                )
+            _m140 = re.search(r'<div id="__g140_res__">([\s\S]*?)</div>', _res140.stdout)
+            if not _m140:
+                g140_issues.append("実Chrome E2E(G140): 結果マーカー取得失敗")
+            else:
+                _r140 = json.loads(_html140.unescape(_m140.group(1)))
+                if not _r140.get('ok') or _r140.get('errs'):
+                    g140_issues.append(f"実Chrome E2E(G140) JSエラー: {_r140.get('errs')}")
+                if _r140.get('sec23Count', 0) < 30 or _r140.get('foundWords') != ['なぜなら', 'ちなみに', 'つまり']:
+                    g140_issues.append(f"実Chrome E2E(G140) セクション23検証異常: {_r140}")
+        finally:
+            _srv140.shutdown()
+
+    if g140_issues:
+        fail("G140: セクション23「あいづち・接続詞」へ接続詞3語（なぜなら・ちなみに・つまり）追加＆11言語パック＋R2音声同期＆実Chrome E2E (FIX-156)", "; ".join(g140_issues[:5]))
+    else:
+        ok("G140: セクション23「あいづち・接続詞」(全30語)へ card_2218「なぜなら」・card_2219「ちなみに」・card_2220「つまり」追加・全11言語パック完備・公式Neural2 R2音声収録・public完全同期＆実Chrome E2E OK (FIX-156)")
 
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)

@@ -16463,6 +16463,93 @@ window.INITIAL_VOCAB_DATA = [
     "romaji": "sorede"
   },
   {
+    "id": "card_2218",
+    "section_num": 23,
+    "section_title": "あいづち・接続詞",
+    "folder_id": "folder_2",
+    "folder_name": "N5 時間・基本動詞 11–23",
+    "word": "なぜなら",
+    "reading": "なぜなら",
+    "category": "あいづち・接続詞",
+    "meaning": {
+      "en": "because / the reason is",
+      "zh_TW": "因為",
+      "zh_CN": "因为",
+      "ko": "왜냐하면",
+      "zh_HK": "因為",
+      "fr": "parce que / car"
+    },
+    "example": {
+      "ja": "A: <ruby>毎日<rt>まいにち</rt></ruby>、<ruby>公園<rt>こうえん</rt></ruby>を<ruby>歩<rt>ある</rt></ruby>いています。なぜなら、<ruby>健康<rt>けんこう</rt></ruby>にいいからです。<br/>B: いいですね！<ruby>私<rt>わたし</rt></ruby>も<ruby>始<rt>はじ</rt></ruby>めたいです。",
+      "en": "A: I walk in the park every day. Because it is good for my health.<br/>B: That's great! I want to start too.",
+      "zh_TW": "A: 我每天都在公園散步。因為這樣對健康很好。<br/>B: 真不錯！我也想開始試試看。",
+      "zh_CN": "A: 我每天都在公园散步。因为这样对健康很好。<br/>B: 真不错！我也想开始试试看。",
+      "ko": "A: 매일 공원을 걷고 있어요. 왜냐하면 건강에 좋기 때문이에요.<br/>B: 좋네요! 저도 시작해 보고 싶어요.",
+      "zh_HK": "A: 我日日都會去公園行吓。因為噉樣對健康好好。<br/>B: 好喎！我都想開始試吓。",
+      "fr": "A : Je marche dans le parc tous les jours. Parce que c'est bon pour la santé.<br/>B : C'est super ! J'aimerais m'y mettre moi aussi."
+    },
+    "related": "【接続詞・理由】なぜなら〜からです（結論を先に言ってから理由を説明するときに使う表現）",
+    "romaji": "nazenara"
+  },
+  {
+    "id": "card_2219",
+    "section_num": 23,
+    "section_title": "あいづち・接続詞",
+    "folder_id": "folder_2",
+    "folder_name": "N5 時間・基本動詞 11–23",
+    "word": "ちなみに",
+    "reading": "ちなみに",
+    "category": "あいづち・接続詞",
+    "meaning": {
+      "en": "by the way / incidentally",
+      "zh_TW": "順便一提",
+      "zh_CN": "顺便一提",
+      "ko": "참고로 / 덧붙이자면",
+      "zh_HK": "順帶一提",
+      "fr": "au fait / soit dit en passant"
+    },
+    "example": {
+      "ja": "A: このカフェのコーヒーは<ruby>美味<rt>おい</rt></ruby>しいですよ。ちなみに、ケーキも<ruby>人気<rt>にんき</rt></ruby>です。<br/>B: わあ、ぜひケーキも<ruby>食<rt>た</rt></ruby>べてみたいです！",
+      "en": "A: The coffee at this café is delicious. By the way, their cakes are popular too.<br/>B: Wow, I would definitely love to try the cake as well!",
+      "zh_TW": "A: 這家咖啡廳的咖啡很好喝喔。順便一提，蛋糕也很受歡迎。<br/>B: 哇，我一定要試試看蛋糕！",
+      "zh_CN": "A: 这家咖啡厅的咖啡很好喝哦。顺便一提，蛋糕也很受欢迎。<br/>B: 哇，我一定要试试看蛋糕！",
+      "ko": "A: 이 카페 커피가 정말 맛있어요. 참고로 케이크도 인기가 많아요.<br/>B: 와, 꼭 케이크도 먹어 보고 싶어요!",
+      "zh_HK": "A: 呢間咖啡店嘅咖啡好好飲㗎。順帶一提，蛋糕都好受歡迎。<br/>B: 嘩，我一定要試吓佢哋嘅蛋糕！",
+      "fr": "A : Le café de ce salon de thé est délicieux. Au fait, leurs gâteaux sont aussi très populaires.<br/>B : Waouh, j'aimerais vraiment goûter le gâteau aussi !"
+    },
+    "related": "【接続詞・補足】ちなみに（今の話題に関連する補足や豆知識を添える表現。話題を大きく変える「ところで」と区別）",
+    "romaji": "chinamini"
+  },
+  {
+    "id": "card_2220",
+    "section_num": 23,
+    "section_title": "あいづち・接続詞",
+    "folder_id": "folder_2",
+    "folder_name": "N5 時間・基本動詞 11–23",
+    "word": "つまり",
+    "reading": "つまり",
+    "category": "あいづち・接続詞",
+    "meaning": {
+      "en": "in other words / that is to say",
+      "zh_TW": "也就是說 / 換句話說",
+      "zh_CN": "也就是说 / 换句话说",
+      "ko": "즉 / 다시 말해",
+      "zh_HK": "即係話 / 換句話講",
+      "fr": "autrement dit / en d'autres termes"
+    },
+    "example": {
+      "ja": "A: <ruby>電車<rt>でんしゃ</rt></ruby>が<ruby>遅<rt>おく</rt></ruby>れています。つまり、<ruby>約束<rt>やくそく</rt></ruby>の<ruby>時間<rt>じかん</rt></ruby>に<ruby>間<rt>ま</rt></ruby>に<ruby>合<rt>あ</rt></ruby>いません。<br/>B: わかりました。<ruby>連絡<rt>れんらく</rt></ruby>ありがとうございます。",
+      "en": "A: The train is delayed. In other words, I won't make it on time for our appointment.<br/>B: Understood. Thank you for letting me know.",
+      "zh_TW": "A: 電車誤點了。也就是說，我趕不上約定的時間了。<br/>B: 我明白了。謝謝你通知我。",
+      "zh_CN": "A: 电车晚点了。也就是说，我赶不上约定的时间了。<br/>B: 我明白了。谢谢你通知我。",
+      "ko": "A: 전철이 지연되고 있어요. 즉, 약속 시간에 맞추지 못할 것 같아요.<br/>B: 알겠어요. 연락해 주셔서 감사합니다.",
+      "zh_HK": "A: 電車遲到呀。即係話，我趕唔切約定嘅時間喇。<br/>B: 明白喇。多謝你通知我。",
+      "fr": "A : Le train a du retard. Autrement dit, je ne serai pas à l'heure au rendez-vous.<br/>B : C'est entendu. Merci de m'avoir prévenu."
+    },
+    "related": "【接続詞・言い換え/要約】つまり（前の内容をわかりやすく言い換えたり結論をまとめたりする表現。類義語：要するに・すなわち）",
+    "romaji": "tsumari"
+  },
+  {
     "id": "card_0532",
     "section_num": 23,
     "section_title": "あいづち・接続詞",

@@ -1,6 +1,6 @@
 {
-  "version": "2026-12-06",
-  "totalCards": 2217,
+  "version": "2026-12-20",
+  "totalCards": 2220,
   "inlineLangs": [
     "en",
     "zh_TW",
@@ -11,24 +11,24 @@
   ],
   "packLangs": {
     "es": {
-      "cards": 2217,
-      "sizeKB": 244.4
+      "cards": 2220,
+      "sizeKB": 244.9
     },
     "de": {
-      "cards": 2217,
-      "sizeKB": 256.4
+      "cards": 2220,
+      "sizeKB": 257.0
     },
     "id": {
-      "cards": 2217,
-      "sizeKB": 244.7
+      "cards": 2220,
+      "sizeKB": 245.3
     },
     "vi": {
-      "cards": 2217,
-      "sizeKB": 278.6
+      "cards": 2220,
+      "sizeKB": 279.3
     },
     "th": {
-      "cards": 2217,
-      "sizeKB": 475.7
+      "cards": 2220,
+      "sizeKB": 476.9
     }
   }
 }

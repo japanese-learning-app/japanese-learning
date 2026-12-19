@@ -1,7 +1,7 @@
 {
   "version": "2026-12-20",
-  "min_protected_fixes": 155,
-  "min_regression_checks": 168,
+  "min_protected_fixes": 156,
+  "min_regression_checks": 169,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -934,6 +934,12 @@
       "category": "テキスト完了(Done)の生徒別Firestore双方向リアルタイム同期・1レッスン単位LWW(ON/OFF両対応)・keepalive直列REST PATCH・stale上書き消失根治",
       "requirement": "①textbooks.html(+public/)から旧ローカル専用デモキー(jp_preview_done)およびハードコード仮完了(7課)を廃止し、Firebase Compat SDK＋auth.js＋user_progress.js(キャッシュバスター連動)を先頭読込のうえ、一覧ビュー(78)・ステージカードビュー(N5/N4)両方のDoneボタン(data-lesson-done-btn)を生徒別UserProgress(toggleLessonCompleted/isLessonCompleted/onProgressChanged)と動的NEXT LESSONへ完全接続し、表示中8秒間隔の軽量REST同期＋onSnapshot＋pageshow/focus/storage同期で授業中も生徒⇄先生画面へリアルタイム反映すること。②user_progress.js(+public/)に1レッスン単位LWWマージ(mergeCompletedLessonsState / completedLessonsMeta)とDone専用高速直列REST同期(syncCompletedLessonsToCloud: 生徒別独立トークン・送信前クラウドマージ・keepalive:true・401/403トークン再取得・EMAIL_NOT_FOUND自動作成・一時失敗時のhaku_pending_lesson_sync_自動再送)を実装し、完了ON/OFF両方が別端末・開き直しでも100%反映されること。③user_progress.jsのsyncToCloud()およびapplyCloudStudentData()、js/app.jsのapplyCloudResetSnapshotForStudent()でもcompletedLessons/completedLessonsMetaをLWW非破壊マージし、他端末のマイリスト保存等でテキストDoneが絶対に上書き消失しないこと",
       "automated_check": "verify_all_regressions.py:G139"
+    },
+    {
+      "id": "FIX-156",
+      "category": "フラッシュカード：セクション23「あいづち・接続詞」へ接続詞3語（なぜなら・ちなみに・つまり）追加＆全11言語パック＋R2公式Neural2音声完全同期",
+      "requirement": "①js/data.js(+public/)のfolder_2セクション23「あいづち・接続詞」内（card_0531「それで」の直後・既存ID card_0001〜card_2217は100%無傷維持）へ新規3カード card_2218「なぜなら」、card_2219「ちなみに」、card_2220「つまり」を追加し、セクション23全30語・総カード数2,220語以上とすること。②インライン6言語(en/zh_TW/zh_CN/ko/zh_HK/fr)と外部5言語パック(database/fc_langs/{es,de,id,vi,th}.json＋manifest.json＋public/ミラー)すべてに3語の意味・例文を漏れなく収録し、自然なふりがな・重複例文ゼロを維持すること。③3語の単語および日本語例文すべてを公式Google Cloud TTS(Neural2)で生成してCloudflare R2へアップロードし、database/r2_tts_manifest.js(+public/)にFNV-1aハッシュ一致で収録すること。④実Google Chrome E2Eでindex.html?section=23を開いた際に全30語および新規3語が正常ロード・JSエラー0件であること",
+      "automated_check": "verify_all_regressions.py:G140"
     }
   ]
 }
