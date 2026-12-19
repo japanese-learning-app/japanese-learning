@@ -622,8 +622,17 @@
         }
         try {
           const allCc = JSON.parse(localStorage.getItem('haku_all_custom_cards') || '[]');
-          const mergedAll = dedupeCustomCardsArray([...(Array.isArray(allCc) ? allCc : []), ...cleanCc]);
-          localStorage.setItem('haku_all_custom_cards', JSON.stringify(mergedAll));
+          const byId = new Map();
+          (Array.isArray(allCc) ? allCc : []).forEach(c => {
+            if (c && c.id && !isStubCard(c) && !isCorruptedCard(c)) byId.set(c.id, c);
+          });
+          cleanCc.forEach(c => {
+            if (c && c.id && !isStubCard(c) && !isCorruptedCard(c)) {
+              const prev = byId.get(c.id);
+              byId.set(c.id, prev ? { ...prev, ...c } : c);
+            }
+          });
+          localStorage.setItem('haku_all_custom_cards', JSON.stringify(Array.from(byId.values())));
         } catch (e) {}
         if (cloudData.wordNames && typeof cloudData.wordNames === 'object') {
           try {
@@ -646,6 +655,7 @@
           this.data = targetProg;
           this.notify();
         }
+        this.broadcastMylistChange(studentId, false);
         return true;
       }
 
@@ -840,13 +850,34 @@
     }
 
     // ==========================================
-    // 🌐 Firebase Cloud Firestore 双方向同期 (SDK + REST フォールバック完備)
+    // 🌐 Firebase Cloud Firestore 双方向同期 (REST最優先でAuth切替衝突ゼロ ＋ SDK フォールバック完備)
     // ==========================================
     async syncFromCloud() {
-      if (isE2ESandbox()) return;
+      if (isE2ESandbox() && !(typeof window !== 'undefined' && window.__HAKU_ALLOW_MOCK_CLOUD_PULL__)) return;
       const studentId = this.getCurrentStudentId();
       if (!studentId || studentId === 'guest') return;
 
+      // 1) 最優先: 生徒別独立トークンの REST 直接取得（先生の連続生徒切替でも PERMISSION_DENIED ゼロ！）
+      try {
+        const token = await this.getRestIdToken(studentId);
+        if (token) {
+          const url = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/students/${encodeURIComponent(studentId)}`;
+          const resp = await fetch(url, { headers: { 'Authorization': `Bearer ${token}` } });
+          if (resp.status === 404) return;
+          if (resp.ok) {
+            const doc = await resp.json();
+            const cloudData = fromFirestoreDoc(doc);
+            if (cloudData) {
+              this.applyCloudStudentData(studentId, cloudData);
+            }
+            return;
+          }
+        }
+      } catch (e) {
+        console.warn('Cloud sync pull REST notice, trying SDK fallback:', e);
+      }
+
+      // 2) フォールバック: Firebase JS SDK
       initFirebase();
       if (isFirebaseReady && fbDb) {
         try {
@@ -856,27 +887,9 @@
           if (snap.exists) {
             this.applyCloudStudentData(studentId, snap.data());
           }
-          return;
         } catch (err) {
-          console.warn('Cloud sync pull SDK notice, trying REST fallback:', err.message);
+          console.warn('Cloud sync pull SDK notice:', err.message);
         }
-      }
-
-      // REST API フォールバック（Firebase SDK 未読込ページや権限切替時でも確実にPULL）
-      try {
-        const token = await this.getRestIdToken(studentId);
-        if (!token) return;
-        const url = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/students/${encodeURIComponent(studentId)}`;
-        const resp = await fetch(url, { headers: { 'Authorization': `Bearer ${token}` } });
-        if (resp.ok) {
-          const doc = await resp.json();
-          const cloudData = fromFirestoreDoc(doc);
-          if (cloudData) {
-            this.applyCloudStudentData(studentId, cloudData);
-          }
-        }
-      } catch (e) {
-        console.warn('Cloud sync pull REST notice:', e);
       }
     }
 

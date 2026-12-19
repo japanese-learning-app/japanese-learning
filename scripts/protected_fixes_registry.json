@@ -1,7 +1,7 @@
 {
   "version": "2026-12-19",
-  "min_protected_fixes": 153,
-  "min_regression_checks": 166,
+  "min_protected_fixes": 154,
+  "min_regression_checks": 167,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -922,6 +922,12 @@
       "category": "フラッシュカード：Chrome別タブ復帰時の1個前巻き戻し根治＆「次へ」ボタン即応性改善（visibilitychange/focus同期一本化・偽changed=true修正・btnPrev/Next z-20保護）",
       "requirement": "①js/app.js(+public/)のsyncStudentFromCloud内でカスタムカード並び替え処理が無変化でも毎回changed=trueを返していたバグ(orderBeforeHoist比較追加)および無変化時の不要なloadMylistForCurrentStudent連打を修正すること。②visibilitychangeとfocusの二重クラウド同期を15秒クールダウン・進行中重複防止付きのscheduleQuietTabReturnCloudSyncへ一本化し、タブ復帰後のクラウド同期完了時(applyQuietTabReturnSyncResult)およびsetStudentログイン同期完了時にupdateActiveDeck(true, lastCardId, lastIndex)やupdateActiveDeck()でフラッシュカード学習中の現在位置・カード・表裏状態・マイリスト/シャッフル順を絶対に巻き戻し・破壊しないこと（未定義currentView/renderMylistGridバグも解消）。③index.html(+public/)の#btnPrev/#btnNextにrelative z-20とアイコンpointer-events-noneを付与し、3Dカード回転中でも即座にクリック反応すること、またgoPrevCard/goNextCardで前カード音声を即停止すること",
       "automated_check": "verify_all_regressions.py:G137"
+    },
+    {
+      "id": "FIX-154",
+      "category": "生徒連続切替時のクラウド同期REST最優先化＆recoverLostCustomCards自動Auth乗っ取り撤廃による全生徒localResetRev確実反映",
+      "requirement": "①js/app.js(+public/)のsetStudent()から1.5秒後に全28生徒へfbAuth切替ループを走らせていたsetTimeout(() => recoverLostCustomCards(), 1500)を撤廃し、ブラウザ共有Firebase Authセッションの乗っ取りとPERMISSION_DENIEDを根治すること。②js/app.js(+public/)のsyncStudentFromCloud()およびuser_progress.js(+public/)のsyncFromCloud()を、生徒別独立トークン(getStudentRestIdToken/getRestIdToken)によるFirestore REST API直接取得を最優先とし、JS SDKをフォールバック化すること。これにより先生がColin→みどり→はな→なな等へ連続切替しても全生徒でlocalResetRevによるクラウド正本置換と修復済み翻訳の上書きおよび画面UI再描画(setStudentのbefore/afterMylistJson比較＋BroadcastChannel通知)が100%確実に完了すること",
+      "automated_check": "verify_all_regressions.py:G138"
     }
   ]
 }

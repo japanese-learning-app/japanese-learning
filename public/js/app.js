@@ -6849,7 +6849,7 @@
   // --- Data Loading & Persistence ---
   function initData() {
     // Master data version check to ensure newly added cards & furigana updates are immediately visible
-    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261219_1516';
+    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_20261219_2011';
     const savedVersion = localStorage.getItem('haku_vocab_version');
 
     // 🛡️ Active Auto-Heal: Purge/clean any cards in localStorage where meaning was polluted with "vs" distinction
@@ -8687,19 +8687,18 @@
       applyUiLanguage(currentLang);
       updateActiveDeck();
 
-      // Authenticate with Firebase & sync latest cloud data safely through mutex
+      // Authenticate with Firebase & sync latest cloud data safely (REST-first, zero Auth collision!)
+      const beforeMylistJson = localStorage.getItem(`haku_mylist_${student.id}`) || '[]';
       let cloudChanged = false;
       try {
         cloudChanged = await syncStudentFromCloud(student.id);
         if (mySeq !== _setStudentSeq) return;
-        if (isTeacher) {
-          setTimeout(() => recoverLostCustomCards(), 1500);
-        }
       } catch (err) {
         console.warn('setStudent cloud sync note:', err);
       }
       if (mySeq !== _setStudentSeq) return;
-      if (cloudChanged) {
+      const afterMylistJson = localStorage.getItem(`haku_mylist_${student.id}`) || '[]';
+      if (cloudChanged || afterMylistJson !== beforeMylistJson) {
         loadMylistForCurrentStudent();
         updateMylistBadge();
         const mvAfterLogin = document.getElementById('viewMylist');
@@ -8831,20 +8830,21 @@
       if (!Array.isArray(storedAll)) storedAll = [];
       let vocabUpdated = false;
       cleanCustomCards.forEach(card => {
+        const isOverwriteSafe = !card.id.startsWith('class_word_');
         const vIdx = vocabList.findIndex(c => c && c.id === card.id);
         if (vIdx < 0) {
           vocabList.push({ ...card, isCustom: true });
           vocabUpdated = true;
-        } else if (isStubCard(vocabList[vIdx])) {
-          vocabList[vIdx] = { ...card, isCustom: true };
+        } else if (isStubCard(vocabList[vIdx]) || isOverwriteSafe) {
+          vocabList[vIdx] = { ...vocabList[vIdx], ...card, isCustom: true };
           vocabUpdated = true;
         }
         const sIdx = storedAll.findIndex(c => c && c.id === card.id);
         if (sIdx < 0) {
           storedAll.push({ ...card, isCustom: true });
           vocabUpdated = true;
-        } else if (isStubCard(storedAll[sIdx])) {
-          storedAll[sIdx] = { ...card, isCustom: true };
+        } else if (isStubCard(storedAll[sIdx]) || isOverwriteSafe) {
+          storedAll[sIdx] = { ...storedAll[sIdx], ...card, isCustom: true };
           vocabUpdated = true;
         }
       });
@@ -9427,17 +9427,41 @@
     return next;
   }
 
-  // Direct REST API fallback for student cloud sync (never blocks on JS SDK auth switches)
-  async function syncStudentViaRest(studentId, passcode, dataToSync) {
-    const API_KEY = "AIzaSyBNsrBL1xRErsuOHgvI7xNs15cai-auoSE";
-    const PROJECT_ID = "japanese-learning-e8a53";
-    const authUrl = `https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${API_KEY}`;
-    
-    const masterPass = (typeof MASTER_STUDENT_PASSCODES !== 'undefined' && MASTER_STUDENT_PASSCODES[studentId]) || '';
-    const candidatePasses = [passcode, masterPass].filter(Boolean);
-    if (studentId === 'haku' || studentId === 'admin') candidatePasses.unshift('ppooii0099', 'ppooiillkk');
+  // Direct REST API helpers for student cloud sync (per-student independent idToken cache; NEVER collides with browser fbAuth switches!)
+  const fcRestTokenCache = {}; // studentId -> { token, expiresAt }
+  const FC_FIREBASE_API_KEY = "AIzaSyBNsrBL1xRErsuOHgvI7xNs15cai-auoSE";
+  const FC_FIREBASE_PROJECT_ID = "japanese-learning-e8a53";
 
-    let idToken = null;
+  function fromFsValueShared(v) {
+    if (!v || typeof v !== 'object') return null;
+    if ('stringValue' in v) return v.stringValue;
+    if ('booleanValue' in v) return Boolean(v.booleanValue);
+    if ('integerValue' in v) return Number(v.integerValue);
+    if ('doubleValue' in v) return Number(v.doubleValue);
+    if ('timestampValue' in v) return v.timestampValue;
+    if ('nullValue' in v) return null;
+    if ('arrayValue' in v) return ((v.arrayValue && v.arrayValue.values) || []).map(fromFsValueShared);
+    if ('mapValue' in v) {
+      const out = {};
+      const f = (v.mapValue && v.mapValue.fields) || {};
+      for (const [k, fv] of Object.entries(f)) out[k] = fromFsValueShared(fv);
+      return out;
+    }
+    return null;
+  }
+
+  async function getStudentRestIdToken(studentId, passcode) {
+    if (!studentId || studentId === 'guest') return null;
+    const cached = fcRestTokenCache[studentId];
+    if (cached && cached.token && cached.expiresAt > Date.now()) {
+      return cached.token;
+    }
+    const authUrl = `https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${FC_FIREBASE_API_KEY}`;
+    const masterPass = (typeof MASTER_STUDENT_PASSCODES !== 'undefined' && MASTER_STUDENT_PASSCODES[studentId]) || '';
+    const candidatePasses = Array.from(new Set([passcode, masterPass].filter(Boolean)));
+    if (studentId === 'haku' || studentId === 'admin') {
+      candidatePasses.unshift('ppooii0099', 'ppooiillkk');
+    }
     for (const p of candidatePasses) {
       try {
         const authRes = await fetch(authUrl, {
@@ -9451,33 +9475,63 @@
         });
         if (authRes.ok) {
           const authData = await authRes.json();
-          idToken = authData.idToken;
-          break;
+          if (authData && authData.idToken) {
+            fcRestTokenCache[studentId] = { token: authData.idToken, expiresAt: Date.now() + 45 * 60 * 1000 };
+            return authData.idToken;
+          }
         } else {
           try {
             const errData = await authRes.json();
             const errMsg = errData.error && errData.error.message;
             if (errMsg === 'EMAIL_NOT_FOUND') {
-              const signUpUrl = "https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=" + API_KEY;
+              const signUpUrl = `https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${FC_FIREBASE_API_KEY}`;
               const signUpRes = await fetch(signUpUrl, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
-                  email: studentId.toLowerCase() + "@haku.local",
-                  password: "haku_" + p + "_sec",
+                  email: `${studentId.toLowerCase()}@haku.local`,
+                  password: `haku_${p}_sec`,
                   returnSecureToken: true
                 })
               });
               if (signUpRes.ok) {
                 const signUpData = await signUpRes.json();
-                idToken = signUpData.idToken;
-                break;
+                if (signUpData && signUpData.idToken) {
+                  fcRestTokenCache[studentId] = { token: signUpData.idToken, expiresAt: Date.now() + 45 * 60 * 1000 };
+                  return signUpData.idToken;
+                }
               }
             }
-          } catch(errJson) {}
+          } catch (errJson) {}
         }
       } catch (e) {}
     }
+    return null;
+  }
+
+  async function fetchStudentDocViaRest(studentId, passcode) {
+    const idToken = await getStudentRestIdToken(studentId, passcode);
+    if (!idToken) return { ok: false, exists: false, data: null };
+    const docUrl = `https://firestore.googleapis.com/v1/projects/${FC_FIREBASE_PROJECT_ID}/databases/(default)/documents/students/${encodeURIComponent(studentId)}`;
+    try {
+      const res = await fetch(docUrl, { headers: { 'Authorization': `Bearer ${idToken}` } });
+      if (res.status === 404) return { ok: true, exists: false, data: null };
+      if (!res.ok) return { ok: false, exists: false, data: null };
+      const rawDoc = await res.json();
+      const parsed = {};
+      for (const [k, fv] of Object.entries((rawDoc && rawDoc.fields) || {})) {
+        parsed[k] = fromFsValueShared(fv);
+      }
+      return { ok: true, exists: true, data: parsed };
+    } catch (e) {
+      return { ok: false, exists: false, data: null };
+    }
+  }
+
+  // Direct REST API fallback for student cloud sync (never blocks on JS SDK auth switches)
+  async function syncStudentViaRest(studentId, passcode, dataToSync) {
+    const PROJECT_ID = FC_FIREBASE_PROJECT_ID;
+    const idToken = await getStudentRestIdToken(studentId, passcode);
     if (!idToken) {
       console.warn(`REST auth failed for ${studentId} with candidate passes`);
       return false;
@@ -9503,23 +9557,7 @@
       return { stringValue: String(val) };
     }
 
-    function fromFsValue(v) {
-      if (!v || typeof v !== 'object') return null;
-      if ('stringValue' in v) return v.stringValue;
-      if ('booleanValue' in v) return Boolean(v.booleanValue);
-      if ('integerValue' in v) return Number(v.integerValue);
-      if ('doubleValue' in v) return Number(v.doubleValue);
-      if ('timestampValue' in v) return v.timestampValue;
-      if ('nullValue' in v) return null;
-      if ('arrayValue' in v) return ((v.arrayValue && v.arrayValue.values) || []).map(fromFsValue);
-      if ('mapValue' in v) {
-        const out = {};
-        const f = (v.mapValue && v.mapValue.fields) || {};
-        for (const [k, fv] of Object.entries(f)) out[k] = fromFsValue(fv);
-        return out;
-      }
-      return null;
-    }
+    const fromFsValue = fromFsValueShared;
 
     // ★ 非破壊マージ保証: REST送信前にも必ずクラウド既存データを取得し、既存の mylist / customCards を絶対に上書き消失させない
     // ★ さらにクラウド側に localResetRev がある未同期端末からの古い混入データ逆流も完全遮断する
@@ -9998,30 +10036,55 @@
     });
   }
 
-  // Pull student's mylist, folders, and mapping from Cloud Firestore (STRICTLY ISOLATED per studentId; zero cross-student leak on rapid switch!)
+  // Pull student's mylist, folders, and mapping from Cloud Firestore
+  // ★ REST-first (per-student independent idToken) -> zero Firebase Auth switch collision / zero PERMISSION_DENIED on rapid teacher student-switching!
   async function syncStudentFromCloud(studentId) {
-    if (typeof window !== 'undefined' && window.location && /[?&](__e2e_test|__colin_parity|__audit_sid)=/.test(window.location.search || '')) return false;
-    if (!isFirebaseReady || !fbDb || !studentId || studentId === 'guest') return false;
+    if (typeof window !== 'undefined' && window.location && /[?&](__e2e_test|__colin_parity|__audit_sid)=/.test(window.location.search || '') && !window.__HAKU_ALLOW_MOCK_CLOUD_PULL__) return false;
+    if (!studentId || studentId === 'guest') return false;
     return runWithCloudSyncLock(async () => {
       try {
-        // Ensure user is authenticated first
         const targetStudent = students.find(s => s.id === studentId) || (currentStudent && currentStudent.id === studentId ? currentStudent : null);
         const passcode = targetStudent ? targetStudent.passcode : ((typeof MASTER_STUDENT_PASSCODES !== 'undefined' && MASTER_STUDENT_PASSCODES[studentId]) || '0000');
-        await ensureStudentCloudAuth(studentId, passcode);
 
-        const docRef = fbDb.collection('students').doc(studentId);
-        const snap = await docRef.get();
-        if (snap.exists) {
-          const data = snap.data() || {};
+        let data = null;
+        let docExists = false;
+
+        // 1) 最優先: 生徒別独立トークンの REST 直接取得（他生徒Authセッション競合・PERMISSION_DENIED ゼロ！）
+        const restRes = await fetchStudentDocViaRest(studentId, passcode);
+        if (restRes && restRes.ok) {
+          docExists = !!restRes.exists;
+          data = restRes.data || null;
+        } else if (isFirebaseReady && fbDb) {
+          // 2) フォールバック: Firebase JS SDK
+          await ensureStudentCloudAuth(studentId, passcode);
+          const docRef = fbDb.collection('students').doc(studentId);
+          const snap = await docRef.get();
+          if (snap.exists) {
+            docExists = true;
+            data = snap.data() || {};
+          }
+        }
+
+        if (docExists && data) {
 
           // ★ 1. クラウド側で混入浄化(localResetRev)が発行されている場合は、ローカルを正本置換して完了
           const cloudRev = Number(data.localResetRev || 0);
           const localRev = Number(localStorage.getItem(`haku_synced_rev_${studentId}`) || 0);
           if (cloudRev > 0 && localRev < cloudRev) {
             applyCloudResetSnapshotForStudent(studentId, data);
+            try {
+              if (window._fcMylistBroadcast) {
+                window._fcisBroadcasting = true;
+                window._fcMylistBroadcast.postMessage({ type: 'mylist_updated', studentId, ts: Date.now() });
+                setTimeout(() => { window._fcisBroadcasting = false; }, 100);
+              }
+            } catch (e) {}
             if (currentStudent && currentStudent.id === studentId) {
               loadMylistForCurrentStudent();
               updateMylistBadge();
+              if (window.UserProgress && typeof window.UserProgress.init === 'function') {
+                try { window.UserProgress.init(); } catch (e) {}
+              }
               const mylistViewElem = document.getElementById('viewMylist');
               if (mylistViewElem && !mylistViewElem.classList.contains('hidden')) {
                 renderMylistView();
@@ -10300,6 +10363,7 @@
   // Expose pure isolation & reset helpers for automated regression tests
   window.__hakuIsForeignExclusiveCardId = isForeignExclusiveCardIdForStudent;
   window.__hakuApplyCloudResetSnapshot = applyCloudResetSnapshotForStudent;
+  window.__hakuSyncStudentFromCloud = syncStudentFromCloud;
 
   // ★ 先生ログイン時: 失われたカード定義を「先生PCの保存データ＋全生徒のクラウドデータ」から集めて復元し、
   //    定義が欠けている生徒のクラウドへ配り直す（マイリストのランダムID文字化けの修復）

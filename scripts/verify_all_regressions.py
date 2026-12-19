@@ -7510,6 +7510,202 @@ setInterval(() => {
         ok("G137: フラッシュカード他タブ復帰時の1個前巻き戻し根治(visibilitychange/focus15秒クールダウン一本化・学習中デッキ/位置/表裏保護・偽changed=true修正・btnNext/Prev z-20＆即応性・public同期＆実Chrome E2E) OK (FIX-153)")
 
     # -----------------------------------------------------------------
+    # [G138] 生徒連続切替時のクラウド同期REST最優先化＆recoverLostCustomCards自動Auth乗っ取り撤廃＆全生徒localResetRev確実反映（実Chrome E2E検証） (FIX-154)
+    # -----------------------------------------------------------------
+    g138_issues = []
+    _appjs138 = read_text('js/app.js')
+    _pub_appjs138 = read_text('public/js/app.js')
+    _upjs138 = read_text('user_progress.js')
+    _pub_upjs138 = read_text('public/user_progress.js')
+    if _appjs138 != _pub_appjs138:
+        g138_issues.append("js/app.js と public/js/app.js が不一致")
+    if _upjs138 != _pub_upjs138:
+        g138_issues.append("user_progress.js と public/user_progress.js が不一致")
+
+    for _tok in (
+        'async function getStudentRestIdToken(studentId, passcode)',
+        'async function fetchStudentDocViaRest(studentId, passcode)',
+        'const restRes = await fetchStudentDocViaRest(studentId, passcode);',
+        'window.__hakuSyncStudentFromCloud = syncStudentFromCloud;',
+        'if (cloudChanged || afterMylistJson !== beforeMylistJson)',
+    ):
+        if _tok not in _appjs138:
+            g138_issues.append(f"js/app.js にREST最優先同期コード '{_tok}' が欠落")
+
+    if 'setTimeout(() => recoverLostCustomCards(), 1500);' in _appjs138:
+        g138_issues.append("js/app.js の setStudent 内に旧 recoverLostCustomCards 1.5秒自動Auth乗っ取りが残存")
+
+    _up_sync_m = re.search(r'async syncFromCloud\(\)\s*\{([\s\S]*?)\n    \}', _upjs138)
+    if not _up_sync_m:
+        g138_issues.append("user_progress.js に syncFromCloud() が見つからない")
+    else:
+        _up_sync_body = _up_sync_m.group(1)
+        _rest_pos = _up_sync_body.find('getRestIdToken(studentId)')
+        _sdk_pos = _up_sync_body.find('ensureAuthenticatedForStudent(studentId)')
+        if _rest_pos < 0 or _sdk_pos < 0 or _rest_pos > _sdk_pos:
+            g138_issues.append("user_progress.js の syncFromCloud() が REST最優先→SDKフォールバック順になっていない")
+
+    if CHROME_BIN and os.path.exists(CHROME_BIN):
+        import html as _html138
+        _g138_inject = """
+<script>
+(function(){
+  window.__g138_errs = [];
+  window.addEventListener('error', function(e){ window.__g138_errs.push(String(e.message || e)); });
+  window.addEventListener('unhandledrejection', function(e){ window.__g138_errs.push(String(e.reason || e)); });
+
+  window.__HAKU_ALLOW_MOCK_CLOUD_PULL__ = true;
+  var _tokenMatches = {};
+  var _mockDocs = {
+    '0020': { mylist: ['card_clean_0020_a'], cc: [{ id: 'card_clean_0020_a', word: '天体観測テスト', reading: 'てんたいかんそくてすと', meaning: { en: 'stargazing test', zh_TW: '天文觀測測試' }, example: { ja: '今夜天体観測テストをします。', en: 'I will do a stargazing test tonight.' }, studentId: '0020' }] },
+    '0012': { mylist: ['card_clean_0012_a'], cc: [{ id: 'card_clean_0012_a', word: '夜景撮影テスト', reading: 'やけいさつえいてすと', meaning: { en: 'night photo test', zh_TW: '夜景拍攝測試' }, example: { ja: '夜景撮影テストがきれいです。', en: 'The night photo test is clear.' }, studentId: '0012' }] },
+    '0004': { mylist: ['card_clean_0004_a'], cc: [{ id: 'card_clean_0004_a', word: '遠足計画テスト', reading: 'えんそくけいかくてすと', meaning: { en: 'excursion plan test' }, example: { ja: '遠足計画テストを立てます。', en: 'We make an excursion plan test.' }, studentId: '0004' }] },
+    '0013': { mylist: ['card_clean_0013_a'], cc: [{ id: 'card_clean_0013_a', word: '紅葉狩りテスト', reading: 'もみじがりてすと', meaning: { en: 'autumn leaf test', zh_TW: '賞楓測試' }, example: { ja: '紅葉狩りテストに行きます。', en: 'I go on an autumn leaf test.' }, studentId: '0013' }] },
+    '0003': { mylist: ['card_clean_0003_a'], cc: [{ id: 'card_clean_0003_a', word: '節約生活テスト', reading: 'せつやくせいかつてすと', meaning: { en: 'frugal life test', ko: '절약 생활 테스트' }, example: { ja: '節約生活テストを始めます。', en: 'I start a frugal life test.' }, studentId: '0003' }] }
+  };
+
+  function _toFsVal(v) {
+    if (v === null || v === undefined) return { nullValue: null };
+    if (typeof v === 'string') return { stringValue: v };
+    if (typeof v === 'boolean') return { booleanValue: v };
+    if (typeof v === 'number') return { integerValue: String(v) };
+    if (Array.isArray(v)) return { arrayValue: { values: v.map(_toFsVal) } };
+    var fields = {};
+    Object.keys(v).forEach(function(k){ fields[k] = _toFsVal(v[k]); });
+    return { mapValue: { fields: fields } };
+  }
+
+  var _origFetch = window.fetch;
+  window.fetch = function(input, init) {
+    var url = typeof input === 'string' ? input : (input && input.url ? input.url : '');
+    if (url.indexOf('identitytoolkit.googleapis.com') >= 0) {
+      var body = {};
+      try { body = JSON.parse((init && init.body) || '{}'); } catch (e) {}
+      var sid = String(body.email || '').split('@')[0];
+      return Promise.resolve(new Response(JSON.stringify({ idToken: 'tok_' + sid }), { status: 200, headers: { 'Content-Type': 'application/json' } }));
+    }
+    if (url.indexOf('firestore.googleapis.com') >= 0 && url.indexOf('/documents/students/') >= 0) {
+      var m = url.match(/\/documents\/students\/([^/?]+)/);
+      var sid2 = m ? decodeURIComponent(m[1]) : '';
+      var authHdr = (init && init.headers && (init.headers.Authorization || init.headers.authorization)) || '';
+      _tokenMatches[sid2] = (authHdr === 'Bearer tok_' + sid2);
+      var spec = _mockDocs[sid2];
+      if (!spec) return Promise.resolve(new Response('{}', { status: 404 }));
+      var doc = {
+        fields: {
+          localResetRev: { integerValue: '2' },
+          mylist: _toFsVal(spec.mylist),
+          customCards: _toFsVal(spec.cc),
+          savedVocab: _toFsVal([]),
+          removedIds: _toFsVal([]),
+          cardFolderMap: { mapValue: { fields: {} } }
+        }
+      };
+      return Promise.resolve(new Response(JSON.stringify(doc), { status: 200, headers: { 'Content-Type': 'application/json' } }));
+    }
+    return _origFetch ? _origFetch.apply(this, arguments) : Promise.reject(new Error('no fetch'));
+  };
+
+  try {
+    localStorage.setItem('haku_current_student_id', '0020');
+    ['0020', '0012', '0004', '0013', '0003'].forEach(function(sid){
+      localStorage.removeItem('haku_synced_rev_' + sid);
+      localStorage.setItem('haku_mylist_' + sid, JSON.stringify(['card_leaked_midori_a', 'card_leaked_midori_b', 'card_clean_' + sid + '_a']));
+    });
+    localStorage.setItem('haku_all_custom_cards', JSON.stringify([
+      { id: 'card_clean_0003_a', word: '節約生活テスト', reading: 'せつやくせいかつてすと', meaning: { en: 'WRONG_OLD', ko: 'WRONG_OLD' }, studentId: '0003' }
+    ]));
+  } catch (e) {}
+
+  window.addEventListener('load', function(){
+    setTimeout(async function(){
+      var out = { ok: false, errs: window.__g138_errs.slice() };
+      try {
+        // 連続生徒切替（0020 -> 0012 -> 0004 -> 0013）をREST最優先で実行
+        for (const sid of ['0020', '0012', '0004', '0013']) {
+          await window.__hakuSyncStudentFromCloud(sid);
+        }
+        // UserProgress 側の REST 最優先同期も 0003 で検証
+        localStorage.setItem('haku_current_student_id', '0003');
+        if (window.AppAuth && typeof window.AppAuth.refreshCurrentStudent === 'function') {
+          window.AppAuth.refreshCurrentStudent();
+        }
+        if (window.UserProgress && typeof window.UserProgress.syncFromCloud === 'function') {
+          await window.UserProgress.syncFromCloud();
+        }
+
+        out.revs = {};
+        out.leaksGone = {};
+        out.cleanPresent = {};
+        ['0020', '0012', '0004', '0013', '0003'].forEach(function(sid){
+          out.revs[sid] = localStorage.getItem('haku_synced_rev_' + sid);
+          var ml = JSON.parse(localStorage.getItem('haku_mylist_' + sid) || '[]');
+          out.leaksGone[sid] = (ml.indexOf('card_leaked_midori_a') < 0 && ml.indexOf('card_leaked_midori_b') < 0);
+          out.cleanPresent[sid] = (ml.indexOf('card_clean_' + sid + '_a') >= 0);
+        });
+        out.tokenMatches = _tokenMatches;
+        var allCcAfter = JSON.parse(localStorage.getItem('haku_all_custom_cards') || '[]');
+        var repaired0003 = allCcAfter.find(function(c){ return c && c.id === 'card_clean_0003_a'; });
+        out.repairedKo = repaired0003 && repaired0003.meaning ? repaired0003.meaning.ko : '';
+        out.ok = true;
+      } catch (e) {
+        out.errs.push('G138: ' + String(e));
+      }
+      var d = document.createElement('div');
+      d.id = '__g138_res__';
+      d.textContent = JSON.stringify(out);
+      document.body.appendChild(d);
+    }, 900);
+  });
+})();
+</script>
+</body>"""
+        class _G138Handler(http.server.SimpleHTTPRequestHandler):
+            def __init__(self, *a, **kw): super().__init__(*a, directory=REPO_ROOT, **kw)
+            def log_message(self, *a): pass
+            def do_GET(self):
+                _p = self.path.split('?')[0]
+                if _p == '/index.html':
+                    _raw = read_text('index.html').replace('</body>', _g138_inject, 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_raw))); self.end_headers(); self.wfile.write(_raw); return
+                super().do_GET()
+        _srv138 = socketserver.TCPServer(('127.0.0.1', 0), _G138Handler)
+        _port138 = _srv138.server_address[1]
+        threading.Thread(target=_srv138.serve_forever, daemon=True).start()
+        try:
+            with tempfile.TemporaryDirectory(prefix='chrome_g138_') as _pd138:
+                _res138 = subprocess.run(
+                    [CHROME_BIN, '--headless=new', '--window-size=1280,900', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                     f'--user-data-dir={_pd138}',
+                     '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
+                     '--virtual-time-budget=6000', '--dump-dom', f'http://127.0.0.1:{_port138}/index.html?__e2e_test=1'],
+                    capture_output=True, text=True, timeout=30
+                )
+            _m138 = re.search(r'<div id="__g138_res__">([\s\S]*?)</div>', _res138.stdout)
+            if not _m138:
+                g138_issues.append("実Chrome E2E(G138): 結果マーカー取得失敗")
+            else:
+                _r138 = json.loads(_html138.unescape(_m138.group(1)))
+                if not _r138.get('ok') or _r138.get('errs'):
+                    g138_issues.append(f"実Chrome E2E(G138) JSエラー: {_r138.get('errs')}")
+                _sids138 = ('0020', '0012', '0004', '0013', '0003')
+                if not (
+                    all(_r138.get('revs', {}).get(s) == '2' for s in _sids138)
+                    and all(_r138.get('leaksGone', {}).get(s) is True for s in _sids138)
+                    and all(_r138.get('cleanPresent', {}).get(s) is True for s in _sids138)
+                    and all(_r138.get('tokenMatches', {}).get(s) is True for s in _sids138)
+                    and _r138.get('repairedKo') == '절약 생활 테스트'
+                ):
+                    g138_issues.append(f"実Chrome E2E(G138) 検証異常: {_r138}")
+        finally:
+            _srv138.shutdown()
+
+    if g138_issues:
+        fail("G138: 生徒連続切替REST最優先クラウド同期・recoverLostCustomCards自動Auth乗っ取り撤廃・全生徒localResetRev確実反映＆実Chrome E2E (FIX-154)", "; ".join(g138_issues[:5]))
+    else:
+        ok("G138: 生徒連続切替REST最優先クラウド同期(js/app.js+user_progress.js独立生徒トークン取得)・recoverLostCustomCards自動Auth乗っ取り撤廃・全生徒localResetRev正本置換＆修復翻訳上書き・public同期＆実Chrome E2E OK (FIX-154)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------
