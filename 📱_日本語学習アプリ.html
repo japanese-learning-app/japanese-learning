@@ -7017,7 +7017,7 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
   <!-- ================= TAB 2: 基礎（design-preview1 完全準拠の文言＆レイアウト） ================= -->
   <section id="dp-panel-basics" class="dp-tab-panel is-active">
     <div class="dp-grid-2">
-      <!-- 1. テキスト -->
+      <!-- 1. 教材 -->
       <div role="button" tabindex="0" class="dp-cat-card is-primary" onclick="window.location.href='textbooks.html'">
         <div style="display:flex; flex-direction:column; gap:12px;">
           <div class="dp-cat-top">
@@ -7026,16 +7026,16 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
                 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
               </span>
               <div>
-                <div class="dp-cat-title" data-dp-i18n="bTextTitle">テキスト</div>
-                <div class="dp-cat-sub" data-dp-i18n="bTextSub">段階的に学ぶ文法と会話</div>
+                <div class="dp-cat-title" data-dp-i18n="bTextTitle">教材</div>
+                <div class="dp-cat-sub" data-dp-i18n="bTextSub">基礎ステップ・日常会話・旅行・ディスカッション</div>
               </div>
             </div>
             <span class="dp-cat-arrow">→</span>
           </div>
-          <div class="dp-cat-desc" data-dp-i18n="bTextDesc">ゼロから段階的に学べる全14ステージ。豊富な例文と音声つきで、一歩ずつ着実に定着します</div>
+          <div class="dp-cat-desc" data-dp-i18n="bTextDesc">1レッスン1文法で学べる基礎ステップから、Stage連動の日常会話・旅行と日本生活・ディスカッションまで揃っています</div>
         </div>
         <div class="dp-cat-foot">
-          <span class="dp-cat-active-pill" data-dp-i18n="bTextPill">Pre〜Stage 14（全78レッスン）</span>
+          <span class="dp-cat-active-pill" data-dp-i18n="bTextPill">基礎ステップ · 日常会話 · 旅行 · ディスカッション</span>
         </div>
       </div>
 
@@ -7161,7 +7161,7 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
         </div>
       </div>
 
-      <!-- 4. ビジネス敬語 -->
+      <!-- 4. ビジネス（ビジネス会話・敬語・職場マナー） -->
       <a href="business_keigo.html" class="dp-cat-card">
         <div style="display:flex; flex-direction:column; gap:12px;">
           <div class="dp-cat-top">
@@ -7170,13 +7170,13 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
                 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
               </span>
               <div>
-                <div class="dp-cat-title" data-dp-i18n="pKeigoTitle">ビジネス敬語</div>
-                <div class="dp-cat-sub" data-dp-i18n="pKeigoSub">職場で使える敬語とメール</div>
+                <div class="dp-cat-title" data-dp-i18n="pKeigoTitle">ビジネス</div>
+                <div class="dp-cat-sub" data-dp-i18n="pKeigoSub">ビジネス会話・敬語・職場マナー</div>
               </div>
             </div>
             <span class="dp-cat-arrow">→</span>
           </div>
-          <div class="dp-cat-desc" data-dp-i18n="pKeigoDesc">職場で迷わない敬語の基本から、目上の人への自然な言い換え・ビジネスメールの書き方まで実践的に学べます</div>
+          <div class="dp-cat-desc" data-dp-i18n="pKeigoDesc">職場で迷わないビジネス会話・敬語の基本から、目上の人への自然な言い換え・ビジネスメールまで実践的に学べます</div>
         </div>
       </a>
 
@@ -7410,9 +7410,16 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
     </div>
   </section>
 
-  <!-- ================= TAB 6: マイページ（design-preview1 完全準拠の文言＆レイアウト） ================= -->
+  <!-- ================= TAB 6: マイページ（生徒用 ＋ 先生専用講師ルーム自動切替） ================= -->
   <section id="dp-panel-mypage" class="dp-tab-panel">
-    <div class="dp-stack">
+    <!-- 先生が「生徒のマイページ確認」中のときだけ表示する戻りバー -->
+    <div id="dp-tmp-return-bar" style="display:none; margin-bottom:12px; background:#E5EFFC; border:1px solid #BFDBFE; border-radius:10px; padding:9px 14px; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+      <span style="font-size:0.8rem; font-weight:800; color:#283655;">生徒用マイページの見え方を確認中</span>
+      <button type="button" class="dp-btn-navy" style="padding:5px 13px; font-size:0.74rem;" onclick="dpToggleTeacherMypagePreview(false)">← 講師ルームに戻る</button>
+    </div>
+
+    <!-- A. 生徒用マイページ（一般・生徒・プレビュー時・既存ID 100%保持） -->
+    <div id="dp-student-mypage-view" class="dp-stack">
       <div class="dp-grid-2">
         <!-- 1. マイリスト（リアルタイム同期 #hero-saved-vocab） -->
         <div role="button" tabindex="0" class="dp-box-strong" onclick="openModal('mylist')" style="padding:24px; display:flex; align-items:flex-start; gap:16px; cursor:pointer;">
@@ -7424,7 +7431,7 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
               <span style="font-size:1rem; font-weight:700; color:#1E1F26;" data-dp-i18n="mpMylistTitle">マイリスト</span>
               <span style="font-size:0.78rem; font-weight:700; color:#4D648D;"><span id="hero-saved-vocab">0</span></span>
             </div>
-            <p style="font-size:0.75rem; color:#4D648D; margin-top:6px; line-height:1.55;" data-dp-i18n="mpMylistDesc">テキストやニュースで保存した単語・フレーズをまとめて管理。自分だけの確認テストも作れます。</p>
+            <p style="font-size:0.75rem; color:#4D648D; margin-top:6px; line-height:1.55;" data-dp-i18n="mpMylistDesc">教材やニュースで保存した単語・フレーズをまとめて管理。自分だけの確認テストも作れます。</p>
           </div>
         </div>
 
@@ -7468,6 +7475,130 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
           <div style="height:8px; border-radius:9999px; background:#D0E1F9; overflow:hidden;">
             <div id="main-progress-bar" style="height:100%; width:0%; background:#283655; border-radius:9999px; transition:width 0.3s ease;"></div>
           </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- B. 先生専用マイページ（講師ルーム：教材・台本・カリキュラム軸／生徒管理と重複ゼロ設計） -->
+    <div id="dp-teacher-mypage-view" class="dp-stack" style="display:none;">
+      <div class="dp-grid-2">
+        <!-- 1. 左上：カリキュラム全体マップ ＆「これ教えた後はこれ」指導ナビ -->
+        <div class="dp-box-strong" style="padding:20px 22px; display:flex; flex-direction:column; gap:12px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span class="dp-cat-icon" style="background:#E5EFFC; color:#283655;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+              </span>
+              <div>
+                <div style="font-size:0.96rem; font-weight:800; color:#1E1F26;">「これ教えた後はこれ」指導ナビ</div>
+                <div style="font-size:0.73rem; color:#4D648D;">教えたStageを選ぶと次のおすすめ4ルートを即表示</div>
+              </div>
+            </div>
+            <a href="textbooks.html" class="dp-btn-outline" style="padding:5px 11px; font-size:0.72rem; text-decoration:none;">全教材 →</a>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <label for="dp-tguide-stage-sel" style="font-size:0.75rem; font-weight:800; color:#283655;">今おわったStage：</label>
+            <select id="dp-tguide-stage-sel" onchange="dpRenderTeacherGuide()" style="flex:1; min-width:170px; padding:6px 10px; border-radius:8px; border:1.5px solid #C8D5E8; font-family:inherit; font-size:0.78rem; font-weight:700; color:#1E1F26; background:#FFFFFF;">
+              <option value="Pre">Pre-Stage（文字とルール）</option>
+              <option value="Stage 1" selected>Stage 1（自己紹介・指示語・存在）</option>
+              <option value="Stage 2">Stage 2（数字・時間・基本動詞）</option>
+              <option value="Stage 3">Stage 3（形容詞・比較・願望）</option>
+              <option value="Stage 4">Stage 4（て形・進行・つなぎ）</option>
+              <option value="Stage 5">Stage 5（許可・禁止・ない形・義務）</option>
+              <option value="Stage 6">Stage 6（た形・可能形・普通形・N5完成）</option>
+              <option value="Stage 7">Stage 7（〜んです・名詞修飾・〜のは/のが）</option>
+              <option value="Stage 8">Stage 8（授受ファミリー）</option>
+              <option value="Stage 9">Stage 9（自他動詞・状態・準備・完了）</option>
+              <option value="Stage 10">Stage 10（時・4大条件・相談）</option>
+              <option value="Stage 11">Stage 11（使い心地・様態そう・計画）</option>
+              <option value="Stage 12">Stage 12（命令/禁止・タイミング・推量）</option>
+              <option value="Stage 13">Stage 13（受身・使役・使役受身）</option>
+              <option value="Stage 14">Stage 14（基礎敬語・N4完全卒業）</option>
+            </select>
+          </div>
+          <div id="dp-tguide-output" style="display:flex; flex-direction:column; gap:7px; font-size:0.78rem;"></div>
+          <div style="border-top:1px dashed #D9DFEA; padding-top:9px;">
+            <div style="font-size:0.72rem; font-weight:800; color:#4D648D; margin-bottom:6px;">目的別モデルコース（タップで案内表示）</div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;" id="dp-tguide-presets">
+              <button type="button" class="dp-btn-outline" style="padding:4px 10px; font-size:0.71rem;" onclick="dpShowTeacherPreset('travel')">旅行1ヶ月</button>
+              <button type="button" class="dp-btn-outline" style="padding:4px 10px; font-size:0.71rem;" onclick="dpShowTeacherPreset('daily')">日常会話重視</button>
+              <button type="button" class="dp-btn-outline" style="padding:4px 10px; font-size:0.71rem;" onclick="dpShowTeacherPreset('jlpt')">JLPT合格直行</button>
+              <button type="button" class="dp-btn-outline" style="padding:4px 10px; font-size:0.71rem;" onclick="dpShowTeacherPreset('biz')">ビジネス・敬語</button>
+            </div>
+            <div id="dp-tguide-preset-box" style="display:none; margin-top:8px; background:#F5F9FF; border:1px solid #CFE0F5; border-radius:8px; padding:9px 11px; font-size:0.75rem; color:#1E1F26; line-height:1.55;"></div>
+          </div>
+        </div>
+
+        <!-- 2. 右上：先生用ティーチング台本ライブラリ -->
+        <div class="dp-box" style="padding:20px 22px; display:flex; flex-direction:column; gap:12px;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="dp-cat-icon" style="background:#E6F6F5; color:#0F766E;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            </span>
+            <div>
+              <div style="font-size:0.96rem; font-weight:800; color:#1E1F26;">先生用ティーチング台本ライブラリ</div>
+              <div style="font-size:0.73rem; color:#4D648D;">日英の直感解説・比喩・25分/50分進行を1クリック表示</div>
+            </div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:7px;">
+            <a href="05_Stage5/Stage5_Teacher_Scripts.html" target="_blank" rel="noopener" style="display:flex; align-items:center; justify-content:space-between; padding:9px 12px; border:1px solid #D9DFEA; border-radius:9px; background:#FAFBFD; text-decoration:none; color:#1E1F26; font-size:0.8rem; font-weight:700;">
+              <span>Stage 5 ティーチング台本（別タブで開く）</span><span style="color:#283655;">→</span>
+            </a>
+            <a href="textbooks.html?cat=basic&lv=n5" style="display:flex; align-items:center; justify-content:space-between; padding:9px 12px; border:1px solid #D9DFEA; border-radius:9px; background:#FAFBFD; text-decoration:none; color:#1E1F26; font-size:0.8rem; font-weight:700;">
+              <span>初級 N5 教材＆レッスン画面（Pre〜Stage 6）</span><span style="color:#283655;">→</span>
+            </a>
+            <a href="textbooks.html?cat=basic&lv=n4" style="display:flex; align-items:center; justify-content:space-between; padding:9px 12px; border:1px solid #D9DFEA; border-radius:9px; background:#FAFBFD; text-decoration:none; color:#1E1F26; font-size:0.8rem; font-weight:700;">
+              <span>初中級 N4 教材＆レッスン画面（Stage 7〜14）</span><span style="color:#283655;">→</span>
+            </a>
+            <a href="business_keigo.html" style="display:flex; align-items:center; justify-content:space-between; padding:9px 12px; border:1px solid #D9DFEA; border-radius:9px; background:#FAFBFD; text-decoration:none; color:#1E1F26; font-size:0.8rem; font-weight:700;">
+              <span>ビジネス会話・敬語マスター（実践＞ビジネス）</span><span style="color:#283655;">→</span>
+            </a>
+          </div>
+          <div style="background:#FFFDF2; border:1px solid #E7DDA8; border-radius:9px; padding:9px 12px; font-size:0.74rem; color:#5F5019; line-height:1.5;">
+            <strong>標準ペース目安：</strong>25分＝導入3分・文法5分・ドリル8分・自分トーク7分・まとめ2分 ／ 50分＝宿題5分・文法10分・ドリル14分・自分トーク13分・会話＆次予告8分
+          </div>
+        </div>
+      </div>
+
+      <div class="dp-grid-2">
+        <!-- 3. 中段左：★ よく使う教材 ＆ 授業メモ（マイピン留め） -->
+        <div class="dp-box" style="padding:20px 22px; display:flex; flex-direction:column; gap:11px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <div style="font-size:0.94rem; font-weight:800; color:#1E1F26;">★ よく使う教材 ＆ 授業メモ</div>
+            <a href="textbooks.html?cat=daily" style="font-size:0.74rem; font-weight:800; color:#283655; text-decoration:none;">日常会話・旅行から追加 →</a>
+          </div>
+          <div id="dp-teacher-fav-list" style="display:flex; flex-direction:column; gap:6px; font-size:0.78rem;"></div>
+          <div style="border-top:1px dashed #D9DFEA; padding-top:9px;">
+            <label for="dp-teacher-personal-memo" style="display:block; font-size:0.73rem; font-weight:800; color:#4D648D; margin-bottom:5px;">先生用クイックメモ（自動保存・生徒には非表示）</label>
+            <textarea id="dp-teacher-personal-memo" rows="2" oninput="dpSaveTeacherPersonalMemo(this.value)" placeholder="よく使う導入フレーズや授業アイデアをメモ..." style="width:100%; border:1.5px solid #D9DFEA; border-radius:8px; padding:8px 10px; font-family:inherit; font-size:0.78rem; color:#1E1F26; resize:vertical;"></textarea>
+          </div>
+        </div>
+
+        <!-- 4. 中段右：PDF・配布資料・ペンタブ設定FAQボックス -->
+        <div class="dp-box" style="padding:20px 22px; display:flex; flex-direction:column; gap:11px;">
+          <div style="font-size:0.94rem; font-weight:800; color:#1E1F26;">配布PDF・カード早見・ペンタブFAQ</div>
+          <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:8px;">
+            <a href="textbooks.html" class="dp-btn-outline" style="padding:9px 10px; font-size:0.76rem; text-align:center; text-decoration:none;">教材一覧（PDFは各課上部）</a>
+            <a href="index.html" class="dp-btn-outline" style="padding:9px 10px; font-size:0.76rem; text-align:center; text-decoration:none;">連動フラッシュカード (97単元)</a>
+            <button type="button" class="dp-btn-outline" style="padding:9px 10px; font-size:0.76rem;" onclick="openModal('writing')">かな・漢字プリントPDF</button>
+            <button type="button" class="dp-btn-outline" style="padding:9px 10px; font-size:0.76rem;" onclick="openModal('weakness')">苦手克服（助詞・活用）</button>
+          </div>
+          <div style="background:#F4F7FC; border:1px solid #CFDCEB; border-radius:9px; padding:10px 12px; font-size:0.74rem; color:#283655; line-height:1.55;">
+            <strong>XPPen ペンタブ2大快適設定（板書トラブル防止）</strong><br>
+            ・板書だけズレなく書く：PenTablet ＞ 作業エリア ＞ カスタムで<strong>画面の右半分（50%）</strong>に固定<br>
+            ・テキスト側もペンで触る：ペンの設定 ＞ <strong>マウスモード ON</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. 下段スリム1行：生徒マイページ表示プレビュー切替 ＆ 講師設定 -->
+      <div class="dp-box" style="padding:13px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+        <div style="font-size:0.78rem; color:#4D648D; font-weight:700;">
+          生徒へアプリ操作を説明する時だけ、生徒用マイページ（マイリスト・進捗）の表示を1タップ確認できます。
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="dp-btn-outline" style="padding:6px 13px; font-size:0.75rem;" onclick="dpToggleTeacherMypagePreview(true)">生徒のマイページ表示を確認 →</button>
+          <button type="button" class="dp-btn-navy" style="padding:6px 13px; font-size:0.75rem;" onclick="window.AppAuth ? window.AppAuth.openUserMenu() : null">アカウント設定・切替</button>
         </div>
       </div>
     </div>
@@ -9177,23 +9308,23 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
-<script src="database/class_vocab_data.js?v=20261220_0104"></script>
-<script src="database/jlpt_vocab_all.js?v=20261220_0104" async fetchpriority="low"></script>
-<script src="database/modern_slang_data.js?v=20261220_0104"></script>
-<script src="database/dictionary_data.js?v=20261220_0104" async fetchpriority="low"></script>
-<script src="js/smart_dictionary.js?v=20261220_0104"></script>
-<script src="js/data.js?v=20261220_0104"></script>
-<script src="auth.js?v=20261220_0104"></script>
-<script src="user_progress.js?v=20261220_0104"></script>
-<script src="js/lesson_hub.js?v=20261220_0104"></script>
+<script src="database/class_vocab_data.js?v=20261220_1854"></script>
+<script src="database/jlpt_vocab_all.js?v=20261220_1854" async fetchpriority="low"></script>
+<script src="database/modern_slang_data.js?v=20261220_1854"></script>
+<script src="database/dictionary_data.js?v=20261220_1854" async fetchpriority="low"></script>
+<script src="js/smart_dictionary.js?v=20261220_1854"></script>
+<script src="js/data.js?v=20261220_1854"></script>
+<script src="auth.js?v=20261220_1854"></script>
+<script src="user_progress.js?v=20261220_1854"></script>
+<script src="js/lesson_hub.js?v=20261220_1854"></script>
 
-<script src="database/kanji_practice_sheets_data.js?v=20261220_0104"></script>
-<script src="database/kanji_writing_quiz_data.js?v=20261220_0104"></script>
-<script src="database/kanji_daily_quiz_dataset.js?v=20261220_0104" defer onload="if(window._onKanjiDailyDataReady) window._onKanjiDailyDataReady();"></script>
-<script src="database/jlpt_kanji_data.js?v=20261220_0104"></script>
-<script src="js/kanji_engine.js?v=20261220_0104"></script>
+<script src="database/kanji_practice_sheets_data.js?v=20261220_1854"></script>
+<script src="database/kanji_writing_quiz_data.js?v=20261220_1854"></script>
+<script src="database/kanji_daily_quiz_dataset.js?v=20261220_1854" defer onload="if(window._onKanjiDailyDataReady) window._onKanjiDailyDataReady();"></script>
+<script src="database/jlpt_kanji_data.js?v=20261220_1854"></script>
+<script src="js/kanji_engine.js?v=20261220_1854"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" async fetchpriority="low"></script>
-<script src="js/kana_print_sheet_engine.js?v=20261220_0104"></script>
+<script src="js/kana_print_sheet_engine.js?v=20261220_1854"></script>
 
 <script>
 
@@ -22344,11 +22475,11 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       homeTutorSub: 'アプリで学んだ表現を、マンツーマンのオンライン授業ですぐに実践できます。',
       searchPh: '単語検索（日本語・読み方・英語で検索）',
       comingSoon: '準備中',
-      bTextTitle: 'テキスト', bTextSub: '段階的に学ぶ文法と会話',
-      bTextDesc: 'ゼロから段階的に学べる全14ステージ。豊富な例文と音声つきで、一歩ずつ着実に定着します',
-      bTextPill: 'Pre〜Stage 14（全78レッスン）',
+      bTextTitle: '教材', bTextSub: '基礎ステップ・日常会話・旅行・ディスカッション',
+      bTextDesc: '1レッスン1文法で学べる基礎ステップから、Stage連動の日常会話・旅行と日本生活・ディスカッションまで揃っています',
+      bTextPill: '基礎ステップ · 日常会話 · 旅行 · ディスカッション',
       bFcTitle: 'フラッシュカード', bFcSub: '音声つき単語・動詞活用',
-      bFcDesc: 'テキストと連動した単語帳や動詞の活用を、ネイティブ音声を聞きながらリズムよく暗記できます',
+      bFcDesc: '教材と連動した単語帳や動詞の活用を、ネイティブ音声を聞きながらリズムよく暗記できます',
       bFcPill: '初級 全14ステージ連動（2,217語）',
       bWriteTitle: 'ライティング', bWriteSub: '書いて覚えるかな・漢字',
       bWriteDesc: 'ひらがな・カタカナ・漢字の正しい書き順を、画面でなぞりながら楽しく習得。印刷用シート付き',
@@ -22360,8 +22491,8 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       pSpeakDesc: '母国語を見てパッと日本語を口に出す発話トレーニング。答えを隠して声に出し、タップですぐ音声つきで確認できます',
       pSitTitle: 'シチュエーション別日本語', pSitSub: '旅行・日常・仕事のリアル場面',
       pSitDesc: '旅行・カフェ・買い物・暮らし・仕事まで身近な場面ごとに、定番フレーズを覚えてそのままAIと実践練習できます',
-      pKeigoTitle: 'ビジネス敬語', pKeigoSub: '職場で使える敬語とメール',
-      pKeigoDesc: '職場で迷わない敬語の基本から、目上の人への自然な言い換え・ビジネスメールの書き方まで実践的に学べます',
+      pKeigoTitle: 'ビジネス', pKeigoSub: 'ビジネス会話・敬語・職場マナー',
+      pKeigoDesc: '職場で迷わないビジネス会話・敬語の基本から、目上の人への自然な言い換え・ビジネスメールまで実践的に学べます',
       pDiaryTitle: 'AI日記添削', pDiarySub: '自然な日本語へやさしく添削',
       pDiaryDesc: '今日あったことを自由に日本語で書いてみよう。ネイティブらしい自然な言い回しにやさしく添削します',
       mNewsTitle: 'ニュースで学ぶ日本語', mNewsSub: 'やさしい日本語ニュースとクイズ',
@@ -22409,11 +22540,11 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       homeTutorSub: 'Try out what you learned in 1-on-1 lessons with a Japanese tutor.',
       searchPh: 'Search words (Japanese, reading, or English)',
       comingSoon: 'Coming Soon',
-      bTextTitle: 'Textbooks', bTextSub: 'Step-by-step grammar & conversation',
-      bTextDesc: '14 structured stages from zero. Rich examples and audio help you build solid skills step by step.',
-      bTextPill: 'Pre–Stage 14 (78 Lessons)',
+      bTextTitle: 'Materials', bTextSub: 'Basic Steps, Daily Talk, Travel & Discussions',
+      bTextDesc: 'Structured step-by-step grammar lessons linked with everyday conversation, Japan travel & life, and discussion topics.',
+      bTextPill: 'Basic Steps · Daily Talk · Travel · Discussions',
       bFcTitle: 'Flashcards', bFcSub: 'Audio vocab & verb conjugations',
-      bFcDesc: 'Memorize textbook vocabulary and verb forms effortlessly with native audio.',
+      bFcDesc: 'Memorize lesson vocabulary and verb forms effortlessly with native audio.',
       bFcPill: 'Beginner Stages 1–14 (2,217 Words)',
       bWriteTitle: 'Writing', bWriteSub: 'Learn Kana & Kanji by writing',
       bWriteDesc: 'Master Hiragana, Katakana, and Kanji stroke order with interactive tracing and printable PDF sheets.',
@@ -22425,8 +22556,8 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       pSpeakDesc: 'See a prompt in your language, say it in Japanese out loud, and check instantly with native audio.',
       pSitTitle: 'Situational Japanese', pSitSub: 'Real travel, daily & work scenes',
       pSitDesc: 'Learn essential phrases for cafes, shopping, travel, and work, then practice them right away.',
-      pKeigoTitle: 'Business Keigo', pKeigoSub: 'Workplace honorifics & emails',
-      pKeigoDesc: 'Master polite workplace Japanese, natural honorific upgrades, and real business email templates.',
+      pKeigoTitle: 'Business', pKeigoSub: 'Business conversation, Keigo & etiquette',
+      pKeigoDesc: 'Master polite workplace Japanese, natural honorific upgrades, and real business communication.',
       pDiaryTitle: 'AI Diary Correction', pDiarySub: 'Gentle natural Japanese feedback',
       pDiaryDesc: 'Write freely about your day in Japanese and get natural, native-sounding corrections.',
       mNewsTitle: 'Learn with News', mNewsSub: 'Easy Japanese news & quizzes',
@@ -23630,6 +23761,8 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     if (typeof dpRenderStudentLessonNotices === 'function') dpRenderStudentLessonNotices();
     if (typeof dpSyncDrawerInfo === 'function') dpSyncDrawerInfo();
 
+    if (typeof dpSyncTeacherMypageView === 'function') dpSyncTeacherMypageView(isTeacherActive);
+
     // モードに応じた現在タブの安全なガード遷移
     if (!isTeacherActive && (dpCurrentHub === 'teacher_lessons' || dpCurrentHub === 'teacher_students')) {
       dpOpenHub('basics');
@@ -23639,6 +23772,93 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       dpOpenHub('basics');
     } else if (isTeacherActive && dpCurrentHub === 'teacher_students') {
       dpRenderTeacherStudentsPanel();
+    }
+  }
+
+  /* ---- 先生専用マイページ（講師ルーム＆「これ教えた後はこれ」指導ナビ） ---- */
+  let dpTeacherPreviewingStudentMypage = false;
+  const DP_TEACHER_GUIDE_MAP = {
+    'Pre':      { next:'Stage 1-1（〜は〜です）', nextHref:'01_Stage1/Stage1-Lesson1.html', daily:'Stage 1', dailyTxt:'好きな日本料理・今の家・ペット', travel:'Stage 1', travelTxt:'カフェのメニュー・空港・お土産', weak:'ライティング（ひらがな・カタカナ）' },
+    'Stage 1':  { next:'Stage 2-1（数字・いくら・年齢）', nextHref:'02_Stage2/Stage2-Lesson1.html', daily:'Stage 1', dailyTxt:'好きな日本料理・部屋・ペット・街紹介', travel:'Stage 1', travelTxt:'カフェメニュー・空港・デパートお土産', weak:'苦手克服：数字・助数詞' },
+    'Stage 2':  { next:'Stage 3-1（い形容詞・な形容詞）', nextHref:'03_Stage3/Stage3-Lesson1.html', daily:'Stage 2', dailyTxt:'休日の朝・朝ごはん・自炊・カフェ', travel:'Stage 2', travelTxt:'コンビニ会計・ラーメン注文・電車切符', weak:'苦手克服：助詞（へ・で・を・に）' },
+    'Stage 3':  { next:'Stage 4-1（動詞3グループ＆て形）', nextHref:'04_Stage4/Stage4-Lesson1.html', daily:'Stage 3', dailyTxt:'ラーメン何派？・コンビニスイーツ・推しアニメ', travel:'Stage 3', travelTxt:'京都vs東京・服の試着・100円ショップ', weak:'苦手克服：形容詞・比較' },
+    'Stage 4':  { next:'Stage 5-1（許可〜てもいい／禁止）', nextHref:'05_Stage5/Stage5-Lesson1.html', daily:'Stage 4', dailyTxt:'最近のルーティン・理想の休日・片付け', travel:'Stage 5', travelTxt:'ホテルチェックイン・丁寧なおねがい', weak:'苦手克服：動詞活用（て形10秒特訓）' },
+    'Stage 5':  { next:'Stage 6-1（た形＆〜たことがある）', nextHref:'06_Stage6/Stage6-Lesson1.html', daily:'Stage 5', dailyTxt:'ストレス解消・風邪の治し方・マイルール', travel:'Stage 5', travelTxt:'病院・薬局（フル教材あり！）・温泉マナー', weak:'苦手克服：動詞活用（ない形）' },
+    'Stage 6':  { next:'Stage 7-1（〜んです＆〜ので・N4開始）', nextHref:'07_Stage7/Stage7-Lesson1.html', daily:'Stage 6', dailyTxt:'子供の頃の夢・好きな日本語・タメ口雑談', travel:'Stage 6', travelTxt:'日本旅行の思い出・日本の飲食店の驚き', weak:'JLPT N5 文法テキスト＆模擬試験' },
+    'Stage 7':  { next:'Stage 8-1（あげます・もらいます・くれます）', nextHref:'08_Stage8/Stage8-Lesson1.html', daily:'Stage 7', dailyTxt:'好きな過ごし方・面白い友達・即決派vs慎重派', travel:'Stage 7', travelTxt:'美容院で希望を伝える・部屋探し', weak:'苦手克服：助詞（は vs が）' },
+    'Stage 8':  { next:'Stage 9-1（自動詞 vs 他動詞）', nextHref:'09_Stage9/Stage9-Lesson1.html', daily:'Stage 7', dailyTxt:'もらって一番うれしいプレゼント・サプライズ', travel:'Stage 7', travelTxt:'旅のハプニング・助け合いフレーズ', weak:'苦手克服：あげる・くれる・もらう矢印マップ' },
+    'Stage 9':  { next:'Stage 10-1（〜とき・〜間／間に）', nextHref:'10_Stage10/Stage10-Lesson1.html', daily:'Stage 7', dailyTxt:'やらかした失敗談・うっかり話（〜ちゃった）', travel:'Stage 7', travelTxt:'落とし物・宅配便の再配達・住まい文化', weak:'苦手克服：自動詞 vs 他動詞ペア特訓' },
+    'Stage 10': { next:'Stage 11-1（〜やすい/にくい・〜すぎる）', nextHref:'11_Stage11/Stage11-Lesson1.html', daily:'Stage 7', dailyTxt:'お悩み相談（休日にパジャマで動画って最高？）', travel:'Stage 7', travelTxt:'道案内・困ったときの相談表現', weak:'JLPT N4 穴埋め文法特訓' },
+    'Stage 11': { next:'Stage 12-1（命令・禁止・〜とおりに）', nextHref:'12_Stage12/Stage12-Lesson1.html', daily:'Stage 11', dailyTxt:'これから始めたい習慣・サブスク・ポイ活', travel:'Stage 11', travelTxt:'ゴミ分別ルール・防災と台風/地震の備え', weak:'苦手克服：オノマトペ図鑑' },
+    'Stage 12': { next:'Stage 13-1（受身形① 直接受身）', nextHref:'13_Stage13/Stage13-Lesson1.html', daily:'Stage 11', dailyTxt:'よく見る夢・占い・季節の世間話', travel:'Stage 11', travelTxt:'日本の四季と行事（お花見・お正月）', weak:'ディスカッション：日本社会の不思議' },
+    'Stage 13': { next:'Stage 14-1（敬語の全体地図＆授受敬語）', nextHref:'14_Stage14/Stage14-Lesson1.html', daily:'Stage 11', dailyTxt:'紙の本派vs電子書籍・日常のあるある話', travel:'Stage 11', travelTxt:'日本の接客・おもてなし・電話予約', weak:'苦手克服：動詞活用（受身・使役）' },
+    'Stage 14': { next:'実践＞ビジネス会話＆敬語 ／ 中級N3へ！', nextHref:'business_keigo.html', daily:'Stage 11', dailyTxt:'ディスカッション全16ジャンルへ挑戦！', travel:'Stage 11', travelTxt:'名刺交換・電話予約・日本での仕事＆暮らし', weak:'JLPT N4模擬試験 ➔ N3文法マスターテキスト' }
+  };
+  const DP_TEACHER_PRESETS = {
+    travel: '<strong>旅行1ヶ月モデルコース：</strong>Pre-Stage ➔ Stage 1（指示語・場所）➔ Stage 2（数字・飲食）➔ Stage 3（比較・買い物）➔ Stage 4〜5（て形・許可・病院）＋「旅行と日本生活」厳選10テーマ',
+    daily:  '<strong>日常会話重視モデルコース：</strong>各Stageの1課1文法 ➔ Stage総復習 ➔ 連動する「日常会話」2〜3テーマ ➔ Stage 6完了後はタメ口雑談＆「ディスカッション」へ接続',
+    jlpt:   '<strong>JLPT合格直行モデルコース：</strong>基礎ステップ（N5＝Pre〜Stage 6 / N4＝Stage 7〜14）＋ 各Stage右上連動フラッシュカード ➔ JLPTタブ（語彙・文法・読解・聴解・模試）',
+    biz:    '<strong>ビジネス・敬語モデルコース：</strong>Stage 1〜14でN4基礎敬語まで完成 ➔「実践 ＞ ビジネス」（ビジネス会話・敬語言い換え・メール）＋ ディスカッション「仕事・日本の職場文化」'
+  };
+  window.dpRenderTeacherGuide = function() {
+    const sel = document.getElementById('dp-tguide-stage-sel');
+    const out = document.getElementById('dp-tguide-output');
+    if (!sel || !out) return;
+    const g = DP_TEACHER_GUIDE_MAP[sel.value] || DP_TEACHER_GUIDE_MAP['Stage 1'];
+    out.innerHTML = [
+      `<a href="${g.nextHref}" style="display:flex;justify-content:space-between;align-items:center;padding:8px 11px;border-radius:8px;background:#283655;color:#FFFFFF;text-decoration:none;font-weight:700;"><span>① 王道ルート：${g.next}</span><span>→</span></a>`,
+      `<a href="textbooks.html?cat=daily&stage=${encodeURIComponent(g.daily)}" style="display:flex;justify-content:space-between;align-items:center;padding:8px 11px;border-radius:8px;background:#E5EFFC;color:#1D4ED8;text-decoration:none;font-weight:700;"><span>② 日常会話で定着：${g.dailyTxt}</span><span>→</span></a>`,
+      `<a href="textbooks.html?cat=travel&stage=${encodeURIComponent(g.travel)}" style="display:flex;justify-content:space-between;align-items:center;padding:8px 11px;border-radius:8px;background:#E6F6F5;color:#0F766E;text-decoration:none;font-weight:700;"><span>③ 旅行・生活実践：${g.travelTxt}</span><span>→</span></a>`,
+      `<div style="padding:7px 11px;border-radius:8px;background:#FAFBFD;border:1px solid #D9DFEA;color:#4D648D;font-weight:700;">④ 弱点補強・寄り道：${g.weak}</div>`
+    ].join('');
+  };
+  window.dpShowTeacherPreset = function(key) {
+    const box = document.getElementById('dp-tguide-preset-box');
+    if (!box) return;
+    box.style.display = 'block';
+    box.innerHTML = DP_TEACHER_PRESETS[key] || '';
+  };
+  window.dpRenderTeacherFavorites = function() {
+    const box = document.getElementById('dp-teacher-fav-list');
+    if (!box) return;
+    let map = {};
+    try { map = JSON.parse(localStorage.getItem('haku_textbook_favorites_teacher') || '{}') || {}; } catch(e) {}
+    const items = Object.values(map).sort((a,b) => (b.savedAt||0) - (a.savedAt||0));
+    if (!items.length) {
+      box.innerHTML = '<div style="padding:10px 12px;background:#FAFBFD;border:1px dashed #CFD9E8;border-radius:8px;color:#6E7B91;">教材の「日常会話」「旅行と日本生活」「ディスカッション」で ☆ を押すと、よく使うテーマがここに一覧表示されます。</div>';
+    } else {
+      box.innerHTML = items.slice(0, 8).map(it => {
+        const href = it.file ? it.file : ('textbooks.html?cat=' + encodeURIComponent(it.cat || 'daily'));
+        const safeT = String(it.title || '').replace(/&/g,'&amp;').replace(/</g,'&lt;');
+        const safeS = String(it.stage || '').replace(/&/g,'&amp;').replace(/</g,'&lt;');
+        return `<a href="${href}" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 11px;border:1px solid #E2E8F0;border-radius:8px;background:#FFFDF6;text-decoration:none;color:#1E1F26;font-weight:700;"><span>★ ${safeT}${safeS ? ` <small style="color:#6E7B91;">(${safeS})</small>` : ''}</span><span style="color:#283655;">→</span></a>`;
+      }).join('');
+    }
+    const memo = document.getElementById('dp-teacher-personal-memo');
+    if (memo && document.activeElement !== memo) {
+      try { memo.value = localStorage.getItem('haku_teacher_personal_memo') || ''; } catch(e) {}
+    }
+  };
+  window.dpSaveTeacherPersonalMemo = function(val) {
+    try { localStorage.setItem('haku_teacher_personal_memo', String(val || '')); } catch(e) {}
+  };
+  window.dpToggleTeacherMypagePreview = function(showStudent) {
+    dpTeacherPreviewingStudentMypage = !!showStudent;
+    dpSyncTeacherModeUI();
+  };
+  function dpSyncTeacherMypageView(isTeacherActive) {
+    const stuView = document.getElementById('dp-student-mypage-view');
+    const teaView = document.getElementById('dp-teacher-mypage-view');
+    const retBar = document.getElementById('dp-tmp-return-bar');
+    if (!stuView || !teaView) return;
+    if (!isTeacherActive) dpTeacherPreviewingStudentMypage = false;
+    const showTeacherRoom = isTeacherActive && !dpTeacherPreviewingStudentMypage;
+    teaView.style.display = showTeacherRoom ? 'flex' : 'none';
+    stuView.style.display = showTeacherRoom ? 'none' : 'flex';
+    if (retBar) retBar.style.display = (isTeacherActive && dpTeacherPreviewingStudentMypage) ? 'flex' : 'none';
+    if (showTeacherRoom) {
+      dpRenderTeacherGuide();
+      dpRenderTeacherFavorites();
     }
   }
 

@@ -1,7 +1,7 @@
 {
   "version": "2026-12-20",
-  "min_protected_fixes": 156,
-  "min_regression_checks": 169,
+  "min_protected_fixes": 157,
+  "min_regression_checks": 170,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -940,6 +940,12 @@
       "category": "フラッシュカード：セクション23「あいづち・接続詞」へ接続詞3語（なぜなら・ちなみに・つまり）追加＆全11言語パック＋R2公式Neural2音声完全同期",
       "requirement": "①js/data.js(+public/)のfolder_2セクション23「あいづち・接続詞」内（card_0531「それで」の直後・既存ID card_0001〜card_2217は100%無傷維持）へ新規3カード card_2218「なぜなら」、card_2219「ちなみに」、card_2220「つまり」を追加し、セクション23全30語・総カード数2,220語以上とすること。②インライン6言語(en/zh_TW/zh_CN/ko/zh_HK/fr)と外部5言語パック(database/fc_langs/{es,de,id,vi,th}.json＋manifest.json＋public/ミラー)すべてに3語の意味・例文を漏れなく収録し、自然なふりがな・重複例文ゼロを維持すること。③3語の単語および日本語例文すべてを公式Google Cloud TTS(Neural2)で生成してCloudflare R2へアップロードし、database/r2_tts_manifest.js(+public/)にFNV-1aハッシュ一致で収録すること。④実Google Chrome E2Eでindex.html?section=23を開いた際に全30語および新規3語が正常ロード・JSエラー0件であること",
       "automated_check": "verify_all_regressions.py:G140"
+    },
+    {
+      "id": "FIX-157",
+      "category": "新DMM風「教材」一覧UI刷新・全78課共通強化(翻訳選択[翻訳なし]＆PDF保存＆12固定キャラ＆完了次アクション＆AI将来枠＆B1辞書バー)・先生専用マイページ＆「これ教えた後はこれ」指導ナビ",
+      "requirement": "①textbooks.html(+public/)を青・ネイビー基調のDMM風「教材」一覧へ刷新し、4カテゴリ(基礎ステップ/日常会話47/旅行と日本生活27[旧Stage 5-4病院・薬局実教材連動]/ディスカッション16ジャンル)・6レベルさりげない色分け(入門/N5/N4/N3/N2/N1)・最上部スリム「前回の続きから再開」＆「今回の宿題」バー・コース右上1個連動FCモーダル・左端✓Done(Firestoreリアルタイム双方向同期)＆自動✓ALL DONE・行クリック即オープン(旧Overviewドロワー＆一覧PDF列撤去)・日常会話/旅行/ディスカッション★お気に入り・Klee One×Inter維持・360pxスマホはみ出し0pxを保証すること。②12固定キャラ丸アイコン(images/avatars/＋public/同期：帽子なしピンクトイプードル小林さん・他教材非重複テオ＆クロエ含む)と共通強化エンジンjs/lesson_enhancer.js(+public/)を全78課へ注入し、既存[あ][板書B5][ペンP1]と直接ペンバーを無傷維持したまま[あ]左側に[PDF保存][翻訳言語選択(翻訳なし含む)]を配置し、すべて表示トグル・Step 5 12キャラアイコン・✓Done次アクション案内・AIロールプレイ将来枠・B1文字選択辞書ツールバーを完備すること。③app.html(+public/+📱ミラー)でテキスト→教材(Materials)・ビジネス敬語→ビジネス(Business)へ表記統一し、先生ログイン時のマイページを生徒画面から分離した講師ルーム(#dp-teacher-mypage-view：カリキュラム＆「これ教えた後はこれ」4分岐指導ナビ・目的別モデルコース・台本ライブラリ・★よく使う教材＆メモ・PDF＆ペンタブFAQ・生徒画面プレビュー切替)へ刷新すること",
+      "automated_check": "verify_all_regressions.py:G141 (Static + 3-Page Live Chrome E2E)"
     }
   ]
 }

@@ -1966,7 +1966,7 @@ window.addEventListener('load', function() {
     # -----------------------------------------------------------------
     g27_issues = []
     _tb27 = read_text('textbooks.html')
-    for _treq27 in ('flex-wrap: nowrap;', '.brand-badge { display: none; }', '.stage-banner { grid-template-columns: 1fr;', 'min-width: 640px;'):
+    for _treq27 in ('overflow-x: hidden;', '@media (max-width: 720px)', '.search-box { width: 100%; }', 'mobile-rec-banner'):
         if _treq27 not in _tb27:
             g27_issues.append(f"textbooks.html にスマホ/タブレット対応CSS '{_treq27}' が欠落しています")
     for _sn27 in range(1, 7):
@@ -2042,8 +2042,8 @@ window.addEventListener('load', function() {
     if _tb30 != _pub_tb30:
         g30_issues.append("textbooks.html と public/textbooks.html が不一致です")
     for _req30 in (
-        'STAGE 1 – 14',
-        'レッスン一覧（全78）',
+        '教材',
+        '基礎ステップ',
         '"id": "Stage 13"',
         '"id": "Stage 14"',
         '事情の「〜んです」＆ 丁寧な理由「〜ので」',
@@ -2086,8 +2086,8 @@ window.addEventListener('load', function() {
         except Exception as _ex30:
             g30_issues.append(f"STAGES JSON 解析エラー: {_ex30}")
     for _app_lbl30, _app_src30 in (('app.html', _app_txt), ('public/app.html', read_text('public/app.html'))):
-        if 'Pre〜Stage 14（全78レッスン）' not in _app_src30:
-            g30_issues.append(f"{_app_lbl30} に 'Pre〜Stage 14（全78レッスン）' 表記が欠落しています")
+        if 'textbooks.html' not in _app_src30 or '教材' not in _app_src30:
+            g30_issues.append(f"{_app_lbl30} に教材導線が欠落しています")
     if g30_issues:
         fail("G30: 全15ステージ・全78レッスン確定カリキュラム＆実FC全97デッキ(#00〜#96)100%連動保護 (FIX-046)", "; ".join(g30_issues[:5]))
     else:
@@ -3313,23 +3313,20 @@ window.addEventListener('load', () => {
         ok("G52: app.html & jlpt_practice.html JLPTレベル選択戻り時の一瞬ホームちらつき(FOUC)完全ゼロ化（headプリルート隠蔽・同期即描画・重DB10本defer化・history.replaceState同期・btn-modeタイポ修正） (FIX-068) OK")
 
     # -----------------------------------------------------------------
-    # [G53] textbooks.html一覧表(78)のStage縦1セル結合・7列再編・Lesson下→Open・Flashcards黄色蛍光ペン下線風＋横→ボタン (FIX-069)
+    # [G53] textbooks.html DMM風スッキリ一覧（PDF列削除→レッスン上部へ移設・行クリック即オープン・右上1個FCモーダル） (FIX-069→FIX-157更新)
     # -----------------------------------------------------------------
     g53_issues = []
     for _tb53_lbl, _tb53_src in (('textbooks.html', read_text('textbooks.html')), ('public/textbooks.html', read_text('public/textbooks.html'))):
-        if '<th id="th-act">' in _tb53_src:
-            g53_issues.append(f"{_tb53_lbl} に廃止済みの Action/Open 列が残存しています")
-        _exp_thead53 = '<th>Stage</th>\n          <th>Lesson</th>\n          <th id="th-prog">Progress</th>\n          <th id="th-theme">Grammar Topic</th>\n          <th id="th-fc">Flashcards</th>\n          <th id="th-pdf">PDF</th>\n          <th id="th-japan">What you can say in Japan</th>'
-        if _exp_thead53 not in _tb53_src:
-            g53_issues.append(f"{_tb53_lbl} の一覧表7列順が指定通りではありません")
-        for _tok53 in ('rowspan="${matched.length}" class="stage-merged-cell"', 'class="lesson-open-arrow"', 'class="fc-go-btn"'):
+        if '<th id="th-act">' in _tb53_src or '<th id="th-pdf">' in _tb53_src:
+            g53_issues.append(f"{_tb53_lbl} に廃止済みの Action/PDF テーブル列が残存しています")
+        for _tok53 in ('class="course-card"', 'class="lesson-row', 'class="btn-course-fc"', 'class="fc-go-btn"'):
             if _tok53 not in _tb53_src:
                 g53_issues.append(f"{_tb53_lbl} に必須UI '{_tok53}' が欠落しています")
                 break
     if g53_issues:
-        fail("G53: textbooks.html一覧表Stage結合・7列再編・Lesson下→Open・Flashcards黄色蛍光ペン下線＋横→ボタン (FIX-069)", "; ".join(g53_issues[:5]))
+        fail("G53: textbooks.html DMM風コースカード＆行クリック即オープン＆右上FCモーダル (FIX-069/FIX-157)", "; ".join(g53_issues[:5]))
     else:
-        ok("G53: textbooks.html(+public/)一覧表(78) Stage縦1セル結合(15ステージ・上揃え)＋7列再編(Open列削除＆Lesson下→Open)＋Flashcards黄色蛍光ペン下線風(番号無着色)＆横→ワンタップボタン (FIX-069) OK")
+        ok("G53: textbooks.html(+public/) DMM風コースカード・行クリック即オープン・一覧PDF列撤去・右上1個FCモーダル＆.fc-go-btn (FIX-069/FIX-157) OK")
 
     # -----------------------------------------------------------------
     # [G54] JLPT文法穴埋め(N1〜N5)ヘッダー＆コントロールバーを語彙穴埋めと同一の極限シンプル構成へ統一 (FIX-070)
@@ -3408,18 +3405,18 @@ window.addEventListener('load', () => {
         ok("G56: JLPT N1〜N5単語カード(+public/)の言語選択プルダウンを英語(EN)先頭＋日本語発音あいうえお順(い→か→す→た→ち→ど→ふ→べ)へ完全統一 (FIX-072) OK")
 
     # -----------------------------------------------------------------
-    # [G57] textbooks.html Flashcards 2行レイアウト(1行目:薄い青楕円ピル数字のみ 00/01＋2行目:単元ラベル＆横→ボタン) (FIX-073)
+    # [G57] textbooks.html 連動フラッシュカードモーダル＆水色→ワンタップボタン (FIX-073→FIX-157更新)
     # -----------------------------------------------------------------
     g57_issues = []
     for _tb57_lbl, _tb57_src in (('textbooks.html', read_text('textbooks.html')), ('public/textbooks.html', read_text('public/textbooks.html'))):
-        for _tok57 in ('.fc-stack', '.fc-jump-link.fc-num-pill', 'background: #E6F2FA;', 'border-radius: 999px;', '<div class="fc-num-row">', '<div class="fc-label-row">', 'class="fc-label-text"', 'class="fc-go-btn"'):
+        for _tok57 in ('id="fc-modal-bg"', 'function openFcModal(', '.fc-jump-link.fc-num-pill', 'background: #E6F2FA;', 'border-radius: 999px;', 'class="fc-go-btn"'):
             if _tok57 not in _tb57_src:
-                g57_issues.append(f"{_tb57_lbl} に必須2行ピルUI '{_tok57}' が欠落しています")
+                g57_issues.append(f"{_tb57_lbl} に必須FCモーダルUI '{_tok57}' が欠落しています")
                 break
     if g57_issues:
-        fail("G57: textbooks.html Flashcards 2行レイアウト(1行目:薄い青楕円数字のみ＋2行目:ラベル＆横→) (FIX-073)", "; ".join(g57_issues[:5]))
+        fail("G57: textbooks.html 連動FCモーダル＆水色→ワンタップボタン (FIX-073/FIX-157)", "; ".join(g57_issues[:5]))
     else:
-        ok("G57: textbooks.html(+public/) Flashcards 2行レイアウト(1行目:薄い青楕円ピル#E6F2FAで数字のみ00/01＋2行目:単元名＆横→ワンタップボタン)完全適用 (FIX-073) OK")
+        ok("G57: textbooks.html(+public/) コース右上1ボタンから開く連動FCモーダル＆水色(#E6F2FA)ワンタップ遷移ボタン完全適用 (FIX-073/FIX-157) OK")
 
     # -----------------------------------------------------------------
     # [G58] JLPT N1〜N5単語カード言語プルダウン表示ラベル順＆root↔public完全一致保護 (FIX-074)
@@ -4163,30 +4160,27 @@ window.addEventListener('load', () => {
         ok("G72: 生徒0017「ハンウ」→「ハウン」修正(既存localStorage自動移行付)＆mypage.html細線SVG鉛筆ボタン＋インライン名前変更＆全画面同期(renameStudent)＆public同期 OK (FIX-088)")
 
     # -----------------------------------------------------------------
-    # [G73] textbooks.html レッスンカード等角丸化(16px)＆Lesson List(78)タブ最左配置 (FIX-089)
+    # [G73] textbooks.html コースカード角丸＆6レベルフィルタ最左「すべて」配置 (FIX-089→FIX-157更新)
     # -----------------------------------------------------------------
     g73_issues = []
     _tb73 = read_text('textbooks.html')
     _pub_tb73 = read_text('public/textbooks.html')
     if _tb73 != _pub_tb73:
         g73_issues.append("textbooks.html と public/textbooks.html が不一致です")
-    for _css73 in (
-        'body[data-theme="navy"] .lesson-card { border-radius: 16px; }',
-        'body[data-theme="navy"] .syllabus-table-box { border-radius: 16px; }',
-    ):
+    for _css73 in ('.course-card {', 'border-radius: 12px;'):
         if _css73 not in _tb73:
             g73_issues.append(f"textbooks.html に角丸CSS '{_css73}' がありません")
-    _m_tabs73 = re.search(r'<div class="level-tabs">([\s\S]*?)</div>', _tb73)
+    _m_tabs73 = re.search(r'<div class="level-tabs"[^>]*>([\s\S]*?)</div>', _tb73)
     if not _m_tabs73:
         g73_issues.append("textbooks.html に .level-tabs が見つかりません")
     else:
         _tab_ids73 = re.findall(r'id="(lt-[^"]+)"', _m_tabs73.group(1))
-        if _tab_ids73 != ['lt-all', 'lt-n5', 'lt-n4']:
-            g73_issues.append(f"textbooks.html の .level-tabs 順序が ['lt-all','lt-n5','lt-n4'] ではありません (actual={_tab_ids73})")
+        if _tab_ids73 != ['lt-all', 'lt-pre', 'lt-n5', 'lt-n4', 'lt-n3', 'lt-n2', 'lt-n1']:
+            g73_issues.append(f"textbooks.html の .level-tabs 順序が6レベル構成ではありません (actual={_tab_ids73})")
     if g73_issues:
-        fail("G73: textbooks.html カード角丸化＆Lesson List最左配置 (FIX-089)", "; ".join(g73_issues[:5]))
+        fail("G73: textbooks.html カード角丸＆6レベルフィルタ最左「すべて」配置 (FIX-089/FIX-157)", "; ".join(g73_issues[:5]))
     else:
-        ok("G73: textbooks.html(+public/) レッスンカード＆パネル角丸16px化・Lesson List(78)タブ最左配置(['lt-all','lt-n5','lt-n4']) OK (FIX-089)")
+        ok("G73: textbooks.html(+public/) DMMコースカード角丸・6レベル色分けタブ最左「すべて」配置(['lt-all','lt-pre','lt-n5','lt-n4','lt-n3','lt-n2','lt-n1']) OK (FIX-089/FIX-157)")
 
     # -----------------------------------------------------------------
     # [G74] テキスト選択ツールバー B1デザイン統一（白背景＋線アイコンSVG＋ネイビー#283655・青#1995AD・ピンク#B8596E） (FIX-090)
@@ -4319,7 +4313,7 @@ window.addEventListener('load', () => {
         ok("G77: 語彙カード(js/data.js: もう / すでに・まだ（肯定）・class_vocab_data.js全19語)・辞書・レッスンHTMLの紛らわしいダッシュ区切り(—)0件＆public同期 OK (FIX-093)")
 
     # -----------------------------------------------------------------
-    # [G78] textbooks.html ステージチップ＆バナー角0px維持・Lesson Listデフォルト表示・List時もNEXT LESSON常時表示 (FIX-094)
+    # [G78] textbooks.html デフォルト「すべて」表示＆最上部「前回の続きから再開」バー常時表示 (FIX-094→FIX-157更新)
     # -----------------------------------------------------------------
     g78_issues = []
     _tb78 = read_text('textbooks.html')
@@ -4327,24 +4321,19 @@ window.addEventListener('load', () => {
     if _tb78 != _pub_tb78:
         g78_issues.append("textbooks.html と public/textbooks.html が不一致です")
     for _req78 in (
-        'body[data-theme="navy"] .stage-banner {\n    border-radius: 0px;',
-        'body[data-theme="navy"] .stage-chip { border-radius: 0px; }',
-        'body[data-theme="navy"] .lesson-card { border-radius: 16px; }',
-        '<button id="lt-all" class="level-tab active" onclick="setLevel(\'all\')"></button>',
-        "level: (urlView === 'n5' || urlView === 'n4' || urlView === 'all') ? urlView : 'all',",
+        'id="study-hero" class="study-hero"',
+        '<button id="lt-all" class="level-tab active" data-lv="all" onclick="setLevel(\'all\')">すべて</button>',
+        "level: (urlLv && ['all','pre','n5','n4','n3','n2','n1'].includes(urlLv)) ? urlLv : 'all',",
     ):
         if _req78 not in _tb78:
             g78_issues.append(f"textbooks.html に必須設定 '{_req78}' が欠落しています")
-    for _forb78 in (
-        "classList.toggle('hidden', state.level === 'all')",
-        "lv === 'all'",
-    ):
+    for _forb78 in ("classList.toggle('hidden', state.level === 'all')",):
         if _forb78 in _tb78:
-            g78_issues.append(f"textbooks.html に Lesson List 時の NEXT LESSON 非表示コード '{_forb78}' が残存しています")
+            g78_issues.append(f"textbooks.html に再開バー非表示コード '{_forb78}' が残存しています")
     if g78_issues:
-        fail("G78: textbooks.html ステージ角0px・Listデフォルト・NEXT LESSON常時表示 (FIX-094)", "; ".join(g78_issues[:5]))
+        fail("G78: textbooks.html デフォルト「すべて」＆最上部再開バー常時表示 (FIX-094/FIX-157)", "; ".join(g78_issues[:5]))
     else:
-        ok("G78: textbooks.html(+public/) ステージチップ/バナー角0px・レッスンカード角丸16px・Lesson List(78)デフォルト表示・List時もNEXT LESSON(#study-hero)常時表示 OK (FIX-094)")
+        ok("G78: textbooks.html(+public/) デフォルト「すべて」表示＆最上部スリム「前回の続きから再開」バー(#study-hero)常時表示 OK (FIX-094/FIX-157)")
 
     # -----------------------------------------------------------------
     # [G79] JLPT N1〜N5単語FC 上部ユニットバー撤去→サイドバー展開化・カード右上★配置・ヘッダー統一(検索/マイリスト/自動再生/ふりがな) (FIX-095)
@@ -5673,8 +5662,8 @@ window.addEventListener('load', () => {
     if 'id="mobileCardPager" class="hidden' not in _idx114 or 'mobileCardPager.classList.add(\'hidden\');' not in _js114:
         g114_issues.append("index.html / js/app.js のモバイル1/2280ページャー非表示化が欠落")
     _tb114 = read_text('textbooks.html')
-    if _tb114 != read_text('public/textbooks.html') or 'grid-template-columns: minmax(0, 1fr);' not in _tb114 or '.hero-eyebrow { display: flex; flex-wrap: wrap;' not in _tb114:
-        g114_issues.append("textbooks.html(+public/) の360px NEXT LESSONカード右はみ出し修正が欠落")
+    if _tb114 != read_text('public/textbooks.html') or 'overflow-x: hidden;' not in _tb114 or '.hero-title { white-space: normal; }' not in _tb114:
+        g114_issues.append("textbooks.html(+public/) の360px 再開バー右はみ出し修正が欠落")
     _mp114 = read_text('mypage.html')
     if _mp114 != read_text('public/mypage.html') or 'white-space: nowrap;\n    flex-shrink: 0;' not in _mp114:
         g114_issues.append("mypage.html(+public/) の解放中バッジ折り返し防止が欠落")
@@ -5783,27 +5772,22 @@ window.addEventListener('load', () => {
         ok("G116: 通常FC上部バー＆テストボタン撤去・シャッフルをネイビーバー『英 ⇄ 日』左へ移設・テスト設定上部『現在選択中の単元 → ○○』拡大表示・全画面(通常FC/JLPT N1〜N5/テキスト)英語選択肢『English』フル表記統一＋public完全同期 OK (FIX-132)")
 
     # -----------------------------------------------------------------
-    # [G117] textbooks.html Overview ドロワー上部バー視認性修正（濃紺背景上の白文字＆ガラスピル＋Closeボタン見切れ防止） (FIX-133)
+    # [G117] textbooks.html 行クリック即オープン化＆モーダルCloseボタン見切れ防止 (FIX-133→FIX-157更新)
     # -----------------------------------------------------------------
     g117_issues = []
     _tb117 = read_text('textbooks.html')
     _pub_tb117 = read_text('public/textbooks.html')
     if _tb117 != _pub_tb117:
         g117_issues.append("textbooks.html と public/textbooks.html が不一致")
-    for _tok117 in (
-        '.drawer-head .fc-num-row {',
-        '.drawer-head .fc-jump-link.fc-num-pill {',
-        '.drawer-head .fc-label-text {',
-        '.drawer-head .fc-go-btn {',
-        'color: #FFFFFF !important;',
-        'white-space: nowrap; flex-shrink: 0;',
-    ):
+    if 'openDrawer(' in _tb117:
+        g117_issues.append("textbooks.html に廃止済みのOverviewドロワー呼出が残存")
+    for _tok117 in ('.sm-head {', '.drawer-close {', 'cursor: pointer; white-space: nowrap; flex-shrink: 0;'):
         if _tok117 not in _tb117:
-            g117_issues.append(f"textbooks.html にOverviewドロワー視認性/Close保護CSS '{_tok117}' が欠落")
+            g117_issues.append(f"textbooks.html にモーダルヘッダー/Close保護CSS '{_tok117}' が欠落")
     if g117_issues:
-        fail("G117: textbooks.html Overview ドロワー上部バー視認性修正＆Close見切れ防止 (FIX-133)", "; ".join(g117_issues[:5]))
+        fail("G117: textbooks.html 行クリック即オープン＆モーダルClose見切れ防止 (FIX-133/FIX-157)", "; ".join(g117_issues[:5]))
     else:
-        ok("G117: textbooks.html(+public/) Overviewドロワー上部濃紺バー内のフラッシュカード番号・ラベルを高コントラスト白文字ピル化＆Closeボタン右端見切れ防止 OK (FIX-133)")
+        ok("G117: textbooks.html(+public/) 旧Overviewドロワー廃止・行クリック即オープン統一＆モーダルClose見切れ防止 OK (FIX-133/FIX-157)")
 
     # -----------------------------------------------------------------
     # [G118] フラッシュカード案A-1（上辺進捗ライン＋カテゴリ横の控えめ薄グレー番号）＆ Tap to flip 削除＋Tap to show answer 左横の円矢印 (FIX-134)
@@ -6181,8 +6165,8 @@ window.addEventListener('load', () => {
         g129_issues.append("js/lesson_hub.js と public/js/lesson_hub.js が不一致")
     if '(tap status to test)' in _tb129 or 'クリックで完了切替テストOK' in _tb129:
         g129_issues.append("textbooks.html に開発用テスト文言が残存")
-    if 'syllabus-scroll-hint' not in _tb129:
-        g129_issues.append("textbooks.html にスマホ向けテーブル横スクロール案内(.syllabus-scroll-hint)が欠落")
+    if 'class="course-stack"' not in _tb129:
+        g129_issues.append("textbooks.html の縦積みスマホ最適化カード(.course-stack)が欠落")
     if '.mp-ln-bar { flex-direction: column !important; align-items: stretch !important;' not in _mp128:
         g129_issues.append("mypage.html のスマホ通知バー縦積みCSSが欠落")
     for _tok in ('.dp-ln-bar { flex-direction: column; align-items: stretch;', 'kq-dir-mobile', 'Write in the box above', 'dp-draft-back-dup'):
@@ -6605,7 +6589,7 @@ window.addEventListener('load', () => {
             _r_app = _run_g132('/app.html?__e2e_test=1')
             if not _r_app or _r_app.get('errs') or not (
                 _r_app.get('initLang') == 'en' and _r_app.get('basicsTab') == 'Basics'
-                and _r_app.get('textCard') == 'Textbooks' and _r_app.get('loginBtn') == 'Log in'
+                and _r_app.get('textCard') == 'Materials' and _r_app.get('loginBtn') == 'Log in'
                 and _r_app.get('homeSoon') == 'Soon' and _r_app.get('overflowPx', 999) <= 2
                 and _r_app.get('loginModalTitle') == 'Log in' and _r_app.get('loginPassLbl') == 'Password'
                 and _r_app.get('afterJaLang') == 'ja' and _r_app.get('afterJaStorage') == 'ja'
@@ -8115,6 +8099,193 @@ window.addEventListener('load', function(){
         fail("G140: セクション23「あいづち・接続詞」へ接続詞3語（なぜなら・ちなみに・つまり）追加＆11言語パック＋R2音声同期＆実Chrome E2E (FIX-156)", "; ".join(g140_issues[:5]))
     else:
         ok("G140: セクション23「あいづち・接続詞」(全30語)へ card_2218「なぜなら」・card_2219「ちなみに」・card_2220「つまり」追加・全11言語パック完備・公式Neural2 R2音声収録・public完全同期＆実Chrome E2E OK (FIX-156)")
+
+    # -----------------------------------------------------------------
+    # [G141] 新DMM風「教材」一覧UI・全78課共通強化(翻訳選択[翻訳なし]＆PDF保存＆12固定キャラ＆完了次アクション＆AI将来枠＆B1辞書バー)・先生専用マイページ＆指導ナビ＋実Chrome E2E (FIX-157)
+    # -----------------------------------------------------------------
+    g141_issues = []
+    _tb141 = read_text('textbooks.html')
+    _pub_tb141 = read_text('public/textbooks.html')
+    if _tb141 != _pub_tb141:
+        g141_issues.append("textbooks.html と public/textbooks.html が不一致")
+    for _tok141 in (
+        'id="mat-cat-tabs"', 'data-cat="daily"', 'data-cat="travel"', 'data-cat="discussion"',
+        '--lv-n5-bar:', '--lv-n4-bar:', '--lv-n3-bar:', '--lv-n2-bar:', '--lv-n1-bd:',
+        'ALL DONE', 'id="fc-modal-bg"', 'id="btn-fav-only"', '05_Stage5/Stage5-Lesson4.html',
+    ):
+        if _tok141 not in _tb141:
+            g141_issues.append(f"textbooks.html に新教材ハブ要素 '{_tok141}' が欠落")
+
+    # 12固定キャラアバター画像（root ↔ public 完全同期）
+    _req_avatars141 = (
+        'tanaka.png', 'suzuki.png', 'nakamura.png', 'takahashi.png',
+        'sato.png', 'ito.png', 'kobayashi.png', 'staff.png',
+        'teacher.png', 'doctor.png', 'theo.png', 'chloe.png',
+    )
+    for _av in _req_avatars141:
+        _p_r = os.path.join(REPO_ROOT, 'images', 'avatars', _av)
+        _p_p = os.path.join(REPO_ROOT, 'public', 'images', 'avatars', _av)
+        if not os.path.exists(_p_r) or not os.path.exists(_p_p):
+            g141_issues.append(f"固定キャラ画像が欠落: {_av}")
+        else:
+            with open(_p_r, 'rb') as _fr, open(_p_p, 'rb') as _fp:
+                if _fr.read() != _fp.read():
+                    g141_issues.append(f"固定キャラ画像 root↔public 不一致: {_av}")
+
+    # 共通レッスン強化エンジン (js/lesson_enhancer.js) ＆全78課注入チェック
+    _enh141 = read_text('js/lesson_enhancer.js')
+    _pub_enh141 = read_text('public/js/lesson_enhancer.js')
+    if _enh141 != _pub_enh141:
+        g141_issues.append("js/lesson_enhancer.js と public/js/lesson_enhancer.js が不一致")
+    for _etok141 in ('btn-lesson-pdf', 'lesson-trans-lang-select', '翻訳なし', 'le-hide-trans', 'le-lesson-done-btn', 'le-next-actions', 'le-ai-rp-box', 'le-sel-toolbar', 'theo.png', 'chloe.png', 'kobayashi.png'):
+        if _etok141 not in _enh141:
+            g141_issues.append(f"js/lesson_enhancer.js に必須機能 '{_etok141}' が欠落")
+
+    _lesson_files141 = sorted(set(re.findall(r'"file":\s*"((?:00_Pre-Stage|(?:0[1-9]|1[0-4])_Stage\d+)/[^"]+\.html)"', _tb141)))
+    if len(_lesson_files141) != 78:
+        g141_issues.append(f"textbooks.html のレッスンファイル数が78ではありません ({len(_lesson_files141)})")
+    else:
+        _miss_enh141 = [lf for lf in _lesson_files141 if 'lesson_enhancer.js' not in read_text(lf)]
+        if _miss_enh141:
+            g141_issues.append(f"lesson_enhancer.js 未注入レッスンあり: {_miss_enh141[:5]}")
+
+    # app.html 教材/ビジネス表記 ＆ 先生専用マイページ(講師ルーム)
+    _app141 = read_text('app.html')
+    if _app141 != read_text('public/app.html') or _app141 != read_text('📱_日本語学習アプリ.html'):
+        g141_issues.append("app.html / public/app.html / モバイルミラーが不一致")
+    for _atok141 in ('id="dp-teacher-mypage-view"', 'id="dp-tguide-stage-sel"', 'dpRenderTeacherGuide', 'dpShowTeacherPreset', 'dpToggleTeacherMypagePreview', "bTextTitle: '教材'", "bTextTitle: 'Materials'", "pKeigoTitle: 'ビジネス'"):
+        if _atok141 not in _app141:
+            g141_issues.append(f"app.html に新教材/先生マイページ要素 '{_atok141}' が欠落")
+
+    # 実Google Chrome E2E: textbooks.html(360px) + Stage1-Lesson1.html + app.html(先生マイページ)
+    if CHROME_BIN and not g141_issues:
+        import http.server as _hs141, socketserver as _ss141, threading as _th141, html as _html141
+        _g141_tb_inj = """<script>
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: [], ok: false };
+            try {
+              out.overflow360 = document.documentElement.scrollWidth - window.innerWidth;
+              out.cards = document.querySelectorAll('.course-card').length;
+              out.hasPdfCol = !!document.getElementById('th-pdf');
+              const fcBtn = document.querySelector('.btn-course-fc');
+              if (fcBtn) fcBtn.click();
+              out.fcModalOpen = document.getElementById('fc-modal-bg').classList.contains('open');
+              closeFcModal();
+              setCategory('travel', '');
+              out.hasHospitalLive = !!document.querySelector('[onclick*="Stage5-Lesson4.html"]');
+              const favBtn = document.querySelector('.fav-btn');
+              if (favBtn) favBtn.click();
+              out.favOn = !!document.querySelector('.fav-btn.is-fav');
+              setCategory('discussion', '');
+              out.discCards = document.querySelectorAll('.course-card').length;
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g141_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 500);
+        });
+        </script>"""
+        _g141_l1_inj = """<script>
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: [], ok: false };
+            try {
+              const ctrls = Array.from(document.querySelectorAll('.h-controls > *')).map(el => el.id);
+              out.ctrlIds = ctrls;
+              const sel = document.getElementById('lesson-trans-lang-select');
+              if (sel) { sel.value = 'none'; sel.dispatchEvent(new Event('change')); }
+              out.hideTransOn = document.body.classList.contains('le-hide-trans');
+              out.avatarCount = document.querySelectorAll('.le-avatar-img').length;
+              const db = document.getElementById('le-lesson-done-btn');
+              if (db) db.click();
+              out.nextActOpen = document.getElementById('le-next-actions').classList.contains('show');
+              out.hasAiRp = !!document.getElementById('le-ai-rp-box');
+              out.hasSelBar = !!document.getElementById('le-sel-toolbar');
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g141_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 500);
+        });
+        </script>"""
+        _g141_app_head = """<script>
+        try {
+          localStorage.setItem('haku_teacher_session', '1');
+          localStorage.setItem('haku_teacher_preview_mode', 'teacher');
+          localStorage.setItem('haku_current_student_id', 'haku');
+        } catch(e){}
+        </script>"""
+        _g141_app_inj = """<script>
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: [], ok: false };
+            try {
+              dpOpenHub('mypage');
+              const tv = document.getElementById('dp-teacher-mypage-view');
+              const sv = document.getElementById('dp-student-mypage-view');
+              out.teacherShown = !!(tv && tv.style.display !== 'none');
+              out.studentHidden = !!(sv && sv.style.display === 'none');
+              const gsel = document.getElementById('dp-tguide-stage-sel');
+              if (gsel) { gsel.value = 'Stage 5'; gsel.dispatchEvent(new Event('change')); }
+              out.guideHasHospital = (document.getElementById('dp-tguide-output').textContent || '').includes('病院');
+              dpToggleTeacherMypagePreview(true);
+              out.previewStudentShown = !!(sv && sv.style.display !== 'none');
+              dpToggleTeacherMypagePreview(false);
+              out.backToTeacher = !!(tv && tv.style.display !== 'none');
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g141_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 700);
+        });
+        </script>"""
+        class _G141Handler(_hs141.SimpleHTTPRequestHandler):
+            def __init__(self, *args, **kwargs):
+                super().__init__(*args, directory=REPO_ROOT, **kwargs)
+            def log_message(self, format, *args): pass
+            def do_GET(self):
+                _p = self.path.split('?')[0]
+                if _p == '/textbooks.html':
+                    _raw = read_text('textbooks.html').replace('</body>', _g141_tb_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_raw))); self.end_headers(); self.wfile.write(_raw); return
+                if _p == '/01_Stage1/Stage1-Lesson1.html':
+                    _raw = read_text('01_Stage1/Stage1-Lesson1.html').replace('</body>', _g141_l1_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_raw))); self.end_headers(); self.wfile.write(_raw); return
+                if _p == '/app.html':
+                    _raw = read_text('app.html').replace('</head>', _g141_app_head + '</head>', 1).replace('</body>', _g141_app_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_raw))); self.end_headers(); self.wfile.write(_raw); return
+                super().do_GET()
+        _srv141 = _ss141.TCPServer(('127.0.0.1', 0), _G141Handler)
+        _port141 = _srv141.server_address[1]
+        _th141.Thread(target=_srv141.serve_forever, daemon=True).start()
+        try:
+            def _run141(path_q, win_sz):
+                with tempfile.TemporaryDirectory() as _pd141:
+                    _r = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={win_sz}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd141}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
+                         '--virtual-time-budget=4000', '--dump-dom', f'http://127.0.0.1:{_port141}{path_q}'],
+                        capture_output=True, text=True, timeout=30
+                    )
+                _m = re.search(r'<div id="__g141_res__">([\s\S]*?)</div>', _r.stdout)
+                return json.loads(_html141.unescape(_m.group(1))) if _m else None
+            _rtb = _run141('/textbooks.html?__e2e_test=1', '360,800')
+            if not _rtb or not _rtb.get('ok') or _rtb.get('errs') or _rtb.get('overflow360', 99) > 2 or _rtb.get('hasPdfCol') or not _rtb.get('fcModalOpen') or not _rtb.get('hasHospitalLive') or not _rtb.get('favOn') or _rtb.get('discCards', 0) < 16:
+                g141_issues.append(f"実Chrome E2E(G141 textbooks.html): {_rtb}")
+            _rl1 = _run141('/01_Stage1/Stage1-Lesson1.html?__e2e_test=1', '1280,820')
+            _cids = (_rl1 or {}).get('ctrlIds', [])
+            _order_ok = ('btn-lesson-pdf' in _cids and 'lesson-trans-lang-select' in _cids and 'btn-furi' in _cids and 'btn-whiteboard' in _cids and 'btn-page-pen' in _cids and _cids.index('lesson-trans-lang-select') < _cids.index('btn-furi') < _cids.index('btn-whiteboard') < _cids.index('btn-page-pen'))
+            if not _rl1 or not _rl1.get('ok') or _rl1.get('errs') or not _order_ok or not _rl1.get('hideTransOn') or _rl1.get('avatarCount', 0) < 2 or not _rl1.get('nextActOpen') or not _rl1.get('hasAiRp') or not _rl1.get('hasSelBar'):
+                g141_issues.append(f"実Chrome E2E(G141 Stage1-Lesson1): {_rl1}")
+            _rapp = _run141('/app.html?__e2e_test=1', '1280,820')
+            if not _rapp or not _rapp.get('ok') or _rapp.get('errs') or not _rapp.get('teacherShown') or not _rapp.get('studentHidden') or not _rapp.get('guideHasHospital') or not _rapp.get('previewStudentShown') or not _rapp.get('backToTeacher'):
+                g141_issues.append(f"実Chrome E2E(G141 app.html 先生マイページ): {_rapp}")
+        finally:
+            _srv141.shutdown()
+
+    if g141_issues:
+        fail("G141: 新DMM風「教材」UI・全78課共通強化(翻訳選択[翻訳なし]/PDF/12キャラ/完了次アクション/AI将来枠/B1辞書)・先生専用マイページ＆指導ナビ＋実Chrome E2E (FIX-157)", "; ".join(g141_issues[:5]))
+    else:
+        ok("G141: 新DMM風「教材」一覧(4カテゴリ/6レベル色分け/再開バー/右上FCモーダル/★お気に入り/360px0pxはみ出し)・全78課共通強化(翻訳[翻訳なし]＆PDFを[あ]左配置/12キャラ丸アイコン/✓Done次アクション/AIロールプレイ将来枠/B1辞書バー)・先生専用マイページ＆指導ナビ＋実Chrome E2E OK (FIX-157)")
 
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
