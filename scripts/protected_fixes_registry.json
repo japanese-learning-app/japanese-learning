@@ -1,7 +1,7 @@
 {
-  "version": "2026-12-20",
-  "min_protected_fixes": 158,
-  "min_regression_checks": 171,
+  "version": "2026-12-21",
+  "min_protected_fixes": 159,
+  "min_regression_checks": 172,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -952,6 +952,12 @@
       "category": "教材一覧＆全78課の完全四角(0px)・濃い上線/左線撤廃＆確定カスタム和モダン6色（Preバニラ薄黄〜N1撫子）とJLPT角丸5色タイルの完全統一",
       "requirement": "①textbooks.html(+public/)の全カード・バナー・タブ・バッジ・ボタン・サムネ・モーダルを完全四角(border-radius: 0px)へ統一し、.course-card/.study-hero/.current-hw-bannerの濃い左線(5px)を完全撤廃して均一1px細枠とすること。②js/lesson_enhancer.js(+public/)の共通スタイルで全78課の本文カード(.lesson-hero/.hero-goal/.formula-card/.example-item/.pq-card/.visual-diagram-card/.drill-card/.drill-ans/.cta-card/.hw-reply-box/.le-done-card等)を完全四角(0px)かつ濃い上線・左線なし(1px均一細枠)へ統一し、丸アバター・音声ボタン・ヘッダー[あ][板書B5][ペンP1]・直接ペンバーは100%無傷保護すること。③教材全6レベルを確定カスタム和モダン6色（入門Pre バニラ薄黄#FFFDF0/#8A6A16/#E9DC9E、初級N5 ティール#EAF7F5/#0E877D/#A7DCD7、初中級N4 オーシャン#EBF6F9/#18869C/#A9D9E4、中級N3 ネイビー#EEF2F8/#43587D/#C0CCE0、中上級N2 藤#F2EEF9/#664A94/#D5C8EB、上級N1 撫子#F9EEF2/#9E425D/#E8C4D0）へ更新し、app.html(+public/+📱ミラー)およびjlpt_practice.html(+public/)のJLPT N1〜N5タイルも完全同一5色へ統一しつつ、JLPTタイルの角丸(border-radius: 16px)は維持すること",
       "automated_check": "verify_all_regressions.py:G142 (Static + 3-Page Live Chrome Computed-Style E2E)"
+    },
+    {
+      "id": "FIX-159",
+      "category": "ポータル(app.html)＆フラッシュカード(index.html) 案1-B確定デザイン刷新（元バー維持・純白1px共有罫線グリッド・左単一ラベル・単色線画・FCカード部角丸16px影なし）＆ 先生限定・生徒完全非公開『日本語アプリ』ログイン前LP(prelogin_draft.html)反映",
+      "requirement": "①app.html(+public/+📱ミラー)で上の白ヘッダー(.dp-header)と濃紺6タブバー(.dp-ribbon-wrap)およびJLPT角丸5色タイル(.dp-dxa-card)とtextbooks.htmlを現行仕様のまま維持しつつ、本文エリアを純白(#FFFFFF)×濃紺(#283655)×クールグレー(#DDE2EB)の1px共有罫線グリッド(01〜05番号・左68px単色線画SVG・簡潔1行説明・左単一ラベルBASICS/PRACTICE/JLPT/MEDIA/MY PAGE・重複タイトル0件・360pxスマホはみ出し0px)へ刷新すること。②index.html(+public/)も純白背景＆元ヘッダー/元ナビ維持のまま、カード面(#cardFront/#cardBack)のみ角丸16px・影なし・PC幅1152px安定レイアウト(#viewFlashcards:not(.hidden)でQuiz等タブ切替干渉ゼロ)へ統一すること。③制作中のログイン前LP(prelogin_draft.html + public/ + images/prelogin/4枚)をブランド名『日本語アプリ』統一（仮称TABIJI/HOHABA/studioDock完全除去）でapp.htmlの先生専用プレビュー(#dp-draft-prelogin-stage内遅延iframe #dp-prelogin-lp-frame)へ反映し、一般・本物の生徒からはapp.html側(DP_PRELOGIN_SCREEN_RELEASED=false・遅延iframe未読込)およびprelogin_draft.html直アクセス側(#prelogin-teacher-lock)の二重ロックで100%非表示に保つこと",
+      "automated_check": "verify_all_regressions.py:G143 (Static + 3-Page Live Chrome E2E: app.html 1-B & Mobile + index.html + prelogin_draft.html Double-Lock)"
     }
   ]
 }

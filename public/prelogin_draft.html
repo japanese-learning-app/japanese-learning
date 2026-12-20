@@ -1,0 +1,2091 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>日本語アプリ｜日本語を、もっと面白く。</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;1,700&family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       STRICT 3-COLOR PALETTE (v1 完全統一 — 余計な色・絵文字ゼロ)
+       ============================================================ */
+    :root {
+      --navy: #283655;
+      --navy-hover: #1E2A44;
+      --white: #FFFFFF;
+      --ink: #1C2332;
+      --muted: #5A6780;
+      --line: #DFE5F0;
+      --surface: #F5F7FA;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+      /* Theme 1: ネイビー × 黄色/オレンジ (v1と完全一致) */
+      --accent: #E5922E;
+      --accent-hover: #D4811F;
+      --marker: #FFE85C;
+      --badge-bg: #FFF3B0;
+      --badge-ink: #283655;
+      --ribbon-bg: #FFE85C;
+      --ribbon-ink: #283655;
+      --note: #D4811F;
+      --tint: #FFFDF5;
+      --tint-line: #F1EDE0;
+    }
+
+    body.theme-red {
+      --accent: #D63C35;
+      --accent-hover: #BF2F29;
+      --marker: #FAD7D5;
+      --badge-bg: #FCECEB;
+      --badge-ink: #B52A24;
+      --ribbon-bg: #D63C35;
+      --ribbon-ink: #FFFFFF;
+      --note: #C4332C;
+      --tint: #F8F9FC;
+      --tint-line: #E6ECF5;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--white);
+      color: var(--ink);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    .en { font-family: 'Montserrat', sans-serif; }
+    .jp-display { font-family: 'Zen Kaku Gothic New', 'Noto Sans JP', sans-serif; }
+    .klee { font-family: 'Klee One', cursive; }
+
+    /* 上品な「準備中」極小ラベル（未公開のものだけに静かに添える・公開中バッジは付けない） */
+    .soon-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border: 1px solid #C5CFE0;
+      background: #FFFFFF;
+      color: #6B778D;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      line-height: 1.4;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+    .soon-tag.on-dark {
+      border-color: rgba(255,255,255,0.45);
+      background: rgba(255,255,255,0.12);
+      color: rgba(255,255,255,0.92);
+    }
+
+    /* スクロール連動：静かで品のある出現モーション */
+    .js-reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.85s var(--ease), transform 0.85s var(--ease);
+    }
+    .js-reveal.is-in { opacity: 1; transform: translateY(0); }
+    .js-reveal.d1 { transition-delay: 0.08s; }
+    .js-reveal.d2 { transition-delay: 0.16s; }
+    .js-reveal.d3 { transition-delay: 0.24s; }
+
+    /* ============================================================
+       OPENING CURTAIN (日本語アプリ ロゴ連動)
+       ============================================================ */
+    .op-stage { position: fixed; inset: 0; z-index: 9999; pointer-events: none; visibility: hidden; }
+    .op-stage.is-active { visibility: visible; pointer-events: auto; }
+    .op-logo-curtain { position: relative; width: 100%; height: 100%; }
+    .op-lc-half { position: absolute; left: 0; right: 0; height: 50%; background: #FFFFFF; transition: transform 0.8s var(--ease); }
+    .op-lc-top { top: 0; }
+    .op-lc-bot { bottom: 0; }
+    .op-logo-curtain.is-split .op-lc-top { transform: translateY(-102%); }
+    .op-logo-curtain.is-split .op-lc-bot { transform: translateY(102%); }
+    .op-lc-center {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+      transition: opacity 0.28s ease;
+    }
+    .op-logo-curtain.is-split .op-lc-center { opacity: 0; }
+    @keyframes opStepUp {
+      0% { opacity: 0; transform: translate(-8px, 10px) scale(0.8); }
+      100% { opacity: 1; transform: translate(0, 0) scale(1); }
+    }
+    .op-logo-curtain.is-play .b1 { animation: opStepUp 0.42s var(--ease) 0.04s both; }
+    .op-logo-curtain.is-play .s1 { animation: opStepUp 0.42s var(--ease) 0.12s both; }
+    .op-logo-curtain.is-play .b2 { animation: opStepUp 0.42s var(--ease) 0.22s both; }
+    @keyframes opRoadDraw {
+      0%   { stroke-dashoffset: 160; opacity: 0.25; }
+      100% { stroke-dashoffset: 0; opacity: 1; }
+    }
+    .op-logo-curtain.is-play .road-draw { stroke-dasharray: 160; animation: opRoadDraw 0.76s var(--ease) 0.12s both; }
+    .op-logo-curtain.is-play .s2 { animation: opStepUp 0.42s var(--ease) 0.30s both; }
+    .op-lc-word { font-size: 25px; font-weight: 800; letter-spacing: 0.22em; color: var(--navy); opacity: 0; transform: translateY(8px); transition: opacity 0.45s ease 0.32s, transform 0.45s var(--ease) 0.32s; }
+    .op-logo-curtain.is-play .op-lc-word { opacity: 1; transform: translateY(0); }
+    .op-lc-sub { font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: 0.16em; opacity: 0; transition: opacity 0.45s ease 0.44s; }
+    .op-logo-curtain.is-play .op-lc-sub { opacity: 1; }
+
+    /* ============================================================
+       1. HEADER (v1と同一トーン・1行綺麗に収まる構成)
+       ============================================================ */
+    .sk-header {
+      position: sticky; top: 0; z-index: 90; height: 64px;
+      background: rgba(255,255,255,0.97); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between; padding-right: 26px;
+    }
+    .sk-hdr-left { display: flex; align-items: center; height: 100%; }
+    .sk-logo-tab {
+      position: relative; align-self: flex-start; width: 212px; height: 94px; flex-shrink: 0;
+      background: var(--navy); color: #FFFFFF;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+      text-decoration: none; box-shadow: 0 10px 24px rgba(40,54,85,0.16);
+      transition: height 0.25s var(--ease); z-index: 2;
+    }
+    .sk-header.is-compact .sk-logo-tab { height: 64px; box-shadow: none; }
+    .sk-logo-mark { display: flex; align-items: center; gap: 9px; font-size: 18px; font-weight: 800; letter-spacing: 0.12em; }
+    .sk-logo-sub { font-size: 10px; opacity: 0.84; letter-spacing: 0.08em; }
+
+    .sk-lang-box { display: flex; align-items: center; gap: 8px; padding: 0 18px; font-size: 11px; font-weight: 700; color: var(--muted); }
+    .sk-lang-pill { background: var(--navy); color: #fff; padding: 3px 11px; border-radius: 9999px; font-size: 10.5px; font-weight: 800; border: none; cursor: pointer; font-family: inherit; }
+    .sk-search-square {
+      width: 64px; height: 64px; background: #F1F4F9; border: none;
+      display: inline-flex; align-items: center; justify-content: center;
+      color: var(--navy); cursor: pointer; transition: background 0.18s;
+    }
+    .sk-search-square:hover { background: #E4EAF4; }
+
+    .sk-nav { display: flex; align-items: center; height: 100%; }
+    .sk-nav a.nav-link {
+      text-decoration: none; color: var(--ink); font-size: 13px; font-weight: 700;
+      padding: 0 17px; border-right: 1px solid var(--line); line-height: 1; white-space: nowrap;
+      transition: color 0.18s;
+    }
+    .sk-nav a.nav-link:last-of-type { border-right: none; }
+    .sk-nav a.nav-link:hover { color: var(--accent); }
+
+    .hdr-guest-actions { display: flex; align-items: center; gap: 9px; margin-left: 14px; }
+    .hdr-login-btn {
+      color: var(--navy); background: #FFFFFF; border: 1.5px solid var(--navy);
+      padding: 8px 18px; border-radius: 9999px; font-size: 12.5px; font-weight: 800;
+      cursor: pointer; font-family: inherit; white-space: nowrap; transition: background 0.18s;
+    }
+    .hdr-login-btn:hover { background: #EEF2F9; }
+    .hdr-signup-btn {
+      color: #FFFFFF; background: var(--navy); border: 1.5px solid var(--navy);
+      padding: 8px 20px; border-radius: 9999px; font-size: 12.5px; font-weight: 800;
+      cursor: pointer; font-family: inherit; white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: background 0.18s, border-color 0.18s, transform 0.18s;
+    }
+    .hdr-signup-btn:hover { background: var(--accent); border-color: var(--accent); transform: translateY(-1px); }
+
+    /* ============================================================
+       2. HERO (v1の潔い美しさをそのまま維持！写真に余計な箱を重ねない)
+       ============================================================ */
+    .mix-hero {
+      position: relative;
+      min-height: 560px;
+      height: calc(100vh - 64px);
+      max-height: 650px;
+      width: 100%;
+      overflow: hidden;
+      background: #F6F8FB;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+    }
+    .mix-hero-photo {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: 0% 50%;
+      transform: scale(1.015);
+      transition: transform 1.25s var(--ease), opacity 0.35s ease;
+    }
+    body.is-revealed .mix-hero-photo { transform: scale(1); }
+    .mix-hero-scrim {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.38) 0%,
+        rgba(255, 255, 255, 0.22) 26%,
+        rgba(255, 255, 255, 0.04) 39%,
+        rgba(255, 255, 255, 0.0) 48%
+      );
+      pointer-events: none;
+    }
+    .mix-hero-inner {
+      position: relative; z-index: 3; width: 100%; max-width: 1380px; margin: 0 auto; padding: 20px 38px 28px;
+    }
+    .mix-hero-left { max-width: 482px; }
+    .hero-copy-mask { overflow: hidden; }
+    .mix-hero-h1 {
+      font-size: 56px; font-weight: 900; line-height: 1.22; letter-spacing: -0.02em;
+      color: var(--ink); text-shadow: 0 2px 20px rgba(255,255,255,0.8);
+    }
+    .mix-hero-h1 span { display: inline-block; transform: translateY(112%); transition: transform 0.85s var(--ease); }
+    .mix-hero-h1 .line2 span { transition-delay: 0.12s; }
+    body.is-revealed .mix-hero-h1 span { transform: translateY(0); }
+
+    .mix-hero-lead {
+      margin-top: 20px; font-size: 14px; line-height: 1.9; color: #243046; font-weight: 600;
+      text-shadow: 0 1px 14px rgba(255,255,255,0.92);
+      opacity: 0; transform: translateY(14px);
+      transition: opacity 0.7s 0.22s, transform 0.7s var(--ease) 0.22s;
+    }
+    body.is-revealed .mix-hero-lead { opacity: 1; transform: translateY(0); }
+
+    .mix-hero-bar-row {
+      margin-top: 24px; display: flex; align-items: center; gap: 14px;
+      opacity: 0; transition: opacity 0.7s 0.32s;
+    }
+    body.is-revealed .mix-hero-bar-row { opacity: 1; }
+    .mix-bar-track { width: 152px; height: 5px; border-radius: 99px; background: rgba(255,255,255,0.88); overflow: hidden; }
+    .mix-bar-fill { width: 64%; height: 100%; border-radius: 99px; background: var(--navy); }
+    .mix-bar-en { font-size: 13px; font-weight: 700; font-style: italic; color: var(--navy); letter-spacing: 0.04em; text-shadow: 0 1px 12px rgba(255,255,255,0.9); }
+
+    /* スリム1行の体験検索バー（v1継承） */
+    .mix-phrase-pill {
+      margin-top: 24px;
+      background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(40,54,85,0.2); border-radius: 14px;
+      padding: 7px 7px 7px 16px; display: flex; align-items: center; gap: 8px;
+      box-shadow: 0 14px 32px rgba(40,54,85,0.12);
+      opacity: 0; transform: translateY(16px);
+      transition: opacity 0.75s 0.38s, transform 0.75s var(--ease) 0.38s;
+    }
+    .mix-phrase-pill:focus-within { border-color: var(--navy); }
+    body.is-revealed .mix-phrase-pill { opacity: 1; transform: translateY(0); }
+    .mix-phrase-pill input { flex: 1; border: none; outline: none; background: transparent; font-size: 13.5px; color: var(--ink); font-family: inherit; }
+    .mix-phrase-pill input::placeholder { color: #758299; }
+    .mix-phrase-btn {
+      background: var(--navy); color: #FFFFFF; border: none; border-radius: 10px;
+      padding: 11px 18px; font-size: 13px; font-weight: 800; cursor: pointer; white-space: nowrap;
+      transition: background 0.18s;
+    }
+    .mix-phrase-btn:hover { background: var(--accent); }
+    .mix-phrase-result {
+      display: none; margin-top: 10px; background: rgba(255,255,255,0.98);
+      border: 1px solid var(--line); border-left: 4px solid var(--accent);
+      padding: 13px 16px; font-size: 12.8px; line-height: 1.75; color: var(--ink);
+      box-shadow: 0 12px 26px rgba(40,54,85,0.12);
+    }
+    .mix-phrase-result.is-open { display: block; animation: fadeSlide 0.25s var(--ease); }
+    @keyframes fadeSlide { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .mix-guest-hint {
+      margin-top: 15px; display: flex; align-items: center; gap: 10px;
+      font-size: 12.5px; color: #303D54; font-weight: 700;
+      text-shadow: 0 1px 10px rgba(255,255,255,0.92);
+      opacity: 0; transition: opacity 0.7s 0.48s;
+    }
+    body.is-revealed .mix-guest-hint { opacity: 1; }
+    .mix-guest-chip {
+      padding: 3px 12px; border-radius: 9999px; background: rgba(255,255,255,0.94);
+      border: 1px solid #C8D3E6; color: var(--navy); font-size: 11px; font-weight: 800;
+    }
+
+    /* ============================================================
+       3. おすすめ情報（画像1枚目のデザインをそのまま継承！）
+       ============================================================ */
+    .sk-carousel-sec { max-width: 1240px; margin: 0 auto; padding: 80px 48px 84px; }
+    .sk-carousel-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 30px; gap: 16px; flex-wrap: wrap; }
+    .sk-sec-head { display: flex; align-items: baseline; gap: 20px; flex-wrap: wrap; }
+    .sk-h2 { font-size: 30px; font-weight: 900; color: var(--ink); letter-spacing: 0.02em; }
+    .sk-h2-sub { font-size: 13.5px; color: var(--muted); font-weight: 500; }
+    .sk-carousel-nav { display: flex; align-items: center; gap: 18px; }
+    .sk-counter { font-size: 14px; font-weight: 800; color: var(--ink); letter-spacing: 0.1em; }
+    .sk-counter span { color: var(--muted); font-weight: 500; }
+    .sk-arrow-group { display: flex; gap: 10px; }
+    .sk-round-arrow {
+      width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line);
+      background: #F7F9FC; color: var(--navy); cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 16px;
+      transition: all 0.2s;
+    }
+    .sk-round-arrow:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    .sk-cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .sk-pick-card { cursor: pointer; }
+    .sk-pick-media { position: relative; height: 224px; overflow: hidden; background: var(--navy); margin-bottom: 16px; }
+    .sk-pick-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.65s var(--ease); }
+    .sk-pick-card:hover .sk-pick-media img { transform: scale(1.06); }
+    .sk-pick-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(40,54,85,0.0) 32%, rgba(28,40,68,0.8) 100%);
+      padding: 20px; display: flex; flex-direction: column; justify-content: flex-end; color: #fff;
+    }
+    .sk-pick-toprow { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .sk-pick-tag {
+      padding: 3px 12px; border-radius: 9999px; background: var(--accent);
+      color: #fff; font-size: 11px; font-weight: 800;
+    }
+    .sk-pick-tag.navy { background: var(--navy); }
+    .sk-pick-overlay h3 { font-size: 17px; font-weight: 800; line-height: 1.45; }
+    .sk-pick-caption { font-size: 13.5px; line-height: 1.78; color: #394457; }
+
+    /* ============================================================
+       4. 日本語アプリ 5つの特徴（ここが主役！1ブロック1メッセージ＋静かな動き）
+       ============================================================ */
+    .points-sec {
+      padding: 92px 48px 96px;
+      background: var(--tint);
+      border-top: 1px solid var(--tint-line);
+      border-bottom: 1px solid var(--tint-line);
+    }
+    .sec-inner { max-width: 1180px; margin: 0 auto; }
+    .sh-marker-head { text-align: center; margin-bottom: 58px; }
+    .sh-eyebrow { font-size: 11.5px; font-weight: 800; letter-spacing: 0.22em; color: var(--muted); margin-bottom: 10px; }
+    .sh-marker-title {
+      display: inline-block; font-size: 34px; font-weight: 900; color: var(--navy);
+      padding: 0 18px;
+      background: linear-gradient(transparent 60%, var(--marker) 60%, var(--marker) 94%, transparent 94%);
+      letter-spacing: 0.04em;
+    }
+    .sh-marker-sub { margin-top: 16px; font-size: 14.5px; color: var(--muted); font-weight: 500; line-height: 1.8; }
+
+    .point-rows { display: flex; flex-direction: column; gap: 76px; }
+    .point-row {
+      display: grid;
+      grid-template-columns: 1fr 1.08fr;
+      gap: 56px;
+      align-items: center;
+    }
+    .point-row.is-rev .point-copy { order: 2; }
+    .point-row.is-rev .point-demo { order: 1; }
+
+    .point-num-line {
+      display: flex; align-items: center; gap: 14px; margin-bottom: 14px;
+    }
+    .point-num {
+      font-size: 46px; font-weight: 800; line-height: 1; color: var(--navy); letter-spacing: -0.02em;
+    }
+    .point-rule { width: 42px; height: 2px; background: var(--accent); }
+    .point-kicker { font-size: 11.5px; font-weight: 800; letter-spacing: 0.14em; color: var(--note); }
+    .point-title {
+      font-size: 27px; font-weight: 900; color: var(--navy); line-height: 1.42; margin-bottom: 16px;
+    }
+    .point-desc {
+      font-size: 14.2px; line-height: 1.95; color: #364257; margin-bottom: 18px;
+    }
+    .point-sublist {
+      list-style: none; border-top: 1px solid var(--line); padding-top: 14px;
+      display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--ink); font-weight: 700;
+    }
+    .point-sublist li { display: flex; align-items: center; gap: 10px; }
+    .point-sublist li::before {
+      content: ""; width: 7px; height: 7px; background: var(--accent); flex-shrink: 0;
+    }
+
+    /* Sharp Editorial Interactive Box (角丸ゼロ・2pxネイビー枠・白地 — 画像2枚目と完全統一！) */
+    .ed-box {
+      background: #FFFFFF;
+      border: 2px solid var(--navy);
+      padding: 28px 30px;
+      box-shadow: 8px 8px 0 rgba(40, 54, 85, 0.1);
+      transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+    }
+    .ed-box:hover { transform: translateY(-3px); box-shadow: 10px 10px 0 rgba(40, 54, 85, 0.14); }
+    .ed-box-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 20px;
+    }
+    .ed-box-label { font-size: 11.5px; font-weight: 800; letter-spacing: 0.12em; color: var(--navy); }
+    .ed-action-link {
+      border: none; background: none; color: var(--note); font-size: 12px; font-weight: 800;
+      cursor: pointer; font-family: inherit; padding: 2px 4px; border-bottom: 1px solid transparent;
+      transition: border-color 0.18s;
+    }
+    .ed-action-link:hover { border-bottom-color: var(--note); }
+
+    /* Point 01: 3-Tab Ultra-Clear Search Demos (Handwriting Pencil / Screenshot Scan / Highlight Drag) */
+    .p1-pane { display: none; animation: fadeSlide 0.28s var(--ease); }
+    .p1-pane.active { display: block; }
+    .hw-flow { display: grid; grid-template-columns: 152px 26px 1fr; gap: 14px; align-items: center; }
+    .hw-square {
+      position: relative; width: 152px; height: 152px;
+      border: 1.5px solid var(--navy); background: #FFFDF8; cursor: crosshair; touch-action: none;
+    }
+    .hw-cross {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        linear-gradient(to right, transparent calc(50% - 0.5px), rgba(40,54,85,0.14) 50%, transparent calc(50% + 0.5px)),
+        linear-gradient(to bottom, transparent calc(50% - 0.5px), rgba(40,54,85,0.14) 50%, transparent calc(50% + 0.5px));
+    }
+    .hw-canvas { position: relative; z-index: 2; width: 152px; height: 152px; display: block; }
+    .hw-pencil-svg {
+      position: absolute; z-index: 5; pointer-events: none;
+      width: 34px; height: 34px; left: 0; top: 0;
+      opacity: 0; transition: opacity 0.22s ease;
+      filter: drop-shadow(0 3px 4px rgba(40,54,85,0.22));
+    }
+    .hw-pencil-svg.is-writing { opacity: 1; }
+    .hw-flow-arrow {
+      display: flex; align-items: center; justify-content: center;
+      color: #B8C3D6; transition: color 0.28s ease, transform 0.28s var(--ease);
+    }
+    .hw-flow-arrow.is-hit { color: var(--accent); transform: translateX(3px); }
+    .hw-result-panel {
+      border: 1.5px solid var(--line); background: #FFFFFF; padding: 14px 16px;
+      transition: border-color 0.25s, transform 0.32s var(--ease), opacity 0.28s;
+    }
+    .hw-result-panel.is-loading { opacity: 0.55; border-style: dashed; }
+    .hw-result-panel.is-hit { border-color: var(--navy); border-left: 4px solid var(--accent); opacity: 1; animation: popHit 0.34s var(--ease); }
+    @keyframes popHit { from { opacity: 0.4; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .hw-result-single {
+      display: flex; align-items: center; gap: 14px;
+    }
+    .hw-big-kanji {
+      width: 56px; height: 56px; flex-shrink: 0;
+      border: 2px solid var(--navy); background: var(--badge-bg);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 30px; font-weight: 900; color: var(--navy); line-height: 1;
+    }
+    .hw-info-title { font-size: 16px; font-weight: 900; color: var(--navy); }
+    .hw-info-meta { font-size: 12.2px; color: var(--muted); line-height: 1.65; margin-top: 4px; }
+
+    /* Tab 2: Screenshot / Photo Scan Demo */
+    .ss-flow { display: grid; grid-template-columns: 168px 26px 1fr; gap: 14px; align-items: center; }
+    .ss-mock {
+      position: relative; border: 1.5px solid var(--navy); background: #FAF8F2;
+      padding: 14px 12px; overflow: hidden;
+    }
+    .ss-mock-cap { font-size: 9.5px; font-weight: 800; letter-spacing: 0.1em; color: var(--muted); border-bottom: 1px solid #E2DDD0; padding-bottom: 5px; margin-bottom: 10px; display: flex; justify-content: space-between; }
+    .ss-word-btn {
+      display: block; width: 100%; text-align: left; border: 1.5px solid transparent;
+      background: transparent; padding: 5px 8px; margin-bottom: 5px; font-family: inherit;
+      font-size: 14px; font-weight: 900; color: var(--ink); cursor: pointer; transition: all 0.18s;
+    }
+    .ss-word-btn:last-child { margin-bottom: 0; }
+    .ss-word-btn:hover { background: rgba(40,54,85,0.06); }
+    .ss-word-btn.is-locked {
+      border-color: var(--navy); background: var(--badge-bg); color: var(--navy);
+    }
+    .ss-scan-line {
+      position: absolute; left: 0; right: 0; height: 2px; top: 0;
+      background: var(--accent); box-shadow: 0 0 10px var(--accent);
+      opacity: 0; pointer-events: none;
+    }
+    .ss-scan-line.is-scanning { animation: scanDown 0.85s var(--ease) forwards; }
+    @keyframes scanDown {
+      0% { top: 0%; opacity: 1; }
+      85% { top: 96%; opacity: 1; }
+      100% { top: 100%; opacity: 0; }
+    }
+
+    /* Tab 3: In-Text Drag-Highlight Dictionary Demo */
+    .hl-text-card {
+      border: 1px solid var(--line); background: #FFFDF8; padding: 16px 18px; margin-bottom: 14px;
+    }
+    .hl-sentence { font-size: 16.5px; line-height: 2.1; color: var(--ink); font-weight: 700; }
+    .hl-word {
+      position: relative; display: inline-block; padding: 0 4px; cursor: pointer; z-index: 1;
+      border-bottom: 1.5px dashed #B5C2D6; transition: color 0.18s;
+    }
+    .hl-word::before {
+      content: ""; position: absolute; left: 0; top: 2px; bottom: 2px; right: 0; z-index: -1;
+      background: var(--marker); transform: scaleX(0); transform-origin: left center;
+      transition: transform 0.55s var(--ease);
+    }
+    .hl-word.is-dragged { border-bottom-color: var(--accent); color: var(--navy); font-weight: 900; }
+    .hl-word.is-dragged::before { transform: scaleX(1); }
+    .hl-popup {
+      border: 1.5px solid var(--navy); background: #FFFFFF; padding: 14px 16px;
+      box-shadow: 5px 5px 0 rgba(40,54,85,0.1);
+      animation: popHit 0.3s var(--ease);
+    }
+    .hl-popup-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding-bottom: 9px; margin-bottom: 10px; border-bottom: 1px solid var(--line); flex-wrap: wrap;
+    }
+    .hl-save-btn {
+      border: 1.5px solid var(--navy); background: #FFFFFF; color: var(--navy);
+      padding: 4px 12px; font-size: 11.5px; font-weight: 800; cursor: pointer; font-family: inherit;
+      transition: all 0.16s;
+    }
+    .hl-save-btn.saved { background: var(--navy); color: #FFFFFF; }
+
+    /* Point 02: Clean Underline Tabs (Lifestyle) */
+    .ed-tabs { display: flex; gap: 4px; border-bottom: 1.5px solid var(--line); margin-bottom: 18px; }
+    .ed-tab {
+      border: none; background: transparent; padding: 9px 16px; font-size: 13px; font-weight: 800;
+      color: var(--muted); cursor: pointer; font-family: inherit; position: relative;
+      transition: color 0.18s;
+    }
+    .ed-tab.active, .ed-tab:hover { color: var(--navy); }
+    .ed-tab.active::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: -1.5px; height: 3px; background: var(--navy);
+    }
+    .ed-quote-box {
+      background: var(--surface); border-left: 4px solid var(--navy); padding: 18px 20px;
+      animation: fadeSlide 0.28s var(--ease);
+    }
+
+    /* Point 03: 「これ、日本語で何と言う？」3スタイル変換 */
+    .p3-input-bar {
+      display: flex; align-items: center; gap: 8px;
+      border: 1.5px solid var(--navy); background: #FFFFFF; padding: 5px 5px 5px 12px; margin-bottom: 10px;
+    }
+    .p3-input-bar input {
+      flex: 1; border: none; outline: none; background: transparent;
+      font-size: 13.5px; color: var(--ink); font-family: inherit; min-width: 0;
+    }
+    .p3-go-btn {
+      background: var(--navy); color: #FFFFFF; border: none; padding: 8px 15px;
+      font-size: 12.5px; font-weight: 800; cursor: pointer; font-family: inherit; white-space: nowrap;
+      transition: background 0.18s;
+    }
+    .p3-go-btn:hover { background: var(--accent); }
+    .p3-presets { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .p3-preset {
+      border: 1px solid #CFD8E8; background: #FFFFFF; color: var(--muted);
+      padding: 4px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; font-family: inherit;
+      transition: all 0.16s;
+    }
+    .p3-preset.active, .p3-preset:hover { border-color: var(--navy); color: var(--navy); background: var(--badge-bg); }
+    .style-list { display: flex; flex-direction: column; gap: 9px; }
+    .style-item {
+      display: grid; grid-template-columns: 88px 1fr; align-items: center; gap: 14px;
+      padding: 11px 14px; border: 1px solid var(--line); background: #FFFFFF;
+      animation: fadeSlide 0.3s var(--ease) both;
+    }
+    .style-item:nth-child(2) { animation-delay: 0.06s; }
+    .style-item:nth-child(3) { animation-delay: 0.12s; }
+    .style-lbl {
+      font-size: 11px; font-weight: 900; text-align: center; padding: 4px 6px;
+      background: var(--navy); color: #FFFFFF;
+    }
+    .style-lbl.mid { background: var(--badge-bg); color: var(--navy); }
+    .style-lbl.cas { background: var(--surface); color: var(--navy); border: 1px solid #C8D3E6; }
+
+    /* Point 04: News + Column + YouTube Link Preview */
+    .news-hl {
+      background: var(--badge-bg);
+      color: var(--navy);
+      padding: 0 4px;
+      border-bottom: 2px solid var(--accent);
+      font-weight: 800;
+    }
+    .media-link-row {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .media-mini-card {
+      border: 1px solid #D3DCEB;
+      background: #FFFFFF;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: border-color 0.2s, transform 0.2s var(--ease);
+    }
+    .media-mini-card:hover { border-color: var(--navy); transform: translateY(-2px); }
+    .media-mini-ico {
+      width: 36px; height: 36px; flex-shrink: 0;
+      border: 1.5px solid var(--navy); color: var(--navy);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .media-mini-ico.yt { background: var(--navy); color: var(--marker); }
+
+    /* Point 06: Interactive Weekly Poll Bars */
+    .poll-q { font-size: 16px; font-weight: 900; color: var(--navy); margin-bottom: 14px; line-height: 1.5; }
+    .poll-options { display: flex; flex-direction: column; gap: 10px; }
+    .poll-opt {
+      position: relative;
+      width: 100%;
+      border: 1.5px solid #CFD8E8;
+      background: #FFFFFF;
+      padding: 11px 14px;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: left;
+      overflow: hidden;
+      transition: border-color 0.18s;
+    }
+    .poll-opt:hover, .poll-opt.is-voted { border-color: var(--navy); }
+    .poll-bar-bg {
+      position: absolute; top: 0; left: 0; bottom: 0; width: 0%;
+      background: var(--badge-bg);
+      transition: width 0.7s var(--ease);
+      z-index: 1;
+    }
+    .poll-opt.is-top .poll-bar-bg { background: #FFF0A6; }
+    .poll-opt-inner {
+      position: relative; z-index: 2;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-size: 13.5px; font-weight: 800; color: var(--navy);
+    }
+    .poll-pct { font-size: 13px; font-weight: 800; color: var(--navy); min-width: 42px; text-align: right; }
+    .poll-foot {
+      margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      font-size: 12px; color: var(--muted); font-weight: 600;
+    }
+
+    /* Sharp Card Top Soon Tag inside 8-card grid */
+    .sh-sharp-card { position: relative; }
+    .sh-card-soon { position: absolute; top: 12px; right: 12px; }
+
+    /* ============================================================
+       5. 学習メニュー ＆ 全機能一覧（画像2枚目のシャープ枠デザインを完全継承！）
+       ============================================================ */
+    .sh-features-sec {
+      padding: 88px 48px 96px;
+      background: #FFFFFF;
+    }
+    .sh-sec-inner { max-width: 1200px; margin: 0 auto; }
+
+    /* 画像2枚目と100%同じ4本柱シャープ枠カード */
+    .sh-4col-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 48px; }
+    .sh-sharp-card {
+      background: #FFFFFF; border: 2px solid var(--navy); border-radius: 0;
+      padding: 34px 24px 28px; display: flex; flex-direction: column; align-items: center; text-align: center;
+      transition: transform 0.24s var(--ease), box-shadow 0.24s;
+    }
+    .sh-sharp-card:hover { transform: translateY(-6px); box-shadow: 7px 7px 0 var(--navy); }
+    .sh-sharp-card h3 { font-size: 19px; font-weight: 900; color: var(--navy); line-height: 1.42; min-height: 54px; display: flex; align-items: center; }
+    .sh-line-art { margin: 20px 0 24px; width: 86px; height: 86px; color: var(--navy); }
+    .sh-sharp-card p { font-size: 13.5px; line-height: 1.85; color: var(--ink); text-align: left; }
+    .sh-sharp-note { margin-top: auto; padding-top: 16px; font-size: 11.5px; font-weight: 800; color: var(--note); width: 100%; text-align: left; }
+
+    /* 下部：全メニュー一覧カタログ（5タブ・シャープ枠・公開中バッジ無し／準備中のみ控えめ表示） */
+    .sh-lesson-catalog { border: 2px solid var(--navy); background: #FFFFFF; padding: 34px 36px 38px; }
+    .sh-cat-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding-bottom: 20px; border-bottom: 1.5px solid var(--line); margin-bottom: 26px; flex-wrap: wrap;
+    }
+    .sh-cat-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .sh-cat-tab {
+      border: 1.5px solid var(--navy); background: #FFFFFF; color: var(--navy);
+      padding: 8px 16px; font-size: 13px; font-weight: 800; cursor: pointer; font-family: inherit;
+      transition: all 0.16s;
+    }
+    .sh-cat-tab.active, .sh-cat-tab:hover { background: var(--navy); color: #FFFFFF; }
+
+    .sh-lesson-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .sh-lesson-item {
+      border: 1.5px solid #D3DCEB; padding: 20px 22px; background: #FFFFFF;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+      transition: border-color 0.2s, transform 0.2s var(--ease), box-shadow 0.2s;
+      animation: fadeSlide 0.26s var(--ease) both;
+    }
+    .sh-lesson-item:hover { border-color: var(--navy); transform: translateY(-3px); box-shadow: 4px 4px 0 var(--navy); }
+    .sh-lesson-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .sh-lesson-badge {
+      display: inline-block; padding: 2px 10px;
+      background: var(--badge-bg); color: var(--badge-ink); font-size: 11px; font-weight: 900;
+    }
+    .sh-lesson-title { font-size: 15.5px; font-weight: 900; color: var(--navy); margin-top: 8px; line-height: 1.4; }
+    .sh-lesson-meta { font-size: 12.8px; color: var(--muted); line-height: 1.68; }
+
+    /* ============================================================
+       6. 目標に合わせて選べる3コース（v1継承）
+       ============================================================ */
+    .sh-compare-sec {
+      padding: 84px 48px 92px; background: var(--tint);
+      border-top: 1px solid var(--tint-line); border-bottom: 1px solid var(--tint-line);
+    }
+    .sh-compare-grid { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.18fr 1fr; align-items: center; }
+    .sh-track-col { background: #FFFFFF; border: 2px solid var(--navy); padding: 36px 28px; text-align: center; }
+    .sh-track-col.is-featured {
+      background: var(--navy); color: #FFFFFF; padding: 52px 34px; position: relative; z-index: 2;
+      box-shadow: 0 22px 48px rgba(40,54,85,0.22); transform: scale(1.03);
+    }
+    .sh-feat-ribbon {
+      display: inline-block; background: var(--ribbon-bg); color: var(--ribbon-ink);
+      padding: 4px 16px; border-radius: 9999px; font-size: 11.5px; font-weight: 900; margin-bottom: 12px;
+    }
+    .sh-track-col h3 { font-size: 23px; font-weight: 900; margin-bottom: 8px; }
+    .sh-track-list { list-style: none; margin: 22px 0 28px; text-align: left; font-size: 13.5px; line-height: 2.1; }
+    .sh-track-list li { padding: 6px 0; border-bottom: 1px dashed rgba(40,54,85,0.16); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .sh-track-col.is-featured .sh-track-list li { border-color: rgba(255,255,255,0.24); }
+    .sh-pill-cta {
+      display: inline-flex; align-items: center; justify-content: center; width: 100%;
+      padding: 13px 20px; border-radius: 9999px; font-size: 14px; font-weight: 800;
+      border: none; cursor: pointer; font-family: inherit; text-decoration: none;
+      transition: transform 0.18s, background 0.18s;
+    }
+    .sh-pill-cta:hover { transform: translateY(-2px); }
+    .sh-pill-cta.navy { background: var(--navy); color: #fff; }
+    .sh-pill-cta.accent { background: var(--accent); color: #fff; }
+    .sh-pill-cta.accent:hover { background: var(--accent-hover); }
+
+    /* ============================================================
+       7. 他社との違い（超シンプル4行）＆ 先生の方へ ＆ フッター
+       ============================================================ */
+    .summary-sec { padding: 84px 48px 92px; background: #FFFFFF; }
+    .diff-table-wrap { max-width: 980px; margin: 0 auto 68px; border: 2px solid var(--navy); overflow-x: auto; }
+    .diff-table { width: 100%; border-collapse: collapse; min-width: 620px; font-size: 13.5px; }
+    .diff-table th, .diff-table td { padding: 15px 18px; border-bottom: 1px solid var(--line); text-align: center; }
+    .diff-table th:first-child, .diff-table td:first-child { text-align: left; font-weight: 800; color: var(--navy); background: #F8FAFC; }
+    .diff-table thead th { background: var(--surface); font-weight: 900; color: var(--navy); }
+    .diff-table .col-main { background: var(--tint) !important; font-weight: 900; color: var(--navy); border-left: 2px solid var(--navy); border-right: 2px solid var(--navy); }
+    .diff-table thead .col-main { background: var(--navy) !important; color: #FFFFFF !important; }
+
+    /* 先生の方へ（白×ネイビー枠の上品な1カード） */
+    .teacher-box {
+      max-width: 980px; margin: 0 auto; border: 2px solid var(--navy); padding: 38px 42px;
+      display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 36px; align-items: center;
+      background: var(--surface);
+    }
+    .teacher-box h3 { font-size: 23px; font-weight: 900; color: var(--navy); line-height: 1.4; margin: 8px 0 12px; }
+    .teacher-box p { font-size: 13.5px; line-height: 1.85; color: var(--muted); }
+
+    .site-footer {
+      background: var(--navy); color: rgba(255,255,255,0.84); padding: 48px 48px 104px;
+    }
+    .footer-inner {
+      max-width: 1180px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+    }
+    .footer-links { display: flex; gap: 22px; flex-wrap: wrap; font-size: 12.5px; font-weight: 700; }
+    .footer-links a { color: rgba(255,255,255,0.84); text-decoration: none; }
+    .footer-links a:hover { color: var(--marker); }
+
+    /* LOGIN MODAL */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 1200; background: rgba(24,34,56,0.52); backdrop-filter: blur(5px);
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-backdrop.is-open { display: flex; }
+    .modal-box {
+      background: #FFFFFF; border: 2px solid var(--navy); width: 100%; max-width: 400px;
+      padding: 30px 28px; position: relative; box-shadow: 10px 10px 0 rgba(40,54,85,0.22);
+    }
+    .modal-close {
+      position: absolute; top: 14px; right: 14px; width: 32px; height: 32px;
+      border: 1px solid var(--line); background: #FFFFFF; color: var(--navy); font-size: 15px; cursor: pointer;
+    }
+    .modal-field { width: 100%; padding: 11px 14px; border: 1.5px solid #C8D3E6; font-size: 13.5px; margin-top: 10px; font-family: inherit; }
+
+    /* STUDIO DOCK */
+    .studio-dock {
+      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 999;
+      display: flex; align-items: center; gap: 8px; padding: 8px 14px;
+      background: rgba(30, 42, 68, 0.96); backdrop-filter: blur(12px);
+      border-radius: 9999px; border: 1px solid rgba(255,255,255,0.18);
+      box-shadow: 0 14px 34px rgba(20,30,52,0.3); color: #FFFFFF; max-width: 96vw; overflow-x: auto;
+    }
+    .studio-dock a, .studio-dock button {
+      border: none; text-decoration: none; background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.92);
+      padding: 6px 11px; border-radius: 9999px; font-size: 11px; font-weight: 800;
+      cursor: pointer; font-family: inherit; white-space: nowrap; transition: all 0.16s;
+    }
+    .studio-dock button:hover, .studio-dock a:hover { background: rgba(255,255,255,0.24); }
+    .studio-dock button.is-on { background: #FFE85C; color: #1E2A44; }
+    .dock-sep { width: 1px; height: 18px; background: rgba(255,255,255,0.2); }
+
+    @media (max-width: 1080px) {
+      .sk-nav a.nav-link { padding: 0 10px; font-size: 12px; }
+      .sh-4col-grid { grid-template-columns: repeat(2, 1fr); }
+      .sh-lesson-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 880px) {
+      .sk-nav a.nav-link, .sk-lang-box { display: none; }
+      .sk-cards-3, .point-row, .sh-compare-grid, .teacher-box { grid-template-columns: 1fr; gap: 24px; }
+      .point-row.is-rev .point-copy, .point-row.is-rev .point-demo { order: unset; }
+      .sh-track-col.is-featured { transform: none; }
+    }
+    @media (max-width: 640px) {
+      .sk-logo-tab { width: 164px; height: 64px; }
+      .sk-logo-sub { display: none; }
+      .mix-hero-h1 { font-size: 38px; }
+      .sk-carousel-sec, .points-sec, .sh-features-sec, .sh-compare-sec, .summary-sec { padding: 56px 20px; }
+      .sh-4col-grid, .sh-lesson-grid, .hw-flow, .ss-flow, .media-link-row { grid-template-columns: 1fr; }
+      .hw-flow-arrow { transform: rotate(90deg); padding: 4px 0; }
+    }
+
+    /* ============================================================
+       TEACHER-ONLY LOCK SCREEN (生徒・未ログインには100%非公開)
+       ============================================================ */
+    #prelogin-lp-root { display: none; }
+    body.prelogin-unlocked #prelogin-lp-root { display: block; }
+    body.prelogin-unlocked #prelogin-teacher-lock { display: none !important; }
+    #prelogin-teacher-lock {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: #F4F6F9;
+      color: #181D27;
+    }
+    .prelogin-lock-card {
+      max-width: 460px;
+      width: 100%;
+      background: #FFFFFF;
+      border: 1px solid #DDE2EB;
+      border-top: 3px solid #283655;
+      padding: 36px 32px;
+      text-align: center;
+    }
+    .prelogin-lock-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      background: #EEF2F8;
+      color: #283655;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      margin-bottom: 14px;
+    }
+    .prelogin-lock-card h1 {
+      font-size: 20px;
+      font-weight: 800;
+      color: #283655;
+      margin-bottom: 10px;
+    }
+    .prelogin-lock-card p {
+      font-size: 13.5px;
+      line-height: 1.75;
+      color: #475467;
+      margin-bottom: 22px;
+    }
+    .prelogin-lock-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 22px;
+      background: #283655;
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 2px;
+    }
+    .prelogin-lock-btn:hover { background: #1C2740; }
+    .sk-logo-jp-text {
+      font-family: 'Zen Kaku Gothic New', 'Noto Sans JP', sans-serif;
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      color: #FFFFFF;
+      line-height: 1;
+    }
+    .op-logo-jp-word {
+      font-family: 'Zen Kaku Gothic New', 'Noto Sans JP', sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      color: #283655;
+    }
+    .modal-err {
+      display: none;
+      margin-top: 10px;
+      padding: 8px 11px;
+      background: #FEF2F2;
+      border: 1px solid #FCA5A5;
+      color: #B91C1C;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+    .modal-err.is-show { display: block; }
+  </style>
+  <script src="auth.js"></script>
+
+</head>
+<body class="theme-yellow">
+
+  <!-- 先生専用ロック画面（本物の生徒・未ログインアクセス時はLPを一切表示しない） -->
+  <div id="prelogin-teacher-lock" role="region" aria-label="先生専用プレビュー制限">
+    <div class="prelogin-lock-card">
+      <span class="prelogin-lock-badge">TEACHER PREVIEW ONLY</span>
+      <h1>このページは制作中です</h1>
+      <p>ログイン前トップページは現在先生のみ確認できる制作中プレビューです。<br>通常の学習ポータルへ移動してご利用ください。</p>
+      <a class="prelogin-lock-btn" href="app.html">学習ポータルへ戻る →</a>
+    </div>
+  </div>
+
+  <div id="prelogin-lp-root">
+
+  <div id="opStage" class="op-stage"></div>
+
+  <!-- 1. HEADER -->
+  <header class="sk-header" id="skHeader">
+    <div class="sk-hdr-left">
+      <a href="#" class="sk-logo-tab" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">
+        <span class="sk-logo-mark" style="gap:8px;letter-spacing:0.06em;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFE85C" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+          <span class="sk-logo-jp-text">日本語アプリ</span>
+        </span>
+        <span class="sk-logo-sub">日本語を、もっと面白く。</span>
+      </a>
+      <div class="sk-lang-box en">
+        <span>LANGUAGE</span>
+        <button class="sk-lang-pill" onclick="cycleLang(this)">JP / 6言語</button>
+      </div>
+      <button class="sk-search-square" title="ことばを調べる" onclick="document.getElementById('mixPhraseIn').focus()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+    </div>
+
+    <nav class="sk-nav">
+      <a href="#pickup" class="nav-link">おすすめ</a>
+      <a href="#points" class="nav-link">5つの特徴</a>
+      <a href="#menu" class="nav-link">学習メニュー</a>
+      <a href="#courses" class="nav-link">コース・JLPT</a>
+      <a href="#teachers" class="nav-link">先生の方へ</a>
+      <div class="hdr-guest-actions">
+        <button class="hdr-login-btn" onclick="openAuthModal('login')">ログイン</button>
+        <button class="hdr-signup-btn" onclick="openAuthModal('signup')">無料ではじめる <span>→</span></button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- 2. HERO（v1の潔く美しい1画面をそのまま維持） -->
+  <section class="mix-hero">
+    <img id="heroPhotoEl" class="mix-hero-photo" src="images/prelogin/shoji_master_final.png" alt="障子から自然光が差し込む和ラウンジで学ぶ日本語アプリ" />
+    <div class="mix-hero-scrim"></div>
+
+    <div class="mix-hero-inner">
+      <div class="mix-hero-left">
+        <h1 class="mix-hero-h1 jp-display">
+          <div class="hero-copy-mask"><span>日本語を、</span></div>
+          <div class="hero-copy-mask line2"><span>もっと面白く。</span></div>
+        </h1>
+        <p class="mix-hero-lead">
+          テキスト・ネイティブ音声・フラッシュカード・JLPT対策までひとつに。<br />
+          毎日の「伝わる」を、自分のペースで積み上げる <strong>日本語アプリ</strong>。
+        </p>
+
+        <div class="mix-hero-bar-row">
+          <div class="mix-bar-track"><div class="mix-bar-fill"></div></div>
+          <span class="mix-bar-en en">Speak Naturally, Learn Every Day</span>
+        </div>
+
+        <div class="mix-phrase-pill">
+          <input id="mixPhraseIn" type="text" placeholder="これ、日本語で何と言う？ 例：ちょっと遅れます" onkeydown="if(event.key==='Enter') runMixPhrase()" />
+          <button class="mix-phrase-btn" onclick="runMixPhrase()">言い換える →</button>
+        </div>
+        <div id="mixPhraseOut" class="mix-phrase-result"></div>
+
+        <div class="mix-guest-hint">
+          <button type="button" class="mix-guest-chip" style="cursor:pointer;font-family:inherit;" onclick="openGuestPortal()">登録なしで体験OK</button>
+          <span>基礎テキスト・2,217語・JLPTをすぐ体験できます</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. おすすめ情報（画像1枚目の美しい3枚写真カルーセルをそのまま継承） -->
+  <section class="sk-carousel-sec js-reveal" id="pickup">
+    <div class="sk-carousel-top">
+      <div class="sk-sec-head">
+        <h2 class="sk-h2 jp-display">おすすめ情報</h2>
+        <span class="sk-h2-sub">日本語アプリで人気の教材・ニュース・特集コンテンツをご紹介します</span>
+      </div>
+      <div class="sk-carousel-nav">
+        <div class="sk-counter en" id="skCounter">1 <span>— 6</span></div>
+        <div class="sk-arrow-group">
+          <button class="sk-round-arrow" onclick="shiftSkCards(-1)" aria-label="前へ">←</button>
+          <button class="sk-round-arrow" onclick="shiftSkCards(1)" aria-label="次へ">→</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sk-cards-3" id="skCardsTrack">
+      <article class="sk-pick-card">
+        <div class="sk-pick-media">
+          <img src="images/prelogin/slide_desk.jpg" alt="やさしい日本語ニュース" />
+          <div class="sk-pick-overlay">
+            <div class="sk-pick-toprow"><span class="sk-pick-tag">ピックアップ</span><span class="soon-tag on-dark">準備中</span></div>
+            <h3>毎日1分のやさしい日本語ニュース × 音声朗読</h3>
+          </div>
+        </div>
+        <p class="sk-pick-caption">日本の身近な話題を「やさしい・ふつう・上級」の3レベルで毎日更新。ふりがな切替とネイティブ朗読音声でリスニング力が自然に伸びます。</p>
+      </article>
+
+      <article class="sk-pick-card">
+        <div class="sk-pick-media">
+          <img src="images/prelogin/slide_noren.jpg" alt="ニュアンス比較" />
+          <div class="sk-pick-overlay">
+            <div class="sk-pick-toprow"><span class="sk-pick-tag navy">ニュアンス比較</span><span class="soon-tag on-dark">準備中</span></div>
+            <h3>「了解しました」vs「承知しました」の正しい使い分け</h3>
+          </div>
+        </div>
+        <p class="sk-pick-caption">教科書だけではわかりにくい微妙な敬語の距離感や、日常で自然に響く言い回しをわかりやすく比較解説しています。</p>
+      </article>
+
+      <article class="sk-pick-card">
+        <div class="sk-pick-media">
+          <img src="images/prelogin/slide_business.jpg" alt="ビジネス敬語とレッスン" />
+          <div class="sk-pick-overlay">
+            <div class="sk-pick-toprow"><span class="sk-pick-tag">レッスン連動</span><span class="soon-tag on-dark">準備中</span></div>
+            <h3>覚えた単語をそのまま会話で実践する学習サイクル</h3>
+          </div>
+        </div>
+        <p class="sk-pick-caption">プロの日本語教師とのレッスンで学んだ表現や板書を自動同期。翌朝すぐフラッシュカードで復習できます。</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 4. 日本語アプリ 5つの特徴（1ブロック＝1ポイント、余白たっぷり＋直感的な動き） -->
+  <section class="points-sec" id="points">
+    <div class="sec-inner">
+      <div class="sh-marker-head js-reveal">
+        <div class="sh-eyebrow en">5 KEY FEATURES</div>
+        <h2 class="sh-marker-title jp-display">日本語アプリ 5つの特徴</h2>
+        <p class="sh-marker-sub">調べる・読む・話す・毎日聴く・みんなで続ける。日本語学習のすべてを1つの流れにまとめました。</p>
+      </div>
+
+      <div class="point-rows">
+        <!-- POINT 01 -->
+        <div class="point-row js-reveal">
+          <div class="point-copy">
+            <div class="point-num-line">
+              <span class="point-num en">01</span>
+              <span class="point-rule"></span>
+              <span class="point-kicker en">SEARCH &amp; DICTIONARY</span>
+            </div>
+            <h3 class="point-title jp-display">読めない漢字も、わからない言葉も。<br />書いて・撮って・なぞって、すぐ検索。</h3>
+            <p class="point-desc">
+              読み方がわからない漢字は、画面に書くだけで意味がすぐ出ます。看板やSNSのスクショ・写真からも検索OK。テキストの中で知らない言葉を見つけたら、なぞるだけで意味を見て単語帳に保存できます。
+            </p>
+            <ul class="point-sublist">
+              <li>手書きで漢字検索（書くだけで読み・意味が出る） <span class="soon-tag">準備中</span></li>
+              <li>スクショ・写真で検索（看板やSNS画像もそのまま辞書へ） <span class="soon-tag">準備中</span></li>
+              <li>テキスト内のなぞり辞書（なぞってすぐ意味＆単語帳に保存）</li>
+            </ul>
+          </div>
+
+          <div class="point-demo">
+            <div class="ed-box">
+              <div class="ed-box-head" style="margin-bottom:14px;">
+                <span class="ed-box-label en">3 WAYS TO SEARCH</span>
+                <button class="ed-action-link" id="p1ReplayBtn" onclick="replayActiveP1()">動きをもう一度見る</button>
+              </div>
+
+              <div class="ed-tabs" style="margin-bottom:20px;">
+                <button class="ed-tab active" onclick="switchP1Tab('hw', this)">1. 手書き検索 <span class="soon-tag" style="margin-left:4px;">準備中</span></button>
+                <button class="ed-tab" onclick="switchP1Tab('ss', this)">2. スクショ検索 <span class="soon-tag" style="margin-left:4px;">準備中</span></button>
+                <button class="ed-tab" onclick="switchP1Tab('hl', this)">3. なぞり辞書</button>
+              </div>
+
+              <!-- TAB 1: 鉛筆モーション ➔ 漢字1つだけスッキリ検索結果 -->
+              <div class="p1-pane active" id="p1PaneHw">
+                <div class="hw-flow">
+                  <div class="hw-square">
+                    <div class="hw-cross"></div>
+                    <canvas id="edHwCanvas" class="hw-canvas" width="152" height="152"></canvas>
+                    <svg id="hwPencilSvg" class="hw-pencil-svg" viewBox="0 0 36 36" fill="none">
+                      <path d="M5 31 L10 21 L25 6 L30 11 L15 26 Z" fill="#FFFFFF" stroke="#283655" stroke-width="2.2" stroke-linejoin="round"/>
+                      <path d="M22 9 L27 14" stroke="#E5922E" stroke-width="2.4"/>
+                      <path d="M5 31 L10 26 L9 23 Z" fill="#283655"/>
+                    </svg>
+                  </div>
+
+                  <div class="hw-flow-arrow" id="hwFlowArrow">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="14,6 20,12 14,18"/></svg>
+                  </div>
+
+                  <div class="hw-result-panel" id="hwResultPanel">
+                    <div style="font-size:11px;font-weight:800;color:var(--muted);margin-bottom:10px;" id="hwStatusLine">検索結果</div>
+                    <div class="hw-result-single" id="hwInfoBox">
+                      <div class="hw-big-kanji">旅</div>
+                      <div>
+                        <div class="hw-info-title">旅（たび・りょ）<span style="font-size:11.5px;color:var(--note);margin-left:8px;">JLPT N4</span></div>
+                        <div class="hw-info-meta">travel / journey（旅行＝trip）<br />1タップで音声再生・単語帳に保存</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- TAB 2: スクショ・写真スキャン ➔ パッと検索結果 -->
+              <div class="p1-pane" id="p1PaneSs">
+                <div class="ss-flow">
+                  <div class="ss-mock">
+                    <div class="ss-scan-line" id="ssScanLine"></div>
+                    <div class="ss-mock-cap"><span>SCREENSHOT</span><span>OCR</span></div>
+                    <button class="ss-word-btn is-locked" onclick="scanSsWord('季節限定', this)">季節限定</button>
+                    <button class="ss-word-btn" onclick="scanSsWord('抹茶ラテ', this)">抹茶ラテ</button>
+                    <button class="ss-word-btn" onclick="scanSsWord('お持ち帰り', this)">お持ち帰り可</button>
+                  </div>
+
+                  <div class="hw-flow-arrow is-hit" id="ssFlowArrow">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="14,6 20,12 14,18"/></svg>
+                  </div>
+
+                  <div class="hw-result-panel is-hit" id="ssResultPanel">
+                    <div style="font-size:10.5px;font-weight:800;color:var(--note);margin-bottom:6px;">画像から文字を読み取りました（左の文字をタップ可）</div>
+                    <div id="ssInfoBox">
+                      <div class="hw-info-title">季節限定（きせつげんてい）</div>
+                      <div class="hw-info-meta">Seasonal limited ／ 계절 한정 ／ 季節限定<br />お店のメニューやSNSのスクショからそのまま辞書へ</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- TAB 3: テキスト内なぞり辞書 -->
+              <div class="p1-pane" id="p1PaneHl">
+                <div class="hl-text-card">
+                  <div style="font-size:11px;font-weight:800;color:var(--muted);margin-bottom:6px;">Stage 6 テキスト画面（わからない言葉をなぞる・タップする）</div>
+                  <div class="hl-sentence">
+                    きのう<span class="hl-word" onclick="triggerHlWord('友達', this)">友達</span>と<span class="hl-word is-dragged" onclick="triggerHlWord('食べた', this)">食べた</span>ラーメンがとても<span class="hl-word" onclick="triggerHlWord('おいしかった', this)">おいしかった</span>です。
+                  </div>
+                </div>
+                <div class="hl-popup" id="hlPopupBox">
+                  <div class="hl-popup-bar">
+                    <span style="font-size:11px;font-weight:800;color:var(--note);" id="hlFormNote">なぞった「食べた」から辞書形を自動復元</span>
+                    <button class="hl-save-btn" id="hlSaveBtn" onclick="toggleHlSave()">☆ マイリストに保存</button>
+                  </div>
+                  <div id="hlMeaningBody">
+                    <div class="hw-info-title">食べる（たべる）<span style="font-size:11.5px;color:var(--note);margin-left:8px;">JLPT N5</span></div>
+                    <div class="hw-info-meta">to eat ／ 먹다 ／ 吃（6言語対応・ネイティブ音声つき）</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- POINT 02 -->
+        <div class="point-row is-rev js-reveal">
+          <div class="point-copy">
+            <div class="point-num-line">
+              <span class="point-num en">02</span>
+              <span class="point-rule"></span>
+              <span class="point-kicker en">PERSONALIZED TEXTBOOK</span>
+            </div>
+            <h3 class="point-title jp-display">学生・社会人・旅行。<br />あなたの生活に合わせて教科書が変わる。</h3>
+            <p class="point-desc">
+              「社会人なのに学校の例文ばかり…」そんなミスマッチをなくしました。自分の立場と1回の勉強時間（25分／50分）を選ぶだけで、全78レッスンの会話質問が、今日から自分のことを話せる内容に変わります。
+            </p>
+            <ul class="point-sublist">
+              <li>「社会人・学生・旅行・暮らし」を選ぶだけで全78レッスンが変化</li>
+              <li>1回の学習ペース（25分／50分）や印刷用スライドPDFも自動調整</li>
+              <li>英語だけでなく6言語以上で細かいニュアンスまでわかる</li>
+            </ul>
+          </div>
+
+          <div class="point-demo">
+            <div class="ed-box">
+              <div class="ed-box-head">
+                <span class="ed-box-label en">LIFESTYLE PROFILE SWITCH</span>
+                <span style="font-size:11.5px;color:var(--muted);font-weight:700;">タブで切替できます</span>
+              </div>
+              <div class="ed-tabs">
+                <button class="ed-tab active" onclick="pickLife('worker', this)">社会人（50分）</button>
+                <button class="ed-tab" onclick="pickLife('student', this)">学生（25分）</button>
+                <button class="ed-tab" onclick="pickLife('travel', this)">日本旅行</button>
+                <button class="ed-tab" onclick="pickLife('life', this)">暮らし・趣味</button>
+              </div>
+              <div class="ed-quote-box" id="lifeBox">
+                <div style="font-size:11px;font-weight:800;color:var(--note);margin-bottom:6px;">Stage 4「自分のことを話そう！」— 社会人モード</div>
+                <div style="font-size:16px;font-weight:900;color:var(--navy);line-height:1.6;">「普段はオフィスに行きますか？それとも在宅ワークですか？」</div>
+                <div style="font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.7;">関連テーマ：通勤・同僚とのランチ・有給休暇・週末の過ごし方。初日から自分の実生活を日本語で話せるようになります。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- POINT 03 -->
+        <div class="point-row js-reveal">
+          <div class="point-copy">
+            <div class="point-num-line">
+              <span class="point-num en">03</span>
+              <span class="point-rule"></span>
+              <span class="point-kicker en">3-STYLE TRANSLATION</span>
+              <span class="soon-tag">準備中</span>
+            </div>
+            <h3 class="point-title jp-display">「これ、日本語で何と言う？」<br />丁寧・ふつう・カジュアルの3通りに変換。</h3>
+            <p class="point-desc">
+              言いたいことを入れるだけで、「職場での丁寧な言い方」「お店のふつうの言い方」「友達とのカジュアルな言い方」の3パターンをすぐ提案。相手に合わせて自然な日本語を使い分けられます。
+            </p>
+            <ul class="point-sublist">
+              <li>言いたい言葉を入れるだけで3スタイルへ一瞬で変換 <span class="soon-tag">準備中</span></li>
+              <li>ロボット感のない自然なネイティブ音声つき</li>
+              <li>AI会話・瞬間スピーキング・3秒録音シャドーイングも搭載予定 <span class="soon-tag">準備中</span></li>
+            </ul>
+          </div>
+
+          <div class="point-demo">
+            <div class="ed-box">
+              <div class="ed-box-head" style="margin-bottom:16px;">
+                <span class="ed-box-label en">3-STYLE CONVERTER <span class="soon-tag" style="margin-left:6px;">準備中</span></span>
+                <span style="font-size:11.5px;color:var(--muted);font-weight:700;">入力または例文で試せます</span>
+              </div>
+
+              <div class="p3-input-bar">
+                <input id="p3Input" type="text" value="ちょっと遅れます" placeholder="これ、日本語で何と言う？" onkeydown="if(event.key==='Enter') runP3Convert()" />
+                <button class="p3-go-btn" onclick="runP3Convert()">3通りに変換 →</button>
+              </div>
+              <div class="p3-presets">
+                <button class="p3-preset active" onclick="pickP3Preset('ちょっと遅れます', this)">ちょっと遅れます</button>
+                <button class="p3-preset" onclick="pickP3Preset('おすすめはどれですか？', this)">おすすめはどれ？</button>
+                <button class="p3-preset" onclick="pickP3Preset('ありがとう', this)">ありがとう</button>
+              </div>
+              <div class="style-list" id="edStyleList"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- POINT 04: 毎日ニュース・コラム・YouTube連動 -->
+        <div class="point-row is-rev js-reveal">
+          <div class="point-copy">
+            <div class="point-num-line">
+              <span class="point-num en">04</span>
+              <span class="point-rule"></span>
+              <span class="point-kicker en">NEWS, COLUMNS &amp; YOUTUBE</span>
+              <span class="soon-tag">準備中</span>
+            </div>
+            <h3 class="point-title jp-display">毎日1分のニュースとコラム。<br />YouTube動画で耳からも覚えられる。</h3>
+            <p class="point-desc">
+              日本の身近なニュースを「やさしい・ふつう・上級」の3レベルで毎日読めます。単語帳に保存した言葉が記事の中で光るほか、気になる表現はコラムやYouTube動画で音声つきで確認できます。
+            </p>
+            <ul class="point-sublist">
+              <li>毎日1分ニュース（レベル切替＆保存した単語が光る） <span class="soon-tag">準備中</span></li>
+              <li>「了解 vs 承知」など使い分けがわかるニュアンスコラム <span class="soon-tag">準備中</span></li>
+              <li>ニュースやコラムをYouTube動画で聞き流し・復習できる <span class="soon-tag">準備中</span></li>
+            </ul>
+          </div>
+
+          <div class="point-demo">
+            <div class="ed-box">
+              <div class="ed-box-head">
+                <span class="ed-box-label en">3-LEVEL NEWS &amp; YOUTUBE LINK <span class="soon-tag" style="margin-left:6px;">準備中</span></span>
+                <span style="font-size:11.5px;color:var(--muted);font-weight:700;">レベル切替できます</span>
+              </div>
+              <div class="ed-tabs">
+                <button class="ed-tab active" onclick="pickNews('easy', this)">やさしい（N5–N4）</button>
+                <button class="ed-tab" onclick="pickNews('mid', this)">ふつう（N3）</button>
+                <button class="ed-tab" onclick="pickNews('adv', this)">上級（N2–N1）</button>
+              </div>
+              <div class="ed-quote-box" id="newsEdBox">
+                <div style="font-size:11px;font-weight:800;color:var(--note);margin-bottom:6px;">今日の1分ニュース｜冬の京都・あったかグルメ特集</div>
+                <div style="font-size:14.5px;line-height:1.95;color:var(--ink);font-weight:600;">
+                  ことしの冬、京都で<span class="news-hl">あたたかい</span>うどんや抹茶スイーツが人気です。たくさんの<span class="news-hl">旅行客</span>が冬の景色を<span class="news-hl">楽しんで</span>います。
+                </div>
+                <div style="margin-top:8px;font-size:11.5px;color:var(--muted);">※ マーカー部分＝あなたのマイリスト保存単語（理解クイズ3問・朗読音声つき）</div>
+              </div>
+
+              <div class="media-link-row">
+                <div class="media-mini-card">
+                  <div class="media-mini-ico">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                  </div>
+                  <div>
+                    <div style="font-size:10.5px;font-weight:800;color:var(--note);">ニュアンスコラム</div>
+                    <div style="font-size:12.5px;font-weight:900;color:var(--navy);line-height:1.4;">「了解しました」vs「承知しました」</div>
+                  </div>
+                </div>
+                <div class="media-mini-card">
+                  <div class="media-mini-ico yt">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+                  </div>
+                  <div>
+                    <div style="font-size:10.5px;font-weight:800;color:var(--note);">YouTube動画で確認</div>
+                    <div style="font-size:12.5px;font-weight:900;color:var(--navy);line-height:1.4;">1分シャドーイング＆ネイティブ解説</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- POINT 05: 今週のお題・選択式アンケート -->
+        <div class="point-row js-reveal">
+          <div class="point-copy">
+            <div class="point-num-line">
+              <span class="point-num en">05</span>
+              <span class="point-rule"></span>
+              <span class="point-kicker en">WEEKLY TOPIC &amp; POLL</span>
+              <span class="soon-tag">準備中</span>
+            </div>
+            <h3 class="point-title jp-display">1タップで参加できる「今週のお題」。<br />世界中の学習者と楽しく続く。</h3>
+            <p class="point-desc">
+              ひとりだと飽きやすい日本語学習を楽しく続けるための、週1回アンケートコーナー。忙しい日も1タップで投票でき、毎週月曜の結果発表やみんなのひとことを見ながら自然に続けられます。
+            </p>
+            <ul class="point-sublist">
+              <li>毎週変わるテーマに1タップで投票（毎週月曜に結果発表） <span class="soon-tag">準備中</span></li>
+              <li>選んだ理由を日本語で1行書いてアウトプット練習 <span class="soon-tag">準備中</span></li>
+              <li>リクエスト投票が多いテーマから新しい教材を追加 <span class="soon-tag">準備中</span></li>
+            </ul>
+          </div>
+
+          <div class="point-demo">
+            <div class="ed-box">
+              <div class="ed-box-head">
+                <span class="ed-box-label en">WEEKLY POLL PREVIEW <span class="soon-tag" style="margin-left:6px;">準備中</span></span>
+                <span style="font-size:11.5px;color:var(--note);font-weight:800;" id="pollTotalLbl">投票 128件（クリックして投票体験）</span>
+              </div>
+              <div class="poll-q">今週のお題：日本に行ったら、最初に食べたいものは？</div>
+              <div class="poll-options" id="pollOptions">
+                <button class="poll-opt is-top" onclick="votePoll(0)">
+                  <span class="poll-bar-bg" style="width:44%;"></span>
+                  <span class="poll-opt-inner"><span>1. ラーメン</span><span class="poll-pct en">44%</span></span>
+                </button>
+                <button class="poll-opt" onclick="votePoll(1)">
+                  <span class="poll-bar-bg" style="width:31%;"></span>
+                  <span class="poll-opt-inner"><span>2. お寿司</span><span class="poll-pct en">31%</span></span>
+                </button>
+                <button class="poll-opt" onclick="votePoll(2)">
+                  <span class="poll-bar-bg" style="width:15%;"></span>
+                  <span class="poll-opt-inner"><span>3. お好み焼き・たこ焼き</span><span class="poll-pct en">15%</span></span>
+                </button>
+                <button class="poll-opt" onclick="votePoll(3)">
+                  <span class="poll-bar-bg" style="width:10%;"></span>
+                  <span class="poll-opt-inner"><span>4. 抹茶スイーツ</span><span class="poll-pct en">10%</span></span>
+                </button>
+              </div>
+              <div class="poll-foot">
+                <span id="pollStatusTxt">※ 好きな選択肢を押すとリアルタイム集計のイメージが見られます</span>
+                <span style="color:var(--navy);font-weight:800;">毎週月曜 結果発表</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 学習メニュー ＆ 全メニュー一覧（画像2枚目のシャープ枠＋単色線画を8本柱へ拡充！） -->
+  <section class="sh-features-sec" id="menu">
+    <div class="sh-sec-inner">
+      <div class="sh-marker-head js-reveal">
+        <div class="sh-eyebrow en">LEARNING MENU</div>
+        <h2 class="sh-marker-title jp-display">学習メニュー</h2>
+        <p class="sh-marker-sub">基礎からJLPT・実践会話・毎日メディア・辞書＆授業連動まで、迷わず開ける8つのメニュー。</p>
+      </div>
+
+      <!-- 画像2枚目と完全統一の8本柱シャープ枠カード（4列×2段・絵文字ゼロ・単色線画SVG） -->
+      <div class="sh-4col-grid js-reveal">
+        <div class="sh-sharp-card">
+          <h3>テキスト<br />Stage 1〜14</h3>
+          <svg class="sh-line-art" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 22h24a10 10 0 0 1 10 10v44a8 8 0 0 0-8-8H18V22z"/>
+            <path d="M78 22H54a10 10 0 0 0-10 10v44a8 8 0 0 1 8-8h26V22z"/>
+            <line x1="26" y1="36" x2="40" y2="36"/><line x1="26" y1="46" x2="38" y2="46"/>
+            <line x1="58" y1="36" x2="70" y2="36"/><line x1="58" y1="46" x2="68" y2="46"/>
+          </svg>
+          <p>ゼロから段階的に学べる全78レッスン。日常会話・旅行・ディスカッションまで自分の暮らしに合わせて最適化。</p>
+          <div class="sh-sharp-note">※全レッスン音声＆ふりがな切替つき</div>
+        </div>
+
+        <div class="sh-sharp-card">
+          <h3>音声つき<br />フラッシュカード</h3>
+          <svg class="sh-line-art" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="16" y="28" width="52" height="44" rx="4"/>
+            <path d="M28 28v-8a4 4 0 0 1 4-4h44a4 4 0 0 1 4 4v36a4 4 0 0 1-4 4h-8"/>
+            <path d="M34 48h16M42 40v16"/>
+          </svg>
+          <p>2,217語と動詞活用をリズムよく暗記。多言語の切り替えに対応し、苦手な語は★1タップでマイリスト保存。</p>
+          <div class="sh-sharp-note">※テキスト★保存とリアルタイム同期</div>
+        </div>
+
+        <div class="sh-sharp-card">
+          <h3>かな・漢字<br />ライティング</h3>
+          <svg class="sh-line-art" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="16" y="18" width="52" height="58" rx="4"/>
+            <line x1="42" y1="18" x2="42" y2="76" stroke-dasharray="4 5"/>
+            <line x1="16" y1="47" x2="68" y2="47" stroke-dasharray="4 5"/>
+            <path d="M56 64l22-22 6 6-22 22-9 3 3-9z" fill="#FFFFFF"/>
+          </svg>
+          <p>正しい書き順アニメーションを見ながら画面でなぞり練習。印刷して手書きできるドリルPDFもすぐ出力できます。</p>
+          <div class="sh-sharp-note">※ひらがな・カタカナ・N5〜N1漢字</div>
+        </div>
+
+        <div class="sh-sharp-card">
+          <h3>JLPT N5〜N1<br />合格対策</h3>
+          <svg class="sh-line-art" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 74h16V58h16V42h16V26h14"/>
+            <polyline points="18,74 80,74"/>
+            <path d="M32 24l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/>
+          </svg>
+          <p>語彙10,827語・文法612項目・読解・聴解・全50回模擬試験まで全35教材を完備。試験日カウントダウンつき。</p>
+          <div class="sh-sharp-note">※レベル別＆勉強方法別の2方式対応</div>
+        </div>
+
+        <div class="sh-sharp-card">
+          <h3>ビジネス敬語・<br />苦手克服ドリル</h3>
+          <svg class="sh-line-art" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="48" cy="48" r="30"/>
+            <circle cx="48" cy="48" r="18"/>
+            <circle cx="48" cy="48" r="6" fill="currentColor"/>
+            <path d="M72 24L52 44"/>
+          </svg>
+          <p>「は・が」助詞・動詞活用・オノマトペから、職場ですぐ使える丁寧な言い換え・ビジネスメール表現まで集中的に特訓。</p>
+          <div class="sh-sharp-note">※尊敬語・謙譲語・苦手7大テーマ</div>
+        </div>
+
+        <div class="sh-sharp-card">
+          <span class="soon-tag sh-card-soon">準備中</span>
+          <h3>AI会話・<br />瞬間スピーキング</h3>
+          <svg class="sh-line-art" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 26a6 6 0 0 1 6-6h38a6 6 0 0 1 6 6v24a6 6 0 0 1-6 6H36l-12 10V56h0a6 6 0 0 1-6-6V26z"/>
+            <path d="M68 42h6a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6h-2v8l-10-8H48"/>
+            <line x1="30" y1="34" x2="54" y2="34"/><line x1="30" y1="43" x2="46" y2="43"/>
+          </svg>
+          <p>丁寧・ふつう・カジュアルの3スタイル変換、AIロールプレイ、お買い物疑似体験、AI日記添削で話す力を鍛えます。</p>
+          <div class="sh-sharp-note">※3秒録音シャドーイング・聞き流し予定</div>
+        </div>
+
+        <div class="sh-sharp-card">
+          <span class="soon-tag sh-card-soon">準備中</span>
+          <h3>毎日ニュース・<br />動画・今週のお題</h3>
+          <svg class="sh-line-art" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="16" y="20" width="64" height="44" rx="4"/>
+            <polygon points="43,34 57,42 43,50" fill="currentColor" stroke="none"/>
+            <line x1="22" y1="74" x2="52" y2="74"/><line x1="60" y1="74" x2="76" y2="74"/>
+          </svg>
+          <p>3レベル切替の毎日ニュース、ニュアンス比較コラム、連動YouTube動画、毎週の選択式アンケートで楽しく継続。</p>
+          <div class="sh-sharp-note">※マイ単語ハイライト＆月曜結果発表</div>
+        </div>
+
+        <div class="sh-sharp-card">
+          <h3>多言語辞書・<br />復習・授業連動</h3>
+          <svg class="sh-line-art" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="42" cy="42" r="22"/>
+            <line x1="58" y1="58" x2="78" y2="78" stroke-width="3.2"/>
+            <line x1="34" y1="42" x2="50" y2="42"/><line x1="42" y1="34" x2="42" y2="50"/>
+          </svg>
+          <p>どこでもなぞり辞書＆手書き・スクショ検索（準備中）、忘却曲線スマート復習、先生とのリアルタイム板書・宿題管理まで。</p>
+          <div class="sh-sharp-note">※Anki / Quizlet 単語帳移行にも対応</div>
+        </div>
+      </div>
+
+      <!-- 全メニューカタログ（5タブ・未公開のみ控えめな「準備中」ラベル） -->
+      <div class="sh-lesson-catalog js-reveal" id="lessons">
+        <div class="sh-cat-header">
+          <div>
+            <div style="font-size:11.5px;font-weight:800;color:var(--note);letter-spacing:0.12em;" class="en">FULL LEARNING MENU</div>
+            <h3 class="jp-display" style="font-size:22px;font-weight:900;color:var(--navy);margin-top:2px;">各レッスン・全機能メニュー一覧</h3>
+          </div>
+          <div class="sh-cat-tabs">
+            <button class="sh-cat-tab active" onclick="switchCatalog('basics', this)">基礎</button>
+            <button class="sh-cat-tab" onclick="switchCatalog('practice', this)">実践・会話</button>
+            <button class="sh-cat-tab" onclick="switchCatalog('jlpt', this)">JLPT N5〜N1</button>
+            <button class="sh-cat-tab" onclick="switchCatalog('media', this)">毎日メディア</button>
+            <button class="sh-cat-tab" onclick="switchCatalog('tools', this)">辞書・復習・授業</button>
+          </div>
+        </div>
+        <div class="sh-lesson-grid" id="lessonGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 目標に合わせて選べる3コース（v1継承） -->
+  <section class="sh-compare-sec" id="courses">
+    <div class="sh-marker-head js-reveal">
+      <h2 class="sh-marker-title jp-display">目標に合わせて選べるコース</h2>
+      <p class="sh-marker-sub">ゼロからの基礎固めも、JLPT合格も、仕事で使える敬語も。自分のペースで続けられます。</p>
+    </div>
+
+    <div class="sh-compare-grid js-reveal">
+      <div class="sh-track-col">
+        <div style="font-size:12px;font-weight:800;color:var(--muted);margin-bottom:6px;" class="en">STEP 1</div>
+        <h3>基礎マスター</h3>
+        <p style="font-size:13px;color:var(--muted);">ゼロから日常会話の土台づくり</p>
+        <ul class="sh-track-list">
+          <li><span>✓ ひらがな・カタカナ書き順</span></li>
+          <li><span>✓ Stage 1〜14 全78レッスン</span></li>
+          <li><span>✓ 基本単語 2,217語カード</span></li>
+          <li><span>✓ 助詞・活用・オノマトペ特訓</span></li>
+        </ul>
+        <button class="sh-pill-cta navy" onclick="openAuthModal('signup')">基礎を無料で試す</button>
+      </div>
+
+      <div class="sh-track-col is-featured">
+        <span class="sh-feat-ribbon">一番人気・全分野完全収録</span>
+        <h3>JLPT N5〜N1 合格対策</h3>
+        <p style="font-size:13px;opacity:0.88;">語彙・文法・読解・聴解・全50回模試</p>
+        <ul class="sh-track-list">
+          <li><span>★ 語彙フラッシュカード 10,827語</span></li>
+          <li><span>★ 文法テキスト 612項目（自然な例文）</span></li>
+          <li><span>★ 穴埋め・読解・聴解 6,112問</span></li>
+          <li><span>★ 本番形式 模擬試験 N1〜N5 各10回</span></li>
+        </ul>
+        <button class="sh-pill-cta accent" onclick="openAuthModal('signup')">JLPTコースを見る →</button>
+      </div>
+
+      <div class="sh-track-col">
+        <div style="font-size:12px;font-weight:800;color:var(--muted);margin-bottom:6px;" class="en">STEP 3</div>
+        <h3>実践・メディア・授業</h3>
+        <p style="font-size:13px;color:var(--muted);">生きた日本語とプロ講師レッスン</p>
+        <ul class="sh-track-list">
+          <li><span>✓ ビジネス敬語・メール実践</span></li>
+          <li><span>✓ 毎日1分の3レベルニュース</span><span class="soon-tag">準備中</span></li>
+          <li><span>✓ AI会話・瞬間スピーキング</span><span class="soon-tag">準備中</span></li>
+          <li><span>✓ 先生との板書・宿題連動</span><span class="soon-tag">準備中</span></li>
+        </ul>
+        <button class="sh-pill-cta navy" onclick="openAuthModal('signup')">実践メニューを見る</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. 他社との違い（超シンプル4行）＆ 先生の方へ -->
+  <section class="summary-sec" id="teachers">
+    <div class="sh-marker-head js-reveal" style="margin-bottom:36px;">
+      <h2 class="sh-marker-title jp-display">他社アプリとの違い</h2>
+      <p class="sh-marker-sub">「英語だけ」「単語だけ」を解消し、母国語での理解から実践まで1つにまとめました。</p>
+    </div>
+
+    <div class="diff-table-wrap js-reveal">
+      <table class="diff-table">
+        <thead>
+          <tr>
+            <th>比較項目</th>
+            <th class="col-main">日本語アプリ</th>
+            <th>大手オールインワン系</th>
+            <th>単語帳・暗記アプリ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>対応言語（母国語解説）</td>
+            <td class="col-main">◎ 6言語以上に対応</td>
+            <td>英語のみ</td>
+            <td>英語のみ・自作</td>
+          </tr>
+          <tr>
+            <td>なぞり辞書・手書き漢字検索</td>
+            <td class="col-main">◎ なぞり辞書完備 ＋ 手書き（準備中）</td>
+            <td>✕</td>
+            <td>✕</td>
+          </tr>
+          <tr>
+            <td>属性別パーソナライズ教材</td>
+            <td class="col-main">◎ 社会人・学生・旅行で自動最適化</td>
+            <td>✕ 画一テキスト</td>
+            <td>✕</td>
+          </tr>
+          <tr>
+            <td>JLPT全35教材・敬語・手書きPDF</td>
+            <td class="col-main">◎ すべて1つに収録</td>
+            <td>△ 一部のみ</td>
+            <td>✕</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="teacher-box js-reveal">
+      <div>
+        <div class="en" style="font-size:11.5px;font-weight:800;letter-spacing:0.16em;color:var(--note);">FOR JAPANESE TEACHERS <span class="soon-tag" style="margin-left:8px;">準備中</span></div>
+        <h3 class="jp-display">日本語教師の方へ：教材・板書・宿題を1画面に。</h3>
+        <p>
+          全StageのA4横スライドPDF、生徒の立場に自動連動する先生用カンペ台本、ペンタブ対応のリアルタイム共有黒板と日付別アルバムまで。授業準備の負担を減らし、教えることに集中できる環境をご用意しています。
+        </p>
+      </div>
+      <div>
+        <button class="sh-pill-cta navy" onclick="openAuthModal('teacher')">先生向け案内を見る →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div style="display:flex;align-items:center;gap:9px;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFE85C" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+          <span class="sk-logo-jp-text" style="font-size:20px;">日本語アプリ</span>
+        </div>
+        <div style="font-size:12px;margin-top:6px;opacity:0.78;">日本語を、もっと面白く。</div>
+      </div>
+      <div class="footer-links">
+        <a href="#pickup">おすすめ情報</a>
+        <a href="#points">5つの特徴</a>
+        <a href="#menu">学習メニュー</a>
+        <a href="#courses">コース・JLPT</a>
+        <a href="#teachers">先生の方へ</a>
+        <a href="#" onclick="openAuthModal('login');return false;">ログイン</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LOGIN MODAL -->
+  <div class="modal-backdrop" id="authModal" onclick="if(event.target===this) closeAuthModal()">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeAuthModal()" aria-label="閉じる">✕</button>
+      <div style="font-size:11px;font-weight:800;color:var(--note);letter-spacing:0.12em;">日本語アプリ</div>
+      <h3 id="authTitle" class="jp-display" style="font-size:21px;font-weight:900;color:var(--navy);margin-top:4px;">生徒ログイン</h3>
+      <p id="authSub" style="font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.7;">登録なしでも一部を体験できます。生徒IDでログインすると進捗とマイリストが自動同期されます。</p>
+      <div id="preloginModalErr" class="modal-err"></div>
+      <form onsubmit="event.preventDefault(); handlePreloginModalSubmit();">
+        <input id="preloginIdInput" class="modal-field" type="text" placeholder="生徒ID（例：0001）" autocomplete="username" />
+        <input id="preloginPassInput" class="modal-field" type="password" placeholder="パスワード" autocomplete="current-password" />
+        <button type="submit" class="sh-pill-cta accent" style="margin-top:16px;">ログインして学習画面へ →</button>
+      </form>
+      <button type="button" class="sh-pill-cta navy" style="margin-top:10px;background:#FFFFFF;color:var(--navy);border:1.5px solid var(--navy);" onclick="openGuestPortal()">ログインなしで体験する</button>
+    </div>
+  </div>
+
+  </div><!-- /#prelogin-lp-root -->
+
+  <script>
+    window.addEventListener('scroll', () => {
+      document.getElementById('skHeader').classList.toggle('is-compact', window.scrollY > 50);
+    });
+
+    const revObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-in');
+          if (e.target.querySelector('#edHwCanvas') && !e.target.dataset.hwPlayed) {
+            e.target.dataset.hwPlayed = '1';
+            autoDrawDemoKanji();
+          }
+        }
+      });
+    }, { threshold: 0.16 });
+    document.querySelectorAll('.js-reveal').forEach(el => revObs.observe(el));
+
+    // Opening
+    let opTimers = [];
+    function playLogoOpening() {
+      if (!document.body.classList.contains('prelogin-unlocked')) return;
+      opTimers.forEach(t => clearTimeout(t)); opTimers = [];
+      const stage = document.getElementById('opStage');
+      if (!stage) return;
+      document.body.classList.remove('is-revealed');
+      stage.className = 'op-stage is-active';
+      stage.innerHTML = `
+        <div class="op-logo-curtain" id="opLC">
+          <div class="op-lc-half op-lc-top"></div>
+          <div class="op-lc-half op-lc-bot"></div>
+          <div class="op-lc-center">
+            <svg width="76" height="76" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <rect class="b1" x="8" y="8" width="48" height="48" rx="10" fill="#283655"/>
+              <path class="road-draw" d="M21 43.5A3.5 3.5 0 0 1 24.5 40H43M24.5 18H43v28H24.5A3.5 3.5 0 0 1 21 42.5v-21A3.5 3.5 0 0 1 24.5 18z" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle class="s2" cx="46" cy="18" r="4.5" fill="#F28C28"/>
+            </svg>
+            <div class="op-lc-word op-logo-jp-word">日本語アプリ</div>
+            <div class="op-lc-sub">日本語を、もっと面白く。</div>
+          </div>
+        </div>`;
+      opTimers.push(setTimeout(() => { const el = document.getElementById('opLC'); if (el) el.classList.add('is-play'); }, 30));
+      opTimers.push(setTimeout(() => { const el = document.getElementById('opLC'); if (el) el.classList.add('is-split'); document.body.classList.add('is-revealed'); }, 880));
+      opTimers.push(setTimeout(() => stage.classList.remove('is-active'), 1700));
+    }
+    window.playLogoOpening = playLogoOpening;
+
+    const langs = ['JP / 6言語', 'English', '한국어', '繁體中文', '廣東話', '简体中文', 'Français'];
+    let langIdx = 0;
+    function cycleLang(btn) { langIdx = (langIdx + 1) % langs.length; btn.textContent = langs[langIdx]; }
+
+    function setTheme(mode) {
+      const isRed = mode === 'red';
+      document.body.classList.toggle('theme-red', isRed);
+      document.body.classList.toggle('theme-yellow', !isRed);
+    }
+
+    // Hero 1-line phrase bar
+    function runMixPhrase() {
+      const q = (document.getElementById('mixPhraseIn').value || '').trim() || 'ちょっと遅れます';
+      const out = document.getElementById('mixPhraseOut');
+      out.innerHTML = `
+        <div style="font-weight:900;color:var(--navy);margin-bottom:4px;">「${q}」の3レベル言い換え <span class="soon-tag" style="margin-left:6px;">準備中</span></div>
+        <div><strong>丁寧（職場）：</strong>申し訳ございません、5分ほど遅れてしまいそうです。</div>
+        <div><strong>ふつう：</strong>すみません、少し遅れます！　／　<strong>カジュアル：</strong>ごめん、ちょっと遅れる！</div>`;
+      out.classList.add('is-open');
+    }
+
+    // Carousel (v1継承)
+    let skPos = 1;
+    function shiftSkCards(dir) {
+      const track = document.getElementById('skCardsTrack');
+      if (dir > 0) track.appendChild(track.firstElementChild);
+      else track.prepend(track.lastElementChild);
+      skPos = ((skPos - 1 + dir + 6) % 6) + 1;
+      document.getElementById('skCounter').innerHTML = `${skPos} <span>— 6</span>`;
+    }
+
+    // Point 01: 3 Search Methods (Handwriting w/ Moving Pencil, Screenshot Scan, Highlight Drag Dict)
+    let activeP1Tab = 'hw';
+    function switchP1Tab(key, btn) {
+      activeP1Tab = key;
+      btn.parentElement.querySelectorAll('.ed-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      ['hw', 'ss', 'hl'].forEach(k => {
+        const id = k === 'hw' ? 'p1PaneHw' : k === 'ss' ? 'p1PaneSs' : 'p1PaneHl';
+        document.getElementById(id).classList.toggle('active', k === key);
+      });
+      replayActiveP1();
+    }
+    function replayActiveP1() {
+      if (activeP1Tab === 'hw') autoDrawDemoKanji();
+      else if (activeP1Tab === 'ss') scanSsWord('季節限定', document.querySelector('#p1PaneSs .ss-word-btn'));
+      else triggerHlWord('食べた', document.querySelectorAll('#p1PaneHl .hl-word')[1]);
+    }
+
+    // Tab 1: Handwriting Canvas with Live Moving Pencil SVG -> Instant Search Pop
+    const hwCanvas = document.getElementById('edHwCanvas');
+    const hwCtx = hwCanvas.getContext('2d');
+    const hwPencil = document.getElementById('hwPencilSvg');
+    hwCtx.lineCap = 'round'; hwCtx.lineJoin = 'round'; hwCtx.strokeStyle = '#283655'; hwCtx.lineWidth = 4.8;
+    let hwDown = false, hwStrokes = 0, hwRaf = null;
+    function getPt(e) {
+      const r = hwCanvas.getBoundingClientRect();
+      return { x: (e.clientX - r.left) * (hwCanvas.width / r.width), y: (e.clientY - r.top) * (hwCanvas.height / r.height) };
+    }
+    hwCanvas.addEventListener('pointerdown', e => {
+      if (hwRaf) cancelAnimationFrame(hwRaf);
+      hwPencil.classList.remove('is-writing');
+      hwDown = true; const p = getPt(e); hwCtx.beginPath(); hwCtx.moveTo(p.x, p.y); hwCanvas.setPointerCapture(e.pointerId);
+    });
+    hwCanvas.addEventListener('pointermove', e => { if (!hwDown) return; const p = getPt(e); hwCtx.lineTo(p.x, p.y); hwCtx.stroke(); });
+    hwCanvas.addEventListener('pointerup', () => {
+      if (!hwDown) return; hwDown = false; hwStrokes++;
+      showHwHit('旅');
+    });
+    function clearHwPad() {
+      if (hwRaf) cancelAnimationFrame(hwRaf);
+      hwCtx.clearRect(0, 0, hwCanvas.width, hwCanvas.height);
+      hwPencil.classList.remove('is-writing');
+      hwStrokes = 0;
+    }
+    function autoDrawDemoKanji() {
+      clearHwPad();
+      const panel = document.getElementById('hwResultPanel');
+      const arrow = document.getElementById('hwFlowArrow');
+      const status = document.getElementById('hwStatusLine');
+      panel.classList.remove('is-hit');
+      panel.classList.add('is-loading');
+      arrow.classList.remove('is-hit');
+      status.textContent = '鉛筆で手書き中...';
+      hwPencil.classList.add('is-writing');
+
+      // Authentic 10-stroke order for 「旅」
+      const strokes = [
+        [[42, 22], [44, 38]],
+        [[18, 42], [66, 40]],
+        [[42, 58], [62, 58], [58, 114], [48, 126], [38, 118]],
+        [[44, 42], [36, 86], [20, 122]],
+        [[92, 18], [84, 44], [74, 58]],
+        [[86, 38], [134, 36]],
+        [[102, 48], [90, 68], [76, 80]],
+        [[90, 66], [90, 126], [110, 112]],
+        [[128, 62], [108, 84]],
+        [[100, 74], [116, 104], [136, 128]]
+      ];
+      let sIdx = 0, segIdx = 0, t = 0;
+      function step() {
+        if (sIdx >= strokes.length) {
+          hwPencil.classList.remove('is-writing');
+          showHwHit('旅');
+          return;
+        }
+        const pts = strokes[sIdx];
+        const a = pts[segIdx], b = pts[segIdx + 1];
+        const prevT = t;
+        t = Math.min(1, t + 0.16);
+        const px = a[0] + (b[0] - a[0]) * prevT;
+        const py = a[1] + (b[1] - a[1]) * prevT;
+        const nx = a[0] + (b[0] - a[0]) * t;
+        const ny = a[1] + (b[1] - a[1]) * t;
+        hwCtx.beginPath(); hwCtx.moveTo(px, py); hwCtx.lineTo(nx, ny); hwCtx.stroke();
+        hwPencil.style.transform = `translate(${nx - 4}px, ${ny - 30}px)`;
+        if (t >= 1) {
+          t = 0; segIdx++;
+          if (segIdx >= pts.length - 1) { sIdx++; segIdx = 0; }
+        }
+        hwRaf = requestAnimationFrame(step);
+      }
+      hwRaf = requestAnimationFrame(step);
+    }
+    const hwInfo = {
+      '旅': ['旅（たび・りょ）', 'JLPT N4', 'travel / journey（旅行＝trip）<br />1タップで音声再生・マイリスト保存'],
+      '歩': ['歩（あるく・ほ）', 'JLPT N4', 'walk / step（散歩＝stroll）<br />1タップで音声再生・マイリスト保存'],
+      '語': ['語（ご・かたる）', 'JLPT N5', 'language / word（日本語＝Japanese）<br />関連熟語と例文をまとめて確認'],
+      '駅': ['駅（えき）', 'JLPT N5', 'station（駅前＝in front of station）<br />旅行・日常でよく使う定番漢字'],
+      '漢': ['漢（かん）', 'JLPT N4', 'Chinese character（漢字＝kanji）<br />書き順アニメーション・A4練習PDF連動']
+    };
+    function showHwHit(k) {
+      const panel = document.getElementById('hwResultPanel');
+      const arrow = document.getElementById('hwFlowArrow');
+      document.getElementById('hwStatusLine').textContent = '検索結果';
+      panel.classList.remove('is-loading');
+      panel.classList.remove('is-hit'); void panel.offsetWidth; panel.classList.add('is-hit');
+      arrow.classList.add('is-hit');
+      const d = hwInfo[k] || hwInfo['旅'];
+      document.getElementById('hwInfoBox').innerHTML = `
+        <div class="hw-big-kanji">${k}</div>
+        <div>
+          <div class="hw-info-title">${d[0]}<span style="font-size:11.5px;color:var(--note);margin-left:8px;">${d[1]}</span></div>
+          <div class="hw-info-meta">${d[2]}</div>
+        </div>
+      `;
+    }
+
+    // Tab 2: Screenshot / Photo Scan Demo
+    const ssDict = {
+      '季節限定': ['季節限定（きせつげんてい）', 'Seasonal limited ／ 계절 한정 ／ 季節限定<br />お店のメニューやSNSのスクショからそのまま辞書へ'],
+      '抹茶ラテ': ['抹茶ラテ（まっちゃラテ）', 'Matcha latte ／ 말차 라떼 ／ 抹茶拿鐵<br />カフェの看板や写真から読み方と意味を一瞬で確認'],
+      'お持ち帰り': ['お持ち帰り（おもちかえり）', 'Takeout / To go ／ 포장 ／ 外帶<br />街のサインを撮るだけで旅行中も安心']
+    };
+    function scanSsWord(word, btn) {
+      document.querySelectorAll('#p1PaneSs .ss-word-btn').forEach(b => b.classList.remove('is-locked'));
+      const line = document.getElementById('ssScanLine');
+      const panel = document.getElementById('ssResultPanel');
+      line.classList.remove('is-scanning'); void line.offsetWidth; line.classList.add('is-scanning');
+      panel.classList.remove('is-hit'); panel.classList.add('is-loading');
+      setTimeout(() => {
+        if (btn) btn.classList.add('is-locked');
+        const d = ssDict[word] || ssDict['季節限定'];
+        document.getElementById('ssInfoBox').innerHTML = `<div class="hw-info-title">${d[0]}</div><div class="hw-info-meta">${d[1]}</div>`;
+        panel.classList.remove('is-loading'); panel.classList.add('is-hit');
+      }, 420);
+    }
+
+    // Tab 3: In-Text Highlight Dictionary Demo
+    const hlDict = {
+      '食べた': ['なぞった「食べた」から辞書形を自動復元', '食べる（たべる）', 'JLPT N5', 'to eat ／ 먹다 ／ 吃（6言語対応・ネイティブ音声つき）'],
+      'おいしかった': ['なぞった「おいしかった」から辞書形を自動復元', 'おいしい', 'JLPT N5', 'delicious ／ 맛있다 ／ 好吃（形容詞の過去形も自動判定）'],
+      '友達': ['なぞった「友達」をその場で辞書表示', '友達（ともだち）', 'JLPT N5', 'friend ／ 친구 ／ 朋友（関連表現もまとめて表示）']
+    };
+    function triggerHlWord(word, el) {
+      document.querySelectorAll('#p1PaneHl .hl-word').forEach(w => w.classList.remove('is-dragged'));
+      void el.offsetWidth;
+      el.classList.add('is-dragged');
+      const d = hlDict[word] || hlDict['食べた'];
+      const pop = document.getElementById('hlPopupBox');
+      pop.style.animation = 'none'; void pop.offsetWidth; pop.style.animation = 'popHit 0.3s var(--ease)';
+      document.getElementById('hlFormNote').textContent = d[0];
+      document.getElementById('hlMeaningBody').innerHTML = `<div class="hw-info-title">${d[1]}<span style="font-size:11.5px;color:var(--note);margin-left:8px;">${d[2]}</span></div><div class="hw-info-meta">${d[3]}</div>`;
+      const btn = document.getElementById('hlSaveBtn');
+      btn.classList.remove('saved'); btn.textContent = '☆ マイリストに保存';
+    }
+    function toggleHlSave() {
+      const btn = document.getElementById('hlSaveBtn');
+      const on = btn.classList.toggle('saved');
+      btn.textContent = on ? '★ マイリストに保存しました' : '☆ マイリストに保存';
+    }
+
+    // Point 02: Lifestyle
+    const lifeMap = {
+      worker: ['Stage 4「自分のことを話そう！」— 社会人モード', '「普段はオフィスに行きますか？それとも在宅ワークですか？」', '関連テーマ：通勤・同僚とのランチ・有給休暇・週末の過ごし方。初日から自分の実生活を日本語で話せるようになります。'],
+      student: ['Stage 4「自分のことを話そう！」— 学生モード', '「学校では何を勉強していますか？放課後はよく何をしますか？」', '関連テーマ：キャンパス生活・サークル・アルバイト・テスト前の過ごし方。25分の集中ペースに最適化。'],
+      travel: ['Stage 4「自分のことを話そう！」— 日本旅行モード', '「次の日本旅行で一番行きたい街と、食べたいものは何ですか？」', '関連テーマ：ホテルチェックイン・電車移動・カフェ注文・お土産選びに直結するリアルな質問へ変化。'],
+      life: ['Stage 4「自分のことを話そう！」— 暮らし・趣味モード', '「休みの日はおうちでゆっくりしますか？よく行くお気に入りの場所は？」', '関連テーマ：料理・映画・カフェ巡り・家族との暮らしなど、自然な雑談が弾む質問構成。']
+    };
+    function pickLife(k, btn) {
+      btn.parentElement.querySelectorAll('.ed-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const d = lifeMap[k];
+      const box = document.getElementById('lifeBox');
+      box.style.animation = 'none'; void box.offsetWidth; box.style.animation = 'fadeSlide 0.28s var(--ease)';
+      box.innerHTML = `<div style="font-size:11px;font-weight:800;color:var(--note);margin-bottom:6px;">${d[0]}</div><div style="font-size:16px;font-weight:900;color:var(--navy);line-height:1.6;">${d[1]}</div><div style="font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.7;">${d[2]}</div>`;
+    }
+
+    // Point 03: 「これ、日本語で何と言う？」3-Style Converter
+    const p3Dict = {
+      'ちょっと遅れます': [
+        ['丁寧・職場', '', '申し訳ございません、5分ほど遅れてしまいそうです。'],
+        ['ふつう', 'mid', 'すみません、少し遅れます！'],
+        ['カジュアル', 'cas', 'ごめん、ちょっと遅れる！']
+      ],
+      'おすすめはどれですか？': [
+        ['丁寧・お店', '', 'よろしければ、本日のおすすめを教えていただけますか？'],
+        ['ふつう', 'mid', 'すみません、おすすめはどれですか？'],
+        ['カジュアル', 'cas', 'どれがいちばんおすすめ？']
+      ],
+      'ありがとう': [
+        ['丁寧・職場', '', 'お忙しいところ、誠にありがとうございます。'],
+        ['ふつう', 'mid', 'ありがとうございます、助かりました！'],
+        ['カジュアル', 'cas', 'ありがとう！めっちゃ助かった！']
+      ]
+    };
+    function pickP3Preset(text, btn) {
+      document.querySelectorAll('.p3-preset').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.getElementById('p3Input').value = text;
+      runP3Convert();
+    }
+    function runP3Convert() {
+      const q = (document.getElementById('p3Input').value || '').trim() || 'ちょっと遅れます';
+      const rows = p3Dict[q] || [
+        ['丁寧・職場', '', `恐れ入りますが、「${q}」についてお伝えいたします。`],
+        ['ふつう', 'mid', `すみません、${q}。`],
+        ['カジュアル', 'cas', `${q}ね！`]
+      ];
+      document.getElementById('edStyleList').innerHTML = rows.map(r => `
+        <div class="style-item"><span class="style-lbl ${r[1]}">${r[0]}</span><span style="font-size:13.5px;font-weight:700;color:var(--ink);">${r[2]}</span></div>
+      `).join('');
+    }
+    runP3Convert();
+
+    // Point 04: 3-Level News
+    const newsMap = {
+      easy: 'ことしの冬、京都で<span class="news-hl">あたたかい</span>うどんや抹茶スイーツが人気です。たくさんの<span class="news-hl">旅行客</span>が冬の景色を<span class="news-hl">楽しんで</span>います。',
+      mid: '今年の冬、京都では<span class="news-hl">体が温まる</span>京うどんや限定抹茶スイーツが注目を集めており、多くの<span class="news-hl">観光客</span>が冬の街歩きを<span class="news-hl">満喫して</span>います。',
+      adv: '厳冬期の京都では、出汁の効いた京うどんや季節限定の抹茶菓子が好評を博しており、国内外からの<span class="news-hl">訪日客</span>が風情ある冬景色を<span class="news-hl">堪能して</span>いる。'
+    };
+    function pickNews(lv, btn) {
+      btn.parentElement.querySelectorAll('.ed-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const box = document.getElementById('newsEdBox');
+      box.style.animation = 'none'; void box.offsetWidth; box.style.animation = 'fadeSlide 0.28s var(--ease)';
+      box.innerHTML = `
+        <div style="font-size:11px;font-weight:800;color:var(--note);margin-bottom:6px;">今日の1分ニュース｜冬の京都・あったかグルメ特集</div>
+        <div style="font-size:14.5px;line-height:1.95;color:var(--ink);font-weight:600;">${newsMap[lv]}</div>
+        <div style="margin-top:8px;font-size:11.5px;color:var(--muted);">※ マーカー部分＝あなたのマイリスト保存単語（理解クイズ3問・朗読音声つき）</div>
+      `;
+    }
+
+    // Point 06: Interactive Weekly Poll
+    const pollCounts = [56, 40, 19, 13];
+    const pollNames = ['1. ラーメン', '2. お寿司', '3. お好み焼き・たこ焼き', '4. 抹茶スイーツ'];
+    function votePoll(idx) {
+      pollCounts[idx] += 1;
+      const total = pollCounts.reduce((a, b) => a + b, 0);
+      const maxVal = Math.max(...pollCounts);
+      document.getElementById('pollTotalLbl').textContent = `投票 ${total}件（投票しました！）`;
+      document.getElementById('pollStatusTxt').textContent = `「${pollNames[idx].replace(/^\d+\.\s*/, '')}」に1票入りました。理由を日本語で1行投稿もできます。`;
+      const btns = document.querySelectorAll('#pollOptions .poll-opt');
+      btns.forEach((b, i) => {
+        const pct = Math.round((pollCounts[i] / total) * 100);
+        b.classList.toggle('is-voted', i === idx);
+        b.classList.toggle('is-top', pollCounts[i] === maxVal);
+        b.querySelector('.poll-bar-bg').style.width = pct + '%';
+        b.querySelector('.poll-pct').textContent = pct + '%';
+      });
+    }
+
+    // Full Menu Catalog (v1継承 + 5タブ + 未公開のみ控えめに「準備中」)
+    const catalogData = {
+      basics: [
+        { tag: 'Pre-Stage〜14', title: '段階式テキスト 全78レッスン', meta: '基礎ステップ・日常会話・旅行と日本生活・ディスカッション（属性別パーソナライズ対応）' },
+        { tag: '2,217語', title: '音声つきフラッシュカード', meta: '課連動・動詞活用・テーマ総復習の3部屋。テキスト★保存とリアルタイム同期' },
+        { tag: 'ライティング', title: 'かな・漢字書き順＆A4印刷PDF', meta: '書き順アニメーションを見ながら画面でなぞり練習。教科書体PDFも出力可能' },
+        { tag: '苦手克服', title: '助詞・動詞活用・オノマトペ特訓', meta: '「は・が・に・で・を」や動詞活用、オノマトペ図鑑をピンポイント克服' },
+        { tag: '苦手克服+', soon: true, title: '数字助数詞・自他動詞・授受マップ', meta: '日付・助数詞、開く/開けるペア、あげる/くれる/もらう矢印マップ、あいまい表現' },
+        { tag: 'カスタムPDF', soon: true, title: 'マイリスト連動・自分専用練習帳PDF', meta: '苦手な漢字や仮名だけを自動抽出し、世界に1冊のA4手書き練習シートを生成' }
+      ],
+      practice: [
+        { tag: 'ビジネス', title: 'ビジネス敬語・メール実践道場', meta: '尊敬語・謙譲語・丁重語の使い分けから、クッション言葉・社内外メールまで実践習得' },
+        { tag: 'AI会話', soon: true, title: 'AIロールプレイ会話（返信ヒント付）', meta: 'カフェ・旅行・職場をAIと会話練習。3スタイル比較や音声入力にも対応予定' },
+        { tag: '発話トレ', soon: true, title: '瞬間スピーキング（モザイク解除）', meta: '母国語を見てパッと口に出す瞬発力特訓。つまった文だけの再特訓＆聞き流し対応' },
+        { tag: '場面会話', soon: true, title: 'シチュエーション会話＆お買い物体験', meta: 'コンビニ・カフェ・服屋・病院・駅までリアルな日本生活を疑似体験' },
+        { tag: '作文', soon: true, title: 'AI日記・自由作文添削', meta: '今日のできごとを自由に書くと自然な日本語へやさしく添削＆日記帳へ保存' },
+        { tag: '音読', soon: true, title: '3秒録音シャドーイング＆聞き流し', meta: '自分の声を3秒録音してお手本と交互再生。画面オフで耳学できる聞き流し機能' }
+      ],
+      jlpt: [
+        { tag: 'N5〜N1 語彙', title: 'JLPT 語彙フラッシュカード 10,827語', meta: 'N5（863語）〜N1（3,676語）を全収録。公式ネイティブ音声・例文・★保存つき' },
+        { tag: 'N5〜N1 文法', title: 'JLPT 文法テキスト 612項目', meta: '自然な例文・接続ルール・似ている表現との違い・間違いやすい罠を徹底解説' },
+        { tag: '実戦演習', title: '語彙・文法・読解・聴解 6,112問', meta: '「勉強方法から選ぶ」×「レベルから選ぶ」2方式で効率よく演習' },
+        { tag: '模試50回', title: '本番形式 模擬試験（各レベル10回）', meta: '制限時間つきで実力測定。自動採点と試験日カウントダウンつき' },
+        { tag: 'JLPT発話', soon: true, title: 'JLPT例文 瞬間スピーキング', meta: '覚えたJLPT表現を「読める」から「口から自然に出る」レベルへ定着' },
+        { tag: '読書支援', soon: true, title: 'レベル連動「スマートふりがな」', meta: '既習レベルの漢字はルビを消し、未習の漢字だけ自動でふりがなを表示' }
+      ],
+      media: [
+        { tag: '毎日ニュース', soon: true, title: '毎日1分・3レベル切替ニュース', meta: 'やさしい／ふつう／上級に1タップ切替。マイリスト保存語ハイライト＆クイズ付' },
+        { tag: '今週のお題', soon: true, title: '選択式アンケート＆1行トーク', meta: '週1回の1タップ投票＆結果発表。世界中の学習者と楽しく継続' },
+        { tag: 'コラム', soon: true, title: 'ニュアンス比較＆日本文化読みもの', meta: '「了解しました vs 承知しました」などリアルな距離感を丁寧に解説' },
+        { tag: '動画学習', soon: true, title: 'YouTube連動・シャドーイング動画', meta: '1分で観られる相づちや生きたイントネーション解説をスキマ時間に' },
+        { tag: 'リアル読解', soon: true, title: '街角の筆文字・居酒屋メニュークイズ', meta: '手書きメニューや縦書き看板など、本物の日本で出会う文字を読む特訓' },
+        { tag: 'ゲーム', soon: true, title: 'フリック入力・単語マッチング', meta: '日本語入力スピード練習や1分単語マッチングで遊びながら定着' }
+      ],
+      tools: [
+        { tag: '辞書', title: '多言語スマート辞書＆なぞり検索', meta: '全画面で文字をなぞって即検索。活用形から辞書形を自動復元し★マイリストへ同期' },
+        { tag: '検索拡張', soon: true, title: '手書き漢字検索・スクショ/写真・音声辞書', meta: '読めない漢字を画面に手書きしたり、看板やSNSのスクショを読み込んで1秒検索' },
+        { tag: '単語帳管理', title: 'マイリスト＆Anki / Quizlet移行', meta: '教材・辞書から保存した語を一元管理。既存単語帳のTSV/CSV取り込みにも対応' },
+        { tag: '自動復習', soon: true, title: '忘却曲線スマート復習（SRS）', meta: '忘れかけたタイミングで「今日復習すべき問題」を自動出題' },
+        { tag: 'オフライン', soon: true, title: 'オフライン一括保存＆待受ウィジェット', meta: '地下鉄・飛行機でもサクサク学習。ロック画面に毎日1語を表示' },
+        { tag: '授業連動', soon: true, title: '先生と共有黒板・宿題・復習ノート', meta: 'リアルタイム板書の日付別アルバム保存、宿題提出、赤ペン添削、チャットを1本化' }
+      ]
+    };
+    function switchCatalog(key, btn) {
+      document.querySelectorAll('.sh-cat-tab').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.getElementById('lessonGrid').innerHTML = catalogData[key].map((item, idx) => `
+        <div class="sh-lesson-item" style="animation-delay:${idx * 0.04}s">
+          <div>
+            <div class="sh-lesson-top">
+              <span class="sh-lesson-badge">${item.tag}</span>
+              ${item.soon ? '<span class="soon-tag">準備中</span>' : ''}
+            </div>
+            <div class="sh-lesson-title">${item.title}</div>
+          </div>
+          <div class="sh-lesson-meta">${item.meta}</div>
+        </div>
+      `).join('');
+    }
+    switchCatalog('basics', document.querySelector('.sh-cat-tab'));
+
+    function openGuestPortal() {
+      try {
+        if (window.parent && window.parent !== window && typeof window.parent.dpSetTeacherPreviewMode === 'function') {
+          window.parent.dpSetTeacherPreviewMode('general');
+          return;
+        }
+      } catch (e) {}
+      window.location.href = 'app.html';
+    }
+
+    function openAuthModal(mode) {
+      try {
+        if (window.parent && window.parent !== window && window.parent.AppAuth && typeof window.parent.AppAuth.openLoginModal === 'function' && mode === 'login') {
+          window.parent.AppAuth.openLoginModal();
+          return;
+        }
+      } catch (e) {}
+      const titleEl = document.getElementById('authTitle');
+      const errEl = document.getElementById('preloginModalErr');
+      if (errEl) { errEl.textContent = ''; errEl.classList.remove('is-show'); }
+      if (titleEl) {
+        titleEl.textContent = mode === 'login' ? '日本語アプリにログイン' : mode === 'teacher' ? '先生向け 先行案内' : '無料ではじめる';
+      }
+      document.getElementById('authModal').classList.add('is-open');
+    }
+    function closeAuthModal() { document.getElementById('authModal').classList.remove('is-open'); }
+
+    async function handlePreloginModalSubmit() {
+      const idEl = document.getElementById('preloginIdInput');
+      const passEl = document.getElementById('preloginPassInput');
+      const errEl = document.getElementById('preloginModalErr');
+      const id = (idEl ? idEl.value : '').trim();
+      const pass = passEl ? passEl.value : '';
+      if (!id || !pass) {
+        if (errEl) { errEl.textContent = '生徒IDとパスワードを入力してください。'; errEl.classList.add('is-show'); }
+        return;
+      }
+      try {
+        const auth = window.AppAuth || (window.parent && window.parent.AppAuth);
+        if (!auth || typeof auth.login !== 'function') throw new Error('認証モジュールを読み込めませんでした。');
+        await auth.login(id, pass);
+        closeAuthModal();
+        if (window.parent && window.parent !== window && typeof window.parent.dpSetTeacherPreviewMode === 'function') {
+          const isStu = (id !== 'haku' && id !== 'admin');
+          window.parent.dpSetTeacherPreviewMode(isStu ? 'student_after' : 'teacher');
+        } else {
+          window.location.href = 'app.html';
+        }
+      } catch (e) {
+        if (errEl) { errEl.textContent = (e && e.message) ? e.message : 'ログインに失敗しました。'; errEl.classList.add('is-show'); }
+      }
+    }
+
+    function syncPreloginTeacherAccess() {
+      let hasTeacher = false;
+      try {
+        if (window.AppAuth && typeof window.AppAuth.hasTeacherSession === 'function') {
+          hasTeacher = !!window.AppAuth.hasTeacherSession();
+        } else {
+          hasTeacher = localStorage.getItem('haku_teacher_session') === 'true';
+        }
+      } catch (e) { hasTeacher = false; }
+      const wasUnlocked = document.body.classList.contains('prelogin-unlocked');
+      document.body.classList.toggle('prelogin-unlocked', hasTeacher);
+      if (hasTeacher && !wasUnlocked) {
+        playLogoOpening();
+      }
+    }
+
+    window.addEventListener('load', () => {
+      const sp = new URLSearchParams(window.location.search);
+      if (sp.get('theme') === 'red') setTheme('red');
+      syncPreloginTeacherAccess();
+    });
+    window.addEventListener('storage', syncPreloginTeacherAccess);
+    window.addEventListener('haku-auth-synced', syncPreloginTeacherAccess);
+  </script>
+</body>
+</html>

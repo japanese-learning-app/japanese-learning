@@ -8475,6 +8475,226 @@ window.addEventListener('load', function(){
         ok("G142: 教材一覧＆全78課の完全四角(0px)・濃い上線/左線撤廃(丸アイコン＆ヘッダー3ボタン保護)・確定6色(Preバニラ薄黄/N5ティール/N4オーシャン/N3ネイビー/N2藤/N1撫子)＆JLPT角丸5色タイル完全統一＋実Chrome E2E OK (FIX-158)")
 
     # -----------------------------------------------------------------
+    # [G143] 案1-B確定デザイン(app.html & index.html・元バー維持・左単一ラベル・1px罫線グリッド) ＆ 先生限定・生徒完全非公開『日本語アプリ』ログイン前LP(prelogin_draft.html)＋実Chrome E2E (FIX-159)
+    # -----------------------------------------------------------------
+    g143_issues = []
+    _app143 = read_text('app.html')
+    _idx143 = read_text('index.html')
+    _pre143 = read_text('prelogin_draft.html') if os.path.exists(os.path.join(REPO_ROOT, 'prelogin_draft.html')) else ''
+    if not _pre143:
+        g143_issues.append("prelogin_draft.html が存在しません")
+    for _pair143 in (
+        ('app.html', 'public/app.html'),
+        ('app.html', '📱_日本語学習アプリ.html'),
+        ('index.html', 'public/index.html'),
+        ('prelogin_draft.html', 'public/prelogin_draft.html'),
+    ):
+        if not os.path.exists(os.path.join(REPO_ROOT, _pair143[1])) or read_text(_pair143[0]) != read_text(_pair143[1]):
+            g143_issues.append(f"{_pair143[0]} と {_pair143[1]} が不一致または欠落")
+
+    for _img143 in ('shoji_master_final.png', 'slide_desk.jpg', 'slide_noren.jpg', 'slide_business.jpg'):
+        _ip_r = os.path.join(REPO_ROOT, 'images/prelogin', _img143)
+        _ip_p = os.path.join(REPO_ROOT, 'public/images/prelogin', _img143)
+        if not os.path.exists(_ip_r) or not os.path.exists(_ip_p):
+            g143_issues.append(f"ログイン前LP画像欠落: {_img143}")
+        elif open(_ip_r, 'rb').read() != open(_ip_p, 'rb').read():
+            g143_issues.append(f"ログイン前LP画像 root↔public 不一致: {_img143}")
+
+    # 1. app.html: 1-B grid + single left label (zero duplicate kicker) + lazy teacher-only prelogin iframe
+    for _atok143 in (
+        'FIX-159', '.ed-sec-intro', '.ed-sec-label',
+        '<span class="ed-sec-label">BASICS</span>',
+        '<span class="ed-sec-label">PRACTICE</span>',
+        '<span class="ed-sec-label">JLPT</span>',
+        '<span class="ed-sec-label">MEDIA</span>',
+        '<span class="ed-sec-label">MY PAGE</span>',
+        'id="dp-prelogin-lp-frame"', 'data-src="prelogin_draft.html"',
+        'const DP_PRELOGIN_SCREEN_RELEASED = false;',
+    ):
+        if _atok143 not in _app143:
+            g143_issues.append(f"app.html に必須要素 '{_atok143}' が欠落")
+    if 'ed-sec-kicker' in _app143:
+        g143_issues.append("app.html に廃止済みの重複見出しクラス 'ed-sec-kicker' が残存")
+
+    # 2. index.html: pure white canvas + card-only 16px rounded no-shadow + safe :not(.hidden)
+    for _itok143 in ('FIX-159', 'background-color: #FFFFFF !important;', '#viewFlashcards:not(.hidden)', 'border-radius: 16px !important;', 'box-shadow: none !important;'):
+        if _itok143 not in _idx143:
+            g143_issues.append(f"index.html に必須スタイル '{_itok143}' が欠落")
+
+    # 3. prelogin_draft.html: strictly 日本語アプリ branding & teacher double-lock
+    for _ptok143 in ('name="referrer" content="no-referrer"', 'id="prelogin-teacher-lock"', 'id="prelogin-lp-root"', '日本語アプリ', 'hasTeacherSession', 'images/prelogin/shoji_master_final.png'):
+        if _ptok143 not in _pre143:
+            g143_issues.append(f"prelogin_draft.html に必須要素 '{_ptok143}' が欠落")
+    for _pbad143 in ('TABIJI', 'HOHABA', '旅路', '歩幅', 'studioDock', 'brand_showdown', '🌸'):
+        if _pbad143 in _pre143:
+            g143_issues.append(f"prelogin_draft.html に禁止/旧仮称トークン '{_pbad143}' が残存")
+
+    # 4. 実Google Chrome E2E: app.html(PC & 360px), index.html, prelogin_draft.html(二重ロック検証)
+    if CHROME_BIN and not g143_issues:
+        import http.server as _hs143, socketserver as _ss143, threading as _th143, html as _html143
+        _g143_app_inj = """<script>
+        window.__g143Errs = [];
+        window.addEventListener('error', (e) => window.__g143Errs.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: window.__g143Errs, ok: false };
+            try {
+              localStorage.clear();
+              if (window.AppAuth) window.AppAuth.syncSessionFromStorage();
+              out.bodyBg = getComputedStyle(document.body).backgroundColor;
+              out.ribbonBg = getComputedStyle(document.querySelector('.dp-ribbon-wrap')).backgroundColor;
+              out.overflow = document.documentElement.scrollWidth - window.innerWidth;
+              const bIntro = document.querySelector('#dp-panel-basics > .ed-sec-intro');
+              const bLabel = bIntro ? bIntro.querySelector('.ed-sec-label') : null;
+              out.basicsLabel = bLabel ? bLabel.textContent.trim() : '';
+              out.basicsTitleCount = bIntro ? bIntro.querySelectorAll('.ed-sec-label, .ed-sec-title, .ed-sec-kicker').length : 0;
+              const pFrame = document.getElementById('dp-prelogin-lp-frame');
+              out.guestStageHidden = getComputedStyle(document.getElementById('dp-draft-prelogin-stage')).display === 'none';
+              out.guestFrameUnloaded = !(pFrame && pFrame.getAttribute('src'));
+              // Student 0020 must also stay 100% hidden & unloaded even with forged preview mode
+              localStorage.setItem('haku_current_student_id', '0020');
+              localStorage.setItem('haku_teacher_preview_mode', 'student_before');
+              if (window.AppAuth) window.AppAuth.syncSessionFromStorage();
+              out.stuStageHidden = getComputedStyle(document.getElementById('dp-draft-prelogin-stage')).display === 'none';
+              out.stuFrameUnloaded = !(pFrame && pFrame.getAttribute('src'));
+              // Teacher preview student_before unlocks stage & lazy-loads prelogin_draft.html
+              localStorage.setItem('haku_teacher_session', 'true');
+              localStorage.setItem('haku_current_student_id', 'haku');
+              localStorage.setItem('haku_teacher_preview_mode', 'student_before');
+              if (window.AppAuth) window.AppAuth.syncSessionFromStorage();
+              out.teacherStageVisible = getComputedStyle(document.getElementById('dp-draft-prelogin-stage')).display !== 'none';
+              out.teacherFrameSrc = pFrame ? (pFrame.getAttribute('src') || '') : '';
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g143_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 500);
+        });
+        </script>"""
+        _g143_idx_inj = """<script>
+        window.__g143Errs = [];
+        window.addEventListener('error', (e) => window.__g143Errs.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: window.__g143Errs, ok: false };
+            try {
+              const cf = document.getElementById('cardFront');
+              const cs = getComputedStyle(cf);
+              out.bodyBg = getComputedStyle(document.body).backgroundColor;
+              out.cardRad = cs.borderRadius;
+              out.cardShadow = cs.boxShadow;
+              out.cardW = Math.round(cf.getBoundingClientRect().width);
+              const navQuiz = document.getElementById('navQuiz');
+              if (navQuiz) navQuiz.click();
+              out.fcHiddenOnQuiz = getComputedStyle(document.getElementById('viewFlashcards')).display === 'none';
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g143_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 600);
+        });
+        </script>"""
+        _g143_pre_inj = """<script>
+        window.__g143Errs = [];
+        window.addEventListener('error', (e) => window.__g143Errs.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: window.__g143Errs, ok: false };
+            try {
+              const lockEl = document.getElementById('prelogin-teacher-lock');
+              const rootEl = document.getElementById('prelogin-lp-root');
+              // 1. Guest direct access -> strictly locked!
+              localStorage.clear();
+              if (window.AppAuth) window.AppAuth.syncSessionFromStorage();
+              if (typeof syncPreloginTeacherAccess === 'function') syncPreloginTeacherAccess();
+              out.guestLocked = (getComputedStyle(lockEl).display !== 'none' && getComputedStyle(rootEl).display === 'none');
+              // 2. Real student 0020 direct access -> strictly locked!
+              localStorage.setItem('haku_current_student_id', '0020');
+              if (window.AppAuth) window.AppAuth.syncSessionFromStorage();
+              if (typeof syncPreloginTeacherAccess === 'function') syncPreloginTeacherAccess();
+              out.stuLocked = (getComputedStyle(lockEl).display !== 'none' && getComputedStyle(rootEl).display === 'none');
+              // 3. Teacher session -> unlocked & 日本語アプリ visible!
+              localStorage.setItem('haku_teacher_session', 'true');
+              localStorage.setItem('haku_current_student_id', 'haku');
+              if (window.AppAuth) window.AppAuth.syncSessionFromStorage();
+              if (typeof syncPreloginTeacherAccess === 'function') syncPreloginTeacherAccess();
+              out.teacherUnlocked = (getComputedStyle(lockEl).display === 'none' && getComputedStyle(rootEl).display !== 'none');
+              const rootTxt = rootEl ? rootEl.textContent : '';
+              out.hasJpAppName = rootTxt.indexOf('日本語アプリ') >= 0;
+              out.noOldBrand = (rootTxt.indexOf('TABIJI') < 0 && rootTxt.indexOf('HOHABA') < 0);
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g143_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 500);
+        });
+        </script>"""
+        class _G143Handler(_hs143.SimpleHTTPRequestHandler):
+            def __init__(self, *args, **kwargs):
+                super().__init__(*args, directory=REPO_ROOT, **kwargs)
+            def log_message(self, format, *args): pass
+            def do_GET(self):
+                _p = self.path.split('?')[0]
+                if _p == '/app.html':
+                    _raw = read_text('app.html').replace('</body>', _g143_app_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_raw))); self.end_headers(); self.wfile.write(_raw); return
+                if _p == '/index.html':
+                    _raw = read_text('index.html').replace('</body>', _g143_idx_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_raw))); self.end_headers(); self.wfile.write(_raw); return
+                if _p == '/prelogin_draft.html':
+                    _raw = read_text('prelogin_draft.html').replace('</body>', _g143_pre_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_raw))); self.end_headers(); self.wfile.write(_raw); return
+                super().do_GET()
+        _srv143 = _ss143.TCPServer(('127.0.0.1', 0), _G143Handler)
+        _port143 = _srv143.server_address[1]
+        _th143.Thread(target=_srv143.serve_forever, daemon=True).start()
+        try:
+            def _run143(path_q, win_sz):
+                with tempfile.TemporaryDirectory() as _pd143:
+                    _r = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={win_sz}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd143}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
+                         '--virtual-time-budget=4000', '--dump-dom', f'http://127.0.0.1:{_port143}{path_q}'],
+                        capture_output=True, text=True, timeout=30
+                    )
+                _m = re.search(r'<div id="__g143_res__">([\s\S]*?)</div>', _r.stdout)
+                return json.loads(_html143.unescape(_m.group(1))) if _m else None
+            _ra143 = _run143('/app.html?__e2e_test=1', '1280,820')
+            if (not _ra143 or not _ra143.get('ok') or _ra143.get('errs')
+                or _ra143.get('bodyBg') != 'rgb(255, 255, 255)'
+                or _ra143.get('ribbonBg') != 'rgb(40, 54, 85)'
+                or _ra143.get('basicsLabel') != 'BASICS'
+                or _ra143.get('basicsTitleCount') != 1
+                or not _ra143.get('guestStageHidden') or not _ra143.get('guestFrameUnloaded')
+                or not _ra143.get('stuStageHidden') or not _ra143.get('stuFrameUnloaded')
+                or not _ra143.get('teacherStageVisible') or 'prelogin_draft.html' not in _ra143.get('teacherFrameSrc', '')):
+                g143_issues.append(f"実Chrome E2E(G143 app.html PC): {_ra143}")
+            _ram143 = _run143('/app.html?__e2e_test=1', '360,800')
+            if not _ram143 or not _ram143.get('ok') or _ram143.get('errs') or _ram143.get('overflow', 99) > 2:
+                g143_issues.append(f"実Chrome E2E(G143 app.html 360px): {_ram143}")
+            _ri143 = _run143('/index.html?__e2e_test=1', '1280,820')
+            if (not _ri143 or not _ri143.get('ok') or _ri143.get('errs')
+                or _ri143.get('bodyBg') != 'rgb(255, 255, 255)'
+                or _ri143.get('cardRad') != '16px'
+                or _ri143.get('cardShadow') != 'none'
+                or _ri143.get('cardW', 0) < 500
+                or not _ri143.get('fcHiddenOnQuiz')):
+                g143_issues.append(f"実Chrome E2E(G143 index.html): {_ri143}")
+            _rp143 = _run143('/prelogin_draft.html?__e2e_test=1', '1280,820')
+            if (not _rp143 or not _rp143.get('ok') or _rp143.get('errs')
+                or not _rp143.get('guestLocked')
+                or not _rp143.get('stuLocked')
+                or not _rp143.get('teacherUnlocked')
+                or not _rp143.get('hasJpAppName')
+                or not _rp143.get('noOldBrand')):
+                g143_issues.append(f"実Chrome E2E(G143 prelogin_draft.html): {_rp143}")
+        finally:
+            _srv143.shutdown()
+
+    if g143_issues:
+        fail("G143: 案1-B確定デザイン(元バー維持・左単一ラベル・純白1pxグリッド・FC角丸16px影なし)＆先生限定『日本語アプリ』ログイン前LP二重ロック＋実Chrome E2E (FIX-159)", "; ".join(g143_issues[:5]))
+    else:
+        ok("G143: 案1-B確定デザイン(app.html元バー維持・純白1px共有罫線グリッド・左単一ラベル・360px0pxはみ出し / index.html純白＋カード部角丸16px影なし)＆先生限定『日本語アプリ』ログイン前LP(prelogin_draft.html・生徒/未ログイン二重ロック非公開)＋実Chrome E2E OK (FIX-159)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------
