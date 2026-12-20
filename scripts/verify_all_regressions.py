@@ -8695,6 +8695,199 @@ window.addEventListener('load', function(){
         ok("G143: 案1-B確定デザイン(app.html元バー維持・純白1px共有罫線グリッド・左単一ラベル・360px0pxはみ出し / index.html純白＋カード部角丸16px影なし)＆先生限定『日本語アプリ』ログイン前LP(prelogin_draft.html・生徒/未ログイン二重ロック非公開)＋実Chrome E2E OK (FIX-159)")
 
     # -----------------------------------------------------------------
+    # [G144] 先生専用4画面クイック切替バー(ログイン前/通常[一般]/生徒[ログイン後]/先生画面)全PC・スマホ幅復活 ＆ prelogin_draft.htmlボタン乗っ取り根治・file://対応postMessageロック解除＋実Chrome E2E (FIX-160)
+    # -----------------------------------------------------------------
+    g144_issues = []
+    _app144 = read_text('app.html')
+    _pre144 = read_text('prelogin_draft.html')
+    _cb144 = read_text('scripts/update_cache_busting.py')
+    for _pair144 in (
+        ('app.html', 'public/app.html'),
+        ('app.html', '📱_日本語学習アプリ.html'),
+        ('prelogin_draft.html', 'public/prelogin_draft.html'),
+    ):
+        if read_text(_pair144[0]) != read_text(_pair144[1]):
+            g144_issues.append(f"{_pair144[0]} と {_pair144[1]} が不一致")
+    for _tok144a in (
+        'FIX-160',
+        'id="dp-teacher-mode-strip"',
+        'data-dp-preview-mode="student_before"',
+        'data-dp-preview-mode="general"',
+        'data-dp-preview-mode="student_after"',
+        'data-dp-preview-mode="teacher"',
+        'haku-prelogin-unlock',
+        'haku-prelogin-switch-mode',
+    ):
+        if _tok144a not in _app144:
+            g144_issues.append(f"app.html に必須要素 '{_tok144a}' が欠落")
+    for _tok144p in (
+        'openPreloginAuthModal',
+        'openStudentAfterPreview',
+        'haku-prelogin-ready',
+        'haku-prelogin-unlock',
+        'haku-prelogin-switch-mode',
+        'auth.js?v=',
+    ):
+        if _tok144p not in _pre144:
+            g144_issues.append(f"prelogin_draft.html に必須要素 '{_tok144p}' が欠落")
+    if 'openAuthModal(' in _pre144:
+        g144_issues.append("prelogin_draft.html に auth.js に乗っ取られる旧 'openAuthModal(' が残存しています")
+    if "'prelogin_draft.html'" not in _cb144 or "'public/prelogin_draft.html'" not in _cb144:
+        g144_issues.append("scripts/update_cache_busting.py に prelogin_draft.html が含まれていません")
+
+    if CHROME_BIN and not g144_issues:
+        import http.server as _hs144, threading as _th144, html as _html144
+        _g144_inj = """<script>
+        window.__g144Errs = [];
+        window.addEventListener('error', (e) => window.__g144Errs.push(String(e.message || e)));
+        window.alert = () => {};
+        window.addEventListener('load', () => {
+          setTimeout(async () => {
+            const out = { errs: window.__g144Errs, ok: false };
+            try {
+              const vis = (id) => { const el = document.getElementById(id); return !!(el && getComputedStyle(el).display !== 'none'); };
+              // 1. Guest & real student 0020 must NEVER see any teacher mode strip/controls
+              localStorage.clear();
+              if (window.AppAuth) window.AppAuth.syncSessionFromStorage();
+              out.guestStripHidden = !vis('dp-teacher-mode-strip');
+              out.guestSelHidden = !vis('dp-teacher-mode-select');
+              out.guestToggleHidden = !vis('dp-teacher-view-toggle');
+              out.guestStageHidden = !vis('dp-draft-prelogin-stage');
+
+              localStorage.setItem('haku_current_student_id', '0020');
+              localStorage.setItem('haku_teacher_preview_mode', 'student_before');
+              if (window.AppAuth) window.AppAuth.syncSessionFromStorage();
+              out.stuStripHidden = !vis('dp-teacher-mode-strip');
+              out.stuSelHidden = !vis('dp-teacher-mode-select');
+              out.stuStageHidden = !vis('dp-draft-prelogin-stage');
+
+              // 2. Interactive teacher login via header Login button -> unified auth modal
+              localStorage.clear();
+              if (window.AppAuth) window.AppAuth.syncSessionFromStorage();
+              const loginBtn = document.getElementById('dp-header-login-btn');
+              if (loginBtn) loginBtn.click();
+              await new Promise(r => setTimeout(r, 120));
+              document.getElementById('uauth-id-input').value = 'haku';
+              document.getElementById('uauth-pass-input').value = 'ppooiillkk';
+              await window.AppAuth.handleFormSubmit();
+              await new Promise(r => setTimeout(r, 180));
+
+              const strip = document.getElementById('dp-teacher-mode-strip');
+              const pills = strip ? Array.from(strip.querySelectorAll('[data-dp-preview-mode]')) : [];
+              out.teacherStripVis = vis('dp-teacher-mode-strip');
+              out.teacherSelVis = vis('dp-teacher-mode-select');
+              out.teacherToggleVis = vis('dp-teacher-view-toggle');
+              out.teacherPillCount = pills.length;
+              out.teacherPillsInViewport = pills.length === 4 && pills.every(p => {
+                const r = p.getBoundingClientRect();
+                return r.width > 30 && r.left >= 0 && r.right <= window.innerWidth + 1;
+              });
+              out.teacherOverflow = document.documentElement.scrollWidth - window.innerWidth;
+
+              // 3. Click student_before pill -> iframe unlocks & login button NOT hijacked by auth.js
+              const btnBefore = strip.querySelector('[data-dp-preview-mode="student_before"]');
+              btnBefore.click();
+              const frame = document.getElementById('dp-prelogin-lp-frame');
+              await new Promise(r => {
+                let done = false;
+                const fin = () => { if (!done) { done = true; setTimeout(r, 350); } };
+                if (frame && frame.contentDocument && frame.contentDocument.getElementById('prelogin-lp-root') && frame.contentDocument.readyState === 'complete') {
+                  fin();
+                } else if (frame) {
+                  frame.addEventListener('load', fin, { once: true });
+                  setTimeout(fin, 2000);
+                } else {
+                  fin();
+                }
+              });
+              out.beforeStageVis = vis('dp-draft-prelogin-stage');
+              const fd = frame ? frame.contentDocument : null;
+              out.iframeUnlocked = !!(fd && fd.body && fd.body.classList.contains('prelogin-unlocked'));
+              const fLoginBtn = fd ? fd.querySelector('.hdr-login-btn') : null;
+              out.iframeLoginOnclick = fLoginBtn ? (fLoginBtn.getAttribute('onclick') || '') : '';
+              if (fLoginBtn) fLoginBtn.click();
+              await new Promise(r => setTimeout(r, 120));
+              const fAuthModal = fd ? fd.getElementById('authModal') : null;
+              out.iframeAuthModalOpen = !!(fAuthModal && fAuthModal.classList.contains('is-open'));
+              out.teacherSessionIntactAfterModal = !!(window.AppAuth && window.AppAuth.hasTeacherSession());
+              // Clicking guest preview inside iframe switches parent cleanly to general
+              const fGuestChip = fd ? fd.querySelector('.mix-guest-chip') : null;
+              if (fGuestChip) fGuestChip.click();
+              await new Promise(r => setTimeout(r, 150));
+              out.generalModeAfterGuestChip = window.AppAuth.getTeacherPreviewMode();
+              out.generalHomeLocked = !!(document.getElementById('dp-rib-home') && document.getElementById('dp-rib-home').disabled);
+              out.generalStripStillVis = vis('dp-teacher-mode-strip');
+
+              // 4. Click student_after pill -> draft banner + student lessons tab + unlocked home
+              strip.querySelector('[data-dp-preview-mode="student_after"]').click();
+              await new Promise(r => setTimeout(r, 120));
+              out.afterBannerVis = vis('dp-teacher-draft-banner');
+              out.afterDraftTabVis = vis('dp-rib-student-lessons-draft');
+              out.afterHomeUnlocked = !!(document.getElementById('dp-rib-home') && !document.getElementById('dp-rib-home').disabled);
+
+              // 5. Click teacher pill -> restores teacher tabs & Teacher My Page
+              strip.querySelector('[data-dp-preview-mode="teacher"]').click();
+              await new Promise(r => setTimeout(r, 120));
+              out.backTeacherLessonsVis = vis('dp-rib-teacher-lessons');
+              out.backTeacherStudentsVis = vis('dp-rib-teacher-students');
+              out.backTeacherMypageVis = vis('dp-teacher-mypage-view');
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g144_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 350);
+        });
+        </script>"""
+        class _G144Handler(_hs144.SimpleHTTPRequestHandler):
+            def __init__(self, *args, **kwargs):
+                super().__init__(*args, directory=REPO_ROOT, **kwargs)
+            def log_message(self, format, *args): pass
+            def do_GET(self):
+                if self.path.split('?')[0] == '/app.html':
+                    _raw = read_text('app.html').replace('</body>', _g144_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_raw))); self.end_headers(); self.wfile.write(_raw); return
+                super().do_GET()
+        _srv144 = _hs144.ThreadingHTTPServer(('127.0.0.1', 0), _G144Handler)
+        _port144 = _srv144.server_address[1]
+        _th144.Thread(target=_srv144.serve_forever, daemon=True).start()
+        try:
+            def _run144(win_sz):
+                with tempfile.TemporaryDirectory() as _pd144:
+                    _r = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={win_sz}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd144}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1, MAP cdnjs.cloudflare.com 127.0.0.1, MAP www.gstatic.com 127.0.0.1',
+                         '--virtual-time-budget=5500', '--dump-dom', f'http://127.0.0.1:{_port144}/app.html?__e2e_test=1'],
+                        capture_output=True, text=True, timeout=30
+                    )
+                _m = re.search(r'<div id="__g144_res__">([\s\S]*?)</div>', _r.stdout)
+                return json.loads(_html144.unescape(_m.group(1))) if _m else None
+            for _ws144 in ('1440,900', '1024,768', '360,800'):
+                _r144 = _run144(_ws144)
+                if (not _r144 or not _r144.get('ok') or _r144.get('errs')
+                    or not _r144.get('guestStripHidden') or not _r144.get('guestSelHidden')
+                    or not _r144.get('guestToggleHidden') or not _r144.get('guestStageHidden')
+                    or not _r144.get('stuStripHidden') or not _r144.get('stuSelHidden') or not _r144.get('stuStageHidden')
+                    or not _r144.get('teacherStripVis') or not _r144.get('teacherSelVis') or not _r144.get('teacherToggleVis')
+                    or _r144.get('teacherPillCount') != 4
+                    or not _r144.get('teacherPillsInViewport')
+                    or _r144.get('teacherOverflow', 99) > 2
+                    or not _r144.get('beforeStageVis') or not _r144.get('iframeUnlocked')
+                    or 'openPreloginAuthModal' not in _r144.get('iframeLoginOnclick', '')
+                    or not _r144.get('iframeAuthModalOpen') or not _r144.get('teacherSessionIntactAfterModal')
+                    or _r144.get('generalModeAfterGuestChip') != 'general'
+                    or not _r144.get('generalHomeLocked') or not _r144.get('generalStripStillVis')
+                    or not _r144.get('afterBannerVis') or not _r144.get('afterDraftTabVis') or not _r144.get('afterHomeUnlocked')
+                    or not _r144.get('backTeacherLessonsVis') or not _r144.get('backTeacherStudentsVis') or not _r144.get('backTeacherMypageVis')):
+                    g144_issues.append(f"実Chrome E2E(G144 {_ws144}): {_r144}")
+        finally:
+            _srv144.shutdown()
+
+    if g144_issues:
+        fail("G144: 先生専用4画面クイック切替バー(ログイン前/通常[一般]/生徒/先生)＆prelogin_draft乗っ取り防止・file://安全通信＋実Chrome E2E (FIX-160)", "; ".join(g144_issues[:5]))
+    else:
+        ok("G144: 先生専用4画面クイック切替バー(ログイン前/通常[一般]/生徒[ログイン後]/先生画面・1440/1024/360px全幅はみ出し0px＆生徒/未ログイン100%非表示)＆prelogin_draft.htmlログイン乗っ取り根治・file://安全postMessageロック解除＋実Chrome E2E OK (FIX-160)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

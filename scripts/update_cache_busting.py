@@ -16,7 +16,9 @@ def update_cache_busting():
         'mypage.html',
         'public/mypage.html',
         'textbooks.html',
-        'public/textbooks.html'
+        'public/textbooks.html',
+        'prelogin_draft.html',
+        'public/prelogin_draft.html'
     ] + glob.glob('*日本語学習*.html')
     for hf in html_files:
         try:

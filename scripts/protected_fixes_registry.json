@@ -1,7 +1,7 @@
 {
   "version": "2026-12-21",
-  "min_protected_fixes": 159,
-  "min_regression_checks": 172,
+  "min_protected_fixes": 160,
+  "min_regression_checks": 173,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -958,6 +958,12 @@
       "category": "ポータル(app.html)＆フラッシュカード(index.html) 案1-B確定デザイン刷新（元バー維持・純白1px共有罫線グリッド・左単一ラベル・単色線画・FCカード部角丸16px影なし）＆ 先生限定・生徒完全非公開『日本語アプリ』ログイン前LP(prelogin_draft.html)反映",
       "requirement": "①app.html(+public/+📱ミラー)で上の白ヘッダー(.dp-header)と濃紺6タブバー(.dp-ribbon-wrap)およびJLPT角丸5色タイル(.dp-dxa-card)とtextbooks.htmlを現行仕様のまま維持しつつ、本文エリアを純白(#FFFFFF)×濃紺(#283655)×クールグレー(#DDE2EB)の1px共有罫線グリッド(01〜05番号・左68px単色線画SVG・簡潔1行説明・左単一ラベルBASICS/PRACTICE/JLPT/MEDIA/MY PAGE・重複タイトル0件・360pxスマホはみ出し0px)へ刷新すること。②index.html(+public/)も純白背景＆元ヘッダー/元ナビ維持のまま、カード面(#cardFront/#cardBack)のみ角丸16px・影なし・PC幅1152px安定レイアウト(#viewFlashcards:not(.hidden)でQuiz等タブ切替干渉ゼロ)へ統一すること。③制作中のログイン前LP(prelogin_draft.html + public/ + images/prelogin/4枚)をブランド名『日本語アプリ』統一（仮称TABIJI/HOHABA/studioDock完全除去）でapp.htmlの先生専用プレビュー(#dp-draft-prelogin-stage内遅延iframe #dp-prelogin-lp-frame)へ反映し、一般・本物の生徒からはapp.html側(DP_PRELOGIN_SCREEN_RELEASED=false・遅延iframe未読込)およびprelogin_draft.html直アクセス側(#prelogin-teacher-lock)の二重ロックで100%非表示に保つこと",
       "automated_check": "verify_all_regressions.py:G143 (Static + 3-Page Live Chrome E2E: app.html 1-B & Mobile + index.html + prelogin_draft.html Double-Lock)"
+    },
+    {
+      "id": "FIX-160",
+      "category": "先生専用4画面クイック切替バー復活強化（ログイン前 / 通常[一般] / 生徒[ログイン後] / 先生画面）＆ prelogin_draft.htmlログインボタン乗っ取り根治・file://ローカル安全postMessage対応",
+      "requirement": "①app.html(+public/+📱ミラー)で先生ログイン時(body.dp-has-teacher-session)のみ表示される4画面クイック切替バー(#dp-teacher-mode-strip：ログイン前 / 通常[一般] / 生徒[ログイン後] / 先生画面)をヘッダー最上部・ログイン前プレビュートップバー・サイドバー先生メニュー・先生マイページ下段へ配置し、従来の#dp-teacher-mode-select/#dp-teacher-view-toggleとも完全連動させること（未ログイン・本物の生徒からは100% display:none厳守）。②#dp-draft-prelogin-stageをflex高さ100vh化＆1024-1200px PC幅ヘッダーの余白調整により1440px/1024px/360pxすべてではみ出し0pxを維持すること。③prelogin_draft.html(+public/)のボタンをopenPreloginAuthModalへ改名してauth.jsのinitAutoHeaderによるonclick乗っ取り(iframe内ログアウト暴発による先生セッション消失)を根治し、auth.jsへキャッシュバスター(?v=)を追加してupdate_cache_busting.py/pre-commitフックへ組み込むこと。④親検証済みpostMessageハンドシェイク(haku-prelogin-ready/unlock/switch-mode)によりfile://(📱_日本語学習アプリ.html)でもログイン前プレビューが正常解除＆4画面切替でき、生徒/未ログインからの直アクセス二重ロックは100%無傷維持すること",
+      "automated_check": "verify_all_regressions.py:G144 (Static + 1440/1024/360px Real Chrome Interactive Login & 4-Mode Switch + Prelogin Iframe Non-Hijack E2E)"
     }
   ]
 }

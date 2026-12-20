@@ -888,7 +888,7 @@
     }
     .modal-err.is-show { display: block; }
   </style>
-  <script src="auth.js"></script>
+  <script src="auth.js?v=20261221_0228"></script>
 
 </head>
 <body class="theme-yellow">
@@ -933,8 +933,8 @@
       <a href="#courses" class="nav-link">コース・JLPT</a>
       <a href="#teachers" class="nav-link">先生の方へ</a>
       <div class="hdr-guest-actions">
-        <button class="hdr-login-btn" onclick="openAuthModal('login')">ログイン</button>
-        <button class="hdr-signup-btn" onclick="openAuthModal('signup')">無料ではじめる <span>→</span></button>
+        <button class="hdr-login-btn" onclick="openPreloginAuthModal('login')">ログイン</button>
+        <button class="hdr-signup-btn" onclick="openPreloginAuthModal('signup')">無料ではじめる <span>→</span></button>
       </div>
     </nav>
   </header>
@@ -1489,7 +1489,7 @@
           <li><span>✓ 基本単語 2,217語カード</span></li>
           <li><span>✓ 助詞・活用・オノマトペ特訓</span></li>
         </ul>
-        <button class="sh-pill-cta navy" onclick="openAuthModal('signup')">基礎を無料で試す</button>
+        <button class="sh-pill-cta navy" onclick="openPreloginAuthModal('signup')">基礎を無料で試す</button>
       </div>
 
       <div class="sh-track-col is-featured">
@@ -1502,7 +1502,7 @@
           <li><span>★ 穴埋め・読解・聴解 6,112問</span></li>
           <li><span>★ 本番形式 模擬試験 N1〜N5 各10回</span></li>
         </ul>
-        <button class="sh-pill-cta accent" onclick="openAuthModal('signup')">JLPTコースを見る →</button>
+        <button class="sh-pill-cta accent" onclick="openPreloginAuthModal('signup')">JLPTコースを見る →</button>
       </div>
 
       <div class="sh-track-col">
@@ -1515,7 +1515,7 @@
           <li><span>✓ AI会話・瞬間スピーキング</span><span class="soon-tag">準備中</span></li>
           <li><span>✓ 先生との板書・宿題連動</span><span class="soon-tag">準備中</span></li>
         </ul>
-        <button class="sh-pill-cta navy" onclick="openAuthModal('signup')">実践メニューを見る</button>
+        <button class="sh-pill-cta navy" onclick="openPreloginAuthModal('signup')">実践メニューを見る</button>
       </div>
     </div>
   </section>
@@ -1575,7 +1575,7 @@
         </p>
       </div>
       <div>
-        <button class="sh-pill-cta navy" onclick="openAuthModal('teacher')">先生向け案内を見る →</button>
+        <button class="sh-pill-cta navy" onclick="openPreloginAuthModal('teacher')">先生向け案内を見る →</button>
       </div>
     </div>
   </section>
@@ -1596,7 +1596,7 @@
         <a href="#menu">学習メニュー</a>
         <a href="#courses">コース・JLPT</a>
         <a href="#teachers">先生の方へ</a>
-        <a href="#" onclick="openAuthModal('login');return false;">ログイン</a>
+        <a href="#" onclick="openPreloginAuthModal('login');return false;">ログイン</a>
       </div>
     </div>
   </footer>
@@ -1614,7 +1614,8 @@
         <input id="preloginPassInput" class="modal-field" type="password" placeholder="パスワード" autocomplete="current-password" />
         <button type="submit" class="sh-pill-cta accent" style="margin-top:16px;">ログインして学習画面へ →</button>
       </form>
-      <button type="button" class="sh-pill-cta navy" style="margin-top:10px;background:#FFFFFF;color:var(--navy);border:1.5px solid var(--navy);" onclick="openGuestPortal()">ログインなしで体験する</button>
+      <button type="button" class="sh-pill-cta navy" style="margin-top:10px;background:#FFFFFF;color:var(--navy);border:1.5px solid var(--navy);" onclick="openGuestPortal()">ログインなしで体験する（通常画面）</button>
+      <button type="button" class="sh-pill-cta navy" style="margin-top:8px;background:#FFFDF2;color:var(--navy);border:1.5px solid #DEC96F;" onclick="openStudentAfterPreview()">生徒ログイン後画面を確認 →</button>
     </div>
   </div>
 
@@ -2010,23 +2011,39 @@
     }
     switchCatalog('basics', document.querySelector('.sh-cat-tab'));
 
-    function openGuestPortal() {
+    function requestParentPreviewMode(mode) {
       try {
         if (window.parent && window.parent !== window && typeof window.parent.dpSetTeacherPreviewMode === 'function') {
-          window.parent.dpSetTeacherPreviewMode('general');
-          return;
+          window.parent.dpSetTeacherPreviewMode(mode);
+          return true;
+        }
+      } catch (e) {}
+      try {
+        if (window.parent && window.parent !== window && typeof window.parent.postMessage === 'function') {
+          const targetOrigin = (window.location.protocol === 'file:') ? '*' : window.location.origin;
+          window.parent.postMessage({ type: 'haku-prelogin-switch-mode', mode: mode }, targetOrigin);
+          return true;
+        }
+      } catch (e) {}
+      return false;
+    }
+
+    function openGuestPortal() {
+      if (requestParentPreviewMode('general')) return;
+      window.location.href = 'app.html';
+    }
+
+    function openStudentAfterPreview() {
+      if (requestParentPreviewMode('student_after')) return;
+      try {
+        if (window.AppAuth && typeof window.AppAuth.setTeacherPreviewMode === 'function') {
+          window.AppAuth.setTeacherPreviewMode('student_after');
         }
       } catch (e) {}
       window.location.href = 'app.html';
     }
 
-    function openAuthModal(mode) {
-      try {
-        if (window.parent && window.parent !== window && window.parent.AppAuth && typeof window.parent.AppAuth.openLoginModal === 'function' && mode === 'login') {
-          window.parent.AppAuth.openLoginModal();
-          return;
-        }
-      } catch (e) {}
+    function openPreloginAuthModal(mode) {
       const titleEl = document.getElementById('authTitle');
       const errEl = document.getElementById('preloginModalErr');
       if (errEl) { errEl.textContent = ''; errEl.classList.remove('is-show'); }
@@ -2048,14 +2065,18 @@
         return;
       }
       try {
-        const auth = window.AppAuth || (window.parent && window.parent.AppAuth);
+        let auth = null;
+        try {
+          if (window.parent && window.parent !== window && window.parent.AppAuth && typeof window.parent.AppAuth.login === 'function') {
+            auth = window.parent.AppAuth;
+          }
+        } catch (e) {}
+        if (!auth) auth = window.AppAuth;
         if (!auth || typeof auth.login !== 'function') throw new Error('認証モジュールを読み込めませんでした。');
         await auth.login(id, pass);
         closeAuthModal();
-        if (window.parent && window.parent !== window && typeof window.parent.dpSetTeacherPreviewMode === 'function') {
-          const isStu = (id !== 'haku' && id !== 'admin');
-          window.parent.dpSetTeacherPreviewMode(isStu ? 'student_after' : 'teacher');
-        } else {
+        const isStu = (id.toLowerCase() !== 'haku' && id.toLowerCase() !== 'admin' && id !== 'ハク先生');
+        if (!requestParentPreviewMode(isStu ? 'student_after' : 'teacher')) {
           window.location.href = 'app.html';
         }
       } catch (e) {
@@ -2063,15 +2084,18 @@
       }
     }
 
+    let _parentVerifiedTeacherUnlock = false;
     function syncPreloginTeacherAccess() {
-      let hasTeacher = false;
-      try {
-        if (window.AppAuth && typeof window.AppAuth.hasTeacherSession === 'function') {
-          hasTeacher = !!window.AppAuth.hasTeacherSession();
-        } else {
-          hasTeacher = localStorage.getItem('haku_teacher_session') === 'true';
-        }
-      } catch (e) { hasTeacher = false; }
+      let hasTeacher = _parentVerifiedTeacherUnlock;
+      if (!hasTeacher) {
+        try {
+          if (window.AppAuth && typeof window.AppAuth.hasTeacherSession === 'function') {
+            hasTeacher = !!window.AppAuth.hasTeacherSession();
+          } else {
+            hasTeacher = localStorage.getItem('haku_teacher_session') === 'true';
+          }
+        } catch (e) { hasTeacher = false; }
+      }
       const wasUnlocked = document.body.classList.contains('prelogin-unlocked');
       document.body.classList.toggle('prelogin-unlocked', hasTeacher);
       if (hasTeacher && !wasUnlocked) {
@@ -2079,10 +2103,30 @@
       }
     }
 
+    window.addEventListener('message', (ev) => {
+      if (!ev || ev.source !== window.parent || window.parent === window) return;
+      if (window.location.protocol !== 'file:' && ev.origin !== window.location.origin) return;
+      const data = ev.data || {};
+      if (data.type === 'haku-prelogin-unlock') {
+        _parentVerifiedTeacherUnlock = !!data.allowed;
+        syncPreloginTeacherAccess();
+      } else if (data.type === 'haku-prelogin-replay-op') {
+        if (document.body.classList.contains('prelogin-unlocked')) {
+          playLogoOpening();
+        }
+      }
+    });
+
     window.addEventListener('load', () => {
       const sp = new URLSearchParams(window.location.search);
       if (sp.get('theme') === 'red') setTheme('red');
       syncPreloginTeacherAccess();
+      if (window.parent && window.parent !== window) {
+        try {
+          const targetOrigin = (window.location.protocol === 'file:') ? '*' : window.location.origin;
+          window.parent.postMessage({ type: 'haku-prelogin-ready' }, targetOrigin);
+        } catch (e) {}
+      }
     });
     window.addEventListener('storage', syncPreloginTeacherAccess);
     window.addEventListener('haku-auth-synced', syncPreloginTeacherAccess);
