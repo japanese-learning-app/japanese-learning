@@ -1,7 +1,7 @@
 {
   "version": "2026-12-20",
-  "min_protected_fixes": 157,
-  "min_regression_checks": 170,
+  "min_protected_fixes": 158,
+  "min_regression_checks": 171,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -946,6 +946,12 @@
       "category": "新DMM風「教材」一覧UI刷新・全78課共通強化(翻訳選択[翻訳なし]＆PDF保存＆12固定キャラ＆完了次アクション＆AI将来枠＆B1辞書バー)・先生専用マイページ＆「これ教えた後はこれ」指導ナビ",
       "requirement": "①textbooks.html(+public/)を青・ネイビー基調のDMM風「教材」一覧へ刷新し、4カテゴリ(基礎ステップ/日常会話47/旅行と日本生活27[旧Stage 5-4病院・薬局実教材連動]/ディスカッション16ジャンル)・6レベルさりげない色分け(入門/N5/N4/N3/N2/N1)・最上部スリム「前回の続きから再開」＆「今回の宿題」バー・コース右上1個連動FCモーダル・左端✓Done(Firestoreリアルタイム双方向同期)＆自動✓ALL DONE・行クリック即オープン(旧Overviewドロワー＆一覧PDF列撤去)・日常会話/旅行/ディスカッション★お気に入り・Klee One×Inter維持・360pxスマホはみ出し0pxを保証すること。②12固定キャラ丸アイコン(images/avatars/＋public/同期：帽子なしピンクトイプードル小林さん・他教材非重複テオ＆クロエ含む)と共通強化エンジンjs/lesson_enhancer.js(+public/)を全78課へ注入し、既存[あ][板書B5][ペンP1]と直接ペンバーを無傷維持したまま[あ]左側に[PDF保存][翻訳言語選択(翻訳なし含む)]を配置し、すべて表示トグル・Step 5 12キャラアイコン・✓Done次アクション案内・AIロールプレイ将来枠・B1文字選択辞書ツールバーを完備すること。③app.html(+public/+📱ミラー)でテキスト→教材(Materials)・ビジネス敬語→ビジネス(Business)へ表記統一し、先生ログイン時のマイページを生徒画面から分離した講師ルーム(#dp-teacher-mypage-view：カリキュラム＆「これ教えた後はこれ」4分岐指導ナビ・目的別モデルコース・台本ライブラリ・★よく使う教材＆メモ・PDF＆ペンタブFAQ・生徒画面プレビュー切替)へ刷新すること",
       "automated_check": "verify_all_regressions.py:G141 (Static + 3-Page Live Chrome E2E)"
+    },
+    {
+      "id": "FIX-158",
+      "category": "教材一覧＆全78課の完全四角(0px)・濃い上線/左線撤廃＆確定カスタム和モダン6色（Preバニラ薄黄〜N1撫子）とJLPT角丸5色タイルの完全統一",
+      "requirement": "①textbooks.html(+public/)の全カード・バナー・タブ・バッジ・ボタン・サムネ・モーダルを完全四角(border-radius: 0px)へ統一し、.course-card/.study-hero/.current-hw-bannerの濃い左線(5px)を完全撤廃して均一1px細枠とすること。②js/lesson_enhancer.js(+public/)の共通スタイルで全78課の本文カード(.lesson-hero/.hero-goal/.formula-card/.example-item/.pq-card/.visual-diagram-card/.drill-card/.drill-ans/.cta-card/.hw-reply-box/.le-done-card等)を完全四角(0px)かつ濃い上線・左線なし(1px均一細枠)へ統一し、丸アバター・音声ボタン・ヘッダー[あ][板書B5][ペンP1]・直接ペンバーは100%無傷保護すること。③教材全6レベルを確定カスタム和モダン6色（入門Pre バニラ薄黄#FFFDF0/#8A6A16/#E9DC9E、初級N5 ティール#EAF7F5/#0E877D/#A7DCD7、初中級N4 オーシャン#EBF6F9/#18869C/#A9D9E4、中級N3 ネイビー#EEF2F8/#43587D/#C0CCE0、中上級N2 藤#F2EEF9/#664A94/#D5C8EB、上級N1 撫子#F9EEF2/#9E425D/#E8C4D0）へ更新し、app.html(+public/+📱ミラー)およびjlpt_practice.html(+public/)のJLPT N1〜N5タイルも完全同一5色へ統一しつつ、JLPTタイルの角丸(border-radius: 16px)は維持すること",
+      "automated_check": "verify_all_regressions.py:G142 (Static + 3-Page Live Chrome Computed-Style E2E)"
     }
   ]
 }

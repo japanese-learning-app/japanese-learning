@@ -51,12 +51,12 @@
     --soft-yellow-bg: #FFF4C2;
     --soft-yellow-border: #DEC96F;
 
-    /* 5色レベルアクセント（N1ローズ / N2コーラル / N3ティール / N4オーシャン / N5ネイビー） */
-    --accent-pink: #C15970;
-    --accent-pink-hover: #B8596E;
-    --accent-pink-bg: #FCEFF2;
-    --accent-pink-border: #EBC0CB;
-    --accent-pink-text: #8C3348;
+    /* 5色レベルアクセント（確定カスタム和モダン：N1撫子 / N2藤 / N3ネイビー / N4オーシャン / N5ティール） */
+    --accent-pink: #9E425D;
+    --accent-pink-hover: #7C2E46;
+    --accent-pink-bg: #F9EEF2;
+    --accent-pink-border: #E8C4D0;
+    --accent-pink-text: #7C2E46;
 
     --accent-teal: #0E877D;
     --accent-teal-hover: #0F766E;
@@ -606,17 +606,17 @@
     transform: translateY(-1px) scale(0.99);
   }
 
-  /* 5色パステル定義（1枚目N1〜5枚目N5） */
-  .dxa-n1 { background-color: #FCEFF2; border-color: #EBC0CB; }
-  .dxa-n1:hover { border-color: #C15970; background-color: #FAE5EA; box-shadow: 0 10px 24px rgba(193, 89, 112, 0.16); }
-  .dxa-n2 { background-color: #FDF1ED; border-color: #F4C7B9; }
-  .dxa-n2:hover { border-color: #E3795F; background-color: #FCE7E0; box-shadow: 0 10px 24px rgba(227, 121, 95, 0.16); }
-  .dxa-n3 { background-color: #EAF7F5; border-color: #A7DCD7; }
-  .dxa-n3:hover { border-color: #0E877D; background-color: #DFF2EF; box-shadow: 0 10px 24px rgba(14, 135, 125, 0.15); }
+  /* 5色パステル定義（1枚目N1撫子〜5枚目N5ティール・角丸維持） */
+  .dxa-n1 { background-color: #F9EEF2; border-color: #E8C4D0; }
+  .dxa-n1:hover { border-color: #9E425D; background-color: #F5E2E9; box-shadow: 0 10px 24px rgba(158, 66, 93, 0.16); }
+  .dxa-n2 { background-color: #F2EEF9; border-color: #D5C8EB; }
+  .dxa-n2:hover { border-color: #664A94; background-color: #EAE2F6; box-shadow: 0 10px 24px rgba(102, 74, 148, 0.16); }
+  .dxa-n3 { background-color: #EEF2F8; border-color: #C0CCE0; }
+  .dxa-n3:hover { border-color: #43587D; background-color: #E5ECF5; box-shadow: 0 10px 24px rgba(67, 88, 125, 0.15); }
   .dxa-n4 { background-color: #EBF6F9; border-color: #A9D9E4; }
   .dxa-n4:hover { border-color: #18869C; background-color: #E0F1F6; box-shadow: 0 10px 24px rgba(24, 134, 156, 0.15); }
-  .dxa-n5 { background-color: #EEF2F8; border-color: #C0CCE0; }
-  .dxa-n5:hover { border-color: #43587D; background-color: #E5ECF5; box-shadow: 0 10px 24px rgba(67, 88, 125, 0.15); }
+  .dxa-n5 { background-color: #EAF7F5; border-color: #A7DCD7; }
+  .dxa-n5:hover { border-color: #0E877D; background-color: #DFF2EF; box-shadow: 0 10px 24px rgba(14, 135, 125, 0.15); }
 
   .dxa-top {
     display: flex;
@@ -3062,11 +3062,11 @@
   let jlptSelectedLevel = null;    // レベルから選ぶモードで選択中のレベル ('n1'..'n5')
 
   const JLPT_LEVEL_PALETTE = [
-    { key: 'n1', label: 'N1', jp: '最上級', main: '#C15970', c1: '#B8596E', c2: '#CC5A73', darkInk: '#8C3348', subInk: '#A34D60' },
-    { key: 'n2', label: 'N2', jp: '中上級', main: '#E3795F', c1: '#EC886E', c2: '#D76144', darkInk: '#A33E24', subInk: '#B8543B' },
-    { key: 'n3', label: 'N3', jp: '中級',   main: '#0E877D', c1: '#0F9185', c2: '#0E7970', darkInk: '#0A5E57', subInk: '#24756E' },
-    { key: 'n4', label: 'N4', jp: '初級',   main: '#18869C', c1: '#1891A9', c2: '#137588', darkInk: '#0E5A6B', subInk: '#247182' },
-    { key: 'n5', label: 'N5', jp: '入門',   main: '#43587D', c1: '#4B6189', c2: '#394A6A', darkInk: '#2D3C57', subInk: '#47597A' }
+    { key: 'n1', label: 'N1', jp: '最上級', main: '#9E425D', c1: '#C0637E', c2: '#9E425D', darkInk: '#7C2E46', subInk: '#94445B' },
+    { key: 'n2', label: 'N2', jp: '中上級', main: '#664A94', c1: '#8568B3', c2: '#664A94', darkInk: '#4D3575', subInk: '#685091' },
+    { key: 'n3', label: 'N3', jp: '中級',   main: '#43587D', c1: '#5A7199', c2: '#43587D', darkInk: '#2D3C57', subInk: '#47597A' },
+    { key: 'n4', label: 'N4', jp: '初級',   main: '#18869C', c1: '#2B9AB0', c2: '#18869C', darkInk: '#0E5A6B', subInk: '#247182' },
+    { key: 'n5', label: 'N5', jp: '入門',   main: '#0E877D', c1: '#1FA196', c2: '#0E877D', darkInk: '#0A5E57', subInk: '#24756E' }
   ];
 
   const JLPT_METHODS_META = [

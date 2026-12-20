@@ -2980,11 +2980,11 @@ window.addEventListener('load', () => {
         'JLPT_METHODS_META',
         'function renderPattern3LevelCards(',
         'function openJlptMethod(',
-        '#FCEFF2', '#C15970',
-        '#FDF1ED', '#E3795F',
-        '#EAF7F5', '#0E877D',
-        '#EBF6F9', '#18869C',
+        '#F9EEF2', '#9E425D',
+        '#F2EEF9', '#664A94',
         '#EEF2F8', '#43587D',
+        '#EBF6F9', '#18869C',
+        '#EAF7F5', '#0E877D',
         'class="dxa-grid"',
         'class="dxa-arrow"',
         'jlpt_vocab.html',
@@ -4160,16 +4160,16 @@ window.addEventListener('load', () => {
         ok("G72: 生徒0017「ハンウ」→「ハウン」修正(既存localStorage自動移行付)＆mypage.html細線SVG鉛筆ボタン＋インライン名前変更＆全画面同期(renameStudent)＆public同期 OK (FIX-088)")
 
     # -----------------------------------------------------------------
-    # [G73] textbooks.html コースカード角丸＆6レベルフィルタ最左「すべて」配置 (FIX-089→FIX-157更新)
+    # [G73] textbooks.html コースカード完全四角(0px)＆6レベルフィルタ最左「すべて」配置 (FIX-089→FIX-158更新)
     # -----------------------------------------------------------------
     g73_issues = []
     _tb73 = read_text('textbooks.html')
     _pub_tb73 = read_text('public/textbooks.html')
     if _tb73 != _pub_tb73:
         g73_issues.append("textbooks.html と public/textbooks.html が不一致です")
-    for _css73 in ('.course-card {', 'border-radius: 12px;'):
+    for _css73 in ('.course-card {', 'border-radius: 0px;'):
         if _css73 not in _tb73:
-            g73_issues.append(f"textbooks.html に角丸CSS '{_css73}' がありません")
+            g73_issues.append(f"textbooks.html に四角カードCSS '{_css73}' がありません")
     _m_tabs73 = re.search(r'<div class="level-tabs"[^>]*>([\s\S]*?)</div>', _tb73)
     if not _m_tabs73:
         g73_issues.append("textbooks.html に .level-tabs が見つかりません")
@@ -4178,9 +4178,9 @@ window.addEventListener('load', () => {
         if _tab_ids73 != ['lt-all', 'lt-pre', 'lt-n5', 'lt-n4', 'lt-n3', 'lt-n2', 'lt-n1']:
             g73_issues.append(f"textbooks.html の .level-tabs 順序が6レベル構成ではありません (actual={_tab_ids73})")
     if g73_issues:
-        fail("G73: textbooks.html カード角丸＆6レベルフィルタ最左「すべて」配置 (FIX-089/FIX-157)", "; ".join(g73_issues[:5]))
+        fail("G73: textbooks.html カード四角(0px)＆6レベルフィルタ最左「すべて」配置 (FIX-089/FIX-158)", "; ".join(g73_issues[:5]))
     else:
-        ok("G73: textbooks.html(+public/) DMMコースカード角丸・6レベル色分けタブ最左「すべて」配置(['lt-all','lt-pre','lt-n5','lt-n4','lt-n3','lt-n2','lt-n1']) OK (FIX-089/FIX-157)")
+        ok("G73: textbooks.html(+public/) DMMコースカード完全四角(0px)・6レベル色分けタブ最左「すべて」配置(['lt-all','lt-pre','lt-n5','lt-n4','lt-n3','lt-n2','lt-n1']) OK (FIX-089/FIX-158)")
 
     # -----------------------------------------------------------------
     # [G74] テキスト選択ツールバー B1デザイン統一（白背景＋線アイコンSVG＋ネイビー#283655・青#1995AD・ピンク#B8596E） (FIX-090)
@@ -8286,6 +8286,193 @@ window.addEventListener('load', function(){
         fail("G141: 新DMM風「教材」UI・全78課共通強化(翻訳選択[翻訳なし]/PDF/12キャラ/完了次アクション/AI将来枠/B1辞書)・先生専用マイページ＆指導ナビ＋実Chrome E2E (FIX-157)", "; ".join(g141_issues[:5]))
     else:
         ok("G141: 新DMM風「教材」一覧(4カテゴリ/6レベル色分け/再開バー/右上FCモーダル/★お気に入り/360px0pxはみ出し)・全78課共通強化(翻訳[翻訳なし]＆PDFを[あ]左配置/12キャラ丸アイコン/✓Done次アクション/AIロールプレイ将来枠/B1辞書バー)・先生専用マイページ＆指導ナビ＋実Chrome E2E OK (FIX-157)")
+
+    # -----------------------------------------------------------------
+    # [G142] 教材一覧＆全78課の完全四角(0px)・濃い上線/左線撤廃＆確定カスタム和モダン6色（Preバニラ薄黄〜N1撫子）JLPT角丸タイル統一＋実Chrome E2E (FIX-158)
+    # -----------------------------------------------------------------
+    g142_issues = []
+    _tb142 = read_text('textbooks.html')
+    _enh142 = read_text('js/lesson_enhancer.js')
+    _app142 = read_text('app.html')
+    _jp142 = read_text('jlpt_practice.html')
+    for _pair142 in (
+        ('textbooks.html', 'public/textbooks.html'),
+        ('js/lesson_enhancer.js', 'public/js/lesson_enhancer.js'),
+        ('app.html', 'public/app.html'),
+        ('app.html', '📱_日本語学習アプリ.html'),
+        ('jlpt_practice.html', 'public/jlpt_practice.html'),
+    ):
+        if read_text(_pair142[0]) != read_text(_pair142[1]):
+            g142_issues.append(f"{_pair142[0]} と {_pair142[1]} が不一致")
+
+    # 1. textbooks.html 確定6色 & 濃い左線なし & 四角(0px)
+    for _tok142 in (
+        '--lv-pre-bg: #FFFDF0;', '--lv-pre-tx: #8A6A16;', '--lv-pre-bd: #E9DC9E;',
+        '--lv-n5-bg: #EAF7F5;', '--lv-n5-tx: #0E877D;', '--lv-n5-bd: #A7DCD7;',
+        '--lv-n4-bg: #EBF6F9;', '--lv-n4-tx: #18869C;', '--lv-n4-bd: #A9D9E4;',
+        '--lv-n3-bg: #EEF2F8;', '--lv-n3-tx: #43587D;', '--lv-n3-bd: #C0CCE0;',
+        '--lv-n2-bg: #F2EEF9;', '--lv-n2-tx: #664A94;', '--lv-n2-bd: #D5C8EB;',
+        '--lv-n1-bg: #F9EEF2;', '--lv-n1-tx: #9E425D;', '--lv-n1-bd: #E8C4D0;',
+    ):
+        if _tok142 not in _tb142:
+            g142_issues.append(f"textbooks.html に確定6色トークン '{_tok142}' が欠落")
+    if 'border-left: 5px solid' in _tb142:
+        g142_issues.append("textbooks.html に撤廃済みの濃い左線 'border-left: 5px solid' が残存")
+
+    # 2. js/lesson_enhancer.js 全78課共通の完全四角(0px)＆濃い上線・左線撤廃ルール
+    for _etok142 in ('border-radius: 0px !important;', 'border-top-width: 1px !important;', 'border-left-width: 1px !important;', '.lesson-hero', '.formula-card', '.example-item', '.pq-card'):
+        if _etok142 not in _enh142:
+            g142_issues.append(f"js/lesson_enhancer.js に四角/細枠ルール '{_etok142}' が欠落")
+
+    # 3. app.html & jlpt_practice.html 確定5色統一（N1撫子/N2藤/N3ネイビー/N4オーシャン/N5ティール）＆角丸維持
+    for _fn142, _src142, _rad142 in (
+        ('app.html', _app142, '.dp-dxa-card {'),
+        ('jlpt_practice.html', _jp142, '.dxa-card {'),
+    ):
+        for _ctok142 in ('#F9EEF2', '#9E425D', '#F2EEF9', '#664A94', '#EEF2F8', '#43587D', '#EBF6F9', '#18869C', '#EAF7F5', '#0E877D'):
+            if _ctok142 not in _src142:
+                g142_issues.append(f"{_fn142} に統一JLPTカラー '{_ctok142}' が欠落")
+        _m_rad = re.search(re.escape(_rad142) + r'([^}]{0,900})\}', _src142)
+        if not _m_rad or 'border-radius: 16px;' not in _m_rad.group(1):
+            g142_issues.append(f"{_fn142} のJLPTタイル角丸(border-radius: 16px)が維持されていません")
+
+    # 4. 実Google Chrome E2E: textbooks.html / Stage1-Lesson1.html / jlpt_practice.html の計算済みスタイル検証
+    if CHROME_BIN and not g142_issues:
+        import http.server as _hs142, socketserver as _ss142, threading as _th142, html as _html142
+        _g142_tb_inj = """<script>
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: [], ok: false };
+            try {
+              const card = document.querySelector('.course-card');
+              const hero = document.querySelector('.study-hero');
+              const csCard = getComputedStyle(card);
+              const csHero = getComputedStyle(hero);
+              const root = getComputedStyle(document.documentElement);
+              out.cardRadius = csCard.borderRadius;
+              out.cardLeftW = parseFloat(csCard.borderLeftWidth);
+              out.heroRadius = csHero.borderRadius;
+              out.heroLeftW = parseFloat(csHero.borderLeftWidth);
+              out.preBg = root.getPropertyValue('--lv-pre-bg').trim().toUpperCase();
+              out.n2Tx = root.getPropertyValue('--lv-n2-tx').trim().toUpperCase();
+              out.n1Tx = root.getPropertyValue('--lv-n1-tx').trim().toUpperCase();
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g142_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 450);
+        });
+        </script>"""
+        _g142_l1_inj = """<script>
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: [], ok: false };
+            try {
+              const lh = getComputedStyle(document.querySelector('.lesson-hero'));
+              const hg = getComputedStyle(document.querySelector('.hero-goal'));
+              const fc = getComputedStyle(document.querySelector('.formula-card'));
+              const dc = getComputedStyle(document.querySelector('.le-done-card'));
+              const av = getComputedStyle(document.querySelector('.le-avatar-img'));
+              const fb = getComputedStyle(document.getElementById('btn-furi'));
+              out.lhRad = lh.borderRadius;
+              out.lhTopW = parseFloat(lh.borderTopWidth);
+              out.hgRad = hg.borderRadius;
+              out.hgLeftW = parseFloat(hg.borderLeftWidth);
+              out.fcRad = fc.borderRadius;
+              out.fcLeftW = parseFloat(fc.borderLeftWidth);
+              out.dcRad = dc.borderRadius;
+              out.dcLeftW = parseFloat(dc.borderLeftWidth);
+              out.avRad = av.borderRadius;
+              out.furiRad = fb.borderRadius;
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g142_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 450);
+        });
+        </script>"""
+        _g142_jp_inj = """<script>
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: [], ok: false };
+            try {
+              if (typeof openJlptMethod === 'function') openJlptMethod('vocab_fc');
+              const n1 = getComputedStyle(document.querySelector('.dxa-n1'));
+              const n2 = getComputedStyle(document.querySelector('.dxa-n2'));
+              const n3 = getComputedStyle(document.querySelector('.dxa-n3'));
+              const n4 = getComputedStyle(document.querySelector('.dxa-n4'));
+              const n5 = getComputedStyle(document.querySelector('.dxa-n5'));
+              out.n1Rad = parseFloat(n1.borderRadius);
+              out.n1Bg = n1.backgroundColor;
+              out.n2Bg = n2.backgroundColor;
+              out.n3Bg = n3.backgroundColor;
+              out.n4Bg = n4.backgroundColor;
+              out.n5Bg = n5.backgroundColor;
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g142_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 550);
+        });
+        </script>"""
+        class _G142Handler(_hs142.SimpleHTTPRequestHandler):
+            def __init__(self, *args, **kwargs):
+                super().__init__(*args, directory=REPO_ROOT, **kwargs)
+            def log_message(self, format, *args): pass
+            def do_GET(self):
+                _p = self.path.split('?')[0]
+                if _p == '/textbooks.html':
+                    _raw = read_text('textbooks.html').replace('</body>', _g142_tb_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_raw))); self.end_headers(); self.wfile.write(_raw); return
+                if _p == '/01_Stage1/Stage1-Lesson1.html':
+                    _raw = read_text('01_Stage1/Stage1-Lesson1.html').replace('</body>', _g142_l1_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_raw))); self.end_headers(); self.wfile.write(_raw); return
+                if _p == '/jlpt_practice.html':
+                    _raw = read_text('jlpt_practice.html').replace('</body>', _g142_jp_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_raw))); self.end_headers(); self.wfile.write(_raw); return
+                super().do_GET()
+        _srv142 = _ss142.TCPServer(('127.0.0.1', 0), _G142Handler)
+        _port142 = _srv142.server_address[1]
+        _th142.Thread(target=_srv142.serve_forever, daemon=True).start()
+        try:
+            def _run142(path_q):
+                with tempfile.TemporaryDirectory() as _pd142:
+                    _r = subprocess.run(
+                        [CHROME_BIN, '--headless=new', '--window-size=1280,820', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd142}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
+                         '--virtual-time-budget=4000', '--dump-dom', f'http://127.0.0.1:{_port142}{path_q}'],
+                        capture_output=True, text=True, timeout=30
+                    )
+                _m = re.search(r'<div id="__g142_res__">([\s\S]*?)</div>', _r.stdout)
+                return json.loads(_html142.unescape(_m.group(1))) if _m else None
+            _rtb2 = _run142('/textbooks.html?__e2e_test=1')
+            if (not _rtb2 or not _rtb2.get('ok') or _rtb2.get('errs')
+                or _rtb2.get('cardRadius') != '0px' or _rtb2.get('cardLeftW', 9) > 2
+                or _rtb2.get('heroRadius') != '0px' or _rtb2.get('heroLeftW', 9) > 2
+                or _rtb2.get('preBg') != '#FFFDF0' or _rtb2.get('n2Tx') != '#664A94' or _rtb2.get('n1Tx') != '#9E425D'):
+                g142_issues.append(f"実Chrome E2E(G142 textbooks.html): {_rtb2}")
+            _rl12 = _run142('/01_Stage1/Stage1-Lesson1.html?__e2e_test=1')
+            if (not _rl12 or not _rl12.get('ok') or _rl12.get('errs')
+                or _rl12.get('lhRad') != '0px' or _rl12.get('lhTopW', 9) > 2
+                or _rl12.get('hgRad') != '0px' or _rl12.get('hgLeftW', 9) > 2
+                or _rl12.get('fcRad') != '0px' or _rl12.get('fcLeftW', 9) > 2
+                or _rl12.get('dcRad') != '0px' or _rl12.get('dcLeftW', 9) > 2
+                or _rl12.get('avRad') != '50%' or _rl12.get('furiRad') != '50%'):
+                g142_issues.append(f"実Chrome E2E(G142 Stage1-Lesson1): {_rl12}")
+            _rjp2 = _run142('/jlpt_practice.html?__e2e_test=1')
+            if (not _rjp2 or not _rjp2.get('ok') or _rjp2.get('errs')
+                or _rjp2.get('n1Rad', 0) < 12
+                or _rjp2.get('n1Bg') != 'rgb(249, 238, 242)'
+                or _rjp2.get('n2Bg') != 'rgb(242, 238, 249)'
+                or _rjp2.get('n3Bg') != 'rgb(238, 242, 248)'
+                or _rjp2.get('n4Bg') != 'rgb(235, 246, 249)'
+                or _rjp2.get('n5Bg') != 'rgb(234, 247, 245)'):
+                g142_issues.append(f"実Chrome E2E(G142 jlpt_practice.html): {_rjp2}")
+        finally:
+            _srv142.shutdown()
+
+    if g142_issues:
+        fail("G142: 教材一覧＆全78課の完全四角(0px)・濃い線撤廃＆確定カスタム和モダン6色(Preバニラ薄黄〜N1撫子)・JLPT角丸タイル統一＋実Chrome E2E (FIX-158)", "; ".join(g142_issues[:5]))
+    else:
+        ok("G142: 教材一覧＆全78課の完全四角(0px)・濃い上線/左線撤廃(丸アイコン＆ヘッダー3ボタン保護)・確定6色(Preバニラ薄黄/N5ティール/N4オーシャン/N3ネイビー/N2藤/N1撫子)＆JLPT角丸5色タイル完全統一＋実Chrome E2E OK (FIX-158)")
 
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
