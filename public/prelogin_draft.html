@@ -287,10 +287,13 @@
     }
 
     /* ============================================================
-       3. おすすめ情報（画像1枚目のデザインをそのまま継承！）
+       3. おすすめ情報（FIX-162: センター基準・両端チラ見せ無限ループ自動スライドカルーセル）
        ============================================================ */
-    .sk-carousel-sec { max-width: 1240px; margin: 0 auto; padding: 80px 48px 84px; }
-    .sk-carousel-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 30px; gap: 16px; flex-wrap: wrap; }
+    .sk-carousel-sec { width: 100%; padding: 76px 0 80px; overflow: hidden; background: #FFFFFF; }
+    .sk-carousel-top {
+      max-width: 1240px; margin: 0 auto 28px; padding: 0 48px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
     .sk-sec-head { display: flex; align-items: baseline; gap: 20px; flex-wrap: wrap; }
     .sk-h2 { font-size: 30px; font-weight: 700; color: var(--ink); letter-spacing: 0.01em; }
     .sk-h2-sub { font-size: 13.5px; color: var(--muted); font-weight: 500; }
@@ -306,15 +309,25 @@
     }
     .sk-round-arrow:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
 
-    .sk-cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-    .sk-pick-card { cursor: pointer; }
-    .sk-pick-media { position: relative; height: 224px; overflow: hidden; background: var(--navy); margin-bottom: 16px; }
-    .sk-pick-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.65s var(--ease); }
-    .sk-pick-card:hover .sk-pick-media img { transform: scale(1.06); }
+    .sk-cc-viewport { position: relative; overflow: hidden; width: 100%; padding: 6px 0 12px; }
+    .sk-cc-track { display: flex; align-items: stretch; will-change: transform; }
+    .sk-cc-track.is-animating { transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1); }
+    .sk-cc-slide { flex-shrink: 0; box-sizing: border-box; cursor: pointer; }
+    .sk-pick-card {
+      height: 100%; display: flex; flex-direction: column;
+      background: #FFFFFF; border: 1px solid var(--line);
+      box-shadow: 0 8px 24px rgba(24, 34, 56, 0.09);
+      transition: opacity 0.35s ease, transform 0.38s var(--ease), box-shadow 0.3s ease;
+    }
+    .sk-cc-slide.is-side .sk-pick-card { opacity: 0.68; box-shadow: 0 4px 12px rgba(24, 34, 56, 0.05); }
+    .sk-cc-slide.is-active .sk-pick-card { opacity: 1; }
+    .sk-pick-media { position: relative; height: 248px; overflow: hidden; background: var(--navy); flex-shrink: 0; }
+    .sk-pick-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.65s var(--ease); }
+    .sk-cc-slide.is-active:hover .sk-pick-media img { transform: scale(1.05); }
     .sk-pick-overlay {
       position: absolute; inset: 0;
-      background: linear-gradient(180deg, rgba(40,54,85,0.0) 32%, rgba(28,40,68,0.8) 100%);
-      padding: 20px; display: flex; flex-direction: column; justify-content: flex-end; color: #fff;
+      background: linear-gradient(180deg, rgba(47,64,102,0.0) 28%, rgba(22,33,58,0.84) 100%);
+      padding: 20px 22px; display: flex; flex-direction: column; justify-content: flex-end; color: #fff;
     }
     .sk-pick-toprow { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
     .sk-pick-tag {
@@ -322,8 +335,32 @@
       color: #fff; font-size: 11px; font-weight: 800;
     }
     .sk-pick-tag.navy { background: var(--navy); }
-    .sk-pick-overlay h3 { font-size: 17px; font-weight: 800; line-height: 1.45; }
-    .sk-pick-caption { font-size: 13.5px; line-height: 1.78; color: #394457; }
+    .sk-pick-overlay h3 { font-size: 18px; font-weight: 700; line-height: 1.45; }
+    .sk-pick-caption {
+      padding: 15px 20px 18px; font-size: 13.2px; line-height: 1.75; color: #394457;
+      background: #FFFFFF; flex: 1;
+    }
+    .sk-cc-arrow {
+      position: absolute; top: 130px; transform: translateY(-50%); z-index: 20;
+      width: 44px; height: 44px; border-radius: 50%;
+      background: rgba(30, 38, 58, 0.88); color: #FFFFFF;
+      border: 2px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 17px; font-weight: 700; cursor: pointer;
+      transition: background-color 0.16s ease, transform 0.16s ease;
+    }
+    .sk-cc-arrow:hover { background: var(--navy); transform: translateY(-50%) scale(1.06); }
+    .sk-cc-dots { display: flex; align-items: center; justify-content: center; gap: 4px; margin-top: 14px; }
+    .sk-cc-dot-btn {
+      width: 30px; height: 30px; border-radius: 50%; border: none; background: transparent; padding: 0;
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .sk-cc-dot-core {
+      width: 9px; height: 9px; border-radius: 9999px; background: #C5D2E4;
+      display: block; transition: all 0.22s ease;
+    }
+    .sk-cc-dot-core.is-active { width: 24px; background: var(--navy); }
 
     /* ============================================================
        4. 日本語アプリ 5つの特徴（ここが主役！1ブロック1メッセージ＋静かな動き）
@@ -976,7 +1013,9 @@
       .ed-box-head { margin-bottom: 12px; padding-bottom: 9px; }
 
       /* 学習メニュー・コース・おすすめ情報（いちばん下）のスマホ最適化 */
-      .sh-features-sec, .sh-compare-sec, .summary-sec, .sk-carousel-sec { padding: 40px 16px 44px !important; }
+      .sh-features-sec, .sh-compare-sec, .summary-sec { padding: 40px 16px 44px !important; }
+      .sk-carousel-sec { padding: 40px 0 44px !important; }
+      .sk-carousel-top { padding: 0 16px !important; margin-bottom: 14px; }
       .sh-4col-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; margin-bottom: 26px; }
       .sh-sharp-card { padding: 16px 10px 14px; border-width: 1.5px; }
       .sh-sharp-card h3 { font-size: 13px; min-height: 0; line-height: 1.35; }
@@ -985,26 +1024,17 @@
       .sh-sharp-note { display: none; }
       .sh-lesson-catalog { padding: 18px 14px; }
       .sh-lesson-grid { grid-template-columns: 1fr !important; gap: 10px; }
-      .sk-carousel-top { margin-bottom: 16px; }
       .sk-h2 { font-size: 22px; }
       .sk-carousel-nav { display: none; }
-      .sk-cards-3 {
-        display: flex !important;
-        gap: 12px;
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        -webkit-overflow-scrolling: touch;
-        padding-bottom: 6px;
-        scrollbar-width: none;
-      }
-      .sk-cards-3::-webkit-scrollbar { display: none; }
-      .sk-pick-card { flex: 0 0 82%; scroll-snap-align: start; border: 1px solid var(--line); background: #FFFFFF; }
-      .sk-pick-media { height: 152px; margin-bottom: 0; }
-      .sk-pick-caption { padding: 11px 12px 13px; font-size: 12px; line-height: 1.6; }
+      .sk-pick-media { height: 174px; }
+      .sk-pick-overlay { padding: 14px 15px; }
+      .sk-pick-overlay h3 { font-size: 15px; }
+      .sk-pick-caption { padding: 12px 14px 14px; font-size: 12px; line-height: 1.62; }
+      .sk-cc-arrow { width: 34px; height: 34px; font-size: 14px; top: 90px; }
       .site-footer { padding: 30px 18px 40px; }
     }
   </style>
-  <script src="auth.js?v=20261221_0323"></script>
+  <script src="auth.js?v=20261221_0351"></script>
 
 </head>
 <body class="theme-yellow">
@@ -1090,7 +1120,7 @@
     </div>
   </section>
 
-  <!-- 3. おすすめ情報（画像1枚目の美しい3枚写真カルーセルをそのまま継承） -->
+  <!-- 3. おすすめ情報（FIX-162: センター基準・両端チラ見せ無限ループ自動スライドカルーセル） -->
   <section class="sk-carousel-sec js-reveal" id="pickup">
     <div class="sk-carousel-top">
       <div class="sk-sec-head">
@@ -1100,46 +1130,18 @@
       <div class="sk-carousel-nav">
         <div class="sk-counter en" id="skCounter">1 <span>— 6</span></div>
         <div class="sk-arrow-group">
-          <button class="sk-round-arrow" onclick="shiftSkCards(-1)" aria-label="前へ">←</button>
-          <button class="sk-round-arrow" onclick="shiftSkCards(1)" aria-label="次へ">→</button>
+          <button type="button" class="sk-round-arrow" onclick="shiftSkCards(-1)" aria-label="前へ">←</button>
+          <button type="button" class="sk-round-arrow" onclick="shiftSkCards(1)" aria-label="次へ">→</button>
         </div>
       </div>
     </div>
 
-    <div class="sk-cards-3" id="skCardsTrack">
-      <article class="sk-pick-card">
-        <div class="sk-pick-media">
-          <img src="images/prelogin/slide_desk.jpg" alt="やさしい日本語ニュース" />
-          <div class="sk-pick-overlay">
-            <div class="sk-pick-toprow"><span class="sk-pick-tag">ピックアップ</span><span class="soon-tag on-dark">準備中</span></div>
-            <h3>毎日1分のやさしい日本語ニュース × 音声朗読</h3>
-          </div>
-        </div>
-        <p class="sk-pick-caption">日本の身近な話題を「やさしい・ふつう・上級」の3レベルで毎日更新。ふりがな切替とネイティブ朗読音声でリスニング力が自然に伸びます。</p>
-      </article>
-
-      <article class="sk-pick-card">
-        <div class="sk-pick-media">
-          <img src="images/prelogin/slide_noren.jpg" alt="ニュアンス比較" />
-          <div class="sk-pick-overlay">
-            <div class="sk-pick-toprow"><span class="sk-pick-tag navy">ニュアンス比較</span><span class="soon-tag on-dark">準備中</span></div>
-            <h3>「了解しました」vs「承知しました」の正しい使い分け</h3>
-          </div>
-        </div>
-        <p class="sk-pick-caption">教科書だけではわかりにくい微妙な敬語の距離感や、日常で自然に響く言い回しをわかりやすく比較解説しています。</p>
-      </article>
-
-      <article class="sk-pick-card">
-        <div class="sk-pick-media">
-          <img src="images/prelogin/slide_business.jpg" alt="ビジネス敬語とレッスン" />
-          <div class="sk-pick-overlay">
-            <div class="sk-pick-toprow"><span class="sk-pick-tag">レッスン連動</span><span class="soon-tag on-dark">準備中</span></div>
-            <h3>覚えた単語をそのまま会話で実践する学習サイクル</h3>
-          </div>
-        </div>
-        <p class="sk-pick-caption">プロの日本語教師とのレッスンで学んだ表現や板書を自動同期。翌朝すぐフラッシュカードで復習できます。</p>
-      </article>
+    <div class="sk-cc-viewport" id="skCcViewport" onmouseenter="window._skCcHover=true" onmouseleave="window._skCcHover=false">
+      <button type="button" class="sk-cc-arrow" id="skCcPrev" onclick="shiftSkCards(-1)" aria-label="前のスライド">←</button>
+      <div class="sk-cc-track" id="skCardsTrack"></div>
+      <button type="button" class="sk-cc-arrow" id="skCcNext" onclick="shiftSkCards(1)" aria-label="次のスライド">→</button>
     </div>
+    <div class="sk-cc-dots" id="skCcDots" aria-label="スライド切り替えドット"></div>
   </section>
 
   <!-- 4. 日本語アプリ 5つの特徴（1ブロック＝1ポイント、余白たっぷり＋直感的な動き） -->
@@ -1805,15 +1807,200 @@
       out.classList.add('is-open');
     }
 
-    // Carousel (v1継承)
-    let skPos = 1;
-    function shiftSkCards(dir) {
-      const track = document.getElementById('skCardsTrack');
-      if (dir > 0) track.appendChild(track.firstElementChild);
-      else track.prepend(track.lastElementChild);
-      skPos = ((skPos - 1 + dir + 6) % 6) + 1;
-      document.getElementById('skCounter').innerHTML = `${skPos} <span>— 6</span>`;
+    // FIX-162: センター基準・両端チラ見せ無限ループ自動スライドカルーセル（app.htmlホームと同じ滑らか挙動）
+    const SK_PICKUP_SLIDES = [
+      {
+        img: 'images/prelogin/slide_desk.jpg',
+        pos: '50% 45%',
+        alt: 'やさしい日本語ニュース',
+        tag: '毎日ニュース',
+        tagCls: '',
+        soon: true,
+        title: '毎日1分のやさしい日本語ニュース × 音声朗読',
+        cap: '日本の身近な話題を「やさしい・ふつう・上級」の3レベルで毎日更新。ふりがな切替とネイティブ朗読音声でリスニング力が自然に伸びます。'
+      },
+      {
+        img: 'images/prelogin/slide_noren.jpg',
+        pos: '50% 50%',
+        alt: 'ニュアンス比較',
+        tag: 'ニュアンス比較',
+        tagCls: 'navy',
+        soon: true,
+        title: '「了解しました」vs「承知しました」の正しい使い分け',
+        cap: '教科書だけではわかりにくい微妙な敬語の距離感や、日常で自然に響く言い回しをわかりやすく比較解説しています。'
+      },
+      {
+        img: 'images/prelogin/slide_business.jpg',
+        pos: '50% 40%',
+        alt: 'ビジネス敬語とレッスン',
+        tag: 'レッスン連動',
+        tagCls: '',
+        soon: true,
+        title: '覚えた単語をそのまま会話で実践する学習サイクル',
+        cap: 'プロの日本語教師とのレッスンで学んだ表現や板書を自動同期。翌朝すぐフラッシュカードで復習できます。'
+      },
+      {
+        img: 'images/prelogin/shoji_master_final.png',
+        pos: '68% 22%',
+        alt: 'YouTube動画・自然な相づち',
+        tag: 'YouTube動画',
+        tagCls: 'navy',
+        soon: true,
+        title: 'ネイティブが毎日使う自然な相づち 10選',
+        cap: '1分間のシャドーイング＆ネイティブ解説動画で、リアルな会話のテンポと自然なリアクションが身につきます。'
+      },
+      {
+        img: 'images/prelogin/slide_desk.jpg',
+        pos: '25% 65%',
+        alt: '今週のお題アンケート',
+        tag: '今週のお題',
+        tagCls: '',
+        soon: true,
+        title: '先週の結果発表：1位 ラーメン 44% ／ 2位 寿司 31%',
+        cap: '毎週月曜に投票結果と新しいお題を公開。1タップ投票＆1行アウトプットで世界中の学習者と楽しく続けられます。'
+      },
+      {
+        img: 'images/prelogin/slide_business.jpg',
+        pos: '75% 35%',
+        alt: 'JLPT N5〜N1 対策',
+        tag: 'JLPT N5〜N1',
+        tagCls: 'navy',
+        soon: false,
+        title: '語彙10,827語・文法612項目・全50回模擬試験をひとつに',
+        cap: 'レベル別＆勉強方法別の2方式で効率よく対策。苦手な単語はその場で★保存してフラッシュカードへ即同期できます。'
+      }
+    ];
+
+    const SK_CLONES = 2;
+    let skCcIdx = SK_CLONES;
+    let skCcBusy = false;
+    let skCcTimer = null;
+    window._skCcHover = false;
+
+    function renderSkSlideCard(s) {
+      const soonHtml = s.soon ? '<span class="soon-tag on-dark">準備中</span>' : '';
+      return `
+        <article class="sk-pick-card">
+          <div class="sk-pick-media">
+            <img src="${s.img}" alt="${s.alt}" style="object-position:${s.pos};" />
+            <div class="sk-pick-overlay">
+              <div class="sk-pick-toprow"><span class="sk-pick-tag ${s.tagCls}">${s.tag}</span>${soonHtml}</div>
+              <h3>${s.title}</h3>
+            </div>
+          </div>
+          <p class="sk-pick-caption">${s.cap}</p>
+        </article>`;
     }
+
+    function getSkCcMetrics() {
+      const vp = document.getElementById('skCcViewport');
+      const vw = (vp && vp.clientWidth > 0) ? vp.clientWidth : Math.min(window.innerWidth || 1200, 1280);
+      const isSp = vw < 600;
+      const isTab = vw >= 600 && vw < 960;
+      const slideW = isSp ? Math.round(vw * 0.80) : (isTab ? Math.round(vw * 0.64) : Math.min(540, Math.round(vw * 0.44)));
+      const gap = isSp ? 12 : 24;
+      return { vw, slideW, gap, isSp };
+    }
+
+    function positionSkCarousel(animate) {
+      const track = document.getElementById('skCardsTrack');
+      if (!track || !track.children.length) return;
+      const n = SK_PICKUP_SLIDES.length;
+      const { vw, slideW, gap, isSp } = getSkCcMetrics();
+      track.style.gap = gap + 'px';
+      Array.from(track.children).forEach((el, i) => {
+        el.style.width = slideW + 'px';
+        el.classList.toggle('is-active', i === skCcIdx);
+        el.classList.toggle('is-side', i !== skCcIdx);
+      });
+      const leftEdge = (vw - slideW) / 2;
+      const arrowPos = Math.max(8, leftEdge - (isSp ? 18 : 54));
+      const prevBtn = document.getElementById('skCcPrev');
+      const nextBtn = document.getElementById('skCcNext');
+      if (prevBtn && nextBtn) {
+        prevBtn.style.left = arrowPos + 'px';
+        nextBtn.style.right = arrowPos + 'px';
+      }
+      const offset = (vw - slideW) / 2 - skCcIdx * (slideW + gap);
+      track.classList.toggle('is-animating', !!animate);
+      track.style.transform = `translate3d(${offset}px, 0, 0)`;
+      const real = ((skCcIdx - SK_CLONES) % n + n) % n;
+      const counter = document.getElementById('skCounter');
+      if (counter) counter.innerHTML = `${real + 1} <span>— ${n}</span>`;
+      document.querySelectorAll('.sk-cc-dot-core').forEach((d, i) => d.classList.toggle('is-active', i === real));
+    }
+
+    function resetSkAutoTimer() {
+      if (skCcTimer) { clearInterval(skCcTimer); skCcTimer = null; }
+      skCcTimer = setInterval(() => {
+        if (!window._skCcHover && !skCcBusy && document.body.classList.contains('prelogin-unlocked')) {
+          shiftSkCards(1);
+        }
+      }, 3800);
+    }
+
+    function shiftSkCards(dir) {
+      if (skCcBusy) return;
+      skCcBusy = true;
+      skCcIdx += dir;
+      positionSkCarousel(true);
+      resetSkAutoTimer();
+      setTimeout(() => { skCcBusy = false; }, 560);
+    }
+
+    function goSkReal(realIdx) {
+      if (skCcBusy) return;
+      skCcBusy = true;
+      skCcIdx = SK_CLONES + realIdx;
+      positionSkCarousel(true);
+      resetSkAutoTimer();
+      setTimeout(() => { skCcBusy = false; }, 560);
+    }
+
+    function clickSkSlide(domIdx) {
+      if (domIdx < skCcIdx) { shiftSkCards(-1); return; }
+      if (domIdx > skCcIdx) { shiftSkCards(1); return; }
+    }
+
+    let _skCarouselInit = false;
+    function initSkCarousel() {
+      const track = document.getElementById('skCardsTrack');
+      const dots = document.getElementById('skCcDots');
+      const vp = document.getElementById('skCcViewport');
+      if (!track || !dots || !vp) return;
+      if (!_skCarouselInit) {
+        _skCarouselInit = true;
+        const n = SK_PICKUP_SLIDES.length;
+        const items = [];
+        for (let i = n - SK_CLONES; i < n; i++) items.push(SK_PICKUP_SLIDES[i]);
+        for (let i = 0; i < n; i++) items.push(SK_PICKUP_SLIDES[i]);
+        for (let i = 0; i < SK_CLONES; i++) items.push(SK_PICKUP_SLIDES[i]);
+        track.innerHTML = items.map((s, domIdx) => `<div class="sk-cc-slide" onclick="clickSkSlide(${domIdx})">${renderSkSlideCard(s)}</div>`).join('');
+        dots.innerHTML = SK_PICKUP_SLIDES.map((_, i) => `<button type="button" class="sk-cc-dot-btn" onclick="goSkReal(${i})" aria-label="おすすめ情報 ${i + 1}"><span class="sk-cc-dot-core"></span></button>`).join('');
+        track.addEventListener('transitionend', () => {
+          skCcBusy = false;
+          if (skCcIdx >= n + SK_CLONES) { skCcIdx -= n; positionSkCarousel(false); }
+          else if (skCcIdx < SK_CLONES) { skCcIdx += n; positionSkCarousel(false); }
+        });
+        let tx = 0;
+        vp.addEventListener('touchstart', (e) => {
+          tx = e.touches[0].clientX;
+          window._skCcHover = true;
+        }, { passive: true });
+        vp.addEventListener('touchend', (e) => {
+          const dx = e.changedTouches[0].clientX - tx;
+          window._skCcHover = false;
+          if (Math.abs(dx) > 36) shiftSkCards(dx < 0 ? 1 : -1);
+        }, { passive: true });
+        window.addEventListener('resize', () => positionSkCarousel(false));
+        if (typeof ResizeObserver === 'function') {
+          try { new ResizeObserver(() => positionSkCarousel(false)).observe(vp); } catch (e) {}
+        }
+      }
+      positionSkCarousel(false);
+      resetSkAutoTimer();
+    }
+    initSkCarousel();
 
     // Point 01: 3 Search Methods (Handwriting w/ Moving Pencil, Screenshot Scan, Highlight Drag Dict)
     let activeP1Tab = 'hw';
@@ -2214,8 +2401,14 @@
       }
       const wasUnlocked = document.body.classList.contains('prelogin-unlocked');
       document.body.classList.toggle('prelogin-unlocked', hasTeacher);
-      if (hasTeacher && !wasUnlocked) {
-        playLogoOpening();
+      if (hasTeacher) {
+        if (typeof initSkCarousel === 'function') {
+          requestAnimationFrame(() => initSkCarousel());
+          setTimeout(() => positionSkCarousel(false), 120);
+        }
+        if (!wasUnlocked) {
+          playLogoOpening();
+        }
       }
     }
 

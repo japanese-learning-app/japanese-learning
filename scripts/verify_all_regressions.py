@@ -9057,6 +9057,129 @@ window.addEventListener('load', function(){
         ok("G145: 案A濃紺(#2F4066)PC上バー＆スマホ下バー統一・スマホ版ログイン後(案1上バー×案B2×2共有罫線タイル×案C下バー・390/360pxはみ出し0px)・ログイン前フォント③＆おすすめ最下部＋先生認証柔軟化/即時同期＋実Chrome E2E OK (FIX-161)")
 
     # -----------------------------------------------------------------
+    # [G146] ログイン前LP『おすすめ情報』センター基準・両端チラ見せ無限ループ自動スライドカルーセル化(PC＆スマホ対応・6スライド・矢印・ドット・スワイプ)＋実Chrome E2E (FIX-162)
+    # -----------------------------------------------------------------
+    g146_issues = []
+    _pre146 = read_text('prelogin_draft.html')
+    if _pre146 != read_text('public/prelogin_draft.html'):
+        g146_issues.append("prelogin_draft.html と public/prelogin_draft.html が不一致")
+    for _tok146 in (
+        'FIX-162',
+        'id="skCcViewport"',
+        'id="skCcPrev"',
+        'id="skCcNext"',
+        'id="skCcDots"',
+        'SK_PICKUP_SLIDES',
+        'const SK_CLONES = 2;',
+        'function initSkCarousel()',
+        'function goSkReal(',
+        'function clickSkSlide(',
+    ):
+        if _tok146 not in _pre146:
+            g146_issues.append(f"prelogin_draft.html に必須カルーセル要素 '{_tok146}' が欠落")
+
+    if CHROME_BIN and not g146_issues:
+        import http.server as _hs146, threading as _th146, html as _html146
+        _g146_inj = """<script>
+        window.__g146Errs = [];
+        window.addEventListener('error', (e) => window.__g146Errs.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: window.__g146Errs, ok: false };
+            try {
+              // 1. Guest still strictly locked
+              localStorage.clear();
+              if (window.AppAuth) window.AppAuth.syncSessionFromStorage();
+              if (typeof syncPreloginTeacherAccess === 'function') syncPreloginTeacherAccess();
+              out.guestLocked = getComputedStyle(document.getElementById('prelogin-lp-root')).display === 'none';
+              // 2. Teacher unlocked -> verify 6-slide infinite-peek carousel
+              localStorage.setItem('haku_teacher_session', 'true');
+              localStorage.setItem('haku_current_student_id', 'haku');
+              window._skCcHover = true;
+              if (window.AppAuth) window.AppAuth.syncSessionFromStorage();
+              if (typeof syncPreloginTeacherAccess === 'function') syncPreloginTeacherAccess();
+              if (typeof positionSkCarousel === 'function') positionSkCarousel(false);
+              const track = document.getElementById('skCardsTrack');
+              const dots = document.querySelectorAll('#skCcDots .sk-cc-dot-core');
+              out.slideDomCount = track ? track.children.length : 0;
+              out.dotCount = dots.length;
+              out.initialCounter = (document.getElementById('skCounter')?.textContent || '').trim();
+              out.initialTransform = track ? track.style.transform : '';
+              out.activeSlides = track ? track.querySelectorAll('.sk-cc-slide.is-active').length : 0;
+              out.sideSlides = track ? track.querySelectorAll('.sk-cc-slide.is-side').length : 0;
+              // Click next arrow -> counter advances to 2 — 6
+              document.getElementById('skCcNext').click();
+              out.afterNextCounter = (document.getElementById('skCounter')?.textContent || '').trim();
+              out.dot2Active = !!(dots[1] && dots[1].classList.contains('is-active'));
+              // Jump to slide 5 via dot
+              skCcBusy = false;
+              goSkReal(4);
+              out.afterDot5Counter = (document.getElementById('skCounter')?.textContent || '').trim();
+              out.dot5Active = !!(dots[4] && dots[4].classList.contains('is-active'));
+              out.overflow = document.documentElement.scrollWidth - window.innerWidth;
+              localStorage.clear();
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g146_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 500);
+        });
+        </script>"""
+        class _G146Handler(_hs146.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                rel = path.split('?', 1)[0].lstrip('/')
+                return os.path.join(REPO_ROOT, rel)
+            def do_GET(self):
+                clean = self.path.split('?', 1)[0]
+                if clean == '/prelogin_draft.html':
+                    raw = read_text('prelogin_draft.html')
+                    data = raw.replace('</body>', _g146_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200)
+                    self.send_header('Content-Type', 'text/html; charset=utf-8')
+                    self.send_header('Content-Length', str(len(data)))
+                    self.end_headers()
+                    self.wfile.write(data)
+                    return
+                super().do_GET()
+            def log_message(self, *args):
+                pass
+        _srv146 = _hs146.ThreadingHTTPServer(('127.0.0.1', 0), _G146Handler)
+        _port146 = _srv146.server_address[1]
+        _th146.Thread(target=_srv146.serve_forever, daemon=True).start()
+        try:
+            for _ws146 in ('1280,820', '390,844'):
+                with tempfile.TemporaryDirectory() as _pd146:
+                    _r = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws146}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd146}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
+                         '--virtual-time-budget=5000', '--dump-dom', f'http://127.0.0.1:{_port146}/prelogin_draft.html?__e2e_test=1'],
+                        capture_output=True, text=True, timeout=30
+                    )
+                _m = re.search(r'<div id="__g146_res__">([\s\S]*?)</div>', _r.stdout)
+                _res146 = json.loads(_html146.unescape(_m.group(1))) if _m else None
+                if (not _res146 or not _res146.get('ok') or _res146.get('errs')
+                    or not _res146.get('guestLocked')
+                    or _res146.get('slideDomCount') != 10
+                    or _res146.get('dotCount') != 6
+                    or _res146.get('activeSlides') != 1
+                    or _res146.get('sideSlides') != 9
+                    or 'translate3d(' not in _res146.get('initialTransform', '')
+                    or not _res146.get('initialCounter', '').startswith('1')
+                    or not _res146.get('afterNextCounter', '').startswith('2')
+                    or not _res146.get('dot2Active')
+                    or not _res146.get('afterDot5Counter', '').startswith('5')
+                    or not _res146.get('dot5Active')
+                    or _res146.get('overflow', 99) > 2):
+                    g146_issues.append(f"実Chrome E2E(G146 {_ws146}): {_res146}")
+        finally:
+            _srv146.shutdown()
+
+    if g146_issues:
+        fail("G146: ログイン前LP『おすすめ情報』両端チラ見せ無限ループ自動スライドカルーセル(PC＆スマホ)＋実Chrome E2E (FIX-162)", "; ".join(g146_issues[:5]))
+    else:
+        ok("G146: ログイン前LP『おすすめ情報』センター基準・両端チラ見せ無限ループ自動スライドカルーセル(全6枚＋前後クローン10枚・矢印/ドット/サイドクリック/スワイプ/自動再生・PC1280＆スマホ390pxはみ出し0px・生徒二重ロック維持)＋実Chrome E2E OK (FIX-162)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

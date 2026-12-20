@@ -1,7 +1,7 @@
 {
   "version": "2026-12-21",
-  "min_protected_fixes": 161,
-  "min_regression_checks": 174,
+  "min_protected_fixes": 162,
+  "min_regression_checks": 175,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -970,6 +970,12 @@
       "category": "案A濃紺(#2F4066)PC上バー＆スマホ下バー統一・スマホ版ログイン後確定デザイン(上バー1×2×2共有罫線タイルB×下バーC)・ログイン前フォント③＆スマホカスタム(おすすめ最下部)＋先生認証復元・即時同期強化",
       "requirement": "①app.html(+public/+📱ミラー)のPC上ナビバー(.dp-ribbon-wrap)とスマホ固定ボトムバー(.dp-mob-bottom-nav)および主要濃紺トークン(--nv-navy)を確定案A濃紺(#2F4066)へ統一し、スマホ幅(767px以下)で上バー案1（白ヘッダー＋丸ピル検索）・本文案B（基礎/実践/メディア2×2共有1px罫線タイル・52px線画アイコン）・下バー案C（#2F4066面塗り＋半透明白アクティブピル）を390px/360pxはみ出し0pxで適用すること。②prelogin_draft.html(+public/)を確定フォント③（ヒラギノ角ゴ×Apple標準）＆案A濃紺(#2F4066)へ統一し、スマホ幅で案1ヒーロー（写真上＋白シート下）・5つの特徴すっきり短文（長文箇条書き非表示）・おすすめ情報(#pickup)のフッター直前最下部配置を適用しつつ生徒/未ログイン二重ロックを100%維持すること。③auth.js(+public/)で先生パスワード入力時のID空欄/teacher/0000許容・Firebase Auth(haku@haku.local)からの先生セッション自動復元・haku-auth-synced即時発火を追加し、app.htmlでもDOMContentLoaded前に認証リスナーを即時登録して先生4画面切替バーが確実に表示されること",
       "automated_check": "verify_all_regressions.py:G145 (Static + PC 1280px & Mobile 390/360px Real Chrome Computed-Style & Teacher Login E2E)"
+    },
+    {
+      "id": "FIX-162",
+      "category": "ログイン前LP『おすすめ情報』のセンター基準・両端チラ見せ無限ループ自動スライドカルーセル刷新（PC・スマホ両対応）",
+      "requirement": "prelogin_draft.html(+public/)の『おすすめ情報(#pickup)』の写真カードデザインを維持しつつ、app.htmlホーム画面と同じセンター基準・両端チラ見せ無限ループ自動スライドカルーセル(.sk-cc-viewport / #skCardsTrack / SK_PICKUP_SLIDES全6枚＋前後各2枚クローン計10DOMスライド / 3.8秒自動スライド＆ホバー一時停止 / 左右丸矢印 #skCcPrev・#skCcNext / 6ドット #skCcDots / サイドカードクリック・スマホスワイプ対応 / ResizeObserver＆ロック解除時自動再計測)へ刷新し、PC1280px・スマホ390pxではみ出し0pxおよび生徒二重ロックを維持すること",
+      "automated_check": "verify_all_regressions.py:G146 (Static + PC 1280px & Mobile 390px Real Chrome Infinite-Peek Carousel Navigation & Double-Lock E2E)"
     }
   ]
 }
