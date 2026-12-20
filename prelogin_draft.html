@@ -13,8 +13,8 @@
        STRICT 3-COLOR PALETTE (v1 完全統一 — 余計な色・絵文字ゼロ)
        ============================================================ */
     :root {
-      --navy: #283655;
-      --navy-hover: #1E2A44;
+      --navy: #2F4066;
+      --navy-hover: #22304F;
       --white: #FFFFFF;
       --ink: #1C2332;
       --muted: #5A6780;
@@ -22,14 +22,14 @@
       --surface: #F5F7FA;
       --ease: cubic-bezier(0.16, 1, 0.3, 1);
 
-      /* Theme 1: ネイビー × 黄色/オレンジ (v1と完全一致) */
+      /* Theme 1: 案A濃紺(#2F4066) × 黄色/オレンジ */
       --accent: #E5922E;
       --accent-hover: #D4811F;
       --marker: #FFE85C;
       --badge-bg: #FFF3B0;
-      --badge-ink: #283655;
+      --badge-ink: #2F4066;
       --ribbon-bg: #FFE85C;
-      --ribbon-ink: #283655;
+      --ribbon-ink: #2F4066;
       --note: #D4811F;
       --tint: #FFFDF5;
       --tint-line: #F1EDE0;
@@ -51,14 +51,14 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
       background: var(--white);
       color: var(--ink);
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
-    .en { font-family: 'Montserrat', sans-serif; }
-    .jp-display { font-family: 'Zen Kaku Gothic New', 'Noto Sans JP', sans-serif; }
+    .en { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; }
+    .jp-display { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; font-weight: 700; }
     .klee { font-family: 'Klee One', cursive; }
 
     /* 上品な「準備中」極小ラベル（未公開のものだけに静かに添える・公開中バッジは付けない） */
@@ -221,7 +221,7 @@
     .mix-hero-left { max-width: 482px; }
     .hero-copy-mask { overflow: hidden; }
     .mix-hero-h1 {
-      font-size: 56px; font-weight: 900; line-height: 1.22; letter-spacing: -0.02em;
+      font-size: 54px; font-weight: 700; line-height: 1.24; letter-spacing: -0.02em;
       color: var(--ink); text-shadow: 0 2px 20px rgba(255,255,255,0.8);
     }
     .mix-hero-h1 span { display: inline-block; transform: translateY(112%); transition: transform 0.85s var(--ease); }
@@ -292,7 +292,7 @@
     .sk-carousel-sec { max-width: 1240px; margin: 0 auto; padding: 80px 48px 84px; }
     .sk-carousel-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 30px; gap: 16px; flex-wrap: wrap; }
     .sk-sec-head { display: flex; align-items: baseline; gap: 20px; flex-wrap: wrap; }
-    .sk-h2 { font-size: 30px; font-weight: 900; color: var(--ink); letter-spacing: 0.02em; }
+    .sk-h2 { font-size: 30px; font-weight: 700; color: var(--ink); letter-spacing: 0.01em; }
     .sk-h2-sub { font-size: 13.5px; color: var(--muted); font-weight: 500; }
     .sk-carousel-nav { display: flex; align-items: center; gap: 18px; }
     .sk-counter { font-size: 14px; font-weight: 800; color: var(--ink); letter-spacing: 0.1em; }
@@ -338,10 +338,10 @@
     .sh-marker-head { text-align: center; margin-bottom: 58px; }
     .sh-eyebrow { font-size: 11.5px; font-weight: 800; letter-spacing: 0.22em; color: var(--muted); margin-bottom: 10px; }
     .sh-marker-title {
-      display: inline-block; font-size: 34px; font-weight: 900; color: var(--navy);
+      display: inline-block; font-size: 34px; font-weight: 700; color: var(--navy);
       padding: 0 18px;
       background: linear-gradient(transparent 60%, var(--marker) 60%, var(--marker) 94%, transparent 94%);
-      letter-spacing: 0.04em;
+      letter-spacing: 0.02em;
     }
     .sh-marker-sub { margin-top: 16px; font-size: 14.5px; color: var(--muted); font-weight: 500; line-height: 1.8; }
 
@@ -364,7 +364,7 @@
     .point-rule { width: 42px; height: 2px; background: var(--accent); }
     .point-kicker { font-size: 11.5px; font-weight: 800; letter-spacing: 0.14em; color: var(--note); }
     .point-title {
-      font-size: 27px; font-weight: 900; color: var(--navy); line-height: 1.42; margin-bottom: 16px;
+      font-size: 27px; font-weight: 700; color: var(--navy); line-height: 1.42; margin-bottom: 16px;
     }
     .point-desc {
       font-size: 14.2px; line-height: 1.95; color: #364257; margin-bottom: 18px;
@@ -887,8 +887,124 @@
       line-height: 1.5;
     }
     .modal-err.is-show { display: block; }
+
+    /* ============================================================
+       FIX-161: スマホ版ログイン前 カスタム確定レイアウト（案1 × 5つの特徴すっきり × おすすめいちばん下）
+       ＆ 確定フォント③（ヒラギノ角ゴ × Apple標準）＆ 案A濃紺(#2F4066)
+       ============================================================ */
+    @media (max-width: 767px) {
+      body.prelogin-unlocked #prelogin-lp-root {
+        display: flex !important;
+        flex-direction: column !important;
+      }
+      #prelogin-lp-root > header.sk-header { order: 1; }
+      #prelogin-lp-root > section.mix-hero { order: 2; }
+      #prelogin-lp-root > section#points { order: 3; }
+      #prelogin-lp-root > section#menu { order: 4; }
+      #prelogin-lp-root > section#courses { order: 5; }
+      #prelogin-lp-root > section#teachers { order: 6; }
+      #prelogin-lp-root > section#pickup { order: 7; }
+      #prelogin-lp-root > footer.site-footer { order: 8; }
+
+      .sk-header { height: 54px; padding-right: 10px; }
+      .sk-logo-tab { width: auto; height: 54px; padding: 0 11px; box-shadow: none; }
+      .sk-logo-mark { font-size: 13.5px; letter-spacing: 0.02em; gap: 5px; }
+      .sk-logo-mark svg { width: 18px; height: 18px; }
+      .sk-logo-sub, .sk-search-square, .sk-lang-box { display: none !important; }
+      .hdr-guest-actions { margin-left: 0; gap: 5px; }
+      .hdr-login-btn { padding: 5px 10px; font-size: 11px; }
+      .hdr-signup-btn { padding: 5px 10px; font-size: 11px; }
+
+      /* 案1モバイルヒーロー：和ラウンジ4人写真（文字かぶりゼロ）＋白シート */
+      .mix-hero {
+        min-height: 0;
+        height: auto;
+        max-height: none;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        background: #FFFFFF;
+      }
+      .mix-hero-photo {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        height: 224px;
+        object-fit: cover;
+        object-position: 78% 22%;
+        transform: none !important;
+        display: block;
+      }
+      .mix-hero-scrim { display: none; }
+      .mix-hero-inner { padding: 22px 18px 26px; max-width: 100%; }
+      .mix-hero-left { max-width: 100%; }
+      .mix-hero-h1 { font-size: 30px !important; line-height: 1.26; text-shadow: none; }
+      .mix-hero-lead {
+        margin-top: 10px; font-size: 13px; line-height: 1.72; color: #475467;
+        font-weight: 500; text-shadow: none;
+      }
+      .mix-hero-bar-row { margin-top: 14px; gap: 10px; }
+      .mix-bar-track { width: 76px; height: 4px; background: #E7ECF4; }
+      .mix-bar-en { font-size: 11px; text-shadow: none; }
+      .mix-phrase-pill {
+        margin-top: 16px; border: 1.5px solid var(--navy); border-radius: 10px;
+        padding: 5px 5px 5px 12px; box-shadow: none;
+      }
+      .mix-phrase-pill input { font-size: 12.5px; min-width: 0; }
+      .mix-phrase-btn { padding: 8px 12px; font-size: 11.5px; border-radius: 7px; }
+      .mix-guest-hint { margin-top: 12px; font-size: 11.5px; flex-wrap: wrap; text-shadow: none; }
+
+      /* 5つの特徴：PCデザイン継承 × スマホ向けに短文すっきり化 */
+      .points-sec { padding: 40px 16px 44px !important; }
+      .sh-marker-head { margin-bottom: 26px; }
+      .sh-marker-title { font-size: 22px; padding: 0 10px; }
+      .sh-marker-sub { display: none; }
+      .point-rows { gap: 32px; }
+      .point-row { grid-template-columns: 1fr; gap: 12px; padding-bottom: 26px; border-bottom: 1px solid var(--tint-line); }
+      .point-row:last-child { padding-bottom: 0; border-bottom: none; }
+      .point-num-line { gap: 9px; margin-bottom: 6px; }
+      .point-num { font-size: 30px; }
+      .point-rule { width: 24px; }
+      .point-kicker { font-size: 10px; }
+      .point-title { font-size: 18px; line-height: 1.4; margin-bottom: 6px; }
+      .point-desc {
+        font-size: 12.2px; line-height: 1.62; color: #526077; margin-bottom: 0;
+        display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+      }
+      .point-sublist { display: none !important; }
+      .ed-box { padding: 16px 14px; box-shadow: 6px 6px 0 rgba(47, 64, 102, 0.12); }
+      .ed-box-head { margin-bottom: 12px; padding-bottom: 9px; }
+
+      /* 学習メニュー・コース・おすすめ情報（いちばん下）のスマホ最適化 */
+      .sh-features-sec, .sh-compare-sec, .summary-sec, .sk-carousel-sec { padding: 40px 16px 44px !important; }
+      .sh-4col-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; margin-bottom: 26px; }
+      .sh-sharp-card { padding: 16px 10px 14px; border-width: 1.5px; }
+      .sh-sharp-card h3 { font-size: 13px; min-height: 0; line-height: 1.35; }
+      .sh-line-art { width: 46px; height: 46px; margin: 10px 0 10px; }
+      .sh-sharp-card p { font-size: 11px; line-height: 1.5; text-align: center; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      .sh-sharp-note { display: none; }
+      .sh-lesson-catalog { padding: 18px 14px; }
+      .sh-lesson-grid { grid-template-columns: 1fr !important; gap: 10px; }
+      .sk-carousel-top { margin-bottom: 16px; }
+      .sk-h2 { font-size: 22px; }
+      .sk-carousel-nav { display: none; }
+      .sk-cards-3 {
+        display: flex !important;
+        gap: 12px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 6px;
+        scrollbar-width: none;
+      }
+      .sk-cards-3::-webkit-scrollbar { display: none; }
+      .sk-pick-card { flex: 0 0 82%; scroll-snap-align: start; border: 1px solid var(--line); background: #FFFFFF; }
+      .sk-pick-media { height: 152px; margin-bottom: 0; }
+      .sk-pick-caption { padding: 11px 12px 13px; font-size: 12px; line-height: 1.6; }
+      .site-footer { padding: 30px 18px 40px; }
+    }
   </style>
-  <script src="auth.js?v=20261221_0228"></script>
+  <script src="auth.js?v=20261221_0323"></script>
 
 </head>
 <body class="theme-yellow">

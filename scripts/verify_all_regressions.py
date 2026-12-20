@@ -8660,7 +8660,7 @@ window.addEventListener('load', function(){
             _ra143 = _run143('/app.html?__e2e_test=1', '1280,820')
             if (not _ra143 or not _ra143.get('ok') or _ra143.get('errs')
                 or _ra143.get('bodyBg') != 'rgb(255, 255, 255)'
-                or _ra143.get('ribbonBg') != 'rgb(40, 54, 85)'
+                or _ra143.get('ribbonBg') != 'rgb(47, 64, 102)'
                 or _ra143.get('basicsLabel') != 'BASICS'
                 or _ra143.get('basicsTitleCount') != 1
                 or not _ra143.get('guestStageHidden') or not _ra143.get('guestFrameUnloaded')
@@ -8886,6 +8886,175 @@ window.addEventListener('load', function(){
         fail("G144: 先生専用4画面クイック切替バー(ログイン前/通常[一般]/生徒/先生)＆prelogin_draft乗っ取り防止・file://安全通信＋実Chrome E2E (FIX-160)", "; ".join(g144_issues[:5]))
     else:
         ok("G144: 先生専用4画面クイック切替バー(ログイン前/通常[一般]/生徒[ログイン後]/先生画面・1440/1024/360px全幅はみ出し0px＆生徒/未ログイン100%非表示)＆prelogin_draft.htmlログイン乗っ取り根治・file://安全postMessageロック解除＋実Chrome E2E OK (FIX-160)")
+
+    # -----------------------------------------------------------------
+    # [G145] 案A濃紺(#2F4066)PC上バー＆スマホ下バー統一・スマホ版ログイン後(上バー1×2×2共有罫線タイルB×案C下バー)・ログイン前フォント③＆スマホカスタム(おすすめ最下部)＋先生認証復元強化＋実Chrome E2E (FIX-161)
+    # -----------------------------------------------------------------
+    g145_issues = []
+    _app145 = read_text('app.html')
+    _pre145 = read_text('prelogin_draft.html')
+    _auth145 = read_text('auth.js')
+    for _pair145 in (
+        ('app.html', 'public/app.html'),
+        ('app.html', '📱_日本語学習アプリ.html'),
+        ('auth.js', 'public/auth.js'),
+        ('prelogin_draft.html', 'public/prelogin_draft.html'),
+    ):
+        if read_text(_pair145[0]) != read_text(_pair145[1]):
+            g145_issues.append(f"{_pair145[0]} と {_pair145[1]} が不一致")
+    for _tok145a in (
+        'FIX-161',
+        '--nv-navy: #2F4066;',
+        'background: #2F4066 !important;',
+        'grid-template-columns: repeat(2, minmax(0, 1fr)) !important;',
+        'dpBindTeacherSyncListeners',
+    ):
+        if _tok145a not in _app145:
+            g145_issues.append(f"app.html に必須要素 '{_tok145a}' が欠落")
+    for _tok145p in (
+        'FIX-161',
+        '--navy: #2F4066;',
+        '-apple-system, BlinkMacSystemFont, "Helvetica Neue", "Hiragino Sans"',
+        '#prelogin-lp-root > section#pickup { order: 7; }',
+        '.point-sublist { display: none !important; }',
+    ):
+        if _tok145p not in _pre145:
+            g145_issues.append(f"prelogin_draft.html に必須要素 '{_tok145p}' が欠落")
+    for _tok145u in (
+        '_fbTeacherRestoreBound',
+        "lowerId === 'teacher'",
+        "new CustomEvent('haku-auth-synced')",
+    ):
+        if _tok145u not in _auth145:
+            g145_issues.append(f"auth.js に必須要素 '{_tok145u}' が欠落")
+
+    if CHROME_BIN and not g145_issues:
+        import http.server as _hs145, threading as _th145, html as _html145
+        _g145_app_inj = """<script>
+        window.__g145Errs = [];
+        window.addEventListener('error', (e) => window.__g145Errs.push(String(e.message || e)));
+        window.alert = () => {};
+        window.addEventListener('load', () => {
+          setTimeout(async () => {
+            const out = { errs: window.__g145Errs, ok: false };
+            try {
+              localStorage.clear();
+              if (window.AppAuth) window.AppAuth.syncSessionFromStorage();
+              const rib = document.querySelector('.dp-ribbon-wrap');
+              const bnav = document.querySelector('.dp-mob-bottom-nav');
+              const grid = document.querySelector('#dp-panel-basics > .dp-grid-2');
+              out.ribbonBg = rib ? getComputedStyle(rib).backgroundColor : '';
+              out.bnavBg = bnav ? getComputedStyle(bnav).backgroundColor : '';
+              out.bnavDisp = bnav ? getComputedStyle(bnav).display : '';
+              out.gridCols = grid ? getComputedStyle(grid).gridTemplateColumns.trim().split(/\\s+/).length : 0;
+              out.overflow = document.documentElement.scrollWidth - window.innerWidth;
+              // Flexible teacher login with empty ID + passcode -> immediate 4-mode strip visible
+              await window.AppAuth.login('', 'ppooiillkk');
+              const strip = document.getElementById('dp-teacher-mode-strip');
+              out.teacherBlankIdOk = !!(window.AppAuth.hasTeacherSession() && strip && getComputedStyle(strip).display !== 'none');
+              out.teacherOverflow = document.documentElement.scrollWidth - window.innerWidth;
+              localStorage.clear();
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g145_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 500);
+        });
+        </script>"""
+        _g145_pre_inj = """<script>
+        window.__g145Errs = [];
+        window.addEventListener('error', (e) => window.__g145Errs.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: window.__g145Errs, ok: false };
+            try {
+              localStorage.setItem('haku_teacher_session', 'true');
+              localStorage.setItem('haku_current_student_id', 'haku');
+              if (window.AppAuth) window.AppAuth.syncSessionFromStorage();
+              if (typeof syncPreloginTeacherAccess === 'function') syncPreloginTeacherAccess();
+              const root = document.getElementById('prelogin-lp-root');
+              const pickup = document.getElementById('pickup');
+              const points = document.getElementById('points');
+              const footer = document.querySelector('footer.site-footer');
+              const sublist = document.querySelector('.point-sublist');
+              out.bodyFont = getComputedStyle(document.body).fontFamily;
+              out.navyVar = getComputedStyle(document.documentElement).getPropertyValue('--navy').trim().toUpperCase();
+              out.rootDisp = root ? getComputedStyle(root).display : '';
+              out.pickupOrder = pickup ? parseInt(getComputedStyle(pickup).order || '0', 10) : 0;
+              out.pointsOrder = points ? parseInt(getComputedStyle(points).order || '0', 10) : 0;
+              out.footerOrder = footer ? parseInt(getComputedStyle(footer).order || '0', 10) : 0;
+              out.sublistHidden = sublist ? (getComputedStyle(sublist).display === 'none') : true;
+              out.overflow = document.documentElement.scrollWidth - window.innerWidth;
+              localStorage.clear();
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g145_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 500);
+        });
+        </script>"""
+        class _G145Handler(_hs145.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                rel = path.split('?', 1)[0].lstrip('/')
+                return os.path.join(REPO_ROOT, rel)
+            def do_GET(self):
+                clean = self.path.split('?', 1)[0]
+                if clean in ('/app.html', '/prelogin_draft.html'):
+                    inj = _g145_app_inj if clean == '/app.html' else _g145_pre_inj
+                    raw = read_text(clean.lstrip('/'))
+                    data = raw.replace('</body>', inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200)
+                    self.send_header('Content-Type', 'text/html; charset=utf-8')
+                    self.send_header('Content-Length', str(len(data)))
+                    self.end_headers()
+                    self.wfile.write(data)
+                    return
+                super().do_GET()
+            def log_message(self, *args):
+                pass
+        _srv145 = _hs145.ThreadingHTTPServer(('127.0.0.1', 0), _G145Handler)
+        _port145 = _srv145.server_address[1]
+        _th145.Thread(target=_srv145.serve_forever, daemon=True).start()
+        try:
+            def _run145(path_q, win_sz):
+                with tempfile.TemporaryDirectory() as _pd145:
+                    _r = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={win_sz}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd145}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
+                         '--virtual-time-budget=5000', '--dump-dom', f'http://127.0.0.1:{_port145}{path_q}'],
+                        capture_output=True, text=True, timeout=30
+                    )
+                _m = re.search(r'<div id="__g145_res__">([\s\S]*?)</div>', _r.stdout)
+                return json.loads(_html145.unescape(_m.group(1))) if _m else None
+            _rpc145 = _run145('/app.html?__e2e_test=1', '1280,820')
+            if (not _rpc145 or not _rpc145.get('ok') or _rpc145.get('errs')
+                or _rpc145.get('ribbonBg') != 'rgb(47, 64, 102)'
+                or not _rpc145.get('teacherBlankIdOk')
+                or _rpc145.get('overflow', 99) > 2 or _rpc145.get('teacherOverflow', 99) > 2):
+                g145_issues.append(f"実Chrome E2E(G145 PC app.html): {_rpc145}")
+            for _mws145 in ('390,844', '360,800'):
+                _rm145 = _run145('/app.html?__e2e_test=1', _mws145)
+                if (not _rm145 or not _rm145.get('ok') or _rm145.get('errs')
+                    or _rm145.get('bnavBg') != 'rgb(47, 64, 102)'
+                    or _rm145.get('bnavDisp') == 'none'
+                    or _rm145.get('gridCols') != 2
+                    or _rm145.get('overflow', 99) > 2 or _rm145.get('teacherOverflow', 99) > 2):
+                    g145_issues.append(f"実Chrome E2E(G145 Mobile {_mws145} app.html): {_rm145}")
+            _rpm145 = _run145('/prelogin_draft.html?__e2e_test=1', '390,844')
+            if (not _rpm145 or not _rpm145.get('ok') or _rpm145.get('errs')
+                or _rpm145.get('navyVar') != '#2F4066'
+                or 'Hiragino' not in _rpm145.get('bodyFont', '')
+                or _rpm145.get('rootDisp') != 'flex'
+                or not (_rpm145.get('pointsOrder', 0) < _rpm145.get('pickupOrder', 0) < _rpm145.get('footerOrder', 0))
+                or not _rpm145.get('sublistHidden')
+                or _rpm145.get('overflow', 99) > 2):
+                g145_issues.append(f"実Chrome E2E(G145 Mobile prelogin_draft.html): {_rpm145}")
+        finally:
+            _srv145.shutdown()
+
+    if g145_issues:
+        fail("G145: 案A濃紺(#2F4066)PC＆スマホ統一・スマホ2×2罫線タイル＆下バー・ログイン前フォント③＆おすすめ最下部＋先生ログイン強化＋実Chrome E2E (FIX-161)", "; ".join(g145_issues[:5]))
+    else:
+        ok("G145: 案A濃紺(#2F4066)PC上バー＆スマホ下バー統一・スマホ版ログイン後(案1上バー×案B2×2共有罫線タイル×案C下バー・390/360pxはみ出し0px)・ログイン前フォント③＆おすすめ最下部＋先生認証柔軟化/即時同期＋実Chrome E2E OK (FIX-161)")
 
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)

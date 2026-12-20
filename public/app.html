@@ -7024,6 +7024,190 @@ body.dp-has-teacher-session.dp-preview-student-before #dp-draft-prelogin-stage {
   }
 }
 
+/* ==========================================================================
+   FIX-161: 案A濃紺(#2F4066)をPC上バー＆スマホ下バーへ統一反映 ＆ スマホ版ログイン後カスタム確定デザイン
+   ・PC上バー(.dp-ribbon-wrap)＆主要濃紺トークンを案A(#2F4066)へ統一
+   ・スマホ版ログイン後：上バー＝案1（白ヘッダー＋丸ピル検索）× 本文＝案B（2×2共有1px罫線タイル）× 下バー＝案C面塗り（案A濃紺 #2F4066）
+   ========================================================================== */
+:root {
+  --nv-navy: #2F4066;
+  --nv-navy-deep: #22304F;
+}
+.dp-ribbon-wrap {
+  background: #2F4066;
+  color: #FFFFFF;
+}
+.dp-search-form {
+  border-color: #2F4066;
+}
+.dp-search-submit {
+  background: #2F4066;
+}
+.dp-search-submit:hover {
+  background: #22304F;
+}
+.dp-tmode-badge {
+  background: #2F4066;
+}
+.dp-tmode-pill.is-active {
+  background: #2F4066 !important;
+  color: #FFFFFF !important;
+}
+.dp-drawer-mode-btn.is-active {
+  background: #2F4066;
+  border-color: #2F4066;
+}
+
+@media (max-width: 767px) {
+  .dp-stage {
+    padding: 16px 14px 92px !important;
+  }
+  /* スマホ版 案B：2×2 共有1px罫線タイル（基礎・実践・メディア） */
+  #dp-panel-basics > .dp-grid-2,
+  #dp-panel-practice > .dp-grid-2,
+  #dp-panel-media > .dp-grid-2 {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0 !important;
+    border-top: 2px solid var(--nv-navy) !important;
+    border-left: 1px solid var(--nv-line) !important;
+    background: transparent !important;
+  }
+  #dp-panel-basics > .dp-grid-2 > .dp-cat-card,
+  #dp-panel-practice > .dp-grid-2 > .dp-cat-card,
+  #dp-panel-media > .dp-grid-2 > .dp-cat-card {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    padding: 28px 11px 18px !important;
+    min-height: 164px !important;
+    min-width: 0 !important;
+    row-gap: 0 !important;
+    column-gap: 0 !important;
+    border-right: 1px solid var(--nv-line) !important;
+    border-bottom: 1px solid var(--nv-line) !important;
+  }
+  #dp-panel-practice > .dp-grid-2 > .dp-cat-card:last-child:nth-child(odd),
+  #dp-panel-media > .dp-grid-2 > .dp-cat-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    min-height: 132px !important;
+    padding: 22px 16px 18px !important;
+  }
+  #dp-panel-basics > .dp-grid-2 > .dp-cat-card::after,
+  #dp-panel-practice > .dp-grid-2 > .dp-cat-card::after,
+  #dp-panel-media > .dp-grid-2 > .dp-cat-card::after {
+    top: 9px !important;
+    left: 10px !important;
+    font-size: 9.5px !important;
+  }
+  #dp-panel-basics > .dp-grid-2 > .dp-cat-card .dp-cat-icon,
+  #dp-panel-practice > .dp-grid-2 > .dp-cat-card .dp-cat-icon,
+  #dp-panel-media > .dp-grid-2 > .dp-cat-card .dp-cat-icon {
+    width: 54px !important;
+    height: 54px !important;
+    margin: 0 auto 10px !important;
+    color: var(--nv-navy) !important;
+  }
+  #dp-panel-basics > .dp-grid-2 > .dp-cat-card .dp-cat-icon svg,
+  #dp-panel-practice > .dp-grid-2 > .dp-cat-card .dp-cat-icon svg,
+  #dp-panel-media > .dp-grid-2 > .dp-cat-card .dp-cat-icon svg {
+    width: 50px !important;
+    height: 50px !important;
+  }
+  #dp-panel-basics > .dp-grid-2 > .dp-cat-card .dp-cat-head-left > div,
+  #dp-panel-practice > .dp-grid-2 > .dp-cat-card .dp-cat-head-left > div,
+  #dp-panel-media > .dp-grid-2 > .dp-cat-card .dp-cat-head-left > div {
+    padding-right: 0 !important;
+    width: 100% !important;
+  }
+  #dp-panel-basics > .dp-grid-2 > .dp-cat-card .dp-cat-title,
+  #dp-panel-practice > .dp-grid-2 > .dp-cat-card .dp-cat-title,
+  #dp-panel-media > .dp-grid-2 > .dp-cat-card .dp-cat-title {
+    font-size: 0.88rem !important;
+    font-weight: 700 !important;
+    line-height: 1.32 !important;
+    color: var(--nv-ink) !important;
+  }
+  #dp-panel-basics > .dp-grid-2 > .dp-cat-card .dp-cat-sub,
+  #dp-panel-practice > .dp-grid-2 > .dp-cat-card .dp-cat-sub,
+  #dp-panel-media > .dp-grid-2 > .dp-cat-card .dp-cat-sub {
+    font-size: 0.67rem !important;
+    margin-top: 4px !important;
+    line-height: 1.42 !important;
+    color: var(--nv-muted) !important;
+  }
+  #dp-panel-basics > .dp-grid-2 > .dp-cat-card .dp-cat-desc,
+  #dp-panel-basics > .dp-grid-2 > .dp-cat-card .dp-cat-foot,
+  #dp-panel-practice > .dp-grid-2 > .dp-cat-card .dp-cat-desc,
+  #dp-panel-practice > .dp-grid-2 > .dp-cat-card .dp-cat-foot,
+  #dp-panel-media > .dp-grid-2 > .dp-cat-card .dp-cat-desc,
+  #dp-panel-media > .dp-grid-2 > .dp-cat-card .dp-cat-foot {
+    display: none !important;
+  }
+  #dp-panel-basics > .dp-grid-2 > .dp-cat-card .dp-cat-arrow,
+  #dp-panel-practice > .dp-grid-2 > .dp-cat-card .dp-cat-arrow,
+  #dp-panel-media > .dp-grid-2 > .dp-cat-card .dp-cat-arrow {
+    top: 8px !important;
+    right: 8px !important;
+    width: 20px !important;
+    height: 20px !important;
+    font-size: 0.78rem !important;
+  }
+  #dp-panel-basics > .dp-grid-2 > .dp-cat-card .dp-cs-badge,
+  #dp-panel-practice > .dp-grid-2 > .dp-cat-card .dp-cs-badge,
+  #dp-panel-media > .dp-grid-2 > .dp-cat-card .dp-cs-badge {
+    top: 8px !important;
+    right: 8px !important;
+    font-size: 9px !important;
+    padding: 1px 5px !important;
+  }
+
+  /* スマホ版 案C下バー × 案A濃紺(#2F4066)＋半透明白ピル */
+  .dp-mob-bottom-nav {
+    background: #2F4066 !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+    padding: 6px 6px calc(7px + env(safe-area-inset-bottom, 0px)) !important;
+    box-shadow: 0 -4px 18px rgba(24, 36, 62, 0.22) !important;
+    gap: 3px;
+  }
+  .dp-mob-tab {
+    color: rgba(255, 255, 255, 0.78) !important;
+    padding: 6px 2px !important;
+    border-radius: 8px !important;
+    gap: 3px !important;
+    font-size: 0.63rem !important;
+    font-weight: 600 !important;
+    transition: background-color 0.16s ease, color 0.16s ease;
+  }
+  .dp-mob-tab-pill {
+    padding: 0 !important;
+    background: transparent !important;
+    border-radius: 0 !important;
+  }
+  .dp-mob-tab.is-active {
+    background: rgba(255, 255, 255, 0.22) !important;
+    color: #FFFFFF !important;
+    font-weight: 800 !important;
+  }
+  .dp-mob-tab.is-active .dp-mob-tab-pill {
+    background: transparent !important;
+  }
+  .dp-mob-cs-pill {
+    top: 2px !important;
+    right: 2px !important;
+    background: rgba(255, 255, 255, 0.18) !important;
+    border: 1px solid rgba(255, 255, 255, 0.32) !important;
+    color: #E8F0FA !important;
+  }
+  .dp-mob-tab.is-draft-editable .dp-mob-cs-pill {
+    background: #FFF4C2 !important;
+    color: #1E1F26 !important;
+    border-color: #DEC96F !important;
+  }
+}
+
 </style>
 </head>
 <body class="dp-general-mode">
@@ -9806,23 +9990,23 @@ body.dp-has-teacher-session.dp-preview-student-before #dp-draft-prelogin-stage {
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
-<script src="database/class_vocab_data.js?v=20261221_0228"></script>
-<script src="database/jlpt_vocab_all.js?v=20261221_0228" async fetchpriority="low"></script>
-<script src="database/modern_slang_data.js?v=20261221_0228"></script>
-<script src="database/dictionary_data.js?v=20261221_0228" async fetchpriority="low"></script>
-<script src="js/smart_dictionary.js?v=20261221_0228"></script>
-<script src="js/data.js?v=20261221_0228"></script>
-<script src="auth.js?v=20261221_0228"></script>
-<script src="user_progress.js?v=20261221_0228"></script>
-<script src="js/lesson_hub.js?v=20261221_0228"></script>
+<script src="database/class_vocab_data.js?v=20261221_0323"></script>
+<script src="database/jlpt_vocab_all.js?v=20261221_0323" async fetchpriority="low"></script>
+<script src="database/modern_slang_data.js?v=20261221_0323"></script>
+<script src="database/dictionary_data.js?v=20261221_0323" async fetchpriority="low"></script>
+<script src="js/smart_dictionary.js?v=20261221_0323"></script>
+<script src="js/data.js?v=20261221_0323"></script>
+<script src="auth.js?v=20261221_0323"></script>
+<script src="user_progress.js?v=20261221_0323"></script>
+<script src="js/lesson_hub.js?v=20261221_0323"></script>
 
-<script src="database/kanji_practice_sheets_data.js?v=20261221_0228"></script>
-<script src="database/kanji_writing_quiz_data.js?v=20261221_0228"></script>
-<script src="database/kanji_daily_quiz_dataset.js?v=20261221_0228" defer onload="if(window._onKanjiDailyDataReady) window._onKanjiDailyDataReady();"></script>
-<script src="database/jlpt_kanji_data.js?v=20261221_0228"></script>
-<script src="js/kanji_engine.js?v=20261221_0228"></script>
+<script src="database/kanji_practice_sheets_data.js?v=20261221_0323"></script>
+<script src="database/kanji_writing_quiz_data.js?v=20261221_0323"></script>
+<script src="database/kanji_daily_quiz_dataset.js?v=20261221_0323" defer onload="if(window._onKanjiDailyDataReady) window._onKanjiDailyDataReady();"></script>
+<script src="database/jlpt_kanji_data.js?v=20261221_0323"></script>
+<script src="js/kanji_engine.js?v=20261221_0323"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" async fetchpriority="low"></script>
-<script src="js/kana_print_sheet_engine.js?v=20261221_0228"></script>
+<script src="js/kana_print_sheet_engine.js?v=20261221_0323"></script>
 
 <script>
 
@@ -24845,9 +25029,11 @@ Advice: Explanation in ${targetLangName} why it is corrected.
   // Run immediately (synchronously before first paint completes) to eliminate ANY flash of Basics/JLPT home!
   dpBootstrapInitialRoute();
 
-  document.addEventListener('DOMContentLoaded', () => {
-    dpSyncTeacherModeUI();
-    document.documentElement.classList.remove('dp-pre-route');
+  // FIX-161: 認証イベント・4画面切替リスナーは DOMContentLoaded 待ちにせず即時登録（ログイン直後の先生バー表示漏れを根治）
+  let _dpAuthListenersBound = false;
+  function dpBindTeacherSyncListeners() {
+    if (_dpAuthListenersBound) return;
+    _dpAuthListenersBound = true;
     if (window.AppAuth && typeof window.AppAuth.onAuthStateChanged === 'function') {
       window.AppAuth.onAuthStateChanged(() => { dpSyncTeacherModeUI(); });
     }
@@ -24856,6 +25042,8 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       const nextL = (ev && ev.detail && ev.detail.lang) ? ev.detail.lang : dpResolvePreferredLang();
       if (nextL !== dpLang) window.dpSetLang(nextL, { persist: false });
     });
+    window.addEventListener('pageshow', dpSyncTeacherModeUI);
+    window.addEventListener('load', dpSyncTeacherModeUI);
     window.addEventListener('storage', (ev) => {
       if (ev && (ev.key === 'haku_current_student_id' || ev.key === 'haku_teacher_session' || ev.key === 'haku_teacher_student_view_mode' || ev.key === 'haku_teacher_preview_mode' || ev.key === 'haku_auth_sync_ts' || ev.key === 'haku_teacher_student_notes' || ev.key === 'haku_ui_lang' || ev.key === 'haku_teacher_ui_lang' || (ev.key && (ev.key.startsWith('haku_student_homework_') || ev.key.startsWith('haku_student_diaries_'))))) {
         dpSyncTeacherModeUI();
@@ -24882,6 +25070,13 @@ Advice: Explanation in ${targetLangName} why it is corrected.
         }
       }
     });
+  }
+  dpBindTeacherSyncListeners();
+
+  document.addEventListener('DOMContentLoaded', () => {
+    dpBindTeacherSyncListeners();
+    dpSyncTeacherModeUI();
+    document.documentElement.classList.remove('dp-pre-route');
   });
 })();
 </script>

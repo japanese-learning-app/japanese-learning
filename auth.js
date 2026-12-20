@@ -146,6 +146,32 @@
           }
           this.fbAuth = firebase.auth();
           this.fbDb = firebase.firestore();
+          // Firebase Auth側でハク先生(haku@haku.local / admin@haku.local)の認証が生きている場合は
+          // Safari ITP等でlocalStorageが消えても先生セッションを自動復元する（E2Eテスト時は干渉しない）
+          if (this.fbAuth && typeof this.fbAuth.onAuthStateChanged === 'function' && !this._fbTeacherRestoreBound) {
+            this._fbTeacherRestoreBound = true;
+            this.fbAuth.onAuthStateChanged((fbUser) => {
+              try {
+                if (typeof window !== 'undefined' && window.location && /[?&](__e2e_test|__colin_parity|__audit_sid|__teacher_sync_e2e)=/.test(window.location.search || '')) {
+                  return;
+                }
+                const em = (fbUser && fbUser.email) ? String(fbUser.email).toLowerCase() : '';
+                if ((em === 'haku@haku.local' || em === 'admin@haku.local') && localStorage.getItem(STORAGE_KEY_TEACHER_SESSION) !== 'true') {
+                  localStorage.setItem(STORAGE_KEY_TEACHER_SESSION, 'true');
+                  if (!localStorage.getItem(STORAGE_KEY_STUDENT_ID)) {
+                    localStorage.setItem(STORAGE_KEY_STUDENT_ID, em === 'admin@haku.local' ? 'admin' : 'haku');
+                  }
+                  if (!localStorage.getItem(STORAGE_KEY_TEACHER_PREVIEW_MODE)) {
+                    localStorage.setItem(STORAGE_KEY_TEACHER_PREVIEW_MODE, 'teacher');
+                  }
+                  this.refreshCurrentStudent();
+                  this.broadcastAuthSync();
+                  this.notify();
+                  this.updateAllHeaderUI();
+                }
+              } catch (e) {}
+            });
+          }
         } catch (err) {
           console.warn('UnifiedAuth: Firebase init note:', err);
         }
@@ -605,11 +631,11 @@
       const inputPass = (passcode || '').trim();
 
       const isEn = this.isEnglishUi();
-      if (!inputId) throw new Error(isEn ? 'Please enter your ID.' : 'IDを入力してください。');
       if (!inputPass) throw new Error(isEn ? 'Please enter your password.' : 'パスワードを入力してください。');
 
-      // 先生・管理者チェック (ppooiillkk または ppooii0099)
-      const isTeacherAttempt = (!inputId || inputId.toLowerCase() === 'haku' || inputId === 'ハク' || inputId === 'ハク先生' || inputId === '先生' || inputId.toLowerCase() === 'admin' || inputId === '管理者');
+      // 先生・管理者チェック (ppooiillkk または ppooii0099 — ID未入力や teacher / 0000 でも先生認証を許可)
+      const lowerId = inputId.toLowerCase();
+      const isTeacherAttempt = (!inputId || lowerId === 'haku' || inputId === 'ハク' || inputId === 'ハク先生' || inputId === '先生' || lowerId === 'teacher' || lowerId === 'admin' || inputId === '管理者' || inputId === '0000');
       if (isTeacherAttempt && (inputPass === 'ppooiillkk' || inputPass === 'ppooii0099')) {
         const teacher = { id: 'haku', name: 'ハク先生', lang: 'ja', passcode: inputPass };
         localStorage.setItem(STORAGE_KEY_TEACHER_SESSION, 'true');
@@ -623,6 +649,8 @@
         this.updateAllHeaderUI();
         return teacher;
       }
+
+      if (!inputId) throw new Error(isEn ? 'Please enter your ID.' : 'IDを入力してください。');
 
       // 通常生徒チェック
       const list = this.getStudents();
@@ -1294,6 +1322,9 @@
       });
       if (window.LessonHub && typeof window.LessonHub.onAuthChanged === 'function') {
         try { window.LessonHub.onAuthChanged(); } catch (e) {}
+      }
+      if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function') {
+        try { window.dispatchEvent(new CustomEvent('haku-auth-synced')); } catch (e) {}
       }
     }
 
