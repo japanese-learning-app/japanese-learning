@@ -1,7 +1,7 @@
 {
   "version": "2026-12-22",
-  "min_protected_fixes": 170,
-  "min_regression_checks": 183,
+  "min_protected_fixes": 171,
+  "min_regression_checks": 184,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1024,6 +1024,12 @@
       "category": "ログイン前LP(prelogin_draft.html)『TABIJI』ネイビー確定デザイン全面刷新＆左上言語選択ドロップダウン下開き化",
       "requirement": "prelogin_draft.html(+public/)をTABIJIネイビー確定デザインへ刷新すること。①左上ロゴ横の言語選択ボタン(#hdrLangBtn)をクリックで下方向へ開く7言語ドロップダウン(#hdrLangMenu・日本語/English/한국어/繁體中文/廣東話/简体中文/Français・選択中チェック・外側クリック＆Escクローズ)にし、PC・スマホ全幅で操作可能にすること、②案2ヘッダー(薄い縦線区切り＋カプセル白丸矢印CTA)＆右下コンパクトSNS4アイコン＋枠なしStart丸ボタン、③ヒーロー全面写真(ドット/二重線/登録なし文言なし)＋2行大判英語見出し『Start your own / Japanese journey.』＋確定リード文＋英語入力バー、④おすすめコンテンツ見出しをChillax『Daily Picks』(元8スライド・右上白丸細線SVG矢印維持)、⑤『What You Can Do』＋確定サブコピー『日本語がもっと身近に。自然な会話につながる学びの体験。』・5体験枠の右上補助文言全削除・Point 01自然曲線10画SVG『旅』のスクロール自動ペン書き・Point 03英語入力対応、⑥Learning Menu下の一覧表を単一『全機能一覧を見る →』ボタン(クリックで#catalogModal表示)へ整理、⑦Courses→Plansをドル建て($0/$5/$8)のフリー・スタンダード・プレミアム化、⑧先生向けバナー(.od-teacher-band)を淡いアイスブルー(#EEF3FA→#F7F9FD)＋ネイビーカプセルボタンへ軽量化し、先生限定二重ロック・auth.js実認証・PC1280/スマホ390/360pxはみ出し0pxを100%維持すること",
       "automated_check": "verify_all_regressions.py:G154 (Static + PC 1280px & Mobile 390/360px Real Chrome TABIJI LP, Downward Language Dropdown, Plans USD, Light Teacher Banner & Double-Lock E2E)"
+    },
+    {
+      "id": "FIX-171",
+      "category": "ログイン前LP(prelogin_draft.html) Point 01『手書き検索』入力中リアルタイム候補絞り込み→書き終わり『もしかしてこれ？』＋意味＋マイリストに追加UI",
+      "requirement": "prelogin_draft.html(+public/)のPoint 01『手書き検索』右パネル(#hwResultPanel)を2段階インタラクティブ演出へ刷新すること。①鉛筆で書いている間(data-hw-phase=writing)は『手書き入力中…』と4つのリアルタイム候補チップ(#hwLiveCands)を画数に応じて動的に絞り込み表示(方/放/族/旅→旅/族/旗/施)、②書き終わった瞬間に(data-hw-phase=done)『もしかしてこれ？』と別候補切替ボタン(#hwAltCands)・1行改行防止のJLPTバッジ(#hwKanjiJlpt)・意味・インタラクティブな『☆ マイリストに追加』(クリックで『★ マイリストに追加済み』へ切替)ボタンを表示し、高さジャンプゼロ・PC1280/スマホ390pxはみ出し0pxを維持すること",
+      "automated_check": "verify_all_regressions.py:G155 (Static + PC 1280px & Mobile 390px Real Chrome Live Candidate Narrowing, Done Result & Save Toggle E2E)"
     }
   ]
 }

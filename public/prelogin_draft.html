@@ -518,12 +518,73 @@
     .hw-pencil-svg.is-writing { opacity: 1; }
     .hw-flow-arrow { display: flex; align-items: center; justify-content: center; color: #B4C0D4; transition: color 0.3s, transform 0.3s; }
     .hw-flow-arrow.is-hit { color: var(--orig-accent); transform: scale(1.12); }
-    .hw-result-panel { border: 1.5px solid #D3DCEB; background: #FFFFFF; padding: 14px 16px; transition: border-color 0.25s, box-shadow 0.25s; }
+    .hw-result-panel {
+      border: 1.5px solid #D3DCEB; background: #FFFFFF; padding: 13px 15px;
+      min-height: 156px; display: flex; flex-direction: column; justify-content: center;
+      transition: border-color 0.25s, box-shadow 0.25s; min-width: 0;
+    }
     .hw-result-panel.is-hit { border-color: var(--orig-navy); box-shadow: 4px 0 0 var(--orig-accent) inset; }
-    .hw-result-single { display: flex; align-items: center; gap: 14px; }
-    .hw-big-kanji { width: 52px; height: 52px; flex-shrink: 0; background: var(--orig-badge-bg); border: 1.5px solid var(--orig-navy); display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 900; color: var(--orig-navy); }
-    .hw-info-title { font-size: 16px; font-weight: 900; color: var(--orig-navy); }
-    .hw-info-meta { font-size: 12px; color: var(--orig-muted); margin-top: 4px; line-height: 1.65; }
+    .hw-state { display: none; }
+    .hw-state.is-show { display: block; animation: fadeSlide 0.24s var(--ease); }
+
+    /* State 1: 入力中（リアルタイム候補表示） */
+    .hw-writing-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 10px; font-size: 11px; font-weight: 800; color: var(--orig-navy);
+    }
+    .hw-writing-badge { display: inline-flex; align-items: center; gap: 6px; }
+    .hw-pulse-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--orig-accent);
+      animation: hwPulse 1s ease-in-out infinite;
+    }
+    @keyframes hwPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.75); }
+    }
+    .hw-cand-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-bottom: 10px; }
+    .hw-cand-chip {
+      height: 44px; border: 1.5px solid #D3DCEB; background: var(--orig-surface);
+      color: var(--orig-navy); font-size: 20px; font-weight: 900; font-family: inherit;
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .hw-cand-chip.is-top {
+      background: var(--orig-badge-bg); border-color: var(--orig-navy);
+      box-shadow: 0 2px 6px rgba(47, 64, 102, 0.12);
+    }
+    .hw-cand-chip:hover { border-color: var(--orig-navy); background: var(--orig-badge-bg); }
+    .hw-writing-hint { font-size: 11px; color: var(--orig-muted); font-weight: 600; line-height: 1.45; }
+
+    /* State 2: 書き終わり（もしかしてこれ？＋意味＋マイリストに追加） */
+    .hw-done-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      padding-bottom: 8px; margin-bottom: 10px; border-bottom: 1px solid var(--orig-line);
+    }
+    .hw-maybe-label {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 11px; font-weight: 900; color: var(--orig-note); letter-spacing: 0.03em;
+    }
+    .hw-alt-cands { display: inline-flex; align-items: center; gap: 4px; }
+    .hw-alt-btn {
+      width: 24px; height: 24px; border: 1px solid #CFD8E8; background: #FFFFFF; color: var(--orig-muted);
+      font-size: 12px; font-weight: 800; font-family: inherit; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; transition: all 0.15s;
+    }
+    .hw-alt-btn.is-active, .hw-alt-btn:hover {
+      background: var(--orig-badge-bg); border-color: var(--orig-navy); color: var(--orig-navy);
+    }
+    .hw-result-single { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
+    .hw-big-kanji { width: 48px; height: 48px; flex-shrink: 0; background: var(--orig-badge-bg); border: 1.5px solid var(--orig-navy); display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 900; color: var(--orig-navy); }
+    .hw-info-col { flex: 1; min-width: 0; }
+    .hw-info-title-row { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 7px; line-height: 1.35; }
+    .hw-info-title { font-size: 15.5px; font-weight: 900; color: var(--orig-navy); }
+    .hw-jlpt-tag {
+      display: inline-block; padding: 1px 6px; border-radius: 4px;
+      background: #FFF6E5; border: 1px solid #F0D2A2; color: var(--orig-note);
+      font-size: 10.5px; font-weight: 800; white-space: nowrap; flex-shrink: 0;
+    }
+    .hw-info-meta { font-size: 11.8px; color: var(--orig-muted); margin-top: 4px; line-height: 1.55; }
+    .hw-action-row { margin-top: 8px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .ss-flow { display: grid; grid-template-columns: 158px 26px 1fr; align-items: center; gap: 12px; }
     .ss-mock { position: relative; background: #222B3E; color: #FFFFFF; padding: 14px 12px; border: 2px solid var(--orig-navy); overflow: hidden; }
@@ -826,7 +887,7 @@
       .od-floating-entry { width: 74px; height: 74px; right: 12px; bottom: 14px; }
     }
   </style>
-  <script src="auth.js?v=20261222_0225"></script>
+  <script src="auth.js?v=20261222_0331"></script>
 </head>
 <body>
 
@@ -1055,13 +1116,44 @@
                     <div class="hw-flow-arrow" id="hwFlowArrow">
                       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="14,6 20,12 14,18"/></svg>
                     </div>
-                    <div class="hw-result-panel" id="hwResultPanel">
-                      <div style="font-size:11px;font-weight:800;color:var(--orig-muted);margin-bottom:8px;" id="hwStatusLine">検索結果</div>
-                      <div class="hw-result-single" id="hwInfoBox">
-                        <div class="hw-big-kanji">旅</div>
-                        <div>
-                          <div class="hw-info-title">旅（たび・りょ）<span style="font-size:11.5px;color:var(--orig-note);margin-left:8px;">JLPT N4</span></div>
-                          <div class="hw-info-meta">travel / journey（旅行＝trip）<br />1タップで音声再生・単語帳に保存</div>
+                    <div class="hw-result-panel" id="hwResultPanel" data-hw-phase="writing">
+                      <!-- State 1: 入力中（リアルタイム候補表示） -->
+                      <div class="hw-state is-show" id="hwWritingState">
+                        <div class="hw-writing-head">
+                          <span class="hw-writing-badge"><span class="hw-pulse-dot" aria-hidden="true"></span><span id="hwStatusLine">手書き入力中…</span></span>
+                          <span style="font-size:10.5px;color:var(--orig-muted);font-weight:700;">変換候補</span>
+                        </div>
+                        <div class="hw-cand-grid" id="hwLiveCands">
+                          <button type="button" class="hw-cand-chip is-top" onclick="selectHwCandidate('方')">方</button>
+                          <button type="button" class="hw-cand-chip" onclick="selectHwCandidate('放')">放</button>
+                          <button type="button" class="hw-cand-chip" onclick="selectHwCandidate('族')">族</button>
+                          <button type="button" class="hw-cand-chip" onclick="selectHwCandidate('旅')">旅</button>
+                        </div>
+                        <div class="hw-writing-hint">画数に合わせて候補をリアルタイム表示</div>
+                      </div>
+
+                      <!-- State 2: 書き終わり（もしかしてこれ？＋意味＋マイリストに追加） -->
+                      <div class="hw-state" id="hwDoneState">
+                        <div class="hw-done-head">
+                          <span class="hw-maybe-label">もしかしてこれ？</span>
+                          <div class="hw-alt-cands" id="hwAltCands">
+                            <button type="button" class="hw-alt-btn is-active" onclick="selectHwCandidate('旅')">旅</button>
+                            <button type="button" class="hw-alt-btn" onclick="selectHwCandidate('族')">族</button>
+                            <button type="button" class="hw-alt-btn" onclick="selectHwCandidate('旗')">旗</button>
+                          </div>
+                        </div>
+                        <div class="hw-result-single" id="hwInfoBox">
+                          <div class="hw-big-kanji" id="hwBigKanji">旅</div>
+                          <div class="hw-info-col">
+                            <div class="hw-info-title-row">
+                              <span class="hw-info-title" id="hwKanjiTitle">旅（たび・りょ）</span>
+                              <span class="hw-jlpt-tag" id="hwKanjiJlpt">JLPT N4</span>
+                            </div>
+                            <div class="hw-info-meta" id="hwKanjiMeaning">travel / journey（旅行＝trip）</div>
+                            <div class="hw-action-row">
+                              <button type="button" class="hl-save-btn" id="hwSaveBtn" onclick="toggleHwSave()">☆ マイリストに追加</button>
+                            </div>
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -1838,12 +1930,40 @@
       }, { passive: true });
     }
 
-    // Point 01: Natural Calligraphic SVG Pen Animation for 「旅」 (Auto-starts on scroll into view)
+    // Point 01: Natural Calligraphic SVG Pen Animation for 「旅」 + Live Candidate Narrowing -> "もしかしてこれ？" Result + Save (FIX-171)
     let activeP1Tab = 'hw';
     let hwAnimToken = 0;
     let hwAnimRunning = false;
     let hwLoopTimeout = null;
     let hwUserDrawing = false;
+    let hwUserInteracted = false;
+    let hwCurrentKanji = '旅';
+    const hwSavedSet = new Set();
+
+    const hwKanjiDict = {
+      '旅': { title: '旅（たび・りょ）', jlpt: 'JLPT N4', meaning: 'travel / journey（旅行＝trip）' },
+      '族': { title: '族（ぞく）', jlpt: 'JLPT N4', meaning: 'family / group（家族＝family）' },
+      '旗': { title: '旗（はた・き）', jlpt: 'JLPT N1', meaning: 'flag / banner（国旗＝national flag）' },
+      '方': { title: '方（かた・ほう）', jlpt: 'JLPT N4', meaning: 'direction / person（夕方＝evening）' },
+      '放': { title: '放（はなす・ほう）', jlpt: 'JLPT N3', meaning: 'release / broadcast（放送＝broadcast）' },
+      '施': { title: '施（ほどこす・し）', jlpt: 'JLPT N1', meaning: 'carry out / facility（施設＝facility）' },
+      '文': { title: '文（ぶん・ふみ）', jlpt: 'JLPT N4', meaning: 'sentence / culture（文化＝culture）' },
+      '六': { title: '六（ろく・む）', jlpt: 'JLPT N5', meaning: 'six（六月＝June）' },
+      '立': { title: '立（たつ・りつ）', jlpt: 'JLPT N4', meaning: 'stand / establish（立つ＝stand up）' }
+    };
+
+    const hwStrokeCandidateStages = [
+      ['方', '文', '六', '立'],
+      ['方', '文', '六', '立'],
+      ['方', '放', '族', '旅'],
+      ['方', '放', '族', '旅'],
+      ['方', '放', '族', '旅'],
+      ['族', '旅', '旗', '放'],
+      ['族', '旅', '旗', '放'],
+      ['族', '旅', '旗', '放'],
+      ['旅', '族', '旗', '施'],
+      ['旅', '族', '旗', '施']
+    ];
 
     const hwCanvas = document.getElementById('edHwCanvas');
     const hwCtx = hwCanvas.getContext('2d');
@@ -1852,6 +1972,89 @@
     const hwSvg = document.getElementById('hwSvgKanji');
     const hwStrokePaths = Array.from(hwSvg.querySelectorAll('.k-stroke'));
     const hwPencil = document.getElementById('hwPencilSvg');
+
+    function setHwWritingCandidates(cands) {
+      const wrap = document.getElementById('hwLiveCands');
+      if (!wrap) return;
+      wrap.innerHTML = cands.map((ch, idx) =>
+        `<button type="button" class="hw-cand-chip ${idx === 0 ? 'is-top' : ''}" onclick="selectHwCandidate('${ch}')">${ch}</button>`
+      ).join('');
+    }
+
+    function showHwWritingPhase(strokeIndex) {
+      const panel = document.getElementById('hwResultPanel');
+      const arrow = document.getElementById('hwFlowArrow');
+      const wState = document.getElementById('hwWritingState');
+      const dState = document.getElementById('hwDoneState');
+      const status = document.getElementById('hwStatusLine');
+      if (arrow) arrow.classList.remove('is-hit');
+      if (panel) { panel.classList.remove('is-hit'); panel.setAttribute('data-hw-phase', 'writing'); }
+      if (wState) wState.classList.add('is-show');
+      if (dState) dState.classList.remove('is-show');
+      if (status) status.textContent = '手書き入力中…';
+      const stageCands = hwStrokeCandidateStages[Math.min(strokeIndex || 0, hwStrokeCandidateStages.length - 1)];
+      setHwWritingCandidates(stageCands);
+    }
+
+    function renderHwDoneKanji(ch) {
+      hwCurrentKanji = hwKanjiDict[ch] ? ch : '旅';
+      const info = hwKanjiDict[hwCurrentKanji];
+      const panel = document.getElementById('hwResultPanel');
+      const arrow = document.getElementById('hwFlowArrow');
+      const wState = document.getElementById('hwWritingState');
+      const dState = document.getElementById('hwDoneState');
+      if (arrow) arrow.classList.add('is-hit');
+      if (panel) { panel.classList.add('is-hit'); panel.setAttribute('data-hw-phase', 'done'); }
+      if (wState) wState.classList.remove('is-show');
+      if (dState) dState.classList.add('is-show');
+
+      const bigEl = document.getElementById('hwBigKanji');
+      const titleEl = document.getElementById('hwKanjiTitle');
+      const jlptEl = document.getElementById('hwKanjiJlpt');
+      const meanEl = document.getElementById('hwKanjiMeaning');
+      if (bigEl) bigEl.textContent = hwCurrentKanji;
+      if (titleEl) titleEl.textContent = info.title;
+      if (jlptEl) jlptEl.textContent = info.jlpt;
+      if (meanEl) meanEl.textContent = info.meaning;
+
+      const altList = ['旅', '族', '旗'];
+      if (!altList.includes(hwCurrentKanji)) altList[2] = hwCurrentKanji;
+      const altWrap = document.getElementById('hwAltCands');
+      if (altWrap) {
+        altWrap.innerHTML = altList.map(c =>
+          `<button type="button" class="hw-alt-btn ${c === hwCurrentKanji ? 'is-active' : ''}" onclick="selectHwCandidate('${c}')">${c}</button>`
+        ).join('');
+      }
+      const saveBtn = document.getElementById('hwSaveBtn');
+      if (saveBtn) {
+        const isSaved = hwSavedSet.has(hwCurrentKanji);
+        saveBtn.classList.toggle('saved', isSaved);
+        saveBtn.textContent = isSaved ? '★ マイリストに追加済み' : '☆ マイリストに追加';
+      }
+    }
+
+    function selectHwCandidate(ch) {
+      hwUserInteracted = true;
+      hwAnimToken++;
+      hwAnimRunning = false;
+      if (hwLoopTimeout) { clearTimeout(hwLoopTimeout); hwLoopTimeout = null; }
+      hwPencil.classList.remove('is-writing');
+      hwStrokePaths.forEach(p => { p.style.strokeDashoffset = '0'; });
+      renderHwDoneKanji(ch);
+    }
+
+    function toggleHwSave() {
+      hwUserInteracted = true;
+      if (hwLoopTimeout) { clearTimeout(hwLoopTimeout); hwLoopTimeout = null; }
+      if (hwSavedSet.has(hwCurrentKanji)) hwSavedSet.delete(hwCurrentKanji);
+      else hwSavedSet.add(hwCurrentKanji);
+      const saveBtn = document.getElementById('hwSaveBtn');
+      if (saveBtn) {
+        const isSaved = hwSavedSet.has(hwCurrentKanji);
+        saveBtn.classList.toggle('saved', isSaved);
+        saveBtn.textContent = isSaved ? '★ マイリストに追加済み' : '☆ マイリストに追加';
+      }
+    }
 
     function resetSvgStrokes() {
       hwStrokePaths.forEach(p => {
@@ -1875,16 +2078,12 @@
       const myToken = ++hwAnimToken;
       hwAnimRunning = true;
       hwUserDrawing = false;
+      hwUserInteracted = false;
       hwCtx.clearRect(0, 0, 156, 156);
       hwSvg.style.opacity = '1';
       resetSvgStrokes();
 
-      const arrow = document.getElementById('hwFlowArrow');
-      const panel = document.getElementById('hwResultPanel');
-      const status = document.getElementById('hwStatusLine');
-      arrow.classList.remove('is-hit');
-      panel.classList.remove('is-hit');
-      status.textContent = '手書き入力中…';
+      showHwWritingPhase(0);
       hwPencil.classList.add('is-writing');
 
       let sIdx = 0;
@@ -1896,17 +2095,18 @@
         }
         if (sIdx >= hwStrokePaths.length) {
           hwPencil.classList.remove('is-writing');
-          arrow.classList.add('is-hit');
-          panel.classList.add('is-hit');
-          status.textContent = '検索結果';
+          renderHwDoneKanji('旅');
           hwAnimRunning = false;
           hwLoopTimeout = setTimeout(() => {
-            if (myToken === hwAnimToken && hwInView && activeP1Tab === 'hw' && !hwUserDrawing) {
+            if (myToken === hwAnimToken && hwInView && activeP1Tab === 'hw' && !hwUserDrawing && !hwUserInteracted) {
               autoDrawDemoKanji();
             }
-          }, 3400);
+          }, 4800);
           return;
         }
+
+        // Update live candidate chips dynamically as stroke progresses
+        setHwWritingCandidates(hwStrokeCandidateStages[Math.min(sIdx, hwStrokeCandidateStages.length - 1)]);
 
         const path = hwStrokePaths[sIdx];
         const len = path.getTotalLength();
@@ -1935,8 +2135,8 @@
       animateNextStroke();
     }
 
-    // Freehand user drawing on canvas cancels demo loop gracefully
-    let isDrawing = false, lastX = 0, lastY = 0;
+    // Freehand user drawing on canvas shows live candidates while drawing, then "もしかしてこれ？" on pointerup
+    let isDrawing = false, lastX = 0, lastY = 0, userStrokeCount = 0;
     function hwPos(e) {
       const r = hwCanvas.getBoundingClientRect();
       const t = e.touches ? e.touches[0] : e;
@@ -1945,13 +2145,16 @@
     hwCanvas.addEventListener('pointerdown', (e) => {
       hwAnimToken++;
       hwAnimRunning = false;
+      hwUserInteracted = true;
       if (hwLoopTimeout) { clearTimeout(hwLoopTimeout); hwLoopTimeout = null; }
       hwPencil.classList.remove('is-writing');
       if (!hwUserDrawing) {
         hwUserDrawing = true;
+        userStrokeCount = 0;
         hwSvg.style.opacity = '0.15';
         hwCtx.clearRect(0, 0, 156, 156);
       }
+      showHwWritingPhase(Math.min(userStrokeCount, hwStrokeCandidateStages.length - 1));
       isDrawing = true;
       const p = hwPos(e); lastX = p.x; lastY = p.y;
     });
@@ -1964,9 +2167,8 @@
     window.addEventListener('pointerup', () => {
       if (!isDrawing) return;
       isDrawing = false;
-      document.getElementById('hwFlowArrow').classList.add('is-hit');
-      document.getElementById('hwResultPanel').classList.add('is-hit');
-      document.getElementById('hwStatusLine').textContent = '検索結果';
+      userStrokeCount++;
+      renderHwDoneKanji('旅');
     });
 
     function switchP1Tab(key, btn) {

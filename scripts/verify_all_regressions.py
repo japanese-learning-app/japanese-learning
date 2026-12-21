@@ -10080,6 +10080,147 @@ window.addEventListener('load', function(){
         ok("G154: ログイン前LP『TABIJI』ネイビー確定版（左上言語ドロップダウン下開き7言語・Start your own Japanese journey.・Daily Picks・What You Can Do確定サブコピー・自然曲線「旅」10画自動ペン書き・英語検索/言い換え・全機能一覧モーダル・USD Plans $0/$5/$8・淡色アイスブルー先生バナー・PC1280/390/360pxはみ出し0px・生徒二重ロック維持）＋実Chrome E2E OK (FIX-170)")
 
     # -----------------------------------------------------------------
+    # [G155] ログイン前LP Point 01『手書き検索』リアルタイム候補絞り込み(入力中)→『もしかしてこれ？』＋意味(JLPT改行防止)＋『☆ マイリストに追加』トグル＋実Chrome E2E (FIX-171)
+    # -----------------------------------------------------------------
+    g155_issues = []
+    _pre155 = read_text('prelogin_draft.html')
+    if _pre155 != read_text('public/prelogin_draft.html'):
+        g155_issues.append("prelogin_draft.html と public/prelogin_draft.html が不一致")
+    for _tok155 in (
+        'FIX-171',
+        'id="hwWritingState"',
+        'id="hwDoneState"',
+        'id="hwLiveCands"',
+        'id="hwAltCands"',
+        'id="hwSaveBtn"',
+        'もしかしてこれ？',
+        '☆ マイリストに追加',
+        'function showHwWritingPhase(',
+        'function renderHwDoneKanji(',
+        'function selectHwCandidate(',
+        'function toggleHwSave(',
+    ):
+        if _tok155 not in _pre155:
+            g155_issues.append(f"prelogin_draft.html に手書き検索UI必須要素 '{_tok155}' が欠落")
+
+    if CHROME_BIN and not g155_issues:
+        import http.server as _hs155, threading as _th155, html as _html155
+        _g155_inj = """<script>
+        window.__g155Errs = [];
+        window.addEventListener('error', (e) => window.__g155Errs.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: window.__g155Errs, ok: false };
+            try {
+              localStorage.setItem('haku_teacher_session', 'true');
+              localStorage.setItem('haku_current_student_id', 'haku');
+              if (window.AppAuth) window.AppAuth.syncSessionFromStorage();
+              if (typeof syncPreloginTeacherAccess === 'function') syncPreloginTeacherAccess();
+
+              const panel = document.getElementById('hwResultPanel');
+              const wState = document.getElementById('hwWritingState');
+              const dState = document.getElementById('hwDoneState');
+              // 1. Mid-stroke phase (stroke 2 -> 方/放/族/旅, stroke 8 -> 旅/族/旗/施)
+              showHwWritingPhase(2);
+              out.wPhaseAttr = panel.getAttribute('data-hw-phase');
+              out.wStateVis = getComputedStyle(wState).display !== 'none' && getComputedStyle(dState).display === 'none';
+              out.wStatus = (document.getElementById('hwStatusLine')?.textContent || '').trim();
+              out.candsStroke2 = Array.from(document.querySelectorAll('#hwLiveCands .hw-cand-chip')).map(b => b.textContent.trim());
+
+              showHwWritingPhase(8);
+              out.candsStroke8 = Array.from(document.querySelectorAll('#hwLiveCands .hw-cand-chip')).map(b => b.textContent.trim());
+
+              // 2. Done phase ("もしかしてこれ？" + meaning + single-line JLPT N4 + Save button)
+              renderHwDoneKanji('旅');
+              out.dPhaseAttr = panel.getAttribute('data-hw-phase');
+              out.dStateVis = getComputedStyle(dState).display !== 'none' && getComputedStyle(wState).display === 'none';
+              out.maybeLabel = (dState.querySelector('.hw-maybe-label')?.textContent || '').trim();
+              out.kanjiTitle = (document.getElementById('hwKanjiTitle')?.textContent || '').trim();
+              const jlptEl = document.getElementById('hwKanjiJlpt');
+              out.kanjiJlpt = (jlptEl?.textContent || '').trim();
+              out.jlptSingleLine = !!(jlptEl && jlptEl.getClientRects().length === 1);
+              out.kanjiMeaning = (document.getElementById('hwKanjiMeaning')?.textContent || '').trim();
+
+              const saveBtn = document.getElementById('hwSaveBtn');
+              out.saveBefore = (saveBtn?.textContent || '').trim();
+              saveBtn.click();
+              out.saveAfter = (saveBtn?.textContent || '').trim();
+              out.saveHasClass = saveBtn.classList.contains('saved');
+
+              // 3. Alternative candidate click ('族') updates card cleanly
+              selectHwCandidate('族');
+              out.altTitle = (document.getElementById('hwKanjiTitle')?.textContent || '').trim();
+              out.altMeaning = (document.getElementById('hwKanjiMeaning')?.textContent || '').trim();
+              out.overflow = document.documentElement.scrollWidth - window.innerWidth;
+              localStorage.clear();
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g155_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 500);
+        });
+        </script>"""
+        class _G155Handler(_hs155.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                rel = path.split('?', 1)[0].lstrip('/')
+                return os.path.join(REPO_ROOT, rel)
+            def do_GET(self):
+                clean = self.path.split('?', 1)[0]
+                if clean == '/prelogin_draft.html':
+                    raw = read_text('prelogin_draft.html')
+                    data = raw.replace('</body>', _g155_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200)
+                    self.send_header('Content-Type', 'text/html; charset=utf-8')
+                    self.send_header('Content-Length', str(len(data)))
+                    self.end_headers()
+                    self.wfile.write(data)
+                    return
+                super().do_GET()
+            def log_message(self, *args):
+                pass
+        _srv155 = _hs155.ThreadingHTTPServer(('127.0.0.1', 0), _G155Handler)
+        _port155 = _srv155.server_address[1]
+        _th155.Thread(target=_srv155.serve_forever, daemon=True).start()
+        try:
+            for _ws155 in ('1280,820', '390,844'):
+                with tempfile.TemporaryDirectory() as _pd155:
+                    _r = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws155}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd155}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP api.fontshare.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                         '--virtual-time-budget=5000', '--dump-dom', f'http://127.0.0.1:{_port155}/prelogin_draft.html?__e2e_test=1'],
+                        capture_output=True, text=True, timeout=30
+                    )
+                _m = re.search(r'<div id="__g155_res__">([\s\S]*?)</div>', _r.stdout)
+                _res155 = json.loads(_html155.unescape(_m.group(1))) if _m else None
+                if (not _res155 or not _res155.get('ok') or _res155.get('errs')
+                    or _res155.get('wPhaseAttr') != 'writing'
+                    or not _res155.get('wStateVis')
+                    or _res155.get('wStatus') != '手書き入力中…'
+                    or _res155.get('candsStroke2') != ['方', '放', '族', '旅']
+                    or _res155.get('candsStroke8') != ['旅', '族', '旗', '施']
+                    or _res155.get('dPhaseAttr') != 'done'
+                    or not _res155.get('dStateVis')
+                    or _res155.get('maybeLabel') != 'もしかしてこれ？'
+                    or _res155.get('kanjiTitle') != '旅（たび・りょ）'
+                    or _res155.get('kanjiJlpt') != 'JLPT N4'
+                    or not _res155.get('jlptSingleLine')
+                    or 'travel / journey' not in _res155.get('kanjiMeaning', '')
+                    or _res155.get('saveBefore') != '☆ マイリストに追加'
+                    or _res155.get('saveAfter') != '★ マイリストに追加済み'
+                    or not _res155.get('saveHasClass')
+                    or _res155.get('altTitle') != '族（ぞく）'
+                    or 'family' not in _res155.get('altMeaning', '')
+                    or _res155.get('overflow', 99) > 2):
+                    g155_issues.append(f"実Chrome E2E(G155 {_ws155}): {_res155}")
+        finally:
+            _srv155.shutdown()
+
+    if g155_issues:
+        fail("G155: Point 01『手書き検索』入力中リアルタイム候補絞り込み→『もしかしてこれ？』＋意味＋マイリストに追加＋実Chrome E2E (FIX-171)", "; ".join(g155_issues[:5]))
+    else:
+        ok("G155: Point 01『手書き検索』入力中リアルタイム候補絞り込み(方/放/族/旅→旅/族/旗/施)→書き終わり『もしかしてこれ？』＋1行JLPTバッジ＋意味＋『☆ マイリストに追加』トグル＆候補切替(PC1280/スマホ390pxはみ出し0px)＋実Chrome E2E OK (FIX-171)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------
