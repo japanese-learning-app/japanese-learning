@@ -4,14 +4,14 @@
   <meta name="referrer" content="no-referrer">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TABIJI｜Start your own Japanese journey.</title>
+  <title>日本語アプリ｜Start your own Japanese journey.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://api.fontshare.com/v2/css?f[]=chillax@400,500,600,700&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <style>
     /* ============================================================
-       TABIJI OFFICIAL NAVY DESIGN SYSTEM (FIX-161 / FIX-162 / FIX-165 / FIX-170)
+       OFFICIAL NAVY DESIGN SYSTEM — 日本語アプリ暫定版 (FIX-161 / FIX-162 / FIX-165 / FIX-170 / FIX-171 / FIX-172 / FIX-173)
        ============================================================ */
     :root {
       --brand: #2F4066;
@@ -86,7 +86,7 @@
     .js-reveal.is-in { opacity: 1; transform: translateY(0); }
 
     /* ============================================================
-       OPENING CURTAIN (TABIJI ロゴ連動)
+       OPENING CURTAIN (日本語アプリ ロゴ連動)
        ============================================================ */
     .op-stage { position: fixed; inset: 0; z-index: 9999; pointer-events: none; visibility: hidden; }
     .op-stage.is-active { visibility: visible; pointer-events: auto; }
@@ -114,8 +114,8 @@
     }
     .op-logo-curtain.is-play .road-draw { stroke-dasharray: 160; animation: opRoadDraw 0.65s var(--ease) 0.14s both; }
     .op-lc-word {
-      font-family: "Chillax", "Montserrat", sans-serif;
-      font-size: 32px; font-weight: 700; letter-spacing: 0.12em; color: var(--brand-deep);
+      font-family: "Noto Sans JP", "Hiragino Sans", "Montserrat", sans-serif;
+      font-size: 28px; font-weight: 900; letter-spacing: 0.08em; color: var(--brand-deep);
     }
     .op-lc-sub { font-family: "Chillax", "Montserrat", sans-serif; font-size: 13px; color: var(--muted); letter-spacing: 0.04em; }
 
@@ -183,8 +183,8 @@
       display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
     .hdr-brand-name {
-      font-family: "Chillax", "Montserrat", sans-serif;
-      font-size: 22px; font-weight: 700; letter-spacing: 0.08em; color: var(--brand-deep);
+      font-family: "Noto Sans JP", "Hiragino Sans", "Montserrat", sans-serif;
+      font-size: 18px; font-weight: 900; letter-spacing: 0.04em; color: var(--brand-deep);
       line-height: 1; white-space: nowrap;
     }
 
@@ -629,7 +629,7 @@
     .poll-options { display: flex; flex-direction: column; gap: 9px; }
     .poll-opt { position: relative; width: 100%; border: 1.5px solid #CFD8E8; background: #FFFFFF; padding: 11px 14px; cursor: pointer; font-family: inherit; text-align: left; overflow: hidden; }
     .poll-opt:hover { border-color: var(--orig-navy); }
-    .poll-bar-bg { position: absolute; top: 0; left: 0; bottom: 0; width: 0%; background: var(--orig-badge-bg); transition: width 0.7s var(--ease); z-index: 1; }
+    .poll-bar-bg { position: absolute; top: 0; left: 0; bottom: 0; width: 0%; background: #D7DFE9; transition: width 0.7s var(--ease), background-color 0.28s ease; z-index: 1; }
     .poll-opt.is-top .poll-bar-bg { background: #FFF0A6; }
     .poll-opt-inner { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13.5px; font-weight: 800; color: var(--orig-navy); }
     .poll-pct { font-size: 13px; font-weight: 800; color: var(--orig-navy); min-width: 42px; text-align: right; }
@@ -856,7 +856,7 @@
       .hdr-inner { gap: 6px; }
       .hdr-brand { gap: 6px; }
       .hdr-brand-ico { width: 26px; height: 26px; border-radius: 7px; }
-      .hdr-brand-name { font-size: 15.5px; letter-spacing: 0.04em; }
+      .hdr-brand-name { font-size: 13px; letter-spacing: 0.02em; }
       .hdr-lang-btn { padding: 4px 7px; font-size: 10.5px; gap: 3px; }
       .hdr-lang-btn .hdr-lang-globe { display: none; }
       .hdr-lang-full { display: none; }
@@ -887,7 +887,7 @@
       .od-floating-entry { width: 74px; height: 74px; right: 12px; bottom: 14px; }
     }
   </style>
-  <script src="auth.js?v=20261222_0331"></script>
+  <script src="auth.js?v=20261222_0404"></script>
 </head>
 <body>
 
@@ -913,7 +913,7 @@
             <span class="hdr-brand-ico">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
             </span>
-            <span class="hdr-brand-name">TABIJI</span>
+            <span class="hdr-brand-name">日本語アプリ</span>
           </a>
 
           <!-- Downward Language Selector Dropdown (FIX-170) -->
@@ -1001,7 +1001,7 @@
 
     <!-- 2. HERO -->
     <section class="mix-hero">
-      <img class="mix-hero-photo" src="images/prelogin/shoji_master_final.png" alt="障子から自然光が差し込む和ラウンジで学ぶ TABIJI" />
+      <img class="mix-hero-photo" src="images/prelogin/shoji_master_final.png" alt="障子から自然光が差し込む和ラウンジで学ぶ 日本語アプリ" />
       <div class="mix-hero-scrim"></div>
       <div class="mix-hero-inner">
         <div class="mix-hero-left">
@@ -1011,7 +1011,7 @@
           </h1>
           <p class="mix-hero-lead">
             テキスト・ネイティブ音声・単語カード・JLPT対策までオールインワン。<br />
-            はじめの一歩から自然な会話まで、あなたの旅路に寄り添う <strong>TABIJI</strong>。
+            はじめの一歩から自然な会話まで、あなたの学びの旅に寄り添う <strong>日本語アプリ</strong>。
           </p>
 
           <div class="od-phrase-box">
@@ -1478,7 +1478,7 @@
           <span class="od-course-signboard">FREE</span>
           <h3>フリー</h3>
           <div class="od-plan-price"><span class="price-cur">$</span>0<small>/ 月</small></div>
-          <p class="od-course-sub">まずは気軽にTABIJIを体験</p>
+          <p class="od-course-sub">まずは気軽に日本語アプリを体験</p>
           <ul class="od-course-list">
             <li><span>✓ 基礎テキスト 一部レッスン体験</span></li>
             <li><span>✓ 基本単語カード＆ネイティブ音声</span></li>
@@ -1541,7 +1541,7 @@
           <thead>
             <tr>
               <th>比較項目</th>
-              <th class="col-main">TABIJI</th>
+              <th class="col-main">日本語アプリ</th>
               <th>大手オールインワン系</th>
               <th>単語帳・暗記アプリ</th>
             </tr>
@@ -1604,7 +1604,7 @@
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
             </span>
             <div>
-              <div class="hdr-brand-name">TABIJI</div>
+              <div class="hdr-brand-name">日本語アプリ</div>
               <div class="en" style="font-size:11.5px;color:var(--muted);margin-top:3px;">Start your own Japanese journey.</div>
             </div>
           </div>
@@ -1620,7 +1620,7 @@
       </div>
       <div class="od-footer-btm">
         <div class="od-footer-btm-inner">
-          <span class="en" style="opacity:0.88;">© TABIJI</span>
+          <span class="en" style="opacity:0.88;">© 日本語アプリ</span>
           <a href="#" class="od-top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">TOP ↑</a>
         </div>
       </div>
@@ -1630,8 +1630,8 @@
     <div class="modal-backdrop" id="authModal" onclick="if(event.target===this) closeAuthModal()">
       <div class="modal-box">
         <button type="button" class="modal-close" onclick="closeAuthModal()" aria-label="閉じる">✕</button>
-        <div class="en" style="font-size:12px;font-weight:700;color:var(--brand);letter-spacing:0.12em;">TABIJI</div>
-        <h3 id="authTitle" class="jp-display" style="font-size:21px;font-weight:900;color:var(--black);margin-top:4px;">TABIJIにログイン</h3>
+        <div class="en" style="font-size:12px;font-weight:700;color:var(--brand);letter-spacing:0.12em;">日本語アプリ</div>
+        <h3 id="authTitle" class="jp-display" style="font-size:21px;font-weight:900;color:var(--black);margin-top:4px;">日本語アプリにログイン</h3>
         <p id="authSub" style="font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.7;">登録なしでも一部を体験できます。生徒IDでログインすると進捗とマイリストが自動同期されます。</p>
         <div id="preloginModalErr" class="modal-err"></div>
         <form onsubmit="event.preventDefault(); handlePreloginModalSubmit();">
@@ -1692,7 +1692,7 @@
     const p1CardEl = document.getElementById('point01Card');
     if (p1CardEl) p1Obs.observe(p1CardEl);
 
-    // Opening Curtain (TABIJI)
+    // Opening Curtain (日本語アプリ)
     let opTimers = [];
     function playLogoOpening() {
       if (!document.body.classList.contains('prelogin-unlocked')) return;
@@ -1711,7 +1711,7 @@
               <path class="road-draw" d="M21 43.5A3.5 3.5 0 0 1 24.5 40H43M24.5 18H43v28H24.5A3.5 3.5 0 0 1 21 42.5v-21A3.5 3.5 0 0 1 24.5 18z" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
               <circle class="s2" cx="46" cy="18" r="4.5" fill="#5C7CB0"/>
             </svg>
-            <div class="op-lc-word">TABIJI</div>
+            <div class="op-lc-word">日本語アプリ</div>
             <div class="op-lc-sub">Start your own Japanese journey.</div>
           </div>
         </div>`;
@@ -2391,7 +2391,7 @@
       const errEl = document.getElementById('preloginModalErr');
       if (errEl) { errEl.textContent = ''; errEl.classList.remove('is-show'); }
       if (titleEl) {
-        titleEl.textContent = mode === 'login' ? 'TABIJIにログイン' : mode === 'teacher' ? '先生向け 先行案内' : '無料ではじめる';
+        titleEl.textContent = mode === 'login' ? '日本語アプリにログイン' : mode === 'teacher' ? '先生向け 先行案内' : '無料ではじめる';
       }
       document.getElementById('authModal').classList.add('is-open');
     }

@@ -8523,8 +8523,8 @@ window.addEventListener('load', function(){
         if _itok143 not in _idx143:
             g143_issues.append(f"index.html に必須スタイル '{_itok143}' が欠落")
 
-    # 3. prelogin_draft.html: strictly TABIJI branding & teacher double-lock (updated per FIX-170)
-    for _ptok143 in ('name="referrer" content="no-referrer"', 'id="prelogin-teacher-lock"', 'id="prelogin-lp-root"', 'TABIJI', 'hasTeacherSession', 'images/prelogin/shoji_master_final.png'):
+    # 3. prelogin_draft.html: strictly 日本語アプリ暫定表記 & teacher double-lock (updated per FIX-173)
+    for _ptok143 in ('name="referrer" content="no-referrer"', 'id="prelogin-teacher-lock"', 'id="prelogin-lp-root"', '日本語アプリ', 'hasTeacherSession', 'images/prelogin/shoji_master_final.png'):
         if _ptok143 not in _pre143:
             g143_issues.append(f"prelogin_draft.html に必須要素 '{_ptok143}' が欠落")
     for _pbad143 in ('HOHABA', '歩幅', 'studioDock', 'brand_showdown', '🌸'):
@@ -8613,14 +8613,14 @@ window.addEventListener('load', function(){
               if (window.AppAuth) window.AppAuth.syncSessionFromStorage();
               if (typeof syncPreloginTeacherAccess === 'function') syncPreloginTeacherAccess();
               out.stuLocked = (getComputedStyle(lockEl).display !== 'none' && getComputedStyle(rootEl).display === 'none');
-              // 3. Teacher session -> unlocked & TABIJI visible!
+              // 3. Teacher session -> unlocked & 日本語アプリ visible!
               localStorage.setItem('haku_teacher_session', 'true');
               localStorage.setItem('haku_current_student_id', 'haku');
               if (window.AppAuth) window.AppAuth.syncSessionFromStorage();
               if (typeof syncPreloginTeacherAccess === 'function') syncPreloginTeacherAccess();
               out.teacherUnlocked = (getComputedStyle(lockEl).display === 'none' && getComputedStyle(rootEl).display !== 'none');
               const rootTxt = rootEl ? rootEl.textContent : '';
-              out.hasBrandName = rootTxt.indexOf('TABIJI') >= 0;
+              out.hasBrandName = rootTxt.indexOf('日本語アプリ') >= 0;
               out.noOldBrand = (rootTxt.indexOf('HOHABA') < 0 && rootTxt.indexOf('歩幅') < 0);
               out.ok = true;
             } catch (e) { out.errs.push(String(e)); }
@@ -9920,7 +9920,7 @@ window.addEventListener('load', function(){
         'Start your own',
         'Japanese journey.',
         'テキスト・ネイティブ音声・単語カード・JLPT対策までオールインワン。',
-        'はじめの一歩から自然な会話まで、あなたの旅路に寄り添う <strong>TABIJI</strong>。',
+        'はじめの一歩から自然な会話まで、あなたの学びの旅に寄り添う <strong>日本語アプリ</strong>。',
         "How do you say in Japanese? e.g. I'll be a bit late",
         '<h2 class="sk-h2">Daily Picks</h2>',
         '毎日1分で「生きた日本語」にふれるおすすめコンテンツ。',
@@ -10219,6 +10219,227 @@ window.addEventListener('load', function(){
         fail("G155: Point 01『手書き検索』入力中リアルタイム候補絞り込み→『もしかしてこれ？』＋意味＋マイリストに追加＋実Chrome E2E (FIX-171)", "; ".join(g155_issues[:5]))
     else:
         ok("G155: Point 01『手書き検索』入力中リアルタイム候補絞り込み(方/放/族/旅→旅/族/旗/施)→書き終わり『もしかしてこれ？』＋1行JLPTバッジ＋意味＋『☆ マイリストに追加』トグル＆候補切替(PC1280/スマホ390pxはみ出し0px)＋実Chrome E2E OK (FIX-171)")
+
+    # -----------------------------------------------------------------
+    # [G156] Point 05『今週のお題(WEEKLY POLL PREVIEW)』1位のみ黄色(#FFF0A6)・2〜4位は背景と同化しない薄いくすみブルーグレー(#D7DFE9)＆投票逆転時の色自動切替＋実Chrome E2E (FIX-172)
+    # -----------------------------------------------------------------
+    g156_issues = []
+    _pre156 = read_text('prelogin_draft.html')
+    if _pre156 != read_text('public/prelogin_draft.html'):
+        g156_issues.append("prelogin_draft.html と public/prelogin_draft.html が不一致")
+    for _tok156 in (
+        'FIX-172',
+        '.poll-bar-bg { position: absolute; top: 0; left: 0; bottom: 0; width: 0%; background: #D7DFE9;',
+        '.poll-opt.is-top .poll-bar-bg { background: #FFF0A6; }',
+    ):
+        if _tok156 not in _pre156:
+            g156_issues.append(f"prelogin_draft.html にアンケートバー配色仕様 '{_tok156}' が欠落")
+
+    if CHROME_BIN and not g156_issues:
+        import http.server as _hs156, threading as _th156, html as _html156
+        _g156_inj = """<script>
+        window.__g156Errs = [];
+        window.addEventListener('error', (e) => window.__g156Errs.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: window.__g156Errs, ok: false };
+            try {
+              localStorage.setItem('haku_teacher_session', 'true');
+              localStorage.setItem('haku_current_student_id', 'haku');
+              if (window.AppAuth) window.AppAuth.syncSessionFromStorage();
+              if (typeof syncPreloginTeacherAccess === 'function') syncPreloginTeacherAccess();
+
+              const opts = Array.from(document.querySelectorAll('#pollOptions .poll-opt'));
+              out.optCount = opts.length;
+              out.initTopFlags = opts.map(o => o.classList.contains('is-top'));
+              out.initBarBgs = opts.map(o => getComputedStyle(o.querySelector('.poll-bar-bg')).backgroundColor);
+              out.optBg = opts[1] ? getComputedStyle(opts[1]).backgroundColor : '';
+              const edBox = document.getElementById('pollOptions')?.closest('.ed-box');
+              out.edBoxBg = edBox ? getComputedStyle(edBox).backgroundColor : '';
+              const ptsSec = document.getElementById('points');
+              out.bandBg = ptsSec ? getComputedStyle(ptsSec).backgroundColor : '';
+
+              // Ensure 2nd-4th bar color is strictly distinct from all surrounding backgrounds
+              out.distinctFromAllBgs = (
+                out.initBarBgs[1] !== out.optBg &&
+                out.initBarBgs[1] !== out.edBoxBg &&
+                out.initBarBgs[1] !== out.bandBg &&
+                out.initBarBgs[1] !== out.initBarBgs[0]
+              );
+
+              // Vote 17 times for option 1 ("お寿司": 40 -> 57 > 56) -> 1st place yellow shifts dynamically!
+              opts.forEach(o => { const b = o.querySelector('.poll-bar-bg'); if (b) b.style.transition = 'none'; });
+              for (let k = 0; k < 17; k++) votePoll(1);
+              void document.body.offsetHeight;
+              out.afterTopFlags = opts.map(o => o.classList.contains('is-top'));
+              out.afterBarBgs = opts.map(o => getComputedStyle(o.querySelector('.poll-bar-bg')).backgroundColor);
+              out.overflow = document.documentElement.scrollWidth - window.innerWidth;
+              localStorage.clear();
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g156_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 500);
+        });
+        </script>"""
+        class _G156Handler(_hs156.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                rel = path.split('?', 1)[0].lstrip('/')
+                return os.path.join(REPO_ROOT, rel)
+            def do_GET(self):
+                clean = self.path.split('?', 1)[0]
+                if clean == '/prelogin_draft.html':
+                    raw = read_text('prelogin_draft.html')
+                    data = raw.replace('</body>', _g156_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200)
+                    self.send_header('Content-Type', 'text/html; charset=utf-8')
+                    self.send_header('Content-Length', str(len(data)))
+                    self.end_headers()
+                    self.wfile.write(data)
+                    return
+                super().do_GET()
+            def log_message(self, *args):
+                pass
+        _srv156 = _hs156.ThreadingHTTPServer(('127.0.0.1', 0), _G156Handler)
+        _port156 = _srv156.server_address[1]
+        _th156.Thread(target=_srv156.serve_forever, daemon=True).start()
+        try:
+            for _ws156 in ('1280,820', '390,844'):
+                with tempfile.TemporaryDirectory() as _pd156:
+                    _r = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws156}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd156}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP api.fontshare.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                         '--virtual-time-budget=5000', '--dump-dom', f'http://127.0.0.1:{_port156}/prelogin_draft.html?__e2e_test=1'],
+                        capture_output=True, text=True, timeout=30
+                    )
+                _m = re.search(r'<div id="__g156_res__">([\s\S]*?)</div>', _r.stdout)
+                _res156 = json.loads(_html156.unescape(_m.group(1))) if _m else None
+                _y = 'rgb(255, 240, 166)'
+                _b = 'rgb(215, 223, 233)'
+                if (not _res156 or not _res156.get('ok') or _res156.get('errs')
+                    or _res156.get('optCount') != 4
+                    or _res156.get('initTopFlags') != [True, False, False, False]
+                    or _res156.get('initBarBgs') != [_y, _b, _b, _b]
+                    or not _res156.get('distinctFromAllBgs')
+                    or _res156.get('afterTopFlags') != [False, True, False, False]
+                    or _res156.get('afterBarBgs') != [_b, _y, _b, _b]
+                    or _res156.get('overflow', 99) > 2):
+                    g156_issues.append(f"実Chrome E2E(G156 {_ws156}): {_res156}")
+        finally:
+            _srv156.shutdown()
+
+    if g156_issues:
+        fail("G156: Point 05『今週のお題』1位のみ黄色(#FFF0A6)・2〜4位は薄いくすみブルーグレー(#D7DFE9・背景非同化)＋実Chrome E2E (FIX-172)", "; ".join(g156_issues[:5]))
+    else:
+        ok("G156: Point 05『今週のお題(WEEKLY POLL PREVIEW)』1位のみ黄色(#FFF0A6)・2〜4位は背景(#FFFFFF/#FAFBFD/#F2F5FA)と同化しない薄いくすみブルーグレー(#D7DFE9)＆投票逆転時の黄色自動追従(PC1280/スマホ390pxはみ出し0px)＋実Chrome E2E OK (FIX-172)")
+
+    # -----------------------------------------------------------------
+    # [G157] ログイン前LP(prelogin_draft.html) TABIJIロゴ・名称の完全撤去＆『日本語アプリ』暫定表記復元＋実Chrome E2E (FIX-173)
+    # -----------------------------------------------------------------
+    g157_issues = []
+    for _removed157 in (
+        'images/tabiji_logo.svg',
+        'images/tabiji_favicon.svg',
+        'public/images/tabiji_logo.svg',
+        'public/images/tabiji_favicon.svg',
+    ):
+        if os.path.exists(os.path.join(REPO_ROOT, _removed157)):
+            g157_issues.append(f"撤去指定ファイルが残存しています: {_removed157}")
+
+    _pre157 = read_text('prelogin_draft.html')
+    if _pre157 != read_text('public/prelogin_draft.html'):
+        g157_issues.append("prelogin_draft.html と public/prelogin_draft.html が不一致")
+    if re.search(r'tabiji', _pre157, re.IGNORECASE):
+        g157_issues.append("prelogin_draft.html に撤去指定の 'TABIJI' / 'tabiji' 表記が残存しています")
+    for _req157 in (
+        'FIX-173',
+        '<title>日本語アプリ｜Start your own Japanese journey.</title>',
+        '<span class="hdr-brand-ico">',
+        '<span class="hdr-brand-name">日本語アプリ</span>',
+        '<th class="col-main">日本語アプリ</th>',
+        '<div class="hdr-brand-name">日本語アプリ</div>',
+        '© 日本語アプリ',
+        '日本語アプリにログイン',
+    ):
+        if _req157 not in _pre157:
+            g157_issues.append(f"prelogin_draft.html に復元必須要素 '{_req157}' が欠落しています")
+
+    if CHROME_BIN and not g157_issues:
+        import http.server as _hs157, threading as _th157, html as _html157
+        _g157_inj = """<script>
+        window.__g157Errs = [];
+        window.addEventListener('error', (e) => window.__g157Errs.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: window.__g157Errs, ok: false };
+            try {
+              localStorage.setItem('haku_teacher_session', 'true');
+              localStorage.setItem('haku_current_student_id', 'haku');
+              if (window.AppAuth) window.AppAuth.syncSessionFromStorage();
+              if (typeof syncPreloginTeacherAccess === 'function') syncPreloginTeacherAccess();
+
+              out.title = document.title;
+              out.hdrBrandText = (document.querySelector('header .hdr-brand-name')?.textContent || '').trim();
+              out.ftrBrandText = (document.querySelector('footer .hdr-brand-name')?.textContent || '').trim();
+              out.navyIcoCount = document.querySelectorAll('.hdr-brand-ico').length;
+              out.tabijiLogoCount = document.querySelectorAll('svg[data-logo*="tabiji"]').length;
+              out.hasTabijiText = /tabiji/i.test(document.body.innerText || '');
+              out.overflow = document.documentElement.scrollWidth - window.innerWidth;
+              localStorage.clear();
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g157_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 500);
+        });
+        </script>"""
+        class _G157Handler(_hs157.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                rel = path.split('?', 1)[0].lstrip('/')
+                return os.path.join(REPO_ROOT, rel)
+            def do_GET(self):
+                clean = self.path.split('?', 1)[0]
+                if clean == '/prelogin_draft.html':
+                    raw = read_text('prelogin_draft.html')
+                    data = raw.replace('</body>', _g157_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200)
+                    self.send_header('Content-Type', 'text/html; charset=utf-8')
+                    self.send_header('Content-Length', str(len(data)))
+                    self.end_headers()
+                    self.wfile.write(data)
+                    return
+                super().do_GET()
+            def log_message(self, *args):
+                pass
+        _srv157 = _hs157.ThreadingHTTPServer(('127.0.0.1', 0), _G157Handler)
+        _port157 = _srv157.server_address[1]
+        _th157.Thread(target=_srv157.serve_forever, daemon=True).start()
+        try:
+            for _ws157 in ('1280,820', '390,844', '360,800'):
+                with tempfile.TemporaryDirectory() as _pd157:
+                    _r = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws157}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd157}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP api.fontshare.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                         '--virtual-time-budget=5000', '--dump-dom', f'http://127.0.0.1:{_port157}/prelogin_draft.html?__e2e_test=1'],
+                        capture_output=True, text=True, timeout=30
+                    )
+                _m = re.search(r'<div id="__g157_res__">([\s\S]*?)</div>', _r.stdout)
+                _res157 = json.loads(_html157.unescape(_m.group(1))) if _m else None
+                if (not _res157 or not _res157.get('ok') or _res157.get('errs')
+                    or _res157.get('hdrBrandText') != '日本語アプリ'
+                    or _res157.get('ftrBrandText') != '日本語アプリ'
+                    or _res157.get('navyIcoCount', 0) < 2
+                    or _res157.get('tabijiLogoCount', 99) != 0
+                    or _res157.get('hasTabijiText')
+                    or _res157.get('overflow', 99) > 2):
+                    g157_issues.append(f"実Chrome E2E(G157 {_ws157}): {_res157}")
+        finally:
+            _srv157.shutdown()
+
+    if g157_issues:
+        fail("G157: ログイン前LP TABIJIロゴ・名称の完全撤去＆『日本語アプリ』暫定表記復元＋実Chrome E2E (FIX-173)", "; ".join(g157_issues[:5]))
+    else:
+        ok("G157: ログイン前LP TABIJI公式SVGロゴ・ファビコン完全撤去＆『日本語アプリ』暫定表記復元（TABIJI残存0件・ヘッダー/フッター『日本語アプリ』＋.hdr-brand-ico維持・PC1280/スマホ390/360pxはみ出し0px）＋実Chrome E2E OK (FIX-173)")
 
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)

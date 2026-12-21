@@ -1,7 +1,7 @@
 {
   "version": "2026-12-22",
-  "min_protected_fixes": 171,
-  "min_regression_checks": 184,
+  "min_protected_fixes": 173,
+  "min_regression_checks": 186,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1030,6 +1030,18 @@
       "category": "ログイン前LP(prelogin_draft.html) Point 01『手書き検索』入力中リアルタイム候補絞り込み→書き終わり『もしかしてこれ？』＋意味＋マイリストに追加UI",
       "requirement": "prelogin_draft.html(+public/)のPoint 01『手書き検索』右パネル(#hwResultPanel)を2段階インタラクティブ演出へ刷新すること。①鉛筆で書いている間(data-hw-phase=writing)は『手書き入力中…』と4つのリアルタイム候補チップ(#hwLiveCands)を画数に応じて動的に絞り込み表示(方/放/族/旅→旅/族/旗/施)、②書き終わった瞬間に(data-hw-phase=done)『もしかしてこれ？』と別候補切替ボタン(#hwAltCands)・1行改行防止のJLPTバッジ(#hwKanjiJlpt)・意味・インタラクティブな『☆ マイリストに追加』(クリックで『★ マイリストに追加済み』へ切替)ボタンを表示し、高さジャンプゼロ・PC1280/スマホ390pxはみ出し0pxを維持すること",
       "automated_check": "verify_all_regressions.py:G155 (Static + PC 1280px & Mobile 390px Real Chrome Live Candidate Narrowing, Done Result & Save Toggle E2E)"
+    },
+    {
+      "id": "FIX-172",
+      "category": "ログイン前LP(prelogin_draft.html) Point 05『今週のお題』1位のみ黄色・2〜4位は薄いくすみブルーグレー(#D7DFE9)配色統一",
+      "requirement": "prelogin_draft.html(+public/)のPoint 05『WEEKLY POLL PREVIEW』で、1位(.poll-opt.is-top .poll-bar-bg)のみ黄色(#FFF0A6)とし、2〜4位(.poll-bar-bg)は周囲の背景色(#FFFFFF / #FAFBFD / #F2F5FA)と同化せず視認性の高い薄いくすみブルーグレー(#D7DFE9)とすること。また投票で1位が入れ替わった際も1位のみ黄色へ自動追従し、PC1280/スマホ390pxはみ出し0pxを維持すること",
+      "automated_check": "verify_all_regressions.py:G156 (Static + PC 1280px & Mobile 390px Real Chrome Poll Bar Colors, Distinct Background Check & Dynamic Leader Shift E2E)"
+    },
+    {
+      "id": "FIX-173",
+      "category": "ログイン前LP(prelogin_draft.html) TABIJIロゴ・名称の完全撤去および『日本語アプリ』暫定表記への安全な復元",
+      "requirement": "名称再検討に伴い、未公開のtabiji公式SVGロゴ・ファビコン(images/tabiji_logo.svg, images/tabiji_favicon.svg および public/ ミラー)を完全削除し、prelogin_draft.html(+public/)のタイトル・ヘッダー・ヒーロー・プラン・比較表・フッター・ログインモーダル・オープニング幕の『TABIJI』表記をすべて『日本語アプリ』へ復元すること（ネイビー本アイコン .hdr-brand-ico・FIX-170下開き7言語ドロップダウン・FIX-171手書き検索UI・FIX-172アンケートバー配色・PC1280/スマホ390/360pxはみ出し0px・生徒二重ロックを100%維持）",
+      "automated_check": "verify_all_regressions.py:G157 (Static + SVG Removal + Zero-TABIJI + PC 1280px & Mobile 390/360px Real Chrome E2E)"
     }
   ]
 }
