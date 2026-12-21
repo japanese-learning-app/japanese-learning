@@ -9617,7 +9617,7 @@ window.addEventListener('load', function(){
                     or not _res150.get('allHaveSvg')
                     or _res150.get('cardBg') != 'rgb(255, 255, 255)'
                     or _res150.get('cardTopW', 99) > 2
-                    or _res150.get('n5Count', 0) != 3
+                    or _res150.get('n5Count', 0) != 4
                     or _res150.get('allCountAfterReset') != 8
                     or _res150.get('travelCount') != 1
                     or not _res150.get('detailVisibleAfterClick')
@@ -9632,6 +9632,86 @@ window.addEventListener('load', function(){
         fail("G150: 教材トップ画面(textbooks.html) 確定2階層カタログ化（白背景・極細グレー枠8枚・確定ジオメトリックアイコン＆配色）＋実Chrome E2E (FIX-166)", "; ".join(g150_issues[:5]))
     else:
         ok("G150: 教材トップ画面(textbooks.html↔public同期) 確定2階層カタログ化（白背景#FFFFFF・極細グレー枠純白8枚・タイトルなし1行ツールバー・確定ジオメトリック8アイコン＆配色・レベル/4カテゴリ絞込・2画面目遷移＆戻る・PC1280＆スマホ360pxはみ出し0px）＋実Chrome E2E OK (FIX-166)")
+
+    # -----------------------------------------------------------------
+    # [G151] 教材カタログ「JLPT 文法マスター (JLPT Grammar)」カードからJLPT文法マスターテキスト(N5〜N1/文法テキストハブ)へ直結＋実Chrome E2E (FIX-167)
+    # -----------------------------------------------------------------
+    g151_issues = []
+    _tb151 = read_text('textbooks.html')
+    if _tb151 != read_text('public/textbooks.html'):
+        g151_issues.append("textbooks.html と public/textbooks.html が不一致です")
+    for _tok151 in (
+        "href: 'jlpt_practice.html?method=grammar_tb'",
+        'function resolveCatalogHref(key)',
+        'jlpt_${state.catalogLevel}_grammar_textbook.html',
+        'N5〜N1の重要文法と演習',
+    ):
+        if _tok151 not in _tb151:
+            g151_issues.append(f"textbooks.html にJLPT文法マスター直結仕様 '{_tok151}' が欠落しています")
+    for _lv151 in ('n5', 'n4', 'n3', 'n2', 'n1'):
+        if not os.path.exists(os.path.join(REPO_ROOT, f'jlpt_{_lv151}_grammar_textbook.html')):
+            g151_issues.append(f"jlpt_{_lv151}_grammar_textbook.html が存在しません")
+    if CHROME_BIN and not g151_issues:
+        import http.server as _hs151, socketserver as _ss151, threading as _th151, html as _html151
+        _g151_inj = """<script>
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: [], ok: false, map: {} };
+            try {
+              const getHref = () => {
+                const el = document.querySelector('[data-catalog-key="jlpt"]');
+                return el ? el.getAttribute('data-target-href') : null;
+              };
+              out.allHref = getHref();
+              ['n5','n4','n3','n2','n1'].forEach(lv => {
+                setCatalogLevel(lv);
+                out.map[lv] = getHref();
+              });
+              setCatalogLevel('all');
+              out.resetHref = getHref();
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g151_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 400);
+        });
+        </script>"""
+        class _G151Handler(_hs151.SimpleHTTPRequestHandler):
+            def __init__(self, *args, **kwargs):
+                super().__init__(*args, directory=REPO_ROOT, **kwargs)
+            def log_message(self, format, *args): pass
+            def do_GET(self):
+                _p = self.path.split('?')[0]
+                if _p == '/textbooks.html':
+                    _raw = read_text('textbooks.html').replace('</body>', _g151_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_raw))); self.end_headers(); self.wfile.write(_raw); return
+                super().do_GET()
+        _srv151 = _ss151.TCPServer(('127.0.0.1', 0), _G151Handler)
+        _port151 = _srv151.server_address[1]
+        _th151.Thread(target=_srv151.serve_forever, daemon=True).start()
+        try:
+            with tempfile.TemporaryDirectory() as _pd151:
+                _r = subprocess.run(
+                    [CHROME_BIN, '--headless=new', '--window-size=1280,820', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                     f'--user-data-dir={_pd151}',
+                     '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
+                     '--virtual-time-budget=4000', '--dump-dom', f'http://127.0.0.1:{_port151}/textbooks.html?__e2e_test=1'],
+                    capture_output=True, text=True, timeout=30
+                )
+            _m = re.search(r'<div id="__g151_res__">([\s\S]*?)</div>', _r.stdout)
+            _res151 = json.loads(_html151.unescape(_m.group(1))) if _m else None
+            _exp_map = {lv: f'jlpt_{lv}_grammar_textbook.html' for lv in ('n5','n4','n3','n2','n1')}
+            if (not _res151 or not _res151.get('ok') or _res151.get('errs')
+                or _res151.get('allHref') != 'jlpt_practice.html?method=grammar_tb'
+                or _res151.get('resetHref') != 'jlpt_practice.html?method=grammar_tb'
+                or _res151.get('map') != _exp_map):
+                g151_issues.append(f"実Chrome E2E(G151): {_res151}")
+        finally:
+            _srv151.shutdown()
+
+    if g151_issues:
+        fail("G151: 教材カタログ『JLPT 文法マスター』カードからJLPT文法マスターテキスト(N5〜N1/文法テキストハブ)直結＋実Chrome E2E (FIX-167)", "; ".join(g151_issues[:5]))
+    else:
+        ok("G151: 教材カタログ『JLPT 文法マスター』カードからAll時は jlpt_practice.html?method=grammar_tb（N5〜N1文法テキスト一覧）へ、N5〜N1選択時は各 jlpt_n*_grammar_textbook.html へ直結＋実Chrome E2E OK (FIX-167)")
 
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)

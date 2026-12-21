@@ -1044,7 +1044,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
 <script src="auth.js"></script>
-<script src="user_progress.js?v=20261221_2027"></script>
+<script src="user_progress.js?v=20261221_2336"></script>
 
 <script>
 const UI = {
@@ -3611,8 +3611,8 @@ const CATALOG_COURSES = [
   {
     key: 'jlpt', cat: 'basic',
     titleJa: 'JLPT 文法マスター', titleEn: 'JLPT Grammar',
-    descJa: 'N3〜N1の重要文法と演習', descEn: 'N3–N1 grammar & mini drills',
-    minLv: 3, maxLv: 5
+    descJa: 'N5〜N1の重要文法と演習', descEn: 'N5–N1 grammar & mini drills',
+    minLv: 1, maxLv: 5, href: 'jlpt_practice.html?method=grammar_tb'
   },
   {
     key: 'business', cat: 'daily',
@@ -3888,11 +3888,24 @@ function backToCatalog() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+function resolveCatalogHref(key) {
+  const card = CATALOG_COURSES.find(c => c.key === key);
+  if (!card) return '';
+  if (key === 'jlpt') {
+    if (['n5', 'n4', 'n3', 'n2', 'n1'].includes(state.catalogLevel)) {
+      return `jlpt_${state.catalogLevel}_grammar_textbook.html`;
+    }
+    return 'jlpt_practice.html?method=grammar_tb';
+  }
+  return card.href || '';
+}
+
 function openCatalogCard(key) {
   const card = CATALOG_COURSES.find(c => c.key === key);
   if (!card) return;
-  if (card.href) {
-    window.location.href = card.href;
+  const directHref = resolveCatalogHref(key);
+  if (directHref) {
+    window.location.href = directHref;
     return;
   }
   const dInp = document.getElementById('search-input');
@@ -3982,8 +3995,9 @@ function renderCatalogHome(isJa) {
       const badgesHtml = (c.minLv === c.maxLv)
         ? `<span class="cat-lv-pill lv-${minKey}">${escChw(minInfo.short)}</span><span class="cat-lv-sub">${escChw(isJa ? minInfo.ja : minInfo.en)}</span>`
         : `<span class="cat-lv-pill lv-${minKey}">${escChw(minInfo.short)}</span><span class="cat-lv-sep">–</span><span class="cat-lv-pill lv-${maxKey}">${escChw(maxInfo.short)}</span>`;
+      const targetHref = resolveCatalogHref(c.key);
       return `
-        <button type="button" class="catalog-card" data-catalog-key="${escChw(c.key)}" onclick="openCatalogCard('${escChw(c.key)}')">
+        <button type="button" class="catalog-card" data-catalog-key="${escChw(c.key)}"${targetHref ? ` data-target-href="${escChw(targetHref)}"` : ''} onclick="openCatalogCard('${escChw(c.key)}')">
           <div class="catalog-card-top">
             <div class="catalog-icon-box">${renderCatalogIcon(c.key)}</div>
             <div class="catalog-card-title">${escChw(isJa ? c.titleJa : c.titleEn)}</div>

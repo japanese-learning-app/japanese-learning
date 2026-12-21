@@ -1,7 +1,7 @@
 {
   "version": "2026-12-21",
-  "min_protected_fixes": 166,
-  "min_regression_checks": 179,
+  "min_protected_fixes": 167,
+  "min_regression_checks": 180,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1000,6 +1000,12 @@
       "category": "教材トップ画面(textbooks.html)の2階層カタログ化（白背景・極細グレー枠純白8枚カード・タイトルなし1行ツールバー・確定和モダンジオメトリックアイコン）",
       "requirement": "textbooks.html(+public/)の背景を純白(#FFFFFF)へ変更し、教材を開いた最初の1画面目をいきなり全レッスン展開ではなく確定2階層カタログ画面(#catalog-home-view)とすること。①タイトルなし1行ツールバー（左：All/Pre/N5/N4/N3/N2/N1セグメントピル、右：線画SVG虫眼鏡検索＋4カテゴリー[基礎ステップ78/日常会話47/旅行と日本生活27/ディスカッション16]プルダウン）、②上カラーラインなしの純白カード8枚(.catalog-card・border:1.5px solid #E5E8EE・角丸14px：入門・文字ルール[②書き取りマス『あ』×鉛筆] / 基礎ステップ初級 / 基礎ステップ初中級[A-3] / 日常会話[A-1薄桜×少し明るめネイビー#435E87] / 旅行と日本生活 / ディスカッション[A-1薄藤×ネイビー×山吹] / JLPT文法マスター[⑤答案用紙×試験タイマー] / ビジネス・敬語[A-2→business_keigo.html直通])、③カードクリックで2画面目(#detail-list-view)へ遷移し「← 教材トップへ戻る」で1画面目へ戻れること、かつ既存の進捗Done同期・FCモーダル・お気に入り★・宿題バナー・URLパラメータ直通およびPC1280px/スマホ360pxはみ出し0pxを100%維持すること",
       "automated_check": "verify_all_regressions.py:G150 (Static + PC 1280px & Mobile 360px Real Chrome 8-Card Catalog, Filter, Drill-down & Back E2E)"
+    },
+    {
+      "id": "FIX-167",
+      "category": "教材カタログ『JLPT 文法マスター (JLPT Grammar)』カードからJLPT文法マスターテキストへの直結導線",
+      "requirement": "textbooks.html(+public/)のカタログカード『JLPT 文法マスター (JLPT Grammar)』の対応レベルをN5〜N1へ拡張し、All/Pre選択時はJLPT文法テキスト選択ハブ(jlpt_practice.html?method=grammar_tb)へ、レベルバーでN5〜N1のいずれかを選択中は該当レベルの文法マスターテキスト(jlpt_n5_grammar_textbook.html〜jlpt_n1_grammar_textbook.html)へ直接遷移するようにすること",
+      "automated_check": "verify_all_regressions.py:G151 (Static + Real Chrome E2E All & N5-N1 Direct Grammar Textbook Routing Check)"
     }
   ]
 }
