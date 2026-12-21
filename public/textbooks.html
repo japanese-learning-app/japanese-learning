@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Klee+One:wght@400;600&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --page-bg: #F1F1F2;
+    --page-bg: #FFFFFF;
     --header-bg: #283655;
     --header-line: #1E1F26;
     --header-text: #FFFFFF;
@@ -519,8 +519,299 @@
   }
   .fc-go-btn:hover { background: var(--primary); color: #FFFFFF; border-color: var(--primary); }
 
+  /* =========================================================================
+     新・教材トップ カタログ画面（背景白・極細グレー枠・8枚ジオメトリック FIX-166）
+     ========================================================================= */
+  .is-hidden-view { display: none !important; }
+  .catalog-home-view { margin-top: 2px; }
+  .catalog-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .catalog-lv-seg {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 12px;
+    background: #F2F4F7;
+    max-width: 100%;
+    overflow-x: auto;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .catalog-lv-seg::-webkit-scrollbar { display: none; }
+  .catalog-lv-btn {
+    flex-shrink: 0;
+    padding: 6px 13px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #647084;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background 0.14s, color 0.14s, box-shadow 0.14s;
+    white-space: nowrap;
+  }
+  .catalog-lv-btn:hover { background: rgba(255,255,255,0.65); color: #1E1F26; }
+  .catalog-lv-btn.active {
+    background: #FFFFFF;
+    color: #1E1F26;
+    box-shadow: 0 1px 3px rgba(30, 31, 38, 0.1);
+  }
+  .catalog-lv-btn[data-clv="pre"].active { background: #B88914; color: #FFFFFF; }
+  .catalog-lv-btn[data-clv="n5"].active  { background: #0E877D; color: #FFFFFF; }
+  .catalog-lv-btn[data-clv="n4"].active  { background: #18869C; color: #FFFFFF; }
+  .catalog-lv-btn[data-clv="n3"].active  { background: #43587D; color: #FFFFFF; }
+  .catalog-lv-btn[data-clv="n2"].active  { background: #664A94; color: #FFFFFF; }
+  .catalog-lv-btn[data-clv="n1"].active  { background: #9E425D; color: #FFFFFF; }
+
+  .catalog-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: nowrap;
+  }
+  .catalog-search-wrap, .catalog-cat-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .catalog-search-input {
+    width: 196px;
+    max-width: 100%;
+    padding: 8px 34px 8px 13px;
+    background: #FFFFFF;
+    border: 1px solid #DCE2EC;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 0.8rem;
+    color: #1E1F26;
+    outline: none;
+    transition: border-color 0.14s, box-shadow 0.14s;
+  }
+  .catalog-search-input:focus {
+    border-color: #283655;
+    box-shadow: 0 0 0 2px rgba(40,54,85,0.08);
+  }
+  .catalog-cat-select {
+    width: 214px;
+    max-width: 100%;
+    appearance: none;
+    -webkit-appearance: none;
+    padding: 8px 34px 8px 13px;
+    background: #FFFFFF;
+    border: 1px solid #DCE2EC;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #1E1F26;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.14s;
+  }
+  .catalog-cat-select:focus { border-color: #283655; }
+  .catalog-ctrl-icon {
+    position: absolute;
+    right: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 15px;
+    height: 15px;
+    color: #8B95A8;
+    pointer-events: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .catalog-card {
+    background: #FFFFFF;
+    border: 1.5px solid #E5E8EE;
+    border-radius: 14px;
+    padding: 24px 16px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    justify-content: space-between;
+    min-height: 232px;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  }
+  .catalog-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(30, 35, 50, 0.06);
+    border-color: #CBD3DF;
+  }
+  .catalog-card-top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+  .catalog-icon-box {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .catalog-icon-box svg { width: 64px; height: 64px; display: block; }
+  .catalog-card-title {
+    font-size: 0.94rem;
+    font-weight: 800;
+    color: #1E1F26;
+    line-height: 1.38;
+  }
+  .catalog-card-desc {
+    font-size: 0.76rem;
+    color: #666D7A;
+    margin-top: 6px;
+    line-height: 1.52;
+  }
+  .catalog-card-badges {
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .cat-lv-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    border: 1px solid transparent;
+    line-height: 1.4;
+  }
+  .cat-lv-pill.lv-pre { background: #FFF8DF; color: #B88914; border-color: #EFE0A2; }
+  .cat-lv-pill.lv-n5  { background: #E6F7F4; color: #0E877D; border-color: #B0E2DC; }
+  .cat-lv-pill.lv-n4  { background: #E6F4FA; color: #18869C; border-color: #B2DDEA; }
+  .cat-lv-pill.lv-n3  { background: #EDF1F9; color: #43587D; border-color: #C5D2E6; }
+  .cat-lv-pill.lv-n2  { background: #F3EEFA; color: #664A94; border-color: #D7C8EE; }
+  .cat-lv-pill.lv-n1  { background: #FAECF1; color: #9E425D; border-color: #EDC5D1; }
+  .cat-lv-sep { font-size: 0.7rem; color: #9CA3AF; font-weight: 700; }
+  .cat-lv-sub { font-size: 0.7rem; color: #666D7A; font-weight: 700; }
+
+  .catalog-empty-box {
+    grid-column: 1 / -1;
+    background: #FFFFFF;
+    border: 1.5px solid #E5E8EE;
+    border-radius: 14px;
+    padding: 28px 18px;
+    text-align: center;
+    color: #666D7A;
+    font-size: 0.84rem;
+    font-weight: 700;
+  }
+  .catalog-empty-btn {
+    margin-top: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: 1px solid #283655;
+    background: #283655;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .catalog-search-jump {
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 10px 14px;
+    background: #F8FAFC;
+    border: 1px solid #E5E8EE;
+    border-radius: 10px;
+    font-size: 0.78rem;
+    color: #4D648D;
+    font-weight: 700;
+  }
+  .catalog-search-jump button {
+    padding: 6px 13px;
+    border-radius: 8px;
+    border: 1px solid #283655;
+    background: #FFFFFF;
+    color: #283655;
+    font-family: inherit;
+    font-size: 0.76rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .catalog-search-jump button:hover { background: #283655; color: #FFFFFF; }
+
+  .detail-back-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .btn-back-catalog {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 8px;
+    border: 1px solid #DCE2EC;
+    background: #FFFFFF;
+    color: #283655;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.14s;
+  }
+  .btn-back-catalog:hover { background: #F5F8FD; border-color: #283655; }
+  .detail-back-ctx {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #647084;
+  }
+
+  @media (max-width: 920px) {
+    .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  }
+
   /* レスポンシブ最適化（スマホ360px〜タブレット768px 横はみ出し0px保証） */
   @media (max-width: 720px) {
+    .catalog-toolbar { flex-direction: column; align-items: stretch; gap: 10px; margin-bottom: 18px; }
+    .catalog-controls { width: 100%; }
+    .catalog-search-wrap, .catalog-cat-wrap { flex: 1 1 0; min-width: 0; }
+    .catalog-search-input, .catalog-cat-select { width: 100%; }
+    .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+    .catalog-card { padding: 18px 11px 16px; min-height: 210px; }
+    .catalog-icon-box, .catalog-icon-box svg { width: 54px; height: 54px; }
+    .catalog-icon-box { margin-bottom: 10px; }
+    .catalog-card-title { font-size: 0.84rem; }
+    .catalog-card-desc { font-size: 0.71rem; }
     .header-inner { padding: 9px 12px; }
     .page-wrap { padding: 12px 12px 24px; }
     .study-hero { padding: 11px 12px; }
@@ -593,42 +884,88 @@
     </div>
   </section>
 
-  <!-- 4カテゴリ切替 ＋ レベル6色フィルタ ＋ 検索バー -->
-  <section class="cat-bar">
-    <div class="cat-tabs" id="mat-cat-tabs">
-      <button class="cat-tab active" data-cat="basic" onclick="setCategory('basic')">
-        <span id="cat-lbl-basic">基礎ステップ</span><span class="cat-cnt" id="cat-cnt-basic">78</span>
-      </button>
-      <button class="cat-tab" data-cat="daily" onclick="setCategory('daily')">
-        <span id="cat-lbl-daily">日常会話（Stage連動）</span><span class="cat-cnt">47</span>
-      </button>
-      <button class="cat-tab" data-cat="travel" onclick="setCategory('travel')">
-        <span id="cat-lbl-travel">旅行と日本生活（Stage連動）</span><span class="cat-cnt">27</span>
-      </button>
-      <button class="cat-tab" data-cat="discussion" onclick="setCategory('discussion')">
-        <span id="cat-lbl-discussion">ディスカッション（全ジャンル）</span><span class="cat-cnt">16</span>
-      </button>
+  <!-- 1画面目：確定デザイン 8枚カタログ画面（タイトルなし1行ツールバー＋純白カード FIX-166） -->
+  <section id="catalog-home-view" class="catalog-home-view">
+    <div class="catalog-toolbar">
+      <div class="catalog-lv-seg" id="catalog-lv-seg" role="tablist" aria-label="Level filter">
+        <button type="button" class="catalog-lv-btn active" data-clv="all" onclick="setCatalogLevel('all')">All</button>
+        <button type="button" class="catalog-lv-btn" data-clv="pre" onclick="setCatalogLevel('pre')">Pre</button>
+        <button type="button" class="catalog-lv-btn" data-clv="n5" onclick="setCatalogLevel('n5')">N5</button>
+        <button type="button" class="catalog-lv-btn" data-clv="n4" onclick="setCatalogLevel('n4')">N4</button>
+        <button type="button" class="catalog-lv-btn" data-clv="n3" onclick="setCatalogLevel('n3')">N3</button>
+        <button type="button" class="catalog-lv-btn" data-clv="n2" onclick="setCatalogLevel('n2')">N2</button>
+        <button type="button" class="catalog-lv-btn" data-clv="n1" onclick="setCatalogLevel('n1')">N1</button>
+      </div>
+      <div class="catalog-controls">
+        <div class="catalog-search-wrap">
+          <input id="catalog-search-input" class="catalog-search-input" type="search" oninput="onCatalogSearchInput()" onkeydown="if(event.key==='Enter'){openCatalogSearchInDetail();}" placeholder="キーワード検索...">
+          <span class="catalog-ctrl-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.65" y2="16.65"></line></svg>
+          </span>
+        </div>
+        <div class="catalog-cat-wrap">
+          <select id="catalog-cat-select" class="catalog-cat-select" onchange="setCatalogCategory(this.value)" aria-label="Category filter">
+            <option value="all">すべての教材 (168)</option>
+            <option value="basic">基礎ステップ (78)</option>
+            <option value="daily">日常会話 (47)</option>
+            <option value="travel">旅行と日本生活 (27)</option>
+            <option value="discussion">ディスカッション (16)</option>
+          </select>
+          <span class="catalog-ctrl-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </span>
+        </div>
+      </div>
     </div>
 
-    <div class="filter-row">
-      <div class="level-tabs" id="level-tabs-wrap">
-        <button id="lt-all" class="level-tab active" data-lv="all" onclick="setLevel('all')">すべて</button>
-        <button id="lt-pre" class="level-tab" data-lv="pre" onclick="setLevel('pre')">入門 Pre</button>
-        <button id="lt-n5" class="level-tab" data-lv="n5" onclick="setLevel('n5')">初級 N5</button>
-        <button id="lt-n4" class="level-tab" data-lv="n4" onclick="setLevel('n4')">初中級 N4</button>
-        <button id="lt-n3" class="level-tab" data-lv="n3" onclick="setLevel('n3')">中級 N3</button>
-        <button id="lt-n2" class="level-tab" data-lv="n2" onclick="setLevel('n2')">中上級 N2</button>
-        <button id="lt-n1" class="level-tab" data-lv="n1" onclick="setLevel('n1')">上級 N1</button>
-      </div>
-      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; flex: 0 1 auto;">
-        <button id="btn-fav-only" class="fav-filter-btn" style="display:none;" onclick="toggleFavOnly()">★ お気に入りのみ</button>
-        <input id="search-input" class="search-box" type="search" oninput="render()" placeholder="文法・テーマを検索...">
-      </div>
-    </div>
+    <div id="catalog-grid" class="catalog-grid"></div>
+    <div id="catalog-search-jump" class="catalog-search-jump" style="display:none;"></div>
   </section>
 
-  <!-- メインコース一覧（DMM風白カード） -->
-  <section id="courses-container" class="course-stack"></section>
+  <!-- 2画面目：選んだコースの詳細レッスン一覧（既存4カテゴリ＆6レベル一覧を無傷で内包） -->
+  <div id="detail-list-view" class="is-hidden-view">
+    <div class="detail-back-bar">
+      <button type="button" id="btn-back-to-catalog" class="btn-back-catalog" onclick="backToCatalog()">← 教材トップへ戻る</button>
+      <span id="detail-back-ctx" class="detail-back-ctx"></span>
+    </div>
+
+    <!-- 4カテゴリ切替 ＋ レベル6色フィルタ ＋ 検索バー -->
+    <section class="cat-bar">
+      <div class="cat-tabs" id="mat-cat-tabs">
+        <button class="cat-tab active" data-cat="basic" onclick="setCategory('basic')">
+          <span id="cat-lbl-basic">基礎ステップ</span><span class="cat-cnt" id="cat-cnt-basic">78</span>
+        </button>
+        <button class="cat-tab" data-cat="daily" onclick="setCategory('daily')">
+          <span id="cat-lbl-daily">日常会話（Stage連動）</span><span class="cat-cnt">47</span>
+        </button>
+        <button class="cat-tab" data-cat="travel" onclick="setCategory('travel')">
+          <span id="cat-lbl-travel">旅行と日本生活（Stage連動）</span><span class="cat-cnt">27</span>
+        </button>
+        <button class="cat-tab" data-cat="discussion" onclick="setCategory('discussion')">
+          <span id="cat-lbl-discussion">ディスカッション（全ジャンル）</span><span class="cat-cnt">16</span>
+        </button>
+      </div>
+
+      <div class="filter-row">
+        <div class="level-tabs" id="level-tabs-wrap">
+          <button id="lt-all" class="level-tab active" data-lv="all" onclick="setLevel('all')">すべて</button>
+          <button id="lt-pre" class="level-tab" data-lv="pre" onclick="setLevel('pre')">入門 Pre</button>
+          <button id="lt-n5" class="level-tab" data-lv="n5" onclick="setLevel('n5')">初級 N5</button>
+          <button id="lt-n4" class="level-tab" data-lv="n4" onclick="setLevel('n4')">初中級 N4</button>
+          <button id="lt-n3" class="level-tab" data-lv="n3" onclick="setLevel('n3')">中級 N3</button>
+          <button id="lt-n2" class="level-tab" data-lv="n2" onclick="setLevel('n2')">中上級 N2</button>
+          <button id="lt-n1" class="level-tab" data-lv="n1" onclick="setLevel('n1')">上級 N1</button>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; flex: 0 1 auto;">
+          <button id="btn-fav-only" class="fav-filter-btn" style="display:none;" onclick="toggleFavOnly()">★ お気に入りのみ</button>
+          <input id="search-input" class="search-box" type="search" oninput="render()" placeholder="文法・テーマを検索...">
+        </div>
+      </div>
+    </section>
+
+    <!-- メインコース一覧（DMM風白カード） -->
+    <section id="courses-container" class="course-stack"></section>
+  </div>
 </main>
 
 <!-- 連動フラッシュカードモーダル（コース右上ボタン1個から開く） -->
@@ -707,7 +1044,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
 <script src="auth.js"></script>
-<script src="user_progress.js?v=20261221_1634"></script>
+<script src="user_progress.js?v=20261221_2027"></script>
 
 <script>
 const UI = {
@@ -3225,8 +3562,172 @@ const savedLang = (function(){
 const savedPersona = (function(){ try { return localStorage.getItem('jp_preview_persona'); } catch(e){ return null; } })();
 const VALID_PERSONAS = ['student', 'worker', 'life', 'travel'];
 
+const CATALOG_LEVEL_ORDER = ['pre', 'n5', 'n4', 'n3', 'n2', 'n1'];
+const CATALOG_LEVEL_LABELS = {
+  pre: { short: 'Pre', ja: '入門', en: 'Intro' },
+  n5:  { short: 'N5',  ja: '初級', en: 'Beginner' },
+  n4:  { short: 'N4',  ja: '初中級', en: 'Pre-Int' },
+  n3:  { short: 'N3',  ja: '中級', en: 'Interm' },
+  n2:  { short: 'N2',  ja: '中上級', en: 'Upper-Int' },
+  n1:  { short: 'N1',  ja: '上級', en: 'Advanced' }
+};
+const CATALOG_COURSES = [
+  {
+    key: 'kana', cat: 'basic',
+    titleJa: '入門・文字ルール', titleEn: 'Pre-Stage & Kana',
+    descJa: 'ひらがな・カタカナ・基本リズム', descEn: 'Hiragana, Katakana & basics',
+    minLv: 0, maxLv: 0
+  },
+  {
+    key: 'basic-n5', cat: 'basic',
+    titleJa: '基礎ステップ（初級）', titleEn: 'Basic Steps · N5',
+    descJa: '自己紹介・買い物・毎日の生活', descEn: 'Self-intro, shopping & daily life',
+    minLv: 1, maxLv: 1
+  },
+  {
+    key: 'basic-n4', cat: 'basic',
+    titleJa: '基礎ステップ（初中級）', titleEn: 'Basic Steps · N4',
+    descJa: '普通形・理由・予定・おねがい', descEn: 'Casual speech, plans & favors',
+    minLv: 2, maxLv: 2
+  },
+  {
+    key: 'daily', cat: 'daily',
+    titleJa: '日常会話', titleEn: 'Daily Conversation',
+    descJa: '習った文法ですぐ話せる雑談集', descEn: 'Everyday small talk by stage',
+    minLv: 1, maxLv: 3
+  },
+  {
+    key: 'travel', cat: 'travel',
+    titleJa: '旅行と日本生活', titleEn: 'Travel & Life in Japan',
+    descJa: 'お店・電車・ホテルの実用場面', descEn: 'Shops, trains, hotels & trips',
+    minLv: 1, maxLv: 2
+  },
+  {
+    key: 'discussion', cat: 'discussion',
+    titleJa: 'ディスカッション', titleEn: 'Discussion Topics',
+    descJa: '文化や価値観を話す16ジャンル', descEn: '16 genres to share opinions',
+    minLv: 2, maxLv: 5
+  },
+  {
+    key: 'jlpt', cat: 'basic',
+    titleJa: 'JLPT 文法マスター', titleEn: 'JLPT Grammar',
+    descJa: 'N3〜N1の重要文法と演習', descEn: 'N3–N1 grammar & mini drills',
+    minLv: 3, maxLv: 5
+  },
+  {
+    key: 'business', cat: 'daily',
+    titleJa: 'ビジネス・敬語', titleEn: 'Business & Keigo',
+    descJa: '職場で使える丁寧な敬語表現', descEn: 'Polite Japanese for work',
+    minLv: 3, maxLv: 5, href: 'business_keigo.html'
+  }
+];
+
+function renderCatalogIcon(key) {
+  const wrap = (inner) => `<svg viewBox="0 0 80 80" width="64" height="64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${inner}</svg>`;
+  // 1. 入門・文字ルール：② 書き取りマス「あ」× 鉛筆
+  if (key === 'kana') {
+    return wrap(`
+      <rect x="14" y="16" width="44" height="48" rx="8" fill="#CEE9F6"/>
+      <line x1="36" y1="22" x2="36" y2="58" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="3 3"/>
+      <line x1="20" y1="40" x2="52" y2="40" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="3 3"/>
+      <text x="36" y="50" text-anchor="middle" font-size="28" font-weight="800" fill="#283655">あ</text>
+      <g transform="rotate(-35 58 50)">
+        <rect x="52" y="28" width="11" height="30" rx="2.5" fill="#18968B"/>
+        <rect x="52" y="24" width="11" height="6" rx="2" fill="#F5C954"/>
+        <polygon points="52,58 63,58 57.5,67" fill="#283655"/>
+      </g>
+    `);
+  }
+  // 2. 基礎ステップ（初級）
+  if (key === 'basic-n5') {
+    return wrap(`
+      <rect x="13" y="47" width="16" height="19" rx="3.5" fill="#C4EBE2"/>
+      <rect x="32" y="33" width="16" height="33" rx="3.5" fill="#18968B"/>
+      <rect x="51" y="18" width="16" height="48" rx="3.5" fill="#283655"/>
+      <circle cx="21" cy="31" r="7.5" fill="#F5C954"/>
+    `);
+  }
+  // 3. 基礎ステップ（初中級）：確定A-3
+  if (key === 'basic-n4') {
+    return wrap(`
+      <rect x="12" y="21" width="27" height="43" rx="5" fill="#CEE9F6"/>
+      <rect x="41" y="21" width="27" height="43" rx="5" fill="#1C8CA6"/>
+      <path d="M51 21 H60 V37 L55.5 33 L51 37 Z" fill="#F5C954"/>
+      <rect x="18" y="31" width="15" height="3.5" rx="1.7" fill="#283655"/>
+      <rect x="18" y="39" width="15" height="3.5" rx="1.7" fill="#1C8CA6" opacity="0.55"/>
+      <rect x="18" y="47" width="11" height="3.5" rx="1.7" fill="#1C8CA6" opacity="0.55"/>
+      <circle cx="55.5" cy="51" r="5" fill="#FFFFFF" opacity="0.92"/>
+    `);
+  }
+  // 4. 日常会話：確定A-1（薄桜ピンク × 少し明るめネイビー #435E87）
+  if (key === 'daily') {
+    return wrap(`
+      <rect x="11" y="15" width="42" height="29" rx="10" fill="#F9E5EC"/>
+      <polygon points="18,43 15,52 28,43" fill="#F9E5EC"/>
+      <rect x="20" y="25" width="22" height="3.5" rx="1.7" fill="#D695A7"/>
+      <rect x="20" y="32" width="14" height="3.5" rx="1.7" fill="#D695A7" opacity="0.55"/>
+      <rect x="29" y="34" width="40" height="28" rx="10" fill="#435E87"/>
+      <polygon points="59,61 64,69 50,61" fill="#435E87"/>
+      <circle cx="41" cy="48" r="2.8" fill="#F6D474"/>
+      <circle cx="49" cy="48" r="2.8" fill="#FFFFFF"/>
+      <circle cx="57" cy="48" r="2.8" fill="#F9E5EC"/>
+    `);
+  }
+  // 5. 旅行と日本生活：確定
+  if (key === 'travel') {
+    return wrap(`
+      <circle cx="40" cy="40" r="27" fill="#CEE9F6"/>
+      <circle cx="54" cy="24" r="6.5" fill="#E27984"/>
+      <polygon points="15,59 40,26 65,59" fill="#1C8CA6"/>
+      <polygon points="32.5,36 40,26 47.5,36 43,34 40,37.5 37,34" fill="#FFFFFF"/>
+      <rect x="13" y="59" width="54" height="6" rx="3" fill="#283655"/>
+    `);
+  }
+  // 6. ディスカッション：確定A-1（薄藤 × ネイビー × 山吹電球）
+  if (key === 'discussion') {
+    return wrap(`
+      <circle cx="40" cy="21" r="9.5" fill="#F5C954"/>
+      <rect x="36.5" y="31.5" width="7" height="3.5" rx="1.7" fill="#283655"/>
+      <circle cx="22" cy="41" r="7.5" fill="#ECE6F8"/>
+      <path d="M11 65 C11 55 16 51 22 51 C28 51 33 55 33 65 Z" fill="#A99BCE"/>
+      <circle cx="58" cy="41" r="7.5" fill="#CEE9F6"/>
+      <path d="M47 65 C47 55 52 51 58 51 C64 51 69 55 69 65 Z" fill="#283655"/>
+      <circle cx="36.5" cy="46" r="2" fill="#E4A3B5"/>
+      <circle cx="43.5" cy="46" r="2" fill="#18968B" opacity="0.7"/>
+    `);
+  }
+  // 7. JLPT 文法マスター：確定⑤ 答案用紙 × 試験タイマー
+  if (key === 'jlpt') {
+    return wrap(`
+      <rect x="13" y="14" width="42" height="52" rx="7" fill="#CEE9F6"/>
+      <rect x="20" y="24" width="26" height="3.5" rx="1.7" fill="#36486B"/>
+      <rect x="20" y="32" width="20" height="3.5" rx="1.7" fill="#489DB5" opacity="0.6"/>
+      <rect x="20" y="40" width="24" height="3.5" rx="1.7" fill="#489DB5" opacity="0.6"/>
+      <rect x="20" y="48" width="15" height="3.5" rx="1.7" fill="#489DB5" opacity="0.6"/>
+      <rect x="51" y="34" width="8" height="4" rx="2" fill="#36486B"/>
+      <circle cx="55" cy="52" r="15" fill="#489DB5"/>
+      <circle cx="55" cy="52" r="10.5" fill="#FFFFFF"/>
+      <path d="M55 52 L55 45.5" stroke="#36486B" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M55 52 L60.5 52" stroke="#F6D474" stroke-width="2.8" stroke-linecap="round"/>
+      <circle cx="55" cy="52" r="2" fill="#36486B"/>
+    `);
+  }
+  // 8. ビジネス・敬語：確定A-2
+  return wrap(`
+    <path d="M31 27 V21 C31 18.5 33 17 35.5 17 H44.5 C47 17 49 18.5 49 21 V27" fill="none" stroke="#36486B" stroke-width="4" stroke-linecap="round"/>
+    <rect x="13" y="26" width="54" height="38" rx="8" fill="#DFE7F2"/>
+    <path d="M13 34 C13 29.5 16.5 26 21 26 H59 C63.5 26 67 29.5 67 34 V42 H13 Z" fill="#36486B"/>
+    <rect x="35" y="37" width="10" height="10" rx="2.5" fill="#F6D474"/>
+    <rect x="20" y="53" width="40" height="3.5" rx="1.7" fill="#36486B" opacity="0.16"/>
+  `);
+}
+
 let state = {
   lang: (urlLang && UI[urlLang]) ? urlLang : (UI[savedLang] ? savedLang : 'en'),
+  viewMode: (urlCat || urlStage || urlLv) ? 'detail' : 'catalog',
+  catalogLevel: 'all',
+  catalogCat: 'all',
+  jlptOnly: false,
   cat: (urlCat && ['basic','daily','travel','discussion'].includes(urlCat)) ? urlCat : 'basic',
   level: (urlLv && ['all','pre','n5','n4','n3','n2','n1'].includes(urlLv)) ? urlLv : 'all',
   stageFilter: urlStage || '',
@@ -3339,7 +3840,178 @@ function stageLevelBadgeText(lv, isJa) {
   return m[lv] || m.n5;
 }
 
+function setCatalogLevel(lv) {
+  state.catalogLevel = (state.catalogLevel === lv && lv !== 'all') ? 'all' : lv;
+  render();
+}
+
+function setCatalogCategory(cat) {
+  state.catalogCat = cat || 'all';
+  render();
+}
+
+function onCatalogSearchInput() {
+  renderCatalogHome(state.lang === 'ja');
+}
+
+function openCatalogSearchInDetail() {
+  const cInp = document.getElementById('catalog-search-input');
+  const dInp = document.getElementById('search-input');
+  const val = cInp ? cInp.value : '';
+  if (dInp) dInp.value = val;
+  state.viewMode = 'detail';
+  state.jlptOnly = false;
+  state.cat = (state.catalogCat && state.catalogCat !== 'all') ? state.catalogCat : 'basic';
+  state.level = state.catalogLevel || 'all';
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showDetailView() {
+  state.viewMode = 'detail';
+  render();
+}
+
+function backToCatalog() {
+  state.viewMode = 'catalog';
+  state.jlptOnly = false;
+  state.stageFilter = '';
+  try {
+    const u = new URL(window.location.href);
+    u.searchParams.delete('cat');
+    u.searchParams.delete('stage');
+    u.searchParams.delete('lv');
+    u.searchParams.delete('view');
+    history.replaceState(null, '', u.toString());
+  } catch(e) {}
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function openCatalogCard(key) {
+  const card = CATALOG_COURSES.find(c => c.key === key);
+  if (!card) return;
+  if (card.href) {
+    window.location.href = card.href;
+    return;
+  }
+  const dInp = document.getElementById('search-input');
+  if (dInp) dInp.value = '';
+  state.viewMode = 'detail';
+  state.stageFilter = '';
+  state.favOnly = false;
+  state.jlptOnly = (key === 'jlpt');
+
+  if (key === 'kana') {
+    state.cat = 'basic';
+    state.level = 'pre';
+  } else if (key === 'basic-n5') {
+    state.cat = 'basic';
+    state.level = 'n5';
+  } else if (key === 'basic-n4') {
+    state.cat = 'basic';
+    state.level = 'n4';
+  } else if (key === 'jlpt') {
+    state.cat = 'basic';
+    state.level = 'all';
+  } else if (key === 'daily' || key === 'travel' || key === 'discussion') {
+    state.cat = key;
+    state.level = 'all';
+  }
+  try {
+    const u = new URL(window.location.href);
+    u.searchParams.set('cat', state.cat);
+    if (state.cat === 'basic' && state.level !== 'all') u.searchParams.set('lv', state.level);
+    else u.searchParams.delete('lv');
+    u.searchParams.delete('stage');
+    history.replaceState(null, '', u.toString());
+  } catch(e) {}
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderCatalogHome(isJa) {
+  const seg = document.getElementById('catalog-lv-seg');
+  if (seg) {
+    seg.querySelectorAll('.catalog-lv-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.clv === state.catalogLevel);
+    });
+  }
+  const cInp = document.getElementById('catalog-search-input');
+  if (cInp) {
+    cInp.placeholder = isJa ? 'キーワード検索...' : 'Search...';
+  }
+  const cSel = document.getElementById('catalog-cat-select');
+  if (cSel) {
+    const opts = [
+      { v: 'all',        t: isJa ? 'すべての教材 (168)' : 'All Materials (168)' },
+      { v: 'basic',      t: isJa ? '基礎ステップ (78)' : 'Basic Steps (78)' },
+      { v: 'daily',      t: isJa ? '日常会話 (47)' : 'Daily Conversation (47)' },
+      { v: 'travel',     t: isJa ? '旅行と日本生活 (27)' : 'Travel & Life in Japan (27)' },
+      { v: 'discussion', t: isJa ? 'ディスカッション (16)' : 'Discussion Topics (16)' }
+    ];
+    Array.from(cSel.options).forEach((o, i) => { if (opts[i]) o.textContent = opts[i].t; });
+    cSel.value = state.catalogCat;
+  }
+
+  const q = ((cInp && cInp.value) || '').trim().toLowerCase();
+  const lvIdx = state.catalogLevel === 'all' ? -1 : CATALOG_LEVEL_ORDER.indexOf(state.catalogLevel);
+  const items = CATALOG_COURSES.filter(c => {
+    const lvOk = lvIdx < 0 || (lvIdx >= c.minLv && lvIdx <= c.maxLv);
+    const catOk = state.catalogCat === 'all' || c.cat === state.catalogCat;
+    const qOk = !q || `${c.titleJa} ${c.titleEn} ${c.descJa} ${c.descEn}`.toLowerCase().includes(q);
+    return lvOk && catOk && qOk;
+  });
+
+  const grid = document.getElementById('catalog-grid');
+  if (!grid) return;
+
+  if (!items.length) {
+    grid.innerHTML = `
+      <div class="catalog-empty-box">
+        <div>${isJa ? '一致するコースが見つかりませんでした。' : 'No matching courses found.'}</div>
+        ${q ? `<button type="button" class="catalog-empty-btn" onclick="openCatalogSearchInDetail()">${isJa ? '全レッスンの中から「' + escChw(cInp.value.trim()) + '」を検索 →' : 'Search "' + escChw(cInp.value.trim()) + '" across all lessons →'}</button>` : `<button type="button" class="catalog-empty-btn" onclick="state.catalogLevel='all';state.catalogCat='all';render();">${isJa ? '絞り込みをリセット' : 'Reset filters'}</button>`}
+      </div>
+    `;
+  } else {
+    grid.innerHTML = items.map(c => {
+      const minKey = CATALOG_LEVEL_ORDER[c.minLv];
+      const maxKey = CATALOG_LEVEL_ORDER[c.maxLv];
+      const minInfo = CATALOG_LEVEL_LABELS[minKey];
+      const maxInfo = CATALOG_LEVEL_LABELS[maxKey];
+      const badgesHtml = (c.minLv === c.maxLv)
+        ? `<span class="cat-lv-pill lv-${minKey}">${escChw(minInfo.short)}</span><span class="cat-lv-sub">${escChw(isJa ? minInfo.ja : minInfo.en)}</span>`
+        : `<span class="cat-lv-pill lv-${minKey}">${escChw(minInfo.short)}</span><span class="cat-lv-sep">–</span><span class="cat-lv-pill lv-${maxKey}">${escChw(maxInfo.short)}</span>`;
+      return `
+        <button type="button" class="catalog-card" data-catalog-key="${escChw(c.key)}" onclick="openCatalogCard('${escChw(c.key)}')">
+          <div class="catalog-card-top">
+            <div class="catalog-icon-box">${renderCatalogIcon(c.key)}</div>
+            <div class="catalog-card-title">${escChw(isJa ? c.titleJa : c.titleEn)}</div>
+            <div class="catalog-card-desc">${escChw(isJa ? c.descJa : c.descEn)}</div>
+          </div>
+          <div class="catalog-card-badges">${badgesHtml}</div>
+        </button>
+      `;
+    }).join('');
+  }
+
+  const jumpEl = document.getElementById('catalog-search-jump');
+  if (jumpEl) {
+    if (q && items.length) {
+      jumpEl.style.display = 'flex';
+      jumpEl.innerHTML = `
+        <span>${isJa ? `「${escChw(cInp.value.trim())}」を全レッスン本文・トピックから探すこともできます` : `Want to search "${escChw(cInp.value.trim())}" inside all lessons & topics?`}</span>
+        <button type="button" onclick="openCatalogSearchInDetail()">${isJa ? '全レッスンを検索 →' : 'Search all lessons →'}</button>
+      `;
+    } else {
+      jumpEl.style.display = 'none';
+    }
+  }
+}
+
 function setCategory(cat, stageFilter) {
+  state.viewMode = 'detail';
+  state.jlptOnly = false;
   state.cat = cat;
   state.stageFilter = stageFilter || '';
   state.favOnly = false;
@@ -3355,6 +4027,7 @@ function setCategory(cat, stageFilter) {
 }
 
 function setLevel(lv) {
+  state.jlptOnly = false;
   state.level = lv;
   render();
 }
@@ -3581,6 +4254,32 @@ function render() {
     document.getElementById('ui-hero-btn').href = lessonHref(nextInfo.lesson.file || '01_Stage1/Stage1-Lesson1.html');
   }
 
+  // 1画面目（カタログ）⇄ 2画面目（詳細レッスン一覧）表示切替
+  const catalogViewEl = document.getElementById('catalog-home-view');
+  const detailViewEl = document.getElementById('detail-list-view');
+  if (catalogViewEl && detailViewEl) {
+    const isCatalog = (state.viewMode === 'catalog');
+    catalogViewEl.classList.toggle('is-hidden-view', !isCatalog);
+    detailViewEl.classList.toggle('is-hidden-view', isCatalog);
+  }
+  const backBtnEl = document.getElementById('btn-back-to-catalog');
+  if (backBtnEl) backBtnEl.textContent = isJa ? '← 教材トップへ戻る' : '← Back to Materials';
+  const backCtxEl = document.getElementById('detail-back-ctx');
+  if (backCtxEl) {
+    if (state.jlptOnly) {
+      backCtxEl.textContent = isJa ? 'JLPT 文法マスター（N3〜N1）' : 'JLPT Grammar Master (N3–N1)';
+    } else if (state.cat === 'basic') {
+      backCtxEl.textContent = state.level === 'all' ? (isJa ? '基礎ステップ（全レベル）' : 'Basic Steps (All Levels)') : stageLevelBadgeText(state.level, isJa);
+    } else if (state.cat === 'daily') {
+      backCtxEl.textContent = u.catDaily;
+    } else if (state.cat === 'travel') {
+      backCtxEl.textContent = u.catTravel;
+    } else {
+      backCtxEl.textContent = u.catDisc;
+    }
+  }
+  renderCatalogHome(isJa);
+
   // タブ状態
   document.querySelectorAll('#mat-cat-tabs .cat-tab').forEach(b => b.classList.toggle('active', b.dataset.cat === state.cat));
   const lvWrap = document.getElementById('level-tabs-wrap');
@@ -3618,6 +4317,7 @@ function renderBasicCourses(container, q, u, isJa, nextLessonId) {
   let html = '';
 
   STAGES.forEach(s => {
+    if (state.jlptOnly) return;
     const lv = stageLevelKey(s);
     if (state.level !== 'all' && state.level !== lv) return;
     const matched = s.lessons.filter(l => {

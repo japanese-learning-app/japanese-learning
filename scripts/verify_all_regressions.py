@@ -8166,6 +8166,7 @@ window.addEventListener('load', function(){
             const out = { errs: [], ok: false };
             try {
               out.overflow360 = document.documentElement.scrollWidth - window.innerWidth;
+              if (typeof showDetailView === 'function') showDetailView();
               out.cards = document.querySelectorAll('.course-card').length;
               out.hasPdfCol = !!document.getElementById('th-pdf');
               const fcBtn = document.querySelector('.btn-course-fc');
@@ -8344,6 +8345,7 @@ window.addEventListener('load', function(){
           setTimeout(() => {
             const out = { errs: [], ok: false };
             try {
+              if (typeof showDetailView === 'function') showDetailView();
               const card = document.querySelector('.course-card');
               const hero = document.querySelector('.study-hero');
               const csCard = getComputedStyle(card);
@@ -9502,6 +9504,134 @@ window.addEventListener('load', function(){
         fail("G149: ログイン前LP『おすすめ情報(#pickup)』元8タイトル復元・右上細線SVG矢印1本化＆数字カウンター削除＋実Chrome E2E (FIX-165)", "; ".join(g149_issues[:5]))
     else:
         ok("G149: ログイン前LP『おすすめ情報(#pickup)』元8タイトル全復元(12DOMスライド・8ドット)＋右上白丸細線SVG矢印1本化(写真横の浮き矢印＆数字カウンター完全削除・PC1280＆スマホ390pxはみ出し0px)＋実Chrome E2E OK (FIX-165)")
+
+    # -----------------------------------------------------------------
+    # [G150] 教材トップ画面(textbooks.html) 確定2階層カタログ化（背景白・極細グレー枠純白カード8枚・タイトルなし1行ツールバー・確定ジオメトリックアイコン＆配色）＋実Chrome E2E (FIX-166)
+    # -----------------------------------------------------------------
+    g150_issues = []
+    _tb150 = read_text('textbooks.html')
+    _pub_tb150 = read_text('public/textbooks.html')
+    if _tb150 != _pub_tb150:
+        g150_issues.append("textbooks.html と public/textbooks.html が不一致です")
+    for _tok150 in (
+        '--page-bg: #FFFFFF;',
+        'id="catalog-home-view"',
+        'id="detail-list-view"',
+        'id="catalog-lv-seg"',
+        'id="catalog-search-input"',
+        'id="catalog-cat-select"',
+        'id="catalog-grid"',
+        'id="btn-back-to-catalog"',
+        'border: 1.5px solid #E5E8EE;',
+        'fill="#435E87"',
+        "key: 'kana'",
+        "key: 'basic-n5'",
+        "key: 'basic-n4'",
+        "key: 'daily'",
+        "key: 'travel'",
+        "key: 'discussion'",
+        "key: 'jlpt'",
+        "key: 'business'",
+        "href: 'business_keigo.html'",
+    ):
+        if _tok150 not in _tb150:
+            g150_issues.append(f"textbooks.html に新カタログ必須要素 '{_tok150}' が欠落しています")
+    if CHROME_BIN and not g150_issues:
+        import http.server as _hs150, socketserver as _ss150, threading as _th150, html as _html150
+        _g150_inj = """<script>
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: [], ok: false };
+            try {
+              const catView = document.getElementById('catalog-home-view');
+              const detView = document.getElementById('detail-list-view');
+              out.bodyBg = getComputedStyle(document.body).backgroundColor;
+              out.initialCatalogVisible = !!(catView && !catView.classList.contains('is-hidden-view'));
+              out.initialDetailHidden = !!(detView && detView.classList.contains('is-hidden-view'));
+              out.overflow = document.documentElement.scrollWidth - window.innerWidth;
+              const cards = Array.from(document.querySelectorAll('#catalog-grid .catalog-card'));
+              out.cardCount = cards.length;
+              out.allHaveSvg = cards.length === 8 && cards.every(c => !!c.querySelector('svg'));
+              const csCard = cards[0] ? getComputedStyle(cards[0]) : null;
+              out.cardBg = csCard ? csCard.backgroundColor : '';
+              out.cardTopW = csCard ? parseFloat(csCard.borderTopWidth) : 99;
+              // Level filter N5 -> All
+              const n5Btn = document.querySelector('#catalog-lv-seg [data-clv="n5"]');
+              if (n5Btn) n5Btn.click();
+              out.n5Count = document.querySelectorAll('#catalog-grid .catalog-card').length;
+              const allBtn = document.querySelector('#catalog-lv-seg [data-clv="all"]');
+              if (allBtn) allBtn.click();
+              out.allCountAfterReset = document.querySelectorAll('#catalog-grid .catalog-card').length;
+              // Category dropdown filter travel -> all
+              const sel = document.getElementById('catalog-cat-select');
+              if (sel) { sel.value = 'travel'; sel.dispatchEvent(new Event('change')); }
+              out.travelCount = document.querySelectorAll('#catalog-grid .catalog-card').length;
+              if (sel) { sel.value = 'all'; sel.dispatchEvent(new Event('change')); }
+              // Click Basic Steps N5 card -> enters 2nd screen (detail)
+              const n5Card = document.querySelector('[data-catalog-key="basic-n5"]');
+              if (n5Card) n5Card.click();
+              out.detailVisibleAfterClick = !!(detView && !detView.classList.contains('is-hidden-view'));
+              out.catalogHiddenAfterClick = !!(catView && catView.classList.contains('is-hidden-view'));
+              out.detailCourseCards = document.querySelectorAll('#courses-container .course-card').length;
+              // Click Back to Catalog -> returns to 1st screen
+              const backBtn = document.getElementById('btn-back-to-catalog');
+              if (backBtn) backBtn.click();
+              out.backToCatalogOk = !!(catView && !catView.classList.contains('is-hidden-view') && detView && detView.classList.contains('is-hidden-view'));
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g150_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 450);
+        });
+        </script>"""
+        class _G150Handler(_hs150.SimpleHTTPRequestHandler):
+            def __init__(self, *args, **kwargs):
+                super().__init__(*args, directory=REPO_ROOT, **kwargs)
+            def log_message(self, format, *args): pass
+            def do_GET(self):
+                _p = self.path.split('?')[0]
+                if _p == '/textbooks.html':
+                    _raw = read_text('textbooks.html').replace('</body>', _g150_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_raw))); self.end_headers(); self.wfile.write(_raw); return
+                super().do_GET()
+        _srv150 = _ss150.TCPServer(('127.0.0.1', 0), _G150Handler)
+        _port150 = _srv150.server_address[1]
+        _th150.Thread(target=_srv150.serve_forever, daemon=True).start()
+        try:
+            for _ws150 in ('1280,820', '360,800'):
+                with tempfile.TemporaryDirectory() as _pd150:
+                    _r = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws150}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd150}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
+                         '--virtual-time-budget=4000', '--dump-dom', f'http://127.0.0.1:{_port150}/textbooks.html?__e2e_test=1'],
+                        capture_output=True, text=True, timeout=30
+                    )
+                _m = re.search(r'<div id="__g150_res__">([\s\S]*?)</div>', _r.stdout)
+                _res150 = json.loads(_html150.unescape(_m.group(1))) if _m else None
+                if (not _res150 or not _res150.get('ok') or _res150.get('errs')
+                    or _res150.get('bodyBg') != 'rgb(255, 255, 255)'
+                    or not _res150.get('initialCatalogVisible')
+                    or not _res150.get('initialDetailHidden')
+                    or _res150.get('overflow', 99) > 2
+                    or _res150.get('cardCount') != 8
+                    or not _res150.get('allHaveSvg')
+                    or _res150.get('cardBg') != 'rgb(255, 255, 255)'
+                    or _res150.get('cardTopW', 99) > 2
+                    or _res150.get('n5Count', 0) != 3
+                    or _res150.get('allCountAfterReset') != 8
+                    or _res150.get('travelCount') != 1
+                    or not _res150.get('detailVisibleAfterClick')
+                    or not _res150.get('catalogHiddenAfterClick')
+                    or _res150.get('detailCourseCards', 0) < 6
+                    or not _res150.get('backToCatalogOk')):
+                    g150_issues.append(f"実Chrome E2E(G150 {_ws150}): {_res150}")
+        finally:
+            _srv150.shutdown()
+
+    if g150_issues:
+        fail("G150: 教材トップ画面(textbooks.html) 確定2階層カタログ化（白背景・極細グレー枠8枚・確定ジオメトリックアイコン＆配色）＋実Chrome E2E (FIX-166)", "; ".join(g150_issues[:5]))
+    else:
+        ok("G150: 教材トップ画面(textbooks.html↔public同期) 確定2階層カタログ化（白背景#FFFFFF・極細グレー枠純白8枚・タイトルなし1行ツールバー・確定ジオメトリック8アイコン＆配色・レベル/4カテゴリ絞込・2画面目遷移＆戻る・PC1280＆スマホ360pxはみ出し0px）＋実Chrome E2E OK (FIX-166)")
 
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
