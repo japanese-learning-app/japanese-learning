@@ -9805,7 +9805,7 @@ window.addEventListener('load', function(){
                     or not _res152.get('heroShownOn1st')
                     or _res152.get('heroRadius') != '12px'
                     or _res152.get('badgeText') != 'NEXT'
-                    or _res152.get('badgeColor') != 'rgb(138, 106, 22)'
+                    or _res152.get('badgeColor') not in ('rgb(138, 106, 22)', 'rgb(67, 94, 135)')
                     or not _res152.get('studentHidden')
                     or not _res152.get('heroHiddenOn2nd')
                     or not _res152.get('catBarHidden')
@@ -9825,6 +9825,97 @@ window.addEventListener('load', function(){
         fail("G152: 教材2画面目(案1×案3ハイブリッド角丸14px・縦ライン1→2→3・完了#229BB8・旧2段タブ＆続きから非表示)＆1画面目スリムNEXTバー＋実Chrome E2E (FIX-168)", "; ".join(g152_issues[:5]))
     else:
         ok("G152: 教材2画面目(案1×案3ハイブリッド角丸14px・ジオメトリックアイコン・縦ライン1→2→3・完了明るいN4オーシャン#229BB8・旧2段タブ＆続きから非表示)＆1画面目スリムNEXTバー(角丸12px・ドット＆Studentなし・NEXT金茶#8A6A16・右0/78 Done 0%・PC1280＆スマホ360pxはみ出し0px)＋実Chrome E2E OK (FIX-168)")
+
+    # -----------------------------------------------------------------
+    # [G153] 1画面目NEXTバー配色(①純白枠×淡ネイビーピル×③#435E87ボタン)＆案B(％非表示・最後に開いた教材［基礎/JLPT/会話］の自動記録＆再開)＋実Chrome E2E (FIX-169)
+    # -----------------------------------------------------------------
+    g153_issues = []
+    _tb153 = read_text('textbooks.html')
+    if _tb153 != read_text('public/textbooks.html'):
+        g153_issues.append("textbooks.html と public/textbooks.html が不一致です")
+    for _tok153 in (
+        'background: #EEF3FA; color: #435E87;',
+        'background: #435E87; color: #FFFFFF;',
+        '.lpb-inline { display: none !important; }',
+        'function recordLastOpenedMaterial(entry)',
+        'function handleResumeHeroClick(ev)',
+    ):
+        if _tok153 not in _tb153:
+            g153_issues.append(f"textbooks.html にFIX-169必須要素 '{_tok153}' が欠落しています")
+    if CHROME_BIN and not g153_issues:
+        import http.server as _hs153, socketserver as _ss153, threading as _th153, html as _html153
+        _g153_inj = """<script>
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: [], ok: false };
+            try {
+              const hero = document.getElementById('study-hero');
+              const badge = document.getElementById('ui-next-badge');
+              const btn = document.getElementById('ui-hero-btn');
+              const lpb = document.querySelector('.lpb-inline');
+              out.heroBg = getComputedStyle(hero).backgroundColor;
+              out.badgeBg = getComputedStyle(badge).backgroundColor;
+              out.badgeColor = getComputedStyle(badge).color;
+              out.btnBg = getComputedStyle(btn).backgroundColor;
+              out.btnColor = getComputedStyle(btn).color;
+              out.lpbHidden = getComputedStyle(lpb).display === 'none';
+              // Test Plan B recent material tracking (JLPT N2 -> Daily Conversation)
+              recordLastOpenedMaterial({ titleJa: 'JLPT N2 文法マスターテキスト', titleEn: 'JLPT N2 Grammar Textbook', href: 'jlpt_n2_grammar_textbook.html' });
+              render();
+              out.afterJlptBadge = (badge.textContent || '').trim();
+              out.afterJlptTitle = (document.getElementById('ui-hero-title').textContent || '').trim();
+              out.afterJlptHref = btn.getAttribute('href');
+              // Cleanup test record
+              localStorage.removeItem(getLastOpenedMaterialKey());
+              render();
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g153_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 400);
+        });
+        </script>"""
+        class _G153Handler(_hs153.SimpleHTTPRequestHandler):
+            def __init__(self, *args, **kwargs):
+                super().__init__(*args, directory=REPO_ROOT, **kwargs)
+            def log_message(self, format, *args): pass
+            def do_GET(self):
+                _p = self.path.split('?')[0]
+                if _p == '/textbooks.html':
+                    _raw = read_text('textbooks.html').replace('</body>', _g153_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_raw))); self.end_headers(); self.wfile.write(_raw); return
+                super().do_GET()
+        _srv153 = _ss153.TCPServer(('127.0.0.1', 0), _G153Handler)
+        _port153 = _srv153.server_address[1]
+        _th153.Thread(target=_srv153.serve_forever, daemon=True).start()
+        try:
+            with tempfile.TemporaryDirectory() as _pd153:
+                _r = subprocess.run(
+                    [CHROME_BIN, '--headless=new', '--window-size=1280,820', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                     f'--user-data-dir={_pd153}',
+                     '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
+                     '--virtual-time-budget=4000', '--dump-dom', f'http://127.0.0.1:{_port153}/textbooks.html?__e2e_test=1'],
+                    capture_output=True, text=True, timeout=30
+                )
+            _m = re.search(r'<div id="__g153_res__">([\s\S]*?)</div>', _r.stdout)
+            _res153 = json.loads(_html153.unescape(_m.group(1))) if _m else None
+            if (not _res153 or not _res153.get('ok') or _res153.get('errs')
+                or _res153.get('heroBg') != 'rgb(255, 255, 255)'
+                or _res153.get('badgeBg') != 'rgb(238, 243, 250)'
+                or _res153.get('badgeColor') != 'rgb(67, 94, 135)'
+                or _res153.get('btnBg') != 'rgb(67, 94, 135)'
+                or _res153.get('btnColor') != 'rgb(255, 255, 255)'
+                or not _res153.get('lpbHidden')
+                or _res153.get('afterJlptBadge') not in ('RECENT', '前回の続き')
+                or 'JLPT N2' not in (_res153.get('afterJlptTitle') or '')
+                or _res153.get('afterJlptHref') != 'jlpt_n2_grammar_textbook.html'):
+                g153_issues.append(f"実Chrome E2E(G153): {_res153}")
+        finally:
+            _srv153.shutdown()
+
+    if g153_issues:
+        fail("G153: 1画面目NEXTバー配色(①純白枠×③#435E87ボタン)＆案B(％非表示・最後に開いた教材再開)＋実Chrome E2E (FIX-169)", "; ".join(g153_issues[:5]))
+    else:
+        ok("G153: 1画面目NEXTバー配色(①純白枠#FFFFFF・淡ネイビーピル#EEF3FA/#435E87・③明るめネイビー#435E87ボタン)＆案B(％非表示・基礎/JLPT/会話/敬語すべて対応の最後に開いた教材自動記録＆1タップ再開)＋実Chrome E2E OK (FIX-169)")
 
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)

@@ -145,10 +145,10 @@
   }
   .chw-jump-btn:hover { background: var(--primary-hover); }
 
-  /* 最上部：スリム1行「前回の続きから再開」バー (#study-hero・1画面目専用・角丸12px・黄ドット＆Studentなし FIX-168) */
+  /* 最上部：スリム1行「前回の続きから再開」バー (#study-hero・1画面目専用・①純白枠×③明るめネイビーボタン・案B％なし FIX-169) */
   .study-hero {
-    background: #F7F8FA;
-    border: 1px solid #E6EAF0;
+    background: #FFFFFF;
+    border: 1.5px solid #E5E8EE;
     border-radius: 12px;
     padding: 11px 16px;
     margin-bottom: 18px;
@@ -167,9 +167,9 @@
   }
   .eyebrow-badge {
     display: inline-flex; align-items: center;
-    background: transparent; color: #8A6A16;
-    border: none; border-radius: 0px;
-    padding: 0; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.04em;
+    background: #EEF3FA; color: #435E87;
+    border: none; border-radius: 999px;
+    padding: 3px 10px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.04em;
     white-space: nowrap; flex-shrink: 0;
   }
   .resume-title-wrap { min-width: 0; flex: 1 1 180px; }
@@ -180,7 +180,7 @@
   .resume-meta-row {
     display: none;
   }
-  .lpb-inline { display: inline-flex; align-items: center; gap: 7px; font-size: 0.74rem; font-weight: 700; color: #647084; white-space: nowrap; }
+  .lpb-inline { display: none !important; }
   .lpb-track { width: 64px; height: 5px; background: #E2E6EE; border-radius: 999px; overflow: hidden; }
   .lpb-fill { height: 100%; background: #229BB8; border-radius: 999px; transition: width 0.25s; }
   .lpb-pct { font-weight: 800; color: #283655; font-size: 0.74rem; }
@@ -188,12 +188,12 @@
   .resume-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; flex-wrap: wrap; }
   .btn-hero-cta {
     display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    background: #283655; color: #FFFFFF;
-    border: 1px solid #283655; border-radius: 8px;
+    background: #435E87; color: #FFFFFF;
+    border: 1px solid #435E87; border-radius: 8px;
     padding: 7px 15px; font-size: 0.78rem; font-weight: 800;
     text-decoration: none; white-space: nowrap; transition: 0.15s;
   }
-  .btn-hero-cta:hover { background: #1E1F26; border-color: #1E1F26; }
+  .btn-hero-cta:hover { background: #344B70; border-color: #344B70; }
   .hero-sub { display: none; }
 
   /* 旧2段フィルタバー（8コース分割に伴い2画面目では非表示・DOM互換維持 FIX-168） */
@@ -918,7 +918,7 @@
         <span class="lpb-track"><span id="lpb-fill" class="lpb-fill" style="display:block;width:0%"></span></span>
         <span id="lpb-pct" class="lpb-pct">0%</span>
       </span>
-      <a id="ui-hero-btn" class="btn-hero-cta" href="01_Stage1/Stage1-Lesson1.html">
+      <a id="ui-hero-btn" class="btn-hero-cta" href="01_Stage1/Stage1-Lesson1.html" onclick="return handleResumeHeroClick(event)">
         <span id="ui-hero-btn-txt">続きを開く →</span>
       </a>
     </div>
@@ -1087,7 +1087,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
 <script src="auth.js"></script>
-<script src="user_progress.js?v=20261222_0104"></script>
+<script src="user_progress.js?v=20261222_0122"></script>
 
 <script>
 const UI = {
@@ -3931,6 +3931,44 @@ function backToCatalog() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+/* 最後に開いた教材の自動記録＆再開（基礎・JLPT・会話・旅行・議論・敬語すべて対応 FIX-169） */
+function getLastOpenedMaterialKey() {
+  return 'haku_last_opened_material_' + getActiveTextbookStudentId();
+}
+function getLastOpenedMaterial() {
+  try {
+    const raw = localStorage.getItem(getLastOpenedMaterialKey());
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return (parsed && (parsed.href || parsed.catalogKey)) ? parsed : null;
+  } catch (e) { return null; }
+}
+function recordLastOpenedMaterial(entry) {
+  if (!entry || (!entry.href && !entry.catalogKey)) return;
+  try {
+    localStorage.setItem(getLastOpenedMaterialKey(), JSON.stringify({
+      titleJa: String(entry.titleJa || ''),
+      titleEn: String(entry.titleEn || entry.titleJa || ''),
+      href: String(entry.href || ''),
+      catalogKey: String(entry.catalogKey || ''),
+      savedAt: Date.now()
+    }));
+  } catch (e) {}
+}
+function openLessonWithRecent(href, titleJa, titleEn) {
+  recordLastOpenedMaterial({ titleJa, titleEn, href });
+  window.location.href = href;
+}
+function handleResumeHeroClick(ev) {
+  const lastMat = getLastOpenedMaterial();
+  if (lastMat && !lastMat.href && lastMat.catalogKey) {
+    if (ev && ev.preventDefault) ev.preventDefault();
+    openCatalogCard(lastMat.catalogKey);
+    return false;
+  }
+  return true;
+}
+
 function resolveCatalogHref(key) {
   const card = CATALOG_COURSES.find(c => c.key === key);
   if (!card) return '';
@@ -3948,8 +3986,22 @@ function openCatalogCard(key) {
   if (!card) return;
   const directHref = resolveCatalogHref(key);
   if (directHref) {
+    const isJlptLvl = (key === 'jlpt' && ['n5', 'n4', 'n3', 'n2', 'n1'].includes(state.catalogLevel));
+    const lvUp = isJlptLvl ? state.catalogLevel.toUpperCase() : '';
+    recordLastOpenedMaterial({
+      titleJa: isJlptLvl ? `JLPT ${lvUp} 文法マスターテキスト` : card.titleJa,
+      titleEn: isJlptLvl ? `JLPT ${lvUp} Grammar Textbook` : card.titleEn,
+      href: directHref
+    });
     window.location.href = directHref;
     return;
+  }
+  if (key === 'daily' || key === 'travel' || key === 'discussion') {
+    recordLastOpenedMaterial({
+      titleJa: card.titleJa,
+      titleEn: card.titleEn,
+      catalogKey: key
+    });
   }
   const dInp = document.getElementById('search-input');
   if (dInp) dInp.value = '';
@@ -4170,6 +4222,11 @@ function closeFcModal() {
 }
 
 function openTopicModal(id, title, hint, groupTitle, cat) {
+  recordLastOpenedMaterial({
+    titleJa: `${groupTitle}：${title}`,
+    titleEn: `${groupTitle}: ${title}`,
+    catalogKey: cat || 'daily'
+  });
   const isJa = state.lang === 'ja';
   const fav = isFavTopic(id);
   document.getElementById('topic-modal-title').textContent = title;
@@ -4303,7 +4360,14 @@ function render() {
 
   const nextInfo = getNextUndoneLesson();
   const nextLessonId = (!nextInfo.allDone && nextInfo.lesson) ? nextInfo.lesson.id : '';
-  if (nextInfo && nextInfo.lesson) {
+  const lastOpened = getLastOpenedMaterial();
+  if (lastOpened) {
+    document.getElementById('ui-next-badge').textContent = isJa ? '前回の続き' : 'RECENT';
+    document.getElementById('ui-hero-title').textContent = isJa ? (lastOpened.titleJa || lastOpened.titleEn) : (lastOpened.titleEn || lastOpened.titleJa);
+    document.getElementById('ui-hero-btn-txt').textContent = u.heroBtn;
+    document.getElementById('ui-hero-btn').href = lastOpened.href || '#';
+  } else if (nextInfo && nextInfo.lesson) {
+    document.getElementById('ui-next-badge').textContent = 'NEXT';
     const sep = isJa ? '：' : ': ';
     const codeShort = nextInfo.stage.id === 'Pre' ? `Pre-Stage ${nextInfo.lesson.id}` : `${nextInfo.stage.code} ${nextInfo.lesson.id}`;
     document.getElementById('ui-hero-title').textContent = nextInfo.allDone
@@ -4416,8 +4480,10 @@ function renderBasicCourses(container, q, u, isJa, nextLessonId) {
       const isLast = idx === visibleLessons.length - 1;
       const href = lessonHref(l.file);
       const isMovedHospital = (l.id === '5-4');
+      const recTitleJa = `${s.id === 'Pre' ? 'Pre-Stage' : s.code} ${l.id}：${tObj(l.title, 'ja')}`;
+      const recTitleEn = `${s.id === 'Pre' ? 'Pre-Stage' : s.code} ${l.id}: ${tObj(l.title, 'en')}`;
       return `
-        <div class="lesson-row ${isNext ? 'is-next-row' : ''} ${done ? 'is-done-row' : ''}" onclick="window.location.href='${escChw(href)}'">
+        <div class="lesson-row ${isNext ? 'is-next-row' : ''} ${done ? 'is-done-row' : ''}" onclick="openLessonWithRecent('${escChw(href)}','${escChw(recTitleJa).replace(/'/g,'&#39;')}','${escChw(recTitleEn).replace(/'/g,'&#39;')}')">
           <div class="step-rail">
             ${!isFirst ? `<span class="step-line-top ${prevDone ? 'is-lit' : ''}"></span>` : ''}
             ${!isLast ? `<span class="step-line-bot ${done ? 'is-lit' : ''}"></span>` : ''}
