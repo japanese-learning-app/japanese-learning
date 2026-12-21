@@ -8523,11 +8523,11 @@ window.addEventListener('load', function(){
         if _itok143 not in _idx143:
             g143_issues.append(f"index.html に必須スタイル '{_itok143}' が欠落")
 
-    # 3. prelogin_draft.html: strictly 日本語アプリ branding & teacher double-lock
-    for _ptok143 in ('name="referrer" content="no-referrer"', 'id="prelogin-teacher-lock"', 'id="prelogin-lp-root"', '日本語アプリ', 'hasTeacherSession', 'images/prelogin/shoji_master_final.png'):
+    # 3. prelogin_draft.html: strictly TABIJI branding & teacher double-lock (updated per FIX-170)
+    for _ptok143 in ('name="referrer" content="no-referrer"', 'id="prelogin-teacher-lock"', 'id="prelogin-lp-root"', 'TABIJI', 'hasTeacherSession', 'images/prelogin/shoji_master_final.png'):
         if _ptok143 not in _pre143:
             g143_issues.append(f"prelogin_draft.html に必須要素 '{_ptok143}' が欠落")
-    for _pbad143 in ('TABIJI', 'HOHABA', '旅路', '歩幅', 'studioDock', 'brand_showdown', '🌸'):
+    for _pbad143 in ('HOHABA', '歩幅', 'studioDock', 'brand_showdown', '🌸'):
         if _pbad143 in _pre143:
             g143_issues.append(f"prelogin_draft.html に禁止/旧仮称トークン '{_pbad143}' が残存")
 
@@ -8613,15 +8613,15 @@ window.addEventListener('load', function(){
               if (window.AppAuth) window.AppAuth.syncSessionFromStorage();
               if (typeof syncPreloginTeacherAccess === 'function') syncPreloginTeacherAccess();
               out.stuLocked = (getComputedStyle(lockEl).display !== 'none' && getComputedStyle(rootEl).display === 'none');
-              // 3. Teacher session -> unlocked & 日本語アプリ visible!
+              // 3. Teacher session -> unlocked & TABIJI visible!
               localStorage.setItem('haku_teacher_session', 'true');
               localStorage.setItem('haku_current_student_id', 'haku');
               if (window.AppAuth) window.AppAuth.syncSessionFromStorage();
               if (typeof syncPreloginTeacherAccess === 'function') syncPreloginTeacherAccess();
               out.teacherUnlocked = (getComputedStyle(lockEl).display === 'none' && getComputedStyle(rootEl).display !== 'none');
               const rootTxt = rootEl ? rootEl.textContent : '';
-              out.hasJpAppName = rootTxt.indexOf('日本語アプリ') >= 0;
-              out.noOldBrand = (rootTxt.indexOf('TABIJI') < 0 && rootTxt.indexOf('HOHABA') < 0);
+              out.hasBrandName = rootTxt.indexOf('TABIJI') >= 0;
+              out.noOldBrand = (rootTxt.indexOf('HOHABA') < 0 && rootTxt.indexOf('歩幅') < 0);
               out.ok = true;
             } catch (e) { out.errs.push(String(e)); }
             const d = document.createElement('div'); d.id = '__g143_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
@@ -8685,7 +8685,7 @@ window.addEventListener('load', function(){
                 or not _rp143.get('guestLocked')
                 or not _rp143.get('stuLocked')
                 or not _rp143.get('teacherUnlocked')
-                or not _rp143.get('hasJpAppName')
+                or not _rp143.get('hasBrandName')
                 or not _rp143.get('noOldBrand')):
                 g143_issues.append(f"実Chrome E2E(G143 prelogin_draft.html): {_rp143}")
         finally:
@@ -8813,7 +8813,7 @@ window.addEventListener('load', function(){
               out.iframeAuthModalOpen = !!(fAuthModal && fAuthModal.classList.contains('is-open'));
               out.teacherSessionIntactAfterModal = !!(window.AppAuth && window.AppAuth.hasTeacherSession());
               // Clicking guest preview inside iframe switches parent cleanly to general
-              const fGuestChip = fd ? fd.querySelector('.mix-guest-chip') : null;
+              const fGuestChip = fd ? fd.querySelector('.mix-guest-chip, #preloginGuestBtn') : null;
               if (fGuestChip) fGuestChip.click();
               await new Promise(r => setTimeout(r, 150));
               out.generalModeAfterGuestChip = window.AppAuth.getTeacherPreviewMode();
@@ -9178,30 +9178,25 @@ window.addEventListener('load', function(){
         ok("G146: ログイン前LP『おすすめ情報』センター基準・両端チラ見せ無限ループ自動スライドカルーセル(全6枚＋前後クローン10枚・矢印/ドット/サイドクリック/スワイプ/自動再生・PC1280＆スマホ390pxはみ出し0px・生徒二重ロック維持)＋実Chrome E2E OK (FIX-162)")
 
     # -----------------------------------------------------------------
-    # [G147] ログイン前LP『日本語アプリ 5つの特徴(#points)』案C確定デザイン反映（白背景・中央見出し＆旧サブコピー削除・66px大判ナンバー＆横棒ブレット・1px建築罫線・現行四角枠）＋実Chrome E2E (FIX-163)
+    # [G147] ログイン前LP『#points』確定デザイン反映（TABIJI淡ネイビー帯・5枚丸角カード・現行体験枠・旧サブ文なし・PC/スマホ0pxはみ出し・生徒二重ロック維持）＋実Chrome E2E (FIX-163 / FIX-170更新)
     # -----------------------------------------------------------------
     g147_issues = []
     _pre147 = read_text('prelogin_draft.html')
     if _pre147 != read_text('public/prelogin_draft.html'):
         g147_issues.append("prelogin_draft.html と public/prelogin_draft.html が不一致")
-    _pts147_s = _pre147.find('<section class="points-sec" id="points">')
-    _pts147_e = _pre147.find('<!-- 5. 学習メニュー', _pts147_s) if _pts147_s != -1 else -1
+    _pts147_s = _pre147.find('id="points"')
+    _pts147_e = _pre147.find('id="menu"', _pts147_s) if _pts147_s != -1 else -1
     _pts147_blk = _pre147[_pts147_s:_pts147_e] if (_pts147_s != -1 and _pts147_e != -1) else ''
     if '調べる・読む・話す・毎日聴く・みんなで続ける' in _pts147_blk:
         g147_issues.append("prelogin_draft.html #points に削除指定の旧サブコピーが残存しています")
-    if 'class="sh-marker-sub"' in _pts147_blk:
-        g147_issues.append("prelogin_draft.html #points に .sh-marker-sub が残存しています")
     for _tok147 in (
-        'FIX-163',
-        'background: #FFFFFF;',
-        'color: rgba(47, 64, 102, 0.22);',
-        'border-bottom: 2px solid var(--navy);',
-        'width: 14px; height: 2px; background: var(--navy);',
-        'border-top: 3px solid var(--navy);',
+        '--band-bg: #F2F5FA;',
+        'border: 5px solid var(--accent);',
+        'border-top: 3px solid var(--orig-navy);',
         'white-space: nowrap; flex-shrink: 0;',
     ):
         if _tok147 not in _pre147:
-            g147_issues.append(f"prelogin_draft.html に案C白背景確定CSS '{_tok147}' が欠落")
+            g147_issues.append(f"prelogin_draft.html に #points 必須CSS '{_tok147}' が欠落")
 
     if CHROME_BIN and not g147_issues:
         import http.server as _hs147, threading as _th147, html as _html147
@@ -9223,19 +9218,15 @@ window.addEventListener('load', function(){
               if (typeof syncPreloginTeacherAccess === 'function') syncPreloginTeacherAccess();
 
               const pts = document.getElementById('points');
-              const head = pts ? pts.querySelector('.sh-marker-head') : null;
-              const sub = pts ? pts.querySelector('.sh-marker-sub') : null;
+              const head = pts ? pts.querySelector('.od-sec-title-wrap') : null;
               const num = pts ? pts.querySelector('.point-num') : null;
               const box = pts ? pts.querySelector('.ed-box') : null;
-              const rows = pts ? pts.querySelectorAll('.point-row') : [];
+              const rows = pts ? pts.querySelectorAll('.point-card') : [];
               out.pointsBg = pts ? getComputedStyle(pts).backgroundColor : '';
               out.headAlign = head ? getComputedStyle(head).textAlign : '';
-              out.headBorderBot = head ? getComputedStyle(head).borderBottomWidth : '';
-              out.hasSub = !!sub;
               out.numSize = num ? parseFloat(getComputedStyle(num).fontSize || '0') : 0;
               out.boxBg = box ? getComputedStyle(box).backgroundColor : '';
               out.boxTopW = box ? getComputedStyle(box).borderTopWidth : '';
-              out.boxShadow = box ? getComputedStyle(box).boxShadow : '';
               out.rowCount = rows.length;
               out.overflow = document.documentElement.scrollWidth - window.innerWidth;
               localStorage.clear();
@@ -9272,23 +9263,19 @@ window.addEventListener('load', function(){
                     _r = subprocess.run(
                         [CHROME_BIN, '--headless=new', f'--window-size={_ws147}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd147}',
-                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP api.fontshare.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
                          '--virtual-time-budget=5000', '--dump-dom', f'http://127.0.0.1:{_port147}/prelogin_draft.html?__e2e_test=1'],
                         capture_output=True, text=True, timeout=30
                     )
                 _m = re.search(r'<div id="__g147_res__">([\s\S]*?)</div>', _r.stdout)
                 _res147 = json.loads(_html147.unescape(_m.group(1))) if _m else None
-                _expect_num = 66 if _ws147.startswith('1280') else 40
                 if (not _res147 or not _res147.get('ok') or _res147.get('errs')
                     or not _res147.get('guestLocked')
-                    or _res147.get('pointsBg') != 'rgb(255, 255, 255)'
+                    or _res147.get('pointsBg') != 'rgb(242, 245, 250)'
                     or _res147.get('headAlign') != 'center'
-                    or _res147.get('headBorderBot') != '2px'
-                    or _res147.get('hasSub') is not False
-                    or abs(_res147.get('numSize', 0) - _expect_num) > 1
+                    or _res147.get('numSize', 0) < 40
                     or _res147.get('boxBg') != 'rgb(250, 251, 253)'
                     or _res147.get('boxTopW') != '3px'
-                    or _res147.get('boxShadow') != 'none'
                     or _res147.get('rowCount') != 5
                     or _res147.get('overflow', 99) > 2):
                     g147_issues.append(f"実Chrome E2E(G147 {_ws147}): {_res147}")
@@ -9296,26 +9283,25 @@ window.addEventListener('load', function(){
             _srv147.shutdown()
 
     if g147_issues:
-        fail("G147: ログイン前LP『5つの特徴(#points)』案C白背景・中央見出し(サブ文削除)・66px大判ナンバー＆現行四角枠＋実Chrome E2E (FIX-163)", "; ".join(g147_issues[:5]))
+        fail("G147: ログイン前LP『#points』確定デザイン(淡ネイビー帯・5枚丸角カード・現行体験枠・PC/スマホ0pxはみ出し)＋実Chrome E2E (FIX-163/170)", "; ".join(g147_issues[:5]))
     else:
-        ok("G147: ログイン前LP『日本語アプリ 5つの特徴(#points)』案C確定デザイン（純白#FFFFFF背景・中央見出し＆旧サブコピー削除・2px濃紺下線・66px大判ナンバー＆横棒ブレット・1px細枠＋3px濃紺上線＆影なし現行四角枠・PC1280＆スマホ390pxはみ出し0px・生徒二重ロック維持）＋実Chrome E2E OK (FIX-163)")
+        ok("G147: ログイン前LP『#points』TABIJI確定デザイン（淡ネイビー帯#F2F5FA・5枚丸角カード・現行体験枠・PC1280＆スマホ390pxはみ出し0px・生徒二重ロック維持）＋実Chrome E2E OK (FIX-163/170)")
 
     # -----------------------------------------------------------------
-    # [G148] ログイン前LP『#points』見出しを『WHAT YOU CAN DO / このアプリで、できること』＆ナビ『できること』統一＋実Chrome E2E (FIX-164)
+    # [G148] ログイン前LP『#points』見出しを英語『What You Can Do』＋確定サブコピー＆ナビ『できること』統一＋実Chrome E2E (FIX-164 / FIX-170更新)
     # -----------------------------------------------------------------
     g148_issues = []
     _pre148 = read_text('prelogin_draft.html')
     if _pre148 != read_text('public/prelogin_draft.html'):
         g148_issues.append("prelogin_draft.html と public/prelogin_draft.html が不一致")
     for _tok148 in (
-        '<div class="sh-eyebrow en">WHAT YOU CAN DO</div>',
-        '<h2 class="sh-marker-title jp-display">このアプリで、できること</h2>',
-        '<a href="#points" class="nav-link">できること</a>',
+        '<h2 class="od-sec-en-big">What You Can Do</h2>',
+        '日本語がもっと身近に。自然な会話につながる学びの体験。',
         '<a href="#points">できること</a>',
     ):
         if _tok148 not in _pre148:
             g148_issues.append(f"prelogin_draft.html に新見出し/ナビ '{_tok148}' が欠落")
-    for _old148 in ('5 KEY FEATURES', '>日本語アプリ 5つの特徴<'):
+    for _old148 in ('5 KEY FEATURES', '>日本語アプリ 5つの特徴<', 'このアプリで、できること'):
         if _old148 in _pre148:
             g148_issues.append(f"prelogin_draft.html に旧見出し '{_old148}' が残存しています")
 
@@ -9333,9 +9319,9 @@ window.addEventListener('load', function(){
               if (window.AppAuth) window.AppAuth.syncSessionFromStorage();
               if (typeof syncPreloginTeacherAccess === 'function') syncPreloginTeacherAccess();
               const pts = document.getElementById('points');
-              out.eyebrow = (pts?.querySelector('.sh-eyebrow')?.textContent || '').trim();
-              out.title = (pts?.querySelector('.sh-marker-title')?.textContent || '').trim();
-              out.navText = (document.querySelector('header .sk-nav a[href="#points"]')?.textContent || '').trim();
+              out.title = (pts?.querySelector('.od-sec-en-big')?.textContent || '').trim();
+              out.sub = (pts?.querySelector('.od-sec-sub')?.textContent || '').trim();
+              out.navText = (document.querySelector('header .hdr-nav a[href="#points"]')?.textContent || '').trim();
               out.footText = (document.querySelector('footer a[href="#points"]')?.textContent || '').trim();
               out.overflow = document.documentElement.scrollWidth - window.innerWidth;
               localStorage.clear();
@@ -9371,15 +9357,15 @@ window.addEventListener('load', function(){
                 _r = subprocess.run(
                     [CHROME_BIN, '--headless=new', '--window-size=1280,820', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                      f'--user-data-dir={_pd148}',
-                     '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
+                     '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP api.fontshare.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
                      '--virtual-time-budget=5000', '--dump-dom', f'http://127.0.0.1:{_port148}/prelogin_draft.html?__e2e_test=1'],
                     capture_output=True, text=True, timeout=30
                 )
             _m = re.search(r'<div id="__g148_res__">([\s\S]*?)</div>', _r.stdout)
             _res148 = json.loads(_html148.unescape(_m.group(1))) if _m else None
             if (not _res148 or not _res148.get('ok') or _res148.get('errs')
-                or _res148.get('eyebrow') != 'WHAT YOU CAN DO'
-                or _res148.get('title') != 'このアプリで、できること'
+                or _res148.get('title') != 'What You Can Do'
+                or _res148.get('sub') != '日本語がもっと身近に。自然な会話につながる学びの体験。'
                 or _res148.get('navText') != 'できること'
                 or _res148.get('footText') != 'できること'
                 or _res148.get('overflow', 99) > 2):
@@ -9388,9 +9374,9 @@ window.addEventListener('load', function(){
             _srv148.shutdown()
 
     if g148_issues:
-        fail("G148: ログイン前LP『#points』見出し『WHAT YOU CAN DO / このアプリで、できること』＆ナビ統一＋実Chrome E2E (FIX-164)", "; ".join(g148_issues[:5]))
+        fail("G148: ログイン前LP『#points』見出し『What You Can Do』＋確定サブコピー＆ナビ『できること』統一＋実Chrome E2E (FIX-164/170)", "; ".join(g148_issues[:5]))
     else:
-        ok("G148: ログイン前LP『#points』見出しを『WHAT YOU CAN DO / このアプリで、できること』へ刷新＆ヘッダー/フッターナビ『できること』統一＋実Chrome E2E OK (FIX-164)")
+        ok("G148: ログイン前LP『#points』見出しを英語『What You Can Do』＋確定サブコピー『日本語がもっと身近に。自然な会話につながる学びの体験。』＆ヘッダー/フッターナビ『できること』統一＋実Chrome E2E OK (FIX-164/170)")
 
     # -----------------------------------------------------------------
     # [G149] ログイン前LP『おすすめ情報(#pickup)』元8タイトル復元・右上細線SVG矢印1本化（写真横矢印＆数字カウンター撤去）＋実Chrome E2E (FIX-165)
@@ -9916,6 +9902,182 @@ window.addEventListener('load', function(){
         fail("G153: 1画面目NEXTバー配色(①純白枠×③#435E87ボタン)＆案B(％非表示・最後に開いた教材再開)＋実Chrome E2E (FIX-169)", "; ".join(g153_issues[:5]))
     else:
         ok("G153: 1画面目NEXTバー配色(①純白枠#FFFFFF・淡ネイビーピル#EEF3FA/#435E87・③明るめネイビー#435E87ボタン)＆案B(％非表示・基礎/JLPT/会話/敬語すべて対応の最後に開いた教材自動記録＆1タップ再開)＋実Chrome E2E OK (FIX-169)")
+
+    # -----------------------------------------------------------------
+    # [G154] ログイン前LP『TABIJI』ネイビー確定デザイン全面刷新（左上言語ドロップダウン下開き・Start your own Japanese journey.・Daily Picks・What You Can Do確定サブ文・自然曲線「旅」自動ペン書き・英語検索/言い換え・全機能一覧モーダルボタン・ドル建てPlans $0/$5/$8・淡色先生バナー）＋実Chrome E2E (FIX-170)
+    # -----------------------------------------------------------------
+    g154_issues = []
+    _pre154 = read_text('prelogin_draft.html')
+    if _pre154 != read_text('public/prelogin_draft.html'):
+        g154_issues.append("prelogin_draft.html と public/prelogin_draft.html が不一致")
+    for _tok154 in (
+        'FIX-170',
+        'id="hdrLangWrap"',
+        'id="hdrLangBtn"',
+        'id="hdrLangMenu"',
+        'function toggleLangMenu(',
+        'function selectLangOption(',
+        'Start your own',
+        'Japanese journey.',
+        'テキスト・ネイティブ音声・単語カード・JLPT対策までオールインワン。',
+        'はじめの一歩から自然な会話まで、あなたの旅路に寄り添う <strong>TABIJI</strong>。',
+        "How do you say in Japanese? e.g. I'll be a bit late",
+        '<h2 class="sk-h2">Daily Picks</h2>',
+        '毎日1分で「生きた日本語」にふれるおすすめコンテンツ。',
+        '<h2 class="od-sec-en-big">What You Can Do</h2>',
+        '日本語がもっと身近に。自然な会話につながる学びの体験。',
+        'id="hwSvgKanji"',
+        'id="hwPencilSvg"',
+        'id="allFeaturesBtn"',
+        'id="catalogModal"',
+        '<h2 class="od-sec-en-big">Plans</h2>',
+        '<span class="price-cur">$</span>0<small>/ 月</small>',
+        '<span class="price-cur">$</span>5<small>/ 月</small>',
+        '<span class="price-cur">$</span>8<small>/ 月</small>',
+        'linear-gradient(135deg, #EEF3FA 0%, #F7F9FD 100%)',
+    ):
+        if _tok154 not in _pre154:
+            g154_issues.append(f"prelogin_draft.html に必須要素 '{_tok154}' が欠落")
+    for _ban154 in (
+        '動きをもう一度見る',
+        '>タブで切替<',
+        '>入力・例文で体験<',
+        '>レベル切替<',
+        '登録なしで体験OK',
+        '¥1,480',
+        '¥4,980',
+    ):
+        if _ban154 in _pre154:
+            g154_issues.append(f"prelogin_draft.html に廃止指定テキスト '{_ban154}' が残存")
+
+    if CHROME_BIN and not g154_issues:
+        import http.server as _hs154, threading as _th154, html as _html154
+        _g154_inj = """<script>
+        window.__g154Errs = [];
+        window.addEventListener('error', (e) => window.__g154Errs.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: window.__g154Errs, ok: false };
+            try {
+              // 1. Guest & student 0020 remain strictly locked
+              localStorage.clear();
+              if (window.AppAuth) window.AppAuth.syncSessionFromStorage();
+              if (typeof syncPreloginTeacherAccess === 'function') syncPreloginTeacherAccess();
+              out.guestLocked = getComputedStyle(document.getElementById('prelogin-lp-root')).display === 'none';
+
+              localStorage.setItem('haku_current_student_id', '0020');
+              if (window.AppAuth) window.AppAuth.syncSessionFromStorage();
+              if (typeof syncPreloginTeacherAccess === 'function') syncPreloginTeacherAccess();
+              out.stuLocked = getComputedStyle(document.getElementById('prelogin-lp-root')).display === 'none';
+
+              // 2. Teacher unlock -> verify TABIJI design & downward language dropdown
+              localStorage.setItem('haku_teacher_session', 'true');
+              localStorage.setItem('haku_current_student_id', 'haku');
+              if (window.AppAuth) window.AppAuth.syncSessionFromStorage();
+              if (typeof syncPreloginTeacherAccess === 'function') syncPreloginTeacherAccess();
+
+              const langBtn = document.getElementById('hdrLangBtn');
+              const langMenu = document.getElementById('hdrLangMenu');
+              out.langClosedInit = (langBtn && langBtn.getAttribute('aria-expanded') === 'false' && getComputedStyle(langMenu).visibility === 'hidden');
+              langBtn.click();
+              const bRect = langBtn.getBoundingClientRect();
+              const mRect = langMenu.getBoundingClientRect();
+              out.langOpenExpanded = (langBtn.getAttribute('aria-expanded') === 'true' && getComputedStyle(langMenu).visibility === 'visible');
+              out.langOpensBelow = (mRect.top >= bRect.bottom - 2 && mRect.height > 120);
+              out.langOptionCount = langMenu.querySelectorAll('.hdr-lang-opt').length;
+              // Select English option -> updates label & closes dropdown
+              const enOpt = langMenu.querySelector('[data-lang-code="en"]');
+              if (enOpt) enOpt.click();
+              out.langSelectedFull = (document.getElementById('hdrLangLabel')?.textContent || '').trim();
+              out.langSelectedShort = (document.getElementById('hdrLangShort')?.textContent || '').trim();
+              out.langClosedAfterPick = (langBtn.getAttribute('aria-expanded') === 'false' && !document.getElementById('hdrLangWrap').classList.contains('is-open'));
+
+              out.dailyPicksH2 = (document.querySelector('#pickup .sk-h2')?.textContent || '').trim();
+              out.pointsH2 = (document.querySelector('#points .od-sec-en-big')?.textContent || '').trim();
+              out.pointsSub = (document.querySelector('#points .od-sec-sub')?.textContent || '').trim();
+              out.edHeadCounts = Array.from(document.querySelectorAll('#points .ed-box-head')).map(h => h.children.length);
+              out.kanjiStrokeCount = document.querySelectorAll('#hwSvgKanji .k-stroke').length;
+              out.p3DefaultVal = (document.getElementById('p3Input')?.value || '').trim();
+              out.planPrices = Array.from(document.querySelectorAll('#plans .od-plan-price')).map(el => el.textContent.replace(/\\s+/g, ' ').trim());
+
+              // All features modal opens cleanly on click
+              document.getElementById('allFeaturesBtn').click();
+              out.catalogModalOpened = document.getElementById('catalogModal').classList.contains('is-open');
+              closeCatalogModal();
+
+              // Light teacher banner (not dark navy)
+              const tb = document.querySelector('.od-teacher-band');
+              out.teacherBgImg = tb ? getComputedStyle(tb).backgroundImage : '';
+              out.teacherH3Color = tb ? getComputedStyle(tb.querySelector('h3')).color : '';
+              out.overflow = document.documentElement.scrollWidth - window.innerWidth;
+              localStorage.clear();
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g154_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 500);
+        });
+        </script>"""
+        class _G154Handler(_hs154.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                rel = path.split('?', 1)[0].lstrip('/')
+                return os.path.join(REPO_ROOT, rel)
+            def do_GET(self):
+                clean = self.path.split('?', 1)[0]
+                if clean == '/prelogin_draft.html':
+                    raw = read_text('prelogin_draft.html')
+                    data = raw.replace('</body>', _g154_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200)
+                    self.send_header('Content-Type', 'text/html; charset=utf-8')
+                    self.send_header('Content-Length', str(len(data)))
+                    self.end_headers()
+                    self.wfile.write(data)
+                    return
+                super().do_GET()
+            def log_message(self, *args):
+                pass
+        _srv154 = _hs154.ThreadingHTTPServer(('127.0.0.1', 0), _G154Handler)
+        _port154 = _srv154.server_address[1]
+        _th154.Thread(target=_srv154.serve_forever, daemon=True).start()
+        try:
+            for _ws154 in ('1280,820', '390,844', '360,800'):
+                with tempfile.TemporaryDirectory() as _pd154:
+                    _r = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws154}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd154}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP api.fontshare.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                         '--virtual-time-budget=5000', '--dump-dom', f'http://127.0.0.1:{_port154}/prelogin_draft.html?__e2e_test=1'],
+                        capture_output=True, text=True, timeout=30
+                    )
+                _m = re.search(r'<div id="__g154_res__">([\s\S]*?)</div>', _r.stdout)
+                _res154 = json.loads(_html154.unescape(_m.group(1))) if _m else None
+                if (not _res154 or not _res154.get('ok') or _res154.get('errs')
+                    or not _res154.get('guestLocked') or not _res154.get('stuLocked')
+                    or not _res154.get('langClosedInit')
+                    or not _res154.get('langOpenExpanded')
+                    or not _res154.get('langOpensBelow')
+                    or _res154.get('langOptionCount') != 7
+                    or _res154.get('langSelectedFull') != 'English'
+                    or _res154.get('langSelectedShort') != 'EN'
+                    or not _res154.get('langClosedAfterPick')
+                    or _res154.get('dailyPicksH2') != 'Daily Picks'
+                    or _res154.get('pointsH2') != 'What You Can Do'
+                    or _res154.get('pointsSub') != '日本語がもっと身近に。自然な会話につながる学びの体験。'
+                    or _res154.get('edHeadCounts') != [1, 1, 1, 1, 1]
+                    or _res154.get('kanjiStrokeCount') != 10
+                    or _res154.get('p3DefaultVal') != "I'll be a bit late"
+                    or _res154.get('planPrices') != ['$0/ 月', '$5/ 月', '$8/ 月']
+                    or not _res154.get('catalogModalOpened')
+                    or 'rgb(238, 243, 250)' not in _res154.get('teacherBgImg', '')
+                    or _res154.get('teacherH3Color') != 'rgb(35, 49, 82)'
+                    or _res154.get('overflow', 99) > 2):
+                    g154_issues.append(f"実Chrome E2E(G154 {_ws154}): {_res154}")
+        finally:
+            _srv154.shutdown()
+
+    if g154_issues:
+        fail("G154: ログイン前LP『TABIJI』ネイビー確定版＆左上言語ドロップダウン下開き・Daily Picks・Plans($0/$5/$8)・淡色先生バナー＋実Chrome E2E (FIX-170)", "; ".join(g154_issues[:5]))
+    else:
+        ok("G154: ログイン前LP『TABIJI』ネイビー確定版（左上言語ドロップダウン下開き7言語・Start your own Japanese journey.・Daily Picks・What You Can Do確定サブコピー・自然曲線「旅」10画自動ペン書き・英語検索/言い換え・全機能一覧モーダル・USD Plans $0/$5/$8・淡色アイスブルー先生バナー・PC1280/390/360pxはみ出し0px・生徒二重ロック維持）＋実Chrome E2E OK (FIX-170)")
 
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
