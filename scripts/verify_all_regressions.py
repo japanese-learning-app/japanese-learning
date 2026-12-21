@@ -9180,6 +9180,129 @@ window.addEventListener('load', function(){
         ok("G146: ログイン前LP『おすすめ情報』センター基準・両端チラ見せ無限ループ自動スライドカルーセル(全6枚＋前後クローン10枚・矢印/ドット/サイドクリック/スワイプ/自動再生・PC1280＆スマホ390pxはみ出し0px・生徒二重ロック維持)＋実Chrome E2E OK (FIX-162)")
 
     # -----------------------------------------------------------------
+    # [G147] ログイン前LP『日本語アプリ 5つの特徴(#points)』案C確定デザイン反映（白背景・中央見出し＆旧サブコピー削除・66px大判ナンバー＆横棒ブレット・1px建築罫線・現行四角枠）＋実Chrome E2E (FIX-163)
+    # -----------------------------------------------------------------
+    g147_issues = []
+    _pre147 = read_text('prelogin_draft.html')
+    if _pre147 != read_text('public/prelogin_draft.html'):
+        g147_issues.append("prelogin_draft.html と public/prelogin_draft.html が不一致")
+    _pts147_s = _pre147.find('<section class="points-sec" id="points">')
+    _pts147_e = _pre147.find('<!-- 5. 学習メニュー', _pts147_s) if _pts147_s != -1 else -1
+    _pts147_blk = _pre147[_pts147_s:_pts147_e] if (_pts147_s != -1 and _pts147_e != -1) else ''
+    if '調べる・読む・話す・毎日聴く・みんなで続ける' in _pts147_blk:
+        g147_issues.append("prelogin_draft.html #points に削除指定の旧サブコピーが残存しています")
+    if 'class="sh-marker-sub"' in _pts147_blk:
+        g147_issues.append("prelogin_draft.html #points に .sh-marker-sub が残存しています")
+    for _tok147 in (
+        'FIX-163',
+        'background: #FFFFFF;',
+        'color: rgba(47, 64, 102, 0.22);',
+        'border-bottom: 2px solid var(--navy);',
+        'width: 14px; height: 2px; background: var(--navy);',
+        'border-top: 3px solid var(--navy);',
+        'white-space: nowrap; flex-shrink: 0;',
+    ):
+        if _tok147 not in _pre147:
+            g147_issues.append(f"prelogin_draft.html に案C白背景確定CSS '{_tok147}' が欠落")
+
+    if CHROME_BIN and not g147_issues:
+        import http.server as _hs147, threading as _th147, html as _html147
+        _g147_inj = """<script>
+        window.__g147Errs = [];
+        window.addEventListener('error', (e) => window.__g147Errs.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: window.__g147Errs, ok: false };
+            try {
+              localStorage.clear();
+              if (window.AppAuth) window.AppAuth.syncSessionFromStorage();
+              if (typeof syncPreloginTeacherAccess === 'function') syncPreloginTeacherAccess();
+              out.guestLocked = getComputedStyle(document.getElementById('prelogin-lp-root')).display === 'none';
+
+              localStorage.setItem('haku_teacher_session', 'true');
+              localStorage.setItem('haku_current_student_id', 'haku');
+              if (window.AppAuth) window.AppAuth.syncSessionFromStorage();
+              if (typeof syncPreloginTeacherAccess === 'function') syncPreloginTeacherAccess();
+
+              const pts = document.getElementById('points');
+              const head = pts ? pts.querySelector('.sh-marker-head') : null;
+              const sub = pts ? pts.querySelector('.sh-marker-sub') : null;
+              const num = pts ? pts.querySelector('.point-num') : null;
+              const box = pts ? pts.querySelector('.ed-box') : null;
+              const rows = pts ? pts.querySelectorAll('.point-row') : [];
+              out.pointsBg = pts ? getComputedStyle(pts).backgroundColor : '';
+              out.headAlign = head ? getComputedStyle(head).textAlign : '';
+              out.headBorderBot = head ? getComputedStyle(head).borderBottomWidth : '';
+              out.hasSub = !!sub;
+              out.numSize = num ? parseFloat(getComputedStyle(num).fontSize || '0') : 0;
+              out.boxBg = box ? getComputedStyle(box).backgroundColor : '';
+              out.boxTopW = box ? getComputedStyle(box).borderTopWidth : '';
+              out.boxShadow = box ? getComputedStyle(box).boxShadow : '';
+              out.rowCount = rows.length;
+              out.overflow = document.documentElement.scrollWidth - window.innerWidth;
+              localStorage.clear();
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g147_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 500);
+        });
+        </script>"""
+        class _G147Handler(_hs147.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                rel = path.split('?', 1)[0].lstrip('/')
+                return os.path.join(REPO_ROOT, rel)
+            def do_GET(self):
+                clean = self.path.split('?', 1)[0]
+                if clean == '/prelogin_draft.html':
+                    raw = read_text('prelogin_draft.html')
+                    data = raw.replace('</body>', _g147_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200)
+                    self.send_header('Content-Type', 'text/html; charset=utf-8')
+                    self.send_header('Content-Length', str(len(data)))
+                    self.end_headers()
+                    self.wfile.write(data)
+                    return
+                super().do_GET()
+            def log_message(self, *args):
+                pass
+        _srv147 = _hs147.ThreadingHTTPServer(('127.0.0.1', 0), _G147Handler)
+        _port147 = _srv147.server_address[1]
+        _th147.Thread(target=_srv147.serve_forever, daemon=True).start()
+        try:
+            for _ws147 in ('1280,820', '390,844'):
+                with tempfile.TemporaryDirectory() as _pd147:
+                    _r = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws147}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd147}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
+                         '--virtual-time-budget=5000', '--dump-dom', f'http://127.0.0.1:{_port147}/prelogin_draft.html?__e2e_test=1'],
+                        capture_output=True, text=True, timeout=30
+                    )
+                _m = re.search(r'<div id="__g147_res__">([\s\S]*?)</div>', _r.stdout)
+                _res147 = json.loads(_html147.unescape(_m.group(1))) if _m else None
+                _expect_num = 66 if _ws147.startswith('1280') else 40
+                if (not _res147 or not _res147.get('ok') or _res147.get('errs')
+                    or not _res147.get('guestLocked')
+                    or _res147.get('pointsBg') != 'rgb(255, 255, 255)'
+                    or _res147.get('headAlign') != 'center'
+                    or _res147.get('headBorderBot') != '2px'
+                    or _res147.get('hasSub') is not False
+                    or abs(_res147.get('numSize', 0) - _expect_num) > 1
+                    or _res147.get('boxBg') != 'rgb(250, 251, 253)'
+                    or _res147.get('boxTopW') != '3px'
+                    or _res147.get('boxShadow') != 'none'
+                    or _res147.get('rowCount') != 5
+                    or _res147.get('overflow', 99) > 2):
+                    g147_issues.append(f"実Chrome E2E(G147 {_ws147}): {_res147}")
+        finally:
+            _srv147.shutdown()
+
+    if g147_issues:
+        fail("G147: ログイン前LP『5つの特徴(#points)』案C白背景・中央見出し(サブ文削除)・66px大判ナンバー＆現行四角枠＋実Chrome E2E (FIX-163)", "; ".join(g147_issues[:5]))
+    else:
+        ok("G147: ログイン前LP『日本語アプリ 5つの特徴(#points)』案C確定デザイン（純白#FFFFFF背景・中央見出し＆旧サブコピー削除・2px濃紺下線・66px大判ナンバー＆横棒ブレット・1px細枠＋3px濃紺上線＆影なし現行四角枠・PC1280＆スマホ390pxはみ出し0px・生徒二重ロック維持）＋実Chrome E2E OK (FIX-163)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------
