@@ -1,7 +1,7 @@
 {
   "version": "2026-12-21",
-  "min_protected_fixes": 167,
-  "min_regression_checks": 180,
+  "min_protected_fixes": 168,
+  "min_regression_checks": 181,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1006,6 +1006,12 @@
       "category": "教材カタログ『JLPT 文法マスター (JLPT Grammar)』カードからJLPT文法マスターテキストへの直結導線",
       "requirement": "textbooks.html(+public/)のカタログカード『JLPT 文法マスター (JLPT Grammar)』の対応レベルをN5〜N1へ拡張し、All/Pre選択時はJLPT文法テキスト選択ハブ(jlpt_practice.html?method=grammar_tb)へ、レベルバーでN5〜N1のいずれかを選択中は該当レベルの文法マスターテキスト(jlpt_n5_grammar_textbook.html〜jlpt_n1_grammar_textbook.html)へ直接遷移するようにすること",
       "automated_check": "verify_all_regressions.py:G151 (Static + Real Chrome E2E All & N5-N1 Direct Grammar Textbook Routing Check)"
+    },
+    {
+      "id": "FIX-168",
+      "category": "教材2画面目(案1×案3ハイブリッド角丸14px・縦ライン1→2→3・完了#229BB8・旧2段タブ＆続きから非表示)＆1画面目スリムNEXTバー刷新",
+      "requirement": "textbooks.html(+public/)で①1画面目の最上部「前回の続き」バー(#study-hero)を角丸12pxスリム帯へ刷新し、黄ドットおよびStudentボタン(#ui-hero-profile-chip)を撤去、左に金茶(#8A6A16)のNEXT＋レッスン名、右に0/78 Done・進捗バー・0%・Continue→を配置すること、②2画面目(#detail-list-view)では#study-heroおよび旧2段フィルタバー(.cat-bar)を完全非表示とし、案1(ジオメトリック統一ヘッダー・角丸14px極細グレー枠純白カード)×案3(左の縦ラインで繋がる1→2→3ステップ丸ボタン・完了時は明るいN4オーシャン#229BB8＆縦ライン連動点灯)ハイブリッドへ統一すること（Firestore双方向Done同期・PC1280px/スマホ360pxはみ出し0pxを完全維持）",
+      "automated_check": "verify_all_regressions.py:G152 (Static + PC 1280px & Mobile 360px Real Chrome Hybrid 2nd Screen, Bright N4 Done Toggle & 1st-Only Resume Bar E2E)"
     }
   ]
 }

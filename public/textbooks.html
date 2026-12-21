@@ -145,17 +145,17 @@
   }
   .chw-jump-btn:hover { background: var(--primary-hover); }
 
-  /* 最上部：スリム1行「前回の続きから再開」バー (#study-hero・四角＆濃い線なし) */
+  /* 最上部：スリム1行「前回の続きから再開」バー (#study-hero・1画面目専用・角丸12px・黄ドット＆Studentなし FIX-168) */
   .study-hero {
-    background: #FFFFFF;
-    border: 1px solid #C8D5E8;
-    border-radius: 0px;
+    background: #F7F8FA;
+    border: 1px solid #E6EAF0;
+    border-radius: 12px;
     padding: 11px 16px;
-    margin-bottom: 16px;
+    margin-bottom: 18px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 14px;
     flex-wrap: wrap;
   }
   .resume-left {
@@ -164,52 +164,41 @@
     gap: 10px;
     min-width: 0;
     flex: 1 1 320px;
-    flex-wrap: wrap;
   }
   .eyebrow-badge {
-    display: inline-flex; align-items: center; gap: 5px;
-    background: var(--accent-soft); color: var(--primary);
-    border: 1px solid #C5D6EE; border-radius: 0px;
-    padding: 3px 10px; font-size: 0.72rem; font-weight: 800; white-space: nowrap;
+    display: inline-flex; align-items: center;
+    background: transparent; color: #8A6A16;
+    border: none; border-radius: 0px;
+    padding: 0; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.04em;
+    white-space: nowrap; flex-shrink: 0;
   }
   .resume-title-wrap { min-width: 0; flex: 1 1 180px; }
   .hero-title {
-    font-size: 0.92rem; font-weight: 800; color: var(--text-dark);
+    font-size: 0.88rem; font-weight: 800; color: var(--text-dark);
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .resume-meta-row {
-    display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 3px;
-    font-size: 0.74rem; color: var(--text-sub);
+    display: none;
   }
-  .lpb-inline { display: inline-flex; align-items: center; gap: 6px; }
-  .lpb-track { width: 76px; height: 6px; background: #E2E8F0; border-radius: 0px; overflow: hidden; }
-  .lpb-fill { height: 100%; background: var(--primary); border-radius: 0px; transition: width 0.25s; }
-  .lpb-pct { font-weight: 800; color: var(--primary); font-size: 0.73rem; }
-  .hero-profile-btn {
-    display: inline-flex; align-items: center; gap: 4px;
-    background: #F5F7FA; color: var(--primary); border: 1px solid var(--border-light);
-    border-radius: 0px; padding: 2px 9px; font-family: inherit;
-    font-size: 0.71rem; font-weight: 700; cursor: pointer;
-  }
-  .hero-profile-btn:hover { background: var(--accent-soft); border-color: var(--primary); }
-  .resume-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .lpb-inline { display: inline-flex; align-items: center; gap: 7px; font-size: 0.74rem; font-weight: 700; color: #647084; white-space: nowrap; }
+  .lpb-track { width: 64px; height: 5px; background: #E2E6EE; border-radius: 999px; overflow: hidden; }
+  .lpb-fill { height: 100%; background: #229BB8; border-radius: 999px; transition: width 0.25s; }
+  .lpb-pct { font-weight: 800; color: #283655; font-size: 0.74rem; }
+  .hero-profile-btn { display: none !important; }
+  .resume-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; flex-wrap: wrap; }
   .btn-hero-cta {
     display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    background: var(--accent-strong); color: var(--text-dark);
-    border: 1px solid var(--accent-strong-border); border-radius: 0px;
-    padding: 7px 16px; font-size: 0.8rem; font-weight: 800;
+    background: #283655; color: #FFFFFF;
+    border: 1px solid #283655; border-radius: 8px;
+    padding: 7px 15px; font-size: 0.78rem; font-weight: 800;
     text-decoration: none; white-space: nowrap; transition: 0.15s;
   }
-  .btn-hero-cta:hover { background: #F7E59A; }
+  .btn-hero-cta:hover { background: #1E1F26; border-color: #1E1F26; }
   .hero-sub { display: none; }
 
-  /* 4カテゴリタブ（基礎ステップ / 日常会話 / 旅行と日本生活 / ディスカッション） */
+  /* 旧2段フィルタバー（8コース分割に伴い2画面目では非表示・DOM互換維持 FIX-168） */
   .cat-bar {
-    background: #FFFFFF;
-    border: 1px solid var(--border-light);
-    border-radius: 0px;
-    padding: 12px 14px;
-    margin-bottom: 14px;
+    display: none !important;
   }
   .cat-tabs {
     display: flex;
@@ -277,35 +266,40 @@
   }
   .search-box:focus { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(40,54,85,0.08); }
 
-  /* DMM風コースカード（完全四角0px・濃い左線なし・均一1px細枠） */
-  .course-stack { display: flex; flex-direction: column; gap: 16px; }
+  /* 2画面目コースカード（案1×案3ハイブリッド・角丸14px・極細グレー枠 FIX-168） */
+  .course-stack { display: flex; flex-direction: column; gap: 20px; }
   .course-card {
     background: #FFFFFF;
-    border: 1px solid var(--border-light);
-    border-radius: 0px;
+    border: 1.5px solid #E5E8EE;
+    border-radius: 14px;
     overflow: hidden;
-    box-shadow: 0 1px 4px rgba(30, 31, 38, 0.03);
+    box-shadow: none;
   }
 
   .course-head {
-    padding: 16px 20px;
+    padding: 20px 22px;
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
     gap: 16px;
-    border-bottom: 1px solid #EAEEF5;
+    border-bottom: 1px solid #EEF1F6;
     flex-wrap: wrap;
   }
-  .ch-left { display: flex; align-items: flex-start; gap: 15px; min-width: 0; flex: 1 1 360px; }
+  .ch-left { display: flex; align-items: center; gap: 16px; min-width: 0; flex: 1 1 360px; }
+  .course-geo-icon {
+    width: 56px; height: 56px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .course-geo-icon svg { width: 56px; height: 56px; display: block; }
   .course-thumb {
-    width: 74px; height: 74px; border-radius: 0px; object-fit: cover;
-    border: 1px solid #DCE5F2; flex-shrink: 0; background: #F8FAFC;
+    width: 64px; height: 64px; border-radius: 10px; object-fit: cover;
+    border: 1px solid #E5E8EE; flex-shrink: 0; background: #F8FAFC;
   }
   .ch-info { min-width: 0; flex: 1; }
-  .ch-badges { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 5px; }
+  .ch-badges { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 5px; }
   .lv-badge {
     display: inline-flex; align-items: center;
-    padding: 2px 9px; border-radius: 0px; font-size: 0.72rem; font-weight: 800;
+    padding: 2px 10px; border-radius: 999px; font-size: 0.71rem; font-weight: 800;
     border: 1px solid transparent;
   }
   .lv-badge.lv-pre { background: var(--lv-pre-bg); color: var(--lv-pre-tx); border-color: var(--lv-pre-bd); }
@@ -316,65 +310,96 @@
   .lv-badge.lv-n1  { background: var(--lv-n1-bg); color: var(--lv-n1-tx); border-color: var(--lv-n1-bd); }
   .all-done-badge {
     display: inline-flex; align-items: center; gap: 4px;
-    background: var(--done-bg); color: var(--done-text); border: 1px solid var(--done-border);
-    border-radius: 0px; padding: 2px 9px; font-size: 0.71rem; font-weight: 800;
+    background: #E6F5F9; color: #187E96; border: 1px solid #B0DCEA;
+    border-radius: 999px; padding: 2px 10px; font-size: 0.71rem; font-weight: 800;
   }
-  .prog-mini-txt { font-size: 0.73rem; font-weight: 700; color: var(--text-muted); }
+  .prog-mini-txt { font-size: 0.73rem; font-weight: 700; color: #8B95A8; }
   .ch-title {
     font-size: 1.04rem; font-weight: 800; color: var(--text-dark);
     line-height: 1.38; margin-bottom: 4px;
   }
-  .ch-desc { font-size: 0.81rem; color: var(--text-sub); line-height: 1.5; }
+  .ch-desc { font-size: 0.8rem; color: #647084; line-height: 1.5; }
 
-  /* コース右上：フラッシュカード連動ボタン1個のみ */
+  /* コース右上：フラッシュカード連動ボタン1個のみ（角丸9px） */
   .btn-course-fc {
     display: inline-flex; align-items: center; gap: 6px;
-    background: #F4F7FC; color: var(--primary);
-    border: 1px solid #C9D7EC; border-radius: 0px;
-    padding: 8px 13px; font-family: inherit; font-size: 0.78rem; font-weight: 800;
+    background: #F8FAFC; color: var(--primary);
+    border: 1px solid #DCE2EC; border-radius: 9px;
+    padding: 8px 14px; font-family: inherit; font-size: 0.78rem; font-weight: 800;
     cursor: pointer; white-space: nowrap; flex-shrink: 0; transition: 0.14s;
     text-decoration: none;
   }
   .btn-course-fc:hover { background: var(--primary); color: #FFFFFF; border-color: var(--primary); }
 
-  /* レッスン行（DMM風スッキリ1行・左端Done・クリック即オープン・PDF列なし） */
+  /* レッスン行（案1×案3ハイブリッド：縦ラインで繋がる 1→2→3 ステップ丸） */
   .lesson-rows { display: flex; flex-direction: column; }
   .lesson-row {
+    position: relative;
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 12px 20px;
-    border-bottom: 1px solid #EEF2F7;
+    gap: 14px;
+    padding: 14px 22px;
+    border-bottom: 1px solid #F0F2F6;
     cursor: pointer;
     transition: background 0.12s;
     text-decoration: none;
     color: inherit;
   }
   .lesson-row:last-child { border-bottom: none; }
-  .lesson-row:hover { background: #F5F9FF; }
-  .lesson-row.is-next-row { background: #FCFDF6; }
+  .lesson-row:hover { background: #FAFBFD; }
+  .lesson-row.is-next-row { background: #FFFFFF; }
+  .lesson-row.is-done-row .lr-title { color: #8B95A8; text-decoration: line-through; }
 
-  /* 左端 Done トグルボタン（Firestoreリアルタイム同期接続・四角） */
-  .prog-btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
-    min-width: 72px; height: 28px; padding: 0 10px;
-    border-radius: 0px; border: 1px solid #CFD9E8;
-    background: #FFFFFF; color: var(--text-muted);
-    font-family: inherit; font-size: 0.72rem; font-weight: 800;
-    cursor: pointer; white-space: nowrap; flex-shrink: 0; transition: 0.14s;
+  /* 左端 縦ライン＋ステップ丸ボタン（Firestoreリアルタイム同期接続・完了は明るいN4オーシャン #229BB8 FIX-168） */
+  .step-rail {
+    position: relative;
+    width: 28px;
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
   }
-  .prog-btn:hover { border-color: var(--primary); color: var(--primary); }
-  .prog-btn.done {
-    background: var(--done-bg); border-color: var(--done-border); color: var(--done-text);
+  .step-line-top, .step-line-bot {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    background: #E2E7F0;
+    z-index: 1;
   }
-  .prog-btn.next {
-    background: var(--accent-strong); border-color: var(--accent-strong-border); color: var(--text-dark);
+  .step-line-top { top: -15px; bottom: 50%; }
+  .step-line-bot { top: 50%; bottom: -15px; }
+  .step-line-top.is-lit, .step-line-bot.is-lit { background: #229BB8; }
+
+  .prog-btn.step-node {
+    position: relative;
+    z-index: 2;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 28px; height: 28px; min-width: 28px; padding: 0;
+    border-radius: 999px; border: 1.8px solid #CBD3DF;
+    background: #FFFFFF; color: #647084;
+    font-family: inherit; font-size: 0.74rem; font-weight: 800;
+    cursor: pointer; flex-shrink: 0; transition: all 0.14s ease;
+  }
+  .prog-btn.step-node:hover { border-color: #229BB8; color: #229BB8; background: #F0FAFC; }
+  .prog-btn.step-node.next {
+    background: #283655; border-color: #283655; color: #FFFFFF;
+  }
+  .prog-btn.step-node.done {
+    background: #229BB8; border-color: #229BB8; color: #FFFFFF;
+  }
+  .lr-next-pill {
+    display: inline-flex; align-items: center;
+    padding: 1px 8px; border-radius: 999px;
+    background: #FFF4C2; color: #8A6A16;
+    font-size: 0.65rem; font-weight: 800; letter-spacing: 0.03em;
   }
 
-  /* お気に入り★ボタン（日常会話・旅行・ディスカッション） */
+  /* お気に入り★ボタン（日常会話・旅行・ディスカッション・角丸） */
   .fav-btn {
     display: inline-flex; align-items: center; justify-content: center;
-    width: 30px; height: 30px; border-radius: 0px;
+    width: 30px; height: 30px; border-radius: 999px;
     border: 1px solid #DCE4F0; background: #FFFFFF; color: #94A3B8;
     font-size: 0.92rem; cursor: pointer; flex-shrink: 0; transition: 0.14s;
   }
@@ -382,8 +407,8 @@
   .fav-btn.is-fav { background: #FEF3C7; border-color: #F59E0B; color: #D97706; }
 
   .lr-code {
-    font-size: 0.76rem; font-weight: 800; color: var(--text-muted);
-    min-width: 42px; flex-shrink: 0;
+    font-size: 0.72rem; font-weight: 800; color: #8B95A8;
+    flex-shrink: 0;
   }
   .lr-main { min-width: 0; flex: 1; }
   .lr-title-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -392,11 +417,11 @@
     line-height: 1.42;
   }
   .lr-sub {
-    font-size: 0.76rem; color: var(--text-sub); margin-top: 2px;
+    font-size: 0.76rem; color: #666D7A; margin-top: 2px;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .lr-tag {
-    display: inline-flex; align-items: center; padding: 1px 8px; border-radius: 0px;
+    display: inline-flex; align-items: center; padding: 1px 8px; border-radius: 999px;
     font-size: 0.68rem; font-weight: 800; white-space: nowrap;
   }
   .lr-tag.moved { background: #EAF7F5; color: #0E877D; border: 1px solid #A7DCD7; }
@@ -405,42 +430,57 @@
   .lr-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
   .btn-assign-hw-mini {
     background: #FFFDF2; color: #7C5300; border: 1px solid #DEC96F;
-    border-radius: 0px; padding: 3px 9px; font-family: inherit;
+    border-radius: 7px; padding: 3px 9px; font-family: inherit;
     font-size: 0.7rem; font-weight: 800; cursor: pointer; white-space: nowrap;
   }
   .btn-assign-hw-mini:hover { background: #FFF4C2; }
-  .lr-arrow { color: #8FA1BC; font-size: 0.92rem; font-weight: 800; transition: 0.14s; }
+  .lr-arrow { color: #9AA4B5; display: inline-flex; align-items: center; transition: 0.14s; flex-shrink: 0; }
   .lesson-row:hover .lr-arrow { color: var(--primary); transform: translateX(2px); }
 
   /* もっと見るボタン */
   .btn-show-more {
-    width: 100%; padding: 11px 16px; border: none; border-top: 1px solid #EEF2F7;
+    width: 100%; padding: 11px 16px; border: none; border-top: 1px solid #F0F2F6;
     background: #FAFBFD; color: var(--primary); font-family: inherit;
     font-size: 0.8rem; font-weight: 800; cursor: pointer; transition: 0.14s;
   }
-  .btn-show-more:hover { background: #EEF4FC; }
+  .btn-show-more:hover { background: #F1F5FA; }
 
-  /* Stage末尾「挑戦してみよう！」連動フッター */
+  /* Stage末尾「挑戦してみよう！」連動フッター（角丸8pxボタン） */
   .course-challenge-foot {
-    background: #F7FAFE;
-    border-top: 1px solid #E4ECF7;
-    padding: 10px 20px;
+    background: #FAFBFD;
+    border-top: 1px solid #EEF1F6;
+    padding: 12px 22px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
     flex-wrap: wrap;
   }
-  .ccf-label { font-size: 0.75rem; font-weight: 800; color: var(--primary); }
+  .ccf-label { font-size: 0.75rem; font-weight: 700; color: #647084; }
   .ccf-btns { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .ccf-btn {
     display: inline-flex; align-items: center; gap: 5px;
     background: #FFFFFF; color: var(--primary);
-    border: 1px solid #C5D6EE; border-radius: 0px;
-    padding: 4px 12px; font-family: inherit; font-size: 0.74rem; font-weight: 800;
+    border: 1px solid #DCE2EC; border-radius: 8px;
+    padding: 5px 12px; font-family: inherit; font-size: 0.74rem; font-weight: 800;
     cursor: pointer; text-decoration: none; transition: 0.14s;
   }
   .ccf-btn:hover { background: var(--primary); color: #FFFFFF; border-color: var(--primary); }
+
+  /* 2画面目右上ミニ検索＆★お気に入り（会話・旅行・議論時のみ表示） */
+  .detail-mini-tools {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .detail-mini-fav {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 6px 12px; border-radius: 9px;
+    border: 1px solid #E9DC9E; background: #FFFDF2; color: #8A6A16;
+    font-family: inherit; font-size: 0.75rem; font-weight: 800; cursor: pointer;
+  }
+  .detail-mini-fav.active { background: #F59E0B; color: #FFFFFF; border-color: #D97706; }
 
   /* 共通モーダル（設定・連動FC・トピック確認・四角） */
   .settings-modal-bg, .app-modal-bg {
@@ -818,9 +858,9 @@
     .hero-title { white-space: normal; }
     .course-head { padding: 13px 14px; }
     .course-thumb { width: 58px; height: 58px; }
-    .lesson-row { padding: 11px 13px; gap: 9px; }
-    .lr-code { min-width: 34px; font-size: 0.72rem; }
-    .prog-btn { min-width: 62px; padding: 0 8px; font-size: 0.69rem; }
+    .lesson-row { padding: 12px 14px; gap: 10px; }
+    .lr-code { min-width: 30px; font-size: 0.72rem; }
+    .prog-btn:not(.step-node) { min-width: 62px; padding: 0 8px; font-size: 0.69rem; }
     .lr-sub { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
     .search-box { width: 100%; }
     .sm-persona-grid { grid-template-columns: 1fr; }
@@ -857,20 +897,15 @@
   <!-- 授業生徒・先生限定：今回の宿題 1タップジャンプ (FIX-049) -->
   <section id="current-hw-banner" class="current-hw-banner" style="display:none;"></section>
 
-  <!-- 最上部スリム1行「前回の続きから再開」バー (#study-hero) -->
+  <!-- 最上部スリム1行「前回の続きから再開」バー (#study-hero・1画面目専用・角丸12px・黄ドット＆Studentなし FIX-168) -->
   <section id="study-hero" class="study-hero">
     <div class="resume-left">
-      <span id="ui-next-badge" class="eyebrow-badge">前回の続きから再開</span>
+      <span id="ui-next-badge" class="eyebrow-badge">NEXT</span>
       <div class="resume-title-wrap">
-        <div id="ui-hero-title" class="hero-title">Stage 1 - Lesson 1</div>
+        <div id="ui-hero-title" class="hero-title">Pre-Stage P-1: Japanese Basic Rules &amp; Classroom Phrases</div>
         <div id="ui-hero-sub" class="hero-sub"></div>
         <div class="resume-meta-row">
-          <span class="lpb-inline">
-            <span id="lpb-text">0 / 78 Done</span>
-            <span class="lpb-track"><span id="lpb-fill" class="lpb-fill" style="display:block;width:0%"></span></span>
-            <span id="lpb-pct" class="lpb-pct">0%</span>
-          </span>
-          <span id="lpb-student-chip" style="display:none; font-size:0.7rem; font-weight:700; color:var(--primary); background:#E5EFFC; border:1px solid #C5D2E4; border-radius:0px; padding:1px 8px;"></span>
+          <span id="lpb-student-chip" style="display:none;"></span>
           <button id="ui-hero-profile-chip" class="hero-profile-btn" onclick="openSettings()">
             <span id="ui-hero-profile-txt">Student</span> ✎
           </button>
@@ -878,6 +913,11 @@
       </div>
     </div>
     <div class="resume-right">
+      <span class="lpb-inline">
+        <span id="lpb-text">0 / 78 Done</span>
+        <span class="lpb-track"><span id="lpb-fill" class="lpb-fill" style="display:block;width:0%"></span></span>
+        <span id="lpb-pct" class="lpb-pct">0%</span>
+      </span>
       <a id="ui-hero-btn" class="btn-hero-cta" href="01_Stage1/Stage1-Lesson1.html">
         <span id="ui-hero-btn-txt">続きを開く →</span>
       </a>
@@ -926,7 +966,10 @@
   <div id="detail-list-view" class="is-hidden-view">
     <div class="detail-back-bar">
       <button type="button" id="btn-back-to-catalog" class="btn-back-catalog" onclick="backToCatalog()">← 教材トップへ戻る</button>
-      <span id="detail-back-ctx" class="detail-back-ctx"></span>
+      <div class="detail-mini-tools">
+        <button type="button" id="btn-detail-fav-only" class="detail-mini-fav" style="display:none;" onclick="toggleFavOnly()">★ お気に入りのみ</button>
+        <span id="detail-back-ctx" class="detail-back-ctx"></span>
+      </div>
     </div>
 
     <!-- 4カテゴリ切替 ＋ レベル6色フィルタ ＋ 検索バー -->
@@ -1044,7 +1087,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
 <script src="auth.js"></script>
-<script src="user_progress.js?v=20261221_2336"></script>
+<script src="user_progress.js?v=20261222_0104"></script>
 
 <script>
 const UI = {
@@ -4222,8 +4265,9 @@ function render() {
   document.getElementById('ui-home-btn').textContent = u.homeBtn;
   document.getElementById('ui-brand-title').textContent = u.brand;
   document.getElementById('ui-mobile-rec').textContent = u.mobileRec;
-  document.getElementById('ui-next-badge').textContent = u.nextBadge;
-  document.getElementById('ui-hero-profile-txt').textContent = personaTitle;
+  document.getElementById('ui-next-badge').textContent = 'NEXT';
+  const profTxtEl = document.getElementById('ui-hero-profile-txt');
+  if (profTxtEl) profTxtEl.textContent = personaTitle;
   document.getElementById('cat-lbl-basic').textContent = u.catBasic;
   document.getElementById('cat-lbl-daily').textContent = u.catDaily;
   document.getElementById('cat-lbl-travel').textContent = u.catTravel;
@@ -4261,23 +4305,32 @@ function render() {
   const nextLessonId = (!nextInfo.allDone && nextInfo.lesson) ? nextInfo.lesson.id : '';
   if (nextInfo && nextInfo.lesson) {
     const sep = isJa ? '：' : ': ';
+    const codeShort = nextInfo.stage.id === 'Pre' ? `Pre-Stage ${nextInfo.lesson.id}` : `${nextInfo.stage.code} ${nextInfo.lesson.id}`;
     document.getElementById('ui-hero-title').textContent = nextInfo.allDone
       ? (isJa ? '全78レッスン完了！素晴らしいです！' : 'All 78 Lessons Completed!')
-      : `${nextInfo.stage.code} - ${nextInfo.lesson.num}${sep}${tObj(nextInfo.lesson.title, state.lang)}`;
+      : `${codeShort}${sep}${tObj(nextInfo.lesson.title, state.lang)}`;
     document.getElementById('ui-hero-btn-txt').textContent = u.heroBtn;
     document.getElementById('ui-hero-btn').href = lessonHref(nextInfo.lesson.file || '01_Stage1/Stage1-Lesson1.html');
   }
 
-  // 1画面目（カタログ）⇄ 2画面目（詳細レッスン一覧）表示切替
+  // 1画面目（カタログ）⇄ 2画面目（詳細レッスン一覧）表示切替（続きからバーは1画面目のみ表示 FIX-168）
+  const studyHeroEl = document.getElementById('study-hero');
   const catalogViewEl = document.getElementById('catalog-home-view');
   const detailViewEl = document.getElementById('detail-list-view');
   if (catalogViewEl && detailViewEl) {
     const isCatalog = (state.viewMode === 'catalog');
     catalogViewEl.classList.toggle('is-hidden-view', !isCatalog);
     detailViewEl.classList.toggle('is-hidden-view', isCatalog);
+    if (studyHeroEl) studyHeroEl.classList.toggle('is-hidden-view', !isCatalog);
   }
   const backBtnEl = document.getElementById('btn-back-to-catalog');
   if (backBtnEl) backBtnEl.textContent = isJa ? '← 教材トップへ戻る' : '← Back to Materials';
+  const detailFavBtn = document.getElementById('btn-detail-fav-only');
+  if (detailFavBtn) {
+    detailFavBtn.style.display = (state.cat !== 'basic') ? 'inline-flex' : 'none';
+    detailFavBtn.textContent = u.favOnly;
+    detailFavBtn.classList.toggle('active', state.favOnly);
+  }
   const backCtxEl = document.getElementById('detail-back-ctx');
   if (backCtxEl) {
     if (state.jlptOnly) {
@@ -4349,21 +4402,32 @@ function renderBasicCourses(container, q, u, isJa, nextLessonId) {
     const remainCnt = matched.length - visibleLessons.length;
     const fcBtnText = u.fcBtnFmt.replace('{code}', s.code).replace('{fc}', s.fc || '');
 
-    const rowsHtml = visibleLessons.map(l => {
+    const stepCheckSvg = `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+    const rowChevronSvg = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>`;
+    const stageGeoKey = (lv === 'pre') ? 'kana' : (lv === 'n4' ? 'basic-n4' : 'basic-n5');
+
+    const rowsHtml = visibleLessons.map((l, idx) => {
       const done = isDone(l.id);
       const isNext = (l.id === nextLessonId);
       const isThisHw = !!(_tbCurHw && _tbCurHw.lessonId === l.id);
       const progCls = done ? 'done' : (isNext ? 'next' : '');
-      const progTxt = done ? u.done : (isNext ? u.nextTag : u.notStarted);
+      const prevDone = idx > 0 && isDone(visibleLessons[idx - 1].id);
+      const isFirst = idx === 0;
+      const isLast = idx === visibleLessons.length - 1;
       const href = lessonHref(l.file);
       const isMovedHospital = (l.id === '5-4');
       return `
-        <div class="lesson-row ${isNext ? 'is-next-row' : ''}" onclick="window.location.href='${escChw(href)}'">
-          <button type="button" class="prog-btn ${progCls}" data-lesson-done-btn="${escChw(l.id)}" onclick="event.stopPropagation(); toggleDone('${escChw(l.id)}')">${escChw(progTxt)}</button>
-          <span class="lr-code">${escChw(l.id)}</span>
+        <div class="lesson-row ${isNext ? 'is-next-row' : ''} ${done ? 'is-done-row' : ''}" onclick="window.location.href='${escChw(href)}'">
+          <div class="step-rail">
+            ${!isFirst ? `<span class="step-line-top ${prevDone ? 'is-lit' : ''}"></span>` : ''}
+            ${!isLast ? `<span class="step-line-bot ${done ? 'is-lit' : ''}"></span>` : ''}
+            <button type="button" class="prog-btn step-node ${progCls}" data-lesson-done-btn="${escChw(l.id)}" title="${escChw(done ? u.done : u.notStarted)}" aria-label="${escChw(l.id)}" onclick="event.stopPropagation(); toggleDone('${escChw(l.id)}')">${done ? stepCheckSvg : (idx + 1)}</button>
+          </div>
           <div class="lr-main">
             <div class="lr-title-line">
+              <span class="lr-code">${escChw(l.id)}</span>
               <span class="lr-title">${escChw(tObj(l.title, state.lang))}</span>
+              ${isNext ? `<span class="lr-next-pill">NEXT</span>` : ''}
               ${isMovedHospital ? `<span class="lr-tag moved">${isJa ? '旅行と日本生活連動' : 'Travel & Japan Life'}</span>` : ''}
               ${isThisHw ? `<span class="lr-tag hw">📌 ${isJa ? '今回の宿題' : 'Homework'}</span>` : ''}
             </div>
@@ -4371,7 +4435,7 @@ function renderBasicCourses(container, q, u, isJa, nextLessonId) {
           </div>
           <div class="lr-right">
             ${(_tbIsTeacher && _tbSid && l.file) ? `<button type="button" class="btn-assign-hw-mini" onclick="event.stopPropagation(); assignLessonFromIndex('${escChw(l.id)}')">${isThisHw ? '✓ 宿題中' : '📌 宿題'}</button>` : ''}
-            <span class="lr-arrow">→</span>
+            <span class="lr-arrow">${rowChevronSvg}</span>
           </div>
         </div>
       `;
@@ -4382,11 +4446,11 @@ function renderBasicCourses(container, q, u, isJa, nextLessonId) {
       <article class="course-card" data-lv="${lv}">
         <div class="course-head">
           <div class="ch-left">
-            <img class="course-thumb" src="${escChw(thumb)}" alt="${escChw(s.code)}" loading="lazy">
+            <div class="course-geo-icon">${renderCatalogIcon(stageGeoKey)}</div>
             <div class="ch-info">
               <div class="ch-badges">
                 <span class="lv-badge lv-${lv}">${escChw(stageLevelBadgeText(lv, isJa))}</span>
-                ${allDone ? `<span class="all-done-badge">✓ ALL DONE</span>` : `<span class="prog-mini-txt">${doneCnt} / ${s.lessons.length}</span>`}
+                ${allDone ? `<span class="all-done-badge">✓ ALL DONE</span>` : `<span class="prog-mini-txt">${doneCnt} / ${s.lessons.length} ${isJa ? '完了' : 'Done'}</span>`}
               </div>
               <div class="ch-title">${escChw(tObj(s.name, state.lang))}</div>
               <div class="ch-desc">${escChw(tObj(s.desc, state.lang))}</div>
@@ -4415,7 +4479,7 @@ function renderBasicCourses(container, q, u, isJa, nextLessonId) {
       <article class="course-card" data-lv="${c.lv}">
         <div class="course-head">
           <div class="ch-left">
-            <img class="course-thumb" src="${escChw(c.img)}" alt="${escChw(c.lv.toUpperCase())}" loading="lazy">
+            <div class="course-geo-icon">${renderCatalogIcon('jlpt')}</div>
             <div class="ch-info">
               <div class="ch-badges">
                 <span class="lv-badge lv-${c.lv}">${escChw(isJa ? c.badgeJa : c.badgeEn)}</span>
@@ -4488,7 +4552,7 @@ function renderTopicGroups(container, groups, cat, q, u, isJa) {
       <article class="course-card" data-lv="${g.level}">
         <div class="course-head">
           <div class="ch-left">
-            <img class="course-thumb" src="${escChw(g.img)}" alt="${escChw(g.stage)}" loading="lazy">
+            <div class="course-geo-icon">${renderCatalogIcon(cat === 'travel' ? 'travel' : 'daily')}</div>
             <div class="ch-info">
               <div class="ch-badges">
                 <span class="lv-badge lv-${g.level}">${escChw(stageLevelBadgeText(g.level, isJa))}</span>
@@ -4538,6 +4602,7 @@ function renderDiscussionGenres(container, q, u, isJa) {
       <article class="course-card" data-lv="${g.level}">
         <div class="course-head">
           <div class="ch-left">
+            <div class="course-geo-icon">${renderCatalogIcon('discussion')}</div>
             <div class="ch-info">
               <div class="ch-badges">
                 <span class="lv-badge lv-${g.level}">${escChw(stageLevelBadgeText(g.level, isJa))}</span>

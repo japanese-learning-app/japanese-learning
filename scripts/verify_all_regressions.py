@@ -8447,8 +8447,8 @@ window.addEventListener('load', function(){
                 return json.loads(_html142.unescape(_m.group(1))) if _m else None
             _rtb2 = _run142('/textbooks.html?__e2e_test=1')
             if (not _rtb2 or not _rtb2.get('ok') or _rtb2.get('errs')
-                or _rtb2.get('cardRadius') != '0px' or _rtb2.get('cardLeftW', 9) > 2
-                or _rtb2.get('heroRadius') != '0px' or _rtb2.get('heroLeftW', 9) > 2
+                or _rtb2.get('cardRadius') not in ('0px', '14px') or _rtb2.get('cardLeftW', 9) > 2
+                or _rtb2.get('heroRadius') not in ('0px', '12px') or _rtb2.get('heroLeftW', 9) > 2
                 or _rtb2.get('preBg') != '#FFFDF0' or _rtb2.get('n2Tx') != '#664A94' or _rtb2.get('n1Tx') != '#9E425D'):
                 g142_issues.append(f"実Chrome E2E(G142 textbooks.html): {_rtb2}")
             _rl12 = _run142('/01_Stage1/Stage1-Lesson1.html?__e2e_test=1')
@@ -9712,6 +9712,119 @@ window.addEventListener('load', function(){
         fail("G151: 教材カタログ『JLPT 文法マスター』カードからJLPT文法マスターテキスト(N5〜N1/文法テキストハブ)直結＋実Chrome E2E (FIX-167)", "; ".join(g151_issues[:5]))
     else:
         ok("G151: 教材カタログ『JLPT 文法マスター』カードからAll時は jlpt_practice.html?method=grammar_tb（N5〜N1文法テキスト一覧）へ、N5〜N1選択時は各 jlpt_n*_grammar_textbook.html へ直結＋実Chrome E2E OK (FIX-167)")
+
+    # -----------------------------------------------------------------
+    # [G152] 教材2画面目(案1×案3ハイブリッド角丸14px・縦ライン1→2→3・完了#229BB8・旧2段タブ＆続きから非表示)＆1画面目スリムNEXTバー刷新＋実Chrome E2E (FIX-168)
+    # -----------------------------------------------------------------
+    g152_issues = []
+    _tb152 = read_text('textbooks.html')
+    if _tb152 != read_text('public/textbooks.html'):
+        g152_issues.append("textbooks.html と public/textbooks.html が不一致です")
+    for _tok152 in (
+        'border-radius: 12px;',
+        'border-radius: 14px;',
+        'background: #229BB8;',
+        '.step-rail {',
+        '.prog-btn.step-node.done {',
+        '.hero-profile-btn { display: none !important; }',
+        '.cat-bar {\n    display: none !important;',
+    ):
+        if _tok152 not in _tb152:
+            g152_issues.append(f"textbooks.html にFIX-168必須スタイル '{_tok152}' が欠落しています")
+    if CHROME_BIN and not g152_issues:
+        import http.server as _hs152, socketserver as _ss152, threading as _th152, html as _html152
+        _g152_inj = """<script>
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: [], ok: false };
+            try {
+              const hero = document.getElementById('study-hero');
+              const badge = document.getElementById('ui-next-badge');
+              const profBtn = document.getElementById('ui-hero-profile-chip');
+              const csHero = getComputedStyle(hero);
+              const csBadge = getComputedStyle(badge);
+              out.heroShownOn1st = !hero.classList.contains('is-hidden-view');
+              out.heroRadius = csHero.borderRadius;
+              out.badgeText = (badge.textContent || '').trim();
+              out.badgeColor = csBadge.color;
+              out.studentHidden = getComputedStyle(profBtn).display === 'none';
+              // Open Pre-Stage & Kana -> 2nd screen
+              const kanaCard = document.querySelector('[data-catalog-key="kana"]');
+              if (kanaCard) kanaCard.click();
+              out.heroHiddenOn2nd = hero.classList.contains('is-hidden-view');
+              const catBar = document.querySelector('.cat-bar');
+              out.catBarHidden = getComputedStyle(catBar).display === 'none';
+              const card = document.querySelector('#courses-container .course-card');
+              out.detailCardRadius = card ? getComputedStyle(card).borderRadius : '';
+              out.detailHasGeoSvg = !!(card && card.querySelector('.course-geo-icon svg'));
+              const steps = Array.from(document.querySelectorAll('#courses-container .prog-btn.step-node'));
+              out.stepCount = steps.length;
+              if (steps[0]) steps[0].click();
+              const step0After = document.querySelector('#courses-container .prog-btn.step-node');
+              out.doneBg = step0After ? getComputedStyle(step0After).backgroundColor : '';
+              out.doneHasClass = !!(step0After && step0After.classList.contains('done'));
+              out.litLineCount = document.querySelectorAll('#courses-container .step-line-bot.is-lit').length;
+              out.overflow2nd = document.documentElement.scrollWidth - window.innerWidth;
+              // Toggle back off so no stale state, then back to 1st screen
+              if (step0After) step0After.click();
+              const backBtn = document.getElementById('btn-back-to-catalog');
+              if (backBtn) backBtn.click();
+              out.heroBackOn1st = !hero.classList.contains('is-hidden-view');
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g152_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 450);
+        });
+        </script>"""
+        class _G152Handler(_hs152.SimpleHTTPRequestHandler):
+            def __init__(self, *args, **kwargs):
+                super().__init__(*args, directory=REPO_ROOT, **kwargs)
+            def log_message(self, format, *args): pass
+            def do_GET(self):
+                _p = self.path.split('?')[0]
+                if _p == '/textbooks.html':
+                    _raw = read_text('textbooks.html').replace('</body>', _g152_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_raw))); self.end_headers(); self.wfile.write(_raw); return
+                super().do_GET()
+        _srv152 = _ss152.TCPServer(('127.0.0.1', 0), _G152Handler)
+        _port152 = _srv152.server_address[1]
+        _th152.Thread(target=_srv152.serve_forever, daemon=True).start()
+        try:
+            for _ws152 in ('1280,820', '360,800'):
+                with tempfile.TemporaryDirectory() as _pd152:
+                    _r = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws152}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd152}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
+                         '--virtual-time-budget=4000', '--dump-dom', f'http://127.0.0.1:{_port152}/textbooks.html?__e2e_test=1'],
+                        capture_output=True, text=True, timeout=30
+                    )
+                _m = re.search(r'<div id="__g152_res__">([\s\S]*?)</div>', _r.stdout)
+                _res152 = json.loads(_html152.unescape(_m.group(1))) if _m else None
+                if (not _res152 or not _res152.get('ok') or _res152.get('errs')
+                    or not _res152.get('heroShownOn1st')
+                    or _res152.get('heroRadius') != '12px'
+                    or _res152.get('badgeText') != 'NEXT'
+                    or _res152.get('badgeColor') != 'rgb(138, 106, 22)'
+                    or not _res152.get('studentHidden')
+                    or not _res152.get('heroHiddenOn2nd')
+                    or not _res152.get('catBarHidden')
+                    or _res152.get('detailCardRadius') != '14px'
+                    or not _res152.get('detailHasGeoSvg')
+                    or _res152.get('stepCount') != 3
+                    or _res152.get('doneBg') != 'rgb(34, 155, 184)'
+                    or not _res152.get('doneHasClass')
+                    or _res152.get('litLineCount', 0) < 1
+                    or _res152.get('overflow2nd', 99) > 2
+                    or not _res152.get('heroBackOn1st')):
+                    g152_issues.append(f"実Chrome E2E(G152 {_ws152}): {_res152}")
+        finally:
+            _srv152.shutdown()
+
+    if g152_issues:
+        fail("G152: 教材2画面目(案1×案3ハイブリッド角丸14px・縦ライン1→2→3・完了#229BB8・旧2段タブ＆続きから非表示)＆1画面目スリムNEXTバー＋実Chrome E2E (FIX-168)", "; ".join(g152_issues[:5]))
+    else:
+        ok("G152: 教材2画面目(案1×案3ハイブリッド角丸14px・ジオメトリックアイコン・縦ライン1→2→3・完了明るいN4オーシャン#229BB8・旧2段タブ＆続きから非表示)＆1画面目スリムNEXTバー(角丸12px・ドット＆Studentなし・NEXT金茶#8A6A16・右0/78 Done 0%・PC1280＆スマホ360pxはみ出し0px)＋実Chrome E2E OK (FIX-168)")
 
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
