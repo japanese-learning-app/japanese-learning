@@ -1,7 +1,7 @@
 {
   "version": "2026-12-21",
-  "min_protected_fixes": 164,
-  "min_regression_checks": 177,
+  "min_protected_fixes": 165,
+  "min_regression_checks": 178,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -988,6 +988,12 @@
       "category": "ログイン前LP『#points』セクション見出しを『WHAT YOU CAN DO / このアプリで、できること』へ刷新＆ヘッダー/フッターリンク『できること』統一",
       "requirement": "prelogin_draft.html(+public/)の#pointsセクション見出しを『WHAT YOU CAN DO』／『このアプリで、できること』へ変更し、旧見出し『5 KEY FEATURES』『日本語アプリ 5つの特徴』を残存させず、ヘッダーナビおよびフッターナビの#pointsリンクも『できること』へ統一すること（実Chrome E2EでDOMテキスト描画・はみ出し0px・生徒二重ロックを確認）",
       "automated_check": "verify_all_regressions.py:G148 (Static + PC 1280px Real Chrome DOM Heading & Nav Parity E2E)"
+    },
+    {
+      "id": "FIX-165",
+      "category": "ログイン前LP『おすすめ情報(#pickup)』元8タイトル復元・右上細線SVG矢印1本化（写真横の浮き矢印撤廃）・数字カウンター削除",
+      "requirement": "prelogin_draft.html(+public/)の『おすすめ情報(#pickup)』カルーセルで①元々用意していた8タイトル(コンビニの新しいセルフレジが話題に / 「了解しました」vs「承知しました」 / 「大丈夫です」のリアルな使い分け 4選 / カフェでそのまま使える注文表現 6選 / 駅や電車でよく聞くアナウンス特集 / 1位 ラーメン 44% ／ 2位 寿司 31% / 待受ウィジェットで単語を毎日チェック / 公式Instagramで毎日30秒の日本語リール)を全8スライド(前後クローン含め12DOMスライド・8ドット)で復元すること、②写真横の浮き矢印(.sk-cc-arrow)と右上数字カウンター(#skCounter)を削除し、右上の洗練白丸細線SVGシェブロン矢印(#skCcPrev/#skCcNext)のみへ1本化すること、③PC1280px/スマホ390pxではみ出し0px・クリック切替動作・生徒二重ロックを維持すること",
+      "automated_check": "verify_all_regressions.py:G149 (Static + PC 1280px & Mobile 390px Real Chrome 8-Slide Top-Right SVG Arrow Only & Zero-Counter E2E)"
     }
   ]
 }

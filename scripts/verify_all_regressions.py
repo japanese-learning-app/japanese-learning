@@ -9103,18 +9103,16 @@ window.addEventListener('load', function(){
               const dots = document.querySelectorAll('#skCcDots .sk-cc-dot-core');
               out.slideDomCount = track ? track.children.length : 0;
               out.dotCount = dots.length;
-              out.initialCounter = (document.getElementById('skCounter')?.textContent || '').trim();
               out.initialTransform = track ? track.style.transform : '';
               out.activeSlides = track ? track.querySelectorAll('.sk-cc-slide.is-active').length : 0;
               out.sideSlides = track ? track.querySelectorAll('.sk-cc-slide.is-side').length : 0;
-              // Click next arrow -> counter advances to 2 — 6
+              out.dot1Active = !!(dots[0] && dots[0].classList.contains('is-active'));
+              // Click next arrow -> advances to slide 2
               document.getElementById('skCcNext').click();
-              out.afterNextCounter = (document.getElementById('skCounter')?.textContent || '').trim();
               out.dot2Active = !!(dots[1] && dots[1].classList.contains('is-active'));
               // Jump to slide 5 via dot
               skCcBusy = false;
               goSkReal(4);
-              out.afterDot5Counter = (document.getElementById('skCounter')?.textContent || '').trim();
               out.dot5Active = !!(dots[4] && dots[4].classList.contains('is-active'));
               out.overflow = document.documentElement.scrollWidth - window.innerWidth;
               localStorage.clear();
@@ -9159,15 +9157,13 @@ window.addEventListener('load', function(){
                 _res146 = json.loads(_html146.unescape(_m.group(1))) if _m else None
                 if (not _res146 or not _res146.get('ok') or _res146.get('errs')
                     or not _res146.get('guestLocked')
-                    or _res146.get('slideDomCount') != 10
-                    or _res146.get('dotCount') != 6
+                    or _res146.get('dotCount', 0) < 6
+                    or _res146.get('slideDomCount') != _res146.get('dotCount', 0) + 4
                     or _res146.get('activeSlides') != 1
-                    or _res146.get('sideSlides') != 9
+                    or _res146.get('sideSlides') != _res146.get('slideDomCount', 0) - 1
                     or 'translate3d(' not in _res146.get('initialTransform', '')
-                    or not _res146.get('initialCounter', '').startswith('1')
-                    or not _res146.get('afterNextCounter', '').startswith('2')
+                    or not _res146.get('dot1Active')
                     or not _res146.get('dot2Active')
-                    or not _res146.get('afterDot5Counter', '').startswith('5')
                     or not _res146.get('dot5Active')
                     or _res146.get('overflow', 99) > 2):
                     g146_issues.append(f"実Chrome E2E(G146 {_ws146}): {_res146}")
@@ -9393,6 +9389,119 @@ window.addEventListener('load', function(){
         fail("G148: ログイン前LP『#points』見出し『WHAT YOU CAN DO / このアプリで、できること』＆ナビ統一＋実Chrome E2E (FIX-164)", "; ".join(g148_issues[:5]))
     else:
         ok("G148: ログイン前LP『#points』見出しを『WHAT YOU CAN DO / このアプリで、できること』へ刷新＆ヘッダー/フッターナビ『できること』統一＋実Chrome E2E OK (FIX-164)")
+
+    # -----------------------------------------------------------------
+    # [G149] ログイン前LP『おすすめ情報(#pickup)』元8タイトル復元・右上細線SVG矢印1本化（写真横矢印＆数字カウンター撤去）＋実Chrome E2E (FIX-165)
+    # -----------------------------------------------------------------
+    g149_issues = []
+    _pre149 = read_text('prelogin_draft.html')
+    if _pre149 != read_text('public/prelogin_draft.html'):
+        g149_issues.append("prelogin_draft.html と public/prelogin_draft.html が不一致")
+    for _tok149 in (
+        'FIX-165',
+        'コンビニの新しいセルフレジが話題に',
+        '「了解しました」vs「承知しました」',
+        '「大丈夫です」のリアルな使い分け 4選',
+        'カフェでそのまま使える注文表現 6選',
+        '駅や電車でよく聞くアナウンス特集',
+        '1位 ラーメン 44% ／ 2位 寿司 31%',
+        '待受ウィジェットで単語を毎日チェック',
+        '公式Instagramで毎日30秒の日本語リール',
+        '<polyline points="15 6 9 12 15 18"/>',
+        '<polyline points="9 6 15 12 9 18"/>',
+    ):
+        if _tok149 not in _pre149:
+            g149_issues.append(f"prelogin_draft.html に復元8タイトル/細線SVG矢印 '{_tok149}' が欠落")
+    for _ban149 in ('id="skCounter"', 'class="sk-cc-arrow"'):
+        if _ban149 in _pre149:
+            g149_issues.append(f"prelogin_draft.html に削除指定要素 '{_ban149}' が残存しています")
+
+    if CHROME_BIN and not g149_issues:
+        import http.server as _hs149, threading as _th149, html as _html149
+        _g149_inj = """<script>
+        window.__g149Errs = [];
+        window.addEventListener('error', (e) => window.__g149Errs.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: window.__g149Errs, ok: false };
+            try {
+              localStorage.setItem('haku_teacher_session', 'true');
+              localStorage.setItem('haku_current_student_id', 'haku');
+              window._skCcHover = true;
+              if (window.AppAuth) window.AppAuth.syncSessionFromStorage();
+              if (typeof syncPreloginTeacherAccess === 'function') syncPreloginTeacherAccess();
+              if (typeof positionSkCarousel === 'function') positionSkCarousel(false);
+              const track = document.getElementById('skCardsTrack');
+              const dots = document.querySelectorAll('#skCcDots .sk-cc-dot-core');
+              const prev = document.getElementById('skCcPrev');
+              const next = document.getElementById('skCcNext');
+              out.slideDomCount = track ? track.children.length : 0;
+              out.dotCount = dots.length;
+              out.hasCounter = !!document.getElementById('skCounter');
+              out.floatingArrows = document.querySelectorAll('#skCcViewport .sk-cc-arrow').length;
+              out.topArrowsHaveSvg = !!(prev && prev.querySelector('svg') && next && next.querySelector('svg'));
+              out.topNavVisible = !!(prev && getComputedStyle(prev.closest('.sk-carousel-nav')).display !== 'none');
+              // Jump to slide 8 (Instagram)
+              goSkReal(7);
+              out.dot8Active = !!(dots[7] && dots[7].classList.contains('is-active'));
+              out.overflow = document.documentElement.scrollWidth - window.innerWidth;
+              localStorage.clear();
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g149_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 500);
+        });
+        </script>"""
+        class _G149Handler(_hs149.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                rel = path.split('?', 1)[0].lstrip('/')
+                return os.path.join(REPO_ROOT, rel)
+            def do_GET(self):
+                clean = self.path.split('?', 1)[0]
+                if clean == '/prelogin_draft.html':
+                    raw = read_text('prelogin_draft.html')
+                    data = raw.replace('</body>', _g149_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200)
+                    self.send_header('Content-Type', 'text/html; charset=utf-8')
+                    self.send_header('Content-Length', str(len(data)))
+                    self.end_headers()
+                    self.wfile.write(data)
+                    return
+                super().do_GET()
+            def log_message(self, *args):
+                pass
+        _srv149 = _hs149.ThreadingHTTPServer(('127.0.0.1', 0), _G149Handler)
+        _port149 = _srv149.server_address[1]
+        _th149.Thread(target=_srv149.serve_forever, daemon=True).start()
+        try:
+            for _ws149 in ('1280,820', '390,844'):
+                with tempfile.TemporaryDirectory() as _pd149:
+                    _r = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws149}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd149}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
+                         '--virtual-time-budget=5000', '--dump-dom', f'http://127.0.0.1:{_port149}/prelogin_draft.html?__e2e_test=1'],
+                        capture_output=True, text=True, timeout=30
+                    )
+                _m = re.search(r'<div id="__g149_res__">([\s\S]*?)</div>', _r.stdout)
+                _res149 = json.loads(_html149.unescape(_m.group(1))) if _m else None
+                if (not _res149 or not _res149.get('ok') or _res149.get('errs')
+                    or _res149.get('slideDomCount') != 12
+                    or _res149.get('dotCount') != 8
+                    or _res149.get('hasCounter') is not False
+                    or _res149.get('floatingArrows') != 0
+                    or not _res149.get('topArrowsHaveSvg')
+                    or not _res149.get('topNavVisible')
+                    or not _res149.get('dot8Active')
+                    or _res149.get('overflow', 99) > 2):
+                    g149_issues.append(f"実Chrome E2E(G149 {_ws149}): {_res149}")
+        finally:
+            _srv149.shutdown()
+
+    if g149_issues:
+        fail("G149: ログイン前LP『おすすめ情報(#pickup)』元8タイトル復元・右上細線SVG矢印1本化＆数字カウンター削除＋実Chrome E2E (FIX-165)", "; ".join(g149_issues[:5]))
+    else:
+        ok("G149: ログイン前LP『おすすめ情報(#pickup)』元8タイトル全復元(12DOMスライド・8ドット)＋右上白丸細線SVG矢印1本化(写真横の浮き矢印＆数字カウンター完全削除・PC1280＆スマホ390pxはみ出し0px)＋実Chrome E2E OK (FIX-165)")
 
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
