@@ -9303,6 +9303,98 @@ window.addEventListener('load', function(){
         ok("G147: ログイン前LP『日本語アプリ 5つの特徴(#points)』案C確定デザイン（純白#FFFFFF背景・中央見出し＆旧サブコピー削除・2px濃紺下線・66px大判ナンバー＆横棒ブレット・1px細枠＋3px濃紺上線＆影なし現行四角枠・PC1280＆スマホ390pxはみ出し0px・生徒二重ロック維持）＋実Chrome E2E OK (FIX-163)")
 
     # -----------------------------------------------------------------
+    # [G148] ログイン前LP『#points』見出しを『WHAT YOU CAN DO / このアプリで、できること』＆ナビ『できること』統一＋実Chrome E2E (FIX-164)
+    # -----------------------------------------------------------------
+    g148_issues = []
+    _pre148 = read_text('prelogin_draft.html')
+    if _pre148 != read_text('public/prelogin_draft.html'):
+        g148_issues.append("prelogin_draft.html と public/prelogin_draft.html が不一致")
+    for _tok148 in (
+        '<div class="sh-eyebrow en">WHAT YOU CAN DO</div>',
+        '<h2 class="sh-marker-title jp-display">このアプリで、できること</h2>',
+        '<a href="#points" class="nav-link">できること</a>',
+        '<a href="#points">できること</a>',
+    ):
+        if _tok148 not in _pre148:
+            g148_issues.append(f"prelogin_draft.html に新見出し/ナビ '{_tok148}' が欠落")
+    for _old148 in ('5 KEY FEATURES', '>日本語アプリ 5つの特徴<'):
+        if _old148 in _pre148:
+            g148_issues.append(f"prelogin_draft.html に旧見出し '{_old148}' が残存しています")
+
+    if CHROME_BIN and not g148_issues:
+        import http.server as _hs148, threading as _th148, html as _html148
+        _g148_inj = """<script>
+        window.__g148Errs = [];
+        window.addEventListener('error', (e) => window.__g148Errs.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: window.__g148Errs, ok: false };
+            try {
+              localStorage.setItem('haku_teacher_session', 'true');
+              localStorage.setItem('haku_current_student_id', 'haku');
+              if (window.AppAuth) window.AppAuth.syncSessionFromStorage();
+              if (typeof syncPreloginTeacherAccess === 'function') syncPreloginTeacherAccess();
+              const pts = document.getElementById('points');
+              out.eyebrow = (pts?.querySelector('.sh-eyebrow')?.textContent || '').trim();
+              out.title = (pts?.querySelector('.sh-marker-title')?.textContent || '').trim();
+              out.navText = (document.querySelector('header .sk-nav a[href="#points"]')?.textContent || '').trim();
+              out.footText = (document.querySelector('footer a[href="#points"]')?.textContent || '').trim();
+              out.overflow = document.documentElement.scrollWidth - window.innerWidth;
+              localStorage.clear();
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g148_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 450);
+        });
+        </script>"""
+        class _G148Handler(_hs148.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                rel = path.split('?', 1)[0].lstrip('/')
+                return os.path.join(REPO_ROOT, rel)
+            def do_GET(self):
+                clean = self.path.split('?', 1)[0]
+                if clean == '/prelogin_draft.html':
+                    raw = read_text('prelogin_draft.html')
+                    data = raw.replace('</body>', _g148_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200)
+                    self.send_header('Content-Type', 'text/html; charset=utf-8')
+                    self.send_header('Content-Length', str(len(data)))
+                    self.end_headers()
+                    self.wfile.write(data)
+                    return
+                super().do_GET()
+            def log_message(self, *args):
+                pass
+        _srv148 = _hs148.ThreadingHTTPServer(('127.0.0.1', 0), _G148Handler)
+        _port148 = _srv148.server_address[1]
+        _th148.Thread(target=_srv148.serve_forever, daemon=True).start()
+        try:
+            with tempfile.TemporaryDirectory() as _pd148:
+                _r = subprocess.run(
+                    [CHROME_BIN, '--headless=new', '--window-size=1280,820', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                     f'--user-data-dir={_pd148}',
+                     '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
+                     '--virtual-time-budget=5000', '--dump-dom', f'http://127.0.0.1:{_port148}/prelogin_draft.html?__e2e_test=1'],
+                    capture_output=True, text=True, timeout=30
+                )
+            _m = re.search(r'<div id="__g148_res__">([\s\S]*?)</div>', _r.stdout)
+            _res148 = json.loads(_html148.unescape(_m.group(1))) if _m else None
+            if (not _res148 or not _res148.get('ok') or _res148.get('errs')
+                or _res148.get('eyebrow') != 'WHAT YOU CAN DO'
+                or _res148.get('title') != 'このアプリで、できること'
+                or _res148.get('navText') != 'できること'
+                or _res148.get('footText') != 'できること'
+                or _res148.get('overflow', 99) > 2):
+                g148_issues.append(f"実Chrome E2E(G148): {_res148}")
+        finally:
+            _srv148.shutdown()
+
+    if g148_issues:
+        fail("G148: ログイン前LP『#points』見出し『WHAT YOU CAN DO / このアプリで、できること』＆ナビ統一＋実Chrome E2E (FIX-164)", "; ".join(g148_issues[:5]))
+    else:
+        ok("G148: ログイン前LP『#points』見出しを『WHAT YOU CAN DO / このアプリで、できること』へ刷新＆ヘッダー/フッターナビ『できること』統一＋実Chrome E2E OK (FIX-164)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

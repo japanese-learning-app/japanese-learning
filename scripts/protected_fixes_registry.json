@@ -1,7 +1,7 @@
 {
   "version": "2026-12-21",
-  "min_protected_fixes": 163,
-  "min_regression_checks": 176,
+  "min_protected_fixes": 164,
+  "min_regression_checks": 177,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -982,6 +982,12 @@
       "category": "ログイン前LP『日本語アプリ 5つの特徴(#points)』案C確定デザイン反映（白背景・中央見出し＆説明文削除・66px大判ナンバー＆横棒ブレット・1px建築罫線＆現行四角枠維持）",
       "requirement": "prelogin_draft.html(+public/)の『日本語アプリ 5つの特徴(#points)』を確定案Cスタイルへ刷新し、①背景を純白(#FFFFFF)へ変更、②セクション見出し下の旧サブコピー(『調べる・読む・話す・毎日聴く・みんなで続ける。…』)を削除して『5 KEY FEATURES / 日本語アプリ 5つの特徴』を中央配置＋2px濃紺下線(#2F4066)化、③文字側を66px淡濃紺大判ナンバー(rgba(47,64,102,0.22))・32pxアクセントライン・濃紺英語ラベル・14px×2px濃紺横棒ブレット・左コピー/右ボックス統一＋1px水平罫線区切りとし、④体験ボックス(.ed-box)は現行中身そのまま＋案C白背景仕様(#FAFBFD・1px細枠・上部3px濃紺ライン・影なし・タブ1行nowrap＆min-width:0)でPC1280px/スマホ390pxはみ出し0pxおよび生徒二重ロックを維持すること",
       "automated_check": "verify_all_regressions.py:G147 (Static + PC 1280px & Mobile 390px Real Chrome Plan-C White Style Computed Check & Double-Lock E2E)"
+    },
+    {
+      "id": "FIX-164",
+      "category": "ログイン前LP『#points』セクション見出しを『WHAT YOU CAN DO / このアプリで、できること』へ刷新＆ヘッダー/フッターリンク『できること』統一",
+      "requirement": "prelogin_draft.html(+public/)の#pointsセクション見出しを『WHAT YOU CAN DO』／『このアプリで、できること』へ変更し、旧見出し『5 KEY FEATURES』『日本語アプリ 5つの特徴』を残存させず、ヘッダーナビおよびフッターナビの#pointsリンクも『できること』へ統一すること（実Chrome E2EでDOMテキスト描画・はみ出し0px・生徒二重ロックを確認）",
+      "automated_check": "verify_all_regressions.py:G148 (Static + PC 1280px Real Chrome DOM Heading & Nav Parity E2E)"
     }
   ]
 }
