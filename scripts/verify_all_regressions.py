@@ -11183,6 +11183,288 @@ window.addEventListener('load', async () => {
         ok("G163: 生徒0029(Chia shin/zh_TW/8877)・0030(Kyle/zh_TW/6688)全ファイル数字ゼロ0厳守で正式登録・oo3o/O029/全角自動補正＆誤ログイン端末自動救済・未登録ID勝手なアカウント作成完全禁止・追加/編集時Firebase Auth REST自動パスワード同期＆失敗クールダウン＋PC1280/スマホ360px実Chrome E2E OK (FIX-179)")
 
     # -----------------------------------------------------------------
+    # [G164] ログイン前LP What You Can Do Point 01『もしかしてこれ？』結果枠(#hwResultPanel)の左オレンジ線除去＋実Chrome E2E (FIX-180)
+    # -----------------------------------------------------------------
+    g164_issues = []
+    _pre164 = read_text('prelogin_draft.html')
+    if _pre164 != read_text('public/prelogin_draft.html'):
+        g164_issues.append("prelogin_draft.html と public/prelogin_draft.html が不一致")
+    for _tok164 in (
+        'FIX-180',
+        '#hwResultPanel, #hwResultPanel.is-hit { box-shadow: none; }',
+    ):
+        if _tok164 not in _pre164:
+            g164_issues.append(f"prelogin_draft.html に '{_tok164}' が欠落")
+
+    if CHROME_BIN and not g164_issues:
+        import http.server as _hs164, threading as _th164, html as _html164
+        _g164_inj = """<script>
+        window.__g164Errs = [];
+        window.addEventListener('error', (e) => window.__g164Errs.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: window.__g164Errs, ok: false };
+            try {
+              localStorage.setItem('haku_teacher_session', 'true');
+              localStorage.setItem('haku_current_student_id', 'haku');
+              if (window.AppAuth) window.AppAuth.syncSessionFromStorage();
+              if (typeof syncPreloginTeacherAccess === 'function') syncPreloginTeacherAccess();
+
+              const panel = document.getElementById('hwResultPanel');
+              panel.style.transition = 'none';
+              showHwWritingPhase(2);
+              const wStyle = getComputedStyle(panel);
+              out.writingBoxShadow = wStyle.boxShadow;
+
+              selectHwCandidate('旅');
+              const dStyle = getComputedStyle(panel);
+              out.doneHasHit = panel.classList.contains('is-hit');
+              out.donePhase = panel.getAttribute('data-hw-phase');
+              out.maybeLabel = (document.querySelector('#hwDoneState .hw-maybe-label')?.textContent || '').trim();
+              out.doneBoxShadowImmediate = dStyle.boxShadow;
+              out.doneBoxShadow = dStyle.boxShadow;
+              out.doneBorderLeftColor = dStyle.borderLeftColor;
+              out.doneBorderLeftWidth = dStyle.borderLeftWidth;
+              out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+              localStorage.clear();
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g164_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 500);
+        });
+        </script>"""
+        class _G164Handler(_hs164.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                rel = path.split('?', 1)[0].lstrip('/')
+                return os.path.join(REPO_ROOT, rel)
+            def do_GET(self):
+                clean = self.path.split('?', 1)[0]
+                if clean == '/prelogin_draft.html':
+                    raw = read_text('prelogin_draft.html')
+                    data = raw.replace('</body>', _g164_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200)
+                    self.send_header('Content-Type', 'text/html; charset=utf-8')
+                    self.send_header('Content-Length', str(len(data)))
+                    self.end_headers()
+                    self.wfile.write(data)
+                    return
+                super().do_GET()
+            def log_message(self, *args):
+                pass
+        _srv164 = _hs164.ThreadingHTTPServer(('127.0.0.1', 0), _G164Handler)
+        _port164 = _srv164.server_address[1]
+        _th164.Thread(target=_srv164.serve_forever, daemon=True).start()
+        try:
+            for _ws164 in ('1280,820', '390,844'):
+                with tempfile.TemporaryDirectory() as _pd164:
+                    _r = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws164}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd164}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP api.fontshare.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                         '--virtual-time-budget=5000', '--dump-dom', f'http://127.0.0.1:{_port164}/prelogin_draft.html?__e2e_test=1'],
+                        capture_output=True, text=True, timeout=30
+                    )
+                _m = re.search(r'<div id="__g164_res__">([\s\S]*?)</div>', _r.stdout)
+                _res164 = json.loads(_html164.unescape(_m.group(1))) if _m else None
+                if (not _res164 or not _res164.get('ok') or _res164.get('errs')
+                    or _res164.get('writingBoxShadow') != 'none'
+                    or not _res164.get('doneHasHit')
+                    or _res164.get('donePhase') != 'done'
+                    or _res164.get('maybeLabel') != 'もしかしてこれ？'
+                    or _res164.get('doneBoxShadowImmediate') != 'none'
+                    or _res164.get('doneBoxShadow') != 'none'
+                    or _res164.get('doneBorderLeftColor') != 'rgb(47, 64, 102)'
+                    or _res164.get('overflow', 99) > 2):
+                    g164_issues.append(f"実Chrome E2E(G164 {_ws164}): {_res164}")
+        finally:
+            _srv164.shutdown()
+
+    if g164_issues:
+        fail("G164: What You Can Do Point 01『もしかしてこれ？』結果枠(#hwResultPanel)の左オレンジ線除去＋実Chrome E2E (FIX-180)", "; ".join(g164_issues[:5]))
+    else:
+        ok("G164: What You Can Do Point 01『もしかしてこれ？』結果枠(#hwResultPanel)の左オレンジ線(inset box-shadow)を完全除去しネイビー外枠維持(PC1280/スマホ390pxはみ出し0px)＋実Chrome E2E OK (FIX-180)")
+
+    # -----------------------------------------------------------------
+    # [G165] ホーム検索窓下クイック辞書ドロップダウン(S3 680px角四角)＆辞書縦リスト(案2-A)刷新＆単一言語表示統一＋実Chrome E2E (FIX-181)
+    # -----------------------------------------------------------------
+    g165_issues = []
+    _app165 = read_text('app.html')
+    _dict165 = read_text('dictionary.html')
+    _sd165 = read_text('js/smart_dictionary.js')
+    if _app165 != read_text('public/app.html'):
+        g165_issues.append("app.html と public/app.html が不一致")
+    if _dict165 != read_text('public/dictionary.html'):
+        g165_issues.append("dictionary.html と public/dictionary.html が不一致")
+    if _sd165 != read_text('public/js/smart_dictionary.js'):
+        g165_issues.append("js/smart_dictionary.js と public/js/smart_dictionary.js が不一致")
+    for _tok165 in ('id="dp-dict-quick-dropdown"', 'id="dp-quick-dict-modal"', 'width: min(680px', 'border-radius: 0;', 'dpOnHeaderSearchInput'):
+        if _tok165 not in _app165:
+            g165_issues.append(f"app.html にFIX-181必須要素 '{_tok165}' が欠落")
+    for _tok165d in ('flex-direction: column;', 'getEntrySingleLangInfo', 'results-lang-note', 'dict-star-btn'):
+        if _tok165d not in _dict165:
+            g165_issues.append(f"dictionary.html にFIX-181必須要素 '{_tok165d}' が欠落")
+    for _tok165s in ('function detectDisplayLangForQuery(', 'function getSingleLangMeanings(', 'function getLoadedLangPack('):
+        if _tok165s not in _sd165:
+            g165_issues.append(f"js/smart_dictionary.js にFIX-181必須関数 '{_tok165s}' が欠落")
+
+    if CHROME_BIN and not g165_issues:
+        import http.server as _hs165, threading as _th165, html as _html165
+        _g165_app_inj = """<script>
+        window.__g165Errs = [];
+        window.addEventListener('error', (e) => window.__g165Errs.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          const waitReady = (tries) => {
+            if (typeof DICT_DATA === 'undefined' && tries < 40) {
+              setTimeout(() => waitReady(tries + 1), 100);
+              return;
+            }
+            const out = { errs: window.__g165Errs, ok: false };
+            try {
+              localStorage.setItem('haku_dict_display_lang', 'en');
+              const inp = document.getElementById('dp-header-search-input');
+              inp.value = '犬';
+              dpOnHeaderSearchInput();
+              setTimeout(() => {
+                try {
+                  const dd = document.getElementById('dp-dict-quick-dropdown');
+                  const rDd = dd ? dd.getBoundingClientRect() : null;
+                  const rows = dd ? Array.from(dd.querySelectorAll('.dp-qd-row')) : [];
+                  const viewAll = document.getElementById('dp-qd-view-all-link');
+                  out.isOpen = !!(dd && dd.classList.contains('is-open'));
+                  out.ddWidth = rDd ? Math.round(rDd.width) : 0;
+                  out.ddRadius = dd ? getComputedStyle(dd).borderTopLeftRadius : '';
+                  out.rowCount = rows.length;
+                  out.viewAllHref = viewAll ? viewAll.getAttribute('href') : '';
+                  out.firstRowText = rows[0] ? rows[0].textContent.trim() : '';
+                  out.hasNoFrNoise = !/\bFR:\b|chien/.test(out.firstRowText);
+                  if (rows[0]) rows[0].click();
+                  const modal = document.getElementById('dp-quick-dict-modal');
+                  out.detailOpen = !!(modal && modal.classList.contains('is-open'));
+                  out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+                  out.ok = true;
+                } catch (e) { out.errs.push(String(e)); }
+                const d = document.createElement('div'); d.id = '__g165_app_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+              }, 350);
+            } catch (e) {
+              out.errs.push(String(e));
+              const d = document.createElement('div'); d.id = '__g165_app_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+            }
+          };
+          setTimeout(() => waitReady(0), 250);
+        });
+        </script>"""
+
+        _g165_dict_inj = """<script>
+        window.__g165DictErrs = [];
+        window.addEventListener('error', (e) => window.__g165DictErrs.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: window.__g165DictErrs, ok: false };
+            try {
+              // 1) English student searching "犬" -> vertical list, zero badge/speaker overlap, single-language English only
+              localStorage.setItem('haku_dict_display_lang', 'en');
+              if (window.SmartDictionary) window.SmartDictionary.setPreferredLang('en');
+              quickSearch('犬');
+              const cards = Array.from(document.querySelectorAll('#dict-grid .dict-card'));
+              out.cardCount = cards.length;
+              if (cards.length >= 2) {
+                const r0 = cards[0].getBoundingClientRect();
+                const r1 = cards[1].getBoundingClientRect();
+                out.isVertical = (r1.top >= r0.bottom - 1 && Math.abs(r1.left - r0.left) <= 2);
+                const badgeEl = cards[0].querySelector('.dict-level-badge');
+                const ttsBtns = Array.from(cards[0].querySelectorAll('.dict-tts-btn')).filter(b => b.getBoundingClientRect().width > 0);
+                if (badgeEl && ttsBtns[0]) {
+                  const rb = badgeEl.getBoundingClientRect();
+                  const rt = ttsBtns[0].getBoundingClientRect();
+                  out.badgeOverlap = !(rb.right <= rt.left + 1 || rt.right <= rb.left + 1 || rb.bottom <= rt.top + 1 || rt.bottom <= rb.top + 1);
+                } else {
+                  out.badgeOverlap = false;
+                }
+                const c0Txt = cards[0].textContent || '';
+                out.enOnlyNoForeign = (c0Txt.indexOf('dog') >= 0 && c0Txt.indexOf('chien') < 0 && c0Txt.indexOf('FR:') < 0 && c0Txt.indexOf('台灣:') < 0);
+              }
+              out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+
+              // 2) Taiwan student searching "dog" (English query) -> auto-switches display to English
+              if (window.SmartDictionary) window.SmartDictionary.setPreferredLang('zh_TW');
+              quickSearch('dog');
+              out.dogDisplayLang = typeof currentDisplayLang !== 'undefined' ? currentDisplayLang : '';
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g165_dict_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 600);
+        });
+        </script>"""
+
+        class _G165Handler(_hs165.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                rel = path.split('?', 1)[0].lstrip('/')
+                return os.path.join(REPO_ROOT, rel)
+            def do_GET(self):
+                clean = self.path.split('?', 1)[0]
+                if clean == '/app.html':
+                    data = read_text('app.html').replace('</body>', _g165_app_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                if clean == '/dictionary.html':
+                    data = read_text('dictionary.html').replace('</body>', _g165_dict_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                super().do_GET()
+            def log_message(self, *args): pass
+
+        _srv165 = _hs165.ThreadingHTTPServer(('127.0.0.1', 0), _G165Handler)
+        _port165 = _srv165.server_address[1]
+        _th165.Thread(target=_srv165.serve_forever, daemon=True).start()
+        try:
+            for _ws165 in ('1280,820', '360,800'):
+                _is_pc165 = _ws165.startswith('1280')
+                with tempfile.TemporaryDirectory() as _pd165:
+                    _r_app = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws165}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd165}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                         '--virtual-time-budget=6000', '--dump-dom', f'http://127.0.0.1:{_port165}/app.html?__e2e_test=1'],
+                        capture_output=True, text=True, timeout=30
+                    )
+                _ma = re.search(r'<div id="__g165_app_res__">([\s\S]*?)</div>', _r_app.stdout)
+                _ra = json.loads(_html165.unescape(_ma.group(1))) if _ma else None
+                if (not _ra or not _ra.get('ok') or _ra.get('errs')
+                    or not _ra.get('isOpen')
+                    or not (5 <= _ra.get('rowCount', 0) <= 10)
+                    or _ra.get('ddRadius') != '0px'
+                    or (_is_pc165 and not (560 <= _ra.get('ddWidth', 0) <= 684))
+                    or not str(_ra.get('viewAllHref', '')).startswith('dictionary.html?q=')
+                    or not _ra.get('hasNoFrNoise')
+                    or not _ra.get('detailOpen')
+                    or _ra.get('overflow', 99) > 2):
+                    g165_issues.append(f"実Chrome E2E app.html(G165 {_ws165}): {_ra}")
+
+                with tempfile.TemporaryDirectory() as _pd165d:
+                    _r_dict = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws165}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd165d}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                         '--virtual-time-budget=6000', '--dump-dom', f'http://127.0.0.1:{_port165}/dictionary.html?__e2e_test=1'],
+                        capture_output=True, text=True, timeout=30
+                    )
+                _md = re.search(r'<div id="__g165_dict_res__">([\s\S]*?)</div>', _r_dict.stdout)
+                _rd = json.loads(_html165.unescape(_md.group(1))) if _md else None
+                if (not _rd or not _rd.get('ok') or _rd.get('errs')
+                    or _rd.get('cardCount', 0) < 5
+                    or not _rd.get('isVertical')
+                    or _rd.get('badgeOverlap')
+                    or not _rd.get('enOnlyNoForeign')
+                    or _rd.get('dogDisplayLang') != 'en'
+                    or _rd.get('overflow', 99) > 2):
+                    g165_issues.append(f"実Chrome E2E dictionary.html(G165 {_ws165}): {_rd}")
+        finally:
+            _srv165.shutdown()
+
+    if g165_issues:
+        fail("G165: ホーム検索窓下680px角四角ドロップダウン＆辞書縦リスト(案2-A)刷新＆単一言語表示統一＋実Chrome E2E (FIX-181)", "; ".join(g165_issues[:5]))
+    else:
+        ok("G165: ホーム検索窓下クイック辞書ドロップダウン(S3 680px角四角・5〜8件・一覧へ→フッター・詳細モーダル)＆dictionary.html案2-A縦リスト(濃紺インク統一・バッジ重なり0px)＆生徒設定/検索言語の単一言語表示(PC1280/スマホ360pxはみ出し0px)＋実Chrome E2E OK (FIX-181)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

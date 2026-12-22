@@ -1527,6 +1527,71 @@
     }
   }
 
+  function getLoadedLangPack(langCode) {
+    const norm = normalizeLangCode(langCode || getActiveStudentLang());
+    return _langPackCache.get(norm) || null;
+  }
+
+  function detectDisplayLangForQuery(rawQ, langFilter, opts) {
+    const studentLang = normalizeLangCode((opts && opts.studentLang) || getActiveStudentLang());
+    const lf = String(langFilter || 'all').toLowerCase();
+    if (lf === 'en') return 'en';
+    if (lf === 'fr') return 'fr';
+    if (lf === 'zh') {
+      return (studentLang === 'zh_TW' || studentLang === 'zh_CN' || studentLang === 'zh_HK') ? studentLang : 'zh_TW';
+    }
+    const q = String(rawQ || '').trim();
+    if (!q) return studentLang;
+    // Script-based automatic detection
+    if (/[\uAC00-\uD7AF\u3130-\u318F]/.test(q)) return 'ko';
+    if (/[\u0E00-\u0E7F]/.test(q)) return 'th';
+    if (/[ăâđêôơưàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]/i.test(q) && /[ăđơưảãạằắẳẵặầấẩẫậẻẽẹềếểễệỉĩịỏõọồốổỗộờớởỡợủũụừứửữựỳỷỹỵ]/i.test(q)) return 'vi';
+    if (/[àâçéèêëîïôùûüÿœæ]/i.test(q)) return 'fr';
+    if (/[ñ¿¡]/i.test(q)) return 'es';
+    if (/[äöüß]/i.test(q)) return 'de';
+    // Hiragana / Katakana -> Japanese query -> show student's setting language
+    if (/[\u3040-\u309f\u30a0-\u30ff]/.test(q)) return studentLang;
+    // Pure CJK kanji: if caller noted it matched Chinese only (not Japanese headword), show zh; otherwise studentLang
+    if (/[\u4e00-\u9fff々]/.test(q)) {
+      if (opts && opts.matchedZhOnly) {
+        return (studentLang === 'zh_TW' || studentLang === 'zh_CN' || studentLang === 'zh_HK') ? studentLang : 'zh_TW';
+      }
+      return studentLang;
+    }
+    // Latin script query (could be Romaji, English, French, Spanish, German, Indonesian, Vietnamese)
+    if (/[a-zA-Z]/.test(q)) {
+      if (opts && opts.matchedJaRomaji) return studentLang;
+      if (opts && opts.matchedStudentPack) return studentLang;
+      if (opts && opts.matchedFrOnly) return 'fr';
+      if (opts && opts.matchedEn) return 'en';
+      return (studentLang === 'fr' || studentLang === 'es' || studentLang === 'de' || studentLang === 'id' || studentLang === 'vi') ? studentLang : 'en';
+    }
+    return studentLang;
+  }
+
+  function getSingleLangMeanings(entry, displayLang) {
+    const lang = normalizeLangCode(displayLang || getActiveStudentLang());
+    const enList = (entry && Array.isArray(entry.m)) ? entry.m.filter(Boolean) : [];
+    if (lang === 'en') {
+      return { meanings: enList, lang: 'en', isFallbackEn: false };
+    }
+    const tr = getTranslationSync(entry && entry.w, entry, lang);
+    if (tr && tr.trim()) {
+      const parts = tr
+        .split(/\s*(?:\/|／|;|；)\s*/)
+        .map(s => s.trim())
+        .filter(Boolean);
+      const unique = [];
+      for (let i = 0; i < parts.length; i++) {
+        if (unique.indexOf(parts[i]) < 0) unique.push(parts[i]);
+      }
+      if (unique.length > 0) {
+        return { meanings: unique, lang: lang, isFallbackEn: false };
+      }
+    }
+    return { meanings: enList, lang: 'en', isFallbackEn: true };
+  }
+
   window.SmartDictionary = {
     version: '2.0.0',
     SUPPORTED_LANGS: SUPPORTED_LANGS,
@@ -1537,6 +1602,9 @@
     getActiveStudentLang: getActiveStudentLang,
     setPreferredLang: setPreferredLang,
     loadLanguagePack: loadLanguagePack,
+    getLoadedLangPack: getLoadedLangPack,
+    detectDisplayLangForQuery: detectDisplayLangForQuery,
+    getSingleLangMeanings: getSingleLangMeanings,
     getTranslationSync: getTranslationSync,
     getTranslationAsync: getTranslationAsync,
     isSafeJapaneseTerm: isSafeJapaneseTerm,

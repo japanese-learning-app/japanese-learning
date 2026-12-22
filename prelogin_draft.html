@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <style>
     /* ============================================================
-       OFFICIAL NAVY DESIGN SYSTEM — 日本語アプリ暫定版 (FIX-161 / FIX-162 / FIX-165 / FIX-170 / FIX-171 / FIX-172 / FIX-173)
+       OFFICIAL NAVY DESIGN SYSTEM — 日本語アプリ暫定版 (FIX-161 / FIX-162 / FIX-165 / FIX-170 / FIX-171 / FIX-172 / FIX-173 / FIX-180)
        ============================================================ */
     :root {
       --brand: #2F4066;
@@ -524,6 +524,8 @@
       transition: border-color 0.25s, box-shadow 0.25s; min-width: 0;
     }
     .hw-result-panel.is-hit { border-color: var(--orig-navy); box-shadow: 4px 0 0 var(--orig-accent) inset; }
+    /* FIX-180: Point 01 手書き検索「もしかしてこれ？」枠の左オレンジ線を除去 */
+    #hwResultPanel, #hwResultPanel.is-hit { box-shadow: none; }
     .hw-state { display: none; }
     .hw-state.is-show { display: block; animation: fadeSlide 0.24s var(--ease); }
 

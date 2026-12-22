@@ -7209,6 +7209,418 @@ body.dp-has-teacher-session.dp-preview-student-before #dp-draft-prelogin-stage {
   }
 }
 
+/* ==========================================================================
+   FIX-181: ホーム検索窓下クイック辞書ドロップダウン（S3 × 幅B 680px × 角四角 × 濃紺インク統一 × 単一言語表示）
+   ========================================================================== */
+.dp-hdr-main {
+  position: relative;
+}
+#dp-dict-quick-dropdown {
+  display: none;
+  position: absolute;
+  top: calc(100% + 1px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(680px, calc(100vw - 24px));
+  background: #FFFFFF;
+  border: 1px solid #C5CEDD;
+  border-top: 2px solid #2F4066;
+  border-radius: 0;
+  box-shadow: 0 20px 46px rgba(24, 29, 39, 0.14);
+  z-index: 420;
+  overflow: hidden;
+  text-align: left;
+  box-sizing: border-box;
+}
+#dp-dict-quick-dropdown.is-open {
+  display: block;
+}
+.dp-qd-inner {
+  padding: 10px 16px 0;
+  max-height: min(64vh, 430px);
+  overflow-y: auto;
+}
+.dp-qd-colhead {
+  display: grid;
+  grid-template-columns: 158px 128px minmax(0, 1fr) 104px;
+  gap: 12px;
+  padding: 0 4px 7px;
+  border-bottom: 1px solid #2F4066;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #667085;
+  text-transform: uppercase;
+  user-select: none;
+}
+.dp-qd-colhead-right {
+  text-align: right;
+}
+.dp-qd-row {
+  display: grid;
+  grid-template-columns: 158px 128px minmax(0, 1fr) 104px;
+  gap: 12px;
+  align-items: center;
+  padding: 9px 4px;
+  border-bottom: 1px solid #EDF0F5;
+  cursor: pointer;
+  background: #FFFFFF;
+  transition: background-color 0.12s ease;
+}
+.dp-qd-row:last-child {
+  border-bottom: none;
+}
+.dp-qd-row:hover {
+  background: #F7F9FC;
+}
+.dp-qd-word {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #181D27;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dp-qd-reading {
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: #4D648D;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dp-qd-meaning {
+  font-size: 0.8rem;
+  color: #344054;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dp-qd-qmark {
+  background: #EEF2F8;
+  color: #2F4066;
+  padding: 0 2px;
+  border-radius: 2px;
+}
+.dp-qd-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
+}
+.dp-qd-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 3px 6px;
+  border-radius: 2px;
+  white-space: nowrap;
+  letter-spacing: 0.03em;
+}
+.dp-qd-tag.lv-N5 { background: #EAF7F5; color: #0E877D; border: 1px solid #A7DCD7; }
+.dp-qd-tag.lv-N4 { background: #EBF6F9; color: #18869C; border: 1px solid #A9D9E4; }
+.dp-qd-tag.lv-N3 { background: #EEF2F8; color: #43587D; border: 1px solid #C0CCE0; }
+.dp-qd-tag.lv-N2 { background: #F2EEF9; color: #664A94; border: 1px solid #D5C8EB; }
+.dp-qd-tag.lv-N1 { background: #F9EEF2; color: #9E425D; border: 1px solid #E8C4D0; }
+.dp-qd-tag.lv-lesson { background: #EEF2F8; color: #2F4066; border: 1px solid #C5CEDD; }
+.dp-qd-ghost-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 2px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #667085;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+  transition: all 0.14s ease;
+}
+.dp-qd-ghost-btn:hover {
+  background: #EEF2F8;
+  color: #2F4066;
+  border-color: #C5CEDD;
+}
+.dp-qd-ghost-btn.is-saved {
+  color: #D97706;
+}
+.dp-qd-ghost-btn.is-saved:hover {
+  background: #FFFBEB;
+  border-color: #FDE68A;
+  color: #B45309;
+}
+.dp-qd-footer-wrap {
+  background: #F5F7FA;
+  border-top: 1px solid #DDE2EB;
+  transition: background-color 0.14s ease;
+}
+.dp-qd-footer-wrap:hover {
+  background: #EAEFF7;
+}
+.dp-qd-footer-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 16px;
+  background: transparent;
+  color: #2F4066;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.79rem;
+  font-weight: 700;
+  text-align: left;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+.dp-qd-footer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #2F4066;
+  color: #FFFFFF;
+  padding: 5px 13px;
+  border-radius: 2px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.dp-qd-empty {
+  padding: 20px 16px;
+  text-align: center;
+  font-size: 0.82rem;
+  color: #667085;
+}
+.dp-qd-mob-meta {
+  display: none;
+}
+
+/* ホーム検索クイック詳細モーダル（濃紺インク統一・単一言語） */
+#dp-quick-dict-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(24, 29, 39, 0.45);
+  z-index: 950;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  box-sizing: border-box;
+}
+#dp-quick-dict-modal.is-open {
+  display: flex;
+}
+.dp-qdm-box {
+  background: #FFFFFF;
+  border: 1px solid #C5CEDD;
+  border-top: 3px solid #2F4066;
+  border-radius: 2px;
+  width: 100%;
+  max-width: 500px;
+  max-height: 84vh;
+  overflow-y: auto;
+  padding: 24px 24px 20px;
+  position: relative;
+  box-shadow: 0 24px 60px rgba(24, 29, 39, 0.22);
+  box-sizing: border-box;
+}
+.dp-qdm-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 30px;
+  height: 30px;
+  border: 1px solid #DDE2EB;
+  background: #FFFFFF;
+  color: #475467;
+  border-radius: 2px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.dp-qdm-close:hover {
+  background: #F4F6F9;
+  color: #181D27;
+}
+.dp-qdm-word {
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: #181D27;
+  line-height: 1.2;
+  padding-right: 36px;
+}
+.dp-qdm-reading {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #4D648D;
+  margin-top: 3px;
+}
+.dp-qdm-tags {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.dp-qdm-meanings {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #DDE2EB;
+}
+.dp-qdm-section-lbl {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #667085;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.dp-qdm-meaning-item {
+  display: flex;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px solid #F1F3F7;
+  font-size: 0.94rem;
+  color: #181D27;
+  line-height: 1.5;
+}
+.dp-qdm-meaning-item:last-child {
+  border-bottom: none;
+}
+.dp-qdm-num {
+  color: #667085;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding-top: 2px;
+  flex-shrink: 0;
+}
+.dp-qdm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid #DDE2EB;
+}
+.dp-qdm-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #2F4066;
+  color: #FFFFFF;
+  border: 1px solid #2F4066;
+  border-radius: 2px;
+  padding: 8px 14px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+}
+.dp-qdm-btn-primary:hover {
+  background: #22304F;
+}
+.dp-qdm-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #FFFFFF;
+  color: #2F4066;
+  border: 1px solid #C5CEDD;
+  border-radius: 2px;
+  padding: 8px 13px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+}
+.dp-qdm-btn-outline:hover {
+  border-color: #2F4066;
+  background: #F7F9FC;
+}
+.dp-qdm-btn-outline.is-saved {
+  background: #FFFBEB;
+  border-color: #F59E0B;
+  color: #B45309;
+}
+
+@media (max-width: 767px) {
+  #dp-dict-quick-dropdown {
+    left: 10px;
+    right: 10px;
+    transform: none;
+    width: auto;
+    max-width: calc(100vw - 20px);
+  }
+  .dp-qd-inner {
+    padding: 8px 10px 0;
+    max-height: 62vh;
+  }
+  .dp-qd-colhead {
+    display: none;
+  }
+  .dp-qd-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 2px;
+  }
+  .dp-qd-word,
+  .dp-qd-reading,
+  .dp-qd-meaning,
+  .dp-qd-actions .dp-qd-tag {
+    display: none;
+  }
+  .dp-qd-mob-meta {
+    display: block;
+    min-width: 0;
+    flex: 1;
+  }
+  .dp-qd-mob-top {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .dp-qd-mob-w {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #181D27;
+  }
+  .dp-qd-mob-r {
+    font-size: 0.74rem;
+    font-weight: 500;
+    color: #4D648D;
+  }
+  .dp-qd-mob-m {
+    font-size: 0.78rem;
+    color: #475467;
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .dp-qd-footer-btn {
+    padding: 10px 12px;
+    font-size: 0.74rem;
+  }
+  .dp-qd-footer-pill {
+    padding: 4px 10px;
+    font-size: 0.69rem;
+  }
+}
+
 </style>
 </head>
 <body class="dp-general-mode">
@@ -7438,7 +7850,7 @@ body.dp-has-teacher-session.dp-preview-student-before #dp-draft-prelogin-stage {
 
     <form class="dp-search-form" onsubmit="event.preventDefault(); dpHeaderWordSearch(); return false;">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#283655" stroke-width="2.1" style="flex-shrink:0;"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input id="dp-header-search-input" type="search" enterkeyhint="search" onfocus="if(window.SmartDictionary&&window.SmartDictionary.loadLanguagePack){window.SmartDictionary.loadLanguagePack(window.SmartDictionary.getActiveStudentLang());}" placeholder="単語検索（日本語・読み方・英語で検索）" />
+      <input id="dp-header-search-input" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" onfocus="dpOnHeaderSearchFocus();" oninput="dpOnHeaderSearchInput();" onkeydown="if(event.key==='Escape'){dpCloseQuickDict();}" placeholder="単語検索（日本語・読み方・英語で検索）" />
       <div class="dp-search-icons">
         <button type="button" id="dp-search-ico-hand" disabled aria-disabled="true" title="手書き漢字検索（準備中）" class="dp-cs-icon-btn">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
@@ -7452,6 +7864,9 @@ body.dp-has-teacher-session.dp-preview-student-before #dp-draft-prelogin-stage {
       </div>
       <button type="submit" class="dp-search-submit" data-dp-i18n="btnSearch">検索</button>
     </form>
+
+    <!-- 検索窓下クイック辞書ドロップダウン（FIX-181: S3 680px角四角×濃紺インク統一×単一言語表示） -->
+    <div id="dp-dict-quick-dropdown" role="region" aria-label="辞書クイック検索候補"></div>
 
     <div class="dp-hdr-right">
       <!-- リアルタイム件数同期ミラー（ヘッダーに余計なボタンを出さず、マイページ/E2Eと完全同期） -->
@@ -7536,6 +7951,11 @@ body.dp-has-teacher-session.dp-preview-student-before #dp-draft-prelogin-stage {
     </div>
   </nav>
 </header>
+
+<!-- クイック辞書 詳細モーダル（FIX-181: 濃紺インク統一・単一言語） -->
+<div id="dp-quick-dict-modal" onclick="if(event.target===this) dpCloseQuickDictDetail();">
+  <div class="dp-qdm-box" id="dp-quick-dict-modal-box"></div>
+</div>
 
 <!-- Main 6-Tab Workspace -->
 <main class="dp-stage">
@@ -9995,7 +10415,7 @@ body.dp-has-teacher-session.dp-preview-student-before #dp-draft-prelogin-stage {
 <script src="database/jlpt_vocab_all.js?v=7731316630" async fetchpriority="low"></script>
 <script src="database/modern_slang_data.js?v=3164144553"></script>
 <script src="database/dictionary_data.js?v=3065855040" async fetchpriority="low"></script>
-<script src="js/smart_dictionary.js?v=5091025482"></script>
+<script src="js/smart_dictionary.js?v=4239060969"></script>
 <script src="js/data.js?v=5831841920"></script>
 <script src="auth.js?v=5310075490"></script>
 <script src="user_progress.js?v=0240979249"></script>
@@ -23309,6 +23729,487 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     const q = inp ? inp.value.trim() : '';
     window.location.href = q ? ('dictionary.html?q=' + encodeURIComponent(q)) : 'dictionary.html';
   };
+
+  /* ===== FIX-181: ホーム検索窓下クイック辞書ドロップダウン（S3 680px角四角×単一言語） ===== */
+  (function initDpQuickDict() {
+    const ROMAJI_MAP = {
+      a:'あ',i:'い',u:'う',e:'え',o:'お',
+      ka:'か',ki:'き',ku:'く',ke:'け',ko:'こ',
+      sa:'さ',shi:'し',si:'し',su:'す',se:'せ',so:'そ',
+      ta:'た',chi:'ち',ti:'ち',tsu:'つ',tu:'つ',te:'て',to:'と',
+      na:'な',ni:'に',nu:'ぬ',ne:'ね',no:'の',
+      ha:'は',hi:'ひ',fu:'ふ',hu:'ふ',he:'へ',ho:'ほ',
+      ma:'ま',mi:'み',mu:'む',me:'め',mo:'も',
+      ya:'や',yu:'ゆ',yo:'よ',
+      ra:'ら',ri:'り',ru:'る',re:'れ',ro:'ろ',
+      wa:'わ',wo:'を',n:'ん',nn:'ん',
+      ga:'が',gi:'ぎ',gu:'ぐ',ge:'げ',go:'ご',
+      za:'ざ',ji:'じ',zi:'じ',zu:'ず',ze:'ぜ',zo:'ぞ',
+      da:'だ',di:'ぢ',du:'づ',de:'で',do:'ど',
+      ba:'ば',bi:'び',bu:'ぶ',be:'べ',bo:'ぼ',
+      pa:'ぱ',pi:'ぴ',pu:'ぷ',pe:'ぺ',po:'ぽ',
+      kya:'きゃ',kyu:'きゅ',kyo:'きょ',
+      sha:'しゃ',shu:'しゅ',sho:'しょ',sya:'しゃ',syu:'しゅ',syo:'しょ',
+      cha:'ちゃ',chu:'ちゅ',cho:'ちょ',tya:'ちゃ',tyu:'ちゅ',tyo:'ちょ',
+      nya:'にゃ',nyu:'にゅ',nyo:'にょ',
+      hya:'ひゃ',hyu:'ひゅ',hyo:'ひょ',
+      mya:'みゃ',myu:'みゅ',myo:'みょ',
+      rya:'りゃ',ryu:'りゅ',ryo:'りょ',
+      gya:'ぎゃ',gyu:'ぎゅ',gyo:'ぎょ',
+      ja:'じゃ',ju:'じゅ',jo:'じょ',zya:'じゃ',zyu:'じゅ',zyo:'じょ'
+    };
+
+    function toHiraFromRomaji(text) {
+      const str = String(text || '').toLowerCase();
+      let res = '';
+      let i = 0;
+      while (i < str.length) {
+        let hit = false;
+        for (let len = 4; len >= 1; len--) {
+          if (i + len <= str.length) {
+            const ch = str.substr(i, len);
+            if (ROMAJI_MAP[ch]) { res += ROMAJI_MAP[ch]; i += len; hit = true; break; }
+          }
+        }
+        if (!hit) {
+          if (i + 1 < str.length && str[i] === str[i + 1] && /[bcdfghjklmnpqrstvwxyz]/.test(str[i]) && str[i] !== 'n') {
+            res += 'っ'; i++;
+          } else {
+            res += str[i]; i++;
+          }
+        }
+      }
+      return res;
+    }
+
+    function kataToHira(s) {
+      return String(s || '').replace(/[\u30a1-\u30f6]/g, m => String.fromCharCode(m.charCodeAt(0) - 0x60));
+    }
+
+    function qdEsc(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function qdHighlight(text, q) {
+      const safe = qdEsc(text);
+      if (!q) return safe;
+      const low = text.toLowerCase();
+      const idx = low.indexOf(q.toLowerCase());
+      if (idx < 0) return safe;
+      return qdEsc(text.slice(0, idx))
+        + '<span class="dp-qd-qmark">' + qdEsc(text.slice(idx, idx + q.length)) + '</span>'
+        + qdEsc(text.slice(idx + q.length));
+    }
+
+    function qdBadgeHtml(level) {
+      if (!level) return '';
+      if (level === '授業' || /^N[1-5]$/.test(level)) {
+        const cls = level === '授業' ? 'lv-lesson' : ('lv-' + level);
+        return '<span class="dp-qd-tag ' + cls + '">' + qdEsc(level) + '</span>';
+      }
+      return '';
+    }
+
+    let _qdTimer = null;
+    let _qdPollTimer = null;
+    let _qdLastEntries = [];
+    let _qdLastDisplayLang = 'en';
+    let _qdLastQuery = '';
+    let _qdCurrentDetailEntry = null;
+
+    function getActiveStudentLangSafe() {
+      if (window.SmartDictionary && typeof window.SmartDictionary.getActiveStudentLang === 'function') {
+        return window.SmartDictionary.getActiveStudentLang();
+      }
+      return 'en';
+    }
+
+    function searchDictEntries(rawQ) {
+      const db = (typeof DICT_DATA !== 'undefined' && Array.isArray(DICT_DATA)) ? DICT_DATA : null;
+      if (!db) return null;
+      const qLower = rawQ.toLowerCase();
+      const hiraQ = kataToHira(toHiraFromRomaji(qLower));
+      const hasKanaHira = /[\u3040-\u309f]/.test(hiraQ) && hiraQ !== qLower;
+      const isAscii = /^[a-zA-Z\s'-]+$/.test(rawQ);
+      const stuLang = getActiveStudentLangSafe();
+      const stuPack = (window.SmartDictionary && typeof window.SmartDictionary.getLoadedLangPack === 'function' && stuLang !== 'en')
+        ? window.SmartDictionary.getLoadedLangPack(stuLang) : null;
+
+      let romajiHitCount = 0;
+      let enHitCount = 0;
+      let frHitCount = 0;
+      let stuPackHitCount = 0;
+      let jaHeadHitCount = 0;
+      let zhOnlyHitCount = 0;
+
+      const matches = [];
+      for (let i = 0; i < db.length; i++) {
+        const e = db[i];
+        const w = e.w || '';
+        const r = e.r || '';
+        const mList = e.m || [];
+        const zhList = e.zh || [];
+        const frList = e.fr || [];
+
+        const hitW = w.indexOf(rawQ) >= 0;
+        const hitR = r && r.indexOf(rawQ) >= 0;
+        const hitHira = hasKanaHira && (w.indexOf(hiraQ) >= 0 || (r && r.indexOf(hiraQ) >= 0));
+        const hitEn = mList.some(m => m.toLowerCase().indexOf(qLower) >= 0);
+        const hitZh = zhList.some(z => z.indexOf(rawQ) >= 0);
+        const hitFr = frList.some(f => f.toLowerCase().indexOf(qLower) >= 0);
+        let hitPack = false;
+        if (stuPack) {
+          const pv = stuPack[w] || (r ? stuPack[r] : '');
+          if (pv && pv.toLowerCase().indexOf(qLower) >= 0) hitPack = true;
+        }
+
+        if (hitW || hitR || hitHira || hitEn || hitZh || hitFr || hitPack) {
+          if (hitW || hitR) jaHeadHitCount++;
+          else if (hitZh) zhOnlyHitCount++;
+          if (hitHira && isAscii && (r === hiraQ || r.indexOf(hiraQ) === 0 || w === hiraQ)) romajiHitCount++;
+          if (hitEn) enHitCount++;
+          if (hitFr && !hitEn) frHitCount++;
+          if (hitPack) stuPackHitCount++;
+          matches.push(e);
+        }
+      }
+
+      if (matches.length === 0 && window.SmartDictionary && typeof window.SmartDictionary.lookupLocal === 'function') {
+        const one = window.SmartDictionary.lookupLocal(rawQ);
+        if (one) matches.push(one);
+      }
+
+      matches.sort((a, b) => {
+        const aExact = (a.w === rawQ || a.r === rawQ || (hasKanaHira && (a.w === hiraQ || a.r === hiraQ)));
+        const bExact = (b.w === rawQ || b.r === rawQ || (hasKanaHira && (b.w === hiraQ || b.r === hiraQ)));
+        if (aExact && !bExact) return -1;
+        if (!aExact && bExact) return 1;
+
+        const aStart = a.w.indexOf(rawQ) === 0 || (a.r && a.r.indexOf(rawQ) === 0) || (hasKanaHira && a.r && a.r.indexOf(hiraQ) === 0);
+        const bStart = b.w.indexOf(rawQ) === 0 || (b.r && b.r.indexOf(rawQ) === 0) || (hasKanaHira && b.r && b.r.indexOf(hiraQ) === 0);
+        if (aStart && !bStart) return -1;
+        if (!aStart && bStart) return 1;
+
+        if (isAscii) {
+          const aEnEx = (a.m || []).some(m => m.toLowerCase() === qLower);
+          const bEnEx = (b.m || []).some(m => m.toLowerCase() === qLower);
+          if (aEnEx && !bEnEx) return -1;
+          if (!aEnEx && bEnEx) return 1;
+        }
+        return (a.w.length || 0) - (b.w.length || 0);
+      });
+
+      const displayLang = (window.SmartDictionary && typeof window.SmartDictionary.detectDisplayLangForQuery === 'function')
+        ? window.SmartDictionary.detectDisplayLangForQuery(rawQ, 'all', {
+            studentLang: stuLang,
+            matchedJaRomaji: isAscii && romajiHitCount > 0 && romajiHitCount >= enHitCount,
+            matchedEn: enHitCount > 0,
+            matchedFrOnly: frHitCount > 0 && enHitCount === 0,
+            matchedStudentPack: stuPackHitCount > 0,
+            matchedZhOnly: jaHeadHitCount === 0 && zhOnlyHitCount > 0
+          })
+        : stuLang;
+
+      return { matches, displayLang };
+    }
+
+    function buildMeaningForDisplay(entry, displayLang) {
+      if (window.SmartDictionary && typeof window.SmartDictionary.getSingleLangMeanings === 'function') {
+        return window.SmartDictionary.getSingleLangMeanings(entry, displayLang);
+      }
+      return { meanings: (entry.m || []), lang: 'en', isFallbackEn: false };
+    }
+
+    function renderDropdown(rawQ) {
+      const dd = document.getElementById('dp-dict-quick-dropdown');
+      if (!dd) return;
+      if (!rawQ) {
+        dd.classList.remove('is-open');
+        dd.innerHTML = '';
+        return;
+      }
+
+      const stuLang = getActiveStudentLangSafe();
+      if (window.SmartDictionary && typeof window.SmartDictionary.loadLanguagePack === 'function' && stuLang !== 'en') {
+        const loaded = window.SmartDictionary.getLoadedLangPack && window.SmartDictionary.getLoadedLangPack(stuLang);
+        if (!loaded) {
+          window.SmartDictionary.loadLanguagePack(stuLang).then(() => {
+            const inp = document.getElementById('dp-header-search-input');
+            if (inp && inp.value.trim() === rawQ && dd.classList.contains('is-open')) {
+              renderDropdown(rawQ);
+            }
+          });
+        }
+      }
+
+      const res = searchDictEntries(rawQ);
+      const isEnUi = (typeof window.dpGetLang === 'function' && window.dpGetLang() === 'en');
+      if (res === null) {
+        dd.innerHTML = '<div class="dp-qd-empty">' + (isEnUi ? 'Loading dictionary…' : '辞書データを準備しています…') + '</div>';
+        dd.classList.add('is-open');
+        clearInterval(_qdPollTimer);
+        let tries = 0;
+        _qdPollTimer = setInterval(() => {
+          tries++;
+          if (typeof DICT_DATA !== 'undefined' && Array.isArray(DICT_DATA)) {
+            clearInterval(_qdPollTimer);
+            const inp = document.getElementById('dp-header-search-input');
+            if (inp && inp.value.trim()) renderDropdown(inp.value.trim());
+          } else if (tries > 120) {
+            clearInterval(_qdPollTimer);
+          }
+        }, 80);
+        return;
+      }
+
+      const { matches, displayLang } = res;
+      if (displayLang !== 'en' && window.SmartDictionary && window.SmartDictionary.loadLanguagePack) {
+        const loadedDisp = window.SmartDictionary.getLoadedLangPack && window.SmartDictionary.getLoadedLangPack(displayLang);
+        if (!loadedDisp) {
+          window.SmartDictionary.loadLanguagePack(displayLang).then(() => {
+            const inp = document.getElementById('dp-header-search-input');
+            if (inp && inp.value.trim() === rawQ && dd.classList.contains('is-open')) {
+              renderDropdown(rawQ);
+            }
+          });
+        }
+      }
+
+      _qdLastEntries = matches.slice(0, 8);
+      _qdLastDisplayLang = displayLang;
+      _qdLastQuery = rawQ;
+
+      const langMeta = (window.SmartDictionary && window.SmartDictionary.SUPPORTED_LANGS && window.SmartDictionary.SUPPORTED_LANGS[displayLang])
+        ? window.SmartDictionary.SUPPORTED_LANGS[displayLang]
+        : { short: 'EN', label: 'English' };
+      const fullHref = 'dictionary.html?q=' + encodeURIComponent(rawQ);
+
+      if (_qdLastEntries.length === 0) {
+        dd.innerHTML = `
+          <div class="dp-qd-empty">
+            ${isEnUi ? `No quick matches for "${qdEsc(rawQ)}".` : `「${qdEsc(rawQ)}」の候補が見つかりませんでした。`}
+          </div>
+          <div class="dp-qd-footer-wrap">
+            <a href="${fullHref}" class="dp-qd-footer-btn">
+              <span>${isEnUi ? `Search "${qdEsc(rawQ)}" in full dictionary` : `「${qdEsc(rawQ)}」を辞書一覧・オンライン辞書で詳しく調べる`}</span>
+              <span class="dp-qd-footer-pill">${isEnUi ? 'Search →' : '詳しく検索 →'}</span>
+            </a>
+          </div>
+        `;
+        dd.classList.add('is-open');
+        return;
+      }
+
+      const isSavedFn = (w) => (typeof UserProgress !== 'undefined' && typeof UserProgress.isVocabSaved === 'function' && UserProgress.isVocabSaved(w));
+      const rowsHtml = _qdLastEntries.map((entry, idx) => {
+        const mInfo = buildMeaningForDisplay(entry, displayLang);
+        const meaningText = mInfo.meanings.slice(0, 3).join(' ／ ') || '—';
+        const saved = isSavedFn(entry.w);
+        const wordDisp = qdHighlight(entry.w, rawQ);
+        const meanDisp = /^[a-zA-Z]/.test(rawQ) ? qdHighlight(meaningText, rawQ) : qdEsc(meaningText);
+        const readDisp = (entry.r && entry.r !== entry.w) ? qdEsc(entry.r) : '';
+        const bHtml = qdBadgeHtml(entry.l);
+        return `
+          <div class="dp-qd-row" data-qd-idx="${idx}" onclick="dpOpenQuickDictDetail(${idx})">
+            <div class="dp-qd-word">${wordDisp}</div>
+            <div class="dp-qd-reading">${readDisp}</div>
+            <div class="dp-qd-meaning">${meanDisp}</div>
+            <div class="dp-qd-mob-meta">
+              <div class="dp-qd-mob-top">
+                <span class="dp-qd-mob-w">${wordDisp}</span>
+                ${readDisp ? `<span class="dp-qd-mob-r">${readDisp}</span>` : ''}
+                ${bHtml}
+              </div>
+              <div class="dp-qd-mob-m">${meanDisp}</div>
+            </div>
+            <div class="dp-qd-actions">
+              ${bHtml}
+              <button type="button" class="dp-qd-ghost-btn" onclick="dpQuickDictSpeak(event, ${idx})" title="${isEnUi ? 'Listen' : '発音を聴く'}" aria-label="Listen">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+              </button>
+              <button type="button" class="dp-qd-ghost-btn ${saved ? 'is-saved' : ''}" onclick="dpQuickDictToggleSave(event, ${idx})" title="${saved ? (isEnUi ? 'Saved' : '保存済み') : (isEnUi ? 'Save to My List' : 'マイリストに保存')}" aria-label="Save">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="${saved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const footerLabel = isEnUi
+        ? `See all related words for "${qdEsc(rawQ)}" (${matches.length.toLocaleString()})`
+        : `「${qdEsc(rawQ)}」に関連する言葉をすべて見る（全${matches.length.toLocaleString()}件）`;
+      const footerPill = isEnUi ? 'View all →' : '一覧へ →';
+
+      dd.innerHTML = `
+        <div class="dp-qd-inner">
+          <div class="dp-qd-colhead">
+            <span>WORD</span>
+            <span>READING</span>
+            <span>MEANING（${qdEsc(langMeta.short)}）</span>
+            <span class="dp-qd-colhead-right">ACTION</span>
+          </div>
+          <div class="dp-qd-list">${rowsHtml}</div>
+        </div>
+        <div class="dp-qd-footer-wrap">
+          <a href="${fullHref}" id="dp-qd-view-all-link" class="dp-qd-footer-btn">
+            <span>${footerLabel}</span>
+            <span class="dp-qd-footer-pill">${footerPill}</span>
+          </a>
+        </div>
+      `;
+      dd.classList.add('is-open');
+    }
+
+    window.dpOnHeaderSearchFocus = function() {
+      if (window.SmartDictionary && window.SmartDictionary.loadLanguagePack) {
+        window.SmartDictionary.loadLanguagePack(getActiveStudentLangSafe());
+      }
+      const inp = document.getElementById('dp-header-search-input');
+      if (inp && inp.value.trim()) {
+        renderDropdown(inp.value.trim());
+      }
+    };
+
+    window.dpOnHeaderSearchInput = function() {
+      const inp = document.getElementById('dp-header-search-input');
+      const rawQ = inp ? inp.value.trim() : '';
+      clearTimeout(_qdTimer);
+      if (!rawQ) {
+        window.dpCloseQuickDict();
+        return;
+      }
+      _qdTimer = setTimeout(() => renderDropdown(rawQ), 110);
+    };
+
+    window.dpCloseQuickDict = function() {
+      const dd = document.getElementById('dp-dict-quick-dropdown');
+      if (dd) dd.classList.remove('is-open');
+    };
+
+    window.dpQuickDictSpeak = function(ev, idx) {
+      if (ev) ev.stopPropagation();
+      const entry = _qdLastEntries[idx];
+      if (!entry) return;
+      const txt = entry.r || entry.w;
+      if (typeof playGoogleTTS === 'function') {
+        playGoogleTTS(txt);
+      } else if (typeof speakKeigoText === 'function') {
+        speakKeigoText(txt);
+      }
+    };
+
+    window.dpQuickDictToggleSave = function(ev, idx) {
+      if (ev) ev.stopPropagation();
+      const entry = _qdLastEntries[idx];
+      if (!entry || typeof UserProgress === 'undefined') return;
+      const wasSaved = typeof UserProgress.isVocabSaved === 'function' && UserProgress.isVocabSaved(entry.w);
+      const mInfo = buildMeaningForDisplay(entry, _qdLastDisplayLang);
+      const payload = {
+        id: 'jlpt_saved_' + encodeURIComponent(entry.w),
+        word: entry.w,
+        reading: entry.r || '',
+        meanings: entry.m || [],
+        meaning: mInfo.meanings.join(' / '),
+        meaning_zh_TW: entry.zh ? entry.zh.join(', ') : '',
+        meaning_fr: entry.fr ? entry.fr.join(', ') : '',
+        level: entry.l || '辞書',
+        source: 'portal'
+      };
+      UserProgress.toggleSaveVocab(payload);
+      if (typeof refreshProgressStats === 'function') refreshProgressStats();
+      if (typeof syncPortalMylistCountsLive === 'function') syncPortalMylistCountsLive();
+      if (_qdLastQuery) renderDropdown(_qdLastQuery);
+      if (_qdCurrentDetailEntry && _qdCurrentDetailEntry.w === entry.w) {
+        renderQuickDetailModal(entry);
+      }
+      if (!wasSaved && typeof UserProgress.openSaveCard === 'function') {
+        UserProgress.openSaveCard(payload, {
+          subtitle: `${payload.level} を保存`,
+          onSaved: () => {
+            if (typeof refreshProgressStats === 'function') refreshProgressStats();
+            if (typeof syncPortalMylistCountsLive === 'function') syncPortalMylistCountsLive();
+            if (_qdLastQuery) renderDropdown(_qdLastQuery);
+          }
+        });
+      }
+    };
+
+    function renderQuickDetailModal(entry) {
+      const box = document.getElementById('dp-quick-dict-modal-box');
+      if (!box || !entry) return;
+      _qdCurrentDetailEntry = entry;
+      const isEnUi = (typeof window.dpGetLang === 'function' && window.dpGetLang() === 'en');
+      const mInfo = buildMeaningForDisplay(entry, _qdLastDisplayLang);
+      const langMeta = (window.SmartDictionary && window.SmartDictionary.SUPPORTED_LANGS && window.SmartDictionary.SUPPORTED_LANGS[mInfo.lang])
+        ? window.SmartDictionary.SUPPORTED_LANGS[mInfo.lang]
+        : { label: 'English' };
+      const saved = typeof UserProgress !== 'undefined' && typeof UserProgress.isVocabSaved === 'function' && UserProgress.isVocabSaved(entry.w);
+      const idx = _qdLastEntries.indexOf(entry);
+      const fullHref = 'dictionary.html?q=' + encodeURIComponent(_qdLastQuery || entry.w);
+      const gTransUrl = (window.SmartDictionary && window.SmartDictionary.getGoogleTranslateUrl)
+        ? window.SmartDictionary.getGoogleTranslateUrl(entry.w)
+        : ('https://translate.google.com/?sl=ja&tl=en&text=' + encodeURIComponent(entry.w) + '&op=translate');
+
+      box.innerHTML = `
+        <button type="button" class="dp-qdm-close" onclick="dpCloseQuickDictDetail()" aria-label="閉じる">✕</button>
+        <div class="dp-qdm-word">${qdEsc(entry.w)}</div>
+        ${(entry.r && entry.r !== entry.w) ? `<div class="dp-qdm-reading">${qdEsc(entry.r)}</div>` : ''}
+        <div class="dp-qdm-tags">
+          ${qdBadgeHtml(entry.l)}
+          ${entry.p ? `<span class="dp-qd-tag" style="background:#F4F6F9;color:#5C697F;border:1px solid #DDE2EB;">${qdEsc(entry.p)}</span>` : ''}
+        </div>
+        <div class="dp-qdm-meanings">
+          <div class="dp-qdm-section-lbl">${qdEsc(langMeta.label)}${mInfo.isFallbackEn ? ' (Fallback)' : ''}</div>
+          ${mInfo.meanings.map((m, i) => `
+            <div class="dp-qdm-meaning-item">
+              <span class="dp-qdm-num">${i + 1}.</span>
+              <span>${qdEsc(m)}</span>
+            </div>
+          `).join('')}
+        </div>
+        <div class="dp-qdm-actions">
+          <button type="button" class="dp-qdm-btn-primary" onclick="dpQuickDictSpeak(event, ${idx})">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            ${isEnUi ? 'Listen' : '発音を聴く'}
+          </button>
+          <button type="button" class="dp-qdm-btn-outline ${saved ? 'is-saved' : ''}" onclick="dpQuickDictToggleSave(event, ${idx})">
+            ${saved ? (isEnUi ? '★ Saved' : '★ 保存済み') : (isEnUi ? '☆ Save' : '☆ マイリスト保存')}
+          </button>
+          <a href="${gTransUrl}" target="_blank" rel="noopener noreferrer" class="dp-qdm-btn-outline">🌐 ${isEnUi ? 'Translate' : 'Google翻訳'}</a>
+          <a href="${fullHref}" class="dp-qdm-btn-outline">${isEnUi ? 'Related words →' : '関連語一覧へ →'}</a>
+        </div>
+      `;
+    }
+
+    window.dpOpenQuickDictDetail = function(idx) {
+      const entry = _qdLastEntries[idx];
+      const modal = document.getElementById('dp-quick-dict-modal');
+      if (!entry || !modal) return;
+      renderQuickDetailModal(entry);
+      modal.classList.add('is-open');
+    };
+
+    window.dpCloseQuickDictDetail = function() {
+      const modal = document.getElementById('dp-quick-dict-modal');
+      if (modal) modal.classList.remove('is-open');
+      _qdCurrentDetailEntry = null;
+    };
+
+    document.addEventListener('click', function(ev) {
+      const dd = document.getElementById('dp-dict-quick-dropdown');
+      if (!dd || !dd.classList.contains('is-open')) return;
+      const form = document.querySelector('.dp-search-form');
+      if (dd.contains(ev.target) || (form && form.contains(ev.target))) return;
+      dd.classList.remove('is-open');
+    });
+
+    document.addEventListener('keydown', function(ev) {
+      if (ev.key === 'Escape') {
+        window.dpCloseQuickDictDetail();
+        window.dpCloseQuickDict();
+      }
+    });
+  })();
 
   window.dpSetLang = function(nextLang, opts) {
     dpLang = nextLang === 'en' ? 'en' : 'ja';

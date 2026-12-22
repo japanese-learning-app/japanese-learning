@@ -1,7 +1,7 @@
 {
   "version": "2026-12-23",
-  "min_protected_fixes": 179,
-  "min_regression_checks": 192,
+  "min_protected_fixes": 181,
+  "min_regression_checks": 194,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1078,6 +1078,18 @@
       "category": "生徒0029(Chia shin/台湾/8877)・0030(Kyle/台湾/6688)正式登録＆ログイン誤作成(oo3o)完全禁止・ゼロ/オー自動補正・追加/編集時Firebase Auth自動パスワード同期・失敗連打ロック防止",
       "requirement": "auth.js / user_progress.js / js/app.js (+public/) のマスター名簿へ 0029(Chia shin / zh_TW / 8877) と 0030(Kyle / zh_TW / 6688) を半角数字0厳守で正式登録し、古いlocalStorage名簿にも非破壊自動補完すること。さらに今後の再発防止として①ログイン画面のクラウド認証(verifyCloudLoginRest)はsignInWithPasswordのみ許可し、未登録IDや打ち間違い(oo3o等)での勝手な新規アカウント自動作成を完全禁止すること、②oo3o/o030/O029/全角数字を自動で数字0の正規ID・半角パスコードへ補正し、既にoo3oで誤ログイン中の端末もrefreshCurrentStudentで本物の0030(Kyle)へ自動救済すること、③addStudent/updateStudentProfile(+app.html/js/app.js)で先生セッションを切らずにREST APIでFirebase Auth作成・パスワード更新を自動同期し失敗時は警告表示すること、④認証失敗時の裏側自動リトライ連打をクールダウン(__HAKU_AUTH_FAIL_COOLDOWN__)で停止しTOO_MANY_ATTEMPTS_TRY_LATER一時ロックを完全防止すること",
       "automated_check": "verify_all_regressions.py:G163 (Static + Zero-vs-O Master ID Audit + PC 1280px & Mobile 360px Real Chrome 0029/0030 Login, oo3o/Fullwidth Normalization, oo3o Session Auto-Recovery, Unknown-ID No-Auto-Create & Cloud Sync API E2E)"
+    },
+    {
+      "id": "FIX-180",
+      "category": "ログイン前LP(prelogin_draft.html) What You Can Do Point 01『もしかしてこれ？』結果枠(#hwResultPanel)の左オレンジ線除去",
+      "requirement": "prelogin_draft.html(+public/)のWhat You Can Do Point 01『1. 手書き検索』結果枠(#hwResultPanel)で書き終わり状態(is-hit / もしかしてこれ？表示時)に左内側に表示されていた4pxのオレンジ線(box-shadow: 4px 0 0 var(--orig-accent) inset)を除去し(#hwResultPanel, #hwResultPanel.is-hit { box-shadow: none; })、ネイビー外枠のみのスッキリした表示を維持すること（PC1280/スマホ390pxはみ出し0px維持）",
+      "automated_check": "verify_all_regressions.py:G164 (Static + PC 1280px & Mobile 390px Real Chrome #hwResultPanel Zero Orange Inset Line E2E)"
+    },
+    {
+      "id": "FIX-181",
+      "category": "ホーム検索窓下クイック辞書ドロップダウン(S3 680px角四角×濃紺インク統一)＆辞書一覧画面(dictionary.html)案2-A縦リスト刷新＆生徒設定言語/検索言語のみの単一言語表示統一",
+      "requirement": "①app.html(+public/・📱_日本語学習アプリ.html)のヘッダー検索窓(#dp-header-search-input)入力時にページ遷移せず真下へ最大8件の角四角(border-radius:0)・幅680px・1行横並び(WORD/READING/MEANING/ACTION)ドロップダウン(#dp-dict-quick-dropdown)を展開し、最下部に案1-Bスタイル角四角フッター(#dp-qd-view-all-link『関連する言葉をすべて見る → 一覧へ』)および行タップ詳細モーダル(#dp-quick-dict-modal)・発音・★マイリスト即時同期を備えること、②dictionary.html(+public/)を3列カードグリッドから案2-A(純白×濃紺#2F4066×1px水平罫線・縦1列エディトリアルリスト)へ刷新し、N5/授業バッジとスピーカーボタンの重なりを0pxに解消すること、③js/smart_dictionary.js(+public/)のdetectDisplayLangForQuery/getSingleLangMeaningsによりホーム候補・辞書一覧・詳細モーダルのすべてで生徒設定言語または検索に使った1言語のみを表示し、他言語ノイズ(不要な中/FR併記)を排除すること（PC1280/スマホ360pxはみ出し0px維持）",
+      "automated_check": "verify_all_regressions.py:G165 (Static + PC 1280px & Mobile 360px Real Chrome Home 680px Square Quick Dropdown, Vertical List Dictionary, Zero Badge Overlap & Single-Language Display E2E)"
     }
   ]
 }
