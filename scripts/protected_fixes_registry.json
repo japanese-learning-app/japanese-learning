@@ -1,7 +1,7 @@
 {
   "version": "2026-12-23",
-  "min_protected_fixes": 181,
-  "min_regression_checks": 194,
+  "min_protected_fixes": 183,
+  "min_regression_checks": 196,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1090,6 +1090,18 @@
       "category": "ホーム検索窓下クイック辞書ドロップダウン(S3 680px角四角×濃紺インク統一)＆辞書一覧画面(dictionary.html)案2-A縦リスト刷新＆生徒設定言語/検索言語のみの単一言語表示統一",
       "requirement": "①app.html(+public/・📱_日本語学習アプリ.html)のヘッダー検索窓(#dp-header-search-input)入力時にページ遷移せず真下へ最大8件の角四角(border-radius:0)・幅680px・1行横並び(WORD/READING/MEANING/ACTION)ドロップダウン(#dp-dict-quick-dropdown)を展開し、最下部に案1-Bスタイル角四角フッター(#dp-qd-view-all-link『関連する言葉をすべて見る → 一覧へ』)および行タップ詳細モーダル(#dp-quick-dict-modal)・発音・★マイリスト即時同期を備えること、②dictionary.html(+public/)を3列カードグリッドから案2-A(純白×濃紺#2F4066×1px水平罫線・縦1列エディトリアルリスト)へ刷新し、N5/授業バッジとスピーカーボタンの重なりを0pxに解消すること、③js/smart_dictionary.js(+public/)のdetectDisplayLangForQuery/getSingleLangMeaningsによりホーム候補・辞書一覧・詳細モーダルのすべてで生徒設定言語または検索に使った1言語のみを表示し、他言語ノイズ(不要な中/FR併記)を排除すること（PC1280/スマホ360pxはみ出し0px維持）",
       "automated_check": "verify_all_regressions.py:G165 (Static + PC 1280px & Mobile 360px Real Chrome Home 680px Square Quick Dropdown, Vertical List Dictionary, Zero Badge Overlap & Single-Language Display E2E)"
+    },
+    {
+      "id": "FIX-182",
+      "category": "ログイン前LP(prelogin_draft.html) 右下フローティング丸ボタン(.od-floating-entry)の英語2段化（上段 Try it ／ 下段 Free）",
+      "requirement": "prelogin_draft.html(+public/)の右下フローティング丸ボタン(.od-floating-entry)のみを上段『Try it』(.fe-en)・下段『Free』(.fe-jp)の英語2段表記（aria-label=\"Try it Free\"、PC 92px・スマホ 74px両方で折り返しなし＆円内中央収容、クリックで無料登録モーダル起動）へ更新し、ヘッダー等の『無料ではじめる』ボタンやレイアウトは崩さないこと（PC1280/スマホ390pxはみ出し0px維持）",
+      "automated_check": "verify_all_regressions.py:G166 (Static + PC 1280px & Mobile 390px Real Chrome Floating Round Button Try it / Free Typography, Single-Line Fit & Click Modal E2E)"
+    },
+    {
+      "id": "FIX-183",
+      "category": "ログイン前LP(prelogin_draft.html)限定『tabito』公式SVGロゴ・白ベースファビコン・ブランド名反映（ログイン後画面は非変更維持）",
+      "requirement": "確定デザイン①『tabito』（小文字角丸スクワークルSVG・t/b/i/t/o:#233152・a:#F28C28・i上目的地ピン:#F5C318・白ベースファビコン#FFFFFF+#D8E0EE・旧ネイビー背景.hdr-brand-ico完全不使用）を images/tabito_logo.svg & images/tabito_favicon.svg (+public/images/) へ配置し、ログイン前LP(prelogin_draft.html + public/)のみへヘッダー・フッター・ログインモーダル・オープニングカーテン・title・ヒーローリード・FREEプラン・比較表・コピーライトすべてを反映すること。ログイン後/通常ポータル画面(app.html/index.html/mypage.html/textbooks.html/dictionary.html)の現行表記『日本語アプリ』は一切変更せず、PC1280/スマホ390/360px全幅ではみ出し0px＆ヘッダー収容＆先生専用二重ロックを維持すること",
+      "automated_check": "verify_all_regressions.py:G167 (Static Asset/Scope Boundary Audit + PC 1280px, Mobile 390px & 360px Real Chrome Official tabito SVG/Favicon/Modal/Opening Curtain & Teacher Lock E2E)"
     }
   ]
 }

@@ -8523,8 +8523,8 @@ window.addEventListener('load', function(){
         if _itok143 not in _idx143:
             g143_issues.append(f"index.html に必須スタイル '{_itok143}' が欠落")
 
-    # 3. prelogin_draft.html: strictly 日本語アプリ暫定表記 & teacher double-lock (updated per FIX-173)
-    for _ptok143 in ('name="referrer" content="no-referrer"', 'id="prelogin-teacher-lock"', 'id="prelogin-lp-root"', '日本語アプリ', 'hasTeacherSession', 'images/prelogin/shoji_master_final.png'):
+    # 3. prelogin_draft.html: official tabito branding & teacher double-lock (updated per FIX-183)
+    for _ptok143 in ('name="referrer" content="no-referrer"', 'id="prelogin-teacher-lock"', 'id="prelogin-lp-root"', 'tabito', 'hasTeacherSession', 'images/prelogin/shoji_master_final.png'):
         if _ptok143 not in _pre143:
             g143_issues.append(f"prelogin_draft.html に必須要素 '{_ptok143}' が欠落")
     for _pbad143 in ('HOHABA', '歩幅', 'studioDock', 'brand_showdown', '🌸'):
@@ -8613,14 +8613,14 @@ window.addEventListener('load', function(){
               if (window.AppAuth) window.AppAuth.syncSessionFromStorage();
               if (typeof syncPreloginTeacherAccess === 'function') syncPreloginTeacherAccess();
               out.stuLocked = (getComputedStyle(lockEl).display !== 'none' && getComputedStyle(rootEl).display === 'none');
-              // 3. Teacher session -> unlocked & 日本語アプリ visible!
+              // 3. Teacher session -> unlocked & tabito visible!
               localStorage.setItem('haku_teacher_session', 'true');
               localStorage.setItem('haku_current_student_id', 'haku');
               if (window.AppAuth) window.AppAuth.syncSessionFromStorage();
               if (typeof syncPreloginTeacherAccess === 'function') syncPreloginTeacherAccess();
               out.teacherUnlocked = (getComputedStyle(lockEl).display === 'none' && getComputedStyle(rootEl).display !== 'none');
               const rootTxt = rootEl ? rootEl.textContent : '';
-              out.hasBrandName = rootTxt.indexOf('日本語アプリ') >= 0;
+              out.hasBrandName = rootTxt.indexOf('tabito') >= 0 && !!document.querySelector('header svg[data-logo="tabito-header"]');
               out.noOldBrand = (rootTxt.indexOf('HOHABA') < 0 && rootTxt.indexOf('歩幅') < 0);
               out.ok = true;
             } catch (e) { out.errs.push(String(e)); }
@@ -9920,7 +9920,7 @@ window.addEventListener('load', function(){
         'Start your own',
         'Japanese journey.',
         'テキスト・ネイティブ音声・単語カード・JLPT対策までオールインワン。',
-        'はじめの一歩から自然な会話まで、あなたの学びの旅に寄り添う <strong>日本語アプリ</strong>。',
+        'はじめの一歩から自然な会話まで、あなたの学びの旅に寄り添う <strong>tabito</strong>。',
         "How do you say in Japanese? e.g. I'll be a bit late",
         '<h2 class="sk-h2">Daily Picks</h2>',
         '毎日1分で「生きた日本語」にふれるおすすめコンテンツ。',
@@ -10334,7 +10334,7 @@ window.addEventListener('load', function(){
         ok("G156: Point 05『今週のお題(WEEKLY POLL PREVIEW)』1位のみ黄色(#FFF0A6)・2〜4位は背景(#FFFFFF/#FAFBFD/#F2F5FA)と同化しない薄いくすみブルーグレー(#D7DFE9)＆投票逆転時の黄色自動追従(PC1280/スマホ390pxはみ出し0px)＋実Chrome E2E OK (FIX-172)")
 
     # -----------------------------------------------------------------
-    # [G157] ログイン前LP(prelogin_draft.html) TABIJIロゴ・名称の完全撤去＆『日本語アプリ』暫定表記復元＋実Chrome E2E (FIX-173)
+    # [G157] ログイン前LP(prelogin_draft.html) 旧TABIJIロゴ・名称の完全撤去永久保護（FIX-183で確定ブランドtabitoへ移行済み）＋実Chrome E2E (FIX-173)
     # -----------------------------------------------------------------
     g157_issues = []
     for _removed157 in (
@@ -10353,16 +10353,16 @@ window.addEventListener('load', function(){
         g157_issues.append("prelogin_draft.html に撤去指定の 'TABIJI' / 'tabiji' 表記が残存しています")
     for _req157 in (
         'FIX-173',
-        '<title>日本語アプリ｜Start your own Japanese journey.</title>',
-        '<span class="hdr-brand-ico">',
-        '<span class="hdr-brand-name">日本語アプリ</span>',
-        '<th class="col-main">日本語アプリ</th>',
-        '<div class="hdr-brand-name">日本語アプリ</div>',
-        '© 日本語アプリ',
-        '日本語アプリにログイン',
+        'FIX-183',
+        '<title>tabito｜Start your own Japanese journey.</title>',
+        'data-logo="tabito-header"',
+        '<th class="col-main">tabito</th>',
+        'data-logo="tabito-footer"',
+        '© tabito',
+        'tabitoにログイン',
     ):
         if _req157 not in _pre157:
-            g157_issues.append(f"prelogin_draft.html に復元必須要素 '{_req157}' が欠落しています")
+            g157_issues.append(f"prelogin_draft.html に必須要素 '{_req157}' が欠落しています")
 
     if CHROME_BIN and not g157_issues:
         import http.server as _hs157, threading as _th157, html as _html157
@@ -10379,8 +10379,8 @@ window.addEventListener('load', function(){
               if (typeof syncPreloginTeacherAccess === 'function') syncPreloginTeacherAccess();
 
               out.title = document.title;
-              out.hdrBrandText = (document.querySelector('header .hdr-brand-name')?.textContent || '').trim();
-              out.ftrBrandText = (document.querySelector('footer .hdr-brand-name')?.textContent || '').trim();
+              out.hdrLogoOk = !!document.querySelector('header svg[data-logo="tabito-header"]');
+              out.ftrLogoOk = !!document.querySelector('footer svg[data-logo="tabito-footer"]');
               out.navyIcoCount = document.querySelectorAll('.hdr-brand-ico').length;
               out.tabijiLogoCount = document.querySelectorAll('svg[data-logo*="tabiji"]').length;
               out.hasTabijiText = /tabiji/i.test(document.body.innerText || '');
@@ -10426,9 +10426,9 @@ window.addEventListener('load', function(){
                 _m = re.search(r'<div id="__g157_res__">([\s\S]*?)</div>', _r.stdout)
                 _res157 = json.loads(_html157.unescape(_m.group(1))) if _m else None
                 if (not _res157 or not _res157.get('ok') or _res157.get('errs')
-                    or _res157.get('hdrBrandText') != '日本語アプリ'
-                    or _res157.get('ftrBrandText') != '日本語アプリ'
-                    or _res157.get('navyIcoCount', 0) < 2
+                    or not _res157.get('hdrLogoOk')
+                    or not _res157.get('ftrLogoOk')
+                    or _res157.get('navyIcoCount', 99) != 0
                     or _res157.get('tabijiLogoCount', 99) != 0
                     or _res157.get('hasTabijiText')
                     or _res157.get('overflow', 99) > 2):
@@ -10437,9 +10437,9 @@ window.addEventListener('load', function(){
             _srv157.shutdown()
 
     if g157_issues:
-        fail("G157: ログイン前LP TABIJIロゴ・名称の完全撤去＆『日本語アプリ』暫定表記復元＋実Chrome E2E (FIX-173)", "; ".join(g157_issues[:5]))
+        fail("G157: ログイン前LP 旧TABIJIロゴ・名称の完全撤去保護（確定tabito反映後整合）＋実Chrome E2E (FIX-173)", "; ".join(g157_issues[:5]))
     else:
-        ok("G157: ログイン前LP TABIJI公式SVGロゴ・ファビコン完全撤去＆『日本語アプリ』暫定表記復元（TABIJI残存0件・ヘッダー/フッター『日本語アプリ』＋.hdr-brand-ico維持・PC1280/スマホ390/360pxはみ出し0px）＋実Chrome E2E OK (FIX-173)")
+        ok("G157: ログイン前LP 旧TABIJI公式SVGロゴ・ファビコン完全撤去保護（TABIJI残存0件・確定tabito SVGロゴ移行整合・旧.hdr-brand-ico 0件・PC1280/スマホ390/360pxはみ出し0px）＋実Chrome E2E OK (FIX-173)")
 
     # -----------------------------------------------------------------
     # [G158] 教材トップ(textbooks.html)『Basic Steps (78)』選択時にJLPT文法を混入させず基礎テキスト全78レッスン一覧を直接表示＋実Chrome E2E (FIX-174)
@@ -11463,6 +11463,308 @@ window.addEventListener('load', async () => {
         fail("G165: ホーム検索窓下680px角四角ドロップダウン＆辞書縦リスト(案2-A)刷新＆単一言語表示統一＋実Chrome E2E (FIX-181)", "; ".join(g165_issues[:5]))
     else:
         ok("G165: ホーム検索窓下クイック辞書ドロップダウン(S3 680px角四角・5〜8件・一覧へ→フッター・詳細モーダル)＆dictionary.html案2-A縦リスト(濃紺インク統一・バッジ重なり0px)＆生徒設定/検索言語の単一言語表示(PC1280/スマホ360pxはみ出し0px)＋実Chrome E2E OK (FIX-181)")
+
+    # -----------------------------------------------------------------
+    # [G166] ログイン前LP 右下フローティング丸ボタン(.od-floating-entry)上段「Try it」／下段「Free」英語2段化＋実Chrome E2E (FIX-182)
+    # -----------------------------------------------------------------
+    g166_issues = []
+    _pre166 = read_text('prelogin_draft.html')
+    if _pre166 != read_text('public/prelogin_draft.html'):
+        g166_issues.append("prelogin_draft.html と public/prelogin_draft.html が不一致")
+    for _tok166 in (
+        'FIX-182',
+        'aria-label="Try it Free"',
+        '<span class="fe-en">Try it</span>',
+        '<span class="fe-jp">Free</span>',
+    ):
+        if _tok166 not in _pre166:
+            g166_issues.append(f"prelogin_draft.html に '{_tok166}' が欠落")
+
+    if CHROME_BIN and not g166_issues:
+        import http.server as _hs166, threading as _th166, html as _html166
+        _g166_inj = """<script>
+        window.__g166Errs = [];
+        window.addEventListener('error', (e) => window.__g166Errs.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: window.__g166Errs, ok: false };
+            try {
+              localStorage.setItem('haku_teacher_session', 'true');
+              localStorage.setItem('haku_current_student_id', 'haku');
+              if (window.AppAuth) window.AppAuth.syncSessionFromStorage();
+              if (typeof syncPreloginTeacherAccess === 'function') syncPreloginTeacherAccess();
+
+              const btn = document.querySelector('.od-floating-entry');
+              const en = btn ? btn.querySelector('.fe-en') : null;
+              const jp = btn ? btn.querySelector('.fe-jp') : null;
+              const hdrCta = document.querySelector('.hdr-btn-start span');
+              const br = btn ? btn.getBoundingClientRect() : null;
+              const er = en ? en.getBoundingClientRect() : null;
+              const jr = jp ? jp.getBoundingClientRect() : null;
+              out.enText = en ? en.textContent.trim() : '';
+              out.jpText = jp ? jp.textContent.trim() : '';
+              out.ariaLabel = btn ? (btn.getAttribute('aria-label') || '') : '';
+              out.hdrCtaText = hdrCta ? hdrCta.textContent.trim() : '';
+              out.enSingleLine = !!(en && en.getClientRects().length === 1);
+              out.jpSingleLine = !!(jp && jp.getClientRects().length === 1);
+              out.fitsInsideCircle = !!(br && er && jr && er.left >= br.left && er.right <= br.right && jr.left >= br.left && jr.right <= br.right && er.top >= br.top && jr.bottom <= br.bottom);
+              if (btn) btn.click();
+              const modal = document.getElementById('authModal');
+              out.modalOpened = !!(modal && modal.classList.contains('is-open'));
+              out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+              localStorage.clear();
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g166_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 500);
+        });
+        </script>"""
+        class _G166Handler(_hs166.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                rel = path.split('?', 1)[0].lstrip('/')
+                return os.path.join(REPO_ROOT, rel)
+            def do_GET(self):
+                clean = self.path.split('?', 1)[0]
+                if clean == '/prelogin_draft.html':
+                    raw = read_text('prelogin_draft.html')
+                    data = raw.replace('</body>', _g166_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200)
+                    self.send_header('Content-Type', 'text/html; charset=utf-8')
+                    self.send_header('Content-Length', str(len(data)))
+                    self.end_headers()
+                    self.wfile.write(data)
+                    return
+                super().do_GET()
+            def log_message(self, *args):
+                pass
+        _srv166 = _hs166.ThreadingHTTPServer(('127.0.0.1', 0), _G166Handler)
+        _port166 = _srv166.server_address[1]
+        _th166.Thread(target=_srv166.serve_forever, daemon=True).start()
+        try:
+            for _ws166 in ('1280,820', '390,844'):
+                with tempfile.TemporaryDirectory() as _pd166:
+                    _r = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws166}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd166}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP api.fontshare.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                         '--virtual-time-budget=5000', '--dump-dom', f'http://127.0.0.1:{_port166}/prelogin_draft.html?__e2e_test=1'],
+                        capture_output=True, text=True, timeout=30
+                    )
+                _m = re.search(r'<div id="__g166_res__">([\s\S]*?)</div>', _r.stdout)
+                _res166 = json.loads(_html166.unescape(_m.group(1))) if _m else None
+                if (not _res166 or not _res166.get('ok') or _res166.get('errs')
+                    or _res166.get('enText') != 'Try it'
+                    or _res166.get('jpText') != 'Free'
+                    or _res166.get('ariaLabel') != 'Try it Free'
+                    or _res166.get('hdrCtaText') != '無料ではじめる'
+                    or not _res166.get('enSingleLine')
+                    or not _res166.get('jpSingleLine')
+                    or not _res166.get('fitsInsideCircle')
+                    or not _res166.get('modalOpened')
+                    or _res166.get('overflow', 99) > 2):
+                    g166_issues.append(f"実Chrome E2E(G166 {_ws166}): {_res166}")
+        finally:
+            _srv166.shutdown()
+
+    if g166_issues:
+        fail("G166: ログイン前LP 右下丸ボタン(.od-floating-entry)『Try it / Free』2段化＋実Chrome E2E (FIX-182)", "; ".join(g166_issues[:5]))
+    else:
+        ok("G166: ログイン前LP 右下フローティング丸ボタン(.od-floating-entry)上段『Try it』／下段『Free』英語2段化（ヘッダー『無料ではじめる』維持・PC1280/スマホ390px折り返しなし＆円内収容＆モーダル起動・はみ出し0px）＋実Chrome E2E OK (FIX-182)")
+
+    # -----------------------------------------------------------------
+    # [G167] ログイン前LP(prelogin_draft.html)限定『tabito』公式SVGロゴ・白ベースファビコン・ブランド名反映（ログイン後画面は非変更維持）＋実Chrome E2E (FIX-183)
+    # -----------------------------------------------------------------
+    g167_issues = []
+    for _asset167 in ('images/tabito_logo.svg', 'images/tabito_favicon.svg'):
+        _r167 = os.path.join(REPO_ROOT, _asset167)
+        _p167 = os.path.join(REPO_ROOT, 'public', _asset167)
+        if not os.path.exists(_r167) or not os.path.exists(_p167):
+            g167_issues.append(f"公式アセット欠落: {_asset167}")
+        else:
+            _b_r = open(_r167, 'rb').read()
+            _b_p = open(_p167, 'rb').read()
+            if _b_r != _b_p:
+                g167_issues.append(f"公式アセット root↔public 不一致: {_asset167}")
+            _txt167 = _b_r.decode('utf-8', errors='ignore')
+            for _col167 in ('#233152', '#F28C28', '#F5C318'):
+                if _col167 not in _txt167:
+                    g167_issues.append(f"{_asset167} に公式配色 {_col167} が欠落")
+            if 'favicon' in _asset167 and ('fill="#FFFFFF"' not in _txt167 or 'stroke="#D8E0EE"' not in _txt167):
+                g167_issues.append(f"{_asset167} が白ベース(#FFFFFF + #D8E0EE)仕様を満たしていません")
+
+    _pre167 = read_text('prelogin_draft.html')
+    if _pre167 != read_text('public/prelogin_draft.html'):
+        g167_issues.append("prelogin_draft.html と public/prelogin_draft.html が不一致")
+    for _req167 in (
+        'FIX-183',
+        '<title>tabito｜Start your own Japanese journey.</title>',
+        '<link rel="icon" type="image/svg+xml" href="images/tabito_favicon.svg" />',
+        'data-logo="tabito-header"',
+        'data-logo="tabito-footer"',
+        'data-logo="tabito-modal"',
+        'data-logo="tabito-opening"',
+        'あなたの学びの旅に寄り添う <strong>tabito</strong>。',
+        'まずは気軽にtabitoを体験',
+        '<th class="col-main">tabito</th>',
+        '© tabito',
+        'tabitoにログイン',
+    ):
+        if _req167 not in _pre167:
+            g167_issues.append(f"prelogin_draft.html に必須要素 '{_req167}' が欠落")
+    for _ban167 in ('日本語アプリ', 'hdr-brand-ico', 'TABIJI', 'tabiji'):
+        if _ban167 in _pre167:
+            g167_issues.append(f"prelogin_draft.html に旧表記/旧アイコン '{_ban167}' が残存")
+
+    # ログイン前画面のみ反映の境界保護: ログイン後・通常ポータル画面には tabito が混入していないこと
+    for _post167 in ('app.html', 'index.html', 'mypage.html', 'textbooks.html', 'dictionary.html'):
+        _post_txt = read_text(_post167)
+        if re.search(r'\btabito\b', _post_txt, re.IGNORECASE):
+            g167_issues.append(f"ログイン後/通常画面 {_post167} に tabito が誤って混入しています（ログイン前画面限定ルール違反）")
+    if '© 日本語アプリ' not in read_text('app.html') or "appName: '日本語アプリ'" not in read_text('app.html'):
+        g167_issues.append("ログイン後画面(app.html)の現行ブランド表記『日本語アプリ』が変更されています")
+
+    if CHROME_BIN and not g167_issues:
+        import http.server as _hs167, threading as _th167, html as _html167
+        _g167_inj = """<script>
+        window.__g167Errs = [];
+        window.addEventListener('error', (e) => window.__g167Errs.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(async () => {
+            const out = { errs: window.__g167Errs, ok: false };
+            try {
+              const lockEl = document.getElementById('prelogin-teacher-lock');
+              const rootEl = document.getElementById('prelogin-lp-root');
+              // 1. Guest & student 0020 remain locked
+              localStorage.clear();
+              if (window.AppAuth) window.AppAuth.syncSessionFromStorage();
+              if (typeof syncPreloginTeacherAccess === 'function') syncPreloginTeacherAccess();
+              out.guestLocked = (getComputedStyle(lockEl).display !== 'none' && getComputedStyle(rootEl).display === 'none');
+              localStorage.setItem('haku_current_student_id', '0020');
+              if (window.AppAuth) window.AppAuth.syncSessionFromStorage();
+              if (typeof syncPreloginTeacherAccess === 'function') syncPreloginTeacherAccess();
+              out.stuLocked = (getComputedStyle(lockEl).display !== 'none' && getComputedStyle(rootEl).display === 'none');
+
+              // 2. Teacher unlock -> inspect official tabito brand
+              localStorage.setItem('haku_teacher_session', 'true');
+              localStorage.setItem('haku_current_student_id', 'haku');
+              if (window.AppAuth) window.AppAuth.syncSessionFromStorage();
+              if (typeof syncPreloginTeacherAccess === 'function') syncPreloginTeacherAccess();
+
+              out.title = document.title;
+              const fav = document.querySelector('link[rel="icon"]');
+              out.faviconHref = fav ? (fav.getAttribute('href') || '') : '';
+              const favRes = await fetch(out.faviconHref);
+              const favTxt = favRes.ok ? await favRes.text() : '';
+              out.faviconOk = favRes.ok && favTxt.includes('#FFFFFF') && favTxt.includes('#F28C28') && favTxt.includes('#F5C318');
+
+              const hdrSvg = document.querySelector('header svg[data-logo="tabito-header"]');
+              const ftrSvg = document.querySelector('footer svg[data-logo="tabito-footer"]');
+              const hr = hdrSvg ? hdrSvg.getBoundingClientRect() : null;
+              const fr = ftrSvg ? ftrSvg.getBoundingClientRect() : null;
+              const hdrHtml = hdrSvg ? hdrSvg.outerHTML : '';
+              out.hdrLogoW = hr ? Math.round(hr.width) : 0;
+              out.hdrLogoH = hr ? Math.round(hr.height) : 0;
+              out.hdrColorsOk = hdrHtml.includes('#233152') && hdrHtml.includes('#F28C28') && hdrHtml.includes('#F5C318');
+              out.ftrLogoW = fr ? Math.round(fr.width) : 0;
+              out.ftrLogoH = fr ? Math.round(fr.height) : 0;
+              out.navyIcoCount = document.querySelectorAll('.hdr-brand-ico').length;
+
+              const bodyTxt = document.body.innerText || '';
+              out.hasOldAppName = bodyTxt.includes('日本語アプリ');
+              out.hasOldTabiji = /tabiji/i.test(bodyTxt);
+              out.compMain = (document.querySelector('.od-diff-table thead .col-main')?.textContent || '').trim();
+              out.copyTxt = (document.querySelector('.od-footer-btm-inner span')?.textContent || '').trim();
+
+              // Header right CTA fits inside viewport
+              const startBtn = document.querySelector('.hdr-btn-start');
+              const sr = startBtn ? startBtn.getBoundingClientRect() : null;
+              out.hdrCtaFits = !!(sr && sr.right <= window.innerWidth + 1);
+
+              // Modal check
+              if (typeof openPreloginAuthModal === 'function') openPreloginAuthModal('login');
+              const mSvg = document.querySelector('#authModal svg[data-logo="tabito-modal"]');
+              out.modalLogoOk = !!(mSvg && mSvg.getBoundingClientRect().width > 40);
+              out.modalTitle = (document.getElementById('authTitle')?.textContent || '').trim();
+              if (typeof closeAuthModal === 'function') closeAuthModal();
+
+              // Opening curtain check
+              if (typeof playLogoOpening === 'function') playLogoOpening();
+              const opSvg = document.querySelector('#opStage svg[data-logo="tabito-opening"]');
+              const opr = opSvg ? opSvg.getBoundingClientRect() : null;
+              out.opLogoOk = !!(opr && opr.width >= 100 && opr.height >= 40);
+              out.opHasOldNavyBox = !!(document.querySelector('#opStage rect[width="48"][height="48"]'));
+
+              out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+              localStorage.clear();
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g167_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 500);
+        });
+        </script>"""
+        class _G167Handler(_hs167.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                rel = path.split('?', 1)[0].lstrip('/')
+                return os.path.join(REPO_ROOT, rel)
+            def do_GET(self):
+                clean = self.path.split('?', 1)[0]
+                if clean == '/prelogin_draft.html':
+                    raw = read_text('prelogin_draft.html')
+                    data = raw.replace('</body>', _g167_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200)
+                    self.send_header('Content-Type', 'text/html; charset=utf-8')
+                    self.send_header('Content-Length', str(len(data)))
+                    self.end_headers()
+                    self.wfile.write(data)
+                    return
+                super().do_GET()
+            def log_message(self, *args):
+                pass
+        _srv167 = _hs167.ThreadingHTTPServer(('127.0.0.1', 0), _G167Handler)
+        _port167 = _srv167.server_address[1]
+        _th167.Thread(target=_srv167.serve_forever, daemon=True).start()
+        try:
+            for _ws167 in ('1280,820', '390,844', '360,800'):
+                with tempfile.TemporaryDirectory() as _pd167:
+                    _r = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws167}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd167}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP api.fontshare.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                         '--virtual-time-budget=5000', '--dump-dom', f'http://127.0.0.1:{_port167}/prelogin_draft.html?__e2e_test=1'],
+                        capture_output=True, text=True, timeout=30
+                    )
+                _m = re.search(r'<div id="__g167_res__">([\s\S]*?)</div>', _r.stdout)
+                _res167 = json.loads(_html167.unescape(_m.group(1))) if _m else None
+                if (not _res167 or not _res167.get('ok') or _res167.get('errs')
+                    or not _res167.get('guestLocked')
+                    or not _res167.get('stuLocked')
+                    or _res167.get('title') != 'tabito｜Start your own Japanese journey.'
+                    or _res167.get('faviconHref') != 'images/tabito_favicon.svg'
+                    or not _res167.get('faviconOk')
+                    or _res167.get('hdrLogoW', 0) < 50
+                    or _res167.get('hdrLogoH', 0) < 18
+                    or not _res167.get('hdrColorsOk')
+                    or _res167.get('ftrLogoW', 0) < 50
+                    or _res167.get('ftrLogoH', 0) < 18
+                    or _res167.get('navyIcoCount', 99) != 0
+                    or _res167.get('hasOldAppName')
+                    or _res167.get('hasOldTabiji')
+                    or _res167.get('compMain') != 'tabito'
+                    or _res167.get('copyTxt') != '© tabito'
+                    or not _res167.get('hdrCtaFits')
+                    or not _res167.get('modalLogoOk')
+                    or _res167.get('modalTitle') != 'tabitoにログイン'
+                    or not _res167.get('opLogoOk')
+                    or _res167.get('opHasOldNavyBox')
+                    or _res167.get('overflow', 99) > 2):
+                    g167_issues.append(f"実Chrome E2E(G167 {_ws167}): {_res167}")
+        finally:
+            _srv167.shutdown()
+
+    if g167_issues:
+        fail("G167: ログイン前LP限定『tabito』公式SVGロゴ・白ファビコン・ブランド名反映（ログイン後非変更維持）＋実Chrome E2E (FIX-183)", "; ".join(g167_issues[:5]))
+    else:
+        ok("G167: ログイン前LP(prelogin_draft.html)限定『tabito』公式SVGロゴ(#233152/#F28C28/#F5C318)・白ベースファビコン・名称反映（ヘッダー/フッター/モーダル/OPカーテン/比較表/コピーライト統一・旧.hdr-brand-ico/日本語アプリ0件・ログイン後画面非変更維持・PC1280/スマホ390/360pxはみ出し0px＆ヘッダー収容）＋実Chrome E2E OK (FIX-183)")
 
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)

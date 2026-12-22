@@ -4,14 +4,15 @@
   <meta name="referrer" content="no-referrer">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>日本語アプリ｜Start your own Japanese journey.</title>
+  <title>tabito｜Start your own Japanese journey.</title>
+  <link rel="icon" type="image/svg+xml" href="images/tabito_favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://api.fontshare.com/v2/css?f[]=chillax@400,500,600,700&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <style>
     /* ============================================================
-       OFFICIAL NAVY DESIGN SYSTEM — 日本語アプリ暫定版 (FIX-161 / FIX-162 / FIX-165 / FIX-170 / FIX-171 / FIX-172 / FIX-173 / FIX-180)
+       OFFICIAL NAVY DESIGN SYSTEM — tabito 公式ブランド版 (FIX-161 / FIX-162 / FIX-165 / FIX-170 / FIX-171 / FIX-172 / FIX-173 / FIX-180 / FIX-182 / FIX-183)
        ============================================================ */
     :root {
       --brand: #2F4066;
@@ -86,7 +87,7 @@
     .js-reveal.is-in { opacity: 1; transform: translateY(0); }
 
     /* ============================================================
-       OPENING CURTAIN (日本語アプリ ロゴ連動)
+       OPENING CURTAIN (tabito 公式ロゴ連動 / FIX-183)
        ============================================================ */
     .op-stage { position: fixed; inset: 0; z-index: 9999; pointer-events: none; visibility: hidden; }
     .op-stage.is-active { visibility: visible; pointer-events: auto; }
@@ -98,25 +99,22 @@
     .op-logo-curtain.is-split .op-lc-bot { transform: translateY(102%); }
     .op-lc-center {
       position: absolute; inset: 0;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
       transition: opacity 0.28s ease;
     }
     .op-logo-curtain.is-split .op-lc-center { opacity: 0; }
-    @keyframes opStepUp {
-      0% { opacity: 0; transform: translate(-8px, 10px) scale(0.8); }
-      100% { opacity: 1; transform: translate(0, 0) scale(1); }
+    @keyframes opLogoRise {
+      0% { opacity: 0; transform: translateY(10px) scale(0.94); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
-    .op-logo-curtain.is-play .b1 { animation: opStepUp 0.42s var(--ease) 0.04s both; }
-    .op-logo-curtain.is-play .s2 { animation: opStepUp 0.42s var(--ease) 0.22s both; }
-    @keyframes opRoadDraw {
-      0%   { stroke-dashoffset: 160; opacity: 0.25; }
-      100% { stroke-dashoffset: 0; opacity: 1; }
+    @keyframes opPinDrop {
+      0% { opacity: 0; transform: translate(137.2px, 14px) scale(0.75); }
+      70% { opacity: 1; transform: translate(137.2px, 25.4px) scale(1.25); }
+      100% { opacity: 1; transform: translate(137.2px, 24.4px) scale(1.2111); }
     }
-    .op-logo-curtain.is-play .road-draw { stroke-dasharray: 160; animation: opRoadDraw 0.65s var(--ease) 0.14s both; }
-    .op-lc-word {
-      font-family: "Noto Sans JP", "Hiragino Sans", "Montserrat", sans-serif;
-      font-size: 28px; font-weight: 900; letter-spacing: 0.08em; color: var(--brand-deep);
-    }
+    .op-lc-logo { width: 175px; height: 56px; max-width: 72vw; aspect-ratio: 212 / 68; display: block; }
+    .op-logo-curtain.is-play .op-lc-logo { animation: opLogoRise 0.48s var(--ease) 0.04s both; }
+    .op-logo-curtain.is-play .op-pin-drop { animation: opPinDrop 0.46s var(--ease) 0.22s both; }
     .op-lc-sub { font-family: "Chillax", "Montserrat", sans-serif; font-size: 13px; color: var(--muted); letter-spacing: 0.04em; }
 
     /* Pill Wipe CTA Button (Capsule + White Arrow Orb) */
@@ -175,17 +173,21 @@
       width: 100%; height: 100%; max-width: 1360px; margin: 0 auto;
     }
     .hdr-brand {
-      display: inline-flex; align-items: center; gap: 10px;
+      display: inline-flex; align-items: center;
       text-decoration: none; color: var(--brand-deep); flex-shrink: 0;
     }
-    .hdr-brand-ico {
-      width: 34px; height: 34px; border-radius: 10px; background: var(--brand-deep);
-      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    .hdr-brand-logo {
+      width: 97px; height: 31px; aspect-ratio: 212 / 68; display: block;
+      transform: translateY(-2px);
     }
-    .hdr-brand-name {
-      font-family: "Noto Sans JP", "Hiragino Sans", "Montserrat", sans-serif;
-      font-size: 18px; font-weight: 900; letter-spacing: 0.04em; color: var(--brand-deep);
-      line-height: 1; white-space: nowrap;
+    .ftr-brand-block {
+      display: flex; flex-direction: column; align-items: flex-start; gap: 5px;
+    }
+    .ftr-brand-logo {
+      width: 100px; height: 32px; aspect-ratio: 212 / 68; display: block;
+    }
+    .modal-brand-logo {
+      width: 75px; height: 24px; aspect-ratio: 212 / 68; display: block;
     }
 
     /* Downward Language Selector Dropdown (FIX-170) */
@@ -314,8 +316,8 @@
       transition: transform 0.28s var(--ease), background 0.25s ease;
     }
     .od-floating-entry:hover { transform: scale(1.07) rotate(-3deg); background: var(--black); }
-    .od-floating-entry .fe-en { font-family: "Chillax", "Montserrat", sans-serif; font-size: 20px; font-weight: 600; line-height: 1.05; color: var(--white); }
-    .od-floating-entry .fe-jp { font-size: 9.5px; font-weight: 700; color: var(--floating-sub); }
+    .od-floating-entry .fe-en { font-family: "Chillax", "Montserrat", sans-serif; font-size: 19px; font-weight: 600; line-height: 1.08; letter-spacing: 0.01em; color: var(--white); white-space: nowrap; }
+    .od-floating-entry .fe-jp { font-family: "Chillax", "Montserrat", sans-serif; font-size: 12px; font-weight: 600; line-height: 1.15; letter-spacing: 0.04em; color: var(--floating-sub); white-space: nowrap; }
 
     /* ============================================================
        2. HERO — LARGER 2-LINE "Start your own / Japanese journey."
@@ -856,9 +858,9 @@
       :root { --hdr-h: 60px; }
       .hdr-base { padding: 0 10px; }
       .hdr-inner { gap: 6px; }
-      .hdr-brand { gap: 6px; }
-      .hdr-brand-ico { width: 26px; height: 26px; border-radius: 7px; }
-      .hdr-brand-name { font-size: 13px; letter-spacing: 0.02em; }
+      .hdr-brand { gap: 0; }
+      .hdr-brand-logo { width: 69px; height: 22px; transform: translateY(-1px); }
+      .ftr-brand-logo { width: 81px; height: 26px; }
       .hdr-lang-btn { padding: 4px 7px; font-size: 10.5px; gap: 3px; }
       .hdr-lang-btn .hdr-lang-globe { display: none; }
       .hdr-lang-full { display: none; }
@@ -887,6 +889,8 @@
       .od-menu-card p { font-size: 11.5px; line-height: 1.58; }
       .od-teacher-band { padding: 28px 22px; border-radius: 26px; }
       .od-floating-entry { width: 74px; height: 74px; right: 12px; bottom: 14px; }
+      .od-floating-entry .fe-en { font-size: 16px; }
+      .od-floating-entry .fe-jp { font-size: 10.5px; }
     }
   </style>
   <script src="auth.js?v=5310075490"></script>
@@ -911,11 +915,22 @@
     <header class="hdr-base" id="skHeader">
       <div class="hdr-inner">
         <div style="display:flex;align-items:center;gap:10px;min-width:0;">
-          <a href="#" class="hdr-brand" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">
-            <span class="hdr-brand-ico">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
-            </span>
-            <span class="hdr-brand-name">日本語アプリ</span>
+          <a href="#" class="hdr-brand" aria-label="tabito" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">
+            <svg class="hdr-brand-logo" data-logo="tabito-header" xmlns="http://www.w3.org/2000/svg" viewBox="10 0 212 68" fill="none" role="img" aria-label="tabito">
+              <path d="M25 18 V47 C25 52.2 28.4 55 34 55 H40" stroke="#233152" stroke-width="6.4"/>
+              <path d="M16 30.5 H39" stroke="#233152" stroke-width="6.2"/>
+              <path d="M51 30.5 H68.5 C73.5 30.5 76 33 76 37.8 V55 H56.5 C51.2 55 48.5 52.5 48.5 48 C48.5 43.5 51.2 41.2 56.5 41.2 H75.5" stroke="#F28C28" stroke-width="6.2" stroke-linejoin="round"/>
+              <path d="M93 16.5 V55 H111 C116.5 55 119.5 51.8 119.5 46.2 V39.2 C119.5 33.6 116.5 30.5 111 30.5 H93" stroke="#233152" stroke-width="6.2" stroke-linejoin="round"/>
+              <rect x="134.0" y="27.4" width="6.4" height="30.7" fill="#233152"/>
+              <g transform="translate(137.2,24.4) scale(1.2111)">
+                <path fill-rule="evenodd" d="M0 0 C0 0 -6.4 -7.0 -6.4 -11.6 A6.4 6.4 0 1 1 6.4 -11.6 C6.4 -7.0 0 0 0 0 Z M0 -14.7 A3.1 3.1 0 1 0 0 -8.5 A3.1 3.1 0 1 0 0 -14.7 Z" fill="#F5C318"/>
+              </g>
+              <g transform="translate(135,0)">
+                <path d="M25 18 V47 C25 52.2 28.4 55 34 55 H40" stroke="#233152" stroke-width="6.4"/>
+                <path d="M16 30.5 H39" stroke="#233152" stroke-width="6.2"/>
+              </g>
+              <rect x="185.0" y="30.5" width="26.5" height="24.5" rx="9.0" stroke="#233152" stroke-width="6.2"/>
+            </svg>
           </a>
 
           <!-- Downward Language Selector Dropdown (FIX-170) -->
@@ -995,15 +1010,15 @@
       </a>
     </aside>
 
-    <!-- FLOATING START BUTTON (No White Border) -->
-    <button type="button" class="od-floating-entry" onclick="openPreloginAuthModal('signup')" aria-label="無料ではじめる">
-      <span class="fe-en">Start</span>
-      <span class="fe-jp">無料ではじめる</span>
+    <!-- FLOATING START BUTTON (No White Border / FIX-182: Try it / Free) -->
+    <button type="button" class="od-floating-entry" onclick="openPreloginAuthModal('signup')" aria-label="Try it Free">
+      <span class="fe-en">Try it</span>
+      <span class="fe-jp">Free</span>
     </button>
 
     <!-- 2. HERO -->
     <section class="mix-hero">
-      <img class="mix-hero-photo" src="images/prelogin/shoji_master_final.png" alt="障子から自然光が差し込む和ラウンジで学ぶ 日本語アプリ" />
+      <img class="mix-hero-photo" src="images/prelogin/shoji_master_final.png" alt="障子から自然光が差し込む和ラウンジで学ぶ tabito" />
       <div class="mix-hero-scrim"></div>
       <div class="mix-hero-inner">
         <div class="mix-hero-left">
@@ -1013,7 +1028,7 @@
           </h1>
           <p class="mix-hero-lead">
             テキスト・ネイティブ音声・単語カード・JLPT対策までオールインワン。<br />
-            はじめの一歩から自然な会話まで、あなたの学びの旅に寄り添う <strong>日本語アプリ</strong>。
+            はじめの一歩から自然な会話まで、あなたの学びの旅に寄り添う <strong>tabito</strong>。
           </p>
 
           <div class="od-phrase-box">
@@ -1480,7 +1495,7 @@
           <span class="od-course-signboard">FREE</span>
           <h3>フリー</h3>
           <div class="od-plan-price"><span class="price-cur">$</span>0<small>/ 月</small></div>
-          <p class="od-course-sub">まずは気軽に日本語アプリを体験</p>
+          <p class="od-course-sub">まずは気軽にtabitoを体験</p>
           <ul class="od-course-list">
             <li><span>✓ 基礎テキスト 一部レッスン体験</span></li>
             <li><span>✓ 基本単語カード＆ネイティブ音声</span></li>
@@ -1543,7 +1558,7 @@
           <thead>
             <tr>
               <th>比較項目</th>
-              <th class="col-main">日本語アプリ</th>
+              <th class="col-main">tabito</th>
               <th>大手オールインワン系</th>
               <th>単語帳・暗記アプリ</th>
             </tr>
@@ -1601,14 +1616,23 @@
     <footer class="site-footer">
       <div class="od-footer-top">
         <div class="od-footer-top-inner">
-          <div style="display:flex;align-items:center;gap:12px;">
-            <span class="hdr-brand-ico">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
-            </span>
-            <div>
-              <div class="hdr-brand-name">日本語アプリ</div>
-              <div class="en" style="font-size:11.5px;color:var(--muted);margin-top:3px;">Start your own Japanese journey.</div>
-            </div>
+          <div class="ftr-brand-block">
+            <svg class="ftr-brand-logo" data-logo="tabito-footer" xmlns="http://www.w3.org/2000/svg" viewBox="10 0 212 68" fill="none" role="img" aria-label="tabito">
+              <path d="M25 18 V47 C25 52.2 28.4 55 34 55 H40" stroke="#233152" stroke-width="6.4"/>
+              <path d="M16 30.5 H39" stroke="#233152" stroke-width="6.2"/>
+              <path d="M51 30.5 H68.5 C73.5 30.5 76 33 76 37.8 V55 H56.5 C51.2 55 48.5 52.5 48.5 48 C48.5 43.5 51.2 41.2 56.5 41.2 H75.5" stroke="#F28C28" stroke-width="6.2" stroke-linejoin="round"/>
+              <path d="M93 16.5 V55 H111 C116.5 55 119.5 51.8 119.5 46.2 V39.2 C119.5 33.6 116.5 30.5 111 30.5 H93" stroke="#233152" stroke-width="6.2" stroke-linejoin="round"/>
+              <rect x="134.0" y="27.4" width="6.4" height="30.7" fill="#233152"/>
+              <g transform="translate(137.2,24.4) scale(1.2111)">
+                <path fill-rule="evenodd" d="M0 0 C0 0 -6.4 -7.0 -6.4 -11.6 A6.4 6.4 0 1 1 6.4 -11.6 C6.4 -7.0 0 0 0 0 Z M0 -14.7 A3.1 3.1 0 1 0 0 -8.5 A3.1 3.1 0 1 0 0 -14.7 Z" fill="#F5C318"/>
+              </g>
+              <g transform="translate(135,0)">
+                <path d="M25 18 V47 C25 52.2 28.4 55 34 55 H40" stroke="#233152" stroke-width="6.4"/>
+                <path d="M16 30.5 H39" stroke="#233152" stroke-width="6.2"/>
+              </g>
+              <rect x="185.0" y="30.5" width="26.5" height="24.5" rx="9.0" stroke="#233152" stroke-width="6.2"/>
+            </svg>
+            <div class="en" style="font-size:11.5px;color:var(--muted);">Start your own Japanese journey.</div>
           </div>
           <div class="od-footer-links">
             <a href="#pickup">おすすめコンテンツ</a>
@@ -1622,7 +1646,7 @@
       </div>
       <div class="od-footer-btm">
         <div class="od-footer-btm-inner">
-          <span class="en" style="opacity:0.88;">© 日本語アプリ</span>
+          <span class="en" style="opacity:0.88;">© tabito</span>
           <a href="#" class="od-top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">TOP ↑</a>
         </div>
       </div>
@@ -1632,8 +1656,22 @@
     <div class="modal-backdrop" id="authModal" onclick="if(event.target===this) closeAuthModal()">
       <div class="modal-box">
         <button type="button" class="modal-close" onclick="closeAuthModal()" aria-label="閉じる">✕</button>
-        <div class="en" style="font-size:12px;font-weight:700;color:var(--brand);letter-spacing:0.12em;">日本語アプリ</div>
-        <h3 id="authTitle" class="jp-display" style="font-size:21px;font-weight:900;color:var(--black);margin-top:4px;">日本語アプリにログイン</h3>
+        <svg class="modal-brand-logo" data-logo="tabito-modal" xmlns="http://www.w3.org/2000/svg" viewBox="10 0 212 68" fill="none" role="img" aria-label="tabito">
+          <path d="M25 18 V47 C25 52.2 28.4 55 34 55 H40" stroke="#233152" stroke-width="6.4"/>
+          <path d="M16 30.5 H39" stroke="#233152" stroke-width="6.2"/>
+          <path d="M51 30.5 H68.5 C73.5 30.5 76 33 76 37.8 V55 H56.5 C51.2 55 48.5 52.5 48.5 48 C48.5 43.5 51.2 41.2 56.5 41.2 H75.5" stroke="#F28C28" stroke-width="6.2" stroke-linejoin="round"/>
+          <path d="M93 16.5 V55 H111 C116.5 55 119.5 51.8 119.5 46.2 V39.2 C119.5 33.6 116.5 30.5 111 30.5 H93" stroke="#233152" stroke-width="6.2" stroke-linejoin="round"/>
+          <rect x="134.0" y="27.4" width="6.4" height="30.7" fill="#233152"/>
+          <g transform="translate(137.2,24.4) scale(1.2111)">
+            <path fill-rule="evenodd" d="M0 0 C0 0 -6.4 -7.0 -6.4 -11.6 A6.4 6.4 0 1 1 6.4 -11.6 C6.4 -7.0 0 0 0 0 Z M0 -14.7 A3.1 3.1 0 1 0 0 -8.5 A3.1 3.1 0 1 0 0 -14.7 Z" fill="#F5C318"/>
+          </g>
+          <g transform="translate(135,0)">
+            <path d="M25 18 V47 C25 52.2 28.4 55 34 55 H40" stroke="#233152" stroke-width="6.4"/>
+            <path d="M16 30.5 H39" stroke="#233152" stroke-width="6.2"/>
+          </g>
+          <rect x="185.0" y="30.5" width="26.5" height="24.5" rx="9.0" stroke="#233152" stroke-width="6.2"/>
+        </svg>
+        <h3 id="authTitle" class="jp-display" style="font-size:21px;font-weight:900;color:var(--black);margin-top:8px;">tabitoにログイン</h3>
         <p id="authSub" style="font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.7;">登録なしでも一部を体験できます。生徒IDでログインすると進捗とマイリストが自動同期されます。</p>
         <div id="preloginModalErr" class="modal-err"></div>
         <form onsubmit="event.preventDefault(); handlePreloginModalSubmit();">
@@ -1694,7 +1732,7 @@
     const p1CardEl = document.getElementById('point01Card');
     if (p1CardEl) p1Obs.observe(p1CardEl);
 
-    // Opening Curtain (日本語アプリ)
+    // Opening Curtain (tabito 公式ロゴ / FIX-183)
     let opTimers = [];
     function playLogoOpening() {
       if (!document.body.classList.contains('prelogin-unlocked')) return;
@@ -1708,12 +1746,21 @@
           <div class="op-lc-half op-lc-top"></div>
           <div class="op-lc-half op-lc-bot"></div>
           <div class="op-lc-center">
-            <svg width="76" height="76" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-              <rect class="b1" x="8" y="8" width="48" height="48" rx="14" fill="#233152"/>
-              <path class="road-draw" d="M21 43.5A3.5 3.5 0 0 1 24.5 40H43M24.5 18H43v28H24.5A3.5 3.5 0 0 1 21 42.5v-21A3.5 3.5 0 0 1 24.5 18z" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle class="s2" cx="46" cy="18" r="4.5" fill="#5C7CB0"/>
+            <svg class="op-lc-logo" data-logo="tabito-opening" xmlns="http://www.w3.org/2000/svg" viewBox="10 0 212 68" fill="none" role="img" aria-label="tabito">
+              <path d="M25 18 V47 C25 52.2 28.4 55 34 55 H40" stroke="#233152" stroke-width="6.4"/>
+              <path d="M16 30.5 H39" stroke="#233152" stroke-width="6.2"/>
+              <path d="M51 30.5 H68.5 C73.5 30.5 76 33 76 37.8 V55 H56.5 C51.2 55 48.5 52.5 48.5 48 C48.5 43.5 51.2 41.2 56.5 41.2 H75.5" stroke="#F28C28" stroke-width="6.2" stroke-linejoin="round"/>
+              <path d="M93 16.5 V55 H111 C116.5 55 119.5 51.8 119.5 46.2 V39.2 C119.5 33.6 116.5 30.5 111 30.5 H93" stroke="#233152" stroke-width="6.2" stroke-linejoin="round"/>
+              <rect x="134.0" y="27.4" width="6.4" height="30.7" fill="#233152"/>
+              <g class="op-pin-drop" transform="translate(137.2,24.4) scale(1.2111)">
+                <path fill-rule="evenodd" d="M0 0 C0 0 -6.4 -7.0 -6.4 -11.6 A6.4 6.4 0 1 1 6.4 -11.6 C6.4 -7.0 0 0 0 0 Z M0 -14.7 A3.1 3.1 0 1 0 0 -8.5 A3.1 3.1 0 1 0 0 -14.7 Z" fill="#F5C318"/>
+              </g>
+              <g transform="translate(135,0)">
+                <path d="M25 18 V47 C25 52.2 28.4 55 34 55 H40" stroke="#233152" stroke-width="6.4"/>
+                <path d="M16 30.5 H39" stroke="#233152" stroke-width="6.2"/>
+              </g>
+              <rect x="185.0" y="30.5" width="26.5" height="24.5" rx="9.0" stroke="#233152" stroke-width="6.2"/>
             </svg>
-            <div class="op-lc-word">日本語アプリ</div>
             <div class="op-lc-sub">Start your own Japanese journey.</div>
           </div>
         </div>`;
@@ -2393,7 +2440,7 @@
       const errEl = document.getElementById('preloginModalErr');
       if (errEl) { errEl.textContent = ''; errEl.classList.remove('is-show'); }
       if (titleEl) {
-        titleEl.textContent = mode === 'login' ? '日本語アプリにログイン' : mode === 'teacher' ? '先生向け 先行案内' : '無料ではじめる';
+        titleEl.textContent = mode === 'login' ? 'tabitoにログイン' : mode === 'teacher' ? '先生向け 先行案内' : '無料ではじめる';
       }
       document.getElementById('authModal').classList.add('is-open');
     }
