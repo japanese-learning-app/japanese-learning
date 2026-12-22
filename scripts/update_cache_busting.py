@@ -100,8 +100,15 @@ def update_cache_busting():
             hash_cache[clean] = file_numeric_hash(norm) or fallback_ts
         return hash_cache[clean]
 
-    # 2. Update index.html, app.html, mypage.html, textbooks.html, prelogin_draft.html & mirrors
-    #    with per-file content hashes so untouched 12MB/8.7MB/6.3MB databases stay cached!
+    # 2. Update index.html, app.html, mypage.html, textbooks.html, prelogin_draft.html, dictionary.html,
+    #    JLPT N1-N5 30 pages & public mirrors with per-file content hashes so all 35 pages share the exact
+    #    same 12MB dictionary_data.js & repaired DB caches (FIX-176 / FIX-177 / FIX-190).
+    jlpt_pages = []
+    for _lv in ('n1', 'n2', 'n3', 'n4', 'n5'):
+        for _kind in ('vocab_cards', 'vocab_quiz', 'grammar_textbook', 'grammar_quiz', 'reading', 'listening'):
+            jlpt_pages.append(f'jlpt_{_lv}_{_kind}.html')
+            jlpt_pages.append(f'public/jlpt_{_lv}_{_kind}.html')
+
     html_files = [
         'index.html',
         'public/index.html',
@@ -115,9 +122,13 @@ def update_cache_busting():
         'public/prelogin_draft.html',
         'dictionary.html',
         'public/dictionary.html'
-    ] + [os.path.relpath(p, REPO_ROOT) for p in glob.glob(os.path.join(REPO_ROOT, '*日本語学習*.html'))]
+    ] + jlpt_pages + [os.path.relpath(p, REPO_ROOT) for p in glob.glob(os.path.join(REPO_ROOT, '*日本語学習*.html'))]
 
     src_re = re.compile(r'((?:src|href)=["\'])([^"\']+?\.js)\?v=[0-9_]+(["\'])')
+    # Also ensure bare references (without ?v=) to shared dictionary & repaired JLPT DBs get content-hashed
+    bare_sync_re = re.compile(
+        r'((?:src|href)=["\'])((?:database/dictionary_data|js/smart_dictionary|database/jlpt_n2_vocab_quiz_data|database/jlpt_similar_grammar_dict|database/jlpt_all_grammar_dict)\.js)(["\'])'
+    )
 
     for hf in html_files:
         abs_hf = os.path.join(REPO_ROOT, hf)
@@ -135,6 +146,7 @@ def update_cache_busting():
                 return f'{prefix}{js_path}?v={ver}{suffix}'
 
             new_content = src_re.sub(_replace, content)
+            new_content = bare_sync_re.sub(_replace, new_content)
 
             if new_content != content:
                 with open(abs_hf, 'w', encoding='utf-8') as f:

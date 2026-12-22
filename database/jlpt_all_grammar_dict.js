@@ -5491,7 +5491,7 @@ window.JLPT_ALL_GRAMMAR_DICT = [
   {
     "term": "ことさら",
     "reading": "ことさら",
-    "meaning": "殊更[ad|an]intentional",
+    "meaning": "intentional",
     "level": "JLPT N2 関連表現",
     "levelClass": "n2-rel",
     "levelCode": "N2",
@@ -5771,7 +5771,7 @@ window.JLPT_ALL_GRAMMAR_DICT = [
   {
     "term": "しょせん",
     "reading": "しょせん",
-    "meaning": "所詮[ad]finally",
+    "meaning": "finally",
     "level": "JLPT N2 関連表現",
     "levelClass": "n2-rel",
     "levelCode": "N2",
@@ -5811,7 +5811,7 @@ window.JLPT_ALL_GRAMMAR_DICT = [
   {
     "term": "どのみち",
     "reading": "どのみち",
-    "meaning": "どの道[ad]anyway",
+    "meaning": "anyway",
     "level": "JLPT N2 関連表現",
     "levelClass": "n2-rel",
     "levelCode": "N2",
@@ -5851,7 +5851,7 @@ window.JLPT_ALL_GRAMMAR_DICT = [
   {
     "term": "ありえない",
     "reading": "ありえない",
-    "meaning": "有り得ない[a]impossible",
+    "meaning": "impossible",
     "level": "JLPT N2 関連表現",
     "levelClass": "n2-rel",
     "levelCode": "N2",
@@ -5951,7 +5951,7 @@ window.JLPT_ALL_GRAMMAR_DICT = [
   {
     "term": "ふたたび",
     "reading": "ふたたび",
-    "meaning": "再び[ad]again",
+    "meaning": "again",
     "level": "JLPT N2 関連表現",
     "levelClass": "n2-rel",
     "levelCode": "N2",
@@ -6071,7 +6071,7 @@ window.JLPT_ALL_GRAMMAR_DICT = [
   {
     "term": "そうに",
     "reading": "そうに",
-    "meaning": "僧尼[n]monks and nuns",
+    "meaning": "monks and nuns",
     "level": "JLPT N2 関連表現",
     "levelClass": "n2-rel",
     "levelCode": "N2",
@@ -6221,7 +6221,7 @@ window.JLPT_ALL_GRAMMAR_DICT = [
   {
     "term": "はたして",
     "reading": "はたして",
-    "meaning": "果たして[ad]as expected",
+    "meaning": "as expected",
     "level": "JLPT N2 関連表現",
     "levelClass": "n2-rel",
     "levelCode": "N2",
@@ -6311,7 +6311,7 @@ window.JLPT_ALL_GRAMMAR_DICT = [
   {
     "term": "おおかた",
     "reading": "おおかた",
-    "meaning": "大方[ad,n]perhaps,majority",
+    "meaning": "perhaps,majority",
     "level": "JLPT N2 関連表現",
     "levelClass": "n2-rel",
     "levelCode": "N2",
@@ -6451,7 +6451,7 @@ window.JLPT_ALL_GRAMMAR_DICT = [
   {
     "term": "から",
     "reading": "から",
-    "meaning": "空[n]emptiness",
+    "meaning": "emptiness",
     "level": "JLPT N2 関連表現",
     "levelClass": "n2-rel",
     "levelCode": "N2",
@@ -6631,7 +6631,7 @@ window.JLPT_ALL_GRAMMAR_DICT = [
   {
     "term": "いわば",
     "reading": "いわば",
-    "meaning": "岩場[n]rocky spot",
+    "meaning": "rocky spot",
     "level": "JLPT N2 関連表現",
     "levelClass": "n2-rel",
     "levelCode": "N2",
@@ -6671,7 +6671,7 @@ window.JLPT_ALL_GRAMMAR_DICT = [
   {
     "term": "まもなく",
     "reading": "まもなく",
-    "meaning": "間も無く[ad]soon",
+    "meaning": "soon",
     "level": "JLPT N2 関連表現",
     "levelClass": "n2-rel",
     "levelCode": "N2",
@@ -6831,7 +6831,7 @@ window.JLPT_ALL_GRAMMAR_DICT = [
   {
     "term": "それどころか",
     "reading": "それどころか",
-    "meaning": "それ処か[c]far from it",
+    "meaning": "far from it",
     "level": "JLPT N2 関連表現",
     "levelClass": "n2-rel",
     "levelCode": "N2",
@@ -6911,7 +6911,7 @@ window.JLPT_ALL_GRAMMAR_DICT = [
   {
     "term": "やりがい",
     "reading": "やりがい",
-    "meaning": "遣り甲斐[n]worthwhile",
+    "meaning": "worthwhile",
     "level": "JLPT N2 関連表現",
     "levelClass": "n2-rel",
     "levelCode": "N2",
@@ -7591,7 +7591,7 @@ window.JLPT_ALL_GRAMMAR_DICT = [
   {
     "term": "にもかかわらず",
     "reading": "にもかかわらず",
-    "meaning": "(1+0)にも拘らず[c]nonetheless",
+    "meaning": "nonetheless",
     "level": "JLPT N2 関連表現",
     "levelClass": "n2-rel",
     "levelCode": "N2",
@@ -7901,7 +7901,7 @@ window.JLPT_ALL_GRAMMAR_DICT = [
   {
     "term": "からだ",
     "reading": "からだ",
-    "meaning": "体[n]body",
+    "meaning": "body",
     "level": "JLPT N2 関連表現",
     "levelClass": "n2-rel",
     "levelCode": "N2",
@@ -8221,7 +8221,7 @@ window.JLPT_ALL_GRAMMAR_DICT = [
   {
     "term": "とはいうものの",
     "reading": "とはいうものの",
-    "meaning": "(1+0)とは言うものの[c]though",
+    "meaning": "though",
     "level": "JLPT N2 関連表現",
     "levelClass": "n2-rel",
     "levelCode": "N2",
@@ -8241,7 +8241,7 @@ window.JLPT_ALL_GRAMMAR_DICT = [
   {
     "term": "ただし",
     "reading": "ただし",
-    "meaning": "但し[c]but",
+    "meaning": "but",
     "level": "JLPT N2 関連表現",
     "levelClass": "n2-rel",
     "levelCode": "N2",
@@ -9441,7 +9441,7 @@ window.JLPT_ALL_GRAMMAR_DICT = [
   {
     "term": "により",
     "reading": "により",
-    "meaning": "似寄り[n]similarity",
+    "meaning": "similarity",
     "level": "JLPT N2 関連表現",
     "levelClass": "n2-rel",
     "levelCode": "N2",
@@ -9451,7 +9451,7 @@ window.JLPT_ALL_GRAMMAR_DICT = [
   {
     "term": "あたり",
     "reading": "あたり",
-    "meaning": "辺り[n]neighborhood",
+    "meaning": "neighborhood",
     "level": "JLPT N2 関連表現",
     "levelClass": "n2-rel",
     "levelCode": "N2",
@@ -9751,7 +9751,7 @@ window.JLPT_ALL_GRAMMAR_DICT = [
   {
     "term": "～ざる",
     "reading": "～ざる",
-    "meaning": "笊[n]draining basket",
+    "meaning": "draining basket",
     "level": "JLPT N2 関連表現",
     "levelClass": "n2-rel",
     "levelCode": "N2",
@@ -10081,7 +10081,7 @@ window.JLPT_ALL_GRAMMAR_DICT = [
   {
     "term": "なおかつ",
     "reading": "なおかつ",
-    "meaning": "尚且つ[ad]furthermore",
+    "meaning": "furthermore",
     "level": "JLPT N2 関連表現",
     "levelClass": "n2-rel",
     "levelCode": "N2",
@@ -10171,7 +10171,7 @@ window.JLPT_ALL_GRAMMAR_DICT = [
   {
     "term": "および",
     "reading": "および",
-    "meaning": "及び[c]and",
+    "meaning": "and",
     "level": "JLPT N2 関連表現",
     "levelClass": "n2-rel",
     "levelCode": "N2",
@@ -10181,7 +10181,7 @@ window.JLPT_ALL_GRAMMAR_DICT = [
   {
     "term": "ならびに",
     "reading": "ならびに",
-    "meaning": "並びに[c]and",
+    "meaning": "and",
     "level": "JLPT N2 関連表現",
     "levelClass": "n2-rel",
     "levelCode": "N2",
@@ -10191,7 +10191,7 @@ window.JLPT_ALL_GRAMMAR_DICT = [
   {
     "term": "かつ",
     "reading": "かつ",
-    "meaning": "勝つ[vg]win",
+    "meaning": "win",
     "level": "JLPT N2 関連表現",
     "levelClass": "n2-rel",
     "levelCode": "N2",
@@ -10731,7 +10731,7 @@ window.JLPT_ALL_GRAMMAR_DICT = [
   {
     "term": "ようやく",
     "reading": "ようやく",
-    "meaning": "要約[n|vs]summarize",
+    "meaning": "summarize",
     "level": "JLPT N2 関連表現",
     "levelClass": "n2-rel",
     "levelCode": "N2",
@@ -10811,7 +10811,7 @@ window.JLPT_ALL_GRAMMAR_DICT = [
   {
     "term": "ただちに",
     "reading": "ただちに",
-    "meaning": "直ちに[ad]immediately",
+    "meaning": "immediately",
     "level": "JLPT N2 関連表現",
     "levelClass": "n2-rel",
     "levelCode": "N2",
@@ -11431,7 +11431,7 @@ window.JLPT_ALL_GRAMMAR_DICT = [
   {
     "term": "そうだ",
     "reading": "そうだ",
-    "meaning": "操舵[n|vs]steer",
+    "meaning": "steer",
     "level": "JLPT N2 関連表現",
     "levelClass": "n2-rel",
     "levelCode": "N2",
@@ -11441,7 +11441,7 @@ window.JLPT_ALL_GRAMMAR_DICT = [
   {
     "term": "とか",
     "reading": "とか",
-    "meaning": "渡河[n|vs]to cross a river",
+    "meaning": "to cross a river",
     "level": "JLPT N2 関連表現",
     "levelClass": "n2-rel",
     "levelCode": "N2",
@@ -12031,7 +12031,7 @@ window.JLPT_ALL_GRAMMAR_DICT = [
   {
     "term": "～しよう",
     "reading": "～しよう",
-    "meaning": "子葉[n]cotyledon",
+    "meaning": "cotyledon",
     "level": "JLPT N2 関連表現",
     "levelClass": "n2-rel",
     "levelCode": "N2",

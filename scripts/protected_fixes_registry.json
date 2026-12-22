@@ -1,7 +1,7 @@
 {
   "version": "2026-12-23",
-  "min_protected_fixes": 189,
-  "min_regression_checks": 202,
+  "min_protected_fixes": 190,
+  "min_regression_checks": 203,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1138,6 +1138,12 @@
       "category": "ログイン前LP(prelogin_draft.html) ヒーロー写真・見出しH1拡大（Daily Picksより明確に大きく維持）＆Point 01『写真検索』表記統一",
       "requirement": "①prelogin_draft.html(+public/)のヒーロー高さをclamp(580px, 47vw, 680px)・.od-hero-h1をclamp(46px, 4.15vw, 60px)へ拡大しつつ、.sk-h2(Daily Picks)をclamp(30px, 3.4vw, 44px)・.od-sec-en-bigをclamp(34px, 3.8vw, 50px)へ整え、PC全幅で『Start your own / Japanese journey.』が『Daily Picks』より明確に大きく、かつ右端の黒人男性含む4人全員収容＆顔被りなしを維持すること、②Point 01左箇条書きを『スクショ・看板・メニューを撮って調べる写真検索』へ変更し、右側デモタブ2およびモックアップ内見出しも『2. 写真検索』／『写真検索』へ統一すること（旧『スクショ検索』『SCREENSHOT』残存0件・PC1280/1440/スマホ390pxはみ出し0px）",
       "automated_check": "verify_all_regressions.py:G173 (Static + PC 1280/1440px & Mobile 390px Real Chrome Hero H1 > Daily Picks H2 Size, Big Hero Height & Point 01 写真検索 E2E)"
+    },
+    {
+      "id": "FIX-190",
+      "category": "JLPT関連3データベース(jlpt_n2_vocab_quiz_data/jlpt_similar_grammar_dict/jlpt_all_grammar_dict)の『漢字[品詞]英語訳』134箇所完全クリーン化＆全35画面(JLPT30ページ含む)のdictionary_data.js内容ハッシュ共通キャッシュ同期",
+      "requirement": "①database/jlpt_n2_vocab_quiz_data.js(62箇所・to fee painタイポ含む)・database/jlpt_similar_grammar_dict.js(43箇所)・database/jlpt_all_grammar_dict.js(29箇所)(+public/database/)に残存していた旧辞書由来の『漢字[品詞]英語訳』ゴミを計134箇所すべて除去し、全database/*.jsで0件に保つこと、②scripts/update_cache_busting.pyへJLPT N1〜N5全30ページ(+public/)および?v=未付与の共通辞書・修正済みDBを追加し、全35画面(app/index/mypage/dictionary/スマホミラー+JLPT全30ページ)が同一の10桁内容ハッシュ付きdictionary_data.js?v=<hash>を共有参照すること",
+      "automated_check": "verify_all_regressions.py:G174 (All database/*.js Zero Head[pos] Audit + All 35 Pages Shared Content-Hash Sync + Real Chrome JLPT N2 Vocab Quiz & Grammar Textbook E2E)"
     }
   ]
 }

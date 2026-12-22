@@ -163,12 +163,12 @@ window.JLPT_SIMILAR_GRAMMAR_DICT = {
   "ゆえに": {
     "term": "ゆえに",
     "reading": "ゆえに",
-    "meaning": "故に[c]therefore"
+    "meaning": "therefore"
   },
   "からといって": {
     "term": "からといって",
     "reading": "からといって",
-    "meaning": "(1+0)からと言って[c]because"
+    "meaning": "because"
   },
   "がために": {
     "term": "がために",
@@ -193,7 +193,7 @@ window.JLPT_SIMILAR_GRAMMAR_DICT = {
   "ついでに": {
     "term": "ついでに",
     "reading": "ついでに",
-    "meaning": "序に[ad]on one's way to"
+    "meaning": "on one's way to"
   },
   "話は変わるが": {
     "term": "話は変わるが",
@@ -273,7 +273,7 @@ window.JLPT_SIMILAR_GRAMMAR_DICT = {
   "まだしも": {
     "term": "まだしも",
     "reading": "まだしも",
-    "meaning": "未だしも[ad]better"
+    "meaning": "better"
   },
   "ましだ": {
     "term": "ましだ",
@@ -313,7 +313,7 @@ window.JLPT_SIMILAR_GRAMMAR_DICT = {
   "ことさら": {
     "term": "ことさら",
     "reading": "ことさら",
-    "meaning": "殊更[ad|an]intentional"
+    "meaning": "intentional"
   },
   "甲斐がある": {
     "term": "甲斐がある",
@@ -433,7 +433,7 @@ window.JLPT_SIMILAR_GRAMMAR_DICT = {
   "わけにはいかない": {
     "term": "わけにはいかない",
     "reading": "わけにはいかない",
-    "meaning": "(1+3)訳にはいかない[n]can not"
+    "meaning": "can not"
   },
   "それどころではない": {
     "term": "それどころではない",
@@ -498,7 +498,7 @@ window.JLPT_SIMILAR_GRAMMAR_DICT = {
   "しょせん": {
     "term": "しょせん",
     "reading": "しょせん",
-    "meaning": "所詮[ad]finally"
+    "meaning": "finally"
   },
   "どうせ～なら": {
     "term": "どうせ～なら",
@@ -518,7 +518,7 @@ window.JLPT_SIMILAR_GRAMMAR_DICT = {
   "どのみち": {
     "term": "どのみち",
     "reading": "どのみち",
-    "meaning": "どの道[ad]anyway"
+    "meaning": "anyway"
   },
   "結局は": {
     "term": "結局は",
@@ -553,7 +553,7 @@ window.JLPT_SIMILAR_GRAMMAR_DICT = {
   "ありえない": {
     "term": "ありえない",
     "reading": "ありえない",
-    "meaning": "有り得ない[a]impossible"
+    "meaning": "impossible"
   },
   "あり得る": {
     "term": "あり得る",
@@ -608,7 +608,7 @@ window.JLPT_SIMILAR_GRAMMAR_DICT = {
   "ふたたび": {
     "term": "ふたたび",
     "reading": "ふたたび",
-    "meaning": "再び[ad]again"
+    "meaning": "again"
   },
   "改めて": {
     "term": "改めて",
@@ -678,7 +678,7 @@ window.JLPT_SIMILAR_GRAMMAR_DICT = {
   "そうに": {
     "term": "そうに",
     "reading": "そうに",
-    "meaning": "僧尼[n]monks and nuns"
+    "meaning": "monks and nuns"
   },
   "そうな様子で": {
     "term": "そうな様子で",
@@ -763,7 +763,7 @@ window.JLPT_SIMILAR_GRAMMAR_DICT = {
   "はたして": {
     "term": "はたして",
     "reading": "はたして",
-    "meaning": "果たして[ad]as expected"
+    "meaning": "as expected"
   },
   "本当に～だろうか": {
     "term": "本当に～だろうか",
@@ -808,7 +808,7 @@ window.JLPT_SIMILAR_GRAMMAR_DICT = {
   "おおかた": {
     "term": "おおかた",
     "reading": "おおかた",
-    "meaning": "大方[ad,n]perhaps,majority"
+    "meaning": "perhaps,majority"
   },
   "仮に": {
     "term": "仮に",
@@ -868,7 +868,7 @@ window.JLPT_SIMILAR_GRAMMAR_DICT = {
   "さらに": {
     "term": "さらに",
     "reading": "さらに",
-    "meaning": "更に[ad]furthermore"
+    "meaning": "furthermore"
   },
   "輪をかけて": {
     "term": "輪をかけて",
@@ -898,7 +898,7 @@ window.JLPT_SIMILAR_GRAMMAR_DICT = {
   "から": {
     "term": "から",
     "reading": "から",
-    "meaning": "空[n]emptiness"
+    "meaning": "emptiness"
   },
   "のだから": {
     "term": "のだから",
@@ -1008,7 +1008,7 @@ window.JLPT_SIMILAR_GRAMMAR_DICT = {
   "いわば": {
     "term": "いわば",
     "reading": "いわば",
-    "meaning": "岩場[n]rocky spot"
+    "meaning": "rocky spot"
   },
   "俗にいう": {
     "term": "俗にいう",
@@ -1033,7 +1033,7 @@ window.JLPT_SIMILAR_GRAMMAR_DICT = {
   "まもなく": {
     "term": "まもなく",
     "reading": "まもなく",
-    "meaning": "間も無く[ad]soon"
+    "meaning": "soon"
   },
   "間もなく": {
     "term": "間もなく",
@@ -1143,12 +1143,12 @@ window.JLPT_SIMILAR_GRAMMAR_DICT = {
   "むしろ": {
     "term": "むしろ",
     "reading": "むしろ",
-    "meaning": "筵[n]straw mat"
+    "meaning": "straw mat"
   },
   "それどころか": {
     "term": "それどころか",
     "reading": "それどころか",
-    "meaning": "それ処か[c]far from it"
+    "meaning": "far from it"
   },
   "かえって～だ": {
     "term": "かえって～だ",
@@ -1193,7 +1193,7 @@ window.JLPT_SIMILAR_GRAMMAR_DICT = {
   "やりがい": {
     "term": "やりがい",
     "reading": "やりがい",
-    "meaning": "遣り甲斐[n]worthwhile"
+    "meaning": "worthwhile"
   },
   "価値がある": {
     "term": "価値がある",
@@ -1393,7 +1393,7 @@ window.JLPT_SIMILAR_GRAMMAR_DICT = {
   "～わけではない": {
     "term": "～わけではない",
     "reading": "～わけではない",
-    "meaning": "(1+3)訳ではない[n]it does not mean that"
+    "meaning": "it does not mean that"
   },
   "～とは限らない": {
     "term": "～とは限らない",
@@ -1563,7 +1563,7 @@ window.JLPT_SIMILAR_GRAMMAR_DICT = {
   "わけではない": {
     "term": "わけではない",
     "reading": "わけではない",
-    "meaning": "(1+3)訳ではない[n]it does not mean that"
+    "meaning": "it does not mean that"
   },
   "とは言えない": {
     "term": "とは言えない",
@@ -1593,7 +1593,7 @@ window.JLPT_SIMILAR_GRAMMAR_DICT = {
   "にもかかわらず": {
     "term": "にもかかわらず",
     "reading": "にもかかわらず",
-    "meaning": "(1+0)にも拘らず[c]nonetheless"
+    "meaning": "nonetheless"
   },
   "分際で": {
     "term": "分際で",
@@ -1768,7 +1768,7 @@ window.JLPT_SIMILAR_GRAMMAR_DICT = {
   "からだ": {
     "term": "からだ",
     "reading": "からだ",
-    "meaning": "体[n]body"
+    "meaning": "body"
   },
   "のだもの": {
     "term": "のだもの",
@@ -1958,7 +1958,7 @@ window.JLPT_SIMILAR_GRAMMAR_DICT = {
   "とはいうものの": {
     "term": "とはいうものの",
     "reading": "とはいうものの",
-    "meaning": "(1+0)とは言うものの[c]though"
+    "meaning": "though"
   },
   "そうはいっても": {
     "term": "そうはいっても",
@@ -1968,12 +1968,12 @@ window.JLPT_SIMILAR_GRAMMAR_DICT = {
   "ただし": {
     "term": "ただし",
     "reading": "ただし",
-    "meaning": "但し[c]but"
+    "meaning": "but"
   },
   "とはいえ": {
     "term": "とはいえ",
     "reading": "とはいえ",
-    "meaning": "(1+0)とは言え[c]though"
+    "meaning": "though"
   },
   "もっとも": {
     "term": "もっとも",
@@ -2793,7 +2793,7 @@ window.JLPT_SIMILAR_GRAMMAR_DICT = {
   "～ごとに": {
     "term": "～ごとに",
     "reading": "～ごとに",
-    "meaning": "毎に[pa]each"
+    "meaning": "each"
   },
   "につれ": {
     "term": "につれ",
@@ -2808,7 +2808,7 @@ window.JLPT_SIMILAR_GRAMMAR_DICT = {
   "により": {
     "term": "により",
     "reading": "により",
-    "meaning": "似寄り[n]similarity"
+    "meaning": "similarity"
   },
   "につき": {
     "term": "につき",
@@ -2818,12 +2818,12 @@ window.JLPT_SIMILAR_GRAMMAR_DICT = {
   "あたり": {
     "term": "あたり",
     "reading": "あたり",
-    "meaning": "辺り[n]neighborhood"
+    "meaning": "neighborhood"
   },
   "ごとに": {
     "term": "ごとに",
     "reading": "ごとに",
-    "meaning": "毎に[pa]each"
+    "meaning": "each"
   },
   "～という理由で": {
     "term": "～という理由で",
@@ -2998,7 +2998,7 @@ window.JLPT_SIMILAR_GRAMMAR_DICT = {
   "～ざる": {
     "term": "～ざる",
     "reading": "～ざる",
-    "meaning": "笊[n]draining basket"
+    "meaning": "draining basket"
   },
   "～ぬまま": {
     "term": "～ぬまま",
@@ -3183,7 +3183,7 @@ window.JLPT_SIMILAR_GRAMMAR_DICT = {
   "なおかつ": {
     "term": "なおかつ",
     "reading": "なおかつ",
-    "meaning": "尚且つ[ad]furthermore"
+    "meaning": "furthermore"
   },
   "たぶん": {
     "term": "たぶん",
@@ -3233,12 +3233,12 @@ window.JLPT_SIMILAR_GRAMMAR_DICT = {
   "および": {
     "term": "および",
     "reading": "および",
-    "meaning": "及び[c]and"
+    "meaning": "and"
   },
   "ならびに": {
     "term": "ならびに",
     "reading": "ならびに",
-    "meaning": "並びに[c]and"
+    "meaning": "and"
   },
   "と": {
     "term": "と",
@@ -3248,7 +3248,7 @@ window.JLPT_SIMILAR_GRAMMAR_DICT = {
   "かつ": {
     "term": "かつ",
     "reading": "かつ",
-    "meaning": "勝つ[vg]win"
+    "meaning": "win"
   },
   "まともに～ない": {
     "term": "まともに～ない",
@@ -3598,7 +3598,7 @@ window.JLPT_SIMILAR_GRAMMAR_DICT = {
   "ようやく": {
     "term": "ようやく",
     "reading": "ようやく",
-    "meaning": "要約[n|vs]summarize"
+    "meaning": "summarize"
   },
   "微塵も～ない": {
     "term": "微塵も～ない",
@@ -3643,7 +3643,7 @@ window.JLPT_SIMILAR_GRAMMAR_DICT = {
   "ただちに": {
     "term": "ただちに",
     "reading": "ただちに",
-    "meaning": "直ちに[ad]immediately"
+    "meaning": "immediately"
   },
   "一刻も早く": {
     "term": "一刻も早く",
@@ -4088,7 +4088,7 @@ window.JLPT_SIMILAR_GRAMMAR_DICT = {
   "そうだ": {
     "term": "そうだ",
     "reading": "そうだ",
-    "meaning": "操舵[n|vs]steer"
+    "meaning": "steer"
   },
   "らしい": {
     "term": "らしい",
@@ -4098,7 +4098,7 @@ window.JLPT_SIMILAR_GRAMMAR_DICT = {
   "とか": {
     "term": "とか",
     "reading": "とか",
-    "meaning": "渡河[n|vs]to cross a river"
+    "meaning": "to cross a river"
   },
   "と聞いている": {
     "term": "と聞いている",
@@ -4133,7 +4133,7 @@ window.JLPT_SIMILAR_GRAMMAR_DICT = {
   "すでに": {
     "term": "すでに",
     "reading": "すでに",
-    "meaning": "既に[ad]already"
+    "meaning": "already"
   },
   "とうの昔に": {
     "term": "とうの昔に",
@@ -4208,7 +4208,7 @@ window.JLPT_SIMILAR_GRAMMAR_DICT = {
   "とも": {
     "term": "とも",
     "reading": "とも",
-    "meaning": "友[n]friend"
+    "meaning": "friend"
   },
   "いかに～とも": {
     "term": "いかに～とも",
@@ -4503,7 +4503,7 @@ window.JLPT_SIMILAR_GRAMMAR_DICT = {
   "～しよう": {
     "term": "～しよう",
     "reading": "～しよう",
-    "meaning": "子葉[n]cotyledon"
+    "meaning": "cotyledon"
   },
   "呼びかける": {
     "term": "呼びかける",

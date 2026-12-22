@@ -13891,7 +13891,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
     ],
     "answer": 3,
     "correct_text": "さびる",
-    "meaning_en": "錆びる[vi]rust",
+    "meaning_en": "rust",
     "explanation": "",
     "kanji_info": [
       {
@@ -13915,12 +13915,12 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
       {
         "term": "くさる",
         "reading": "",
-        "meaning": "腐る[vg]rot"
+        "meaning": "rot"
       },
       {
         "term": "いたむ",
         "reading": "",
-        "meaning": "痛む[vg]to fee pain"
+        "meaning": "to feel pain"
       }
     ],
     "target_word_reading": "さびる",
@@ -14045,7 +14045,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
     ],
     "answer": 2,
     "correct_text": "おとる",
-    "meaning_en": "劣る[vg]to be inferior",
+    "meaning_en": "to be inferior",
     "explanation": "",
     "kanji_info": [
       {
@@ -14097,7 +14097,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
     ],
     "answer": 3,
     "correct_text": "あやつる",
-    "meaning_en": "操る[vg]manipulate",
+    "meaning_en": "manipulate",
     "explanation": "",
     "kanji_info": [
       {
@@ -14779,7 +14779,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
       {
         "term": "ことわり",
         "reading": "",
-        "meaning": "理[n]reason"
+        "meaning": "reason"
       }
     ],
     "target_word_reading": "うなずき",
@@ -16059,19 +16059,19 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
     ],
     "answer": 1,
     "correct_text": "ささやか",
-    "meaning_en": "細やか[an]small",
+    "meaning_en": "small",
     "explanation": "",
     "kanji_info": [],
     "similar": [
       {
         "term": "かすか",
         "reading": "",
-        "meaning": "微か[an]faint"
+        "meaning": "faint"
       },
       {
         "term": "こまやか",
         "reading": "",
-        "meaning": "細やか[an]thick"
+        "meaning": "thick"
       },
       {
         "term": "なだらか",
@@ -16178,7 +16178,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
     ],
     "answer": 3,
     "correct_text": "ありがち",
-    "meaning_en": "有り勝ち[an|n]common",
+    "meaning_en": "common",
     "explanation": "",
     "kanji_info": [
       {
@@ -16807,7 +16807,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
       {
         "term": "いわば",
         "reading": "",
-        "meaning": "岩場[n]rocky spot"
+        "meaning": "rocky spot"
       },
       {
         "term": "ふと",
@@ -16817,7 +16817,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
       {
         "term": "ただちに",
         "reading": "",
-        "meaning": "直ちに[ad]immediately"
+        "meaning": "immediately"
       }
     ],
     "target_word_reading": "つい",
@@ -16913,7 +16913,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
     ],
     "answer": 3,
     "correct_text": "あえて",
-    "meaning_en": "敢えて[ad]resolutely",
+    "meaning_en": "resolutely",
     "explanation": "",
     "kanji_info": [
       {
@@ -16989,7 +16989,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
       {
         "term": "いわば",
         "reading": "",
-        "meaning": "岩場[n]rocky spot"
+        "meaning": "rocky spot"
       },
       {
         "term": "いずれ",
@@ -17022,7 +17022,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
     ],
     "answer": 1,
     "correct_text": "うきうき",
-    "meaning_en": "浮き浮き[adt|vs]excitedly",
+    "meaning_en": "excitedly",
     "explanation": "",
     "kanji_info": [
       {
@@ -17141,7 +17141,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
       {
         "term": "いきいき",
         "reading": "",
-        "meaning": "生き生き[adt|vs]lively"
+        "meaning": "lively"
       },
       {
         "term": "ちかちか",
@@ -17226,7 +17226,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
       {
         "term": "うきうき",
         "reading": "",
-        "meaning": "浮き浮き[adt|vs]excitedly"
+        "meaning": "excitedly"
       },
       {
         "term": "ほかほか",
@@ -19239,7 +19239,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
     ],
     "answer": 0,
     "correct_text": "まとめる",
-    "meaning_en": "束ねる[vi]bind",
+    "meaning_en": "bind",
     "explanation": "",
     "kanji_info": [
       {
@@ -19343,7 +19343,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
     ],
     "answer": 2,
     "correct_text": "努力して",
-    "meaning_en": "努めて[ad]as much as possible",
+    "meaning_en": "as much as possible",
     "explanation": "",
     "kanji_info": [
       {
@@ -19447,7 +19447,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
     ],
     "answer": 0,
     "correct_text": "使う",
-    "meaning_en": "用いる[vi]use",
+    "meaning_en": "use",
     "explanation": "",
     "kanji_info": [
       {
@@ -19499,7 +19499,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
     ],
     "answer": 1,
     "correct_text": "出る",
-    "meaning_en": "枠[n]frame",
+    "meaning_en": "frame",
     "explanation": "",
     "kanji_info": [
       {
@@ -20008,7 +20008,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
       {
         "term": "うらやましい",
         "reading": "",
-        "meaning": "羨ましい[a]envious"
+        "meaning": "envious"
       }
     ],
     "target_word_reading": "たくましい",
@@ -20213,7 +20213,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
     ],
     "answer": 1,
     "correct_text": "満足できない",
-    "meaning_en": "物足りない[a]unsatisfied in some way",
+    "meaning_en": "unsatisfied in some way",
     "explanation": "",
     "kanji_info": [
       {
@@ -20955,7 +20955,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
     ],
     "answer": 1,
     "correct_text": "とても",
-    "meaning_en": "余程[ad]very",
+    "meaning_en": "very",
     "explanation": "",
     "kanji_info": [],
     "similar": [
@@ -21292,7 +21292,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
     ],
     "answer": 3,
     "correct_text": "偶然",
-    "meaning_en": "偶偶[ad]accidentally",
+    "meaning_en": "accidentally",
     "explanation": "",
     "kanji_info": [
       {
@@ -22883,7 +22883,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
     ],
     "answer": 2,
     "correct_text": "やりがいのある仕事に出会うまで、何度も転職を続けた。",
-    "meaning_en": "遣り甲斐[n]worthwhile",
+    "meaning_en": "worthwhile",
     "explanation": "【似た言葉とのニュアンスの違い】\n「やりがい」は、それを行うことによって得られる充実感・手応え・価値のことです（「やりがいのある仕事」「生きがい」）。単なる面白さ（興味）や楽さ（容易さ）とは異なり、多少の苦労があっても達成する価値があると感じる肯定的な感情です。\n\n【英語直訳とのズレ・注意点】\n英語の \"rewarding\" や \"worth doing\" に相当します。直訳しにくい日本語の代表格で、努力に対して得られる内面的な誇りや満足感を凝縮した表現です。",
     "kanji_info": [
       {
@@ -24985,7 +24985,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
     ],
     "answer": 2,
     "correct_text": "彼女はいつも上司が見ているときだけ仕事をしている、とてもずるい人だ。",
-    "meaning_en": "狡い[a]sly",
+    "meaning_en": "sly",
     "explanation": "【似た言葉とのニュアンスの違い】\n「ずるい」は、自分の利益のために不正な手段を使ったり、他人に押し付けて自分だけ楽をしたりする要領の悪賢い性質を表します（「ずるい人」「ずるいやり方」）。単に能力が賢い（賢い）や、嘘をつく（嘘つき）とは区別されます。\n\n【英語直訳とのズレ・注意点】\n英語の \"sneaky\", \"unfair\", \"cunning\" にあたります。「ずるい！」と子供が言うときは \"That's unfair!\" に近いですが、大人の性格描写では「自分だけ良い思いをしようとする狡猾さ」を強く非難する響きがあります。",
     "kanji_info": [
       {
@@ -27561,7 +27561,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
       {
         "term": "せいか",
         "reading": "",
-        "meaning": "正価[n]regular price"
+        "meaning": "regular price"
       },
       {
         "term": "とたんに",
@@ -29263,7 +29263,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
     ],
     "answer": 1,
     "correct_text": "たえず",
-    "meaning_en": "絶えず[ad]continuously",
+    "meaning_en": "continuously",
     "explanation": "",
     "kanji_info": [
       {
@@ -30883,7 +30883,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
       {
         "term": "むき",
         "reading": "",
-        "meaning": "無期[n]indefinite term"
+        "meaning": "indefinite term"
       },
       {
         "term": "むけ",
@@ -31186,12 +31186,12 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
       {
         "term": "とわず",
         "reading": "",
-        "meaning": "問わず[ad]regardless of"
+        "meaning": "regardless of"
       },
       {
         "term": "かかわらず",
         "reading": "",
-        "meaning": "拘らず[ad]in spite of"
+        "meaning": "in spite of"
       },
       {
         "term": "かぎらず",
@@ -31674,7 +31674,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
     ],
     "answer": 3,
     "correct_text": "しようがない",
-    "meaning_en": "仕様がない[a]there's no other way",
+    "meaning_en": "there's no other way",
     "explanation": "【似た文法とのニュアンスの違い】\n動詞ます形語幹＋「ようがない」は、「それをしようとしても、手段や方法が全くなくてどうすることもできない」という強い不可能性を表します（「説明のしようがない」「直しようがない」）。「できない」よりも「手立てがゼロだ」という絶望的なニュアンスを含みます。\n\n【英語直訳とのズレ・注意点】\n英語の \"there is no way to / impossible to (by any means)\" にあたります。方法（way）が完全に尽きていることを示します。",
     "kanji_info": [],
     "similar": [
@@ -32610,7 +32610,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
     ],
     "answer": 0,
     "correct_text": "なんとか",
-    "meaning_en": "何とか[ad]somehow",
+    "meaning_en": "somehow",
     "explanation": "",
     "kanji_info": [
       {
@@ -32669,7 +32669,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
       {
         "term": "にもかかわらず",
         "reading": "",
-        "meaning": "(1+0)にも拘らず[c]nonetheless"
+        "meaning": "nonetheless"
       },
       {
         "term": "にあたって",
@@ -32933,12 +32933,12 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
       {
         "term": "むしろ",
         "reading": "",
-        "meaning": "筵[n]straw mat"
+        "meaning": "straw mat"
       },
       {
         "term": "わりに",
         "reading": "",
-        "meaning": "割に[ad]comparatively"
+        "meaning": "comparatively"
       }
     ],
     "target_word_reading": "ぐっと",
@@ -33442,7 +33442,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
       {
         "term": "とわず",
         "reading": "",
-        "meaning": "問わず[ad]regardless of"
+        "meaning": "regardless of"
       },
       {
         "term": "めぐって",
@@ -33776,7 +33776,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
       {
         "term": "からといって",
         "reading": "",
-        "meaning": "(1+0)からと言って[c]because"
+        "meaning": "because"
       },
       {
         "term": "のをもとに",
@@ -34244,7 +34244,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
     ],
     "answer": 2,
     "correct_text": "おおぜい",
-    "meaning_en": "大勢[n]many people",
+    "meaning_en": "many people",
     "explanation": "",
     "kanji_info": [
       {
@@ -34612,7 +34612,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
       {
         "term": "からといって",
         "reading": "",
-        "meaning": "(1+0)からと言って[c]because"
+        "meaning": "because"
       },
       {
         "term": "ばかりに",
@@ -34940,7 +34940,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
       {
         "term": "からといって",
         "reading": "",
-        "meaning": "(1+0)からと言って[c]because"
+        "meaning": "because"
       }
     ],
     "nuance_diff": "名詞＋「からして」は、極端な一例や一目で見える外見の特徴を取り上げて、「その初歩的な一端からしてすでに異常なのだから、全体は推して知るべしだ」という批判的・驚きの評価を下す表現です（「色からして普通ではない」）。",
@@ -36152,7 +36152,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
       {
         "term": "ことなく",
         "reading": "",
-        "meaning": "事無く[ad]uneventfully"
+        "meaning": "uneventfully"
       },
       {
         "term": "ばかりか",
@@ -38241,7 +38241,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
       {
         "term": "からといって",
         "reading": "",
-        "meaning": "(1+0)からと言って[c]because"
+        "meaning": "because"
       }
     ],
     "nuance_diff": "立場名詞＋「からすれば」は、「その立場にいる者の目線から判断すると」という見解の前提を提示します（「消費者の立場からすれば、価格は安ければ安いほどいい」）。「〜からには（理由）」との混同に注意が必要です。",
@@ -38915,7 +38915,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
       {
         "term": "めんどうくさい",
         "reading": "",
-        "meaning": "面倒臭い[a]troublesome"
+        "meaning": "troublesome"
       }
     ],
     "target_word_reading": "くどい",
@@ -39985,7 +39985,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
       {
         "term": "わけにはいかない",
         "reading": "",
-        "meaning": "(1+3)訳にはいかない[n]can not"
+        "meaning": "can not"
       },
       {
         "term": "どころではない",
@@ -41381,7 +41381,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
       {
         "term": "きわまりない",
         "reading": "",
-        "meaning": "極まりない[a]extreme"
+        "meaning": "extreme"
       }
     ],
     "nuance_diff": "名詞＋「にかかわる」は、「その事柄が、命、名誉、信用、存続といった最も根本的で失ってはならない重要事項に重大な影響や危機を及ぼす」ことを表します（「党の信用にかかわる」）。単なる「関係がある」より遥かに深刻です。",
@@ -42616,7 +42616,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
       {
         "term": "いまさら",
         "reading": "",
-        "meaning": "今更[ad]at this late hour"
+        "meaning": "at this late hour"
       },
       {
         "term": "いっこうに",
@@ -42626,7 +42626,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
       {
         "term": "いまだに",
         "reading": "",
-        "meaning": "未だに[ad]yet"
+        "meaning": "yet"
       }
     ],
     "target_word_reading": "いっそ",
@@ -42666,12 +42666,12 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
       {
         "term": "から",
         "reading": "から",
-        "meaning": "空[n]emptiness"
+        "meaning": "emptiness"
       },
       {
         "term": "なら",
         "reading": "なら",
-        "meaning": "奈良[n]Nara"
+        "meaning": "Nara"
       }
     ],
     "nuance_diff": "名詞＋「であってこそ」は、「それという不可欠の土台が存在して初めて、その価値や他の活動が真に成立するのだ」と唯一の必須条件を強調します（「健康であってこそ仕事も勉強もできる」）。健康の根本的価値を再認識する構文です。",
@@ -43967,12 +43967,12 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
       {
         "term": "たけ",
         "reading": "",
-        "meaning": "丈[n]stature"
+        "meaning": "stature"
       },
       {
         "term": "ひざ",
         "reading": "",
-        "meaning": "膝[n]knee"
+        "meaning": "knee"
       }
     ],
     "target_word_reading": "すそ",
@@ -45917,12 +45917,12 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
       {
         "term": "ただし",
         "reading": "",
-        "meaning": "但し[c]but"
+        "meaning": "but"
       },
       {
         "term": "それどころか",
         "reading": "",
-        "meaning": "それ処か[c]far from it"
+        "meaning": "far from it"
       }
     ],
     "target_word_reading": "なお",
@@ -46016,12 +46016,12 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
       {
         "term": "うつる",
         "reading": "",
-        "meaning": "映る[vg]to be reflected"
+        "meaning": "to be reflected"
       },
       {
         "term": "かせぐ",
         "reading": "",
-        "meaning": "稼ぐ[vg]labor"
+        "meaning": "labor"
       },
       {
         "term": "シーン",
@@ -46031,7 +46031,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
       {
         "term": "ひざ",
         "reading": "",
-        "meaning": "膝[n]knee"
+        "meaning": "knee"
       }
     ],
     "target_word_reading": "ひざ",
@@ -47549,7 +47549,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
       {
         "term": "きりとる",
         "reading": "",
-        "meaning": "切り取る[vg]to cut off"
+        "meaning": "to cut off"
       },
       {
         "term": "へる",
@@ -47559,7 +47559,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
       {
         "term": "りょう",
         "reading": "",
-        "meaning": "寮[n]dormitory"
+        "meaning": "dormitory"
       }
     ],
     "target_word_reading": "りょう",
@@ -49625,7 +49625,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
       {
         "term": "ラーメン",
         "reading": "",
-        "meaning": "拉麺[n]Chinese-style noodles"
+        "meaning": "Chinese-style noodles"
       },
       {
         "term": "コーチ",
@@ -50453,7 +50453,7 @@ window.JLPT_N2_VOCAB_QUIZ_DATA = [
       {
         "term": "ラーメン",
         "reading": "",
-        "meaning": "拉麺[n]Chinese-style noodles"
+        "meaning": "Chinese-style noodles"
       }
     ],
     "target_word_reading": "ぴくにっく",

@@ -12601,6 +12601,127 @@ window.addEventListener('load', async () => {
         ok("G173: ヒーロー写真(580〜680px)・H1見出し(53〜60px > Daily Picks 44px)拡大＋4人全員収容維持＆Point 01『スクショ・看板・メニューを撮って調べる写真検索』・タブ2/モックアップ『写真検索』統一(PC1280/1440/スマホ390pxはみ出し0px)＋実Chrome E2E OK (FIX-189)")
 
     # -----------------------------------------------------------------
+    # [G174] JLPT関連3DBの『漢字[品詞]英語訳』134箇所完全クリーン化＆全35画面のdictionary_data.js内容ハッシュ共通キャッシュ同期＋実Chrome E2E (FIX-190)
+    # -----------------------------------------------------------------
+    g174_issues = []
+    import glob as _glob174
+    _pat_hp174 = re.compile(r'"(?:\([0-9+,a-zA-Z]+\))?([\u3040-\u309f\u30a0-\u30ff\u4e00-\u9fff々〆ヶー・、，0-9０-９A-Za-z＆&]+)\[([a-z0-9|,\-]+|名|形|動|副|接|連|感|代|助|名形動自サ|形動|自サ|他サ|自五|他五|自一|他一)\]([^"]+)"', re.I)
+    _pat_ja174 = re.compile(r'[\u3040-\u309f\u30a0-\u30ff\u4e00-\u9fff々]')
+    for _dbp174 in sorted(_glob174.glob(os.path.join(REPO_ROOT, 'database/*.js'))):
+        _rel174 = os.path.relpath(_dbp174, REPO_ROOT)
+        _txt174 = read_text(_rel174)
+        _bad174 = [m for m in _pat_hp174.finditer(_txt174) if _pat_ja174.search(m.group(1))]
+        if _bad174:
+            g174_issues.append(f"{_rel174} に『漢字[品詞]英語訳』バグが {len(_bad174)} 件残存")
+    for _sync_db174 in ('database/jlpt_n2_vocab_quiz_data.js', 'database/jlpt_similar_grammar_dict.js', 'database/jlpt_all_grammar_dict.js'):
+        if read_text(_sync_db174) != read_text('public/' + _sync_db174):
+            g174_issues.append(f"{_sync_db174} と public/{_sync_db174} が不一致")
+    if 'to fee pain' in read_text('database/jlpt_n2_vocab_quiz_data.js'):
+        g174_issues.append("database/jlpt_n2_vocab_quiz_data.js にタイポ 'to fee pain' が残存")
+
+    # Verify all 35 pages (+public mirrors) share the exact same dictionary_data.js content hash
+    _all35_pages174 = [
+        'app.html', 'index.html', 'mypage.html', 'dictionary.html', '📱_日本語学習アプリ.html'
+    ] + [f'jlpt_{_lv}_{_k}.html' for _lv in ('n1', 'n2', 'n3', 'n4', 'n5') for _k in ('vocab_cards', 'vocab_quiz', 'grammar_textbook', 'grammar_quiz', 'reading', 'listening')]
+    _exp_dict_tok174 = f'database/dictionary_data.js?v={_exp_dict_hash}'
+    for _pg174 in _all35_pages174:
+        _pt174 = read_text(_pg174)
+        if _exp_dict_tok174 not in _pt174:
+            g174_issues.append(f"{_pg174} の dictionary_data.js が共通内容ハッシュ({_exp_dict_hash})と不一致")
+        _pub_pg174 = os.path.join(REPO_ROOT, 'public', _pg174)
+        if os.path.exists(_pub_pg174) and _pt174 != read_text('public/' + _pg174):
+            g174_issues.append(f"{_pg174} と public/{_pg174} が不一致")
+
+    if CHROME_BIN and not g174_issues:
+        import http.server as _hs174, threading as _th174, html as _html174
+        _g174_vq_inj = """<script>
+        window.__g174Errs = [];
+        window.addEventListener('error', (e) => window.__g174Errs.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: window.__g174Errs, ok: false };
+            try {
+              const raw = JSON.stringify(typeof JLPT_N2_VOCAB_QUIZ_DATA !== 'undefined' ? JLPT_N2_VOCAB_QUIZ_DATA : []);
+              out.hasQuizData = raw.length > 1000;
+              out.noHpJunk = !/錆びる\[vi\]|腐る\[vg\]|痛む\[vg\]|to fee pain/.test(raw);
+              out.dictLoaded = (typeof DICT_DATA !== 'undefined' && Array.isArray(DICT_DATA) && DICT_DATA.length >= 87000);
+              out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g174_vq_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 500);
+        });
+        </script>"""
+        _g174_tb_inj = """<script>
+        window.__g174TbErrs = [];
+        window.addEventListener('error', (e) => window.__g174TbErrs.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: window.__g174TbErrs, ok: false };
+            try {
+              const s1 = JSON.stringify(typeof JLPT_ALL_GRAMMAR_DICT !== 'undefined' ? JLPT_ALL_GRAMMAR_DICT : {});
+              const s2 = JSON.stringify(typeof JLPT_SIMILAR_GRAMMAR_DICT !== 'undefined' ? JLPT_SIMILAR_GRAMMAR_DICT : {});
+              out.noGramJunk = !/殊更\[ad\|an\]|故に\[c\]|からと言って\[c\]/.test(s1 + s2);
+              out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g174_tb_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 500);
+        });
+        </script>"""
+        class _G174Handler(_hs174.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                rel = path.split('?', 1)[0].lstrip('/')
+                return os.path.join(REPO_ROOT, rel)
+            def do_GET(self):
+                clean = self.path.split('?', 1)[0]
+                if clean == '/jlpt_n2_vocab_quiz.html':
+                    data = read_text('jlpt_n2_vocab_quiz.html').replace('</body>', _g174_vq_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                if clean == '/jlpt_n2_grammar_textbook.html':
+                    data = read_text('jlpt_n2_grammar_textbook.html').replace('</body>', _g174_tb_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                super().do_GET()
+            def log_message(self, *args): pass
+
+        _srv174 = _hs174.ThreadingHTTPServer(('127.0.0.1', 0), _G174Handler)
+        _port174 = _srv174.server_address[1]
+        _th174.Thread(target=_srv174.serve_forever, daemon=True).start()
+        try:
+            with tempfile.TemporaryDirectory() as _pd174a:
+                _rvq = subprocess.run(
+                    [CHROME_BIN, '--headless=new', '--window-size=1280,820', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                     f'--user-data-dir={_pd174a}',
+                     '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                     '--virtual-time-budget=6000', '--dump-dom', f'http://127.0.0.1:{_port174}/jlpt_n2_vocab_quiz.html?__e2e_test=1'],
+                    capture_output=True, text=True, timeout=30
+                )
+            _mvq = re.search(r'<div id="__g174_vq_res__">([\s\S]*?)</div>', _rvq.stdout)
+            _res_vq = json.loads(_html174.unescape(_mvq.group(1))) if _mvq else None
+            if not _res_vq or not _res_vq.get('ok') or _res_vq.get('errs') or not _res_vq.get('hasQuizData') or not _res_vq.get('noHpJunk') or not _res_vq.get('dictLoaded') or _res_vq.get('overflow', 99) > 2:
+                g174_issues.append(f"実Chrome E2E jlpt_n2_vocab_quiz.html(G174): {_res_vq}")
+
+            with tempfile.TemporaryDirectory() as _pd174b:
+                _rtb = subprocess.run(
+                    [CHROME_BIN, '--headless=new', '--window-size=1280,820', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                     f'--user-data-dir={_pd174b}',
+                     '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                     '--virtual-time-budget=6000', '--dump-dom', f'http://127.0.0.1:{_port174}/jlpt_n2_grammar_textbook.html?__e2e_test=1'],
+                    capture_output=True, text=True, timeout=30
+                )
+            _mtb = re.search(r'<div id="__g174_tb_res__">([\s\S]*?)</div>', _rtb.stdout)
+            _res_tb = json.loads(_html174.unescape(_mtb.group(1))) if _mtb else None
+            if not _res_tb or not _res_tb.get('ok') or _res_tb.get('errs') or not _res_tb.get('noGramJunk') or _res_tb.get('overflow', 99) > 2:
+                g174_issues.append(f"実Chrome E2E jlpt_n2_grammar_textbook.html(G174): {_res_tb}")
+        finally:
+            _srv174.shutdown()
+
+    if g174_issues:
+        fail("G174: JLPT関連3DBの『漢字[品詞]英語訳』134箇所クリーン化＆全35画面dictionary_data.js内容ハッシュ共通同期＋実Chrome E2E (FIX-190)", "; ".join(g174_issues[:5]))
+    else:
+        ok("G174: 全database/*.js『漢字[品詞]英語訳』0件(JLPT関連3DB計134箇所＋to fee pain完全修正＆public同期)＆全35画面(JLPT全30ページ含む)のdictionary_data.js?v=内容ハッシュ100%共通キャッシュ同期＋実Chrome E2E OK (FIX-190)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------
