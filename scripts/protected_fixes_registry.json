@@ -1,7 +1,7 @@
 {
   "version": "2026-12-22",
-  "min_protected_fixes": 177,
-  "min_regression_checks": 190,
+  "min_protected_fixes": 178,
+  "min_regression_checks": 191,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1066,6 +1066,12 @@
       "category": "辞書ページ(dictionary.html) JLPT行独立2段化・確定和モダン5色(中塗りつぶし)統一・12MB辞書キャッシュ共通化＆生徒選択1言語アイドル先読み",
       "requirement": "dictionary.html(+public/)のフィルタバーを1行目Language・2行目JLPT(#dict-jlpt-filter-row)の2段に分離し、JLPTボタン(N5〜N1)およびカード内レベルバッジを他画面と同一の確定和モダン5色（未選択時も淡いパステル塗りつぶし・選択時は濃いメイン色＋白文字）へ統一すること。さらにdictionary.htmlを内容ハッシュ式キャッシュバスター対象に追加してapp.htmlと12MB辞書キャッシュを完全共有(二重ダウンロード0)し、js/smart_dictionary.js(+public/)で画面表示後のアイドル時間に生徒が選んでいる1言語パックだけを裏で先読み(scheduleStudentLangPackIdlePreload)してタップ前から即開ける状態にすること",
       "automated_check": "verify_all_regressions.py:G161 (Static + Shared 12MB Hash Check + PC 1280px & Mobile 360px Real Chrome Dictionary 2-Row JLPT Filter, Filled Pastel 5-Color Pills & Search E2E)"
+    },
+    {
+      "id": "FIX-178",
+      "category": "教材画面(textbooks.html) Basic Steps(78)とJLPT文法以外の4コース(日常会話・旅行と日本生活・ディスカッション・ビジネス敬語)を『準備中』押下不可へ統一",
+      "requirement": "textbooks.html(+public/)の8枚カタログにおいて、Basic Steps(78)の3カード(kana/basic-n5/basic-n4)およびJLPT文法(jlpt)のみ公開・押下可能とし、日常会話(daily)・旅行と日本生活(travel)・ディスカッション(discussion)・ビジネス敬語(business)の4カードは comingSoon:true・is-coming-soon・disabled・aria-disabled=true・pointer-events:none・右上『準備中/Coming Soon』バッジ付きで押下不可に統一すること。カテゴリプルダウンおよび各Stageフッターの日常会話/旅行ボタンも『準備中』表記＆押下不可とし、PC1280/スマホ360pxはみ出し0pxを維持すること",
+      "automated_check": "verify_all_regressions.py:G162 (Static + PC 1280px & Mobile 360px Real Chrome Textbooks 4 Live vs 4 Coming-Soon Cards & Stage Footer Coming-Soon E2E)"
     }
   ]
 }

@@ -467,6 +467,14 @@
     cursor: pointer; text-decoration: none; transition: 0.14s;
   }
   .ccf-btn:hover { background: var(--primary); color: #FFFFFF; border-color: var(--primary); }
+  .ccf-btn.is-coming-soon {
+    background: #F4F6FA;
+    color: #8C96A8;
+    border-color: #E2E7F0;
+    cursor: default;
+    pointer-events: none;
+    opacity: 0.85;
+  }
 
   /* 2画面目右上ミニ検索＆★お気に入り（会話・旅行・議論時のみ表示） */
   .detail-mini-tools {
@@ -679,6 +687,7 @@
     gap: 18px;
   }
   .catalog-card {
+    position: relative;
     background: #FFFFFF;
     border: 1.5px solid #E5E8EE;
     border-radius: 14px;
@@ -698,6 +707,42 @@
     transform: translateY(-2px);
     box-shadow: 0 10px 24px rgba(30, 35, 50, 0.06);
     border-color: #CBD3DF;
+  }
+  /* 準備中カード（日常会話・旅行・ディスカッション・ビジネス敬語：押下不可＋淡グレー統一 FIX-178） */
+  .catalog-card.is-coming-soon {
+    background: #FAFBFD;
+    border-color: #E5E8EE;
+    cursor: default;
+    pointer-events: none;
+    user-select: none;
+  }
+  .catalog-card.is-coming-soon:hover {
+    transform: none;
+    box-shadow: none;
+    border-color: #E5E8EE;
+  }
+  .catalog-card.is-coming-soon .catalog-icon-box {
+    opacity: 0.36;
+    filter: grayscale(0.45);
+  }
+  .catalog-card.is-coming-soon .catalog-card-title { color: #6B7689; }
+  .catalog-card.is-coming-soon .catalog-card-desc { color: #8C96A8; }
+  .catalog-card.is-coming-soon .catalog-card-badges { opacity: 0.55; }
+  .catalog-cs-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #EFF2F6;
+    color: #7D889C;
+    border: 1px solid #DFE4EC;
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
   }
   .catalog-card-top {
     display: flex;
@@ -987,11 +1032,11 @@
         </div>
         <div class="catalog-cat-wrap">
           <select id="catalog-cat-select" class="catalog-cat-select" onchange="setCatalogCategory(this.value)" aria-label="Category filter">
-            <option value="all">すべての教材 (168)</option>
+            <option value="all">すべての教材</option>
             <option value="basic">基礎ステップ (78)</option>
-            <option value="daily">日常会話 (47)</option>
-            <option value="travel">旅行と日本生活 (27)</option>
-            <option value="discussion">ディスカッション (16)</option>
+            <option value="daily">日常会話（準備中）</option>
+            <option value="travel">旅行と日本生活（準備中）</option>
+            <option value="discussion">ディスカッション（準備中）</option>
           </select>
           <span class="catalog-ctrl-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
@@ -3677,19 +3722,19 @@ const CATALOG_COURSES = [
     minLv: 2, maxLv: 2
   },
   {
-    key: 'daily', cat: 'daily',
+    key: 'daily', cat: 'daily', comingSoon: true,
     titleJa: '日常会話', titleEn: 'Daily Conversation',
     descJa: '習った文法ですぐ話せる雑談集', descEn: 'Everyday small talk by stage',
     minLv: 1, maxLv: 3
   },
   {
-    key: 'travel', cat: 'travel',
+    key: 'travel', cat: 'travel', comingSoon: true,
     titleJa: '旅行と日本生活', titleEn: 'Travel & Life in Japan',
     descJa: 'お店・電車・ホテルの実用場面', descEn: 'Shops, trains, hotels & trips',
     minLv: 1, maxLv: 2
   },
   {
-    key: 'discussion', cat: 'discussion',
+    key: 'discussion', cat: 'discussion', comingSoon: true,
     titleJa: 'ディスカッション', titleEn: 'Discussion Topics',
     descJa: '文化や価値観を話す16ジャンル', descEn: '16 genres to share opinions',
     minLv: 2, maxLv: 5
@@ -3701,7 +3746,7 @@ const CATALOG_COURSES = [
     minLv: 1, maxLv: 5, href: 'jlpt_practice.html?method=grammar_tb'
   },
   {
-    key: 'business', cat: 'daily',
+    key: 'business', cat: 'daily', comingSoon: true,
     titleJa: 'ビジネス・敬語', titleEn: 'Business & Keigo',
     descJa: '職場で使える丁寧な敬語表現', descEn: 'Polite Japanese for work',
     minLv: 3, maxLv: 5, href: 'business_keigo.html'
@@ -3995,7 +4040,11 @@ function getLastOpenedMaterial() {
     const raw = localStorage.getItem(getLastOpenedMaterialKey());
     if (!raw) return null;
     const parsed = JSON.parse(raw);
-    return (parsed && (parsed.href || parsed.catalogKey)) ? parsed : null;
+    if (!parsed || (!parsed.href && !parsed.catalogKey)) return null;
+    // 準備中コースの過去履歴は再開バーに出さない (FIX-178)
+    if (parsed.catalogKey && ['daily', 'travel', 'discussion', 'business'].includes(parsed.catalogKey)) return null;
+    if (parsed.href === 'business_keigo.html') return null;
+    return parsed;
   } catch (e) { return null; }
 }
 function recordLastOpenedMaterial(entry) {
@@ -4026,7 +4075,7 @@ function handleResumeHeroClick(ev) {
 
 function resolveCatalogHref(key) {
   const card = CATALOG_COURSES.find(c => c.key === key);
-  if (!card) return '';
+  if (!card || card.comingSoon) return '';
   if (key === 'jlpt') {
     if (['n5', 'n4', 'n3', 'n2', 'n1'].includes(state.catalogLevel)) {
       return `jlpt_${state.catalogLevel}_grammar_textbook.html`;
@@ -4038,7 +4087,7 @@ function resolveCatalogHref(key) {
 
 function openCatalogCard(key) {
   const card = CATALOG_COURSES.find(c => c.key === key);
-  if (!card) return;
+  if (!card || card.comingSoon) return;
   const directHref = resolveCatalogHref(key);
   if (directHref) {
     const isJlptLvl = (key === 'jlpt' && ['n5', 'n4', 'n3', 'n2', 'n1'].includes(state.catalogLevel));
@@ -4107,11 +4156,11 @@ function renderCatalogHome(isJa) {
   const cSel = document.getElementById('catalog-cat-select');
   if (cSel) {
     const opts = [
-      { v: 'all',        t: isJa ? 'すべての教材 (168)' : 'All Materials (168)' },
+      { v: 'all',        t: isJa ? 'すべての教材' : 'All Materials' },
       { v: 'basic',      t: isJa ? '基礎ステップ (78)' : 'Basic Steps (78)' },
-      { v: 'daily',      t: isJa ? '日常会話 (47)' : 'Daily Conversation (47)' },
-      { v: 'travel',     t: isJa ? '旅行と日本生活 (27)' : 'Travel & Life in Japan (27)' },
-      { v: 'discussion', t: isJa ? 'ディスカッション (16)' : 'Discussion Topics (16)' }
+      { v: 'daily',      t: isJa ? '日常会話（準備中）' : 'Daily Conversation (Coming Soon)' },
+      { v: 'travel',     t: isJa ? '旅行と日本生活（準備中）' : 'Travel & Life in Japan (Coming Soon)' },
+      { v: 'discussion', t: isJa ? 'ディスカッション（準備中）' : 'Discussion Topics (Coming Soon)' }
     ];
     Array.from(cSel.options).forEach((o, i) => { if (opts[i]) o.textContent = opts[i].t; });
     cSel.value = state.catalogCat;
@@ -4191,8 +4240,11 @@ function renderCatalogHome(isJa) {
         ? `<span class="cat-lv-pill lv-${minKey}">${escChw(minInfo.short)}</span><span class="cat-lv-sub">${escChw(isJa ? minInfo.ja : minInfo.en)}</span>`
         : `<span class="cat-lv-pill lv-${minKey}">${escChw(minInfo.short)}</span><span class="cat-lv-sep">–</span><span class="cat-lv-pill lv-${maxKey}">${escChw(maxInfo.short)}</span>`;
       const targetHref = resolveCatalogHref(c.key);
+      const isSoon = !!c.comingSoon;
+      const soonLabel = isJa ? '準備中' : 'Coming Soon';
       return `
-        <button type="button" class="catalog-card" data-catalog-key="${escChw(c.key)}"${targetHref ? ` data-target-href="${escChw(targetHref)}"` : ''} onclick="openCatalogCard('${escChw(c.key)}')">
+        <button type="button" class="catalog-card${isSoon ? ' is-coming-soon' : ''}" data-catalog-key="${escChw(c.key)}"${targetHref ? ` data-target-href="${escChw(targetHref)}"` : ''}${isSoon ? ' disabled aria-disabled="true"' : ` onclick="openCatalogCard('${escChw(c.key)}')"`}>
+          ${isSoon ? `<span class="catalog-cs-badge">${escChw(soonLabel)}</span>` : ''}
           <div class="catalog-card-top">
             <div class="catalog-icon-box">${renderCatalogIcon(c.key)}</div>
             <div class="catalog-card-title">${escChw(isJa ? c.titleJa : c.titleEn)}</div>
@@ -4631,8 +4683,8 @@ function buildBasicStageCardsHtml(filterLevel, q, u, isJa, nextLessonId, opts) {
         <div class="course-challenge-foot">
           <span class="ccf-label">${escChw(u.challengeLabel)}</span>
           <div class="ccf-btns">
-            <button type="button" class="ccf-btn" onclick="setCategory('daily','${escChw(targetStageKey)}')">${escChw(u.challengeDaily)}</button>
-            <button type="button" class="ccf-btn" onclick="setCategory('travel','${escChw(targetStageKey)}')">${escChw(u.challengeTravel)}</button>
+            <button type="button" class="ccf-btn is-coming-soon" disabled aria-disabled="true">${escChw(isJa ? 'このStageの日常会話（準備中）' : 'Daily Conversation (Coming Soon)')}</button>
+            <button type="button" class="ccf-btn is-coming-soon" disabled aria-disabled="true">${escChw(isJa ? 'このStageの旅行・日本生活（準備中）' : 'Travel & Japan Life (Coming Soon)')}</button>
           </div>
         </div>
       </article>

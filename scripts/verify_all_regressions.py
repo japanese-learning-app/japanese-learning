@@ -10912,6 +10912,106 @@ window.addEventListener('load', function(){
         ok("G161: 辞書ページ(dictionary.html↔public同期) Language行/JLPT行の独立2段分離・確定和モダン5色(中塗りつぶし＆選択時濃色)・app.htmlとの12MB辞書キャッシュ完全共通化・生徒選択1言語アイドル先読み(scheduleStudentLangPackIdlePreload)・PC1280＆スマホ360pxはみ出し0px＋実Chrome E2E OK (FIX-177)")
 
     # -----------------------------------------------------------------
+    # [G162] 教材画面(textbooks.html) Basic Steps(78)＆JLPT文法以外の4コース(日常会話・旅行・議論・ビジネス敬語)を『準備中』押下不可へ統一＋実Chrome E2E (FIX-178)
+    # -----------------------------------------------------------------
+    g162_issues = []
+    _tb162 = read_text('textbooks.html')
+    if _tb162 != read_text('public/textbooks.html'):
+        g162_issues.append("textbooks.html と public/textbooks.html が不一致です")
+    for _tok162 in (
+        "key: 'daily', cat: 'daily', comingSoon: true,",
+        "key: 'travel', cat: 'travel', comingSoon: true,",
+        "key: 'discussion', cat: 'discussion', comingSoon: true,",
+        "key: 'business', cat: 'daily', comingSoon: true,",
+        '.catalog-card.is-coming-soon {',
+        '.catalog-cs-badge {',
+        'FIX-178',
+    ):
+        if _tok162 not in _tb162:
+            g162_issues.append(f"textbooks.html にFIX-178必須要素 '{_tok162}' が欠落しています")
+
+    if CHROME_BIN and not g162_issues:
+        import http.server as _hs162, socketserver as _ss162, threading as _th162, html as _html162
+        _g162_inj = """<script>
+        window.__g162Errs = [];
+        window.addEventListener('error', (e) => window.__g162Errs.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: window.__g162Errs, ok: false, live: {}, soon: {} };
+            try {
+              ['kana', 'basic-n5', 'basic-n4', 'jlpt'].forEach(k => {
+                const el = document.querySelector(`[data-catalog-key="${k}"]`);
+                out.live[k] = !!(el && !el.disabled && !el.classList.contains('is-coming-soon') && getComputedStyle(el).pointerEvents !== 'none');
+              });
+              ['daily', 'travel', 'discussion', 'business'].forEach(k => {
+                const el = document.querySelector(`[data-catalog-key="${k}"]`);
+                const badge = el ? el.querySelector('.catalog-cs-badge') : null;
+                out.soon[k] = !!(
+                  el && el.disabled && el.getAttribute('aria-disabled') === 'true' &&
+                  el.classList.contains('is-coming-soon') && !el.getAttribute('onclick') &&
+                  !el.getAttribute('data-target-href') &&
+                  getComputedStyle(el).pointerEvents === 'none' &&
+                  badge && /Coming Soon|準備中/.test((badge.textContent || '').trim())
+                );
+              });
+              // Calling openCatalogCard on a comingSoon course must NOT enter detail view
+              openCatalogCard('daily');
+              out.stayedOnCatalog = !document.getElementById('catalog-home-view').classList.contains('is-hidden-view');
+              // Check Stage footer buttons inside Basic Steps (78) list are disabled coming-soon
+              const sel = document.getElementById('catalog-cat-select');
+              if (sel) { sel.value = 'basic'; sel.dispatchEvent(new Event('change')); }
+              const ccfBtns = Array.from(document.querySelectorAll('#catalog-basic-list .ccf-btn'));
+              out.ccfCount = ccfBtns.length;
+              out.allCcfComingSoon = ccfBtns.length > 0 && ccfBtns.every(b => b.disabled && b.classList.contains('is-coming-soon') && getComputedStyle(b).pointerEvents === 'none');
+              if (sel) { sel.value = 'all'; sel.dispatchEvent(new Event('change')); }
+              out.overflow = document.documentElement.scrollWidth - window.innerWidth;
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g162_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 450);
+        });
+        </script>"""
+        class _G162Handler(_hs162.SimpleHTTPRequestHandler):
+            def __init__(self, *args, **kwargs):
+                super().__init__(*args, directory=REPO_ROOT, **kwargs)
+            def log_message(self, format, *args): pass
+            def do_GET(self):
+                _p = self.path.split('?')[0]
+                if _p == '/textbooks.html':
+                    _raw = read_text('textbooks.html').replace('</body>', _g162_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_raw))); self.end_headers(); self.wfile.write(_raw); return
+                super().do_GET()
+        _srv162 = _ss162.TCPServer(('127.0.0.1', 0), _G162Handler)
+        _port162 = _srv162.server_address[1]
+        _th162.Thread(target=_srv162.serve_forever, daemon=True).start()
+        try:
+            for _ws162 in ('1280,820', '360,800'):
+                with tempfile.TemporaryDirectory() as _pd162:
+                    _r = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws162}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd162}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
+                         '--virtual-time-budget=4000', '--dump-dom', f'http://127.0.0.1:{_port162}/textbooks.html?__e2e_test=1'],
+                        capture_output=True, text=True, timeout=30
+                    )
+                _m = re.search(r'<div id="__g162_res__">([\s\S]*?)</div>', _r.stdout)
+                _res162 = json.loads(_html162.unescape(_m.group(1))) if _m else None
+                if (not _res162 or not _res162.get('ok') or _res162.get('errs')
+                    or not all(_res162.get('live', {}).get(k) for k in ('kana', 'basic-n5', 'basic-n4', 'jlpt'))
+                    or not all(_res162.get('soon', {}).get(k) for k in ('daily', 'travel', 'discussion', 'business'))
+                    or not _res162.get('stayedOnCatalog')
+                    or not _res162.get('allCcfComingSoon')
+                    or _res162.get('overflow', 99) > 2):
+                    g162_issues.append(f"実Chrome E2E(G162 {_ws162}): {_res162}")
+        finally:
+            _srv162.shutdown()
+
+    if g162_issues:
+        fail("G162: 教材画面 Basic Steps(78)＆JLPT以外の4コースを『準備中』押下不可へ統一＋実Chrome E2E (FIX-178)", "; ".join(g162_issues[:5]))
+    else:
+        ok("G162: 教材画面(textbooks.html↔public同期) Basic Steps(78)3枚＋JLPT文法のみ公開維持・日常会話/旅行と日本生活/ディスカッション/ビジネス敬語の4カード＆Stageフッター＆プルダウンを『準備中』押下不可(is-coming-soon / disabled / pointer-events:none / PC1280＆スマホ360pxはみ出し0px)へ統一＋実Chrome E2E OK (FIX-178)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------
