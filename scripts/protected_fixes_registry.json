@@ -1,7 +1,7 @@
 {
   "version": "2026-12-22",
-  "min_protected_fixes": 173,
-  "min_regression_checks": 186,
+  "min_protected_fixes": 174,
+  "min_regression_checks": 187,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1042,6 +1042,12 @@
       "category": "ログイン前LP(prelogin_draft.html) TABIJIロゴ・名称の完全撤去および『日本語アプリ』暫定表記への安全な復元",
       "requirement": "名称再検討に伴い、未公開のtabiji公式SVGロゴ・ファビコン(images/tabiji_logo.svg, images/tabiji_favicon.svg および public/ ミラー)を完全削除し、prelogin_draft.html(+public/)のタイトル・ヘッダー・ヒーロー・プラン・比較表・フッター・ログインモーダル・オープニング幕の『TABIJI』表記をすべて『日本語アプリ』へ復元すること（ネイビー本アイコン .hdr-brand-ico・FIX-170下開き7言語ドロップダウン・FIX-171手書き検索UI・FIX-172アンケートバー配色・PC1280/スマホ390/360pxはみ出し0px・生徒二重ロックを100%維持）",
       "automated_check": "verify_all_regressions.py:G157 (Static + SVG Removal + Zero-TABIJI + PC 1280px & Mobile 390/360px Real Chrome E2E)"
+    },
+    {
+      "id": "FIX-174",
+      "category": "教材トップ(textbooks.html)『Basic Steps (78) / 基礎ステップ (78)』選択時にJLPT文法を混入させずPre-Stage〜Stage 14基礎テキスト全78レッスン一覧を直接表示",
+      "requirement": "textbooks.html(+public/)のカテゴリプルダウン(#catalog-cat-select)で『Basic Steps (78) / 基礎ステップ (78)』を選択した際、JLPT文法マスター(cat:'jlpt'へ分離)を一切混入させず、#catalog-basic-list上にPre-Stage〜Stage 14の基礎テキスト全15ステージ・全78レッスン一覧を直接表示すること。N3〜N1選択状態からBasic Steps(78)を選んだ場合も自動でAllに戻して78レッスン一覧を表示し、Pre(3)/N5(36)/N4(39)/All(78)のレベル絞込・リアルタイム検索・All Materials(8枚カタログ)復帰・PC1280/スマホ360pxはみ出し0pxを完全保証すること",
+      "automated_check": "verify_all_regressions.py:G158 (Static + PC 1280px & Mobile 360px Real Chrome Basic Steps 78 List, Zero JLPT Mix-in, Level/Search Filter & Back-to-All E2E)"
     }
   ]
 }

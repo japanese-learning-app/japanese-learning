@@ -806,6 +806,47 @@
   }
   .catalog-search-jump button:hover { background: #283655; color: #FFFFFF; }
 
+  /* 基礎ステップ(78) 選択時の基礎テキスト一覧（Pre-Stage〜Stage 14 全78レッスン・JLPT非混入 FIX-174） */
+  .catalog-basic-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .catalog-basic-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 10px 16px;
+    background: #FAFBFD;
+    border: 1.5px solid #E5E8EE;
+    border-radius: 12px;
+  }
+  .catalog-basic-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+  .catalog-basic-title {
+    font-size: 0.86rem;
+    font-weight: 800;
+    color: #1E1F26;
+  }
+  .catalog-basic-count {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: #EEF3FA;
+    color: #435E87;
+    font-size: 0.72rem;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
   .detail-back-bar {
     display: flex;
     align-items: center;
@@ -959,6 +1000,7 @@
     </div>
 
     <div id="catalog-grid" class="catalog-grid"></div>
+    <div id="catalog-basic-list" class="catalog-basic-list is-hidden-view"></div>
     <div id="catalog-search-jump" class="catalog-search-jump" style="display:none;"></div>
   </section>
 
@@ -1087,7 +1129,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
 <script src="auth.js"></script>
-<script src="user_progress.js?v=20261222_0404"></script>
+<script src="user_progress.js?v=20261222_1934"></script>
 
 <script>
 const UI = {
@@ -3652,7 +3694,7 @@ const CATALOG_COURSES = [
     minLv: 2, maxLv: 5
   },
   {
-    key: 'jlpt', cat: 'basic',
+    key: 'jlpt', cat: 'jlpt',
     titleJa: 'JLPT 文法マスター', titleEn: 'JLPT Grammar',
     descJa: 'N5〜N1の重要文法と演習', descEn: 'N5–N1 grammar & mini drills',
     minLv: 1, maxLv: 5, href: 'jlpt_practice.html?method=grammar_tb'
@@ -3885,11 +3927,19 @@ function stageLevelBadgeText(lv, isJa) {
 
 function setCatalogLevel(lv) {
   state.catalogLevel = (state.catalogLevel === lv && lv !== 'all') ? 'all' : lv;
+  // 基礎テキスト一覧(78)表示中にN3〜N1を選んだ場合は、該当レベルの全教材カタログへ自動切替 (FIX-174)
+  if (state.catalogCat === 'basic' && ['n3', 'n2', 'n1'].includes(state.catalogLevel)) {
+    state.catalogCat = 'all';
+  }
   render();
 }
 
 function setCatalogCategory(cat) {
   state.catalogCat = cat || 'all';
+  // 基礎ステップ(78)は Pre/N5/N4 の全78レッスンのため、N3〜N1選択中だった場合は自動でAllに戻して基礎テキスト一覧を表示 (FIX-174)
+  if (state.catalogCat === 'basic' && ['n3', 'n2', 'n1'].includes(state.catalogLevel)) {
+    state.catalogLevel = 'all';
+  }
   render();
 }
 
@@ -3898,6 +3948,10 @@ function onCatalogSearchInput() {
 }
 
 function openCatalogSearchInDetail() {
+  if (state.catalogCat === 'basic') {
+    renderCatalogHome(state.lang === 'ja');
+    return;
+  }
   const cInp = document.getElementById('catalog-search-input');
   const dInp = document.getElementById('search-input');
   const val = cInp ? cInp.value : '';
@@ -4063,6 +4117,54 @@ function renderCatalogHome(isJa) {
   }
 
   const q = ((cInp && cInp.value) || '').trim().toLowerCase();
+  const grid = document.getElementById('catalog-grid');
+  const basicListEl = document.getElementById('catalog-basic-list');
+  const jumpEl = document.getElementById('catalog-search-jump');
+  if (!grid) return;
+
+  // 「基礎ステップ (78) / Basic Steps (78)」選択時はJLPT文法を混ぜず、Pre-Stage〜Stage 14 の基礎テキスト全78レッスン一覧を直接表示 (FIX-174)
+  if (state.catalogCat === 'basic' && basicListEl) {
+    grid.classList.add('is-hidden-view');
+    basicListEl.classList.remove('is-hidden-view');
+    if (jumpEl) jumpEl.style.display = 'none';
+
+    const u = UI[state.lang] || UI.en;
+    const nextInfo = getNextUndoneLesson();
+    const nextLessonId = (!nextInfo.allDone && nextInfo.lesson) ? nextInfo.lesson.id : '';
+    const basicLv = ['all', 'pre', 'n5', 'n4'].includes(state.catalogLevel) ? state.catalogLevel : 'all';
+    const built = buildBasicStageCardsHtml(basicLv, q, u, isJa, nextLessonId, { expandAll: true });
+    const lvSuffix = basicLv === 'all'
+      ? (isJa ? 'Pre-Stage〜Stage 14' : 'Pre-Stage – Stage 14')
+      : stageLevelBadgeText(basicLv, isJa);
+    const barTitle = isJa ? `基礎テキスト一覧（${lvSuffix}）` : `Basic Steps Textbooks (${lvSuffix})`;
+    const countTxt = isJa ? `全${built.lessonCount}レッスン` : `${built.lessonCount} Lessons`;
+    const backAllTxt = isJa ? '← すべての教材へ' : '← All Materials';
+
+    const bodyHtml = built.html || `
+      <div class="catalog-empty-box">
+        <div>${isJa ? '一致する基礎テキストが見つかりませんでした。' : 'No matching basic lessons found.'}</div>
+        <button type="button" class="catalog-empty-btn" onclick="if(document.getElementById('catalog-search-input'))document.getElementById('catalog-search-input').value='';state.catalogLevel='all';render();">${isJa ? '全78レッスンを表示' : 'Show all 78 lessons'}</button>
+      </div>
+    `;
+    basicListEl.innerHTML = `
+      <div class="catalog-basic-bar">
+        <div class="catalog-basic-title-wrap">
+          <span class="catalog-basic-title">${escChw(barTitle)}</span>
+          <span class="catalog-basic-count">${escChw(countTxt)}</span>
+        </div>
+        <button type="button" class="btn-back-catalog" onclick="setCatalogCategory('all')">${escChw(backAllTxt)}</button>
+      </div>
+      <div class="course-stack">${bodyHtml}</div>
+    `;
+    return;
+  }
+
+  grid.classList.remove('is-hidden-view');
+  if (basicListEl) {
+    basicListEl.classList.add('is-hidden-view');
+    basicListEl.innerHTML = '';
+  }
+
   const lvIdx = state.catalogLevel === 'all' ? -1 : CATALOG_LEVEL_ORDER.indexOf(state.catalogLevel);
   const items = CATALOG_COURSES.filter(c => {
     const lvOk = lvIdx < 0 || (lvIdx >= c.minLv && lvIdx <= c.maxLv);
@@ -4070,9 +4172,6 @@ function renderCatalogHome(isJa) {
     const qOk = !q || `${c.titleJa} ${c.titleEn} ${c.descJa} ${c.descEn}`.toLowerCase().includes(q);
     return lvOk && catOk && qOk;
   });
-
-  const grid = document.getElementById('catalog-grid');
-  if (!grid) return;
 
   if (!items.length) {
     grid.innerHTML = `
@@ -4104,7 +4203,6 @@ function renderCatalogHome(isJa) {
     }).join('');
   }
 
-  const jumpEl = document.getElementById('catalog-search-jump');
   if (jumpEl) {
     if (q && items.length) {
       jumpEl.style.display = 'flex';
@@ -4400,7 +4498,7 @@ function render() {
     if (state.jlptOnly) {
       backCtxEl.textContent = isJa ? 'JLPT 文法マスター（N3〜N1）' : 'JLPT Grammar Master (N3–N1)';
     } else if (state.cat === 'basic') {
-      backCtxEl.textContent = state.level === 'all' ? (isJa ? '基礎ステップ（全レベル）' : 'Basic Steps (All Levels)') : stageLevelBadgeText(state.level, isJa);
+      backCtxEl.textContent = state.level === 'all' ? (isJa ? '基礎テキスト一覧（全78レッスン）' : 'Basic Steps (78 Lessons)') : stageLevelBadgeText(state.level, isJa);
     } else if (state.cat === 'daily') {
       backCtxEl.textContent = u.catDaily;
     } else if (state.cat === 'travel') {
@@ -4437,31 +4535,34 @@ function render() {
   renderCurrentHomeworkBanner();
 }
 
-function renderBasicCourses(container, q, u, isJa, nextLessonId) {
+function buildBasicStageCardsHtml(filterLevel, q, u, isJa, nextLessonId, opts) {
   const _tbAuth = window.AppAuth;
   const _tbIsTeacher = !!(_tbAuth && typeof _tbAuth.isTeacher === 'function' && _tbAuth.isTeacher());
   const _tbSt = _tbAuth && _tbAuth.currentStudent;
   const _tbSid = (_tbSt && _tbSt.id && _tbSt.id !== 'haku' && _tbSt.id !== 'admin') ? String(_tbSt.id) : '';
   const _tbCurHw = (_tbSid && _tbAuth && typeof _tbAuth.getCurrentHomeworkForStudent === 'function')
     ? _tbAuth.getCurrentHomeworkForStudent(_tbSid).currentPending : null;
+  const expandAll = !!(opts && opts.expandAll);
 
   let html = '';
+  let stageCount = 0;
+  let lessonCount = 0;
 
   STAGES.forEach(s => {
-    if (state.jlptOnly) return;
     const lv = stageLevelKey(s);
-    if (state.level !== 'all' && state.level !== lv) return;
+    if (filterLevel !== 'all' && filterLevel !== lv) return;
     const matched = s.lessons.filter(l => {
       if (!q) return true;
       const hay = `${s.code} ${tObj(s.name,'ja')} ${tObj(s.name,'en')} ${l.num} ${tObj(l.title,'ja')} ${tObj(l.title,'en')} ${tObj(l.japan,'ja')} ${tObj(l.japan,'en')} ${l.fc}`.toLowerCase();
       return hay.includes(q);
     });
     if (!matched.length) return;
+    stageCount++;
+    lessonCount += matched.length;
 
     const doneCnt = s.lessons.filter(l => isDone(l.id)).length;
     const allDone = doneCnt === s.lessons.length && s.lessons.length > 0;
-    const thumb = STAGE_THUMBS[s.id] || s.img || 'images/stage1_dialogue.jpg';
-    const isExpanded = !!state.expandedStages[s.id] || !!q || matched.length <= 6;
+    const isExpanded = expandAll || !!state.expandedStages[s.id] || !!q || matched.length <= 6;
     const visibleLessons = isExpanded ? matched : matched.slice(0, 6);
     const remainCnt = matched.length - visibleLessons.length;
     const fcBtnText = u.fcBtnFmt.replace('{code}', s.code).replace('{fc}', s.fc || '');
@@ -4525,7 +4626,7 @@ function renderBasicCourses(container, q, u, isJa, nextLessonId) {
           <button type="button" class="btn-course-fc" onclick="openFcModal('${escChw(s.id)}')">${escChw(fcBtnText)}</button>
         </div>
         <div class="lesson-rows">${rowsHtml}</div>
-        ${remainCnt > 0 ? `<button type="button" class="btn-show-more" onclick="toggleStageExpand('${escChw(s.id)}')">${escChw(u.showMore.replace('{n}', remainCnt))}</button>` : (matched.length > 6 && !q ? `<button type="button" class="btn-show-more" onclick="toggleStageExpand('${escChw(s.id)}')">${escChw(u.showLess)}</button>` : '')}
+        ${(!expandAll && remainCnt > 0) ? `<button type="button" class="btn-show-more" onclick="toggleStageExpand('${escChw(s.id)}')">${escChw(u.showMore.replace('{n}', remainCnt))}</button>` : ((!expandAll && matched.length > 6 && !q) ? `<button type="button" class="btn-show-more" onclick="toggleStageExpand('${escChw(s.id)}')">${escChw(u.showLess)}</button>` : '')}
         <div class="course-challenge-foot">
           <span class="ccf-label">${escChw(u.challengeLabel)}</span>
           <div class="ccf-btns">
@@ -4537,38 +4638,50 @@ function renderBasicCourses(container, q, u, isJa, nextLessonId) {
     `;
   });
 
-  // N3 / N2 / N1 上位レベルカード（すべて or 該当レベル選択時）
-  UPPER_LEVEL_CARDS.forEach(c => {
-    if (state.level !== 'all' && state.level !== c.lv) return;
-    if (q && !`${c.titleJa} ${c.titleEn} ${c.descJa} ${c.lv}`.toLowerCase().includes(q)) return;
-    html += `
-      <article class="course-card" data-lv="${c.lv}">
-        <div class="course-head">
-          <div class="ch-left">
-            <div class="course-geo-icon">${renderCatalogIcon('jlpt')}</div>
-            <div class="ch-info">
-              <div class="ch-badges">
-                <span class="lv-badge lv-${c.lv}">${escChw(isJa ? c.badgeJa : c.badgeEn)}</span>
+  return { html, stageCount, lessonCount };
+}
+
+function renderBasicCourses(container, q, u, isJa, nextLessonId) {
+  let html = '';
+
+  if (!state.jlptOnly) {
+    html += buildBasicStageCardsHtml(state.level, q, u, isJa, nextLessonId, { expandAll: false }).html;
+  }
+
+  // N3 / N2 / N1 上位レベルカード（JLPT文法専用またはN3〜N1指定時のみ表示・基礎78一覧には混入しない FIX-174）
+  if (state.jlptOnly || ['n3', 'n2', 'n1'].includes(state.level)) {
+    UPPER_LEVEL_CARDS.forEach(c => {
+      if (state.level !== 'all' && state.level !== c.lv) return;
+      if (q && !`${c.titleJa} ${c.titleEn} ${c.descJa} ${c.lv}`.toLowerCase().includes(q)) return;
+      html += `
+        <article class="course-card" data-lv="${c.lv}">
+          <div class="course-head">
+            <div class="ch-left">
+              <div class="course-geo-icon">${renderCatalogIcon('jlpt')}</div>
+              <div class="ch-info">
+                <div class="ch-badges">
+                  <span class="lv-badge lv-${c.lv}">${escChw(isJa ? c.badgeJa : c.badgeEn)}</span>
+                </div>
+                <div class="ch-title">${escChw(isJa ? c.titleJa : c.titleEn)}</div>
+                <div class="ch-desc">${escChw(isJa ? c.descJa : c.descEn)}</div>
               </div>
-              <div class="ch-title">${escChw(isJa ? c.titleJa : c.titleEn)}</div>
-              <div class="ch-desc">${escChw(isJa ? c.descJa : c.descEn)}</div>
             </div>
+            <a class="btn-course-fc" href="${escChw(c.fcHref)}">${escChw(isJa ? c.fcLabelJa : c.fcLabelEn)}</a>
           </div>
-          <a class="btn-course-fc" href="${escChw(c.fcHref)}">${escChw(isJa ? c.fcLabelJa : c.fcLabelEn)}</a>
-        </div>
-        <div class="lesson-rows">
-          <a class="lesson-row" href="${escChw(c.liveHref)}">
-            <span class="lr-tag live">${isJa ? '公開中' : 'LIVE'}</span>
-            <div class="lr-main">
-              <div class="lr-title">${escChw(isJa ? c.liveLabelJa : c.liveLabelEn)}</div>
-              <div class="lr-sub">${isJa ? '1レッスン1文法ステップはStage 21〜順次追加予定。現在はJLPT文法マスターで全項目を学習できます。' : '1-Lesson=1-Grammar stages coming in Stage 21+. Study all grammar points right now in the JLPT Grammar Textbook.'}</div>
-            </div>
-            <span class="lr-arrow">→</span>
-          </a>
-        </div>
-      </article>
-    `;
-  });
+          <div class="lesson-rows">
+            <a class="lesson-row" href="${escChw(c.liveHref)}">
+              <span class="lr-tag live">${isJa ? '公開中' : 'LIVE'}</span>
+              <div class="lr-main">
+                <div class="lr-title">${escChw(isJa ? c.liveLabelJa : c.liveLabelEn)}</div>
+                <div class="lr-sub">${isJa ? '1レッスン1文法ステップはStage 21〜順次追加予定。現在はJLPT文法マスターで全項目を学習できます。' : '1-Lesson=1-Grammar stages coming in Stage 21+. Study all grammar points right now in the JLPT Grammar Textbook.'}</div>
+              </div>
+              <span class="lr-arrow">→</span>
+            </a>
+          </div>
+        </article>
+      `;
+    });
+  }
 
   container.innerHTML = html || `<div style="background:#FFFFFF;border:1px solid var(--border-light);border-radius:0px;padding:32px;text-align:center;color:var(--text-sub);font-weight:700;">${isJa ? '一致する教材が見つかりませんでした。' : 'No matching materials found.'}</div>`;
 }

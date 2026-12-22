@@ -10442,6 +10442,134 @@ window.addEventListener('load', function(){
         ok("G157: ログイン前LP TABIJI公式SVGロゴ・ファビコン完全撤去＆『日本語アプリ』暫定表記復元（TABIJI残存0件・ヘッダー/フッター『日本語アプリ』＋.hdr-brand-ico維持・PC1280/スマホ390/360pxはみ出し0px）＋実Chrome E2E OK (FIX-173)")
 
     # -----------------------------------------------------------------
+    # [G158] 教材トップ(textbooks.html)『Basic Steps (78)』選択時にJLPT文法を混入させず基礎テキスト全78レッスン一覧を直接表示＋実Chrome E2E (FIX-174)
+    # -----------------------------------------------------------------
+    g158_issues = []
+    _tb158 = read_text('textbooks.html')
+    if _tb158 != read_text('public/textbooks.html'):
+        g158_issues.append("textbooks.html と public/textbooks.html が不一致です")
+    for _tok158 in (
+        "key: 'jlpt', cat: 'jlpt'",
+        'id="catalog-basic-list"',
+        'function buildBasicStageCardsHtml(',
+        'FIX-174',
+    ):
+        if _tok158 not in _tb158:
+            g158_issues.append(f"textbooks.html にFIX-174必須要素 '{_tok158}' が欠落しています")
+    if "key: 'jlpt', cat: 'basic'" in _tb158:
+        g158_issues.append("textbooks.html に誤分類 key: 'jlpt', cat: 'basic' が残存しています")
+
+    if CHROME_BIN and not g158_issues:
+        import http.server as _hs158, socketserver as _ss158, threading as _th158, html as _html158
+        _g158_inj = """<script>
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: [], ok: false };
+            try {
+              const grid = document.getElementById('catalog-grid');
+              const basicList = document.getElementById('catalog-basic-list');
+              const sel = document.getElementById('catalog-cat-select');
+              const inp = document.getElementById('catalog-search-input');
+              // Even if N3 was selected first, choosing Basic Steps (78) must reset to all 78 basic lessons with zero JLPT grammar
+              const n3Btn = document.querySelector('#catalog-lv-seg [data-clv="n3"]');
+              if (n3Btn) n3Btn.click();
+              if (sel) { sel.value = 'basic'; sel.dispatchEvent(new Event('change')); }
+              out.gridHidden = !!(grid && grid.classList.contains('is-hidden-view'));
+              out.basicVisible = !!(basicList && !basicList.classList.contains('is-hidden-view'));
+              out.stageCountAll = basicList ? basicList.querySelectorAll('.course-card').length : 0;
+              out.lessonCountAll = basicList ? basicList.querySelectorAll('.lesson-row').length : 0;
+              out.jlptLinkCount = basicList ? basicList.querySelectorAll('a[href*="jlpt_"]').length : 99;
+              out.hasJlptGrammarText = basicList ? /JLPT N[1-5] Grammar Textbook|JLPT N[1-5] 文法マスター/.test(basicList.textContent || '') : true;
+              out.overflowBasic = document.documentElement.scrollWidth - window.innerWidth;
+              // Level filter within Basic Steps (78): Pre=3, N5=36, N4=39, All=78
+              const preBtn = document.querySelector('#catalog-lv-seg [data-clv="pre"]');
+              if (preBtn) preBtn.click();
+              out.lessonCountPre = basicList ? basicList.querySelectorAll('.lesson-row').length : 0;
+              const n5Btn = document.querySelector('#catalog-lv-seg [data-clv="n5"]');
+              if (n5Btn) n5Btn.click();
+              out.lessonCountN5 = basicList ? basicList.querySelectorAll('.lesson-row').length : 0;
+              const n4Btn = document.querySelector('#catalog-lv-seg [data-clv="n4"]');
+              if (n4Btn) n4Btn.click();
+              out.lessonCountN4 = basicList ? basicList.querySelectorAll('.lesson-row').length : 0;
+              const allBtn = document.querySelector('#catalog-lv-seg [data-clv="all"]');
+              if (allBtn) allBtn.click();
+              out.lessonCountResetAll = basicList ? basicList.querySelectorAll('.lesson-row').length : 0;
+              // Live search inside Basic Steps (78)
+              if (inp) { inp.value = 'Stage 1'; inp.dispatchEvent(new Event('input')); }
+              out.searchFilteredCount = basicList ? basicList.querySelectorAll('.lesson-row').length : 0;
+              if (inp) { inp.value = ''; inp.dispatchEvent(new Event('input')); }
+              // Clicking N2 from Basic Steps (78) switches smoothly to N2 catalog cards (not empty)
+              const n2Btn = document.querySelector('#catalog-lv-seg [data-clv="n2"]');
+              if (n2Btn) n2Btn.click();
+              out.n2CatValue = sel ? sel.value : '';
+              out.n2GridCards = grid && !grid.classList.contains('is-hidden-view') ? grid.querySelectorAll('.catalog-card').length : 0;
+              // Switch back to basic then click Back to All Materials button
+              if (allBtn) allBtn.click();
+              if (sel) { sel.value = 'basic'; sel.dispatchEvent(new Event('change')); }
+              const backAllBtn = basicList ? basicList.querySelector('.catalog-basic-bar .btn-back-catalog') : null;
+              if (backAllBtn) backAllBtn.click();
+              out.backToAllGridVisible = !!(grid && !grid.classList.contains('is-hidden-view'));
+              out.backToAllCardCount = grid ? grid.querySelectorAll('.catalog-card').length : 0;
+              out.backToAllBasicHidden = !!(basicList && basicList.classList.contains('is-hidden-view'));
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g158_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 450);
+        });
+        </script>"""
+        class _G158Handler(_hs158.SimpleHTTPRequestHandler):
+            def __init__(self, *args, **kwargs):
+                super().__init__(*args, directory=REPO_ROOT, **kwargs)
+            def log_message(self, format, *args): pass
+            def do_GET(self):
+                _p = self.path.split('?')[0]
+                if _p == '/textbooks.html':
+                    _raw = read_text('textbooks.html').replace('</body>', _g158_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_raw))); self.end_headers(); self.wfile.write(_raw); return
+                super().do_GET()
+        _srv158 = _ss158.TCPServer(('127.0.0.1', 0), _G158Handler)
+        _port158 = _srv158.server_address[1]
+        _th158.Thread(target=_srv158.serve_forever, daemon=True).start()
+        try:
+            for _ws158 in ('1280,820', '360,800'):
+                with tempfile.TemporaryDirectory() as _pd158:
+                    _r = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws158}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd158}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
+                         '--virtual-time-budget=4000', '--dump-dom', f'http://127.0.0.1:{_port158}/textbooks.html?__e2e_test=1'],
+                        capture_output=True, text=True, timeout=30
+                    )
+                _m = re.search(r'<div id="__g158_res__">([\s\S]*?)</div>', _r.stdout)
+                _res158 = json.loads(_html158.unescape(_m.group(1))) if _m else None
+                if (not _res158 or not _res158.get('ok') or _res158.get('errs')
+                    or not _res158.get('gridHidden')
+                    or not _res158.get('basicVisible')
+                    or _res158.get('stageCountAll') != 15
+                    or _res158.get('lessonCountAll') != 78
+                    or _res158.get('jlptLinkCount', 99) != 0
+                    or _res158.get('hasJlptGrammarText')
+                    or _res158.get('overflowBasic', 99) > 2
+                    or _res158.get('lessonCountPre') != 3
+                    or _res158.get('lessonCountN5') != 36
+                    or _res158.get('lessonCountN4') != 39
+                    or _res158.get('lessonCountResetAll') != 78
+                    or not (0 < _res158.get('searchFilteredCount', 0) < 78)
+                    or _res158.get('n2CatValue') != 'all'
+                    or _res158.get('n2GridCards', 0) < 3
+                    or not _res158.get('backToAllGridVisible')
+                    or _res158.get('backToAllCardCount') != 8
+                    or not _res158.get('backToAllBasicHidden')):
+                    g158_issues.append(f"実Chrome E2E(G158 {_ws158}): {_res158}")
+        finally:
+            _srv158.shutdown()
+
+    if g158_issues:
+        fail("G158: 教材トップ『Basic Steps (78)』選択時にJLPT文法非混入でPre-Stage〜Stage 14全78レッスン一覧を直接表示＋実Chrome E2E (FIX-174)", "; ".join(g158_issues[:5]))
+    else:
+        ok("G158: 教材トップ(textbooks.html↔public同期)『Basic Steps (78)』選択時にJLPT文法を完全分離し、Pre-Stage〜Stage 14全15ステージ・全78基礎テキスト一覧を直接表示（N3〜N1選択中からの自動All切替・Pre 3/N5 36/N4 39/All 78絞込・検索・All Materials 8枚復帰・PC1280/スマホ360pxはみ出し0px）＋実Chrome E2E OK (FIX-174)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------
