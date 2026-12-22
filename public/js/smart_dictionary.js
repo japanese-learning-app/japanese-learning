@@ -1466,19 +1466,47 @@
     } catch (e) { return false; }
   }
 
+  // 初期表示を一切ブロックせず、表示完了後のアイドル時間に生徒が選んだ1言語の辞書パックだけを裏で先読み・キャッシュ準備 (FIX-177)
+  let _idleLangPreloadTimer = null;
+  function scheduleStudentLangPackIdlePreload(langCode) {
+    if (isE2ESandbox()) return;
+    const norm = normalizeLangCode(langCode || getActiveStudentLang());
+    const meta = SUPPORTED_LANGS[norm];
+    if (!meta || !meta.pack) return;
+    if (_langPackCache.has(norm) || _langPackLoading.has(norm)) return;
+    try {
+      if (navigator && navigator.connection && navigator.connection.saveData) return;
+    } catch (e) {}
+    if (_idleLangPreloadTimer) clearTimeout(_idleLangPreloadTimer);
+    const run = () => {
+      if (typeof window !== 'undefined' && typeof window.requestIdleCallback === 'function') {
+        window.requestIdleCallback(() => { loadLanguagePack(norm); }, { timeout: 4000 });
+      } else {
+        loadLanguagePack(norm);
+      }
+    };
+    _idleLangPreloadTimer = setTimeout(run, 1800);
+  }
+
   function initAutoDict() {
     injectStoredEntriesIntoDictData();
-    // 3.6〜6.4MB の多言語辞書パックは辞書専用ページ以外は検索・翻訳時にオンデマンド読込する (FIX-176)
     const activeLang = getActiveStudentLang();
-    if (activeLang !== 'en' && !isE2ESandbox() && isDedicatedDictionaryPage()) {
-      setTimeout(() => loadLanguagePack(activeLang), 250);
+    if (activeLang !== 'en' && !isE2ESandbox()) {
+      if (isDedicatedDictionaryPage()) {
+        setTimeout(() => loadLanguagePack(activeLang), 250);
+      } else {
+        scheduleStudentLangPackIdlePreload(activeLang);
+      }
     }
     setTimeout(pullAutoDictFromCloud, 800);
     if (window.AppAuth && typeof window.AppAuth.onAuthStateChanged === 'function') {
       window.AppAuth.onAuthStateChanged(function () {
         _cloudLoadedForStudent = null;
         const nextLang = getActiveStudentLang();
-        if (nextLang !== 'en' && !isE2ESandbox() && isDedicatedDictionaryPage()) loadLanguagePack(nextLang);
+        if (nextLang !== 'en' && !isE2ESandbox()) {
+          if (isDedicatedDictionaryPage()) loadLanguagePack(nextLang);
+          else scheduleStudentLangPackIdlePreload(nextLang);
+        }
         setTimeout(pullAutoDictFromCloud, 400);
       });
     }

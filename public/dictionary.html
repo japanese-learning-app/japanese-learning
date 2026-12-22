@@ -178,6 +178,9 @@
     flex-wrap: wrap;
     align-items: center;
   }
+  .filter-row + .filter-row {
+    margin-top: 8px;
+  }
   .filter-label {
     font-size: 0.78rem;
     color: var(--text-sub);
@@ -197,16 +200,22 @@
   }
   .pill-btn:hover { border-color: var(--navy-main); color: var(--navy-main); }
   .pill-btn.active { background: var(--navy-main); color: white; border-color: var(--navy-main); }
-  .pill-btn.n5 { border-color: #4CAF50; }
-  .pill-btn.n5.active { background: #4CAF50; border-color: #4CAF50; }
-  .pill-btn.n4 { border-color: #2196F3; }
-  .pill-btn.n4.active { background: #2196F3; border-color: #2196F3; }
-  .pill-btn.n3 { border-color: #FF9800; }
-  .pill-btn.n3.active { background: #FF9800; border-color: #FF9800; }
-  .pill-btn.n2 { border-color: #E91E63; }
-  .pill-btn.n2.active { background: #E91E63; border-color: #E91E63; }
-  .pill-btn.n1 { border-color: #9C27B0; }
-  .pill-btn.n1.active { background: #9C27B0; border-color: #9C27B0; }
+  /* 確定カスタム和モダン5色（中も淡いパステル塗りつぶし＋選択時は濃いメイン色＆白文字 FIX-177） */
+  .pill-btn.n5 { background: #EAF7F5; color: #0E877D; border-color: #A7DCD7; }
+  .pill-btn.n5:hover { background: #D7F0EC; color: #0E877D; border-color: #0E877D; }
+  .pill-btn.n5.active { background: #0E877D; color: #FFFFFF; border-color: #0E877D; }
+  .pill-btn.n4 { background: #EBF6F9; color: #18869C; border-color: #A9D9E4; }
+  .pill-btn.n4:hover { background: #D8EEF4; color: #18869C; border-color: #18869C; }
+  .pill-btn.n4.active { background: #18869C; color: #FFFFFF; border-color: #18869C; }
+  .pill-btn.n3 { background: #EEF2F8; color: #43587D; border-color: #C0CCE0; }
+  .pill-btn.n3:hover { background: #DFE7F3; color: #43587D; border-color: #43587D; }
+  .pill-btn.n3.active { background: #43587D; color: #FFFFFF; border-color: #43587D; }
+  .pill-btn.n2 { background: #F2EEF9; color: #664A94; border-color: #D5C8EB; }
+  .pill-btn.n2:hover { background: #E5DCF5; color: #664A94; border-color: #664A94; }
+  .pill-btn.n2.active { background: #664A94; color: #FFFFFF; border-color: #664A94; }
+  .pill-btn.n1 { background: #F9EEF2; color: #9E425D; border-color: #E8C4D0; }
+  .pill-btn.n1:hover { background: #F3DDE5; color: #9E425D; border-color: #9E425D; }
+  .pill-btn.n1.active { background: #9E425D; color: #FFFFFF; border-color: #9E425D; }
 
   /* Search hint */
   .search-hint {
@@ -358,11 +367,11 @@
     border-radius: 8px;
     letter-spacing: 0.3px;
   }
-  .level-N5 { background: #E8F5E9; color: #2E7D32; }
-  .level-N4 { background: #E3F2FD; color: #1565C0; }
-  .level-N3 { background: #FFF3E0; color: #E65100; }
-  .level-N2 { background: #FCE4EC; color: #880E4F; }
-  .level-N1 { background: #F3E5F5; color: #6A1B9A; }
+  .level-N5 { background: #EAF7F5; color: #0E877D; border: 1px solid #A7DCD7; }
+  .level-N4 { background: #EBF6F9; color: #18869C; border: 1px solid #A9D9E4; }
+  .level-N3 { background: #EEF2F8; color: #43587D; border: 1px solid #C0CCE0; }
+  .level-N2 { background: #F2EEF9; color: #664A94; border: 1px solid #D5C8EB; }
+  .level-N1 { background: #F9EEF2; color: #9E425D; border: 1px solid #E8C4D0; }
 
   /* ---- Empty state ---- */
   .empty-state {
@@ -646,15 +655,16 @@
         onkeydown="if(event.key==='Enter') doSearch()">
       <button class="search-btn" onclick="doSearch()">検索 Search</button>
     </div>
-    <div class="filter-row">
+    <div class="filter-row filter-row-lang">
       <span class="filter-label">Language:</span>
       <button class="pill-btn active" id="pill-lang-all" onclick="setLangFilter('all')">All Languages</button>
       <button class="pill-btn" id="pill-lang-ja" onclick="setLangFilter('ja')">日本語 (Kanji/Kana/Romaji)</button>
       <button class="pill-btn" id="pill-lang-en" onclick="setLangFilter('en')">English</button>
       <button class="pill-btn" id="pill-lang-zh" onclick="setLangFilter('zh')">中文 (Chinese)</button>
       <button class="pill-btn" id="pill-lang-fr" onclick="setLangFilter('fr')">Français</button>
-
-      <span class="filter-label" style="margin-left:10px">JLPT:</span>
+    </div>
+    <div class="filter-row filter-row-jlpt" id="dict-jlpt-filter-row">
+      <span class="filter-label">JLPT:</span>
       <button class="pill-btn active" id="pill-all" onclick="setLevel('all')">All</button>
       <button class="pill-btn n5" id="pill-N5" onclick="setLevel('N5')">N5</button>
       <button class="pill-btn n4" id="pill-N4" onclick="setLevel('N4')">N4</button>
@@ -775,10 +785,10 @@
 </div>
 
 <!-- Load dictionary data -->
-<script src="auth.js?v=20261021_0110"></script>
-<script src="user_progress.js?v=20261021_0110"></script>
-<script src="database/dictionary_data.js?v=20261204_0200"></script>
-<script src="js/smart_dictionary.js?v=20261204_0200"></script>
+<script src="auth.js?v=6840008957"></script>
+<script src="user_progress.js?v=0178970759"></script>
+<script src="database/dictionary_data.js?v=3065855040"></script>
+<script src="js/smart_dictionary.js?v=5091025482"></script>
 <script>
   // Romaji to Hiragana converter map
   const ROMAJI_MAP = {
@@ -1365,6 +1375,6 @@
     return (str || '').replace(/'/g,"\\'");
   }
 </script>
-<script src="js/student_ui_i18n.js?v=20261217_1732"></script>
+<script src="js/student_ui_i18n.js?v=5617598952"></script>
 </body>
 </html>

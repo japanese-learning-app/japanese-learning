@@ -1,7 +1,7 @@
 {
   "version": "2026-12-22",
-  "min_protected_fixes": 176,
-  "min_regression_checks": 189,
+  "min_protected_fixes": 177,
+  "min_regression_checks": 190,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1060,6 +1060,12 @@
       "category": "全体高速化：ファイル内容ハッシュ式キャッシュバスター・head/ライティングJS defer化・html2pdfオンデマンド化・辞書9万語インデックス＆多言語パック遅延読込",
       "requirement": "既存機能・生徒マイリスト・今後の機能追加に一切影響を与えずにサイト体感を高速化すること。①scripts/update_cache_busting.pyをファイルごとの10桁SHA-256内容ハッシュ方式へ刷新し、未変更の巨大DB(dictionary_data 12MB / dict_examples_map 8.7MB / jlpt_vocab_all 6.3MB等)のキャッシュをコミットごとに破棄しないこと＆CURRENT_DATA_VERSIONも実語彙データ内容ハッシュ連動にすること、②app.htmlのhead内3本(r2_tts_manifest/expression_multilevel_engine/keigo_drill_all_data)およびライティング専用JS(jlpt_kanji_data/kanji_engine/kana_print_sheet_engine等)をdefer化し不要な初期html2pdf常時読込を撤去すること、③index.htmlのlucide@latestをdefer化＋主要ページにgstatic preconnect追加、④js/smart_dictionary.jsの初回9万語インデックス構築を初回検索時まで遅延し3.6〜6.4MB多言語パックも辞書専用ページ以外はオンデマンド読込化すること",
       "automated_check": "verify_all_regressions.py:G160 (Static + Content-Hash Verification + PC 1280px & Mobile 360px Real Chrome app.html/index.html Fast Boot, Lucide, KanjiEngine, R2 TTS & Lazy Dict Lookup E2E)"
+    },
+    {
+      "id": "FIX-177",
+      "category": "辞書ページ(dictionary.html) JLPT行独立2段化・確定和モダン5色(中塗りつぶし)統一・12MB辞書キャッシュ共通化＆生徒選択1言語アイドル先読み",
+      "requirement": "dictionary.html(+public/)のフィルタバーを1行目Language・2行目JLPT(#dict-jlpt-filter-row)の2段に分離し、JLPTボタン(N5〜N1)およびカード内レベルバッジを他画面と同一の確定和モダン5色（未選択時も淡いパステル塗りつぶし・選択時は濃いメイン色＋白文字）へ統一すること。さらにdictionary.htmlを内容ハッシュ式キャッシュバスター対象に追加してapp.htmlと12MB辞書キャッシュを完全共有(二重ダウンロード0)し、js/smart_dictionary.js(+public/)で画面表示後のアイドル時間に生徒が選んでいる1言語パックだけを裏で先読み(scheduleStudentLangPackIdlePreload)してタップ前から即開ける状態にすること",
+      "automated_check": "verify_all_regressions.py:G161 (Static + Shared 12MB Hash Check + PC 1280px & Mobile 360px Real Chrome Dictionary 2-Row JLPT Filter, Filled Pastel 5-Color Pills & Search E2E)"
     }
   ]
 }

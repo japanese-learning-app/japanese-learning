@@ -27,7 +27,7 @@ STAGED_APP=$(git diff --cached --name-only | grep -E '\.(html|js|css)$' || true)
 if [ -n "$STAGED_APP" ]; then
   echo "🔄 [4/4] Updating cache busting query strings & data versions..."
   python3 scripts/update_cache_busting.py
-  git add index.html public/index.html app.html public/app.html *日本語学習*.html mypage.html public/mypage.html textbooks.html public/textbooks.html prelogin_draft.html public/prelogin_draft.html js/app.js public/js/app.js 2>/dev/null
+  git add index.html public/index.html app.html public/app.html *日本語学習*.html mypage.html public/mypage.html textbooks.html public/textbooks.html prelogin_draft.html public/prelogin_draft.html dictionary.html public/dictionary.html js/app.js public/js/app.js 2>/dev/null
 else
   echo "⏭️  [4/4] No app HTML/JS/CSS staged — skipping cache buster touch."
 fi

@@ -112,7 +112,9 @@ def update_cache_busting():
         'textbooks.html',
         'public/textbooks.html',
         'prelogin_draft.html',
-        'public/prelogin_draft.html'
+        'public/prelogin_draft.html',
+        'dictionary.html',
+        'public/dictionary.html'
     ] + [os.path.relpath(p, REPO_ROOT) for p in glob.glob(os.path.join(REPO_ROOT, '*日本語学習*.html'))]
 
     src_re = re.compile(r'((?:src|href)=["\'])([^"\']+?\.js)\?v=[0-9_]+(["\'])')

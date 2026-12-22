@@ -10800,6 +10800,118 @@ window.addEventListener('load', function(){
         ok("G160: 全体高速化（10桁SHA-256内容ハッシュ式キャッシュバスターで未変更巨大DB35MB超の再通信ゼロ・app/index head＆ライティングJS defer化・html2pdfオンデマンド化・辞書9万語＆多言語パック遅延読込・PC1280＆スマホ360pxはみ出し0px）＋実Chrome E2E OK (FIX-176)")
 
     # -----------------------------------------------------------------
+    # [G161] 辞書ページ(dictionary.html) JLPT行独立2段化・確定和モダン5色(中塗りつぶし)統一・12MB辞書キャッシュ共通化＆生徒1言語アイドル先読み＋実Chrome E2E (FIX-177)
+    # -----------------------------------------------------------------
+    g161_issues = []
+    _dict161 = read_text('dictionary.html')
+    _pub_dict161 = read_text('public/dictionary.html')
+    if _dict161 != _pub_dict161:
+        g161_issues.append("dictionary.html と public/dictionary.html が不一致です")
+    for _tok161 in (
+        'class="filter-row filter-row-lang"',
+        'id="dict-jlpt-filter-row"',
+        '.pill-btn.n5 { background: #EAF7F5; color: #0E877D; border-color: #A7DCD7; }',
+        '.pill-btn.n4 { background: #EBF6F9; color: #18869C; border-color: #A9D9E4; }',
+        '.pill-btn.n3 { background: #EEF2F8; color: #43587D; border-color: #C0CCE0; }',
+        '.pill-btn.n2 { background: #F2EEF9; color: #664A94; border-color: #D5C8EB; }',
+        '.pill-btn.n1 { background: #F9EEF2; color: #9E425D; border-color: #E8C4D0; }',
+    ):
+        if _tok161 not in _dict161:
+            g161_issues.append(f"dictionary.html にFIX-177必須要素 '{_tok161}' が欠落しています")
+    if f'database/dictionary_data.js?v={_exp_dict_hash}' not in _dict161:
+        g161_issues.append(f"dictionary.html の dictionary_data.js ?v= が app.html 共通の内容ハッシュ({_exp_dict_hash})と一致しません")
+    if "'dictionary.html'" not in _cb160:
+        g161_issues.append("scripts/update_cache_busting.py に dictionary.html が登録されていません")
+    if 'function scheduleStudentLangPackIdlePreload(' not in _sd160:
+        g161_issues.append("js/smart_dictionary.js に生徒選択1言語アイドル先読み(scheduleStudentLangPackIdlePreload)が欠落しています")
+
+    if CHROME_BIN and not g161_issues:
+        import http.server as _hs161, socketserver as _ss161, threading as _th161, html as _html161
+        _g161_inj = """<script>
+        window.__g161Errs = [];
+        window.addEventListener('error', (e) => window.__g161Errs.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: window.__g161Errs, ok: false };
+            try {
+              const langRow = document.querySelector('.filter-row-lang');
+              const jlptRow = document.getElementById('dict-jlpt-filter-row');
+              const rLang = langRow ? langRow.getBoundingClientRect() : null;
+              const rJlpt = jlptRow ? jlptRow.getBoundingClientRect() : null;
+              out.jlptBelowLang = !!(rLang && rJlpt && rJlpt.top >= rLang.bottom - 1);
+              const jBtns = jlptRow ? Array.from(jlptRow.querySelectorAll('.pill-btn')) : [];
+              const tops = jBtns.map(b => Math.round(b.getBoundingClientRect().top));
+              out.jlptBtnCount = jBtns.length;
+              out.jlptRowSpan = tops.length ? (Math.max(...tops) - Math.min(...tops)) : 99;
+              out.bgN5 = getComputedStyle(document.getElementById('pill-N5')).backgroundColor;
+              out.bgN4 = getComputedStyle(document.getElementById('pill-N4')).backgroundColor;
+              out.bgN3 = getComputedStyle(document.getElementById('pill-N3')).backgroundColor;
+              out.bgN2 = getComputedStyle(document.getElementById('pill-N2')).backgroundColor;
+              out.bgN1 = getComputedStyle(document.getElementById('pill-N1')).backgroundColor;
+              const pillN5 = document.getElementById('pill-N5');
+              pillN5.style.transition = 'none';
+              pillN5.click();
+              out.n5HasActive = pillN5.classList.contains('active');
+              out.bgN5Active = getComputedStyle(pillN5).backgroundColor;
+              out.txN5Active = getComputedStyle(pillN5).color;
+              document.getElementById('pill-all').click();
+              out.cardCount = document.querySelectorAll('#dict-grid .dict-card').length;
+              out.overflow = document.documentElement.scrollWidth - window.innerWidth;
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g161_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 800);
+        });
+        </script>"""
+        class _G161Handler(_hs161.SimpleHTTPRequestHandler):
+            def __init__(self, *args, **kwargs):
+                super().__init__(*args, directory=REPO_ROOT, **kwargs)
+            def log_message(self, format, *args): pass
+            def do_GET(self):
+                _p = self.path.split('?')[0]
+                if _p == '/dictionary.html':
+                    _raw = read_text('dictionary.html').replace('</body>', _g161_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_raw))); self.end_headers(); self.wfile.write(_raw); return
+                super().do_GET()
+        _srv161 = _ss161.TCPServer(('127.0.0.1', 0), _G161Handler)
+        _port161 = _srv161.server_address[1]
+        _th161.Thread(target=_srv161.serve_forever, daemon=True).start()
+        try:
+            for _ws161 in ('1280,820', '360,800'):
+                with tempfile.TemporaryDirectory() as _pd161:
+                    _r = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws161}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd161}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
+                         '--virtual-time-budget=5000', '--dump-dom', f'http://127.0.0.1:{_port161}/dictionary.html?q=%E9%A3%9F%E3%81%B9%E3%82%8B&__e2e_test=1'],
+                        capture_output=True, text=True, timeout=30
+                    )
+                _m = re.search(r'<div id="__g161_res__">([\s\S]*?)</div>', _r.stdout)
+                _res161 = json.loads(_html161.unescape(_m.group(1))) if _m else None
+                _need_single_row = (_ws161.startswith('1280'))
+                if (not _res161 or not _res161.get('ok') or _res161.get('errs')
+                    or not _res161.get('jlptBelowLang')
+                    or _res161.get('jlptBtnCount') != 6
+                    or (_need_single_row and _res161.get('jlptRowSpan', 99) > 2)
+                    or _res161.get('bgN5') != 'rgb(234, 247, 245)'
+                    or _res161.get('bgN4') != 'rgb(235, 246, 249)'
+                    or _res161.get('bgN3') != 'rgb(238, 242, 248)'
+                    or _res161.get('bgN2') != 'rgb(242, 238, 249)'
+                    or _res161.get('bgN1') != 'rgb(249, 238, 242)'
+                    or _res161.get('bgN5Active') != 'rgb(14, 135, 125)'
+                    or _res161.get('txN5Active') != 'rgb(255, 255, 255)'
+                    or _res161.get('cardCount', 0) < 1
+                    or _res161.get('overflow', 99) > 2):
+                    g161_issues.append(f"実Chrome E2E(G161 {_ws161}): {_res161}")
+        finally:
+            _srv161.shutdown()
+
+    if g161_issues:
+        fail("G161: 辞書ページ JLPT行独立2段化・確定和モダン5色(中塗りつぶし)・12MBキャッシュ共通化＆生徒1言語アイドル先読み＋実Chrome E2E (FIX-177)", "; ".join(g161_issues[:5]))
+    else:
+        ok("G161: 辞書ページ(dictionary.html↔public同期) Language行/JLPT行の独立2段分離・確定和モダン5色(中塗りつぶし＆選択時濃色)・app.htmlとの12MB辞書キャッシュ完全共通化・生徒選択1言語アイドル先読み(scheduleStudentLangPackIdlePreload)・PC1280＆スマホ360pxはみ出し0px＋実Chrome E2E OK (FIX-177)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------
