@@ -10570,6 +10570,94 @@ window.addEventListener('load', function(){
         ok("G158: 教材トップ(textbooks.html↔public同期)『Basic Steps (78)』選択時にJLPT文法を完全分離し、Pre-Stage〜Stage 14全15ステージ・全78基礎テキスト一覧を直接表示（N3〜N1選択中からの自動All切替・Pre 3/N5 36/N4 39/All 78絞込・検索・All Materials 8枚復帰・PC1280/スマホ360pxはみ出し0px）＋実Chrome E2E OK (FIX-174)")
 
     # -----------------------------------------------------------------
+    # [G159] ホームポータル(app.html) 基礎タブ『苦手克服』カードを『準備中』押下不可(dp-coming-soon / aria-disabled / pointer-events:none)へ統一＋実Chrome E2E (FIX-175)
+    # -----------------------------------------------------------------
+    g159_issues = []
+    _pub_app159 = read_text('public/app.html')
+    _sp_app159 = read_text('📱_日本語学習アプリ.html')
+    _pre159 = read_text('prelogin_draft.html')
+    _pub_pre159 = read_text('public/prelogin_draft.html')
+    if app_html != _pub_app159:
+        g159_issues.append("app.html と public/app.html が不一致です")
+    if app_html != _sp_app159:
+        g159_issues.append("app.html と 📱_日本語学習アプリ.html が不一致です")
+    if _pre159 != _pub_pre159:
+        g159_issues.append("prelogin_draft.html と public/prelogin_draft.html が不一致です")
+    if "openModal('weakness')" in app_html:
+        g159_issues.append("app.html に押下可能な openModal('weakness') が残存しています")
+    if 'id="dp-card-weakness" aria-disabled="true" class="dp-cat-card dp-coming-soon"' not in app_html:
+        g159_issues.append("app.html 基礎タブの「苦手克服」カード(#dp-card-weakness)が dp-coming-soon / aria-disabled になっていません")
+    if "{ tag: '苦手克服', tone: 'brand', soon: true," not in _pre159:
+        g159_issues.append("prelogin_draft.html の全機能一覧『苦手克服』項目に soon: true が設定されていません")
+
+    if CHROME_BIN and not g159_issues:
+        import http.server as _hs159, socketserver as _ss159, threading as _th159, html as _html159
+        _g159_inj = """<script>
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: [], ok: false };
+            try {
+              const card = document.getElementById('dp-card-weakness');
+              const badge = card ? card.querySelector('.dp-cs-badge') : null;
+              const arrow = card ? card.querySelector('.dp-cat-arrow') : null;
+              out.hasCard = !!card;
+              out.isComingSoon = !!(card && card.classList.contains('dp-coming-soon'));
+              out.ariaDisabled = card ? card.getAttribute('aria-disabled') : '';
+              out.hasOnclick = !!(card && card.getAttribute('onclick'));
+              out.pointerEvents = card ? getComputedStyle(card).pointerEvents : '';
+              out.badgeText = badge ? (badge.textContent || '').trim() : '';
+              out.hasArrow = !!arrow;
+              out.overflow = document.documentElement.scrollWidth - window.innerWidth;
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g159_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 450);
+        });
+        </script>"""
+        class _G159Handler(_hs159.SimpleHTTPRequestHandler):
+            def __init__(self, *args, **kwargs):
+                super().__init__(*args, directory=REPO_ROOT, **kwargs)
+            def log_message(self, format, *args): pass
+            def do_GET(self):
+                _p = self.path.split('?')[0]
+                if _p == '/app.html':
+                    _raw = read_text('app.html').replace('</body>', _g159_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_raw))); self.end_headers(); self.wfile.write(_raw); return
+                super().do_GET()
+        _srv159 = _ss159.TCPServer(('127.0.0.1', 0), _G159Handler)
+        _port159 = _srv159.server_address[1]
+        _th159.Thread(target=_srv159.serve_forever, daemon=True).start()
+        try:
+            for _ws159 in ('1280,820', '360,800'):
+                with tempfile.TemporaryDirectory() as _pd159:
+                    _r = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws159}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd159}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
+                         '--virtual-time-budget=4000', '--dump-dom', f'http://127.0.0.1:{_port159}/app.html?__e2e_test=1'],
+                        capture_output=True, text=True, timeout=30
+                    )
+                _m = re.search(r'<div id="__g159_res__">([\s\S]*?)</div>', _r.stdout)
+                _res159 = json.loads(_html159.unescape(_m.group(1))) if _m else None
+                if (not _res159 or not _res159.get('ok') or _res159.get('errs')
+                    or not _res159.get('hasCard')
+                    or not _res159.get('isComingSoon')
+                    or _res159.get('ariaDisabled') != 'true'
+                    or _res159.get('hasOnclick')
+                    or _res159.get('pointerEvents') != 'none'
+                    or _res159.get('badgeText') not in ('準備中', 'Coming Soon')
+                    or _res159.get('hasArrow')
+                    or _res159.get('overflow', 99) > 2):
+                    g159_issues.append(f"実Chrome E2E(G159 {_ws159}): {_res159}")
+        finally:
+            _srv159.shutdown()
+
+    if g159_issues:
+        fail("G159: ホームポータル基礎タブ『苦手克服』カードを『準備中』押下不可へ統一＋実Chrome E2E (FIX-175)", "; ".join(g159_issues[:5]))
+    else:
+        ok("G159: ホームポータル(app.html↔public/スマホミラー同期)基礎タブ『苦手克服』(#dp-card-weakness)＆先生ショートカット＆LP全機能一覧を『準備中』押下不可(dp-coming-soon / aria-disabled / pointer-events:none / PC1280＆スマホ360pxはみ出し0px)へ統一＋実Chrome E2E OK (FIX-175)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

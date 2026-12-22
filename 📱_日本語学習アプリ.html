@@ -7743,8 +7743,8 @@ body.dp-has-teacher-session.dp-preview-student-before #dp-draft-prelogin-stage {
         </div>
       </div>
 
-      <!-- 4. 苦手克服 -->
-      <div role="button" tabindex="0" class="dp-cat-card" onclick="openModal('weakness')">
+      <!-- 4. 苦手克服（準備中 FIX-175） -->
+      <div id="dp-card-weakness" aria-disabled="true" class="dp-cat-card dp-coming-soon">
         <div style="display:flex; flex-direction:column; gap:12px;">
           <div class="dp-cat-top">
             <div class="dp-cat-head-left">
@@ -7756,7 +7756,7 @@ body.dp-has-teacher-session.dp-preview-student-before #dp-draft-prelogin-stage {
                 <div class="dp-cat-sub" data-dp-i18n="bWeakSub">つまずきポイントを集中特訓</div>
               </div>
             </div>
-            <span class="dp-cat-arrow">→</span>
+            <span class="dp-cs-badge" data-dp-i18n="comingSoon">準備中</span>
           </div>
           <div class="dp-cat-desc" data-dp-i18n="bWeakDesc">助詞・動詞活用・オノマトペのつまずきを集中強化。</div>
         </div>
@@ -8260,7 +8260,7 @@ body.dp-has-teacher-session.dp-preview-student-before #dp-draft-prelogin-stage {
             <a href="textbooks.html" class="dp-btn-outline" style="padding:9px 10px; font-size:0.76rem; text-align:center; text-decoration:none;">教材一覧（PDFは各課上部）</a>
             <a href="index.html" class="dp-btn-outline" style="padding:9px 10px; font-size:0.76rem; text-align:center; text-decoration:none;">連動フラッシュカード (97単元)</a>
             <button type="button" class="dp-btn-outline" style="padding:9px 10px; font-size:0.76rem;" onclick="openModal('writing')">かな・漢字プリントPDF</button>
-            <button type="button" class="dp-btn-outline" style="padding:9px 10px; font-size:0.76rem;" onclick="openModal('weakness')">苦手克服（助詞・活用）</button>
+            <button type="button" class="dp-btn-outline dp-coming-soon" disabled aria-disabled="true" style="padding:9px 10px; font-size:0.76rem;">苦手克服（準備中）</button>
           </div>
           <div style="background:#F4F7FC; border:1px solid #CFDCEB; border-radius:9px; padding:10px 12px; font-size:0.74rem; color:#283655; line-height:1.55;">
             <strong>XPPen ペンタブ2大快適設定（板書トラブル防止）</strong><br>
@@ -9990,23 +9990,23 @@ body.dp-has-teacher-session.dp-preview-student-before #dp-draft-prelogin-stage {
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
-<script src="database/class_vocab_data.js?v=20261222_1934"></script>
-<script src="database/jlpt_vocab_all.js?v=20261222_1934" async fetchpriority="low"></script>
-<script src="database/modern_slang_data.js?v=20261222_1934"></script>
-<script src="database/dictionary_data.js?v=20261222_1934" async fetchpriority="low"></script>
-<script src="js/smart_dictionary.js?v=20261222_1934"></script>
-<script src="js/data.js?v=20261222_1934"></script>
-<script src="auth.js?v=20261222_1934"></script>
-<script src="user_progress.js?v=20261222_1934"></script>
-<script src="js/lesson_hub.js?v=20261222_1934"></script>
+<script src="database/class_vocab_data.js?v=20261222_1942"></script>
+<script src="database/jlpt_vocab_all.js?v=20261222_1942" async fetchpriority="low"></script>
+<script src="database/modern_slang_data.js?v=20261222_1942"></script>
+<script src="database/dictionary_data.js?v=20261222_1942" async fetchpriority="low"></script>
+<script src="js/smart_dictionary.js?v=20261222_1942"></script>
+<script src="js/data.js?v=20261222_1942"></script>
+<script src="auth.js?v=20261222_1942"></script>
+<script src="user_progress.js?v=20261222_1942"></script>
+<script src="js/lesson_hub.js?v=20261222_1942"></script>
 
-<script src="database/kanji_practice_sheets_data.js?v=20261222_1934"></script>
-<script src="database/kanji_writing_quiz_data.js?v=20261222_1934"></script>
-<script src="database/kanji_daily_quiz_dataset.js?v=20261222_1934" defer onload="if(window._onKanjiDailyDataReady) window._onKanjiDailyDataReady();"></script>
-<script src="database/jlpt_kanji_data.js?v=20261222_1934"></script>
-<script src="js/kanji_engine.js?v=20261222_1934"></script>
+<script src="database/kanji_practice_sheets_data.js?v=20261222_1942"></script>
+<script src="database/kanji_writing_quiz_data.js?v=20261222_1942"></script>
+<script src="database/kanji_daily_quiz_dataset.js?v=20261222_1942" defer onload="if(window._onKanjiDailyDataReady) window._onKanjiDailyDataReady();"></script>
+<script src="database/jlpt_kanji_data.js?v=20261222_1942"></script>
+<script src="js/kanji_engine.js?v=20261222_1942"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" async fetchpriority="low"></script>
-<script src="js/kana_print_sheet_engine.js?v=20261222_1934"></script>
+<script src="js/kana_print_sheet_engine.js?v=20261222_1942"></script>
 
 <script>
 
