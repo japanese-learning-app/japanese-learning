@@ -9401,17 +9401,43 @@
     '0025': '8899',
     '0026': '9900',
     '0027': '1122',
-    '0028': '2233'
+    '0028': '2233',
+    '0029': '8877',
+    '0030': '6688'
   };
+
+  function getFcAuthCooldownStore() {
+    if (typeof window === 'undefined') return {};
+    window.__HAKU_AUTH_FAIL_COOLDOWN__ = window.__HAKU_AUTH_FAIL_COOLDOWN__ || {};
+    return window.__HAKU_AUTH_FAIL_COOLDOWN__;
+  }
+
+  function isFcAuthCoolingDown(studentId, passcode) {
+    const store = getFcAuthCooldownStore();
+    const now = Date.now();
+    const sid = String(studentId || '').toLowerCase();
+    if (store[`${sid}::*`] && store[`${sid}::*`] > now) return true;
+    if (passcode && store[`${sid}::${passcode}`] && store[`${sid}::${passcode}`] > now) return true;
+    return false;
+  }
+
+  function markFcAuthCooldown(studentId, passcode, ms, lockWholeStudent = false) {
+    const store = getFcAuthCooldownStore();
+    const until = Date.now() + (ms || 5 * 60 * 1000);
+    const sid = String(studentId || '').toLowerCase();
+    if (passcode) store[`${sid}::${passcode}`] = until;
+    if (lockWholeStudent) store[`${sid}::*`] = until;
+  }
 
   // --- Firebase Cloud Sync Core ---
   // Authenticates student behind the scenes using internal virtual email (e.g. 0001@haku.local)
   // This satisfies Gemini's security rule: request.auth.token.email == studentId + '@haku.local'
-  async function ensureStudentCloudAuth(studentId, passcode) {
+  async function ensureStudentCloudAuth(studentId, passcode, options = {}) {
     if (!isFirebaseReady || !fbAuth || !studentId) return false;
     const virtualEmail = `${studentId.toLowerCase()}@haku.local`;
     const masterPass = (typeof MASTER_STUDENT_PASSCODES !== 'undefined' && MASTER_STUDENT_PASSCODES[studentId]) || '';
-    let passList = [passcode, masterPass].filter(Boolean);
+    const allowCreate = (typeof options.allowCreate === 'boolean') ? options.allowCreate : true;
+    let passList = Array.from(new Set([passcode, masterPass].filter(Boolean)));
     if (studentId === 'haku' || studentId === 'admin') {
       passList = ['ppooii0099', 'ppooiillkk'];
       if (passcode && !passList.includes(passcode)) passList.unshift(passcode);
@@ -9425,23 +9451,38 @@
       }
       // Try sign in with candidate passcodes
       for (const curPass of passList) {
+        if (!options.force && isFcAuthCoolingDown(studentId, curPass)) continue;
         const passwordStr = `haku_${curPass}_sec`;
         try {
           await fbAuth.signInWithEmailAndPassword(virtualEmail, passwordStr);
           return true;
         } catch (signInErr) {
-          if (signInErr.code === 'auth/user-not-found') {
+          const code = (signInErr && signInErr.code) || '';
+          if (code === 'auth/too-many-requests') {
+            markFcAuthCooldown(studentId, curPass, 15 * 60 * 1000, true);
+            return false;
+          }
+          if (allowCreate && (code === 'auth/user-not-found' || code === 'auth/invalid-credential')) {
             try {
               await fbAuth.createUserWithEmailAndPassword(virtualEmail, passwordStr);
               return true;
-            } catch (createErr) {}
+            } catch (createErr) {
+              const cCode = (createErr && createErr.code) || '';
+              if (cCode === 'auth/too-many-requests') {
+                markFcAuthCooldown(studentId, curPass, 15 * 60 * 1000, true);
+                return false;
+              }
+              markFcAuthCooldown(studentId, curPass, 5 * 60 * 1000, false);
+            }
+          } else {
+            markFcAuthCooldown(studentId, curPass, 5 * 60 * 1000, false);
           }
         }
       }
     } catch (err) {
       console.warn('Firebase student auth note:', err.message);
     }
-    return !!fbAuth.currentUser;
+    return !!(fbAuth.currentUser && fbAuth.currentUser.email === virtualEmail);
   }
 
   // Sequential Promise Mutex to guarantee Firebase Auth switches never collide
@@ -9491,6 +9532,7 @@
       candidatePasses.unshift('ppooii0099', 'ppooiillkk');
     }
     for (const p of candidatePasses) {
+      if (isFcAuthCoolingDown(studentId, p)) continue;
       try {
         const authRes = await fetch(authUrl, {
           method: 'POST',
@@ -9511,7 +9553,11 @@
           try {
             const errData = await authRes.json();
             const errMsg = errData.error && errData.error.message;
-            if (errMsg === 'EMAIL_NOT_FOUND') {
+            if (errMsg === 'TOO_MANY_ATTEMPTS_TRY_LATER') {
+              markFcAuthCooldown(studentId, p, 15 * 60 * 1000, true);
+              return null;
+            }
+            if (errMsg === 'EMAIL_NOT_FOUND' || (errMsg === 'INVALID_LOGIN_CREDENTIALS' && !!MASTER_STUDENT_PASSCODES[studentId])) {
               const signUpUrl = `https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${FC_FIREBASE_API_KEY}`;
               const signUpRes = await fetch(signUpUrl, {
                 method: 'POST',
@@ -9528,9 +9574,15 @@
                   fcRestTokenCache[studentId] = { token: signUpData.idToken, expiresAt: Date.now() + 45 * 60 * 1000 };
                   return signUpData.idToken;
                 }
+              } else {
+                markFcAuthCooldown(studentId, p, 5 * 60 * 1000, false);
               }
+            } else {
+              markFcAuthCooldown(studentId, p, 5 * 60 * 1000, false);
             }
-          } catch (errJson) {}
+          } catch (errJson) {
+            markFcAuthCooldown(studentId, p, 5 * 60 * 1000, false);
+          }
         }
       } catch (e) {}
     }
@@ -16022,10 +16074,10 @@
         s.passcode === passcodeInput
       );
 
-      // If not matched locally, attempt Cloud Firebase authentication check
+      // If not matched locally, attempt Cloud Firebase authentication check (sign-in only; NEVER auto-create unknown accounts)
       if (!student && isFirebaseReady && fbAuth && studentIdInput) {
         try {
-          const authSuccess = await ensureStudentCloudAuth(studentIdInput, passcodeInput);
+          const authSuccess = await ensureStudentCloudAuth(studentIdInput, passcodeInput, { allowCreate: false, force: true });
           if (authSuccess) {
             // Find existing student entry or create placeholder entry
             student = students.find(s => s.id.toLowerCase() === studentIdInput.toLowerCase());
@@ -16147,30 +16199,45 @@
         const foldersKey = `haku_mylist_folders_${idVal}`;
         safeLocalStorageSet(foldersKey, JSON.stringify([{ id: CLASS_FOLDER_ID, name: CLASS_FOLDER_NAME }]));
 
-        // ☁️ Automatically provision Firebase Cloud Auth account behind the scenes
+        // ☁️ Automatically provision Firebase Cloud Auth account behind the scenes (never disturbs teacher session)
+        let cloudSyncOk = true;
+        let cloudSyncReason = '';
         try {
-          const API_KEY = "AIzaSyBNsrBL1xRErsuOHgvI7xNs15cai-auoSE";
-          const virtualEmail = `${idVal.toLowerCase()}@haku.local`;
-          const passwordStr = `haku_${pinVal}_sec`;
-          const signUpUrl = `https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${API_KEY}`;
-          await fetch(signUpUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              email: virtualEmail,
-              password: passwordStr,
-              returnSecureToken: true
-            })
-          });
-          console.log(`Cloud auth account auto-created for student ${idVal} ☁️✨`);
+          if (window.AppAuth && typeof window.AppAuth.provisionStudentCloudAuth === 'function') {
+            const prov = await window.AppAuth.provisionStudentCloudAuth(idVal, pinVal);
+            cloudSyncOk = !!(prov && prov.ok);
+            cloudSyncReason = (prov && prov.reason) || '';
+          } else {
+            const API_KEY = "AIzaSyBNsrBL1xRErsuOHgvI7xNs15cai-auoSE";
+            const virtualEmail = `${idVal.toLowerCase()}@haku.local`;
+            const passwordStr = `haku_${pinVal}_sec`;
+            const signUpUrl = `https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${API_KEY}`;
+            const resp = await fetch(signUpUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                email: virtualEmail,
+                password: passwordStr,
+                returnSecureToken: true
+              })
+            });
+            cloudSyncOk = resp.ok;
+          }
+          if (cloudSyncOk) console.log(`Cloud auth account auto-created for student ${idVal} ☁️✨`);
         } catch (cloudErr) {
+          cloudSyncOk = false;
+          cloudSyncReason = (cloudErr && cloudErr.message) || '';
           console.warn('Initial cloud auth provisioning note:', cloudErr);
         }
 
         renderAdminStudentList();
         addStudentModal.classList.add('hidden');
-        showToast(`生徒「${nameVal}」（ID: ${idVal} / PIN: ${pinVal}）を追加しました！✨`);
-        alert(`【新規生徒アカウント発行完了】\n\n生徒名: ${nameVal}\n生徒ID: ${idVal}\nパスコード (PIN): ${pinVal}\n\n※Firebaseクラウド認証アカウントも自動連携されました！`);
+        showToast(cloudSyncOk
+          ? `生徒「${nameVal}」（ID: ${idVal} / PIN: ${pinVal}）を追加しました！✨`
+          : `⚠️ 生徒「${nameVal}」を追加しましたが、クラウド認証同期に失敗しました (${cloudSyncReason || '要確認'})`);
+        alert(cloudSyncOk
+          ? `【新規生徒アカウント発行完了】\n\n生徒名: ${nameVal}\n生徒ID: ${idVal}\nパスコード (PIN): ${pinVal}\n\n※Firebaseクラウド認証アカウントも自動連携されました！`
+          : `【注意：クラウド認証の同期に問題があります】\n\n生徒ID: ${idVal} (${idVal}@haku.local) のクラウド認証同期に失敗しました（理由: ${cloudSyncReason || '不明'}）。\n別端末からログインできない場合は Firebase Console で ${idVal}@haku.local を確認してください。`);
       });
     }
 
@@ -16246,37 +16313,31 @@
           if (drawerName) drawerName.textContent = newName;
         }
 
-        // 2. Synchronize new password to Firebase Cloud Auth behind the scenes
-        if (isFirebaseReady && fbAuth && studentId !== 'haku' && studentId !== 'admin') {
+        // 2. Synchronize new password to Firebase Cloud Auth behind the scenes via REST API (never overwrites teacher session!)
+        let cloudPwdOk = true;
+        let cloudPwdReason = '';
+        if (studentId !== 'haku' && studentId !== 'admin' && newPin !== oldPin) {
           try {
-            const virtualEmail = `${studentId.toLowerCase()}@haku.local`;
-            const oldPasswordStr = `haku_${oldPin}_sec`;
-            const newPasswordStr = `haku_${newPin}_sec`;
-
-            // Try signing in with old passcode to update to new passcode
-            try {
-              const userCred = await fbAuth.signInWithEmailAndPassword(virtualEmail, oldPasswordStr);
-              if (userCred && userCred.user) {
-                await userCred.user.updatePassword(newPasswordStr);
-                console.log(`Cloud password updated for student ${studentId} ☁️🔑`);
-              }
-            } catch (authErr) {
-              // If not found or couldn't sign in, attempt account creation with new passcode
-              if (authErr.code === 'auth/user-not-found' || authErr.code === 'auth/invalid-credential') {
-                try {
-                  await fbAuth.createUserWithEmailAndPassword(virtualEmail, newPasswordStr);
-                  console.log(`New cloud account created with updated password for ${studentId} ☁️`);
-                } catch (cErr) {}
-              }
+            if (window.AppAuth && typeof window.AppAuth.syncStudentCloudPassword === 'function') {
+              const syncRes = await window.AppAuth.syncStudentCloudPassword(studentId, oldPin, newPin);
+              cloudPwdOk = !!(syncRes && syncRes.ok);
+              cloudPwdReason = (syncRes && syncRes.reason) || '';
+              if (cloudPwdOk) console.log(`Cloud password updated for student ${studentId} ☁️🔑`);
             }
           } catch (cloudErr) {
+            cloudPwdOk = false;
+            cloudPwdReason = (cloudErr && cloudErr.message) || '';
             console.warn('Cloud password sync notice:', cloudErr);
           }
         }
 
         renderAdminStudentList();
         editStudentModal.classList.add('hidden');
-        showToast(`生徒「${newName}」（ID: ${studentId}）の情報を更新しました！✏️✨`);
+        if (cloudPwdOk) {
+          showToast(`生徒「${newName}」（ID: ${studentId}）の情報を更新しました！✏️✨`);
+        } else {
+          showToast(`⚠️ ローカルは更新しましたが、Firebaseパスワード同期に失敗しました (${cloudPwdReason || '要確認'})`);
+        }
       });
     }
 

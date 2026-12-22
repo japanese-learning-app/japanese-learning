@@ -11012,6 +11012,177 @@ window.addEventListener('load', function(){
         ok("G162: 教材画面(textbooks.html↔public同期) Basic Steps(78)3枚＋JLPT文法のみ公開維持・日常会話/旅行と日本生活/ディスカッション/ビジネス敬語の4カード＆Stageフッター＆プルダウンを『準備中』押下不可(is-coming-soon / disabled / pointer-events:none / PC1280＆スマホ360pxはみ出し0px)へ統一＋実Chrome E2E OK (FIX-178)")
 
     # -----------------------------------------------------------------
+    # [G163] 生徒0029(Chia shin/台湾/8877)・0030(Kyle/台湾/6688)正式登録＆ログイン誤作成(oo3o)完全禁止・ゼロ/オー自動補正・Firebase Auth自動同期・失敗クールダウン＋実Chrome E2E (FIX-179)
+    # -----------------------------------------------------------------
+    g163_issues = []
+    _auth_src = read_text('auth.js')
+    _pub_auth_src = read_text('public/auth.js')
+    _up_src = read_text('user_progress.js')
+    _pub_up_src = read_text('public/user_progress.js')
+    _fc_src = read_text('js/app.js')
+    _pub_fc_src = read_text('public/js/app.js')
+    _app_html_src = read_text('app.html')
+    _pub_app_html_src = read_text('public/app.html')
+    _mob_app_html_src = read_text('📱_日本語学習アプリ.html')
+
+    if _auth_src != _pub_auth_src:
+        g163_issues.append("auth.js と public/auth.js が不一致")
+    if _up_src != _pub_up_src:
+        g163_issues.append("user_progress.js と public/user_progress.js が不一致")
+    if _fc_src != _pub_fc_src:
+        g163_issues.append("js/app.js と public/js/app.js が不一致")
+    if _app_html_src != _pub_app_html_src or _app_html_src != _mob_app_html_src:
+        g163_issues.append("app.html / public/app.html / 📱_日本語学習アプリ.html が不一致")
+
+    # 1) 0029 / 0030 マスター登録と全IDの「数字ゼロ0厳守（o/O混入ゼロ）」検証
+    for _tok, _lbl in [
+        ('{ id: "0029", name: "Chia shin", lang: "zh_TW", passcode: "8877" }', 'auth.js 0029 Chia shin'),
+        ('{ id: "0030", name: "Kyle", lang: "zh_TW", passcode: "6688" }', 'auth.js 0030 Kyle'),
+        ('normalizeStudentIdInput', 'auth.js IDゼロ/オー正規化'),
+        ('verifyCloudLoginRest', 'auth.js RESTサインイン専用ログイン検証'),
+        ('provisionStudentCloudAuth', 'auth.js 新規追加時Firebase Auth自動作成'),
+        ('syncStudentCloudPassword', 'auth.js 編集時Firebase Authパスワード自動同期'),
+        ('__HAKU_AUTH_FAIL_COOLDOWN__', 'auth.js 認証失敗クールダウン'),
+        ('slashed-zero', 'auth.js ゼロ視認性改善'),
+    ]:
+        if _tok not in _auth_src:
+            g163_issues.append(f"auth.js に {_lbl} ({_tok}) が見つかりません")
+
+    _m_def = re.search(r'const DEFAULT_STUDENTS = \[(.*?)\];', _auth_src, re.S)
+    if not _m_def:
+        g163_issues.append("auth.js DEFAULT_STUDENTS が抽出できません")
+    else:
+        _def_ids = re.findall(r'id:\s*"([^"]+)"', _m_def.group(1))
+        _bad_o_ids = [x for x in _def_ids if x not in ('haku', 'admin') and (not x.isdigit() or 'o' in x.lower())]
+        if _bad_o_ids:
+            g163_issues.append(f"DEFAULT_STUDENTS に半角数字以外/オー混入IDあり: {_bad_o_ids}")
+        if '0029' not in _def_ids or '0030' not in _def_ids:
+            g163_issues.append("DEFAULT_STUDENTS に 0029/0030 が不足")
+
+    for _file_lbl, _txt, _toks in [
+        ('user_progress.js', _up_src, ["'0029': '8877'", "'0030': '6688'", 'isStudentAuthCoolingDown', 'TOO_MANY_ATTEMPTS_TRY_LATER']),
+        ('js/app.js', _fc_src, ["'0029': '8877'", "'0030': '6688'", 'isFcAuthCoolingDown', 'allowCreate: false', 'syncStudentCloudPassword']),
+        ('app.html', _app_html_src, ['_cloudSyncPromise', 'dpSubmitAddStudent = async', 'dpSubmitEditStudent = async', 'slashed-zero']),
+    ]:
+        for _t in _toks:
+            if _t not in _txt:
+                g163_issues.append(f"{_file_lbl} に {_t} が見つかりません")
+
+    # 2) 実Chrome E2E (PC 1280px & Mobile 360px、Firebase/Firestore完全遮断で安全検証)
+    if CHROME_BIN and not g163_issues:
+        import http.server as _hs163, socketserver as _ss163, threading as _th163, html as _html163
+        _g163_inj = r'''<script>
+window.__E2E_BLOCK_FIRESTORE__ = true;
+window.addEventListener('load', async () => {
+  const out = { ok: false, errs: [] };
+  try {
+    const auth = window.AppAuth;
+    if (!auth) throw new Error('AppAuth missing');
+
+    // A) 古いlocalStorage名簿(0028まで)＋過去バグの誤生成「oo3o」混入状態から 0029/0030 自動補完 & oo3o自動除去を確認
+    localStorage.setItem('haku_students', JSON.stringify([
+      { id: '0001', name: 'Connor', lang: 'en', passcode: '1122' },
+      { id: 'oo3o', name: '生徒oo3o', lang: 'en', passcode: '6688' }
+    ]));
+    const migratedList = auth.getStudents();
+    out.has0029AfterMigrate = migratedList.some(s => s && s.id === '0029' && s.name === 'Chia shin' && s.lang === 'zh_TW' && s.passcode === '8877');
+    out.has0030AfterMigrate = migratedList.some(s => s && s.id === '0030' && s.name === 'Kyle' && s.lang === 'zh_TW' && s.passcode === '6688');
+    out.purgedOo3o = !migratedList.some(s => s && s.id === 'oo3o');
+    out.nextId = auth.getNextStudentId();
+
+    // B) 既に oo3o で誤ログインしたままの端末を refreshCurrentStudent() で本物の 0030 Kyle に自動救済できること
+    localStorage.setItem('haku_current_student_id', 'oo3o');
+    const recovered = auth.refreshCurrentStudent();
+    out.recoveredId = recovered && recovered.id;
+    out.recoveredName = recovered && recovered.name;
+    out.recoveredLang = recovered && recovered.lang;
+    out.recoveredStorageId = localStorage.getItem('haku_current_student_id');
+
+    // C) 打ち間違い入力（oo3o + 全角６６８８ → 0030 Kyle / O029 + 全角８８７７ → 0029 Chia shin / 名前 Kyle + 6688 → 0030 Kyle）が正規ログインできること
+    auth.logout();
+    const kyleFromOo3o = await auth.login('oo3o', '６６８８');
+    out.kyleOo3o = kyleFromOo3o && { id: kyleFromOo3o.id, name: kyleFromOo3o.name, lang: kyleFromOo3o.lang };
+
+    auth.logout();
+    const chiaFromO029 = await auth.login('O029', '８８７７');
+    out.chiaO029 = chiaFromO029 && { id: chiaFromO029.id, name: chiaFromO029.name, lang: chiaFromO029.lang };
+
+    auth.logout();
+    const kyleByName = await auth.login('kyle', '6688');
+    out.kyleByName = kyleByName && { id: kyleByName.id, name: kyleByName.name, lang: kyleByName.lang };
+
+    // D) 存在しないID(zzzz9 / 1234)では絶対にアカウント自動作成されずログイン拒否されること
+    auth.logout();
+    let unknownBlocked = false;
+    try {
+      await auth.login('zzzz9', '1234');
+    } catch (e) {
+      unknownBlocked = true;
+    }
+    out.unknownBlocked = unknownBlocked;
+    out.unknownNotLoggedIn = !auth.getCurrentStudent();
+
+    // E) ログインモーダル表示＆はみ出し0px確認
+    auth.openLoginModal();
+    await new Promise(r => setTimeout(r, 80));
+    const idInput = document.getElementById('uauth-id-input');
+    const passInput = document.getElementById('uauth-pass-input');
+    out.modalHasAutocapOff = !!(idInput && idInput.getAttribute('autocapitalize') === 'off' && passInput && passInput.getAttribute('autocapitalize') === 'off');
+    out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+    out.ok = true;
+  } catch (e) {
+    out.errs.push(String(e && e.message || e));
+  }
+  const d = document.createElement('div');
+  d.id = '__g163_res__';
+  d.textContent = JSON.stringify(out);
+  document.body.appendChild(d);
+});
+</script>'''
+        class _G163Handler(_hs163.SimpleHTTPRequestHandler):
+            def __init__(self, *a, **kw): super().__init__(*a, directory=REPO_ROOT, **kw)
+            def log_message(self, *a): pass
+            def do_GET(self):
+                _p = self.path.split('?')[0]
+                if _p == '/app.html':
+                    _raw = read_text('app.html').replace('</body>', _g163_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_raw))); self.end_headers(); self.wfile.write(_raw); return
+                super().do_GET()
+        _srv163 = _ss163.TCPServer(('127.0.0.1', 0), _G163Handler)
+        _port163 = _srv163.server_address[1]
+        _th163.Thread(target=_srv163.serve_forever, daemon=True).start()
+        try:
+            for _ws163 in ('1280,820', '360,800'):
+                with tempfile.TemporaryDirectory() as _pd163:
+                    _r = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws163}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd163}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
+                         '--virtual-time-budget=5000', '--dump-dom', f'http://127.0.0.1:{_port163}/app.html?__e2e_test=1'],
+                        capture_output=True, text=True, timeout=35
+                    )
+                _m = re.search(r'<div id="__g163_res__">([\s\S]*?)</div>', _r.stdout)
+                _res163 = json.loads(_html163.unescape(_m.group(1))) if _m else None
+                if (not _res163 or not _res163.get('ok') or _res163.get('errs')
+                    or not _res163.get('has0029AfterMigrate') or not _res163.get('has0030AfterMigrate')
+                    or not _res163.get('purgedOo3o')
+                    or _res163.get('recoveredId') != '0030' or _res163.get('recoveredName') != 'Kyle'
+                    or (_res163.get('kyleOo3o') or {}).get('id') != '0030'
+                    or (_res163.get('chiaO029') or {}).get('id') != '0029'
+                    or (_res163.get('kyleByName') or {}).get('id') != '0030'
+                    or not _res163.get('unknownBlocked') or not _res163.get('unknownNotLoggedIn')
+                    or not _res163.get('modalHasAutocapOff')
+                    or _res163.get('overflow', 99) > 2):
+                    g163_issues.append(f"実Chrome E2E(G163 {_ws163}): {_res163}")
+        finally:
+            _srv163.shutdown()
+
+    if g163_issues:
+        fail("G163: 生徒0029(Chia shin/台湾/8877)・0030(Kyle/台湾/6688)正式登録＆oo3o誤作成禁止・ゼロ/オー自動補正・Firebase Auth自動同期＋実Chrome E2E (FIX-179)", "; ".join(g163_issues[:5]))
+    else:
+        ok("G163: 生徒0029(Chia shin/zh_TW/8877)・0030(Kyle/zh_TW/6688)全ファイル数字ゼロ0厳守で正式登録・oo3o/O029/全角自動補正＆誤ログイン端末自動救済・未登録ID勝手なアカウント作成完全禁止・追加/編集時Firebase Auth REST自動パスワード同期＆失敗クールダウン＋PC1280/スマホ360px実Chrome E2E OK (FIX-179)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

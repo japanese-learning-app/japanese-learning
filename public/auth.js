@@ -36,8 +36,71 @@
     { id: "0025", name: "生徒25", lang: "en", passcode: "8899" },
     { id: "0026", name: "生徒26", lang: "en", passcode: "9900" },
     { id: "0027", name: "生徒27", lang: "en", passcode: "1122" },
-    { id: "0028", name: "生徒28", lang: "en", passcode: "2233" }
+    { id: "0028", name: "生徒28", lang: "en", passcode: "2233" },
+    { id: "0029", name: "Chia shin", lang: "zh_TW", passcode: "8877" },
+    { id: "0030", name: "Kyle", lang: "zh_TW", passcode: "6688" }
   ];
+
+  // 全画面・user_progress.js・js/app.js で共有する認証失敗クールダウン（裏側の失敗連打によるFirebase一時ロック防止）
+  const AUTH_COOLDOWN_STORE = (typeof window !== 'undefined')
+    ? (window.__HAKU_AUTH_FAIL_COOLDOWN__ = window.__HAKU_AUTH_FAIL_COOLDOWN__ || {})
+    : {};
+
+  function toHalfWidthAscii(str) {
+    return String(str || '')
+      .replace(/[\u3000\s]+/g, ' ')
+      .trim()
+      .replace(/[！-～]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0));
+  }
+
+  function normalizePasscodeInput(raw) {
+    return toHalfWidthAscii(raw).replace(/\s+/g, '');
+  }
+
+  function normalizeStudentIdInput(raw) {
+    const half = toHalfWidthAscii(raw);
+    if (!half) return '';
+    // 生徒IDの手入力ミス対策: 「o / O」と数字のみで構成され、数字を1文字以上含む3〜5文字（例: oo3o, o030, O029, 003o）は自動で数字0に補正
+    // （Connor / tomoya / Kyle などの名前入力には他の英字が含まれるため誤変換しない）
+    const compact = half.replace(/\s+/g, '');
+    if (/^[0-9oO]{3,5}$/.test(compact) && /[0-9]/.test(compact)) {
+      const digits = compact.replace(/[oO]/g, '0');
+      if (digits.length < 4 && digits !== '0') {
+        return digits.padStart(4, '0');
+      }
+      return digits;
+    }
+    // 1〜3桁の純粋な数字（例: 29, 30）は4桁IDに補完（0だけはそのまま）
+    if (/^[0-9]{1,3}$/.test(compact) && parseInt(compact, 10) > 0) {
+      return compact.padStart(4, '0');
+    }
+    return half;
+  }
+
+  function getAuthCooldownKey(studentId, passcode) {
+    return `${String(studentId || '').toLowerCase()}::${String(passcode || '')}`;
+  }
+
+  function isAuthCoolingDown(studentId, passcode) {
+    const now = Date.now();
+    const sidKey = `${String(studentId || '').toLowerCase()}::*`;
+    if (AUTH_COOLDOWN_STORE[sidKey] && AUTH_COOLDOWN_STORE[sidKey] > now) return true;
+    const key = getAuthCooldownKey(studentId, passcode);
+    return !!(AUTH_COOLDOWN_STORE[key] && AUTH_COOLDOWN_STORE[key] > now);
+  }
+
+  function markAuthCooldown(studentId, passcode, ms, lockWholeStudent = false) {
+    const until = Date.now() + (ms || 5 * 60 * 1000);
+    AUTH_COOLDOWN_STORE[getAuthCooldownKey(studentId, passcode)] = until;
+    if (lockWholeStudent) {
+      AUTH_COOLDOWN_STORE[`${String(studentId || '').toLowerCase()}::*`] = until;
+    }
+  }
+
+  function clearAuthCooldown(studentId, passcode) {
+    delete AUTH_COOLDOWN_STORE[getAuthCooldownKey(studentId, passcode)];
+    delete AUTH_COOLDOWN_STORE[`${String(studentId || '').toLowerCase()}::*`];
+  }
 
   const STORAGE_KEY_STUDENT_ID = 'haku_current_student_id';
   const STORAGE_KEY_STUDENTS_LIST = 'haku_students';
@@ -188,16 +251,35 @@
           const parsed = JSON.parse(saved);
           if (Array.isArray(parsed) && parsed.length) {
             let migrated = false;
-            parsed.forEach(s => {
+            // 過去のバグで誤生成された「o/O混じり4桁ID（例: oo3o）」がlocalStorageに混入していれば自動除去
+            const cleaned = parsed.filter(s => {
+              if (!s || !s.id) return false;
+              const rawSid = String(s.id).trim();
+              if (/^[0-9oO]{3,5}$/.test(rawSid) && /[oO]/.test(rawSid) && /[0-9]/.test(rawSid)) {
+                migrated = true;
+                return false;
+              }
+              return true;
+            });
+            cleaned.forEach(s => {
               if (s && String(s.id) === '0017' && s.name === 'ハンウ') {
                 s.name = 'ハウン';
                 migrated = true;
               }
             });
+            // 新しくマスター名簿(DEFAULT_STUDENTS)に追加された生徒（0029, 0030等）が古いlocalStorageに欠けている場合は非破壊補完
+            const existingIds = new Set(cleaned.filter(s => s && s.id).map(s => String(s.id).toLowerCase()));
+            DEFAULT_STUDENTS.forEach(def => {
+              if (!existingIds.has(String(def.id).toLowerCase())) {
+                cleaned.push({ ...def });
+                existingIds.add(String(def.id).toLowerCase());
+                migrated = true;
+              }
+            });
             if (migrated) {
-              try { localStorage.setItem(STORAGE_KEY_STUDENTS_LIST, JSON.stringify(parsed)); } catch (e) {}
+              try { localStorage.setItem(STORAGE_KEY_STUDENTS_LIST, JSON.stringify(cleaned)); } catch (e) {}
             }
-            return parsed;
+            return cleaned;
           }
         } catch(e) {}
       }
@@ -247,8 +329,8 @@
 
     getNextStudentId() {
       const list = this.getStudents();
-      let maxNum = 28;
-      list.forEach(s => {
+      let maxNum = 30;
+      [...DEFAULT_STUDENTS, ...list].forEach(s => {
         if (!s || !s.id) return;
         const n = parseInt(String(s.id), 10);
         if (!isNaN(n) && n > maxNum) maxNum = n;
@@ -256,14 +338,147 @@
       return String(maxNum + 1).padStart(4, '0');
     }
 
+    normalizeStudentId(raw) {
+      return normalizeStudentIdInput(raw);
+    }
+
+    normalizePasscode(raw) {
+      return normalizePasscodeInput(raw);
+    }
+
+    // 先生のログインセッションを一切切らずに、REST APIで生徒のFirebase Authアカウントを新規作成・確認
+    async provisionStudentCloudAuth(studentId, passcode) {
+      if (typeof window !== 'undefined' && window.location && /[?&](__e2e_test|__colin_parity|__audit_sid|__teacher_sync_e2e)=/.test(window.location.search || '')) {
+        return { ok: true, skipped: true };
+      }
+      if (typeof window !== 'undefined' && window.__E2E_BLOCK_FIRESTORE__) {
+        return { ok: true, skipped: true };
+      }
+      const sid = normalizeStudentIdInput(studentId);
+      const pin = normalizePasscodeInput(passcode);
+      if (!sid || !pin || sid === 'haku' || sid === 'admin' || typeof fetch !== 'function') {
+        return { ok: false, reason: 'INVALID_ARGS' };
+      }
+      const email = `${sid.toLowerCase()}@haku.local`;
+      const password = `haku_${pin}_sec`;
+      clearAuthCooldown(sid, pin);
+      try {
+        const signUpResp = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${firebaseConfig.apiKey}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password, returnSecureToken: true })
+        });
+        if (signUpResp.ok) {
+          return { ok: true, created: true };
+        }
+        let errMsg = '';
+        try {
+          const j = await signUpResp.json();
+          errMsg = String((j && j.error && j.error.message) || '');
+        } catch (e) {}
+        if (errMsg === 'EMAIL_EXISTS') {
+          const signInResp = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${firebaseConfig.apiKey}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password, returnSecureToken: true })
+          });
+          if (signInResp.ok) {
+            return { ok: true, alreadySynced: true };
+          }
+          let inErr = '';
+          try {
+            const j2 = await signInResp.json();
+            inErr = String((j2 && j2.error && j2.error.message) || '');
+          } catch (e) {}
+          if (inErr === 'TOO_MANY_ATTEMPTS_TRY_LATER') {
+            markAuthCooldown(sid, pin, 15 * 60 * 1000, true);
+          }
+          return { ok: false, reason: inErr || 'EMAIL_EXISTS_DIFFERENT_PASSWORD', email };
+        }
+        return { ok: false, reason: errMsg || 'SIGNUP_FAILED', email };
+      } catch (err) {
+        return { ok: false, reason: (err && err.message) || 'NETWORK_ERROR', email };
+      }
+    }
+
+    // 先生のログインセッションを一切切らずに、REST APIで生徒のFirebase Authパスワードを旧→新へ自動更新
+    async syncStudentCloudPassword(studentId, oldPasscode, newPasscode) {
+      if (typeof window !== 'undefined' && window.location && /[?&](__e2e_test|__colin_parity|__audit_sid|__teacher_sync_e2e)=/.test(window.location.search || '')) {
+        return { ok: true, skipped: true };
+      }
+      if (typeof window !== 'undefined' && window.__E2E_BLOCK_FIRESTORE__) {
+        return { ok: true, skipped: true };
+      }
+      const sid = normalizeStudentIdInput(studentId);
+      const oldPin = normalizePasscodeInput(oldPasscode);
+      const newPin = normalizePasscodeInput(newPasscode);
+      if (!sid || !newPin || sid === 'haku' || sid === 'admin' || typeof fetch !== 'function') {
+        return { ok: false, reason: 'INVALID_ARGS' };
+      }
+      const email = `${sid.toLowerCase()}@haku.local`;
+      const newPassword = `haku_${newPin}_sec`;
+      clearAuthCooldown(sid, oldPin);
+      clearAuthCooldown(sid, newPin);
+
+      // 1) 旧パスコードが分かっていて変更された場合は、旧パスコードでトークン取得→accounts:updateでパスワード更新
+      if (oldPin && oldPin !== newPin) {
+        try {
+          const signInOld = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${firebaseConfig.apiKey}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password: `haku_${oldPin}_sec`, returnSecureToken: true })
+          });
+          if (signInOld.ok) {
+            const oldJson = await signInOld.json();
+            if (oldJson && oldJson.idToken) {
+              const updResp = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:update?key=${firebaseConfig.apiKey}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ idToken: oldJson.idToken, password: newPassword, returnSecureToken: true })
+              });
+              if (updResp.ok) {
+                return { ok: true, updated: true };
+              }
+            }
+          }
+        } catch (e) {}
+      }
+
+      // 2) 既に新パスコードで通るか確認
+      try {
+        const signInNew = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${firebaseConfig.apiKey}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password: newPassword, returnSecureToken: true })
+        });
+        if (signInNew.ok) {
+          return { ok: true, alreadySynced: true };
+        }
+        let errMsg = '';
+        try {
+          const ej = await signInNew.json();
+          errMsg = String((ej && ej.error && ej.error.message) || '');
+        } catch (e) {}
+        if (errMsg === 'TOO_MANY_ATTEMPTS_TRY_LATER') {
+          markAuthCooldown(sid, newPin, 15 * 60 * 1000, true);
+          return { ok: false, reason: 'TOO_MANY_ATTEMPTS_TRY_LATER', email };
+        }
+      } catch (e) {
+        return { ok: false, reason: (e && e.message) || 'NETWORK_ERROR', email };
+      }
+
+      // 3) まだFirebase Authに未作成なら新規作成を試行
+      return await this.provisionStudentCloudAuth(sid, newPin);
+    }
+
     addStudent(payload) {
       const data = payload || {};
       const name = String(data.name || '').trim();
       if (!name) return null;
       const list = this.getStudents().map(s => ({ ...s }));
-      const newId = String(data.id || this.getNextStudentId()).trim();
+      const newId = normalizeStudentIdInput(data.id || this.getNextStudentId());
       const lang = String(data.lang || 'en').trim() || 'en';
-      const passcode = String(data.passcode || String(Math.floor(1000 + Math.random() * 9000))).trim();
+      const passcode = normalizePasscodeInput(data.passcode || String(Math.floor(1000 + Math.random() * 9000)));
       const profileNote = String(data.profileNote || '').trim();
       const newStu = {
         id: newId,
@@ -273,16 +488,28 @@
         profileNote: profileNote,
         hidden: false
       };
-      list.push(newStu);
+      const existingIdx = list.findIndex(s => s && String(s.id).toLowerCase() === newId.toLowerCase());
+      if (existingIdx >= 0) {
+        list[existingIdx] = { ...list[existingIdx], ...newStu };
+      } else {
+        list.push(newStu);
+      }
       try {
         localStorage.setItem(STORAGE_KEY_STUDENTS_LIST, JSON.stringify(list));
       } catch (e) {}
       if (Array.isArray(window.INITIAL_STUDENTS)) {
-        window.INITIAL_STUDENTS.push({ ...newStu });
+        const initIdx = window.INITIAL_STUDENTS.findIndex(s => s && String(s.id).toLowerCase() === newId.toLowerCase());
+        if (initIdx >= 0) window.INITIAL_STUDENTS[initIdx] = { ...newStu };
+        else window.INITIAL_STUDENTS.push({ ...newStu });
       }
       this.broadcastAuthSync();
       this.notify();
       this.updateAllHeaderUI();
+      // 先生のセッションを切らずにFirebase Authアカウントを即座に自動作成＆Firestoreへプロフィール保存
+      newStu._cloudSyncPromise = this.provisionStudentCloudAuth(newId, passcode).catch((err) => ({
+        ok: false,
+        reason: (err && err.message) || 'PROVISION_ERROR'
+      }));
       try {
         if (this.fbDb && !(typeof window !== 'undefined' && window.__E2E_BLOCK_FIRESTORE__)) {
           this.fbDb.collection('students').doc(newId).set({
@@ -298,7 +525,7 @@
     }
 
     updateStudentProfile(studentId, patch) {
-      const sid = String(studentId || '').trim();
+      const sid = normalizeStudentIdInput(studentId);
       if (!sid || sid === 'haku' || sid === 'admin') return null;
       const p = patch || {};
       const list = this.getStudents().map(s => ({ ...s }));
@@ -308,9 +535,12 @@
         target = def ? { ...def } : { id: sid, name: sid, lang: 'en', passcode: '' };
         list.push(target);
       }
+      const oldPasscode = normalizePasscodeInput(target.passcode || '');
       if (typeof p.name === 'string' && p.name.trim()) target.name = p.name.trim();
       if (typeof p.lang === 'string' && p.lang.trim()) target.lang = p.lang.trim();
-      if (typeof p.passcode === 'string' && p.passcode.trim()) target.passcode = p.passcode.trim();
+      if (typeof p.passcode === 'string' && normalizePasscodeInput(p.passcode)) {
+        target.passcode = normalizePasscodeInput(p.passcode);
+      }
       if (typeof p.profileNote === 'string') target.profileNote = p.profileNote;
       if (typeof p.hidden === 'boolean') target.hidden = p.hidden;
 
@@ -320,6 +550,16 @@
       if (Array.isArray(window.INITIAL_STUDENTS)) {
         const initTarget = window.INITIAL_STUDENTS.find(s => s && String(s.id).toLowerCase() === sid.toLowerCase());
         if (initTarget) Object.assign(initTarget, target);
+      }
+
+      // パスコードが変更された場合はFirebase Auth側もREST APIで確実に同期（先生のセッションを壊さない）
+      if (target.passcode && target.passcode !== oldPasscode) {
+        target._cloudSyncPromise = this.syncStudentCloudPassword(sid, oldPasscode, target.passcode).catch((err) => ({
+          ok: false,
+          reason: (err && err.message) || 'PASSWORD_SYNC_ERROR'
+        }));
+      } else {
+        target._cloudSyncPromise = Promise.resolve({ ok: true, unchanged: true });
       }
 
       this.refreshCurrentStudent();
@@ -383,6 +623,18 @@
         this.currentStudent = null;
         this.cloudAuthPromise = Promise.resolve(false);
         return null;
+      }
+
+      // 過去バグで「oo3o」等のオー混じりIDに誤ログインしたままの端末を、正規の数字ゼロID（例: 0030）へ自動救済移行
+      if (/^[0-9oO]{3,5}$/.test(studentId) && /[oO]/.test(studentId) && /[0-9]/.test(studentId)) {
+        const fixedId = normalizeStudentIdInput(studentId);
+        if (fixedId && fixedId !== studentId) {
+          const matchedMaster = DEFAULT_STUDENTS.find(s => String(s.id).toLowerCase() === fixedId.toLowerCase());
+          if (matchedMaster) {
+            studentId = matchedMaster.id;
+            try { localStorage.setItem(STORAGE_KEY_STUDENT_ID, studentId); } catch (e) {}
+          }
+        }
       }
 
       const list = this.getStudents();
@@ -602,40 +854,133 @@
       });
     }
 
-    async ensureCloudAuth(studentId, passcode) {
+    // ログイン画面専用：REST APIで既存アカウントへのサインインのみ検証（未登録IDや打ち間違いで絶対に新規アカウントを自動作成しない！）
+    // Firebase SDK未読込ページ（辞書・JLPT等）でも正規生徒のログインを可能にし、成功時はFirestoreから正しい名前・言語を自動取得
+    async verifyCloudLoginRest(studentId, passcode) {
       if (typeof window !== 'undefined' && window.location && /[?&](__e2e_test|__colin_parity|__audit_sid|__teacher_sync_e2e)=/.test(window.location.search || '')) {
+        return { ok: false, reason: 'E2E_BLOCKED' };
+      }
+      if (typeof window !== 'undefined' && window.__E2E_BLOCK_FIRESTORE__) {
+        return { ok: false, reason: 'E2E_BLOCKED' };
+      }
+      const sid = String(studentId || '').trim().toLowerCase();
+      const pin = normalizePasscodeInput(passcode);
+      if (!sid || !pin || typeof fetch !== 'function') return { ok: false, reason: 'INVALID_ARGS' };
+      const email = `${sid}@haku.local`;
+      const password = `haku_${pin}_sec`;
+      try {
+        const resp = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${firebaseConfig.apiKey}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password, returnSecureToken: true })
+        });
+        if (resp.ok) {
+          const data = await resp.json();
+          clearAuthCooldown(sid, pin);
+          let profile = null;
+          if (data && data.idToken) {
+            try {
+              const docUrl = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/students/${encodeURIComponent(sid)}`;
+              const docResp = await fetch(docUrl, { headers: { 'Authorization': `Bearer ${data.idToken}` } });
+              if (docResp.ok) {
+                const docJson = await docResp.json();
+                const fields = (docJson && docJson.fields) || {};
+                const fsName = fields.name && fields.name.stringValue;
+                const fsLang = fields.lang && fields.lang.stringValue;
+                if (fsName || fsLang) {
+                  profile = { name: fsName || '', lang: fsLang || '' };
+                }
+              }
+            } catch (e) {}
+          }
+          return { ok: true, idToken: data && data.idToken, profile };
+        }
+        let errMsg = '';
+        try {
+          const ej = await resp.json();
+          errMsg = String((ej && ej.error && ej.error.message) || '');
+        } catch (e) {}
+        if (errMsg === 'TOO_MANY_ATTEMPTS_TRY_LATER') {
+          markAuthCooldown(sid, pin, 15 * 60 * 1000, true);
+        }
+        return { ok: false, reason: errMsg || 'INVALID_LOGIN_CREDENTIALS' };
+      } catch (err) {
+        return { ok: false, reason: (err && err.message) || 'NETWORK_ERROR' };
+      }
+    }
+
+    async ensureCloudAuth(studentId, passcode, options = {}) {
+      if (typeof window !== 'undefined' && window.location && /[?&](__e2e_test|__colin_parity|__audit_sid|__teacher_sync_e2e)=/.test(window.location.search || '')) {
+        return false;
+      }
+      if (typeof window !== 'undefined' && window.__E2E_BLOCK_FIRESTORE__) {
+        return false;
+      }
+      const sid = String(studentId || '').trim();
+      const pin = normalizePasscodeInput(passcode);
+      if (!sid || !pin) return false;
+      if (!options.force && isAuthCoolingDown(sid, pin)) {
         return false;
       }
       this.initFirebase();
       if (!this.fbAuth) return false;
-      const email = `${studentId}@haku.local`;
-      const pass = `haku_${passcode}_sec`;
+      const email = `${sid.toLowerCase()}@haku.local`;
+      const pass = `haku_${pin}_sec`;
+      // 未登録IDによる勝手なアカウント作成（例: oo3o の誤入力で架空アカウント生成）を永久禁止：
+      // allowCreate は明示指定 または マスター/ローカル登録済み正規生徒の正当なパスコード一致時のみ許可
+      const isKnownRegistered = (() => {
+        const lower = sid.toLowerCase();
+        if (lower === 'haku' || lower === 'admin') return (pin === 'ppooiillkk' || pin === 'ppooii0099');
+        const def = DEFAULT_STUDENTS.find(s => String(s.id).toLowerCase() === lower);
+        if (def && def.passcode === pin) return true;
+        const loc = this.getStudents().find(s => s && String(s.id).toLowerCase() === lower);
+        if (loc && loc.passcode === pin) return true;
+        return false;
+      })();
+      const allowCreate = (typeof options.allowCreate === 'boolean') ? options.allowCreate : isKnownRegistered;
       try {
         await this.fbAuth.signInWithEmailAndPassword(email, pass);
+        clearAuthCooldown(sid, pin);
         return true;
       } catch (err) {
-        if (err.code === 'auth/user-not-found' || err.code === 'auth/invalid-credential') {
+        const code = (err && err.code) || '';
+        if (code === 'auth/too-many-requests') {
+          markAuthCooldown(sid, pin, 15 * 60 * 1000, true);
+          return false;
+        }
+        if (allowCreate && (code === 'auth/user-not-found' || code === 'auth/invalid-credential')) {
           try {
             await this.fbAuth.createUserWithEmailAndPassword(email, pass);
+            clearAuthCooldown(sid, pin);
             return true;
-          } catch(createErr) {
+          } catch (createErr) {
+            const cCode = (createErr && createErr.code) || '';
+            if (cCode === 'auth/too-many-requests') {
+              markAuthCooldown(sid, pin, 15 * 60 * 1000, true);
+            } else {
+              markAuthCooldown(sid, pin, 5 * 60 * 1000, false);
+            }
             console.warn('Cloud create error:', createErr);
+            return false;
           }
         }
+        markAuthCooldown(sid, pin, 5 * 60 * 1000, false);
         return false;
       }
     }
 
     async login(studentIdOrName, passcode) {
-      const inputId = (studentIdOrName || '').trim();
-      const inputPass = (passcode || '').trim();
+      const rawId = toHalfWidthAscii(studentIdOrName || '');
+      const inputId = normalizeStudentIdInput(rawId);
+      const inputPass = normalizePasscodeInput(passcode || '');
 
       const isEn = this.isEnglishUi();
       if (!inputPass) throw new Error(isEn ? 'Please enter your password.' : 'パスワードを入力してください。');
 
       // 先生・管理者チェック (ppooiillkk または ppooii0099 — ID未入力や teacher / 0000 でも先生認証を許可)
       const lowerId = inputId.toLowerCase();
-      const isTeacherAttempt = (!inputId || lowerId === 'haku' || inputId === 'ハク' || inputId === 'ハク先生' || inputId === '先生' || lowerId === 'teacher' || lowerId === 'admin' || inputId === '管理者' || inputId === '0000');
+      const rawLowerId = rawId.toLowerCase();
+      const isTeacherAttempt = (!inputId || lowerId === 'haku' || rawId === 'ハク' || rawId === 'ハク先生' || rawId === '先生' || lowerId === 'teacher' || lowerId === 'admin' || rawId === '管理者' || inputId === '0000' || rawLowerId === '0000');
       if (isTeacherAttempt && (inputPass === 'ppooiillkk' || inputPass === 'ppooii0099')) {
         const teacher = { id: 'haku', name: 'ハク先生', lang: 'ja', passcode: inputPass };
         localStorage.setItem(STORAGE_KEY_TEACHER_SESSION, 'true');
@@ -643,7 +988,7 @@
         localStorage.setItem(STORAGE_KEY_TEACHER_PREVIEW_MODE, 'teacher');
         localStorage.setItem(STORAGE_KEY_STUDENT_ID, teacher.id);
         this.currentStudent = teacher;
-        this.ensureCloudAuth('haku', inputPass).catch(() => {});
+        this.ensureCloudAuth('haku', inputPass, { force: true }).catch(() => {});
         this.broadcastAuthSync();
         this.notify();
         this.updateAllHeaderUI();
@@ -652,33 +997,58 @@
 
       if (!inputId) throw new Error(isEn ? 'Please enter your ID.' : 'IDを入力してください。');
 
-      // 通常生徒チェック
+      // 通常生徒チェック（数字0とアルファベットo/O・全角数字の自動補正済み inputId および rawId の両方で照合）
       const list = this.getStudents();
-      let matched = list.find(s => 
-        (s.id.toLowerCase() === inputId.toLowerCase() || s.name.toLowerCase() === inputId.toLowerCase()) &&
-        s.passcode === inputPass
-      ) || DEFAULT_STUDENTS.find(s =>
-        (s.id.toLowerCase() === inputId.toLowerCase() || s.name.toLowerCase() === inputId.toLowerCase()) &&
-        s.passcode === inputPass
-      );
+      const idVariants = Array.from(new Set([inputId.toLowerCase(), rawLowerId].filter(Boolean)));
+      const matchesStudentEntry = (s) => {
+        if (!s || !s.id) return false;
+        const sidL = String(s.id).toLowerCase();
+        const nameL = String(s.name || '').toLowerCase();
+        return idVariants.includes(sidL) || idVariants.includes(nameL);
+      };
 
-      // パスコードが直接一致しない場合、Cloud Authを試行
+      let matched = list.find(s => matchesStudentEntry(s) && normalizePasscodeInput(s.passcode) === inputPass)
+                 || DEFAULT_STUDENTS.find(s => matchesStudentEntry(s) && normalizePasscodeInput(s.passcode) === inputPass);
+
+      // ローカル名簿に一致しない場合、REST API で「既存クラウドアカウントへのサインインのみ」検証（絶対に新規アカウント自動作成しない）
+      let cloudErrReason = '';
       if (!matched) {
-        const candidate = list.find(s => s.id.toLowerCase() === inputId.toLowerCase() || s.name.toLowerCase() === inputId.toLowerCase()) ||
-                          DEFAULT_STUDENTS.find(s => s.id.toLowerCase() === inputId.toLowerCase() || s.name.toLowerCase() === inputId.toLowerCase());
+        const candidate = list.find(matchesStudentEntry) || DEFAULT_STUDENTS.find(matchesStudentEntry);
         const tryId = candidate ? candidate.id : inputId;
-        const cloudOk = await this.ensureCloudAuth(tryId, inputPass);
-        if (cloudOk) {
+        const cloudRes = await this.verifyCloudLoginRest(tryId, inputPass);
+        if (cloudRes && cloudRes.ok) {
           if (candidate) {
             candidate.passcode = inputPass;
+            if (cloudRes.profile && cloudRes.profile.name) candidate.name = cloudRes.profile.name;
+            if (cloudRes.profile && cloudRes.profile.lang) candidate.lang = cloudRes.profile.lang;
             matched = candidate;
           } else {
-            matched = { id: tryId, name: `生徒${tryId}`, lang: 'en', passcode: inputPass };
+            matched = {
+              id: tryId,
+              name: (cloudRes.profile && cloudRes.profile.name) || `生徒${tryId}`,
+              lang: (cloudRes.profile && cloudRes.profile.lang) || 'en',
+              passcode: inputPass
+            };
           }
+          // 別端末の生徒ローカル名簿にも正しい名前・言語を保存しておく
+          try {
+            const nextList = this.getStudents().map(s => ({ ...s }));
+            const idx = nextList.findIndex(s => s && String(s.id).toLowerCase() === String(matched.id).toLowerCase());
+            if (idx >= 0) nextList[idx] = { ...nextList[idx], ...matched };
+            else nextList.push({ ...matched });
+            localStorage.setItem(STORAGE_KEY_STUDENTS_LIST, JSON.stringify(nextList));
+          } catch (e) {}
+        } else {
+          cloudErrReason = (cloudRes && cloudRes.reason) || '';
         }
       }
 
       if (!matched) {
+        if (cloudErrReason === 'TOO_MANY_ATTEMPTS_TRY_LATER') {
+          throw new Error(isEn
+            ? 'Too many login attempts. Please wait a few minutes or contact your teacher.'
+            : 'ログイン試行回数が上限に達したため一時ロック中です。しばらく待つか先生にご連絡ください。');
+        }
         throw new Error(isEn ? 'Invalid ID or password.' : 'IDまたはパスワードが正しくありません。');
       }
 
@@ -795,13 +1165,13 @@
           <form id="uauth-form" onsubmit="event.preventDefault(); window.AppAuth.handleFormSubmit();" style="display:flex; flex-direction:column; gap:14px;">
             <div>
               <label id="uauth-id-label" for="uauth-id-input" style="display:block; font-size:0.78rem; font-weight:600; color:#3F3F46; margin-bottom:6px;">ID</label>
-              <input type="text" id="uauth-id-input" placeholder="IDを入力" autocomplete="username" style="width:100%; padding:10px 12px; border:1.5px solid #D9DFEA; border-radius:8px; font-size:0.9rem; font-weight:500; color:#1E1F26; background:#FFFFFF; box-sizing:border-box; outline:none; transition:border-color 0.15s, box-shadow 0.15s;" onfocus="this.style.borderColor='#283655';this.style.boxShadow='0 0 0 3px rgba(40,54,85,0.12)'" onblur="this.style.borderColor='#D9DFEA';this.style.boxShadow='none'">
+              <input type="text" id="uauth-id-input" placeholder="IDを入力" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" style="width:100%; padding:10px 12px; border:1.5px solid #D9DFEA; border-radius:8px; font-size:0.9rem; font-weight:500; font-variant-numeric:slashed-zero tabular-nums; color:#1E1F26; background:#FFFFFF; box-sizing:border-box; outline:none; transition:border-color 0.15s, box-shadow 0.15s;" onfocus="this.style.borderColor='#283655';this.style.boxShadow='0 0 0 3px rgba(40,54,85,0.12)'" onblur="this.style.borderColor='#D9DFEA';this.style.boxShadow='none'">
             </div>
 
             <div>
               <label id="uauth-pass-label" for="uauth-pass-input" style="display:block; font-size:0.78rem; font-weight:600; color:#3F3F46; margin-bottom:6px;">パスワード</label>
               <div style="position:relative;">
-                <input type="password" id="uauth-pass-input" placeholder="パスワードを入力" autocomplete="current-password" style="width:100%; padding:10px 40px 10px 12px; border:1.5px solid #D9DFEA; border-radius:8px; font-size:0.9rem; font-weight:500; color:#1E1F26; background:#FFFFFF; box-sizing:border-box; outline:none; transition:border-color 0.15s, box-shadow 0.15s;" onfocus="this.style.borderColor='#283655';this.style.boxShadow='0 0 0 3px rgba(40,54,85,0.12)'" onblur="this.style.borderColor='#D9DFEA';this.style.boxShadow='none'">
+                <input type="password" id="uauth-pass-input" placeholder="パスワードを入力" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" style="width:100%; padding:10px 40px 10px 12px; border:1.5px solid #D9DFEA; border-radius:8px; font-size:0.9rem; font-weight:500; font-variant-numeric:slashed-zero tabular-nums; color:#1E1F26; background:#FFFFFF; box-sizing:border-box; outline:none; transition:border-color 0.15s, box-shadow 0.15s;" onfocus="this.style.borderColor='#283655';this.style.boxShadow='0 0 0 3px rgba(40,54,85,0.12)'" onblur="this.style.borderColor='#D9DFEA';this.style.boxShadow='none'">
                 <button type="button" id="uauth-pass-toggle" aria-label="パスワードを表示切替" onclick="window.AppAuth.togglePassVisibility()" style="position:absolute; right:8px; top:50%; transform:translateY(-50%); background:none; border:none; cursor:pointer; color:#71717A; padding:4px; display:inline-flex; align-items:center; justify-content:center;" onmouseover="this.style.color='#283655'" onmouseout="this.style.color='#71717A'">
                   <svg id="uauth-pass-eye" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
                 </button>

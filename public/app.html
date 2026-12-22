@@ -9997,8 +9997,8 @@ body.dp-has-teacher-session.dp-preview-student-before #dp-draft-prelogin-stage {
 <script src="database/dictionary_data.js?v=3065855040" async fetchpriority="low"></script>
 <script src="js/smart_dictionary.js?v=5091025482"></script>
 <script src="js/data.js?v=5831841920"></script>
-<script src="auth.js?v=6840008957"></script>
-<script src="user_progress.js?v=0178970759"></script>
+<script src="auth.js?v=5310075490"></script>
+<script src="user_progress.js?v=0240979249"></script>
 <script src="js/lesson_hub.js?v=5717354337"></script>
 
 <script src="database/kanji_practice_sheets_data.js?v=0821247681" defer></script>
@@ -23735,7 +23735,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
   };
 
   window.dpOpenAddStudentModal = function() {
-    const nextId = (window.AppAuth && typeof window.AppAuth.getNextStudentId === 'function') ? window.AppAuth.getNextStudentId() : '0029';
+    const nextId = (window.AppAuth && typeof window.AppAuth.getNextStudentId === 'function') ? window.AppAuth.getNextStudentId() : '0031';
     const randPass = String(Math.floor(1000 + Math.random() * 9000));
     dpOpenTmModal(`
       <div class="tm-band">
@@ -23757,12 +23757,12 @@ Advice: Explanation in ${targetLangName} why it is corrected.
         </div>
         <div class="tm-modal-grid2" style="background:#F2F5FA; border:1px solid #C0CCE0; border-radius:10px; padding:10px 12px;">
           <div>
-            <label class="tm-label" style="margin-bottom:4px;">生徒ID（自動）</label>
-            <input value="${dpEscapeHtml(nextId)}" readonly class="tm-input" style="background:#EEF2F8; font-family:monospace; font-weight:800;" />
+            <label class="tm-label" style="margin-bottom:4px;">生徒ID（数字・自動）</label>
+            <input value="${dpEscapeHtml(nextId)}" readonly class="tm-input" style="background:#EEF2F8; font-family:monospace; font-variant-numeric:slashed-zero tabular-nums; font-weight:800;" />
           </div>
           <div>
-            <label class="tm-label" style="margin-bottom:4px;">パスワード</label>
-            <input name="passcode" value="${randPass}" required class="tm-input" style="font-family:monospace; font-weight:800;" />
+            <label class="tm-label" style="margin-bottom:4px;">パスワード（数字4桁推奨）</label>
+            <input name="passcode" value="${randPass}" required class="tm-input" style="font-family:monospace; font-variant-numeric:slashed-zero tabular-nums; font-weight:800;" />
           </div>
         </div>
         <div>
@@ -23777,7 +23777,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     `);
   };
 
-  window.dpSubmitAddStudent = function(e, nextId) {
+  window.dpSubmitAddStudent = async function(e, nextId) {
     e.preventDefault();
     if (!window.AppAuth || typeof window.AppAuth.addStudent !== 'function') return;
     const fd = new FormData(e.target);
@@ -23790,8 +23790,13 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     });
     if (added) {
       dpCloseTmModal();
+      const cloudSync = added._cloudSyncPromise ? await added._cloudSyncPromise : { ok: true };
       dpSwitchStudentFromPanel(added.id);
-      dpShowTmToast(`新規生徒「${added.name}（ID: ${added.id}）」を登録しました`);
+      if (cloudSync && cloudSync.ok === false) {
+        dpShowTmToast(`⚠️ ${added.name}（ID: ${added.id}）を登録しましたが、Firebase認証同期に失敗しました（${cloudSync.reason || '要確認'}）`);
+      } else {
+        dpShowTmToast(`新規生徒「${added.name}（ID: ${added.id}）」を登録・クラウド認証連携しました`);
+      }
     }
   };
 
@@ -23820,12 +23825,12 @@ Advice: Explanation in ${targetLangName} why it is corrected.
         </div>
         <div class="tm-modal-grid2" style="background:#F2F5FA; border:1px solid #C0CCE0; border-radius:10px; padding:10px 12px;">
           <div>
-            <label class="tm-label" style="margin-bottom:4px;">生徒ID</label>
-            <input value="${dpEscapeHtml(s.id)}" readonly class="tm-input" style="background:#EEF2F8; font-family:monospace; font-weight:800;" />
+            <label class="tm-label" style="margin-bottom:4px;">生徒ID（数字）</label>
+            <input value="${dpEscapeHtml(s.id)}" readonly class="tm-input" style="background:#EEF2F8; font-family:monospace; font-variant-numeric:slashed-zero tabular-nums; font-weight:800;" />
           </div>
           <div>
             <label class="tm-label" style="margin-bottom:4px;">パスワード</label>
-            <input name="passcode" value="${dpEscapeHtml(s.passcode || '')}" required class="tm-input" style="font-family:monospace; font-weight:800;" />
+            <input name="passcode" value="${dpEscapeHtml(s.passcode || '')}" required class="tm-input" style="font-family:monospace; font-variant-numeric:slashed-zero tabular-nums; font-weight:800;" />
           </div>
         </div>
         <div>
@@ -23847,7 +23852,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     `);
   };
 
-  window.dpSubmitEditStudent = function(e, sid) {
+  window.dpSubmitEditStudent = async function(e, sid) {
     e.preventDefault();
     if (!window.AppAuth || typeof window.AppAuth.updateStudentProfile !== 'function') return;
     const fd = new FormData(e.target);
@@ -23859,9 +23864,16 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       hidden: fd.get('hidden') === 'on'
     });
     dpCloseTmModal();
+    const cloudSync = (updated && updated._cloudSyncPromise) ? await updated._cloudSyncPromise : { ok: true };
     dpSyncTeacherModeUI();
     dpRenderTeacherStudentsPanel();
-    if (updated) dpShowTmToast(`${updated.name} の生徒情報を更新しました`);
+    if (updated) {
+      if (cloudSync && cloudSync.ok === false) {
+        dpShowTmToast(`⚠️ ${updated.name}のローカル情報は保存しましたが、Firebaseパスワード同期に失敗しました（${cloudSync.reason || 'Firebase Console確認が必要'}）`);
+      } else {
+        dpShowTmToast(`${updated.name} の生徒情報を更新・同期しました`);
+      }
+    }
   };
 
   window.dpOpenDeleteConfirmModal = function(sid) {

@@ -70,8 +70,32 @@
     '0013': '4466', '0014': '5577', '0015': '6688', '0016': '7799',
     '0017': '8800', '0018': '1155', '0019': '2266', '0020': '3377',
     '0021': '4488', '0022': '5599', '0023': '6600', '0024': '7788',
-    '0025': '8899', '0026': '9900', '0027': '1122', '0028': '2233'
+    '0025': '8899', '0026': '9900', '0027': '1122', '0028': '2233',
+    '0029': '8877', '0030': '6688'
   };
+
+  function getSharedAuthCooldownStore() {
+    if (typeof window === 'undefined') return {};
+    window.__HAKU_AUTH_FAIL_COOLDOWN__ = window.__HAKU_AUTH_FAIL_COOLDOWN__ || {};
+    return window.__HAKU_AUTH_FAIL_COOLDOWN__;
+  }
+
+  function isStudentAuthCoolingDown(studentId, passcode) {
+    const store = getSharedAuthCooldownStore();
+    const now = Date.now();
+    const sid = String(studentId || '').toLowerCase();
+    if (store[`${sid}::*`] && store[`${sid}::*`] > now) return true;
+    if (passcode && store[`${sid}::${passcode}`] && store[`${sid}::${passcode}`] > now) return true;
+    return false;
+  }
+
+  function markStudentAuthCooldown(studentId, passcode, ms, lockWholeStudent = false) {
+    const store = getSharedAuthCooldownStore();
+    const until = Date.now() + (ms || 5 * 60 * 1000);
+    const sid = String(studentId || '').toLowerCase();
+    if (passcode) store[`${sid}::${passcode}`] = until;
+    if (lockWholeStudent) store[`${sid}::*`] = until;
+  }
 
   let fbApp = null;
   let fbDb = null;
@@ -482,6 +506,7 @@
       const authUrl = `https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${firebaseConfig.apiKey}`;
       const signUpUrl = `https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${firebaseConfig.apiKey}`;
       for (const p of candidatePasses) {
+        if (isStudentAuthCoolingDown(studentId, p)) continue;
         try {
           const resp = await fetch(authUrl, {
             method: 'POST',
@@ -507,7 +532,11 @@
               const errJson = await resp.json();
               errMsg = String((errJson && errJson.error && errJson.error.message) || '');
             } catch (_) {}
-            if (errMsg === 'EMAIL_NOT_FOUND') {
+            if (errMsg === 'TOO_MANY_ATTEMPTS_TRY_LATER') {
+              markStudentAuthCooldown(studentId, p, 15 * 60 * 1000, true);
+              return null;
+            }
+            if (errMsg === 'EMAIL_NOT_FOUND' || (errMsg === 'INVALID_LOGIN_CREDENTIALS' && !!MASTER_PASSCODES[studentId])) {
               try {
                 const upResp = await fetch(signUpUrl, {
                   method: 'POST',
@@ -527,8 +556,14 @@
                     };
                     return upJson.idToken;
                   }
+                } else {
+                  markStudentAuthCooldown(studentId, p, 5 * 60 * 1000, false);
                 }
-              } catch (_) {}
+              } catch (_) {
+                markStudentAuthCooldown(studentId, p, 5 * 60 * 1000, false);
+              }
+            } else {
+              markStudentAuthCooldown(studentId, p, 5 * 60 * 1000, false);
             }
           }
         } catch (e) {}
@@ -1035,11 +1070,14 @@
           console.warn('Cloud sync pull REST notice, trying SDK fallback:', e);
         }
 
-        // 2) フォールバック: Firebase JS SDK
+        // 2) フォールバック: Firebase JS SDK（REST認証が失敗/ロックでクールダウン中の場合は重複失敗を避けて即終了）
+        const curPass = this.getStudentPasscode(studentId);
+        if (isStudentAuthCoolingDown(studentId, curPass)) return;
         initFirebase();
         if (isFirebaseReady && fbDb) {
           try {
-            await this.ensureAuthenticatedForStudent(studentId);
+            const okAuth = await this.ensureAuthenticatedForStudent(studentId);
+            if (!okAuth) return;
             const docRef = fbDb.collection('students').doc(studentId);
             const snap = await docRef.get();
             if (snap.exists) {

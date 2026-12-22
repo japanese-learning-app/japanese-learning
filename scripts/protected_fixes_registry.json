@@ -1,7 +1,7 @@
 {
-  "version": "2026-12-22",
-  "min_protected_fixes": 178,
-  "min_regression_checks": 191,
+  "version": "2026-12-23",
+  "min_protected_fixes": 179,
+  "min_regression_checks": 192,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1072,6 +1072,12 @@
       "category": "教材画面(textbooks.html) Basic Steps(78)とJLPT文法以外の4コース(日常会話・旅行と日本生活・ディスカッション・ビジネス敬語)を『準備中』押下不可へ統一",
       "requirement": "textbooks.html(+public/)の8枚カタログにおいて、Basic Steps(78)の3カード(kana/basic-n5/basic-n4)およびJLPT文法(jlpt)のみ公開・押下可能とし、日常会話(daily)・旅行と日本生活(travel)・ディスカッション(discussion)・ビジネス敬語(business)の4カードは comingSoon:true・is-coming-soon・disabled・aria-disabled=true・pointer-events:none・右上『準備中/Coming Soon』バッジ付きで押下不可に統一すること。カテゴリプルダウンおよび各Stageフッターの日常会話/旅行ボタンも『準備中』表記＆押下不可とし、PC1280/スマホ360pxはみ出し0pxを維持すること",
       "automated_check": "verify_all_regressions.py:G162 (Static + PC 1280px & Mobile 360px Real Chrome Textbooks 4 Live vs 4 Coming-Soon Cards & Stage Footer Coming-Soon E2E)"
+    },
+    {
+      "id": "FIX-179",
+      "category": "生徒0029(Chia shin/台湾/8877)・0030(Kyle/台湾/6688)正式登録＆ログイン誤作成(oo3o)完全禁止・ゼロ/オー自動補正・追加/編集時Firebase Auth自動パスワード同期・失敗連打ロック防止",
+      "requirement": "auth.js / user_progress.js / js/app.js (+public/) のマスター名簿へ 0029(Chia shin / zh_TW / 8877) と 0030(Kyle / zh_TW / 6688) を半角数字0厳守で正式登録し、古いlocalStorage名簿にも非破壊自動補完すること。さらに今後の再発防止として①ログイン画面のクラウド認証(verifyCloudLoginRest)はsignInWithPasswordのみ許可し、未登録IDや打ち間違い(oo3o等)での勝手な新規アカウント自動作成を完全禁止すること、②oo3o/o030/O029/全角数字を自動で数字0の正規ID・半角パスコードへ補正し、既にoo3oで誤ログイン中の端末もrefreshCurrentStudentで本物の0030(Kyle)へ自動救済すること、③addStudent/updateStudentProfile(+app.html/js/app.js)で先生セッションを切らずにREST APIでFirebase Auth作成・パスワード更新を自動同期し失敗時は警告表示すること、④認証失敗時の裏側自動リトライ連打をクールダウン(__HAKU_AUTH_FAIL_COOLDOWN__)で停止しTOO_MANY_ATTEMPTS_TRY_LATER一時ロックを完全防止すること",
+      "automated_check": "verify_all_regressions.py:G163 (Static + Zero-vs-O Master ID Audit + PC 1280px & Mobile 360px Real Chrome 0029/0030 Login, oo3o/Fullwidth Normalization, oo3o Session Auto-Recovery, Unknown-ID No-Auto-Create & Cloud Sync API E2E)"
     }
   ]
 }
