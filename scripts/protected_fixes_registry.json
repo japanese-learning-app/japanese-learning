@@ -1,7 +1,7 @@
 {
   "version": "2026-12-23",
-  "min_protected_fixes": 183,
-  "min_regression_checks": 196,
+  "min_protected_fixes": 185,
+  "min_regression_checks": 198,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1102,6 +1102,18 @@
       "category": "ログイン前LP(prelogin_draft.html)限定『tabito』公式SVGロゴ・白ベースファビコン・ブランド名反映（ログイン後画面は非変更維持）",
       "requirement": "確定デザイン①『tabito』（小文字角丸スクワークルSVG・t/b/i/t/o:#233152・a:#F28C28・i上目的地ピン:#F5C318・白ベースファビコン#FFFFFF+#D8E0EE・旧ネイビー背景.hdr-brand-ico完全不使用）を images/tabito_logo.svg & images/tabito_favicon.svg (+public/images/) へ配置し、ログイン前LP(prelogin_draft.html + public/)のみへヘッダー・フッター・ログインモーダル・オープニングカーテン・title・ヒーローリード・FREEプラン・比較表・コピーライトすべてを反映すること。ログイン後/通常ポータル画面(app.html/index.html/mypage.html/textbooks.html/dictionary.html)の現行表記『日本語アプリ』は一切変更せず、PC1280/スマホ390/360px全幅ではみ出し0px＆ヘッダー収容＆先生専用二重ロックを維持すること",
       "automated_check": "verify_all_regressions.py:G167 (Static Asset/Scope Boundary Audit + PC 1280px, Mobile 390px & 360px Real Chrome Official tabito SVG/Favicon/Modal/Opening Curtain & Teacher Lock E2E)"
+    },
+    {
+      "id": "FIX-184",
+      "category": "ログイン前LP(prelogin_draft.html) ナビ・フッター『講師・学校』統一＆先生バナー『教材・板書・宿題を、1画面に。』『導入案内を見る』刷新（「〜の方へ」排除）",
+      "requirement": "prelogin_draft.html(+public/)のヘッダーナビ・フッターリンクの旧『先生の方へ』を『講師・学校』へ統一し、下部バナーを『FOR TEACHERS & SCHOOLS』・見出し『教材・板書・宿題を、1画面に。』・ボタン『導入案内を見る』・モーダルタイトル『講師・学校 導入案内』へ刷新すること。ページ内から不自然な『〜の方へ』表記を排除し、PC1280/スマホ390/360px全幅ではみ出し0pxを維持すること",
+      "automated_check": "verify_all_regressions.py:G168 (Static + PC 1280px, Mobile 390px & 360px Real Chrome Nav/Footer 講師・学校, Banner Heading/CTA/Modal & Zero の方へ E2E)"
+    },
+    {
+      "id": "FIX-185",
+      "category": "ホーム検索窓下ドロップダウンS3ヘッダー全幅メガシェルフ型化＆辞書全件データ修復（38,335語漢字見出し復元・自己反復1,102語＆HTMLゴミ212件＆TODO完全根絶）",
+      "requirement": "①app.html(+public/・📱_日本語学習アプリ.html)の検索窓下ドロップダウン(#dp-dict-quick-dropdown)を.dp-hdr-main-wrap直下の『S3：ヘッダー全幅・メガシェルフ型』(width:100%・border-radius:0・内部max-width:980px・190/150/1fr/110pxの1行横並び・全幅フッター帯・PC1280/スマホ360pxはみ出し0px)へ変更すること、②database/dictionary_data.js(+public/)のひらがな見出し＋英語欄『漢字[品詞]英語訳』埋もれバグ38,335語(英字/日本語品詞/アクセント番号付き含む)を本来の漢字見出し・正しい読み・純粋な英語訳へ一括復元＆重複統合し、自己反復782語・空意味・TODOゴミ・スクレイプHTML/JSゴミ212件を完全修復(0件化)し、database/dict_shards/core_00..63.json(+public/)の自己反復320件も0件化すること",
+      "automated_check": "verify_all_regressions.py:G169 (Full 91k DICT_DATA & 64-Shard Zero-Corruption Audit + PC 1280px & Mobile 360px Real Chrome S3 Full-Width Mega-Shelf & Kanji Headword Display E2E)"
     }
   ]
 }

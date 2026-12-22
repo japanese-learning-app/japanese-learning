@@ -7210,23 +7210,28 @@ body.dp-has-teacher-session.dp-preview-student-before #dp-draft-prelogin-stage {
 }
 
 /* ==========================================================================
-   FIX-181: ホーム検索窓下クイック辞書ドロップダウン（S3 × 幅B 680px × 角四角 × 濃紺インク統一 × 単一言語表示）
+   FIX-185: ホーム検索窓下クイック辞書ドロップダウン（S3 ヘッダー全幅メガシェルフ型 × 角四角 × 濃紺インク統一 × 単一言語表示）
    ========================================================================== */
+.dp-hdr-main-wrap {
+  position: relative;
+  width: 100%;
+}
 .dp-hdr-main {
   position: relative;
 }
 #dp-dict-quick-dropdown {
   display: none;
   position: absolute;
-  top: calc(100% + 1px);
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(680px, calc(100vw - 24px));
+  top: 100%;
+  left: 0;
+  right: 0;
+  width: 100%;
   background: #FFFFFF;
-  border: 1px solid #C5CEDD;
+  border: none;
   border-top: 2px solid #2F4066;
+  border-bottom: 1px solid #C5CEDD;
   border-radius: 0;
-  box-shadow: 0 20px 46px rgba(24, 29, 39, 0.14);
+  box-shadow: 0 22px 48px rgba(24, 29, 39, 0.12);
   z-index: 420;
   overflow: hidden;
   text-align: left;
@@ -7236,17 +7241,20 @@ body.dp-has-teacher-session.dp-preview-student-before #dp-draft-prelogin-stage {
   display: block;
 }
 .dp-qd-inner {
-  padding: 10px 16px 0;
-  max-height: min(64vh, 430px);
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 12px 24px 0;
+  max-height: min(64vh, 440px);
   overflow-y: auto;
+  box-sizing: border-box;
 }
 .dp-qd-colhead {
   display: grid;
-  grid-template-columns: 158px 128px minmax(0, 1fr) 104px;
-  gap: 12px;
-  padding: 0 4px 7px;
+  grid-template-columns: 190px 150px minmax(0, 1fr) 110px;
+  gap: 16px;
+  padding: 0 6px 8px;
   border-bottom: 1px solid #2F4066;
-  font-size: 10px;
+  font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.12em;
   color: #667085;
@@ -7258,10 +7266,10 @@ body.dp-has-teacher-session.dp-preview-student-before #dp-draft-prelogin-stage {
 }
 .dp-qd-row {
   display: grid;
-  grid-template-columns: 158px 128px minmax(0, 1fr) 104px;
-  gap: 12px;
+  grid-template-columns: 190px 150px minmax(0, 1fr) 110px;
+  gap: 16px;
   align-items: center;
-  padding: 9px 4px;
+  padding: 9px 6px;
   border-bottom: 1px solid #EDF0F5;
   cursor: pointer;
   background: #FFFFFF;
@@ -7364,11 +7372,13 @@ body.dp-has-teacher-session.dp-preview-student-before #dp-draft-prelogin-stage {
 }
 .dp-qd-footer-btn {
   width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 11px 16px;
+  padding: 11px 24px;
   background: transparent;
   color: #2F4066;
   border: none;
@@ -7556,14 +7566,14 @@ body.dp-has-teacher-session.dp-preview-student-before #dp-draft-prelogin-stage {
 
 @media (max-width: 767px) {
   #dp-dict-quick-dropdown {
-    left: 10px;
-    right: 10px;
+    left: 0;
+    right: 0;
     transform: none;
-    width: auto;
-    max-width: calc(100vw - 20px);
+    width: 100%;
+    max-width: 100%;
   }
   .dp-qd-inner {
-    padding: 8px 10px 0;
+    padding: 8px 12px 0;
     max-height: 62vh;
   }
   .dp-qd-colhead {
@@ -7837,6 +7847,7 @@ body.dp-has-teacher-session.dp-preview-student-before #dp-draft-prelogin-stage {
       <span class="dp-tmode-note">※未ログイン・本物の生徒には表示されません</span>
     </div>
   </div>
+  <div class="dp-hdr-main-wrap">
   <div class="dp-hdr-main">
     <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
       <button type="button" class="dp-mob-menu-btn" onclick="openSidebar()" aria-label="メニュー">
@@ -7864,9 +7875,6 @@ body.dp-has-teacher-session.dp-preview-student-before #dp-draft-prelogin-stage {
       </div>
       <button type="submit" class="dp-search-submit" data-dp-i18n="btnSearch">検索</button>
     </form>
-
-    <!-- 検索窓下クイック辞書ドロップダウン（FIX-181: S3 680px角四角×濃紺インク統一×単一言語表示） -->
-    <div id="dp-dict-quick-dropdown" role="region" aria-label="辞書クイック検索候補"></div>
 
     <div class="dp-hdr-right">
       <!-- リアルタイム件数同期ミラー（ヘッダーに余計なボタンを出さず、マイページ/E2Eと完全同期） -->
@@ -7902,6 +7910,9 @@ body.dp-has-teacher-session.dp-preview-student-before #dp-draft-prelogin-stage {
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
       </a>
     </div>
+  </div>
+  <!-- 検索窓下クイック辞書ドロップダウン（FIX-185: S3 ヘッダー全幅メガシェルフ型×角四角×濃紺インク統一×単一言語表示） -->
+  <div id="dp-dict-quick-dropdown" role="region" aria-label="辞書クイック検索候補"></div>
   </div>
 
   <!-- Indigo Category Ribbon (一般: 6タブ / 先生ログイン時のみ「授業」「生徒管理」タブ自動ON) -->
@@ -10414,7 +10425,7 @@ body.dp-has-teacher-session.dp-preview-student-before #dp-draft-prelogin-stage {
 <script src="database/class_vocab_data.js?v=0694295273"></script>
 <script src="database/jlpt_vocab_all.js?v=7731316630" async fetchpriority="low"></script>
 <script src="database/modern_slang_data.js?v=3164144553"></script>
-<script src="database/dictionary_data.js?v=3065855040" async fetchpriority="low"></script>
+<script src="database/dictionary_data.js?v=6950385624" async fetchpriority="low"></script>
 <script src="js/smart_dictionary.js?v=4239060969"></script>
 <script src="js/data.js?v=5831841920"></script>
 <script src="auth.js?v=5310075490"></script>

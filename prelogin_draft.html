@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <style>
     /* ============================================================
-       OFFICIAL NAVY DESIGN SYSTEM — tabito 公式ブランド版 (FIX-161 / FIX-162 / FIX-165 / FIX-170 / FIX-171 / FIX-172 / FIX-173 / FIX-180 / FIX-182 / FIX-183)
+       OFFICIAL NAVY DESIGN SYSTEM — tabito 公式ブランド版 (FIX-161 / FIX-162 / FIX-165 / FIX-170 / FIX-171 / FIX-172 / FIX-173 / FIX-180 / FIX-182 / FIX-183 / FIX-184)
        ============================================================ */
     :root {
       --brand: #2F4066;
@@ -974,7 +974,7 @@
           <a href="#points">できること</a>
           <a href="#menu">学習メニュー</a>
           <a href="#plans">プラン</a>
-          <a href="#teachers">先生の方へ</a>
+          <a href="#teachers">講師・学校</a>
         </nav>
 
         <div class="hdr-actions">
@@ -1595,17 +1595,17 @@
       <div class="od-teacher-band js-reveal">
         <div>
           <div class="od-teacher-eyebrow">
-            <span>FOR JAPANESE TEACHERS</span>
+            <span>FOR TEACHERS &amp; SCHOOLS</span>
             <span class="soon-tag">準備中</span>
           </div>
-          <h3 class="jp-display">日本語教師の方へ。教材・板書・宿題を、1画面に。</h3>
+          <h3 class="jp-display">教材・板書・宿題を、1画面に。</h3>
           <p>
             全StageのスライドPDF、生徒連動のカンペ台本、ペンタブ対応の共有黒板と板書アルバムまで。準備の負担を減らし、教えることに集中できる環境を。
           </p>
         </div>
         <div>
           <button type="button" class="od-wipe-btn" style="width:100%;" onclick="openPreloginAuthModal('teacher')">
-            <span>先生向け案内を見る</span>
+            <span>導入案内を見る</span>
             <span class="od-btn-arrow">→</span>
           </button>
         </div>
@@ -1639,7 +1639,7 @@
             <a href="#points">できること</a>
             <a href="#menu">学習メニュー</a>
             <a href="#plans">プラン</a>
-            <a href="#teachers">先生の方へ</a>
+            <a href="#teachers">講師・学校</a>
             <a href="#" onclick="openPreloginAuthModal('login');return false;">ログイン</a>
           </div>
         </div>
@@ -2440,7 +2440,7 @@
       const errEl = document.getElementById('preloginModalErr');
       if (errEl) { errEl.textContent = ''; errEl.classList.remove('is-show'); }
       if (titleEl) {
-        titleEl.textContent = mode === 'login' ? 'tabitoにログイン' : mode === 'teacher' ? '先生向け 先行案内' : '無料ではじめる';
+        titleEl.textContent = mode === 'login' ? 'tabitoにログイン' : mode === 'teacher' ? '講師・学校 導入案内' : '無料ではじめる';
       }
       document.getElementById('authModal').classList.add('is-open');
     }

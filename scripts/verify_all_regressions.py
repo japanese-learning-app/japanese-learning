@@ -11297,7 +11297,7 @@ window.addEventListener('load', async () => {
         g165_issues.append("dictionary.html と public/dictionary.html が不一致")
     if _sd165 != read_text('public/js/smart_dictionary.js'):
         g165_issues.append("js/smart_dictionary.js と public/js/smart_dictionary.js が不一致")
-    for _tok165 in ('id="dp-dict-quick-dropdown"', 'id="dp-quick-dict-modal"', 'width: min(680px', 'border-radius: 0;', 'dpOnHeaderSearchInput'):
+    for _tok165 in ('id="dp-dict-quick-dropdown"', 'id="dp-quick-dict-modal"', 'dp-hdr-main-wrap', 'border-radius: 0;', 'dpOnHeaderSearchInput'):
         if _tok165 not in _app165:
             g165_issues.append(f"app.html にFIX-181必須要素 '{_tok165}' が欠落")
     for _tok165d in ('flex-direction: column;', 'getEntrySingleLangInfo', 'results-lang-note', 'dict-star-btn'):
@@ -11431,7 +11431,7 @@ window.addEventListener('load', async () => {
                     or not _ra.get('isOpen')
                     or not (5 <= _ra.get('rowCount', 0) <= 10)
                     or _ra.get('ddRadius') != '0px'
-                    or (_is_pc165 and not (560 <= _ra.get('ddWidth', 0) <= 684))
+                    or (_is_pc165 and _ra.get('ddWidth', 0) < 1200)
                     or not str(_ra.get('viewAllHref', '')).startswith('dictionary.html?q=')
                     or not _ra.get('hasNoFrNoise')
                     or not _ra.get('detailOpen')
@@ -11765,6 +11765,327 @@ window.addEventListener('load', async () => {
         fail("G167: ログイン前LP限定『tabito』公式SVGロゴ・白ファビコン・ブランド名反映（ログイン後非変更維持）＋実Chrome E2E (FIX-183)", "; ".join(g167_issues[:5]))
     else:
         ok("G167: ログイン前LP(prelogin_draft.html)限定『tabito』公式SVGロゴ(#233152/#F28C28/#F5C318)・白ベースファビコン・名称反映（ヘッダー/フッター/モーダル/OPカーテン/比較表/コピーライト統一・旧.hdr-brand-ico/日本語アプリ0件・ログイン後画面非変更維持・PC1280/スマホ390/360pxはみ出し0px＆ヘッダー収容）＋実Chrome E2E OK (FIX-183)")
+
+    # -----------------------------------------------------------------
+    # [G168] ログイン前LP(prelogin_draft.html) ナビ＆フッター『講師・学校』統一＆先生バナー『教材・板書・宿題を、1画面に。』・『導入案内を見る』刷新（「〜の方へ」排除）＋実Chrome E2E (FIX-184)
+    # -----------------------------------------------------------------
+    g168_issues = []
+    _pre168 = read_text('prelogin_draft.html')
+    if _pre168 != read_text('public/prelogin_draft.html'):
+        g168_issues.append("prelogin_draft.html と public/prelogin_draft.html が不一致")
+    for _req168 in (
+        'FIX-184',
+        '<a href="#teachers">講師・学校</a>',
+        '<span>FOR TEACHERS &amp; SCHOOLS</span>',
+        '<h3 class="jp-display">教材・板書・宿題を、1画面に。</h3>',
+        '<span>導入案内を見る</span>',
+        "'講師・学校 導入案内'",
+    ):
+        if _req168 not in _pre168:
+            g168_issues.append(f"prelogin_draft.html に必須要素 '{_req168}' が欠落")
+    if _pre168.count('<a href="#teachers">講師・学校</a>') < 2:
+        g168_issues.append("prelogin_draft.html のヘッダー＆フッター両方に『講師・学校』リンクが揃っていません")
+    for _ban168 in ('先生の方へ', '日本語教師の方へ', '先生向け案内を見る', '先生向け 先行案内', 'FOR JAPANESE TEACHERS'):
+        if _ban168 in _pre168:
+            g168_issues.append(f"prelogin_draft.html に旧表記 '{_ban168}' が残存")
+
+    if CHROME_BIN and not g168_issues:
+        import http.server as _hs168, threading as _th168, html as _html168
+        _g168_inj = """<script>
+        window.__g168Errs = [];
+        window.addEventListener('error', (e) => window.__g168Errs.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: window.__g168Errs, ok: false };
+            try {
+              localStorage.setItem('haku_teacher_session', 'true');
+              localStorage.setItem('haku_current_student_id', 'haku');
+              if (window.AppAuth) window.AppAuth.syncSessionFromStorage();
+              if (typeof syncPreloginTeacherAccess === 'function') syncPreloginTeacherAccess();
+
+              const hdrLinks = Array.from(document.querySelectorAll('.hdr-nav a')).map(a => a.textContent.trim());
+              const ftrLinks = Array.from(document.querySelectorAll('.od-footer-links a')).map(a => a.textContent.trim());
+              const band = document.querySelector('.od-teacher-band');
+              out.hdrLast = hdrLinks[hdrLinks.length - 1] || '';
+              out.ftrHasSchool = ftrLinks.includes('講師・学校');
+              out.eyebrow = (band?.querySelector('.od-teacher-eyebrow span')?.textContent || '').trim();
+              out.heading = (band?.querySelector('h3')?.textContent || '').trim();
+              const ctaBtn = band?.querySelector('button.od-wipe-btn');
+              out.ctaText = (ctaBtn?.querySelector('span')?.textContent || '').trim();
+              if (ctaBtn) ctaBtn.click();
+              const modal = document.getElementById('authModal');
+              out.modalOpened = !!(modal && modal.classList.contains('is-open'));
+              out.modalTitle = (document.getElementById('authTitle')?.textContent || '').trim();
+              if (typeof closeAuthModal === 'function') closeAuthModal();
+              const bodyTxt = document.body.innerText || '';
+              out.hasOldNoHouE = bodyTxt.includes('の方へ');
+              out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+              localStorage.clear();
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g168_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 500);
+        });
+        </script>"""
+        class _G168Handler(_hs168.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                rel = path.split('?', 1)[0].lstrip('/')
+                return os.path.join(REPO_ROOT, rel)
+            def do_GET(self):
+                clean = self.path.split('?', 1)[0]
+                if clean == '/prelogin_draft.html':
+                    raw = read_text('prelogin_draft.html')
+                    data = raw.replace('</body>', _g168_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200)
+                    self.send_header('Content-Type', 'text/html; charset=utf-8')
+                    self.send_header('Content-Length', str(len(data)))
+                    self.end_headers()
+                    self.wfile.write(data)
+                    return
+                super().do_GET()
+            def log_message(self, *args):
+                pass
+        _srv168 = _hs168.ThreadingHTTPServer(('127.0.0.1', 0), _G168Handler)
+        _port168 = _srv168.server_address[1]
+        _th168.Thread(target=_srv168.serve_forever, daemon=True).start()
+        try:
+            for _ws168 in ('1280,820', '390,844', '360,800'):
+                with tempfile.TemporaryDirectory() as _pd168:
+                    _r = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws168}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd168}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP api.fontshare.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                         '--virtual-time-budget=5000', '--dump-dom', f'http://127.0.0.1:{_port168}/prelogin_draft.html?__e2e_test=1'],
+                        capture_output=True, text=True, timeout=30
+                    )
+                _m = re.search(r'<div id="__g168_res__">([\s\S]*?)</div>', _r.stdout)
+                _res168 = json.loads(_html168.unescape(_m.group(1))) if _m else None
+                if (not _res168 or not _res168.get('ok') or _res168.get('errs')
+                    or _res168.get('hdrLast') != '講師・学校'
+                    or not _res168.get('ftrHasSchool')
+                    or _res168.get('eyebrow') != 'FOR TEACHERS & SCHOOLS'
+                    or _res168.get('heading') != '教材・板書・宿題を、1画面に。'
+                    or _res168.get('ctaText') != '導入案内を見る'
+                    or not _res168.get('modalOpened')
+                    or _res168.get('modalTitle') != '講師・学校 導入案内'
+                    or _res168.get('hasOldNoHouE')
+                    or _res168.get('overflow', 99) > 2):
+                    g168_issues.append(f"実Chrome E2E(G168 {_ws168}): {_res168}")
+        finally:
+            _srv168.shutdown()
+
+    if g168_issues:
+        fail("G168: ログイン前LP『講師・学校』ナビ統一＆バナー『教材・板書・宿題を、1画面に。』刷新（「〜の方へ」排除）＋実Chrome E2E (FIX-184)", "; ".join(g168_issues[:5]))
+    else:
+        ok("G168: ログイン前LP ヘッダー/フッター『講師・学校』統一＆バナー(FOR TEACHERS & SCHOOLS / 教材・板書・宿題を、1画面に。 / 導入案内を見る / モーダル: 講師・学校 導入案内・『〜の方へ』0件・PC1280/スマホ390/360pxはみ出し0px)＋実Chrome E2E OK (FIX-184)")
+
+    # -----------------------------------------------------------------
+    # [G169] S3ヘッダー全幅メガシェルフ型ドロップダウン＆辞書全件データ修復(38,335語漢字見出し復元・自己反復/HTMLゴミ/TODO 0件)＋実Chrome E2E (FIX-185)
+    # -----------------------------------------------------------------
+    g169_issues = []
+    _app169 = read_text('app.html')
+    if _app169 != read_text('public/app.html') or _app169 != read_text('📱_日本語学習アプリ.html'):
+        g169_issues.append("app.html / public/app.html / 📱_日本語学習アプリ.html が不一致")
+    for _tok169 in ('.dp-hdr-main-wrap', 'max-width: 980px;', 'grid-template-columns: 190px 150px minmax(0, 1fr) 110px;'):
+        if _tok169 not in _app169:
+            g169_issues.append(f"app.html にS3全幅メガシェルフ必須CSS '{_tok169}' が欠落")
+
+    # Full audit of repaired database/dictionary_data.js (+public sync) and 64 shards
+    _djs_root169 = read_text('database/dictionary_data.js')
+    _djs_pub169 = read_text('public/database/dictionary_data.js')
+    if _djs_root169 != _djs_pub169:
+        g169_issues.append("database/dictionary_data.js と public/database/dictionary_data.js が不一致")
+    _dm169 = re.search(r'DICT_DATA\s*=\s*(\[[\s\S]*\])', _djs_root169)
+    if not _dm169:
+        g169_issues.append("database/dictionary_data.js の配列解析失敗")
+    else:
+        _dlist169 = json.loads(_dm169.group(1).rstrip().rstrip(';'))
+        _pat_hp169 = re.compile(r'^(?:\([0-9+,a-zA-Z]+\))?([\u3040-\u309f\u30a0-\u30ff\u4e00-\u9fff々〆ヶー・、，0-9０-９A-Za-z＆&]+)\[([a-z0-9|,\-]+|名|形|動|副|接|連|感|代|助|名形動自サ|形動|自サ|他サ|自五|他五|自一|他一)\](.+)$', re.I)
+        _pat_self169 = re.compile(r'^[\u3040-\u309f\u30a0-\u30ff\u4e00-\u9fff々〜・\s]+[（(][\u3040-\u309f\u30a0-\u30ffー・\s]+[）)]$')
+        _pat_ja169 = re.compile(r'[\u3040-\u309f\u30a0-\u30ff\u4e00-\u9fff々]')
+        _hp_cnt169 = 0
+        _self_cnt169 = 0
+        _todo_cnt169 = 0
+        _html_cnt169 = 0
+        _by_w169 = {}
+        for _e169 in _dlist169:
+            _w169 = _e169.get('w', '')
+            _ms169 = _e169.get('m') or []
+            _by_w169[_w169] = _e169
+            if not _ms169 and not _pat_ja169.search(_w169):
+                _html_cnt169 += 1
+            if _ms169:
+                _mm169 = _pat_hp169.match(str(_ms169[0]))
+                if _mm169 and _pat_ja169.search(_mm169.group(1)):
+                    _hp_cnt169 += 1
+                if all(_pat_self169.match(str(_x).strip()) for _x in _ms169):
+                    _self_cnt169 += 1
+                if any('TODO' in str(_x) for _x in _ms169):
+                    _todo_cnt169 += 1
+        if _hp_cnt169 > 0:
+            g169_issues.append(f"dictionary_data.js に未修復の漢字埋もれ(Head[pos])が {_hp_cnt169} 件残存")
+        if _self_cnt169 > 0:
+            g169_issues.append(f"dictionary_data.js に自己反復意味が {_self_cnt169} 件残存")
+        if _todo_cnt169 > 0:
+            g169_issues.append(f"dictionary_data.js にTODOゴミが {_todo_cnt169} 件残存")
+        if _html_cnt169 > 0:
+            g169_issues.append(f"dictionary_data.js にHTML/JSゴミが {_html_cnt169} 件残存")
+        for _req_w169 in ('愛犬', '愛犬家', '秋田犬', '犬釘', '犬小屋', '犬死に', '落とし物', '食べ放題', '押し付けがましい', '軍靴', '適当'):
+            _re169 = _by_w169.get(_req_w169)
+            if not _re169 or not _re169.get('r') or not _re169.get('m'):
+                g169_issues.append(f"必須修復語 '{_req_w169}' が欠落または読み/意味が空")
+        for _bad_hira169 in ('あいけん', 'あいけんか', 'あきたいぬ', 'いぬくぎ', 'いぬごや', 'いぬじに'):
+            if _bad_hira169 in _by_w169:
+                g169_issues.append(f"旧ひらがなバグ見出し '{_bad_hira169}' が残存")
+
+    # Audit all 64 shards (+public sync) for zero self-echo
+    import glob as _glob169
+    _shard_self169 = 0
+    _shard_unsynced169 = 0
+    _pat_self_sh169 = re.compile(r'^[\u3040-\u309f\u30a0-\u30ff\u4e00-\u9fff々〜・\s]+[（(][\u3040-\u309f\u30a0-\u30ffー・\s]+[）)]$')
+    for _sp169 in sorted(_glob169.glob(os.path.join(REPO_ROOT, 'database/dict_shards/core_*.json'))):
+        _rel_sp169 = os.path.relpath(_sp169, REPO_ROOT)
+        _pub_sp169 = os.path.join(REPO_ROOT, 'public', _rel_sp169)
+        with open(_sp169, 'r', encoding='utf-8') as _f169:
+            _raw_sp169 = _f169.read()
+        if not os.path.exists(_pub_sp169) or open(_pub_sp169, 'r', encoding='utf-8').read() != _raw_sp169:
+            _shard_unsynced169 += 1
+        _sd169 = json.loads(_raw_sp169)
+        for _sw169, _srec169 in _sd169.items():
+            if isinstance(_srec169, list) and len(_srec169) >= 2 and isinstance(_srec169[1], list) and _srec169[1]:
+                if all(_pat_self_sh169.match(str(_x).strip()) for _x in _srec169[1]):
+                    _shard_self169 += 1
+    if _shard_self169 > 0:
+        g169_issues.append(f"64シャードに自己反復意味が {_shard_self169} 件残存")
+    if _shard_unsynced169 > 0:
+        g169_issues.append(f"64シャードのうち {_shard_unsynced169} 件が public/ と不一致")
+
+    if CHROME_BIN and not g169_issues:
+        import http.server as _hs169, threading as _th169, html as _html169
+        _g169_app_inj = """<script>
+        window.__g169Errs = [];
+        window.addEventListener('error', (e) => window.__g169Errs.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          const waitReady = (tries) => {
+            if (typeof DICT_DATA === 'undefined' && tries < 40) { setTimeout(() => waitReady(tries + 1), 100); return; }
+            const out = { errs: window.__g169Errs, ok: false };
+            try {
+              localStorage.setItem('haku_dict_display_lang', 'en');
+              const inp = document.getElementById('dp-header-search-input');
+              inp.value = 'dog';
+              dpOnHeaderSearchInput();
+              setTimeout(() => {
+                try {
+                  const dd = document.getElementById('dp-dict-quick-dropdown');
+                  const rDd = dd ? dd.getBoundingClientRect() : null;
+                  const rows = dd ? Array.from(dd.querySelectorAll('.dp-qd-row')) : [];
+                  out.isOpen = !!(dd && dd.classList.contains('is-open'));
+                  out.ddWidth = rDd ? Math.round(rDd.width) : 0;
+                  out.winWidth = document.documentElement.clientWidth || window.innerWidth;
+                  out.ddLeft = rDd ? Math.round(rDd.left) : -1;
+                  out.ddRadius = dd ? getComputedStyle(dd).borderTopLeftRadius : '';
+                  out.words = rows.map(r => (r.querySelector('.dp-qd-word')?.textContent || r.querySelector('.dp-qd-mob-w')?.textContent || '').trim());
+                  out.hasNoPosJunk = rows.every(r => !/\[n\]|\[n\|vs\]/.test(r.textContent || ''));
+                  out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+                  out.ok = true;
+                } catch (e) { out.errs.push(String(e)); }
+                const d = document.createElement('div'); d.id = '__g169_app_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+              }, 350);
+            } catch (e) {
+              out.errs.push(String(e));
+              const d = document.createElement('div'); d.id = '__g169_app_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+            }
+          };
+          setTimeout(() => waitReady(0), 250);
+        });
+        </script>"""
+
+        _g169_dict_inj = """<script>
+        window.__g169DictErrs = [];
+        window.addEventListener('error', (e) => window.__g169DictErrs.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: window.__g169DictErrs, ok: false };
+            try {
+              localStorage.setItem('haku_dict_display_lang', 'en');
+              if (window.SmartDictionary) window.SmartDictionary.setPreferredLang('en');
+              quickSearch('dog');
+              const cards = Array.from(document.querySelectorAll('#dict-grid .dict-card'));
+              const words = cards.map(c => (c.querySelector('.dict-word')?.textContent || '').trim());
+              out.wordsSample = words.slice(0, 12);
+              out.hasKanjiDog = words.includes('犬') && (words.includes('愛犬') || words.includes('愛犬家') || words.includes('秋田犬'));
+              out.noBrokenHira = !words.includes('あいけん') && !words.includes('あきたいぬ') && !words.includes('いぬごや');
+              out.noPosBracketJunk = cards.slice(0, 20).every(c => !/\[n\]|\[n\|vs\]/.test(c.textContent || ''));
+              out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g169_dict_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 600);
+        });
+        </script>"""
+
+        class _G169Handler(_hs169.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                rel = path.split('?', 1)[0].lstrip('/')
+                return os.path.join(REPO_ROOT, rel)
+            def do_GET(self):
+                clean = self.path.split('?', 1)[0]
+                if clean == '/app.html':
+                    data = read_text('app.html').replace('</body>', _g169_app_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                if clean == '/dictionary.html':
+                    data = read_text('dictionary.html').replace('</body>', _g169_dict_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                super().do_GET()
+            def log_message(self, *args): pass
+
+        _srv169 = _hs169.ThreadingHTTPServer(('127.0.0.1', 0), _G169Handler)
+        _port169 = _srv169.server_address[1]
+        _th169.Thread(target=_srv169.serve_forever, daemon=True).start()
+        try:
+            for _ws169 in ('1280,820', '360,800'):
+                with tempfile.TemporaryDirectory() as _pd169:
+                    _r_app = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws169}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd169}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                         '--virtual-time-budget=6000', '--dump-dom', f'http://127.0.0.1:{_port169}/app.html?__e2e_test=1'],
+                        capture_output=True, text=True, timeout=30
+                    )
+                _ma = re.search(r'<div id="__g169_app_res__">([\s\S]*?)</div>', _r_app.stdout)
+                _ra = json.loads(_html169.unescape(_ma.group(1))) if _ma else None
+                if (not _ra or not _ra.get('ok') or _ra.get('errs')
+                    or not _ra.get('isOpen')
+                    or abs(_ra.get('ddWidth', 0) - _ra.get('winWidth', 0)) > 4
+                    or _ra.get('ddLeft', -1) != 0
+                    or _ra.get('ddRadius') != '0px'
+                    or not _ra.get('hasNoPosJunk')
+                    or _ra.get('overflow', 99) > 2):
+                    g169_issues.append(f"実Chrome E2E app.html(G169 {_ws169}): {_ra}")
+
+                with tempfile.TemporaryDirectory() as _pd169d:
+                    _r_dict = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws169}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd169d}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                         '--virtual-time-budget=6000', '--dump-dom', f'http://127.0.0.1:{_port169}/dictionary.html?__e2e_test=1'],
+                        capture_output=True, text=True, timeout=30
+                    )
+                _md = re.search(r'<div id="__g169_dict_res__">([\s\S]*?)</div>', _r_dict.stdout)
+                _rd = json.loads(_html169.unescape(_md.group(1))) if _md else None
+                if (not _rd or not _rd.get('ok') or _rd.get('errs')
+                    or not _rd.get('hasKanjiDog')
+                    or not _rd.get('noBrokenHira')
+                    or not _rd.get('noPosBracketJunk')
+                    or _rd.get('overflow', 99) > 2):
+                    g169_issues.append(f"実Chrome E2E dictionary.html(G169 {_ws169}): {_rd}")
+        finally:
+            _srv169.shutdown()
+
+    if g169_issues:
+        fail("G169: S3ヘッダー全幅メガシェルフ型＆辞書全件データ修復(漢字見出し復元・自己反復/HTMLゴミ/TODO 0件)＋実Chrome E2E (FIX-185)", "; ".join(g169_issues[:5]))
+    else:
+        ok("G169: S3ヘッダー全幅メガシェルフ型(width:100%/0px角四角/PC1280&スマホ360pxはみ出し0px)＆辞書全件修復(38,335語漢字見出し復元・DICT_DATA/64シャード自己反復0件・HTMLゴミ/TODO 0件・愛犬/秋田犬/犬小屋/犬釘/犬死に正規漢字表示)＋実Chrome E2E OK (FIX-185)")
 
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
