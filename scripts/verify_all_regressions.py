@@ -12266,6 +12266,110 @@ window.addEventListener('load', async () => {
         ok("G170: ログイン前LP 丸ボタン『Get / Started』・Point 02/04タブ自動順番押下・Point 03点滅カーソル入力→矢印クリック→3通り表示＆『大変申し訳ございません。〇分ほど遅れてしまいます。』・Point 05一斉0%→44/31/15/10%グラフ・Standard黄色(#F5C318)CTA・Comparison白文字(#FFFFFF+#F28C28+#F5C318)tabitoロゴ(PC1280/スマホ390pxはみ出し0px)＋実Chrome E2E OK (FIX-186)")
 
     # -----------------------------------------------------------------
+    # [G171] ログイン前LP ヘッダー検索ボタン撤去・ヒーロー写真4人全員表示(object-position:100% 50%)＆お茶移動PNG同期・Daily Picks切替2800ms短縮＋実Chrome E2E (FIX-187)
+    # -----------------------------------------------------------------
+    g171_issues = []
+    _pre171 = read_text('prelogin_draft.html')
+    if _pre171 != read_text('public/prelogin_draft.html'):
+        g171_issues.append("prelogin_draft.html と public/prelogin_draft.html が不一致")
+    _himg_r = os.path.join(REPO_ROOT, 'images/prelogin/shoji_master_final.png')
+    _himg_p = os.path.join(REPO_ROOT, 'public/images/prelogin/shoji_master_final.png')
+    if not os.path.exists(_himg_r) or not os.path.exists(_himg_p):
+        g171_issues.append("images/prelogin/shoji_master_final.png (またはpublic/) が欠落")
+    elif open(_himg_r, 'rb').read() != open(_himg_p, 'rb').read():
+        g171_issues.append("images/prelogin/shoji_master_final.png root↔public 不一致")
+    if 'hdr-search-btn' in _pre171:
+        g171_issues.append("prelogin_draft.html に削除指定の .hdr-search-btn が残存")
+    for _tok171 in (
+        'FIX-187',
+        'object-position: 100% 50%;',
+        'height: clamp(500px, 43.6vw, 640px);',
+        'const SK_CC_INTERVAL_MS = 2800;',
+    ):
+        if _tok171 not in _pre171:
+            g171_issues.append(f"prelogin_draft.html にFIX-187必須要素 '{_tok171}' が欠落")
+
+    if CHROME_BIN and not g171_issues:
+        import http.server as _hs171, threading as _th171, html as _html171
+        _g171_inj = """<script>
+        window.__g171Errs = [];
+        window.addEventListener('error', (e) => window.__g171Errs.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: window.__g171Errs, ok: false };
+            try {
+              localStorage.setItem('haku_teacher_session', 'true');
+              localStorage.setItem('haku_current_student_id', 'haku');
+              if (window.AppAuth) window.AppAuth.syncSessionFromStorage();
+              if (typeof syncPreloginTeacherAccess === 'function') syncPreloginTeacherAccess();
+
+              out.searchBtnCount = document.querySelectorAll('.hdr-search-btn').length;
+              const img = document.querySelector('.mix-hero-photo');
+              const cs = img ? getComputedStyle(img) : null;
+              out.heroObjPos = cs ? cs.objectPosition : '';
+              out.heroImgLoaded = !!(img && img.complete && img.naturalWidth >= 1400);
+              const heroEl = document.querySelector('.mix-hero');
+              out.heroH = heroEl ? Math.round(heroEl.getBoundingClientRect().height) : 0;
+              out.skIntervalMs = typeof SK_CC_INTERVAL_MS !== 'undefined' ? SK_CC_INTERVAL_MS : 0;
+              out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+              localStorage.clear();
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g171_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 500);
+        });
+        </script>"""
+        class _G171Handler(_hs171.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                rel = path.split('?', 1)[0].lstrip('/')
+                return os.path.join(REPO_ROOT, rel)
+            def do_GET(self):
+                clean = self.path.split('?', 1)[0]
+                if clean == '/prelogin_draft.html':
+                    raw = read_text('prelogin_draft.html')
+                    data = raw.replace('</body>', _g171_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200)
+                    self.send_header('Content-Type', 'text/html; charset=utf-8')
+                    self.send_header('Content-Length', str(len(data)))
+                    self.end_headers()
+                    self.wfile.write(data)
+                    return
+                super().do_GET()
+            def log_message(self, *args):
+                pass
+        _srv171 = _hs171.ThreadingHTTPServer(('127.0.0.1', 0), _G171Handler)
+        _port171 = _srv171.server_address[1]
+        _th171.Thread(target=_srv171.serve_forever, daemon=True).start()
+        try:
+            for _ws171 in ('1280,820', '390,844'):
+                _is_pc171 = _ws171.startswith('1280')
+                with tempfile.TemporaryDirectory() as _pd171:
+                    _r = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws171}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd171}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP api.fontshare.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                         '--virtual-time-budget=5000', '--dump-dom', f'http://127.0.0.1:{_port171}/prelogin_draft.html?__e2e_test=1'],
+                        capture_output=True, text=True, timeout=30
+                    )
+                _m = re.search(r'<div id="__g171_res__">([\s\S]*?)</div>', _r.stdout)
+                _res171 = json.loads(_html171.unescape(_m.group(1))) if _m else None
+                if (not _res171 or not _res171.get('ok') or _res171.get('errs')
+                    or _res171.get('searchBtnCount', 99) != 0
+                    or not _res171.get('heroImgLoaded')
+                    or not str(_res171.get('heroObjPos', '')).startswith('100%')
+                    or (_is_pc171 and not (500 <= _res171.get('heroH', 0) <= 640))
+                    or _res171.get('skIntervalMs') != 2800
+                    or _res171.get('overflow', 99) > 2):
+                    g171_issues.append(f"実Chrome E2E(G171 {_ws171}): {_res171}")
+        finally:
+            _srv171.shutdown()
+
+    if g171_issues:
+        fail("G171: ログイン前LP ヘッダー検索ボタン撤去・ヒーロー写真4人全員表示＆お茶移動・Daily Picks 2800ms短縮＋実Chrome E2E (FIX-187)", "; ".join(g171_issues[:5]))
+    else:
+        ok("G171: ログイン前LP ヘッダー検索ボタン(.hdr-search-btn)撤去・ヒーロー写真(shoji_master_final.png お茶位置修正＆object-position:100% 50%で右端黒人男性含む4人全員収容)・Daily Picks自動切替2800ms短縮(PC1280/スマホ390pxはみ出し0px)＋実Chrome E2E OK (FIX-187)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

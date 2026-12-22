@@ -1,7 +1,7 @@
 {
   "version": "2026-12-23",
-  "min_protected_fixes": 186,
-  "min_regression_checks": 199,
+  "min_protected_fixes": 187,
+  "min_regression_checks": 200,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1120,6 +1120,12 @@
       "category": "ログイン前LP(prelogin_draft.html) 丸ボタン『Get / Started』化・What You Can Do 2〜5全自動デモ演出・『I'll be a bit late』丁寧表現刷新・Standard黄色CTA・Comparison白文字tabitoロゴ化",
       "requirement": "prelogin_draft.html(+public/)およびimages/tabito_logo_white.svg(+public/)において以下をすべて満たすこと。①右下丸ボタン(.od-floating-entry)を上段『Get』／下段『Started』(白2段・aria-label=\"Get Started\")へ更新、②Point 02(LIFESTYLE PROFILE SWITCH)とPoint 04(3-LEVEL NEWS)は画面表示時にタブボタンを順番に自動押下(is-auto-press)し手動操作時は自動切替を停止すること、③Point 03(3-STYLE CONVERTER)は『I'll be a bit late』の丁寧・職場表現を『大変申し訳ございません。〇分ほど遅れてしまいます。』へ変更し、点滅カーソル入力→矢印カーソル(#p3DemoCursor)で『3通りに変換 →』クリック＋リップル→3通り順次表示の自動デモ(スクロール連動)を搭載すること、④Point 05(WEEKLY POLL PREVIEW)は0%から4本が一斉にグイーンと伸びるバー＆％カウントアップ演出(animatePollBarsFromZero)を搭載すること、⑤Plansの『スタンダードを選ぶ』ボタン(#planStandardCta)を黄色(#F5C318・濃紺文字)にすること、⑥Comparisonネイビー見出し列(<th class=\"col-main\">)を白文字tabitoロゴSVG(t/b/i/t/o:#FFFFFF・a:#F28C28・ピン:#F5C318 / data-logo=\"tabito-comparison\")にすること（PC1280/スマホ390pxはみ出し0px維持）",
       "automated_check": "verify_all_regressions.py:G170 (Static + White SVG Asset Check + PC 1280px & Mobile 390px Real Chrome Get/Started, P2/P4 Auto Tabs, P3 Typing+Cursor+Copy, P5 0%->Grow Bars, Yellow Standard CTA & White Comparison Logo E2E)"
+    },
+    {
+      "id": "FIX-187",
+      "category": "ログイン前LP(prelogin_draft.html) ヘッダー検索ボタン撤去・ヒーロー写真4人全員表示＆手前お茶移動・Daily Picks自動切替時間短縮(2.8秒)",
+      "requirement": "①prelogin_draft.html(+public/)のヘッダーから不要な丸型検索ボタン(.hdr-search-btn)を完全削除すること、②ヒーロー写真(images/prelogin/shoji_master_final.png + public/)の一番手前左にあった不自然なお茶を左の女性の本の前・タブレット前付近へ自然移動しつつ、.mix-heroのアスペクト比連動高さ(clamp(500px, 43.6vw, 640px))とobject-position: 100% 50%(モバイル100% 22%)により右端の黒人男性を含む4人全員が見切れずに表示され左テキストとも重ならないこと、③Daily Picks自動切替間隔(SK_CC_INTERVAL_MS)を3800ms→2800msへ短縮しテンポ良く流れること（PC1280/スマホ390pxはみ出し0px維持）",
+      "automated_check": "verify_all_regressions.py:G171 (Static + Hero PNG Sync + PC 1280px & Mobile 390px Real Chrome Zero Header Search Button, Hero Right-Anchored Framing & 2800ms Daily Picks Timer E2E)"
     }
   ]
 }

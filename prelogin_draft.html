@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <style>
     /* ============================================================
-       OFFICIAL NAVY DESIGN SYSTEM — tabito 公式ブランド版 (FIX-161 / FIX-162 / FIX-165 / FIX-170 / FIX-171 / FIX-172 / FIX-173 / FIX-180 / FIX-182 / FIX-183 / FIX-184 / FIX-186)
+       OFFICIAL NAVY DESIGN SYSTEM — tabito 公式ブランド版 (FIX-161 / FIX-162 / FIX-165 / FIX-170 / FIX-171 / FIX-172 / FIX-173 / FIX-180 / FIX-182 / FIX-183 / FIX-184 / FIX-186 / FIX-187)
        ============================================================ */
     :root {
       --brand: #2F4066;
@@ -270,13 +270,6 @@
     .hdr-nav a:hover::after { transform: scaleX(1); }
 
     .hdr-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-    .hdr-search-btn {
-      width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line);
-      background: var(--warm-gray); color: var(--brand-deep);
-      display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
-      transition: background 0.18s, color 0.18s, border-color 0.18s;
-    }
-    .hdr-search-btn:hover { background: var(--brand); color: var(--white); border-color: var(--brand); }
     .hdr-btn-login {
       border: 1.5px solid var(--brand); background: var(--white); color: var(--brand);
       padding: 8px 18px; border-radius: 9999px; font-size: 12.6px; font-weight: 700;
@@ -338,9 +331,9 @@
     .mix-hero {
       position: relative;
       margin-top: var(--hdr-h);
-      min-height: 580px;
-      height: calc(100vh - var(--hdr-h));
-      max-height: 680px;
+      min-height: 500px;
+      height: clamp(500px, 43.6vw, 640px);
+      max-height: 640px;
       width: 100%;
       overflow: hidden;
       background: #F6F8FB;
@@ -350,36 +343,36 @@
     }
     .mix-hero-photo {
       position: absolute; inset: 0; width: 100%; height: 100%;
-      object-fit: cover; object-position: 0% 50%; display: block;
+      object-fit: cover; object-position: 100% 50%; display: block;
     }
     .mix-hero-scrim {
       position: absolute; inset: 0;
       background: linear-gradient(
         90deg,
-        rgba(255, 255, 255, 0.66) 0%,
-        rgba(255, 255, 255, 0.42) 33%,
-        rgba(255, 255, 255, 0.08) 49%,
-        rgba(255, 255, 255, 0.0) 58%
+        rgba(255, 255, 255, 0.56) 0%,
+        rgba(255, 255, 255, 0.28) 28%,
+        rgba(255, 255, 255, 0.04) 40%,
+        rgba(255, 255, 255, 0.0) 47%
       );
       pointer-events: none;
     }
     .mix-hero-inner {
-      position: relative; z-index: 3; width: 100%; max-width: 1340px; margin: 0 auto; padding: 20px 44px 28px;
+      position: relative; z-index: 3; width: 100%; max-width: 1440px; margin: 0 auto; padding: 16px 38px 24px;
     }
-    .mix-hero-left { max-width: 580px; }
+    .mix-hero-left { max-width: 470px; }
     .od-hero-h1 {
       font-family: "Chillax", "Montserrat", sans-serif;
       font-weight: 600;
-      font-size: clamp(46px, 4.65vw, 64px);
-      line-height: 1.06;
+      font-size: clamp(38px, 3.65vw, 56px);
+      line-height: 1.07;
       color: var(--brand-deep);
       letter-spacing: -0.028em;
-      text-shadow: 0 2px 26px rgba(255, 255, 255, 0.96);
+      text-shadow: 0 2px 24px rgba(255, 255, 255, 0.94);
     }
     .od-hero-h1 .hero-line { display: block; white-space: nowrap; }
     .mix-hero-lead {
-      margin-top: 22px; font-size: 13.8px; line-height: 1.92; letter-spacing: 0.01em; color: #1B2332; font-weight: 600;
-      text-shadow: 0 1px 16px rgba(255, 255, 255, 0.96);
+      margin-top: 18px; font-size: 13.2px; line-height: 1.88; letter-spacing: 0.01em; color: #1B2332; font-weight: 600;
+      text-shadow: 0 1px 14px rgba(255, 255, 255, 0.94);
     }
     .mix-hero-lead strong {
       font-family: "Chillax", "Montserrat", sans-serif;
@@ -387,14 +380,14 @@
     }
 
     .od-phrase-box {
-      margin-top: 26px; max-width: 500px;
+      margin-top: 22px; max-width: 472px;
       background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px);
-      border: 2px solid var(--brand-deep); border-radius: 9999px; padding: 6px 6px 6px 20px;
+      border: 2px solid var(--brand-deep); border-radius: 9999px; padding: 6px 6px 6px 18px;
       display: flex; align-items: center; gap: 8px; box-shadow: 0 14px 32px rgba(0, 0, 0, 0.10);
     }
     .od-phrase-box input {
       flex: 1; border: none; outline: none; background: transparent;
-      font-size: 13.5px; color: var(--black); font-family: inherit; min-width: 0;
+      font-size: 12.5px; color: var(--black); font-family: inherit; min-width: 0;
     }
     .od-phrase-box input::placeholder { color: #758096; }
     .od-phrase-result {
@@ -882,7 +875,7 @@
       .od-8grid, .od-lesson-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 900px) {
-      .hdr-nav, .hdr-search-btn { display: none; }
+      .hdr-nav { display: none; }
       .point-card, .od-courses-grid, .od-teacher-band { grid-template-columns: 1fr; gap: 26px; }
       .od-course-card.is-featured { transform: none; }
     }
@@ -923,7 +916,7 @@
       .hdr-btn-start { padding: 4px 5px 4px 10px; font-size: 10.5px; gap: 5px; }
       .hdr-btn-start .cta-orb { width: 20px; height: 20px; font-size: 10px; }
       .mix-hero { min-height: 0; height: auto; max-height: none; display: flex; flex-direction: column; align-items: stretch; background: var(--white); }
-      .mix-hero-photo { position: relative; inset: auto; width: 100%; height: 220px; object-fit: cover; object-position: 78% 22%; }
+      .mix-hero-photo { position: relative; inset: auto; width: 100%; height: 220px; object-fit: cover; object-position: 100% 22%; }
       .mix-hero-scrim { display: none; }
       .mix-hero-inner { padding: 24px 18px 28px; }
       .od-hero-h1 { font-size: 36px; text-shadow: none; }
@@ -1030,9 +1023,6 @@
         </nav>
 
         <div class="hdr-actions">
-          <button type="button" class="hdr-search-btn" title="ことばを調べる" onclick="document.getElementById('mixPhraseIn').focus()">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          </button>
           <button type="button" class="hdr-btn-login hdr-login-btn" onclick="openPreloginAuthModal('login')">ログイン</button>
           <button type="button" class="hdr-btn-start" onclick="openPreloginAuthModal('signup')">
             <span>無料ではじめる</span>
@@ -1982,11 +1972,12 @@
       document.querySelectorAll('#skCcDots .sk-cc-dot-core').forEach((d, idx) => d.classList.toggle('is-active', idx === realIdx));
     }
 
+    const SK_CC_INTERVAL_MS = 2800;
     function startSkCcTimer() {
       if (skCcTimer) clearInterval(skCcTimer);
       skCcTimer = setInterval(() => {
         if (!window._skCcHover && !document.hidden) shiftSkCards(1);
-      }, 3800);
+      }, SK_CC_INTERVAL_MS);
     }
 
     function shiftSkCards(dir) {
