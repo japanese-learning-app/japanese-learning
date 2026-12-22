@@ -441,6 +441,11 @@
   }
 
   function injectStoredEntriesIntoDictData() {
+    // 辞書未検索のページでは9万語インデックスを初回起動時に回さず遅延構築する（メインスレッド停止防止 FIX-176）
+    if (_byWord.size === 0) {
+      _indexedBaseLen = -1;
+      return;
+    }
     ensureIndex();
     const stored = loadAutoAddedEntries();
     for (let i = stored.length - 1; i >= 0; i--) {
@@ -1455,11 +1460,17 @@
   }
 
   // ---- Auto-init ----
+  function isDedicatedDictionaryPage() {
+    try {
+      return !!(typeof window !== 'undefined' && window.location && /\/dictionary\.html$/i.test(window.location.pathname || ''));
+    } catch (e) { return false; }
+  }
+
   function initAutoDict() {
     injectStoredEntriesIntoDictData();
-    // Preload ONLY the active student's chosen language pack (1 file, cached by browser!)
+    // 3.6〜6.4MB の多言語辞書パックは辞書専用ページ以外は検索・翻訳時にオンデマンド読込する (FIX-176)
     const activeLang = getActiveStudentLang();
-    if (activeLang !== 'en' && !isE2ESandbox()) {
+    if (activeLang !== 'en' && !isE2ESandbox() && isDedicatedDictionaryPage()) {
       setTimeout(() => loadLanguagePack(activeLang), 250);
     }
     setTimeout(pullAutoDictFromCloud, 800);
@@ -1467,7 +1478,7 @@
       window.AppAuth.onAuthStateChanged(function () {
         _cloudLoadedForStudent = null;
         const nextLang = getActiveStudentLang();
-        if (nextLang !== 'en' && !isE2ESandbox()) loadLanguagePack(nextLang);
+        if (nextLang !== 'en' && !isE2ESandbox() && isDedicatedDictionaryPage()) loadLanguagePack(nextLang);
         setTimeout(pullAutoDictFromCloud, 400);
       });
     }

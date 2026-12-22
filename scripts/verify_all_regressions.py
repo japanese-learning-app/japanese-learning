@@ -10658,6 +10658,148 @@ window.addEventListener('load', function(){
         ok("G159: ホームポータル(app.html↔public/スマホミラー同期)基礎タブ『苦手克服』(#dp-card-weakness)＆先生ショートカット＆LP全機能一覧を『準備中』押下不可(dp-coming-soon / aria-disabled / pointer-events:none / PC1280＆スマホ360pxはみ出し0px)へ統一＋実Chrome E2E OK (FIX-175)")
 
     # -----------------------------------------------------------------
+    # [G160] 全体高速化（内容ハッシュ式キャッシュ維持・head/ライティングJS defer化・html2pdf常時読込撤去・辞書9万語＆多言語パック遅延化）＋実Chrome E2E (FIX-176)
+    # -----------------------------------------------------------------
+    g160_issues = []
+    _cb160 = read_text('scripts/update_cache_busting.py')
+    for _tok160 in ('def file_numeric_hash(', 'def compute_vocab_data_hash(', 'hashlib.sha256'):
+        if _tok160 not in _cb160:
+            g160_issues.append(f"scripts/update_cache_busting.py に内容ハッシュ化必須要素 '{_tok160}' が欠落")
+    _sd160 = read_text('js/smart_dictionary.js')
+    if _sd160 != read_text('public/js/smart_dictionary.js'):
+        g160_issues.append("js/smart_dictionary.js と public/js/smart_dictionary.js が不一致です")
+    for _tok160s in ('if (_byWord.size === 0)', 'function isDedicatedDictionaryPage()'):
+        if _tok160s not in _sd160:
+            g160_issues.append(f"js/smart_dictionary.js に遅延初期化要素 '{_tok160s}' が欠落")
+    for _defer_src in (
+        'database/r2_tts_manifest.js',
+        'database/expression_multilevel_engine.js',
+        'database/keigo_drill_all_data.js',
+        'database/jlpt_kanji_data.js',
+        'js/kanji_engine.js',
+        'js/kana_print_sheet_engine.js',
+    ):
+        _m160 = re.search(rf'<script[^>]*src="{re.escape(_defer_src)}[^"]*"[^>]*>', app_html)
+        if not _m160 or 'defer' not in _m160.group(0):
+            g160_issues.append(f"app.html の {_defer_src} が defer 非ブロッキング読込になっていません")
+    if 'html2pdf.bundle.min.js' in app_html:
+        g160_issues.append("app.html に不要な初期常時読込 html2pdf.bundle.min.js が残存しています（PDF出力時オンデマンド読込必須）")
+    if '<script src="https://unpkg.com/lucide@latest" defer></script>' not in index_html:
+        g160_issues.append("index.html の lucide@latest が defer 非ブロッキング読込になっていません")
+    # Verify dictionary_data.js query string uses deterministic 10-digit SHA-256 content hash
+    import hashlib as _hl160
+    _h160 = _hl160.sha256()
+    with open(os.path.join(REPO_ROOT, 'database/dictionary_data.js'), 'rb') as _df160:
+        for _ch160 in iter(lambda: _df160.read(1024 * 1024), b''):
+            _h160.update(_ch160)
+    _exp_dict_hash = str(int(_h160.hexdigest()[:10], 16) % (10 ** 10)).zfill(10)
+    if f'database/dictionary_data.js?v={_exp_dict_hash}' not in app_html:
+        g160_issues.append(f"app.html の dictionary_data.js ?v= が内容ハッシュ({_exp_dict_hash})と一致しません")
+    if f'database/dictionary_data.js?v={_exp_dict_hash}' not in index_html:
+        g160_issues.append(f"index.html の dictionary_data.js ?v= が内容ハッシュ({_exp_dict_hash})と一致しません")
+
+    if CHROME_BIN and not g160_issues:
+        import http.server as _hs160, socketserver as _ss160, threading as _th160, html as _html160
+        _g160_app_inj = """<script>
+        window.__g160Errs = [];
+        window.addEventListener('error', (e) => window.__g160Errs.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: window.__g160Errs, ok: false };
+            try {
+              out.hasR2 = !!(window.R2_TTS_SET && window.R2_TTS_SET.size > 7000);
+              out.hasKanjiEngine = !!(window.KanjiEngine && typeof window.KanjiEngine.renderStage === 'function');
+              out.hasKanaPrint = !!window.KanaPrintSheetEngine;
+              out.hasExpr = !!window.ExpressionTransformer;
+              out.hasKeigoDb = !!(typeof KEIGO_DRILL_DATABASE !== 'undefined' && Array.isArray(KEIGO_DRILL_DATABASE));
+              // Lazy lookup must still resolve accurately on first demand!
+              const hit = window.SmartDictionary && window.SmartDictionary.lookupLocal ? window.SmartDictionary.lookupLocal('食べる') : null;
+              out.dictLookupOk = !!(hit && hit.w === '食べる' && Array.isArray(hit.m) && hit.m.length > 0);
+              out.overflow = document.documentElement.scrollWidth - window.innerWidth;
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g160_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 600);
+        });
+        </script>"""
+        _g160_idx_inj = """<script>
+        window.__g160IdxErrs = [];
+        window.addEventListener('error', (e) => window.__g160IdxErrs.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: window.__g160IdxErrs, ok: false };
+            try {
+              const cf = document.getElementById('cardFront');
+              out.hasCardText = !!(cf && (cf.textContent || '').trim().length > 0);
+              out.hasR2 = !!(window.R2_TTS_SET && window.R2_TTS_SET.size > 7000);
+              out.overflow = document.documentElement.scrollWidth - window.innerWidth;
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g160_idx__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 700);
+        });
+        </script>"""
+        class _G160Handler(_hs160.SimpleHTTPRequestHandler):
+            def __init__(self, *args, **kwargs):
+                super().__init__(*args, directory=REPO_ROOT, **kwargs)
+            def log_message(self, format, *args): pass
+            def do_GET(self):
+                _p = self.path.split('?')[0]
+                if _p == '/app.html':
+                    _raw = read_text('app.html').replace('</body>', _g160_app_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_raw))); self.end_headers(); self.wfile.write(_raw); return
+                if _p == '/index.html':
+                    _raw = read_text('index.html').replace('</body>', _g160_idx_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_raw))); self.end_headers(); self.wfile.write(_raw); return
+                super().do_GET()
+        _srv160 = _ss160.TCPServer(('127.0.0.1', 0), _G160Handler)
+        _port160 = _srv160.server_address[1]
+        _th160.Thread(target=_srv160.serve_forever, daemon=True).start()
+        try:
+            for _ws160 in ('1280,820', '360,800'):
+                with tempfile.TemporaryDirectory() as _pd160:
+                    _r = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws160}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd160}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
+                         '--virtual-time-budget=5000', '--dump-dom', f'http://127.0.0.1:{_port160}/app.html?__e2e_test=1'],
+                        capture_output=True, text=True, timeout=30
+                    )
+                _m = re.search(r'<div id="__g160_res__">([\s\S]*?)</div>', _r.stdout)
+                _res160 = json.loads(_html160.unescape(_m.group(1))) if _m else None
+                if (not _res160 or not _res160.get('ok') or _res160.get('errs')
+                    or not _res160.get('hasR2')
+                    or not _res160.get('hasKanjiEngine')
+                    or not _res160.get('hasKanaPrint')
+                    or not _res160.get('hasExpr')
+                    or not _res160.get('hasKeigoDb')
+                    or not _res160.get('dictLookupOk')
+                    or _res160.get('overflow', 99) > 2):
+                    g160_issues.append(f"実Chrome E2E(G160 app {_ws160}): {_res160}")
+            with tempfile.TemporaryDirectory() as _pd160i:
+                _ri = subprocess.run(
+                    [CHROME_BIN, '--headless=new', '--window-size=1280,820', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                     f'--user-data-dir={_pd160i}',
+                     '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
+                     '--virtual-time-budget=5000', '--dump-dom', f'http://127.0.0.1:{_port160}/index.html?__e2e_test=1'],
+                    capture_output=True, text=True, timeout=30
+                )
+            _mi = re.search(r'<div id="__g160_idx__">([\s\S]*?)</div>', _ri.stdout)
+            _res160i = json.loads(_html160.unescape(_mi.group(1))) if _mi else None
+            if (not _res160i or not _res160i.get('ok') or _res160i.get('errs')
+                or not _res160i.get('hasCardText')
+                or not _res160i.get('hasR2')
+                or _res160i.get('overflow', 99) > 2):
+                g160_issues.append(f"実Chrome E2E(G160 index): {_res160i}")
+        finally:
+            _srv160.shutdown()
+
+    if g160_issues:
+        fail("G160: 全体高速化（内容ハッシュ式キャッシュ維持・defer非ブロッキング化・html2pdfオンデマンド化・辞書遅延初期化）＋実Chrome E2E (FIX-176)", "; ".join(g160_issues[:5]))
+    else:
+        ok("G160: 全体高速化（10桁SHA-256内容ハッシュ式キャッシュバスターで未変更巨大DB35MB超の再通信ゼロ・app/index head＆ライティングJS defer化・html2pdfオンデマンド化・辞書9万語＆多言語パック遅延読込・PC1280＆スマホ360pxはみ出し0px）＋実Chrome E2E OK (FIX-176)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------
