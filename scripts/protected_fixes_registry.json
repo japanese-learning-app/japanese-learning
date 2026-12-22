@@ -1,7 +1,7 @@
 {
   "version": "2026-12-23",
-  "min_protected_fixes": 187,
-  "min_regression_checks": 200,
+  "min_protected_fixes": 188,
+  "min_regression_checks": 201,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1126,6 +1126,12 @@
       "category": "ログイン前LP(prelogin_draft.html) ヘッダー検索ボタン撤去・ヒーロー写真4人全員表示＆手前お茶移動・Daily Picks自動切替時間短縮(2.8秒)",
       "requirement": "①prelogin_draft.html(+public/)のヘッダーから不要な丸型検索ボタン(.hdr-search-btn)を完全削除すること、②ヒーロー写真(images/prelogin/shoji_master_final.png + public/)の一番手前左にあった不自然なお茶を左の女性の本の前・タブレット前付近へ自然移動しつつ、.mix-heroのアスペクト比連動高さ(clamp(500px, 43.6vw, 640px))とobject-position: 100% 50%(モバイル100% 22%)により右端の黒人男性を含む4人全員が見切れずに表示され左テキストとも重ならないこと、③Daily Picks自動切替間隔(SK_CC_INTERVAL_MS)を3800ms→2800msへ短縮しテンポ良く流れること（PC1280/スマホ390pxはみ出し0px維持）",
       "automated_check": "verify_all_regressions.py:G171 (Static + Hero PNG Sync + PC 1280px & Mobile 390px Real Chrome Zero Header Search Button, Hero Right-Anchored Framing & 2800ms Daily Picks Timer E2E)"
+    },
+    {
+      "id": "FIX-188",
+      "category": "ログイン前LP(prelogin_draft.html) Point 05アンケート0%→一斉グイーングラフ実スクロール発火修正＆Point 04ハイライト注記削除＆箇条書き『＆クイズ』変更",
+      "requirement": "①prelogin_draft.html(+public/)のPoint 05(WEEKLY POLL PREVIEW)でグラフ本体(#pollOptions)が画面内42%以上見えた瞬間に、別フレームでCSSトランジション(1.35s cubic-bezier(0.22, 1, 0.36, 1))を確定してから0%→44%/31%/15%/10%へ一斉にグイーンと伸びる実スクロール連動(checkPollViewportTrigger + IntersectionObserver + scroll + 画面外で0%リセット再再生対応)を確実に動作させること、②Point 04のニュース枠(#newsEdBoxおよびpickNews())から『※ ハイライト＝あなたの保存単語（クイズ3問・朗読音声つき）』を完全削除し、左側箇条書きを『やさしい〜上級の毎日1分ニュース＆クイズ』へ変更すること（PC1280/スマホ390pxはみ出し0px維持）",
+      "automated_check": "verify_all_regressions.py:G172 (Static + PC 1280px & Mobile 390px Real Chrome Live Scroll-Into-View Poll 0%->Grow->Reset & Point 04 Copy Cleanup E2E)"
     }
   ]
 }

@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <style>
     /* ============================================================
-       OFFICIAL NAVY DESIGN SYSTEM — tabito 公式ブランド版 (FIX-161 / FIX-162 / FIX-165 / FIX-170 / FIX-171 / FIX-172 / FIX-173 / FIX-180 / FIX-182 / FIX-183 / FIX-184 / FIX-186 / FIX-187)
+       OFFICIAL NAVY DESIGN SYSTEM — tabito 公式ブランド版 (FIX-161 / FIX-162 / FIX-165 / FIX-170 / FIX-171 / FIX-172 / FIX-173 / FIX-180 / FIX-182 / FIX-183 / FIX-184 / FIX-186 / FIX-187 / FIX-188)
        ============================================================ */
     :root {
       --brand: #2F4066;
@@ -677,7 +677,7 @@
     .poll-options { display: flex; flex-direction: column; gap: 9px; }
     .poll-opt { position: relative; width: 100%; border: 1.5px solid #CFD8E8; background: #FFFFFF; padding: 11px 14px; cursor: pointer; font-family: inherit; text-align: left; overflow: hidden; }
     .poll-opt:hover { border-color: var(--orig-navy); }
-    .poll-bar-bg { position: absolute; top: 0; left: 0; bottom: 0; width: 0%; background: #D7DFE9; transition: width 1.12s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.28s ease; z-index: 1; will-change: width; }
+    .poll-bar-bg { position: absolute; top: 0; left: 0; bottom: 0; width: 0%; background: #D7DFE9; transition: width 1.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.28s ease; z-index: 1; will-change: width; }
     .poll-opt.is-top .poll-bar-bg { background: #FFF0A6; }
     .poll-opt-inner { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13.5px; font-weight: 800; color: var(--orig-navy); }
     .poll-pct { font-size: 13px; font-weight: 800; color: var(--orig-navy); min-width: 42px; text-align: right; }
@@ -1359,7 +1359,7 @@
                 3レベル切替の毎日ニュースに、マイリストの単語が光って登場。コラムやYouTube動画と連動し、読む・聞くが毎日続きます。
               </p>
               <ul class="point-sublist">
-                <li><span>やさしい〜上級の毎日1分ニュース＆マイ語ハイライト <span class="soon-tag">準備中</span></span></li>
+                <li><span>やさしい〜上級の毎日1分ニュース＆クイズ <span class="soon-tag">準備中</span></span></li>
                 <li><span>「了解 vs 承知」などリアルな使い分けコラム <span class="soon-tag">準備中</span></span></li>
                 <li><span>スキマ時間に聞き流せるYouTube連動動画 <span class="soon-tag">準備中</span></span></li>
               </ul>
@@ -1380,7 +1380,6 @@
                   <div style="font-size:14.2px;line-height:1.95;color:var(--orig-ink);font-weight:600;">
                     ことしの冬、京都で<span class="news-hl">あたたかい</span>うどんや抹茶スイーツが人気です。たくさんの<span class="news-hl">旅行客</span>が冬の景色を<span class="news-hl">楽しんで</span>います。
                   </div>
-                  <div style="margin-top:8px;font-size:11.5px;color:var(--orig-muted);">※ ハイライト＝あなたの保存単語（クイズ3問・朗読音声つき）</div>
                 </div>
                 <div class="media-link-row">
                   <div class="media-mini-card">
@@ -2616,7 +2615,7 @@
       if (box && newsMap[lv]) {
         box.classList.add('is-switching');
         void box.offsetWidth;
-        box.innerHTML = `<div style="font-size:11px;font-weight:800;color:var(--orig-note);margin-bottom:6px;">今日の1分ニュース｜冬の京都・あったかグルメ特集</div><div style="font-size:14.2px;line-height:1.95;color:var(--orig-ink);font-weight:600;">${newsMap[lv]}</div><div style="margin-top:8px;font-size:11.5px;color:var(--orig-muted);">※ ハイライト＝あなたの保存単語（クイズ3問・朗読音声つき）</div>`;
+        box.innerHTML = `<div style="font-size:11px;font-weight:800;color:var(--orig-note);margin-bottom:6px;">今日の1分ニュース｜冬の京都・あったかグルメ特集</div><div style="font-size:14.2px;line-height:1.95;color:var(--orig-ink);font-weight:600;">${newsMap[lv]}</div>`;
         box.classList.remove('is-switching');
       }
     }
@@ -2650,14 +2649,30 @@
       }, { threshold: 0.25 }).observe(p4CardEl);
     }
 
-    // Point 05 Poll (+ Simultaneous 0% -> Target Bar Sweep Animation / FIX-186)
+    // Point 05 Poll (+ Reliable Viewport-Entry 0% -> Simultaneous Target Bar Sweep / FIX-186 / FIX-188)
     const pollCounts = [56, 40, 19, 13];
     const pollNames = ['1. ラーメン', '2. お寿司', '3. お好み焼き・たこ焼き', '4. 抹茶スイーツ'];
     let pollAnimId = 0;
     let pollUserVoted = false;
+    let pollWasInView = false;
 
-    function pollEaseOutExpo(t) {
-      return t >= 1 ? 1 : 1 - Math.pow(2, -10 * t);
+    function pollEaseOutQuart(t) {
+      return t >= 1 ? 1 : 1 - Math.pow(1 - t, 4);
+    }
+    function resetPollBarsToZero() {
+      const opts = Array.from(document.querySelectorAll('#pollOptions .poll-opt'));
+      const statusEl = document.getElementById('pollStatusTxt');
+      if (!opts.length) return;
+      pollAnimId++;
+      const maxVal = Math.max(...pollCounts);
+      opts.forEach((b, i) => {
+        const bar = b.querySelector('.poll-bar-bg');
+        const pct = b.querySelector('.poll-pct');
+        b.classList.toggle('is-top', pollCounts[i] === maxVal);
+        if (bar) { bar.style.transition = 'none'; bar.style.width = '0%'; }
+        if (pct) pct.textContent = '0%';
+      });
+      if (statusEl) statusEl.textContent = '投票 0件';
     }
     function animatePollBarsFromZero() {
       const opts = Array.from(document.querySelectorAll('#pollOptions .poll-opt'));
@@ -2668,6 +2683,7 @@
       const maxVal = Math.max(...pollCounts);
       const targets = pollCounts.map(c => Math.round((c / total) * 100));
 
+      // Step 1: Snap cleanly to 0% & commit layout on every bar
       opts.forEach((b, i) => {
         const bar = b.querySelector('.poll-bar-bg');
         const pct = b.querySelector('.poll-pct');
@@ -2676,43 +2692,66 @@
         if (pct) pct.textContent = '0%';
       });
       if (statusEl) statusEl.textContent = '投票 0件';
-      void opts[0].offsetWidth;
+      opts.forEach((b) => { const bar = b.querySelector('.poll-bar-bg'); if (bar) void bar.getBoundingClientRect(); });
 
-      setTimeout(() => {
+      // Step 2: Re-enable CSS transition on a separate frame BEFORE changing width (Safari/Chrome safe)
+      requestAnimationFrame(() => {
         if (myId !== pollAnimId) return;
-        const startAt = performance.now();
-        const duration = 1120;
-        opts.forEach((b, i) => {
+        opts.forEach((b) => {
           const bar = b.querySelector('.poll-bar-bg');
           if (bar) {
             bar.style.transition = '';
-            bar.style.width = targets[i] + '%';
+            void bar.getBoundingClientRect();
           }
         });
-        function tick(now) {
+        setTimeout(() => {
           if (myId !== pollAnimId) return;
-          const t = Math.max(0, Math.min(1, (now - startAt) / duration));
-          const eased = pollEaseOutExpo(t);
+          const startAt = performance.now();
+          const duration = 1350;
           opts.forEach((b, i) => {
-            const pct = b.querySelector('.poll-pct');
-            if (pct) pct.textContent = Math.round(targets[i] * eased) + '%';
+            const bar = b.querySelector('.poll-bar-bg');
+            if (bar) bar.style.width = targets[i] + '%';
           });
-          if (statusEl) statusEl.textContent = `投票 ${Math.round(total * eased)}件`;
-          if (t < 1) requestAnimationFrame(tick);
-        }
-        requestAnimationFrame(tick);
-      }, 90);
-    }
-    const p5CardEl = document.getElementById('point05Card');
-    if (p5CardEl) {
-      new IntersectionObserver((entries) => {
-        entries.forEach(e => {
-          if (e.isIntersecting && !pollUserVoted) {
-            animatePollBarsFromZero();
+          function tick(now) {
+            if (myId !== pollAnimId) return;
+            const t = Math.max(0, Math.min(1, (now - startAt) / duration));
+            const eased = pollEaseOutQuart(t);
+            opts.forEach((b, i) => {
+              const pct = b.querySelector('.poll-pct');
+              if (pct) pct.textContent = Math.round(targets[i] * eased) + '%';
+            });
+            if (statusEl) statusEl.textContent = `投票 ${Math.round(total * eased)}件`;
+            if (t < 1) requestAnimationFrame(tick);
           }
-        });
-      }, { threshold: 0.25 }).observe(p5CardEl);
+          requestAnimationFrame(tick);
+        }, 110);
+      });
     }
+    function checkPollViewportTrigger() {
+      if (pollUserVoted || !document.body.classList.contains('prelogin-unlocked')) return;
+      const pollEl = document.getElementById('pollOptions');
+      if (!pollEl) return;
+      const r = pollEl.getBoundingClientRect();
+      const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+      const visH = Math.min(r.bottom, vh) - Math.max(r.top, 0);
+      const ratio = r.height > 0 ? (visH / r.height) : 0;
+      const inView = ratio >= 0.42;
+      const outView = (r.bottom <= 0 || r.top >= vh);
+      if (inView && !pollWasInView) {
+        pollWasInView = true;
+        animatePollBarsFromZero();
+      } else if (outView && pollWasInView) {
+        pollWasInView = false;
+        resetPollBarsToZero();
+      }
+    }
+    const pollOptsEl = document.getElementById('pollOptions');
+    if (pollOptsEl) {
+      new IntersectionObserver(() => {
+        checkPollViewportTrigger();
+      }, { threshold: [0, 0.45, 0.75] }).observe(pollOptsEl);
+    }
+    window.addEventListener('scroll', checkPollViewportTrigger, { passive: true });
 
     function votePoll(idx) {
       pollUserVoted = true;
@@ -2885,6 +2924,9 @@
         if (typeof initSkCarousel === 'function') {
           requestAnimationFrame(() => initSkCarousel());
           setTimeout(() => positionSkCarousel(false), 120);
+        }
+        if (typeof checkPollViewportTrigger === 'function') {
+          setTimeout(() => checkPollViewportTrigger(), 260);
         }
         if (!wasUnlocked) {
           playLogoOpening();

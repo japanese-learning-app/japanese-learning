@@ -12370,6 +12370,128 @@ window.addEventListener('load', async () => {
         ok("G171: ログイン前LP ヘッダー検索ボタン(.hdr-search-btn)撤去・ヒーロー写真(shoji_master_final.png お茶位置修正＆object-position:100% 50%で右端黒人男性含む4人全員収容)・Daily Picks自動切替2800ms短縮(PC1280/スマホ390pxはみ出し0px)＋実Chrome E2E OK (FIX-187)")
 
     # -----------------------------------------------------------------
+    # [G172] ログイン前LP Point 05アンケート実スクロール0%→一斉グイーングラフ発火＆画面外リセット＋Point 04ハイライト注記削除＆『＆クイズ』変更＋実Chrome E2E (FIX-188)
+    # -----------------------------------------------------------------
+    g172_issues = []
+    _pre172 = read_text('prelogin_draft.html')
+    if _pre172 != read_text('public/prelogin_draft.html'):
+        g172_issues.append("prelogin_draft.html と public/prelogin_draft.html が不一致")
+    for _tok172 in (
+        'FIX-188',
+        'function checkPollViewportTrigger(',
+        'function resetPollBarsToZero(',
+        'やさしい〜上級の毎日1分ニュース＆クイズ',
+    ):
+        if _tok172 not in _pre172:
+            g172_issues.append(f"prelogin_draft.html にFIX-188必須要素 '{_tok172}' が欠落")
+    for _ban172 in (
+        '※ ハイライト＝あなたの保存単語（クイズ3問・朗読音声つき）',
+        'やさしい〜上級の毎日1分ニュース＆マイ語ハイライト',
+    ):
+        if _ban172 in _pre172:
+            g172_issues.append(f"prelogin_draft.html に削除指定文言 '{_ban172}' が残存")
+
+    if CHROME_BIN and not g172_issues:
+        import http.server as _hs172, threading as _th172, html as _html172
+        _g172_inj = """<script>
+        window.__g172Errs = [];
+        window.addEventListener('error', (e) => window.__g172Errs.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: window.__g172Errs, ok: false };
+            try {
+              localStorage.setItem('haku_teacher_session', 'true');
+              localStorage.setItem('haku_current_student_id', 'haku');
+              if (window.AppAuth) window.AppAuth.syncSessionFromStorage();
+              if (typeof syncPreloginTeacherAccess === 'function') syncPreloginTeacherAccess();
+
+              // 1. Point 04 copy check (both initial & after tab switch)
+              const p4Text = document.getElementById('point04Card')?.textContent || '';
+              out.p4HasQuizBullet = p4Text.includes('やさしい〜上級の毎日1分ニュース＆クイズ');
+              out.p4NoHighlightNoteInit = !p4Text.includes('※ ハイライト＝あなたの保存単語');
+              pickNews('mid', document.querySelector('#p4Tabs .ed-tab[data-news-key="mid"]'), true);
+              out.p4NoHighlightNoteAfter = !(document.getElementById('newsEdBox')?.textContent || '').includes('※ ハイライト＝あなたの保存単語');
+
+              // 2. Point 05 poll starts at 0% at top of page, then auto-triggers on real scroll to #pollOptions
+              const bars = Array.from(document.querySelectorAll('#pollOptions .poll-bar-bg'));
+              out.initWidthsZero = bars.every(b => b.style.width === '0%' || b.style.width === '');
+              const pollEl = document.getElementById('pollOptions');
+              const rect = pollEl.getBoundingClientRect();
+              window.scrollTo({ top: Math.max(0, rect.top + window.scrollY - Math.round(window.innerHeight * 0.35)), behavior: 'instant' });
+              window.dispatchEvent(new Event('scroll'));
+
+              setTimeout(() => {
+                try {
+                  out.afterScrollWidths = bars.map(b => b.style.width);
+                  out.afterScrollTransition = bars[0] ? getComputedStyle(bars[0]).transitionProperty : '';
+                  // Scroll back to top -> resets cleanly to 0% for replay
+                  window.scrollTo({ top: 0, behavior: 'instant' });
+                  window.dispatchEvent(new Event('scroll'));
+                  out.resetWidthsZero = bars.every(b => b.style.width === '0%');
+                  out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+                  localStorage.clear();
+                  out.ok = true;
+                } catch (e2) { out.errs.push(String(e2)); }
+                const d = document.createElement('div'); d.id = '__g172_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+              }, 360);
+              return;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g172_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 500);
+        });
+        </script>"""
+        class _G172Handler(_hs172.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                rel = path.split('?', 1)[0].lstrip('/')
+                return os.path.join(REPO_ROOT, rel)
+            def do_GET(self):
+                clean = self.path.split('?', 1)[0]
+                if clean == '/prelogin_draft.html':
+                    raw = read_text('prelogin_draft.html')
+                    data = raw.replace('</body>', _g172_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200)
+                    self.send_header('Content-Type', 'text/html; charset=utf-8')
+                    self.send_header('Content-Length', str(len(data)))
+                    self.end_headers()
+                    self.wfile.write(data)
+                    return
+                super().do_GET()
+            def log_message(self, *args):
+                pass
+        _srv172 = _hs172.ThreadingHTTPServer(('127.0.0.1', 0), _G172Handler)
+        _port172 = _srv172.server_address[1]
+        _th172.Thread(target=_srv172.serve_forever, daemon=True).start()
+        try:
+            for _ws172 in ('1280,820', '390,844'):
+                with tempfile.TemporaryDirectory() as _pd172:
+                    _r = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws172}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd172}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP api.fontshare.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                         '--virtual-time-budget=5000', '--dump-dom', f'http://127.0.0.1:{_port172}/prelogin_draft.html?__e2e_test=1'],
+                        capture_output=True, text=True, timeout=30
+                    )
+                _m = re.search(r'<div id="__g172_res__">([\s\S]*?)</div>', _r.stdout)
+                _res172 = json.loads(_html172.unescape(_m.group(1))) if _m else None
+                if (not _res172 or not _res172.get('ok') or _res172.get('errs')
+                    or not _res172.get('p4HasQuizBullet')
+                    or not _res172.get('p4NoHighlightNoteInit')
+                    or not _res172.get('p4NoHighlightNoteAfter')
+                    or not _res172.get('initWidthsZero')
+                    or _res172.get('afterScrollWidths') != ['44%', '31%', '15%', '10%']
+                    or 'width' not in str(_res172.get('afterScrollTransition', ''))
+                    or not _res172.get('resetWidthsZero')
+                    or _res172.get('overflow', 99) > 2):
+                    g172_issues.append(f"実Chrome E2E(G172 {_ws172}): {_res172}")
+        finally:
+            _srv172.shutdown()
+
+    if g172_issues:
+        fail("G172: Point 05実スクロール0%→一斉グイーングラフ発火＆画面外リセット＋Point 04ハイライト注記削除＆『＆クイズ』変更＋実Chrome E2E (FIX-188)", "; ".join(g172_issues[:5]))
+    else:
+        ok("G172: Point 05アンケート実スクロール連動(#pollOptions可視42%で別フレームtransition確定→0%から44/31/15/10%一斉グイーン＆画面外0%リセット)＋Point 04『※ ハイライト＝あなたの保存単語』削除＆『やさしい〜上級の毎日1分ニュース＆クイズ』更新(PC1280/スマホ390pxはみ出し0px)＋実Chrome E2E OK (FIX-188)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------
