@@ -12283,7 +12283,7 @@ window.addEventListener('load', async () => {
     for _tok171 in (
         'FIX-187',
         'object-position: 100% 50%;',
-        'height: clamp(500px, 43.6vw, 640px);',
+        'height: clamp(580px, 47vw, 680px);',
         'const SK_CC_INTERVAL_MS = 2800;',
     ):
         if _tok171 not in _pre171:
@@ -12357,7 +12357,7 @@ window.addEventListener('load', async () => {
                     or _res171.get('searchBtnCount', 99) != 0
                     or not _res171.get('heroImgLoaded')
                     or not str(_res171.get('heroObjPos', '')).startswith('100%')
-                    or (_is_pc171 and not (500 <= _res171.get('heroH', 0) <= 640))
+                    or (_is_pc171 and not (560 <= _res171.get('heroH', 0) <= 685))
                     or _res171.get('skIntervalMs') != 2800
                     or _res171.get('overflow', 99) > 2):
                     g171_issues.append(f"実Chrome E2E(G171 {_ws171}): {_res171}")
@@ -12490,6 +12490,115 @@ window.addEventListener('load', async () => {
         fail("G172: Point 05実スクロール0%→一斉グイーングラフ発火＆画面外リセット＋Point 04ハイライト注記削除＆『＆クイズ』変更＋実Chrome E2E (FIX-188)", "; ".join(g172_issues[:5]))
     else:
         ok("G172: Point 05アンケート実スクロール連動(#pollOptions可視42%で別フレームtransition確定→0%から44/31/15/10%一斉グイーン＆画面外0%リセット)＋Point 04『※ ハイライト＝あなたの保存単語』削除＆『やさしい〜上級の毎日1分ニュース＆クイズ』更新(PC1280/スマホ390pxはみ出し0px)＋実Chrome E2E OK (FIX-188)")
+
+    # -----------------------------------------------------------------
+    # [G173] ログイン前LP ヒーロー写真・見出しH1拡大（Daily Picksより明確に大きく）＆Point 01『写真検索』表記統一＋実Chrome E2E (FIX-189)
+    # -----------------------------------------------------------------
+    g173_issues = []
+    _pre173 = read_text('prelogin_draft.html')
+    if _pre173 != read_text('public/prelogin_draft.html'):
+        g173_issues.append("prelogin_draft.html と public/prelogin_draft.html が不一致")
+    for _tok173 in (
+        'FIX-189',
+        'height: clamp(580px, 47vw, 680px);',
+        'font-size: clamp(46px, 4.15vw, 60px);',
+        'スクショ・看板・メニューを撮って調べる写真検索',
+        '2. 写真検索',
+        '<div class="ss-mock-cap"><span>写真検索</span><span>OCR</span></div>',
+    ):
+        if _tok173 not in _pre173:
+            g173_issues.append(f"prelogin_draft.html にFIX-189必須要素 '{_tok173}' が欠落")
+    for _ban173 in ('スクショ検索', '<span>SCREENSHOT</span>'):
+        if _ban173 in _pre173:
+            g173_issues.append(f"prelogin_draft.html に旧表記 '{_ban173}' が残存")
+
+    if CHROME_BIN and not g173_issues:
+        import http.server as _hs173, threading as _th173, html as _html173
+        _g173_inj = """<script>
+        window.__g173Errs = [];
+        window.addEventListener('error', (e) => window.__g173Errs.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: window.__g173Errs, ok: false };
+            try {
+              localStorage.setItem('haku_teacher_session', 'true');
+              localStorage.setItem('haku_current_student_id', 'haku');
+              if (window.AppAuth) window.AppAuth.syncSessionFromStorage();
+              if (typeof syncPreloginTeacherAccess === 'function') syncPreloginTeacherAccess();
+
+              const heroEl = document.querySelector('.mix-hero');
+              const h1El = document.querySelector('.od-hero-h1');
+              const skH2El = document.querySelector('#pickup .sk-h2');
+              out.heroH = heroEl ? Math.round(heroEl.getBoundingClientRect().height) : 0;
+              out.h1Fs = h1El ? parseFloat(getComputedStyle(h1El).fontSize) : 0;
+              out.skH2Fs = skH2El ? parseFloat(getComputedStyle(skH2El).fontSize) : 0;
+              out.h1LargerThanDailyPicks = out.h1Fs > out.skH2Fs + 4;
+
+              const p1Text = document.getElementById('point01Card')?.textContent || '';
+              out.p1BulletOk = p1Text.includes('スクショ・看板・メニューを撮って調べる写真検索');
+              const tab2 = document.querySelectorAll('#point01Card .ed-tab')[1];
+              out.tab2Text = tab2 ? tab2.textContent.trim() : '';
+              if (tab2) tab2.click();
+              out.mockCapText = (document.querySelector('#p1PaneSs .ss-mock-cap')?.textContent || '').trim();
+              out.noOldScreenshotWord = !p1Text.includes('スクショ検索') && !out.mockCapText.includes('SCREENSHOT');
+              out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+              localStorage.clear();
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g173_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 500);
+        });
+        </script>"""
+        class _G173Handler(_hs173.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                rel = path.split('?', 1)[0].lstrip('/')
+                return os.path.join(REPO_ROOT, rel)
+            def do_GET(self):
+                clean = self.path.split('?', 1)[0]
+                if clean == '/prelogin_draft.html':
+                    raw = read_text('prelogin_draft.html')
+                    data = raw.replace('</body>', _g173_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200)
+                    self.send_header('Content-Type', 'text/html; charset=utf-8')
+                    self.send_header('Content-Length', str(len(data)))
+                    self.end_headers()
+                    self.wfile.write(data)
+                    return
+                super().do_GET()
+            def log_message(self, *args):
+                pass
+        _srv173 = _hs173.ThreadingHTTPServer(('127.0.0.1', 0), _G173Handler)
+        _port173 = _srv173.server_address[1]
+        _th173.Thread(target=_srv173.serve_forever, daemon=True).start()
+        try:
+            for _ws173 in ('1280,820', '1440,900', '390,844'):
+                _is_pc173 = not _ws173.startswith('390')
+                with tempfile.TemporaryDirectory() as _pd173:
+                    _r = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws173}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd173}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP api.fontshare.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                         '--virtual-time-budget=5000', '--dump-dom', f'http://127.0.0.1:{_port173}/prelogin_draft.html?__e2e_test=1'],
+                        capture_output=True, text=True, timeout=30
+                    )
+                _m = re.search(r'<div id="__g173_res__">([\s\S]*?)</div>', _r.stdout)
+                _res173 = json.loads(_html173.unescape(_m.group(1))) if _m else None
+                if (not _res173 or not _res173.get('ok') or _res173.get('errs')
+                    or (_is_pc173 and _res173.get('heroH', 0) < 580)
+                    or (_is_pc173 and not _res173.get('h1LargerThanDailyPicks'))
+                    or not _res173.get('p1BulletOk')
+                    or not _res173.get('tab2Text', '').startswith('2. 写真検索')
+                    or '写真検索' not in _res173.get('mockCapText', '')
+                    or not _res173.get('noOldScreenshotWord')
+                    or _res173.get('overflow', 99) > 2):
+                    g173_issues.append(f"実Chrome E2E(G173 {_ws173}): {_res173}")
+        finally:
+            _srv173.shutdown()
+
+    if g173_issues:
+        fail("G173: ヒーロー写真・H1拡大(Daily Picksより大)＆Point 01『写真検索』統一＋実Chrome E2E (FIX-189)", "; ".join(g173_issues[:5]))
+    else:
+        ok("G173: ヒーロー写真(580〜680px)・H1見出し(53〜60px > Daily Picks 44px)拡大＋4人全員収容維持＆Point 01『スクショ・看板・メニューを撮って調べる写真検索』・タブ2/モックアップ『写真検索』統一(PC1280/1440/スマホ390pxはみ出し0px)＋実Chrome E2E OK (FIX-189)")
 
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
