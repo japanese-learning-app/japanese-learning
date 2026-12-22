@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <style>
     /* ============================================================
-       OFFICIAL NAVY DESIGN SYSTEM — tabito 公式ブランド版 (FIX-161 / FIX-162 / FIX-165 / FIX-170 / FIX-171 / FIX-172 / FIX-173 / FIX-180 / FIX-182 / FIX-183 / FIX-184)
+       OFFICIAL NAVY DESIGN SYSTEM — tabito 公式ブランド版 (FIX-161 / FIX-162 / FIX-165 / FIX-170 / FIX-171 / FIX-172 / FIX-173 / FIX-180 / FIX-182 / FIX-183 / FIX-184 / FIX-186)
        ============================================================ */
     :root {
       --brand: #2F4066;
@@ -149,6 +149,19 @@
     .od-wipe-btn.is-soft { background: #FFFDF2; color: var(--brand-deep); border: 1.5px solid #DEC96F; box-shadow: none; }
     .od-wipe-btn.is-soft::before { background: #F5E7A8; }
     .od-wipe-btn.is-soft:hover { color: var(--brand-deep); }
+    /* FIX-186: Standard Featured Plan Yellow CTA Button */
+    .od-wipe-btn.is-yellow {
+      background: #F5C318; color: #1C2740; font-weight: 800;
+      box-shadow: 0 8px 22px rgba(245, 195, 24, 0.32);
+    }
+    .od-wipe-btn.is-yellow::before { background: #FFD23F; }
+    .od-wipe-btn.is-yellow:hover { color: #141A26; box-shadow: 0 10px 26px rgba(245, 195, 24, 0.44); }
+    .od-wipe-btn.is-yellow .od-btn-arrow { background: #233152; color: #FFFFFF; }
+    .od-wipe-btn.is-yellow:hover .od-btn-arrow { background: #141A26; color: #F5C318; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
 
     /* Clean English-Only Section Headings */
     .od-sec-title-wrap { text-align: center; margin-bottom: 48px; }
@@ -316,8 +329,8 @@
       transition: transform 0.28s var(--ease), background 0.25s ease;
     }
     .od-floating-entry:hover { transform: scale(1.07) rotate(-3deg); background: var(--black); }
-    .od-floating-entry .fe-en { font-family: "Chillax", "Montserrat", sans-serif; font-size: 19px; font-weight: 600; line-height: 1.08; letter-spacing: 0.01em; color: var(--white); white-space: nowrap; }
-    .od-floating-entry .fe-jp { font-family: "Chillax", "Montserrat", sans-serif; font-size: 12px; font-weight: 600; line-height: 1.15; letter-spacing: 0.04em; color: var(--floating-sub); white-space: nowrap; }
+    .od-floating-entry .fe-en { font-family: "Chillax", "Montserrat", sans-serif; font-size: 16px; font-weight: 600; line-height: 1.08; letter-spacing: 0.01em; color: var(--white); white-space: nowrap; }
+    .od-floating-entry .fe-jp { font-family: "Chillax", "Montserrat", sans-serif; font-size: 16px; font-weight: 600; line-height: 1.08; letter-spacing: 0.01em; color: var(--white); white-space: nowrap; }
 
     /* ============================================================
        2. HERO — LARGER 2-LINE "Start your own / Japanese journey."
@@ -489,8 +502,14 @@
     .ed-tab {
       border: none; background: transparent; color: var(--orig-muted);
       padding: 8px 13px; font-size: 12.2px; font-weight: 800; cursor: pointer;
-      font-family: inherit; position: relative; transition: color 0.16s;
+      font-family: inherit; position: relative; transition: color 0.16s, transform 0.14s ease, background-color 0.18s ease;
       white-space: nowrap; flex-shrink: 0;
+    }
+    .ed-tab.is-auto-press {
+      transform: scale(0.94);
+      background: rgba(47, 64, 102, 0.09);
+      border-radius: 6px 6px 0 0;
+      color: var(--orig-navy);
     }
     .ed-tab.active { color: var(--orig-navy); }
     .ed-tab.active::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1.5px; height: 2.5px; background: var(--orig-navy); }
@@ -610,18 +629,50 @@
     .hl-save-btn.saved { background: var(--orig-accent); border-color: var(--orig-accent); color: #FFFFFF; }
 
     .ed-quote-box { background: var(--orig-surface); border-left: 4px solid var(--orig-navy); padding: 16px 18px; animation: fadeSlide 0.28s var(--ease); }
-    .p3-input-bar { display: flex; align-items: center; gap: 8px; border: 1.5px solid var(--orig-navy); background: #FFFFFF; padding: 5px 5px 5px 12px; margin-bottom: 10px; }
-    .p3-input-bar input { flex: 1; border: none; outline: none; background: transparent; font-size: 13px; color: var(--orig-ink); font-family: inherit; min-width: 0; }
-    .p3-go-btn { background: var(--orig-navy); color: #FFFFFF; border: none; padding: 8px 14px; font-size: 12px; font-weight: 800; cursor: pointer; font-family: inherit; white-space: nowrap; transition: background 0.18s; }
-    .p3-go-btn:hover { background: var(--orig-accent); }
+    .ed-quote-box.is-switching { animation: none; }
+    .ed-box.is-p3-stage { position: relative; }
+    .p3-input-bar { display: flex; align-items: center; gap: 8px; border: 1.5px solid var(--orig-navy); background: #FFFFFF; padding: 5px 5px 5px 12px; margin-bottom: 10px; transition: box-shadow 0.2s ease; }
+    .p3-input-bar.is-typing { box-shadow: 0 0 0 3px rgba(47, 64, 102, 0.10); }
+    .p3-input-wrap { position: relative; flex: 1; min-width: 0; display: flex; align-items: center; min-height: 26px; }
+    .p3-input-bar input { width: 100%; border: none; outline: none; background: transparent; font-size: 13px; color: var(--orig-ink); font-family: inherit; min-width: 0; }
+    .p3-input-bar input.is-hidden-text { color: transparent; caret-color: transparent; }
+    .p3-type-overlay { position: absolute; inset: 0; display: none; align-items: center; font-size: 13px; color: var(--orig-ink); pointer-events: none; white-space: nowrap; overflow: hidden; }
+    .p3-caret { display: inline-block; width: 2px; height: 16px; background: var(--orig-navy); margin-left: 1px; border-radius: 1px; animation: p3CaretBlink 0.72s step-end infinite; }
+    @keyframes p3CaretBlink { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0; } }
+    .p3-go-btn { background: var(--orig-navy); color: #FFFFFF; border: none; padding: 8px 14px; font-size: 12px; font-weight: 800; cursor: pointer; font-family: inherit; white-space: nowrap; transition: background 0.16s ease, transform 0.12s ease; }
+    .p3-go-btn:hover, .p3-go-btn.is-hover { background: var(--orig-accent); }
+    .p3-go-btn.is-pressed { background: #D4811F; transform: scale(0.95); }
     .p3-presets { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 12px; }
     .p3-preset { border: 1px solid #CFD8E8; background: #FFFFFF; color: var(--orig-muted); padding: 4px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; font-family: inherit; transition: all 0.16s; }
     .p3-preset.active, .p3-preset:hover { border-color: var(--orig-navy); color: var(--orig-navy); background: var(--orig-badge-bg); }
-    .style-list { display: flex; flex-direction: column; gap: 8px; }
-    .style-item { display: grid; grid-template-columns: 88px 1fr; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--orig-line); background: #FFFFFF; }
+    .style-list { display: flex; flex-direction: column; gap: 8px; min-height: 152px; }
+    .style-item { display: grid; grid-template-columns: 88px 1fr; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--orig-line); background: #FFFFFF; transition: opacity 0.34s var(--ease), transform 0.34s var(--ease); }
+    .style-item.is-anim-init { opacity: 0; transform: translateY(10px); }
+    .style-item.is-anim-init.is-shown { opacity: 1; transform: translateY(0); }
+    .style-item.is-waiting { border-style: dashed; border-color: #E3E9F3; background: rgba(255,255,255,0.6); }
+    .style-skeleton { height: 12px; border-radius: 3px; background: #E9EEF6; }
     .style-lbl { font-size: 11px; font-weight: 900; text-align: center; padding: 4px 6px; background: var(--orig-navy); color: #FFFFFF; }
     .style-lbl.mid { background: var(--orig-badge-bg); color: var(--orig-navy); }
     .style-lbl.cas { background: var(--orig-surface); color: var(--orig-navy); border: 1px solid #C8D3E6; }
+    .style-lbl.ghost { background: #E9EEF6; color: #98A5BC; border: none; }
+    .p3-demo-cursor {
+      position: absolute; left: 0; top: 0; width: 24px; height: 24px; pointer-events: none; z-index: 30;
+      opacity: 0; transform: translate(0, 0);
+      transition: left 0.56s cubic-bezier(0.22, 1, 0.36, 1), top 0.56s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, transform 0.11s ease;
+      filter: drop-shadow(0 3px 5px rgba(20, 26, 38, 0.28));
+    }
+    .p3-demo-cursor.is-visible { opacity: 1; }
+    .p3-demo-cursor.is-clicking { transform: scale(0.84) translate(-1px, 1px); }
+    .p3-click-ring {
+      position: absolute; width: 28px; height: 28px; border-radius: 50%;
+      border: 2.5px solid #FFE85C; pointer-events: none; z-index: 25;
+      opacity: 0; transform: translate(-50%, -50%) scale(0.25);
+    }
+    .p3-click-ring.is-burst { animation: p3RingBurst 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    @keyframes p3RingBurst {
+      0% { opacity: 0.95; transform: translate(-50%, -50%) scale(0.25); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(1.75); }
+    }
 
     .news-hl { background: var(--orig-badge-bg); color: var(--orig-navy); padding: 0 4px; border-bottom: 2px solid var(--orig-accent); font-weight: 800; }
     .media-link-row { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--orig-line); display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -633,7 +684,7 @@
     .poll-options { display: flex; flex-direction: column; gap: 9px; }
     .poll-opt { position: relative; width: 100%; border: 1.5px solid #CFD8E8; background: #FFFFFF; padding: 11px 14px; cursor: pointer; font-family: inherit; text-align: left; overflow: hidden; }
     .poll-opt:hover { border-color: var(--orig-navy); }
-    .poll-bar-bg { position: absolute; top: 0; left: 0; bottom: 0; width: 0%; background: #D7DFE9; transition: width 0.7s var(--ease), background-color 0.28s ease; z-index: 1; }
+    .poll-bar-bg { position: absolute; top: 0; left: 0; bottom: 0; width: 0%; background: #D7DFE9; transition: width 1.12s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.28s ease; z-index: 1; will-change: width; }
     .poll-opt.is-top .poll-bar-bg { background: #FFF0A6; }
     .poll-opt-inner { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13.5px; font-weight: 800; color: var(--orig-navy); }
     .poll-pct { font-size: 13px; font-weight: 800; color: var(--orig-navy); min-width: 42px; text-align: right; }
@@ -715,7 +766,8 @@
     .od-diff-table th:first-child, .od-diff-table td:first-child { text-align: left; font-weight: 700; color: var(--black); }
     .od-diff-table thead th { font-weight: 900; color: var(--black); background: #FAFBFB; }
     .od-diff-table .col-main { background: var(--band-bg) !important; font-weight: 900; color: var(--brand-deep); }
-    .od-diff-table thead .col-main { background: var(--brand-deep) !important; color: var(--white) !important; font-family: "Chillax", "Montserrat", sans-serif; letter-spacing: 0.06em; }
+    .od-diff-table thead .col-main { background: var(--brand-deep) !important; color: var(--white) !important; font-family: "Chillax", "Montserrat", sans-serif; letter-spacing: 0.06em; vertical-align: middle; }
+    .comp-tabito-logo { display: inline-block; height: 24px; width: auto; vertical-align: middle; }
 
     .od-teacher-band {
       max-width: 1020px; width: 90%; margin: 0 auto;
@@ -889,8 +941,8 @@
       .od-menu-card p { font-size: 11.5px; line-height: 1.58; }
       .od-teacher-band { padding: 28px 22px; border-radius: 26px; }
       .od-floating-entry { width: 74px; height: 74px; right: 12px; bottom: 14px; }
-      .od-floating-entry .fe-en { font-size: 16px; }
-      .od-floating-entry .fe-jp { font-size: 10.5px; }
+      .od-floating-entry .fe-en { font-size: 13px; }
+      .od-floating-entry .fe-jp { font-size: 13px; }
     }
   </style>
   <script src="auth.js?v=5310075490"></script>
@@ -1010,10 +1062,10 @@
       </a>
     </aside>
 
-    <!-- FLOATING START BUTTON (No White Border / FIX-182: Try it / Free) -->
-    <button type="button" class="od-floating-entry" onclick="openPreloginAuthModal('signup')" aria-label="Try it Free">
-      <span class="fe-en">Try it</span>
-      <span class="fe-jp">Free</span>
+    <!-- FLOATING START BUTTON (No White Border / FIX-186: Get / Started) -->
+    <button type="button" class="od-floating-entry" onclick="openPreloginAuthModal('signup')" aria-label="Get Started">
+      <span class="fe-en">Get</span>
+      <span class="fe-jp">Started</span>
     </button>
 
     <!-- 2. HERO -->
@@ -1222,7 +1274,7 @@
           </div>
 
           <!-- POINT 02 -->
-          <div class="point-card js-reveal">
+          <div class="point-card js-reveal" id="point02Card">
             <div class="point-copy">
               <div class="point-num-line">
                 <span class="point-num">02</span>
@@ -1244,11 +1296,11 @@
                 <div class="ed-box-head">
                   <span class="ed-box-label">LIFESTYLE PROFILE SWITCH</span>
                 </div>
-                <div class="ed-tabs">
-                  <button type="button" class="ed-tab active" onclick="pickLife('worker', this)">社会人（50分）</button>
-                  <button type="button" class="ed-tab" onclick="pickLife('student', this)">学生（25分）</button>
-                  <button type="button" class="ed-tab" onclick="pickLife('travel', this)">日本旅行</button>
-                  <button type="button" class="ed-tab" onclick="pickLife('life', this)">暮らし・趣味</button>
+                <div class="ed-tabs" id="p2Tabs">
+                  <button type="button" class="ed-tab active" data-life-key="worker" onclick="pickLife('worker', this)">社会人（50分）</button>
+                  <button type="button" class="ed-tab" data-life-key="student" onclick="pickLife('student', this)">学生（25分）</button>
+                  <button type="button" class="ed-tab" data-life-key="travel" onclick="pickLife('travel', this)">日本旅行</button>
+                  <button type="button" class="ed-tab" data-life-key="life" onclick="pickLife('life', this)">暮らし・趣味</button>
                 </div>
                 <div class="ed-quote-box" id="lifeBox">
                   <div style="font-size:11px;font-weight:800;color:var(--orig-note);margin-bottom:6px;">Stage 4「自分のことを話そう！」— 社会人モード</div>
@@ -1260,7 +1312,7 @@
           </div>
 
           <!-- POINT 03 (English / Non-Japanese Input) -->
-          <div class="point-card js-reveal">
+          <div class="point-card js-reveal" id="point03Card">
             <div class="point-copy">
               <div class="point-num-line">
                 <span class="point-num">03</span>
@@ -1279,26 +1331,33 @@
             </div>
 
             <div class="point-demo">
-              <div class="ed-box">
+              <div class="ed-box is-p3-stage" id="p3Box">
                 <div class="ed-box-head" style="margin-bottom:16px;">
                   <span class="ed-box-label">3-STYLE CONVERTER <span class="soon-tag" style="margin-left:6px;">準備中</span></span>
                 </div>
-                <div class="p3-input-bar">
-                  <input id="p3Input" type="text" value="I'll be a bit late" placeholder="Type in English... e.g. I'll be a bit late" onkeydown="if(event.key==='Enter') runP3Convert()" />
-                  <button type="button" class="p3-go-btn" onclick="runP3Convert()">3通りに変換 →</button>
+                <div class="p3-input-bar" id="p3Bar">
+                  <div class="p3-input-wrap">
+                    <input id="p3Input" type="text" value="I'll be a bit late" placeholder="Type in English... e.g. I'll be a bit late" onkeydown="if(event.key==='Enter') runP3Convert(true)" />
+                    <div id="p3Overlay" class="p3-type-overlay"><span id="p3TypedText"></span><span id="p3Caret" class="p3-caret"></span></div>
+                  </div>
+                  <button type="button" class="p3-go-btn" id="p3GoBtn" onclick="runP3Convert(true)">3通りに変換 →</button>
                 </div>
-                <div class="p3-presets">
-                  <button type="button" class="p3-preset active" onclick="pickP3Preset('I\'ll be a bit late', this)">I'll be a bit late</button>
-                  <button type="button" class="p3-preset" onclick="pickP3Preset('What do you recommend?', this)">What do you recommend?</button>
-                  <button type="button" class="p3-preset" onclick="pickP3Preset('Thank you so much', this)">Thank you so much</button>
+                <div class="p3-presets" id="p3Presets">
+                  <button type="button" class="p3-preset active" data-phrase="I'll be a bit late" onclick="pickP3Preset('I\'ll be a bit late', this)">I'll be a bit late</button>
+                  <button type="button" class="p3-preset" data-phrase="What do you recommend?" onclick="pickP3Preset('What do you recommend?', this)">What do you recommend?</button>
+                  <button type="button" class="p3-preset" data-phrase="Thank you so much" onclick="pickP3Preset('Thank you so much', this)">Thank you so much</button>
                 </div>
                 <div class="style-list" id="edStyleList"></div>
+                <div id="p3ClickRing" class="p3-click-ring" aria-hidden="true"></div>
+                <svg id="p3DemoCursor" class="p3-demo-cursor" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                  <path d="M5 3.5L22 14.2L14.2 15.8L10.6 23.2L5 3.5Z" fill="#FFFFFF" stroke="#2F4066" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
               </div>
             </div>
           </div>
 
           <!-- POINT 04 -->
-          <div class="point-card js-reveal">
+          <div class="point-card js-reveal" id="point04Card">
             <div class="point-copy">
               <div class="point-num-line">
                 <span class="point-num">04</span>
@@ -1321,10 +1380,10 @@
                 <div class="ed-box-head">
                   <span class="ed-box-label">3-LEVEL NEWS &amp; YOUTUBE LINK <span class="soon-tag" style="margin-left:6px;">準備中</span></span>
                 </div>
-                <div class="ed-tabs">
-                  <button type="button" class="ed-tab active" onclick="pickNews('easy', this)">やさしい（N5–N4）</button>
-                  <button type="button" class="ed-tab" onclick="pickNews('mid', this)">ふつう（N3）</button>
-                  <button type="button" class="ed-tab" onclick="pickNews('adv', this)">上級（N2–N1）</button>
+                <div class="ed-tabs" id="p4Tabs">
+                  <button type="button" class="ed-tab active" data-news-key="easy" onclick="pickNews('easy', this)">やさしい（N5–N4）</button>
+                  <button type="button" class="ed-tab" data-news-key="mid" onclick="pickNews('mid', this)">ふつう（N3）</button>
+                  <button type="button" class="ed-tab" data-news-key="adv" onclick="pickNews('adv', this)">上級（N2–N1）</button>
                 </div>
                 <div class="ed-quote-box" id="newsEdBox">
                   <div style="font-size:11px;font-weight:800;color:var(--orig-note);margin-bottom:6px;">今日の1分ニュース｜冬の京都・あったかグルメ特集</div>
@@ -1358,7 +1417,7 @@
           </div>
 
           <!-- POINT 05 -->
-          <div class="point-card js-reveal">
+          <div class="point-card js-reveal" id="point05Card">
             <div class="point-copy">
               <div class="point-num-line">
                 <span class="point-num">05</span>
@@ -1383,21 +1442,21 @@
                 </div>
                 <div class="poll-q">今週のお題：日本に行ったら、最初に食べたいものは？</div>
                 <div class="poll-options" id="pollOptions">
-                  <button type="button" class="poll-opt is-top" onclick="votePoll(0)">
-                    <span class="poll-bar-bg" style="width:44%;"></span>
-                    <span class="poll-opt-inner"><span>1. ラーメン</span><span class="poll-pct">44%</span></span>
+                  <button type="button" class="poll-opt is-top" data-target-pct="44" onclick="votePoll(0)">
+                    <span class="poll-bar-bg" style="width:0%;"></span>
+                    <span class="poll-opt-inner"><span>1. ラーメン</span><span class="poll-pct">0%</span></span>
                   </button>
-                  <button type="button" class="poll-opt" onclick="votePoll(1)">
-                    <span class="poll-bar-bg" style="width:31%;"></span>
-                    <span class="poll-opt-inner"><span>2. お寿司</span><span class="poll-pct">31%</span></span>
+                  <button type="button" class="poll-opt" data-target-pct="31" onclick="votePoll(1)">
+                    <span class="poll-bar-bg" style="width:0%;"></span>
+                    <span class="poll-opt-inner"><span>2. お寿司</span><span class="poll-pct">0%</span></span>
                   </button>
-                  <button type="button" class="poll-opt" onclick="votePoll(2)">
-                    <span class="poll-bar-bg" style="width:15%;"></span>
-                    <span class="poll-opt-inner"><span>3. お好み焼き・たこ焼き</span><span class="poll-pct">15%</span></span>
+                  <button type="button" class="poll-opt" data-target-pct="15" onclick="votePoll(2)">
+                    <span class="poll-bar-bg" style="width:0%;"></span>
+                    <span class="poll-opt-inner"><span>3. お好み焼き・たこ焼き</span><span class="poll-pct">0%</span></span>
                   </button>
-                  <button type="button" class="poll-opt" onclick="votePoll(3)">
-                    <span class="poll-bar-bg" style="width:10%;"></span>
-                    <span class="poll-opt-inner"><span>4. 抹茶スイーツ</span><span class="poll-pct">10%</span></span>
+                  <button type="button" class="poll-opt" data-target-pct="10" onclick="votePoll(3)">
+                    <span class="poll-bar-bg" style="width:0%;"></span>
+                    <span class="poll-opt-inner"><span>4. 抹茶スイーツ</span><span class="poll-pct">0%</span></span>
                   </button>
                 </div>
                 <div class="poll-foot">
@@ -1520,7 +1579,7 @@
             <li><span>★ 語彙10,827語＆ビジネス敬語道場</span></li>
             <li><span>★ 毎日ニュース・AI会話（順次公開）</span></li>
           </ul>
-          <button type="button" class="od-wipe-btn is-black" style="width:100%;" onclick="openPreloginAuthModal('signup')">
+          <button type="button" id="planStandardCta" class="od-wipe-btn is-yellow" style="width:100%;" onclick="openPreloginAuthModal('signup')">
             <span>スタンダードを選ぶ</span>
             <span class="od-btn-arrow">→</span>
           </button>
@@ -1558,7 +1617,24 @@
           <thead>
             <tr>
               <th>比較項目</th>
-              <th class="col-main">tabito</th>
+              <th class="col-main">
+                <span class="sr-only">tabito</span>
+                <svg class="comp-tabito-logo" data-logo="tabito-comparison" xmlns="http://www.w3.org/2000/svg" viewBox="10 0 212 68" fill="none" role="img" aria-hidden="true">
+                  <path d="M25 18 V47 C25 52.2 28.4 55 34 55 H40" stroke="#FFFFFF" stroke-width="6.4"/>
+                  <path d="M16 30.5 H39" stroke="#FFFFFF" stroke-width="6.2"/>
+                  <path d="M51 30.5 H68.5 C73.5 30.5 76 33 76 37.8 V55 H56.5 C51.2 55 48.5 52.5 48.5 48 C48.5 43.5 51.2 41.2 56.5 41.2 H75.5" stroke="#F28C28" stroke-width="6.2" stroke-linejoin="round"/>
+                  <path d="M93 16.5 V55 H111 C116.5 55 119.5 51.8 119.5 46.2 V39.2 C119.5 33.6 116.5 30.5 111 30.5 H93" stroke="#FFFFFF" stroke-width="6.2" stroke-linejoin="round"/>
+                  <rect x="134.0" y="27.4" width="6.4" height="30.7" fill="#FFFFFF"/>
+                  <g transform="translate(137.2,24.4) scale(1.2111)">
+                    <path fill-rule="evenodd" d="M0 0 C0 0 -6.4 -7.0 -6.4 -11.6 A6.4 6.4 0 1 1 6.4 -11.6 C6.4 -7.0 0 0 0 0 Z M0 -14.7 A3.1 3.1 0 1 0 0 -8.5 A3.1 3.1 0 1 0 0 -14.7 Z" fill="#F5C318"/>
+                  </g>
+                  <g transform="translate(135,0)">
+                    <path d="M25 18 V47 C25 52.2 28.4 55 34 55 H40" stroke="#FFFFFF" stroke-width="6.4"/>
+                    <path d="M16 30.5 H39" stroke="#FFFFFF" stroke-width="6.2"/>
+                  </g>
+                  <rect x="185.0" y="30.5" width="26.5" height="24.5" rx="9.0" stroke="#FFFFFF" stroke-width="6.2"/>
+                </svg>
+              </th>
               <th>大手オールインワン系</th>
               <th>単語帳・暗記アプリ</th>
             </tr>
@@ -2265,23 +2341,76 @@
     }
     function toggleHlSave() { const btn = document.getElementById('hlSaveBtn'); const on = btn.classList.toggle('saved'); btn.textContent = on ? '★ マイリストに保存しました' : '☆ マイリストに保存'; }
 
-    // Point 02 Lifestyle
+    // Point 02 Lifestyle (+ Auto Sequential Tab Press / FIX-186)
+    const lifeOrder = ['worker', 'student', 'travel', 'life'];
     const lifeMap = {
       worker: ['Stage 4「自分のことを話そう！」— 社会人モード', '「普段はオフィスに行きますか？それとも在宅ワークですか？」', '通勤・同僚とのランチ・有給休暇など、初日から実生活をそのまま話せるテーマに変化。'],
       student: ['Stage 4「自分のことを話そう！」— 学生モード', '「学校では何を勉強していますか？放課後はよく何をしますか？」', 'キャンパス生活・サークル・バイトなど、25分ペースで楽しく話せる質問へ最適化。'],
       travel: ['Stage 4「自分のことを話そう！」— 日本旅行モード', '「次の日本旅行で一番行きたい街と、食べたいものは何ですか？」', 'ホテル・電車移動・カフェ注文・お土産選びに直結するリアルな会話へ。'],
       life: ['Stage 4「自分のことを話そう！」— 暮らし・趣味モード', '「休みの日はおうちでゆっくりしますか？よく行くお気に入りの場所は？」', '料理・映画・カフェ巡りなど、毎日の雑談が弾むテーマに自動調整。']
     };
-    function pickLife(k, btn) {
-      btn.parentElement.querySelectorAll('.ed-tab').forEach(b => b.classList.remove('active')); btn.classList.add('active');
+    let p2Idx = 0;
+    let p2InView = false;
+    let p2UserInteracted = false;
+    let p2Timer = null;
+    function pickLife(k, btn, isAuto) {
+      if (!isAuto) {
+        p2UserInteracted = true;
+        if (p2Timer) { clearTimeout(p2Timer); p2Timer = null; }
+      }
+      const tabsWrap = document.getElementById('p2Tabs');
+      if (tabsWrap) tabsWrap.querySelectorAll('.ed-tab').forEach(b => b.classList.remove('active', 'is-auto-press'));
+      if (btn) btn.classList.add('active');
+      const idx = lifeOrder.indexOf(k);
+      if (idx >= 0) p2Idx = idx;
       const d = lifeMap[k];
-      document.getElementById('lifeBox').innerHTML = `<div style="font-size:11px;font-weight:800;color:var(--orig-note);margin-bottom:6px;">${d[0]}</div><div style="font-size:16px;font-weight:900;color:var(--orig-navy);line-height:1.6;">${d[1]}</div><div style="font-size:12.5px;color:var(--orig-muted);margin-top:8px;line-height:1.7;">${d[2]}</div>`;
+      const box = document.getElementById('lifeBox');
+      if (box && d) {
+        box.classList.add('is-switching');
+        void box.offsetWidth;
+        box.innerHTML = `<div style="font-size:11px;font-weight:800;color:var(--orig-note);margin-bottom:6px;">${d[0]}</div><div style="font-size:16px;font-weight:900;color:var(--orig-navy);line-height:1.6;">${d[1]}</div><div style="font-size:12.5px;color:var(--orig-muted);margin-top:8px;line-height:1.7;">${d[2]}</div>`;
+        box.classList.remove('is-switching');
+      }
+    }
+    function scheduleP2AutoNext(delayMs) {
+      if (p2Timer) clearTimeout(p2Timer);
+      if (!p2InView || p2UserInteracted) return;
+      p2Timer = setTimeout(() => {
+        if (!p2InView || p2UserInteracted) return;
+        const nextIdx = (p2Idx + 1) % lifeOrder.length;
+        const key = lifeOrder[nextIdx];
+        const nextBtn = document.querySelector(`#p2Tabs .ed-tab[data-life-key="${key}"]`);
+        if (nextBtn) {
+          nextBtn.classList.add('is-auto-press');
+          setTimeout(() => {
+            if (p2UserInteracted) return;
+            nextBtn.classList.remove('is-auto-press');
+            pickLife(key, nextBtn, true);
+            scheduleP2AutoNext(2400);
+          }, 160);
+        }
+      }, delayMs);
+    }
+    const p2CardEl = document.getElementById('point02Card');
+    if (p2CardEl) {
+      new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          p2InView = e.isIntersecting;
+          if (p2InView && !p2UserInteracted) scheduleP2AutoNext(1200);
+          else if (!p2InView && p2Timer) { clearTimeout(p2Timer); p2Timer = null; }
+        });
+      }, { threshold: 0.25 }).observe(p2CardEl);
     }
 
-    // Point 03 English -> 3 Japanese Styles
+    // Point 03 English -> 3 Japanese Styles (+ Blinking Caret Typing -> Arrow Click -> Staggered 3 Rows / FIX-186)
+    const p3Phrases = [
+      "I'll be a bit late",
+      "What do you recommend?",
+      "Thank you so much"
+    ];
     const p3Dict = {
       "I'll be a bit late": [
-        ['丁寧・職場', '', '申し訳ございません、5分ほど遅れてしまいそうです。'],
+        ['丁寧・職場', '', '大変申し訳ございません。〇分ほど遅れてしまいます。'],
         ['ふつう', 'mid', 'すみません、少し遅れます！'],
         ['カジュアル', 'cas', 'ごめん、ちょっと遅れる！']
       ],
@@ -2296,45 +2425,315 @@
         ['カジュアル', 'cas', 'ありがとう！めっちゃ助かった！']
       ]
     };
-    function pickP3Preset(text, btn) {
-      document.querySelectorAll('.p3-preset').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-      document.getElementById('p3Input').value = text;
-      runP3Convert();
+    let p3AnimToken = 0;
+    let p3AnimRunning = false;
+    let p3InView = false;
+    let p3UserInteracted = false;
+    let p3PhraseIdx = 0;
+    let p3Timers = [];
+
+    function clearP3Timers() {
+      p3Timers.forEach(t => clearTimeout(t));
+      p3Timers = [];
     }
-    function runP3Convert() {
-      const q = (document.getElementById('p3Input').value || '').trim() || "I'll be a bit late";
+    function p3Wait(ms, token, fn) {
+      const id = setTimeout(() => { if (token === p3AnimToken) fn(); }, ms);
+      p3Timers.push(id);
+    }
+    function stopP3AutoDemo(markManual) {
+      if (markManual) p3UserInteracted = true;
+      p3AnimToken++;
+      p3AnimRunning = false;
+      clearP3Timers();
+      const input = document.getElementById('p3Input');
+      const overlay = document.getElementById('p3Overlay');
+      const bar = document.getElementById('p3Bar');
+      const goBtn = document.getElementById('p3GoBtn');
+      const cursor = document.getElementById('p3DemoCursor');
+      if (input) input.classList.remove('is-hidden-text');
+      if (overlay) overlay.style.display = 'none';
+      if (bar) bar.classList.remove('is-typing');
+      if (goBtn) goBtn.classList.remove('is-hover', 'is-pressed');
+      if (cursor) cursor.classList.remove('is-visible', 'is-clicking');
+    }
+    function renderP3WaitingRows() {
+      const list = document.getElementById('edStyleList');
+      if (!list) return;
+      list.innerHTML = [
+        ['丁寧・職場', '74%'],
+        ['ふつう', '54%'],
+        ['カジュアル', '46%']
+      ].map(([lbl, w]) => `<div class="style-item is-waiting"><span class="style-lbl ghost">${lbl}</span><div class="style-skeleton" style="width:${w};"></div></div>`).join('');
+    }
+    function renderP3Rows(q, animate) {
       const rows = p3Dict[q] || [
         ['丁寧・職場', '', '恐れ入りますが、少しお時間をいただけますでしょうか。'],
         ['ふつう', 'mid', 'すみません、ちょっとよろしいですか？'],
         ['カジュアル', 'cas', 'ねえ、ちょっといい？']
       ];
-      document.getElementById('edStyleList').innerHTML = rows.map(r => `<div class="style-item"><span class="style-lbl ${r[1]}">${r[0]}</span><span style="font-size:13.2px;font-weight:700;color:var(--orig-ink);">${r[2]}</span></div>`).join('');
+      const list = document.getElementById('edStyleList');
+      if (!list) return;
+      list.innerHTML = rows.map(r => `<div class="style-item ${animate ? 'is-anim-init' : ''}"><span class="style-lbl ${r[1]}">${r[0]}</span><span style="font-size:13.2px;font-weight:700;color:var(--orig-ink);">${r[2]}</span></div>`).join('');
+      if (animate) {
+        const items = Array.from(list.querySelectorAll('.style-item'));
+        items.forEach((item, idx) => {
+          const id = setTimeout(() => item.classList.add('is-shown'), 55 + idx * 125);
+          p3Timers.push(id);
+        });
+      }
     }
-    runP3Convert();
+    function pickP3Preset(text, btn) {
+      stopP3AutoDemo(true);
+      document.querySelectorAll('#p3Presets .p3-preset').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const inp = document.getElementById('p3Input');
+      if (inp) inp.value = text;
+      renderP3Rows(text, true);
+    }
+    function runP3Convert(fromUser) {
+      if (fromUser) stopP3AutoDemo(true);
+      const q = (document.getElementById('p3Input')?.value || '').trim() || "I'll be a bit late";
+      renderP3Rows(q, !!fromUser);
+    }
+    function startP3AutoDemo(idx) {
+      clearP3Timers();
+      const token = ++p3AnimToken;
+      p3AnimRunning = true;
+      p3PhraseIdx = (typeof idx === 'number' ? idx : p3PhraseIdx) % p3Phrases.length;
+      const target = p3Phrases[p3PhraseIdx];
 
-    // Point 04 News
+      const box = document.getElementById('p3Box');
+      const bar = document.getElementById('p3Bar');
+      const input = document.getElementById('p3Input');
+      const overlay = document.getElementById('p3Overlay');
+      const typedText = document.getElementById('p3TypedText');
+      const caret = document.getElementById('p3Caret');
+      const goBtn = document.getElementById('p3GoBtn');
+      const cursor = document.getElementById('p3DemoCursor');
+      const ring = document.getElementById('p3ClickRing');
+      if (!box || !input || !overlay || !typedText || !caret || !goBtn || !cursor) return;
+
+      document.querySelectorAll('#p3Presets .p3-preset').forEach(b => b.classList.toggle('active', b.dataset.phrase === target));
+      input.classList.add('is-hidden-text');
+      overlay.style.display = 'flex';
+      caret.style.display = 'inline-block';
+      input.value = '';
+      typedText.textContent = '';
+      if (bar) bar.classList.add('is-typing');
+      goBtn.classList.remove('is-hover', 'is-pressed');
+      cursor.classList.remove('is-visible', 'is-clicking');
+      if (ring) ring.classList.remove('is-burst');
+      renderP3WaitingRows();
+
+      let c = 0;
+      function typeNext() {
+        if (token !== p3AnimToken) return;
+        c++;
+        const slice = target.slice(0, c);
+        typedText.textContent = slice;
+        input.value = slice;
+        if (c < target.length) {
+          const delay = slice.endsWith(' ') ? 88 : (46 + ((c * 19) % 28));
+          p3Wait(delay, token, typeNext);
+        } else {
+          p3Wait(240, token, () => {
+            const boxR = box.getBoundingClientRect();
+            const btnR = goBtn.getBoundingClientRect();
+            const startX = Math.max(24, btnR.left - boxR.left - 96);
+            const startY = btnR.top - boxR.top + 46;
+            const endX = btnR.left - boxR.left + btnR.width * 0.52;
+            const endY = btnR.top - boxR.top + btnR.height * 0.56;
+
+            cursor.style.transition = 'none';
+            cursor.style.left = startX + 'px';
+            cursor.style.top = startY + 'px';
+            void cursor.offsetWidth;
+            cursor.style.transition = 'left 0.56s cubic-bezier(0.22, 1, 0.36, 1), top 0.56s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, transform 0.11s ease';
+            cursor.classList.add('is-visible');
+
+            p3Wait(40, token, () => {
+              cursor.style.left = endX + 'px';
+              cursor.style.top = endY + 'px';
+            });
+            p3Wait(590, token, () => goBtn.classList.add('is-hover'));
+            p3Wait(720, token, () => {
+              cursor.classList.add('is-clicking');
+              goBtn.classList.add('is-pressed');
+              if (bar) bar.classList.remove('is-typing');
+              if (ring) {
+                ring.style.left = endX + 'px';
+                ring.style.top = endY + 'px';
+                ring.classList.remove('is-burst');
+                void ring.offsetWidth;
+                ring.classList.add('is-burst');
+              }
+            });
+            p3Wait(870, token, () => {
+              cursor.classList.remove('is-clicking');
+              goBtn.classList.remove('is-pressed', 'is-hover');
+              caret.style.display = 'none';
+              renderP3Rows(target, true);
+            });
+            p3Wait(1280, token, () => {
+              cursor.classList.remove('is-visible');
+              p3AnimRunning = false;
+            });
+            p3Wait(4800, token, () => {
+              if (p3InView && !p3UserInteracted) startP3AutoDemo(p3PhraseIdx + 1);
+            });
+          });
+        }
+      }
+      p3Wait(340, token, typeNext);
+    }
+    const p3InputEl = document.getElementById('p3Input');
+    if (p3InputEl) p3InputEl.addEventListener('focus', () => stopP3AutoDemo(true));
+    runP3Convert(false);
+    const p3CardEl = document.getElementById('point03Card');
+    if (p3CardEl) {
+      new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          p3InView = e.isIntersecting;
+          if (p3InView && !p3UserInteracted && !p3AnimRunning) startP3AutoDemo(0);
+          else if (!p3InView && !p3UserInteracted) stopP3AutoDemo(false);
+        });
+      }, { threshold: 0.25 }).observe(p3CardEl);
+    }
+
+    // Point 04 News (+ Auto Sequential Tab Press / FIX-186)
+    const newsOrder = ['easy', 'mid', 'adv'];
     const newsMap = {
       easy: 'ことしの冬、京都で<span class="news-hl">あたたかい</span>うどんや抹茶スイーツが人気です。たくさんの<span class="news-hl">旅行客</span>が冬の景色を<span class="news-hl">楽しんで</span>います。',
       mid: '今年の冬、京都では<span class="news-hl">体が温まる</span>京うどんや限定抹茶スイーツが注目を集めており、多くの<span class="news-hl">観光客</span>が冬の街歩きを<span class="news-hl">満喫して</span>います。',
       adv: '厳冬期の京都では、出汁の効いた京うどんや季節限定の抹茶菓子が好評を博しており、国内外からの<span class="news-hl">訪日客</span>が風情ある冬景色を<span class="news-hl">堪能して</span>いる。'
     };
-    function pickNews(lv, btn) {
-      btn.parentElement.querySelectorAll('.ed-tab').forEach(b => b.classList.remove('active')); btn.classList.add('active');
-      document.getElementById('newsEdBox').innerHTML = `<div style="font-size:11px;font-weight:800;color:var(--orig-note);margin-bottom:6px;">今日の1分ニュース｜冬の京都・あったかグルメ特集</div><div style="font-size:14.2px;line-height:1.95;color:var(--orig-ink);font-weight:600;">${newsMap[lv]}</div><div style="margin-top:8px;font-size:11.5px;color:var(--orig-muted);">※ ハイライト＝あなたの保存単語（クイズ3問・朗読音声つき）</div>`;
+    let p4Idx = 0;
+    let p4InView = false;
+    let p4UserInteracted = false;
+    let p4Timer = null;
+    function pickNews(lv, btn, isAuto) {
+      if (!isAuto) {
+        p4UserInteracted = true;
+        if (p4Timer) { clearTimeout(p4Timer); p4Timer = null; }
+      }
+      const tabsWrap = document.getElementById('p4Tabs');
+      if (tabsWrap) tabsWrap.querySelectorAll('.ed-tab').forEach(b => b.classList.remove('active', 'is-auto-press'));
+      if (btn) btn.classList.add('active');
+      const idx = newsOrder.indexOf(lv);
+      if (idx >= 0) p4Idx = idx;
+      const box = document.getElementById('newsEdBox');
+      if (box && newsMap[lv]) {
+        box.classList.add('is-switching');
+        void box.offsetWidth;
+        box.innerHTML = `<div style="font-size:11px;font-weight:800;color:var(--orig-note);margin-bottom:6px;">今日の1分ニュース｜冬の京都・あったかグルメ特集</div><div style="font-size:14.2px;line-height:1.95;color:var(--orig-ink);font-weight:600;">${newsMap[lv]}</div><div style="margin-top:8px;font-size:11.5px;color:var(--orig-muted);">※ ハイライト＝あなたの保存単語（クイズ3問・朗読音声つき）</div>`;
+        box.classList.remove('is-switching');
+      }
+    }
+    function scheduleP4AutoNext(delayMs) {
+      if (p4Timer) clearTimeout(p4Timer);
+      if (!p4InView || p4UserInteracted) return;
+      p4Timer = setTimeout(() => {
+        if (!p4InView || p4UserInteracted) return;
+        const nextIdx = (p4Idx + 1) % newsOrder.length;
+        const lv = newsOrder[nextIdx];
+        const nextBtn = document.querySelector(`#p4Tabs .ed-tab[data-news-key="${lv}"]`);
+        if (nextBtn) {
+          nextBtn.classList.add('is-auto-press');
+          setTimeout(() => {
+            if (p4UserInteracted) return;
+            nextBtn.classList.remove('is-auto-press');
+            pickNews(lv, nextBtn, true);
+            scheduleP4AutoNext(2600);
+          }, 160);
+        }
+      }, delayMs);
+    }
+    const p4CardEl = document.getElementById('point04Card');
+    if (p4CardEl) {
+      new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          p4InView = e.isIntersecting;
+          if (p4InView && !p4UserInteracted) scheduleP4AutoNext(1300);
+          else if (!p4InView && p4Timer) { clearTimeout(p4Timer); p4Timer = null; }
+        });
+      }, { threshold: 0.25 }).observe(p4CardEl);
     }
 
-    // Point 05 Poll
+    // Point 05 Poll (+ Simultaneous 0% -> Target Bar Sweep Animation / FIX-186)
     const pollCounts = [56, 40, 19, 13];
     const pollNames = ['1. ラーメン', '2. お寿司', '3. お好み焼き・たこ焼き', '4. 抹茶スイーツ'];
+    let pollAnimId = 0;
+    let pollUserVoted = false;
+
+    function pollEaseOutExpo(t) {
+      return t >= 1 ? 1 : 1 - Math.pow(2, -10 * t);
+    }
+    function animatePollBarsFromZero() {
+      const opts = Array.from(document.querySelectorAll('#pollOptions .poll-opt'));
+      const statusEl = document.getElementById('pollStatusTxt');
+      if (!opts.length) return;
+      const myId = ++pollAnimId;
+      const total = pollCounts.reduce((a, b) => a + b, 0);
+      const maxVal = Math.max(...pollCounts);
+      const targets = pollCounts.map(c => Math.round((c / total) * 100));
+
+      opts.forEach((b, i) => {
+        const bar = b.querySelector('.poll-bar-bg');
+        const pct = b.querySelector('.poll-pct');
+        b.classList.toggle('is-top', pollCounts[i] === maxVal);
+        if (bar) { bar.style.transition = 'none'; bar.style.width = '0%'; }
+        if (pct) pct.textContent = '0%';
+      });
+      if (statusEl) statusEl.textContent = '投票 0件';
+      void opts[0].offsetWidth;
+
+      setTimeout(() => {
+        if (myId !== pollAnimId) return;
+        const startAt = performance.now();
+        const duration = 1120;
+        opts.forEach((b, i) => {
+          const bar = b.querySelector('.poll-bar-bg');
+          if (bar) {
+            bar.style.transition = '';
+            bar.style.width = targets[i] + '%';
+          }
+        });
+        function tick(now) {
+          if (myId !== pollAnimId) return;
+          const t = Math.max(0, Math.min(1, (now - startAt) / duration));
+          const eased = pollEaseOutExpo(t);
+          opts.forEach((b, i) => {
+            const pct = b.querySelector('.poll-pct');
+            if (pct) pct.textContent = Math.round(targets[i] * eased) + '%';
+          });
+          if (statusEl) statusEl.textContent = `投票 ${Math.round(total * eased)}件`;
+          if (t < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      }, 90);
+    }
+    const p5CardEl = document.getElementById('point05Card');
+    if (p5CardEl) {
+      new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting && !pollUserVoted) {
+            animatePollBarsFromZero();
+          }
+        });
+      }, { threshold: 0.25 }).observe(p5CardEl);
+    }
+
     function votePoll(idx) {
+      pollUserVoted = true;
+      pollAnimId++;
       pollCounts[idx] += 1;
       const total = pollCounts.reduce((a, b) => a + b, 0), maxVal = Math.max(...pollCounts);
       document.getElementById('pollStatusTxt').textContent = `投票 ${total}件（「${pollNames[idx].replace(/^\d+\.\s*/, '')}」に投票しました）`;
       document.querySelectorAll('#pollOptions .poll-opt').forEach((b, i) => {
         const pct = Math.round((pollCounts[i] / total) * 100);
         b.classList.toggle('is-top', pollCounts[i] === maxVal);
-        b.querySelector('.poll-bar-bg').style.width = pct + '%';
+        const bar = b.querySelector('.poll-bar-bg');
+        if (bar) bar.style.width = pct + '%';
         b.querySelector('.poll-pct').textContent = pct + '%';
       });
     }

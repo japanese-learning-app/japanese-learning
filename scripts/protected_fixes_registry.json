@@ -1,7 +1,7 @@
 {
   "version": "2026-12-23",
-  "min_protected_fixes": 185,
-  "min_regression_checks": 198,
+  "min_protected_fixes": 186,
+  "min_regression_checks": 199,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1114,6 +1114,12 @@
       "category": "ホーム検索窓下ドロップダウンS3ヘッダー全幅メガシェルフ型化＆辞書全件データ修復（38,335語漢字見出し復元・自己反復1,102語＆HTMLゴミ212件＆TODO完全根絶）",
       "requirement": "①app.html(+public/・📱_日本語学習アプリ.html)の検索窓下ドロップダウン(#dp-dict-quick-dropdown)を.dp-hdr-main-wrap直下の『S3：ヘッダー全幅・メガシェルフ型』(width:100%・border-radius:0・内部max-width:980px・190/150/1fr/110pxの1行横並び・全幅フッター帯・PC1280/スマホ360pxはみ出し0px)へ変更すること、②database/dictionary_data.js(+public/)のひらがな見出し＋英語欄『漢字[品詞]英語訳』埋もれバグ38,335語(英字/日本語品詞/アクセント番号付き含む)を本来の漢字見出し・正しい読み・純粋な英語訳へ一括復元＆重複統合し、自己反復782語・空意味・TODOゴミ・スクレイプHTML/JSゴミ212件を完全修復(0件化)し、database/dict_shards/core_00..63.json(+public/)の自己反復320件も0件化すること",
       "automated_check": "verify_all_regressions.py:G169 (Full 91k DICT_DATA & 64-Shard Zero-Corruption Audit + PC 1280px & Mobile 360px Real Chrome S3 Full-Width Mega-Shelf & Kanji Headword Display E2E)"
+    },
+    {
+      "id": "FIX-186",
+      "category": "ログイン前LP(prelogin_draft.html) 丸ボタン『Get / Started』化・What You Can Do 2〜5全自動デモ演出・『I'll be a bit late』丁寧表現刷新・Standard黄色CTA・Comparison白文字tabitoロゴ化",
+      "requirement": "prelogin_draft.html(+public/)およびimages/tabito_logo_white.svg(+public/)において以下をすべて満たすこと。①右下丸ボタン(.od-floating-entry)を上段『Get』／下段『Started』(白2段・aria-label=\"Get Started\")へ更新、②Point 02(LIFESTYLE PROFILE SWITCH)とPoint 04(3-LEVEL NEWS)は画面表示時にタブボタンを順番に自動押下(is-auto-press)し手動操作時は自動切替を停止すること、③Point 03(3-STYLE CONVERTER)は『I'll be a bit late』の丁寧・職場表現を『大変申し訳ございません。〇分ほど遅れてしまいます。』へ変更し、点滅カーソル入力→矢印カーソル(#p3DemoCursor)で『3通りに変換 →』クリック＋リップル→3通り順次表示の自動デモ(スクロール連動)を搭載すること、④Point 05(WEEKLY POLL PREVIEW)は0%から4本が一斉にグイーンと伸びるバー＆％カウントアップ演出(animatePollBarsFromZero)を搭載すること、⑤Plansの『スタンダードを選ぶ』ボタン(#planStandardCta)を黄色(#F5C318・濃紺文字)にすること、⑥Comparisonネイビー見出し列(<th class=\"col-main\">)を白文字tabitoロゴSVG(t/b/i/t/o:#FFFFFF・a:#F28C28・ピン:#F5C318 / data-logo=\"tabito-comparison\")にすること（PC1280/スマホ390pxはみ出し0px維持）",
+      "automated_check": "verify_all_regressions.py:G170 (Static + White SVG Asset Check + PC 1280px & Mobile 390px Real Chrome Get/Started, P2/P4 Auto Tabs, P3 Typing+Cursor+Copy, P5 0%->Grow Bars, Yellow Standard CTA & White Comparison Logo E2E)"
     }
   ]
 }

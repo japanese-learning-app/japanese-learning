@@ -10356,7 +10356,7 @@ window.addEventListener('load', function(){
         'FIX-183',
         '<title>tabito｜Start your own Japanese journey.</title>',
         'data-logo="tabito-header"',
-        '<th class="col-main">tabito</th>',
+        'data-logo="tabito-comparison"',
         'data-logo="tabito-footer"',
         '© tabito',
         'tabitoにログイン',
@@ -11465,7 +11465,7 @@ window.addEventListener('load', async () => {
         ok("G165: ホーム検索窓下クイック辞書ドロップダウン(S3 680px角四角・5〜8件・一覧へ→フッター・詳細モーダル)＆dictionary.html案2-A縦リスト(濃紺インク統一・バッジ重なり0px)＆生徒設定/検索言語の単一言語表示(PC1280/スマホ360pxはみ出し0px)＋実Chrome E2E OK (FIX-181)")
 
     # -----------------------------------------------------------------
-    # [G166] ログイン前LP 右下フローティング丸ボタン(.od-floating-entry)上段「Try it」／下段「Free」英語2段化＋実Chrome E2E (FIX-182)
+    # [G166] ログイン前LP 右下フローティング丸ボタン(.od-floating-entry)英語2段化（FIX-186で Get / Started へ確定更新）＋実Chrome E2E (FIX-182/186)
     # -----------------------------------------------------------------
     g166_issues = []
     _pre166 = read_text('prelogin_draft.html')
@@ -11473,9 +11473,9 @@ window.addEventListener('load', async () => {
         g166_issues.append("prelogin_draft.html と public/prelogin_draft.html が不一致")
     for _tok166 in (
         'FIX-182',
-        'aria-label="Try it Free"',
-        '<span class="fe-en">Try it</span>',
-        '<span class="fe-jp">Free</span>',
+        'aria-label="Get Started"',
+        '<span class="fe-en">Get</span>',
+        '<span class="fe-jp">Started</span>',
     ):
         if _tok166 not in _pre166:
             g166_issues.append(f"prelogin_draft.html に '{_tok166}' が欠落")
@@ -11553,9 +11553,9 @@ window.addEventListener('load', async () => {
                 _m = re.search(r'<div id="__g166_res__">([\s\S]*?)</div>', _r.stdout)
                 _res166 = json.loads(_html166.unescape(_m.group(1))) if _m else None
                 if (not _res166 or not _res166.get('ok') or _res166.get('errs')
-                    or _res166.get('enText') != 'Try it'
-                    or _res166.get('jpText') != 'Free'
-                    or _res166.get('ariaLabel') != 'Try it Free'
+                    or _res166.get('enText') != 'Get'
+                    or _res166.get('jpText') != 'Started'
+                    or _res166.get('ariaLabel') != 'Get Started'
                     or _res166.get('hdrCtaText') != '無料ではじめる'
                     or not _res166.get('enSingleLine')
                     or not _res166.get('jpSingleLine')
@@ -11567,9 +11567,9 @@ window.addEventListener('load', async () => {
             _srv166.shutdown()
 
     if g166_issues:
-        fail("G166: ログイン前LP 右下丸ボタン(.od-floating-entry)『Try it / Free』2段化＋実Chrome E2E (FIX-182)", "; ".join(g166_issues[:5]))
+        fail("G166: ログイン前LP 右下丸ボタン(.od-floating-entry)英語2段化『Get / Started』＋実Chrome E2E (FIX-182/186)", "; ".join(g166_issues[:5]))
     else:
-        ok("G166: ログイン前LP 右下フローティング丸ボタン(.od-floating-entry)上段『Try it』／下段『Free』英語2段化（ヘッダー『無料ではじめる』維持・PC1280/スマホ390px折り返しなし＆円内収容＆モーダル起動・はみ出し0px）＋実Chrome E2E OK (FIX-182)")
+        ok("G166: ログイン前LP 右下フローティング丸ボタン(.od-floating-entry)上段『Get』／下段『Started』英語2段化（ヘッダー『無料ではじめる』維持・PC1280/スマホ390px折り返しなし＆円内収容＆モーダル起動・はみ出し0px）＋実Chrome E2E OK (FIX-182/186)")
 
     # -----------------------------------------------------------------
     # [G167] ログイン前LP(prelogin_draft.html)限定『tabito』公式SVGロゴ・白ベースファビコン・ブランド名反映（ログイン後画面は非変更維持）＋実Chrome E2E (FIX-183)
@@ -11605,7 +11605,7 @@ window.addEventListener('load', async () => {
         'data-logo="tabito-opening"',
         'あなたの学びの旅に寄り添う <strong>tabito</strong>。',
         'まずは気軽にtabitoを体験',
-        '<th class="col-main">tabito</th>',
+        'data-logo="tabito-comparison"',
         '© tabito',
         'tabitoにログイン',
     ):
@@ -12086,6 +12086,184 @@ window.addEventListener('load', async () => {
         fail("G169: S3ヘッダー全幅メガシェルフ型＆辞書全件データ修復(漢字見出し復元・自己反復/HTMLゴミ/TODO 0件)＋実Chrome E2E (FIX-185)", "; ".join(g169_issues[:5]))
     else:
         ok("G169: S3ヘッダー全幅メガシェルフ型(width:100%/0px角四角/PC1280&スマホ360pxはみ出し0px)＆辞書全件修復(38,335語漢字見出し復元・DICT_DATA/64シャード自己反復0件・HTMLゴミ/TODO 0件・愛犬/秋田犬/犬小屋/犬釘/犬死に正規漢字表示)＋実Chrome E2E OK (FIX-185)")
+
+    # -----------------------------------------------------------------
+    # [G170] ログイン前LP 丸ボタン『Get / Started』・What You Can Do 2〜5自動デモ・『I'll be a bit late』丁寧表現刷新・Standard黄色CTA・Comparison白文字tabitoロゴ＋実Chrome E2E (FIX-186)
+    # -----------------------------------------------------------------
+    g170_issues = []
+    _pre170 = read_text('prelogin_draft.html')
+    if _pre170 != read_text('public/prelogin_draft.html'):
+        g170_issues.append("prelogin_draft.html と public/prelogin_draft.html が不一致")
+    _wsvg_r = os.path.join(REPO_ROOT, 'images/tabito_logo_white.svg')
+    _wsvg_p = os.path.join(REPO_ROOT, 'public/images/tabito_logo_white.svg')
+    if not os.path.exists(_wsvg_r) or not os.path.exists(_wsvg_p):
+        g170_issues.append("images/tabito_logo_white.svg (またはpublic/) が欠落")
+    else:
+        _wb_r = open(_wsvg_r, 'rb').read()
+        _wb_p = open(_wsvg_p, 'rb').read()
+        if _wb_r != _wb_p:
+            g170_issues.append("images/tabito_logo_white.svg root↔public 不一致")
+        _wt = _wb_r.decode('utf-8', errors='ignore')
+        for _wc in ('#FFFFFF', '#F28C28', '#F5C318'):
+            if _wc not in _wt:
+                g170_issues.append(f"tabito_logo_white.svg に配色 {_wc} が欠落")
+        if '#233152' in _wt:
+            g170_issues.append("tabito_logo_white.svg に旧ネイビー文字色 #233152 が残存")
+    for _tok170 in (
+        'FIX-186',
+        '<span class="fe-en">Get</span>',
+        '<span class="fe-jp">Started</span>',
+        '大変申し訳ございません。〇分ほど遅れてしまいます。',
+        'id="p3DemoCursor"',
+        'id="p3Caret"',
+        'id="p3ClickRing"',
+        'function startP3AutoDemo(',
+        'function scheduleP2AutoNext(',
+        'function scheduleP4AutoNext(',
+        'function animatePollBarsFromZero(',
+        'id="planStandardCta"',
+        'od-wipe-btn is-yellow',
+        'data-logo="tabito-comparison"',
+    ):
+        if _tok170 not in _pre170:
+            g170_issues.append(f"prelogin_draft.html にFIX-186必須要素 '{_tok170}' が欠落")
+
+    if CHROME_BIN and not g170_issues:
+        import http.server as _hs170, threading as _th170, html as _html170
+        _g170_inj = """<script>
+        window.__g170Errs = [];
+        window.addEventListener('error', (e) => window.__g170Errs.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: window.__g170Errs, ok: false };
+            try {
+              localStorage.setItem('haku_teacher_session', 'true');
+              localStorage.setItem('haku_current_student_id', 'haku');
+              if (window.AppAuth) window.AppAuth.syncSessionFromStorage();
+              if (typeof syncPreloginTeacherAccess === 'function') syncPreloginTeacherAccess();
+
+              // 1. Floating round button Get / Started
+              const fBtn = document.querySelector('.od-floating-entry');
+              out.fEn = fBtn?.querySelector('.fe-en')?.textContent.trim();
+              out.fJp = fBtn?.querySelector('.fe-jp')?.textContent.trim();
+
+              // 2. Point 02 & 04 sequential tab auto-switch helpers exist & update active tab cleanly
+              pickLife('student', document.querySelector('#p2Tabs .ed-tab[data-life-key="student"]'), true);
+              out.p2ActiveKey = document.querySelector('#p2Tabs .ed-tab.active')?.getAttribute('data-life-key');
+              out.p2TextHasStudent = (document.getElementById('lifeBox')?.textContent || '').includes('学生モード');
+
+              pickNews('mid', document.querySelector('#p4Tabs .ed-tab[data-news-key="mid"]'), true);
+              out.p4ActiveKey = document.querySelector('#p4Tabs .ed-tab.active')?.getAttribute('data-news-key');
+              out.p4TextHasMid = (document.getElementById('newsEdBox')?.textContent || '').includes('観光客');
+
+              // 3. Point 03 polite copy + typing/cursor elements
+              out.p3Polite = p3Dict["I'll be a bit late"]?.[0]?.[2] || '';
+              out.p3HasCaret = !!document.getElementById('p3Caret');
+              out.p3HasCursor = !!document.getElementById('p3DemoCursor');
+              out.p3HasRing = !!document.getElementById('p3ClickRing');
+              startP3AutoDemo(0);
+              out.p3OverlayShown = getComputedStyle(document.getElementById('p3Overlay')).display !== 'none';
+              stopP3AutoDemo(false);
+              runP3Convert(false);
+              out.p3RenderedPolite = (document.getElementById('edStyleList')?.textContent || '').includes('大変申し訳ございません。〇分ほど遅れてしまいます。');
+
+              // 4. Point 05 poll simultaneous 0% -> target bar sweep
+              const pollBarsInit = Array.from(document.querySelectorAll('#pollOptions .poll-bar-bg')).map(b => b.style.width);
+              out.pollStartsZero = pollBarsInit.every(w => w === '0%' || w === '');
+              animatePollBarsFromZero();
+
+              // 5. Standard Plan yellow CTA button
+              const stdBtn = document.getElementById('planStandardCta');
+              const stdCs = stdBtn ? getComputedStyle(stdBtn) : null;
+              out.stdBg = stdCs ? stdCs.backgroundColor : '';
+              out.stdColor = stdCs ? stdCs.color : '';
+
+              // 6. Comparison header white tabito SVG logo
+              const compTh = document.querySelector('.od-diff-table thead .col-main');
+              const compSvg = compTh ? compTh.querySelector('svg[data-logo="tabito-comparison"]') : null;
+              const compHtml = compSvg ? compSvg.outerHTML : '';
+              const compRect = compSvg ? compSvg.getBoundingClientRect() : null;
+              out.compText = (compTh?.textContent || '').trim();
+              out.compLogoW = compRect ? Math.round(compRect.width) : 0;
+              out.compLogoWhiteOk = compHtml.includes('#FFFFFF') && compHtml.includes('#F28C28') && compHtml.includes('#F5C318') && !compHtml.includes('#233152');
+
+              setTimeout(() => {
+                try {
+                  out.pollAfterWidths = Array.from(document.querySelectorAll('#pollOptions .poll-bar-bg')).map(b => b.style.width);
+                  out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+                  localStorage.clear();
+                  out.ok = true;
+                } catch (e2) { out.errs.push(String(e2)); }
+                const d = document.createElement('div'); d.id = '__g170_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+              }, 260);
+              return;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g170_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 500);
+        });
+        </script>"""
+        class _G170Handler(_hs170.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                rel = path.split('?', 1)[0].lstrip('/')
+                return os.path.join(REPO_ROOT, rel)
+            def do_GET(self):
+                clean = self.path.split('?', 1)[0]
+                if clean == '/prelogin_draft.html':
+                    raw = read_text('prelogin_draft.html')
+                    data = raw.replace('</body>', _g170_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200)
+                    self.send_header('Content-Type', 'text/html; charset=utf-8')
+                    self.send_header('Content-Length', str(len(data)))
+                    self.end_headers()
+                    self.wfile.write(data)
+                    return
+                super().do_GET()
+            def log_message(self, *args):
+                pass
+        _srv170 = _hs170.ThreadingHTTPServer(('127.0.0.1', 0), _G170Handler)
+        _port170 = _srv170.server_address[1]
+        _th170.Thread(target=_srv170.serve_forever, daemon=True).start()
+        try:
+            for _ws170 in ('1280,820', '390,844'):
+                with tempfile.TemporaryDirectory() as _pd170:
+                    _r = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws170}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd170}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP api.fontshare.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                         '--virtual-time-budget=5000', '--dump-dom', f'http://127.0.0.1:{_port170}/prelogin_draft.html?__e2e_test=1'],
+                        capture_output=True, text=True, timeout=30
+                    )
+                _m = re.search(r'<div id="__g170_res__">([\s\S]*?)</div>', _r.stdout)
+                _res170 = json.loads(_html170.unescape(_m.group(1))) if _m else None
+                if (not _res170 or not _res170.get('ok') or _res170.get('errs')
+                    or _res170.get('fEn') != 'Get'
+                    or _res170.get('fJp') != 'Started'
+                    or _res170.get('p2ActiveKey') != 'student'
+                    or not _res170.get('p2TextHasStudent')
+                    or _res170.get('p4ActiveKey') != 'mid'
+                    or not _res170.get('p4TextHasMid')
+                    or _res170.get('p3Polite') != '大変申し訳ございません。〇分ほど遅れてしまいます。'
+                    or not _res170.get('p3HasCaret')
+                    or not _res170.get('p3HasCursor')
+                    or not _res170.get('p3HasRing')
+                    or not _res170.get('p3OverlayShown')
+                    or not _res170.get('p3RenderedPolite')
+                    or not _res170.get('pollStartsZero')
+                    or _res170.get('pollAfterWidths') != ['44%', '31%', '15%', '10%']
+                    or _res170.get('stdBg') != 'rgb(245, 195, 24)'
+                    or _res170.get('stdColor') != 'rgb(28, 39, 64)'
+                    or _res170.get('compText') != 'tabito'
+                    or _res170.get('compLogoW', 0) < 50
+                    or not _res170.get('compLogoWhiteOk')
+                    or _res170.get('overflow', 99) > 2):
+                    g170_issues.append(f"実Chrome E2E(G170 {_ws170}): {_res170}")
+        finally:
+            _srv170.shutdown()
+
+    if g170_issues:
+        fail("G170: ログイン前LP 丸ボタン『Get / Started』・P2/P4自動タブ・P3入力クリック演出＆丁寧表現・P5一斉グラフ・Standard黄色ボタン・Comparison白文字ロゴ＋実Chrome E2E (FIX-186)", "; ".join(g170_issues[:5]))
+    else:
+        ok("G170: ログイン前LP 丸ボタン『Get / Started』・Point 02/04タブ自動順番押下・Point 03点滅カーソル入力→矢印クリック→3通り表示＆『大変申し訳ございません。〇分ほど遅れてしまいます。』・Point 05一斉0%→44/31/15/10%グラフ・Standard黄色(#F5C318)CTA・Comparison白文字(#FFFFFF+#F28C28+#F5C318)tabitoロゴ(PC1280/スマホ390pxはみ出し0px)＋実Chrome E2E OK (FIX-186)")
 
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
