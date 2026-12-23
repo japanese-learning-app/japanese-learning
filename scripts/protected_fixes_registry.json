@@ -1,7 +1,7 @@
 {
   "version": "2026-12-23",
-  "min_protected_fixes": 192,
-  "min_regression_checks": 205,
+  "min_protected_fixes": 193,
+  "min_regression_checks": 206,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1156,6 +1156,12 @@
       "category": "ログイン前LP(prelogin_draft.html) ヒーロー写真の右半角分(+36px)＆若干下(+28px)シフト・見出しH1さらに拡大＆上寄り配置・リード文＆入力欄の若干下寄せ（B調整版①確定）",
       "requirement": "①images/prelogin/shoji_master_final.png(+public/)を1536×671の高画質・4人全員収容を維持しつつ右端黒人男性後ろの余白を詰める右+36px・若干下+28pxのシームレス調整版へ更新し、prelogin_draft.html(+public/)から?v=192キャッシュバスター付きで参照すること、②.od-hero-h1をclamp(52px, 4.8vw, 70px)・.mix-hero-innerの下パディングをclamp(98px, 9.2vw, 132px)へ調整して見出しをさらに大きく上寄りへ配置しつつ、.mix-hero-leadのmargin-topをclamp(44px, 4.2vw, 60px)・.od-phrase-boxをmin(472px, max(320px, 38.8vw))・input文字サイズをclamp(11.4px, 0.88vw, 12.6px)へ整えてPC1200〜1440px全幅で文字と人物の被りゼロ＆プレースホルダー切れゼロにすること、③スマホ版(@media max-width:640px)ではリード文margin-top:16px・入力欄max-width:100%を明示して崩れ・はみ出し0pxを維持すること",
       "automated_check": "verify_all_regressions.py:G176 (Static + Hero PNG SHA-256 & 1536x671 Verification + PC 1440/1280/1200px & Mobile 390px Real Chrome Hero H1 Size/Position, Lead Gap, Input Width & Zero Overflow E2E)"
+    },
+    {
+      "id": "FIX-193",
+      "category": "ログイン前LP(prelogin_draft.html) What You Can Do 右イラスト全5種の純白背景(#FFFFFF)＆案B(tabito調和)配色刷新（英字見出し.ed-box-labelは現行#2F4066維持）",
+      "requirement": "prelogin_draft.html(+public/)のWhat You Can Do(#points)内右デモボックス全5種(.ed-box / .hw-square / .ed-quote-box / .hl-text-card)の背景を純白(#FFFFFF)へ統一し、案B(tabito調和)配色（主文字#18233A・注目ラベル#E07410・強調/引用左線#E67E17・補助#64748B・枠/ボタン#233152・強調背景#FFF3BF・3通りカジュアルタグ#EEF4FC/#345285・投票バー1位#FDE68A / 2〜4位#E5EEF9）へ刷新しつつ、全5ボックスの英字見出し(.ed-box-label: 3 WAYS TO SEARCH / LIFESTYLE PROFILE SWITCH / 3-STYLE CONVERTER / 3-LEVEL NEWS & YOUTUBE LINK / WEEKLY POLL PREVIEW)は現行の濃紺(#2F4066)をそのまま維持すること（FIX-180結果枠左オレンジ線除去・PC1280/スマホ390pxはみ出し0px維持）",
+      "automated_check": "verify_all_regressions.py:G177 (Static + Public Mirror + PC 1280px & Mobile 390px Real Chrome Pure-White Demo Boxes, Plan B Palette & Preserved #2F4066 .ed-box-label E2E)"
     }
   ]
 }

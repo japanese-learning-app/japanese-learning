@@ -9274,7 +9274,7 @@ window.addEventListener('load', function(){
                     or _res147.get('pointsBg') != 'rgb(242, 245, 250)'
                     or _res147.get('headAlign') != 'center'
                     or _res147.get('numSize', 0) < 40
-                    or _res147.get('boxBg') != 'rgb(250, 251, 253)'
+                    or _res147.get('boxBg') != 'rgb(255, 255, 255)'
                     or _res147.get('boxTopW') != '3px'
                     or _res147.get('rowCount') != 5
                     or _res147.get('overflow', 99) > 2):
@@ -10229,8 +10229,8 @@ window.addEventListener('load', function(){
         g156_issues.append("prelogin_draft.html と public/prelogin_draft.html が不一致")
     for _tok156 in (
         'FIX-172',
-        '.poll-bar-bg { position: absolute; top: 0; left: 0; bottom: 0; width: 0%; background: #D7DFE9;',
-        '.poll-opt.is-top .poll-bar-bg { background: #FFF0A6; }',
+        '.poll-bar-bg { position: absolute; top: 0; left: 0; bottom: 0; width: 0%; background: #E5EEF9;',
+        '.poll-opt.is-top .poll-bar-bg { background: #FDE68A; }',
     ):
         if _tok156 not in _pre156:
             g156_issues.append(f"prelogin_draft.html にアンケートバー配色仕様 '{_tok156}' が欠落")
@@ -10314,8 +10314,8 @@ window.addEventListener('load', function(){
                     )
                 _m = re.search(r'<div id="__g156_res__">([\s\S]*?)</div>', _r.stdout)
                 _res156 = json.loads(_html156.unescape(_m.group(1))) if _m else None
-                _y = 'rgb(255, 240, 166)'
-                _b = 'rgb(215, 223, 233)'
+                _y = 'rgb(253, 230, 138)'
+                _b = 'rgb(229, 238, 249)'
                 if (not _res156 or not _res156.get('ok') or _res156.get('errs')
                     or _res156.get('optCount') != 4
                     or _res156.get('initTopFlags') != [True, False, False, False]
@@ -11273,7 +11273,7 @@ window.addEventListener('load', async () => {
                     or _res164.get('maybeLabel') != 'もしかしてこれ？'
                     or _res164.get('doneBoxShadowImmediate') != 'none'
                     or _res164.get('doneBoxShadow') != 'none'
-                    or _res164.get('doneBorderLeftColor') != 'rgb(47, 64, 102)'
+                    or _res164.get('doneBorderLeftColor') != 'rgb(35, 49, 82)'
                     or _res164.get('overflow', 99) > 2):
                     g164_issues.append(f"実Chrome E2E(G164 {_ws164}): {_res164}")
         finally:
@@ -13047,6 +13047,132 @@ window.addEventListener('load', async () => {
         fail("G176: ログイン前LP ヒーロー写真右+36px・下+28px＆見出しH1拡大/上寄り・リード文＆入力欄若干下寄せ(B調整版①)＋スマホ保護＋実Chrome E2E (FIX-192)", "; ".join(g176_issues[:5]))
     else:
         ok("G176: ログイン前LP ヒーロー写真(1536×671 右+36px・下+28px完全シームレス調整版＆?v=192)・H1拡大(58〜69px > Daily Picks)・上寄り配置・リード文＆入力欄若干下寄せ(44〜60px)・スマホ保護(PC1440/1280/1200＆スマホ390pxはみ出し0px)＋実Chrome E2E OK (FIX-192)")
+
+    # -----------------------------------------------------------------
+    # [G177] ログイン前LP What You Can Do 右イラスト全5種の純白背景(#FFFFFF)＆案B(tabito調和)配色刷新（英字見出し.ed-box-label現行#2F4066維持）＋実Chrome E2E (FIX-193)
+    # -----------------------------------------------------------------
+    g177_issues = []
+    _pre177 = read_text('prelogin_draft.html')
+    if _pre177 != read_text('public/prelogin_draft.html'):
+        g177_issues.append("prelogin_draft.html と public/prelogin_draft.html が不一致")
+    for _tok177 in (
+        'FIX-193',
+        '--orig-navy: #18233A;',
+        '--orig-accent: #E67E17;',
+        '--orig-badge-bg: #FFF3BF;',
+        '--orig-note: #E07410;',
+        '--orig-surface: #FFFFFF;',
+        '.ed-box-label { font-family: "Chillax", "Montserrat", sans-serif; font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em; color: #2F4066; }',
+        'background: #FFFFFF; border: 1px solid #DCE4F0; border-top: 3px solid var(--orig-navy); border-top-color: #233152;',
+        '.ed-quote-box { background: #FFFFFF; border: 1px solid var(--orig-line); border-left: 4px solid var(--orig-accent);',
+        '.poll-bar-bg { position: absolute; top: 0; left: 0; bottom: 0; width: 0%; background: #E5EEF9;',
+        '.poll-opt.is-top .poll-bar-bg { background: #FDE68A; }',
+    ):
+        if _tok177 not in _pre177:
+            g177_issues.append(f"prelogin_draft.html にFIX-193必須スタイル '{_tok177}' が欠落")
+
+    if CHROME_BIN and not g177_issues:
+        import http.server as _hs177, threading as _th177, html as _html177
+        _g177_inj = """<script>
+        window.__g177Errs = [];
+        window.addEventListener('error', (e) => window.__g177Errs.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: window.__g177Errs, ok: false };
+            try {
+              localStorage.setItem('haku_teacher_session', 'true');
+              localStorage.setItem('haku_current_student_id', 'haku');
+              if (window.AppAuth) window.AppAuth.syncSessionFromStorage();
+              if (typeof syncPreloginTeacherAccess === 'function') syncPreloginTeacherAccess();
+              if (typeof selectHwCandidate === 'function') selectHwCandidate('旅');
+              if (typeof renderP3Rows === 'function') renderP3Rows("I'll be a bit late", false);
+
+              const boxes = Array.from(document.querySelectorAll('#points .ed-box'));
+              const labels = Array.from(document.querySelectorAll('#points .ed-box-label'));
+              const quotes = Array.from(document.querySelectorAll('#points .ed-quote-box'));
+              const hwSq = document.querySelector('#points .hw-square');
+              const maybe = document.querySelector('#hwDoneState .hw-maybe-label');
+              const hwTitle = document.getElementById('hwKanjiTitle');
+              const casLbl = document.querySelector('#edStyleList .style-lbl.cas');
+              const midLbl = document.querySelector('#edStyleList .style-lbl.mid');
+              const topBar = document.querySelector('#pollOptions .poll-opt.is-top .poll-bar-bg');
+              const subBar = document.querySelector('#pollOptions .poll-opt:not(.is-top) .poll-bar-bg');
+
+              out.boxCount = boxes.length;
+              out.allBoxesWhite = boxes.length === 5 && boxes.every(b => getComputedStyle(b).backgroundColor === 'rgb(255, 255, 255)');
+              out.labelCount = labels.length;
+              out.allLabelsOrigNavy = labels.length === 5 && labels.every(l => getComputedStyle(l).color === 'rgb(47, 64, 102)');
+              out.hwSqBg = hwSq ? getComputedStyle(hwSq).backgroundColor : '';
+              out.allQuotesWhite = quotes.length >= 2 && quotes.every(q => getComputedStyle(q).backgroundColor === 'rgb(255, 255, 255)');
+              out.allQuotesOrangeLeft = quotes.length >= 2 && quotes.every(q => getComputedStyle(q).borderLeftColor === 'rgb(230, 126, 23)');
+              out.maybeColor = maybe ? getComputedStyle(maybe).color : '';
+              out.hwTitleColor = hwTitle ? getComputedStyle(hwTitle).color : '';
+              out.midBg = midLbl ? getComputedStyle(midLbl).backgroundColor : '';
+              out.casBg = casLbl ? getComputedStyle(casLbl).backgroundColor : '';
+              out.topBarBg = topBar ? getComputedStyle(topBar).backgroundColor : '';
+              out.subBarBg = subBar ? getComputedStyle(subBar).backgroundColor : '';
+              out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+              localStorage.clear();
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g177_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 500);
+        });
+        </script>"""
+        class _G177Handler(_hs177.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                rel = path.split('?', 1)[0].lstrip('/')
+                return os.path.join(REPO_ROOT, rel)
+            def do_GET(self):
+                clean = self.path.split('?', 1)[0]
+                if clean == '/prelogin_draft.html':
+                    raw = read_text('prelogin_draft.html')
+                    data = raw.replace('</body>', _g177_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200)
+                    self.send_header('Content-Type', 'text/html; charset=utf-8')
+                    self.send_header('Content-Length', str(len(data)))
+                    self.end_headers()
+                    self.wfile.write(data)
+                    return
+                super().do_GET()
+            def log_message(self, *args):
+                pass
+        _srv177 = _hs177.ThreadingHTTPServer(('127.0.0.1', 0), _G177Handler)
+        _port177 = _srv177.server_address[1]
+        _th177.Thread(target=_srv177.serve_forever, daemon=True).start()
+        try:
+            for _ws177 in ('1280,820', '390,844'):
+                with tempfile.TemporaryDirectory() as _pd177:
+                    _r = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws177}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd177}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP api.fontshare.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                         '--virtual-time-budget=5000', '--dump-dom', f'http://127.0.0.1:{_port177}/prelogin_draft.html?__e2e_test=1'],
+                        capture_output=True, text=True, timeout=30
+                    )
+                _m = re.search(r'<div id="__g177_res__">([\s\S]*?)</div>', _r.stdout)
+                _res177 = json.loads(_html177.unescape(_m.group(1))) if _m else None
+                if (not _res177 or not _res177.get('ok') or _res177.get('errs')
+                    or not _res177.get('allBoxesWhite')
+                    or not _res177.get('allLabelsOrigNavy')
+                    or _res177.get('hwSqBg') != 'rgb(255, 255, 255)'
+                    or not _res177.get('allQuotesWhite')
+                    or not _res177.get('allQuotesOrangeLeft')
+                    or _res177.get('maybeColor') != 'rgb(224, 116, 16)'
+                    or _res177.get('hwTitleColor') != 'rgb(24, 35, 58)'
+                    or _res177.get('midBg') != 'rgb(255, 243, 191)'
+                    or _res177.get('casBg') != 'rgb(238, 244, 252)'
+                    or _res177.get('topBarBg') != 'rgb(253, 230, 138)'
+                    or _res177.get('subBarBg') != 'rgb(229, 238, 249)'
+                    or _res177.get('overflow', 99) > 2):
+                    g177_issues.append(f"実Chrome E2E(G177 {_ws177}): {_res177}")
+        finally:
+            _srv177.shutdown()
+
+    if g177_issues:
+        fail("G177: What You Can Do 右イラスト全5種の純白背景(#FFFFFF)＆案B(tabito調和)配色刷新(.ed-box-label現行#2F4066維持)＋実Chrome E2E (FIX-193)", "; ".join(g177_issues[:5]))
+    else:
+        ok("G177: What You Can Do 右イラスト全5種の純白背景(#FFFFFF)＆案B(tabito調和:#18233A/#E07410/#E67E17/#FFF3BF/#EEF4FC/#FDE68A/#E5EEF9)刷新・全5英字ラベル(.ed-box-label)現行#2F4066維持(PC1280/スマホ390pxはみ出し0px)＋実Chrome E2E OK (FIX-193)")
 
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
