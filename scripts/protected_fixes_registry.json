@@ -1,7 +1,7 @@
 {
   "version": "2026-12-23",
-  "min_protected_fixes": 197,
-  "min_regression_checks": 210,
+  "min_protected_fixes": 198,
+  "min_regression_checks": 211,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1186,6 +1186,12 @@
       "category": "マイリストカレンダーの未保存『今日』枠線(.is-today-unsaved)完全撤去（保存あり＝Learned色／選択中＝23ブルー／未保存＝統一グレーの3状態統一）＆0029・0030生徒日付保存検証",
       "requirement": "app.html(+public/・📱_日本語学習アプリ.html)のマイリストカレンダーにおいて、未保存の今日セルだけに濃いティール枠が付く装飾(.is-today-unsaved)を完全に削除し、カレンダー表示を①保存あり(#EDF7F9/枠#8ECDD9/文字#0F6B7D)、②選択中(#3B6E9C/白文字)、③未保存(透明背景/枠なし/統一グレー#94A3B8)の3状態のみへ統一すること。あわせて最新生徒ID(0029 Chia shin / 0030 Kyle)でも日付別保存とカレンダー絞り込みが独立して正常動作することを実Chromeで自動検証すること",
       "automated_check": "verify_all_regressions.py:G181 (Static No-.is-today-unsaved Guard + Mirror Sync + Real Chrome E2E Verifying Unsaved Today Has Zero Border/Shadow Identical to Other Unsaved Days & Students 0029/0030 Date Save Isolation)"
+    },
+    {
+      "id": "FIX-198",
+      "category": "フラッシュカード画面(index.html)クイズ設定のバー内2段フォルダ/単元/マイリスト選択(絵文字・★排除)＆3行統一トグル(Show Hints/答え単語・例文自動再生ON・OFF/Furigana)＆フル画面2カラムマイリスト＋ホーム＆FC両カレンダー『Today削除→右下○ words配置』統一",
+      "requirement": "①app.html(+public/・📱_日本語学習アプリ.html)およびindex.html(+public/)の両マイリストカレンダーで、上部ヘッダーを『月年＋‹ ›』のみ（Dec 2026見切れ防止）、下部フッターの『Today』ボタンを削除して右下に『○ words / ○語』バッジを配置すること、②index.html/js/app.js(+public/)のクイズ設定(#quizScopeSummaryBadge)へ案2バー内2段ドロップダウン(#quizPickerCategorySelect/#quizPickerUnitSelect、絵文字・★完全排除)を追加しフラッシュカードのフォルダ全体・単元・マイリスト(状態/フォルダ/保存日)を直接選択可能にすること、③Show Hints→Auto-Play Answer Audio (Word & Example)→Furiganaの3行統一トグルカード(#quizSupportTogglesCard)を実装し、自動再生ON時は答え表示瞬間に単語→例文を連続再生、OFF時はボタン押下まで無音にすること、④フラッシュカード内のマイリスト(#viewMylist)を従来のnarrow max-w-mdからフル画面2カラム(左サイドバー+カレンダー、右一覧+検索+絵文字なし並び替え+練習カード/テスト連動)へ刷新すること",
+      "automated_check": "verify_all_regressions.py:G182 (Static/Mirror/No-Emoji/No-Today Guard + PC 1280px & Mobile 390px Real Chrome E2E on app.html Calendar Layout + index.html Quiz 2-Dropdowns, 3-Row Toggles, Auto-Play ON/OFF & Full-Width 2-Column My List)"
     }
   ]
 }

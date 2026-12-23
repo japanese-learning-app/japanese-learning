@@ -6721,41 +6721,41 @@
       const optRandom = selectMylistSort.querySelector('option[value="random"]');
 
       if (lang === 'ja') {
-        if (optNewest) optNewest.textContent = '🕒 追加が新しい順';
-        if (optOldest) optOldest.textContent = '⏳ 追加が古い順';
-        if (optGojuon) optGojuon.textContent = '🔤 五十音順（あ〜ん）';
-        if (optUnlearned) optUnlearned.textContent = '🎯 未暗記優先（復習）';
-        if (optRandom) optRandom.textContent = '🎲 ランダム';
+        if (optNewest) optNewest.textContent = '追加が新しい順';
+        if (optOldest) optOldest.textContent = '追加が古い順';
+        if (optGojuon) optGojuon.textContent = '五十音順（あ〜ん）';
+        if (optUnlearned) optUnlearned.textContent = '未暗記優先（復習）';
+        if (optRandom) optRandom.textContent = 'ランダム';
       } else if (lang === 'zh_TW' || lang === 'zh_HK') {
-        if (optNewest) optNewest.textContent = '🕒 由新到舊（最新）';
-        if (optOldest) optOldest.textContent = '⏳ 由舊到新（最早）';
-        if (optGojuon) optGojuon.textContent = '🔤 五十音順（あ〜ん）';
-        if (optUnlearned) optUnlearned.textContent = '🎯 尚未掌握優先（複習）';
-        if (optRandom) optRandom.textContent = '🎲 隨機順序';
+        if (optNewest) optNewest.textContent = '由新到舊（最新）';
+        if (optOldest) optOldest.textContent = '由舊到新（最早）';
+        if (optGojuon) optGojuon.textContent = '五十音順（あ〜ん）';
+        if (optUnlearned) optUnlearned.textContent = '尚未掌握優先（複習）';
+        if (optRandom) optRandom.textContent = '隨機順序';
       } else if (lang === 'zh_CN') {
-        if (optNewest) optNewest.textContent = '🕒 由新到旧（最新）';
-        if (optOldest) optOldest.textContent = '⏳ 由旧到新（最早）';
-        if (optGojuon) optGojuon.textContent = '🔤 五十音顺序（あ〜ん）';
-        if (optUnlearned) optUnlearned.textContent = '🎯 尚未掌握优先（复习）';
-        if (optRandom) optRandom.textContent = '🎲 随机顺序';
+        if (optNewest) optNewest.textContent = '由新到旧（最新）';
+        if (optOldest) optOldest.textContent = '由旧到新（最早）';
+        if (optGojuon) optGojuon.textContent = '五十音顺序（あ〜ん）';
+        if (optUnlearned) optUnlearned.textContent = '尚未掌握优先（复习）';
+        if (optRandom) optRandom.textContent = '随机顺序';
       } else if (lang === 'ko') {
-        if (optNewest) optNewest.textContent = '🕒 최신 추가순';
-        if (optOldest) optOldest.textContent = '⏳ 오래된 순';
-        if (optGojuon) optGojuon.textContent = '🔤 오십음도순 (あ〜ん)';
-        if (optUnlearned) optUnlearned.textContent = '🎯 미암기 우선 (복습)';
-        if (optRandom) optRandom.textContent = '🎲 무작위 (랜덤)';
+        if (optNewest) optNewest.textContent = '최신 추가순';
+        if (optOldest) optOldest.textContent = '오래된 순';
+        if (optGojuon) optGojuon.textContent = '오십음도순 (あ〜ん)';
+        if (optUnlearned) optUnlearned.textContent = '미암기 우선 (복습)';
+        if (optRandom) optRandom.textContent = '무작위 (랜덤)';
       } else if (lang === 'fr') {
-        if (optNewest) optNewest.textContent = '🕒 Plus récents d\'abord';
-        if (optOldest) optOldest.textContent = '⏳ Plus anciens d\'abord';
-        if (optGojuon) optGojuon.textContent = '🔤 Ordre alphabétique (あ〜ん)';
-        if (optUnlearned) optUnlearned.textContent = '🎯 Non mémorisés d\'abord';
-        if (optRandom) optRandom.textContent = '🎲 Aléatoire';
+        if (optNewest) optNewest.textContent = 'Plus récents d\'abord';
+        if (optOldest) optOldest.textContent = 'Plus anciens d\'abord';
+        if (optGojuon) optGojuon.textContent = 'Ordre alphabétique (あ〜ん)';
+        if (optUnlearned) optUnlearned.textContent = 'Non mémorisés d\'abord';
+        if (optRandom) optRandom.textContent = 'Aléatoire';
       } else {
-        if (optNewest) optNewest.textContent = '🕒 Newest First';
-        if (optOldest) optOldest.textContent = '⏳ Oldest First';
-        if (optGojuon) optGojuon.textContent = '🔤 Japanese A-Z (あ〜ん)';
-        if (optUnlearned) optUnlearned.textContent = '🎯 Needs Review (Unlearned)';
-        if (optRandom) optRandom.textContent = '🎲 Shuffle / Random';
+        if (optNewest) optNewest.textContent = 'Newest First';
+        if (optOldest) optOldest.textContent = 'Oldest First';
+        if (optGojuon) optGojuon.textContent = 'Japanese A-Z (あ〜ん)';
+        if (optUnlearned) optUnlearned.textContent = 'Needs Review (Unlearned)';
+        if (optRandom) optRandom.textContent = 'Shuffle / Random';
       }
     }
 
@@ -12317,6 +12317,7 @@
   let currentQuizMode = 'quiz'; // 'quiz' (単語クイズ) or 'test' (実践テスト)
   let currentTestSubtype = 'all'; // 'all' (A+B), 'fillblank' (A: 穴埋め), 'conjugation' (B: 活用)
   let isMultilingualEnabled = (localStorage.getItem('haku_multilingual_quiz') !== 'false'); // true (ON) by default
+  let isQuizAutoPlayEnabled = (localStorage.getItem('haku_quiz_autoplay_audio') !== 'false'); // true (ON) by default
   let currentQuestionMeta = null; // Stores question metadata for answer feedback
   let quizQuestionLimit = 10; // 10, 20, 30, or 99999 ('all')
 
@@ -12608,20 +12609,70 @@
 
   let isQuizSessionActive = false;
 
-  function updateMultilingualButtonUI() {
-    const btn = document.getElementById('btnToggleMultilingual');
-    const dot = document.getElementById('multilingualToggleDot');
-    const text = document.getElementById('multilingualToggleText');
-    if (!btn || !dot || !text) return;
-    if (isMultilingualEnabled) {
-      dot.className = 'w-2 h-2 rounded-full bg-[#5FA894] inline-block shrink-0';
-      text.className = 'text-[11px] font-semibold text-[#2F7D69]';
-      text.textContent = 'ON';
-    } else {
-      dot.className = 'w-2 h-2 rounded-full bg-slate-300 inline-block shrink-0';
-      text.className = 'text-[11px] font-semibold text-[#64748B]';
-      text.textContent = 'OFF';
+  function applyQuizSupportToggleRow(isOn, iconId, badgeId, trackId, descId, descOn, descOff) {
+    const ico = document.getElementById(iconId);
+    const badge = document.getElementById(badgeId);
+    const track = document.getElementById(trackId);
+    const desc = document.getElementById(descId);
+    if (ico) {
+      ico.style.background = isOn ? '#EDF7F9' : '#F1F5F9';
+      ico.style.color = isOn ? '#0F6B7D' : '#94A3B8';
     }
+    if (badge) {
+      badge.textContent = isOn ? 'ON' : 'OFF';
+      badge.style.background = isOn ? '#EDF7F9' : '#F1F5F9';
+      badge.style.color = isOn ? '#0F6B7D' : '#64748B';
+    }
+    if (track) {
+      track.classList.toggle('is-on', isOn);
+      track.classList.toggle('is-off', !isOn);
+    }
+    if (desc) desc.textContent = isOn ? descOn : descOff;
+  }
+
+  function updateMultilingualButtonUI() {
+    const isJa = (currentLang === 'ja');
+    const lbl = document.getElementById('multilingualToggleLabel');
+    if (lbl) lbl.textContent = isJa ? 'ヒント表示' : 'Show Hints';
+    applyQuizSupportToggleRow(
+      isMultilingualEnabled,
+      'quizHintsIconBox',
+      'multilingualToggleText',
+      'multilingualToggleTrack',
+      'quizHintsDesc',
+      isJa ? '問題中に意味ヒントを表示します' : 'Shows meaning hints during questions',
+      isJa ? 'ヒントを非表示にして実力チェックします' : 'Hidden — challenge yourself without hints'
+    );
+  }
+
+  function updateQuizAutoPlayUI() {
+    const isJa = (currentLang === 'ja');
+    const lbl = document.getElementById('quizAutoPlayLabel');
+    if (lbl) lbl.textContent = isJa ? '答えの単語・例文を自動再生' : 'Auto-Play Answer Audio (Word & Example)';
+    applyQuizSupportToggleRow(
+      isQuizAutoPlayEnabled,
+      'quizAutoPlayIconBox',
+      'quizAutoPlayBadge',
+      'quizAutoPlayTrack',
+      'quizAutoPlayDesc',
+      isJa ? '答えを見た瞬間に「単語 → 例文」を自動で再生します' : 'Plays answer word & example automatically when answer appears',
+      isJa ? '自動再生なし（音声ボタンを押したときだけ再生します）' : 'Manual only — plays only when you tap the speaker button'
+    );
+  }
+
+  function updateQuizSetupFuriganaRowUI() {
+    const isJa = (currentLang === 'ja');
+    const lbl = document.getElementById('quizSetupFuriganaLabel');
+    if (lbl) lbl.textContent = isJa ? 'ふりがな' : 'Furigana';
+    applyQuizSupportToggleRow(
+      isFuriganaEnabled,
+      'quizFuriIconBox',
+      'quizSetupFuriganaBadge',
+      'quizSetupFuriganaTrack',
+      'quizSetupFuriganaDesc',
+      isJa ? '漢字の上にひらがなの読みを表示します' : 'Shows hiragana readings above kanji',
+      isJa ? 'ふりがなを非表示にして漢字だけで挑戦します' : 'Kanji only — hides hiragana readings'
+    );
   }
 
   function setQuizMode(mode) {
@@ -12646,20 +12697,156 @@
     }
   }
 
+  function getFcFolderTitle(fc) {
+    if (!fc) return '';
+    if (currentLang === 'ja') return fc.title || '';
+    return (fc.trans && fc.trans[currentLang]) || (fc.trans && fc.trans.en) || fc.title || '';
+  }
+
+  function getFcFolderCards(folderId) {
+    const fc = FOLDER_CONFIGS.find(f => f.id === folderId);
+    if (!fc) return [];
+    if (Array.isArray(fc.range) && fc.range.length === 2) {
+      return vocabList.filter(c => c && typeof c.section_num === 'number' && c.section_num >= fc.range[0] && c.section_num <= fc.range[1]);
+    }
+    return vocabList.filter(c => c && c.folder_id === folderId);
+  }
+
+  function getFcUnitsForFolder(folderId) {
+    const cards = getFcFolderCards(folderId);
+    const map = new Map();
+    cards.forEach(c => {
+      const sn = c.section_num;
+      if (sn === undefined || sn === null) return;
+      if (!map.has(sn)) {
+        const title = (typeof getSectionTitle === 'function')
+          ? getSectionTitle(sn, c.section_title || `Unit ${sn}`)
+          : (c.section_title || `Unit ${sn}`);
+        map.set(sn, { section_num: sn, title: String(title || `Unit ${sn}`).trim(), count: 0 });
+      }
+      map.get(sn).count++;
+    });
+    return Array.from(map.values()).sort((a, b) => a.section_num - b.section_num);
+  }
+
+  function getFcUnifiedMylistItems() {
+    if (window.UserProgress && typeof window.UserProgress.getUnifiedMylist === 'function') {
+      try {
+        const list = window.UserProgress.getUnifiedMylist();
+        if (Array.isArray(list)) return list;
+      } catch (e) {}
+    }
+    return getMylistCards().map(c => ({
+      id: c.id,
+      cardId: c.id,
+      word: c.word || '',
+      reading: c.reading || '',
+      meaning: getBilingualMeaning(c.meaning, currentLang, c.word),
+      level: c.category || 'フラッシュカード',
+      exampleJa: (c.example && c.example.ja) || '',
+      exampleNative: (c.example && (c.example[currentLang] || c.example.en)) || '',
+      category: 'flashcard',
+      subTag: 'フラッシュカード',
+      status: knownSet.has(c.id) ? 'known' : 'review',
+      folderId: mylistCardFolderMap[c.id] || 'folder_class_words',
+      folderName: '授業で習った言葉',
+      askTeacher: false,
+      isWrong: false,
+      addedAt: c.createdAt || '',
+      savedDate: c.createdAt ? fcLocalYmd(c.createdAt) : ''
+    }));
+  }
+
+  function resolveUnifiedItemToPlayableCard(item) {
+    if (!item) return null;
+    const byId = (item.cardId && getCardById(item.cardId)) || (item.id && getCardById(item.id));
+    if (byId && !isStubCard(byId)) return byId;
+    const cleanW = String(item.word || '').trim();
+    if (cleanW) {
+      const byWord = vocabList.find(c => c && c.word === cleanW) || getMylistCards().find(c => c && c.word === cleanW);
+      if (byWord && !isStubCard(byWord)) return byWord;
+    }
+    return {
+      id: item.cardId || item.id || `ml_${cleanW}`,
+      word: cleanW,
+      reading: item.reading || cleanW,
+      category: item.folderName || item.level || '授業で習った言葉',
+      meaning: {
+        ja: item.meaning || cleanW,
+        en: item.meaning || cleanW,
+        zh_TW: item.meaning || cleanW,
+        zh_CN: item.meaning || cleanW,
+        zh_HK: item.meaning || cleanW,
+        ko: item.meaning || cleanW,
+        fr: item.meaning || cleanW
+      },
+      example: {
+        ja: item.exampleJa || '',
+        en: item.exampleNative || ''
+      },
+      createdAt: item.addedAt || ''
+    };
+  }
+
+  function getFcItemSavedDateKey(item) {
+    if (!item) return '';
+    if (item.savedDate && /^\d{4}-\d{2}-\d{2}$/.test(item.savedDate)) return item.savedDate;
+    if (window.UserProgress && typeof window.UserProgress.toLocalDateKey === 'function') {
+      const k = window.UserProgress.toLocalDateKey(item.addedAt);
+      if (k) return k;
+      if (typeof window.UserProgress.extractDateKeyFromId === 'function') {
+        const ki = window.UserProgress.extractDateKeyFromId(item.id) || window.UserProgress.extractDateKeyFromId(item.cardId);
+        if (ki) return ki;
+      }
+    }
+    return item.addedAt ? fcLocalYmd(item.addedAt) : '';
+  }
+
+  function filterUnifiedItemsByNav(items, navType, navValue, jlptSub, jlptLevel) {
+    let list = Array.isArray(items) ? items.slice() : [];
+    if (navType === 'status') {
+      if (navValue === 'review') list = list.filter(i => i.status !== 'known');
+      else if (navValue === 'known') list = list.filter(i => i.status === 'known');
+      else if (navValue === 'ask') list = list.filter(i => i.askTeacher);
+      else if (navValue === 'wrong') list = list.filter(i => i.isWrong);
+    } else if (navType === 'category') {
+      list = list.filter(i => i.category === navValue);
+      if (navValue === 'jlpt') {
+        if (jlptSub && jlptSub !== 'all') list = list.filter(i => i.jlptSub === jlptSub);
+        if (jlptLevel && jlptLevel !== 'all') list = list.filter(i => i.jlptLevel === jlptLevel);
+      }
+    } else if (navType === 'folder') {
+      if (navValue && navValue !== 'all') list = list.filter(i => i.folderId === navValue);
+    } else if (navType === 'date' && navValue) {
+      list = list.filter(i => getFcItemSavedDateKey(i) === navValue);
+    }
+    return list;
+  }
+
   function getQuizSourcePoolForScope(scopeOverride) {
     const scope = scopeOverride || quizScope;
     if (scope === 'all') {
       return getAllowedQuizCards();
     } else if (scope === 'mylist') {
+      const mlf = (quizScopeDetails && quizScopeDetails.mylistFilter) ? quizScopeDetails.mylistFilter : null;
+      if (mlf && mlf.navType) {
+        const filtered = filterUnifiedItemsByNav(getFcUnifiedMylistItems(), mlf.navType, mlf.navValue, mlf.jlptSub, mlf.jlptLevel);
+        return filtered.map(resolveUnifiedItemToPlayableCard).filter(Boolean);
+      }
       let starredCards = getMylistCards();
       if (activeMylistFolderId && activeMylistFolderId !== 'all') {
         starredCards = starredCards.filter(c => mylistCardFolderMap[c.id] === activeMylistFolderId);
       }
       return starredCards;
     } else if (scope === 'folder') {
-      const folderId = quizScopeDetails.id || currentFolder;
-      return vocabList.filter(c => c.folder_id === folderId);
+      const folderId = (quizScopeDetails && quizScopeDetails.id) || currentFolder;
+      const fcCards = getFcFolderCards(folderId);
+      return fcCards.length > 0 ? fcCards : vocabList.filter(c => c.folder_id === folderId);
     } else {
+      if (quizScopeDetails && quizScopeDetails.sectionNum !== undefined && quizScopeDetails.sectionNum !== null) {
+        const unitCards = vocabList.filter(c => c && c.section_num === quizScopeDetails.sectionNum);
+        if (unitCards.length > 0) return unitCards;
+      }
       return (activeDeck && activeDeck.length >= 2) ? [...activeDeck] : getAllowedQuizCards();
     }
   }
@@ -12669,11 +12856,14 @@
     if (quizScope === 'all') {
       return isJa ? '全単元シャッフル' : 'Shuffle All Units';
     } else if (quizScope === 'mylist') {
+      if (quizScopeDetails && quizScopeDetails.title && quizScopeDetails.mylistFilter) {
+        return quizScopeDetails.title;
+      }
       const folderObj = mylistFolders.find(f => f.id === activeMylistFolderId);
       return folderObj ? `${isJa ? 'マイリスト' : 'My List'} · ${folderObj.name}` : (isJa ? 'マイリスト' : 'My List');
     } else if (quizScope === 'folder') {
-      const fc = FOLDER_CONFIGS.find(f => f.id === (quizScopeDetails.id || currentFolder));
-      return fc ? fc.title : (isJa ? 'フォルダ全体' : 'Entire Folder');
+      const fc = FOLDER_CONFIGS.find(f => f.id === ((quizScopeDetails && quizScopeDetails.id) || currentFolder));
+      return fc ? getFcFolderTitle(fc) : (isJa ? 'フォルダ全体' : 'Entire Folder');
     } else {
       const activeName = document.getElementById('activeStudySectionName')?.textContent?.trim();
       if (quizScopeDetails && quizScopeDetails.title && quizScopeDetails.title !== '現在の単元' && quizScopeDetails.title !== '選択中スコープ') {
@@ -12684,10 +12874,113 @@
     }
   }
 
+  function populateQuizSetupPickers() {
+    const catSel = document.getElementById('quizPickerCategorySelect');
+    const unitSel = document.getElementById('quizPickerUnitSelect');
+    if (!catSel || !unitSel) return;
+
+    const isJa = (currentLang === 'ja');
+    const unified = getFcUnifiedMylistItems();
+
+    // Determine active category value
+    let activeCatVal = 'folder_1';
+    if (quizScope === 'mylist') {
+      activeCatVal = 'mylist_group';
+    } else if (quizScope === 'folder' && quizScopeDetails && quizScopeDetails.id) {
+      activeCatVal = quizScopeDetails.id;
+    } else {
+      // Find which folder contains currentSection / quizScopeDetails.sectionNum
+      const secNum = (quizScopeDetails && quizScopeDetails.sectionNum != null) ? quizScopeDetails.sectionNum : currentSection;
+      const foundFc = FOLDER_CONFIGS.find(f => Array.isArray(f.range) && typeof secNum === 'number' && secNum >= f.range[0] && secNum <= f.range[1])
+        || FOLDER_CONFIGS.find(f => f.id === currentFolder)
+        || FOLDER_CONFIGS[0];
+      if (foundFc) activeCatVal = foundFc.id;
+    }
+
+    // Populate Category Select (ZERO emojis, ZERO ★)
+    const catOpts = FOLDER_CONFIGS.map(f => {
+      const cnt = getFcFolderCards(f.id).length;
+      const lbl = getFcFolderTitle(f);
+      return `<option value="${escapeHtml(f.id)}">${escapeHtml(lbl)} (${cnt})</option>`;
+    });
+    catOpts.push(`<option value="mylist_group">${escapeHtml(isJa ? 'マイリスト・フォルダ・保存日' : 'My List / Folders / Saved Dates')} (${unified.length})</option>`);
+    catSel.innerHTML = catOpts.join('');
+    catSel.value = activeCatVal;
+
+    // Populate Unit / Sub-list Select (ZERO emojis, ZERO ★)
+    if (activeCatVal === 'mylist_group') {
+      const mlOpts = [];
+      const cntRev = unified.filter(i => i.status !== 'known').length;
+      const cntKno = unified.filter(i => i.status === 'known').length;
+      const cntAsk = unified.filter(i => i.askTeacher).length;
+      const cntWrg = unified.filter(i => i.isWrong).length;
+      mlOpts.push(`<option value="ml_status:all">${isJa ? 'マイリストすべて' : 'All My List'} (${unified.length})</option>`);
+      mlOpts.push(`<option value="ml_status:review">${isJa ? 'あとで復習' : 'Review later'} (${cntRev})</option>`);
+      mlOpts.push(`<option value="ml_status:known">${isJa ? '覚えた' : 'Learned'} (${cntKno})</option>`);
+      if (cntAsk > 0) mlOpts.push(`<option value="ml_status:ask">${isJa ? '先生に聞く' : 'Ask Teacher'} (${cntAsk})</option>`);
+      if (cntWrg > 0) mlOpts.push(`<option value="ml_status:wrong">${isJa ? '不正解' : 'Missed'} (${cntWrg})</option>`);
+
+      const folders = (window.UserProgress && typeof window.UserProgress.getMylistFolders === 'function')
+        ? window.UserProgress.getMylistFolders()
+        : [{ id: 'folder_class_words', name: '授業で習った言葉' }];
+      folders.forEach(f => {
+        const fCnt = unified.filter(i => i.folderId === f.id).length;
+        const fLbl = (!isJa && f.name === '授業で習った言葉') ? 'Class Vocabulary' : f.name;
+        mlOpts.push(`<option value="ml_folder:${escapeHtml(f.id)}">${isJa ? 'フォルダ：' : 'Folder: '}${escapeHtml(fLbl)} (${fCnt})</option>`);
+      });
+
+      const dateCounts = {};
+      unified.forEach(i => {
+        const dk = getFcItemSavedDateKey(i);
+        if (dk) dateCounts[dk] = (dateCounts[dk] || 0) + 1;
+      });
+      const mNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      Object.keys(dateCounts).sort().reverse().slice(0, 20).forEach(dk => {
+        const [yy, mm, dd] = dk.split('-').map(Number);
+        const dLbl = isJa ? `保存日：${mm}月${dd}日` : `Saved Date: ${mNames[mm - 1]} ${dd}`;
+        mlOpts.push(`<option value="ml_date:${dk}">${escapeHtml(dLbl)} (${dateCounts[dk]})</option>`);
+      });
+
+      unitSel.innerHTML = mlOpts.join('');
+      const mlf = (quizScopeDetails && quizScopeDetails.mylistFilter) ? quizScopeDetails.mylistFilter : null;
+      let targetVal = 'ml_status:all';
+      if (mlf && mlf.navType === 'status') targetVal = `ml_status:${mlf.navValue}`;
+      else if (mlf && mlf.navType === 'folder') targetVal = `ml_folder:${mlf.navValue}`;
+      else if (mlf && mlf.navType === 'date') targetVal = `ml_date:${mlf.navValue}`;
+      else if (activeMylistFolderId && activeMylistFolderId !== 'all') targetVal = `ml_folder:${activeMylistFolderId}`;
+      if (Array.from(unitSel.options).some(o => o.value === targetVal)) {
+        unitSel.value = targetVal;
+      }
+    } else {
+      const folderCards = getFcFolderCards(activeCatVal);
+      const units = getFcUnitsForFolder(activeCatVal);
+      const uOpts = [
+        `<option value="folder_all:${escapeHtml(activeCatVal)}">${isJa ? 'このフォルダ全体' : 'All in this folder'} (${folderCards.length})</option>`
+      ];
+      units.forEach(u => {
+        uOpts.push(`<option value="unit:${u.section_num}">${escapeHtml(u.title)} (${u.count})</option>`);
+      });
+      unitSel.innerHTML = uOpts.join('');
+
+      if (quizScope === 'folder') {
+        unitSel.value = `folder_all:${activeCatVal}`;
+      } else {
+        const secNum = (quizScopeDetails && quizScopeDetails.sectionNum != null) ? quizScopeDetails.sectionNum : currentSection;
+        const unitVal = `unit:${secNum}`;
+        if (Array.from(unitSel.options).some(o => o.value === unitVal)) {
+          unitSel.value = unitVal;
+        }
+      }
+    }
+  }
+
   function updateQuizSetupUI() {
     const isJa = (currentLang === 'ja');
     setQuizMode(currentQuizMode);
     updateMultilingualButtonUI();
+    updateQuizAutoPlayUI();
+    updateQuizSetupFuriganaRowUI();
+    populateQuizSetupPickers();
 
     const curPool = getQuizSourcePoolForScope(quizScope === 'folder' ? 'folder' : 'current');
     const myPool = getQuizSourcePoolForScope('mylist');
@@ -13259,7 +13552,6 @@
         msgEl.className = 'text-xs sm:text-sm font-semibold truncate text-[#256656]';
         msgEl.textContent = isJa ? '正解です' : 'Correct';
       }
-      speakJapanese(quizCurrentQuestion);
     } else {
       if (resultRow) resultRow.className = 'rounded-2xl px-3 py-2.5 sm:px-4 sm:py-3 border-[1.5px] flex items-center justify-between gap-2.5 bg-[#FDF5F7] border-[#EFC2CB]';
       if (resultIcon) {
@@ -13325,6 +13617,15 @@
       if (exChevron) exChevron.style.transform = 'rotate(0deg)';
     } else if (exampleCard) {
       exampleCard.classList.add('hidden');
+    }
+
+    // 答え表示時の自動再生 ON/OFF（ON: 答えの単語 → 例文を連続再生 / OFF: ボタン押下時のみ）
+    if (isQuizAutoPlayEnabled) {
+      if (rawExampleJa) {
+        speakJapaneseSequence(quizCurrentQuestion, rawExampleJa);
+      } else {
+        speakJapanese(quizCurrentQuestion);
+      }
     }
 
     const btnNext = document.getElementById('btnQuizNext');
@@ -13852,67 +14153,356 @@
       .map(item => item.card);
   }
 
-  // --- Mylist View Rendering with Custom Folders ---
+  // --- Full-Width 2-Column Flashcards My List (fcml) ---
+  const fcMlState = {
+    navType: 'status', // 'status' | 'category' | 'folder' | 'date'
+    navValue: 'all',
+    jlptSub: 'all',
+    jlptLevel: 'all',
+    openKeys: new Set(),
+    allOpen: false,
+    editingMemoKey: null,
+    selectedDate: null,
+    calYear: new Date().getFullYear(),
+    calMonth: new Date().getMonth()
+  };
+
+  function fcMlIco(name, size) {
+    const s = size || 14;
+    const a = `width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"`;
+    const p = {
+      layers: '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
+      rotate: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
+      check: '<polyline points="20 6 9 17 4 12"/>',
+      checkCircle: '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>',
+      help: '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
+      xCircle: '<circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>',
+      cards: '<rect x="3" y="5" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/>',
+      book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+      message: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+      pen: '<path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>',
+      folder: '<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>',
+      volume: '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>',
+      chevronDown: '<polyline points="6 9 12 15 18 9"/>',
+      trash: '<polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+      calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
+      play: '<polygon points="5 3 19 12 5 21 5 3"/>'
+    };
+    return `<svg ${a}>${p[name] || ''}</svg>`;
+  }
+
+  function fcMlFormatFolderLabel(name, isJa) {
+    if (isJa) return name || '授業で習った言葉';
+    if (!name || name === '授業で習った言葉') return 'Class Vocabulary';
+    return name;
+  }
+
+  function fcMlFormatDateHeading(dateStr, isJa) {
+    const parts = String(dateStr || '').split('-').map(Number);
+    if (parts.length !== 3 || parts.some(isNaN)) return dateStr || '';
+    const [y, m, d] = parts;
+    if (isJa) return `${y}年${m}月${d}日`;
+    const names = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    return `${names[m - 1] || ''} ${d}, ${y}`;
+  }
+
+  function fcMlFormatMonthLabel(y, mIdx, isJa) {
+    if (isJa) return `${y}年${mIdx + 1}月`;
+    const names = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    return `${names[mIdx] || ''} ${y}`;
+  }
+
+  function fcMlFormatShortDate(dateStr) {
+    if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return '';
+    const [y, m, d] = dateStr.split('-');
+    const curY = String(new Date().getFullYear());
+    return y === curY ? `${Number(m)}/${Number(d)}` : `${y}/${Number(m)}/${Number(d)}`;
+  }
+
+  function fcMlCloseMobileSidebar() {
+    const sb = document.getElementById('fcMylistSidebar');
+    const bd = document.getElementById('fcMylistBackdrop');
+    if (sb) sb.classList.remove('mobile-open');
+    if (bd) bd.classList.remove('show');
+  }
+
+  function fcMlSelectNav(type, value) {
+    fcMlState.navType = type;
+    fcMlState.navValue = value;
+    fcMlState.selectedDate = (type === 'date') ? value : null;
+    if (type === 'folder') {
+      activeMylistFolderId = value;
+    } else {
+      activeMylistFolderId = 'all';
+    }
+    fcMlCloseMobileSidebar();
+    renderMylistView();
+  }
+
+  function fcMlSelectDate(dateStr) {
+    if (!dateStr) return;
+    if (fcMlState.navType === 'date' && fcMlState.selectedDate === dateStr) {
+      fcMlClearDate();
+      return;
+    }
+    fcMlState.navType = 'date';
+    fcMlState.navValue = dateStr;
+    fcMlState.selectedDate = dateStr;
+    activeMylistFolderId = 'all';
+    fcMlCloseMobileSidebar();
+    renderMylistView();
+  }
+
+  function fcMlClearDate() {
+    fcMlState.selectedDate = null;
+    if (fcMlState.navType === 'date') {
+      fcMlState.navType = 'status';
+      fcMlState.navValue = 'all';
+    }
+    renderMylistView();
+  }
+
+  function fcMlShiftMonth(delta) {
+    let m = fcMlState.calMonth + delta;
+    let y = fcMlState.calYear;
+    if (m < 0) { m = 11; y -= 1; }
+    if (m > 11) { m = 0; y += 1; }
+    fcMlState.calYear = y;
+    fcMlState.calMonth = m;
+    renderFcMylistCalendar(getFcUnifiedMylistItems());
+  }
+
+  function renderFcMylistCalendar(unifiedList) {
+    const el = document.getElementById('fcMylistCalendarCard');
+    if (!el) return;
+    const isJa = (currentLang === 'ja');
+    const list = Array.isArray(unifiedList) ? unifiedList : [];
+    const countsByDate = Object.create(null);
+    for (let i = 0; i < list.length; i++) {
+      const dk = getFcItemSavedDateKey(list[i]);
+      if (dk) countsByDate[dk] = (countsByDate[dk] || 0) + 1;
+    }
+
+    const y = Number.isInteger(fcMlState.calYear) ? fcMlState.calYear : new Date().getFullYear();
+    const m = Number.isInteger(fcMlState.calMonth) ? fcMlState.calMonth : new Date().getMonth();
+    const firstDow = new Date(y, m, 1).getDay();
+    const daysInMonth = new Date(y, m + 1, 0).getDate();
+    const ymPrefix = `${y}-${String(m + 1).padStart(2, '0')}-`;
+
+    let savedDaysInMonth = 0;
+    let savedWordsInMonth = 0;
+    for (let d = 1; d <= daysInMonth; d++) {
+      const key = `${ymPrefix}${String(d).padStart(2, '0')}`;
+      const c = countsByDate[key] || 0;
+      if (c > 0) {
+        savedDaysInMonth++;
+        savedWordsInMonth += c;
+      }
+    }
+
+    const monthLabel = fcMlFormatMonthLabel(y, m, isJa);
+    const countBadgeText = isJa
+      ? `${savedWordsInMonth}語`
+      : `${savedWordsInMonth} ${savedWordsInMonth === 1 ? 'word' : 'words'}`;
+    const legendText = isJa
+      ? `保存あり（${savedDaysInMonth}日）`
+      : `Saved (${savedDaysInMonth}d)`;
+
+    const dows = isJa ? ['日', '月', '火', '水', '木', '金', '土'] : ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+    const dowHtml = dows.map((lbl, idx) => {
+      const cls = idx === 0 ? 'sun' : (idx === 6 ? 'sat' : '');
+      return `<span class="${cls}">${lbl}</span>`;
+    }).join('');
+
+    let cellsHtml = '';
+    for (let i = 0; i < firstDow; i++) cellsHtml += '<div class="fcml-cal-empty"></div>';
+    for (let d = 1; d <= daysInMonth; d++) {
+      const key = `${ymPrefix}${String(d).padStart(2, '0')}`;
+      const cnt = countsByDate[key] || 0;
+      const isSel = fcMlState.navType === 'date' && fcMlState.selectedDate === key;
+      const cls = isSel ? 'fcml-cal-cell selected' : (cnt > 0 ? 'fcml-cal-cell saved' : 'fcml-cal-cell unsaved');
+      const tip = cnt > 0
+        ? (isJa ? `${fcMlFormatDateHeading(key, true)}：${cnt}件保存` : `${fcMlFormatDateHeading(key, false)}: ${cnt} ${cnt === 1 ? 'word' : 'words'}`)
+        : (isJa ? `${fcMlFormatDateHeading(key, true)}：保存なし` : `${fcMlFormatDateHeading(key, false)}: No saved words`);
+      cellsHtml += `<button type="button" class="${cls}" data-fcml-date="${key}" data-fcml-count="${cnt}" title="${escapeHtml(tip)}">${d}</button>`;
+    }
+
+    el.innerHTML = `
+      <div class="fcml-cal-head">
+        <div class="fcml-cal-month-wrap">
+          ${fcMlIco('calendar', 13)}
+          <span id="fcMylistCalMonthLabel" style="white-space:nowrap;">${escapeHtml(monthLabel)}</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:2px; flex-shrink:0;">
+          <button type="button" id="fcMylistCalPrev" class="fcml-cal-nav-btn" aria-label="${isJa ? '前の月' : 'Previous month'}">‹</button>
+          <button type="button" id="fcMylistCalNext" class="fcml-cal-nav-btn" aria-label="${isJa ? '次の月' : 'Next month'}">›</button>
+        </div>
+      </div>
+      <div>
+        <div class="fcml-cal-dow">${dowHtml}</div>
+        <div class="fcml-cal-grid" id="fcMylistCalGrid">${cellsHtml}</div>
+      </div>
+      <div class="fcml-cal-foot">
+        <span class="fcml-cal-legend"><span class="fcml-cal-swatch"></span><span id="fcMylistCalLegend">${escapeHtml(legendText)}</span></span>
+        <span class="fcml-cal-words-badge" id="fcMylistCalMonthCount">${escapeHtml(countBadgeText)}</span>
+      </div>
+    `;
+
+    el.querySelector('#fcMylistCalPrev')?.addEventListener('click', () => fcMlShiftMonth(-1));
+    el.querySelector('#fcMylistCalNext')?.addEventListener('click', () => fcMlShiftMonth(1));
+    el.querySelectorAll('.fcml-cal-cell[data-fcml-date]').forEach(btn => {
+      btn.addEventListener('click', () => fcMlSelectDate(btn.getAttribute('data-fcml-date')));
+    });
+  }
+
+  function getFcMylistHeadingText(isJa) {
+    if (fcMlState.navType === 'date' && fcMlState.navValue) {
+      return fcMlFormatDateHeading(fcMlState.navValue, isJa);
+    }
+    if (fcMlState.navType === 'status') {
+      const m = isJa
+        ? { all: 'すべて', review: 'あとで復習', known: '覚えた', ask: '先生に聞く', wrong: '不正解' }
+        : { all: 'All', review: 'Review later', known: 'Learned', ask: 'Ask Teacher', wrong: 'Missed' };
+      return m[fcMlState.navValue] || (isJa ? 'すべて' : 'All');
+    }
+    if (fcMlState.navType === 'category') {
+      const m = isJa
+        ? { flashcard: 'フラッシュカード', jlpt: 'JLPT', conversation: '会話・敬語', writing: '漢字・書き取り' }
+        : { flashcard: 'Flashcards', jlpt: 'JLPT', conversation: 'Conversation & Keigo', writing: 'Kanji & Writing' };
+      return m[fcMlState.navValue] || (isJa ? '教材' : 'Materials');
+    }
+    const folders = (window.UserProgress && typeof window.UserProgress.getMylistFolders === 'function')
+      ? window.UserProgress.getMylistFolders()
+      : mylistFolders;
+    const hit = folders.find(f => f && f.id === fcMlState.navValue);
+    return hit ? fcMlFormatFolderLabel(hit.name, isJa) : (isJa ? 'フォルダ' : 'Folder');
+  }
+
+  function getFcMylistSortedFilteredItems(unifiedList) {
+    const query = (document.getElementById('fcMylistSearchInput')?.value || '').trim().toLowerCase();
+    let items = filterUnifiedItemsByNav(unifiedList, fcMlState.navType, fcMlState.navValue, fcMlState.jlptSub, fcMlState.jlptLevel);
+    if (query) {
+      items = items.filter(i =>
+        (i.word && i.word.toLowerCase().includes(query)) ||
+        (i.reading && i.reading.toLowerCase().includes(query)) ||
+        (i.meaning && i.meaning.toLowerCase().includes(query)) ||
+        (i.exampleJa && i.exampleJa.toLowerCase().includes(query)) ||
+        (i.askMemo && i.askMemo.toLowerCase().includes(query)) ||
+        (i.folderName && i.folderName.toLowerCase().includes(query))
+      );
+    }
+    // Sort respecting mylistSortOrder
+    if (mylistSortOrder === 'random') {
+      const sh = items.slice();
+      for (let i = sh.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [sh[i], sh[j]] = [sh[j], sh[i]];
+      }
+      return sh;
+    }
+    if (mylistSortOrder === 'gojuon') {
+      return items.slice().sort((a, b) => getGojuonSortKey(a).localeCompare(getGojuonSortKey(b), 'ja'));
+    }
+    if (mylistSortOrder === 'unlearned') {
+      return items.slice().sort((a, b) => {
+        const ka = a.status === 'known' ? 1 : 0;
+        const kb = b.status === 'known' ? 1 : 0;
+        if (ka !== kb) return ka - kb;
+        return getCardSortTimestamp(b, 0) - getCardSortTimestamp(a, 0);
+      });
+    }
+    if (mylistSortOrder === 'oldest') {
+      return items.map((it, idx) => ({ it, idx, ts: getCardSortTimestamp({ id: it.cardId || it.id, createdAt: it.addedAt }, idx) }))
+        .sort((a, b) => (a.ts !== b.ts ? a.ts - b.ts : a.idx - b.idx))
+        .map(x => x.it);
+    }
+    return items.map((it, idx) => ({ it, idx, ts: getCardSortTimestamp({ id: it.cardId || it.id, createdAt: it.addedAt }, idx) }))
+      .sort((a, b) => (b.ts !== a.ts ? b.ts - a.ts : a.idx - b.idx))
+      .map(x => x.it);
+  }
+
   function renderMylistView() {
     renderMylistFolderTabs();
     renderMylistItems();
   }
 
   function renderMylistFolderTabs() {
-    const tabsContainer = document.getElementById('mylistFolderTabs');
-    if (!tabsContainer) return;
-    tabsContainer.innerHTML = '';
+    const isJa = (currentLang === 'ja');
+    const unified = getFcUnifiedMylistItems();
 
-    const allCards = getMylistCards();
+    const totalEl = document.getElementById('fcMylistTotalCount');
+    if (totalEl) totalEl.textContent = String(unified.length);
+    const secSt = document.getElementById('fcMylistSecStatus');
+    if (secSt) secSt.textContent = isJa ? 'ステータス' : 'Status';
+    const secMat = document.getElementById('fcMylistSecMaterials');
+    if (secMat) secMat.textContent = isJa ? '教材' : 'Materials';
+    const secFld = document.getElementById('fcMylistSecFolders');
+    if (secFld) secFld.textContent = isJa ? 'フォルダ' : 'Folders';
+    const mobBtnLbl = document.getElementById('btnFcMylistMobileSidebarLabel');
+    if (mobBtnLbl) mobBtnLbl.textContent = isJa ? '絞り込み・カレンダー' : 'Filter & Calendar';
 
-    // 'All' tab
-    const allStarredCount = allCards.length;
-    const allTab = document.createElement('button');
-    const isAllActive = activeMylistFolderId === 'all';
-    allTab.className = `px-3 py-1 rounded-full text-xs font-bold transition flex items-center space-x-1 shrink-0 ${
-      isAllActive
-        ? 'bg-deepNavy text-white shadow-xs'
-        : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-    }`;
-    allTab.innerHTML = `<span>All</span><span class="text-[10px] opacity-80">(${allStarredCount})</span>`;
-    allTab.addEventListener('click', () => {
-      activeMylistFolderId = 'all';
-      renderMylistView();
-    });
-    tabsContainer.appendChild(allTab);
+    const navBtnHtml = (type, val, icoName, label, cnt) => {
+      const act = fcMlState.navType === type && fcMlState.navValue === val;
+      return `<button type="button" class="fcml-nav-btn ${act ? 'active' : ''}" data-fcml-nav-type="${escapeHtml(type)}" data-fcml-nav-val="${escapeHtml(val)}">
+        <span class="fcml-nav-btn-left">${fcMlIco(icoName, 14)}<span class="fcml-nav-btn-label">${escapeHtml(label)}</span></span>
+        <span class="fcml-nav-cnt">${cnt}</span>
+      </button>`;
+    };
 
-    // Custom folders tabs
-    mylistFolders.forEach(folder => {
-      const folderCardsCount = allCards.filter(c => mylistCardFolderMap[c.id] === folder.id).length;
-      const tab = document.createElement('button');
-      const isActive = activeMylistFolderId === folder.id;
-      tab.className = `px-3 py-1 rounded-full text-xs font-bold transition flex items-center space-x-1 shrink-0 ${
-        isActive
-          ? 'bg-coralPink text-white shadow-xs'
-          : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-      }`;
-      tab.innerHTML = `<span>📁 ${folder.name}</span><span class="text-[10px] opacity-80">(${folderCardsCount})</span>`;
-      tab.addEventListener('click', () => {
-        activeMylistFolderId = folder.id;
-        renderMylistView();
+    const stEl = document.getElementById('fcMylistNavStatus');
+    if (stEl) {
+      stEl.innerHTML = [
+        navBtnHtml('status', 'all', 'layers', isJa ? 'すべて' : 'All', unified.length),
+        navBtnHtml('status', 'review', 'rotate', isJa ? 'あとで復習' : 'Review later', unified.filter(i => i.status !== 'known').length),
+        navBtnHtml('status', 'known', 'checkCircle', isJa ? '覚えた' : 'Learned', unified.filter(i => i.status === 'known').length),
+        navBtnHtml('status', 'ask', 'help', isJa ? '先生に聞く' : 'Ask Teacher', unified.filter(i => i.askTeacher).length),
+        navBtnHtml('status', 'wrong', 'xCircle', isJa ? '不正解' : 'Missed', unified.filter(i => i.isWrong).length)
+      ].join('');
+    }
+
+    const catEl = document.getElementById('fcMylistNavCategory');
+    if (catEl) {
+      catEl.innerHTML = [
+        navBtnHtml('category', 'flashcard', 'cards', isJa ? 'フラッシュカード' : 'Flashcards', unified.filter(i => i.category === 'flashcard').length),
+        navBtnHtml('category', 'jlpt', 'book', 'JLPT', unified.filter(i => i.category === 'jlpt').length),
+        navBtnHtml('category', 'conversation', 'message', isJa ? '会話・敬語' : 'Conversation & Keigo', unified.filter(i => i.category === 'conversation').length),
+        navBtnHtml('category', 'writing', 'pen', isJa ? '漢字・書き取り' : 'Kanji & Writing', unified.filter(i => i.category === 'writing').length)
+      ].join('');
+    }
+
+    const folders = (window.UserProgress && typeof window.UserProgress.getMylistFolders === 'function')
+      ? window.UserProgress.getMylistFolders()
+      : [{ id: 'folder_class_words', name: '授業で習った言葉' }];
+
+    const fEl = document.getElementById('fcMylistNavFolders');
+    if (fEl) {
+      fEl.innerHTML = folders.map(f =>
+        navBtnHtml('folder', f.id, 'folder', fcMlFormatFolderLabel(f.name, isJa), unified.filter(i => i.folderId === f.id).length)
+      ).join('');
+    }
+
+    document.querySelectorAll('#fcMylistSidebar .fcml-nav-btn[data-fcml-nav-type]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        fcMlSelectNav(btn.getAttribute('data-fcml-nav-type'), btn.getAttribute('data-fcml-nav-val'));
       });
-      tabsContainer.appendChild(tab);
     });
 
-    // Action bar for current selected folder
+    renderFcMylistCalendar(unified);
+
+    // Custom folder Rename / Delete bar (only for user-created folders, not Class Vocabulary)
     const actionBar = document.getElementById('mylistFolderActionBar');
     const folderNameElem = document.getElementById('currentMylistFolderName');
     if (actionBar && folderNameElem) {
-      if (activeMylistFolderId === 'all') {
-        actionBar.classList.add('hidden');
-      } else {
-        const currentFolderObj = mylistFolders.find(f => f.id === activeMylistFolderId);
-        if (currentFolderObj) {
+      if (fcMlState.navType === 'folder' && fcMlState.navValue && fcMlState.navValue !== 'folder_class_words') {
+        const hitF = folders.find(f => f.id === fcMlState.navValue);
+        if (hitF) {
           actionBar.classList.remove('hidden');
-          folderNameElem.textContent = `📁 Folder: ${currentFolderObj.name}`;
+          folderNameElem.textContent = `${isJa ? 'フォルダ：' : 'Folder: '}${hitF.name}`;
         } else {
           actionBar.classList.add('hidden');
         }
+      } else {
+        actionBar.classList.add('hidden');
       }
     }
   }
@@ -13920,185 +14510,306 @@
   function renderMylistItems() {
     const container = document.getElementById('mylistItemsContainer');
     if (!container) return;
-    container.innerHTML = '';
 
-    let displayedCards = getMylistCards();
-    if (activeMylistFolderId !== 'all') {
-      displayedCards = displayedCards.filter(c => mylistCardFolderMap[c.id] === activeMylistFolderId);
-    }
-    displayedCards = sortMylistCards(displayedCards, mylistSortOrder);
+    const isJa = (currentLang === 'ja');
+    const unified = getFcUnifiedMylistItems();
+    const items = getFcMylistSortedFilteredItems(unified);
+    const heading = getFcMylistHeadingText(isJa);
 
-    // Update count display
+    const hEl = document.getElementById('fcMylistHeading');
+    if (hEl) hEl.textContent = heading;
+    const mobCrumb = document.getElementById('fcMylistMobileCrumb');
+    if (mobCrumb) mobCrumb.textContent = heading;
+    const subEl = document.getElementById('fcMylistSub');
+    if (subEl) subEl.textContent = isJa ? '項目をタップすると意味・例文が開きます' : 'Tap an item to view its meaning and example';
+
     const wordCountElem = document.getElementById('mylistWordCountText');
     if (wordCountElem) {
-      if (currentLang === 'ja') wordCountElem.textContent = `全 ${displayedCards.length} 語`;
-      else if (currentLang === 'zh_TW' || currentLang === 'zh_HK') wordCountElem.textContent = `共 ${displayedCards.length} 詞`;
-      else if (currentLang === 'zh_CN') wordCountElem.textContent = `共 ${displayedCards.length} 词`;
-      else if (currentLang === 'ko') wordCountElem.textContent = `총 ${displayedCards.length}단어`;
-      else if (currentLang === 'fr') wordCountElem.textContent = `Total : ${displayedCards.length} mots`;
-      else wordCountElem.textContent = `${displayedCards.length} words`;
+      wordCountElem.textContent = isJa ? `${items.length}件` : `${items.length} ${items.length === 1 ? 'item' : 'items'}`;
     }
 
-    // Keep select in sync
+    const clearDateBtn = document.getElementById('btnFcMylistClearDate');
+    if (clearDateBtn) {
+      if (fcMlState.navType === 'date' && fcMlState.selectedDate) {
+        clearDateBtn.style.display = 'inline-flex';
+        clearDateBtn.textContent = isJa ? '× 日付を解除' : '× Clear date';
+      } else {
+        clearDateBtn.style.display = 'none';
+      }
+    }
+
+    const studyLbl = document.getElementById('btnStudyMylistLabel');
+    if (studyLbl) studyLbl.textContent = isJa ? `練習カード (${items.length})` : `Study ${items.length} Cards`;
+    const testLbl = document.getElementById('btnTestMylistLabel');
+    if (testLbl) testLbl.textContent = isJa ? `テスト (${items.length})` : `Quiz (${items.length})`;
+
+    const searchInp = document.getElementById('fcMylistSearchInput');
+    if (searchInp) searchInp.placeholder = isJa ? '検索（単語・文法・メモ・フォルダ）' : 'Search (words, grammar, notes, folders)';
+
+    const expandLbl = document.getElementById('btnFcMylistExpandAllLabel');
+    if (expandLbl) {
+      expandLbl.textContent = fcMlState.allOpen
+        ? (isJa ? 'すべて閉じる' : 'Collapse all')
+        : (isJa ? '意味をすべて開く' : 'Expand all meanings');
+    }
+
+    const copyAskBtn = document.getElementById('btnFcMylistCopyAsk');
+    const copyAskLbl = document.getElementById('btnFcMylistCopyAskLabel');
+    if (copyAskBtn) copyAskBtn.style.display = (fcMlState.navType === 'status' && fcMlState.navValue === 'ask') ? 'inline-flex' : 'none';
+    if (copyAskLbl) copyAskLbl.textContent = isJa ? '質問リストをコピー' : 'Copy Question List';
+
+    const jlptBar = document.getElementById('fcMylistJlptSubbar');
+    if (jlptBar) {
+      if (fcMlState.navType === 'category' && fcMlState.navValue === 'jlpt') {
+        jlptBar.classList.add('show');
+        const subs = isJa
+          ? [{ id: 'all', label: '全分野' }, { id: 'vocab', label: '語彙' }, { id: 'grammar', label: '文法' }, { id: 'test', label: '模試・問題' }, { id: 'reading_listening', label: '読解・聴解' }]
+          : [{ id: 'all', label: 'All Sections' }, { id: 'vocab', label: 'Vocab' }, { id: 'grammar', label: 'Grammar' }, { id: 'test', label: 'Quizzes & Mocks' }, { id: 'reading_listening', label: 'Reading & Listening' }];
+        const lvls = ['all', 'N1', 'N2', 'N3', 'N4', 'N5'];
+        jlptBar.innerHTML =
+          subs.map(s => `<button type="button" class="fcml-chip ${fcMlState.jlptSub === s.id ? 'active' : ''}" data-jlpt-sub="${s.id}">${s.label}</button>`).join('') +
+          '<span style="width:1px; height:16px; background:#E2E8F0; margin:0 2px;"></span>' +
+          lvls.map(l => `<button type="button" class="fcml-chip ${fcMlState.jlptLevel === l ? 'active' : ''}" data-jlpt-lvl="${l}">${l === 'all' ? (isJa ? '全級' : 'All Levels') : l}</button>`).join('');
+        jlptBar.querySelectorAll('[data-jlpt-sub]').forEach(b => b.addEventListener('click', () => { fcMlState.jlptSub = b.getAttribute('data-jlpt-sub'); renderMylistItems(); }));
+        jlptBar.querySelectorAll('[data-jlpt-lvl]').forEach(b => b.addEventListener('click', () => { fcMlState.jlptLevel = b.getAttribute('data-jlpt-lvl'); renderMylistItems(); }));
+      } else {
+        jlptBar.classList.remove('show');
+        jlptBar.innerHTML = '';
+      }
+    }
+
     const selectSortElem = document.getElementById('selectMylistSort');
     if (selectSortElem && selectSortElem.value !== mylistSortOrder) {
       selectSortElem.value = mylistSortOrder;
     }
 
-    // 単語名も定義も失われたカード（復元不可）はグレー表示で残す（練習・クイズには入れない）
-    const lostIds = [];
-    mylistSet.forEach(id => {
-      if (activeMylistFolderId !== 'all' && mylistCardFolderMap[id] !== activeMylistFolderId) return;
-      const c = getCardById(id);
-      if (!c || isStubCard(c)) lostIds.push(id);
-    });
-
-    if (displayedCards.length === 0 && lostIds.length === 0) {
+    if (items.length === 0) {
+      const isDateEmpty = fcMlState.navType === 'date' && Boolean(fcMlState.selectedDate);
       container.innerHTML = `
-        <div class="text-center py-12 text-slate-400 text-xs">
-          <p>${activeMylistFolderId === 'all' ? 'No words saved to My List yet.' : 'No words in this folder yet.'}</p>
-          <p class="mt-1">Tap the "⭐" icon on cards or use the folder dropdown to add words.</p>
+        <div style="text-align:center; padding:64px 20px; color:#64748B;">
+          <div style="display:inline-flex; padding:12px; border-radius:999px; background:#F1F5F9; color:#94A3B8; margin-bottom:12px;">
+            ${fcMlIco(isDateEmpty ? 'calendar' : 'folder', 22)}
+          </div>
+          <div style="font-weight:700; font-size:0.96rem; color:#0F172A; margin-bottom:6px;">
+            ${isDateEmpty
+              ? (isJa ? 'この日に保存された単語はありません' : 'No words saved on this date')
+              : (isJa ? 'この条件に一致する項目はありません' : 'No saved items match this filter')}
+          </div>
+          <p style="font-size:0.8rem; color:#94A3B8; max-width:360px; margin:0 auto;">
+            ${isDateEmpty
+              ? (isJa ? 'カレンダーの色がついた日付をタップすると、その日に保存した単語が表示されます。' : 'Tap any highlighted date in the calendar to view words saved on that day.')
+              : (isJa ? 'フラッシュカード・JLPT・テキストから保存すると、ここに自動でまとまります。' : 'Items you save in Flashcards, JLPT, or Textbooks will automatically appear here.')}
+          </p>
+          ${isDateEmpty ? `<button type="button" id="btnFcMlEmptyShowAll" class="fcml-util-btn" style="margin-top:14px;">${isJa ? 'すべて表示に戻す' : 'Show all items'}</button>` : ''}
         </div>
       `;
+      container.querySelector('#btnFcMlEmptyShowAll')?.addEventListener('click', fcMlClearDate);
       return;
     }
 
-    displayedCards.forEach(card => {
-      let displayWord = card.word;
-      let displayReading = card.reading || '';
-      // Safeguard against inverted cards in list view
-      if (!/[\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF]/.test(displayWord) && card.meaning && typeof card.meaning === 'object') {
-        const candidateJp = card.meaning.ja || Object.values(card.meaning).find(v => typeof v === 'string' && /[\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF]/.test(v));
-        if (candidateJp) {
-          displayWord = candidateJp;
-          if (!displayReading || /[\uAC00-\uD7AFa-zA-Z]/.test(displayReading)) displayReading = '';
-        }
-      }
-      if (displayReading && /[\uAC00-\uD7AF]/.test(displayReading)) {
-        displayReading = '';
-      }
-      const item = document.createElement('div');
-      item.className = 'p-3 rounded-2xl border border-slate-200 bg-slate-50 flex items-center justify-between transition hover:shadow-2xs';
-      const meaning = getBilingualMeaning(card.meaning, currentLang, displayWord);
-      const currentFolderId = mylistCardFolderMap[card.id] || '';
-      const isLearned = knownSet.has(card.id) || mylistCardFolderMap[card.id] === 'folder_learned';
-      const learnedBadgeHtml = isLearned
-        ? `<span class="px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold shrink-0">✓ ${currentLang === 'ja' ? '覚えた' : (currentLang === 'zh_TW' || currentLang === 'zh_HK' ? '已掌握' : (currentLang === 'zh_CN' ? '已掌握' : (currentLang === 'ko' ? '암기' : (currentLang === 'fr' ? 'Mémorisé' : 'Learned'))))}</span>`
+    const folders = (window.UserProgress && typeof window.UserProgress.getMylistFolders === 'function')
+      ? window.UserProgress.getMylistFolders()
+      : [{ id: 'folder_class_words', name: '授業で習った言葉' }];
+
+    container.innerHTML = '';
+    items.forEach((item, idx) => {
+      const k = String(item.word || item.id || '').trim();
+      const isOpen = fcMlState.openKeys.has(k);
+      const isKnown = item.status === 'known';
+      const isEditingMemo = fcMlState.editingMemoKey === k;
+      const itemDateStr = getFcItemSavedDateKey(item);
+      const shortDateBadge = itemDateStr ? ` · ${fcMlFormatShortDate(itemDateStr)}` : '';
+      const subMeta = `${item.subTag || (isJa ? 'フラッシュカード' : 'Flashcards')} · ${fcMlFormatFolderLabel(item.folderName, isJa)}${shortDateBadge}`;
+
+      const statusPill = isKnown
+        ? `<span class="fcml-pill fcml-st-known">${fcMlIco('check', 11)}<span>${isJa ? '覚えた' : 'Learned'}</span></span>`
+        : `<span class="fcml-pill fcml-st-review">${fcMlIco('rotate', 11)}<span>${isJa ? '復習' : 'Review'}</span></span>`;
+      const askPill = item.askTeacher
+        ? `<span class="fcml-pill fcml-st-ask">${fcMlIco('help', 11)}<span>${isJa ? '質問' : 'Question'}</span></span>`
+        : '';
+      const wrongPill = item.isWrong
+        ? `<span class="fcml-pill fcml-st-wrong">${fcMlIco('xCircle', 11)}<span>${isJa ? '不正解' : 'Missed'}</span></span>`
         : '';
 
-      // Build folder selector options
-      let folderOptionsHtml = `<option value="" ${!currentFolderId ? 'selected' : ''}>Unfiled</option>`;
-      mylistFolders.forEach(f => {
-        folderOptionsHtml += `<option value="${f.id}" ${currentFolderId === f.id ? 'selected' : ''}>📁 ${f.name}</option>`;
-      });
+      const row = document.createElement('div');
+      row.className = 'fcml-row';
 
-      item.innerHTML = `
-        <div class="flex-1 pr-2 cursor-pointer btn-open-card-study">
-          <div class="flex items-center space-x-1.5 flex-wrap">
-            <span class="font-bold text-slate-900 text-sm hover:text-deepNavy transition">${displayWord}</span>
-            <span class="card-reading-text text-xs text-slate-400">（${displayReading}）</span>
-            ${learnedBadgeHtml}
-          </div>
-          <p class="text-xs text-rose-600 font-medium mt-0.5">${meaning}</p>
-          <div class="mt-1 flex items-center space-x-1" onclick="event.stopPropagation()">
-            <label class="text-[10px] text-slate-400 font-medium">Folder:</label>
-            <select class="folder-assign-select text-[10px] py-0.5 px-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 focus:outline-none focus:ring-1 focus:ring-deepNavy">
-              ${folderOptionsHtml}
-            </select>
-          </div>
-        </div>
-        <div class="flex items-center space-x-1 shrink-0">
-          <button class="btn-study-single p-2 text-deepNavy hover:text-coralPink transition rounded-full hover:bg-white" title="${currentLang === 'ja' ? '練習カードで学習' : (currentLang === 'zh_TW' || currentLang === 'zh_HK' ? '練習卡片' : (currentLang === 'zh_CN' ? '练习卡片' : (currentLang === 'ko' ? '연습 카드' : (currentLang === 'fr' ? 'Cartes de pratique' : 'Practice Card'))))}">
-            <i data-lucide="play" class="w-4 h-4 fill-deepNavy"></i>
-          </button>
-          <button class="btn-voice p-2 text-slate-500 hover:text-coralPink transition rounded-full hover:bg-white" title="Listen">
-            <i data-lucide="volume-2" class="w-4 h-4"></i>
-          </button>
-          <button class="btn-remove-star p-2 text-amber-500 hover:text-slate-400 transition rounded-full hover:bg-white" title="Remove from My List">
-            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
-          </button>
-        </div>
-      `;
-      if (window.lucide) lucide.createIcons({ root: item });
-
-      // Click on word or play button opens in interactive 3D flashcard study mode
-      const studySingleHandler = (e) => {
-        e.stopPropagation();
-        // 現在表示中のマイリスト単語リスト全体をデッキにし、クリックした単語から学習を開始
-        activeDeck = displayedCards.slice();
-        const clickedIdx = activeDeck.findIndex(c => c.id === card.id);
-        currentIndex = clickedIdx >= 0 ? clickedIdx : 0;
-        isSearchStudyMode = true;
-        isMylistStudyMode = true;
-        switchView('flashcards');
-        document.getElementById('folderOverviewPanel').classList.add('hidden');
-        document.getElementById('unitListPanel').classList.add('hidden');
-        document.getElementById('activeStudyHeader')?.classList.add('hidden');
-        const folderObj = mylistFolders.find(f => f.id === activeMylistFolderId);
-        const folderName = folderObj ? folderObj.name : (currentLang === 'ja' ? 'マイリスト全体' : 'My List (All)');
-        document.getElementById('activeStudySectionName').textContent = folderName;
-        document.getElementById('activeStudyFolderName').textContent = currentLang === 'ja' ? 'マイリスト' : 'My List';
-        const mobLblMy = document.getElementById('mobileFolderToggleLabel');
-        if (mobLblMy) mobLblMy.textContent = folderName;
-        renderCurrentCard();
-      };
-
-      const wordTitle = item.querySelector('.btn-open-card-study');
-      if (wordTitle) wordTitle.addEventListener('click', studySingleHandler);
-      const btnStudySingle = item.querySelector('.btn-study-single');
-      if (btnStudySingle) btnStudySingle.addEventListener('click', studySingleHandler);
-
-      // Voice
-      item.querySelector('.btn-voice').addEventListener('click', (e) => {
-        e.stopPropagation();
-        toggleJapaneseSpeech(card);
-      });
-
-      // Remove from star
-      item.querySelector('.btn-remove-star').addEventListener('click', () => {
-        removeCardFromUnifiedMylist(card, card.word);
-        saveMylistForCurrentStudent();
-        renderMylistView();
-        renderCurrentCard();
-      });
-
-      // Folder change dropdown
-      const selectElem = item.querySelector('.folder-assign-select');
-      selectElem.addEventListener('change', (e) => {
-        const newFolderId = e.target.value;
-        if (newFolderId) {
-          mylistCardFolderMap[card.id] = newFolderId;
+      let memoHtml = '';
+      if (item.askTeacher || isEditingMemo) {
+        if (isEditingMemo) {
+          memoHtml = `
+            <div style="display:flex; gap:6px; align-items:center;" class="fcml-stop">
+              <input type="text" class="fcml-memo-inp" value="${escapeHtml(item.askMemo || '')}" placeholder="${isJa ? '先生に聞きたいことを一言メモ...' : 'Add a quick note to ask your teacher...'}" style="flex:1; padding:7px 10px; border-radius:10px; border:1.25px solid #B9DFBD; background:#FFFFFF; font-size:0.8rem; outline:none;">
+              <button type="button" class="fcml-navy-btn fcml-memo-save" style="padding:6px 12px;">${isJa ? '保存' : 'Save'}</button>
+              <button type="button" class="fcml-util-btn fcml-memo-cancel">${isJa ? '取消' : 'Cancel'}</button>
+            </div>`;
         } else {
-          delete mylistCardFolderMap[card.id];
+          memoHtml = `
+            <div class="fcml-ask-box fcml-stop">
+              <div style="display:flex; align-items:center; gap:6px; min-width:0;">
+                ${fcMlIco('help', 14)}
+                <span>${escapeHtml(item.askMemo || (isJa ? '質問メモ未入力（編集から追記できます）' : 'No note yet (click Edit to add)'))}</span>
+              </div>
+              <div style="display:flex; gap:6px; flex-shrink:0;">
+                <button type="button" class="fcml-util-btn fcml-memo-edit" style="padding:3px 9px; font-size:0.72rem;">${isJa ? '編集' : 'Edit'}</button>
+                <button type="button" class="fcml-act-btn on-known fcml-memo-resolve" style="padding:3px 9px; font-size:0.72rem;">${isJa ? '解決' : 'Resolved'}</button>
+              </div>
+            </div>`;
         }
-        saveMylistForCurrentStudent();
-        renderMylistView();
-        showToast('Moved to folder 📁');
+      }
+
+      const exNatClean = String(item.exampleNative || '').replace(/<br\s*\/?>/gi, '\n');
+
+      row.innerHTML = `
+        <div class="fcml-row-head">
+          <div style="min-width:0;">
+            <div class="fcml-row-title jp-font ${isKnown ? 'known' : ''}">${escapeHtml(item.word || '')}</div>
+            <div class="fcml-row-meta">${escapeHtml(subMeta)}</div>
+          </div>
+          <div class="fcml-row-right">
+            ${wrongPill}${askPill}${statusPill}
+            <button type="button" class="fcml-icon-btn fcml-speak-word" title="${isJa ? '発音を再生' : 'Play audio'}">${fcMlIco('volume', 15)}</button>
+            <span style="color:#94A3B8; display:inline-flex; transition:transform 0.14s; ${isOpen ? 'transform:rotate(180deg);' : ''}">${fcMlIco('chevronDown', 15)}</span>
+          </div>
+        </div>
+        ${isOpen ? `
+          <div class="fcml-row-detail fcml-stop">
+            <div>
+              ${item.reading ? `<div class="card-reading-text" style="font-size:0.78rem; color:#64748B; font-weight:600;">${escapeHtml(item.reading)}</div>` : ''}
+              <div style="font-size:0.9rem; color:#0F172A; font-weight:700; line-height:1.45;">${escapeHtml(item.meaning || (isJa ? '（意味なし）' : '(No meaning)'))}</div>
+            </div>
+            ${item.exampleJa ? `
+              <div class="fcml-example">
+                <div style="min-width:0;">
+                  <div class="jp-font" style="font-size:0.86rem; color:#0F172A; line-height:1.65;">${item.exampleJa}</div>
+                  ${exNatClean ? `<div style="font-size:0.76rem; color:#64748B; margin-top:4px; line-height:1.45; white-space:pre-line;">${escapeHtml(exNatClean)}</div>` : ''}
+                </div>
+                <button type="button" class="fcml-icon-btn fcml-speak-ex" title="${isJa ? '例文音声' : 'Play example'}">${fcMlIco('volume', 14)}</button>
+              </div>` : ''}
+            ${memoHtml}
+            <div class="fcml-actions">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+                <button type="button" class="fcml-act-btn fcml-set-review ${!isKnown ? 'on-review' : ''}">${fcMlIco('rotate', 12)}<span>${isJa ? 'あとで復習' : 'Review later'}</span></button>
+                <button type="button" class="fcml-act-btn fcml-set-known ${isKnown ? 'on-known' : ''}">${fcMlIco('check', 12)}<span>${isJa ? '覚えた' : 'Learned'}</span></button>
+                <button type="button" class="fcml-act-btn fcml-toggle-ask ${item.askTeacher ? 'on-ask' : ''}">${fcMlIco('help', 12)}<span>${isJa ? '先生に聞く' : 'Ask Teacher'}</span></button>
+                <button type="button" class="fcml-act-btn fcml-open-card">${fcMlIco('play', 11)}<span>${isJa ? 'カードで見る' : 'Practice'}</span></button>
+                <div style="display:inline-flex; align-items:center; gap:5px; padding:4px 10px; border-radius:999px; background:#FFFFFF; border:1px solid #E2E8F0; color:#64748B;">
+                  ${fcMlIco('folder', 12)}
+                  <select class="fcml-folder-sel" style="border:none; background:transparent; outline:none; font-size:0.74rem; font-weight:700; color:#334155; cursor:pointer; max-width:145px;">
+                    ${folders.map(f => `<option value="${escapeHtml(f.id)}" ${item.folderId === f.id ? 'selected' : ''}>${escapeHtml(fcMlFormatFolderLabel(f.name, isJa))}</option>`).join('')}
+                  </select>
+                </div>
+              </div>
+              <button type="button" class="fcml-icon-btn fcml-del-item" title="${isJa ? '削除' : 'Remove'}">${fcMlIco('trash', 15)}</button>
+            </div>
+          </div>
+        ` : ''}
+      `;
+
+      row.querySelector('.fcml-row-head').addEventListener('click', () => {
+        if (fcMlState.openKeys.has(k)) fcMlState.openKeys.delete(k);
+        else fcMlState.openKeys.add(k);
+        renderMylistItems();
       });
 
-      container.appendChild(item);
+      row.querySelector('.fcml-speak-word').addEventListener('click', (e) => {
+        e.stopPropagation();
+        const playable = resolveUnifiedItemToPlayableCard(item);
+        toggleJapaneseSpeech(playable || item.word);
+      });
+
+      row.querySelectorAll('.fcml-stop').forEach(el => el.addEventListener('click', e => e.stopPropagation()));
+
+      if (isOpen) {
+        row.querySelector('.fcml-speak-ex')?.addEventListener('click', () => {
+          toggleJapaneseSpeech(item.exampleJa);
+        });
+        row.querySelector('.fcml-set-review')?.addEventListener('click', () => {
+          knownSet.delete(item.cardId || item.id);
+          if (window.UserProgress && typeof window.UserProgress.updateMylistItemMeta === 'function') {
+            window.UserProgress.updateMylistItemMeta(k, { status: 'review' });
+          }
+          renderMylistView();
+        });
+        row.querySelector('.fcml-set-known')?.addEventListener('click', () => {
+          knownSet.add(item.cardId || item.id);
+          if (window.UserProgress && typeof window.UserProgress.updateMylistItemMeta === 'function') {
+            window.UserProgress.updateMylistItemMeta(k, { status: 'known' });
+          }
+          renderMylistView();
+        });
+        row.querySelector('.fcml-toggle-ask')?.addEventListener('click', () => {
+          const nextAsk = !item.askTeacher;
+          if (window.UserProgress && typeof window.UserProgress.updateMylistItemMeta === 'function') {
+            window.UserProgress.updateMylistItemMeta(k, { askTeacher: nextAsk });
+          }
+          fcMlState.editingMemoKey = nextAsk ? k : null;
+          renderMylistView();
+        });
+        row.querySelector('.fcml-memo-edit')?.addEventListener('click', () => {
+          fcMlState.editingMemoKey = k;
+          renderMylistItems();
+        });
+        row.querySelector('.fcml-memo-cancel')?.addEventListener('click', () => {
+          fcMlState.editingMemoKey = null;
+          renderMylistItems();
+        });
+        row.querySelector('.fcml-memo-save')?.addEventListener('click', () => {
+          const val = row.querySelector('.fcml-memo-inp')?.value || '';
+          if (window.UserProgress && typeof window.UserProgress.updateMylistItemMeta === 'function') {
+            window.UserProgress.updateMylistItemMeta(k, { askTeacher: true, askMemo: val });
+          }
+          fcMlState.editingMemoKey = null;
+          renderMylistView();
+        });
+        row.querySelector('.fcml-memo-resolve')?.addEventListener('click', () => {
+          if (window.UserProgress && typeof window.UserProgress.updateMylistItemMeta === 'function') {
+            window.UserProgress.updateMylistItemMeta(k, { askTeacher: false });
+          }
+          fcMlState.editingMemoKey = null;
+          renderMylistView();
+        });
+        row.querySelector('.fcml-folder-sel')?.addEventListener('change', (e) => {
+          const nextFid = e.target.value;
+          if (nextFid) mylistCardFolderMap[item.cardId || item.id] = nextFid;
+          if (window.UserProgress && typeof window.UserProgress.updateMylistItemMeta === 'function') {
+            window.UserProgress.updateMylistItemMeta(k, { folderId: nextFid });
+          }
+          saveMylistForCurrentStudent();
+          renderMylistView();
+        });
+        row.querySelector('.fcml-open-card')?.addEventListener('click', () => {
+          const deck = items.map(resolveUnifiedItemToPlayableCard).filter(Boolean);
+          if (deck.length === 0) return;
+          activeDeck = deck;
+          currentIndex = Math.min(idx, deck.length - 1);
+          isSearchStudyMode = true;
+          isMylistStudyMode = true;
+          switchView('flashcards');
+          document.getElementById('folderOverviewPanel')?.classList.add('hidden');
+          document.getElementById('unitListPanel')?.classList.add('hidden');
+          document.getElementById('activeStudyHeader')?.classList.add('hidden');
+          const secEl = document.getElementById('activeStudySectionName');
+          if (secEl) secEl.textContent = heading;
+          const mobLbl = document.getElementById('mobileFolderToggleLabel');
+          if (mobLbl) mobLbl.textContent = heading;
+          renderCurrentCard();
+        });
+        row.querySelector('.fcml-del-item')?.addEventListener('click', () => {
+          const playable = resolveUnifiedItemToPlayableCard(item);
+          removeCardFromUnifiedMylist(playable || item.cardId || item.id, item.word);
+          if (window.UserProgress && typeof window.UserProgress.removeSavedVocab === 'function') {
+            window.UserProgress.removeSavedVocab(item.word);
+          }
+          saveMylistForCurrentStudent();
+          fcMlState.openKeys.delete(k);
+          renderMylistView();
+          renderCurrentCard();
+        });
+      }
+
+      container.appendChild(row);
     });
-
-    if (lostIds.length > 0) {
-      const byDate = {};
-      lostIds.forEach(id => {
-        const dt = getCardCreatedDate(id);
-        const d = dt ? `${dt.getFullYear()}/${String(dt.getMonth() + 1).padStart(2, '0')}/${String(dt.getDate()).padStart(2, '0')}` : '日付不明';
-        (byDate[d] = byDate[d] || []).push(id);
-      });
-      const isJa = currentLang === 'ja';
-      const title = isJa
-        ? `読み込めなかった単語：${lostIds.length}件（先生に確認してください）`
-        : `${lostIds.length} word(s) could not be loaded — please ask your teacher`;
-      const rows = Object.keys(byDate).sort().map(d =>
-        `<div class="flex items-center justify-between py-1 border-b border-slate-200 last:border-0">
-           <span>${d} ${isJa ? '追加' : 'added'}</span><span class="font-bold">${byDate[d].length}${isJa ? '件' : ''}</span>
-         </div>`).join('');
-      const box = document.createElement('details');
-      box.className = 'p-3 rounded-2xl border border-dashed border-slate-300 bg-slate-100 text-slate-500 text-xs';
-      box.innerHTML = `<summary class="cursor-pointer font-bold">⚠️ ${title}</summary><div class="mt-2">${rows}</div>`;
-      container.appendChild(box);
-    }
   }
 
   // --- Admin Student Management Rendering ---
@@ -14956,6 +15667,7 @@
 
   // --- View Switching Navigation ---
   function switchView(viewName) {
+    if (typeof stopJapaneseSpeech === 'function') stopJapaneseSpeech();
     document.getElementById('viewFlashcards').classList.add('hidden');
     document.getElementById('viewQuiz').classList.add('hidden');
     document.getElementById('viewMylist').classList.add('hidden');
@@ -15127,6 +15839,7 @@
           track.classList.toggle('is-off', !isFuriganaEnabled);
         }
       });
+      if (typeof updateQuizSetupFuriganaRowUI === 'function') updateQuizSetupFuriganaRowUI();
     }
 
     function updateAutoAudioUi() {
@@ -15808,6 +16521,14 @@
     if (btnQuizScopeMy) {
       btnQuizScopeMy.addEventListener('click', () => {
         quizScope = 'mylist';
+        if (!quizScopeDetails || !quizScopeDetails.mylistFilter) {
+          quizScopeDetails = {
+            type: 'mylist',
+            id: 'ml_status:all',
+            title: currentLang === 'ja' ? 'マイリストすべて' : 'All My List',
+            mylistFilter: { navType: 'status', navValue: 'all' }
+          };
+        }
         updateQuizSetupUI();
       });
     }
@@ -15841,7 +16562,85 @@
     const btnQuizBackToSetup = document.getElementById('btnQuizBackToSetup');
     if (btnQuizBackToSetup) {
       btnQuizBackToSetup.addEventListener('click', () => {
+        stopJapaneseSpeech();
         showQuizSetup();
+      });
+    }
+
+    // Plan 2 Inline 2-Dropdown Pickers inside Quiz Setup
+    const quizCatSel = document.getElementById('quizPickerCategorySelect');
+    const quizUnitSel = document.getElementById('quizPickerUnitSelect');
+    if (quizCatSel) {
+      quizCatSel.addEventListener('change', (e) => {
+        const val = e.target.value;
+        const isJa = (currentLang === 'ja');
+        if (val === 'mylist_group') {
+          quizScope = 'mylist';
+          quizScopeDetails = {
+            type: 'mylist',
+            id: 'ml_status:all',
+            title: isJa ? 'マイリストすべて' : 'All My List',
+            mylistFilter: { navType: 'status', navValue: 'all' }
+          };
+        } else {
+          const fc = FOLDER_CONFIGS.find(f => f.id === val);
+          currentFolder = val;
+          quizScope = 'folder';
+          quizScopeDetails = {
+            type: 'folder',
+            id: val,
+            title: fc ? getFcFolderTitle(fc) : val
+          };
+        }
+        updateQuizSetupUI();
+      });
+    }
+    if (quizUnitSel) {
+      quizUnitSel.addEventListener('change', (e) => {
+        const val = e.target.value;
+        const isJa = (currentLang === 'ja');
+        const selText = (e.target.selectedOptions && e.target.selectedOptions[0])
+          ? e.target.selectedOptions[0].textContent.replace(/\s*\(\d+\)\s*$/, '').trim()
+          : val;
+        if (val.startsWith('folder_all:')) {
+          const fid = val.slice('folder_all:'.length);
+          const fc = FOLDER_CONFIGS.find(f => f.id === fid);
+          currentFolder = fid;
+          quizScope = 'folder';
+          quizScopeDetails = { type: 'folder', id: fid, title: fc ? getFcFolderTitle(fc) : fid };
+        } else if (val.startsWith('unit:')) {
+          const secNum = Number(val.slice('unit:'.length));
+          const unitCards = vocabList.filter(c => c && c.section_num === secNum);
+          if (unitCards.length > 0) {
+            activeDeck = unitCards.slice();
+            currentSection = secNum;
+          }
+          quizScope = 'current';
+          quizScopeDetails = { type: 'current', id: secNum, sectionNum: secNum, title: selText };
+        } else if (val.startsWith('ml_status:')) {
+          const sv = val.slice('ml_status:'.length);
+          quizScope = 'mylist';
+          quizScopeDetails = { type: 'mylist', id: val, title: selText, mylistFilter: { navType: 'status', navValue: sv } };
+        } else if (val.startsWith('ml_folder:')) {
+          const fid = val.slice('ml_folder:'.length);
+          quizScope = 'mylist';
+          quizScopeDetails = { type: 'mylist', id: val, title: selText, mylistFilter: { navType: 'folder', navValue: fid } };
+        } else if (val.startsWith('ml_date:')) {
+          const dk = val.slice('ml_date:'.length);
+          quizScope = 'mylist';
+          quizScopeDetails = { type: 'mylist', id: val, title: selText, mylistFilter: { navType: 'date', navValue: dk } };
+        }
+        updateQuizSetupUI();
+      });
+    }
+
+    // Quiz Answer Auto-Play Audio (Word & Example) Toggle
+    const btnQuizAutoPlay = document.getElementById('btnQuizAutoPlayAudio');
+    if (btnQuizAutoPlay) {
+      btnQuizAutoPlay.addEventListener('click', () => {
+        isQuizAutoPlayEnabled = !isQuizAutoPlayEnabled;
+        safeLocalStorageSet('haku_quiz_autoplay_audio', isQuizAutoPlayEnabled ? 'true' : 'false');
+        updateQuizAutoPlayUI();
       });
     }
 
@@ -15855,6 +16654,7 @@
     const btnQuizSkip = document.getElementById('btnQuizSkip');
     if (btnQuizSkip) {
       btnQuizSkip.addEventListener('click', () => {
+        stopJapaneseSpeech();
         quizIndex++;
         renderQuizQuestion();
       });
@@ -15902,6 +16702,7 @@
 
     // Quiz Next Button
     document.getElementById('btnQuizNext').addEventListener('click', () => {
+      stopJapaneseSpeech();
       quizIndex++;
       renderQuizQuestion();
     });
@@ -15972,16 +16773,74 @@
     const btnCreateFolder = document.getElementById('btnCreateMylistFolder');
     if (btnCreateFolder) {
       btnCreateFolder.addEventListener('click', () => {
-        const folderName = window.prompt('Enter new folder name (e.g. N5 Verbs, Travel Phrases, Exam Prep):');
+        const isJa = (currentLang === 'ja');
+        const folderName = window.prompt(isJa ? '新しいフォルダ名を入力してください（例：N5動詞、旅行フレーズ、テスト対策）' : 'Enter new folder name (e.g. N5 Verbs, Travel Phrases, Exam Prep):');
         if (!folderName || !folderName.trim()) return;
         const trimmed = folderName.trim();
-        const newFolderId = `mf_${Date.now()}`;
-        mylistFolders.push({ id: newFolderId, name: trimmed });
-        activeMylistFolderId = newFolderId;
+        let createdId = `mf_${Date.now()}`;
+        if (window.UserProgress && typeof window.UserProgress.createMylistFolder === 'function') {
+          const created = window.UserProgress.createMylistFolder(trimmed);
+          if (created && created.id) createdId = created.id;
+        }
+        if (!mylistFolders.find(f => f && f.id === createdId)) {
+          mylistFolders.push({ id: createdId, name: trimmed });
+        }
+        activeMylistFolderId = createdId;
+        fcMlState.navType = 'folder';
+        fcMlState.navValue = createdId;
+        fcMlState.selectedDate = null;
         saveMylistForCurrentStudent();
         renderMylistView();
-        showToast(`Created folder "${trimmed}" 📁`);
+        showToast(isJa ? `フォルダ「${trimmed}」を作成しました` : `Created folder "${trimmed}"`);
       });
+    }
+
+    // Full-Width My List Search, Expand All, Clear Date, Copy Ask, Mobile Drawer
+    const fcMlSearch = document.getElementById('fcMylistSearchInput');
+    if (fcMlSearch) {
+      fcMlSearch.addEventListener('input', () => renderMylistItems());
+    }
+    const btnFcMlClearDate = document.getElementById('btnFcMylistClearDate');
+    if (btnFcMlClearDate) {
+      btnFcMlClearDate.addEventListener('click', fcMlClearDate);
+    }
+    const btnFcMlExpandAll = document.getElementById('btnFcMylistExpandAll');
+    if (btnFcMlExpandAll) {
+      btnFcMlExpandAll.addEventListener('click', () => {
+        fcMlState.allOpen = !fcMlState.allOpen;
+        if (fcMlState.allOpen) {
+          getFcMylistSortedFilteredItems(getFcUnifiedMylistItems()).forEach(it => {
+            const key = String(it.word || it.id || '').trim();
+            if (key) fcMlState.openKeys.add(key);
+          });
+        } else {
+          fcMlState.openKeys.clear();
+        }
+        renderMylistItems();
+      });
+    }
+    const btnFcMlCopyAsk = document.getElementById('btnFcMylistCopyAsk');
+    if (btnFcMlCopyAsk) {
+      btnFcMlCopyAsk.addEventListener('click', () => {
+        const askItems = getFcUnifiedMylistItems().filter(i => i.askTeacher);
+        if (askItems.length === 0) return;
+        const lines = askItems.map(i => `・${i.word}${i.reading ? `（${i.reading}）` : ''}${i.askMemo ? `：${i.askMemo}` : ''}`).join('\n');
+        try { navigator.clipboard.writeText(lines); } catch (e) {}
+        showToast(currentLang === 'ja' ? `${askItems.length}件の質問リストをコピーしました` : `Copied ${askItems.length} question items`);
+      });
+    }
+    const btnFcMlMob = document.getElementById('btnFcMylistMobileSidebar');
+    const fcMlBackdrop = document.getElementById('fcMylistBackdrop');
+    if (btnFcMlMob) {
+      btnFcMlMob.addEventListener('click', () => {
+        const sb = document.getElementById('fcMylistSidebar');
+        const open = sb ? !sb.classList.contains('mobile-open') : false;
+        if (sb) sb.classList.toggle('mobile-open', open);
+        if (fcMlBackdrop) fcMlBackdrop.classList.toggle('show', open);
+      });
+    }
+    if (fcMlBackdrop) {
+      fcMlBackdrop.addEventListener('click', fcMlCloseMobileSidebar);
     }
 
     // Rename Custom Folder
@@ -16017,6 +16876,9 @@
           }
         });
         activeMylistFolderId = 'all';
+        fcMlState.navType = 'status';
+        fcMlState.navValue = 'all';
+        fcMlState.selectedDate = null;
         saveMylistForCurrentStudent();
         renderMylistView();
         showToast('Folder deleted');
@@ -16034,58 +16896,60 @@
       });
     }
 
-    // Mylist Study button (Studies active folder, or all if 'all' is selected)
+    // Mylist Study button (Studies exact currently filtered list — date / status / folder / search)
     document.getElementById('btnStudyMylist').addEventListener('click', () => {
-      let targetCards = getMylistCards();
-      if (activeMylistFolderId !== 'all') {
-        targetCards = targetCards.filter(c => mylistCardFolderMap[c.id] === activeMylistFolderId);
-      }
-      targetCards = sortMylistCards(targetCards, mylistSortOrder);
+      const filteredItems = getFcMylistSortedFilteredItems(getFcUnifiedMylistItems());
+      const targetCards = filteredItems.map(resolveUnifiedItemToPlayableCard).filter(Boolean);
       if (targetCards.length === 0) {
         showToast(currentLang === 'ja' ? '学習する単語がありません' : 'No words to study');
         return;
       }
-      const folderObj = mylistFolders.find(f => f.id === activeMylistFolderId);
-      const folderName = folderObj ? folderObj.name : (currentLang === 'ja' ? 'マイリスト全体' : 'My List (All)');
+      const isJa = (currentLang === 'ja');
+      const scopeName = getFcMylistHeadingText(isJa);
 
       activeDeck = targetCards;
       currentIndex = 0;
-      isSearchStudyMode = true; // Allows back button to return gracefully
+      isSearchStudyMode = true;
       isMylistStudyMode = true;
 
       switchView('flashcards');
 
-      // Setup active study metadata (keep activeStudyHeader permanently hidden)
       document.getElementById('folderOverviewPanel').classList.add('hidden');
       document.getElementById('unitListPanel').classList.add('hidden');
       document.getElementById('activeStudyHeader')?.classList.add('hidden');
-      document.getElementById('activeStudySectionName').textContent = folderName;
+      document.getElementById('activeStudySectionName').textContent = scopeName;
       const mobLblMy2 = document.getElementById('mobileFolderToggleLabel');
-      if (mobLblMy2) mobLblMy2.textContent = folderName;
+      if (mobLblMy2) mobLblMy2.textContent = scopeName;
       renderCurrentCard();
-      let startMsg = `「${folderName}」の練習カードを開始します ⭐`;
-      if (currentLang === 'zh_TW' || currentLang === 'zh_HK') startMsg = `開始「${folderName}」的練習卡片 ⭐`;
-      else if (currentLang === 'zh_CN') startMsg = `开始「${folderName}」的练习卡片 ⭐`;
-      else if (currentLang === 'ko') startMsg = `"${folderName}" 연습 카드를 시작합니다 ⭐`;
-      else if (currentLang === 'fr') startMsg = `Début de la pratique des cartes pour « ${folderName} » ⭐`;
-      else if (currentLang !== 'ja') startMsg = `Practicing "${folderName}" cards ⭐`;
-      showToast(startMsg);
+      showToast(isJa ? `「${scopeName}」の練習カードを開始します` : `Practicing "${scopeName}" cards`);
     });
 
-    // Mylist Test button (Quizzes active folder, or all if 'all' is selected)
+    // Mylist Test button (Quizzes exact currently filtered list — date / status / folder)
     const btnTestMy = document.getElementById('btnTestMylist');
     if (btnTestMy) {
       btnTestMy.addEventListener('click', () => {
-        let targetCards = getMylistCards();
-        if (activeMylistFolderId !== 'all') {
-          targetCards = targetCards.filter(c => mylistCardFolderMap[c.id] === activeMylistFolderId);
-        }
+        const filteredItems = getFcMylistSortedFilteredItems(getFcUnifiedMylistItems());
+        const targetCards = filteredItems.map(resolveUnifiedItemToPlayableCard).filter(Boolean);
         if (targetCards.length < 2) {
-          showToast('At least 2 words are required to start a test');
+          showToast(currentLang === 'ja' ? 'テストを開始するには2語以上必要です' : 'At least 2 words are required to start a test');
           return;
         }
-        const folderObj = mylistFolders.find(f => f.id === activeMylistFolderId);
-        startQuizWithScope('mylist', activeMylistFolderId, folderObj ? `My List: 📁${folderObj.name}` : 'My List (All)');
+        const isJa = (currentLang === 'ja');
+        const scopeTitle = getFcMylistHeadingText(isJa);
+        quizScope = 'mylist';
+        quizScopeDetails = {
+          type: 'mylist',
+          id: `${fcMlState.navType}:${fcMlState.navValue}`,
+          title: scopeTitle,
+          mylistFilter: {
+            navType: fcMlState.navType,
+            navValue: fcMlState.navValue,
+            jlptSub: fcMlState.jlptSub,
+            jlptLevel: fcMlState.jlptLevel
+          }
+        };
+        switchView('quiz');
+        showQuizSetup();
       });
     }
 

@@ -13805,6 +13805,234 @@ window.addEventListener('load', async () => {
         ok("G181: マイリストカレンダー未保存『今日』枠(.is-today-unsaved)完全撤去(保存あり/選択中/未保存の3状態統一・枠なし＆同色)＆生徒0029(Chia shin)/0030(Kyle)日付保存・完全分離＋実Chrome E2E OK (FIX-197)")
 
     # -----------------------------------------------------------------
+    # [G182] フラッシュカード画面クイズ設定(案2バー内2段選択・絵文字/★排除・3行統一トグル・答え単語&例文自動再生ON/OFF)
+    #        ＆フル画面2カラムマイリスト＋ホーム＆FC両カレンダー『Today削除→右下○ words配置』統一 (FIX-198)
+    # -----------------------------------------------------------------
+    g182_issues = []
+    _app182 = read_text('app.html')
+    _idx182 = read_text('index.html')
+    _js182 = read_text('js/app.js')
+    if _app182 != read_text('public/app.html') or _app182 != read_text('📱_日本語学習アプリ.html'):
+        g182_issues.append("app.html / public/app.html / 📱_日本語学習アプリ.html が不一致")
+    if _idx182 != read_text('public/index.html'):
+        g182_issues.append("index.html と public/index.html が不一致")
+    if _js182 != read_text('public/js/app.js'):
+        g182_issues.append("js/app.js と public/js/app.js が不一致")
+
+    if 'id="um2-cal-foot-btn"' in _app182:
+        g182_issues.append("app.html カレンダーに削除済みの Today ボタン(um2-cal-foot-btn)が残存")
+    for _tok182 in (
+        'id="quizPickerCategorySelect"',
+        'id="quizPickerUnitSelect"',
+        'id="quizSupportTogglesCard"',
+        'id="btnQuizAutoPlayAudio"',
+        'id="fcMylistSidebar"',
+        'id="fcMylistCalendarCard"',
+        'id="fcMylistSearchInput"',
+        'id="btnFcMylistClearDate"',
+    ):
+        if _tok182 not in _idx182:
+            g182_issues.append(f"index.html に新クイズ/フル画面マイリスト必須要素 '{_tok182}' が欠落")
+    if 'id="viewMylist" class="max-w-md' in _idx182:
+        g182_issues.append("index.html #viewMylist が旧max-w-md幅のままです")
+    for _jtok182 in (
+        'isQuizAutoPlayEnabled',
+        'function updateQuizAutoPlayUI()',
+        'function populateQuizSetupPickers()',
+        'function renderFcMylistCalendar(',
+        'speakJapaneseSequence(quizCurrentQuestion, rawExampleJa)',
+    ):
+        if _jtok182 not in _js182:
+            g182_issues.append(f"js/app.js に新クイズ/マイリスト必須ロジック '{_jtok182}' が欠落")
+
+    if CHROME_BIN and not g182_issues:
+        import http.server as _hs182, threading as _th182, html as _html182
+        _g182_app_inj = """<script>
+        window.__g182AppErrs = [];
+        window.addEventListener('error', (e) => window.__g182AppErrs.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: window.__g182AppErrs, ok: false };
+            try {
+              localStorage.clear();
+              const now = new Date();
+              const y = now.getFullYear();
+              const m = String(now.getMonth() + 1).padStart(2, '0');
+              const d18 = `${y}-${m}-18`;
+              if (window.dpSetLang) window.dpSetLang('en', { persist: false });
+              window.UserProgress.addSavedVocab({ word: '給食', reading: 'きゅうしょく', meaning: 'school lunch', addedAt: d18 + 'T10:00:00', savedDate: d18 });
+              if (typeof openModal === 'function') openModal('mylist');
+              const head = document.querySelector('#um2-calendar-card .um2-cal-head');
+              const foot = document.querySelector('#um2-calendar-card .um2-cal-foot');
+              const monthLbl = document.getElementById('um2-cal-month-label');
+              const badgeInHead = head ? head.querySelector('#um2-cal-month-count') : null;
+              const badgeInFoot = foot ? foot.querySelector('#um2-cal-month-count') : null;
+              const todayBtn = document.getElementById('um2-cal-foot-btn');
+              out.noTodayBtn = !todayBtn;
+              out.badgeInFoot = !!(badgeInFoot && !badgeInHead && badgeInFoot.textContent.trim() === '1 word');
+              out.monthNoTrunc = !!(monthLbl && monthLbl.scrollWidth <= monthLbl.clientWidth + 1);
+              localStorage.clear();
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g182_app_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 500);
+        });
+        </script>"""
+        _g182_idx_inj = """<script>
+        window.__g182IdxErrs = [];
+        window.addEventListener('error', (e) => window.__g182IdxErrs.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: window.__g182IdxErrs, ok: false };
+            try {
+              localStorage.clear();
+              const now = new Date();
+              const y = now.getFullYear();
+              const m = String(now.getMonth() + 1).padStart(2, '0');
+              const d14 = `${y}-${m}-14`;
+              const d19 = `${y}-${m}-19`;
+              window.UserProgress.init();
+              window.UserProgress.addSavedVocab({ word: 'プリン', reading: 'ぷりん', meaning: 'pudding', addedAt: d19 + 'T10:00:00', savedDate: d19 });
+              window.UserProgress.addSavedVocab({ word: 'すっぱい', reading: 'すっぱい', meaning: 'sour', addedAt: d19 + 'T11:00:00', savedDate: d19 });
+              window.UserProgress.addSavedVocab({ word: 'かぼちゃ', reading: 'かぼちゃ', meaning: 'pumpkin', addedAt: d14 + 'T09:00:00', savedDate: d14 });
+
+              // 1) Quiz Setup: Plan 2 2-Dropdowns + Zero Emoji/★ + 3-Row Unified Toggles
+              document.getElementById('navQuiz')?.click();
+              const catSel = document.getElementById('quizPickerCategorySelect');
+              const unitSel = document.getElementById('quizPickerUnitSelect');
+              const allOptText = [
+                ...(catSel ? Array.from(catSel.options).map(o => o.textContent) : []),
+                ...(unitSel ? Array.from(unitSel.options).map(o => o.textContent) : [])
+              ].join(' ');
+              out.hasPickers = !!(catSel && unitSel && catSel.options.length >= 2 && unitSel.options.length >= 2);
+              out.zeroEmojiStar = !(/[📁⭐📚★🕒⏳🔤🎯🎲]/.test(allOptText));
+
+              // Switch category to mylist_group -> verify unit dropdown populates My List & Saved Dates
+              if (catSel) {
+                catSel.value = 'mylist_group';
+                catSel.dispatchEvent(new Event('change'));
+              }
+              out.mlUnitCount = unitSel ? unitSel.options.length : 0;
+              out.hasSavedDateOpt = !!(unitSel && Array.from(unitSel.options).some(o => o.value === 'ml_date:' + d19));
+
+              // Verify 3-row vertical order: Show Hints -> Auto-Play -> Furigana
+              const r1 = document.getElementById('btnToggleMultilingual')?.getBoundingClientRect();
+              const r2 = document.getElementById('btnQuizAutoPlayAudio')?.getBoundingClientRect();
+              const r3 = document.getElementById('btnQuizSetupFurigana')?.getBoundingClientRect();
+              out.threeRowsOrdered = !!(r1 && r2 && r3 && r1.top < r2.top && r2.top < r3.top);
+
+              // Toggle Auto-Play OFF and verify localStorage + badge update
+              const autoBtn = document.getElementById('btnQuizAutoPlayAudio');
+              if (autoBtn) autoBtn.click();
+              out.autoPlayOffSaved = (localStorage.getItem('haku_quiz_autoplay_audio') === 'false');
+              out.autoPlayBadgeOff = (document.getElementById('quizAutoPlayBadge')?.textContent?.trim() === 'OFF');
+              if (autoBtn) autoBtn.click();
+              out.autoPlayOnSaved = (localStorage.getItem('haku_quiz_autoplay_audio') === 'true');
+
+              // 2) Full-Width 2-Column My List + Calendar (NO Today, bottom-right N words)
+              document.getElementById('navMylist')?.click();
+              const mlBox = document.querySelector('#viewMylist .fcml-box');
+              const mlRect = mlBox ? mlBox.getBoundingClientRect() : null;
+              const calHead = document.querySelector('#fcMylistCalendarCard .fcml-cal-head');
+              const calFoot = document.querySelector('#fcMylistCalendarCard .fcml-cal-foot');
+              const calCount = document.getElementById('fcMylistCalMonthCount');
+              out.mlFullWidth = !!(mlRect && (window.innerWidth >= 1000 ? mlRect.width >= 900 : mlRect.width >= 320));
+              out.fcCalBadgeInFoot = !!(calFoot && calFoot.contains(calCount) && !(calHead && calHead.contains(calCount)));
+              out.fcCalNoToday = !/Today|今日/.test(calFoot ? calFoot.textContent : '');
+              out.fcCalWordsText = calCount ? calCount.textContent.trim() : '';
+
+              // Click saved date 19 -> filters to 2 items + selected #3B6E9C
+              const c19 = document.querySelector(`.fcml-cal-cell[data-fcml-date="${d19}"]`);
+              out.c19SavedBg = c19 ? getComputedStyle(c19).backgroundColor : '';
+              if (c19) c19.click();
+              const c19After = document.querySelector(`.fcml-cal-cell[data-fcml-date="${d19}"]`);
+              out.c19SelBg = c19After ? getComputedStyle(c19After).backgroundColor : '';
+              out.rows19 = document.querySelectorAll('#mylistItemsContainer .fcml-row').length;
+              document.getElementById('btnFcMylistClearDate')?.click();
+              out.rowsAfterClear = document.querySelectorAll('#mylistItemsContainer .fcml-row').length;
+
+              out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+              localStorage.clear();
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g182_idx_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 600);
+        });
+        </script>"""
+        class _G182Handler(_hs182.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                rel = path.split('?', 1)[0].lstrip('/')
+                return os.path.join(REPO_ROOT, rel)
+            def do_GET(self):
+                clean = self.path.split('?', 1)[0]
+                if clean == '/app.html':
+                    raw = read_text('app.html')
+                    data = raw.replace('</body>', _g182_app_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                if clean == '/index.html':
+                    raw = read_text('index.html')
+                    data = raw.replace('</body>', _g182_idx_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                super().do_GET()
+            def log_message(self, *args):
+                pass
+        _srv182 = _hs182.ThreadingHTTPServer(('127.0.0.1', 0), _G182Handler)
+        _port182 = _srv182.server_address[1]
+        _th182.Thread(target=_srv182.serve_forever, daemon=True).start()
+        try:
+            with tempfile.TemporaryDirectory() as _pd182a:
+                _ra182 = subprocess.run(
+                    [CHROME_BIN, '--headless=new', '--window-size=1280,800', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                     f'--user-data-dir={_pd182a}',
+                     '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                     '--virtual-time-budget=6000', '--dump-dom', f'http://127.0.0.1:{_port182}/app.html?__e2e_test=1'],
+                    capture_output=True, text=True, errors='replace', timeout=30
+                )
+            _ma182 = re.search(r'<div id="__g182_app_res__">([\s\S]*?)</div>', _ra182.stdout)
+            _res182a = json.loads(_html182.unescape(_ma182.group(1))) if _ma182 else None
+            if (not _res182a or not _res182a.get('ok') or _res182a.get('errs')
+                or not _res182a.get('noTodayBtn')
+                or not _res182a.get('badgeInFoot')
+                or not _res182a.get('monthNoTrunc')):
+                g182_issues.append(f"実Chrome E2E app.html(G182 カレンダー統一): {_res182a}")
+
+            for _ws182 in ('1280,800', '390,844'):
+                with tempfile.TemporaryDirectory() as _pd182i:
+                    _ri182 = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws182}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd182i}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP unpkg.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                         '--virtual-time-budget=6500', '--dump-dom', f'http://127.0.0.1:{_port182}/index.html?__e2e_test=1'],
+                        capture_output=True, text=True, errors='replace', timeout=30
+                    )
+                _mi182 = re.search(r'<div id="__g182_idx_res__">([\s\S]*?)</div>', _ri182.stdout)
+                _res182i = json.loads(_html182.unescape(_mi182.group(1))) if _mi182 else None
+                if (not _res182i or not _res182i.get('ok') or _res182i.get('errs')
+                    or not _res182i.get('hasPickers')
+                    or not _res182i.get('zeroEmojiStar')
+                    or not _res182i.get('hasSavedDateOpt')
+                    or not _res182i.get('threeRowsOrdered')
+                    or not _res182i.get('autoPlayOffSaved')
+                    or not _res182i.get('autoPlayBadgeOff')
+                    or not _res182i.get('autoPlayOnSaved')
+                    or not _res182i.get('mlFullWidth')
+                    or not _res182i.get('fcCalBadgeInFoot')
+                    or not _res182i.get('fcCalNoToday')
+                    or _res182i.get('c19SavedBg') != 'rgb(237, 247, 249)'
+                    or _res182i.get('c19SelBg') != 'rgb(59, 110, 156)'
+                    or _res182i.get('rows19') != 2
+                    or _res182i.get('rowsAfterClear') != 3
+                    or _res182i.get('overflow', 99) > 2):
+                    g182_issues.append(f"実Chrome E2E index.html(G182 {_ws182}): {_res182i}")
+        finally:
+            _srv182.shutdown()
+
+    if g182_issues:
+        fail("G182: FCクイズ2段選択・3行統一トグル(自動再生ON/OFF)・フル画面2カラムマイリスト＆両カレンダーToday削除/右下words統一＋実Chrome E2E (FIX-198)", "; ".join(g182_issues[:5]))
+    else:
+        ok("G182: FCクイズ案2バー内2段選択(絵文字/★0件)・3行統一トグル(Show Hints→答え単語&例文自動再生ON/OFF→Furigana)・フル画面2カラムマイリスト(>=900px)＆app/index両カレンダー『Dec 2026見切れ0・Today削除→右下○ words』統一＋実Chrome E2E(PC1280/スマホ390) OK (FIX-198)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

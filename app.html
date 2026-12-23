@@ -8854,8 +8854,8 @@ body.dp-has-teacher-session.dp-preview-student-before #dp-draft-prelogin-stage {
   }
   #modal-mylist .um2-cal-count-badge {
     background: #EDF7F9; color: #0F6B7D; border: 1px solid #BCE2EA;
-    font-size: 0.67rem; font-weight: 700; padding: 1px 6px; border-radius: 6px;
-    white-space: nowrap; font-variant-numeric: tabular-nums; margin-right: 2px;
+    font-size: 0.7rem; font-weight: 700; padding: 2px 7px; border-radius: 6px;
+    white-space: nowrap; font-variant-numeric: tabular-nums;
   }
   #modal-mylist .um2-cal-nav-btn {
     width: 21px; height: 21px; border: none; background: transparent; color: #64748B;
@@ -23097,9 +23097,6 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     const legendText = isEn
       ? `Saved (${savedDaysInMonth}d)`
       : `保存あり（${savedDaysInMonth}日）`;
-    const footBtnText = um2State.selectedDate
-      ? (isEn ? '× Clear' : '× 解除')
-      : (isEn ? 'Today' : '今日');
 
     const dows = isEn ? ['S', 'M', 'T', 'W', 'T', 'F', 'S'] : ['日', '月', '火', '水', '木', '金', '土'];
     const dowHtml = dows.map((lbl, idx) => {
@@ -23139,7 +23136,6 @@ Advice: Explanation in ${targetLangName} why it is corrected.
           <span class="um2-cal-month-label" id="um2-cal-month-label">${escapeHtml(monthLabel)}</span>
         </div>
         <div class="um2-cal-head-right">
-          <span class="um2-cal-count-badge" id="um2-cal-month-count">${escapeHtml(countBadgeText)}</span>
           <button type="button" class="um2-cal-nav-btn" id="um2-cal-prev" onclick="shiftUm2CalendarMonth(-1)" aria-label="${isEn ? 'Previous month' : '前の月'}">‹</button>
           <button type="button" class="um2-cal-nav-btn" id="um2-cal-next" onclick="shiftUm2CalendarMonth(1)" aria-label="${isEn ? 'Next month' : '次の月'}">›</button>
         </div>
@@ -23150,7 +23146,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       </div>
       <div class="um2-cal-foot">
         <span class="um2-cal-legend"><span class="um2-cal-swatch"></span><span id="um2-cal-legend-text">${escapeHtml(legendText)}</span></span>
-        <button type="button" class="um2-cal-foot-btn" id="um2-cal-foot-btn" onclick="jumpUm2CalendarToday()">${escapeHtml(footBtnText)}</button>
+        <span class="um2-cal-count-badge" id="um2-cal-month-count">${escapeHtml(countBadgeText)}</span>
       </div>
     `;
   }

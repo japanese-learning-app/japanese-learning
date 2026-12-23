@@ -138,6 +138,238 @@
       display: ruby-text !important;
     }
 
+    /* ================= FULL-WIDTH FLASHCARDS MY LIST (fcml) ================= */
+    #viewMylist .fcml-box {
+      width: 100%;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 18px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+      overflow: hidden;
+      min-height: calc(100vh - 150px);
+      display: flex;
+      flex-direction: row;
+      position: relative;
+    }
+    #viewMylist .fcml-sidebar {
+      width: 254px;
+      flex-shrink: 0;
+      background: #F8FAFC;
+      border-right: 1px solid #E2E8F0;
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    #viewMylist .fcml-brand {
+      display: flex; align-items: center; justify-content: space-between; padding: 2px 8px;
+    }
+    #viewMylist .fcml-brand-left {
+      display: flex; align-items: center; gap: 8px; color: #1E4976; font-weight: 800; font-size: 0.94rem;
+    }
+    #viewMylist .fcml-nav-group { display: flex; flex-direction: column; gap: 2px; }
+    #viewMylist .fcml-nav-title {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 8px 3px; font-size: 0.72rem; font-weight: 700; color: #94A3B8; letter-spacing: 0.02em;
+    }
+    #viewMylist .fcml-nav-btn {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 6px 10px; border-radius: 10px; border: none; background: transparent;
+      color: #334155; font-size: 0.81rem; font-weight: 600; cursor: pointer; text-align: left;
+      transition: background 0.14s, color 0.14s;
+    }
+    #viewMylist .fcml-nav-btn:hover { background: #EDF2F7; }
+    #viewMylist .fcml-nav-btn.active { background: #EAF1F8; color: #1E4976; font-weight: 700; }
+    #viewMylist .fcml-nav-btn-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    #viewMylist .fcml-nav-btn-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    #viewMylist .fcml-nav-cnt { font-size: 0.74rem; color: #94A3B8; font-variant-numeric: tabular-nums; flex-shrink: 0; }
+    #viewMylist .fcml-nav-btn.active .fcml-nav-cnt { color: #1E4976; }
+    #viewMylist .fcml-icon-btn {
+      background: transparent; border: none; color: #64748B; padding: 5px; border-radius: 8px;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: all 0.14s;
+    }
+    #viewMylist .fcml-icon-btn:hover { background: #EDF2F7; color: #0F172A; }
+
+    /* Calendar card inside Full-Width My List */
+    #viewMylist .fcml-cal-card {
+      margin-top: 2px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px;
+      padding: 10px; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      display: flex; flex-direction: column; gap: 7px; flex-shrink: 0;
+    }
+    #viewMylist .fcml-cal-head { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+    #viewMylist .fcml-cal-month-wrap {
+      display: flex; align-items: center; gap: 5px; min-width: 0;
+      color: #1E4976; font-size: 0.78rem; font-weight: 800;
+    }
+    #viewMylist .fcml-cal-nav-btn {
+      width: 22px; height: 22px; border: none; background: transparent; color: #64748B;
+      border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.9rem; line-height: 1; padding: 0; transition: background 0.12s, color 0.12s;
+    }
+    #viewMylist .fcml-cal-nav-btn:hover { background: #F1F5F9; color: #0F172A; }
+    #viewMylist .fcml-cal-dow { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; margin-bottom: 2px; }
+    #viewMylist .fcml-cal-dow span { font-size: 0.68rem; font-weight: 700; color: #94A3B8; line-height: 1.25; }
+    #viewMylist .fcml-cal-dow span.sun { color: #C06C84; }
+    #viewMylist .fcml-cal-dow span.sat { color: #5B82A6; }
+    #viewMylist .fcml-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; text-align: center; }
+    #viewMylist .fcml-cal-empty { height: 26px; }
+    #viewMylist .fcml-cal-cell {
+      height: 26px; width: 100%; border-radius: 6px; border: none;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.73rem; font-variant-numeric: tabular-nums; cursor: pointer; padding: 0;
+      transition: background 0.12s, color 0.12s, box-shadow 0.12s, transform 0.08s;
+    }
+    #viewMylist .fcml-cal-cell:active { transform: scale(0.93); }
+    #viewMylist .fcml-cal-cell.unsaved { background: transparent; color: #94A3B8; font-weight: 500; }
+    #viewMylist .fcml-cal-cell.unsaved:hover { background: #F1F5F9; color: #475569; }
+    #viewMylist .fcml-cal-cell.saved {
+      background: #EDF7F9; color: #0F6B7D; font-weight: 700;
+      box-shadow: inset 0 0 0 1.25px #8ECDD9;
+    }
+    #viewMylist .fcml-cal-cell.saved:hover { background: #DDF1F5; box-shadow: inset 0 0 0 1.25px #6DBFCC; }
+    #viewMylist .fcml-cal-cell.selected {
+      background: #3B6E9C; color: #FFFFFF; font-weight: 800;
+      box-shadow: 0 0 0 2px #BFD3E8;
+    }
+    #viewMylist .fcml-cal-cell.selected:hover { background: #315E87; }
+    #viewMylist .fcml-cal-foot {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      padding-top: 6px; border-top: 1px solid #F1F5F9; font-size: 0.7rem;
+    }
+    #viewMylist .fcml-cal-legend { display: inline-flex; align-items: center; gap: 5px; color: #64748B; font-weight: 600; }
+    #viewMylist .fcml-cal-swatch {
+      display: inline-block; width: 9px; height: 9px; border-radius: 2px;
+      background: #EDF7F9; border: 1.25px solid #8ECDD9; flex-shrink: 0;
+    }
+    #viewMylist .fcml-cal-words-badge {
+      background: #EDF7F9; color: #0F6B7D; border: 1px solid #BCE2EA;
+      font-size: 0.7rem; font-weight: 700; padding: 2px 7px; border-radius: 6px;
+      white-space: nowrap; font-variant-numeric: tabular-nums;
+    }
+
+    /* Right main workspace */
+    #viewMylist .fcml-main { flex: 1; min-width: 0; display: flex; flex-direction: column; background: #FFFFFF; }
+    #viewMylist .fcml-mobile-bar {
+      display: none; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 14px; background: #F8FAFC; border-bottom: 1px solid #E2E8F0;
+    }
+    #viewMylist .fcml-header {
+      padding: 18px 24px 14px; border-bottom: 1px solid #E2E8F0;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    #viewMylist .fcml-heading-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    #viewMylist .fcml-heading { font-size: 1.15rem; font-weight: 800; color: #0F172A; margin: 0; }
+    #viewMylist .fcml-cnt-pill {
+      font-size: 0.75rem; font-weight: 700; color: #64748B; background: #F1F5F9;
+      padding: 2px 10px; border-radius: 999px; white-space: nowrap;
+    }
+    #viewMylist .fcml-date-clear-btn {
+      display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px; border-radius: 999px;
+      background: #EDF7F9; border: 1px solid #8ECDD9; color: #0F6B7D;
+      font-size: 0.72rem; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    #viewMylist .fcml-date-clear-btn:hover { background: #DDF1F5; }
+    #viewMylist .fcml-sub { font-size: 0.75rem; color: #94A3B8; margin-top: 3px; }
+    #viewMylist .fcml-utility {
+      padding: 11px 24px; border-bottom: 1px solid #E2E8F0; background: #FAFBFD;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    #viewMylist .fcml-utility-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    #viewMylist .fcml-search-wrap { position: relative; flex: 1; min-width: 170px; }
+    #viewMylist .fcml-search-ico {
+      position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: #94A3B8; pointer-events: none; display: inline-flex;
+    }
+    #viewMylist .fcml-search {
+      width: 100%; box-sizing: border-box; padding: 7px 12px 7px 34px; border-radius: 10px;
+      border: 1px solid #E2E8F0; background: #FFFFFF; color: #0F172A; font-size: 0.82rem; outline: none;
+    }
+    #viewMylist .fcml-search:focus { border-color: #1E4976; }
+    #viewMylist .fcml-util-btn {
+      display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px; border-radius: 10px;
+      border: 1px solid #E2E8F0; background: #FFFFFF; color: #475569; font-size: 0.76rem; font-weight: 700;
+      cursor: pointer; white-space: nowrap; transition: all 0.14s;
+    }
+    #viewMylist .fcml-util-btn:hover { background: #F8FAFC; color: #0F172A; }
+    #viewMylist .fcml-navy-btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 15px; border-radius: 10px;
+      border: none; background: #1E4976; color: #FFFFFF; font-size: 0.78rem; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    #viewMylist .fcml-navy-btn:hover { background: #163A5F; }
+    #viewMylist .fcml-outline-btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 10px;
+      border: 1px solid #CBD5E1; background: #FFFFFF; color: #1E4976; font-size: 0.78rem; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    #viewMylist .fcml-outline-btn:hover { background: #F1F5F9; }
+    #viewMylist .fcml-subfilter-row { display: none; flex-wrap: wrap; align-items: center; gap: 6px; }
+    #viewMylist .fcml-subfilter-row.show { display: flex; }
+    #viewMylist .fcml-chip {
+      padding: 4px 10px; border-radius: 8px; border: 1px solid #E2E8F0; background: #FFFFFF;
+      color: #64748B; font-size: 0.73rem; font-weight: 700; cursor: pointer;
+    }
+    #viewMylist .fcml-chip.active { background: #EAF1F8; border-color: #1E4976; color: #1E4976; }
+    #viewMylist .fcml-row { border-bottom: 1px solid #E2E8F0; }
+    #viewMylist .fcml-row-head {
+      padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      cursor: pointer; user-select: none; transition: background 0.12s;
+    }
+    #viewMylist .fcml-row-head:hover { background: #F8FAFC; }
+    #viewMylist .fcml-row-title { font-size: 0.98rem; font-weight: 700; color: #0F172A; line-height: 1.35; word-break: break-word; }
+    #viewMylist .fcml-row-title.known { color: #94A3B8; }
+    #viewMylist .fcml-row-meta { font-size: 0.75rem; color: #94A3B8; margin-top: 2px; }
+    #viewMylist .fcml-row-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    #viewMylist .fcml-pill {
+      display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 700; white-space: nowrap;
+    }
+    #viewMylist .fcml-st-review { background: #FFFDF2; border: 1.25px solid #E7DDA8; color: #7C6A2A; }
+    #viewMylist .fcml-st-known  { background: #EDF7F9; border: 1.25px solid #8ECDD9; color: #0F6B7D; }
+    #viewMylist .fcml-st-ask    { background: #F2FAF2; border: 1.25px solid #B9DFBD; color: #3A7342; }
+    #viewMylist .fcml-st-wrong  { background: #FFF7F9; border: 1.25px solid #F2CED9; color: #A54B6A; }
+    #viewMylist .fcml-row-detail {
+      padding: 14px 24px 16px; background: #F8FAFC; border-top: 1px solid #E2E8F0;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    #viewMylist .fcml-example {
+      background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 10px 12px;
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+    }
+    #viewMylist .fcml-ask-box {
+      background: #F2FAF2; border: 1.25px solid #B9DFBD; color: #3A7342; border-radius: 12px;
+      padding: 9px 12px; font-size: 0.78rem; font-weight: 600;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    #viewMylist .fcml-actions {
+      padding-top: 10px; border-top: 1px solid #E2E8F0;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    #viewMylist .fcml-act-btn {
+      display: inline-flex; align-items: center; gap: 4px; padding: 5px 11px; border-radius: 999px;
+      font-size: 0.74rem; font-weight: 700; cursor: pointer; transition: all 0.14s;
+      background: #FFFFFF; border: 1.25px solid #E2E8F0; color: #64748B;
+    }
+    #viewMylist .fcml-act-btn:hover { background: #F1F5F9; color: #0F172A; }
+    #viewMylist .fcml-act-btn.on-review { background: #FFFDF2; border-color: #E7DDA8; color: #7C6A2A; }
+    #viewMylist .fcml-act-btn.on-known  { background: #EDF7F9; border-color: #8ECDD9; color: #0F6B7D; }
+    #viewMylist .fcml-act-btn.on-ask    { background: #F2FAF2; border-color: #B9DFBD; color: #3A7342; }
+    #viewMylist .fcml-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.35); z-index: 40;
+    }
+    #viewMylist .fcml-backdrop.show { display: block; }
+
+    @media (max-width: 767px) {
+      #viewMylist .fcml-box { border-radius: 14px; min-height: calc(100vh - 135px); }
+      #viewMylist .fcml-sidebar {
+        display: none; position: fixed; top: 0; bottom: 0; left: 0; z-index: 50; width: 272px;
+        overflow-y: auto; box-shadow: 12px 0 36px rgba(15, 23, 42, 0.25);
+      }
+      #viewMylist .fcml-sidebar.mobile-open { display: flex; }
+      #viewMylist .fcml-mobile-bar { display: flex; }
+      #viewMylist .fcml-header { padding: 12px 14px; }
+      #viewMylist .fcml-utility { padding: 10px 14px; }
+      #viewMylist .fcml-row-head { padding: 12px 14px; }
+      #viewMylist .fcml-row-detail { padding: 12px 14px; }
+    }
+
     /* Quiz Fill-in-the-blank slot styling */
     .quiz-blank-slot {
       display: inline-flex;
@@ -854,9 +1086,17 @@
       <!-- STEP 1: QUIZ SETUP PANEL -->
       <div id="quizSetupPanel" class="bg-white rounded-2xl border border-[#D9DFEA] shadow-[0_6px_24px_rgba(40,54,85,0.05)] p-4 sm:p-7 space-y-3.5 sm:space-y-5">
         <div class="pb-3 sm:pb-4 border-b border-[#EDF1F7] flex flex-col gap-2">
-          <div id="quizScopeSummaryBadge" class="w-full px-3.5 sm:px-4 py-2.5 rounded-xl bg-[#EEF2F8] border border-[#C5D2E4] flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[#283655]">
-            <span id="quizScopePrefixLabel" class="text-xs sm:text-sm font-semibold text-[#4D648D] shrink-0">現在選択中の単元 →</span>
-            <span id="quizScopeSummaryName" class="text-base sm:text-lg font-extrabold text-[#1E1F26] break-words">現在の単元</span>
+          <div id="quizScopeSummaryBadge" class="w-full px-3.5 sm:px-4 py-3 rounded-xl bg-[#EEF2F8] border border-[#C5D2E4] space-y-2 text-[#283655]">
+            <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5">
+              <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 min-w-0">
+                <span id="quizScopePrefixLabel" class="text-xs sm:text-sm font-semibold text-[#4D648D] shrink-0">現在選択中の単元 →</span>
+                <span id="quizScopeSummaryName" class="text-sm sm:text-base font-extrabold text-[#1E1F26] break-words">現在の単元</span>
+              </div>
+            </div>
+            <div id="quizPickerSelectGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <select id="quizPickerCategorySelect" aria-label="Select folder or list" class="w-full px-3 py-2 rounded-lg border border-[#C5D2E4] bg-white text-[#1E1F26] text-xs font-bold outline-none focus:border-[#283655] cursor-pointer"></select>
+              <select id="quizPickerUnitSelect" aria-label="Select unit or saved list" class="w-full px-3 py-2 rounded-lg border border-[#C5D2E4] bg-white text-[#1E1F26] text-xs font-bold outline-none focus:border-[#283655] cursor-pointer"></select>
+            </div>
           </div>
           <div class="flex items-center justify-between gap-2">
             <h2 id="quizSetupTitle" class="text-sm sm:text-base font-bold text-[#4D648D]">テスト設定</h2>
@@ -937,16 +1177,60 @@
           </div>
         </div>
 
-        <!-- Support Toggles: Hint + Furigana Switch -->
-        <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#E5EAF2] text-xs">
-          <button id="btnToggleMultilingual" type="button" class="inline-flex items-center gap-2 font-medium text-[#1E1F26] cursor-pointer" title="多言語ヒントを表示/非表示">
-            <span id="multilingualToggleDot" class="w-2 h-2 rounded-full bg-[#5FA894] inline-block shrink-0"></span>
-            <span id="multilingualToggleLabel">ヒント表示</span>
-            <span id="multilingualToggleText" class="text-[11px] font-semibold text-[#2F7D69]">ON</span>
+        <!-- Unified 3-Row Support Toggles Card: Show Hints / Auto-Play Answer Audio / Furigana -->
+        <div id="quizSupportTogglesCard" class="rounded-xl bg-white border border-[#E5EAF2] overflow-hidden divide-y divide-[#E5EAF2]">
+          <!-- Row 1: Show Hints -->
+          <button id="btnToggleMultilingual" type="button" class="w-full px-3.5 py-2.5 flex items-center justify-between gap-3 text-left hover:bg-[#FAFBFD] transition cursor-pointer" title="ヒント表示 ON / OFF">
+            <div class="flex items-start gap-2.5 min-w-0 flex-1">
+              <span id="quizHintsIconBox" class="w-7 h-7 rounded-lg bg-[#EDF7F9] text-[#0F6B7D] flex items-center justify-center shrink-0 mt-0.5">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg>
+              </span>
+              <span id="multilingualToggleDot" class="hidden"></span>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span id="multilingualToggleLabel" class="text-xs font-bold text-[#1E1F26]">ヒント表示</span>
+                  <span id="multilingualToggleText" class="text-[11px] font-bold px-1.5 py-0.5 rounded-md bg-[#EDF7F9] text-[#0F6B7D]">ON</span>
+                </div>
+                <div id="quizHintsDesc" class="text-[11px] text-[#64748B] mt-0.5">問題中に意味ヒントを表示します</div>
+              </div>
+            </div>
+            <span id="multilingualToggleTrack" class="toggle-pill-track is-on shrink-0" style="width:36px;height:20px;">
+              <span class="toggle-pill-thumb" style="top:2px;width:16px;height:16px;"></span>
+            </span>
           </button>
-          <button id="btnQuizSetupFurigana" type="button" class="inline-flex items-center gap-2 font-medium text-[#1E1F26] cursor-pointer" title="ふりがな ON / OFF">
-            <span id="quizSetupFuriganaLabel">ふりがな</span>
-            <span id="quizSetupFuriganaTrack" class="toggle-pill-track is-on" style="width:34px;height:20px;">
+
+          <!-- Row 2: Auto-Play Answer Audio (Word & Example) -->
+          <button id="btnQuizAutoPlayAudio" type="button" class="w-full px-3.5 py-2.5 flex items-center justify-between gap-3 text-left hover:bg-[#FAFBFD] transition cursor-pointer" title="答えの単語・例文を自動再生 ON / OFF">
+            <div class="flex items-start gap-2.5 min-w-0 flex-1">
+              <span id="quizAutoPlayIconBox" class="w-7 h-7 rounded-lg bg-[#EDF7F9] text-[#0F6B7D] flex items-center justify-center shrink-0 mt-0.5">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+              </span>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span id="quizAutoPlayLabel" class="text-xs font-bold text-[#1E1F26]">答えの単語・例文を自動再生</span>
+                  <span id="quizAutoPlayBadge" class="text-[11px] font-bold px-1.5 py-0.5 rounded-md bg-[#EDF7F9] text-[#0F6B7D]">ON</span>
+                </div>
+                <div id="quizAutoPlayDesc" class="text-[11px] text-[#64748B] mt-0.5">答えを見た瞬間に「単語 → 例文」を自動で再生します</div>
+              </div>
+            </div>
+            <span id="quizAutoPlayTrack" class="toggle-pill-track is-on shrink-0" style="width:36px;height:20px;">
+              <span class="toggle-pill-thumb" style="top:2px;width:16px;height:16px;"></span>
+            </span>
+          </button>
+
+          <!-- Row 3: Furigana -->
+          <button id="btnQuizSetupFurigana" type="button" class="w-full px-3.5 py-2.5 flex items-center justify-between gap-3 text-left hover:bg-[#FAFBFD] transition cursor-pointer" title="ふりがな ON / OFF">
+            <div class="flex items-start gap-2.5 min-w-0 flex-1">
+              <span id="quizFuriIconBox" class="w-7 h-7 rounded-lg bg-[#EDF7F9] text-[#0F6B7D] flex items-center justify-center shrink-0 mt-0.5 text-xs font-extrabold">あ</span>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span id="quizSetupFuriganaLabel" class="text-xs font-bold text-[#1E1F26]">ふりがな</span>
+                  <span id="quizSetupFuriganaBadge" class="text-[11px] font-bold px-1.5 py-0.5 rounded-md bg-[#EDF7F9] text-[#0F6B7D]">ON</span>
+                </div>
+                <div id="quizSetupFuriganaDesc" class="text-[11px] text-[#64748B] mt-0.5">漢字の上にひらがなの読みを表示します</div>
+              </div>
+            </div>
+            <span id="quizSetupFuriganaTrack" class="toggle-pill-track is-on shrink-0" style="width:36px;height:20px;">
               <span class="toggle-pill-thumb" style="top:2px;width:16px;height:16px;"></span>
             </span>
           </button>
@@ -1059,76 +1343,121 @@
     </div>
 
 
-    <!-- ==================== VIEW 3: MYLIST (STARRED & CUSTOM FOLDERS) ==================== -->
-    <div id="viewMylist" class="max-w-md mx-auto hidden flex-col">
-      <div class="bg-white rounded-3xl p-5 border border-softBorder shadow-sm flex flex-col min-h-[500px]">
-        <!-- Mylist Header: Clean Horizontal Title -->
-        <div class="pb-2.5 mb-2.5 border-b border-slate-100 flex items-center justify-between">
-          <h3 id="mylistHeaderTitle" class="font-bold text-darkNavyText text-lg">My List</h3>
-        </div>
+    <!-- ==================== VIEW 3: MYLIST (FULL-WIDTH 2-COLUMN WORKSPACE + CALENDAR) ==================== -->
+    <div id="viewMylist" class="w-full hidden flex-col pb-8">
+      <div id="fcMylistBackdrop" class="fcml-backdrop"></div>
+      <div class="fcml-box">
+        <!-- Left Sidebar: Status / Materials / Folders / Calendar -->
+        <aside id="fcMylistSidebar" class="fcml-sidebar">
+          <div class="fcml-brand">
+            <div class="fcml-brand-left">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              <h3 id="mylistHeaderTitle" class="m-0 font-extrabold text-[0.94rem] text-[#1E4976]">My List</h3>
+            </div>
+            <span id="fcMylistTotalCount" class="fcml-nav-cnt font-semibold">0</span>
+          </div>
 
-        <!-- Mylist Action Controls: Folder Toggle, Practice Cards, Test (1-line aligned on mobile 375px+) -->
-        <div class="flex items-center justify-between gap-1.5 mb-3">
-          <button id="btnToggleMylistFolders" class="px-2.5 sm:px-3 py-1.5 rounded-full border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 text-[11px] sm:text-xs font-bold transition flex items-center space-x-1 shadow-2xs whitespace-nowrap shrink-0" title="フォルダ一覧を開く / 閉じる">
-            <i data-lucide="folder" class="w-3.5 h-3.5 text-deepNavy shrink-0"></i>
-            <span id="btnToggleMylistFoldersLabel">フォルダ</span>
-            <i id="iconToggleFoldersArrow" data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 transition-transform duration-200 shrink-0"></i>
-          </button>
+          <div class="fcml-nav-group">
+            <div class="fcml-nav-title"><span id="fcMylistSecStatus">Status</span></div>
+            <div id="fcMylistNavStatus"></div>
+          </div>
 
-          <div class="flex items-center space-x-1.5 shrink-0">
-            <button id="btnStudyMylist" class="px-2.5 sm:px-3 py-1.5 rounded-full bg-deepNavy text-white text-[11px] sm:text-xs font-bold shadow-xs transition hover:opacity-90 flex items-center space-x-1 whitespace-nowrap" title="練習カードで学習する">
-              <i data-lucide="play" class="w-3 h-3 fill-white shrink-0"></i>
-              <span id="btnStudyMylistLabel">練習カード</span>
+          <div class="fcml-nav-group">
+            <div class="fcml-nav-title"><span id="fcMylistSecMaterials">Materials</span></div>
+            <div id="fcMylistNavCategory"></div>
+          </div>
+
+          <div class="fcml-nav-group">
+            <div class="fcml-nav-title">
+              <span id="fcMylistSecFolders">Folders</span>
+              <button id="btnCreateMylistFolder" type="button" class="fcml-icon-btn" title="New Folder">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+            </div>
+            <div id="fcMylistNavFolders"></div>
+          </div>
+
+          <!-- Saved-Date Calendar (Header: Month + ‹ › only; Footer: Saved (Nd) + N words badge, NO Today) -->
+          <div id="fcMylistCalendarCard" class="fcml-cal-card" aria-label="Saved Date Calendar"></div>
+        </aside>
+
+        <!-- Right Full-Width Main Workspace -->
+        <div class="fcml-main">
+          <!-- Mobile Sidebar Toggle Bar -->
+          <div class="fcml-mobile-bar">
+            <button id="btnFcMylistMobileSidebar" type="button" class="fcml-util-btn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+              <span id="btnFcMylistMobileSidebarLabel">Filter & Calendar</span>
             </button>
-            <button id="btnTestMylist" class="px-2.5 sm:px-3 py-1.5 rounded-full bg-emerald-600 text-white text-[11px] sm:text-xs font-bold shadow-xs transition hover:bg-emerald-700 flex items-center space-x-1 whitespace-nowrap" title="Test selected folder or all">
-              <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-white shrink-0"></i>
-              <span id="btnTestMylistLabel">テスト</span>
-            </button>
+            <span id="fcMylistMobileCrumb" class="text-xs font-bold text-[#64748B] truncate">All</span>
           </div>
-        </div>
 
-        <!-- Custom Folder Tabs Bar (Revealed when Folder button is opened) -->
-        <div id="mylistFoldersDropdownContainer" class="mb-3 p-2.5 rounded-2xl bg-slate-50 border border-slate-100 hidden">
-          <div class="flex items-center justify-between mb-2">
-            <span id="mylistFolderSectionTitle" class="text-[11px] font-bold text-slate-500">📁 フォルダを選択</span>
-            <button id="btnCreateMylistFolder" class="px-2.5 py-1 rounded-full border border-coralPink text-coralPink hover:bg-coralPink hover:text-white text-[11px] font-bold transition flex items-center space-x-1 shadow-2xs" title="新しいフォルダを追加">
-              <i data-lucide="folder-plus" class="w-3 h-3"></i>
-              <span id="btnCreateMylistFolderLabel">+ 新規フォルダ</span>
-            </button>
-          </div>
-          <div id="mylistFolderTabs" class="flex items-center space-x-1.5 overflow-x-auto pb-1 no-scrollbar">
-            <!-- Populated dynamically: All, 授業で習った言葉, Folder 1, Folder 2... -->
-          </div>
-        </div>
+          <!-- Main Header -->
+          <div class="fcml-header">
+            <div class="min-w-0">
+              <div class="fcml-heading-row">
+                <h2 id="fcMylistHeading" class="fcml-heading">All</h2>
+                <span id="mylistWordCountText" class="fcml-cnt-pill">0 items</span>
+                <button id="btnFcMylistClearDate" type="button" class="fcml-date-clear-btn" style="display:none;">× Clear date</button>
+              </div>
+              <div id="fcMylistSub" class="fcml-sub">Tap an item to view its meaning and example</div>
+            </div>
 
-        <!-- Folder Info & Action bar -->
-        <div id="mylistFolderActionBar" class="flex items-center justify-between px-2 py-1.5 mb-2 bg-slate-50 rounded-xl text-xs text-slate-600 hidden">
-          <span id="currentMylistFolderName" class="font-bold text-darkNavyText text-xs"></span>
-          <div class="flex items-center space-x-2">
-            <button id="btnRenameMylistFolder" class="text-[11px] text-blue-600 hover:underline">Rename</button>
-            <span class="text-slate-300">|</span>
-            <button id="btnDeleteMylistFolder" class="text-[11px] text-rose-500 hover:underline">Delete</button>
+            <div class="flex items-center gap-2 flex-wrap shrink-0">
+              <button id="btnTestMylist" type="button" class="fcml-outline-btn whitespace-nowrap" title="Quiz filtered list">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                <span id="btnTestMylistLabel">Quiz</span>
+              </button>
+              <button id="btnStudyMylist" type="button" class="fcml-navy-btn whitespace-nowrap" title="Study filtered cards">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg>
+                <span id="btnStudyMylistLabel">Study Cards</span>
+              </button>
+            </div>
           </div>
-        </div>
 
-        <!-- Mylist Sort & Count Toolbar -->
-        <div class="flex items-center justify-between px-1 mb-2.5 text-xs">
-          <span id="mylistWordCountText" class="text-slate-500 font-bold text-[11px]">全 0 語</span>
-          <div class="flex items-center space-x-1.5">
-            <label for="selectMylistSort" id="labelMylistSort" class="text-[11px] text-slate-400 font-medium">並び替え:</label>
-            <select id="selectMylistSort" class="text-[11px] py-1 px-2 rounded-xl border border-slate-200 bg-white text-slate-700 font-semibold shadow-2xs focus:outline-none focus:border-deepNavy cursor-pointer">
-              <option value="newest">🕒 追加が新しい順</option>
-              <option value="oldest">⏳ 追加が古い順</option>
-              <option value="gojuon">🔤 五十音順（あ〜ん）</option>
-              <option value="unlearned">🎯 未暗記優先（復習）</option>
-              <option value="random">🎲 ランダム</option>
-            </select>
+          <!-- Custom Folder Action Bar (Rename / Delete for non-system custom folders) -->
+          <div id="mylistFolderActionBar" class="hidden flex items-center justify-between px-6 py-2 bg-[#F8FAFC] border-b border-[#E2E8F0] text-xs text-[#64748B]">
+            <span id="currentMylistFolderName" class="font-bold text-[#1E4976] text-xs"></span>
+            <div class="flex items-center gap-2.5">
+              <button id="btnRenameMylistFolder" type="button" class="text-xs font-semibold text-[#1E4976] hover:underline cursor-pointer">Rename</button>
+              <span class="text-slate-300">|</span>
+              <button id="btnDeleteMylistFolder" type="button" class="text-xs font-semibold text-rose-500 hover:underline cursor-pointer">Delete</button>
+            </div>
           </div>
-        </div>
 
-        <!-- Starred & Categorized Cards List -->
-        <div id="mylistItemsContainer" class="flex-1 overflow-y-auto space-y-2 pr-1 max-h-[380px]">
-          <!-- Populated dynamically -->
+          <!-- Search + Sort (No Emojis) + Expand All Utility Bar -->
+          <div class="fcml-utility">
+            <div class="fcml-utility-row">
+              <div class="fcml-search-wrap">
+                <span class="fcml-search-ico">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                </span>
+                <input id="fcMylistSearchInput" type="text" class="fcml-search" placeholder="Search (words, grammar, notes, folders)">
+              </div>
+              <select id="selectMylistSort" aria-label="Sort My List" class="py-1.5 px-2.5 rounded-xl border border-[#E2E8F0] bg-white text-[#334155] text-xs font-semibold outline-none focus:border-[#1E4976] cursor-pointer">
+                <option value="newest">追加が新しい順</option>
+                <option value="oldest">追加が古い順</option>
+                <option value="gojuon">五十音順（あ〜ん）</option>
+                <option value="unlearned">未暗記優先（復習）</option>
+                <option value="random">ランダム</option>
+              </select>
+              <button id="btnFcMylistExpandAll" type="button" class="fcml-util-btn">
+                <span id="btnFcMylistExpandAllLabel">Expand all meanings</span>
+              </button>
+              <button id="btnFcMylistCopyAsk" type="button" class="fcml-navy-btn" style="display:none; padding:6px 12px;">
+                <span id="btnFcMylistCopyAskLabel">Copy Question List</span>
+              </button>
+            </div>
+            <div id="fcMylistJlptSubbar" class="fcml-subfilter-row"></div>
+          </div>
+
+          <!-- Full-Height Expandable Items List -->
+          <div id="mylistItemsContainer" class="flex-1 bg-white"></div>
+
+          <!-- Hidden legacy hooks for backward compatibility -->
+          <div id="mylistFoldersDropdownContainer" class="hidden"><div id="mylistFolderTabs"></div></div>
+          <span id="btnCreateMylistFolderLabel" class="hidden"></span>
+          <span id="labelMylistSort" class="hidden"></span>
         </div>
       </div>
     </div>
@@ -1821,7 +2150,7 @@
   <script src="auth.js?v=5310075490" defer fetchpriority="high"></script>
   <script src="user_progress.js?v=6113859510" defer fetchpriority="high"></script>
   <script src="js/smart_dictionary.js?v=4239060969" defer fetchpriority="high"></script>
-  <script src="js/app.js?v=5362328144" defer fetchpriority="high"></script>
+  <script src="js/app.js?v=0903121709" defer fetchpriority="high"></script>
 
   <!-- Heavy Auxiliary Databases (~25.7MB total: loaded asynchronously at low priority in background so flashcards open immediately without blocking) -->
   <script src="database/jlpt_vocab_all.js?v=7731316630" async fetchpriority="low" onload="if(typeof window.__onJlptVocabLoaded==='function')window.__onJlptVocabLoaded();"></script>
