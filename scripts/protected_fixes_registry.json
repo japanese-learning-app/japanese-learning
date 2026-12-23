@@ -1,7 +1,7 @@
 {
   "version": "2026-12-23",
-  "min_protected_fixes": 193,
-  "min_regression_checks": 206,
+  "min_protected_fixes": 194,
+  "min_regression_checks": 207,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1162,6 +1162,12 @@
       "category": "ログイン前LP(prelogin_draft.html) What You Can Do 右イラスト全5種の純白背景(#FFFFFF)＆案B(tabito調和)配色刷新（英字見出し.ed-box-labelは現行#2F4066維持）",
       "requirement": "prelogin_draft.html(+public/)のWhat You Can Do(#points)内右デモボックス全5種(.ed-box / .hw-square / .ed-quote-box / .hl-text-card)の背景を純白(#FFFFFF)へ統一し、案B(tabito調和)配色（主文字#18233A・注目ラベル#E07410・強調/引用左線#E67E17・補助#64748B・枠/ボタン#233152・強調背景#FFF3BF・3通りカジュアルタグ#EEF4FC/#345285・投票バー1位#FDE68A / 2〜4位#E5EEF9）へ刷新しつつ、全5ボックスの英字見出し(.ed-box-label: 3 WAYS TO SEARCH / LIFESTYLE PROFILE SWITCH / 3-STYLE CONVERTER / 3-LEVEL NEWS & YOUTUBE LINK / WEEKLY POLL PREVIEW)は現行の濃紺(#2F4066)をそのまま維持すること（FIX-180結果枠左オレンジ線除去・PC1280/スマホ390pxはみ出し0px維持）",
       "automated_check": "verify_all_regressions.py:G177 (Static + Public Mirror + PC 1280px & Mobile 390px Real Chrome Pure-White Demo Boxes, Plan B Palette & Preserved #2F4066 .ed-box-label E2E)"
+    },
+    {
+      "id": "FIX-194",
+      "category": "ログイン前LP(prelogin_draft.html) ヒーロー写真のみ案1-B（人物＆テーブル約89%縮小・約58px左寄りで右端抜け感確保）へ更新（枠高さ＆文字配置・大きさ完全維持）",
+      "requirement": "①prelogin_draft.html(+public/)のヒーロー枠高さ(clamp(580px, 47vw, 680px))および文字サイズ・配置バランス(FIX-192確定の.od-hero-h1 clamp(52px, 4.8vw, 70px)・上寄り配置・リード文margin-top clamp(44px, 4.2vw, 60px)・入力欄幅)を一切崩さず完全維持すること、②images/prelogin/shoji_master_final.png(+public/)を1536×671高画質のまま人物4人・テーブル・湯呑みを約89%サイズへ縮小し、右端の黒人男性の背中＆後ろの窓に自然な抜け感を持たせた左寄り調整版(案1-B)へ更新し、prelogin_draft.html(+public/)から?v=194キャッシュバスター付きで参照すること（PC1440/1280/1200px＆スマホ390px全幅で文字被り・湯呑み切れ・はみ出し0px）",
+      "automated_check": "verify_all_regressions.py:G178 (Static + Plan 1-B Hero PNG SHA-256 & 1536x671 Verification + PC 1440/1280/1200px & Mobile 390px Real Chrome Hero Photo Load, Preserved Frame Height/H1/Lead Layout & Zero Overflow E2E)"
     }
   ]
 }

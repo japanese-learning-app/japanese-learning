@@ -12933,8 +12933,8 @@ window.addEventListener('load', async () => {
         if _hb176_r != _hb176_p:
             g176_issues.append("images/prelogin/shoji_master_final.png root↔public 不一致")
         import hashlib as _hl176
-        if _hl176.sha256(_hb176_r).hexdigest() != 'aebc2dbe41d4114cef2dba147879c8154e8b0a2bc28cd8320691b25222ddc85e':
-            g176_issues.append("shoji_master_final.png がFIX-192調整版(右+36px・下+28px)と不一致")
+        if _hl176.sha256(_hb176_r).hexdigest() != '63a0edcd53f747f21177e2c6ac9588f31c0b31ec2436faf68dfced1e3994d63c':
+            g176_issues.append("shoji_master_final.png が最新調整版(FIX-194 案1-B)と不一致")
     for _tok176 in (
         'FIX-192',
         'padding: 10px clamp(26px, 2.5vw, 36px) clamp(98px, 9.2vw, 132px);',
@@ -12942,7 +12942,7 @@ window.addEventListener('load', async () => {
         'margin-top: clamp(44px, 4.2vw, 60px);',
         'max-width: min(472px, max(320px, 38.8vw));',
         'font-size: clamp(11.4px, 0.88vw, 12.6px);',
-        'images/prelogin/shoji_master_final.png?v=192',
+        'images/prelogin/shoji_master_final.png?v=194',
         '.mix-hero-lead { margin-top: 16px; text-shadow: none; font-size: 13.5px; }',
         '.od-phrase-box { margin-top: 20px; max-width: 100%; }',
     ):
@@ -13173,6 +13173,127 @@ window.addEventListener('load', async () => {
         fail("G177: What You Can Do 右イラスト全5種の純白背景(#FFFFFF)＆案B(tabito調和)配色刷新(.ed-box-label現行#2F4066維持)＋実Chrome E2E (FIX-193)", "; ".join(g177_issues[:5]))
     else:
         ok("G177: What You Can Do 右イラスト全5種の純白背景(#FFFFFF)＆案B(tabito調和:#18233A/#E07410/#E67E17/#FFF3BF/#EEF4FC/#FDE68A/#E5EEF9)刷新・全5英字ラベル(.ed-box-label)現行#2F4066維持(PC1280/スマホ390pxはみ出し0px)＋実Chrome E2E OK (FIX-193)")
+
+    # -----------------------------------------------------------------
+    # [G178] ログイン前LP ヒーロー写真のみ案1-B（人物＆テーブル約89%縮小・約58px左寄り＆右端抜け感）更新・枠高さ＆文字配置完全維持＋実Chrome E2E (FIX-194)
+    # -----------------------------------------------------------------
+    g178_issues = []
+    _pre178 = read_text('prelogin_draft.html')
+    if _pre178 != read_text('public/prelogin_draft.html'):
+        g178_issues.append("prelogin_draft.html と public/prelogin_draft.html が不一致")
+    _himg178_r = os.path.join(REPO_ROOT, 'images/prelogin/shoji_master_final.png')
+    _himg178_p = os.path.join(REPO_ROOT, 'public/images/prelogin/shoji_master_final.png')
+    if not os.path.exists(_himg178_r) or not os.path.exists(_himg178_p):
+        g178_issues.append("images/prelogin/shoji_master_final.png (またはpublic/) が欠落")
+    else:
+        _hb178_r = open(_himg178_r, 'rb').read()
+        _hb178_p = open(_himg178_p, 'rb').read()
+        if _hb178_r != _hb178_p:
+            g178_issues.append("images/prelogin/shoji_master_final.png root↔public 不一致")
+        import hashlib as _hl178
+        if _hl178.sha256(_hb178_r).hexdigest() != '63a0edcd53f747f21177e2c6ac9588f31c0b31ec2436faf68dfced1e3994d63c':
+            g178_issues.append("shoji_master_final.png がFIX-194 案1-B(89%縮小＆約58px左寄り)と不一致")
+    for _tok178 in (
+        'FIX-194',
+        'height: clamp(580px, 47vw, 680px);',
+        'object-position: 100% 50%;',
+        'font-size: clamp(52px, 4.8vw, 70px);',
+        'margin-top: clamp(44px, 4.2vw, 60px);',
+        'images/prelogin/shoji_master_final.png?v=194',
+    ):
+        if _tok178 not in _pre178:
+            g178_issues.append(f"prelogin_draft.html にFIX-194必須要素 '{_tok178}' が欠落")
+
+    if CHROME_BIN and not g178_issues:
+        import http.server as _hs178, threading as _th178, html as _html178
+        _g178_inj = """<script>
+        window.__g178Errs = [];
+        window.addEventListener('error', (e) => window.__g178Errs.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: window.__g178Errs, ok: false };
+            try {
+              localStorage.setItem('haku_teacher_session', 'true');
+              localStorage.setItem('haku_current_student_id', 'haku');
+              if (window.AppAuth) window.AppAuth.syncSessionFromStorage();
+              if (typeof syncPreloginTeacherAccess === 'function') syncPreloginTeacherAccess();
+
+              const hero = document.querySelector('.mix-hero');
+              const img = document.querySelector('.mix-hero-photo');
+              const h1 = document.querySelector('.od-hero-h1');
+              const lead = document.querySelector('.mix-hero-lead');
+              const hr = hero.getBoundingClientRect();
+              const h1r = h1.getBoundingClientRect();
+              const lr = lead.getBoundingClientRect();
+
+              out.heroH = Math.round(hr.height);
+              out.imgSrc = img ? img.getAttribute('src') : '';
+              out.imgW = img ? img.naturalWidth : 0;
+              out.imgH = img ? img.naturalHeight : 0;
+              out.imgComplete = !!(img && img.complete && img.naturalWidth === 1536 && img.naturalHeight === 671);
+              out.objPos = img ? getComputedStyle(img).objectPosition : '';
+              out.h1Fs = parseFloat(getComputedStyle(h1).fontSize);
+              out.leadGap = Math.round(lr.top - h1r.bottom);
+              out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+              localStorage.clear();
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g178_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 500);
+        });
+        </script>"""
+        class _G178Handler(_hs178.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                rel = path.split('?', 1)[0].lstrip('/')
+                return os.path.join(REPO_ROOT, rel)
+            def do_GET(self):
+                clean = self.path.split('?', 1)[0]
+                if clean == '/prelogin_draft.html':
+                    raw = read_text('prelogin_draft.html')
+                    data = raw.replace('</body>', _g178_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200)
+                    self.send_header('Content-Type', 'text/html; charset=utf-8')
+                    self.send_header('Content-Length', str(len(data)))
+                    self.end_headers()
+                    self.wfile.write(data)
+                    return
+                super().do_GET()
+            def log_message(self, *args):
+                pass
+        _srv178 = _hs178.ThreadingHTTPServer(('127.0.0.1', 0), _G178Handler)
+        _port178 = _srv178.server_address[1]
+        _th178.Thread(target=_srv178.serve_forever, daemon=True).start()
+        try:
+            for _ws178 in ('1440,860', '1280,800', '1200,760', '390,844'):
+                _is_pc178 = not _ws178.startswith('390')
+                with tempfile.TemporaryDirectory() as _pd178:
+                    _r = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws178}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd178}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP api.fontshare.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                         '--virtual-time-budget=5000', '--dump-dom', f'http://127.0.0.1:{_port178}/prelogin_draft.html?__e2e_test=1'],
+                        capture_output=True, text=True, timeout=30
+                    )
+                _m = re.search(r'<div id="__g178_res__">([\s\S]*?)</div>', _r.stdout)
+                _res178 = json.loads(_html178.unescape(_m.group(1))) if _m else None
+                if (not _res178 or not _res178.get('ok') or _res178.get('errs')
+                    or not _res178.get('imgComplete')
+                    or _res178.get('imgSrc') != 'images/prelogin/shoji_master_final.png?v=194'
+                    or not str(_res178.get('objPos', '')).startswith('100%')
+                    or _res178.get('overflow', 99) > 2
+                    or (_is_pc178 and (
+                        not (575 <= _res178.get('heroH', 0) <= 685)
+                        or _res178.get('h1Fs', 0) < 56
+                        or not (40 <= _res178.get('leadGap', 0) <= 66)
+                    ))):
+                    g178_issues.append(f"実Chrome E2E(G178 {_ws178}): {_res178}")
+        finally:
+            _srv178.shutdown()
+
+    if g178_issues:
+        fail("G178: ログイン前LP ヒーロー写真案1-B(89%縮小＆約58px左寄り＆?v=194)・枠高さ＆文字配置完全維持＋実Chrome E2E (FIX-194)", "; ".join(g178_issues[:5]))
+    else:
+        ok("G178: ログイン前LP ヒーロー写真案1-B(1536×671 約89%縮小＆約58px左寄り・右端抜け感＆?v=194)同期＆枠高さ(580〜680px)・H1・リード文配置完全維持(PC1440/1280/1200＆スマホ390pxはみ出し0px)＋実Chrome E2E OK (FIX-194)")
 
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
