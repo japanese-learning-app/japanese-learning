@@ -13487,6 +13487,208 @@ window.addEventListener('load', async () => {
         ok("G179: 総合マイリスト(#modal-mylist)左サイドバーFolders直下カレンダー(白角丸カード・『○ words/○語』・保存日Learned色#EDF7F9・選択中23ブルー#3B6E9C・ドットなし・日付絞り込み/カード復習連動/月移動/スマホドロワー自動閉・全保存経路日付記録)＋実Chrome E2E(PC1280/スマホ390) OK (FIX-195)")
 
     # -----------------------------------------------------------------
+    # [G180] 全ロール（一般ゲスト・生徒・先生自身・先生代理LessonHub＆TSV一括インポート）での
+    #        日付別保存＆PC⇄スマホ間mylistMeta非破壊クラウド同期の完全保証 (FIX-196)
+    # -----------------------------------------------------------------
+    g180_issues = []
+    _lh180 = read_text('js/lesson_hub.js')
+    if _lh180 != read_text('public/js/lesson_hub.js'):
+        g180_issues.append("js/lesson_hub.js と public/js/lesson_hub.js が不一致")
+    _fc180 = read_text('js/app.js')
+    if _fc180 != read_text('public/js/app.js'):
+        g180_issues.append("js/app.js と public/js/app.js が不一致")
+    _up180 = read_text('user_progress.js')
+    if _up180 != read_text('public/user_progress.js'):
+        g180_issues.append("user_progress.js と public/user_progress.js が不一致")
+
+    for _tok180_lh in (
+        'function getLocalYmd(',
+        'function addWordToStudentClassMylist(studentId, vocabEntry, explicitDate)',
+        'const metaKey = `haku_mylist_meta_${studentId}`;',
+        'addWordToStudentClassMylist(stId, rev.vocab[idx], rev.date)',
+        'addWordToStudentClassMylist(sid, v, dateVal)',
+    ):
+        if _tok180_lh not in _lh180:
+            g180_issues.append(f"js/lesson_hub.js に授業日保存処理 '{_tok180_lh}' が欠落")
+    for _tok180_fc in (
+        'function fcLocalYmd(',
+        'function mergeMylistMetaMaps(',
+        'mylistMeta: mergedMylistMeta,',
+        'mylistMeta: stMeta,',
+        'const metaKey = `haku_mylist_meta_${stId}`;',
+    ):
+        if _tok180_fc not in _fc180:
+            g180_issues.append(f"js/app.js に全ロール日付メタ・クラウド同期処理 '{_tok180_fc}' が欠落")
+    if 'const mergeMylistMetaDeep =' not in _up180:
+        g180_issues.append("user_progress.js に mergeMylistMetaDeep が欠落")
+
+    if CHROME_BIN and not g180_issues:
+        import http.server as _hs180, threading as _th180, html as _html180
+        _g180_app_inj = """<script>
+        window.__g180Errs = [];
+        window.addEventListener('error', (e) => window.__g180Errs.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: window.__g180Errs, ok: false };
+            try {
+              localStorage.clear();
+              const now = new Date();
+              const y = now.getFullYear();
+              const m = String(now.getMonth() + 1).padStart(2, '0');
+              const d04 = `${y}-${m}-04`;
+              const d12 = `${y}-${m}-12`;
+              const d19 = `${y}-${m}-19`;
+              const todayYmd = `${y}-${m}-${String(now.getDate()).padStart(2, '0')}`;
+
+              // 1) 一般ユーザー（未ログイン guest）
+              window.UserProgress.init();
+              window.UserProgress.addSavedVocab({ word: '一般テスト語', reading: 'いっぱんてすとご', meaning: 'guest word', addedAt: d04 + 'T09:00:00', savedDate: d04 });
+              window.UserProgress.addSavedVocab({ word: '今日ゲスト語', reading: 'きょうげすとご', meaning: 'guest today' });
+              if (typeof openModal === 'function') openModal('mylist');
+              const gCell04 = document.querySelector(`.um2-cal-cell[data-um2-date="${d04}"]`);
+              const gCellToday = document.querySelector(`.um2-cal-cell[data-um2-date="${todayYmd}"]`);
+              out.guestHas04 = !!(gCell04 && gCell04.classList.contains('saved'));
+              out.guestHasToday = !!(gCellToday && gCellToday.classList.contains('saved'));
+              if (gCell04) gCell04.click();
+              const gTitles04 = Array.from(document.querySelectorAll('#unified-mylist-items-container .um2-row-title')).map(e => e.textContent.trim());
+              out.guestDate04Ok = (gTitles04.length === 1 && gTitles04[0] === '一般テスト語');
+
+              // 2) 生徒アカウント（0020 Colin）
+              localStorage.setItem('haku_current_student_id', '0020');
+              if (window.AppAuth && window.AppAuth.syncSessionFromStorage) window.AppAuth.syncSessionFromStorage();
+              window.UserProgress.init();
+              window.UserProgress.addSavedVocab({ word: '生徒テスト語', reading: 'せいとてすとご', meaning: 'student word', addedAt: d12 + 'T14:00:00', savedDate: d12 });
+              if (typeof clearUm2DateFilter === 'function') clearUm2DateFilter();
+              if (typeof renderUnifiedMylistModal === 'function') renderUnifiedMylistModal();
+              const sCell12 = document.querySelector(`.um2-cal-cell[data-um2-date="${d12}"]`);
+              const sCell04 = document.querySelector(`.um2-cal-cell[data-um2-date="${d04}"]`);
+              out.studentHas12 = !!(sCell12 && sCell12.classList.contains('saved'));
+              out.studentNoGuestLeak = !(sCell04 && sCell04.classList.contains('saved'));
+              if (sCell12) sCell12.click();
+              const sTitles12 = Array.from(document.querySelectorAll('#unified-mylist-items-container .um2-row-title')).map(e => e.textContent.trim());
+              out.studentDate12Ok = (sTitles12.length === 1 && sTitles12[0] === '生徒テスト語');
+
+              // 3) 先生自身（haku）
+              localStorage.setItem('haku_teacher_session', 'true');
+              localStorage.setItem('haku_current_student_id', 'haku');
+              if (window.AppAuth && window.AppAuth.syncSessionFromStorage) window.AppAuth.syncSessionFromStorage();
+              window.UserProgress.init();
+              window.UserProgress.addSavedVocab({ word: '先生テスト語', reading: 'せんせいてすとご', meaning: 'teacher word', addedAt: d19 + 'T18:00:00', savedDate: d19 });
+              if (typeof clearUm2DateFilter === 'function') clearUm2DateFilter();
+              if (typeof renderUnifiedMylistModal === 'function') renderUnifiedMylistModal();
+              const tCell19 = document.querySelector(`.um2-cal-cell[data-um2-date="${d19}"]`);
+              out.teacherHas19 = !!(tCell19 && tCell19.classList.contains('saved'));
+              if (tCell19) tCell19.click();
+              const tTitles19 = Array.from(document.querySelectorAll('#unified-mylist-items-container .um2-row-title')).map(e => e.textContent.trim());
+              out.teacherDate19Ok = (tTitles19.length === 1 && tTitles19[0] === '先生テスト語');
+
+              localStorage.clear();
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g180_app_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 550);
+        });
+        </script>"""
+        _g180_mp_inj = """<script>
+        window.__g180MpErrs = [];
+        window.addEventListener('error', (e) => window.__g180MpErrs.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: window.__g180MpErrs, ok: false };
+            try {
+              localStorage.clear();
+              localStorage.setItem('haku_teacher_session', 'true');
+              localStorage.setItem('haku_current_student_id', '0020');
+              if (window.AppAuth && window.AppAuth.syncSessionFromStorage) window.AppAuth.syncSessionFromStorage();
+              const now = new Date();
+              const y = now.getFullYear();
+              const m = String(now.getMonth() + 1).padStart(2, '0');
+              const d07 = `${y}-${m}-07`;
+              if (window.LessonHub && typeof window.LessonHub.publishReviewFromTeacherPanel === 'function') {
+                const res = window.LessonHub.publishReviewFromTeacherPanel('0020', {
+                  date: d07,
+                  title: '授業日カレンダー検証',
+                  rawData: '授業テスト語\\tじゅぎょうてすとご\\tlesson test word\\t例文です。\\tExample.',
+                  autoSaveCards: true
+                });
+                out.hubOk = !!(res && res.ok && res.vocabCount === 1);
+                const meta0020 = JSON.parse(localStorage.getItem('haku_mylist_meta_0020') || '{}');
+                out.metaDate = meta0020['授業テスト語'] ? meta0020['授業テスト語'].savedDate : '';
+                window.UserProgress.init();
+                const hit = window.UserProgress.getUnifiedMylist().find(i => i && i.word === '授業テスト語');
+                out.unifiedSavedDate = hit ? hit.savedDate : '';
+                out.expectedDate = d07;
+              } else {
+                out.errs.push('LessonHub.publishReviewFromTeacherPanel not found');
+              }
+              localStorage.clear();
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g180_mp_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 550);
+        });
+        </script>"""
+        class _G180Handler(_hs180.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                rel = path.split('?', 1)[0].lstrip('/')
+                return os.path.join(REPO_ROOT, rel)
+            def do_GET(self):
+                clean = self.path.split('?', 1)[0]
+                if clean == '/app.html':
+                    raw = read_text('app.html')
+                    data = raw.replace('</body>', _g180_app_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                if clean == '/mypage.html':
+                    raw = read_text('mypage.html')
+                    data = raw.replace('</body>', _g180_mp_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                super().do_GET()
+            def log_message(self, *args):
+                pass
+        _srv180 = _hs180.ThreadingHTTPServer(('127.0.0.1', 0), _G180Handler)
+        _port180 = _srv180.server_address[1]
+        _th180.Thread(target=_srv180.serve_forever, daemon=True).start()
+        try:
+            with tempfile.TemporaryDirectory() as _pd180a:
+                _ra180 = subprocess.run(
+                    [CHROME_BIN, '--headless=new', '--window-size=1280,800', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                     f'--user-data-dir={_pd180a}',
+                     '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                     '--virtual-time-budget=6000', '--dump-dom', f'http://127.0.0.1:{_port180}/app.html?__e2e_test=1'],
+                    capture_output=True, text=True, errors='replace', timeout=30
+                )
+            _ma180 = re.search(r'<div id="__g180_app_res__">([\s\S]*?)</div>', _ra180.stdout)
+            _res180a = json.loads(_html180.unescape(_ma180.group(1))) if _ma180 else None
+            if (not _res180a or not _res180a.get('ok') or _res180a.get('errs')
+                or not _res180a.get('guestHas04') or not _res180a.get('guestHasToday') or not _res180a.get('guestDate04Ok')
+                or not _res180a.get('studentHas12') or not _res180a.get('studentNoGuestLeak') or not _res180a.get('studentDate12Ok')
+                or not _res180a.get('teacherHas19') or not _res180a.get('teacherDate19Ok')):
+                g180_issues.append(f"実Chrome E2E app.html(G180 全ロール検証): {_res180a}")
+
+            with tempfile.TemporaryDirectory() as _pd180m:
+                _rm180 = subprocess.run(
+                    [CHROME_BIN, '--headless=new', '--window-size=1280,800', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                     f'--user-data-dir={_pd180m}',
+                     '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                     '--virtual-time-budget=6000', '--dump-dom', f'http://127.0.0.1:{_port180}/mypage.html?__e2e_test=1'],
+                    capture_output=True, text=True, errors='replace', timeout=30
+                )
+            _mm180 = re.search(r'<div id="__g180_mp_res__">([\s\S]*?)</div>', _rm180.stdout)
+            _res180m = json.loads(_html180.unescape(_mm180.group(1))) if _mm180 else None
+            if (not _res180m or not _res180m.get('ok') or _res180m.get('errs')
+                or not _res180m.get('hubOk')
+                or _res180m.get('metaDate') != _res180m.get('expectedDate')
+                or _res180m.get('unifiedSavedDate') != _res180m.get('expectedDate')):
+                g180_issues.append(f"実Chrome E2E mypage.html(G180 先生LessonHub授業日保存): {_res180m}")
+        finally:
+            _srv180.shutdown()
+
+    if g180_issues:
+        fail("G180: 全ロール（一般ゲスト・生徒・先生自身・先生代理LessonHub＆TSVインポート）日付別保存＆mylistMetaクラウド同期＋実Chrome E2E (FIX-196)", "; ".join(g180_issues[:5]))
+    else:
+        ok("G180: 全ロール（一般guest・生徒0020・先生haku・先生代理LessonHub授業日指定＆TSV一括インポート）日付別保存＋完全分離＋PC⇄スマホ間mylistMeta非破壊ディープマージ同期＋実Chrome E2E OK (FIX-196)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

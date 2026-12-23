@@ -1,7 +1,7 @@
 {
   "version": "2026-12-23",
-  "min_protected_fixes": 195,
-  "min_regression_checks": 208,
+  "min_protected_fixes": 196,
+  "min_regression_checks": 209,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1174,6 +1174,12 @@
       "category": "総合マイリスト(#modal-mylist) 左サイドバーFolders直下に保存日別ミニカレンダー追加（白角丸カード・月間件数『○ words / ○語』・保存日Learned色・選択中23ブルー・ドットなし・全経路保存日自動記録＆クラウド同期）",
       "requirement": "①app.html(+public/・📱_日本語学習アプリ.html)の総合マイリスト左サイドバー(#um2-sidebar)内のFolders(#um2-nav-folders)直下に白角丸カード型ミニカレンダー(#um2-calendar-card)を配置し、月間保存語数バッジ(#um2-cal-month-count)は英語で『○ words』(単数1 word)・日本語で『○語』と単位付き表記にすること、②保存がある日はLearnedと同じ淡い水色(#EDF7F9・枠#8ECDD9・文字#0F6B7D)、クリック選択中の日は23のブルー(#3B6E9C・白文字・外リング#BFD3E8)にし、日付下のドット表示(is-today-saved::after等)は一切付けないこと、③日付タップでその日に保存した単語一覧へ即絞り込み＆フッターの『Study ○ Cards』連動・解除ボタン(#um2-date-clear-btn)・月移動(‹ ›)・Todayボタン・スマホドロワー自動閉じを提供すること、④user_progress.js(+public/)およびjs/app.js(+public/)の全保存経路でローカル日付ベースのaddedAt/savedDateを自動記録＆mylistMeta経由でFirestore同期し、既存データ保護を崩さないこと",
       "automated_check": "verify_all_regressions.py:G179 (Static/Mirror/No-Dot Guard + PC 1280px & Mobile 390px Real Chrome Calendar Render, Learned/Selected Colors, 'N words'/'N語' Badge, Date Filter/Clear, Month Switch & Mobile Drawer Auto-Close E2E)"
+    },
+    {
+      "id": "FIX-196",
+      "category": "全ロール（一般ゲスト・生徒・先生自身・先生代理LessonHub＆TSV一括インポート）でのマイリスト日付別保存＆PC⇄スマホ間mylistMeta非破壊クラウド同期の完全保証",
+      "requirement": "①js/lesson_hub.js(+public/)のaddWordToStudentClassMylistで授業日(explicitDate/rev.date/dateVal、ローカル日付基準)をcustomCards/savedVocab/haku_mylist_meta_{studentId}へ確実に記録＆クラウド同期し、先生が過去授業日の復習を登録してもその授業日に正しく紐づくこと、②js/app.js(+public/)の先生用TSV一括インポート(対象生徒および全員/guest)でhaku_mylist_meta_{stId}へaddedAt/savedDateを記録し、syncStudentToCloud/syncStudentToCloudDirect/syncStudentViaRest/syncStudentFromCloud/applyCloudResetSnapshotForStudentの全クラウド経路でmylistMetaを非破壊マージ(mergeMylistMetaMaps)送受信すること、③user_progress.js(+public/)のクラウド同期でもmylistMetaをディープマージ(mergeMylistMetaDeep)してaddedAt/savedDate消失を防ぎ、一般(guest)・生徒(0020等)・先生(haku)・先生代理LessonHub登録の全ロールで日付別カレンダー表示＆分離が動作すること",
+      "automated_check": "verify_all_regressions.py:G180 (Static/Mirror Audit + Real Chrome E2E across Guest, Student 0020, Teacher haku & Teacher-Proxy LessonHub Explicit-Date Save on app.html & mypage.html)"
     }
   ]
 }

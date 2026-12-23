@@ -790,6 +790,24 @@
         if (cleanFolders.length > 0) {
           localStorage.setItem(`haku_mylist_folders_${studentId}`, JSON.stringify(cleanFolders));
         }
+        if (cloudData.mylistMeta && typeof cloudData.mylistMeta === 'object' && !Array.isArray(cloudData.mylistMeta)) {
+          try {
+            const localMeta = JSON.parse(localStorage.getItem(`haku_mylist_meta_${studentId}`) || '{}') || {};
+            const mergedMeta = { ...(localMeta || {}) };
+            Object.keys(cloudData.mylistMeta).forEach(k => {
+              const cm = cloudData.mylistMeta[k];
+              if (!cm || typeof cm !== 'object') return;
+              const lm = mergedMeta[k];
+              mergedMeta[k] = {
+                ...(lm || {}),
+                ...cm,
+                ...(lm && lm.addedAt && !cm.addedAt ? { addedAt: lm.addedAt } : {}),
+                ...(lm && lm.savedDate && !cm.savedDate ? { savedDate: lm.savedDate } : {})
+              };
+            });
+            localStorage.setItem(`haku_mylist_meta_${studentId}`, JSON.stringify(mergedMeta));
+          } catch (e) {}
+        }
         try {
           const allCc = JSON.parse(localStorage.getItem('haku_all_custom_cards') || '[]');
           const byId = new Map();
@@ -1385,6 +1403,25 @@
       try { mylistMeta = JSON.parse(localStorage.getItem(`haku_mylist_meta_${studentId}`) || '{}'); } catch (e) { mylistMeta = {}; }
       if (!mylistMeta || typeof mylistMeta !== 'object' || Array.isArray(mylistMeta)) mylistMeta = {};
 
+      const mergeMylistMetaDeep = (cloudObj, localObj) => {
+        const out = {};
+        const cMap = (cloudObj && typeof cloudObj === 'object' && !Array.isArray(cloudObj)) ? cloudObj : {};
+        const lMap = (localObj && typeof localObj === 'object' && !Array.isArray(localObj)) ? localObj : {};
+        new Set([...Object.keys(cMap), ...Object.keys(lMap)]).forEach(k => {
+          const cm = (cMap[k] && typeof cMap[k] === 'object') ? cMap[k] : null;
+          const lm = (lMap[k] && typeof lMap[k] === 'object') ? lMap[k] : null;
+          if (!cm && lm) { out[k] = { ...lm }; return; }
+          if (cm && !lm) { out[k] = { ...cm }; return; }
+          if (!cm && !lm) return;
+          const cmNewer = Boolean(cm.updatedAt && (!lm.updatedAt || cm.updatedAt > lm.updatedAt));
+          const base = cmNewer ? { ...lm, ...cm } : { ...cm, ...lm };
+          if (!base.addedAt) base.addedAt = lm.addedAt || cm.addedAt || '';
+          if (!base.savedDate) base.savedDate = lm.savedDate || cm.savedDate || '';
+          out[k] = base;
+        });
+        return out;
+      };
+
       let targetProg = this.data;
       if (studentId !== activeId) {
         try {
@@ -1457,7 +1494,7 @@
                 localStorage.setItem(`haku_mylist_card_map_${studentId}`, JSON.stringify(folderMap));
               }
               if (cd.mylistMeta && typeof cd.mylistMeta === 'object') {
-                mylistMeta = { ...cd.mylistMeta, ...mylistMeta };
+                mylistMeta = mergeMylistMetaDeep(cd.mylistMeta, mylistMeta);
                 localStorage.setItem(`haku_mylist_meta_${studentId}`, JSON.stringify(mylistMeta));
               }
               if (Array.isArray(cd.completedLessons) || (cd.completedLessonsMeta && typeof cd.completedLessonsMeta === 'object')) {
@@ -1523,7 +1560,7 @@
                 localStorage.setItem(`haku_mylist_card_map_${studentId}`, JSON.stringify(folderMap));
               }
               if (existingDoc.mylistMeta && typeof existingDoc.mylistMeta === 'object') {
-                mylistMeta = { ...existingDoc.mylistMeta, ...mylistMeta };
+                mylistMeta = mergeMylistMetaDeep(existingDoc.mylistMeta, mylistMeta);
                 localStorage.setItem(`haku_mylist_meta_${studentId}`, JSON.stringify(mylistMeta));
               }
               if (Array.isArray(existingDoc.completedLessons) || (existingDoc.completedLessonsMeta && typeof existingDoc.completedLessonsMeta === 'object')) {

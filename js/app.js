@@ -8802,6 +8802,46 @@
     return false;
   }
 
+  function fcLocalYmd(rawVal) {
+    if (rawVal) {
+      if (typeof rawVal === 'string') {
+        const t = rawVal.trim();
+        if (/^\d{4}-\d{2}-\d{2}$/.test(t)) return t;
+        const d = new Date(t);
+        if (!isNaN(d.getTime()) && d.getFullYear() >= 2015 && d.getFullYear() <= 2100) {
+          return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+      } else if (typeof rawVal === 'number' && Number.isFinite(rawVal)) {
+        const d = new Date(rawVal);
+        if (!isNaN(d.getTime()) && d.getFullYear() >= 2015 && d.getFullYear() <= 2100) {
+          return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+      }
+    }
+    const now = new Date();
+    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  }
+
+  function mergeMylistMetaMaps(cloudMeta, localMeta) {
+    const out = {};
+    const cObj = (cloudMeta && typeof cloudMeta === 'object' && !Array.isArray(cloudMeta)) ? cloudMeta : {};
+    const lObj = (localMeta && typeof localMeta === 'object' && !Array.isArray(localMeta)) ? localMeta : {};
+    const keys = new Set([...Object.keys(cObj), ...Object.keys(lObj)]);
+    keys.forEach(k => {
+      const cm = (cObj[k] && typeof cObj[k] === 'object') ? cObj[k] : null;
+      const lm = (lObj[k] && typeof lObj[k] === 'object') ? lObj[k] : null;
+      if (!cm && lm) { out[k] = { ...lm }; return; }
+      if (cm && !lm) { out[k] = { ...cm }; return; }
+      if (!cm && !lm) return;
+      const cmNewer = Boolean(cm.updatedAt && (!lm.updatedAt || cm.updatedAt > lm.updatedAt));
+      const base = cmNewer ? { ...lm, ...cm } : { ...cm, ...lm };
+      if (!base.addedAt) base.addedAt = lm.addedAt || cm.addedAt || '';
+      if (!base.savedDate) base.savedDate = lm.savedDate || cm.savedDate || '';
+      out[k] = base;
+    });
+    return out;
+  }
+
   // ★ クラウド正本リセット同期 (localResetRev): サーバー側で混入浄化を実施した際、
   //    各端末の古いローカルキャッシュから混入データがクラウドへ逆流しないよう1回で正本置換する
   function applyCloudResetSnapshotForStudent(studentId, cloudData) {
@@ -8878,6 +8918,12 @@
     safeLocalStorageSet(`haku_custom_cards_${studentId}`, JSON.stringify(cleanCustomCards));
     safeLocalStorageSet(`haku_mylist_card_map_${studentId}`, JSON.stringify(cleanFolderMap));
     safeLocalStorageSet(`haku_mylist_folders_${studentId}`, JSON.stringify(cleanFolders));
+    if (cloudData.mylistMeta && typeof cloudData.mylistMeta === 'object' && !Array.isArray(cloudData.mylistMeta)) {
+      try {
+        const localMeta = JSON.parse(localStorage.getItem(`haku_mylist_meta_${studentId}`) || '{}') || {};
+        safeLocalStorageSet(`haku_mylist_meta_${studentId}`, JSON.stringify(mergeMylistMetaMaps(cloudData.mylistMeta, localMeta)));
+      } catch (e) {}
+    }
 
     if (cloudData.wordNames && typeof cloudData.wordNames === 'object') {
       try { mergeWordNames(cloudData.wordNames); } catch (e) {}
@@ -9718,6 +9764,9 @@
           if (cloudData.wordNames && typeof dataToSync.wordNames === 'object') {
             dataToSync.wordNames = { ...cloudData.wordNames, ...dataToSync.wordNames };
           }
+          if ((cloudData.mylistMeta && typeof cloudData.mylistMeta === 'object') || (dataToSync.mylistMeta && typeof dataToSync.mylistMeta === 'object')) {
+            dataToSync.mylistMeta = mergeMylistMetaMaps(cloudData.mylistMeta, dataToSync.mylistMeta);
+          }
           if (Array.isArray(cloudData.folders) && Array.isArray(dataToSync.folders)) {
             const fIds = new Set(dataToSync.folders.map(f => f && f.id));
             cloudData.folders.forEach(f => {
@@ -9850,6 +9899,11 @@
                   payloadToWrite.cardFolderMap = { ...cloudData.cardFolderMap, ...payloadToWrite.cardFolderMap };
                 }
 
+                // Merge mylistMeta (preserving savedDate & addedAt non-destructively)
+                if ((cloudData.mylistMeta && typeof cloudData.mylistMeta === 'object') || (payloadToWrite.mylistMeta && typeof payloadToWrite.mylistMeta === 'object')) {
+                  payloadToWrite.mylistMeta = mergeMylistMetaMaps(cloudData.mylistMeta, payloadToWrite.mylistMeta);
+                }
+
                 // Merge folders
                 if (Array.isArray(cloudData.folders) && Array.isArray(payloadToWrite.folders)) {
                   const folderIds = new Set(payloadToWrite.folders.map(f => f.id));
@@ -9952,6 +10006,12 @@
       }
     } catch (e) {}
 
+    let localMylistMeta = {};
+    try {
+      const rawMeta = JSON.parse(localStorage.getItem(`haku_mylist_meta_${studentId}`) || '{}');
+      if (rawMeta && typeof rawMeta === 'object' && !Array.isArray(rawMeta)) localMylistMeta = rawMeta;
+    } catch (e) {}
+
     // Gather any card objects that this student has in their mylist and aren't in INITIAL_VOCAB_DATA or CLASS_VOCAB_DATA
     const seedIds = new Set((window.INITIAL_VOCAB_DATA || []).map(c => c.id));
     const classIds = new Set((window.CLASS_VOCAB_DATA || []).map(c => c.id));
@@ -9979,6 +10039,7 @@
         mylist: Array.from(targetMylistSet),
         folders: targetFolders,
         cardFolderMap: targetFolderMap,
+        mylistMeta: localMylistMeta,
         customCards: customCardsToSync.filter(c => !isCorruptedCard(c)),
         savedVocab: localSavedVocab,
         removedIds: Array.from(removedSet),
@@ -10000,6 +10061,7 @@
         const haveVocabWords = new Set(mergedSavedVocab.map(v => v && v.word).filter(Boolean));
         let mergedFolderMap = { ...targetFolderMap };
         let mergedFolders = targetFolders.slice();
+        let mergedMylistMeta = { ...localMylistMeta };
 
         // ★ クラウドに既にある正しいカード定義を消さないよう、必ずマージしてから保存
         try {
@@ -10070,6 +10132,10 @@
               });
               safeLocalStorageSet(`haku_mylist_card_map_${studentId}`, JSON.stringify(mergedFolderMap));
             }
+            if (cloudData.mylistMeta && typeof cloudData.mylistMeta === 'object') {
+              mergedMylistMeta = mergeMylistMetaMaps(cloudData.mylistMeta, mergedMylistMeta);
+              safeLocalStorageSet(`haku_mylist_meta_${studentId}`, JSON.stringify(mergedMylistMeta));
+            }
             if (Array.isArray(cloudData.folders)) {
               const fIds = new Set(mergedFolders.map(f => f && f.id));
               cloudData.folders.forEach(f => {
@@ -10088,6 +10154,7 @@
           mylist: Array.from(targetMylistSet),
           folders: mergedFolders,
           cardFolderMap: mergedFolderMap,
+          mylistMeta: mergedMylistMeta,
           customCards: customCardsToSync.filter(c => !isCorruptedCard(c) && !isForeignExclusiveCardIdForStudent(studentId, c.id)),
           savedVocab: mergedSavedVocab,
           removedIds: Array.from(removedSet),
@@ -10107,6 +10174,7 @@
           mylist: Array.from(targetMylistSet),
           folders: targetFolders,
           cardFolderMap: targetFolderMap,
+          mylistMeta: localMylistMeta,
           customCards: customCardsToSync.filter(c => !isCorruptedCard(c) && !isForeignExclusiveCardIdForStudent(studentId, c.id)),
           savedVocab: localSavedVocab,
           removedIds: Array.from(removedSet),
@@ -10392,6 +10460,20 @@
             if (Array.from(targetMylistSet).join('|') !== orderBeforeHoist) {
               changed = true;
             }
+          }
+
+          if (data.mylistMeta && typeof data.mylistMeta === 'object' && !Array.isArray(data.mylistMeta)) {
+            try {
+              const metaKey = `haku_mylist_meta_${studentId}`;
+              const prevMetaStr = localStorage.getItem(metaKey) || '{}';
+              const prevMeta = JSON.parse(prevMetaStr) || {};
+              const nextMeta = mergeMylistMetaMaps(data.mylistMeta, prevMeta);
+              const nextMetaStr = JSON.stringify(nextMeta);
+              if (nextMetaStr !== prevMetaStr) {
+                safeLocalStorageSet(metaKey, nextMetaStr);
+                changed = true;
+              }
+            } catch (e) {}
           }
 
           if (changed) {
@@ -14767,6 +14849,27 @@
           const setObj = new Set([...stSet, ...addedCardIds]);
           safeLocalStorageSet(key, JSON.stringify(Array.from(setObj)));
 
+          // Record savedDate / addedAt in haku_mylist_meta_${stId} for every imported word (preserving earlier dates if already saved)
+          const metaKey = `haku_mylist_meta_${stId}`;
+          let stMeta = {};
+          try { stMeta = JSON.parse(localStorage.getItem(metaKey) || '{}') || {}; } catch (e) { stMeta = {}; }
+          if (!stMeta || typeof stMeta !== 'object' || Array.isArray(stMeta)) stMeta = {};
+          const importNowIso = new Date().toISOString();
+          const importTodayYmd = fcLocalYmd(importNowIso);
+          addedWords.forEach(wRaw => {
+            const wNorm = String(wRaw || '').replace(/<rt[^>]*>[\s\S]*?<\/rt>/gi, '').replace(/<[^>]+>/g, '').replace(/[（\(].*?[）\)]/g, '').trim();
+            if (!wNorm) return;
+            const curM = (stMeta[wNorm] && typeof stMeta[wNorm] === 'object') ? stMeta[wNorm] : {};
+            stMeta[wNorm] = {
+              ...curM,
+              ...(destFolderId ? { folderId: curM.folderId || destFolderId } : {}),
+              addedAt: curM.addedAt || importNowIso,
+              savedDate: curM.savedDate || importTodayYmd,
+              updatedAt: importNowIso
+            };
+          });
+          safeLocalStorageSet(metaKey, JSON.stringify(stMeta));
+
           // Synchronize to Cloud for this student safely through mutex with await
           if (stId !== 'guest') {
             const mylistCardIds = new Set(setObj);
@@ -14797,6 +14900,7 @@
                   mylist: Array.from(setObj),
                   folders: stFolders,
                   cardFolderMap: stMap,
+                  mylistMeta: stMeta,
                   customCards: studentCustomCards,
                   wordNames: buildWordNamesFor(Array.from(setObj)),
                   _forceDeltaCardIds: addedCardIds,
@@ -14904,6 +15008,20 @@
       // Instantly pull any new data from cloud when opening My List
       if (currentStudent && currentStudent.id !== 'guest') {
         syncStudentFromCloud(currentStudent.id).then(changed => {
+          if (data.mylistMeta && typeof data.mylistMeta === 'object' && !Array.isArray(data.mylistMeta)) {
+            try {
+              const metaKey = `haku_mylist_meta_${studentId}`;
+              const prevMetaStr = localStorage.getItem(metaKey) || '{}';
+              const prevMeta = JSON.parse(prevMetaStr) || {};
+              const nextMeta = mergeMylistMetaMaps(data.mylistMeta, prevMeta);
+              const nextMetaStr = JSON.stringify(nextMeta);
+              if (nextMetaStr !== prevMetaStr) {
+                safeLocalStorageSet(metaKey, nextMetaStr);
+                changed = true;
+              }
+            } catch (e) {}
+          }
+
           if (changed) {
             renderMylistView();
           }

@@ -605,11 +605,41 @@
     return false;
   }
 
-  function addWordToStudentClassMylist(studentId, vocabEntry) {
+  function getLocalYmd(rawDate) {
+    if (rawDate) {
+      if (typeof rawDate === 'string') {
+        const t = rawDate.trim();
+        if (/^\d{4}-\d{2}-\d{2}$/.test(t)) return t;
+        const d = new Date(t);
+        if (!isNaN(d.getTime()) && d.getFullYear() >= 2015 && d.getFullYear() <= 2100) {
+          return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+      } else if (rawDate instanceof Date && !isNaN(rawDate.getTime())) {
+        return `${rawDate.getFullYear()}-${String(rawDate.getMonth() + 1).padStart(2, '0')}-${String(rawDate.getDate()).padStart(2, '0')}`;
+      } else if (typeof rawDate === 'number' && Number.isFinite(rawDate)) {
+        const d = new Date(rawDate);
+        if (!isNaN(d.getTime()) && d.getFullYear() >= 2015 && d.getFullYear() <= 2100) {
+          return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+      }
+    }
+    const now = new Date();
+    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  }
+
+  function addWordToStudentClassMylist(studentId, vocabEntry, explicitDate) {
     const cleanWord = normalizeJpWord(vocabEntry.word);
     if (!cleanWord) return { added: false, reason: 'empty' };
 
     const alreadyIn = isWordInStudentMylist(studentId, cleanWord);
+    const resolvedDateKey = getLocalYmd(explicitDate || vocabEntry.savedDate || vocabEntry.date || vocabEntry.addedAt);
+    const explicitTrim = (typeof explicitDate === 'string') ? explicitDate.trim() : '';
+    const resolvedAddedAtIso = /^\d{4}-\d{2}-\d{2}$/.test(explicitTrim)
+      ? `${explicitTrim}T12:00:00`
+      : (vocabEntry.addedAt || new Date().toISOString());
+    const resolvedCreatedTs = (existingDateTs => Number.isFinite(existingDateTs) && existingDateTs > 0 ? existingDateTs : Date.now())(
+      new Date(resolvedAddedAtIso).getTime()
+    );
 
     // 1. Ensure custom card exists (reuse ID if word already exists -> zero duplicates!)
     let allCustom = [];
@@ -657,7 +687,7 @@
         fr: vocabEntry.exampleTrans || ''
       },
       related: vocabEntry.nuance || CLASS_FOLDER_NAME,
-      createdAt: existing && existing.createdAt ? existing.createdAt : Date.now()
+      createdAt: existing && existing.createdAt ? existing.createdAt : resolvedCreatedTs
     };
 
     const sIdx = studentCustom.findIndex(c => c && (c.id === cardId || normalizeJpWord(c.word) === cleanWord));
@@ -707,11 +737,27 @@
       }
     } catch (e) {}
 
+    // 2b. Record savedDate & addedAt in haku_mylist_meta_{studentId} so Calendar shows exact lesson/save date across PC & mobile
+    try {
+      const metaKey = `haku_mylist_meta_${studentId}`;
+      const metaMap = JSON.parse(localStorage.getItem(metaKey) || '{}') || {};
+      const curMeta = (metaMap[cleanWord] && typeof metaMap[cleanWord] === 'object') ? metaMap[cleanWord] : {};
+      metaMap[cleanWord] = {
+        ...curMeta,
+        folderId: curMeta.folderId || CLASS_FOLDER_ID,
+        addedAt: curMeta.addedAt || resolvedAddedAtIso,
+        savedDate: curMeta.savedDate || resolvedDateKey,
+        updatedAt: new Date().toISOString()
+      };
+      localStorage.setItem(metaKey, JSON.stringify(metaMap));
+    } catch (e) {}
+
     // 3. Sync unified portal savedVocab (deduplicating by normalized word!)
     try {
       const progKey = `jlpt_progress_${studentId}`;
       const prog = JSON.parse(localStorage.getItem(progKey) || '{}');
       if (!Array.isArray(prog.savedVocab)) prog.savedVocab = [];
+      const prevSv = prog.savedVocab.find(v => v && normalizeJpWord(v.word) === cleanWord);
       prog.savedVocab = prog.savedVocab.filter(v => v && normalizeJpWord(v.word) !== cleanWord);
       prog.savedVocab.unshift({
         id: cardId,
@@ -723,7 +769,8 @@
         exampleNative: vocabEntry.exampleTrans || '',
         source: 'flashcard',
         isFlashcard: true,
-        addedAt: new Date().toISOString()
+        addedAt: (prevSv && prevSv.addedAt) || resolvedAddedAtIso,
+        savedDate: (prevSv && prevSv.savedDate) || resolvedDateKey
       });
       localStorage.setItem(progKey, JSON.stringify(prog));
       if (window.UserProgress && typeof window.UserProgress.init === 'function') {
@@ -2966,7 +3013,7 @@
       const revs = getReviews(stId);
       const rev = revs.find(r => r.id === selectedReviewId);
       if (!rev || !rev.vocab || !rev.vocab[idx]) return;
-      const res = addWordToStudentClassMylist(stId, rev.vocab[idx]);
+      const res = addWordToStudentClassMylist(stId, rev.vocab[idx], rev.date);
       renderLessonReviewSection();
       if (typeof window.updateProfileUI === 'function') window.updateProfileUI();
       showHubToast(res.added
@@ -2981,7 +3028,7 @@
       if (!rev || !Array.isArray(rev.vocab)) return;
       let addedCount = 0;
       rev.vocab.forEach(v => {
-        const res = addWordToStudentClassMylist(stId, v);
+        const res = addWordToStudentClassMylist(stId, v, rev.date);
         if (res.added) addedCount++;
       });
       renderLessonReviewSection();
@@ -3157,7 +3204,7 @@
       if (isAutoAddClassMylistEnabled(stId) && parsedVocab.length > 0) {
         let count = 0;
         parsedVocab.forEach(v => {
-          if (addWordToStudentClassMylist(stId, v).added) count++;
+          if (addWordToStudentClassMylist(stId, v, dateVal).added) count++;
         });
         autoAddedMsg = `（自動追加ONのため ${count} 語を『授業で習った言葉』へ自動登録しました！）`;
       }
@@ -3401,7 +3448,7 @@
       if (!sid) return { ok: false };
       const o = opts || {};
       const parsed = parseTeacherPayload(o.rawData || '');
-      const dateVal = String(o.date || new Date().toISOString().slice(0, 10)).trim();
+      const dateVal = String(o.date || getLocalYmd(new Date())).trim();
       const titleVal = String(o.title || parsed.title || (parsed.vocab.slice(0, 3).map(v => v.word).join('・') || `${dateVal} のレッスン復習`)).trim();
       const teacherComment = String(o.teacherComment || parsed.teacherComment || '').trim();
       if (!parsed.vocab.length && !parsed.grammar.length && !teacherComment) {
@@ -3424,7 +3471,7 @@
       let addedCount = 0;
       if (o.autoSaveCards !== false && parsed.vocab.length > 0) {
         parsed.vocab.forEach(v => {
-          addWordToStudentClassMylist(sid, v);
+          addWordToStudentClassMylist(sid, v, dateVal);
           addedCount++;
         });
       }
