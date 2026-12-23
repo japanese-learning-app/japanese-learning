@@ -8010,7 +8010,7 @@
       container.appendChild(folderWrapper);
     });
 
-    lucide.createIcons({ root: container });
+    if (window.lucide) lucide.createIcons({ root: container });
   }
 
   // Render unified search results both into Dropdown (Mobile/PC instant preview) and Sidebar (PC tree)
@@ -8244,7 +8244,7 @@
                   <i data-lucide="search-x" class="w-8 h-8 mx-auto mb-2 text-slate-300"></i>
                   <p class="font-bold">${currentLang === 'ja' ? '一致する単語が見つかりませんでした' : 'No matching words found'}</p>
                 `;
-                lucide.createIcons({ root: targetDom });
+                if (window.lucide) lucide.createIcons({ root: targetDom });
               }
             }).catch(() => {
               window._fcAutoDictTried = qTrim;
@@ -8258,7 +8258,7 @@
           <p class="font-bold">${currentLang === 'ja' ? '一致する単語が見つかりませんでした' : 'No matching words found'}</p>
         `;
         targetDom.appendChild(emptyDiv);
-        lucide.createIcons({ root: targetDom });
+        if (window.lucide) lucide.createIcons({ root: targetDom });
         return;
       }
 
@@ -8347,7 +8347,7 @@
           </div>
         `;
 
-        lucide.createIcons({ root: itemCard });
+        if (window.lucide) lucide.createIcons({ root: itemCard });
 
         // Toggling accordion on clicking card header (excluding explicit buttons)
         const itemHeader = itemCard.querySelector('.search-item-header');
@@ -11298,7 +11298,7 @@
     });
 
     containers.forEach(c => {
-      lucide.createIcons({ root: c });
+      if (window.lucide) lucide.createIcons({ root: c });
     });
   }
 
@@ -11349,7 +11349,7 @@
           <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
         </div>
       `;
-      lucide.createIcons({ root: unitBtn });
+      if (window.lucide) lucide.createIcons({ root: unitBtn });
 
       unitBtn.addEventListener('click', () => {
         startStudyingSection(secNum, rawSecTitle);
@@ -11982,14 +11982,14 @@
       btnStar.innerHTML = isStarred
         ? `<i data-lucide="star" class="w-5 h-5 fill-amber-400 text-amber-400"></i>`
         : `<i data-lucide="star" class="w-5 h-5 text-slate-400"></i>`;
-      lucide.createIcons({ root: btnStar });
+      if (window.lucide) lucide.createIcons({ root: btnStar });
     }
     const btnStarBack = document.getElementById('btnStarBack');
     if (btnStarBack) {
       btnStarBack.innerHTML = isStarred
         ? `<i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>`
         : `<i data-lucide="star" class="w-4 h-4 text-slate-400"></i>`;
-      lucide.createIcons({ root: btnStarBack });
+      if (window.lucide) lucide.createIcons({ root: btnStarBack });
     }
 
     // 11言語パック（es/de/id/vi/th）がキャッシュ済みなら最新訳を確実に反映
@@ -13929,7 +13929,7 @@
           </button>
         </div>
       `;
-      lucide.createIcons({ root: item });
+      if (window.lucide) lucide.createIcons({ root: item });
 
       // Click on word or play button opens in interactive 3D flashcard study mode
       const studySingleHandler = (e) => {
@@ -14095,7 +14095,7 @@
           ` : '<button type="button" class="btn-open-teacher-dash text-[10px] bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-2 py-0.5 rounded-full transition whitespace-nowrap" title="先生ダッシュボードを開く">ダッシュボード ↗</button>'}
         </div>
       `;
-      lucide.createIcons({ root: row });
+      if (window.lucide) lucide.createIcons({ root: row });
 
       if (isTeacher) {
         const openTeacherDash = () => {
@@ -18738,10 +18738,16 @@
 
   // --- App Startup ---
   function startup() {
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
     initData();
     _isFlashcardBootComplete = true;
     syncFlashcardSessionFromAppAuth();
     setupListeners();
+    if (window.lucide && typeof window.lucide.createIcons === 'function' && document.querySelector('[data-lucide]:not(svg)')) {
+      window.lucide.createIcons();
+    }
     // ★ 例文のテキスト選択ツールバー（辞書で調べる / マイリスト保存）初期化
     if (typeof initExampleSelectionToolbar === 'function') {
       initExampleSelectionToolbar();

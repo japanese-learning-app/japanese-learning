@@ -12722,6 +12722,201 @@ window.addEventListener('load', async () => {
         ok("G174: 全database/*.js『漢字[品詞]英語訳』0件(JLPT関連3DB計134箇所＋to fee pain完全修正＆public同期)＆全35画面(JLPT全30ページ含む)のdictionary_data.js?v=内容ハッシュ100%共通キャッシュ同期＋実Chrome E2E OK (FIX-190)")
 
     # -----------------------------------------------------------------
+    # [G175] フラッシュカード画面(index.html) Lucide全アイコン確実描画(defer維持＋startup/DOMContentLoaded/load)＆全Lucide画面実Chrome SVG実寸法検証 (FIX-191)
+    # -----------------------------------------------------------------
+    g175_issues = []
+    _idx175 = read_text('index.html')
+    _pub_idx175 = read_text('public/index.html')
+    _appjs175 = read_text('js/app.js')
+    _pub_appjs175 = read_text('public/js/app.js')
+    if _idx175 != _pub_idx175:
+        g175_issues.append("index.html と public/index.html が不一致です")
+    if _appjs175 != _pub_appjs175:
+        g175_issues.append("js/app.js と public/js/app.js が不一致です")
+    if 'renderStaticLucideIcons' not in _idx175 or 'DOMContentLoaded' not in _idx175 or "window.addEventListener('load', renderStaticLucideIcons)" not in _idx175 or 'js/lucide.min.js' not in _idx175:
+        g175_issues.append("index.html に defer対応 Lucide 描画ハンドラ(DOMContentLoaded + load + js/lucide.min.js フォールバック)が不足しています")
+    if not os.path.exists(os.path.join(REPO_ROOT, 'js/lucide.min.js')) or not os.path.exists(os.path.join(REPO_ROOT, 'public/js/lucide.min.js')):
+        g175_issues.append("js/lucide.min.js または public/js/lucide.min.js ローカルフォールバックが存在しません")
+    elif read_text('js/lucide.min.js') != read_text('public/js/lucide.min.js'):
+        g175_issues.append("js/lucide.min.js と public/js/lucide.min.js が不一致です")
+    if not re.search(r'function startup\(\)\s*\{[\s\S]{0,240}lucide\.createIcons\(\)', _appjs175):
+        g175_issues.append("js/app.js の startup() に全ドキュメント向け lucide.createIcons() 初期化が不足しています")
+    # Static check across ALL root HTML files: deferred lucide requires DOMContentLoaded, and all lucide pages require local fallback
+    for _hp175 in sorted(glob.glob(os.path.join(REPO_ROOT, '*.html'))):
+        _bn175 = os.path.basename(_hp175)
+        _ht175 = read_text(_bn175)
+        if re.search(r'<script[^>]*lucide[^>]*\bdefer\b[^>]*>', _ht175):
+            if 'DOMContentLoaded' not in _ht175:
+                g175_issues.append(f"{_bn175}: defer付きlucide使用にも関わらずDOMContentLoaded初期化がありません")
+        if 'unpkg.com/lucide' in _ht175 and 'js/lucide.min.js' not in _ht175:
+            g175_issues.append(f"{_bn175}: unpkg.com/lucide 障害時の js/lucide.min.js フォールバックがありません")
+
+    if CHROME_BIN and not g175_issues:
+        import http.server as _hs175, threading as _th175, html as _html175
+        _g175_idx_inj = """<script>
+        window.__g175Errs = [];
+        window.addEventListener('error', (e) => window.__g175Errs.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: window.__g175Errs, ok: false };
+            try {
+              const rawInit = Array.from(document.querySelectorAll('[data-lucide]:not(svg)'));
+              const svgs = Array.from(document.querySelectorAll('svg[data-lucide], svg.lucide'));
+              const isMob = window.innerWidth < 768;
+              const checks = isMob ? [
+                ['menu', '#btnOpenMenuDrawer svg'],
+                ['home', '#btnHeaderHome svg'],
+                ['search', '#globalTopSearchInput ~ svg'],
+                ['autoAudioMob', '#btnToggleAutoAudioMobile svg'],
+                ['folderPickerMob', '#mobileFolderToggleBar svg'],
+                ['cards', '#navStudy svg'],
+                ['quiz', '#navQuiz svg'],
+                ['mylist', '#navMylist svg'],
+                ['jlpt', '#navJlpt svg'],
+                ['shuffle', '#btnShuffleCurrent svg'],
+                ['reverse', '#btnToggleReverse svg'],
+                ['starFront', '#btnStarCurrent svg'],
+                ['rotateFront', '#frontSubtextRow svg'],
+              ] : [
+                ['menu', '#btnOpenMenuDrawer svg'],
+                ['home', '#btnHeaderHome svg'],
+                ['search', '#globalTopSearchInput ~ svg'],
+                ['cards', '#navStudy svg'],
+                ['quiz', '#navQuiz svg'],
+                ['mylist', '#navMylist svg'],
+                ['jlpt', '#navJlpt svg'],
+                ['shuffle', '#btnShuffleCurrent svg'],
+                ['reverse', '#btnToggleReverse svg'],
+                ['shuffleAll', '#btnShuffleAll svg'],
+                ['prev', '#btnPrev svg'],
+                ['next', '#btnNext svg'],
+                ['starFront', '#btnStarCurrent svg'],
+                ['rotateFront', '#frontSubtextRow svg'],
+              ];
+              const failedVis = [];
+              for (const [lbl, sel] of checks) {
+                const el = document.querySelector(sel);
+                if (!el) { failedVis.push(lbl + ':MISSING'); continue; }
+                const r = el.getBoundingClientRect();
+                const shapes = el.querySelectorAll('path,circle,line,polyline,polygon,rect,ellipse').length;
+                if (r.width < 10 || r.height < 10 || shapes === 0) {
+                  failedVis.push(lbl + ':BAD(' + Math.round(r.width) + 'x' + Math.round(r.height) + ',s=' + shapes + ')');
+                }
+              }
+              const backSels = ['#btnStarBack svg', '#btnSpeakBack svg', '#btnSpeakExample svg', '#cardBack svg[data-lucide="message-square"]', '#cardBack svg[data-lucide="link"]'];
+              const failedBack = backSels.filter(s => {
+                const el = document.querySelector(s);
+                return !el || el.querySelectorAll('path,circle,line,polyline,polygon,rect,ellipse').length === 0;
+              });
+              for (const tid of ['navQuiz', 'navMylist', 'navJlpt', 'navStudy']) {
+                const b = document.getElementById(tid);
+                if (b) b.click();
+              }
+              const rawAfterTabs = Array.from(document.querySelectorAll('[data-lucide]:not(svg)')).length;
+              const brokenImgs = Array.from(document.querySelectorAll('img')).filter(img => {
+                const st = window.getComputedStyle(img);
+                return st.display !== 'none' && img.src && (!img.complete || img.naturalWidth === 0);
+              }).length;
+              out.rawInit = rawInit.length;
+              out.rawAfterTabs = rawAfterTabs;
+              out.svgCount = svgs.length;
+              out.failedVis = failedVis;
+              out.failedBack = failedBack;
+              out.brokenImgs = brokenImgs;
+              out.overflow = document.documentElement.scrollWidth - window.innerWidth;
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g175_idx_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 900);
+        });
+        </script>"""
+        _g175_jlpt_inj = """<script>
+        window.__g175JErrs = [];
+        window.addEventListener('error', (e) => window.__g175JErrs.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const raw = Array.from(document.querySelectorAll('[data-lucide]:not(svg)')).length;
+            const svgs = Array.from(document.querySelectorAll('svg[data-lucide], svg.lucide'));
+            const visSvgs = svgs.filter(el => {
+              const r = el.getBoundingClientRect();
+              return r.width >= 10 && r.height >= 10 && el.querySelectorAll('path,circle,line,polyline,polygon,rect,ellipse').length > 0;
+            }).length;
+            const d = document.createElement('div');
+            d.id = '__g175_jlpt_res__';
+            d.textContent = JSON.stringify({ ok: true, errs: window.__g175JErrs, raw, svgCount: svgs.length, visSvgs });
+            document.body.appendChild(d);
+          }, 800);
+        });
+        </script>"""
+
+        class _G175Handler(_hs175.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                rel = path.split('?', 1)[0].lstrip('/')
+                return os.path.join(REPO_ROOT, rel)
+            def do_GET(self):
+                clean = self.path.split('?', 1)[0]
+                if clean == '/index.html':
+                    data = read_text('index.html').replace('</body>', _g175_idx_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                if clean in ('/jlpt_n5_vocab_cards.html', '/jlpt_n2_listening.html'):
+                    data = read_text(clean.lstrip('/')).replace('</body>', _g175_jlpt_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                super().do_GET()
+            def log_message(self, *args): pass
+
+        _srv175 = _hs175.ThreadingHTTPServer(('127.0.0.1', 0), _G175Handler)
+        _port175 = _srv175.server_address[1]
+        _th175.Thread(target=_srv175.serve_forever, daemon=True).start()
+        try:
+            for _ws175, _block_unpkg in (('1280,820', False), ('360,800', True)):
+                _hrr175 = '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1'
+                if _block_unpkg:
+                    _hrr175 += ', MAP unpkg.com 127.0.0.1'
+                with tempfile.TemporaryDirectory() as _pd175:
+                    _ri175 = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws175}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd175}',
+                         _hrr175,
+                         '--virtual-time-budget=6000', '--dump-dom', f'http://127.0.0.1:{_port175}/index.html?__e2e_test=1'],
+                        capture_output=True, text=True, timeout=30
+                    )
+                _mi175 = re.search(r'<div id="__g175_idx_res__">([\s\S]*?)</div>', _ri175.stdout)
+                _res_i175 = json.loads(_html175.unescape(_mi175.group(1))) if _mi175 else None
+                if (not _res_i175 or not _res_i175.get('ok') or _res_i175.get('errs')
+                    or _res_i175.get('rawInit', 99) != 0
+                    or _res_i175.get('rawAfterTabs', 99) != 0
+                    or _res_i175.get('svgCount', 0) < 90
+                    or _res_i175.get('failedVis')
+                    or _res_i175.get('failedBack')
+                    or _res_i175.get('brokenImgs', 99) != 0
+                    or _res_i175.get('overflow', 99) > 2):
+                    g175_issues.append(f"実Chrome E2E index.html(G175 {_ws175}, unpkgBlocked={_block_unpkg}): {_res_i175}")
+
+            for _jp175 in ('jlpt_n5_vocab_cards.html', 'jlpt_n2_listening.html'):
+                with tempfile.TemporaryDirectory() as _pd175j:
+                    _rj175 = subprocess.run(
+                        [CHROME_BIN, '--headless=new', '--window-size=1280,820', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd175j}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1, MAP unpkg.com 127.0.0.1',
+                         '--virtual-time-budget=6000', '--dump-dom', f'http://127.0.0.1:{_port175}/{_jp175}?__e2e_test=1'],
+                        capture_output=True, text=True, timeout=30
+                    )
+                _mj175 = re.search(r'<div id="__g175_jlpt_res__">([\s\S]*?)</div>', _rj175.stdout)
+                _res_j175 = json.loads(_html175.unescape(_mj175.group(1))) if _mj175 else None
+                if (not _res_j175 or not _res_j175.get('ok') or _res_j175.get('errs')
+                    or _res_j175.get('raw', 99) != 0
+                    or _res_j175.get('svgCount', 0) < 10
+                    or _res_j175.get('visSvgs', 0) < 3):
+                    g175_issues.append(f"実Chrome E2E {_jp175}(G175): {_res_j175}")
+        finally:
+            _srv175.shutdown()
+
+    if g175_issues:
+        fail("G175: フラッシュカード画面(index.html) Lucide全アイコン確実描画(defer維持)＆全21画面ローカルフォールバック＋実Chrome全SVG実寸法検証 (FIX-191)", "; ".join(g175_issues[:5]))
+    else:
+        ok("G175: フラッシュカード画面(index.html+public/) Lucide全アイコン確実描画(defer維持＋startup/DOMContentLoaded/load)＆全21 Lucide画面js/lucide.min.jsローカル自動フォールバック＋実Chrome(PC1280通常＆スマホ360 unpkg遮断＋JLPT画面)未変換[data-lucide]0件・全主要SVG実寸法>=10px＆タブ切替後0件 OK (FIX-191)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

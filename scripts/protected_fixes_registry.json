@@ -1,7 +1,7 @@
 {
   "version": "2026-12-23",
-  "min_protected_fixes": 190,
-  "min_regression_checks": 203,
+  "min_protected_fixes": 191,
+  "min_regression_checks": 204,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1144,6 +1144,12 @@
       "category": "JLPT関連3データベース(jlpt_n2_vocab_quiz_data/jlpt_similar_grammar_dict/jlpt_all_grammar_dict)の『漢字[品詞]英語訳』134箇所完全クリーン化＆全35画面(JLPT30ページ含む)のdictionary_data.js内容ハッシュ共通キャッシュ同期",
       "requirement": "①database/jlpt_n2_vocab_quiz_data.js(62箇所・to fee painタイポ含む)・database/jlpt_similar_grammar_dict.js(43箇所)・database/jlpt_all_grammar_dict.js(29箇所)(+public/database/)に残存していた旧辞書由来の『漢字[品詞]英語訳』ゴミを計134箇所すべて除去し、全database/*.jsで0件に保つこと、②scripts/update_cache_busting.pyへJLPT N1〜N5全30ページ(+public/)および?v=未付与の共通辞書・修正済みDBを追加し、全35画面(app/index/mypage/dictionary/スマホミラー+JLPT全30ページ)が同一の10桁内容ハッシュ付きdictionary_data.js?v=<hash>を共有参照すること",
       "automated_check": "verify_all_regressions.py:G174 (All database/*.js Zero Head[pos] Audit + All 35 Pages Shared Content-Hash Sync + Real Chrome JLPT N2 Vocab Quiz & Grammar Textbook E2E)"
+    },
+    {
+      "id": "FIX-191",
+      "category": "フラッシュカード画面(index.html) Lucideアイコン全59箇所未描画バグ修正＆全21 Lucide画面のローカル自動フォールバック(js/lucide.min.js)導入＋実Chrome全SVG寸法検証",
+      "requirement": "①index.html(+public/)のlucide@latestはFIX-176の高速化(defer非ブロッキング)を維持しつつ、HTMLパース中同期実行でwindow.lucide===undefinedとなり全59個の静的アイコン(ハンバーガー/Home/検索/Cards/Quiz/My List/JLPT/Shuffle/EN⇄JP/Shuffle All Units/前後丸矢印/回転/音声/例文/関連)が消滅していた不具合を根治し、js/app.js(+public/)のstartup()内およびindex.html末尾のDOMContentLoaded+loadハンドラで確実にlucide.createIcons()を実行すること、②CDN(unpkg.com)障害・ブロック時にもアイコンが消滅しないようローカルフォールバックjs/lucide.min.js(+public/)をindex.htmlおよび全20 JLPT Lucide画面へ配備し、js/app.js内の全lucide.createIcons()呼び出しをwindow.lucideガード化すること、③全46HTMLでdefer付きlucideの同期createIcons誤用を禁止し、実Google Chrome(PC1280通常通信＋スマホ360 unpkg遮断フォールバック＋JLPT Lucide画面)で未変換[data-lucide]:not(svg)が0件(初期表示・全タブ切替後とも0件)かつ主要全ボタンのSVGが実寸法(width>=10px, height>=10px)＋図形要素付きで描画されることを自動検証すること",
+      "automated_check": "verify_all_regressions.py:G175 (All HTML Deferred-Lucide Guard + Local Fallback Verification + PC 1280px Live & Mobile 360px CDN-Blocked Fallback Real Chrome Zero Unconverted [data-lucide] & Rendered SVG Bounding-Box E2E on index.html & JLPT Lucide Pages)"
     }
   ]
 }
