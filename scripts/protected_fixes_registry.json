@@ -1,7 +1,7 @@
 {
   "version": "2026-12-23",
-  "min_protected_fixes": 201,
-  "min_regression_checks": 214,
+  "min_protected_fixes": 202,
+  "min_regression_checks": 215,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1207,9 +1207,15 @@
     },
     {
       "id": "FIX-201",
-      "category": "Stage 6-3（辞書形＋趣味は〜ことです／〜ことができます）：「〜こと」特大英語比喩（-ing／名詞化）ボックス新設＆「趣味は〜ことです」完結後に「〜ことができます」へ完全分離",
-      "requirement": "06_Stage6/Stage6-Lesson3.html において、①「〜こと」を英語の \"-ing\" / \"to ~\"（動詞を名詞化する仕組み）に例えた大きく見やすい解説ボックス(#koto-magic-box：3種の変換カード＋\"My hobby is take photos ✕\" vs \"taking photos ✓\" 対比)を STEP 1 に配置すること、②STEP 1 前半(#panel-1a)では「辞書形」→「〜こと（名詞化）」→「趣味は〜ことです」だけを完結させ「〜ことができます」を一切混入させないこと、③STEP 1 後半(#panel-1b)で初めて「〜ことができます」(#part-dekiru-section / #dekiru-analogy-box / #formula-koto-dekiru)を説明し、あわせてまとめ図(#vd-zone-koto-desu)の例文混在を修正すること、④STEP 2(例文)および STEP 3(ドリル)も Part 1「趣味は〜ことです」→ Part 2「〜ことができます」に明確分離し、全音声が R2_AUDIO_MAP と100%整合＆PC1280/スマホ390pxで横はみ出し0pxを維持すること",
+      "category": "Stage 6-1(旧6-3・辞書形＋趣味は〜ことです／〜ことができます)：「〜こと」特大英語比喩（-ing／名詞化）ボックス新設＆「趣味は〜ことです」完結後に「〜ことができます」へ完全分離",
+      "requirement": "06_Stage6/Stage6-Lesson1.html（旧Stage6-Lesson3.html）において、①「〜こと」を英語の \"-ing\" / \"to ~\"（動詞を名詞化する仕組み）に例えた大きく見やすい解説ボックス(#koto-magic-box：3種の変換カード＋\"My hobby is take photos ✕\" vs \"taking photos ✓\" 対比)を STEP 1 に配置すること、②STEP 1 前半(#panel-1a)では「辞書形」→「〜こと（名詞化）」→「趣味は〜ことです」だけを完結させ「〜ことができます」を一切混入させないこと、③STEP 1 後半(#panel-1b)で初めて「〜ことができます」(#part-dekiru-section / #dekiru-analogy-box / #formula-koto-dekiru)を説明し、あわせてまとめ図(#vd-zone-koto-desu)の例文混在を修正すること、④STEP 2(例文)および STEP 3(ドリル)も Part 1「趣味は〜ことです」→ Part 2「〜ことができます」に明確分離し、全音声が R2_AUDIO_MAP と100%整合＆PC1280/スマホ390pxで横はみ出し0pxを維持すること",
       "automated_check": "verify_all_regressions.py:G185 (Static Separation/Visual-Diagram/R2-Audio Audit + PC 1280px & Mobile 390px Real Chrome E2E Verifying Large -ing/Noun Box, Zero Mixing in panel-1a, Strict 〜ことです → 〜ことができます Order Across Steps 1-3)"
+    },
+    {
+      "id": "FIX-202",
+      "category": "Stage 6 文法順番の確定並び替え（①辞書形＋趣味/ことができる → ②た形＆経験 → ③可能動詞/見える/しか → ④行動の前後 → ⑤列挙たり＆変化なる → ⑥普通形）＆目次・ポータル・前後ナビ完全同期",
+      "requirement": "基礎ステップ Stage 6（06_Stage6/Stage6-Lesson1.html〜Stage6-Lesson6.html、textbooks.html+public/、app.html+public/+📱_日本語学習アプリ.html）の学習順を①辞書形＋趣味は〜ことです/〜ことができます（Lesson 1）→②た形＆経験 〜たことがあります（Lesson 2）→③可能動詞＋見える・聞こえる＋〜しか〜ない（Lesson 3）→④行動の前後 〜前に/〜た後で（Lesson 4）→⑤列挙 〜たり〜たりします＆変化 〜くなります/になります（Lesson 5）→⑥普通形（タメ口）＋〜と思います/と言いました＋N5卒業（Lesson 6）へ完全統一し、各レッスンのタイトル・バッジ・LESSON_DATA(num/lesson_id/hw_id/rel_url/file/prev/next)・前後ナビゲーションおよびStage 5指導ナビ次案内を1文字のズレもなく同期すること",
+      "automated_check": "verify_all_regressions.py:G186 (Static textbooks/app Mirror & Stage 6 Lesson 1-6 Metadata/Link-Chain Audit + PC 1280px & Mobile 390px Real Chrome E2E on textbooks.html & Stage 6 Lesson Pagers)"
     }
   ]
 }

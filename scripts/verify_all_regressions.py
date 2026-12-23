@@ -14384,10 +14384,10 @@ window.addEventListener('load', async () => {
         ok("G184: 全タブ右上セクション説明文(.ed-sec-sub)完全撤去（基礎/実践/JLPT/メディア/先生授業/生徒授業/マイページ全7箇所＆日英i18n削除・左ラベル維持）＋実Chrome E2E(JA/EN×PC1280/スマホ390) OK (FIX-200)")
 
     # -----------------------------------------------------------------
-    # [G185] Stage 6-3（辞書形＋趣味は〜ことです／〜ことができます）：「〜こと」特大英語比喩（-ing / 名詞化）＆「〜ことです」完結後に「〜ことができます」へ段階分離＋混在ゼロ＋実Chrome E2E (FIX-201)
+    # [G185] Stage 6-1（旧6-3・辞書形＋趣味は〜ことです／〜ことができます）：「〜こと」特大英語比喩（-ing / 名詞化）＆「〜ことです」完結後に「〜ことができます」へ段階分離＋混在ゼロ＋実Chrome E2E (FIX-201)
     # -----------------------------------------------------------------
     g185_issues = []
-    _s63_path = '06_Stage6/Stage6-Lesson3.html'
+    _s63_path = '06_Stage6/Stage6-Lesson1.html'
     _s63_html = read_text(_s63_path)
     for _tok185 in (
         'id="koto-magic-box"', 'id="formula-koto-desu"', 'id="part-dekiru-section"',
@@ -14483,7 +14483,7 @@ window.addEventListener('load', async () => {
                 return os.path.join(REPO_ROOT, rel)
             def do_GET(self):
                 clean = self.path.split('?', 1)[0]
-                if clean == '/06_Stage6/Stage6-Lesson3.html':
+                if clean == '/06_Stage6/Stage6-Lesson1.html':
                     raw = read_text(_s63_path)
                     data = raw.replace('</body>', _g185_inj + '</body>', 1).encode('utf-8')
                     self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
@@ -14500,7 +14500,7 @@ window.addEventListener('load', async () => {
                         [CHROME_BIN, '--headless=new', f'--window-size={_ws185}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd185}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
-                         '--virtual-time-budget=6000', '--dump-dom', f'http://127.0.0.1:{_port185}/06_Stage6/Stage6-Lesson3.html?__e2e_test=1'],
+                         '--virtual-time-budget=6000', '--dump-dom', f'http://127.0.0.1:{_port185}/06_Stage6/Stage6-Lesson1.html?__e2e_test=1'],
                         capture_output=True, text=True, errors='replace', timeout=30
                     )
                 _m185 = re.search(r'<div id="__g185_res__">([\s\S]*?)</div>', _r185.stdout)
@@ -14520,9 +14520,159 @@ window.addEventListener('load', async () => {
             _srv185.shutdown()
 
     if g185_issues:
-        fail("G185: Stage 6-3「〜こと」特大英語比喩(-ing/名詞化)＆「趣味は〜ことです」完結後に「〜ことができます」へ段階分離＋実Chrome E2E (FIX-201)", "; ".join(g185_issues[:5]))
+        fail("G185: Stage 6-1(旧6-3)「〜こと」特大英語比喩(-ing/名詞化)＆「趣味は〜ことです」完結後に「〜ことができます」へ段階分離＋実Chrome E2E (FIX-201)", "; ".join(g185_issues[:5]))
     else:
-        ok("G185: Stage 6-3「〜こと」特大英語比喩(-ing/名詞化)＆「趣味は〜ことです」完結後に「〜ことができます」へ完全分離（STEP1/2/3＆まとめ図混在ゼロ・R2音声100%整合）＋実Chrome E2E(PC1280/スマホ390) OK (FIX-201)")
+        ok("G185: Stage 6-1(旧6-3)「〜こと」特大英語比喩(-ing/名詞化)＆「趣味は〜ことです」完結後に「〜ことができます」へ完全分離（STEP1/2/3＆まとめ図混在ゼロ・R2音声100%整合）＋実Chrome E2E(PC1280/スマホ390) OK (FIX-201)")
+
+    # -----------------------------------------------------------------
+    # [G186] Stage 6 文法順番の確定並び替え（①辞書形＋趣味/ことができる → ②た形＆経験 → ③可能動詞/見える/しか → ④行動の前後 → ⑤列挙たり＆変化なる → ⑥普通形）＆目次/ポータル/前後リンク完全同期＋実Chrome E2E (FIX-202)
+    # -----------------------------------------------------------------
+    g186_issues = []
+    _exp186 = [
+        (1, '6-1', '06_Stage6/Stage6-Lesson1.html', '辞書形', '趣味は写真を撮ることです', None, 'Stage6-Lesson2.html'),
+        (2, '6-2', '06_Stage6/Stage6-Lesson2.html', 'た形', '日本へ行ったことがあります', 'Stage6-Lesson1.html', 'Stage6-Lesson3.html'),
+        (3, '6-3', '06_Stage6/Stage6-Lesson3.html', '可能動詞', '日本語が話せます', 'Stage6-Lesson2.html', 'Stage6-Lesson4.html'),
+        (4, '6-4', '06_Stage6/Stage6-Lesson4.html', '行動の前後', '寝る前に・食べた後で', 'Stage6-Lesson3.html', 'Stage6-Lesson5.html'),
+        (5, '6-5', '06_Stage6/Stage6-Lesson5.html', '列挙', '映画を見たりします', 'Stage6-Lesson4.html', 'Stage6-Lesson6.html'),
+        (6, '6-6', '06_Stage6/Stage6-Lesson6.html', '普通形', 'あした雨だと思います', 'Stage6-Lesson5.html', 'Stage6-Lesson7.html'),
+    ]
+    _tb186 = read_text('textbooks.html')
+    if _tb186 != read_text('public/textbooks.html'):
+        g186_issues.append("textbooks.html と public/textbooks.html が不一致です")
+    _m186_st = re.search(r'const STAGES = (\[[\s\S]*?\n\]);', _tb186)
+    if not _m186_st:
+        g186_issues.append("textbooks.html の STAGES JSON が取得できません")
+    else:
+        _st6_186 = next((s for s in json.loads(_m186_st.group(1)) if s.get('id') == 'Stage 6'), None)
+        if not _st6_186 or len(_st6_186.get('lessons', [])) < 8:
+            g186_issues.append("Stage 6 のレッスン定義が8件未満です")
+        else:
+            for _idx186, (_num186, _lid186, _fp186, _tb_kw186, _html_kw186, _prev186, _next186) in enumerate(_exp186):
+                _lo = _st6_186['lessons'][_idx186]
+                if (_lo.get('id') != _lid186 or _lo.get('num') != f'Lesson {_num186}'
+                    or _lo.get('file') != _fp186 or _tb_kw186 not in _lo.get('title', {}).get('ja', '')):
+                    g186_issues.append(f"textbooks.html Stage 6 Lesson {_num186} 定義不一致: {_lo.get('id')}/{_lo.get('file')}/{_lo.get('title', {}).get('ja')}")
+                _ht186 = read_text(_fp186)
+                if f'<title>Stage 6 - Lesson {_num186}:' not in _ht186 or _html_kw186 not in _ht186 or f'STAGE 6 - LESSON {_num186}' not in _ht186:
+                    g186_issues.append(f"{_fp186} のタイトル/バッジ/内容が新 Lesson {_num186}({_html_kw186}) と一致しません")
+                _mld186 = re.search(r'const LESSON_DATA = (\{[^\n]+\});', _ht186)
+                if not _mld186:
+                    g186_issues.append(f"{_fp186} に LESSON_DATA がありません")
+                else:
+                    _ld186 = json.loads(_mld186.group(1))
+                    if (_ld186.get('num') != _num186 or _ld186.get('lesson_id') != _lid186
+                        or _ld186.get('hw_id') != f'hw_textbook_Stage6-Lesson{_num186}'
+                        or _ld186.get('rel_url') != _fp186 or _ld186.get('file') != f'Stage6-Lesson{_num186}.html'
+                        or _ld186.get('prev') != _prev186 or _ld186.get('next') != _next186):
+                        g186_issues.append(f"{_fp186} LESSON_DATA 不一致: num={_ld186.get('num')} prev={_ld186.get('prev')} next={_ld186.get('next')}")
+    _app186 = read_text('app.html')
+    if _app186 != read_text('public/app.html') or _app186 != read_text('📱_日本語学習アプリ.html'):
+        g186_issues.append("app.html / public/app.html / 📱_日本語学習アプリ.html のミラー同期が崩れています")
+    if "Stage 6-1（辞書形＋趣味・〜ことができます）" not in _app186:
+        g186_issues.append("app.html の Stage 5 次案内(DP_TEACHER_GUIDE_MAP)が新 Stage 6-1 になっていません")
+
+    if CHROME_BIN and not g186_issues:
+        import http.server as _hs186, threading as _th186, html as _html186
+        _g186_tb_inj = r"""<script>
+        window.__g186Errs = [];
+        window.addEventListener('error', function(e) { window.__g186Errs.push(String(e.message || e)); });
+        window.addEventListener('load', function() {
+          setTimeout(function() {
+            const out = { ok: false, errs: window.__g186Errs.slice(), items: [] };
+            try {
+              if (typeof state === 'object') state.lang = 'ja';
+              if (typeof openCatalogCard === 'function') openCatalogCard('basic-n5');
+              const rows = Array.from(document.querySelectorAll('.lesson-row[onclick*="06_Stage6/Stage6-Lesson"]'));
+              out.items = rows.map(a => ({
+                href: a.getAttribute('onclick') || '',
+                title: (a.querySelector('.lr-title') ? a.querySelector('.lr-title').textContent : a.textContent).replace(/\s+/g, ' ').trim()
+              }));
+              out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g186_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 450);
+        });
+        </script>"""
+        _g186_l_inj = r"""<script>
+        window.addEventListener('load', function() {
+          setTimeout(function() {
+            const pA = document.querySelector('#pager-prev a');
+            const nA = document.querySelector('#pager-next a');
+            const out = {
+              title: document.title,
+              prev: pA ? pA.getAttribute('href') : null,
+              next: nA ? nA.getAttribute('href') : null
+            };
+            const d = document.createElement('div'); d.id = '__g186_lres__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 350);
+        });
+        </script>"""
+        class _G186Handler(_hs186.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                rel = path.split('?', 1)[0].lstrip('/')
+                return os.path.join(REPO_ROOT, rel)
+            def do_GET(self):
+                clean = self.path.split('?', 1)[0]
+                if clean == '/textbooks.html':
+                    data = read_text('textbooks.html').replace('</body>', _g186_tb_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                if clean in ('/06_Stage6/Stage6-Lesson1.html', '/06_Stage6/Stage6-Lesson2.html', '/06_Stage6/Stage6-Lesson5.html'):
+                    data = read_text(clean.lstrip('/')).replace('</body>', _g186_l_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                super().do_GET()
+            def log_message(self, *args):
+                pass
+        _srv186 = _hs186.ThreadingHTTPServer(('127.0.0.1', 0), _G186Handler)
+        _port186 = _srv186.server_address[1]
+        _th186.Thread(target=_srv186.serve_forever, daemon=True).start()
+        try:
+            for _ws186 in ('1280,800', '390,844'):
+                with tempfile.TemporaryDirectory() as _pd186:
+                    _r186 = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws186}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd186}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                         '--virtual-time-budget=6000', '--dump-dom', f'http://127.0.0.1:{_port186}/textbooks.html?__e2e_test=1'],
+                        capture_output=True, text=True, errors='replace', timeout=30
+                    )
+                _m186 = re.search(r'<div id="__g186_res__">([\s\S]*?)</div>', _r186.stdout)
+                _res186 = json.loads(_html186.unescape(_m186.group(1))) if _m186 else None
+                _kws186 = ['辞書形', 'た形', '可能動詞', '行動の前後', '列挙', '普通形']
+                if (not _res186 or not _res186.get('ok') or _res186.get('errs')
+                    or _res186.get('overflow', 99) > 2 or len(_res186.get('items', [])) < 6):
+                    g186_issues.append(f"実Chrome E2E(G186 textbooks {_ws186}): {_res186}")
+                else:
+                    for _i186, _kw186 in enumerate(_kws186):
+                        _it186 = _res186['items'][_i186]
+                        if f'Stage6-Lesson{_i186 + 1}.html' not in _it186.get('href', '') or _kw186 not in _it186.get('title', ''):
+                            g186_issues.append(f"実Chrome E2E(G186 {_ws186} idx={_i186}): {_it186}")
+            for _lurl186, _eprev186, _enext186 in (
+                ('/06_Stage6/Stage6-Lesson1.html', None, 'Stage6-Lesson2.html'),
+                ('/06_Stage6/Stage6-Lesson2.html', 'Stage6-Lesson1.html', 'Stage6-Lesson3.html'),
+                ('/06_Stage6/Stage6-Lesson5.html', 'Stage6-Lesson4.html', 'Stage6-Lesson6.html'),
+            ):
+                with tempfile.TemporaryDirectory() as _pd186b:
+                    _r186b = subprocess.run(
+                        [CHROME_BIN, '--headless=new', '--window-size=1280,800', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd186b}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                         '--virtual-time-budget=5000', '--dump-dom', f'http://127.0.0.1:{_port186}{_lurl186}?__e2e_test=1'],
+                        capture_output=True, text=True, errors='replace', timeout=30
+                    )
+                _m186b = re.search(r'<div id="__g186_lres__">([\s\S]*?)</div>', _r186b.stdout)
+                _res186b = json.loads(_html186.unescape(_m186b.group(1))) if _m186b else None
+                _p_ok = (_res186b.get('prev') is None) if _eprev186 is None else (_eprev186 in (_res186b.get('prev') or ''))
+                _n_ok = _enext186 in (_res186b.get('next') or '')
+                if not _res186b or not _p_ok or not _n_ok:
+                    g186_issues.append(f"実Chrome E2E(G186 pager {_lurl186}): {_res186b}")
+        finally:
+            _srv186.shutdown()
+
+    if g186_issues:
+        fail("G186: Stage 6 文法順番並び替え（①辞書形・こと → ②た形・経験 → ③可能動詞 → ④前後 → ⑤たり・なる → ⑥普通形）＆目次/ポータル/前後ナビ同期＋実Chrome E2E (FIX-202)", "; ".join(g186_issues[:5]))
+    else:
+        ok("G186: Stage 6 文法順番確定（①辞書形＋趣味/ことができる → ②た形＆経験 → ③可能動詞 → ④行動の前後 → ⑤たり＆なる → ⑥普通形）＆textbooks/appミラー/全レッスン前後リンク完全整合＋実Chrome E2E(PC1280/スマホ390) OK (FIX-202)")
 
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
