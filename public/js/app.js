@@ -11034,6 +11034,7 @@
     overlay.querySelectorAll('[data-folder-id]').forEach(btn => {
       btn.addEventListener('click', () => {
         const destFolderId = btn.getAttribute('data-folder-id') || null;
+        const wasInMylist = mylistSet.has(card.id);
         mylistSet.add(card.id);
         if (destFolderId) {
           mylistCardFolderMap[card.id] = destFolderId;
@@ -11041,6 +11042,9 @@
           delete mylistCardFolderMap[card.id];
         }
         saveMylistForCurrentStudent();
+        if (!wasInMylist && window.UserProgress && typeof window.UserProgress.updateMylistItemMeta === 'function') {
+          window.UserProgress.updateMylistItemMeta(card.word || card.id, { addedAt: new Date().toISOString() });
+        }
 
         const folderObj = mylistFolders.find(f => f.id === destFolderId);
         const folderName = folderObj ? folderObj.name : (currentLang === 'ja' ? '未分類' : 'Unfiled');
@@ -13184,8 +13188,12 @@
         msgEl.className = 'text-xs sm:text-sm font-semibold truncate text-[#9E495C]';
         msgEl.innerHTML = `${isJa ? '正解：' : 'Answer: '}${targetRubyHtml}`;
       }
+      const wasQuizWordInMylist = mylistSet.has(quizCurrentQuestion.id);
       mylistSet.add(quizCurrentQuestion.id);
       saveMylistForCurrentStudent();
+      if (!wasQuizWordInMylist && window.UserProgress && typeof window.UserProgress.updateMylistItemMeta === 'function') {
+        window.UserProgress.updateMylistItemMeta(quizCurrentQuestion.word || quizCurrentQuestion.id, { addedAt: new Date().toISOString() });
+      }
       showToast(isJa ? 'マイリストに追加しました' : 'Added to My List');
     }
     if (window.lucide && resultRow) lucide.createIcons({ root: resultRow });
@@ -15407,12 +15415,15 @@
       }
 
       // マイリストに追加＆フォルダ割り当て
+      const wasInMylistLearned = mylistSet.has(card.id);
       mylistSet.add(card.id);
       mylistCardFolderMap[card.id] = LEARNED_FOLDER_ID;
       knownSet.add(card.id);
       saveMylistForCurrentStudent();
       if (window.UserProgress && typeof window.UserProgress.updateMylistItemMeta === 'function') {
-        window.UserProgress.updateMylistItemMeta(card.word || card.id, { status: 'known' });
+        const patchLearned = { status: 'known' };
+        if (!wasInMylistLearned) patchLearned.addedAt = new Date().toISOString();
+        window.UserProgress.updateMylistItemMeta(card.word || card.id, patchLearned);
       }
 
       showToast(currentLang === 'ja' ? `「${card.word}」を『覚えた！』に保存しました ✨` : `Saved "${card.word}" to Learned! ✨`);
@@ -15439,12 +15450,15 @@
       }
 
       // マイリストに追加＆フォルダ割り当て
+      const wasInMylistReview = mylistSet.has(card.id);
       mylistSet.add(card.id);
       mylistCardFolderMap[card.id] = REVIEW_FOLDER_ID;
       knownSet.delete(card.id); // まだ覚えていないので既習フラグを外す
       saveMylistForCurrentStudent();
       if (window.UserProgress && typeof window.UserProgress.updateMylistItemMeta === 'function') {
-        window.UserProgress.updateMylistItemMeta(card.word || card.id, { status: 'review' });
+        const patchReview = { status: 'review' };
+        if (!wasInMylistReview) patchReview.addedAt = new Date().toISOString();
+        window.UserProgress.updateMylistItemMeta(card.word || card.id, patchReview);
       }
 
       showToast(currentLang === 'ja' ? `「${card.word}」を『もう一度！』に保存しました 🔁` : `Saved "${card.word}" to Review again! 🔁`);
@@ -18367,6 +18381,9 @@
     } else {
       mylistSet.add(cardId);
       saveMylistForCurrentStudent();
+      if (window.UserProgress && typeof window.UserProgress.updateMylistItemMeta === 'function') {
+        window.UserProgress.updateMylistItemMeta(w.word || cardId, { addedAt: new Date().toISOString() });
+      }
       showToast(currentLang === 'ja' ? `「${w.word}」をマイリストに追加しました ⭐` : `Added "${w.word}" to My List ⭐`);
     }
 
@@ -18665,6 +18682,9 @@
     } else {
       mylistSet.add(cardId);
       saveMylistForCurrentStudent();
+      if (window.UserProgress && typeof window.UserProgress.updateMylistItemMeta === 'function') {
+        window.UserProgress.updateMylistItemMeta(word || cardId, { addedAt: new Date().toISOString() });
+      }
       showToast(currentLang === 'ja' ? `「${word}」をマイリストに追加しました ⭐` : `Added "${word}" to My List ⭐`);
     }
 

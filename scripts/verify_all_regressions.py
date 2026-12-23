@@ -13296,6 +13296,197 @@ window.addEventListener('load', async () => {
         ok("G178: ログイン前LP ヒーロー写真案1-B(1536×671 約89%縮小＆約58px左寄り・右端抜け感＆?v=194)同期＆枠高さ(580〜680px)・H1・リード文配置完全維持(PC1440/1280/1200＆スマホ390pxはみ出し0px)＋実Chrome E2E OK (FIX-194)")
 
     # -----------------------------------------------------------------
+    # [G179] 総合マイリスト(#modal-mylist) 左サイドバーFolders直下に保存日別ミニカレンダー追加
+    #        （白角丸カード・月間件数『○ words / ○語』・保存日Learned色・選択中23ブルー・ドットなし・全保存経路日付記録） (FIX-195)
+    # -----------------------------------------------------------------
+    g179_issues = []
+    _app179 = read_text('app.html')
+    if _app179 != read_text('public/app.html') or _app179 != read_text('📱_日本語学習アプリ.html'):
+        g179_issues.append("app.html / public/app.html / 📱_日本語学習アプリ.html が不一致")
+    _up179 = read_text('user_progress.js')
+    if _up179 != read_text('public/user_progress.js'):
+        g179_issues.append("user_progress.js と public/user_progress.js が不一致")
+    _fc179 = read_text('js/app.js')
+    if _fc179 != read_text('public/js/app.js'):
+        g179_issues.append("js/app.js と public/js/app.js が不一致")
+
+    for _tok179 in (
+        'id="um2-calendar-card"',
+        'id="um2-date-clear-btn"',
+        'function renderUm2Calendar()',
+        'function selectUm2Date(',
+        'function clearUm2DateFilter()',
+        'function shiftUm2CalendarMonth(',
+        'function jumpUm2CalendarToday()',
+        '.um2-cal-cell.saved',
+        '.um2-cal-cell.selected',
+        'background: #EDF7F9; color: #0F6B7D;',
+        'background: #3B6E9C; color: #FFFFFF;',
+    ):
+        if _tok179 not in _app179:
+            g179_issues.append(f"app.html にマイリストカレンダー必須要素 '{_tok179}' が欠落")
+    if 'is-today-saved' in _app179:
+        g179_issues.append("app.html に不要なドット装飾(is-today-saved)が残存しています")
+    for _tok179_u in ('toLocalDateKey(', 'extractDateKeyFromId(', 'it.savedDate ='):
+        if _tok179_u not in _up179:
+            g179_issues.append(f"user_progress.js に保存日処理 '{_tok179_u}' が欠落")
+
+    if CHROME_BIN and not g179_issues:
+        import http.server as _hs179, threading as _th179, html as _html179
+        _g179_inj = """<script>
+        window.__g179Errs = [];
+        window.addEventListener('error', (e) => window.__g179Errs.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: window.__g179Errs, ok: false };
+            try {
+              localStorage.clear();
+              const now = new Date();
+              const y = now.getFullYear();
+              const m = String(now.getMonth() + 1).padStart(2, '0');
+              const d18 = `${y}-${m}-18`;
+              const d05 = `${y}-${m}-05`;
+
+              if (window.dpSetLang) window.dpSetLang('en', { persist: false });
+              if (window.UserProgress && typeof window.UserProgress.addSavedVocab === 'function') {
+                window.UserProgress.addSavedVocab({ word: '給食', reading: 'きゅうしょく', meaning: 'school lunch', level: 'フラッシュカード', source: 'flashcard', addedAt: d18 + 'T10:00:00', savedDate: d18 });
+                window.UserProgress.addSavedVocab({ word: 'プリン', reading: 'ぷりん', meaning: 'pudding', level: 'フラッシュカード', source: 'flashcard', addedAt: d18 + 'T11:30:00', savedDate: d18 });
+                window.UserProgress.addSavedVocab({ word: 'かぼちゃ', reading: 'かぼちゃ', meaning: 'pumpkin', level: 'フラッシュカード', source: 'flashcard', addedAt: d05 + 'T09:00:00', savedDate: d05 });
+              }
+
+              if (typeof openModal === 'function') openModal('mylist');
+              const sb = document.getElementById('um2-sidebar');
+              const foldersEl = document.getElementById('um2-nav-folders');
+              const calCard = document.getElementById('um2-calendar-card');
+              if (window.innerWidth <= 760 && sb) sb.classList.add('mobile-open');
+
+              const fr = foldersEl ? foldersEl.getBoundingClientRect() : null;
+              const cr = calCard ? calCard.getBoundingClientRect() : null;
+              const cntBadgeEn = document.getElementById('um2-cal-month-count');
+              const c18 = document.querySelector(`.um2-cal-cell[data-um2-date="${d18}"]`);
+              const c05 = document.querySelector(`.um2-cal-cell[data-um2-date="${d05}"]`);
+              const c18BeforeStyle = c18 ? getComputedStyle(c18) : null;
+              const c18AfterStyle = c18 ? getComputedStyle(c18, '::after') : null;
+
+              out.hasCal = !!calCard && !!cr && cr.width > 160 && cr.height > 150;
+              out.belowFolders = !!(fr && cr && cr.top >= fr.bottom - 2);
+              out.badgeEn = cntBadgeEn ? cntBadgeEn.textContent.trim() : '';
+              out.c18SavedClass = !!(c18 && c18.classList.contains('saved'));
+              out.c05SavedClass = !!(c05 && c05.classList.contains('saved'));
+              out.c18SavedBg = c18BeforeStyle ? c18BeforeStyle.backgroundColor : '';
+              out.c18SavedColor = c18BeforeStyle ? c18BeforeStyle.color : '';
+              out.c18AfterContent = c18AfterStyle ? c18AfterStyle.content : '';
+
+              // Click 18th -> should become #3B6E9C selected & filter list to 2 items
+              if (c18) c18.click();
+              const c18Sel = document.querySelector(`.um2-cal-cell[data-um2-date="${d18}"]`);
+              const c18SelStyle = c18Sel ? getComputedStyle(c18Sel) : null;
+              const clearBtn = document.getElementById('um2-date-clear-btn');
+              const rows18 = document.querySelectorAll('#unified-mylist-items-container .um2-row').length;
+              const heading18 = (document.getElementById('um2-view-heading')?.textContent || '').trim();
+              const footer18 = (document.getElementById('um2-footer-primary')?.textContent || '').trim();
+              const mobClosedAfterClick = window.innerWidth <= 760 ? !(sb && sb.classList.contains('mobile-open')) : true;
+
+              out.c18SelClass = !!(c18Sel && c18Sel.classList.contains('selected'));
+              out.c18SelBg = c18SelStyle ? c18SelStyle.backgroundColor : '';
+              out.c18SelColor = c18SelStyle ? c18SelStyle.color : '';
+              out.rows18 = rows18;
+              out.heading18 = heading18;
+              out.footer18 = footer18;
+              out.clearVisible = !!(clearBtn && getComputedStyle(clearBtn).display !== 'none');
+              out.mobClosedAfterClick = mobClosedAfterClick;
+
+              // Switch language to JA -> verify '語' suffix
+              if (window.dpSetLang) window.dpSetLang('ja', { persist: false });
+              out.badgeJa = (document.getElementById('um2-cal-month-count')?.textContent || '').trim();
+
+              // Clear date filter -> verify all 3 items return
+              if (clearBtn) clearBtn.click();
+              out.rowsAfterClear = document.querySelectorAll('#unified-mylist-items-container .um2-row').length;
+              out.clearHiddenAfter = !!(clearBtn && getComputedStyle(clearBtn).display === 'none');
+
+              // Month nav prev/next
+              const mBefore = (document.getElementById('um2-cal-month-label')?.textContent || '').trim();
+              const prevBtn = document.getElementById('um2-cal-prev');
+              if (prevBtn) prevBtn.click();
+              const mPrev = (document.getElementById('um2-cal-month-label')?.textContent || '').trim();
+              const nextBtn = document.getElementById('um2-cal-next');
+              if (nextBtn) nextBtn.click();
+              const mBack = (document.getElementById('um2-cal-month-label')?.textContent || '').trim();
+              out.monthNavOk = (mBefore !== '' && mPrev !== mBefore && mBack === mBefore);
+
+              out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+              localStorage.clear();
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g179_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 550);
+        });
+        </script>"""
+        class _G179Handler(_hs179.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                rel = path.split('?', 1)[0].lstrip('/')
+                return os.path.join(REPO_ROOT, rel)
+            def do_GET(self):
+                clean = self.path.split('?', 1)[0]
+                if clean == '/app.html':
+                    raw = read_text('app.html')
+                    data = raw.replace('</body>', _g179_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200)
+                    self.send_header('Content-Type', 'text/html; charset=utf-8')
+                    self.send_header('Content-Length', str(len(data)))
+                    self.end_headers()
+                    self.wfile.write(data)
+                    return
+                super().do_GET()
+            def log_message(self, *args):
+                pass
+        _srv179 = _hs179.ThreadingHTTPServer(('127.0.0.1', 0), _G179Handler)
+        _port179 = _srv179.server_address[1]
+        _th179.Thread(target=_srv179.serve_forever, daemon=True).start()
+        try:
+            for _ws179 in ('1280,800', '390,844'):
+                with tempfile.TemporaryDirectory() as _pd179:
+                    _r = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws179}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd179}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                         '--virtual-time-budget=6000', '--dump-dom', f'http://127.0.0.1:{_port179}/app.html?__e2e_test=1'],
+                        capture_output=True, text=True, timeout=30
+                    )
+                _m = re.search(r'<div id="__g179_res__">([\s\S]*?)</div>', _r.stdout)
+                _res179 = json.loads(_html179.unescape(_m.group(1))) if _m else None
+                if (not _res179 or not _res179.get('ok') or _res179.get('errs')
+                    or not _res179.get('hasCal')
+                    or not _res179.get('belowFolders')
+                    or _res179.get('badgeEn') != '3 words'
+                    or _res179.get('badgeJa') != '3語'
+                    or not _res179.get('c18SavedClass')
+                    or not _res179.get('c05SavedClass')
+                    or _res179.get('c18SavedBg') != 'rgb(237, 247, 249)'
+                    or _res179.get('c18SavedColor') != 'rgb(15, 107, 125)'
+                    or _res179.get('c18AfterContent') not in ('none', '', 'normal')
+                    or not _res179.get('c18SelClass')
+                    or _res179.get('c18SelBg') != 'rgb(59, 110, 156)'
+                    or _res179.get('c18SelColor') != 'rgb(255, 255, 255)'
+                    or _res179.get('rows18') != 2
+                    or '2' not in _res179.get('footer18', '')
+                    or not _res179.get('clearVisible')
+                    or not _res179.get('mobClosedAfterClick')
+                    or _res179.get('rowsAfterClear') != 3
+                    or not _res179.get('clearHiddenAfter')
+                    or not _res179.get('monthNavOk')
+                    or _res179.get('overflow', 99) > 2):
+                    g179_issues.append(f"実Chrome E2E(G179 {_ws179}): {_res179}")
+        finally:
+            _srv179.shutdown()
+
+    if g179_issues:
+        fail("G179: 総合マイリスト左サイドバー保存日別ミニカレンダー(Learned色/選択中23ブルー/○ words/ドットなし/日付絞り込み＆解除)＋実Chrome E2E (FIX-195)", "; ".join(g179_issues[:5]))
+    else:
+        ok("G179: 総合マイリスト(#modal-mylist)左サイドバーFolders直下カレンダー(白角丸カード・『○ words/○語』・保存日Learned色#EDF7F9・選択中23ブルー#3B6E9C・ドットなし・日付絞り込み/カード復習連動/月移動/スマホドロワー自動閉・全保存経路日付記録)＋実Chrome E2E(PC1280/スマホ390) OK (FIX-195)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

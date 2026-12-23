@@ -8794,8 +8794,8 @@ body.dp-has-teacher-session.dp-preview-student-before #dp-draft-prelogin-stage {
     flex: 1; min-height: 0; display: flex; flex-direction: row; overflow: hidden;
   }
   #modal-mylist .um2-sidebar {
-    width: 232px; flex-shrink: 0; background: #F8FAFC; border-right: 1px solid #E2E8F0;
-    display: flex; flex-direction: column; padding: 14px 12px; gap: 16px; overflow-y: auto;
+    width: 248px; flex-shrink: 0; background: #F8FAFC; border-right: 1px solid #E2E8F0;
+    display: flex; flex-direction: column; padding: 14px 12px; gap: 11px; overflow-y: auto;
   }
   #modal-mylist .um2-brand {
     display: flex; align-items: center; justify-content: space-between; padding: 2px 8px;
@@ -8806,11 +8806,11 @@ body.dp-has-teacher-session.dp-preview-student-before #dp-draft-prelogin-stage {
   #modal-mylist .um2-nav-group { display: flex; flex-direction: column; gap: 2px; }
   #modal-mylist .um2-nav-title {
     display: flex; align-items: center; justify-content: space-between;
-    padding: 0 8px 4px; font-size: 0.72rem; font-weight: 700; color: #94A3B8; letter-spacing: 0.02em;
+    padding: 0 8px 3px; font-size: 0.72rem; font-weight: 700; color: #94A3B8; letter-spacing: 0.02em;
   }
   #modal-mylist .um2-nav-btn {
     width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    padding: 7px 10px; border-radius: 10px; border: none; background: transparent;
+    padding: 6px 10px; border-radius: 10px; border: none; background: transparent;
     color: #334155; font-size: 0.8rem; font-weight: 600; cursor: pointer; text-align: left;
     transition: background 0.14s, color 0.14s;
   }
@@ -8825,6 +8825,105 @@ body.dp-has-teacher-session.dp-preview-student-before #dp-draft-prelogin-stage {
     cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: all 0.14s;
   }
   #modal-mylist .um2-icon-btn:hover { background: #EDF2F7; color: #0F172A; }
+
+  /* 保存日別ミニカレンダー（白角丸カード × 保存日＝Learnedカラー × 選択中＝23ブルー・ドットなし） */
+  #modal-mylist .um2-cal-card {
+    margin-top: 2px;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 10px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    flex-shrink: 0;
+  }
+  #modal-mylist .um2-cal-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 4px;
+  }
+  #modal-mylist .um2-cal-month-wrap {
+    display: flex; align-items: center; gap: 5px; min-width: 0;
+    color: #1E4976; font-size: 0.76rem; font-weight: 800;
+  }
+  #modal-mylist .um2-cal-month-label {
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  #modal-mylist .um2-cal-head-right {
+    display: flex; align-items: center; gap: 2px; flex-shrink: 0;
+  }
+  #modal-mylist .um2-cal-count-badge {
+    background: #EDF7F9; color: #0F6B7D; border: 1px solid #BCE2EA;
+    font-size: 0.67rem; font-weight: 700; padding: 1px 6px; border-radius: 6px;
+    white-space: nowrap; font-variant-numeric: tabular-nums; margin-right: 2px;
+  }
+  #modal-mylist .um2-cal-nav-btn {
+    width: 21px; height: 21px; border: none; background: transparent; color: #64748B;
+    border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    font-size: 0.85rem; line-height: 1; padding: 0; transition: background 0.12s, color 0.12s;
+  }
+  #modal-mylist .um2-cal-nav-btn:hover { background: #F1F5F9; color: #0F172A; }
+  #modal-mylist .um2-cal-dow {
+    display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center;
+    margin-bottom: 2px;
+  }
+  #modal-mylist .um2-cal-dow span {
+    font-size: 0.68rem; font-weight: 700; color: #94A3B8; line-height: 1.25;
+  }
+  #modal-mylist .um2-cal-dow span.sun { color: #C06C84; }
+  #modal-mylist .um2-cal-dow span.sat { color: #5B82A6; }
+  #modal-mylist .um2-cal-grid {
+    display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; text-align: center;
+  }
+  #modal-mylist .um2-cal-empty { height: 25px; }
+  #modal-mylist .um2-cal-cell {
+    height: 25px; width: 100%; border-radius: 6px; border: none;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.72rem; font-variant-numeric: tabular-nums; cursor: pointer; padding: 0;
+    transition: background 0.12s, color 0.12s, box-shadow 0.12s, transform 0.08s;
+  }
+  #modal-mylist .um2-cal-cell:active { transform: scale(0.93); }
+  #modal-mylist .um2-cal-cell.unsaved {
+    background: transparent; color: #94A3B8; font-weight: 500;
+  }
+  #modal-mylist .um2-cal-cell.unsaved:hover { background: #F1F5F9; color: #475569; }
+  #modal-mylist .um2-cal-cell.saved {
+    background: #EDF7F9; color: #0F6B7D; font-weight: 700;
+    box-shadow: inset 0 0 0 1.25px #8ECDD9;
+  }
+  #modal-mylist .um2-cal-cell.saved:hover {
+    background: #DDF1F5; box-shadow: inset 0 0 0 1.25px #6DBFCC;
+  }
+  #modal-mylist .um2-cal-cell.selected {
+    background: #3B6E9C; color: #FFFFFF; font-weight: 800;
+    box-shadow: 0 0 0 2px #BFD3E8;
+  }
+  #modal-mylist .um2-cal-cell.selected:hover { background: #315E87; }
+  #modal-mylist .um2-cal-cell.is-today-unsaved {
+    box-shadow: inset 0 0 0 1.25px #0F6B7D; color: #0F6B7D; font-weight: 700;
+  }
+  #modal-mylist .um2-cal-foot {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    padding-top: 6px; border-top: 1px solid #F1F5F9; font-size: 0.7rem;
+  }
+  #modal-mylist .um2-cal-legend {
+    display: inline-flex; align-items: center; gap: 5px; color: #64748B; font-weight: 600;
+  }
+  #modal-mylist .um2-cal-swatch {
+    display: inline-block; width: 9px; height: 9px; border-radius: 2px;
+    background: #EDF7F9; border: 1.25px solid #8ECDD9; flex-shrink: 0;
+  }
+  #modal-mylist .um2-cal-foot-btn {
+    border: none; background: transparent; color: #0F6B7D; font-size: 0.7rem; font-weight: 700;
+    cursor: pointer; padding: 0; white-space: nowrap;
+  }
+  #modal-mylist .um2-cal-foot-btn:hover { text-decoration: underline; }
+  #modal-mylist .um2-date-clear-btn {
+    display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px; border-radius: 999px;
+    background: #EDF7F9; border: 1px solid #8ECDD9; color: #0F6B7D;
+    font-size: 0.72rem; font-weight: 700; cursor: pointer; white-space: nowrap; transition: background 0.12s;
+  }
+  #modal-mylist .um2-date-clear-btn:hover { background: #DDF1F5; }
 
   #modal-mylist .um2-main {
     flex: 1; min-width: 0; display: flex; flex-direction: column; overflow: hidden; background: #FFFFFF;
@@ -8985,7 +9084,7 @@ body.dp-has-teacher-session.dp-preview-student-before #dp-draft-prelogin-stage {
     #modal-mylist .um2-box { width: 100%; height: 94vh; border-radius: 16px 16px 0 0; }
     #modal-mylist .um2-shell { position: relative; }
     #modal-mylist .um2-sidebar {
-      display: none; position: absolute; inset: 0 auto 0 0; z-index: 25; width: 250px;
+      display: none; position: absolute; inset: 0 auto 0 0; z-index: 25; width: 260px;
       box-shadow: 12px 0 32px rgba(15, 23, 42, 0.18);
     }
     #modal-mylist .um2-sidebar.mobile-open { display: flex; }
@@ -9038,6 +9137,9 @@ body.dp-has-teacher-session.dp-preview-student-before #dp-draft-prelogin-stage {
           </div>
           <div id="um2-nav-folders"></div>
         </div>
+
+        <!-- 保存日別カレンダー（Folders直下：白角丸カード × 保存日Learned色 × 選択中23ブルー・ドットなし） -->
+        <div class="um2-cal-card" id="um2-calendar-card" aria-label="Saved Date Calendar"></div>
       </aside>
 
       <!-- 右メインワークスペース -->
@@ -9060,6 +9162,7 @@ body.dp-has-teacher-session.dp-preview-student-before #dp-draft-prelogin-stage {
             <div class="um2-heading-row">
               <h2 class="um2-heading" id="um2-view-heading">すべて</h2>
               <span class="um2-cnt-pill" id="um2-view-count">0件</span>
+              <button type="button" id="um2-date-clear-btn" class="um2-date-clear-btn" style="display:none;" onclick="clearUm2DateFilter()"></button>
             </div>
             <div class="um2-sub" id="um2-view-sub">項目をタップすると意味・例文が開きます</div>
           </div>
@@ -10429,7 +10532,7 @@ body.dp-has-teacher-session.dp-preview-student-before #dp-draft-prelogin-stage {
 <script src="js/smart_dictionary.js?v=4239060969"></script>
 <script src="js/data.js?v=5831841920"></script>
 <script src="auth.js?v=5310075490"></script>
-<script src="user_progress.js?v=0240979249"></script>
+<script src="user_progress.js?v=6595832101"></script>
 <script src="js/lesson_hub.js?v=5717354337"></script>
 
 <script src="database/kanji_practice_sheets_data.js?v=0821247681" defer></script>
@@ -22801,8 +22904,8 @@ Advice: Explanation in ${targetLangName} why it is corrected.
   let currentUnifiedMylistTab = 'all';
   let cachedUnifiedMylist = [];
   const um2State = {
-    navType: 'status', // 'status' | 'category' | 'folder'
-    navValue: 'all',   // 'all' | 'review' | 'known' | 'ask' | 'wrong' | 'flashcard' | 'jlpt' | 'conversation' | 'writing' | folderId
+    navType: 'status', // 'status' | 'category' | 'folder' | 'date'
+    navValue: 'all',   // 'all' | 'review' | 'known' | 'ask' | 'wrong' | 'flashcard' | 'jlpt' | 'conversation' | 'writing' | folderId | 'YYYY-MM-DD'
     jlptSub: 'all',    // 'all' | 'vocab' | 'grammar' | 'test' | 'reading_listening'
     jlptLevel: 'all',  // 'all' | 'N1' | 'N2' | 'N3' | 'N4' | 'N5'
     mode: 'list',      // 'list' | 'card'
@@ -22810,7 +22913,10 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     allOpen: false,
     editingMemoKey: null,
     cardIdx: 0,
-    cardFlipped: false
+    cardFlipped: false,
+    selectedDate: null,
+    calYear: new Date().getFullYear(),
+    calMonth: new Date().getMonth()
   };
 
   function um2Ico(name, size) {
@@ -22834,7 +22940,8 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       chevronRight: '<polyline points="9 18 15 12 9 6"/>',
       trash: '<polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
       flip: '<polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>',
-      list: '<line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>'
+      list: '<line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>',
+      calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>'
     };
     return `<svg ${a}>${p[name] || ''}</svg>`;
   }
@@ -22855,11 +22962,203 @@ Advice: Explanation in ${targetLangName} why it is corrected.
   function selectUm2Nav(type, value) {
     um2State.navType = type;
     um2State.navValue = value;
+    um2State.selectedDate = (type === 'date') ? value : null;
     um2State.cardIdx = 0;
     um2State.cardFlipped = false;
     const sb = document.getElementById('um2-sidebar');
     if (sb) sb.classList.remove('mobile-open');
     filterUnifiedMylist();
+  }
+
+  function um2LocalDateStr(d) {
+    const dt = d instanceof Date ? d : new Date();
+    return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+  }
+
+  function um2ItemDateKey(item) {
+    if (!item) return '';
+    if (item.savedDate && /^\d{4}-\d{2}-\d{2}$/.test(item.savedDate)) return item.savedDate;
+    if (window.UserProgress && typeof window.UserProgress.toLocalDateKey === 'function') {
+      const fromAdded = window.UserProgress.toLocalDateKey(item.addedAt);
+      if (fromAdded) return fromAdded;
+      if (typeof window.UserProgress.extractDateKeyFromId === 'function') {
+        const fromId = window.UserProgress.extractDateKeyFromId(item.id) || window.UserProgress.extractDateKeyFromId(item.cardId);
+        if (fromId) return fromId;
+      }
+    }
+    if (item.addedAt) {
+      const d = new Date(item.addedAt);
+      if (!isNaN(d.getTime()) && d.getFullYear() >= 2015 && d.getFullYear() <= 2100) {
+        return um2LocalDateStr(d);
+      }
+    }
+    return '';
+  }
+
+  function um2FormatDateHeading(dateStr, isEn) {
+    const parts = String(dateStr || '').split('-').map(Number);
+    if (parts.length !== 3 || parts.some(isNaN)) return dateStr || '';
+    const [y, m, d] = parts;
+    if (!isEn) return `${y}年${m}月${d}日`;
+    const names = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    return `${names[m - 1] || ''} ${d}, ${y}`;
+  }
+
+  function um2FormatMonthLabel(year, monthIdx, isEn) {
+    if (!isEn) return `${year}年${monthIdx + 1}月`;
+    const names = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    return `${names[monthIdx] || ''} ${year}`;
+  }
+
+  function um2FormatShortDate(dateStr) {
+    if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return '';
+    const [y, m, d] = dateStr.split('-');
+    const curY = String(new Date().getFullYear());
+    return y === curY ? `${Number(m)}/${Number(d)}` : `${y}/${Number(m)}/${Number(d)}`;
+  }
+
+  function selectUm2Date(dateStr) {
+    if (!dateStr) return;
+    if (um2State.navType === 'date' && um2State.selectedDate === dateStr) {
+      clearUm2DateFilter();
+      return;
+    }
+    um2State.navType = 'date';
+    um2State.navValue = dateStr;
+    um2State.selectedDate = dateStr;
+    um2State.cardIdx = 0;
+    um2State.cardFlipped = false;
+    const sb = document.getElementById('um2-sidebar');
+    if (sb) sb.classList.remove('mobile-open');
+    filterUnifiedMylist();
+  }
+
+  function clearUm2DateFilter() {
+    um2State.selectedDate = null;
+    if (um2State.navType === 'date') {
+      um2State.navType = 'status';
+      um2State.navValue = 'all';
+    }
+    um2State.cardIdx = 0;
+    um2State.cardFlipped = false;
+    filterUnifiedMylist();
+  }
+
+  function shiftUm2CalendarMonth(delta) {
+    let m = um2State.calMonth + delta;
+    let y = um2State.calYear;
+    if (m < 0) { m = 11; y -= 1; }
+    if (m > 11) { m = 0; y += 1; }
+    um2State.calYear = y;
+    um2State.calMonth = m;
+    renderUm2Calendar();
+  }
+
+  function jumpUm2CalendarToday() {
+    if (um2State.selectedDate) {
+      clearUm2DateFilter();
+      return;
+    }
+    const now = new Date();
+    um2State.calYear = now.getFullYear();
+    um2State.calMonth = now.getMonth();
+    selectUm2Date(um2LocalDateStr(now));
+  }
+
+  function renderUm2Calendar() {
+    const el = document.getElementById('um2-calendar-card');
+    if (!el) return;
+    const isEn = isUm2En();
+    const list = cachedUnifiedMylist || [];
+    const countsByDate = Object.create(null);
+    for (let i = 0; i < list.length; i++) {
+      const dk = um2ItemDateKey(list[i]);
+      if (dk) countsByDate[dk] = (countsByDate[dk] || 0) + 1;
+    }
+
+    const y = Number.isInteger(um2State.calYear) ? um2State.calYear : new Date().getFullYear();
+    const m = Number.isInteger(um2State.calMonth) ? um2State.calMonth : new Date().getMonth();
+    const firstDow = new Date(y, m, 1).getDay();
+    const daysInMonth = new Date(y, m + 1, 0).getDate();
+    const ymPrefix = `${y}-${String(m + 1).padStart(2, '0')}-`;
+    const todayStr = um2LocalDateStr(new Date());
+
+    let savedDaysInMonth = 0;
+    let savedWordsInMonth = 0;
+    for (let d = 1; d <= daysInMonth; d++) {
+      const key = `${ymPrefix}${String(d).padStart(2, '0')}`;
+      const c = countsByDate[key] || 0;
+      if (c > 0) {
+        savedDaysInMonth++;
+        savedWordsInMonth += c;
+      }
+    }
+
+    const monthLabel = um2FormatMonthLabel(y, m, isEn);
+    const countBadgeText = isEn
+      ? `${savedWordsInMonth} ${savedWordsInMonth === 1 ? 'word' : 'words'}`
+      : `${savedWordsInMonth}語`;
+    const legendText = isEn
+      ? `Saved (${savedDaysInMonth}d)`
+      : `保存あり（${savedDaysInMonth}日）`;
+    const footBtnText = um2State.selectedDate
+      ? (isEn ? '× Clear' : '× 解除')
+      : (isEn ? 'Today' : '今日');
+
+    const dows = isEn ? ['S', 'M', 'T', 'W', 'T', 'F', 'S'] : ['日', '月', '火', '水', '木', '金', '土'];
+    const dowHtml = dows.map((lbl, idx) => {
+      const cls = idx === 0 ? 'sun' : (idx === 6 ? 'sat' : '');
+      return `<span class="${cls}">${lbl}</span>`;
+    }).join('');
+
+    let cellsHtml = '';
+    for (let i = 0; i < firstDow; i++) {
+      cellsHtml += '<div class="um2-cal-empty"></div>';
+    }
+    for (let d = 1; d <= daysInMonth; d++) {
+      const key = `${ymPrefix}${String(d).padStart(2, '0')}`;
+      const cnt = countsByDate[key] || 0;
+      const isSel = um2State.navType === 'date' && um2State.selectedDate === key;
+      const isToday = key === todayStr;
+
+      let cls = 'um2-cal-cell ';
+      if (isSel) {
+        cls += 'selected';
+      } else if (cnt > 0) {
+        cls += 'saved';
+      } else {
+        cls += 'unsaved';
+        if (isToday) cls += ' is-today-unsaved';
+      }
+
+      const tip = cnt > 0
+        ? (isEn ? `${um2FormatDateHeading(key, true)}: ${cnt} ${cnt === 1 ? 'word' : 'words'}` : `${um2FormatDateHeading(key, false)}：${cnt}件保存`)
+        : (isEn ? `${um2FormatDateHeading(key, true)}: No saved words` : `${um2FormatDateHeading(key, false)}：保存なし`);
+
+      cellsHtml += `<button type="button" class="${cls}" data-um2-date="${key}" data-um2-count="${cnt}" title="${escapeHtml(tip)}" onclick="selectUm2Date('${key}')">${d}</button>`;
+    }
+
+    el.innerHTML = `
+      <div class="um2-cal-head">
+        <div class="um2-cal-month-wrap">
+          ${um2Ico('calendar', 13)}
+          <span class="um2-cal-month-label" id="um2-cal-month-label">${escapeHtml(monthLabel)}</span>
+        </div>
+        <div class="um2-cal-head-right">
+          <span class="um2-cal-count-badge" id="um2-cal-month-count">${escapeHtml(countBadgeText)}</span>
+          <button type="button" class="um2-cal-nav-btn" id="um2-cal-prev" onclick="shiftUm2CalendarMonth(-1)" aria-label="${isEn ? 'Previous month' : '前の月'}">‹</button>
+          <button type="button" class="um2-cal-nav-btn" id="um2-cal-next" onclick="shiftUm2CalendarMonth(1)" aria-label="${isEn ? 'Next month' : '次の月'}">›</button>
+        </div>
+      </div>
+      <div>
+        <div class="um2-cal-dow">${dowHtml}</div>
+        <div class="um2-cal-grid" id="um2-cal-grid">${cellsHtml}</div>
+      </div>
+      <div class="um2-cal-foot">
+        <span class="um2-cal-legend"><span class="um2-cal-swatch"></span><span id="um2-cal-legend-text">${escapeHtml(legendText)}</span></span>
+        <button type="button" class="um2-cal-foot-btn" id="um2-cal-foot-btn" onclick="jumpUm2CalendarToday()">${escapeHtml(footBtnText)}</button>
+      </div>
+    `;
   }
 
   function setUm2Mode(mode) {
@@ -23003,6 +23302,8 @@ Advice: Explanation in ${targetLangName} why it is corrected.
         navItem('folder', f.id, 'folder', formatUm2FolderLabel(f.name, isEn), list.filter(i => i.folderId === f.id).length)
       ).join('');
     }
+
+    renderUm2Calendar();
   }
 
   function getUm2FilteredItems() {
@@ -23022,6 +23323,8 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       }
     } else if (um2State.navType === 'folder') {
       items = items.filter(i => i.folderId === um2State.navValue);
+    } else if (um2State.navType === 'date' && um2State.navValue) {
+      items = items.filter(i => um2ItemDateKey(i) === um2State.navValue);
     }
 
     if (query) {
@@ -23039,6 +23342,9 @@ Advice: Explanation in ${targetLangName} why it is corrected.
 
   function getUm2HeadingText() {
     const isEn = isUm2En();
+    if (um2State.navType === 'date' && um2State.navValue) {
+      return um2FormatDateHeading(um2State.navValue, isEn);
+    }
     if (um2State.navType === 'status') {
       const m = isEn
         ? { all: 'All', review: 'Review later', known: 'Learned', ask: 'Ask Teacher', wrong: 'Missed' }
@@ -23081,6 +23387,15 @@ Advice: Explanation in ${targetLangName} why it is corrected.
 
     if (hEl) hEl.textContent = heading;
     if (cEl) cEl.textContent = isEn ? `${items.length} ${items.length === 1 ? 'item' : 'items'}` : `${items.length}件`;
+    const dateClearBtn = document.getElementById('um2-date-clear-btn');
+    if (dateClearBtn) {
+      if (um2State.navType === 'date' && um2State.selectedDate) {
+        dateClearBtn.style.display = 'inline-flex';
+        dateClearBtn.textContent = isEn ? '× Clear date' : '× 日付を解除';
+      } else {
+        dateClearBtn.style.display = 'none';
+      }
+    }
     if (crumb) crumb.textContent = heading;
     if (searchInp) searchInp.placeholder = isEn ? 'Search (words, grammar, notes, folders)' : '検索（単語・文法・メモ・フォルダ）';
     if (toggleAllLbl) toggleAllLbl.textContent = um2State.allOpen
@@ -23141,17 +23456,23 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     if (!container) return;
 
     if (items.length === 0) {
+      const isDateEmpty = um2State.navType === 'date' && Boolean(um2State.selectedDate);
       container.innerHTML = `
         <div style="text-align:center; padding:56px 20px; color:#64748B;">
           <div style="display:inline-flex; padding:12px; border-radius:999px; background:#F1F5F9; color:#94A3B8; margin-bottom:12px;">
-            ${um2Ico('folder', 22)}
+            ${um2Ico(isDateEmpty ? 'calendar' : 'folder', 22)}
           </div>
           <div style="font-weight:700; font-size:0.96rem; color:#0F172A; margin-bottom:6px;">
-            ${isEn ? 'No saved items match this filter' : 'この条件に一致する項目はありません'}
+            ${isDateEmpty
+              ? (isEn ? 'No words saved on this date' : 'この日に保存された単語はありません')
+              : (isEn ? 'No saved items match this filter' : 'この条件に一致する項目はありません')}
           </div>
           <p style="font-size:0.8rem; color:#94A3B8; max-width:360px; margin:0 auto;">
-            ${isEn ? 'Items you star in Flashcards, JLPT, or Textbooks will automatically appear here.' : 'フラッシュカード・JLPT・会話テキストから保存すると、ここに自動でまとまります。'}
+            ${isDateEmpty
+              ? (isEn ? 'Tap any highlighted date in the calendar to view words saved on that day.' : 'カレンダーの色がついた日付をタップすると、その日に保存した単語が表示されます。')
+              : (isEn ? 'Items you star in Flashcards, JLPT, or Textbooks will automatically appear here.' : 'フラッシュカード・JLPT・会話テキストから保存すると、ここに自動でまとまります。')}
           </p>
+          ${isDateEmpty ? `<button type="button" class="um2-util-btn" style="margin-top:14px;" onclick="clearUm2DateFilter()">${isEn ? 'Show all items' : 'すべて表示に戻す'}</button>` : ''}
         </div>
       `;
       return;
@@ -23208,12 +23529,14 @@ Advice: Explanation in ${targetLangName} why it is corrected.
           ${item.correctAnswer ? `<span class="um2-pill um2-st-known">${isEn ? 'Correct: ' : '正解：'}${escapeHtml(item.correctAnswer)}</span>` : ''}
         </div>` : '';
 
+      const itemDateStr = um2ItemDateKey(item);
+      const shortDateBadge = itemDateStr ? ` · ${um2FormatShortDate(itemDateStr)}` : '';
       return `
         <div class="um2-row">
           <div class="um2-row-head" onclick="toggleUm2Row('${escapeJs(k)}')">
             <div style="min-width:0;">
               <div class="um2-row-title jp-font ${isKnown ? 'known' : ''}">${item.word}</div>
-              <div class="um2-row-meta">${escapeHtml(item.subTag || (isEn ? 'Flashcards' : 'フラッシュカード'))} · ${escapeHtml(formatUm2FolderLabel(item.folderName, isEn))}</div>
+              <div class="um2-row-meta">${escapeHtml(item.subTag || (isEn ? 'Flashcards' : 'フラッシュカード'))} · ${escapeHtml(formatUm2FolderLabel(item.folderName, isEn))}${escapeHtml(shortDateBadge)}</div>
             </div>
             <div class="um2-row-right">
               ${wrongPill}${askPill}${statusPill}
@@ -23631,7 +23954,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       wSecKanji: '漢字', wBtnList: 'JLPT 漢字一覧', wBtnDrill: '漢字ドリル', wBtnDrillPdf: '漢字ドリル プリント (PDF)', wBtnQuiz: '毎日書き取りテスト',
       btnLogin: 'ログイン',
       drawerTerms: '利用規約', drawerPrivacy: '個人情報保護方針', drawerLegal: '特定商取引法に基づく表記', drawerCopyright: '© 日本語アプリ',
-      um2Status: 'ステータス', um2Materials: '教材', um2Folders: 'フォルダ', um2MobFilter: '絞り込み・フォルダ',
+      um2Status: 'ステータス', um2Materials: '教材', um2Folders: 'フォルダ', um2MobFilter: '絞り込み・カレンダー',
       um2List: '一覧', um2CardStudy: 'カード学習', um2CopyAsk: '質問リストをコピー', um2OpenFc: 'フラッシュカードを開く',
       lvBack: '← テキスト一覧に戻る', lvPdf: '📥 PDF保存', lvExt: '別タブで開く',
       weakBack: '← ホームに戻る (Home)', weakTitle: '🎯 苦手克服（助詞徹底攻略・動詞活用・オノマトペ）',
@@ -23701,7 +24024,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       wSecKanji: 'Kanji', wBtnList: 'JLPT Kanji List', wBtnDrill: 'Kanji Drill', wBtnDrillPdf: 'Kanji Drill Sheets (PDF)', wBtnQuiz: 'Daily Writing Quiz',
       btnLogin: 'Log in',
       drawerTerms: 'Terms of Service', drawerPrivacy: 'Privacy Policy', drawerLegal: 'Legal Notice', drawerCopyright: '© Japanese App',
-      um2Status: 'Status', um2Materials: 'Materials', um2Folders: 'Folders', um2MobFilter: 'Filter & Folders',
+      um2Status: 'Status', um2Materials: 'Materials', um2Folders: 'Folders', um2MobFilter: 'Filter & Calendar',
       um2List: 'List', um2CardStudy: 'Card Study', um2CopyAsk: 'Copy Question List', um2OpenFc: 'Open Flashcards',
       lvBack: '← Back to Textbooks', lvPdf: '📥 Save PDF', lvExt: 'Open in New Tab',
       weakBack: '← Back to Home', weakTitle: '🎯 Weakness Training (Particles, Verbs & Onomatopoeia)',

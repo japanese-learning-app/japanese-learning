@@ -945,7 +945,12 @@
             const lm = localMeta[k];
             if (!cm || typeof cm !== 'object') return;
             if (!lm || (cm.updatedAt && (!lm.updatedAt || cm.updatedAt > lm.updatedAt))) {
-              localMeta[k] = { ...(lm || {}), ...cm };
+              localMeta[k] = {
+                ...(lm || {}),
+                ...cm,
+                ...(lm && lm.addedAt && !cm.addedAt ? { addedAt: lm.addedAt } : {}),
+                ...(lm && lm.savedDate && !cm.savedDate ? { savedDate: lm.savedDate } : {})
+              };
               metaChanged = true;
             }
           });
@@ -1911,6 +1916,51 @@
     }
 
     // ==========================================
+    // 📅 保存日のローカル日付 (YYYY-MM-DD) 抽出ヘルパー
+    // ==========================================
+    toLocalDateKey(rawVal) {
+      if (!rawVal) return '';
+      if (typeof rawVal === 'string') {
+        const trimmed = rawVal.trim();
+        if (!trimmed) return '';
+        if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) return trimmed;
+        const d = new Date(trimmed);
+        if (!isNaN(d.getTime())) {
+          const y = d.getFullYear();
+          if (y >= 2015 && y <= 2100) {
+            return `${y}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+          }
+        }
+        return '';
+      }
+      if (typeof rawVal === 'number' && Number.isFinite(rawVal) && rawVal >= 1420070400000 && rawVal <= 4102444800000) {
+        const d = new Date(rawVal);
+        const y = d.getFullYear();
+        if (y >= 2015 && y <= 2100) {
+          return `${y}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+      }
+      if (rawVal instanceof Date && !isNaN(rawVal.getTime())) {
+        const y = rawVal.getFullYear();
+        if (y >= 2015 && y <= 2100) {
+          return `${y}-${String(rawVal.getMonth() + 1).padStart(2, '0')}-${String(rawVal.getDate()).padStart(2, '0')}`;
+        }
+      }
+      return '';
+    }
+
+    extractDateKeyFromId(idStr) {
+      if (!idStr || typeof idStr !== 'string') return '';
+      const m = idStr.match(/(?:saved_|card_|custom_|dict_|_|^)(\d{13})(?:_|$)/) || idStr.match(/(\d{13})/);
+      if (!m) return '';
+      const ts = Number(m[1]);
+      if (ts >= 1500000000000 && ts <= 3000000000000) {
+        return this.toLocalDateKey(ts);
+      }
+      return '';
+    }
+
+    // ==========================================
     // 🌟 全マイリスト統合取得 (js/app.js の getMylistCards() と100%同一件数・同一単語集合を保証)
     // ==========================================
     getUnifiedMylist() {
@@ -2156,6 +2206,12 @@
         it.jlptLevel = jlptLevel;
         it.jlptSub = jlptSub;
         it.subTag = subTag;
+        const resolvedAddedAt = meta.addedAt || it.addedAt || '';
+        it.addedAt = resolvedAddedAt;
+        it.savedDate = this.toLocalDateKey(meta.savedDate || resolvedAddedAt)
+          || this.extractDateKeyFromId(it.id)
+          || this.extractDateKeyFromId(it.cardId)
+          || '';
       }
       return finalList;
     }
@@ -2249,6 +2305,15 @@
         if (typeof patch.wrongAnswer === 'string') next.wrongAnswer = patch.wrongAnswer;
         if (typeof patch.correctAnswer === 'string') next.correctAnswer = patch.correctAnswer;
         if (typeof patch.subType === 'string' && patch.subType) next.subType = patch.subType;
+        if (patch.addedAt && (!cur.addedAt || patch.forceDate)) {
+          next.addedAt = patch.addedAt;
+          const dk = this.toLocalDateKey(patch.addedAt);
+          if (dk) next.savedDate = dk;
+        }
+        if (patch.savedDate && (!cur.savedDate || patch.forceDate)) {
+          const dk = this.toLocalDateKey(patch.savedDate);
+          if (dk) next.savedDate = dk;
+        }
         if (typeof patch.folderId === 'string' && patch.folderId) {
           next.folderId = patch.folderId;
           try {
@@ -2412,6 +2477,11 @@
         || enriched.id
         || `saved_${Date.now()}_${Math.random().toString(36).substr(2, 5)}`;
 
+      const resolvedAddedAtIso = (enriched.addedAt && this.toLocalDateKey(enriched.addedAt))
+        ? String(enriched.addedAt)
+        : new Date().toISOString();
+      const resolvedSavedDateKey = this.toLocalDateKey(enriched.savedDate || resolvedAddedAtIso);
+
       const newItem = {
         id: resolvedId,
         cardId: resolvedId,
@@ -2422,7 +2492,8 @@
         exampleJa: enriched.exampleJa || (enriched.example && enriched.example.ja) || '',
         exampleNative: enriched.exampleNative || (enriched.example && (enriched.example.native || enriched.example.en)) || '',
         source: enriched.source || 'portal',
-        addedAt: new Date().toISOString()
+        addedAt: resolvedAddedAtIso,
+        savedDate: resolvedSavedDateKey
       };
 
       // 1. フラッシュカードのマイリスト & カスタムカードへ先行登録（notify時点で getUnifiedMylist() が最新を返すよう保証）
@@ -2442,24 +2513,24 @@
           localStorage.setItem(mapKey, JSON.stringify(folderMap));
         }
 
-        // ステータス・質問・不正解などの詳細メタが渡されていれば同時保存
-        if (enriched.status || typeof enriched.askTeacher === 'boolean' || typeof enriched.askMemo === 'string' || typeof enriched.isWrong === 'boolean' || enriched.subType || enriched.folderId) {
-          const metaMap = this.getMylistMetaMap(studentId);
-          const curMeta = metaMap[wordKey] || {};
-          metaMap[wordKey] = {
-            ...curMeta,
-            ...(enriched.status === 'review' || enriched.status === 'known' ? { status: enriched.status } : {}),
-            ...(typeof enriched.askTeacher === 'boolean' ? { askTeacher: enriched.askTeacher } : {}),
-            ...(typeof enriched.askMemo === 'string' ? { askMemo: enriched.askMemo.trim() } : {}),
-            ...(typeof enriched.isWrong === 'boolean' ? { isWrong: enriched.isWrong } : {}),
-            ...(typeof enriched.wrongAnswer === 'string' ? { wrongAnswer: enriched.wrongAnswer } : {}),
-            ...(typeof enriched.correctAnswer === 'string' ? { correctAnswer: enriched.correctAnswer } : {}),
-            ...(enriched.subType ? { subType: enriched.subType } : {}),
-            ...(enriched.folderId ? { folderId: enriched.folderId } : {}),
-            updatedAt: new Date().toISOString()
-          };
-          this.saveMylistMetaMap(metaMap, studentId);
-        }
+        // 保存日(addedAt/savedDate)およびステータス・質問・不正解などの詳細メタを常時記録＆クラウド同期対象へ保存
+        const metaMap = this.getMylistMetaMap(studentId);
+        const curMeta = metaMap[wordKey] || {};
+        metaMap[wordKey] = {
+          ...curMeta,
+          addedAt: curMeta.addedAt || newItem.addedAt,
+          savedDate: curMeta.savedDate || newItem.savedDate,
+          ...(enriched.status === 'review' || enriched.status === 'known' ? { status: enriched.status } : {}),
+          ...(typeof enriched.askTeacher === 'boolean' ? { askTeacher: enriched.askTeacher } : {}),
+          ...(typeof enriched.askMemo === 'string' ? { askMemo: enriched.askMemo.trim() } : {}),
+          ...(typeof enriched.isWrong === 'boolean' ? { isWrong: enriched.isWrong } : {}),
+          ...(typeof enriched.wrongAnswer === 'string' ? { wrongAnswer: enriched.wrongAnswer } : {}),
+          ...(typeof enriched.correctAnswer === 'string' ? { correctAnswer: enriched.correctAnswer } : {}),
+          ...(enriched.subType ? { subType: enriched.subType } : {}),
+          ...(enriched.folderId ? { folderId: enriched.folderId } : {}),
+          updatedAt: new Date().toISOString()
+        };
+        this.saveMylistMetaMap(metaMap, studentId);
 
         const isSeedOrClassWord = Boolean(
           newItem.id.startsWith('class_word_') ||
