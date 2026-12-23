@@ -3081,7 +3081,7 @@ window.addEventListener('load', () => {
         '.dp-sr-sync',
         '"Hiragino Sans"',
         '-webkit-font-smoothing: antialiased;',
-        '生徒側は現在非表示・準備中',
+        # '生徒側は現在非表示・準備中' は右上の .ed-sec-sub 全撤去(FIX-200)に伴い削除
         'id="dp-teacher-view-toggle"',
         'id="dp-rib-teacher-lessons"',
         'id="dp-rib-teacher-students"',
@@ -14057,7 +14057,7 @@ window.addEventListener('load', async () => {
         '.dp-btn-n4-switch {',
         '.dp-ln-bar.is-hw { background: #FFFDF7; border: 1px solid #E8DEC0; color: #5C4618; }',
         'data-dp-i18n="tabLessons"',
-        'data-dp-i18n="secSubLessons"',
+        # 'data-dp-i18n="secSubLessons"' は右上の .ed-sec-sub 全撤去(FIX-200)に伴い削除
         'data-dp-i18n="lHwTitle"',
         'data-dp-i18n="lRevTitle"',
         'data-dp-i18n="lWbTitle"',
@@ -14212,6 +14212,176 @@ window.addEventListener('load', async () => {
         fail("G183: JLPT淡ブルー×白JLPT枠×アンダーライン切替 ＆ 生徒/先生授業タブ3列共有罫線統一・チャット/質問削除・N4白ボタン・ID/先生名非表示・日英完全対応＋実Chrome E2E (FIX-199)", "; ".join(g183_issues[:5]))
     else:
         ok("G183: JLPT淡ブルー(#F4F7FC)×白JLPT枠(#FFFFFF)×太線なし1px×アンダーライン切替 ＆ 生徒授業タブ(クリーム黄太線なし/3列共有罫線/質問欄削除/日英完全対応) ＆ 先生授業タブ(N4対象生徒バー白ベースボタン/ID＆先生名非表示/チャット削除/3列共有罫線)＋実Chrome E2E(PC1280/スマホ390) OK (FIX-199)")
+
+    # -----------------------------------------------------------------
+    # [G184] 全タブ右上セクション説明文(.ed-sec-sub)の完全撤去
+    #        （基礎・実践・JLPT・メディア・先生授業・生徒授業・マイページの全7箇所＋日英i18nキー削除）＋実Chrome E2E (FIX-200)
+    # -----------------------------------------------------------------
+    g184_issues = []
+    _app184 = read_text('app.html')
+    _pub_app184 = read_text('public/app.html')
+    _mob_app184 = read_text('📱_日本語学習アプリ.html')
+    if _app184 != _pub_app184:
+        g184_issues.append("app.html と public/app.html が不一致")
+    if _app184 != _mob_app184:
+        g184_issues.append("app.html と 📱_日本語学習アプリ.html が不一致")
+
+    for _forb184 in (
+        'ed-sec-sub',
+        'secSubBasics', 'secSubPractice', 'secSubJlpt', 'secSubMedia', 'secSubLessons', 'secSubMypage',
+        '教材・単語・ライティング・苦手克服の4つの土台',
+        'ビジネス敬語から会話・発話トレーニングまで',
+        '勉強方法またはレベルから選んで演習できます',
+        'ニュース・アンケート・動画・コラム（順次公開）',
+        '生徒側は現在非表示・準備中',
+        '宿題・授業の復習ノート・板書アルバム',
+        'マイリスト管理と全体の学習進捗を確認できます',
+        'Textbooks, flashcards, writing & focused drills',
+        'Business keigo, speaking & real-life practice',
+        'Study by method or target JLPT level',
+        'News, weekly polls, videos & columns',
+        'Homework, review notes & whiteboard',
+        'Manage saved words and track overall progress',
+    ):
+        if _forb184 in _app184:
+            g184_issues.append(f"app.html に削除対象の右上説明要素/文言 '{_forb184}' が残存")
+
+    for _req184 in (
+        '<span class="ed-sec-label">BASICS</span>',
+        '<span class="ed-sec-label">PRACTICE</span>',
+        '<span class="ed-sec-label">JLPT</span>',
+        '<span class="ed-sec-label">MEDIA</span>',
+        '<span class="ed-sec-label">LESSONS · TEACHER</span>',
+        '<span class="ed-sec-label">LESSONS</span>',
+        '<span class="ed-sec-label">MY PAGE</span>',
+    ):
+        if _req184 not in _app184:
+            g184_issues.append(f"app.html に必須左ラベル '{_req184}' が欠落")
+
+    if CHROME_BIN and not g184_issues:
+        import http.server as _hs184, threading as _th184, html as _html184
+        _g184_inj = r"""<script>
+        window.addEventListener('load', function() {
+          setTimeout(function() {
+            const out = { ok: false, errs: [], langs: {} };
+            try {
+              const expected = {
+                basics: 'BASICS',
+                practice: 'PRACTICE',
+                jlpt: 'JLPT',
+                media: 'MEDIA',
+                mypage: 'MY PAGE',
+                student_lessons_draft: 'LESSONS',
+                teacher_lessons: 'LESSONS · TEACHER'
+              };
+              ['ja', 'en'].forEach(function(lang) {
+                if (window.dpSetLang) window.dpSetLang(lang, { persist: false });
+                const res = {};
+                // General/public tabs
+                localStorage.clear();
+                if (window.AppAuth && window.AppAuth.syncSessionFromStorage) window.AppAuth.syncSessionFromStorage();
+                ['basics', 'practice', 'jlpt', 'media', 'mypage'].forEach(function(hub) {
+                  if (window.dpOpenHub) window.dpOpenHub(hub);
+                  const panel = document.getElementById('dp-panel-' + hub);
+                  const intro = panel ? panel.querySelector('.ed-sec-intro') : null;
+                  res[hub] = {
+                    subCount: panel ? panel.querySelectorAll('.ed-sec-sub').length : -1,
+                    introText: intro ? intro.textContent.replace(/\s+/g, ' ').trim() : '',
+                    overflow: Math.max(0, document.documentElement.scrollWidth - window.innerWidth)
+                  };
+                });
+                // Student lessons draft (teacher preview student_after)
+                localStorage.setItem('haku_teacher_session', 'true');
+                localStorage.removeItem('haku_current_student_id');
+                if (window.AppAuth && window.AppAuth.refreshCurrentStudent) window.AppAuth.refreshCurrentStudent();
+                if (window.AppAuth && window.AppAuth.setTeacherPreviewMode) window.AppAuth.setTeacherPreviewMode('student_after');
+                window.dispatchEvent(new Event('haku-auth-synced'));
+                if (window.dpSetLang) window.dpSetLang(lang, { persist: false });
+                if (window.dpOpenHub) window.dpOpenHub('student_lessons_draft');
+                const sPanel = document.getElementById('dp-panel-student_lessons_draft');
+                const sIntro = sPanel ? sPanel.querySelector('.ed-sec-intro') : null;
+                res.student_lessons_draft = {
+                  subCount: sPanel ? sPanel.querySelectorAll('.ed-sec-sub').length : -1,
+                  introText: sIntro ? sIntro.textContent.replace(/\s+/g, ' ').trim() : '',
+                  overflow: Math.max(0, document.documentElement.scrollWidth - window.innerWidth)
+                };
+                // Teacher lessons
+                if (window.AppAuth && window.AppAuth.setTeacherPreviewMode) window.AppAuth.setTeacherPreviewMode('teacher');
+                window.dispatchEvent(new Event('haku-auth-synced'));
+                if (window.dpSetLang) window.dpSetLang(lang, { persist: false });
+                if (window.dpOpenHub) window.dpOpenHub('teacher_lessons');
+                const tPanel = document.getElementById('dp-panel-teacher_lessons');
+                const tIntro = tPanel ? tPanel.querySelector('.ed-sec-intro') : null;
+                res.teacher_lessons = {
+                  subCount: tPanel ? tPanel.querySelectorAll('.ed-sec-sub').length : -1,
+                  introText: tIntro ? tIntro.textContent.replace(/\s+/g, ' ').trim() : '',
+                  overflow: Math.max(0, document.documentElement.scrollWidth - window.innerWidth)
+                };
+                out.langs[lang] = res;
+              });
+              out.totalSubEls = document.querySelectorAll('.ed-sec-sub').length;
+              localStorage.clear();
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g184_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 500);
+        });
+        </script>"""
+        class _G184Handler(_hs184.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                rel = path.split('?', 1)[0].lstrip('/')
+                return os.path.join(REPO_ROOT, rel)
+            def do_GET(self):
+                clean = self.path.split('?', 1)[0]
+                if clean == '/app.html':
+                    raw = read_text('app.html')
+                    data = raw.replace('</body>', _g184_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                super().do_GET()
+            def log_message(self, *args):
+                pass
+        _srv184 = _hs184.ThreadingHTTPServer(('127.0.0.1', 0), _G184Handler)
+        _port184 = _srv184.server_address[1]
+        _th184.Thread(target=_srv184.serve_forever, daemon=True).start()
+        _exp184 = {
+            'basics': 'BASICS',
+            'practice': 'PRACTICE',
+            'jlpt': 'JLPT',
+            'media': 'MEDIA',
+            'mypage': 'MY PAGE',
+            'student_lessons_draft': 'LESSONS',
+            'teacher_lessons': 'LESSONS · TEACHER',
+        }
+        try:
+            for _ws184 in ('1280,800', '390,844'):
+                with tempfile.TemporaryDirectory() as _pd184:
+                    _r184 = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws184}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd184}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                         '--virtual-time-budget=6000', '--dump-dom', f'http://127.0.0.1:{_port184}/app.html?__e2e_test=1'],
+                        capture_output=True, text=True, errors='replace', timeout=30
+                    )
+                _m184 = re.search(r'<div id="__g184_res__">([\s\S]*?)</div>', _r184.stdout)
+                _res184 = json.loads(_html184.unescape(_m184.group(1))) if _m184 else None
+                if not _res184 or not _res184.get('ok') or _res184.get('errs') or _res184.get('totalSubEls', -1) != 0:
+                    g184_issues.append(f"実Chrome E2E(G184 {_ws184}): {_res184}")
+                    continue
+                for _lg184 in ('ja', 'en'):
+                    _lmap = _res184.get('langs', {}).get(_lg184, {})
+                    for _hk184, _hlbl184 in _exp184.items():
+                        _hv = _lmap.get(_hk184, {})
+                        if (_hv.get('subCount') != 0
+                            or _hv.get('introText') != _hlbl184
+                            or _hv.get('overflow', 99) > 2):
+                            g184_issues.append(f"実Chrome E2E(G184 {_ws184} {_lg184}/{_hk184}): {_hv}")
+        finally:
+            _srv184.shutdown()
+
+    if g184_issues:
+        fail("G184: 全タブ右上セクション説明文(.ed-sec-sub)の完全撤去（基礎・実践・JLPT・メディア・授業・マイページ全7箇所＆日英i18n削除）＋実Chrome E2E (FIX-200)", "; ".join(g184_issues[:5]))
+    else:
+        ok("G184: 全タブ右上セクション説明文(.ed-sec-sub)完全撤去（基礎/実践/JLPT/メディア/先生授業/生徒授業/マイページ全7箇所＆日英secSubキー削除・左ラベル維持）＋実Chrome E2E(JA/EN×PC1280/スマホ390) OK (FIX-200)")
 
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)

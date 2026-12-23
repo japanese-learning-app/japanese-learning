@@ -1,7 +1,7 @@
 {
   "version": "2026-12-23",
-  "min_protected_fixes": 199,
-  "min_regression_checks": 212,
+  "min_protected_fixes": 200,
+  "min_regression_checks": 213,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1198,6 +1198,12 @@
       "category": "JLPTカウントダウンバー淡ブルー化(#F4F7FC×白JLPT枠×太線なし×アンダーライン切替)＆生徒・先生「授業」タブの案1-B 3列共有罫線統一・質問/チャット欄削除・先生N4対象生徒バー(白ベースボタン・ID/先生名非表示)・日英完全対応",
       "requirement": "①app.html(+public/・📱_日本語学習アプリ.html)のJLPTタブカウントダウンバー(.dp-jlpt-countdown)を濃紺ベタ塗りから淡ブルー背景(#F4F7FC)・太線なし4辺1px細枠(#DCE5F2)・JLPTバッジ内のみ白背景(#FFFFFF)へ刷新し、下の切替タブ(.dp-jlpt-switcher)を案Bアンダーライン式へ統一すること、②生徒側「授業」タブ(#dp-panel-student_lessons_draft)へLESSONS見出しバー・太線なし1pxクリーム黄通知バー(#FFFDF7/#E8DEC0・白ボタン)・3列共有罫線グリッド(.dp-lesson-grid-3)を適用し、下段の『先生への質問・メッセージ』欄を削除するとともに、タブ名・見出し・3カード・通知バー(宿題/復習ノート/空状態)のすべてを英語/日本語へ完全連動させること、③先生側「授業」タブ(#dp-panel-teacher_lessons)から『生徒とのチャット』欄を削除して同じ3列共有罫線グリッドへ統一し、上部の対象生徒バー(.dp-teacher-target-bar)をN4淡アクア(#EBF6F9/枠#C3E3EC)＋白枠バッジ＋白ベースボタン(.dp-btn-n4-white/.dp-btn-n4-switch)へ刷新し、対象生徒表示(#dp-lessons-target-name)からIDと先生名を除いて『〇〇 さん』または『未選択』のみ表示すること",
       "automated_check": "verify_all_regressions.py:G183 (Static/Mirror/No-Chat-Msg Guard + PC 1280px & Mobile 390px Real Chrome E2E Verifying JLPT Soft Blue/White Badge/Underline Tabs, Student Lessons EN↔JA Switch/Yellow 1px Notice/3-Col Grid & Teacher Lessons N4 White-Button Bar/No-ID-TeacherName)"
+    },
+    {
+      "id": "FIX-200",
+      "category": "ポータル全タブ(app.html)のセクション見出し右上サブ説明文(.ed-sec-sub)を基礎・実践・JLPT・メディア・先生授業・生徒授業・マイページの全7箇所から完全撤去",
+      "requirement": "app.html(+public/・📱_日本語学習アプリ.html)の全7タブパネル（基礎/BASICS・実践/PRACTICE・JLPT・メディア/MEDIA・先生授業/LESSONS · TEACHER・生徒授業/LESSONS・マイページ/MY PAGE）の .ed-sec-intro 右上に表示されていた説明テキスト要素(.ed-sec-sub)および未使用CSS・日英i18nキー(secSubBasics/secSubPractice/secSubJlpt/secSubMedia/secSubLessons/secSubMypage)を完全に削除し、左側の英字ラベル(.ed-sec-label)のみのスッキリした見出しバーに統一すること（日本語・英語両表示およびPC1280/スマホ390pxすべてで右上説明文0件・はみ出し0pxを維持）",
+      "automated_check": "verify_all_regressions.py:G184 (Static/Mirror/Zero-.ed-sec-sub & Zero-secSub-i18n Audit + PC 1280px & Mobile 390px Real Chrome E2E across JA/EN verifying all 7 panels show only left .ed-sec-label with zero right-side subtitles)"
     }
   ]
 }
