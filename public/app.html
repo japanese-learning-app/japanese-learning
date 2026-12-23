@@ -6472,26 +6472,26 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
   font-size: 12.5px; font-weight: 800; box-shadow: 0 10px 26px rgba(40,54,85,0.28);
   transition: opacity 0.2s; pointer-events: none;
 }
-/* ==== Student Lessons Tab Notice Bars (Homework Yellow + Unread Review Blue) ==== */
+/* ==== Student Lessons Tab Notice Bars (Soft Uniform 1px Cream Yellow + Soft Blue) ==== */
 .dp-lesson-notices { display: flex; flex-direction: column; gap: 10px; }
 .dp-ln-bar {
-  border-radius: 14px; padding: 12px 16px;
+  border-radius: 0; padding: 12px 16px;
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-  font-size: 0.82rem; font-weight: 700;
+  font-size: 0.82rem; font-weight: 600;
 }
-.dp-ln-bar.is-hw { background: #FFFDF2; border: 1.5px solid #E5CC7A; color: #7C5E14; }
-.dp-ln-bar.is-review { background: #EDF7F9; border: 1.5px solid #A1D6E2; color: #127285; }
-.dp-ln-bar.is-empty { background: #FFFFFF; border: 1.5px solid #D9DFEA; color: #5A6B82; font-weight: 600; }
+.dp-ln-bar.is-hw { background: #FFFDF7; border: 1px solid #E8DEC0; color: #5C4618; }
+.dp-ln-bar.is-review { background: #F4FAFC; border: 1px solid #CBE1EC; color: #1F566B; }
+.dp-ln-bar.is-empty { background: #FAFBFD; border: 1px solid #DDE2EB; color: #5C697F; font-weight: 500; }
 .dp-ln-left { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1 1 220px; line-height: 1.45; }
 .dp-ln-cta {
-  border-radius: 9px; padding: 7px 14px; font-size: 0.78rem; font-weight: 800;
+  border-radius: 2px; padding: 6px 14px; font-size: 0.76rem; font-weight: 700;
   text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
-  white-space: nowrap; flex-shrink: 0;
+  white-space: nowrap; flex-shrink: 0; transition: background-color 0.15s ease, border-color 0.15s ease;
 }
-.dp-ln-bar.is-hw .dp-ln-cta { background: #7C5E14; color: #FFFFFF; }
-.dp-ln-bar.is-hw .dp-ln-cta:hover { background: #63490D; }
-.dp-ln-bar.is-review .dp-ln-cta { background: #1995AD; color: #FFFFFF; }
-.dp-ln-bar.is-review .dp-ln-cta:hover { background: #127285; }
+.dp-ln-bar.is-hw .dp-ln-cta { background: #FFFFFF; color: #6D5116; border: 1px solid #D9C48A; }
+.dp-ln-bar.is-hw .dp-ln-cta:hover { background: #FAF4E1; }
+.dp-ln-bar.is-review .dp-ln-cta { background: #FFFFFF; color: #1F566B; border: 1px solid #AED1E0; }
+.dp-ln-bar.is-review .dp-ln-cta:hover { background: #E9F5FA; }
 @media (max-width: 640px) {
   .dp-ln-bar { flex-direction: column; align-items: stretch; gap: 8px; padding: 11px 13px; }
   .dp-ln-left { flex: none; align-items: flex-start; }
@@ -6763,39 +6763,243 @@ a:focus:not(:focus-visible) {
   background: var(--nv-gray-soft) !important;
 }
 .dp-jlpt-countdown {
-  background: var(--nv-navy) !important;
-  color: #FFFFFF !important;
-  border: none !important;
-  padding: 16px 22px !important;
+  background: #F4F7FC !important;
+  color: #283655 !important;
+  border: 1px solid #DCE5F2 !important;
+  padding: 14px 20px !important;
   margin-bottom: 18px !important;
 }
-.dp-jlpt-countdown span { color: #FFFFFF !important; }
-.dp-jlpt-countdown > div:first-child > span:first-child {
-  background: rgba(255,255,255,0.16) !important;
-  color: #FFFFFF !important;
-  border: 1px solid rgba(255,255,255,0.28) !important;
-  border-radius: 2px !important;
+.dp-jlpt-cd-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 1.4;
 }
-.dp-jlpt-countdown > div:last-child > span:nth-child(2) {
-  color: #FFFFFF !important;
-  font-size: 1.5rem !important;
+.dp-jlpt-cd-badge {
+  background: #FFFFFF !important;
+  color: #283655 !important;
+  border: 1px solid #CBD9EE !important;
+  border-radius: 2px !important;
+  font-size: 0.6875rem !important;
   font-weight: 800 !important;
+  padding: 2px 8px !important;
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+}
+.dp-jlpt-cd-title {
+  color: #283655 !important;
+  font-size: 0.84rem !important;
+  font-weight: 700 !important;
+}
+.dp-jlpt-cd-right {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+}
+.dp-jlpt-cd-prefix {
+  color: #5A6C86 !important;
+  font-size: 0.8125rem !important;
+  font-weight: 600 !important;
+}
+.dp-jlpt-cd-days {
+  color: #283655 !important;
+  font-size: 1.4rem !important;
+  font-weight: 800 !important;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.dp-jlpt-cd-unit {
+  color: #4A6084 !important;
+  font-size: 0.8125rem !important;
+  font-weight: 600 !important;
 }
 .dp-jlpt-switcher {
-  background: #FFFFFF !important;
-  border: 1px solid var(--nv-line) !important;
-  padding: 3px !important;
+  display: flex !important;
+  width: 100%;
+  gap: 24px !important;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid var(--nv-line) !important;
+  padding: 0 !important;
   margin-bottom: 20px !important;
 }
 .dp-jlpt-mode-btn {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 2px solid transparent !important;
   border-radius: 0 !important;
-  padding: 8px 18px !important;
-  color: var(--nv-ink-2) !important;
-  font-weight: 700 !important;
+  padding: 0 2px 10px !important;
+  margin-bottom: -1px !important;
+  color: var(--nv-muted) !important;
+  font-size: 0.84rem !important;
+  font-weight: 600 !important;
+}
+.dp-jlpt-mode-btn:hover {
+  color: var(--nv-ink) !important;
 }
 .dp-jlpt-mode-btn.active {
-  background: var(--nv-navy) !important;
-  color: #FFFFFF !important;
+  background: transparent !important;
+  color: var(--nv-ink) !important;
+  font-weight: 700 !important;
+  border-bottom-color: var(--nv-navy) !important;
+}
+/* FIX-199: Lessons 3-Column Shared Hairline Grid & Teacher N4 Target Bar (White-Base Buttons) */
+.dp-lesson-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  border-top: 2px solid var(--nv-navy);
+  border-left: 1px solid var(--nv-line);
+  counter-reset: ed-lesson-cell;
+}
+.dp-lesson-card {
+  position: relative;
+  counter-increment: ed-lesson-cell;
+  background: #FFFFFF;
+  border-right: 1px solid var(--nv-line);
+  border-bottom: 1px solid var(--nv-line);
+  border-radius: 0;
+  padding: 28px 22px 24px;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.dp-lesson-card::before {
+  content: "0" counter(ed-lesson-cell);
+  position: absolute;
+  top: 12px;
+  left: 15px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #AEB7C6;
+}
+.dp-lesson-card:hover {
+  background: var(--nv-gray-soft);
+}
+.dp-lesson-card-arrow {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  color: #8A96AA;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+.dp-lesson-card:hover .dp-lesson-card-arrow {
+  color: var(--nv-navy);
+  transform: translateX(3px);
+}
+.dp-lesson-card-icon {
+  color: var(--nv-navy);
+  margin: 10px 0 14px;
+  display: inline-flex;
+  align-items: center;
+}
+.dp-lesson-card-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--nv-ink);
+  line-height: 1.35;
+}
+.dp-lesson-card-sub {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--nv-muted);
+  margin-top: 3px;
+}
+.dp-lesson-card-desc {
+  font-size: 0.79rem;
+  color: var(--nv-ink-2);
+  line-height: 1.62;
+  margin-top: 9px;
+}
+.dp-teacher-target-bar {
+  background: #EBF6F9;
+  border: 1px solid #C3E3EC;
+  border-radius: 0;
+  padding: 13px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.dp-teacher-target-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.dp-teacher-target-tag {
+  background: #FFFFFF;
+  color: #0E5A6B;
+  border: 1px solid #B3DCE7;
+  border-radius: 2px;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  padding: 2px 9px;
+  flex-shrink: 0;
+}
+.dp-teacher-target-name {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #0E5A6B;
+}
+.dp-teacher-target-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.dp-btn-n4-white {
+  background: #FFFFFF;
+  color: #0E5A6B;
+  border: 1px solid #B3DCE7;
+  border-radius: 2px;
+  padding: 6px 13px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: inherit;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.dp-btn-n4-white:hover {
+  background: #F4FAFC;
+  border-color: #18869C;
+}
+.dp-btn-n4-switch {
+  background: #FFFFFF;
+  color: #0E5A6B;
+  border: 1.5px solid #8CC8D8;
+  border-radius: 2px;
+  padding: 6px 14px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: inherit;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.dp-btn-n4-switch:hover {
+  background: #F4FAFC;
+  border-color: #18869C;
+}
+@media (max-width: 720px) {
+  .dp-lesson-grid-3 { grid-template-columns: 1fr; }
+  .dp-lesson-card { padding: 24px 18px 20px; }
+  .dp-teacher-target-bar { padding: 12px 14px; }
 }
 .dp-jlpt-group-lbl {
   font-size: 0.78rem !important;
@@ -7951,7 +8155,7 @@ body.dp-has-teacher-session.dp-preview-student-before #dp-draft-prelogin-stage {
       <!-- ハク先生プレビュー限定：制作中の生徒ログイン後「授業」タブ（本物の生徒・一般には完全非表示） -->
       <button type="button" class="dp-rib-btn dp-student-draft-only-tab" id="dp-rib-student-lessons-draft" onclick="dpOpenHub('student_lessons_draft')">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-        <span>授業</span>
+        <span data-dp-i18n="tabLessons">授業</span>
       </button>
       <button type="button" class="dp-rib-btn" id="dp-rib-mypage" onclick="dpOpenHub('mypage')">
         <span class="dp-rib-avatar">
@@ -8394,66 +8598,43 @@ body.dp-has-teacher-session.dp-preview-student-before #dp-draft-prelogin-stage {
     </div>
   </section>
 
-  <!-- ================= TAB 6 (先生専用): 授業（生徒からは完全非表示・準備中ステータス付き） ================= -->
+  <!-- ================= TAB 6 (先生専用): 授業（生徒からは完全非表示・N4対象生徒バー＆3列共有罫線） ================= -->
   <section id="dp-panel-teacher_lessons" class="dp-tab-panel">
+    <div class="ed-sec-intro">
+      <span class="ed-sec-label">LESSONS · TEACHER</span>
+      <span class="ed-sec-sub">生徒側は現在非表示・準備中</span>
+    </div>
     <div class="dp-stack">
-      <div class="dp-box" style="padding:16px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
-        <div>
-          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <span style="font-size:0.95rem; font-weight:700; color:#1E1F26;">授業（対象生徒：<span id="dp-lessons-target-name">未選択</span>）</span>
-            <span class="dp-cs-badge">生徒側は現在非表示・準備中</span>
-          </div>
-          <div style="font-size:0.74rem; color:#6E7B91; margin-top:3px;">対象生徒の切り替えは「生徒管理」タブの一番上からログアウト不要で行えます</div>
+      <div class="dp-teacher-target-bar">
+        <div class="dp-teacher-target-left">
+          <span class="dp-teacher-target-tag">対象生徒</span>
+          <span id="dp-lessons-target-name" class="dp-teacher-target-name">未選択</span>
         </div>
-        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <div class="dp-teacher-target-actions">
           <!-- 先生専用復習リンク（生徒・未ログイン・一般プレビュー中は display:none 厳守） -->
-          <a href="mypage.html?mode=lesson&tab=review" id="portal-header-lesson-hub" data-teacher-display="inline-flex" class="dp-btn-outline teacher-only-lesson-hub" style="display:none; padding:7px 13px; font-size:0.75rem;">授業復習・宿題を開く →</a>
-          <button type="button" class="dp-btn-navy" style="padding:7px 14px; font-size:0.75rem;" onclick="dpOpenHub('teacher_students')">生徒を切り替える</button>
+          <a href="mypage.html?mode=lesson&tab=review" id="portal-header-lesson-hub" data-teacher-display="inline-flex" class="dp-btn-n4-white teacher-only-lesson-hub" style="display:none;">授業復習・宿題を開く →</a>
+          <button type="button" class="dp-btn-n4-switch" onclick="dpOpenHub('teacher_students')">生徒を切り替える</button>
         </div>
       </div>
 
-      <!-- チャット（準備中 — design-preview1 準拠） -->
-      <div aria-disabled="true" class="dp-box dp-coming-soon" style="padding:16px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px;">
-        <div style="display:flex; align-items:center; gap:10px;">
-          <span class="dp-cat-icon" style="width:36px; height:36px; border-radius:10px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
-          <div>
-            <div style="font-size:0.88rem; font-weight:700; color:#1E1F26;">生徒とのチャット</div>
-            <div style="font-size:0.74rem; color:#6E7B91;">メッセージ履歴・返信機能</div>
-          </div>
-        </div>
-        <span class="dp-cs-badge">準備中</span>
-      </div>
-
-      <div class="dp-grid-3">
-        <a href="mypage.html?mode=lesson&tab=homework" class="dp-cat-card">
-          <div style="display:flex; flex-direction:column; gap:10px;">
-            <div class="dp-cat-top">
-              <span class="dp-cat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
-              <span class="dp-cat-arrow">→</span>
-            </div>
-            <div class="dp-cat-title">今回の宿題</div>
-            <div class="dp-cat-desc">先生から届いた課題を確認して、そのままアプリから提出できます</div>
-          </div>
+      <div class="dp-lesson-grid-3">
+        <a href="mypage.html?mode=lesson&tab=homework" class="dp-lesson-card">
+          <span class="dp-lesson-card-arrow">→</span>
+          <span class="dp-lesson-card-icon"><svg width="42" height="42" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="20" y="18" width="56" height="62" rx="4"/><path d="M36 18v-4a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v4"/><polyline points="34,44 43,53 62,34"/><line x1="34" y1="65" x2="62" y2="65"/></svg></span>
+          <div class="dp-lesson-card-title">今回の宿題</div>
+          <div class="dp-lesson-card-desc">先生から届いた課題を確認して、そのままアプリから提出できます</div>
         </a>
-        <a href="mypage.html?mode=lesson&tab=review" class="dp-cat-card is-primary">
-          <div style="display:flex; flex-direction:column; gap:10px;">
-            <div class="dp-cat-top">
-              <span class="dp-cat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
-              <span class="dp-cat-arrow">→</span>
-            </div>
-            <div class="dp-cat-title">授業の復習・共有ノート</div>
-            <div class="dp-cat-desc">前回のレッスンで出てきた単語や先生からのまとめを、いつでも見返せます</div>
-          </div>
+        <a href="mypage.html?mode=lesson&tab=review" class="dp-lesson-card">
+          <span class="dp-lesson-card-arrow">→</span>
+          <span class="dp-lesson-card-icon"><svg width="42" height="42" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 20h48a4 4 0 0 1 4 4v52a4 4 0 0 1-4 4H22V20z"/><line x1="32" y1="20" x2="32" y2="80"/><line x1="42" y1="36" x2="62" y2="36"/><line x1="42" y1="48" x2="62" y2="48"/><line x1="42" y1="60" x2="54" y2="60"/></svg></span>
+          <div class="dp-lesson-card-title">授業の復習・共有ノート</div>
+          <div class="dp-lesson-card-desc">前回のレッスンで出てきた単語や先生からのまとめを、いつでも見返せます</div>
         </a>
-        <a href="mypage.html?mode=lesson&tab=board&studio=1" class="dp-cat-card">
-          <div style="display:flex; flex-direction:column; gap:10px;">
-            <div class="dp-cat-top">
-              <span class="dp-cat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
-              <span class="dp-cat-arrow">→</span>
-            </div>
-            <div class="dp-cat-title">板書アルバム</div>
-            <div class="dp-cat-desc">授業中に先生が書いたホワイトボードを日付ごとに自動保存。復習にすぐ振り返れます</div>
-          </div>
+        <a href="mypage.html?mode=lesson&tab=board&studio=1" class="dp-lesson-card">
+          <span class="dp-lesson-card-arrow">→</span>
+          <span class="dp-lesson-card-icon"><svg width="42" height="42" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="20" width="68" height="46" rx="3"/><line x1="34" y1="78" x2="62" y2="78"/><line x1="48" y1="66" x2="48" y2="78"/><path d="M26 48c8-10 14-10 20 0s12 8 22-8"/></svg></span>
+          <div class="dp-lesson-card-title">板書アルバム</div>
+          <div class="dp-lesson-card-desc">授業中に先生が書いたホワイトボードを日付ごとに自動保存。復習にすぐ振り返れます</div>
         </a>
       </div>
     </div>
@@ -8466,53 +8647,37 @@ body.dp-has-teacher-session.dp-preview-student-before #dp-draft-prelogin-stage {
 
   <!-- ================= TAB 8 (先生プレビュー限定・制作中): 生徒ログイン後の「授業」タブ ================= -->
   <section id="dp-panel-student_lessons_draft" class="dp-tab-panel">
+    <div class="ed-sec-intro">
+      <span class="ed-sec-label">LESSONS</span>
+      <span class="ed-sec-sub" data-dp-i18n="secSubLessons">宿題・授業の復習ノート・板書アルバム</span>
+    </div>
     <div class="dp-stack">
       <!-- 生徒の名前バーを廃止し、未提出宿題・未確認復習ノートの通知欄へ刷新 -->
       <span id="dp-student-draft-lessons-name" style="display:none;" aria-hidden="true">生徒</span>
       <div id="dp-student-lesson-notices" class="dp-lesson-notices"></div>
 
-      <div class="dp-grid-3">
-        <a href="mypage.html?mode=lesson&tab=homework" class="dp-cat-card is-primary">
-          <div style="display:flex; flex-direction:column; gap:10px;">
-            <div class="dp-cat-top">
-              <span class="dp-cat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
-              <span class="dp-cat-arrow">→</span>
-            </div>
-            <div class="dp-cat-title">今回の宿題</div>
-            <div class="dp-cat-desc">先生から届いた宿題・音読・作文を確認して、ここからそのまま提出できます。</div>
-          </div>
+      <div class="dp-lesson-grid-3">
+        <a href="mypage.html?mode=lesson&tab=homework" class="dp-lesson-card">
+          <span class="dp-lesson-card-arrow">→</span>
+          <span class="dp-lesson-card-icon"><svg width="42" height="42" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="20" y="18" width="56" height="62" rx="4"/><path d="M36 18v-4a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v4"/><polyline points="34,44 43,53 62,34"/><line x1="34" y1="65" x2="62" y2="65"/></svg></span>
+          <div class="dp-lesson-card-title" data-dp-i18n="lHwTitle">今回の宿題</div>
+          <div class="dp-lesson-card-sub" data-dp-i18n="lHwSub">宿題・音読・作文の確認と提出</div>
+          <div class="dp-lesson-card-desc" data-dp-i18n="lHwDesc">先生から届いた宿題を確認して、ここからそのまま提出できます。</div>
         </a>
-        <a href="mypage.html?mode=lesson&tab=review" class="dp-cat-card">
-          <div style="display:flex; flex-direction:column; gap:10px;">
-            <div class="dp-cat-top">
-              <span class="dp-cat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
-              <span class="dp-cat-arrow">→</span>
-            </div>
-            <div class="dp-cat-title">授業の復習ノート</div>
-            <div class="dp-cat-desc">レッスンで出てきた単語や自然な言い換えメモを、日付ごとに見返せます。</div>
-          </div>
+        <a href="mypage.html?mode=lesson&tab=review" class="dp-lesson-card">
+          <span class="dp-lesson-card-arrow">→</span>
+          <span class="dp-lesson-card-icon"><svg width="42" height="42" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 20h48a4 4 0 0 1 4 4v52a4 4 0 0 1-4 4H22V20z"/><line x1="32" y1="20" x2="32" y2="80"/><line x1="42" y1="36" x2="62" y2="36"/><line x1="42" y1="48" x2="62" y2="48"/><line x1="42" y1="60" x2="54" y2="60"/></svg></span>
+          <div class="dp-lesson-card-title" data-dp-i18n="lRevTitle">授業の復習ノート</div>
+          <div class="dp-lesson-card-sub" data-dp-i18n="lRevSub">日付ごとの単語・自然な言い換えメモ</div>
+          <div class="dp-lesson-card-desc" data-dp-i18n="lRevDesc">レッスンで出てきた単語や自然な言い換えメモを、日付ごとに見返せます。</div>
         </a>
-        <a href="mypage.html?mode=lesson&tab=board" class="dp-cat-card">
-          <div style="display:flex; flex-direction:column; gap:10px;">
-            <div class="dp-cat-top">
-              <span class="dp-cat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
-              <span class="dp-cat-arrow">→</span>
-            </div>
-            <div class="dp-cat-title">板書アルバム</div>
-            <div class="dp-cat-desc">授業中に書いたホワイトボードの記録をいつでも見返して復習できます。</div>
-          </div>
+        <a href="mypage.html?mode=lesson&tab=board" class="dp-lesson-card">
+          <span class="dp-lesson-card-arrow">→</span>
+          <span class="dp-lesson-card-icon"><svg width="42" height="42" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="20" width="68" height="46" rx="3"/><line x1="34" y1="78" x2="62" y2="78"/><line x1="48" y1="66" x2="48" y2="78"/><path d="M26 48c8-10 14-10 20 0s12 8 22-8"/></svg></span>
+          <div class="dp-lesson-card-title" data-dp-i18n="lWbTitle">板書アルバム</div>
+          <div class="dp-lesson-card-sub" data-dp-i18n="lWbSub">授業中のホワイトボード記録</div>
+          <div class="dp-lesson-card-desc" data-dp-i18n="lWbDesc">授業中に書いたホワイトボードの記録をいつでも見返して復習できます。</div>
         </a>
-      </div>
-
-      <div aria-disabled="true" class="dp-box dp-coming-soon" style="padding:16px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px;">
-        <div style="display:flex; align-items:center; gap:10px;">
-          <span class="dp-cat-icon" style="width:36px; height:36px; border-radius:10px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
-          <div>
-            <div style="font-size:0.88rem; font-weight:700; color:#1E1F26;">先生への質問・メッセージ</div>
-            <div style="font-size:0.74rem; color:#6E7B91;">レッスン外の質問や連絡機能</div>
-          </div>
-        </div>
-        <span class="dp-cs-badge">準備中</span>
       </div>
     </div>
   </section>
@@ -8749,7 +8914,7 @@ body.dp-has-teacher-session.dp-preview-student-before #dp-draft-prelogin-stage {
   </button>
   <button type="button" class="dp-mob-tab dp-student-draft-only-tab" id="dp-mob-student_lessons_draft" onclick="dpOpenHub('student_lessons_draft')">
     <span class="dp-mob-tab-pill"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
-    <span>授業</span>
+    <span data-dp-i18n="tabLessons">授業</span>
   </button>
   <button type="button" class="dp-mob-tab" id="dp-mob-media" onclick="dpOpenHub('media')">
     <span class="dp-mob-tab-pill"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><line x1="10" y1="8" x2="18" y2="8"/><line x1="10" y1="13" x2="18" y2="13"/></svg></span>
@@ -23895,7 +24060,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
   const DP_I18N = {
     ja: {
       appName: '日本語アプリ', btnSearch: '検索', langLabel: '日本語',
-      tabHome: 'ホーム', tabBasics: '基礎', tabPractice: '実践', tabJlpt: 'JLPT', tabMedia: 'メディア', tabMypage: 'マイページ',
+      tabHome: 'ホーム', tabBasics: '基礎', tabPractice: '実践', tabJlpt: 'JLPT', tabMedia: 'メディア', tabLessons: '授業', tabMypage: 'マイページ',
       home3Title: 'これ、日本語で何と言う？', home3Btn: '言い換える',
       homeTutorTitle: '日本語の先生と会話練習しませんか？',
       homeTutorSub: 'アプリで学んだ表現を、マンツーマンのオンライン授業ですぐに実践できます。',
@@ -23905,7 +24070,14 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       secSubPractice: 'ビジネス敬語から会話・発話トレーニングまで',
       secSubJlpt: '勉強方法またはレベルから選んで演習できます',
       secSubMedia: 'ニュース・アンケート・動画・コラム（順次公開）',
+      secSubLessons: '宿題・授業の復習ノート・板書アルバム',
       secSubMypage: 'マイリスト管理と全体の学習進捗を確認できます',
+      lHwTitle: '今回の宿題', lHwSub: '宿題・音読・作文の確認と提出',
+      lHwDesc: '先生から届いた宿題を確認して、ここからそのまま提出できます。',
+      lRevTitle: '授業の復習ノート', lRevSub: '日付ごとの単語・自然な言い換えメモ',
+      lRevDesc: 'レッスンで出てきた単語や自然な言い換えメモを、日付ごとに見返せます。',
+      lWbTitle: '板書アルバム', lWbSub: '授業中のホワイトボード記録',
+      lWbDesc: '授業中に書いたホワイトボードの記録をいつでも見返して復習できます。',
       bTextTitle: '教材', bTextSub: '基礎ステップ・日常会話・旅行・ディスカッション',
       bTextDesc: '全78レッスンを1文法ずつ段階的に学べます。',
       bTextPill: '基礎ステップ · 日常会話 · 旅行 · ディスカッション',
@@ -23965,7 +24137,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     },
     en: {
       appName: 'Japanese App', btnSearch: 'Search', langLabel: 'English',
-      tabHome: 'Home', tabBasics: 'Basics', tabPractice: 'Practice', tabJlpt: 'JLPT', tabMedia: 'Media', tabMypage: 'My Page',
+      tabHome: 'Home', tabBasics: 'Basics', tabPractice: 'Practice', tabJlpt: 'JLPT', tabMedia: 'Media', tabLessons: 'Lessons', tabMypage: 'My Page',
       home3Title: 'How do you say this in Japanese?', home3Btn: 'Rephrase',
       homeTutorTitle: 'Practice Speaking with a Teacher',
       homeTutorSub: 'Try out what you learned in 1-on-1 lessons with a Japanese tutor.',
@@ -23975,7 +24147,14 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       secSubPractice: 'Business keigo, speaking & real-life practice',
       secSubJlpt: 'Study by method or target JLPT level',
       secSubMedia: 'News, weekly polls, videos & columns',
+      secSubLessons: 'Homework, review notes & whiteboard',
       secSubMypage: 'Manage saved words and track overall progress',
+      lHwTitle: 'Homework', lHwSub: 'Assignments, reading & writing',
+      lHwDesc: 'Check homework from your teacher and submit directly from here.',
+      lRevTitle: 'Lesson Review Notes', lRevSub: 'Vocab & natural phrasing by date',
+      lRevDesc: 'Revisit words, corrections, and natural expressions from each lesson.',
+      lWbTitle: 'Whiteboard Album', lWbSub: 'Saved lesson whiteboards',
+      lWbDesc: 'Review saved whiteboard diagrams and notes from class anytime.',
       bTextTitle: 'Materials', bTextSub: 'Basic Steps, Daily Talk, Travel & Discussions',
       bTextDesc: '78 step-by-step lessons from basics to discussion.',
       bTextPill: 'Basic Steps · Daily Talk · Travel · Discussions',
@@ -24595,6 +24774,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     });
     dpInitHomeCarousel();
     dpRenderJlptStage();
+    if (typeof dpRenderStudentLessonNotices === 'function') dpRenderStudentLessonNotices();
     if (typeof dpSyncDrawerInfo === 'function') dpSyncDrawerInfo();
     if (typeof window.refreshWritingLanguageUI === 'function') window.refreshWritingLanguageUI();
     if (typeof refreshProgressStats === 'function') refreshProgressStats();
@@ -25524,6 +25704,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
   function dpRenderStudentLessonNotices() {
     const box = document.getElementById('dp-student-lesson-notices');
     if (!box) return;
+    const isEn = (dpLang === 'en');
     const auth = window.AppAuth;
     const cur = auth && auth.getCurrentStudent ? auth.getCurrentStudent() : null;
     const sid = (cur && cur.id && cur.id !== 'haku' && cur.id !== 'admin') ? String(cur.id) : '';
@@ -25552,8 +25733,8 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     if (isStudentAfter) {
       if (!hasStoredHw) {
         pendingHw = [
-          { id: 'hw_sample_quiz_1129', title: '11/29 授業の3分復習ミニクイズ（単語＆なぜダメ文法）' },
-          { id: 'hw_sample_diary_prompt', title: '今週の日記宿題：「最近楽しみにしていること」または自由テーマ' }
+          { id: 'hw_sample_quiz_1129', title: isEn ? '11/29 3-Min Review Mini Quiz (Vocab & Grammar)' : '11/29 授業の3分復習ミニクイズ（単語＆なぜダメ文法）' },
+          { id: 'hw_sample_diary_prompt', title: isEn ? 'Weekly Diary: Something you are looking forward to (or free topic)' : '今週の日記宿題：「最近楽しみにしていること」または自由テーマ' }
         ];
       }
       if (!hasStoredRevs) {
@@ -25561,7 +25742,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
         try { previewSeen = new Set(JSON.parse(sessionStorage.getItem('haku_draft_preview_seen_reviews') || '[]')); } catch (e) {}
         if (!previewSeen.has('rev_sample_20261129')) {
           unreadReviews = [
-            { id: 'rev_sample_20261129', date: '2026-11-29', title: '日常・住まいの表現 ＆ 職業・接続詞の自然な言い方' }
+            { id: 'rev_sample_20261129', date: '2026-11-29', title: isEn ? 'Daily Life Expressions & Natural Connectors' : '日常・住まいの表現 ＆ 職業・接続詞の自然な言い方' }
           ];
         }
       }
@@ -25573,27 +25754,34 @@ Advice: Explanation in ${targetLangName} why it is corrected.
 
     const bars = [];
     if (pendingHw.length > 0) {
-      const firstTitle = String(pendingHw[0].title || '宿題').replace(/^[\u{1F300}-\u{1FAFF}\u2600-\u27BF]\s*/u, '');
+      const firstTitle = String(pendingHw[0].title || (isEn ? 'Homework' : '宿題')).replace(/^[\u{1F300}-\u{1FAFF}\u2600-\u27BF]\s*/u, '');
+      const hwMsg = isEn
+        ? `${pendingHw.length} pending homework ${pendingHw.length === 1 ? 'item' : 'items'}: ${dpEscapeHtml(firstTitle)}`
+        : `未提出の宿題が ${pendingHw.length} 件あります：${dpEscapeHtml(firstTitle)}`;
       bars.push(`
         <div class="dp-ln-bar is-hw">
-          <div class="dp-ln-left">${icoCheckSq}<span>未提出の宿題が ${pendingHw.length} 件あります：${dpEscapeHtml(firstTitle)}</span></div>
-          <a href="mypage.html?mode=lesson&tab=homework" class="dp-ln-cta">今すぐ確認 →</a>
+          <div class="dp-ln-left">${icoCheckSq}<span>${hwMsg}</span></div>
+          <a href="mypage.html?mode=lesson&tab=homework" class="dp-ln-cta">${isEn ? 'Check now →' : '今すぐ確認 →'}</a>
         </div>
       `);
     }
     if (unreadReviews.length > 0) {
       const latest = unreadReviews[0];
+      const revMeta = [latest.date || '', latest.title || ''].filter(Boolean).join(' ');
+      const revMsg = isEn
+        ? `${unreadReviews.length} unread lesson review ${unreadReviews.length === 1 ? 'note' : 'notes'}${revMeta ? ` (${dpEscapeHtml(revMeta)})` : ''}`
+        : `確認していない授業の復習ノートが ${unreadReviews.length} 件あります（${dpEscapeHtml(revMeta)}）`;
       bars.push(`
         <div class="dp-ln-bar is-review">
-          <div class="dp-ln-left">${icoBook}<span>確認していない授業の復習ノートが ${unreadReviews.length} 件あります（${dpEscapeHtml(latest.date || '')} ${dpEscapeHtml(latest.title || '')}）</span></div>
-          <a href="mypage.html?mode=lesson&tab=review" class="dp-ln-cta">確認する →</a>
+          <div class="dp-ln-left">${icoBook}<span>${revMsg}</span></div>
+          <a href="mypage.html?mode=lesson&tab=review" class="dp-ln-cta">${isEn ? 'View →' : '確認する →'}</a>
         </div>
       `);
     }
     if (bars.length === 0) {
       bars.push(`
         <div class="dp-ln-bar is-empty">
-          <div class="dp-ln-left">${icoBell}<span>現在、未提出の宿題や未確認の復習ノートはありません</span></div>
+          <div class="dp-ln-left">${icoBell}<span>${isEn ? 'No pending homework or unread review notes right now.' : '現在、未提出の宿題や未確認の復習ノートはありません'}</span></div>
         </div>
       `);
     }
@@ -25735,10 +25923,11 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     const cur = auth && auth.getCurrentStudent ? auth.getCurrentStudent() : null;
     const isTarget = !!(cur && cur.id && cur.id !== 'haku' && cur.id !== 'admin');
     const targetTxt = isTarget ? `${cur.name} さん (ID: ${cur.id})` : '未選択（ハク先生）';
+    const lesTargetTxt = isTarget ? `${cur.name} さん` : '未選択';
     const homeTargetEl = document.getElementById('dp-teacher-home-target-text');
     if (homeTargetEl) homeTargetEl.textContent = '対象生徒：' + targetTxt;
     const lesTargetEl = document.getElementById('dp-lessons-target-name');
-    if (lesTargetEl) lesTargetEl.textContent = targetTxt;
+    if (lesTargetEl) lesTargetEl.textContent = lesTargetTxt;
 
     const studentPreviewName = isTarget ? cur.name : 'テスト生徒';
     const stuWelcomeEl = document.getElementById('dp-student-draft-welcome-name');
@@ -26178,14 +26367,14 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       : '';
     const head = topLeftBack + `
       <div class="dp-jlpt-countdown">
-        <div style="display:flex; align-items:center; gap:8px; font-size:0.78rem; font-weight:800; color:#1E1F26; line-height:1.4;">
-          <span style="background:#283655; color:#FFFFFF; font-size:0.65rem; font-weight:800; padding:3px 7px; border-radius:6px; flex-shrink:0;">JLPT</span>
-          <span>${isEn ? `Next JLPT Exam (${cd.labelEn})` : `次の JLPT 本試験 <span style="white-space:nowrap;">(${cd.label}) まで</span>`}</span>
+        <div class="dp-jlpt-cd-left">
+          <span class="dp-jlpt-cd-badge">JLPT</span>
+          <span class="dp-jlpt-cd-title">${isEn ? `Next JLPT Exam (${cd.labelEn})` : `次の JLPT 本試験 <span style="white-space:nowrap;">(${cd.label}) まで</span>`}</span>
         </div>
-        <div style="display:inline-flex; align-items:baseline; gap:5px; font-size:0.76rem; color:#6E7B91; font-weight:700;">
-          ${isEn ? '' : '<span>あと</span>'}
-          <span style="font-size:1.25rem; font-weight:900; color:#1E1F26;">${cd.days}</span>
-          <span style="color:#4D648D; font-weight:800;">${isEn ? 'days left' : '日'}</span>
+        <div class="dp-jlpt-cd-right">
+          ${isEn ? '' : '<span class="dp-jlpt-cd-prefix">あと</span>'}
+          <span class="dp-jlpt-cd-days">${cd.days}</span>
+          <span class="dp-jlpt-cd-unit">${isEn ? 'days left' : '日'}</span>
         </div>
       </div>
       <div class="dp-jlpt-switcher">

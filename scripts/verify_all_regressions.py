@@ -14033,6 +14033,187 @@ window.addEventListener('load', async () => {
         ok("G182: FCクイズ案2バー内2段選択(絵文字/★0件)・3行統一トグル(Show Hints→答え単語&例文自動再生ON/OFF→Furigana)・フル画面2カラムマイリスト(>=900px)＆app/index両カレンダー『Dec 2026見切れ0・Today削除→右下○ words』統一＋実Chrome E2E(PC1280/スマホ390) OK (FIX-198)")
 
     # -----------------------------------------------------------------
+    # [G183] JLPTカウントダウン淡ブルー(#F4F7FC)×白JLPT枠×アンダーライン切替 ＆
+    #        生徒授業タブ(3列共有罫線・太線なしクリーム黄通知・質問欄削除・日英完全対応) ＆
+    #        先生授業タブ(N4対象生徒バー白ベースボタン・ID/先生名非表示・チャット削除・3列共有罫線)＋実Chrome E2E (FIX-199)
+    # -----------------------------------------------------------------
+    g183_issues = []
+    _app183 = read_text('app.html')
+    _pub_app183 = read_text('public/app.html')
+    _mob_app183 = read_text('📱_日本語学習アプリ.html')
+    if _app183 != _pub_app183:
+        g183_issues.append("app.html と public/app.html が不一致")
+    if _app183 != _mob_app183:
+        g183_issues.append("app.html と 📱_日本語学習アプリ.html が不一致")
+    for _tok183 in (
+        'background: #F4F7FC !important;',
+        'border: 1px solid #DCE5F2 !important;',
+        '.dp-jlpt-cd-badge {',
+        'background: #FFFFFF !important;',
+        '.dp-lesson-grid-3 {',
+        '.dp-teacher-target-bar {',
+        'background: #EBF6F9;',
+        '.dp-btn-n4-white {',
+        '.dp-btn-n4-switch {',
+        '.dp-ln-bar.is-hw { background: #FFFDF7; border: 1px solid #E8DEC0; color: #5C4618; }',
+        'data-dp-i18n="tabLessons"',
+        'data-dp-i18n="secSubLessons"',
+        'data-dp-i18n="lHwTitle"',
+        'data-dp-i18n="lRevTitle"',
+        'data-dp-i18n="lWbTitle"',
+        'const lesTargetTxt = isTarget ? `${cur.name} さん` : \'未選択\';',
+    ):
+        if _tok183 not in _app183:
+            g183_issues.append(f"app.html に必須要素 '{_tok183}' が欠落")
+    if '先生への質問・メッセージ' in _app183:
+        g183_issues.append("app.html 生徒授業タブに削除済みの『先生への質問・メッセージ』が残存")
+    if '生徒とのチャット' in _app183:
+        g183_issues.append("app.html 先生授業タブに削除済みの『生徒とのチャット』が残存")
+
+    if CHROME_BIN and not g183_issues:
+        import http.server as _hs183, threading as _th183, html as _html183
+        _g183_inj = r"""<script>
+        window.addEventListener('load', function() {
+          setTimeout(function() {
+            const out = { ok: false, errs: [] };
+            try {
+              // 1. JLPT Tab (EN)
+              if (window.dpSetLang) window.dpSetLang('en', { persist: false });
+              if (window.dpOpenHub) window.dpOpenHub('jlpt');
+              const cd = document.querySelector('.dp-jlpt-countdown');
+              const badge = document.querySelector('.dp-jlpt-cd-badge');
+              const activeBtn = document.querySelector('.dp-jlpt-mode-btn.active');
+              const sw = document.querySelector('.dp-jlpt-switcher');
+              out.jlptCdBg = cd ? getComputedStyle(cd).backgroundColor : '';
+              out.jlptCdTopW = cd ? getComputedStyle(cd).borderTopWidth : '';
+              out.jlptBadgeBg = badge ? getComputedStyle(badge).backgroundColor : '';
+              out.jlptActiveBg = activeBtn ? getComputedStyle(activeBtn).backgroundColor : '';
+              out.jlptActiveBorderBottomW = activeBtn ? getComputedStyle(activeBtn).borderBottomWidth : '';
+              out.jlptSwBg = sw ? getComputedStyle(sw).backgroundColor : '';
+              out.jlptOverflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+
+              // 2. Student Lessons Draft Preview (EN -> JA)
+              localStorage.setItem('haku_teacher_session', 'true');
+              localStorage.removeItem('haku_current_student_id');
+              if (window.AppAuth && window.AppAuth.refreshCurrentStudent) window.AppAuth.refreshCurrentStudent();
+              if (window.AppAuth && window.AppAuth.setTeacherPreviewMode) window.AppAuth.setTeacherPreviewMode('student_after');
+              window.dispatchEvent(new Event('haku-auth-synced'));
+              if (window.dpSetLang) window.dpSetLang('en', { persist: false });
+              if (window.dpOpenHub) window.dpOpenHub('student_lessons_draft');
+              const hwBarEn = document.querySelector('#dp-student-lesson-notices .dp-ln-bar.is-hw');
+              const hwCtaEn = document.querySelector('#dp-student-lesson-notices .dp-ln-bar.is-hw .dp-ln-cta');
+              const stuCardsEn = Array.from(document.querySelectorAll('#dp-panel-student_lessons_draft .dp-lesson-card-title')).map(e => e.textContent.trim());
+              const stuTabEn = (document.querySelector('#dp-rib-student-lessons-draft [data-dp-i18n="tabLessons"]')?.textContent || '').trim();
+              out.stuTabEn = stuTabEn;
+              out.stuHwBg = hwBarEn ? getComputedStyle(hwBarEn).backgroundColor : '';
+              out.stuHwLeftW = hwBarEn ? getComputedStyle(hwBarEn).borderLeftWidth : '';
+              out.stuHwCtaBg = hwCtaEn ? getComputedStyle(hwCtaEn).backgroundColor : '';
+              out.stuHwTextEn = hwBarEn ? hwBarEn.textContent.trim() : '';
+              out.stuCardsEn = stuCardsEn;
+              out.stuNoMsgCard = !document.getElementById('dp-panel-student_lessons_draft').textContent.includes('先生への質問');
+              out.stuOverflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+
+              // Toggle to JA
+              if (window.dpSetLang) window.dpSetLang('ja', { persist: false });
+              const hwBarJa = document.querySelector('#dp-student-lesson-notices .dp-ln-bar.is-hw');
+              const stuCardsJa = Array.from(document.querySelectorAll('#dp-panel-student_lessons_draft .dp-lesson-card-title')).map(e => e.textContent.trim());
+              out.stuTabJa = (document.querySelector('#dp-rib-student-lessons-draft [data-dp-i18n="tabLessons"]')?.textContent || '').trim();
+              out.stuHwTextJa = hwBarJa ? hwBarJa.textContent.trim() : '';
+              out.stuCardsJa = stuCardsJa;
+
+              // 3. Teacher Lessons Tab (Unselected -> Student 0020 Colin)
+              if (window.AppAuth && window.AppAuth.setTeacherPreviewMode) window.AppAuth.setTeacherPreviewMode('teacher');
+              if (window.AppAuth && window.AppAuth.switchTeacherTargetStudent) window.AppAuth.switchTeacherTargetStudent('haku');
+              window.dispatchEvent(new Event('haku-auth-synced'));
+              if (window.dpOpenHub) window.dpOpenHub('teacher_lessons');
+              const tBar = document.querySelector('#dp-panel-teacher_lessons .dp-teacher-target-bar');
+              const tBtn1 = document.getElementById('portal-header-lesson-hub');
+              const tBtn2 = document.querySelector('#dp-panel-teacher_lessons .dp-btn-n4-switch');
+              out.tBarBg = tBar ? getComputedStyle(tBar).backgroundColor : '';
+              out.tBtn1Bg = tBtn1 ? getComputedStyle(tBtn1).backgroundColor : '';
+              out.tBtn2Bg = tBtn2 ? getComputedStyle(tBtn2).backgroundColor : '';
+              out.tTargetUnselected = (document.getElementById('dp-lessons-target-name')?.textContent || '').trim();
+              out.tCardsCount = document.querySelectorAll('#dp-panel-teacher_lessons .dp-lesson-card').length;
+              out.tNoChat = !document.getElementById('dp-panel-teacher_lessons').textContent.includes('生徒とのチャット');
+
+              // Switch to Colin (0020)
+              if (window.AppAuth && window.AppAuth.switchTeacherTargetStudent) window.AppAuth.switchTeacherTargetStudent('0020');
+              window.dispatchEvent(new Event('haku-auth-synced'));
+              out.tTargetSelected = (document.getElementById('dp-lessons-target-name')?.textContent || '').trim();
+              out.tOverflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+
+              localStorage.clear();
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g183_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 500);
+        });
+        </script>"""
+        class _G183Handler(_hs183.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                rel = path.split('?', 1)[0].lstrip('/')
+                return os.path.join(REPO_ROOT, rel)
+            def do_GET(self):
+                clean = self.path.split('?', 1)[0]
+                if clean == '/app.html':
+                    raw = read_text('app.html')
+                    data = raw.replace('</body>', _g183_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                super().do_GET()
+            def log_message(self, *args):
+                pass
+        _srv183 = _hs183.ThreadingHTTPServer(('127.0.0.1', 0), _G183Handler)
+        _port183 = _srv183.server_address[1]
+        _th183.Thread(target=_srv183.serve_forever, daemon=True).start()
+        try:
+            for _ws183 in ('1280,800', '390,844'):
+                with tempfile.TemporaryDirectory() as _pd183:
+                    _r183 = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws183}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd183}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                         '--virtual-time-budget=6000', '--dump-dom', f'http://127.0.0.1:{_port183}/app.html?__e2e_test=1'],
+                        capture_output=True, text=True, errors='replace', timeout=30
+                    )
+                _m183 = re.search(r'<div id="__g183_res__">([\s\S]*?)</div>', _r183.stdout)
+                _res183 = json.loads(_html183.unescape(_m183.group(1))) if _m183 else None
+                if (not _res183 or not _res183.get('ok') or _res183.get('errs')
+                    or _res183.get('jlptCdBg') != 'rgb(244, 247, 252)'
+                    or _res183.get('jlptCdTopW') != '1px'
+                    or _res183.get('jlptBadgeBg') != 'rgb(255, 255, 255)'
+                    or _res183.get('jlptActiveBg') != 'rgba(0, 0, 0, 0)'
+                    or _res183.get('jlptActiveBorderBottomW') != '2px'
+                    or _res183.get('stuTabEn') != 'Lessons'
+                    or _res183.get('stuTabJa') != '授業'
+                    or _res183.get('stuHwBg') != 'rgb(255, 253, 247)'
+                    or _res183.get('stuHwLeftW') != '1px'
+                    or _res183.get('stuHwCtaBg') != 'rgb(255, 255, 255)'
+                    or 'pending homework' not in _res183.get('stuHwTextEn', '')
+                    or 'Check now' not in _res183.get('stuHwTextEn', '')
+                    or '未提出の宿題が' not in _res183.get('stuHwTextJa', '')
+                    or _res183.get('stuCardsEn') != ['Homework', 'Lesson Review Notes', 'Whiteboard Album']
+                    or _res183.get('stuCardsJa') != ['今回の宿題', '授業の復習ノート', '板書アルバム']
+                    or not _res183.get('stuNoMsgCard')
+                    or _res183.get('tBarBg') != 'rgb(235, 246, 249)'
+                    or _res183.get('tBtn1Bg') != 'rgb(255, 255, 255)'
+                    or _res183.get('tBtn2Bg') != 'rgb(255, 255, 255)'
+                    or _res183.get('tTargetUnselected') != '未選択'
+                    or _res183.get('tTargetSelected') != 'Colin さん'
+                    or _res183.get('tCardsCount') != 3
+                    or not _res183.get('tNoChat')
+                    or _res183.get('jlptOverflow', 99) > 2
+                    or _res183.get('stuOverflow', 99) > 2
+                    or _res183.get('tOverflow', 99) > 2):
+                    g183_issues.append(f"実Chrome E2E(G183 {_ws183}): {_res183}")
+        finally:
+            _srv183.shutdown()
+
+    if g183_issues:
+        fail("G183: JLPT淡ブルー×白JLPT枠×アンダーライン切替 ＆ 生徒/先生授業タブ3列共有罫線統一・チャット/質問削除・N4白ボタン・ID/先生名非表示・日英完全対応＋実Chrome E2E (FIX-199)", "; ".join(g183_issues[:5]))
+    else:
+        ok("G183: JLPT淡ブルー(#F4F7FC)×白JLPT枠(#FFFFFF)×太線なし1px×アンダーライン切替 ＆ 生徒授業タブ(クリーム黄太線なし/3列共有罫線/質問欄削除/日英完全対応) ＆ 先生授業タブ(N4対象生徒バー白ベースボタン/ID＆先生名非表示/チャット削除/3列共有罫線)＋実Chrome E2E(PC1280/スマホ390) OK (FIX-199)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------
